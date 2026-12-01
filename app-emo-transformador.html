@@ -600,14 +600,16 @@ function sPlug(par,x,y,z0,col,ang,k){const g=new THREE.Group();g.position.set(x,
 const blackAno=finish(0x1d1f23,.45,.55),blackPlastic=finish(0x1c1d20,.5,.03),alu=finish(0xc7cbcd,.36,.88),tubeBlue=finish(0x18246e,.3,.05),caseDark=finish(0x20222f,.5,.08);
 
 /* ================= transformador: disposición del montaje ================= */
-// Ejes de la escena: x hacia la derecha, y hacia arriba, z hacia quien mira. A la izquierda, el circuito primario (fuente, reóstato y amperímetro 1);
-// en el centro, el núcleo con las dos bobinas y, delante, el conmutador con el voltímetro; a la derecha, el amperímetro 2 del secundario.
+// Ejes de la escena: x hacia la derecha, y hacia arriba, z hacia quien mira.
 const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que ancha (móvil en vertical): el montaje se dispone en profundidad y no a lo ancho
 let TALL=TALL0();
-// sitio de cada aparato en las dos disposiciones: [x, z] y, donde lo hay, giro hacia quien mira
-const LAYS={W:{src:[-.30,-.27,.14],rh:[-.70,-.20],a1:[-.36,.48,.20],core:[.20,-.14],sw:[.14,.26],vm:[.44,.60,-.20],a2:[.74,-.12,-.50]},
+// Sitio de cada aparato, [x, z] y, donde lo hay, giro hacia quien mira, en tres disposiciones con el mismo cableado. Detrás van el reóstato, la fuente y el núcleo; delante, los polímetros y el conmutador.
+// W: ancha y poco profunda, con los tres polímetros en una fila (portátil, móvil tumbado). S: más recogida y profunda, con el amperímetro 2 detrás del voltímetro (ventanas menos apaisadas).
+// T: en profundidad, para el móvil en vertical. En apaisado se queda la que deja el montaje más grande en la ventana (pickLayout).
+const LAYS={W:{rh:[-.66,-.42],src:[-.34,-.34,.10],a1:[-.36,.125,.20],core:[.06,-.18],sw:[0,.17],vm:[.215,.345,-.06],a2:[.53,.31,-.12]},
+            S:{rh:[-.61,-.36],src:[-.28,-.30,.10],a1:[-.31,.35,.20],core:[.08,-.18],sw:[.02,.22],vm:[.20,.44,-.10],a2:[.51,.20,-.16]},
             T:{src:[-.12,-.52,.05],rh:[-.46,-.27],a1:[-.33,.42,.18],core:[.12,-.14],sw:[.08,.26],vm:[.36,.60,-.14],a2:[.43,-.24,-.26]}};
-let LAY=LAYS[TALL?'T':'W'];
+let LK=TALL?'T':'W',LAY=LAYS[LK];
 
 /* ================= reóstato de cursor ================= */
 // Reóstato de 10 Ω: carcasa de chapa ranurada, tubo cerámico bobinado de hilo grueso y cursor en lo alto; los bornes, en el frente. Se modela al doble de su tamaño y se reduce (RS).
@@ -840,8 +842,9 @@ const dmf=A=>{const c=Math.cos(A[2]),s=Math.sin(A[2]);return {DL:(x,z)=>[A[0]+x*
 const showCable=(m,on)=>{m.visible=on;if(m.userData.rib)m.userData.rib.visible=on};
 // cables del primario: no cambian al mover las tomas, salvo el que llega a la toma del primario
 function wirePrimary(){SC.updateMatrixWorld(true);const {DL,dA}=dmf(LAY.a1),ja=SRC.jack('a'),nx=ja.n.x,nz=ja.n.z,rx=nz,rz=-nx,w=RHE.sock('w'),e=RHE.sock('e');
- {const A0=[ja.p.x+nx*.085-rx*.03,ja.p.z+nz*.085-rz*.03],W1=[w.p.x+.105,w.p.z+.05];
-  route(CB.P1,ja,w,[A0,[(A0[0]+W1[0])/2,(A0[1]+W1[1])/2+.035],W1],{d0:[nx-rx*.7,nz-rz*.7],a2:.03,d1:[-.92,-.4],b1:.06,b2:.05})}
+ // de la fuente al reóstato: pegado al frente de la fuente, para que el amperímetro 1 no lo tape, y, si este queda junto al reóstato, por el hueco que hay entre los dos
+ {const A0=[ja.p.x+nx*.085-rx*.03,ja.p.z+nz*.085-rz*.03],tl=DL(-.087,-.304),gap=tl[1]-.03<w.p.z,W1=[w.p.x+(gap?.085:.105),w.p.z+(gap?.06:.05)];
+  route(CB.P1,ja,w,[A0,gap?[(tl[0]+LAY.rh[0]+.058)/2,tl[1]-.03]:LK==='T'?[(A0[0]+W1[0])/2,(A0[1]+W1[1])/2+.035]:[tl[0]-.01,A0[1]+.02],W1],{d0:[nx-rx*.7,nz-rz*.7],a2:.03,d1:[-.92,-.4],b1:.06,b2:.05})}
  {const E1=[e.p.x,e.p.z+.085],A1=DL(-.135,-.15),A2=DL(-.13,.115);
   route(CB.P2,e,AM1.jack('10A'),[E1,[(E1[0]+A1[0])/2,(E1[1]+A1[1])/2],A1,A2,DL(JX['10A']-.045,.180),DL(JX['10A'],.115)],{d0:[0,1],a1:.04,a2:.035,d1:dA(.45,-1),b1:.05,b2:.045})}
  wireTap0()}
@@ -859,20 +862,23 @@ function wireSense(){SC.updateMatrixWorld(true);const cz=LAY.core[1],ZL=cz+.215,
 function wireVolt(){SC.updateMatrixWorld(true);const {DL,dA}=dmf(LAY.vm),ca=SWB.jack('ca'),cb=SWB.jack('cb'),ZF=ca.p.z+.085;
  route(CB.KV,cb,VM.jack('COM'),[[cb.p.x,ZF],DL(-.135,.10),DL(-.07,.185),DL(JX.COM,.115)],{d0:[0,1],a2:.03,d1:dA(.7,-.72),b1:.05,b2:.045});
  route(CB.YV,ca,VM.jack('V'),[[ca.p.x,ZF+.035],DL(-.175,.13),DL(-.06,.235),DL(JX.V+.03,.20),DL(JX.V,.115)],{d0:[0,1],a2:.03,d1:dA(-.35,-1),b1:.05,b2:.045})}
-// del secundario al amperímetro 2: solo están puestos en la parte II
+// del secundario al amperímetro 2: solo están puestos en la parte II. Salen hacia la derecha, rodean la esquina de arriba del amperímetro si queda por delante de ellos, bajan juntos por su izquierda, lejos del voltímetro, y entran en los bornes por delante
 function wireSec(){const on=S.part===1;for(const k of['G1','G2'])showCable(CB[k],on);for(const p of AM2.pl)p.visible=on;CP[1].tb.g.visible=CP[1].bb.g.visible=on;if(!on)return;
- SC.updateMatrixWorld(true);const {DL,dA}=dmf(LAY.a2),t=CP[1].tb.out(),b=CP[1].bb.out(),Q1=DL(JX['10A']-.06,.17),Q2=DL(-.10,.225);
- route(CB.G1,t,AM2.jack('10A'),[[t.p.x+.10,t.p.z+(Q1[1]>t.p.z?.02:-.03)],Q1,DL(JX['10A'],.115)],{d0:[.9,Q1[1]>t.p.z?.44:-.44],a1:.05,a2:.04,d1:dA(.6,-.8),b1:.05,b2:.045});
- route(CB.G2,b,AM2.jack('COM'),[[b.p.x+.085,b.p.z+(Q2[1]>b.p.z?.075:.012)],Q2,DL(JX.COM+.035,.20),DL(JX.COM,.115)],{d0:[.8,Q2[1]>b.p.z?.6:-.1],a1:.04,a2:.04,d1:dA(-.4,-1),b1:.05,b2:.045})}
+ SC.updateMatrixWorld(true);const {DL,dA}=dmf(LAY.a2),t=CP[1].tb.out(),b=CP[1].bb.out(),Q1=DL(JX['10A']-.06,.17),Q2=DL(-.10,.225),fw=Q1[1]>t.p.z+.12,c1=DL(-.15,-.33),c2=DL(-.19,-.30),rd=c1[1]>t.p.z-.03;
+ route(CB.G1,t,AM2.jack('10A'),[[t.p.x+.10,t.p.z+(fw?.02:-.03)],...(fw?[...(rd?[c1]:[]),DL(-.145,-.05)]:[]),Q1,DL(JX['10A'],.115)],{d0:[.9,fw?.44:-.44],a1:.05,a2:.04,d1:dA(.6,-.8),b1:.05,b2:.045});
+ route(CB.G2,b,AM2.jack('COM'),[[b.p.x+.085,b.p.z+(fw?.04:.012)],...(fw?[...(rd?[c2]:[]),DL(-.18,-.05)]:[]),Q2,DL(JX.COM+.035,.20),DL(JX.COM,.115)],{d0:[.8,fw?.6:-.1],a1:.04,a2:.04,d1:dA(-.4,-1),b1:.05,b2:.045})}
 function wireAll(){wirePrimary();wireSense();wireVolt();wireSec()}
 const LBL={A1:floorLabel(0,0,'INTENSIDAD DEL PRIMARIO','I_1_, en amperios',.24,.041),A2:floorLabel(0,0,'INTENSIDAD DEL SECUNDARIO','I_2_, en amperios',.26,.041),V:floorLabel(0,0,'TENSIÓN','V_1_ o V_2_, según el conmutador',.27,.045)};
+// Aristas de la caja de cada aparato, punto a punto: para el encuadre no bastan sus esquinas, porque una arista larga e inclinada puede colarse bajo la esquina del panel de mandos
+function hullPts(root,out){let best=null,bv=0;root.updateMatrixWorld(true);root.traverse(q=>{if(!q.isMesh||!q.geometry||!q.geometry.attributes.position)return;q.geometry.computeBoundingBox();const b=q.geometry.boundingBox,s=q.getWorldScale(V3()),v=(b.max.x-b.min.x)*s.x*(b.max.y-b.min.y)*s.y*(b.max.z-b.min.z)*s.z;if(v>bv){bv=v;best=q}});if(!best)return;
+ const b=best.geometry.boundingBox,C=[b.min,b.max],s=best.getWorldScale(V3());for(let ax=0;ax<3;ax++){const k='xyz'[ax],n=Math.max(1,Math.ceil((b.max[k]-b.min[k])*s[k]/.03));for(let i=0;i<4;i++){const p=V3();p['xyz'[(ax+1)%3]]=C[i&1]['xyz'[(ax+1)%3]];p['xyz'[(ax+2)%3]]=C[i>>1]['xyz'[(ax+2)%3]];for(let j=0;j<=n;j++){p[k]=b.min[k]+(b.max[k]-b.min[k])*j/n;out.push(p.clone().applyMatrix4(best.matrixWorld))}}}}
 // coloca cada aparato en su sitio de la disposición elegida y tiende los cables
-function applyLayout(){LAY=LAYS[TALL?'T':'W'];const put=(root,A)=>{root.position.set(A[0],0,A[1]);root.rotation.y=A[2]||0},lab=(m,A)=>{m.position.set(A[0]+.248*Math.sin(A[2]),.0007,A[1]+.248*Math.cos(A[2]));m.rotation.z=A[2]};
+function applyLayout(k){LK=k||LK;LAY=LAYS[LK];const put=(root,A)=>{root.position.set(A[0],0,A[1]);root.rotation.y=A[2]||0},lab=(m,A)=>{m.position.set(A[0]+.248*Math.sin(A[2]),.0007,A[1]+.248*Math.cos(A[2]));m.rotation.z=A[2]};
  put(SRC.root,LAY.src);put(AM1.root,LAY.a1);put(AM2.root,LAY.a2);put(VM.root,LAY.vm);put(CORE,LAY.core);put(SWB,LAY.sw);put(RHE.g,LAY.rh);lab(LBL.A1,LAY.a1);lab(LBL.A2,LAY.a2);lab(LBL.V,LAY.vm);
  if(AUG.ok)AUG.G.position.set(LAY.core[0],0,LAY.core[1]);
  placeTaps();
  // lo que tiene que caber en el encuadre: también los cables del amperímetro 2, aunque en esta parte no estén puestos
- const p0=S.part;S.part=1;wireAll();DESK.extra.length=0;for(const k of['G1','G2'])deskCorners(CB[k],DESK.extra);S.part=p0;wireSec();
+ const p0=S.part;S.part=1;wireAll();DESK.extra.length=0;for(const k of['G1','G2'])deskCorners(CB[k],DESK.extra);S.part=p0;wireSec();for(const o of[SRC.root,RHE.g,AM1.root,AM2.root,VM.root])hullPts(o,DESK.extra);
  DESK.pts=null;DESK.res=null;R3.shadowMap.needsUpdate=true;invalidate()}
 
 /* ================= estado ================= */
@@ -964,13 +970,17 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?(.10-c.y)/se:0;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null;
  DESK.key=key;DESK.res={dist:d,tg:c.clone()};return {az:v.az,el:v.el,dist:d,tg:c}}
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
-function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched){camReset();invalidate()}};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
+function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched){pickLayout();camReset();invalidate()}};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 function fitV0(){const v=V0(),r=fitDesk(v);return r||{az:v.az,el:v.el,dist:TALL?3.6:2.7,tg:V3(LAY.core[0],.12,LAY.core[1])}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1750000/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
-// Si la pantalla pasa de apaisada a vertical (o al revés), el montaje se recoloca para aprovecharla
-let touched=false;new ResizeObserver(()=>{size();const t=TALL0();if(t!==TALL&&box.clientWidth>50&&box.clientHeight>50){TALL=t;applyLayout();touched=false;fly=null;zb=null}if(!touched&&CAM.aspect)camReset()}).observe(box);
+// En apaisado hay dos disposiciones posibles: se prueba el encuadre de cada una y se queda la que deja el montaje más grande en la ventana. La que ya está puesta solo se cambia si la otra gana con claridad.
+function pickLayout(){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(TALL){if(LK!=='T')applyLayout('T');return}
+ const v=V0(),k0=LK==='T'?'':LK,D={};for(const k of['W','S']){applyLayout(k);const r=fitDesk(v);D[k]=r?r.dist:9}
+ const best=D.S<D.W?'S':'W',k=k0&&D[k0]<=D[best]*1.03?k0:best;if(LK!==k)applyLayout(k)}
+// Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), el montaje se recoloca para aprovecharla; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
+let touched=false,ASP0=1;new ResizeObserver(()=>{size();const w=box.clientWidth,h=box.clientHeight;if(w>50&&h>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;pickLayout()}else if(!touched&&Math.abs(w/h/ASP0-1)>.04)pickLayout()}if(!touched&&CAM.aspect)camReset()}).observe(box);
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=Math.max(-1.4,Math.min(1.4,TG.x));TG.y=Math.max(-.2,Math.min(.8,TG.y));TG.z=Math.max(-1.3,Math.min(.9,TG.z));invalidate()}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
@@ -1100,7 +1110,7 @@ function tripUI(){const b=$('#brkBtn');if(b.hidden!==!S.src.trip)b.hidden=!S.src
 $('#brkBtn').onclick=()=>setTrip(false);
 document.querySelectorAll('#ptabs .tab').forEach(b=>b.onclick=()=>setPart(+b.dataset.p));
 $('#augBtn').onclick=()=>setAug(!AUG.on);
-$('#vwBtn').onclick=()=>{const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#vwBtn').onclick=()=>{if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false}; // si la ventana ha cambiado de forma con la vista movida a mano, la vista inicial vuelve con la disposición que mejor la aprovecha
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
@@ -1183,9 +1193,9 @@ mcMeters([['A<sub>1</sub>',AM1],['A<sub>2</sub>',AM2]]);
 {const b=document.createElement('button');b.type='button';b.className='mmbtn';b.style.minWidth='5.4em';b.setAttribute('aria-label','Cambiar el conmutador: el voltímetro mide en el primario o en el secundario');b.onclick=()=>setSw(S.sw?0:1);
  MC.push(()=>{const t='Mide <i>V</i><sub>'+(S.sw?2:1)+'</sub>';if(b.innerHTML!==t)b.innerHTML=t});mcMeters([['V',VM]],b)}
 for(const o of [SRC.face,AM1.face])blancoFrontal(o);
-drawSrcFace();TALL=TALL0();applyLayout();size();camReset();applyState();invalidate();deskReady();sesIni();
+drawSrcFace();TALL=TALL0();applyLayout(TALL?'T':'W');size();camReset();applyState();invalidate();deskReady();sesIni();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawSrcFace();measure(true);invalidate()});
-window.__tr={AUG,setAug,SC,SRC,CORE,COIL,CP,SWB,RHE,CB,AM1,AM2,VM,S:()=>S,NOW:()=>NOW,solve,mur,setPart,setSel,setRheo,setTap,setSw,setTrip,setDial,measure,gM,RJOIN,RSIG,LAY:()=>LAY,TALL:()=>TALL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true;camSet();invalidate()},flyTo,
+window.__tr={LAYS,applyLayout,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},AUG,setAug,SC,SRC,CORE,COIL,CP,SWB,RHE,CB,AM1,AM2,VM,S:()=>S,NOW:()=>NOW,solve,mur,setPart,setSel,setRheo,setTap,setSw,setTrip,setDial,measure,gM,RJOIN,RSIG,LAY:()=>LAY,LK:()=>LK,TALL:()=>TALL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true;camSet();invalidate()},flyTo,
  scr:(inst,u,v)=>{const[lx,ly]=inst.L(u,v),w=inst.fr.localToWorld(V3(lx,ly,0)).project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]},
  scrP:p=>{const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}};
 }
