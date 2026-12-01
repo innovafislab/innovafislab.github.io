@@ -606,7 +606,7 @@ let TALL=TALL0();
 // Sitio de cada aparato, [x, z] y, donde lo hay, giro hacia quien mira, en tres disposiciones con el mismo cableado. Detrás van el reóstato, la fuente y el núcleo; delante, los polímetros y el conmutador.
 // W: ancha y poco profunda, con los tres polímetros en una fila (portátil, móvil tumbado). S: más recogida y profunda, con el amperímetro 2 detrás del voltímetro (ventanas menos apaisadas).
 // T: en profundidad, para el móvil en vertical. En apaisado se queda la que deja el montaje más grande en la ventana (pickLayout).
-const LAYS={W:{rh:[-.66,-.42],src:[-.34,-.34,.10],a1:[-.36,.125,.20],core:[.06,-.18],sw:[0,.17],vm:[.215,.345,-.06],a2:[.53,.31,-.12]},
+const LAYS={W:{rh:[-.66,-.42],src:[-.34,-.34,.10],a1:[-.36,.125,.20],core:[.06,-.18],sw:[0,.17],vm:[.215,.345,-.06],a2:[.53,.36,-.12]},
             S:{rh:[-.61,-.36],src:[-.28,-.30,.10],a1:[-.31,.35,.20],core:[.08,-.18],sw:[.02,.22],vm:[.20,.44,-.10],a2:[.51,.20,-.16]},
             T:{src:[-.12,-.52,.05],rh:[-.46,-.27],a1:[-.33,.42,.18],core:[.12,-.14],sw:[.08,.26],vm:[.36,.60,-.14],a2:[.43,-.24,-.26]}};
 let LK=TALL?'T':'W',LAY=LAYS[LK];
