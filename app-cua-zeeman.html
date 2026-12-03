@@ -162,7 +162,7 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 .zmw .zread span{display:block;font:600 12px/1.2 Inter,system-ui,sans-serif;color:var(--slate)}.zmw .zread output{display:block;font:700 27px/1.25 Inter,system-ui,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 .zmw .zfine{display:flex;align-items:center;gap:8px;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--slate)}.zmw .zfine .mst{width:30px;height:30px;font-size:23px;font-weight:500;cursor:pointer;touch-action:manipulation;background:none;border:0;box-shadow:none;color:var(--ink);opacity:.8;padding:0}.zmw .zfine .mst:hover{opacity:1}
 .zmw .zv{width:100%;aspect-ratio:1/.5;cursor:zoom-in}
-@media (max-width:820px) and (orientation:portrait){.calov.zmw{flex-direction:column;gap:8px}.zmw .zl{flex:none}.zmw .zi{flex:none;aspect-ratio:5/4}.zmw .zr{width:auto;flex:1 1 auto;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 14px;padding:0}.zmw .zread{flex:1 1 auto}.zmw .zread output{font-size:23px}.zmw .zv{flex:none;width:min(100%,calc((100vh - 100vw*.8 - 330px)*2));margin:0 auto}}
+@media (max-width:820px) and (orientation:portrait){.calov.zmw{flex-direction:column;gap:8px}.zmw .zl{flex:none}.zmw .zi{flex:none;aspect-ratio:1.304}.zmw .zr{width:auto;flex:1 1 auto;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 14px;padding:0}.zmw .zread{flex:1 1 auto}.zmw .zread output{font-size:23px}.zmw .zv{flex:none;width:min(100%,calc((100vh - 100vw*.767 - 330px)*2));margin:0 auto}}
 @media (orientation:landscape) and (max-height:520px){.zmw .zr{width:190px;gap:8px}.zmw .zread output{font-size:21px}}
 #calTh{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:zoom-in;background:#fff;margin:.5em 0 .2em}.calb{font:inherit;font-size:.86em;font-weight:600;border:1px solid #9fb0c2;background:var(--bg);color:var(--navy);border-radius:8px;padding:.28em .9em;cursor:pointer}</style>
 <header><a class="back" href="laboratorios.html#cuantica" aria-label="Volver al Laboratorio de Física Cuántica">←</a><h1>Efecto Zeeman normal</h1>
@@ -184,7 +184,7 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 <h2>Qué hay que medir</h2>
 <p>El montaje ya está hecho y encendido: la cámara recoge los anillos y el ordenador los muestra.</p>
 <p>Campo: elige cinco posiciones de las piezas polares. Lee cada una en la escala con nonio del imán y obtén <i>B</i> con la curva de calibración. Por debajo de unos 40 mm el campo es tan alto que los anillos de un orden se meten entre los del siguiente y es fácil confundirlos.</p>
-<p>Radios: en cada posición pulsa «Medir anillos» y ajusta el círculo a los anillos de los cuatro primeros tríos completos, contados desde el centro (<i>p</i> = 1, 2, 3, 4). En cada trío mide el anillo central, <i>r</i><sub>p,a</sub>, y uno de sus dos vecinos, <i>r</i><sub>p,b</sub>: siempre el de fuera o siempre el de dentro.</p>
+<p>Radios: en cada posición pulsa «Medir anillos» y ajusta el círculo a los anillos de los cuatro primeros tríos completos, contados desde el centro (<i>p</i> = 1, 2, 3, 4). En cada trío mide el anillo central, <i>r</i><sub>p,a</sub>, y uno de sus dos vecinos, <i>r</i><sub>p,b</sub>: siempre el de fuera o siempre el de dentro. El cuarto trío puede salir cortado por arriba y por abajo: el círculo se ajusta con los arcos de los lados.</p>
 <p>Con ellos calcula los <i>Δ</i> y los <i>δ</i>, sus promedios, <i>Δν</i> y <i>ΔE</i> = <i>hΔν</i> para cada campo.</p>
 <p>Magnetón de Bohr: ajusta por mínimos cuadrados la recta <i>ΔE</i> = <i>aB</i> + <i>b</i> y deduce de ella <i>μ</i><sub>B</sub> con su error.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
@@ -408,7 +408,7 @@ const anod=finish(0x1c1e21,.42,.45),anodSoft=finish(0x26292d,.5,.3),blackPlastic
  camSilver=finish(0xd9dcdc,.36,.35),lapGrey=finish(0x3a3d42,.42,.45),lapDark=finish(0x17181b,.5,.1),holeMat=finish(0x08090a,.8),brass=finish(0xc9a24a,.3,.9);
 cabMat.u=finish(0x1b1c1f,.55);
 const AX=mm(280),BT=mm(90),COL=mm(60); // altura del eje óptico, de la cara de arriba del banco y de la columna de los jinetes
-const BP={mag:45,l1:142,et:300,l2:466,pol:566,l3:818,cam:884}; // posición de cada jinete, en milímetros desde el extremo izquierdo del banco
+const BP={mag:45,l1:142,et:300,l2:466,pol:566,l3:818,cam:891}; // posición de cada jinete, en milímetros desde el extremo izquierdo del banco
 const bx=p=>mm(p-500);
 const txtMat=(w,h,draw,o={})=>new THREE.MeshStandardMaterial(Object.assign({map:canvasTex(w,h,draw),roughness:.6},o));
 // placa horizontal cuyo texto se lee a lo largo de «a lo largo» y con la parte de arriba hacia «arriba» (vectores del sistema del padre)
@@ -481,14 +481,14 @@ function makePol(){const g=new THREE.Group(),R=mm(50),ri=mm(30),sh=new THREE.Sha
  g.userData={rot};return opaque(g)}
 
 /* ================= cámara ================= */
-// Cámara digital pequeña con su objetivo, sujeta a un vástago. El cable USB sale por detrás y lleva un núcleo de ferrita.
-function makeCam(){const g=new THREE.Group();pbox(g,mm(40),mm(58),mm(58),mm(6),camSilver,mm(20),0,0,mm(1.6));
+// Cámara digital de 10 megapíxeles con un objetivo de 12 mm, sujeta a un vástago: caja de 68 x 68 x 46 mm. El cable USB sale por detrás y lleva un núcleo de ferrita.
+function makeCam(){const g=new THREE.Group();pbox(g,mm(46),mm(68),mm(68),mm(7),camSilver,mm(23),0,0,mm(1.6));
  g.add(new THREE.Mesh(latheX([[0,-mm(34)],[mm(13),-mm(34)],[mm(15.5),-mm(32)],[mm(15.5),-mm(14)],[mm(17),-mm(13)],[mm(17),-mm(4)],[mm(14),-mm(3)],[mm(14),mm(1)],[0,mm(1)]],40),anod));
  const gl=new THREE.Mesh(new THREE.CircleGeometry(mm(10.5),32),finish(0x10131c,.05,.6));gl.rotation.y=-Math.PI/2;gl.position.x=-mm(34.1);g.add(gl);
- const pl=new THREE.Mesh(new THREE.PlaneGeometry(mm(46),mm(22)),txtMat(460,220,(x,w,h)=>{x.fillStyle='#e3e6e5';x.fillRect(0,0,w,h);x.fillStyle='#2c3136';x.textAlign='center';x.font='700 54px '+FONT;x.fillText('CMOS',w/2,86);x.font='500 38px '+FONT;x.fillText('1280 × 1024  ·  USB',w/2,160)},{roughness:.5,metalness:.2}));pl.position.set(mm(20),mm(4),mm(29.05));g.add(pl);
- const led=new THREE.Mesh(new THREE.CircleGeometry(mm(1.5),14),new THREE.MeshBasicMaterial({color:0x44d06a}));led.position.set(mm(34),-mm(20),mm(29.06));g.add(led);
- pbox(g,mm(26),mm(8),mm(30),mm(2),anodSoft,mm(20),-mm(33),0,mm(.6));stem(g,mm(20),-mm(36),steelRod);
- pbox(g,mm(7),mm(8),mm(13),mm(1.5),blackPlastic,mm(43),mm(12),0,mm(.6));g.userData={usb:V3(mm(47),mm(12),0),rx:mm(20)};return opaque(g)}
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(mm(56),mm(25)),txtMat(560,250,(x,w,h)=>{x.fillStyle='#e3e6e5';x.fillRect(0,0,w,h);x.fillStyle='#2c3136';x.textAlign='center';x.font='700 58px '+FONT;x.fillText('CMOS  10 MP',w/2,98);x.font='500 40px '+FONT;x.fillText('3584 × 2748  ·  USB 3.0',w/2,178)},{roughness:.5,metalness:.2}));pl.position.set(mm(23),mm(6),mm(34.05));g.add(pl);
+ const led=new THREE.Mesh(new THREE.CircleGeometry(mm(1.5),14),new THREE.MeshBasicMaterial({color:0x44d06a}));led.position.set(mm(39),-mm(24),mm(34.06));g.add(led);
+ pbox(g,mm(26),mm(8),mm(30),mm(2),anodSoft,mm(23),-mm(38),0,mm(.6));stem(g,mm(23),-mm(41),steelRod);
+ pbox(g,mm(7),mm(8),mm(13),mm(1.5),blackPlastic,mm(49),mm(12),0,mm(.6));g.userData={usb:V3(mm(53),mm(12),0),rx:mm(23)};return opaque(g)}
 
 /* ================= sistema magnético variable, con la lámpara de cadmio ================= */
 // Culata negra con dos imanes permanentes y dos piezas polares taladradas, enfrentadas. El mando en estrella las acerca o las separa por igual, y la lámpara queda siempre en el centro.
@@ -551,11 +551,11 @@ function makePS(){const g=new THREE.Group(),W=mm(230),H=mm(150),D=mm(236),y0=mm(
 
 /* ================= ordenador portátil ================= */
 // Recibe la imagen de la cámara por el cable USB y la muestra en directo: en ella se miden los radios de los anillos.
-const LP={W:mm(320),D:mm(222),sw:mm(296),sh:mm(185),iw:mm(232),ih:mm(156),ix:mm(26),iy:-mm(.5),span:22}; // base, pantalla y sitio de la imagen dentro de la pantalla
+const LP={W:mm(320),D:mm(222),sw:mm(296),sh:mm(185),iw:mm(203.5),ih:mm(156),ix:mm(15),iy:-mm(.5)}; // base, pantalla y sitio de la imagen dentro de la pantalla
 function drawScreen(x,w,h){const u=w/296;x.fillStyle='#e9ecef';x.fillRect(0,0,w,h);x.fillStyle='#2f3b4a';x.fillRect(0,0,w,12*u);x.fillStyle='#eef2f6';x.font='600 '+(5.6*u)+'px '+FONT;x.textAlign='left';x.textBaseline='middle';x.fillText('Cámara  ·  imagen en directo',6*u,6.3*u);
  x.fillStyle='#d5dae0';x.fillRect(0,12*u,30*u,h);x.strokeStyle='#4b5868';x.lineWidth=.8*u;x.fillStyle='#f6f8fa';for(let i=0;i<5;i++){rr(x,7*u,(20+i*24)*u,16*u,16*u,2*u);x.fill();x.stroke()}
  x.beginPath();x.arc(15*u,28*u,5*u,0,7);x.stroke();x.beginPath();x.moveTo(10*u,57*u);x.lineTo(20*u,47*u);x.stroke();x.strokeRect(10.5*u,71.5*u,9*u,9*u);x.beginPath();x.arc(15*u,100*u,4.5*u,0,7);x.moveTo(15*u,94*u);x.lineTo(15*u,106*u);x.moveTo(9*u,100*u);x.lineTo(21*u,100*u);x.stroke();x.beginPath();x.moveTo(10*u,128*u);x.lineTo(15*u,119*u);x.lineTo(20*u,128*u);x.stroke();
- x.fillStyle='#07080a';x.fillRect((148+26-116-1.2)*u,(92.5+.5-78-1.2)*u,234.4*u,158.4*u);x.fillStyle='#55606c';x.font='500 '+(4*u)+'px '+FONT;x.fillText('1280 × 1024  ·  15 imágenes por segundo  ·  zoom ×1,4',36*u,h-5*u)}
+ x.fillStyle='#07080a';x.fillRect((148+15-101.75-1.2)*u,(92.5+.5-78-1.2)*u,205.9*u,158.4*u);x.fillStyle='#55606c';x.font='500 '+(4*u)+'px '+FONT;x.fillText('10 MP  ·  3584 × 2748 px  ·  USB 3.0',36*u,h-5*u)}
 function makeLaptop(){const g=new THREE.Group(),{W,D,sw,sh,iw,ih,ix,iy}=LP,T=mm(15);pbox(g,W,T,D,mm(9),lapGrey,0,T/2+mm(2),0,mm(1.6));
  for(const [sx,sz] of[[-1,-1],[1,-1],[-1,1],[1,1]]){const q=new THREE.Mesh(new THREE.CylinderGeometry(mm(6),mm(6),mm(2.4),14),blackPlastic);q.position.set(sx*W*.42,mm(1.2),sz*D*.4);g.add(q)}
  const kb=new THREE.Mesh(new THREE.PlaneGeometry(W*.9,D*.5),txtMat(1152,444,(x,w,h)=>{x.fillStyle='#2f3237';x.fillRect(0,0,w,h);x.fillStyle='#15161a';const kw=w/15;for(let r=0;r<5;r++)for(let c=0;c<15;c++){if(r===4&&c>3&&c<10){if(c===4){rr(x,c*kw+5,r*h/5+6,kw*6-10,h/5-12,7);x.fill()}continue}rr(x,c*kw+5,r*h/5+6,kw-10,h/5-12,7);x.fill()}},{roughness:.6}));kb.rotation.x=-Math.PI/2;kb.position.set(0,T+mm(2)+.0003,-D*.17);g.add(kb);
@@ -641,21 +641,21 @@ const RING=(()=>{const N=2048,R=PHY.R,sg=PHY.fw/2.3548,K=80,a=[];for(let k=1;k<=
  const L=p=>{let s=1;for(let k=1;k<=K;k++)s+=2*a[k-1]*Math.cos(2*Math.PI*k*p);return s},L0=L(0),d=new Uint8Array(N*4);
  for(let i=0;i<N;i++){const v=Math.max(0,Math.min(65535,Math.round(L(i/N)/L0*65535)));d[4*i]=v>>8;d[4*i+1]=v&255;d[4*i+3]=255}
  const tex=new THREE.DataTexture(d,N,1,THREE.RGBAFormat);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.wrapS=THREE.RepeatWrapping;tex.generateMipmaps=false;tex.needsUpdate=true;
- // encuadre de la cámara en el plano donde la segunda lente forma los anillos: 30 mm x 24 mm
- const FW=30,FH=24,U={tL:{value:tex},uEps:{value:.5},uS:{value:0},uW:{value:V3(2,1,1)},uC:{value:new THREE.Vector2()},uT:{value:0},uGain:{value:.74}};
+ // Encuadre de la cámara en el plano donde la segunda lente forma los anillos. El sensor tiene 3584 x 2748 píxeles de 1,67 µm (5,99 mm x 4,59 mm) y los mira a través de la tercera lente (50 mm) con un objetivo de 12 mm: lo que cabe es 50/12 veces mayor, 24,94 mm x 19,12 mm
+ const FW=24.94,FH=19.12,U={tL:{value:tex},uEps:{value:.5},uS:{value:0},uW:{value:V3(2,1,1)},uC:{value:new THREE.Vector2()},uT:{value:0},uGain:{value:.74}};
  const frag=`uniform sampler2D tL;uniform float uEps,uS,uT,uGain,uN;uniform vec3 uW;uniform vec2 uC,uOrg,uSpan;varying vec2 vUv;
 float prof(float p){p=fract(p)*${N}.;float i=floor(p),f=p-i;vec4 a=texture2D(tL,vec2((i+.5)/${N}.,.5)),b=texture2D(tL,vec2((mod(i+1.,${N}.)+.5)/${N}.,.5));return mix(a.r*65280.+a.g*255.,b.r*65280.+b.g*255.,f)/65535.;}
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-void main(){vec2 p=uOrg+vUv*uSpan;if(abs(p.x)>${(FW/2).toFixed(1)}||abs(p.y)>${(FH/2).toFixed(1)}){gl_FragColor=vec4(.045,.05,.058,1.);return;}
+void main(){vec2 p=uOrg+vUv*uSpan;if(abs(p.x)>${(FW/2).toFixed(2)}||abs(p.y)>${(FH/2).toFixed(2)}){gl_FragColor=vec4(.045,.05,.058,1.);return;}
  vec2 d=p-uC;float r2=dot(d,d),u=r2/(r2+${(PHY.f*PHY.f).toFixed(1)}),x=u/${(PHY.n*PHY.n).toFixed(6)},w=${PHY.n0.toFixed(3)}*x/(1.+sqrt(1.-x)),ph=uEps-w;
  float I=uW.x*prof(ph)+uW.y*prof(ph+uS)+uW.z*prof(ph-uS),r=sqrt(r2),env=(1.-smoothstep(12.6,14.4,r))*(1.-.0016*r2);
- float s=uGain*(I+.016)*env;vec2 px=floor((p+vec2(${(FW/2).toFixed(1)},${(FH/2).toFixed(1)}))*${(1280/FW).toFixed(4)});float n=hash(px+uT*vec2(17.13,31.71))+hash(px.yx+uT*vec2(7.7,3.1))-1.;
+ float s=uGain*(I+.016)*env;vec2 px=floor((p+vec2(${(FW/2).toFixed(2)},${(FH/2).toFixed(2)}))*${(1792/FW).toFixed(4)});float n=hash(px+uT*vec2(17.13,31.71))+hash(px.yx+uT*vec2(7.7,3.1))-1.;
  s=max(0.,s+uN*n*(.012+.05*sqrt(s)));float R=1.-exp(-2.5*s),G=.9*pow(max(0.,R-.82)/.18,1.6);gl_FragColor=vec4(R,G*.7+.02*R,G*.6+.03*R,1.);}`;
  const mat=()=>new THREE.ShaderMaterial({uniforms:Object.assign({uOrg:{value:new THREE.Vector2(-FW/2,-FH/2)},uSpan:{value:new THREE.Vector2(FW,FH)},uN:{value:1}},U),vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:frag});
  return {U,mat,FW,FH}})();
-// en la pantalla del ordenador, la parte central de la imagen, algo ampliada
-{const m=RING.mat(),w=LP.span,hh=w*LP.ih/LP.iw;LAP.userData.img.material=m;LAP.userData.view=()=>{m.uniforms.uOrg.value.set(LAB.cx-w/2,LAB.cy-hh/2);m.uniforms.uSpan.value.set(w,hh)}}
-function ringSync(){const U=RING.U,w=weights();U.uEps.value=LAB.eps;U.uS.value=shiftS();U.uW.value.set(w[0],w[1],w[2]);U.uC.value.set(LAB.cx,LAB.cy);LAP.userData.view()}
+// la pantalla del ordenador muestra la imagen completa de la cámara
+LAP.userData.img.material=RING.mat();
+function ringSync(){const U=RING.U,w=weights();U.uEps.value=LAB.eps;U.uS.value=shiftS();U.uW.value.set(w[0],w[1],w[2]);U.uC.value.set(LAB.cx,LAB.cy)}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
 const VW={W:[.30,.36],T:[1.46,.56]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.W[0],el:VW.W[1]}; // en el móvil en vertical el banco se mira en diagonal, desde el lado de la cámara
