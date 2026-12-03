@@ -389,7 +389,10 @@ const FIN=(()=>{
  return {rng,vnoise,scratches,smudges,panel,wear,metric,apply,dress};
 })();
 /* ================= efecto Zeeman: materiales y utilidades ================= */
-// Ejes de la escena: x a lo largo del banco óptico (la luz va hacia +x), y hacia arriba, z hacia quien mira. Todo está a su tamaño real.
+// Ejes de la escena: x a lo largo del banco óptico, y hacia arriba, z hacia quien mira. Todo está a su tamaño real.
+// Las piezas del banco se construyen con la luz hacia +x. Al montarlas, el banco entero se coloca reflejado (escala x = −1): la lámpara y el imán quedan a la derecha de quien mira de frente, como en el laboratorio,
+// y los mandos, las escalas y los rótulos siguen en la cara de delante. Las luces de la escena se reflejan igual, para que todo quede iluminado como estaba pensado.
+for(const l of[sun,fill,front])l.position.x*=-1;
 const mm=v=>v/1000; // de milímetros a metros de la escena
 // Vidrio: casi invisible de frente y más marcado en los contornos, con los reflejos del entorno por encima
 function glassMat(o={}){const a0=o.a0??.05,a1=o.a1??.5,pw=o.pw??2.4,ks=o.spec??1.3,m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(o.color||0xf1faf7).convertSRGBToLinear(),roughness:o.rough??.035,metalness:0,transparent:true,depthWrite:false,side:o.side??THREE.FrontSide,envMapIntensity:o.env??1.2,clearcoat:.5,clearcoatRoughness:.05});
@@ -408,9 +411,9 @@ const anod=finish(0x1c1e21,.42,.45),anodSoft=finish(0x26292d,.5,.3),blackPlastic
  camSilver=finish(0xd9dcdc,.36,.35),lapGrey=finish(0x3a3d42,.42,.45),lapDark=finish(0x17181b,.5,.1),holeMat=finish(0x08090a,.8),brass=finish(0xc9a24a,.3,.9);
 cabMat.u=finish(0x1b1c1f,.55);
 const AX=mm(280),BT=mm(90),COL=mm(60); // altura del eje óptico, de la cara de arriba del banco y de la columna de los jinetes
-const BP={mag:45,l1:142,et:300,l2:466,pol:566,l3:818,cam:891}; // posición de cada jinete, en milímetros desde el extremo izquierdo del banco
+const BP={mag:45,l1:142,et:300,l2:466,pol:566,l3:818,cam:891}; // posición de cada jinete, en milímetros desde el extremo del banco donde va la lámpara (el derecho, una vez colocado el banco)
 const bx=p=>mm(p-500);
-const txtMat=(w,h,draw,o={})=>new THREE.MeshStandardMaterial(Object.assign({map:canvasTex(w,h,draw),roughness:.6},o));
+const txtMat=(w,h,draw,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({map:canvasTex(w,h,draw),roughness:.6},o));m.userData.txt=true;return m};
 // placa horizontal cuyo texto se lee a lo largo de «a lo largo» y con la parte de arriba hacia «arriba» (vectores del sistema del padre)
 function setBasis(m,X,Y){const Z=X.clone().cross(Y);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));return m}
 
@@ -492,9 +495,9 @@ function makeCam(){const g=new THREE.Group();pbox(g,mm(46),mm(68),mm(68),mm(7),c
 
 /* ================= sistema magnético variable, con la lámpara de cadmio ================= */
 // Culata negra con dos imanes permanentes y dos piezas polares taladradas, enfrentadas. El mando en estrella las acerca o las separa por igual, y la lámpara queda siempre en el centro.
-// Arriba, una regla en milímetros unida a una pieza polar y un nonio unido a la otra dan la posición: es la distancia entre dos referencias de las piezas polares.
+// Arriba, una regla en milímetros unida a la pieza polar de delante y un nonio unido a la de atrás dan la posición: es la distancia entre dos referencias de las piezas polares.
 // Sistema propio: origen en el centro del entrehierro, x a lo largo del banco, z a lo largo de las piezas polares.
-const MG={x0:37,x1:53.4,g0:10.4,zV:14,turn:2}; // lecturas extremas de la escala (mm), separación de las caras polares en la mínima, sitio del cero del nonio y milímetros de escala por vuelta del mando
+const MG={x0:37,x1:53.4,g0:10.4,zV:14,turn:2}; // lecturas extremas de la escala (mm), separación de las caras polares en la mínima, sitio del cero del nonio (en z = −zV) y milímetros de escala por vuelta del mando
 const latheZ=(P,n=48)=>lathe(P,n).rotateX(Math.PI/2);
 function drawRule(x,w,h){const k=w/54;x.fillStyle='#e3e6e4';x.fillRect(0,0,w,h);x.strokeStyle='#14171a';x.fillStyle='#14171a';x.textAlign='center';x.textBaseline='alphabetic';x.font='600 '+(1.95*k)+'px '+FONT;
  for(let m=10;m<=64;m++){const X=(m-10)*k,L=m%10===0?2.5:m%5===0?2:1.45;x.lineWidth=(m%5===0?.15:.11)*k;x.beginPath();x.moveTo(X,0);x.lineTo(X,L*k);x.stroke();if(m%10===0&&m>10)x.fillText(String(m),X,4.6*k)}
@@ -509,17 +512,18 @@ function makeMagnet(){const g=new THREE.Group();pbox(g,mm(75),mm(22),mm(180),mm(
  // piezas polares: cilindros de acero taladrados; cada una lleva un brazo que sube hasta la escala
  const pm=poleSteel.clone();pm.side=THREE.DoubleSide;const h0=MG.g0/2,pole=()=>new THREE.Mesh(latheZ([[mm(3),mm(h0)],[mm(17.4),mm(h0)],[mm(19),mm(h0+1.8)],[mm(19),mm(86)],[mm(3),mm(86)],[mm(3),mm(h0)]],44),pm);
  const pF=new THREE.Group(),pR=new THREE.Group();g.add(pF,pR);pF.add(pole());const pr=pole();pr.rotation.y=Math.PI;pR.add(pr);
- pbox(pF,mm(4),mm(33),mm(8),mm(1),anodSoft,mm(16),mm(35),mm(MG.zV+4),mm(.5));pbox(pR,mm(5),mm(33),mm(6),mm(1),anodSoft,mm(11.5),mm(35),-mm(10),mm(.5));
+ pbox(pR,mm(4),mm(33),mm(8),mm(1),anodSoft,mm(16),mm(35),-mm(MG.zV+4),mm(.5));pbox(pF,mm(5),mm(33),mm(6),mm(1),anodSoft,mm(11.5),mm(35),mm(10),mm(.5));
  const rule=new THREE.Mesh(new THREE.PlaneGeometry(mm(54),mm(5)),txtMat(2592,240,drawRule,{roughness:.45,metalness:.25})),ver=new THREE.Mesh(new THREE.PlaneGeometry(mm(20),mm(4)),txtMat(1280,256,drawVernier,{roughness:.45,metalness:.25}));
- setBasis(rule,V3(0,0,1),V3(1,0,0));setBasis(ver,V3(0,0,1),V3(1,0,0));rule.position.set(mm(11.5),mm(53.3),mm(MG.zV));ver.position.set(mm(16),mm(53.3),mm(MG.zV+6));
- pbox(pR,mm(5),mm(1.6),mm(54),mm(.3),steelRod,mm(11.5),mm(52.4),mm(MG.zV),mm(.2));pbox(pF,mm(4),mm(1.6),mm(20),mm(.3),steelRod,mm(16),mm(52.4),mm(MG.zV+6),mm(.2));pR.add(rule);pF.add(ver);
+ setBasis(rule,V3(0,0,1),V3(1,0,0));setBasis(ver,V3(0,0,1),V3(1,0,0));rule.position.set(mm(11.5),mm(53.3),-mm(MG.zV));ver.position.set(mm(16),mm(53.3),-mm(MG.zV+6));
+ pbox(pF,mm(5),mm(1.6),mm(54),mm(.3),steelRod,mm(11.5),mm(52.4),-mm(MG.zV),mm(.2));pbox(pR,mm(4),mm(1.6),mm(20),mm(.3),steelRod,mm(16),mm(52.4),-mm(MG.zV+6),mm(.2));pF.add(rule);pR.add(ver);
  // punto de mira de la ventana de detalle: sobre la escala, a la altura del nonio
- const eye=new THREE.Object3D();setBasis(eye,V3(0,0,1),V3(1,0,0));eye.position.set(mm(13.5),mm(53.3),mm(MG.zV+5.5));pF.add(eye);
+ const eye=new THREE.Object3D();setBasis(eye,V3(0,0,1),V3(1,0,0));eye.position.set(mm(13.5),mm(53.3),-mm(MG.zV+5.5));pR.add(eye);
  // mando en estrella, con el taladro para mirar a lo largo del campo
  const kn=new THREE.Group(),ks=new THREE.Shape(),kh=new THREE.Path();for(let i=0;i<=72;i++){const a=i/72*2*Math.PI,r=mm(27.5+3.6*Math.cos(6*a));i?ks.lineTo(r*Math.cos(a),r*Math.sin(a)):ks.moveTo(r,0)}kh.absarc(0,0,mm(5),0,2*Math.PI,true);ks.holes.push(kh);
  kn.add(new THREE.Mesh(molding(ks,mm(20),mm(2)),blackPlastic));const hub=new THREE.Mesh(latheZ([[mm(5),-mm(14)],[mm(21),-mm(14)],[mm(21),-mm(9)],[mm(5),-mm(9)]],36),anodSoft);kn.add(hub);
  const bore=new THREE.Mesh(new THREE.CylinderGeometry(mm(5),mm(5),mm(30),20,1,true).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:0x050506,roughness:.9,side:THREE.BackSide}));kn.add(bore);
  const dot=new THREE.Mesh(new THREE.CircleGeometry(mm(2.2),16),new THREE.MeshBasicMaterial({color:0xf2f3f1}));dot.position.set(0,mm(22),mm(10.05));kn.add(dot);kn.position.z=mm(104);g.add(kn);
+ {const t=new THREE.Mesh(new THREE.CircleGeometry(mm(5.5),16),new THREE.MeshBasicMaterial({visible:false}));t.position.z=mm(9);kn.add(t)} // tapa invisible del taladro: mirando de frente a través de él, el puntero también coge el mando por el centro
  // lámpara de cadmio: caja metálica sobre una escuadra, con la ampolla que entra en el entrehierro
  const lp=new THREE.Group();g.add(lp);pbox(lp,mm(70),mm(4),mm(62),mm(1.5),lampGrey,-mm(72),-mm(34),0,mm(.6));pbox(lp,mm(4),mm(24),mm(62),mm(1.5),lampGrey,-mm(39.6),-mm(24),0,mm(.6));
  {const k=turned([[0,0],[mm(5.5),0],[mm(5.5),mm(7)],[mm(2),mm(7)],[mm(2),mm(10)],[0,mm(10)]],steelRod,16);k.rotation.z=Math.PI/2;k.position.set(-mm(41.6),-mm(24),mm(20));lp.add(k)}
@@ -532,8 +536,8 @@ function makeMagnet(){const g=new THREE.Group();pbox(g,mm(75),mm(22),mm(180),mm(
  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:canvasTex(128,128,(x,w,h)=>{const q=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);q.addColorStop(0,'rgba(215,250,255,.95)');q.addColorStop(.25,'rgba(150,232,255,.5)');q.addColorStop(.6,'rgba(110,205,255,.14)');q.addColorStop(1,'rgba(110,205,255,0)');x.clearRect(0,0,w,h);x.fillStyle=q;x.fillRect(0,0,w,h)}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));halo.scale.set(mm(46),mm(46),1);halo.position.x=-mm(4);halo.renderOrder=8;halo.userData.noFit=true;lp.add(halo);
  {const c=new THREE.Mesh(new THREE.CylinderGeometry(mm(5),mm(5),mm(12),16),blackPlastic);c.rotation.z=Math.PI/2;c.position.set(-mm(110),-mm(14),0);lp.add(c)}
  g.userData={pF,pR,kn,eye,rule,ver,lamp:lp,cab:V3(-mm(116),-mm(14),0)};return opaque(g)}
-// coloca las piezas polares y el mando en la lectura x (mm) de la escala
-function setMagnet(M,x){const d=mm((x-MG.x0)/2);M.userData.pF.position.z=d;M.userData.pR.position.z=-d;M.userData.kn.rotation.z=(x-MG.x0)/MG.turn*2*Math.PI}
+// coloca las piezas polares y el mando en la lectura x (mm) de la escala. Con el banco reflejado, este signo hace que el mando, visto de frente, gire como las agujas del reloj cuando las piezas polares se acercan
+function setMagnet(M,x){const d=mm((x-MG.x0)/2);M.userData.pF.position.z=d;M.userData.pR.position.z=-d;M.userData.kn.rotation.z=-(x-MG.x0)/MG.turn*2*Math.PI}
 
 /* ================= fuente de la lámpara ================= */
 // Caja gris con el frontal blanco enmarcado en azul: piloto verde, interruptor y la base donde se enchufa la lámpara.
@@ -564,22 +568,27 @@ function makeLaptop(){const g=new THREE.Group(),{W,D,sw,sh,iw,ih,ix,iy}=LP,T=mm(
  const bz=new THREE.Mesh(new THREE.PlaneGeometry(W-mm(6),mm(204)),lapDark);bz.position.set(0,mm(105),mm(3.05));lid.add(bz);
  const scr=new THREE.Mesh(new THREE.PlaneGeometry(sw,sh),new THREE.MeshBasicMaterial({map:canvasTex(1776,1110,drawScreen),toneMapped:false}));scr.position.set(0,mm(107),mm(3.2));lid.add(scr);
  const img=new THREE.Mesh(new THREE.PlaneGeometry(iw,ih));img.position.set(ix,mm(107)+iy,mm(3.35));lid.add(img);
- pbox(g,mm(4),mm(5),mm(12),mm(1),blackPlastic,W/2+mm(1.5),mm(9.5),-mm(40),mm(.4));g.userData={img,scr,lid,usb:V3(W/2+mm(5),mm(9.5),-mm(40))};return opaque(g)}
+ const plug=pbox(g,mm(4),mm(5),mm(12),mm(1),blackPlastic,0,mm(9.5),-mm(40),mm(.4));g.userData={img,scr,lid,plug,usb:V3(0,mm(9.5),-mm(40)),side:1};return opaque(g)}
+// el cable USB se enchufa en el costado del ordenador que queda del lado de la cámara: s = −1, el izquierdo; s = 1, el derecho
+function setPlug(L,s){L.userData.side=s;L.userData.plug.position.x=s*(LP.W/2+mm(1.5));L.userData.usb.x=s*(LP.W/2+mm(5))}
 /* ================= montaje ================= */
 const BENCH=makeBench(),MAG=makeMagnet(),L1=makeLens(50,38),ET=makeEtalon(),L2=makeLens(300,42),POL=makePol(),L3=makeLens(50,38),CAMG=makeCam(),PSU=makePS(),LAP=makeLaptop();
 // el banco y todo lo que lleva encima forman un bloque; la fuente de la lámpara y el ordenador van aparte, sobre la mesa
 const RIG=new THREE.Group();RIG.add(BENCH);for(const k in BP){const r=makeRider();r.position.set(bx(BP[k]),BT,0);RIG.add(r)}
 MAG.position.set(bx(BP.mag),AX,0);L1.position.set(bx(BP.l1),AX,0);ET.position.set(bx(BP.et),AX,0);L2.position.set(bx(BP.l2),AX,0);L3.position.set(bx(BP.l3),AX,0);CAMG.position.set(bx(BP.cam)-CAMG.userData.rx,AX,0);
 RIG.add(MAG,L1,ET,L2,POL,L3,CAMG);SC.add(RIG,PSU,LAP);
+// El banco se coloca reflejado: la lámpara y el imán, a la derecha. Los rótulos se dibujan al revés en su textura para que, reflejados, se lean bien.
+RIG.traverse(o=>{if(o.isMesh&&o.material.userData.txt){o.material.map.repeat.x=-1;o.material.map.offset.x=1}});
+RIG.scale.x=-1;
 // el polarizador tiene dos sitios: en su jinete, en el camino de la luz, o tumbado en la mesa, delante del banco
 const POLP={in:{p:V3(bx(BP.pol),AX,0),q:new THREE.Quaternion()},out:{p:V3(),q:new THREE.Quaternion()}};
 const polOutQ=a=>POLP.out.q.setFromEuler(new THREE.Euler(0,a,Math.PI/2,'YXZ')); // tumbado, con el vástago apuntando hacia donde convenga en cada disposición
 const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que ancha (móvil en vertical)
 let TALL=TALL0();
 // Sitio del banco, de la fuente, del ordenador ([x, z, giro]) y del polarizador cuando está fuera del banco ([x, z]).
-// El banco va detrás, a lo ancho; delante quedan la fuente de la lámpara, a la izquierda, y el ordenador, cerca de la cámara: así nada alarga el montaje hacia los lados y el banco se ve lo más grande posible.
-// W: para ventanas muy apaisadas, con la fuente a la izquierda del banco. T: móvil en vertical.
-const LAYS={S:{rig:[0,-.10,0],psu:[-.40,.27,0],lap:[.20,.30,.2],pol:[-.13,.26,-.35]},W:{rig:[.13,-.06,0],psu:[-.52,-.02,0],lap:[.30,.31,.2],pol:[-.02,.24,-.35]},T:{rig:[0,0,0],psu:[-.20,.34,1.25],lap:[.30,.30,1.25],pol:[.17,-.135,3.1416]}};
+// El banco va detrás, a lo ancho; delante quedan la fuente de la lámpara, a la derecha, y el ordenador, a la izquierda, cerca de la cámara: así nada alarga el montaje hacia los lados y el banco se ve lo más grande posible.
+// W: para ventanas muy apaisadas, con la fuente a la derecha del banco, algo adelantada para que la lámpara no quede encima. T: móvil en vertical.
+const LAYS={S:{rig:[0,-.10,0],psu:[.40,.27,0],lap:[-.20,.30,.2],pol:[.13,.26,-.35]},W:{rig:[-.13,-.06,0],psu:[.52,.12,0],lap:[-.30,.27,.2],pol:[.02,.24,-.35]},T:{rig:[0,0,0],psu:[.28,.34,1.25],lap:[-.24,.34,1.25],pol:[.03,.115,0]}};
 let LK=TALL?'T':'S',LAY=LAYS[LK];
 function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
 
@@ -587,18 +596,19 @@ function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
 const CB={lamp:cable('k'),usb:cable('u')},wp=(o,v)=>o.localToWorld(v.clone());
 const ferr=new THREE.Mesh(new THREE.CylinderGeometry(mm(5.2),mm(5.2),mm(17),16),blackPlastic);ferr.castShadow=true;SC.add(ferr);
 function plumb(){SC.updateMatrixWorld(true);
- // de la lámpara a su fuente: sale hacia la izquierda, baja a la mesa más allá del extremo del banco y llega al frontal de la fuente
- {const A=wp(MAG,MAG.userData.cab),B=wp(PSU,PSU.userData.out),n=V3(0,0,1).transformDirection(PSU.matrixWorld),pts=[A.clone().add(V3(.012,0,0)),A.clone().add(V3(-.022,-.004,0)),A.clone().add(V3(-.058,-.07,.004))];
-  if(LK==='W'){pts.push(V3(A.x-.07,.09,A.z+.03),V3(A.x-.05,.005,A.z+.12),V3(B.x+.07,.005,B.z+.075),V3(B.x+.014,.02,B.z+.06))}
-  else{const L=(x,z)=>PSU.localToWorld(V3(x,0,z)).setY(.005),xr=.115,zb=-.122,zf=.118,D=V3(A.x-.045,.005,A.z+.11),Pb=L(xr-.03,zb-.045),xf=RIG.position.x+bx(130),zc=RIG.position.z+.158; // rodea la fuente por detrás y por su costado derecho
-   pts.push(V3(A.x-.064,.10,A.z+.03),D);if((D.x-xf)*(Pb.x-xf)<0&&D.z+(Pb.z-D.z)*(xf-D.x)/(Pb.x-D.x)<zc)pts.push(V3(xf,.005,zc)); // sin pisar el travesaño del banco
-   pts.push(Pb,L(xr+.034,zb+.03),L(xr+.036,zf-.03),L(xr+.012,zf+.055),B.clone().addScaledVector(n,.062).add(V3(0,-.016,0)).addScaledVector(V3(1,0,0).transformDirection(PSU.matrixWorld),.016))}
-  pts.push(B.clone().addScaledVector(n,.032),B.clone().addScaledVector(n,-.008));setTube(CB.lamp,pts,.0031)}
- // de la cámara al ordenador: cuelga por delante del banco, con su núcleo de ferrita, y entra por el costado derecho
- {const A=wp(CAMG,CAMG.userData.usb),B=wp(LAP,LAP.userData.usb),d=V3(1,0,0).transformDirection(LAP.matrixWorld),F=V3(A.x+.05,A.y-.062,A.z+.022),pts=[A.clone().add(V3(-.006,0,0)),A.clone().add(V3(.02,-.003,0)),F,V3(A.x+.062,.11,A.z+.075),V3(A.x+.05,.004,A.z+.15),B.clone().addScaledVector(d,.09).setY(.004).add(V3(0,0,-.07)),B.clone().addScaledVector(d,.05).setY(.004),B.clone().addScaledVector(d,.016),B.clone().addScaledVector(d,-.006)];
-  setTube(CB.usb,pts,.0019);ferr.position.copy(F);ferr.quaternion.setFromUnitVectors(V3(0,1,0),V3(.012,-.062,.022).normalize())}}
+ // de la lámpara a su fuente: sale hacia la derecha, baja a la mesa más allá del extremo del banco y entra por el frontal de la fuente, bordeándola por su costado derecho solo en el tramo que haga falta
+ {const A=wp(MAG,MAG.userData.cab),B=wp(PSU,PSU.userData.out),n=V3(0,0,1).transformDirection(PSU.matrixWorld),L=(x,z)=>PSU.localToWorld(V3(x,0,z)).setY(.005),xr=.115,zb=-.122,zf=.118;
+  const W=LK==='W',D=W?V3(A.x+.09,.005,A.z+.015):V3(A.x+.045,.005,A.z+.11),q=PSU.worldToLocal(D.clone()); // W: la fuente queda delante de la lámpara y el cable llega a la mesa por detrás de ella
+  const pts=[A.clone().add(V3(-.012,0,0)),A.clone().add(V3(.022,-.004,0)),A.clone().add(V3(.058,-.07,.004)),W?V3(A.x+.082,.10,A.z+.012):V3(A.x+.064,.10,A.z+.03),D];
+  if(q.z<zb-.02){if(q.x<xr+.02)pts.push(L(xr-.01,zb-.05));pts.push(L(xr+.04,zb+.02))}if(q.z<zf-.08)pts.push(L(xr+.036,zf-.03));
+  pts.push(L(xr+.012,zf+.055),B.clone().addScaledVector(n,.062).add(V3(0,-.016,0)).addScaledVector(V3(1,0,0).transformDirection(PSU.matrixWorld),.016),B.clone().addScaledVector(n,.032),B.clone().addScaledVector(n,-.008));setTube(CB.lamp,pts,.0031)}
+ // de la cámara al ordenador: cuelga por delante del banco, con su núcleo de ferrita, y llega por la mesa al costado del ordenador que mira hacia la cámara
+ {const A=wp(CAMG,CAMG.userData.usb),B=wp(LAP,LAP.userData.usb),d=V3(LAP.userData.side,0,0).transformDirection(LAP.matrixWorld),F=V3(A.x-.05,A.y-.062,A.z+.022),pts=[A.clone().add(V3(.006,0,0)),A.clone().add(V3(-.02,-.003,0)),F,V3(A.x-.062,.11,A.z+.075)];
+  if(LK==='T')pts.push(V3(A.x-.045,.004,A.z+.17),B.clone().addScaledVector(d,.055).setY(.004)); // el ordenador da el costado al banco: el cable pasa por delante del travesaño y entra de frente
+  else pts.push(V3(A.x-.05,.004,A.z+.15),B.clone().addScaledVector(d,.09).setY(.004).add(V3(0,0,-.07)),B.clone().addScaledVector(d,.05).setY(.004));
+  pts.push(B.clone().addScaledVector(d,.016),B.clone().addScaledVector(d,-.006));setTube(CB.usb,pts,.0019);ferr.position.copy(F);ferr.quaternion.setFromUnitVectors(V3(0,1,0),V3(-.012,-.062,.022).normalize())}}
 // coloca el banco, la fuente y el ordenador en su sitio y tiende los cables
-function applyLayout(k){LK=k||LK;LAY=LAYS[LK];put(RIG,LAY.rig);put(PSU,LAY.psu);put(LAP,LAY.lap);RIG.updateMatrixWorld(true);polOutQ(LAY.pol[2]||0);POLP.out.p.copy(RIG.worldToLocal(V3(LAY.pol[0],mm(5.2),LAY.pol[1])));if(!polAnim)polPose(S.pol?1:0);plumb();
+function applyLayout(k){LK=k||LK;LAY=LAYS[LK];put(RIG,LAY.rig);put(PSU,LAY.psu);put(LAP,LAY.lap);setPlug(LAP,LK==='T'?1:-1);RIG.updateMatrixWorld(true);polOutQ(LAY.pol[2]||0);POLP.out.p.copy(RIG.worldToLocal(V3(LAY.pol[0],mm(5.2),LAY.pol[1])));if(!polAnim)polPose(S.pol?1:0);plumb();
  // el polarizador cuenta para el encuadre en sus dos sitios, para que al ponerlo o quitarlo no cambie nada
  DESK.pts=null;DESK.res=null;DESK.extra.length=0;for(const k of['in','out'])for(let i=0;i<10;i++){const a=i/10*2*Math.PI;DESK.extra.push(RIG.localToWorld(V3(0,Math.cos(a)*mm(52),Math.sin(a)*mm(52)).applyQuaternion(POLP[k].q).add(POLP[k].p)))}
  DESK.extra.push(RIG.localToWorld(V3(0,-mm(165),0).applyQuaternion(POLP.out.q).add(POLP.out.p)));R3.shadowMap.needsUpdate=true;invalidate()}
@@ -658,7 +668,7 @@ LAP.userData.img.material=RING.mat();
 function ringSync(){const U=RING.U,w=weights();U.uEps.value=LAB.eps;U.uS.value=shiftS();U.uW.value.set(w[0],w[1],w[2]);U.uC.value.set(LAB.cx,LAB.cy)}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const VW={W:[.30,.36],T:[1.46,.56]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.W[0],el:VW.W[1]}; // en el móvil en vertical el banco se mira en diagonal, desde el lado de la cámara
+const VW={W:[.30,.36],T:[1.46,.56]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.W[0],el:VW.W[1]}; // en el móvil en vertical el banco se mira en diagonal, desde el lado del imán
 let az,el,dist;const TG=V3();
 let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
@@ -741,7 +751,7 @@ function insLayout(){const W=box.clientWidth,w=Math.round(TALL?Math.min(200,.52*
 const ICAM=new THREE.OrthographicCamera(-1,1,1,-1,.003,.4),IX=V3(),IU=V3(),IN=V3(),IC=V3(),QCAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1),QS=new THREE.Scene(),QM=RING.mat();QS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),QM));
 function rectIn(el,br,b){const r=el.getBoundingClientRect();return {x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // la escala del imán, mirada desde arriba, en el hueco de un elemento de la página
-function drawEye(el,br,b){const q=rectIn(el,br,b);if(q.w<30||q.h<14)return;const e=MAG.userData.eye.matrixWorld.elements;IX.set(e[0],e[1],e[2]).normalize();IU.set(e[4],e[5],e[6]).normalize();IN.set(e[8],e[9],e[10]).normalize();IC.set(e[12],e[13],e[14]);
+function drawEye(el,br,b){const q=rectIn(el,br,b);if(q.w<30||q.h<14)return;const e=MAG.userData.eye.matrixWorld.elements;IU.set(e[4],e[5],e[6]).normalize();IN.set(e[8],e[9],e[10]).normalize();IX.crossVectors(IU,IN);IC.set(e[12],e[13],e[14]); // IX: hacia la derecha de la ventana
  const Z=el._z||1,hw=EYE.hw/Z,hh=hw*q.h/q.w;IC.addScaledVector(IX,(el._px||0)*2*EYE.hw).addScaledVector(IU,-(el._py||0)*2*EYE.hw*q.h/q.w);
  ICAM.left=-hw;ICAM.right=hw;ICAM.top=hh;ICAM.bottom=-hh;ICAM.updateProjectionMatrix();ICAM.up.copy(IU);ICAM.position.copy(IC).addScaledVector(IN,.15);ICAM.lookAt(IC);ICAM.updateMatrixWorld();
  const vy=box.clientHeight-q.y-q.h;R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();R3.render(SC,ICAM)}
@@ -789,7 +799,7 @@ box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(
  const nd=Math.max(.03,Math.min(6,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
 box.addEventListener('dblclick',e=>{setRay(e);const hs=ray.intersectObjects(SC.children,true).filter(q=>q.object.isMesh&&q.object.visible&&!q.object.material.isShadowMaterial&&!q.object.userData.aug&&!q.object.userData.noFit&&q.object.material.visible!==false&&q.object.material.blending!==THREE.MultiplyBlending),h=hs[0];if(!h)return;
  const k=h.object.userData.k;if(k==='knob'||k==='scr')return;
- if(k==='mag'){zoomTo('mag',MAG.getWorldPosition(V3()).add(V3(0,.012,0)),.6,RIG.rotation.y+.75,.42);return} // al imán, desde delante y algo de lado, para ver la lámpara entre las piezas polares y la escala
+ if(k==='mag'){zoomTo('mag',MAG.getWorldPosition(V3()).add(V3(0,.012,0)),.6,RIG.rotation.y-.75,.42);return} // al imán, desde delante y algo de lado, para ver la lámpara entre las piezas polares y la escala
  zoomTo('pt',h.point,Math.max(.3,dist*.5))});
 function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('ptr',k==='scr');box.classList.toggle('grab',k==='knob'||(k==='pol'&&S.pol))}
 
