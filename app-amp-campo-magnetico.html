@@ -884,8 +884,8 @@ function applyState(){AMM.on=S.m[0].on;AMM.dial=S.m[0].dial;drawPSU(PL);drawKnob
 /* ================= física ================= */
 // Integrales elípticas completas K y E, por la media aritmético-geométrica
 function ellKE(m){let a=1,b=Math.sqrt(1-m),c=Math.sqrt(m),s=m/2,p=1;for(let i=0;i<14&&Math.abs(c)>1e-15;i++){const an=(a+b)/2;c=(a-b)/2;b=Math.sqrt(a*b);a=an;p*=2;s+=p*c*c/2}const K=Math.PI/(2*a);return [K,K*(1-s)]}
-// Campo de una espira de radio R por la que pasa 1 A, en el punto (z, ρ): [Bz, Bρ] en teslas
-function loopB(R,z,r){const a2=(R+r)*(R+r)+z*z,b2=(R-r)*(R-r)+z*z,[K,E]=ellKE(4*R*r/a2),C=MU0/(2*Math.PI*Math.sqrt(a2));return [C*(K+(R*R-r*r-z*z)/b2*E),r<1e-7?0:C*z/r*(-K+(R*R+r*r+z*z)/b2*E)]}
+// Campo de una espira de radio R por la que pasa 1 A, en el punto (z, ρ): [Bz, Bρ] en teslas. A menos de WCORE del hilo (la sonda puede cruzar el devanado) el campo no crece más, como en un haz de hilos de ese grosor
+function loopB(R,z,r){const a2=(R+r)*(R+r)+z*z,b2=Math.max(WCORE*WCORE,(R-r)*(R-r)+z*z),[K,E]=ellKE(1-b2/a2),C=MU0/(2*Math.PI*Math.sqrt(a2));return [C*(K+(R*R-r*r-z*z)/b2*E),r<1e-7?0:C*z/r*(-K+(R*R+r*r+z*z)/b2*E)]}
 // La bobina: sus N vueltas repartidas por la sección del devanado
 function coilB(z,r,I){let bz=0,br=0;const a=Math.abs(r),sg=r<0?-1:1;for(const dR of[-.006,0,.006])for(const dz of[-.0073,0,.0073]){const b=loopB(RC+dR,z-dz,a);bz+=b[0];br+=b[1]}return [bz*NV*I/9,sg*br*NV*I/9]} // ρ con signo: al otro lado del eje, la componente a lo largo de ρ cambia de signo
 const current=()=>S.L.on?Math.min(S.L.u[1],S.L.u[0]/(RCOIL+RSER)):0;
@@ -908,9 +908,9 @@ function measure(force){const I=current();
 function refresh(){measure()}
 
 /* ================= la sonda: dónde puede estar ================= */
-// Con la sonda atravesada, la varilla chocaría con el devanado si la punta estuviera a menos de 2 cm del plano de la bobina (salvo por fuera de ella); a lo largo del eje, solo estorba el propio devanado.
-const zmin=(r,ori)=>Math.abs(Math.abs(r)-20)<1.5?2:0, // la punta no puede estar dentro del devanado; la sonda atravesada sí puede cruzarlo con la varilla (en z < 2 cm): es una licencia de la simulación
-clampP=(z,r,ori)=>{r=Math.max(RMIN,Math.min(RMAX,r));return {z:Math.max(zmin(r,ori),Math.min(ZMAX,z)),r}},snapP=(z,r,ori)=>clampP(Math.round(z/PSTEP)*PSTEP,Math.round(r/PSTEP)*PSTEP,ori); // la sonda va a cualquier punto de la rejilla, en z y en ρ por separado, de media en media división; los puntos marcados (los del eje y los círculos) son los que pide la ficha
+// La sonda va a cualquier punto de la rejilla, también a z = 0 sobre el devanado: allí la punta o la varilla lo atraviesan, una licencia de la simulación para que se pueda medir en todos los puntos.
+const WCORE=.003, // m: grosor efectivo de cada uno de los nueve hilos con los que se reparte el devanado en el cálculo del campo
+clampP=(z,r,ori)=>({z:Math.max(0,Math.min(ZMAX,z)),r:Math.max(RMIN,Math.min(RMAX,r))}),snapP=(z,r,ori)=>clampP(Math.round(z/PSTEP)*PSTEP,Math.round(r/PSTEP)*PSTEP,ori); // la sonda va a cualquier punto de la rejilla, en z y en ρ por separado, de media en media división; los puntos marcados (los del eje y los círculos) son los que pide la ficha
 const PSTEP=.5; // cm: con el ratón la sonda se arrastra libre y al soltarla queda en la media división más cercana; los deslizadores del móvil van de 0,5 en 0,5 cm
 function setP(z,r,snap){S.p=snap?snapP(z,r,S.ori):clampP(z,r,S.ori);invalidate();try{mcSync()}catch(e){}} // los rótulos de z y ρ del móvil siguen a la sonda, también al arrastrarla
 function setOri(o){S.ori=o;S.p=snapP(S.p.z,S.p.r,o);tabs();invalidate()}
