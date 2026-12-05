@@ -910,8 +910,8 @@ function refresh(){measure()}
 /* ================= la sonda: dónde puede estar ================= */
 // Con la sonda atravesada, la varilla chocaría con el devanado si la punta estuviera a menos de 2 cm del plano de la bobina (salvo por fuera de ella); a lo largo del eje, solo estorba el propio devanado.
 const zmin=(r,ori)=>Math.abs(Math.abs(r)-20)<1.5?2:0, // la punta no puede estar dentro del devanado; la sonda atravesada sí puede cruzarlo con la varilla (en z < 2 cm): es una licencia de la simulación
-clampP=(z,r,ori)=>{r=Math.max(RMIN,Math.min(RMAX,r));return {z:Math.max(zmin(r,ori),Math.min(ZMAX,z)),r}},snapP=(z,r,ori)=>{let b=null,d=1e9;for(const [pz,pr] of SPOTS)if(pz>=zmin(pr,ori)){const q=(pz-z)**2+(pr-r)**2;if(q<d){d=q;b={z:pz,r:pr}}}return b}; // la sonda solo se para en los puntos marcados en la rejilla (los del eje y los círculos)
-const SPOTS=[...Array.from({length:ZMAX+1},(_,z)=>[z,0]),...FPTS];
+clampP=(z,r,ori)=>{r=Math.max(RMIN,Math.min(RMAX,r));return {z:Math.max(zmin(r,ori),Math.min(ZMAX,z)),r}},snapP=(z,r,ori)=>clampP(Math.round(z/PSTEP)*PSTEP,Math.round(r/PSTEP)*PSTEP,ori); // la sonda va a cualquier punto de la rejilla, en z y en ρ por separado, de media en media división; los puntos marcados (los del eje y los círculos) son los que pide la ficha
+const PSTEP=.5; // cm: con el ratón la sonda se arrastra libre y al soltarla queda en la media división más cercana; los deslizadores del móvil van de 0,5 en 0,5 cm
 function setP(z,r,snap){S.p=snap?snapP(z,r,S.ori):clampP(z,r,S.ori);invalidate();try{mcSync()}catch(e){}} // los rótulos de z y ρ del móvil siguen a la sonda, también al arrastrarla
 function setOri(o){S.ori=o;S.p=snapP(S.p.z,S.p.r,o);tabs();invalidate()}
 function placeProbe(){PROBE.position.set(LZ(VIS.z/100),YC,LR(VIS.r/100));PROBE.rotation.y=VIS.th;markAt(VIS.z,VIS.r);PROBE.updateMatrixWorld(true);wireProbe();R3.shadowMap.needsUpdate=true}
@@ -1039,7 +1039,7 @@ box.addEventListener('pointermove',e=>{
  if(mode==='orbit'){az-=(e.clientX-(down.px??down.x))*.008;el=Math.max(.03,Math.min(1.45,el+(e.clientY-(down.py??down.y))*.006));down.px=e.clientX;down.py=e.clientY;invalidate()}
  else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
 function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
- if(mode==='probe'){grab=null;setP(S.p.z,S.p.r,true)} // al soltar, al punto de la rejilla más cercano
+ if(mode==='probe'){grab=null;setP(S.p.z,S.p.r,true)} // al soltar, a la media división más cercana
  else if(down&&down.grid&&!down.moved&&e.type==='pointerup'){setRay(e);if(ray.ray.intersectPlane(PLT,tmpV)){const q=labOf(tmpV);if(q.z>-.6&&q.z<ZMAX+.6&&q.r>RMIN-.6&&q.r<RMAX+.6)setP(q.z,q.r,true)}} // un toque en la rejilla lleva la punta a ese punto
  mode=null;down=null;ctl=null;box.classList.remove('dragging')}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
@@ -1232,7 +1232,7 @@ function mcSync(){for(const f of MC)f()}
 $('#mfBack').onclick=()=>meterBack();addEventListener('keydown',e=>{if(e.key==='Escape')meterBack()});addEventListener('popstate',()=>{if(MF)meterBack(true)});
 
 $('#gbtn').onclick=()=>{if(PM()){document.documentElement.style.setProperty('--gtop',$('header').getBoundingClientRect().bottom+'px');document.body.classList.toggle('guide');return}const h=document.body.classList.toggle('noside');$('#gbtn').innerHTML='<span>'+(h?'Mostrar':'Ocultar')+' </span>guía'};
-mcSlider('<i>z</i>',0,ZMAX,1,1,()=>S.p.z,v=>setP(v,S.p.r,true),null,v=>(Math.round(v*10)/10).toString().replace('.',',')+' cm');mcSlider('<i>ρ</i>',RMIN,RMAX,1,1,()=>S.p.r,v=>setP(S.p.z,v,true),null,v=>(Math.round(v*10)/10).toString().replace('.',',')+' cm');
+mcSlider('<i>z</i>',0,ZMAX,PSTEP,PSTEP,()=>S.p.z,v=>setP(v,S.p.r,true),null,v=>(Math.round(v*10)/10).toString().replace('.',',')+' cm');mcSlider('<i>ρ</i>',RMIN,RMAX,PSTEP,PSTEP,()=>S.p.r,v=>setP(S.p.z,v,true),null,v=>(Math.round(v*10)/10).toString().replace('.',',')+' cm');
 mcSlider('Corriente',0,PL.K[1].max,.01,.01,()=>S.L.u[1],v=>setSup(PL,1,v),PL.kn[1]);mcSlider('Cero',-.5,.5,.002,.01,()=>S.tm.zero,v=>setZero(v),TM.kn[1]);
 drawTeslaFace();wirePower();
 for(const o of[TM.root,PL.root,AMM.root,COIL,GRID,LBL.A,LBL.T0])bbAdd(o);for(const [z,r,th] of[[20,RMIN,Math.PI],[20,RMAX,Math.PI],[0,RMAX,Math.PI],[2,RMAX,.5*Math.PI],[20,12,.5*Math.PI]]){PROBE.position.set(LZ(z/100),YC,LR(r/100));PROBE.rotation.y=th;bbAdd(PROBE);deskCorners(PROBE,DESK.extra)}
