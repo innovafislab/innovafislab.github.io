@@ -933,7 +933,7 @@ function measure(force){MAINS=Math.max(.996,Math.min(1.004,MAINS+(Math.random()-
 function refresh(){measure()}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const V0=()=>TALL?{az:-.10,el:1.08}:{az:-.24,el:.70}; // con el montaje en profundidad (móvil en vertical), más desde arriba
+const V0=()=>TALL?{az:-.10,el:.62}:{az:-.24,el:.70}; // también en el móvil en vertical, en perspectiva (unos 35°) y no desde arriba
 let az,el,dist;const TG=V3();
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
 /* En el portátil, los mandos del móvil van en un panel en una esquina de la escena. El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje y los rótulos de la mesa) y deja libres las esquinas de los botones y del panel: el montaje sale lo más grande que cabe. */
