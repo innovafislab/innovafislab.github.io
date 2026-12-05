@@ -649,7 +649,10 @@ const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que anch
 let TALL=TALL0(),HX=0,HZ=0;
 // sitio de cada aparato en las dos disposiciones: [x, z] y, donde lo hay, giro hacia quien mira
 const LAYS={W:{hh:[0,0],psu:[-.60,-.26,.42],dmm:[-.44,.40,.30],tm:[.50,-.30,-.28],rh:[.15,.44]},
-            T:{hh:[-.14,0],psu:[-.21,-.54,.12],dmm:[-.30,.52,.18],tm:[.20,-.54,-.12],rh:[.25,.45]}};
+            T:{hh:[-.06,-.42],psu:[-.39,.15,.15],dmm:[-.37,.74,.12],tm:[.34,.12,-.25],rh:[-.11,.66,Math.PI]}};
+// T (móvil en vertical), en filas que se ven sin taparse con la cámara a unos 35°: al fondo las bobinas con la sonda a su derecha; en medio, la fuente a la izquierda y el teslámetro a la derecha;
+// delante, el amperímetro a la izquierda y, en el centro, el reóstato a lo largo, con los bornes hacia las bobinas. Abajo a la derecha queda libre la esquina del detalle de la brújula.
+// rh: [x, z] y, si se da, el giro (por defecto, a lo ancho con los bornes a la izquierda)
 let LAY=LAYS[TALL?'T':'W'];
 
 /* ================= reóstato de cursor ================= */
@@ -958,19 +961,25 @@ function wireAll(){SC.updateMatrixWorld(true);const [AX,AZ,AY]=LAY.dmm,c=Math.co
   route(CB.P,jp,AMM.jack(J),[P0,[A1[0]-.005,(P0[1]+A1[1])/2],A1,A2,DL(jx-.045,.180),DL(jx,.115)],{d0:[nx-rx*.5,nz-rz*.5],a2:.03,d1:dA(.45,-1),b1:.05,b2:.045})}
  // amarillo: del COM, por delante, al cursor del reóstato
  {const w=RHE.sock('w'),W1=TALL?[w.p.x+w.n.x*.09,w.p.z+w.n.z*.09+.07]:[w.p.x+w.n.x*.105,w.p.z+w.n.z*.105+.045];
-  route(CB.M,AMM.jack('COM'),w,[DL(.0174,.115),TALL?DL(.085,.150):DL(.080,.156),W1],{d0:dA(0,1),a1:.055,a2:.04,d1:TALL?[.4,-.92]:[.9,-.35],b1:.06,b2:.05})}
+  if(TALL){const X=(AMM.root.position.x+.113*Math.cos(LAY.dmm[2])+RHE.g.position.x-.058)/2;route(CB.M,AMM.jack('COM'),w,[DL(.0174,.115),[X,w.p.z+.42],[X,w.p.z+.02],[w.p.x-.035,w.p.z-.075]],{d0:dA(0,1),a1:.055,a2:.04,d1:[-w.n.x,-w.n.z],b1:.06,b2:.05})}
+  else route(CB.M,AMM.jack('COM'),w,[DL(.0174,.115),DL(.080,.156),W1],{d0:dA(0,1),a1:.055,a2:.04,d1:[.9,-.35],b1:.06,b2:.05})}
  // negro: del extremo del reóstato al borne 2 de la bobina derecha, por fuera del puente
  {const e=RHE.sock('e'),j=HH.R.jack(2),E1=[e.p.x+e.n.x*.045,e.p.z-.04],J1=[j.p.x+.06,j.p.z-.012];
-  route(CB.Q,e,j,[E1,[E1[0]+.015,E1[1]-.09],[j.p.x+.125,j.p.z+.13],[j.p.x+.115,j.p.z-.03],J1],{d0:[.15,-.99],a1:.03,a2:.03,d1:[-1,.25],b1:.035,b2:.035})}
+  if(TALL)route(CB.Q,e,j,[[e.p.x+.012,e.p.z-.07],[e.p.x+.05,e.p.z-.30],[j.p.x-.03,j.p.z+.34],[j.p.x+.07,j.p.z+.085],J1],{d0:[.05,-1],a1:.03,a2:.03,d1:[-1,.25],b1:.035,b2:.035});
+  else route(CB.Q,e,j,[E1,[E1[0]+.015,E1[1]-.09],[j.p.x+.125,j.p.z+.13],[j.p.x+.115,j.p.z-.03],J1],{d0:[.15,-.99],a1:.03,a2:.03,d1:[-1,.25],b1:.035,b2:.035})}
  // verde: puente entre los bornes 1, por delante de la base
  {const a=HH.R.jack(1),b=HH.L.jack(1),zf=HZ+.262;
   route(CB.J,a,b,[[a.p.x+.07,a.p.z+.028],[HX+.150,zf-.012],[HX,zf],[HX-.150,zf-.012],[b.p.x-.07,b.p.z+.028]],{d0:[.55,.83],a1:.035,a2:.03,d1:[.55,-.83],b1:.035,b2:.03})}
  // azul: del borne 2 de la bobina izquierda al − de la fuente
  {const a=HH.L.jack(2),Pn=[jn.p.x+nx*.10+rx*.03,jn.p.z+nz*.10+rz*.03],A0=[a.p.x-.07,a.p.z-.02];
-  route(CB.N,a,jn,[A0,[(A0[0]+Pn[0])/2+nx*.03,(A0[1]+Pn[1])/2+nz*.03],Pn],{d0:[-.85,-.5],a1:.035,a2:.03,d1:[-nx,-nz],b1:.05,b2:.04})}
+  if(TALL){const C=(x,z)=>[PL.root.position.x+x*Math.cos(LAY.psu[2])+z*Math.sin(LAY.psu[2]),PL.root.position.z-x*Math.sin(LAY.psu[2])+z*Math.cos(LAY.psu[2])],P2=[jn.p.x+nx*.10-rx*.03,jn.p.z+nz*.10-rz*.03];
+   route(CB.N,a,jn,[A0,C(-.13,-.37),C(-.235,-.18),C(-.225,.10),[P2[0]-.06,P2[1]+.01],P2],{d0:[-.85,-.5],a1:.035,a2:.03,d1:[-nx,-nz],b1:.05,b2:.04})}
+  else route(CB.N,a,jn,[A0,[(A0[0]+Pn[0])/2+nx*.03,(A0[1]+Pn[1])/2+nz*.03],Pn],{d0:[-.85,-.5],a1:.035,a2:.03,d1:[-nx,-nz],b1:.05,b2:.04})}
 }
 // Cable de la sonda: cae del mango a la mesa y va, por detrás del pie, hasta la toma del teslámetro.
 function wireProbe(){PROBE.updateMatrixWorld(true);const a=PROBE.jack(),b=TM.jack(),L0=[a.p.x+.105,a.p.z-.02],P1=[b.p.x+b.n.x*.115,b.p.z+b.n.z*.115],dx=P1[0]-L0[0],dz=P1[1]-L0[1],l=Math.hypot(dx,dz)||1;
+ if(TALL){const T=LAY.tm,C=(x,z)=>[T[0]+x*Math.cos(T[2])+z*Math.sin(T[2]),T[1]-x*Math.sin(T[2])+z*Math.cos(T[2])];
+  route(CB.S,a,b,[L0,C(.05,-.38),C(-.245,-.33),C(-.25,-.04),P1],{d0:[.8,-.6],a1:.08,a2:.05,d1:[-b.n.x,-b.n.z],b1:.06,b2:.05,r:.0030});return}
  route(CB.S,a,b,[L0,[L0[0]+dx*.42+dz/l*.05,L0[1]+dz*.42-dx/l*.05-.03],P1],{d0:[.8,-.6],a1:.08,a2:.05,d1:[-b.n.x,-b.n.z],b1:.06,b2:.05,r:.0030})}
 const LBL={A:floorLabel(0,0,'INTENSIDAD','I, por las bobinas',.215,.041),T:floorLabel(0,0,'CAMPO DE LAS BOBINAS','B_H_, en militeslas',.27,.045)};
 // lleva la clavija del cable de la fuente al borne elegido del amperímetro
@@ -981,7 +990,7 @@ function hullPts(root,out){let best=null,bv=0;root.updateMatrixWorld(true);root.
 // coloca cada aparato en su sitio de la disposición elegida y tiende los cables
 function applyLayout(){LAY=LAYS[TALL?'T':'W'];HX=LAY.hh[0];HZ=LAY.hh[1];HH.position.set(HX,0,HZ);
  const P=LAY.psu,A=LAY.dmm,T=LAY.tm;PL.root.position.set(P[0],0,P[1]);PL.root.rotation.y=P[2];AMM.root.position.set(A[0],0,A[1]);AMM.root.rotation.y=A[2];TM.root.position.set(T[0],0,T[1]);TM.root.rotation.y=T[2];
- RHE.g.position.set(LAY.rh[0],0,LAY.rh[1]);RHE.g.rotation.y=-Math.PI/2;
+ RHE.g.position.set(LAY.rh[0],0,LAY.rh[1]);RHE.g.rotation.y=LAY.rh[2]??-Math.PI/2;
  LBL.A.position.set(A[0]+.248*Math.sin(A[2]),.0007,A[1]+.248*Math.cos(A[2]));LBL.A.rotation.z=A[2];LBL.T.position.set(T[0]+.145*Math.sin(T[2]),.0007,T[1]+.145*Math.cos(T[2]));LBL.T.rotation.z=T[2];
  if(AUG.ok)AUG.G.position.set(HX,0,HZ);
  placeAll();placeJack();wireAll();wireProbe();
@@ -1067,7 +1076,7 @@ function needleStep(dt){const [b1,b2]=needleField(),eq=Math.atan2(b2,b1),kB=Math
 
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const V0=()=>TALL?{az:-.12,el:.62}:{az:-.28,el:.66}; // también en el móvil en vertical, en perspectiva (unos 35°) y no desde arriba
+const V0=()=>TALL?{az:-.12,el:.62+.10*Math.min(1,Math.max(0,(.88-box.clientWidth/Math.max(1,box.clientHeight))/.2))}:{az:-.28,el:.66}; // también en el móvil en vertical, en perspectiva (unos 35°; algo más alta, hasta 41°, en las pantallas más alargadas, para que el montaje llene el alto) y no desde arriba
 let az,el,dist;const TG=V3();
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
 /* En el portátil, los mandos del móvil van en un panel en una esquina de la escena. El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje y los rótulos de la mesa) y deja libres las esquinas de los botones y del panel: el montaje sale lo más grande que cabe. */
@@ -1084,7 +1093,8 @@ function deskCorners(root,out){root.updateMatrixWorld(true);const M=new THREE.Ma
 // esquinas de la escena ocupadas por botones y panel, en coordenadas de pantalla (−1…1): el montaje no entra en ellas
 // esquinas de la escena ocupadas por los botones, el panel de mandos y el detalle de la brújula, en coordenadas de pantalla (−1…1): el montaje no entra en ellas
 function deskZones(br){const Z=[],W=br.width,H=br.height,m=9,add=els=>{let l=1e9,r=-1e9,t=1e9,b=-1e9;for(const e of els){if(!e)continue;const q=e.getBoundingClientRect();if(!q.width||!q.height)continue;l=Math.min(l,q.left);r=Math.max(r,q.right);t=Math.min(t,q.top);b=Math.max(b,q.bottom)}if(r<l)return;
-  const sx=(l+r)/2-br.left<W/2?-1:1,sy=(t+b)/2-br.top<H/2?1:-1,ex=sx<0?-((r+m-br.left)/W*2-1):(l-m-br.left)/W*2-1,ey=sy>0?1-(b+m-br.top)/H*2:(t-m-br.top)/H*2-1;Z.push({sx,sy,ex:Math.max(.03,ex),ey:Math.max(.03,ey)})};
+  const sx=(l+r)/2-br.left<W/2?-1:1,sy=(t+b)/2-br.top<H/2?1:-1,ex=sx<0?-((r+m-br.left)/W*2-1):(l-m-br.left)/W*2-1,ey=sy>0?1-(b+m-br.top)/H*2:(t-m-br.top)/H*2-1;Z.push({sx,sy,ex:Math.max(.03,ex),ey:Math.max(.03,ey)});
+  if(ex<0)Z.push({sx:-sx,sy,ex:.03,ey:Math.max(.03,ey)})}; // un grupo de botones que pasa del centro (en el móvil) reserva toda su franja: nada del montaje queda bajo él
  add([...document.querySelectorAll('.ctls .ctl:first-child>*')].filter(e=>e.id!=='fuseBtn'));add([...document.querySelectorAll('.ctls .ctl:last-child>*')]);if(!PM())add([mcBox]);add([insDiv]);return Z}
 function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;if(W<50||H<50)return null;
  if(!DESK.pts){const all=deskCorners(SC,[]);if(DESK.ready)DESK.pts=all;var P0=all}else P0=DESK.pts;
