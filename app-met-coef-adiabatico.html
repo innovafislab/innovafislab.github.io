@@ -589,13 +589,12 @@ function makeBaro(){const g=new THREE.Group(),{R}=BR,tilt=.26,dep=mm(34);pbox(g,
  const cs=new THREE.Mesh(lathe([[0,-dep],[R*.9,-dep],[R*1.04,-dep*.8],[R*1.08,-dep*.3],[R*1.08,0],[R*1.02,mm(4)],[R*.97,mm(4)],[R*.97,0]],64),brass);cs.rotation.x=Math.PI/2;h.add(cs);
  const bz=new THREE.Mesh(new THREE.TorusGeometry(R*1.02,mm(3.2),14,64),chrome);bz.position.z=mm(4);h.add(bz);
  const dial=new THREE.Mesh(new THREE.CircleGeometry(R*.97,64),new THREE.MeshStandardMaterial({map:canvasTex(1024,1024,drawBaro),roughness:.7}));dial.position.z=mm(.6);h.add(dial);
- // aguja negra con contrapeso y, sobre el cristal, índice de latón que se deja en la última lectura
+ // una sola aguja, la que mide (negra, con contrapeso); sin el índice de latón de referencia, que confundía al leer
  const nd=new THREE.Group();nd.position.z=mm(2.2);{const sp=new THREE.Shape();sp.moveTo(-mm(.9),-R*.22);sp.lineTo(mm(.9),-R*.22);sp.lineTo(mm(.35),R*.8);sp.lineTo(0,R*.86);sp.lineTo(-mm(.35),R*.8);sp.closePath();const m=new THREE.Mesh(new THREE.ShapeGeometry(sp),new THREE.MeshBasicMaterial({color:0x121417}));nd.add(m);const cw=new THREE.Mesh(new THREE.CircleGeometry(mm(3.2),20),new THREE.MeshBasicMaterial({color:0x121417}));cw.position.y=-R*.2;nd.add(cw)}h.add(nd);
  const hubc=new THREE.Mesh(new THREE.CylinderGeometry(mm(2.4),mm(2.4),mm(2.2),18),brass);hubc.rotation.x=Math.PI/2;hubc.position.z=mm(2.6);h.add(hubc);
- const ix=new THREE.Group();ix.position.z=mm(5.2);{const sp=new THREE.Shape();sp.moveTo(-mm(.7),0);sp.lineTo(mm(.7),0);sp.lineTo(mm(.3),R*.74);sp.lineTo(-mm(.3),R*.74);sp.closePath();ix.add(new THREE.Mesh(new THREE.ShapeGeometry(sp),brass));const kb=new THREE.Mesh(new THREE.CylinderGeometry(mm(5),mm(5.6),mm(6),20),brass);kb.rotation.x=Math.PI/2;kb.position.z=mm(3.4);ix.add(kb)}h.add(ix);
  const gl=new THREE.Mesh(new THREE.CircleGeometry(R*.985,48),glassMat({a0:.03,a1:.3,env:.6,spec:0})); // el cristal no da brillos que tapen la escalagl.position.z=mm(5);gl.renderOrder=7;h.add(gl);
  const leg=pbox(g,mm(30),mm(40),mm(10),mm(3),brass,0,mm(30),-mm(22),mm(1));leg.rotation.x=-.5;
- g.userData={head:h,nd,ix,dial};return opaque(g)}
+ g.userData={head:h,nd,dial};return opaque(g)}
 /* ================= aparatos y disposición ================= */
 const holeMat=finish(0x101114,.7);
 const PHI=1.42; // el pie y la varilla quedan detrás del matraz, y la horquilla de la barrera, abierta hacia quien mira: así nada tapa el tubo ni sus anillos
@@ -850,7 +849,7 @@ function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b
 
 /* ================= interfaz ================= */
 function setValve(u){u=Math.max(0,Math.min(1,u));if(u===S.u)return;S.u=u;KNOB.rotation.y=u*3*Math.PI;mcSync()}
-function setBaro(){BAR.userData.nd.rotation.z=-baroAng(LAB.p0);BAR.userData.ix.rotation.z=-baroAng(LAB.p0-430)} // el índice de latón quedó en la lectura de otro día
+function setBaro(){BAR.userData.nd.rotation.z=-baroAng(LAB.p0)}
 function applyState(){KNOB.rotation.y=S.u*3*Math.PI;simSettle();nShown=-1;wShown=-1;setBaro();mcSync();invalidate()}
 $('#augBtn').onclick=()=>setAug(!AUG.on);
 $('#vwBtn').onclick=()=>{if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();const v=fitV0();zb=null;BF=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false}; // si la ventana ha cambiado de forma con la vista movida a mano, la vista inicial vuelve con la disposición que mejor la aprovecha
