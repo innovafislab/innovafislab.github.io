@@ -151,7 +151,8 @@ html body:not(#_) .mctl .mmbtn.go{background:#1f4e79!important;border-color:#1f4
 html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#2f6fa8!important}
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.acts .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts{max-width:340px;margin-left:auto!important;margin-right:auto!important}}
-@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 0 100%!important}}</style>
+@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 0 100%!important}}
+body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:none}</style>
 <header><a class="back" href="laboratorios.html#meteo" aria-label="Volver al Laboratorio de Meteorología y Clima">←</a><h1>Coeficiente adiabático</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
@@ -173,7 +174,7 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 <p>Presión atmosférica: lee <i>p</i><sub>0</sub> en el barómetro, donde señala la aguja negra.</p>
 <p>Periodo: pulsa «Empezar», que pone a cero el contador de la barrera y arranca el cronómetro, y pulsa «Parar» cuando el contador llegue a 300. Anota el tiempo <i>t</i><sub>300</sub> y repite hasta tener diez medidas. Con su media, <i>T</i> = <i>t̄</i><sub>300</sub>/300.</p>
 <p>Con todo ello calcula <i>p</i>, <i>γ</i> y <i>ν</i>, con sus errores.</p>
-<h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
+<h2><span class="lab-met">Tabla de la ficha <small class="rw">(rellenar en Word)</small></span><span class="lab-tfe">Tabla del guion</span></h2>
 <table><tr><th>Medida</th><th><i>t</i><sub>300</sub> (s)</th></tr><tr><td>1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10</td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p>Son datos <i>m</i> = 4,59 ± 0,01 g, <i>V</i> = 1,14 ± 0,01 L y <i>g</i> = 9,81 m/s².</p>
@@ -407,6 +408,9 @@ const FIN=(()=>{
  return {rng,vnoise,scratches,smudges,panel,wear,metric,apply,dress};
 })();
 /* ================= coeficiente adiabático: materiales ================= */
+// La misma app sirve a Meteorología y a Termodinámica (…?lab=termo): la flecha vuelve al bloque del que se ha venido, y en Termodinámica la tabla es la del guion en PDF.
+const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase(),LABN={meteo:'Meteorología y Clima',termo:'Termodinámica'};
+if(LABN[LABQ]){document.body.dataset.lab=LABQ;const bk=document.querySelector('header a.back');if(bk){bk.href='laboratorios.html#'+LABQ;bk.setAttribute('aria-label','Volver al Laboratorio de '+LABN[LABQ])}}
 // Ejes de la escena: x hacia la derecha, y hacia arriba, z hacia quien mira. Todo está hecho a 1,25 veces su tamaño real, como en los demás montajes.
 const KS=1.25,mm=v=>v*KS/1000; // de milímetros reales a metros de la escena
 // Vidrio: casi invisible de frente y más marcado en los contornos, con los reflejos del entorno por encima
@@ -1008,7 +1012,7 @@ async function arrancar(){
 }
 arrancar().catch(e=>{console.error(e);const mensaje=document.createElement('p');mensaje.setAttribute('role','alert');mensaje.style.cssText='position:absolute;inset:24% 12% auto;text-align:center';mensaje.textContent='No se ha podido iniciar la vista 3D. Abre este HTML en un navegador con WebGL activado.';document.getElementById('v3').appendChild(mensaje)});
 </script>
-<script id="encjs">(function(){var U='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=6sSEXw03nkuDDHVvi_G1H7N6FL5UzotOnymiv5m_m_ZUMVUzWjZKTThFUlRZTUtZRVNSVU9CVjE5Si4u&r452649a0eda44d5e95ced692b5b9aabf='+encodeURIComponent('"'+'Coeficiente adiabático'+'"')+'&r4772696e3e1b4ba7b88604be5c5fc57b='+encodeURIComponent('"'+(function(){var N={"meteo": "Meteorología y Clima"},l='meteo';try{var o=JSON.parse(sessionStorage.getItem('labScroll')||'null');if(o&&N[o.lab]&&Date.now()-o.t<36e5)l=o.lab}catch(e){}return N[l]})()+'"');
+<script id="encjs">(function(){var U='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=6sSEXw03nkuDDHVvi_G1H7N6FL5UzotOnymiv5m_m_ZUMVUzWjZKTThFUlRZTUtZRVNSVU9CVjE5Si4u&r452649a0eda44d5e95ced692b5b9aabf='+encodeURIComponent('"'+'Coeficiente adiabático'+'"')+'&r4772696e3e1b4ba7b88604be5c5fc57b='+encodeURIComponent('"'+(function(){var N={"meteo": "Meteorología y Clima","termo": "Termodinámica"},l='meteo';try{var o=JSON.parse(sessionStorage.getItem('labScroll')||'null');if(o&&N[o.lab]&&Date.now()-o.t<36e5)l=o.lab}catch(e){}return N[l]})()+'"');
 
 var g=document.getElementById('gbtn');if(!g)return; // en la cabecera, a la izquierda del botón de la guía
 var e=document.createElement('button');e.type='button';e.className='encb';e.title='Valora esta app';e.setAttribute('aria-label','Valora esta app');
