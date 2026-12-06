@@ -577,6 +577,7 @@ const BENCH=makeBench(),MAG=makeMagnet(),L1=makeLens(50,38),ET=makeEtalon(),L2=m
 const RIG=new THREE.Group();RIG.add(BENCH);for(const k in BP){const r=makeRider();r.position.set(bx(BP[k]),BT,0);RIG.add(r)}
 MAG.position.set(bx(BP.mag),AX,0);L1.position.set(bx(BP.l1),AX,0);ET.position.set(bx(BP.et),AX,0);L2.position.set(bx(BP.l2),AX,0);L3.position.set(bx(BP.l3),AX,0);CAMG.position.set(bx(BP.cam)-CAMG.userData.rx,AX,0);
 RIG.add(MAG,L1,ET,L2,POL,L3,CAMG);SC.add(RIG,PSU,LAP);
+PSU.scale.setScalar(.72); // la fuente de la lámpara, algo más pequeña: no interviene en la medida y así no quita sitio a lo que importa
 // El banco se coloca reflejado: la lámpara y el imán, a la derecha. Los rótulos se dibujan al revés en su textura para que, reflejados, se lean bien.
 RIG.traverse(o=>{if(o.isMesh&&o.material.userData.txt){o.material.map.repeat.x=-1;o.material.map.offset.x=1}});
 RIG.scale.x=-1;
@@ -585,10 +586,10 @@ const POLP={in:{p:V3(bx(BP.pol),AX,0),q:new THREE.Quaternion()},out:{p:V3(),q:ne
 const polOutQ=a=>POLP.out.q.setFromEuler(new THREE.Euler(0,a,Math.PI/2,'YXZ')); // tumbado, con el vástago apuntando hacia donde convenga en cada disposición
 const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que ancha (móvil en vertical)
 let TALL=TALL0();
-// Sitio del banco, de la fuente, del ordenador ([x, z, giro]) y del polarizador cuando está fuera del banco ([x, z]).
-// El banco va detrás, a lo ancho; delante quedan la fuente de la lámpara, a la derecha, y el ordenador, a la izquierda, cerca de la cámara: así nada alarga el montaje hacia los lados y el banco se ve lo más grande posible.
-// W: para ventanas muy apaisadas, con la fuente a la derecha del banco, algo adelantada para que la lámpara no quede encima. T: móvil en vertical.
-const LAYS={S:{rig:[0,-.10,0],psu:[.40,.27,0],lap:[-.20,.30,.2],pol:[.13,.26,-.35]},W:{rig:[-.13,-.06,0],psu:[.52,.12,0],lap:[-.30,.27,.2],pol:[.02,.24,-.35]},T:{rig:[0,0,0],psu:[.28,.34,1.25],lap:[-.24,.34,1.25],pol:[.03,.115,0]}};
+// Sitio del banco, de la fuente, del ordenador ([x, z, giro]) y del polarizador cuando está fuera del banco ([x, z, giro]).
+// El banco se mira en diagonal desde el lado del imán, para ver a la vez el imán y los anillos. El ordenador va delante, cerca de quien mira y con la pantalla de frente:
+// en apaisado abajo a la izquierda y en el móvil en vertical abajo del todo. La fuente de la lámpara queda detrás del banco, casi escondida, y el polarizador, tumbado delante.
+const LAYS={S:{rig:[0,-.10,0],psu:[.18,-.40,.6],lap:[.12,.40,.95],pol:[.36,.25,1.2]},T:{rig:[0,0,0],psu:[-.12,-.30,0],lap:[.85,.09,1.34],pol:[.05,.29,0]}};
 let LK=TALL?'T':'S',LAY=LAYS[LK];
 function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
 
@@ -596,19 +597,19 @@ function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
 const CB={lamp:cable('k'),usb:cable('u')},wp=(o,v)=>o.localToWorld(v.clone());
 const ferr=new THREE.Mesh(new THREE.CylinderGeometry(mm(5.2),mm(5.2),mm(17),16),blackPlastic);ferr.castShadow=true;SC.add(ferr);
 function plumb(){SC.updateMatrixWorld(true);
- // de la lámpara a su fuente: sale hacia la derecha, baja a la mesa más allá del extremo del banco y entra por el frontal de la fuente, bordeándola por su costado derecho solo en el tramo que haga falta
- {const A=wp(MAG,MAG.userData.cab),B=wp(PSU,PSU.userData.out),n=V3(0,0,1).transformDirection(PSU.matrixWorld),L=(x,z)=>PSU.localToWorld(V3(x,0,z)).setY(.005),xr=.115,zb=-.122,zf=.118;
-  const W=LK==='W',D=W?V3(A.x+.09,.005,A.z+.015):V3(A.x+.045,.005,A.z+.11),q=PSU.worldToLocal(D.clone()); // W: la fuente queda delante de la lámpara y el cable llega a la mesa por detrás de ella
-  const pts=[A.clone().add(V3(-.012,0,0)),A.clone().add(V3(.022,-.004,0)),A.clone().add(V3(.058,-.07,.004)),W?V3(A.x+.082,.10,A.z+.012):V3(A.x+.064,.10,A.z+.03),D];
-  if(q.z<zb-.02){if(q.x<xr+.02)pts.push(L(xr-.01,zb-.05));pts.push(L(xr+.04,zb+.02))}if(q.z<zf-.08)pts.push(L(xr+.036,zf-.03));
-  pts.push(L(xr+.012,zf+.055),B.clone().addScaledVector(n,.062).add(V3(0,-.016,0)).addScaledVector(V3(1,0,0).transformDirection(PSU.matrixWorld),.016),B.clone().addScaledVector(n,.032),B.clone().addScaledVector(n,-.008));setTube(CB.lamp,pts,.0031)}
- // de la cámara al ordenador: cuelga por delante del banco, con su núcleo de ferrita, y llega por la mesa al costado del ordenador que mira hacia la cámara
+ // de la lámpara a su fuente: sale por la derecha, se va enseguida hacia atrás, baja a la mesa detrás del imán y sigue por detrás del banco hasta el frontal de la fuente
+ {const A=wp(MAG,MAG.userData.cab),B=wp(PSU,PSU.userData.out),n=V3(0,0,1).transformDirection(PSU.matrixWorld);
+  const F=B.clone().addScaledVector(n,.075).setY(.005); // en la mesa, delante del frontal de la fuente
+  const pts=[A.clone().add(V3(-.012,0,0)),A.clone().add(V3(.022,-.004,0)),A.clone().add(V3(.046,-.03,-.035)),V3(A.x+.05,.13,A.z-.12),V3(A.x+.035,.005,A.z-.19),V3(A.x+.0,.005,A.z-.225),
+   F.clone().lerp(V3(A.x+.0,.005,A.z-.225),.35),F,B.clone().addScaledVector(n,.04).add(V3(0,-.008,0)),B.clone().addScaledVector(n,.016),B.clone().addScaledVector(n,-.008)];setTube(CB.lamp,pts,.0031)}
+ // de la cámara al ordenador: cuelga por delante del banco, con su núcleo de ferrita, y llega por la mesa al costado del ordenador que da al banco (en el móvil, al izquierdo), junto a su borde de atrás
  {const A=wp(CAMG,CAMG.userData.usb),B=wp(LAP,LAP.userData.usb),d=V3(LAP.userData.side,0,0).transformDirection(LAP.matrixWorld),F=V3(A.x-.05,A.y-.062,A.z+.022),pts=[A.clone().add(V3(.006,0,0)),A.clone().add(V3(-.02,-.003,0)),F,V3(A.x-.062,.11,A.z+.075)];
-  if(LK==='T')pts.push(V3(A.x-.045,.004,A.z+.17),B.clone().addScaledVector(d,.055).setY(.004)); // el ordenador da el costado al banco: el cable pasa por delante del travesaño y entra de frente
-  else pts.push(V3(A.x-.05,.004,A.z+.15),B.clone().addScaledVector(d,.09).setY(.004).add(V3(0,0,-.07)),B.clone().addScaledVector(d,.05).setY(.004));
+  if(LK==='T')pts.push(V3(A.x-.045,.004,A.z+.17),V3(B.x-.22,.004,A.z+.20),B.clone().addScaledVector(d,.075).setY(.004)); // a lo largo del banco, por delante, hasta el ordenador, que está más allá del imán
+  else pts.push(V3(A.x-.05,.004,A.z+.15),B.clone().addScaledVector(d,.09).setY(.004));
+  pts.push(B.clone().addScaledVector(d,.05).setY(.004));
   pts.push(B.clone().addScaledVector(d,.016),B.clone().addScaledVector(d,-.006));setTube(CB.usb,pts,.0019);ferr.position.copy(F);ferr.quaternion.setFromUnitVectors(V3(0,1,0),V3(-.012,-.062,.022).normalize())}}
 // coloca el banco, la fuente y el ordenador en su sitio y tiende los cables
-function applyLayout(k){LK=k||LK;LAY=LAYS[LK];put(RIG,LAY.rig);put(PSU,LAY.psu);put(LAP,LAY.lap);setPlug(LAP,LK==='T'?1:-1);RIG.updateMatrixWorld(true);polOutQ(LAY.pol[2]||0);POLP.out.p.copy(RIG.worldToLocal(V3(LAY.pol[0],mm(5.2),LAY.pol[1])));if(!polAnim)polPose(S.pol?1:0);plumb();
+function applyLayout(k){LK=k||LK;LAY=LAYS[LK];put(RIG,LAY.rig);put(PSU,LAY.psu);put(LAP,LAY.lap);setPlug(LAP,LK==='T'?-1:1);RIG.updateMatrixWorld(true);polOutQ(LAY.pol[2]||0);POLP.out.p.copy(RIG.worldToLocal(V3(LAY.pol[0],mm(5.2),LAY.pol[1])));if(!polAnim)polPose(S.pol?1:0);plumb();
  // el polarizador cuenta para el encuadre en sus dos sitios, para que al ponerlo o quitarlo no cambie nada
  DESK.pts=null;DESK.res=null;DESK.extra.length=0;for(const k of['in','out'])for(let i=0;i<10;i++){const a=i/10*2*Math.PI;DESK.extra.push(RIG.localToWorld(V3(0,Math.cos(a)*mm(52),Math.sin(a)*mm(52)).applyQuaternion(POLP[k].q).add(POLP[k].p)))}
  DESK.extra.push(RIG.localToWorld(V3(0,-mm(165),0).applyQuaternion(POLP.out.q).add(POLP.out.p)));R3.shadowMap.needsUpdate=true;invalidate()}
@@ -668,7 +669,7 @@ LAP.userData.img.material=RING.mat();
 function ringSync(){const U=RING.U,w=weights();U.uEps.value=LAB.eps;U.uS.value=shiftS();U.uW.value.set(w[0],w[1],w[2]);U.uC.value.set(LAB.cx,LAB.cy)}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const VW={W:[.30,.36],T:[1.46,.56]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.W[0],el:VW.W[1]}; // en el móvil en vertical el banco se mira en diagonal, desde el lado del imán
+const VW={S:[.95,.55],T:[1.34,.57]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.S[0],el:VW.S[1]}; // el banco se mira en diagonal desde el lado del imán; en el móvil en vertical, casi a lo largo
 let az,el,dist;const TG=V3();
 let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
@@ -706,7 +707,7 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?(.10-c.y)/se:0;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null;
  DESK.key=key;DESK.res={dist:d,tg:c.clone()};return {az:v.az,el:v.el,dist:d,tg:c}}
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
-function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;let first=true;const go=()=>{deskLayout();DESK.res=null;if(!touched){pickLayout(first);first=false;camReset()}};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
+function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched){pickLayout();camReset()}};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha, con la ventana de la escala a su lado: se queda el sitio que deja el montaje más grande
 function fitV0(){const v=V0();let best=null,bp=false;
  for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);insLayout();const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
@@ -714,10 +715,8 @@ function fitV0(){const v=V0();let best=null,bp=false;
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1750000/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
-// En apaisado hay dos disposiciones posibles: se prueba el encuadre de cada una y se queda la que deja el montaje más grande en la ventana. La que ya está puesta solo se cambia si la otra gana con claridad.
-function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(TALL){if(LK!=='T')applyLayout('T');return}
- const k0=LK==='T'||free?'':LK,D={};for(const k of['S','W']){applyLayout(k);D[k]=fitV0().dist}
- const best=D.W<D.S?'W':'S',k=k0&&D[k0]<=D[best]*1.03?k0:best;if(LK!==k)applyLayout(k)}
+// Una disposición para pantallas apaisadas (S) y otra para el móvil en vertical (T)
+function pickLayout(){ASP0=box.clientWidth/Math.max(1,box.clientHeight);const k=TALL?'T':'S';if(LK!==k)applyLayout(k)}
 // Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), el montaje se recoloca para aprovecharla; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
 let touched=false,ASP0=1;new ResizeObserver(()=>{size();insLayout();const w=box.clientWidth,h=box.clientHeight;if(w>50&&h>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;pickLayout()}else if(!touched&&Math.abs(w/h/ASP0-1)>.04)pickLayout()}if(!touched&&CAM.aspect)camReset()}).observe(box);
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
