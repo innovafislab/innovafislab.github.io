@@ -1,0 +1,901 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="thm">(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk")}catch(e){}})()</script>
+<title>Interferencias y difracción · INNOVA-FIS-LAB</title>
+<script>
+const sitioDePracticas=/^https?:$/.test(location.protocol);
+function recursoWeb(tag,attrs){const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);document.head.appendChild(el);return el}
+if(sitioDePracticas){
+ recursoWeb('link',{rel:'preconnect',href:'https://fonts.googleapis.com'});
+ recursoWeb('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap'});
+ recursoWeb('link',{rel:'stylesheet',href:'lib/katex/0.16.9/katex.min.css'});
+}
+</script>
+<style>
+:root{--bg:#fff;--paper:#f6f7f9;--ink:#1b2430;--slate:#4a5566;--line:#d9dee5;--b:#1d5fa8;--navy:#17324d;--warn:#b3261e}
+html.dk{--bg:#0f141a;--paper:#161d26;--ink:#e3e8ee;--slate:#9aa5b2;--line:#27313c;--navy:#9cc3ea;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px 14px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;white-space:nowrap}
+header .back{font-size:24px;font-weight:600;color:var(--navy);text-decoration:none;width:38px;height:38px;display:grid;place-items:center;border-radius:8px}
+header .back:hover{background:var(--paper)}
+header h1{font-size:clamp(19px,2.2vw,26px);margin:0;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+.tabs{display:inline-flex;border:1px solid #1d5fa8;border-radius:8px;overflow:hidden}
+.tab{font:inherit;font-weight:600;font-size:clamp(13px,1.6vw,15px);border:0;background:var(--bg);color:#1d5fa8;padding:4px 14px;cursor:pointer}
+.tab+.tab{border-left:1px solid #1d5fa8}.tab.on{background:#1d5fa8;color:#fff}
+html.dk .tab{color:#7fb2e5}html.dk .tab.on{background:#6ea6e8;color:#0b1622}
+header .sp{flex:1}
+.hbtn{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.hbtn:hover{background:var(--paper)}
+body{display:flex;flex-direction:column}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,560px);gap:14px;padding:12px 14px;flex:1;min-height:0}
+body.noside main{grid-template-columns:minmax(0,1fr)}body.noside .side{display:none}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.left{display:flex;flex-direction:column;min-height:0;min-width:0}
+.left .card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sim3{flex:1;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.sim3.dragging{cursor:grabbing}.sim3.ptr{cursor:pointer}
+.sim3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctls{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:2}.ctl{display:flex;gap:6px;pointer-events:auto}
+.vbtn{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:17px/1 Inter,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;opacity:.95;padding:0}
+.vbtn:hover{background:var(--paper)}
+.fbtn{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 11px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#17324d;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0000000f}
+.fbtn:hover{background:#fff}.fbtn[hidden]{display:none}.fbtn.warnb{color:var(--warn);border-color:#f1b8b3;background:#fff5f4}.fbtn.tog{background:#fff4e8;border-color:#f5821f;color:#7a3d06}.fbtn.tog:hover{background:#ffe9d2}.fbtn.tog svg{flex:none}.fbtn.tog circle{fill:#f5821f}.fbtn.tog.on{background:#f5821f;border-color:#f5821f;color:#fff}.fbtn.tog.on:hover{background:#ec7612}.fbtn.tog.on circle{fill:#fff}html.dk .fbtn.tog{background:#3a2412;border-color:#f5821f;color:#ffd9b5}html.dk .fbtn.tog.on{background:#f5821f;color:#fff}.fnote{align-self:center;font:500 12px/1.3 Inter,system-ui,sans-serif;color:var(--slate);background:rgba(255,255,255,.9);border-radius:10px;padding:4px 9px}.fnote[hidden]{display:none}html.dk .fnote{background:rgba(20,26,33,.9)}.fnote i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}.fnote i:first-child{margin-left:0}
+html.dk .fbtn{background:var(--bg);color:var(--ink)}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:20}.dlg[hidden]{display:none}
+.dlgc{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px 22px;max-width:420px;margin:16px;box-shadow:0 10px 40px #0004;font-size:16px}
+.dlgc p{margin:0 0 16px}.dlgb{display:flex;gap:10px;justify-content:flex-end}
+.hbtn.pri{background:#1d5fa8;border-color:#1d5fa8;color:#fff}
+.side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
+.side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
+.side p{margin:.4em 0}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
+.side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
+.side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
+.side .rw{font-size:.62em;font-weight:500;color:var(--slate)}
+body:not([data-lab="electromagnetismo"]) .lab-emo{display:none!important}body[data-lab="electromagnetismo"] .lab-amp{display:none!important}.side .p2{display:none}body[data-part="2"] .side .p2{display:revert}body[data-part="2"] .side .p1{display:none}
+.side .note{font-size:.8em;color:var(--slate);margin-top:1.2em}
+@media (max-width:1300px) and (min-width:821px){header{gap:8px;padding:8px 10px}.tab{padding:4px 10px}.hbtn{padding:6px 10px}}
+.mctl{display:none}@media (max-width:820px),(max-height:520px){html,body{overflow:hidden}body{height:100dvh}header{flex-wrap:wrap;white-space:normal;padding:6px 10px;gap:6px 8px}header .back{width:30px;height:34px}header h1{flex:1 1 0;min-width:60%;font-size:clamp(15px,4.1vw,19px);line-height:1.15}header .sp{display:none}header .tabs{order:3}#gbtn{display:inline-flex;align-items:center;gap:.4em;flex:none;padding:5px 10px;font-size:14px;color:var(--navy);border-color:#9fb0c2;text-transform:capitalize}#gbtn span{display:none}#gbtn::before{content:'i';display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;border:1.5px solid currentColor;font-size:.8em;font-weight:800;font-style:italic;font-family:Georgia,serif;text-transform:none}body.guide #gbtn{background:#17324d;color:#fff;border-color:#17324d}body.guide #gbtn::before{content:'\2715';border:0;font-style:normal;font-family:inherit}main{display:flex;flex-direction:column;padding:8px 8px 6px}.left{flex:1;min-height:0}.side{display:none}body.guide .side{display:block;position:fixed;left:0;right:0;bottom:0;top:var(--gtop,46px);z-index:30;overflow-y:auto;-webkit-overflow-scrolling:touch;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 16px 48px;font-size:16px}.mctl{display:block;flex:none;padding:4px 2px 0}.mrow{display:flex;gap:10px;align-items:center;min-height:34px}.msl,.msel{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font:600 13.5px/1.1 Inter,system-ui,sans-serif;color:var(--ink)}.msl span,.msel span{flex:none;white-space:nowrap}.msl span{min-width:6.4em;font-variant-numeric:tabular-nums}.msl input{flex:1;min-width:0;height:28px;margin:0;accent-color:#1d5fa8}.mst{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px/1 Inter,system-ui,sans-serif;padding:0;touch-action:manipulation}.msel select{flex:1;min-width:0;height:30px;font:inherit;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.vbtn{width:26px;height:26px;font-size:15px}.fbtn{height:26px;font-size:11px;padding:0 8px}}@media (max-height:520px) and (orientation:landscape){header{flex-wrap:nowrap;padding:3px 10px}header h1{flex:0 1 auto;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .tabs{order:0;flex:none}header .sp{display:block}.tab{padding:3px 10px;font-size:13px}#gbtn{padding:3px 10px}main{padding:6px 8px}.left{flex-direction:row;gap:10px}.left .card{flex:1;min-width:0}.mctl{width:236px;padding:0;overflow-y:auto;align-self:stretch}.mrow{flex-wrap:wrap;gap:6px;min-height:0;margin-bottom:10px}.msl{flex-wrap:wrap;gap:3px 6px}.msl span{flex:1 0 100%}.msel{flex:1 0 100%}}
+</style><style>.lupa{display:none;position:absolute;z-index:4;pointer-events:none;border:2px solid #fff;border-radius:7px;box-shadow:0 0 0 1px rgba(20,30,45,.28),0 4px 12px rgba(20,30,45,.25)}.lupat{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}.lupat path{fill:#fff;stroke:rgba(20,30,45,.28);stroke-width:1;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(20,30,45,.2))}
+.mfbar{display:none}
+.msel .mmbtn{flex:none;height:30px;padding:0 10px;font:inherit;border:1px solid #1d5fa8;border-radius:8px;background:#eef4fb;color:#17324d;cursor:pointer;white-space:nowrap}.msel .mmbtn:active{background:#dbe8f6}.msel .mval{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}html.dk .msel .mmbtn{background:#1c2a3a;border-color:#7fb2e5;color:#cfe2f6}
+body.mfocus .sim3{position:fixed;left:0;right:0;bottom:0;top:58px;z-index:60;background:var(--paper)}body.mfocus .ctls{display:none}body.mfocus .mfbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:61;align-items:center;gap:10px;padding:10px 12px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:var(--ink);height:58px;box-sizing:border-box;background:var(--paper)}body.mfocus .mfbar span{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--slate)}</style>
+<style id="enccss">/* «Danos tu opinión»: el mismo botón que en las apps del Laboratorio de Física, a la izquierda del botón de la guía */
+.encl{display:none}
+.encb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:0 6px 0 0;border:1px solid #d5dbe2;border-radius:50%;background:#fff;color:#1d5fa8;cursor:pointer;font:inherit;align-self:center}
+.encb:hover,.encb.on{background:#eef4fb}
+@media(min-width:821px) and (min-height:521px){html body .encb{width:auto;height:auto;border:0;border-radius:6px;background:none;padding:2px 4px;gap:5px;font-size:11px;font-weight:500;line-height:1.15;color:#1d5fa8;text-align:left;text-transform:none;letter-spacing:0}
+html body .encb:hover{color:#174c87;background:none}
+html body .encb svg{width:24px;height:24px}
+html body .encb .encl{display:inline-block;width:5.2em;white-space:normal}
+html.dk body .encb{color:#7fb2e5;background:none}
+html body .encb.cmp .encl{display:none}}
+@media(max-width:820px),(max-height:520px){.encb{width:30px;height:30px;margin-right:2px}header h1{min-width:50%!important}}
+.enc{position:fixed;z-index:60;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d5dbe2;border-radius:999px;padding:6px 6px 6px 14px;font-size:clamp(13px,1.7vh,15px);color:#1b2430;box-shadow:0 4px 16px rgba(20,30,45,.14);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.enc.on{opacity:1;transform:none;pointer-events:auto}
+.enc a{color:#1d5fa8;font-weight:600;text-decoration:none}
+.enc a:hover{text-decoration:underline}
+.enc button{border:0;background:#eef1f5;color:#5b6676;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:15px;line-height:24px;padding:0}
+html.dk .encb{background:#161d26;border-color:#27313c;color:#7fb2e5}
+html.dk .enc{background:#161d26;border-color:#27313c;color:#e3e8ee}
+html.dk .enc a{color:#7fb2e5}
+html.dk .enc button{background:#27313c;color:#9aa5b2}
+@media(max-width:420px){.enc{gap:8px;padding:5px 5px 5px 12px;font-size:13px}.enc span{display:none}}
+</style>
+<style id="deskcss">.lupa{border:0;box-shadow:none;border-radius:0;background:none}.lupat path{fill:#fff;fill-rule:evenodd;stroke:rgba(20,30,45,.2);stroke-width:1;stroke-linejoin:round;filter:drop-shadow(0 3px 7px rgba(20,30,45,.2))} /* el bocadillo, de una sola pieza */
+@media (min-width:821px) and (min-height:521px){ /* portátil: los mandos del móvil, en un panel pequeño en una esquina de la escena */
+section.left{position:relative}.mctl{display:block;position:absolute;right:10px;top:9px;z-index:5;width:auto;padding:4px 6px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(20,30,45,.07);overflow:visible}html.dk .mctl{background:rgba(22,29,38,.9)}
+.mctl .mrow{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;margin:0;min-height:0}.mctl .mrow+.mrow{margin-top:4px}.mctl .msl,.mctl .msel{flex:none;display:flex;align-items:center;gap:4px;font:600 11px/1.1 Inter,system-ui,sans-serif;color:var(--ink)}
+.mctl .msl>span{flex:none;min-width:6.6em;width:6.6em;white-space:nowrap;font-variant-numeric:tabular-nums}.mctl .msl input{flex:none;width:112px;height:20px;margin:0;accent-color:#1d5fa8}
+.mctl .mst{flex:none;width:20px;height:20px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;padding:0;cursor:pointer}
+.mctl .msel .mmbtn{height:20px;min-width:0;padding:0 5px;border-radius:5px;font-size:11px}.mctl .msel .mval{flex:none;min-width:0;text-align:left;font-weight:600;font-size:10.5px}body.mfocus .mctl{display:none}
+html body .ctls{justify-content:flex-start;gap:6px}html body .ctls .ctl:first-child{flex:0 1 auto;min-width:0;padding-right:0;flex-wrap:wrap;row-gap:6px;max-width:calc(100% - var(--mcw,300px))} /* el botón de reinicio, a continuación de los de la izquierda: la esquina de arriba a la derecha es para el panel */
+}</style>
+<style id="finocss">
+/* estilo fino: deslizadores de pista muy delgada con un punto al final y botón redondo claro; botones a juego, ligeros pero con relieve de botón; los signos − y + van sueltos, como serigrafiados */
+:root{--fk-tk:#3b424b;--fk-tk2:rgba(59,66,75,.42);--fk-b1:#fff;--fk-b2:#eef0f2;--fk-bh:#e3e6e9;--fk-bd:rgba(45,52,62,.3);--fk-ink:#2c343d;--fk-sh:0 1px 1.5px rgba(20,30,45,.15);--fk-hl:rgba(255,255,255,.85);--fk-p1:#4b5664;--fk-p2:#2f3842;--fk-pi:#fff}
+html.dk{--fk-tk:#aeb7c1;--fk-tk2:rgba(174,183,193,.42);--fk-b1:#323d49;--fk-b2:#262f39;--fk-bh:#3b4755;--fk-bd:rgba(255,255,255,.24);--fk-ink:#e3e8ee;--fk-sh:0 1px 2px rgba(0,0,0,.45);--fk-hl:rgba(255,255,255,.07);--fk-p1:#e8ecf1;--fk-p2:#c6cfd9;--fk-pi:#18212b}
+html body input[type=range]{-webkit-appearance:none;appearance:none;box-sizing:border-box;padding:0 9px 0 0;min-height:16px;cursor:pointer;accent-color:auto;border:0;background:radial-gradient(circle at calc(100% - 2px) 50%,var(--fk-tk) 0 1.1px,transparent 1.7px)}html body input[type=range]:focus{outline:none}html body input[type=range]:disabled{opacity:.45;cursor:default}
+input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(var(--fk-tk) 50%,var(--fk-tk2) 50%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff 0,#f5f6f7 42%,#dde0e4 100%);border:1px solid rgba(45,52,62,.34);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 3px rgba(45,52,62,.09),0 1px 2.5px rgba(20,30,45,.26)}
+input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:linear-gradient(var(--fk-tk) 50%,var(--fk-tk2) 50%)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff 0,#f5f6f7 42%,#dde0e4 100%);border:1px solid rgba(45,52,62,.34);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 3px rgba(45,52,62,.09),0 1px 2.5px rgba(20,30,45,.26)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 0 0 3px rgba(60,70,82,.2),0 1px 2.5px rgba(20,30,45,.26)}
+html.dk input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 50% 28%,#f2f4f6 0,#d5d9de 45%,#b4bac2 100%)}html.dk input[type=range]::-moz-range-thumb{background:radial-gradient(circle at 50% 28%,#f2f4f6 0,#d5d9de 45%,#b4bac2 100%)}
+@media (min-width:821px) and (min-height:521px){input[type=range]::-webkit-slider-thumb{width:15px;height:15px;margin-top:-6.5px}input[type=range]::-moz-range-thumb{width:15px;height:15px}html body input[type=range]{padding-right:7px}}
+html body .mctl .mmbtn,html body .mctl .mesc,html body .fbtn:not(.tog):not(.warnb):not(#fuseBtn),html body .ctl .vbtn,html body .left .btn:not(.on),html body .left .acts .pp,html body .left .acts .go[data-st=reset],html body .left select.sel,html body .left .vw.ov{background:linear-gradient(var(--fk-b1),var(--fk-b2))!important;border-color:var(--fk-bd)!important;color:var(--fk-ink)!important;box-shadow:var(--fk-sh),inset 0 1px 0 var(--fk-hl)!important}
+html body .mctl .mmbtn:hover,html body .mctl .mesc:hover,html body .fbtn:not(.tog):not(.warnb):not(#fuseBtn):hover,html body .ctl .vbtn:hover,html body .left .btn:not(.on):hover,html body .left .acts .pp:hover,html body .left .acts .go[data-st=reset]:hover,html body .left select.sel:hover,html body .left .vw.ov:hover{background:linear-gradient(var(--fk-b1),var(--fk-bh))!important}
+html body .mctl .mmbtn:active,html body .mctl .mesc:active,html body .fbtn:not(.tog):not(.warnb):not(#fuseBtn):active,html body .ctl .vbtn:active,html body .left .btn:not(.on):active,html body .left .acts .pp:active,html body .left .acts .go[data-st=reset]:active,html body .left select.sel:active,html body .left .vw.ov:active{background:var(--fk-bh)!important;box-shadow:inset 0 1px 2px rgba(20,30,45,.22)!important}
+html body .mctl .mst{background:none!important;border-color:transparent!important;box-shadow:none!important;color:var(--fk-ink)!important;opacity:.78;font-weight:500}html body .mctl .mst:hover{opacity:1}html body .mctl .mst:active{opacity:.45}html body .left .btn{font-weight:600}html body .left .acts .pp.on{border-color:var(--fk-ink)!important}
+html body .left .acts .go:not([data-st=reset]),html body .mgo:not(:disabled),html body .left .btn.on{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;border-color:var(--fk-p2)!important;color:var(--fk-pi)!important;box-shadow:0 1px 2px rgba(20,30,45,.24),inset 0 1px 0 rgba(255,255,255,.16)!important}
+html body .left .acts .go:not([data-st=reset]):hover,html body .mgo:not(:disabled):hover,html body .left .btn.on:hover{filter:brightness(1.1)}html body .left .acts .go:not([data-st=reset]):active,html body .mgo:not(:disabled):active,html body .left .btn.on:active{filter:brightness(.93)}
+html body .left input[type=checkbox],html body .panel input[type=checkbox]{accent-color:var(--fk-p2)}
+</style><style id="landcss">
+@media (orientation:landscape) and (max-height:520px){
+html body:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:auto minmax(0,1fr);gap:4px 5px;padding:4px!important;box-sizing:border-box;height:100vh;height:100dvh}
+html body:not(#_) main,html body:not(#_) .left{display:contents!important}
+html body:not(#_) .left .card{grid-column:1;grid-row:1/3;min-width:0;min-height:0;height:auto!important}
+html body:not(#_) header{grid-column:2;grid-row:1;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:4px!important;padding:0!important;min-height:0;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;position:static!important;white-space:normal!important}
+html body:not(#_) header h1,html body:not(#_) header .sp{display:none!important}
+html body:not(#_) header .back{order:0;width:30px!important;height:30px!important}
+html body:not(#_) header .encb{order:1;margin:0!important}
+html body:not(#_) header #gbtn{order:2;margin-left:auto!important;padding:4px 9px!important}
+html body:not(#_) header #ptabs{order:3;flex:1 0 100%!important;display:flex!important;flex-direction:column;align-self:stretch}
+html body:not(#_) header #sub{order:4;flex:1 0 100%!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:4px!important;margin:0!important}
+html body:not(#_) header #sub .tabs{display:flex!important;flex-wrap:wrap}
+html body:not(#_) header .tabs .tab{flex:1 1 auto;padding:4px 6px!important;font-size:12.5px!important;line-height:1.15;white-space:normal!important;text-align:center}
+html body:not(#_) header #ptabs .tab{width:100%}
+html body:not(#_) header #ntabs{flex-wrap:nowrap!important}
+html body:not(#_) header #ntabs .tab{flex:1 1 0;min-width:0;padding:4px 0!important}
+html body:not(#_) .mctl{grid-column:2;grid-row:2;width:auto!important;min-height:0;overflow-y:auto;padding:2px 0 0!important;align-self:stretch}
+html body:not(#_) .mctl .mrow{gap:5px!important;margin-bottom:6px!important;min-height:0!important;flex-wrap:wrap}
+html body:not(#_) .mctl .msl{flex-wrap:wrap;gap:0 1px!important;font-size:12.5px!important}
+html body:not(#_) .mctl .msl span{flex:1 0 100%;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(#_) .mctl .msl input[type=range]{flex:1 1 0;min-width:0;width:auto}
+html body:not(#_) .mctl .mst{flex:none;width:20px!important;min-width:0!important;padding:0!important}
+html body:not(#_) .mctl .msel{flex:1 0 100%!important;gap:4px!important;justify-content:space-between;font-size:12px!important}
+html body:not(#_) .mctl .mmbtn{padding:4px 7px!important;font-size:12.5px!important;min-width:0!important}
+html body:not(#_) .mctl .mval{white-space:nowrap;overflow:visible!important}
+html body:not(#_) .card #sch{top:46px!important;left:10px!important;right:auto!important}
+html body:not(#_) .card:has(#sch) .ctls .ctl:last-child{position:absolute!important;left:var(--vbl,150px)!important;top:var(--vbt,46px)!important;flex-direction:row!important}
+html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!important;right:169px!important;border:1px solid var(--line)!important;border-radius:10px!important}
+}
+</style></head><body data-part="1">
+<style>@media (max-width:820px) and (orientation:portrait){.ctl:first-child{flex-wrap:wrap;row-gap:6px}}.two{font-size:.84em;line-height:1.14;text-align:left;white-space:nowrap}.lab-emo{display:none}body[data-lab="electromagnetismo"] .lab-emo{display:block}body[data-lab="electromagnetismo"] span.lab-emo{display:inline}body[data-lab="electromagnetismo"] table.lab-emo{display:table}body[data-lab="electromagnetismo"] .lab-amp{display:none}.fbtn.tog{background:#fff4e8;border-color:#f5821f;color:#7a3d06}.fbtn.tog:hover{background:#ffe9d2}.fbtn.tog svg{flex:none}.fbtn.tog circle{fill:#f5821f}.fbtn.tog.on{background:#f5821f;border-color:#f5821f;color:#fff}.fbtn.tog.on:hover{background:#ec7612}.fbtn.tog.on circle{fill:#fff}html.dk .fbtn.tog{background:#3a2412;border-color:#f5821f;color:#ffd9b5}html.dk .fbtn.tog.on{background:#f5821f;color:#fff}.fnote{align-self:center;font:500 12px/1.2 Inter,system-ui,sans-serif;color:var(--slate);background:rgba(255,255,255,.9);border-radius:10px;padding:4px 9px}.fnote[hidden]{display:none}@media (max-width:820px),(max-height:520px){.ctl:first-child{flex:1;min-width:0;padding-right:8px}.fbtn.tog{flex:0 1 auto;min-width:0;height:auto;min-height:26px;padding:3px 9px;line-height:1.15;text-align:left;border-radius:13px}}html.dk .fnote{background:rgba(20,26,33,.9)}.tabs{display:inline-flex;border:1px solid #1d5fa8;border-radius:8px;overflow:hidden;flex:none}.tab{font:inherit;font-weight:600;font-size:clamp(13px,1.6vw,15px);border:0;background:var(--bg);color:#1d5fa8;padding:4px 14px;cursor:pointer}.tab+.tab{border-left:1px solid #1d5fa8}.tab.on{background:#1d5fa8;color:#fff}html.dk .tab{color:#7fb2e5}html.dk .tab.on{background:#6ea6e8;color:#0b1622}.sub{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--slate);flex:none}.sub .tabs{border-color:#9fb3c8}.sub .tab{font-size:14px;color:#3d5a78;padding:3px 11px}.sub .tab+.tab{border-left-color:#9fb3c8}.sub .tab.on{background:#e3edf8;color:#17324d}html.dk .sub .tab{color:#9cc3ea}html.dk .sub .tab.on{background:#1c2a3a;color:#e3e8ee}body[data-part="1"] .p2,body[data-part="2"] .p1{display:none}@media (max-width:820px),(max-height:520px){header .sub{order:4;gap:6px}.tab{padding:4px 10px}.sub .tab{padding:3px 9px}#sublab{font-size:13px}}@media (max-height:520px) and (orientation:landscape){header .sub{order:0}#sublab{display:none}}.sim3.grab{cursor:grab}.sim3.dragging{cursor:grabbing}.calov{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;gap:6px;background:var(--paper);border-radius:10px;padding:10px 14px}.calov.on{display:flex}.calov .ch{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.calov h3{margin:0;font-size:clamp(14px,2vh,18px);color:var(--navy);flex:1 1 0;min-width:0}.calov .cs{flex:1;min-height:0;width:100%;height:100%;display:block}.calov .x{font:inherit;font-size:.9em;font-weight:600;border:1px solid #9fb0c2;background:var(--bg);color:var(--navy);border-radius:8px;padding:.3em 1em;cursor:pointer}@media (max-width:820px),(max-height:520px){.calov{padding:8px 10px}.calov h3{font-size:14px}}</style>
+<style id="difcss">.ins{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;gap:5px}
+.insc{box-sizing:border-box;border:2px solid #fff;border-radius:9px;box-shadow:0 0 0 1px rgba(20,30,45,.28),0 3px 10px rgba(20,30,45,.2);touch-action:none;cursor:zoom-in}html.dk .insc{border-color:#27313c}
+@media (min-width:821px) and (min-height:521px){.mctl{z-index:40!important;box-sizing:border-box;width:324px}.mctl.bt{top:auto;bottom:9px}.mctl .msl>span{min-width:5.2em;width:5.2em}.mctl .msl{flex:1 1 auto}.mctl .msl input{flex:1 1 auto;min-width:0}.mctl .mrow.opts{min-height:27px!important}}
+html body:not(#_) .mctl .mrow.acts{flex-wrap:nowrap!important;gap:6px!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 0!important;min-width:0}
+html body:not(#_) .mctl .mrow.acts .mmbtn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:24px;padding:0 9px!important;font-size:12px!important;font-weight:600;border-radius:7px;white-space:nowrap}.mctl .mmbtn svg{flex:none}
+html body:not(#_) .mctl .mmbtn.go{background:#1f4e79!important;border-color:#1f4e79!important;color:#fff!important;box-shadow:0 1px 2px rgba(20,30,45,.25)!important}html body:not(#_) .mctl .mmbtn.go:hover{background:#27609a!important}html body:not(#_) .mctl .mmbtn.go:active{background:#1a4268!important}
+html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#2f6fa8!important}
+html body:not(#_) .mctl .mrow.opts{flex-wrap:nowrap!important;gap:6px!important;align-items:center}.mctl .olab{flex:none;width:5.2em;font:600 11px/1.15 Inter,system-ui,sans-serif;color:var(--ink)}.mctl .olab i{font-family:Georgia,serif}.mctl .oset{flex:1 1 auto;min-width:0;display:flex;gap:4px}
+html body:not(#_) .mctl .mmbtn.opt{flex:1 1 0;min-width:0;height:22px;padding:0 5px!important;font-size:11.5px!important;font-weight:600;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body:not(#_) .mctl .oset.one .mmbtn.opt{flex:0 0 auto;padding:0 18px!important}
+html body:not(#_) .mctl .mmbtn.opt.sel{background:#dce9f8!important;border-color:#1d5fa8!important;color:#123a66!important;box-shadow:inset 0 0 0 1px #1d5fa8!important}
+html.dk body:not(#_) .mctl .mmbtn.opt.sel{background:#1f3550!important;border-color:#7fb2e5!important;color:#e3eefb!important;box-shadow:inset 0 0 0 1px #7fb2e5!important}
+@media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.acts .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px}html body:not(#_) .mctl .mmbtn.opt{height:30px;font-size:13px!important;border-radius:8px}.mctl .olab{font-size:12px;width:auto}}
+@media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts{max-width:380px;margin-left:auto!important;margin-right:auto!important}}
+@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.opts{flex-wrap:wrap!important}.mctl .olab{flex:1 0 100%}html body:not(#_) .mctl .mmbtn.opt{padding:0 2px!important;font-size:12px!important}}
+.card.meas .ctls,.card.meas .ins{visibility:hidden}
+.calov.zmw{background:transparent;flex-direction:row;gap:12px;padding:8px 10px}.zmw .zl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.zmw .zi{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 0 0 1px rgba(20,30,45,.35)}.zmw .zi.mv{cursor:grabbing}
+.zmw .zr{flex:none;width:var(--zrw,236px);box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:var(--zrt,0px) 2px var(--zrb,0px) 2px}
+.zmw .zv{width:100%;aspect-ratio:1/.5;cursor:zoom-in}
+@media (max-width:820px) and (orientation:portrait){.calov.zmw{flex-direction:column;gap:8px}.zmw .zl{flex:1 1 auto;min-height:0}.zmw .zr{width:auto;flex:none;padding:0}.zmw .zv{width:min(78%,320px);margin:0 auto}}
+@media (orientation:landscape) and (max-height:520px){.zmw .zr{width:190px}}
+@media (max-width:820px) and (orientation:portrait){header #ptabs{display:flex;flex:1 1 100%;min-width:0}header #ptabs .tab{flex:1 1 auto;min-width:0;padding:4px 5px;font-size:clamp(11px,3.4vw,14px);white-space:nowrap}}
+.side table.kt{width:auto;margin:.4em auto}.side table.kt td,.side table.kt th{padding:.15em .9em;text-align:center}</style>
+<header><a class="back" href="laboratorios.html#cuantica" aria-label="Volver al Laboratorio de Física Cuántica">←</a><h1>Interferencias y difracción</h1>
+<div class="tabs" role="tablist" id="ptabs"><button class="tab on" data-p="1" type="button">Doble rendija</button><button class="tab" data-p="2" type="button">Abertura circular</button><button class="tab" data-p="3" type="button">Red de difracción</button></div>
+<span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
+<main><section class="left"><div class="card">
+<div class="sim3" id="v3" aria-label="Montaje en 3D: láser de helio-neón, lente y portadiafragmas en un banco óptico, pantalla milimetrada sobre la mesa y cinta métrica tendida entre el portadiafragmas y la pantalla"><canvas id="cv"></canvas></div>
+<div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>el haz de luz</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
+</div><div class="mctl" id="mctl"></div></section>
+<aside class="side card" id="side">
+<h2>Qué se observa</h2>
+<p>La luz de un láser atraviesa una doble rendija, una abertura circular o una red de difracción y forma su figura en una pantalla milimetrada, a una distancia <i>a</i>.</p>
+<p>Doble rendija, de separación <i>g</i>: el máximo de orden <i>n</i> queda a una distancia <i>d</i><sub>n</sub> del central, con</p>
+<div class="eq" data-tex="n\lambda=\dfrac{g}{a}\,d_n" aria-label="n lambda igual a g partido por a, por d sub n"><i>nλ</i> = (<i>g</i>/<i>a</i>)·<i>d</i><sub>n</sub></div>
+<p>Abertura circular, de radio <i>R</i>: el anillo de orden <i>n</i> se ve bajo un ángulo <i>ϕ</i><sub>n</sub> que cumple</p>
+<div class="eq" data-tex="\sin\phi_n=\dfrac{k_n}{R}\,n\lambda" aria-label="seno de fi sub n igual a k sub n partido por R, por n lambda">sen <i>ϕ</i><sub>n</sub> = (<i>k</i><sub>n</sub>/<i>R</i>)·<i>nλ</i></div>
+<p>y, como la pantalla está lejos, su radio <i>r</i><sub>n</sub> da ese ángulo:</p>
+<div class="eq" data-tex="\sin\phi_n\simeq\tan\phi_n=\dfrac{r_n}{a}" aria-label="seno de fi sub n aproximadamente igual a su tangente, r sub n partido por a">sen <i>ϕ</i><sub>n</sub> ≃ tan <i>ϕ</i><sub>n</sub> = <i>r</i><sub>n</sub>/<i>a</i></div>
+<p>Red de difracción, de constante <i>d</i>: el máximo de orden <i>n</i> queda a una distancia <i>r</i><sub>n</sub> del central, con tan <i>θ</i><sub>n</sub> = <i>r</i><sub>n</sub>/<i>a</i> y</p>
+<div class="eq" data-tex="\sin\theta_n=\dfrac{n\lambda}{d}" aria-label="seno de theta sub n igual a n lambda partido por d">sen <i>θ</i><sub>n</sub> = <i>nλ</i>/<i>d</i></div>
+<h2>Qué hay que medir</h2>
+<p>El montaje ya está hecho y el láser, encendido. En las tres partes, <i>a</i> se lee en la cinta métrica y las posiciones de la figura, en la pantalla milimetrada.</p>
+<p>Doble rendija: elige el par de rendijas y aleja la pantalla hasta ver la figura con claridad. Anota <i>a</i>, <i>g</i> y las distancias +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> de los máximos de orden <i>n</i> = 1, 2, 3 y 4, a la derecha y a la izquierda del central. Representa +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> frente a <i>n</i> y ajusta cada recta por mínimos cuadrados. Calcula <i>λ</i> para cada <i>n</i>, su valor medio y su error.</p>
+<p>Abertura circular: para varias distancias <i>a</i>, mide el radio <i>r</i><sub>n</sub> del mayor anillo, de máxima o de mínima intensidad, que se vea con nitidez. Anota su orden <i>n</i> y si es un máximo o un mínimo. Calcula el radio <i>R</i> de la abertura con su error, su valor medio, y compáralo con el diámetro que indica la placa.</p>
+<p>Red de difracción: con la pantalla a una distancia suficiente, mide las distancias <i>r</i><sub>n</sub> de varios órdenes al máximo central y deduce la constante <i>d</i>. Repite con la otra red y compara con las líneas por milímetro que indica cada una. En alguna red faltan máximos, enmascarados por la anchura de sus líneas: tenlo en cuenta al dar a cada uno su orden <i>n</i>.</p>
+<h2>Tablas de la ficha <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>n</i></th><th>+<i>d</i><sub>n</sub> (mm)</th><th>−<i>d</i><sub>n</sub> (mm)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr></table>
+<table><tr><th><i>a</i> ± <i>E</i><sub>a</sub> (mm)</th><th><i>n</i></th><th>máx/mín</th><th><i>r</i><sub>n</sub> ± <i>E</i><sub>r</sub> (mm)</th><th><i>R</i> ± <i>E</i><sub>R</sub> (mm)</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>Son datos la anchura <i>b</i> y la separación <i>g</i> de cada par de rendijas, escritas bajo ellas en milímetros, y la longitud de onda del láser, escrita en su placa (se usa en la abertura y en las redes).</p>
+<p>También las constantes <i>k</i><sub>n</sub> de la abertura circular:</p>
+<table class="kt"><tr><th><i>n</i></th><th><i>k</i> máx</th><th><i>k</i> mín</th></tr><tr><td>1</td><td>0,00</td><td>0,61</td></tr><tr><td>2</td><td>0,41</td><td>0,56</td></tr><tr><td>3</td><td>0,44</td><td>0,54</td></tr><tr><td>4</td><td>0,46</td><td>0,53</td></tr></table>
+<p>Aquí <i>n</i> = 1 es el máximo central y el primer anillo oscuro; <i>n</i> = 2, el primer anillo luminoso y el segundo oscuro, y así sucesivamente.</p>
+<p><i>a</i> se lee en la cinta métrica, donde la corta el canto de la pantalla. La cinta aprecia 1 mm: ese es su error.</p>
+<p><i>d</i><sub>n</sub> y <i>r</i><sub>n</sub> se miden sobre el papel de la pantalla, que aprecia 1 mm: ese es su error. Cada una es la diferencia entre la posición del máximo o del anillo y la del centro de la figura; en los anillos conviene medir el diámetro, de lado a lado, y dividirlo entre dos.</p>
+<h2>Cómo se usa</h2>
+<p>Partes: las pestañas de arriba cambian la placa que hay en el portadiafragmas: la doble rendija, la abertura circular (con la lente, que ensancha el haz para iluminarla bien) o una red. Las demás placas quedan en la mesa.</p>
+<p>Rendijas y redes: los botones del panel eligen el par de rendijas que queda en el haz, con su <i>b</i> y su <i>g</i>, o la red que se coloca.</p>
+<p>Pantalla: se acerca o se aleja con el deslizador «Pantalla» o arrastrándola. La ventana pequeña muestra la cinta métrica vista desde arriba, allí donde la corta la pantalla; se amplía con la rueda o con dos dedos y vuelve al tamaño inicial con doble clic.</p>
+<p>Ver la pantalla: abre la pantalla milimetrada de frente; también se abre tocándola. Se amplía con la rueda o con dos dedos, se desplaza arrastrando y vuelve al tamaño inicial con doble clic. La cinta y los mandos siguen a la vista.</p>
+<p>Haz de luz: el botón naranja muestra u oculta el camino de la luz, del láser a la placa y de la placa a cada máximo de la pantalla. Es una ayuda visual: en el laboratorio el haz no se ve en el aire.</p>
+<p data-fino="panel">Panel de mandos: en el ordenador está en una esquina de la escena y en el móvil, bajo la simulación. Los signos − y + mueven la pantalla milímetro a milímetro.</p>
+<p>Vista: arrastra el fondo para girar, usa la rueda (o dos dedos) para acercar donde está el puntero y arrastra con el botón derecho (o dos dedos) para desplazar. Con doble clic te acercas a un aparato (al láser, para leer su placa, o al portadiafragmas) y, con otro doble clic, vuelves a la vista anterior; «Vista inicial» vuelve al encuadre de partida.</p>
+<p class="note">Gemelo de la práctica: las figuras se calculan con la difracción de Fraunhofer de cada placa para la luz de un láser de helio-neón; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+</aside></main>
+<div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
+<script>
+function iniciarApp(){
+"use strict";
+const $=s=>document.querySelector(s);
+const box=$('#v3'),cv=$('#cv');
+const dk=()=>document.documentElement.classList.contains('dk');
+
+/* ================= renderizador, escena y luces ================= */
+/* Materiales y luz del banco. El atlas incluye los reflejos difusos y especulares a varias rugosidades. */
+const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,stencil:true});
+R3.outputEncoding=THREE.sRGBEncoding;
+R3.toneMapping=THREE.ACESFilmicToneMapping;
+R3.toneMappingExposure=1.07;
+R3.physicallyCorrectLights=true;
+R3.shadowMap.enabled=true;
+R3.shadowMap.type=THREE.PCFSoftShadowMap;
+R3.shadowMap.autoUpdate=false;
+const ANI=Math.min(8,R3.capabilities.getMaxAnisotropy());
+const SC=new THREE.Scene();SC.background=new THREE.Color(dk()?'#0f141a':'#ffffff');
+const CAM=new THREE.PerspectiveCamera(34,1,.008,30);
+SC.add(new THREE.HemisphereLight(0xf6f8ff,0xd6cabc,.77));
+const sun=new THREE.DirectionalLight(0xfff4e8,1.68);
+sun.position.set(-.80,2.4,1.20);sun.target.position.set(0,0,-.05);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-1.2,right:1.2,top:1.05,bottom:-1.05,near:.6,far:4.8});
+sun.shadow.bias=-.00018;sun.shadow.normalBias=.00065;
+SC.add(sun,sun.target);
+const fill=new THREE.DirectionalLight(0xdbedff,.52);fill.position.set(1.5,1.1,-.2);SC.add(fill);
+// Luz frontal suave, sin sombras, para que los paneles verticales (generador, polímetros, etiquetas) no queden apagados.
+const front=new THREE.DirectionalLight(0xffffff,.55);front.position.set(.15,.9,2.2);SC.add(front);
+const studio=new THREE.TextureLoader().load('data:image/webp;base64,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',()=>{invalidate()});
+studio.mapping=THREE.CubeUVReflectionMapping;studio.encoding=THREE.RGBM7Encoding;
+studio.minFilter=studio.magFilter=THREE.LinearFilter;studio.generateMipmaps=false;SC.environment=studio;
+
+/* ================= utilidades ================= */
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const std=(c,r=.6,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+const shadow=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=true;q.receiveShadow=true}});return o};
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;return t}
+function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function roundBox(w,h,d,r,bev){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2,curveSegments:5});g.translate(0,0,-(d-2*bev)/2);return g}
+const FONT='Inter,system-ui,sans-serif';
+const finish=(hex,rough,metal=0,extra={})=>std(new THREE.Color(hex).convertSRGBToLinear(),rough,metal,extra);
+const enamelBlue=finish(0x344eb9,.28,.07), bobbinInside=finish(0x252732,.72), phenolic=finish(0x512426,.4,.12);
+const castAlloy=finish(0x98a7a1,.44,.42),brightAlloy=finish(0xc8cfd0,.29,.82),stainless=finish(0xb9c1c4,.24,.9);
+const graphite=finish(0x30323b,.56,.03),ivory=finish(0xdcdcd4,.41,.04);
+const seed=Math.random();const rnd=(()=>{let s=Math.floor(seed*2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647})();
+function turned(profile,material,sides=48){return new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),sides),material)}
+// Sin mesa: el suelo sólo recoge las sombras.
+const benchShadow=new THREE.Mesh(new THREE.PlaneGeometry(6,5),new THREE.ShadowMaterial({opacity:.2}));benchShadow.rotation.x=-Math.PI/2;benchShadow.position.y=.0002;benchShadow.receiveShadow=true;SC.add(benchShadow);
+// Las piezas solidarias con el mismo acabado se dibujan juntas.
+function batchHardware(parent){
+ const pieces=new Map();for(const m of parent.children){if(m.isMesh&&!Array.isArray(m.material)){const key=m.material.uuid+'/'+m.renderOrder+'/'+m.castShadow+'/'+m.receiveShadow;if(!pieces.has(key))pieces.set(key,[]);pieces.get(key).push(m)}}
+ for(const group of pieces.values()){if(group.length<2)continue;const first=group[0];first.updateMatrix();const inv=first.matrix.clone().invert(),xyz=[],normals=[],uv=[],idx=[];
+  for(const m of group){m.updateMatrix();const g=m.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrix)),p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,offset=xyz.length/3;
+   for(let k=0;k<p.count;k++){xyz.push(p.getX(k),p.getY(k),p.getZ(k));normals.push(n.getX(k),n.getY(k),n.getZ(k));uv.push(u?u.getX(k):0,u?u.getY(k):0)}
+   if(g.index){for(let k=0;k<g.index.count;k++)idx.push(offset+g.index.getX(k))}else{for(let k=0;k<p.count;k++)idx.push(offset+k)}
+   if(m!==first)parent.remove(m);
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);first.geometry=g;
+ }
+}
+
+const bootBlue=finish(0x3d4759,.6,.015), caseBlack=finish(0x373b3f,.55,.025), bezelBlack=finish(0x23272b,.42,.04),rubber=finish(0x292c30,.72,.005), greyKey=finish(0x999d99,.46,.05);
+const stipple=(()=>{const side=64,bytes=new Uint8Array(side*side*4);let seed=814;
+ for(let i=0;i<bytes.length;i+=4){seed=(Math.imul(1664525,seed)+1013904223)>>>0;const a=(seed>>>22)/1023-.5,b=((seed>>>11)&1023)/1023-.5;bytes.set([128+35*a,128+35*b,253,255],i)}
+ const tex=new THREE.DataTexture(bytes,side,side,THREE.RGBAFormat);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipMapLinearFilter;tex.generateMipmaps=true;tex.repeat.set(12,21);tex.needsUpdate=true;return tex;})();
+for(const mat of [bootBlue,rubber,caseBlack]){mat.normalMap=stipple;mat.normalScale=new THREE.Vector2(.43,.43)}
+function roundedPath(path,x,y,w,h,r){path.moveTo(x+r,y);path.lineTo(x+w-r,y);path.quadraticCurveTo(x+w,y,x+w,y+r);path.lineTo(x+w,y+h-r);path.quadraticCurveTo(x+w,y+h,x+w-r,y+h);path.lineTo(x+r,y+h);path.quadraticCurveTo(x,y+h,x,y+h-r);path.lineTo(x,y+r);path.quadraticCurveTo(x,y,x+r,y)}
+function molding(shape,d,bevel){const g=new THREE.ExtrudeGeometry(shape,{depth:d-2*bevel,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2,curveSegments:6});g.translate(0,0,-(d-2*bevel)/2);return g;}
+function rimFrame(w,h,edge,r,d,mat){const sh=new THREE.Shape(),hole=new THREE.Path();roundedPath(sh,-w/2,-h/2,w,h,r);roundedPath(hole,-w/2+edge,-h/2+edge,w-2*edge,h-2*edge,Math.max(r-edge,.0006));sh.holes.push(hole);return new THREE.Mesh(molding(sh,d,Math.min(.00045,d/4)),mat)}
+function chamferedBlock(w,h,d,r,b){
+ const geometry=new THREE.BufferGeometry(),pos=[],uv=[],idx=[];
+ for(const [inset,z] of [[b,-d/2],[0,-d/2+b],[0,d/2-b],[b,d/2]]){
+  const a=w/2-inset,k=h/2-inset,c=Math.min(Math.max(.0001,r-inset/2),a*.87,k*.87);
+  for(const [x,y] of [[-a+c,-k],[a-c,-k],[a,-k+c],[a,k-c],[a-c,k],[-a+c,k],[-a,k-c],[-a,-k+c]]){pos.push(x,y,z);uv.push(x/w+.5,y/h+.5)}
+ }
+ for(let j=0;j<3;j++)for(let i=0;i<8;i++){const a=j*8+i,n=j*8+(i+1)%8;idx.push(a,n,a+8,n,n+8,a+8)}
+ for(let i=1;i<7;i++)idx.push(0,i+1,i,24,24+i,25+i);
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setIndex(idx);const flat=geometry.toNonIndexed();flat.computeVertexNormals();return flat;
+}
+
+function partBox(group,w,h,d,r,mat,x,y,z,b=.00065){const thin=Math.min(w,h,d),geo=(thin<.014&&r<=.0045)?chamferedBlock(w,h,d,r,Math.min(b,thin*.20)):roundBox(w,h,d,r,b);const piece=new THREE.Mesh(geo,mat);piece.position.set(x,y,z);group.add(piece);return piece}
+function rod(group,r,l,mat,x,y,z,axis='z',sides=24){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,sides),mat);if(axis==='z')m.rotation.x=Math.PI/2;else if(axis==='x')m.rotation.z=-Math.PI/2;m.position.set(x,y,z);group.add(m);return m;}
+/* ================= acabados: relieve fino, brillo desigual y marcas de uso ================= */
+/* Los objetos reales no son perfectos: la pintura tiene piel de naranja, el metal está cepillado y rayado, el plástico tiene grano y todo acumula roces. */
+const FIN=(()=>{
+ const rng=s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+ function vnoise(cx,cy,seed){const r=rng(seed),g=new Float32Array(cx*cy);for(let i=0;i<g.length;i++)g[i]=r();const sm=t=>t*t*(3-2*t);
+  return (u,v)=>{const x=u*cx,y=v*cy,x0=Math.floor(x),y0=Math.floor(y),fx=sm(x-x0),fy=sm(y-y0),a=(i,j)=>g[(((j%cy)+cy)%cy)*cx+((i%cx)+cx)%cx];
+   return (a(x0,y0)*(1-fx)+a(x0+1,y0)*fx)*(1-fy)+(a(x0,y0+1)*(1-fx)+a(x0+1,y0+1)*fx)*fy}}
+ function grayCanvas(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+  for(let j=0,o=0;j<h;j++)for(let i=0;i<w;i++,o+=4){const k=Math.max(0,Math.min(255,Math.round(255*fn(i/w,j/h))));d[o]=d[o+1]=d[o+2]=k;d[o+3]=255}
+  x.putImageData(im,0,0);return c}
+ function tex(c,rep){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;if(rep)t.repeat.set(rep,rep);return t}
+ /* las marcas se repiten en las ocho baldosas vecinas para que la textura no tenga costuras */
+ function tiled(x,w,h,tile,f){if(!tile){f();return}for(const dx of[-w,0,w])for(const dy of[-h,0,h]){x.save();x.translate(dx,dy);f();x.restore()}}
+ function scratches(x,w,h,n,seed,len,o){const r=rng(seed);x.lineCap='round';for(let i=0;i<n;i++){const px=r()*w,py=r()*h,a=o.along?(r()-.5)*.6:r()*Math.PI*2,L=len*(.25+r()),k1=(r()-.5)*L*.12,k2=(r()-.5)*L*.12,col=o.col(r()),lw=o.w*(.6+r()*.8);
+   tiled(x,w,h,o.tile,()=>{x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*L*.5+k1,py+Math.sin(a)*L*.5+k2,px+Math.cos(a)*L,py+Math.sin(a)*L);x.stroke()})}}
+ function smudges(x,w,h,n,seed,R,col,tile){const r=rng(seed),c0=col.replace(/[\d.]+\)$/,'0)');for(let i=0;i<n;i++){const px=r()*w,py=r()*h,q=R*(.5+r());
+   tiled(x,w,h,tile,()=>{const g=x.createRadialGradient(px,py,0,px,py,q);g.addColorStop(0,col);g.addColorStop(1,c0);x.fillStyle=g;x.fillRect(px-q,py-q,2*q,2*q)})}}
+ const memo=f=>{let v;return()=>v||(v=f())};
+ /* pintura: relieve de piel de naranja; una baldosa mide 25 cm */
+ const PEEL=memo(()=>{const a=vnoise(128,128,21),b=vnoise(32,32,22),c=grayCanvas(1024,1024,(u,v)=>.5+.30*(a(u,v)-.5)+.16*(b(u,v)-.5));
+  scratches(c.getContext('2d'),1024,1024,12,33,300,{along:true,w:1.6,tile:true,col:()=>'rgba(20,20,20,.4)'});return tex(c,4)});
+ /* brillo desigual, zonas pulidas por el roce y rayas finas */
+ const glossTex=(k,S,sd)=>memo(()=>{const a=vnoise(12,12,sd),b=vnoise(84,84,sd+1),c=grayCanvas(S,S,(u,v)=>.505+k*(.13*(a(u,v)-.5)+.06*(b(u,v)-.5))),x=c.getContext('2d'),q=S/1024;
+  smudges(x,S,S,7,sd+66,100*q,'rgba(70,70,70,'+(.32*k).toFixed(3)+')',true);scratches(x,S,S,26,sd+20,330*q,{along:true,w:1.5*Math.sqrt(q),tile:true,col:t=>'rgba(235,235,235,'+(k*(.22+.4*t)).toFixed(3)+')'});return tex(c,4)});
+ const GLOSS=glossTex(1,1024,11),GLOSS_D=glossTex(.4,512,15); /* en los colores oscuros cualquier cambio de brillo se nota mucho más: van más tenues */
+ /* metal cepillado: vetas a lo largo de u con algunas rayas cruzadas; una baldosa mide 8 cm */
+ const brushTex=(k,sd)=>memo(()=>{const a=vnoise(5,240,sd),b=vnoise(28,28,sd+1),c=grayCanvas(256,256,(u,v)=>.42+k*(.15*(a(u,v)-.5)+.07*(b(u,v)-.5)));
+  scratches(c.getContext('2d'),256,256,14,sd+2,70,{along:false,w:.8,tile:true,col:t=>'rgba(200,200,200,'+k*(.14+.26*t)+')'});return tex(c,12.5)});
+ const BRUSH=brushTex(1,41),BRUSH_D=brushTex(.5,45); /* el metal oscuro (anodizado negro) lleva la veta más tenue */
+ /* grano del plástico inyectado; una baldosa mide 12,5 cm */
+ const GRAIN=memo(()=>{const S=512,by=new Uint8Array(S*S*4),r=rng(814);for(let i=0;i<by.length;i+=4){by[i]=128+35*(r()-.5);by[i+1]=128+35*(r()-.5);by[i+2]=253;by[i+3]=255}
+  const t=new THREE.DataTexture(by,S,S,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipMapLinearFilter;t.generateMipmaps=true;t.repeat.set(8,8);t.needsUpdate=true;return t});
+ const BASE=memo(()=>{const a=vnoise(18,18,61),b=vnoise(150,150,62);return grayCanvas(256,256,(u,v)=>.40+.28*a(u,v)+.12*b(u,v))});
+ /* frontales y rótulos (coordenadas de 0 a 1): brillo desigual, rayas y los roces circulares que dejan las clavijas alrededor de cada borne */
+ function panel(mat,o={}){if(!mat||mat.roughnessMap)return;const W=o.w||512,H=o.h||Math.max(64,Math.round(W*(o.ratio||1))),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),sd=o.seed||60,k=W/512;
+  x.drawImage(BASE(),0,0,W,H);smudges(x,W,H,9,sd+7,76*k,'rgba(40,40,40,.55)');scratches(x,W,H,o.n||46,sd+3,120*k,{along:false,w:1.3*k,col:t=>'rgba(240,240,240,'+(.3+.45*t)+')'});
+  if(o.socks){x.lineCap='round';for(const [u,v,rad] of o.socks){const sx=u*W,sy=v*H,r=rng(600+Math.round(sx*7+sy)),R=(rad||.04)*W;for(let i=0;i<8;i++){const a0=r()*6.28;x.strokeStyle='rgba(245,245,245,'+(.25+.4*r())+')';x.lineWidth=(1+r())*k;x.beginPath();x.arc(sx+(r()-.5)*R*.2,sy+(r()-.5)*R*.2,R*(1+r()*.5),a0,a0+.5+r()*1.2);x.stroke()}}}
+  const t=new THREE.CanvasTexture(c);t.anisotropy=ANI;mat.roughnessMap=t;mat.roughness=Math.min(1,mat.roughness/.52);mat.needsUpdate=true}
+ /* roces y rayas sobre un dibujo de color (frontales que se redibujan): siempre los mismos, porque la semilla es fija */
+ function wear(x,w,h,seed,o={}){const R=Math.max(w,h);smudges(x,w,h,o.tone||6,seed+1,R*.12,'rgba(0,0,0,.05)');smudges(x,w,h,o.tone||6,seed+2,R*.10,'rgba(255,255,255,.05)');
+  scratches(x,w,h,o.n||18,seed+3,o.len||R*.09,{along:false,w:o.w||1,col:t=>t<.5?'rgba(40,40,36,'+(.08+.16*t)+')':'rgba(255,255,255,'+(.08+.18*(t-.5))+')'});
+  if(o.socks){const r=rng(seed+9);x.lineCap='round';for(const [sx,sy,rad] of o.socks)for(let i=0;i<7;i++){const a0=r()*6.28;x.strokeStyle=(o.dark?'rgba(255,255,255,':'rgba(60,60,56,')+(.07+.11*r())+')';x.lineWidth=(o.w||1)*(.8+r());x.beginPath();x.arc(sx+(r()-.5)*rad*.2,sy+(r()-.5)*rad*.2,rad*(1+r()*.5),a0,a0+.5+r()*1.2);x.stroke()}}}
+ /* coordenadas de textura en metros: cada cara se proyecta sobre el plano que mira y la veta va a lo largo del eje más largo de la pieza */
+ const cache=new Map();
+ function metric(g,sc){const key=g.uuid+'/'+sc.x.toFixed(3)+'/'+sc.y.toFixed(3)+'/'+sc.z.toFixed(3);let n=cache.get(key);if(n)return n;
+  n=g.index?g.toNonIndexed():g.clone();const P=n.attributes.position,N=P.count,uv=new Float32Array(N*2),s=[sc.x,sc.y,sc.z];n.computeBoundingBox();
+  const bb=n.boundingBox,d=[(bb.max.x-bb.min.x)*Math.abs(s[0]),(bb.max.y-bb.min.y)*Math.abs(s[1]),(bb.max.z-bb.min.z)*Math.abs(s[2])],long=d.indexOf(Math.max(d[0],d[1],d[2])),p=[[0,0,0],[0,0,0],[0,0,0]];
+  for(let i=0;i+2<N;i+=3){for(let k=0;k<3;k++){p[k][0]=P.getX(i+k)*s[0];p[k][1]=P.getY(i+k)*s[1];p[k][2]=P.getZ(i+k)*s[2]}
+   const ax=p[1][0]-p[0][0],ay=p[1][1]-p[0][1],az=p[1][2]-p[0][2],bx=p[2][0]-p[0][0],by=p[2][1]-p[0][1],bz=p[2][2]-p[0][2],nn=[Math.abs(ay*bz-az*by),Math.abs(az*bx-ax*bz),Math.abs(ax*by-ay*bx)],k=nn.indexOf(Math.max(nn[0],nn[1],nn[2])),o=[0,1,2].filter(q=>q!==k),a=o.includes(long)?long:o[0],b=o[0]===a?o[1]:o[0];
+   for(let q=0;q<3;q++){uv[2*(i+q)]=p[q][a];uv[2*(i+q)+1]=p[q][b]}}
+  n.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));n.userData=g.userData;cache.set(key,n);cache.set(n.uuid+key.slice(g.uuid.length),n);return n}
+ function dress(m,kind,o){const sc=v=>Math.min(1,v/.5),c=m.color,dark=.2126*c.r+.7152*c.g+.0722*c.b<.045,G=dark?GLOSS_D:GLOSS;
+  if(kind==='brush'){m.roughnessMap=(dark?BRUSH_D:BRUSH)();m.roughness=Math.min(1,m.roughness/.42)}
+  else if(kind==='gloss'){m.roughnessMap=G();m.roughness=sc(m.roughness)}
+  else if(kind==='paint'){m.bumpMap=PEEL();m.bumpScale=.0006*(o.peel||1)*(m.metalness>.3?.4:1);m.roughnessMap=G();m.roughness=sc(m.roughness)}
+  else if(kind==='grain'){m.normalMap=GRAIN();m.normalScale=new THREE.Vector2(o.grain||.5,o.grain||.5);m.roughnessMap=G();m.roughness=sc(m.roughness)}
+  m.userData.fin=kind;m.needsUpdate=true;return m}
+ const plain=THREE.Material.prototype.onBeforeCompile;
+ /* recorre las piezas de los aparatos y da a cada material el acabado que le corresponde */
+ function apply(roots,o={}){const ex=new Set(o.exclude||[]),skip=new Set(o.skip||[]),kinds=o.kinds||new Map(),foreign=new Set(),list=[],byMat=new Map();
+  for(const r of o.foreign||[])r.traverse(q=>{if(q.isMesh&&q.material&&!Array.isArray(q.material))foreign.add(q.material)});
+  const walk=n=>{if(ex.has(n))return;if(n.isMesh&&!n.isInstancedMesh)list.push(n);for(const c of n.children)walk(c)};roots.forEach(walk);
+  for(const q of list){const m=q.material;if(!m||Array.isArray(m)||!m.isMeshStandardMaterial||m.transparent||m.alphaTest>0||m.stencilWrite||m.onBeforeCompile!==plain||skip.has(m)||m.userData.fin)continue;
+   if(m.map){if(o.panels!==false&&!m.roughnessMap&&!m.normalMap&&!m.bumpMap&&!foreign.has(m)&&q.geometry.type==='PlaneGeometry'){const P=q.geometry.parameters;panel(m,{w:256,ratio:P.height/P.width,seed:60+Math.round(P.width*9000+P.height*4000)%50,n:22})}continue}
+   if(m.normalMap||m.bumpMap||m.roughnessMap||m.emissiveMap||m.alphaMap||(m.emissive&&m.emissive.getHex()))continue;
+   if(!q.geometry.boundingBox)q.geometry.computeBoundingBox();const bb=q.geometry.boundingBox,dg=Math.hypot((bb.max.x-bb.min.x)*q.scale.x,(bb.max.y-bb.min.y)*q.scale.y,(bb.max.z-bb.min.z)*q.scale.z);
+   let e=byMat.get(m);if(!e){e={max:0,ms:[]};byMat.set(m,e)}e.max=Math.max(e.max,dg);e.ms.push(q)}
+  for(const [m,e] of byMat){if(e.max<(o.min||.022))continue;const c=m.color,lum=.2126*c.r+.7152*c.g+.0722*c.b;
+   const kind=kinds.get(m)||(m.metalness>=.5?'brush':m.roughness<.35?'gloss':lum<.045?'grain':'paint');if(kind==='none')continue;
+   const t=dress(foreign.has(m)?m.clone():m,kind,o);for(const q of e.ms){q.material=t;q.geometry=metric(q.geometry,q.scale)}}
+  /* vistos casi de canto, la pintura y el plástico reflejaban el entorno claro y se volvían blanquecinos: se rebaja ese reflejo en todo lo que no es metal ni vidrio */
+  const calm=()=>{if(typeof SC!=='undefined')SC.traverse(q=>{const m=q.isMesh&&q.material;if(m&&m.isMeshStandardMaterial&&!m.transparent&&!(m.transmission>0)&&m.metalness<.4&&!m.userData.calm){m.userData.calm=1;m.envMapIntensity*=.4}})};calm();setTimeout(()=>{calm();if(typeof invalidate==='function')invalidate()},0)}
+ return {rng,vnoise,scratches,smudges,panel,wear,metric,apply,dress};
+})();
+/* ================= interferencias y difracción: materiales y utilidades ================= */
+// Ejes de la escena: x a lo largo del banco óptico, en el sentido de la luz; y hacia arriba; z hacia quien mira. Todo está a su tamaño real.
+// El montaje es largo (del láser a la pantalla hay más de dos metros): la luz que da sombra se abre para cubrirlo entero.
+sun.position.set(-.55,2.4,1.25);sun.target.position.set(0,0,0);Object.assign(sun.shadow.camera,{left:-1.75,right:1.75,top:1.3,bottom:-1.3});sun.shadow.camera.updateProjectionMatrix();
+if(R3.capabilities.maxTextureSize>=4096&&!matchMedia('(max-width:820px),(max-height:520px)').matches)sun.shadow.mapSize.set(4096,2048);
+const mm=v=>v/1000; // de milímetros a metros de la escena
+// Vidrio: casi invisible de frente y más marcado en los contornos, con los reflejos del entorno por encima
+function glassMat(o={}){const a0=o.a0??.05,a1=o.a1??.5,pw=o.pw??2.4,ks=o.spec??1.3,m=new THREE.MeshPhysicalMaterial({color:new THREE.Color(o.color||0xf1faf7).convertSRGBToLinear(),roughness:o.rough??.035,metalness:0,transparent:true,depthWrite:false,side:o.side??THREE.FrontSide,envMapIntensity:o.env??1.2,clearcoat:.5,clearcoatRoughness:.05});
+ m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace(/gl_FragColor\s*=\s*vec4\(\s*outgoingLight\s*,\s*diffuseColor\.a\s*\);/,'float fr=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),'+pw.toFixed(2)+');float sp=dot(reflectedLight.directSpecular+reflectedLight.indirectSpecular,vec3(.3333));gl_FragColor=vec4(outgoingLight,clamp(mix('+a0.toFixed(3)+','+a1.toFixed(3)+',fr)+'+ks.toFixed(2)+'*sp,0.,1.));')};
+ m.customProgramCacheKey=()=>'vidrio'+a0+'/'+a1+'/'+pw+'/'+ks;return m}
+const lathe=(P,n=48)=>new THREE.LatheGeometry(P.map(([r,y])=>new THREE.Vector2(r,y)),n);
+const latheX=(P,n=48)=>lathe(P,n).rotateZ(-Math.PI/2);
+// caja de cantos redondeados con sus medidas exteriores exactas (el bisel no la agranda)
+function pbox(g,w,h,d,r,mat,x,y,z,b=.00065){const thin=Math.min(w,h,d),geo=(thin<.014&&r<=.0045)?chamferedBlock(w,h,d,r,Math.min(b,thin*.2)):roundBox(w-2*b,h-2*b,d,Math.max(.0003,r-b),b),m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m}
+const opaque=o=>{o.traverse(q=>{if(q.isMesh&&!q.material.transparent&&q.material.visible!==false&&!q.userData.noSh){q.castShadow=true;q.receiveShadow=true}});return o};
+const anod=finish(0x1c1e21,.42,.45),anodSoft=finish(0x26292d,.5,.3),blackPlastic=finish(0x1c1d20,.5,.03),steelRod=finish(0xc3c9cb,.25,.9),knobGrey=finish(0x8a9093,.5,.25),holeMat=finish(0x08090a,.8),
+ laserBlue=finish(0x2c436b,.4,.35),capBlack=finish(0x141517,.5,.1),castGrey=finish(0x4d5257,.5,.55),plateDark=finish(0x24272b,.55,.3),tapeYellow=finish(0xf0bd14,.42,.04),chrome=finish(0xd5d9da,.2,.95),rockerRed=finish(0xc3271e,.4,.02);
+const AX=mm(280),BT=mm(90),COL=mm(60); // altura del eje óptico, de la cara de arriba del banco y de la columna de los jinetes
+const BP={las:250,len:640,hol:900}; // posición de cada jinete, en milímetros desde el extremo del banco donde va el láser
+const bx=p=>mm(p-500);
+const txtMat=(w,h,draw,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({map:canvasTex(w,h,draw),roughness:.6},o));m.userData.txt=true;return m};
+const glued=m=>{m.material.polygonOffset=true;m.material.polygonOffsetFactor=-2;m.material.polygonOffsetUnits=-2;return m}; // un rótulo pegado a su soporte se dibuja siempre por delante de él, también de lejos
+/* ================= banco óptico ================= */
+// Perfil de aluminio anodizado en negro, de un metro, sobre dos travesaños con patas regulables. En el ala delantera lleva una regla en centímetros.
+function makeBench(){const g=new THREE.Group(),sh=new THREE.Shape(),P=[[-48,0],[48,0],[48,9],[35,9],[35,14],[30,19],[30,36],[26,40],[-26,40],[-30,36],[-30,19],[-35,14],[-35,9],[-48,9]];
+ sh.moveTo(mm(P[0][0]),mm(P[0][1]));for(const p of P.slice(1))sh.lineTo(mm(p[0]),mm(p[1]));sh.closePath();
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:mm(1000),bevelEnabled:false});geo.translate(0,0,-mm(500));geo.rotateY(Math.PI/2);const pr=new THREE.Mesh(geo,anod);pr.position.y=BT-mm(40);g.add(pr);
+ const sc=new THREE.Mesh(new THREE.PlaneGeometry(mm(1000),mm(11)),txtMat(4000,44,(x,w,h)=>{x.fillStyle='#17191c';x.fillRect(0,0,w,h);x.strokeStyle='#e9ecea';x.fillStyle='#e9ecea';x.font='500 19px '+FONT;x.textAlign='center';x.textBaseline='alphabetic';
+  for(let i=0;i<=1000;i+=5){const X=i*4,L=i%100===0?20:i%50===0?16:i%10===0?13:7;x.lineWidth=i%10===0?2:1.2;x.beginPath();x.moveTo(X,0);x.lineTo(X,L);x.stroke();if(i%100===0&&i>0&&i<1000)x.fillText(String(i/10),X,41)}x.textAlign='left';x.fillText('cm',10,41)},{roughness:.5,metalness:.3}));
+ sc.rotation.x=-Math.PI/2;sc.position.set(0,BT-mm(31)+.0002,mm(41.5));g.add(sc);
+ for(const X of[-370,370]){pbox(g,mm(30),mm(26),mm(250),mm(3),anod,mm(X),mm(37),0,mm(1));
+  for(const s of[-1,1]){const f=turned([[0,0],[mm(13),0],[mm(14),mm(3)],[mm(14),mm(9)],[mm(5),mm(11)],[mm(5),mm(24)],[0,mm(24)]],blackPlastic,24);f.position.set(mm(X),0,s*mm(108));g.add(f)}}
+ return opaque(g)}
+
+/* ================= jinete ================= */
+// Corredera que abraza el perfil, con el mando que la aprieta por delante y una columna hueca en la que entra el vástago de cada pieza.
+function makeRider(){const g=new THREE.Group();pbox(g,mm(46),mm(12),mm(84),mm(2.5),anodSoft,0,mm(6),0,mm(.8));for(const s of[-1,1])pbox(g,mm(46),mm(30),mm(11),mm(2),anodSoft,0,-mm(9),s*mm(36.5),mm(.8));
+ const k=turned([[0,0],[mm(11),0],[mm(12),mm(2)],[mm(12),mm(11)],[mm(10),mm(13)],[0,mm(13)]],knobGrey,28);k.rotation.x=Math.PI/2;k.position.set(0,-mm(10),mm(42));g.add(k);
+ const c=new THREE.Mesh(lathe([[mm(5.6),mm(12)],[mm(13),mm(12)],[mm(13),mm(12)+COL-mm(1.5)],[mm(11.5),mm(12)+COL],[mm(5.6),mm(12)+COL]],28),anod);g.add(c);
+ const hw=new THREE.Mesh(new THREE.CylinderGeometry(mm(5.6),mm(5.6),mm(30),20,1,true),new THREE.MeshStandardMaterial({color:0x050506,roughness:.9,side:THREE.BackSide}));hw.position.y=mm(12)+COL-mm(15);g.add(hw);const hb=new THREE.Mesh(new THREE.CircleGeometry(mm(5.6),20),holeMat);hb.rotation.x=-Math.PI/2;hb.position.y=mm(12)+COL-mm(29);g.add(hb);
+ rod(g,mm(1.7),mm(8),steelRod,0,mm(12)+COL-mm(13),mm(15),'z',10);rod(g,mm(4.6),mm(6.5),blackPlastic,0,mm(12)+COL-mm(13),mm(21),'z',20); // tornillo que aprieta el vástago
+ return opaque(g)}
+const YC=BT+mm(12)+COL; // altura de la boca de la columna
+// vástago que baja desde la pieza (yTop, medido desde el eje óptico) hasta 38 mm dentro de la columna
+function stem(g,x,yTop,mat){const yb=YC-AX-mm(38);return rod(g,mm(5),yTop-yb,mat,x,(yTop+yb)/2,0,'y',18)}
+
+/* ================= láser de helio-neón ================= */
+// Carcasa de aluminio con tapas negras; la luz sale por delante (+x). En el costado que mira a quien trabaja lleva la placa con la longitud de onda y el aviso de seguridad.
+const LAS={L:420,H:62,W:70,lam:632.8}; // medidas en milímetros y longitud de onda en nanómetros
+function makeLaser(){const g=new THREE.Group(),L=mm(LAS.L),H=mm(LAS.H),W=mm(LAS.W);
+ pbox(g,L-mm(16),H,W,mm(7),laserBlue,0,0,0,mm(1.2));
+ for(const s of[-1,1])pbox(g,mm(9),H+mm(2),W+mm(2),mm(8),capBlack,s*(L/2-mm(4.5)),0,0,mm(1.2));
+ // boca de salida, con el punto de luz
+ const ring=turned([[mm(3.2),0],[mm(9),0],[mm(9),mm(3)],[mm(7.5),mm(4.5)],[mm(3.2),mm(4.5)]],anod,28);ring.rotation.z=-Math.PI/2;ring.position.x=L/2;g.add(ring);
+ const hole=new THREE.Mesh(new THREE.CircleGeometry(mm(3.2),24),holeMat);hole.rotation.y=Math.PI/2;hole.position.x=L/2+mm(.5);g.add(hole);
+ const dot=new THREE.Mesh(new THREE.CircleGeometry(mm(1),16),new THREE.MeshBasicMaterial({color:0xff2a1a,toneMapped:false}));dot.rotation.y=Math.PI/2;dot.position.x=L/2+mm(.8);g.add(dot);
+ // interruptor y piloto, en la tapa de atrás
+ pbox(g,mm(3),mm(20),mm(13),mm(1.5),capBlack,-L/2-mm(1),mm(4),-mm(14),mm(.6));pbox(g,mm(3),mm(15),mm(9),mm(1.2),rockerRed,-L/2-mm(2.2),mm(4),-mm(14),mm(.5));
+ const led=new THREE.Mesh(new THREE.CircleGeometry(mm(2),16),new THREE.MeshBasicMaterial({color:0x35d05a,toneMapped:false}));led.rotation.y=-Math.PI/2;led.position.set(-L/2-mm(.2),mm(4),mm(14));g.add(led);
+ // placa
+ const lab=new THREE.Mesh(new THREE.PlaneGeometry(mm(190),mm(44)),txtMat(1520,352,(x,w,h)=>{const u=w/190;x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#16181b';x.textBaseline='alphabetic';x.textAlign='left';
+   x.font='600 '+7.2*u+'px '+FONT;x.fillText('LÁSER DE HELIO-NEÓN',6*u,11.5*u);x.font='700 '+15*u+'px '+FONT;x.fillText('λ = '+String(LAS.lam).replace('.',',')+' nm',6*u,29*u);x.font='500 '+5.5*u+'px '+FONT;x.fillText('Potencia de salida: 1 mW · Clase 2',6*u,39*u);
+   // aviso: triángulo amarillo con el símbolo del láser
+   const X=108*u;x.fillStyle='#f6c915';x.fillRect(X,0,w-X,h);x.strokeStyle='#16181b';x.fillStyle='#16181b';x.lineWidth=1.6*u;x.lineJoin='round';const cx=X+16*u,cy=24*u,r=12*u;x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r*.95,cy+r*.72);x.lineTo(cx-r*.95,cy+r*.72);x.closePath();x.stroke();
+   x.beginPath();x.arc(cx-2.5*u,cy+2.5*u,1.7*u,0,7);x.fill();x.lineWidth=.8*u;for(let i=0;i<12;i++){const a=i/12*2*Math.PI,r1=(i%2?3.6:5)*u;x.beginPath();x.moveTo(cx-2.5*u+2.3*u*Math.cos(a),cy+2.5*u+2.3*u*Math.sin(a));x.lineTo(cx-2.5*u+r1*Math.cos(a),cy+2.5*u+r1*Math.sin(a));x.stroke()}
+   x.beginPath();x.moveTo(cx+.5*u,cy+2.5*u);x.lineTo(cx+7.5*u,cy+2.5*u);x.stroke();
+   x.font='700 '+5*u+'px '+FONT;x.fillText('RADIACIÓN LÁSER',X+32*u,17*u);x.font='500 '+4.6*u+'px '+FONT;x.fillText('No mirar al haz',X+32*u,25.5*u);x.fillText('ni dirigirlo a nadie',X+32*u,32.5*u)},{roughness:.5}));
+ lab.position.set(-mm(60),0,W/2+.00025);g.add(glued(lab));g.userData.lab=lab;
+ pbox(g,mm(34),mm(10),mm(34),mm(2.5),anod,0,-H/2-mm(5),0,mm(1));stem(g,0,-H/2-mm(9),anod);
+ g.userData.out=V3(L/2+mm(4.5),0,0);return opaque(g)}
+
+/* ================= lente en su soporte ================= */
+// Disco negro con una lente pequeña, de distancia focal corta, montada en el centro. La montura lleva grabada la distancia focal.
+function makeLens(f,dia,rm){const g=new THREE.Group(),R=mm(58),ra=mm(rm),sh=new THREE.Shape();sh.absarc(0,0,R,0,2*Math.PI,false);const ho=new THREE.Path();ho.absarc(0,0,ra,0,2*Math.PI,true);sh.holes.push(ho);
+ const d=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:mm(6),bevelEnabled:true,bevelSize:mm(1.2),bevelThickness:mm(1.2),bevelSegments:2,curveSegments:40}).translate(0,0,-mm(3)).rotateY(Math.PI/2),anod);g.add(d);
+ pbox(g,mm(9),mm(22),mm(26),mm(3),anod,0,-R-mm(6),0,mm(1));stem(g,0,-R-mm(12),anod);
+ g.add(new THREE.Mesh(latheX([[mm(dia/2),-mm(5)],[ra+mm(1.5),-mm(5)],[ra+mm(1.5),mm(5)],[mm(dia/2),mm(5)]],40),anodSoft));
+ const sag=mm(dia*dia/(8*(f*1.04)))+mm(.5),prof=[];for(let i=0;i<=10;i++){const r=mm(dia/2)*i/10;prof.push([r,sag*(1-(i/10)**2)+mm(.6)])}const half=prof.concat(prof.slice().reverse().map(([r,x])=>[r,-x]));
+ const gl=new THREE.Mesh(latheX(half,36),glassMat({a0:.07,a1:.5,env:1.0,spec:.9}));gl.renderOrder=6;g.add(gl);
+ const lab=new THREE.Mesh(new THREE.RingGeometry(mm(dia/2+.8),ra+mm(1.2),48,1),txtMat(512,512,(x,w,h)=>{x.fillStyle='#2a2d31';x.fillRect(0,0,w,h);x.fillStyle='#e6e9e7';x.font='600 46px '+FONT;x.textAlign='center';x.textBaseline='middle';const s='f = +'+f+' mm',rr2=w*.375;x.save();x.translate(w/2,h/2);for(let i=0;i<s.length;i++){const a=(i-(s.length-1)/2)*.19;x.save();x.rotate(a);x.fillText(s[i],0,-rr2);x.restore()}x.restore()},{roughness:.5,metalness:.2}));
+ lab.rotation.y=-Math.PI/2;lab.position.x=-mm(5.05);g.add(glued(lab));return opaque(g)}
+
+/* ================= portadiafragmas ================= */
+// Marco negro con dos guías horizontales: la placa (50 × 50 mm) entra entre ellas y se desliza de lado para elegir qué parte queda en el haz. El plano de la placa pasa por el origen.
+function makeHolder(){const g=new THREE.Group(),sh=new THREE.Shape();roundedPath(sh,-mm(48),-mm(33),mm(96),mm(66),mm(4));const ho=new THREE.Path();ho.absarc(0,0,mm(15),0,2*Math.PI,true);sh.holes.push(ho);
+ g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:mm(3),bevelEnabled:false,curveSegments:32}).translate(0,0,mm(1.6)).rotateY(Math.PI/2),anod));
+ for(const s of[-1,1]){pbox(g,mm(7.4),mm(5),mm(96),mm(1.5),anod,mm(.9),s*mm(27.7),0,mm(.6));pbox(g,mm(1),mm(6.6),mm(96),mm(.5),anod,-mm(2.3),s*mm(26.9),0,mm(.3))}
+ pbox(g,mm(9),mm(22),mm(26),mm(3),anod,mm(.9),-mm(40),0,mm(1));stem(g,mm(.9),-mm(48),anod);return opaque(g)}
+
+/* ================= placas: doble rendija, abertura circular y redes de difracción ================= */
+// Cada par de rendijas lleva escritas debajo su anchura b y su separación g, en milímetros; la abertura, su diámetro, y cada red, sus líneas por milímetro.
+const PAIRS=[{b:.2,g:.25},{b:.1,g:.25},{b:.1,g:.5},{b:.1,g:1}],PZ=[-13.5,-4.5,4.5,13.5]; // anchura y separación de cada par y su sitio a lo ancho de la placa (mm)
+const HOLE=.4; // diámetro nominal de la abertura circular (mm)
+const GRS=[{n:4,k:.5},{n:10,k:.28}]; // redes: líneas por milímetro y fracción de cada periodo que deja pasar la luz
+const es=(v,d)=>v.toFixed(d).replace('.',',');
+function makePlate(draw){const g=new THREE.Group();pbox(g,mm(2.4),mm(50),mm(50),mm(2),blackPlastic,0,0,0,mm(.5));
+ const m=txtMat(1000,1000,(x,w,h)=>{const u=w/49;x.fillStyle='#17181a';x.fillRect(0,0,w,h);x.translate(w/2,h/2);x.scale(u,u);x.textAlign='center';x.textBaseline='middle';draw(x)},{roughness:.38,metalness:.2});
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(mm(49),mm(49)),m);f.rotation.y=-Math.PI/2;f.position.x=-mm(1.23);g.add(glued(f));
+ // por detrás se ve lo mismo, como en un espejo
+ const mb=m.clone();mb.map=m.map.clone();mb.map.wrapS=THREE.RepeatWrapping;mb.map.repeat.x=-1;mb.map.offset.x=1;mb.map.needsUpdate=true;const b=new THREE.Mesh(f.geometry,mb);b.rotation.y=Math.PI/2;b.position.x=mm(1.23);g.add(glued(b));return opaque(g)}
+const win=(x,X,Y,W,H)=>{x.fillStyle='#050607';x.fillRect(X,Y,W,H);x.strokeStyle='#4a4f55';x.lineWidth=.25;x.strokeRect(X,Y,W,H)};
+function drawSlits(x){win(x,-20.5,-10,41,18);x.fillStyle='#dfe6ea';
+ PAIRS.forEach((p,i)=>{for(const s of[-1,1])x.fillRect(PZ[i]+s*p.g/2-p.b/2,-7,p.b,12)});
+ x.font='600 2.5px '+FONT;PAIRS.forEach((p,i)=>{x.fillText(es(p.b,1),PZ[i],12.3);x.fillText(es(p.g,p.g<.3?2:1),PZ[i],16.4)});
+ x.font='italic 600 2.7px Georgia,serif';x.fillText('b',-22.4,12.2);x.fillText('g',-22.4,16);x.font='500 2px '+FONT;x.fillText('mm',21.8,14.4);
+ x.font='600 2.3px '+FONT;x.fillText('DOBLES RENDIJAS',0,-17)}
+function drawHole(x){x.fillStyle='#050607';x.beginPath();x.arc(0,0,13,0,7);x.fill();x.strokeStyle='#4a4f55';x.lineWidth=.25;x.stroke();x.fillStyle='#eef3f6';x.beginPath();x.arc(0,0,HOLE/2,0,7);x.fill();
+ x.fillStyle='#dfe6ea';x.font='600 3.3px '+FONT;x.fillText('Ø '+es(HOLE,1)+' mm',0,18.6);x.font='600 2.3px '+FONT;x.fillText('ABERTURA CIRCULAR',0,-18.5)}
+const drawGrating=G=>x=>{x.fillStyle='#8b9296';x.fillRect(-15,-13,30,26);x.fillStyle='#2b2f33';const p=1/G.n;for(let v=-15;v<15-1e-6;v+=p)x.fillRect(v,-13,p*(1-G.k),26);x.strokeStyle='#4a4f55';x.lineWidth=.25;x.strokeRect(-15,-13,30,26);
+ x.fillStyle='#dfe6ea';x.font='600 3.3px '+FONT;x.fillText(G.n+' líneas/mm',0,18.6);x.font='600 2.3px '+FONT;x.fillText('RED DE DIFRACCIÓN',0,-18.5)};
+
+/* ================= pantalla milimetrada ================= */
+// Chapa cuadrada de 30 cm con el papel milimetrado por delante, sobre un pie cilíndrico pesado. La cara del papel pasa por el origen.
+const SCW=300; // lado de la pantalla, en milímetros
+function makeScreen(paper){const g=new THREE.Group();
+ const b=turned([[0,0],[mm(33),0],[mm(35),mm(2)],[mm(35),mm(50)],[mm(32),mm(54)],[mm(9),mm(54)],[mm(9),mm(57)],[0,mm(57)]],castGrey,36);b.position.x=mm(9);g.add(b);
+ rod(g,mm(2),mm(16),steelRod,mm(9),mm(34),-mm(41),'z',10);rod(g,mm(7),mm(9),blackPlastic,mm(9),mm(34),-mm(52),'z',18); // tornillo que sujeta el vástago, por detrás
+ rod(g,mm(5),AX+mm(70)-mm(55),steelRod,mm(9),(AX+mm(70)+mm(55))/2,0,'y',18);
+ for(const y of[-70,60])pbox(g,mm(7.4),mm(18),mm(24),mm(2),anod,mm(4.3),AX+mm(y),0,mm(.8));
+ pbox(g,mm(.6),mm(SCW),mm(SCW),mm(.2),plateDark,mm(.3),AX,0,mm(.12));
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(mm(SCW),mm(SCW)),paper);p.rotation.y=-Math.PI/2;p.position.set(-mm(.12),AX,0);g.add(glued(p));g.userData.paper=p;
+ return opaque(g)}
+
+/* ================= cinta métrica ================= */
+// Tendida en la mesa, junto al camino de la luz, con el cero bajo la placa del portadiafragmas. Su caja queda al final.
+const TAPE={L:1750,W:16,z:.094};
+function makeTape(mat){const g=new THREE.Group(),L=mm(TAPE.L),W=mm(TAPE.W);
+ const t=new THREE.Mesh(new THREE.PlaneGeometry(L,W),mat);t.rotation.x=-Math.PI/2;t.position.set(L/2,.0005,0);t.userData.noFit=true;g.add(t);g.userData.band=t;
+ pbox(g,mm(1),mm(8),mm(13),mm(.4),chrome,-mm(.5),mm(4),0,mm(.2)); // uña del extremo
+ pbox(g,mm(70),mm(68),mm(32),mm(11),tapeYellow,L+mm(33),mm(34),0,mm(2.5));pbox(g,mm(50),mm(48),mm(33.2),mm(9),capBlack,L+mm(35),mm(36),0,mm(1.2));pbox(g,mm(18),mm(6),mm(15),mm(2),capBlack,L+mm(28),mm(69.5),0,mm(.8));
+ return opaque(g)}
+/* ================= figuras de luz: papel milimetrado y cinta, dibujados punto a punto ================= */
+// El papel de la pantalla y la cinta métrica se calculan en cada píxel: la cuadrícula, los números y la figura de luz salen nítidos a cualquier aumento.
+// Cifras y letras de las escalas: una tira con 0…9, «c» y «m».
+const DIG=(()=>{const c=document.createElement('canvas');c.width=768;c.height=96;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,768,96);x.fillStyle='#fff';x.textBaseline='alphabetic';
+ x.font='700 84px '+FONT;x.textAlign='center';for(let i=0;i<10;i++)x.fillText(String(i),64*i+32,79);x.font='700 68px '+FONT;x.textAlign='right';x.fillText('c',64*11-3,72);x.textAlign='left';x.save();x.translate(64*11+2,72);x.scale(.86,1);x.fillText('m',0,0);x.restore();
+ const t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;return t})();
+const GLSL_NUM=`uniform sampler2D tD;const float ADV=.6667;
+float box(float d,float hw,float px){return clamp((hw-d)/px+.5,0.,1.)-clamp((-hw-d)/px+.5,0.,1.);}
+float tick(float c,float P,float hw,float px){return box(abs(fract(c/P+.5)-.5)*P,hw,px);}
+float glyph(vec2 q,float g){float ok=step(0.,q.x)*step(q.x,ADV)*step(0.,q.y)*step(q.y,1.);vec2 c=clamp(q,vec2(.005),vec2(ADV-.005,.995));return ok*texture2D(tD,vec2((g+c.x/ADV)/12.,c.y)).r;}
+float num(vec2 q,float k){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);return step(0.,i)*step(i,nd-.5)*glyph(vec2(x-i*ADV,q.y),dg);}
+float cm(vec2 q){return glyph(q,10.)+glyph(q-vec2(ADV,0.),11.);}`;
+const VERT='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+// Láser: haz gaussiano de radio w0 en la boca, que se abre poco a poco
+const PHY={lam:LAS.lam*1e-6,w0:.33}; // en milímetros
+PHY.zR=Math.PI*PHY.w0*PHY.w0/PHY.lam;const beamW=z=>PHY.w0*Math.sqrt(1+(z/PHY.zR)**2); // radio del haz a z milímetros de la boca del láser
+const PAT=(()=>{const U={tD:{value:DIG},uA:{value:1000},uMode:{value:0},uB:{value:.1},uG:{value:.25},uR:{value:.2},uD:{value:.25},uK:{value:.5},uWs:{value:1},uE:{value:1},uC:{value:new THREE.Vector2()},uSeed:{value:0},uBg:{value:V3(.9,.92,.94)}};
+ const frag=`uniform vec2 uOrg,uSpan,uC;uniform float uA,uMode,uB,uG,uR,uD,uK,uWs,uE,uSeed,uAmb;uniform vec3 uBg;varying vec2 vUv;
+const float PI=3.14159265,LAM=${PHY.lam.toExponential(6)},S=${SCW}.,HN=2.6,YN=${(SCW/2-6.6).toFixed(1)};
+${GLSL_NUM}
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float grain(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float sinc(float x){return abs(x)<1e-4?1.:sin(x)/x;}
+float jinc(float x){x=abs(x);if(x<3.){float t=x/3.,u=t*t;return 2.*(.5+u*(-.56249985+u*(.21093573+u*(-.03954289+u*(.00443319+u*(-.00031761+u*.00001109))))));}
+ float t=3./x,f=.79788456+t*(.00000156+t*(.01659667+t*(.00017105+t*(-.00249511+t*(.00113653-t*.00020033))))),th=x-2.35619449+t*(.12499612+t*(.0000565+t*(-.00637879+t*(.00074348+t*(.00079824-t*.00029166)))));return 2.*f*cos(th)/(x*sqrt(x));}
+void main(){vec2 p=uOrg+vUv*uSpan,fw=fwidth(p);float px=max(fw.x,fw.y);
+ if(p.x<0.||p.x>S||p.y<0.||p.y>S){gl_FragColor=vec4(uBg,1.);return;}
+ // papel: líneas cada milímetro, más marcadas cada cinco y cada diez; las más finas se desvanecen cuando ya no se distinguirían
+ float f1=clamp((1./px-3.)/3.,0.,1.),f5=clamp((5./px-4.)/4.,0.,1.),f10=clamp((10./px-5.)/5.,0.,1.);
+ float ink=max(tick(p.x,1.,.03,px),tick(p.y,1.,.03,px))*.36*f1;ink=max(ink,max(tick(p.x,5.,.045,px),tick(p.y,5.,.045,px))*.55*f5);ink=max(ink,max(tick(p.x,10.,.07,px),tick(p.y,10.,.07,px))*.85*f10);
+ // fila de números, en centímetros, bajo la línea central; la unidad va en los dos extremos
+ float k=floor(p.x/10.+.5),fn=clamp((HN/px-4.5)/5.,0.,1.),qy=(p.y-YN)/HN;
+ float tx=step(.5,k)*step(k,S/10.-.5)*num(vec2((p.x-10.*k)/HN,qy),k)+cm(vec2((p.x-2.4)/HN,qy))+cm(vec2((p.x-(S-5.9))/HN,qy));ink=max(ink,tx*fn*.95);
+ vec3 paper=mix(vec3(1.),vec3(.15,.27,.42),ink)*uAmb;
+ // luz del láser
+ vec2 d=p-vec2(S*.5)-uC;float I=0.;
+ if(uMode<.5){float s=d.x/sqrt(d.x*d.x+uA*uA),e=sinc(PI*uB*s/LAM),c=cos(PI*uG*s/LAM);I=e*e*c*c*exp(-2.*d.y*d.y/(uWs*uWs));}
+ else if(uMode<1.5){float r=length(d),j=jinc(2.*PI*uR*r/sqrt(r*r+uA*uA)/LAM);I=j*j;}
+ else{float A=0.;for(int n=-12;n<=12;n++){float m=float(n),sn=m*LAM/uD,dx=d.x-uA*sn/sqrt(1.-sn*sn);A+=sinc(PI*uK*m)*exp(-dx*dx/(uWs*uWs));}I=A*A*exp(-2.*d.y*d.y/(uWs*uWs));}
+ I*=uE*(.82+.36*grain(p*7.3+uSeed));float v=1.-exp(-3.2*pow(I,.7));
+ vec3 col=mix(paper,vec3(1.,.1,.06)*mix(vec3(1.),vec3(.36,.5,.6),ink),v);col=mix(col,vec3(1.,.8,.72),.42*smoothstep(3.,40.,I));
+ gl_FragColor=vec4(col,1.);}`;
+ const mat=amb=>new THREE.ShaderMaterial({uniforms:Object.assign({uOrg:{value:new THREE.Vector2(0,0)},uSpan:{value:new THREE.Vector2(SCW,SCW)},uAmb:{value:amb}},U),vertexShader:VERT,fragmentShader:frag,extensions:{derivatives:true}});
+ return {U,mat}})();
+const tapeMat=new THREE.ShaderMaterial({uniforms:{tD:{value:DIG}},vertexShader:VERT,extensions:{derivatives:true},fragmentShader:`varying vec2 vUv;
+${GLSL_NUM}
+void main(){vec2 p=vUv*vec2(${TAPE.L}.,${TAPE.W}.),fw=fwidth(p);float px=max(fw.x,fw.y),y=p.y;
+ float f1=clamp((1./px-2.)/2.5,0.,1.),f5=clamp((5./px-2.)/2.5,0.,1.);
+ float t=tick(p.x,1.,.07,px)*step(13.2,y)*f1;t=max(t,tick(p.x,5.,.085,px)*step(11.8,y)*f5);t=max(t,tick(p.x,10.,.11,px)*step(10.4,y));
+ // números en centímetros (los de cada decena, en rojo) y la unidad bajo cada múltiplo de cinco
+ const float HN=4.,HU=2.9;float k=floor(p.x/10.+.5),k5=floor(p.x/50.+.5)*5.,fn=clamp((HN/px-4.)/4.,0.,1.),fu=clamp((HU/px-4.)/4.,0.,1.);
+ float nk=step(.5,k)*num(vec2((p.x-10.*k)/HN,(y-5.3)/HN),k)*fn,un=step(2.5,k5)*cm(vec2((p.x-10.*k5)/HU+ADV,(y-1.2)/HU))*fu;
+ vec3 col=vec3(.985,.8,.1),bk=vec3(.07,.07,.08);col=mix(col,bk,t);col=mix(col,mix(bk,vec3(.78,.07,.05),1.-step(.5,mod(k,10.))),nk);col=mix(col,bk,un);
+ col*=1.-.18*smoothstep(${(TAPE.W/2-.5).toFixed(1)},${(TAPE.W/2).toFixed(1)},abs(y-${(TAPE.W/2).toFixed(1)}));gl_FragColor=vec4(col*.97,1.);}`});
+
+/* ================= montaje ================= */
+const BENCH=makeBench(),LASER=makeLaser(),LENS=makeLens(10,9,17),HOLD=makeHolder(),PL={ds:makePlate(drawSlits),ap:makePlate(drawHole),g0:makePlate(drawGrating(GRS[0])),g1:makePlate(drawGrating(GRS[1]))};
+const SCR=makeScreen(PAT.mat(.97)),TAPEG=makeTape(tapeMat);
+// el banco y lo que lleva encima forman un bloque; la pantalla, la cinta y las placas que no se usan van aparte, sobre la mesa
+const RIG=new THREE.Group(),XB=-.82;RIG.position.x=XB;RIG.add(BENCH);for(const k in BP){const r=makeRider();r.position.set(bx(BP[k]),BT,0);RIG.add(r)}
+LASER.position.set(bx(BP.las),AX,0);HOLD.position.set(bx(BP.hol)-mm(.9),AX,0);RIG.add(LASER,HOLD);
+const XE=XB+bx(BP.hol)-mm(.9),EXIT=XB+bx(BP.las)+LASER.userData.out.x; // plano de la placa y boca del láser, en la escena
+SC.add(RIG,LENS,SCR,TAPEG);for(const k in PL)SC.add(PL[k]);TAPEG.position.set(XE,0,TAPE.z);
+for(const o of[SCR.userData.paper,TAPEG.userData.band])o.castShadow=false;
+// la ventana de la cinta mira desde arriba el punto donde la pantalla la corta (algo hacia las rayas, para que al ampliar no se pierdan)
+const EYE0=new THREE.Object3D();EYE0.position.set(0,.0005,TAPE.z-mm(2.5));EYE0.rotation.x=-Math.PI/2;SCR.add(EYE0);
+// mancha de luz donde el haz da en la placa
+const SPOT=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0xff2414,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));SPOT.rotation.y=-Math.PI/2;SPOT.position.set(XE-mm(1.4),AX,0);SPOT.userData.noFit=true;SPOT.renderOrder=5;SC.add(SPOT);
+const AMIN=400,AMAX=1600; // distancias entre la placa y la pantalla que admite la mesa (mm)
+const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que ancha (móvil en vertical)
+let TALL=TALL0();
+// Sitio de cada placa cuando descansa en la mesa, delante del banco ([x, z]), y de la lente cuando no está en el haz
+const HOME={ds:[-.746,.158],ap:[-.672,.158],g0:[-.598,.158],g1:[-.524,.158],lens:[-1.0,.205]},LIE=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,.5,-Math.PI/2,'YXZ')); // tumbadas, con lo escrito hacia arriba y algo vueltas hacia quien mira
+const LENZ=XB+bx(BP.len); // la lente, en su jinete
+function putPlate(k,on,dz){const o=PL[k];if(on){o.position.set(XE,AX,dz||0);o.rotation.set(0,0,0)}else{o.position.set(HOME[k][0],mm(1.25),HOME[k][1]);o.quaternion.copy(LIE)}}
+function putLens(on){if(on){LENS.position.set(LENZ,AX,0);LENS.rotation.set(0,0,0)}else{LENS.position.set(HOME.lens[0],mm(5.1),HOME.lens[1]);LENS.rotation.set(0,0,-Math.PI/2)}}
+
+/* ================= estado ================= */
+// Lo que cambia de un puesto a otro: dónde da el haz en la pantalla (nunca en una línea exacta del papel), una pequeña desviación del haz respecto de la cinta, que mueve ese punto al alejar la pantalla,
+// y el diámetro real de la abertura, dentro de la tolerancia de su placa. Se conserva durante la sesión.
+function newLab(){return {cx:(rnd()-.5)*13,cy:2.2+(rnd()-.5)*4,al:(rnd()-.5)*.005,be:(rnd()-.5)*.003,dia:HOLE*(1+(rnd()-.5)*.03),sd:rnd()*40}}
+let LAB=newLab();
+function initState(){return {tab:0,a:1000,pair:1,gr:0}} // al abrir: láser encendido, doble rendija en el haz y la pantalla a un metro
+let S=initState();
+/*ses*/const SESK='ifl:ses:'+location.pathname,SESV=1; // al salir y volver a entrar en la misma sesión, la práctica sigue como se dejó
+function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB}))}catch(e){}}
+function sesIni(){addEventListener('pagehide',sesPut);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});
+ let o=null;try{o=JSON.parse(sessionStorage.getItem(SESK)||'null')}catch(e){}if(!o||o.v!==SESV||!o.S||!o.x||!(o.x.dia>0)||!(o.S.a>=AMIN))return;
+ LAB=o.x;const q=o.S,cl=(v,n)=>Math.max(0,Math.min(n,Math.round(+v)||0));S={tab:cl(q.tab,2),a:Math.min(AMAX,+q.a),pair:cl(q.pair,PAIRS.length-1),gr:cl(q.gr,GRS.length-1)};applyState()}
+/*ses-fin*/
+
+/* ================= física ================= */
+// Difracción de Fraunhofer de cada elemento. Las posiciones se dan en milímetros sobre la pantalla, medidas desde el punto donde da el haz sin desviar.
+const ZEL=(XE-EXIT)*1000; // de la boca del láser a la placa (mm)
+const WE=beamW(ZEL); // radio del haz al llegar a la placa
+const ZF=(XE-LENZ)*1000-10,WL=beamW((LENZ-EXIT)*1000)*ZF/10; // con la lente: distancia de su foco a la placa y radio del haz ensanchado al llegar a ella
+const sincJ=x=>Math.abs(x)<1e-6?1:Math.sin(x)/x;
+const centre=()=>[LAB.cx+LAB.al*S.a,LAB.cy+LAB.be*S.a]; // punto de la pantalla donde da el haz, respecto de su centro
+// máximos que se ven en la pantalla: orden, posición y luz relativa a la del central
+function orders(){const out=[],a=S.a;if(S.tab===1)return out;const P=PAIRS[S.pair],G=GRS[S.gr],per=S.tab===0?P.g:1/G.n;
+ for(let n=-12;n<=12;n++){const s=n*PHY.lam/per,w=S.tab===0?sincJ(Math.PI*P.b*s/PHY.lam)**2:sincJ(Math.PI*G.k*n)**2;out.push({n,x:a*s/Math.sqrt(1-s*s),w})}return out}
+function patSync(){const U=PAT.U,a=S.a,c=centre();U.uA.value=a;U.uMode.value=S.tab;U.uC.value.set(c[0],c[1]);U.uWs.value=beamW(ZEL+a);U.uSeed.value=LAB.sd;
+ if(S.tab===0){const p=PAIRS[S.pair];U.uB.value=p.b;U.uG.value=p.g;U.uE.value=2.2*(p.b/.1)**2*Math.exp(-2*(p.g/2)**2/(WE*WE))} // cuanto más separadas las rendijas, menos luz les llega del haz
+ else if(S.tab===1){U.uR.value=LAB.dia/2;U.uE.value=14}else{const g=GRS[S.gr];U.uD.value=1/g.n;U.uK.value=g.k;U.uE.value=3}
+ const r=mm(S.tab===1?WL:1.6*WE);SPOT.scale.set(r,r,1);SPOT.material.opacity=S.tab===1?.3:.9}
+/* ================= cámara ================= */
+const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
+const VW={S:[-.98,.56],T:[-1.3,.54]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.S[0],el:VW.S[1]}; // el montaje se mira en diagonal desde el lado del láser, para ver de frente la pantalla; en el móvil en vertical, casi a lo largo
+let az,el,dist;const TG=V3();
+let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
+/* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
+/* En el portátil, los mandos del móvil van en un panel en una esquina de la escena. El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje y los rótulos de la mesa) y deja libres las esquinas de los botones y del panel: el montaje sale lo más grande que cabe. */
+const DESK={pts:null,extra:[],more:null,ready:false,key:'',res:null};
+function deskCorners(root,out){root.updateMatrixWorld(true);const M=new THREE.Matrix4(),v=new THREE.Vector3(),box8=(g,m,o)=>{if(g.attributes&&g.attributes.position)g.computeBoundingBox();else if(!g.boundingBox)return;const b=g.boundingBox; // la caja se recalcula: hay cables cuya forma cambia
+ if(!b||b.isEmpty())return;const q=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;
+  for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z]){const p=new THREE.Vector3(x,y,z).applyMatrix4(m);q.push(p);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}
+  if(x1-x0>1.6||z1-z0>1.6)return; // el suelo y las sombras no cuentan
+  const pos=g.attributes&&g.attributes.position;
+  if(o&&pos&&pos.count>8&&Math.hypot(x1-x0,y1-y0,z1-z0)>.06){const n=pos.count,st=Math.max(1,Math.ceil(n/400));for(let i=0;i<n;i+=st)out.push(new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(m)); // de las piezas grandes o curvas (aros, cables), sus propios puntos: las esquinas de su caja quedarían muy por fuera
+   if(st>1){const ex=[0,0,0,0,0,0],ev=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(let i=0;i<n;i++){const c=[pos.getX(i),pos.getY(i),pos.getZ(i)];for(let k=0;k<3;k++){if(c[k]<ev[2*k]){ev[2*k]=c[k];ex[2*k]=i}if(c[k]>ev[2*k+1]){ev[2*k+1]=c[k];ex[2*k+1]=i}}}for(const i of ex)out.push(new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(m))}}
+  else for(const p of q)out.push(p)};
+ (function walk(o){if(!o.visible||o.userData.noFit)return;if(o.isMesh&&o.geometry&&o.material&&!o.material.isShadowMaterial&&o.material.visible!==false){if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);box8(o.geometry,M.clone().premultiply(o.matrixWorld),null)}}else box8(o.geometry,o.matrixWorld,o)}for(const c of o.children)walk(c)})(root);return out}
+// esquinas de la escena ocupadas por los botones, el panel de mandos y la ventana de la cinta, en coordenadas de pantalla (−1…1): el montaje no entra en ellas
+function deskZones(br){const Z=[],W=br.width,H=br.height,m=9,add=els=>{let l=1e9,r=-1e9,t=1e9,b=-1e9;for(const e of els){if(!e)continue;const q=e.getBoundingClientRect();if(!q.width||!q.height)continue;l=Math.min(l,q.left);r=Math.max(r,q.right);t=Math.min(t,q.top);b=Math.max(b,q.bottom)}if(r<l)return;
+  const sx=(l+r)/2-br.left<W/2?-1:1,sy=(t+b)/2-br.top<H/2?1:-1,ex=sx<0?-((r+m-br.left)/W*2-1):(l-m-br.left)/W*2-1,ey=sy>0?1-(b+m-br.top)/H*2:(t-m-br.top)/H*2-1;Z.push({sx,sy,ex:Math.max(.03,ex),ey:Math.max(.03,ey)})};
+ add([...document.querySelectorAll('.ctls .ctl:first-child>*')]);add([...document.querySelectorAll('.ctls .ctl:last-child>*')]);if(!PM())add([mcBox]);add([cV]);return Z}
+function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;if(W<50||H<50)return null;
+ if(!DESK.pts){const all=deskCorners(SC,[]);if(DESK.ready)DESK.pts=all;var P0=all}else P0=DESK.pts;
+ const ZN=deskZones(br),key=[W,H,v.az,v.el,P0.length,DESK.extra.length].concat(ZN.map(z=>[z.sx,z.sy,z.ex.toFixed(4),z.ey.toFixed(4)].join(':'))).join('|');if(DESK.ready&&DESK.key===key&&DESK.res)return {az:v.az,el:v.el,dist:DESK.res.dist,tg:DESK.res.tg.clone()};
+ const PA=P0.concat(DESK.extra,DESK.more?DESK.more():[]);if(!PA.length)return null;
+ const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),cell=new Map();
+ // de cada punto: desplazamiento a derecha (a) y arriba (b) en pantalla y cercanía a la cámara (g); de los que caen casi en el mismo sitio de la pantalla basta el más cercano
+ for(const p of PA){const a=p.x*ca-p.z*sa,b=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(a/.004)+':'+Math.round(b/.004),o=cell.get(k);if(!o||g>o[2])cell.set(k,[a,b,g])}
+ const n=cell.size,A=new Float64Array(n),B=new Float64Array(n),G=new Float64Array(n);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9,i=0;for(const q of cell.values()){A[i]=q[0];B[i]=q[1];G[i]=q[2];i++;a0=Math.min(a0,q[0]);a1=Math.max(a1,q[0]);b0=Math.min(b0,q[1]);b1=Math.max(b1,q[1])}
+ const K=Math.tan(CAM.fov*Math.PI/360),asp=W/H,kx=1/(K*asp*.97),kt=1/(K*.95),kb=1/(K*.97),Z=ZN.map(z=>({sx:z.sx,sy:z.sy,kx:1/(K*asp*z.ex),ky:1/(K*z.ey)})),nz=Z.length;
+ // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla
+ const need=(u,w)=>{let d=0;for(let i=0;i<n;i++){const a=A[i]-u,b=B[i]-w,g=G[i];let t=g+(a<0?-a:a)*kx;if(t>d)d=t;t=g+(b>0?b*kt:-b*kb);if(t>d)d=t;for(let k=0;k<nz;k++){const z=Z[k],ax=z.sx*a,by=z.sy*b;if(ax>0&&by>0){const tx=ax*z.kx,ty=by*z.ky;t=g+(tx<ty?tx:ty);if(t>d)d=t}}}return d};
+ let bu=(a0+a1)/2,bw=(b0+b1)/2,bd=need(bu,bw),su=(a1-a0)/2,sw=(b1-b0)/2;
+ for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?4:12;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.3:.12;sw*=pass?.3:.12}
+ // con esa distancia, el montaje se centra en el hueco que queda libre
+ const dT=bd*1.002,mid=(f,c,s)=>{const st=s/60;let lo=c,hi=c;while(lo-st>c-s&&f(lo-st)<=dT)lo-=st;while(hi+st<c+s&&f(hi+st)<=dT)hi+=st;return (lo+hi)/2};
+ bw=mid(w=>need(bu,w),bw,(b1-b0)/2);bu=mid(u=>need(u,bw),bu,(a1-a0)/2);let d=Math.min(dT,need(bu,bw));
+ const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?(.10-c.y)/se:0;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null;
+ DESK.key=key;DESK.res={dist:d,tg:c.clone()};return {az:v.az,el:v.el,dist:d,tg:c}}
+function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
+function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
+// El panel de mandos puede ir arriba o abajo, a la derecha, con la ventana de la cinta a su lado: se queda el sitio que deja el montaje más grande
+function fitV0(){const v=V0();let best=null,bp=false;
+ for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);insLayout();const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
+ mcBox.classList.toggle('bt',bp);insLayout();return best||{az:v.az,el:v.el,dist:TALL?4.6:3.4,tg:V3(0,.16,0)}}
+function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
+function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1750000/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
+// Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), la vista de partida se vuelve a calcular; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
+let touched=false;new ResizeObserver(()=>{size();insLayout();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null}}if(!touched&&CAM.aspect)camReset()}).observe(box);
+function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=Math.max(-1.4,Math.min(1.4,TG.x));TG.y=Math.max(-.2,Math.min(.8,TG.y));TG.z=Math.max(-1.3,Math.min(.9,TG.z));invalidate()}
+function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let fly=null;function flyTo(tg,d,a,e){touched=true;fly={t0:performance.now(),dur:650,a:{az,el,dist,tg:TG.clone()},b:{az:a===undefined?az:a,el:e===undefined?el:e,dist:d,tg:tg.clone()}};invalidate()}
+// doble clic: acerca; otro doble clic sobre lo mismo devuelve la vista anterior
+let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.dist:dist,en=zb&&cT.distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&cD<zb.d*1.7;if(en&&zb.key===key){const p=zb.prev;zb=null;flyTo(p.tg,p.dist,p.az,p.el);touched=p.touched;return}zb={key,tg:tg.clone(),d,prev:en?zb.prev:{az,el,dist,tg:TG.clone(),touched}};flyTo(tg,d,a,e)}
+
+/* ================= ventana de detalle: la cinta métrica ================= */
+// La cinta vista desde arriba, allí donde la corta la pantalla: es el propio aparato, de cerca. En el ordenador va pegada al panel de mandos, encima o debajo; en el móvil, en una esquina.
+// Se amplía con la rueda o con dos dedos, donde está el puntero, y se desplaza arrastrando; con doble clic vuelve al tamaño inicial.
+function zoomable(el,apply){if(el._zb)return;el._zb=1;el._z=1;el._px=0;el._py=0;el.style.touchAction='none';const P=new Map();let d0=0;
+ const cl=()=>{const m=0.5-0.5/el._z;el._px=Math.max(-m,Math.min(m,el._px));el._py=Math.max(-m,Math.min(m,el._py));apply()};/* [ZOOM] amplía en el punto de los dedos o del ratón */const zp=(cx,cy,z1)=>{const z0=el._z,r=el.getBoundingClientRect();if(el._vb&&el.getScreenCTM&&el.getScreenCTM()){const u=new DOMPoint(cx,cy).matrixTransform(el.getScreenCTM().inverse());el._z=z1;apply();const M=el.getScreenCTM(),s=new DOMPoint(u.x,u.y).matrixTransform(M),v=el._vb.split(/[ ,]+/).map(Number);el._px+=(s.x-cx)/(M.a*v[2]);el._py+=(s.y-cy)/(M.d*v[3])}else{const q=1/z0-1/z1;el._px+=((cx-r.left)/r.width-0.5)*q;el._py+=((cy-r.top)/r.height-0.5)*q;el._z=z1}};
+ el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();zp(e.clientX,e.clientY,Math.max(1,Math.min(8,el._z*Math.exp(-e.deltaY*0.0015))));cl()},{passive:false});
+ el.addEventListener('pointerdown',e=>{e.stopPropagation();P.set(e.pointerId,[e.clientX,e.clientY]);try{el.setPointerCapture(e.pointerId)}catch(_){}if(P.size==2){const p=[...P.values()];d0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}});
+ el.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;e.stopPropagation();const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size>=2){const p=[...P.values()],d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);if(d0>0)zp((p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.max(1,Math.min(8,el._z*d/d0)));d0=d}
+  else if(el._z>1){el._px-=(e.clientX-o[0])/el.clientWidth/el._z;el._py-=(e.clientY-o[1])/el.clientHeight/el._z}cl()});
+ const up=e=>{P.delete(e.pointerId);d0=0};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('dblclick',()=>{el._z=1;el._px=el._py=0;apply()})}
+const insDiv=document.createElement('div');insDiv.className='ins';
+const cV=document.createElement('div');cV.className='insc';cV.setAttribute('role','img');cV.setAttribute('aria-label','Cinta métrica, en centímetros, donde la corta la pantalla: distancia a');insDiv.appendChild(cV);zoomable(cV,invalidate);
+$('.left .card').appendChild(insDiv);
+const EYE={hw:mm(28),asp:.5}; // media anchura de cinta que se ve y proporción de la ventana
+function insLayout(){const W=box.clientWidth,w=Math.round(TALL?Math.min(210,.54*W):PM()?Math.max(130,Math.min(180,.3*W)):Math.max(180,Math.min(270,.2*W+42))),st=insDiv.style;
+ cV.style.width=w+'px';cV.style.height=Math.round(w*EYE.asp)+'px';
+ if(TALL){st.left=st.right=st.top=st.bottom=''}else if(PM()){const r=$('#rstBtn'),rw=r?Math.round(box.getBoundingClientRect().right-r.getBoundingClientRect().left):0;st.left='auto';st.right=(rw>0&&rw<120?rw+8:8)+'px';st.top='8px';st.bottom='auto'}
+ else{const q=mcBox.getBoundingClientRect(),b=box.getBoundingClientRect(),bt=mcBox.classList.contains('bt');st.left='auto';st.right=Math.round(b.right-q.right)+'px';st.top=bt?'auto':Math.round(q.bottom-b.top+8)+'px';st.bottom=bt?Math.round(b.bottom-q.top+8)+'px':'auto'}}
+const ICAM=new THREE.OrthographicCamera(-1,1,1,-1,.05,1),IX=V3(),IU=V3(),IN=V3(),IC=V3(),QCAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1),QS=new THREE.Scene(),QM=PAT.mat(1);QS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),QM));
+function rectIn(el,br,b){const r=el.getBoundingClientRect();return {x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+// la cinta, mirada desde arriba, en el hueco de un elemento de la página
+function drawEye(el,br,b){const q=rectIn(el,br,b);if(q.w<30||q.h<14)return;EYE0.updateWorldMatrix(true,false);const e=EYE0.matrixWorld.elements;IU.set(e[4],e[5],e[6]).normalize();IN.set(e[8],e[9],e[10]).normalize();IX.crossVectors(IU,IN);IC.set(e[12],e[13],e[14]); // IX: hacia la derecha de la ventana
+ const Z=el._z||1,hw=EYE.hw/Z,hh=hw*q.h/q.w;IC.addScaledVector(IX,(el._px||0)*2*EYE.hw).addScaledVector(IU,-(el._py||0)*2*EYE.hw*q.h/q.w);
+ ICAM.left=-hw;ICAM.right=hw;ICAM.top=hh;ICAM.bottom=-hh;ICAM.updateProjectionMatrix();ICAM.up.copy(IU);ICAM.position.copy(IC).addScaledVector(IN,.6);ICAM.lookAt(IC);ICAM.updateMatrixWorld();
+ const vy=box.clientHeight-q.y-q.h;R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();R3.render(SC,ICAM)}
+// la pantalla milimetrada de frente: centro (cx, cy) y anchura sx del trozo que se ve, en milímetros del papel
+function drawPaper(el,br,b,cx,cy,sx){const q=rectIn(el,br,b);if(q.w<30||q.h<20)return;const sy=sx*q.h/q.w;QM.uniforms.uOrg.value.set(cx-sx/2,cy-sy/2);QM.uniforms.uSpan.value.set(sx,sy);
+ const vy=box.clientHeight-q.y-q.h;R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.render(QS,QCAM)}
+function insDraw(){const br=box.getBoundingClientRect(),ac=R3.autoClear,vis=AUG.ok&&AUG.on;if(vis)for(const o of AUG.objs)o.visible=false;SPOT.visible=false;R3.autoClear=false;R3.setScissorTest(true);
+ if(MEAS.on)MEAS.draw(br);else drawEye(cV,br,2)
+ R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight);SPOT.visible=true;if(vis)for(const o of AUG.objs)o.visible=true}
+
+/* ================= interacción ================= */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const PICK=[],tag=(o,k)=>o.traverse(q=>{if(q.isMesh&&!q.userData.k){q.userData.k=k;PICK.push(q)}});
+tag(SCR,'scr');tag(LASER,'las');tag(HOLD,'hol');for(const k in PL)tag(PL[k],'pl');
+function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
+function pick(e){setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
+let mode=null,down=null;const PTR=new Map();let pd0=0,pm0=null;
+const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
+const rayX=(e,h)=>{setRay(e);const o=ray.ray.origin,d=ray.ray.direction;return Math.abs(d.y)<1e-4?null:o.x+(h-o.y)/d.y*d.x}; // punto del plano horizontal de altura h al que apunta el puntero: su coordenada a lo largo del banco
+box.addEventListener('contextmenu',e=>e.preventDefault());
+box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
+ if(PTR.size>=2){mode='pinch';touched=true;pd0=pdist();pm0=pmid();return}
+ down={x:e.clientX,y:e.clientY,moved:false};const h=pick(e),k=h&&h.object.userData.k;
+ // la pantalla se acerca o se aleja arrastrándola a lo largo de la cinta; un toque sin arrastrar la abre de frente
+ if(k==='scr'&&e.button===0&&!e.shiftKey){down.h=h.point.y;down.off=S.a-(h.point.x-XE)*1000;mode='scr';box.classList.add('dragging');return}
+ mode=(e.button===2||e.shiftKey)?'pan':'orbit';touched=true;box.classList.add('dragging')});
+box.addEventListener('pointermove',e=>{
+ if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
+ if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=Math.max(.05,Math.min(9,dist*pd0/d1));zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
+ if(!down){hover(e);return}
+ const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>5)down.moved=true;
+ if(mode==='scr'){if(down.moved){const x=rayX(e,down.h);if(x!==null)setA(down.off+(x-XE)*1000)}return}
+ if(mode==='orbit'){az-=(e.clientX-(down.px??down.x))*.008;el=Math.max(.03,Math.min(1.45,el+(e.clientY-(down.py??down.y))*.006));down.px=e.clientX;down.py=e.clientY;invalidate()}
+ else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
+function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
+ if(down&&!down.moved&&mode==='scr'&&e.type==='pointerup')MEAS.show();
+ mode=null;down=null;box.classList.remove('dragging')}
+['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
+// La rueda (o dos dedos en el panel táctil) acerca o aleja la vista donde está el puntero: aquí no hay mandos giratorios
+box.addEventListener('wheel',e=>{e.preventDefault();const nd=Math.max(.05,Math.min(9,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
+box.addEventListener('dblclick',e=>{setRay(e);const hs=ray.intersectObjects(SC.children,true).filter(q=>q.object.isMesh&&q.object.visible&&!q.object.material.isShadowMaterial&&!q.object.userData.aug&&!q.object.userData.noFit&&q.object.material.visible!==false),h=hs[0];if(!h)return;
+ const k=h.object.userData.k;if(k==='scr')return;
+ if(k==='las'){zoomTo('las',LASER.userData.lab.getWorldPosition(V3()),.5,-.12,.2);return} // al láser, de frente a su placa
+ if(k==='hol'||(k==='pl'&&h.point.y>.2)){zoomTo('hol',V3(XE,AX-.006,0),.22,-1.08,.2);return} // al portadiafragmas, desde el lado del láser y algo de costado, para leer la placa
+ zoomTo('pt',h.point,Math.max(.25,dist*.45))});
+function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('grab',k==='scr')}
+
+/* ================= bucle ================= */
+// La escena solo se vuelve a dibujar cuando cambia algo
+function loop(now){frame=0;if(document.hidden)return;
+ if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
+ if(dirty){dirty=false;augStep();PAT.U.uBg.value.set(...(dk()?[.086,.106,.13]:[.9,.92,.94]));R3.setClearColor(SC.background,1);if(MEAS.on){R3.clear()}else{camSet();CAM.updateMatrixWorld();R3.render(SC,CAM)}insDraw()}
+ if(fly)frame=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0}else invalidate()});
+
+/* ================= haz de luz (vista añadida: en el laboratorio no se ve en el aire) ================= */
+// El camino de la luz, quieto: del láser a la placa (ensanchado por la lente cuando está puesta) y, de la placa a la pantalla, un rayo hacia cada máximo, más marcado cuanta más luz lleva;
+// con la abertura circular, el cono del disco central y, más tenue, el de los primeros anillos.
+const AUG={on:false,ok:false,objs:[],rays:[]};
+function buildAug(){const lin=h=>new THREE.Color(h).convertSRGBToLinear(),bm=o=>new THREE.MeshBasicMaterial({color:lin(0xff2f24),transparent:true,opacity:o,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),
+  add=m=>{m.userData.aug=true;m.userData.noFit=true;m.visible=false;m.renderOrder=9;SC.add(m);AUG.objs.push(m);return m},
+  cone=o=>add(new THREE.Mesh(new THREE.CylinderGeometry(1,0,1,28,1,true).translate(0,.5,0).rotateZ(-Math.PI/2),bm(o))), // vértice en el origen, eje hacia +x, largo y radio de la base 1
+  tube=o=>add(new THREE.Mesh(new THREE.CylinderGeometry(1,.45,1,12,1,true).translate(0,.5,0).rotateZ(-Math.PI/2),bm(o)));
+ AUG.in=add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,12,1,true).translate(0,.5,0).rotateZ(-Math.PI/2),bm(.6)));AUG.in.position.set(EXIT,AX,0);
+ AUG.fan=cone(.16);AUG.fan.position.set(LENZ+mm(10),AX,0);AUG.fan.scale.set(mm(ZF),mm(WL),mm(WL));
+ AUG.c1=cone(.34);AUG.c2=cone(.1);for(let i=0;i<25;i++)AUG.rays.push(tube(.3));AUG.ok=true}
+function augStep(){if(AUG.on&&!AUG.ok)buildAug();if(!AUG.ok)return;const show=AUG.on;for(const o of AUG.objs)o.visible=show;if(!show)return;
+ const a=S.a,c=centre(),P=V3(XE,AX,0),aim=(o,x,y,r0)=>{const q=V3(XE+mm(a),AX+mm(y),mm(x)),d=q.clone().sub(P),L=d.length();o.position.copy(P);o.quaternion.setFromUnitVectors(V3(1,0,0),d.divideScalar(L));o.scale.set(L,r0,r0)};
+ const lens=S.tab===1,w=Math.max(.0006,mm(.9*WE));AUG.in.scale.set(lens?LENZ-EXIT:XE-EXIT,w,w);AUG.fan.visible=lens;AUG.c1.visible=AUG.c2.visible=lens;
+ if(lens){const k=PHY.lam*a/(LAB.dia/2);aim(AUG.c1,c[0],c[1],mm(.61*k));aim(AUG.c2,c[0],c[1],mm(1.62*k));for(const r of AUG.rays)r.visible=false;return}
+ const O=orders(),ws=mm(1.1*beamW(ZEL+a));AUG.rays.forEach((r,i)=>{const o=O[i],lum=o?Math.sqrt(o.w):0;r.visible=!!o&&lum>.1&&Math.abs(o.x+c[0])<SCW/2;if(r.visible){aim(r,c[0]+o.x,c[1],ws);r.material.opacity=.1+.5*lum}})}
+function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);invalidate()}
+
+/* ================= interfaz ================= */
+function setA(a){a=Math.max(AMIN,Math.min(AMAX,a));if(a===S.a)return;S.a=a;SCR.position.x=XE+mm(a);patSync();R3.shadowMap.needsUpdate=true;mcSync();invalidate()}
+function setTab(t){if(t===S.tab)return;S.tab=t;applyState()}
+function setPair(i){if(i===S.pair)return;S.pair=i;applyState()}
+function setGr(i){if(i===S.gr)return;S.gr=i;applyState()}
+// coloca en el portadiafragmas la placa de la parte elegida (la doble rendija, corrida de lado hasta dejar en el haz el par escogido) y deja las demás en la mesa; la lente solo está en el haz con la abertura circular
+function applyState(){putPlate('ds',S.tab===0,-mm(PZ[S.pair]));putPlate('ap',S.tab===1);putPlate('g0',S.tab===2&&S.gr===0);putPlate('g1',S.tab===2&&S.gr===1);putLens(S.tab===1);
+ SCR.position.set(XE+mm(S.a),0,0);patSync();R3.shadowMap.needsUpdate=true;mcSync();invalidate()}
+document.querySelectorAll('#ptabs .tab').forEach(b=>b.onclick=()=>setTab(+b.dataset.p-1));
+$('#augBtn').onclick=()=>setAug(!AUG.on);
+$('#vwBtn').onclick=()=>{const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
+$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();MEAS.home();applyState();setAug(false)};
+try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
+/* ================= ventana de medida: la pantalla milimetrada, de frente ================= */
+// La pantalla se mira de frente y de cerca para leer en su papel las posiciones de los máximos y de los anillos. Se amplía con la rueda o con dos dedos, donde está el puntero,
+// se desplaza arrastrando y vuelve al tamaño inicial con doble clic. Al lado quedan la cinta métrica y los mandos.
+const MEAS=(()=>{const card=$('.left .card'),o=document.createElement('div');o.className='calov zmw';
+ o.innerHTML='<div class="zl"><div class="ch"><h3>Pantalla milimetrada</h3><button class="x" type="button">Cerrar</button></div><div class="zi" role="img" aria-label="Pantalla milimetrada vista de frente, con la figura que forma la luz del láser"></div></div>'+
+  '<div class="zr"><div class="zv insc" role="img" aria-label="Cinta métrica, en centímetros, donde la corta la pantalla: distancia a"></div></div>';
+ card.appendChild(o);
+ const zi=o.querySelector('.zi'),zv=o.querySelector('.zv'),M={on:false},Z0=3,ZM=60,V={z:Z0,cx:SCW/2,cy:SCW/2};
+ zoomable(zv,invalidate);
+ const geo=()=>{const w=zi.clientWidth||1,h=zi.clientHeight||1,sx=SCW*Math.max(1,w/h)*1.03/V.z;return {w,h,sx,sy:sx*h/w,k:w/sx}}; // sx, sy: milímetros que caben a lo ancho y a lo alto; k: píxeles por milímetro
+ const clampV=()=>{const g=geo(),ax=Math.max(0,(SCW-g.sx)/2+4),ay=Math.max(0,(SCW-g.sy)/2+4);V.cx=Math.max(SCW/2-ax,Math.min(SCW/2+ax,V.cx));V.cy=Math.max(SCW/2-ay,Math.min(SCW/2+ay,V.cy))};
+ const toMm=(px,py,g)=>[V.cx-g.sx/2+px/g.k,V.cy+g.sy/2-py/g.k];
+ // gestos sobre la imagen
+ const P=new Map();let dr=null,d0=0,m0=null;const pd=()=>{const p=[...P.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pm=()=>{const p=[...P.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
+ function zoomAt(cx,cy,z1){const r=zi.getBoundingClientRect(),m=toMm(cx-r.left,cy-r.top,geo());V.z=Math.max(1,Math.min(ZM,z1));const n=toMm(cx-r.left,cy-r.top,geo());V.cx+=m[0]-n[0];V.cy+=m[1]-n[1];clampV();invalidate()}
+ zi.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,V.z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
+ zi.addEventListener('pointerdown',e=>{try{zi.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>=2){dr={k:'pinch'};d0=pd();m0=pm();return}dr={k:'pan',x:e.clientX,y:e.clientY,vx:V.cx,vy:V.cy};zi.classList.add('mv')});
+ zi.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(!dr)return;const g=geo();
+  if(dr.k==='pinch'){if(P.size<2)return;const d1=pd(),m1=pm();if(d0>0&&d1>0)zoomAt(m1[0],m1[1],V.z*d1/d0);const h=geo();V.cx-=(m1[0]-m0[0])/h.k;V.cy+=(m1[1]-m0[1])/h.k;clampV();d0=d1;m0=m1;invalidate();return}
+  V.cx=dr.vx-(e.clientX-dr.x)/g.k;V.cy=dr.vy+(e.clientY-dr.y)/g.k;clampV();invalidate()});
+ const up=e=>{P.delete(e.pointerId);if(!dr)return;if(dr.k==='pinch'){if(P.size<2)dr=null;return}dr=null;zi.classList.remove('mv')};zi.addEventListener('pointerup',up);zi.addEventListener('pointercancel',up);
+ M.home=()=>{V.z=Z0;V.cx=V.cy=SCW/2;invalidate()};zi.addEventListener('dblclick',M.home);
+ // en el ordenador el panel de mandos sigue a la vista, en su esquina: la columna de la derecha le deja el hueco
+ function room(){const pc=card.getBoundingClientRect(),st=o.style;if(PM()){st.removeProperty('--zrw');st.setProperty('--zrt','0px');st.setProperty('--zrb','0px');return}const q=mcBox.getBoundingClientRect(),top=(q.top+q.bottom)/2<(pc.top+pc.bottom)/2;
+  st.setProperty('--zrw',Math.round(q.width)+'px');st.setProperty('--zrt',(top?Math.round(q.bottom-pc.top)+2:0)+'px');st.setProperty('--zrb',(top?0:Math.round(pc.bottom-q.top)+2)+'px')}
+ M.show=()=>{if(M.on)return;M.on=true;room();o.classList.add('on');card.classList.add('meas');clampV();mcSync();invalidate()};
+ M.hide=()=>{if(!M.on)return;M.on=false;o.classList.remove('on');card.classList.remove('meas');mcSync();invalidate()};
+ M.draw=br=>{const g=geo();drawPaper(zi,br,0,V.cx,V.cy,g.sx);drawEye(zv,br,2)};M.view=V;M.geo=geo;
+ o.querySelector('.x').onclick=M.hide;document.addEventListener('keydown',e=>{if(e.key==='Escape')M.hide()});new ResizeObserver(()=>{if(M.on){room();clampV();invalidate()}}).observe(o);return M})();
+// acabados: anodizado, metal cepillado, grano del plástico y roces
+FIN.apply([RIG,LENS,SCR,TAPEG,...Object.values(PL)]);
+function blancoFrontal(o){const m=o&&o.material;if(!m||!m.map||!m.map.image||!m.map.image.getContext)return;const c=m.map.image,L=[];try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4*61)if(d[i+3]>127)L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])}catch(e){return}
+ L.sort((a,b)=>a-b);const bg=Math.pow((L[Math.floor(L.length*.75)]||230)/255,2.2);m.emissive=new THREE.Color(0xffffff);m.emissiveMap=m.map;m.emissiveIntensity=Math.max(.3,Math.min(1.1,.955/bg-.67));m.toneMapped=false;m.needsUpdate=true}
+blancoFrontal(LASER.userData.lab);
+// El encuadre de partida cuenta con todo lo que puede cambiar de sitio: la pantalla en sus dos extremos, la lente en el banco y en la mesa y cada placa en el portadiafragmas y en su sitio de la mesa. Así nada se mueve al usar la práctica.
+{const E=DESK.extra,h=mm(SCW/2);for(const a of[AMIN,AMAX]){const x=XE+mm(a);for(const y of[AX-h,AX+h])for(const z of[-h,h])E.push(V3(x,y,z));for(let i=0;i<8;i++){const t=i/8*2*Math.PI;E.push(V3(x+mm(9)+mm(35)*Math.cos(t),0,mm(35)*Math.sin(t)))}}
+ for(let i=0;i<12;i++){const t=i/12*2*Math.PI,c=mm(59)*Math.cos(t),s=mm(59)*Math.sin(t);E.push(V3(LENZ,AX+c,s),V3(HOME.lens[0]+c,mm(9),HOME.lens[1]+s))}E.push(V3(HOME.lens[0]-mm(157),mm(9),HOME.lens[1]));
+ for(const k in PL)for(const u of[-1,1])for(const v of[-1,1])E.push(V3(HOME[k][0]+u*mm(34),mm(2.5),HOME[k][1]+v*mm(34)),V3(XE,AX+u*mm(25),v*mm(39)));E.push(V3(XE+mm(TAPE.L+70),mm(70),TAPE.z+mm(17)),V3(XE+mm(TAPE.L+70),0,TAPE.z+mm(17)))}
+
+/* ================= mandos: en el ordenador, en un panel pequeño en una esquina; en el móvil, bajo la escena ================= */
+const LUPA={hold:null};function lupa(){}function lupaHold(v){LUPA.hold=v}
+const MC=[],mcBox=$('#mctl');
+function mcRow(){const r=document.createElement('div');r.className='mrow';mcBox.appendChild(r);return r}
+function mcSlider(label,min,max,step,fine,get,set,obj,fmt){ // fmt: si se da, el rótulo muestra además el valor (p. ej. la posición de la sonda, que en el móvil no se lee en la rejilla)
+const l=document.createElement('div'),s=document.createElement('span'),i=document.createElement('input'),bt=(t,k)=>{const b=document.createElement('button');b.type='button';b.className='mst';b.textContent=t;b.setAttribute('aria-label',(k<0?'Bajar ':'Subir ')+label.replace(/<[^>]*>/g,''));b.onclick=()=>{lupa(obj);set(Math.max(min,Math.min(max,get()+k*fine)))};return b};
+ l.className='msl';s.innerHTML=label;i.type='range';i.min=min;i.max=max;i.step=step;i.setAttribute('aria-label',label.replace(/<[^>]*>/g,''));l.append(s,bt('−',-1),i,bt('+',1));mcRow().appendChild(l);
+ i.oninput=()=>{lupa(obj);set(+i.value)};i.addEventListener('pointerdown',()=>{lupaHold(i);lupa(obj)});for(const ev of['change','blur'])i.addEventListener(ev,()=>{if(LUPA.hold===i)lupaHold(false)});MC.push(()=>{const v=get();if(Math.abs(+i.value-v)>step*.51)i.value=v;if(fmt){const t=label+' = '+fmt(v);if(s.innerHTML!==t)s.innerHTML=t}});return l}
+function mcSync(){for(const f of MC)f()}
+$('#gbtn').onclick=()=>{if(PM()){document.documentElement.style.setProperty('--gtop',$('header').getBoundingClientRect().bottom+'px');document.body.classList.toggle('guide');return}const h=document.body.classList.toggle('noside');$('#gbtn').innerHTML='<span>'+(h?'Mostrar':'Ocultar')+' </span>guía'};
+mcSlider('Pantalla',AMIN,AMAX,.5,1,()=>S.a,v=>setA(v),null);
+// qué hay en el haz: el par de rendijas (con su anchura y su separación, como están escritas en la placa), la abertura o una de las dos redes
+{const row=mcRow(),lab=document.createElement('span'),bx2=document.createElement('div');row.classList.add('opts');lab.className='olab';bx2.className='oset';row.append(lab,bx2);
+ const SETS=[{t:'Rendijas<br><i>b</i> / <i>g</i>',o:PAIRS.map(p=>es(p.b,1)+' / '+es(p.g,p.g<.3?2:1)),get:()=>S.pair,set:setPair},{t:'Abertura',o:['circular'],get:()=>0,set:()=>{}},{t:'Red',o:GRS.map(g=>g.n+' líneas/mm'),get:()=>S.gr,set:setGr}];let cur=-1;
+ MC.push(()=>{const T=SETS[S.tab];if(cur!==S.tab){cur=S.tab;lab.innerHTML=T.t;bx2.textContent='';bx2.classList.toggle('one',T.o.length===1);T.o.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='mmbtn opt';b.textContent=s;b.onclick=()=>T.set(i);bx2.appendChild(b)});
+   document.querySelectorAll('#ptabs .tab').forEach(b=>{const on=+b.dataset.p-1===S.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})}
+  [...bx2.children].forEach((b,i)=>{const on=i===T.get();b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})})}
+// «Ver la pantalla» abre la pantalla milimetrada de frente y, desde ella, el mismo botón devuelve al montaje
+{const row=mcRow(),go=document.createElement('button'),l=document.createElement('div');row.classList.add('acts');go.type='button';go.className='mmbtn go';l.className='msel';l.appendChild(go);row.appendChild(l);
+ const I0='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x="1.2" y="1.2" width="10.6" height="10.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.6 1.5v10M8.4 1.5v10M1.5 6.5h10" stroke="currentColor" stroke-width=".9" opacity=".75"/></svg><span>Ver la pantalla</span>',I1='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1.5 3 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ver el montaje</span>';
+ go.onclick=()=>MEAS.on?MEAS.hide():MEAS.show();MC.push(()=>{if(go._m!==MEAS.on){go._m=MEAS.on;go.innerHTML=MEAS.on?I1:I0}})}
+TALL=TALL0();size();applyState();camReset();deskReady();sesIni();
+window.__dif={VW,R3,PAT,SC,RIG,LASER,LENS,HOLD,PL,SCR,TAPEG,MEAS,AUG,setAug,INS:insDiv,S:()=>S,LAB:()=>LAB,PHY,PAIRS,GRS,XE,orders,centre,beamW,setA,setTab,setPair,setGr,TALL:()=>TALL,DESK,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate()},flyTo,V0,
+ refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}};
+}
+async function arrancar(){
+ function cargar(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.onload=resolve;el.onerror=reject;el.src=src;document.head.appendChild(el)})}
+ if(sitioDePracticas){
+  cargar('lib/katex/0.16.9/katex.min.js').then(()=>{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}).catch(()=>{});
+  recursoWeb('script',{'data-goatcounter':'https://innovafislab.goatcounter.com/count',async:'',src:'https://gc.zgo.at/count.js'});
+ }
+ if(!window.THREE)await cargar('lib/three/r128/three.min.js');
+ iniciarApp();
+}
+arrancar().catch(e=>{console.error(e);const mensaje=document.createElement('p');mensaje.setAttribute('role','alert');mensaje.style.cssText='position:absolute;inset:24% 12% auto;text-align:center';mensaje.textContent='No se ha podido iniciar la vista 3D. Abre este HTML en un navegador con WebGL activado.';document.getElementById('v3').appendChild(mensaje)});
+</script>
+<script id="encjs">(function(){var U='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=6sSEXw03nkuDDHVvi_G1H7N6FL5UzotOnymiv5m_m_ZUMVUzWjZKTThFUlRZTUtZRVNSVU9CVjE5Si4u&r452649a0eda44d5e95ced692b5b9aabf='+encodeURIComponent('"'+'Interferencias y difracción'+'"')+'&r4772696e3e1b4ba7b88604be5c5fc57b='+encodeURIComponent('"'+(function(){var N={"cuantica": "Física Cuántica"},l='cuantica';try{var o=JSON.parse(sessionStorage.getItem('labScroll')||'null');if(o&&N[o.lab]&&Date.now()-o.t<36e5)l=o.lab}catch(e){}return N[l]})()+'"');
+
+var g=document.getElementById('gbtn');if(!g)return; // en la cabecera, a la izquierda del botón de la guía
+var e=document.createElement('button');e.type='button';e.className='encb';e.title='Valora esta app';e.setAttribute('aria-label','Valora esta app');
+e.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><circle cx="8.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/></svg><span class="encl">Danos tu opinión</span>';
+g.parentNode.insertBefore(e,g);var hd=g.parentNode;function cmp(){e.classList.remove('cmp');if(hd.scrollWidth>hd.clientWidth+1)e.classList.add('cmp')}cmp();addEventListener('resize',cmp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cmp); // si la cabecera no cabe, solo el icono
+var b=document.createElement('div');b.className='enc';b.innerHTML='<span>¿Te ha servido esta app?</span><a href="'+U+'" target="_blank" rel="noopener">Danos tu opinión (20 s)</a><button type="button" aria-label="Cerrar">×</button>';document.body.appendChild(b);
+function place(){var r=e.getBoundingClientRect(),w=b.offsetWidth,x=Math.max(8,Math.min(r.left,innerWidth-w-8));b.style.left=x+'px';b.style.top=(r.bottom+8)+'px'}
+function off(){b.classList.remove('on');e.classList.remove('on')}
+e.onclick=function(ev){ev.stopPropagation();if(matchMedia('(min-width:821px) and (min-height:521px)').matches){window.open(U,'_blank','noopener');return}if(b.classList.contains('on')){off();return}place();b.classList.add('on');e.classList.add('on')};
+b.querySelector('button').onclick=off;b.querySelector('a').addEventListener('click',function(){setTimeout(off,300)});
+document.addEventListener('pointerdown',function(ev){if(b.classList.contains('on')&&!b.contains(ev.target)&&!e.contains(ev.target))off()},true);
+addEventListener('resize',function(){if(b.classList.contains('on'))place()})})();</script>
+<script id="navjs">
+// «Atrás» vuelve primero al experimento: si hay algo abierto encima (la guía a pantalla completa, el panel del calibre o de la regla, un aparato ampliado, un diálogo),
+// la flecha de la cabecera y el botón de atrás del teléfono lo cierran; solo con el experimento a la vista se sale de la práctica.
+(function(){var B=document.body,bk=document.querySelector('header a.back,header a[href^="laboratorios"]');
+ var q=function(s){return document.querySelector(s)},ck=function(s){var e=q(s);if(e)e.click()};
+ // capas, de la de más arriba a la de más abajo: [¿está abierta?, cerrarla]
+ var L=[[function(){return q('.vlb.on')},function(){ck('.vlb.on .x')}],
+  [function(){return q('.gate.on')},function(){ck('.gate.on')}],
+  [function(){var e=q('#dlg');return e&&!e.hidden},function(){ck('#dlgNo')}],
+  [function(){return q('.calov.on')},function(){ck('.calov.on .x')}],
+  [function(){var e=q('#nwDetail');return e&&!e.hidden},function(){ck('#nwClose')}],
+  [function(){return B.classList.contains('guide')},function(){ck('#gbtn,header .gbtn')}]];
+ var n=function(){for(var c=0,i=0;i<L.length;i++)if(L[i][0]())c++;return c},top=function(){for(var i=0;i<L.length;i++)if(L[i][0]())return L[i]},
+  d=function(){try{return (history.state&&history.state.capas)||0}catch(e){return 0}};
+ // cada capa abierta añade un paso al historial; al cerrarla con su botón, se deshace
+ var sync=function(){var c=n(),h=d();if(c>h){try{history.pushState({capas:c},'')}catch(e){}}else if(c<h)history.go(c-h)};
+ new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class','hidden'],subtree:true});
+ addEventListener('popstate',function(e){var h=d(),k=0,t;while(n()>h&&k<8&&(t=top())){t[1]();k++}if(k)e.stopImmediatePropagation()});
+ if(bk)bk.addEventListener('click',function(e){var t=top();if(t){e.preventDefault();t[1]()}else if(B.classList.contains('mfocus')&&q('#mfBack')){e.preventDefault();ck('#mfBack')}else if(document.fullscreenElement||document.webkitFullscreenElement){e.preventDefault();try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(x){}}});
+})();
+</script>
+<script id="fsjs">
+(function(){var d=document,el=d.documentElement,so=screen.orientation,K='ifl:nofs',mine=false,req=el.requestFullscreen||el.webkitRequestFullscreen;if(!req)return;
+ var phone=function(){return Math.min(screen.width,screen.height)<=520&&matchMedia('(pointer:coarse)').matches};
+ var land=function(){return so&&so.type?so.type.indexOf('landscape')===0:matchMedia('(orientation:landscape)').matches};
+ var fs=function(){return d.fullscreenElement||d.webkitFullscreenElement};
+ var no=function(){try{return sessionStorage.getItem(K)==='1'}catch(e){return false}},setNo=function(v){try{if(v)sessionStorage.setItem(K,'1');else sessionStorage.removeItem(K)}catch(e){}};
+ var go=function(){if(fs()||!phone()||!land())return;try{var p=req.call(el,{navigationUI:'hide'});mine=true;if(p&&p.catch)p.catch(function(){})}catch(e){}};
+ var out=function(){if(fs()&&mine){mine=false;try{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}}};
+ var turn=function(){if(land()){setNo(false);go()}else out()};
+ if(so&&so.addEventListener)so.addEventListener('change',turn);else addEventListener('orientationchange',turn);
+ var chg=function(){if(!fs()){if(mine&&land())setNo(true);mine=false}};d.addEventListener('fullscreenchange',chg);d.addEventListener('webkitfullscreenchange',chg);
+ addEventListener('pointerup',function(){if(!no())go()},true);
+})();
+</script>
+</body></html>
