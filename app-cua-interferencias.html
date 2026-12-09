@@ -174,39 +174,30 @@ html.dk body:not(#_) .mctl .mmbtn.opt.sel{background:#1f3550!important;border-co
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>el haz de luz</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
-<p>La luz de un láser atraviesa una doble rendija, una abertura circular o una red de difracción y forma su figura en una pantalla milimetrada, a una distancia <i>a</i>.</p>
-<p>Doble rendija, de separación <i>g</i>: el máximo de orden <i>n</i> queda a una distancia <i>d</i><sub>n</sub> del central, con</p>
+<h2>Fundamento</h2>
+<p>Doble rendija de separación <i>g</i>, con la pantalla a una distancia <i>a</i>: el máximo de orden <i>n</i> está a <i>d</i><sub>n</sub> del central, con</p>
 <div class="eq" data-tex="n\lambda=\dfrac{g}{a}\,d_n" aria-label="n lambda igual a g partido por a, por d sub n"><i>nλ</i> = (<i>g</i>/<i>a</i>)·<i>d</i><sub>n</sub></div>
-<p>Abertura circular, de radio <i>R</i>: el anillo de orden <i>n</i> se ve bajo un ángulo <i>ϕ</i><sub>n</sub> que cumple</p>
+<p>Abertura circular de radio <i>R</i>: el anillo de orden <i>n</i>, de radio <i>r</i><sub>n</sub>, cumple</p>
 <div class="eq" data-tex="\sin\phi_n=\dfrac{k_n}{R}\,n\lambda" aria-label="seno de fi sub n igual a k sub n partido por R, por n lambda">sen <i>ϕ</i><sub>n</sub> = (<i>k</i><sub>n</sub>/<i>R</i>)·<i>nλ</i></div>
-<p>y, como la pantalla está lejos, su radio <i>r</i><sub>n</sub> da ese ángulo:</p>
 <div class="eq" data-tex="\sin\phi_n\simeq\tan\phi_n=\dfrac{r_n}{a}" aria-label="seno de fi sub n aproximadamente igual a su tangente, r sub n partido por a">sen <i>ϕ</i><sub>n</sub> ≃ tan <i>ϕ</i><sub>n</sub> = <i>r</i><sub>n</sub>/<i>a</i></div>
-<p>Red de difracción, de constante <i>d</i>: el máximo de orden <i>n</i> queda a una distancia <i>r</i><sub>n</sub> del central, con tan <i>θ</i><sub>n</sub> = <i>r</i><sub>n</sub>/<i>a</i> y</p>
+<p>Red de constante <i>d</i>: el máximo de orden <i>n</i> está a <i>r</i><sub>n</sub> del central, con tan <i>θ</i><sub>n</sub> = <i>r</i><sub>n</sub>/<i>a</i> y</p>
 <div class="eq" data-tex="\sin\theta_n=\dfrac{n\lambda}{d}" aria-label="seno de theta sub n igual a n lambda partido por d">sen <i>θ</i><sub>n</sub> = <i>nλ</i>/<i>d</i></div>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y el láser, encendido. En las tres partes, <i>a</i> se lee en la cinta métrica y las posiciones de la figura, en la pantalla milimetrada.</p>
-<p>Doble rendija: elige el par de rendijas y aleja la pantalla hasta ver la figura con claridad. Anota <i>a</i>, <i>g</i> y las distancias +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> de los máximos de orden <i>n</i> = 1, 2, 3 y 4, a la derecha y a la izquierda del central. Representa +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> frente a <i>n</i> y ajusta cada recta por mínimos cuadrados. Calcula <i>λ</i> para cada <i>n</i>, su valor medio y su error.</p>
-<p>Abertura circular: para varias distancias <i>a</i>, mide el radio <i>r</i><sub>n</sub> del mayor anillo, de máxima o de mínima intensidad, que se vea con nitidez. Anota su orden <i>n</i> y si es un máximo o un mínimo. Calcula el radio <i>R</i> de la abertura con su error, su valor medio, y compáralo con el diámetro que indica la placa.</p>
-<p>Red de difracción: con la pantalla a una distancia suficiente, mide las distancias <i>r</i><sub>n</sub> de varios órdenes al máximo central y deduce la constante <i>d</i>. Repite con la otra red y compara con las líneas por milímetro que indica cada una. En alguna red faltan máximos, enmascarados por la anchura de sus líneas: tenlo en cuenta al dar a cada uno su orden <i>n</i>.</p>
+<h2>Qué hacer</h2>
+<p>Todo está montado y el láser, encendido. Las pestañas de arriba ponen la doble rendija, la abertura circular o una red. <i>a</i> se lee en la ventana pequeña de la cinta métrica; la figura, con «Ver la pantalla».</p>
+<p><b>Doble rendija.</b> Elige un par de rendijas en el panel y aleja la pantalla con «Pantalla» hasta ver bien la figura. Anota <i>a</i>, <i>g</i> y las distancias +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> de los máximos <i>n</i> = 1 a 4. Ajusta +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> frente a <i>n</i> y calcula <i>λ</i> para cada <i>n</i>, su media y su error.</p>
+<p><b>Abertura circular.</b> Para varias <i>a</i>, mide el radio <i>r</i><sub>n</sub> del mayor anillo nítido y anota su orden <i>n</i> y si es máximo o mínimo. Calcula <i>R</i>, su media y su error, y compáralo con el diámetro de la placa.</p>
+<p><b>Redes.</b> Elige una red en el panel, mide <i>r</i><sub>n</sub> de varios órdenes y deduce <i>d</i>. Repite con la otra y compara con las líneas por milímetro de cada una. En alguna faltan máximos: tenlo en cuenta al dar el orden <i>n</i>.</p>
 <h2>Tablas de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>n</i></th><th>+<i>d</i><sub>n</sub> (mm)</th><th>−<i>d</i><sub>n</sub> (mm)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr></table>
 <table><tr><th><i>a</i> ± <i>E</i><sub>a</sub> (mm)</th><th><i>n</i></th><th>máx/mín</th><th><i>r</i><sub>n</sub> ± <i>E</i><sub>r</sub> (mm)</th><th><i>R</i> ± <i>E</i><sub>R</sub> (mm)</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Son datos la anchura <i>b</i> y la separación <i>g</i> de cada par de rendijas, escritas bajo ellas en milímetros, y la longitud de onda del láser, escrita en su placa (se usa en la abertura y en las redes).</p>
-<p>También las constantes <i>k</i><sub>n</sub> de la abertura circular:</p>
+<p><i>b</i> y <i>g</i> de cada par de rendijas, en el panel y bajo cada par; <i>λ</i> del láser, en su placa (doble clic en el láser para leerla).</p>
+<p>Constantes <i>k</i><sub>n</sub> de la abertura circular (<i>n</i> = 1: máximo central y primer anillo oscuro; <i>n</i> = 2: primer anillo luminoso y segundo oscuro…):</p>
 <table class="kt"><tr><th><i>n</i></th><th><i>k</i> máx</th><th><i>k</i> mín</th></tr><tr><td>1</td><td>0,00</td><td>0,61</td></tr><tr><td>2</td><td>0,41</td><td>0,56</td></tr><tr><td>3</td><td>0,44</td><td>0,54</td></tr><tr><td>4</td><td>0,46</td><td>0,53</td></tr></table>
-<p>Aquí <i>n</i> = 1 es el máximo central y el primer anillo oscuro; <i>n</i> = 2, el primer anillo luminoso y el segundo oscuro, y así sucesivamente.</p>
-<p><i>a</i> se lee en la cinta métrica, donde la corta el canto de la pantalla. La cinta aprecia 1 mm: ese es su error.</p>
-<p><i>d</i><sub>n</sub> y <i>r</i><sub>n</sub> se miden sobre el papel de la pantalla, que aprecia 1 mm: ese es su error. Cada una es la diferencia entre la posición del máximo o del anillo y la del centro de la figura; en los anillos conviene medir el diámetro, de lado a lado, y dividirlo entre dos.</p>
-<h2>Cómo se usa</h2>
-<p>Partes: las pestañas de arriba cambian la placa que hay en el portadiafragmas: la doble rendija, la abertura circular (con la lente, que ensancha el haz para iluminarla bien) o una red. Las demás placas quedan en la mesa.</p>
-<p>Rendijas y redes: los botones del panel eligen el par de rendijas que queda en el haz, con su <i>b</i> y su <i>g</i>, o la red que se coloca.</p>
-<p>Pantalla: se acerca o se aleja con el deslizador «Pantalla» o arrastrándola. La ventana pequeña muestra la cinta métrica vista desde arriba, allí donde la corta la pantalla; se amplía con la rueda o con dos dedos y vuelve al tamaño inicial con doble clic.</p>
-<p>Ver la pantalla: abre la pantalla milimetrada de frente; también se abre tocándola. Se amplía con la rueda o con dos dedos, se desplaza arrastrando y vuelve al tamaño inicial con doble clic. La cinta y los mandos siguen a la vista.</p>
-<p>Haz de luz: el botón naranja muestra u oculta el camino de la luz, del láser a la placa y de la placa a cada máximo de la pantalla. Es una ayuda visual: en el laboratorio el haz no se ve en el aire.</p>
-<p data-fino="panel">Panel de mandos: en el ordenador está en una esquina de la escena y en el móvil, bajo la simulación. Los signos − y + mueven la pantalla milímetro a milímetro.</p>
-<p>Vista: arrastra el fondo para girar, usa la rueda (o dos dedos) para acercar donde está el puntero y arrastra con el botón derecho (o dos dedos) para desplazar. Con doble clic te acercas a un aparato (al láser, para leer su placa, o al portadiafragmas) y, con otro doble clic, vuelves a la vista anterior; «Vista inicial» vuelve al encuadre de partida.</p>
+<p><i>a</i>: cinta métrica, donde la corta el canto de la pantalla; error, 1 mm.</p>
+<p><i>d</i><sub>n</sub> y <i>r</i><sub>n</sub>: papel milimetrado de la pantalla, desde el centro de la figura; error, 1 mm. En los anillos conviene medir el diámetro y dividirlo entre dos.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. La pantalla también se arrastra en la escena, y la cinta y «Ver la pantalla» se amplían con la rueda o con dos dedos. El botón naranja muestra el camino de la luz.</p>
 <p class="note">Gemelo de la práctica: las figuras se calculan con la difracción de Fraunhofer de cada placa para la luz de un láser de helio-neón; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -607,7 +598,7 @@ function patSync(){const U=PAT.U,a=S.a,c=centre();U.uA.value=a;U.uMode.value=S.t
  const r=mm(S.tab===1?WL:1.6*WE);SPOT.scale.set(r,r,1);SPOT.material.opacity=S.tab===1?.3:.9}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const VW={S:[-.98,.56],T:[-1.3,.54]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.S[0],el:VW.S[1]}; // el montaje se mira en diagonal desde el lado del láser, para ver de frente la pantalla; en el móvil en vertical, casi a lo largo
+const VW={S:[-.98,.56],T:[-1.98,.47]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.S[0],el:VW.S[1]}; // el montaje se mira en diagonal desde el lado del láser, para ver de frente la pantalla; en el móvil en vertical, desde detrás del láser y algo a su derecha, con la pantalla al fondo
 let az,el,dist;const TG=V3();
 let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
@@ -809,10 +800,11 @@ FIN.apply([RIG,LENS,SCR,TAPEG,...Object.values(PL)]);
 function blancoFrontal(o){const m=o&&o.material;if(!m||!m.map||!m.map.image||!m.map.image.getContext)return;const c=m.map.image,L=[];try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4*61)if(d[i+3]>127)L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])}catch(e){return}
  L.sort((a,b)=>a-b);const bg=Math.pow((L[Math.floor(L.length*.75)]||230)/255,2.2);m.emissive=new THREE.Color(0xffffff);m.emissiveMap=m.map;m.emissiveIntensity=Math.max(.3,Math.min(1.1,.955/bg-.67));m.toneMapped=false;m.needsUpdate=true}
 blancoFrontal(LASER.userData.lab);
-// El encuadre de partida cuenta con todo lo que puede cambiar de sitio: la pantalla en sus dos extremos, la lente en el banco y en la mesa y cada placa en el portadiafragmas y en su sitio de la mesa. Así nada se mueve al usar la práctica.
-{const E=DESK.extra,h=mm(SCW/2);for(const a of[AMIN,AMAX]){const x=XE+mm(a);for(const y of[AX-h,AX+h])for(const z of[-h,h])E.push(V3(x,y,z));for(let i=0;i<8;i++){const t=i/8*2*Math.PI;E.push(V3(x+mm(9)+mm(35)*Math.cos(t),0,mm(35)*Math.sin(t)))}}
+// El encuadre de partida cuenta con todo lo que puede cambiar de sitio: la lente en el banco y en la mesa, cada placa en el portadiafragmas y en su sitio de la mesa y, en pantallas apaisadas, la pantalla en sus dos extremos y la cinta entera. Así nada se mueve al usar la práctica.
+// En el móvil en vertical, la pantalla cuenta solo en su sitio de partida: alejada, queda fuera, al fondo.
+{const E=DESK.extra,F=[],h=mm(SCW/2),scr=a=>{const x=XE+mm(a),o=[];for(const y of[AX-h,AX+h])for(const z of[-h,h])o.push(V3(x,y,z));for(let i=0;i<8;i++){const t=i/8*2*Math.PI;o.push(V3(x+mm(9)+mm(35)*Math.cos(t),0,mm(35)*Math.sin(t)))}return o};for(const a of[AMIN,AMAX])F.push(...scr(a));const F0=scr(initState().a);DESK.more=()=>TALL?F0:F;
  for(let i=0;i<12;i++){const t=i/12*2*Math.PI,c=mm(59)*Math.cos(t),s=mm(59)*Math.sin(t);E.push(V3(LENZ,AX+c,s),V3(HOME.lens[0]+c,mm(9),HOME.lens[1]+s))}E.push(V3(HOME.lens[0]-mm(157),mm(9),HOME.lens[1]));
- for(const k in PL)for(const u of[-1,1])for(const v of[-1,1])E.push(V3(HOME[k][0]+u*mm(34),mm(2.5),HOME[k][1]+v*mm(34)),V3(XE,AX+u*mm(25),v*mm(39)));E.push(V3(XE+mm(TAPE.L+70),mm(70),TAPE.z+mm(17)),V3(XE+mm(TAPE.L+70),0,TAPE.z+mm(17)))}
+ for(const k in PL)for(const u of[-1,1])for(const v of[-1,1])E.push(V3(HOME[k][0]+u*mm(34),mm(2.5),HOME[k][1]+v*mm(34)),V3(XE,AX+u*mm(25),v*mm(39)));F.push(V3(XE+mm(TAPE.L+70),mm(70),TAPE.z+mm(17)),V3(XE+mm(TAPE.L+70),0,TAPE.z+mm(17)))}
 
 /* ================= mandos: en el ordenador, en un panel pequeño en una esquina; en el móvil, bajo la escena ================= */
 const LUPA={hold:null};function lupa(){}function lupaHold(v){LUPA.hold=v}

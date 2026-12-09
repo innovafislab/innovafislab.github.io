@@ -154,32 +154,24 @@ html body:not(#_) .mctl .mmbtn.ht.on{background:#fbe3d2!important;border-color:#
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar portadores<br>y corriente</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span id="mfH">Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
-<p>En un semiconductor puro, la agitación térmica pasa electrones de la banda de valencia a la de conducción (conducción intrínseca). Por eso la conductividad <i>σ</i> del germanio crece muy deprisa al calentarlo, tanto más cuanto menor es la anchura <i>E</i><sub>g</sub> de su banda prohibida:</p>
+<h2>Fundamento</h2>
+<p>La conductividad del germanio crece muy deprisa con la temperatura, tanto más cuanto menor es la anchura <i>E</i><sub>g</sub> de su banda prohibida:</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma igual a sigma cero por la exponencial de menos E sub g partido por dos k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>La conductividad de la muestra, de longitud <i>l</i> y sección <i>A</i>, se obtiene de la corriente <i>I</i> que la recorre y de la tensión <i>V</i> entre sus extremos:</p>
+<p>Se obtiene de la corriente <i>I</i> y la tensión <i>V</i> en la muestra:</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma igual a l por I partido por A por V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y todo está encendido: la fuente alimenta el módulo con 12 V de alterna y el polímetro mide la tensión <i>V</i> en la muestra de germanio.</p>
-<p>Corriente: con la pantalla del módulo en mA, gira el mando <i>I</i><sub>p</sub> hasta que marque 5 mA. Se mantiene prácticamente constante durante toda la práctica, pero conviene comprobarla en cada medida.</p>
-<p>Temperatura: pasa la pantalla a °C y enciende la calefacción. Anota <i>V</i> cada 10 °C, desde la temperatura ambiente hasta 170 °C; ahí la calefacción se apaga sola. Puedes repetir las lecturas mientras la placa se enfría.</p>
-<p>Calcula <i>σ</i> en cada caso y represéntala frente a 1/<i>T</i>, con <i>T</i> en kelvin.</p>
-<p>Ajusta por mínimos cuadrados ln <i>σ</i> frente a 1/<i>T</i>: da el coeficiente de correlación, la pendiente y la ordenada en el origen. Con la pendiente, calcula la anchura de la banda prohibida <i>E</i><sub>g</sub>. Indica qué magnitud física se obtiene de la ordenada en el origen.</p>
+<h2>Qué hacer</h2>
+<p>Todo está montado y encendido: la fuente alimenta el módulo y el polímetro mide <i>V</i>.</p>
+<p><b>Corriente.</b> Con «Pantalla: mA», ajusta «Corriente» hasta 5 mA. Compruébala en cada medida.</p>
+<p><b>Temperatura.</b> Pulsa «Pantalla: mA» para pasar a °C y pulsa «Encender la calefacción». Anota <i>V</i> cada 10 °C, desde la temperatura ambiente hasta 170 °C; ahí se apaga sola. Puedes repetir mientras se enfría.</p>
+<p><b>Ajuste.</b> Calcula <i>σ</i>, ajusta ln <i>σ</i> frente a 1/<i>T</i> (<i>T</i> en kelvin) y, con la pendiente, calcula <i>E</i><sub>g</sub>. Indica qué magnitud se obtiene de la ordenada en el origen.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>T</i> (°C)</th><th><i>I</i> (mA)</th><th><i>V</i> (V)</th><th><i>σ</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Muestra de germanio: longitud <i>l</i> = 20 mm, en el sentido de la corriente, y sección <i>A</i> = 10 mm × 1 mm.</p>
-<p>Constante de Boltzmann: <i>k</i> = 1,381·10<sup>−23</sup> J·K<sup>−1</sup>.</p>
-<p><i>T</i> e <i>I</i> se leen en la pantalla del módulo, en °C y en mA. Su error es una unidad de la última cifra: 1 °C y 1 mA.</p>
-<p><i>V</i> se lee en el polímetro, en continua. En el alcance de 20 V su error es 0,01 V. Cuando baje de 2 V conviene pasar al alcance de 2 V, con error de 0,001 V, y por debajo de 0,2 V al de 200 mV, con error de 0,1 mV.</p>
-<h2>Cómo se usa</h2>
-<p>Módulo: el pulsador «Pantalla» cambia lo que muestra, la corriente de la muestra en mA o su temperatura en °C; el piloto encendido indica cuál. El mando <i>I</i><sub>p</sub> se gira arrastrándolo en círculo o con la rueda del ratón, que afina. Los bornes <i>U</i><sub>H</sub> y el mando «<i>U</i><sub>H</sub> comp.» sirven para medir el efecto Hall: aquí no se usan.</p>
-<p>Calefacción: su pulsador está detrás del módulo, junto a la entrada de 12 V; también se enciende y se apaga con el botón del panel. Mientras calienta, luce el piloto «calefacción» del frente. Si la apagas, la placa se enfría sola, más despacio de lo que se calentó.</p>
-<p>Fuente: alimenta el módulo por su salida fija de 12 V de alterna; sus mandos de continua no intervienen.</p>
-<p>Polímetro: gira el selector arrastrándolo, con la rueda o pinchando en un número de la escala.</p>
-<p>Portadores y corriente: el botón naranja muestra u oculta, sobre la muestra, los electrones (puntos claros) y los huecos (aros) que llevan la corriente, tantos más cuanto más caliente está; el calor de la placa, y la corriente alterna que va y viene por los cables de la fuente. Es una ayuda visual: en el laboratorio no se ve.</p>
-<p data-fino="panel">Panel de mandos: en el ordenador está en una esquina de la escena y en el móvil, bajo la simulación. «Corriente» gira el mando <i>I</i><sub>p</sub>, y los signos − y + lo afinan. «Módulo» y «V» acercan la vista al módulo y al polímetro; en el móvil, con «Módulo» se ven a la vez su pantalla y la del polímetro.</p>
-<p>Vista: arrastra el fondo para girar, usa la rueda (o dos dedos) para acercar donde está el puntero y arrastra con el botón derecho (o dos dedos) para desplazar. Con doble clic te acercas a un aparato y, con otro doble clic, vuelves a la vista anterior; «Vista inicial» vuelve al encuadre de partida.</p>
+<p>Muestra: <i>l</i> = 20 mm y <i>A</i> = 10 mm × 1 mm. <i>k</i> = 1,381·10<sup>−23</sup> J·K<sup>−1</sup>.</p>
+<p><i>T</i> e <i>I</i>: pantalla del módulo, error de 1 °C y 1 mA.</p>
+<p><i>V</i>: polímetro en continua; error, una unidad de la última cifra (0,01 V en el alcance de 20 V, 0,001 V en el de 2 V, 0,1 mV en el de 200 mV).</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. El mando <i>I</i><sub>p</sub> y el pulsador «Pantalla» del módulo también se usan con el ratón; el pulsador de la calefacción está detrás del módulo. Los bornes <i>U</i><sub>H</sub> son para el efecto Hall: no se usan. El botón naranja muestra los portadores y la corriente.</p>
 <p class="note">Gemelo de la práctica: germanio casi intrínseco, con un resto de impurezas y la resistencia de sus contactos; la placa se calienta y se enfría con su inercia · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
