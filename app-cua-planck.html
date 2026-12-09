@@ -362,7 +362,7 @@ function makeLCDLayer(m){
  return {ctx:paper.getContext('2d'),tex,bounds};
 }
 function meterDisplay(m,force){const d=m.disp||{cells:[' ',' ',' ',' '],dp:-1,neg:false,ac:'',un:''};
- const key=m.on?[d.cells.join(''),d.dp,+d.neg,d.ac,d.un].join('|'):'off';if(!force&&m.lastScreen===key)return false;m.lastScreen=key;
+ const key=m.on?[d.cells.join(''),d.dp,+d.neg,d.ac,d.un].join('|'):'off';if(!force&&m.lastScreen===key)return false;const nowS=performance.now(),uni=d.ac+'|'+d.un;if(!force&&m.on&&m.lastUni===uni&&nowS-(m.tScreen||0)<330){if(!m.pend)m.pend=setTimeout(()=>{m.pend=0;if(meterDisplay(m))invalidate()},335-(nowS-m.tScreen));return false}m.tScreen=nowS;m.lastUni=m.on?uni:'';m.lastScreen=key; // como un polímetro real, la lectura se refresca unas tres veces por segundo: así la última cifra no salta sin parar mientras se mueve un mando
  const lcd=m.lcdLayer,x=lcd.ctx,[bx,by,bw,bh]=lcd.bounds;
  x.setTransform(512/bw,0,0,256/bh,-bx*512/bw,-by*256/bh);x.clearRect(bx,by,bw,bh);
  slab(x,[20,42,DW-40,90],7,[[0,'#8e9696'],[.14,'#454e50'],[.8,'#303b3b'],[1,'#adb4ad']]);

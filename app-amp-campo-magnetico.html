@@ -365,7 +365,7 @@ function makeLCDLayer(m){
  return {ctx:paper.getContext('2d'),tex,bounds};
 }
 function meterDisplay(m,force){const d=m.disp||{cells:[' ',' ',' ',' '],dp:-1,neg:false,ac:'',un:''};
- const key=m.on?[d.cells.join(''),d.dp,+d.neg,d.ac,d.un].join('|'):'off';if(!force&&m.lastScreen===key)return false;m.lastScreen=key;
+ const key=m.on?[d.cells.join(''),d.dp,+d.neg,d.ac,d.un].join('|'):'off';if(!force&&m.lastScreen===key)return false;const nowS=performance.now(),uni=d.ac+'|'+d.un;if(!force&&m.on&&m.lastUni===uni&&nowS-(m.tScreen||0)<330){if(!m.pend)m.pend=setTimeout(()=>{m.pend=0;if(meterDisplay(m))invalidate()},335-(nowS-m.tScreen));return false}m.tScreen=nowS;m.lastUni=m.on?uni:'';m.lastScreen=key; // como un polímetro real, la lectura se refresca unas tres veces por segundo: así la última cifra no salta sin parar mientras se mueve un mando
  const lcd=m.lcdLayer,x=lcd.ctx,[bx,by,bw,bh]=lcd.bounds;
  x.setTransform(512/bw,0,0,256/bh,-bx*512/bw,-by*256/bh);x.clearRect(bx,by,bw,bh);
  slab(x,[20,42,DW-40,90],7,[[0,'#8e9696'],[.14,'#454e50'],[.8,'#303b3b'],[1,'#adb4ad']]);
@@ -782,7 +782,7 @@ function drawTeslaFace(){const x=TM.ctx;x.setTransform(2,0,0,2,0,0);x.fillStyle=
  {const [a,b]=TM.OUT;x.fillStyle=MINT;rr(x,a[0]-30,a[1]-28,b[0]-a[0]+60,56,8);x.fill();x.fillStyle=INK;x.textAlign='center';x.font='bold 13px Arial, sans-serif';x.fillText('Salida analógica',(a[0]+b[0])/2,a[1]-38);x.font='bold 15px Arial, sans-serif';x.fillText('⏚',b[0]+38,b[1]+6)}
  FIN.wear(x,600,422,431,{n:14,w:.7,socks:[[TM.OUT[0][0],TM.OUT[0][1],22],[TM.OUT[1][0],TM.OUT[1][1],22],[TM.PR[0],TM.PR[1],24]]});TM.tex.needsUpdate=true}
 // lo que marca el visor: cuatro posiciones, signo y punto decimal según el alcance
-function drawTeslaDisp(txt,dp){if(TM.shown===txt+dp)return false;TM.shown=txt+dp;const x=TM.dctx;x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0504';x.fillRect(0,0,704,264);const ON='#ff3a22';
+function drawTeslaDisp(txt,dp){TM.want=[txt,dp];if(TM.shown===txt+dp)return false;const nowT=performance.now();if(TM.shown!==undefined&&nowT-(TM.tShown||0)<330){if(!TM.pend)TM.pend=setTimeout(()=>{TM.pend=0;if(drawTeslaDisp(...TM.want))invalidate()},335-(nowT-TM.tShown));return false}TM.tShown=nowT;TM.shown=txt+dp;/* la pantalla se refresca unas tres veces por segundo, como la del polímetro */const x=TM.dctx;x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0504';x.fillRect(0,0,704,264);const ON='#ff3a22';
  x.shadowColor='rgba(255,60,30,.55)';x.shadowBlur=12;const X0=186,DX=134;
  led7(x,64,132,150,txt[0]==='-'?'-':' ',ON);for(let i=0;i<4;i++){led7(x,X0+i*DX,132,176,txt[i+1],ON);if(i===dp){x.fillStyle=ON;x.beginPath();x.arc(X0+i*DX+64,132+80,10,0,7);x.fill()}}
  x.shadowBlur=0;TM.dtex.needsUpdate=true;return true}
