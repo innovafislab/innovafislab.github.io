@@ -168,32 +168,26 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar electrones<br>y corriente</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span id="mfH">Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
-<p>En un tubo con vapor de mercurio, los electrones que salen del cátodo caliente se aceleran con una tensión <i>U</i><sub>A</sub> hacia el ánodo, que es una rejilla, y llegan al electrodo E si vencen una pequeña tensión de frenado <i>U</i><sub>e</sub>. Cuando su energía alcanza la de excitación del mercurio, <i>E</i><sub>Hg</sub>, la ceden a un átomo en un choque inelástico y ya no llegan: la corriente <i>I</i><sub>s</sub> cae. Con más tensión vuelve a subir, hasta que cada electrón puede excitar dos átomos, luego tres… La curva de <i>I</i><sub>s</sub> frente a <i>U</i><sub>A</sub> tiene mínimos y máximos equidistantes:</p>
+<h2>Fundamento</h2>
+<p>Los electrones acelerados por <i>U</i><sub>A</sub> ceden su energía al vapor de mercurio en saltos de <i>E</i><sub>Hg</sub>: la corriente <i>I</i><sub>s</sub> cae cada vez que <i>U</i><sub>A</sub> aumenta en</p>
 <div class="eq" data-tex="\Delta U_A=\dfrac{E_{\mathrm{Hg}}}{e}" aria-label="La separación en U sub A es E sub Hg partido por e"><i>ΔU</i><sub>A</sub> = <i>E</i><sub>Hg</sub> / <i>e</i></div>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y todo está encendido: la estufa mantiene el tubo a 175 °C, el cátodo está caldeado (<i>U</i><sub>F</sub> = 8 V) y el aparato de control, en modo de rampa, barre <i>U</i><sub>A</sub> entre <i>U</i><sub>mín</sub> y <i>U</i><sub>máx</sub>. El osciloscopio, en modo X-Y y en continua, dibuja la curva: a lo ancho <i>U</i><sub>X</sub> y a lo alto <i>U</i><sub>Y</sub>, con</p>
+<p>El osciloscopio dibuja <i>I</i><sub>s</sub> frente a <i>U</i><sub>A</sub>, con</p>
 <div class="eq" data-tex="U_A=10\,U_X" aria-label="U sub A igual a diez por U sub X"><i>U</i><sub>A</sub> = 10 <i>U</i><sub>X</sub></div>
 <div class="eq" data-tex="I_s=12\ \dfrac{\mathrm{nA}}{\mathrm{V}}\;U_Y" aria-label="I sub s igual a doce nanoamperios por voltio por U sub Y"><i>I</i><sub>s</sub> = 12 nA/V · <i>U</i><sub>Y</sub></div>
-<p>La segunda vale con la amplificación al máximo (rueda inferior derecha del aparato de control), como está.</p>
-<p>Curva: sube <i>U</i><sub>máx</sub> poco a poco, sin pasar de 80 V, y observa cómo aparecen los máximos. Si el tubo se descarga, la corriente se dispara y la curva acaba en un rellano: baja entonces <i>U</i><sub>máx</sub>. Ajusta <i>U</i><sub>e</sub>, lo menor posible, para que mínimos y máximos se distingan bien, y la sensibilidad de los dos canales para que la curva ocupe la pantalla. Abre «Osciloscopio» y anota un número grande de puntos (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>); pásalos a <i>U</i><sub>A</sub> e <i>I</i><sub>s</sub>.</p>
-<p>Mínimos y máximos: pasa al modo manual. Ahora <i>U</i><sub>A</sub> no barre: la fija el mando <i>U</i><sub>mín</sub>, y en la pantalla queda un punto. Mueve <i>U</i><sub>mín</sub> despacio y anota la tensión <i>U</i><sub>A</sub> que marca el polímetro, conectado entre las salidas A y K, cada vez que el punto pasa por un máximo o por un mínimo.</p>
-<p>Calcula las diferencias entre mínimos sucesivos y entre máximos sucesivos y, con su media, la energía de excitación del mercurio <i>E</i><sub>Hg</sub> y su error.</p>
+<h2>Qué hacer</h2>
+<p>Todo está montado y encendido: estufa a 175 °C, caldeo <i>U</i><sub>F</sub> = 8 V, rampa de 0 a 60 V y amplificación al máximo. El mando <i>U</i><sub>G</sub> es para el tubo de neón: no se usa.</p>
+<p><b>Curva.</b> Pulsa «Osciloscopio» y lee en la retícula muchos puntos (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>); pásalos a <i>U</i><sub>A</sub> e <i>I</i><sub>s</sub>. Con los − y + de cada canal, haz que la curva llene la pantalla. Para ver más máximos, sube <i>U</i><sub>máx</sub> poco a poco (si la corriente se dispara, bájala). El frenado <i>U</i><sub>e</sub>, lo menor posible, marca mejor los mínimos.</p>
+<p><b>Máximos y mínimos.</b> Pulsa «Modo: rampa» para pasar a manual: en la pantalla queda un punto. Mueve <i>U</i><sub>mín</sub> despacio y anota la tensión del polímetro cada vez que el punto pasa por un máximo o por un mínimo.</p>
+<p><b>Resultado.</b> Calcula las diferencias entre mínimos sucesivos y entre máximos sucesivos y, con su media, <i>E</i><sub>Hg</sub> y su error.</p>
 <h2>Tablas de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>I</i><sub>s</sub> ± <i>ε</i> (nA)</th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <table><tr><th><i>n</i><sub>mín/máx</sub></th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>U</i><sub>X</sub> y <i>U</i><sub>Y</sub> se leen en la retícula del osciloscopio, contando divisiones desde su esquina de abajo a la izquierda, que es el punto (0 V, 0 V). Cada división vale lo que marca el mando de su canal, en voltios por división, y está partida en cinco: el error de lectura es una de esas partes, 0,2 divisiones.</p>
-<p><i>U</i><sub>A</sub>, en el modo manual, se lee en el polímetro, en continua. En el alcance de 200 V su error es 0,1 V; por debajo de 20 V puede usarse el alcance de 20 V, con error de 0,01 V.</p>
-<p>Carga del electrón: <i>e</i> = 1,602·10<sup>−19</sup> C. Constante de Planck: <i>h</i> = 6,626·10<sup>−34</sup> J·s. Velocidad de la luz: <i>c</i> = 2,998·10<sup>8</sup> m·s<sup>−1</sup>.</p>
-<h2>Cómo se usa</h2>
-<p>Aparato de control: los mandos se giran arrastrándolos en círculo o con la rueda del ratón, que afina. El pulsador que hay entre <i>U</i><sub>mín</sub> y <i>U</i><sub>máx</sub> cambia entre rampa y manual. Su pantalla muestra las tensiones ajustadas; la de aceleración, solo en voltios enteros. El mando <i>U</i><sub>G</sub> y el borne G son para el tubo de neón: aquí no se usan.</p>
-<p>Estufa: los pulsadores − y + cambian la temperatura ajustada, entre 140 °C y 200 °C; el tubo tarda un poco en alcanzarla (aquí, menos que en el laboratorio).</p>
-<p>Osciloscopio: el mando de cada canal elige sus voltios por división. Tocando su pantalla, o con el botón «Osciloscopio», se abre en grande: se amplía con la rueda o con dos dedos, donde está el puntero, y se desplaza arrastrando; con doble clic vuelve al tamaño inicial. Desde ahí también se cambian las dos sensibilidades y se sigue viendo el polímetro.</p>
-<p>Polímetro: gira el selector arrastrándolo, con la rueda o pinchando en un número de la escala.</p>
-<p>Electrones y corriente: el botón naranja muestra u oculta la corriente que calienta el filamento y la del tubo, por los cables, y, sobre el esquema de la estufa, los electrones que suben del cátodo a la rejilla y las zonas donde chocan con los átomos de mercurio (con la rampa, para <i>U</i><sub>máx</sub>). Es una ayuda visual: en el laboratorio no se ve.</p>
-<p data-fino="panel">Panel de mandos: en el ordenador está en una esquina de la escena y en el móvil, bajo la simulación. Sus deslizadores giran los mandos del aparato de control y ajustan la estufa; los signos − y + afinan. «Modo» cambia entre rampa y manual y «V» acerca la vista al polímetro.</p>
-<p>Vista: arrastra el fondo para girar, usa la rueda (o dos dedos) para acercar donde está el puntero y arrastra con el botón derecho (o dos dedos) para desplazar. Con doble clic te acercas a un aparato y, con otro doble clic, vuelves a la vista anterior; «Vista inicial» vuelve al encuadre de partida.</p>
+<p><i>U</i><sub>X</sub> y <i>U</i><sub>Y</sub>: divisiones contadas desde la esquina de abajo a la izquierda de la retícula, por los V/div de su canal. Cada división tiene cinco partes: el error es una, 0,2 divisiones.</p>
+<p><i>U</i><sub>A</sub> en manual: polímetro en el alcance de 200 V, error 0,1 V (en el de 20 V, 0,01 V).</p>
+<p><i>e</i> = 1,602·10<sup>−19</sup> C; para la longitud de onda, <i>h</i> = 6,626·10<sup>−34</sup> J·s y <i>c</i> = 2,998·10<sup>8</sup> m/s.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. Los mandos de los aparatos también se giran con el ratón. La estufa se cambia con su deslizador. El botón naranja muestra los electrones y la corriente.</p>
 <p class="note">Gemelo de la práctica con el tubo de mercurio: la curva depende de la temperatura, del caldeo y de la tensión de frenado, y el tubo se descarga si la tensión sube demasiado · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -603,10 +597,10 @@ const PSK=1.25,PANEL='#f3f3ee',INK='#22262b',MINT='#c2e6e1';
 // Ejes de la escena: x hacia la derecha, y hacia arriba, z hacia quien mira.
 const TALL0=()=>box.clientHeight>box.clientWidth; // pantalla más alta que ancha (móvil en vertical)
 let TALL=TALL0();
-// Sitio de cada aparato, [x, z, giro hacia quien mira]. Como en la foto de la ficha: a la izquierda, el aparato de control; detrás, en el centro, la estufa; a la derecha, el osciloscopio. El polímetro, junto al aparato de control.
-// W: apaisada. T: en profundidad, para el móvil en vertical.
+// Sitio de cada aparato, [x, z, giro hacia quien mira]. W, apaisada, como en la foto de la ficha: a la izquierda, el aparato de control; detrás, en el centro, la estufa; a la derecha, el osciloscopio; el polímetro, junto al aparato de control.
+// T, para el móvil en vertical: delante, el polímetro y el osciloscopio, que es lo que más se mira; detrás, el aparato de control y la estufa.
 const LAYS={W:{unit:[-.21,.12,.16],oven:[.09,-.27,0],sco:[.42,.03,-.24],m1:[-.53,.27,.30]},
-            T:{unit:[-.03,.24,.06],oven:[-.25,-.31,.08],sco:[.18,-.36,-.10],m1:[-.43,.41,.22]}};
+            T:{unit:[-.23,-.27,.22],oven:[.27,-.42,-.14],sco:[.17,.24,-.1],m1:[-.31,.30,.32]}};
 let LK=TALL?'T':'W',LAY=LAYS[LK];
 plugMat.g=finish(0x2a8a43,.42); // clavijas verdes, para el cable del filamento
 const MINT2='#c9e4ef';
@@ -725,7 +719,7 @@ plugAt(M1.fr,...JXY(M1,'V'),'r');plugAt(M1.fr,...JXY(M1,'COM'),'b');for(const in
 const EP={uF:UNIT.straight('F','g'),uK:UNIT.sp('K','k',0),uA:UNIT.sp('A','r',0),uE:UNIT.straight('E','k'),uX:UNIT.straight('X','k'),uY:UNIT.straight('Y','k'),vK:UNIT.sp('K','b',0),vA:UNIT.sp('A','r',0),
  oF:OVEN.straight('F','g'),oK:OVEN.straight('K','k'),oA:OVEN.straight('A','r'),oE:OVEN.straight('E','k'),sX:SCO.straight('X','k'),sY:SCO.straight('Y','k')};
 // hacia dónde sale el cable de cada clavija apilada del aparato de control, en grados (0 abajo, + derecha, − izquierda), en cada disposición
-const PA={W:{uK:62,uA:55,vK:-72,vA:-62},T:{uK:-66,uA:-60,vK:-4,vA:-12}};
+const PA={W:{uK:62,uA:55,vK:-72,vA:-62},T:{uK:62,uA:55,vK:-25,vA:-30}};
 const CB={F:cable('g'),K:cable('k'),A:cable('r'),E:cable('k'),X:cable('k'),Y:cable('k'),V1:cable('r'),V2:cable('b')};const FY=.0036;
 const B3=(a,b,c,d,n=14)=>{const o=[];for(let i=1;i<=n;i++){const t=i/n,u=1-t,w0=u*u*u,w1=3*u*u*t,w2=3*u*t*t,w3=t*t*t;o.push(V3(w0*a.x+w1*b.x+w2*c.x+w3*d.x,w0*a.y+w1*b.y+w2*c.y+w3*d.y,w0*a.z+w1*b.z+w2*c.z+w3*d.z))}return o};
 // De una clavija a la mesa: el cable sale en la dirección de la clavija, cae por su peso y se posa en L con rumbo d, en una sola curva.
@@ -760,15 +754,15 @@ function wireAll(){SC.updateMatrixWorld(true);LAID.length=0;const U=fr(LAY.unit)
   lay(CB.Y,EP.uY(),EP.sY(),[U(.116,.066),U(.21,.05),[.19,.127],C(-.05,.17),C(.092,.085)],{a1:.03,a2:.03,b1:.05,b2:.04,d0:[.81,.585]});
   lay(CB.V2,spE(EP.vK),M1.jack('COM'),[U(-.225,.125),D(.10,.125),D(JX.COM+.03,.125),D(JX.COM,.095)],{a1:.05,a2:.08,b1:.05,b2:.045});
   lay(CB.V1,spE(EP.vA),M1.jack('V'),[U(-.125,.155),D(.18,.17),D(JX.V+.04,.155),D(JX.V,.105)],{a1:.05,a2:.05,b1:.05,b2:.045});return}
- // en profundidad: el tubo queda detrás y a la izquierda; sus cables rodean el aparato de control por la izquierda, y los del osciloscopio, por la derecha
- lay(CB.K,EP.oK(),spE(EP.uK),[O(-.02,.10),U(-.205,-.22),U(-.205,.02),U(-.17,.085)],{a1:.07,a2:.08,b1:.05,b2:.03});
- lay(CB.F,EP.oF(),EP.uF(),[O(-.055,.10),U(-.23,-.22),U(-.23,.06),U(-.175,.135),U(-.112,.09)],{a1:.07,a2:.08,b1:.05,b2:.03});
- lay(CB.A,EP.oA(),spE(EP.uA),[O(.118,.11),O(-.02,.17),U(-.27,-.30),U(-.255,.10),U(-.17,.18),U(-.068,.085)],{a1:.08,a2:.08,b1:.04,b2:.03});
- lay(CB.E,EP.oE(),EP.uE(),[O(-.095,.12),U(-.28,-.20),U(-.28,.13),U(-.16,.225),U(-.01,.17),U(.036,.07)],{a1:.10,a2:.09,b1:.05,b2:.03});
- lay(CB.X,EP.uX(),EP.sX(),[U(.06,.06),U(.20,.02),U(.205,-.22),C(-.05,.16),C(.015,.08)],{a1:.05,a2:.03,b1:.05,b2:.04});
- lay(CB.Y,EP.uY(),EP.sY(),[U(.108,.065),U(.235,.03),U(.24,-.24),C(.05,.19),C(.094,.085)],{a1:.05,a2:.03,b1:.05,b2:.04});
- lay(CB.V2,spE(EP.vK),M1.jack('COM'),[U(-.135,.19),U(-.21,.29),D(.09,.13),D(JX.COM,.095)],{a1:.04,a2:.04,b1:.05,b2:.045});
- lay(CB.V1,spE(EP.vA),M1.jack('V'),[U(-.04,.19),U(-.12,.31),D(.15,.16),D(JX.V,.105)],{a1:.04,a2:.04,b1:.05,b2:.045})}
+ // En profundidad, para el móvil en vertical: delante, el polímetro (a la izquierda) y el osciloscopio (a la derecha); detrás, el aparato de control (a la izquierda) y la estufa (a la derecha).
+ // Los cables del tubo bajan ante la estufa, van hacia la izquierda por detrás del osciloscopio y llegan a los bornes del aparato de control por delante, cada uno por su calle, el que va más lejos por fuera.
+ // Los del osciloscopio salen del aparato de control hacia delante, siguen el costado izquierdo del osciloscopio y llegan a sus entradas por delante. Los del polímetro van hacia delante y a la izquierda.
+ const tube=(cb,e0,e1,xo,i,o)=>lay(cb,e0,e1,[O(xo,.10),O(xo-.01,.16),[.0,-.275+.025*i],U(.12,.075+.028*i),U(o.x+.05,.08+.028*i),U(o.x,.075)],{a1:.05,a2:.04,b1:.04,b2:.03});
+ tube(CB.E,EP.oE(),EP.uE(),-.058,0,{x:.034});tube(CB.A,EP.oA(),spE(EP.uA),.065,1,{x:-.012});tube(CB.K,EP.oK(),spE(EP.uK),.005,2,{x:-.11});tube(CB.F,EP.oF(),EP.uF(),-.028,3,{x:-.135});
+ lay(CB.X,EP.uX(),EP.sX(),[U(.056,.11),U(.08,.22),C(-.243,-.05),C(-.235,.09),C(-.09,.075),C(.015,.065)],{a1:.03,a2:.03,b1:.05,b2:.04});
+ lay(CB.Y,EP.uY(),EP.sY(),[U(.105,.11),U(.13,.21),C(-.267,-.066),C(-.26,.114),C(-.06,.105),C(.094,.08)],{a1:.03,a2:.03,b1:.05,b2:.04});
+ lay(CB.V2,spE(EP.vK),M1.jack('COM'),[U(-.14,.17),D(.15,-.05),D(.13,.15),D(JX.COM+.03,.165),D(JX.COM,.11)],{a1:.04,a2:.05,b1:.04,b2:.04});
+ lay(CB.V1,spE(EP.vA),M1.jack('V'),[U(-.04,.17),D(.21,-.03),D(.18,.17),D(JX.V+.03,.18),D(JX.V,.11)],{a1:.04,a2:.05,b1:.04,b2:.04})}
 const LBL={M1:floorLabel(0,0,'TENSIÓN U_A','entre A y K',.22,.047)};
 // Aristas de la caja de cada aparato, punto a punto: para el encuadre no bastan sus esquinas, porque una arista larga e inclinada puede colarse bajo la esquina del panel de mandos
 function hullPts(root,out){let best=null,bv=0;root.updateMatrixWorld(true);root.traverse(q=>{if(!q.isMesh||!q.geometry||!q.geometry.attributes.position)return;q.geometry.computeBoundingBox();const b=q.geometry.boundingBox,s=q.getWorldScale(V3()),v=(b.max.x-b.min.x)*s.x*(b.max.y-b.min.y)*s.y*(b.max.z-b.min.z)*s.z;if(v>bv){bv=v;best=q}});if(!best)return;
@@ -830,7 +824,7 @@ function measure(force){const now=performance.now(),dt=Math.min(3,lastMeas?(now-
  for(const m of INST)ch=drawDMM(m,force)||ch;if(ch||force)invalidate()}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const V0=()=>TALL?{az:-.05,el:.66}:{az:.05,el:.58}; // en perspectiva, a unos 35° sobre la mesa, nunca desde arriba
+const V0=()=>TALL?{az:-.05,el:.56}:{az:.05,el:.58}; // en perspectiva, a unos 33° sobre la mesa, nunca desde arriba
 let az,el,dist;const TG=V3();
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
 /* En el portátil, los mandos del móvil van en un panel en una esquina de la escena. El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje y los rótulos de la mesa) y deja libres las esquinas de los botones y del panel: el montaje sale lo más grande que cabe. */

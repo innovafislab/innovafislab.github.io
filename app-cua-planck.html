@@ -159,36 +159,24 @@ html body:not(#_) .mctl .mmbtn.sh{flex:1 1 auto;white-space:nowrap}
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar luz<br>y electrones</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
-<p>La luz de una lámpara de filamento, filtrada por un filtro de interferencia, ilumina el cátodo de una célula fotoeléctrica y le arranca electrones. Cada fotón, de energía <i>hf</i>, la cede a un electrón, que sale del cátodo con una energía cinética máxima</p>
-<div class="eq" data-tex="W_k=hf-W_C" aria-label="W sub k igual a h por f menos W sub C"><i>W</i><sub>k</sub> = <i>hf</i> − <i>W</i><sub>C</sub></div>
-<p>donde <i>W</i><sub>C</sub> es el trabajo de extracción del cátodo. Esa energía depende de la frecuencia <i>f</i> de la luz y no de su intensidad.</p>
-<p>Para medirla se frena a los electrones con una tensión de polarización <i>U</i> entre el ánodo y el cátodo. La corriente de la célula se anula para la tensión de frenado <i>U</i><sub>0</sub>, que crece linealmente con la frecuencia:</p>
+<h2>Fundamento</h2>
+<p>La luz de cada filtro arranca electrones del cátodo de la célula. La tensión de frenado <i>U</i><sub>0</sub>, la que anula la corriente, crece linealmente con la frecuencia <i>f</i> de la luz:</p>
 <div class="eq" data-tex="U_0=\dfrac{h}{e}\,f-U_A" aria-label="U sub cero igual a h partido por e, por f, menos U sub A"><i>U</i><sub>0</sub> = (<i>h</i>/<i>e</i>) <i>f</i> − <i>U</i><sub>A</sub></div>
 <p><i>U</i><sub>A</sub> es el potencial electroquímico del ánodo.</p>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y encendido, con los ajustes de la ficha: fuente en 3 V y 1 A, y amplificador en «low drift» (10<sup>4</sup> Ω), amplificación 10<sup>4</sup> y constante de tiempo 0,3 s. Un polímetro mide la tensión de polarización <i>U</i>, que se elige con el cursor del reóstato; el otro, la salida del amplificador, proporcional a la corriente de la célula.</p>
-<p>Cero del amplificador: tapa la célula y gira el mando de cero hasta que la salida del amplificador sea cero. Después, destápala.</p>
-<p>Tensión de frenado: con un filtro puesto en la célula, mueve el cursor del reóstato hasta que la salida del amplificador sea cero. La tensión de polarización es entonces <i>U</i><sub>0</sub>.</p>
-<p>Mide <i>U</i><sub>0</sub> tres veces con cada uno de los cinco filtros, ajustando el cero del amplificador antes de cada medida, y calcula su media.</p>
-<p>Representa la media de <i>U</i><sub>0</sub> frente a la frecuencia <i>f</i> de la luz de cada filtro y ajusta la recta <i>U</i><sub>0</sub> = <i>a f</i> + <i>b</i>: pendiente <i>a</i>, ordenada en el origen <i>b</i> y coeficiente de correlación <i>r</i>. A partir de ellos, halla la constante de Planck <i>h</i>.</p>
+<h2>Qué hacer</h2>
+<p>Todo está montado y encendido con los ajustes de la ficha. El polímetro «Tensión U» mide la tensión de polarización y el polímetro «Salida», la corriente de la célula (1 V equivale a 10 nA).</p>
+<p><b>Cero.</b> Pulsa «Tapar la célula» y gira «Cero» hasta que «Salida» marque 0. Destápala.</p>
+<p><b>Tensión de frenado.</b> Mueve «Reóstato» hasta que «Salida» marque 0: «Tensión U» marca entonces <i>U</i><sub>0</sub>.</p>
+<p><b>Filtros.</b> Repite con los cinco filtros («Filtro (nm)»), tres veces cada uno, ajustando el cero antes de cada medida. Calcula la media de <i>U</i><sub>0</sub>.</p>
+<p><b>Planck.</b> Representa <i>U</i><sub>0</sub> frente a <i>f</i>, ajusta la recta <i>U</i><sub>0</sub> = <i>a f</i> + <i>b</i> y halla <i>h</i>.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>λ</i> ± 1 (nm)</th><th><i>f</i> ± <i>ε</i><sub>f</sub> (Hz)</th><th colspan="3"><i>U</i><sub>0</sub> (V)</th><th>Media de <i>U</i><sub>0</sub> (V)</th></tr><tr><td>366</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>578</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>La longitud de onda <i>λ</i> de cada filtro está grabada en su aro; su error es 1 nm. La frecuencia es <i>f</i> = <i>c</i>/<i>λ</i>, con <i>c</i> = 2,998·10<sup>8</sup> m/s.</p>
-<p><i>U</i><sub>0</sub> se lee en el polímetro «Tensión U». Su error es una unidad de la última cifra: 0,01 V en el alcance de 20 V. Como <i>U</i><sub>0</sub> no llega a 2 V, puedes pasarlo al alcance de 2 V, con error de 0,001 V.</p>
-<p>La salida del amplificador se lee en el polímetro «Salida», en el alcance de 2 V: con los ajustes de la ficha, 1 V equivale a 10 nA. Si marca 1 a la izquierda, la salida no cabe en el alcance: aumenta <i>U</i> hasta acercarte a la tensión de frenado.</p>
-<p>Carga del electrón: <i>e</i> = 1,602·10<sup>−19</sup> C.</p>
-<h2>Cómo se usa</h2>
-<p>Filtros: toca uno de los que hay en la mesa y pasa a la boca de la célula; el que estaba puesto vuelve a su sitio.</p>
-<p>Célula: toca el pomo negro de la corredera, que asoma por delante junto a su boca, para taparla o destaparla.</p>
-<p>Reóstato: arrastra el cursor a lo largo de su guía. Junto a los bornes de delante la tensión es nula y, al alejarlo, crece hasta la de la fuente.</p>
-<p>Amplificador: el mando de cero se gira arrastrándolo en círculo o con la rueda del ratón. El conmutador de entrada, la amplificación y la constante de tiempo se giran igual o pinchando en una de sus posiciones; con más amplificación el cero se aprecia mejor, pero también crece su deriva. El pulsador blanco descarga la entrada.</p>
-<p>Fuente: mando de tensión, mando de corriente máxima y pulsador de encendido, que apaga también la lámpara.</p>
-<p>Polímetros: gira el selector arrastrándolo, con la rueda o pinchando en un número de la escala. Los dos van en tensión continua.</p>
-<p>Luz y electrones: el botón naranja muestra u oculta el haz de luz, el cátodo y el ánodo de la célula con los electrones que la luz arranca, y cómo avanzan los electrones por los cables. La tensión de frenado los para: los más lentos vuelven al cátodo. Es una ayuda visual: en el laboratorio no se ve.</p>
-<p data-fino="panel">Panel de mandos: en el ordenador está en una esquina de la escena y en el móvil, bajo la simulación. Los botones de «Filtro» cambian el filtro, «Reóstato» mueve su cursor y «Cero» gira el mando de cero; los signos − y + afinan. «Tapar la célula» mueve la corredera, y «Salida» y «U» acercan la vista a cada polímetro.</p>
-<p>Vista: arrastra el fondo para girar, usa la rueda (o dos dedos) para acercar donde está el puntero y arrastra con el botón derecho (o dos dedos) para desplazar. Con doble clic te acercas a un aparato y, con otro doble clic, vuelves a la vista anterior; «Vista inicial» vuelve al encuadre de partida.</p>
+<p><i>λ</i>: grabada en el aro de cada filtro, ± 1 nm. <i>f</i> = <i>c</i>/<i>λ</i>, con <i>c</i> = 2,998·10<sup>8</sup> m/s. <i>e</i> = 1,602·10<sup>−19</sup> C.</p>
+<p><i>U</i><sub>0</sub>: polímetro «Tensión U»; error, una unidad de la última cifra (0,001 V en el alcance de 2 V).</p>
+<p>Si «Salida» marca 1 a la izquierda, la lectura no cabe en su alcance: sube <i>U</i>.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. En la escena también puedes tocar un filtro para ponerlo, tocar el pomo negro de la célula para taparla y arrastrar el cursor del reóstato. El botón naranja muestra la luz y los electrones.</p>
 <p class="note">Gemelo de la práctica: corriente de la célula calculada con el espectro de la lámpara, la banda de cada filtro y la ley de Fowler; el ánodo emite una pequeña corriente inversa, y el amplificador tiene ruido y deriva · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
