@@ -155,7 +155,9 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar corriente<br>y campos B</span></button><button class="fbtn warnb" id="fuseBtn" type="button" hidden>Cambiar el fusible</button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número o un borne</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p>Medir el campo magnético terrestre en el laboratorio: su componente horizontal y su componente vertical. Primero se calibran las bobinas de Helmholtz, midiendo con una sonda Hall el campo que crean con cada intensidad. Después se usa ese campo conocido, perpendicular al terrestre, para desviar una brújula: de cuánto se desvía se obtiene la componente horizontal. Por último, la inclinación de la aguja libre en el plano vertical da la componente vertical.</p>
+<h2>Fundamento</h2>
 <p>Las dos bobinas de Helmholtz, recorridas por la misma intensidad <i>I</i>, crean en su centro un campo horizontal casi uniforme, proporcional a ella:</p>
 <div class="eq" data-tex="B_H=K\,I" aria-label="B sub H igual a K por I"><i>B</i><sub>H</sub> = <i>K I</i></div>
 <p>El eje de las bobinas es perpendicular a la dirección N-S. La brújula señala el campo horizontal resultante y se desvía del norte un ángulo <i>α</i>:</p>
@@ -163,19 +165,22 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <div class="eq" data-tex="K\,I={}^{h}\!B_E\,\operatorname{tg}\alpha" aria-label="K por I igual a la componente horizontal de B sub E por tangente de alfa"><i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tg <i>α</i></div>
 <p>Con la aguja libre en el plano vertical N-S, queda alineada con el campo terrestre, inclinada un ángulo <i>θ</i> respecto de la horizontal:</p>
 <div class="eq" data-tex="{}^{v}\!B_E={}^{h}\!B_E\,\operatorname{tg}\theta" aria-label="componente vertical de B sub E igual a su componente horizontal por tangente de theta"><sup>v</sup><i>B</i><sub>E</sub> = <sup>h</sup><i>B</i><sub>E</sub> tg <i>θ</i></div>
-<h2>Qué hay que medir</h2>
+<h2>Qué hacer</h2>
 <div class="pp pp1">
+<p><b>Parte 1: calibración de las bobinas.</b> Para saber qué campo crean las bobinas con cada intensidad, se mide con la sonda Hall y se obtiene la constante <i>K</i>.</p>
 <p>El montaje ya está hecho y, al abrir, todo está encendido. La fuente, el amperímetro, el reóstato y las dos bobinas están en serie (el cable verde une los bornes n.º 1 de las bobinas) y el eje de las bobinas es perpendicular a la dirección N-S. La sonda Hall está en el centro, a lo largo del eje, y la brújula, retirada detrás.</p>
 <p>Con el mando de tensión de la fuente, ajusta la intensidad a 0,25 A, espera a que la lectura del teslámetro se estabilice y anota <i>I</i> y <i>B</i><sub>H</sub>. Repite cada 0,25 A hasta 2 A.</p>
 <p>Ajusta por regresión lineal <i>B</i><sub>H</sub> = <i>K I</i> y obtén <i>K</i>. Apaga la fuente antes de continuar.</p>
 </div>
 <div class="pp pp2">
+<p><b>Parte 2: componente horizontal.</b> Con las bobinas ya calibradas, su campo desvía la brújula; de la intensidad necesaria para cada desviación se obtiene <sup>h</sup><i>B</i><sub>E</sub>.</p>
 <p>La sonda se retira y la brújula vuelve al centro de las bobinas.</p>
 <p>Dirección N-S: con la fuente apagada, espera a que la aguja se pare y gira con cuidado la base de la brújula hasta que la aguja quede en el cero del círculo graduado.</p>
 <p>Enciende la fuente con una intensidad de 0,50 A: la aguja se desvía hasta cerca de los 90°. Baja muy despacio la intensidad, alejando el cursor del reóstato, hasta que la desviación sea de 80° y anota <i>I</i>. Sigue bajando la desviación de 10° en 10° y anotando cada intensidad.</p>
 <p>Con los valores de <i>K I</i> y de tg <i>α</i>, ajusta por regresión lineal <i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tg <i>α</i> y obtén <sup>h</sup><i>B</i><sub>E</sub>. Apaga la fuente.</p>
 </div>
 <div class="pp pp3">
+<p><b>Parte 3: componente vertical.</b> La inclinación de la aguja, libre en el plano vertical, da la relación entre las dos componentes; con <sup>h</sup><i>B</i><sub>E</sub> ya conocida, se obtiene <sup>v</sup><i>B</i><sub>E</sub> y el campo total.</p>
 <p>Con la fuente apagada y la brújula en la dirección N-S, el círculo graduado gira hasta quedar vertical y la aguja oscila en el plano vertical N-S.</p>
 <p>Espera a que la aguja se pare y lee el ángulo <i>θ</i> que forma con la horizontal, que es el cero del círculo.</p>
 <p>Con <i>θ</i> y <sup>h</sup><i>B</i><sub>E</sub> calcula <sup>v</sup><i>B</i><sub>E</sub> y, con las dos componentes, el campo terrestre <i>B</i><sub>E</sub>. Expresa los resultados con sus errores.</p>
@@ -999,7 +1004,7 @@ function applyLayout(){LAY=LAYS[TALL?'T':'W'];HX=LAY.hh[0];HZ=LAY.hh[1];HH.posit
  DESK.pts=null;DESK.res=null;R3.shadowMap.needsUpdate=true;invalidate()}
 
 /* ================= estado ================= */
-const MU0=4e-7*Math.PI,RCOILS=4.2,RLEAD=.11,RRH=100; // resistencia de las dos bobinas en serie, de los cables y contactos y del reóstato entero, en ohmios
+const MU0=4e-7*Math.PI,WCORE=.003,RCOILS=4.2,RLEAD=.11,RRH=100; // resistencia de las dos bobinas en serie, de los cables y contactos y del reóstato entero, en ohmios
 const gA=1+(rnd()-.5)*.008,gT=1+(rnd()-.5)*.010,gK=1+(rnd()-.5)*.016; // calibración del amperímetro y de la sonda; tolerancia de fabricación de las bobinas
 const OFF0=(rnd()<.5?-1:1)*(.02+.04*rnd()); // desajuste del cero del teslámetro al abrir, en mT
 // Campo de la Tierra en el laboratorio (Madrid), en teslas: componente horizontal, hacia el norte, e inclinación; dentro de un edificio se apartan algo de los valores de la zona
@@ -1024,8 +1029,8 @@ function applyState(){AMM.on=S.m[0].on;AMM.dial=S.m[0].dial;drawPSU(PL);drawKnob
 /* ================= física ================= */
 // Integrales elípticas completas K y E, por la media aritmético-geométrica
 function ellKE(m){let a=1,b=Math.sqrt(1-m),c=Math.sqrt(m),s=m/2,p=1;for(let i=0;i<14&&Math.abs(c)>1e-15;i++){const an=(a+b)/2;c=(a-b)/2;b=Math.sqrt(a*b);a=an;p*=2;s+=p*c*c/2}const K=Math.PI/(2*a);return [K,K*(1-s)]}
-// Campo de una espira de radio R por la que pasa 1 A, en el punto (z, ρ): [Bz, Bρ] en teslas
-function loopB(R,z,r){const a2=(R+r)*(R+r)+z*z,b2=(R-r)*(R-r)+z*z,[K,E]=ellKE(4*R*r/a2),C=MU0/(2*Math.PI*Math.sqrt(a2));return [C*(K+(R*R-r*r-z*z)/b2*E),r<1e-7?0:C*z/r*(-K+(R*R+r*r+z*z)/b2*E)]}
+// Campo de una espira de radio R por la que pasa 1 A, en el punto (z, ρ): [Bz, Bρ] en teslas. A menos de WCORE del hilo (la sonda puede cruzar el devanado) el campo no crece más, como en un haz de hilos de ese grosor
+function loopB(R,z,r){const a2=(R+r)*(R+r)+z*z,b2=Math.max(WCORE*WCORE,(R-r)*(R-r)+z*z),[K,E]=ellKE(1-b2/a2),C=MU0/(2*Math.PI*Math.sqrt(a2));return [C*(K+(R*R-r*r-z*z)/b2*E),r<1e-7?0:C*z/r*(-K+(R*R+r*r+z*z)/b2*E)]}
 // Campo de las dos bobinas en un punto cualquiera de la escena, en teslas, con sus vueltas repartidas por la sección de cada devanado
 function hhB(p,I){const a=p.x-HX,dy=p.y-YC,dz=p.z-HZ,r=Math.hypot(dy,dz);let bx=0,br=0;
  for(const s of[-1,1])for(const dR of[-.004,0,.004])for(const da of[-.012,0,.012]){const b=loopB(RC+dR,a-s*RC/2-da,r);bx+=b[0];br+=b[1]}

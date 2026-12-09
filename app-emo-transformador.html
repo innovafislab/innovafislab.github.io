@@ -154,25 +154,30 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar corriente<br>y campo B</span></button><button class="fbtn warnb" id="brkBtn" type="button" hidden>Rearmar el disyuntor</button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p>Estudiar cómo transforma un transformador la tensión y la corriente, y medir su coeficiente de acoplamiento <i>f</i>, que dice cuánto se aleja del ideal. Se mide la tensión de salida frente a la de entrada, la corriente de salida frente a la de entrada y, por último, la tensión de salida frente al número de espiras del secundario.</p>
+<h2>Fundamento</h2>
 <p>Una tensión alterna <i>V</i><sub>1</sub> aplicada a la bobina primaria, de <i>N</i><sub>1</sub> espiras, crea en el núcleo de hierro un flujo magnético variable, que induce en la bobina secundaria, de <i>N</i><sub>2</sub> espiras, una tensión <i>V</i><sub>2</sub>. En el transformador ideal:</p>
 <div class="eq" data-tex="V_2=\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
 <div class="eq" data-tex="I_2=\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
 <p>En el transformador real hay pérdidas de flujo magnético y las dos relaciones se escriben con el coeficiente de acoplamiento <i>f</i>:</p>
 <div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a f por N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
 <div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a uno partido por f, por N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
-<h2>Qué hay que medir</h2>
+<h2>Qué hacer</h2>
 <div class="pp pp1">
+<p><b>Parte 1: tensiones.</b> Con el secundario abierto se compara su tensión con la del primario, para obtener <i>f</i> a partir de las tensiones.</p>
 <p>El montaje ya está hecho y encendido. La fuente de alterna alimenta el primario (bobina de la izquierda) a través del reóstato y del amperímetro 1. El voltímetro mide, según el conmutador, la tensión del primario o la del secundario, que está abierto.</p>
 <p>Con <i>N</i><sub>1</sub> = 84 y <i>N</i><sub>2</sub> = 84, lleva la tensión del primario <i>V</i><sub>1</sub> de 1 a 10 V en pasos de 0,5 V, con el selector de la fuente y el cursor del reóstato. En cada paso anota <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>.</p>
-<p>Representa <i>V</i><sub>2</sub> frente a <i>V</i><sub>1</sub> y ajusta la recta <i>V</i><sub>2</sub> = <i>a V</i><sub>1</sub> + <i>b</i>: pendiente <i>a</i>, ordenada en el origen <i>b</i> y coeficiente de correlación <i>r</i>. Compara el ajuste con la ecuación del transformador real y calcula el coeficiente de acoplamiento.</p>
+<p>Representa <i>V</i><sub>2</sub> frente a <i>V</i><sub>1</sub> y ajusta la recta <i>V</i><sub>2</sub> = <i>a V</i><sub>1</sub> + <i>b</i>: pendiente <i>a</i>, ordenada en el origen <i>b</i> y coeficiente de correlación <i>r</i>. Con el ajuste y la ecuación del transformador real, calcula el coeficiente de acoplamiento.</p>
 </div>
 <div class="pp pp2">
+<p><b>Parte 2: corrientes.</b> Con el secundario cerrado se comparan las dos corrientes, para obtener <i>f</i> de otra forma y comparar.</p>
 <p>El secundario se cierra ahora con el amperímetro 2 (cables verdes), que mide <i>I</i><sub>2</sub>.</p>
 <p>Varía la corriente de entrada <i>I</i><sub>1</sub>, con el selector de la fuente y el cursor del reóstato, y anota a la vez <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub>. No pases de 5 A: salta el disyuntor de la fuente.</p>
 <p>Representa <i>I</i><sub>2</sub> frente a <i>I</i><sub>1</sub> y ajusta la recta <i>I</i><sub>2</sub> = <i>a′ I</i><sub>1</sub> + <i>b′</i>: pendiente, ordenada en el origen y coeficiente de correlación <i>r′</i>. Calcula de nuevo el coeficiente de acoplamiento y compáralo con el que dan las tensiones.</p>
 </div>
 <div class="pp pp3">
+<p><b>Parte 3: número de espiras.</b> Con la tensión del primario fija, se cambia el número de espiras del secundario para comprobar que su tensión crece en proporción.</p>
 <p>El secundario vuelve a estar abierto. Pon <i>N</i><sub>1</sub> = 28 y ajusta la tensión del primario a <i>V</i><sub>1</sub> = 0,2 V: fuente en 2 V, cursor del reóstato y voltímetro en el alcance de 2 V∼.</p>
 <p>Mide <i>V</i><sub>2</sub> para todos los valores de <i>N</i><sub>2</sub>: 14, 28, 42, 70, 84, 112 y 140 espiras.</p>
 <p>Representa <i>V</i><sub>2</sub> frente a <i>N</i><sub>2</sub> y ajusta la recta <i>V</i><sub>2</sub> = <i>a″ N</i><sub>2</sub> + <i>b″</i>: pendiente, ordenada en el origen y coeficiente de correlación <i>r″</i>.</p>

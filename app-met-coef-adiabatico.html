@@ -160,20 +160,22 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar aire<br>y presión</span></button><button class="fbtn" id="mD" type="button"><span>Medir <i>d</i></span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p>Medir el coeficiente adiabático <i>γ</i> del aire y, con él, cuántos grados de libertad tienen activos sus moléculas. Un cilindro oscila sobre el aire encerrado en un matraz, y el periodo de esa oscilación depende de <i>γ</i>. Se mide el periodo, cronometrando muchas oscilaciones, además del diámetro del cilindro y la presión atmosférica.</p>
+<h2>Fundamento</h2>
 <p>Un cilindro de masa <i>m</i> ajusta en un tubo de vidrio de precisión, de radio <i>r</i>, y cierra por arriba el aire de un matraz de volumen <i>V</i>. La corriente de aire de la bomba lo mantiene oscilando alrededor del orificio del tubo. El gas se comprime y se expande tan deprisa que no intercambia calor, y el periodo <i>T</i> de la oscilación da su coeficiente adiabático:</p>
 <div class="eq" data-tex="\gamma=\dfrac{4\,m\,V}{T^{2}\,p\,r^{4}}" aria-label="gamma igual a cuatro m V partido por T al cuadrado, por p, por r a la cuarta"><i>γ</i> = 4<i>mV</i>/(<i>T</i>²<i>p</i> <i>r</i>⁴)</div>
 <p>La presión <i>p</i> del gas bajo el cilindro es la atmosférica, <i>p</i><sub>0</sub>, más la que hace falta para sostener su peso:</p>
 <div class="eq" data-tex="p=p_0+\dfrac{m\,g}{\pi r^{2}}" aria-label="p igual a p sub cero más m g partido por pi r al cuadrado"><i>p</i> = <i>p</i><sub>0</sub> + <i>mg</i>/(π<i>r</i>²)</div>
 <p>De <i>γ</i> sale el número de grados de libertad activos de las moléculas:</p>
 <div class="eq" data-tex="\nu=\dfrac{2}{\gamma-1}" aria-label="nu igual a dos partido por gamma menos uno"><i>ν</i> = 2/(<i>γ</i> − 1)</div>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y funcionando: el aire de la bomba pasa por el frasco, la válvula y el tubo con algodón hasta el matraz, y el cilindro oscila.</p>
-<p>Amplitud: ajusta la válvula hasta que la oscilación sea estable y simétrica respecto al orificio del tubo. Sirven de referencia los anillos azules, dos a cada lado del orificio; con doble clic sobre el tubo, la vista se acerca a él.</p>
-<p>Diámetro: pulsa «Medir <i>d</i>» y lee en el calibre el diámetro <i>d</i> = 2<i>r</i> del cilindro.</p>
-<p>Presión atmosférica: lee <i>p</i><sub>0</sub> en el barómetro, donde señala la aguja negra.</p>
-<p>Periodo: pulsa «Empezar», que pone a cero el contador de la barrera y arranca el cronómetro, y pulsa «Parar» cuando el contador llegue a 300. Anota el tiempo <i>t</i><sub>300</sub> y repite hasta tener diez medidas. Con su media, <i>T</i> = <i>t̄</i><sub>300</sub>/300.</p>
-<p>Con todo ello calcula <i>p</i>, <i>γ</i> y <i>ν</i>, con sus errores.</p>
+<h2>Qué hacer</h2>
+<p>El montaje está hecho y funcionando: el aire de la bomba pasa por el frasco, la válvula y el tubo con algodón hasta el matraz, y el cilindro oscila.</p>
+<p><b>Amplitud.</b> Para que la oscilación sea regular, ajusta la válvula hasta que sea estable y simétrica respecto al orificio del tubo. Sirven de referencia los anillos azules, dos a cada lado del orificio; con doble clic sobre el tubo, la vista se acerca a él.</p>
+<p><b>Diámetro.</b> El radio del cilindro entra en la fórmula con la cuarta potencia, así que hay que medirlo con cuidado. Pulsa «Medir <i>d</i>» y lee en el calibre el diámetro <i>d</i> = 2<i>r</i>.</p>
+<p><b>Presión atmosférica.</b> Lee <i>p</i><sub>0</sub> en el barómetro, donde señala la aguja negra.</p>
+<p><b>Periodo.</b> Se cronometran 300&nbsp;oscilaciones, y no una, para que el error al parar el cronómetro pese poco. Pulsa «Empezar», que pone a cero el contador de la barrera y arranca el cronómetro, y pulsa «Parar» cuando el contador llegue a 300. Anota el tiempo <i>t</i><sub>300</sub> y repite hasta tener diez medidas. Con su media, <i>T</i> = <i>t̄</i><sub>300</sub>/300.</p>
+<p><b>Resultado.</b> Calcula <i>p</i>, <i>γ</i> y <i>ν</i>, con sus errores.</p>
 <h2><span class="lab-met">Tabla de la ficha <small class="rw">(rellenar en Word)</small></span><span class="lab-tfe">Tabla del guion</span></h2>
 <table><tr><th>Medida</th><th><i>t</i><sub>300</sub> (s)</th></tr><tr><td>1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10</td><td></td></tr></table>
 <h2>Datos y errores</h2>
