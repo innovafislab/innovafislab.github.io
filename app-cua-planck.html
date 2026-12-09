@@ -159,16 +159,18 @@ html body:not(#_) .mctl .mmbtn.sh{flex:1 1 auto;white-space:nowrap}
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar luz<br>y electrones</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
+<h2>Objetivo</h2>
+<p>Medir la constante de Planck con el efecto fotoeléctrico. La luz que pasa por cada filtro arranca electrones del cátodo de una célula fotoeléctrica, y su energía máxima depende solo de la frecuencia de la luz. Se mide, para cinco frecuencias, la tensión que frena a esos electrones, y de cómo varía con la frecuencia se obtiene <i>h</i>.</p>
 <h2>Fundamento</h2>
-<p>La luz de cada filtro arranca electrones del cátodo de la célula. La tensión de frenado <i>U</i><sub>0</sub>, la que anula la corriente, crece linealmente con la frecuencia <i>f</i> de la luz:</p>
+<p>La tensión de frenado <i>U</i><sub>0</sub>, la que anula la corriente de la célula, crece linealmente con la frecuencia <i>f</i> de la luz:</p>
 <div class="eq" data-tex="U_0=\dfrac{h}{e}\,f-U_A" aria-label="U sub cero igual a h partido por e, por f, menos U sub A"><i>U</i><sub>0</sub> = (<i>h</i>/<i>e</i>) <i>f</i> − <i>U</i><sub>A</sub></div>
 <p><i>U</i><sub>A</sub> es el potencial electroquímico del ánodo.</p>
 <h2>Qué hacer</h2>
-<p>Todo está montado y encendido con los ajustes de la ficha. El polímetro «Tensión U» mide la tensión de polarización y el polímetro «Salida», la corriente de la célula (1 V equivale a 10 nA).</p>
-<p><b>Cero.</b> Pulsa «Tapar la célula» y gira «Cero» hasta que «Salida» marque 0. Destápala.</p>
-<p><b>Tensión de frenado.</b> Mueve «Reóstato» hasta que «Salida» marque 0: «Tensión U» marca entonces <i>U</i><sub>0</sub>.</p>
-<p><b>Filtros.</b> Repite con los cinco filtros («Filtro (nm)»), tres veces cada uno, ajustando el cero antes de cada medida. Calcula la media de <i>U</i><sub>0</sub>.</p>
-<p><b>Planck.</b> Representa <i>U</i><sub>0</sub> frente a <i>f</i>, ajusta la recta <i>U</i><sub>0</sub> = <i>a f</i> + <i>b</i> y halla <i>h</i>.</p>
+<p>Todo está montado y encendido con los ajustes de la ficha. El polímetro «Tensión U» mide la tensión de polarización de la célula y el polímetro «Salida», su corriente (1&nbsp;V equivale a 10&nbsp;nA).</p>
+<p><b>Cero del amplificador.</b> Sin luz, la salida debe marcar cero; si no, todas las tensiones de frenado salen desplazadas. Pulsa «Tapar la célula», gira «Cero» hasta que «Salida» marque 0 y destápala.</p>
+<p><b>Tensión de frenado.</b> Es la tensión que detiene incluso a los electrones más rápidos, así que mide su energía máxima. Con un filtro puesto, mueve «Reóstato» hasta que «Salida» marque 0: «Tensión U» marca entonces <i>U</i><sub>0</sub>.</p>
+<p><b>Filtros.</b> Para ver cómo cambia <i>U</i><sub>0</sub> con la frecuencia, repite la medida con los cinco filtros («Filtro (nm)»), tres veces cada uno, ajustando el cero antes de cada medida. Calcula la media de <i>U</i><sub>0</sub> para cada filtro.</p>
+<p><b>Resultado.</b> Representa <i>U</i><sub>0</sub> frente a <i>f</i> y ajusta la recta <i>U</i><sub>0</sub> = <i>a f</i> + <i>b</i>. Con el ajuste, determina <i>h</i>.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>λ</i> ± 1 (nm)</th><th><i>f</i> ± <i>ε</i><sub>f</sub> (Hz)</th><th colspan="3"><i>U</i><sub>0</sub> (V)</th><th>Media de <i>U</i><sub>0</sub> (V)</th></tr><tr><td>366</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>578</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>

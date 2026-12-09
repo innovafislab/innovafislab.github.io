@@ -142,13 +142,15 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="flowBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ver corriente</button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p>Medir la fuerza electromotriz <i>ε</i> y la resistencia interna <i>R</i><sub>i</sub> de una pila. Cuanta más corriente da, más baja la tensión entre sus bornes; se mide esa tensión para distintas intensidades y, de cómo baja, se obtienen <i>ε</i> y <i>R</i><sub>i</sub>.</p>
+<h2>Fundamento</h2>
 <p>Una pila real se comporta como una fuente ideal de fuerza electromotriz <i>ε</i> en serie con una resistencia interna <i>R</i><sub>i</sub>. Cuando da una intensidad <i>I</i>, la tensión entre sus bornes es menor que <i>ε</i>:</p>
 <div class="eq" data-tex="\Delta V=\varepsilon-I\,R_i" aria-label="Tensión en bornes de la pila">Δ<i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
 <p>La intensidad la fija la resistencia externa <i>R</i><sub>e</sub> del circuito, que aquí son dos reóstatos en serie:</p>
 <div class="eq" data-tex="I=\dfrac{\varepsilon}{R_i+R_e}" aria-label="Intensidad del circuito"><i>I</i> = <i>ε</i> / (<i>R</i><sub>i</sub> + <i>R</i><sub>e</sub>)</div>
-<h2>Qué hay que medir</h2>
-<p>El circuito ya está montado: la <span class="p1">pila de petaca</span><span class="p2">pila de 9 V</span>, los dos reóstatos en serie y el amperímetro, también en serie. El voltímetro está en paralelo con la pila, pinzado a sus bornes. Al abrir, los dos polímetros están ya encendidos y midiendo: el amperímetro en 10 A⎓ y el voltímetro en 20 V⎓.</p>
+<h2>Qué hacer</h2>
+<p>El circuito está montado: la <span class="p1">pila de petaca</span><span class="p2">pila de 9&nbsp;V</span>, los dos reóstatos en serie y el amperímetro, también en serie. El voltímetro está en paralelo con la pila, pinzado a sus bornes. Los dos polímetros están encendidos y midiendo: el amperímetro en 10&nbsp;A⎓ y el voltímetro en 20&nbsp;V⎓.</p>
 <svg class="esq" viewBox="0 0 350 186" role="img" aria-label="Esquema del montaje: pila con fuerza electromotriz y resistencia interna, voltímetro en paralelo con la pila, y en serie los reóstatos de 100 Ω y 10 Ω y el amperímetro">
 <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
 <rect x="8" y="10" width="106" height="166" stroke-dasharray="5 4" stroke-width="1"/>
@@ -168,7 +170,8 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <g font-family="KaTeX_Main,'Times New Roman',serif" font-size="13" text-anchor="middle">
 <text x="217" y="72">100 Ω</text><text x="279" y="72">10 Ω</text><text x="128" y="58" font-size="15">+</text><text x="128" y="148" font-size="15">−</text><text x="61" y="170" font-size="11.500">pila</text>
 </g></g></svg>
-<p>Mueve los cursores de los reóstatos hasta que el amperímetro marque 0,1 A y anota <i>I</i> y <i>V</i>. Repite subiendo la intensidad de 0,1 A en 0,1 A hasta llegar a 1 A. El reóstato de 100 Ω sirve para el ajuste grueso y el de 10 Ω para el ajuste fino.</p>
+<p>La intensidad se cambia con los reóstatos: el de 100&nbsp;Ω sirve para el ajuste grueso y el de 10&nbsp;Ω para el fino. Mueve sus cursores hasta que el amperímetro marque 0,1&nbsp;A y anota <i>I</i> y <i>V</i>. Repite subiendo la intensidad de 0,1&nbsp;A en 0,1&nbsp;A hasta llegar a 1&nbsp;A.</p>
+<p><b>Resultado.</b> Representa <i>V</i> frente a <i>I</i> y ajusta la recta. Con el ajuste, obtén <i>ε</i> y <i>R</i><sub>i</sub>.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>I</i></th><th><i>ε</i><sub>I</sub></th><th><i>V</i></th><th><i>ε</i><sub>V</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>

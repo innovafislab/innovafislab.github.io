@@ -156,20 +156,23 @@ body.mfocus .sim3{position:fixed;left:0;right:0;bottom:0;top:58px;z-index:60;bac
 <button class="fbtn" id="fuseBtn" type="button" hidden>Fusible de mA fundido · Cambiar fusible</button>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span>Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p class="p1">Comprobar la ley de Ohm y la regla de la asociación en serie. Se miden la tensión y la intensidad en dos resistencias en serie y en su asociación; con ellas se obtienen las resistencias y se comprueba que la equivalente es la suma de las dos.</p>
+<p class="p2">Comprobar la ley de Ohm y la regla de la asociación en paralelo. Se miden la tensión y las intensidades en dos resistencias en paralelo y en su asociación; con ellas se obtienen las resistencias y se comprueba la regla del paralelo.</p>
+<h2>Fundamento</h2>
 <p>La tensión entre los extremos de una resistencia es proporcional a la intensidad que la atraviesa:</p>
 <div class="eq" data-tex="V=R\,I" aria-label="V igual a R por I"><i>V</i> = <i>R</i> <i>I</i></div>
 <p class="p1">En serie, por R<sub>1</sub> y R<sub>2</sub> circula la misma intensidad y la tensión de la asociación es la suma de las dos tensiones:</p>
 <div class="eq p1" data-tex="R_{eq}=R_1+R_2"></div>
 <p class="p2">En paralelo, R<sub>3</sub> y R<sub>4</sub> tienen la misma tensión y la intensidad total es la suma de las de cada rama:</p>
 <div class="eq p2" data-tex="\frac{1}{R_{eq}}=\frac{1}{R_3}+\frac{1}{R_4}"></div>
-<h2>Qué hay que medir</h2>
-<p class="p0">Monta tú el circuito de la parte I o el de la parte II, como en el laboratorio. Las resistencias y los puentes están en la bandeja, detrás de la placa, y los cables, doblados sobre la mesa, a la izquierda de la fuente: hay uno de cada color y, al usarlo, aparece otro, así que no se acaban. La ventana del esquema muestra el de la serie o el del paralelo, el que elijas en la cabecera. La fuente y los polímetros están encendidos: en cuanto cierres el circuito, miden.</p>
-<p class="p0">Mide lo mismo que en las partes I y II y no superes 120 mA.</p>
-<p class="pre">El circuito ya está montado y, al abrir, la fuente y los polímetros están encendidos y midiendo. Ajusta la tensión con el mando de 0…12 V de la fuente, elige en cada polímetro el rango adecuado y anota las lecturas. Con el selector de la cabecera cambias dónde está conectado el <span class="p1">voltímetro</span><span class="p2">amperímetro</span>: las resistencias no se mueven, solo cambian los cables. El rótulo de la mesa que hay delante de cada polímetro dice qué está midiendo, y la ventana del esquema dibuja siempre lo que está conectado.</p>
-<p class="p1">Parte I: R<sub>1</sub> y R<sub>2</sub> en serie con la fuente y con el amperímetro. Con el voltímetro mide la tensión de la asociación, la de R<sub>1</sub> y la de R<sub>2</sub>. Repite para varios valores de la tensión de la fuente. No superes 120 mA.</p>
-<p class="p2">Parte II: R<sub>3</sub> y R<sub>4</sub> en paralelo. El voltímetro mide la tensión <i>V</i> entre los extremos de la asociación. Mide primero la intensidad total, con el amperímetro en la rama común; después, para las mismas tensiones, la intensidad de cada rama. No superes 120 mA.</p>
-<p>Las resistencias no llevan su valor escrito: hay que determinarlo con las medidas. Su código de colores da el valor nominal.</p>
+<h2>Qué hacer</h2>
+<p class="pre">El circuito ya está montado y la fuente y los polímetros, encendidos y midiendo. Ajusta la tensión con el mando de 0…12&nbsp;V de la fuente, elige en cada polímetro el rango adecuado y anota las lecturas. Con el selector de la cabecera cambias dónde está conectado el <span class="p1">voltímetro</span><span class="p2">amperímetro</span>: las resistencias no se mueven, solo cambian los cables. El rótulo de la mesa delante de cada polímetro dice qué mide, y la ventana del esquema dibuja lo que está conectado.</p>
+<p class="p0">Monta tú el circuito de la serie o el del paralelo, como en el laboratorio; la ventana del esquema muestra el que elijas en la cabecera. Las resistencias y los puentes están en la bandeja, detrás de la placa, y los cables, doblados sobre la mesa, a la izquierda de la fuente: hay uno de cada color y, al usarlo, aparece otro, así que no se acaban. La fuente y los polímetros están encendidos: en cuanto cierres el circuito, miden.</p>
+<p class="p1"><b>Serie.</b> Se buscan tres rectas <i>V</i>(<i>I</i>): la de R<sub>1</sub>, la de R<sub>2</sub> y la de la asociación, todas con la misma intensidad. R<sub>1</sub> y R<sub>2</sub> están en serie con la fuente y el amperímetro. Para varias tensiones de la fuente, anota la intensidad y, con el voltímetro, la tensión de la asociación, la de R<sub>1</sub> y la de R<sub>2</sub>.</p>
+<p class="p2"><b>Paralelo.</b> Ahora las dos resistencias tienen la misma tensión, y lo que se reparte es la intensidad. El voltímetro mide la tensión <i>V</i> de la asociación. Para varias tensiones de la fuente, mide primero la intensidad total, con el amperímetro en la rama común, y después, para las mismas tensiones, la de cada rama.</p>
+<p>No superes 120&nbsp;mA. Las resistencias no llevan su valor escrito, porque hay que determinarlo con las medidas; su código de colores da el valor nominal.</p>
+<p><b>Resultado.</b> Representa las tres rectas <i>V</i>(<i>I</i>) en una misma gráfica y ajusta cada una. Con los ajustes, obtén las resistencias y comprueba si se cumple la regla de la asociación.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table class="p1"><tr><th><i>I</i></th><th><i>V</i><sub>asoc</sub></th><th><i>V</i><sub>1</sub></th><th><i>V</i><sub>2</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
 <table class="p2"><tr><th><i>V</i></th><th><i>I</i><sub>asoc</sub></th><th><i>I</i><sub>R3</sub></th><th><i>I</i><sub>R4</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>

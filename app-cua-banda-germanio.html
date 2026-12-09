@@ -154,16 +154,19 @@ html body:not(#_) .mctl .mmbtn.ht.on{background:#fbe3d2!important;border-color:#
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar portadores<br>y corriente</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div><div class="mfbar"><button class="fbtn" id="mfBack" type="button">← Volver</button><b id="mfT"></b><span id="mfH">Toca un número de la rueda</span></div></section>
 <aside class="side card" id="side">
+<h2>Objetivo</h2>
+<p>Medir la anchura <i>E</i><sub>g</sub> de la banda prohibida del germanio. Para ello se mide cómo crece su conductividad al calentarlo desde la temperatura ambiente hasta 170&nbsp;°C: cuanto menor es <i>E</i><sub>g</sub>, más deprisa crece.</p>
 <h2>Fundamento</h2>
-<p>La conductividad del germanio crece muy deprisa con la temperatura, tanto más cuanto menor es la anchura <i>E</i><sub>g</sub> de su banda prohibida:</p>
+<p>La conductividad del germanio depende de la temperatura así:</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma igual a sigma cero por la exponencial de menos E sub g partido por dos k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
 <p>Se obtiene de la corriente <i>I</i> y la tensión <i>V</i> en la muestra:</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma igual a l por I partido por A por V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
 <h2>Qué hacer</h2>
-<p>Todo está montado y encendido: la fuente alimenta el módulo y el polímetro mide <i>V</i>.</p>
-<p><b>Corriente.</b> Con «Pantalla: mA», ajusta «Corriente» hasta 5 mA. Compruébala en cada medida.</p>
-<p><b>Temperatura.</b> Pulsa «Pantalla: mA» para pasar a °C y pulsa «Encender la calefacción». Anota <i>V</i> cada 10 °C, desde la temperatura ambiente hasta 170 °C; ahí se apaga sola. Puedes repetir mientras se enfría.</p>
-<p><b>Ajuste.</b> Calcula <i>σ</i>, ajusta ln <i>σ</i> frente a 1/<i>T</i> (<i>T</i> en kelvin) y, con la pendiente, calcula <i>E</i><sub>g</sub>. Indica qué magnitud se obtiene de la ordenada en el origen.</p>
+<p>Todo está montado y encendido. La pantalla del módulo muestra la corriente o la temperatura de la muestra, y el polímetro mide la tensión <i>V</i> en ella.</p>
+<p><b>Corriente.</b> La corriente debe ser casi constante durante toda la medida, unos 5&nbsp;mA. Con «Pantalla: mA», ajusta «Corriente» hasta 5&nbsp;mA y compruébala en cada medida.</p>
+<p><b>Calentamiento.</b> Ahora se sigue la tensión mientras la muestra se calienta. Pulsa «Pantalla: mA» para pasar a °C y pulsa «Encender la calefacción». Anota <i>V</i> cada 10&nbsp;°C, desde la temperatura ambiente hasta 170&nbsp;°C; ahí la calefacción se apaga sola. Puedes repetir las medidas mientras se enfría.</p>
+<p><b>Resultado.</b> Calcula <i>σ</i> a cada temperatura y ajusta ln <i>σ</i> frente a 1/<i>T</i>, con <i>T</i> en kelvin. Con el ajuste, calcula <i>E</i><sub>g</sub> e indica qué magnitud física da la ordenada en el origen.</p>
+
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>T</i> (°C)</th><th><i>I</i> (mA)</th><th><i>V</i> (V)</th><th><i>σ</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>

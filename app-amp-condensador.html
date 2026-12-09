@@ -146,16 +146,18 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn" id="mL" type="button"><span>Medir <i>L</i></span></button><button class="fbtn" id="mG" type="button">Medir grosor</button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
-<h2>Qué se observa</h2>
+<h2>Objetivo</h2>
+<p>Estudiar cómo depende la capacidad de un condensador de placas paralelas de la distancia entre ellas y medir la permitividad <i>ε</i> del material que las separa. Se mete entre las placas un número creciente de planchas de ese material, se mide la capacidad en cada caso y, de cómo disminuye con la distancia, se obtiene <i>ε</i>.</p>
+<h2>Fundamento</h2>
 <p>La capacidad de un condensador de placas paralelas de superficie <i>S</i>, separadas una distancia <i>d</i> por un material de permitividad <i>ε</i>, es <i>C</i> = <i>εS</i>/<i>d</i>. El polímetro mide además la capacidad residual <i>C</i><sub>0</sub> de los cables y del montaje, así que la capacidad medida <i>C</i><sub>m</sub> cumple:</p>
 <div class="eq" data-tex="C_m-C_0=\dfrac{\varepsilon\,S}{d}" aria-label="C sub m menos C sub cero igual a épsilon por S entre d"><i>C</i><sub>m</sub> − <i>C</i><sub>0</sub> = <i>εS</i>/<i>d</i></div>
-<h2>Qué hay que medir</h2>
-<p>El montaje ya está hecho y, al abrir, el polímetro está encendido y midiendo capacidad, con las placas separadas todo lo que da el banco y sin planchas entre ellas.</p>
-<p>Capacidad residual: con las placas así, lo más separadas posible, anota la lectura. Es <i>C</i><sub>0</sub>.</p>
-<p>Superficie: pulsa «Medir <i>L</i>» y lee en la regla el lado <i>L</i> de una plancha, que es también el de las placas. Con él calcula <i>S</i> = <i>L</i>².</p>
-<p>Grosor: pulsa «Medir grosor» y lee en el calibre el grosor de cada una de las siete planchas.</p>
-<p>Capacidad frente a distancia: mete una plancha entre las placas, luego dos, y así hasta siete. Las placas se aprietan contra las planchas, de modo que <i>d</i> es el grosor total de las que haya puestas. Para cada caso anota <i>d</i> y <i>C</i><sub>m</sub>.</p>
-<p>Con esos datos, representa ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) frente a ln <i>d</i> y ajusta una recta. Del ajuste, da la pendiente, la ordenada en el origen y el coeficiente de correlación, y con ellos halla la permitividad <i>ε</i> del material de las planchas.</p>
+<h2>Qué hacer</h2>
+<p>El montaje está hecho y el polímetro, encendido y midiendo capacidad, con las placas separadas todo lo que da el banco y sin planchas entre ellas.</p>
+<p><b>Capacidad residual.</b> Los cables y el montaje suman una capacidad propia que hay que restar a todas las medidas. Con las placas así, lo más separadas posible, anota la lectura: es <i>C</i><sub>0</sub>.</p>
+<p><b>Superficie.</b> Pulsa «Medir <i>L</i>» y lee en la regla el lado <i>L</i> de una plancha, que es también el de las placas. Con él calcula <i>S</i> = <i>L</i>².</p>
+<p><b>Grosor.</b> La distancia entre las placas será el grosor de las planchas que haya entre ellas, así que hay que medirlas. Pulsa «Medir grosor» y lee en el calibre el grosor de cada una de las siete.</p>
+<p><b>Capacidad frente a distancia.</b> Mete una plancha entre las placas, luego dos, y así hasta siete. Las placas se aprietan contra las planchas, de modo que <i>d</i> es el grosor total de las que haya puestas. Para cada caso anota <i>d</i> y <i>C</i><sub>m</sub>.</p>
+<p><b>Resultado.</b> Representa ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) frente a ln <i>d</i> y ajusta la recta. Con el ajuste, obtén la permitividad <i>ε</i> del material de las planchas.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>d</i></th><th><i>ε</i><sub>d</sub></th><th><i>C</i><sub>m</sub></th><th><i>ε</i><sub>Cm</sub></th><th>ln(<i>C</i><sub>m</sub>−<i>C</i><sub>0</sub>)</th><th><i>ε</i><sub>ln C</sub></th><th>ln <i>d</i></th><th><i>ε</i><sub>ln d</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>

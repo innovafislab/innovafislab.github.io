@@ -163,6 +163,8 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="10" viewBox="0 0 24 10" aria-hidden="true"><circle cx="2.5" cy="5" r="2" opacity=".35"/><circle cx="8.5" cy="5" r="2.3" opacity=".65"/><circle cx="15" cy="5" r="2.6"/><path d="M19.5 1.5 L22.5 5 L19.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>la luz difractada</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
+<h2>Objetivo</h2>
+<p>Medir la constante de Rydberg con las rayas visibles del hidrógeno, vistas a través de una red de difracción. Primero se usa la lámpara de mercurio, cuyas longitudes de onda se conocen, para medir la constante <i>δ</i> de la red. Después, con <i>δ</i> ya conocida, se miden las longitudes de onda del hidrógeno y de ellas se obtiene <i>R</i><sub>H</sub>.</p>
 <h2>Fundamento</h2>
 <p>La red desvía cada raya un ángulo <i>α</i>. En el primer orden:</p>
 <div class="eq" data-tex="\lambda=\delta\,\sin\alpha" aria-label="lambda igual a delta por seno de alfa"><i>λ</i> = <i>δ</i> sen <i>α</i></div>
@@ -170,10 +172,11 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 <p>Las rayas visibles del hidrógeno (serie de Balmer) cumplen:</p>
 <div class="eq" data-tex="\kappa=\dfrac{1}{\lambda}=R_H\left(\dfrac{1}{2^{2}}-\dfrac{1}{n^{2}}\right)" aria-label="kappa igual a uno partido por lambda igual a R sub H por, un cuarto menos uno partido por n al cuadrado"><i>κ</i> = 1/<i>λ</i> = <i>R</i><sub>H</sub>(1/2² − 1/<i>n</i>²)</div>
 <h2>Qué hacer</h2>
-<p>Todo está montado y la lámpara de mercurio luce a 5 kV, la tensión de todas las medidas.</p>
-<p><b>Mercurio.</b> Pulsa «Mirar por la red». Lleva un cursor naranja a la raya amarilla de la izquierda y el otro a la de la derecha (arrastrándolos o con sus deslizadores) y lee la regla junto al canto recto de cada uno: <i>l</i> es la mitad de la diferencia. Repite con la verde y la azul. Calcula <i>δ</i> con cada una y su media. Las rayas más débiles y lejanas son de segundo orden: no se usan.</p>
-<p><b>Hidrógeno.</b> Pulsa la pestaña «Lámpara de hidrógeno» y mide <i>l</i> igual para H<sub>α</sub> (roja), H<sub>β</sub> (azul verdosa) y H<sub>γ</sub> (violeta). Con la <i>δ</i> media, calcula sus <i>λ</i>.</p>
-<p><b>Rydberg.</b> Representa <i>κ</i> frente a 1/<i>n</i>², con <i>n</i> = 3, 4 y 5, ajusta la recta <i>κ</i> = <i>a</i>·<i>n</i><sup>−2</sup> + <i>b</i> y obtén <i>R</i><sub>H</sub> con su error.</p>
+<p>Todo está montado y la lámpara de mercurio luce a 5&nbsp;kV, la tensión de todas las medidas. Las rayas se ven sobre la regla del tubo al pulsar «Mirar por la red».</p>
+<p><b>Mercurio: constante de la red.</b> Las longitudes de onda del mercurio se conocen, así que sus rayas sirven para medir <i>δ</i>. Pulsa «Mirar por la red». Lleva un cursor naranja a la raya amarilla de la izquierda y el otro a la de la derecha (arrastrándolos o con sus deslizadores) y lee la regla junto al canto recto de cada uno: <i>l</i> es la mitad de la diferencia. Repite con la verde y la azul. Calcula <i>δ</i> con cada una y su media. Las rayas más débiles y lejanas son de segundo orden: no se usan.</p>
+<p><b>Hidrógeno: longitudes de onda.</b> Con la red ya medida, se miden ahora las rayas del hidrógeno. Pulsa la pestaña «Lámpara de hidrógeno» y mide <i>l</i> igual para H<sub>α</sub> (roja), H<sub>β</sub> (azul verdosa) y H<sub>γ</sub> (violeta). Con la <i>δ</i> media, calcula sus <i>λ</i>.</p>
+<p><b>Constante de Rydberg.</b> Representa <i>κ</i> frente a 1/<i>n</i>², con <i>n</i> = 3, 4 y 5, y ajusta la recta <i>κ</i> = <i>a</i>·<i>n</i><sup>−2</sup> + <i>b</i>. Con el ajuste, obtén <i>R</i><sub>H</sub> con su error.</p>
+
 <h2>Tablas de la ficha <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th>Color</th><th><i>λ</i> (± 0,1) nm</th><th><i>l</i> ± <i>ε</i><sub>l</sub></th></tr><tr><td>Amarilla</td><td>578,0</td><td></td></tr><tr><td>Verde</td><td>546,1</td><td></td></tr><tr><td>Azul</td><td>435,8</td><td></td></tr></table>
 <table><tr><th>Línea</th><th><i>l</i> ± <i>ε</i><sub>l</sub></th><th><i>λ</i> ± <i>ε</i><sub>λ</sub> (nm)</th></tr><tr><td>H<sub>α</sub></td><td></td><td></td></tr><tr><td>H<sub>β</sub></td><td></td><td></td></tr><tr><td>H<sub>γ</sub></td><td></td><td></td></tr></table>
