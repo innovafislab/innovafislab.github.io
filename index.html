@@ -499,15 +499,15 @@ function one(t){
   var sx=window.pageXOffset,sy=window.pageYOffset,L=R((B.left+sx)*r*64)/64,Tp=R((B.top+sy)*r*64)/64,oX=R(L)-L,oY=R(Tp)-Tp;
   function Y(v){return(M.d*v+M.f+sy)*r+oY}function X(v){return(M.a*v+M.e+sx)*r+oX}
   function uy(v){return((v-oY)/r-sy-M.f)/M.d}function ux(v){return((v-oX)/r-sx-M.e)/M.a}
-  var b=m.h,t1=Y(p.y-b[0][0]*fs),b1=Y(p.y-b[0][1]*fs),T=Math.max(1,R(b1-t1)),tops,xa=R(X(p.x+m.x[0]*fs)),xb=Math.max(xa+2,R(X(p.x+m.x[1]*fs))),d='',i;
+  var b=m.h,t1=Y(p.y-b[0][0]*fs),b1=Y(p.y-b[0][1]*fs),T=Math.max(1,R(b1-t1)),tops,xa=R(X(p.x+m.x[0]*fs)),xb=Math.max(xa+2,R(X(p.x+m.x[1]*fs))),d=[],i;
   if(b.length>1){var c1=(t1+b1)/2,c2=(Y(p.y-b[1][0]*fs)+Y(p.y-b[1][1]*fs))/2,S=Math.max(T+1,R(c2-c1)),a=R((c1+c2)/2-(S+T)/2);tops=[a,a+S]}
   else tops=[R((t1+b1)/2-T/2)];
-  function box(x0,y0,x1,y1){d+='M'+ux(x0)+' '+uy(y0)+'H'+ux(x1)+'V'+uy(y1)+'H'+ux(x0)+'Z'}
+  /* Cada raya es un rectángulo suelto: es la figura que todos los motores de dibujo rellenan exacta, sin suavizar, cuando sus lados caen en píxeles enteros. */
+  function box(x0,y0,x1,y1){d.push('M'+ux(x0)+' '+uy(y0)+'H'+ux(x1)+'V'+uy(y1)+'H'+ux(x0)+'Z')}
   if(m.v){var l=R((X(p.x+m.v[0]*fs)+X(p.x+m.v[1]*fs))/2-T/2),hv=Math.max(1,R((Y(p.y-m.v[3]*fs)-Y(p.y-m.v[2]*fs)-T)/2)),hw=Math.max(1,R((xb-xa-T)/2));xa=l-hw;xb=l+T+hw;box(l,tops[0]-hv,l+T,tops[0]+T+hv)}
   for(i=0;i<tops.length;i++)box(xa,tops[i],xb,tops[i]+T);
-  var pa=t._eqb;
-  if(!pa){pa=t._eqb=document.createElementNS(NS,'path');pa.setAttribute('class','eqb'+(tx.classList.contains('a')?' ink':''));var tr=tx.getAttribute('transform');if(tr)pa.setAttribute('transform',tr);tx.parentNode.insertBefore(pa,tx.nextSibling)}
-  if(pa.getAttribute('d')!=d)pa.setAttribute('d',d);
+  var pa=t._eqb||(t._eqb=[]),tr=tx.getAttribute('transform'),e;
+  for(i=0;i<d.length;i++){e=pa[i];if(!e){e=pa[i]=document.createElementNS(NS,'path');e.setAttribute('class','eqb'+(tx.classList.contains('a')?' ink':''));if(tr)e.setAttribute('transform',tr);tx.parentNode.insertBefore(e,tx.nextSibling)}if(e.getAttribute('d')!=d[i])e.setAttribute('d',d[i])}
   t.classList.add('eqj');
 }
 function all(){pend=0;var l=document.querySelectorAll('.fig svg text tspan.eqs'),i;for(i=0;i<l.length;i++){try{one(l[i])}catch(e){}}}
