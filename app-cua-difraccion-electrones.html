@@ -736,7 +736,7 @@ function applyLayout(k){LK=k||LK;LAY=LAYS[LK];const put=(o,A)=>{o.position.set(A
  SC.updateMatrixWorld(true);wireAll();DESK.extra.length=0;hullPts(PSU.root,DESK.extra);DESK.pts=null;DESK.res=null;R3.shadowMap.needsUpdate=true;invalidate()}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const VW={S:[-.30,.56],T:[-.05,.60]};const V0=()=>TALL?{az:VW.T[0],el:VW.T[1]}:{az:VW.S[0],el:VW.S[1]}; // el montaje se mira desde delante y algo a la izquierda, con la pantalla del tubo y el frente de la fuente de cara; siempre en perspectiva, a unos 32° sobre la mesa
+const VW={S:[-.30,.56],T:[.105,.386],P:[-.052,.279]};const V0=()=>{const v=TALL?VW.T:PM()?VW.P:VW.S;return {az:v[0],el:v[1]}}; // el montaje se mira desde delante, con la pantalla del tubo y el frente de la fuente de cara; en el portátil, algo desde la izquierda y a unos 32° sobre la mesa; en el móvil, más bajo y casi de frente, como lo dejó Rubén: en vertical a 22° (T) y en horizontal a 16° (P)
 let az,el,dist;const TG=V3();
 let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
@@ -777,7 +777,8 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha: se queda el sitio que deja el montaje más grande
-function fitV0(){const v=V0();let best=null,bp=false;
+function fitV0(){const v=V0(),nf=!TALL&&PM();if(!!CAL.userData.noFit!==nf){CAL.userData.noFit=nf;DESK.pts=null;DESK.res=null} // en el móvil en horizontal el encuadre se ajusta al tubo, su soporte, la fuente y los cables: el calibre de la mesa puede quedar fuera (se abre con «Medir anillos»)
+ let best=null,bp=false;
  for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
  mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
