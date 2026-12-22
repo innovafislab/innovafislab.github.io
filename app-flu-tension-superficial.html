@@ -611,8 +611,10 @@ function caustica(o){const n=o.n||112,S=o.S||.18,L=ENVD.g.filter(q=>q[8]&&q[1]>.
  const q=new THREE.Mesh(new THREE.PlaneGeometry(2*S,2*S).rotateX(Math.PI/2).translate(o.x,(o.ys||0)+.0005,o.z),m);m.side=THREE.DoubleSide;q.renderOrder=1;q.userData.noFit=true;q.raycast=()=>{};q.visible=HQ;(o.par||SC).add(q);
  const fr=(c,f0)=>{const x=1-Math.min(1,Math.max(0,c));return f0+(1-f0)*x*x*x*x*x},R=o.ri,RO=o.ro,H=o.h,Y0=o.y0||0;let last=-9;
  const refr=(d,nx,ny,nz,e)=>{const c=-(d[0]*nx+d[1]*ny+d[2]*nz),k=1-e*e*(1-c*c);if(k<0)return null;const s=e*c-Math.sqrt(k);return [e*d[0]+s*nx,e*d[1]+s*ny,e*d[2]+s*nz]};
- const O={m:q,upd(lv,force){if(!HQ||!force&&Math.abs(lv-last)<.0012)return;last=lv;A.fill(0);const c=2*S/n;let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
-  for(const g of L){const l=g.l,a=l[0]*l[0]+l[2]*l[2];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=-S+(i+rn())*c,Z=-S+(j+rn())*c;let px,pz,w=g.w;
+ const c=2*S/n;let sd=7,lv=0,fila=-1,meta=0,tm=0;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ // el cálculo se reparte en trozos de unos 3 ms, fila a fila, para que la animación no dé tirones mientras cambia el nivel
+ const ini=v=>{lv=last=v;A.fill(0);sd=7;fila=0},anda=()=>{tm=0;const t0=performance.now();while(fila<L.length*n&&performance.now()-t0<3)traza(L[Math.floor(fila/n)],fila++%n);if(fila<L.length*n){tm=setTimeout(anda,10);return}fin();invalidate();if(Math.abs(meta-last)>=.0012){ini(meta);tm=setTimeout(anda,60)}};
+ function traza(g,j){const l=g.l,a=l[0]*l[0]+l[2]*l[2];for(let i=0;i<n;i++){const X=-S+(i+rn())*c,Z=-S+(j+rn())*c;let px,pz,w=g.w;
     // hacia atrás, desde el punto de la mesa: ¿pasa por el recipiente?
     const b=-(X*l[0]+Z*l[2]),cc=X*X+Z*Z-RO*RO,q2=b*b-a*cc;px=X;pz=Z;let hit=false;if(q2>0){const s=Math.sqrt(q2),t1=(b+s)/a,t0=(b-s)/a; // P − l·t: entra (visto desde la luz) en t1 y sale en t0
      if(t1>0){let ye=-l[1]*t1,te=t1;const yt=Y0+H;if(-l[1]*Math.max(t0,0)<yt){hit=true;let x,y,z,d=l,ins=false;const bb=Math.abs(X*l[2]-Z*l[0])/Math.sqrt(a),ed=bb/RO;w*=ed>.94?.45:.86;
@@ -624,9 +626,11 @@ function caustica(o){const n=o.n||112,S=o.S||.18,L=ENVD.g.filter(q=>q[8]&&q[1]>.
         x+=d[0]*ts;y+=d[1]*ts;z+=d[2]*ts;const r=Math.hypot(x,z)||1,co=(d[0]*x+d[2]*z)/r,e=refr(d,-x/r,0,-z/r,1.333);if(e){w*=1-fr(Math.sqrt(Math.max(0,1-1.777*(1-co*co))),.03);if(e[1]>=0){w=0;fin=true;break}const tt=-y/e[1];x+=e[0]*tt;z+=e[2]*tt;fin=true}else{d=[d[0]-2*co*x/r,d[1],d[2]-2*co*z/r]}}
        if(!fin)w=0;px=x;pz=z}}}
     const u=Math.floor((px+S)/c),v=Math.floor((pz+S)/c);if(u>=0&&v>=0&&u<n&&v<n)A[v*n+u]+=w}}
+ function fin(){
   // un poco de desenfoque (las ventanas no son puntos) y mezcla con la luz del ambiente
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=-S+(i+.5)*c,z=-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}};return O}
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=-S+(i+.5)*c,z=-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
+ return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
 
 /* ================= chorros de agua ================= */
 // Vena líquida: sale de uP0 con velocidad uV0, radio uR, y cae; se afina al ganar velocidad y, lejos de la boca, se ondula. uLt: tiempo de vuelo (s); uTt: reloj; uOnd: cuánto se ondula
