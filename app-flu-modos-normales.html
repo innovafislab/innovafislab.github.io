@@ -218,7 +218,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <p><i>L</i> es la diferencia de dos lecturas en la regla, cada una con un error de 1&nbsp;mm.</p>
 <p><i>f</i> se lee en el generador, que da décimas de hercio. El máximo de amplitud no es una sola décima, sino una zona de dos o tres: el error de verdad es lo que cambia <i>f</i> al repetir la búsqueda.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. En el generador funcionan los botones azules: + y − cambian la frecuencia y «Cifra» elige qué cifra cambian, la que está subrayada. El vibrador también se puede arrastrar. El botón naranja pone la cuerda a cámara lenta: en rojo, la cuerda; en azul, la onda que va hacia la polea, y en naranja, la que vuelve. En los nodos se anulan siempre.</p>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. En el generador funcionan los botones azules: + y − cambian la frecuencia y «Cifra» elige qué cifra cambian, la que está subrayada. El vibrador también se puede arrastrar. El botón naranja pone la cuerda a cámara lenta: los vientres suben y bajan y los nodos no se mueven.</p>
 <p class="note">Gemelo de la práctica: la cuerda responde como un sistema forzado con rozamiento, así que cada modo es un máximo de cierta anchura; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -980,7 +980,7 @@ let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else D.A.set(AT);D.mx=m;const dx=S.x-D.x;if(dx){D.x+=cl(dx,-dt*.25,dt*.25);mv=true}
  D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();if(D.mvx&&!dx)BAKE.request();D.mvx=!!dx;return mv}
 function wSync(){const x0=D.x,sh=x0-XVN;VIB.position.x=x0;for(const {q,p,b,w} of CBW)if(q.userData.sh!==sh){for(let i=0;i<w.length;i++)p.array[3*i]=b[3*i]+w[i]*sh;p.needsUpdate=true}for(const {q} of CBW)q.userData.sh=sh;
- if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A);EJE.position.y=0;OI.visible=OD.visible=false}
+ if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A);EJE.position.y=0}
  DSG.set(S.f.toFixed(1).replace('.',',')+'|'+S.dg);KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0018:0)}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
@@ -1005,14 +1005,11 @@ const RZ1=rz('Un trozo de la cuerda, cerca de la polea, visto de frente'),PIN=mk
 PIN.el.append(fig('Cuerda',RZ1),fig('Generador',DSG.dom()));
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
-// La cuerda en cada instante, muy frenada. La onda que va hacia la polea (azul) y la que vuelve (naranja) se suman: donde siempre se anulan hay un nodo
-const onda=c=>{const q=CU.tb(new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:true,opacity:.75}));q.visible=false;return q},OI=onda('#1f6fd0'),OD=onda('#f0781c'),Y1=new Float32Array(N0+1),Y2=new Float32Array(N0+1);
-function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/cel(),d=LAB.w/(2*S.f),a0=S.a/100*.00135/Math.sqrt(1+(S.f/95)**2),b=k*d,ph=D.ph;
- // y = Re{ a0 e^(iwt) sen(K(L-x))/sen(KL) }, con K = k(1 - i d): se separa en las dos exponenciales, una por sentido
- const sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),q=sr*sr+si*si;let m=0;for(let i=0;i<=N0;i++)if(D.A[i]>m)m=D.A[i];const mr=a0/Math.sqrt(q),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032)),fz=Math.atan2(si,sr);
- for(let i=0;i<=N0;i++){const u=L*(1-i/N0);/* sen(Ku) = (e^{iKu} - e^{-iKu})/2i */const e1=Math.exp(b*u)/2,e2=Math.exp(-b*u)/2,g=ph-fz-Math.PI/2;Y1[i]=c*mr*e1*Math.cos(g+k*u);Y2[i]=-c*mr*e2*Math.cos(g-k*u);D.Y[i]=Y1[i]+Y2[i]}
- CU.ins(D.x,XP,0,D.Y);OI.visible=OD.visible=true;OI.pon(D.x,XP,0,Y1,.00040);OD.pon(D.x,XP,0,Y2,.00040);EJE.position.y=D.Y[0]}
-function augSync(on){if(!on){OI.visible=OD.visible=false}wSync()}
+// La cuerda en cada instante, muy frenada: y = Re{ a0 e^(iwt) sen(K(L-x))/sen(KL) }, con K = k(1 - i d), que tiene en cuenta el rozamiento
+function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/cel(),d=LAB.w/(2*S.f),a0=S.a/100*.00135/Math.sqrt(1+(S.f/95)**2),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
+ for(let i=0;i<=N0;i++){const u=L*(1-i/N0);D.Y[i]=c*(Math.exp(b*u)*Math.cos(g+k*u)-Math.exp(-b*u)*Math.cos(g-k*u))}
+ CU.ins(D.x,XP,0,D.Y);EJE.position.y=D.Y[0]}
+function augSync(){wSync()}
 
 /* ================= ventana de medida: la longitud de la cuerda ================= */
 const rgl=v=>{for(const q of RGL.casters)q.layers.mask=v?1:0};rgl(false);

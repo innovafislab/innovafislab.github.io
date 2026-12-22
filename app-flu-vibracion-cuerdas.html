@@ -217,7 +217,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <p><i>l</i> es la diferencia de dos lecturas en la regla, cada una con un error de 1&nbsp;mm.</p>
 <p><i>f</i> se lee en el contador, que cuenta las oscilaciones durante un segundo: su error es 1&nbsp;Hz. Compáralo con lo que cambian las tres medidas entre sí.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. La palomilla también se gira arrastrándola o con la rueda del ratón. El botón naranja pone el hilo a cámara lenta, con las dos ondas que lo recorren en sentidos opuestos, en azul y en naranja, y cuya suma es la vibración que se ve.</p>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. La palomilla también se gira arrastrándola o con la rueda del ratón. El botón naranja pone el hilo a cámara lenta.</p>
 <p class="note">Gemelo de la práctica: la frecuencia lleva la pequeña corrección por la rigidez de un hilo real, y el hilo se dibuja algo más grueso de lo que es para que se vea · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -987,9 +987,9 @@ function paso(dt){if(dt<=0)return true;let mv=false;const l=AUGON&&!WIN;const v=
  if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);if(k>k0&&k>=1){const ok=bajo()&&(l||D.A>.00035);if(ok){S.f=Math.round(D.fl*(1+.0016*Math.exp(-k))+(rnd()-.5)*.8)}else D.tp=9}mv=true;if(!bajo())S.f=0}
  if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.2}mv=true}
  const dT=S.T-D.T;if(dT){D.T+=cl(dT,-dt*30,dt*30);mv=true}D.t+=dt;wSync();if(D.mvx&&!dT&&S.x1===D.x1&&S.x2===D.x2){BAKE.request();D.mvx=false}if(dT||S.x1!==D.x1||S.x2!==D.x2){D.mvx=true;D.x1=S.x1;D.x2=S.x2;mv=true}return mv}
-const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1),Y1=new Float32Array(N0+1),Y2=new Float32Array(N0+1);
+const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1);
 function wSync(){const x=D.T*.001;DYG.position.set(XF+LT0+LGA+x-.0008,YE,0);DSL.position.y=-x;DMU.position.y=-.0265;DMU.scale.y=(LT0-LIN-.0272+x)*.98;TEN.position.set(DYG.position.x-.0018,YE,0);PAL.rotation.x=x*6283*.5;
- CUN[0].g.position.x=S.x1;CUN[1].g.position.x=S.x2;HI.forEach((c,i)=>{const on=i===S.h;c.G.visible=on;if(!on)return;HS[i][0].pon(XG+.0002,S.x1,0,lin1(YE-YC,0,YL));HS[i][1].pon(S.x2,XF,0,lin1(0,YE-YC,YL));const l=AUGON&&!WIN;if(l){for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;Y1[j]=D.A/2*Math.sin(u+D.ph);Y2[j]=D.A/2*Math.sin(u-D.ph);D.y[j]=Y1[j]+Y2[j]-D.A*D.p3*Math.sin(3*u)*Math.cos(3*D.ph)}c.ins(S.x1,S.x2,0,D.y);OI.pon(S.x1,S.x2,YC,Y1,.00036);OD.pon(S.x1,S.x2,YC,Y2,.00036)}else{for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.am[j]=D.A*(Math.abs(Math.sin(u))+D.p3*Math.abs(Math.sin(3*u))*.6)}c.env(S.x1,S.x2,0,D.am)}OI.visible=OD.visible=l});
+ CUN[0].g.position.x=S.x1;CUN[1].g.position.x=S.x2;HI.forEach((c,i)=>{const on=i===S.h;c.G.visible=on;if(!on)return;HS[i][0].pon(XG+.0002,S.x1,0,lin1(YE-YC,0,YL));HS[i][1].pon(S.x2,XF,0,lin1(0,YE-YC,YL));if(AUGON&&!WIN){for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.y[j]=D.A*Math.sin(u)*Math.cos(D.ph)-D.A*D.p3*Math.sin(3*u)*Math.cos(3*D.ph)}c.ins(S.x1,S.x2,0,D.y)}else{for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.am[j]=D.A*(Math.abs(Math.sin(u))+D.p3*Math.abs(Math.sin(3*u))*.6)}c.env(S.x1,S.x2,0,D.am)}});
  MAN.material.uniforms.uA.value=bajo()?D.A*1000:0;DSC.set(String(S.f))}
 const sig=()=>{mcSync();invalidate()};
 function setT(v){v=cl(Math.round(v*10)/10,TMN,TMX2);if(v===S.T)return;S.T=v;D.A*=.5;sig()}
@@ -1011,12 +1011,11 @@ const HLG={pal:[PAB,TEB],cun:[CUN[0].B,CUN[1].B]};
 
 /* ================= lecturas, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La cuña de la izquierda sobre la regla, vista desde arriba'),RZ2=rz('La cuña de la derecha sobre la regla, vista desde arriba'),RZ3=rz('La escala del dinamómetro, junto a la línea roja','r3'),RZ4=rz('El centro del hilo, delante de la rendija'),PIN=mkPin('pinL','','Las dos cuñas, el dinamómetro y el contador, de cerca',{cls:'lect fix',draw(br){OI.visible=OD.visible=false;const dn=V3(0,-1,0),up=V3(0,0,-1);for(const [el,x] of[[RZ1,S.x1],[RZ2,S.x2]])drawOrtho(rectIn(el,br),V3(x,TBY+.020,.0215),dn,up,.0300,{near:.030,far:.022});drawOrtho(rectIn(RZ4,br),V3(0,YC,0),FZ,UPY,.0420,{near:.02,far:.034});drawOrtho(rectIn(RZ3,br),V3(DYG.position.x-LT0,YE,0),FZ,V3(1,0,0),.0235,{near:.03,far:.012});OI.visible=OD.visible=AUGON}});
+const RZ1=rz('La cuña de la izquierda sobre la regla, vista desde arriba'),RZ2=rz('La cuña de la derecha sobre la regla, vista desde arriba'),RZ3=rz('La escala del dinamómetro, junto a la línea roja','r3'),RZ4=rz('El centro del hilo, delante de la rendija'),PIN=mkPin('pinL','','Las dos cuñas, el dinamómetro y el contador, de cerca',{cls:'lect fix',draw(br){const dn=V3(0,-1,0),up=V3(0,0,-1);for(const [el,x] of[[RZ1,S.x1],[RZ2,S.x2]])drawOrtho(rectIn(el,br),V3(x,TBY+.020,.0215),dn,up,.0300,{near:.030,far:.022});drawOrtho(rectIn(RZ4,br),V3(0,YC,0),FZ,UPY,.0420,{near:.02,far:.034});drawOrtho(rectIn(RZ3,br),V3(DYG.position.x-LT0,YE,0),FZ,V3(1,0,0),.0235,{near:.03,far:.012})}});
 const FI4=fig('Hilo, en el centro',RZ4);FI4.className='f4';PIN.el.append(fig('Cuña izq. (cm)',RZ1),fig('Cuña der. (cm)',RZ2),fig('Tensión (N)',RZ3),FI4,fig('Contador',DSC.dom()));
 
 /* ================= a cámara lenta (vista añadida) ================= */
-const onda=c=>{const q=HI[0].tb(new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:true,opacity:.75}));SC.add(q);q.visible=false;return q},OI=onda('#1f6fd0'),OD=onda('#f0781c');
-function augSync(on){if(!on)OI.visible=OD.visible=false;else if(D.A<.002)pulsa();wSync()}
+function augSync(on){if(on&&D.A<.002)pulsa();wSync()}
 
 /* ================= panel ================= */
 const IP='<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6 C4 -.500 12 -.500 15 6 C12 12.500 4 12.500 1 6Z" fill="none" stroke="currentColor" stroke-width="1.600"/></svg>';
