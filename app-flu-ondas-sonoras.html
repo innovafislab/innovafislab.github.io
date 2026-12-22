@@ -189,7 +189,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 .zmw.pw.pt .pg{padding-top:0}.zmw.pw.pb .pg{padding-bottom:var(--mch,0px)}.zmw.pw.pt .pg{padding-top:calc(var(--mch,0px) - 40px)}
 html body:not(#_) .mctl .mrow.segs.r7 .seg{flex:1 1 0;padding:0!important}
 @media (min-width:821px) and (min-height:521px){html body:not(#_) .mctl .mrow.rsl{min-height:26px!important;align-items:center}}
-@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.r7{margin-bottom:21px!important}html body:not(#_) .mctl .mrow.gol{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.gol .msel{flex:1 1 40%!important}}
+@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.r7{margin-bottom:21px!important}html body:not(#_) .mctl .mrow.gol{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.gol .msel{flex:1 1 40%!important}html body:not(#_) .mctl .mrow.gol .msel:last-child{flex:1 1 100%!important}}
 @media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:78px;height:112px}.pw figcaption{font-size:13.5px}}
 @media (max-height:520px) and (orientation:landscape){.pw .pg{flex-direction:row}#pinL .rz{width:72px;height:100px}}
 @media (min-width:1500px) and (min-height:800px){#pinL .rz{width:118px;height:172px}}</style>
@@ -212,13 +212,13 @@ html body:not(#_) .mctl .mrow.segs.r7 .seg{flex:1 1 0;padding:0!important}
 <p>El diapasón elegido está en el soporte, junto a la regla y el micrófono. Los botones 1 a 7 lo cambian por otro; también se puede tocar en su base.</p>
 <p><b>El lado <i>b</i>.</b> Es el mismo en los siete, así que basta medirlo en uno. «Medir <i>b</i>» abre el calibre: ciérralo sobre la barra y lee el nonio.</p>
 <p><b>La longitud.</b> <i>L</i> va desde el fondo del arco que une las barras hasta su extremo. Las dos ventanas de la esquina enseñan la regla en esos dos puntos: <i>L</i> es la diferencia de las dos lecturas.</p>
-<p><b>La frecuencia.</b> Pulsa «Golpear». El ordenador recoge dos segundos de sonido desde el golpe, los va dibujando en la pantalla, calcula su espectro y escribe la frecuencia del máximo. Golpéalo tres veces para tener tres medidas de cada diapasón.</p>
+<p><b>La frecuencia.</b> Pulsa «Golpear». La pantalla enseña en directo los dos últimos segundos de sonido y su espectro, y escribe la frecuencia del máximo. «Grabar» deja fija la señal que se está viendo, para leerla con calma; con el golpe siguiente vuelve el directo. Mídela tres veces en cada diapasón.</p>
 <p><b>Resultado.</b> Representa <i>f</i> frente a <i>L</i><sup>−2</sup> y ajusta la recta <i>f</i> = <i>m</i>&nbsp;<i>L</i><sup>−2</sup> + <i>n</i>. A partir de la pendiente, obtén el módulo de Young del acero y su error.</p>
 <h2>Los dos grandes, de aluminio</h2>
 <p>Cada uno va sobre su caja de resonancia, que refuerza el sonido. Las dos cajas están enfrentadas por la boca, con el micrófono al lado. El B lleva una pesa en una barra, que baja un poco su frecuencia, más cuanto más arriba está.</p>
 <p><b>Uno solo.</b> Pulsa «Golpear A» para medir la frecuencia de A. Con su <i>L</i> y su <i>b</i>, medidos igual que antes, se obtiene el módulo de Young del aluminio.</p>
-<p><b>Los batidos.</b> Pulsa «Golpear A» y, enseguida, «Golpear B»: con cada golpe empieza una medida nueva, y en la segunda ya suenan los dos. La gráfica de la señal enseña cómo sube y baja la amplitud, y el espectro, un máximo por cada diapasón. Repítelo con la pesa a otra altura y compara.</p>
-<p><b>Medir en la gráfica.</b> «Pantalla» la abre en grande. Un toque pone un cursor rojo con el valor de ese punto. Para ampliar, usa «Zoom», la rueda o dos dedos. Mide el tiempo que ocupan varios batidos seguidos, calcula <i>f<sub>b</sub></i> y compárala con la diferencia de las dos frecuencias del espectro.</p>
+<p><b>Los batidos.</b> Pulsa «Golpear A» y, enseguida, «Golpear B»: los batidos aparecen solos en la pantalla. Con «Grabar» se quedan fijos. La gráfica de la señal enseña cómo sube y baja la amplitud, y el espectro, un máximo por cada diapasón. Repítelo con la pesa a otra altura y compara.</p>
+<p><b>Medir en la gráfica.</b> «Pantalla» la abre en grande. Un toque deja fija la señal y pone un cursor rojo con el valor de ese punto. Para ampliar, usa «Zoom», la rueda o dos dedos. Mide el tiempo que ocupan varios batidos seguidos, calcula <i>f<sub>b</sub></i> y compárala con la diferencia de las dos frecuencias del espectro.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th></th><th><i>L</i> ± <i>ε</i> (m)</th><th><i>L</i><sup>−2</sup> ± <i>ε</i> (m<sup>−2</sup>)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th><i>f</i> media ± <i>ε</i> (Hz)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
@@ -956,29 +956,34 @@ const initState=()=>({t:0,i:2,w:.45,q:12,mu:0}); // 0, los siete pequeños; 1, l
 let S=initState();
 const flex=u=>u*u*(6-4*u+u*u)/3,fS=i=>KF(LAB.b,LAB.E,ROA)/(LAB.L[i]+DLT)**2,fA=()=>LAB.fa,fB=()=>(LAB.fa+LAB.db)/Math.sqrt(1+LAB.mu*flex(S.w)**2);
 // D: amplitud compleja de cada diapasón (la de 1 es la de un golpe normal), vista desde un reloj que gira a la frecuencia base; el A y el B se acoplan un poco por el aire de las cajas
-const D={a:[0,0],b:[0,0],c:0,ph:0,pc:0,fj:1,cur:2,mv:0,oi:2,sl:0,sb:0,seg:[],now:null,rec:null,lt:0,t:0};
+const D={a:[0,0],b:[0,0],c:0,ph:0,pc:0,fj:1,cur:2,mv:0,oi:2,sl:0,sb:0,seg:[],now:null,viv:false,rec:false,tg:9,lt:0,t:0};
 const TAU=[3.6,3.2],KAP=.16,amp=z=>Math.hypot(z[0],z[1]);
 const base=()=>S.t?F0:fS(D.cur)*D.fj;
 // un paso de reloj h (s); fuera de las medidas, a saltos de unos milisegundos
-function osc(h){const g=Math.exp(-h/TAU[S.t]);if(!S.t){D.a[0]*=g;D.a[1]*=g;return}
+function osc(h){const g=AUGON?1:Math.exp(-h/TAU[S.t]);if(!S.t){D.a[0]*=g;D.a[1]*=g;return}
  const wa=2*Math.PI*(fA()*D.fj-F0)*h,wb=2*Math.PI*(fB()*D.fj-F0)*h,k=KAP*h,[ax,ay]=D.a,[bx,by]=D.b,ca=Math.cos(wa),sa=Math.sin(wa),cb=Math.cos(wb),sb=Math.sin(wb),px=ax-k*by,py=ay+k*bx,qx=bx-k*ay,qy=by+k*ax;D.a[0]=g*(px*ca-py*sa);D.a[1]=g*(px*sa+py*ca);D.b[0]=g*(qx*cb-qy*sb);D.b[1]=g*(qx*sb+qy*cb)}
 const gau=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return (s-3)*1.414};
 // lo que recoge el micrófono en n muestras seguidas
 function muestras(o,i0,n){const h=1/FSM,w=2*Math.PI*base()*h,wc=w*6.27,dc=Math.exp(-h/.09),kS=S.t?.44:.62;for(let i=i0;i<i0+n;i++){D.ph+=w;D.pc+=wc;D.c*=dc;osc(h);const x=D.a[0]+(S.t?D.b[0]*.96:0),y=D.a[1]+(S.t?D.b[1]*.96:0);o[i]=kS*(x*Math.cos(D.ph)-y*Math.sin(D.ph))+.10*D.c*Math.sin(D.pc)+.0035*gau()}D.ph%=2*Math.PI;D.pc%=2*Math.PI}
 function toque(k){const A=.92+rnd()*.16,f=rnd()*6.283;if(k==='B'){D.b[0]=A*Math.cos(f);D.b[1]=A*Math.sin(f)}else{D.a[0]=A*Math.cos(f);D.a[1]=A*Math.sin(f)}D.c=1;if(!S.t)D.fj=1+(rnd()-.5)*.0014;SON.golpe();if(AUGON)D.sl=0}
 
-/* ================= el programa del ordenador: con cada golpe recoge dos segundos de señal, que se va viendo en la pantalla, y calcula su espectro ================= */
+/* ================= el programa del ordenador: enseña en directo los dos últimos segundos de señal y su espectro; al grabar, los deja fijos ================= */
 const G={y:null,n:0,sp:null,fm:0,am:0,vt:[0,2],vf:[0,600],ct:null,cf:null,dirty:true,k:0};
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
  for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,c=Math.cos(a),s=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let x=1,y=0;for(let j=i;j<i+h;j++){const u=re[j+h]*x-im[j+h]*y,v=re[j+h]*y+im[j+h]*x;re[j+h]=re[j]-u;im[j+h]=im[j]-v;re[j]+=u;im[j]+=v;const q=x*c-y*s;y=x*s+y*c;x=q}}}}
 const DF=FSM/NSM,FMX=1000,NF=FMX/DF;
 function espectro(n=NSM){const re=new Float64Array(NSM),im=new Float64Array(NSM);for(let i=0;i<n;i++)re[i]=G.y[i]*(.5-.5*Math.cos(2*Math.PI*i/n));fft(re,im);G.sp=new Float32Array(NF+1);let m=0,k=0;for(let i=1;i<=NF;i++){const v=Math.hypot(re[i],im[i])/n*4;G.sp[i]=v;if(i*DF>40&&v>m){m=v;k=i}}G.am=m;G.fm=k*DF}
 const vista=()=>{G.vt=[0,2];G.vf=S.t?[400,480]:[200,550];G.ct=G.cf=null};
-// cada golpe empieza una medida nueva; si llega otro antes de acabar, se empieza de nuevo, y así entran los dos sonidos
-function graba(){G.y=new Float32Array(NSM);G.n=0;G.sp=null;G.k++;G.ns=0;D.rec=true;G.vt=[0,2];G.ct=G.cf=null;G.dirty=true;sig()}
-function borra(){D.rec=false;G.y=null;G.n=0;G.sp=null;vista();G.dirty=true}
-// al abrir la práctica, el programa ya enseña una grabación
-function deEntrada(){const a=D.a.slice(),b=D.b.slice(),f=D.fj;toque(S.t?'A':'S');if(S.t)toque('B');D.c=0;for(let i=0;i<60;i++)osc(.004);G.y=new Float32Array(NSM);muestras(G.y,0,NSM);G.n=NSM;espectro();D.a=a;D.b=b;D.fj=f;D.c=0;vista();G.dirty=true}
+// D.viv: la señal entra en directo; D.tg: tiempo desde el último golpe; D.rec: se ha pedido grabar y se espera a que la ventana de dos segundos esté llena
+const GEN=2.05;
+function directo(){if(!D.viv){G.y=new Float32Array(NSM);for(let i=0;i<NSM;i++)G.y[i]=.0035*gau();G.n=NSM;G.sp=null;G.am=0;G.vt=[0,2];G.ct=G.cf=null;D.viv=true;G.gr=false;sig()}D.tg=0;G.ns=0;G.dirty=true}
+function entra(dt){const n=Math.min(NSM,Math.max(1,Math.round(dt*FSM)));G.y.copyWithin(0,n);muestras(G.y,NSM-n,n);G.ns+=n;G.dirty=true;if(G.ns>1300){G.ns=0;espectro()}
+ if(D.rec&&D.tg>=GEN)fija();else if(D.tg>4&&amp(D.a)<.004&&amp(D.b)<.004){D.viv=D.rec=false;espectro();sig()}}
+function fija(){D.viv=D.rec=false;espectro();G.k++;G.gr=true;G.dirty=true;sig()}
+function graba(){if(!D.viv||D.rec)return;D.rec=true;G.dirty=true;if(D.tg>=GEN)fija();sig()}
+function borra(){D.viv=D.rec=false;G.gr=false;G.y=null;G.n=0;G.sp=null;vista();G.dirty=true}
+// al abrir la práctica, el programa ya enseña una señal grabada
+function deEntrada(){const a=D.a.slice(),b=D.b.slice(),f=D.fj;toque(S.t?'A':'S');if(S.t)toque('B');D.c=0;for(let i=0;i<60;i++)osc(.004);G.y=new Float32Array(NSM);muestras(G.y,0,NSM);G.n=NSM;espectro();G.gr=true;D.viv=D.rec=false;D.a=a;D.b=b;D.fj=f;D.c=0;vista();G.dirty=true}
 /* ---- dibujo de las dos gráficas ---- */
 const CS={bg:'#ffffff',ink:'#1d2733',gr:'#dfe5ec',ax:'#7d8995',l:'#1f6fd0',c:'#d2352b'},es=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
 function pasoB(r,n){const p=Math.pow(10,Math.floor(Math.log10(r/n)));for(const k of[1,2,5,10])if(r/(k*p)<=n)return k*p;return 10*p}
@@ -991,13 +996,13 @@ function cursor(x,p,X,Y,W,H,fs,t){x.strokeStyle=CS.c;x.lineWidth=Math.max(1.4,fs
 function pintaT(x,X,Y,W,H,fs){const v=G.vt,f=marco(x,X,Y,W,H,v,fs,'t (s)'),m=Y+H/2;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.strokeStyle=CS.gr;x.beginPath();x.moveTo(X,m);x.lineTo(X+W,m);x.stroke();
  if(G.y&&G.n){const k=H/2*.94,c=(v[1]-v[0])*FSM/W;x.strokeStyle=CS.l;x.lineJoin='round';x.beginPath();if(c>1.5){x.lineWidth=Math.max(1,W/900);for(let p=0;p<W;p++){const i0=Math.max(0,Math.floor(v[0]*FSM+p*c)),i1=Math.min(G.n,Math.ceil(v[0]*FSM+(c>5?Math.max(p*c+30,(p+1)*c):(p+1)*c))+1);if(i0>=i1)continue;let a=1e9,b=-1e9;for(let i=i0;i<i1;i++){const q=G.y[i];if(q<a)a=q;if(q>b)b=q}x.moveTo(X+p+.5,m-Math.min(1,b)*k-.5);x.lineTo(X+p+.5,m-Math.max(-1,a)*k+.5)}}
   else{x.lineWidth=Math.max(1.3,fs*.11);const i0=Math.max(0,Math.floor(v[0]*FSM)-1),i1=Math.min(G.n-1,Math.ceil(v[1]*FSM)+1);for(let i=i0;i<=i1;i++){const px=f(i/FSM),py=m-cl(G.y[i],-1,1)*k;if(i===i0)x.moveTo(px,py);else x.lineTo(px,py)}}x.stroke()}
- if(G.ct!==null&&G.y&&!D.rec){const d=cl(Math.ceil(-Math.log10((v[1]-v[0])/500)),2,4);cursor(x,f(G.ct),X,Y,W,H,fs,'t = '+es(G.ct,d)+' s')}x.restore();borde(x,X,Y,W,H,fs)}
+ if(G.ct!==null&&G.y&&!D.viv){const d=cl(Math.ceil(-Math.log10((v[1]-v[0])/500)),2,4);cursor(x,f(G.ct),X,Y,W,H,fs,'t = '+es(G.ct,d)+' s')}x.restore();borde(x,X,Y,W,H,fs)}
 function pintaF(x,X,Y,W,H,fs,big){const v=G.vf,f=marco(x,X,Y,W,H,v,fs,'f (Hz)');x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();const ok=G.sp&&G.am>.012;
  if(G.sp){const k=H*(big?.66:.80)/Math.max(G.am,.012),i0=Math.max(0,Math.floor(v[0]/DF)-1),i1=Math.min(NF,Math.ceil(v[1]/DF)+1);x.beginPath();for(let i=i0;i<=i1;i++){const px=f(i*DF),py=Y+H-G.sp[i]*k;if(i===i0)x.moveTo(px,py);else x.lineTo(px,py)}x.strokeStyle=CS.l;x.lineWidth=Math.max(1.3,fs*.11);x.lineJoin='round';x.stroke();x.lineTo(f(i1*DF),Y+H);x.lineTo(f(i0*DF),Y+H);x.fillStyle='rgba(31,111,208,.14)';x.fill()}
  if(G.cf!==null&&ok)cursor(x,f(G.cf),X,Y,W,H,fs,'f = '+es(G.cf,1)+' Hz');x.restore();
- if(big){x.textBaseline='top';x.textAlign='right';x.fillStyle=ok?CS.ink:CS.ax;x.font='700 '+big+'px '+FONT;x.fillText(D.rec?'Midiendo…':ok?'Máximo: '+es(G.fm,1)+' Hz':G.sp?'Señal muy débil':'Golpea el diapasón',X+W-fs*.6,Y+fs*.45)}borde(x,X,Y,W,H,fs)}
+ if(big){x.textBaseline='top';x.textAlign='right';x.fillStyle=ok&&!(D.viv&&D.tg<GEN)?CS.ink:CS.ax;x.font='700 '+big+'px '+FONT;x.fillText(ok?'Máximo: '+es(G.fm,1)+' Hz':G.sp?'Señal muy débil':D.viv?'':'Golpea el diapasón',X+W-fs*.6,Y+fs*.45)}borde(x,X,Y,W,H,fs)}
 // la pantalla del portátil
-function pantalla(){const x=PCX;x.fillStyle='#eef1f5';x.fillRect(0,0,PW,PH);x.fillStyle='#24384f';x.fillRect(0,0,PW,58);x.fillStyle='#fff';x.font='600 32px '+FONT;x.textAlign='left';x.textBaseline='middle';x.fillText('Analizador de sonido',26,31);if(D.rec){x.fillStyle='#ff4a3d';x.beginPath();x.arc(PW-40,29,13,0,7);x.fill()}
+function pantalla(){const x=PCX;x.fillStyle='#eef1f5';x.fillRect(0,0,PW,PH);x.fillStyle='#24384f';x.fillRect(0,0,PW,58);x.fillStyle='#fff';x.font='600 32px '+FONT;x.textAlign='left';x.textBaseline='middle';x.fillText('Analizador de sonido',26,31);{const t=D.rec?'Grabando…':D.viv?'En directo':G.gr?'Grabada':'';if(t){x.textAlign='right';x.fillText(t,PW-26,31);x.fillStyle=D.viv&&!D.rec?'#35d06a':'#ff4a3d';x.beginPath();x.arc(PW-46-x.measureText(t).width,30,11,0,7);x.fill()}}
  pintaT(x,28,82,PW-56,282,35);pintaF(x,28,430,PW-56,300,35,66);PCM.needsUpdate=true}
 
 /* ================= el sonido ================= */
@@ -1017,13 +1022,13 @@ function pose(k,th){const f=pieD(k),o=v(TALL),h=V3(f.x+f.s*(f.R+HMZ),f.y+f.L*.72
 function golpea(k){SON.abre();if(k!=='S'&&!S.t)k='S';if(k==='S'&&S.t)k='A';if(D.seg.some(s=>s.k===k&&s.hit))return;const last=D.seg.length?D.seg.findIndex(s=>s.fin):-1;if(last>=0)D.seg.length=last;else if(!D.seg.length)D.from={p:MAZ.position.clone(),q:MAZ.quaternion.clone()};
  D.seg.push({k,to:()=>pose(k,.48),d:.36,h:.05},{k,to:()=>pose(k,0),d:.085,acc:true,hit:true},{k,to:()=>pose(k,.40),d:.12,dec:true},{fin:true,to:enMesa,d:.42,h:.04});invalidate()}
 function mazo(dt){if(!D.seg.length)return false;D.lt+=dt;D.tb=(D.tb||0)+dt;if(D.tb>.24&&window.__draw!==false){D.tb=0;liveReq()}for(;;){const s=D.seg[0];if(!s)return true;if(D.lt<s.d){const u=D.lt/s.d,e=s.acc?u*u:s.dec?1-(1-u)*(1-u):ease(u),t=s.to();MAZ.position.copy(D.from.p).lerp(t.p,e);if(s.h)MAZ.position.y+=s.h*Math.sin(Math.PI*e);MAZ.quaternion.copy(D.from.q).slerp(t.q,e);return true}
-  D.lt-=s.d;const t=s.to();MAZ.position.copy(t.p);MAZ.quaternion.copy(t.q);D.from=t;if(s.hit){toque(s.k);graba()}D.seg.shift();if(!D.seg.length){D.lt=0;BAKE.request();return true}}}
+  D.lt-=s.d;const t=s.to();MAZ.position.copy(t.p);MAZ.quaternion.copy(t.q);D.from=t;if(s.hit){toque(s.k);directo()}D.seg.shift();if(!D.seg.length){D.lt=0;BAKE.request();return true}}}
 
 /* ================= paso del tiempo ================= */
 const VIS=.0011; // desplazamiento que se dibuja en los extremos justo después del golpe (m)
 function paso(dt){if(dt<=0)return true;D.t+=dt;let mv=mazo(dt);
  if(D.mv){D.mv=Math.max(0,D.mv-dt/.75);mv=true;if(!D.mv)BAKE.request()}
- if(D.rec){const n=Math.min(NSM-G.n,Math.max(1,Math.round(dt*FSM)));muestras(G.y,G.n,n);G.n+=n;G.dirty=true;mv=true;if(G.n>=NSM){D.rec=false;espectro();sig()}else if(G.n-(G.ns||0)>1400){G.ns=G.n;espectro(G.n)}}
+ D.tg+=dt;if(D.viv){entra(dt);mv=true}
  else if(!AUGON){const n=Math.max(1,Math.ceil(dt/.004));for(let i=0;i<n;i++)osc(dt/n);D.c*=Math.exp(-dt/.09)}
  if(AUGON){D.sl+=dt*2*Math.PI*.55;D.sb+=dt*2*Math.PI*.55*fB()/fA();mv=true}
  if(amp(D.a)>.004||amp(D.b)>.004)mv=true;else if(!AUGON){D.a=[0,0];D.b=[0,0]}SON.sigue();wSync();return mv}
@@ -1032,13 +1037,13 @@ function wSync(){const o=v(TALL),t=S.t;GP.visible=!t;GG.visible=!!t;
  for(let i=0;i<NS;i++){const q=DP[i],g=q.G;if(g.userData.fix)continue;const u=D.mv?1-D.mv:1,E=V3(0,YS,0),A=WR[i].clone().add(GBA.position);if(i===D.cur){const s=cl((u-.30)/.70,0,1),e=ease(s);g.position.copy(A).lerp(E,e);g.position.y+=.115*Math.sin(Math.PI*e);g.position.z+=.03*Math.sin(Math.PI*e)}else if(D.mv&&i===D.oi){const s=cl(u/.70,0,1),e=ease(s);g.position.copy(E).lerp(A,e);g.position.y+=.115*Math.sin(Math.PI*e);g.position.z+=.03*Math.sin(Math.PI*e)}else g.position.copy(A);
   const A0=!t&&i===D.cur?amp(D.a):0;q.set(AUGON?.0052*Math.min(1,A0)*Math.cos(D.sl):A0*VIS,AUGON)}
  for(const i of[0,1]){const z=t?amp(i?D.b:D.a):0;DG[i].set(AUGON?.0066*Math.min(1,z)*Math.cos(i?D.sb:D.sl):z*VIS*1.2,AUGON);AIR[i].g.visible=AUGON&&!!t;if(AIR[i].g.visible)AIR[i].set(.0125*Math.min(1,z)*Math.cos(i?D.sb:D.sl))}
- const pb=PB(o);PES.position.set(pb[0]+XPB-DG[1].u.value.x*flex(S.w)*(AUGON?1:0),YG+S.w*LAB.La,pb[1]);if(G.dirty&&(!D.rec||D.t-(D.tp||0)>.07||D.t<(D.tp||0))){D.tp=D.t;pantalla();G.dirty=false;if(WIN===PAN)PAN.sucio=true}}
+ const pb=PB(o);PES.position.set(pb[0]+XPB-DG[1].u.value.x*flex(S.w)*(AUGON?1:0),YG+S.w*LAB.La,pb[1]);if(G.dirty&&(!D.viv||D.t-(D.tp||0)>.06||D.t<(D.tp||0))){D.tp=D.t;pantalla();G.dirty=false;if(WIN===PAN)PAN.sucio=true}}
 const sig=()=>{mcSync();invalidate()};
 const FND=()=>{for(let i=0;i<NS;i++){DP[i].G.scale.set(LAB.b/BS,LAB.L[i]/LS[i],1);DP[i].u.value.y=LS[i];}for(const q of DG)q.G.scale.set(LAB.bl/.0080,LAB.La/LAl,1)};
 function diap(i){if(S.t||i===S.i)return;S.i=i;D.oi=D.cur;D.cur=i;D.mv=1;D.a=[0,0];D.c=0;borra();calUb();sig()}
-function pestana(t){if(t===S.t)return;S.t=t;D.a=[0,0];D.b=[0,0];D.c=0;D.fj=1;D.mv=0;D.seg.length=0;D.lt=0;D.rec=false;coloca();deEntrada();if(AUGON)augSync(true);calUb();DESK.pts=null;wSync();SC.updateMatrixWorld(true);BAKE.request();sig()}
+function pestana(t){if(t===S.t)return;S.t=t;D.a=[0,0];D.b=[0,0];D.c=0;D.fj=1;D.mv=0;D.seg.length=0;D.lt=0;coloca();deEntrada();if(AUGON)augSync(true);calUb();DESK.pts=null;wSync();SC.updateMatrixWorld(true);BAKE.request();sig()}
 function setW(x){x=cl(x,.12,.965);if(x===S.w)return;S.w=x;wSync();liveReq();sig()}
-function applyState(){D.cur=D.oi=S.i;D.mv=0;D.a=[0,0];D.b=[0,0];D.seg.length=0;D.rec=false;D.fj=1;FND();deEntrada();coloca();calUb();sndUI();wSync();invalidate()}
+function applyState(){D.cur=D.oi=S.i;D.mv=0;D.a=[0,0];D.b=[0,0];D.seg.length=0;D.fj=1;FND();deEntrada();coloca();calUb();sndUI();wSync();invalidate()}
 function reinicio(){const m=S.mu;S=initState();S.mu=m;applyState();SC.updateMatrixWorld(true);DESK.pts=null;BAKE.request();mcSync()}
 function sesLoad(s,x,f){const nu=(q,a,b)=>typeof q==='number'&&q>a&&q<b;if(!(nu(x.E,18e10,21e10)&&nu(x.b,.0038,.0042)&&nu(x.EL,70e9,76e9)&&nu(x.bl,.0078,.0082)&&nu(x.La,.11,.13)&&nu(x.fa,439,441)&&nu(x.db,-1,1)&&nu(x.mu,.1,.4)&&Array.isArray(x.L)&&x.L.length===NS&&x.L.every((q,i)=>Math.abs(q/LS[i]-1)<.05)))return;LAB=x;S={t:s.t?1:0,i:Math.round(f('i',0,NS-1,2)),w:f('w',.12,.965,.45),q:f('q',LAB.b*1000,40,12),mu:s.mu?1:0}}
 
@@ -1074,32 +1079,32 @@ const V=visor($('.cw .zi'),{w:112,h:88,cx:22,cy:12,lim:[-70,190,-90,70],zm:14,hi
 zoomable($('.cw .vnz'),invalidate);
 
 /* ================= ventana de medida: la pantalla del ordenador ================= */
-var PAN=ventana({title:'La pantalla del ordenador',cls:'pw',html:'<div class="pg"><figure><figcaption>Señal del micrófono</figcaption><canvas class="pt" role="img" aria-label="Señal del micrófono en función del tiempo"></canvas></figure><figure><figcaption>Espectro <b class="fm"></b></figcaption><canvas class="pf" role="img" aria-label="Espectro de la señal: amplitud en función de la frecuencia"></canvas></figure></div>',open(){PAN.sucio=true;sig()},resize(){PAN.sucio=true},draw(){if(!PAN.sucio)return;PAN.sucio=false;const t=D.rec?'Midiendo…':G.sp?(G.am>.012?'Máximo: '+es(G.fm,1)+' Hz':'Señal muy débil'):'Golpea el diapasón',e=$('.pw .fm');if(e.textContent!==t)e.textContent=t;for(const [c,f] of[['.pt',pintaT],['.pf',pintaF]]){const q=$('.pw '+c),r=Math.min(2.5,window.devicePixelRatio||1),w=q.clientWidth,h=q.clientHeight;if(w<30||h<30)continue;if(q.width!==Math.round(w*r)||q.height!==Math.round(h*r)){q.width=Math.round(w*r);q.height=Math.round(h*r)}const x=q.getContext('2d'),fs=Math.round((PM()?13:15)*r);x.clearRect(0,0,q.width,q.height);const m=Math.ceil(r);f(x,m,m,q.width-2*m,q.height-2*m-fs*1.55,fs)}}});
+var PAN=ventana({title:'La pantalla del ordenador',cls:'pw',html:'<div class="pg"><figure><figcaption>Señal del micrófono</figcaption><canvas class="pt" role="img" aria-label="Señal del micrófono en función del tiempo"></canvas></figure><figure><figcaption>Espectro <b class="fm"></b></figcaption><canvas class="pf" role="img" aria-label="Espectro de la señal: amplitud en función de la frecuencia"></canvas></figure></div>',open(){PAN.sucio=true;sig()},resize(){PAN.sucio=true},draw(){if(!PAN.sucio)return;PAN.sucio=false;const t=(D.rec?'Grabando… ':'')+(G.sp?(G.am>.012?'Máximo: '+es(G.fm,1)+' Hz':'Señal muy débil'):D.viv?'':'Golpea el diapasón'),e=$('.pw .fm');if(e.textContent!==t)e.textContent=t;for(const [c,f] of[['.pt',pintaT],['.pf',pintaF]]){const q=$('.pw '+c),r=Math.min(2.5,window.devicePixelRatio||1),w=q.clientWidth,h=q.clientHeight;if(w<30||h<30)continue;if(q.width!==Math.round(w*r)||q.height!==Math.round(h*r)){q.width=Math.round(w*r);q.height=Math.round(h*r)}const x=q.getContext('2d'),fs=Math.round((PM()?13:15)*r);x.clearRect(0,0,q.width,q.height);const m=Math.ceil(r);f(x,m,m,q.width-2*m,q.height-2*m-fs*1.55,fs)}}});
 // rueda o dos dedos amplían donde está el puntero; al arrastrar se desplaza; un toque pone el cursor rojo, que también se arrastra
 function plano(q,k,L,mn){const P=new Map(),X=e=>{const r=q.getBoundingClientRect(),w=G[k];return w[0]+(e-r.left)/r.width*(w[1]-w[0])},ck=k==='vt'?'ct':'cf',red=()=>{G.dirty=true;PAN.sucio=true;wSync();sig()},lim=(a,s)=>{s=cl(s,mn,L[1]-L[0]);a=cl(a,L[0],L[1]-s);G[k]=[a,a+s];red()},snap=x=>k==='vf'?cl(Math.round(x/DF)*DF,L[0],L[1]):cl(x,L[0],L[1]),px=()=>(G[k][1]-G[k][0])/q.clientWidth;q.style.touchAction='none';let dr=null,d0=0,m0=0;
  G['z'+k]=(f,c)=>{const w=G[k],s=(w[1]-w[0])*f;c=c??(w[0]+w[1])/2;lim(c-(c-w[0])*cl(s,mn,L[1]-L[0])/(w[1]-w[0]),s)};
  q.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();G['z'+k](Math.exp(e.deltaY*(e.ctrlKey?.01:.0015)),X(e.clientX))},{passive:false});const two=()=>{const p=[...P.values()];return [Math.abs(p[0]-p[1])||1,(p[0]+p[1])/2]};
  q.addEventListener('pointerdown',e=>{e.stopPropagation();try{q.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,e.clientX);if(P.size===2){[d0,m0]=two();dr=null;return}const c=G[ck];dr={x:e.clientX,a:G[k][0],cur:c!==null&&Math.abs(X(e.clientX)-c)<px()*(e.pointerType==='touch'?22:9),mv:false}});
  q.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)){const c=G[ck];q.style.cursor=c!==null&&Math.abs(X(e.clientX)-c)<px()*9?'ew-resize':'crosshair';return}P.set(e.pointerId,e.clientX);if(P.size>=2){const [d,m]=two();const c=X(m0);G['z'+k](d0/d,c);const w=G[k];lim(w[0]-(m-m0)*px(),w[1]-w[0]);d0=d;m0=m;return}if(!dr)return;if(Math.abs(e.clientX-dr.x)>4)dr.mv=true;if(!dr.mv)return;if(dr.cur){G[ck]=snap(cl(X(e.clientX),...G[k]));red()}else lim(dr.a-(e.clientX-dr.x)*px(),G[k][1]-G[k][0])});
- const up=e=>{P.delete(e.pointerId);if(dr&&!dr.mv&&e.type==='pointerup'&&P.size===0){G[ck]=snap(X(e.clientX));red()}if(P.size===0)dr=null};q.addEventListener('pointerup',up);q.addEventListener('pointercancel',up);q.addEventListener('dblclick',e=>e.stopPropagation())}
+ const up=e=>{P.delete(e.pointerId);if(dr&&!dr.mv&&e.type==='pointerup'&&P.size===0){if(k==='vt'&&D.viv)fija();G[ck]=snap(X(e.clientX));red()}if(P.size===0)dr=null};q.addEventListener('pointerup',up);q.addEventListener('pointercancel',up);q.addEventListener('dblclick',e=>e.stopPropagation())}
 plano($('.pw .pt'),'vt',[0,2],.008);plano($('.pw .pf'),'vf',[0,FMX],10);
 
 /* ================= cámara lenta: las barras se doblan en sentidos opuestos y el aire de la caja entra y sale ================= */
-function augSync(on){for(const m of[mTop,mLad,mInt]){m.transparent=on;m.opacity=on?.30:1;m.depthWrite=!on;m.needsUpdate=true}if(on){if(amp(D.a)<.25&&(S.t?amp(D.b)<.25:true)){D.a=[1,0];if(S.t)D.b=[1,0];D.sl=D.sb=0}}else if(!D.rec&&amp(D.a)===1){D.a=[0,0];D.b=[0,0]}SON.sigue();wSync()}
+function augSync(on){for(const m of[mTop,mLad,mInt]){m.transparent=on;m.opacity=on?.30:1;m.depthWrite=!on;m.needsUpdate=true}if(on){if(amp(D.a)<.25&&(S.t?amp(D.b)<.25:true)){D.a=[1,0];if(S.t)D.b=[1,0];D.sl=D.sb=0}}else if(!D.viv&&amp(D.a)===1){D.a=[0,0];D.b=[0,0]}SON.sigue();wSync()}
 
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',en=()=>MED.on||PAN.on;
 const RT=mcTabs([[0,'7 pequeños'],[1,'2 grandes']],()=>S.t,t=>pestana(t),'Diapasones');
 const R7=mcTabs(DP.map((d,i)=>[i,String(i+1)]),()=>S.i,i=>{HL.show('p'+i);diap(i)},'Diapasón que se mide');R7.classList.add('r7');
 const SL=mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:3,b:30,s:.05,f:.05,g:()=>S.q,w:setQ}:PAN.on?{l:()=>'Zoom',n:'Zoom del tiempo',a:0,b:100,s:1,f:4,g:()=>Math.log(2/(G.vt[1]-G.vt[0]))/Math.log(2/.008)*100,w:x=>{const s=2*Math.pow(.004,x/100),w=G.vt,c=G.ct!==null&&G.ct>w[0]&&G.ct<w[1]?G.ct:(w[0]+w[1])/2;G.zvt(s/(w[1]-w[0]),c)}}:S.t?{l:()=>'Pesa',n:'Altura de la pesa en la barra',a:12,b:96.5,s:.5,f:.5,g:()=>S.w*100,w:x=>setW(x/100),hl:'pes'}:null).parentNode;SL.classList.add('rsl');
-const AC=[{h:()=>S.t?'<span>Golpear A</span>':'<span>Golpear</span>',on:()=>golpea(S.t?'A':'S'),go:true},{h:()=>'<span>Golpear B</span>',on:()=>golpea('B'),go:true}];const RA=mcActs(AC);RA.classList.add('gol');
+const AC=[{h:()=>S.t?'<span>Golpear A</span>':'<span>Golpear</span>',on:()=>golpea(S.t?'A':'S'),go:true},{h:()=>'<span>Golpear B</span>',on:()=>golpea('B'),go:true},{h:()=>'<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><circle cx="5.500" cy="5.500" r="4.600" fill="#d2352b"/></svg><span>Grabar</span>',on:graba,off:()=>!D.viv||D.rec}];const RA=mcActs(AC);RA.classList.add('gol');
 const AB=[{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>b</i></span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>PAN.on?IB+'<span>Ver el montaje</span>':'<span>Pantalla</span>',on:()=>PAN.on?PAN.hide():PAN.show()}],RB=mcActs(AB);
 const vis=(e,on)=>{const d=on?'':'none';if(e._d!==d){e._d=d;e.style.display=d}};
 MC.push(()=>{const w=en();vis(RT,!w);vis(R7,!w&&!S.t);vis(SL,w||!!S.t);vis(RA,!MED.on);vis(AC[1].el.parentNode,!!S.t);vis(AB[0].el.parentNode,!PAN.on);vis(AB[1].el.parentNode,!MED.on)});
 function sndUI(){const b=$('#sndBtn');b.classList.toggle('mudo',!!S.mu);b.setAttribute('aria-pressed',!S.mu);b.title=S.mu?'Activar el sonido':'Quitar el sonido';b.setAttribute('aria-label',b.title)}
 $('#sndBtn').onclick=()=>{S.mu=S.mu?0:1;SON.abre();SON.sigue();sndUI()};
 FONTS.push(()=>{G.dirty=true;wSync()});
-const API={D,G,MED,PAN,V,golpea,graba,pestana,diap,setW,setQ,setAug,fS,fA,fB,amp,DP,DG,yF,LF,RGG,GF,MAZ,YS,YG,GBA,PB:()=>PB(v(TALL)),EN:(x,z)=>EN(v(TALL),x,z),toque,muestras,espectro,wSync};
+const API={D,G,MED,PAN,V,golpea,graba,directo,pestana,diap,setW,setQ,setAug,fS,fA,fB,amp,DP,DG,yF,LF,RGG,GF,MAZ,YS,YG,GBA,PB:()=>PB(v(TALL)),EN:(x,z)=>EN(v(TALL),x,z),toque,muestras,espectro,wSync};
 
 /* ================= arranque ================= */
 TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();invalidate();
