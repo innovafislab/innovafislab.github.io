@@ -409,7 +409,7 @@ const AZ=MX(0,0,0,Math.PI/2),AXX=MX(0,0,0,0,0,-Math.PI/2),mul=(...a)=>a.reduce((
 const cyl=(r,y0,y1,f=.0004,n=24,o)=>lathe([[0,y0],[r,y0],[r,y1],[0,y1]],f,n,o),ring=(ri,ro,y0,y1,f=.0004,n=48,o={})=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n,Object.assign({cl:true},o));
 class Path3 extends THREE.CatmullRomCurve3{constructor(p){super(p.map(q=>V3(...q)),false,'centripetal')}}
 const tube=(p,r,n=80,k=10)=>new THREE.TubeGeometry(new Path3(p),n,r,k,false);
-const TALL0=()=>box.clientHeight>box.clientWidth;let TALL=TALL0(); // pantalla más alta que ancha (móvil en vertical)
+const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0);let TALL=TALL0(); // pantalla más alta que ancha (móvil en vertical)
 const DEG=Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ================= cifras y escalas dibujadas en la propia superficie (nítidas a cualquier distancia) ================= */
@@ -540,6 +540,7 @@ function edgeBox(par,w,h,d,c,m,t=.0007,ord=3){const L=[],a=[-1,1],add=(x,y,z,l,k
 const edgeMat=(o={})=>glassMat(Object.assign({col:'#55686e',a:.42,e:.35,k:.5},o));
 // líquido. o.cyl: recipiente cilíndrico (radio uB.x); si no, caja (semilados uB.x en x, uB.z en z); uB.y: fondo; uB.w: hasta dónde sube la envolvente
 // o.ob: GLSL de «float obH(vec3 p, vec3 d)», distancia a un objeto que está dentro del líquido (o -1 si el rayo no lo toca): donde lo toca se ve el objeto, ya desplazado por la refracción
+// o.obW: cómo es ese objeto, para no verlo dos veces (true, esfera uOb; 'cil', cilindros verticales uOc[nOb]: x, z, radio y altura de su extremo de arriba)
 // o.dif: el fondo no hace de espejo: se ve la mesa a través de él
 // o.h: GLSL de «float hs(vec2 q)», la altura de la superficie en cada punto; o.head: uniformes propios; col: color de la luz que deja pasar 1 cm de líquido; sc: [color que devuelve, por metro]
 function liquidMat(o){const s=new THREE.Color(o.col||'#c7e4f5'),sg=[s.r,s.g,s.b].map(v=>-Math.log(Math.pow(v,2.2))/(o.per||.01));
@@ -548,7 +549,7 @@ function liquidMat(o){const s=new THREE.Color(o.col||'#c7e4f5'),sg=[s.r,s.g,s.b]
 ${o.head||''}
 ${o.h||'uniform float uHl;float hs(vec2 q){return uHl;}'}
 ${o.ob?'float obH(vec3 p,vec3 d){'+o.ob+'}':''}
-${o.obW?'// fondo sin el objeto sumergido: si en la imagen ya dibujada ese punto lo tapa el objeto, se toma el fondo justo al lado de su contorno\nvec3 bgO(vec3 p,vec3 d,float L){if(d.y<-1e-4&&p.y>0.)L=min(L,p.y/-d.y);vec4 O=vec4((uMM*vec4(uOb.xyz,1.)).xyz,uOb.w*1.05);vec3 x=p+d*L,e=uOr>.5?x-uVd:uCm,v=x-e;float D=length(v);v/=D;float s=dot(O.xyz-e,v);vec3 r=e+v*s-O.xyz;float l=length(r);if(l<O.w&&s<D)x+=r/max(l,1e-6)*(O.w-l)*(uOr>.5?1.:D/max(s,1e-3));return bgAt(x,vec3(0.,1.,0.),0.);}':''}
+${o.obW==='cil'?'vec3 bgC(vec3 x,vec3 e,vec3 O,float y0){float y=(x.y+e.y)*.5;vec2 v=x.xz-e.xz;float R=O.z*1.08,D=length(v);v/=max(D,1e-6);float s=dot(O.xy-e.xz,v);if(mix(e.y,x.y,clamp(s/max(D,1e-6),0.,1.))>y0)return x;vec2 r=e.xz+v*s-O.xy;float l=length(r);if(l<R&&s<D)x.xz+=r/max(l,1e-6)*(R-l)*(uOr>.5?1.:D/max(s,1e-3));return x;}\nvec3 bgO(vec3 p,vec3 d,float L){if(d.y<-1e-4&&p.y>0.)L=min(L,p.y/-d.y);vec3 x=p+d*L,e=uOr>.5?x-uVd:uCm;for(int i=0;i<'+(o.nOb||1)+';i++){vec4 O=uOc[i];x=bgC(x,e,vec3((uMM*vec4(O.x,0.,O.y,1.)).xz,O.z),O.w);}return bgAt(x,vec3(0.,1.,0.),0.);}':o.obW?'// fondo sin el objeto sumergido: si en la imagen ya dibujada ese punto lo tapa el objeto, se toma el fondo justo al lado de su contorno\nvec3 bgO(vec3 p,vec3 d,float L){if(d.y<-1e-4&&p.y>0.)L=min(L,p.y/-d.y);vec4 O=vec4((uMM*vec4(uOb.xyz,1.)).xyz,uOb.w*1.05);vec3 x=p+d*L,e=uOr>.5?x-uVd:uCm,v=x-e;float D=length(v);v/=D;float s=dot(O.xyz-e,v);vec3 r=e+v*s-O.xyz;float l=length(r);if(l<O.w&&s<D)x+=r/max(l,1e-6)*(O.w-l)*(uOr>.5?1.:D/max(s,1e-3));return bgAt(x,vec3(0.,1.,0.),0.);}':''}
 // salida del recipiente desde dentro: distancia y normal hacia fuera
 float xit(vec3 p,vec3 d,out vec3 n){float t=1e3;n=vec3(0.,1.,0.);
 ${o.cyl?'float a=dot(d.xz,d.xz),b=dot(p.xz,d.xz),c=dot(p.xz,p.xz)-uB.x*uB.x;if(a>1e-8){t=(-b+sqrt(max(b*b-a*c,0.)))/a;vec2 q=(p.xz+t*d.xz)/uB.x;n=vec3(q.x,0.,q.y);}':
@@ -571,10 +572,11 @@ const liquidMesh=(par,g,m)=>{const q=wetMesh(par,g,m,1);q.onBeforeRender=()=>m.u
 // dibuja una vista completa en el rectángulo q (px de la página, desde arriba a la izquierda; sin él, toda la escena): lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk)
 const _db=new THREE.Vector2();
 function drawView(cam,q,mk=1,wk=64){const H=box.clientHeight,pr=R3.getPixelRatio();if(q){const y=H-q.y-q.h;R3.setViewport(q.x,y,q.w,q.h);R3.setScissor(q.x,y,q.w,q.h)}
+ cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
  const L0=cam.layers.mask;cam.layers.mask=mk;R3.render(SC,cam);
  if(WET.n){R3.getDrawingBufferSize(_db);const X=q?Math.floor(q.x*pr):0,Y=q?Math.floor((H-q.y-q.h)*pr):0,w=q?Math.floor(q.w*pr):_db.x,h=q?Math.floor(q.h*pr):_db.y;let T=q?WET.t2:WET.t1;
   if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=new THREE.DataTexture(null,w,h,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;if(q)WET.t2=T;else WET.t1=T}
-  _db.set(X,Y);R3.copyFramebufferToTexture(_db,T);WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
+  _db.set(X,Y);R3.copyFramebufferToTexture(_db,T);WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
   const bg=SC.background,ac=R3.autoClear;SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg;R3.autoClear=ac}
  cam.layers.mask=L0}
 
@@ -746,13 +748,15 @@ function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setPr
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // el panel de mandos puede ir arriba o abajo, a la derecha: se queda el sitio que deja el montaje más grande
 function fitV0(){const v=V0();let best=null,bp=false;
- for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
+ for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa())continue;const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
  mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // una disposición para pantallas apaisadas y otra para el móvil en vertical: si la ventana pasa de una forma a la otra, el montaje se recoloca y la vista de partida se vuelve a calcular
 let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;relayout()}}if(!touched&&CAM.aspect)camReset()}).observe(box);
+// en pantallas estrechas, abajo a la derecha el panel de mandos taparía las ventanas de lectura: ahí no vale
+function pisa(){const a=mcBox.getBoundingClientRect();return PINS.some(p=>{if(!p.el.offsetParent)return false;const b=p.el.getBoundingClientRect();return b.right+6>a.left&&b.left<a.right&&b.bottom>a.top&&b.top<a.bottom})}
 function relayout(){layout();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=null;if(BAKE.done)BAKE.request();invalidate()}
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=cl(TG.x,-1.4,1.4);TG.y=cl(TG.y,-.25,1.2);TG.z=cl(TG.z,-1.3,.9);invalidate()}
@@ -814,7 +818,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidde
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
-function pick(e){setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
+function pick(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
 const PL=new THREE.Plane(),PQ=V3();
 const planePt=(n,p)=>{PL.setFromNormalAndCoplanarPoint(n,p);return ray.ray.intersectPlane(PL,PQ)?PQ.clone():null};
 let ruedaT=0,ruedaG=1,ruedaS=0;function ruedaGan(e,k,g=1.3,mx=32){const s=Math.sign(k),dt=e.timeStamp-ruedaT;ruedaG=(dt<350&&s===ruedaS)?Math.min(mx,ruedaG*g):1;ruedaT=e.timeStamp;ruedaS=s;return ruedaG}
