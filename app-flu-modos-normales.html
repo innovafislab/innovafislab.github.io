@@ -709,11 +709,11 @@ function cuerda(par,o){const n=o.n||240,r=o.r,G=new THREE.Group();par.add(G);con
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aT',new THREE.BufferAttribute(T,1));g.setAttribute('aA',new THREE.BufferAttribute(A,1));g.setIndex(I);
  const mt=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{uC:{value:new THREE.Color(o.col)}},vertexShader:'attribute float aT,aA;varying float vT,vA;void main(){vT=aT;vA=aA;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying float vT,vA;uniform vec3 uC;void main(){float q=clamp(1.-vT*vT,0.,1.),a=(.20+.21/sqrt(q+.018))*sqrt(clamp(.010/(vA+.004),.25,1.));a=mix(1.,clamp(a,0.,.92),smoothstep(.0003,.0026,vA));gl_FragColor=vec4(uC,a);}'}),E=new THREE.Mesh(g,mt);E.frustumCulled=false;E.userData.noFit=true;E.renderOrder=6;G.add(E);
- const k=7,Q=new Float32Array((n+1)*k*3),N=new Float32Array((n+1)*k*3),J=[];for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*k+j,b=i*k+(j+1)%k;J.push(a,a+k,b,b,a+k,b+k)}
+ const k=7,Q=new Float32Array((n+1)*k*3),N=new Float32Array((n+1)*k*3),J=[];for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*k+j,b=i*k+(j+1)%k;J.push(a,b,a+k,b,b+k,a+k)}
  const tb=c=>{const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.BufferAttribute(Q.slice(),3));h.setAttribute('normal',new THREE.BufferAttribute(N.slice(),3));h.setIndex(J);const q=new THREE.Mesh(h,c);q.frustumCulled=false;q.userData.noFit=true;G.add(q);
   q.pon=(x0,x1,y0,Y,rr=r)=>{const p=h.attributes.position.array,u=h.attributes.normal.array,dx=(x1-x0)/n;for(let i=0;i<=n;i++){const s=((Y[Math.min(n,i+1)]||0)-(Y[Math.max(0,i-1)]||0))/(dx*(i===0||i===n?1:2)),l=Math.hypot(1,s),nx=-s/l,ny=1/l;for(let j=0;j<k;j++){const f=j/k*6.28319,c=Math.cos(f),e=Math.sin(f),o=(i*k+j)*3;u[o]=nx*c;u[o+1]=ny*c;u[o+2]=e;p[o]=x0+dx*i+rr*nx*c;p[o+1]=y0+(Y[i]||0)+rr*ny*c;p[o+2]=rr*e}}h.attributes.position.needsUpdate=h.attributes.normal.needsUpdate=true};return q};
  const TB=tb(new THREE.MeshStandardMaterial({color:lin(o.col),roughness:o.ro??.55,metalness:o.me??0,envMapIntensity:.9,emissive:lin(o.me?'#000000':o.col),emissiveIntensity:.45})),Z=new Float32Array(n+1);
- return {G,n,E,T:TB,tb,env(x0,x1,y0,Am){const dx=(x1-x0)/n;let mx=0;for(let i=0;i<=n;i++){const a=Am[i];if(a>mx)mx=a;for(let j=0;j<m;j++){const o=i*m+j;P[3*o]=x0+dx*i;P[3*o+1]=y0+T[o]*(a+r);P[3*o+2]=0;A[o]=a}}g.attributes.position.needsUpdate=g.attributes.aA.needsUpdate=true;E.visible=mx>.00025;TB.visible=!E.visible;if(TB.visible)TB.pon(x0,x1,y0,Z)},ins(x0,x1,y0,Y){E.visible=false;TB.visible=true;TB.pon(x0,x1,y0,Y)}}}
+ return {G,n,E,T:TB,tb,env(x0,x1,y0,Am,sue){const dx=(x1-x0)/n;let mx=0;for(let i=0;i<=n;i++){const a=Am[i];if(a>mx)mx=a;for(let j=0;j<m;j++){const o=i*m+j;P[3*o]=x0+dx*i;P[3*o+1]=y0+(sue?Math.max(T[o]*(a+r),sue(x1-x0-dx*i)-r):T[o]*(a+r));P[3*o+2]=0;A[o]=a}}g.attributes.position.needsUpdate=g.attributes.aA.needsUpdate=true;E.visible=mx>.00025;TB.visible=!E.visible;if(TB.visible)TB.pon(x0,x1,y0,Z)},ins(x0,x1,y0,Y){E.visible=false;TB.visible=true;TB.pon(x0,x1,y0,Y)}}}
 
 /* ================= el vibrador ================= */
 // YC: altura de la cuerda; XP: contacto de la cuerda con la polea; el vibrador se desplaza a lo largo de la mesa (grupo VIB, con el origen en su eje)
@@ -729,8 +729,9 @@ const YC=.1500,XP=.300,VIB=new THREE.Group();SC.add(VIB);const VBO=new Body(VIB)
 const EJE=new THREE.Group();VIB.add(EJE);const EJB=new Body(EJE);EJB.add(lathe([[0,.0600],[.0031,.0600],[.0031,YC+.0070],[.0025,YC+.0078],[0,YC+.0078]],.0004,26),M.ste).add(ring(.0031,.0052,YC-.0030,YC+.0030,.0006,30),M.nik).add(cyl(.0012,.0045,.0095,.0003,12),M.nik,mul(MX(0,YC,0),AZ));EJB.done();
 
 /* ================= la polea y la pesa ================= */
-const RPO=.0190,PXC=XP,PYC=YC-RPO-.0006,PSO=new Body(SC);barrelBase(PSO,PXC+.004,-.040,.4);rodV(PSO,PXC+.004,-.040,.046,PYC+.055,.0050);nuez(PSO,PXC+.004,PYC,-.040,-Math.PI/2);
-{PSO.add(cyl(.0030,-.060,.0080,.0005,18),M.ste,mul(MX(PXC,PYC,0),AZ));
+// ZPO: el pie queda detrás, lo bastante lejos para que la pesa cuelgue sin tocarlo
+const RPO=.0190,PXC=XP,PYC=YC-RPO-.0006,ZPO=-.080,PSO=new Body(SC);barrelBase(PSO,PXC+.004,ZPO,.4);rodV(PSO,PXC+.004,ZPO,.046,PYC+.055,.0050);nuez(PSO,PXC+.004,PYC,ZPO,-Math.PI/2);
+{PSO.add(cyl(.0030,ZPO-.020,.0080,.0005,18),M.ste,mul(MX(PXC,PYC,0),AZ));
  // pletina con la marca del centro de la polea: sobresale por encima de la cuerda
  const mk=mat('#e9eaea',.42,.1,{cloud:.2,scr:.2,id:'mrc',frag:'if(vON.z>.7){float x=abs(vOP.x*1000.-'+(PXC*1000).toFixed(3)+'),px=max(fwidth(x),1e-4);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.75,.07,.05),clamp((.22-x)/px+.5,0.,1.)*step('+(YC+.0028).toFixed(4)+',vOP.y));}'});PSO.add(rbox(.0110,RPO+.034,.0016,.0005,.01),mk,MX(PXC,PYC+(RPO+.034)/2-.0100,-.0068))}PSO.done();
 const POL=new Body(SC);POL.add(lathe([[.0032,-.0035],[RPO+.0022,-.0035],[RPO+.0024,-.0030],[RPO,0],[RPO+.0024,.0030],[RPO+.0022,.0035],[.0032,.0035]],.0003,72,{cl:true}),mat('#30343a',.40,0,{grain:.00001,gs:.02,id:'pol',frag:'if(abs(vON.z)>.7){vec2 q=(vOP.xy-vec2('+PXC.toFixed(4)+','+PYC.toFixed(4)+'))*1000.;float r=length(q),a=atan(q.y,q.x),k=abs(fract(a/6.28318*5.)-.5);if(r>6.5&&r<14.5&&k<.32)diffuseColor.rgb*=.35;}'}),mul(MX(PXC,PYC,0),AZ)).add(cyl(.0044,.0030,.0062,.0006,24),M.nik,mul(MX(PXC,PYC,0),AZ));POL.done();
@@ -739,7 +740,9 @@ const YPE=.0420,PEB=new Body(SC);{const x=PXC+RPO;PEB.add(lathe([[0,YPE],[.0078,
 /* ================= la cuerda ================= */
 const RCU=.00065,CCU='#e23a31',CU=cuerda(SC,{n:240,r:RCU,col:CCU});CU.G.position.y=YC;
 // de la polea a la pesa: da un cuarto de vuelta y baja
-const CU2=new Body(SC);{const p=[];for(let i=0;i<=10;i++){const a=Math.PI/2*(1-i/10);p.push([PXC+(RPO+.0006)*Math.cos(a),PYC+(RPO+.0006)*Math.sin(a),0])}p.push([PXC+RPO+.0006,PYC-.020,0],[PXC+RPO+.0004,YPE+.0230,0]);CU2.add(tube(p,RCU,60,7),mat(CCU,.55,0,{id:'cdr'}))}CU2.done();
+{const p=[],R=RPO+.0006;for(let i=0;i<=10;i++){const a=Math.PI/2*(1.04-1.04*i/10);p.push([PXC+R*Math.cos(a),PYC+R*Math.sin(a),0])}p.push([PXC+R,PYC-.020,0],[PXC+RPO+.0004,YPE+.0230,0]);const q=new THREE.Mesh(tube(p,RCU,60,7),CU.T.material);q.userData.noFit=true;SC.add(q)}
+// altura de la garganta de la polea a una distancia u de su punto más alto, contada desde la cuerda en reposo: por debajo no puede pasar
+const GAR=u=>{const R=RPO+.0006;return u<R?Math.sqrt(R*R-u*u)-R:-1};
 /* ================= el generador de funciones ================= */
 const GX=-.020,GZ=.150,GEN=new Body(SC),GF=.0720,GTX=(w,h,W,H,f,id)=>[new THREE.PlaneGeometry(w,h),mat('#ffffff',.6,0,{map:canvasTex(W,H,f),transparent:true,depthWrite:false,nocast:true,id,order:3})];
 const DSG=new Disp(520,150,(x,w,h,s)=>{x.fillStyle='#120506';x.fillRect(0,0,w,h);const [t,d]=s.split('|'),k=1.72,W=seg7W(t)*k,X=w-150-W;seg7Text(x,X,26,t,k,'#ff3a2e','rgba(255,60,50,.07)');x.fillStyle='#ff3a2e';const L=t.length,xs=[];let u=6;for(const c of t){if(c===','){u+=6;continue}xs.push(u);u+=38}const q=xs[xs.length-1-(+d)];if(q!==undefined)x.fillRect(X+(q-2)*k,130,30*k,6);x.fillStyle='#f2f4f5';x.font='600 46px '+FONT;x.textBaseline='alphabetic';x.fillText('Hz',w-138,112);x.strokeStyle='#f2f4f5';x.lineWidth=5;x.beginPath();for(let i=0;i<=24;i++){const a=i/24*2*Math.PI;x[i?'lineTo':'moveTo'](w-52+i*1.5,46-12*Math.sin(a))}x.stroke();x.fillStyle='#ff3a2e';x.beginPath();x.arc(w-66,46,5,0,7);x.fill()});FONTS.push(()=>{const s=DSG.s;DSG.s=null;if(s)DSG.set(s)});
@@ -835,7 +838,7 @@ function rectIn(el,br,b=0){const r=el.getBoundingClientRect();return {x:Math.rou
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;const hw=sx/2,hh=hw*q.h/q.w,a=o.near??.4,b=o.far??.4;OCAM.left=-hw;OCAM.right=hw;OCAM.top=hh;OCAM.bottom=-hh;OCAM.near=.001;OCAM.far=a+b;OCAM.up.copy(up);OCAM.position.copy(cen).addScaledVector(dir,-a);OCAM.lookAt(cen.clone().add(dir.clone().multiplyScalar(b||.1)));OCAM.updateProjectionMatrix();OCAM.updateMatrixWorld();
  const bg=SC.background,cb=WET.u.uCB.value.clone();SC.background=null;R3.setClearColor(o.bg||CLARO,1);WET.u.uCB.value.copy(o.bg||CLARO);const vy=box.clientHeight-q.y-q.h;R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;
- drawView(OCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;SC.background=bg;WET.u.uCB.value.copy(cb);R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
+ const fv=FON.visible;if(o.bg)FON.visible=false;drawView(OCAM,q,o.mk??1,o.wk??64);FON.visible=fv;R3.autoClear=ac;SC.background=bg;WET.u.uCB.value.copy(cb);R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
 // recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
 function mkPin(id,html,lab,o={}){const el=document.createElement(o.click?'button':'div');if(o.click){el.type='button';el.onclick=o.click}el.id=id;el.className='pin '+(o.cls||'');if(lab)el.setAttribute('aria-label',lab);el.innerHTML=html;box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());const p=Object.assign({el},o);PINS.push(p);return p}
 let WIN=null; // ventana de medida abierta
@@ -980,7 +983,7 @@ let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else D.A.set(AT);D.mx=m;const dx=S.x-D.x;if(dx){D.x+=cl(dx,-dt*.25,dt*.25);mv=true}
  D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();if(D.mvx&&!dx)BAKE.request();D.mvx=!!dx;return mv}
 function wSync(){const x0=D.x,sh=x0-XVN;VIB.position.x=x0;for(const {q,p,b,w} of CBW)if(q.userData.sh!==sh){for(let i=0;i<w.length;i++)p.array[3*i]=b[3*i]+w[i]*sh;p.needsUpdate=true}for(const {q} of CBW)q.userData.sh=sh;
- if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A);EJE.position.y=0}
+ if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A,GAR);EJE.position.y=0}
  DSG.set(S.f.toFixed(1).replace('.',',')+'|'+S.dg);KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0018:0)}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
@@ -1008,6 +1011,8 @@ PIN.el.append(fig('Cuerda',RZ1),fig('Generador',DSG.dom()));
 // La cuerda en cada instante, muy frenada: y = Re{ a0 e^(iwt) sen(K(L-x))/sen(KL) }, con K = k(1 - i d), que tiene en cuenta el rozamiento
 function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/cel(),d=LAB.w/(2*S.f),a0=S.a/100*.00135/Math.sqrt(1+(S.f/95)**2),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
  for(let i=0;i<=N0;i++){const u=L*(1-i/N0);D.Y[i]=c*(Math.exp(b*u)*Math.cos(g+k*u)-Math.exp(-b*u)*Math.cos(g-k*u))}
+ // al bajar, la cuerda se apoya en la polea hasta el punto en que es tangente a ella
+ const R=RPO+.0006,s=-D.Y[N0-1]*N0/L;for(let i=N0;i>0;i--){const u=L*(1-i/N0);if(u>.15)break;D.Y[i]=s>0&&u<=R*s?GAR(u):D.Y[i]+R*s*s/2*Math.exp(-(u-R*Math.max(0,s))/.03)}
  CU.ins(D.x,XP,0,D.Y);EJE.position.y=D.Y[0]}
 function augSync(){wSync()}
 
