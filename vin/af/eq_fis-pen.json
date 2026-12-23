@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  83.0,
+  4.2,
+  90.33,
+  16.44
+ ],
+ "html": "<text x=\"83.0\" y=\"16.8\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π <tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan></text>",
+ "blk": "fisica"
+}

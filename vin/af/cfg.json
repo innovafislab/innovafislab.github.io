@@ -826,5 +826,26 @@
    235,
    2720
   ]
+ },
+ "fis-pen": {
+  "file": "app-fis-pendulo-simple.html",
+  "h4": "Péndulo simple",
+  "name": "fis-pendulo-simple",
+  "lab": "fisica",
+  "view": [
+   -0.58,
+   0.27,
+   0.8,
+   -0.035,
+   0.185,
+   -0.02
+  ],
+  "js": "__app.soltar();for(let i=0;i<4000&&!(__app.D.T.length>1&&__app.D.th>.105);i++)__app.paso(.005);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   44,
+   150,
+   2764
+  ]
  }
 }
