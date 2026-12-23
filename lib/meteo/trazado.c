@@ -71,14 +71,14 @@ API(reduce) void reduce(U32 *p,int w,int h){
         *next++=(pack(k)&0x00ffffffu)|(((s+2)/4)<<24);
     }
 }
-enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE};
+enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM};
 enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
     int side,mode,flags,levels;
     float opacity,bias,alphaTest,metal,rough;
     V base,emission;
-    float extra[4],uv[4];
+    float extra[4],uv[4],meniscus,eta;
     Img texture;
 } Surface;
 typedef struct {
@@ -260,7 +260,7 @@ static V film(V n,V view,V p,float *alpha){
     float rim=sq(1-sat(angle));
     float s=max(h.x,max(h.y,h.z));
     float shine=smooth(.7f,2.4f,s);
-    if(mat.mode==GLASS){
+    if(mat.mode==GLASS||mat.mode==STEM){
         float g=shine*(mat.side==1?.34f:.76f)*mat.extra[2];
         float k=rim*lerp(1,1-angle,sat(mat.extra[3]-2));
         *alpha=min(.96f,mat.extra[0]*(1.47f-.75f*angle)+k*mat.extra[1]*1.68f+g);
@@ -334,6 +334,7 @@ static void surface(float *m,U32 *pix,int w,int h,int levels){
     mat.base=values(m+16);mat.opacity=m[19];mat.mode=(int)m[20];mat.side=(int)m[21];
     mat.flags=(int)m[22];mat.rough=m[23];mat.metal=m[24];mat.emission=values(m+25);
     mat.alphaTest=m[28];mat.bias=m[29];
+    mat.meniscus=m[30];mat.eta=m[31];
     for(int i=0;i<4;i++){mat.uv[i]=m[32+i];mat.extra[i]=m[36+i];}
     mat.texture=(Img){pix,w,h};mat.levels=levels;
     if(mat.mode==PRINT)mat.base=mul(display(mat.base),255);
@@ -413,6 +414,52 @@ static inline void cover(int i,V col,float alpha){
     else if(alpha>.998f)*d=pack(col);
     else *d=pack(mix(rgb(*d),col,alpha));
 }
+// Rayo que atraviesa la varilla en la versión sin WebGL. Se mide en mm
+// desde el eje del termómetro. Reutiliza el sombreado de la cara de vidrio.
+static inline V capillary(int x,int y,float w,V film,float *alpha){
+    V ray=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
+    V p=mul(madd(sub(f.eye,mat.pos),ray,1/w),1000);
+    if(p.y<mat.uv[2]||p.y>mat.uv[3])return film;
+    V n=unit(vec(p.x,0,p.z)),d=unit(ray);
+    float rad=mat.uv[0],r=mat.uv[1],eta=mat.eta,t=dot(n,d);
+    V dir=madd(mul(d,eta),n,-(eta*t+__builtin_sqrtf(max(0,1-sq(eta)*(1-t*t)))));
+    float q=1/max(.0001f,sq(dir.x)+sq(dir.z)),root=__builtin_sqrtf(q);
+    float near=-rad*q*dot(n,dir);
+    float wet=mat.meniscus-p.y-dir.y*near;
+    float b=rad*(dir.x*n.z-dir.z*n.x)*root;
+    float px=max(.006f,480/(w*f.f)),u=max(-1,min(1,b/r)),look=-dir.z*root;
+    float path=__builtin_sqrtf(max(0,1-u*u));
+    float glow=1-smooth(r*1.31f-px,r*1.43f+px,absf(b));
+    float limb=min(1,absf((n.z*d.x-n.x*d.z))/__builtin_sqrtf(max(.0001f,1-sq(d.y))));
+    float edge=1-smooth(0,.116f,absf(limb-.828f));
+    // En macro, los extremos pueden verse rasantes aunque el menisco
+    // esté de frente. Acotar la contribución interpolada de Fresnel con
+    // el ángulo local evita que el reflejo tape la columna de líquido.
+    *alpha=min(*alpha,.095f+.84f*sq(1-sat(absf(t))));
+    float shade=1-.18f*edge-.16f*smooth(.625f,.853f,limb);
+    V core=mul(vec(231,231,219),shade*(1+.05f*dir.x));
+    core=mix(core,vec(103,114,112),.6f*glow);
+    if(absf(b)<r+px){
+        float tilt=px/(max(.26f,__builtin_sqrtf(max(0,1-d.y*d.y))));
+        float fill=smooth(-tilt,tilt,wet+.97f*r*(1-path));
+        V red=vec(74+131*path,5+7*path,6+7*path);
+        red=madd(red,vec(71,57,44),1-smooth(0,.21f,absf(u+.54f)));
+        red=mul(red,.66f+.34f*smooth(-.02f,r,wet));
+        V dye=mix(vec(235,236,224),red,fill);
+        core=mix(core,dye,1-smooth(r-px,r+px,absf(b)));
+    }
+    V reflected=madd(d,n,-2*t);
+    float glare=.38f*(1-smooth(.011f,.109f,absf(reflected.x+.916f)));
+    glare+=.23f*(1-smooth(.026f,.119f,absf(reflected.x-.992f)));
+    glare+=.37f*(1-smooth(0,.029f,absf(limb-.867f)));
+    core=mix(core,vec(253,255,255),glare);
+    core=mix(vec(209,213,201),core,smooth(-.32f,.08f,look));
+    float e=(-.51f-n.z*rad)/(absf(dir.z)<1e-5f?1e-5f:dir.z);
+    float opal=(e>=0&&e<=2*near)?1-smooth(.775f*rad,.83f*rad,absf(n.x*rad+e*dir.x)):0;
+    float mask=max(opal,glow*smooth(-.42f,.05f,look)),k=mask*(1-*alpha);
+    *alpha+=k;
+    return mix(film,core,k/max(.0001f,*alpha));
+}
 static void triangle(Vert a,Vert b,Vert c){
     float det=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
     if((!mat.side&&det>=0)||(mat.side==1&&det<=0)||absf(det)<1.e-7f)return;
@@ -473,7 +520,8 @@ static void triangle(Vert a,Vert b,Vert c){
                 float slope=wave(r,t[0])+.84f*wave(r,t[1])+.79f*wave(r,t[2]);
                 alpha*=t[3]*absf(slope)*(1-smooth(17,25,r));
                 if(slope<0)col=vec(15,57,79);
-            }else if(flags&ROUGH)col=mul(col,1+.054f*noise(x,y));
+            }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha);
+            else if(flags&ROUGH)col=mul(col,1+.054f*noise(x,y));
             if(alpha<mat.alphaTest||alpha<.001f)continue;
             if(flags&WRITE)f.z[i]=z;
             cover(i,col,alpha);

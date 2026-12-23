@@ -74,6 +74,7 @@
 #column{width:100%;height:clamp(265px,59dvh,600px);border-radius:11px;cursor:crosshair;touch-action:none;user-select:none;position:sticky;top:0}
 #lensTools{display:grid;gap:10px}
 #lensTools h3{margin:0}
+.lens-head{display:contents}
 #lensTools .slider{gap:4px;grid-template-columns:auto minmax(70px,1fr) auto}
 #lensTools .grid-field{flex:1}
 #lensTools input[type=text]{min-width:0;width:100%}
@@ -81,6 +82,11 @@
 #lensTools .row.even>*{font-size:13px;padding:4px 5px}
 #lensTools .notice:empty,#review .notice:empty{display:none}
 #lensTools textarea{min-height:48px}
+.reticle-row{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.reticle-row .check{margin:0;cursor:pointer}
+#interp{font-size:12px;line-height:1.35;white-space:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+#lensTools #markTip{line-height:1.35}
+@media (max-width:620px){.reticle-row .check{font-size:13px}}
 #lensTools #lensWater{font-variant-numeric:tabular-nums;margin-top:-7px}
 #tabs{max-width:800px}
 #tabs button{border-color:var(--line)}
@@ -168,6 +174,22 @@
  #lensTools .slider,#lensTools :is(button,input[type=text],select){min-height:28px}
  #lensTools textarea{height:30px;min-height:30px}
 }
+@media(orientation:landscape) and (max-height:378px){
+ #lensTools{gap:4px;line-height:1.16}
+ .lens-grid{gap:9px;grid-template-columns:1fr minmax(310px,1.84fr)}
+ #lensTools .lens-head{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;justify-content:space-between}
+ #lensTools .lens-head h3{font-size:13px}
+ #lensTools #lensWater{margin:0;font-size:11px}
+ #lensTools .slider{display:grid;grid-template-columns:auto minmax(55px,1fr) auto;font-size:13px}
+ #lensTools .stepper{order:initial}
+ #lensTools .slider,#lensTools :is(button,input[type=text],select,.stepper){min-height:26px;height:26px}
+ #lensTools .grid-field{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.05}
+ #lensTools .row:has(#assist) label{white-space:nowrap}
+ #lensTools #incident{min-height:30px;height:30px;flex:1}
+ #lensTools .check{font-size:12px}
+ #lensTools .reticle-row{min-height:21px}
+}
+@media(orientation:landscape) and (max-width:510px){.lens-grid{grid-template-columns:minmax(90px,1fr) minmax(180px,1.75fr)}}
 @media(max-width:390px){
  #tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px}
  #tabs button{border-radius:7px}
@@ -189,12 +211,13 @@
 <script src="lib/three/r128/three.min.js"></script>
 <script src="lib/meteo/datos.js?v=3"></script>
 <script src="lib/meteo/practica.js"></script>
-<script src="lib/meteo/estudio.js?v=4"></script>
-<script src="lib/meteo/banco.js?v=4"></script>
+<script src="lib/meteo/estudio.js?v=5"></script>
+<script src="lib/meteo/banco.js?v=6"></script>
 <script src="lib/meteo/aparatos.js"></script>
-<script src="lib/meteo/termometria.js"></script>
-<script src="lib/meteo/bano.js?v=4"></script>
-<script src="lib/meteo/escala.js"></script>
-<script src="lib/meteo/introduccion.js?v=2"></script>
+<script src="lib/meteo/termometria.js?v=2"></script>
+<script src="lib/meteo/termometro.js"></script>
+<script src="lib/meteo/bano.js?v=5"></script>
+<script src="lib/meteo/escala.js?v=2"></script>
+<script src="lib/meteo/introduccion.js?v=3"></script>
 </body>
 </html>
