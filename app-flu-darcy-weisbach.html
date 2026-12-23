@@ -159,6 +159,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:32px;font-size:13.5px!important}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.segs{max-width:420px;margin:0 auto 2px!important}.mctl .msl span{min-width:6em!important}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:30px;font-size:12.5px!important}html body:not(#_) .mctl .msl span{line-height:1.5}}
+#cv{opacity:0;transition:opacity .3s}#cv.ya{opacity:1}
 /* recuadros sobre la escena */
 .pin{position:absolute;z-index:1;left:10px;bottom:10px;padding:0;margin:0;border:0;background:none;font:600 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink)}
 .pin.on,.pin.fix{display:flex}#pinL .rz{max-width:none!important;max-height:none!important}.card.meas .pin{visibility:hidden}
@@ -249,13 +250,13 @@ const SX0=.186,SX1=.404,SZ0=-.150,SZ1=.150,SD=.122; // hueco del fregadero y su 
 const SCN={tbl:{x0:-.68,x1:.68,z0:-.42,z1:.36},hole:[SX0,SX1,SZ0,SZ1],ty:.18,piv:[0,0,.03,.58]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
-const SALAS=(()=>{try{const g=document.createElement('canvas').getContext('webgl2'),k=!!g&&!!(g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float'));if(g){const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext()}return k}catch(e){return false}})();
-const R3=new THREE.WebGLRenderer({canvas:cv,antialias:!SALAS,powerPreference:'high-performance'});
+const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
+const R3=new THREE.WebGLRenderer(GL2?{canvas:cv,context:GL2}:{canvas:cv,antialias:true,powerPreference:'high-performance'});
 // Tono: los colores se ven con su color (curva neutra: solo se comprimen las luces más vivas, y sin que se vuelvan grises), con algo de contraste. La misma función para los materiales y para el vidrio y los líquidos (wet.js)
 const TONO=`vec3 tonoN(vec3 c){c*=${(SCN.expo||1).toFixed(3)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float d=.28,q=1.-d*d/(p+d-.72);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return mix(c,c*c*(3.-2.*c),.22);}`;
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\(\s*vec3 color\s*\)\s*\{[^}]*\}/,TONO+'\nvec3 CustomToneMapping(vec3 color){return tonoN(color*toneMappingExposure);}');
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.CustomToneMapping;R3.toneMappingExposure=.88;R3.physicallyCorrectLights=true;R3.sortObjects=true;
-const GLX=R3.getContext(),HQ=SALAS&&R3.capabilities.isWebGL2&&!!(GLX.getExtension('EXT_color_buffer_float')||GLX.getExtension('EXT_color_buffer_half_float')); // luz calculada en la tarjeta gráfica; sin ella, el montaje se ve sin sombras
+const GLX=R3.getContext(),HQ=R3.capabilities.isWebGL2&&!!(GLX.getExtension('EXT_color_buffer_float')||GLX.getExtension('EXT_color_buffer_half_float')); // luz calculada en la tarjeta gráfica; sin ella, el montaje se ve sin sombras
 const COARSE=matchMedia('(pointer:coarse)').matches,ANI=Math.min(8,R3.capabilities.getMaxAnisotropy());
 const SC=new THREE.Scene();SC.background=new THREE.Color(dk()?'#0f141a':'#ffffff');
 const CAM=new THREE.PerspectiveCamera(SCN.fov||30,1,.02,12);
@@ -338,7 +339,7 @@ void main(){vec3 d=normalize(vD),o=cameraPosition,c;
   q=new THREE.Mesh(new THREE.SphereGeometry(5,32,24),m);q.frustumCulled=false;q.renderOrder=1000;q.userData.noFit=true;q.raycast=()=>{};SC.add(q);return q})();
 function fonMake(){const FW=1024,rt=new THREE.WebGLRenderTarget(FW,FW/2,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false});rt.texture.wrapS=THREE.RepeatWrapping;
  const m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:uEN,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;'+SKYG+'void main(){float t=(vU.x-.5)*6.2831853,h=vU.y*3.14159265;vec3 d=vec3(sin(h)*sin(t),cos(h),sin(h)*cos(t)),a=normalize(cross(d,vec3(.01,1.,.013))),b=cross(d,a),c=vec3(0.);float W=0.;for(int i=0;i<110;i++){float f=float(i)*2.399963,r=sqrt((float(i)+.5)/110.)*'+(SCN.bok||.016).toFixed(3)+';vec3 L=min(envL(normalize(d+(a*cos(f)+b*sin(f))*r),0.),vec3(14.));c+=L;W+=1.;}gl_FragColor=vec4(c/W,1.);}'}),s=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;s.add(q);const o=R3.getRenderTarget();R3.setRenderTarget(rt);R3.render(s,new THREE.Camera());R3.setRenderTarget(o);uEN.tBk.value=rt.texture;if(CORTO)cubDe(uEN.tBc,256,1,SKYG+'uniform sampler2D tBk;vec3 luz(vec3 d,float n){return TXL(tBk,envU(d),0.).rgb;}',{tBk:uEN.tBk,tEn:uEN.tEn,uBn:uEN.uBn})}
-{const im=new Image();im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,w,h).data,T=new Uint16Array(256),o=new Uint16Array(w*h*4),l=Math.log1p(ENVD.K*ENVD.M),u=THREE.DataUtils.toHalfFloat(1);for(let i=0;i<256;i++)T[i]=THREE.DataUtils.toHalfFloat((Math.exp(i/255*l)-1)/ENVD.K);for(let i=0;i<w*h*4;i+=4){o[i]=T[p[i]];o[i+1]=T[p[i+1]];o[i+2]=T[p[i+2]];o[i+3]=u}ENT.image={data:o,width:w,height:h};ENT.needsUpdate=true;CEQ=true;envMake();if(HQ)fonMake();window.__env=true;if(typeof invalidate==='function')invalidate()};im.src=ENVD.img}
+{const im=new Image();im.onload=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,w,h).data,T=new Uint16Array(256),o=new Uint16Array(w*h*4),l=Math.log1p(ENVD.K*ENVD.M),u=THREE.DataUtils.toHalfFloat(1);for(let i=0;i<256;i++)T[i]=THREE.DataUtils.toHalfFloat((Math.exp(i/255*l)-1)/ENVD.K);for(let i=0;i<w*h*4;i+=4){o[i]=T[p[i]];o[i+1]=T[p[i+1]];o[i+2]=T[p[i+2]];o[i+3]=u}ENT.image={data:o,width:w,height:h};ENT.needsUpdate=true;CEQ=true;envMake();if(HQ)fonMake();window.__env=true;if(typeof salaLista==='function')salaLista();else if(typeof invalidate==='function')invalidate()};im.src=ENVD.img}
 
 // tRf, uRM: el montaje reflejado en el tablero; uRk: si lo hay
 const uFT={tRf:{value:null},uRM:{value:new THREE.Matrix4()},uRk:{value:0}};
@@ -347,7 +348,7 @@ const uFT={tRf:{value:null},uRM:{value:new THREE.Matrix4()},uRk:{value:0}};
 // Lo que no se mueve: para cada una de las más de cien direcciones de donde llega luz se dibuja el montaje visto desde ella (mapa de profundidad) y se suma, en cada vértice y en la mesa, la luz de esa dirección si nada la tapa. Se hace una vez y no depende de la cámara.
 // Lo que se mueve no entra en esa cuenta: la sombra que da y la luz que recibe se calculan en el mismo fotograma en que cambia de sitio, con unas pocas direcciones que resumen a todas (B.mueve). Así la sombra va siempre pegada a la pieza y no hay que rehacer nada al pararse.
 // Lo que se mueve se declara al final del montaje con movil(grupo, …); lo que no se declara pasa a móvil solo la primera vez que cambia de sitio. BAKE.request() hace falta únicamente si cambia de sitio algo de lo fijo (otra disposición del montaje).
-const VTW=1024,LM={},uL={tVA:{value:null},tTA:{value:null},uRoom:{value:1}};
+const VTW=1024,LM={},uL={tVA:{value:null},tTA:{value:null},uRoom:{value:1},uTq:{value:new THREE.Vector4(TBL.x0,TBL.z0,1/(TBL.x1-TBL.x0),1/(TBL.z1-TBL.z0))}};
 let NV=0;const BODIES=[]; // vértices numerados hasta ahora; piezas que reciben y dan sombra
 const BAKE=(()=>{const B={busy:false,want:false,done:0,k:0,per:COARSE?6:12,sucio:true,uk:1,O:[],Zs:[]};
  // direcciones: las del cielo del laboratorio (techo, paredes y las ventanas, que son la luz principal) y la luz que devuelve la mesa. d, hacia dónde está; c, luz; o, parte del cielo; t, abertura
@@ -455,6 +456,8 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
    if(At.ok&&q.c.distanceTo(At.c)+q.r<=At.r)return;if(!At.r){At.c.copy(q.c);At.r=q.r+.10}else{const d=q.c.distanceTo(At.c),r=Math.max(At.r,(d+q.r+At.r)/2)+.05;if(d>1e-6)At.c.addScaledVector(_v.copy(q.c).sub(At.c).normalize(),Math.min(d,r-At.r));At.r=r}fijo({c:At.c,r:At.r},B.Zs);At.ok=true});
   R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)};
  /* ---------- reparto del trabajo ---------- */
+ // lo que hay que pedir a la tarjeta antes de empezar (pre.js)
+ B.programas=()=>[zMat,pMat,sT.children[0].material,cMat,mMat,aMat,...[sO,sO2,sC,sV].map(s=>s.children[0].material)].map(m=>[m,LM.v]);
  B.init=()=>{const h=Math.ceil(NV/VTW),w=SCN.tres||(COARSE?640:832),tm=P=>{const u=Math.round(w*(P.k==='t'?1:.36)*P.A.length()/PLA[0].A.length());return [u,Math.max(8,Math.round(u*P.B.length()/P.A.length()))]};uVT.value.set(VTW,h);for(const k of['e','e2','s','v'])LM[k]=hf(VTW,h,THREE.NearestFilter);for(const P of PLA)for(const k of['e','2','s',''])LM[P.k+k]=hf(...tm(P),THREE.LinearFilter);uL.tVA.value=LM.v.texture;uL.tTA.value=LM.t.texture;uPA.tPA.value=LM.p.texture;B.request()};
  // anota dónde está cada cosa y, si lo fijo no está como la última vez, pide que se rehaga su luz
  B.request=()=>{SC.updateMatrixWorld(true);let c=!B.done;for(const b of BODIES){if(b.mov){if(!b.w)anota(b);continue}const m=b.g.matrixWorld.elements;let d=!b.w||seVe(b.g)!==b.vis;if(!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-b.w[i])>2e-6)d=true;if(d){c=true;anota(b)}}if(c)B.re=B.want=true;if(typeof invalidate==='function')invalidate()};
@@ -477,10 +480,12 @@ const NOISE=(()=>{const N=256,r=(s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0
 // o: grain (relieve del grano), gs (tamaño del grano, m), cloud (brillo desigual), scr (rayas), brush (metal cepillado: 1 veta a lo largo de y; 2, de x o z), plane ('t': es la mesa), frag (código propio)
 // Madera maciza: anillos de crecimiento cortados según la cara, veta y poros a lo largo del eje ax. w: {ax:'x'|'y'|'z', s: escala, k: contraste, o: [dónde queda la médula]}
 const WOODG=w=>{const a=w.ax||'x',P=a==='x'?'vOP.xyz':a==='y'?'vOP.yxz':'vOP.zxy',o=w.o||[.031,-.052],s=(w.s||1).toFixed(3),k=(w.k??1).toFixed(3);return '{vec3 p='+P+'*'+s+';vec4 n1=texture2D(tN,vec2(p.x*.9,p.y*2.1+p.z*1.7)+.13),n2=texture2D(tN,vec2(p.x*4.1+.4,p.y*9.+p.z*8.));vec2 q=p.yz-vec2('+o[0].toFixed(4)+','+o[1].toFixed(4)+')+(vec2(n1.g,n2.g)-.5)*.0042+p.x*vec2(.021,-.013);float r=length(q)*'+(w.f||260).toFixed(1)+'+(n1.g-.5)*.9,f=fract(r),g=smoothstep(.0,.72,f)*(1.-smoothstep(.80,1.,f)),px=fwidth(r);g=mix(g,.42,clamp(px*1.3-.25,0.,1.));float po=texture2D(tN,vec2(p.x*7.,(p.y+p.z*.83)*150.)).r,ve=texture2D(tN,vec2(p.x*2.3+.2,(p.y+p.z*.77)*46.)).r;float h=clamp((.0012/max(fwidth(p.y)+fwidth(p.z),1e-6)-.6)/1.4,0.,1.);diffuseColor.rgb*=mix(vec3(1.10,1.09,1.06),vec3(.80,.70,.58),clamp(g*.62*'+k+'+(ve-.5)*.55*'+k+'*(.4+.6*h),0.,1.))*(1.+(n1.g-.5)*.14);float d=smoothstep(.60,.78,po)*h;diffuseColor.rgb*=1.-.26*d*'+k+';roughnessFactor=clamp(roughnessFactor*(.86+.22*g+.30*(n2.g-.5))+.10*d,.2,1.);normal=bumpN(normal,-vViewPosition,-(d*.00005+g*.00002));}'};
+// dos materiales con el mismo programa escrito lo comparten, tengan el nombre que tengan: cada programa de menos son unos 100 ms menos la primera vez
+const cifra=t=>{let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=(a*33^c)|0;b=(b*31+c)|0}return (a>>>0).toString(36)+(b>>>0).toString(36)+t.length};
 const MATS=[],CEN=R3.capabilities.isWebGL2?'centroid ':''; // en los bordes, la luz se toma dentro de la cara
 
 /* ================= sombreado ================= */
-// El programa con el que se pinta cada pieza. Hace las mismas cuentas de luz que el material estándar, pero cada una una sola vez: el grano se lee en las dos caras que más miran hacia el punto; el relieve, solo donde se distingue; los reflejos, de una lectura; y el tono, con un cociente en vez de tres potencias. Así cabe a plena resolución en un portátil sin tarjeta gráfica.
+// El programa con el que se pinta cada pieza. Lo que cambia de una práctica a otra (el tablero, uTq: esquina e inverso de sus lados) va aparte, para que el texto sea el mismo en todas: el navegador guarda cada programa ya traducido, y el que se usó en una práctica no hay que traducirlo en la siguiente. Hace las mismas cuentas de luz que el material estándar, pero cada una una sola vez: el grano se lee en las dos caras que más miran hacia el punto; el relieve, solo donde se distingue; los reflejos, de una lectura; y el tono, con un cociente en vez de tres potencias. Así cabe a plena resolución en un portátil sin tarjeta gráfica.
 const f5=v=>v.toFixed(5);
 // Lectura de la textura de grano (tN) sobre la pieza. gA y gB: el punto en las dos caras que más miran hacia él; gK: cuánto cuenta la segunda; gL: nivel de la textura para una repetición por metro; gW: metros que mide un píxel sobre la pieza
 const GRANO=`vec2 gA,gB;float gK,gL,gW;bvec2 gX;
@@ -492,15 +497,18 @@ vec3 grd(float f,float o){float l=max(gL+log2(f),0.),s=exp2(l)*.00390625;vec2 u=
 // inclina la normal con esa pendiente
 vec3 incl(vec3 n,vec2 g){g*=min(1.,.30/max(length(g),1e-6))*(1.-1.6*gK);return normalize(n-normalMatrix*(gX.x?vec3(0.,g.y,g.x):gX.y?vec3(g.x,0.,g.y):vec3(g,0.)));}
 `,GRANO0='vec4 tz(float f,float o){return tri(vOP*f+o,normalize(vON));}vec3 grd(float f,float o){return vec3(tz(f,o).r,0.,0.);}vec3 incl(vec3 n,vec2 g){return n;}\n#define gW max(length(fwidth(vOP)),1e-7)\n';
-const SOMB=(o,pl,fin)=>{const T=pl==='t',V2=(a,b)=>'vec2('+f5(a)+','+f5(b)+')',O=V2(TBL.x0,TBL.z0),W=V2(TBL.x1-TBL.x0,TBL.z1-TBL.z0),v3=a=>'vec3('+a.map(f5).join(',')+')';
+// Funciones que solo entran en el programa si el material las nombra. tri: el grano leído por las tres caras a la vez (cuesta el triple que tz); bumpG: relieve con las diferencias de altura ya medidas
+const OTRAS={tri:'vec4 tri(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return texture2D(tN,p.zy)*w.x+texture2D(tN,p.xz)*w.y+texture2D(tN,p.xy)*w.z;}\n',
+ bumpG:'vec3 bumpG(vec3 N,vec3 P,float hx,float hy){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(hx*r1+hy*r2);g*=min(1.,.45*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}\n'};
+const SOMB=(o,pl,fin)=>{const T=pl==='t',V2=(a,b)=>'vec2('+f5(a)+','+f5(b)+')',v3=a=>'vec3('+a.map(f5).join(',')+')';
  return `#define STANDARD
 uniform vec3 diffuse,emissive;uniform float roughness,metalness,opacity,envMapIntensity;uniform mat3 normalMatrix;varying vec3 vViewPosition,vNormal;
 #include <common>
 #include <uv_pars_fragment>
 #include <map_pars_fragment>
 struct PhysicalMaterial{float specularRoughness;};
-varying vec3 vOP,vON,vWP;${o.uv?'varying vec2 vUU;':''}${CEN}varying vec4 vIr;uniform sampler2D tN,tTA;uniform samplerCube tEC;uniform float uRoom,uDs;uniform vec4 uGr;
-${TONS}${GRANO}vec3 bumpN(vec3 N,vec3 P,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}
+varying vec3 vOP,vON,vWP;${o.uv?'varying vec2 vUU;':''}${CEN}varying vec4 vIr;uniform sampler2D tN,tTA;uniform samplerCube tEC;uniform float uRoom,uDs;uniform vec4 uGr,uTq;
+${TONS}${GRANO}${Object.entries(OTRAS).filter(([k])=>[o.head,o.frag,o.rad,o.after,o.end].join().includes(k+'(')).map(e=>e[1]).join('')}vec3 bumpN(vec3 N,vec3 P,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}
 vec3 alMundo(vec3 v){return (vec4(v,0.)*viewMatrix).xyz;}
 vec3 radi(vec3 v,vec3 n,float r){return textureLod(tEC,alMundo(mix(reflect(-v,n),n,r*r)),clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}
 ${o.head||''}
@@ -513,7 +521,7 @@ vec3 totalEmissiveRadiance=emissive,normal=normalize(vNormal);float roughnessFac
 if(!gl_FrontFacing)normal=-normal;
 #endif
 vec3 geometryNormal=normal;GeometricContext geometry;geometry.position=-vViewPosition;geometry.viewDir=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);PhysicalMaterial material;
-vec4 IR=${pl?`textureLod(tTA,(vWP.xz-${O})/${W},0.)`:'max(vIr,vec4(0.))'};
+vec4 IR=${pl?`textureLod(tTA,(vWP.xz-uTq.xy)*uTq.zw,0.)`:'max(vIr,vec4(0.))'};
 `+(fin||/\b(tz|grd|incl|gW)\b/.test(o.frag||'')?'caras();\n':'')+(fin?`{float lg=gL+log2(uGr.y);vec4 nB=tz(uGr.y*.23,.37);
 if(uGr.x>0.&&lg<1.9)normal=incl(normal,grd(uGr.y,0.).yz*(uGr.x*smoothstep(1.9,.7,lg)));
 roughnessFactor=clamp(roughnessFactor*(1.+uGr.z*(nB.g-.5)*2.),.03,1.);{float q=nB.b*uGr.w;roughnessFactor=mix(roughnessFactor,min(1.,roughnessFactor*1.9),q);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.35+.006,q);}
@@ -527,7 +535,7 @@ if(isOrthographic)radiance=mix(radiance,radiance*.5/(1.+max(radiance.r,max(radia
 ${o.rad||''}
 float ao=clamp(IR.a,0.,1.),so;{float x=min(nv+ao,1.),e=exp2(-16.*r-1.);so=mix(clamp(x/(e*(1.-x)+x)-1.+ao,0.,1.),ao,.35);}
 `+(T?`if(uRk>0.&&!isOrthographic){vec4 q=uRM*vec4(vWP,1.);vec2 u=q.xy/q.w;vec4 R=textureLod(tRf,u,3.)*.36+textureLod(tRf,u+vec2(.0050,.0170),4.)*.28+textureLod(tRf,u-vec2(.0050,.0170),4.)*.28;so=mix(so,1.,.45);if(R.a>.002){vec3 c=min(R.rgb/R.a,${(SCN.rfx??1).toFixed(2)});c*=c*(.79+.21*c);float p=max(c.r,max(c.g,c.b));if(p>.72)c*=min(.0784/max(1.-p,.022)+.44,4.)/p;radiance=mix(radiance,(c+.04)*${(.9/.88).toFixed(4)}/so,min(R.a,1.));}}else so=mix(so,1.,.45);
-`:pl?'':`if(Rv.y<-.004&&vWP.y>-.002&&vWP.y<1.4){vec2 q=(vWP.xz+Rv.xz*(max(vWP.y,.0004)/-Rv.y)-${O})/${W},e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));float k=e.x*e.y;if(k>0.){float rg=smoothstep(.12,.42,r);vec3 tb=${v3(E0V.map(v=>v*.9))};if(rg<.98)tb=mix(textureLod(tTA,q,0.).rgb,tb,rg);radiance=mix(radiance,tb*${v3(MESA.alb.map(v=>v*.3183))},k*smoothstep(0.,mix(.08,.5,rg),-Rv.y));}}
+`:pl?'':`if(Rv.y<-.004&&vWP.y>-.002&&vWP.y<1.4){vec2 q=(vWP.xz+Rv.xz*(max(vWP.y,.0004)/-Rv.y)-uTq.xy)*uTq.zw,e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));float k=e.x*e.y;if(k>0.){float rg=smoothstep(.12,.42,r);vec3 tb=${v3(E0V.map(v=>v*.9))};if(rg<.98)tb=mix(textureLod(tTA,q,0.).rgb,tb,rg);radiance=mix(radiance,tb*${v3(MESA.alb.map(v=>v*.3183))},k*smoothstep(0.,mix(.08,.5,rg),-Rv.y));}}
 `)+`radiance*=so*uRoom;
 ${o.after||''}
 vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 ab=vec2(-1.04,1.04)*a+q.zw;vec3 Fs=((max(vec3(1.-r),F0)-F0)*exp2((-5.55473*nv-6.98316)*nv)+F0)*ab.x+ab.y,x1=(1.-ab.x-ab.y)*(F0*.952381+.047619),Fm=Fs*x1*(1.+x1+x1*x1),ir=IR.rgb*(uRoom*.3183099);
@@ -555,7 +563,7 @@ function mat(hex,rough,metal=0,o={}){const p={color:lin(hex),roughness:rough,met
      '}'+(o.after||''));
   if(o.end)s.fragmentShader=s.fragmentShader.replace('#include <tonemapping_fragment>',o.end+'\n#include <tonemapping_fragment>');
   m.userData.sh=s};
- m.extensions={derivatives:true};m.customProgramCacheKey=()=>key;MATS.push(m);return m}
+ m.extensions={derivatives:true};let kk;m.customProgramCacheKey=()=>CORTO?kk||(kk=cifra(SOMB(o,pl,fin)+(o.vhead||'')+(o.vert||'')+(o.uv?1:0)+(pl||''))):key;MATS.push(m);return m}
 
 /* ================= piezas: formas con los cantos matados ================= */
 function geo(P,N,I,U){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U||new Float32Array(P.length/3*2),2));g.setIndex(I.length!==undefined&&I.BYTES_PER_ELEMENT?new THREE.BufferAttribute(I,1):I);return g}
@@ -665,6 +673,8 @@ float tick(float c,float P,float hw,float px){return box(abs(fract(c/P+.5)-.5)*P
 float gl1(vec2 p,float g,float l){vec2 c=clamp(p,vec2(.005),vec2(ADV-.005,.995)),o=step(vec2(0.),p)*step(p,vec2(ADV,1.));return o.x*o.y*TND(vec2((g+c.x/ADV)/12.,c.y),l);}
 // cifra g en su casilla: x, de 0 a ADV; y, de 0 a 1. dx, dy: lo que cambia q de un píxel al siguiente. Cuatro lecturas por píxel; el trazo se refuerza, porque la tinta se mezcla en luz y no en tono
 float glyph(vec2 q,float g,vec2 dx,vec2 dy){float l=log2(max(96.*max(length(dx),length(dy)),1.));dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,l)+gl1(q+dx-dy,g,l)+gl1(q-dx+dy,g,l)+gl1(q+dx+dy,g,l))*.25;return s*(1.75-.75*s);}
+// una cifra suelta: donde q salta de una cifra a otra, lo que cambia de un punto a otro no vale para elegir el nivel
+float glyph(vec2 q,float g){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return glyph(q,g,dx,dy);}
 float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||q.y<-.15||q.y>1.15)return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
 float cm(vec2 q){vec2 dx=dFdx(q),dy=dFdy(q);return q.y<-.15||q.y>1.15?0.:glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy);}`;
 const uD={tD:{value:DIG}};
@@ -873,7 +883,7 @@ function wetMat(o,name){WET.n++;const m=new THREE.ShaderMaterial(Object.assign({
 const wetMesh=(par,g,m,ord=1)=>{const q=new THREE.Mesh(g,m);q.layers.set(6);q.renderOrder=ord;par.add(q);return q};
 const WVS='varying vec3 vW,vL,vN;void main(){vL=position;vN=mat3(modelMatrix)*normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 // Piezas finas o curvas (mangueras, tubos, gotas, bordes de un vaso): dentro de un solo píxel la superficie gira mucho, y mirando un único punto salen motas y líneas a trozos que tiemblan al moverse. Ahí el color se calcula en dos o cuatro puntos del píxel y se promedia. decl: declaraciones; body: cuerpo de «vec4 pinta(vec3 vW, vec3 vN)»; pre: lo que se lee una sola vez
-const WVC=CORTO?WVS.replace('varying','centroid varying'):WVS,PINTA=CORTO?(decl,body,pre='')=>decl.replace('varying vec3 vW','centroid varying vec3 vW')+'vec4 pinta(vec3 vW,vec3 vN){'+body+'}void main(){vec3 n0=normalize(vN),dx=dFdx(n0),dy=dFdy(n0),px=dFdx(vW),py=dFdy(vW);float w=sqrt(max(dot(dx,dx),dot(dy,dy)));lR=clamp(log2(max(w,1e-4)*163.),0.,5.);'+pre+'if(w<.24)gl_FragColor=pinta(vW,n0);else if(w<.45)gl_FragColor=.5*(pinta(vW+(px+py)*.22,n0+(dx+dy)*.22)+pinta(vW-(px+py)*.22,n0-(dx+dy)*.22));else{float k=min(1.,.7/w);dx*=k;dy*=k;px*=k;py*=k;gl_FragColor=.25*(pinta(vW+px*.125+py*.375,n0+dx*.125+dy*.375)+pinta(vW-px*.125-py*.375,n0-dx*.125-dy*.375)+pinta(vW+px*.375-py*.125,n0+dx*.375-dy*.125)+pinta(vW-px*.375+py*.125,n0-dx*.375+dy*.125));}}'
+const WVC=CORTO?WVS.replace('varying','centroid varying'):WVS,PINTA=CORTO?(decl,body,pre='')=>decl.replace('varying vec3 vW','centroid varying vec3 vW')+'vec4 pinta(vec3 vW,vec3 vN){'+body+'}void main(){vec3 n0=normalize(vN),dx=dFdx(n0),dy=dFdy(n0),px=dFdx(vW),py=dFdy(vW);float w=sqrt(max(dot(dx,dx),dot(dy,dy)));lR=clamp(log2(max(w,1e-4)*163.),0.,5.);'+pre+'int n=w<.24?1:w<.45?2:4;float k=min(1.,.7/w);dx*=k;dy*=k;px*=k;py*=k;vec4 s=vec4(0.);for(int i=0;i<n;i++){vec2 o=n==1?vec2(0.):n==2?vec2(i==0?.22:-.22):i<2?vec2(.125,.375)*(i==0?1.:-1.):vec2(.375,-.125)*(i==2?1.:-1.);s+=pinta(vW+px*o.x+py*o.y,n0+dx*o.x+dy*o.y);}gl_FragColor=s/float(n);}'
  :(decl,body,pre='')=>'#define lR 0.\n'+decl+'vec4 pinta(vec3 vW,vec3 vN){'+body+'}void main(){'+pre+'gl_FragColor=pinta(vW,vN);}';
 // vidrio: cada pared refleja el laboratorio (más cuanto más de canto se mira) y deja pasar el resto; en los bordes, donde se mira a lo largo de la pared, se ve el laboratorio doblado por la refracción. col: tinte del canto; a: velo de la superficie (polvo, roces); e: cuánto se ve el canto; p: lo estrecho que es; k: brillo; solid: pieza maciza (bordes, varillas)
 function glassMat(o={}){return wetMat({side:o.side??THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVC,
@@ -956,7 +966,7 @@ const AFI=(()=>{const A={k:-1,n:COARSE?10:16,t:0,f:0,on:HQ};if(!HQ){A.pega=()=>{
  A.reset=now=>{A.k=0;A.f=0;A.t=now};
  A.pres=k=>{mP.uniforms.a.value=B.texture;mP.uniforms.b.value=R.texture;mP.uniforms.k.value=k;quad(mP)};
  const rt=t=>new THREE.WebGLRenderTarget(W,H,{type:t||THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),mide=()=>{R3.getDrawingBufferSize(Z);if(!R||W!==Z.x||H!==Z.y){W=Z.x;H=Z.y;for(const x of[B,R])if(x)x.dispose();B=rt(THREE.UnsignedByteType);R=rt()}};
- const mG=mk('gl_FragColor=vec4(texture2D(a,u).rgb,1.);');
+ const mG=mk('gl_FragColor=vec4(texture2D(a,u).rgb,1.);');A.programas=()=>[[mG,null],[mP,null],[mA,LM.v],[mG,LM.v]];
  // lleva al lienzo un recuadro {t: imagen, x, y, w, h}
  A.pega=r=>{mG.uniforms.a.value=r.t;R3.setViewport(r.x,r.y,r.w,r.h);quad(mG);R3.setViewport(0,0,box.clientWidth,box.clientHeight)};
  // toda la escena, siempre con toda la resolución
@@ -1040,7 +1050,7 @@ function escala(o){const f=v=>(+v).toFixed(4),lz=(o.x0<0?1:-1),mk=side=>new THRE
  if(a<.01)discard;gl_FragColor=vec4(c${o.w?'*(.80+.20*clamp(vN.z*.8+vN.y+.35,0.,1.))':''},a);}`});
  const h=o.m*o.u/1000+.02,an=o.an||1.36,g=new THREE.CylinderGeometry(o.R,o.R,h,o.seg||48,1,true,-an,2*an).translate(0,o.y0+(o.dn?-1:1)*(h/2-.010),0),a=new THREE.Mesh(g,mk(THREE.FrontSide)),b=new THREE.Mesh(g,mk(THREE.BackSide));a.layers.set(6);a.renderOrder=5;b.renderOrder=3;a.userData.noFit=b.userData.noFit=true;const G=new THREE.Group();G.add(a,b);G.front=a;return G}
 // Cilindro de líquido listo para usar: radio R, fondo y0, techo y1; devuelve {m: malla, u: uniformes (uHl: altura de la superficie, m; uRp: rizado)}
-function aguaCil(par,R,y0,y1,o={}){const u=Object.assign({uHl:{value:y0},uRp:{value:new THREE.Vector4()}},o.u||{}),mt=liquidMat(Object.assign({cyl:true,B:[R,y0,0,y1],col:'#d8e6e9',per:.12,sc:[.53,.625,.665,.20],steps:10,sl:'(abs(uRp.x)+'+(o.mh||.0011)+'+2e-5)',uniforms:u,ob:o.ob,obW:!!o.ob,head:'uniform float uHl;uniform vec4 uRp;'+(o.head||''),h:'float hs(vec2 q){float r=length(q-uRp.zw);return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*'+(o.mh||.0011)+'*exp((length(q)-'+R.toFixed(5)+')/.0016);}'},o.mat||{}));
+function aguaCil(par,R,y0,y1,o={}){const u=Object.assign({uHl:{value:y0},uRp:{value:new THREE.Vector4()},uMh:{value:o.mh||.0011}},o.u||{}),mt=liquidMat(Object.assign({cyl:true,B:[R,y0,0,y1],col:'#d8e6e9',per:.12,sc:[.53,.625,.665,.20],steps:10,sl:'(abs(uRp.x)+uMh+2e-5)',uniforms:u,ob:o.ob,obW:!!o.ob,head:'uniform float uHl,uMh;uniform vec4 uRp;'+(o.head||''),h:'float hs(vec2 q){float r=length(q-uRp.zw);return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*uMh*exp((length(q)-uB.x)/.0016);}'},o.mat||{}));
  const g=new THREE.CylinderGeometry(R,R,y1-y0,o.seg||64,1).translate(0,(y0+y1)/2,0),m=liquidMesh(par,g,mt);m.u=u;return m}
 // Objeto sumergido para aguaCil: una esfera (uOb: centro y radio, m) con un cilindro corto encima, de radio a y alto b (el ojal)
 const obEsf=(a,b)=>({head:'uniform vec4 uOb;',ob:`vec3 c=p-uOb.xyz;float r=-1.,B=dot(c,d),C=dot(c,c)-uOb.w*uOb.w,q=B*B-C;if(q>0.){float s=-B-sqrt(q);if(s>0.)r=s;}float e=dot(d.xz,d.xz),f=dot(c.xz,d.xz),g=dot(c.xz,c.xz)-${(a*a).toExponential(3)},h=f*f-e*g;if(h>0.&&e>1e-6){float s=(-f-sqrt(h))/e,y=c.y+d.y*s;if(s>0.&&y>uOb.w*.9&&y<uOb.w+${b.toFixed(4)}&&(r<0.||s<r))r=s;}return r;`,u:{uOb:{value:new THREE.Vector4(0,9,0,.001)}}});
@@ -1208,8 +1218,10 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  for(const p of PA){const a=p.x*ca-p.z*sa,b=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(a/.007)+':'+Math.round(b/.007),o=cell.get(k);if(!o||g>o[2])cell.set(k,[a,b,g])}
  const n=cell.size,A=new Float64Array(n),B=new Float64Array(n),G=new Float64Array(n);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9,i=0;for(const q of cell.values()){A[i]=q[0];B[i]=q[1];G[i]=q[2];i++;a0=Math.min(a0,q[0]);a1=Math.max(a1,q[0]);b0=Math.min(b0,q[1]);b1=Math.max(b1,q[1])}
  const K=Math.tan(CAM.fov*Math.PI/360),asp=W/H,kx=1/(K*asp*.97),kt=1/(K*.95),kb=1/(K*.97),Z=ZN.map(z=>({sx:z.sx,sy:z.sy,kx:1/(K*asp*z.ex),ky:1/(K*z.ey)})),nz=Z.length;
- // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla
- const need=(u,w)=>{let d=0;for(let i=0;i<n;i++){const a=A[i]-u,b=B[i]-w,g=G[i];let t=g+(a<0?-a:a)*kx;if(t>d)d=t;t=g+(b>0?b*kt:-b*kb);if(t>d)d=t;for(let k=0;k<nz;k++){const z=Z[k],ax=z.sx*a,by=z.sy*b;if(ax>0&&by>0){const tx=ax*z.kx,ty=by*z.ky;t=g+(tx<ty?tx:ty);if(t>d)d=t}}}return d};
+ // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla. Es el máximo de lo que pide cada punto del montaje, y casi ninguno cuenta: de los cuatro lados basta el que más pide en cada uno; de cada zona reservada, los que no tienen otro que pida más a la vez a lo ancho y a lo alto (F)
+ let R=0,L=0,T=0,D=0;for(let i=0;i<n;i++){R=Math.max(R,G[i]+A[i]*kx);L=Math.max(L,G[i]-A[i]*kx);T=Math.max(T,G[i]+B[i]*kt);D=Math.max(D,G[i]-B[i]*kb)}
+ const F=Z.map(z=>{const Q=[];for(let i=0;i<n;i++)Q.push([G[i]+z.sx*A[i]*z.kx,G[i]+z.sy*B[i]*z.ky]);Q.sort((p,q)=>q[0]-p[0]||q[1]-p[1]);const P=[];let m=-1e9;for(const q of Q)if(q[1]>m){m=q[1];P.push(q)}return {P,x:z.sx*z.kx,y:z.sy*z.ky}});
+ const need=(u,w)=>{let d=Math.max(0,R-u*kx,L+u*kx,T-w*kt,D+w*kb);for(const f of F){const x=u*f.x,y=w*f.y;for(const p of f.P){const s=p[0]-x,t=p[1]-y,v=s<t?s:t;if(v>d)d=v}}return d};
  let bu=(a0+a1)/2,bw=(b0+b1)/2,bd=need(bu,bw),su=(a1-a0)/2,sw=(b1-b0)/2;
  for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?5:30;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.35:.08;sw*=pass?.35:.08}
  // con esa distancia, el montaje se centra en el hueco que queda libre
@@ -1374,8 +1386,8 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
 /* ================= bucle ================= */
 // La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
 // VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
-let LT=0,RUN=false,VQ=-1;
-function loop(now){frame=0;if(document.hidden)return;
+let LT=0,RUN=false,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
+function loop(now){frame=0;if(document.hidden||ESPERA_)return;
  const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
@@ -1609,8 +1621,25 @@ function sonar(dt){const y=S.y,Q=QD(D.u),q=D.gr/QMX,h=Math.max(.002,HY-(YA+y)),i
  sVa.pon(D.z,dt);if(cam('vz',D.z===VZ1||D.z===VZ0)&&(D.z===VZ1||D.z===VZ0))SON.golpe('cristal',{v:.10,r:.9,pos:pVa});
  if(cam('st',S.st)&&S.st)SON.crono(pCr);sCa.pon(MED.on?(S.md==='L'?S.rx:S.q):0,dt);if(cam('tope',MED.on&&S.md!=='L'&&S.q>=LAB.D-1e-6)&&MED.on&&S.q>=LAB.D-1e-6)SON.golpe('metal',{v:.10,r:1.25,pos:pTb})}
 
+/* ================= los programas de la tarjeta, todos a la vez ================= */
+// La primera vez que se abre una práctica, la tarjeta gráfica tiene que traducir varias decenas de programas, uno por material. Pedidos uno detrás de otro, según van haciendo falta, son de uno a dos segundos con la página parada. Aquí se piden juntos los que hacen falta para la primera imagen y se espera sin bloquear nada; los demás (piezas que aún no se ven, ventanas de medida), después, poco a poco, para que tampoco se note la primera vez que salen. En las visitas siguientes el navegador ya los tiene guardados
+// three.js pregunta por el resultado en cuanto pide un programa, y esa pregunta es la que obliga a esperar. Se corta justo ahí: el programa queda pedido y apuntado, y se vuelve a preguntar al dibujar, cuando ya está hecho
+function pideProgramas(listo){const x=HQ&&GLX.getExtension('KHR_parallel_shader_compile');if(!x){listo();return}
+ const NO={},g0=new THREE.BufferGeometry(),E={isScene:true,environment:null,fog:null,overrideMaterial:null,background:null,o:null,traverseVisible(){},traverse(f){f(this.o)}},pide=L=>{const old=R3.getRenderTarget(),err=R3.debug.checkShaderErrors;try{R3.debug.checkShaderErrors=false;GLX.getProgramParameter=()=>{throw NO};E.environment=SC.environment;
+   for(const [m,rt,o] of L){R3.setRenderTarget(rt);E.o={material:m,geometry:o&&o.geometry||g0,isInstancedMesh:!!(o&&o.isInstancedMesh),instanceColor:o&&o.instanceColor||null,receiveShadow:false};try{R3.compile(E,CAM)}catch(e){if(e!==NO)throw e}}}catch(e){console.warn(e)}
+   delete GLX.getProgramParameter;R3.debug.checkShaderErrors=err;R3.setRenderTarget(old)};
+ const M=new Set(),A=[],Z=[],p=V3(),mete=(o,L)=>{for(const m of[].concat(o.material||[]))if(!M.has(m)){M.add(m);L.push([m,null,o])}};SC.updateMatrixWorld();SC.traverseVisible(o=>{if(o.material&&p.setFromMatrixPosition(o.matrixWorld).y<1)mete(o,A)});SC.traverse(o=>mete(o,Z));
+ const t0=performance.now();pide([...A,...AFI.programas(),...BAKE.programas()]);
+ const resto=()=>{if(document.hidden){setTimeout(resto,1000);return}const q=Z.shift();if(!q)return;if(q[0].version!==undefined)pide([q]);setTimeout(resto,60)};
+ const mira=()=>{let ya=true;for(const p of R3.info.programs)if(!GLX.getProgramParameter(p.program,x.COMPLETION_STATUS_KHR)){ya=false;break}if(ya||performance.now()-t0>5000){listo();setTimeout(resto,1500)}else setTimeout(mira,12)};mira()}
 /* ================= arranque ================= */
-TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();invalidate();
+// Una práctica puede estar en dos laboratorios: con ?lab=mecanica en la dirección, la flecha de la cabecera vuelve a ese
+{const L={fisica:'Física',ampliacion:'Ampliación de Física',cuantica:'Física Cuántica',fluidos:'Acústica y Fluidos',meteo:'Meteorología y Clima',electromagnetismo:'Electromagnetismo',circuitos:'Circuitos Eléctricos',fai:'Física Aplicada a la Ingeniería',faioi:'Física Aplicada',mecanica:'Mecánica Clásica',termo:'Termodinámica'},q=new URLSearchParams(location.search).get('lab'),b=document.querySelector('header a.back');if(b&&q&&L.hasOwnProperty(q)){document.body.dataset.lab=q;b.href='laboratorios.html#'+q;b.setAttribute('aria-label','Volver al Laboratorio de '+L[q])}}
+TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();
+// no se dibuja nada hasta que están la luz de la sala y los programas
+// y la imagen aparece cuando ya tiene su luz: si se viera desde el primer momento, se vería cómo se va iluminando
+function salaLista(){pideProgramas(()=>{ESPERA_=false;invalidate();const t0=performance.now(),ve=()=>{if(!HQ||BAKE.done||!document.hidden&&performance.now()-t0>4000)cv.classList.add('ya');else setTimeout(ve,40)};ve()})}
+if(!HQ)ESPERA_=false;if(!HQ||window.__env)salaLista();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const f of FONTS)f();invalidate()});
 window.__app=Object.assign({AFI,fitDesk,columna,cabeCol,pisa,uFT,inv:invalidate,draw:()=>AFI.vista(),R3,SC,CAM,BAKE,BODIES,HL,DESK,PINS,KEYS,WET,uL,HQ,VW,S:()=>S,LAB:()=>LAB,WIN:()=>WIN,TALL:()=>TALL,NV:()=>NV,setAug,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{fly=null;az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate(true)},V0,paso,
  foc:()=>FOC,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}},API);
