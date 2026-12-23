@@ -87,5 +87,28 @@
    2792
   ],
   "corner": "BR"
+ },
+ "momento-espiras": {
+  "file": "app-emo-momento-espiras.html",
+  "h4": "Momento de espiras en campos magnéticos",
+  "name": "emo-momento-espiras",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.12,
+   0.32,
+   1.53,
+   0.035,
+   0.322,
+   -0.02
+  ],
+  "js": "",
+  "wait": 600,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "corner": "TR",
+  "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> m B <tspan font-family=\"KaTeX_Main\">sen</tspan> α"
  }
 }

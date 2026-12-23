@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  87.98,
+  16.44
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> m B <tspan font-family=\"KaTeX_Main\">sen</tspan> α</text>",
+ "blk": "electromagnetismo"
+}

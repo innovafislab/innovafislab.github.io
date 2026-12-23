@@ -7,7 +7,7 @@ const deforma=(g,f)=>{for(const q of[g,g.lo])if(q){const p=q.attributes.position
 const afila=(g,h,kx,kz)=>{const X=(kx-1)/h,Z=(kz-1)/h;return deforma(g,(x,y,z,a,b,c)=>{const u=y+h/2,s=1+X*u,t=1+Z*u,p=a/s,q=c/t;return [x*s,y,z*t,p,b-x*X*p-z*Z*q,q]})},curva=(g,R)=>deforma(g,(x,y,z,a,b,c)=>[x,y-x*x/(2*R),z,a+b*x/R,b,c]);
 // Haz de hilos esmaltados, uno al lado de otro. uv.x: número de hilo a lo ancho del haz; uv.y: metros a lo largo. El hilo vecino está hacia el producto del rumbo del hilo por la normal, así que vale para todas las caras del haz
 // Dos esmaltes, como los del laboratorio: cobre anaranjado, y granate oscuro. El segundo color es el que toman los reflejos débiles, y el tercero, el de los más vivos; después, lo que brillan las luces de la sala y lo metálico que es
-const HESM={cobre:['#ae4c23','.80,.36,.16','1.,.82,.44',15,.50],granate:['#74190f','.46,.10,.08','1.,.62,.52',6,.20]};
+const HESM={cobre:['#ae4c23','.80,.36,.16','1.,.82,.44',15,.50],granate:['#742a25','.46,.17,.14','1.,.66,.54',7,.20]};
 const hiloHz=q=>mat(HESM[q][0],.30,HESM[q][4],{id:'hl'+q,uv:true,dust:.03,head:`uniform mat4 modelMatrix;float heF=0.,heH=0.;vec3 heA,heN;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(${HESM[q][1]}),vec3(${HESM[q][2]}),smoothstep(1.6,7.,q));}
 float heR(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(fract(sin(i*12.9898)*43758.5453),fract(sin((i+1.)*12.9898)*43758.5453),f)-.5;}`,frag:`
 vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
