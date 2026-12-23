@@ -1,0 +1,9 @@
+// recuadros.js <práctica>…: los recuadros de lectura a su tamaño real → /tmp/afi/rec_<práctica>_n.png. D: puntos por píxel (1, 1.25, 1.5, 2). Después, python3 recuadros.py 3 a,b,c
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{require('fs').mkdirSync('/tmp/afi',{recursive:true});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking','--disable-sync','--disable-component-update','--no-first-run']});
+for(const a of process.argv.slice(2)){const c=await b.newContext({viewport:{width:+(process.env.W||1280),height:+(process.env.H||600)},deviceScaleFactor:+(process.env.D||1.5)});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message.slice(0,300)));
+await p.addInitScript(()=>{window.__draw=false;const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return g.call(this,t,/webgl/.test(t)?Object.assign({},o,{preserveDrawingBuffer:true}):o)}});
+await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.goto('http://localhost:8790/'+(process.env.B||'_')+a+'.html');await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0&&!__app.BAKE.busy,null,{timeout:120000});
+await p.waitForTimeout(500);await p.evaluate(()=>{window.__frz=true;window.__draw=true;__app.inv()});await p.waitForTimeout(3500);
+const R=await p.evaluate(()=>{const c=document.getElementById('cv').getBoundingClientRect();return [...document.querySelectorAll('.pin .rz')].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height]})});
+let i=0;for(const r of R){await p.screenshot({path:'/tmp/afi/rec_'+a+'_'+(i++)+'.png',clip:{x:r[0],y:r[1],width:r[2],height:r[3]}})}console.log(a,JSON.stringify(R));await c.close()}await b.close()})();

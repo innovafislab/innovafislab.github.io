@@ -27,15 +27,44 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - La curva de tono no tiñe: lo blanco queda blanco. `SCN.mesa:{alb,col}` cambia el color de la mesa.
 - Los bordes de la mesa son nítidos.
 
-## Fluidez (`core.js`, `foto.js`)
+## Fluidez (`core.js`, `foto.js`, `som.js`)
 
 - La nitidez es fija: ni se baja la resolución ni se mezclan fotogramas cuando algo se mueve. Se probó y Rubén lo vio enseguida: todo se emborrona, los números pequeños se rompen y la imagen tiembla.
-- `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve.
-- Los recuadros solo se redibujan si cambia lo que enseñan. `invalidate(true)`: solo se ha movido la cámara.
+- `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve. `crease` funde las esquinas que coinciden: cada vértice de más se ilumina y se dibuja en cada fotograma.
+- `invalidate(true)`: solo se ha movido la cámara. Entonces no se llama a `paso` ni se rehacen los recuadros. `invalidate()`: ha cambiado algo de la mesa.
+- Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno. Al pararse, todos, y al doble de tamaño.
+- En el portátil de Rubén (Intel UHD 620, 1800 × 960 puntos), con algo en marcha: de 19 a 21 ms por fotograma con la versión de la tarde, a 12 o 13.
+
+### El programa de cada pieza (`som.js`)
+
+`SOMB` escribe el programa entero, en lugar de parchear el de three.js. Hace las mismas cuentas de luz, cada una una sola vez. En `frag` siguen valiendo `diffuseColor`, `normal`, `roughnessFactor`, `metalnessFactor`, `IR`, `vOP`, `vON`, `vWP`, `bumpN` y `radi`. Para el grano, mejor estas, que leen la textura una o dos veces y no tres:
+
+- `tz(f,o)`: la textura de grano a `f` repeticiones por metro, desplazada `o`.
+- `grd(f,o)`: valor y pendiente; `normal=incl(normal,grd(f,o).yz*alto)` da relieve sin escalones.
+- `gW`: metros que mide un píxel sobre la pieza. Sirve para no dibujar lo que no se distingue.
+
+`tri`, `bumpG` y `glyph(q,g)` siguen funcionando, y solo pesan en el material que las usa.
+
+### Lo que se ha aprendido midiendo
+
+- Lo caro en una Intel es leer texturas, y después los triángulos más pequeños que un píxel. Las cuentas salen casi gratis.
+- `discard` obliga a sombrear antes de comparar la profundidad. La mesa y la pared van las últimas, y lo opaco se ordena de cerca a lejos.
+- El panorama se lee en mapas cúbicos de 11 bits por color (`cubDe`): ni arcotangentes ni texturas de 16 bits.
+- La frecuencia de la tarjeta cambia tanto de un momento a otro que una medida suelta no dice nada: hay que intercalar la versión nueva con la de antes y quedarse con los mínimos.
+
+### Vidrio fino, tubos y gotas
+
+En una pieza estrecha la superficie gira mucho dentro de un solo píxel, y si se mira un único punto salen motas y líneas a trozos que tiemblan. `glassMat` promedia el reflejo y el canto en cuatro puntos; el agua en tubos, los chorros y las gotas usan `PINTA`, que calcula el color entero en dos o cuatro puntos. No se ve en una captura con todo quieto, porque ahí la imagen ya está afinada: `af/t/vivo.js` saca las dos.
 
 ## Ventanitas
 
 `fitV0` prueba la fila de abajo y la columna de la izquierda y se queda con la que deja el aparato más cerca. No hay que hacer nada.
+
+Si en el recuadro hay una escala, `drawOrtho(..., {e:['y', origen, división, tope]})`: el eje ('x' o 'y'), la altura del cero (m), lo que mide una división (m; 1 mm si no se dice) y cuánto se puede acercar como mucho. Con eso cada división mide un número entero de píxeles y todas las rayas se ven iguales; sin eso, unas salen oscuras y otras casi no se ven.
+
+## Una práctica en dos laboratorios
+
+Con `?lab=mecanica` en el enlace, la flecha de la cabecera vuelve a ese laboratorio. Ya está en `boot.js`, para todas.
 
 ## Sonido (`son.js` y `s.js`)
 

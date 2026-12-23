@@ -42,6 +42,8 @@ float tick(float c,float P,float hw,float px){return box(abs(fract(c/P+.5)-.5)*P
 float gl1(vec2 p,float g,float l){vec2 c=clamp(p,vec2(.005),vec2(ADV-.005,.995)),o=step(vec2(0.),p)*step(p,vec2(ADV,1.));return o.x*o.y*TND(vec2((g+c.x/ADV)/12.,c.y),l);}
 // cifra g en su casilla: x, de 0 a ADV; y, de 0 a 1. dx, dy: lo que cambia q de un píxel al siguiente. Cuatro lecturas por píxel; el trazo se refuerza, porque la tinta se mezcla en luz y no en tono
 float glyph(vec2 q,float g,vec2 dx,vec2 dy){float l=log2(max(96.*max(length(dx),length(dy)),1.));dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,l)+gl1(q+dx-dy,g,l)+gl1(q-dx+dy,g,l)+gl1(q+dx+dy,g,l))*.25;return s*(1.75-.75*s);}
+// una cifra suelta: donde q salta de una cifra a otra, lo que cambia de un punto a otro no vale para elegir el nivel
+float glyph(vec2 q,float g){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return glyph(q,g,dx,dy);}
 float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||q.y<-.15||q.y>1.15)return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
 float cm(vec2 q){vec2 dx=dFdx(q),dy=dFdy(q);return q.y<-.15||q.y>1.15?0.:glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy);}`;
 const uD={tD:{value:DIG}};

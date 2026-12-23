@@ -12,6 +12,9 @@ vec3 grd(float f,float o){float l=max(gL+log2(f),0.),s=exp2(l)*.00390625;vec2 u=
 // inclina la normal con esa pendiente
 vec3 incl(vec3 n,vec2 g){g*=min(1.,.30/max(length(g),1e-6))*(1.-1.6*gK);return normalize(n-normalMatrix*(gX.x?vec3(0.,g.y,g.x):gX.y?vec3(g.x,0.,g.y):vec3(g,0.)));}
 `,GRANO0='vec4 tz(float f,float o){return tri(vOP*f+o,normalize(vON));}vec3 grd(float f,float o){return vec3(tz(f,o).r,0.,0.);}vec3 incl(vec3 n,vec2 g){return n;}\n#define gW max(length(fwidth(vOP)),1e-7)\n';
+// Funciones que solo entran en el programa si el material las nombra. tri: el grano leído por las tres caras a la vez (cuesta el triple que tz); bumpG: relieve con las diferencias de altura ya medidas
+const OTRAS={tri:'vec4 tri(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return texture2D(tN,p.zy)*w.x+texture2D(tN,p.xz)*w.y+texture2D(tN,p.xy)*w.z;}\n',
+ bumpG:'vec3 bumpG(vec3 N,vec3 P,float hx,float hy){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(hx*r1+hy*r2);g*=min(1.,.45*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}\n'};
 const SOMB=(o,pl,fin)=>{const T=pl==='t',V2=(a,b)=>'vec2('+f5(a)+','+f5(b)+')',O=V2(TBL.x0,TBL.z0),W=V2(TBL.x1-TBL.x0,TBL.z1-TBL.z0),v3=a=>'vec3('+a.map(f5).join(',')+')';
  return `#define STANDARD
 uniform vec3 diffuse,emissive;uniform float roughness,metalness,opacity,envMapIntensity;uniform mat3 normalMatrix;varying vec3 vViewPosition,vNormal;
@@ -20,7 +23,7 @@ uniform vec3 diffuse,emissive;uniform float roughness,metalness,opacity,envMapIn
 #include <map_pars_fragment>
 struct PhysicalMaterial{float specularRoughness;};
 varying vec3 vOP,vON,vWP;${o.uv?'varying vec2 vUU;':''}${CEN}varying vec4 vIr;uniform sampler2D tN,tTA;uniform samplerCube tEC;uniform float uRoom,uDs;uniform vec4 uGr;
-${TONS}${GRANO}vec3 bumpN(vec3 N,vec3 P,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}
+${TONS}${GRANO}${Object.entries(OTRAS).filter(([k])=>[o.head,o.frag,o.rad,o.after,o.end].join().includes(k+'(')).map(e=>e[1]).join('')}vec3 bumpN(vec3 N,vec3 P,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}
 vec3 alMundo(vec3 v){return (vec4(v,0.)*viewMatrix).xyz;}
 vec3 radi(vec3 v,vec3 n,float r){return textureLod(tEC,alMundo(mix(reflect(-v,n),n,r*r)),clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}
 ${o.head||''}
