@@ -8,6 +8,7 @@
 | Electromagnetismo | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 | Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
+| Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
 
 ## Bloques libres
 
@@ -17,7 +18,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 |---|---|---|
 | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
-| Laboratorio de Física (`#fisica`) | `app-fis-*` | `af/fis-*`, `af/common/fis_*.js` |
 | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 
 Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
