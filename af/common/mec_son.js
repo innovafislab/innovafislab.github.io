@@ -1,8 +1,8 @@
 /* ================= sonido de las prácticas de Mecánica Clásica ================= */
 // Sin archivos: ruido filtrado y golpes hechos con unos pocos tonos que se apagan. Se oye a partir del primer toque (antes, el navegador no deja) y se calla con el altavoz de la cabecera de la escena; esa elección vale para todas las prácticas.
 // SNM.voz(clave, hacer): sonido continuo; hacer(c, salida) monta sus nodos y devuelve f(v), que lo ajusta. SNM.pon(clave, v): su nivel. SNM.golpe(tonos, o): tonos, [hercios, amplitud, segundos que dura]
-const SNM=(()=>{let c=null,m=null,nb=null,ab=false;const V={},Q={};let mu=false;try{mu=localStorage.getItem('ifl:mudo')==='1'}catch(e){}
- const nivel=()=>{if(c&&m)m.gain.setTargetAtTime(mu||document.hidden?0:.9,c.currentTime,.05)};
+const SNM=(()=>{let c=null,m=null,nb=null,ab=false,VO=.9;const V={},Q={};let mu=false;try{mu=localStorage.getItem('ifl:mudo')==='1'}catch(e){}
+ const nivel=()=>{if(c&&m)m.gain.setTargetAtTime(mu||document.hidden?0:VO,c.currentTime,.05)};
  const abre=()=>{if(c===0||mu)return;if(!c){try{c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){c=0;return}m=c.createGain();m.gain.value=0;const k=c.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=5;m.connect(k);k.connect(c.destination);
    const n=Math.round(c.sampleRate*3.1);nb=c.createBuffer(1,n,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const f=2000;for(let i=0;i<f;i++){const u=i/f;d[i]=d[i]*u+d[n-f+i]*(1-u)} // el final empalma con el principio
    for(const k in V)Q[k]=V[k].hacer(c,m);for(const k in V)if(V[k].v!==undefined)Q[k](V[k].v)}
@@ -19,7 +19,7 @@ const SNM=(()=>{let c=null,m=null,nb=null,ab=false;const V={},Q={};let mu=false;
    for(const [f,a,d] of T){const n=c.createOscillator(),e=c.createGain();n.frequency.value=f*(1+(Math.random()-.5)*.006);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(a,t+.0012);e.gain.exponentialRampToValueAtTime(Math.max(1e-5,a*.0008),t+d);n.connect(e);e.connect(g);n.start(t);n.stop(t+d+.02);fin=Math.max(fin,d)}
    if(o.r){const [f,q,a,d]=o.r,n=c.createBufferSource(),b=c.createBiquadFilter(),e=c.createGain();n.buffer=nb;b.type=o.rt||'bandpass';b.frequency.value=f;b.Q.value=q;e.gain.setValueAtTime(a,t);e.gain.exponentialRampToValueAtTime(Math.max(1e-5,a*.001),t+d);n.connect(b);b.connect(e);e.connect(g);n.start(t,Math.random()*2.5);n.stop(t+d+.02);fin=Math.max(fin,d)}
    setTimeout(()=>g.disconnect(),(fin+(o.en||0)+.2)*1000)},
-  get t(){return c?c.currentTime:0},get mudo(){return mu},calla(v){mu=!!v;try{localStorage.setItem('ifl:mudo',mu?'1':'0')}catch(e){}ui();if(mu)nivel();else abre()},ini(){const b=$('#sndBtn');if(b)b.onclick=()=>R.calla(!mu);ui()}};
+  get t(){return c?c.currentTime:0},/* volumen de toda la práctica */set vol(v){VO=v;nivel()},get mudo(){return mu},calla(v){mu=!!v;try{localStorage.setItem('ifl:mudo',mu?'1':'0')}catch(e){}ui();if(mu)nivel();else abre()},ini(){const b=$('#sndBtn');if(b)b.onclick=()=>R.calla(!mu);ui()}};
  return R})();
 // un plato que gira sobre sus rodamientos: un siseo leve y grave, con las bolas, que suben con la velocidad; v, de 0 a 1
 const vozGiro=(c,s)=>{const N=SNM.ruido(c,s,[['bandpass',540,.8,.55],['bandpass',1900,1.4,.20],['lowpass',150,.5,.50]]),l=c.createOscillator(),lg=c.createGain();l.type='triangle';l.frequency.value=2;lg.gain.value=0;l.connect(lg);lg.connect(N.g.gain);l.start();

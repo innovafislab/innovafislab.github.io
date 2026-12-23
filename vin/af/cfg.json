@@ -509,28 +509,6 @@
   ],
   "corner": "TL"
  },
- "mec-max": {
-  "file": "app-mec-rueda-maxwell.html",
-  "h4": "Conservación de la energía mecánica",
-  "name": "mec-rueda-maxwell",
-  "lab": "mecanica",
-  "view": [
-   -0.06,
-   0.2,
-   1.02,
-   0.045,
-   0.795,
-   0
-  ],
-  "js": "__app.setF(19);__app.D.s=.052;__app.D.th=.35;__app.D.pz=1;__app.wSync();__app.LUZ.todo();window.__frz=true;",
-  "wait": 1500,
-  "crop": [
-   30,
-   150,
-   2790
-  ],
-  "corner": "TR"
- },
  "cua-ste": {
   "file": "app-cua-stefan-boltzmann.html",
   "h4": "Ley de Stefan-Boltzmann",
