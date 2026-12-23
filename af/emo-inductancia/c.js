@@ -1,6 +1,6 @@
 /* ================= estado ================= */
-// Lo que cambia de un laboratorio a otro y se conserva durante la sesión: inductancia de cada solenoide (respecto a la que le toca por sus medidas), capacidad de los condensadores, base de tiempos y sensibilidad del osciloscopio y mando de frecuencia del generador
-function newLab(){const u=k=>1+(rnd()-.5)*k;return {kL:SOL.map(()=>u(.014)),kC:u(.014),gT:u(.010),gV:u(.03),gF:u(.03)}}
+// Lo que cambia de un laboratorio a otro y se conserva durante la sesión: inductancia de cada solenoide (respecto a la que le toca por sus medidas), capacidad de los condensadores, base de tiempos y sensibilidad del osciloscopio y mando de frecuencia del generador. v: versión de los mandos (las escalas cambiaron: lo guardado con otra no vale)
+function newLab(){const u=k=>1+(rnd()-.5)*k;return {v:2,kL:SOL.map(()=>u(.014)),kC:u(.014),gT:u(.010),gV:u(.03),gF:u(.03)}}
 let LAB=newLab();const SESV=1;
 // partes: qué solenoides se comparan en cada una
 const PAR=[[2,5,6],[0,3,4],[0,1,2]];
@@ -89,7 +89,7 @@ function campos(){AUG.visible=true;if(!CB.e)CB.e=lineas(.0275,.0590,0,EXB.yh,[-.
 AUG.lin=(i1,i2)=>{const c=cu>=0?cu:-1;if(c>=0&&!CB.s[c]){const o=SOS[c],q=SOL[c],e=q.d/2;CB.s[c]=lineas(q.d/2,q.l,-EXB.L/2-.0006-o.H/2,SO.ch,[-.78,-.42,.42,.78].map(k=>k*(e-.0015)),CB.m.s,[-o.H/2-.040,o.H/2+.040,-SO.ch+.0015,.095])}for(const k in CB.s)CB.s[k].G.visible=+k===c&&pl===1;CB.m.e.opacity=.85*Math.min(1,Math.sqrt(Math.abs(i1))*1.1);CB.m.s.opacity=.95*Math.min(1,Math.sqrt(Math.abs(i2))*1.15);if(AUG.s1!==(i1<0)){AUG.s1=i1<0;for(const l of CB.e.A)l.sen(i1<0?-1:1)}if(c>=0&&(AUG.s2!==(i2<0)||AUG.c2!==c)){AUG.s2=i2<0;AUG.c2=c;for(const l of CB.s[c].A)l.sen(i2<0?-1:1)}};
 function augSync(){invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(Array.isArray(x.kL)&&x.kL.length===7&&x.kL.every(v=>n(v,.98,1.02))&&n(x.kC,.98,1.02)&&n(x.gT,.99,1.01)&&n(x.gV,.97,1.03)&&n(x.gF,.97,1.03)))return;LAB={kL:x.kL.slice(),kC:x.kC,gT:x.gT,gV:x.gV,gF:x.gF};const o=initState(),r=(k,a,b)=>Math.round(f(k,a,b,o[k]));S={part:r('part',0,2),c:r('c',0,6),td:r('td',0,19),vd:r('vd',0,9),px:f('px',-5,5,0),py:f('py',-4,4,o.py),gm:r('gm',0,5),gr:f('gr',1,10,5),gs:r('gs',0,2),ga:f('ga',0,10,5),on:r('on',0,1),mg:r('mg',0,1)};if(!PAR[S.part].includes(S.c))S.c=PAR[S.part][0]}
+function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(x.v===2&&Array.isArray(x.kL)&&x.kL.length===7&&x.kL.every(v=>n(v,.98,1.02))&&n(x.kC,.98,1.02)&&n(x.gT,.99,1.01)&&n(x.gV,.97,1.03)&&n(x.gF,.97,1.03)))return;LAB={v:2,kL:x.kL.slice(),kC:x.kC,gT:x.gT,gV:x.gV,gF:x.gF};const o=initState(),r=(k,a,b)=>Math.round(f(k,a,b,o[k]));S={part:r('part',0,2),c:r('c',0,6),td:r('td',0,19),vd:r('vd',0,9),px:f('px',-5,5,0),py:f('py',-4,4,o.py),gm:r('gm',0,5),gr:f('gr',1,10,5),gs:r('gs',0,2),ga:f('ga',0,10,5),on:r('on',0,1),mg:r('mg',0,1)};if(!PAR[S.part].includes(S.c))S.c=PAR[S.part][0]}
 /* ================= piezas que se manejan ================= */
 const KEYS={osc:{dbl:()=>OSC.vista()},gen:{dbl:()=>GEN.vista()},exc:{dbl:()=>[EXC.cen(),.34,EXC.g.rotation.y-.35,.45]},caj:{dbl:()=>[CAJ.cen(),.30,CAJ.g.rotation.y,.75]}};
 tag(OSC.B,'osc');tag(GEN.B,'gen');tag(EXC.B,'exc');tag(CAJ.B,'caj');for(const p of PLG)tag(p.B,'plg');KEYS.plg={dbl:()=>KEYS['so'+S.c].dbl()};

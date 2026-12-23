@@ -54,7 +54,7 @@ function llega(){if(MOV.some(q=>q.u<1))return;if(S.c===2){const a=Ck(1),b=Ck(2);
 const haciaA=(W,x,z)=>{const v=V3(x,0,z).transformDirection(new THREE.Matrix4().copy(W).invert());return MX(0,0,0,0,0,Math.atan2(-v.z,v.x))},Z4=MX(0,0,.0004);
 const PM_={t:traslada(QLT,()=>{const [c,s,f,e]=SITR[S.n-1],d=LAY[LK].dt[S.n-1];return mul(CRB.W,cn6(c,s,f,e),Z4,haciaA(CRB.W,...d))},{cab:'R3',h:.050}),
  p:traslada(QLP,()=>S.c?mul(BOT.W,b32(1,-1,1),Z4,haciaA(BOT.W,...LAY[LK].dp[1])):mul(CCB.W,cn6(1,1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dp[0])),{cab:'B1',h:.060,T:1.45,por(){const L=LAY[LK].por.map(q=>V3(...q));return S.c?L:L.reverse()}}),
- n:traslada(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.060,T:1.3})};
+ n:traslada(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.080,T:1.3})};
 // puentes: puestos, uno en las hembrillas de dentro de cada lado; quitados, tumbados en la mesa junto a la caja
 PM_.b=PUS.map((O,i)=>traslada(O,()=>{if(S.c===2)return mul(BOT.W,MX(0,B32.h+.0005,(i?-1:1)*B32.z));const [x,z,a]=LAY[LK].pu[i];return mul(MX(x,PUE.w/2+.0002,z,0,a),MX(0,0,0,Math.PI/2))},{ej:1,ci:0,h:.034,T:1.05}));
 /* ================= disposición y cables ================= */
@@ -68,7 +68,7 @@ const VIA={S:{B3:()=>[[-.140,-.036],[-.128,-.012]],B1:e=>S.c?[[.190,.090],[.202,
  T:{B3:()=>[[-.046,-.224],[-.084,-.206]],B1:e=>S.c?[[.206,.070],[.206,-.060],[.222,-.220]]:[[.206,.070],[.196,-.040],[.150,.0070,-.110],[.092,.0560,-.128]],B2:e=>S.c?[[.045,-.225],[-.010,-.218]]:curva2(...e,.45,.006,.45),R3:e=>S.n===4?[[-.090,.0230,.082],[.000,.090],[.070,.098]]:curva2(...e,.45,.006,.45)}};
 const vias=(k,e)=>{const v=VIA[LK][k];return v?v(e):curva2(...e,.45,.006,.45)};
 function cable(k){const e=K(k);HZ.set(k,...e,vias(k,e),{k:.014})}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['sw',SWB],['cr',CRB],['cc',CCB],['bot',BOT],['met',MET],['cro',CRO]])o.sit(...L[k]);pon(QLC,mul(SWB.W,cajaH(...CO2.sit.c,CO2.h),Z4,haciaA(SWB.W,...L.di[0])));pon(QLI,mul(CRB.W,cn6(0,-1,-1,0),Z4,haciaA(CRB.W,...L.di[1])));for(const q of MOV)q.pon();for(const k of['R1','R2','B3'])cable(k);
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];PM_.n.h=TALL?.060:.080;for(const [k,o] of[['src',SRC],['sw',SWB],['cr',CRB],['cc',CCB],['bot',BOT],['met',MET],['cro',CRO]])o.sit(...L[k]);pon(QLC,mul(SWB.W,cajaH(...CO2.sit.c,CO2.h),Z4,haciaA(SWB.W,...L.di[0])));pon(QLI,mul(CRB.W,cn6(0,-1,-1,0),Z4,haciaA(CRB.W,...L.di[1])));for(const q of MOV)q.pon();for(const k of['R1','R2','B3'])cable(k);
  {const s=SRC.red();HR.set('M1',...redA(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
  {const p=hacia(MET.W,0,0,.0230);RT.met.position.set(p.x,.0003,p.z);RT.met.rotation.y=MET.g.rotation.y;const q=hacia(CRB.W,L.rc,0,CN6.d/2+(L.rz||.0210));RT.rc.position.set(q.x,.0003,q.z);RT.rc.rotation.y=CRB.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
