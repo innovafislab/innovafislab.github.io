@@ -295,5 +295,26 @@
    2790
   ],
   "corner": "TR"
+ },
+ "tfe-metales": {
+  "file": "app-tfe-capacidad-metales.html",
+  "h4": "Capacidad calorífica de los metales",
+  "name": "tfe-capacidad-metales",
+  "lab": "termo",
+  "view": [
+   0.05,
+   0.38,
+   0.835,
+   0.018,
+   0.0665,
+   0.03
+  ],
+  "js": "for(let i=0;i<900;i++)__app.fisica(.25);__app.S().t=227.46;for(let i=0;i<20;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }

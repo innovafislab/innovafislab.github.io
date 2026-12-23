@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  150,
+  30.49,
+  95.61,
+  14.79
+ ],
+ "html": "<text x=\"150\" y=\"42\" class=\"m a\" style=\"font-size:13px\" data-eq=\"1\">I V Δt <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> c m ΔT</text>",
+ "blk": "termo"
+}
