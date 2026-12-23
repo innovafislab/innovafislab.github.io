@@ -4,10 +4,23 @@
 |---|---|---|---|
 | 1 | Acústica y Fluidos (`#fluidos`) y el motor común | `app-flu-*` | `af/common/`, `af/f/`, `af/t/` y las diez carpetas actuales |
 | Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | no usa el taller |
-| 2 | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
-| 3 | Circuitos Eléctricos (`#circuitos`) y Termodinámica y Física Estadística (`#termo`) | `app-cir-*`, `app-tfe-*` | `af/cir-*`, `af/tfe-*`, `af/common/cir_*.js`, `af/common/tfe_*.js` |
 
-Los demás bloques no se tocan sin avisar antes al coordinador.
+## Bloques libres
+
+El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a la tabla de arriba y se sube este archivo antes de tocar nada más, para que los demás lo vean.
+
+| Bloque | Archivos en `main` | Carpetas y módulos en `taller` |
+|---|---|---|
+| Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
+| Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
+| Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
+| Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
+| Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
+| Laboratorio de Física (`#fisica`) | `app-fis-*` | `af/fis-*`, `af/common/fis_*.js` |
+| Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
+| Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
+
+Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: tienen códigos de alumnos en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
 
 ## Prácticas sin simulación
 
@@ -17,7 +30,7 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 Termodinámica: equivalente mecánico del calor, capacidad calorífica de los gases, capacidad calorífica de los metales, expansión de Joule-Thomson.
 
-«Dinámica de circuitos RC» está en Circuitos y en Electromagnetismo: la hace el puesto 3 (`app-cir-rc.html`) y la enlaza en los dos sitios. Es la única tarjeta de Electromagnetismo que toca.
+«Dinámica de circuitos RC» está en Circuitos y en Electromagnetismo: la hace quien lleve Circuitos (`app-cir-rc.html`) y la enlaza en los dos sitios.
 
 ## En marcha
 

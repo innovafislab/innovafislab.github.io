@@ -15,6 +15,10 @@ bash taller/prepara.sh
 
 `prepara.sh` enlaza `af` y `vin`, compila el comprobador físico, excluye de git las páginas de prueba y arranca el servidor local (puerto 8790). Si el contenedor se reinicia, hay que volver a lanzarlo.
 
+## Antes de empezar
+
+Lee `ESTILO.md`: dice cómo se reparte la pantalla en portátil y en móvil, cómo son los mandos, las lecturas y la guía, y en qué simulaciones fijarse. Las capturas están en `referencias/`.
+
 ## Quién lleva qué
 
 `BLOQUES.md` lo dice. Nadie toca los archivos de otro bloque.

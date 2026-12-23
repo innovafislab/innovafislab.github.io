@@ -1,0 +1,105 @@
+# Cómo son las simulaciones: distribución, mandos y criterios
+
+Todas las simulaciones de la web siguen el mismo patrón. Quien haga una nueva copia este patrón, no inventa otro. El motor del taller (`af/common/`) ya lo trae resuelto casi todo; aquí está el porqué y lo que hay que vigilar.
+
+## Simulaciones de referencia
+
+Ábrelas y úsalas antes de empezar, en ventana grande y en tamaño de móvil. Hay capturas en `referencias/`.
+
+| Para fijarse en | Simulación (archivo en `main`) | Código en el taller |
+|---|---|---|
+| Aparatos eléctricos, cables, osciloscopio, lecturas en recuadros | Vibración de cuerdas (`app-flu-vibracion-cuerdas.html`) | `af/vib` |
+| Piezas sueltas, agua, calibre, elegir una pieza u otra | Principio de Arquímedes (`app-flu-arquimedes.html`) | `af/arq` |
+| Muchos mandos en poco sitio, líquidos, termómetro | Tensión superficial (`app-flu-tension-superficial.html`) | `af/ten` |
+| Dos partes en la misma práctica, portátil con programa | Ondas sonoras acopladas (`app-flu-ondas-sonoras.html`) | `af/ond` |
+| Montar un circuito a mano, polímetros, ventanita del esquema, rótulos en la mesa | Ley de Ohm (`app-amp-ley-ohm-3d.html`) | no |
+| Calidad de los objetos y botones de visualización | Borrador cuántico (`app-cua-borrador-cuantico.html`) | no |
+| Fuentes, polímetros y bobinas | Inducción, Campo magnético, Resistencia interna, Condensador (`app-amp-*.html`) | no |
+
+De las que no están en el taller se puede leer el código en el propio HTML.
+
+## Pantalla grande (portátil)
+
+- Cabecera de una línea: flecha de volver, título, «Danos tu opinión» y «Ocultar guía». Si la práctica tiene partes, sus pestañas van en la cabecera, y la cabecera no se mueve al cambiar de pestaña.
+- La escena ocupa todo lo que queda a la izquierda de la guía. La guía, siempre con el mismo ancho en todas las simulaciones, se puede ocultar.
+- Arriba a la izquierda de la escena, en este orden: «Vista inicial», el botón naranja de visualización y el de reinicio (↺).
+- Los mandos van en un panel pequeño dentro de la escena, en el rincón donde menos estorbe: 268 px de ancho, agrupados, sin título. Para hacerle sitio se desplaza el encuadre; nunca se achica el montaje.
+- Abajo a la izquierda, los recuadros de lectura: ampliaciones de lo que hay que leer (regla, dinamómetro, termómetro) y pantallas de los aparatos, cada uno con su rótulo corto y su unidad. Los recuadros se amplían a su vez con la rueda o con dos dedos.
+- Nada tapa el montaje en la vista inicial: ni botones, ni panel, ni recuadros.
+
+## Móvil en vertical
+
+- Arriba la cabecera, después la escena (la mayor parte de la pantalla) y debajo solo los mandos, lo más compactos posible: deslizadores en una línea, botones en una o dos filas. Todo a la vista, sin tener que desplazarse.
+- La guía se abre con su botón y tapa la escena; «atrás» vuelve primero al experimento y solo desde ahí sale de la práctica.
+- El montaje se coloca para esta forma: si hace falta, las piezas cambian de sitio (como en `af/ond`, con `LAY`) para llenar la altura. No vale la misma vista horizontal en pequeño.
+- Cada dial que se gira con el ratón tiene además su deslizador, porque con el dedo es difícil.
+- Lo que se arrastra con el dedo va por encima del dedo, para que se vea dónde se suelta.
+
+## Móvil en horizontal
+
+- Los mandos pasan solos a una columna estrecha a la derecha. La escena llena el alto de la pantalla.
+
+## Vista inicial
+
+- Cercana, con el montaje lo más grande posible y sin cortar ningún aparato; la mesa sí se puede cortar. En perspectiva, de 20° a 40° de altura. Nunca desde arriba.
+- Se comprueba mirándola en 1500×900, 1280×720, 430×860, 393×714 y 860×400.
+- La escena no se reescala ni se reencuadra sola durante el experimento.
+
+## Cámara y gestos
+
+- Arrastrar gira; rueda o dos dedos acercan hacia el punto donde está el puntero o los dedos; dos dedos o botón derecho desplazan. Al girar con zoom, se gira alrededor del objeto que se mira.
+- Doble clic en un aparato lo acerca; otro doble clic vuelve a la vista anterior.
+- La rueda sobre un mando giratorio (diales, selectores, palomillas) lo gira, con cambios que se noten. Sobre todo lo demás hace zoom. Pellizcar en el panel táctil sobre un mando hace zoom, no gira.
+- Un dial se puede arrastrar, girar con la rueda, o llevar a un número tocando ese número de su escala.
+- Tocar un cable por cualquier punto coge uno de sus extremos.
+
+## Mandos
+
+- Deslizadores: pista muy fina y oscura, botón redondo claro. A los lados, «−» y «+» como serigrafiados, sin aspecto de botón. Son continuos: el alumno elige la medida. Los hace `mcSl`.
+- Selector de parte o de pieza: fila de segmentos unidos, el elegido en oscuro (`mcTabs`).
+- Acción principal: un solo botón azul oscuro, a todo el ancho, con su icono («Pulsar el hilo», «Recoger agua»). Tiene que saberse cuál pulsar sin entender el idioma (`mcActs` con `go:true`).
+- Acciones secundarias (medir, vaciar): botones claros.
+- El botón naranja muestra lo que no se ve: corrientes, campos, fuerzas, o la cámara lenta. Apagado al abrir, sin leyendas ni textos al pulsarlo. Los campos se dibujan quietos (uno alterno oscila) y solo se mueven las corrientes. Capa sutil, visible desde cualquier lado. Si el rótulo es largo, en dos líneas.
+- Nada cambia de tamaño ni se mueve al usarlo: un texto que cambia no salta de renglón ni desplaza la imagen.
+
+## Lecturas y medidas
+
+- Es un gemelo de la práctica real: solo lo que se ve en el laboratorio. Sin gráficas que no existan en el experimento.
+- Lo que se lee, se lee en el aparato, con la precisión que tiene ese aparato: una regla con medios milímetros no da 34,59 cm. Nada escrito dos veces.
+- Todo aparato indica sus unidades, sin tapar la graduación.
+- Lo que no se mide o es engorroso (masas, diámetros pequeños) se da como dato con su error, en la guía.
+- Valores reales con su dispersión: piezas iguales con pequeñas diferencias, ruido y rozamiento como en el laboratorio. Cada sesión, un montaje algo distinto.
+- Con esas medidas, el alumno tiene que llegar al resultado de la ficha dentro del error.
+- Coma decimal; unidades del sistema internacional; la unidad imaginaria, i.
+
+## Al abrir y al volver
+
+- Al abrirla, todo está ya montado, encendido y midiendo algo. No hay que encender ni ajustar nada antes.
+- Al salir y volver a entrar en la misma sesión se conserva lo último.
+
+## Aparatos y montaje
+
+- Forma, bornes, mandos y conexiones, los del montaje real de la ficha. Sin marcas. Rótulos en español.
+- Cables cortos y directos, con curvas suaves, de colores distintos por circuito (rojo, azul, amarillo, negro), con las clavijas metidas en su borne. Ninguno atraviesa nada.
+- Junto a cada polímetro, un rótulo en la mesa, como grabado, que diga qué mide.
+- Lo blanco es blanco, no gris. Los dígitos de siete segmentos, bien ensamblados.
+- Materiales con vida: grano, roces, cantos gastados, reflejos. También por detrás: tapa, tornillos, rejilla, placa y cable de red.
+- Cada efecto sale de su causa: una barrera cuenta solo si algo corta el haz; si cae agua de una manguera, la manguera la lleva dentro.
+- Lo que se mueve se nota que se mueve: una correa corre, un eje gira, un indicador tiembla.
+
+## Guía
+
+Los apartados son siempre los mismos y en este orden: Objetivo, Fundamento, Qué hacer, Tabla, Datos y errores, Vista. Modelo: `af/vib/guia.html`.
+
+- Corta y al grano, alineada con la ficha: mismo procedimiento, mismas repeticiones, misma notación. Texto seguido, sin listas con viñetas.
+- Primero sitúa al alumno (qué se hace y para qué, también en cada parte) y luego dice cómo medir, nombrando los botones.
+- Cada símbolo, definido antes de usarlo. Una ecuación por línea, con aire, en KaTeX.
+- «Datos y errores» es concreto: qué magnitud, en qué aparato y de dónde sale su error (división de la escala, última cifra, nonio).
+- No se dice cómo se obtiene el resultado a partir de la pendiente o de la ordenada: eso lo deduce el alumno.
+- Sin guiones largos para incisos. Frases sencillas y completas.
+
+## En la web
+
+- La tarjeta de la práctica lleva una captura real de su simulación, recortada cerca de lo que la identifica, en claro y en oscuro, con la ecuación fundamental encima.
+- Las simulaciones funcionan también en modo oscuro.
+- Las fichas de los profesores no se tocan. Las rúbricas no se publican.
