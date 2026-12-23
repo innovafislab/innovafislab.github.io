@@ -11,41 +11,36 @@ const LUZ=(()=>{const P=Object.assign({dir:[-.58,.68,.45],tan:.085,kc:[8.4,8.05,
   uEN.uBn.value.set(...P.sue)} // lo que reflejan las piezas hacia abajo fuera de la mesa: el suelo, más oscuro
  A.forEach((q,i)=>q.s=(i*.7548776)%1);A.sort((a,b)=>a.s-b.s);
  /* ----- lienzos ----- */
- const hf=(w,h,f)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:f,magFilter:f,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),zt=n=>{const t=new THREE.WebGLRenderTarget(n,n,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,stencilBuffer:false,generateMipmaps:false});t.depthTexture=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);t.depthTexture.minFilter=t.depthTexture.magFilter=THREE.NearestFilter;return t};
- const ZA=zt(1024),ZK=zt(COARSE?1024:2048),ZB=zt(512),LC=new THREE.OrthographicCamera(-1,1,1,-1,.01,4),PC=new THREE.Camera(),C0=new THREE.Camera(),zMat=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide});PC.layers.set(2);
- const U={tZ:{value:null},tZB:{value:ZB.depthTexture},uM:{value:new THREE.Matrix4()},uD:{value:V3()},uX:{value:V3()},uY:{value:V3()},uC:{value:V3()},uG:{value:V3()},uO:{value:0},uIs:{value:1},uRg:{value:1},uTn:{value:.1},uPh:{value:0},uVT:{value:new THREE.Vector2()}};
- const VIS=(nb,np,rb,rm)=>`uniform sampler2D tZ;uniform mat4 uM;uniform vec3 uD,uX,uY,uC,uG;uniform float uO,uIs,uRg,uTn,uPh;
+ const hf=(w,h,f)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:f,magFilter:f,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),FL=!!GLX.getExtension('EXT_color_buffer_float'),
+  // mapa de profundidad visto desde la luz: en un color de un solo canal, que la tarjeta lee varias veces más deprisa que una profundidad
+  zt=n=>{const o={minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,stencilBuffer:false,generateMipmaps:false},t=new THREE.WebGLRenderTarget(n,n,FL?Object.assign(o,{type:THREE.FloatType,format:THREE.RedFormat}):o);if(FL)t.z=t.texture;else{t.z=t.depthTexture=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);t.z.minFilter=t.z.magFilter=THREE.NearestFilter}return t};
+ const ZA=zt(COARSE?768:1024),ZK=zt(COARSE?768:1024),LC=new THREE.OrthographicCamera(-1,1,1,-1,.01,4),PC=new THREE.Camera(),C0=new THREE.Camera(),zMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,toneMapped:false,vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(gl_FragCoord.z);}'});PC.layers.set(2);
+ const U={tZ:{value:null},uM:{value:new THREE.Matrix4()},uD:{value:V3()},uX:{value:V3()},uY:{value:V3()},uC:{value:V3()},uG:{value:V3()},uO:{value:0},uIs:{value:1},uRg:{value:1},uTn:{value:.1},uPh:{value:0},uVT:{value:new THREE.Vector2()}};
+ // cuánta de esa luz llega a p, con normal n: primero se busca qué la tapa y a qué distancia; donde hay algo, se mide qué parte del disco de luz queda libre (más ancho cuanto más lejos esté lo que tapa)
+ const VIS=(nc,nb,np,rb,rm)=>`uniform highp sampler2D tZ;uniform mat4 uM;uniform vec3 uD,uX,uY,uC,uG;uniform float uO,uIs,uRg,uTn,uPh;
 vec2 vd(int i,float n,float h){float a=float(i)*2.39996+h;return sqrt((float(i)+.5)/n)*vec2(cos(a),sin(a));}
-float vis(vec3 p,vec3 n,float c,float h){vec3 s=(uM*vec4(p+n*.0009,1.)).xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;vec2 g=vec2(dot(uX,n),dot(uY,n))/c;g*=min(1.,2.5/max(length(g),.001));s.z-=.00045/uRg;
- float S=0.,k=0.;for(int i=0;i<${nb};i++){vec2 o=vd(i,${nb}.,h)*${rb};if(i==0)o=vec2(0.);float z=min(s.z+dot(g,o)/uRg,.99998),d=texture2D(tZ,s.xy+o*uIs).r;if(d<z){S+=z-d;k+=1.;}}if(k<.5)return 1.;
- float r=clamp(S/k*uRg*uTn,.0007,${rm}),A=0.;for(int i=0;i<${np};i++){vec2 o=vd(i,${np}.,h)*r;A+=step(min(s.z+dot(g,o)/uRg,.99998),texture2D(tZ,s.xy+o*uIs).r);}return A/${np}.;}
-vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);float v=vis(p,n,c,h);return vec4(mix(uG,uC,v)*c,v*c*uO);}`;
- // la luz de la ventana, con menos lecturas: qué la tapa se busca en un mapa pequeño (la profundidad más cercana a la luz de cada 4 × 4 puntos) y solo se afina donde hay algo delante
- const VISK=(nb,np,rb,rm)=>`uniform sampler2D tZ,tZB;uniform mat4 uM;uniform vec3 uD,uX,uY,uC,uG;uniform float uO,uIs,uRg,uTn,uPh;
-vec2 vd(int i,float n,float h){float a=float(i)*2.39996+h;return sqrt((float(i)+.5)/n)*vec2(cos(a),sin(a));}
-float vis(vec3 p,vec3 n,float c,float h){vec3 s=(uM*vec4(p+n*.0009,1.)).xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;vec2 g=vec2(dot(uX,n),dot(uY,n))/c;g*=min(1.,2.5/max(length(g),.001));s.z-=.00045/uRg;
- float S=0.,k=0.,e=(abs(g.x)+abs(g.y))*.001/(uIs*uRg);for(int i=0;i<3;i++){vec2 o=i==0?vec2(0.):vec2(cos(h),sin(h))*(i==1?.0016:-.0016);float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}
- for(int i=0;i<${nb};i++){vec2 o=vd(i,${nb}.,h)*${rb};float z=min(s.z+dot(g,o)/uRg-e,.99998),d=textureLod(tZB,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}if(k<.5)return 1.;
- float r=clamp(S/k*uRg*uTn,.0007,${rm}),A=0.;for(int i=0;i<${np};i++){vec2 o=vd(i,${np}.,h)*r;A+=step(min(s.z+dot(g,o)/uRg,.99998),textureLod(tZ,s.xy+o*uIs,0.).r);}return A/${np}.;}
+float vis(vec3 p,vec3 n,float c,float h){vec3 s=(uM*vec4(p+n*.0009,1.)).xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;vec2 g=vec2(dot(uX,n),dot(uY,n))/c;float l=length(g);g*=min(1.,2.5/max(l,.001));s.z-=(.0003+.0005*min(l,2.5))/uRg;
+ float S=0.,k=0.;${nc?`for(int i=0;i<${nc};i++){vec2 o=i==0?vec2(0.):vec2(cos(h),sin(h))*(i==1?.0018:-.0018);float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}`:''}
+ for(int i=0;i<${nb};i++){vec2 o=vd(i,${nb}.,h)*${rb};${nc?'':'if(i==0)o=vec2(0.);'}float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}if(k<.5)return 1.;
+ float r=clamp(S/k*uRg*uTn,.0009,${rm}),A=0.;for(int i=0;i<${np};i++){vec2 o=vd(i,${np}.,h)*r;A+=step(min(s.z+dot(g,o)/uRg,.99998),textureLod(tZ,s.xy+o*uIs,0.).r);}return A/${np}.;}
 vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);float v=vis(p,n,c,h);return vec4(mix(uG,uC,v)*c,v*c*uO);}`;
  const add={blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,depthTest:false,depthWrite:false,transparent:true,toneMapped:false},pon={blending:THREE.NoBlending,depthTest:false,depthWrite:false,toneMapped:false};
  const vert=(v,o)=>new THREE.ShaderMaterial(Object.assign({uniforms:U,vertexShader:'attribute float vid;uniform vec2 uVT;varying vec4 vC;'+v+'void main(){vec4 w=modelMatrix*vec4(position,1.);vC=lit(w.xyz,normalize(mat3(modelMatrix)*normal),uPh);float i=mod(vid,uVT.x),j=floor(vid/uVT.x);gl_Position=vec4((vec2(i,j)+.5)/uVT*2.-1.,0.,1.);gl_PointSize=1.;}',fragmentShader:'varying vec4 vC;void main(){gl_FragColor=vC;}'},o));
- const VA=vert(VIS(4,6,'.040','.050'),add),VK=vert(VISK(7,14,'.032','.040'),pon);
+ const VA=vert(VIS(0,4,6,'.040','.050'),add),VK=vert(VIS(3,8,16,'.032','.040'),pon);
  const hoja=m=>{const s=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;s.add(q);return s};
  // luz sobre un plano horizontal: uQ lleva (u, v) a (x, z)
  const plano=(R,y,v,o,ph)=>{const u=Object.assign({uQ:{value:new THREE.Matrix3().set(R.x1-R.x0,0,R.x0,0,R.z1-R.z0,R.z0,0,0,1)},uY0:{value:y}},U),m=new THREE.ShaderMaterial(Object.assign({uniforms:u,vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;uniform mat3 uQ;uniform float uY0;'+v+'void main(){vec2 q=(uQ*vec3(vU,1.)).xy;gl_FragColor=lit(vec3(q.x,uY0,q.y),vec3(0.,1.,0.),'+ph+');}'},o)),s=hoja(m);s.u=u;return s};
- const VPA=VIS(8,9,'.040','.050'),VPK=VISK(8,14,'.034','.045'),IGN='uPh+6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))';
+ const VPA=VIS(0,8,9,'.040','.050'),VPK=VIS(3,10,18,'.034','.045'),IGN='uPh+6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))';
  const sT=plano(TBL,0,VPA,add,'uPh'),sTk=plano(TBL,0,VPK,pon,IGN),sP=PLT&&plano(PLT,YP,VPA,add,'uPh'),sPk=PLT&&plano(PLT,YP,VPK,pon,IGN);
  const mB=new THREE.ShaderMaterial(Object.assign({uniforms:{a:{value:null},e:{value:new THREE.Vector2()}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D a;uniform vec2 e;varying vec2 u;void main(){vec4 s=texture2D(a,u)*.20;for(int i=0;i<4;i++){vec2 d=vec2(i<2?1.:-1.,(i==0||i==3)?1.:-1.);s+=texture2D(a,u+d*e*.85)*.13+texture2D(a,u+(i<2?vec2(d.y,0.):vec2(0.,d.y))*e*1.35)*.07;}gl_FragColor=s;}'},pon)),sB=hoja(mB);
- const sR=hoja(new THREE.ShaderMaterial({uniforms:{t:{value:ZK.depthTexture}},colorWrite:false,depthTest:true,depthWrite:true,depthFunc:THREE.AlwaysDepth,toneMapped:false,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D t;void main(){ivec2 i=ivec2(gl_FragCoord.xy)*${COARSE?2:4};float d=1.;for(int y=0;y<${COARSE?2:4};y++)for(int x=0;x<${COARSE?2:4};x++)d=min(d,texelFetch(t,i+ivec2(x,y),0).r);gl_FragDepth=d;}`}));
  const dim=(R,w)=>[w,Math.max(8,Math.round(w*(R.z1-R.z0)/(R.x1-R.x0)))],X={tVK:{value:null},tTK:{value:null},tPK:{value:null}},blk=(()=>{const t=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1,THREE.RGBAFormat);t.needsUpdate=true;return t})();
  L.X=X;const MM=3;for(let i=0;i<MM;i++){X['tD'+i]={value:blk};X['uD'+i]={value:new THREE.Matrix3().set(0,0,-9,0,0,-9,0,0,1)}}
  let vA=null,vB=null,vK=null,tA=null,tB=null,tK=null,tK0=null,pA=null,pB=null,pK=null,pK0=null,PTS=[],MALL=[],CAS=[],R=.5,ctr=V3(),fase=0,kk=0,t1=0,fin=false,pend=false;
  const limpia=t=>{R3.setRenderTarget(t);R3.clear(true,false,false)};
  // coloca la cámara de luz: mira desde d a la esfera de centro c y radio r
  function luzCam(d,c,r,z,tn,ph){LC.left=LC.bottom=-r;LC.right=LC.top=r;LC.near=.02;LC.far=2*r+.1;LC.position.copy(c).addScaledVector(d,r+.05);LC.up.set(Math.abs(d.y)>.9?1:0,Math.abs(d.y)>.9?0:1,0);LC.lookAt(c);LC.updateProjectionMatrix();LC.updateMatrixWorld();
-  U.tZ.value=z.depthTexture;U.uM.value.multiplyMatrices(LC.projectionMatrix,LC.matrixWorldInverse);U.uD.value.copy(d);U.uX.value.setFromMatrixColumn(LC.matrixWorld,0);U.uY.value.setFromMatrixColumn(LC.matrixWorld,1);U.uIs.value=1/(2*r);U.uRg.value=LC.far-LC.near;U.uTn.value=tn;U.uPh.value=ph}
- const fondo=(z,l)=>{LC.layers.set(l);SC.overrideMaterial=zMat;R3.setRenderTarget(z);R3.clear(false,true,false);R3.render(SC,LC);SC.overrideMaterial=null},puntos=m=>{for(const p of PTS)p.material=m;R3.render(SC,PC)};
+  U.tZ.value=z.z;U.uM.value.multiplyMatrices(LC.projectionMatrix,LC.matrixWorldInverse);U.uD.value.copy(d);U.uX.value.setFromMatrixColumn(LC.matrixWorld,0);U.uY.value.setFromMatrixColumn(LC.matrixWorld,1);U.uIs.value=1/(2*r);U.uRg.value=LC.far-LC.near;U.uTn.value=tn;U.uPh.value=ph}
+ const fondo=(z,l)=>{LC.layers.set(l);SC.overrideMaterial=zMat;R3.setRenderTarget(z);R3.setClearColor(0xffffff,1);R3.clear(true,true,false);R3.setClearColor(0,0);R3.render(SC,LC);SC.overrideMaterial=null},puntos=m=>{for(const p of PTS)p.material=m;R3.render(SC,PC)};
  const entorno=f=>{const bg=SC.background,au=R3.autoClear,old=R3.getRenderTarget(),sh=SC.autoUpdate,cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();SC.background=null;R3.autoClear=false;SC.autoUpdate=false;R3.setClearColor(0,0);f();R3.setRenderTarget(old);SC.background=bg;R3.autoClear=au;SC.autoUpdate=sh;R3.setClearColor(cc,ca)};
  /* ----- la ventana ----- */
  // De cada pieza se guardan las cajas que ocupa vista desde la ventana: x, y; lo cerca que está de ella, z; y su altura sobre la mesa, h. Al moverse algo, se rehace la sombra solo en las baldosas de la mesa y en las piezas a las que llega, antes y ahora
@@ -64,7 +59,7 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
  const lienzo=(s,a,b,M)=>{const q=s.children[0],w=sB.children[0],g0=q.geometry,g1=w.geometry;q.geometry=w.geometry=M.g;R3.setRenderTarget(a);R3.render(s,C0);mB.uniforms.a.value=a.texture;mB.uniforms.e.value.set(1/a.width,1/a.height);R3.setRenderTarget(b);R3.render(sB,C0);q.geometry=g0;w.geometry=g1},MT=mosaico(TBL,0,40,24),MP=PLT&&mosaico(PLT,YP,20,20);
  const toca=(b,Z)=>{for(const z of Z){if(z.z1<b.z0)continue;const m=bor(z.z1-b.z0);if(b.x1+m>z.x0&&b.x0-m<z.x1&&b.y1+m>z.y0&&b.y0-m<z.y1)return true}return false};
  function ventanaK(Z){const t=performance.now();for(const m of L.mv)if(m.r)m.mat();luzCam(KD,ctr,R,ZK,P.tan,.7);U.uC.value.set(...P.kc);U.uG.value.copy(U.uC.value).multiplyScalar(.035);U.uO.value=0;
-  if(!Z||Z.length){fondo(ZK,1);R3.setRenderTarget(ZB);R3.render(sR,C0)}
+  if(!Z||Z.length)fondo(ZK,1);
   if(!Z)limpia(vK);else for(const p of PTS){const c=p.userData;let k=c.cs.some(q=>q.k);if(k){c.b=null;if(c.cs.some(q=>q.gk))p.geometry.boundingBox=null}else if(Z.length){if(!c.b)c.b=caja(p);k=toca(c.b,Z)}p.visible=k}
   R3.setRenderTarget(vK);puntos(VK);if(Z)for(const p of PTS)p.visible=true;
   if(!Z?MT.todo():MT.marca(Z))lienzo(sTk,tK0,tK,MT);if(sPk&&(!Z?MP.todo():MP.marca(Z)))lienzo(sPk,pK0,pK,MP);
