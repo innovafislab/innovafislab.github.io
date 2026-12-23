@@ -594,7 +594,7 @@
   ]
  },
  "tfe-gases": {
-  "file": "_tfe-gases.html",
+  "file": "app-tfe-capacidad-gases.html",
   "h4": "Capacidad calorífica de los gases",
   "name": "tfe-capacidad-gases",
   "lab": "termo",
