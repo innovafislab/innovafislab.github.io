@@ -9,6 +9,7 @@
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 | Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
+| Ampliación | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 
 ## Bloques libres
 
@@ -18,7 +19,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 |---|---|---|
 | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
-| Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 
 Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
 
@@ -43,3 +43,5 @@ Electromagnetismo: campo magnético terrestre y transformador, rehechos con el m
 Cuántica: las nueve prácticas ya tienen simulación. Se rehacen ocho con el motor nuevo, con la misma física, los mismos mandos y la misma guía (el borrador cuántico se queda como está). Publicadas: banda prohibida del germanio, constante de Planck, Stefan-Boltzmann y Franck-Hertz (23 dic 2026). Ahora, interferencias y difracción. `cua_motor.js` pone por encima del motor común, sin tocarlo, unas cuentas de luz más ligeras (de 16 a 9 ms por fotograma en el portátil), la imagen siempre nítida y las lecturas que cambian sin redibujar la escena; `cua_son.js`, los sonidos; `cua_foco.js`, una lámpara del montaje que alumbra de verdad lo que tiene alrededor; `cua_osc.js`, un osciloscopio analógico en X-Y con la traza dibujada como una cinta (nítida a cualquier distancia y sin subir texturas).
 
 Mecánica: las simulaciones del bloque, rehechas con el motor nuevo y con sonido (desde el 23 dic 2026). Publicadas: momento y momento angular, teorema de Steiner y oscilaciones forzadas. Ahora, sus colores (menos vivos) y el giróscopo. La rueda de Maxwell se queda en la versión anterior, por decisión del profesor: no se rehace (`af/mec-max` no se publica). Vibración de cuerdas enlaza la práctica de Acústica y Fluidos, `app-flu-vibracion-cuerdas.html?lab=mecanica`. Para el puesto 1: falta que `af/vib` lea `?lab=mecanica`, como hace Stefan-Boltzmann con `?lab=termo`, para que la flecha de la cabecera vuelva a Mecánica Clásica. Tres módulos que pueden servir a otros, sin tocar el motor común: `mec_luz.js` (la sombra se rehace en el mismo fotograma y solo en las baldosas de la mesa y en las piezas a las que llega: de 9 a 3 ms en el portátil), `mec_motor.js` (sombreado corto, orden de dibujo, menos triángulos de lejos y nitidez fija: de 14 a 7 ms por fotograma) y `mec_fondo.js` (un aula de laboratorio luminosa y desenfocada como fondo y como reflejo de los metales, en vez de la nave gris). Las tres que también están en IOI (momento y momento angular, Steiner y giróscopo) las hace Mecánica como `app-mec-*`: quien lleve IOI no tiene que repetirlas, solo enlazarlas.
+
+Ampliación: las siete simulaciones del bloque (resistencia interna, ley de Ohm, condensador, campo eléctrico, campo magnético, inducción y carga específica), con la mesa, la luz y los sonidos del motor nuevo, y los aparatos comparados con las fotos (desde el 23 dic 2026).
