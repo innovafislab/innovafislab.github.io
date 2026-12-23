@@ -145,7 +145,7 @@ function manguera(p,R,dr=.0012,q=.0085,m=22,c0){const c=c0||new Path3(p),L=c.get
 
 /* ================= cable que cambia de forma ================= */
 // Siempre con los mismos vértices, para que la luz calculada en ellos siga valiendo. pon(p): nuevos puntos por los que pasa
-class CabV{constructor(mt,r,n=130,k=8){this.r=r;this.n=n;this.k=k;this.B=new Body(SC);this.B.add(new THREE.TubeGeometry(new THREE.LineCurve3(V3(0,0,0),V3(.1,0,0)),n,r,k,false),mt);this.B.done();this.m=this.B.casters[0];this.q=this.B.g.children.find(o=>o.isPoints)}
+class CabV{constructor(mt,r,n=130,k=8){this.r=r;this.n=n;this.k=k;this.B=new Body(SC);this.B.add(new THREE.TubeGeometry(new THREE.LineCurve3(V3(0,0,0),V3(.1,0,0)),n,r,k,false),mt);this.B.done();this.m=this.B.casters[0];this.m.userData.cab=k+1;this.q=this.B.g.children.find(o=>o.isPoints)}
  pon(p,o={}){const n=this.n,k=this.k,r=this.r,c=o.recto?new Path3(p):relaja(new PathM(p,r+.0001),r,o),C=c.getSpacedPoints(n),g=this.m.geometry,P=g.attributes.position.array,N=g.attributes.normal.array;let a=null,e=0;
   for(let i=0;i<=n;i++){const t=C[Math.min(n,i+1)].clone().sub(C[Math.max(0,i-1)]).normalize();if(!a){a=Math.abs(t.y)>.9?V3(1,0,0):V3(0,1,0)}a=a.clone().addScaledVector(t,-a.dot(t)).normalize();const b=t.clone().cross(a);for(let j=0;j<=k;j++){const v=j/k*2*Math.PI,s=Math.sin(v),w=-Math.cos(v),x=w*a.x+s*b.x,y=w*a.y+s*b.y,z=w*a.z+s*b.z;N[e]=x;P[e++]=C[i].x+r*x;N[e]=y;P[e++]=C[i].y+r*y;N[e]=z;P[e++]=C[i].z+r*z}}
   g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;g.boundingBox=g.boundingSphere=null;if(this.q){const h=this.q.geometry;h.attributes.position.array.set(P);h.attributes.normal.array.set(N);h.attributes.position.needsUpdate=h.attributes.normal.needsUpdate=true}return this}}
@@ -155,4 +155,4 @@ function hiloM(o={}){const r=o.r||.00028,m=new THREE.MeshStandardMaterial({color
   s.fragmentShader='varying float vAl;\n'+s.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.a*=vAl;')};m.onBeforeRender=()=>{};HILOS.push(u);return m}
 const HILOS=[];HILOS.pon=()=>{const v=.62*2*Math.tan(CAM.fov*Math.PI/360)/Math.max(1,box.clientHeight*R3.getPixelRatio());for(const u of HILOS)u.uPxH.value=v};
 // tramo recto de hilo entre dos puntos. L.pon(a, b)
-function hiloL(par,m,r=.00028){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,8,1,true).translate(0,.5,0),m),u=V3(0,1,0);par.add(q);q.layers.enable(1);return {m:q,pon(a,b){const d=b.clone().sub(a),l=d.length();q.position.copy(a);q.scale.set(1,Math.max(l,1e-6),1);q.quaternion.setFromUnitVectors(u,d.multiplyScalar(1/(l||1)))}}}
+function hiloL(par,m,r=.00028){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,8,1,true).translate(0,.5,0),m),u=V3(0,1,0);par.add(q);return {m:q,pon(a,b){const d=b.clone().sub(a),l=d.length();q.position.copy(a);q.scale.set(1,Math.max(l,1e-6),1);q.quaternion.setFromUnitVectors(u,d.multiplyScalar(1/(l||1)))}}}

@@ -51,7 +51,7 @@ const HIM=hiloM({c:'#3a3b3e',ro:.5}),QA=Math.atan2(ZP,XQ),QD=Math.hypot(XQ,ZP),B
 const HL1=hiloL(SC,HIM),HL2=hiloL(SC,HIM),HAR=new THREE.Mesh(new THREE.TorusGeometry(PO.r,.00028,6,22,Math.PI/2),HIM);PLE.g.add(HAR);
 const PES=pesas(SC,9);
 // el hilo enrollado en cada canal, en hélice desde el cabo de dentro: según gira el plato se acorta por el de fuera, que es por donde sale
-const NVU=3.4,DEV=RG.map((r,i)=>{const S=Math.round(NVU*64),R=r+.00030,p=[];for(let k=0;k<=S;k++){const u=k/S*NVU*2*Math.PI;p.push(V3(R*Math.cos(u),YD+GY[i]-.00105+.00060*k/S*NVU,R*Math.sin(u)))}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),S,.00028,6,false),m=new THREE.Mesh(g,HIM);m.layers.enable(1);ROT.add(m);return {m,S}});
+const NVU=3.4,DEV=RG.map((r,i)=>{const S=Math.round(NVU*64),R=r+.00030,p=[];for(let k=0;k<=S;k++){const u=k/S*NVU*2*Math.PI;p.push(V3(R*Math.cos(u),YD+GY[i]-.00105+.00060*k/S*NVU,R*Math.sin(u)))}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),S,.00028,6,false),m=new THREE.Mesh(g,HIM);ROT.add(m);return {m,S}});
 /* ================= la puerta fotoeléctrica, su base y sus cables ================= */
 const PTA=new THREE.Group();SC.add(PTA);PTA.position.y=YH;const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2);
 PFB.push(MPF);puertaF(PFB,LED,{k:'pf',modo:1});clavA(PFB,pfSock(PFS.ini,-50*DEG),M.blu);clavA(PFB,pfSock(PFS.par,-115*DEG),M.red);clavA(PFB,pfSock(PFS.mas,-45*DEG),M.red);clavA(PFB,pfSock(PFS.men,-62*DEG),M.blu);PFB.pop();
@@ -70,4 +70,4 @@ function cables(A){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF)
 const CRO=stopwatch(MX(.1590,0,.0800,0,-.16),[[4,36],[2,42],[-10,46.5],[-28,48],[-42,43],[-46,33],[-39,27],[-29,31],[-16,38],[-4,36]]);
 CAL_T.applyMatrix4(mul(MX(.3640,.0004,.0600,0,Math.PI/2+.06),MX(0,0,0,-Math.PI/2)));
 /* ================= lo que se mueve: su sombra va con ello ================= */
-LUZ.movil(PTA,{x:-.052,z:0,r:.105});for(const o of[MSK,PES,CAR.B,CAZ.B,CA1.B,CA2.B,HL1.m,HL2.m])LUZ.movil(o);
+LUZ.movil(PTA,{x:-.052,z:0,r:.105});for(const o of[MSK,PES,CAR.B,CAZ.B,CA1.B,CA2.B])LUZ.movil(o);for(const o of[DB,...HU])LUZ.movil(o,{sim:true});
