@@ -1,4 +1,151 @@
 {
+ "amp-res": {
+  "file": "app-amp-resistencia-interna.html",
+  "h4": "Resistencia interna de una pila",
+  "name": "amp-resistencia-interna",
+  "lab": "ampliacion",
+  "view": [
+   -0.1,
+   0.46,
+   0.93,
+   -0.005,
+   0.045,
+   0.01
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-con": {
+  "file": "app-amp-condensador.html",
+  "h4": "Condensador de placas paralelas",
+  "name": "amp-condensador",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-cel": {
+  "file": "app-amp-campo-electrico.html",
+  "h4": "Campo eléctrico",
+  "name": "amp-campo-electrico",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-cmg": {
+  "file": "app-amp-campo-magnetico.html",
+  "h4": "Campo magnético",
+  "name": "amp-campo-magnetico",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-esp": {
+  "file": "app-amp-carga-especifica.html",
+  "h4": "Carga específica del electrón",
+  "name": "amp-carga-especifica",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-ind": {
+  "file": "app-amp-induccion.html",
+  "h4": "Inducción electromagnética",
+  "name": "amp-induccion",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
+ "amp-ohm": {
+  "file": "app-amp-ley-ohm-3d.html",
+  "h4": "Ley de Ohm",
+  "name": "amp-ley-ohm",
+  "lab": "ampliacion",
+  "view": [
+   0,
+   0.45,
+   0.95,
+   0,
+   0.05,
+   0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   250,
+   2720
+  ]
+ },
  "rot": {
   "file": "app-flu-liquido-rotacion.html",
   "h4": "Superficie de líquidos en rotación",

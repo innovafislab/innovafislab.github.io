@@ -1,0 +1,5 @@
+(async()=>{const A=__app,w=t=>new Promise(r=>setTimeout(r,t)),R={};
+ const aj=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let s=0,sx=0,sy=0;for(let i=0;i<n;i++){s+=(X[i]-mx)*(Y[i]-my);sx+=(X[i]-mx)**2;sy+=(Y[i]-my)**2}const a=s/sx,b=my-a*mx;let e=0;for(let i=0;i<n;i++)e+=(Y[i]-a*X[i]-b)**2;const sa=Math.sqrt(e/(n-2)/sx);return {a,b,sa,sb:sa*Math.sqrt(sx/n+mx*mx),r:s/Math.sqrt(sx*sy)}};
+ const lee=async o=>{await w(350);A.mide();const p=o.L.s.split('|'),d=+p[2];return (p[0]==='-'?-1:1)*+(p[1].slice(0,d+1).trim()+'.'+p[1].slice(d+1))};
+ for(const b of[0,1]){A.setBat(b);const I=[],V=[];for(let q=1;q<=10;q++){const x=q/10;let ok=false;for(const u1 of[.5,.2,.8,.05,1,0]){A.setU(1,u1);let a=0,c=1;for(let i=0;i<30;i++){const m=(a+c)/2;A.setU(0,m);if(A.NOW().I>x)a=m;else c=m}if(Math.abs(A.NOW().I-x)<.004){ok=true;break}}if(!ok){(R.sin=R.sin||[]).push([b,x,A.NOW().I]);continue}I.push(await lee(A.AM));V.push(await lee(A.VM))}const f=aj(I,V),[e,Ri]=A.LAB().p[b];R[b?'9V':'petaca']={I,V,eps:[+f.b.toFixed(3),+f.sb.toFixed(3),+e.toFixed(3)],Ri:[+(-f.a).toFixed(3),+f.sa.toFixed(3),+Ri.toFixed(3)],r:+f.r.toFixed(5)}}
+ return R})()

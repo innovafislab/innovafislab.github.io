@@ -1,0 +1,51 @@
+/* ================= estado ================= */
+// Lo que cambia de un montaje a otro y se conserva durante la sesión: calibración de los polímetros, valores reales de los reóstatos (tolerancia de fabricación), resistencia de los cables y las dos pilas, [fuerza electromotriz, resistencia interna]
+const newLab=()=>({g:[1+(rnd()-.5)*.012,1+(rnd()-.5)*.008],R:[100*(.96+rnd()*.08),10*(.96+rnd()*.08)],w:.05+rnd()*.03,p:[[4.58+rnd()*.16,.42+rnd()*.30],[9.32+rnd()*.24,1.45+rnd()*.75]]});
+let LAB=newLab();const SESV=2;
+const initState=()=>({bat:0,u:[.10,.5],m:[{on:true,d:'DCA10'},{on:true,d:'DCV20'}]});let S=initState();
+const POL=[AM,VM],RHO=[RA,RB];
+/* ================= física ================= */
+function solve(){const [e,Ri]=LAB.p[S.bat],Re=LAB.R[0]*S.u[0]+LAB.R[1]*S.u[1]+LAB.w,I=e/(Ri+Re);return {I,V:e-I*Ri,Re}}
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+// la última cifra baila un poco, como en un polímetro de verdad
+const baila=(v,p)=>{const r=Math.pow(10,-p.dec)/p.sc;return Math.abs(v)>2*r?v+gauss()*.3*r:v};
+let NOW=solve();
+function mide(){NOW=solve();const a=AM.p(),v=VM.p();let ch=AM.lee(a.id==='DCA10'?baila(NOW.I*LAB.g[0],a):0);ch=VM.lee(v.fn==='DCV'?baila(NOW.V*LAB.g[1],v):0)||ch;for(const n of['C1','C2','C3','C4'])COR.set(n,NOW.I/.6);if(ch)refresca();return ch}
+setInterval(()=>{if(!document.hidden)mide()},650);
+/* ================= mover cosas ================= */
+const sig=()=>{mcSync();invalidate()};
+function setBat(k){if(k===S.bat)return;S.bat=k;pilas();cablesP();const p=PIL[k].g.position;SON.apoya(p,.5);for(const t of[.10,.19,.30,.38])setTimeout(()=>SON.pinza(p,.7),t*1000);mide();sig()}
+function setU(k,u){u=cl(u,0,1);if(u===S.u[k])return;SON.cursor(RHO[k].g.position,(u-S.u[k])*RHO[k].rec,2.2);S.u[k]=u;RHO[k].set(u);mide();sig()}
+function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
+function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
+function pilas(){PIL.forEach((p,i)=>{p.g.visible=i===S.bat})}
+/* ================= disposición y cables ================= */
+// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
+const LAY={S:{vm:[-.262,-.120,.10],pil:[-.236,.085,.10],ra:[-.078,.105,.04],rb:[.070,.135,-.03],am:[.236,-.045,-.12]},T:{vm:[-.122,-.325,.06],pil:[-.140,.004,.10],ra:[-.014,.005,.03],rb:[.108,.012,-.03],am:[.098,.345,-.06]}};
+let LK='';
+const K=k=>({C1:()=>[PIL[S.bat].sal(PIL[S.bat].cl.cp),RA.sal(RA.cl.c)],C2:()=>[RA.sal(RA.cl.e),RB.sal(RB.cl.c)],C3:()=>[RB.sal(RB.cl.e),AM.sal(AM.cl['10A'])],C4:()=>[AM.sal(AM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.cn)],V1:()=>[VM.sal(VM.cl.V),PIL[S.bat].sal(PIL[S.bat].cl.vp)],V2:()=>[VM.sal(VM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.vn)]})[k]();
+const VIA={S:{C1:{v:[[-.150,.205],[-.095,.220]]},C2:{v:[[-.045,.212],[.005,.222]]},C3:{v:[[.104,.238],[.160,.205],[.182,.080]]},C4:{v:[[.262,.060],[.236,.190],[.120,.282],[-.080,.292],[-.215,.225]]}},T:{C1:{v:[[-.070,.108],[-.018,.112]]},C2:{v:[[.018,.110],[.062,.118]]},C3:{v:[[.098,.108],[.042,.150],[.028,.260],[.036,.372]]},C4:{v:[[.104,.404],[.040,.418],[-.050,.372],[-.128,.240],[-.158,.110]]},V1:{v:[[-.088,-.262],[-.110,-.150]]},V2:{v:[[-.120,-.255],[-.140,-.150]]}}};
+function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.v,v)}
+function cablesP(){for(const k of['C1','C4','V1','V2'])cable(k);COR.pon()}
+const RTP={vm:[0,.030],am:[0,.030]};
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['vm',VM],['pil',PT],['pil',P9V],['ra',RA],['rb',RB],['am',AM]])o.sit(...L[k]);pilas();for(const k of['C2','C3'])cable(k);cablesP();
+ for(const [k,o] of[['vm',VM],['am',AM]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
+/* ================= vistas y piezas que se manejan ================= */
+const VW={S:[.02,.60],T:[.02,.72],P:[.02,.52]};
+function applyState(){RHO.forEach((r,i)=>r.set(S.u[i]));POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});pilas();if(LK)cablesP();mide();invalidate()}
+function paso(dt){if(!AUGON||NOW.I<1e-4)return COR.anda(false,0);return COR.anda(true,dt)}
+function augSync(){COR.anda(AUGON,0);invalidate()}
+function reinicio(){S=initState();applyState();mcSync()}
+function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!(ok(x.g,2)&&ok(x.R,2)&&isFinite(x.w)&&Array.isArray(x.p)&&x.p.length===2&&x.p.every(q=>ok(q,2))))return;LAB={g:x.g.map(Number),R:x.R.map(Number),w:+x.w,p:x.p.map(q=>q.map(Number))};const i=initState();S={bat:s.bat?1:0,u:[0,1].map(k=>ok(s.u,2)?cl(+s.u[k],0,1):i.u[k]),m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP('az',q.d)?q.d:i.m[k].d}})}}
+const KEYS={pil:{dbl:()=>[hacia(PIL[S.bat].W,0,.045,0),.30,PIL[S.bat].g.rotation.y,.42]}};
+POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));RHO.forEach((o,i)=>reoK(o,()=>S.u[i],u=>setU(i,u)));for(const p of PIL)tag(p.B,'pil');
+const HLG={ra:[RA.C],rb:[RB.C]};
+/* ================= lecturas ================= */
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});
+PIN.el.append(fig('Voltímetro',VM.L.dom()),fig('Amperímetro',AM.L.dom()));ventanitas(PIN,{movil:['vfi']});
+/* ================= panel ================= */
+{const n=document.createElement('div');n.className='tabs';n.id='ptabs';n.setAttribute('role','tablist');[['Pila de petaca','Petaca',' (4,5 V)'],['Pila de 9 V','Pila 9 V','']].forEach(([a,b,c],i)=>{const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.innerHTML='<span class="tl">'+a+'</span><span class="tc">'+b+'</span>'+(c?'<span class="pr">'+c+'</span>':'');q.onclick=()=>setBat(i);n.appendChild(q);MC.push(()=>{const on=S.bat===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);MC.push(()=>{const k=String(S.bat+1);if(document.body.dataset.part!==k)document.body.dataset.part=k})}
+mcSl(()=>({l:()=>'<span class="lg">Reóstato </span>100 Ω',n:'Cursor del reóstato de 100 Ω',a:0,b:1,s:.002,f:.005,g:()=>S.u[0],w:v=>setU(0,v),hl:'ra'}));
+mcSl(()=>({l:()=>'<span class="lg">Reóstato </span>10 Ω',n:'Cursor del reóstato de 10 Ω',a:0,b:1,s:.002,f:.005,g:()=>S.u[1],w:v=>setU(1,v),hl:'rb'}));
+polB([['Voltímetro',VM,'V'],['Amperímetro',AM,'A']]);
+const API={VM,AM,RA,RB,PT,P9V,PIL,HZ,COR,solve,mide,setBat,setU,setDial,enciende,NOW:()=>NOW,cable,VIA,LAY,layout};
