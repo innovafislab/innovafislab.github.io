@@ -935,5 +935,27 @@
    2792
   ],
   "eq": "δ<tspan font-family=\"KaTeX_Main\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> γT<tspan font-family=\"KaTeX_Main\">/2</tspan>"
+ },
+ "met-inv": {
+  "file": "_met-inv.html",
+  "h4": "Efecto invernadero",
+  "name": "met-invernadero",
+  "lab": "meteo",
+  "view": [
+   -0.02,
+   0.4,
+   0.86,
+   0.0,
+   0.137,
+   0.0
+  ],
+  "js": "window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   70,
+   176,
+   2580
+  ],
+  "corner": "TL"
  }
 }

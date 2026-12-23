@@ -11,4 +11,4 @@ const PET=placaP(SC),CUC=cucharilla(SC);
 const PRO=probeta(SC,{ri:.0056,ro:.0068,rb:.0170,h:.1370,vol:10,mb:mat('#2b569b',.40,0,{grain:.00001,gs:.02,cloud:.15,id:'prb'}),es:{p:[.2,1,1],l:[2.4,4.2,4.2],n:1,H:2.7,x0:-1.6,xn:-4.4,g:.075,an:1.3},agua:{col:'#dfcc86',per:.016}}),VIN=liqT(PRO.g,.0055),CHO=jet(SC,{n:44,ord:1.7,ond:.5,col:'#eadfb4'}),POL=polvoC(SC);CHO.visible=false;PRO.set(10);PRO.g.traverse(q=>{if(q.material)neutro(q.material)});
 const GR=new THREE.Group();SC.add(GR);const CRO=cronoA(GR,MX(0,0,0));
 /* ----- lo que se mueve ----- */
-movil(...CRO.bt.map(b=>b.g));mueven();const MOV=[FA.f.B,FC.f.B,FA.T.B,FC.T.B,FA.T.ter.B,FC.T.ter.B,FCO.B,FCO.P,FCO.Q,SWI.K,CUC.B,CUC.Q,PRO.B,HL_.B]; // MOV: lo que cambia de sitio en las animaciones
+movil(...CRO.bt.map(b=>b.g),SWI.c);mueven();const MOV=[FA.f.B,FC.f.B,FA.T.B,FC.T.B,FA.T.ter.B,FC.T.ter.B,FCO.B,FCO.P,FCO.Q,CUC.B,CUC.Q,PRO.B,HL_.B]; // MOV: lo que cambia de sitio en las animaciones

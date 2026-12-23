@@ -78,7 +78,7 @@ function paso(dt){dt=Math.min(dt,.1);let mv=anima(dt),viv=false;const s=S;
  if(!AN&&s.av>0){const k=Math.min(s.av,Math.max(s.av*dt*5,dt*22));avan(k);s.av-=k;viv=true;if(s.av<1e-6){s.av=0;if(s.run){s.t=Math.round(s.t);s.vel=0}mcSync()}}
  else{const v=AN?(AN.esp?0:s.f===4||s.f===1?Math.min(1,s.vel||1):0):s.vel;if(v&&(s.f===1||s.f>2||AN)){avan(dt*v);viv=true}else if(s.run&&s.vel){s.t+=dt*s.vel;viv=true}}
  // la bombilla se enciende y se apaga en unas décimas de segundo
- {const m=s.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL))mv=true}
+ {const m=s.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true}
  // reacción: la espuma sube, burbujea y se deshace
  {const q=AN&&AN.k==='prep'?(REA>0&&AN.r?1:0):s.q;if(AN&&AN.k==='prep'||s.f===1){const a=REA<90?Math.min(1,REA/.9):1;FAS+=dt*(s.vel||1)*(.4+q);ESP.pon(.0040*a+.0125*a*Math.pow(q,.8),Math.min(1,q*2.6)*a,FAS*1.8);POS.pon(q>0&&AN&&AN.k==='prep'?a:s.q<.998||s.f===1?1:0);if(REA<90)REA+=AN&&AN.k==='prep'?0:dt;if(q>.002)mv=true}}
  for(const i of[0,1])if(Math.abs(s.h[i]-TD[i])>.018){TD[i]=s.h[i];FRS[i].T.ter.set(TD[i]);mv=true}
@@ -133,7 +133,7 @@ function radStep(dt){const on=AUGON&&!WIN&&!!S,U=OND.m.uniforms;U.uA.value=cl(U.
  let k=0;const pon=(p,r,c)=>{_m4.makeScale(r,r,r).setPosition(p);MOL.q.setMatrixAt(k,_m4);MOL.q.instanceColor.setXYZ(k,...c);k++},Rm=.0405;for(const e of MOL.L){const f=FRS[e.i].g.position;e.p.addScaledVector(e.v,h);const d=Math.hypot(e.p.x,e.p.z);if(d>Rm){const nx=e.p.x/d,nz=e.p.z/d,w=e.v.x*nx+e.v.z*nz;if(w>0){e.v.x-=2*w*nx;e.v.z-=2*w*nz}e.p.x=nx*Rm;e.p.z=nz*Rm}if(e.p.y<.016&&e.v.y<0||e.p.y>.142&&e.v.y>0)e.v.y*=-1;e.q.multiply(_q.setFromAxisAngle(e.w,h*(.5+(e.x>0?2.2:0))));
   if(e.x>0){e.x-=h/.9;if(e.x<=0){e.x=0;lanza({p:e.p.clone().add(V3(f.x,0,f.z)),d:vaz(),v:.066,l:.085,L:.026,A:.0025,z:1})}}
   if(e.c&&e.n>=n)continue;const c=e.p.clone().add(V3(f.x,0,f.z)),a=_v3.set(1,0,0).applyQuaternion(e.q).clone();if(e.c){const w=e.x>0?.0006*Math.sin(e.x*34):0,x=e.x>0?.45*Math.min(1,e.x*4):0,mz=(p,q)=>p.map((v,i)=>v+(q[i]-v)*x),b=V3(0,1,0).cross(a).normalize();pon(c.clone().addScaledVector(b,w*1.3),.0025,mz(COLM.c,COLM.x));for(const s of[-1,1])pon(c.clone().addScaledVector(a,s*.0039).addScaledVector(b,-w),.0022,mz(COLM.r,COLM.x))}else{const q=e.o?COLM.o:COLM.n;for(const s of[-1,1])pon(c.clone().addScaledVector(a,s*.0012),.0016,q)}}
- MOL.q.count=k;MOL.q.instanceMatrix.needsUpdate=MOL.q.instanceColor.needsUpdate=true;MOL.k=VISM();return h>0||U.uA.value<1}
+ MOL.q.count=k;MOL.q.instanceMatrix.needsUpdate=MOL.q.instanceColor.needsUpdate=true;MOL.k=VISM();return !on||h>0||U.uA.value<1}
 const VISM=()=>[S.f,UA.toFixed(3),FC.g.position.x,TALL].join();
 function augSync(on){sig()}
 /* ================= panel ================= */
