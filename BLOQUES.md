@@ -38,4 +38,6 @@ Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita 
 
 Termodinámica: equivalente mecánico del calor (desde el 23 dic 2026).
 
+Termodinámica, segundo puesto (para no repetir, empieza por el final de la lista): expansión de Joule-Thomson y, después, capacidad calorífica de los metales (desde el 23 dic 2026). La de los gases, la que antes quede libre de las dos.
+
 Electromagnetismo: campo magnético terrestre y transformador, rehechos con el motor nuevo (desde el 23 dic 2026); después, las siete que faltan.
