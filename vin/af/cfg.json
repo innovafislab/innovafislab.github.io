@@ -805,5 +805,26 @@
    142,
    2560
   ]
+ },
+ "cua-int": {
+  "file": "_cua-int.html",
+  "h4": "Interferencias y difracción",
+  "name": "cua-interferencias",
+  "lab": "cuantica",
+  "view": [
+   -0.86,
+   0.27,
+   1.4,
+   -0.545,
+   0.168,
+   0.0
+  ],
+  "js": "__app.setA(520);__app.setK(3);for(let i=0;i<60;i++)__app.paso(.03,0);__app.setAug(true);window.__frz=true;",
+  "wait": 700,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
