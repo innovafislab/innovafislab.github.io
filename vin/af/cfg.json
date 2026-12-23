@@ -275,7 +275,7 @@
   ]
  },
  "mec-ang": {
-  "file": "_mec-ang.html",
+  "file": "app-mec-momento-angular.html",
   "h4": "Momento y momento angular",
   "name": "mec-momento-angular",
   "lab": "mecanica",
