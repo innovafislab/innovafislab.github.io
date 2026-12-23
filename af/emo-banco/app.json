@@ -1,1 +1,1 @@
-{"title": "Banco de pruebas", "file": "_banco.html", "lab": "electromagnetismo", "labn": "Electromagnetismo", "mods": ["jet.js", "vas.js", "phy.js", "osc.js", "emo_apa.js", "emo_pol.js", "emo_reo.js"], "aug": "Visualizar|corriente", "augsvg": "", "aria": "banco"}
+{"title": "Banco de pruebas", "file": "_banco.html", "lab": "electromagnetismo", "labn": "Electromagnetismo", "mods": ["phy.js", "emo_pal.js", "emo_apa.js", "emo_pol.js", "emo_reo.js", "emo_fue.js", "emo_tes.js", "emo_hel.js", "emo_bru.js", "emo_cab.js"], "aug": "Visualizar|corriente", "augsvg": "", "aria": "banco"}

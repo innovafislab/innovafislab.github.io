@@ -50,7 +50,7 @@ function polimetro(o){const D0=PO.D,r=.0044,th=PO.TH,y0=r-r*Math.cos(th)+(D0-r)*
  // selector
  const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,MX(PO.cx,PO.cy,-.0003)));g0.add(g);const S=new Cuerpo(g),rk=PO.rk;S.add(lathe([[0,0],[rk,0],[rk,.0016],[rk-.0010,.0030],[0,.0030]],.0007,64),poSel,AZ).add(lathe([[0,.0028],[rk-.0022,.0028],[rk-.0030,.0056],[0,.0056]],.0008,64),poSel,AZ);
  {const s=new THREE.Shape(),a=.0040,L1=rk-.0014;s.moveTo(-a,-L1+.003);s.quadraticCurveTo(-a,-L1,0,-L1);s.quadraticCurveTo(a,-L1,a,-L1+.003);s.quadraticCurveTo(a*.70,0,a*.86,L1-.0040);s.lineTo(0,L1+.0008);s.lineTo(-a*.86,L1-.0040);s.quadraticCurveTo(-a*.70,0,-a,-L1+.003);const b=.0012;S.add(crease(new THREE.ExtrudeGeometry(s,{depth:.0082-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:10}).translate(0,0,.0046+b),40),poSel).add(rbox(.0011,.0085,.0006,.0002,.01),M.wht,MX(0,rk-.0068,.0128))}
- S.done();O.S=S;O.g=g;O.J=j=>mul(F,MX(PO.J[j],PO.ys,.0008));
+ S.done();O.S=S;O.gs=g;O.J=j=>mul(F,MX(PO.J[j],PO.ys,.0008));
  // el valor se refresca unas tres veces por segundo, como en un polímetro de verdad
  let t0=0,ul='',pd=0,vl=null;O.set=id=>{O.pos=id;const p=podP(id);g.rotation.z=-p.an*DEG;t0=0;O.lee(vl)};O.lee=v=>{vl=v;const p=podP(O.pos),s=O.off?'off':polL(v,p);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now(),q=s.split('|').slice(3).join();if(q===ul&&now-t0<330){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl))invalidate()},335-(now-t0));return false}ul=q;t0=now;clearTimeout(pd);pd=0;return L.set(s)};
  // dónde cae un punto del frente, respecto del selector: ángulo (grados, 0 arriba) y distancia

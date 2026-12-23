@@ -1,0 +1,1 @@
+{"vertical": 1, "estados": [["inicial", null, 0], ["parte2", "__app.setPart(1);__app.saltaT();__app.setRh(1);__app.setJk(1)", 100], ["parte3", "__app.setPart(2);__app.saltaT();__app.setRh(.4);__app.setJk(0)", 100], ["gir45", "__app.pose(1,.8)", 60]], "ok": [["cajaAZ", "pieAZ", "patas encajadas en la caja"], ["clav@", "polimetro", "clavija puesta en su borne"]], "vistas": []}

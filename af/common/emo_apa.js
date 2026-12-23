@@ -11,7 +11,7 @@ const ME={
  am:mat('#e4bd16',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#222427',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8a4b',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
  // cables de silicona: mate, con un brillo suave y desigual
  crj:mat('#a21e22',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b5aa0',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#d9b414',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#202225',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2b8046',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
-const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve]};
+const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve],s:[M.gry,mat('#8f9598',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})],n:[M.pla,M.cab]}; // s: el cable gris de una sonda; n: el negro de la red
 const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).transformDirection(m);
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada, como las de las fotos: el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
    Devuelve la salida del cable {p, d} y m: la hembrilla de su espalda, donde se enchufa otra */

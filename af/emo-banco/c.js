@@ -1,2 +1,3 @@
-let LAB={};const SESV=1,initState=()=>({}),VW={S:[-.1,.42],T:[.2,.6],P:[0,.5]};let S=initState();function layout(){}function applyState(){P1.lee(12.34);P2.lee(1.02)}function reinicio(){}function sesLoad(){}function paso(){return false}function augSync(){}const KEYS={},HLG={};P1.set(P1.pos);P2.set(P2.pos);
-polK(P1,id=>{P1.set(id);invalidate()});polK(P2,id=>{P2.set(id);invalidate()});mcActs([{go:true,h:()=>'<span>Medir</span>',on(){}}]);reoK(RH,()=>RH.u,u=>{RH.set(u);invalidate()});const API={P1,P2};
+let LAB={};const SESV=1,initState=()=>({}),VW={S:[-.18,.50],T:[.2,.6],P:[0,.5]};let S=initState();function layout(){}function applyState(){}function reinicio(){}function sesLoad(){}function paso(){return false}function augSync(){}const KEYS={},HLG={};
+mandoK('kv',PSU.V,{get:()=>S.v||4.3,set(v){S.v=v;PSU.V.pon(v);invalidate()},p:.05,r:.5});mandoK('ka',PSU.A,{get:()=>S.a||2.5,set(v){S.a=v;PSU.A.pon(v);invalidate()},p:.05,r:.5});PSU.V.pon(4.3);PSU.A.pon(2.5);TES.R.pon(0);TES.Z.pon(20);TES.sw(0);TES.lee(.69,0);MAG.aguja(-.9);
+mcActs([{go:true,h:()=>'<span>Medir</span>',on(){}}]);const API={HEL,MAG,SON1,PSU,TES};
