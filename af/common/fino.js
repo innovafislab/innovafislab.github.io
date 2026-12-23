@@ -5,7 +5,7 @@ vec3 hA=normalize((viewMatrix*vec4(${(o.ax||[0,1,0]).map(v=>v.toFixed(3)).join('
 float ht=clamp((fract(hu)*2.-1.)*(1.+.10*step(.86,hr)),-.96,.96),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
 {float s=texture2D(tN,vec2(vUU.y*9.+hr,hr)).r;diffuseColor.rgb*=mix(1.,.90+.16*hr+.10*(s-.5),1.-smoothstep(.12,.40,hp));roughnessFactor*=mix(1.02,.85+.35*hr,1.-hf);}
 float hs=mix(.35+.65*smoothstep(0.,.8,hc),.86,hf);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.3)),diffuseColor.rgb,mix(hc,.7,hf));IR*=vec4(vec3(hs),hs);`,
- rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=getLightProbeIndirectRadiance(geometry.viewDir,n,material.specularRoughness,maxMipLevel)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`});
+ rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`});
 // superficie bobinada: radio R, entre y0 e y1, con paso p; sg: sentido de la hélice; esc: la última espira acaba en hélice (capa a medio enrollar)
 function devanado(R,y0,y1,p,o={}){const n=o.n||72,k=o.k||10,sg=o.sg||1,P=[],N=[],I=[],U=[];for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,c=Math.cos(t),s=Math.sin(t),top=o.esc?y1-p*(1-(sg>0?i/n:1-i/n)):y1;for(let j=0;j<=k;j++){const y=y0+(top-y0)*j/k,b=(o.bar||0)*Math.sin(Math.PI*(y-y0)/(y1-y0));P.push((R+b)*c,y,(R+b)*s);N.push(c,0,s);U.push((y-y0)/p-sg*i/n+1,t*R)}}
  for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+k+1;I.push(a,a+1,b,b,a+1,b+1)}return geo(P,N,I,U)}

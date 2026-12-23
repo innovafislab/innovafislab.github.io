@@ -7,7 +7,7 @@
 - Publicar: build.py al nombre definitivo, viñeta, commit, push; copiar a /home/claude/innovafislab.github.io con git pull; comprobar en el navegador del portátil.
 ## 1. Superficie de líquidos en rotación (app-flu-liquido-rotacion.html, commit dc0a48f, 22 dic 2026)
 - Ficha nueva (N = 100). a = 0,069 m (PHYWE). Tensión 0 a 12 V: omega = k(V − V0), k = 3,15 ± 1 %, V0 = 0,9 a 1,05 V; c = −1 a −9 cm entre 4,5 y 11,6 V. Aguja: la línea de contacto del agua es la que se alinea con la marca. Cronómetro: arranca con el primer paso de la cartulina; se para a mano. Simulado con reacción de 0,17 s: g = 9,56 (todo el sesgo es de la reacción).
-- UHD 620 de un portátil corriente: pasada opaca 8 ms.
+- UHD 620 del portátil de Rubén: pasada opaca 8 ms.
 ## 2. Vaciado de un depósito (app-flu-vaciado-deposito.html, commit e2b304a, 22 dic 2026)
 - Ficha nueva. D = 120 ± 0,35 mm, d = 8 ± 0,07 mm, alfa = 0,43 ± 0,009 por sesión; dy/dt = −(d/D)²√(2 alfa g y). Depósito junto a fregadero (hueco en FLOOR con SCN.hole); jet.js (chorros, lámina de agua con ondas, cilindro de vidrio) y cal.js (calibre común, calSet(s), con las orejas para interiores). Medido como alumno: alfa = 0,4287 con 0,4300 real; 35 a 5 cm, 57 s.
 - pub.sh <app> "<título>" "<texto>": publica (monta, viñeta, tarjeta, commit, push).
@@ -40,7 +40,7 @@
 10. ond (Ondas sonoras acopladas): dos partes, «7 pequeños» (acero, 256 a 480 Hz, soporte + regla + micrófono) y «2 grandes» (aluminio, 440 Hz, cajas de resonancia A y B, pesa en B). El programa del portátil es de verdad: genera las muestras (8192 Hz, 2 s), hace la FFT con ventana de Hann (0,5 Hz) y pinta la pantalla en un lienzo; «Pantalla» la abre con zoom y cursor. Alumno: E acero 193,6 (real 195), E aluminio 71,7 (72,8), batidos = |f1−f2| a ±0,02 Hz. Sonido con WebAudio (botón del altavoz; S.mu). Naranja: cámara lenta, barras en sentidos opuestos y aire de la caja (λ/4). Vale para la ficha nueva (7 + 2) y la de Word (uno de aluminio con L, b, f).
 - lib_a.js: TALL0 admite SCN.tall (alto mínimo en px para la disposición vertical). LAY en ond/a.js: sitio de cada cosa en cada disposición.
 
-# MOTOR v2: REALISMO (22 dic 2026, noche; se pidió el nivel del Borrador cuántico)
+# MOTOR v2: REALISMO (22 dic 2026, noche; Rubén pidió el nivel del Borrador cuántico)
 - Por qué parecían falsas: fondo blanco vacío, objetos pastel, agua azul de dibujo, vidrio perfilado y reflejos de focos rectangulares en las bolas. Lo que las arregla: fotografía esférica real de laboratorio (env.js, Poly Haven «lab», CC0, hecha con w/hdrt/mkenv.py) como luz, fondo desenfocado y reflejo; mesa de laboratorio (BANCO, lib_b.js); vidrio y agua que refractan ese fondo (wet.js); nada pulido como un espejo.
 - Cada app fija en scn.js: tbl (tamaño real de la mesa), piv [x, z, y0, y1] (eje de giro: el del aparato principal), hole (fregadero), edge (canto con mordazas).
 - Materiales comunes: M.pnt, INOX(), EPOX(), MANG() (lib_a.js), mat(...,{wood:{ax,k}}) para madera. glassMat con a 0,02 a 0,05 y e 0,6 a 0,85; {solid:true} para bordes y varillas macizas. liquidMat sin col ni sc sale agua clara.
@@ -51,7 +51,7 @@
 - t/cola.sh app 'js ventana' 'js naranja' x y z: vistas en todos los tamaños + comportamiento + giro → t/res_<app>/. t/anc.js: anchura de las lecturas en móvil. *_med.js se lanzan con P=_app.html node ev.js app_med.js. vin/af/prev.sh app: vista previa de la viñeta.
 - Portátil (Intel UHD 620, 1548×975): 14 a 18 ms por fotograma, carga 1,3 a 5 s, sin errores en las diez.
 
-# MOTOR v3: LA CÁMARA (23 dic 2026, madrugada; se pidió «que uno dude si es una foto»)
+# MOTOR v3: LA CÁMARA (23 dic 2026, madrugada; Rubén pidió «que uno dude si es una foto»)
 - foto.js (nuevo, después de wet.js): (1) reflejo(): el montaje reflejado en el tablero; se dibuja a 0,36 de tamaño desde debajo de la mesa, solo capa 0, y el material de la mesa lo toma borroso (uFT.tRf, uRM). El rt lleva encoding sRGB y el mismo tone mapping para no recompilar materiales; la mesa deshace el tono. (2) AFI.step: con todo quieto promedia 16 imágenes con la cámara movida menos de un píxel y por el objetivo (AFI.th = abertura): bordes limpios y algo de profundidad de campo; después no gasta nada. (3) AFI.anda: con algo en marcha y la cámara quieta, mezcla temporal con recorte al entorno 3×3. (4) capa .foto: viñeteado y grano por CSS, sin coste.
 - La mesa es transparent (renderOrder −1) y sus cantos lejanos se desvanecen según el desenfoque (dsf en LEJG); el canto de goma se descarta ahí. enfoca() fija uFo en FOC o en el eje SCN.piv.
 - Luz: KEYL es la ventana que manda (lóbulo en ENVD.g); las demás bajan con la misma luz total. cau.js usa solo esa ventana y la zona se corre hacia la sombra. OJO: hasta hoy la sombra del agua caía hacia la luz (signo de b); corregido.
@@ -60,3 +60,13 @@
 - fit.js: los cables que se van por detrás de la mesa ya no cuentan para el encuadre: montajes hasta un 30 % más grandes.
 - lento(): si no llega a 43 fps quita primero la mezcla temporal (AFI.sinT) y luego baja resolución.
 - Pruebas: t/sb.sh app nombre 'js' (vista grande afinada; AF= para no esperar), t/anda.js (app en marcha), t/todo.sh (todo de una app), t/fitdbg.js (qué frena el encuadre), t/info.js (triángulos y llamadas). El doble toque de det.js T=1 falla si la máquina está cargada.
+
+# DETALLE DE CADA PIEZA (23 dic 2026; Rubén: «que el alumno casi no sepa si es una foto o una simulación… los detalles finos»)
+- common/fino.js: devanado() hilo en su carrete espira a espira; cordMat() cordón trenzado, con hebra de color para que se vea avanzar (la correa de rot); torcido() en cue.js, lo mismo para cuerdas que se deforman; tornC() tornillos de cruz, allen y ranura; rosca() rosca helicoidal; mangT() manguera transparente con agua dentro.
+- mat(): opciones uv, vert, vhead, rad (código de reflexión propio) y bumpG(N,P,hx,hy) (relieve con las diferencias ya medidas, sin escalones).
+- lib_b.js relaja(): ningún cable se dobla en ángulo ni se mete en la mesa (opción s: cuánto se suaviza). Un cable que cae a la mesa y se va hacia atrás se ve en V desde delante: que se tumbe hacia un lado y siga en una curva abierta (cae() en rot/a.js).
+- Reflejos (eng.js): cubMake() pasa la luz a un cubo de 256 con 7 niveles difuminados; radi(v,n,rugosidad) lo lee de una vez. Si la tarjeta no deja dibujar en los niveles, se usa el atlas de three (CUBO=false).
+- Reflejo del tablero (foto.js): en movimiento, uno de cada dos fotogramas; RF.v=0 obliga a rehacerlo. SCN.rfx limita el brillo reflejado (ond: pantalla del portátil).
+- Medir en el portátil: con EXT_disjoint_timer_query_webgl2 (ms de tarjeta); el reloj de la tarjeta sube y baja, hay que alternar variantes y repetir. UHD 620, 1290×1230: 8 a 15 ms quieto y 11 a 18 en marcha.
+- t/par.sh app vistas…: publicada frente a la de trabajo; t/parche.py app: diferencias como sustituciones, para probarlas en el portátil.
+- build.py, mk.py y pub.sh aceptan otro bloque: lab y labn en app.json y cfg.json.
