@@ -105,6 +105,8 @@ CUM.mide=async()=>{const gl=GLX,e=gl.getExtension('EXT_disjoint_timer_query_webg
  CUM.ms=t;invalidate();if(t<=lim)return;CAL_R=Math.max(.62,Math.sqrt(cor/t));size();invalidate();
  // y si aun así se quitaron por algo pasajero, se recuperan en cuanto se ve que puede
  for(let i=0;i<60;i++){await pausa(4000);if(document.hidden||PTR.size||fly)continue;const u=await ronda(12);if(u/(CAL_R*CAL_R)<lim*.92){CAL_R=1;size();invalidate();return}}};
+// si el navegador le quita la tarjeta a la página (al suspender el portátil, por ejemplo), se vuelve a abrir sola, con el montaje como estaba
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();const f=()=>{if(document.hidden){document.addEventListener('visibilitychange',f,{once:true});return}let u=0;try{u=+sessionStorage.getItem('cuaRe')||0;sessionStorage.setItem('cuaRe',Date.now())}catch(_){}if(Date.now()-u>15000)location.reload()};setTimeout(f,300)});
 // 6. Menos triángulos cuando se mira de lejos. De cada pieza se guardan, además de la completa, cuatro versiones más sencillas, con los puntos de cada celda de CULOD metros juntos en uno. Ese punto se pone donde se cortan las caras que pasan por la celda, así que lo plano sigue plano y las aristas en su sitio; y es el mismo para todas las caras, así que no se abre ninguna rendija. La luz ya calculada se toma del vértice que más superficie tiene alrededor
 const CULOD=[0,.0004,.00065,.001,.0017],CUB=[];
 const cuJunta=(()=>{let T=new Int32Array(1<<14),X=null,cap=0;const B=v=>v>.55?2:v<-.55?0:1;
