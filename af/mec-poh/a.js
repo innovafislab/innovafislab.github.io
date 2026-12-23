@@ -130,4 +130,4 @@ function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
  PQM.multiply(MX(0,0,0,0,0,Math.PI/2));
  const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);
+for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);LUZ.pared();

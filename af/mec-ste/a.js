@@ -65,4 +65,4 @@ function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF)
 /* ================= la regla, en la mesa ================= */
 const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,200,25,.0010,{col:'#c3c6c8',ro:.30,me:.86}),MRG=mul(MX(-.1260,.0002,.1090,0,.045),MX(0,0,0,-Math.PI/2));RGG.applyMatrix4(MRG);
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[DIS,PTA,...ALI.todo,RGG,POM,EJE])LUZ.movil(o);
+for(const o of[DIS,PTA,...ALI.todo,RGG,POM,EJE])LUZ.movil(o);LUZ.pared();

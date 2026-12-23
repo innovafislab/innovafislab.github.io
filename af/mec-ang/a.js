@@ -61,4 +61,4 @@ const TAU_=2*Math.PI;
 const CRO=cronoM(MX(.2720,0,.0740,0,-.22),[[13,31],[21,39],[33,34],[40,18],[42,-6],[37,-30],[20,-45],[-8,-49],[-33,-37],[-42,-12],[-41,14],[-32,33],[-20,39],[-12,33]]);
 CAL_T.applyMatrix4(mul(MX(-.0300,.0004,.0905,0,-.035),MX(0,0,0,-Math.PI/2)));
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[PTA,MSK,PES.g,POL,...ALI.todo,DB,...PLT,...HU,DIS.p,EMB.g])LUZ.movil(o);
+for(const o of[PTA,MSK,PES.g,POL,...ALI.todo,DB,...PLT,...HU,DIS.p,EMB.g])LUZ.movil(o);LUZ.pared();
