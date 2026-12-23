@@ -959,7 +959,7 @@
   "corner": "TL"
  },
  "fai-cue": {
-  "file": "_fai-cue.html",
+  "file": "app-fai-modos-cuerda.html",
   "lab": "fai",
   "h4": "Modos normales de una cuerda tensa",
   "name": "fai-modos-cuerda",
