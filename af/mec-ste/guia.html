@@ -1,0 +1,54 @@
+<h2>Objetivo</h2>
+<p>Medir el momento de inercia de un disco y la constante del muelle espiral que lo hace oscilar, con el teorema de Steiner. El disco oscila alrededor de ejes cada vez más alejados de su centro y con cada uno se mide el periodo.</p>
+<h2>Fundamento</h2>
+<p>Al girar el disco un ángulo <i>φ</i>, el muelle espiral tira de él hacia la posición de equilibrio con un momento proporcional a ese ángulo:</p>
+<div class="eq" data-tex="M_z=-D\,\phi" aria-label="M sub z igual a menos D por fi"><i>M<sub>z</sub></i> = −<i>Dφ</i></div>
+<p>donde <i>D</i> es la constante de recuperación angular del muelle. Con un momento así el disco oscila con un movimiento armónico simple. Si el eje pasa por su centro, el periodo es</p>
+<div class="eq" data-tex="T=2\pi\sqrt{\dfrac{I_z}{D}}" aria-label="T igual a dos pi por la raíz de I sub z partido por D"><i>T</i> = 2π (<i>I<sub>z</sub></i>/<i>D</i>)<sup>1/2</sup></div>
+<p>siendo <i>I<sub>z</sub></i> el momento de inercia respecto a ese eje. Respecto a otro eje paralelo, a una distancia <i>a</i> del primero, el momento de inercia es mayor, según el teorema de Steiner:</p>
+<div class="eq" data-tex="I_{z'}=I_z+m\,a^{2}" aria-label="I sub z prima igual a I sub z más m por a al cuadrado"><i>I<sub>z′</sub></i> = <i>I<sub>z</sub></i> + <i>ma</i>²</div>
+<p>donde <i>m</i> es la masa del disco. El periodo crece entonces con la distancia:</p>
+<div class="eq" data-tex="T^{2}=\dfrac{4\pi^{2}}{D}\left(I_z+m\,a^{2}\right)" aria-label="T al cuadrado igual a cuatro pi al cuadrado partido por D, por I sub z más m por a al cuadrado"><i>T</i>² = (4π²/<i>D</i>)(<i>I<sub>z</sub></i> + <i>ma</i>²)</div>
+<h2>Qué hacer</h2>
+<p>El disco tiene un agujero en el centro y otros cuatro a cada lado, en línea. Una tuerca lo sujeta por uno de ellos al eje del muelle.</p>
+<p><b>El disco.</b> Pulsa «Medir disco»: se quita la tuerca y se apoya la regla en el disco, con el cero en el agujero del centro. Con «1», «2», «3» y «4» se amplía cada agujero; lee su distancia al centro, que es <i>a</i>. Con «Borde» se lee el radio <i>R</i>. La regla se mueve con «Regla» o arrastrándola.</p>
+<p><b>El periodo.</b> Elige el agujero por el que pasa el eje. Con «Ángulo», o arrastrando el disco, llévalo a un ángulo menor de 90° y pulsa «Soltar». Usa un ángulo parecido en todas las medidas, y que no sea pequeño.</p>
+<p>Pulsa «Medir <i>T</i>»: el contador se pone a cero, empieza a contar cuando la lengüeta del disco corta el haz de la puerta fotoeléctrica y se para en el tercer corte, cuando el disco ha dado una oscilación completa. Mide <i>T</i> tres veces con cada agujero, empezando por el del centro (<i>a</i> = 0), y calcula la media.</p>
+<p>Representa <i>T̄</i>² frente a <i>a</i>² y ajusta la recta <i>T̄</i>² = <i>a</i>′<i>a</i>² + <i>b</i>′. Con el ajuste y la masa del disco, obtén <i>D</i> e <i>I<sub>z</sub></i>.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>a</i> ± <i>ε</i> (m)</th><th><i>a</i>² ± <i>ε</i> (m²)</th><th><i>T</i><sub>1,2,3</sub> ± <i>ε</i> (s)</th><th><i>T̄</i> ± <i>ε</i> (s)</th><th><i>T̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>Masa del disco, <i>m</i> = <span class="mdat"></span> ± 1&nbsp;g.</p>
+<p><i>a</i> y <i>R</i> se leen en la regla, que tiene una raya por milímetro. Para situar el centro de un agujero, lee sus dos bordes.</p>
+<p><i>T</i> se lee en el contador, que da milésimas de segundo. Compara su última cifra con lo que cambian las tres medidas entre sí.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. El botón naranja muestra lo que no se ve: en naranja, el eje de giro, el eje paralelo que pasa por el centro del disco y la distancia <i>a</i> entre los dos; en azul, el momento del muelle; en verde, el momento angular del disco. El altavoz calla los sonidos.</p>
+<p class="note">Gemelo de la práctica: el muelle y el disco cambian con el código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the moment of inertia of a disc and the constant of the spiral spring that makes it oscillate, using Steiner’s theorem. The disc oscillates about axes farther and farther from its centre, and the period is measured with each one.</p>
+<h2>Theory</h2>
+<p>When the disc is turned through an angle <i>φ</i>, the spiral spring pulls it back to equilibrium with a torque proportional to that angle:</p>
+<div class="eq" data-tex="M_z=-D\,\phi"><i>M<sub>z</sub></i> = −<i>Dφ</i></div>
+<p>where <i>D</i> is the angular restoring constant of the spring. With such a torque the disc oscillates in simple harmonic motion. If the axis goes through its centre, the period is</p>
+<div class="eq" data-tex="T=2\pi\sqrt{\dfrac{I_z}{D}}"><i>T</i> = 2π (<i>I<sub>z</sub></i>/<i>D</i>)<sup>1/2</sup></div>
+<p>where <i>I<sub>z</sub></i> is the moment of inertia about that axis. About another parallel axis, at a distance <i>a</i> from the first one, the moment of inertia is larger, according to Steiner’s theorem:</p>
+<div class="eq" data-tex="I_{z'}=I_z+m\,a^{2}"><i>I<sub>z′</sub></i> = <i>I<sub>z</sub></i> + <i>ma</i>²</div>
+<p>where <i>m</i> is the mass of the disc. The period therefore grows with the distance:</p>
+<div class="eq" data-tex="T^{2}=\dfrac{4\pi^{2}}{D}\left(I_z+m\,a^{2}\right)"><i>T</i>² = (4π²/<i>D</i>)(<i>I<sub>z</sub></i> + <i>ma</i>²)</div>
+<h2>What to do</h2>
+<p>The disc has a hole at its centre and four more on each side, in a line. A nut fixes it to the axle of the spring through one of them.</p>
+<p><b>The disc.</b> Press «Measure disc»: the nut is removed and the ruler is laid on the disc, with its zero at the centre hole. «1», «2», «3» and «4» enlarge each hole; read its distance to the centre, which is <i>a</i>. With «Rim» you read the radius <i>R</i>. The ruler moves with «Ruler» or by dragging it.</p>
+<p><b>The period.</b> Choose the hole the axle goes through. With «Angle», or by dragging the disc, turn it through an angle smaller than 90° and press «Release». Use a similar angle in all the measurements, and not a small one.</p>
+<p>Press «Measure <i>T</i>»: the counter is set to zero, starts counting when the flag of the disc cuts the beam of the light gate and stops at the third cut, when the disc has made a complete oscillation. Measure <i>T</i> three times with each hole, starting with the centre one (<i>a</i> = 0), and work out the mean.</p>
+<p>Plot <i>T̄</i>² against <i>a</i>² and fit the line <i>T̄</i>² = <i>a</i>′<i>a</i>² + <i>b</i>′. With the fit and the mass of the disc, find <i>D</i> and <i>I<sub>z</sub></i>.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>a</i> ± <i>ε</i> (m)</th><th><i>a</i>² ± <i>ε</i> (m²)</th><th><i>T</i><sub>1,2,3</sub> ± <i>ε</i> (s)</th><th><i>T̄</i> ± <i>ε</i> (s)</th><th><i>T̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>Mass of the disc, <i>m</i> = <span class="mdat"></span> ± 1&nbsp;g.</p>
+<p><i>a</i> and <i>R</i> are read on the ruler, which has one mark per millimetre. To locate the centre of a hole, read its two edges.</p>
+<p><i>T</i> is read on the counter, which shows thousandths of a second. Compare its last digit with how much the three measurements differ.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click a part to see it close up. The orange button shows what cannot be seen: in orange, the axis of rotation, the parallel axis through the centre of the disc and the distance <i>a</i> between them; in blue, the torque of the spring; in green, the angular momentum of the disc. The loudspeaker turns the sounds off.</p>
+<p class="note">Twin of the experiment: the spring and the disc change with the code · CC BY-NC-SA 4.0</p>
+</template>
