@@ -19,9 +19,8 @@ const iu=(q,u)=>q.ab?0:(q.vg(u)-q.vc(u))/(LAB.r+RGE);
 const OSE={per:.02,n:.016,v(i,t){const q=SIG;let u=t/q.T;u-=Math.floor(u);const c=iu(q,u),v=i?(q.ab?0:q.p?c*LAB.r:q.vc(u)):q.vg(u)-c*RGE;return v*LAB.g[i]+LAB.z[i]*OSV[S.o.c[i].v]}};
 /* ================= el osciloscopio y el generador ================= */
 let TR=null,tA=0;
-const PCV=document.createElement('canvas');PCV.className='osg';
-let GPI=1.2;const pinta=()=>{if(!TR)return;TR.pt=AUGON&&S.o.run?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg});pintaP();OS.marcha(S.o.run)};
-function pintaP(){const w=PCV.clientWidth;if(!w)return;const d=Math.min(3,Math.max(2,devicePixelRatio||1)),W=Math.round(w*d),H=Math.round(PCV.clientHeight*d);if(PCV.width!==W||PCV.height!==H){PCV.width=W;PCV.height=H}osGrande(PCV.getContext('2d'),W,H,{o:S.o,R:TR,E:OSE,msg:MO.msg,g:GPI,n:2})}
+const pinta=()=>{if(!TR)return;TR.pt=AUGON&&S.o.run?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg});if(PAN_O)PAN_O.pinta();OS.marcha(S.o.run)};
+let PAN_O=null; // el recuadro con la pantalla ampliada
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
 const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object';
@@ -79,16 +78,7 @@ tag(OS.B,'osc');tag(OS.R.B,'osc');tag(GE.B,'gen');tag(GE.R.B,'gen');tag(PLA.B,'p
 // las piezas que se iluminan al usar los deslizadores
 const HLG={com:[PZR,PZC]};{const g=new THREE.CylinderGeometry(.0076,.0078,.0150,28).rotateX(Math.PI/2).translate(0,0,.0072),mk=(P,F,x,y,z,s)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(F,MX(x/1000,y/1000,z)));if(s)q.scale.setScalar(s);q.userData.noFit=true;q.visible=false;P.g.add(q);return [q]};for(const [k,x,y] of DO.K)HLG[k]=mk(OS,OS.F0,x,y,DO.zp);HLG.gen=mk(GE,GE.F0,...GD.K,GD.zp,1.55)}
 /* ================= lectura: la pantalla, ampliada ================= */
-const PIN=mkPin('pinL','','La pantalla del osciloscopio, ampliada, con las lecturas de los cursores debajo',{cls:'lect fix'});{const f=document.createElement('figure');f.className='fos';PCV.setAttribute('role','img');PCV.setAttribute('aria-label','Pantalla del osciloscopio: arriba, el canal 1, la tensión del generador; abajo, el canal 2');f.append(PCV);PIN.el.append(f)}
-// en la pantalla ampliada, los cursores se arrastran; con doble clic o doble toque se ve en grande y vuelve
-{let dr=null,t0=0,mv=0;const pos=e=>{const r=PCV.getBoundingClientRect(),k=800/r.width;return [((e.clientX-r.left)*k-402)/50,(30*GPI+200+4-(e.clientY-r.top)*k)/50]};PCV.style.touchAction='none';
- PCV.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();mv=0;const u=S.o.cu,[x,y]=pos(e);dr=null;if(u.on){const w=u.t===1?u.y:u.x,v=u.t===1?y:x,d=w.map(q=>Math.abs(q-v)),j=d[0]<=d[1]?0:1;if(d[j]<(e.pointerType==='touch'?1.3:.7)&&Math.abs(y)<4.4)dr={j,o:w[j]-v,w,t:u.t===1};if(dr){u.l=j;try{PCV.setPointerCapture(e.pointerId)}catch(_){}}}});
- PCV.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(!dr){const u=S.o.cu;PCV.style.cursor=u.on&&Math.abs(y)<4.4&&(u.t===1?u.y.some(q=>Math.abs(q-y)<.3):u.x.some(q=>Math.abs(q-x)<.3))?(u.t===1?'ns-resize':'ew-resize'):'default';return}mv=1;const m=dr.t?4:7.6,v=cl(Math.round(((dr.t?y:x)+dr.o)/.02)*.02,-m,m);if(v!==dr.w[dr.j]){dr.w[dr.j]=v;pinta();refresca();mcSync()}});
- const up=e=>{dr=null;if(e.type==='pointerup'&&!mv){if(e.timeStamp-t0<380){t0=0;grande()}else t0=e.timeStamp}};PCV.addEventListener('pointerup',up);PCV.addEventListener('pointercancel',up)}
-function grande(){const f=PIN.el.querySelector('.fos'),on=f.classList.toggle('gra');if(on){let w=Math.min(box.clientWidth-26,1040);const g=cl(620/w,1,1.95),a=800/osGA(g,2);w=Math.min(w,(box.clientHeight-(PM()?56:20))*a);GPI=g;PCV.style.setProperty('width',Math.round(w)+'px','important');PCV.style.setProperty('height',Math.round(w/a)+'px','important')}else{PCV.style.removeProperty('width');PCV.style.removeProperty('height');PCV._h=0;ajP()}pinta()}
-// el tamaño de las cifras y la altura del recuadro salen de su anchura
-const ajP=()=>{const w=PCV.offsetWidth;if(!w||PIN.el.querySelector('.fos').classList.contains('gra'))return false;const g=cl(620/w,1.12,1.95);if(Math.abs(g-GPI)<.01&&PCV._h)return false;GPI=g;PCV._h=1;PCV.style.setProperty('--asp',(800/osGA(g,2)).toFixed(4));return true};
-ajP();ventanitas(PIN,{port:['vfi'],movil:['vfi'],tumb:['vfi']});{const f=fitV0;fitV0=()=>{const r=f();return PM()&&ciEnc(r)||r}}new ResizeObserver(()=>{if(ajP()&&!touched&&CAM.aspect)camReset();pinta()}).observe(PCV);
+PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: arriba, el canal 1, la tensión del generador; abajo, el canal 2, la del componente que se mide'});
 /* ================= panel ================= */
 mcTabs([[0,'Medir <i>V</i><sub>C</sub>'],[1,'Medir <i>V</i><sub>R</sub>']],()=>S.p,setP,'Componente que mide el canal 2').classList.add('vcr');
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Cursores']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;mcSync()},'Mandos').classList.add('tbs');
@@ -100,4 +90,4 @@ const DEF=[[{l:()=>'<i>f</i> = <b>'+co(+S.g.f.toPrecision(3))+' Hz</b>',n:'Frecu
  [{l:()=>'Escala <b>'+osTx(S.o.t)+'</b>',n:'Tiempo por división',a:-osT(.1),b:-osT(2e-6),s:1,f:1,g:()=>-S.o.t,w:v=>MO.rueda('hs',Math.round(v)+S.o.t),hl:'hs'},{l:()=>'Posición',n:'Posición horizontal',a:-7.6,b:7.6,s:.04,f:.04,g:()=>S.o.x,w:v=>{const n=Math.round((v-S.o.x)/.04);if(n)pasos('hp',n)},hl:'hp'}],[null,null]];
 for(const i of[0,1])mcSl(()=>S.tb===4?curC(i):DEF[S.tb][i]);
 mcActs([{h:()=>'<span class="lg">Ajuste automático</span><span class="sm">Auto</span>',on:()=>MO.pulsa('auto')},{go:true,h:()=>S.o.run?'<span>Parar<span class="lg"> la imagen</span></span>':'<span>Seguir<span class="lg"> midiendo</span></span>',on:()=>MO.pulsa('run')}]);
-const API={mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande,PCV,osPasa,OST,OSV,osT};
+const API={mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};
