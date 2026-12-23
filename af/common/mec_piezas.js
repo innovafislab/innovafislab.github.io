@@ -23,7 +23,7 @@ const circ=(r,n=64,a0=0)=>Array.from({length:n},(_,i)=>[r*Math.cos(a0+i/n*2*Math
 
 /* ----- materiales ----- */
 const MQ={
- neg:mat('#1d1d20',.42,.03,{grain:.000034,gs:.013,cloud:.25,scr:.34,wear:.45,wcol:'#5a5b5e',id:'mqn'}),            // caja de la puerta fotoeléctrica: plástico negro satinado
+ neg:mat('#1d1d20',.42,.03,{grain:.000034,gs:.013,cloud:.25,scr:.34,wear:.18,wcol:'#5a5b5e',id:'mqn'}),            // caja de la puerta fotoeléctrica: plástico negro satinado
  gri:mat('#87908f',.46,0,{grain:.000022,gs:.022,cloud:.28,scr:.36,wear:.30,wcol:'#aeb6b6',id:'mqg'}),              // plástico gris moldeado: bases y palomillas
  ver:mat('#152a35',.31,.05,{grain:.000080,gs:.017,cloud:.30,scr:.32,wear:.70,wcol:'#5f6d72',dust:.08,id:'mqv'}),   // fundición esmaltada, azul muy oscura: mordazas
  pvc:mat('#17181a',.16,0,{grain:.000012,gs:.030,cloud:.35,scr:.35,id:'mqp'}),                                       // tubo de plástico negro brillante

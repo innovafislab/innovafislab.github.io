@@ -1,0 +1,5 @@
+// mide como un alumno: P=_mec-ste.html node ev.js mec-ste_med.js. a, en la regla, a medio milímetro; T, tres veces por agujero
+(()=>{const A=__app,O=[],m=Math.round(A.HP.m*1000)/1000,X=[],Y=[],fit=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let a=0,b=0,c=0;X.forEach((x,i)=>{a+=(x-mx)*(Y[i]-my);b+=(x-mx)**2;c+=(Y[i]-my)**2});return [a/b,my-a/b*mx,a/Math.sqrt(b*c)]};
+ const mide=()=>{A.medT();let k=0;while(A.D.arm&&k++<4000)A.paso(.016);return A.S().t};
+ for(let n=0;n<5;n++){A.agujero(n);let k=0;while(A.D.e===3&&k++<900)A.paso(.016);A.setF(55+4*n%9);A.soltar();for(let i=0;i<40;i++)A.paso(.016);const T=[mide(),mide(),mide()],t=(T[0]+T[1]+T[2])/3,a=Math.round(A.AH[n]*2000)/2000,I=A.ISZ(n);X.push(a*a);Y.push(t*t);O.push({n,a,T:T.map(x=>x.toFixed(3)).join(' '),teor:(2*Math.PI*Math.sqrt(I/A.HP.D)).toFixed(3)})}
+ const f=fit(X,Y),D=4*Math.PI**2*m/f[0],Iz=f[1]*D/(4*Math.PI**2);O.push({D:D.toExponential(3),Dreal:A.HP.D.toExponential(3),Iz:Iz.toExponential(3),Ireal:A.ISZ(0).toExponential(3),medio_mR2:(.5*m*A.RD**2).toExponential(3),r:f[2].toFixed(6)});return O})()

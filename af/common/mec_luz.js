@@ -3,8 +3,9 @@
 // SCN.luz: {dir, tan, kc, amb, ac, reb, ex, ref, bri, esp, fon}: hacia dónde está la ventana, tangente de su radio, su luz, la ambiente y su tono, la luz que devuelve lo que tapa (del cielo y de abajo) cuando está lejos, la exposición, cuánto se ven los reflejos del laboratorio y el brillo de la ventana, cuánto espejea la mesa, y el fondo.
 // SCN.luz.sigue: la ambiente se rehace también con el montaje en marcha, poco a poco.
 // LUZ.movil(grupo, {x, z, r, sim}): pieza que se mueve. El hueco oscuro que deja donde se apoya en la mesa se calcula aparte y viaja con ella; x, z: centro de ese hueco en el grupo; r: su semilado. Sin r, la pieza solo da la sombra de la ventana. sim: gira sobre su propio eje y su sombra no cambia.
+// LUZ.alza(k, y): el plano k (T, P o F) pasa a estar a la altura y.
 const LUZ=(()=>{const P=Object.assign({dir:[-.58,.68,.45],tan:.085,kc:[8.4,8.05,7.5],amb:1.25,ac:[.97,1,1.03],reb:[0,0],ex:.46,ref:1.05,bri:.75,esp:.70,sue:[.34,.30,.25],fon:[2.2,1,1,1,0]},SCN.luz||{}),L={P,mv:[],n:0,ms:0,full:true};
- if(!HQ){L.movil=L.mueve=L.todo=()=>{};return L}
+ if(!HQ){L.movil=L.mueve=L.todo=L.alza=()=>{};return L}
  const KD=V3(...P.dir).normalize(),F=q=>{if(!q[8])return 1;const a=Math.acos(Math.min(1,q[0]*KEYL[0]+q[1]*KEYL[1]+q[2]*KEYL[2]));return .42/(.42+1.30*Math.exp(-a*a/.20))};L.KD=KD;
  const A=(COARSE?ENVD.m:ENVD.g).map(q=>({d:V3(q[0],q[1],q[2]),c:[0,1,2].map(i=>q[3+i]*F(q)*P.amb*P.ac[i]),o:q[6],t:q[7]}));
  {const e=[0,1,2].map(i=>A.reduce((s,q)=>s+q.c[i]*Math.max(0,q.d.y),0)+P.kc[i]*KD.y);L.E0=e;uEN.uBn.value.set(...MESA.alb.map((a,i)=>a*e[i]/Math.PI));
@@ -58,7 +59,7 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
  // baldosas de un plano: solo se dibujan las que toca alguna caja
  function mosaico(Q){const [nx,nz]=Q.c,g=new THREE.BufferGeometry(),p=[],u=[],I=new Uint16Array(nx*nz*6),on=new Uint8Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)for(const [a,b] of[[0,0],[1,0],[1,1],[0,1]]){const s=(i+a)/nx,t=(j+b)/nz;p.push(s*2-1,t*2-1,0);u.push(s,t)}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(new THREE.BufferAttribute(I,1));
   const pinta=()=>{let n=0;for(let k=0;k<on.length;k++)if(on[k]){const a=4*k;I[n++]=a;I[n++]=a+1;I[n++]=a+2;I[n++]=a;I[n++]=a+2;I[n++]=a+3}g.index.needsUpdate=true;g.setDrawRange(0,n);return n},O=V3(...Q.O),A=V3(...Q.A),B=V3(...Q.B);let c=null;
-  return {g,todo(){on.fill(1);return pinta()},marca(Z){on.fill(0);if(!c){const ax=A.dot(KX),ay=A.dot(KY),bx=B.dot(KX),by=B.dot(KY),D=ax*by-bx*ay,z=[0,1,2,3].map(i=>O.clone().addScaledVector(A,i&1).addScaledVector(B,i>>1).dot(KD));c={ox:O.dot(KX),oy:O.dot(KY),ax,ay,bx,by,D,z0:Math.min(...z),h:Q.n[1]>.5?Q.O[1]:-9}}if(Math.abs(c.D)<1e-6)return 0;
+  return {g,alza(y){O.y=y;c=null},todo(){on.fill(1);return pinta()},marca(Z){on.fill(0);if(!c){const ax=A.dot(KX),ay=A.dot(KY),bx=B.dot(KX),by=B.dot(KY),D=ax*by-bx*ay,z=[0,1,2,3].map(i=>O.clone().addScaledVector(A,i&1).addScaledVector(B,i>>1).dot(KD));c={ox:O.dot(KX),oy:O.dot(KY),ax,ay,bx,by,D,z0:Math.min(...z),h:Q.n[1]>.5?O.y:-9}}if(Math.abs(c.D)<1e-6)return 0;
    for(const b of Z){if(b.h<=c.h+1e-4||b.z1<c.z0)continue;const m=bor(c.h>-9?(b.h-c.h)/KD.y:b.z1-c.z0);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(let i=0;i<4;i++){const x=(i&1?b.x1+m:b.x0-m)-c.ox,y=(i&2?b.y1+m:b.y0-m)-c.oy,s=(x*c.by-y*c.bx)/c.D,t=(y*c.ax-x*c.ay)/c.D;a0=Math.min(a0,s);a1=Math.max(a1,s);b0=Math.min(b0,t);b1=Math.max(b1,t)}
     const i0=Math.max(0,Math.floor(a0*nx)),i1=Math.min(nx-1,Math.floor(a1*nx)),j0=Math.max(0,Math.floor(b0*nz)),j1=Math.min(nz-1,Math.floor(b1*nz));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)on[j*nx+i]=1}return pinta()}}}
  const lienzo=(s,a,b,M)=>{const q=s.children[0],w=sB.children[0],g0=q.geometry,g1=w.geometry;q.geometry=w.geometry=M.g;R3.setRenderTarget(a);R3.render(s,C0);mB.uniforms.a.value=a.texture;mB.uniforms.e.value.set(1/a.width,1/a.height);R3.setRenderTarget(b);R3.render(sB,C0);q.geometry=g0;w.geometry=g1};for(const q of PLS)q.M=mosaico(q);
@@ -67,7 +68,7 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
   if(!Z||Z.length)fondo(ZK,1);
   if(!Z)limpia(vK);else for(const p of PTS){const c=p.userData;let k=c.cs.some(q=>q.k);if(k){c.b=null;if(c.cs.some(q=>q.gk))p.geometry.boundingBox=null}else if(Z.length){if(!c.b)c.b=caja(p);k=toca(c.b,Z)}p.visible=k}
   R3.setRenderTarget(vK);puntos(VK);if(Z)for(const p of PTS)p.visible=true;
-  for(const q of PLS)if(!Z?q.M.todo():q.M.marca(Z))lienzo(q.sk,q.K0,q.K,q.M);
+  for(const q of PLS){if(!Z||q.alz?q.M.todo():q.M.marca(Z))lienzo(q.sk,q.K0,q.K,q.M);q.alz=false}
   L.n++;L.ms=performance.now()-t}
  /* ----- la ambiente, dirección a dirección ----- */
  function pasa(q){const dn=q.d.y<0,col=(g=1)=>{U.uC.value.set(...q.c).multiplyScalar(g);U.uG.value.copy(U.uC.value).multiplyScalar(dn?.16:.05);U.uO.value=q.o*g};luzCam(q.d,ctr,R,ZA,q.t,q.s*6.283);U.uRb.value=P.reb[dn?1:0];col();fondo(ZA,1);R3.setRenderTarget(vB);puntos(VA);if(dn)return;
@@ -75,6 +76,7 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
   if(fase===1)for(const m of L.mv)if(m.r){luzCam(q.d,m.c,m.R,ZA,q.t,q.s*6.283);U.uC.value.setScalar(1/L.eA*(q.c[0]+q.c[1]+q.c[2])/3);U.uG.value.setScalar(0);U.uO.value=0;fondo(ZA,m.l);R3.setRenderTarget(m.t);R3.render(m.s,C0)}}
  const cambia=()=>{let t=vA;vA=vB;vB=t;for(const q of PLS){t=q.ta;q.ta=q.tb;q.tb=t}},uA=(q,a)=>(uL['t'+q.k+a]||X['t'+q.k+a]),usa=()=>{uL.tVA.value=vA.texture;uL.tVB.value=vB.texture;for(const q of PLS){uA(q,'A').value=q.ta.texture;uA(q,'B').value=q.tb.texture}};
  /* ----- piezas que se mueven ----- */
+ L.alza=(k,y)=>{const q=PLS.find(q=>q.k===k);if(!q||q.y===y)return;q.y=y;q.alz=true;q.s.u.pO.value.y=q.sk.u.pO.value.y=y;q.M.alza(y)};
  L.movil=(g,o={})=>{const m=Object.assign({g:g.g||g,r:0},o);L.mv.push(m);return m};L.mueve=()=>{};
  function prepara(){SC.updateMatrixWorld(true);PTS=[];SC.traverse(o=>{if(o.isPoints)PTS.push(o)});let i=0;for(const m of L.mv){m.l=11+Math.min(i,8);if(m.r&&i<MM){m.i=i;const c=(m.x||0),d=(m.z||0),r=m.r;m.t=hf(160,160,THREE.LinearFilter);m.s=plano({O:[0,0,0],A:[1,0,0],B:[0,0,1],n:[0,1,0]},VPA,add,'uPh');m.mat=()=>{const e=m.g.matrixWorld.elements,u=m.s.u,q=new THREE.Matrix3().set(2*r*e[0],2*r*e[8],e[0]*(c-r)+e[8]*(d-r)+e[12],2*r*e[2],2*r*e[10],e[2]*(c-r)+e[10]*(d-r)+e[14],0,0,1),k=q.elements;u.pA.value.set(k[0],0,k[1]);u.pB.value.set(k[3],0,k[4]);u.pO.value.set(k[6],0,k[7]);X['uD'+m.i].value.copy(q).invert()};m.mat()}else m.r=0;i++;
    m.g.traverse(o=>{if(o.isMesh){o.userData.mvl=m.l;if(m.sim)o.userData.sim=true}})}
