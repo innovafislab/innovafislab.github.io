@@ -1,0 +1,91 @@
+/* ================= estado y física: la misma que la simulación con código ================= */
+// Los dos modos normales: en fase, con la frecuencia w1; en oposición, con w2, que crece con la masa M del centro (g). x: separación de cada pesa de su sitio (m), positiva hacia la derecha
+const G9=9.81,W1=Math.sqrt(G9/HP.Le),A0=.02,W2=M=>Math.sqrt(W1*W1+HP.c*M),AMP_={1:[A0,0],2:[0,A0],3:[A0/2,A0/2]},xde=(m,M,t)=>{const a=AMP_[m][0]*Math.cos(W1*t),b=AMP_[m][1]*Math.cos(W2(M)*t);return [a+b,a-b]};
+const LAB={c:COD.c||''},SESV=1;
+// m: cómo se sueltan (1, en fase; 2, en oposición; 3, solo el 1); M: masa del centro, con el portapesas (g); v: 1, oscilando; 0, en reposo
+const initState=()=>({m:1,M:30,v:1});let S=initState();
+// e: 0, en reposo; 1, sueltos; 2, la mano los lleva. t: segundos desde que se soltaron; x: separaciones; ct, con: cronómetro y si corre; pa: todo parado; es: cómo hay que soltarlos cuando la mano acabe con las pesas
+// pi: pesas puestas en el portapesas, de abajo arriba; mo: la que se está moviendo; Me: masa que ya cuelga (kg)
+const D={e:0,t:0,x:[0,0],x0:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0};
+const PUE=()=>{const q=[0];if(S.M===50||S.M===60)q.push(1);if(S.M===40||S.M===60)q.push(2);return q},puestas=()=>!D.mo&&(q=>q.length===D.pi.length&&q.every(i=>D.pi.includes(i)))(PUE()),mPi=()=>.010+D.pi.reduce((s,i)=>s+PES[i].m/1000,0);
+const sig=()=>{mcSync();invalidate()};
+// la mano lleva las dos pesas a su sitio de salida (o al reposo) y, al llegar, las suelta a la vez
+function lleva(to,s){D.e=2;D.T=0;D.x0=D.x.slice();D.to=to;D.es=s;D.Tr=.20+9*Math.max(Math.abs(to[0]-D.x[0]),Math.abs(to[1]-D.x[1]))}
+function soltar(m=S.m){S.m=m;S.v=1;D.pa=false;D.ct=0;D.con=false;if(puestas())lleva(xde(m,S.M,0),1);else{D.es=1;if(D.e!==2)lleva([0,0],0),D.es=1}sig()}
+function suelta(){D.e=1;D.t=0;D.x=xde(S.m,S.M,0);D.es=0;D.ct=0;D.con=S.m<3}
+function setM(v){v=cl(Math.round(v/10)*10,30,60);if(v===S.M)return;S.M=v;S.v=0;D.pa=false;D.ct=0;D.con=false;if(D.e!==0||D.x[0]||D.x[1])lleva([0,0],0);D.es=0;sig()}
+function pausa(){D.pa=!D.pa;sig()}
+function crono(){D.pa=false;D.con=!D.con;sig()}
+function acero(){D.con=false;D.ct=0;sig()}
+/* ----- las pesas de ranura: se ponen y se quitan de una en una, siempre la de más arriba ----- */
+const TPE=.62;
+function mueve(){if(D.mo||D.e||D.x[0]||D.x[1])return;const q=PUE(),k=D.pi.findIndex(i=>!q.includes(i));if(k>=0){const j=D.pi[D.pi.length-1];D.mo={j,s:-1,t:0};D.pi.pop();return}const j=q.find(i=>!D.pi.includes(i));if(j!==undefined)D.mo={j,s:1,t:0}}
+function pesas(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(D.mo.j);D.mo=null}}mueve();const m=mPi(),d=m-D.Me;if(Math.abs(d)<2e-7&&!D.pMe){D.Me=m;return !!D.mo}
+ // al cargar o descargar, la uve cede y se asienta sin apenas rebote
+ const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){D.pMe+=h*(900*(m-D.Me)-42*D.pMe);D.Me+=h*D.pMe}if(Math.abs(m-D.Me)<2e-7&&Math.abs(D.pMe)<2e-6){D.Me=m;D.pMe=0}return true}
+function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesas(dt),re=false;if(!D.pa){
+ if(D.con){D.ct=Math.min(5999.99,D.ct+dt);re=true}
+ if(D.e===2){D.T+=dt;const u=Math.min(1,D.T/D.Tr),s=ease(u);D.x=[0,1].map(i=>D.x0[i]+(D.to[i]-D.x0[i])*s);mv=true;if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else D.e=0;mcSync()}}
+ else if(D.e===1){D.t+=dt;D.x=xde(S.m,S.M,D.t);mv=true}
+ if(!D.e&&D.es&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true}
+ if(re)CHR.set(chrTxt(D.ct));else if(!D.pa&&!D.con)CHR.set(chrTxt(D.ct));if(mv)wSync();return mv||re}
+/* ================= todo en su sitio ================= */
+// Dónde quedan los nudos: con las dos pesas a una distancia dada de su sitio, los hilos se colocan de modo que el conjunto queda lo más bajo posible (los nudos no pesan). Ángulos de los hilos de arriba, por el método de Newton, desde los del fotograma anterior
+const LC=LB+PO5.c,HX=[-DG/2,DG/2],K_={a:[.2,-.2],K:[[0,0],[0,0]],V:[0,0]},EQ_=new Map();
+function cin(a,b){const k=K_.K,p=k[0],q=k[1];p[0]=HX[0]+LA*Math.sin(a);p[1]=-LA*Math.cos(a);q[0]=HX[1]+LA*Math.sin(b);q[1]=-LA*Math.cos(b);const dx=q[0]-p[0],dy=q[1]-p[1],s=Math.hypot(dx,dy),h=Math.sqrt(Math.max(1e-8,LV*LV-s*s/4));K_.V[0]=(p[0]+q[0])/2+dy/s*h;K_.V[1]=(p[1]+q[1])/2-dx/s*h}
+const ene=(a,b,X,Y,Me)=>{cin(a,b);const p=K_.K[0],q=K_.K[1],u=X-p[0],v=Y-q[0];return MP5*(p[1]-Math.sqrt(LC*LC-u*u)+q[1]-Math.sqrt(LC*LC-v*v))+Me*K_.V[1]};
+function nudos(X,Y,Me){let [a,b]=K_.a;const h=2e-4;for(let i=0;i<5;i++){const E=(p,q)=>ene(a+p*h,b+q*h,X,Y,Me),e0=E(0,0),e1=E(1,0),e2=E(-1,0),e3=E(0,1),e4=E(0,-1),g1=(e1-e2)/2,g2=(e3-e4)/2,h1=e1+e2-2*e0,h2=e3+e4-2*e0,m=(E(1,1)-E(1,-1)-E(-1,1)+E(-1,-1))/4,d=h1*h2-m*m;if(!(d>0))break;const da=(h2*g1-m*g2)/d*h,db=(h1*g2-m*g1)/d*h;a-=da;b-=db;if(Math.abs(da)+Math.abs(db)<1e-7)break}K_.a=[a,b];cin(a,b)}
+const reposo=Me=>{const k=Math.round(Me*1e6);let v=EQ_.get(k);if(v===undefined){if(EQ_.size>400)EQ_.clear();v=DG/2-LA*Math.sin(equil(Me)[0]);EQ_.set(k,v)}return v}; // separación de cada pesa del centro, en reposo
+const giro=(g,x,y,a)=>{g.position.set(x,y,0);g.rotation.z=a},EY_=V3(0,1,0),QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA_=V3();
+function wSync(){const X=reposo(D.Me),x=[-X+D.x[0],X+D.x[1]];nudos(x[0],x[1],D.Me);const [K,V]=[K_.K,K_.V];
+ for(let i=0;i<2;i++){const k=K[i],th=Math.asin(cl((x[i]-k[0])/LC,-1,1));giro(HA[i].g,HX[i],YS,Math.atan2(k[0]-HX[i],-k[1]));giro(NU[i].g,k[0],YS+k[1],th*.5);giro(HB[i].g,k[0],YS+k[1],th);giro(ORO[i].g,k[0]+LB*Math.sin(th),YS+k[1]-LB*Math.cos(th),th);giro(HV[i].g,k[0],YS+k[1],Math.atan2(V[0]-k[0],k[1]-V[1]))}
+ // el portapesas cuelga del hilo como otro péndulo, mucho más corto: se queda casi vertical
+ giro(POR.g,V[0],YS+V[1]+VAP,V[0]*W1*W1/G9);
+ for(let j=0;j<PES.length;j++){const p=PES[j],q=D.mo&&D.mo.j===j?(D.mo.s>0?D.mo.t:1-D.mo.t):D.pi.includes(j)?1:0;pone(p,j,q)}
+ if(AUGON)augStep()}
+// q: 0, en la mesa; 1, en el portapesas; entre medias, por el aire hasta un lado de la varilla, hacia ella por la ranura y abajo
+function pone(p,j,q){const n=D.pi.indexOf(j),b=n<0?D.pi:D.pi.slice(0,n);let y=-PP.L+PP.h+.00002;for(const i of b)y+=PES[i].h+.00003;QA.setFromAxisAngle(V3(0,0,1),POR.g.rotation.z);
+ if(q<=0){p.g.position.copy(p.s);p.g.quaternion.setFromAxisAngle(EY_,p.sa);return}
+ const T=PA_.set(0,y,0).applyQuaternion(QA).add(POR.g.position);QB.setFromAxisAngle(EY_,p.a);if(q>=1){p.g.position.copy(T);p.g.quaternion.copy(QA).multiply(QB);return}
+ const e=V3(Math.cos(p.a),0,-Math.sin(p.a)),up=.0075,c=T.clone().addScaledVector(e,-.036);c.y+=up;
+ if(q<.58){const s=ease(q/.58);p.g.position.copy(p.s).lerp(c,s);p.g.position.y=p.s.y+(c.y-p.s.y)*ease(Math.min(1,q/.44));p.g.position.z+=.030*Math.sin(Math.PI*s);p.g.quaternion.setFromAxisAngle(EY_,p.sa+(p.a-p.sa)*s)}
+ else{const w=(q-.58)/.42,a=ease(cl(w/.66,0,1)),d=cl((w-.66)/.34,0,1);p.g.position.copy(c).addScaledVector(e,.036*a);p.g.position.y=c.y-up*d*d;p.g.quaternion.copy(QB)}}
+function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;D.e=0;D.x=[0,0];D.ct=0;D.con=false;K_.a=[equil(D.Me)[0],-equil(D.Me)[0]];if(S.v)suelta();CHR.set(chrTxt(0));wSync();invalidate()}
+function reinicio(){S=initState();applyState();mcSync()}
+function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)),M:cl(Math.round(f('M',30,60,30)/10)*10,30,60),v:Math.round(f('v',0,1,1))}}
+/* ================= vistas y piezas que se manejan ================= */
+const VW={S:[-.09,.35],T:[-.05,.35],P:[-.09,.33]};
+function layout(){CRG.position.set(.168,0,.166);CRG.rotation.y=-.30;PES[1].s.set(-.018,.0001,.158);PES[1].sa=1.1;PES[2].s.set(.020,.0001,.166);PES[2].sa=-.5;PES[0].s.set(-.05,.0001,.16);RNU[0].position.x=-.058;RNU[1].position.x=.052;for(const q of RNU)q.position.z=.084;if(D.Me)wSync()}
+const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.26,.05,1.0]}};
+for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,YS-.660,0),.36,-.10,.30]};KEYS[n]={dbl:()=>[V3(NU[i].g.position.x,NU[i].g.position.y,0),.26,-.10,.12]};tag(ORO[i].B,k);tag(NU[i].B,n);tag(HA[i].B,n);tag(HB[i].B,n);tag(HV[i].B,n)}
+// cada base lleva su varilla y su nuez: arriba, la nuez; abajo, la base
+for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}
+tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={tap(){if(!j)return;const on=PUE().includes(j);setM(S.M+(on?-1:1)*p.m)},dbl:()=>D.pi.includes(j)?KEYS.por.dbl():[p.g.position.clone(),.24,-.1,.55]}});
+const HLG={m:[POR.B,...PES.map(p=>p.B)]};
+/* ================= lecturas: las dos pesas, de frente y de cerca, y el cronómetro ================= */
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
+const RZP=[0,1].map(i=>rz('La pesa del péndulo '+(i+1)+', de cerca','rp')),FNP=new THREE.Color('#aebcc6'),FZ_=V3(0,0,-1),UY_=V3(0,1,0);
+const PIN=mkPin('pinA','','Las dos pesas, de cerca, y el cronómetro',{cls:'lect fix',draw(br){const v=AG.visible,h=uHp.value;AG.visible=false;const X=reposo(D.Me);for(const i of[0,1]){const q=rectIn(RZP[i],br);uHp.value=Math.max(40,q.h*R3.getPixelRatio());drawOrtho(q,V3(i?X:-X,YS-LA*Math.cos(equil(D.Me)[0])-LC+.0100,0),FZ_,UY_,.0760,{near:.05,far:.0165,bg:FNP})}uHp.value=h;AG.visible=v}});
+PIN.el.append(fig('Péndulo 1',RZP[0]),fig('Péndulo 2',RZP[1]),fig('Cronómetro <i>t</i>',CHR.dom()));ventanitas(PIN,{port:['vsi'],movil:['vsd','vsi'],tumb:['vsi']});
+/* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
+// Azul, en cada pesa: la que la devuelve a su sitio por su propio peso, como si no hubiera otro péndulo. Naranja, en cada nudo: la que le hace el otro péndulo a través del hilo, a otra escala. Las líneas finas marcan el sitio de cada pesa en reposo; la cota, la longitud L
+const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);
+const mAG=(c,o=1)=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:o<1,opacity:o}),G_AS=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0).rotateZ(-Math.PI/2),G_AC=new THREE.ConeGeometry(1,1,20,1).translate(0,.5,0).rotateZ(-Math.PI/2);
+const fle=(c,r)=>{const g=new THREE.Group(),m=mAG(c),a=new THREE.Mesh(G_AS,m),b=new THREE.Mesh(G_AC,m);for(const q of[a,b]){q.frustumCulled=false;q.raycast=()=>{};q.renderOrder=30;g.add(q)}AG.add(g);return {g,pon(x,y,z,l){const s=Math.abs(l);g.visible=s>.0012;if(!g.visible)return;const h=Math.min(r*6.2,s*.62);g.position.set(x,y,z);g.rotation.y=l<0?Math.PI:0;a.scale.set(s-h*.9,r,r);b.scale.set(h,r*2.7,r*2.7);b.position.x=s-h}}};
+const F1_=[0,1].map(()=>fle('#1f6fd0',.0019)),F2_=[0,1].map(()=>fle('#e8761a',.0019)),EQL=[0,1].map(()=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0006,.0006,.150,6,1),mAG('#1b2430',.45));q.raycast=()=>{};q.renderOrder=29;AG.add(q);return q});
+const COT=(()=>{const g=new THREE.Group(),m=mAG('#1b2430'),L=[],pz=(q)=>{q.raycast=()=>{};q.renderOrder=29;g.add(q);return q},l=pz(new THREE.Mesh(new THREE.CylinderGeometry(.0008,.0008,1,8,1),m)),c=[0,1].map(i=>pz(new THREE.Mesh(new THREE.ConeGeometry(.0030,.0120,16,1).translate(0,-.006,0).rotateZ(i?Math.PI:0),m))),t=[0,1].map(()=>pz(new THREE.Mesh(new THREE.CylinderGeometry(.0006,.0006,.036,6,1).rotateZ(Math.PI/2),m)));AG.add(g);
+ const k=canvasTex(256,256,()=>{}),f=()=>{const x=k.image.getContext('2d');x.clearRect(0,0,256,256);x.font='italic 700 190px "KaTeX_Math",Georgia,serif';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';x.lineWidth=26;x.strokeStyle='rgba(255,255,255,.95)';x.fillStyle='#1b2430';x.strokeText('L',128,190);x.fillText('L',128,190);k.needsUpdate=true};f();FONTS.push(f);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:k,transparent:true,depthWrite:false,toneMapped:false}));s.scale.set(.046,.046,1);s.renderOrder=31;s.raycast=()=>{};g.add(s);
+ return {pon(x,y0,y1){l.position.set(x,(y0+y1)/2,0);l.scale.y=y1-y0-.016;c[0].position.set(x,y1,0);c[1].position.set(x,y0,0);t[0].position.set(x+.010,y1,0);t[1].position.set(x+.010,y0,0);s.position.set(x-.026,(y0+y1)/2,0)}}})();
+function augStep(){const X=reposo(D.Me),d=D.x[0]-D.x[1],yc=YS-LA*Math.cos(equil(D.Me)[0])-LC;for(const i of[0,1]){const o=ORO[i].g,x=o.position.x+PO5.c*Math.sin(o.rotation.z),y=o.position.y-PO5.c*Math.cos(o.rotation.z),k=NU[i].g.position;F1_[i].pon(x,y,.0165,-3*D.x[i]);F2_[i].pon(k.x,k.y,.0040,(i?1:-1)*12*HP.c*S.M/2/(W1*W1)*d);EQL[i].position.set(i?X:-X,yc-.010,-.0160)}
+ COT.pon(-X-.047,yc,YS)}
+function augSync(on){AG.visible=on;if(on)augStep()}
+/* ================= panel ================= */
+const IS_='<svg width="17" height="14" viewBox="0 0 17 14" aria-hidden="true"><path d="M8.500 1 L3.800 10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><circle cx="3.400" cy="10.900" r="2.200" fill="currentColor"/><path d="M8.500 12.600 A11 11 0 0 0 14 9.800 M14.300 12.600 V9.500 H11.200" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',IP_='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2.700 1.500 V10.500 M8.300 1.500 V10.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>',IG_='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.500 L9.500 6 L2 10.500 Z" fill="currentColor"/></svg>',IC_='<svg width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="8.600" r="5.200" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M7 8.800 V5.700 M5.400 1.300 H8.600" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
+$('header h1').innerHTML='Péndulos acoplados<span class="lgt">: modos normales y batidos</span>'; // en el móvil, el título corto
+mcTabs([[1,'En fase'],[2,'En oposición'],[3,'Solo el 1']],()=>S.m,soltar,'Cómo se sueltan los péndulos');
+mcSl(()=>({l:()=>'Masa <i>M</i>: '+S.M+' g',n:'Masa del centro, en gramos',a:30,b:60,s:10,f:10,g:()=>S.M,w:setM,hl:'m'}));
+mcActs([{go:true,h:()=>IS_+'<span>Soltar</span>',on:()=>soltar()},{h:()=>D.pa?IG_+'<span>Continuar</span>':IP_+'<span>Pausa</span>',on:pausa,off:()=>!D.pa&&!D.e&&!D.con},{h:()=>IC_+(D.con?'<span>Paro</span>':'<span>Marcha</span>'),on:crono},{h:()=>'<span>A cero</span>',on:acero}]);
+addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input[type=text],input:not([type]),select,textarea,.gate')||WIN)return;e.preventDefault();if(e.target.blur)e.target.blur();if(!e.repeat)crono()});
+/* ----- los datos de este montaje, en la guía y junto al cronómetro ----- */
+const TXL=(HP.Lm*100).toFixed(2).replace('.',',')+' ± 0,05 cm';{const e=$('#side .datos');if(e)e.innerHTML='La longitud de los dos péndulos es <i>L</i>&nbsp;=&nbsp;'+TXL.replace(/ /g,'&nbsp;')+'. Está medida con la cinta métrica, desde el punto de suspensión hasta el centro de la pesa dorada, y su error es media división de la cinta.';const r=mcRow('dat');r.innerHTML='<span>Longitud</span><b><i>L</i> = '+TXL.replace(/ /g,'\u202f')+'</b>';mcBox.prepend(r)}
+const API={D,HP,S:()=>S,xde,W1,W2,soltar,setM,pausa,crono,acero,puestas,wSync,applyState,HA,HB,HV,NU,ORO,POR,PES,SOI,SOD,CRO,CRG,K_,equil,YS,LB,LC,LA,LV,DG,TXL};

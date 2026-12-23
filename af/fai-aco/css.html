@@ -1,0 +1,14 @@
+<style id="aaco">
+/* las dos pesas de cerca y el cronómetro, en columna, arriba a un lado */
+#pinA{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:8px;bottom:auto;top:54px}#pinA .rz{width:var(--aw,196px);height:calc(var(--aw,196px)*.70);border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinA .rz{border-color:#27313c}#pinA figcaption{line-height:18px;height:18px}
+@media (min-width:1400px) and (min-height:800px){#pinA{--aw:226px}}@media (min-width:821px) and (max-height:760px){#pinA{--aw:164px}}
+.pin.lect.vsd{left:auto;right:10px}.pin.lect.vsd figure{align-items:flex-end}
+.mrow.dat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:1px 3px 5px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--slate);white-space:nowrap}.mrow.dat b{font-weight:700;font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important;gap:6px}html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 40%!important;min-width:0}
+@media (max-width:820px),(max-height:520px){h1 .lgt{display:none}#pinA{top:46px;gap:5px;--aw:104px}.pin.lect.vsd{right:7px}#pinA figcaption{line-height:16px;height:16px}}
+/* móvil en vertical: los cuatro botones, en una fila */
+@media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.dat{min-height:0!important;height:17px;margin:0 0 3px!important;padding:0 4px}html body:not(#_) .mctl .mrow.acts{flex-wrap:nowrap!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 0!important}html body:not(#_) .mctl .mrow.acts .mmbtn{padding:0 2px!important;gap:5px;font-size:13.5px!important}html body:not(#_) .mctl .mrow:not(.dat){min-height:0!important}}
+@media (max-width:820px) and (orientation:portrait) and (max-height:770px){#pinA{--aw:92px}}
+/* móvil tumbado: la columna de mandos es estrecha */
+@media (orientation:landscape) and (max-height:520px){#pinA{--aw:138px}.mrow.dat{flex-direction:column;gap:1px;padding:0 2px 2px}html body:not(#_) .mctl .mrow.segs .seg{font-size:10.8px!important;letter-spacing:-.02em;padding:0!important}html body:not(#_) .mctl .mrow.acts .mmbtn{padding:0 2px!important;font-size:12.5px!important}.mctl .mrow.acts .mmbtn svg{display:none}}
+</style>
