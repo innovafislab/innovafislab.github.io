@@ -2,7 +2,7 @@
 // Lo que cambia respecto a core.js. La resolución se elige una sola vez, al abrir, midiendo lo que tarda la tarjeta gráfica, y ya no cambia
 const RIT={r:0,ti:-1e9,ok:false};
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const p=window.devicePixelRatio||1,m=Math.min(p,COARSE?2.5:2,Math.sqrt((COARSE?1.9e6:2.8e6)/(w*h))),r=Math.max(Math.min(1,p),m*(RIT.r||1));if(R3.getPixelRatio()!==r)R3.setPixelRatio(r);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
-function mideTarjeta(){if(RIT.ok)return;RIT.ok=true;if(navigator.webdriver)return;const b=new Uint8Array(4),f=()=>{const t=performance.now();drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};f();const t=Math.min(f(),f(),f());RIT.t=t;if(t>19){RIT.r=Math.max(.62,Math.sqrt(17/t));size()}}
+function mideTarjeta(){if(RIT.ok)return;RIT.ok=true;if(navigator.webdriver)return;const b=new Uint8Array(4),f=()=>{const t=performance.now();drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};f();const t=Math.min(f(),f(),f());RIT.t=t;if(t>24){RIT.r=Math.max(.66,Math.sqrt(20/t));size()}}
 for(const k of['pointerdown','wheel','keydown','input','touchmove'])addEventListener(k,()=>{RIT.ti=performance.now()},{capture:true,passive:true});
 ray.layers.enable(1);function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(!q.userData.nop)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 // Cada fotograma: lo que se mueve solo, la sombra y la escena. El cálculo de la luz del ambiente solo avanza cuando no se está tocando nada, y sin volver a dibujar la escena hasta que termina
