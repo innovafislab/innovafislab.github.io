@@ -48,7 +48,7 @@ const HLG={gri:[MND],vlv:[PAB],prb:[PR.B]};
 /* ================= el nivel y la probeta, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=l=>{const d=document.createElement('div');d.className='rz';d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('El nivel del agua del depósito, de frente y de cerca'),RZ2=rz('El agua de la probeta, de frente y de cerca'),PIN=mkPin('pinL','','El nivel del depósito, la probeta y el cronómetro, de cerca',{cls:'lect fix',draw(br){
- drawOrtho(rectIn(RZ1,br),V3(TX+.012,YO+cl(S.y,.004,.42),0),FZ,UPY,.050,{near:.10,far:.10});const y=PRG.position.y+PR.y(cl(S.V,3.5,35.5));drawOrtho(rectIn(RZ2,br),V3(PRG.position.x,y,PRG.position.z),FZ,UPY,.030,{near:.026,far:.020})}});
+ drawOrtho(rectIn(RZ1,br),V3(TX+.012,YO+cl(S.y,.004,.42),0),FZ,UPY,.050,{near:.10,far:.10,e:['y',YO]});const y=PRG.position.y+PR.y(cl(S.V,3.5,35.5));drawOrtho(rectIn(RZ2,br),V3(PRG.position.x,y,PRG.position.z),FZ,UPY,.030,{near:.026,far:.020,e:['y',PRG.position.y+PR.yb,PR.u*.0005]})}});
 PIN.el.append(fig('Altura <i>h</i>',RZ1),fig('Probeta (mL)',RZ2),fig('Cronómetro',CHR.dom()));
 
 /* ================= ventana de medida: la longitud, con una regla, y el diámetro interior, con una lupa graduada ================= */

@@ -48,7 +48,7 @@ const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B];for(let i=0;i<3;
 
 /* ================= la escala y la esfera, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),RZ2=rz('La esfera y el vaso, vistos de frente','r2'),PIN=mkPin('pinL','','El dinamómetro y el vaso, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO});drawOrtho(rectIn(RZ2,br),V3(0,.062,0),FZ,UPY,.122,{near:.06,far:.06});AG.visible=AUGON}});
+const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),RZ2=rz('La esfera y el vaso, vistos de frente','r2'),PIN=mkPin('pinL','','El dinamómetro y el vaso, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});drawOrtho(rectIn(RZ2,br),V3(0,.062,0),FZ,UPY,.122,{near:.06,far:.06,e:['y',VA.y(0),VA.u*.050]});AG.visible=AUGON}});
 PIN.el.append(fig('Dinamómetro (N)',RZ1),fig('La esfera',RZ2));
 
 /* ================= ventana de medida: el diámetro de cada esfera, con el calibre ================= */

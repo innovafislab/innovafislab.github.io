@@ -51,18 +51,24 @@ const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff
 function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
-function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}const hw=sx/2,hh=hw*q.h/q.w,a=o.near??.4,b=o.far??.4;OCAM.left=-hw;OCAM.right=hw;OCAM.top=hh;OCAM.bottom=-hh;OCAM.near=.001;OCAM.far=a+b;OCAM.up.copy(up);OCAM.position.copy(cen).addScaledVector(dir,-a);OCAM.lookAt(cen.clone().add(dir.clone().multiplyScalar(b||.1)));OCAM.updateProjectionMatrix();OCAM.updateMatrixWorld();
- const bg=SC.background,cb=WET.u.uCB.value.clone(),vy=box.clientHeight-q.y-q.h,fv=FON.visible;SC.background=null;R3.setClearColor(o.bg||CLARO,1);WET.u.uCB.value.copy(o.bg||CLARO);LODV.o=sx/(q.w*R3.getPixelRatio());LODV.k=1.6;if(o.bg)FON.visible=false;q.sala='r'+INS.L.length;
- if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
+function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
+ // o.e: hay una escala a la vista; [eje ('x' o 'y'), dónde está su origen, división (m), cuánto se puede acercar como mucho]. Se ajustan un poco el tamaño y el centro para que cada división mida un número entero de puntos de la pantalla: así todas las rayas se ven iguales
+ const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&!RUN&&pr<1.9&&W_*H_<1.2e5?2:1; // con todo quieto, los recuadros se dibujan al doble y se reducen
+ if(o.e){const [k,g,st=.001,mz=1.2]=o.e,A=k==='x'?dir.clone().cross(up).normalize():up,n=W_*st/sx;let N=Math.ceil(n-.35);if(N>n*mz)N--;if(N>=2&&(!(zr&&zr.z>1)||Math.abs(N/n-1)<.03)){sx=W_*st/N;const t=((g.isVector3?g.dot(A):g)-cen.dot(A))/st*N+(k==='x'?W_:H_)/2;cen=cen.clone().addScaledVector(A,(t-Math.floor(t)-.5)*st/N)}}
+ const hw=sx/2,hh=hw*q.h/q.w,a=o.near??.4,b=o.far??.4;OCAM.left=-hw;OCAM.right=hw;OCAM.top=hh;OCAM.bottom=-hh;OCAM.near=.001;OCAM.far=a+b;OCAM.up.copy(up);OCAM.position.copy(cen).addScaledVector(dir,-a);OCAM.lookAt(cen.clone().add(dir.clone().multiplyScalar(b||.1)));OCAM.updateProjectionMatrix();OCAM.updateMatrixWorld();
+ const bg=SC.background,cb=WET.u.uCB.value.clone(),vy=box.clientHeight-q.y-q.h,fv=FON.visible;SC.background=null;R3.setClearColor(o.bg||CLARO,1);WET.u.uCB.value.copy(o.bg||CLARO);LODV.o=sx/(q.w*pr*ss);LODV.k=1.6;if(o.bg)FON.visible=false;q.sala='r'+INS.L.length;
+ if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
  else{R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;drawView(OCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
  FON.visible=fv;SC.background=bg;WET.u.uCB.value.copy(cb)}
 // recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
 function mkPin(id,html,lab,o={}){const el=document.createElement(o.click?'button':'div');if(o.click){el.type='button';el.onclick=o.click}el.id=id;el.className='pin '+(o.cls||'');if(lab)el.setAttribute('aria-label',lab);el.innerHTML=html;box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());const p=Object.assign({el},o);PINS.push(p);return p}
 let WIN=null; // ventana de medida abierta
 // Los recuadros solo se vuelven a dibujar si ha cambiado algo en la mesa; si solo se mueve la vista, se llevan otra vez al lienzo como estaban
-const INS={v:-1,L:[]};
-function insDraw(){if(HQ&&!WIN&&INS.v===VRS){for(const r of INS.L)AFI.pega(r);return}INS.L=[];INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
- for(const p of PINS)if(p.draw&&p.el.offsetParent){if(!p.zr){p.zr=true;for(const e of p.el.querySelectorAll('.rz'))detalle(e,p.el)}p.draw(br)}}
+// Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno; al pararse se rehacen todos, ya con el dibujo fino (INS.f: falta hacerlo)
+const INS={v:-1,L:[],P:[],n:0,f:false};
+function insDraw(){if(HQ&&!WIN&&INS.v===VRS&&!(INS.f&&!RUN)){for(const r of INS.L)AFI.pega(r);return}INS.P=RUN&&!WIN&&INS.v>=0?INS.L:[];INS.L=[];INS.f=false;INS.n++;INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
+ for(const p of PINS)if(p.draw&&p.el.offsetParent){if(!p.zr){p.zr=true;for(const e of p.el.querySelectorAll('.rz'))detalle(e,p.el)}p.draw(br)}
+ if(RUN)INS.f=true}
 // Los recuadros de detalle también se amplían: rueda o dos dedos, en el punto donde están (el segundo dedo puede caer fuera del recuadro); arrastrando se desplaza lo ampliado, y con doble clic o doble toque el recuadro entero se hace grande y vuelve
 function detalle(el,pin){const Z=el._rz={z:1,x:0,y:0},P=new Map(),fg=el.closest('figure')||el,ap=()=>{const m=.5-.5/Z.z;Z.x=cl(Z.x,-m,m);Z.y=cl(Z.y,-m,m);el.style.cursor=Z.z>1?'grab':'zoom-in';invalidate()},zp=(X,Y,z1)=>{const r=el.getBoundingClientRect(),q=1/Z.z-1/z1;Z.x+=(cl((X-r.left)/r.width,0,1)-.5)*q;Z.y+=(cl((Y-r.top)/r.height,0,1)-.5)*q;Z.z=z1};let d0=0,t0=0,mv=0,dn=null;
  el.style.touchAction='none';el.style.cursor='zoom-in';el.title='Rueda o dos dedos para acercar; doble clic para verlo en grande';
@@ -157,9 +163,10 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
 
 /* ================= bucle ================= */
 // La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
-let LT=0,RUN=false;
+// VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
+let LT=0,RUN=false,VQ=-1;
 function loop(now){frame=0;if(document.hidden)return;
- const sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}
+ const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
  if(dirty){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}

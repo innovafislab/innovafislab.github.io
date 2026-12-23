@@ -1,7 +1,7 @@
 
 /* ================= el agitador magnético con calefacción ================= */
 // Medidas (m): YPL, cara de arriba de la placa; el vaso, en el origen. Frente: mando de temperatura, los dos interruptores verdes y mando del agitador, como en el real
-const YPL=.0960,PLA=new Body(SC),blu2=mat('#2b468a',.40,.05,{cloud:.10,scr:.30,wear:.60,wcol:'#9aa2ad',id:'azp',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*58.,n);float w=clamp((.0010/max(length(fwidth(vOP)),1e-7)-.6)/1.6,0.,1.);vec3 qx=dFdx(vOP),qy=dFdy(vOP);\n#define HPL(q) (smoothstep(.25,.75,tri((q)*58.,n).r)*.00006)\nfloat h0=smoothstep(.25,.75,a.r)*.00006;normal=bumpG(normal,-vViewPosition,(HPL(vOP+qx)-h0)*w,(HPL(vOP+qy)-h0)*w);diffuseColor.rgb*=.95+.10*a.r;}'}),PKN=new THREE.Group(),PZF=.0950,PXT=-.0480,PYT=.0400,PMT=300;
+const YPL=.0960,PLA=new Body(SC),blu2=mat('#2b468a',.40,.05,{cloud:.10,scr:.30,wear:.60,wcol:'#9aa2ad',id:'azp',frag:'{float w=clamp((.0010/gW-.6)/1.6,0.,1.);if(w>0.){vec3 a=grd(58.,0.);float t=clamp(a.x*2.-.5,0.,1.);normal=incl(normal,a.yz*(t*(1.-t)*.00072*w));diffuseColor.rgb*=1.+(a.x-.5)*.10*w;}}'}),PKN=new THREE.Group(),PZF=.0950,PXT=-.0480,PYT=.0400,PMT=300;
 const VER=on=>mat(on?'#2f9a4a':'#23613a',.28,0,{id:'ver'+on,frag:on?'totalEmissiveRadiance+=vec3(.03,.22,.07);':''});
 {PLA.add(rbox(.160,.0580,.250,.0060,.012,3),blu2,MX(0,.0410,-.030));for(const x of[-.064,.064])for(const z of[-.140,.080])PLA.add(cyl(.0095,.0002,.0130,.0010,22),M.gom,MX(x,0,z));
  PLA.add(rbox(.1500,.0500,.0030,.0010,.012),mat('#c3c6c9',.38,.35,{grain:.00001,gs:.02,cloud:.2,scr:.2,id:'frp'}),MX(0,PYT,PZF+.0002));

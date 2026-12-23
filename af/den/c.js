@@ -39,6 +39,7 @@ const VW={S:[-.42,.24],T:[-.46,.26],P:[-.42,.20]};
 function layout(){}
 // las pesas se arrastran a lo largo de su regla. La mayor, al soltarla, cae en la muesca más cercana
 const corre=i=>({grab(h){const nz=V3(0,0,1),p0=planePt(nz,h.point);if(!p0)return null;const a0=D.a,b0=D.b;return {move(){const p=planePt(nz,h.point);if(!p)return;const d=-(p.x-p0.x)/LSC;DRG=i;if(i){D.b=cl(b0+d*.2,0,.2);S.B=Math.round(D.b*1e4)/1e4}else{D.a=cl(a0+d*20,0,20);S.A=Math.round(D.a)}sig()},end(){DRG=-1;invalidate()}}},dbl:()=>[enBra(i?xv(S.B,.2):xv(S.A/10,2),.008),.15,0,.10]});
+const yT=T=>TER.g.localToWorld(V3(0,TER.y(T),0)).y; // altura a la que queda la raya de T
 const vT=()=>[TER.g.localToWorld(V3(0,TER.y(S.T),0)),.16,-.1,.06];
 const KEYS={dep:{},tkn:{grab(h,e){const x0=e.clientX,y0=e.clientY,p0=S.P;return {move(q){setP(p0+((q.clientX-x0)-(q.clientY-y0))*.25)}}},dbl:()=>[V3(TMX,PNY,TMF),.30,-.1,.10]},ter:{dbl:vT},bra:{dbl:()=>[V3(PX+.060,PY+.006,0),.30,0,.10]},bal:{dbl:()=>[V3(PX+.070,PY-.060,0),.50,-.15,.18]},flo:{dbl:()=>[V3(TX,.075,0),.26,-.25,.12]},j0:corre(0),j1:corre(1)};
 for(let i=0;i<2;i++)tag(JI[i].B,'j'+i);tag(TMO,'tkn');tag(TKB,'tkn');tag(BRB,'bra');tag(BAL,'bal');tag(FLO.B,'flo');tag(TER.B,'ter');tag(TEB.B,'ter');
@@ -47,7 +48,7 @@ const HLG={tkn:[TKB],j0:[JI[0].B],j1:[JI[1].B]};
 /* ================= las dos reglas, el fiel y el termómetro, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La regla de arriba, de 0 a 0,2 gramos por centímetro cúbico, junto a la pesa menor','r1'),RZ2=rz('La regla de abajo, de 0 a 2 gramos por centímetro cúbico, junto a la pesa mayor','r1'),RZ3=rz('La punta del brazo frente a la punta fija','r2'),RZ4=rz('La columna del termómetro del tubo, junto a su escala','r3'),PIN=mkPin('pinL','','Las dos reglas de la balanza, el fiel y el termómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;BAL.g.visible=false;const o={near:.0088,far:.0036};drawOrtho(rectIn(RZ1,br),enBra(cl(xv(D.b,.2),-.040,.143),YF-.0008),FZ,UPY,.026,o);drawOrtho(rectIn(RZ2,br),enBra(cl(xv(D.a/10,2),-.040,.143),.0010),FZ,UPY,.026,o);BAL.g.visible=true;
- drawOrtho(rectIn(RZ3,br),V3(PX+XF-.0010,PY+YF,0),FZ,UPY,.0170,{near:.0128,far:.0200});drawOrtho(rectIn(RZ4,br),TER.g.localToWorld(V3(0,TER.y(S.T),0)),FZ,UPY,.0125,{near:.012,far:.0055,bg:CLARO});AG.visible=AUGON}});
+ drawOrtho(rectIn(RZ3,br),V3(PX+XF-.0010,PY+YF,0),FZ,UPY,.0170,{near:.0128,far:.0200});drawOrtho(rectIn(RZ4,br),TER.g.localToWorld(V3(0,TER.y(S.T),0)),FZ,UPY,.0125,{near:.012,far:.0055,bg:CLARO,e:['y',yT(10),yT(10.5)-yT(10)]});AG.visible=AUGON}});
 PIN.el.append(fig('Regla de arriba',RZ1),fig('Regla de abajo',RZ2),fig('Fiel',RZ3),fig('T (°C)',RZ4));
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ve) ================= */

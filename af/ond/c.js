@@ -109,7 +109,7 @@ const HLG={pes:[PEB]};DP.forEach((q,i)=>HLG['p'+i]=[q.B]);
 
 /* ================= la regla, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),FN=V3(0,0,-1),FO={near:.02,far:.02,bg:new THREE.Color(dk()?'#a3a9ae':'#dcdedd')},fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('El fondo del arco del diapasón, junto a la regla'),RZ2=rz('El extremo de las barras del diapasón, junto a la regla'),PIN=mkPin('pinL','','La regla junto al diapasón, de cerca',{cls:'lect fix',draw(br){const p=RGG.position,g=RGG.rotation.y,l=S.t?.0025:.0045,x=p.x+l*Math.cos(g),w=S.t?.0370:.0310,z=p.z-l*Math.sin(g),m=MIC.visible;MIC.visible=false;drawOrtho(rectIn(RZ1,br),V3(x,yF()+.0040,z),FN,UPY,w,FO);drawOrtho(rectIn(RZ2,br),V3(x,yF()+LF()-.0040,z),FN,UPY,w,FO);MIC.visible=m}});
+const RZ1=rz('El fondo del arco del diapasón, junto a la regla'),RZ2=rz('El extremo de las barras del diapasón, junto a la regla'),PIN=mkPin('pinL','','La regla junto al diapasón, de cerca',{cls:'lect fix',draw(br){const p=RGG.position,g=RGG.rotation.y,l=S.t?.0025:.0045,x=p.x+l*Math.cos(g),w=S.t?.0370:.0310,z=p.z-l*Math.sin(g),m=MIC.visible,e=Object.assign({e:['y',p.y]},FO);MIC.visible=false;drawOrtho(rectIn(RZ1,br),V3(x,yF()+.0040,z),FN,UPY,w,e);drawOrtho(rectIn(RZ2,br),V3(x,yF()+LF()-.0040,z),FN,UPY,w,e);MIC.visible=m}});
 PIN.el.append(fig('Arco (cm)',RZ1),fig('Extremo (cm)',RZ2));
 
 /* ================= ventana de medida: el lado b, con el calibre ================= */
