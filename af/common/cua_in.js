@@ -83,7 +83,7 @@ function fundaIN(){const {W,H,L,t}=RE,w=W/2,r=.0045,y0=.0040,A=[],arc=(cx,cy,a0,
   for(const [k,q] of[[j,1],[j+1,-1]])if(lib(i,q>0?j-1:j+1))cuad(v(i,k,0,0,0,q),v(i+1,k,0,0,0,q),v(i+1,k,1,0,0,q),v(i,k,1,0,0,q),0,0,q);
   for(const [k,q] of[[i,-1],[i+1,1]])if(lib(q>0?i+1:i-1,j)){const c=S[k],x=q*c[3],y=-q*c[2];cuad(v(k,j,0,x,y,0),v(k,j+1,0,x,y,0),v(k,j+1,1,x,y,0),v(k,j,1,x,y,0),x,y,0)}}
  return geo(P,N,I)}
-function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=mat('#a8a492',.46,.05,{grain:.000040,gs:.020,cloud:.22,scr:.34,wear:.30,wcol:'#8f8f88',id:'rec'}),fre=mat('#3b3a37',.50,.03,{grain:.000046,gs:.022,cloud:.2,scr:.25,id:'ref'}),cer=mat('#d9d3c2',.72,0,{grain:.00003,gs:.02,id:'rez'});
+function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=mat('#a4a399',.46,.05,{grain:.000040,gs:.020,cloud:.22,scr:.34,wear:.30,wcol:'#8f8f88',id:'rec'}),fre=mat('#3b3a37',.50,.03,{grain:.000046,gs:.022,cloud:.2,scr:.25,id:'ref'}),cer=mat('#d9d3c2',.72,0,{grain:.00003,gs:.02,id:'rez'});
  const O={g,o},B=new Body(g),{W,H,L,t}=RE,F=fundaIN(),E=F.clone().scale(-1,1,1);{const I=E.index.array;for(let k=0;k<I.length;k+=3){const a=I[k];I[k]=I[k+1];I[k+1]=a}const q=E.attributes.normal,p=E.attributes.position;for(let i=0;i<q.count;i++)if(q.getX(i)*F.attributes.normal.getX(i)>0)q.setX(i,-q.getX(i))}
  B.add(F,chap).add(E,chap);for(const s of[-1,1])for(const z of[-.0180,-L+.0180])tornC(B,MX(s*.0140,H,z,0,z*40+s),.0030,'cruz');
  for(const [z,q] of[[-.0066,0],[-L+.0066,Math.PI]])B.add(rbox(W-2*t-.0002,H-t-.0044,.0012,.0003,.0145),fre,MX(0,(H-t+.0040)/2,z,0,q));B.add(rbox(W-2*t-.0004,.0016,L-.004,.0004,.10),fre,MX(0,.0052,-L/2));
