@@ -1,0 +1,9 @@
+// un alumno que mide mirando las dos pantallas: descarga, espera a 0,00, carga, lee I a intervalos iguales (con unas décimas de retraso) y ajusta ln I frente a t
+(async()=>{const A=__app,R={},S=()=>A.S();window.__frz=true;await new Promise(r=>setTimeout(r,200));const ajusta=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let s=0,sx=0,sy=0;for(let i=0;i<n;i++){s+=(X[i]-mx)*(Y[i]-my);sx+=(X[i]-mx)**2;sy+=(Y[i]-my)**2}return {a:s/sx,b:my-s/sx*mx,r:s/Math.sqrt(sx*sy)}};
+ const lee=()=>{A.MET.ms=1e-6;const [sg,c,dp]=A.MET.L.s.split('|');return (sg==='-'?-1:1)*parseFloat(c.slice(0,+dp+1).trim().padStart(1,'0')+'.'+c.slice(+dp+1))},crono=()=>{const [m,s]=A.CRO.L&&CHRs().split(':');return 60*+m+parseFloat(s.replace(',','.'))};
+ function CHRs(){const t=S().pa??S().t,m=Math.floor(t/60),s=t-60*m;return m+':'+s.toFixed(2)}
+ const anda=t=>{for(const h of[.04,.04,.04])A.paso(h);if(t>.12)A.paso(t-.12)};
+ const corre=(p,o,dt)=>{A.setPart(p);if(o.c!==undefined)A.setC(o.c);if(o.n)A.setN(o.n);A.salta();if(S().sw===0){A.conmuta();anda(.3)}A.setVel(1);let k=0;while(Math.abs(lee())>0.004&&k++<4000)A.paso(1);if(o.V)A.setV(o.V);A.MET.ms=1e-6;anda(.3);const I00=lee();A.conmuta();const T=[],I=[];let q=0;
+  for(;;){const obj=q*dt,re=q?.15+.25*Math.random():.15;if(!q)for(let i=0;i<4;i++)A.paso(.03);A.paso(Math.max(.01,obj+re-crono()));const v=lee();if(v<.06||q>90)break;T.push(obj);I.push(v);q++}
+  const f=ajusta(T,I.map(Math.log)),tau=-1/f.a,Rn=S().n*1e6,Cn=[4.7e-6,32e-6,64e-6][S().c];return {n:S().n,C:Cn*1e6,V:S().V,puntos:T.length,espera:k,I0:I[0],b:+Math.exp(f.b).toFixed(3),r:+f.r.toFixed(5),tau:+tau.toFixed(1),RC:+(Rn*Cn).toFixed(1),real:+(A.Rs()*A.Cs()).toFixed(1),dif:+((tau/(Rn*Cn)-1)*100).toFixed(1)}};
+ R.I=[corre(0,{c:0},5),corre(0,{c:1},10),corre(0,{c:2},10)];R.II=[1,2,3,4].map(n=>corre(1,{n},10));R.III=[10,8,6,4].map(V=>corre(2,{V},10));R.lab=A.LAB();return R})()

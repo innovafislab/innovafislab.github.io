@@ -1,0 +1,41 @@
+<h2>Objetivo</h2>
+<p>Medir cómo cambia con el tiempo la intensidad <i>I</i> que recorre un condensador mientras se carga y mientras se descarga, y obtener la constante de tiempo <i>τ</i> del circuito para distintas capacidades, resistencias y tensiones.</p>
+<h2>Fundamento</h2>
+<p>La fuente, de fuerza electromotriz <i>ε</i>, unas resistencias, de valor total <i>R</i>, el polímetro y un condensador de capacidad <i>C</i> están en serie. Con el conmutador en <b>a</b>, el condensador se carga y la intensidad disminuye con el tiempo <i>t</i>:</p>
+<div class="eq" data-tex="I(t)=I_0\,e^{-t/RC}" aria-label="I de t igual a I sub cero por e elevado a menos t partido por R C"><i>I</i>(<i>t</i>) = <i>I</i><sub>0</sub> e<sup>−<i>t</i>/<i>RC</i></sup></div>
+<div class="eq" data-tex="I_0=\dfrac{\varepsilon}{R}" aria-label="I sub cero igual a épsilon partido por R"><i>I</i><sub>0</sub> = <i>ε</i>/<i>R</i></div>
+<p>Con el conmutador en <b>b</b>, la fuente queda fuera del circuito y el condensador se descarga a través de las mismas resistencias. La intensidad va en sentido contrario y disminuye con la misma ley, ahora con</p>
+<div class="eq" data-tex="I_0=\dfrac{Q_0}{RC}" aria-label="I sub cero igual a Q sub cero partido por R C"><i>I</i><sub>0</sub> = <i>Q</i><sub>0</sub>/<i>RC</i></div>
+<p>donde <i>Q</i><sub>0</sub> es la carga del condensador al empezar la descarga. El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo del circuito.</p>
+<h2>Qué hacer</h2>
+<p>El montaje ya está hecho y encendido: la fuente da 10&nbsp;V y el condensador de 4,7&nbsp;µF se está cargando a través de cuatro resistencias de 1&nbsp;MΩ en serie. El polímetro enseña la intensidad en microamperios.</p>
+<p><b>Una medida.</b> Pulsa «Descargar»: el conmutador pasa a <b>b</b>. Espera a que el polímetro marque 0,00. Pulsa «Cargar»: el conmutador pasa a <b>a</b> y, a la vez, el cronómetro arranca desde cero. Anota <i>I</i> a intervalos iguales de tiempo hasta que la carga se haya completado. Antes de la medida siguiente, vuelve a descargar el condensador.</p>
+<p>Algunas cargas duran varios minutos. «×5» y «×15» hacen pasar el tiempo más deprisa en todo el montaje, también en el cronómetro, y «Pausa» lo detiene mientras escribes.</p>
+<div class="pp pp1">
+<p><b>Parte I: capacidad.</b> La tensión, 10&nbsp;V, y la resistencia, <i>R</i>&nbsp;=&nbsp;4&nbsp;MΩ, no cambian.</p>
+<p>Mide con el condensador de 4,7&nbsp;µF, anotando <i>I</i> cada 5&nbsp;s. Pulsa «32&nbsp;µF» para conectar uno de los dos condensadores grandes y mide cada 10&nbsp;s. Pulsa «64&nbsp;µF» para ponerlos en paralelo, con los dos puentes blancos, y mide también cada 10&nbsp;s.</p>
+</div>
+<div class="pp pp2">
+<p><b>Parte II: resistencia.</b> La tensión, 10&nbsp;V, y la capacidad, <i>C</i>&nbsp;=&nbsp;32&nbsp;µF, no cambian.</p>
+<p>Mide con <i>R</i>&nbsp;=&nbsp;1&nbsp;MΩ, anotando <i>I</i> cada 10&nbsp;s. Pulsa «2&nbsp;MΩ», «3&nbsp;MΩ» y «4&nbsp;MΩ» para cambiar de sitio la clavija roja, que incluye en el circuito dos, tres o las cuatro resistencias en serie, y repite la medida en cada caso.</p>
+</div>
+<div class="pp pp3">
+<p><b>Parte III: tensión.</b> La resistencia, <i>R</i>&nbsp;=&nbsp;2&nbsp;MΩ, y la capacidad, <i>C</i>&nbsp;=&nbsp;32&nbsp;µF, no cambian.</p>
+<p>Mide con 10&nbsp;V, anotando <i>I</i> cada 10&nbsp;s. Con el condensador descargado, pon 8&nbsp;V con «Tensión» o girando el mando de la fuente, y repite la medida; haz lo mismo con 6&nbsp;V y con 4&nbsp;V.</p>
+</div>
+<p><b>Resultado.</b> En cada caso, representa <i>I</i> frente a <i>t</i> y log&nbsp;<i>I</i> frente a <i>t</i>. Ajusta por mínimos cuadrados la recta log&nbsp;<i>I</i>&nbsp;=&nbsp;<i>a</i><i>t</i>&nbsp;+&nbsp;<i>b</i>, con su coeficiente de correlación <i>r</i>, y obtén <i>τ</i> a partir del ajuste. Compárala con el producto <i>RC</i>.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th><i>t</i> (s)</th><th>4,7&nbsp;µF: <i>I</i> (µA)</th><th><i>t</i> (s)</th><th>32&nbsp;µF: <i>I</i> (µA)</th><th>64&nbsp;µF: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td>0</td><td></td><td></td></tr><tr><td>5</td><td></td><td>10</td><td></td><td></td></tr><tr><td>10</td><td></td><td>20</td><td></td><td></td></tr><tr><td>…</td><td></td><td>…</td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i> (s)</th><th>1&nbsp;MΩ: <i>I</i> (µA)</th><th>2&nbsp;MΩ: <i>I</i> (µA)</th><th>3&nbsp;MΩ: <i>I</i> (µA)</th><th>4&nbsp;MΩ: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>t</i> (s)</th><th>10&nbsp;V: <i>I</i> (µA)</th><th>8&nbsp;V: <i>I</i> (µA)</th><th>6&nbsp;V: <i>I</i> (µA)</th><th>4&nbsp;V: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp1"><tr><th><i>C</i> (µF)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>4,7</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>32</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>64</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>R</i> (MΩ)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>Las resistencias, de 1&nbsp;MΩ, y los condensadores llevan escrito su valor nominal, con una tolerancia del 5&nbsp;%.</p>
+<p><i>I</i> se lee en el polímetro, en el alcance de 20&nbsp;µA: su error es una unidad de la última cifra, 0,01&nbsp;µA. Durante la descarga la lectura es negativa, porque la corriente entra por el borne COM.</p>
+<p><i>t</i> se lee en el cronómetro, que da centésimas de segundo. Si lees los dos aparatos en marcha, su error es el que se tarda en pasar la vista de uno a otro, unas décimas de segundo; en «Pausa», las dos lecturas son del mismo instante y basta con la última cifra.</p>
+<p>La tensión se lee en la escala del mando de la fuente, que tiene una raya cada voltio.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. Los mandos de la fuente y el selector del polímetro se giran arrastrándolos, con la rueda del ratón o tocando un número de su escala. El conmutador cambia al tocarlo, y un condensador se conecta al tocar su caja. Los botones de arriba del cronómetro también funcionan: el derecho lo pone en marcha y lo para; el izquierdo lo pone a cero. El altavoz quita o pone el sonido. El botón naranja enseña la corriente por los cables y la carga del condensador: cada signo representa 16&nbsp;µC.</p>
+<p class="note">Gemelo de la práctica: circuito en serie con el valor real de cada resistencia y de cada condensador, dentro de su tolerancia, y la resistencia del polímetro · CC BY-NC-SA 4.0</p>

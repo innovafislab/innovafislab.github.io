@@ -1,6 +1,5 @@
-const trz=(x,X,Y,s,u)=>{const P=[];for(let i=0;i<=1000;i++){const a=i/100,q=a/1.36*2*Math.PI;P.push([X(a),Y(1.2-2.4*Math.exp(-a/9)*Math.cos(q))])}oxTrazo(x,P,u)};
-const OSC=osciloscopio2({k:'osc',trazo:trz,cl:{s:['b',-100],m:['b',-80]}}),GEN=generador({k:'gen',cl:{s:['r',-110],m:['r',-70]}}),SO_=SOL.map((q,i)=>solenoide('s'+i,i)),EXC=excitadora('exc',{cl:{i:['r',160],d:['r',160]}}),CAJ=cajaC('caj',{cl:{a:[2,-1,-1,'b',90],b:[2,-1,1,'b',-90],c:[2,1,-1,'y',60],d:[2,1,1,'y',-60]},cond:[[2,-1,'1 nF',1],[2,1,'470 pF',0]]});
-OSC.sit(-.22,-.10,.22);GEN.sit(.10,-.16,.0);CAJ.sit(-.14,.14,.06);EXC.sit(.30,.08,.05);
-const SITL=[[.30,-.24],[.385,-.25],[.47,-.23],[.335,-.13],[.42,-.12],[.51,-.14],[.24,-.24]];SO_.forEach((o,i)=>o.sit(...SITL[i],.1*i-.2));
-{const o=SO_[0],m=mul(MX(.30-.034*Math.cos(.05)-.0004,SO.ch,.08+.034*Math.sin(.05),0,.05),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)));o.g.position.setFromMatrixPosition(m);o.g.quaternion.setFromRotationMatrix(m);o.g.updateMatrixWorld(true);o.W.copy(o.g.matrixWorld);const b=new Cuerpo(SC);window.PLU=[-1,1].map(s=>clav(b,mul(o.W,o.j(s),MX(0,0,.0003)),'y',-90));b.done()}
-const HZ=haz(SC,{A:['r'],B:['r'],C:['y'],D:['y'],E:['b'],F:['b']});
+const SRC=fuente12({k:'src',cl:{p:['r',-118],n:['b',-100]}}),SWB=conmu('sw',{cl:{a:['a','r',110],b:['b','b',70],c:['c','r',-60]}}),CR_=cajaN('cr',{pon(B){const y=CN6.h;resE(B,MX(-.0250,y,-.0390,0,-Math.PI/2));resE(B,MX(.0250,y,-.0390,0,-Math.PI/2));resE(B,MX(.0655,y,0));resE(B,MX(.0250,y,.0390,0,-Math.PI/2))},cl:{i:[0,-1,-1,0,'r',-150],t:[1,-1,1,1,'r',-60]}}),CC_=cajaN('cc',{pon(B){capE(B,MX(-.0345,CN6.h,0))}}),BOT=caja32('bot',{}),CRO=cronometro('cro'),A1=polimetro({k:'a1',pos:'DCA20µ',cl:{mA:['r',-110],COM:['b',-70]}});
+const PU_=[0,1].map(i=>{const O=apa('pu');O.B=new Cuerpo(O.g);puente(O.B,MX(0,0,0));O.B.done();return O});
+SRC.sit(-.205,-.085,.12);BOT.sit(-.01,-.130,0);CC_.sit(.150,-.125,0);SWB.sit(-.165,.040,.0);CR_.sit(-.015,.045,0);A1.sit(.125,.115,-.05);CRO.sit(.215,.050,-.15);
+PU_[0].g.position.set(-.01,B32.h+.0004+.0,.051-.130);PU_[1].g.position.set(.075,.0055,-.060);PU_[1].g.rotation.set(Math.PI/2,0,.3);for(const p of PU_){p.g.updateMatrixWorld(true);p.W.copy(p.g.matrixWorld)}
+const HZ=haz(SC,{A:['r']});
