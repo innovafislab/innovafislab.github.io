@@ -279,7 +279,7 @@ const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // La mesa, del azul claro de las del laboratorio. plt, yp: la cara de arriba del plato, con su propia luz, que no gira con él
-const SCN={tbl:{x0:-.52,x1:.56,z0:-.47,z1:.150},edge:{z:.150,t:.036},ty:.10,piv:[0,0,.05,.24],pata:66,mesa:{alb:[.345,.430,.610],col:'#9fb0cd'},plt:{x0:-.180,x1:.180,z0:-.180,z1:.180},yp:.1970,luzp:()=>DESK.more()};
+const SCN={tbl:{x0:-.52,x1:.56,z0:-.47,z1:.150},edge:{z:.150,t:.036},ty:.10,piv:[0,0,.05,.24],pata:66,luz:{reb:[.22,.08],sigue:true},mesa:{alb:[.345,.430,.610],col:'#9fb0cd'},plt:{x0:-.180,x1:.180,z0:-.180,z1:.180},yp:.1970,luzp:()=>DESK.more()};
 /* ================= renderizador ================= */
 const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=.80;R3.physicallyCorrectLights=true;R3.sortObjects=true;
@@ -1035,7 +1035,7 @@ const circ=(r,n=64,a0=0)=>Array.from({length:n},(_,i)=>[r*Math.cos(a0+i/n*2*Math
 
 /* ----- materiales ----- */
 const MQ={
- neg:mat('#1d1d20',.42,.03,{grain:.000034,gs:.013,cloud:.25,scr:.34,wear:.45,wcol:'#5a5b5e',id:'mqn'}),            // caja de la puerta fotoeléctrica: plástico negro satinado
+ neg:mat('#1d1d20',.42,.03,{grain:.000034,gs:.013,cloud:.25,scr:.34,wear:.18,wcol:'#5a5b5e',id:'mqn'}),            // caja de la puerta fotoeléctrica: plástico negro satinado
  gri:mat('#87908f',.46,0,{grain:.000022,gs:.022,cloud:.28,scr:.36,wear:.30,wcol:'#aeb6b6',id:'mqg'}),              // plástico gris moldeado: bases y palomillas
  ver:mat('#152a35',.31,.05,{grain:.000080,gs:.017,cloud:.30,scr:.32,wear:.70,wcol:'#5f6d72',dust:.08,id:'mqv'}),   // fundición esmaltada, azul muy oscura: mordazas
  pvc:mat('#17181a',.16,0,{grain:.000012,gs:.030,cloud:.35,scr:.35,id:'mqp'}),                                       // tubo de plástico negro brillante
@@ -1047,6 +1047,9 @@ const MQ={
 // aluminio torneado: los surcos alargan los reflejos hacia el eje
 const TORNA=(ani=.20)=>({bri:false,vhead:'varying vec3 vAx,vRd;',head:'varying vec3 vAx,vRd;',vert:'vAx=normalMatrix*vec3(0.,1.,0.);vRd=normalMatrix*vec3(position.x,0.,position.z);',rad:`{vec3 dA=abs(vON.y)>.7?normalize(vRd+vec3(1e-6)):normalize(vAx),b=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*${(ani*1.1).toFixed(3)},c=exp(-t*t*${(.5/(ani*ani)).toFixed(3)});b+=radi(V,normalize(normal+dA*t),min(r+.09,1.))*c;W+=c;}radiance=b/W;if(isOrthographic){float q=abs(vON.y)>.7?abs(cos(atan(vOP.z,vOP.x)+.7)):.6;radiance=vec3(1.02,1.04,1.07)*(1.05+.75*pow(q,3.));}else if(vKv>.01)reflectedLight.directSpecular+=vKv*briA(normal,V,dA,r*.8,${(ani*1.41).toFixed(3)},material.specularColor);}`});
 const SURCO=(k=52,or=1)=>`{if(isOrthographic)IR=vec4(5.0,5.1,5.2,1.)*${or.toFixed(2)};vec3 o=vOP;float r=length(o.xz),q=abs(normalize(vON).y)>.6?r:o.y;float px=max(fwidth(q),1e-7),w=clamp((.00034/px-.35)/1.1,0.,1.),a=texture2D(tN,vec2(q*${k}.,.17)).a,b=texture2D(tN,vec2(q*${(k*3.7).toFixed(1)},.61)).r;normal=bumpN(normal,-vViewPosition,(a-.5)*.0000035*w);diffuseColor.rgb*=1.+((a-.5)*.13+(b-.5)*.07)*w;roughnessFactor=clamp(roughnessFactor+(a-.5)*.12*w,.05,1.);}`;
+// fundición esmaltada de los soportes: gris verdosa, y casi negra la de los trípodes
+MQ.sop=mat('#5c7270',.36,.04,{grain:.000060,gs:.014,cloud:.28,scr:.34,wear:.60,wcol:'#93a09e',dust:.05,id:'mqs'});
+MQ.ena=mat('#1c3a40',.30,.05,{grain:.000075,gs:.016,cloud:.30,scr:.34,wear:.70,wcol:'#6a7a7c',dust:.07,id:'mqe'});
 MQ.tor=mat('#c6c8c9',.27,.90,Object.assign({cloud:.22,scr:.30,dust:.05,id:'mqt',frag:SURCO()},TORNA()));
 // lo mismo para las pestañas de los canales: en la vista del calibre, algo más oscuras que el fondo del canal, que queda más alto
 MQ.tof=mat('#c6c8c9',.27,.90,Object.assign({cloud:.22,scr:.30,dust:.05,id:'mqf',frag:SURCO(52,.5)},TORNA(),{end:'if(isOrthographic)gl_FragColor.rgb*=.50;'}));
@@ -1056,7 +1059,7 @@ MQ.tof=mat('#c6c8c9',.27,.90,Object.assign({cloud:.22,scr:.30,dust:.05,id:'mqf',
 const PF={x:85,y0:-95,y1:12,g:34,yb:-59,d:12.5};
 // lo que marca: segundos con tres decimales; s: el texto
 const ledDisp=(n=4)=>new Disp(560,212,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a0705');g.addColorStop(1,'#1c0403');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.55,W=seg7W(s)*k,X=w-W-30,Y=(h-52*k)/2;x.shadowColor='rgba(255,50,20,.55)';x.shadowBlur=0;seg7Text(x,X,Y,s.replace(/[0-9]/g,'8').replace(/\./g,'.'),k,'rgba(255,70,40,.10)','rgba(0,0,0,0)');x.shadowBlur=16;seg7Text(x,X,Y,s,k,'#ff4422','rgba(0,0,0,0)');x.shadowBlur=0;x.globalAlpha=.55;seg7Text(x,X,Y,s,k,'#ff8a5c','rgba(0,0,0,0)');x.globalAlpha=1});
-// D: pantalla (ledDisp); modo: 0 cuenta, 1 un impulso, 2 dos impulsos
+// D: pantalla (ledDisp); modo: 0 cuenta, 1 un impulso, 2 dos impulsos. per: el modelo de cuatro posiciones; la última (modo 3) mide la oscilación completa de un péndulo, del primer corte del haz al tercero. bot: cuerpo aparte para el pulsador, si se mueve
 function puertaF(B,D,o={}){const X=PF.x,g=PF.g,G=placaR(redon([[-X,PF.y0,3],[X,PF.y0,3],[X,PF.y1,3],[g,PF.y1,2],[g,PF.yb,2.6],[-g,PF.yb,2.6],[-g,PF.y1,2],[-X,PF.y1,3]]),.0250,.0011,[],3,.013).translate(0,0,-.0125);B.add(G,MQ.neg);
  // la caja son dos mitades: la junta se ve en todo el contorno
  for(const [a,b,c,d] of[[-X,PF.y0+3,-X,PF.y1-3],[X,PF.y0+3,X,PF.y1-3]])B.add(rbox(.0002,mm(d-b),.0004,.00005,.03,1),M.blk2,Mm(a,(b+d)/2,-4.6));B.add(rbox(mm(2*X-6),.0002,.0004,.00005,.03,1),M.blk2,Mm(0,PF.y0,-4.6));for(const s of[-1,1])B.add(rbox(mm(X-g-6),.0002,.0004,.00005,.03,1),M.blk2,Mm(s*(X+g)/2,PF.y1,-4.6));
@@ -1066,15 +1069,17 @@ function puertaF(B,D,o={}){const X=PF.x,g=PF.g,G=placaR(redon([[-X,PF.y0,3],[X,P
  // pantalla: marco, ventana y cifras
  B.add(rbox(.0390,.0172,.0010,.0004,.01),M.blk2,F(-59.4,-24,.05));if(D){const q=dispMesh(B.g,.0360,.0136,dispMat(D.t),mul(...B.M,F(-59.4,-24,.66)));q.userData.k=o.k;q.userData.noFis=true}
  // pulsador de puesta a cero
- B.add(ring(.0052,.0066,-.0002,.0006,.0002,34),M.blk2,mul(F(-41.4,-71.5),AZ)).add(lathe([[0,0],[.0051,0],[.0051,.0042],[0,.0048]],.0009,34),MQ.bot,mul(F(-41.4,-71.5),AZ));
+ B.add(ring(.0052,.0066,-.0002,.0006,.0002,34),M.blk2,mul(F(-41.4,-71.5),AZ));(o.bot||B).add(lathe([[0,0],[.0051,0],[.0051,.0042],[0,.0048]],.0009,34),MQ.bot,mul(F(-41.4,-71.5),AZ));
  // conmutador deslizante
- const cx=36,cy=-70.5,md=o.modo??1;B.add(rbox(.0168,.0056,.0008,.0003,.01),M.blk2,F(cx,cy,.0)).add(rbox(.0062,.0046,.0034,.0008,.01),M.pla,F(cx+(md-1)*4.6,cy,1.5));for(let i=-1;i<2;i++)B.add(rbox(.0005,.0040,.0004,.0001,.01,1),M.blk2,F(cx+(md-1)*4.6+i*1.5,cy,3.25));
+ const cx=36,cy=-70.5,md=o.modo??1,np=o.per?4:3,xq=i=>cx+(i-(np-1)/2)*4.6;B.add(rbox(o.per?.0214:.0168,.0056,.0008,.0003,.01),M.blk2,F(cx,cy,.0)).add(rbox(.0062,.0046,.0034,.0008,.01),M.pla,F(xq(md),cy,1.5));for(let i=-1;i<2;i++)B.add(rbox(.0005,.0040,.0004,.0001,.01,1),M.blk2,F(xq(md)+i*1.5,cy,3.25));
  // tornillos ranurados y taladros roscados
  for(const [x,y,a] of[[-59.6,-4,.5],[-58,-86,2.3],[63,-4.5,1.2],[64,-86,-.6]])tornC(B,mul(F(x,y,-.3),AZ),.0033,'ran',M.nik,a);
  for(const [x,y] of[[3,-85.6],[75,-85.4]])B.add(ring(.0020,.0029,-.0002,.0002,.0001,24),MQ.neg,mul(F(x,y),AZ)).add(cyl(.0021,-.0004,.0001,.00005,20),M.blk2,mul(F(x,y),AZ));
- rotulo(B,.1200,.0230,12,(x,w,h)=>{const P=(X,Y)=>[X+60,h-(Y+95)+1.2];x.fillStyle=x.strokeStyle='#eceae6';x.textBaseline='alphabetic';x.textAlign='center';x.font='700 3.7px '+FONT;x.fillText('A cero',...P(-41.4,-83.6));x.fillText('Cuenta',...P(18.6,-88.6));x.font='italic 700 3.7px '+FONT;x.fillText('T',P(43.2,0)[0]-2.2,P(0,-92.4)[1]);x.font='700 3.7px '+FONT;x.fillText('/s',P(43.2,0)[0]+1.4,P(0,-92.4)[1]);
-  x.lineWidth=.55;x.lineJoin='miter';const L=q=>{x.beginPath();q.forEach((p,i)=>x[i?'lineTo':'moveTo'](...P(...p)));x.stroke()};L([[31.4,-75],[31.4,-77.4],[18.6,-77.4],[18.6,-83.4]]);L([[36,-75],[36,-79.6]]);L([[40.6,-75],[40.6,-77.4],[52,-77.4],[52,-79.6]]);
-  L([[30.6,-87.6],[33.4,-87.6],[33.4,-82],[38.6,-82],[38.6,-87.6],[41.2,-87.6]]);L([[45.4,-87.6],[47.4,-87.6],[47.4,-82],[50.4,-82],[50.4,-87.6],[53.4,-87.6],[53.4,-82],[56.6,-82]]);const fl=(X,Y,s)=>{x.beginPath();x.moveTo(...P(X-1.1,Y-s*.6));x.lineTo(...P(X+1.1,Y-s*.6));x.lineTo(...P(X,Y+s*1.3));x.fill()};fl(33.4,-84.8,1);fl(38.6,-84.8,-1);fl(47.4,-84.8,1);fl(53.4,-84.8,1)},'pf',F(0,-84.7+.6,.12));
+ rotulo(B,.1200,.0230,12,(x,w,h)=>{const P=(X,Y)=>[X+60,h-(Y+95)+1.2];x.fillStyle=x.strokeStyle='#eceae6';x.textBaseline='alphabetic';x.textAlign='center';x.font='700 3.7px '+FONT;x.fillText('A cero',...P(-41.4,-83.6));const L=q=>{x.beginPath();q.forEach((p,i)=>x[i?'lineTo':'moveTo'](...P(...p)));x.stroke()},fl=(X,Y,s)=>{x.beginPath();x.moveTo(...P(X-1.1,Y-s*.6));x.lineTo(...P(X+1.1,Y-s*.6));x.lineTo(...P(X,Y+s*1.3));x.fill()},Ts=(X,Y)=>{x.font='italic 700 3.7px '+FONT;x.fillText('T',P(X,0)[0]-2.2,P(0,Y)[1]);x.font='700 3.7px '+FONT;x.fillText('/s',P(X,0)[0]+1.4,P(0,Y)[1])};x.lineWidth=.55;x.lineJoin='miter';
+  if(o.per){x.fillText('Cuenta',...P(19.2,-86.6));const y0=-86.2,y1=-81.4,n=(X,k)=>{const q=[[X,y0]];let u=X+1;for(let i=0;i<k;i++){q.push([u,y0],[u,y1],[u+1.9,y1],[u+1.9,y0]);u+=3.5}q.push([u-.6,y0]);L(q);return X+1};const a=n(27.6,1),b=n(34.6,2),c=n(45.6,3);x.lineWidth=.42;fl(a,-83.7,1);fl(b,-83.7,1);fl(b+3.5,-83.7,1);fl(c,-83.7,1);fl(c+7,-83.7,1);x.lineWidth=.55;
+   [[0,19.2,-82.0,-76.4],[1,29.5,-80.2,-78.0],[2,38.6,-80.2,-78.0],[3,50.9,-80.2,-76.4]].forEach(([i,X,y,h])=>L([[xq(i),-74.6],[xq(i),h],[X,h],[X,y]]));Ts(50.4,-91.4)}
+  else{x.fillText('Cuenta',...P(18.6,-88.6));Ts(43.2,-92.4);L([[31.4,-75],[31.4,-77.4],[18.6,-77.4],[18.6,-83.4]]);L([[36,-75],[36,-79.6]]);L([[40.6,-75],[40.6,-77.4],[52,-77.4],[52,-79.6]]);
+  L([[30.6,-87.6],[33.4,-87.6],[33.4,-82],[38.6,-82],[38.6,-87.6],[41.2,-87.6]]);L([[45.4,-87.6],[47.4,-87.6],[47.4,-82],[50.4,-82],[50.4,-87.6],[53.4,-87.6],[53.4,-82],[56.6,-82]]);fl(33.4,-84.8,1);fl(38.6,-84.8,-1);fl(47.4,-84.8,1);fl(53.4,-84.8,1)}},'pf',F(0,-84.7+.6,.12));
  rotulo(B,.0260,.0100,12,(x,w,h)=>{x.fillStyle='#0c0b0c';x.fillRect(0,0,w,h);x.fillStyle='#8f8d8a';x.textAlign='center';x.textBaseline='middle';x.font='600 2.1px '+FONT;x.fillText('PUERTA FOTOELÉCTRICA',w/2,3);x.fillText('5 V ⎓   0,2 A',w/2,6.8)},'pfb',F(62.5,-20,.12));
  // por detrás: tapa atornillada, las dos hembrillas de la alimentación y las dos del arranque
  const R=(x,y,z=0)=>Mm(x,y,-PF.d-z,0,Math.PI);for(const [x,y,a] of[[-59.6,-4,.2],[-58,-88,1.3],[63,-4.5,-.7],[64,-86,2.0]])tornC(B,mul(R(x,y,-.3),AZ),.0033,'cruz',M.nik,a);
@@ -1111,10 +1116,14 @@ function mordazaP(B,x,zf,th){B.push(MX(x,0,zf));B.add(G_MOR.a,MQ.ver,Mm(0,0,2.6)
  B.add(lathe([[0,-.1125],[.0050,-.1125],[.0050,-.1060],[0,-.1060]],.0007,22),M.nik,Mm(0,0,-25));{const p=[];for(let i=0;i<=36;i++){const a=i/36*2*Math.PI,r=11+2.6*Math.cos(3*a);p.push([mm(r*Math.sin(a)),mm(-124.2+r*Math.cos(a)),0])}B.add(tube(p,.0021,72,10),M.nik,Mm(0,0,-25,0,.55))}
  B.add(cyl(.0032,.0230,.0345,.0004,18,{cell:.0010}),M.nik,mul(Mm(0,-41,0),AZ));palaG(B,mul(Mm(0,-41,34.2),AZ),-.62);B.pop();return B}
 /* ----- trípode de fundición esmaltada con tres brazos achaflanados y pies regulables; a: hacia dónde va el primero (x hacia z); TRH: altura de su cara de arriba ----- */
-const TRH=.0480,G_TRI=(()=>{const P=[];for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),q=[[27,-46.8,9],[52,-17.5,14],[113,-19,3],[127,-10,3],[127,10,3],[113,19,3],[52,17.5,14]];for(const [x,y,r] of q.slice(1))P.push([x*c-y*s,x*s+y*c,r])}return placaR(redon(P,3,4),.0300,.0070,[hoyo(0,0,5.6)],1,.013,24)})();
+const TRH=.0480,G_TRI=(()=>{const P=[];for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),q=[[27,-46.8,9],[52,-17.5,14],[112,-19,10],[127,-10.5,10],[127,10.5,10],[112,19,10],[52,17.5,14]];for(const [x,y,r] of q.slice(1))P.push([x*c-y*s,x*s+y*c,r])}return placaR(redon(P,3,5),.0300,.0070,[hoyo(0,0,5.6)],1,.013,24)})();
 const G_PIE=lathe([[0,.0004],[.0185,.0004],[.0196,.0018],[.0196,.0060],[.0205,.0070],[.0205,.0140],[.0190,.0160],[.0130,.0178],[.0110,.0190],[0,.0190]],.0009,120,{mod:KN(40,.030),r0:.0200});
-function tripodeP(B,x,z,a){B.push(MX(x,0,z,0,-a));B.add(G_TRI,MP.azu,Mm(0,TRH*1000-30,0,-Math.PI/2));for(let k=0;k<3;k++){const t=k*2*Math.PI/3;B.add(G_PIE,M.pla,MX(.1080*Math.cos(t),0,-.1080*Math.sin(t))).add(cyl(.0052,.0170,.0250,.0004,20),M.nik,MX(.1080*Math.cos(t),0,-.1080*Math.sin(t)))}
- B.add(ring(.0052,.0080,TRH-.0006,TRH+.0006,.0003,30),MP.azu);const m=mul(MX(0,TRH-.0160,0,0,Math.PI/3),MX(0,0,0,0,0,-Math.PI/2));B.add(cyl(.0062,.0240,.0400,.0008,24),MP.azu,m).add(cyl(.0030,.036,.0480,.0004,18,{cell:.001}),M.nik,m);palaG(B,mul(m,MX(0,.0478,0)),1.1);B.pop();return B}
+function tripodeP(B,x,z,a,mt=MP.azu){B.push(MX(x,0,z,0,-a));B.add(G_TRI,mt,Mm(0,TRH*1000-30,0,-Math.PI/2));for(let k=0;k<3;k++){const t=k*2*Math.PI/3;B.add(G_PIE,M.pla,MX(.1080*Math.cos(t),0,-.1080*Math.sin(t))).add(cyl(.0052,.0170,.0250,.0004,20),M.nik,MX(.1080*Math.cos(t),0,-.1080*Math.sin(t)))}
+ B.add(ring(.0052,.0080,TRH-.0006,TRH+.0006,.0003,30),mt);const m=mul(MX(0,TRH-.0160,0,0,Math.PI/3),MX(0,0,0,0,0,-Math.PI/2));B.add(cyl(.0062,.0240,.0400,.0008,24),mt,m).add(cyl(.0030,.036,.0480,.0004,18,{cell:.001}),M.nik,m);palaG(B,mul(m,MX(0,.0478,0)),1.1);B.pop();return B}
+
+/* ----- regla de plástico blanco de L mm. Origen: el cero, en el canto graduado, sobre la cara de abajo; x, a lo largo; el cuerpo queda en y < 0 y la cara graduada mira a +z. w: ancho (mm); t: grosor (m) ----- */
+function reglaP(par,L,w=27,t=.0018,o={}){const B=new Body(par),f=v=>v.toFixed(2),H=o.H||4.3;B.add(rbox(mm(L+11),mm(w),t,.0004,.012,2),mat(o.col||'#f3ecd6',.34,0,{cloud:.18,scr:.40,dust:.02,id:'rgp'+L,uniforms:uD,head:GLSL_NUM,frag:`{vec2 p=vec2(vOP.x,-vOP.y)*1000.,fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4);if(vON.z>.7){float y=p.y,t=tick(p.x,1.,.075,px)*step(y,3.6)*clamp((1./px-1.3)/1.2,0.,1.);t=max(t,tick(p.x,5.,.080,px)*step(y,5.2)*clamp((5./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,10.,.10,px)*step(y,6.8));t*=step(-.2,p.x)*step(p.x,${f(L)}+.2)*step(.35,y);
+ float k=floor(p.x/10.+.5),n=step(-.5,k)*step(k,${f(L/10)}+.5)*num(vec2((p.x-10.*k)/${f(H)},(${f(7.6+H)}-y)/${f(H)}),k)*clamp((${f(H)}/px-3.)/3.,0.,1.),u=cm(vec2((p.x+1.2)/3.6,(${f(7.6+H+5.6)}-y)/3.6))*clamp((3.6/px-3.)/3.,0.,1.);float I=max(t,max(n,u));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.019,.022),I);}}`}),MX(mm(L/2),-mm(w/2),t/2));B.done();return B}
 
 /* ================= polea de precisión: dos chapas negras y, entre ellas, la rueda ================= */
 // Origen: el eje de la rueda, que es z. El hilo llega según x por arriba y baja en x = PO.r; la varilla que la sostiene es vertical, en x = −PO.v
@@ -1182,10 +1191,12 @@ const HILOS=[];HILOS.pon=()=>{const v=.62*2*Math.tan(CAM.fov*Math.PI/360)/Math.m
 function hiloL(par,m,r=.00028){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,8,1,true).translate(0,.5,0),m),u=V3(0,1,0);par.add(q);return {m:q,pon(a,b){const d=b.clone().sub(a),l=d.length();q.position.copy(a);q.scale.set(1,Math.max(l,1e-6),1);q.quaternion.setFromUnitVectors(u,d.multiplyScalar(1/(l||1)))}}}
 /* ================= la luz de las prácticas de Mecánica Clásica ================= */
 // Sustituye al cálculo de luz común sin tocarlo. La luz tiene dos partes. La ambiente (techo, paredes y rebote de la mesa) se calcula una sola vez, al abrir. La de la ventana, que da las sombras que se ven, se rehace en el mismo fotograma en que algo se mueve, y solo en los trozos por los que pasa lo que se mueve: la sombra va siempre pegada a la pieza y casi no cuesta.
-// SCN.luz: {dir, tan, kc, amb, ac, ex, ref, bri, esp, fon}: hacia dónde está la ventana, tangente de su radio, su luz, la ambiente y su tono, la exposición, cuánto se ven los reflejos del laboratorio y el brillo de la ventana, cuánto espejea la mesa, y el fondo.
+// SCN.luz: {dir, tan, kc, amb, ac, reb, ex, ref, bri, esp, fon}: hacia dónde está la ventana, tangente de su radio, su luz, la ambiente y su tono, la luz que devuelve lo que tapa (del cielo y de abajo) cuando está lejos, la exposición, cuánto se ven los reflejos del laboratorio y el brillo de la ventana, cuánto espejea la mesa, y el fondo.
+// SCN.luz.sigue: la ambiente se rehace también con el montaje en marcha, poco a poco.
 // LUZ.movil(grupo, {x, z, r, sim}): pieza que se mueve. El hueco oscuro que deja donde se apoya en la mesa se calcula aparte y viaja con ella; x, z: centro de ese hueco en el grupo; r: su semilado. Sin r, la pieza solo da la sombra de la ventana. sim: gira sobre su propio eje y su sombra no cambia.
-const LUZ=(()=>{const P=Object.assign({dir:[-.58,.68,.45],tan:.085,kc:[8.4,8.05,7.5],amb:1.25,ac:[.97,1,1.03],ex:.46,ref:1.05,bri:.75,esp:.70,sue:[.34,.30,.25],fon:[2.2,1,1,1,0]},SCN.luz||{}),L={P,mv:[],n:0,ms:0,full:true};
- if(!HQ){L.movil=L.mueve=L.todo=()=>{};return L}
+// LUZ.alza(k, y): el plano k (T, P o F) pasa a estar a la altura y.
+const LUZ=(()=>{const P=Object.assign({dir:[-.58,.68,.45],tan:.085,kc:[8.4,8.05,7.5],amb:1.25,ac:[.97,1,1.03],reb:[0,0],ex:.46,ref:1.05,bri:.75,esp:.70,sue:[.34,.30,.25],fon:[2.2,1,1,1,0]},SCN.luz||{}),L={P,mv:[],n:0,ms:0,full:true};
+ if(!HQ){L.movil=L.mueve=L.todo=L.alza=()=>{};return L}
  const KD=V3(...P.dir).normalize(),F=q=>{if(!q[8])return 1;const a=Math.acos(Math.min(1,q[0]*KEYL[0]+q[1]*KEYL[1]+q[2]*KEYL[2]));return .42/(.42+1.30*Math.exp(-a*a/.20))};L.KD=KD;
  const A=(COARSE?ENVD.m:ENVD.g).map(q=>({d:V3(q[0],q[1],q[2]),c:[0,1,2].map(i=>q[3+i]*F(q)*P.amb*P.ac[i]),o:q[6],t:q[7]}));
  {const e=[0,1,2].map(i=>A.reduce((s,q)=>s+q.c[i]*Math.max(0,q.d.y),0)+P.kc[i]*KD.y);L.E0=e;uEN.uBn.value.set(...MESA.alb.map((a,i)=>a*e[i]/Math.PI));
@@ -1197,15 +1208,15 @@ const LUZ=(()=>{const P=Object.assign({dir:[-.58,.68,.45],tan:.085,kc:[8.4,8.05,
   // mapa de profundidad visto desde la luz: en un color de un solo canal, que la tarjeta lee varias veces más deprisa que una profundidad
   zt=n=>{const o={minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,stencilBuffer:false,generateMipmaps:false},t=new THREE.WebGLRenderTarget(n,n,FL?Object.assign(o,{type:THREE.FloatType,format:THREE.RedFormat}):o);if(FL)t.z=t.texture;else{t.z=t.depthTexture=new THREE.DepthTexture(n,n,THREE.UnsignedIntType);t.z.minFilter=t.z.magFilter=THREE.NearestFilter}return t};
  const ZA=zt(COARSE?768:1024),ZK=zt(COARSE?768:1024),LC=new THREE.OrthographicCamera(-1,1,1,-1,.01,4),PC=new THREE.Camera(),C0=new THREE.Camera(),zMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,toneMapped:false,vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(gl_FragCoord.z);}'});PC.layers.set(2);
- const U={tZ:{value:null},uM:{value:new THREE.Matrix4()},uD:{value:V3()},uX:{value:V3()},uY:{value:V3()},uC:{value:V3()},uG:{value:V3()},uO:{value:0},uIs:{value:1},uRg:{value:1},uTn:{value:.1},uPh:{value:0},uVT:{value:new THREE.Vector2()}};
+ const U={tZ:{value:null},uM:{value:new THREE.Matrix4()},uD:{value:V3()},uX:{value:V3()},uY:{value:V3()},uC:{value:V3()},uG:{value:V3()},uO:{value:0},uIs:{value:1},uRg:{value:1},uTn:{value:.1},uPh:{value:0},uRb:{value:0},uVT:{value:new THREE.Vector2()}};
  // cuánta de esa luz llega a p, con normal n: primero se busca qué la tapa y a qué distancia; donde hay algo, se mide qué parte del disco de luz queda libre (más ancho cuanto más lejos esté lo que tapa)
- const VIS=(nc,nb,np,rb,rm)=>`uniform highp sampler2D tZ;uniform mat4 uM;uniform vec3 uD,uX,uY,uC,uG;uniform float uO,uIs,uRg,uTn,uPh;
+ const VIS=(nc,nb,np,rb,rm)=>`uniform highp sampler2D tZ;uniform mat4 uM;uniform vec3 uD,uX,uY,uC,uG;uniform float uO,uIs,uRg,uTn,uPh,uRb;
 vec2 vd(int i,float n,float h){float a=float(i)*2.39996+h;return sqrt((float(i)+.5)/n)*vec2(cos(a),sin(a));}
-float vis(vec3 p,vec3 n,float c,float h){vec3 s=(uM*vec4(p+n*.0009,1.)).xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;vec2 g=vec2(dot(uX,n),dot(uY,n))/c;float l=length(g);g*=min(1.,2.5/max(l,.001));s.z-=(.0003+.0005*min(l,2.5))/uRg;
+float vis(vec3 p,vec3 n,float c,float h,out float q){q=0.;vec3 s=(uM*vec4(p+n*.0009,1.)).xyz*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;vec2 g=vec2(dot(uX,n),dot(uY,n))/c;float l=length(g);g*=min(1.,2.5/max(l,.001));s.z-=(.0003+.0005*min(l,2.5))/uRg;
  float S=0.,k=0.;${nc?`for(int i=0;i<${nc};i++){vec2 o=i==0?vec2(0.):vec2(cos(h),sin(h))*(i==1?.0018:-.0018);float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}`:''}
- for(int i=0;i<${nb};i++){vec2 o=vd(i,${nb}.,h)*${rb};${nc?'':'if(i==0)o=vec2(0.);'}float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}if(k<.5)return 1.;
+ for(int i=0;i<${nb};i++){vec2 o=vd(i,${nb}.,h)*${rb};${nc?'':'if(i==0)o=vec2(0.);'}float z=min(s.z+dot(g,o)/uRg,.99998),d=textureLod(tZ,s.xy+o*uIs,0.).r;if(d<z){S+=z-d;k+=1.;}}if(k<.5)return 1.;q=S/k*uRg;
  float r=clamp(S/k*uRg*uTn,.0015,${rm}),A=0.;for(int i=0;i<${np};i++){vec2 o=vd(i,${np}.,h)*r;A+=step(min(s.z+dot(g,o)/uRg,.99998),textureLod(tZ,s.xy+o*uIs,0.).r);}return A/${np}.;}
-vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);float v=vis(p,n,c,h);return vec4(mix(uG,uC,v)*c,v*c*uO);}`;
+vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);float q,v=vis(p,n,c,h,q);return vec4(mix(uG+uC*(uRb*smoothstep(.006,.110,q)),uC,v)*c,v*c*uO);}`;
  const add={blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,depthTest:false,depthWrite:false,transparent:true,toneMapped:false},pon={blending:THREE.NoBlending,depthTest:false,depthWrite:false,toneMapped:false};
  const vert=(v,o)=>new THREE.ShaderMaterial(Object.assign({uniforms:U,vertexShader:'attribute float vid;uniform vec2 uVT;varying vec4 vC;'+v+'void main(){vec4 w=modelMatrix*vec4(position,1.);vC=lit(w.xyz,normalize(mat3(modelMatrix)*normal),uPh);float i=mod(vid,uVT.x),j=floor(vid/uVT.x);gl_Position=vec4((vec2(i,j)+.5)/uVT*2.-1.,0.,1.);gl_PointSize=1.;}',fragmentShader:'varying vec4 vC;void main(){gl_FragColor=vC;}'},o));
  const VA=vert(VIS(0,4,6,'.040','.050'),add),VK=vert(VIS(3,8,16,'.032','.040'),pon);
@@ -1239,23 +1250,24 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
  // baldosas de un plano: solo se dibujan las que toca alguna caja
  function mosaico(Q){const [nx,nz]=Q.c,g=new THREE.BufferGeometry(),p=[],u=[],I=new Uint16Array(nx*nz*6),on=new Uint8Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)for(const [a,b] of[[0,0],[1,0],[1,1],[0,1]]){const s=(i+a)/nx,t=(j+b)/nz;p.push(s*2-1,t*2-1,0);u.push(s,t)}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setIndex(new THREE.BufferAttribute(I,1));
   const pinta=()=>{let n=0;for(let k=0;k<on.length;k++)if(on[k]){const a=4*k;I[n++]=a;I[n++]=a+1;I[n++]=a+2;I[n++]=a;I[n++]=a+2;I[n++]=a+3}g.index.needsUpdate=true;g.setDrawRange(0,n);return n},O=V3(...Q.O),A=V3(...Q.A),B=V3(...Q.B);let c=null;
-  return {g,todo(){on.fill(1);return pinta()},marca(Z){on.fill(0);if(!c){const ax=A.dot(KX),ay=A.dot(KY),bx=B.dot(KX),by=B.dot(KY),D=ax*by-bx*ay,z=[0,1,2,3].map(i=>O.clone().addScaledVector(A,i&1).addScaledVector(B,i>>1).dot(KD));c={ox:O.dot(KX),oy:O.dot(KY),ax,ay,bx,by,D,z0:Math.min(...z),h:Q.n[1]>.5?Q.O[1]:-9}}if(Math.abs(c.D)<1e-6)return 0;
+  return {g,alza(y){O.y=y;c=null},todo(){on.fill(1);return pinta()},marca(Z){on.fill(0);if(!c){const ax=A.dot(KX),ay=A.dot(KY),bx=B.dot(KX),by=B.dot(KY),D=ax*by-bx*ay,z=[0,1,2,3].map(i=>O.clone().addScaledVector(A,i&1).addScaledVector(B,i>>1).dot(KD));c={ox:O.dot(KX),oy:O.dot(KY),ax,ay,bx,by,D,z0:Math.min(...z),h:Q.n[1]>.5?O.y:-9}}if(Math.abs(c.D)<1e-6)return 0;
    for(const b of Z){if(b.h<=c.h+1e-4||b.z1<c.z0)continue;const m=bor(c.h>-9?(b.h-c.h)/KD.y:b.z1-c.z0);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(let i=0;i<4;i++){const x=(i&1?b.x1+m:b.x0-m)-c.ox,y=(i&2?b.y1+m:b.y0-m)-c.oy,s=(x*c.by-y*c.bx)/c.D,t=(y*c.ax-x*c.ay)/c.D;a0=Math.min(a0,s);a1=Math.max(a1,s);b0=Math.min(b0,t);b1=Math.max(b1,t)}
     const i0=Math.max(0,Math.floor(a0*nx)),i1=Math.min(nx-1,Math.floor(a1*nx)),j0=Math.max(0,Math.floor(b0*nz)),j1=Math.min(nz-1,Math.floor(b1*nz));for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)on[j*nx+i]=1}return pinta()}}}
  const lienzo=(s,a,b,M)=>{const q=s.children[0],w=sB.children[0],g0=q.geometry,g1=w.geometry;q.geometry=w.geometry=M.g;R3.setRenderTarget(a);R3.render(s,C0);mB.uniforms.a.value=a.texture;mB.uniforms.e.value.set(1/a.width,1/a.height);R3.setRenderTarget(b);R3.render(sB,C0);q.geometry=g0;w.geometry=g1};for(const q of PLS)q.M=mosaico(q);
  const toca=(b,Z)=>{for(const z of Z){if(z.z1<b.z0)continue;const m=bor(z.z1-b.z0);if(b.x1+m>z.x0&&b.x0-m<z.x1&&b.y1+m>z.y0&&b.y0-m<z.y1)return true}return false};
- function ventanaK(Z){const t=performance.now();for(const m of L.mv)if(m.r)m.mat();luzCam(KD,ctr,R,ZK,P.tan,.7);U.uC.value.set(...P.kc);U.uG.value.copy(U.uC.value).multiplyScalar(.035);U.uO.value=0;
+ function ventanaK(Z){const t=performance.now();for(const m of L.mv)if(m.r)m.mat();luzCam(KD,ctr,R,ZK,P.tan,.7);U.uC.value.set(...P.kc);U.uG.value.copy(U.uC.value).multiplyScalar(.035);U.uO.value=0;U.uRb.value=P.reb[0]*.25;
   if(!Z||Z.length)fondo(ZK,1);
   if(!Z)limpia(vK);else for(const p of PTS){const c=p.userData;let k=c.cs.some(q=>q.k);if(k){c.b=null;if(c.cs.some(q=>q.gk))p.geometry.boundingBox=null}else if(Z.length){if(!c.b)c.b=caja(p);k=toca(c.b,Z)}p.visible=k}
   R3.setRenderTarget(vK);puntos(VK);if(Z)for(const p of PTS)p.visible=true;
-  for(const q of PLS)if(!Z?q.M.todo():q.M.marca(Z))lienzo(q.sk,q.K0,q.K,q.M);
+  for(const q of PLS){if(!Z||q.alz?q.M.todo():q.M.marca(Z))lienzo(q.sk,q.K0,q.K,q.M);q.alz=false}
   L.n++;L.ms=performance.now()-t}
  /* ----- la ambiente, dirección a dirección ----- */
- function pasa(q){const dn=q.d.y<0,col=(g=1)=>{U.uC.value.set(...q.c).multiplyScalar(g);U.uG.value.copy(U.uC.value).multiplyScalar(dn?.16:.05);U.uO.value=q.o*g};luzCam(q.d,ctr,R,ZA,q.t,q.s*6.283);col();fondo(ZA,1);R3.setRenderTarget(vB);puntos(VA);if(dn)return;
+ function pasa(q){const dn=q.d.y<0,col=(g=1)=>{U.uC.value.set(...q.c).multiplyScalar(g);U.uG.value.copy(U.uC.value).multiplyScalar(dn?.16:.05);U.uO.value=q.o*g};luzCam(q.d,ctr,R,ZA,q.t,q.s*6.283);U.uRb.value=P.reb[dn?1:0];col();fondo(ZA,1);R3.setRenderTarget(vB);puntos(VA);if(dn)return;
   if(L.mv.length)fondo(ZA,10);for(const p of PLS){R3.setRenderTarget(p.tb);R3.render(p.s,C0)}
   if(fase===1)for(const m of L.mv)if(m.r){luzCam(q.d,m.c,m.R,ZA,q.t,q.s*6.283);U.uC.value.setScalar(1/L.eA*(q.c[0]+q.c[1]+q.c[2])/3);U.uG.value.setScalar(0);U.uO.value=0;fondo(ZA,m.l);R3.setRenderTarget(m.t);R3.render(m.s,C0)}}
  const cambia=()=>{let t=vA;vA=vB;vB=t;for(const q of PLS){t=q.ta;q.ta=q.tb;q.tb=t}},uA=(q,a)=>(uL['t'+q.k+a]||X['t'+q.k+a]),usa=()=>{uL.tVA.value=vA.texture;uL.tVB.value=vB.texture;for(const q of PLS){uA(q,'A').value=q.ta.texture;uA(q,'B').value=q.tb.texture}};
  /* ----- piezas que se mueven ----- */
+ L.alza=(k,y)=>{const q=PLS.find(q=>q.k===k);if(!q||q.y===y)return;q.y=y;q.alz=true;q.s.u.pO.value.y=q.sk.u.pO.value.y=y;q.M.alza(y)};
  L.movil=(g,o={})=>{const m=Object.assign({g:g.g||g,r:0},o);L.mv.push(m);return m};L.mueve=()=>{};
  function prepara(){SC.updateMatrixWorld(true);PTS=[];SC.traverse(o=>{if(o.isPoints)PTS.push(o)});let i=0;for(const m of L.mv){m.l=11+Math.min(i,8);if(m.r&&i<MM){m.i=i;const c=(m.x||0),d=(m.z||0),r=m.r;m.t=hf(160,160,THREE.LinearFilter);m.s=plano({O:[0,0,0],A:[1,0,0],B:[0,0,1],n:[0,1,0]},VPA,add,'uPh');m.mat=()=>{const e=m.g.matrixWorld.elements,u=m.s.u,q=new THREE.Matrix3().set(2*r*e[0],2*r*e[8],e[0]*(c-r)+e[8]*(d-r)+e[12],2*r*e[2],2*r*e[10],e[2]*(c-r)+e[10]*(d-r)+e[14],0,0,1),k=q.elements;u.pA.value.set(k[0],0,k[1]);u.pB.value.set(k[3],0,k[4]);u.pO.value.set(k[6],0,k[7]);X['uD'+m.i].value.copy(q).invert()};m.mat()}else m.r=0;i++;
    m.g.traverse(o=>{if(o.isMesh){o.userData.mvl=m.l;if(m.sim)o.userData.sim=true}})}
@@ -1275,8 +1287,8 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
  // un paso por fotograma
  BAKE.step=now=>{if(!vA)return false;_ln=-1e9;SC.updateMatrixWorld();if(L.full){L.full=false;mira();entorno(()=>ventanaK(null))}else{const Z=mira();if(Z)entorno(()=>ventanaK(Z))}
   if(uL.uMx.value>0){const t=Math.min(1,(now-t1)/420);uL.uMx.value=Math.max(.001,t);if(t>=1){cambia();usa();uL.uMx.value=0}return true}
-  if(fase===0){if(!pend)return false;if(mode||fly||RUN){despierta();return false}empieza()}
-  const n=fase===1?Math.ceil(BAKE.per*1.6):Math.max(2,Math.ceil(BAKE.per*.4));if(fase===2&&(mode||fly||RUN)){despierta();return false}
+  if(fase===0){if(!pend)return false;if(mode||fly||RUN&&!P.sigue){despierta();return false}empieza()}
+  const n=fase===1?Math.ceil(BAKE.per*1.6):Math.max(2,Math.ceil(BAKE.per*.4));if(fase===2&&(mode||fly||RUN&&!P.sigue)){despierta();return false}
   entorno(()=>{for(let i=0;i<n&&kk<A.length;i++)pasa(A[kk++])});
   if(fase===1){uL.tVA.value=vB.texture;for(const q of PLS)uA(q,'A').value=q.tb.texture;uL.uNm.value=A.length/kk}
   if(kk>=A.length){BAKE.busy=false;BAKE.done++;if(fase===1){cambia();usa();uL.uNm.value=1;fin=true}else{t1=now;uL.uMx.value=.001}fase=0;if(pend)BAKE.want=true;return true}
@@ -1426,8 +1438,12 @@ ${o.end||''}gl_FragColor.rgb=tonT(gl_FragColor.rgb);}`)}
  {const h=setInterval(()=>{if(!BAKE.done||document.hidden)return;if(M.lod()){return}clearInterval(h);invalidate();if(!navigator.webdriver&&!M.ms)M.mide()},25)}
  return M})();
 /* ================= ventanitas de lectura: en fila abajo o en columna a la izquierda ================= */
+// En el móvil en vertical sobra altura: el montaje se centra entre los botones de arriba y las ventanitas de abajo
+function centra(r){const W=box.clientWidth,H=box.clientHeight,b=box.getBoundingClientRect(),P=(DESK.pts||[]).concat(DESK.extra,DESK.more?DESK.more():[]);if(!P.length)return r;let t=0,z=H;for(const e of document.querySelectorAll('.ctls .fbtn,.ctls .vbtn')){const q=e.getBoundingClientRect();if(q.height)t=Math.max(t,q.bottom-b.top)}for(const p of PINS){const q=p.el.getBoundingClientRect();if(q.height&&p.zone!==false)z=Math.min(z,q.top-b.top)}
+ const ce=Math.cos(r.el),se=Math.sin(r.el),sa=Math.sin(r.az),ca=Math.cos(r.az),up=V3(-se*sa,ce,-se*ca),K=Math.tan(CAM.fov*Math.PI/360),tg=r.tg.clone();for(let i=0;i<3;i++){let y0=1e9,y1=-1e9;for(const p of P){const x=p.x-tg.x,y=p.y-tg.y,w=p.z-tg.z,h=x*up.x+y*up.y+w*up.z,g=r.dist-(x*ce*sa+y*se+w*ce*ca),Y=H/2*(1-h/(g*K));y0=Math.min(y0,Y);y1=Math.max(y1,Y)}if(y1-y0>z-t)return r;tg.addScaledVector(up,((t+z)/2-(y0+y1)/2)*2*r.dist*K/H)}
+ return Object.assign({},r,{tg})}
 // Se prueban las dos disposiciones y se queda la que deja el montaje más grande (a igualdad, la columna). La columna se dibuja con la clase «col» de #pinL
-{const f0=fitV0;fitV0=()=>{const e=$('#pinL');if(!e)return f0();let b=null,m='',t=false;for(const c of['col','']){e.classList.toggle('col',!!c);const r=f0();if(r&&(!b||r.dist<b.dist*.985)){b=r;m=c;t=mcBox.classList.contains('bt')}}e.classList.toggle('col',!!m);mcBox.classList.toggle('bt',t);return b}}
+{const f0=fitV0;fitV0=()=>{const e=$('#pinL');if(!e)return f0();let b=null,m='',t=false;for(const c of['col','']){e.classList.toggle('col',!!c);const r=f0();if(r&&(!b||r.dist<b.dist*.985)){b=r;m=c;t=mcBox.classList.contains('bt')}}e.classList.toggle('col',!!m);mcBox.classList.toggle('bt',t);return b&&PM()&&box.clientHeight>box.clientWidth?centra(b):b}}
 {const s=document.createElement('style');s.textContent='#pinL.col{flex-direction:column!important;align-items:flex-start!important;gap:6px}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}.fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}';document.head.appendChild(s)}
 /* ================= medidas y valores del montaje ================= */
 // Como en la figura de la ficha: el plato, sobre su cojín de aire; el disparador y la polea, en mordazas del canto de la mesa; la puerta fotoeléctrica, en una base que se mueve alrededor.
