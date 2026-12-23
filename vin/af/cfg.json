@@ -380,5 +380,26 @@
    142,
    2560
   ]
+ },
+ "cua-fra": {
+  "file": "app-cua-franck-hertz.html",
+  "h4": "Experimento de Franck-Hertz",
+  "name": "cua-franck-hertz",
+  "lab": "cuantica",
+  "view": [
+   -0.12,
+   0.4,
+   1.27,
+   0.03,
+   0.128,
+   -0.06
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
