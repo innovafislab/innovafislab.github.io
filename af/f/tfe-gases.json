@@ -59,7 +59,7 @@
    "lo que va dentro del bloque de metacrilato del manómetro: conductos, aceite, regleta, nivel, tacos y tornillos"
   ],
   [
-   "cuerpo@a165(#.*)?",
+   "cuerpo@a160(#.*)?",
    "wetMesh@a54(#.*)?",
    "la manguera, calada en el brazo de la llave"
   ]
@@ -78,7 +78,7 @@
    "el tornillo de limpieza del tubo, roscado en el metacrilato"
   ],
   [
-   "cuerpo@a165",
+   "cuerpo@a160",
    "la manguera, calada en el brazo de la llave y en la boquilla del manómetro"
   ]
  ]
