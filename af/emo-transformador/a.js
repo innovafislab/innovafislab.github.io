@@ -25,7 +25,7 @@ const CM={w:.1040,h:.0360,d:.1600,zb:-.0680,zf:.0660,zk:.0060,i1:-.0400,i2:-.008
 // Rojo: de la fuente al reóstato, al amperímetro 1 y a la toma del primario; azul: del cero del primario a la fuente. Amarillo y negro: las tensiones, al conmutador y al voltímetro. Verde: el secundario, cerrado con el amperímetro 2
 const HR=haz(SC,{R:['n',110]},{r:.0032}),HZ=haz(SC,{P1:['r'],P2:['r'],P3:['r',130],P4:['b',130],Y1:['y'],Y2:['y'],K1:['k'],K2:['k'],YV:['y'],KV:['k'],G1:['g',130],G2:['g',130]}),COR=corrientes(HZ,['P1','P2','P3','P4','G1','G2']);
 /* ================= rótulos en la mesa ================= */
-const RT={a1:mesaT(0,0,0,'INTENSIDAD DEL PRIMARIO','I₁, en amperios'),a2:mesaT(0,0,0,'INTENSIDAD DEL SECUNDARIO','I₂, en amperios'),vm:mesaT(0,0,0,'TENSIÓN','V₁ o V₂, según el conmutador')};
+const RT={a1:mesaT(0,0,0,'INTENSIDAD DEL PRIMARIO','I₁, en amperios'),a2:mesaT(0,0,0,'INTENSIDAD DEL SECUNDARIO','I₂, en amperios',.104),vm:mesaT(0,0,0,'TENSIÓN','V₁ o V₂, según el conmutador')};
 /* ================= flujo magnético en el núcleo (vista añadida) ================= */
 const FLU=new THREE.Group();NUC.g.add(FLU);const LFL=[-.0085,-.0028,.0028,.0085].map(o=>{const x=NU.ex+o,y0=.0170-o,y1=YYU+NU.a/2+o,r=.0100+o*.6,P=[],arc=(cx,cy,a0)=>{for(let i=0;i<=6;i++){const a=a0+i/6*Math.PI/2;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a),0])}};arc(x-r,y1-r,0);arc(-x+r,y1-r,Math.PI/2);arc(-x+r,y0+r,Math.PI);arc(x-r,y0+r,1.5*Math.PI);return lineaB(FLU,P,{cerrada:true,n:160,r:.00075,flechas:Math.abs(o)>.005?[.10,.40,.60,.90]:[]})}),FLB=letra(FLU,'B',[-.0800,YYU+NU.a+.012,0]);FLU.visible=false;
 /* ================= lo que se mueve ================= */

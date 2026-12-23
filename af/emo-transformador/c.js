@@ -36,7 +36,7 @@ function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{src:[-.105,-.185,.04],rhe:[-.305,-.045,.03],a1:[-.150,.165,.08],nuc:[.120,-.120,0],sw:[.062,.095,0],vm:[.186,.215,-.04],a2:[.342,-.055,-.17]},T:{src:[.020,-.300,.02],rhe:[-.170,-.100,.03],a1:[-.165,.170,.08],nuc:[.116,-.075,-.03],sw:[-.030,.150,0],vm:[.108,.330,-.05],a2:[.236,.120,-.12]}};
-const RTP={a1:[0,.026],a2:[0,.026],vm:[0,.026]};
+const RTP={a1:[0,.026],a2:[.001,.022],vm:[0,.026]};
 let LK='';
 const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl.e),A1.sal(A1.cl['10A'])],P3:()=>[A1.sal(A1.cl.COM),CLB[0].sal('ta')],P4:()=>[CLB[0].sal('ba'),SRC.sal(SRC.cl.b)],Y1:()=>[CLB[0].sal('tb'),SWB.sal(SWB.cl.i1)],K1:()=>[CLB[0].sal('bb'),SWB.sal(SWB.cl.i3)],Y2:()=>[CLB[1].sal('ta'),SWB.sal(SWB.cl.i2)],K2:()=>[CLB[1].sal('ba'),SWB.sal(SWB.cl.i4)],YV:()=>[SWB.sal(SWB.cl.ca),VM.sal(VM.cl.V)],KV:()=>[SWB.sal(SWB.cl.cb),VM.sal(VM.cl.COM)],G1:()=>[CLB[1].sal('tb'),A2.sal(A2.cl['10A'])],G2:()=>[CLB[1].sal('bb'),A2.sal(A2.cl.COM)]})[k]();
 const VIA={S:{P1:{v:[[-.165,-.050]]},P3:{v:[[-.106,.226],[-.060,.150],[-.024,.060],[-.002,.002],[.034,-.032]]}},T:{P1:{v:[[.075,-.258],[-.035,-.235],[-.082,-.130],[-.086,-.050]]},P2:{v:[[-.150,-.030],[-.202,-.008],[-.236,.060],[-.230,.190]]},P3:{v:[[-.110,.214],[-.105,.110],[-.070,.034],[-.004,.022]]},P4:{v:[[-.012,.004],[-.034,-.060],[-.020,-.150],[.060,-.200],[.148,-.222]]},YV:{v:[[-.045,.255],[-.010,.350],[.070,.402]]},KV:{v:[[.018,.250],[.034,.335],[.072,.372]]}}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
