@@ -199,10 +199,10 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 .fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}</style>
 <style>#pinL.lect .fos{margin:0}#pinL .fos canvas{border-radius:6px;cursor:default}
 html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!important}
-.mctl .msl b{font-weight:700}.mctl .sm{display:none}.lemo{display:none}body[data-lab=electromagnetismo] .lemo{display:revert}
+.mctl .msl b{font-weight:700}.mctl .sm{display:none}.mctl .ls{display:none}.lemo{display:none}body[data-lab=electromagnetismo] .lemo{display:revert}
 @media (max-width:820px),(max-height:520px){.mctl .sm{display:inline}.mctl .lg{display:none}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl{display:grid!important;grid-template-columns:1fr 1fr;gap:7px 8px!important}.mctl .mrow{grid-column:1/3;margin:0!important}html body:not(#_) .mctl .mrow.segs{display:flex!important;width:100%!important;max-width:none!important;box-sizing:border-box;justify-self:stretch}html body:not(#_) .mctl .mrow.segs .seg{white-space:nowrap}.mctl .mrow.vcr{grid-column:1;order:8}html body:not(#_) .mctl .mrow.acts:not(:first-child){grid-column:2;order:9;margin:0!important}}
-@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.tbs{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 30%!important}html body:not(#_) .mctl .mrow.tbs .seg:nth-child(n+4){flex:1 1 46%!important;border-top:1px solid rgba(120,132,146,.35)!important}}</style>
+@media (max-height:520px) and (orientation:landscape){.mctl .ls{display:inline}.mctl .ll{display:none}html body:not(#_) .mctl .mrow.tbs{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 30%!important}html body:not(#_) .mctl .mrow.tbs .seg:nth-child(n+4){flex:1 1 46%!important;border-top:1px solid rgba(120,132,146,.35)!important}}</style>
 <header><a class="back" href="laboratorios.html#circuitos" aria-label="Volver al Laboratorio de Circuitos Eléctricos">←</a><h1>Dinámica de circuitos RC</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
@@ -1467,7 +1467,7 @@ function osGrande(x,w,h,s){const {o,R,E,g,n}=s,k=w/800,H=osGA(g,n),td=OST[o.t],T
  // debajo: la sensibilidad de cada canal
  let y=y0+408;x.fillStyle='#2b628d';x.fillRect(0,y,800,36*g);{const f=23*g,b=y+26*g;for(const i of[0,1]){const c=o.c[i],a=i?404:8,q=c.on?'#ffffff':'rgba(255,255,255,.42)';x.fillStyle=c.on?OSC[i]:'rgba(230,236,244,.30)';x.fillRect(a,b-20*g,46*g,25*g);T('CH'+(i+1),a+23*g,b-1*g,'#0b1a30',18*g,'center',800);T(osVx(c.v)+'/div'+(c.ac===1?'  CA':c.ac===2?'  tierra':'')+(c.inv?' ↓':''),a+56*g,b,q,f)}}y+=36*g;
  // y las lecturas de los cursores: arriba, los tiempos o la primera línea; abajo, los voltajes
- if(n){x.fillStyle='#0f1b36';x.fillRect(0,y,800,H-y);const u=o.cu,L=u.on?osLee(o,R):o.me.slice(0,6).map(([i,q])=>[OSM[q]+' '+(i+1),osMide(o,R,E,i,q)]),m=3;L.slice(0,3*n).forEach(([t,v],i)=>{const a=10+264*(i%m),b=y+(27+34*Math.floor(i/m))*g,f=Math.min(23*g,41.5),p=W(t,18*g,700);T(t,a,b,u.on?OSC[u.s]:'#cfe0f4',18*g,'left',700);T(v,a+Math.max(p+6*g,u.on?33*g:0),b,'#ffffff',f,'left',700)});if(!L.length)T('Cursores apagados',10,y+27*g,'rgba(255,255,255,.55)',21*g)}
+ if(n){x.fillStyle='#0f1b36';x.fillRect(0,y,800,H-y);const u=o.cu,L=u.on?osLee(o,R):o.me.slice(0,6).map(([i,q])=>[OSM[q]+' '+(i+1),osMide(o,R,E,i,q)]),m=L.length>4?3:2;L.slice(0,m*n).forEach(([t,v],i)=>{const a=10+(m===3?264:396)*(i%m),b=y+(27+34*Math.floor(i/m))*g,f=Math.min(23*g,41.5),p=W(t,18*g,700);T(t,a,b,u.on?OSC[u.s]:'#cfe0f4',18*g,'left',700);T(v,a+Math.max(p+6*g,u.on?33*g:0),b,'#ffffff',f,'left',700)});if(!L.length)T('Cursores apagados',10,y+27*g,'rgba(255,255,255,.55)',21*g)}
  x.setTransform(1,0,0,1,0,0)}
 // lo que dicen los cursores: [[nombre, valor]…]
 function osLee(o,R){const u=o.cu,td=OST[o.t],vd=u.s===2?OSV[o.mv]:OSV[o.c[u.s].v],t=u.x.map(q=>(q-o.x)*td),yy=u.t===3?u.x.map(q=>osY(o,R,q)):u.y,v=yy.map(y=>osVo(o,y)),L=[],rt=td/50,rv=vd/(u.t===3?25:50),dt=Math.abs(t[1]-t[0]);if(u.t!==1)L.push(['Ta',osU(t[0],'s',rt)],['Tb',osU(t[1],'s',rt)],['ΔT',osU(dt,'s',rt)]);if(u.t===0)L.push(['1/ΔT',dt>1e-12?osU(1/dt,'Hz',1/dt*1.001e-3):'----']);if(u.t!==0)L.push(['Va',osU(v[0],'V',rv)],['Vb',osU(v[1],'V',rv)],['ΔV',osU(Math.abs(v[1]-v[0]),'V',rv)]);return L}
@@ -1765,6 +1765,9 @@ function pantO(H){const cv_=document.createElement('canvas'),P={cv:cv_,g:1.2,gr:
  // la anchura sale del hueco que hay; el tamaño de las cifras, de la anchura
  P.mide=()=>{const W=box.clientWidth,H2=box.clientHeight;if(!W||!H2)return false;const a=P.gr;let w=a?Math.min(W-26,1040):PM()?TALL?Math.min(.72*W,300,.46*H2):Math.min(.36*W,.61*H2):Math.min(.47*W,.55*H2,470);w=Math.round(w);const g=cl(620/w,a?1:1.12,1.95);let k=w+':'+g.toFixed(3)+(a?H2:'');if(k===P.k)return false;P.k=k;P.g=g;if(a)w=Math.min(w,(H2-(PM()?56:20))*asp());pon(w,w/asp());return true};
  P.pinta=()=>{const w=cv_.clientWidth;if(!w||!H.R())return;const d=Math.min(3,Math.max(2,devicePixelRatio||1)),W=Math.round(w*d),h=Math.round(cv_.clientHeight*d);if(cv_.width!==W||cv_.height!==h){cv_.width=W;cv_.height=h}osGrande(cv_.getContext('2d'),W,h,{o:H.o(),R:H.R(),E:H.E,msg:H.msg?H.msg():null,g:P.g,n})};
+ // al acercarse a la pantalla del aparato hasta verla más grande que el recuadro, el recuadro sobra y se quita; al alejarse, vuelve
+ let oc=false;const pv=V3();P.ver=()=>{if(P.gr)return;camSet();CAM.updateMatrixWorld();const [cx,cy,w,h]=[DO.L[0]+DO.L[2],DO.L[1]+DO.L[3],DO.L[2]-DO.L[0],DO.L[3]-DO.L[1]].map((v,i)=>i<2?v/2:v),W=box.clientWidth,H2=box.clientHeight;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [i,j] of[[-1,-1],[1,-1],[1,1],[-1,1]]){pv.copy(OS.pt(cx+i*w/2,cy+j*h/2,-.0046)).project(CAM);if(pv.z>1){x1=-1e9;break}const X=(pv.x+1)/2*W,Y=(1-pv.y)/2*H2;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+  const a=(Math.min(x1,W)-Math.max(x0,0))*(Math.min(y1,H2)-Math.max(y0,0)),ve=x1>x0&&Math.min(x1,W)>Math.max(x0,0)&&a>.80*(x1-x0)*(y1-y0),k=(x1-x0)/P.cv.clientWidth,q=ve&&k>(oc?.92:1.02);if(q!==oc){oc=q;P.pin.el.style.transition='opacity .25s';P.pin.el.style.opacity=q?'0':'';P.pin.el.style.pointerEvents=q?'none':''}};
  P.grande=()=>{P.gr=!P.gr;f.classList.toggle('gra',P.gr);P.mide();P.pinta();return P.gr};
  // arrastrar un cursor
  let dr=null,t0=0,mv=0;const pos=e=>{const r=cv_.getBoundingClientRect(),k=800/r.width;return [((e.clientX-r.left)*k-402)/50,(30*P.g+204-(e.clientY-r.top)*k)/50]},cerca=(u,x,y,t)=>{const w=u.t===1?u.y:u.x,v=u.t===1?y:x,d=w.map(q=>Math.abs(q-v)),j=d[0]<=d[1]?0:1;if(u.t===2){const e=u.y.map(q=>Math.abs(q-y)),i=e[0]<=e[1]?0:1;if(e[i]<d[j]&&e[i]<t)return {j:i,w:u.y,v:y,h:1}}return d[j]<t?{j,w,v,h:u.t===1}:null};
@@ -1783,6 +1786,50 @@ const CIFI={};function ciEnc(r){const br=box.getBoundingClientRect(),W=br.width,
  const busca=(d,N)=>{const L=[];for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=(a0+a1)/2+(a1-a0)*.7*i/N,w=(b0+b1)/2+(b1-b0)*.9*j/N;if(cabe(d,u,w))L.push([u,w])}if(!L.length)return null;const mu=L.reduce((s,q)=>s+q[0],0)/L.length,mw=L.reduce((s,q)=>s+q[1],0)/L.length;return L.reduce((a,b)=>Math.hypot(b[0]-mu,b[1]-mw)<Math.hypot(a[0]-mu,a[1]-mw)?b:a)};
  let lo=.35*r.m,hi=r.m*1.02,b=busca(hi,18);if(!b)return null;for(let i=0;i<9;i++){const m=(lo+hi)/2,q=busca(m,18);if(q){hi=m;b=q}else lo=m}
  let d=hi*1.004;const [u,w]=b,c=V3(u*ca-w*se*sa,w*ce,-u*sa-w*se*ca),s=se>.15?((SCN.ty??.10)-c.y)/se:0,m=d;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;return d>.2?{az:v.az,el:v.el,dist:d,m,alto:r.alto,tg:c}:null}
+/* ================= osciloscopio y generador en marcha: lo que comparten las prácticas que los usan ================= */
+// Pide cir_sen.js, cir_osc.js, cir_gen.js y cir_pin.js, y en a.js, OS (el osciloscopio) y GE (el generador). El estado va en S.o (osIni) y S.g (gdIni).
+// H: {E: las señales, cam(): ha cambiado algo}. Devuelve MO y MG (sus mandos), DE (los deslizadores), suena, tic, y deja puestas las piezas que se tocan (KEYS) y las que se iluminan (HLG)
+// rótulo largo y corto: el corto, en la columna estrecha del móvil tumbado
+const ogR=(l,c)=>'<span class="ll">'+l+'</span><span class="ls">'+c+'</span>';
+function bancoOG(H){const Q={},SN=typeof SON==='object',DT=15*DEG,co=v=>String(v).replace('.',',').replace('-','−');
+ /* ----- sonidos: las muescas de las ruedas, que no se amontonan por deprisa que se giren; el relé de la entrada; las teclas y el pitido del generador ----- */
+ let tM=0;const pO=()=>OS.cen(),pG=()=>GE.g.position;Q.tic=(v,r,p)=>{const t=performance.now();if(!SN||t-tM<26)return;tM=t;SON.golpe('salto',{v,r,pos:p})};
+ Q.suena=q=>{if(!SN)return;q==='muesca'?Q.tic(.10,1.55,pO):q==='rele'?SON.golpe('rele',{v:.34,r:1.05,pos:pO}):SON.golpe('goma',{v:.30,r:1.5,pos:pO})};
+ Q.suenaG=q=>{if(!SN)return;if(q==='muesca')Q.tic(.09,1.35,pG);else{SON.golpe('goma',{v:.22,r:1.6,pos:pG});SON.golpe('pitido',{v:.05,r:.66,az:0,pos:pG})}};
+ /* ----- mandos ----- */
+ const MO=Q.MO=osMandos(OS,{o:()=>S.o,E:()=>H.E,al:Q.suena,cam:()=>H.cam(),t0:H.t0??osT(2e-6),t1:H.t1??osT(.1)});Q.pintaG=()=>GE.D.set({g:S.g});const MG=Q.MG=gdMandos(GE,{g:()=>S.g,al:Q.suenaG,cam(){Q.pintaG();H.cam()}});
+ // giro de una rueda de centro C y radio r, en pantalla, de muesca en muesca
+ const girar=(C,r,e,f)=>{const [cx,cy]=__app.scrP(C),b=__app.scrP(C.clone().add(V3(r,0,0))),R=Math.max(16,Math.hypot(b[0]-cx,b[1]-cy)*.75);let x=e.clientX-cx,y=e.clientY-cy,a=0;return {move(q){const X=q.clientX-cx,Y=q.clientY-cy,u=(x+X)/2,v=(y+Y)/2;a+=(u*(Y-y)-v*(X-x))/Math.max(u*u+v*v,R*R);x=X;y=Y;const n=Math.trunc(a/DT);if(n){a-=n*DT;f(n)}}}};
+ let toc=null;KEYS.osc={grab(h,e){toc=h.point;const q=OS.en(h.point);return q&&q[0]==='k'?girar(OS.pt(q[2],q[3],.012),.0073,e,n=>MO.rueda(q[1],n)):null},tap(h){const q=OS.en(h.point);if(!q)return;q[0]==='k'?MO.cero(q[1]):q[0]==='b'?MO.pulsa(q[1]):q[0]==='s'?MO.menu(q[1]):0},dbl(){const q=toc&&OS.en(toc);return OS.vista(q&&q[0]==='p')}};
+ KEYS.gen={grab(h,e){const q=GE.en(h.point);return q&&q[0]==='k'?girar(GE.pt(...GD.K,.016),.0112,e,n=>MG.rueda(n)):null},tap(h){const q=GE.en(h.point);if(!q)return;q[0]==='b'?MG.pulsa(q[1]):q[0]==='s'?MG.menu(q[1]):0},dbl:()=>GE.vista()};
+ tag(OS.B,'osc');tag(OS.R.B,'osc');tag(GE.B,'gen');tag(GE.R.B,'gen');
+ {const g=new THREE.CylinderGeometry(.0076,.0078,.0150,28).rotateX(Math.PI/2).translate(0,0,.0072),mk=(P,F,x,y,z,s)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(F,MX(x/1000,y/1000,z)));if(s)q.scale.setScalar(s);q.userData.noFit=true;q.visible=false;P.g.add(q);return [q]};for(const [k,x,y] of DO.K)HLG[k]=mk(OS,OS.F0,x,y,DO.zp);HLG.gen=mk(GE,GE.F0,...GD.K,GD.zp,1.55)}
+ /* ----- deslizadores: cada uno mueve su rueda ----- */
+ const gO=(k,s)=>OS.gira(k,(OS.ka[k]||0)+s*DT),gG=s=>GE.gira(GE.a+s*DT),pF=v=>{const f=Math.pow(10,v),e=Math.pow(10,Math.floor(Math.log10(f)+1e-9)-1);return Math.round(f/e)*e},r2=(v,p)=>Math.round(v/p)*p;
+ // n pasos de los finos, sin el acelerón de girar la rueda deprisa
+ const pasos=(k,n)=>{const o=S.o,s=Math.sign(n);if(k[0]==='y'){const i=+k[1];MO.nivel(i,()=>{o.c[i].p=cl(r2(o.c[i].p+n*.04,.04),-4,4)})}else if(k==='hp')o.x=cl(r2(o.x+n*.04,.02),-7.6,7.6);else if(k==='tl'){const c=o.c[o.tr.s],v=OSV[c.v];o.tr.l=cl(r2(o.tr.l+n*.04*v,v/50),(-5-c.p)*v,(5-c.p)*v)}gO(k,s*Math.min(Math.abs(n),6));Q.suena('muesca');H.cam()};
+ const f0=H.f0??10,f1=H.f1??5000,DE=Q.DE={
+  f:{l:()=>'<i>f</i> = <b>'+(S.g.f<1e3?co(+S.g.f.toPrecision(3))+' Hz':co(+(S.g.f/1e3).toPrecision(3))+' kHz')+'</b>',n:'Frecuencia del generador',a:Math.log10(f0),b:Math.log10(f1),s:.01,f:.01,g:()=>Math.log10(cl(S.g.f,f0,f1)),w:v=>{let f=pF(v);if(Math.abs(f/S.g.f-1)<1e-6){const e=Math.pow(10,Math.floor(Math.log10(f)+1e-9)-1);f+=Math.sign(v-Math.log10(S.g.f))*e}S.g.s=0;gG(Math.sign(f-S.g.f));Q.suenaG('muesca');MG.pon(0,cl(f,f0,f1))},hl:'gen'},
+  a:{l:()=>ogR('Amplitud ','Amp. ')+'<b>'+co(+(S.g.a/2).toPrecision(3))+' V</b>',n:'Amplitud de la onda',a:.1,b:H.a1??5,s:.1,f:.1,g:()=>S.g.a/2,w:v=>{S.g.s=1;gG(Math.sign(v-S.g.a/2));Q.suenaG('muesca');MG.pon(1,2*v)},hl:'gen'},
+  e:i=>({l:()=>ogR('Escala ','')+'<b>'+osVx(S.o.c[i].v)+ogR('','/div')+'</b>',n:'Voltios por división del canal '+(i+1),a:-9,b:0,s:1,f:1,g:()=>-S.o.c[i].v,w:v=>MO.rueda('v'+i,Math.round(v)+S.o.c[i].v),hl:'v'+i}),
+  p:i=>({l:()=>'Posición',n:'Posición vertical del canal '+(i+1),a:-4,b:4,s:.04,f:.04,g:()=>S.o.c[i].p,w:v=>{const n=Math.round((v-S.o.c[i].p)/.04);if(n)pasos('y'+i,n)},hl:'y'+i}),
+  t:{l:()=>ogR('Escala ','')+'<b>'+osTx(S.o.t)+ogR('','/div')+'</b>',n:'Tiempo por división',a:-(H.t1??osT(.1)),b:-(H.t0??osT(2e-6)),s:1,f:1,g:()=>-S.o.t,w:v=>MO.rueda('hs',Math.round(v)+S.o.t),hl:'hs'},
+  x:{l:()=>'Posición',n:'Posición horizontal',a:-7.6,b:7.6,s:.04,f:.04,g:()=>S.o.x,w:v=>{const n=Math.round((v-S.o.x)/.04);if(n)pasos('hp',n)},hl:'hp'},
+  // el nivel de disparo, en cuadros: de abajo a arriba de la pantalla
+  l:{l:()=>{const o=S.o,v=OSV[o.c[o.tr.s].v];return ogR('Nivel ','')+'<b>'+osU(o.tr.l,'V',v/50)+'</b>'},n:'Nivel de disparo',a:-5,b:5,s:.04,f:.04,g:()=>{const o=S.o,c=o.c[o.tr.s];return cl(o.tr.l/OSV[c.v]+c.p,-5,5)},w:v=>{const o=S.o,c=o.c[o.tr.s],n=Math.round((v-c.p-o.tr.l/OSV[c.v])/.04);if(n)pasos('tl',n)},hl:'tl'},
+  c:j=>({l:()=>'Cursor '+'ab'[j],n:'Cursor '+'ab'[j]+(S.o.cu.t===1?', de voltaje':''),a:S.o.cu.t===1?-4:-7.6,b:S.o.cu.t===1?4:7.6,s:.02,f:.02,g:()=>(S.o.cu.t===1?S.o.cu.y:S.o.cu.x)[j],w:v=>{const u=S.o.cu,w=u.t===1?u.y:u.x,q=r2(v,.02);if(!u.on)u.on=1;u.l=j;if(q!==w[j]){gO('m',Math.sign(q-w[j]));w[j]=q;Q.suena('muesca');H.cam()}},hl:'m'})};
+ Q.act=[{h:()=>'<span class="lg">Ajuste automático</span><span class="sm">Auto</span>',on:()=>MO.pulsa('auto')},{go:true,h:()=>S.o.run?'<span>Parar<span class="lg"> la imagen</span></span>':'<span>Seguir<span class="lg"> midiendo</span></span>',on:()=>MO.pulsa('run')}];
+ return Q}
+/* ----- lo guardado en la sesión, comprobado: d, el estado de partida ----- */
+const ogN=(q,k,a,b,d)=>{const v=+(q||{})[k];return isFinite(v)?cl(v,a,b):d},ogG=(g,d)=>{g=g||{};return Object.assign(gdIni(),{f:ogN(g,'f',.01,1.5e7,d.f),a:ogN(g,'a',0,20,d.a),o:ogN(g,'o',-9.99,9.99,d.o),d:ogN(g,'d',.1,99.9,d.d),w:Math.round(ogN(g,'w',0,2,d.w)),on:g.on===0?0:1,s:Math.round(ogN(g,'s',0,3,d.s))})};
+const ogO=(o,d,t0=osT(2e-6),t1=osT(.1))=>{o=o||{};const D=osIni(JSON.parse(JSON.stringify(d))),r=o.tr||{},u=o.cu||{},q=(v,m,d)=>[0,1].map(i=>{const z=+(v||[])[i];return isFinite(z)?cl(z,-m,m):d[i]});for(const i of[0,1]){const c=(o.c||[])[i]||{},e=D.c[i];D.c[i]={on:c.on===undefined?e.on:c.on?1:0,v:Math.round(ogN(c,'v',0,9,e.v)),p:ogN(c,'p',-4,4,e.p),ac:Math.round(ogN(c,'ac',0,2,0)),inv:c.inv?1:0}}
+ D.run=o.run===0?0:1;D.t=Math.round(ogN(o,'t',t0,t1,d.t));D.x=ogN(o,'x',-7.6,7.6,d.x);D.tr={s:r.s?1:0,l:ogN(r,'l',-40,40,0),e:r.e?1:0,m:r.m?1:0};D.cu={on:u.on===undefined?d.cu.on:u.on?1:0,t:Math.round(ogN(u,'t',0,3,d.cu.t)),l:Math.round(ogN(u,'l',0,2,d.cu.l)),s:u.s===undefined?d.cu.s:u.s?1:0,x:q(u.x,7.6,d.cu.x),y:q(u.y,4,d.cu.y)};
+ D.me=(Array.isArray(o.me)?o.me:[]).filter(m=>Array.isArray(m)&&(m[0]===0||m[0]===1)&&OSM[m[1]]).slice(0,8);D.aq=o.aq?1:0;D.ma=Math.round(ogN(o,'ma',0,2,0));D.mp=ogN(o,'mp',-4,4,0);D.mv=Math.round(ogN(o,'mv',0,9,6));return D};
+// en qué columna de la pantalla (cuadros desde el centro) está el instante t de la señal, o null si queda fuera
+const osPt=(o,R,T,t)=>{if(!T||!R)return null;const td=OST[o.t],p=T/td;let x=o.x+(t-((R.t0%T)+T)%T)/td;x-=Math.floor((x+7.6)/p)*p;return x<=7.6?x:null};
+/* ----- fila del panel que depende de la pestaña. C(): {L: [[clave, rótulo]…], cur(), go(k), lab} o null si no toca ----- */
+function mcCx(C,n=3){const row=mcRow('segs cxt'),B=[];row.setAttribute('role','group');for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>{const c=C();if(c&&c.L[i])c.go(c.L[i][0])};row.appendChild(b);B.push(b)}
+ MC.push(()=>{const c=C();row.style.visibility=c?'':'hidden';if(!c)return;row.setAttribute('aria-label',c.lab);const k=c.cur();B.forEach((b,i)=>{const q=c.L[i],d=q?'':'none';if(b.style.display!==d)b.style.display=d;if(!q)return;if(b._t!==q[1]){b._t=q[1];b.innerHTML=q[1]}const on=q[0]===k;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})});return row}
 /* ================= el montaje de la ficha ================= */
 // Generador, resistencia y condensador en serie, en la placa de inserción. El canal 1 ve la tensión del generador y el canal 2, la del segundo componente: la del condensador o, si se cambian de sitio, la de la resistencia
 const EXI={}; // salida de cada cable, en las medidas de su aparato
@@ -2209,10 +2256,7 @@ const pinta=()=>{if(!TR)return;TR.pt=AUGON&&S.o.run?ptx():null;OS.D.set({o:S.o,R
 let PAN_O=null; // el recuadro con la pantalla ampliada
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
-const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object';
-// los tics de una rueda no se amontonan por deprisa que se gire
-let tM=0;const tic=(v,r,p)=>{const t=performance.now();if(!HS_||t-tM<26)return;tM=t;SON.golpe('salto',{v,r,pos:p})},suena=q=>{if(!HS_)return;const p=()=>OS.cen();q==='muesca'?tic(.10,1.55,p):q==='rele'?SON.golpe('rele',{v:.34,r:1.05,pos:p}):SON.golpe('goma',{v:.30,r:1.5,pos:p})},suenaG=q=>{if(!HS_)return;const p=GE.g.position;q==='muesca'?tic(.09,1.35,p):(SON.golpe('goma',{v:.22,r:1.6,pos:p}),SON.golpe('pitido',{v:.05,r:.66,az:0,pos:p}))};
-const MO=osMandos(OS,{o:()=>S.o,E:()=>OSE,al:suena,cam:cambia,t0:osT(2e-6),t1:osT(.1)}),pintaG=()=>GE.D.set({g:S.g}),MG=gdMandos(GE,{g:()=>S.g,al:suenaG,cam(){pintaG();cambia()}});
+const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object',KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia()}),{MO,MG,DE,pintaG}=BAN;
 /* ================= cambiar R y C de sitio ================= */
 // Se sacan los dos de sus agujeros, se cruzan en el aire y se vuelven a meter: nada más se toca
 const CAM_B={on:false,t:0,u:0},XR=[(xN(0)+xN(1))/2,(xN(1)+xN(2))/2],ZH=PI.z('h');
@@ -2235,9 +2279,9 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],
 const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};
 function applyState(){CAM_B.on=false;CAM_B.u=S.p;pone(S.p);if(LK)caminos();pintaG();adq();mcSync();invalidate()}
 // a cámara lenta, una vuelta de la señal dura 6 s
-const TL=6;let fL=0;const ptx=()=>{const t=fL*SIG.T,o=S.o,td=OST[o.t];if(!OSE.per)return null;let x=o.x+(t-((TR.t0%SIG.T)+SIG.T)%SIG.T)/td;const p=SIG.T/td;while(x-p>=-7.6)x-=p;while(x<-7.6)x+=p;return x<=7.6?x:null};
+const TL=6;let fL=0;const ptx=()=>osPt(S.o,TR,OSE.per,fL*SIG.T);
 const VIS={q:null};
-function paso(dt){let mv=false;if(CAM_B.on){const z=S.p?1:0,d=z-CAM_B.u,q=dt/1.5;CAM_B.u=Math.abs(d)<=q?z:CAM_B.u+Math.sign(d)*q;pone(CAM_B.u);if(CAM_B.u===z){CAM_B.on=false;mete();caminos();cambia()}mv=true}
+function paso(dt){let mv=false;PAN_O.ver();if(CAM_B.on){const z=S.p?1:0,d=z-CAM_B.u,q=dt/1.5;CAM_B.u=Math.abs(d)<=q?z:CAM_B.u+Math.sign(d)*q;pone(CAM_B.u);if(CAM_B.u===z){CAM_B.on=false;mete();caminos();cambia()}mv=true}
  tA+=dt;if(AUGON&&SIG&&SIG.on&&!CAM_B.on){fL=(fL+dt/TL)%1;const c=iu(SIG,fL),k=c/2e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);carga(SIG.vc(fL));if(tA>.05){tA=0;S.o.run?adq():pinta()}mv=true}else{if(VIS.q){COP.anda(false,0);CORC.anda(false,0);carga(0);VIS.q=null;mv=true}if(tA>.19&&S.o.run){tA=0;adq();refresca()}}
  return mv?true:S.o.run?2:false}
 // las cargas de las armaduras, + en la que está a mayor potencial: de cerca, cinco signos en cada lado; de lejos, uno solo más grande
@@ -2248,34 +2292,16 @@ function carga(v){const m=Math.max(1e-6,S.g.a/2+Math.abs(S.g.o)),x=Math.min(1,Ma
  QS.forEach((l,i)=>l.forEach((p,j)=>{const on=(v>=0)===(i===j)?x:0;p[0].n(le?0:5*on);p[1].n(le?on:0);if(le)p[1].q.material.uniforms.uH.value=(PM()?15:17)/pm}))}carga(0);VIS.q=null;
 function augSync(){tA=1;if(!AUGON){TR&&(TR.pt=null);pinta()}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,970,1030)&&ok(x.c,9.2e-7,1.02e-6)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,c:x.c,g:x.g.map(Number),z:x.z.map(Number)};S=initState();S.p=s.p?1:0;S.tb=Math.round(f('tb',0,4,4));
- const g=s.g||{},o=s.o||{},n=(q,k,a,b,d)=>{const v=+q[k];return isFinite(v)?cl(v,a,b):d};S.g=Object.assign(gdIni(),{f:n(g,'f',.01,1.5e7,50),a:n(g,'a',0,20,2),o:n(g,'o',-9.99,9.99,0),d:n(g,'d',.1,99.9,50),w:Math.round(n(g,'w',0,2,1)),on:g.on===0?0:1,s:Math.round(n(g,'s',0,3,0))});
- const O=S.o;for(const i of[0,1]){const c=(o.c||[])[i]||{};O.c[i]={on:c.on===0?0:1,v:Math.round(n(c,'v',0,9,i?6:7)),p:n(c,'p',-4,4,i?-1.4:2.6),ac:Math.round(n(c,'ac',0,2,0)),inv:c.inv?1:0}}O.run=o.run===0?0:1;O.t=Math.round(n(o,'t',osT(2e-6),osT(.1),osT(1e-3)));O.x=n(o,'x',-7.6,7.6,-6);const r=o.tr||{},u=o.cu||{};O.tr={s:r.s?1:0,l:n(r,'l',-40,40,0),e:r.e?1:0,m:r.m?1:0};const q=(v,m,d)=>[0,1].map(i=>{const z=+(v||[])[i];return isFinite(z)?cl(z,-m,m):d[i]});O.cu={on:u.on===0?0:1,t:Math.round(n(u,'t',0,3,3)),l:Math.round(n(u,'l',0,2,1)),s:u.s?1:0,x:q(u.x,7.6,[-6,-3]),y:q(u.y,4,[1,-1])};
- O.me=(Array.isArray(o.me)?o.me:[]).filter(m=>Array.isArray(m)&&(m[0]===0||m[0]===1)&&OSM[m[1]]).slice(0,8);O.aq=o.aq?1:0;O.ma=Math.round(n(o,'ma',0,2,0));O.mp=n(o,'mp',-4,4,0);O.mv=Math.round(n(o,'mv',0,9,6))}
-/* ----- mandos del osciloscopio y del generador: las ruedas se giran arrastrándolas alrededor de su centro; una pulsación las pone a cero; las teclas se pulsan ----- */
-const TOC={p:null};
-// giro de una rueda de centro C (en la escena) y radio r: en pantalla, de muesca en muesca; f(n)
-const girar=(C,r,e,f)=>{const [cx,cy]=__app.scrP(C),b=__app.scrP(C.clone().add(V3(r,0,0))),R=Math.max(16,Math.hypot(b[0]-cx,b[1]-cy)*.75);let x=e.clientX-cx,y=e.clientY-cy,a=0;return {move(q){const X=q.clientX-cx,Y=q.clientY-cy,u=(x+X)/2,v=(y+Y)/2;a+=(u*(Y-y)-v*(X-x))/Math.max(u*u+v*v,R*R);x=X;y=Y;const n=Math.trunc(a/(15*DEG));if(n){a-=n*15*DEG;f(n)}}}};
-const KEYS={osc:{grab(h,e){TOC.p=h.point;const q=OS.en(h.point);return q&&q[0]==='k'?girar(OS.pt(q[2],q[3],.012),.0073,e,n=>MO.rueda(q[1],n)):null},tap(h){const q=OS.en(h.point);if(!q)return;q[0]==='k'?MO.cero(q[1]):q[0]==='b'?MO.pulsa(q[1]):q[0]==='s'?MO.menu(q[1]):0},dbl(){const q=TOC.p&&OS.en(TOC.p);return OS.vista(q&&q[0]==='p')}},
- gen:{grab(h,e){const q=GE.en(h.point);return q&&q[0]==='k'?girar(GE.pt(...GD.K,.016),.0112,e,n=>MG.rueda(n)):null},tap(h){const q=GE.en(h.point);if(!q)return;q[0]==='b'?MG.pulsa(q[1]):q[0]==='s'?MG.menu(q[1]):0},dbl:()=>GE.vista()},
- pla:{dbl:()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72]}};
-KEYS.com={tap(){setP(S.p?0:1)},dbl:KEYS.pla.dbl};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};
-tag(OS.B,'osc');tag(OS.R.B,'osc');tag(GE.B,'gen');tag(GE.R.B,'gen');tag(PLA.B,'pla');tag(PZR,'com');tag(PZC,'com');tag(BIF.B,'bif');
-// las piezas que se iluminan al usar los deslizadores
-const HLG={com:[PZR,PZC]};{const g=new THREE.CylinderGeometry(.0076,.0078,.0150,28).rotateX(Math.PI/2).translate(0,0,.0072),mk=(P,F,x,y,z,s)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(F,MX(x/1000,y/1000,z)));if(s)q.scale.setScalar(s);q.userData.noFit=true;q.visible=false;P.g.add(q);return [q]};for(const [k,x,y] of DO.K)HLG[k]=mk(OS,OS.F0,x,y,DO.zp);HLG.gen=mk(GE,GE.F0,...GD.K,GD.zp,1.55)}
+function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,970,1030)&&ok(x.c,9.2e-7,1.02e-6)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,c:x.c,g:x.g.map(Number),z:x.z.map(Number)};S=initState();S.p=s.p?1:0;S.tb=Math.round(f('tb',0,4,4));S.g=ogG(s.g,S.g);S.o=ogO(s.o,S.o)}
+// tocar R o C los cambia de sitio
+KEYS.pla={dbl:()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72]};KEYS.com={tap(){setP(S.p?0:1)},dbl:KEYS.pla.dbl};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};tag(PLA.B,'pla');tag(PZR,'com');tag(PZC,'com');tag(BIF.B,'bif');HLG.com=[PZR,PZC];
 /* ================= lectura: la pantalla, ampliada ================= */
 PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: arriba, el canal 1, la tensión del generador; abajo, el canal 2, la del componente que se mide'});
 /* ================= panel ================= */
 mcTabs([[0,'Medir <i>V</i><sub>C</sub>'],[1,'Medir <i>V</i><sub>R</sub>']],()=>S.p,setP,'Componente que mide el canal 2').classList.add('vcr');
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Cursores']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;mcSync()},'Mandos').classList.add('tbs');
-const co=v=>String(v).replace('.',','),FLI=[1,3.7],pF=v=>{const f=Math.pow(10,v),e=Math.pow(10,Math.floor(Math.log10(f)+1e-9)-1);return Math.round(f/e)*e},escC=i=>({l:()=>'Escala <b>'+osVx(S.o.c[i].v)+'</b>',n:'Voltios por división del canal '+(i+1),a:-9,b:0,s:1,f:1,g:()=>-S.o.c[i].v,w:v=>MO.rueda('v'+i,Math.round(v)+S.o.c[i].v),hl:'v'+i}),posC=i=>({l:()=>'Posición',n:'Posición vertical del canal '+(i+1),a:-4,b:4,s:.04,f:.04,g:()=>S.o.c[i].p,w:v=>{const n=Math.round((v-S.o.c[i].p)/.04);if(n)pasos('y'+i,n)},hl:'y'+i});
-// mueve una rueda tantos pasos de los finos, sin el acelerón de girarla deprisa
-const pasos=(k,n)=>{const s=Math.sign(n);let q=Math.abs(n);const o=S.o;if(k[0]==='y'){const i=+k[1];MO.nivel(i,()=>{o.c[i].p=cl(Math.round((o.c[i].p+n*.04)*25)/25,-4,4)})}else if(k==='hp')o.x=cl(Math.round((o.x+n*.04)*50)/50,-7.6,7.6);OS.gira(k,(OS.ka[k]||0)+s*Math.min(q,6)*15*DEG);suena('muesca',k);cambia()};
-const curC=j=>({l:()=>'Cursor '+'ab'[j],n:'Cursor '+'ab'[j],a:S.o.cu.t===1?-4:-7.6,b:S.o.cu.t===1?4:7.6,s:.02,f:.02,g:()=>(S.o.cu.t===1?S.o.cu.y:S.o.cu.x)[j],w:v=>{const u=S.o.cu,w=u.t===1?u.y:u.x;if(!u.on)u.on=1;u.l=j;const q=Math.round(v*50)/50;if(q!==w[j]){OS.gira('m',(OS.ka.m||0)+Math.sign(q-w[j])*15*DEG);w[j]=q;suena('muesca','m');cambia()}},hl:'m'});
-const DEF=[[{l:()=>'<i>f</i> = <b>'+co(+S.g.f.toPrecision(3))+' Hz</b>',n:'Frecuencia del generador',a:1,b:3.7,s:.01,f:.01,g:()=>Math.log10(cl(S.g.f,10,5000)),w:v=>{let f=pF(v);if(f===S.g.f){const e=Math.pow(10,Math.floor(Math.log10(f)+1e-9)-1);f+=Math.sign(v-Math.log10(S.g.f))*e}S.g.s=0;GE.gira(GE.a+Math.sign(f-S.g.f)*15*DEG);suenaG('muesca');MG.pon(0,cl(f,10,5000))},hl:'gen'},{l:()=>'Amplitud <b>'+co(+(S.g.a/2).toPrecision(3))+' V</b>',n:'Amplitud de la onda',a:.1,b:5,s:.1,f:.1,g:()=>S.g.a/2,w:v=>{S.g.s=1;GE.gira(GE.a+Math.sign(v-S.g.a/2)*15*DEG);suenaG('muesca');MG.pon(1,2*v)},hl:'gen'}],[escC(0),posC(0)],[escC(1),posC(1)],
- [{l:()=>'Escala <b>'+osTx(S.o.t)+'</b>',n:'Tiempo por división',a:-osT(.1),b:-osT(2e-6),s:1,f:1,g:()=>-S.o.t,w:v=>MO.rueda('hs',Math.round(v)+S.o.t),hl:'hs'},{l:()=>'Posición',n:'Posición horizontal',a:-7.6,b:7.6,s:.04,f:.04,g:()=>S.o.x,w:v=>{const n=Math.round((v-S.o.x)/.04);if(n)pasos('hp',n)},hl:'hp'}],[null,null]];
-for(const i of[0,1])mcSl(()=>S.tb===4?curC(i):DEF[S.tb][i]);
-mcActs([{h:()=>'<span class="lg">Ajuste automático</span><span class="sm">Auto</span>',on:()=>MO.pulsa('auto')},{go:true,h:()=>S.o.run?'<span>Parar<span class="lg"> la imagen</span></span>':'<span>Seguir<span class="lg"> midiendo</span></span>',on:()=>MO.pulsa('run')}]);
+const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.e(1),DE.p(1)],[DE.t,DE.x],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
+mcActs(BAN.act);
 const API={mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};
 /* ================= los sonidos de la práctica ================= */
 // El osciloscopio y el generador no hacen ruido por sí solos: suena lo que se toca. Cada muesca de una rueda, un tic; al pasar de mV a V o cambiar el acoplo, el relé de la entrada; las teclas de goma; el pitido del generador; y las patillas al salir de la placa y volver a entrar
