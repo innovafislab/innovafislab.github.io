@@ -338,5 +338,26 @@
    2790
   ],
   "corner": "TR"
+ },
+ "cua-ste": {
+  "file": "app-cua-stefan-boltzmann.html",
+  "h4": "Ley de Stefan-Boltzmann",
+  "name": "cua-stefan-boltzmann",
+  "lab": "cuantica",
+  "view": [
+   0.06,
+   0.44,
+   1.26,
+   0.02,
+   0.115,
+   -0.06
+  ],
+  "js": "__app.setP(1);__app.setK(6);for(let i=0;i<80;i++)__app.fis(.1);__app.lee();__app.luzL(true);__app.wSync();window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
