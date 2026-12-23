@@ -75,17 +75,17 @@ enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM};
 enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
-    int side,mode,flags,levels;
+    int side,mode,flags,levels,level;
     float opacity,bias,alphaTest,metal,rough;
     V base,emission;
-    float extra[4],uv[4],meniscus,eta;
+    float extra[4],uv[4],meniscus,eta,envGain;
     Img texture;
 } Surface;
 typedef struct {
-    int w,h,x0,x1,y0,y1,spot;
+    int w,h,x0,x1,y0,y1,spot,multi;
     float f,near,dark,power,dimming,edge,exposure,roomLight;
     V right,up,front,eye,key,bulb,paper,shine;
-    Img lab,flux;
+    Img lab,flux,metal;
     U32 *rgba,*table;
     float *z;
 } Frame;
@@ -103,15 +103,16 @@ API(clearLight) void clearLight(void){
     for(int i=0;i<SIDE*SIDE;i++)shadow[i]=0;
 }
 API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int y0,int x1,int y1,U32 *lab,int w,int h,
-                             U32 *field,int fw,int fh){
+                             U32 *field,int fw,int fh,U32 *metal){
     f.right=values(m);f.up=values(m+4);f.front=mul(values(m+8),-1);f.eye=values(m+12);
+    f.multi=m[38]!=0;
     f.w=m[16];f.h=m[17];f.f=m[18];f.near=m[19];f.exposure=m[20];f.power=m[21];
     f.bulb=values(m+22);f.dark=m[25];f.spot=m[26];f.dimming=m[27];
     f.key=unit(values(m+28));proj=mul(f.key,1/max(.01f,f.key.y));
     f.edge=max(.98f,norm(f.eye)*.57f);
     f.x0=x0;f.x1=x1;f.y0=y0;f.y1=y1;
     f.roomLight=m[31];f.paper=mul(values(m+32),255);f.shine=values(m+35);
-    f.lab=(Img){lab,w,h};f.flux=(Img){field,fw,fh};f.rgba=rgba;f.z=z;f.table=table;
+    f.metal=(Img){metal,96,192};f.lab=(Img){lab,w,h};f.flux=(Img){field,fw,fh};f.rgba=rgba;f.z=z;f.table=table;
 }
 // Coordenadas esféricas, en vueltas. Error inferior a un píxel en el
 // panorama de iluminación. La tabla y los instrumentos usan el mismo eje.
@@ -209,8 +210,16 @@ API(background) void background(int update){
     }
     for(int y=f.y0;y<f.y1;y++){
         int i=f.w*y+f.x0;
-        __builtin_memcpy(f.rgba+i,f.table+i,(f.x1-f.x0)*4);
-        __builtin_memset(f.z+i,0,(f.x1-f.x0)*4);
+        if(f.multi){
+            for(int x=f.x0;x<f.x1;x++,i++){
+                U32 *p=f.rgba+4*i;
+                p[0]=p[1]=p[2]=p[3]=f.table[i];
+            }
+            __builtin_memset(f.z+4*(f.w*y+f.x0),0,(f.x1-f.x0)*16);
+        }else{
+            __builtin_memcpy(f.rgba+i,f.table+i,(f.x1-f.x0)*4);
+            __builtin_memset(f.z+i,0,(f.x1-f.x0)*4);
+        }
     }
 }
 
@@ -232,6 +241,37 @@ static void silhouette(Vert a,Vert b,Vert c){
 
 static inline float gloss(float t,float spread){
     return sq(max(0,(t-1)/spread+1));
+}
+// Reflejo de la sala, filtrado para el acabado de la pieza. Las seis
+// caras se guardan juntas. Compresión por raíz cuadrada hasta 7 unidades
+// lineales. El mapa de 96 × 192 se obtiene del que se usa en WebGL.
+static inline V specular(V ray,int level) {
+    float x=absf(ray.x),y=absf(ray.y),z=absf(ray.z),u,v;
+    int side;
+    if(x>y&&x>z){
+        side=ray.x>0?0:3;
+        u=(side?-ray.z:ray.z)/x;v=ray.y/x;
+    }else if(z>y){
+        side=ray.z>0?2:5;
+        u=(side==2?-ray.x:ray.x)/z;v=ray.y/z;
+    }else{
+        side=ray.y>0?1:4;
+        y=max(1e-8f,y);u=-ray.x/y;v=(side==1?-ray.z:ray.z)/y;
+    }
+    int w=level?16:32;
+    int i=level?48*((level-1)%2):0;
+    int j=level?64+32*((level-1)/2):0;
+    i+=w*(side%3);j+=w*(side/3);
+    V c=rgb(sample(f.metal,i+(u+1)*(.5f*(w-1)),j+(v+1)*(.5f*(w-1))));
+    return mul(prod(c,c),7.f/(255*255));
+}
+static inline V highlight(V ray,V lamp,float spread){
+    float key=gloss(dot(ray,f.key),spread);
+    float right=gloss(dot(ray,vec(.724f,.634f,-.27f)),spread);
+    float back=gloss(dot(ray,vec(.29f,.42f,.86f)),spread);
+    V c=vec(1.38f*key+.52f*right+.24f*back,1.3f*key+.59f*right+.24f*back,1.18f*key+.63f*right+.24f*back);
+    if(f.power>0)c=madd(c,warm,f.power*4*gloss(dot(ray,lamp),.044f+spread*.5f));
+    return c;
 }
 static inline V reflection(V ray,V eye,float spec){
     V roomColor=mul(room(ray),.003921569f);
@@ -312,12 +352,25 @@ static inline V coat(V n,V view,V p,float ambient){
     float glossAmt=sq(1-rough);
     V c=diffuse;
     if(metal>.12f||rough<.54f||fresnel>.16f){
-        V sky=reflection(r,lamp,.017f+.38f*sq(rough));
-        float metalAmt=(.204f+.885f*glossAmt)*metal;
-        V spec=mul(sky,.032f*glossAmt+(.061f+.248f*glossAmt)*fresnel);
-        c=madd(diffuse,prod(display(base),prod(sky,sky)),metalAmt);
-        c=madd(c,diffuse,-metal*.936f);
-        c=add(c,spec);
+        if(f.metal.pix){
+            // Reflectividad de Schlick. En el acero la absorción reduce
+            // la base difusa. En plástico domina la reflexión rasante.
+            float scale=mat.envGain;
+            float spread=.006f+.28f*sq(rough);
+            V spec=specular(madd(r,n,sq(rough)*.36f),mat.level);
+            V L=add(mul(spec,scale),mul(highlight(r,lamp,spread),.34f+glossAmt));
+            V f0=mix(mul(white,.031f),base,metal);
+            V fr=mix(f0,white,(.24f+.76f*glossAmt)*fresnel);
+            V radiance=prod(fr,L);
+            c=add(mul(diffuse,1-.944f*metal),mul(radiance,.97f-.47f*sq(rough)));
+        }else{
+            V sky=reflection(r,lamp,.017f+.38f*sq(rough));
+            float metalAmt=(.204f+.885f*glossAmt)*metal;
+            V spec=mul(sky,.032f*glossAmt+(.061f+.248f*glossAmt)*fresnel);
+            c=madd(diffuse,prod(display(base),prod(sky,sky)),metalAmt);
+            c=madd(c,diffuse,-metal*.936f);
+            c=add(c,spec);
+        }
     }
     c=madd(mat.emission,c,ambient*f.exposure);
     // Compresión de luces altas con un hombro suave.
@@ -334,7 +387,9 @@ static void surface(float *m,U32 *pix,int w,int h,int levels){
     mat.base=values(m+16);mat.opacity=m[19];mat.mode=(int)m[20];mat.side=(int)m[21];
     mat.flags=(int)m[22];mat.rough=m[23];mat.metal=m[24];mat.emission=values(m+25);
     mat.alphaTest=m[28];mat.bias=m[29];
-    mat.meniscus=m[30];mat.eta=m[31];
+    mat.meniscus=m[30];mat.eta=m[31];mat.envGain=m[30];
+    float q=mat.rough;
+    mat.level=(int)min(7,max(0,q<.4f?.5f+(q-.115f)*10.526316f:3.5f+(q-.4f)*7.5f));
     for(int i=0;i<4;i++){mat.uv[i]=m[32+i];mat.extra[i]=m[36+i];}
     mat.texture=(Img){pix,w,h};mat.levels=levels;
     if(mat.mode==PRINT)mat.base=mul(display(mat.base),255);
@@ -463,8 +518,10 @@ static inline V capillary(int x,int y,float w,V film,float *alpha){
 static void triangle(Vert a,Vert b,Vert c){
     float det=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
     if((!mat.side&&det>=0)||(mat.side==1&&det<=0)||absf(det)<1.e-7f)return;
-    float minX=max(f.x0+.5f,min(a.x,min(b.x,c.x))),minY=max(f.y0+.5f,min(a.y,min(b.y,c.y)));
-    float maxX=min(f.x1-.5f,max(a.x,max(b.x,c.x))),maxY=min(f.y1-.5f,max(a.y,max(b.y,c.y)));
+    const int multi=f.multi;
+    const float offset=multi?.125f:0,band=offset*3;
+    float minX=max(f.x0+.5f,min(a.x,min(b.x,c.x))-band),minY=max(f.y0+.5f,min(a.y,min(b.y,c.y))-band);
+    float maxX=min(f.x1-.5f,max(a.x,max(b.x,c.x))+band),maxY=min(f.y1-.5f,max(a.y,max(b.y,c.y))+band);
     if(minX>maxX||minY>maxY)return;
     int x0=(int)__builtin_ceilf(minX-.5f),y0=(int)__builtin_ceilf(minY-.5f);
     int x1=(int)(maxX-.5f),y1=(int)(maxY-.5f);
@@ -474,6 +531,17 @@ static void triangle(Vert a,Vert b,Vert c){
     float vx=(a.y-b.y)*inv,vy=(b.x-a.x)*inv;
     Img tex=mip(a,b,c,absf(det));
     int flags=mat.flags;
+    // Cuatro muestras de cobertura en cuadrícula girada. El color y la
+    // textura se evalúan una sola vez en el centroide de la zona cubierta.
+    // El búfer Z sí conserva la profundidad de cada muestra, para que una
+    // raya fina tras vidrio siga visible incluso entre dos triángulos.
+    const float du=(ux+3*uy)*offset,eu=(3*ux-uy)*offset;
+    const float dv=(vx+3*vy)*offset,ev=(3*vx-vy)*offset;
+    const float ds=-du-dv,es=-eu-ev;
+    const float ru=max(absf(du),absf(eu));
+    const float rv=max(absf(dv),absf(ev));
+    const float rs=max(absf(ds),absf(es));
+    const float dz=(b.q-a.q)*du+(c.q-a.q)*dv,ez=(b.q-a.q)*eu+(c.q-a.q)*ev;
     // Las tapas, índices y mandos redondos tienen sectores muy estrechos.
     // Acotar cada fila antes de evaluar los atributos de sus fragmentos.
     int thin=(x1-x0)>11&&(x1-x0)*(y1-y0)>absf(det)*1.8f;
@@ -485,9 +553,9 @@ static void triangle(Vert a,Vert b,Vert c){
         int first=x0,last=x1;
         if(thin){
             float lo=0,hi=x1-x0;
-            if(ux>0)lo=max(lo,-p*pu);else if(ux<0)hi=min(hi,-p*pu);
-            if(vx>0)lo=max(lo,-q*pv);else if(vx<0)hi=min(hi,-q*pv);
-            if(wx>0)lo=max(lo,(p+q-1)*pw);else if(wx<0)hi=min(hi,(p+q-1)*pw);
+            if(ux>0)lo=max(lo,(-p-ru)*pu);else if(ux<0)hi=min(hi,(-p-ru)*pu);
+            if(vx>0)lo=max(lo,(-q-rv)*pv);else if(vx<0)hi=min(hi,(-q-rv)*pv);
+            if(wx>0)lo=max(lo,(p+q-1-rs)*pw);else if(wx<0)hi=min(hi,(p+q-1-rs)*pw);
             if(lo>hi+.0001f)continue;
             first=x0+(int)lo;last=x0+(int)max(0,hi);
         }
@@ -498,10 +566,32 @@ static void triangle(Vert a,Vert b,Vert c){
         for(int x=first;x<=last;x++,i++){
             p=(x+.5f-a.x)*ux+pt;q=(x+.5f-a.x)*vx+qt;
             float s=1-p-q;
-            if(p<0||q<0||s<0)continue;
-            float w=a.q*s+b.q*p+c.q*q;
-            float z=w+mat.bias;
-            if((flags&TEST)&&z<f.z[i])continue;
+            if(p < -ru||q < -rv||s < -rs)continue;
+            int k=multi?4*i:i;
+            int mask=15;
+            float w=a.q*s+b.q*p+c.q*q,z=w+mat.bias;
+            if(multi){
+                if(p<ru||q<rv||s<rs){
+                    mask=(p>=-du&&q>=-dv&&s>=-ds)
+                        |((p>=du&&q>=dv&&s>=ds)<<1)
+                        |((p>=-eu&&q>=-ev&&s>=-es)<<2)
+                        |((p>=eu&&q>=ev&&s>=es)<<3);
+                    if(!mask)continue;
+                }
+                if(flags&TEST){
+                    float *d=f.z+k;
+                    mask&=(z+dz>=d[0])|((z-dz>=d[1])<<1)|((z+ez>=d[2])<<2)|((z-ez>=d[3])<<3);
+                    if(!mask)continue;
+                }
+                if(mask!=15){
+                    float a0=(mask&1)-((mask>>1)&1),a1=((mask>>2)&1)-(mask>>3);
+                    float invN=1.f/__builtin_popcount(mask);
+                    p+=(a0*du+a1*eu)*invN;
+                    q+=(a0*dv+a1*ev)*invN;
+                    s=1-p-q;
+                    w+=(a0*dz+a1*ez)*invN;
+                }
+            }else if((flags&TEST)&&z<f.z[k])continue;
             float alpha=a.a*s+b.a*p+c.a*q;
             V col=vec(a.r*s+b.r*p+c.r*q,a.g*s+b.g*p+c.g*q,a.b*s+b.b*p+c.b*q);
             if(tex.pix){
@@ -523,8 +613,30 @@ static void triangle(Vert a,Vert b,Vert c){
             }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha);
             else if(flags&ROUGH)col=mul(col,1+.054f*noise(x,y));
             if(alpha<mat.alphaTest||alpha<.001f)continue;
-            if(flags&WRITE)f.z[i]=z;
-            cover(i,col,alpha);
+            if(!multi){
+                if(flags&WRITE)f.z[k]=z;
+                cover(k,col,alpha);
+            }else{
+                if(flags&WRITE){
+                    float *d=f.z+k;
+                    if(mask&1)d[0]=z+dz;
+                    if(mask&2)d[1]=z-dz;
+                    if(mask&4)d[2]=z+ez;
+                    if(mask&8)d[3]=z-ez;
+                }
+                if(alpha>.998f&&!(flags&ADD)){
+                    U32 o=pack(col),*d=f.rgba+k;
+                    if(mask&1)d[0]=o;
+                    if(mask&2)d[1]=o;
+                    if(mask&4)d[2]=o;
+                    if(mask&8)d[3]=o;
+                }else{
+                    if(mask&1)cover(k,col,alpha);
+                    if(mask&2)cover(k+1,col,alpha);
+                    if(mask&4)cover(k+2,col,alpha);
+                    if(mask&8)cover(k+3,col,alpha);
+                }
+            }
         }
     }
 }
@@ -561,11 +673,12 @@ API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
     float *pos,float *normal,float *uv,U8 *ao,float *heat,void *index,int bytes,
     U32 *pix,int w,int h,int levels){
     surface(m,pix,w,h,levels);
-    vertices(v,count,pos,normal,uv,ao,heat,pass);
+    // 0 = escena, 1 = silueta, 2 = misma proyección de la escena.
+    if(pass!=2)vertices(v,count,pos,normal,uv,ao,heat,pass);
     for(int i=start;i+2<end;i+=3){
         int a=indexOf(index,bytes,i),b=indexOf(index,bytes,i+1),c=indexOf(index,bytes,i+2);
         if((U32)a>=(U32)count||(U32)b>=(U32)count||(U32)c>=(U32)count)continue;
-        if(pass)silhouette(v[a],v[b],v[c]);
+        if(pass==1)silhouette(v[a],v[b],v[c]);
         else if(v[a].q&&v[b].q&&v[c].q)triangle(v[a],v[b],v[c]);
         else clipped(v[a],v[b],v[c]);
     }
@@ -577,6 +690,19 @@ static inline int luma(U32 t){
     return ((t&255)+((t>>7)&510)+((t>>16)&255))>>2;
 }
 API(finish) void finish(U32 *out){
+    if(f.multi){
+        const unsigned rb=0x00ff00ffu;
+        for(int y=f.y0;y<f.y1;y++){
+            int i=y*f.w+f.x0;
+            for(int x=f.x0;x<f.x1;x++,i++){
+                const U32 *t=f.rgba+4*i;
+                U32 a=(t[0]&rb)+(t[1]&rb)+(t[2]&rb)+(t[3]&rb);
+                U32 b=((t[0]>>8)&rb)+((t[1]>>8)&rb)+((t[2]>>8)&rb)+((t[3]>>8)&rb);
+                out[i]=((a+0x20002u)>>2&rb)|(((b+0x20002u)>>2&rb)<<8);
+            }
+        }
+        return;
+    }
     for(int y=f.y0;y<f.y1;y++){
         int i=y*f.w+f.x0;
         for(int x=f.x0;x<f.x1;x++,i++){

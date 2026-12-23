@@ -113,8 +113,9 @@ code{font:inherit;font-weight:600}
 #guide ul,#guide ol{padding-left:1.35em}
 #guide li::marker{font-weight:600;color:var(--action)}
 #guide .note{font-size:.89em}
-.formula{text-align:center;font-family:Cambria,Georgia,serif;font-size:1.04em;margin-block:10px;overflow-x:auto;overflow-y:hidden;line-height:1.5}
-.formula .katex-display{margin:.15em 0;font-size:.95em}
+.formula{text-align:center;font-family:Cambria,Georgia,serif;font-size:clamp(.9em,4.76vw,1.04em);margin-block:3px;padding-block:7px;overflow-x:auto;overflow-y:hidden;line-height:1.5}
+.formula .katex-display{margin:.15em 0;font-size:.95em;min-width:max-content}
+@media(max-width:350px){#book .formula .katex-display{font-size:.89em}}
 .note,.subtle{font-size:.94em;color:var(--mute)}
 .notice{font-size:.94em;color:var(--warn)}
 .guide-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}

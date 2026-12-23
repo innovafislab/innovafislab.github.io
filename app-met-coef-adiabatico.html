@@ -1,5 +1,8 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script id="thm">(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch(e){}})()</script>
+<link rel="preload" href="lib/three/r128/three.min.js" as="script">
+<link rel="preload" href="lib/meteo/luz.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="lib/meteo/oscilador-luz.png" as="image">
 <title>Coeficiente adiabático de los gases · INNOVA-FIS-LAB</title>
 <script>
 const flEnglish=document.documentElement.lang==='en',flText=(es,en)=>flEnglish?en:es;
@@ -343,7 +346,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p class="note"><a target="_blank" rel="noopener" href="https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/04/04368-00/0436800E.PDF" data-en="Gas oscillator · PHYWE 04368.00">Oscilador de gas · PHYWE 04368.00</a><br>INNOVA-FIS-LAB · Universidad Rey Juan Carlos<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
-<script src="lib/meteo/estudio.js?v=5"></script>
+<script src="lib/meteo/estudio.js?v=6"></script>
 <script src="lib/meteo/vidrieria.js"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
@@ -372,15 +375,16 @@ if(flEnglish){
 async function iniciarApp(cargar){
 "use strict";
 const $=s=>document.querySelector(s);
-const box=$('#v3'),cv=$('#cv');
+const box=$('#v3');let cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 
 /* ================= renderizador, escena y luces ================= */
 /* Materiales y luz del banco. El atlas incluye los reflejos difusos y especulares a varias rugosidades. */
-const R3=MeteoStudio.renderer(THREE,cv,true)||
+const R3=MeteoStudio.renderer(THREE,cv,true,el=>{cv=el})||
  await MeteoStudio.software?.(THREE,cv,()=>{},()=>{})?.ready||null;
 let flat=null;
 if(R3){
+MeteoStudio.graphics?.(R3,fn=>{sesPut();fn()});
 R3.outputEncoding=THREE.sRGBEncoding;
 R3.toneMapping=THREE.ACESFilmicToneMapping;
 R3.toneMappingExposure=1.055;
@@ -1933,7 +1937,7 @@ $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#d
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
 $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();delete LAB.index;delete LAB.height;MEAS.reset();resetControls();applyState();setAug(false)};
-try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
+
 // Medida antes del montaje. En esta vista se interrumpen juntos
 // el movimiento del cilindro, el cronómetro y el contador.
 const MEAS=MeteoCalibre({
@@ -2035,8 +2039,26 @@ function mcSync(){
  assist.checked=gate.assist;
  assist.disabled=!!(S.run||S.auto)
 }
+let waitingForMath=false;
+function guideMath(){
+ if(!sitioDePracticas||waitingForMath)return;
+ const pending=document.querySelectorAll('.eq[data-tex]');
+ if(!pending.length)return;
+ if(!window.katex){
+  waitingForMath=true;
+  cargar('lib/katex/0.16.9/katex.min.js').then(()=>{
+   waitingForMath=false;if(window.katex)guideMath()
+  },()=>{waitingForMath=false});
+  return
+ }
+ for(const node of pending){
+  katex.render(node.dataset.tex,node,{displayMode:true,throwOnError:false,trust:false});
+  node.removeAttribute('data-tex')
+ }
+}
 function guideButton(){
  const mobile=PM(),shown=mobile?document.body.classList.contains('guide'):!document.body.classList.contains('noside');
+ if(shown)guideMath();
  const b=$('#gbtn');
  b.setAttribute('aria-controls','side');b.setAttribute('aria-expanded',String(shown));
  b.innerHTML='<span>'+(shown?flText('Ocultar','Hide'):flText('Mostrar','Show'))+' </span>'+flText('guía','guide');
@@ -2073,7 +2095,6 @@ window.__fl={flat,gate,setHeight,resetGate,setMode,R3,CAM,LAYS,applyLayout,refit
 async function arrancar(){
  function cargar(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.onload=resolve;el.onerror=reject;el.src=src;document.head.appendChild(el)})}
  if(sitioDePracticas){
-  cargar('lib/katex/0.16.9/katex.min.js').then(()=>{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}).catch(()=>{});
   recursoWeb('script',{'data-goatcounter':'https://innovafislab.goatcounter.com/count',async:'',src:'https://gc.zgo.at/count.js'});
  }
  if(!window.THREE)await cargar('lib/three/r128/three.min.js');
