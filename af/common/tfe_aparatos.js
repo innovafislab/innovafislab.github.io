@@ -57,11 +57,20 @@ function polimG(par,pos,id,PD=PGD){const {W,H,D,th}=PG,r=.0070,y0=r-r*Math.cos(t
  {const a=V3(0,.1180,-D-.0006).applyMatrix4(T),dz=.0320,b=V3(0,.0016,a.z-dz),v=b.clone().sub(a),L=v.length();v.normalize();const X=V3(1,0,0),m=new THREE.Matrix4().makeBasis(X,v.clone().negate(),V3().crossVectors(X,v.clone().negate())).setPosition(a.clone().add(b).multiplyScalar(.5));B.add(rbox(.0480,L,.0030,.0012,.014),PGM.fun,m).add(rbox(.0540,.0070,.0060,.0020,.01),PGM.fun,MX(0,a.y,a.z+.0006,-th))}
  B.done();O.d=dispMesh(par,.0560,.0280,dispMat(PD.t),mul(T,MX(0,PG.ly,.00245)));O.d.userData.noFit=true;O.J=j=>mul(T,MX(PG.jx[j],PG.jy,.0029));return O}
 
+// botón redondo y hembrilla como los de phy.js y lib_b.js, con menos caras: para los frentes que llevan muchos
+const G_BTL=[lathe([[.0062,0],[.0062,.0012],[.0052,.0012]],.0004,22,{fs:2}),lathe([[.0052,0],[.0052,.0062],[0,.0062]],.0009,22,{fs:3})],botonL=(B,m)=>B.add(G_BTL[0],M.gry,mul(m,AZ)).add(G_BTL[1],M.wht,mul(m,AZ)),
+ G_SKL=lathe([[.0064,0],[.0062,.0009],[.0050,.0018],[.0021,.0018],[.0021,-.0010]],.0004,20,{fs:1}),G_HOL=lathe([[.0022,.0002],[0,.0002]],.0001,10),sockL=(B,m,mt)=>B.add(G_SKL,mt,mul(m,AZ)).add(G_HOL,M.blk2,mul(m,AZ)),
+ G_LDL=lathe([[.0012,0],[.0012,.0012],[0,.0014]],.0004,10,{fs:1}),ledL=(B,m,mt)=>B.add(G_LDL,mt,mul(m,AZ));
+/* ----- el trípode azul de phy.js (tripode), igual por fuera y con la tercera parte de caras ----- */
+const G_BRL=(()=>{const g=rbox(.108,.0230,.0280,.0058,.018,3),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/.108+.5,k=1.04-.30*u+.42*Math.pow(1-u,7)+.16*Math.pow(u,9);p.setZ(i,p.getZ(i)*k);p.setY(i,p.getY(i)*(1-.10*u+.10*Math.pow(1-u,6)))}g.computeVertexNormals();return suave(g)})();
+function tripodeL(B,x,z,a=0,L=.112){B.push(MX(x,0,z));B.add(lathe([[0,.0060],[.0270,.0060],[.0270,.0330],[.0250,.0350],[0,.0350]],.0024,40),MP.azu).add(ring(.0062,.0085,.0345,.0358,.0004,24),MP.azu);
+ for(let i=0;i<3;i++){B.push(MX(0,0,0,0,a+i*2*Math.PI/3));B.add(G_BRL,MP.azu,MX(.0580,.0205,0)).add(lathe([[0,.0006],[.0155,.0006],[.0165,.0030],[.0165,.0330],[.0140,.0352],[0,.0352]],.0018,32),MP.azu,MX(L,0,0)).add(cyl(.0130,.0001,.0012,.0004,20),M.gom,MX(L,0,0));B.pop()}B.pop();return B}
+
 /* ----- toma de corriente en el propio mueble, detrás de la mesa, y el cable de red que llega a ella ----- */
 // [x, y]: el centro de las dos tomas. enchufeM(n) dibuja las tomas, con n clavijas puestas; redM(B, m, P, r, s): cable desde la entrada m del aparato, por los puntos P [x, z], hasta la toma de la izquierda (s = −1) o la de la derecha (s = 1)
 const ENCH=[-.150,-.150];
 function enchufeM(n=1){const B=new Body(SC),z=SCN.tbl.z0+.0280,[x,y]=ENCH,w=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'}),q=(X,Z)=>MX(X,y,z-Z,0,Math.PI);for(const s of[-1,1]){const X=x+s*.0360;B.add(rbox(.0700,.0800,.0090,.0030,.01,3),w,q(X,.0045)).add(ring(.0195,.0228,0,.0030,.0006,40),w,mul(q(X,.0088),AZ)).add(cyl(.0195,-.004,.0004,.0001,36),w,mul(q(X,.0088),AZ));if(s>0&&n<2)for(const a of[-1,1])B.add(cyl(.0024,0,.0004,.0001,14),M.blk2,mul(q(X+a*.0095,.0093),AZ)).add(rbox(.0050,.0030,.0020,.0004,.01),M.nik,mul(q(X,.0096),MX(0,a*.0185,0)))}
- for(const s of n>1?[-1,1]:[-1])B.add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(x+s*.0360,.0094),AZ)).add(cyl(.0055,0,.0200,.0012,20),M.pla,MX(x+s*.0360,y+.0120,z-.0200));B.done();return B}
+ for(const s of n>1?[-1,1]:[-1])B.add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(x+s*.0360,.0094),AZ)).add(cyl(.0055,0,.0200,.0012,20),M.pla,MX(x+s*.0360,y+.0120,z-.0200));B.done();ATRAS.push(B.g);return B}
 const redM=(B,m,P,r=.0032,s=-1)=>{const z0=SCN.tbl.z0,xe=ENCH[0]+s*.0360,ye=ENCH[1]+.0300,ze=z0+.0080,e=(x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(B,m);cableAt(B,[e(0,0,.0380),e(0,-.0006,.0460),e(0,-.0300,.0560),...P.map(q=>[q[0],q[2]??r+.0002,q[1]]),[xe-.0010,.0010,z0-.0050],[xe,-.0200,z0-.0110],[xe,-.0700,z0-.0040],[xe,ye+.0240,ze],[xe,ye,ze],[xe,ye-.0100,ze]],M.cab,r)};
 
 /* ----- metal torneado: surcos finos alrededor del eje y en la pared y en círculos en las caras, con el brillo estirado por ellos. to: color de las zonas empañadas; o.pie: se apoya en la mesa por y = 0, y ahí abajo refleja su propia sombra ----- */

@@ -18,13 +18,13 @@ const GB=new THREE.Group();SC.add(GB);const BOT=new Body(GB),RBO=.1095,YA=.0360,
 // cuello que sale de la pared, con su acuerdo: R, radio; f, lo que abre al llegar a la pared; z1, dónde acaba
 const cuello=(R,f,z1,n=46)=>{const P=[],N=[],I=[],U=[],K=[[R+f,0,0],[R+f*.45,f*.16,.35],[R+f*.12,f*.5,.75],[R,f,1],[R,-1,1]],m=K.length;for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,c=Math.cos(t),s=Math.sin(t);K.forEach(([r,h,q],j)=>{const x=r*c,w=Math.sqrt(RBO*RBO-x*x);P.push(x,YA+r*s,h<0?z1:w+h);const v=V3((1-q)*x/RBO+q*c,q*s,(1-q)*w/RBO).normalize();N.push(v.x,v.y,v.z);U.push(i/n,j/(m-1))})}
  for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,b,b+1,a+1)}return geo(P,N,I,U)};
-{const F=lathe([[0,.0032],[.0640,.0022],[.0965,.0004],[.1070,.0040],[RBO,.0150],[RBO,.2380],[.1010,.2570],[.0372,.3215],[.0305,.3330],[.0305,.3590],[.0362,.3660],[.0362,.3735],[.0282,.3745]],.0090,112,{cell:.016}),
-  D=lathe([[0,.0066],[.0640,.0060],[.0960,.0060],[.1040,.0100],[.1063,.0190],[.1063,.2370],[.0985,.2540],[.0346,.3190],[.0266,.3330],[.0270,.3745]],.0080,96,{cell:.016}),
+{const F=lathe([[0,.0032],[.0640,.0022],[.0965,.0004],[.1070,.0040],[RBO,.0150],[RBO,.2380],[.1010,.2570],[.0372,.3215],[.0305,.3330],[.0305,.3590],[.0362,.3660],[.0362,.3735],[.0282,.3745]],.0090,88,{cell:.06}),
+  D=lathe([[0,.0066],[.0640,.0060],[.0960,.0060],[.1040,.0100],[.1063,.0190],[.1063,.2370],[.0985,.2540],[.0346,.3190],[.0266,.3330],[.0270,.3745]],.0080,80,{cell:.06}),
   L=lathe([[.0184,.1402],[.0216,.1398],[.0244,.1418],[.0244,.1452],[.0218,.1472],[.0184,.1472]],.0012,46,{cl:true}).applyMatrix4(TZ(0,YA,0)),
   B=lathe([[.0282,.3732],[.0340,.3732],[.0352,.3745],[.0340,.3752],[.0290,.3752]],.0005,64,{cl:true});
  const S=juntaG([F,cuello(.0216,.0060,.1420)]);
  wetMesh(GB,S,GLV({a:.010,e:.60,p:2.7,k:.75,side:THREE.BackSide}),0);
- wetMesh(GB,juntaG([D,cuello(.0184,.0010,.1460)]),GLV({a:.006,e:.52,p:3.2,k:.45,side:THREE.DoubleSide}),1);
+ wetMesh(GB,juntaG([D,cuello(.0184,.0010,.1460)]),GLV({a:.006,e:.60,p:3.0,k:.55}),1);
  wetMesh(GB,S,GLV({a:.014,e:.82,p:2.7,k:1.1}),6);
  VID(GB,juntaG([L,B]),7)}
 // lo impreso en el vidrio: el volumen y el recuadro mate para escribir
@@ -36,15 +36,15 @@ const YE=YA-.0034,XEL=.0085,ZEL=[-.0420,.0130],ZBO=.1800; // altura; separación
 [-1,1].forEach((s,i)=>{const m=TZ(s*XEL,YE,0),z=ZEL[i];BOT.add(cyl(.0020,z,.1660,.0005,18,{cell:.03}),M.nik,m).add(cyl(.0041,z-.0030,z+.0080,.0008,22),M.nik,m).add(cyl(.0015,.0030,.0085,.0003,14,{cell:.0008}),M.bra,MX(s*XEL,YE,z+.0025)).add(lathe([[0,.0075],[.0036,.0075],[.0036,.0112],[.0028,.0120],[0,.0120]],.0004,30,{mod:KN(14,.06),r0:.0034}),M.bra,MX(s*XEL,YE,z+.0025));
  BOT.add(lathe([[0,.1586],[.0052,.1586],[.0057,.1600],[.0057,ZBO-.0010],[.0052,ZBO],[0,ZBO]],.0005,28),M.pla,m);sockAt(BOT,MX(s*XEL,YE,ZBO-.0010),M.pla)});
 const FIL=(()=>{const a=V3(-XEL,YE+.0060,ZEL[0]+.0025),b=V3(XEL,YE+.0060,ZEL[1]+.0025),v=b.clone().sub(a),L=v.length(),T=v.clone().normalize(),W=V3(0,1,0).cross(T).normalize(),H=T.clone().cross(W),n=18,N=n*14,P=[];for(let i=0;i<=N;i++){const u=i/N,k=sst(0,.06,u)*(1-sst(.94,1,u)),f=u*n*2*Math.PI,c=a.clone().addScaledVector(v,u);c.y-=.0060*4*u*(1-u)*(.8+.2*k);c.addScaledVector(W,.0034*k*Math.cos(f)).addScaledVector(H,.0034*k*Math.sin(f)-.0034*k*.2);P.push(c)}return new THREE.CatmullRomCurve3(P,false,'centripetal')})();
-BOT.add(new THREE.TubeGeometry(FIL,560,.00017,5,false),GS.hil);
+BOT.add(new THREE.TubeGeometry(FIL,270,.00017,4,false),GS.hil);
 /* ----- grifo de paso del tapón de abajo, siempre cerrado: por él se cambia el gas ----- */
 {const y=YA+.0132,z=.1790,T=[lathe([[0,.1500],[.0032,.1500],[.0032,.1735],[0,.1735]],.0004,18,{cell:.02}).applyMatrix4(TZ(0,y,0)),lathe([[.0014,.1845],[.0032,.1845],[.0032,.1990],[.0037,.2000],[.0032,.2010],[.0032,.2060],[.0036,.2070],[.0026,.2100],[.0014,.2100]],.0004,18,{cl:true}).applyMatrix4(TZ(0,y,0)),
   lathe([[0,-.0088],[.0056,-.0088],[.0064,-.0076],[.0064,.0074],[.0070,.0086],[0,.0086]],.0006,26).applyMatrix4(MX(0,y,z)),lathe([[0,.0080],[.0044,.0080],[.0036,.0120],[0,.0120]],.0005,22).applyMatrix4(MX(0,y,z)),rbox(.0190,.0120,.0042,.0020,.006,3).applyMatrix4(MX(0,y+.0172,z,0,.5))];
  VID(GB,juntaG(T),9)}
 /* ----- llave de tres vías, en el tapón de arriba. Los brazos van según x: por el derecho, la manguera del manómetro; el izquierdo da al aire. El macho gira alrededor de z ----- */
 const GK=new THREE.Group();GB.add(GK);GK.position.y=YK;const LAR=.0600;
-{const X=(r,ri,a,b,q)=>lathe([[ri,a],[r,a],[r,b-.0016],[r+q,b-.0008],[r,b],[ri,b]],.0004,24,{cl:true,cell:.02}),R=MX(0,0,0,0,0,-Math.PI/2),L=MX(0,0,0,0,0,Math.PI/2),
-  F=[X(.0040,.0020,.0095,LAR,.0004).applyMatrix4(R),X(.0040,.0020,.0095,LAR,.0004).applyMatrix4(L),lathe([[.0021,-.0790],[.0042,-.0790],[.0042,-.0094],[.0021,-.0094]],.0004,24,{cl:true,cell:.02}),lathe([[.0076,-.0150],[.0106,-.0150],[.0114,-.0138],[.0106,-.0122],[.0102,-.0105],[.0104,.0105],[.0108,.0122],[.0117,.0138],[.0109,.0150],[.0080,.0150]],.0008,42).applyMatrix4(AZ)];
+{const X=(r,ri,a,b,q)=>lathe([[ri,a],[r,a],[r,b-.0016],[r+q,b-.0008],[r,b],[ri,b]],.0004,18,{cl:true,cell:.06}),R=MX(0,0,0,0,0,-Math.PI/2),L=MX(0,0,0,0,0,Math.PI/2),
+  F=[X(.0040,.0020,.0095,LAR,.0004).applyMatrix4(R),X(.0040,.0020,.0095,LAR,.0004).applyMatrix4(L),lathe([[.0021,-.0790],[.0042,-.0790],[.0042,-.0094],[.0021,-.0094]],.0004,18,{cl:true,cell:.06}),lathe([[.0076,-.0150],[.0106,-.0150],[.0114,-.0138],[.0106,-.0122],[.0102,-.0105],[.0104,.0105],[.0108,.0122],[.0117,.0138],[.0109,.0150],[.0080,.0150]],.0008,32,{cell:.03}).applyMatrix4(AZ)];
  const S=juntaG(F);wetMesh(GK,S,GLV({a:.012,e:.70,p:2.1,k:.8,side:THREE.BackSide}),4);wetMesh(GK,S,GLV({a:.020,e:.86,p:1.9,k:1.15}),9)}
 const GKY=new THREE.Group();GK.add(GKY);
 {// macho de vidrio esmerilado, con la palanca plana; aro de goma que lo sujeta por detrás
@@ -58,7 +58,7 @@ BOT.done();
 // Bloque de metacrilato de 250 × 101 × 30 mm. A la izquierda, el depósito de aceite; de él sale el tubo, que sube 9,9°: 1 hPa son 68 mm de tubo. Origen: el eje del trípode, en la mesa
 const GM=new THREE.Group();SC.add(GM);const MAN=new Body(GM),MW=.250,MH=.1010,MD=.030,YPL=.1320,TI=9.9*DEG,HPA=.068027,XBU=-.0975,RBU=.0200,YBU=YPL+.0310,YL0=YBU+.0010,X0=-.0650,SF=.1716,RT=.0020,XNR=.1070;
 const TUB=mul(MX(X0,YL0,0,0,0,TI)),UT=V3(Math.cos(TI),Math.sin(TI),0),enT=(s,v=0,z=0)=>V3(s,v,z).applyMatrix4(TUB); // s: metros desde el cero, a lo largo del tubo
-const GTR=new THREE.Group();GM.add(GTR);GTR.position.z=-.0040;{const B=new Body(GTR);tripode(B,0,0,Math.PI/2);B.done()}rodV(MAN,0,-.0040,.0240,YPL-.0300,.0050,MP.cro);
+const GTR=new THREE.Group();GM.add(GTR);GTR.position.z=-.0040;{const B=new Body(GTR);tripodeL(B,0,0,Math.PI/2);B.done()}rodV(MAN,0,-.0040,.0240,YPL-.0300,.0050,MP.cro);
 {// soporte de chapa negra: repisa, frente con la ventanilla del alcance, el pomo que fija la inclinación y el tornillo del otro lado
  const y0=YPL-.0520,z0=.0085,ho=(x,y,r)=>{const c=new THREE.Path();c.absarc(mm(x),mm(y),mm(r),0,2*Math.PI,true);return c},ran=new THREE.Path();ran.moveTo(mm(60),mm(8));ran.lineTo(mm(60),mm(20));ran.absarc(mm(63.2),mm(20),mm(3.2),Math.PI,0,true);ran.lineTo(mm(66.4),mm(8));ran.absarc(mm(63.2),mm(8),mm(3.2),0,-Math.PI,true);
  const f=[[-76,0],[76,0],[79,3],[79,51.6],[-79,51.6],[-79,3]];MAN.add(sheet(f,.0026,.0004,[ho(31,19,8.6),ho(44.5,34.5,6.6),ran]),M.las,MX(0,y0,z0)).add(rbox(.1580,.0026,.0270,.0006,.012),M.las,MX(0,YPL-.0015,-.0030)).add(rbox(.0240,.0310,.0194,.0016,.01),MP.pas,MX(0,YPL-.0178,-.0009));
@@ -66,13 +66,12 @@ const GTR=new THREE.Group();GM.add(GTR);GTR.position.z=-.0040;{const B=new Body(
  MAN.add(lathe([[0,.0026],[.0062,.0026],[.0100,.0034],[.0106,.0044],[.0106,.0120],[.0098,.0130],[0,.0130]],.0006,56,{mod:KN(26,.05),r0:.0103}),M.gry,TZ(.0632,y0+.0305,z0));tornC(MAN,TZ(-.0690,y0+.0360,z0+.0026),.0052,'ran',M.nik,.6);
  for(const x of[-.0500,.0500])MAN.add(cyl(.0021,YPL-.0030,YPL+.0150,.0005,16),M.nik,MX(x,0,0)).add(cyl(.0042,YPL-.0062,YPL-.0028,.0006,20),M.nik,MX(x,0,0))}
 // bloque: caras, cantos y lo que va dentro
-wetMesh(GM,rbox(MW,MH,MD,.0012,.05,1),GLV({a:.006,e:.40,p:2.0,k:.6,col:'#c9dfe8',side:THREE.BackSide}),0).position.set(0,YPL+MH/2,0);
 wetMesh(GM,rbox(MW,MH,MD,.0012,.05,1),GLV({a:.008,e:.42,p:2.0,k:.85,col:'#c9dfe8'}),11).position.set(0,YPL+MH/2,0);
 edgeBox(GM,MW-.0010,MH-.0010,MD-.0010,[0,YPL+MH/2,0],GLV({a:.16,e:.95,p:.8,k:1.2,col:'#b8ced6'}),.0010,10);
 {// depósito y conductos taladrados en el bloque
  const c=[lathe([[RBU,-.0100],[RBU,.0100]],.0001,56,{cell:.05}).applyMatrix4(TZ(XBU,YBU,0)),lathe([[.0026,YBU+.0190],[.0026,YPL+MH-.0100]],.0001,20,{cell:.06}).applyMatrix4(MX(XBU,0,0)),lathe([[.0027,-.0132],[.0027,SF]],.0001,24,{cell:.06}).applyMatrix4(mul(TUB,AXX)),lathe([[.0026,YL0+SF*Math.sin(TI)-.0010],[.0026,YPL+MH-.0100]],.0001,20,{cell:.06}).applyMatrix4(MX(XNR,0,0))],S=juntaG(c);
  wetMesh(GM,S,GLV({a:.010,e:.62,p:1.7,k:.5,col:'#b9d2dc',side:THREE.BackSide}),1);wetMesh(GM,S,GLV({a:.010,e:.75,p:1.7,k:.95,col:'#b9d2dc'}),8);
- wetMesh(GM,juntaG([-.0100,.0100].map(z=>new THREE.TorusGeometry(RBU,.00045,8,60).translate(XBU,YBU,z))),VMZ({col:'#9fbfcd'}),7)}
+ wetMesh(GM,juntaG([-.0100,.0100].map(z=>new THREE.TorusGeometry(RBU,.00045,6,48).translate(XBU,YBU,z))),VMZ({col:'#9fbfcd'}),7)}
 // nivel de burbuja
 {const x=-.0400,y=YPL+MH-.0190;MAN.add(rbox(.0480,.0260,.0150,.0010,.008),GS.niv,MX(x,y,-.0030)).add(rbox(.0300,.0100,.0006,.0002,.01),mat('#c9c08a',.45,0,{id:'nvh'}),MX(x,y,.0046));const v=lathe([[0,-.0130],[.0034,-.0130],[.0038,-.0110],[.0040,0],[.0038,.0110],[.0034,.0130],[0,.0130]],.0012,24).applyMatrix4(mul(MX(x,y,.0072),AXX));MAN.add(lathe([[0,-.0120],[.0028,-.0120],[.0032,0],[.0028,.0120],[0,.0120]],.0010,20),mat('#c6d84a',.12,0,{id:'nvl'}),mul(MX(x,y,.0072),AXX));
  wetMesh(GM,v,GLV({a:.02,e:.7,p:1.9}),12)}
@@ -93,7 +92,7 @@ rotulo(MAN,.0150,.0070,20,(x,w,h)=>{x.fillStyle='#16181b';TXT(x,'hPa',w/2,5.0,4.
 MAN.done();
 /* ----- el aceite: rojo, en el depósito y en el tubo. uLv: altura a la que llega en el depósito ----- */
 const uLv={value:YL0},ACE=mat('#8f0b10',.10,0,{id:'ace',nocast:true,uniforms:{uLv},dust:0,head:'uniform float uLv;',vhead:'',frag:'if(vOP.y>uLv)discard;{vec2 u=vOP.xy-vec2('+XBU.toFixed(5)+','+YBU.toFixed(5)+');float q=length(u)/'+RBU.toFixed(5)+',d=(uLv-vOP.y);diffuseColor.rgb*=mix(1.12,.50,smoothstep(.45,1.,q))*mix(1.,.72,smoothstep(0.,.018,d))*(1.+.55*(1.-smoothstep(0.,.0011,d)));}'}),AC2=mat('#8f0b10',.08,0,{id:'ac2',nocast:true,dust:0});
-{const B=new Body(GM);B.add(lathe([[0,-.0094],[RBU-.0006,-.0094],[RBU-.0006,.0094],[0,.0094]],.0003,60,{cell:.004}),ACE,TZ(XBU,YBU,0));B.done()}
+{const B=new Body(GM);B.add(lathe([[0,-.0094],[RBU-.0006,-.0094],[RBU-.0006,.0094],[0,.0094]],.0003,48,{cell:.005}),ACE,TZ(XBU,YBU,0));B.done()}
 const GAS=new THREE.Group(),SUP=new Body(GAS);GM.add(GAS);SUP.add(rbox(2*(RBU-.0008),.0006,.0184,.0002,.004),AC2);SUP.done(); // superficie del aceite del depósito
 const GCO=new THREE.Group(),COL=new Body(GCO);GM.add(GCO);GCO.applyMatrix4(mul(TUB,MX(-.0140,0,0)));COL.add(lathe([[0,0],[RT,0],[RT,1],[0,1]],.00001,24,{cell:.2}).applyMatrix4(AXX),AC2);COL.done();
 const GME=new THREE.Group(),MEN=new Body(GME);GM.add(GME);GME.quaternion.setFromRotationMatrix(TUB);MEN.add(lathe([[0,-.0012],[RT,-.0012],[RT,.0000],[.0016,-.0003],[.0008,-.0009],[0,-.0010]],.00015,24,{cell:.001}).applyMatrix4(AXX),AC2);MEN.done(); // menisco
@@ -105,10 +104,10 @@ const uSv=V3();function aceite(s){const L=Math.max(.0004,s+.0140),y=YL0-s*Math.P
 const CK={W:.210,H:.160,D:.200,y0:.0062,jx:[.0365,.0555],jy:[.0545,.0355]},CTD=new Disp(620,230,(x,w,h,s)=>{x.fillStyle='#1a0504';x.fillRect(0,0,w,h);const k=3.35,W=seg7W(s)*k;seg7Text(x,(w-W)/2+4,(h-52*k)/2,s,k,'#ff3b20','rgba(255,70,40,.085)')});
 function contadorG(par){const B=new Body(par),{W,H,D,y0,jx,jy}=CK,P=(x,y,z=.0017)=>MX(x,y,z);B.push(MX(0,y0,0));cajaPH(B,W,H,D,[-1,1]);espaldaPH(B,W,H,D,.0500,.0560,['Contador digital','230 V ~  50/60 Hz','Fusible  T 0,5 A','30 VA'],'cn');for(const s of[-1,1])for(const z of[-.024,-D+.026])B.add(cyl(.0080,-y0+.0001,.0012,.0010,22),M.gom,MX(s*(W/2-.034),0,z));
  B.add(rbox(.0820,.0350,.0018,.0007,.012),GS.azm,P(-.0400,.1120)).add(rbox(.0756,.0290,.0014,.0005,.012),M.pla,P(-.0400,.1120,.0024));
- for(const [x,y] of[[-.0672,.0772],[-.0496,.0772],[-.0320,.0772],[.0060,.0840],[.0238,.0840],[.0416,.0840],[.0720,.0840]])botonPH(B,P(x,y),.0052);ledAt(B,P(-.0672,.0868),LEDO,.0011);
- for(let i=0;i<5;i++)ledAt(B,P(.0060,.1340-i*.0066),i===1?LEDR:LEDO,.0012);for(let i=0;i<4;i++)ledAt(B,P(.0238,.1274-i*.0066),i===1?LEDR:LEDO,.0012);for(let i=0;i<5;i++)ledAt(B,P(.0416,.1340-i*.0066),i===2?LEDR:LEDO,.0012);
+ for(const [x,y] of[[-.0672,.0772],[-.0496,.0772],[-.0320,.0772],[.0060,.0840],[.0238,.0840],[.0416,.0840],[.0720,.0840]])botonL(B,P(x,y));ledL(B,P(-.0672,.0868),LEDO);
+ for(let i=0;i<5;i++)ledL(B,P(.0060,.1340-i*.0066),i===1?LEDR:LEDO);for(let i=0;i<4;i++)ledL(B,P(.0238,.1274-i*.0066),i===1?LEDR:LEDO);for(let i=0;i<5;i++)ledL(B,P(.0416,.1340-i*.0066),i===2?LEDR:LEDO);
  for(let i=0;i<4;i++)B.add(rbox(.0120,.0016,.0008,.0003,.01),M.pla,P(.0720,.1350-i*.0040,.0019));
- bncAt(B,P(-.0660,.0440));sockAt(B,P(-.0470,.0535),M.red);sockAt(B,P(-.0470,.0345),M.blu);for(const x of[...jx,.0780])jy.forEach((y,i)=>sockAt(B,P(x,y),i?M.blu:M.red));
+ bncAt(B,P(-.0660,.0440));sockL(B,P(-.0470,.0535),M.red);sockL(B,P(-.0470,.0345),M.blu);for(const x of[...jx,.0780])jy.forEach((y,i)=>sockL(B,P(x,y),i?M.blu:M.red));
  rotulo(B,W-.020,H-.024,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-12);x.textBaseline='alphabetic';x.fillStyle='#cfe3ec';for(const [a,b,c,d] of[[4.0,100,4,12],[21.8,100,4,12],[39.6,100,4,12],[63.4,140,17.2,65],[28.2,61.5,36.2,32],[69.2,61.5,17.6,32]]){x.beginPath();x.roundRect(X(a),Y(b),c,d,1);x.fill()}
   x.fillStyle=x.strokeStyle='#22262b';TXT(x,'CONTADOR DIGITAL',X(-79),Y(137.4),4.6,'left',700);
   ['ms','s','Hz','kHz','m/s'].forEach((t,i)=>TXT(x,t,X(8.4),Y(133-i*6.6),2.9,'left',600));['Cuenta','Tiempo','Frec.','Veloc.'].forEach((t,i)=>TXT(x,t,X(26.2),Y(126.4-i*6.6),2.9,'left',600));
@@ -130,7 +129,7 @@ function estacion(par){const B=new Body(par),W=.1300,H=.0800,D=.0200,T=mul(MX(0,
 // Contactos: c, el común; a, el que se cierra al pulsar; b, el que está cerrado en reposo
 const PK={W:.0980,H:.0300,D:.0660,c:[-.0320,-.0180],b:[.0340,-.0180],a:[.0340,.0160],p:[-.0250,.0130]};
 function pulsadorG(par){const B=new Body(par),{W,H,D}=PK;B.add(rbox(W,H-.0006,D,.0022,.012,3),GS.caj,MX(0,H/2+.0003,0));for(const s of[-1,1])for(const t of[-1,1])B.add(cyl(.0045,0,.0010,.0003,16),M.gom,MX(s*(W/2-.009),0,t*(D/2-.009)));
- for(const k of['a','b','c'])sockAt(B,MX(PK[k][0],H-.0001,PK[k][1],-Math.PI/2),M.pla);B.add(ring(.0082,.0100,H-.0002,H+.0014,.0005,36),M.gry,MX(PK.p[0],0,PK.p[1]));
+ for(const k of['a','b','c'])sockL(B,MX(PK[k][0],H-.0001,PK[k][1],-Math.PI/2),M.pla);B.add(ring(.0082,.0100,H-.0002,H+.0014,.0005,36),M.gry,MX(PK.p[0],0,PK.p[1]));
  rotulo(B,W-.004,D-.004,11,(x,w,h)=>{const X=v=>w/2+v*1000,Y=v=>h/2+v*1000;x.strokeStyle=x.fillStyle='#17191b';x.lineWidth=1.1;x.lineCap='butt';const l=(...q)=>{x.beginPath();q.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke()},[c,b,a]=[PK.c,PK.b,PK.a];l([c[0]+.0075,c[1]],[-.0100,c[1]]);l([-.0100,c[1]],[.0100,b[1]+.0028]);l([.0100,b[1]],[b[0]-.0075,b[1]]);l([a[0]-.0075,a[1]],[.0060,a[1]],[.0060,-.0050]);x.beginPath();x.moveTo(X(.0060),Y(-.0085));x.lineTo(X(.0040),Y(-.0040));x.lineTo(X(.0080),Y(-.0040));x.fill();
   TXT(x,'PULSADOR',X(-.0250),Y(.0275),3.4,'center',700)},'pu',MX(0,H+.00012,0,-Math.PI/2));
  rotulo(B,.0480,.0100,11,(x,w,h)=>{x.fillStyle='#3a3f44';TXT(x,'máx. 50 V   2 A',w/2,6.4,3.4,'center',600)},'pv',MX(0,H*.5,D/2+.00016));B.done();
@@ -145,7 +144,7 @@ const LAY={S:{b:[-.022,-.170,20*DEG],k:-.10,m:[.225,-.155,0],mt:0,t:[-.262,0,0],
 const MLA=(L,k)=>MX(L[k][0],0,L[k][1],0,L[k][2]);
 /* ----- clavija con el cable a un lado y otra hembrilla encima, para apilar dos: el eje z sale del panel y el cable, hacia −y. CLH: de su pie a la hembrilla de encima ----- */
 const CLH=.0284,G_CLL=juntaG([lathe([[0,.0002],[.0054,.0002],[.0057,.0012],[.0057,.0045],[0,.0045]],.0005,22).applyMatrix4(AZ),rbox(.0112,.0146,.0226,.0032,.008,3).translate(0,0,.0154),lathe([[0,-.004],[.0040,-.004],[.0035,.0056],[.0026,.0130],[0,.0130]],.0006,18).applyMatrix4(MX(0,-.0065,.0170,150*DEG))]);
-const clavL=(B,m,mt)=>{B.add(G_CLL,mt,m);sockAt(B,mul(m,MX(0,0,CLH-.0018)),mt)},rol=(m,f)=>mul(m,MX(0,0,0,0,0,f)),EN=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
+const clavL=(B,m,mt)=>{B.add(G_CLL,mt,m);sockL(B,mul(m,MX(0,0,CLH-.0018)),mt)},rol=(m,f)=>mul(m,MX(0,0,0,0,0,f)),EN=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
 // por dónde sale el cable: de una clavija normal (axial) y de una lateral
 const sA=m=>[EN(m,0,0,PLUGL-.002),EN(m,0,0,PLUGL+.0075)],sL=m=>[EN(m,0,-.0160,.0225),EN(m,0,-.0262,.0284)],inv=L=>L.slice().reverse();
 /* ================= cables y manguera, en cada disposición ================= */
@@ -154,7 +153,7 @@ const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=
  const Jp=mul(F,FUE.J(2)),Jn=mul(F,FUE.J(0)),Ma=mul(MA,AMP.J(1)),Mc=mul(MA,AMP.J(3)),Va=mul(MV_,VOL.J(2)),Vc=mul(MV_,VOL.J(3)),Er=mul(G,MX((S?-1:1)*XEL,YE,ZBO+.0008)),El=mul(G,MX((S?1:-1)*XEL,YE,ZBO+.0008)),sube=m=>mul(m,MX(0,0,CLH)),
   Er1=rol(Er,S?-Math.PI/2:Math.PI/2),El1=rol(El,S?Math.PI/2:0),Pa=rol(mul(I,PUL.J('a')),S?Math.PI/2:0),Pc=rol(mul(I,PUL.J('c')),S?-Math.PI/2:Math.PI),Pb=mul(I,PUL.J('b')),Cs=mul(C,CNT.J(0,0)),Cp=mul(C,CNT.J(1,0)),Cg=mul(C,CNT.J(1,1));
  for(const [m,t] of[[Jp,R],[Jn,A],[Ma,A],[Mc,A],[Va,R],[Vc,A],[sube(Er),R],[sube(El),A],[sube(Pa),Y],[sube(Pc),Y],[Pb,Y],[Cs,Y],[Cp,Y],[Cg,Y]])plugAt(B,m,t);for(const [m,t] of[[Er1,R],[El1,A],[Pa,A],[Pc,A]])clavL(B,m,t);
- const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(420,Math.round(l/.0034)),r,10,false),t);if(cor!==undefined)O.cu[cor]=c};
+ const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(l/.0046)),r,8,false),t);if(cor!==undefined)O.cu[cor]=c};
  const W=S?{
   1:[[-.268,.024,.074],[-.252,.008,.082],[-.220,.074],[-.170,.044],[-.110,.020],[-.050,.012],[-.006,.0060,.018]],
   2:[[.092,.026,.040],[.106,.008,.066],[.114,.110],[.128,.156],[.1450,.0100,.174]],
@@ -181,5 +180,5 @@ const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=
  redM(B,mul(F,MX(.0420,FBK.y0+.0380,-FBK.D,0,Math.PI)),S?[[-.2250,-.330],[-.2050,-.400]]:[[.1300,-.375],[.020,-.420],[-.110,-.436]]);redM(B,mul(C,MX(.0500,CK.y0+.0560,-CK.D,0,Math.PI)),S?[[-.1960,-.330],[-.1380,-.400]]:[[.1800,-.400],[.090,-.432],[-.040,-.446]],.0032,1);
  // manguera: del brazo derecho de la llave a la boquilla del manómetro
  {const K=mul(G,MX(0,YK,0,0,-L.b[2]+L.k)),M=MLA(L,'m'),a=EN(K,.0400,0,0),b=EN(K,.0560,0,0),c=EN(M,XBU,YPL+MH+.0060,0),n=[c[0]-b[0],c[2]-b[2]],l=Math.hypot(...n);
-  const p=S?[a,b,EN(K,.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,120,.0052,16,false),GS.man);O.ho=h}
+  const p=S?[a,b,EN(K,.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0052,14,false),GS.man);O.ho=h}
  B.done()}
