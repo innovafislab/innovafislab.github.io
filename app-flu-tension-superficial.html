@@ -753,6 +753,8 @@ ${TONO}
 vec3 tm(vec3 c){return tonoN(c*${R3.toneMappingExposure.toFixed(3)});}
 // luz que se suma a lo ya dibujado: la suma es de luz, no de tono
 vec3 addL(vec3 c){return enc(c+.20)-.4813;}
+// reflejo en un vidrio: la ventana se refleja, pero sin quemar lo que hay dentro
+vec3 sua(vec3 c){return c/(1.+max(c.r,max(c.g,c.b))/4.5)*1.25;}
 float fres(float c,float f0){c=1.-clamp(c,0.,1.);float q=c*c;return f0+(1.-f0)*q*q*c;}
 uniform sampler2D tBk;uniform float uFb;uniform vec4 uTb;
 // lo que se ve desde p en la dirección d: la mesa, si el rayo cae en ella; si no, la sala (l: lo borrosa que está; -1, como se ve al fondo)
@@ -769,8 +771,8 @@ const WVS='varying vec3 vW,vL,vN;void main(){vL=position;vN=mat3(modelMatrix)*no
 function glassMat(o={}){return wetMat({side:o.side??THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVS,
   uniforms:{uGc:{value:new THREE.Color(o.col||'#b9cfc9')},uGa:{value:new THREE.Vector4(o.a??.02,o.e??.8,o.k??1,o.p??3.2)},tN:{value:NOISE}},
   fragmentShader:WETG+'varying vec3 vW,vL,vN;uniform vec3 uGc;uniform vec4 uGa;uniform sampler2D tN;void main(){vec3 V=uOr>.5?-uVd:normalize(uCm-vW),N=normalize(vN);if(dot(N,V)<0.)N=-N;float c=clamp(dot(N,V),0.,1.),F=fres(c,.043),F2=2.*F/(1.+F);vec3 R=reflect(-V,N),tn=dec(uGc);vec4 nz=texture2D(tN,vec2(atan(vL.x,vL.z)*.35+vL.x*2.,vL.y*3.)*1.3);'+
-   (o.solid?'vec3 g=refract(-V,N,.66),h=normalize(g-N*.62*(1.-.35*c));vec3 b=uOr>.5?dec(uCB)*mix(.45,1.,c):tm(mix(bkE(h),salaE(vW,h,2.),.45));float a=.90;gl_FragColor=vec4(enc(b*mix(tn,vec3(1.),c*.5))*a+addL(tm(salaE(vW,R,1.6)*F*uGa.z*1.15)),a);}':
-   'vec3 r=tm((uOr>.5?salaE(vW,R,4.)*.5:skyE(R))*F2*uGa.z*1.15);float q=pow(1.-c,uGa.w)*uGa.y;vec3 h1=normalize(-V*.75-N*(1.25-c)),h2=normalize(-V*.6+N*.9);vec3 b=uOr>.5?dec(uCB)*mix(.30,.75,smoothstep(.0,.35,c)):tm(mix(salaE(vW,h2,2.),bkE(h1),smoothstep(.04,.20,c)))*1.05;float v=uGa.x*(.4+1.3*nz.g+.9*nz.b);float a=clamp(q+v*(1.-q),0.,1.);vec3 o=enc(b*tn)*q+enc(tm(uBn*1.6))*v*(1.-q);float t=pow(1.-F2,.4545);a=1.-(1.-a)*t;'+(o.frag||'')+'gl_FragColor=vec4(o*t+addL(r),a);}')})}
+   (o.solid?'vec3 g=refract(-V,N,.66),h=normalize(g-N*.62*(1.-.35*c));vec3 b=uOr>.5?dec(uCB)*mix(.45,1.,c):tm(mix(bkE(h),salaE(vW,h,2.),.45));float a=.90;gl_FragColor=vec4(enc(b*mix(tn,vec3(1.),c*.5))*a+addL(tm(sua(salaE(vW,R,1.6))*F*uGa.z*1.15)),a);}':
+   'vec3 r=tm((uOr>.5?salaE(vW,R,4.)*.5:sua(skyE(R)))*F2*uGa.z*1.15);float q=pow(1.-c,uGa.w)*uGa.y;vec3 h1=normalize(-V*.75-N*(1.25-c)),h2=normalize(-V*.6+N*.9);vec3 b=uOr>.5?dec(uCB)*mix(.30,.75,smoothstep(.0,.35,c)):tm(mix(salaE(vW,h2,2.),bkE(h1),smoothstep(.04,.20,c)))*1.05;float v=uGa.x*(.4+1.3*nz.g+.9*nz.b);float a=clamp(q+v*(1.-q),0.,1.);vec3 o=enc(b*tn)*q+enc(tm(uBn*1.6))*v*(1.-q);float t=pow(1.-F2,.4545);a=1.-(1.-a)*t;'+(o.frag||'')+'gl_FragColor=vec4(o*t+addL(r),a);}')})}
 // aristas de una pieza de metacrilato: listones finos y oscuros que dibujan su contorno; w, h, d: medidas; c: centro; t: grueso
 function edgeBox(par,w,h,d,c,m,t=.0007,ord=3){const L=[],a=[-1,1],add=(x,y,z,l,k)=>L.push([k===0?l:t,k===1?l:t,k===2?l:t,x,y,z]);for(const i of a)for(const j of a){add(0,i*h/2,j*d/2,w,0);add(i*w/2,0,j*d/2,h,1);add(i*w/2,j*h/2,0,d,2)}
  const P=[],N=[],I=[];for(const [x,y,z,X,Y,Z] of L){const g=new THREE.BoxGeometry(x,y,z).translate(X+c[0],Y+c[1],Z+c[2]),o=P.length/3;P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(const i of g.index.array)I.push(i+o)}return wetMesh(par,geo(P,N,I),m,ord)}
@@ -1150,7 +1152,8 @@ const LED=new THREE.Mesh(new THREE.CircleGeometry(.0018,20),new THREE.MeshBasicM
 // VRI: radio interior; YF, fondo; ZA, altura del borde de abajo del anillo con el brazo en el centro de la zona blanca
 const VRI=.0400,YF=YPL+.0022,VH=.062,VAC=Math.PI*VRI*VRI,ZA=YPL+.0365,VAS=new THREE.Group();VAS.position.y=YPL;SC.add(VAS);
 glassCyl(VAS,VRI,.0422,.0006,VH,{n:80});wetMesh(VAS,new THREE.CircleGeometry(.0420,60).rotateX(-Math.PI/2).translate(0,.0008,0),glassMat({a:.03,e:.5,side:THREE.DoubleSide,k:.8}),0);wetMesh(VAS,new THREE.TorusGeometry(.0412,.0010,8,72).rotateX(Math.PI/2).translate(0,.0014,0),glassMat({solid:true}),3);wetMesh(VAS,new THREE.TorusGeometry(.0427,.0011,10,90).rotateX(Math.PI/2).translate(0,VH,0),glassMat({solid:true}),3);
-const AGU=aguaCil(SC,VRI-.0002,YF,YPL+VH-.003,{mh:.0015,mat:{dif:true,steps:12}});
+// dentro del agua se ve el termómetro, que se corta y se desplaza en la superficie: uOc, el bulbo y la columna (x, z, radio y altura de arriba)
+const uOc={value:[new THREE.Vector4(0,0,.0017,0),new THREE.Vector4(0,0,.00062,9)]},AGU=aguaCil(SC,VRI-.0002,YF,YPL+VH-.003,{mh:.0015,u:{uOc},head:'uniform vec4 uOc[2];',ob:'float m=-1.;for(int i=0;i<2;i++){vec4 O=uOc[i];vec2 c=p.xz-O.xy;float a=dot(d.xz,d.xz),b=dot(c,d.xz),C=dot(c,c)-O.z*O.z,h=b*b-a*C;if(h>0.&&a>1e-7){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y<O.w&&y>uOc[0].w-.0115&&(m<0.||s<m))m=s;}}return m;',mat:{dif:true,steps:12,obW:'cil',nOb:2}});
 /* ================= la película de agua que levanta el anillo ================= */
 // Dos faldas, una por fuera del anillo y otra por dentro, que bajan hasta la superficie. uF: (altura del agua, lo que sube la película, radio del anillo, anchura)
 const FIL=(()=>{const n=72,m=16,S=[],T=[],I=[];for(const s of[1,-1]){const o=S.length;for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){S.push(s*(i/n+1));T.push(j/m)}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=o+i*(m+1)+j,b=a+1,c=a+m+1,d=c+1;I.push(a,b,c,b,d,c)}}
@@ -1197,7 +1200,7 @@ SOP.add(lathe([[.0061,.0295],[.0115,.0295],[.0115,.0340],[.0061,.0350]],.0008,30
  SOP.add(rosca(.0037,.0046,.0004,.0412,.0018,{n:26,q:6}),M.nik,MX(CX-.0051,ys,RZ,0,0,Math.PI/2)).add(cyl(.0037,0,.0420,.0006,24,{cell:.03}),M.nik,MX(CX-.0051,ys,RZ,0,0,Math.PI/2)).add(rbox(.0090,.0200,.0200,.0014,.01),MP.zam,MX(CX-.0500,ys,RZ));palaAt(SOP,MX(RX,y,RZ-.0062,-Math.PI/2),.0240)}
 // del soporte sale la pinza del termómetro; de la varilla de la placa, la del tubo de vidrio
 brazoP(SOP,RX,RZ,.1830,XTE,ZTE,.0025,.0060);brazoP(SOP,.0450,-.1480,.1980,XTU,ZTU,.0030);SOP.done();
-const TER=termo(SC,{t0:0,t1:100,u:.95,y0:.0960});TER.g.position.set(XTE,YTE,ZTE);
+const TER=termo(SC,{t0:0,t1:100,u:.95,y0:.0960});TER.g.position.set(XTE,YTE,ZTE);uOc.value[0].set(XTE,ZTE,.0017,YTE+.0125);uOc.value[1].set(XTE,ZTE,.00062,9);
 
 /* ================= jeringuilla y tubo de goma ================= */
 // Tumbada en la mesa, apoyada en el cuerpo y en las aletas; JX, extremo de la boquilla; JR, radio interior; JA, sección
