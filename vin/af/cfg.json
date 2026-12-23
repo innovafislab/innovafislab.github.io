@@ -536,14 +536,14 @@
   "name": "tfe-equivalente-mecanico",
   "lab": "termo",
   "view": [
-   -0.46,
-   0.32,
-   1.17,
-   -0.118,
-   0.062,
-   0.0
+   -0.62,
+   0.3,
+   0.95,
+   0.004,
+   0.07,
+   -0.02
   ],
-  "js": "__app.cilindro(1);__app.S().T[1]=__app.S().Tp=25.31;for(let i=0;i<300;i++)__app.paso(.02);__app.S().t=287.4;__app.D.sd=__app.S().s=.0312;__app.S().th=2.55;__app.coloca();for(let i=0;i<20;i++)__app.paso(.03);window.__frz=true;",
+  "js": "__app.cilindro(1);__app.S().T[1]=__app.S().Tp=25.31;for(let i=0;i<300;i++)__app.paso(.02);__app.S().t=287.4;__app.D.sd=__app.S().s=.0312;__app.S().th=.62;__app.coloca();for(let i=0;i<20;i++)__app.paso(.03);window.__frz=true;",
   "wait": 900,
   "crop": [
    110,

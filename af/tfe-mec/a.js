@@ -76,6 +76,9 @@ CIL.forEach((c,i)=>{const g=c.g=new THREE.Group();SC.add(g);const B=c.B=new Body
  B.add(lathe([[0,c.h],[rh,c.h],[rh,.0012],[rh+.0011,0],[RBO,0],[RBO,LR],[RC,LR],[RC,L-LR],[RBO,L-LR],[RBO,L],[0,L]],.0005,84,{cell:.009}),mt).add(cyl(.0039,L-.001,L+.0092,.0005,24),mt).add(rosca(.0038,.0044,L+.0010,L+.0088,.00125,{n:26,q:6}),mt);
  // pasta térmica en la boca del agujero
  B.add(new THREE.TorusGeometry(rh+.0004,.0007,8,30).rotateX(Math.PI/2).scale(1.05,1,.94),PASTA,MX(0,.0005,0));B.done()});
+// El mismo cilindro cortado por donde roza la cinta, para la ventana del calibre: las patas se ven sobre el diámetro que se mide, sin el reborde de delante. Solo se dibuja en esa ventana (capa 2: recibe luz, pero ni se ve ni da sombra)
+const MLO=METT('m','#94804e',.26,'vec3(.88,.80,.66)'),MAO=METT('b','#878d95',.28,'vec3(.88,.90,.92)'); // el reborde del fondo, más oscuro
+CIL.forEach((c,i)=>{const g=c.k=new THREE.Group(),B=new Body(g),a=c.L/2-.0100,b=c.L-c.r-a;SC.add(g);B.add(lathe([[.0030,.0020],[.0030,0,.0002],[RC,0,.0002],[RC,b+.0010]],.0005,84,{cell:.009}),i===2?MAU:MLT).add(cyl(.0031,.0012,.0030,.0001,30),M.blk2).add(lathe([[RC-.0010,b],[RBO,b],[RBO,c.L-a]],.0005,84,{cell:.009}),i===2?MAO:MLO);B.done();c.kq=B.casters;for(const q of B.casters){q.layers.set(2);q.userData.noFit=q.userData.noFis=true}g.position.set(-.40+.07*i,.33,-.20);g.rotation.x=-Math.PI/2});
 /* ================= la varilla curvada, con el dinamómetro, la cinta y la pesa ================= */
 const YH=.4260,GYH=-.42; // altura del agujero de la varilla; hacia dónde miran las escalas
 const VAR=new THREE.Group();SC.add(VAR);VAR.position.set(XV,HB,ZV);const VAB=new Body(VAR);{const dx=XB1-XV,dz=ZB-ZV,l=Math.hypot(dx,dz),R=l/2,yc=YH+.026-HB,m=mat('#c0c4c8',.34,.84,{cloud:.3,scr:.45,id:'var',frag:'{float v=texture2D(tN,vec2(vOP.y*1.6,vOP.x*22.+vOP.z*17.)).a;roughnessFactor*=.75+.5*v;diffuseColor.rgb*=.90+.18*v;}'}),P=[];for(let i=0;i<=12;i++)P.push(V3(0,-.012+(yc+.012)*i/12,0));for(let i=1;i<=26;i++){const a=Math.PI*(1-i/26);P.push(V3(dx*(.5+.5*Math.cos(a)),yc+R*Math.sin(a),dz*(.5+.5*Math.cos(a))))}P.push(V3(dx,yc-.006,dz));
@@ -118,11 +121,13 @@ const XP=-.135,XQ=-.171,ZQ=ZF+.0174,ACQ=mat('#aeb4ba',.42,.72,{cloud:.3,scr:.45,
  B.add(lathe([[0,.0060],[.0072,.0060],[.0072,.0300],[.0050,.0325],[.0050,.1500],[0,.1500]],.0008,28,{cell:.02}),vd,MX(XP,yJ,ZQ));B.done()}
 const SDA=new THREE.Group();SC.add(SDA);SDA.rotation.z=Math.PI/2;const SOB=sondaPt(SDA,.160);// el eje de la sonda, hacia −x; la punta, en el origen
 /* ================= la mesa: termómetro, cronómetro y lo que no se usa ================= */
-// sitio de cada cosa: apaisado y vertical
+// sitio de cada cosa: apaisado y vertical. pes: la pesa que no cuelga; pe5: la de 5 kg, si va en otro sitio
 // en vertical, el otro dinamómetro y el calibre quedan más a la izquierda, fuera de la vista de partida, para que el montaje se vea más grande
-const LAY={S:{ter:[-.412,-.190,-.55],chr:[-.228,-.127,-.42],cil:[[-.172,-.243],[-.112,-.224]],pes:[-.250,-.252],din:[-.286,-.180,-.02],cal:[-.552,-.152,-.03]},T:{ter:[-.318,-.200,-.45],chr:[-.204,-.160,-.42],cil:[[-.150,-.243],[-.093,-.217]],pes:[-.205,-.262],din:[-.700,-.250,.05],cal:[-.700,-.160,-.03]}};
+const LAY={S:{ter:[-.412,-.190,-.55],chr:[-.228,-.127,-.42],cil:[[-.172,-.243],[-.112,-.224]],pes:[-.250,-.252],din:[-.286,-.180,-.02],cal:[-.552,-.152,-.03]},T:{ter:[-.318,-.200,-.45],chr:[-.204,-.160,-.42],cil:[[-.150,-.243],[-.093,-.217]],pes:[-.198,-.272],pe5:[-.150,-.345],din:[-.700,-.250,.05],cal:[-.700,-.160,-.03]}};
 const TER=termoMano(MX()),TGR=new THREE.Group();SC.add(TGR);TGR.add(TER.B.g,TER.d);
-const CGR=new THREE.Group();SC.add(CGR);const MV=movs(2),CRO=cronoA(CGR,CORD,MV,0);
+const CGR=new THREE.Group();SC.add(CGR);const MV=movs(2),CRO=cronoA(CGR,null,MV,0);
+// su cordón: en apaisado, recogido a un lado, para que no se salga de la mesa; en vertical, hacia delante
+const CTS=['S','T'].map(k=>{const B=new Body(CGR);correa(B,k==='S'?[[-7,31],[-7.8,38.5],[-18,41.5],[-31,37],[-42,27],[-46.5,14],[-46,3],[-52,-1],[-58,5],[-59,15],[-55,28],[-44,40.5],[-28,47.5],[-12,48],[1,45],[7,38.5],[6.5,31]]:CORD);B.done();return {k,B}});
 const CBS=[]; // cable de la sonda: uno por cada sitio de la sonda y disposición
 // del conector del termómetro, por arriba y a un lado, hasta la mesa; se asoma por el canto y va al mango de la sonda
 for(const k of['S','T'])for(const l of[0,1]){const L=LAY[k],B=new Body(SC),q=mul(MX(L.ter[0],0,L.ter[1],0,L.ter[2]),TER.cz),c=V3(0,0,0).applyMatrix4(q),d=V3(0,1,0).transformDirection(q),e=XS-CIL[l].L+CIL[l].h-.160-.0915,r=.0019,a=t=>{const v=c.clone().addScaledVector(d,t);return [v.x,v.y,v.z]};

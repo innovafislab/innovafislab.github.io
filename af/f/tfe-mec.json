@@ -40,12 +40,12 @@
   ],
   [
    "cuerpo@a25",
-   "cuerpo@a82",
+   "cuerpo@a85",
    "varilla curvada metida en el agujero de la base"
   ],
   [
    "cuerpo@a34",
-   "cuerpo@a82",
+   "cuerpo@a85",
    "varilla en su casquillo"
   ],
   [
@@ -59,74 +59,79 @@
    "tornillo del mango en el brazo"
   ],
   [
-   "cuerpo@a84",
    "cuerpo@a87",
+   "cuerpo@a90",
    "mosquetón colgado del agujero de la varilla"
   ],
   [
-   "cuerpo@a87",
-   "dinV@a88",
+   "cuerpo@a90",
+   "dinV@a91",
    "ojo del dinamómetro colgado del mosquetón"
   ],
   [
-   "cuerpo@a92",
-   "cuerpo@a94",
-   "cinta cosida a su anilla"
-  ],
-  [
-   "cuerpo@a94",
    "cuerpo@a95",
-   "la misma cinta: el trozo que cuelga y las vueltas"
+   "cuerpo@a97",
+   "cinta cosida a su anilla"
   ],
   [
    "cuerpo@a97",
    "cuerpo@a98",
-   "cinta cosida a su anilla"
-  ],
-  [
-   "cuerpo@a98",
-   "cuerpo@a103",
-   "cordón colgado de la anilla"
+   "la misma cinta: el trozo que cuelga y las vueltas"
   ],
   [
    "cuerpo@a100",
+   "cuerpo@a101",
+   "cinta cosida a su anilla"
+  ],
+  [
+   "cuerpo@a101",
+   "cuerpo@a106",
+   "cordón colgado de la anilla"
+  ],
+  [
    "cuerpo@a103",
+   "cuerpo@a106",
    "cordón apretado al cuello de la pesa"
   ],
   [
-   "cuerpo@a113",
-   "jaw@a113",
+   "cuerpo@a116",
+   "jaw@a116",
    "las dos nueces, unidas por su pieza"
   ],
   [
-   "cuerpo@a117",
-   "wingAt@a117",
+   "cuerpo@a120",
+   "wingAt@a120",
    "palomilla en su tornillo"
   ],
   [
-   "cuerpo@a117",
-   "pinzaC@a115",
+   "cuerpo@a120",
+   "pinzaC@a118",
    "pinza en su articulación"
   ],
   [
    "cuerpo@a75",
-   "sondaPt@a119",
+   "sondaPt@a122",
    "sonda dentro del agujero del cilindro"
   ],
   [
-   "cableAt@a129",
-   "termoMano@a124",
+   "cableAt@a134",
+   "termoMano@a127",
    "cable en su conector"
   ],
   [
-   "cableAt@a129",
-   "sondaPt@a119",
+   "cableAt@a134",
+   "sondaPt@a122",
    "cable en el mango de la sonda"
   ],
   [
    "cuerpo@h9.*",
    "cuerpo@h9.*",
    "corredera del calibre sobre su regla"
+  ],
+  [
+   "correa@a130",
+   "cronoA@a128",
+   "el cordón entra en la anilla del cronómetro"
   ]
  ]
 }
