@@ -9,7 +9,7 @@ const CUB=new THREE.Group();CUB.position.set(BCX,0,BCZ);SC.add(CUB);
  for(const s of[-1,1]){const mz=MX(0,cy,s*D/2,0,s>0?0:Math.PI),mx=MX(s*W/2,cy,0,0,s*Math.PI/2);pl(W,BH-.0015,mz,3,f);pl(D,BH-.0015,mx,3,f);pl(W,BH-.0015,mz,0,b);pl(D,BH-.0015,mx,0,b)}
  edgeBox(CUB,W,BH-.0015,D,[0,cy,0],edgeMat({a:.40}),.0010);edgeBox(CUB,2*BHX,BH-BY0,2*BHZ,[0,(BH+BY0)/2,0],edgeMat({a:.22}),.0006);
  // banda ancha que refuerza el borde
- const rim=frameSweep([[BT,BH-.0300],[BT+.0040,BH-.0300],[BT+.0040,BH],[0,BH],[0,BH-.0015],[BT,BH-.0015]],BHX,BHZ,.003,.0010);wetMesh(CUB,rim,glassMat({a:.05,e:.7,k:1,p:2.4,side:THREE.DoubleSide}),3);for(const y of[BH-.0300,BH])edgeBox(CUB,W+.0080,.0006,D+.0080,[0,y,0],edgeMat({a:.40}),.0009);
+ const rim=frameSweep([[BT,BH-.0300],[BT+.0040,BH-.0300],[BT+.0040,BH],[0,BH],[0,BH-.0015],[BT,BH-.0015]],BHX,BHZ,.003,.0010);wetMesh(CUB,rim,glassMat({a:.015,e:.32,k:.8,p:2.4,side:THREE.DoubleSide}),3);for(const y of[BH-.0300,BH])edgeBox(CUB,W+.0080,.0006,D+.0080,[0,y,0],edgeMat({a:.40}),.0009);
  // marcas de los litros, en la pared del fondo
  const t=canvasTex(200,700,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle=x.strokeStyle='#26313a';x.lineWidth=4;x.font='600 52px '+FONT;x.textBaseline='middle';for(let n=2;n<=6;n++){const y=h-10-(n-2)*165;x.beginPath();x.moveTo(10,y);x.lineTo(70,y);x.stroke();x.fillText(n+(n===6?' L':''),88,y+2-(n===2?14:0))}});
  const q=wetMesh(CUB,new THREE.PlaneGeometry(.0200,.0700),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}),4);q.position.set(BHX-.0004,.0800,-.020);q.rotation.y=-Math.PI/2;q.userData.noFit=true;q.layers.set(0)}
@@ -117,3 +117,5 @@ const JI=[(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g),r=.0011,
   B.add(tube([[0,-.0008,z],[0,.0006,z-.0008],[0,.0011,.0016],[0,.0011,-.0016],[0,.0006,-z+.0008],[0,-.0008,-z]],r,30,12),M.ste);B.done();return {g,B,h:.0235,w:.0170}})(),
  (()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g),r=.00032,z=.0056;B.add(tube([[0,-.0172,z],[0,-.0100,z],[0,-.0030,z],[0,-.0004,z-.0014],[0,r+.0002,z-.0040],[0,r+.0002,-z+.0040],[0,-.0004,-z+.0014],[0,-.0030,-z],[0,-.0100,-z],[0,-.0172,-z]],r,150,10),M.ste);for(const s of[-1,1]){B.add(new THREE.SphereGeometry(r*1.02,10,8),M.ste,MX(0,-.0172,s*z));B.add(tube([[-.0086,-.0062,s*z],[-.0092,-.0076,s*z],[-.0080,-.0088,s*z],[-.0060,-.0086,s*z],[0,-.0086,s*z],[.0060,-.0086,s*z],[.0080,-.0088,s*z],[.0092,-.0076,s*z],[.0086,-.0062,s*z]],r*1.5,60,10),M.ste)}B.done();return {g,B,h:.0190,w:.0200}})()];
 JI.forEach((o,i)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h+.006,.0190).translate(0,-o.h/2+.001,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'j'+i,noFit:true};o.g.add(c)}); // la caja invisible facilita cogerlas
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(TKN,BRA,FLO,...JI.map(j=>j.g));

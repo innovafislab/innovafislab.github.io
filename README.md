@@ -24,7 +24,7 @@ Lee `ESTILO.md`: dice cómo se reparte la pantalla en portátil y en móvil, có
 `BLOQUES.md` lo dice. Nadie toca los archivos de otro bloque.
 
 - En `main`, cada uno cambia solo sus `app-<prefijo>-*.html`, sus viñetas `img/vinetas/<prefijo>-*.webp` y, dentro de `laboratorios.html`, solo las tarjetas de su bloque.
-- En `taller`, cada uno trabaja en las carpetas de sus prácticas (`af/<práctica>/`). `af/common/` es de todos y la mantiene el puesto 1. Si hace falta algo nuevo, se crea un módulo propio (`af/common/<prefijo>_<nombre>.js`) y se pide en `mods` del `app.json`. Los módulos de otros se pueden usar, no cambiar.
+- En `taller`, cada uno trabaja en las carpetas de sus prácticas (`af/<práctica>/`). `af/common/` y `af/motor/` son de todos y las mantiene el puesto 1. Si hace falta algo nuevo, se crea un módulo propio (`af/common/<prefijo>_<nombre>.js`) y se pide en `mods` del `app.json`. Los módulos de otros se pueden usar, no cambiar.
 - `vin/af/cfg.json` y `BLOQUES.md` son compartidos: se añade la entrada propia y se sube enseguida.
 - Antes de subir, siempre `git pull --rebase`. Nunca `push --force`. Commits pequeños y directos.
 
@@ -39,6 +39,10 @@ Lee `ESTILO.md`: dice cómo se reparte la pantalla en portátil y en móvil, có
 7. `bash af/pub.sh <práctica> "<título>" "<qué cambia>"` publica en `main`. Después, `git add`, `commit` y `push` en `taller`.
 
 `af/NOTES.md` tiene las notas del motor y los tropiezos ya resueltos. `af/common/fino.js` trae el detalle fino: hilo bobinado (`hiloMat`, `devanado`), cordón torcido (`cordMat`), roscas (`rosca`), tornillos (`tornC`) y manguera transparente (`mangT`). `af/common/phy.js`, los aparatos: cajas con su espalda (`cajaPH`, `espaldaPH`), mandos, conectores BNC, nueces, pinzas, dinamómetros. `af/common/osc.js`, el osciloscopio. `af/ond/a.js`, el portátil.
+
+## Dos motores
+
+`af/common/` es el motor con el que empezaron todos los bloques. `af/motor/` es el nuevo (23 dic 2026): sombras en el mismo fotograma, luz de día con mesa azul y pared blanca en vez del fondo gris, más fluido en un portátil sin tarjeta gráfica, ventanitas en columna en los montajes altos y sonidos. Se elige con `"motor": 2` en el `app.json`; `build.py`, `pub.sh` y las pruebas se llaman igual. `af/motor/LEEME.md` dice qué trae y cómo pasar una práctica. El antiguo no cambia: lo que ya está hecho sigue funcionando.
 
 ## Listón
 

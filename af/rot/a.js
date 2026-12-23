@@ -143,3 +143,5 @@ const CAB=new Body(SC);{cableRed(CAB,mul(PSM,MX(.0600,.0500,-PSD,0,Math.PI)),[[.
  CAB.add(cyl(.0034,-.007,.007,.0010,16),M.pla,MX(J[0]+.003,.0036,J[2],Math.PI/2))}
 CAB.done();
 const CHM=MX(-.060,0,-.105,0,.22),STW=stopwatch(CHM);
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(ROT,MPG,...KNB.map(k=>k.r));

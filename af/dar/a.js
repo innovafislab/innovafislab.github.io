@@ -51,3 +51,5 @@ const JO=jet(SC,{r:.0045,n:90,ond:.6}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 /* ================= para la ventana de medida: la boca de la tubería, suelta, y la regla ================= */
 const BOC=new THREE.Group();SC.add(BOC);BOC.position.set(0,2.2,0);const BOB=new Body(BOC);BOB.add(lathe([[.0055,-.050],[.0055,0],[.0035,0],[.0035,-.050]],.0002,56,{cl:true}),mat('#a9c6d2',.30,0,{grain:.000006,gs:.02,id:'boc'}),AZ).add(lathe([[.0035,-.012],[0,-.012]],.0001,40),M.blk2,AZ);BOB.done();
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.7,0);for(const q of[...RGL.casters,...BOB.casters])q.userData.noFit=true;BOC.traverse(q=>{q.userData.noFis=true});
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(GR.M,VAS,CAL);

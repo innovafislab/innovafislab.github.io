@@ -41,3 +41,5 @@ const CAU=caustica({x:0,z:0,ri:VRI,ro:.0464,h:VH});CAU.upd(VA0,true); // sombra 
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(-.150,.0004,.120);
 /* ================= dónde descansa cada dinamómetro en la mesa ================= */
 const QT=new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),-.0087).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0)))).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),.62)),Q1=new THREE.Quaternion(),DT=[0,1,2].map(i=>V3(.410,.0080,.030+i*.0300));
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(ARM,CAL,...ESF.map(e=>e.g),...DIN.map(d=>d.g));

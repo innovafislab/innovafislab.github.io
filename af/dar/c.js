@@ -33,7 +33,7 @@ function setH(v){v=cl(Math.round(v*1000)/1000,HMN,HMX);if(v===S.h)return;S.h=v;s
 // «Recoger agua»: el vaso, vacío, pasa bajo la salida y el cronómetro se pone en marcha a la vez, con el pequeño desfase de hacerlo a mano
 function recoger(){if(S.st===1){S.st=2;D.d1=.06+.14*rnd()}else{S.st=1;S.t=0;S.V=0;D.in=false;D.d0=.06+.14*rnd()}sig()}
 function applyState(){D.u=vel(S.y);D.gr=QD(D.u);D.z=S.st===1?VZ1:VZ0;VAS.position.z=9;calUb();wSync();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>6.8&&x.D<7.2&&x.L>396&&x.L<404&&Math.abs(x.e)<.03))return;LAB={D:+x.D,L:+x.L,e:+x.e};S={y:f('h',HMN,HMX,H00),h:f('h',HMN,HMX,H00),V:f('V',0,985),t:f('t',0,1e5),st:s.st?2:0,rx:f('rx',-40,40),q:f('q',.5,LAB.D),md:s.md==='L'?'L':'D'};if(!S.st)S.t=S.V=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

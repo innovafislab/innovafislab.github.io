@@ -16,7 +16,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;const l=AUGON&&!WIN;const v=
  // el contador abre su puerta un segundo; mientras la señal sea suficiente, renueva la lectura
  if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);if(k>k0&&k>=1){const ok=bajo()&&(l||D.A>.00035);if(ok){S.f=Math.round(D.fl*(1+.0016*Math.exp(-k))+(rnd()-.5)*.8)}else D.tp=9}mv=true;if(!bajo())S.f=0}
  if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.2}mv=true}
- const dT=S.T-D.T;if(dT){D.T+=cl(dT,-dt*30,dt*30);mv=true}D.t+=dt;wSync();if(D.mvx&&!dT&&S.x1===D.x1&&S.x2===D.x2){BAKE.request();D.mvx=false}if(dT||S.x1!==D.x1||S.x2!==D.x2){D.mvx=true;D.x1=S.x1;D.x2=S.x2;mv=true}return mv}
+ const dT=S.T-D.T;if(dT){D.T+=cl(dT,-dt*30,dt*30);mv=true}D.t+=dt;wSync();return mv}
 const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1);
 DYT.position.y=YE;const XD=()=>XF+DR.g+D.T*.001; // de dónde cuelga el dinamómetro: el tensor tira de él y la varilla del indicador sale lo que se estira el muelle
 function wSync(){const x=D.T*.001,X=XD();DYN.g.position.x=X;DYN.set(x);SED.position.set(X+.0020,YE,0);LZ.position.set(X+.0008,YE,0);{const a=XT-.0060-SED.position.x,b=.0036;SED.scale.x=Math.hypot(a,b);SED.rotation.z=Math.atan2(b,a)}EJE.rotation.z=-x/.0036;PAL.rotation.y=x/.0036*18+.5;
@@ -29,9 +29,9 @@ const sig=()=>{mcSync();invalidate()};
 function setT(v){v=cl(Math.round(v*10)/10,TMN,TMX2);if(v===S.T)return;S.T=v;D.A*=.5;sig()}
 function setL(v){v=cl(v,LMN,LMX);const c=0;S.x1=c-v/2;S.x2=c+v/2;D.A=Math.min(D.A,.0004);sig()}
 function setX(i,v){if(i)v=cl(v,Math.max(XMN,S.x1+LMN),XMX);else v=cl(v,-XMX,Math.min(-XMN,S.x2-LMN));if(v===(i?S.x2:S.x1))return;if(i)S.x2=v;else S.x1=v;D.A=Math.min(D.A,.0004);sig()}
-function hilo(h){if(h===S.h)return;S.h=h;D.A=0;S.f=0;D.tp=9;sig();BAKE.request()}
-function applyState(){D.T=S.T;D.x1=S.x1;D.x2=S.x2;wSync();invalidate()}
-function reinicio(){S=initState();D.A=0;D.tp=9;applyState();pulsa();BAKE.request();mcSync()}
+function hilo(h){if(h===S.h)return;S.h=h;D.A=0;S.f=0;D.tp=9;sig()}
+function applyState(){D.T=S.T;wSync();invalidate()}
+function reinicio(){S=initState();D.A=0;D.tp=9;applyState();pulsa();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.d)&&x.d.length===2&&x.d.every((v,i)=>Math.abs(v/HIL[i].d-1)<.02)&&Math.abs(x.k-1)<.03&&x.z>.5&&x.z<2))return;LAB={d:x.d,k:+x.k,z:+x.z};S={h:s.h?1:0,T:f('T',TMN,TMX2,20),x1:f('x1',-XMX,-XMN,-.3),x2:f('x2',XMN,XMX,.3),f:Math.round(f('f',0,2000,0)),td:Math.round(f('td',0,15,3)),vd:Math.round(f('vd',0,9,2))};if(S.x2-S.x1<LMN){S.x1=-.3;S.x2=.3}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

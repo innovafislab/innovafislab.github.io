@@ -17,7 +17,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.03)),h=d
   if(S.st===1){S.t+=h;if(D.d0>0)D.d0-=h;else{D.in=true;S.V=Math.min(26.6,S.V+Q*1e6*h)}}else if(D.in){D.d1-=h;if(D.d1<=0)D.in=false;else S.V=Math.min(26.6,S.V+Q*1e6*h)}
   D.z+=cl((S.st===1?PZ1:PZ0)-D.z,-h*.55,h*.55)}
  regimen(Q);if(S.st!==1)D.px+=cl(D.xt-D.px,-dt*.12,dt*.12);D.t+=dt;wSync(dt,Q*1e6);return true}
-function wSync(dt,Q){const t=D.t%1000;LIQ.u.uHl.value=YO+S.y;CAU.upd(YO+S.y);LIQ.u.uRp.value.set(.0010*D.gr,t*26,.012,-.030);CHR.set(chrTxt(S.t));PR.set(S.V);if(PRG.position.z!==D.z||PRG.position.x!==PB.x+D.px){PRG.position.set(PB.x+D.px,PRY,D.z);if(BAKE.done)liveReq(0)}
+function wSync(dt,Q){const t=D.t%1000;LIQ.u.uHl.value=YO+S.y;CAU.upd(YO+S.y);LIQ.u.uRp.value.set(.0010*D.gr,t*26,.012,-.030);CHR.set(chrTxt(S.t));PR.set(S.V);if(PRG.position.z!==D.z||PRG.position.x!==PB.x+D.px){PRG.position.set(PB.x+D.px,PRY,D.z)}
  MAN.rotation.y=-D.gr*3.4;PAL.rotation.y=D.pa*Math.PI/2;
  const inP=D.z<.004;GOT.set(Q,VG,PB.y-(inP?PRY+PR.y(S.V):.0072),dt,!D.jet);PBN.u.uTt.value=t;const k=inP?0:D.jet?1.2:Math.max(0,1-GOT.f*2.2);JO.visible=D.jet;JW.visible=false;let xc=PB.x;
  if(D.jet){const u=uM(Q*1e-6),j=JO.u,w=JW.u,yS=inP?PRY+PR.y(S.V):.0072,y0=YO-.0002;let tf=Math.sqrt(2*(y0-yS)/G);const xw=PB.x+D.px+.0095-.0009,tw=(xw-XE)/u;if(inP&&tw<tf){const yw=y0-.5*G*tw*tw,v0=.45;tf=tw;JW.visible=true;w.uP0.value.set(xw,yw,0);w.uV0.value.set(0,-v0,0);w.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*(yw-yS)))/G;w.uTt.value=t}j.uP0.value.set(XE-.0004,y0,0);j.uV0.value.set(u,0,0);j.uR.value=LAB.D/2000;j.uLt.value=tf;j.uTt.value=t;xc=XE+u*tf}
@@ -31,7 +31,7 @@ function vaciar(){S.v=S.v?0:1;sig()}
 // «Recoger agua»: la probeta, vacía, pasa bajo la boca del tubo y el cronómetro se pone en marcha a la vez, con el pequeño desfase de hacerlo a mano
 function recoger(){if(S.st===1){S.st=2;D.d1=.08+.14*rnd()}else{S.st=1;S.t=0;S.V=0;D.in=false;D.d0=.08+.14*rnd()}sig()}
 function applyState(){const Q0=caudal(S.y);D.jet=uM(Q0)>.48;regimen(Q0);D.px=D.xt;D.gr=S.g;D.pa=S.v;D.z=S.st===1?PZ1:PZ0;PRG.position.z=9;wSync(0,Q0*1e6);invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>1.3&&x.D<1.5&&x.l>415&&x.l<425&&x.mu>9e-4&&x.mu<1.1e-3))return;LAB={D:+x.D,l:+x.l,mu:+x.mu};S={y:f('y',0,YMX,.1535),g:0,v:0,V:f('V',0,26.6),t:f('t',0,1e5),st:s.st?2:0,rx:f('rx',-40,40),lx:f('lx',-5,3),md:s.md==='D'?'D':'l'};if(!S.st)S.t=S.V=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

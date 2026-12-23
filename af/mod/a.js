@@ -56,3 +56,5 @@ const CBW=CBL.casters.map(q=>{const p=q.geometry.attributes.position,b=p.array.s
 {const B=new Body(SC);B.push(MX(GX,0,GZ-.0650,0,Math.PI));placaC(B,.0520,.0310,['Generador de funciones','230 V ~  50/60 Hz','T 0,5 A   30 VA'],'gen',MX(-.0330,.0480,.0003));for(const x of[-.0680,.0680])for(const y of[.0160,.0810])tornC(B,mul(MX(x,y,0),AZ),.0023,'cruz',M.nik,x*40+y*90);for(let i=0;i<5;i++)B.add(rbox(.0480,.0022,.0010,.0004,.03),M.blk2,MX(.0330,.0580+i*.0050,.0000));B.pop();cableRed(B,MX(GX-.040,.0320,GZ-.0650,0,Math.PI),[[GX-.046,.000],[GX-.070,-.060],[GX-.062,-.200],[GX-.080,-.360]]);B.done()} // el generador, enchufado a la red
 /* ================= para medir la longitud: la regla ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,700,28,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.rotation.x=-Math.PI/2;RGG.position.set(-.35,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(VIB,KNG,CBL.g,...BTB.map(b=>b.g));

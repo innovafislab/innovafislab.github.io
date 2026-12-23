@@ -24,7 +24,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 - La escena ocupa todo lo que queda a la izquierda de la guía. La guía, siempre con el mismo ancho en todas las simulaciones, se puede ocultar.
 - Arriba a la izquierda de la escena, en este orden: «Vista inicial», el botón naranja de visualización y el de reinicio (↺).
 - Los mandos van en un panel pequeño dentro de la escena, en el rincón donde menos estorbe: 268 px de ancho, agrupados, sin título. Para hacerle sitio se desplaza el encuadre; nunca se achica el montaje.
-- Abajo a la izquierda, los recuadros de lectura: ampliaciones de lo que hay que leer (regla, dinamómetro, termómetro) y pantallas de los aparatos, cada uno con su rótulo corto y su unidad. Los recuadros se amplían a su vez con la rueda o con dos dedos.
+- Los recuadros de lectura son ampliaciones de lo que hay que leer (regla, dinamómetro, termómetro) y pantallas de los aparatos, cada uno con su rótulo corto y su unidad. Si el montaje es ancho, van en fila abajo a la izquierda; si es alto, en columna en el lado izquierdo, para que el aparato se vea más cerca (pedido de Rubén, 23 dic 2026). Se amplían a su vez con la rueda o con dos dedos.
 - Nada tapa el montaje en la vista inicial: ni botones, ni panel, ni recuadros.
 
 ## Móvil en vertical
@@ -76,6 +76,13 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 
 - Al abrirla, todo está ya montado, encendido y midiendo algo. No hay que encender ni ajustar nada antes.
 - Al salir y volver a entrar en la misma sesión se conserva lo último.
+
+## Luz, fluidez y sonido
+
+- Luz de día y colores limpios. Nada de tono gris ni de niebla: cada aparato tiene que distinguirse de la mesa y de la pared de un vistazo, también el calibre.
+- Fluida en un portátil normal, sin tarjeta gráfica. La sombra de lo que se mueve va con la pieza, nunca detrás. Al parar, la imagen queda nítida y no se vuelve a desenfocar, sobre todo números y escalas.
+- Sonidos que salgan de lo que ocurre: un motor suena más agudo si gira más deprisa, un chorro según su caudal, una gota cuando cae. Discretos, con un altavoz para quitarlos.
+- Los tres están resueltos en `af/motor/`.
 
 ## Aparatos y montaje
 

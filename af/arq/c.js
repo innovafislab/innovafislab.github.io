@@ -13,12 +13,12 @@ function nivel(z,r){let y=VA0,v=0;for(let k=0;k<6;k++){v=casq(z,y,r);y=VA0+v/VAC
 function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.0025)),h=dt/n,Kd=DIN[D.d].n/.1*LAB.k[D.d];let mv=false;
  // cambio de esfera o de dinamómetro: primero sube el brazo; después, las piezas van y vienen
  const ch=D.e!==S.e||D.d!==S.d;if(ch&&!D.tr&&D.h>HTOP-.0015){D.tr=1e-6;D.oe=D.e;D.od=D.d;D.x=D.v=0;D.te=S.e;D.td=S.d}
- if(D.tr){D.tr+=dt/1.05;mv=true;if(D.tr>=1){D.tr=0;D.e=D.te;D.d=D.td;D.x=D.v=0;if(D.e===S.e&&D.d===S.d){S.h=H00;mcSync()}BAKE.request()}}
+ if(D.tr){D.tr+=dt/1.05;mv=true;if(D.tr>=1){D.tr=0;D.e=D.te;D.d=D.td;D.x=D.v=0;if(D.e===S.e&&D.d===S.d){S.h=H00;mcSync()}}}
  const go=(ch||D.tr)?HTOP:S.h,r=rad(D.e),m=LAB.r[D.e]*vol(D.e),w=m*G,z0=D.z;
  for(let i=0;i<n;i++){const dh=cl(go-D.h,-h*.26,h*.26);if(dh){D.h+=dh;mv=true}if(D.tr)continue;const z=D.h-LRE-D.x,[y,v]=nivel(z,r),E=ROW*v*G,me=m+.5*ROW*v,c=2*Math.sqrt(Kd*me)*(.10+.30*v/vol(D.e));D.v+=(w-E-Kd*D.x-c*D.v)/me*h;D.x+=D.v*h;
   if(D.x>XMX){D.x=XMX;D.v=Math.min(0,D.v)*-.2}if(D.x<0){D.x=0;D.v=0}const zf=ZF-R0+r;if(D.h-LRE-D.x<zf){D.x=Math.max(0,D.h-LRE-zf);D.v=0}D.y=y;D.E=E}
  D.z=D.h-LRE-D.x;D.F=Kd*D.x;const moj=D.z-r<D.y&&D.z+r>D.y-.004;D.rip+=((moj?Math.min(1,Math.abs(D.z-z0)/Math.max(dt,.004)/.05):0)-D.rip)*Math.min(1,dt*(moj?8:2.2));
- D.t+=dt;if(Math.abs(D.v)>2e-5||D.rip>.015)mv=true;wSync();if(mv){D.lt=(D.lt||0)+dt;if(D.lt>.5&&!D.tr&&window.__draw!==false){D.lt=0;liveReq()}}else if(D.mvd){D.lt=0;BAKE.request()}D.mvd=mv;return mv}
+ D.t+=dt;if(Math.abs(D.v)>2e-5||D.rip>.015)mv=true;wSync();return mv}
 // de la mesa al gancho o del gancho a la mesa: por un arco, sin atravesar nada
 const arco=(a,b,t,al)=>{const s=ease(t);return a.clone().lerp(b,s).add(V3(0,al*Math.sin(Math.PI*s),0))},P0=V3(),QA=new THREE.Quaternion();
 function wSync(){const t=D.t%1000,hz=D.h;ARM.position.y=hz;const s=D.tr,cam=s>0&&D.oe!==D.te,cad=s>0&&D.od!==D.td,on=!(cam||cad);
@@ -31,7 +31,7 @@ function setH(v){v=cl(v,HLOW,HTOP);if(v===S.h)return;S.h=v;sig()}
 function esfera(i){if(MED.on){medE(i);return}if(i===S.e)return;S.e=i;sig()}
 function dinam(i){if(i===S.d)return;S.d=i;sig()}
 function applyState(){D.tr=0;D.e=S.e;D.d=S.d;D.h=S.h;D.v=0;const K=DIN[D.d].n/.1*LAB.k[D.d];D.x=.02;for(let i=0;i<400;i++){const r=rad(D.e),z=D.h-LRE-D.x,[y,v]=nivel(z,r);let x=cl((pes(D.e)-ROW*v*G)/K,0,XMX);const zf=ZF-R0+r;if(D.h-LRE-x<zf)x=Math.max(0,D.h-LRE-zf);D.x+=(x-D.x)*.2;D.y=y;D.E=ROW*v*G}D.z=D.h-LRE-D.x;D.F=K*D.x;D.rip=0;for(let i=0;i<NE;i++)ESF[i].B.g.scale.setScalar(LAB.D[i]/2000/R0);calUb();wSync();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.every(v=>v>p&&v<q);if(!(ok(x.D,NE,41,43)&&ok(x.r,NE,1000,13000)&&ok(x.k,3,.9,1.1)))return;LAB={D:x.D,r:x.r,k:x.k};const e=Math.round(f('e',0,4,1)),d=Math.round(f('d',0,2,1)),m=Math.round(f('m',0,4,1));S={e,d,h:f('h',HLOW,HTOP,H00),m,q:f('q',LAB.D[m],70)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

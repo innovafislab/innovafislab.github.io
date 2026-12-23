@@ -20,7 +20,7 @@ const LED=new THREE.Mesh(new THREE.CircleGeometry(.0018,20),new THREE.MeshBasicM
 // VRI: radio interior; YF, fondo; ZA, altura del borde de abajo del anillo con el brazo en el centro de la zona blanca
 const VRI=.0400,YF=YPL+.0022,VH=.062,VAC=Math.PI*VRI*VRI,ZA=YPL+.0365,VAS=new THREE.Group();VAS.position.y=YPL;SC.add(VAS);
 glassCyl(VAS,VRI,.0422,.0006,VH,{n:80});wetMesh(VAS,new THREE.CircleGeometry(.0420,60).rotateX(-Math.PI/2).translate(0,.0008,0),glassMat({a:.03,e:.5,side:THREE.DoubleSide,k:.8}),0);wetMesh(VAS,new THREE.TorusGeometry(.0412,.0010,8,72).rotateX(Math.PI/2).translate(0,.0014,0),glassMat({solid:true}),3);wetMesh(VAS,new THREE.TorusGeometry(.0427,.0011,10,90).rotateX(Math.PI/2).translate(0,VH,0),glassMat({solid:true}),3);
-const AGU=aguaCil(SC,VRI-.0002,YF,YPL+VH-.003,{mh:.0015,mat:{dif:true,steps:12}});
+const uOc={value:[new THREE.Vector4(0,0,.0017,0),new THREE.Vector4(0,0,.00062,9)]},AGU=aguaCil(SC,VRI-.0002,YF,YPL+VH-.003,{mh:.0015,u:{uOc},head:'uniform vec4 uOc[2];',ob:'float m=-1.;for(int i=0;i<2;i++){vec4 O=uOc[i];vec2 c=p.xz-O.xy;float a=dot(d.xz,d.xz),b=dot(c,d.xz),C=dot(c,c)-O.z*O.z,h=b*b-a*C;if(h>0.&&a>1e-7){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y<O.w&&y>uOc[0].w-.0115&&(m<0.||s<m))m=s;}}return m;',mat:{dif:true,steps:12,obW:'cil',nOb:2}}); // dentro del agua se ve el termómetro, que se corta y se desplaza en la superficie: uOc, el bulbo y la columna (x, z, radio y altura de arriba)
 /* ================= la película de agua que levanta el anillo ================= */
 // Dos faldas, una por fuera del anillo y otra por dentro, que bajan hasta la superficie. uF: (altura del agua, lo que sube la película, radio del anillo, anchura)
 const FIL=(()=>{const n=72,m=16,S=[],T=[],I=[];for(const s of[1,-1]){const o=S.length;for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){S.push(s*(i/n+1));T.push(j/m)}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=o+i*(m+1)+j,b=a+1,c=a+m+1,d=c+1;I.push(a,b,c,b,d,c)}}
@@ -67,7 +67,7 @@ SOP.add(lathe([[.0061,.0295],[.0115,.0295],[.0115,.0340],[.0061,.0350]],.0008,30
  SOP.add(rosca(.0037,.0046,.0004,.0412,.0018,{n:26,q:6}),M.nik,MX(CX-.0051,ys,RZ,0,0,Math.PI/2)).add(cyl(.0037,0,.0420,.0006,24,{cell:.03}),M.nik,MX(CX-.0051,ys,RZ,0,0,Math.PI/2)).add(rbox(.0090,.0200,.0200,.0014,.01),MP.zam,MX(CX-.0500,ys,RZ));palaAt(SOP,MX(RX,y,RZ-.0062,-Math.PI/2),.0240)}
 // del soporte sale la pinza del termómetro; de la varilla de la placa, la del tubo de vidrio
 brazoP(SOP,RX,RZ,.1830,XTE,ZTE,.0025,.0060);brazoP(SOP,.0450,-.1480,.1980,XTU,ZTU,.0030);SOP.done();
-const TER=termo(SC,{t0:0,t1:100,u:.95,y0:.0960});TER.g.position.set(XTE,YTE,ZTE);
+const TER=termo(SC,{t0:0,t1:100,u:.95,y0:.0960});TER.g.position.set(XTE,YTE,ZTE);uOc.value[0].set(XTE,ZTE,.0017,YTE+.0125);uOc.value[1].set(XTE,ZTE,.00062,9);
 
 /* ================= jeringuilla y tubo de goma ================= */
 // Tumbada en la mesa, apoyada en el cuerpo y en las aletas; JX, extremo de la boquilla; JR, radio interior; JA, sección
@@ -87,3 +87,5 @@ JER.updateMatrixWorld(true);const JP=x=>{const v=V3(x,0,0).applyMatrix4(JER.matr
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.06;CAL_T.position.set(.030,.0004,.150);
 /* ================= para la ventana de medida: el anillo, suelto, de frente ================= */
 const AN2=new THREE.Group();SC.add(AN2);AN2.position.set(0,2.2,0);const ANC=new Body(AN2);ANC.add(lathe([[RAN+.00028,.0010],[RAN+.00028,HAN],[RAN-.00028,HAN],[RAN-.00028,.0010],[RAN,0]],.00006,120,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}),AZ);ANC.done();AN2.traverse(q=>{q.userData.noFit=q.userData.noFis=true});
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(RUE,BRZ,ANL,EMB,PKN,CAL);

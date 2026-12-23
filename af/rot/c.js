@@ -27,7 +27,7 @@ function knobSync(){KNB[0].r.rotation.z=-(-140+280*S.v/VMX)*DEG;KNB[1].r.rotatio
 // «Empezar» pone la barrera a cero y deja el cronómetro listo: arranca con el siguiente paso de la cartulina
 function crono(){if(S.st===1||S.st===2){if(S.st===1){S.st=0;S.t=0}else S.st=3}else{if(D.w<.5){S.st=0;S.t=0;S.n=0;CNT.set(vt(0));CHR.set(chrTxt(0));mcSync();invalidate();return}S.st=1;S.t=0;S.n=0;CNT.set(vt(0));CHR.set(chrTxt(0))}mcSync();invalidate()}
 function applyState(){knobSync();CNT.set(vt(S.n));CHR.set(chrTxt(S.t));steady();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.k>2&&x.k<4&&x.a>.06&&x.a<.08))return;LAB={k:+x.k,v0:cl(+x.v0||1,.5,1.5),a:+x.a,y0:cl(+x.y0||0,-.001,.001)};S={v:f('v',0,VMX,6.2),t:f('t',0,1e5),n:Math.round(f('n',0,1e6)),st:s.st===3?3:0,rx:f('rx',-40,40),md:s.md==='a'?'a':'c'};if(S.st===0){S.t=0;S.n=0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

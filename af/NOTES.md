@@ -1,4 +1,5 @@
 # Bloque de Acústica y Fluidos: notas de las apps
+Desde el 23 dic 2026 estas prácticas usan el motor 2 (`af/motor/`, ver su LEEME.md). Lo que sigue sobre luz, sombras y fondo describe el antiguo, el de `af/common/`.
 ## Código común (af/common)
 - build.py <app> [destino]: cabecera, diálogo y cola de app-amp-campo-magnetico.html + css.html + <app>/css.html + guia.html + scn.js (SCN y constantes de la mesa) + eng.js (motor de luz de bc) + lib_a/lib_b (materiales, clavijas, varillas, bases, mordazas, cables, cronómetro CHR, mesa FLOOR con canto) + wet.js (vidrio y líquidos con refracción real, segunda pasada en la capa 6) + a.js (piezas) + core.js (cámara, encuadre, recuadros, ventanas, arrastre por KEYS, resalte HLG, bucle con paso(dt), panel mcSl/mcActs/mcTabs, sesión) + c.js (estado, física, ventana, panel) + boot.js. API: window.__app.
 - Pruebas (af/t): multi.js (varias vistas; P=página), err.js (arranque), ev.js (evalúa un guion), base.js + *_beh.js (comportamiento), sheet.py (hoja de imágenes). window.__draw=false: no dibuja (rápido); window.__frz: congela la física.

@@ -21,7 +21,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.004)),h=
     let a=0,b=SM;const N=s=>S.F/1000-Fm/1000*gS(s/SM)-KB*(H+s-ZA);if(N(SM)>0||H+SM<ZA-YMX)ye=9;else{for(let k=0;k<18;k++){const c=(a+b)/2;if(N(c)>0)a=c;else b=c}ye=Math.max(-YMX,H+a-ZA)}
     if(ye===9){S.w=0;D.col=1;D.cs=Math.max(0,D.s);D.rip=1;D.v+=.25;ye=yf}}}
   const om=S.w?26:20,z=S.w?1.0:.32;D.v+=(-om*om*(D.y-ye)-2*z*om*D.v)*h;D.y+=D.v*h;if(D.y>YMX){D.y=YMX;D.v*=-.25}if(D.y<-YMX){D.y=-YMX;D.v*=-.25}D.s=S.w?Math.max(0,ZA+D.y-H):0;D.Fs=S.w?Fm*gS(cl(D.s/SM,0,1)):0}
- if(D.col>0){D.col=Math.max(0,D.col-dt/.11);mv=true}if(D.rip>.01){D.rip*=Math.exp(-dt*2.1);mv=true}else D.rip=0;if(Math.abs(D.v)>1.5e-5)mv=true;D.t+=dt;wSync();if(D.mvd&&!mv)BAKE.request();D.mvd=mv;return mv}
+ if(D.col>0){D.col=Math.max(0,D.col-dt/.11);mv=true}if(D.rip>.01){D.rip*=Math.exp(-dt*2.1);mv=true}else D.rip=0;if(Math.abs(D.v)>1.5e-5)mv=true;D.t+=dt;wSync();return mv}
 const P3=V3(),TPT=()=>V3(0,CY+D.y-.0024,0);
 function wSync(){const t=D.t%1000,za=ZA+D.y;BRZ.rotation.z=Math.asin(-D.y/CX);RUE.rotation.z=-S.F*GRA;ANL.position.y=za;const nu=V3(0,za+HAN+YNU,0);for(let i=0;i<3;i++){const a=i*2.094+.5;pon(HLS[i],V3(RAN*Math.cos(a),za+HAN-.0004,RAN*Math.sin(a)),nu)}pon(HLS[3],nu,TPT());
  AGU.u.uHl.value=D.H;AGU.u.uRp.value.set(.0009*D.rip,t*30,0,0);const s=S.w?D.s:(D.cs||0)*D.col*D.col;FIL.visible=s>.00025;FIL.u.uF.value.set(D.H-.00015,s+.00015,LAB.D/2000,.0011+.0006*Math.min(1,s/SM));if(!S.w)FIL.u.uF.value.w=.0011;
@@ -30,8 +30,8 @@ const sig=()=>{mcSync();invalidate()};
 function setV(v){v=cl(v,0,VMX);if(v===S.V)return;S.V=v;sig()}
 function setF(v){v=cl(Math.round(v*100)/100,0,FMX);if(v===S.F)return;S.F=v;sig()}
 function setP(v){v=v<20?0:cl(v,20,TPX);if(v===S.P)return;S.P=v;sig()}
-function applyState(){D.V=S.V;D.H=niv(S.V);D.y=0;D.v=0;D.col=0;D.rip=0;D.t=0;ANL.scale.set(LAB.D/19.65,1,LAB.D/19.65);AN2.scale.set(LAB.D/19.65,LAB.D/19.65,1);for(let i=0;i<150;i++){const T=S.T;paso(.01);S.T=T}D.mvd=false;calUb();wSync();invalidate()}
-function reinicio(){S=initState();D.br=nueR();applyState();BAKE.request();mcSync()}
+function applyState(){D.V=S.V;D.H=niv(S.V);D.y=0;D.v=0;D.col=0;D.rip=0;D.t=0;ANL.scale.set(LAB.D/19.65,1,LAB.D/19.65);AN2.scale.set(LAB.D/19.65,LAB.D/19.65,1);for(let i=0;i<150;i++){const T=S.T;paso(.01);S.T=T}calUb();wSync();invalidate()}
+function reinicio(){S=initState();D.br=nueR();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>19.5&&x.D<19.8&&x.T0>=18&&x.T0<=25&&x.a>.97&&x.a<=1&&x.b>1&&x.b<1.07))return;LAB={D:+x.D,T0:+x.T0,a:+x.a,b:+x.b};S={V:f('V',0,VMX,V00),F:f('F',0,FMX,F00),P:f('P',0,TPX),T:f('T',15,100,LAB.T0),q:f('q',LAB.D,40),w:s.w?1:0};if(S.P&&S.P<20)S.P=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

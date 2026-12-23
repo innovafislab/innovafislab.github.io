@@ -50,3 +50,5 @@ const STW=stopwatch(MX(-.205,0,.150,0,.14));const CAU=caustica({x:TX,z:0,ri:RI,r
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,.0004,.215);
 /* ================= el agua que cae ================= */
 const JO=jet(SC,{r:RD*.93,n:110,ond:.55}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(MAN,TAP,CAL);

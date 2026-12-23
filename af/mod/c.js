@@ -12,8 +12,8 @@ const cel=()=>Math.sqrt(MAS*G*LAB.p/LAB.mu),arm=n=>n*cel()/(2*(XP-S.x));
 function amp(f){const L=XP-S.x,k=2*Math.PI*f/cel(),d=LAB.w/(2*f),a0=S.a/100*.00135/Math.sqrt(1+(f/95)**2),q=Math.sinh(k*d*L)**2+Math.sin(k*L)**2,o=new Float32Array(N0+1);for(let i=0;i<=N0;i++){const u=L*(1-i/N0),v=a0*Math.sqrt((Math.sin(k*u)**2+Math.sinh(k*d*u)**2)/q);o[i]=.032*Math.tanh(v/.032)}return o}
 let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else D.A.set(AT);D.mx=m;const dx=S.x-D.x;if(dx){D.x+=cl(dx,-dt*.25,dt*.25);mv=true}
- D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();if(D.mvx&&!dx)BAKE.request();D.mvx=!!dx;return mv}
-function wSync(){const x0=D.x,sh=x0-XVN;VIB.position.x=x0;for(const {q,p,b,w} of CBW)if(q.userData.sh!==sh){for(let i=0;i<w.length;i++)p.array[3*i]=b[3*i]+w[i]*sh;p.needsUpdate=true}for(const {q} of CBW)q.userData.sh=sh;
+ D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv}
+function wSync(){const x0=D.x,sh=x0-XVN;VIB.position.x=x0;for(const {q,p,b,w} of CBW)if(q.userData.sh!==sh){for(let i=0;i<w.length;i++)p.array[3*i]=b[3*i]+w[i]*sh;p.needsUpdate=true;q.userData.sh=sh;CBL.deforma(q)}
  if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A,GAR);EJE.position.y=0;COL.pon(0,0,0)}
  DSG.set(S.f.toFixed(1).replace('.',',')+'|'+S.dg);KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0018:0)}
 const sig=()=>{mcSync();invalidate()};
@@ -22,7 +22,7 @@ function setA(v){v=cl(Math.round(v),0,100);if(v===S.a)return;S.a=v;reA();sig()}
 function setX(v){v=cl(Math.round(v*2e4)/2e4,XV1,XV2);if(v===S.x)return;S.x=v;reA();sig()}
 function boton(i){D['b'+i]=performance.now();setTimeout(()=>{wSync();invalidate()},180);if(i===2)S.dg=(S.dg+1)%3;else setF(S.f+(i?-1:1)*Math.pow(10,S.dg-1));wSync();sig()}
 function applyState(){reA();D.A.set(AT);D.x=S.x;wSync();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.w<.8))return;LAB={mu:+x.mu,p:+x.p,w:+x.w};S={x:f('x',XV1,XV2,-.282),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:Math.round(f('a',0,100,70)),dg:Math.round(f('dg',0,2)),rx:f('rx',-60,60),W:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

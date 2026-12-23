@@ -101,7 +101,7 @@ const PCW=.300,PCD=.206,PCT=.0125,LPT=new THREE.Group();SC.add(LPT);const LPB=ne
  for(const s of[-1,1])LPB.add(cyl(.0047,-.0230,.0230,.0008,26,{cell:.006}),mPC,MX(s*.0980,.0024,-.0020,0,0,Math.PI/2));LPB.add(cyl(.0040,-.0740,.0740,.0006,18),mCub,MX(0,.0024,-.0020,0,0,Math.PI/2));LPB.pop();LPB.done()}
 const PW=1280,PH=800,PCC=document.createElement('canvas');PCC.width=PW;PCC.height=PH;const PCX=PCC.getContext('2d'),PCM=new THREE.CanvasTexture(PCC);PCM.encoding=THREE.sRGBEncoding;PCM.anisotropy=ANI;const PSC=dispMesh(LPT,.2840,.1775,dispMat(PCM),mul(MX(0,PCT,-PCD/2+.0060),MX(0,0,0,-AT),MX(0,.1080,.0012)));
 // el cristal de la pantalla refleja la sala
-{const q=wetMesh(LPT,new THREE.PlaneGeometry(.2930,.1990).applyMatrix4(mul(MX(0,PCT,-PCD/2+.0060),MX(0,0,0,-AT),MX(0,.1060,.0016))),glassMat({a:0,e:.55,p:4.2,k:.55}),3);q.raycast=()=>{};q.userData.noFis=true}
+{const q=wetMesh(LPT,new THREE.PlaneGeometry(.2930,.1990).applyMatrix4(mul(MX(0,PCT,-PCD/2+.0060),MX(0,0,0,-AT),MX(0,.1060,.0016))),glassMat({a:0,e:.45,p:4.2,k:.15}),3);q.raycast=()=>{};q.userData.noFis=true}
 /* ================= dónde va cada cosa, y los cables ================= */
 // LAY: una fila para la pantalla apaisada y otra para la vertical; en cada una, los diapasones pequeños y los grandes. g: grupo de los diapasones; r: cuánto está girado; d: ángulo de la línea que une las dos cajas, respecto a los diapasones; b: desplazamiento de la base de los pequeños; m: sensor, en la mesa y hacia dónde mira; i: interfaz y hacia dónde le sale el cable USB; pc: portátil; k: lado del portátil en el que se enchufa, y dónde
 const LAY=[[{g:[-.215,0],b:[-.010,-.068],m:[-.129,.039,-.91,-.41],i:[-.030,.010,-.05,-1],pc:[.205,-.070,-.30],k:[-1,.060]},
@@ -119,3 +119,5 @@ const AIR=[0,1].map(i=>{const g=new THREE.Group();g.visible=false;g.userData.noF
  for(let k=0;k<8;k++){const q=new THREE.Mesh(G,m);q.add(new THREE.LineSegments(GE,e));q.renderOrder=7;q.userData.s=(k+.4)/7.7;g.add(q);L.push(q)}
  return {g,set(d){for(const q of L){const s=q.userData.s;q.position.set(0,CY+CH/2,-CL/2+CT+.002+s*(CL-CT-.003)+d*Math.sin(s*Math.PI/2))}}}});
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(MAZ,PES,CAL,...DP.map(d=>d.G));

@@ -22,7 +22,7 @@ function grifo(){S.g=S.g?0:S.y<YMX-.002?1:0;sig()}
 function tapon(){S.p=S.p?0:1;if(S.p&&S.y<0)S.y=0;sig()}
 function crono(){if(S.st===1)S.st=2;else{S.st=1;S.t=0}sig()}
 function applyState(){D.tp=S.p;D.gr=S.g;calUb();wSync();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',0,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,qD:f('qD',60,LAB.D),qd:f('qd',.5,LAB.d),md:s.md==='d'?'d':'D'};if(!S.st)S.t=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */

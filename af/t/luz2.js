@@ -1,0 +1,12 @@
+// luz2.js app nombre az,el,dist,x,y,z 'js que cambia de sitio las piezas' : la misma escena con lo móvil al vuelo (a) y con todo calculado con las más de cien direcciones (b)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const [A,n,v,js]=process.argv.slice(2);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking']});
+const p=await b.newPage({viewport:{width:1100,height:800}});const er=[];p.on('console',m=>{const t=m.text();if(/rror|WARN|warn/.test(m.type()+t)&&!/ERR_FAILED|Failed to load|swiftshader|GPU stall/i.test(t))er.push(t.slice(0,1500))});p.on('pageerror',e=>er.push(e.message+(e.stack||'').slice(0,500)));
+await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.addInitScript(()=>{window.__draw=false;window.__mv=[];window.__movil=i=>__mv.push(i)});await p.goto('http://localhost:8790/'+(/html/.test(A)?A:'_'+A+'.html'));
+const listo=()=>p.waitForFunction(()=>window.__app&&__app.BAKE.done>0&&!__app.BAKE.busy&&!__app.BAKE.want,null,{timeout:150000}).catch(()=>console.log('sin luz'));await listo();
+await p.evaluate(()=>{document.querySelector('#gbtn').click();document.querySelectorAll('#mcBox,.ctls,#pinL').forEach(e=>e.style.opacity=0)});await p.waitForTimeout(300);
+await p.evaluate(v=>{if(v.length>1)__app.view(...v);window.__draw=true;__app.inv()},v.split(',').map(Number));await p.waitForTimeout(2500);
+await p.evaluate(js);await p.waitForTimeout(+(process.env.MS||9000));await listo();await p.waitForTimeout(1500);await p.evaluate(()=>{window.__frz=true;__app.inv()});await p.waitForTimeout(2500);await p.screenshot({path:'l2_'+n+'_a.png',clip:{x:15,y:68,width:1070,height:720}});
+const mv=await p.evaluate(()=>[...new Set([...__mv,...__app.BODIES.map((b,i)=>b.mov?i:-1).filter(i=>i>=0)])]);
+await p.evaluate(()=>{for(const b of __app.BODIES){b.mov=false;b.w=null}__app.BAKE.request();__app.inv()});await p.waitForTimeout(1000);await listo();await p.waitForTimeout(3000);await p.evaluate(()=>__app.inv());await p.waitForTimeout(2500);await p.screenshot({path:'l2_'+n+'_b.png',clip:{x:15,y:68,width:1070,height:720}});
+console.log(A,n,'móviles',JSON.stringify(mv),er.length?[...new Set(er)].slice(0,4).join('\n'):'sin errores');await b.close()})();

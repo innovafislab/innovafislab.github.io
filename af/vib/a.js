@@ -107,3 +107,5 @@ const OSC=osciloscopio(-.190,-.225,(x,X,Y,s)=>{const [A,p,f,td,vd,a,b,ph]=s.spli
  cableRed(CAB,mul(PMA,MX(-.0600,.0560,-CD,0,Math.PI)),[[AMX-.060,-.4860],[AMX-.060,-.5200]]);cableRed(CAB,mul(PMC,MX(.0500,.0560,-CD,0,Math.PI)),[[COX+.050,-.4860],[COX+.050,-.5200]]);
  {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480);cableAt(CAB,[e,f,[f[0],f[1]-.0150,f[2]-.0130],[f[0],f[1]-.0500,f[2]-.0170],[f[0],f[1]-.1400,f[2]-.0180],[f[0],-.3000,f[2]-.0180]],M.cab,.0032,{libre:1})}
 CAB.done()}
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(...CUN.map(c=>c.g),DYN.g,EJE,PAL,OSC.T.g,OSC.V.g);

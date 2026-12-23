@@ -2,7 +2,7 @@
 
 | Puesto | Bloque de `laboratorios.html` | Archivos en `main` | Carpetas y módulos en `taller` |
 |---|---|---|---|
-| 1 | Acústica y Fluidos (`#fluidos`) y el motor común | `app-flu-*` | `af/common/`, `af/f/`, `af/t/` y las diez carpetas actuales |
+| 1 | Acústica y Fluidos (`#fluidos`) y el motor común | `app-flu-*` | `af/common/`, `af/motor/`, `af/oido/`, `af/sala/`, `af/f/`, `af/t/` y las diez carpetas `rot vac vis dar arq ten den mod vib ond` |
 | Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | no usa el taller |
 | Termodinámica | Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 | Electromagnetismo | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |

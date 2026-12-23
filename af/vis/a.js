@@ -42,3 +42,5 @@ const STW=stopwatch(MX(XE-.128,0,.108,0,-.12));
 const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=jet(SC,{r:.0042,n:50,ord:1,ond:.6});
 /* ================= para medir el tubo: regla y lupa graduada (solo en la ventana de medida) ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
+// lo que se mueve: su sombra se calcula en cada fotograma
+movil(MAN,PAL,PRG);

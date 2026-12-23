@@ -1,0 +1,65 @@
+# Motor 2 (23 dic 2026)
+
+Lo usan las diez prácticas de Acústica y Fluidos. Está aparte de `af/common/`, que sigue igual: las prácticas de los demás bloques, y los módulos que tienen encima, no cambian ni hay que tocarlas.
+
+Se hizo porque Rubén pidió tres cosas que valen para todos los bloques: que las sombras no vayan con retraso ni frenen un portátil normal, que se quite el tono gris («como si el día estuviera nublado») y que en los montajes altos las ventanitas vayan a la izquierda para ver el aparato más cerca. Después pidió sonidos.
+
+## Usarlo
+
+En el `app.json` de la práctica, `"motor": 2`. Con eso, `af/common/build.py`, `pub.sh`, el comprobador físico y las pruebas ya usan esta carpeta. Los módulos propios de cada bloque se siguen buscando en `af/common/`.
+
+Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
+
+1. Quitar de `mods` los módulos que arreglaban la luz, el fondo, el ritmo o la nitidez del motor antiguo: aquí ya están resueltos, y se pisarían.
+2. Declarar lo que se mueve al final de `a.js`: `movil(PIEZA, GRUPO, ...)`. Es lo único obligatorio.
+3. Quitar `liveReq()`, `SCN.plt` y `uL.uMx`: ya no existen.
+4. Mirarla y pasar sus pruebas.
+
+## Luz (`luz.js`)
+
+- Lo que no se mueve lleva la luz calculada de antemano, con más de cien direcciones. Lo declarado con `movil` se ilumina y da sombra en el mismo fotograma: no queda ninguna sombra atrás.
+- Si algo se mueve y no se ha declarado, su sombra se queda donde estaba. `node af/t/mov1.js <práctica>` lo encuentra.
+- `node af/t/luz2.js` compara la luz al vuelo con la calculada entera.
+
+## La sala (`env.js`, `eng.js`)
+
+- Mesa azul de laminado, pared de azulejo blanco a 11 cm de la mesa y luz de ventana. El panorama es propio: se calcula con `af/sala/sala.c` y `mkenv.py`.
+- La curva de tono no tiñe: lo blanco queda blanco. `SCN.mesa:{alb,col}` cambia el color de la mesa.
+- Los bordes de la mesa son nítidos.
+
+## Fluidez (`core.js`, `foto.js`)
+
+- `ESC` baja la resolución solo mientras algo se mueve, lo justo para el equipo, y vuelve a la máxima al pararse. La imagen quieta no se desenfoca.
+- `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve.
+- Los recuadros solo se redibujan si cambia lo que enseñan. `invalidate(true)`: solo se ha movido la cámara.
+- Medido en un portátil sin tarjeta gráfica: de 14 a 20 ms por fotograma a plena resolución y de 8 a 12 en movimiento.
+
+## Ventanitas
+
+`fitV0` prueba la fila de abajo y la columna de la izquierda y se queda con la que deja el aparato más cerca. No hay que hacer nada.
+
+## Sonido (`son.js` y `s.js`)
+
+Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran el sonido y su botón. No hay grabaciones: todo se calcula. `sonar` se llama 25 veces por segundo, mira el estado y pone los sonidos.
+
+- `SON.agua(sitio,{metal,fc})`: agua que cae. `set({Q,v,L,a,k})`: caudal en mL/s, velocidad, columna de aire del recipiente (el tono sube al llenarse) y radio de la boca.
+- `SON.motor(sitio,{n,R,lo,hi,am})`: algo que gira o vibra. `set(vueltas por segundo, golpeteo, siseo)`.
+- `SON.soplo`, `SON.zumba`, `SON.tonos`, `SON.roce`: aire, zumbido de red, tonos puros, piezas que se deslizan (`pon(valor,dt)`).
+- `SON.golpe(cuál,{v,r,pos,t})`: metal, cristal, madera, mesa, goma, plastico, clic, salto, rele, corcho, pitido, dedo. `SON.gota`, `SON.crono`.
+- `cam(clave,valor)`: avisa cuando algo cambia.
+
+Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre −26; un diapasón o una cuerda, entre −22 y −12. El altavoz se apaga para todas las prácticas a la vez (`ifl:mudo`).
+
+`af/oido/` sirve para revisar los sonidos sin oírlos: `taller.js` los calcula en un momento, `oido.py` dice qué cree que suena un clasificador (YAMNet) y su volumen, y `tex.py` compara la textura con grabaciones reales. Ni el clasificador ni las grabaciones están en el repositorio: el primero sale del paquete npm `@apocaliss92/scrypted-yamnet` (solo el archivo `yamnet.tflite` y su lista de clases) y las segundas, de `github.com/karolpiczak/ESC-50`, que solo se usan para comparar. Van en `/home/claude/w/oido/modelo/` y `/home/claude/w/oido/esc/`, fuera del repositorio.
+
+## Vidrio y agua (`wet.js`, `vas.js`)
+
+- La ventana se refleja sin tapar lo que hay dentro (`sua`).
+- Lo que está dentro del agua se declara (`ob`, `obW`) para verlo desplazado por la refracción: ejemplo, el termómetro de `af/ten`.
+
+## Pruebas
+
+- `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
+- `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.
+- `node af/t/<práctica>_beh.js`: se comporta como debe.
+- `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja, `__frz` congela la física y `__esc` fija la resolución en movimiento.
