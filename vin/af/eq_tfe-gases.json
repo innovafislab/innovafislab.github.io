@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  110,
+  70.49,
+  83.17,
+  17.6
+ ],
+ "html": "<text x=\"110\" y=\"82\" class=\"m a\" style=\"font-size:13px\" data-eq=\"1\">C<tspan dy=\"3.9\" font-size=\"10.1\">V</tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ΔQ / ΔT</text>",
+ "blk": "termo"
+}

@@ -88,7 +88,7 @@ const ESA=.0757,ESB=.0046,REG=mat('#f4f3ec',.60,0,{cloud:.10,dust:0,id:'esg',uni
  if(m<.5)n=glyph(vec2((X+.3335*h)/h,v),e);else{float a=(X+.3335*h+.86)/h;n=max(glyph(vec2(a+.375,v),e),glyph(vec2(a-.375,v),5.));vec2 u=vec2(X+.12,p.y-8.6);float d=min(length(u-vec2(0.,.16))-.42,length((u-vec2(-.16,-.42))*vec2(1.25,.8))-.30);n=max(n,clamp(-d/px+.5,0.,1.));}
  n*=ok*clamp((h/px-3.)/3.,0.,1.);float I=max(t,n);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.019,.022),I);}`});
 {const g=new THREE.Group(),B=new Body(g);GM.add(g);g.applyMatrix4(mul(TUB,MX(ESA,ESB,-.0050)));B.add(rbox(.1724,.0220,.0012,.0003,.012),REG);B.done()}
-rotulo(MAN,.0150,.0070,20,(x,w,h)=>{x.fillStyle='#16181b';TXT(x,'hPa',w/2,5.0,4.2,'center',700)},'hpa',mul(TUB,MX(.0172,.0102,-.0043)));
+rotulo(MAN,.0150,.0070,20,(x,w,h)=>{x.fillStyle='#16181b';TXT(x,'hPa',w/2,4.9,3.7,'center',700)},'hpa',mul(TUB,MX(.0172,.0102,-.0043)));
 MAN.done();
 /* ----- el aceite: rojo, en el depósito y en el tubo. uLv: altura a la que llega en el depósito ----- */
 const uLv={value:YL0},ACE=mat('#8f0b10',.10,0,{id:'ace',nocast:true,uniforms:{uLv},dust:0,head:'uniform float uLv;',vhead:'',frag:'if(vOP.y>uLv)discard;{vec2 u=vOP.xy-vec2('+XBU.toFixed(5)+','+YBU.toFixed(5)+');float q=length(u)/'+RBU.toFixed(5)+',d=(uLv-vOP.y);diffuseColor.rgb*=mix(1.12,.50,smoothstep(.45,1.,q))*mix(1.,.72,smoothstep(0.,.018,d))*(1.+.55*(1.-smoothstep(0.,.0011,d)));}'}),AC2=mat('#8f0b10',.08,0,{id:'ac2',nocast:true,dust:0});
@@ -137,7 +137,7 @@ function pulsadorG(par){const B=new Body(par),{W,H,D}=PK;B.add(rbox(W,H-.0006,D,
 
 /* ================= los aparatos, cada uno en su sitio ================= */
 const GF=new THREE.Group(),GN=new THREE.Group(),GE=new THREE.Group(),GP=new THREE.Group(),GA=new THREE.Group(),GV=new THREE.Group();SC.add(GF,GN,GE,GP,GA,GV); // fuente, contador, estación, pulsador, amperímetro y voltímetro
-const YCN=FBK.y0+FBK.H,YES=YCN+CK.y0+CK.H-.0002,PGA=pgd(),PGV=PGD;
+const YCN=FBK.y0+FBK.H,YES=YCN+CK.y0+CK.H-.0017,PGA=pgd(),PGV=PGD;
 const FUE=fuenteB(GF,MV,0),CNT=contadorG(GN),EST=estacion(GE),PUL=pulsadorG(GP),AMP=polimG(GA,9,'t',PGA),VOL=polimG(GV,3,'t',PGV);enchufeM(2);
 // [x, z, giro] de cada cosa, en apaisado (S) y en vertical (T). b: botella; k: hacia dónde va el brazo de la manguera; m: manómetro; mt: giro de su trípode; t: fuente, contador y estación; i: pulsador; a, v: amperímetro y voltímetro
 const LAY={S:{b:[-.022,-.170,20*DEG],k:-.10,m:[.225,-.155,0],mt:0,t:[-.262,0,0],i:[-.045,.082,0],a:[.158,.082,0],v:[.260,.082,0]},T:{b:[-.118,-.260,22*DEG],k:-1.1,m:[.110,.045,0],mt:Math.PI,t:[.118,-.100,0],i:[.036,.182,0],a:[-.088,.145,0],v:[-.183,.145,0]}};

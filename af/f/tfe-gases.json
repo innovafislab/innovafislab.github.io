@@ -1,1 +1,71 @@
-{"vertical":1,"estados":[["llave abierta","__app.llave(1);__app.pieza()",900]],"ok":[]}
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "llave abierta",
+   "__app.llave(1);__app.pieza()",
+   900
+  ],
+  [
+   "con presión",
+   "__app.D.m=1.1;__app.D.dp=110;__app.pieza()",
+   300
+  ]
+ ],
+ "ok": [
+  [
+   "botonL@.*|sockL@.*",
+   "cajaPH@.*|cuerpo@a(141|155)(#.*)?",
+   "botones y hembrillas, montados en su caja o en su clavija"
+  ],
+  [
+   "(cajaPH|espaldaPH|fuenteB|enchufeM)@.*",
+   "redM@.*",
+   "cable de red en su toma"
+  ],
+  [
+   "cuerpo@a17[678](#.*)?",
+   "plugAt@a155(#.*)?",
+   "cada cable, en su clavija"
+  ],
+  [
+   "cuerpo@a(33|36|39)(#.*)?",
+   "wetMesh@a(12|26|27|28|48)(#.*)?",
+   "tapones, electrodos y filamento, dentro de la botella y de su cuello"
+  ],
+  [
+   "wetMesh@a(12|26|27|28|53)(#.*)?",
+   "wetMesh@a(12|26|27|28|53)(#.*)?",
+   "capas de la misma pieza de vidrio"
+  ],
+  [
+   "cuerpo@a64(#.*)?",
+   "rodV@.*|tornC@a66(#.*)?",
+   "el soporte del manómetro, en su varilla y con su tornillo"
+  ],
+  [
+   "rodV@a61(#.*)?",
+   "tripodeL@.*",
+   "varilla metida en el trípode"
+  ],
+  [
+   "(cuerpo|wetMesh|edgeBox)@a(67|69|70|73|74|76|77|78|79|81|82|90|95|96|97|98)(#.*)?",
+   "(cuerpo|wetMesh|edgeBox)@a(69|70|73|74|77|78|95|96|97|98)(#.*)?",
+   "lo que va dentro del bloque de metacrilato del manómetro: conductos, aceite, regleta, nivel y tornillos"
+  ]
+ ],
+ "sujeto": [
+  [
+   "cuerpo@a76",
+   "el nivel, embutido en el metacrilato"
+  ],
+  [
+   "cuerpo@a90",
+   "la regleta, embutida en el metacrilato"
+  ],
+  [
+   "dispMesh@a118",
+   "la pantalla del contador, detrás de su ventana"
+  ]
+ ]
+}
