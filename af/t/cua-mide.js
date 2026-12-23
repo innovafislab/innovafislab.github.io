@@ -1,0 +1,16 @@
+// Banco de medida de las prácticas de Cuántica en el navegador del portátil. En cualquier página de la web, desde la consola:
+// const S='<sha>';(0,eval)(await (await fetch('https://raw.githubusercontent.com/innovafislab/innovafislab.github.io/'+S+'/af/t/cua-mide.js')).text());await __monta('cua-fra',S)
+// Luego, __ab([[nombre,código de antes,código de después]…],rondas,n): milisegundos de tarjeta de cada variante, intercaladas; __fluye(ms): cuánto ocupa cada fotograma al procesador mientras se gira la vista
+window.__monta=async(app,sha,rep=[])=>{let t=await (await fetch('https://raw.githubusercontent.com/innovafislab/innovafislab.github.io/'+sha+'/af/t/monta.js')).text();
+ const pre=`<head><script>window.__cb=[];window.requestAnimationFrame=f=>setTimeout(()=>{const a=performance.now();f(a);if(window.__graba)__cb.push([a,performance.now()-a])},8);window.cancelAnimationFrame=clearTimeout;<\/script>`,
+ ins=`window.__ev=c=>eval(c);
+window.__uno=async(f,n)=>{const gl=__app.R3.getContext(),e=gl.getExtension('EXT_disjoint_timer_query_webgl2'),Q=[];for(let i=0;i<n;i++){const q=gl.createQuery();gl.beginQuery(e.TIME_ELAPSED_EXT,q);f(i);gl.endQuery(e.TIME_ELAPSED_EXT);gl.flush();Q.push(q);if(i%4===3)await new Promise(r=>setTimeout(r,12))}const T=[];for(const q of Q){let k=0;while(!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE)&&k++<100)await new Promise(r=>setTimeout(r,6));T.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);gl.deleteQuery(q)}return T};
+window.__ab=async(L,rondas=5,n=6)=>{const R={};window.__frz=true;await __uno(__giro,24);for(let k=0;k<rondas;k++)for(const [nm,on,off] of (k%2?L.slice().reverse():L)){if(on)__ev(on);await __uno(__giro,2);const T=await __uno(__giro,n);if(off)__ev(off);(R[nm]=R[nm]||[]).push(...T)}const o={};for(const k in R){const T=R[k].sort((a,b)=>a-b);o[k]=[+T[Math.floor(T.length*.25)].toFixed(2),+T[T.length>>1].toFixed(2)]}return o};
+window.__bas=new THREE.MeshBasicMaterial({color:0x888888,toneMapped:false});
+window.__solo=f=>{window.__ocu=[];SC.traverse(q=>{if((q.isMesh||q.isPoints||q.isSprite)&&q.visible&&!f(q)){q.visible=false;window.__ocu.push(q)}})};window.__fin=()=>{for(const q of window.__ocu)q.visible=true};
+window.__en=(q,g)=>{for(let o=q;o;o=o.parent)if(o===g)return true;return false};
+window.__fluye=async(ms=3000)=>{window.__frz=false;__cb.length=0;window.__graba=true;const A=__app,c=A.camState(),t0=performance.now();let i=0;while(performance.now()-t0<ms){const u=(performance.now()-t0)/1000;A.view(c.az+.25*Math.sin(2*u),c.el+.05*Math.sin(3*u),c.dist,c.TG.x,c.TG.y,c.TG.z);i++;await new Promise(r=>setTimeout(r,8))}window.__graba=false;A.view(c.az,c.el,c.dist,c.TG.x,c.TG.y,c.TG.z);const T=__cb.map(v=>v[1]).sort((a,b)=>a-b),p=q=>+(T[Math.min(T.length-1,Math.floor(T.length*q))]||0).toFixed(1);return {n:T.length,p50:p(.5),p90:p(.9),p99:p(.99),max:p(1),largos:__cb.filter(v=>v[1]>12).map(v=>[Math.round(v[0]-t0),+v[1].toFixed(0)]).slice(0,12)}};
+window.__app=Object.assign({AFI,`;
+ const all=[['<head>',pre],['window.__app=Object.assign({AFI,',ins],...rep];
+ t=t.replace('const h=J(','let h=J(').replace("window.name='prueba'","window.__no=[];for(const [a,b] of window.__rep){if(!h.includes(a))window.__no.push(a.slice(0,50));h=h.split(a).join(b)}window.name='prueba'");window.__rep=all;
+ const g=(0,eval)(t);return [await g(app,sha),window.__no]};
