@@ -870,5 +870,27 @@
   ],
   "eq": "T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">b</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">/(</tspan>ω<tspan dy=\"3.4\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">−</tspan> ω<tspan dy=\"3.4\" font-size=\"10.1\" font-family=\"KaTeX_Main\">1</tspan><tspan dy=\"-3.4\" font-family=\"KaTeX_Main\">)</tspan>",
   "corner": "TR"
+ },
+ "mec-gir": {
+  "file": "_mec-gir.html",
+  "h4": "El giróscopo",
+  "name": "mec-giroscopo",
+  "lab": "mecanica",
+  "view": [
+   0.05,
+   0.3,
+   1.04,
+   0.005,
+   0.166,
+   0.03
+  ],
+  "js": "__app.setPart(1);__app.S().r=1;__app.S().tr=.108;__app.applyState();Object.assign(__app.D,{e:5,T:6.43,k0:0,k1:0,w:58,a:.6,g:0,gt:0,c:1,ct:1,ph:-.30,pi:0});__app.wSync();__app.LUZ.todo();window.__frz=true;",
+  "wait": 1500,
+  "crop": [
+   30,
+   150,
+   2790
+  ],
+  "corner": "TL"
  }
 }

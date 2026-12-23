@@ -48,7 +48,7 @@ function paso(dt){if(dt<=0||MED.on)return true;let mv=false;const ds=dt*VEL[S.r]
   // el contador, en la posición de dos impulsos: del primer corte del haz al siguiente
   if(D.ar&&D.g===1&&D.w>.5&&D.e===0){const p=TAU/D.w;D.tm+=ds;if(D.t1<0)D.t1=((BEA-D.a)%TAU+TAU)%TAU/D.w;if(D.tm>=D.t1+p){D.ar=0;S.tr=Math.min(9.999,Math.max(.001,Math.round((p+gau()*.0004)*1000)/1000));sig()}mv=true}}
  D.dv=D.a-a0;{const q=lento();if(q!==D.lt){D.lt=q;mcSync()}}SNM.pon('giro',Math.round(cl(D.w/(S.p?70:24),0,1)*60)/60);wSync();return mv}
-const suelo=v=>{const k=cl(v/.25,.3,1.2);SNM.golpe([[168,.20*k,.13],[905,.11*k,.07],[2480,.06*k,.06],[4100,.03*k,.05]],{r:[1500,.8,.24*k,.035]});SNM.golpe([[2380,.025*k,.04]],{r:[1900,1,.05*k,.02],en:.085})},zumba=T=>{for(let i=0;i<9;i++)SNM.golpe([],{r:[700+260*i,1.3,.030+.012*i,.17],en:T*Math.sqrt(i/9)})};
+const suelo=v=>{const k=cl(v/.25,.3,1.2);SNM.golpe([[168,.11*k,.13],[905,.06*k,.07],[2480,.033*k,.06],[4100,.016*k,.05]],{r:[1500,.8,.13*k,.035]});SNM.golpe([[2380,.025*k,.04]],{r:[1900,1,.05*k,.02],en:.085})},zumba=T=>{for(let i=0;i<9;i++)SNM.golpe([],{r:[700+260*i,1.3,.030+.012*i,.17],en:T*Math.sqrt(i/9)})};
 /* ================= todo en su sitio ================= */
 // MVI, MVA: la segunda varilla con su nuez, en su soporte y sujetando el eje, o echada en la mesa: el pie toca la mesa y, en el otro extremo, apoyan las cabezas de los dos tornillos
 const W1=V3(),W2=V3(),MVI=MX(PX[0]-.145*Math.cos(RHO),.0262,PZE[0]+DNZ),MVA=(()=>{const a=Math.asin((.0099-.0051)/(YE-.0262)),t=.10,y=V3(-Math.cos(a)*Math.cos(t),Math.sin(a),-Math.cos(a)*Math.sin(t)),x=V3(0,1,0).addScaledVector(y,-y.y).normalize(),z=x.clone().cross(y);return new THREE.Matrix4().makeBasis(x,y,z).setPosition(-.050,.0051,-.350)})();
@@ -66,7 +66,7 @@ function wSync(){HILOS.pon();const p=S.p,on=MED.on,X=PX[p],r=HP.r+.00045,a=on?(S
   else{// cuerda: el tramo del que se tira, hacia delante
    const q=D.e===12||D.e===13;if(q){const l=.05+(UT-D.u)*TAU*HP.r,o=D.e===13?D.cu-l:0;W1.set(X+ye,YE+r,0).addScaledVector(DCU,o);W2.copy(W1).addScaledVector(DCU,l);HLg.m.visible=HNU.visible=true;HLg.pon(W1,W2);HNU.position.copy(W2)}
    // pesa: de la mesa a la ranura de atrás, y con el eje cuando está colgada
-   const H=W1.set(-HP.rs,.00455,0).applyAxisAngle(EZ,D.pi).applyAxisAngle(EYY,-D.ph).add(W2.set(X,YE,0));if(D.c>=1){PES.position.copy(H);PES.rotation.y=-D.ph}else if(D.c<=0){PES.position.copy(PRE);PES.rotation.y=.6}else{const u=ease(D.c),v=1-u,k=[v*v*v,3*v*v*u,3*v*u*u,u*u*u],P=[PRE,W2.set(PRE.x,YE+.075,PRE.z),V3(H.x-.004,YE+.10,H.z+.035),H.clone()];PES.position.set(0,0,0);P.forEach((q,i)=>PES.position.addScaledVector(q,k[i]));PES.rotation.y=.6*v}
+   const H=W1.set(-HP.rs,.00455,0).applyAxisAngle(EZ,D.pi).applyAxisAngle(EYY,-D.ph).add(W2.set(X,YE,0));if(D.c>=1){PES.position.copy(H);PES.rotation.y=-D.ph}else if(D.c<=0){PES.position.copy(PRE);PES.rotation.y=.6}else{const u=ease(D.c),v=1-u,k=[v*v*v,3*v*v*u,3*v*u*u,u*u*u],P=[PRE,W2.set(PRE.x,YE+.075,PRE.z),V3(H.x,H.y+.09,H.z+.0425),H.clone()];PES.position.set(0,0,0);P.forEach((q,i)=>PES.position.addScaledVector(q,k[i]));PES.rotation.y=.6*v}
    if(D.gg!==D.g){D.gg=D.g;cables(X+XD,ZF+(ZH-ZF)*ease(D.g))}}}
  CHR.set(chrTxt(p?D.e===5?Math.max(0,D.T-D.k0):S.tp:D.e===1?Math.max(0,D.T-D.k0):S.t));LED.set((D.ar&&D.t1>=0&&D.tm>D.t1?Math.min(9.999,D.tm-D.t1):S.tr).toFixed(3));if(AUGON)augStep()}
 // luz que llega a una cara vertical que mira hacia x, z, sin nada delante; al otro lado del disco, algo más de la que devuelve la sala

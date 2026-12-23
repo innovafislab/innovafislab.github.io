@@ -109,8 +109,11 @@ const SUE=(()=>{const x0=XE-1.10,x1=XE+2.60,z0=SCN.tbl.z0-.108,z1=2.30,g=new THR
   // hacia los bordes se funde con el suelo de la sala
   vec2 u=(w-vec2(${f(x0)},${f(z0)}))/vec2(${f(x1-x0)},${f(z1-z0)});diffuseColor.a=smoothstep(0.,.14,u.x)*smoothstep(1.,.74,u.x)*smoothstep(1.,.70,u.y);}`}),
  q=new THREE.Mesh(g,m);q.renderOrder=-5;q.userData.noFit=true;q.raycast=()=>{};SC.add(q);return q})();
-// ZOC: lo que se ve de la mesa desde abajo: el zócalo del mueble, la cara de abajo del tablero y el listón, metido hacia dentro, en el que apoya
-const ZOC=new Body(SC);{const T=SCN.tbl,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2;ZOC.add(rbox(T.x1-T.x0-.0060,.0020,T.z1-T.z0-.0060,.0004,.045,1),mat('#a29f97',.7,0,{cloud:.10,dust:.03,nocast:true,id:'gta2'}),MX(cx,-SCN.edge.t+.0026,cz)).add(rbox(T.x1-T.x0-.150,.0160,T.z1-T.z0-.180,.0004,.12,1),M.blk2,MX(cx,-SCN.edge.t-.0070,cz-.020))}
+// ZOC: el zócalo del mueble y la cara de abajo del tablero, que solo se ven al mirar hacia el suelo.
+// El canto del motor tiene las caras vueltas hacia dentro: desde arriba no se nota, pero desde abajo deja una rendija. Aquí se vuelven hacia fuera y se le quita la pestaña de debajo, que tapa la cara nueva
+const ZOC=new Body(SC);{const T=SCN.tbl,t=SCN.edge.t,X=(T.x0+T.x1)/2,Z=(T.z0+T.z1)/2,A=(T.x1-T.x0)/2,B=(T.z1-T.z0)/2,w=A*1000+.8,d=B*1000+.8;ZOC.add(placaR(redon([[-w,-d],[w,-d],[w,d],[-w,d]],6.8,5),.0004,.0001,[],1,.30),mat('#a29f97',.7,0,{cloud:.10,dust:.03,nocast:true,id:'gta2'}),MX(X,-t-.0004,Z,-Math.PI/2));
+ BANCO.traverse(q=>{const g=q.geometry;if(!g||!g.userData.lod)return;const p=g.attributes.position,I=g.index.array,N=g.attributes.normal.array;g.computeBoundingBox();if(Math.abs(g.boundingBox.max.y)>1e-4)return;q.material.userData.o.vert='';for(let i=0;i<N.length;i++)N[i]=-N[i];BODIES.find(b=>b.g===q.parent).L.N.set(N,3*q.userData.v0);
+  const f=i=>p.getY(i)<-t+.0021&&Math.hypot(Math.max(Math.abs(p.getX(i)-X)-A+.006,0),Math.max(Math.abs(p.getZ(i)-Z)-B+.006,0))<.0066;for(let i=0;i<I.length;i+=3){const a=I[i+1];I[i+1]=I[i+2];I[i+2]=a;if(f(I[i])&&f(I[i+1])&&f(a))I[i+1]=I[i+2]=I[i]}})}
 ZOC.add(rbox(XE-.034-SCN.tbl.x0-.034-.080,H0-.655,SCN.tbl.z1-SCN.tbl.z0-.17,.001,.20,1),mat('#3b3d40',.6,0,{cloud:.1,dust:.08,nocast:true,id:'gzo'}),MX((XE+SCN.tbl.x0)/2,-(H0+.655)/2,(SCN.tbl.z0+SCN.tbl.z1)/2-.030)).done();for(const q of ZOC.casters)q.userData.noFit=true;ZOC.g.traverse(q=>q.userData.noFit=true);
 // REG: la regla de un metro del laboratorio, blanca por delante y negra por detrás, con el canto derecho en bisel, que es donde van los milímetros. De pie en el suelo, donde está su cero, metida en la ranura de una base
 const REG=new THREE.Group();SC.add(REG);REG.position.set(RGX,-H0,RGZ);const RB=new Body(REG);
@@ -135,3 +138,5 @@ CAL_T.userData.noFit=true;CAL_T.applyMatrix4(mul(MX(-.600,.0004,-.040,0,-.12),MX
 const RGG=new THREE.Group();SC.add(RGG);const MRG=mul(MX(-.625,.0001,.060,0,-.10),MX(0,0,0,-Math.PI/2)),RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[DIS,PES,CUR,PTA,...ALI.todo,RGG,CAL,CSL])LUZ.movil(o);
+// la sombra del disco en la pared, a medio metro de él, sale a manchas: la pared se queda con la luz de lo que no se mueve
+{const v=uPA.tPA.value;Object.defineProperty(uPA.tPA,'value',{get:()=>BAKE.done?LM.pe.texture:LM.p?LM.p.texture:v,set(){}})}

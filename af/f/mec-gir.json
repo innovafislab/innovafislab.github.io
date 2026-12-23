@@ -134,13 +134,13 @@
  ],
  "ok": [
   [
-   "cuerpo@a49",
-   "cuerpo@a60",
+   "cuerpo@a50",
+   "cuerpo@a61",
    "el pasador del pivote en el casquillo del eje"
   ],
   [
-   "cuerpo@a58",
-   "cuerpo@a(61|63|66|67)$",
+   "cuerpo@a59",
+   "cuerpo@a(62|64|67|68)$",
    "el eje en el contrapeso, en el aro del puntero, en el rodamiento y en el tambor"
   ],
   [
@@ -149,48 +149,48 @@
    "piezas del calibre"
   ],
   [
-   "cuerpo@a114",
-   "palaG@a114",
+   "cuerpo@a120",
+   "palaG@a120",
    "palomilla de la base de la regla en su tornillo"
   ],
   [
-   "cuerpo@a52",
-   "tornM@a53",
+   "cuerpo@a53",
+   "tornM@a54",
    "tornillos en su placa"
   ],
   [
-   "cuerpo@a(80|81|83|86)$",
-   "cuerpo@a(80|81|83|86)$|hiloL@a81",
+   "cuerpo@a(81|82|84|87)$",
+   "cuerpo@a(81|82|84|87)$|hiloL@a82",
    "el hilo, atado al gancho y enrollado en el tambor"
   ],
   [
-   "cuerpo@a80",
-   "hiloL@a81",
+   "cuerpo@a81",
+   "hiloL@a82",
    "ídem"
   ],
   [
    "MESA#4",
-   "cuerpo@a111",
+   "cuerpo@a117",
    "el zócalo, bajo el mueble"
   ],
   [
-   "cuerpo@a49",
-   "varilla@a35",
+   "cuerpo@a50",
+   "varilla@a36",
    "la varilla en el bloque de la cabeza"
   ],
   [
-   "cuerpo@a60",
-   "cuerpo@a66",
+   "cuerpo@a61",
+   "cuerpo@a67",
    "el aro negro contra el rodamiento"
   ],
   [
-   "cuerpo@a66",
-   "cuerpo@a(67|72)$",
+   "cuerpo@a67",
+   "cuerpo@a(68|73)$",
    "el tambor y las cintas, pegados al disco"
   ],
   [
-   "cuerpo@a33",
-   "varilla@a45",
+   "cuerpo@a34",
+   "varilla@a46",
    "la segunda varilla, en el fondo de su soporte"
   ],
   [
@@ -212,6 +212,11 @@
    "Alim",
    "MESA",
    "los cables que cambian de forma se comprueban con mec_cab.js; aquí están sin deformar, en el origen"
+  ],
+  [
+   "MESA",
+   "cuerpo@a113",
+   "la cara de abajo del tablero, sobre el mueble"
   ]
  ],
  "sujeto": [
@@ -224,11 +229,11 @@
    "mueble de la mesa"
   ],
   [
-   "cuerpo@a86",
+   "cuerpo@a87",
    "la pesa, en la mano"
   ],
   [
-   "Alim@a126#4$",
+   "Alim@a132#4$",
    "el conector cuelga de sus dos hilos"
   ]
  ]
