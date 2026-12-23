@@ -72,7 +72,8 @@ API(reduce) void reduce(U32 *p,int w,int h){
     }
 }
 enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN,WALL,WAVES,PEARL};
-enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128,ERLEN=256,MARIOTTE=512};
+enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128,ERLEN=256,MARIOTTE=512,
+      CELL=1024,LINER=2048};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
     int side,mode,flags,levels,level;
@@ -83,11 +84,12 @@ typedef struct {
 } Surface;
 typedef struct {
     int w,h,x0,x1,y0,y1,spot,multi;
-    float f,near,dark,power,dimming,edge,exposure,roomLight;
+    float f,near,dark,power,dimming,edge,exposure,roomLight,projector;
     V right,up,front,eye,key,bulb,paper,shine;
     Img lab,flux,metal,under;
     U32 *rgba,*table;
     float *z;
+    U16 *cone;
 } Frame;
 static Frame f;
 typedef struct {int l,t,r,b;} Rect;
@@ -99,16 +101,35 @@ static const V white={1,1,1},warm={1,.837f,.58f};
 // recalcula al girar la cámara, solo al mover las piezas que dan sombra.
 #define SIDE 448
 #define STEP 216.f
+// En el banco óptico, la lámpara mira en el sentido −X. Se proyecta
+// el mismo montaje desde el filamento, incluida la corredera. La cota
+// 4000 / x conserva precisión submilimétrica a un metro y cabe en 16 bits
+// a partir de los 63 mm del plano de recorte, justo fuera de la carcasa.
+#define APERTURE (SIDE*.664589024f)
+#define FRONT .063f
+API(coneSize) unsigned coneSize(void){return SIDE*SIDE*sizeof(U16);}
+static inline float visibility(V l,float bias){
+    if(!f.cone||l.x<FRONT)return 1;
+    float k=APERTURE/l.x;
+    float a=SIDE*.5f-.5f+k*l.z,b=SIDE*.5f-.5f+k*l.y;
+    if(a<0||b<0||a>=SIDE-1||b>=SIDE-1)return 1;
+    int x=(int)a,y=(int)b;U16 *t=f.cone+x+y*SIDE;
+    float h=4000/(l.x-bias)+1;
+    float u=lerp(t[0]>h,t[1]>h,a-x),v=lerp(t[SIDE]>h,t[SIDE+1]>h,a-x);
+    return 1-.89f*lerp(u,v,b-y);
+}
 static float shadow[SIDE*SIDE];
 static V proj;
 API(clearLight) void clearLight(void){
     for(int i=0;i<SIDE*SIDE;i++)shadow[i]=0;
+    if(f.cone)__builtin_memset(f.cone,0,coneSize());
 }
 API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int y0,int x1,int y1,U32 *lab,int w,int h,
-                             U32 *field,int fw,int fh,U32 *metal){
+                             U32 *field,int fw,int fh,U32 *metal,U16 *cone){
+    f.cone=cone;
     f.right=values(m);f.up=values(m+4);f.front=mul(values(m+8),-1);f.eye=values(m+12);
     motion.canvas=0;motion.clipped=0;
-    f.multi=m[38]!=0;
+    f.multi=m[38]!=0;f.projector=m[39];
     f.w=m[16];f.h=m[17];f.f=m[18];f.near=m[19];f.exposure=m[20];f.power=m[21];
     f.bulb=values(m+22);f.dark=m[25];f.spot=m[26];f.dimming=m[27];
     f.key=unit(values(m+28));proj=mul(f.key,1/max(.01f,f.key.y));
@@ -143,6 +164,53 @@ static inline void area(int i,int r,int weight){
     int q=weight/(w*w);
     coverage[a]+=q;coverage[a+w]-=q;coverage[a+w*SIDE]-=q;coverage[a+w*(SIDE+1)]+=q;
 }
+// Fuente de 3 × 16 mm como en el cálculo de las lecturas. El filamento
+// vertical alarga la penumbra al alejar la pieza de la mesa. Para un punto
+// situado a d y un obstáculo a b, la anchura angular es w (1/b − 1/d).
+// Reutilizar la suma de áreas de la luz del aula una vez terminada.
+static inline void zone(int x,int y,int rx,int ry,int weight){
+    int w=2*rx+1,h=2*ry+1;
+    int a=(y-ry)*SIDE+x-rx,b=a+w,c=a+h*SIDE,d=c+w;
+    int k=weight/(w*h);
+    coverage[a]+=k;coverage[b]-=k;coverage[c]-=k;coverage[d]+=k;
+}
+static void lampPenumbra(void){
+    __builtin_memset(coverage,0,sizeof(coverage));
+    const float scale=4000/(APERTURE*f.bulb.y);
+    for(int y=SIDE/2;y<SIDE-1;y++){
+        float floor=(y+.5f-SIDE*.5f)*scale;
+        for(int x=1;x<SIDE-1;x++){
+            float z=f.cone[y*SIDE+x]-floor;
+            if(z<1)continue;
+            float diff=APERTURE*z/4000;
+            // Interpolar entre los anchos enteros vecinos en ambos
+            // ejes. Una transición brusca hace parpadear los cables.
+            float rx=min(max(0,.0015f*diff-.22f),min(2,min(x,SIDE-2-x)));
+            float ry=min(max(0,.008f*diff-.22f),min(10,SIDE-2-y));
+            int w=(int)rx,h=(int)ry,a=(int)(1048576*(rx-w)),b=(int)(1048576*(ry-h));
+            int c=(int)(a*(ry-h));
+            zone(x,y,w,h,1048576-a-b+c);
+            if(a)zone(x,y,w+1,h,a-c);
+            if(b)zone(x,y,w,h+1,b-c);
+            if(c)zone(x,y,w+1,h+1,c);
+        }
+    }
+    for(int y=SIDE/2-11;y<SIDE;y++){
+        int n=0;
+        for(int x=0;x<SIDE;x++){
+            int i=x+y*SIDE;
+            n+=coverage[i];coverage[i]=n+coverage[i-SIDE];
+        }
+    }
+}
+static inline float lampFloor(V l){
+    float k=APERTURE/l.x;
+    float a=SIDE*.5f-.5f+k*l.z,b=SIDE*.5f-.5f+k*l.y;
+    if(a<0||b<0||a>=SIDE-1||b>=SIDE-1)return 1;
+    int x=(int)a,y=(int)b;int *t=coverage+x+y*SIDE;
+    float u=lerp(t[0],t[1],a-x),v=lerp(t[SIDE],t[SIDE+1],a-x);
+    return 1-.89f*sat(lerp(u,v,b-y)/1048576);
+}
 API(soften) void soften(void){
     for(int i=0;i<SIDE*SIDE;i++)coverage[i]=0;
     for(int y=19;y<SIDE-19;y++)for(int x=19;x<SIDE-19;x++){
@@ -161,6 +229,7 @@ API(soften) void soften(void){
             shadow[i]=sat(coverage[i]/1048576.f)*.212f;
         }
     }
+    if(f.cone)lampPenumbra();
 }
 static inline float shade(float x,float z){
     float a=SIDE*.5f+x*STEP-.5f,b=SIDE*.5f+z*STEP-.5f;
@@ -182,6 +251,7 @@ static inline U32 board(V ray){
         float inv=1/__builtin_sqrtf(r);
         float pool=f.spot?.147f*smooth(.8f,.946f,d.x*inv)/r:1/sq(1+14.f*(sq(d.x)+sq(d.z)));
         pool*=max(0,d.y)*inv;
+        if(f.cone&&pool>.0001f)pool*=lampFloor(d);
         float offset=max(absf(x),absf(z));
         if(f.flux.pix&&offset<.444f){
             float a=(x/.896f+.5f)*f.flux.w-.5f,b=(z/.896f+.5f)*f.flux.h-.5f;
@@ -243,6 +313,55 @@ static void silhouette(Vert a,Vert b,Vert c){
     }
 }
 
+// En perspectiva, el carril se ve como triángulos largos y muy finos.
+// Recorrer únicamente el intervalo cubierto de cada fila, interpolando
+// la profundidad inversa. La misma decisión en ambos bordes evita fisuras.
+static void coneTriangle(V a,V b,V c){
+    float left=min(a.x,min(b.x,c.x)),right=max(a.x,max(b.x,c.x));
+    if(left>=SIDE-.5f||right<.5f||(int)(left+.5f)==(int)(right+.5f))return;
+    if(a.y>b.y){V tmp=a;a=b;b=tmp;}
+    if(b.y>c.y){V tmp=b;b=c;c=tmp;}
+    if(a.y>b.y){V tmp=a;a=b;b=tmp;}
+    int first=max(0,a.y+.5f),last=min(SIDE,c.y+.5f);
+    if(first>=last)return;
+    V ca=mul(sub(c,a),1/(c.y-a.y)),ba=mul(sub(b,a),1/max(1e-8f,b.y-a.y)),cb=mul(sub(c,b),1/max(1e-8f,c.y-b.y));
+    for(int y=first;y<last;y++){
+        float row=y+.5f;
+        V p=madd(a,ca,row-a.y),q=row<=b.y?madd(a,ba,row-a.y):madd(b,cb,row-b.y);
+        if(q.x<p.x){V tmp=p;p=q;q=tmp;}
+        int start=max(0,p.x+.5f),end=min(SIDE,q.x+.5f);
+        if(start>=end)continue;
+        float slope=(q.z-p.z)/(q.x-p.x),h=p.z+(start+.5f-p.x)*slope;
+        U16 *dst=f.cone+y*SIDE;
+        for(int x=start;x<end;x++,h+=slope)if(h>dst[x])dst[x]=(U16)(h+.5f);
+    }
+}
+static inline V lampView(V d){
+    float k=APERTURE/d.x;
+    return vec(SIDE*.5f+k*d.z,SIDE*.5f+k*d.y,4000/d.x);
+}
+static inline V lampPoint(const Vert *a){return vec(a->u,a->v,a->q);}
+static inline void litSilhouette(const Vert *a,const Vert *b,const Vert *c){
+    if(a->q&&b->q&&c->q){
+        coneTriangle(lampPoint(a),lampPoint(b),lampPoint(c));
+        return;
+    }
+    if(!a->q&&!b->q&&!c->q)return;
+    // Un carril largo atraviesa el plano del foco. Recortarlo antes
+    // de dividir evita prolongar su sombra por detrás de la lámpara.
+    V p[3]={vec(a->r,a->g,a->b),vec(b->r,b->g,b->b),vec(c->r,c->g,c->b)};
+    V poly[4],prev=p[2];int count=0;
+    for(int i=0;i<3;i++){
+        V q=p[i];
+        if((prev.x>=FRONT)!=(q.x>=FRONT))
+            poly[count++]=lampView(mix(prev,q,(FRONT-prev.x)/(q.x-prev.x)));
+        if(q.x>=FRONT)poly[count++]=lampView(q);
+        prev=q;
+    }
+    if(count>=3)coneTriangle(poly[0],poly[1],poly[2]);
+    if(count==4)coneTriangle(poly[0],poly[2],poly[3]);
+}
+
 static inline float gloss(float t,float spread){
     return sq(max(0,(t-1)/spread+1));
 }
@@ -269,15 +388,15 @@ static inline V specular(V ray,int level) {
     V c=rgb(sample(f.metal,i+(u+1)*(.5f*(w-1)),j+(v+1)*(.5f*(w-1))));
     return mul(prod(c,c),7.f/(255*255));
 }
-static inline V highlight(V ray,V lamp,float spread){
+static inline V highlight(V ray,V lamp,float spread,float direct){
     float key=gloss(dot(ray,f.key),spread);
     float right=gloss(dot(ray,vec(.724f,.634f,-.27f)),spread);
     float back=gloss(dot(ray,vec(.29f,.42f,.86f)),spread);
     V c=vec(1.38f*key+.52f*right+.24f*back,1.3f*key+.59f*right+.24f*back,1.18f*key+.63f*right+.24f*back);
-    if(f.power>0)c=madd(c,warm,f.power*4*gloss(dot(ray,lamp),.044f+spread*.5f));
+    if(direct>0)c=madd(c,warm,direct*4*gloss(dot(ray,lamp),.044f+spread*.5f));
     return c;
 }
-static inline V reflection(V ray,V eye,float spec){
+static inline V reflection(V ray,V eye,float spec,float direct){
     V roomColor=mul(room(ray),.003921569f);
     float sky=smooth(-.23f,.22f,ray.y);
     float side=smooth(.6f,.96f,absf(ray.x))*smooth(-.12f,.1f,ray.y);
@@ -291,7 +410,7 @@ static inline V reflection(V ray,V eye,float spec){
     hot+=pane*(.32f+slats*.53f)+.53f*smooth(.64f,.9f,roomColor.y);
     V base=mix(mul(white,.77f-f.dark*.34f),roomColor,sky);
     base=mul(base,.67f+.44f*smooth(-.21f,-.044f,-ray.y));
-    if(f.power>0)base=madd(base,warm,f.power*4*gloss(dot(ray,eye),.044f+spec*.5f));
+    if(direct>0)base=madd(base,warm,direct*4*gloss(dot(ray,eye),.044f+spec*.5f));
     return madd(base,white,hot);
 }
 // Las dos caras del vidrio tienen reflectancia distinta. El borde de
@@ -300,16 +419,22 @@ static V film(V n,V view,V p,float *alpha){
     float angle=absf(dot(n,view));
     V r=madd(mul(view,-1),n,2*dot(n,view));
     V L=f.power>0?unit(sub(f.bulb,p)):vec(0,0,0);
-    V h=reflection(r,L,.039f);
+    V h=reflection(r,L,.039f,f.spot?0:f.power);
+    if(f.spot&&f.power>0){
+        float x=dot(r,L),beam=6*smooth(.955f,.9999f,x)+1.2f*sq(sq(sq(sq(max(0,x)))));
+        h=madd(h,f.shine,f.power*smooth(.799f,.946f,L.x)*beam);
+    }
     float rim=sq(1-sat(angle));
     float s=max(h.x,max(h.y,h.z));
     float shine=smooth(.7f,2.4f,s);
     if(mat.mode==GLASS||mat.mode==STEM||mat.mode==SHELL){
+        if(f.spot)shine=smooth(.43f,3.7f,s);
         float g=shine*(mat.side==1?.34f:.76f)*mat.extra[2];
         float k=rim*lerp(1,1-angle,sat(mat.extra[3]-2));
         *alpha=min(.96f,mat.extra[0]*(1.47f-.75f*angle)+k*mat.extra[1]*1.68f+g);
         V edge=mul(mat.base,.25f+.45f*smooth(0,.27f,angle));
         V c=mix(mix(mat.base,h,.31f),edge,smooth(.05f,.82f,k));
+        if(f.spot)h=vec(sat(h.x),sat(h.y),sat(h.z));
         return mul(mix(c,h,sat(g*1.41f)),255);
     }
     if(mat.mode==ICE){
@@ -330,6 +455,52 @@ static inline float srgb(float x){
     return x<.0031308f?x*12.92f:.662f*a+.684f*b-.323f*__builtin_sqrtf(b)-.023f*x;
 }
 static inline V display(V x){return vec(srgb(x.x),srgb(x.y),srgb(x.z));}
+// En las dos superficies iluminadas con textura se calcula la luz en
+// espacio lineal antes de reducir las altas luces, igual que en WebGL.
+// Aproximación de sRGB y curva ACES con las matrices de Three.js r128.
+static inline float linear(float s){
+    return s*(.012522878f+s*(.682171111f+s*.305306011f));
+}
+static inline float tonal(float x){
+    return (x*(x+.0245786f)-.000090537f)/(x*(.983729f*x+.432951f)+.238081f);
+}
+static inline V develop(V c){
+    c=mul(c,f.exposure/.6f);
+    V a=basis(vec(.59719f,.076f,.0284f),vec(.35458f,.90834f,.13383f),vec(.04823f,.01566f,.83777f),c.x,c.y,c.z);
+    V r=basis(vec(1.60475f,-.10208f,-.00327f),vec(-.53108f,1.10813f,-.07276f),vec(-.07367f,-.00605f,1.07602f),
+              tonal(a.x),tonal(a.y),tonal(a.z));
+    return mul(display(vec(sat(r.x),sat(r.y),sat(r.z))),255);
+}
+// La cara activa es opaca. Conservar en el cuarto canal el brillo
+// independiente del color azul del silicio y de los contactos de plata.
+static V solarCell(V n,V view,V p,float *glint){
+    float sky=.237f,key=.624f*sat(dot(n,f.key)),fill=.213f*sat(dot(n,vec(.77f,.58f,-.26f)));
+    float bounce=.102f*sat(dot(n,vec(.28f,.41f,.87f)));
+    V light=mul(vec(sky+key+fill*.8f+bounce,sky+key*.965f+fill*.9f+bounce,sky+key*.9f+fill+bounce),
+                f.dimming*(1-mat.metal));
+    float nv=sat(dot(n,view));
+    V r=madd(mul(view,-1),n,2*nv);
+    V env=f.metal.pix?mul(specular(r,mat.level),mat.envGain):mul(white,.08f*f.dimming);
+    float fresnel=sq(sq(1-nv))*(1-nv);
+    *glint=(.04f*(1-mat.metal)+.63f*fresnel)*(.3f*env.x+.6f*env.y+.1f*env.z);
+    // La última banda del mapa de entorno recoge la luz difusa
+    // del laboratorio sobre el plano de la célula.
+    if(f.metal.pix)light=madd(light,specular(n,7),mat.envGain*(1-mat.metal));
+    V c=madd(add(mat.emission,light),env,mat.metal);
+    if(f.projector<=0)return c;
+    V ray=sub(f.bulb,p),l=unit(ray);
+    float nl=sat(dot(l,n));
+    if(nl<=0||l.x<.799f)return c;
+    // Microfacetas GGX y atenuación geométrica de Smith.
+    float flux=f.projector*nl*smooth(.799f,.946f,l.x)*visibility(ray,.002f)/max(.0036f,dot(ray,ray));
+    V h=unit(add(l,view));
+    float a=sq(sq(mat.rough)),nh=sat(dot(n,h)),lh=sat(dot(l,h));
+    float D=.318309886f*a/sq(1+(a-1)*nh*nh);
+    float G=.5f/max(1e-5f,nl*__builtin_sqrtf(a+(1-a)*nv*nv)+nv*__builtin_sqrtf(a+(1-a)*nl*nl));
+    float reflection=sq(sq(1-lh))*(1-lh),amount=flux*D*G;
+    *glint+=amount*lerp(.04f*(1-mat.metal),1,reflection);
+    return madd(c,vec(1,.83137f,.62353f),flux*.318309886f*(1-mat.metal)+amount*mat.metal*(1-reflection));
+}
 // La base difusa incluye la oclusión precalculada de las piezas rígidas.
 // Los brillos se evalúan en el ojo actual, también al mover un instrumento.
 static inline V coat(V n,V view,V p,float ambient){
@@ -342,12 +513,16 @@ static inline V coat(V n,V view,V p,float ambient){
     light=madd(light,vec(.175f,.201f,.227f),fill);
     light=madd(light,white,bounce*.118f);
     light=mul(light,f.dimming);
-    V lamp=vec(0,0,0);
+    V lamp=vec(0,0,0);float direct=f.power;
     if(f.power>0){
         lamp=sub(f.bulb,p);
         float r=max(.0036f,dot(lamp,lamp));lamp=mul(lamp,1/__builtin_sqrtf(r));
-        float amp=f.spot?.22f*smooth(.799f,.946f,lamp.x):.012f;
-        light=madd(light,warm,f.power*sat(dot(lamp,n))*amp/r);
+        if(f.spot){
+            direct*=smooth(.799f,.946f,lamp.x);
+            if(direct>0)direct*=visibility(sub(f.bulb,p),.0014f+.004f*(1-sat(dot(lamp,n))));
+        }
+        float amp=f.spot?.22f:.012f;
+        light=madd(light,warm,direct*sat(dot(lamp,n))*amp/r);
     }
     V diffuse=prod(base,light);
     float nv=sat(dot(n,view)),fresnel=sq(sq(1-nv))*(1-nv);
@@ -362,13 +537,13 @@ static inline V coat(V n,V view,V p,float ambient){
             float scale=mat.envGain;
             float spread=.006f+.28f*sq(rough);
             V spec=specular(madd(r,n,sq(rough)*.36f),mat.level);
-            V L=add(mul(spec,scale),mul(highlight(r,lamp,spread),.34f+glossAmt));
+            V L=add(mul(spec,scale),mul(highlight(r,lamp,spread,direct),.34f+glossAmt));
             V f0=mix(mul(white,.031f),base,metal);
             V fr=mix(f0,white,(.24f+.76f*glossAmt)*fresnel);
             V radiance=prod(fr,L);
             c=add(mul(diffuse,1-.944f*metal),mul(radiance,.97f-.47f*sq(rough)));
         }else{
-            V sky=reflection(r,lamp,.017f+.38f*sq(rough));
+            V sky=reflection(r,lamp,.017f+.38f*sq(rough),direct);
             float metalAmt=(.204f+.885f*glossAmt)*metal;
             V spec=mul(sky,.032f*glossAmt+(.061f+.248f*glossAmt)*fresnel);
             c=madd(diffuse,prod(display(base),prod(sky,sky)),metalAmt);
@@ -376,6 +551,7 @@ static inline V coat(V n,V view,V p,float ambient){
             c=add(c,spec);
         }
     }
+    if(mat.flags&LINER)return mul(c,ambient);
     c=madd(mat.emission,c,ambient*f.exposure);
     // Compresión de luces altas con un hombro suave.
     V h=vec(max(0,c.x-.64f),max(0,c.y-.64f),max(0,c.z-.64f));
@@ -417,6 +593,7 @@ static inline void illuminate(Vert *r,int i,const float *normal,const U8 *ao){
     V color;
     r->a=mat.opacity;
     if(mat.mode>=SHELL)color=n;
+    else if(mat.flags&CELL)color=solarCell(n,view,p,&r->a);
     else if(mat.mode==BRDF)color=coat(n,view,p,ao?ao[3*i]*.003921569f:1);
     else color=film(n,view,p,&r->a);
     r->r=color.x;r->g=color.y;r->b=color.z;
@@ -431,6 +608,13 @@ static void vertices(Vert *v,int count,const float *pos,const float *normal,cons
             r->x=SIDE*.5f+(p.x-p.y*proj.x)*STEP;
             r->y=SIDE*.5f+(p.z-p.y*proj.z)*STEP;
             r->z=p.y;
+            if(f.cone){
+                V d=sub(f.bulb,p);
+                r->r=d.x;r->g=d.y;r->b=d.z;
+                if(d.x>=FRONT){
+                    V t=lampView(d);r->u=t.x;r->v=t.y;r->q=t.z;
+                }else r->q=0;
+            }
             continue;
         }
         V rel=sub(p,f.eye);
@@ -1321,8 +1505,16 @@ static void triangle(Vert a,Vert b,Vert c){
                 if(flags&REPEAT)u=fract(u);
                 if(flags&REPEATT)v=fract(v);
                 U32 t=sample(tex,u*tex.w-.5f,v*tex.h-.5f);
+                if(flags&(CELL|LINER)){
+                    V dye=mul(rgb(t),.003921569f);
+                    V ink=vec(linear(dye.x),linear(dye.y),linear(dye.z));
+                    if(flags&CELL){
+                        col=madd(prod(col,ink),mix(warm,white,sat(f.dimming)),alpha);
+                        alpha=mat.opacity;
+                    }else col=add(col,prod(mat.emission,ink));
+                    col=develop(col);
+                }else col=mul(prod(col,rgb(t)),.003921569f);
                 alpha*=((t>>24)*.003921569f);
-                col=mul(prod(col,rgb(t)),.003921569f);
             }else if(mat.mode==STREAM){
                 float u=(a.u*s+b.u*p+c.u*q)/w;alpha*=1-smooth(.17f,1,absf(u));
             }else if(mat.mode==RIPPLE){
@@ -1667,8 +1859,10 @@ API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
         }
         if(mat.mode==WALL)
             pane.key=pane.first&&v[a].q&&v[b].q&&v[c].q?pane.first+i:0;
-        if(pass==1)silhouette(v[a],v[b],v[c]);
-        else if(v[a].q&&v[b].q&&v[c].q)triangle(v[a],v[b],v[c]);
+        if(pass==1){
+            silhouette(v[a],v[b],v[c]);
+            if(f.cone)litSilhouette(v+a,v+b,v+c);
+        }else if(v[a].q&&v[b].q&&v[c].q)triangle(v[a],v[b],v[c]);
         else clipped(v[a],v[b],v[c]);
     }
 }
