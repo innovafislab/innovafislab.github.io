@@ -525,20 +525,21 @@ function rala(P,N,[o,na,nb,w],h,Lm,out){const tol=h*.33,sel=(n,at,ms)=>{const S=
  const I=sel(na,(k,q)=>o+k*nb+q,nb),J=sel(nb,(k,q)=>o+q*nb+k,na);for(let i=1;i<I.length;i++)for(let j=1;j<J.length;j++){const a=o+I[i-1]*nb+J[j-1],b=o+I[i-1]*nb+J[j],c=o+I[i]*nb+J[j-1],d=o+I[i]*nb+J[j];if(w>0)out.push(a,b,c,b,d,c);else out.push(a,c,b,c,d,b)}}
 function aligera(g){if(g.userData.lo)return g.userData.lo;const P=g.attributes.position.array,N=g.attributes.normal.array,I=g.index.array,n=P.length/3,c=[0,0,0],rj=g.userData.rj||(REJ[g.type]&&g.parameters?REJ[g.type](g.parameters):null);for(let i=0;i<P.length;i++)c[i%3]+=P[i]/n;let mk=16;while(mk<n*2)mk<<=1;const H=new Int32Array(mk),X=new Int32Array(n*4),R=new Int32Array(n),Q=new Int32Array(n),D=new Float32Array(n);let dm=0;for(let i=0;i<n;i++){D[i]=(P[3*i]-c[0])**2+(P[3*i+1]-c[1])**2+(P[3*i+2]-c[2])**2;dm=Math.max(dm,D[i])}const gr=Math.sqrt(dm)>.040;let U=I;
  // con cuadrícula, se quitan filas y columnas; sin ella (piezas recortadas),
- return g.userData.lo=LODH.map((h,q0)=>{if(rj){const B=[];for(const r of rj)rala(P,N,r,h,gr?[.0125,.0125,.021,.034][q0]:1,B);if(B.length<U.length*.95)U=new Uint32Array(B);return U}if(I.length<270)return I;const B=I;
+ return g.userData.lo=LODH.map((h,q0)=>{if(rj){const B=[];for(const r of rj)rala(P,N,r,h,gr?[.016,.022,.030,.044][q0]:1,B);if(B.length<U.length*.95)U=new Uint32Array(B);return U}if(I.length<270)return I;const B=I;
   // … se juntan los vértices que distan menos de h y miran al mismo lado; hacia donde mira la cara no se mueve nada más de 0,12 mm (F), para que lo que sobresale poco, como una placa, no se hunda
   H.fill(-1);const q=1/h,F=8000;for(let i=0;i<n;i++){const a=3*i,u=N[a],v=N[a+1],w=N[a+2],au=Math.abs(u),av=Math.abs(v),aw=Math.abs(w),b=au>=av&&au>=aw?(u>0?0:1):av>=aw?(v>0?2:3):(w>0?4:5),x=Math.round(P[a]*(b<2?F:q)),y=Math.round(P[a+1]*(b>>1===1?F:q)),z=Math.round(P[a+2]*(b>3?F:q));let s=(Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(z,83492791)^Math.imul(b+1,40503))&(mk-1);
    for(;;){const e=H[s],f=4*e;if(e<0){H[s]=i;const o=4*i;X[o]=x;X[o+1]=y;X[o+2]=z;X[o+3]=b;R[i]=i;Q[i]=i;break}if(X[f]===x&&X[f+1]===y&&X[f+2]===z&&X[f+3]===b){R[i]=e;if(D[i]>D[Q[e]]+1e-10)Q[e]=i;break}s=(s+1)&(mk-1)}}
   const o=[];for(let i=0;i<B.length;i+=3){const a=Q[R[B[i]]],b=Q[R[B[i+1]]],e=Q[R[B[i+2]]];if(a!==b&&b!==e&&a!==e)o.push(a,b,e)}if(o.length<U.length*.9)U=new Uint32Array(o);return U})}
-const _lc=new THREE.Vector3(),LODF=function(r,s,cam){const g=this.geometry,L=g.userData.lod;let p=LODV.o;if(!cam.isOrthographicCamera){const b=g.boundingSphere;p=0;if(b){_lc.copy(b.center).applyMatrix4(this.matrixWorld);const e=cam.matrixWorld.elements;p=Math.max(0,Math.hypot(_lc.x-e[12],_lc.y-e[13],_lc.z-e[14])-b.radius)*LODV.a}}p*=LODV.k;const q=L[p>LODH[3]?4:p>LODH[2]?3:p>LODH[1]?2:p>LODH[0]?1:0];g.setDrawRange(q[0],q[1])};
+// sp: una esfera por cada pieza que se juntó en la malla; manda la que está más cerca de la cámara
+const _lc=new THREE.Vector3(),_li=new THREE.Matrix4(),LODF=function(r,s,cam){const g=this.geometry,L=g.userData.lod;let p=LODV.o;if(!cam.isOrthographicCamera){const S=g.userData.sp;_lc.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(_li.copy(this.matrixWorld).invert());p=1e9;for(let i=0;i<S.length&&p>0;i+=4)p=Math.min(p,Math.hypot(S[i]-_lc.x,S[i+1]-_lc.y,S[i+2]-_lc.z)-S[i+3]);p=Math.max(0,p)*LODV.a}p*=LODV.k;const q=L[p>LODH[3]?4:p>LODH[2]?3:p>LODH[1]?2:p>LODH[0]?1:0];g.setDrawRange(q[0],q[1])};
 // Cuerpo rígido: junta sus piezas por materiales (un dibujo por material) y numera sus vértices para la luz calculada
 class Body{constructor(par,o={}){this.g=new THREE.Group();(par||SC).add(this.g);this.m=new Map();this.o=o;this.M=[];this.mov=!!o.mov}
  push(m){this.M.push(m);return this}pop(){this.M.pop();return this}
  add(g,mt,m){aligera(g);g=g.clone();if(m)g.applyMatrix4(m);for(let i=this.M.length-1;i>=0;i--)g.applyMatrix4(this.M[i]);(this.m.get(mt)||this.m.set(mt,[]).get(mt)).push(g);return this}
- done(){this.casters=[];const PP=[],PN=[],PV=[],PI=[];let base=0;for(const [mt,L] of this.m){let n=0,k=0;for(const g of L){n+=g.attributes.position.count;k+=g.index.count}const J=LODH.map((_,j)=>L.reduce((a,g)=>a+g.userData.lo[j].length,0)),P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),V=new Float32Array(n),q=[0],lod=[[0,k]];for(const j of J){const a=lod[lod.length-1];q.push(a[0]+a[1]);lod.push([a[0]+a[1],j])}const I=new Uint32Array(k+J.reduce((a,b)=>a+b,0));let o=0;
-   for(const g of L){P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);U.set(g.attributes.uv.array,o*2);[g.index.array,...g.userData.lo].forEach((a,j)=>{const b=q[j];for(let i=0;i<a.length;i++)I[b+i]=a[i]+o;q[j]+=a.length});o+=g.attributes.position.count;g.dispose()}
+ done(){this.casters=[];const PP=[],PN=[],PV=[],PI=[];let base=0;for(const [mt,L] of this.m){let n=0,k=0;for(const g of L){n+=g.attributes.position.count;k+=g.index.count}const J=LODH.map((_,j)=>L.reduce((a,g)=>a+g.userData.lo[j].length,0)),P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),V=new Float32Array(n),q=[0],lod=[[0,k]],sp=[];for(const j of J){const a=lod[lod.length-1];q.push(a[0]+a[1]);lod.push([a[0]+a[1],j])}const I=new Uint32Array(k+J.reduce((a,b)=>a+b,0));let o=0;
+   for(const g of L){P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);U.set(g.attributes.uv.array,o*2);[g.index.array,...g.userData.lo].forEach((a,j)=>{const b=q[j];for(let i=0;i<a.length;i++)I[b+i]=a[i]+o;q[j]+=a.length});g.computeBoundingSphere();{const b=g.boundingSphere;sp.push(b.center.x,b.center.y,b.center.z,b.radius)}o+=g.attributes.position.count;g.dispose()}
    for(let i=0;i<n;i++)V[i]=NV+i;NV+=n;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('vid',new THREE.BufferAttribute(V,1));g.setIndex(new THREE.BufferAttribute(I,1));
-   g.userData.lod=lod;g.setDrawRange(0,k);const me=new THREE.Mesh(g,mt);me.onBeforeRender=LODF;if(!(mt.userData.o&&mt.userData.o.nocast)){me.layers.enable(1);this.casters.push(me);PI.push(I.subarray(lod[1][0],lod[1][0]+lod[1][1]).map(i=>i+base))}me.userData.v0=base;base+=n;if(mt.userData.o&&mt.userData.o.order)me.renderOrder=mt.userData.o.order;this.g.add(me);PP.push(P);PN.push(N);PV.push(V)}
+   g.userData.lod=lod;g.userData.sp=sp;g.setDrawRange(0,k);const me=new THREE.Mesh(g,mt);me.onBeforeRender=LODF;if(!(mt.userData.o&&mt.userData.o.nocast)){me.layers.enable(1);this.casters.push(me);PI.push(I.subarray(lod[1][0],lod[1][0]+lod[1][1]).map(i=>i+base))}me.userData.v0=base;base+=n;if(mt.userData.o&&mt.userData.o.order)me.renderOrder=mt.userData.o.order;this.g.add(me);PP.push(P);PN.push(N);PV.push(V)}
   {const une=(A,T)=>{const o=new T(A.reduce((s,a)=>s+a.length,0));let q=0;for(const a of A){o.set(a,q);q+=a.length}return o};this.L={P:une(PP,Float32Array),N:une(PN,Float32Array),V:une(PV,Float32Array),I:une(PI,Uint32Array),n:PP.reduce((s,a)=>s+a.length/3,0)}} // sus vértices, juntos: para la luz calculada
   this.m=null;BODIES.push(this);return this}
  // hay que llamarla si cambian los vértices de una de sus mallas (un cable que se estira): su sombra cambia con ella
@@ -698,7 +699,7 @@ const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.
   '{vec2 p=vWP.xz;vec4 a=texture2D(tN,p*1.3+.21),b=texture2D(tN,p*4.7+.37),c=texture2D(tN,p*23.),e=texture2D(tN,vec2(p.x*.61+p.y*.22,p.y*.57-p.x*.2)+.6);float f=clamp((.012/max(fwidth(p.x)+fwidth(p.y),1e-6)-6.)/14.,0.,1.);diffuseColor.rgb*=1.+(a.g-.5)*.045+(e.g-.5)*.035+(b.r-.5)*.04+((c.r-.5)*.16+step(.70,c.r)*.05-step(c.r,.30)*.06)*f;float q=b.b*.55+e.b*.45;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.12+.006,q*.5);roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.26+(e.g-.5)*.16+q*.12,.24,.8);}'});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(W,D).rotateX(-Math.PI/2).translate(cx,0,cz),top);m.renderOrder=-1;G.add(m);
  const gm=mat('#3a3d40',.52,0,{nocast:true,id:'canto',uniforms:uFT,head:LEJG,frag:'{'+LEJ+'if(dsf(vWP)>.6&&!isOrthographic)for(int i=0;i<4;i++)if(lj[i]&&e4[i]<.0035)discard;}{vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*9.);diffuseColor.rgb=mix(vec3('+lin(MESA.col).toArray().map(g4).join(',')+'),diffuseColor.rgb*(.94+.12*a.g),smoothstep(.0009,.0017,-vOP.y));roughnessFactor*=.85+.4*a.r;}'}),mb=mat('#dcdedd',.50,0,{nocast:true,id:'mueble',frag:'{float y=vOP.y+'+g4(t)+',x=vOP.x;vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3);diffuseColor.rgb*=(.95+.08*a.g)*(1.-.62*exp(y*13.))*(1.-.70*exp(y*90.));float c=abs(fract((x-('+g4(cx)+'))/.46+.5)-.5)*.46;diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0009,.0020,.23-c));diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0009,.0020,abs(y+.165)));}'});
- const B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007),gm);const st=E?.075:.034;for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,.05),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.05),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
+ const B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);const st=E?.075:.034;for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
  if(E){const S=new Body(SC);S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
  G.traverse(q=>{q.userData.noFit=true});return G})();
 const bgSync=()=>{};SC.background=new THREE.Color(dk()?'#0f141a':'#e4e5e2');
@@ -735,8 +736,8 @@ const tornC=(B,m,r=.002,t='cruz',mt=M.nik,g=.6)=>B.add(G_TOR[t],mt,mul(m,MX(0,0,
 function rosca(ri,ro,y0,y1,p,o={}){const n=o.n||28,q=o.q||8,sg=o.sg||1,f=o.f??.16,m=Math.max(2,Math.round((y1-y0)/p*q)),P=[],N=[],I=[],U=[],R=u=>{u-=Math.floor(u);const d=Math.abs(u-.5)*2;return ri+(ro-ri)*Math.max(0,Math.min(1,(1-d-.06)/(1-f-.12)))};
  for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,c=Math.cos(t),s=Math.sin(t);for(let j=0;j<=m;j++){const y=y0+(y1-y0)*j/m,u=(y-y0)/p-sg*i/n,e=.03,e1=Math.min(1,Math.min(j,m-j)/q*1.6),r=ri+(R(u)-ri)*e1,dr=(R(u+e)-R(u-e))/(2*e*p)*e1,l=Math.hypot(1,dr);P.push(r*c,y,r*s);N.push(c/l,-dr/l,s/l);U.push(u,i/n)}}strip(n,m+1,I);return geo(P,N,I,U)}
 // Manguera de plástico transparente: se ven las dos paredes, la de fuera y la de dentro, y lo que hay detrás. W: el agua que lleva dentro cuando el grifo está abierto
-const MGS=[];function mangT(par,p,r,ri,o={}){const G=new THREE.Group();par.add(G);const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),n=Math.min(260,Math.max(48,Math.round(c.getLength()/.004))),g=(q,k)=>new THREE.TubeGeometry(c,n,q,k,false),f=glassMat({a:.11,e:.80,k:1.05,p:1.45,col:'#c4d3d3'}),b=glassMat({a:.06,e:.42,k:.55,p:1.8,col:'#c4d3d3',side:THREE.BackSide}),d=glassMat({a:.05,e:.62,k:.35,p:1.9,col:'#b7c9ca'});
- wetMesh(G,g(r,22),b,0);wetMesh(G,g(ri,18),d,2);wetMesh(G,g(r,22),f,4);for(const t of[0,1]){const q=wetMesh(G,new THREE.RingGeometry(ri,r,26),glassMat({solid:true,side:THREE.DoubleSide,col:'#d3dcda'}),4);q.position.copy(c.getPointAt(t));q.quaternion.setFromUnitVectors(V3(0,0,1),c.getTangentAt(t))}G.W=wetMesh(G,g(ri*.97,18),glassMat({a:.10,e:.92,k:.9,p:1.15,col:'#9cc6d6'}),3);G.W.visible=false;MGS.push(G);return G}
+const MGS=[];function mangT(par,p,r,ri,o={}){const G=new THREE.Group();par.add(G);const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),n=Math.min(200,Math.max(40,Math.round(c.getLength()/.0065))),g=(q,k)=>new THREE.TubeGeometry(c,n,q,k,false),f=glassMat({a:.11,e:.80,k:1.05,p:1.45,col:'#c4d3d3'}),b=glassMat({a:.06,e:.42,k:.55,p:1.8,col:'#c4d3d3',side:THREE.BackSide}),d=glassMat({a:.05,e:.62,k:.35,p:1.9,col:'#b7c9ca'});
+ const go=g(r,16);wetMesh(G,go,b,0);wetMesh(G,g(ri,12),d,2);wetMesh(G,go,f,4);for(const t of[0,1]){const q=wetMesh(G,new THREE.RingGeometry(ri,r,26),glassMat({solid:true,side:THREE.DoubleSide,col:'#d3dcda'}),4);q.position.copy(c.getPointAt(t));q.quaternion.setFromUnitVectors(V3(0,0,1),c.getTangentAt(t))}G.W=wetMesh(G,g(ri*.97,12),glassMat({a:.10,e:.92,k:.9,p:1.15,col:'#9cc6d6'}),3);MGS.push(G);return G}
 
 /* ================= vidrio, metacrilato y líquidos ================= */
 // Lo opaco se dibuja primero; la imagen se copia y los líquidos la leen por detrás: en cada punto se sigue el rayo de luz dentro del recipiente (entra, se refracta, recorre el líquido, sale), así que lo que se ve a través del agua queda desplazado como en la realidad.
@@ -894,6 +895,16 @@ function jet(par,o={}){const n=o.n||90,k=14,S=[],F=[],I=[];for(let i=0;i<=n;i++)
  const u={uP0:{value:V3()},uV0:{value:V3()},uR:{value:o.r||.003},uLt:{value:.1},uTt:{value:0},uOnd:{value:o.ond??1},uTi:{value:new THREE.Color(o.col||'#dff0f6')}};
  const m=wetMat({side:THREE.DoubleSide,depthWrite:true,vertexShader:JETV,uniforms:u,fragmentShader:WETG+'varying vec3 vW,vN;varying float vS;uniform vec3 uTi;void main(){vec3 rw=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=-dot(N,rw);if(c<0.){N=-N;c=-c;}vec3 d=refract(rw,N,.7502);float F=fres(c,.03);vec3 b=bgAt(vW,normalize(mix(rw,d,.9)),.10)*mix(vec3(1.),dec(uTi),.35+.65*c);b*=mix(.62,1.,smoothstep(0.,.45,c));vec3 r=tm(skyE(reflect(rw,N))*F*1.5);gl_FragColor=vec4(enc(b*(1.-F)+r),1.);}'});
  const q=wetMesh(par,g,m,o.ord??2);q.frustumCulled=false;q.userData.noFit=true;q.u=u;return q}
+/* ================= gotas ================= */
+// Gotas que caen de una boca: o.r, radio de la gota. set(caudal en mL/s, volumen de gota, desnivel, dt): actualiza la gota que cuelga y las que caen
+function gotas(par,p0,o={}){const n=10,g=new THREE.SphereGeometry(1,18,14),mt=wetMat({side:THREE.FrontSide,depthWrite:true,vertexShader:WVS,uniforms:{uTi:{value:new THREE.Color('#dff0f6')}},fragmentShader:WETG+'varying vec3 vW,vL,vN;uniform vec3 uTi;void main(){vec3 rw=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=clamp(-dot(N,rw),0.,1.),F=fres(c,.03);vec3 d=refract(rw,N,.7502);vec3 b=bgAt(vW,normalize(mix(rw,d,1.3)),.12)*mix(vec3(1.),dec(uTi),.5+.5*c);b*=mix(.58,1.,smoothstep(0.,.5,c));gl_FragColor=vec4(enc(b*(1.-F)+tm(skyE(reflect(rw,N))*F*1.6)),1.);}'}),L=[];
+ for(let i=0;i<n;i++){const q=wetMesh(par,g,mt,2);q.userData.noFit=true;q.visible=false;L.push(q)}const O={L,f:0,n:0};O.set=(Q,vg,H,dt,on=true)=>{const R=Math.cbrt(vg*1e-6*3/(4*Math.PI));if(Q>0&&on)O.f+=Q/vg*dt;while(O.f>=1){O.f-=1;O.n++}const T=Q>0?vg/Q:1e9;for(let i=0;i<n;i++){const q=L[i];if(i===0){const k=Math.cbrt(O.f);q.visible=on&&Q>0;q.scale.set(R*k,R*k*(1+.35*k),R*k);q.position.set(p0.x,p0.y-R*k*(.55+.5*k*k),p0.z);continue}const t=(i-1+O.f)*T,y=.5*9.8*t*t;q.visible=on&&Q>0&&y<H-R&&t>0;q.position.set(p0.x,p0.y-R*1.4-y,p0.z);q.scale.set(R*.97,R*1.05,R*.97)}};return O}
+// Boca por la que sale agua. set(Q, v, H, dt): Q, caudal que le llega (mL/s); v, velocidad de salida [x, y, z] (m/s); H, altura de la caída. Mientras hay caudal sale un chorro; cuando el agua se acaba, lo que queda dentro sale en gotas, cada vez más separadas, y después no sale nada. O.q: caudal que sale en cada momento (mL/s); O.jet: si sale en chorro; O.x, O.z: dónde cae
+function boca(par,p,o={}){const J=jet(par,Object.assign({n:60,ord:1,ond:.7},o)),A=gotas(par,p),vg=o.vg||.09,qj=o.qj||2.2,O={q:0,jet:false,J,A,x:p.x,z:p.z,p};J.visible=false;
+ O.set=(Q,v,H,dt,t)=>{if(Q>O.q)O.q=Q-(Q-O.q)*Math.exp(-dt/.07);else O.q=Q+(O.q-Q)*Math.exp(-dt/(O.q>qj*2?.22:o.esc||1.1));if(Q<=0&&O.q<.035)O.q=0;O.jet=O.q>(O.jet?qj*.8:qj);J.visible=O.jet;const g=9.8;
+  if(O.jet){const q=Math.max(.05,Math.hypot(...v)),k=Math.min(1,Math.sqrt(O.q/(qj*9))),a=v.map(c=>c*(.35+.65*k)),s=Math.max(.05,q*(.35+.65*k)),u=J.u,tf=(a[1]+Math.sqrt(a[1]*a[1]+2*g*Math.max(.002,H)))/g;u.uP0.value.copy(p);u.uV0.value.set(...a);u.uR.value=Math.sqrt(O.q*1e-6/(Math.PI*s));u.uLt.value=tf;u.uTt.value=t;O.x=p.x+a[0]*tf;O.z=p.z+a[2]*tf}
+  A.set(O.jet?0:O.q,vg,Math.max(.004,H),dt,!O.jet&&O.q>0);if(!O.jet){O.x=p.x;O.z=p.z}};
+ O.fin=()=>{O.q=0;O.jet=false;J.visible=false;for(const q of A.L)q.visible=false};return O}
 /* ================= lámina de agua con ondas (fondo de un fregadero, superficie de un vaso) ================= */
 // uIm: punto en el que cae el chorro (x, z, fuerza); ondas circulares que salen de él
 function pool(par,g,o={}){const u={uIm:{value:V3(0,0,0)},uTt:{value:0},uTi:{value:new THREE.Color(o.col||'#c4e2ee')},uDp:{value:o.dep??.35}};
@@ -964,7 +975,7 @@ const ESM=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side
 
 /* ================= fregadero ================= */
 const FRG=new Body(SC);{const m=INOX(),cx=(SX0+SX1)/2,W=SX1-SX0,t=.006;
- FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.016),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.016),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.016),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
+ FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.025),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.025),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.025),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
  FRG.push(MX(cx,0,0));FRG.add(frameSweep([[.0170,.0004],[.0160,.0040],[.0140,.0052],[.0010,.0052],[-.0062,.0020],[-.0062,-.0060],[-.0010,-.0060],[0,.0004]],W/2,SZ,.004,.0008),m);FRG.pop();
  FRG.add(ring(.012,.020,-SD+.0008,-SD+.0030,.0006,40),M.ste,MX(SX1-.06,0,-.085)).add(cyl(.0121,-SD+.0006,-SD+.0012,.0002,30),M.blk2,MX(SX1-.06,0,-.085))}FRG.done();
 const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,2*SZ-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,0));POOL.userData.noFit=true;
@@ -989,7 +1000,7 @@ const TP1=V3(XS+.0006,YO,0),TP0=V3(TX+.074,.0076,.112); // puesto y en la mesa
 const STW=stopwatch(MX(-.205,0,.150,0,.14));const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.3,true);
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,.0004,.215);
 /* ================= el agua que cae ================= */
-const JO=jet(SC,{r:RD*.93,n:110,ond:.55}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
+const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN,TAP,CAL);
 
@@ -1327,23 +1338,26 @@ let LAB=newLab();const SESV=1;
 // al abrir: el depósito lleno por encima de la marca de 35 cm, el tubo tapado y el grifo cerrado
 const initState=()=>({y:YAB,g:0,p:1,t:0,st:0,qD:96,qd:4.2,md:'D'}); // nivel (m), grifo abierto, tapón puesto, cronómetro (s; 0 a cero, 1 en marcha, 2 parado), aberturas del calibre (mm), qué se mide
 let S=initState();const D={tp:1,gr:0,t:0,q:0};
+const YMN=-RD+.0002; // el depósito se vacía hasta el borde de abajo del tubo
 const vO=y=>Math.sqrt(2*G*LAB.al*Math.max(0,y)); // velocidad de salida
-function flow(h){const k=(LAB.d/LAB.D)**2;let dy=0;if(!S.p&&D.tp<.35)dy-=k*vO(S.y);if(S.g)dy+=.046*D.gr;S.y=cl(S.y+dy*h,S.p?-.02:0.0012,YMX);if(S.g&&S.y>=YMX){S.g=0;mcSync()}}
-function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync();
- const run=S.st===1||S.g||D.gr>0||D.tp!==a||(!S.p&&S.y>.0013);return run||AUGON&&false}
+// caudal de salida (mL/s). Cuando el agua ya no cubre el tubo entero, corre por el fondo del tubo y sale cada vez menos, hasta que no sale nada
+const qO=y=>{const f=cl((y-YMN)/(RD-YMN),0,1);return f<.05?0:Math.PI*(LAB.d/2)**2*vO(Math.max(y,RD))*Math.pow(f,1.5)};
+function flow(h){const A=Math.PI*(LAB.D/2000)**2;D.q=!S.p&&D.tp<.35?qO(S.y):0;S.y=cl(S.y+(-D.q*1e-6/A+(S.g?.0180*D.gr:0))*h,YMN,YMX);if(S.g&&S.y>=YMX){S.g=0;mcSync()}}
+function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync(dt);
+ const run=S.st===1||S.g||D.gr>0||D.tp!==a||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004;return run||AUGON&&false}
 // coloca el agua, los chorros, el tapón y el mando según el estado
-function wSync(){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
+function wSync(dt=0){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
  const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);MAN.rotation.y=-D.gr*2.6;
- const on=!S.p&&D.tp<.35&&S.y>.0014,v=vO(S.y)*(on?1:0),yf=YO-YP0;JO.visible=on;if(on){const u=JO.u,tf=Math.sqrt(2*yf/G);u.uP0.value.set(XS-.001,YO-.0002,0);u.uV0.value.set(Math.max(.10,v),0,0);u.uLt.value=tf;u.uTt.value=t;u.uR.value=RD*.93*Math.min(1,.35+S.y/.02);POOL.u.uIm.value.set(XS+Math.max(.10,v)*tf,0,Math.min(1,.35+v))}else POOL.u.uIm.value.z*=.9;POOL.u.uTt.value=t;
- JI.visible=D.gr>.05;for(const q of MGS)q.W.visible=JI.visible;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
+ {const v=vO(Math.max(S.y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
+ JI.visible=D.gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
  if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function grifo(){S.g=S.g?0:S.y<YMX-.002?1:0;sig()}
-function tapon(){S.p=S.p?0:1;if(S.p&&S.y<0)S.y=0;sig()}
+function tapon(){S.p=S.p?0:1;sig()}
 function crono(){if(S.st===1)S.st=2;else{S.st=1;S.t=0}sig()}
-function applyState(){D.tp=S.p;D.gr=S.g;calUb();wSync();invalidate()}
+function applyState(){D.tp=S.p;D.gr=S.g;D.q=0;JO.fin();calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',0,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,qD:f('qD',60,LAB.D),qd:f('qd',.5,LAB.d),md:s.md==='d'?'d':'D'};if(!S.st)S.t=0}
+function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',YMN,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,qD:f('qD',60,LAB.D),qd:f('qd',.5,LAB.d),md:s.md==='d'?'d':'D'};if(!S.st)S.t=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.30,.40],T:[-.62,.42],P:[-.26,.34]};
@@ -1390,16 +1404,16 @@ const R3b=mcTabs([['D','Depósito, <i>D</i>'],['d','Tubo, <i>d</i>']],()=>S.md,m
 const R4=mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre, '+S.md,a:S.md==='D'?90:0,b:S.md==='D'?125:12,s:.05,f:.05,g:qv,w:setQ}:null).parentNode;
 mcActs([{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>D</i> y <i>d</i></span>',on:()=>MED.on?MED.hide():MED.show()}]);
 MC.push(()=>{const o=MED.on;if(R1._o===o)return;R1._o=o;R1.style.display=R2.style.display=o?'none':'';R3b.style.display=R4.style.display=o?'':'none'});
-const API={D,MED,V,setQ,medir,grifo,tapon,crono,vO,LQU,wSync,flow};
+const API={JO,POOL,D,MED,V,setQ,medir,grifo,tapon,crono,vO,LQU,wSync,flow};
 /* ================= los sonidos de la práctica ================= */
 // El agua del grifo cae en el depósito y hace resonar la columna de aire que queda encima: el tono sube al llenarse. El chorro de salida golpea el agua del fregadero con la velocidad que le da la altura: baja con ella
 const pGr=V3(GX,.24,GZ),pDe=V3(TX,YO+.2,0),pFr=V3(XS+.12,-.10,0),pTu=V3(XS,YO,0),pCr=V3(-.205,.015,.150),aGr=SON.agua(pDe),aFr=SON.agua(pFr,{metal:true}),sGr=SON.soplo(pGr,{f:4200,q:.6,bl:1}),sMn=SON.roce(pGr,{u:2.6,g:.10,f:900,q:3}),sCa=SON.roce(pDe,{u:90,g:.05,f:2600});
-let gl=0;
+let gl=0,nD=0;
 function sonar(dt){const y=S.y,h=Math.max(.002,HY-(YO+y)),L=Math.max(0,YT-(YO+y));
- aGr.set({Q:520*D.gr,v:Math.sqrt(.3+2*G*h),L,a:RI,k:.95});sGr.set(.018*D.gr);sMn.pon(D.gr,dt);
- const on=!S.p&&D.tp<.35&&y>.0014,v=on?vO(y):0;aFr.set({Q:on?Math.PI*(LAB.d/2)**2*v:0,v:Math.sqrt(v*v+2*G*(YO-YP0)),k:.9});
+ aGr.set({Q:204*D.gr,v:Math.sqrt(.3+2*G*h),L,a:RI,k:.95});sGr.set(.018*D.gr);sMn.pon(D.gr,dt);
+ const on=D.q>1,v=on?vO(Math.max(y,RD)):0;aFr.set({Q:JO.jet?JO.q:0,v:Math.sqrt(v*v+2*G*(YO-YP0)),k:.9});
  // al final entra aire por el tubo y gorgotea
- if(on&&y<.014){gl-=dt;if(gl<0){gl=.05+.16*Math.random();SON.golpe('b'+(8+Math.floor(Math.random()*4)),{v:.16+.18*Math.random(),az:.25,pos:pTu})}}
+ if(!JO.jet&&JO.q>0&&JO.A.n!==nD)SON.gota({v:.14,r:.0022,p:.8,t:.12,pos:pFr});nD=JO.A.n;if(on&&y<.010){gl-=dt;if(gl<0){gl=.05+.16*Math.random();SON.golpe('b'+(8+Math.floor(Math.random()*4)),{v:.16+.18*Math.random(),az:.25,pos:pTu})}}
  const p=cam('p',S.p);if(p&&!S.p)SON.golpe('corcho',{v:.42,pos:pTu,t:.05});if(cam('tp',D.tp>=1)&&S.p)SON.golpe('goma',{v:.5,pos:pTu});
  const s=cam('st',S.st);if(s&&S.st)SON.crono(pCr);sCa.pon(qv(),dt);if(cam('tope',MED.on&&qv()>=lim()-1e-6)&&MED.on&&qv()>=lim()-1e-6)SON.golpe('metal',{v:.10,r:1.25,pos:pDe})}
 
