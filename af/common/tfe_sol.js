@@ -1,2 +1,4 @@
 // Luz de una mañana de sol: la ventana principal, más recogida y cálida; las demás, algo más frías. Se llama al leer SCN.mesa, justo antes de que el motor reparta la luz. Y la mesa de la sala: tablero de haya barnizado
 const SOL=(k=1.1)=>{const c=[-.47,.64,.61],l=Math.hypot(...c);for(const n of['g','m']){const L=ENVD[n],E=()=>L.reduce((a,q)=>q[1]>0?a+q[4]*q[1]:a,0),e0=E();for(const q of L)if(q[8]===1){const a=Math.acos(Math.min(1,(q[0]*c[0]+q[1]*c[1]+q[2]*c[2])/l)),w=.55+1.15*Math.exp(-a*a/.05);q[3]*=w*1.09;q[4]*=w;q[5]*=w*.83}const r=k*e0/E();for(const q of L)for(let i=3;i<6;i++)q[i]*=r}},MHAYA={alb:[.46,.29,.155],col:'#b98f5c'};
+// El lienzo solo recibe la imagen ya hecha (tfe_ima.js la dibuja aparte, con sus muestras): que el navegador no gaste en suavizarla otra vez
+{const g=cv.getContext;cv.getContext=function(t,a){return g.call(cv,t,Object.assign({},a,{antialias:false,depth:false,stencil:false}))}}

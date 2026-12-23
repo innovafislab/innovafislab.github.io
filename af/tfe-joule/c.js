@@ -101,7 +101,7 @@ const HLG={};const hlR=()=>{const a=[];BOT.forEach((b,i)=>{const q=new THREE.Mes
 
 /* ================= lecturas, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La esfera del manómetro del aparato, de frente','cir'); PIN=mkPin('pinL','','El manómetro y las dos pantallas del medidor, de cerca',{cls:'lect fix',draw(br){const q=GA.matrixWorld,c=V3(XM,YM,ZM+.0130).applyMatrix4(q),d=V3(0,0,-1).transformDirection(q);dibujaR(rectIn(RZ1,br),c,d,V3(0,1,0),.0640,{near:.020,far:.0170})}});
+const RZ1=rz('La esfera del manómetro del aparato, de frente','cir'); PIN=mkPin('pinL','','El manómetro y las dos pantallas del medidor, de cerca',{cls:'lect fix',draw(br){const q=GA.matrixWorld,c=V3(XM,YM,ZM+.0130).applyMatrix4(q),d=V3(0,0,-1).transformDirection(q);drawOrtho(rectIn(RZ1,br),c,d,V3(0,1,0),.0640,{near:.020,far:.0170})}});
 const FGS=DS.map(d=>fig('',d.dom()));{const g=document.createElement('div');g.className='co';g.append(...FGS);PIN.el.append(fig('Manómetro (bar)',RZ1),g)}
 const SUB=['₁','₂','₃','₄'];function rotulos(){S.m.forEach(([a,b,k,t],i)=>{const s=b>=0?(a===1&&b===0?'ΔT = T₂ − T₁ (K)':'T'+SUB[a]+' − T'+SUB[b]+' (K)'):t!==null?'Cambio de T'+SUB[a]+' (K)':'T'+SUB[a]+(k?' (K)':' (°C)'),c=FGS[i].lastChild;if(c.textContent!==s)c.textContent=s})}
 
