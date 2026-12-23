@@ -10,6 +10,7 @@
   "mec_son.js",
   "mec_piezas.js",
   "mec_luz.js",
+  "mec_fondo.js",
   "mec_motor.js",
   "mec_ui.js"
  ],
