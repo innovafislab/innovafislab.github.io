@@ -3,7 +3,7 @@
 | Puesto | Bloque de `laboratorios.html` | Archivos en `main` | Carpetas y módulos en `taller` |
 |---|---|---|---|
 | 1 | Acústica y Fluidos (`#fluidos`) y el motor común | `app-flu-*` | `af/common/`, `af/motor/`, `af/oido/`, `af/sala/`, `af/f/`, `af/t/` y las diez carpetas `rot vac vis dar arq ten den mod vib ond` |
-| Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | no usa el taller |
+| Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | `af/met-*`, `af/common/met_*.js` |
 | Termodinámica | Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 | Electromagnetismo | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
@@ -49,6 +49,10 @@ Ampliación: las siete simulaciones del bloque (resistencia interna, ley de Ohm,
 
 FAI de Ingeniería Mecánica (encargado por el profesor el 23 dic 2026): circuito RLC, ahora; después, péndulos acoplados. Los dos se rehacen en 3D con el motor nuevo, con la misma física y el mismo código de montaje que la versión con código. El péndulo de Pohl y los modos normales de la cuerda se copian de Mecánica Clásica y de Acústica y Fluidos. El péndulo simple y la ley de Hooke esperan a que los rehaga el Laboratorio de Física.
 
+<<<<<<< Updated upstream
 Circuitos (encargado por el profesor el 23 dic 2026): las cinco que faltan, con el motor nuevo: manejo básico del osciloscopio, teorema de Thévenin, máxima transferencia de potencia, dinámica de circuitos RC (también para Electromagnetismo) y medición de impedancias. La ley de Ohm la hace Ampliación; aquí solo se enlazará. Ahora, las fotos y las fichas.
 
 Física (un solo puesto, desde el 23 dic 2026): las siete prácticas pasan al motor 2, una a una. Ahora, principio de Arquímedes (`af/fis-arq`); después, rueda de Maxwell, caída libre, ley de Hooke, péndulo simple, plano inclinado y leyes de Newton.
+=======
+Meteorología (encargado por el profesor el 23 dic 2026; deja de hacerlo otra IA y pasa al taller): todas las prácticas del bloque, rehechas con el motor nuevo. Calor latente y convección llevan dos apps: «App 1», la de Mattia (`app-calorimetria.html` y `app-conveccion.html`, tal como él las dejó), y «App 2», la nueva. Ahora, coeficiente adiabático (`af/met-adi`, que también enlaza Termodinámica); después, calor latente, efecto invernadero, irradiación solar, convección, curvas IDF y Earth.
+>>>>>>> Stashed changes
