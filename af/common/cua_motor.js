@@ -59,10 +59,13 @@ fonMake=(f=>function(){f();cuFondo()})(fonMake);
 // 5. Nítido siempre: sin profundidad de campo, sin velos por encima, sin mezclar fotogramas cuando algo se mueve y con la misma resolución desde el principio hasta el final. Se elige una sola vez, al abrir, midiendo lo que tarda la tarjeta
 {const e=document.querySelector('.foto');if(e)e.style.display='none'}
 AFI.sinT=true;enfoca=(f=>function(){f();AFI.th=0})(enfoca);
-CUM.mide=async()=>{const gl=GLX,e=gl.getExtension('EXT_disjoint_timer_query_webgl2'),b=new Uint8Array(4),T=[],pausa=q=>new Promise(r=>setTimeout(r,q)),f=()=>{RF.v=0;camSet();CAM.updateMatrixWorld();drawView(CAM,null);insDraw()};let lim=20,cor=17;
- if(e){lim=14.5;cor=13;const Q=[];for(let i=0;i<9;i++){const q=gl.createQuery();gl.beginQuery(e.TIME_ELAPSED_EXT,q);f();gl.endQuery(e.TIME_ELAPSED_EXT);gl.flush();Q.push(q);await pausa(12)}for(const q of Q){for(let k=0;k<60&&!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE);k++)await pausa(15);if(gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE)&&!gl.getParameter(e.GPU_DISJOINT_EXT))T.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);gl.deleteQuery(q)}}
- if(!T.length)for(let i=0;i<9;i++){const t=performance.now();f();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);T.push(performance.now()-t)}
- T.sort((x,y)=>x-y);const t=CUM.ms=T[T.length>>2];if(t>lim){CAL_R=Math.max(.62,Math.sqrt(cor/t));size()}invalidate()};
+CUM.mide=async()=>{const gl=GLX,e=gl.getExtension('EXT_disjoint_timer_query_webgl2'),b=new Uint8Array(4),pausa=q=>new Promise(r=>setTimeout(r,q)),f=()=>{RF.v=0;camSet();CAM.updateMatrixWorld();drawView(CAM,null);insDraw()},lim=e?14.5:20,cor=e?13:17;
+ const ronda=async n=>{const T=[];if(e){const Q=[];for(let i=0;i<n;i++){const q=gl.createQuery();gl.beginQuery(e.TIME_ELAPSED_EXT,q);f();gl.endQuery(e.TIME_ELAPSED_EXT);gl.flush();Q.push(q);await pausa(8)}for(const q of Q){for(let k=0;k<60&&!gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE);k++)await pausa(15);if(gl.getQueryParameter(q,gl.QUERY_RESULT_AVAILABLE)&&!gl.getParameter(e.GPU_DISJOINT_EXT))T.push(gl.getQueryParameter(q,gl.QUERY_RESULT)/1e6);gl.deleteQuery(q)}}
+  if(!T.length)for(let i=0;i<n;i++){const t=performance.now();f();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);T.push(performance.now()-t)}
+  T.sort((x,y)=>x-y);return T[T.length>>2]};
+ // la tarjeta empieza despacio, o con otras cosas entre manos: antes de quitar puntos a la imagen se vuelve a medir, dos veces más y con más fotogramas seguidos
+ let t=await ronda(9);for(let i=0;i<2&&t>lim;i++){await pausa(500);t=Math.min(t,await ronda(16))}
+ CUM.ms=t;if(t>lim){CAL_R=Math.max(.62,Math.sqrt(cor/t));size()}invalidate()};
 {const h=setInterval(()=>{_ln=-1e9;if(!BAKE.done||BAKE.busy||document.hidden)return;clearInterval(h);if(!navigator.webdriver&&HQ)CUM.mide()},250)}
 // 6. Cuando solo cambia la lectura de una pantalla, no se rehace toda la imagen: se vuelve a poner la que había, ya afinada, y se redibuja nada más el trozo de cada pantalla
 // L: láminas (mallas) que han cambiado o pueden cambiar. Devuelve false si la imagen no estaba acabada: entonces hay que redibujarla entera

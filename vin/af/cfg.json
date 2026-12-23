@@ -252,5 +252,26 @@
    142,
    2560
   ]
+ },
+ "cua-pla": {
+  "file": "_cua-pla.html",
+  "h4": "Determinación de la constante de Planck",
+  "name": "cua-planck",
+  "lab": "cuantica",
+  "view": [
+   0.06,
+   0.36,
+   0.98,
+   0.02,
+   0.085,
+   0.03
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   300,
+   2720
+  ]
  }
 }
