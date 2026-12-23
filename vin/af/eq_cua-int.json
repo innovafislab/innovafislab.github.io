@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  10,
+  27.45,
+  75.06,
+  17.36
+ ],
+ "html": "<text x=\"10\" y=\"40\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">nλ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> g d<tspan dy=\"2.8\" font-size=\"9.8\">n</tspan><tspan dy=\"-2.8\" dx=\"1\">&#8202;</tspan><tspan font-family=\"KaTeX_Main\">/</tspan>&#8202;a</text>",
+ "blk": "cuantica"
+}
