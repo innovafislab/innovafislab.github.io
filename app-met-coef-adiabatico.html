@@ -248,6 +248,7 @@ const fill=new THREE.DirectionalLight(0xdbedff,.52);fill.position.set(1.5,1.1,-.
 // Luz frontal suave, sin sombras, para que los paneles verticales (generador, polímetros, etiquetas) no queden apagados.
 const front=new THREE.DirectionalLight(0xffffff,.35);front.position.set(.15,.9,2.2);SC.add(front);
 const studio=mesa.environment(()=>invalidate());
+const resolution=mesa.resolution(R3,invalidate,1300000);
 /* ================= utilidades ================= */
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const std=(c,r=.6,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
@@ -945,8 +946,8 @@ function fitV0(){insLayout();const v=V0();let best=null,bc='',bp=false;
  for(const p of(PM()?[false]:[false,true]))for(const c of(p||TALL?['']:['','br'])){mcBox.classList.toggle('bt',p);insDiv.classList.toggle('br',c==='br');const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bc=c;bp=p}}
  mcBox.classList.toggle('bt',bp);insDiv.classList.toggle('br',bc==='br');return best||{az:v.az,el:v.el,dist:TALL?3.4:2.6,tg:V3(0,.16,0)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
-function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
-function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(1300000/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
+function camSet(){TG.y=Math.max(TG.y,CAM.near-dist*Math.sin(el));CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;resolution.size(w,h);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // En apaisado hay dos disposiciones posibles: se prueba el encuadre de cada una y se queda la que deja el montaje más grande en la ventana. La que ya está puesta solo se cambia si la otra gana con claridad.
 function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(TALL){if(LK!=='T')applyLayout('T');return}
  const k0=LK==='T'||free?'':LK,D={};for(const k of['W','S']){applyLayout(k);D[k]=fitV0().dist}
@@ -1021,19 +1022,19 @@ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.se
  if(k==='grst'||k==='gmode'||k==='wss'||k==='wrs')down.k=k; // se confirma al soltar, si no se ha arrastrado
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';touched=true;box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
- if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
+ if(PTR.has(e.pointerId)){resolution.move(true);PTR.set(e.pointerId,[e.clientX,e.clientY])}
  if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=Math.max(.03,Math.min(6,dist*pd0/d1));zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
  if(!down){hover(e);return}
  const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>5)down.moved=true;
  if(mode==='knob'){const c=knobScr(),qx=e.clientX-c[0],qy=e.clientY-c[1];if(Math.hypot(qx,qy)>7){const a=Math.atan2(qy,qx),d=((a-down.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;down.a=a;setValve(S.u-d/(3*Math.PI))}return}
  if(mode==='orbit'){az-=(e.clientX-(down.px??down.x))*.008;el=Math.max(.03,Math.min(1.45,el+(e.clientY-(down.py??down.y))*.006));down.px=e.clientX;down.py=e.clientY}
  else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
-function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
+function endPtr(e){PTR.delete(e.pointerId);if(!PTR.size)resolution.stop();if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
  if(down&&!down.moved&&down.k&&e.type==='pointerup')act(down.k);
  mode=null;down=null;box.classList.remove('dragging')}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
 // Pellizco con dos dedos en el panel táctil (rueda con Ctrl): siempre zoom. La rueda solo gira el mando de la válvula.
-box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(e);
+box.addEventListener('wheel',e=>{e.preventDefault();resolution.move();const h=e.ctrlKey?null:pick(e);
  if(h&&h.object.userData.k==='valve'){setValve(S.u-.012*Math.max(-1,Math.min(1,(e.deltaMode===1?e.deltaY*33:e.deltaY)/100)));return}
  const nd=Math.max(.03,Math.min(6,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true},{passive:false});
 box.addEventListener('dblclick',e=>{setRay(e);const hs=ray.intersectObjects(SC.children,true).filter(q=>q.object.isMesh&&q.object.visible&&!q.object.material.isShadowMaterial&&!q.object.userData.aug&&!q.object.userData.noFit&&q.object.material.visible!==false&&q.object.material.blending!==THREE.MultiplyBlending),h=hs[0];if(!h)return;
@@ -1093,7 +1094,7 @@ function loop(now){frame=0;if(document.hidden)return;const dt=Math.max(0,Math.mi
  const passed=dt*gate.speed;simRun(passed);BODY.position.y=OG.yVent+OS.y*KS;
  if(S.n!==nShown||gate.value!==bShown){nShown=S.n;bShown=gate.value;drawGate(GATE,S.n);INS[0].c._dirty=true}
  const wt=watchT(),wc=Math.floor(wt*100+1e-6);if(wc!==wShown){wShown=wc;drawWatch(SWT,wt);INS[1].c._dirty=true}
- augStep(passed);camSet();CAM.updateMatrixWorld();renderLab();insDraw();
+ augStep(passed);camSet();CAM.updateMatrixWorld();resolution.frame(now,!!fly);renderLab();insDraw();
  frame=requestAnimationFrame(loop)}
 cv.addEventListener('webglcontextrestored',()=>{R3.shadowMap.needsUpdate=true;invalidate()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;tPrev=0}else invalidate()});
