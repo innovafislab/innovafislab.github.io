@@ -7,6 +7,11 @@ const ranuras=(x,w,h,gx,gy,a,b,rw,rh)=>{for(let i=0;i<gx;i++)for(let j=0;j<gy;j+
 // lámina con ranuras: son huecos, así que no reflejan nada
 const ranurasAt=(B,w,h,k,f,id,m)=>{const t=canvasTex(Math.round(w*1000*k),Math.round(h*1000*k),x=>{x.setTransform(k,0,0,k,0,0);f(x,w*1000,h*1000)});t.minFilter=THREE.LinearMipMapLinearFilter;return B.add(new THREE.PlaneGeometry(w,h),mat('#ffffff',1,0,{map:t,transparent:true,depthWrite:false,nocast:true,envMapIntensity:0,dust:0,id:'rj'+id,order:3}),m)};
 
+/* ----- cubierta lateral de las cajas de sobremesa de los equipos: plástico gris claro con nervios a lo largo, encajada en el costado. s: −1, la izquierda; 1, la derecha. W, H, D: medidas de la caja, con el origen en el borde de abajo del frente ----- */
+const MTLP=mat('#c6c3b8',.50,0,{grain:.000030,gs:.012,cloud:.22,scr:.28,id:'lph'});
+function lateralPH(B,s,W,H,D){const h=H*.355,L=D*.84,y=H*.555,z=-D*.125-L/2,x=s*(W/2+.0011),l=L*.70;B.add(rbox(.0052,h,L,.0018,.010,2),MTLP,MX(x,y,z));
+ for(let i=0;i<7;i++)B.add(rbox(.0024,.0030,l,.0011,.010,2),MTLP,MX(x+s*.0027,y+h*(.5-(i+.9)/7.8),z-(L-l)/2+.0050));return B}
+
 /* ----- fuente de alimentación de banco: caja de chapa beis, dos pantallas de cifras verdes, tres mandos, pulsador y tres bornes. Origen: el borde de abajo del frente, en el centro, sobre la mesa; la caja va hacia −z ----- */
 const FBK={W:.1660,H:.1440,D:.2050,y0:.0080,kx:[-.0520,0,.0520],ky:.0580,bx:[-.0560,-.0370,-.0180],by:.0210,bz:.0140,px:.0560,py:.0200};
 const FBD=new Disp(1144,316,(x,w,h,s)=>{const [a,v,m]=s.split('|'),g='#8dff5a',o='rgba(120,255,90,.06)';x.fillStyle='#080a08';x.fillRect(0,0,w,h);const k=3.1,t=(q,X)=>seg7Text(x,X-seg7W(q)*k,62,q,k,g,o);if(a){t(a,420);t(v,944)}x.fillStyle='#d9d6c8';x.textBaseline='alphabetic';TXT(x,'A',482,222,72,'center',700);TXT(x,'V',1006,222,72,'center',700);for(const [n,X] of[['cc',330],['cv',854]]){const on=m===n;x.fillStyle=on?'#ff5a3a':'#3a1712';x.beginPath();x.arc(X-58,277,11,0,7);x.fill();x.fillStyle='#d9d6c8';TXT(x,n.toUpperCase(),X,290,36,'center',700)}});

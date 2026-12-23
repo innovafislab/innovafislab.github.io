@@ -65,8 +65,7 @@ const LRX=.0297,mec=t=>{const a=-Math.PI/2-t,px=CR*Math.cos(a),py=CR*Math.sin(a)
 let NIT=null;function postura(t0,t1){const G=GIR,ab=Math.abs(t1-t0),ni=ab<.14;for(let i=0;i<=KF;i++){const q=mec(t0+(t1-t0)*i/KF);G.uPY.value[i]=q.yp-.0080;G.uDX.value[i]=q.xd;if(i<KF){G.uRA.value[i].set(0,q.yp);G.uRB.value[i].set(q.px,AY+q.py)}}G.uGi.value.set((-Math.PI/2-(t0+t1)/2)%DPI,ab);GDS.position.x=(G.uDX.value[0]+G.uDX.value[KF])/2;
  if(ni!==NIT){NIT=ni;G.uAl.value=ni?1:.19;G.uNC.value=ni?1:KF;G.uDW.value=.17;for(const q of DESP.g)q.visible=ni;for(const q of DESP.m)q.visible=!ni}}
 const PFE={v:V3()};
-function zonasMotor(t0,t1){const h=Math.abs(t1-t0)/2+.12,c=-Math.PI/2-(t0+t1)/2+Math.PI/2;
- esm(AX,AY,ZC+.034,.031);if(h>1.4)esm(AX,AY,ZC+ZB-.02,RV+.004);else esm(AX+RV*.96*Math.cos(h)*Math.cos(c),AY+RV*.96*Math.cos(h)*Math.sin(c),ZC+.0345,RV*Math.sin(h)+.008);
+function zonasMotor(){esm(AX,AY,ZC+.034,.031);
  esm(AX,AY-.0310,ZC,.0360);esm(AX+.0597,AY,ZC,.0225);esm(AX+.1467,AY,ZC,.0225)}
 // el freno: la aguja se inclina hasta que el par de la pesa iguala al de rozamiento, y tiembla mientras el eje gira
 function freno(dt){const f=Math.asin(cl(D.Mb/MMX,0,1)),w0=11,z=.35;for(let q=dt;q>1e-6;q-=.008){const h=Math.min(q,.008);D.phv+=((f-D.ph)*w0*w0-2*z*w0*D.phv)*h;D.ph=cl(D.ph+D.phv*h,-.02,1.5)}const k=cl(D.w/40,0,1)*cl(D.ph/.06,0,1);D.tr=k*(.0036*Math.sin(D.vt*23)+.0026*Math.sin(D.vt*37.7+1)+.0016*Math.sin(D.vt*61+2));return D.ph+D.tr}
@@ -77,13 +76,13 @@ function tuerca(){GTU.rotation.x=S.u*22+GOL.y(9,6,.02)}
 const CIF=[false,false,false,false];
 function pantallas(dt){D.tn+=dt;D.ts+=dt;const n=nrev();if(D.tn>=.48){D.tn=0;const p4=s=>String(s).padStart(4,' ');if(DN.set(p4(Math.round(n+(n>5?(rnd()-.5)*2.4:0)))))CIF[0]=true;if(DT1.set(p4(Math.round(S.dT?D.T1-D.T2:D.T1))))CIF[1]=true;const t=D.T2.toFixed(1);if(DT2.set(t.length<5?' '.repeat(5-t.length)+t:t))CIF[2]=true;PIL[0].visible=!S.dT;PIL[1].visible=S.dT}
  const live=D.w>.5||OE.av;if(D.ts>=(S.len?.05:.16)&&(live||D.ts<8)){D.ts=live?0:9;oscMide();if(OE.av&&D.vt>=OE.av.t)OE.av=null;OSC_.set(++nOs);CIF[3]=true}}
-const PAN=[...PVN.d,PAO];IM.vivo=true;IM.mueve(EJE.g,MRV.g,EMB.g,DESP.v.g,FRE.g,TUE.g);
+const PAN=[...PVN.d,PAO];IM.vivo=true;IM.mueve(EJE.g,EMB.g,DESP.v.g,FRE.g,TUE.g);
 /* ----- cada imagen ----- */
 function paso(dt){if(dt<=0)return 1;if(dt>.25)dt=.25;for(let q=dt;q>1e-6;q-=.02)fisica(Math.min(q,.02));
  // la cámara lenta entra y sale poco a poco
  const s=S.len?1:0;D.sl+=cl(s-D.sl,-dt*1.6,dt*1.6);const fr=Math.pow(SLW,-D.sl),dv=dt*(.35+.65*(D.sl>0?Math.max(fr,.12):1));D.vt+=dt;D.vf=(D.vf||0)+dt*Math.max(fr,.10);
  const dg=D.w*dt*fr,t0=D.tv;D.tv+=dg;if(D.tv>1e4)D.tv-=DPI*Math.floor(D.tv/DPI);const t1=D.tv,ex=Math.min(dg,DPI*.98);
- let vivo=false;if(dg>1e-7||NIT===null){postura(t1-ex,t1);zonasMotor(t1-ex,t1);vivo=true}
+ let vivo=false;if(dg>1e-7||NIT===null){postura(t1-ex,t1);zonasMotor();vivo=true}
  // llama
  const ll=S.fu?1:0;if(D.ll!==ll){D.ll=cl(D.ll+(ll?dt*3.2:-dt*4.5),0,1);uFL.value=D.ll;LLG.visible=D.ll>.003;esf(XBQ,HB+.045,ZC,.062)}LLM.uniforms.uT.value=D.vf;LLM.uniforms.uA.value=D.ll;if(D.ll>0){esm(XBQ,YME+.0115,ZC,.0185);vivo=true}
  const g=GOL.paso(dt),a=mueveFreno(dt);if(g||GOL.t<2.2||D.tu){D.tu=false;tuerca();if(S.p===2){GTU.updateMatrixWorld(true);ZN.malla(TUE.casters[0],.004,ZN.M)}}
@@ -137,7 +136,7 @@ let ZAI=null;function airePos(){const H=PHY,t=D.tv,sn=Math.sin(t),q=mec(t),Tc=D.
   else{const r=e.r*.0114;X=AX+(r+jr)*ca;Y=HB+.0162+u(4)*Math.max(0,yb-HB-.0174)+jx;Z=ZC+(r+jr)*sa;a=yb-HB<.0166?0:1}
   AIR.P[j]=X;AIR.P[j+1]=Y;AIR.P[j+2]=Z;AIR.C[i]=h*k;AIR.A[i]=a}
  for(const z of['position','aC','aA'])AIR.g.attributes[z].needsUpdate=true}
-function aireStep(dt){const on=AUGON&&!WIN,A=AIR.uA,a0=A.value;A.value=cl(a0+(on?dt*3:-dt*4),0,.95);AIR.o.visible=AIR.h.visible=A.value>0;if(!AIR.o.visible)return a0>0;AIR.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));airePos();return true}
+function aireStep(dt){const on=AUGON&&!WIN,A=AIR.uA,a0=A.value;A.value=cl(a0+(on?dt*3:-dt*4),0,.95);uHO.value=1-.72*A.value/.95;AIR.o.visible=AIR.h.visible=A.value>0;if(!AIR.o.visible)return a0>0;AIR.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));airePos();return true}
 function aireZonas(){if(!ZAI){ZAI=[];for(const [x,y,r] of[[.056,0,.021],[.084,0,.021],[.112,0,.021],[.142,0,.023],[.024,-.038,.021],[0,-.042,.021]]){const v=enG(AX+x,AY+y,ZC);ZAI.push([v.x,v.y,v.z,r])}}for(const z of ZAI)ZN.M.push(z)}
 // con el aire a la vista, el motor va a cámara lenta: a su velocidad no se podría seguir. Al quitarlo, vuelve a como estaba
 function augSync(on){if(on){AIR.o.visible=AIR.h.visible=true;if(!S.len){lenta(true);S.la=true}}else if(S.la)lenta(false);sigue()}

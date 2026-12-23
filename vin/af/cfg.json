@@ -466,5 +466,26 @@
    142,
    2560
   ]
+ },
+ "tfe-stirling": {
+  "file": "_tfe-stirling.html",
+  "h4": "Motor de Stirling",
+  "name": "tfe-motor-stirling",
+  "lab": "termo",
+  "view": [
+   -0.1,
+   0.36,
+   0.96,
+   -0.035,
+   0.078,
+   0.0
+  ],
+  "js": "for(let i=0;i<200;i++)__app.paso(.02);window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }
