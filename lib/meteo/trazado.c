@@ -71,15 +71,15 @@ API(reduce) void reduce(U32 *p,int w,int h){
         *next++=(pack(k)&0x00ffffffu)|(((s+2)/4)<<24);
     }
 }
-enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN};
-enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32};
+enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN,WALL,WAVES};
+enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
     int side,mode,flags,levels,level;
     float opacity,bias,alphaTest,metal,rough;
     V base,emission;
-    float extra[4],uv[4],meniscus,eta,envGain;
-    Img texture;
+    float extra[4],uv[4],meniscus,eta,envGain,water;
+    Img texture,grain;
 } Surface;
 typedef struct {
     int w,h,x0,x1,y0,y1,spot,multi;
@@ -393,6 +393,9 @@ static void surface(float *m,U32 *pix,int w,int h,int levels){
     mat.level=(int)min(7,max(0,q<.4f?.5f+(q-.115f)*10.526316f:3.5f+(q-.4f)*7.5f));
     for(int i=0;i<4;i++){mat.uv[i]=m[32+i];mat.extra[i]=m[36+i];}
     mat.texture=(Img){pix,w,h};mat.levels=levels;
+    if(mat.mode==WALL&&mat.uv[1]<0){
+        mat.grain=mat.texture;mat.texture.pix=0;
+    }
     if(mat.mode==PRINT)mat.base=mul(display(mat.base),255);
 }
 static inline void project(Vert *p){
@@ -410,7 +413,7 @@ static inline void illuminate(Vert *r,int i,const float *normal,const U8 *ao){
     if(mat.side==1||(mat.side==2&&dot(n,view)<0))n=mul(n,-1);
     V color;
     r->a=mat.opacity;
-    if(mat.mode==SHELL||mat.mode==BLOWN)color=n;
+    if(mat.mode>=SHELL)color=n;
     else if(mat.mode==BRDF)color=coat(n,view,p,ao?ao[3*i]*.003921569f:1);
     else color=film(n,view,p,&r->a);
     r->r=color.x;r->g=color.y;r->b=color.z;
@@ -553,11 +556,180 @@ static inline V hollow(int x,int y,float w,V film,float *alpha){
     return mix(behind,film,blend);
 }
 
+// Coordenada angular sobre la varilla torneada en vueltas. Funciona
+// también después de refractar, cuando el eje aparente ya no es recto.
+static inline float turnSin(float u){
+    float a=fract(u+.5f)-.5f,y=(a<0?-1:1)*min(absf(a),.5f-absf(a))*6.283185307f;
+    float q=y*y;
+    return y*(1-q*(.1666666667f-q*(.0083333333f-q*(.0001984127f-q*(.00000275573f-q*.00000002505f)))));
+}
+// En una toma fija se conservan el brillo y la salida de los rayos
+// de la pared exterior, nunca el color de los objetos de detrás. La
+// banda donde cambia el nivel y los bordes subpíxel siguen en vivo.
+typedef struct {U32 key;V tint;float weight,x,y;} Window;
+_Static_assert(sizeof(Window)==28,"Formato de la imagen de vidrio");
+static struct {Window *table;int start,count;U32 first,key;} pane;
+API(panel) void panel(Window *table,int count,U32 first){
+    pane.table=table;pane.start=(f.w*f.h-count)/2;pane.count=count;
+    pane.first=first;
+}
+
+// Reflejo de las ventanas y los tubos del techo, con la misma orientación
+// que el fondo panorámico del laboratorio. El vidrio de la cubeta también
+// refleja la mesa cuando se observa desde arriba.
+static inline V reflectedLab(V r){
+    V hdr=mul(room(r),1.f/255.f);
+    float h=max(.001f,absf(r.x)),w=r.z/h;
+    float line=(1-smooth(.455f,.525f,absf(w-.14f)))*(1-smooth(.545f,.615f,absf(r.y/h-.46f)));
+    line*=smooth(.011f,.026f,absf(fract(3*w+.16f)-.5f))*(r.x<0?2.42f:1.05f);
+    float y=max(.001f,r.y),z=max(.001f,r.z);
+    float ceiling=(1-smooth(.064f,.106f,absf(absf(r.x/y)-.55f)))*(1-smooth(.539f,.581f,absf(r.z/y+.26f)));
+    float front=(1-smooth(.275f,.345f,absf(r.x/z+.34f)))*(1-smooth(.135f,.205f,absf(r.y/z-.66f)));
+    V paper=mul(f.paper,1.f/255.f);
+    V sky=f.dark?vec(.0784f,.118f,.169f):vec(.6706f,.757f,.8275f);
+    V tone=mix(mul(paper,.68f),mul(sky,.48f),smooth(-.4f,.15f,r.y));
+    tone=mul(tone,.64f+.32f*smooth(-.1f,.07f,-r.y)+.38f*smooth(0,.45f,r.y));
+    tone=madd(tone,vec(.82f,.93f,1),line);
+    tone=madd(tone,vec(1,.98f,.92f),ceiling*3.2f+front*1.72f);
+    if(!f.lab.pix)return tone;
+    V pano=mix(mul(prod(hdr,hdr),1.04f),mul(paper,.54f),smooth(.08f,.42f,-r.y));
+    pano=madd(pano,vec(.93f,.985f,1),3.8f*smooth(.85f,1,hdr.y));
+    return madd(pano,tone,.27f);
+}
+// En el corte del calorímetro el frente aislante deja ver el vaso
+// interior. La luz se desvía también en su columna de agua. La pantalla
+// de fondo está a una profundidad representativa próxima a la resistencia.
+static void dewar(V p,V eye,V *color,float *opacity,float *x,float *y){
+    V q=sub(p,mat.emission);
+    float b=q.x*eye.x+q.z*eye.z,d=max(.001f,sq(eye.x)+sq(eye.z));
+    float disc=b*b-d*(sq(q.x)+sq(q.z)-sq(mat.uv[2]));
+    if(disc<=0||b<=0)return;
+    V hit=madd(q,eye,(__builtin_sqrtf(disc)-b)/d);
+    float band=hit.y-mat.uv[1];
+    if(hit.y<0||hit.z<=.003f||band>=.0012f)return;
+    V n=unit(vec(hit.x,0,hit.z));
+    const float eta=.7502f;
+    float c=eta*dot(n,eye);
+    V ray=madd(mul(eye,-eta),n,c-__builtin_sqrtf(1-eta*eta+c*c));
+    float path=-.91f*(ray.x*hit.x+ray.z*hit.z)/max(.001f,sq(ray.x)+sq(ray.z));
+    path=min(path,.83f*hit.y/max(.0001f,-ray.y));
+    V rel=sub(add(mat.emission,madd(hit,ray,path)),f.eye);
+    float gain=f.f/max(.0001f,dot(rel,f.front));
+    float m=smooth(.003f,.006f,hit.z)*smooth(0,.002f,hit.y)*(1-smooth(-.00022f,.00074f,band));
+    *x+=m*(.5f*(f.w-1)+gain*dot(rel,f.right)-*x);
+    *y+=m*(.5f*(f.h-1)-gain*dot(rel,f.up)-*y);
+    float seam=1-smooth(0,.00115f,absf(band));
+    V s=unit(vec(n.x,.42f,n.z));
+    V r=reflectedLab(madd(mul(eye,-1),s,2*dot(eye,s)));
+    V light=madd(vec(.11f,.145f,.16f),r,.76f);
+    float shine=(.45f*seam+.042f)*m;
+    *color=mix(*color,vec(sat(light.x),sat(light.y),sat(light.z)),shine/max(.001f,*opacity+shine));
+    *opacity+=shine*(1-*opacity);
+}
+static inline V grain(float x,float y){
+    Img tex=mat.grain;
+    return mul(rgb(sample(tex,fract(x)*tex.w-.5f,(1-fract(y))*tex.h-.5f)),1/255.f);
+}
+// Condensación del vaso de pesada. Las gotas se adhieren al vidrio y
+// se desvanecen después del trasvase sin modificar la masa registrada.
+static void coldCup(V p,V *color,float *opacity,float *x,float *y,float scale){
+    V s=sub(p,mat.pos);
+    V local=vec(dot(s,mat.na),dot(s,mat.nb),dot(s,mat.nc));
+    if(local.y>=77||local.y<=2||sq(local.x)+sq(local.z)<900||!mat.grain.pix)return;
+    float u=232.477856f*bearing(local.x,local.z),v=local.y;
+    V rough=grain(.018f*u,.018f*v),powder=grain(.0022f*u,.0022f*v);
+    float d=mat.uv[2]-v+powder.x*9+rough.x*4-6.5f;
+    if(d<=-10)return;
+    float haze=-mat.uv[1]*smooth(-10,10,d);
+    float fog=min(.48f,max(0,.38f*rough.y+.32f*powder.y-.11f));
+    float a=u*.73f,b=v*.64f;
+    V seed=grain((__builtin_floorf(a)+.5f)/256,(__builtin_floorf(b)+.5f)/256);
+    float du=fract(a)-.5f-(seed.x-.5f)*.48f,dv=fract(b)-.5f-(seed.y-.5f)*.48f;
+    float rad=.04f+.23f*sq(seed.z)*seed.z;
+    float drop=1-smooth(.5f*rad,rad,__builtin_sqrtf(du*du+dv*dv));
+    float glint=1-smooth(0,.11f,__builtin_sqrtf(sq(du+.42f*rad)+sq(dv-.34f*rad)));
+    V mist=mix(vec(.74f,.816f,.855f),vec(.91f,.935f,.97f),mat.uv[3]);
+    mist=madd(mist,white,drop*(.19f*(powder.y-.5f)-.33f*dv/rad-.09f)+.30f*glint);
+    float layer=haze*min(.93f,fog+drop*.27f+glint*.76f);
+    *x+=haze*scale*((rough.x-.5f)*.47f+du*drop*1.6f);
+    *y-=haze*scale*((rough.y-.5f)*.47f+dv*drop*1.6f);
+    *color=mix(*color,mist,layer/(layer+*opacity+.0001f));
+    *opacity+=layer*(1-*opacity);
+}
+static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
+    Window *cache=0;
+    int slot=y*f.w+x-pane.start;
+    if(mat.mode==WALL&&full&&pane.key&&(U32)slot<(U32)pane.count){
+        cache=pane.table+slot;
+        if(cache->key==pane.key){
+            *alpha=1;
+            return mix(rgb(sample(f.under,cache->x,cache->y)),cache->tint,cache->weight);
+        }
+    }
+    V ray=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
+    V p=madd(f.eye,ray,1/w),eye=mul(unit(ray),-1);
+    if(mat.mode==WAVES&&mat.eta>0){
+        V u=mul(p,1000),s=vec(u.x+13,0,u.z+52);
+        float d=norm(s),t=mat.meniscus;
+        float k=.056f*turnSin(.25f+.159154943f*(d*.41f-t*4.2f))/((1+.013f*d)*max(.0001f,d));
+        normal.x+=mat.eta*(k*s.x+.015f*turnSin(.159154943f*(u.x*.11f+u.z*.16f-t*1.41f)));
+        normal.z+=mat.eta*(k*s.z+.015f*turnSin(.25f+.159154943f*(u.z*.21f-t*3.1f)));
+    }
+    V n=unit(normal);
+    if(dot(n,eye)<0)n=mul(n,-1);
+    float a=sat(dot(n,eye)),b=1-a;
+    V r=madd(mul(eye,-1),n,2*a);
+    float k=b*b*lerp(1,b,sat(mat.extra[3]-2));
+    V h=reflectedLab(r);
+    if(f.power>0){
+        float dotL=sat(dot(r,unit(sub(f.bulb,p))));
+        h=madd(h,f.shine,f.power*(6*smooth(.955f,.9999f,dotL)+1.2f*sq(sq(sq(sq(dotL))))));
+    }
+    float g=smooth(.43f,3.7f,max(h.x,max(h.y,h.z)))*.78f*mat.extra[2];
+    float opacity=min(.96f,mat.extra[0]*(.72f+.75f*b)+k*mat.extra[1]*1.78f+g);
+    V edge=mul(mat.base,.24f+.4f*smooth(0,.22f,a));
+    V c=mix(mix(mat.base,madd(mul(mat.base,.31f),h,.56f),.37f),edge,smooth(.04f,.77f,k));
+    c=mix(c,vec(sat(h.x),sat(h.y),sat(h.z)),sat(1.65f*g));
+    if(mat.mode==WAVES){*alpha=opacity;return mul(c,255);}
+    float water=mat.meniscus;
+    if(water>0&&p.y<water+.00115f){
+        float side=smooth(.72f,.93f,__builtin_sqrtf(n.x*n.x+n.z*n.z));
+        float corner=side*smooth(.01f,.55f,absf(2*n.x*n.z));
+        float wet=1-smooth(water-.001f,water+.0008f,p.y);
+        float seam=side*(1-smooth(0,.00115f,absf(water-p.y)));
+        float strength=(.095f+.31f*corner+.18f*(1-smooth(.008f,.015f,p.y)))*wet;
+        V other=unit(madd(n,vec(n.z,0,-n.x),.054f));
+        V light=reflectedLab(madd(mul(eye,-1),other,2*dot(eye,other)));
+        float t=min(.68f,strength*(.38f+.58f*dot(light,vec(.18f,.65f,.17f)))+.59f*seam);
+        V tint=prod(vec(.69f,.85f,.89f),madd(mul(white,.27f),light,.79f));
+        c=mix(c,vec(sat(tint.x),sat(tint.y),sat(tint.z)),t/max(.001f,t+opacity));
+        opacity+=t*(1-opacity);
+    }
+    // Espesor real del recipiente. El punto de salida en la cara opuesta
+    // determina qué porción del fondo queda detrás de esta muestra.
+    float eta=mat.eta,ct=__builtin_sqrtf(max(0,1-sq(eta)*(1-a*a)));
+    V bend=madd(mul(eye,1-eta),n,eta*a-ct);
+    float scale=mat.uv[0]*f.f*w/max(.6f,ct);
+    float px=x,py=y;
+    if(mat.uv[1]>0)dewar(p,eye,&c,&opacity,&px,&py);
+    if(mat.uv[1]<0)coldCup(p,&c,&opacity,&px,&py,mat.uv[0]*f.f*w);
+    px+=scale*dot(bend,f.right);py-=scale*dot(bend,f.up);
+    V tinta=mul(c,255);
+    if(cache&&(!water||p.y<.128f||p.y>.135f)){
+        *cache=(Window){pane.key,tinta,opacity,px,py};
+    }
+    *alpha=1;
+    return mix(rgb(sample(f.under,px,py)),tinta,opacity);
+}
 // Rayo que atraviesa la varilla en la versión sin WebGL. Se mide en mm
 // desde el eje del termómetro. Reutiliza el sombreado de la cara de vidrio.
-static inline V capillary(int x,int y,float w,V film,float *alpha){
+static inline V capillary(int x,int y,float w,V film,float *alpha,float u0,float v0){
     V ray=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
     V p=mul(madd(sub(f.eye,mat.pos),ray,1/w),1000);
+    if(mat.flags&WETSTEM){
+        p=vec(mat.uv[0]*turnSin(u0),v0,mat.uv[0]*turnSin(u0+.25f));
+        ray=madd(sub(mat.pos,f.eye),p,.001f);
+    }
     if(p.y<mat.uv[2]||p.y>mat.uv[3])return film;
     V n=unit(vec(p.x,0,p.z)),d=unit(ray);
     float rad=mat.uv[0],r=mat.uv[1],eta=mat.eta,t=dot(n,d);
@@ -676,6 +848,16 @@ static void triangle(Vert a,Vert b,Vert c){
                     w+=(a0*dz+a1*ez)*invN;
                 }
             }else if((flags&TEST)&&z<f.z[k])continue;
+            if(flags&TOPFACE){
+                // El borde superior tiene cuatro arcos de 22 mm. El
+                // recorte rectangular ya ha descartado los lados rectos.
+                V ray=basis(f.right,f.up,f.front,x+.5f-.5f*f.w,.5f*f.h-y-.5f,f.f);
+                if(ray.y>=0)continue;
+                V hit=madd(f.eye,ray,(mat.water-f.eye.y)/ray.y);
+                float dx=max(0,absf(hit.x)-.0501f-.05f*mat.water);
+                float dy=max(0,absf(hit.z)-.10605f-.05f*mat.water);
+                if(dx*dx+dy*dy>=.022f*.022f)continue;
+            }
             float alpha=a.a*s+b.a*p+c.a*q;
             V col=vec(a.r*s+b.r*p+c.r*q,a.g*s+b.g*p+c.g*q,a.b*s+b.b*p+c.b*q);
             if(tex.pix){
@@ -694,7 +876,8 @@ static void triangle(Vert a,Vert b,Vert c){
                 float slope=wave(r,t[0])+.84f*wave(r,t[1])+.79f*wave(r,t[2]);
                 alpha*=t[3]*absf(slope)*(1-smooth(17,25,r));
                 if(slope<0)col=vec(15,57,79);
-            }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha);
+            }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha,(a.u*s+b.u*p+c.u*q)/w,(a.v*s+b.v*p+c.v*q)/w);
+            else if(mat.mode>=WALL)col=glassPanel(x,y,w,col,&alpha,mask==15);
             else if(mat.mode==SHELL||mat.mode==BLOWN){
                 col=blown(x,y,col,&alpha);
                 if(mat.mode==SHELL)col=hollow(x,y,w,col,&alpha);
@@ -768,11 +951,239 @@ static inline int samples(const Vert *a,const Vert *b,const Vert *c){
     float y1=min(f.y1-.5f,max(a->y,max(b->y,c->y))+band);
     return __builtin_ceilf(y0-.5f)<=y1-.5f;
 }
+// Baño de calibración. Una imagen directa en el aire y, de cada parte
+// sumergida, solo las porciones que se ven por la superficie libre o las
+// paredes próximas. Las copias 5..7 representan el reflejo del fondo.
+// Las distancias se expresan en metros, como en bano.js.
+typedef struct {
+    Vert v;
+    V ray;
+    float d[5];
+    unsigned mask;
+} Wet;
+_Static_assert(sizeof(Wet)<=80,"Espacio de trabajo insuficiente");
+typedef struct {V n;float k,air;} Plane;
+static inline Plane wall(float nx,float nz){
+    V n=vec(nx,-.05f*(absf(nx)+absf(nz)),nz);
+    float s=1/norm(n),k=(.022f+absf(nx)*.0501f+absf(nz)*.10605f)*s;
+    n=mul(n,s);
+    return (Plane){n,k,dot(f.eye,n)-k};
+}
+// Cociente tan(theta agua) / tan(theta aire). Para cada altura aparente
+// se busca el rayo que, al salir al aire, llega a la pupila.
+static inline V virtualPoint(V p,Plane s){
+    float depth=s.k-dot(p,s.n);
+    V tangent=madd(sub(f.eye,p),s.n,-s.air-depth);
+    float k=.77778f*dot(tangent,tangent),q=.75f,d=max(0,depth);
+    // Mismo paso de Halley que en la vista acelerada. Cerca de la pared
+    // el método de punto fijo no converge en tres iteraciones.
+    int n=s.air>.35f*d?2:s.air>.025f*d?3:s.air>.00065f*d?5:7;
+    for(int j=0;j<n;j++){
+        float z=max(.000001f,s.air)+q*d;
+        float inv=1/__builtin_sqrtf(1.77778f*z*z+k),u=z*inv;
+        float e=q-u,g=d*k*inv*inv*inv,t=1-g;
+        q=min(.75f,max(0,q-e*t/max(1.e-10f,t*t-2.66667f*e*g*d*u*inv)));
+    }
+    // Separar la proyección sobre la pared de la profundidad aparente.
+    // Evita perder q por redondeo en una vista casi tangente.
+    return madd(madd(p,s.n,depth),s.n,-q*depth);
+}
+static inline float tangentError(V p,float t,float sx,float sz,V *image,float *height){
+    float r=1/__builtin_sqrtf(t*t+sq(1-t)),a=t*r,b=(1-t)*r;
+    Plane s=wall(sx*a,sz*b);
+    *image=virtualPoint(p,s);
+    float u=s.air/max(.000001f,dot(sub(f.eye,*image),s.n));
+    V h=mix(f.eye,*image,u);
+    *height=h.y;
+    return (h.x*sx-.0501f-.05f*h.y)*b-(h.z*sz-.10605f-.05f*h.y)*a;
+}
+static V arcImage(V p,float sx,float sz,float *margin,float *height){
+    V left,right,image;
+    float lo=0,hi=1,lh,rh;
+    float a=tangentError(p,lo,sx,sz,&left,&lh);
+    float b=tangentError(p,hi,sx,sz,&right,&rh);
+    *margin=min(-a,b)+.0002f;
+    if(a>0){*height=lh;return left;}
+    if(b<0){*height=rh;return right;}
+    // La pared redondeada de 22 mm forma una imagen invertida. Se
+    // selecciona la tangente que pasa por el punto de salida del rayo.
+    for(int j=0;j<5;j++){
+        float m=(lo+hi)*.5f,y=tangentError(p,m,sx,sz,&image,height);
+        if(y>0){hi=m;b=y;}else{lo=m;a=y;}
+    }
+    tangentError(p,lerp(lo,hi,-a/max(.000001f,b-a)),sx,sz,&image,height);
+    return image;
+}
+static inline int immersed(V p,float h){
+    float x=max(0,absf(p.x)-.0501f-.05f*p.y),z=max(0,absf(p.z)-.10605f-.05f*p.y);
+    return p.y<h&&p.y>.009f&&x*x+z*z<.022f*.022f;
+}
+// Las cinco desigualdades son lineales antes de la división de
+// perspectiva. Se recortan solo los triángulos que atraviesan un borde,
+// incluidos los muy largos de la sonda. No se evalúan por píxel.
+static void boundaryTriangle(const Wet *a,const Wet *b,const Wet *c,unsigned cuts){
+    Wet out[2][9];
+    const Wet *v[3]={a,b,c};
+    for(int j=0;j<3;j++){
+        Wet *p=&out[0][j];
+        *p=*v[j];
+        Vert *r=&p->v;
+        if(!r->q)continue;
+        r->x=(r->x-f.w*.5f)*r->z;
+        r->y=(r->y-f.h*.5f)*r->z;
+        r->u*=r->z;r->v*=r->z;
+    }
+    int row=0,n=3;
+    while(cuts){
+        int i=__builtin_ctz(cuts);
+        cuts&=cuts-1;
+        Wet *src=out[row],*dst=out[row^1],*last=src+n-1;
+        int count=0;
+        for(int j=0;j<n;j++){
+            Wet *cur=src+j;
+            float l=last->d[i],r=cur->d[i];
+            if((l>=0)!=(r>=0)){
+                float t=l/(l-r);
+                Vert u=last->v,w=cur->v;
+                Wet *p=dst+count++;
+                p->v=(Vert){lerp(u.x,w.x,t),lerp(u.y,w.y,t),lerp(u.z,w.z,t),0,
+                            lerp(u.r,w.r,t),lerp(u.g,w.g,t),lerp(u.b,w.b,t),lerp(u.a,w.a,t),
+                            lerp(u.u,w.u,t),lerp(u.v,w.v,t)};
+                for(int k=0;k<5;k++)p->d[k]=lerp(last->d[k],cur->d[k],t);
+            }
+            if(r>=0)dst[count++]=*cur;
+            last=cur;
+        }
+        if(count<3)return;
+        n=count;row^=1;
+    }
+    Wet *p=out[row];
+    for(int j=0;j<n;j++){
+        Vert *r=&p[j].v;
+        if(r->z>=f.near)project(r);else r->q=0;
+    }
+    for(int j=2;j<n;j++){
+        Vert u=p[0].v,v0=p[j-1].v,w=p[j].v;
+        if(u.q&&v0.q&&w.q)triangle(u,v0,w);else clipped(u,v0,w);
+    }
+}
+static inline void wetShading(Wet *v,int i,const float *normal,const U8 *ao,int face,int coil,int side){
+    Vert *r=&v->v;
+    if(r->a>=0)return;
+    V p=vec(r->r,r->g,r->b),eye=unit(v->ray);
+    V n=normal?unit(transform(mat.na,mat.nb,mat.nc,normal+3*i)):vec(0,1,0);
+    if(side==1||(side==2&&dot(n,eye)<0))n=mul(n,-1);
+    V color=mat.base;
+    r->a=mat.opacity;
+    if(mat.mode==BRDF){
+        float ambient=ao?ao[3*i]*.003921569f:1;
+        if(coil&&p.y<.06f){
+            V w=madd(mul(eye,-1),n,2*dot(n,eye));
+            float k=dot(w,unit(vec(p.x,0,p.z+.074f)));
+            ambient*=.22f+.78f*smooth(.33f,.56f,absf(k)/max(.001f,absf(w.y)));
+            ambient*=.32f+.68f*smooth(-.86f,-.38f,k);
+        }
+        color=coat(n,eye,p,ambient);
+        if(face>=5)color=mix(vec(137.7f,158.1f,165.75f),color,.64f);
+    }else if(mat.mode==PRINT){
+        if(ao){color=vec(0,0,0);r->a*=1-ao[3*i]*.003921569f;}
+    }else color=film(n,eye,p,&r->a);
+    r->r=color.x;r->g=color.y;r->b=color.z;
+}
+static void waterImages(Wet *v,int count,int start,int end,const float *pos,const float *normal,const float *uv,
+                        const U8 *ao,const void *index,int bytes,float h,unsigned faces,int coil){
+    float sx=f.eye.x<0?-1:1,sz=f.eye.z<0?-1:1;
+    Plane x=wall(sx,0),z=wall(0,sz),top={vec(0,1,0),h,f.eye.y-h};
+    int side=mat.side,inside=immersed(f.eye,h);
+    if(inside)faces=1;
+    while(faces){
+        int face=__builtin_ctz(faces);
+        faces&=faces-1;
+        int reflected=face>=5,corner=face==4||face==7;
+        int panel=reflected?face-4:face;
+        Plane s=panel==1?x:panel==2?z:top;
+        if(corner?(x.air<=0||z.air<=0):(face&&s.air<=0))continue;
+        mat.side=(face>=4&&face<=6&&side<2)?1-side:side;
+        if(mat.mode==STEM&&face)mat.flags|=WETSTEM;
+        if(panel==3){mat.flags|=TOPFACE;mat.water=h;}
+        else mat.flags&=~TOPFACE;
+        unsigned reject=31;
+        for(int i=0;i<count;i++){
+            Wet *o=v+i;
+            Vert *r=&o->v;
+            V p=add(mat.pos,transform(mat.a,mat.b,mat.c,pos+3*i));
+            V img=p;
+            float *d=o->d;
+            d[0]=inside?1:face?h-p.y:p.y-h;
+            d[1]=d[2]=d[3]=d[4]=1;
+            if(reflected)img.y=.018f-img.y;
+            if(corner){
+                float height;
+                img=arcImage(img,sx,sz,d+1,&height);
+                d[2]=height-.009f;d[3]=h-height;
+            }else if(face){
+                img=virtualPoint(img,s);
+                // Salida en coordenadas homogéneas. Las paredes de la
+                // cubeta se abren cinco milímetros por cada diez cm.
+                float w=s.k-dot(img,s.n),den=s.air+w;
+                V q=madd(mul(f.eye,w),img,s.air);
+                if(panel==3){
+                    float dx=.0721f+.05f*h,dz=.12805f+.05f*h;
+                    d[1]=dx*den-q.x;d[2]=dx*den+q.x;
+                    d[3]=dz*den-q.z;d[4]=dz*den+q.z;
+                }else{
+                    float u=panel==1?q.z:q.x;
+                    float edge=(panel==1?.10605f:.0501f)*den+.05f*q.y;
+                    d[1]=q.y-.009f*den;d[2]=h*den-q.y;
+                    d[3]=edge-u;d[4]=edge+u;
+                }
+            }
+            o->mask=(d[0]<0)|((d[1]<0)<<1)|((d[2]<0)<<2)|((d[3]<0)<<3)|((d[4]<0)<<4);
+            reject&=o->mask;
+            V rel=sub(img,f.eye),ray=mul(rel,-1);
+            if(face&&!corner&&mat.mode==BRDF){
+                V n=s.n,u=unit(ray);
+                float c=.75f*dot(u,n);
+                ray=madd(mul(u,.75f),n,__builtin_sqrtf(.4375f+c*c)-c);
+                if(reflected)ray.y=-ray.y;
+            }else if(reflected)ray.y=-ray.y;
+            o->ray=ray;
+            r->x=dot(rel,f.right)*f.f;r->y=-dot(rel,f.up)*f.f;r->z=dot(rel,f.front);
+            if(mat.flags&WETSTEM){
+                r->u=uv?uv[i*2]:0;r->v=(p.y-mat.pos.y)*1000;
+            }else{
+                r->u=uv?uv[i*2]*mat.uv[0]+mat.uv[2]:0;
+                r->v=uv?uv[i*2+1]*mat.uv[1]+mat.uv[3]:0;
+            }
+            r->r=p.x;r->g=p.y;r->b=p.z;r->a=-1;
+            if(r->z>=f.near)project(r);else r->q=0;
+        }
+        if(reject)continue;
+        for(int i=start;i+2<end;i+=3){
+            int a=indexOf(index,bytes,i),b=indexOf(index,bytes,i+1),c=indexOf(index,bytes,i+2);
+            if((U32)a>=(U32)count||(U32)b>=(U32)count||(U32)c>=(U32)count)continue;
+            Wet *p=v+a,*q=v+b,*u=v+c;
+            if((p->mask&q->mask&u->mask)||!samples(&p->v,&q->v,&u->v))continue;
+            wetShading(p,a,normal,ao,face,coil,side);
+            wetShading(q,b,normal,ao,face,coil,side);
+            wetShading(u,c,normal,ao,face,coil,side);
+            unsigned cuts=p->mask|q->mask|u->mask;
+            if(cuts)boundaryTriangle(p,q,u,cuts);
+            else if(p->v.q&&q->v.q&&u->v.q)triangle(p->v,q->v,u->v);
+            else clipped(p->v,q->v,u->v);
+        }
+    }
+}
+
 // Para cada lote se reutiliza el bloque de vértices transformados.
 API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
     float *pos,float *normal,float *uv,U8 *ao,float *heat,void *index,int bytes,
-    U32 *pix,int w,int h,int levels){
+    U32 *pix,int w,int h,int levels,float height,unsigned faces,int coil){
     surface(m,pix,w,h,levels);
+    if(faces){
+        waterImages((Wet *)v,count,start,end,pos,normal,uv,ao,index,bytes,height,faces,coil);
+        return;
+    }
     // 0 = escena, 1 = silueta, 2 = misma proyección de la escena.
     // 3 = iluminación a demanda, en los lotes grandes sin caché de vista.
     if(pass==3&&(count<86||mat.mode==STREAM||mat.mode==PRINT||mat.mode==RIPPLE))pass=0;
@@ -786,6 +1197,8 @@ API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
             if(v[b].a<0)illuminate(v+b,b,normal,ao);
             if(v[c].a<0)illuminate(v+c,c,normal,ao);
         }
+        if(mat.mode==WALL)
+            pane.key=pane.first&&v[a].q&&v[b].q&&v[c].q?pane.first+i:0;
         if(pass==1)silhouette(v[a],v[b],v[c]);
         else if(v[a].q&&v[b].q&&v[c].q)triangle(v[a],v[b],v[c]);
         else clipped(v[a],v[b],v[c]);
