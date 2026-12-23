@@ -53,7 +53,7 @@ for st in sorted(os.listdir(f'{D}/out/{A}')):
             if k not in X or v[0]>X[k][0]: X[k]=v
     print(f'== {A} · {n}: {len(P)} piezas, {len(name) and len(set(name.values()))} objetos')
     for k,v in sorted(X.items(),key=lambda t:-t[1][0]):
-        w=just(*k) or auto(k,v) or ('cable en su clavija' if ('haz@' in k[0])!=('haz@' in k[1]) and (.0018<v[0]<.0021 and .0044<v[1]<.0057 or .0018<v[0]<.0040 and .0074<v[1]<.0095 and re.search('teslametro|fuente|sondaAx|tomaRed',k[0]+k[1])) else None)
+        w=just(*k) or auto(k,v) or ('cable en su clavija' if ('haz@' in k[0])!=('haz@' in k[1]) and (.0018<v[0]<.0021 and .0044<v[1]<.0057 or .0018<v[0]<.0040 and .0074<v[1]<.0095 and re.search('teslametro|fuente|sondaAx|tomaRed|osciloscopio2|generador',k[0]+k[1])) else None)
         if w:
             if V: print('   justificado:',k,f'{v[0]*1000:.1f} mm',w)
             continue

@@ -1,0 +1,117 @@
+/* ================= estado ================= */
+// Lo que cambia de un laboratorio a otro y se conserva durante la sesión: inductancia de cada solenoide (respecto a la que le toca por sus medidas), capacidad de los condensadores, base de tiempos y sensibilidad del osciloscopio y mando de frecuencia del generador
+function newLab(){const u=k=>1+(rnd()-.5)*k;return {kL:SOL.map(()=>u(.014)),kC:u(.014),gT:u(.010),gV:u(.03),gF:u(.03)}}
+let LAB=newLab();const SESV=1;
+// partes: qué solenoides se comparan en cada una
+const PAR=[[2,5,6],[0,3,4],[0,1,2]];
+// al abrir, todo encendido y con la onda en la pantalla. c: solenoide; td, vd: base de tiempos y sensibilidad; px, py: posición del trazo (cuadros); gm, gr: frecuencia del generador, gr × GMU[gm]; gs, forma (0 senoidal, 1 triangular, 2 cuadrada); ga, amplitud (V); mg: qué mandos enseña el panel
+const initState=()=>({part:0,c:2,td:14,vd:8,px:0,py:-1.6,gm:2,gr:5,gs:2,ga:5,on:1,mg:0});let S=initState();
+/* ================= física ================= */
+const CN=1.47e-9,CI=20e-12,L1=35e-3,R1=14; // condensadores, entrada del osciloscopio y bobina de excitación (con la salida del generador)
+// solenoide i: inductancia (con la de los cables), resistencia en continua y flujo que recibe de la bobina de excitación por cada amperio
+const FIS=SOL.map((q,i)=>{const R=q.d/2-q.w/2,A=Math.PI*R*R,rc=1.72e-8*q.n*2*Math.PI*R/(Math.PI*q.w*q.w/4),a=.0275,l1=.0592,F=x=>Math.sqrt((x+l1)*(x+l1)+a*a)-Math.sqrt(x*x+a*a),x0=SO.e+SO.mg+.0050;return {R,L0:inducS(q.n,R,q.l,q.w),rc,M:MU0*1200/(2*l1)*(F(x0+q.l)-F(x0))*q.n/q.l*A}});
+const Lc=i=>FIS[i].L0*LAB.kL[i]+.35e-6,Ct=()=>CN*LAB.kC+CI,fG=()=>S.gr*GMU[S.gm]*LAB.gF;
+// oscilador que forma el solenoide i: frecuencia propia, amortiguamiento (la resistencia del hilo sube con la frecuencia; la bobina de excitación, que está al lado, también absorbe energía) y seudofrecuencia
+function osci(i){const L=Lc(i),w0=1/Math.sqrt(L*Ct()),de=66.1e-6/Math.sqrt(w0/(2*Math.PI)/1e6*1)*1,r=FIS[i].rc*(1+.55*SOL[i].w/de)*1.7,g=r/(2*L)+1/(2*1e6*Ct());return {L,w0,g,w:Math.sqrt(w0*w0-g*g)}}
+// Tensión en los condensadores, t segundos después de que el generador pase a positivo. Con la onda cuadrada, cada cambio de signo es un golpe tras el que el circuito oscila libremente alrededor del nuevo valor: base, la parte lenta; env, la envolvente de la oscilación; v, el valor
+function onda(){const o=osci(cu),f=fG(),H=.5/f,E=S.on&&cu>=0&&pl===1?FIS[cu].M*S.ga/L1:0,tau=L1/R1,W=2*Math.PI*f;
+ if(S.gs===2){const c=Math.cos(o.w*H),s=Math.sin(o.w*H),e=Math.exp(-o.g*H),dr=1+e*c,di=e*s,d2=dr*dr+di*di,wr=-2*E,wi=2*E*o.g/o.w,zr=(wr*dr+wi*di)/d2,zi=(wi*dr-wr*di)/d2,E0=E*(1+Math.tanh(H/(2*tau)));
+  return {E,H,o,v(t,q){t=((t%(2*H))+2*H)%(2*H);const n=t>=H,r=n?t-H:t,k=Math.exp(-o.g*r),b=E0*Math.exp(-r/tau),x=k*(zr*Math.cos(o.w*r)-zi*Math.sin(o.w*r)),sg=n?-1:1;if(q){q.b=sg*b;q.e=k*Math.hypot(zr,zi)}return sg*(b+x)}}}
+ // senoidal y triangular: suma de armónicos, cada uno con la respuesta del circuito a su frecuencia
+ const A=[];for(let k=0;k<(S.gs?9:1);k++){const n=2*k+1,w=n*W,a=S.gs?8/(Math.PI*Math.PI)*(k%2?-1:1)/(n*n):1,x=w*tau,h0=x/Math.hypot(1,x),p0=Math.atan2(1,x),re=o.w0*o.w0-w*w,im=2*o.g*w;A.push([w,E*a*h0*o.w0*o.w0/Math.hypot(re,im),p0-Math.atan2(im,re)])}
+ return {E,H,o,v(t,q){let s=0;for(const [w,a,p] of A)s+=a*Math.sin(w*t+p);if(q){q.b=s;q.e=0}return s}}}
+// instante en que salta el disparo: la primera vez que la señal sube por encima de un nivel algo positivo
+function disparo(q){if(!q.E)return 0;const lv=S.gs===2?1.15*q.E:0,n=S.gs===2?Math.min(4000,Math.ceil(q.H/(.02/q.o.w*2*Math.PI))):4000,h=(S.gs===2?Math.min(q.H,3*2*Math.PI/q.o.w):2*q.H)/n;let a=q.v(0);for(let i=1;i<=n;i++){const b=q.v(i*h);if(a<lv&&b>=lv)return (i-(b-lv)/(b-a||1))*h;a=b}return 0}
+/* ----- lo que se ve en la pantalla ----- */
+// s lleva escrito todo lo que cambia el dibujo; la señal se calcula aquí mismo
+function senal(x,X,Y,s,u){const q=onda(),t0=disparo(q),td=OTD[S.td]*LAB.gT,vd=OVD[S.vd]/LAB.gV,SW=10.6,n=1300,P=[],B=[],z={},yy=v=>Y(cl(v/vd+S.py,-4.6,4.6)),wd=2*Math.PI/q.o.w/td; // wd: cuadros que ocupa un periodo
+ if(wd>.055||!q.E||S.gs!==2)for(let i=0;i<=n;i++){const d=i/n*SW,a=d+S.px;if(a<-.1||a>10.1){P.push(null);continue}P.push([X(a),yy(q.v(t0+d*td))])}
+ else{// no se distinguen las oscilaciones: una banda entre las dos envolventes, que se apaga hasta quedar en una línea
+  const m=700;for(let i=0;i<m;i++){const d=(i+.5)/m*SW,a=d+S.px;if(a<-.1||a>10.1){P.push(null);continue}q.v(t0+d*td,z);if(z.e/vd>.03){B.push([X(a)-u*SW/m*.55,yy(z.b+z.e),yy(z.b-z.e),Math.min(1,.55+.4*z.e/(2*q.E)),u*SW/m*1.1]);P.push(null)}else P.push([X(a),yy(z.b)])}}
+ oxTrazo(x,P,u,B)}
+const oscSync=()=>{const k=[S.on,cu,pl===1,S.td,S.vd,S.px.toFixed(3),S.py.toFixed(3),S.gm,S.gr.toFixed(3),S.gs,S.ga.toFixed(2)].join('|');if(OSC.D.set(k))invalidate();const t=otTxt(S.td)+'/div   '+ovTxt(S.vd)+'/div';if(CAPO._t!==t){CAPO._t=t;CAPO.innerHTML='<b>'+otTxt(S.td)+'</b>/div <i></i><b>'+ovTxt(S.vd)+'</b>/div'}};
+/* ================= mover cosas ================= */
+const sig=()=>{mcSync();oscSync();zumba();invalidate()};
+let gT=0;const girM=(p,v=1)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',1500+500*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
+const ent=(v,n)=>cl(Math.round(v),0,n);
+function setTd(v){v=ent(v,19);if(v===S.td)return;S.td=v;OSC.T.pon(v);SON.muesca(OSC.g.position,.8,1.1);sig()}
+function setVd(v){v=ent(v,9);if(v===S.vd)return;S.vd=v;OSC.V.pon(v);SON.muesca(OSC.g.position,.8,1.3);sig()}
+function setPx(v){v=cl(v,-5,5);if(v===S.px)return;S.px=v;OSC.X.pon(v);girM(OSC.g.position,.7);sig()}
+function setPy(v){v=cl(v,-4,4);if(v===S.py)return;S.py=v;OSC.Y.pon(v);girM(OSC.g.position,.7);sig()}
+function setGm(v){v=ent(v,4);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(GEN.g.position);sig()}
+function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);girM(GEN.g.position);sig()}
+function setGs(v){v=ent(v,2);if(v===S.gs)return;S.gs=v;GEN.S.pon(v);SON.muesca(GEN.g.position);sig()}
+function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);girM(GEN.g.position);sig()}
+function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;GEN.led(v);SON.palanca(GEN.g.position);sig()}
+function setC(i){if(i===S.c)return;S.c=i;if(!PAR[S.part].includes(i)){const p=PAR.findIndex(q=>q.includes(i));if(p>=0)S.part=p}rotulos();sig()}
+function setPart(p){if(p===S.part)return;S.part=p;if(!PAR[p].includes(S.c)){S.c=PAR[p][0];rotulos()}sig()}
+const rotulos=()=>{const q=SOL[S.c];RT.so.pon(q.n+' ESPIRAS','Ø '+Math.round(q.d*1000)+' mm,  l = '+Math.round(q.l*1000)+' mm')};
+// la bobina de excitación zumba con la frecuencia del generador; con la onda cuadrada se oyen también sus armónicos
+SON.capa('exs',{osc:[[1,1]],g:.030,p:()=>EXC.g.position});SON.capa('exc',{osc:[[1,1],[3,.33],[5,.20],[7,.14],[9,.11]],g:.022,p:()=>EXC.g.position});
+function zumba(){const f=fG(),v=S.on*Math.sqrt(S.ga/10)*cl((f-30)/90,0,1)*cl((14e3-f)/4e3,0,1);SON.pon('exs',S.gs===2?0:v,f);SON.pon('exc',S.gs===2?v:0,f)}SON.alAbrir(()=>setTimeout(zumba,120));
+/* ----- el relevo de los solenoides: primero salen las clavijas; después, el que estaba vuelve a su sitio y el nuevo ocupa el suyo, llevados por encima de los demás; al final se enchufan las clavijas ----- */
+let cu=S.c,pl=1;const us=SOL.map((_,i)=>+(i===cu)),QY=V3(0,1,0),Q0=new THREE.Quaternion(),Q1=new THREE.Quaternion(),MB=new THREE.Matrix4(),VC=V3(),V1=V3(),TIE=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)); // de pie → tumbado, con las hembrillas hacia −x
+const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
+function pose(i,u){const o=SOS[i],s=LAY[LK].sit[i],h=o.H/2,um=sst(.24,.78,u);Q0.setFromAxisAngle(QY,s[2]);Q1.setFromRotationMatrix(mul(MX(0,0,0,0,EXC.g.rotation.y),TIE));VC.set(s[0],h,s[1]);V1.copy(hacia(EXC.W,-EXB.L/2-.0006-h,SO.ch,0));VC.lerp(V1,um);VC.y=u<.28?h+.190*sst(0,.28,u):u<.70?h+.190+(.250-h-.190)*sst(.28,.62,u):.250+(V1.y-.250)*sst(.70,1,u);Q0.slerp(Q1,sst(.26,.66,u));MB.compose(VC,Q0,V3(1,1,1));pon(o,mul(MB,MX(0,-h,0)))}
+const RZ90=MX(0,0,0,0,0,-Math.PI/2),QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),ES=V3(1,1,1);
+// clavijas: 1, metidas; 0, tumbadas en la mesa, junto al sitio de las hembrillas
+function clavijas(){const i=cu>=0?cu:S.c,o=SOS[i],D=lying(i);for(const p of PLG){const m1=mul(D,o.j(p.s),MX(0,0,.0004),RZ90),e=EXC.g.rotation.y,q=hacia(EXC.W,-EXB.L/2-o.H-.052,.0050,p.s*.024),m0=mul(MX(q.x,q.y,q.z,0,e),new THREE.Matrix4().makeBasis(V3(0,0,p.s),V3(0,p.s,0),V3(-1,0,0)));
+  const k1=sst(0,.66,pl),k2=sst(.60,1,pl);m0.decompose(PA,QA,VC);m1.decompose(PB,QB,VC);const n=rumbo(m1,0,0,1);PB.addScaledVector(n,.030*(1-k2));PA.lerp(PB,k1);PA.y+=.030*Math.sin(Math.PI*k1)*(1-k2);QA.slerp(QB,k1);MB.compose(PA,QA,ES);pon(p,MB)}cable('Y1');cable('Y2')}
+const lying=i=>{const o=SOS[i];return mul(EXC.W,MX(-EXB.L/2-.0006,SO.ch,0),TIE)};
+function relevo(dt){if(cu===S.c&&pl===1&&us[cu]===1)return false;const p0=EXC.g.position;
+ if(cu!==S.c&&pl>0){if(pl===1){SON.saca(p0);SON.saca(p0,.8)}const a=pl;pl=Math.max(0,pl-dt/.55);if(a===1)oscSync();if(a>.12&&pl<=.12)SON.tecla(p0,1.2);clavijas();if(pl===0)cu=-1;return true}
+ if(cu===-1){let li=true;for(let i=0;i<7;i++)if(i!==S.c&&us[i]>0){li=false;const a=us[i];us[i]=Math.max(0,a-dt/1.25);pose(i,us[i]);if(us[i]===0)SON.apoya(SOS[i].g.position,.9)}
+  const ot=Math.max(...us.map((u,i)=>i===S.c?0:u));if(ot<.18&&us[S.c]<1){const a=us[S.c];us[S.c]=Math.min(1,a+dt/1.25);pose(S.c,us[S.c]);if(us[S.c]===1)SON.apoya(p0,.8)}
+  if(li&&us[S.c]===1)cu=S.c;clavijas();return true}
+ if(cu===S.c){const a=pl;pl=Math.min(1,pl+dt/.65);clavijas();if(a<.93&&pl>=.93){SON.enchufa(p0);setTimeout(()=>SON.enchufa(p0,.8),70)}if(pl===1){COR.pon();oscSync();mcSync()}return true}return false}
+/* ================= disposición y cables ================= */
+// sitio de cada aparato: [x, z, giro]; sit: el de cada solenoide cuando está de pie. S: pantalla apaisada; T: móvil en vertical, en profundidad
+const LAY={S:{osc:[-.215,-.175,.16],gen:[.105,-.215,-.02],caj:[-.262,.110,.06],exc:[.172,.095,.05],sit:[[.300,-.235,-.1],[.385,-.250,-.2],[.465,-.225,-.35],[.335,-.140,-.1],[.415,-.140,-.3],[.295,-.050,-.1],[.375,-.045,-.3]]},
+ T:{osc:[-.105,-.260,.10],gen:[.145,-.420,-.16],caj:[-.180,.064,.04],exc:[.222,.108,.05],sit:[[.182,-.235,.1],[.262,-.240,0],[.222,-.160,0],[.182,-.085,.1],[.302,-.018,0],[.262,-.092,0],[.302,-.165,0]]}};
+let LK='';const K=k=>({R1:()=>[GEN.sal(GEN.cl.s),EXC.sal(EXC.cl.i)],R2:()=>[GEN.sal(GEN.cl.m),EXC.sal(EXC.cl.d)],Y1:()=>[CAJ.sal(CAJ.cl.ba),PLG[0].cab()],Y2:()=>[CAJ.sal(CAJ.cl.bb),PLG[1].cab()],B1:()=>[OSC.sal(OSC.cl.s),CAJ.sal(CAJ.cl.ob)],B2:()=>[OSC.sal(OSC.cl.m),CAJ.sal(CAJ.cl.oa)]})[k]();
+// cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa. f: cuánto tira cada extremo (respecto a la distancia); s: lo que además cede por su peso (m)
+const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVector(a.d,k),D=b.p.clone().addScaledVector(b.d,k),l=A.distanceTo(D),B=A.clone().addScaledVector(a.d,l*f),C=D.clone().addScaledVector(b.d,l*g),L=[],m=CABR+.0004;for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,q=[u*u*u,3*u*u*t,3*u*t*t,t*t*t],e=c=>A[c]*q[0]+B[c]*q[1]+C[c]*q[2]+D[c]*q[3],y=e('y')-s*4*t*u;L.push([e('x'),y>m+.02?y:m+.02*Math.exp((y-m)/.02-1),e('z')])}return L};
+const VIA={S:{R1:e=>curva2(...e,.45,.004,.38),R2:e=>curva2(...e,.45,.004,.38),Y1:e=>curva2(...e,.50,.012,.55),Y2:e=>curva2(...e,.50,.012,.55),B1:e=>curva2(...e,.34,.006,.45),B2:e=>curva2(...e,.34,.006,.45)},T:{R1:()=>[[.172,-.338],[.122,-.262],[.112,-.130],[.136,.000]],R2:()=>[[.186,-.330],[.132,-.256],[.124,-.130],[.166,.016]],Y1:e=>curva2(...e,.50,.012,.55),Y2:e=>curva2(...e,.50,.012,.55),B1:e=>curva2(...e,.34,.006,.45),B2:e=>curva2(...e,.34,.006,.45)}};
+function cable(k){const e=K(k);HZ.set(k,...e,VIA[LK][k](e),{k:.014})}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OSC],['gen',GEN],['caj',CAJ],['exc',EXC]])o.sit(...L[k]);SOL.forEach((_,i)=>pose(i,us[i]));clavijas();for(const k of['R1','R2','B1','B2'])cable(k);
+ {const s=OSC.red(),t=GEN.red();HR.set('M1',...redA(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]));HR.set('M2',...redA(t,t.p.x+.020,[[t.p.x+.008,t.p.z-.090]]))}COR.pon();
+ {const p=hacia(EXC.W,-EXB.L/2-.0950,0,.0640);RT.so.position.set(p.x,.0003,p.z);RT.so.rotation.y=EXC.g.rotation.y;const q=hacia(CAJ.W,0,0,CX6.d/2+.0230);RT.caj.position.set(q.x,.0003,q.z);RT.caj.rotation.y=CAJ.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
+/* ================= vistas ================= */
+const VW={S:[-.04,.50],T:[.02,.64],P:[-.02,.56]};
+function applyState(){OSC.T.pon(S.td);OSC.V.pon(S.vd);OSC.X.pon(S.px);OSC.Y.pon(S.py);GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(S.on);cu=S.c;pl=1;us.fill(0);us[cu]=1;if(LK){SOL.forEach((_,i)=>pose(i,us[i]));clavijas();COR.pon()}rotulos();oscSync();zumba();invalidate()}
+/* ----- a cámara lenta: el generador cambia de signo cada 3 s; tras cada cambio, la corriente del solenoide y los condensadores oscila y se amortigua ----- */
+let fa=0;function paso(dt){let mv=relevo(dt);if(AUGON){if(!AUG.visible)campos();fa=(fa+dt)%6;const h=fa%3,sg=fa<3?1:-1,on=S.on&&S.ga>0?Math.sqrt(S.ga/10):0,i1=sg*(h/1.5-1)*on,i2=pl===1&&cu>=0?sg*Math.exp(-h/.85)*Math.sin(2*Math.PI*h/.60)*on:0;COR.set('R1',i1);COR.set('R2',-i1);COR.set('Y1',i2*1.3);COR.set('Y2',-i2*1.3);COR.anda(true,dt);AUG.lin(i1,i2);mv=true}else if(AUG.visible){AUG.visible=false;COR.anda(false,0);mv=true}return mv}
+/* ----- líneas de los dos campos (se calculan la primera vez que se piden; las del solenoide, una vez por solenoide) ----- */
+const CB={e:null,s:{},m:{e:new THREE.MeshBasicMaterial({color:lin(LB_COL),transparent:true,opacity:0,depthTest:false,depthWrite:false,toneMapped:false}),s:new THREE.MeshBasicMaterial({color:lin('#b98cff'),transparent:true,opacity:0,depthTest:false,depthWrite:false,toneMapped:false})}};
+const bobC=(R,l,n)=>(x,y)=>{let a=0,b=0;for(let i=0;i<n;i++){const q=espira(R,x-(-l/2+l*(i+.5)/n),Math.abs(y),.004);a+=q[0];b+=q[1]*Math.sign(y||1)}return [a,b]};
+function lineas(R,l,x0,yc,Y0,m,L){const f=bobC(R,l,24),G=new THREE.Group(),A=[];AUG.add(G);for(const y of Y0){const a=lineaC(f,0,y,.0030,L),p=a.c?a.P:lineaC(f,0,y,-.0030,L).P.reverse().concat(a.P.slice(1));A.push(lineaB(G,p.map(q=>[x0+q[0],yc+q[1],0]),{cerrada:a.c,n:a.c?150:130,r:.00075,m,flechas:a.c?[.02,.52]:[.5]}))}return {G,A}}
+function campos(){AUG.visible=true;if(!CB.e)CB.e=lineas(.0275,.0590,0,EXB.yh,[-.020,-.0125,-.005,.005,.0125,.020],CB.m.e,[-.170,.110,-EXB.yh+.0015,.120])}
+AUG.lin=(i1,i2)=>{const c=cu>=0?cu:-1;if(c>=0&&!CB.s[c]){const o=SOS[c],q=SOL[c],e=q.d/2;CB.s[c]=lineas(q.d/2,q.l,-EXB.L/2-.0006-o.H/2,SO.ch,[-.78,-.42,.42,.78].map(k=>k*(e-.0015)),CB.m.s,[-o.H/2-.040,o.H/2+.040,-SO.ch+.0015,.095])}for(const k in CB.s)CB.s[k].G.visible=+k===c&&pl===1;CB.m.e.opacity=.85*Math.min(1,Math.sqrt(Math.abs(i1))*1.1);CB.m.s.opacity=.95*Math.min(1,Math.sqrt(Math.abs(i2))*1.15);if(AUG.s1!==(i1<0)){AUG.s1=i1<0;for(const l of CB.e.A)l.sen(i1<0?-1:1)}if(c>=0&&(AUG.s2!==(i2<0)||AUG.c2!==c)){AUG.s2=i2<0;AUG.c2=c;for(const l of CB.s[c].A)l.sen(i2<0?-1:1)}};
+function augSync(){invalidate()}
+function reinicio(){S=initState();applyState();mcSync()}
+function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(Array.isArray(x.kL)&&x.kL.length===7&&x.kL.every(v=>n(v,.98,1.02))&&n(x.kC,.98,1.02)&&n(x.gT,.99,1.01)&&n(x.gV,.97,1.03)&&n(x.gF,.97,1.03)))return;LAB={kL:x.kL.slice(),kC:x.kC,gT:x.gT,gV:x.gV,gF:x.gF};const o=initState(),r=(k,a,b)=>Math.round(f(k,a,b,o[k]));S={part:r('part',0,2),c:r('c',0,6),td:r('td',0,19),vd:r('vd',0,9),px:f('px',-5,5,0),py:f('py',-4,4,o.py),gm:r('gm',0,4),gr:f('gr',1,10,5),gs:r('gs',0,2),ga:f('ga',0,10,5),on:r('on',0,1),mg:r('mg',0,1)};if(!PAR[S.part].includes(S.c))S.c=PAR[S.part][0]}
+/* ================= piezas que se manejan ================= */
+const KEYS={osc:{dbl:()=>OSC.vista()},gen:{dbl:()=>GEN.vista()},exc:{dbl:()=>[EXC.cen(),.34,EXC.g.rotation.y-.35,.45]},caj:{dbl:()=>[CAJ.cen(),.30,CAJ.g.rotation.y,.75]}};
+tag(OSC.B,'osc');tag(GEN.B,'gen');tag(EXC.B,'exc');tag(CAJ.B,'caj');for(const p of PLG)tag(p.B,'plg');KEYS.plg={dbl:()=>KEYS['so'+S.c].dbl()};
+mandoK('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,r:1,mx:1},KEYS.osc.dbl);mandoK('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,r:1,mx:1},KEYS.osc.dbl);mandoK('oX',OSC.X,{get:()=>S.px,set:setPx,p:.05,r:.5},KEYS.osc.dbl);mandoK('oY',OSC.Y,{get:()=>S.py,set:setPy,p:.05,r:.5},KEYS.osc.dbl);
+mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR',GEN.R,{get:()=>S.gr,set:setGr,p:.05,r:1},KEYS.gen.dbl);mandoK('gS',GEN.S,{get:()=>S.gs,set:setGs,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gA',GEN.A,{get:()=>S.ga,set:setGa,p:.1,r:1},KEYS.gen.dbl);
+// tocar un solenoide de los que esperan lo pone en el montaje
+SOS.forEach((o,i)=>{tag(o.B,'so'+i);KEYS['so'+i]={tap(){setC(i)},dbl:()=>us[i]===1?[hacia(o.W,0,o.H/2,0),.34,EXC.g.rotation.y-.55,.42]:[hacia(o.W,0,o.H*.72,0),.30,o.g.rotation.y,.55]}});
+const HLG={td:[OSC.T.B],vd:[OSC.V.B],px:[OSC.X.B],py:[OSC.Y.B],gm:[GEN.M.B],gr:[GEN.R.B],gs:[GEN.S.B],ga:[GEN.A.B]};
+/* ================= lectura: la pantalla del osciloscopio, de frente ================= */
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La pantalla del osciloscopio, vista de frente');const FGO=fig('',RZ),CAPO=FGO.lastChild;
+const PIN=mkPin('pinO','','La pantalla del osciloscopio',{cls:'lect fix',draw(br){const p=OSC.pan(),v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),p.c,p.n.clone().negate(),p.u,OX.sw-.0004,{near:.0035,far:.0060,bg:new THREE.Color('#141c1a')});AUG.visible=v}});PIN.el.append(FGO);new MutationObserver(()=>mcSync()).observe(FGO,{attributes:true,attributeFilter:['class']});
+ventanitas(PIN,{port:['vfi','viz','vsd'],movil:['vsi','vfi','vsd'],tumb:['vfi','vsi','vsd']});
+// el encuadre vale para los siete solenoides: cuenta con el más largo en su sitio y con todos los demás de pie
+DESK.more=()=>{const L=[],s=LAY[LK].sit;s.forEach((p,i)=>{for(const y of[0,soH(i)+SO.sh])for(const [a,b] of[[-1,0],[1,0],[0,1],[0,-1]])L.push(V3(p[0]+a*SO.R,y,p[1]+b*SO.R))});for(const [q,w] of[[RT.caj,.140],[RT.so,.150]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.36,0,.0130));return L};
+/* ================= panel ================= */
+partes([['I','número de vueltas'],['II','longitud'],['III','radio']],()=>S.part,setPart);
+// un botón por solenoide de la parte en marcha
+const TXC=[i=>'<i>N</i> = '+SOL[i].n,i=>'<i>l</i> = '+Math.round(SOL[i].l*1000)+' mm',i=>'<i>r</i> = '+Math.round(SOL[i].d*500)+' mm'];
+{const row=mcRow('segs cob');row.setAttribute('role','group');row.setAttribute('aria-label','Solenoide que se mide');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>setC(PAR[S.part][j]);row.appendChild(b);MC.push(()=>{const i=PAR[S.part][j],t='<span>'+TXC[S.part](i)+'</span>',on=S.c===i;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}}
+mcSl(()=>S.mg?{l:()=>'Frec<span class="pq">uencia</span>',n:'Mando de frecuencia del generador',a:1,b:10,s:.01,f:.1,g:()=>S.gr,w:setGr,hl:'gr'}:{l:()=>'Tiempo<span class="pq">/div</span>',n:'Base de tiempos del osciloscopio',a:0,b:19,s:1,f:1,g:()=>S.td,w:setTd,hl:'td'});
+mcSl(()=>S.mg?{l:()=>'Escala',n:'Escala de frecuencias del generador',a:0,b:4,s:1,f:1,g:()=>S.gm,w:setGm,hl:'gm'}:{l:()=>'Voltios<span class="pq">/div</span>',n:'Sensibilidad del canal 1',a:0,b:9,s:1,f:1,g:()=>S.vd,w:setVd,hl:'vd'});
+mcSl(()=>S.mg?{l:()=>'Forma',n:'Forma de la onda',a:0,b:2,s:1,f:1,g:()=>S.gs,w:setGs,hl:'gs'}:{l:()=>'Pos<span class="pq">ición</span> ↔',n:'Posición horizontal del trazo',a:-5,b:5,s:.01,f:.02,g:()=>S.px,w:setPx,hl:'px'});
+mcSl(()=>S.mg?{l:()=>'Amplitud',n:'Amplitud de la onda',a:0,b:10,s:.05,f:.1,g:()=>S.ga,w:setGa,hl:'ga'}:{l:()=>'Pos<span class="pq">ición</span> ↕',n:'Posición vertical del trazo',a:-4,b:4,s:.01,f:.02,g:()=>S.py,w:setPy,hl:'py'});
+mcActs([{go:true,h:()=>FGO.classList.contains('gra')?'<span class="two">Reducir<br>pantalla</span>':'<span class="two">Ampliar<br>pantalla</span>',on(){agranda(RZ,PIN);mcSync()}},{h:()=>S.mg?'<span class="two">Mandos del<br>osciloscopio</span>':'<span class="two">Mandos del<br>generador</span>',on(){S.mg=S.mg?0:1;mcSync()}},{h:()=>S.on?'<span class="two">Apagar<br>generador</span>':'<span class="two">Encender<br>generador</span>',on(){setOn(!S.on)}}]);
+const API={OSC,GEN,EXC,CAJ,SOS,PLG,HZ,HR,COR,FIS,osci,onda,disparo,Lc,Ct,fG,setTd,setVd,setPx,setPy,setGm,setGr,setGs,setGa,setOn,setC,setPart,cable,VIA,LAY,layout,pose,clavijas,us:()=>us,cu:()=>cu,pl:()=>pl,salta(){cu=S.c;pl=1;us.fill(0);us[cu]=1;SOL.forEach((_,i)=>pose(i,us[i]));clavijas();COR.pon();oscSync();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)relevo(h);invalidate()},paso};

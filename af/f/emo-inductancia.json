@@ -1,0 +1,1 @@
+{"vertical": 1, "estados": [["inicial", null, 0], ["bob1", "__app.setC(0);__app.salta()", 100], ["bob5", "__app.setC(4);__app.salta()", 100], ["fuera", "__app.setC(6);__app.pasa(.62)", 60], ["vuelve", "__app.pasa(.5)", 60], ["alza", "__app.pasa(1.0)", 60], ["lleva", "__app.pasa(.6)", 60]], "ok": [["cajaAZ", "asaU", "botones del asa encajados en la caja"]], "vistas": []}

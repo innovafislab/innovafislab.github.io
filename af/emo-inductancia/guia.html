@@ -1,0 +1,38 @@
+<h2>Objetivo</h2>
+<p>Medir la inductancia <i>L</i> de varios solenoides y ver cómo depende de su número de vueltas <i>N</i>, de su longitud <i>l</i> y de su radio <i>r</i>. Cada solenoide forma, con unos condensadores de capacidad conocida, un circuito que oscila; de su periodo, medido en el osciloscopio, se obtiene <i>L</i>.</p>
+<h2>Fundamento</h2>
+<p>El generador aplica una onda cuadrada a la bobina de excitación (cables rojos). Cada vez que la tensión cambia de signo, el cambio en el campo magnético de esa bobina induce una fem en el solenoide, y el circuito que este forma con los condensadores (cables amarillos) queda oscilando hasta que se amortigua. El osciloscopio (cables azules) enseña esa oscilación, de frecuencia angular</p>
+<div class="eq" data-tex="\omega_0=\dfrac{1}{\sqrt{L\,C_{\mathrm{tot}}}}" aria-label="omega sub cero igual a uno partido por la raíz cuadrada de L por C total"><i>ω</i><sub>0</sub> = 1 / √(<i>L C</i><sub>tot</sub>)</div>
+<div class="eq" data-tex="C_{\mathrm{tot}}=C+C_i" aria-label="C total igual a C más C sub i"><i>C</i><sub>tot</sub> = <i>C</i> + <i>C<sub>i</sub></i></div>
+<p>donde <i>C</i> es la capacidad de los condensadores y <i>C<sub>i</sub></i>, la de la entrada del osciloscopio. En la pantalla se mide el periodo <i>T</i>, y con él se calculan la frecuencia <i>f</i> = 1/<i>T</i> y <i>ω</i><sub>0</sub> = 2π<i>f</i>.</p>
+<p>Para un solenoide sin núcleo, una fórmula aproximada que da buenos resultados, en unidades del SI, es</p>
+<div class="eq" data-tex="L=2{,}1\times10^{-6}\,N^2\,r\left(\dfrac{r}{l}\right)^{3/4}" aria-label="L igual a 2,1 por 10 elevado a menos 6, por N al cuadrado, por r y por r partido por l elevado a tres cuartos"><i>L</i> = 2,1 × 10<sup>−6</sup> <i>N</i><sup>2</sup> <i>r</i> (<i>r</i>/<i>l</i>)<sup>3/4</sup></div>
+<h2>Qué hacer</h2>
+<p>El montaje ya está hecho y encendido: el generador da una onda cuadrada de 500&nbsp;Hz y amplitud media, y en la pantalla se ve la oscilación amortiguada del solenoide que está junto a la bobina de excitación.</p>
+<p><b>Medida del periodo.</b> Con «Tiempo/div», haz que quepan en la pantalla varias oscilaciones bien separadas; con «Voltios/div» y «Posición ↕», que la ocupen a lo alto. Pulsa «Ampliar pantalla» y, con «Posición ↔», lleva un máximo a una línea vertical de la retícula. Cuenta las divisiones que ocupan varias oscilaciones completas, multiplícalas por lo que vale cada división y divide entre el número de oscilaciones.</p>
+<div class="pp pp1">
+<p><b>Parte I: número de vueltas.</b> Para ver solo el efecto de <i>N</i>, se comparan tres solenoides con el mismo diámetro, 26&nbsp;mm, y la misma longitud, 160&nbsp;mm.</p>
+<p>Mide <i>T</i> con el solenoide de 300 vueltas. Pulsa «<i>N</i>&nbsp;=&nbsp;150» para cambiarlo por el de 150, ajusta otra vez los mandos y mide; repite con «<i>N</i>&nbsp;=&nbsp;75». Calcula <i>f</i> y <i>L</i> en cada caso.</p>
+<p><b>Resultado.</b> Representa <i>L</i> frente a <i>N</i>. Después, ajusta por regresión lineal ln&nbsp;<i>L</i> frente a ln&nbsp;<i>N</i> y compara la pendiente y la ordenada en el origen con las que da la fórmula aproximada.</p>
+</div>
+<div class="pp pp2">
+<p><b>Parte II: longitud.</b> Se comparan tres solenoides con el mismo diámetro, 40&nbsp;mm, y distinta longitud. Como también tienen distinto número de vueltas (300, 200 y 100), se compara <i>L</i>/<i>N</i><sup>2</sup>.</p>
+<p>Mide <i>T</i> con el solenoide de 160&nbsp;mm. Pulsa «<i>l</i>&nbsp;=&nbsp;105&nbsp;mm» para cambiarlo, ajusta otra vez los mandos y mide; repite con «<i>l</i>&nbsp;=&nbsp;53&nbsp;mm». Calcula <i>f</i> y <i>L</i>/<i>N</i><sup>2</sup> en cada caso.</p>
+<p><b>Resultado.</b> Representa <i>L</i>/<i>N</i><sup>2</sup> frente a <i>l</i>. Después, ajusta por regresión lineal ln(<i>L</i>/<i>N</i><sup>2</sup>) frente a ln&nbsp;<i>l</i> y compara la pendiente y la ordenada en el origen con las que da la fórmula aproximada.</p>
+</div>
+<div class="pp pp3">
+<p><b>Parte III: radio.</b> Para ver solo el efecto de <i>r</i>, se comparan tres solenoides con el mismo número de vueltas, 300, y la misma longitud, 160&nbsp;mm.</p>
+<p>Mide <i>T</i> con el solenoide de 20&nbsp;mm de radio. Pulsa «<i>r</i>&nbsp;=&nbsp;16&nbsp;mm» para cambiarlo, ajusta otra vez los mandos y mide; repite con «<i>r</i>&nbsp;=&nbsp;13&nbsp;mm». Calcula <i>f</i> y <i>L</i> en cada caso.</p>
+<p><b>Resultado.</b> Representa <i>L</i> frente a <i>r</i>. Después, ajusta por regresión lineal ln&nbsp;<i>L</i> frente a ln&nbsp;<i>r</i> y compara la pendiente y la ordenada en el origen con las que da la fórmula aproximada.</p>
+</div>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th><i>N</i></th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i> (µH)</th></tr><tr><td>300</td><td></td><td></td><td></td></tr><tr><td>150</td><td></td><td></td><td></td></tr><tr><td>75</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>l</i> (mm)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i>/<i>N</i><sup>2</sup> (µH)</th></tr><tr><td>160</td><td></td><td></td><td></td></tr><tr><td>105</td><td></td><td></td><td></td></tr><tr><td>53</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>r</i> (mm)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i> (µH)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td></tr><tr><td>13</td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p><i>C</i>&nbsp;=&nbsp;1,47&nbsp;nF, con un error del 1&nbsp;% (son dos condensadores en paralelo, de 1&nbsp;nF y de 470&nbsp;pF), y <i>C<sub>i</sub></i>&nbsp;=&nbsp;20&nbsp;pF.</p>
+<p><i>T</i> se lee en la pantalla del osciloscopio. Cada división tiene cinco partes, y cada posición se lee con un error de media parte: 0,1 divisiones. Ese error se reparte entre las oscilaciones que se cuentan: cuantas más, menor es el de <i>T</i>.</p>
+<p>El número de vueltas, el diámetro 2<i>r</i> y la longitud <i>l</i> están escritos en la brida de cada solenoide. Se midieron con el calibre, 2<i>r</i> ± 0,1&nbsp;mm, y con la regla, <i>l</i> ± 0,5&nbsp;mm.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. Los mandos del osciloscopio y del generador se giran arrastrándolos, con la rueda del ratón o tocando un número de su escala; el botón «Mandos del generador» cambia los deslizadores. Al tocar un solenoide de los que esperan, pasa al montaje. El recuadro de la pantalla se amplía también con la rueda, con dos dedos o con doble clic. El altavoz quita o pone el sonido. El botón naranja enseña, a cámara lenta, la corriente por los cables, el campo de la bobina de excitación, en azul, y el del solenoide, en violeta.</p>
+<p class="note">Gemelo de la práctica: inductancia de cada solenoide calculada con sus medidas, acoplada a la bobina de excitación y amortiguada por la resistencia del hilo · CC BY-NC-SA 4.0</p>

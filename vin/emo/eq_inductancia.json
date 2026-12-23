@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  168,
+  129.95,
+  81.32,
+  15.34
+ ],
+ "html": "<text x=\"168\" y=\"142\" class=\"m a\" font-size=\"11\">ω₀ <tspan class=\"eqs\">=</tspan> 1/√(LC)</text>",
+ "blk": "electromagnetismo"
+}

@@ -1,3 +1,6 @@
-const HEL=helmholtz('hel',{cl:{i1:['y',-112],i2:['b',-68],d1:['y',-60],d2:['r',-120]}}),MAG=magnetometro('mag'),SON1=sondaAx('sonda'),PSU=fuente({k:'psu',cl:{p:['r',-120],n:['b',-70]}}),TES=teslametro({k:'tes'});
-HEL.sit(.02,-.08,.42);{const p=hacia(HEL.W,0,0,0);MAG.sit(p.x,p.z,.42);const q=hacia(HEL.W,.18,0,0);SON1.sit(q.x,q.z,.42)}PSU.sit(-.32,.02,.20);TES.sit(.44,.05,-.20);
-const HZ=haz(SC,{A:['r',130]}),HS=haz(SC,{S:['s',160]},{r:.0028});HS.set('S',SON1.cab(),TES.son(),null,{});
+const trz=(x,X,Y,s,u)=>{const P=[];for(let i=0;i<=1000;i++){const a=i/100,q=a/1.36*2*Math.PI;P.push([X(a),Y(1.2-2.4*Math.exp(-a/9)*Math.cos(q))])}oxTrazo(x,P,u)};
+const OSC=osciloscopio2({k:'osc',trazo:trz,cl:{s:['b',-100],m:['b',-80]}}),GEN=generador({k:'gen',cl:{s:['r',-110],m:['r',-70]}}),SO_=SOL.map((q,i)=>solenoide('s'+i,i)),EXC=excitadora('exc',{cl:{i:['r',160],d:['r',160]}}),CAJ=cajaC('caj',{cl:{a:[2,-1,-1,'b',90],b:[2,-1,1,'b',-90],c:[2,1,-1,'y',60],d:[2,1,1,'y',-60]},cond:[[2,-1,'1 nF',1],[2,1,'470 pF',0]]});
+OSC.sit(-.22,-.10,.22);GEN.sit(.10,-.16,.0);CAJ.sit(-.14,.14,.06);EXC.sit(.30,.08,.05);
+const SITL=[[.30,-.24],[.385,-.25],[.47,-.23],[.335,-.13],[.42,-.12],[.51,-.14],[.24,-.24]];SO_.forEach((o,i)=>o.sit(...SITL[i],.1*i-.2));
+{const o=SO_[0],m=mul(MX(.30-.034*Math.cos(.05)-.0004,SO.ch,.08+.034*Math.sin(.05),0,.05),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)));o.g.position.setFromMatrixPosition(m);o.g.quaternion.setFromRotationMatrix(m);o.g.updateMatrixWorld(true);o.W.copy(o.g.matrixWorld);const b=new Cuerpo(SC);window.PLU=[-1,1].map(s=>clav(b,mul(o.W,o.j(s),MX(0,0,.0003)),'y',-90));b.done()}
+const HZ=haz(SC,{A:['r'],B:['r'],C:['y'],D:['y'],E:['b'],F:['b']});

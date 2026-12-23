@@ -1,3 +1,3 @@
-let LAB={};const SESV=1,initState=()=>({}),VW={S:[-.18,.50],T:[.2,.6],P:[0,.5]};let S=initState();function layout(){}function applyState(){}function reinicio(){}function sesLoad(){}function paso(){return false}function augSync(){}const KEYS={},HLG={};
-mandoK('kv',PSU.V,{get:()=>S.v||4.3,set(v){S.v=v;PSU.V.pon(v);invalidate()},p:.05,r:.5});mandoK('ka',PSU.A,{get:()=>S.a||2.5,set(v){S.a=v;PSU.A.pon(v);invalidate()},p:.05,r:.5});PSU.V.pon(4.3);PSU.A.pon(2.5);TES.R.pon(0);TES.Z.pon(20);TES.sw(0);TES.lee(.69,0);MAG.aguja(-.9);
-mcActs([{go:true,h:()=>'<span>Medir</span>',on(){}}]);const API={HEL,MAG,SON1,PSU,TES};
+let LAB={};const SESV=1,initState=()=>({}),VW={S:[.0,.50],T:[.2,.6],P:[0,.5]};let S=initState();function layout(){}function applyState(){}function reinicio(){}function sesLoad(){}function paso(){return false}function augSync(){}const KEYS={},HLG={};
+OSC.D.set('on');OSC.T.pon(15);OSC.V.pon(5);OSC.X.pon(0);OSC.Y.pon(0);GEN.M.pon(2);GEN.R.pon(5);GEN.S.pon(2);GEN.A.pon(5);
+mcActs([{go:true,h:()=>'<span>Medir</span>',on(){}}]);const API={OSC,GEN,SO_,EXC,CAJ};
