@@ -106,6 +106,6 @@ ${o.end||''}gl_FragColor.rgb=tonT(gl_FragColor.rgb);}`)}
  drawView=(g=>function(c,q,mk,wk,seg){uM.uLb.value=seg?-1.25:-.45;return g(c,q,mk,wk,seg)})(drawView);
  // el reflejo de la mesa, borroso y pequeño, con las piezas más sencillas
  {let ult=0,cl_='';reflejo=(g=>function(){const t=performance.now(),k=CAM.matrixWorld.elements.map(v=>v.toFixed(4)).join();if(RF.v&&k===cl_&&t-ult<48&&uFT.uRk.value)return;if(k===cl_)RF.v=0;cl_=k;ult=t;M.tosco=2.2;g();M.tosco=1})(reflejo)}
- M.mide=()=>{const b=new Uint8Array(4),g=()=>{const t=performance.now();RF.v=0;drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};g();g();const t=M.ms=Math.min(g(),g(),g(),g());if(t>11.5){CAL_R=Math.max(.62,Math.sqrt(11/t));size()}invalidate()};
+ M.mide=()=>{const b=new Uint8Array(4),g=()=>{const t=performance.now();RF.v=0;drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};g();g();const t=M.ms=Math.min(g(),g(),g(),g());if(t>15){CAL_R=Math.max(.62,Math.sqrt(14.5/t));size()}invalidate()};
  {const h=setInterval(()=>{if(!BAKE.done||document.hidden)return;if(M.lod()){return}clearInterval(h);invalidate();if(!navigator.webdriver&&!M.ms)M.mide()},25)}
  return M})();

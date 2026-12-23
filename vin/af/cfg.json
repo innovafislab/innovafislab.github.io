@@ -339,6 +339,28 @@
   ],
   "corner": "TR"
  },
+ "mec-poh": {
+  "file": "app-mec-oscilaciones-forzadas.html",
+  "h4": "Oscilaciones forzadas",
+  "name": "mec-oscilaciones-forzadas",
+  "lab": "mecanica",
+  "view": [
+   0.02,
+   0.3,
+   1.06,
+   0.015,
+   0.125,
+   0.0
+  ],
+  "js": "__app.setPart(1);__app.S().v=1;__app.applyState();__app.D.e=0;__app.D.f=4.2;__app.D.ct=1.91;__app.wSync();__app.LUZ.todo();window.__frz=true;",
+  "wait": 1500,
+  "crop": [
+   30,
+   150,
+   2790
+  ],
+  "corner": "TL"
+ },
  "cua-ste": {
   "file": "app-cua-stefan-boltzmann.html",
   "h4": "Ley de Stefan-Boltzmann",
