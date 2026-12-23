@@ -21,6 +21,6 @@ const SNM=(()=>{let c=null,m=null,nb=null,ab=false;const V={},Q={};let mu=false;
    setTimeout(()=>g.disconnect(),(fin+(o.en||0)+.2)*1000)},
   get t(){return c?c.currentTime:0},get mudo(){return mu},calla(v){mu=!!v;try{localStorage.setItem('ifl:mudo',mu?'1':'0')}catch(e){}ui();if(mu)nivel();else abre()},ini(){const b=$('#sndBtn');if(b)b.onclick=()=>R.calla(!mu);ui()}};
  return R})();
-// el soplador de un cojín de aire: turbina a lo lejos y el aire que sale; v, de 0 a 1
-const vozAire=(c,s)=>{const N=SNM.ruido(c,s,[['bandpass',420,.55,.60],['bandpass',1650,.45,.26],['highpass',4200,.3,.030]]),H=[[97,.030],[194,.020],[388,.011],[582,.006]].map(([f,a])=>SNM.tono(c,N.g,f,a,'triangle')),l=c.createOscillator(),lg=c.createGain();l.frequency.value=.37;lg.gain.value=.006;l.connect(lg);lg.connect(N.g.gain);l.start();
- return v=>{const t=c.currentTime;N.g.gain.setTargetAtTime(.075*v,t,.35);H.forEach((h,i)=>h.o.frequency.setTargetAtTime([97,194,388,582][i]*(.55+.45*v),t,.6));N.L[0].b.frequency.setTargetAtTime(260+160*v,t,.6)}};
+// un plato que gira sobre sus rodamientos: un siseo leve y grave, con las bolas, que suben con la velocidad; v, de 0 a 1
+const vozGiro=(c,s)=>{const N=SNM.ruido(c,s,[['bandpass',540,.8,.55],['bandpass',1900,1.4,.20],['lowpass',150,.5,.50]]),l=c.createOscillator(),lg=c.createGain();l.type='triangle';l.frequency.value=2;lg.gain.value=0;l.connect(lg);lg.connect(N.g.gain);l.start();
+ return v=>{const t=c.currentTime,g=.085*Math.pow(v,1.25);N.g.gain.setTargetAtTime(g,t,.06);lg.gain.setTargetAtTime(g*.30,t,.06);l.frequency.setTargetAtTime(1.5+16*v,t,.08);N.L[0].b.frequency.setTargetAtTime(330+430*v,t,.08);N.L[1].b.frequency.setTargetAtTime(1300+1500*v,t,.08)}};

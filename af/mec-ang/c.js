@@ -1,5 +1,5 @@
 /* ================= estado y física ================= */
-const GR=9.80,DFI=15*DEG,TAU=2*Math.PI,FMN=45,FMX=250;
+const GR=9.80,DFI=15*DEG,TAU=2*Math.PI,FMN=45,FMX=230;
 // las pesas: el portapesas y cada pesa, de 1 g, con su pequeña diferencia
 const LAB=(()=>{const r=COD.r('pesas'),g=()=>.001*(1+(r()+r()+r()-1.5)*.0066);return {c:COD.c||'',p:Array.from({length:10},g)}})(),SESV=1;
 // g: canal del hilo (0 pequeño, 1 mediano, 2 grande); n: pesas de 1 g sobre el portapesas; f: ángulo de la puerta (grados); t, d: lo que marcan el cronómetro y el contador (s)
@@ -33,7 +33,7 @@ function wSync(){HILOS.pon();ROT.rotation.y=-(A0+D.th);DIS.p.position.y=-.0095*(
  const c=V3(XQ,0,ZP).addScaledVector(U,PO.v);W1.set(r*Math.sin(be),y1,-r*Math.cos(be));W2.set(c.x,yh+.0001,c.z);HL1.pon(W1,W2);PLE.set(-s);
  const px=c.x+U.x*PO.r,pz=c.z+U.z*PO.r,yp=yh-PO.r,L=.046+s+.0016*(D.vb||0)*Math.sin((D.vt||0)*70);PES.g.position.set(px,yp-L,pz);PES.g.rotation.y=-be+.4;HL2.pon(W1.set(px,yp-L-.0002,pz),W2.set(px,yp,pz));PES.set(S.n);
  const A=A0+S.f*DEG;if(D.fa!==A){D.fa=A;const p=pol(RH,A);PTA.position.set(p.x,YH,p.z);PTA.rotation.y=Math.PI-A;cables(A)}
- const run=D.e===1;CHR.set(chrTxt(run?D.ct:S.t));LED.set((run?D.cd||0:S.d).toFixed(3));if(AUGON)augStep()}
+ SNM.pon('giro',Math.round(cl(Math.abs(D.w)/3.2,0,1)*40)/40);const run=D.e===1;CHR.set(chrTxt(run?D.ct:S.t));LED.set((run?D.cd||0:S.d).toFixed(3));if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(v,FMN,FMX);if(v===S.f)return;S.f=v;sig()}
 function canal(i){if(MED.on){medC(i);return}if(i===S.g)return;S.g=i;if(D.th>1e-3||D.e)enrolla(0);D.mv=true;SNM.golpe([[520,.05,.05]],{r:[1500,1,.08,.05]});sig()}
@@ -46,8 +46,8 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={g:Math.round(f('g',0,2,2)
 const VW={S:[-.08,.35],T:[.95,.42],P:[-.08,.35]};
 function layout(){}
 const KEYS={pf:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;let a=Math.atan2(p.z,p.x),f=S.f;return {move(){const q=planePt(n,h.point);if(!q)return;const b=Math.atan2(q.z,q.x),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f+=d/DEG;setF(f)},end(){}}},dbl:()=>[pol(RH+.02,A0+S.f*DEG,YH-.01),.42,Math.PI/2-(A0+S.f*DEG)+Math.PI-.75,.25]},
- pla:{tap(){},dbl:()=>[V3(0,YD,0),.46,-.12,.62]},eje:{dbl:()=>[V3(0,YD+.008,0),.24,-.12,.40]},dis:{tap:soltar,dbl:()=>[V3(XDS,YDS+.01,ZP),.30,-.30,.30]},pol:{dbl:()=>[V3(XQ+PO.v*Math.cos(BET(S.g)),YD-.03,ZP+PO.v*Math.sin(BET(S.g))),.30,-.35,.14]},pes:{tap(){setN(S.n<9?S.n+1:0)},dbl:()=>[PES.g.position.clone().add(V3(0,-.03,0)),.20,-.30,.20]},chr:{dbl:()=>[V3(.159,.01,.080),.24,0,.85]},cal:{tap(){MED.show()},dbl:false}};
-tag(PFB,'pf');tag(DB,'pla');tag(MSK,'pla');for(const h of HU)tag(h,'eje');tag(DIS.B,'dis');tag(DIS.P,'dis');tag(EMB.P,'dis');tag(PLE.B,'pol');tag(PLE.W,'pol');for(const b of[PES.B,...PES.P])tag(b,'pes');
+ pla:{tap(){},dbl:()=>[V3(0,YD,0),.46,-.12,.62]},eje:{dbl:()=>[V3(0,YD+.008,0),.24,-.12,.40]},dis:{tap:soltar,dbl:()=>[V3(XDS,YDS+.01,ZP),.30,-.30,.30]},pol:{dbl:()=>[V3(XQ+PO.v*Math.cos(BET(S.g)),YD-.03,ZP+PO.v*Math.sin(BET(S.g))),.30,-.35,.14]},pes:{tap(){setN(S.n<9?S.n+1:0)},dbl:()=>[PES.g.position.clone().add(V3(0,-.03,0)),.20,-.30,.20]},chr:{dbl:()=>[V3(.272,.01,.074),.24,0,.85]},cal:{tap(){MED.show()},dbl:false}};
+tag(PFB,'pf');tag(DB,'pla');tag(MSK,'pla');for(const h of HU)tag(h,'eje');for(const h of PLT)tag(h,'pla');tag(DIS.B,'dis');tag(DIS.P,'dis');tag(EMB.P,'dis');tag(PLE.B,'pol');tag(PLE.W,'pol');for(const b of[PES.B,...PES.P])tag(b,'pes');
 {const q=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.052,12,1).translate(0,-.022,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'pes',pick:true,noFit:true,noFis:true};PES.g.add(q)}
 const HLG={pf:[PFB],pes:[PES.B,...PES.P],eje:HU};
 // la puerta da la vuelta por detrás del plato y las pesas bajan por delante de la mesa: el encuadre lo tiene en cuenta
@@ -86,6 +86,6 @@ mcTabs([[0,'Pequeño'],[1,'Mediano'],[2,'Grande']],()=>S.g,i=>{if(!MED.on&&i!==S
 mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:28,b:112,s:.05,f:.05,g:()=>S.q,w:setQ}:{l:()=>'Puerta',n:'Posición de la puerta fotoeléctrica',a:FMN,b:FMX,s:.1,f:.5,g:()=>S.f,w:setF,hl:'pf'});
 mcSl(()=>MED.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
 mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on:()=>MED.on?MED.hide():soltar()},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
-SNM.voz('aire',vozAire);SNM.pon('aire',1);SNM.ini();
+SNM.voz('giro',vozGiro);SNM.ini();
 const API={LUZ,CAL_T,CRO,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
 LNG.mas({'Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','El diámetro del canal, con el calibre':'Diameter of the groove, with the caliper','(s)':'(s)'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();
