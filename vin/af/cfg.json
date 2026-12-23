@@ -872,7 +872,7 @@
   "corner": "TR"
  },
  "mec-gir": {
-  "file": "_mec-gir.html",
+  "file": "app-mec-giroscopo.html",
   "h4": "El giróscopo",
   "name": "mec-giroscopo",
   "lab": "mecanica",
