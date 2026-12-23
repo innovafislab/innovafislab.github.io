@@ -492,10 +492,38 @@ static inline void cover(int i,V col,float alpha){
     else if(alpha>.998f)*d=pack(col);
     else *d=pack(mix(rgb(*d),col,alpha));
 }
+// Reflejo en la cara interior del ramal de vidrio. Se conserva la
+// componente axial del rayo. En la sección transversal la dirección gira
+// pi - 2(theta - beta + gamma), con los dos ángulos en vidrio obtenidos
+// de la ley de Snell. En el codo se usa el eje local de cada anillo.
+static inline V innerRay(V eye,V n,V axis,V color,float *alpha){
+    float k=mat.eta,h=norm(axis);
+    if(h<.9f)return color;
+    axis=mul(axis,1/h);
+    float t=-dot(eye,axis),M=max(.0f,1-t*t);
+    if(M<.045f)return color;
+    float l=__builtin_sqrtf(M);
+    V u=mul(madd(eye,axis,t),-1/l);
+    float c=sat(-dot(u,n));
+    float b=__builtin_sqrtf(max(0,1-sq(c)));
+    if(b<=k-.088f)return color;
+    float s1=b*__builtin_sqrtf(M/(2.169729f-t*t)),s2=s1/k;
+    if(s2>=1)return color;
+    float c1=__builtin_sqrtf(1-sq(s1)),c2=__builtin_sqrtf(1-sq(s2));
+    float p=c*c1+b*s1,q=b*c1-c*s1,C=p*c2-q*s2,S=q*c2+p*s2;
+    V ray=basis(axis,u,madd(n,u,c),t,l*(1-2*C*C),l*2*C*S/b);
+    V sample=mul(room(ray),1.f/255.f);
+    V bg=mix(prod(sample,sample),mul(f.paper,.65f/255.f),smooth(.05f,.32f,-ray.y));
+    float light=smooth(.74f,.99f,sample.y)+.08f;
+    V tint=add(mul(bg,.86f),vec(light*.95f,light,light));
+    float w=(1-*alpha)*.92f*smooth(k-.088f,k+.024f,b)*smooth(.045f,.18f,M);
+    *alpha+=w;
+    return mix(color,vec(sat(tint.x),sat(tint.y),sat(tint.z)),w/max(.001f,*alpha));
+}
 // Reflejo de las ventanas y de los paneles de luz en el vidrio soplado.
 // Resolverlo en el píxel evita las franjas triangulares en el balón y
 // permite distinguir el tubo fino incluso delante de un soporte oscuro.
-static inline V blown(int x,int y,V n,float *alpha){
+static inline V blown(int x,int y,V n,float *alpha,float u,float v){
     n=unit(n);
     V view=unit(basis(f.right,f.up,f.front,.5f*(f.w-1)-x,y-.5f*(f.h-1),-f.f));
     float ndv=dot(n,view);
@@ -519,7 +547,9 @@ static inline V blown(int x,int y,V n,float *alpha){
     *alpha=min(.96f,mat.extra[0]*(.72f+.75f*b)+k*mat.extra[1]*1.78f+g);
     V edge=mul(mat.base,.24f+.4f*smooth(0,.22f,a));
     V c=mix(mix(mat.base,madd(mul(mat.base,.31f),h,.56f),.37f),edge,smooth(.04f,.77f,k));
-    return mul(mix(c,vec(sat(h.x),sat(h.y),sat(h.z)),sat(1.65f*g)),255);
+    c=mix(c,vec(sat(h.x),sat(h.y),sat(h.z)),sat(1.65f*g));
+    if(mat.eta>0)c=innerRay(view,n,add(mul(mat.a,u),mul(mat.b,v)),c,alpha);
+    return mul(c,255);
 }
 // Envolvente hueca del oscilador. Mismos cuatro pasos aire / vidrio que
 // en vidrieria.js. El tubo interior se compone después de desviar el fondo.
@@ -1305,7 +1335,12 @@ static void triangle(Vert a,Vert b,Vert c){
             }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha,(a.u*s+b.u*p+c.u*q)/w,(a.v*s+b.v*p+c.v*q)/w);
             else if(mat.mode>=WALL)col=glassPanel(x,y,w,col,&alpha,mask==15);
             else if(mat.mode==SHELL||mat.mode==BLOWN){
-                col=blown(x,y,col,&alpha);
+                float u=0,v=0;
+                if(mat.eta>0){
+                    u=(a.u*s+b.u*p+c.u*q)/w;
+                    v=(a.v*s+b.v*p+c.v*q)/w;
+                }
+                col=blown(x,y,col,&alpha,u,v);
                 if(mat.mode==SHELL)col=hollow(x,y,w,col,&alpha);
             }
             else if(mat.mode==ICE&&mat.grain.pix)col=crystal(x,y,w,col,(a.u*s+b.u*p+c.u*q)/w);

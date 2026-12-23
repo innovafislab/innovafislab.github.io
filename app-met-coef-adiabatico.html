@@ -350,7 +350,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
 <script src="lib/meteo/motor.js"></script>
-<script src="lib/meteo/estudio.js?v=12"></script>
+<script src="lib/meteo/estudio.js?v=13"></script>
 <script src="lib/meteo/vidrieria.js?v=3"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
@@ -618,7 +618,7 @@ if(LABN[LABQ]){document.body.dataset.lab=LABQ;const bk=document.querySelector('h
 const KS=1.25,mm=v=>v*KS/1000; // de milímetros reales a metros de la escena
 const glassMat=mesa.glass,glassObj=(geo,o={})=>{
  const g=mesa.wall(null,geo,o);
- return o.shell||o.blown?MeteoGlass.polish(g):g
+ return o.shell||o.blown?MeteoGlass.polish(g,o.bore):g
 };
 const duoMM=([r,y])=>[mm(r),mm(y)];
 const lathe=(P,n=56)=>new THREE.LatheGeometry(P.map(([r,y])=>new THREE.Vector2(r,y)),n);
@@ -685,7 +685,7 @@ function makeBottle(){
  const yb=yt+mm(52),xe=-mm(70);
  // Tramos rectos hasta la manguera y el tapón, unidos por un arco de 14 mm.
  for(const i of [false,true])tp.add(glassObj(MeteoGlass.elbow(THREE,mm(i?2.45:3.5),mm(143),yb,xe,mm(14)),
-  i?{a0:.036,a1:.32,ro:4,spec:.42,blown:true}:{a0:.122,a1:.74,ro:6,color:0xa3bdc0,pw:2.22,spec:1.26,blown:true}));
+  i?{a0:.036,a1:.32,ro:4,spec:.42,blown:true}:{a0:.122,a1:.74,ro:6,color:0xa3bdc0,pw:2.22,spec:1.26,blown:true,bore:2.45/3.5}));
  const edge=glassObj(lathe([[2.45,143],[2.5,142.8],[3.35,142.8],[3.5,143]].map(duoMM),24),{a0:.19,a1:.68,ro:6});
  tp.add(edge);
  g.userData.top=tp;g.userData.in=V3(xe,yb,0);
@@ -786,6 +786,14 @@ function makeOscillator(){
  mark.position.y=yc;mark.renderOrder=11;mark.userData.noFit=true;g.add(mark);
  function inline(P,mat){
   const m=mat.isMaterial?turned(P,mat,48):glassObj(lathe(P,40),mat);
+  if(mat.bore){
+   // La pared exterior es paralela a Y antes de girar el ramal.
+   const {position:p,uv,normal:n}=m.children[1].geometry.attributes;
+   for(let i=0;i<uv.count;i++){
+    const r=Math.hypot(p.getX(i),p.getZ(i));
+    uv.setXY(i,0,r>=mm(3.55)&&Math.abs(n.getY(i))<.32?1:0)
+   }
+  }
   m.position.copy(pin);m.quaternion.copy(q);g.add(m);return m
  }
  inline([[9,132.5],[9.4,133.1],[9,133.6],[6.6,133.6],[6.6,132.6]].map(duoMM),{a0:.25,a1:.54,ro:5});
@@ -803,7 +811,7 @@ function makeOscillator(){
  inline([[2.45,.3],[2.65,0],[3.38,0],[3.6,.33],[3.6,tE-18],
   [4.1,tE-17.5],[4.1,tE-15.6],[3.6,tE-15],[3.6,tE-13],
   [4.35,tE-12],[3.6,tE-9],[3.6,tE-7],[4.35,tE-6],[3.6,tE-.3],[3.28,tE],[2.58,tE],[2.45,tE-.23],[2.45,.3]].map(duoMM),
-  {a0:.122,a1:.74,ro:4,color:0xadc2c0,pw:2.22,spec:1.26,blown:true});
+  {a0:.122,a1:.74,ro:4,color:0xadc2c0,pw:2.22,spec:1.26,blown:true,bore:2.45/3.6});
  g.userData.inP=at(tE);g.userData.inD=d.clone();
  // Juntas esmeriladas NS 29/32. Diámetros de 25,8 y 29 mm, con conicidad 1:10.
  const jointMat=new THREE.MeshStandardMaterial({color:new THREE.Color(0xecefe6).convertSRGBToLinear(),roughness:.89,transparent:true,opacity:.64,depthWrite:false,side:THREE.DoubleSide});
