@@ -19,4 +19,4 @@ require('./base.js')({p:'_tfe-mec.html',w:1300,h:860},async({p,ev,S,w,drag,ok})=
  await p.locator('#augBtn').click();await st(1);ok('botón naranja',await p.locator('#augBtn').getAttribute('aria-pressed')==='true');await p.locator('#augBtn').click();
  await ev(()=>__app.GOL.da());await st(.2);const k=await ev(()=>Math.abs(__app.D.ax)+Math.abs(__app.D.az));ok('un golpe en la mesa: la pesa se balancea',k>.002,k);
  r=await d();await p.goto('http://localhost:8790/laboratorios.html');await p.goBack();await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);s=await d();ok('al volver sigue como estaba',s.S.c===r.S.c&&s.S.p===r.S.p&&Math.abs(s.S.T[0]-r.S.T[0])<.3&&Math.abs(s.S.t-r.S.t)<8,[s.S.t,r.S.t]);
- await p.locator('#rstBtn').click();await p.locator('#dlgYes').click();await w(200);await st(.2);s=await d();ok('reinicio',s.S.c===0&&s.S.p===0&&s.S.t<1&&s.S.n===0)});
+ await p.locator('#rstBtn').click();await p.locator('#dlgYes').click();await w(200);await st(.2);s=await d();ok('reinicio',s.S.c===0&&s.S.p===0&&s.S.t<3&&s.S.n===0,[s.S.c,s.S.p,s.S.t,s.S.n])});

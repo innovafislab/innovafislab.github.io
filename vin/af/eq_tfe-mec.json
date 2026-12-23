@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  170,
+  41.4,
+  42.2,
+  16.44
+ ],
+ "html": "<text x=\"170\" y=\"54\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">W <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> Q</text>",
+ "blk": "termo"
+}

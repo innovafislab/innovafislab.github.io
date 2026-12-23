@@ -126,5 +126,5 @@ const RT_=mcActs([{h:()=>'<span>Empezar de cero</span>',on:empieza},{h:()=>'<spa
 RT_.classList.add('dos');
 MC.push(()=>{const o=MED.on;if(RP._o===o)return;RP._o=o;for(const r of[RP,RVE,RG_,RT_])r.style.display=o?'none':'';RV_.style.display=RQ.style.display=o?'':'none'});
 {let n=-1;setInterval(()=>{if((D.run||D.w>0||D.hand)&&vt()!==n){n=vt();mcSync()}},90)}
-ventanitas(PIN);
+ventanitas(PIN,{mas:['vsg'],tumb:['viz','vfi','vsi']});
 const API={SON,GOL,IM,ZN,LUCES,D,MED,V,setQ,cilindro,pesa,girar,empieza,cronoD,cronoI,setVel,capa,rad,FG,FDv,coloca,CIL,PES,DG,TOP,LOW,CGR,TGR,TMD,CHR,CAL_T,LY,calor,rueda,avanza,scr:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]},mangoP};
