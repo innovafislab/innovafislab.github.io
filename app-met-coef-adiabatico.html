@@ -210,7 +210,8 @@ html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!im
  .calov .vrow>button{font-size:11px;padding:4px 6px}
 }</style>
 <style id="flcss">
-.beamHint{position:absolute;z-index:5;pointer-events:none;left:50%;top:30%;transform:translateX(-50%);width:max-content;max-width:84%;padding:6px 10px;border-radius:6px;background:#312419e6;color:#fff4e2;font:600 13px/1.26 Inter,system-ui,sans-serif}
+.beamHint{position:absolute;z-index:5;pointer-events:none;left:50%;top:max(126px,20%);transform:translateX(-50%);width:max-content;max-width:84%;padding:6px 10px;border-radius:6px;background:#312419e6;color:#fff4e2;font:600 13px/1.26 Inter,system-ui,sans-serif}
+@media(max-width:820px),(max-height:520px){.beamHint{top:50px;text-align:center;max-width:95%;font-size:12px;padding:5px 8px}}
 
 html,body{overflow:hidden}
 @media (min-width:821px) and (min-height:521px){aside.side{position:relative}}
@@ -274,6 +275,15 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 #mctl .gateRow label{display:flex;align-items:center;white-space:nowrap;cursor:pointer}
 #mctl .gateRow span{white-space:nowrap}
 #mctl .gateRow .gtM{flex:1}
+#mctl .gateRow [hidden]{display:none}
+#beamStatus{color:var(--navy);font-weight:650;white-space:nowrap;line-height:1.6}
+#beamStatus.warn{color:#a44905}
+.dk #beamStatus.warn{color:#ffc480}
+#mctl.aligning .msl>span{font-weight:700;color:var(--navy)}
+html body:not(#_) #mctl.aligning .msel button{padding-inline:3px!important}
+@media(min-width:821px) and (min-height:521px){
+ #mctl.aligning .msel button{font-size:11.5px!important}
+}
 #mctl .gateRow button{cursor:pointer}
 @media (max-width:820px),(max-height:520px){#mctl .gateRow{font-size:13px;width:100%;margin-inline:auto;max-width:360px!important}#mctl .gateRow button,#mctl .gateRow select{min-height:31px}}
 @media (orientation:landscape) and (max-height:520px){#mctl .gateRow{flex-wrap:wrap;font-size:12px}#mctl .gateRow span{display:none}#mctl .gateRow select{padding-inline:1px}#mctl .gateRow label{width:100%;height:26px}#mctl .gateRow #ritmo{width:100%}#mctl .gateRow .gtM{width:80px}}
@@ -286,6 +296,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <nav id="inspect" aria-label="Acercar a un aparato" hidden>
 <button type="button" data-view="osc">Cilindro y tubo</button>
 <button type="button" data-view="gate">Barrera</button>
+<button type="button" data-view="lift">Altura del haz</button>
 <button type="button" data-view="valve">Válvula</button>
 <button type="button" data-view="watch">Cronómetro</button>
 <button type="button" data-view="globe">Matraz</button>
@@ -303,6 +314,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p data-en="&lt;b&gt;1. Diameter.&lt;/b&gt; Use ‘Measure &lt;i&gt;d&lt;/i&gt;’ to examine the cylinder before assembly. Slide the moving jaw up to the cylinder. Read the millimetres up to the vernier zero, then count the 0.05 mm divisions to the line that best matches the main scale. The lower scale is labelled in centimetres."><b>1. Diámetro.</b> Pulsa «Medir <i>d</i>» para ver el cilindro antes del montaje. Desliza la mordaza hasta tocarlo. Lee los milímetros anteriores al cero del nonio y añade 0,05 mm por cada división hasta la raya que mejor coincida. La numeración inferior de la regla está en centímetros.</p>
 <p data-en="&lt;b&gt;2. Atmospheric pressure.&lt;/b&gt; Select ‘Barometer’. Read &lt;i&gt;p&lt;/i&gt;&lt;sub&gt;0&lt;/sub&gt; in hPa where the black hand points to the inner scale. The gold pointer can be moved to mark a reference. Select ‘Barometer’ again to return."><b>2. Presión atmosférica.</b> Pulsa «Barómetro». Lee <i>p</i><sub>0</sub> en la escala interior, en hPa, donde apunta la aguja negra. Puedes arrastrar el índice dorado para marcar una referencia. Pulsa de nuevo para volver.</p>
 <p data-en="&lt;b&gt;3. Amplitude.&lt;/b&gt; Use the magnifier to inspect ‘Cylinder and tube’. Turn the valve until the bottom edge of the cylinder oscillates symmetrically about the slanted vent, between the blue marks. After each adjustment, allow the motion to settle."><b>3. Amplitud.</b> Selecciona «Cilindro y tubo» en la lupa. Regula la válvula hasta que el borde inferior del cilindro oscile de forma simétrica respecto a la ranura oblicua, entre las marcas azules. Espera a que se estabilice tras cada cambio.</p>
+<p class="beamGuide" data-en="Before timing, open ‘Zoom’ → ‘Beam height’ and select ×0.2. The cylinder should break the orange line once near the top of each cycle. Drag the fork vertically to adjust the beam. Select ‘Done’ to return.">Antes de cronometrar, elige «Acercar» → «Altura del haz» y selecciona ×0,2. El cilindro debe cortar la línea naranja una sola vez por ciclo, cerca del punto más alto. Arrastra la horquilla en vertical para ajustar el haz. Pulsa «Listo» para volver.</p>
 <p data-en="&lt;b&gt;4. Period.&lt;/b&gt; In counter mode, ‘Start’ resets both instruments and starts the stopwatch. Press ‘Stop’ when the counter reaches 300. For automatic timing, tick ‘Stop at 300’ before you start. Timing then begins at the next interruption of the beam and spans 300 complete periods."><b>4. Periodo.</b> En modo «Contador», «Empezar» pone a cero los dos aparatos y arranca el cronómetro. Pulsa «Parar» cuando el contador llegue a 300. Para sincronizar la medida, marca antes «Parar en 300». El cronómetro arrancará en el siguiente corte del haz y medirá 300 periodos completos.</p>
 <p data-en="Repeat ten times using the same timing method. The table keeps the last ten complete runs. Find the mean and divide by 300 to obtain the period &lt;i&gt;T&lt;/i&gt;.">Haz diez medidas con el mismo método. La tabla conserva las diez últimas series completas. Calcula la media de <i>t</i><sub>300</sub> y divídela por 300 para obtener el periodo <i>T</i>.</p>
 <h2><span class="lab-met" data-en="Worksheet readings">Medidas de la ficha</span><span class="lab-tfe" data-en="Laboratory readings">Tabla del guion</span></h2>
@@ -321,6 +333,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <details class="instructions"><summary data-en="Instrument controls">Mandos de los aparatos</summary>
 <p data-en="&lt;b&gt;Valve.&lt;/b&gt; Drag the black knob in a circle, use the mouse wheel over it or operate the slider. The − and + buttons allow fine adjustments. Very little air may prevent the cylinder from reaching the beam."><b>Válvula.</b> Gira el mando negro con un arrastre circular o con la rueda del ratón. También puedes usar el deslizador y ajustar con − y +. Con muy poco aire, el cilindro deja de alcanzar el haz.</p>
 <p data-en="&lt;b&gt;Photogate.&lt;/b&gt; The counter advances each time the cylinder breaks the infrared beam. The other modes measure beam interruption time or the duration of one or two cycles. Press SET to clear or rearm. At high speed trust the gate, since the screen cannot show every cycle."><b>Barrera.</b> El contador registra cada corte del haz infrarrojo. Los otros modos miden el tiempo de ocultación del haz o la duración de uno o dos ciclos. SET pone a cero la barrera o la rearma. A cámara rápida fíate de la barrera, porque la pantalla puede saltarse ciclos.</p>
+<p class="beamGuide" data-en="&lt;b&gt;Beam height.&lt;/b&gt; Infrared light is invisible. The orange line helps you align the gate. If the cylinder passes all the way through the beam, it trips the counter on the way up and again on the way down. Raise the fork. If the cylinder falls short, lower the fork or check the air supply. Adjusting the height resets the gate. The table excludes runs with double or missed pulses."><b>Altura del haz.</b> El infrarrojo es invisible. La línea naranja te ayuda a alinear la barrera. Si el cilindro atraviesa por completo el haz, cuenta al subir y al bajar. Sube la horquilla. Si el cilindro no llega, bájala o comprueba el caudal. Al ajustar la altura se rearma la barrera. La tabla descarta las series con cortes dobles o perdidos.</p>
 <p data-en="&lt;b&gt;Stopwatch.&lt;/b&gt; The yellow button starts and stops the watch independently. The grey button resets it when stopped. For the table, use ‘Start’ to reset the counter and watch together and avoid pressing SET during a run."><b>Cronómetro.</b> El botón amarillo arranca y para el reloj de forma independiente. El gris lo pone a cero cuando está parado. Para registrar una serie en la tabla usa «Empezar» y evita pulsar SET durante la medida.</p>
 <p data-en="&lt;b&gt;Calliper.&lt;/b&gt; ‘Fit jaws’ brings the jaw into contact with the cylinder. Remove it and close the jaws to check zero. Enlarge the details with the wheel or pinch gesture. Close the calliper to resume the experiment."><b>Calibre.</b> «Ajustar» lleva la mordaza hasta el cilindro. Puedes retirarlo y cerrar a cero para comprobar la escala. Amplía el detalle con la rueda o dos dedos. Al cerrar el calibre se reanuda el experimento.</p>
 <p data-en="&lt;b&gt;Air and pressure.&lt;/b&gt; The orange control shows the air flow. The pulses travel faster at higher flow. The colour in the flask represents pressure relative to equilibrium. Red indicates compression and blue expansion."><b>Aire y presión.</b> El botón naranja muestra el recorrido del aire. Los pulsos viajan más deprisa cuanto mayor es el caudal. El color del matraz representa la presión respecto al equilibrio. El rojo indica compresión y el azul, expansión.</p>
@@ -330,7 +343,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p class="note"><a target="_blank" rel="noopener" href="https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/04/04368-00/0436800E.PDF" data-en="Gas oscillator · PHYWE 04368.00">Oscilador de gas · PHYWE 04368.00</a><br>INNOVA-FIS-LAB · Universidad Rey Juan Carlos<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
-<script src="lib/meteo/estudio.js?v=4"></script>
+<script src="lib/meteo/estudio.js?v=5"></script>
 <script src="lib/meteo/vidrieria.js"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
@@ -349,7 +362,7 @@ if(flEnglish){
   const el=$('#'+name);el.title=label;el.setAttribute('aria-label',label)
  }
  $('#inspect').setAttribute('aria-label','Zoom in on an instrument');
- const labels={osc:'Cylinder and tube',gate:'Photogate',valve:'Valve',watch:'Stopwatch',globe:'Flask',baro:'Barometer',
+ const labels={osc:'Cylinder and tube',gate:'Photogate',lift:'Beam height',valve:'Valve',watch:'Stopwatch',globe:'Flask',baro:'Barometer',
    pump:'Pump',bottle:'Buffer bottle',dryer:'Cotton filter',home:'Home view'};
  for(const el of $('#inspect').children)el.textContent=labels[el.dataset.view];
  $('#v3').setAttribute('aria-label','Apparatus with pump, buffer bottle, flow valve, cotton filter, gas oscillator, photogate, stopwatch and barometer');
@@ -482,19 +495,36 @@ function seg7(ctx,x,y,caracter,on,off){
 /* ================= cables ================= */
 const cabMat={s:finish(0x9aa3a6,.5),r:finish(0xbe3934,.44),b:finish(0x265fa7,.43),y:finish(0xd9b61f,.46),k:finish(0x26282b,.5),g:finish(0x2a8a43,.45),v:finish(0x7b4aa8,.45)};
 function cable(col){const m=new THREE.Mesh(new THREE.BufferGeometry(),cabMat[col]);m.castShadow=true;m.receiveShadow=true;SC.add(m);return m}
-function cordContact(path,r){const n=86,xyz=[],colors=[],indices=[],p=V3(),t=V3();
+function cordContact(path,r,update=false){const n=86,xyz=[],colors=[],indices=[],p=V3(),t=V3();
  for(let i=0;i<=n;i++){path.getPointAt(i/n,p);path.getTangentAt(i/n,t);const l=Math.hypot(t.x,t.z)||1;
   const a=.20*Math.exp(-Math.max(0,p.y-r)/.009),width=r*(1.65+Math.min(3,p.y/r)*.21);
   for(const j of[-1,0,1]){xyz.push(p.x+j*width*t.z/l,.00011,p.z-j*width*t.x/l);const v=1-a*(1-Math.abs(j));colors.push(v,v,v)}
   if(i<n){const k=i*3;indices.push(k,k+3,k+1,k+3,k+4,k+1,k+1,k+4,k+2,k+4,k+5,k+2)}
  }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);if(update)return g;
  const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,blending:THREE.MultiplyBlending,depthWrite:false,toneMapped:false});const shade=new THREE.Mesh(g,mat);shade.renderOrder=1;SC.add(shade);return shade;
 }
-function setTube(m,path,r){
- m.geometry.dispose();
- m.geometry=new THREE.TubeGeometry(path,Math.max(44,Math.ceil(path.getLength()/(r<.002?.00089:.004))),r,r>.005?20:12,false);
- if(m.userData.rib){SC.remove(m.userData.rib);m.userData.rib.geometry.dispose();m.userData.rib.material.dispose()}m.userData.rib=cordContact(path,r)}
+function setTube(m,path,r,steps=0){
+ const geo=new THREE.TubeGeometry(path,steps||Math.max(44,Math.ceil(path.getLength()/(r<.002?.00089:.004))),r,r>.005?20:12,false);
+ const rib=m.userData.rib;
+ if(steps&&rib&&m.geometry.parameters.tubularSegments===steps){
+  // Conservar los búferes del cable durante un arrastre, también al dibujar por CPU.
+  const reuse=(mesh,source,attrs)=>{
+   for(const name of attrs){
+    const dst=mesh.geometry.attributes[name];
+    dst.array.set(source.attributes[name].array);dst.needsUpdate=true
+   }
+   mesh.geometry.boundingBox=mesh.geometry.boundingSphere=null;
+  };
+  reuse(m,geo,['position','normal']);m.geometry.parameters.path=path;
+  const shade=cordContact(path,r,rib);
+  reuse(rib,shade,['position','color']);
+  return
+ }
+ m.geometry.dispose();m.geometry=geo;
+ if(rib){SC.remove(rib);rib.geometry.dispose();rib.material.dispose()}
+ m.userData.rib=cordContact(path,r)
+}
 /* ================= acabados: relieve fino, brillo desigual y marcas de uso ================= */
 /* Los objetos reales no son perfectos: la pintura tiene piel de naranja, el metal está cepillado y rayado, el plástico tiene grano y todo acumula roces. */
 const FIN=(()=>{
@@ -788,28 +818,67 @@ function makeOscillator(){
  mesa.base(g,0,0,rb);mesa.foot(g,0,0,R*3,R*3,.20);return g}
 
 /* ================= soporte: pie, varilla, nueces y pinza ================= */
-// Las dos varillas se cruzan en planos distintos. Cada alojamiento en C tiene
-// su tornillo y su taco de apriete. El vástago transversal pasa por detrás.
+// Nuez prismática para barras de hasta 13 mm. Dos alojamientos ortogonales
+// en planos distintos, los dos con apoyo en V y palanca acodada. Las caras
+// de la V son tangentes a la barra. El husillo atraviesa un taladro axial.
+const rodOffset=17.5,leverPitch=1.25;
+function screwStock(r){
+ const root=new THREE.Group(),pos=[],idx=[],tau=2*Math.PI;
+ const rings=[[r,0],[r,2.24],[r+.47,2.55]],n=16;
+ // Flancos de una sola hélice. La cresta sigue al tornillo al desenroscar.
+ for(let i=0;i<=Math.floor((23-r)*4/leverPitch);i++)rings.push([r+.6+i*leverPitch/4,3.04,i/4]);
+ rings.push([24.4,2.78],[25,2.78]);
+ for(let i=0;i<rings.length;i++)for(let j=0;j<=n;j++){
+  const [x,a,k]=rings[i],f=k==null?0:Math.abs((k+1.5-j/n)%1-.5);
+  const rad=a-.54*Math.min(1,f*2.15),theta=j*tau/n;
+  pos.push(mm(x),mm(rad*Math.cos(theta)),mm(rad*Math.sin(theta)));
+  if(i&&j){
+   const z=i*(n+1)+j;
+   idx.push(z-n-2,z-n-1,z,z-n-2,z,z-1)
+  }
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ geo.setIndex(idx);geo.computeVertexNormals();
+ root.add(new THREE.Mesh(geo,stainless));
+ const arc=new THREE.TorusGeometry(mm(4),mm(2.78),12,14,Math.PI/2);
+ arc.rotateZ(-Math.PI/2);arc.rotateX(Math.PI/2);
+ const elbow=new THREE.Mesh(arc,chrome);elbow.position.set(mm(25),0,mm(4));root.add(elbow);
+ rod(root,mm(2.78),mm(5.2),chrome,mm(29),0,mm(6.6),'z');
+ const sleeve=turned([[0,7.7],[3.1,7.7],[3.65,7.9],[3.83,8.4],[3.9,25.9],
+  [3.78,26.9],[3.4,27.4],[2.5,27.7],[0,27.7]].map(duoMM),blackPlastic,24);
+ sleeve.rotation.x=Math.PI/2;sleeve.position.x=mm(29);root.add(sleeve);
+ batchHardware(root);
+ return root
+}
 function bossHead(par,x,y){
  const g=new THREE.Group();g.position.set(x,y,0);par.add(g);
- function clamp(r,c,turn){
-  const u=new THREE.Group(),R=r+mm(5.5);
-  u.position.z=c;if(turn)u.rotation.z=Math.PI/2;g.add(u);
-  const a=turn?1:-1; if(a===1)u.rotation.y=Math.PI;
-  const sh=new THREE.Shape();
-  sh.moveTo(-R,-R);sh.lineTo(R,-R);sh.lineTo(R,-r);sh.lineTo(0,-r);
-  sh.absarc(0,0,r,-Math.PI/2,-Math.PI*1.5,true);
-  sh.lineTo(R,r);sh.lineTo(R,R);sh.lineTo(-R,R);sh.closePath();
-  const geo=new THREE.ExtrudeGeometry(sh,{depth:mm(20),bevelSize:mm(.39),bevelThickness:mm(.45),bevelSegments:2,curveSegments:12});
-  geo.translate(0,0,-mm(10));const shell=new THREE.Mesh(geo,castAlloy);shell.rotation.x=-Math.PI/2;u.add(shell);
-  pbox(u,mm(9),mm(18),2*R,mm(1.3),castAlloy,R-mm(3),0,0,mm(.55));
-  rod(u,mm(3.35),mm(18),stainless,R+mm(5),0,0,'x');
-  rod(u,mm(5.4),mm(7),chrome,R+mm(13),0,0,'x');
-  rod(u,mm(1.9),mm(30),stainless,R+mm(13),0,0,'z');
-  for(const s of [-1,1])rod(u,mm(2.4),mm(3),chrome,R+mm(13),0,mm(15*s),'z');
-  batchHardware(u);
+ function clamp(r,turn){
+  const u=new THREE.Group();
+  if(turn){u.position.z=-mm(rodOffset);u.rotation.z=Math.PI/2;u.rotation.y=Math.PI}
+  g.add(u);
+  const sh=new THREE.Shape(),b=.3,jaw=-(r+b)*Math.SQRT2;
+  const front=13.1,back=-rodOffset/2+b,edge=12;
+  // Referencia en el eje de la barra. El bisel sobresale b y lleva el
+  // apoyo hasta la tangencia con el radio r, incluso en la cara opuesta.
+  const path=[[-14.2,back],[edge,back],[edge,-7.2],[jaw+7.2,-7.2],[jaw,0],
+   [jaw+6,6],[jaw+6,front],[-12.5,front],[-14.2,front-1.7]];
+  for(let i=0;i<path.length;i++)sh[i?'lineTo':'moveTo'](...path[i].map(mm));sh.closePath();
+  const body=new THREE.Mesh(molding(sh,mm(25.2),mm(b)),castAlloy);
+  body.rotation.x=Math.PI/2;u.add(body);
+  const end=new THREE.Shape(),hole=new THREE.Path();
+  // Placa atravesada por el husillo. Su eje de extrusión pasa a ser X.
+  const side=[[-front,-10.7],[-front+1.6,-12.3],[-back,-12.3],[-back,12.3],
+    [-front+1.6,12.3],[-front,10.7]];
+  for(let i=0;i<side.length;i++)end[i?'lineTo':'moveTo'](...side[i].map(mm));end.closePath();
+  hole.absarc(0,0,mm(3.35),0,Math.PI*2,true);end.holes.push(hole);
+  const cap=new THREE.Mesh(molding(end,mm(6.6),mm(b)),castAlloy);
+  cap.rotation.y=Math.PI/2;cap.position.x=mm(edge+b+3.3);u.add(cap);
+  const screw=screwStock(r);
+  u.add(screw);batchHardware(u);
+  return screw
  }
- clamp(mm(6.7),0,false);clamp(mm(5.5),-mm(15),true);
+ g.userData.key=clamp(6.4,false);clamp(5,true);
  return g
 }
 function makeStand(){
@@ -818,7 +887,7 @@ function makeStand(){
  rod(g,mm(27),mm(29),greyCast,xr,fy,0,'y',32);
  rod(g,mm(18.2),mm(21),greyCast,xr,mm(45),0,'y',32);
  rod(g,mm(9.2),mm(2.4),brightAlloy,xr,mm(55.8),0,'y',32);
- rod(g,mm(6.4),mm(453),stainless,xr,mm(277),0,'y',36);
+ rod(g,mm(6.4),mm(453),stainless,xr,mm(277),0,'y',40);
  rod(g,mm(6.5),mm(2),brightAlloy,xr,mm(504),0,'y',32);
  rod(g,mm(3.2),mm(20),stainless,xr+mm(22),mm(46),0,'x');
  const knob=knurled(mm(9),mm(11),blackPlastic);knob.rotation.z=-Math.PI/2;knob.position.set(xr+mm(34),mm(46),0);batchHardware(knob);g.add(knob);
@@ -838,7 +907,7 @@ function makeStand(){
  }
  const yc=OG.yNeck-mm(17);
  bossHead(g,xr,yc);
- rod(g,mm(5),xr-mm(25),stainless,(xr+mm(63))/2,yc,-mm(15),'x',24);
+ rod(g,mm(5),xr-mm(25),stainless,(xr+mm(63))/2,yc,-mm(rodOffset),'x',32);
  pbox(g,mm(23),mm(15),mm(32),mm(3),castAlloy,mm(47),yc,-mm(7.5),mm(.8));
  // Mordaza de tres dedos con fundas de corcho. Los dos exteriores apoyan
  // a distinta altura y el husillo transversal une los brazos articulados.
@@ -929,9 +998,9 @@ function makeGate(){
  }
  const bind=rod(g,mm(3.7),mm(11),rubber,mm(146),yb-mm(14),mm(58.5),'y');
  bind.rotation.z=.55;
- rod(g,mm(5),OG.xRod-mm(89)+mm(23),stainless,(OG.xRod+mm(89+23))/2,yb,-mm(15),'x',20);
- bossHead(g,OG.xRod,yb);
- g.userData={cv:cv2,tex,disp,btn,sw,top,cab:V3(mm(148.5),yb-mm(18),mm(58.5))};
+ rod(g,mm(5),OG.xRod-mm(89)+mm(23),stainless,(OG.xRod+mm(89+23))/2,yb,-mm(rodOffset),'x',32);
+ const boss=bossHead(g,OG.xRod,yb);
+ g.userData={boss,key:boss.userData.key,cv:cv2,tex,disp,btn,sw,top,cab:V3(mm(148.5),yb-mm(18),mm(58.5))};
  return opaque(g)
 }
 function drawGate(G,n){
@@ -1157,6 +1226,33 @@ function hose(m,A,dA,B,dB,k,rA,rB){
  cuff(m,0,start,dA,rA);cuff(m,1,end,dB,rB)
 }
 const nets=[mesa.port(SC),mesa.port(SC)];
+// Tramo de 500 mm desde la funda común de las dos bananas hasta la fuente.
+// Al subir la nuez se recoge cable de la mesa. Las tangentes son las de
+// las dos fundas. Resolver la longitud una vez por milímetro y disposición.
+const bends=new Map();
+function dropLead(){
+ const A=wp(GATE,GATE.userData.cab),B=wp(SUP,SUP.userData.out),
+  u=V3(Math.sin(.55),-Math.cos(.55),0).transformDirection(GATE.matrixWorld),v=V3(0,0,-1).transformDirection(SUP.matrixWorld);
+ const dy=gate.mm-55,key=LK+gate.mm;
+ const a=LK==='T'?100:260+.7*Math.min(0,dy);
+ const l=LK==='T'?124-1.25*Math.max(0,dy):LK==='W'?119:106;
+ const C=along(B,v,l).setY(mm(1.8)),H=along(B,v,56).setY(mm(1.8)),path=new THREE.CurvePath();
+ const tail=new THREE.CubicBezierCurve3(H,along(H,v,-23),along(B,v,22),B);
+ const wire=new THREE.CubicBezierCurve3(A,along(A,u,a),C.clone(),C);
+ const aim=mm(500)-C.distanceTo(H)-tail.getLength();
+ if(!bends.has(key)){
+  let lo=0,hi=300;
+  for(let i=0;i<18;i++){
+   const k=(lo+hi)*.5;
+   wire.v2.copy(C).addScaledVector(v,mm(k));wire.updateArcLengths();
+   if(wire.getLength()<aim)lo=k;else hi=k
+  }
+  bends.set(key,(lo+hi)*.5)
+ }
+ wire.v2.copy(C).addScaledVector(v,mm(bends.get(key)));wire.updateArcLengths();
+ path.add(wire);line(path,C,H);path.add(tail);
+ setTube(HS.cg,path,.0022,157)
+}
 function plumb(){
  SC.updateMatrixWorld(true);
  const D=(o,x)=>V3(x,0,0).transformDirection(o.matrixWorld);
@@ -1164,17 +1260,7 @@ function plumb(){
  hose(HS.h2,wp(BOT,BOT.userData.out),D(BOT,1),wp(VAL,VAL.userData.in),D(VAL,-1),31,3.5,3.64);
  hose(HS.h3,wp(VAL,VAL.userData.out),D(VAL,1),wp(DRY,DRY.userData.in),D(DRY,-1),13,3.64,3.4);
  hose(HS.h4,wp(DRY,DRY.userData.out),D(DRY,1),wp(OGL,OGL.userData.inP),OGL.userData.inD.clone().transformDirection(OGL.matrixWorld),0,3.4,3.65);
- // La bajada de la barrera y los dos pasacables de red quedan al otro
- // lado del trípode. El latiguillo de 500 mm descansa sobre el tablero.
- {
-  const A=wp(GATE,GATE.userData.cab),B=wp(SUP,SUP.userData.out),
-   u=V3(Math.sin(.55),-Math.cos(.55),0).transformDirection(GATE.matrixWorld),v=V3(0,0,-1).transformDirection(SUP.matrixWorld);
-  const [a,b,l]={S:[260,106.2,106],W:[260,89.14,119],T:[100,90.84,124]}[LK];
-  const C=along(B,v,l).setY(mm(1.8)),H=along(B,v,56).setY(mm(1.8)),path=new THREE.CurvePath();
-  cubic(path,A,along(A,u,a),along(C,v,b),C);line(path,C,H);
-  cubic(path,H,along(H,v,-23),along(B,v,22),B);
-  setTube(HS.cg,path,.0022)
- }
+ dropLead();
  for(const [lead,part,port,w,h] of [[HS.ac1,PUMP,nets[0],39,102],[HS.ac2,SUP,nets[1],46,143]]){
   const A=wp(part,part.userData.power),at=(x,z,y)=>A.clone().add(ydir(part,mm(x),mm(z))).setY(mm(y));
   const A0=V3(0,0,-1).transformDirection(part.matrixWorld),J=ydir(part,w*1.6,-h).normalize();
@@ -1253,7 +1339,7 @@ function deriv(y,v,p,q,o){
  const Qv=op*2*dp/(P.Rv+Math.sqrt(P.Rv*P.Rv+4*P.Cv*Math.abs(dp)));
  o[0]=v;o[1]=(P.A*dp-P.m*GR-P.c*v)/P.m;o[2]=GAM*p/(P.V*(1+P.drift)+P.A*y)*(q-P.kl*dp-Qv-P.A*v);return Qv}
 const K1=[0,0,0],K2=[0,0,0],K3=[0,0,0],K4=[0,0,0];
-function simStep(h){const O=OS;O.tn-=h;if(O.tn<=0){O.tn=.0125;
+function simStep(h){const O=OS,y0=O.y;O.tn-=h;if(O.tn<=0){O.tn=.0125;
  // Fluctuación lenta y acotada de la compliancia del circuito neumático.
  // Tiempo de correlación 12 s y desviación relativa estacionaria del 0,10 %.
  PH.drift=Math.max(-.003,Math.min(.003,PH.drift*.998959+9.13e-5*(rnd()+rnd()+rnd()-1.5)));
@@ -1261,17 +1347,25 @@ function simStep(h){const O=OS;O.tn-=h;if(O.tn<=0){O.tn=.0125;
  deriv(O.y,O.v,O.p,q,K1);deriv(O.y+.5*h*K1[0],O.v+.5*h*K1[1],O.p+.5*h*K1[2],q,K2);deriv(O.y+.5*h*K2[0],O.v+.5*h*K2[1],O.p+.5*h*K2[2],q,K3);O.Qv=deriv(O.y+h*K3[0],O.v+h*K3[1],O.p+h*K3[2],q,K4);
  O.y+=h*(K1[0]+2*K2[0]+2*K3[0]+K4[0])/6;O.v+=h*(K1[1]+2*K2[1]+2*K3[1]+K4[1])/6;O.p+=h*(K1[2]+2*K2[2]+2*K3[2]+K4[2])/6;O.t+=h;O.q=q;
  if(O.y<YLOW){O.y=YLOW;if(O.v<0)O.v=0}
- const b=O.y>=YB-LB&&O.y<=YB;
- if(b!==O.blk&&!settling)onEdge(b);
+ const z=gate.beam,b=O.y>=z-LB&&O.y<=z;
+ if(b!==O.blk&&!settling){
+  // Interpolar el instante de cruce antes de redondear a las milésimas
+  // de la barrera o a las centésimas del cronómetro. Al subir, la cara
+  // superior tapa el haz y la inferior lo libera. Al bajar es al revés.
+  const up=O.y>y0,edge=b===up?z-LB:z;
+  const fraction=O.y===y0?1:Math.max(0,Math.min(1,(edge-y0)/(O.y-y0)));
+  onEdge(b,O.t-h*(1-fraction),up?1:-1)
+ }
  O.blk=b}
 function simRun(dt){OS.acc+=dt;while(OS.acc>=HSIM){simStep(HSIM);OS.acc-=HSIM}}
 // al abrir (o al volver a la configuración inicial), el cilindro ya está oscilando: se deja correr el modelo hasta que la amplitud se estabiliza, sin contar esas oscilaciones
 function simSettle(){phys();Object.assign(OS,{y:0,v:0,p:PH.peq,acc:0,blk:false});const n0=S.n;settling=true;for(let i=0;i<70000;i++)simStep(HSIM);settling=false;S.n=n0;OS.t=0;BODY.scale.x=BODY.scale.z=LAB.d/11.9}
 const watchT=()=>S.acc+(S.run?OS.t-S.t0:0);
 let settling=false;
-const gate={mode:0, speed:1, assist:false, value:null, start:null, step:0, records:[], hold:false, last:0, incomplete:false};
+const gate={mm:55,beam:YB,direction:0,extra:false,twice:0,mode:0, speed:1, assist:false, value:null, start:null, step:0, records:[], hold:false, last:0, incomplete:false};
 function resetGate(){
  if(S.auto){S.auto=false;watchStop()}
+ gate.direction=0;gate.extra=false;gate.twice=-1;
  S.n=0;S.series=false;gate.incomplete=false;gate.last=OS.t;gate.hold=false;gate.value=gate.start=null;gate.step=0;nShown=-1;mcSync()
 }
 function setMode(mode){
@@ -1279,8 +1373,8 @@ function setMode(mode){
  gate.mode=mode;GATE.userData.sw.position.x=mm(24+mode*4);
  resetGate();mcSync()
 }
-function stopSeries(){
- watchStop();
+function stopSeries(at=OS.t){
+ watchStop(at);
  if(!gate.mode&&!gate.incomplete&&(S.series||S.auto)&&S.n===300&&watchT()>0){
   gate.records.push(Math.floor(watchT()*100+1e-6)/100);
   if(gate.records.length>10)gate.records.shift();
@@ -1288,22 +1382,30 @@ function stopSeries(){
  }
  gate.hold=!!S.auto;S.auto=false;S.series=false;mcSync()
 }
-function onEdge(b){
+function onEdge(b,at,direction){
  if(b){
-  if(S.series&&S.run&&OS.t-gate.last>1.6*PH.T0)gate.incomplete=true;
-  gate.last=OS.t
+  // Dos entradas consecutivas en sentidos opuestos indican que llegó a
+  // pasar el cilindro entero. La barrera real cuenta ambas. No anotar
+  // esa serie de 300 impulsos como si fueran 300 oscilaciones completas.
+  const double=gate.direction&&direction!==gate.direction;
+  if(double)gate.twice=at;
+  if(S.series&&S.run){
+   if(double)gate.extra=true;
+   if(double||at-gate.last>1.6*PH.T0)gate.incomplete=true
+  }
+  gate.direction=direction;gate.last=at
  }
  if(!gate.mode){
   if(!b||gate.hold)return;
-  if(S.auto&&!S.run){S.n=0;watchZero();watchStart();return}
+  if(S.auto&&!S.run){S.n=0;watchZero();watchStart(at);return}
   S.n=(S.n+1)%10000;if(!S.n)S.series=false;
-  if(S.auto&&S.n===300)stopSeries();
+  if(S.auto&&S.n===300)stopSeries(at);
   return
  }
  if(gate.value!==null)return;
- if(gate.start===null){if(b)gate.start=OS.t;return}
+ if(gate.start===null){if(b)gate.start=at;return}
  if(gate.mode===1?(!b):(b&&++gate.step===gate.mode-1)){
-  gate.value=Math.round((OS.t-gate.start)*1000);
+  gate.value=Math.round((at-gate.start)*1000);
  }
 }
 function showRecords(){
@@ -1313,8 +1415,8 @@ function showRecords(){
 }
 
 
-function watchStart(){if(S.run)return;S.t0=OS.t;S.run=true}
-function watchStop(){if(!S.run)return;S.acc+=OS.t-S.t0;S.run=false}
+function watchStart(at=OS.t){if(S.run)return;S.t0=at;S.run=true}
+function watchStop(at=OS.t){if(!S.run)return;S.acc+=at-S.t0;S.run=false}
 function watchZero(){S.acc=0;S.t0=OS.t}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
@@ -1377,7 +1479,12 @@ function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(T
  const k0=LK==='T'||free?'':LK,D={};for(const k of['W','S']){applyLayout(k);D[k]=fitV0().dist}
  const best=D.S<D.W?'S':'W',k=k0&&D[k0]<=D[best]*1.03?k0:best;if(LK!==k)applyLayout(k)}
 // Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), el montaje se recoloca para aprovecharla; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
-let touched=false,ASP0=1;new ResizeObserver(()=>{size();insLayout();const w=box.clientWidth,h=box.clientHeight;if(w>50&&h>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;pickLayout()}else if(!touched&&Math.abs(w/h/ASP0-1)>.04)pickLayout()}if(!touched&&CAM.aspect)camReset()}).observe(box);
+let touched=false,ASP0=1;new ResizeObserver(()=>{size();insLayout();const w=box.clientWidth,h=box.clientHeight;if(w>50&&h>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;pickLayout()}else if(!touched&&Math.abs(w/h/ASP0-1)>.04)pickLayout()}if(!touched&&CAM.aspect)camReset();
+ if(aligning&&w>50&&h>50){
+  const v=detailView('lift');fly=null;touched=true;
+  TG.copy(v.p);az=v.a;el=v.e;dist=v.d
+ }
+}).observe(box);
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=Math.max(-1.4,Math.min(1.4,TG.x));TG.y=Math.max(-.2,Math.min(.8,TG.y));TG.z=Math.max(-1.3,Math.min(.9,TG.z));invalidate()}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
@@ -1469,11 +1576,14 @@ let mode=null,down=null,controlDown=false;const PTR=new Map();let pd0=0,pm0=null
 const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
 box.addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('pointerdown',e=>{fly=null;box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
- if(PTR.size>=2){mode='pinch';touched=true;pd0=pdist();pm0=pmid();return}
+ if(PTR.size>=2){keyState.held=false;mode='pinch';touched=true;pd0=pdist();pm0=pmid();return}
  down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k;
  controlDown=['grst','gmode','wss','wrs','valve'].includes(k);
- if(e.button===0&&!e.shiftKey&&(k==='gmode'||(!k&&gateAt(e)>=0))){
+ if(e.button===0&&!e.shiftKey&&(k==='gmode'||(!k&&!aligning&&gateAt(e)>=0))){
   controlDown=true;down.k='gmode';mode='selector';box.classList.add('dragging');return
+ }
+ if(aligning&&e.button===0&&!e.shiftKey&&k!=='grst'){
+  const grip=hitClamp();if(grip&&startSlide(grip))return
  }
  if(k==='baro'&&e.button===0&&!e.shiftKey&&dist<.95&&h.object!==BAR){
   const center=BAR.userData.head.worldToLocal(h.point.clone());
@@ -1489,12 +1599,13 @@ box.addEventListener('pointermove',e=>{
  if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=Math.max(.03,Math.min(6,dist*pd0/d1));zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
  if(!down){hover(e);return}
  const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>5)down.moved=true;
+ if(mode==='lift'){if(down.moved)slideGate(e);return}
  if(mode==='selector'){if(down.moved)slideMode(gateAt(e,true));return}
  if(mode==='index'){if(down.moved)turnIndex(e);return}
  if(mode==='knob'){const c=knobScr(),qx=e.clientX-c[0],qy=e.clientY-c[1];if(Math.hypot(qx,qy)>7){const a=Math.atan2(qy,qx),d=((a-down.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;down.a=a;setValve(S.u-d/(3*Math.PI))}return}
  if(mode==='orbit'){az-=(e.clientX-(down.px??down.x))*.008;el=Math.max(.03,Math.min(1.45,el+(e.clientY-(down.py??down.y))*.006));down.px=e.clientX;down.py=e.clientY}
  else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
-function endPtr(e){PTR.delete(e.pointerId);if(!PTR.size){resolution.stop();box.classList.remove('dragging')}if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
+function endPtr(e){if(mode==='lift')keyState.held=false;PTR.delete(e.pointerId);if(!PTR.size){resolution.stop();box.classList.remove('dragging')}if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
  if(down&&!down.moved&&down.k&&e.type==='pointerup')act(down.k);
  mode=null;down=null;box.classList.remove('dragging')}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
@@ -1506,11 +1617,11 @@ box.addEventListener('dblclick',e=>{if(controlDown)return;setRay(e);const hs=ray
  const k=h.object.userData.k;if(k==='valve'||k==='grst'||k==='gmode'||k==='wss'||k==='wrs')return;
  if(k==='baro'){inspect('baro');return}
  for(const [obj,key] of [[GATE,'gate'],[SWT,'watch'],[DRY,'dryer'],[BOT,'bottle'],[PUMP,'pump'],[VAL,'valve']]){
-  if(obj.getObjectById(h.object.id)){inspect(key);return}
+  if(obj.getObjectById(h.object.id)){inspect(aligning&&obj===GATE?'lift':key);return}
  }
  if(k==='osc'){inspect(h.point.y<OG.yVent-mm(77)?'globe':'osc');return}
  zoomTo('pt',h.point,Math.max(.3,dist*.5))});
-function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('ptr',k==='grst'||k==='gmode'||k==='wss'||k==='wrs'||!k&&gateAt(e)>=0);box.classList.toggle('grab',k==='valve'||k==='baro'&&dist<.95)}
+function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('ptr',k==='grst'||k==='gmode'||k==='wss'||k==='wrs'||!k&&!aligning&&gateAt(e)>=0);box.classList.toggle('grab',k==='valve'||k==='baro'&&dist<.95||!!hitClamp())}
 // Tamaño del campo de visión en el plano del instrumento. Al desplazar
 // el eje óptico sin inclinar el aparato, las escalas se leen sin paralaje.
 function instrumentFrame(p,width,height,a,e){
@@ -1542,6 +1653,106 @@ function instrumentFrame(p,width,height,a,e){
  cell(edge,top,W-edge,H-edge,0);
  return view||{p,d:Math.max(.32,.33/CAM.aspect),a,e}
 }
+// El haz de infrarrojos es invisible en el laboratorio. Solo se muestra
+// como ayuda de alineación. El emisor está en el brazo de la pantalla.
+let aligning=false,infra=null,blockedBefore=false;
+function infrared(show){
+ if(!show){if(infra)infra.visible=false;return}
+ if(!infra){
+  infra=new THREE.Group();
+  infra.position.set(0,OG.yBeam,mm(32.8));
+  for(const [r,color,opacity] of [[.42,0xffcb61,1],[1.3,0xff8024,.23]]){
+   const geo=new THREE.CylinderGeometry(mm(r),mm(r),1,10);
+   geo.rotateX(-Math.PI/2);geo.translate(0,0,-.5);
+   const mat=new THREE.MeshBasicMaterial({color:new THREE.Color(color).convertSRGBToLinear(),
+    transparent:true,depthWrite:false,toneMapped:false,opacity});
+   const line=new THREE.Mesh(geo,mat);
+   line.renderOrder=10;line.userData={noFit:true,aug:true,noFilm:true};
+   infra.add(line)
+  }
+  GATE.add(infra)
+ }
+ infra.visible=true;
+ infra.scale.z=mm(OS.blk?32.8-LAB.d/2:65.6)
+}
+// La maneta aprieta la barra vertical. La segunda queda fija sobre el
+// vástago transversal. Un cuarto de vuelta libera 0,3125 mm en el eje X.
+const keyState={value:0,target:0,held:false,start:0,at:0,until:0};
+function rotateKey(q){
+ const key=GATE.userData.key;
+ if(keyState.value===q)return;
+ keyState.value=q;
+ key.rotation.x=q*Math.PI*.5;key.position.x=mm(q*leverPitch/4);
+ R3.shadowMap.needsUpdate=true
+}
+function loosen(held,full=false){
+ if(!R3||!aligning||S.run||S.auto)return;
+ const s=keyState;
+ s.held=held;s.until=performance.now()+140;
+ if(full)rotateKey(1);
+ if(!s.target){s.target=1;s.start=s.value;s.at=performance.now()}
+}
+function grip(now){
+ const s=keyState;
+ if(s.target&&!s.held&&now>s.until){
+  s.target=0;s.start=s.value;s.at=now
+ }
+ if(s.value!==s.target){
+  const u=Math.min(1,Math.max(0,(now-s.at)/148));
+  rotateKey(s.start+(s.target-s.start)*ease(u))
+ }
+}
+function setAlignment(active){
+ if(active===aligning||!R3)return;
+ aligning=active;
+ const names=active?[flText('Altura','Height'),flText('Bajar la barrera','Lower gate'),flText('Subir la barrera','Raise gate')]:
+   [flText('Válvula','Valve'),flText('Cerrar un paso','Close by one step'),flText('Abrir un paso','Open by one step')];
+ const buttons=flowSlider.querySelectorAll('button');
+ buttons.forEach((b,i)=>b.setAttribute('aria-label',names[i+1]));
+ flowSlider.querySelector('span').textContent=names[0];
+ flowInput.setAttribute('aria-label',active?flText('Altura de la barrera','Gate height'):names[0]);
+ Object.assign(flowInput,active?{min:-5,max:79,step:1}:{min:0,max:1,step:.001});
+ flowInput.value=active?gate.mm:S.u;
+ if(!active)flowInput.removeAttribute('aria-valuetext');
+ bb.textContent=active?flText('Listo','Done'):flText('Barómetro','Barometer');
+ bb.setAttribute('aria-label',active?flText('Terminar el ajuste de altura','Finish adjusting the gate'):
+   flText('Acercar el barómetro o volver a la vista anterior','Zoom in on the barometer or go back'));
+ mcBox.classList.toggle('aligning',active);
+ assist.parentElement.hidden=active;
+ beamStatus.hidden=!active;
+ if(!active){keyState.held=false;keyState.until=0}
+ infrared(active);mcSync();invalidate()
+}
+function checkLight(){
+ const wait=S.run||S.auto;
+ const missing=OS.t-gate.last>1;
+ const twice=gate.twice>=0&&OS.t-gate.twice<.82;
+ const status=wait?flText('En marcha','Timing'):twice?flText('Doble corte','Double pulse'):
+  missing?flText('Sin cortes','No pulses'):flText('Haz IR','IR beam');
+ if(beamStatus.textContent!==status)beamStatus.textContent=status;
+ beamStatus.classList.toggle('warn',!wait&&(twice||missing));
+}
+function updateKnob(v){
+ if(aligning){
+  loosen(keyState.held,true);setHeight(v);mcSync()
+ }else setValve(v)
+}
+function hitClamp(){
+ if(!aligning||S.run||S.auto)return null;
+ return ray.intersectObjects(GATE.children,true).find(h=>!h.object.userData.aug&&!h.object.material.transparent)
+}
+function startSlide(h){
+ const n=CAM.position.clone().sub(h.point).setY(0);
+ if(n.lengthSq()<.00001)return false;
+ down.plane=new THREE.Plane().setFromNormalAndCoplanarPoint(n.normalize(),h.point);
+ down.level=h.point.y;down.mm=gate.mm;
+ mode='lift';loosen(true);box.classList.add('dragging');return true
+}
+function slideGate(e){
+ setRay(e);
+ const p=ray.ray.intersectPlane(down.plane,V3());
+ if(p)updateKnob(down.mm+(p.y-down.level)/mm(1))
+}
 function detailView(k){
  function look(o,x,y,z,w,h,a,e){
   return instrumentFrame(o.localToWorld(V3(mm(x),mm(y),mm(z))),w,h,a,e)
@@ -1551,6 +1762,7 @@ function detailView(k){
   const face=BAR.userData.head,n=V3(0,0,1).transformDirection(face.matrixWorld);
   return look(face,0,0,4,114,114,Math.atan2(n.x,n.z),Math.asin(n.y))
  }
+ case 'lift':return look(OGL,0,292,0,196,200,-.225,.088);
  case 'gate':return look(GATE,36,341,0,184,147,PHI+Math.PI/2,1.34);
  case 'osc':return look(OGL,0,282,0,72,194,-.29,.065);
  case 'globe':return look(OGL,0,104,0,202,240,.12,.17);
@@ -1564,7 +1776,13 @@ function detailView(k){
 function inspect(key){
  if(key==='home'){$('#vwBtn').click();return}
  if(flat){flat.aim(key);return}
+ const leave=aligning&&key==='lift';
+ setAlignment(key==='lift'&&!leave);
+ if(leave&&zb?.key!=='lift'){$('#vwBtn').click();return}
  const v=detailView(key);
+ if(leave&&zb?.key==='lift'){
+  const p=zb.prev;zb=null;flyTo(p.tg,p.dist,p.az,p.el);touched=p.touched;return
+ }
  if(v)zoomTo(key,v.p,v.d,v.a,v.e)
 }
 const baroFocus=()=>inspect('baro');
@@ -1619,13 +1837,17 @@ function renderLab(){
    regions.push([(x-r)*1000,Math.min(lastY,BODY.position.y)*1000,(z-r)*1000,
     (x+r)*1000,(Math.max(lastY,BODY.position.y)+OG.LBody)*1000,(z+r)*1000])
   }
+  if(aligning&&blockedBefore!==OS.blk){
+   const {x,z}=OSC.position,y=OG.yBeam+GATE.position.y,r=mm(34);
+   regions.push([(x-r)*1000,(y-.002)*1000,(z-r)*1000,(x+r)*1000,(y+.002)*1000,(z+r)*1000])
+  }
   if(INS[0].c._dirty)regions.push(GATE.userData.disp);
   if(regions.length)mesa.renderArea(R3,CAM,SC,W,H,regions);
   // El cronómetro está al otro extremo de la mesa. Su ventana cambia
   // a centésimas y puede actualizarse sin repintar el matraz de vidrio.
   if(INS[1].c._dirty)mesa.renderArea(R3,CAM,SC,W,H,[SWT.userData.lcd]);
  }
- lastY=BODY.position.y
+ lastY=BODY.position.y;blockedBefore=OS.blk
 }
 let measuring=false,frame=0,tPrev=0,nShown=-1,bShown=null,wShown=-1;
 function invalidate(){staticDirty=true;if(!measuring&&!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
@@ -1633,10 +1855,13 @@ function loop(now){frame=0;if(measuring||document.hidden)return;const dt=Math.ma
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null}
  const passed=dt*gate.speed;simRun(passed);BODY.position.y=OG.yVent+OS.y*KS;
  const missing=(S.auto||S.series||gate.mode&&gate.value===null)&&OS.t-gate.last>2;
- if(missing||gate.incomplete){
-  if(beamHint.hidden||beamHint.dataset.note!==String(missing)){
-   beamHint.textContent=missing?noPulse:badPulse;
-   beamHint.dataset.note=String(missing);beamHint.hidden=false
+ grip(now);
+ if(aligning){infrared(true);checkLight()}
+ if((missing||gate.incomplete)&&(!aligning||S.auto||S.run)){
+  const note=missing?noPulse:gate.extra?extraPulse:badPulse;
+  if(beamHint.hidden||beamHint.textContent!==note){
+   beamHint.textContent=note;
+   beamHint.hidden=false
   }
  }else if(!beamHint.hidden)beamHint.hidden=true;
  if(S.n!==nShown||gate.value!==bShown){nShown=S.n;bShown=gate.value;drawGate(GATE,S.n);INS[0].c._dirty=true}
@@ -1670,6 +1895,23 @@ function augStep(dt){if(AUG.on&&!AUG.ok)buildAug();if(!AUG.ok)return;const show=
 function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);augStep(0)}
 
 /* ================= interfaz ================= */
+// Coordenada de la barrera respecto al centro de la ranura. La pieza
+// metálica, la horquilla y los terminales suben como un único conjunto.
+function setHeight(value,restore=false){
+ if(!R3||!Number.isFinite(value)||(!restore&&(S.auto||S.run)))return;
+ const y=Math.min(79,Math.max(-5,Math.round(value)));
+ if(y===gate.mm)return;
+ gate.mm=y;gate.beam=y/1000;LAB.height=y;
+ GATE.position.y=mm(y-55);
+ GATE.updateWorldMatrix(true,true);dropLead();
+ OS.blk=OS.y>=gate.beam-LB&&OS.y<=gate.beam;
+ // Se rearma justo al fijar la altura, sin contar como oscilación el
+ // paso del haz sobre el cilindro producido por mover la propia horquilla.
+ if(!restore)resetGate();
+ DESK.pts=null;DESK.res=null;
+ R3.shadowMap.needsUpdate=true;
+ invalidate()
+}
 function setValve(u){u=Math.max(0,Math.min(1,u));if(u===S.u)return;S.u=u;KNOB.rotation.y=u*3*Math.PI;mcSync()}
 function setBaro(){
  const v=LAB.p0<94000?900:940;
@@ -1684,13 +1926,13 @@ function setBaro(){
 function rememberBaro(angle){
  LAB.index=angle;BAR.userData.index.rotation.z=angle
 }
-function applyState(){KNOB.rotation.y=S.u*3*Math.PI;simSettle();nShown=-1;wShown=-1;setBaro();mcSync();invalidate()}
+function applyState(){setHeight(LAB.height??55,true);KNOB.rotation.y=S.u*3*Math.PI;simSettle();gate.direction=0;gate.twice=-1;gate.last=0;nShown=-1;wShown=-1;setBaro();mcSync();invalidate()}
 $('#augBtn').onclick=()=>setAug(!AUG.on);
-$('#vwBtn').onclick=()=>{if(flat){flat.reset();return}if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false}; // si la ventana ha cambiado de forma con la vista movida a mano, la vista inicial vuelve con la disposición que mejor la aprovecha
+$('#vwBtn').onclick=()=>{setAlignment(false);if(flat){flat.reset();return}if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false}; // si la ventana ha cambiado de forma con la vista movida a mano, la vista inicial vuelve con la disposición que mejor la aprovecha
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
-$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();delete LAB.index;MEAS.reset();resetControls();applyState();setAug(false)};
+$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();delete LAB.index;delete LAB.height;MEAS.reset();resetControls();applyState();setAug(false)};
 try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
 // Medida antes del montaje. En esta vista se interrumpen juntos
 // el movimiento del cilindro, el cronómetro y el contador.
@@ -1727,15 +1969,18 @@ flowSlider.innerHTML=`<div class="msl"><span>${flText('Válvula','Valve')}</span
  <input type="range" min="0" max="1" step="0.001" aria-label="${flText('Válvula','Valve')}">
  <button type="button" class="mst" aria-label="${flText('Abrir un paso','Open by one step')}">+</button></div>`;
 const flowInput=flowSlider.querySelector('input');
-flowSlider.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>setValve(S.u+(i?.005:-.005)));
-flowInput.oninput=()=>setValve(+flowInput.value);
+flowSlider.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>updateKnob(aligning?gate.mm+(i?1:-1):S.u+(i?.005:-.005)));
+flowInput.onpointerdown=()=>loosen(true);
+for(const type of ['pointerup','pointercancel','lostpointercapture','blur'])flowInput.addEventListener(type,()=>{keyState.held=false});
+flowInput.oninput=()=>updateKnob(+flowInput.value);
 const goRow=mcRow('mrow acts');
 goRow.innerHTML=`<div class="msel"><button class="mmbtn go" type="button"></button></div>
  <div class="msel"><button class="mmbtn" type="button" aria-label="${flText('Acercar el barómetro o volver a la vista anterior','Zoom in on the barometer or go back')}">${flText('Barómetro','Barometer')}</button></div>`;
 const [go,bb]=goRow.querySelectorAll('button');
-bb.onclick=baroFocus;
+bb.onclick=()=>aligning?inspect('lift'):baroFocus();
 go.onclick=()=>{
  if(S.run||S.auto)stopSeries();
+ else if(aligning)updateKnob(55);
  else if(gate.mode)resetGate();
  else{
   setMode(0);watchZero();S.series=true;gate.last=OS.t;
@@ -1755,22 +2000,33 @@ mcRow('gateRow').innerHTML=`<label><input id="auto300" type="checkbox">${flText(
 const beamHint=document.createElement('span');
 beamHint.className='beamHint';beamHint.setAttribute('role','status');
 const badPulse=flText('Faltan ciclos. Repite la serie con el flujo estable.','Missed cycles. Repeat the run with steady flow.');
-const noPulse=flText('El cilindro no corta el haz. Ajusta la válvula.','The cylinder is missing the beam. Adjust the valve.');
+const extraPulse=flText('Doble cuenta. Sube la barrera y repite la serie.','Double counts. Raise the gate and repeat the run.');
+const noPulse=flText('Sin cortes. Revisa la válvula y la altura del haz.','No pulses. Check the valve and the beam height.');
 beamHint.hidden=true;box.appendChild(beamHint);
 const assist=$('#auto300'),speed=$('#ritmo'),modeChoice=$('#modo');
+const beamStatus=document.createElement('output');
+beamStatus.id='beamStatus';beamStatus.hidden=true;
+speed.parentElement.insertBefore(beamStatus,speed);
 modeChoice.onchange=()=>setMode(modeChoice.selectedIndex);
 $('#gset').onclick=()=>act('grst');
 speed.onchange=()=>gate.speed=+speed.value;
 assist.onchange=()=>{gate.assist=assist.checked;if(gate.assist)setMode(0);else if(gate.hold)resetGate()};
 function mcSync(){
- if(Math.abs(+flowInput.value-S.u)>.00051)flowInput.value=S.u;
- const action=S.run||S.auto?1:gate.mode?2:0;
+ if(aligning){
+  if(+flowInput.value!==gate.mm)flowInput.value=gate.mm;
+  flowInput.setAttribute('aria-valuetext',flText('Altura del haz respecto a la ranura','Beam height relative to the vent')+' '+gate.mm+' mm');
+  checkLight()
+ }else if(Math.abs(+flowInput.value-S.u)>.00051)flowInput.value=S.u;
+ const lock=!!(aligning&&(S.run||S.auto));
+ flowInput.disabled=lock;
+ flowSlider.querySelectorAll('button').forEach(b=>b.disabled=lock);
+ const action=S.run||S.auto?1:aligning?3:gate.mode?2:0;
  if(go._r!==action){
   go._r=action;
   const symbol=action===1?'<rect x="1" y="1" width="8" height="8" rx="1.2"/>':'<path d="M1 .8v9.4l8.2-4.7z"/>';
-  const label=action===1?flText('Parar','Stop'):action===2?flText('Medir','Measure'):flText('Empezar','Start');
-  go.innerHTML=`<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true">${symbol}</svg><span>${label}</span>`;
-  go.setAttribute('aria-label',action===1?flText('Parar el cronómetro','Stop the stopwatch'):
+  const label=action===3?flText('Altura inicial','Reset height'):action===1?flText('Parar','Stop'):action===2?flText('Medir','Measure'):flText('Empezar','Start');
+  go.innerHTML=action===3?label:`<svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true">${symbol}</svg><span>${label}</span>`;
+  go.setAttribute('aria-label',action===3?label:action===1?flText('Parar el cronómetro','Stop the stopwatch'):
     action===2?flText('Medir desde el próximo corte del haz','Time from the next beam interruption'):
     flText('Poner a cero el contador y arrancar el cronómetro','Reset the counter and start the stopwatch'))
  }
@@ -1794,7 +2050,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 addEventListener('resize',guideButton);guideButton();
-function resetControls(){gate.records=[];gate.assist=false;gate.speed=1;setMode(0);showRecords()}
+function resetControls(){setAlignment(false);gate.records=[];gate.assist=false;gate.speed=1;setMode(0);showRecords()}
 $('#guardar').onclick=()=>{
  const link=document.createElement('a'),raw=flText('Medida;t300_s','Run,t300_s')+'\r\n'+gate.records.map((t,i)=>(i+1)+flText(';',',')+t.toFixed(2).replace('.',flText(',','.'))).join('\r\n');
  link.href=URL.createObjectURL(new Blob(['\ufeff',raw],{type:'text/csv;charset=utf-8'}));
@@ -1804,12 +2060,14 @@ showRecords();
 
 
 if(!R3){
+ $('[data-view="lift"]').remove();
+ document.querySelectorAll('.beamGuide').forEach(e=>e.remove());
  flat=MeteoFlFlat({cv,box,mm,by:$,gate,AUG,OS,OG,SC,BAR,BOT,VAL,OGL,SWT,GATE,DRY,PUMP,HS,
   valve:setValve,act,watchT,gateTrack,slideMode,index:rememberBaro,tall:()=>TALL,ph:()=>PH,state:()=>S});
  $('#cameraGuide').textContent=flText('Sin WebGL se conservan el movimiento y las medidas. Acércate con la lupa, la rueda o dos dedos. Puedes arrastrar la vista ampliada. Con doble clic vuelves a la vista inicial.','Without WebGL, the instruments still move and measure. Use the magnifier, wheel or pinch to zoom. Drag to pan and double-click to return to the initial view.');
 }
 phys();TALL=TALL0();applyLayout(TALL?'T':'S');size();applyState();deskReady();sesIni();
-window.__fl={flat,gate,resetGate,setMode,R3,CAM,LAYS,applyLayout,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset()},AUG,setAug,SC,OSC,OGL,SG,GATE,SWT,BAR,PUMP,BOT,VAL,DRY,SUP,HS,MEAS,INS:insDiv,S:()=>S,OS,PH:()=>PH,LAB:()=>LAB,DCAL,setValve,act,baroFocus,inspect,watchT,simStep,simRun,LK:()=>LK,TALL:()=>TALL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true},flyTo,
+window.__fl={flat,gate,setHeight,resetGate,setMode,R3,CAM,LAYS,applyLayout,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset()},AUG,setAug,SC,OSC,OGL,SG,GATE,SWT,BAR,PUMP,BOT,VAL,DRY,SUP,HS,MEAS,INS:insDiv,S:()=>S,OS,PH:()=>PH,LAB:()=>LAB,DCAL,setValve,act,baroFocus,inspect,watchT,simStep,simRun,LK:()=>LK,TALL:()=>TALL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true},flyTo,
  scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}};
 }
 async function arrancar(){
