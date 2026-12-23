@@ -231,7 +231,7 @@ html,body{overflow:hidden}
  color:inherit;border:0;border-radius:6px;padding:5px 9px;text-align:left
 }
 #inspect button:is(:hover,:focus-visible){background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
-#inspect button:last-child{color:var(--navy);font-weight:650}
+#inspect button:is([data-view="home"],[data-view="sheet"]){color:var(--navy);font-weight:650}
 @media(min-width:821px) and (max-width:1070px) and (min-height:521px){
  #apBtn span,#vwBtn span,#augBtn svg{display:none}
  .vback{display:block}
@@ -307,14 +307,17 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <button type="button" data-view="pump">Bomba</button>
 <button type="button" data-view="bottle">Frasco</button>
 <button type="button" data-view="dryer">Tubo con algodón</button>
+<button type="button" data-view="sheet">Montaje de la ficha</button>
 <button type="button" data-view="home">Vista inicial</button>
 </nav>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2 data-en="Flammersfeld oscillator">Oscilador de Flammersfeld</h2>
 <p data-en="Use the period of a cylinder oscillating on a cushion of air to find the heat capacity ratio &lt;i&gt;γ&lt;/i&gt; of air and the number of active molecular degrees of freedom &lt;i&gt;ν&lt;/i&gt;.">Mide el periodo de un cilindro que oscila sobre el aire de un matraz. Con él podrás determinar el coeficiente adiabático <i>γ</i> del aire y el número de grados de libertad activos <i>ν</i> de sus moléculas.</p>
+<p class="sheetGuide" data-en="Choose ‘Zoom’ → ‘Worksheet setup’ to trace the air flow from left to right as in Fig. 1. ‘Home’ returns to the compact setup.">En «Acercar» elige «Montaje de la ficha» para seguir el aire de izquierda a derecha como en la figura 1. «Vista inicial» devuelve la disposición compacta.</p>
 <h2 data-en="Taking measurements">Cómo medir</h2>
 <p data-en="&lt;b&gt;1. Diameter.&lt;/b&gt; Use ‘Measure &lt;i&gt;d&lt;/i&gt;’ to examine the cylinder before assembly. Slide the moving jaw up to the cylinder. Read the millimetres up to the vernier zero, then count the 0.05 mm divisions to the line that best matches the main scale. The lower scale is labelled in centimetres."><b>1. Diámetro.</b> Pulsa «Medir <i>d</i>» para ver el cilindro antes del montaje. Desliza la mordaza hasta tocarlo. Lee los milímetros anteriores al cero del nonio y añade 0,05 mm por cada división hasta la raya que mejor coincida. La numeración inferior de la regla está en centímetros.</p>
+<p class="note" data-en="The simulation starts with air already flowing. In the lab, insert the cylinder only after establishing air flow. Lightly cover the tube opening until the amplitude is steady to prevent the cylinder from being ejected.">Aquí el aire ya circula. En el laboratorio, introduce el cilindro solo después de establecer el flujo de aire. Cubre suavemente la boca del tubo hasta que se estabilice la amplitud para evitar que salga despedido.</p>
 <p data-en="&lt;b&gt;2. Atmospheric pressure.&lt;/b&gt; Select ‘Barometer’. Read &lt;i&gt;p&lt;/i&gt;&lt;sub&gt;0&lt;/sub&gt; in hPa where the black hand points to the inner scale. The gold pointer can be moved to mark a reference. Select ‘Barometer’ again to return."><b>2. Presión atmosférica.</b> Pulsa «Barómetro». Lee <i>p</i><sub>0</sub> en la escala interior, en hPa, donde apunta la aguja negra. Puedes arrastrar el índice dorado para marcar una referencia. Pulsa de nuevo para volver.</p>
 <p data-en="&lt;b&gt;3. Amplitude.&lt;/b&gt; Use the magnifier to inspect ‘Cylinder and tube’. Turn the valve until the bottom edge of the cylinder oscillates symmetrically about the slanted vent, between the blue marks. After each adjustment, allow the motion to settle."><b>3. Amplitud.</b> Selecciona «Cilindro y tubo» en la lupa. Regula la válvula hasta que el borde inferior del cilindro oscile de forma simétrica respecto a la ranura oblicua, entre las marcas azules. Espera a que se estabilice tras cada cambio.</p>
 <p class="beamGuide" data-en="Before timing, open ‘Zoom’ → ‘Beam height’ and select ×0.2. The cylinder should break the orange line once near the top of each cycle. Drag the fork vertically to adjust the beam. Select ‘Done’ to return.">Antes de cronometrar, elige «Acercar» → «Altura del haz» y selecciona ×0,2. El cilindro debe cortar la línea naranja una sola vez por ciclo, cerca del punto más alto. Arrastra la horquilla en vertical para ajustar el haz. Pulsa «Listo» para volver.</p>
@@ -348,7 +351,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
 <script src="lib/meteo/motor.js"></script>
 <script src="lib/meteo/estudio.js?v=12"></script>
-<script src="lib/meteo/vidrieria.js?v=2"></script>
+<script src="lib/meteo/vidrieria.js?v=3"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
 if(flEnglish){
@@ -367,7 +370,7 @@ if(flEnglish){
  }
  $('#inspect').setAttribute('aria-label','Zoom in on an instrument');
  const labels={osc:'Cylinder and tube',gate:'Photogate',lift:'Beam height',valve:'Valve',watch:'Stopwatch',globe:'Flask',baro:'Barometer',
-   pump:'Pump',bottle:'Buffer bottle',dryer:'Cotton filter',home:'Home view'};
+   pump:'Pump',bottle:'Buffer bottle',dryer:'Cotton filter',sheet:'Worksheet setup',home:'Home view'};
  for(const el of $('#inspect').children)el.textContent=labels[el.dataset.view];
  $('#v3').setAttribute('aria-label','Apparatus with pump, buffer bottle, flow valve, cotton filter, gas oscillator, photogate, stopwatch and barometer');
  $('#dlg p').textContent='Reset the experiment and clear the recorded runs?';
@@ -680,9 +683,9 @@ function makeBottle(){
  const tp=new THREE.Group();g.add(tp);
  tp.add(stop([[3.5,184],[12.9,184],[13.7,185],[14.5,200],[15.95,210.1],[15.6,210.5],[3.5,210.5],[3.5,184]]));
  const yb=yt+mm(52),xe=-mm(70);
- const bend=[V3(0,mm(143),0),V3(0,yt+mm(20),0),V3(0,yb-mm(14),0),V3(-mm(4),yb-mm(4),0),V3(-mm(14),yb,0),V3(xe*.6,yb,0),V3(xe,yb,0)];
- for(const i of [false,true])tp.add(glassObj(pathTube(bend,mm(i?2.45:3.5),48,18),
-  i?{a0:.02,a1:.32,ro:4,spec:.32}:{a0:.08,a1:.63,ro:6}));
+ // Tramos rectos hasta la manguera y el tapón, unidos por un arco de 14 mm.
+ for(const i of [false,true])tp.add(glassObj(MeteoGlass.elbow(THREE,mm(i?2.45:3.5),mm(143),yb,xe,mm(14)),
+  i?{a0:.036,a1:.32,ro:4,spec:.42,blown:true}:{a0:.122,a1:.74,ro:6,color:0xa3bdc0,pw:2.22,spec:1.26,blown:true}));
  const edge=glassObj(lathe([[2.45,143],[2.5,142.8],[3.35,142.8],[3.5,143]].map(duoMM),24),{a0:.19,a1:.68,ro:6});
  tp.add(edge);
  g.userData.top=tp;g.userData.in=V3(xe,yb,0);
@@ -800,7 +803,7 @@ function makeOscillator(){
  inline([[2.45,.3],[2.65,0],[3.38,0],[3.6,.33],[3.6,tE-18],
   [4.1,tE-17.5],[4.1,tE-15.6],[3.6,tE-15],[3.6,tE-13],
   [4.35,tE-12],[3.6,tE-9],[3.6,tE-7],[4.35,tE-6],[3.6,tE-.3],[3.28,tE],[2.58,tE],[2.45,tE-.23],[2.45,.3]].map(duoMM),
-  {a0:.086,a1:.57,ro:4,color:0xbfc6bf,spec:1.26,blown:true});
+  {a0:.122,a1:.74,ro:4,color:0xadc2c0,pw:2.22,spec:1.26,blown:true});
  g.userData.inP=at(tE);g.userData.inD=d.clone();
  // Juntas esmeriladas NS 29/32. Diámetros de 25,8 y 29 mm, con conicidad 1:10.
  const jointMat=new THREE.MeshStandardMaterial({color:new THREE.Color(0xecefe6).convertSRGBToLinear(),roughness:.89,transparent:true,opacity:.64,depthWrite:false,side:THREE.DoubleSide});
@@ -1211,12 +1214,17 @@ let TALL=TALL0();
 // Sitio de cada aparato, [x, z, giro] (el frasco lleva además el giro de su tapón, que orienta el tubo acodado).
 // El aire va en dos filas: detrás, de la bomba al frasco; delante, del frasco a la válvula, al tubo con algodón y al matraz. Así el montaje queda recogido y se ve más grande.
 // S y W solo cambian el sitio del barómetro, el cronómetro y la fuente: delante (S, para ventanas poco apaisadas) o a los lados (W, para las muy apaisadas). En apaisado se queda la que deja el montaje más grande (pickLayout).
-// T: en profundidad, para el móvil en vertical.
+// T: en profundidad, para el móvil en vertical. F: circuito de izquierda
+// a derecha de la figura 1, con el barómetro detrás de las conexiones.
 const LX=.25,LZ=0,Q=Math.PI/2,ROW={pump:[LX-.287,LZ-.20,0],bot:[LX-.635,LZ-.20,-Q,-Q],val:[LX-.536,LZ,0],dry:[LX-.3595,LZ,0],osc:[LX,LZ]},
- LAYS={S:Object.assign({sup:[LX+.266,LZ+.124,0],sw:[LX-.06,LZ+.24,-.1],bar:[LX-.66,LZ+.17,.1]},ROW),
+ LAYS={F:{pump:[-.4847086,-.101384,2.588668],bot:[-.2653815,-.1177127,-1.83544,2.322694],
+          val:[-.2221411,.1012194,-.264643],dry:[-.0517857,.1473856,-.264643],
+          osc:[.24125,0],sup:[.50725,.124,0],sw:[.324625,.1875,-.2],bar:[-.07,-.2825,.03]},
+       S:Object.assign({sup:[LX+.266,LZ+.124,0],sw:[LX-.06,LZ+.24,-.1],bar:[LX-.66,LZ+.17,.1]},ROW),
        W:Object.assign({sup:[LX+.295,LZ+.086,0],sw:[LX-.03,LZ+.203,-.1],bar:[LX-.86,LZ-.10,.25]},ROW),
        T:{pump:[.128,-.60,0],bot:[-.22,-.60,-Q,-Q],val:[-.22,-.329337,-Q],dry:[-.22,-.152837,-Q],osc:[.042,.125],sup:[.277,.396,0],sw:[.035,.432,-.2],bar:[-.197,.37,.15]}};
-let LK=TALL?'T':'S',LAY=LAYS[LK];
+let asSheet=!!R3&&new URLSearchParams(location.search).get('vista')==='ficha';
+let LK=asSheet?'F':TALL?'T':'S',LAY=LAYS[LK];
 function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
 
 /* ================= gomas, cable de la barrera y cordón del cronómetro ================= */
@@ -1241,13 +1249,17 @@ function hose(m,A,dA,B,dB,k,rA,rB){
  const start=along(A,dA,-11.5),end=along(B,dB,-11.5),path=new THREE.CurvePath();
  line(path,start,A);
  if(m===HS.h4){
-  // El mismo tramo de 350 mm se pliega en otro plano en la vista vertical.
-  const [a,b,c,e,x,y,z,dx,dz]=LK==='T'?
+  // El mismo tramo de 350 mm se pliega en otro plano en cada montaje.
+  const [a,b,c,e,x,y,z,dx,dz]=LK==='F'?
+   [45.23173,62.10760,103.42625,55.89544,31.487,121.72096,-40.07501,-.550217,-.311562]:LK==='T'?
    [54.7,48.2,96.35,39.12,7.3,129.53,97.27,.20,.315]:
    [33.56,75.84,112.76,73.91,31.47,112.97,0,-.53,0];
   const p=V3(A.x+mm(x),mm(y),A.z+mm(z)),u=V3(dx,1,dz).normalize();
   cubic(path,A,along(A,dA,a),along(p,u,-b),p);
   cubic(path,p,along(p,u,c),along(B,dB,e),B);
+ }else if(LK==='F'&&m===HS.h1){
+  // La bomba está a la izquierda, con la boca orientada hacia el frasco.
+  cubic(path,A,along(A,dA,114.11833),along(B,dB,102.23823),B)
  }else cubic(path,A,along(A,dA,k),along(B,dB,k),B);
  line(path,B,end);
  setTube(m,path,HR);
@@ -1448,7 +1460,7 @@ function watchStop(at=OS.t){if(!S.run)return;S.acc+=at-S.t0;S.run=false}
 function watchZero(){S.acc=0;S.t0=OS.t}
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
-const V0=()=>TALL?{az:-.078,el:.825}:{az:.085,el:.44}; // con el montaje en profundidad (móvil en vertical), más desde arriba
+const V0=()=>LK==='F'?{az:-.012,el:.171}:TALL?{az:-.078,el:.825}:{az:.085,el:.44}; // con el montaje en profundidad (móvil en vertical), más desde arriba
 let az,el,dist;const TG=V3();
 /* ================= portátil: mandos en un panel pequeño y encuadre de partida ================= */
 /* En el portátil, los mandos del móvil van en un panel en una esquina de la escena. El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje y los rótulos de la mesa) y deja libres las esquinas de los botones y del panel: el montaje sale lo más grande que cabe. */
@@ -1520,7 +1532,9 @@ function orbit(dx,dy){
 function camSet(){TG.y=Math.max(TG.y,CAM.near-dist*Math.sin(el));CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;resolution.size(w,h);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // En apaisado hay dos disposiciones posibles: se prueba el encuadre de cada una y se queda la que deja el montaje más grande en la ventana. La que ya está puesta solo se cambia si la otra gana con claridad.
-function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(TALL){if(LK!=='T')applyLayout('T');return}
+function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);
+ if(asSheet){if(LK!=='F')applyLayout('F');return}
+ if(TALL){if(LK!=='T')applyLayout('T');return}
  if(!R3){if(LK!=='S')applyLayout('S');return}
  const k0=LK==='T'||free?'':LK,D={};for(const k of['W','S']){applyLayout(k);D[k]=fitV0().dist}
  const best=D.S<D.W?'S':'W',k=k0&&D[k0]<=D[best]*1.03?k0:best;if(LK!==k)applyLayout(k)}
@@ -1918,14 +1932,27 @@ function detailView(k){
  case 'watch':return look(SWT,0,0,9,83,98,SWH.rotation.y,1.494);
  case 'valve':return look(VAL,0,22,0,105,82,VAL.rotation.y+.29,.66);
  case 'dryer':return look(DRY,0,9.5,0,193,78,DRY.rotation.y-.12,.33);
- case 'pump':return look(PUMP,0,34,0,186,149,-.34,.68);
- case 'bottle':return look(BOT,0,132,0,194,327,.43,.24)
+ case 'pump':return look(PUMP,0,34,0,186,149,PUMP.rotation.y-.21,.79);
+ case 'bottle':return look(BOT,0,132,0,194,327,LK==='F'?-.346:.43,.24)
  }
+}
+// El cambio de disposición no altera el cronómetro, el caudal ni la
+// altura del haz. No interpolar la cámara entre dos posiciones de la mesa.
+function showSheet(on){
+ setAlignment(false);
+ asSheet=on;zb=null;fly=null;touched=false;
+ pickLayout(true);camReset();invalidate();
+ try{
+  const url=new URL(location.href);
+  if(on)url.searchParams.set('vista','ficha');else url.searchParams.delete('vista');
+  history.replaceState(history.state,'',url)
+ }catch{}
 }
 function inspect(key){
  lastTap=null;
  if(key==='home'){$('#vwBtn').click();return}
  if(flat){flat.aim(key);return}
+ if(key==='sheet'){showSheet(true);return}
  const leave=aligning&&key==='lift';
  setAlignment(key==='lift'&&!leave);
  if(leave&&zb?.key!=='lift'){$('#vwBtn').click();return}
@@ -2082,7 +2109,13 @@ function rememberBaro(angle){
 }
 function applyState(){setHeight(LAB.height??55,true);KNOB.rotation.y=S.u*3*Math.PI;simSettle();gate.direction=0;gate.twice=-1;gate.last=0;nShown=-1;wShown=-1;setBaro();mcSync();invalidate()}
 $('#augBtn').onclick=()=>setAug(!AUG.on);
-$('#vwBtn').onclick=()=>{setAlignment(false);if(flat){flat.reset();return}if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false}; // si la ventana ha cambiado de forma con la vista movida a mano, la vista inicial vuelve con la disposición que mejor la aprovecha
+$('#vwBtn').onclick=()=>{
+ if(asSheet){showSheet(false);return}
+ setAlignment(false);
+ if(flat){flat.reset();return}
+ if(Math.abs(box.clientWidth/Math.max(1,box.clientHeight)/ASP0-1)>.04)pickLayout();
+ const v=fitV0();zb=null;flyTo(v.tg,v.dist,v.az,v.el);touched=false
+};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
@@ -2239,12 +2272,12 @@ showRecords();
 
 if(!R3){
  $('[data-view="lift"]').remove();
- document.querySelectorAll('.beamGuide').forEach(e=>e.remove());
+ document.querySelectorAll('.beamGuide,.sheetGuide,[data-view="sheet"]').forEach(e=>e.remove());
  flat=MeteoFlFlat({cv,box,mm,by:$,gate,AUG,OS,OG,SC,BAR,BOT,VAL,OGL,SWT,GATE,DRY,PUMP,HS,
   valve:setValve,act,watchT,gateTrack,slideMode,index:rememberBaro,tall:()=>TALL,ph:()=>PH,state:()=>S});
  $('#cameraGuide').textContent=flText('Sin WebGL se conservan el movimiento y las medidas. Acércate con la lupa, la rueda o dos dedos. Puedes arrastrar la vista ampliada. Con doble clic vuelves a la vista inicial.','Without WebGL, the instruments still move and measure. Use the magnifier, wheel or pinch to zoom. Drag to pan and double-click to return to the initial view.');
 }
-phys();TALL=TALL0();applyLayout(TALL?'T':'S');size();applyState();deskReady();sesIni();
+phys();TALL=TALL0();applyLayout(asSheet?'F':TALL?'T':'S');size();applyState();deskReady();sesIni();
 window.__fl={flat,gate,setHeight,resetGate,setMode,R3,CAM,LAYS,applyLayout,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset()},AUG,setAug,SC,OSC,OGL,SG,GATE,SWT,BAR,PUMP,BOT,VAL,DRY,SUP,HS,MEAS,INS:insDiv,S:()=>S,OS,PH:()=>PH,LAB:()=>LAB,DCAL,setValve,act,baroFocus,inspect,watchT,simStep,simRun,LK:()=>LK,TALL:()=>TALL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true},flyTo,
  scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}};
 }
