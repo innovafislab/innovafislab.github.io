@@ -15,6 +15,17 @@
 #reading .meter-val{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
 #reading small:last-child{padding-top:2px}
 #progress{font-size:13px;font-weight:600}
+#meters{max-width:min(445px,96vw)}
+#meters output{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:650;font-variant-numeric:tabular-nums}
+#meters strong{color:var(--title)}
+#meters select{min-width:126px}
+#meters .row.even{flex-wrap:nowrap}
+#meters .row.even button{padding-inline:6px}
+#meters .dialog-inner>div:nth-child(3){padding-top:12px;border-top:1px solid var(--line)}
+#reading .meter-val{font-variant-numeric:tabular-nums}
+@media(max-width:470px){#toolbar{gap:4px}#toolbar button:not(.square),#toolbar .tool{padding-inline:7px}}
+@media(max-width:362px){#toolbar button:not(.square),#toolbar .tool{font-size:10.7px;padding-inline:5px}}
+@media(max-width:389px){#meters .dialog-inner{padding:10px;font-size:13px}#meters .row.even button,#meters select{font-size:12px}}
 #panel .slider output{min-width:64px!important}
 #read{min-width:5.7em}
 #panel .key{width:7.6em}
@@ -36,6 +47,7 @@
 <script src="lib/meteo/estudio.js"></script>
 <script src="lib/meteo/banco.js"></script>
 <script src="lib/meteo/aparatos.js"></script>
+<script src="lib/meteo/fotometria.js"></script>
 <script src="lib/meteo/solar.js"></script>
 </body>
 </html>
