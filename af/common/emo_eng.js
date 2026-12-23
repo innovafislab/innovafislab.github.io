@@ -68,11 +68,11 @@ const SOMG=(nb=16,np=16)=>`uniform highp sampler2DShadow tKa,tKb;uniform highp s
 float solK(vec3 p,vec3 n,float az){float c=dot(n,uKd);if(c<.004)return 0.;vec3 s=(uKM*vec4(p+n*.0006,1.)).xyz*.5+.5;vec2 e=min(s.xy,1.-s.xy);if(min(e.x,e.y)<=0.)return 1.;
 vec2 g=vec2(dot(uKx,n),dot(uKy,n))/c;float gl=length(g);g*=min(1.,3./max(gl,.001))*uKs.z;s.z=min(s.z-.00035*uKs.z,.99998);float m=(s.z-textureLod(tKm,s.xy,0.).r)*uKs.w;if(m<.0003)return 1.;
 const mat2 G=mat2(-.737369,.675490,-.675490,-.737369);vec2 v=vec2(cos(az),sin(az));float A=0.;
-if(m<.0012+.0024*min(gl,3.)){for(int i=0;i<5;i++){vec2 o=v*(.00028+.00016*float(i));v=G*v;A+=textureLod(tKa,vec3(s.xy+o*uKs.xy,s.z+dot(g,o)),0.);}return A*.2;}
-float h0=(s.z-textureLod(tKc,s.xy,0.).r)*uKs.w;if(h0>.0004){float r=clamp(h0*${(TSOL*1.05).toFixed(4)},.0005,.026);bool f=r<.0042;for(int i=0;i<5;i++){vec2 o=v*r;v=G*v;vec3 q=vec3(s.xy+o*uKs.xy,min(s.z+dot(g,o),.99998));A+=f?textureLod(tKa,q,0.):textureLod(tKb,q,0.);}if(A<.02)return 0.;}
+if(m<.0012+.0024*min(gl,3.)){for(int i=0;i<5;i++){vec2 o=v*(.00028+.00016*float(i));v=G*v;A+=texture(tKa,vec3(s.xy+o*uKs.xy,s.z+dot(g,o)));}return A*.2;}
+float h0=(s.z-textureLod(tKc,s.xy,0.).r)*uKs.w;if(h0>.0004){float r=clamp(h0*${(TSOL*1.05).toFixed(4)},.0005,.026);bool f=r<.0042;for(int i=0;i<5;i++){vec2 o=v*r;v=G*v;vec3 q=vec3(s.xy+o*uKs.xy,min(s.z+dot(g,o),.99998));A+=f?texture(tKa,q):texture(tKb,q);}if(A<.02)return 0.;}
 float S=0.,k=0.;for(int i=0;i<${nb};i++){float r=(float(i)+.5)/${nb}.;r*=sqrt(r)*.026;vec2 o=v*r;v=G*v;float h=(min(s.z+dot(g,o),.99998)-textureLod(tKc,s.xy+o*uKs.xy,0.).r)*uKs.w;if(h>r*${(.62/TSOL).toFixed(2)}+.0003){S+=h;k+=1.;}}
 if(k<.5)return 1.;float r=clamp(S/k*${TSOL.toFixed(4)},.0005,.026);bool f=r<.0042;A=0.;
-for(int i=0;i<${np};i++){vec2 o=v*(sqrt((float(i)+.5)/${np}.)*r);v=G*v;vec3 q=vec3(s.xy+o*uKs.xy,min(s.z+dot(g,o),.99998));A+=f?textureLod(tKa,q,0.):textureLod(tKb,q,0.);}return A/${np}.;}
+for(int i=0;i<${np};i++){vec2 o=v*(sqrt((float(i)+.5)/${np}.)*r);v=G*v;vec3 q=vec3(s.xy+o*uKs.xy,min(s.z+dot(g,o),.99998));A+=f?texture(tKa,q):texture(tKb,q);}return A/${np}.;}
 float ign(vec2 p){return 6.2831853*fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 `;
 const SOM=(()=>{const o={v:true,n:0};if(!R3.capabilities.isWebGL2){o.mira=()=>0;return o}
