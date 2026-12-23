@@ -36,9 +36,7 @@ Termodinámica: equivalente mecánico del calor, capacidad calorífica de los ga
 
 Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita al publicarla.
 
-Termodinámica, primer puesto: ha pasado a Física Cuántica (23 dic 2026). El equivalente mecánico del calor queda libre y a medias en `af/tfe-mec` (lo hecho y lo que falta, en su `NOTAS.md`); la de los gases, también libre.
-
-Termodinámica, segundo puesto (para no repetir, empieza por el final de la lista): expansión de Joule-Thomson y, después, capacidad calorífica de los metales (desde el 23 dic 2026). La de los gases, la que antes quede libre de las dos.
+Termodinámica (un solo puesto, el que empezó como segundo, desde el 23 dic 2026): expansión de Joule-Thomson, ahora; después, capacidad calorífica de los metales, equivalente mecánico del calor (sigue lo empezado en `af/tfe-mec`), capacidad calorífica de los gases y repaso del motor de Stirling y del área del ciclo.
 
 Electromagnetismo: campo magnético terrestre y transformador, rehechos con el motor nuevo (desde el 23 dic 2026); después, las siete que faltan.
 
