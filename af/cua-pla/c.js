@@ -18,11 +18,11 @@ function tablas(){IKT=[];const planck=(l,T)=>Math.pow(l,-5)/(Math.exp(HP*CL_/(l*
 // corriente de la célula, en nA, con el filtro k y la tensión de frenado U (ánodo negativo respecto del cátodo)
 function cellI(k,U){const T=IKT[k],x=Math.max(0,U)/DU,i=Math.floor(x),ik=i>=NU-1?0:T[i]+(T[i+1]-T[i])*(x-i);return ik-LAB.eta*T[0]*(1-Math.exp(-(Math.max(-.2,U)+.2)/.25))}
 const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
-const AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pf:0,pb:0,shu:null,fv:-1};
+const RREO=330,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pf:0,pb:0,shu:null,fv:-1};
 const vuela=()=>FIL.some(f=>f.u!==f.a);
 // Amplificador de medida. En «low drift» mide la corriente: la convierte en tensión con sus 10⁴ Ω de entrada y la amplifica (con 10⁴, 1 V de salida son 10 nA). En «electrómetro» casi no deja pasar corriente:
 // la célula se carga hasta que la tensión entre sus electrodos frena a todos los electrones, y lo que se amplifica es esa tensión. El cero se desplaza poco a poco con el tiempo (deriva).
-function mide(dt){let Vs=S.on?S.u:0,lim=0;if(Vs/100>S.i+1e-9){Vs=S.i*100;lim=S.on}const U=Vs*S.rh,luz=S.on&&!S.sh&&!vuela(),G=AMPG[S.ga],tau=AMPT[S.ta];let I=0,vin;D.dr+=gau()*2.5e-4*Math.sqrt(dt)-D.dr*dt/500;
+function mide(dt){let Vs=S.on?S.u:0,lim=0;if(Vs/RREO>S.i+1e-9){Vs=S.i*RREO;lim=S.on}const U=Vs*S.rh,luz=S.on&&!S.sh&&!vuela(),G=AMPG[S.ga],tau=AMPT[S.ta];let I=0,vin;D.dr+=gau()*2.5e-4*Math.sqrt(dt)-D.dr*dt/500;
  if(S.mo){I=luz?cellI(S.fi,U):0;vin=I*1e-5;D.vn=0}else{if(luz){let t=0,n=0;while(t<dt&&n++<5000){const i=cellI(S.fi,U+D.vn);let h=Math.min(dt-t,.02),dv=i*1e-9*h/2e-9;if(Math.abs(dv)>.02){h*=.02/Math.abs(dv);dv=Math.sign(dv)*.02}D.vn=cl(D.vn+dv,-12,12);t+=h}I=cellI(S.fi,U+D.vn)}vin=D.vn}
  const ob=cl(G*(vin+(S.ze+LAB.of+D.dr)*1e-4),-10.6,10.6);D.vo=D.vo===null?ob:D.vo+(ob-D.vo)*(tau?1-Math.exp(-dt/tau):1);D.out=cl(D.vo+gau()*G*1e-7/Math.sqrt(1+tau/.05),-10.6,10.6);D.U=U;D.I=I;D.Vs=Vs;D.lim=lim}
 function pant(){const a=PDI[S.d1],b=PDI[S.d2],x=pLee(a.fn==='OHM'?null:a.fn==='DCV'?D.out*LAB.g1:0,a),y=pLee(b.fn==='OHM'?null:b.fn==='DCV'?D.U*LAB.g2:0,b),c=x!==D.s1||y!==D.s2;D.s1=x;D.s2=y;return c}
@@ -41,11 +41,11 @@ const qA=new THREE.Quaternion(),qB=new THREE.Quaternion(),ease2=u=>u*u*(3-2*u);
 function filtros(dt){let mv=false;FIL.forEach((f,i)=>{const a=i===S.fi?1:0;f.a=a;if(f.u!==a){const otro=FIL.some((g,j)=>j!==i&&g.u>.45&&a);if(!(a&&otro)){f.u=a>f.u?Math.min(1,f.u+dt/.62):Math.max(0,f.u-dt/.62);if(f.u===a)SON[a?'aro':'goma'](PSO.fil(i))}mv=true}
   const k=ease2(f.u),A=f.casa,B=f.otro;A.getWorldQuaternion(qA);B.getWorldQuaternion(qB);f.g.position.lerpVectors(A.position,B.position,k);f.g.position.y+=.075*Math.sin(Math.PI*Math.min(1,k*1.02))*(1-.55*k);f.g.position.x-=0;f.g.quaternion.slerpQuaternions(qA,qB,sst(.10,.85,f.u));f.luz(k);f.som.material.opacity=1-sst(.0,.035,f.g.position.y);f.som.visible=f.som.material.opacity>.01});return mv}
 // corredera de la célula
-function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=.030*(1-D.shu)-.013;return mv}
+function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=-.0240*D.shu;return mv}
 function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(RHE.g,l.rh);p(OPT,l.opt);M1.at(...l.m1);M2.at(...l.m2);[l.m1,l.m2].forEach(([x,z,a],i)=>{ROT[i].position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);ROT[i].rotation.y=a});
- OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(CX-CBX/2-.0056-.0164+.0038,YAX,0),AXN),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
+ OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
-function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
+function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.mo);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
  const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});
  const a=PDI[S.d1],b=PDI[S.d2],t='Salida ('+a.un+')',u='Tensión <i>U</i> ('+b.un+')';if(CAP1._t!==t)CAP1.innerHTML=CAP1._t=t;if(CAP2._t!==u)CAP2.innerHTML=CAP2._t=u}
 const CAP1=document.createElement('figcaption'),CAP2=document.createElement('figcaption');
@@ -94,7 +94,7 @@ const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);retur
 // Por los cables, puntos claros que avanzan como lo hacen los electrones
 const AUGR={ok:false,ph:0,ac:0,E:[]};
 function augHaz(){const G=AUGR.G=new THREE.Group();OPT.add(G);const mt=(c,o)=>new THREE.MeshBasicMaterial({color:lin(c),transparent:true,opacity:o,depthTest:false,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}),bm=(xa,xb,ra,rb,m)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(rb,ra,xb-xa,30,1,true).rotateZ(-Math.PI/2),m);b.position.set((xa+xb)/2,YAX,0);b.renderOrder=9;G.add(b);return b};
- const xf=CX-CBX/2-.0220,xk=CX+CBX*.27,xa=CX-CBX*.10;Object.assign(AUGR,{xk,xa});AUGR.mC=mt('#ffffff',.40);AUGR.b1=bm(LX,xf-.006,.003,.0150,mt('#ffe7a6',.26));AUGR.b2=bm(xf-.002,CX-CBX/2,.0150,.0115,AUGR.mC);AUGR.b3=bm(CX-CBX/2,xk,.0112,.0100,AUGR.mC);
+ const xf=LX+LBX/2+TLA+.0036,xk=CX+CBX*.27,xa=CX-CBX*.10;Object.assign(AUGR,{xk,xa});AUGR.mC=mt('#ffffff',.40);AUGR.b1=bm(LX,xf,.003,.0150,mt('#ffe7a6',.26));AUGR.b2=bm(xf+.004,CX-CBX/2,.0150,.0071,AUGR.mC);AUGR.b3=bm(CX-CBX/2,xk,.0071,.0062,AUGR.mC);
  const c=new THREE.Mesh(new THREE.CylinderGeometry(.0130,.0130,.0016,34).rotateZ(Math.PI/2),mt('#8fa3b8',.88));c.position.set(xk+.0008,YAX,0);c.renderOrder=9;G.add(c);const a=new THREE.Mesh(new THREE.TorusGeometry(.0125,.0011,10,44).rotateY(Math.PI/2),mt('#dfe3e6',.92));a.position.set(xa,YAX,0);a.renderOrder=10;G.add(a);
  const N=26,ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3).fill(9),3));const t=canvasTex(64,64,(x,w,h)=>{x.clearRect(0,0,w,h);const g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(120,225,255,1)');g.addColorStop(.7,'rgba(20,150,210,.75)');g.addColorStop(1,'rgba(20,150,210,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
  AUGR.p=new THREE.Points(ge,new THREE.PointsMaterial({map:t,size:.0085,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,sizeAttenuation:true}));AUGR.p.renderOrder=11;AUGR.p.frustumCulled=false;G.add(AUGR.p);for(let i=0;i<N;i++)AUGR.E.push({on:false});
@@ -107,7 +107,7 @@ function augPaso(dt){if(!AUGR.ok)return;const lamp=S.on,pu=FIL[S.fi].u===1,luz=l
  const Em=Math.max(0,HCNM/FILT[S.fi].l-LAB.W),U=D.U+D.vn,K=.75,P=AUGR.p.geometry.attributes.position;AUGR.ac+=(luz?5+9*Math.pow(IKT[S.fi][0]/IKT[3][0],.4):0)*dt;
  AUGR.E.forEach((e,i)=>{if(!e.on&&AUGR.ac>=1){AUGR.ac-=1;const a=rnd()*6.283,q=.0085*Math.sqrt(rnd()),b=a+(rnd()-.5)*1.2;Object.assign(e,{on:true,s:0,v:Math.sqrt(2*K*Em*(.06+.94*rnd())),y0:q*Math.cos(a),z0:q*Math.sin(a),y1:.0125*Math.cos(b),z1:.0125*Math.sin(b)})}
   if(e.on){e.v-=K*Math.max(0,U)*dt;e.s+=e.v*dt;if(e.s>=1||e.s<0)e.on=false}if(e.on){const k=e.s*e.s;P.setXYZ(i,AUGR.xk+(AUGR.xa-AUGR.xk)*e.s,YAX+e.y0+(e.y1-e.y0)*k,e.z0+(e.z1-e.z0)*k)}else P.setXYZ(i,0,-9,0)});if(AUGR.ac>2)AUGR.ac=2;P.needsUpdate=true;
- AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
+ AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/RREO/.0091)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=AUGR.C.S.visible=AUGR.C.T.visible=on;if(on)augPaso(0)}
 
 /* ================= panel ================= */
