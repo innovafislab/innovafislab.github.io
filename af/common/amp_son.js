@@ -45,8 +45,10 @@ const SON=(()=>{const K='ifl:son',K2='ifl:mudo';let c=null,M=null,on=true,A=[];t
   pinza(p,v=1){this.roce({f:[['bandpass',2600,1.3]],v:.07*v,a:.004,d:.018,p});this.golpe([[1480,.030,.045],[2870,.022,.030],[4350,.010,.018],[540,.040,.022]],v,p,.022);this.roce({f:[['bandpass',3600,1.6]],v:.10*v,a:.0005,d:.009,p,t:.022})},
   // un aparato que se apoya en la mesa
   apoya(p,v=1){this.madera(p,.55*v);this.goma(p,.5*v)},
+  // mando que se gira: un roce muy leve de la grasa del potenciómetro; d: parte de su recorrido
+  gira(p,d,v=1){const n=Math.min(4,1+Math.round(Math.abs(d)/.012));for(let i=0;i<n;i++)this.roce({r:'r',f:[['bandpass',1500+700*Math.random(),1.4],['highpass',600]],v:(.075+.055*Math.random())*v,a:.004,d:.018+.012*Math.random(),p,t:(i+Math.random()*.6)*.016})},
   // jinete que corre por el banco: metal sobre metal con algo de grasa, un siseo grave y algún roce suelto; d: lo que ha corrido (m)
-  jinete(p,d,v=1){const n=Math.min(7,1+Math.round(Math.abs(d)/.0022));for(let i=0;i<n;i++)this.roce({r:'m',f:[['bandpass',620+380*Math.random(),1.1],['highpass',260]],v:(.055+.05*Math.random())*v,a:.004,d:.030+.020*Math.random(),p,t:(i+Math.random()*.7)*.014});if(Math.random()<.18)this.golpe([[2150+700*Math.random(),.006,.03]],v,p)},
+  jinete(p,d,v=1){const n=Math.min(7,1+Math.round(Math.abs(d)/.0022));for(let i=0;i<n;i++)this.roce({r:'m',f:[['bandpass',620+380*Math.random(),1.1],['highpass',260]],v:(.20+.16*Math.random())*v,a:.004,d:.030+.020*Math.random(),p,t:(i+Math.random()*.7)*.014});if(Math.random()<.18)this.golpe([[2150+700*Math.random(),.012,.03]],v,p)},
   // plancha de plástico que roza al salir de la pila o al entrar entre las placas
   plancha(p,v=1){this.roce({f:[['bandpass',2600,.8],['highpass',900],['lowpass',6200]],v:.055*v,a:.05,s:.10,d:.16,p});this.roce({r:'m',f:[['bandpass',340,1.2]],v:.10*v,a:.03,d:.18,p})},
   // la placa llega a tope contra las planchas: golpe seco y sordo, con un poco del metal

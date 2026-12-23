@@ -14,7 +14,7 @@ const HZ=haz(SC,{V:['b',130],G:['b',110]}),HR=haz(SC,{R:['s',70]},{r:.0031});
 /* ================= regla y calibre, para medir las planchas ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,300,28,{H:5.4,big:1.1,col:'#ecd9a2'});SC.add(RGG);
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */
-const CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,BO.dz);const CEL=campoPlacas(CEG,{L:SL}),QP=cargas(CEG,reparto(130,SL*.94,.0008,0,0),1,.0085),QN=cargas(BNC.g,reparto(130,SL*.94,XI-.0008,BO.yc,BO.dz),-1,.0085);
+const CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,BO.dz);const CEL=campoPlacas(CEG,{L:SL}),QP=cargas(CEG,reparto(130,SL*.94,.0004,0,0),1,.0085,[1,0,0]),QN=cargas(BNC.g,reparto(130,SL*.94,XI-.0004,BO.yc,BO.dz),-1,.0085,[-1,0,0]);
 /* ================= rótulo en la mesa ================= */
 const RT=mesaT(0,0,0,'CAPACIDAD','C_m, en nanofaradios');
 /* ================= lo que se mueve ================= */
