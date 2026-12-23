@@ -39,7 +39,7 @@ function paso(dt){let mv=false;if(dt>0){fis(dt);D.tm-=dt;D.td-=dt;tRel=performan
  if(giros(dt))mv=true;if(GOL.paso(dt)){mv=true;UNI.asa.rotation.x=GOL.y(8.4,3.0,.030)}if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // con todo quieto solo cambian las cifras: se redibuja nada más ese trozo
-let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;fis(dt);const c=lee(),h=D.hot,l=traza(),k=luces();if(l||k||D.des>0){D.h0=h;wSync();invalidate();return}if(c||h!==D.h0||UNI.D.s!==lcdU()||EST.D.s!==lcdE()){D.h0=h;wSync();requestAnimationFrame(()=>{if(!dirty&&!CUM.parche(VIVAS))invalidate()})}},120);
+let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;fis(dt);const c=lee(),h=D.hot,l=traza(),k=luces();if(l||k||D.des>0){D.h0=h;wSync();invalidate();return}if(c||h!==D.h0||UNI.D.s!==lcdU()||EST.D.s!==lcdE()){D.h0=h;wSync();invalidate()}},120);
 /* ================= todo en su sitio ================= */
 const cm=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-','−'),lcdU=()=>[1,cm(S.ug),cm(S.um),cm(S.ux),S.man?'manual':'rampa',cm(UEf()),cm(S.uf)].join('|'),lcdE=()=>[S.oh,Math.round(D.tb),S.ts].join('|');
 const ANG=()=>{const o={};for(const k in UKN)o['u'+k]=UNI.ang(k,S[k]);o.ox=-vdA(S.xs)*DEG;o.oy=-vdA(S.ys)*DEG;return o},KG={ox:OSC.k[0].g,oy:OSC.k[1].g};for(const k in UKN)KG['u'+k]=UNI.k[k].g;
@@ -47,7 +47,7 @@ function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D
 function layout(){const p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]};p(UNI.g,LAY.uni);p(EST.g,LAY.est);p(OSC.g,LAY.osc);M1.at(...LAY.m1);const [x,z,a]=LAY.m1,[u,r]=LAY.rot;ROT.position.set(x+Math.sin(a)*r+u,0,z+Math.cos(a)*r);ROT.rotation.y=a;SC.updateMatrixWorld(true);DESK.extra.length=0;for(const [g,m,X,Y,Z] of[[EST.g,null,[-.091,.091],[.004,HT],[-HO.D,.012]],[UNI.g,unM,[-.105,.105],[0,UN.H],[-UN.D,.004]],[OSC.g,OCM,[-OC.W/2,OC.W/2],[0,OC.H],[-OC.D,.004]]])for(const x of X)for(const y of Y)for(const z of Z){const v=V3(x,y,z);if(m)v.applyMatrix4(m);DESK.extra.push(v.applyMatrix4(g.matrixWorld))}wSync()}
 function wSync(){UNI.D.set(lcdU());EST.D.set(lcdE());M1.pon(S.d,!!S.on,D.s);EST.pon(S.oh,D.hot);if(D.oo!==S.oo){D.oo=S.oo;OSC.pon(S.oo)}for(const [k,o] of[['mb',UNI],['pb',UNI],['mas',EST],['men',EST]])o.bt[k].g.position.z=-.0026*D.pk[k];
  [[EX,S.xs],[EY,S.ys]].forEach(([e,i])=>{const t=vdTx(i);if(e._t!==t){e._t=t;e.innerHTML=t.replace('/div','<small>/div</small>')}});const t='<i>U</i><sub>A</sub> ('+PDI[S.d].un+')';if(CAPM._t!==t)CAPM.innerHTML=CAPM._t=t;const h=zb&&zb.key==='osc'?'hidden':'';if(FGO.style.visibility!==h)FGO.style.visibility=h}
-const VIVAS=[M1.P,UNI.P,EST.P,EST.led[0].casters[0]]; // lo que cambia con todo quieto: las pantallas y el piloto de la estufa
+
 /* ================= lo que se oye ================= */
 // los transformadores zumban; en rampa se oye además la tensión, que sube y baja cincuenta veces por segundo; el regulador de la estufa enciende y apaga el calentador con su relé; al descargarse, el tubo chisporrotea
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),uni:()=>PSO.w(UNI.g,0,.07,0),est:()=>PSO.w(EST.g,0,.05,0),tub:()=>PSO.w(EST.g,0,.21,0),osc:()=>PSO.w(OSC.g,.06,.13,0),m:()=>PSO.w(M1.G,0,.08,0)};

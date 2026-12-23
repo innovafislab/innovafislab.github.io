@@ -29,7 +29,7 @@ function paso(dt){let mv=false;if(dt>0){fis(dt);D.tm-=dt;tRel=performance.now();
  if(giros(dt))mv=true;if(GOL.paso(dt)){mv=true;LAM.rotation.x=GOL.y(9.2,2.6,.011);LAM.rotation.z=GOL.y(8.1,2.8,.007,.6);TER.rotation.x=GOL.y(6.3,2.9,.007)}if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // con todo quieto solo cambian las cifras: se redibuja nada más ese trozo
-let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;fis(dt);const c=lee();if(luzL()){wSync();invalidate();return}if(c){wSync();requestAnimationFrame(()=>{if(!dirty&&!CUM.parche(VIVAS))invalidate()})}},120);
+let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;fis(dt);const c=lee();if(luzL()){wSync();invalidate();return}if(c){wSync();invalidate()}},120);
 /* ================= todo en su sitio ================= */
 const ANG=()=>({kf:FUE.ang(S.k[S.p]),mode:-AAN.mode(S.mo)*DEG,zero:-S.ze/ZR*135*DEG,gain:-AAN.gain(S.ga)*DEG,tau:-AAN.tau(S.ta)*DEG}),KG={kf:FUE.k.g,mode:AMP.k.mode.g,zero:AMP.k.zero.g,gain:AMP.k.gain.g,tau:AMP.k.tau.g};
 function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D.A[k]??a[k]);if(Math.abs(d)>1e-4){D.A[k]=a[k]-d*Math.exp(-dt*26);mv=true}else D.A[k]=a[k];KG[k].rotation.z=D.A[k]}return mv}
@@ -38,7 +38,7 @@ const monta=p=>{for(const q of[0,1])for(const g of PZ[q])g.visible=q===p;for(con
 function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(BAN,l.ban);p(CAJ,l.caj);[[M1,l.m1],[M2,l.m2],[M3,l.m3]].forEach(([m,q],i)=>{m.at(...q);const a=q[2],[u,r]=l.rot?l.rot[i]:[0,0];ROT[i].visible=!!l.rot;ROT[i].position.set(q[0]+Math.sin(a)*r+u,0,q[1]+Math.cos(a)*r);ROT[i].rotation.y=a});monta(S.p);SC.updateMatrixWorld(true);luzL(true);wSync()}
 function wSync(){FUE.pon(!S.tr,S.tr);FUE.btn.g.position.z-=.0016*D.pf;AMP.btn.g.position.z=-.0024*D.pb;[M1,M2,M3].forEach((m,i)=>{m.pon(S.d[S.p][i],!!S.on[i],D.s[i])});
  S.d[S.p].forEach((q,i)=>{const t=['Salida','<i>I</i>','<i>V</i>'][i]+' ('+PDI[q].un+')';if(CAP[i]._t!==t)CAP[i].innerHTML=CAP[i]._t=t})}
-const VIVAS=[M1.P,M2.P,M3.P],CAP=[0,1,2].map(()=>document.createElement('figcaption'));
+const CAP=[0,1,2].map(()=>document.createElement('figcaption'));
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba, más cuanta más corriente da; el vidrio y los soportes de la bombilla crujen un poco al calentarse y al enfriarse; los pulsadores, los conmutadores y las clavijas tienen su golpe
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m:i=>PSO.w([M1,M2,M3][i].G,0,.08,0),lam:()=>PSO.w(LAM,0,YAX,0),caj:()=>PSO.w(CAJ,0,.05,0)};

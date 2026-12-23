@@ -20,7 +20,7 @@ function paso(dt){if(dt>0){calor(dt);electr();tRel=performance.now()}let mv=fals
  if(giros(dt))mv=true;if(GOL.paso(dt))mv=true;if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // Mientras la placa se calienta o se enfría solo cambian las dos pantallas y los pilotos: se redibuja nada más ese trozo, tres veces por segundo
-let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;const a=D.sD+D.sM+S.h;calor(dt);electr();pant();if(a!==D.sD+D.sM+S.h){wSync();requestAnimationFrame(()=>{if(!dirty&&!CUM.parche(VIVAS))invalidate()})}},340);
+let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;const a=D.sD+D.sM+S.h;calor(dt);electr();pant();if(a!==D.sD+D.sM+S.h){wSync();invalidate()}},340);
 /* ================= todo en su sitio ================= */
 // el mando de la corriente gana en finura cerca de cero: giro proporcional a la raíz de la corriente
 const uDe=i=>Math.sign(i)*Math.sqrt(Math.abs(i)/IPM),iDe=u=>Math.sign(u)*u*u*IPM,ANG=()=>({ip:-uDe(S.ip)*135*DEG,uc:-S.uc*135*DEG,pv:-(S.pv/12*270-135)*DEG,pa:-(S.pa/2*270-135)*DEG}),KG={ip:KNI.g,uc:KNU.g,pv:FMD[0].g,pa:FMD[1].g};
@@ -29,7 +29,7 @@ function layout(){const l=LY();FUE.position.set(l.fue[0],0,l.fue[1]);FUE.rotatio
 function wSync(){const w=GOL.t<4;WOB.rotation.set(w?GOL.y(11,5,.010,.4):0,w?GOL.y(17,7,.004):0,w?GOL.y(8,3.2,.0085):0);
  MDD.set(D.sD||'off');const o=S.on;[o&&S.h,o&&!S.t,o&&S.t].forEach((v,i)=>{MLD[i][0].g.visible=!v;MLD[i][1].g.visible=!!v});FLD[0].g.visible=!o;FLD[1].g.visible=!!o;POL.pon(S.md,!!S.mo,D.sM);
  PDB.g.position.z=-.0024*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.position.z=(o?-.0016:0)-.0018*D.pf;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t;const p=PDI[S.md],q='Polímetro ('+p.un+')';if(CAPP.textContent!==q)CAPP.textContent=q}
-const VIVAS=[MDP,POL.P,...MLD.flat().flatMap(b=>b.casters)];
+
 const CAPM=document.createElement('figcaption'),CAPP=document.createElement('figcaption');
 const sig=()=>{electr();pant();mcSync();invalidate()};
 function setI(v){v=cl(Math.round(v*100)/100,-IPM,IPM);if(v===S.ip)return;S.ip=v;sig()}

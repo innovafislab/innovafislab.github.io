@@ -32,7 +32,7 @@ function paso(dt){let mv=false;if(dt>0){D.tm-=dt;if(D.tm<=0){D.tm=.36;mide(.36);
  if(giros(dt))mv=true;if(filtros(dt))mv=true;if(corre(dt))mv=true;if(GOL.paso(dt))mv=true;if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // Con todo quieto solo cambian las cifras: se redibuja nada más ese trozo
-let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;mide(dt);if(pant()){wSync();requestAnimationFrame(()=>{if(!dirty&&!CUM.parche(VIVAS))invalidate()})}},120);
+let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);if(dt<.3)return;tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;mide(dt);if(pant()){wSync();invalidate()}},120);
 /* ================= todo en su sitio ================= */
 const ANG=()=>({kv:FUE.ang[0](S.u),ka:FUE.ang[1](S.i),mode:-AAN.mode(S.mo)*DEG,zero:-S.ze/ZR*135*DEG,gain:-AAN.gain(S.ga)*DEG,tau:-AAN.tau(S.ta)*DEG}),KG={kv:FUE.k[0].g,ka:FUE.k[1].g,mode:AMP.k.mode.g,zero:AMP.k.zero.g,gain:AMP.k.gain.g,tau:AMP.k.tau.g};
 function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D.A[k]??a[k]);if(Math.abs(d)>1e-4){D.A[k]=a[k]-d*Math.exp(-dt*26);mv=true}else D.A[k]=a[k];KG[k].rotation.z=D.A[k]}return mv}
@@ -48,7 +48,7 @@ function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.
 function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
  const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});
  const a=PDI[S.d1],b=PDI[S.d2],t='Salida ('+a.un+')',u='Tensión <i>U</i> ('+b.un+')';if(CAP1._t!==t)CAP1.innerHTML=CAP1._t=t;if(CAP2._t!==u)CAP2.innerHTML=CAP2._t=u}
-const VIVAS=[M1.P,M2.P],CAP1=document.createElement('figcaption'),CAP2=document.createElement('figcaption');
+const CAP1=document.createElement('figcaption'),CAP2=document.createElement('figcaption');
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba un poco; los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato rozan al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
