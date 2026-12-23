@@ -41,7 +41,9 @@ const XPL=.196,XSH=.150,YSH=.112,YT=.152,YB=.0590,RB=.0452,RC=.00126,XC=.1806,XB
 const APA=new Body(GA);
 // serpentín: tubo capilar de 2,5 mm. Entra por detrás a la derecha y sale por delante a la izquierda
 const SERP=t=>{const f=Math.PI+t*(2*NVU-1)*Math.PI;return [XC-2*XC*t,YB+RB*Math.sin(f),RB*Math.cos(f)]};
-{const n=Math.round(NVU*34),k=6,P=[],N=[],I=[],U=[],pz=2*XC/((NVU-.5)*2*Math.PI);for(let i=0;i<=n;i++){const t=i/n,f=Math.PI+t*(2*NVU-1)*Math.PI,s=Math.sin(f),c=Math.cos(f),x=XC-2*XC*t,l=Math.hypot(pz,RB),j0=RB*(1+.0045*Math.sin(f*.0131*7)+.003*Math.sin(f*.31));for(let j=0;j<=k;j++){const a=j/k*2*Math.PI,q=Math.cos(a),w=Math.sin(a),nx=w*RB/l,nr=q;P.push(x+RC*nx,YB+(j0+RC*nr)*s,(j0+RC*nr)*c);N.push(nx,nr*s,nr*c);U.push(t,j/k)}}strip(n,k+1,I);for(let i=0;i<I.length;i+=3){const a=I[i+1];I[i+1]=I[i+2];I[i+2]=a}APA.add(geo(P,N,I,U),JT.cap)}
+const serpG=(ns,k)=>{const n=Math.round(NVU*ns),P=[],N=[],I=[],U=[],pz=2*XC/((NVU-.5)*2*Math.PI);for(let i=0;i<=n;i++){const t=i/n,f=Math.PI+t*(2*NVU-1)*Math.PI,s=Math.sin(f),c=Math.cos(f),x=XC-2*XC*t,l=Math.hypot(pz,RB),j0=RB*(1+.0045*Math.sin(f*.0131*7)+.003*Math.sin(f*.31));for(let j=0;j<=k;j++){const a=j/k*2*Math.PI,q=Math.cos(a),w=Math.sin(a),nx=w*RB/l,nr=q;P.push(x+RC*nx,YB+(j0+RC*nr)*s,(j0+RC*nr)*c);N.push(nx,nr*s,nr*c);U.push(t,j/k)}}strip(n,k+1,I);for(let i=0;i<I.length;i+=3){const a=I[i+1];I[i+1]=I[i+2];I[i+2]=a}return geo(P,N,I,U)};
+// entero, para la vista quieta; con menos caras, para el reflejo en la mesa y mientras la vista gira
+const SEH=new Body(GA),SEL=new Body(GA);SEH.add(serpG(34,6),JT.cap);SEH.done();SEL.add(serpG(18,4),JT.cap);SEL.done();ligeras(SEH,SEL);
 // los dos rabillos del capilar, hasta la tuerca de cada boquilla
 for(const s of[-1,1])APA.add(tube([[s*XC,YB-.0002,-s*RB],[s*XC,YB+.0160,-s*(RB-.0002)],[s*(XC-.0012),YB+.0330,-s*(RB-.0040)],[s*XBA,YSH-.0100,-s*ZBA],[s*XBA,YSH-.0030,-s*ZBA]],RC,34,7),JT.cap);
 // boquilla con cuatro resaltes para manguera de 6 mm; el eje y es el suyo
