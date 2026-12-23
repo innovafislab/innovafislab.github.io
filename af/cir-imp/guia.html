@@ -1,1 +1,47 @@
-<h2>Objetivo</h2><p>Provisional.</p>
+<h2>Objetivo</h2>
+<p>Medir la impedancia de una bobina y una resistencia en serie, alimentadas en corriente alterna, y compararla con la que se calcula a partir de sus valores.</p>
+<h2>Fundamento</h2>
+<p>En corriente alterna, una bobina hace que la corriente vaya retrasada respecto a la tensión. Con números complejos, una resistencia <i>R</i> y una bobina de coeficiente de autoinducción <i>L</i> en serie equivalen a una sola impedancia</p>
+<div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalente igual a R más i por L por omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
+<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i> depende de la frecuencia del generador:</p>
+<div class="eq" data-tex="\omega=2\pi f" aria-label="omega igual a dos pi por f"><i>ω</i> = 2π<i>f</i></div>
+<p>El módulo de la impedancia relaciona la tensión eficaz del generador, <i>V</i><sub>g</sub>, con la corriente eficaz, y su argumento es lo que la tensión va adelantada a la corriente:</p>
+<div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="módulo de Z equivalente igual a V sub g partido por I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
+<div class="eq" data-tex="\arg Z_{\mathrm{eq}}=\varphi_{V_g}-\varphi_I" aria-label="argumento de Z equivalente igual a fi de V sub g menos fi de I">arg <i>Z</i><sub>eq</sub> = <i>φ</i><sub>Vg</sub> − <i>φ</i><sub>I</sub></div>
+<p>El osciloscopio no mide corrientes, pero en la resistencia la tensión <i>V</i><sub>R</sub> y la corriente van a la vez. Por eso <i>φ</i><sub>I</sub> = <i>φ</i><sub>VR</sub>, y la corriente se obtiene con la ley de Ohm:</p>
+<div class="eq" data-tex="I=\dfrac{V_R}{R}" aria-label="I igual a V sub R partido por R"><i>I</i> = <i>V</i><sub>R</sub>/<i>R</i></div>
+<p>En la pantalla se mide la tensión de pico a pico, Δ<i>V</i><sub>pp</sub>, que en una onda senoidal da el valor eficaz:</p>
+<div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{\Delta V_{\mathrm{pp}}}{2\sqrt2}" aria-label="V eficaz igual a delta V de pico a pico partido por dos raíz de dos"><i>V</i><sub>ef</sub> = Δ<i>V</i><sub>pp</sub>/(2√2)</div>
+<p>y el tiempo Δ<i>t</i> que una onda va por detrás de la otra, que da el desfase, siendo <i>T</i> el periodo:</p>
+<div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta fi igual a dos pi por delta t partido por T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
+<h2>Qué hacer</h2>
+<p>El circuito está montado y encendido. En la placa de inserción están en serie la bobina, de 10&nbsp;mH, y la resistencia, de 1&nbsp;kΩ. La sonda de aro amarillo lleva la tensión del generador, <i>V</i><sub>g</sub>, al canal&nbsp;1, y la de aro azul, la de la resistencia, <i>V</i><sub>R</sub>, al canal&nbsp;2.</p>
+<svg class="esq" viewBox="0 0 330 178" role="img" aria-label="Esquema del montaje: el generador, la bobina y la resistencia en serie. El canal 1 se engancha entre el generador y la bobina; el canal 2, entre la bobina y la resistencia, y las masas, en el hilo de abajo">
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 88 V56 H128 M188 56 H262 V84 M262 124 V152 H52 V118"/><path d="M128 56 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0"/>
+<circle cx="52" cy="103" r="15"/><path d="M43 103 q4.500 -10 9 0 t9 0"/><rect x="254" y="84" width="16" height="40"/>
+<path d="M90 56 V28 M224 56 V28 M157 152 V160 M147 160 H167 M151 164.500 H163 M155 169 H159"/>
+</g>
+<g fill="currentColor" stroke="none">
+<circle cx="90" cy="56" r="3"/><circle cx="224" cy="56" r="3"/><circle cx="157" cy="152" r="3"/><path d="M262 76 L257.600 66 H266.400 Z"/>
+<g font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic" font-size="15" text-anchor="middle"><text x="20" y="108">V<tspan font-size="10" dy="3">g</tspan></text><text x="158" y="40">L</text><text x="287" y="109">R</text><text x="277" y="74">I</text></g>
+<g font-family="KaTeX_Main,'Times New Roman',serif" font-size="13" text-anchor="middle"><text x="90" y="21">canal 1</text><text x="224" y="21">canal 2</text><text x="188" y="172">masa</text></g>
+</g></svg>
+<p><b>Los componentes.</b> Con «Medir <i>R</i>» y «Medir <i>L</i>», el componente sale del circuito y se pone entre las dos pinzas del polímetro. El botón «Polímetro» lo acerca, y otro toque devuelve la vista. Gira su selector hasta el alcance más pequeño en el que quepa la medida, que es el que da más cifras; si no cabe, en la pantalla queda solo un 1 a la izquierda. Anota <i>R</i> y <i>L</i>, y vuelve a «Circuito».</p>
+<p><b>La señal.</b> El generador da una onda senoidal de 50&nbsp;kHz y 2&nbsp;V de amplitud, que en su pantalla son 4&nbsp;Vpp. Las dos cosas se cambian con «Señal». Anota la frecuencia <i>f</i> que mide el osciloscopio: está arriba, a la derecha de su pantalla.</p>
+<p><b>Las amplitudes.</b> Elige en «CH1» y en «CH2» la escala con la que cada onda ocupa la mayor altura posible sin salirse. Con «Δ<i>V</i><sub>1</sub>» aparecen dos cursores horizontales: lleva uno al máximo de la onda del canal&nbsp;1 y el otro al mínimo, y anota Δ<i>V</i>. Repite con «Δ<i>V</i><sub>2</sub>» y la onda del canal&nbsp;2.</p>
+<p><b>El desfase.</b> Elige en «Tiempo» la escala con la que se ve poco más de un periodo. Con «Δ<i>t</i>» aparecen dos cursores verticales: pon uno donde la onda del canal&nbsp;1 cruza el eje horizontal al subir, y el otro donde lo cruza después la del canal&nbsp;2. Anota Δ<i>t</i>. Las dos ondas tienen que estar centradas en ese eje, con la posición a cero.</p>
+<p><b>Las ondas.</b> «Parar» deja fija la imagen: haz una captura de la pantalla en la que se vean las dos ondas con sus escalas.</p>
+<p><b>Resultado.</b> Calcula la corriente eficaz, el módulo y el argumento de <i>Z</i><sub>eq</sub>, con sus errores. Calcula después los dos con la primera ecuación, a partir de los valores de <i>R</i>, <i>L</i> y <i>f</i> que has medido, y compáralos.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>R</i> ± <i>ε</i> (Ω)</th><th><i>L</i> ± <i>ε</i> (H)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th>Δ<i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th>Δ<i>V</i><sub>2</sub> ± <i>ε</i> (V)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>V</i><sub>g</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>R</sub> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th><th>Δ<i>φ</i> ± <i>ε</i> (rad)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<table><tr><th></th><th>Medida</th><th>Calculada</th></tr><tr><td>|<i>Z</i><sub>eq</sub>| ± <i>ε</i> (Ω)</td><td></td><td></td></tr><tr><td>arg <i>Z</i><sub>eq</sub> ± <i>ε</i> (rad)</td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>Δ<i>t</i> se mide con dos cursores de tiempo, que avanzan de punto en punto de la pantalla. En cada cuadro hay 50 puntos, así que el error de cada cursor es la escala de tiempo dividida entre 50: 0,04&nbsp;µs con 2&nbsp;µs por cuadro.</p>
+<p>Δ<i>V</i> se mide con dos cursores de tensión. Aquí cuenta el grosor del trazo: pon cada uno en el centro de la línea y toma como error la escala de voltios dividida entre 25, 0,02&nbsp;V con 500&nbsp;mV por cuadro.</p>
+<p>En el polímetro, el error es una unidad de la última cifra: 0,001&nbsp;kΩ en el alcance de 2&nbsp;kΩ y 0,01&nbsp;mH en el de 20&nbsp;mH. El de la frecuencia, también: 0,01&nbsp;kHz.</p>
+<p>La bobina es un hilo muy fino con muchas vueltas y tiene además unos 30&nbsp;Ω de resistencia, que se pueden medir poniendo el polímetro en ohmios. La fórmula no los cuenta, porque aquí casi no cambian la impedancia.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato o sobre la placa para verlos de cerca, y otro para volver. Las ruedas del osciloscopio y del generador se giran arrastrándolas alrededor de su centro, y sus teclas se pulsan, como en los de verdad. Los cursores se pueden arrastrar en la pantalla ampliada, y con doble clic se hace más grande. Tocar la bobina o la resistencia la lleva al polímetro o la devuelve al circuito. El altavoz quita o pone el sonido. El botón naranja enseña a cámara lenta la corriente y el campo magnético de la bobina, y en la pantalla, el punto que se está dibujando.</p>
+<p class="note">Gemelo de la práctica: los valores reales de <i>R</i> y de <i>L</i> cambian de un montaje a otro, dentro de su tolerancia, y el generador tiene 50&nbsp;Ω de resistencia de salida, por lo que su tensión baja un poco al conectar el circuito · CC BY-NC-SA 4.0</p>

@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  22,
+  105.04,
+  78.57,
+  14.25
+ ],
+ "html": "<text x=\"22\" y=\"116\" class=\"m a\" font-size=\"12\">φ <tspan class=\"eqs\">=</tspan> 2π Δt/T</text>",
+ "blk": "circuitos"
+}

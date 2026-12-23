@@ -1,7 +1,7 @@
 //@@FILE ../common/emo_fin.js
 /* ================= estado ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: el valor real de la resistencia (marcada con un 5 %) y de la bobina (con un 10 %), la resistencia del hilo de la bobina y la calibración de los dos canales
-function newLab(){const u=k=>(rnd()-.5)*2*k;return {r:1000*(1+u(.025)),l:.0100*(1+u(.055)),d:31*(1+u(.07)),g:[1+u(.012),1+u(.012)],z:[u(.03),u(.03)]}}
+function newLab(){const u=k=>(rnd()-.5)*2*k;return {r:1000*(1+u(.025)),l:.0100*(1+u(.055)),d:31*(1+u(.07)),g:[1+u(.012),1+u(.012)],z:[u(.015),u(.015)]}}
 let LAB=newLab();const SESV=1;
 // al abrir: onda senoidal de 2 V de amplitud y 50 kHz, los dos canales centrados y los cursores de tiempo separados un periodo. p: 0, los dos componentes en el circuito; 1, la resistencia en el polímetro; 2, la bobina. tb: lo que mueven los dos deslizadores. pos: el selector del polímetro para cada una
 const initState=()=>({p:0,tb:4,pos:['OHM2k','IND20m'],g:gdIni({f:5e4,a:4,w:0}),o:osIni({c:[{on:1,v:7,p:0,ac:0,inv:0},{on:1,v:6,p:0,ac:0,inv:0}],t:osT(5e-6),x:0,cu:{on:1,t:0,l:1,s:0,x:[-2,2],y:[2,-2]}})});let S=initState();
@@ -35,31 +35,36 @@ const mide=()=>{const v=lleg(),c=PM_.lee(v===null?null:v*RUI);if(c)refresca();re
 setInterval(()=>{if(document.hidden)return;RUI=1+(Math.random()-.5)*3e-4;mide()},1100);
 // sin pasar por set, que enseñaría un instante la lectura anterior en el alcance nuevo
 const sel=id=>{PM_.pos=id;PM_.gs.rotation.z=-podP(id).an*DEG},cual=()=>S.p===2?1:0;
+const rotM=()=>RT.forEach((r,i)=>{r.visible=S.p===i+1});
 function setDial(id){if(PM_.pos===id)return;S.pos[cual()]=id;sel(id);gol('salto',.22,1.15,PM_.g.position);mide();mcSync();invalidate()}
 /* ================= llevar R o L al polímetro ================= */
 const XC=[(xN(1)+xN(2))/2,(xN(0)+xN(1))/2],ZC=[PI.z('h'),PI.z('g')]; // sitio de R y de L en el circuito
 const enS=(k,z)=>z?rdPo(MX(ZON.x,0,ZON.zc)):rdPo(MX(XC[k-1],0,ZC[k-1]));
 function lleva(vuela){for(const [k,z] of[[1,CR],[2,CL_]]){const b=enS(k,S.p===k);if(!vuela){VL.L.delete(k);z.pon(b);continue}if(z.fu===(S.p===k))continue;const h=k===1?.026:.044,p=()=>PLA.g.position;VL.va(k,z,b,{T:1.35,h,ea:V3(0,.016,0),eb:V3(0,.016,0),ini(){gol('plastico',.10,1.6,p)},fin(){gol('plastico',.14,1.25,p);gol('plastico',.10,1.45,p,.045);caminos();mide();cambia()}})}CR.fu=S.p===1;CL_.fu=S.p===2}
-function setP(p){if(p===S.p)return;S.p=p;const id=S.pos[cual()];if(p&&id!==PM_.pos){sel(id);gol('salto',.22,1.15,PM_.g.position)}lleva(true);mide();cambia();invalidate()}
+function setP(p){if(p===S.p)return;S.p=p;const id=S.pos[cual()];if(p&&id!==PM_.pos){sel(id);gol('salto',.22,1.15,PM_.g.position)}lleva(true);rotM();mide();cambia();invalidate()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. zo: el rincón del polímetro en la placa (columna, fila de los hilos y fila del componente); a: hacia dónde sale el cable de sus dos pinzas. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{osc:[.150,-.135,0],gen:[-.205,-.105,.06],pla:[.150,.165,0],bif:[.010,.165,.75],pol:[-.048,.030,.05],zo:[9,'j','g'],a:[[-2.25,.38],[-2.62,.36]]},T:{osc:[.055,-.190,0],gen:[-.107,.118,.05],pla:[.100,.106,0],bif:[-.004,.172,.85],pol:[.128,.545,-.05],zo:[52,'f','h'],a:[[.95,.40],[1.25,.36]]}};let LK='';
+// rótulos en la mesa, delante del polímetro: lo que mide en cada caso
+const RT=['RESISTENCIA','AUTOINDUCCIÓN'].map((t,i)=>mesaT(0,0,0,t,'',i?.150:.125));
 const CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
-// por dónde pasan en la mesa los cables que, si no, rozarían algo. Los de masa, en las medidas de la placa: el del canal 1 pasa por debajo de la otra sonda y el del canal 2 lo rodea por fuera
-const DX=PI.x(27)-PI.x(25),VIA={S:{},T:{a:{v:[[.182,.505],[.196,.420],[.196,.300],[.188,.190]]},b:{v:[[.196,.500],[.210,.420],[.210,.290],[.204,.180]]}}},VM={M0:[[-.0035+DX,.0030,-.089],[.004+DX,-.086],[.024+DX,-.087],[.040+DX,-.079],[.043+DX,-.062]],M1:[[.045+DX,-.101],[.076+DX,-.099],[.098,-.084],[.101,-.062],[.086,.0060,-.046]]};
+// por dónde pasan en la mesa los cables que, si no, rozarían algo (los del polímetro, desde la pinza). Los de masa, en las medidas de la placa: el del canal 1 pasa por debajo de la otra sonda y el del canal 2 lo rodea por fuera
+const DX=PI.x(27)-PI.x(25),VIA={S:{},T:{a:{v:[[.182,.205],[.190,.290],[.194,.400],[.193,.500],[.180,.556],[.158,.574]]},b:{v:[[.209,.190],[.213,.290],[.213,.400],[.204,.470]]}}},VM={M0:[[-.0035+DX,.0030,-.089],[.004+DX,-.086],[.024+DX,-.087],[.040+DX,-.079],[.043+DX,-.062]],M1:[[.045+DX,-.101],[.076+DX,-.099],[.098,-.084],[.101,-.062],[.086,.0060,-.046]]};
 const sal=(O,k)=>O.sal(EXI[k]),CB={a:()=>HO.set('a',PZ.a.sal(),PM_.sal(PM_.cl.COM),(VIA[LK].a||{}).v,CO),b:()=>HO.set('b',PZ.b.sal(),PM_.sal(PM_.cl.V),(VIA[LK].b||{}).v,CO)},cable=k=>{if(LK)CB[k]()};
 function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||{})};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));for(const i of[0,1]){s(HS,'S'+i,sal(OS,'o'+i),sal(PLA,'s'+i));HM.set('M'+i,sal(PLA,'m'+i),sal(PLA,'n'+(1-i)),VM['M'+i].map(q=>{const p=hacia(PLA.W,q[0],q.length>2?q[1]:.0011,q[q.length-1]);return [p.x,p.y,p.z]}),{k:i?.010:.003,k2:.010})}s(HP,'R',sal(BIF,'br'),sal(PLA,'r'));s(HP,'K',sal(BIF,'bk'),sal(PLA,'k'));
  {const a=OS.red();HR.set('O',...redA(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redA(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}
  COP.pon();caminos()}
 // el camino de la corriente por las patillas de la bobina y por la resistencia
 function caminos(){const w=(x,y,z)=>V3(x,y,z).applyMatrix4(PLA.W),y=PI.H,[r,l]=ZC,a=xN(0),b=xN(1),c=xN(2),li=P=>{const q=piCod(P.map(p=>w(...p).toArray()),.0011);q.L=q.getLength();return q},m=(a+b)/2,n=(b+c)/2,hL=y+.0008,hR=y+.0044;HC.c={L1:li([[a,y,l],[a,hL,l],[m-.0025,hL+.0016,l]]),L2:li([[m+.0025,hL+.0016,l],[b,hL,l],[b,y,l]]),L3:li([[b,y,r],[b,hR,r],[n-.0028,hR,r]]),L4:li([[n+.0028,hR,r],[c,hR,r],[c,y,r]])};CORC.pon();for(const k in CORC.L){const e=CORC.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*7}}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['pla',PLA],['bif',BIF],['pol',PM_]])o.sit(...L[k]);ZON.pon(L.zo);[PZ.a,PZ.b].forEach((q,i)=>q.pon(rdPo(mul(PLA.W,ciEje([ZON.x+(i?SEP:-SEP),PI.H+.0056,ZON.zh],rdDi(...L.a[i]))))));lleva(false);cables()}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['pla',PLA],['bif',BIF],['pol',PM_]])o.sit(...L[k]);ZON.pon(L.zo);[PZ.a,PZ.b].forEach((q,i)=>q.pon(rdPo(mul(PLA.W,ciEje([ZON.x+(i?SEP:-SEP),PI.H+.0056,ZON.zh],rdDi(...L.a[i]))))));lleva(false);cables();for(const r of RT){const p=hacia(PM_.W,0,0,.022);r.position.set(p.x,.0003,p.z);r.rotation.y=PM_.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};
-function applyState(){sel(S.pos[cual()]);if(LK){lleva(false);caminos()}pintaG();mide();adq();mcSync();invalidate()}
+function applyState(){sel(S.pos[cual()]);rotM();if(LK){lleva(false);caminos()}pintaG();mide();adq();mcSync();invalidate()}
 // a cámara lenta, una vuelta de la señal dura 6 s
 const TL=6;let fL=0,VIS=false;const ptx=()=>osPt(S.o,TR,OSE.per,fL*SIG.T);
-function paso(dt){let mv=false;PAN_O.ver();if(VL.anda(dt))mv=true;
+// al acercarse al polímetro, los recuadros de la izquierda lo taparían y no hacen falta: se quitan, y al alejarse, vuelven
+let cerc=false;const verP=()=>{const H=box.clientHeight,[a,b]=[0,PO.H].map(y=>hacia(PM_.M,0,y,0).project(CAM)),q=a.z<1&&Math.abs(a.x+b.x)<1.7&&Math.abs(a.y-b.y)/2>(cerc?.56:.64);if(q!==cerc){cerc=q;PAN_O.pin.el.classList.toggle('fuera',q)}};
+function paso(dt){let mv=false;PAN_O.ver();verP();if(VL.anda(dt))mv=true;
  tA+=dt;if(AUGON&&SIG&&SIG.on){fL=(fL+dt/TL)%1;const k=iu(SIG,fL)/1e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);CAB.pon(cl(k,-1,1),Math.atan2(CAM.position.x-CL_.g.matrixWorld.elements[12],CAM.position.z-CL_.g.matrixWorld.elements[14])-PLA.g.rotation.y);VIS=true;if(tA>.05){tA=0;S.o.run?adq():pinta()}mv=true}else{if(VIS){COP.anda(false,0);CORC.anda(false,0);CAB.no();VIS=false;mv=true}if(tA>.19&&S.o.run){tA=0;adq();refresca()}}
  return mv?true:S.o.run?2:false}
 function augSync(){tA=1;if(!AUGON){TR&&(TR.pt=null);pinta()}invalidate()}
