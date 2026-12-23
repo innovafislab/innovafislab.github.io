@@ -28,7 +28,7 @@ function cajaN(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{w,d,h,cx,xi,zi,zo}=
  if(o.pon)o.pon(B);O.cl={};for(const [j,[c,s,f,e,col,a]] of Object.entries(o.cl||{}))O.cl[j]=clav(B,mul(cn6(c,s,f,e),MX(0,0,.0004)),col,a);
  B.done();O.cen=()=>hacia(O.W,0,.045,0);return O}
 /* ----- elementos en cápsula transparente, con dos patas a 19 mm, según z ----- */
-const crTra=mat('#dfe7e4',.10,0,{transparent:true,opacity:1,depthWrite:false,nocast:true,id:'crt',order:4,frag:'{vec3 V=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-vWP);float f=1.-abs(dot(normal,V));diffuseColor.a=.09+.58*f*f*f+.05*texture2D(tN,vOP.xy*9.+vOP.z*7.).g;}'}),
+const crTra=mat('#dfe7e4',.10,0,{transparent:true,opacity:1,depthWrite:false,nocast:true,id:'crt',order:4,frag:'{vec3 V=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);float f=1.-abs(dot(normal,V));diffuseColor.a=.09+.58*f*f*f+.05*texture2D(tN,vOP.xy*9.+vOP.z*7.).g;}'}),
  crBor=mat('#eef4f2',.16,0,{transparent:true,opacity:.38,depthWrite:false,nocast:true,id:'crbo',order:5}),crRes=mat('#cfae7f',.36,0,{grain:.000010,gs:.012,cloud:.25,id:'crr'}),crMar=mat('#5b2f18',.40,0,{id:'crm'}),crVer=mat('#2f7a3d',.40,0,{id:'crv'}),crOro=mat('#b58b3c',.34,.45,{id:'cro'}),crAma=mat('#d9bf52',.36,0,{grain:.000012,gs:.014,cloud:.35,id:'cra'});
 // caja, tapa y patas; f(x, W, H): lo que va impreso en la tapa, en blanco sobre negro (milímetros)
 function capsula(B,w,l,h,f,id){const g=.0013,y0=.0006;for(const s of[-1,1]){B.add(rbox(g,h-.0016,l,.0003,.02),crTra,MX(s*(w-g)/2,y0+(h-.0016)/2,0)).add(rbox(w-2*g,h-.0016,g,.0003,.02),crTra,MX(0,y0+(h-.0016)/2,s*(l-g)/2));

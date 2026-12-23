@@ -1,7 +1,7 @@
 /* ================= balanza de torsión en su soporte, y espiras que se cuelgan de ella ================= */
 // Las de la foto de la ficha. Marco propio de la balanza: el hilo es el eje y y pasa por el origen; la mesa, y = 0; z, delante; la barra va según x. Usa emo_apa.js, emo_rc.js (hexG, crTra) y phy.js (varilla cuadrada)
 // R, hd, yd: radio, altura y base del tambor de la escala; y0, y1: extremos de la caja; yb: barra; L: brazo; yh: base del portaespiras; ym: varilla de abajo; hx: dónde llegan a ella los hilos; ga: giro del tambor por cada 0,1 mN·m; px, pz: varilla del soporte
-const TB={R:.0830,hd:.0350,yd:.6060,y0:.4430,y1:.6040,yb:.5060,L:.1080,yh:.3065,ym:.3205,hx:.0860,ga:33*DEG,px:.0240,pz:-.2350,zs:.0143,fm:6*DEG};
+const TB={R:.0830,hd:.0350,yd:.6060,y0:.4430,y1:.6040,yb:.5060,L:.1080,yh:.3065,ym:.3205,hx:.0860,ga:33*DEG,px:.0240,pz:-.2500,zs:.0143,fm:6*DEG,gi:.46};
 const TBK=1e-4/TB.ga; // par por radián de giro del hilo (N·m)
 const toGri=mat('#6f7f7b',.46,.03,{grain:.000040,gs:.018,cloud:.22,scr:.28,wear:.35,wcol:'#a4afac',id:'tog'}),toAla=mat('#c3c8c5',.46,.05,{grain:.000030,gs:.018,cloud:.22,scr:.25,id:'toa'}),toBla=mat('#f1f0ea',.38,0,{grain:.000014,gs:.020,cloud:.16,scr:.22,id:'tob'}),toNar=mat('#e0521b',.38,0,{grain:.000012,gs:.018,cloud:.2,scr:.15,id:'ton'}),toPla=mat('#dfe1e2',.26,.92,{cloud:.25,scr:.35,id:'top'}),toHil=mat('#e4e4e0',.30,.75,{cloud:.25,scr:.20,dust:.02,id:'toh'});
 // polígono con las esquinas redondeadas: [[x, y, r (mm)]…]
@@ -34,16 +34,16 @@ function balanza(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,hd,yd,y0,y1,yb,
  // taco de abajo, con el portahilo; hilo; señal fija
  B.add(rbox(.0490,.0240,.0340,.0010,.01),M.pla,MX(0,y0+.0140,-.0020)).add(lathe([[0,y0+.0255],[.0052,y0+.0255],[.0052,y0+.0310],[.0030,y0+.0350],[0,y0+.0350]],.0005,26),M.nik).add(cyl(.0005,y0+.0340,yb,.0001,8,{cell:.05}),M.ste).add(cyl(.0010,yb,yd,.0002,12,{cell:.05}),toPla);
  for(const s of[-1,1])tornC(B,mul(MX(s*.0190,y0+.0140,.0151),AZ),.0022,'cruz',M.nik,s*.5);
- B.add(rbox(.0136,.0068,.0014,.0003,.01),M.wht,MX(0,yb-.0125,zs-.0007)).add(rbox(.0182,.0026,.0018,.0003,.01),toGri,MX(.0157,yb-.0135,zs-.0016)).add(rbox(.00050,.0050,.0002,.00005,.01,1),M.blk2,MX(0,yb-.0116,zs+.00004));
- // índice de la escala: lámina transparente con un hilo rojo, sujeta por debajo
- B.add(rbox(.0080,.0018,R-.0120,.0005,.02),toGri,MX(0,yd-.0021,.0120+(R-.0120)/2+.0014)).add(rbox(.0120,hd+.0036,.0012,.0004,.02),crTra,MX(0,yd+hd/2-.0012,R+.0026)).add(rbox(.0120,.0034,.0018,.0004,.01),toGri,MX(0,yd-.0021,R+.0026)).add(rbox(.00032,hd+.0010,.00016,.00005,.03,1),toRoj,MX(0,yd+hd/2,R+.0019));
+ B.add(rbox(.0136,.0092,.0014,.0003,.01),M.wht,MX(0,yb-.0137,zs-.0007)).add(rbox(.0190,.0026,.0018,.0003,.01),toGri,MX(.0160,yb-.0166,zs-.0016)).add(rbox(.00050,.0050,.0002,.00005,.01,1),M.blk2,MX(0,yb-.0116,zs+.00004));
+ // índice de la escala: lámina transparente con un hilo rojo, sujeta por debajo; mira hacia el alumno (gi: su giro respecto al frente de la caja)
+ B.push(MX(0,0,0,0,TB.gi));B.add(rbox(.0080,.0018,R-.0120,.0005,.02),toGri,MX(0,yd-.0021,.0120+(R-.0120)/2+.0014)).add(rbox(.0120,hd+.0036,.0012,.0004,.02),crTra,MX(0,yd+hd/2-.0012,R+.0026)).add(rbox(.0120,.0034,.0018,.0004,.01),toGri,MX(0,yd-.0021,R+.0026)).add(rbox(.00032,hd+.0010,.00016,.00005,.03,1),toRoj,MX(0,yd+hd/2,R+.0019));B.pop();
  // soporte: trípode, varilla cuadrada, brazo de la balanza y varilla de los bornes, con sus nueces
  {const m=MX(px,0,pz,0,o.tri||0);B.push(m);B.add(G_TRT,toGri,MX(0,.0180,0,-Math.PI/2));for(let i=0;i<3;i++){const t=i*TAU/3,x=.1100*Math.cos(t),z=-.1100*Math.sin(t);B.add(G_PIR,M.pla,MX(x,0,z)).add(cyl(.0046,.0170,.0520,.0006,18),M.nik,MX(x,0,z)).add(cyl(.0074,.0466,.0486,.0004,24),M.nik,MX(x,0,z))}palaE(B,mul(MX(0,.0330,0,0,Math.PI/3),MX(0,0,0,0,0,-Math.PI/2)),.0560);B.pop()}
  rodQ(B,px,pz,.0186,.6620,toPla);const y2=y1-.0220,y3=.4700,x3=px+.0240;B.add(cyl(.0050,.0232,-pz+.0260,.0008,22,{cell:.03}),M.ste,mul(MX(0,y2,0),MX(0,0,0,-Math.PI/2))).add(cyl(.0085,.0231,.0310,.0008,26),toGri,mul(MX(0,y2,0),MX(0,0,0,-Math.PI/2)));nuezE(B,px,y2,pz,-px);
  B.add(cyl(.0050,.0290,-pz+.0300,.0008,22,{cell:.03}),M.nik,mul(MX(x3,y3,0),MX(0,0,0,-Math.PI/2)));nuezE(B,px,y3,pz,x3-px);
  // bornes: dos columnas de níquel sobre la varilla, aisladas de ella; las clavijas entran por arriba y los hilos salen por abajo
  O.cl={};O.hi=[];for(const [j,z] of[['a',-.0440],['b',-.0700]]){B.add(cyl(.0074,-.0060,.0060,.0006,26),M.pla,mul(MX(x3,y3,z),AZ)).add(lathe([[0,-.0270],[.0036,-.0270],[.0036,-.0110],[.0050,-.0090],[.0050,.0200],[.0044,.0208],[.0021,.0208],[.0021,.0150],[0,.0150]],.0004,28),M.nik,MX(x3,y3,z)).add(G_HQN,M.blk2,MX(x3,y3+.0206,z)).add(cyl(.0024,.0050,.0098,.0005,16),M.nik,mul(MX(x3,y3+.0120,z),MX(0,0,0,0,0,-Math.PI/2)));
-  const c=(o.cl||{})[j];if(c)O.cl[j]=clav(B,mul(MX(x3,y3+.0208,z,-Math.PI/2)),c[0],c[1]);O.hi.push(V3(x3,y3-.0262,z))}
+  const c=(o.cl||{})[j];if(c)O.cl[j]=clav(B,mul(MX(x3,y3+.0208,z,-Math.PI/2)),c[0],c[1]);O.hi.push(V3(x3,y3-.0271,z))}
  B.done();
  // tambor y su mando
  {const g=new THREE.Group();O.g.add(g);O.gd=g;const D=O.D=new Cuerpo(g);D.add(lathe([[0,yd],[R-.0010,yd],[R,yd+.0010],[R,yd+hd-.0012],[R-.0012,yd+hd],[0,yd+hd]],.0008,160,{cell:.006}),toEsc).add(lathe([[0,yd+hd-.0002],[.0225,yd+hd-.0002],[.0212,yd+hd+.0270],[.0200,yd+hd+.0285],[0,yd+hd+.0285]],.0012,72,{mod:KN(36,.020),r0:.0218}),toBla).add(cyl(.0030,yd+hd+.0280,yd+hd+.0290,.0003,20),M.nik);
@@ -57,16 +57,16 @@ function balanza(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,hd,yd,y0,y1,yb,
   // varilla negra en U: baja de los dos extremos y pasa por el portaespiras
   const r=.0170,P=[[-L,yb-.0110,0],[-L,yb-.0500,0],[-L,(yb+ym)/2,0],[-L,ym+r+.0100,0]];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;P.push([-L+r-r*Math.cos(a),ym+r-r*Math.sin(a),0])}P.push([-L/2,ym,0],[0,ym,0]);const Q=P.slice(0,-1).reverse().map(p=>[-p[0],p[1],p[2]]);N.add(tube(P.concat(Q),.00125,170,10),M.pla);
   // los dos hilos de la espira, torcidos, van por encima de la varilla y entran por arriba en el portaespiras
-  {const c=new THREE.CatmullRomCurve3([[TB.hx,ym+.0034,0],[TB.hx-.012,ym+.0030,0],[.050,ym+.0030,0],[.026,ym+.0034,0],[.0175,ym+.0062,0],[.0120,ym+.0120,.0004],[.0060,ym+.0128,.0008],[.0026,ym+.0100,.0006],[.0020,ym+.0060,.0004]].map(q=>V3(...q)),false,'centripetal');for(const [f,k] of[[0,'r'],[Math.PI,'k']])N.add(new THREE.TubeGeometry(torc(c,.0009,.0090,f,110),200,.00075,6,false),CLC[k][1])}
+  {const c=new THREE.CatmullRomCurve3([[TB.hx,ym+.0040,0],[TB.hx-.012,ym+.0033,0],[.050,ym+.0031,0],[.026,ym+.0034,0],[.0175,ym+.0062,0],[.0120,ym+.0120,.0004],[.0060,ym+.0128,.0008],[.0026,ym+.0100,.0006],[.0020,ym+.0060,.0004]].map(q=>V3(...q)),false,'centripetal');for(const [f,k] of[[0,'r'],[Math.PI,'k']])N.add(new THREE.TubeGeometry(torc(c,.0009,.0090,f,110),200,.00075,6,false),CLC[k][1])}
   // portaespiras: el casquillo de arriba, fijo a la varilla, lleva marcas cada 15°
   N.add(lathe([[0,ym-.0040],[.0140,ym-.0040],[.0140,ym+.0060],[.0130,ym+.0070],[0,ym+.0070]],.0007,50),toNar);for(let i=-6;i<=6;i++){const a=i*15*DEG;N.add(rbox(i%3?.0005:.0008,i%3?.0036:.0056,.0003,.0001,.01,1),M.wht,mul(MX(0,ym-.0040+(i%3?.0018:.0028),0,0,a),MX(0,0,.0140)))}
   N.done()}
  {const g=new THREE.Group();O.gb.add(g);g.position.y=yh;O.gh=g;const H=O.H=new Cuerpo(g);H.add(lathe([[0,0],[.0132,0],[.0140,.0008],[.0140,.0096],[0,.0096]],.0006,50),toNar).add(rbox(.0009,.0090,.0004,.0001,.01,1),M.wht,MX(0,.0050,.0140));for(const s of[-1,1])H.add(ring(.0016,.0027,-.0003,.0040,.0002,20),M.nik,MX(s*CN6.zi,0,0)).add(G_HQN,M.blk2,mul(MX(s*CN6.zi,-.00032,0,Math.PI),new THREE.Matrix4().makeScale(.75,1,.75)));H.done()}
  // T: lectura (N·m); c: giro del mando del cero; f: giro de la barra; a: ángulo entre la normal de la espira y el eje de las bobinas. Los tres giros, en el mismo sentido: el tambor empuja la barra hacia ángulos mayores
- O.lee=T=>{O.gd.rotation.y=-T/1e-4*TB.ga};O.cero=c=>{O.gc.rotation.y=c};O.gira=f=>{O.gb.rotation.y=-f};O.orienta=a=>{O.gh.rotation.y=Math.PI/2-a};O.lee(0);O.orienta(0);
+ O.lee=T=>{O.gd.rotation.y=TB.gi-T/1e-4*TB.ga};O.cero=c=>{O.gc.rotation.y=c};O.gira=f=>{O.gb.rotation.y=-f};O.orienta=a=>{O.gh.rotation.y=Math.PI/2-a};O.lee(0);O.orienta(0);
  O.cen=()=>hacia(O.W,0,yb,0);
  // punto del tambor bajo el índice y punto de la señal, con la dirección desde la que se miran
- O.ind=()=>({c:hacia(O.W,0,yd+hd/2,R),n:rumbo(O.W,0,0,1)});O.sen=()=>({c:hacia(O.W,0,yb-.0080,zs),n:rumbo(O.W,0,0,1)});
+ O.ind=()=>({c:hacia(O.W,R*Math.sin(TB.gi),yd+hd/2,R*Math.cos(TB.gi)),n:rumbo(O.W,Math.sin(TB.gi),0,Math.cos(TB.gi))});O.sen=()=>({c:hacia(O.W,0,yb-.0080,zs),n:rumbo(O.W,0,0,1)});
  O.W2=()=>mul(O.W,new THREE.Matrix4().makeRotationY(O.gb.rotation.y));return O}
 const toRoj=mat('#d2201c',.40,0,{id:'tor'});
 /* ----- espiras de hilo plateado con su clavija de dos patas. Marco propio: el plano de la base del portaespiras; las patas, hacia +y y según x; el plano de la espira es el yz ----- */
@@ -76,4 +76,4 @@ function espiraE(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{n,d}=ESP[i],R=d/2,yc
  const ab=.0045/R;for(let j=0;j<n;j++){const x=(j-(n-1)/2)*e,P=[];for(let q=0;q<=64;q++){const a=ab+(TAU-2*ab)*q/64;P.push([x,yc+R*Math.cos(a),R*Math.sin(a)])}P.unshift([x*.6,-ESB-.0004,.0026],[x*.9,-ESB-.0028,.0034]);P.push([x*.9,-ESB-.0028,-.0034],[x*.6,-ESB-.0004,-.0026]);B.add(tube(P,ESR,n>1?150:140,9),toHil)}
  if(d>.1)for(const s of[-1,1])B.add(rbox(Math.max(.0062,n*e+.0036),.0100,.0056,.0008,.006),ME.neg,MX(0,yc,s*R));B.done();O.i=i;O.R=R;O.c=-yc;
  // de pie en la mesa: se apoya en la punta de las dos patas y en la parte baja del aro. (x, z): dónde; a: hacia dónde apuntan las patas
- O.pie=(x,z,a)=>{const r=R+ESR,l=O.c+.0090,b=Math.asin(-r/l);return mul(MX(x,r,z,0,a),MX(0,0,0,Math.PI/2-b),MX(0,O.c,0))};return O}
+ O.pie=(x,z,a)=>{const r=R+ESR,l=O.c+.0090,b=Math.asin(-r/l);return mul(MX(x,r+.0007,z,0,a),MX(0,0,0,Math.PI/2-b),MX(0,O.c,0))};return O}
