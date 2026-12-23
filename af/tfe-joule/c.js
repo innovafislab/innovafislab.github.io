@@ -45,13 +45,13 @@ function wSync(){const z=D.sh*Math.sin(2*Math.PI*13*D.st),f=D.te*.03*Math.sin(D.
  JT.gom.userData.u.uTe.value.set(.0022*D.te,.0012*D.te,.0018*D.te,D.tq*5.2)}
 const sig=()=>{mcSync();sigue()};
 let tuP=100;function setP(v){v=cl(v,0,PMX);if(v===S.p)return;S.p=v;if(Math.abs(v-tuP)>=3){tuP=v;SON.tecla(PRE_[S.g],.75);SON.roce({f:[['bandpass',1250,2.4]],v:.018,a:.006,d:.03,p:PRE_[S.g]})}sig()}
-function gas(g){if(g===S.g)return;SON.goma(PLL[S.g],1);SON.roce({r:'r',f:[['bandpass',2300,.7]],v:.10*Math.min(1,D.P/40),a:.004,d:.30,p:PLL[S.g]});S.g=g;S.on=1;D.P=Math.min(D.P,2);cual();ZGAS=null;invalidate();golpe(.016);setTimeout(()=>SON.goma(PLL[g],1.2),330);SC.updateMatrixWorld(true);BAKE.per=4;BAKE.request();sig()}
+function gas(g){if(g===S.g)return;SON.goma(PLL[S.g],1);SON.roce({r:'r',f:[['bandpass',2300,.7]],v:.10*Math.min(1,D.P/40),a:.004,d:.30,p:PLL[S.g]});S.g=g;S.on=1;D.P=Math.min(D.P,2);cual();ZGAS=null;invalidate();golpe(.016);setTimeout(()=>SON.goma(PLL[g],1.2),330);SC.updateMatrixWorld(true);LUCES.a();sig()}
 function abre(on){S.on=on?1:0;SON.boton(null,.35);sig()}
 // las dos gomas de esta disposición reciben siempre la luz, pero solo se ve, y da sombra, la que está puesta: así, al cambiar de gas, la nueva aparece ya iluminada
 const cual=()=>{GOM.forEach((r,i)=>r.forEach((b,j)=>{const e=i===(TALL?1:0),on=e&&j===S.g;b.g.visible=e;for(const q of b.g.children)if(q.isMesh){if(on){q.layers.enable(0);q.layers.enable(1)}else{q.layers.disable(0);q.layers.disable(1)}q.userData.noFit=!on}}))};
 function quieto(){const g=S.g;D.b=[0,0];D.o=[0,0];D.r=[0,0];D.b[g]=D.o[g]=S.on;D.r[g]=S.p/PMX;D.P=S.on?S.p:0;D.Pr=[0,0];D.Ph=[0,0];if(S.on){D.Pr[g]=PRE(S.p);D.Ph[g]=LAB.pb[g]}D.d=-LAB.mu[g]*D.P;D.sh=D.te=0}
 function applyState(){quieto();cual();mide();gasPos();wSync();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();LUCES.a();mcSync()}
 function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.mu)&&x.mu.length===2&&x.mu.every((v,i)=>v>c.mu[i]*.9&&v<c.mu[i]*1.1)&&x.T>20&&x.T<25&&Math.abs(x.o)<.06&&Math.abs(x.k-1)<.02&&Array.isArray(x.pb)&&x.pb.every(v=>v>20&&v<200)))return;LAB={mu:x.mu.map(Number),T:+x.T,o:+x.o,k:+x.k,pb:x.pb.map(Number)};S=Object.assign(initState(),{g:s.g?1:0,on:s.on?1:0,p:f('p',0,PMX,100)});if(Array.isArray(s.m)&&s.m.length===2&&s.m.every(q=>Array.isArray(q)&&q.length===4&&q[0]>=0&&q[0]<4&&q[1]>=-1&&q[1]<4))S.m=s.m.map(q=>[q[0]|0,q[1]|0,q[2]?1:0,typeof q[3]==='number'?q[3]:null]);S.aj=typeof s.aj==='number'&&Math.abs(s.aj)<2?s.aj:null}
 
 /* ================= el gas, que no se ve (vista añadida) ================= */
@@ -77,7 +77,7 @@ function gasZonas(){const L=[],v=V3(),cu=GOM[TALL?1:0][S.g].cu;for(let i=0;i<=16
 /* ================= lo que se oye ================= */
 // El gas silba al cruzar el disco y salir por la boca del tubo, más cuanto más pasa; en el manorreductor se oye más grave. El medidor zumba muy bajo, como cualquier aparato con transformador
 const PVO=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(0,.042,0)))),PLL=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(.185,0,0)))),PRE_=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(.125,-.10,0)))),PME=()=>V3(0,.10,0).applyMatrix4(GT.matrixWorld),PBO=()=>V3(XOL,YT+.02,0).applyMatrix4(GA.matrixWorld);
-SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.030,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.050,t:.22,p:()=>PRE_[S.g]});SON.capa('zum',{osc:[[100,1],[200,.35],[300,.22],[400,.06]],g:.0016,p:PME});
+SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.078,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.10,t:.22,p:()=>PRE_[S.g]});SON.capa('zum',{osc:[[100,1],[200,.35],[300,.22],[400,.06]],g:.0024,p:PME});
 let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D.te;SON.pon('gas',Math.pow(G,.85),.72+.34*Math.sqrt(G));SON.pon('red',Math.min(1.4,.55*G+e*.9),1+.5*e);SON.pon('zum',1)}
 GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.mesa(k)});
 
@@ -111,4 +111,6 @@ mcTabs([[0,'CO₂'],[1,'N₂']],()=>S.g,gas,'Gas');
 mcSl(()=>({l:()=>'Presión',n:'Presión, con el tornillo del manorreductor',a:0,b:PMX,s:.1,f:1,g:()=>S.p,w:setP,hl:'re'+S.g}));
 mcActs([{go:true,h:()=>IG+'<span>'+(S.on?'Cerrar el gas':'Abrir el gas')+'</span>',on:()=>abre(!S.on)}]);
 ventanitas(PIN);
-const API={SON,GOL,IM,ZN,D,GA,GT,GOM,CAS,LAY,setP,gas,abre,pulsaM,ajuste,wSync,quieto,PRE,GAS,DS,MV,BOT};
+// la luz con cada una de las dos gomas
+LUCES.def(()=>[0,1],()=>S.g,k=>GOM[TALL?1:0].forEach((b,j)=>{for(const q of b.g.children)if(q.isMesh)j===k?q.layers.enable(1):q.layers.disable(1)}));
+const API={SON,GOL,IM,ZN,LUCES,DSM,D,GA,GT,GOM,CAS,LAY,setP,gas,abre,pulsaM,ajuste,wSync,quieto,PRE,GAS,DS,MV,BOT};

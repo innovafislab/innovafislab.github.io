@@ -231,5 +231,26 @@
    235,
    2720
   ]
+ },
+ "tfe-joule": {
+  "file": "_tfe-joule.html",
+  "h4": "Expansión de Joule-Thomson",
+  "name": "tfe-joule-thomson",
+  "lab": "termo",
+  "view": [
+   -0.02,
+   0.36,
+   1.4,
+   0.04,
+   0.108,
+   -0.02
+  ],
+  "js": "window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }

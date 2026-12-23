@@ -1,1 +1,87 @@
-{"vertical": 1, "estados": [["inicial", null, 0], ["n2", "__app.gas(1);for(let i=0;i<400;i++)__app.paso(.02)", 100], ["cerrado", "__app.abre(0);for(let i=0;i<400;i++)__app.paso(.02)", 100]], "ok": [["cuerpo@a118", "cuerpo@a167", "goma metida en la boquilla del manorreductor"], ["cuerpo@a150", "wingAt@a150", "tuerca de mariposa en su tornillo"], ["cuerpo@a6[14]", "(wetMesh@a70|cuerpo@a167)", "manguera metida en su boquilla"], ["wetMesh@a70", "wetMesh@a76", "manguera metida en la boca de vidrio"], ["cableAt@a176", "cuerpo@a173", "cable en su clavija"], ["wetMesh@a76", "wetMesh@a78", "pared soldada al tubo"], ["cableAt@a170", "cuerpo@a(84|102)", "cable en su sonda y en su clavija"], ["cuerpo@a52", "tornC@a52", "tornillo en la chapa"], ["cableRed@a175", "espaldaPH@a92", "toma de red encastrada en la tapa"], ["cuerpo@a79", "wetMesh@a76", "disco poroso dentro del vidrio"], ["cajaPH@a92", "cuerpo@a107", "piloto montado en el frente"], ["cuerpo@a118", "wetMesh@a152", "cristal del manómetro"]]}
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "n2",
+   "__app.gas(1);for(let i=0;i<400;i++)__app.paso(.02)",
+   100
+  ],
+  [
+   "cerrado",
+   "__app.abre(0);for(let i=0;i<400;i++)__app.paso(.02)",
+   100
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a120",
+   "cuerpo@a169",
+   "goma metida en la boquilla del manorreductor"
+  ],
+  [
+   "cuerpo@a152",
+   "wingAt@a152",
+   "tuerca de mariposa en su tornillo"
+  ],
+  [
+   "cuerpo@a6[36]",
+   "(wetMesh@a72|cuerpo@a169)",
+   "manguera metida en su boquilla"
+  ],
+  [
+   "wetMesh@a72",
+   "wetMesh@a78",
+   "manguera metida en la boca de vidrio"
+  ],
+  [
+   "cableAt@a178",
+   "cuerpo@a175",
+   "cable en su clavija"
+  ],
+  [
+   "wetMesh@a78",
+   "wetMesh@a80",
+   "pared soldada al tubo"
+  ],
+  [
+   "cableAt@a172",
+   "cuerpo@a(86|104)",
+   "cable en su sonda y en su clavija"
+  ],
+  [
+   "cuerpo@a54",
+   "tornC@a54",
+   "tornillo en la chapa"
+  ],
+  [
+   "cableRed@a177",
+   "espaldaPH@a94",
+   "toma de red encastrada en la tapa"
+  ],
+  [
+   "cuerpo@a81",
+   "wetMesh@a78",
+   "disco poroso dentro del vidrio"
+  ],
+  [
+   "cajaPH@a94",
+   "cuerpo@a109",
+   "piloto montado en el frente"
+  ],
+  [
+   "cuerpo@a120",
+   "wetMesh@a154",
+   "cristal del manómetro"
+  ],
+  [
+   "cuerpo@a46",
+   "cuerpo@a48",
+   "el rabillo es el mismo tubo del serpentín"
+  ]
+ ]
+}

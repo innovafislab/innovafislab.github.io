@@ -20,14 +20,14 @@ const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localSto
   // golpe: L, modos [frecuencia, amplitud, caída (s)]
   golpe(L,v,p,t=0,k=1){if(!vale())return;const T=c.currentTime+t,g=sal(p,v);for(const [f,a,d] of L){const x=c.createOscillator(),y=c.createGain();x.frequency.value=f*k*(1+(Math.random()-.5)*.012);y.gain.setValueAtTime(0,T);y.gain.linearRampToValueAtTime(a,T+.0012);y.gain.exponentialRampToValueAtTime(a*.0006,T+d);x.connect(y);y.connect(g);x.start(T);x.stop(T+d+.02)}},
   // ----- los de siempre en el laboratorio -----
-  boton(p,v=1){this.roce({f:[['bandpass',2600,1.2]],v:.20*v,a:.0008,d:.014,p});this.golpe([[430,.05,.03],[1180,.035,.016],[210,.05,.035]],v,p);this.roce({f:[['bandpass',3300,1.4]],v:.10*v,a:.0008,d:.011,p,t:.085});this.golpe([[520,.022,.02],[1420,.018,.012]],v,p,.085)},
-  tecla(p,v=1){this.roce({f:[['bandpass',3100,2]],v:.09*v,a:.0006,d:.009,p});this.golpe([[2350,.012,.012],[900,.012,.014]],v,p)},
+  boton(p,v=1){v*=2;this.roce({f:[['bandpass',2600,1.2]],v:.20*v,a:.0008,d:.014,p});this.golpe([[430,.05,.03],[1180,.035,.016],[210,.05,.035]],v,p);this.roce({f:[['bandpass',3300,1.4]],v:.10*v,a:.0008,d:.011,p,t:.085});this.golpe([[520,.022,.02],[1420,.018,.012]],v,p,.085)},
+  tecla(p,v=1){v*=2.2;this.roce({f:[['bandpass',3100,2]],v:.09*v,a:.0006,d:.009,p});this.golpe([[2350,.012,.012],[900,.012,.014]],v,p)},
   metal(p,v=1,k=1){this.roce({f:[['highpass',2200]],v:.10*v,a:.0005,d:.012,p});this.golpe([[612,.10,.16],[1490,.075,.24],[2710,.05,.20],[4180,.030,.13],[5630,.016,.08],[205,.07,.05]],v,p,0,k)},
-  cristal(p,v=1,k=1){this.golpe([[2480,.050,.22],[4120,.032,.16],[6350,.018,.10],[930,.020,.03]],v,p,0,k)},
+  cristal(p,v=1,k=1){v*=1.8;this.golpe([[2480,.050,.22],[4120,.032,.16],[6350,.018,.10],[930,.020,.03]],v,p,0,k)},
   madera(p,v=1,k=1){this.roce({r:'m',f:[['lowpass',420]],v:.55*v,a:.0012,d:.07,p});this.golpe([[96,.22,.13],[171,.15,.09],[287,.08,.06],[455,.04,.035]],v,p,0,k)},
   goma(p,v=1){this.golpe([[165,.13,.07],[240,.05,.04]],v,p);this.roce({f:[['bandpass',900,.8]],v:.12*v,a:.002,d:.035,p})},
   // chirrido de una rosca o de un volante que gira durante s segundos
-  volante(p,s=.6,v=1){const n=Math.round(s*17);for(let i=0;i<n;i++){const t=(i+Math.random()*.35)/17;this.roce({f:[['bandpass',980+260*Math.random(),3.2],['highpass',420]],v:(.035+.03*Math.random())*v,a:.006,d:.036,p,t});if(Math.random()<.25)this.golpe([[1750+400*Math.random(),.006,.03]],v,p,t)}},
+  volante(p,s=.6,v=1){v*=2.6;const n=Math.round(s*17);for(let i=0;i<n;i++){const t=(i+Math.random()*.35)/17;this.roce({f:[['bandpass',980+260*Math.random(),3.2],['highpass',420]],v:(.035+.03*Math.random())*v,a:.006,d:.036,p,t});if(Math.random()<.25)this.golpe([[1750+400*Math.random(),.006,.03]],v,p,t)}},
   mesa(v=1){this.madera(null,1.1*v);this.roce({r:'m',f:[['lowpass',130]],v:.7*v,a:.002,d:.16});const n=5;for(let i=0;i<n;i++)this.golpe([[1500+3300*Math.random(),.010*(1-i/n),.05+.05*Math.random()]],v,null,.012+.028*i+.012*Math.random())},
   pasa(){on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}if(on)abre();else if(c)c.suspend().catch(()=>{});ui();return on}};
  const ui=()=>{const b=$('#sndBtn');if(!b)return;b.classList.toggle('mudo',!on);b.setAttribute('aria-pressed',on);b.title=on?'Quitar el sonido':'Activar el sonido';b.setAttribute('aria-label',b.title)};O.ui=ui;
