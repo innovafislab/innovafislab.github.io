@@ -937,7 +937,7 @@
   "eq": "δ<tspan font-family=\"KaTeX_Main\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> γT<tspan font-family=\"KaTeX_Main\">/2</tspan>"
  },
  "met-inv": {
-  "file": "_met-inv.html",
+  "file": "app-met-invernadero.html",
   "h4": "Efecto invernadero",
   "name": "met-invernadero",
   "lab": "meteo",
