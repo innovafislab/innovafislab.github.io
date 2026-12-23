@@ -7,6 +7,7 @@
   "jet.js",
   "vas.js",
   "phy.js",
+  "tfe_luz.js",
   "tfe_mov.js"
  ],
  "aug": "Visualizar|el gas",
