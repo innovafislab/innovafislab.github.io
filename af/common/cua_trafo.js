@@ -4,8 +4,8 @@ const TR={W:.230,H:.168,D:.236,Y:.0120},TSK={dp:[-77,49.5],dn:[-77,28],a1:[-50,4
 function transIN(par,id='tr'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:trM,sk:k=>trX(...TSK[k])},{W,H,D}=TR;B.push(trM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,-.066,.042,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 2 A','180 VA'],'e'+id);
  for(const k in TSK)if(k!=='pe')sockIN(B,MX(mm(TSK[k][0]),mm(TSK[k][1]),CUZ),k==='dp'?CU.roj:k==='dn'?M.blu:CU.neg);
  {const m=MX(mm(TSK.pe[0]),mm(TSK.pe[1]),CUZ);B.add(ring(.0043,.0060,-.0004,.0012,.0004,30),M.yel,mul(m,AZ)).add(ring(.0021,.0034,-.0004,.0004,.0002,22),M.gre,mul(m,AZ)).add(cyl(.0045,-.0006,.00012,.0001,24),M.blk2,mul(m,AZ))}
- // asa abatida en su hueco de la tapa, y patas
- B.add(cuTaco(.1500,.0012,.0330),M.blk2,MX(0,H-.0010,-.1130)).add(rbox(.1440,.0070,.0150,.0028,.030),CU.ant,MX(0,H-.0002,-.1130));for(const s of[-1,1]){B.add(rbox(.0060,.0060,.0280,.0020,.03),CU.ant,MX(s*.0700,H-.0002,-.1130));for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-TR.Y+.0002],[.0095,-TR.Y+.0002],[.0110,-TR.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z))}
+ // patas
+ for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-TR.Y+.0002],[.0095,-TR.Y+.0002],[.0110,-TR.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  cuRot(B,.216,.154,8,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)},[cx,cy]=TMA,R=24;
   inR(x,X(-91),Y(85.5),55,72,2);inR(x,X(39),Y(85.5),55,72,2);inR(x,X(-37),Y(62),41,5.4,.1);inR(x,X(cx)-2.7,Y(80),5.4,23.4,.1);
   x.fillStyle=INC;x.beginPath();x.arc(X(cx),Y(cy),R-1.6,0,7);x.fill();x.fillStyle=x.strokeStyle='#22262b';

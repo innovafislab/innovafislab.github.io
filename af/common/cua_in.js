@@ -91,3 +91,6 @@ function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=ma
  O.u=0;O.set=u=>{O.u=u;G.position.z=RE.z0+(RE.z1-RE.z0)*u};O.uOf=p=>{const q=p.clone().applyMatrix4(g.matrixWorld.clone().invert());return (q.z-RE.z0)/(RE.z1-RE.z0)};O.set(0);return O}
 // arrastrar el cursor del reóstato O; k: su clave; get, set: posición (0 a 1)
 const reoK=(O,k,get,set)=>{tag(O.B,k);tag(O.C,k+'c');const c=()=>V3(0,RE.H*.7,-.10).applyMatrix4(O.g.matrixWorld);KEYS[k]={dbl:()=>[c(),.62,O.g.rotation.y+.25,.42]};KEYS[k+'c']={grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const d=get()-O.uOf(p);return {move(){const q=planePt(n,h.point);if(q)set(cl(O.uOf(q)+d,0,1))}}},dbl:KEYS[k].dbl}};
+// los cables no paran los toques: un botón que queda detrás de uno se puede pulsar igual
+const sinTocar=B=>{for(const q of B.casters)q.userData.paso=true};
+pickList=(f=>()=>{f();for(let i=PICK.length-1;i>=0;i--)if(PICK[i].userData.paso)PICK.splice(i,1)})(pickList);

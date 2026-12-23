@@ -9,6 +9,3 @@ const tocable=(g,k,r=.0085,h=.012)=>{const m=new THREE.Mesh(new THREE.CylinderGe
 const pasoR=f=>{let ac=0,tw=0;return (q,e)=>{if(e&&e.timeStamp-tw>400)ac=0;tw=e?e.timeStamp:0;ac+=q;if(Math.abs(ac)>=.5||Math.abs(q)>=.5){f(Math.sign(ac||q));ac=0}}},cercaDe=(a,n,f)=>{let b=0,d=1e9;for(let i=0;i<n;i++){const e=Math.abs(a-f(i));if(e<d){d=e;b=i}}return b};
 // botones de los polímetros: dicen en qué alcance está cada uno y acercan la vista a él; otro toque la devuelve. L: [[rótulo, polímetro, posición del selector]…]
 const mcMet=L=>mcActs(L.map(([t,O,g],i)=>({h:()=>{const p=PDI[g()];return '<span>'+t+' <small>'+p.lab.replace(/[mk]/,'')+' '+(p.fn==='OHM'?(p.lab==='2k'?'kΩ':'Ω'):(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓'))+'</small></span>'},on:()=>{const a=O.cerca(PM()&&TALL?1.02:1.12);zoomTo('met'+i,a[0],a[1],a[2],a[3])}})));
-// los cables no paran los toques: un botón que queda detrás de uno se puede pulsar igual
-const sinTocar=B=>{for(const q of B.casters)q.userData.paso=true};
-pickList=(f=>()=>{f();for(let i=PICK.length-1;i>=0;i--)if(PICK[i].userData.paso)PICK.splice(i,1)})(pickList);

@@ -28,7 +28,7 @@ function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D
 function layout(){const l=LY();FUE.position.set(l.fue[0],0,l.fue[1]);FUE.rotation.y=l.fue[2];SOP.position.set(l.sop[0],0,l.sop[1]);NUZ.position.y=WOB.position.y=l.yc;POL.at(...l.pol);const [x,z,a]=l.pol;MESA_R.position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);MESA_R.rotation.y=a;CBS.S.g.visible=!TALL;CBS.T.g.visible=TALL;wSync()}
 function wSync(){const w=GOL.t<4;WOB.rotation.set(w?GOL.y(11,5,.010,.4):0,w?GOL.y(17,7,.004):0,w?GOL.y(8,3.2,.0085):0);
  MDD.set(D.sD||'off');const o=S.on;[o&&S.h,o&&!S.t,o&&S.t].forEach((v,i)=>{MLD[i][0].g.visible=!v;MLD[i][1].g.visible=!!v});FLD[0].g.visible=!o;FLD[1].g.visible=!!o;POL.pon(S.md,!!S.mo,D.sM);
- PDB.g.position.z=-.0024*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.position.z=(o?-.0016:0)-.0018*D.pf;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t;const p=PDI[S.md],q='Polímetro ('+p.un+')';if(CAPP.textContent!==q)CAPP.textContent=q}
+ PDB.g.position.z=(S.t?0:-.0046)-.0014*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.rotation.x=o?-.15:.15;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t;const p=PDI[S.md],q='Polímetro ('+p.un+')';if(CAPP.textContent!==q)CAPP.textContent=q}
 
 const CAPM=document.createElement('figcaption'),CAPP=document.createElement('figcaption');
 const sig=()=>{electr();pant();mcSync();invalidate()};
@@ -53,7 +53,7 @@ const VW={S:[.10,.36],T:[.06,.40],P:[.10,.30]};
 LAY.S.rot=.158;LAY.T.rot=.150;
 // de cerca: el módulo, de frente
 const MCE=(k=1)=>{const l=LY();return [V3(l.mod[0],l.yc+YTOP-MH/2,l.mod[1]),.36*k,.10,.16]};
-const KEYS={mod:{dbl:()=>MCE()},pla:{dbl:()=>{const l=LY();return [V3(l.mod[0],l.yc+YTOP-MH/2+PLA.GY,l.mod[1]),.15,.12,.14]}},pdb:{tap(){pantalla(1-S.t)},dbl:false},phb:{tap:calef,dbl:false},fue:{dbl:()=>{const l=LY().fue;return [V3(l[0],.10,l[1]),.46,l[2],.20]}},fbt:{tap:red_,dbl:false},sop:{dbl:()=>{const l=LY().sop;return [V3(l[0]+.02,.13,l[1]),.62,.10,.28]}}};
+const KEYS={mod:{dbl:()=>MCE()},pla:{dbl:()=>{const l=LY();return [V3(l.mod[0],l.yc+YTOP-MH/2+PLA.GY,l.mod[1]),.15,.12,.14]}},pdb:{tap(){pantalla(1-S.t)},dbl:false},phb:{tap:calef,dbl:false},fue:{dbl:()=>{const l=LY().fue;return [V3(l[0],.095,l[1]),.56,l[2],.16]}},fbt:{tap:red_,dbl:false},sop:{dbl:()=>{const l=LY().sop;return [V3(l[0]+.02,.13,l[1]),.62,.10,.28]}}};
 // mandos: se giran arrastrando alrededor de su eje o con la rueda
 function mando(k,o,g,s,w){const c=V3(),n=V3(),x=V3(),y=V3(),pr=()=>{const m=o.g.parent.matrixWorld;n.set(0,0,1).transformDirection(m);c.setFromMatrixPosition(m).addScaledVector(n,o.h);x.set(1,0,0).transformDirection(m);y.set(0,1,0).transformDirection(m)},an=p=>{const v=p.clone().sub(c);return Math.atan2(v.dot(x),v.dot(y))};
  KEYS[k]={wheel(q,h,e){w(q,e)},grab(){pr();const p=planePt(n,c);if(!p)return null;let a=an(p),u=g();return {move(){pr();const q=planePt(n,c);if(!q)return;const b=an(q);let d=b-a;d-=2*Math.PI*Math.round(d/(2*Math.PI));a=b;u=cl(u+d/(135*DEG),-1.15,1.15);s(cl(u,-1,1))}}}};tag(o.B,k);
@@ -64,7 +64,7 @@ mando('kfv',FMD[0],()=>S.pv/6-1,u=>setP('pv',(u+1)*6,0,12),q=>setP('pv',S.pv+q*.
 mando('kfa',FMD[1],()=>S.pa-1,u=>setP('pa',u+1,0,2),q=>setP('pa',S.pa+q*.05,0,2));KEYS.kfa.dbl=KEYS.fue.dbl;
 pMando(POL,'pol',()=>S.md,setM,pOn);
 tag(MOB,'mod');MDP.userData={k:'mod',pick:true,noFit:true};tag(PLM,'mod');tag(PLA,'pla');tag(PDB.B,'pdb');tag(PHB.B,'phb');tag(FUB,'fue');tag(PLF,'fue');tag(FBB,'fbt');tag(SOB,'sop');tag(NUB,'sop');tag(PLP,'pol');
-for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FX(...FBO),'fbt',FUE]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(q);m.userData={pick:true,k,noFit:true};p.add(m)}
+for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FBM,'fbt',FUE]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(q);m.userData={pick:true,k,noFit:true};p.add(m)}
 const HLG={ip:[KNI.B],pol:[POL.KB]};
 
 /* ================= las dos pantallas, de cerca ================= */
@@ -81,7 +81,7 @@ function augHaz(){const G=AUGR.G=new THREE.Group();MOD.add(G);const mk=(w,h,mt,x
  for(let i=0;i<46;i++)AUGR.P.push({x:rnd(),y:.10+.80*((i*.618)%1),e:i%2===0});
  // cables
  AUGR.u={uP:{value:0},uA:{value:0}};const m=new THREE.ShaderMaterial({uniforms:AUGR.u,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6,vertexShader:'varying vec2 vU;varying vec3 vN,vP;void main(){vU=uv;vec4 p=modelViewMatrix*vec4(position,1.);vP=p.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float uP,uA;varying vec2 vU;varying vec3 vN,vP;void main(){float d=abs(fract(vU.x-uP)-.5),f=max(0.,dot(normalize(vN),normalize(-vP))),a=smoothstep(.17,.05,d)*smoothstep(.25,.85,f);gl_FragColor=vec4(1.,.90,.58,a*uA);}'});
- AUGR.C={};for(const k of['S','T']){const g=AUGR.C[k]=new THREE.Group();SC.add(g);CBP[k].forEach((p,i)=>{const cu=relaja(new PathM(p,.0022),.0021,{}),L=cu.getLength(),ge=new THREE.TubeGeometry(cu,Math.round(L/.004),.00245,12,false),u=ge.attributes.uv;for(let j=0;j<u.count;j++)u.setX(j,(i?-1:1)*u.getX(j)*L/.030);const q=new THREE.Mesh(ge,m);q.renderOrder=6;g.add(q)})}
+ AUGR.C={};for(const k of['S','T']){const g=AUGR.C[k]=new THREE.Group();SC.add(g);CBP[k].forEach((cu,i)=>{const L=cu.getLength(),ge=new THREE.TubeGeometry(cu,Math.round(L/.004),CABR+.00035,12,false),u=ge.attributes.uv;for(let j=0;j<u.count;j++)u.setX(j,(i?-1:1)*u.getX(j)*L/.030);const q=new THREE.Mesh(ge,m);q.renderOrder=6;g.add(q)})}
  for(const g of[G,AUGR.C.S,AUGR.C.T])g.traverse(q=>{q.userData.noFit=true});AUGR.ok=true}
 function augPaso(dt){if(!AUGR.ok)return;const f=cl(Math.log(Math.max(1,D.ni/AUGR.n0))/5.3,0,1),n=Math.round(6+38*f),I=D.I/5e-3,v=Math.sign(I)*Math.pow(Math.abs(I),.6)*.30/Math.sqrt(Math.max(1,D.ni/AUGR.n0)),x=AUGR.x,W=1000,H=200,k=W/60,X0=W/2-10*k,X1=W/2+10*k;
  AUGR.h.opacity=(S.h&&S.on?.55:0)+.40*cl((S.Tb-LAB.Ta)/150,0,1);if(!(S.h&&S.on))AUGR.h.opacity*=.8;AUGR.q+=dt*Math.sign(I)*Math.pow(Math.abs(I),.6)*9;

@@ -1,3 +1,3 @@
 /* ================= la escena: mesa y luz ================= */
 //@@FILE cua_luz.js
-const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-.64,x1:.64,z0:-.40,z1:.34},ty:.10,piv:()=>[LY().mod[0],LY().mod[1],.02,.24]};
+const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-.64,x1:.64,z0:-.46,z1:.36},ty:.10,piv:()=>[LY().mod[0],LY().mod[1],.02,.24]};
