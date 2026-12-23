@@ -9,7 +9,7 @@ const LUCES=(()=>{const M=new Map(),L={M,def(c,q,p){C=c;Q=q;P=p}};let C=null,Q=n
  guarda=()=>{const k=Q();if(!M.has(k))M.set(k,LM.a);if(usada(LM.b)||LM.b===LM.a){LM.b=otra(LM.a);usa()}},
  aborta=()=>{clearTimeout(tm);if(job!==null){BAKE.busy=false;job=null;uL.uMx.value=0}},
  sigueJob=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!C||document.hidden||BAKE.busy&&job===null||BAKE.want||uL.uMx.value>0||!BAKE.done){sigueJob();return}
-   if(!IM.fin||mode||fly){sigueJob();return}
+   if(!IM.fin&&window.__draw!==false||mode||fly){sigueJob();return}
    if(job===null){guarda();const k=C().find(k=>!M.has(k));if(k===undefined)return;job=k;BAKE.want=true;BAKE.at=0;P(k);paso0(performance.now());P(Q())}
    else{BAKE.per=2;P(job);paso0(performance.now());P(Q());if(!BAKE.busy){M.set(job,LM.b);LM.b=otra(LM.a);uL.uMx.value=0;usa();job=null}}
    sigueJob()},26)};
