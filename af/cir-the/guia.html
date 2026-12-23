@@ -1,0 +1,43 @@
+<h2>Objetivo</h2>
+<p>Comprobar que un circuito con una fuente y seis resistencias, visto desde dos de sus puntos, se comporta como una sola fuente de tensión <i>V</i><sub>th</sub> en serie con una sola resistencia <i>R</i><sub>th</sub>. Las dos se obtienen midiendo y se comparan con las que salen al calcular el circuito.</p>
+<h2>Fundamento</h2>
+<p>El teorema de Thévenin dice que cualquier circuito lineal, visto desde dos puntos A y B, equivale a una fuente de tensión <i>V</i><sub>th</sub> en serie con una resistencia <i>R</i><sub>th</sub>. Si entre A y B se conecta algo por lo que pasa una corriente <i>I</i>, la tensión entre los dos puntos es</p>
+<div class="eq" data-tex="V_{AB}=V_{\mathrm{th}}-R_{\mathrm{th}}\,I" aria-label="V sub A B igual a V de Thévenin menos R de Thévenin por I"><i>V</i><sub>AB</sub> = <i>V</i><sub>th</sub> − <i>R</i><sub>th</sub>&thinsp;<i>I</i></div>
+<p>Para conocerlas bastan dos medidas. En circuito abierto, sin nada entre A y B, no pasa corriente, y la tensión que se mide es la de Thévenin:</p>
+<div class="eq" data-tex="V_{AB}=V_{\mathrm{th}}" aria-label="V sub A B igual a V de Thévenin"><i>V</i><sub>AB</sub> = <i>V</i><sub>th</sub></div>
+<p>En cortocircuito, con A y B unidos, la tensión entre ellos es cero, y la corriente que pasa de uno a otro, <i>I</i><sub>cc</sub>, solo la limita la resistencia de Thévenin:</p>
+<div class="eq" data-tex="R_{\mathrm{th}}=\dfrac{V_{\mathrm{th}}}{I_{\mathrm{cc}}}" aria-label="R de Thévenin igual a V de Thévenin partido por I de cortocircuito"><i>R</i><sub>th</sub> = <i>V</i><sub>th</sub>/<i>I</i><sub>cc</sub></div>
+<p>Hay otra forma de obtener la resistencia. Se sustituye la fuente por un cable y se mide con el óhmetro la que queda entre A y B:</p>
+<div class="eq" data-tex="R_{AB}=R_{\mathrm{th}}" aria-label="R sub A B igual a R de Thévenin"><i>R</i><sub>AB</sub> = <i>R</i><sub>th</sub></div>
+<h2>Qué hacer</h2>
+<p>El dibujo del circuito está en la hoja. El polímetro mide lo que haya entre sus dos pinzas, la amarilla y la negra. En la placa de inserción, los cinco agujeros de cada media columna están unidos por dentro, y los de la tira larga de delante, también.</p>
+<div class="pp pp1">
+<p><b>Las resistencias.</b> Cada una se mide sola, antes de montar el circuito: ya montada, el polímetro mediría a la vez las demás. Con los botones <i>R</i><sub>1</sub> a <i>R</i><sub>6</sub> se elige la que se pone en la placa, entre las dos pinzas; las otras esperan en la hoja, cada una en su sitio del dibujo. Con el deslizador se cambia por otra de las que hay en el laboratorio. Elige las seis, mídelas y anótalas.</p>
+<p><b>El alcance.</b> Gira el selector del polímetro hasta el alcance más pequeño en el que quepa la medida, que es el que da más cifras. Si no cabe, en la pantalla queda solo un 1 a la izquierda. El botón «Polímetro» lo acerca, y otro toque devuelve la vista.</p>
+<p><b>La fuente.</b> Pulsa <i>V</i><sub>0</sub>: la pinza amarilla pasa al mismo punto que la roja de la fuente, y el polímetro mide su tensión sin nada conectado. Ponla entre 5 y 15&nbsp;V con «Fuente» y anótala.</p>
+<p>Pasa después a la parte&nbsp;2, sin cambiar ya ni la fuente ni las resistencias.</p>
+</div>
+<div class="pp pp2">
+<p>Las seis resistencias están en la placa en el mismo sitio que en el dibujo: arriba, <i>R</i><sub>4</sub>; en el centro, <i>R</i><sub>1</sub> y <i>R</i><sub>3</sub>; y hacia delante, <i>R</i><sub>2</sub>, <i>R</i><sub>5</sub> y <i>R</i><sub>6</sub>. El punto A son las dos columnas que une el puente amarillo, y el B, la tira larga de delante.</p>
+<p><b>Circuito abierto.</b> Con <i>V</i><sub>AB</sub> el polímetro, como voltímetro, mide la tensión entre A y B.</p>
+<p><b>Cortocircuito.</b> Con <i>I</i><sub>cc</sub> la clavija amarilla pasa al borne mA. El polímetro, como amperímetro, une A con B y mide la corriente que pasa de uno a otro.</p>
+<p><b>Sin la fuente.</b> Con <i>R</i><sub>AB</sub> se quitan primero las dos pinzas de la fuente y después se pone el cable verde donde estaba ella. Este orden es importante: un cable entre los bornes de la fuente conectada la dejaría en cortocircuito. El polímetro, como óhmetro, mide la resistencia entre A y B.</p>
+<p>En las tres medidas busca con el selector el alcance que dé más cifras.</p>
+<p><b>Resultado.</b> Obtén <i>V</i><sub>th</sub> y <i>R</i><sub>th</sub> con las dos primeras medidas, con sus errores, y compara <i>R</i><sub>th</sub> con la que has medido sin la fuente. Calcula después las dos a mano, a partir del dibujo y de los valores que has medido de las resistencias y de <i>V</i><sub>0</sub>, y compáralas también.</p>
+</div>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<div class="pp pp1">
+<table><tr><th></th><th>Valor marcado (kΩ)</th><th><i>R</i> ± <i>ε</i> (kΩ)</th></tr><tr><td><i>R</i><sub>1</sub></td><td></td><td></td></tr><tr><td><i>R</i><sub>2</sub></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td><i>R</i><sub>6</sub></td><td></td><td></td></tr></table>
+<table><tr><th><i>V</i><sub>0</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td></tr></table>
+</div>
+<div class="pp pp2">
+<table><tr><th><i>V</i><sub>AB</sub> ± <i>ε</i> (V)</th><th><i>I</i><sub>cc</sub> ± <i>ε</i> (mA)</th><th><i>R</i><sub>AB</sub> ± <i>ε</i> (kΩ)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<table><tr><th></th><th>Medida</th><th>Calculada</th></tr><tr><td><i>V</i><sub>th</sub> (V)</td><td></td><td></td></tr><tr><td><i>R</i><sub>th</sub> (kΩ)</td><td></td><td></td></tr></table>
+</div>
+<h2>Datos y errores</h2>
+<p>Todo se lee en el polímetro, y el error de cada lectura es una unidad de su última cifra, que depende del alcance: 0,001&nbsp;kΩ en el de 2&nbsp;kΩ y 0,01&nbsp;kΩ en el de 20&nbsp;kΩ; 0,01&nbsp;V en el de 20&nbsp;V; 0,01&nbsp;mA en el de 20&nbsp;mA y 0,1&nbsp;mA en el de 200&nbsp;mA.</p>
+<p>El valor marcado de una resistencia está en sus anillos de color. El último, dorado, dice que el valor real se puede apartar de él hasta un 5&nbsp;%; por eso hay que medirlas.</p>
+<p>Como voltímetro, el polímetro tiene una resistencia de 10&nbsp;MΩ, y como amperímetro, de 1&nbsp;Ω: ni en un caso ni en otro cambia apenas lo que se mide.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato o sobre la hoja para verlos de cerca, y otro para volver. El botón «Placa» acerca la placa de inserción. El mando de la fuente y el selector del polímetro se giran arrastrándolos o tocando un número de su escala. En la parte&nbsp;1, tocar una resistencia de la hoja la pone a medir. El altavoz quita o pone el sonido. El botón naranja enseña lo que no se ve: los agujeros de la placa que están unidos en cada punto del circuito, y la corriente, que va más deprisa por donde pasa más.</p>
+<p class="note">Gemelo de la práctica: el valor real de cada resistencia cambia de un montaje a otro, dentro de su 5&nbsp;%, y la escala del mando de la fuente es solo orientativa: la tensión se mide · CC BY-NC-SA 4.0</p>

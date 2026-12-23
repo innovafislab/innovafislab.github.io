@@ -784,5 +784,26 @@
    2200
   ],
   "corner": "TR"
+ },
+ "cir-the": {
+  "file": "app-cir-thevenin.html",
+  "h4": "Teorema de Thévenin",
+  "name": "cir-thevenin",
+  "lab": "circuitos",
+  "view": [
+   -0.02,
+   0.46,
+   0.82,
+   0.02,
+   0.064,
+   0.02
+  ],
+  "js": "__app.setQ(0);for(let i=0;i<260;i++)__app.paso(.03);window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }

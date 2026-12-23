@@ -1,5 +1,5 @@
 /* ================= osciloscopio y generador en marcha: lo que comparten las prácticas que los usan ================= */
-// Pide cir_sen.js, cir_osc.js, cir_gen.js y cir_pin.js, y en a.js, OS (el osciloscopio) y GE (el generador). El estado va en S.o (osIni) y S.g (gdIni).
+// Pide cir_sen.js, cir_osc.js, cir_gen.js, cir_pin.js y cir_fil.js, y en a.js, OS (el osciloscopio) y GE (el generador). El estado va en S.o (osIni) y S.g (gdIni).
 // H: {E: las señales, cam(): ha cambiado algo}. Devuelve MO y MG (sus mandos), DE (los deslizadores), suena, tic, y deja puestas las piezas que se tocan (KEYS) y las que se iluminan (HLG)
 // rótulo largo y corto: el corto, en la columna estrecha del móvil tumbado
 const ogR=(l,c)=>'<span class="ll">'+l+'</span><span class="ls">'+c+'</span>';
@@ -39,6 +39,3 @@ const ogO=(o,d,t0=osT(2e-6),t1=osT(.1))=>{o=o||{};const D=osIni(JSON.parse(JSON.
  D.me=(Array.isArray(o.me)?o.me:[]).filter(m=>Array.isArray(m)&&(m[0]===0||m[0]===1)&&OSM[m[1]]).slice(0,8);D.aq=o.aq?1:0;D.ma=Math.round(ogN(o,'ma',0,2,0));D.mp=ogN(o,'mp',-4,4,0);D.mv=Math.round(ogN(o,'mv',0,9,6));return D};
 // en qué columna de la pantalla (cuadros desde el centro) está el instante t de la señal, o null si queda fuera
 const osPt=(o,R,T,t)=>{if(!T||!R)return null;const td=OST[o.t],p=T/td;let x=o.x+(t-((R.t0%T)+T)%T)/td;x-=Math.floor((x+7.6)/p)*p;return x<=7.6?x:null};
-/* ----- fila del panel que depende de la pestaña. C(): {L: [[clave, rótulo]…], cur(), go(k), lab} o null si no toca ----- */
-function mcCx(C,n=3){const row=mcRow('segs cxt'),B=[];row.setAttribute('role','group');for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>{const c=C();if(c&&c.L[i])c.go(c.L[i][0])};row.appendChild(b);B.push(b)}
- MC.push(()=>{const c=C();row.style.visibility=c?'':'hidden';if(!c)return;row.setAttribute('aria-label',c.lab);const k=c.cur();B.forEach((b,i)=>{const q=c.L[i],d=q?'':'none';if(b.style.display!==d)b.style.display=d;if(!q)return;if(b._t!==q[1]){b._t=q[1];b.innerHTML=q[1]}const on=q[0]===k;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})});return row}

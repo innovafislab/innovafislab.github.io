@@ -1,0 +1,4 @@
+/* ================= filas del panel que cambian con lo que se esté haciendo ================= */
+/* ----- fila del panel que depende de la pestaña. C(): {L: [[clave, rótulo]…], cur(), go(k), lab} o null si no toca ----- */
+function mcCx(C,n=3){const row=mcRow('segs cxt'),B=[];row.setAttribute('role','group');for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>{const c=C();if(c&&c.L[i])c.go(c.L[i][0])};row.appendChild(b);B.push(b)}
+ MC.push(()=>{const c=C();row.style.visibility=c?'':'hidden';if(!c)return;row.setAttribute('aria-label',c.lab);const k=c.cur();B.forEach((b,i)=>{const q=c.L[i],d=q?'':'none';if(b.style.display!==d)b.style.display=d;if(!q)return;if(b._t!==q[1]){b._t=q[1];b.innerHTML=q[1]}const on=q[0]===k;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})});return row}

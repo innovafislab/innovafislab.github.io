@@ -1,0 +1,16 @@
+// Un alumno que hace la práctica entera leyendo la pantalla del polímetro, con el alcance que da más cifras: las seis resistencias, la fuente, la tensión en circuito abierto, la corriente de cortocircuito y la resistencia sin la fuente. Obtiene el equivalente y lo compara con el calculado a mano. N montajes, con resistencias elegidas al azar
+require('./base.js')({p:'_cir-the.html',w:1440,h:860},async({p,ev,S,w,ok})=>{const N=+process.env.N||8,R=[];
+ for(let k=0;k<N;k++){R.push(await ev(k=>{const A=__app,ya=()=>{for(let i=0;i<260&&(i<4||A.mov());i++)A.paso(.03);A.VM.L.s;A.mide()},AL={OHM:['OHM200','OHM2k','OHM20k','OHM200k'],DCV:['DCV2','DCV20'],DCA:['DCA2m','DCA20m','DCA200m']};
+  // lo que pone la pantalla: valor y una unidad de la última cifra, en unidades del SI
+  const lee=()=>{A.VM.ms=-1;A.mide();const [sg,c,dp,,un]=A.VM.L.s.split('|');if(c.trim()==='1'&&dp==='-1')return null;const n=+c.replace(/ /g,'0'),d=+dp<0?0:3-+dp,f={V:1,mV:1e-3,mA:1e-3,A:1,'Ω':1,'kΩ':1e3,'MΩ':1e6}[un];return [n*10**-d*f*(sg==='-'?-1:1),10**-d*f]};
+  const mejor=fn=>{for(const id of AL[fn]){A.setDial(id);const q=lee();if(q&&q[0]!==0)return q}return null};
+  A.nuevo();const nom=[1000,1500,2200,3300,4700,6800,10000];if(k)for(let i=0;i<6;i++){A.setM(i);A.setR(i,Math.floor(Math.random()*7))}if(k)A.setV(5+Math.round(Math.random()*100)/10);ya();
+  const r=[];for(let i=0;i<6;i++){A.setM(i);ya();r.push(mejor('OHM'))}A.setM(6);ya();const V0=mejor('DCV');
+  A.setQ(0);ya();const Va=mejor('DCV');A.setQ(1);ya();const Ic=mejor('DCA');A.setQ(2);ya();const Ra=mejor('OHM');A.setQ(0);ya();const Vb=mejor('DCV');
+  // a mano, con los valores medidos
+  const G=r.map(q=>1/q[0]),Rs=1/(1/r[3][0]+1/r[4][0]+1/r[5][0]+1/(r[2][0]+1/(G[0]+G[1]))),f=(r,V)=>{const g=r.map(x=>1/x),a=g[0]+g[1]+g[2],c=g[2]+g[3]+g[4]+g[5],D=a*c-g[2]*g[2];return (a*V*g[3]+g[2]*V*g[0])/D},Rt=r=>1/(1/r[3]+1/r[4]+1/r[5]+1/(r[2]+r[0]*r[1]/(r[0]+r[1]))),x=r.map(q=>q[0]);
+  let eV=f(x,V0[0]+V0[1])-f(x,V0[0]),eR=0;eV=Math.abs(eV);x.forEach((q,i)=>{const y=x.slice();y[i]+=r[i][1];eV+=Math.abs(f(y,V0[0])-f(x,V0[0]));eR+=Math.abs(Rt(y)-Rt(x))});
+  const Rth=Va[0]/Ic[0],eRth=Rth*(Va[1]/Va[0]+Ic[1]/Ic[0]);return {r,nom:A.S().r.map(j=>nom[j]),V0,Va,Vb,Ic,Ra,Rth,eRth,Rc:Rt(x),eRc:eR,Vc:f(x,V0[0]),eVc:eV,al:Rs}},k))}
+ for(const q of R)console.log('R',q.r.map(a=>a[0]+'±'+a[1]).join(' '),'| V0',q.V0[0],'| VAB',q.Va[0],'(',q.Vc.toFixed(3),'±',q.eVc.toFixed(3),') Icc',(q.Ic[0]*1e3).toFixed(3),'mA | Rth',q.Rth.toFixed(1),'±',q.eRth.toFixed(1),' RAB',q.Ra[0],'±',q.Ra[1],' calc',q.Rc.toFixed(1),'±',q.eRc.toFixed(1));
+ ok('cada resistencia está dentro del 5 % de su valor marcado',R.every(q=>q.r.every((a,i)=>Math.abs(a[0]/q.nom[i]-1)<.05)));ok('Rth por V e I cuadra con la medida sin la fuente',R.every(q=>Math.abs(q.Rth-q.Ra[0])<=q.eRth+q.Ra[1]+1),R.map(q=>+(q.Rth-q.Ra[0]).toFixed(2)));
+ ok('y con la calculada',R.every(q=>Math.abs(q.Rth-q.Rc)<=q.eRth+q.eRc+1),R.map(q=>+(q.Rth-q.Rc).toFixed(2)));ok('Vth cuadra con la calculada',R.every(q=>Math.abs(q.Va[0]-q.Vc)<=q.Va[1]+q.eVc),R.map(q=>+(q.Va[0]-q.Vc).toFixed(4)));ok('al volver a medir VAB sale lo mismo',R.every(q=>q.Vb&&Math.abs(q.Va[0]-q.Vb[0])<=Math.max(q.Va[1],q.Vb[1])*1.01),R.map(q=>[q.Va,q.Vb]))});
