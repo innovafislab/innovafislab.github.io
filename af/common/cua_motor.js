@@ -134,7 +134,7 @@ function* cuLod(b,partes=[]){let u=-1;for(const q of b.g.children.slice()){if(!q
   g.setDrawRange(0,n);g.computeBoundingSphere();q.userData.lod=L;q.userData.niv=0;CUB.push(q);yield}}
 // se hacen después de abrir, a ratos de unas milésimas, para no hacer esperar; y luego se mide lo que tarda la tarjeta
 CUM.cola=[];CUM.gen=null;CUM.tarea=0;CUM.aligera=()=>{const t=performance.now();while(performance.now()-t<6){if(!CUM.gen){const q=CUM.cola.shift();if(!q)return false;if(!q[0].g.parent)continue;CUM.gen=cuLod(...q)}if(CUM.gen.next().done)CUM.gen=null}return true};
-CUM.paso=()=>{CUM.tarea=0;_ln=-1e9;if(!BAKE.done||BAKE.busy||document.hidden){CUM.tarea=setTimeout(CUM.paso,200);return}if(CUM.aligera()){CUM.tarea=setTimeout(CUM.paso,12);return}invalidate();if(!CUM.listo){CUM.listo=true;if(!navigator.webdriver&&HQ)CUM.mide()}};setTimeout(CUM.paso,250);
+CUM.paso=()=>{CUM.tarea=0;_ln=-1e9;if(!BAKE.done||BAKE.busy||document.hidden){CUM.tarea=setTimeout(CUM.paso,200);return}while(CUM.aligera())if(!navigator.webdriver){CUM.tarea=setTimeout(CUM.paso,12);return}invalidate();if(!CUM.listo){CUM.listo=true;if(!navigator.webdriver&&HQ)CUM.mide()}};setTimeout(CUM.paso,250);
 // Todas las piezas lisas de un cuerpo (sin código propio, desgaste ni dibujo) van en un solo material, que lee el color, el brillo y el grano de cada punto: un dibujo en vez de diez
 const CUNL=['map','transparent','nocast','plane','brush','wear','wood','frag','rad','after','end','uv','vert','vhead','head','uniforms','mov','side','polygonOffset','clearcoat','envMapIntensity','opacity','depthWrite','order'],cuLiso=m=>{const o=m.userData.o;return !!o&&!m.userData.unico&&!CUNL.some(k=>o[k]!==undefined&&o[k]!==false&&o[k]!==0)};
 const CUPL=HQ?mat('#ffffff',.5,0,{id:'cupl',liso:1}):null;
