@@ -14,58 +14,72 @@
  ],
  "ok": [
   [
-   "botonL@.*|sockL@.*",
-   "cajaPH@.*|cuerpo@a(141|155)(#.*)?",
-   "botones y hembrillas, montados en su caja o en su clavija"
+   "sockL@.*|clavL@.*",
+   "cuerpo@a(118|119|129|158)(#.*)?",
+   "hembrillas, montadas en su caja o en su clavija"
   ],
   [
-   "(cajaPH|espaldaPH|fuenteB|enchufeM)@.*",
+   "fuenteUni@.*|espaldaPH@.*|enchufeM@.*",
    "redM@.*",
    "cable de red en su toma"
   ],
   [
-   "cuerpo@a17[678](#.*)?",
-   "plugAt@a155(#.*)?",
-   "cada cable, en su clavija"
+   "cuerpo@a(36|40|41|43)(#.*)?",
+   "wetMesh@a(14|29|30|31|54)(#.*)?",
+   "tapones, electrodos, filamento y varilla de la llave, dentro de la botella y de su cuello"
   ],
   [
-   "cuerpo@a(33|36|39)(#.*)?",
-   "wetMesh@a(12|26|27|28|48)(#.*)?",
-   "tapones, electrodos y filamento, dentro de la botella y de su cuello"
-  ],
-  [
-   "wetMesh@a(12|26|27|28|53)(#.*)?",
-   "wetMesh@a(12|26|27|28|53)(#.*)?",
+   "wetMesh@a(14|29|30|31)(#.*)?",
+   "wetMesh@a(14|29|30|31)(#.*)?",
    "capas de la misma pieza de vidrio"
   ],
   [
-   "cuerpo@a64(#.*)?",
-   "rodV@.*|tornC@a66(#.*)?",
+   "cuerpo@a(49|59)(#.*)?",
+   "wetMesh@a(14|54|58)(#.*)?",
+   "tapón azul y junta de cada llave, en su macho"
+  ],
+  [
+   "wetMesh@a54(#.*)?",
+   "wetMesh@a58(#.*)?",
+   "macho de la llave, en su vaso"
+  ],
+  [
+   "cuerpo@a69(#.*)?",
+   "rodV@.*|tornC@a71(#.*)?",
    "el soporte del manómetro, en su varilla y con su tornillo"
   ],
   [
-   "rodV@a61(#.*)?",
+   "rodV@a66(#.*)?",
    "tripodeL@.*",
    "varilla metida en el trípode"
   ],
   [
-   "(cuerpo|wetMesh|edgeBox)@a(67|69|70|73|74|76|77|78|79|81|82|90|95|96|97|98)(#.*)?",
-   "(cuerpo|wetMesh|edgeBox)@a(69|70|73|74|77|78|95|96|97|98)(#.*)?",
-   "lo que va dentro del bloque de metacrilato del manómetro: conductos, aceite, regleta, nivel y tornillos"
+   "(cuerpo|wetMesh|edgeBox)@a(72|74|75|78|79|81|82|83|84|86|87|94|100|101|102|103)(#.*)?",
+   "(cuerpo|wetMesh|edgeBox)@a(72|74|75|78|79|81|82|83|94|100|101|102|103)(#.*)?",
+   "lo que va dentro del bloque de metacrilato del manómetro: conductos, aceite, regleta, nivel, tacos y tornillos"
+  ],
+  [
+   "cuerpo@a165(#.*)?",
+   "wetMesh@a54(#.*)?",
+   "la manguera, calada en el brazo de la llave"
   ]
  ],
  "sujeto": [
   [
-   "cuerpo@a76",
+   "cuerpo@a81",
    "el nivel, embutido en el metacrilato"
   ],
   [
-   "cuerpo@a90",
+   "cuerpo@a94",
    "la regleta, embutida en el metacrilato"
   ],
   [
-   "dispMesh@a118",
-   "la pantalla del contador, detrás de su ventana"
+   "cuerpo@a87",
+   "el tornillo de limpieza del tubo, roscado en el metacrilato"
+  ],
+  [
+   "cuerpo@a165",
+   "la manguera, calada en el brazo de la llave y en la boquilla del manómetro"
   ]
  ]
 }

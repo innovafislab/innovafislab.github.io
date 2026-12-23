@@ -7,9 +7,9 @@ const ranuras=(x,w,h,gx,gy,a,b,rw,rh)=>{for(let i=0;i<gx;i++)for(let j=0;j<gy;j+
 // lámina con ranuras: son huecos, así que no reflejan nada
 const ranurasAt=(B,w,h,k,f,id,m)=>{const t=canvasTex(Math.round(w*1000*k),Math.round(h*1000*k),x=>{x.setTransform(k,0,0,k,0,0);f(x,w*1000,h*1000)});t.minFilter=THREE.LinearMipMapLinearFilter;return B.add(new THREE.PlaneGeometry(w,h),mat('#ffffff',1,0,{map:t,transparent:true,depthWrite:false,nocast:true,envMapIntensity:0,dust:0,id:'rj'+id,order:3}),m)};
 
-/* ----- cubierta lateral de las cajas de sobremesa de los equipos: plástico gris claro con nervios a lo largo, encajada en el costado. s: −1, la izquierda; 1, la derecha. W, H, D: medidas de la caja, con el origen en el borde de abajo del frente ----- */
+/* ----- cubierta lateral de las cajas de sobremesa de los equipos: plástico gris claro con nervios a lo largo, encajada en el costado. s: −1, la izquierda; 1, la derecha. W, H, D: medidas de la caja, con el origen en el borde de abajo del frente; h: alto de la cubierta ----- */
 const MTLP=mat('#c6c3b8',.50,0,{grain:.000030,gs:.012,cloud:.22,scr:.28,id:'lph'});
-function lateralPH(B,s,W,H,D){const h=H*.355,L=D*.84,y=H*.555,z=-D*.125-L/2,x=s*(W/2+.0011),l=L*.70;B.add(rbox(.0052,h,L,.0018,.010,2),MTLP,MX(x,y,z));
+function lateralPH(B,s,W,H,D,h=H*.355){const L=D*.84,y=H*(H<.2?.46:.555),z=-D*.125-L/2,x=s*(W/2+.0011),l=L*.70;B.add(rbox(.0052,h,L,.0018,.010,2),MTLP,MX(x,y,z));
  for(let i=0;i<7;i++)B.add(rbox(.0024,.0030,l,.0011,.010,2),MTLP,MX(x+s*.0027,y+h*(.5-(i+.9)/7.8),z-(L-l)/2+.0050));return B}
 
 /* ----- fuente de alimentación de banco: caja de chapa beis, dos pantallas de cifras verdes, tres mandos, pulsador y tres bornes. Origen: el borde de abajo del frente, en el centro, sobre la mesa; la caja va hacia −z ----- */
