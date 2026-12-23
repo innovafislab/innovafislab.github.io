@@ -7,32 +7,57 @@ const CU={
  neg:mat('#17181a',.42,0,{grain:.000018,gs:.022,cloud:.25,scr:.2}),                               // plástico negro liso
  tap:mat('#c3c7c9',.34,.30,{cloud:.25,scr:.25,brush:2}),                                          // tapa gris de los mandos
  hol:mat('#3b465c',.62,0,{grain:.000060,gs:.030,cloud:.25,scr:.15,wear:.25,wcol:'#77839b'}),      // goma del polímetro
+ ner:mat('#55617c',.62,0,{id:'ner'}),                                                             // y sus nervios
  bla:mat('#e9ebe6',.44,0,{grain:.000020,gs:.022,cloud:.2,scr:.2})};                               // frente del polímetro
 // divide los triángulos largos: la luz se calcula en los vértices y una cara grande necesita algunos por dentro
 function cuDiv(P,L){for(let it=0;it<7;it++){const O=[];let ch=false;for(let i=0;i<P.length;i+=9){const a=P.slice(i,i+3),b=P.slice(i+3,i+6),c=P.slice(i+6,i+9),d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]),m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2],k=(d(a,b)>L?1:0)+(d(b,c)>L?2:0)+(d(c,a)>L?4:0),t=(...v)=>{for(const p of v)O.push(p[0],p[1],p[2])};
    if(!k){t(a,b,c);continue}ch=true;const ab=m(a,b),bc=m(b,c),ca=m(c,a);
    if(k===7)t(a,ab,ca, ab,b,bc, ca,bc,c, ab,bc,ca);else if(k===1)t(a,ab,c, ab,b,c);else if(k===2)t(a,b,bc, a,bc,c);else if(k===4)t(a,b,ca, ca,b,c);
    else if(k===3)t(ab,b,bc, a,ab,c, ab,bc,c);else if(k===6)t(bc,c,ca, a,b,ca, b,bc,ca);else t(a,ab,ca, ab,b,ca, b,c,ca)}P=O;if(!ch)break}return P}
+// malla de una cara plana. V: puntos [x, y], T: triángulos que la cubren (con el interior a la izquierda), L: lado de las celdas. Los bordes largos se parten por la mitad, igual que en cuDiv, para que casen con las caras de al lado; por dentro se añaden puntos cada L y todo se une con los triángulos menos alargados posibles
+function cuMalla(V,T,L){const E=new Map(),k=(a,b)=>a*65536+b,U=V.map(p=>[p[0]/L,p[1]/L]),add=(a,b,c)=>{E.set(k(a,b),c);E.set(k(b,c),a);E.set(k(c,a),b)},del=(a,b,c)=>{E.delete(k(a,b));E.delete(k(b,c));E.delete(k(c,a))},
+  or=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),cir=(a,b,c,d)=>{const x=a[0]-d[0],y=a[1]-d[1],u=b[0]-d[0],v=b[1]-d[1],s=c[0]-d[0],t=c[1]-d[1];return (x*x+y*y)*(u*t-v*s)-(u*u+v*v)*(x*t-y*s)+(s*s+t*t)*(x*v-y*u)},
+  // gira las diagonales que dejan triángulos más alargados de lo necesario
+  leg=S=>{let n=0;while(S.length&&n++<20000){const [a,b]=S.pop(),c=E.get(k(a,b)),d=E.get(k(b,a));if(c===undefined||d===undefined||c===d)continue;const A=U[a],B=U[b],C=U[c],D=U[d];if(cir(A,B,C,D)<1e-7||or(A,D,C)<1e-6||or(D,B,C)<1e-6)continue;del(a,b,c);del(b,a,d);add(a,d,c);add(d,b,c);S.push([a,d],[d,b],[b,c],[c,a])}},
+  nuevo=(x,y,u,v)=>{V.push([x,y]);U.push([u,v]);return V.length-1};
+ for(const [a,b,c] of T)add(a,b,c);leg([...E.keys()].map(q=>[Math.floor(q/65536),q%65536]));
+ // bordes: las aristas con triángulo a un solo lado
+ let bor=[];for(const q of E.keys()){const a=Math.floor(q/65536),b=q%65536;if(!E.has(k(b,a)))bor.push([a,b])}
+ {const o=[],p=bor.map(e=>[...e,0]);while(p.length){const [a,b,n]=p.pop(),A=V[a],B=V[b];if(n>6||Math.hypot(A[0]-B[0],A[1]-B[1])<=L){o.push([a,b]);continue}const c=E.get(k(a,b)),x=(A[0]+B[0])/2,y=(A[1]+B[1])/2,m=nuevo(x,y,x/L,y/L);del(a,b,c);add(a,m,c);add(m,b,c);leg([[b,c],[c,a],[m,c]]);p.push([a,m,n+1],[m,b,n+1])}bor=o}
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of U){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}const h=.88,nx=Math.max(1,Math.round(x1-x0)),ny=Math.max(1,Math.round((y1-y0)/h)),dx=(x1-x0)/nx,dy=(y1-y0)/ny,W=bor.map(([a,b])=>[U[a],U[b]]);let ini=null;
+ const dentro=p=>{let e=ini&&E.has(k(...ini))?ini:null;if(!e){const q=E.keys().next().value;e=[Math.floor(q/65536),q%65536]}for(let n=0;n<400;n++){const [a,b]=e,c=E.get(k(a,b));if(c===undefined)break;const s=or(U[a],U[b],p),t=or(U[b],U[c],p),u=or(U[c],U[a],p);if(s>=0&&t>=0&&u>=0)return ini=e;e=s<=t&&s<=u?[b,a]:t<=u?[c,b]:[a,c]}
+  for(const [q,c] of E){const a=Math.floor(q/65536),b=q%65536;if(a<b&&a<c&&or(U[a],U[b],p)>=0&&or(U[b],U[c],p)>=0&&or(U[c],U[a],p)>=0)return ini=[a,b]}return null};
+ for(let j=1;j<ny;j++)for(let i=0;i<=nx;i++){const p=[x0+(i+(j%2?.5:0))*dx,y0+j*dy];let m=1e9;for(const [a,b] of W){const ux=b[0]-a[0],uy=b[1]-a[1],t=cl(((p[0]-a[0])*ux+(p[1]-a[1])*uy)/(ux*ux+uy*uy),0,1);m=Math.min(m,Math.hypot(p[0]-a[0]-t*ux,p[1]-a[1]-t*uy));if(m<.45)break}if(m<.45)continue;
+  const e=dentro(p);if(!e)continue;const [a,b]=e,c=E.get(k(a,b)),A=U[a],B=U[b],C=U[c];if(Math.min(or(A,B,p),or(B,C,p),or(C,A,p))<1e-6)p[0]+=.013,p[1]+=.007;if(Math.min(or(A,B,p),or(B,C,p),or(C,A,p))<1e-7)continue;const q=nuevo(p[0]*L,p[1]*L,p[0],p[1]);del(a,b,c);add(a,b,q);add(b,c,q);add(c,a,q);ini=[a,b];leg([[a,b],[b,c],[c,a]])}
+ const O=[];for(const [q,c] of E){const a=Math.floor(q/65536),b=q%65536;if(a<b&&a<c)O.push([a,b,c])}return O}
 // pieza recortada con los cantos redondeados: contorno en mm, grosor y bisel en m, n pasos del bisel; h: agujeros (contornos en mm); L: tamaño de las celdas
 function cuExt(pts,t,b=.001,n=3,h=[],L=.012,ang=38){const v=q=>q.map(p=>new THREE.Vector2(mm(p[0]),mm(p[1]))),s=new THREE.Shape(v(pts));for(const q of h)s.holes.push(new THREE.Path(v(q)));let g=new THREE.ExtrudeGeometry(s,{depth:t-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:n,curveSegments:8,steps:Math.max(1,Math.round(t/L))}).translate(0,0,b);
- if(g.index)g=g.toNonIndexed();const P=cuDiv(Array.from(g.attributes.position.array),L),o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));return crease(o,ang)}
+ if(g.index)g=g.toNonIndexed();const Q=g.attributes.position.array,gr=g.groups.find(q=>q.materialIndex===0),i0=gr?gr.start*3:0,i1=gr?i0+gr.count*3:0,P=cuDiv([...Array.from(Q.subarray(0,i0)),...Array.from(Q.subarray(i1))],L);
+ // las dos tapas, cada una con su malla
+ for(const u of[0,1]){const V=[],T=[],M=new Map(),zt=u?t:0;let z=0,mal=false;const R=[];for(let i=i0;i<i1;i+=9){if(Math.abs(Q[i+2]-zt)>t*.25)continue;z=Q[i+2];for(let j=0;j<9;j++)R.push(Q[i+j]);const q=[0,3,6].map(j=>{const x=Q[i+j],y=Q[i+j+1],k=x+','+y;let n=M.get(k);if(n===undefined){n=V.length;V.push([x,y]);M.set(k,n)}return n});const s=(V[q[1]][0]-V[q[0]][0])*(V[q[2]][1]-V[q[0]][1])-(V[q[1]][1]-V[q[0]][1])*(V[q[2]][0]-V[q[0]][0]);if(u?s<-1e-11:s>1e-11)mal=true;if(s<0)q.reverse();if(q[0]!==q[1]&&q[1]!==q[2]&&q[0]!==q[2])T.push(q)}
+  // una punta más estrecha que el bisel deja la tapa doblada sobre sí misma: esa se queda como estaba
+  if(mal){for(const v of cuDiv(R,L))P.push(v);continue}
+  for(const [a,b,c] of cuMalla(V,T,L))for(const q of u?[a,b,c]:[a,c,b])P.push(V[q][0],V[q][1],z)}
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));return crease(o,ang)}
 // ranura o listón diminuto: una caja sin cantos
 const cuTaco=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
 // contorno rectangular con las esquinas redondas, de (x0, y0) a (x1, y1), en mm
 const cuRR=(x0,y0,x1,y1,r,k=6)=>{const o=[];for(const [x,y,a] of[[x1-r,y1-r,0],[x0+r,y1-r,1],[x0+r,y0+r,2],[x1-r,y0+r,3]])for(let i=0;i<=k;i++){const t=(a+i/k)*Math.PI/2;o.push([x+r*Math.cos(t),y+r*Math.sin(t)])}return o};
 // rótulo sobre una cara plana, como rotulo(), pero dividido en celdas de c metros para que le llegue la misma luz que a la cara
 const cuRot=(B,w,h,k,f,id,m,c=.012)=>{const n=B.m.size,o=new Set(B.m.keys());rotulo(B,w,h,k,f,id,m);for(const [mt,L] of B.m)if(!o.has(mt)){const g=new THREE.PlaneGeometry(w,h,Math.max(1,Math.round(w/c)),Math.max(1,Math.round(h/c)));if(m)g.applyMatrix4(m);for(let i=B.M.length-1;i>=0;i--)g.applyMatrix4(B.M[i]);L[0].dispose();L[0]=g}return B};
+// rejilla de ventilación: ranuras negras en una cara plana. Va en un dibujo, para que de lejos se vea gris y no a puntos. L: [x, y, ancho, alto] de cada ranura, en mm desde el centro
+const rejIN=(B,w,h,L,id,m,k=6)=>rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle='#15171a';for(const [u,v,p,q] of L){x.beginPath();const X=a/2+u-p/2,Y=b/2-v-q/2;x.roundRect?x.roundRect(X,Y,p,q,Math.min(p,q)/2):x.rect(X,Y,p,q);x.fill()}},'rj'+id,m);
 // texto con subíndices: «U_H_ comp.»; l: línea de base
 const cuT=(x,t,X,Y,h,al='center',w=600)=>{const P=t.split('_'),f=i=>{x.font=w+' '+h*(i%2?.68:1)+'px '+FONT;return i%2?h*.20:0};let m=0;P.forEach((q,i)=>{f(i);m+=x.measureText(q).width});let u=al==='center'?X-m/2:al==='right'?X-m:X;x.textAlign='left';P.forEach((q,i)=>{const d=f(i);x.fillText(q,u,Y+d);u+=x.measureText(q).width})};
 /* ----- caja de sobremesa: marco índigo, frente blanco algo hundido, carcasa antracita en dos mitades con rejilla ----- */
 const CUZ=-.0014; // plano del frente
 function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000;B.add(cuExt(cuRR(-w,0,w,h,5,4),.0200,.0014,2,[cuRR(-w+6.6,6.6,w-6.6,h-6.6,2.2,2).reverse()],.045),CU.ind,MX(0,0,-.0180)).add(rbox(W-.0120,H-.0120,.0030,.0004,.0125),CU.pan,MX(0,H/2,CUZ-.0015));
  const z=-(D+.0170)/2,d=D-.0170;for(const [y0,y1] of[[.0006,H*.485],[H*.485+.0010,H-.0006]])B.add(rbox(W-.0016,y1-y0,d,.0034,.024),CU.ant,MX(0,(y0+y1)/2,z));B.add(rbox(W-.0040,.0040,d-.004,.0008,.05),M.blk2,MX(0,H*.485+.0005,z));
- const n=Math.floor((W-.050)/.0082);for(const [q,l] of[[-.0480,.034],[-D+.034,.026]])for(let i=0;i<n;i++)B.add(cuTaco(.0036,.0012,l),M.blk2,MX((i-(n-1)/2)*.0082,H-.0010,q));
- for(const s of[-1,1])for(const y of[.30,.36,.42,.60,.66,.72])B.add(cuTaco(.0012,.0030,d*.62),M.blk2,MX(s*(W/2-.0012),H*y,z))}
+ const n=Math.floor((W-.050)/.0082),k=Math.round(W*1000)+'';for(const [q,l] of[[-.0480,.034],[-D+.034,.026]])rejIN(B,n*.0082,l+.002,Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.6,l*1000]),k+Math.round(l*1000),MX(0,H-.0003,q,-Math.PI/2));
+ for(const s of[-1,1])rejIN(B,d*.62+.002,H*.46,[.30,.36,.42,.60,.66,.72].map(y=>[0,H*(y-.51)*1000,d*620,3]),k+'l',MX(s*(W/2-.0006),H*.51,z,0,s*Math.PI/2))}
 // espalda: tapa atornillada, rejilla, portafusible y placa; (xr, yr): la toma de red, vista desde delante
 function espaldaIN(B,W,H,D,xr,yr,L,id){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),M.las,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
- for(let i=0;i<9;i++)B.add(cuTaco(.0560,.0024,.0010),M.blk2,MX(-q*W*.22,H-.0420-i*.0056,.0011));B.add(lathe([[0,.0010],[.0076,.0010],[.0076,.0044],[.0066,.0054],[.0066,.0100],[.0056,.0112],[0,.0112]],.0006,28),M.pla,mul(MX(-xr+q*-.0330,yr,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-xr+q*-.0330,yr,.0110,0,0,.5));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
+ rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));B.add(lathe([[0,.0010],[.0076,.0010],[.0076,.0044],[.0066,.0054],[.0066,.0100],[.0056,.0112],[0,.0112]],.0006,28),M.pla,mul(MX(-xr+q*-.0330,yr,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-xr+q*-.0330,yr,.0110,0,0,.5));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
 // asa abatible, plegada debajo del frente, que inclina la caja, y dos pies de goma detrás. P: matriz de la caja; t: inclinación (< 0: el frente mira hacia arriba); y: altura del borde de abajo del frente
 function pataIN(B,P,W,D,t,y){const w=W*1000/2-10,q=mul(P,MX(0,0,-.020,-t)),yb=-(y-.020*Math.sin(-t));B.add(cuExt([[-w,.1],[-w,yb*1000+4],[-w+4,yb*1000],[w-4,yb*1000],[w,yb*1000+4],[w,.1],[w-9,.1],[w-9,yb*1000+9],[-w+9,yb*1000+9],[-w+9,.1]],.0090,.0010,1,[],.05),CU.neg,mul(q,MX(0,0,-.0045)));
  for(const s of[-1,1]){const z=-D+.022,h=y+z*Math.sin(-t);B.add(cyl(.0075,-h/Math.cos(t)-.0003,.0010,.0012,24),M.gom,mul(P,MX(s*(W/2-.022),0,z,-t)))}}
@@ -65,8 +90,8 @@ const G_POL=(()=>{const c=(p,a,b,u,v,n=4)=>{const q=p[p.length-1];for(let i=1;i<
  const q=(kx,ky)=>p.map(([x,y])=>[(x-125)*PU*kx,(235-y)*PU*ky]).reverse();return {fuera:q(1,1),dentro:q(.905,.950)}})();
 const G_PB={h:null,p:null,a:null};
 function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fillStyle=az;x.textAlign='left';x.font='700 11.5px '+FONT;x.fillText('POLÍMETRO DIGITAL',24,32);x.fillStyle='#5d6878';x.font='600 8px '+FONT;x.fillText('3½ cifras',186,31);
- for(let i=0;i<PDI.length;){const G=PDI.filter(p=>p.gi===PDI[i].gi),p=G[0],cu=p.fn==='ACA'||p.fn==='DCA',c=cu?ro:az,a=p.an-PDI.st*.37,b=G[G.length-1].an+PDI.st*.37,md=(a+b)/2;i+=G.length;x.strokeStyle=cu?'#b77a6c':'#7f8a99';x.lineWidth=1.1;x.beginPath();x.arc(PCX,PCY,94,(a-90)*DEG,(b-90)*DEG);x.stroke();for(const t of[a,b]){x.beginPath();x.moveTo(...polPt(90,t));x.lineTo(...polPt(98,t));x.stroke()}
-  x.save();x.translate(...polPt(104,md));const w=(md%360+360)%360;x.rotate((w>90&&w<270?md+180:md)*DEG);x.fillStyle=c;x.textAlign='center';x.font='700 14px '+FONT;x.fillText(p.fn==='DCV'||p.fn==='DCA'?p.sym+' ⎓':p.sym.replace('~',' ∼'),0,4.8);x.restore()}
+ for(let i=0;i<PDI.length;){const G=PDI.filter(p=>p.gi===PDI[i].gi),p=G[0],cu=p.fn==='ACA'||p.fn==='DCA',c=cu?ro:az,a=p.an-PDI.st*.37,b=G[G.length-1].an+PDI.st*.37,md=(a+b)/2;i+=G.length;x.strokeStyle=cu?'#b77a6c':'#7f8a99';x.lineWidth=1.1;x.beginPath();x.arc(PCX,PCY,91,(a-90)*DEG,(b-90)*DEG);x.stroke();for(const t of[a,b]){x.beginPath();x.moveTo(...polPt(87,t));x.lineTo(...polPt(95,t));x.stroke()}
+  x.save();x.translate(...polPt(100,md));const w=(md%360+360)%360;x.rotate((w>90&&w<270?md+180:md)*DEG);x.fillStyle=c;x.textAlign='center';x.font='700 14px '+FONT;x.fillText(p.fn==='DCV'||p.fn==='DCA'?p.sym+' ⎓':p.sym.replace('~',' ∼'),0,4.8);x.restore()}
  for(const p of PDI){x.strokeStyle=x.fillStyle=p.fn==='ACA'||p.fn==='DCA'?ro:az;x.lineWidth=1.7;x.beginPath();x.moveTo(...polPt(PKR+7,p.an));x.lineTo(...polPt(PKR+14,p.an));x.stroke();x.textAlign='center';x.font='700 14px '+FONT;const v=polPt(74,p.an);x.fillText(p.lab,v[0],v[1]+4.8)}
  x.fillStyle='#d3d7d2';x.beginPath();x.roundRect?x.roundRect(26,381,198,68,6):x.rect(26,381,198,68);x.fill();for(const [j,t,X] of PJK){x.fillStyle=j==='mA'||j==='10A'?ro:az;x.textAlign='center';x.font='700 13.5px '+FONT;x.fillText(t,X,398)}
  x.fillStyle=az;x.font='600 7.4px '+FONT;for(const [t,X] of[['10 A MÁX.',44],['200 mA MÁX.',98],['COMÚN',152],['750 V MÁX.',206]])x.fillText(t,X,446.5);x.restore()}
@@ -74,7 +99,7 @@ function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fill
 function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,3,[],.030,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,1,[],.022,34).translate(0,PH_/2,PD_-.0060);
  B.push(T);B.add(G_PB.h,CU.hol).add(G_PB.p,CU.bla);
  // la goma lleva nervios en los flancos
- for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(cuTaco(.0022,.0013,PD_*.50),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
+ for(const s of[-1,1])for(const [v,u] of[[56,121.8],[67,122.1],[78,122.4],[255,118.8],[266,119],[277,118.7],[405,112.5],[416,113.4]])B.add(cuTaco(.0022,.0019,PD_*.50),CU.ner,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
  // pantalla: marco, y pulsador de encendido
  B.add(rbox(mm(212*PU),mm(92*PU),.0016,.0006,.012),CU.neg,PMX(125,87,.0001)).add(rbox(mm(60*PU),mm(21*PU),.0034,.0009,.01),CU.neg,PMX(54,150,.0010)).add(rbox(mm(66*PU),mm(26*PU),.0010,.0004,.01),M.gry,PMX(54,150,.0001));
  cuRot(B,.0950,.1786,12,pCara,'pol',MX(0,PH_/2,PD_+.00025));rotulo(B,.0216,.0074,16,(x,w,h)=>{x.fillStyle='#e9ecea';x.textAlign='center';x.font='700 4.3px '+FONT;x.fillText('ON / OFF',w/2,5.2)},'polo',PMX(54,150,.0028));
@@ -90,7 +115,7 @@ function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Gr
  O.P=dispMesh(G,mm(202*PU),mm(82*PU),dispMat(O.D.t),mul(T,PMX(125,87,.00115)));O.P.userData.noFit=true;
  O.L=[new Body(G),new Body(G)];O.L.forEach((b,i)=>{ledAt(b,mul(T,PMX(98,150,.0003)),i?LEDV:LEDO,.0017);b.done()});
  O.K=new THREE.Group();const kg=new THREE.Group();kg.applyMatrix4(mul(T,PMX(PCX,PCY,.0004)));G.add(kg);kg.add(O.K);const k=O.KB=new Body(O.K),r=mm(PKR*PU);k.add(lathe([[0,0],[r*1.03,0],[r*1.03,.0014],[r*.96,.0030],[0,.0030]],.0006,44),M.gry,AZ);
- {const w=r*.40,p=[],n=7,add=(x,y)=>p.push([x*1000,y*1000]);for(let i=0;i<=n;i++){const t=i/n;add(w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}for(let i=1;i<=n;i++){const a=i/n*Math.PI;add(w*Math.cos(a),-r*.16-w*0-r*.72*Math.sin(a))}for(let i=n-1;i>0;i--){const t=i/n;add(-w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}add(-w*.18,r*.94);k.add(cuExt(p.reverse(),.0090,.0016,2,[],.014,34),CU.bla,MX(0,0,.0026)).add(rbox(.0011,r*.50,.0004,.0001,.01),CU.azo,MX(0,r*.58,.0116))}k.done();
+ {const w=r*.40,p=[],n=12,add=(x,y)=>p.push([x*1000,y*1000]);for(let i=0;i<=n;i++){const t=i/n;add(w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}for(let i=1;i<=n;i++){const a=i/n*Math.PI;add(w*Math.cos(a),-r*.16-w*0-r*.72*Math.sin(a))}for(let i=n-1;i>0;i--){const t=i/n;add(-w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}add(-w*.18,r*.94);k.add(cuExt(p.reverse(),.0090,.00088,3,[],.014,34),CU.bla,MX(0,0,.0026)).add(rbox(.0011,r*.50,.0005,.0001,.01),CU.azo,MX(0,r*.56,.0116))}k.done();
  // superficie que recoge los toques en la escala del selector
  O.R=new THREE.Mesh(new THREE.CircleGeometry(mm(114*PU),48),new THREE.MeshBasicMaterial({visible:false}));O.R.applyMatrix4(mul(T,PMX(PCX,PCY,.0003)));O.R.userData={pick:true,noFit:true};G.add(O.R);
  O.at=(x,z,a)=>{G.position.set(x,0,z);G.rotation.y=a;const M=O.M=mul(MX(x,0,z,0,a),T);O.n=V3(0,0,1).transformDirection(M);O.c=V3().setFromMatrixPosition(mul(M,PMX(PCX,PCY)));O.x=V3(1,0,0).transformDirection(M);O.y=V3(0,1,0).transformDirection(M)};O.at(0,0,0);
