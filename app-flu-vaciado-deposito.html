@@ -349,7 +349,7 @@ function mat(hex,rough,metal=0,o={}){const p={color:lin(hex),roughness:rough,met
     '{vec3 oN=normalize(vON);'+(fin?'vec4 nA=tri(vOP*uGr.y,oN),nB=tri(vOP*uGr.y*.23+.37,oN);'+
      'normal=bumpN(normal,-vViewPosition,(nA.r-.5)*uGr.x);roughnessFactor=clamp(roughnessFactor*(1.+uGr.z*(nB.g-.5)*2.),.03,1.);{float q=nB.b*uGr.w;roughnessFactor=mix(roughnessFactor,min(1.,roughnessFactor*1.9),q);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.35+.006,q);}':'')+
      (o.brush?'{vec2 bu='+(o.brush===1?'vec2(vOP.y*3.,atan(vOP.z,vOP.x)*1.2)':'vec2(vOP.x+vOP.z*.13,vOP.y*7.+vOP.z*5.3)*vec2(5.,2.2)')+';float b=texture2D(tN,bu).a;roughnessFactor*=.72+.56*b;metalnessFactor*=1.;diffuseColor.rgb*=.90+.2*b;}':'')+'}'+(o.wood?WOODG(o.wood):'')+(o.frag||''))
-   .replace('#include <lights_fragment_maps>','radiance+=getLightProbeIndirectRadiance(geometry.viewDir,geometry.normal,material.specularRoughness,maxMipLevel);\n{float ao=clamp(IR.a,0.,1.),nv=saturate(dot(geometry.normal,geometry.viewDir));float so=clamp(pow(nv+ao,exp2(-16.*material.specularRoughness-1.))-1.+ao,0.,1.);so=mix(so,ao,.35);iblIrradiance=IR.rgb*uRoom;'+(pl?'':'{vec3 Rv=inverseTransformDirection(reflect(-geometry.viewDir,geometry.normal),viewMatrix);if(Rv.y<-.004&&vWP.y>-.002){vec2 q=(vWP.xz+Rv.xz*(max(vWP.y,.0004)/-Rv.y)-vec2('+TBL.x0.toFixed(4)+','+TBL.z0.toFixed(4)+'))/vec2('+(TBL.x1-TBL.x0).toFixed(4)+','+(TBL.z1-TBL.z0).toFixed(4)+'),e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));vec3 tb=texture2D(tTA,q).rgb*uNm;if(uMx>0.)tb=mix(tb,texture2D(tTB,q).rgb,uMx);radiance=mix(radiance,tb*vec3('+MESA.alb.map(v=>(v*.3183).toFixed(4)).join(',')+'),e.x*e.y*smoothstep(0.,.08,-Rv.y)*(1.-smoothstep(.32,.62,material.specularRoughness)));}}')+'radiance*=so*uRoom;'+
+   .replace('#include <lights_fragment_maps>','radiance+=getLightProbeIndirectRadiance(geometry.viewDir,geometry.normal,material.specularRoughness,maxMipLevel);\n{float ao=clamp(IR.a,0.,1.),nv=saturate(dot(geometry.normal,geometry.viewDir));float so=clamp(pow(nv+ao,exp2(-16.*material.specularRoughness-1.))-1.+ao,0.,1.);so=mix(so,ao,.35);iblIrradiance=IR.rgb*uRoom;'+(pl?'':'{vec3 Rv=inverseTransformDirection(reflect(-geometry.viewDir,geometry.normal),viewMatrix);if(Rv.y<-.004&&vWP.y>-.002){vec2 q=(vWP.xz+Rv.xz*(max(vWP.y,.0004)/-Rv.y)-vec2('+TBL.x0.toFixed(4)+','+TBL.z0.toFixed(4)+'))/vec2('+(TBL.x1-TBL.x0).toFixed(4)+','+(TBL.z1-TBL.z0).toFixed(4)+'),e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));vec3 tb=texture2D(tTA,q).rgb*uNm;if(uMx>0.)tb=mix(tb,texture2D(tTB,q).rgb,uMx);radiance=mix(radiance,tb*vec3('+MESA.alb.map(v=>(v*.3183).toFixed(4)).join(',')+'),e.x*e.y*smoothstep(0.,.08,-Rv.y)*(1.-smoothstep(.12,.42,material.specularRoughness)));}}')+'radiance*=so*uRoom;'+
      '}'+(o.after||''));
   if(o.end)s.fragmentShader=s.fragmentShader.replace('#include <tonemapping_fragment>',o.end+'\n#include <tonemapping_fragment>');
   m.userData.sh=s};
@@ -406,7 +406,7 @@ const M={
  alu:mat('#c9ccd0',.30,.92,{brush:2,scr:.30,cloud:.2}),                  // aluminio cepillado
  aluv:mat('#c9ccd0',.34,.90,{brush:1,scr:.25,cloud:.25}),                // aluminio torneado
  nik:mat('#d3d4d2',.20,.95,{cloud:.35,scr:.30}),                         // níquel: tornillos y varillas
- ste:mat('#cfd2d5',.24,.93,{cloud:.30,scr:.35}),                         // acero inoxidable
+ ste:mat('#cfd2d5',.36,.92,{cloud:.04,scr:.15}),                         // acero inoxidable
  bra:mat('#d8b25a',.28,.92,{cloud:.30,scr:.25}),                         // latón
  gom:mat('#232426',.80,0,{grain:.000040,gs:.030}),                       // goma
  wht:mat('#f0efea',.50,0,{grain:.000014,gs:.020,cloud:.2}),              // plástico blanco
@@ -498,23 +498,45 @@ const rodV=(B,x,z,y0,y1,r=.005,mt=M.ste)=>B.add(lathe([[0,y0],[r,y0],[r,y1],[0,y
 const G_WING=(()=>{const s=new THREE.Shape();s.moveTo(-.0045,0);s.lineTo(-.0055,.004);s.bezierCurveTo(-.0075,.009,-.0125,.010,-.0135,.0165);s.bezierCurveTo(-.0140,.0205,-.0095,.0215,-.0070,.0180);s.bezierCurveTo(-.0045,.0145,.0045,.0145,.0070,.0180);s.bezierCurveTo(.0095,.0215,.0140,.0205,.0135,.0165);s.bezierCurveTo(.0125,.010,.0075,.009,.0055,.004);s.lineTo(.0045,0);s.closePath();return crease(new THREE.ExtrudeGeometry(s,{depth:.0032,bevelEnabled:true,bevelThickness:.0008,bevelSize:.0008,bevelOffset:-.0008,bevelSegments:2,curveSegments:8}).translate(0,0,-.0016),50)})();
 // tornillo de mariposa: el eje y es el de la rosca, que entra hacia −y
 const wingAt=(B,m,mt=M.nik,L=.014)=>B.add(cyl(.0028,-L,.001,.0003,14),M.nik,m).add(cyl(.0052,-.0002,.0046,.0008,20),mt,m).add(G_WING,mt,mul(m,MX(0,.0030,0)));
-function barrelBase(B,x,z,ang,h=.058,r=.0365){B.push(MX(x,0,z,0,ang));B.add(lathe([[0,.0004],[r-.002,.0004],[r,.0024],[r,h*.70],[r-.0045,h*.76],[r-.0045,h-.003],[r-.0075,h],[.0065,h],[.0065,h-.012],[0,h-.012]],.0014,56),M.pnt);
+function barrelBase(B,x,z,ang,h=.058,r=.0365){B.push(MX(x,0,z,0,ang));B.add(lathe([[0,.0004],[r-.002,.0004],[r,.0024],[r,h*.70],[r-.0045,h*.76],[r-.0045,h-.003],[r-.0075,h],[.0065,h],[.0065,h*.32],[0,h*.32]],.0014,56),M.pnt);
  B.add(cyl(.0085,r-.008,r+.004,.0008,24),M.pnt,MX(0,h*.42,0,0,0,-Math.PI/2));wingAt(B,MX(r+.0085,h*.42,0,0,0,-Math.PI/2),M.nik,.012);B.pop()}
 // mordaza de mesa: cuerpo en C por delante del canto; x: posición; zf: canto de la mesa; th: grosor del tablero; r: radio de la varilla que sujeta
-function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.001,yT=.020;B.push(MX(x,0,0));B.add(rbox(w,.128,d,.0025,.016),M.las,MX(0,yT-.064,z0));B.add(rbox(w,.016,.046,.0022,.014),M.las,MX(0,yT-.0080,zf-.014));B.add(rbox(w,.018,.050,.0022,.014),M.las,MX(0,-.099,zf-.016));
+function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;B.push(MX(x,0,0));B.add(rbox(w,.128,d,.0025,.016),M.las,MX(0,yT-.064,z0));{const y0=o.y0??.0001;B.add(rbox(w,yT-y0,.046,.0022,.014),M.las,MX(0,(yT+y0)/2,zf-.014))}B.add(rbox(w,.018,.050,.0022,.014),M.las,MX(0,-.099,zf-.016));
  B.add(cyl(.0055,-.150,-.050,.0006,20),M.nik,MX(0,0,zf-.022)).add(cyl(.0115,-.0505,-th-.0006,.0012,28),M.nik,MX(0,0,zf-.022));B.add(cyl(.0085,-.158,-.146,.001,22),M.pnt,MX(0,0,zf-.022)).add(cyl(.0032,-.026,.026,.0014,14),M.nik,MX(0,-.152,zf-.022,0,.5,Math.PI/2));
  if(o.wing!==false)wingAt(B,MX(0,-.030,zf+d+.0015,Math.PI/2),M.pnt,.010);B.pop()}
 // cable: puntos por los que pasa, con curvas suaves
-const cableAt=(B,p,mt,r=.0021)=>{const c=new Path3(p),L=c.getLength();return B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(L/.0034))),r,10,false),mt)};
+// un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
+class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+const cableAt=(B,p,mt,r=.0021,o={})=>{const c=new PathM(p,o.libre?0:r+.0001),L=c.getLength();return B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(L/.0034))),r,10,false),mt)};
+
+// puntos de un cable que va de una clavija a otra tendido en la mesa: sale recto de las dos y la curva es suave. p, q: puntos de salida; d, e: hacia dónde sale en cada uno; k: lo que se abre la curva; r: altura en la mesa; h: metros que tarda en bajar
+const tendido=(p,d,q,e,k,r=.002,h=.026)=>{const f=k??p.distanceTo(q)*.42+.016,a=p.clone().addScaledVector(d,f),b=q.clone().addScaledVector(e,f),C=new THREE.CubicBezierCurve3(p,a,b,q),L=C.getLength(),n=Math.max(10,Math.round(L/.010)),o=[],S=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};for(let i=0;i<=n;i++){const u=i/n,c=C.getPointAt(u),y=r+(p.y-r)*(1-S(u*L/h))+(q.y-r)*(1-S((1-u)*L/h));o.push([c.x,y,c.z])}return o};
 
 /* ================= cronómetro de mano ================= */
 // 64 × 72 × 18 mm, con pantalla de cristal líquido; apoyado en la mesa, con la pantalla hacia arriba
 const lcdInk='#1a2320',lcdOff='rgba(26,35,32,.055)';
 const CHR=new Disp(560,200,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c9d3c6');g.addColorStop(1,'#b7c3b4');x.fillStyle=g;x.fillRect(0,0,w,h);const [a,b]=s.split(','),k=2.15,W=seg7W(a)*k+seg7W(b)*k*.72,X=(w-W)/2,Y=46;const v=seg7Text(x,X,Y,a,k,lcdInk,lcdOff);seg7Text(x,X+v+4,Y+52*k*.28,b,k*.72,lcdInk,lcdOff);x.fillStyle=lcdInk;x.beginPath();x.arc(X+v-3,Y+52*k-4,6,0,7);x.fill()});
 const chrTxt=t=>{const m=Math.floor(t/60),s=t-60*m,c=Math.floor(s*100+1e-6)/100;return (m<10?'0'+m:m)+':'+(c<10?'0':'')+c.toFixed(2).replace('.',',')};
-function stopwatch(m){const B=new Body(SC),O={B};B.push(m);B.add(rbox(.064,.0165,.072,.0072,.010,3),M.pla,MX(0,.0084,0)).add(rbox(.058,.0022,.064,.0010,.012),M.yel,MX(0,.0162,0)).add(rbox(.0505,.0020,.0290,.0008,.010),M.pla,MX(0,.0168,-.0050));
- for(const [x,r] of[[-.020,.0050],[0,.0062],[.020,.0050]])B.add(cyl(r,-.0010,x?.0038:.0052,.0009,24),x?M.gry:M.red,mul(MX(x,.0084,-.0352-(x?0:.0006)),MX(0,0,0,-Math.PI/2)));B.pop();B.done();
- O.d=dispMesh(B.g,.0462,.0165,dispMat(CHR.t),mul(m,MX(0,.01787,-.0050,-Math.PI/2)));for(const q of B.casters)q.userData.k='chr';O.d.userData.k='chr';CHR.set(chrTxt(0));return O}
+const CR_OUT=(()=>{const h=[[0,38.5],[12,37],[19.5,33],[25.5,27.5],[29.5,20.5],[31.2,13],[32,4],[31.4,-5],[28.8,-14],[24,-21.6],[17,-27.6],[9,-31],[0,-32]],P=h.map(q=>new THREE.Vector2(q[0],q[1])),Q=P.slice(1,-1).reverse().map(q=>new THREE.Vector2(-q.x,q.y)),c=new THREE.CatmullRomCurve3([...P,...Q].map(q=>V3(q.x,q.y,0)),true,'centripetal');return c.getPoints(84).slice(0,-1).map(q=>[q.x,q.y])})();
+// k: el cordón, en milímetros desde el centro (x, z), tendido en la mesa; el lado de abajo del cronómetro mira a +z
+function stopwatch(m,k=[[-4,36],[-11,44],[-15,56],[-10,68],[3,73],[15,65],[15,52],[9,43],[4,36]]){const B=new Body(SC),O={B},F=MX(0,0,0,-Math.PI/2),nm=o=>Object.assign({},o);B.push(m);
+ const ext=(q,t,b,n)=>{const s=new THREE.Shape(q.map(p=>new THREE.Vector2(mm(p[0]),mm(p[1]))));return crease(new THREE.ExtrudeGeometry(s,{depth:t-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:n,curveSegments:8}).translate(0,0,b))};
+ B.add(ext(CR_OUT,.0160,.0044,4),M.pla,mul(MX(0,.0002,0),F));
+ // cara: marco negro de ocho lados, con los rótulos y la pantalla
+ const P8=[[-17,26],[17,26],[23.5,19],[23.5,-9],[16,-16],[-16,-16],[-23.5,-9],[-23.5,19]];B.add(ext(P8,.0016,.0004,1),M.blk2,mul(MX(0,.0152,0),F));
+ B.add(rbox(.0190,.0100,.0070,.0026,.006,3),M.pla,MX(0,.0084,-.0392)).add(rbox(.0230,.0012,.0024,.0005,.006),M.blk2,MX(0,.0158,-.0315));
+ for(const s of[-1,1]){const a=s*.83;B.add(cyl(.0058,.0310,.0424,.0012,26),M.pla,mul(MX(0,.0082,0,0,-a),MX(0,0,0,-Math.PI/2)))}
+ B.add(rbox(.0150,.0070,.0050,.0016,.006),M.pla,MX(0,.0052,.0335));B.pop();
+ B.add(new THREE.TubeGeometry(new Path3(k.map(([x,z],i)=>{const e=Math.min(i,k.length-1-i),v=V3(mm(x),e===0?.0052:e===1?.0030:.0014,mm(z)).applyMatrix4(m);return [v.x,v.y,v.z]})),90,.0013,8,false),M.gom);B.done();
+ const tx=(x,w,h)=>{const K=w/48,X=v=>(v+24)*K,Y=v=>(28-v)*K;x.clearRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';const T=(t,a,b,f,c,r=0)=>{x.save();x.translate(X(a),Y(b));x.rotate(r);x.fillStyle=c;x.font='700 '+f*K+'px '+FONT;x.fillText(t,0,0);x.restore()},w1='#eef1f3',bl='#4f86d8';
+  T('PARCIAL',-17.3,20.6,1.9,w1,-.79);T('A CERO',-15.9,19.2,1.9,w1,-.79);T('MODO',0,24.0,1.9,w1);T('MARCHA',17.3,20.6,1.9,w1,.79);T('PARO',15.9,19.2,1.9,w1,.79);
+  ['D','L','M','X','J','V','S'].forEach((t,i)=>T(t,-12.6+4.2*i,14.9,2.0,bl));
+  for(const s of[-1,1]){const g=x.createLinearGradient(0,Y(16),0,Y(-7));g.addColorStop(0,'#c4238f');g.addColorStop(1,'#5a3fc0');x.strokeStyle=g;x.lineWidth=1.1*K;x.lineCap='round';x.beginPath();x.moveTo(X(s*17.2),Y(15.4));x.quadraticCurveTo(X(s*21.4),Y(15.4),X(s*21.4),Y(11.5));x.lineTo(X(s*21.4),Y(-2.6));x.quadraticCurveTo(X(s*21.4),Y(-6.6),X(s*17.2),Y(-6.6));x.stroke();
+   x.fillStyle='#737a82';for(let i=0;i<3;i++){x.save();x.translate(X(s*(20.6-3*i)),Y(-8.4-1.9*i));x.rotate(s*-.5);x.fillRect(-.8*K,-1.3*K,1.6*K,2.6*K);x.restore()}}
+  T('CRONO',-9.6,-6.9,1.8,w1);T('FECHA',.6,-6.9,1.8,w1);T('HORA',10.2,-6.9,1.8,w1);x.fillStyle=w1;for(const a of[-13.9,-3.6,6.6])x.fillRect(X(a)-.55*K,Y(-6.9)-.75*K,1.1*K,1.5*K);T('RESISTENTE AL AGUA',0,-9.9,1.7,bl)},
+ t=canvasTex(1056,968,tx);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{const c=t.image;tx(c.getContext('2d'),c.width,c.height);t.needsUpdate=true});
+ const q=dispMesh(B.g,.048,.044,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}),mul(m,MX(0,.01688,-.006,-Math.PI/2)));q.renderOrder=2;
+ O.d=dispMesh(B.g,.0372,.0133,dispMat(CHR.t),mul(m,MX(0,.01692,-.0042,-Math.PI/2)));for(const c of B.casters)c.userData.k='chr';q.userData.k=O.d.userData.k='chr';CHR.set(chrTxt(0));return O}
 
 /* ================= la mesa del laboratorio ================= */
 // Tablero laminado gris con canto de goma, como los de los laboratorios, sobre un mueble blanco. SCN.edge = {z, t}: canto de delante en z y grosor t, si ahí se sujetan mordazas; SCN.hole: hueco [x0, x1, z0, z1] de un fregadero.
@@ -689,7 +711,7 @@ const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,
 const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX);TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,44,{cl:true}),M.bra,m).add(lathe([[.0062,-.0520],[.0110,-.0520],[.0110,-.0420],[.0098,-.0405],[.0062,-.0405]],.0006,44),M.pla,m).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
 glassCyl(new THREE.Group().translateX(TX),RI,RO,.0402,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
-const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],col:'#a9d8ea',per:.12,sc:[.42,.66,.80,.40],steps:12,uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(-.012,-.026));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
+const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],col:'#a9d8ea',per:.12,sc:[.42,.66,.80,.40],steps:12,uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);
 /* ================= escala y marcas de altura, pegadas al depósito ================= */
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
@@ -716,20 +738,18 @@ const GX=.150,GZ=-.205,GRI=new Body(SC),MAN=new THREE.Group();SC.add(MAN);{const
  GRI.push(MX(GX,0,GZ));GRI.add(lathe([[0,.0004],[.0250,.0004],[.0265,.0020],[.0265,.0090],[.0240,.0120],[.0135,.0135],[.0125,.0150],[.0125,.2350],[.0165,.2400],[.0165,.2700],[.0140,.2730],[0,.2730]],.0014,48),ep);
  const f=mul(MX(0,.2550,0),AZ);GRI.add(lathe([[0,.010],[.0125,.010],[.0125,.034],[.0105,.037],[.0075,.040],[.0075,.052],[0,.052]],.0010,36),ep,f);
  // boquilla portagomas, hacia abajo
- GRI.add(lathe([[0,-.0360],[.0032,-.0360],[.0050,-.0290],[.0040,-.0288],[.0052,-.0215],[.0042,-.0213],[.0054,-.0140],[.0044,-.0138],[.0044,-.0020],[.0070,0],[0,0]],.0003,30),M.nik,MX(0,.2550,.0462));GRI.pop();GRI.done();
+ GRI.add(lathe([[0,-.0360],[.0032,-.0360],[.0050,-.0290],[.0040,-.0288],[.0052,-.0215],[.0042,-.0213],[.0054,-.0140],[.0044,-.0138],[.0044,-.0020],[.0070,0],[0,0]],.0003,30),M.nik,MX(0,.2550,.0440));GRI.pop();GRI.done();
  MAN.position.set(GX,.2730,GZ)}
 // mando del grifo, verde (agua fría)
-const MND=new Body(MAN);MND.add(cyl(.0060,-.001,.010,.0006,24),M.nik).add(lathe([[0,.0085],[.0200,.0085],[.0215,.0100],[.0215,.0190],[.0190,.0225],[0,.0235]],.0012,60,{mod:t=>1+.085*Math.cos(4*t),r0:.010}),M.gre).add(rbox(.0016,.0010,.0110,.0003,.01),M.wht,MX(0,.0238,-.0120));MND.done();
-// manguera transparente de 12 mm, enganchada al borde del depósito
-const HX=TX-.012,HZ=-.026,HY=.455,HOS=new Body(SC);{const p=[[GX,.2360,GZ+.0462],[GX,.2180,GZ+.0462],[GX-.004,.1980,GZ+.047],[GX-.022,.1800,GZ+.052],[GX-.052,.1860,GZ+.062],[GX-.090,.2320,GZ+.078],[GX-.135,.3200,GZ+.096],[GX-.185,.4200,GZ+.114],[TX+.066,.4930,-.075],[TX+.036,.5190,-.062],[TX+.010,.5190,-.048],[HX+.001,.5010,-.032],[HX,.4780,HZ],[HX,HY,HZ]];
- const hm=MANG();cableAt(HOS,p,hm,.0060);HOS.add(lathe([[.0060,0],[.0060,-.0006],[.0042,-.0006],[.0042,.0030]],.0002,24),hm,MX(HX,HY,HZ)).add(cyl(.0042,.0028,.0032,.0001,20),M.blk2,MX(HX,HY,HZ));
- // pinza que la sujeta al borde: abraza la manguera y se apoya en la pared por los dos lados
- const c=new Path3(p);let u=.8;for(let k=0;k<200;k++){const q=c.getPoint(.7+.3*k/200);if(q.z>-.0575&&q.y>.5){u=.7+.3*k/200;break}}const q=c.getPoint(u),t=c.getTangent(u),mr=new THREE.Matrix4().compose(q,new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),t),V3(1,1,1)),yb=q.y-.0085;
- HOS.add(ring(.0061,.0086,-.0055,.0055,.0006,34),M.pla,mr).add(rbox(.0110,yb-YT-.004,.0060,.0010,.01),M.pla,MX(q.x,(yb+YT+.006)/2,-.0618)).add(rbox(.0125,.0060,.0150,.0010,.01),M.pla,MX(q.x,YT+.0036,-.0618));for(const z of[-.0673,-.0563])HOS.add(rbox(.0125,.0280,.0030,.0010,.01),M.pla,MX(q.x,YT-.0110,z))}HOS.done();
+const MND=new Body(MAN);MND.add(cyl(.0060,-.001,.010,.0006,24),M.nik).add(lathe([[0,.0085],[.0200,.0085],[.0215,.0100],[.0215,.0190],[.0190,.0225],[0,.0235]],.0012,60,{mod:t=>1+.085*Math.cos(4*t),r0:.010}),M.gre);MND.done();
+// manguera transparente de 12 mm: cuelga de la boquilla del grifo, sube y monta sobre el borde del depósito, con el extremo por dentro. Va toda en el plano vertical que pasa por el eje del depósito y la boquilla; r, distancia al eje
+const HLR=.0385,HLL=Math.hypot(GX-TX,GZ+.0440),HX=TX+(GX-TX)/HLL*HLR,HZ=(GZ+.0440)/HLL*HLR,HY=.4300,HOS=new Body(SC);{const q=(r,y)=>[TX+(GX-TX)/HLL*r,y,(GZ+.0440)/HLL*r],yb=YT+.0080,r0=.300,a=.108,C=r=>q(r,.1725+a*(Math.cosh((r0-r)/a)-1));
+ const p=[q(HLL,.2360),q(HLL,.2200),q(HLL-.0045,.1990),q(HLL-.0170,.1810),C(r0),C(.265),C(.230),C(.195),C(.160),C(.128),C(.104),C(.0890),q(.0790,yb-.0070),q(.0625,yb),q(.0470,yb-.0065),q(.0395,yb-.0210),[HX,HY+.0100,HZ],[HX,HY,HZ]];
+ const hm=MANG();cableAt(HOS,p,hm,.0060);HOS.add(lathe([[.0060,0],[.0060,-.0006],[.0042,-.0006],[.0042,.0030]],.0002,24),hm,MX(HX,HY,HZ)).add(cyl(.0042,.0028,.0032,.0001,20),M.blk2,MX(HX,HY,HZ))}HOS.done();
 
 /* ================= tapón, cronómetro y calibre ================= */
 const TAP=new THREE.Group();SC.add(TAP);const TPN=new Body(TAP);TPN.add(lathe([[0,-.0100],[.0034,-.0100],[.0046,.0010],[.0076,.0012],[.0084,.0160],[.0078,.0170],[0,.0170]],.0006,40),M.red,AXX);TPN.done();
-const TP1=V3(XS+.0006,YO,0),TP0=V3(TX+.074,.0086,.112); // puesto y en la mesa
+const TP1=V3(XS+.0006,YO,0),TP0=V3(TX+.074,.0076,.112); // puesto y en la mesa
 const STW=stopwatch(MX(-.205,0,.150,0,.14));const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,S:.24,n:120});CAU.upd(YO+.3,true);
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,.0004,.215);
 /* ================= el agua que cae ================= */
@@ -768,7 +788,7 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla
  const need=(u,w)=>{let d=0;for(let i=0;i<n;i++){const a=A[i]-u,b=B[i]-w,g=G[i];let t=g+(a<0?-a:a)*kx;if(t>d)d=t;t=g+(b>0?b*kt:-b*kb);if(t>d)d=t;for(let k=0;k<nz;k++){const z=Z[k],ax=z.sx*a,by=z.sy*b;if(ax>0&&by>0){const tx=ax*z.kx,ty=by*z.ky;t=g+(tx<ty?tx:ty);if(t>d)d=t}}}return d};
  let bu=(a0+a1)/2,bw=(b0+b1)/2,bd=need(bu,bw),su=(a1-a0)/2,sw=(b1-b0)/2;
- for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?4:12;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.3:.12;sw*=pass?.3:.12}
+ for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?5:30;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.35:.08;sw*=pass?.35:.08}
  // con esa distancia, el montaje se centra en el hueco que queda libre
  const dT=bd*1.002,mid=(f,c,s)=>{const st=s/60;let lo=c,hi=c;while(lo-st>c-s&&f(lo-st)<=dT)lo-=st;while(hi+st<c+s&&f(hi+st)<=dT)hi+=st;return (lo+hi)/2};
  bw=mid(w=>need(bu,w),bw,(b1-b0)/2);bu=mid(u=>need(u,bw),bu,(a1-a0)/2);let d=Math.min(dT,need(bu,bw));
@@ -898,7 +918,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(e),q=-cl((e.deltaMode===1?e.deltaY*33:e.deltaY)/100,-1,1),K=h&&KEYS[h.object.userData.k];
  if(K&&K.wheel){K.wheel(q,h,e);return}
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
-box.addEventListener('dblclick',e=>{const h=pick(e);if(!h)return;const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+box.addEventListener('dblclick',e=>{const h=pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
@@ -968,7 +988,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=d
  const run=S.st===1||S.g||D.gr>0||D.tp!==a||(!S.p&&S.y>.0013);return run||AUGON&&false}
 // coloca el agua, los chorros, el tapón y el mando según el estado
 function wSync(){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
- const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*-.16);MAN.rotation.y=-D.gr*2.6;
+ const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);MAN.rotation.y=-D.gr*2.6;
  const on=!S.p&&D.tp<.35&&S.y>.0014,v=vO(S.y)*(on?1:0),yf=YO-YP0;JO.visible=on;if(on){const u=JO.u,tf=Math.sqrt(2*yf/G);u.uP0.value.set(XS-.001,YO-.0002,0);u.uV0.value.set(Math.max(.10,v),0,0);u.uLt.value=tf;u.uTt.value=t;u.uR.value=RD*.93*Math.min(1,.35+S.y/.02);POOL.u.uIm.value.set(XS+Math.max(.10,v)*tf,0,Math.min(1,.35+v))}else POOL.u.uIm.value.z*=.9;POOL.u.uTt.value=t;
  JI.visible=D.gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
  if(AUGON)augStep()}
