@@ -68,6 +68,8 @@ const IM=(()=>{const gl=GLX,S=new THREE.Scene(),C=new THREE.Camera(),VS='void ma
  const cifras=()=>{cam0();const z=[];for(const m of ZN.X){const r=zMal(m,0);if(r){m.layers.enable(9);z.push([m,r])}}if(!z.length)return;en(MS);vista(0,0,I.W,I.H);R3.setScissorTest(false);const ac=R3.autoClear,bg=SC.background,l=CAM.layers.mask;R3.autoClear=false;SC.background=null;CAM.layers.mask=1<<9;R3.render(SC,CAM);CAM.layers.mask=l;SC.background=bg;R3.autoClear=ac;for(const [m,r] of z){m.layers.disable(9);pasa(MS,F.fb,r.x,r.y,r.w,r.h);if(!I.fin&&!I.P.some(q=>q.x===r.x&&q.y===r.y&&q.w===r.w&&q.h===r.h))I.P.push(r)}};
  // solo lo que ha cambiado. Lo grande vuelve a afinarse cuando se para; las cifras, no hace falta
  I.parcial=now=>{if(!ZN.L.length&&!ant.length){cifras();if(I.fin)pinta();return}cam0();const g=ZN.L.map(zEsf).filter(z=>z),x=ZN.X.map(zMal).filter(z=>z),L=junta([...g,...ant,...x]);ant=g;en(MS);for(const z of L){trozo(z);pasa(MS,F.fb,z.x,z.y,z.w,z.h)}pinta();
+  // vivo: algo no para nunca de moverse (un motor en marcha). Lo demás se afina igual, y esos trozos se dejan como están
+  if(I.vivo&&g.length){if(ZN.ins){I.pv++;ZN.ins=false}if(!I.fin)I.P=junta([...I.P,...L]);return}
   if(g.length){I.pv++;for(const z of g)I.U=I.U?une(I.U,z):z;I.n=-1;I.t0=now;I.fin=false}else if(!I.fin)I.P.push(...L)};
  // ---- una vez quieto todo: se suman imágenes y la media entra poco a poco sobre la que hay
  I.afina=now=>{if(!R||!I.U){I.fin=true;return}cam0();const U=I.U;
@@ -105,7 +107,7 @@ let PT=0,dorm=0;loop=function(now){frame=0;if(document.hidden)return;const d=now
  else if(!D){if(dirty||zo)IM.ok=IM.fin=false;dirty=false}
  else{IM.tam();const k=IM.clave(),mv=k!==IM.uk;IM.uk=k;if(mv)IM.tm=now;const z=ZN.L.length+ZN.X.length>0;
   if(dirty||mv||z&&(!IM.ok||k!==IM.k)){const qu=!mv&&!fly;if(!mv||an===true||hl)IM.pv++;dirty=false;IM.toda(qu?1:IM.esc);IM.ok=false;if(qu)IM.guarda();IM.n=-1;IM.t0=now;IM.fin=false;insDraw();if(BAKE.done&&!IM.med){IM.mide();invalidate()}}
-  else{const x=z&&!ZN.L.length;let nu=z;if(z)IM.parcial(now);if((!z||x)&&!IM.fin&&an!==true&&!lit&&!hl&&!fly){const e=now-IM.tm;
+  else{const x=z&&!ZN.L.length;let nu=z;if(z)IM.parcial(now);if((!z||x||IM.vivo)&&!IM.fin&&an!==true&&!lit&&!hl&&!fly){const e=now-IM.tm;
    if(!IM.ok||IM.k!==k){if(e>(mode?160:70)){IM.toda(1);IM.guarda();IM.pv++;IM.t0=now;nu=true}}
    else if(now-IM.t0>170&&(!mode||e>400)){IM.afina(now);nu=true}else if(x)IM.pinta()}else if(x&&!IM.fin)IM.pinta();if(IM.fu&&!nu){IM.pinta();nu=true}if(nu)insDraw()}}
  AFI.ok=IM.fin&&!WIN;if(!IM.fin&&!WIN&&D&&!frame){IM.w=true;frame=requestAnimationFrame(loop)}
