@@ -316,5 +316,27 @@
    142,
    2560
   ]
+ },
+ "mec-ste": {
+  "file": "_mec-ste.html",
+  "h4": "Momento de inercia. Teorema de Steiner",
+  "name": "mec-steiner",
+  "lab": "mecanica",
+  "view": [
+   0.04,
+   0.34,
+   0.8,
+   -0.01,
+   0.116,
+   0.015
+  ],
+  "js": "__app.S().n=4;__app.S().t=4.181;__app.applyState();__app.D.e=0;__app.D.f=.30;__app.wSync();__app.LUZ.todo();window.__frz=true;",
+  "wait": 1200,
+  "crop": [
+   30,
+   150,
+   2790
+  ],
+  "corner": "TR"
  }
 }
