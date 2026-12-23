@@ -1,1 +1,20 @@
-{"title": "Momento y momento angular", "file": "app-mec-momento-angular.html", "lab": "mecanica", "labn": "Mecánica Clásica", "mods": ["phy.js", "mec_cal.js", "mec_cod.js", "mec_son.js", "mec_piezas.js", "mec_luz.js", "mec_ui.js"], "aug": "Visualizar|momentos", "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M2.500 9.500 C2.500 5.500 16.500 5.500 16.500 9.500 C16.500 13.500 6 14 3.600 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path d=\"M3 14.300 L3.200 11.200 L6.200 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.500 9.500 V1.500 M7.300 3.600 L9.500 1.300 L11.700 3.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "btns": "<button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sonido\" title=\"Sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>", "aria": "Montaje en 3D: un plato blanco con sectores azules y escala en grados gira sobre un cojín de aire, en un trípode; un hilo enrollado en su eje pasa por una polea negra sujeta al canto de la mesa y sostiene un portapesas; un disparador con cable retiene la pantalla del borde del plato y, alrededor, se mueve una puerta fotoeléctrica con contador"}
+{
+ "title": "Momento y momento angular",
+ "file": "app-mec-momento-angular.html",
+ "lab": "mecanica",
+ "labn": "Mecánica Clásica",
+ "mods": [
+  "phy.js",
+  "mec_cal.js",
+  "mec_cod.js",
+  "mec_son.js",
+  "mec_piezas.js",
+  "mec_luz.js",
+  "mec_motor.js",
+  "mec_ui.js"
+ ],
+ "aug": "Visualizar|momentos",
+ "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M2.500 9.500 C2.500 5.500 16.500 5.500 16.500 9.500 C16.500 13.500 6 14 3.600 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path d=\"M3 14.300 L3.200 11.200 L6.200 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.500 9.500 V1.500 M7.300 3.600 L9.500 1.300 L11.700 3.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+ "btns": "<button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sonido\" title=\"Sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>",
+ "aria": "Montaje en 3D: un plato blanco con sectores azules y escala en grados gira sobre un cojín de aire, en un trípode; un hilo enrollado en su eje pasa por una polea negra sujeta al canto de la mesa y sostiene un portapesas; un disparador con cable retiene la pantalla del borde del plato y, alrededor, se mueve una puerta fotoeléctrica con contador"
+}
