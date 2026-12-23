@@ -741,5 +741,26 @@
    142,
    2560
   ]
+ },
+ "fis-hoo": {
+  "file": "app-fis-hooke.html",
+  "h4": "Ley de Hooke",
+  "name": "fis-hooke",
+  "lab": "fisica",
+  "view": [
+   -0.22,
+   0.25,
+   1.0,
+   0.095,
+   0.212,
+   0.01
+  ],
+  "js": "__app.setN(6);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   44,
+   150,
+   2764
+  ]
  }
 }
