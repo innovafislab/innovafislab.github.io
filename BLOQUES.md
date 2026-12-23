@@ -20,7 +20,7 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 
-Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: tienen códigos de alumnos en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
+Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
 
 ## Prácticas sin simulación
 
