@@ -79,7 +79,7 @@ def planta(x,y,z,r):
         d=R.normal(size=3);d/=np.linalg.norm(d);d[1]=abs(d[1]);p=np.array([x,y+r*.8,z])+d*r*R.uniform(.35,1.0)*np.array([1,1.35,1]);u=R.normal(size=3)*r*.13;v=R.normal(size=3)*r*.13;g=R.uniform(.7,1.3);tri(p,p+u,p+v,(.10*g,.33*g,.07*g))
 planta(-3.98,-.02,-2.15,.24);planta(-3.98,-.02,-.02,.20);planta(-3.6,-.92,-3.9,.62);planta(3.75,0,-4.35,.22)
 # detrás de quien mira: otro banco y una pizarra oscura
-banco(-2.8,2.9,2.55,3.3);caja(-1.8,2.0,.30,1.45,Z1-.03,Z1,(.05,.17,.12));caja(-2.8,-2.4,0,.5,2.8,3.1,AZ);aparato(1.9,2.9,.3,.2,.24,(.80,.78,.70))
+banco(-2.8,2.9,2.55,3.3);caja(-1.8,2.0,.30,1.45,Z1-.03,Z1,(.58,.59,.60));caja(-1.76,1.96,.34,1.41,Z1-.034,Z1-.03,(.90,.90,.88));caja(-2.8,-2.4,0,.5,2.8,3.1,AZ);aparato(1.9,2.9,.3,.2,.24,(.80,.78,.70))
 n=len(T)
 with open(sys.argv[1],'wb') as f:
     f.write(np.int32(n).tobytes());f.write(np.float32(T).tobytes());f.write(np.float32(A).tobytes());f.write(np.float32(E).tobytes());f.write(np.float32(S).tobytes());f.write(np.zeros(n,np.uint8).tobytes())

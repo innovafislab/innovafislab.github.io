@@ -1,0 +1,3 @@
+#!/bin/bash
+# fis.sh <app> [-v]: como f/corre.sh, con el motor de este bloque: qué piezas se atraviesan, cuáles no se apoyan en nada (configuración en f/<app>.json)
+F="agent\|google\|llowed\|README\|same thing\|connect_rej\|TODO BIEN"; cd /home/claude/w/af; PHX=1 python3 common/emo_build.py $1 /home/claude/w/webrepo/_f_$1.html >/dev/null; cd emo-banco; timeout 300 node fis.js $1 2>&1 | grep -v "$F"; grep -q '"vertical"' ../f/$1.json && timeout 300 node fis.js $1 393 714 2>&1 | grep "EXC\|MAL\|rror"; cd ../f; [ -x fis ] || gcc -O3 -march=native -o fis fis.c -lm; timeout 300 python3 ../emo-banco/fis.py $1 $2; [ -d out/$1_v ] && timeout 300 python3 ../emo-banco/fis.py $1_v $2; true

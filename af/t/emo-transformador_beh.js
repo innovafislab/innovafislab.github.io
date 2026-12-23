@@ -1,0 +1,25 @@
+require('./base.js')({p:'_emo-transformador.html',w:1440,h:860},async({p,ev,S,w,drag,ok})=>{let s;
+ // punto de la pantalla de un sitio dado en el marco de un objeto: q(código que devuelve un Object3D, x, y, z)
+ const q=(o,x,y,z)=>ev(([o,x,y,z])=>{const A=__app;A.SC.updateMatrixWorld(true);return A.scrP(new THREE.Vector3(x,y,z).applyMatrix4(eval(o).matrixWorld))},[o,x,y,z]),sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v),lee=()=>ev(()=>[__app.A1.L.s,__app.VM.L.s,__app.A2.L.s].map(String));
+ let a=await q('A.SRC.sel',0,0,.017);await p.mouse.move(...a);await p.mouse.wheel(0,-100);await w(200);ok('rueda en el selector: 8 V',(await S()).tap===3,(await S()).tap);
+ {const c=await q('A.SRC.sel.parent',0,0,.015),o=await q('A.SRC.sel.parent',.034,0,0);await p.mouse.click(...o);await w(200);ok('tocar el 12 lo lleva allí',(await S()).tap===5,(await S()).tap);await drag(await q('A.SRC.sel',0,.013,.016),await q('A.SRC.sel.parent',-.013,.013,.016));await w(150);s=await S();ok('arrastrar la maneta hacia el 6',Math.abs(s.tap-2)<=1,s.tap)}
+ await sl(0,2);const l0=await lee();await sl(1,0);await w(400);const l1=await lee();ok('menos reóstato, más corriente y más tensión',l0.join()!==l1.join(),[l0,l1]);
+ {const b=(await S()).rh,c=await ev(()=>{const m=__app.RHE.C.casters[0];const bb=new THREE.Box3().setFromObject(m);const v=bb.getCenter(new THREE.Vector3());v.y=bb.max.y-.03;return __app.scrP(v)});await drag(c,[c[0]+6,c[1]-40]);s=await S();ok('arrastrar el cursor del reóstato',Math.abs(s.rh-b)>.03,[b,s.rh])}
+ // tocar una hembrilla de la bobina primaria y otra de la secundaria
+ {const T=await ev(()=>{const A=__app;A.SC.updateMatrixWorld(true);return [1,2].map(i=>A.scrP(new THREE.Vector3(-.0395+(i%2?-.0215:-.0060),.0340+.0100+i*.00945,.0390).applyMatrix4(A.NUC.W)))});await p.mouse.click(...T[1]);await w(250);ok('tocar la toma de 28 espiras del primario',(await S()).n[0]===2,(await S()).n)}
+ await sl(3,7);await w(200);ok('deslizador de N2: 140',(await S()).n[1]===7);
+ a=await q('A.SWB.pal',.031,.0,0);await p.mouse.click(...await q('A.SWB.g',.031,.060,0));await w(300);ok('tocar el conmutador: mide V2',(await S()).sw===1,(await S()).sw);const f=await p.locator('#pinL figcaption').nth(1).textContent();ok('el rótulo dice V2',f==='V2',f);
+ // polímetro: rueda y toque en el dial
+ a=await q('A.VM.S.g',0,0,.004);await p.mouse.move(...a);const d0=(await S()).d[1];await p.mouse.wheel(0,-100);await w(200);s=await S();ok('rueda en el selector del voltímetro',s.d[1]!==d0,[d0,s.d[1]]);await ev(()=>__app.setDial(1,'ACV20'));
+ // doble clic: acerca y vuelve
+ {const c0=await ev(()=>__app.camState().dist);a=await q('A.A1.g',0,.08,.0);await p.mouse.dblclick(...a);await w(1100);const c1=await ev(()=>__app.camState().dist);await p.mouse.dblclick(...await q('A.A1.g',0,.08,.0));await w(1100);const c2=await ev(()=>__app.camState().dist);ok('doble clic acerca, y otro vuelve',c1<c0*.7&&Math.abs(c2-c0)<.02,[c0,c1,c2])}
+ // girar la vista con el fondo y con la rueda
+ {const c0=await ev(()=>__app.camState());await drag([420,700],[520,690]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.mouse.move(420,700);await p.mouse.wheel(0,-300);await w(100);const c2=await ev(()=>__app.camState());ok('la rueda en la mesa acerca',c2.dist<c1.dist);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.dist-c0.dist)<.01&&Math.abs(c3.az-c0.az)<.001,[c0.dist,c3.dist])}
+ // partes: en la II se cierra el secundario
+ await p.locator('.tab').nth(1).click();await w(300);s=await S();const l2=await lee();ok('parte II: amperímetro 2 con corriente',s.part===1&&!/0\.00/.test(l2[2]),l2);ok('sus cables están puestos',await ev(()=>!!__app.HZ.c.G1&&!!__app.HZ.c.G2&&__app.A2.cb.visible));
+ // el disyuntor salta con demasiada corriente y se rearma
+ await ev(()=>{__app.setRh(0);__app.setN(0,1);__app.setTap(6)});await w(4200);s=await S();ok('más de 5 A: salta el disyuntor',s.trip===1,await ev(()=>__app.NOW()));ok('sin corriente',(await ev(()=>__app.NOW().I1))<1e-6);await p.locator('.mmbtn',{hasText:'Rearmar'}).click();await w(200);ok('rearmar',(await S()).trip===0);await ev(()=>{__app.setRh(.5);__app.setN(0,5);__app.setTap(2)});
+ // naranja, sesión y reinicio
+ await p.click('#augBtn');await w(400);ok('naranja encendido',await p.locator('#augBtn').evaluate(e=>e.classList.contains('on')));await p.click('#augBtn');const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('la sesión se conserva',s.part===g.part&&s.tap===g.tap&&s.n.join()===g.n.join()&&s.sw===g.sw&&Math.abs(s.rh-g.rh)<1e-9,s);
+ await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.part===0&&s.tap===2&&s.sw===0&&s.n.join()==='5,5',s);ok('botón del sonido',await p.locator('#sndBtn').isVisible());await p.click('#sndBtn');ok('sonido quitado',await p.locator('#sndBtn').evaluate(e=>e.classList.contains('mudo')));
+});

@@ -3,3 +3,4 @@ luz
 *.f32
 *.bin
 *.log
+*.npy

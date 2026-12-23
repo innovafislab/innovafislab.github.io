@@ -12,7 +12,7 @@ print('lucernario: %.3f sr'%dO[clar].sum(),'radiancia',b[clar].mean(0))
 A=b.copy();cer=cv2.dilate(clar.astype(np.uint8),np.ones((9,9)))>0;ring=cer&~clar;A[cer]=b[ring].mean(0)*0+np.median(b[ring],0) # la luz de alrededor, sin él
 E=(A*np.maximum(D[...,1],0)[...,None]*dO[...,None]).sum((0,1));print('luz horizontal sin el lucernario',E)
 # escala y balance de blancos: la mesa recibe en total pi; de ella, FA del ambiente y el resto de la luz principal
-FA=.47;key=np.array([1.0,.955,.885]);key/=key@[.2126,.7152,.0722]
+FA=.47;key=np.array([1.0,.985,.950]);key/=key@[.2126,.7152,.0722]
 s=np.pi*FA/(E@[.2126,.7152,.0722]);amb=E*s
 wb=np.array([.985,1.0,1.03])  # el ambiente, algo más frío que la luz principal
 A*=s*wb;b2=b*s*wb;amb=amb*wb;kc=key*np.pi*(1-FA)/K[1]

@@ -5,7 +5,7 @@ const nuLam=mat('#6a6e72',.42,.72,{id:'nul',scr:.3,cloud:.25,frag:'{float v=text
 // pintura martelé azul del yugo
 const nuAzu=mat('#2c5c8f',.34,.28,{id:'nua',wear:.4,wcol:'#8d9499',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*52.,n),b=tri(vOP*21.+.3,n);float w=clamp((.0012/max(length(fwidth(vOP)),1e-7)-.6)/1.6,0.,1.);vec3 qx=dFdx(vOP),qy=dFdy(vOP);\n#define HNA(q) (smoothstep(.30,.70,tri((q)*52.,n).r)+tri((q)*21.+.3,n).r*.6)\nfloat h0=smoothstep(.30,.70,a.r)+b.r*.6;normal=bumpG(normal,-vViewPosition,(HNA(vOP+qx)-h0)*.00013*w,(HNA(vOP+qy)-h0)*.00013*w);diffuseColor.rgb*=.84+.26*a.r+.08*b.g;roughnessFactor=clamp(roughnessFactor+(a.r-.5)*.2,.2,.8);}'});
 // base negra con la U del núcleo: solo se ven las dos ramas, que asoman por el carrete de las bobinas; y0: hasta dónde suben
-function nucleoU(B,y1){const {bw,bh,bd,a,ex,zr}=NU,z0=(.0400+zr-.0140)/2,d=.0400-zr+.0140;B.add(rbox(bw,bh-.0040,d,.0040,.014,3),MP.cas,MX(0,(bh-.0040)/2+.0040,z0)).add(rbox(bw-.012,.0050,d-.012,.0010,.03),M.gom,MX(0,.0027,z0));for(const s of[-1,1])B.add(rbox(.0060,.0100,d-.010,.0020,.014),MP.cas,MX(s*(bw/2-.0052),bh+.0035,z0));
+function nucleoU(B,y1){const {bw,bh,bd,a,ex,zr}=NU,z0=(.0400+zr-.0140)/2,d=.0400-zr+.0140;B.add(rbox(bw,bh-.0040,d,.0040,.014,3),MP.cas,MX(0,(bh-.0040)/2+.0040,z0)).add(rbox(bw-.012,.0042,d-.012,.0010,.03),M.gom,MX(0,.0021,z0));for(const s of[-1,1])B.add(rbox(.0060,.0100,d-.010,.0020,.014),MP.cas,MX(s*(bw/2-.0052),bh+.0035,z0));
  for(const s of[-1,1])B.add(rbox(a,y1-bh+.004,a,.0006,.010),nuLam,MX(s*ex,(y1+bh-.004)/2,0));
  // fijación de la varilla en la base
  B.add(lathe([[0,bh-.001],[.0130,bh-.001],[.0130,bh+.0050],[.0120,bh+.0062],[0,bh+.0062]],.0008,36),ME.grv,MX(0,0,zr));return B}

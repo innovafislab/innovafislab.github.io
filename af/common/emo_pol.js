@@ -44,7 +44,7 @@ function polimetro(o){const D0=PO.D,r=.0044,th=PO.TH,y0=r-r*Math.cos(th)+(D0-r)*
  const zb=-D0;B.add(rbox(.0560,.1500,.0016,.0007,.02),poCue,MX(0,.0930,zb-.0002));for(const s of[-1,1])for(const y of[.0260,.1590])tornC(B,mul(MX(s*.0210,y,zb-.0008),MX(0,0,0,-Math.PI/2)),.0022,'cruz',M.nik,s+y*20);
  placaC(B,.0420,.0260,['Polímetro digital','Fusibles: F 0,2 A y 10 A','Pila 9 V · CAT II 1000 V'],'po',mul(MX(0,.0520,zb-.0011),MX(0,0,0,0,Math.PI)));
  // pata: de la bisagra a la mesa
- {const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=.0016;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
+ {const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
   for(const s of[-1,1])B.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));B.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F)}
  B.pop();B.done();O.P=B.g.children.find(q=>q.material===pm);
  // selector

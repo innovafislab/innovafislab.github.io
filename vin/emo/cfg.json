@@ -1,0 +1,24 @@
+{
+ "transformador": {
+  "file": "_emo-transformador.html",
+  "h4": "Transformador",
+  "name": "emo-transformador",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.12,
+   0.34,
+   0.92,
+   0.0,
+   0.055,
+   0.0
+  ],
+  "js": "__app.setPart(1);",
+  "wait": 300,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "corner": "TR"
+ }
+}
