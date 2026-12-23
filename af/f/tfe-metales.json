@@ -14,28 +14,18 @@
  ],
  "ok": [
   [
-   "cuerpo@a25",
-   "cuerpo@a37",
-   "cable en su clavija"
+   "(cuerpo|clavL|plugAt)@a(33|35)(#.*)?",
+   "cuerpo@a45(#.*)?",
+   "cada cable, en su clavija"
   ],
   [
-   "cuerpo@a37",
-   "plugAt@a27",
-   "cable en su clavija"
-  ],
-  [
-   "cuerpo@a37",
-   "cuerpo@a25",
-   "cable en su clavija"
-  ],
-  [
-   "enchufeM@a28",
-   "redM@a42",
+   "enchufeM@a36(#.*)?",
+   "redM@a50(#.*)?",
    "clavija en la toma"
   ],
   [
-   "fuenteB@a10",
-   "redM@a42",
+   "fuenteB@a10(#.*)?",
+   "redM@a50(#.*)?",
    "toma de red encastrada en la tapa"
   ]
  ]

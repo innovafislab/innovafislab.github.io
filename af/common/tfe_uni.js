@@ -10,6 +10,12 @@ const UNM={caj:mat('#212844',.46,.02,{grain:.000050,gs:.0080,cloud:.20,scr:.28,w
 const G_HMU=lathe([[.0065,0],[.0065,.0010],[.0055,.0045],[.0048,.0050],[.0025,.0050],[.0025,-.0030]],.0005,28,{fs:1}),G_HMP=lathe([[.0038,-.0010],[.0038,.0046],[.0032,.0054],[.0021,.0054],[.0021,-.0004]],.0004,18,{fs:1}),G_HMF=lathe([[.0026,.0008],[0,.0008]],.0001,12),HMU=.0050;
 const hemU=(B,m,mt)=>B.add(G_HMU,mt,mul(m,AZ)).add(G_HMF,M.blk2,mul(m,AZ)),hemP=(B,m)=>B.add(G_HMP,UNM.neg,mul(m,AZ)).add(G_HMF,M.blk2,mul(m,AZ));
 
+/* ----- clavija con el cable a un lado y otra hembrilla encima, para apilar dos: el eje z sale del panel y el cable, hacia −y. CLH: de su pie a la hembrilla de encima ----- */
+const CLH=.0284,G_CLL=juntaG([lathe([[0,.0002],[.0054,.0002],[.0057,.0012],[.0057,.0045],[0,.0045]],.0005,22).applyMatrix4(AZ),rbox(.0112,.0146,.0226,.0032,.008,3).translate(0,0,.0154),lathe([[0,-.004],[.0040,-.004],[.0035,.0056],[.0026,.0130],[0,.0130]],.0006,18).applyMatrix4(MX(0,-.0065,.0170,150*DEG))]);
+const clavL=(B,m,mt)=>{B.add(G_CLL,mt,m);sockL(B,mul(m,MX(0,0,CLH-.0018)),mt)},rol=(m,f)=>mul(m,MX(0,0,0,0,0,f)),EN=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
+// por dónde sale el cable de la clavija
+const sL=m=>[EN(m,0,-.0160,.0225),EN(m,0,-.0262,.0284)],inv=L=>L.slice().reverse();
+
 /* ----- fuente universal: caja azul marino con el frente claro. Salida continua de 0 a 18 V y de 0 a 5 A, y alterna de 2 a 15 V, que se elige con un puente. Origen: el borde de abajo del frente, en el centro, en la mesa; la caja va hacia −z ----- */
 // Las alturas se cuentan desde el borde de abajo de la caja. kx, ky: mandos de V y de A; jp, jn: hembrillas + y −; cx, cy, R: el selector; zp: el plano del frente
 const FUN={W:.2300,H:.1680,D:.2360,y0:.0058,w:.2030,h:.1500,zp:-.0062,kx:[-.0750,-.0240],ky:.0828,jp:[-.0490,.0437],jn:[-.0490,.0237],jt:[.0006,.0236],cx:.0510,cy:.0972,R:.0192,fu:.0655,a1:.0430,a2:.0243,VS:[2,4,6,8,10,12,15]};
@@ -46,7 +52,7 @@ function fuenteUni(par,mv,i){const B=new Body(par),{W,H,D,y0,w,h,zp,cx,cy,R}=FUN
 
 /* ----- cronómetro de mano, amarillo, con la carátula verde: 64 × 74 × 18 mm, tumbado, con la pantalla hacia arriba y la anilla hacia +z. k: por dónde va su cordón, una cinta negra, en mm desde el centro (x, z); mv, i: si se dan, el pulsador de marcha y paro (i) y el de poner a cero (i + 1) se hunden. Su pantalla es la del motor (CHR) ----- */
 const CRA={ama:mat('#dc9616',.40,0,{grain:.000016,gs:.020,cloud:.18,scr:.28,wear:.22,wcol:'#f0cc78',dust:.03,id:'cra'}),ver:mat('#0e5f3c',.16,0,{cloud:.16,scr:.38,dust:.03,id:'crv'}),gri:mat('#2f3133',.48,0,{grain:.00002,gs:.02,cloud:.2,scr:.25,id:'crg'}),cor:mat('#17171a',.86,0,{grain:.00006,gs:.004,cloud:.2,dust:.06,id:'cro'})};
-const CORD=[[-7,37],[-15,46],[-24,58],[-22,71],[-9,75],[4,70],[17,73],[25,64],[21,52],[12,45],[6,37]];
+const CORD=[[-7,37],[-13,45],[-25,52],[-37,60],[-36,70],[-22,73],[-4,70],[10,66],[17,57],[12,46],[6,37]];
 function cronoA(par,k=CORD,mv=null,i=0){const B=new Body(par),O={B},F=MX(0,0,0,-Math.PI/2),arco=(R,a,b,n)=>Array.from({length:n+1},(_,j)=>{const t=(a+(b-a)*j/n)*DEG;return [R*Math.cos(t),R*Math.sin(t),.01]});
  // caja: arriba, tres lados rectos con sus pulsadores; abajo, redonda, con la anilla del cordón
  const con=redU([[10.5,34,2],[18,31.5,3],[31,15.5,3],...arco(32,8,-62,13),[12,-35,3],[-12,-35,3],...arco(32,242,172,13),[-31,15.5,3],[-18,31.5,3],[-10.5,34,2]].reverse(),2,4);

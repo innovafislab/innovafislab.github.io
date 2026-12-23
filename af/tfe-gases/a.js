@@ -130,11 +130,6 @@ const FUE=fuenteUni(GF,MV,0),EST=estacion(GE),PUL=pulsadorG(GP),AMP=polimG(GA,9,
 // [x, z, giro] de cada cosa, en apaisado (S) y en vertical (T). b: botella; k: giro de la llave de tres vías; ho: el brazo por el que sale la manguera; m: manómetro; mt: giro de su trípode; t: fuente; e: estación, encima de la fuente; i: pulsador; a, v: amperímetro y voltímetro; r: cronómetro
 const LAY={S:{b:[.012,-.190,.21],k:.06,ho:-1,m:[-.235,-.165,0],mt:0,t:[.268,-.022,0],e:[0,-.0230],i:[.165,.128,0],a:[-.180,.090,0],v:[-.282,.090,0],r:[.305,.138,.32]},T:{b:[-.118,-.250,.10],k:.76,ho:1,m:[.106,-.372,0],mt:0,t:[.116,-.022,0],e:[0,-.0230],i:[.062,.160,0],a:[-.078,.190,0],v:[-.176,.190,0],r:[.176,.140,.32]}};
 const MLA=(L,k)=>MX(L[k][0],k==='b'?YTA:0,L[k][1],0,L[k][2]);
-/* ----- clavija con el cable a un lado y otra hembrilla encima, para apilar dos: el eje z sale del panel y el cable, hacia −y. CLH: de su pie a la hembrilla de encima ----- */
-const CLH=.0284,G_CLL=juntaG([lathe([[0,.0002],[.0054,.0002],[.0057,.0012],[.0057,.0045],[0,.0045]],.0005,22).applyMatrix4(AZ),rbox(.0112,.0146,.0226,.0032,.008,3).translate(0,0,.0154),lathe([[0,-.004],[.0040,-.004],[.0035,.0056],[.0026,.0130],[0,.0130]],.0006,18).applyMatrix4(MX(0,-.0065,.0170,150*DEG))]);
-const clavL=(B,m,mt)=>{B.add(G_CLL,mt,m);sockL(B,mul(m,MX(0,0,CLH-.0018)),mt)},rol=(m,f)=>mul(m,MX(0,0,0,0,0,f)),EN=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
-// por dónde sale el cable de la clavija
-const sL=m=>[EN(m,0,-.0160,.0225),EN(m,0,-.0262,.0284)],inv=L=>L.slice().reverse();
 /* ================= cables y manguera, en cada disposición ================= */
 // las doce clavijas, dos por cable, cada una girada hacia donde va su cable
 const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,h,-h,0,0,-h,2.4,0,-.35,0,-h,0]:[-h,h,h,0,0,0,2.85,0,.5,0,h,0],e=[bo(-1),sube(bo(-1))],Q=[mul(F,FUE.J('jp')),bo(1),e[S?0:1],mul(MA,AMP.J(1)),mul(MA,AMP.J(3)),mul(I,PUL.J(-1)),mul(I,PUL.J(1)),mul(F,FUE.J('jn')),sube(bo(1)),mul(MV_,VOL.J(2)),e[S?1:0],mul(MV_,VOL.J(3))];return Q.map((m,i)=>[rol(m,P[i]),'rryyyyaarraa'[i]])};
