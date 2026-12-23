@@ -3,7 +3,7 @@
 // lo negro refleja el azul de la mesa mucho menos teñido de como lo ve el motor: aquí se le quita parte del color
 const GRIS='{float g=dot(radiance,vec3(.2126,.7152,.0722));radiance=mix(radiance,vec3(g),.72);}';
 const ME={
- azm:mat('#232331',.48,.02,{grain:.000060,gs:.022,cloud:.16,scr:.34,wear:.20,wcol:'#53536a'}),   // caja de los aparatos: plástico azul muy oscuro, casi negro
+ azm:mat('#242435',.48,.02,{grain:.000060,gs:.022,cloud:.16,scr:.34,wear:.20,wcol:'#53536a',id:'azm',after:'{float g=dot(radiance,vec3(.2126,.7152,.0722));radiance=mix(radiance,vec3(g),.5)*vec3(.62,.58,.74);}'}),   // caja de los aparatos: plástico azul muy oscuro, casi negro
  ala:mat('#d6d0bf',.52,0,{grain:.000044,gs:.024,cloud:.25,scr:.30}),                               // costados y espalda, crema
  gri:mat('#98a3a5',.52,0,{grain:.000036,gs:.024,cloud:.22,scr:.28}),                               // plástico gris de las bobinas
  grv:mat('#5f6d6c',.52,0,{grain:.000040,gs:.024,cloud:.22,scr:.28}),                               // plástico gris verdoso
