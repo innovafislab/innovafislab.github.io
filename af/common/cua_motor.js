@@ -35,6 +35,7 @@ function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.c
   if(m.userData.o&&m.userData.o.liso){let f=s.fragmentShader,v=s.vertexShader;const D='flat varying vec3 vCo;flat varying vec2 vPa;flat varying vec4 vGr;\n';v=c(v,'#include <common>','#include <common>\nattribute vec3 aCo;attribute vec2 aPa;attribute vec4 aGr;'+D);v=c(v,'#include <begin_vertex>','#include <begin_vertex>\nvCo=aCo;vPa=aPa;vGr=aGr;');f=c(f,'#include <common>','#include <common>\n'+D);f=c(f,'vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor=vec4(vCo,1.);');f=c(f,'#include <roughnessmap_fragment>','float roughnessFactor=vPa.x;');f=c(f,'#include <metalnessmap_fragment>','float metalnessFactor=vPa.y;');f=f.split('uGr.').join('vGr.');s.fragmentShader=f;s.vertexShader=v}
   // piezas que se mueven entre dos sitios (cua_mov.js): la luz de uno y la del otro, según por dónde vayan
   if(m.userData.o&&m.userData.o.mov&&HQ){let v=s.vertexShader;v=c(v,'uniform sampler2D tVA,tVB;uniform float uMx,uNm;','uniform sampler2D tVA,tVB;uniform float uMx,uNm,uVo,uVm;');v=c(v,'if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);}','if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);if(uVm>0.){int q=int(vid+uVo+.5);vIr=mix(vIr,texelFetch(tVA,ivec2(q%'+VTW+',q/'+VTW+'),0)*uNm,uVm);}}');s.vertexShader=v}
+   if(HQ&&typeof FOCO!=='undefined'&&FOCO.at)FOCO.pinta(s,m); // la luz de una lámpara del montaje (cua_foco.js)
  };m.customProgramCacheKey=()=>k.call(m)+'|cu'+(m.userData.o&&m.userData.o.madera?'m':'')+(m.userData.o&&m.userData.o.mov?'v':'');return m}
 NOISE.anisotropy=1;NOISE.needsUpdate=true;
 for(const m of MATS)cuLigero(m);mat=(f=>function(...a){return cuLigero(f(...a))})(mat);
@@ -80,8 +81,8 @@ CUM.parche=L=>{if(!AFI.on||!AFI.pres||WIN||fly||mode||HL.on||window.__draw===fal
 CUM.pend=null;AFI.step=(f=>now=>{const r=f(now);if(AFI.ok&&CUM.pend){const L=CUM.pend;CUM.pend=null;CUM.parche(L)}return r})(AFI.step);
 // 7. Menos triángulos cuando se mira de lejos: de cada pieza se guardan, además de la completa, dos versiones en las que se juntan los vértices que caen en el mismo píxel. Usan los mismos vértices (y la misma luz ya calculada): solo cambia qué triángulos se dibujan
 const CULOD=[0,.00045,.00095],CUB=[];
-function cuJunta(g,e,I=g.index.array){const P=g.attributes.position,N=g.attributes.normal,n=P.count,C=new Map(),cl_=new Int32Array(n),X=[],K=v=>Math.round(v/e);
- for(let i=0;i<n;i++){const k=K(P.getX(i))+','+K(P.getY(i))+','+K(P.getZ(i));let c=C.get(k);if(c===undefined){c=X.length;C.set(k,c);X.push([0,0,0,0,1e9,0])}cl_[i]=c;const q=X[c];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]++}
+function cuJunta(g,e,I=g.index.array){const P=g.attributes.position,N=g.attributes.normal,Co=g.attributes.aCo,n=P.count,C=new Map(),cl_=new Int32Array(n),X=[],K=v=>Math.round(v/e);
+ for(let i=0;i<n;i++){const k=K(P.getX(i))+','+K(P.getY(i))+','+K(P.getZ(i))+(Co?','+Co.getX(i)+Co.getY(i)+Co.getZ(i):'');let c=C.get(k);if(c===undefined){c=X.length;C.set(k,c);X.push([0,0,0,0,1e9,0])}cl_[i]=c;const q=X[c];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]++}
  // en cada celda manda el vértice más cercano a su centro; los que tienen otra orientación eligen el suyo lo más cerca posible de ese, para que no se abran juntas
  for(let i=0;i<n;i++){const q=X[cl_[i]],d=(P.getX(i)-q[0]/q[3])**2+(P.getY(i)-q[1]/q[3])**2+(P.getZ(i)-q[2]/q[3])**2;if(d<q[4]){q[4]=d;q[5]=i}}
  const R=new Map(),rep=new Int32Array(n),B=v=>v>.55?2:v<-.55?0:1,D=new Map();for(let i=0;i<n;i++){const c=cl_[i],m=X[c][5],k=c*27+B(N.getX(i))*9+B(N.getY(i))*3+B(N.getZ(i)),d=(P.getX(i)-P.getX(m))**2+(P.getY(i)-P.getY(m))**2+(P.getZ(i)-P.getZ(m))**2,o=R.get(k);if(o===undefined||d<D.get(k)-1e-14){R.set(k,i);D.set(k,d)}rep[i]=k}

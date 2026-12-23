@@ -1,0 +1,7 @@
+/* ================= la corriente por los cables (botón naranja; prácticas de Cuántica) ================= */
+// Puntos claros que avanzan como lo hacen los electrones. Cada circuito k tiene su avance (uP) y lo que se nota (uA)
+const COR={u:{},M:{},
+ mat(k){if(this.M[k])return this.M[k];const u=this.u[k]={uP:{value:0},uA:{value:0}};return this.M[k]=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-6,vertexShader:'varying vec2 vU;varying vec3 vN,vP;void main(){vU=uv;vec4 p=modelViewMatrix*vec4(position,1.);vP=p.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float uP,uA;varying vec2 vU;varying vec3 vN,vP;void main(){float d=abs(fract(vU.x-uP)-.5),f=max(0.,dot(normalize(vN),normalize(-vP))),a=smoothstep(.17,.05,d)*smoothstep(.25,.85,f);gl_FragColor=vec4(1.,.97,.80,a*uA);}'})},
+ // C: cables por su nombre; D: [[nombre, circuito, sentido de los electrones: 1, como está trazado el cable]…]. Devuelve el grupo
+ grupo(C,D){const g=new THREE.Group();SC.add(g);for(const [n,k,s] of D){const c=C[n];if(!c)continue;const e=new THREE.TubeGeometry(c,Math.min(420,Math.round(c.L/.004)),c.r+.00025,12,false),u=e.attributes.uv;for(let j=0;j<u.count;j++)u.setX(j,s*u.getX(j)*c.L/.030);const q=new THREE.Mesh(e,this.mat(k));q.renderOrder=106;q.userData.noFit=true;q.raycast=()=>{};g.add(q)}return g},
+ pon(k,p,a){const u=this.u[k];if(!u)return;u.uP.value=p;u.uA.value=a}};
