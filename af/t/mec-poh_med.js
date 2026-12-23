@@ -1,0 +1,11 @@
+// la práctica entera, como un alumno: P=_mec-poh.html node ev.js mec-poh_med.js
+(()=>{window.__frz=true;const A=__app,D=A.D,HP=A.HP,W0=2*Math.PI/HP.T0,paso=A.paso,out={},g=()=>Math.sqrt(-2*Math.log(1-Math.random()*.99999))*Math.cos(6.2831853*Math.random()),corre=t=>{for(let s=0;s<t;s+=1/60)paso(1/60)},lee=v=>Math.round(Math.abs(v)*10)/10; // lectura a medio camino entre dos rayas
+ const recta=(x,y)=>{const n=x.length,sx=x.reduce((a,b)=>a+b),sy=y.reduce((a,b)=>a+b),sxx=x.reduce((a,b)=>a+b*b,0),sxy=x.reduce((a,b,i)=>a+b*y[i],0),syy=y.reduce((a,b)=>a+b*b,0),a=(n*sxy-sx*sy)/(n*sxx-sx*sx);return {a,b:(sy-a*sx)/n,r:(n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy))}};
+ // parte I
+ const t20=[];for(let k=0;k<5;k++){A.setF(12);A.soltar();let n=0,w=D.w;while(n<40){const w0=D.w;paso(1/60);if(w0*D.w<0||w0<0&&D.w===0)n++;if(D.ct>80)break}t20.push(+(D.ct+g()*.08).toFixed(2))}const T0=t20.reduce((a,b)=>a+b)/100;out.I={t20,T0:T0.toFixed(4),real:HP.T0.toFixed(4)};
+ // parte II
+ A.setPart(1);corre(3);const S=A.S();S.x=1;out.II={};for(const [i,V] of[[1,4],[2,6],[3,8]]){A.setV(i);corre(1.2);A.setF(15);A.soltar();const t=[0],F=[15];for(let k=1;k<=14;k++){let n=0;while(!D.pa&&n++<600)paso(1/60);if(!D.pa){out.II['fallo'+V]=k;break}t.push(k*T0/2);F.push(lee(D.f));if(k===14&&V===4)out.ct=[D.ct.toFixed(3),(7*HP.T0).toFixed(3)];A.seguir()}const R=recta(t,F.map(f=>Math.log(f)));out.II[V]={F:F.join(' '),xi:(-R.a).toFixed(4),r:R.r.toFixed(5),real:(HP.x0+HP.kb*V*V).toFixed(4),ia:D.ia.toFixed(3)}}S.x=0;
+ // parte III
+ A.setPart(2);corre(2);const P=[];const xi=+out.II[4].xi;for(const gg of[.5,1.5,2.5,3,3.4,3.7,3.9,4.1,4.3,4.5,4.8,5.2,6,7,9]){A.setG('g',gg);corre(55);const p0=D.ph,tt=D.ct;let n=0;A.acero();while(D.ph-p0<20*Math.PI&&n++<6000)paso(1/60);const Tf=(D.ct+g()*.12)/10;let mi=0,md=0;for(let s=0;s<Tf*1.3;s+=1/120){paso(1/120);mi=Math.min(mi,D.f);md=Math.max(md,D.f)}P.push([+(2*Math.PI/Tf).toFixed(3),lee(mi),lee(md),(lee(mi)+lee(md))/2])}
+ let k=0;P.forEach((p,i)=>{if(p[3]>P[k][3])k=i});const w0=2*Math.PI/T0;out.III={P,Orex:P[k][0],Orteo:Math.sqrt(w0*w0-2*xi*xi).toFixed(3),w0:w0.toFixed(3),w0real:W0.toFixed(3),Ateo:P.map(p=>(HP.td*W0*W0/Math.hypot(W0*W0-p[0]*p[0],2*(HP.x0+HP.kb*16)*p[0])).toFixed(2)).join(' ')};
+ return out})()

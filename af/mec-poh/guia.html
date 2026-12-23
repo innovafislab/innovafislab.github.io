@@ -1,0 +1,138 @@
+<h2>Objetivo</h2>
+<p>Estudiar las oscilaciones libres, amortiguadas y forzadas con un péndulo de Pohl, una rueda de cobre que oscila unida a un muelle espiral.</p>
+<p class="pp pp1">En esta parte se mide el periodo de las oscilaciones libres, que da la frecuencia natural <i>ω</i><sub>0</sub>. Hace falta en las otras dos partes.</p>
+<p class="pp pp2">En esta parte se frena la rueda con un freno magnético y se mide cómo disminuye su amplitud, para obtener el coeficiente de amortiguamiento <i>ξ</i>.</p>
+<p class="pp pp3">En esta parte un motor fuerza la oscilación y se mide la amplitud con distintas frecuencias del motor, para obtener la curva de resonancia.</p>
+<h2>Fundamento</h2>
+<div class="pp pp1">
+<p>Al girar la rueda un ángulo <i>Φ</i>, el muelle espiral tira de ella hacia el cero de la escala con un momento proporcional a ese ángulo. Si no hay rozamiento, la rueda describe un movimiento armónico simple:</p>
+<div class="eq" data-tex="\Phi=\Phi_0\cos\omega_0 t" aria-label="Fi igual a fi sub cero por el coseno de omega sub cero t"><i>Φ</i> = <i>Φ</i><sub>0</sub> cos <i>ω</i><sub>0</sub><i>t</i></div>
+<p>donde <i>Φ</i><sub>0</sub> es la amplitud, igual a la desviación inicial, y <i>ω</i><sub>0</sub> es la frecuencia natural de la oscilación. Si <i>T</i><sub>0</sub> es el periodo,</p>
+<div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}" aria-label="omega sub cero igual a dos pi partido por T sub cero"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div>
+</div>
+<div class="pp pp2">
+<p>El freno es un electroimán. Cuando la rueda gira entre sus polos aparecen en el cobre corrientes de Foucault, que la frenan con un momento proporcional a su velocidad angular. La rueda sigue oscilando, pero su amplitud decrece:</p>
+<div class="eq" data-tex="\Phi(t)=\Phi_0\,e^{-\xi t}\cos\omega t" aria-label="Fi de t igual a fi sub cero por e elevado a menos xi t por el coseno de omega t"><i>Φ</i>(<i>t</i>) = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup> cos <i>ωt</i></div>
+<p>donde <i>Φ</i><sub>0</sub> es la desviación inicial y <i>ξ</i>, el coeficiente de amortiguamiento, que crece con la corriente del freno. En los extremos de la oscilación el coseno vale 1 o −1, y la amplitud es</p>
+<div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}" aria-label="valor absoluto de fi de t igual a fi sub cero por e elevado a menos xi t">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div>
+<p>La razón entre dos amplitudes separadas un periodo <i>T</i> es siempre la misma, la razón de amortiguamiento <i>K</i>:</p>
+<div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}" aria-label="K igual a fi de t partido por fi de t más T, igual a e elevado a xi T"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div>
+</div>
+<div class="pp pp3">
+<p>El motor mueve a un lado y a otro el extremo de fuera del muelle, que lleva una flecha negra, y fuerza así la oscilación de la rueda, que lleva la flecha blanca. Al principio hay un transitorio. Cuando desaparece, la rueda oscila con la frecuencia del motor, <i>Ω</i>, y con una amplitud constante:</p>
+<div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}" aria-label="A igual a f sub cero partido por la raíz de omega sub cero al cuadrado menos omega mayúscula al cuadrado, todo al cuadrado, más cuatro xi al cuadrado omega mayúscula al cuadrado"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div>
+<p>donde <i>f</i><sub>0</sub> es la amplitud del forzamiento, <i>ω</i><sub>0</sub> la frecuencia natural y <i>ξ</i> el coeficiente de amortiguamiento. La amplitud es máxima, y se dice que hay resonancia, cuando la frecuencia del motor vale</p>
+<div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}" aria-label="omega mayúscula sub r igual a la raíz de omega sub cero al cuadrado menos dos xi al cuadrado"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div>
+<p>La frecuencia del motor se obtiene del periodo <i>T<sub>f</sub></i> de su disco:</p>
+<div class="eq" data-tex="\Omega=\dfrac{2\pi}{T_f}" aria-label="omega mayúscula igual a dos pi partido por T sub f"><i>Ω</i> = 2π/<i>T<sub>f</sub></i></div>
+</div>
+<h2>Qué hacer</h2>
+<div class="pp pp1">
+<p>Con el freno en «0 V» el puente negro de la fuente está en la mesa y no llega corriente al freno. El poco rozamiento que queda es el del propio péndulo.</p>
+<p>Desvía la rueda con «Desviación», o arrastrándola, y pulsa «Soltar». El cronómetro empieza a contar en ese momento.</p>
+<p>Cuenta veinte oscilaciones completas y pulsa «Paro»: el cronómetro marca <i>t</i><sub>20</sub>. Se miden veinte, y no una, para que pese poco el error al pararlo. Repite la medida cinco veces.</p>
+<p>Con la media de las cinco, calcula <i>T</i><sub>0</sub> y <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+<p>Elige la tensión del freno con «4 V», «6 V» y «8 V»: el puente negro se enchufa en la fuente en esa tensión. El rectificador convierte la corriente alterna en continua y el amperímetro marca la que llega al freno, que no debe pasar de 1 A.</p>
+<p>Con cada tensión, desvía la rueda con «Desviación» unas 15 divisiones. Apunta la desviación, que es la amplitud en <i>t</i> = 0, y pulsa «Soltar». Lee en la escala la amplitud en cada extremo, a un lado y al otro, cada medio periodo, hasta <i>t</i> = 14<i>T</i><sub>0</sub>/2.</p>
+<p>La flecha va demasiado deprisa para apuntar todas las lecturas. Con «Parar en los extremos» la imagen se detiene cada vez que la flecha llega a un extremo, como al pausar un vídeo, y con «Continuar» sigue hasta el siguiente.</p>
+<p>Representa en una misma gráfica la amplitud frente al tiempo para las tres tensiones. Para 4 V, representa ln <i>Φ</i> frente a <i>t</i> y ajusta la recta ln <i>Φ</i> = <i>at</i> + <i>b</i>. Con el ajuste, obtén <i>ξ</i>, la razón de amortiguamiento <i>K</i> y el decrecimiento logarítmico ln <i>K</i>.</p>
+</div>
+<div class="pp pp3">
+<p>El freno está en «4 V» y el motor, en marcha; se para y se arranca con «Apagar» y «Encender». Su frecuencia se cambia con sus dos mandos: el aproximado, «Motor», y el fino, «Motor fino».</p>
+<p>Para cada posición de los mandos, espera a que la amplitud deje de cambiar. Con «×4» el tiempo pasa más deprisa.</p>
+<p>Mide el periodo <i>T<sub>f</sub></i> del disco del motor. Pulsa «A cero» cuando su marca blanca pase por el índice fijo, cuenta diez vueltas y pulsa «Paro». Para seguir midiendo, pulsa «Marcha».</p>
+<p>Lee la desviación máxima de la flecha blanca a la izquierda, <i>Φ<sup>i</sup></i>, y a la derecha, <i>Φ<sup>d</sup></i>. Con «×¼» se leen mejor. No son iguales, porque el centro de la oscilación no está en el cero de la escala; la amplitud <i>Φ</i> es la media de las dos.</p>
+<p>Empieza con frecuencias bajas y súbelas poco a poco. Toma más medidas cerca de la resonancia, cuando <i>T<sub>f</sub></i> se acerca a <i>T</i><sub>0</sub>, y también después de ella. Representa <i>Φ</i> frente a <i>Ω</i>: es la curva de resonancia.</p>
+<p>Compara además cómo se mueven la flecha blanca y la negra con frecuencias muy por debajo y muy por encima de <i>ω</i><sub>0</sub>.</p>
+</div>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th>Medida</th><th>1.ª</th><th>2.ª</th><th>3.ª</th><th>4.ª</th><th>5.ª</th></tr><tr><td><i>t</i><sub>20</sub> ± <i>ε</i> (s)</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Φ</i> ± <i>ε</i> (div)</th><th>ln <i>Φ</i> ± <i>ε</i></th></tr><tr><td>0</td><td></td><td></td></tr><tr><td><i>T</i><sub>0</sub>/2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>14<i>T</i><sub>0</sub>/2</td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>T<sub>f</sub></i> ± <i>ε</i> (s)</th><th><i>Ω</i> ± <i>ε</i> (rad/s)</th><th><i>Φ<sup>i</sup></i> ± <i>ε</i> (div)</th><th><i>Φ<sup>d</sup></i> ± <i>ε</i> (div)</th><th><i>Φ</i> ± <i>ε</i> (div)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<div class="pp pp1">
+<p><i>t</i><sub>20</sub> se lee en el cronómetro, que da centésimas de segundo. Al pararlo a mano se comete un error mayor: compara esa última cifra con lo que cambian las cinco medidas entre sí.</p>
+</div>
+<div class="pp pp2">
+<p><i>Φ</i> se lee en la escala del aro. Cada división tiene cinco partes, así que la raya más pequeña vale 0,2 divisiones.</p>
+<p>Los tiempos son múltiplos de <i>T</i><sub>0</sub>/2, y su error sale del de <i>T</i><sub>0</sub>, medido en la parte I.</p>
+</div>
+<div class="pp pp3">
+<p><i>Φ<sup>i</sup></i> y <i>Φ<sup>d</sup></i> se leen en la escala del aro, que tiene una raya cada 0,2 divisiones.</p>
+<p>El tiempo de las diez vueltas se lee en el cronómetro, que da centésimas de segundo. El error al ponerlo en marcha y pararlo a mano es mayor; al dividir por diez vueltas se reparte entre ellas.</p>
+</div>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. El botón naranja muestra lo que no se ve: en azul, el momento con que el muelle tira de la rueda; en verde, su velocidad angular; en amarillo, en el freno, las corrientes de Foucault y el momento con que frenan, dibujado a otra escala. El altavoz calla los sonidos.</p>
+<p class="note">Gemelo de la práctica: el péndulo, el freno y el motor cambian con el código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To study free, damped and forced oscillations with a Pohl pendulum, a copper wheel that oscillates attached to a spiral spring.</p>
+<p class="pp pp1">In this part you measure the period of the free oscillations, which gives the natural frequency <i>ω</i><sub>0</sub>. It is needed in the other two parts.</p>
+<p class="pp pp2">In this part the wheel is slowed down by a magnetic brake and you measure how its amplitude decreases, to find the damping coefficient <i>ξ</i>.</p>
+<p class="pp pp3">In this part a motor drives the oscillation and you measure the amplitude at different motor frequencies, to obtain the resonance curve.</p>
+<h2>Theory</h2>
+<div class="pp pp1">
+<p>When the wheel is turned through an angle <i>Φ</i>, the spiral spring pulls it back towards the zero of the scale with a torque proportional to that angle. Without friction, the wheel moves in simple harmonic motion:</p>
+<div class="eq" data-tex="\Phi=\Phi_0\cos\omega_0 t"><i>Φ</i> = <i>Φ</i><sub>0</sub> cos <i>ω</i><sub>0</sub><i>t</i></div>
+<p>where <i>Φ</i><sub>0</sub> is the amplitude, equal to the initial deflection, and <i>ω</i><sub>0</sub> is the natural frequency of the oscillation. If <i>T</i><sub>0</sub> is the period,</p>
+<div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div>
+</div>
+<div class="pp pp2">
+<p>The brake is an electromagnet. When the wheel turns between its poles, eddy currents appear in the copper and slow it down with a torque proportional to its angular velocity. The wheel goes on oscillating, but its amplitude decreases:</p>
+<div class="eq" data-tex="\Phi(t)=\Phi_0\,e^{-\xi t}\cos\omega t"><i>Φ</i>(<i>t</i>) = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup> cos <i>ωt</i></div>
+<p>where <i>Φ</i><sub>0</sub> is the initial deflection and <i>ξ</i> is the damping coefficient, which grows with the current in the brake. At the turning points the cosine is 1 or −1, and the amplitude is</p>
+<div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div>
+<p>The ratio of two amplitudes one period <i>T</i> apart is always the same, the damping ratio <i>K</i>:</p>
+<div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div>
+</div>
+<div class="pp pp3">
+<p>The motor moves the outer end of the spring, which carries a black pointer, from side to side, and so drives the oscillation of the wheel, which carries the white pointer. At first there is a transient. Once it has died away, the wheel oscillates with the frequency of the motor, <i>Ω</i>, and with a constant amplitude:</p>
+<div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div>
+<p>where <i>f</i><sub>0</sub> is the driving amplitude, <i>ω</i><sub>0</sub> the natural frequency and <i>ξ</i> the damping coefficient. The amplitude is largest, that is, there is resonance, when the frequency of the motor is</p>
+<div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div>
+<p>The frequency of the motor is found from the period <i>T<sub>f</sub></i> of its disc:</p>
+<div class="eq" data-tex="\Omega=\dfrac{2\pi}{T_f}"><i>Ω</i> = 2π/<i>T<sub>f</sub></i></div>
+</div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p>With the brake at «0 V» the black bridging plug of the power supply lies on the table and no current reaches the brake. The little friction that remains is that of the pendulum itself.</p>
+<p>Turn the wheel with «Deflection», or by dragging it, and press «Release». The stopwatch starts counting at that moment.</p>
+<p>Count twenty complete oscillations and press «Stop»: the stopwatch shows <i>t</i><sub>20</sub>. Twenty are measured, instead of one, so that the error in stopping it matters little. Repeat the measurement five times.</p>
+<p>With the mean of the five, work out <i>T</i><sub>0</sub> and <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+<p>Choose the voltage of the brake with «4 V», «6 V» and «8 V»: the black bridging plug is plugged into the power supply at that voltage. The rectifier turns the alternating current into direct current, and the ammeter shows the current that reaches the brake, which must not exceed 1 A.</p>
+<p>With each voltage, turn the wheel about 15 divisions with «Deflection». Write down the deflection, which is the amplitude at <i>t</i> = 0, and press «Release». Read on the scale the amplitude at each turning point, on one side and on the other, every half period, up to <i>t</i> = 14<i>T</i><sub>0</sub>/2.</p>
+<p>The pointer moves too fast to write down every reading. With «Stop at the turning points» the image stops each time the pointer reaches one, like pausing a video, and «Continue» takes it to the next one.</p>
+<p>Plot the amplitude against time for the three voltages on the same graph. For 4 V, plot ln <i>Φ</i> against <i>t</i> and fit the line ln <i>Φ</i> = <i>at</i> + <i>b</i>. With the fit, find <i>ξ</i>, the damping ratio <i>K</i> and the logarithmic decrement ln <i>K</i>.</p>
+</div>
+<div class="pp pp3">
+<p>The brake is at «4 V» and the motor is running; it is stopped and started with «Switch off» and «Switch on». Its frequency is changed with its two knobs: the coarse one, «Motor», and the fine one, «Fine motor».</p>
+<p>For each position of the knobs, wait until the amplitude stops changing. With «×4» time runs faster.</p>
+<p>Measure the period <i>T<sub>f</sub></i> of the motor disc. Press «Reset» when its white mark goes past the fixed index, count ten turns and press «Stop». To go on measuring, press «Start».</p>
+<p>Read the maximum deflection of the white pointer to the left, <i>Φ<sup>i</sup></i>, and to the right, <i>Φ<sup>d</sup></i>. They are easier to read with «×¼». They are not equal, because the centre of the oscillation is not at the zero of the scale; the amplitude <i>Φ</i> is the mean of the two.</p>
+<p>Start with low frequencies and raise them little by little. Take more measurements near resonance, when <i>T<sub>f</sub></i> approaches <i>T</i><sub>0</sub>, and also beyond it. Plot <i>Φ</i> against <i>Ω</i>: this is the resonance curve.</p>
+<p>Compare as well how the white and the black pointers move at frequencies far below and far above <i>ω</i><sub>0</sub>.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th>Measurement</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr><tr><td><i>t</i><sub>20</sub> ± <i>ε</i> (s)</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Φ</i> ± <i>ε</i> (div)</th><th>ln <i>Φ</i> ± <i>ε</i></th></tr><tr><td>0</td><td></td><td></td></tr><tr><td><i>T</i><sub>0</sub>/2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>14<i>T</i><sub>0</sub>/2</td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>T<sub>f</sub></i> ± <i>ε</i> (s)</th><th><i>Ω</i> ± <i>ε</i> (rad/s)</th><th><i>Φ<sup>i</sup></i> ± <i>ε</i> (div)</th><th><i>Φ<sup>d</sup></i> ± <i>ε</i> (div)</th><th><i>Φ</i> ± <i>ε</i> (div)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<div class="pp pp1">
+<p><i>t</i><sub>20</sub> is read on the stopwatch, which shows hundredths of a second. Stopping it by hand gives a larger error: compare that last digit with how much the five measurements differ.</p>
+</div>
+<div class="pp pp2">
+<p><i>Φ</i> is read on the scale of the ring. Each division has five parts, so the smallest mark is worth 0.2 divisions.</p>
+<p>The times are multiples of <i>T</i><sub>0</sub>/2, and their error comes from that of <i>T</i><sub>0</sub>, measured in part I.</p>
+</div>
+<div class="pp pp3">
+<p><i>Φ<sup>i</sup></i> and <i>Φ<sup>d</sup></i> are read on the scale of the ring, which has a mark every 0.2 divisions.</p>
+<p>The time of the ten turns is read on the stopwatch, which shows hundredths of a second. The error in starting and stopping it by hand is larger; dividing by ten turns shares it among them.</p>
+</div>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument to see it close up. The orange button shows what cannot be seen: in blue, the torque with which the spring pulls the wheel; in green, its angular velocity; in yellow, at the brake, the eddy currents and the torque with which they slow the wheel down, drawn to another scale. The loudspeaker turns the sounds off.</p>
+<p class="note">Twin of the experiment: the pendulum, the brake and the motor change with the code · CC BY-NC-SA 4.0</p>
+</template>

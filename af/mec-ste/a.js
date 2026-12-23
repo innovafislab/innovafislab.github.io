@@ -31,7 +31,7 @@ const LEN=new Body(DIS),LW=.0080,LX=.0215;{const car=mat('#f1efe6',.80,0,{grain:
 const YS=.0760,HS=.0940,HB=.0240,YM=YS+HS/2-.0010,ASO=.62,EST=new Body(SC);tripodeP(EST,AX,0,142*DEG,MQ.ena);varilla(EST,AX,0,.0200,YS+.004);
 EST.push(MX(AX,0,0,0,ASO));{const bz=(y0,y1,r,t)=>EST.add(lathe([[0,y0],[r,y0],[r,y1],[0,y1]],t,56,{cell:.010,fs:3}),MQ.sop);
  // brazos: el cubo, de sección redonda, y la viga hasta la columna
- bz(YS,YS+HB,.0172,.0030);bz(YS+HS-HB,YS+HS,.0172,.0030);const ala=placaR(redon([[-2,-15.2,.2],[44,-15.2,3],[44,15.2,3],[-2,15.2,.2]],.2,4),HB-.0030,.0028,[],3,.011);for(const y of[YS+.0015,YS+HS-HB+.0015])EST.add(ala,MQ.sop,MX(0,y,0,-Math.PI/2));
+ bz(YS,YS+HB,.0172,.0030);bz(YS+HS-HB,YS+HS,.0172,.0030);const ala=placaR(redon([[-2,-15.2,0],[44,-15.2,3],[44,15.2,3],[-2,15.2,0]],.2,4),HB-.0030,.0028,[],3,.011);for(const y of[YS+.0015,YS+HS-HB+.0015])EST.add(ala,MQ.sop,MX(0,y,0,-Math.PI/2));
  // columna, con un resalte por detrás que se estrecha arriba y abajo
  EST.add(rbox(.0160,HS-.0004,.0330,.0036,.011,3),MQ.sop,MX(.0480,YS+HS/2,0)).add(rbox(.0090,HS-.0180,.0290,.0030,.011,3),MQ.sop,MX(.0575,YS+HS/2,0));
  // rodamientos: aro de acero en cada cubo
