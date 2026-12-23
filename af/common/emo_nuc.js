@@ -1,0 +1,36 @@
+/* ================= núcleo de hierro en U, yugo con su mordaza y bobinas ================= */
+// Medidas reales (m). NU: base negra (bw, bh, bd), rama de lado a con ejes en x = ±ex, bobina de cw × ch × cd, yugo de yl de largo; zr: eje de la varilla de la mordaza
+const NU={bw:.1660,bh:.0340,bd:.1080,a:.0300,ex:.0395,cw:.0730,ch:.0860,cd:.0760,yl:.1160,zr:-.0480};
+const nuLam=mat('#6a6e72',.42,.72,{id:'nul',scr:.3,cloud:.25,frag:'{float v=texture2D(tN,vec2(.31,vOP.z*46.)).r*.55+texture2D(tN,vec2(vOP.y*.6+vOP.x*.4,vOP.z*150.)).r*.45,h=clamp((.0010/max(fwidth(vOP.z),1e-6)-.6)/1.6,0.,1.),n=abs(normalize(vON).z);diffuseColor.rgb*=mix(1.,.62+.62*v,h*(1.-n));roughnessFactor=clamp(roughnessFactor+(v-.5)*.35*h,.2,.9);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.085,.045),smoothstep(.66,.80,texture2D(tN,vOP.xy*17.+vOP.z*9.).g)*.35);}'});
+// pintura martelé azul del yugo
+const nuAzu=mat('#2c5c8f',.34,.28,{id:'nua',wear:.4,wcol:'#8d9499',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*52.,n),b=tri(vOP*21.+.3,n);float w=clamp((.0012/max(length(fwidth(vOP)),1e-7)-.6)/1.6,0.,1.);vec3 qx=dFdx(vOP),qy=dFdy(vOP);\n#define HNA(q) (smoothstep(.30,.70,tri((q)*52.,n).r)+tri((q)*21.+.3,n).r*.6)\nfloat h0=smoothstep(.30,.70,a.r)+b.r*.6;normal=bumpG(normal,-vViewPosition,(HNA(vOP+qx)-h0)*.00013*w,(HNA(vOP+qy)-h0)*.00013*w);diffuseColor.rgb*=.84+.26*a.r+.08*b.g;roughnessFactor=clamp(roughnessFactor+(a.r-.5)*.2,.2,.8);}'});
+// base negra con la U del núcleo: solo se ven las dos ramas, que asoman por el carrete de las bobinas; y0: hasta dónde suben
+function nucleoU(B,y1){const {bw,bh,bd,a,ex,zr}=NU,z0=(.0400+zr-.0140)/2,d=.0400-zr+.0140;B.add(rbox(bw,bh-.0040,d,.0040,.014,3),MP.cas,MX(0,(bh-.0040)/2+.0040,z0)).add(rbox(bw-.012,.0050,d-.012,.0010,.03),M.gom,MX(0,.0027,z0));for(const s of[-1,1])B.add(rbox(.0060,.0100,d-.010,.0020,.014),MP.cas,MX(s*(bw/2-.0052),bh+.0035,z0));
+ for(const s of[-1,1])B.add(rbox(a,y1-bh+.004,a,.0006,.010),nuLam,MX(s*ex,(y1+bh-.004)/2,0));
+ // fijación de la varilla en la base
+ B.add(lathe([[0,bh-.001],[.0130,bh-.001],[.0130,bh+.0050],[.0120,bh+.0062],[0,bh+.0062]],.0008,36),ME.grv,MX(0,0,zr));return B}
+// yugo que cierra el núcleo, apoyado a la altura y
+function yugo(B,y){const {a,yl,ex}=NU,h=a;const s=new THREE.Shape(),w=yl/2,q=ex-a/2-.0030;s.moveTo(-w,0);s.lineTo(-q,0);s.lineTo(-q,.0024);s.lineTo(q,.0024);s.lineTo(q,0);s.lineTo(w,0);s.lineTo(w,h);s.lineTo(-w,h);s.closePath();const b=.0007;B.add(crease(new THREE.ExtrudeGeometry(s,{depth:a-2*b,steps:3,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2}).translate(0,y,b-a/2),34),nuAzu);
+ for(const k of[-1,1])B.add(rbox(yl-.0014,h-.0014,.0008,.0003,.012),nuAzu,MX(0,y+h/2+(k>0?0:0),k*(a/2-.0004+.00005)));
+ return rotulo(B,.0230,.0085,16,(x,W,H)=>{x.fillStyle='#c6cacb';x.fillRect(0,0,W,H);x.strokeStyle='#3a3f42';x.lineWidth=.25;x.strokeRect(.6,.6,W-1.2,H-1.2);x.fillStyle='#22262a';tx(x,'YUGO DE CHAPAS',W/2,3.9,2.2,'center',700);tx(x,'30 × 30 mm',W/2,6.8,2.1,'center',600)},'yug',MX(0,y+h/2,a/2+.00052))}
+// varilla y mordaza de palanca que aprieta el yugo; y: cara de arriba del yugo
+function mordY(B,y,yv=.285){const {zr,bh}=NU,zm=ME.grv,h=.0215,ya=y+.0135;B.add(lathe([[0,bh],[.0062,bh],[.0062,yv-.0010],[.0052,yv],[0,yv]],.0008,30,{cell:.03}),MP.cro,MX(0,0,zr));
+ const s=new THREE.Shape(),R=.0125;s.absarc(0,0,R,.35*Math.PI,1.65*Math.PI,false);s.lineTo(.0360,-.0088);s.quadraticCurveTo(.0430,-.0080,.0430,-.0030);s.lineTo(.0430,.0030);s.quadraticCurveTo(.0430,.0080,.0360,.0088);s.closePath();const H=new THREE.Path();H.absarc(0,0,.0065,0,2*Math.PI,true);s.holes.push(H);const b=.0022;
+ // de planta: abraza la varilla y avanza por encima del yugo
+ B.add(crease(new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:14}).translate(0,0,b),40),zm,mul(MX(0,ya-.0035,zr),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0))));
+ // excéntrica con su palanca y la zapata que apoya en el yugo
+ const ze=.0010,ye=ya-.0010;for(const q of[-1,1])B.add(rbox(.0048,.0200,.0170,.0018,.008,2),zm,MX(q*.0094,ye,ze+.0020));B.add(cyl(.0088,-.0066,.0066,.0008,34),MP.cro,MX(0,ye,ze+.0030,0,0,Math.PI/2)).add(cyl(.0030,-.0135,.0135,.0006,18),M.nik,MX(0,ye+.0010,ze+.0040,0,0,Math.PI/2)).add(rbox(.0190,.0032,.0200,.0009,.008),zm,MX(0,y+.0017,ze+.0010)).add(rbox(.0105,.0700,.0034,.0012,.012,2),MP.cro,mul(MX(0,ye+.0040,ze+.0045),MX(0,0,0,-.40),MX(0,.0350,.0010)));
+ tornT(B,MX(0,ya+.0075,zr-.0120,-Math.PI/2),.0120,zm);return B}
+/* ----- bobina cerrada de 140 espiras con tomas: carcasa gris, ocho hembrillas en zigzag y el rótulo con las espiras de cada una ----- */
+const TAPV=[0,14,28,42,70,84,112,140],tapXY=i=>[i%2?-.0215:-.0060,.0100+i*.00945]; // sitio de cada hembrilla en la cara, desde el centro del borde de abajo
+const G_BO1=(()=>{const {cw,ch,cd,a}=NU,s=new THREE.Shape(),w=cw/2-.0004,d=cd/2,r=.0050,R=.0230;s.moveTo(-w+r,d);s.quadraticCurveTo(-w,d,-w,d-r);s.lineTo(-w,-d+R);s.quadraticCurveTo(-w,-d,-w+R,-d);s.lineTo(w-R,-d);s.quadraticCurveTo(w,-d,w,-d+R);s.lineTo(w,d-r);s.quadraticCurveTo(w,d,w-r,d);s.closePath();const q=a/2+.0014,h=new THREE.Path();h.moveTo(-q,-q);h.lineTo(-q,q);h.lineTo(q,q);h.lineTo(q,-q);h.closePath();s.holes.push(h);const b=.0018;return crease(new THREE.ExtrudeGeometry(s,{depth:ch-2*b,steps:7,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:9}).translate(0,0,b),36).rotateX(Math.PI/2).scale(1,-1,1)})();
+{const I=G_BO1.index.array;for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}}
+const G_COL=lathe([[.0068,-.0008],[.0068,.0022],[.0062,.0030],[.0046,.0030],[.0044,.0014]],.0005,24);
+const hembC=(B,m,mt)=>B.add(G_COL,mt,mul(m,AZ)).add(ring(.0021,.0045,-.0006,.0018,.0003,18),M.pla,mul(m,AZ)).add(ring(.0020,.0026,.0004,.0022,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0010],[0,.0010]],.0001,16),M.blk2,mul(m,AZ));
+function bobT(B,x,y,id,lado){const {cw,ch,cd}=NU;B.push(MX(x,y,0));B.add(G_BO1,ME.gri);
+ // cara de delante lisa, rejillas a los lados, y el círculo del carrete marcado arriba
+ B.add(panG(cw-.0110,ch-.0040,.011),ME.gri,MX(0,ch/2,cd/2+.00006));for(const s of[-1,1])for(let i=0;i<8;i++)B.add(rbox(.0012,.0034,.0330,.0004,.02),M.blk2,MX(s*(cw/2-.0008),.0130+i*.0086,.0060)).add(rbox(.0016,.0016,.0350,.0006,.02),ME.gri,MX(s*(cw/2-.0002),.0154+i*.0086,.0060));
+ for(const [a0,l] of[[.2,1.15],[1.75,1.2],[3.4,1.15],[4.95,1.1]])B.add(new THREE.TorusGeometry(.0310,.00045,6,26,l).rotateX(Math.PI/2),M.blk2,MX(0,ch+.00005,0,0,a0));
+ for(let i=0;i<8;i++){const [u,v]=tapXY(i);hembC(B,MX(u,v,cd/2),ME.gri)}
+ rotulo(B,.0290,.0830,14,(c,w,h)=>{const Y=v=>h-(v*1000-1.5);c.fillStyle='#ece9dc';c.fillRect(1.4,1.2,w-2.8,h-2.4);c.strokeStyle='#7d8178';c.lineWidth=.2;c.strokeRect(1.4,1.2,w-2.8,h-2.4);c.fillStyle=c.strokeStyle='#1f2327';c.lineWidth=.35;TAPV.forEach((n,i)=>{const v=Y(tapXY(i)[1]);c.beginPath();c.moveTo(1.6,v);c.lineTo(4.4,v);c.stroke();tx(c,String(n),13.2,v+1.7,4.9,'right',700)});c.save();c.translate(18.6,h/2);c.rotate(-Math.PI/2);tx(c,'BOBINA DE 140 ESPIRAS',0,0,3.5,'center',700);tx(c,'6 tomas · máx. 6 A',0,4.7,2.9,'center',500);c.restore()},'bt'+id,MX(.0190,ch/2,cd/2+.00022));
+ B.pop();return B}

@@ -1,0 +1,2 @@
+let LAB={};const SESV=1,initState=()=>({}),VW={S:[-.1,.42],T:[.2,.6],P:[0,.5]};let S=initState();function layout(){}function applyState(){P1.lee(12.34);P2.lee(1.02)}function reinicio(){}function sesLoad(){}function paso(){return false}function augSync(){}const KEYS={},HLG={};P1.set(P1.pos);P2.set(P2.pos);
+polK(P1,id=>{P1.set(id);invalidate()});polK(P2,id=>{P2.set(id);invalidate()});mcActs([{go:true,h:()=>'<span>Medir</span>',on(){}}]);reoK(RH,()=>RH.u,u=>{RH.set(u);invalidate()});const API={P1,P2};

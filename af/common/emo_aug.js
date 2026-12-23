@@ -1,0 +1,17 @@
+/* ================= lo que no se ve: corriente por los cables y líneas de campo ================= */
+// Corriente: destellos suaves que recorren el cable en el sentido de la corriente. H: haz de cables. CO.set(nombre, I): I en unidades de la corriente de referencia, con su signo; CO.anda(dt)
+const augN=q=>{q.userData.noFit=q.userData.noFis=true;q.raycast=()=>{};return q};
+function corrientes(H,nom,o={}){const L={},V='uniform float uE;varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position+normal*uE,1.);}',F='uniform float uF,uL,uA;varying vec2 vU;void main(){float p=fract((vU.x*uL-uF)/.046),a=pow(max(0.,sin(3.14159*p)),2.6);gl_FragColor=vec4(1.,.97,.80,a*uA);}';
+ for(const n of nom){const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uE:{value:.00022},uF:{value:0},uL:{value:1},uA:{value:0}},vertexShader:V,fragmentShader:F}),q=augN(new THREE.Mesh(new THREE.BufferGeometry(),m));q.frustumCulled=false;q.renderOrder=6;q.visible=false;SC.add(q);L[n]={q,m,I:0,c:null}}
+ const O={L,ph:0};O.pon=()=>{for(const n of nom){const e=L[n],c=H.c[n];if(e.c===c)continue;e.c=c;if(!c)continue;e.q.geometry.dispose();e.q.geometry=new THREE.TubeGeometry(c,Math.min(300,Math.max(60,Math.round(c.L/.004))),CABR,9,false);e.m.uniforms.uL.value=c.L}};
+ // v: hacia dónde avanza cada cable; en alterna, s oscila entre −1 y 1
+ O.set=(n,I)=>{L[n].I=I};O.anda=(on,dt,s)=>{let any=false;for(const n of nom){const e=L[n],k=Math.min(1,Math.sqrt(Math.abs(e.I)));const v=on&&e.c&&k>.02;e.q.visible=v;if(!v)continue;any=true;if(s===undefined)e.m.uniforms.uF.value=(e.m.uniforms.uF.value+Math.sign(e.I)*.085*k*dt)%.046;else e.m.uniforms.uF.value=Math.sign(e.I)*.016*k*s;e.m.uniforms.uA.value=.30+.55*k}return any};
+ return O}
+// Línea de campo: tubo fino que se ve a través de los aparatos. P: puntos [x, y, z]; o: cerrada, r, n, flechas: [posición (0…1)…], col
+const LB_COL='#46c8f5';
+function lineaB(par,P,o={}){const c=P.getPointAt?P:new THREE.CatmullRomCurve3(P.map(q=>V3(...q)),!!o.cerrada,'centripetal'),m=o.m||new THREE.MeshBasicMaterial({color:lin(o.col||LB_COL),transparent:true,opacity:.8,depthTest:false,depthWrite:false,toneMapped:false}),G=new THREE.Group();par.add(G);const q=augN(new THREE.Mesh(new THREE.TubeGeometry(c,o.n||90,o.r||.0007,6,!!o.cerrada),m));q.renderOrder=12;G.add(q);
+ const L=[];for(const t of o.flechas||[]){const f=augN(new THREE.Mesh(LB_CONO,m));f.scale.setScalar((o.r||.0007)/.0007);f.position.copy(c.getPointAt(t));f.userData.t=c.getTangentAt(t);f.quaternion.setFromUnitVectors(V3(0,1,0),f.userData.t);f.renderOrder=12;G.add(f);L.push(f)}
+ return {G,m,c,L,sen(s){for(const f of L)f.quaternion.setFromUnitVectors(V3(0,1,0),f.userData.t.clone().multiplyScalar(s<0?-1:1))}}}
+const LB_CONO=new THREE.ConeGeometry(.0024,.0078,14);
+// letra de una magnitud (B, B_T…), siempre de cara
+function letra(par,t,p,h=.022,col='#8fe0ff'){const c=canvasTex(256,128,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle=col;x.textAlign='center';x.textBaseline='alphabetic';x.font='italic 700 92px "KaTeX_Math",Georgia,serif';const [a,b]=t.split('_');x.fillText(a,b?W/2-22:W/2,92);if(b){x.font='700 48px Georgia,serif';x.fillText(b,W/2+36,108)}}),s=augN(new THREE.Sprite(new THREE.SpriteMaterial({map:c,transparent:true,depthTest:false,depthWrite:false,toneMapped:false})));s.scale.set(h*2,h,1);s.position.set(...p);s.renderOrder=13;par.add(s);return s}
