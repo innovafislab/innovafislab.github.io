@@ -6,7 +6,8 @@ import sys,re,json,pathlib
 A,O,X=sys.argv[1:];p=pathlib.Path(X)/'a.js';L=p.read_text(encoding='utf8').split('\n');i=[k for k,l in enumerate(L) if l.startswith('//@@FILE ../'+O+'/a.js')][0]
 L[i:i+1]=(pathlib.Path(O)/'a.js').read_text(encoding='utf8').rstrip('\n').split('\n');p.write_text('\n'.join(L),encoding='utf8')
 j=json.load(open('f/'+O+'.json'));f=pathlib.Path('f/'+A+'.json');m=json.load(open(f)) if f.exists() else {}
-sh=lambda t:re.sub(r'(?<=@a)\((\d+(?:\|\d+)*)\)|(?<=@a)(\d+)',lambda q:'('+'|'.join(str(int(v)+i) for v in q.group(1).split('|'))+')' if q.group(1) else str(int(q.group(2))+i),t)
+cl=lambda t:re.sub(r'@a(\d*)\[(\d+)\](\d*)',lambda q:'@a('+'|'.join(q.group(1)+d+q.group(3) for d in q.group(2))+')',t)
+sh=lambda t:re.sub(r'(?<=@a)\((\d+(?:\|\d+)*)\)|(?<=@a)(\d+)',lambda q:'('+'|'.join(str(int(v)+i) for v in q.group(1).split('|'))+')' if q.group(1) else str(int(q.group(2))+i),cl(t))
 j['ok']=[[sh(a),sh(b),c] for a,b,c in j.get('ok',[])]+m.get('ok',[]);j['sujeto']=[[sh(a),c] for a,c in j.get('sujeto',[])]+m.get('sujeto',[]);j['estados']=m.get('estados',j['estados']);j['vistas']=[]
 json.dump(j,open('f/'+X+'.json','w'),ensure_ascii=False)
 P

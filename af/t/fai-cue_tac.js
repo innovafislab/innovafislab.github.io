@@ -1,0 +1,9 @@
+// modos normales de la cuerda, de FAI, en el móvil: dedos
+require('./base.js')({p:'_fai-cue.html',w:393,h:714,touch:true,dpr:2},async({p,ev,S,P,w,ok,cdp})=>{const c=await cdp(),T=(t,Q)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:Q.map(([x,y],i)=>({x,y,id:i}))});
+ {const f=(await S()).f;await p.locator('.msl .mst').nth(1).tap();await w(100);ok('tocar +',Math.abs((await S()).f-f-.1)<1e-6)}
+ {const b=await p.locator('.msl input').first().boundingBox();await T('touchStart',[[b.x+b.width*.16,b.y+b.height/2]]);for(let i=1;i<=8;i++)await T('touchMove',[[b.x+b.width*(.16+.06*i),b.y+b.height/2]]);await T('touchEnd',[]);await w(150);ok('arrastrar la frecuencia',(await S()).f>50,(await S()).f)}
+ {const f=(await S()).f;await p.touchscreen.tap(...await P(-.0515,.0385,.2215));await w(250);ok('tocar el botón + del generador',Math.abs((await S()).f-f-.1)<1e-6,[f,(await S()).f])}
+ const d0=await ev(()=>__app.camState());await T('touchStart',[[180,260],[220,260]]);for(let i=1;i<=8;i++)await T('touchMove',[[180-8*i,260],[220+8*i,260]]);await T('touchEnd',[]);await w(200);ok('pellizcar la escena acerca',(await ev(()=>__app.camState().dist))<d0.dist*.8);await p.locator('#vwBtn').tap();await w(900);ok('vista inicial',Math.abs((await ev(()=>__app.camState().dist))-d0.dist)<.01);
+ await p.locator('#gbtn').tap();await w(300);ok('se abre la guía',await ev(()=>document.body.classList.contains('guide')));await p.locator('.back').tap();await w(300);ok('atrás vuelve al experimento',await ev(()=>!document.body.classList.contains('guide'))&&/fai-cue/.test(p.url()),p.url());
+ {const H=await ev(()=>({w:document.documentElement.scrollWidth,m:document.querySelector('#mctl').getBoundingClientRect().bottom,W:innerWidth,A:innerHeight}));ok('todo a la vista, sin desplazarse',H.w<=H.W&&H.m<=H.A+1,H)}
+});

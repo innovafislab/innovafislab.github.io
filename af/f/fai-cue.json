@@ -1,0 +1,21 @@
+{
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "en resonancia",
+   "__app.setA(100);__app.setF(__app.arm(1));for(let i=0;i<120;i++)__app.paso(.02)",
+   100
+  ],
+  [
+   "lenta",
+   "document.querySelector('#augBtn').click();__app.D.ph=1;__app.paso(.001)",
+   100
+  ]
+ ],
+ "ok": [],
+ "sujeto": []
+}
