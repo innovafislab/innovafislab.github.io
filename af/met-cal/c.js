@@ -11,7 +11,8 @@ const initState=()=>{const s=Object.assign(nuevo(),{f:2,run:true});S=s;s.Tc=s.Th
 /* ================= física ================= */
 // La resistencia calienta el agua; el agua cede calor al hielo, tanto mejor cuanto más hielo queda y más se agita, y el hielo se funde a 0 °C. El vaso, la resistencia y el termómetro se calientan con el agua, y por la tapa y el fieltro entra algo de calor de la sala
 const LF=334400,CI=2100,CW=4186,D={I:0,V:0,n:0};let S=null;
-const circ=()=>{const s=S;if(!s)return;const R=LAB.R,c=s.f===2,I=c?Math.min(s.U/R,s.A):0;D.I=I;D.V=c?I*R:s.U;D.cc=c&&s.U/R>s.A+1e-6};
+let AB=false;const abre=()=>{AB=true;mide()}; // AB: la clavija ya ha salido del borne
+const circ=()=>{const s=S;if(!s)return;const R=LAB.R,c=s.f===2&&!AB,I=c?Math.min(s.U/R,s.A):0;D.I=I;D.V=c?I*R:s.U;D.cc=c&&s.U/R>s.A+1e-6};
 function fisica(h){const s=S,L=LAB,M=s.m/1000;circ();const P=D.I*D.V,s0=s.g;s.g+=((AGI.t>0?1:0)-s.g)*(1-Math.exp(-h/(AGI.t>0?2.5:30)));
  if(s.f===0){s.Tc+=(L.Ta-s.Tc)*h/400;s.Th+=(L.Ta-s.Th)*h/9;return}
  let mw=M-s.i;const fw=s.i>0?mw/(mw+.006):1,Tm=s.Tw*fw+s.Ti*(1-fw),qv=2.4*(s.Tc-Tm);s.Tc+=(-qv+L.G*(L.Ta-s.Tc))*h/L.C;let Pi=(P+qv)*(1-fw),Pw=(P+qv)*fw;
@@ -38,12 +39,13 @@ const VIS={q:-1,k:''};function pinta(fz){const f=S.f,an=AN&&AN.k==='hielo'?AN:nu
  const lz=AUGON?1:.62;hieloG(i=>{const z=Math.cbrt(Math.max(0,1-t/e0[i]));if(!z)return null;const p=HIE.B[i],s=1+.10*(1-q),y=fl+Math.max(HIE.r[i]*.8*z,(p.y-KF)*q);return V3(a.x+p.x*Math.min(s,1.0),KF+y,a.z+p.z*Math.min(s,1.0))},i=>T*Math.cbrt(Math.max(0,1-t/e0[i])),(i,y)=>lz*cl(.74+6*(y-KF),.74,1),null,true);
  VK.W.u.uHl.value=VK.e+hw;VK.W.visible=hw>.0006;return true}
 /* ================= animaciones: echar el hielo, conectar y agitar ================= */
-let AN=null;const AGI={t:0,f:0,a:0};
+// Lo que se mueve en ellas solo cuenta como móvil mientras lo hace: quieto, su sombra se calcula con todo el detalle, como la de lo demás. La animación espera a que la luz de lo fijo se rehaga sin esas piezas (dos décimas de segundo), y así ninguna deja atrás su sombra
+let AN=null;const AGI={t:0,f:0,a:0},sueltas=on=>{for(const b of MOV){b.mov=on;if(!on)b.w=null}if(HQ&&on)BAKE.re=BAKE.want=true;else if(HQ)BAKE.request();invalidate()},lista=(o,dt)=>{if(!o.esp)return true;o.w=(o.w||0)+dt;if((BAKE.busy||BAKE.want)&&o.w<1.5)return false;o.esp=false;return true};
 const TPA={dur:3.7},GRV=9.81;
 function echar(){if(S.f!==0||AN)return;const o={k:'hielo',t:0,p0:GC.position.clone(),r0:GC.rotation.y,done:0,L:[]};
  // el vaso se acerca al calorímetro por el lado en que está la balanza
  const d=V3(.94,0,.34).normalize();o.d=d;o.ax=V3(0,1,0).cross(d).normalize().multiplyScalar(-1);o.lip=GK.position.clone().addScaledVector(d,.013).add(V3(0,YTP+.034,0));
- const ord=[...Array(NH).keys()].sort((a,b)=>HIE.A[b].y-HIE.A[a].y);ord.forEach((i,j)=>{o.L[i]={t0:1.42+.62*j/NH+.10*Math.random(),w:(Math.random()-.5)*.020,s:new THREE.Quaternion().setFromAxisAngle(V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),(Math.random()-.5)*9),c:false}});AN=o;BAD.set(S.m.toFixed(1).replace('.',','));sig()}
+ const ord=[...Array(NH).keys()].sort((a,b)=>HIE.A[b].y-HIE.A[a].y);ord.forEach((i,j)=>{o.L[i]={t0:1.42+.62*j/NH+.10*Math.random(),w:(Math.random()-.5)*.020,s:new THREE.Quaternion().setFromAxisAngle(V3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),(Math.random()-.5)*9),c:false}});o.esp=true;AN=o;sueltas(true);BAD.set(S.m.toFixed(1).replace('.',','));sig()}
 const QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),QI=new THREE.Quaternion();
 function animaHielo(o,dt){o.t+=dt;const t=o.t,up=sst(0,.55,t)*(1-sst(3.05,3.55,t)),bk=sst(.32,.85,t)*(1-sst(2.70,3.20,t));tapa(up,bk);
  // el vaso: sube, va hasta la boca, vuelca y vuelve vacío
@@ -54,16 +56,18 @@ function animaHielo(o,dt){o.t+=dt;const t=o.t,up=sst(0,.55,t)*(1-sst(3.05,3.55,t
  for(let i=0;i<NH;i++){const e=o.L[i],B=HIE.B[i];if(t<e.t0){const s=sst(e.t0-.42,e.t0,t),q=HIE.A[i].clone().lerp(lipL.clone().addScaledVector(sd,e.w),s*s);P.push(q.applyMatrix4(M));G.push(GC.quaternion)}
   else{if(!e.p){e.p=lipL.clone().addScaledVector(sd,e.w).applyMatrix4(M);e.q=GC.quaternion.clone();e.f=Math.sqrt(2*Math.max(.02,e.p.y-B.y)/GRV)}const s=Math.min(1,(t-e.t0)/e.f),b=V3(a.x+B.x,B.y,a.z+B.z);P.push(V3(e.p.x+(b.x-e.p.x)*s,e.p.y+(b.y-e.p.y)*s*s,e.p.z+(b.z-e.p.z)*s));G.push(e.q.clone().slerp(QI.identity(),s).multiply(new THREE.Quaternion().slerp(e.s,Math.sin(Math.PI*s))));if(s>=1&&!e.c){e.c=true;o.cae=(o.cae||0)+1}}}
  hieloG(i=>P[i],()=>T,(i,y)=>t<o.L[i].t0+.2?1:cl(.74+6*(y-KF),.74,1)*(1-.38*sst(2.9,3.5,t)),i=>G[i],true);
- if(t>=TPA.dur){GC.position.copy(o.p0);GC.rotation.set(0,o.r0,0);tapa(0,0);AN=null;S.f=1;S.Tc=LAB.Ta;S.Th=LAB.Ta;S.Tw=0;S.g=0;S.d=0;VIS.k='';BAD.set('0,0');mide();sig()}return true}
+ if(t>=TPA.dur){GC.position.copy(o.p0);GC.rotation.set(0,o.r0,0);tapa(0,0);AN=null;S.f=1;S.Tc=LAB.Ta;S.Th=LAB.Ta;S.Tw=0;S.g=0;S.d=0;VIS.k='';BAD.set('0,0');mide();sueltas(false);sig()}return true}
 // la tapa sube y se aparta hacia atrás, con todo lo que lleva y con sus cables
 let TK='';function tapa(u,b){const k=u.toFixed(4)+b.toFixed(4);if(k===TK)return;TK=k;GL.position.set(-.088*b,.128*u,-.050*b);GL.updateMatrixWorld(true);cable('B1');cable('B2')}
 // la clavija suelta: de la mesa al borne + de la fuente
 const PLI={a:new THREE.Matrix4(),b:new THREE.Matrix4(),pa:V3(),pb:V3(),qa:new THREE.Quaternion(),qb:new THREE.Quaternion(),e:V3(1,1,1),u:1};
 function clavija(u){PLI.u=u;const s=sst(0,.62,u),v=sst(.62,1,u),z=rumbo(PLI.b,0,0,1),p=PLI.pa.clone().lerp(PLI.pb.clone().addScaledVector(z,.030),s);p.y+=.045*Math.sin(Math.PI*s)*(1-s*.5);p.addScaledVector(z,-.030*v);GP.position.copy(p);GP.quaternion.copy(PLI.qa).slerp(PLI.qb,s);GP.updateMatrixWorld(true);cable('R')}
-function conectar(){if(S.f!==1||AN)return;AN={k:'clav',t:0};sig()}
-function empezar(){if(AN)return;const U=S.U,A=S.A,d1=S.d1,d2=S.d2;S=Object.assign(nuevo(),{U,A,d1,d2});AGI.t=0;applyState()}
+function conectar(){if(S.f!==1||AN)return;AN={k:'clav',t:0,esp:true};sueltas(true);sig()}
+// otra porción: se saca la clavija y todo queda como al principio de la medida
+const otra=()=>{const {U,A,d1,d2}=S;S=Object.assign(nuevo(),{U,A,d1,d2});AGI.t=0;applyState()};
+function empezar(){if(AN)return;if(S.f!==2){otra();return}S.run=false;AN={k:'quita',t:0,esp:true};sueltas(true);sig()}
 function agita(){if(AN||S.f===0)return;AGI.t=3.4;sig()}
-function anima(dt){let mv=false;if(AN){if(AN.k==='hielo')mv=animaHielo(AN,dt);else if(AN.k==='clav'){AN.t+=dt;clavija(Math.min(1,AN.t/.62));mv=true;if(AN.t>=.62){AN=null;S.f=2;S.t=0;S.run=true;D.n++;mide();sig()}}}
+function anima(dt){let mv=false;if(AN){if(!lista(AN,dt))mv=true;else if(AN.k==='hielo')mv=animaHielo(AN,dt);else{AN.t+=dt;const u=Math.min(1,AN.t/.62),q=AN.k==='quita';clavija(q?1-u:u);mv=true;if(q&&D.I)abre();if(u===1){AN=null;if(q)otra();else{S.f=2;S.t=0;S.run=true;D.n++;mide();sueltas(false);sig()}}}}
  if(AGI.t>0||AGI.a>.002){AGI.t=Math.max(0,AGI.t-dt);AGI.a+=((AGI.t>0?1:0)-AGI.a)*Math.min(1,dt*7);AGI.f+=dt*2*Math.PI*1.55;const c=Math.cos(AGI.f),s=Math.sin(AGI.f);if(AGI.a<=.002&&!AGI.t){AGI.a=0;AGI.f=0}GA.position.set(AGX+.0010*s*AGI.a,YL1+.0100*(1-c)*AGI.a,AGZ);GA.rotation.set(.035*s*AGI.a,.5*s*AGI.a,.030*c*AGI.a);mv=true}
  return mv}
 /* ================= el tiempo ================= */
@@ -96,7 +100,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.
  for(const [o,k] of[[PA,'pa'],[PV,'pv']]){const p=hacia(o.W,0,0,k==='pv'?.052:.034);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}VIS.k='';if(!AN)pinta(true)}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.06,.53],T:[-.04,.59],P:[-.06,.42]};
-function applyState(){SRC.V.pon(S.U);SRC.A.pon(S.A);PA.set(S.d1);PV.set(S.d2);AN=null;TK='';tapa(0,0);if(S.f===2||S.f<2)clavija(S.f===2?1:0);BAD.set(S.f===0?S.m.toFixed(1).replace('.',','):'0,0');VK.W.visible=false;VIS.k='';SC.updateMatrixWorld(true);if(GK.position.x||GK.position.z)pinta(true);TD=S.Th;TER.set(TD);CHR.set(chrTxt(S.t));AGI.t=AGI.a=0;GA.position.set(AGX,YL1,AGZ);GA.rotation.set(0,0,0);mide();mcSync();invalidate()}
+function applyState(){AB=false;SRC.V.pon(S.U);SRC.A.pon(S.A);PA.set(S.d1);PV.set(S.d2);AN=null;TK='';tapa(0,0);if(S.f===2||S.f<2)clavija(S.f===2?1:0);BAD.set(S.f===0?S.m.toFixed(1).replace('.',','):'0,0');VK.W.visible=false;VIS.k='';SC.updateMatrixWorld(true);if(GK.position.x||GK.position.z)pinta(true);TD=S.Th;TER.set(TD);CHR.set(chrTxt(S.t));AGI.t=AGI.a=0;GA.position.set(AGX,YL1,AGZ);GA.rotation.set(0,0,0);mide();mcSync();sueltas(false)}
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.R>6&&x.R<7.5&&x.Ta>20&&x.Ta<25&&x.C>7&&x.C<11&&x.G>.01&&x.G<.03&&Math.abs(x.kv-1)<.01&&Math.abs(x.ki-1)<.01))return;LAB={R:+x.R,Ta:+x.Ta,C:+x.C,G:+x.G,kv:+x.kv,ki:+x.ki};const n=nuevo();S=Object.assign(n,{f:Math.round(f('f',0,2,2)),U:f('U',0,12,12),A:f('A',0,2,2),vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),m:f('m',90,110,100),i:f('i',0,.11,.1),Ti:f('Ti',-12,0,0),Tw:f('Tw',0,99,0),Tc:f('Tc',-5,99,20),Th:f('Th',-10,99,20),g:0,d:0,d1:podP(s.d1)?s.d1:'DCA10',d2:podP(s.d2)?s.d2:'DCV20'});S.i=Math.min(S.i,S.m/1000)}
 const cen=(g,y)=>()=>g.position.clone().add(V3(0,y,0));

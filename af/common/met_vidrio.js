@@ -35,7 +35,7 @@ function vasoV(par,o){const G=new THREE.Group();par.add(G);const {ri,ro,h}=o,sp=
  const E=pico(lathe([[0,.0004],[ro-.0070,.0004],[ro-.0012,.0022],[ro,.0062],...Y.map(y=>[ro,y]),[ro+.0004,h-.0022],[ro+.0012,h-.0004]],.0012,84,{cell:.02})),D=pico(lathe([[0,e],[ri-.0070,e],[ri-.0010,.0046],[ri,.0086],...Y.map(y=>[ri,y]),[ri+.0003,h-.0006]],.0012,72,{cell:.02})),n=o.n||0;
  wetMesh(G,E,vNeu({a:.010,e:.62,p:2.6,k:.34,col:'#a3adab',side:THREE.BackSide}),n);wetMesh(G,D,vNeu({a:.004,e:.58,p:4.2,k:.30,col:'#a0aaa8'}),n+2);wetMesh(G,E,vNeu({a:.014,e:.88,p:3.0,k:.80,col:'#a3adab'}),n+3);
  wetMesh(G,new THREE.TorusGeometry(ro-.0052,.0011,8,84).rotateX(Math.PI/2).translate(0,.0018,0),vNeu({solid:true,col:'#d5dcda'}),1);wetMesh(G,pico(new THREE.TorusGeometry(ro+.0002,.0012,10,96).rotateX(Math.PI/2).translate(0,h,0)),vNeu({solid:true,col:'#e2e9e6'}),5);
- if(o.es)G.add(escala(Object.assign({R:ro+.0002,y0:e,u:1e6/(Math.PI*(ri*1000)**2)/1000,w:0,an:1.2},o.es)));const W=aguaV(G,ri-.0002,e);return {g:G,W,e}}
+ if(o.es){const q=escala(Object.assign({R:ro+.0002,y0:e,u:1e6/(Math.PI*(ri*1000)**2)/1000,w:0,an:1.2},o.es));q.traverse(x=>{x.userData.noFis=true});G.add(q)}const W=aguaV(G,ri-.0002,e);return {g:G,W,e}}
 /* ----- agua clara dentro de un vaso, para ver lo que hay en ella: R, radio; y0, fondo. W.u.uHl: altura de su superficie ----- */
 function aguaV(par,R,y0){const u={uHl:{value:y0}},vs='uniform float uHl;varying vec3 vW,vN;varying float vY;void main(){vec3 p=position;p.y=mix('+y0.toFixed(5)+',uHl,p.y);vY=(uHl-p.y)*1000.;vN=mat3(modelMatrix)*normal;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  // la pared: un velo azulado, más denso de canto, y el menisco. La superficie: el reflejo de la sala

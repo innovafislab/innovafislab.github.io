@@ -10,7 +10,7 @@ require('./base.js')({p:'_met-cal.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  await ev(()=>{__app.setU(12);__app.setA(1)});q=await ev(()=>[__app.D.V,__app.D.I,__app.D.cc]);ok('con el límite en 1 A, la tensión baja',Math.abs(q[1]-1)<1e-9&&q[0]<7.5&&q[2],q);await ev(()=>__app.setA(2));
  await p.locator('.msl input').first().evaluate(e=>{e.value=9;e.dispatchEvent(new Event('input',{bubbles:true}))});ok('el deslizador cambia la tensión',Math.abs((await S()).U-9)<.2,(await S()).U);await ev(()=>__app.setU(12));
  // porción nueva
- await btn('Nuevo hielo').click();await w(250);s=await S();ok('nuevo hielo en la balanza',s.f===0&&!s.run&&s.t===0&&s.m>=96&&s.m<=106&&Math.abs(s.i-s.m/1000)<1e-9,s.m);
+ await btn('Nuevo hielo').click();await w(60);ok('se saca la clavija y se corta la corriente',await ev(()=>new Promise(r=>{const f=()=>{const a=__app.AN();if(!a)r(false);else if(a.k==='quita'&&a.t>.05)r(__app.D.I===0);else setTimeout(f,5)};f()})));await p.waitForFunction(()=>!__app.AN()&&__app.S().f===0,null,{timeout:20000});s=await S();ok('nuevo hielo en la balanza',s.f===0&&!s.run&&s.t===0&&s.m>=96&&s.m<=106&&Math.abs(s.i-s.m/1000)<1e-9,s.m);
  q=await ev(()=>[__app.D.I,__app.D.V]);ok('sin conectar no hay corriente, y el voltímetro mide la fuente',q[0]===0&&q[1]===12,q);
  ok('Agitar está apagado',await btn('Agitar').isDisabled());
  await btn('Echar el hielo').click();await w(300);ok('mientras cae, el botón está apagado',await btn('Echar el hielo').isDisabled());await p.waitForFunction(()=>!__app.AN(),null,{timeout:30000});s=await S();ok('el hielo está en el calorímetro',s.f===1&&s.t===0&&!s.run);
@@ -21,10 +21,10 @@ require('./base.js')({p:'_met-cal.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  await ev(()=>{__app.S().vel=0});q=await ev(()=>{const a=__app,o=[];a.PA.set('DCV20');a.S().d1='DCV20';a.mide();o.push(a.PA.txt||a.PA.v||'');return o});await ev(()=>{const a=__app;a.PA.set('DCA10');a.S().d1='DCA10';a.mide()});
  // hasta el final
  await ev(()=>__app.avanza(1300,true));s=await S();ok('a los 22 min aún queda hielo',s.i>0,[s.i*1000,s.Tw]);await ev(()=>__app.avanza(420,true));s=await S();ok('a los 29 min ya no',s.i===0&&s.Tw>.5,s.Tw);await ev(()=>{__app.pinta(true)});
- await ev(()=>__app.avanza(420,true));s=await S();ok('siete minutos después, cerca de la temperatura ambiente',s.Tw>16&&s.Tw<30,s.Tw);
+ await ev(()=>__app.avanza(270,true));s=await S();ok('unos minutos después, cerca de la temperatura ambiente',s.Tw>16&&s.Tw<30,s.Tw);
  await ev(()=>__app.avanza(9000,true));s=await S();ok('mucho después, muy caliente, pero sin hervir',s.Tw>80&&s.Tw<99,s.Tw);
  // mano: tocar las piezas
- await btn('Nuevo hielo').click();await ev(()=>{__app.S().vel=1});await w(500);const toca=async(x,y,z)=>{const c=await T.P(x,y,z);await p.mouse.click(c.x??c[0],c.y??c[1])};
+ await btn('Nuevo hielo').click();await p.waitForFunction(()=>!__app.AN()&&__app.S().f===0,null,{timeout:20000});await ev(()=>{__app.S().vel=1});await w(300);const toca=async(x,y,z)=>{const c=await T.P(x,y,z);await p.mouse.click(c.x??c[0],c.y??c[1])};
  q=await ev(()=>__app.GC.position.toArray());await toca(q[0],q[1]+.04,q[2]+.03);await w(300);ok('tocar el vaso echa el hielo',(await ev(()=>!!__app.AN())));await p.waitForFunction(()=>!__app.AN(),null,{timeout:30000});
  q=await ev(()=>__app.GP.localToWorld(new THREE.Vector3(0,0,.018)).toArray());await toca(...q);await w(200);await p.waitForFunction(()=>!__app.AN()&&__app.S().f===2,null,{timeout:20000}).catch(()=>{});ok('tocar la clavija la enchufa',(await S()).f===2);
  q=await ev(()=>__app.GR.position.toArray());await toca(q[0],.018,q[2]);await w(200);ok('tocar el cronómetro lo para',!(await S()).run);

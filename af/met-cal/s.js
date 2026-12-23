@@ -9,7 +9,7 @@ function sonar(dt){sFu.set(100,.0092+.0032*Math.min(1,D.I/1.8));sMv.pon(S.U,dt);
   const c=a.cae||0,n=Math.min(5,c-nC);for(let i=0;i<n;i++){const k=Math.min(1,(nC+i)/45),q=i*.009+R_()*.006;if(R_()>k*.75)vidri((.05+.10*R_())*(1-.6*k),1.05+.55*R_(),5600-2600*k,q);else SON.golpe('plastico',{v:.05+.07*R_(),r:1.35+.5*R_(),fc:4200,t:q,pos:pCa})}nC=c;tA=t;
   if(t>3.28&&!a.v1){a.v1=1;SON.golpe('plastico',{v:.20,r:.72,pos:pBa});SON.golpe('metal',{v:.035,r:.75,fc:2600,pos:pBa})}if(t>3.50&&!a.v2){a.v2=1;SON.golpe('goma',{v:.15,r:1.25,pos:pCa});vidri(.05,1.3,3800,.01)}}else nC=tA=0;
  // clavija, vaso nuevo de hielo y cronómetro
- const f=cam('f',S.f);if(f&&S.f===2&&f[0]===1){SON.golpe('plastico',{v:.22,r:.85,pos:pFu});SON.golpe('metal',{v:.05,r:1.5,t:.008,pos:pFu})}if(f&&S.f===0){SON.golpe('plastico',{v:.20,r:.72,pos:pBa});for(let i=0;i<4;i++)SON.golpe('plastico',{v:.03+.04*R_(),r:1.5+.6*R_(),t:.02+.05*R_(),fc:4500,pos:pBa})}
+ const q=cam('quita',!!AN&&AN.k==='quita'&&!AN.esp);if(q&&!q[0])SON.golpe('plastico',{v:.16,r:1.05,pos:pFu});const f=cam('f',S.f);if(f&&S.f===2&&f[0]===1){SON.golpe('plastico',{v:.22,r:.85,pos:pFu});SON.golpe('metal',{v:.05,r:1.5,t:.008,pos:pFu})}if(f&&S.f===0){SON.golpe('plastico',{v:.20,r:.72,pos:pBa});for(let i=0;i<4;i++)SON.golpe('plastico',{v:.03+.04*R_(),r:1.5+.6*R_(),t:.02+.05*R_(),fc:4500,pos:pBa})}
  const r=cam('run',S.run);if(r&&!(f&&S.f===0))SON.crono(pCr);
  // agitador: toca el vidrio dos veces por vuelta; con hielo, más apagado
  const g=cam('ag',Math.floor(AGI.f/Math.PI));if(g&&AGI.a>.3){vidri((.055+.060*R_())*AGI.a,1.22+.22*R_(),S.i>.02?3000:6500);if(S.i<S.m*.0008&&R_()<.45)SON.gota({r:.0017,v:.05,p:.8,fc:2600,pos:pCa})}

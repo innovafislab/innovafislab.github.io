@@ -762,5 +762,27 @@
    150,
    2764
   ]
+ },
+ "met-cal": {
+  "file": "app-met-calor-latente.html",
+  "h4": "Calor latente y calor específico",
+  "name": "met-calor-latente",
+  "lab": "meteo",
+  "view": [
+   -0.05,
+   0.42,
+   0.8,
+   0.098,
+   0.105,
+   0.03
+  ],
+  "js": "window.__frz=true;__app.S().f=1;__app.empezar();",
+  "wait": 900,
+  "crop": [
+   190,
+   345,
+   2200
+  ],
+  "corner": "TR"
  }
 }
