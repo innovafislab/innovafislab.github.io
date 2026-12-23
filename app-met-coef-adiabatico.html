@@ -500,14 +500,17 @@ function seg7(ctx,x,y,caracter,on,off){
 /* ================= cables ================= */
 const cabMat={s:finish(0x9aa3a6,.5),r:finish(0xbe3934,.44),b:finish(0x265fa7,.43),y:finish(0xd9b61f,.46),k:finish(0x26282b,.5),g:finish(0x2a8a43,.45),v:finish(0x7b4aa8,.45)};
 function cable(col){const m=new THREE.Mesh(new THREE.BufferGeometry(),cabMat[col]);m.castShadow=true;m.receiveShadow=true;SC.add(m);return m}
-function cordContact(path,r,update=false){const n=86,xyz=[],colors=[],indices=[],p=V3(),t=V3();
- for(let i=0;i<=n;i++){path.getPointAt(i/n,p);path.getTangentAt(i/n,t);const l=Math.hypot(t.x,t.z)||1;
+function cordContact(path,r,update=false){const n=86,xyz=[],colors=[],indices=[];
+ // CurvePath de r128 devuelve el punto de la curva hija. Usar ese
+ // resultado para que la sombra siga a la manguera hasta cada racor.
+ for(let i=0;i<=n;i++){
+  const p=path.getPointAt(i/n),t=path.getTangentAt(i/n),l=Math.hypot(t.x,t.z)||1;
   const a=.20*Math.exp(-Math.max(0,p.y-r)/.009),width=r*(1.65+Math.min(3,p.y/r)*.21);
   for(const j of[-1,0,1]){xyz.push(p.x+j*width*t.z/l,.00011,p.z-j*width*t.x/l);const v=1-a*(1-Math.abs(j));colors.push(v,v,v)}
   if(i<n){const k=i*3;indices.push(k,k+3,k+1,k+3,k+4,k+1,k+1,k+4,k+2,k+4,k+5,k+2)}
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);if(update)return g;
- const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,blending:THREE.MultiplyBlending,depthWrite:false,toneMapped:false});const shade=new THREE.Mesh(g,mat);shade.renderOrder=1;SC.add(shade);return shade;
+ const mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,blending:THREE.MultiplyBlending,depthWrite:false,toneMapped:false});const shade=new THREE.Mesh(g,mat);shade.userData.noPick=shade.userData.noFit=true;shade.renderOrder=1;SC.add(shade);return shade;
 }
 function setTube(m,path,r,steps=0){
  const geo=new THREE.TubeGeometry(path,steps||Math.max(44,Math.ceil(path.getLength()/(r<.002?.00089:.004))),r,r>.005?20:12,false);
