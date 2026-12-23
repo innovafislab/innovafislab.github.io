@@ -13,7 +13,7 @@ const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
 function electr(){const T=S.Ts+273.15,R=LAB.g*GLO/(sigG(T)*GAR)+LAB.Rc,Is=S.on?S.ip*LAB.ki*1e-3:0,I=Math.sign(Is)*Math.min(Math.abs(Is),VSAT/R);D.R=R;D.I=I;D.V=I*R+(S.on?LAB.of:0)+2e-6*(S.Ts-LAB.Ta);D.ni=port(T).ni}
 // las dos pantallas se renuevan unas tres veces por segundo, como en los aparatos
 function pant(){const p=PDI[S.md],a=S.on?(S.t?String(Math.round(S.Tb+LAB.dT)):String(Math.round(D.I*1e3)).replace('-0','0')):'off',b=pLee(p.fn==='OHM'?null:p.fn==='DCV'?D.V*LAB.km*(1+gau()*1.5e-4)+gau()*2e-5:0,p),ch=a!==D.sD||b!==D.sM;D.sD=a;D.sM=b;return ch}
-function calor(dt){let t=0;while(t<dt-1e-9){const k=Math.min(.05,dt-t);S.Tb+=k*((S.h&&S.on?LAB.dh:0)-(S.Tb-LAB.Ta))/LAB.tau;S.Ts+=k*(S.Tb-S.Ts)/TAUS;t+=k;if(S.h&&S.Tb+LAB.dT>=TMAX+.4){S.h=0;mcSync()}}}
+function calor(dt){let t=0;while(t<dt-1e-9){const k=Math.min(.05,dt-t);S.Tb+=k*((S.h&&S.on?LAB.dh:0)-(S.Tb-LAB.Ta))/LAB.tau;S.Ts+=k*(S.Tb-S.Ts)/TAUS;t+=k;if(S.h&&S.Tb+LAB.dT>=TMAX+.4){S.h=0;SON.rele(PSO.mod());mcSync()}}}
 function paso(dt){if(dt>0){calor(dt);electr();tRel=performance.now()}let mv=false;D.tm-=dt;if(D.tm<=0){D.tm=.34;if(pant())mv=true}
  // los pulsadores vuelven solos y los mandos llegan a su sitio
  for(const k of['pd','ph','pf'])if(D[k]>0){D[k]=Math.max(0,D[k]-dt/.16);mv=true}
@@ -34,11 +34,15 @@ const CAPM=document.createElement('figcaption'),CAPP=document.createElement('fig
 const sig=()=>{electr();pant();mcSync();invalidate()};
 function setI(v){v=cl(Math.round(v*100)/100,-IPM,IPM);if(v===S.ip)return;S.ip=v;sig()}
 function setP(k,v,a,b){v=cl(v,a,b);if(v===S[k])return;S[k]=v;sig()}
-function pantalla(v){if(v===S.t)return;S.t=v;D.pd=1;sig()}
-function calef(){D.ph=1;S.h=!S.h&&S.on&&S.Tb+LAB.dT<TMAX-.5?1:0;sig()}
-function red_(){D.pf=1;S.on=S.on?0:1;if(!S.on)S.h=0;sig()}
-function pOn(){S.mo=S.mo?0:1;sig()}
-function setM(i){if(i===S.md)return;S.md=i;sig()}
+function pantalla(v){if(v===S.t)return;S.t=v;D.pd=1;SON.boton(PSO.pd());sig()}
+function calef(){D.ph=1;const h=S.h;S.h=!S.h&&S.on&&S.Tb+LAB.dT<TMAX-.5?1:0;SON.boton(PSO.ph());if(h!==S.h)SON.rele(PSO.ph(),1,.05);sig()}
+function red_(){D.pf=1;S.on=S.on?0:1;if(!S.on)S.h=0;SON.interruptor(PSO.fue());sig()}
+function pOn(){S.mo=S.mo?0:1;SON.boton(PSO.pol(),.8);sig()}
+function setM(i){if(i===S.md)return;S.md=i;SON.selector(PSO.pol());sig()}
+/* ================= lo que se oye ================= */
+// el transformador de la fuente zumba, más cuando alimenta el calefactor; el módulo chasca al calentarse y al enfriarse; y cada pulsador, interruptor o selector tiene su golpe
+const PSO={w:(g,z=0)=>V3(0,0,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE).setY(.07),mod:()=>PSO.w(MOD),pd:()=>PSO.w(PDB.g.parent),ph:()=>PSO.w(PHB.g.parent),pol:()=>PSO.w(POL.P)};
+SON.trafo('red',()=>PSO.fue(),.045);{let T=S.Tb;SON.cada(dt=>{SON.pon('red',S.on?(S.h?1:.34):0,1,.06);const v=Math.abs(S.Tb-T)/Math.max(dt,.01);T=S.Tb;if(v<6&&Math.random()<dt*Math.min(.5,v*.32))SON.crujido(PSO.mod(),.8)})}
 function applyState(){electr();pant();D.A={};giros(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('Ta',15,25)&&n('N',1e13,3e13)&&n('Rc',.4,1.1)&&n('g',.9,1.1)&&n('ki',.95,1.05)&&n('km',.99,1.01)&&n('dT',-1,1)&&n('of',-1e-3,1e-3)&&n('dh',190,230)&&n('tau',150,210)))return;LAB={};for(const k of['Ta','N','Rc','g','ki','km','dT','of','dh','tau'])LAB[k]=+x[k];
@@ -64,7 +68,7 @@ for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FX(...FBO),'
 const HLG={ip:[KNI.B],pol:[POL.KB]};
 
 /* ================= las dos pantallas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas del módulo y del polímetro, de cerca',{cls:'lect fix'});PIN.el.append(fig(CAPM,MDD.dom()),fig(CAPP,POL.D.dom()));
+const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas del módulo y del polímetro, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAPM,MDD.dom()),fig(CAPP,POL.D.dom()));
 
 /* ================= portadores y corriente (vista añadida: en el laboratorio no se ve) ================= */
 // En el cristal, los portadores: electrones (puntos claros), que van hacia el extremo positivo, y huecos (aros anaranjados), hacia el negativo. Cuanto más caliente, más hay; como la corriente es la misma, avanzan más despacio. Por las pistas solo van electrones. Detrás, el calor del meandro; y por los cables negros, la corriente alterna de la fuente, que va y viene
@@ -94,4 +98,4 @@ mcSl(()=>({l:()=>'Corriente',n:'Corriente en la muestra',a:-1,b:1,s:.001,f:.002,
 mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>S.md,w:v=>setM(Math.round(v)),hl:'pol'}));
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
-const API={CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
+const API={fitDesk,SON,CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
