@@ -37,10 +37,10 @@ const ene=(a,b,X,Y,Me)=>{cin(a,b);const p=K_.K[0],q=K_.K[1],u=X-p[0],v=Y-q[0];re
 function nudos(X,Y,Me){let [a,b]=K_.a;const h=2e-4;for(let i=0;i<5;i++){const E=(p,q)=>ene(a+p*h,b+q*h,X,Y,Me),e0=E(0,0),e1=E(1,0),e2=E(-1,0),e3=E(0,1),e4=E(0,-1),g1=(e1-e2)/2,g2=(e3-e4)/2,h1=e1+e2-2*e0,h2=e3+e4-2*e0,m=(E(1,1)-E(1,-1)-E(-1,1)+E(-1,-1))/4,d=h1*h2-m*m;if(!(d>0))break;const da=(h2*g1-m*g2)/d*h,db=(h1*g2-m*g1)/d*h;a-=da;b-=db;if(Math.abs(da)+Math.abs(db)<1e-7)break}K_.a=[a,b];cin(a,b)}
 const reposo=Me=>{const k=Math.round(Me*1e6);let v=EQ_.get(k);if(v===undefined){if(EQ_.size>400)EQ_.clear();v=DG/2-LA*Math.sin(equil(Me)[0]);EQ_.set(k,v)}return v}; // separación de cada pesa del centro, en reposo
 const giro=(g,x,y,a)=>{g.position.set(x,y,0);g.rotation.z=a},EY_=V3(0,1,0),QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA_=V3();
-function wSync(){const X=reposo(D.Me),x=[-X+D.x[0],X+D.x[1]];nudos(x[0],x[1],D.Me);const [K,V]=[K_.K,K_.V];
- for(let i=0;i<2;i++){const k=K[i],th=Math.asin(cl((x[i]-k[0])/LC,-1,1));giro(HA[i].g,HX[i],YS,Math.atan2(k[0]-HX[i],-k[1]));giro(NU[i].g,k[0],YS+k[1],th*.5);giro(HB[i].g,k[0],YS+k[1],th);giro(ORO[i].g,k[0]+LB*Math.sin(th),YS+k[1]-LB*Math.cos(th),th);giro(HV[i].g,k[0],YS+k[1],Math.atan2(V[0]-k[0],k[1]-V[1]))}
+function wSync(){const X=reposo(D.Me),x=[-X+D.x[0],X+D.x[1]];nudos(x[0],x[1],D.Me);const [K,V]=[K_.K,K_.V],be=Math.acos(cl(((K[0][0]-V[0])*(K[1][0]-V[0])+(K[0][1]-V[1])*(K[1][1]-V[1]))/(LV*LV),-1,1))/2,ab=Math.atan2(K[0][0]+K[1][0]-2*V[0],K[0][1]+K[1][1]-2*V[1]),hb=RVP/Math.sin(be); // be: mitad del ángulo de la uve; ab: hacia dónde abre
+ for(let i=0;i<2;i++){const k=K[i],th=Math.asin(cl((x[i]-k[0])/LC,-1,1));giro(HA[i].g,HX[i],YS,Math.atan2(k[0]-HX[i],-k[1]));giro(NU[i].g,k[0],YS+k[1],th*.5);giro(HB[i].g,k[0],YS+k[1],th);giro(ORO[i].g,k[0]+LB*Math.sin(th),YS+k[1]-LB*Math.cos(th),th);giro(HV[i].g,k[0],YS+k[1],Math.atan2(V[0]-k[0],k[1]-V[1]));HV[i].g.scale.y=1-RVP/Math.tan(be)/LV}
  // el portapesas cuelga del hilo como otro péndulo, mucho más corto: se queda casi vertical
- giro(POR.g,V[0],YS+V[1]+VAP,V[0]*W1*W1/G9);
+ giro(POR.g,V[0]+hb*Math.sin(ab),YS+V[1]+hb*Math.cos(ab),V[0]*W1*W1/G9);
  for(let j=0;j<PES.length;j++){const p=PES[j],q=D.mo&&D.mo.j===j?(D.mo.s>0?D.mo.t:1-D.mo.t):D.pi.includes(j)?1:0;pone(p,j,q)}
  if(AUGON)augStep()}
 // q: 0, en la mesa; 1, en el portapesas; entre medias, por el aire hasta un lado de la varilla, hacia ella por la ranura y abajo

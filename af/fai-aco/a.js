@@ -24,8 +24,8 @@ const HA=[0,1].map(()=>cuer(GRU(),B=>B.add(tramoF(LA-.0012),HILM,MX(0,-.0012,0))
 const NU=[cuer(GRU(),B=>{B.add(nudoF(.00115),HILM,MX(0,0,0,.3,1.1));cabo(B,[[0,0,0],[-8,5,2],[-19,9,4],[-28,7,5],[-30,0,5],[-23,-9,5],[-10,-18,5],[3,-26,5],[11,-31,6]])}),cuer(GRU(),B=>{B.add(nudoF(.00115),HILM,MX(0,0,0,-.4,.2));cabo(B,[[0,0,0],[5,7,3],[9,16,4],[10,26,5],[8,33,5],[7,39,6]])})];
 // pesas de 50 g: el gancho de la primera se ve de lado y el de la segunda, de canto. Llevan el lazo del hilo, su nudo y el cabo
 const ORO=[-.12,1.42].map((y,i)=>cuer(GRU(),B=>{B.push(MX(0,0,0,0,y));pesaOro(B);B.pop();B.add(lazoF(PO5.w,.0036,1),HILM,MX(0,0,0,0,y+Math.PI/2)).add(nudoF(.00095),HILM,MX(0,.0036,0,.2,.9*i));cabo(B,i?[[0,3.6,0],[5,3.4,4],[13,-.5,7],[22,-2.5,9],[31,2,11]]:[[0,3.6,0],[6,3.0,3],[14,-1.5,5],[23,-3.0,7],[32,2.5,9]])}));
-// portapesas: el gancho, de canto. Donde se dobla el hilo, debajo del alambre, una bolita tapa la junta de las dos mitades
-const VAP=.0019,POR=cuer(GRU(),B=>{B.push(MX(0,0,0,0,1.42));portaF(B);B.pop();B.add(new THREE.SphereGeometry(HIR,8,6),HILM,MX(0,-VAP,0))});
+// portapesas: el gancho, de canto. El hilo pasa por debajo de su alambre y lo rodea: ese trozo curvo, de radio RVP, va con el portapesas y las dos mitades rectas acaban donde empieza (lo coloca wSync)
+const RVP=PP.a+HIR+.00004,POR=cuer(GRU(),B=>{B.push(MX(0,0,0,0,1.42));portaF(B);B.pop();const p=[];for(let i=0;i<=16;i++){const t=(-64+8*i)*DEG;p.push([RVP*Math.sin(t),-RVP*Math.cos(t),0])}B.add(hiloF(p,24),HILM)});
 /* ----- pesas de ranura: dos de 20 g y una de 10 g. Con el portapesas, de 10 g, dan 30, 40, 50 y 60 g ----- */
 // a: hacia dónde mira la ranura puesta en el portapesas (por ahí entra la varilla); la primera no se quita nunca; las otras dos esperan en la mesa
 const PES=[[20,2.45],[20,2.15],[10,2.75]].map(([m,a])=>Object.assign(cuer(GRU(),B=>pesaRan(B,m)),{m,a,h:gruF(m),s:V3(),sa:0}));

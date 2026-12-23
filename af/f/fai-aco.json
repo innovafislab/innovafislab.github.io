@@ -1,0 +1,49 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   "__app.D.pa=true;__app.wSync()",
+   0
+  ],
+  [
+   "en fase, al otro lado",
+   "__app.D.pa=false;__app.soltar(1);for(let i=0;i<220;i++)__app.paso(.01);__app.D.x=[-.02,-.02];__app.D.pa=true;__app.wSync()",
+   0
+  ],
+  [
+   "M = 60 g, en oposición",
+   "__app.D.pa=false;__app.setM(60);for(let i=0;i<500;i++)__app.paso(.01);__app.D.x=[.02,-.02];__app.wSync()",
+   0
+  ],
+  [
+   "M = 60 g, separados",
+   "__app.D.x=[-.02,.02];__app.wSync()",
+   0
+  ],
+  [
+   "una pesa por el aire",
+   "__app.D.x=[0,0];__app.D.e=0;__app.setM(50);for(let i=0;i<10;i++)__app.paso(.01);for(let i=0;i<300&&!(__app.D.mo&&__app.D.mo.t>.35);i++)__app.paso(.01);__app.D.pa=true",
+   0
+  ],
+  [
+   "M = 40 g",
+   "__app.D.pa=false;__app.setM(40);for(let i=0;i<600;i++)__app.paso(.01)",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a(17|18|22|24|26|28)",
+   "cuerpo@a(17|18|22|24|26|28)",
+   "los hilos se juntan en sus nudos"
+  ]
+ ],
+ "vistas": [],
+ "sujeto": [
+  [
+   "pesaRan@a31",
+   "pesa de ranura de camino entre la mesa y el portapesas"
+  ]
+ ]
+}

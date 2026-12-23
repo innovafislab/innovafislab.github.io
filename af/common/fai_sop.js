@@ -29,7 +29,7 @@ const G_BAS=(()=>{const P=[];for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.c
  G_ALB=placaR(redon([[-15,-7.2],[15,-7.2],[15,7.2],[-15,7.2]],1.8,3),.0060,.0012,[],2,.010).translate(0,0,-.0030);
 function baseF(par,x,z,a,mt,pq=.5){const B=new Body(par);B.g.position.set(x,0,z);B.g.rotation.y=-a;B.add(G_BAS,mt);for(let k=0;k<3;k++){const t=k*2*Math.PI/3;B.add(G_PEB,SPF.pie,MX(.0940*Math.cos(t),0,-.0940*Math.sin(t)))}
  // resalte alargado junto al agujero, y su tornillo de palomilla, que aprieta la varilla contra el lado contrario
- B.push(MX(0,0,0,0,-Math.PI/3));B.add(rbox(.0026,.0011,.0230,.0005,.006,2),mt,Mm(18.6,TP.y1+.35,0));B.push(mul(Mm(0,35.5,0),AXX));B.add(rosca(.0034,.0041,.0040,.0385,.00125,{n:22,q:5}),SPF.ala).add(cyl(.0034,.0030,.0390,.0004,18),SPF.ala).add(lathe([[0,.0372],[.0050,.0372],[.0054,.0400],[.0050,.0505],[0,.0512]],.0008,26),SPF.ala,MX(0,0,0,0,pq)).add(G_ALB,SPF.ala,MX(0,.0452,0,0,pq));B.pop().pop();
+ B.push(MX(0,0,0,0,-Math.PI/3));B.add(rbox(.0026,.0011,.0230,.0005,.006,2),mt,Mm(18.6,TP.y1+.35,0));B.push(mul(Mm(0,35.5,0),AXX));B.add(rosca(.0034,.0041,.0052,.0385,.00125,{n:22,q:5}),SPF.ala).add(cyl(.0034,.0043,.0390,.0004,18),SPF.ala).add(lathe([[0,.0372],[.0050,.0372],[.0054,.0400],[.0050,.0505],[0,.0512]],.0008,26),SPF.ala,MX(0,0,0,0,pq)).add(G_ALB,SPF.ala,MX(0,.0452,0,0,pq));B.pop().pop();
  return B}
 /* ----- varilla de acero de 12 mm; y1: altura de su extremo de arriba. El tornillo de la base la aparta del centro del agujero ----- */
 const G_VR={};const varillaF=(B,x,z,y1,y0=.0006)=>{const k=y1+'|'+y0;return B.add(G_VR[k]||(G_VR[k]=lathe([[0,y0],[.0054,y0],[.0060,y0+.0007],[.0060,y1-.0009],[.0051,y1],[0,y1]],.0003,40,{cell:.012})),SPF.var,MX(x,0,z))};
