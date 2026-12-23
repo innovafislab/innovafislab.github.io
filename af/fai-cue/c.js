@@ -22,12 +22,13 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={f:Math.round(f('f',FMN,FMX,20)*10)/10,a:Math.round(f('a',0,100,70)),dg:Math.round(f('dg',0,2,0))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.10,.26],T:[-.14,.34],P:[-.08,.22]};
+const VW={S:[-.10,.26],T:[-.70,.59],P:[-.08,.22]};
 function layout(){}
 const KEYS={dsp:{dbl:()=>[V3(GX,.052,GZ+.05),.30,0,.12]},gen:{dbl:()=>[V3(GX,.052,GZ+.05),.30,0,.12]},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},
  vib:{dbl:()=>[V3(D.x,.10,0),.36,-.1,.25]},pol:{dbl:()=>[V3(XP,.12,0),.34,-.1,.2]}};
 for(let i=0;i<3;i++){KEYS['b'+i]={tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');tag(BTB[3],'gen');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(VBO,'vib');tag(EJB,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pol');
 const HLG={amp:[KNB]};
+DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(X0+(XP-X0)*i/12,YC+y,0));return p}; // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones
 
 /* ================= la cuerda de cerca y el generador ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};

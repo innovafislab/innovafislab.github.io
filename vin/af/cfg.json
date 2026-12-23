@@ -957,5 +957,27 @@
    2580
   ],
   "corner": "TL"
+ },
+ "fai-cue": {
+  "file": "_fai-cue.html",
+  "lab": "fai",
+  "h4": "Modos normales de una cuerda tensa",
+  "name": "fai-modos-cuerda",
+  "view": [
+   -0.34,
+   0.3,
+   0.95,
+   -0.025,
+   0.088,
+   0.03
+  ],
+  "js": "__app.setA(80);__app.setF(__app.arm(4));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>"
  }
 }
