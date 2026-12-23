@@ -1,33 +1,68 @@
 /* ================= más ligero, más claro y siempre nítido: ajustes de las prácticas de Cuántica sobre el motor común ================= */
 // No cambia el código común: retoca, antes de que se compilen, los materiales y las funciones que el motor deja a la vista
-const CUM={mesa:null,seg:false};
-// 1. Grano y manchas de los materiales: se leen de una vez, en la cara que más mira hacia el punto (el motor lee las tres); donde cambia de cara, el relieve se apaga para que no se vea la junta
-const CUTRI='vec4 tri(vec3 p,vec3 n){vec3 w=abs(n);float a=max(w.x,max(w.y,w.z)),b=w.x+w.y+w.z-a-min(w.x,min(w.y,w.z));return mix(vec4(.5,.5,0.,.5),texture2D(tN,w.x>=a?p.zy:w.y>=a?p.xz:p.xy),smoothstep(.0,.09,a-b));}';
-function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.cul=true;const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=s=>{f(s);let t=s.fragmentShader;t=t.replace(/vec4 tri\(vec3 p,vec3 n\)\{[^}]*\}/,CUTRI);
-  // el reflejo del tablero, con cinco lecturas en vez de nueve
-  t=t.replace('for(int i=0;i<9;i++){float k=float(i)-4.;R+=textureLod(tRf,u+vec2((mod(float(i),2.)-.5)*.011,k*.0085),2.6+abs(k)*.22)*(.19-abs(k)*.0395);}','for(int i=0;i<5;i++){float k=(float(i)-2.)*1.9;R+=textureLod(tRf,u+vec2((mod(float(i),2.)-.5)*.011,k*.0085),2.9+abs(k)*.22)*(.306-abs(k)*.0560);}');
-  s.fragmentShader=t};m.customProgramCacheKey=()=>k.call(m)+'|cu';return m}
+const CUM={mesa:null,fon:null,ms:0,az:SCN.az??-.15,el:SCN.el??.085}; // az, el: hacia qué parte del laboratorio mira el fondo (vueltas)
+// 1. La película: cuánta luz es cada tono de la pantalla. Una sola curva, con el contraste y el color de un día claro, que da ya el valor que se pinta: es lo que más le costaba a la tarjeta en cada punto. cuT: de luz a pantalla; cuI: al revés
+const CUTO={A:3.17066,B:.77363,C:3.16581,D:.97226,E:.28478,O:.00787,sat:1.10},CUTG=(()=>{const f=v=>v.toFixed(5),q=CUTO;return 'vec3 cuT(vec3 c){c=max(mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,'+f(q.sat)+')-'+f(q.O)+',0.);return min(c*(c*'+f(q.A)+'+'+f(q.B)+')/(c*(c*'+f(q.C)+'+'+f(q.D)+')+'+f(q.E)+'),1.);}\n'+
+ 'vec3 cuI(vec3 v){v=clamp(v,0.,.985);vec3 a='+f(q.A)+'-v*'+f(q.C)+',b='+f(q.B)+'-v*'+f(q.D)+';return (sqrt(b*b+4.*a*v*'+f(q.E)+')-b)/(2.*a)+'+f(q.O)+'*step(.002,v);}\n'})();
+{const K=THREE.ShaderChunk,k='tonemapping_pars_fragment',a='vec3 CustomToneMapping( vec3 color ) { return color; }';if(!K[k].includes(a))console.warn('cua_motor: tono');K[k]=K[k].replace(a,CUTG+'vec3 CustomToneMapping(vec3 color){color=cuT(color);return mix(pow((color+.055)/1.055,vec3(2.4)),color/12.92,vec3(lessThan(color,vec3(.04045))));}');R3.toneMapping=THREE.CustomToneMapping;R3.toneMappingExposure=1}
+// 2. Los materiales, con las mismas cuentas de luz pero sin las que no se notan: el grano se lee de una vez, en la cara que más mira hacia el punto; el relieve, solo de cerca; los reflejos, en una pasada
+const CUV={no:new Set(),
+ cam(t,a,b,opc){const i=t.indexOf(a);if(i<0){if(!opc)CUV.no.add(a.slice(0,60));return t}return t.slice(0,i)+b+t.slice(i+a.length)},
+ entre(t,a,z,b){const i=t.indexOf(a),j=i<0?-1:t.indexOf(z,i);if(j<0)return t;return t.slice(0,i)+b+t.slice(j+z.length)}};
+const CUTRI='vec4 tri(vec3 p,vec3 n){vec3 w=abs(n);float a=max(w.x,max(w.y,w.z)),b=w.x+w.y+w.z-a-min(w.x,min(w.y,w.z));return mix(vec4(.5,.5,0.,.5),texture2D(tN,w.x>=a?p.zy:w.y>=a?p.xz:p.xy),smoothstep(.0,.09,a-b));}\n'+
+ 'vec3 cuB(vec3 N,vec3 dx,vec3 dy,float hx,float hy){vec3 r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(hx*r1+hy*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}';
+function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.cul=true;const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=s=>{f(s);let t=s.fragmentShader;const c=CUV.cam;
+  t=t.replace(/vec4 tri\(vec3 p,vec3 n\)\{[^}]*\}/,CUTRI);
+  t=c(t,'vec4 nA=tri(vOP*uGr.y,oN),nB=tri(vOP*uGr.y*.23+.37,oN);','vec4 nA,nB;{vec3 w=abs(oN);float a=max(w.x,max(w.y,w.z)),b=w.x+w.y+w.z-a-min(w.x,min(w.y,w.z)),k=smoothstep(.0,.09,a-b);vec2 q=(w.x>=a?vOP.zy:w.y>=a?vOP.xz:vOP.xy)*uGr.y;nA=mix(vec4(.5,.5,0.,.5),texture2D(tN,q),k);nB=mix(vec4(.5,.5,0.,.5),texture2D(tN,q*.23+.37),k);}',1);
+  t=c(t,'normal=bumpN(normal,-vViewPosition,(nA.r-.5)*uGr.x);','{float bh=(nA.r-.5)*uGr.x;vec3 bx=-dFdx(vViewPosition),by=-dFdy(vViewPosition);float hx=dFdx(bh),hy=dFdy(bh),bp=(dot(bx,bx)+dot(by,by))*uGr.y*uGr.y;if(bp<5.6e-4&&uGr.x>0.)normal=cuB(normal,bx,by,hx,hy);}',1);
+  t=CUV.entre(t,'{float wy=inverseTransformDirection(normal,viewMatrix).y,du=','metalnessFactor*=1.-du;}','');
+  if(CUBO&&!m.clearcoat){
+   t=c(t,'#include <lights_fragment_begin>','GeometricContext geometry;geometry.position=-vViewPosition;geometry.normal=normal;geometry.viewDir=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);vec3 iblIrradiance=vec3(0.),radiance=vec3(0.),clearcoatRadiance=vec3(0.),irradiance=vec3(0.);');
+   t=c(t,'radiance+=radi(geometry.viewDir,geometry.normal,material.specularRoughness);','vec3 cuR=(vec4(reflect(-geometry.viewDir,geometry.normal),0.)*viewMatrix).xyz;{float r=material.specularRoughness;radiance+=textureLod(tEC,mix(cuR,(vec4(geometry.normal,0.)*viewMatrix).xyz,r*r),clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}');
+   t=c(t,'float so=clamp(pow(nv+ao,exp2(-16.*material.specularRoughness-1.))-1.+ao,0.,1.);','float so;{float x=min(nv+ao,1.),e=exp2(-16.*material.specularRoughness-1.);so=clamp(x/(e*(1.-x)+x)-1.+ao,0.,1.);}');
+   t=c(t,'vec3 Rv=inverseTransformDirection(reflect(-geometry.viewDir,geometry.normal),viewMatrix);if(Rv.y<-.004&&vWP.y>-.002){','vec3 Rv=cuR;if(Rv.y<-.004&&vWP.y>-.002&&material.specularRoughness<.42){',1);
+   t=t.split('texture2D(tTA,q)').join('textureLod(tTA,q,0.)').split('texture2D(tTB,q)').join('textureLod(tTB,q,0.)').split('texture2D(tTB,lu)').join('textureLod(tTB,lu,0.)').split('texture2D(tPB,lu)').join('textureLod(tPB,lu,0.)');
+   t=c(t,'#include <lights_fragment_end>','{float nv=saturate(dot(geometry.normal,geometry.viewDir));vec4 r=material.specularRoughness*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(r.x*r.x,exp2(-9.28*nv))*r.x+r.y;vec2 AB=vec2(-1.04,1.04)*a+r.zw;vec3 S=material.specularColor*AB.x+AB.y;reflectedLight.indirectDiffuse+=iblIrradiance*.3183099*material.diffuseColor*(1.-S);reflectedLight.indirectSpecular+=radiance*S*(1.+material.specularColor*(1./(AB.x+AB.y)-1.));}')}
+  // el reflejo del tablero, con tres lecturas en vez de nueve
+  t=c(t,'for(int i=0;i<9;i++){float k=float(i)-4.;R+=textureLod(tRf,u+vec2((mod(float(i),2.)-.5)*.011,k*.0085),2.6+abs(k)*.22)*(.19-abs(k)*.0395);}','for(int i=0;i<3;i++){float k=float(i)-1.;R+=textureLod(tRf,u+vec2((abs(k)-.5)*.010,k*.0215),3.2+abs(k)*.35)*(.44-abs(k)*.16);}',1);
+  t=c(t,'vec3 c=pow(clamp(R.rgb/max(R.a,.001),0.,'+(SCN.rfx??1).toFixed(2)+'),vec3(2.2)),c4=c*c;c4*=c4;c*=1.03+.4*c4/(1.02-c);','vec3 c=cuI(R.rgb/max(R.a,.001));',1);
+  t=c(t,'#include <tonemapping_fragment>','');t=c(t,'#include <encodings_fragment>','gl_FragColor.rgb=cuT(gl_FragColor.rgb);');
+  s.fragmentShader=t};m.customProgramCacheKey=()=>k.call(m)+'|cu'+(m.userData.o&&m.userData.o.madera?'m':'');return m}
 for(const m of MATS)cuLigero(m);mat=(f=>function(...a){return cuLigero(f(...a))})(mat);
-// 2. La mesa: madera clara laminada, con su veta y su poro. BANCO ya existe; su material se compila más tarde
-{let q=null;BANCO.traverse(o=>{if(o.isMesh&&o.renderOrder===-1)q=o});if(q){CUM.mesa=q;const o=q.material.userData.o,i=o.frag.indexOf('{vec2 p=vWP.xz;');if(i>0)o.frag=o.frag.slice(0,i)+`
-{vec2 p=vWP.xz;vec4 g0=texture2D(tN,vec2(p.x*.42,p.y*1.9)+.13),g1=texture2D(tN,vec2(p.x*1.6+.4,p.y*17.)+g0.g*.05),g2=texture2D(tN,vec2(p.x*5.5+.2,p.y*96.));float px=fwidth(p.x)+fwidth(p.y),h=clamp((.0016/max(px,1e-6)-.4)/1.4,0.,1.),h1=clamp((.010/max(px,1e-6)-.5)/1.5,0.,1.);
+// 3. La mesa: madera clara laminada, con su veta y su poro. El dibujo se hace una vez, en una textura del tamaño de la mesa; de cerca se calcula en cada punto
+const CUMAD=`vec4 cuMad(vec2 p,vec2 a,vec2 b){vec4 g0=textureGrad(tN,vec2(p.x*.42,p.y*1.9)+.13,a*vec2(.42,1.9),b*vec2(.42,1.9)),g1=textureGrad(tN,vec2(p.x*1.6+.4,p.y*17.)+g0.g*.05,a*vec2(1.6,17.),b*vec2(1.6,17.)),g2=textureGrad(tN,vec2(p.x*5.5+.2,p.y*96.),a*vec2(5.5,96.),b*vec2(5.5,96.));float px=abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),h=clamp((.0016/max(px,1e-6)-.4)/1.4,0.,1.),h1=clamp((.010/max(px,1e-6)-.5)/1.5,0.,1.);
 float r=(p.y+(g0.g-.5)*.075+p.x*.018)*21.,q=fract(r),v=smoothstep(0.,.65,q)*(1.-smoothstep(.72,1.,q)),pr=smoothstep(.62,.86,g2.r)*h;v=mix(.45,v,h1);
-diffuseColor.rgb*=mix(vec3(1.075,1.07,1.05),vec3(.865,.80,.715),clamp(v*.50+(g1.r-.5)*.70*h1+(g0.g-.5)*.35,0.,1.))*(1.-.22*pr);roughnessFactor=clamp(roughnessFactor+(g0.g-.5)*.18+(v-.4)*.06+pr*.12,.26,.8);}`}}
-// 3. El fondo se pinta el último y solo donde se ve; los cantos lejanos de la mesa se funden con él
-FON.renderOrder=100;FON.material.depthTest=true;if(CUM.mesa){CUM.mesa.renderOrder=50;CUM.mesa.material.transparent=false;CUM.mesa.material.alphaToCoverage=true}
-uEN.uFb.value*=dk()?1.15:1.42;
-{const e=document.querySelector('.foto');if(e){e.style.backgroundImage='radial-gradient(ellipse 86% 90% at 50% 46%,rgba(30,20,10,0) 62%,rgba(30,20,10,.10) 100%)'}}
-// 4. Sin polvo gris encima de los aparatos
-setTimeout(()=>{for(const m of MATS){const u=m.userData.u;if(u&&u.uDs)u.uDs.value*=.45}},0);
-// 5. Nítido siempre: sin profundidad de campo y sin mezclar fotogramas cuando algo se mueve
+return vec4(mix(vec3(1.075,1.07,1.05),vec3(.865,.80,.715),clamp(v*.50+(g1.r-.5)*.70*h1+(g0.g-.5)*.35,0.,1.))*(1.-.22*pr),(g0.g-.5)*.18+(v-.4)*.06+pr*.12);}
+`;
+// BANCO ya existe; su material se compila más tarde
+{let q=null;BANCO.traverse(o=>{if(o.isMesh&&o.renderOrder===-1)q=o});if(q){CUM.mesa=q;const o=q.material.userData.o,i=o.frag.indexOf('{vec2 p=vWP.xz;'),W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,g=v=>v.toFixed(5);if(i>0){o.madera=1;
+ const w=Math.min(R3.capabilities.maxTextureSize,COARSE?1536:2560),rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false,anisotropy:ANI});
+ const pm=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 vU;uniform sampler2D tN;\n'+CUMAD+'void main(){vec2 p=vec2('+g(TBL.x0)+','+g(TBL.z0)+')+vU*vec2('+g(W)+','+g(D)+');vec4 c=cuMad(p,vec2('+g(W/w)+',0.),vec2(0.,'+g(W/w)+'));gl_FragColor=vec4(c.rgb/1.25,c.a+.5);}'}),z=new THREE.Scene(),pq=new THREE.Mesh(new THREE.PlaneGeometry(2,2),pm),old=R3.getRenderTarget();pq.frustumCulled=false;z.add(pq);R3.setRenderTarget(rt);R3.render(z,new THREE.Camera());R3.setRenderTarget(old);pm.dispose();pq.geometry.dispose();
+ q.material.userData.u.tMa={value:rt.texture};o.head=(o.head||'')+'uniform sampler2D tMa;\n'+CUMAD;
+ o.frag=o.frag.slice(0,i)+'{vec2 p=vWP.xz,a=dFdx(p),b=dFdy(p);float px=abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),k=smoothstep(.00105,.00070,px);vec4 q=texture2D(tMa,(p-vec2('+g(TBL.x0)+','+g(TBL.z0)+'))/vec2('+g(W)+','+g(D)+'));q=vec4(q.rgb*1.25,q.a-.5);if(k>0.)q=mix(q,cuMad(p,a,b),k);diffuseColor.rgb*=q.rgb;roughnessFactor=clamp(roughnessFactor+q.a,.26,.8);}'}
+ q.renderOrder=50;q.material.transparent=false}}
+// 4. El fondo se pinta el último y solo donde se ve. La fotografía se guarda ya como sale en la pantalla, en las seis caras de un cubo: una lectura por punto
+FON.renderOrder=100;FON.material.depthTest=true;uEN.uFb.value*=dk()?1.15:1.42;
+function cuFondo(){const N=COARSE?512:1024,F=FON.material,s=F.fragmentShader,i=s.indexOf('vec3 cub('),j=s.indexOf('void main()');if(i<0||CUM.fon)return;const rt=CUM.fon=new THREE.WebGLCubeRenderTarget(N,{format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:false,depthBuffer:false,stencilBuffer:false}),m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:Object.assign({X:{value:V3()},Y:{value:V3()},Z:{value:V3()}},uEN),vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform vec3 X,Y,Z;uniform sampler2D tBk;uniform float uFb;'+SKYG+s.slice(i,j)+'void main(){vec2 v=envU(normalize(Z+u.x*X+u.y*Y));v.x+='+(CUM.az).toFixed(4)+';v.y-='+(CUM.el).toFixed(4)+'*smoothstep(0.,.35,v.y)*(1.-smoothstep(.72,1.,v.y));gl_FragColor=vec4(cuT(cub(v)*uFb),1.);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),z=new THREE.Scene(),o=R3.getRenderTarget(),K=new THREE.Camera();q.frustumCulled=false;z.add(q);
+ const D=[[[0,0,-1],[0,-1,0],[1,0,0]],[[0,0,1],[0,-1,0],[-1,0,0]],[[1,0,0],[0,0,1],[0,1,0]],[[1,0,0],[0,0,-1],[0,-1,0]],[[1,0,0],[0,-1,0],[0,0,1]],[[-1,0,0],[0,-1,0],[0,0,-1]]];for(let f=0;f<6;f++){['X','Y','Z'].forEach((k,n)=>m.uniforms[k].value.set(...D[f][n]));R3.setRenderTarget(rt,f);R3.render(z,K)}R3.setRenderTarget(o);m.dispose();q.geometry.dispose();
+ FON.material=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{tFc:{value:rt.texture},uLn:uEN.uLn},vertexShader:F.vertexShader,fragmentShader:'varying vec3 vD;uniform samplerCube tFc;void main(){gl_FragColor=vec4(textureCube(tFc,vD).rgb,1.);}'})}
+fonMake=(f=>function(){f();cuFondo()})(fonMake);
+// 5. Nítido siempre: sin profundidad de campo, sin velos por encima, sin mezclar fotogramas cuando algo se mueve y con la misma resolución desde el principio hasta el final. Se elige una sola vez, al abrir, midiendo lo que tarda la tarjeta
+{const e=document.querySelector('.foto');if(e)e.style.display='none'}
 AFI.sinT=true;enfoca=(f=>function(){f();AFI.th=0})(enfoca);
+CUM.mide=()=>{const b=new Uint8Array(4),f=()=>{const t=performance.now();RF.v=0;drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};f();f();const t=CUM.ms=Math.min(f(),f(),f(),f());if(t>19){CAL_R=Math.max(.62,Math.sqrt(17/t));size()}invalidate()};
+{const h=setInterval(()=>{_ln=-1e9;if(!BAKE.done||document.hidden)return;clearInterval(h);if(!navigator.webdriver&&HQ)CUM.mide()},250)}
 // 6. Cuando solo cambia la lectura de una pantalla, no se rehace toda la imagen: se vuelve a poner la que había, ya afinada, y se redibuja nada más el trozo de cada pantalla
 // L: láminas (mallas) que han cambiado o pueden cambiar. Devuelve false si la imagen no estaba acabada: entonces hay que redibujarla entera
 CUM.v=[V3(),V3(),V3(),V3(),V3(),V3(),V3(),V3()];
-CUM.parche=L=>{if(!AFI.on||!AFI.ok||!AFI.pres||WIN||fly||mode||HL.on||window.__draw===false)return false;camSet();CAM.updateMatrixWorld();const W=box.clientWidth,H=box.clientHeight,pr=R3.getPixelRatio(),Z=[];
+CUM.parche=L=>{if(!AFI.on||!AFI.pres||WIN||fly||mode||HL.on||window.__draw===false)return false;
+ // si la imagen se está afinando todavía, se deja terminar y el trozo se pone al final
+ if(!AFI.ok){if(AFI.k<0)return false;CUM.pend=L;return true}
+ camSet();CAM.updateMatrixWorld();const W=box.clientWidth,H=box.clientHeight,pr=R3.getPixelRatio(),Z=[];
  for(const q of L){if(!q.visible)continue;const g=q.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ok=true;CUM.v.forEach((v,i)=>{v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(q.matrixWorld).project(CAM);if(v.z>1)ok=false;x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)});if(!ok)continue;
   const f=v=>Math.floor(v*pr)/pr,c=v=>Math.ceil(v*pr)/pr,X=f(cl((x0+1)/2*W-2,0,W)),Y=f(cl((1-y1)/2*H-2,0,H)),x=c(cl((x1+1)/2*W+2,0,W)),y=c(cl((1-y0)/2*H+2,0,H));if(x-X>1&&y-Y>1)Z.push({x:X,y:Y,w:x-X,h:y-Y})}
  AFI.pres(1);R3.setScissorTest(true);for(const z of Z){CAM.setViewOffset(W,H,z.x,z.y,z.w,z.h);drawView(CAM,z)}CAM.clearViewOffset();CAM.updateProjectionMatrix();R3.setScissorTest(false);R3.setViewport(0,0,W,H);R3.setScissor(0,0,W,H);insDraw();return true};
+CUM.pend=null;AFI.step=(f=>now=>{const r=f(now);if(AFI.ok&&CUM.pend){const L=CUM.pend;CUM.pend=null;CUM.parche(L)}return r})(AFI.step);
 // 7. Menos triángulos cuando se mira de lejos: de cada pieza se guardan, además de la completa, dos versiones en las que se juntan los vértices que caen en el mismo píxel. Usan los mismos vértices (y la misma luz ya calculada): solo cambia qué triángulos se dibujan
 const CULOD=[0,.00045,.00095],CUB=[];
 function cuJunta(g,e,I=g.index.array){const P=g.attributes.position,N=g.attributes.normal,n=P.count,C=new Map(),cl_=new Int32Array(n),X=[],K=v=>Math.round(v/e);
@@ -49,6 +84,8 @@ const _cs=new THREE.Vector3();
 function cuNivel(cam,q){const pr=R3.getPixelRatio(),or=cam.isOrthographicCamera,H=q?q.h:box.clientHeight,po=or?q.w*pr/(cam.right-cam.left):0,k=H*pr/(2*Math.tan(cam.fov*Math.PI/360)),vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
  for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<1.35)n=i;m.geometry.setDrawRange(L[n][0],L[n][1])}}
 drawView=(f=>function(cam,q,...a){if(!(CAM.view&&CAM.view.enabled))cuNivel(cam,q);return f(cam,q,...a)})(drawView);
+// el reflejo de la mesa, borroso y pequeño, se dibuja con la versión de menos triángulos
+reflejo=(f=>function(){const R=CUB.map(m=>{const r=m.geometry.drawRange,a=[r.start,r.count],L=m.userData.lod;m.geometry.setDrawRange(...L[L.length-1]);return a});f();CUB.forEach((m,i)=>m.geometry.setDrawRange(...R[i]))})(reflejo);
 // la mesa se rehace con las divisiones justas: el canto de goma y el mueble de debajo
 for(const b of BODIES.slice())if(b.g.parent===BANCO){const K=b.g.children.filter(q=>q.isMesh).map(q=>q.material),t=SCN.edge?SCN.edge.t:.030,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,st=SCN.edge?.075:.034,gm=K.find(m=>m.userData.o.id==='canto'),mb=K.find(m=>m.userData.o.id==='mueble');if(!gm||!mb)continue;BANCO.remove(b.g);BODIES.splice(BODIES.indexOf(b),1);
  const B=new Body(BANCO);B.push(MX((TBL.x0+TBL.x1)/2,0,(TBL.z0+TBL.z1)/2));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.09),gm);for(const s of[-1,1])B.add(new THREE.BoxGeometry(W-2*st,.62,.012,8,4,1).translate(0,-t-.31,s*(D/2-st)),mb).add(new THREE.BoxGeometry(.012,.62,D-2*st,1,4,6).translate(s*(W/2-st),-t-.31,0),mb);B.pop();B.done();B.g.traverse(q=>{q.userData.noFit=true})}
