@@ -1,16 +1,16 @@
 /* ================= aparatos de Electromagnetismo: lo común ================= */
 // Copiados de las fotos de las fichas, sin marcas y con los rótulos en español. Usa phy.js (cajas, mandos, espalda) y fino.js (tornillos)
 const ME={
- azm:mat('#1f3048',.52,.02,{grain:.000055,gs:.024,cloud:.14,scr:.30,wear:.35,wcol:'#6a7788'}),   // caja azul marino
- ala:mat('#b4b9b6',.50,0,{grain:.000040,gs:.026,cloud:.25,scr:.30}),                               // asas laterales, gris claro
- gri:mat('#8f999b',.52,0,{grain:.000036,gs:.024,cloud:.22,scr:.28}),                               // plástico gris de las bobinas
- grv:mat('#5c6a69',.52,0,{grain:.000040,gs:.024,cloud:.22,scr:.28}),                               // plástico gris verdoso
- bla:mat('#e9e8e2',.46,0,{grain:.000012,gs:.020,cloud:.2,scr:.12}),                                // cajas de conexiones, blancas
- neg:mat('#1a1b1d',.40,0,{grain:.000020,gs:.022,cloud:.2,scr:.22}),                                // mandos y pomos negros
- rj:mat('#a81d20',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),az:mat('#1d62ab',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
- am:mat('#e4bd16',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#222427',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8a4b',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
+ azm:mat('#2b4a7c',.52,.02,{grain:.000055,gs:.024,cloud:.14,scr:.30,wear:.35,wcol:'#7f93b4'}),   // caja azul
+ ala:mat('#c3c8c5',.50,0,{grain:.000040,gs:.026,cloud:.25,scr:.30}),                               // asas laterales, gris claro
+ gri:mat('#a4afb1',.52,0,{grain:.000036,gs:.024,cloud:.22,scr:.28}),                               // plástico gris de las bobinas
+ grv:mat('#71807e',.52,0,{grain:.000040,gs:.024,cloud:.22,scr:.28}),                               // plástico gris verdoso
+ bla:mat('#f1f0ea',.46,0,{grain:.000012,gs:.020,cloud:.2,scr:.12}),                                // cajas de conexiones, blancas
+ neg:mat('#26282b',.40,0,{grain:.000020,gs:.022,cloud:.2,scr:.22}),                                // mandos y pomos negros
+ rj:mat('#cf2226',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),az:mat('#1f6fcc',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
+ am:mat('#f4c814',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#2b2e32',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#35a058',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
  // cables de silicona: mate, con un brillo suave y desigual
- crj:mat('#a21e22',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b5aa0',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#d9b414',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#202225',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2b8046',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
+ crj:mat('#cb2327',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1d68c2',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#eec012',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#282b2f',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#319553',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
 const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve],s:[M.gry,mat('#8f9598',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})],n:[M.pla,M.cab]}; // s: el cable gris de una sonda; n: el negro de la red
 const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).transformDirection(m);
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada, como las de las fotos: el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
@@ -32,7 +32,7 @@ function cabC(A,Z,v,o={}){const r=o.r||CABR,P=q=>[q.x,q.y,q.z],k=o.k??.014,k2=o.
 function cabo(B,A,Z,v,o={}){const r=o.r||CABR,c=cabC(A,Z,v,o),L=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(L/.0034))),r,o.kr||10,false),o.mt||CLC[A.c||Z.c][1]);c.L=L;c.r=r;return c}
 /* ----- hembrilla de panel: aro de color con su tuerca, y el hueco metálico ----- */
 const G_HB=lathe([[.0068,0],[.0068,.0016],[.0060,.0026],[.0044,.0026],[.0040,.0020],[.0022,.0018],[.0022,-.0008]],.0004,24);
-const SKC={r:mat('#8f1613',.32,0,{cloud:.2,id:'skr'}),b:mat('#173c7c',.32,0,{cloud:.2,id:'skb'}),y:mat('#d8b21c',.34,0,{cloud:.2,id:'sky'}),k:mat('#17181a',.34,0,{cloud:.2,id:'skk'}),g:mat('#2d7a3f',.34,0,{cloud:.2,id:'skg'})};
+const SKC={r:mat('#b8201c',.32,0,{cloud:.2,id:'skr'}),b:mat('#1f57ad',.32,0,{cloud:.2,id:'skb'}),y:mat('#ecc51e',.34,0,{cloud:.2,id:'sky'}),k:mat('#242629',.34,0,{cloud:.2,id:'skk'}),g:mat('#2f924b',.34,0,{cloud:.2,id:'skg'})};
 const hemb=(B,m,c)=>B.add(G_HB,SKC[c],mul(m,AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(m,AZ));
 /* ----- caja de sobremesa azul marino, con el frente marfil hundido en su marco, peine de ventilación arriba y asas grises a los lados -----
    Origen: borde de abajo del frente, en el centro; z = 0 es la cara del panel */

@@ -67,7 +67,7 @@
   "corner": "BR"
  },
  "carga-condensador": {
-  "file": "_emo-carga-condensador.html",
+  "file": "app-emo-carga-condensador.html",
   "h4": "Curva de carga de un condensador",
   "name": "emo-carga-condensador",
   "lab": "electromagnetismo",

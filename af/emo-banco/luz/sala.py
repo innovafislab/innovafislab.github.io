@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# sala.py <salida.esc>: la sala del laboratorio, con triángulos: luminosa, paredes blancas, ventanales a la izquierda, una claraboya (por ella entra el sol que da en la mesa), bancos de madera clara y armarios.
+# sala.py <salida.esc>: la sala del laboratorio, con triángulos: muy luminosa, paredes y techo blancos, ventanales a la izquierda y detrás de quien mira, una claraboya (por ella entra el sol que da en la mesa), bancos de madera clara y armarios.
 # El origen es el centro del tablero de nuestra mesa (suelo a −0,92 m); +z, hacia quien mira; el fondo de las simulaciones es −z
 import numpy as np, sys
 R=np.random.default_rng(7);T=[];A=[];E=[];S=[]
@@ -10,14 +10,14 @@ def caja(x0,x1,y0,y1,z0,z1,col,emi=(0,0,0),esp=0,giro=0,cx=None,cz=None):
     if giro:
         cx=(x0+x1)/2 if cx is None else cx;cz=(z0+z1)/2 if cz is None else cz;c,s=np.cos(giro),np.sin(giro);P=[(cx+(x-cx)*c+(z-cz)*s,y,cz-(x-cx)*s+(z-cz)*c) for x,y,z in P]
     for f in((0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)):quad(*[P[i] for i in f],col,emi,esp)
-PAR=(.87,.84,.77);TEC=(.90,.89,.86);SUE=(.63,.50,.36);MAD=(.72,.52,.31);MAC=(.80,.63,.42);BLA=(.87,.86,.82);MET=(.42,.43,.44);NEG=(.05,.05,.055)
+PAR=(.94,.93,.90);TEC=(.95,.95,.94);SUE=(.78,.71,.60);MAD=(.80,.62,.40);MAC=(.88,.77,.60);BLA=(.94,.94,.92);MET=(.42,.43,.44);NEG=(.05,.05,.055)
 X0,X1,Y0,Y1,Z0,Z1=-4.2,4.4,-.92,2.1,-4.6,3.6
 # suelo, algo brillante; techo con claraboya; paredes
 quad((X0,Y0,Z0),(X1,Y0,Z0),(X1,Y0,Z1),(X0,Y0,Z1),SUE,esp=.045)
 cx0,cx1,cz0,cz1=-2.15,-.95,1.35,2.65
 for a,b,c,d in((X0,cx0,Z0,Z1),(cx1,X1,Z0,Z1),(cx0,cx1,Z0,cz0),(cx0,cx1,cz1,Z1)):quad((a,Y1,c),(b,Y1,c),(b,Y1,d),(a,Y1,d),TEC)
 for a,b,c,d in((cx0,cx0,cz0,cz1),(cx1,cx1,cz0,cz1),(cx0,cx1,cz0,cz0),(cx0,cx1,cz1,cz1)):quad((a,Y1,c),(b,Y1,d),(b,Y1+.25,d),(a,Y1+.25,c),TEC)
-quad((X0,Y0,Z0),(X1,Y0,Z0),(X1,Y1,Z0),(X0,Y1,Z0),PAR);quad((X0,Y0,Z1),(X1,Y0,Z1),(X1,Y1,Z1),(X0,Y1,Z1),PAR);quad((X1,Y0,Z0),(X1,Y0,Z1),(X1,Y1,Z1),(X1,Y1,Z0),(.80,.80,.76))
+quad((X0,Y0,Z0),(X1,Y0,Z0),(X1,Y1,Z0),(X0,Y1,Z0),PAR);quad((X1,Y0,Z0),(X1,Y0,Z1),(X1,Y1,Z1),(X1,Y1,Z0),(.92,.92,.90))
 V=[(-4.1,-2.35),(-1.95,-.25),(.15,1.85),(2.2,3.4)];y0,y1=-.02,1.90
 quad((X0,Y0,Z0),(X0,Y0,Z1),(X0,y0,Z1),(X0,y0,Z0),PAR);quad((X0,y1,Z0),(X0,y1,Z1),(X0,Y1,Z1),(X0,Y1,Z0),PAR)
 bz=[Z0]+[v for q in V for v in q]+[Z1]
@@ -28,8 +28,15 @@ for a,b in V:
     caja(X0,X0+.22,y0-.05,y0,a-.05,b+.05,BLA)
     caja(X0+.03,X0+.12,-.80,-.18,a+.2,b-.2,BLA)  # radiador
 # paneles de luz del techo
-for x in(-1.4,1.6):
-    for z in(-3.2,-.9):caja(x-.6,x+.6,Y1-.04,Y1-.01,z-.15,z+.15,(.9,.9,.9),(7.5,7.1,6.4))
+for x in(-2.9,-.6,1.7,3.6):
+    for z in(-3.4,-1.2,.9):caja(x-.6,x+.6,Y1-.04,Y1-.01,z-.15,z+.15,(.9,.9,.9),(6.4,6.2,5.8))
+W=[(-3.9,-2.2),(-1.8,-.1),(.3,2.0),(2.4,4.1)];wy0,wy1=.06,1.92
+quad((X0,Y0,Z1),(X1,Y0,Z1),(X1,wy0,Z1),(X0,wy0,Z1),PAR);quad((X0,wy1,Z1),(X1,wy1,Z1),(X1,Y1,Z1),(X0,Y1,Z1),PAR)
+bx=[X0]+[v for q in W for v in q]+[X1]
+for i in range(0,len(bx),2):quad((bx[i],wy0,Z1),(bx[i+1],wy0,Z1),(bx[i+1],wy1,Z1),(bx[i],wy1,Z1),PAR)
+for a,b in W:
+    for x in(a,(a+b)/2-.03,b-.06):caja(x,x+.06,wy0,wy1,Z1-.03,Z1+.10,BLA)
+    for y in(wy0,1.30,wy1-.06):caja(a,b,y,y+.06,Z1-.03,Z1+.10,BLA)
 def aparato(x,z,w,h,d,col,fr=None,y=0):
     caja(x-w/2,x+w/2,y,y+h,z-d/2,z+d/2,col)
     if fr:caja(x-w/2+.012,x+w/2-.012,y+.014,y+h-.012,z+d/2,z+d/2+.002,fr)
@@ -79,7 +86,7 @@ def planta(x,y,z,r):
         d=R.normal(size=3);d/=np.linalg.norm(d);d[1]=abs(d[1]);p=np.array([x,y+r*.8,z])+d*r*R.uniform(.35,1.0)*np.array([1,1.35,1]);u=R.normal(size=3)*r*.13;v=R.normal(size=3)*r*.13;g=R.uniform(.7,1.3);tri(p,p+u,p+v,(.10*g,.33*g,.07*g))
 planta(-3.98,-.02,-2.15,.24);planta(-3.98,-.02,-.02,.20);planta(-3.6,-.92,-3.9,.62);planta(3.75,0,-4.35,.22)
 # detrás de quien mira: otro banco y una pizarra oscura
-banco(-2.8,2.9,2.55,3.3);caja(-1.8,2.0,.30,1.45,Z1-.03,Z1,(.58,.59,.60));caja(-1.76,1.96,.34,1.41,Z1-.034,Z1-.03,(.90,.90,.88));caja(-2.8,-2.4,0,.5,2.8,3.1,AZ);aparato(1.9,2.9,.3,.2,.24,(.80,.78,.70))
+banco(-2.8,2.9,2.55,3.3);caja(-2.8,-2.4,0,.5,2.8,3.1,AZ);aparato(1.9,2.9,.3,.2,.24,(.80,.78,.70))
 n=len(T)
 with open(sys.argv[1],'wb') as f:
     f.write(np.int32(n).tobytes());f.write(np.float32(T).tobytes());f.write(np.float32(A).tobytes());f.write(np.float32(E).tobytes());f.write(np.float32(S).tobytes());f.write(np.zeros(n,np.uint8).tobytes())

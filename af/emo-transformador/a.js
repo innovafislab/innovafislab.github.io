@@ -18,7 +18,7 @@ const SRC=apa('src'),FUM=cajaM(0,0,0,.10);{const B=SRC.B=new Cuerpo(SRC.g),{W,H,
  SRC.pon=(i,sal)=>{g.rotation.z=-tomA(i)*DEG;p.position.z=sal?.0034:0};SRC.N=()=>rumbo(mul(SRC.W,FUM),0,0,1);SRC.ang=pt=>{const m=mul(SRC.W,FUM,Q(...sel)),I=new THREE.Matrix4();if(I.invert)I.copy(m).invert();else I.getInverse(m);const q=pt.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]}}
 /* ----- reóstato y polímetros ----- */
 const RHE=reostato({k:'rhe',R:10,I:'5,7 A',n:120,cl:{w:['r',10],e:['r',-60]}});
-const A1=polimetro({k:'a1',pos:'ACA10',cl:{'10A':['r',-100],COM:['r',-70]}}),A2=polimetro({k:'a2',pos:'ACA10',quita:1,cl:{'10A':['g',-100],COM:['g',-80]}}),VM=polimetro({k:'vm',pos:'ACV20',cl:{V:['y',-80],COM:['k',-100]}});
+const A1=polimetro({k:'a1',col:'am',pos:'ACA10',cl:{'10A':['r',-100],COM:['r',-70]}}),A2=polimetro({k:'a2',col:'ve',pos:'ACA10',quita:1,cl:{'10A':['g',-100],COM:['g',-80]}}),VM=polimetro({k:'vm',col:'az',pos:'ACV20',cl:{V:['y',-80],COM:['k',-100]}});
 /* ----- núcleo con las dos bobinas ----- */
 const NUC=apa('nuc'),YC1=NU.bh+NU.ch,YYU=YC1+.0012;{const B=NUC.B=new Cuerpo(NUC.g);nucleoU(B,YYU-.0001);bobT(B,-NU.ex,NU.bh+.0001,1);bobT(B,NU.ex,NU.bh+.0001,2);yugo(B,YYU);mordY(B,YYU+NU.a);B.done()}
 // clavijas de cada bobina: dos en la toma elegida y dos en el cero, enchufadas una en otra. ta, tb: las de la toma; ba, bb: las del cero

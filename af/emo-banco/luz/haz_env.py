@@ -11,13 +11,13 @@ clar=(D@K>np.cos(.36))&(lum>2.2)          # el lucernario
 print('lucernario: %.3f sr'%dO[clar].sum(),'radiancia',b[clar].mean(0))
 A=b.copy();cer=cv2.dilate(clar.astype(np.uint8),np.ones((9,9)))>0;ring=cer&~clar;A[cer]=b[ring].mean(0)*0+np.median(b[ring],0) # la luz de alrededor, sin él
 E=(A*np.maximum(D[...,1],0)[...,None]*dO[...,None]).sum((0,1));print('luz horizontal sin el lucernario',E)
-# escala y balance de blancos: la mesa recibe en total pi; de ella, FA del ambiente y el resto de la luz principal
-FA=.47;key=np.array([1.0,.985,.950]);key/=key@[.2126,.7152,.0722]
-s=np.pi*FA/(E@[.2126,.7152,.0722]);amb=E*s
-wb=np.array([.985,1.0,1.03])  # el ambiente, algo más frío que la luz principal
-A*=s*wb;b2=b*s*wb;amb=amb*wb;kc=key*np.pi*(1-FA)/K[1]
+# escala y balance de blancos: la mesa recibe en total TT·pi; de ella, FA del ambiente y el resto de la luz principal: cuanto mayor es FA, más suaves son las sombras
+FA,TT=.68,1.10;key=np.array([1.0,.985,.950]);key/=key@[.2126,.7152,.0722]
+s=np.pi*TT*FA/(E@[.2126,.7152,.0722]);amb=E*s
+wb=np.array([1.012,1.0,.980])/(E/(E@[.2126,.7152,.0722]))  # el ambiente, casi neutro y un punto cálido
+A*=s*wb;b2=b*s*wb;amb=amb*wb;kc=key*np.pi*TT*(1-FA)/K[1]
 print('ambiente',amb,'principal (perpendicular)',kc,'total',amb+kc*K[1])
-L=kc.mean()/dO[clar].sum();b2[clar]=b2[clar]/b2[clar].mean(0)*min(L,26)*key;print('radiancia del lucernario en los reflejos',b2[clar].mean(0))
+L=kc.mean()/dO[clar].sum();b2[clar]=b2[clar]/b2[clar].mean(0)*min(L,18)*key;print('radiancia del lucernario en los reflejos',b2[clar].mean(0))
 def grupos(N,seed=3):  # k-medias en la esfera, con más grupos donde hay más luz
     m=(D[...,1]>-.02);P=D[m];w=(A[m]@[.2126,.7152,.0722]);w=(w/w.mean())**.62*dO[m];R=np.random.default_rng(seed);i=np.arange(N);y=1-(i+.5)/N;r=np.sqrt(1-y*y);f=i*2.399963;C=np.stack([r*np.cos(f),y,r*np.sin(f)],-1)
     for k in range(40):
@@ -32,3 +32,6 @@ js="""/* ================= el laboratorio: reflejos, fondo y luz ===============
 const ENVD=%s;
 """%json.dumps({'K':KM,'M':M,'key':[round(float(v),4) for v in kc],'g':g,'m':m,'img':'data:image/webp;base64,'+base64.b64encode(buf).decode()},separators=(',',':'))
 open('../../common/emo_env.js','w',encoding='utf8').write(js);print(len(js),'bytes',len(g),len(m))
+G=np.array(g);
+for nm,N in dict(arriba=(0,1,0),frente=(0,0,1),inclinada=(0,.68,.73),izquierda=(-1,0,0),derecha=(1,0,0),atras=(0,0,-1)).items():
+    N=np.array(N,float);N/=np.linalg.norm(N);a=(np.maximum(G[:,:3]@N,0)[:,None]*G[:,3:6]).sum(0);k=kc*max(N@K,0);print('%-10s ambiente %.2f principal %.2f: al sol, %.2f veces la sombra'%(nm,a.mean(),k.mean(),(a.mean()+k.mean())/a.mean()))

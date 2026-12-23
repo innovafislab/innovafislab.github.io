@@ -2,6 +2,8 @@
 // Lo que cambia respecto a core.js. La resolución se elige una sola vez, al abrir, midiendo lo que tarda la tarjeta gráfica, y ya no cambia
 const RIT={r:0,ti:-1e9,ok:false};
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const p=window.devicePixelRatio||1,m=Math.min(p,COARSE?2.5:2,Math.sqrt((COARSE?1.9e6:2.8e6)/(w*h))),r=Math.max(Math.min(1,p),m*(RIT.r||1));if(R3.getPixelRatio()!==r)R3.setPixelRatio(r);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
+// la escena aparece cuando ya tiene su luz: así no se ve cambiar al abrir
+if(HQ&&!navigator.webdriver){cv.style.opacity=0;const t0=performance.now(),f=()=>{if(BAKE.done&&!uL.uMx.value||performance.now()-t0>2600){cv.style.transition='opacity .28s';cv.style.opacity=1}else setTimeout(f,40)};setTimeout(f,40)}
 function mideTarjeta(){if(RIT.ok)return;RIT.ok=true;if(navigator.webdriver)return;const b=new Uint8Array(4),f=()=>{const t=performance.now();drawView(CAM,null);GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);return performance.now()-t};f();const t=Math.min(f(),f(),f());RIT.t=t;if(t>24){RIT.r=Math.max(.66,Math.sqrt(20/t));size()}}
 for(const k of['pointerdown','wheel','keydown','input','touchmove'])addEventListener(k,()=>{RIT.ti=performance.now()},{capture:true,passive:true});
 ray.layers.enable(1);function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(!q.userData.nop)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}

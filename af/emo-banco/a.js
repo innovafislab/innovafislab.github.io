@@ -1,5 +1,8 @@
-const SRC=fuente12({k:'src',cl:{p:['r',-118],n:['b',-100]}}),SWB=conmu('sw',{cl:{a:['a','r',110],b:['b','b',70],c:['c','r',-60]}}),CR_=cajaN('cr',{pon(B){const y=CN6.h;resE(B,MX(-.0250,y,-.0390,0,-Math.PI/2));resE(B,MX(.0250,y,-.0390,0,-Math.PI/2));resE(B,MX(.0655,y,0));resE(B,MX(.0250,y,.0390,0,-Math.PI/2))},cl:{i:[0,-1,-1,0,'r',-150],t:[1,-1,1,1,'r',-60]}}),CC_=cajaN('cc',{pon(B){capE(B,MX(-.0345,CN6.h,0))}}),BOT=caja32('bot',{}),CRO=cronometro('cro'),A1=polimetro({k:'a1',pos:'DCA20µ',cl:{mA:['r',-110],COM:['b',-70]}});
-const PU_=[0,1].map(i=>{const O=apa('pu');O.B=new Cuerpo(O.g);puente(O.B,MX(0,0,0));O.B.done();return O});
-SRC.sit(-.205,-.085,.12);BOT.sit(-.01,-.130,0);CC_.sit(.150,-.125,0);SWB.sit(-.165,.040,.0);CR_.sit(-.015,.045,0);A1.sit(.125,.115,-.05);CRO.sit(.215,.050,-.15);
-PU_[0].g.position.set(-.01,B32.h+.0004+.0,.051-.130);PU_[1].g.position.set(.075,.0055,-.060);PU_[1].g.rotation.set(Math.PI/2,0,.3);for(const p of PU_){p.g.updateMatrixWorld(true);p.W.copy(p.g.matrixWorld)}
+const HEL=helmholtz('hel',{cl:{i1:['r',-112],i2:['b',-68],d1:['r',-112],d2:['r',-68]}}),BAL=balanza('tor',{cl:{a:['r',-90],b:['b',-90]},tri:-1.05});
+const SRC=fuente({k:'src',cl:{p:['r',-118],n:['b',-78]}}),STT=fuenteT({k:'stt',cl:{p:['r',-118],n:['b',-78]}}),A1=polimetro({k:'a1',pos:'DCA10',cl:{'10A':['r',-168],COM:['r',-12]}}),A2=polimetro({k:'a2',pos:'DCA10',cl:{'10A':['r',-168],COM:['r',-12]}});
+const ES_=ESP.map((_,i)=>espiraE('es'+i,i));
+const AC=.96,ZC=-.02;HEL.sit(0,ZC,AC);BAL.sit(0,ZC,AC-Math.PI/2);SRC.sit(-.375,-.10,.2);STT.sit(.42,-.06,-.22);A1.sit(-.30,.16,.06);A2.sit(.37,.15,-.1);
+const pon_=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
+pon_(ES_[0],mul(BAL.W,MX(0,TB.yh,0,0,Math.PI/2+1.2)));BAL.orienta(1.2);
+[[.10,.30],[.145,.285],[.19,.27],[.225,.25]].forEach(([x,z],j)=>pon_(ES_[j+1],ES_[j+1].pie(x,z,.6)));
 const HZ=haz(SC,{A:['r']});
