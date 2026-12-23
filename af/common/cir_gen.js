@@ -4,8 +4,8 @@
 const GD={W:194,H:69,D:.178,y0:.0038,zp:-.0021,L:[32.4,14.6,82,51.8],PW:[17.4,19.4],K:[165.6,42.2],sk:[49.6,41.5,33.2,24.9,16.6],ch:[[116.6,14.2],[141.4,14.2],[166.8,14.2]],
  B:[['onda',113.2,49.8,'ONDA'],['mod',125.2,49.8,'MOD'],['sis',137.2,49.8,'SIS'],['med',113.2,41,'MED'],['izq',125.2,41,''],['der',137.2,41,''],['ok',113.2,32.2,'OK'],['c0',125.2,32.2,'CH1'],['c1',137.2,32.2,'CH2']]};
 const gdCa=mat('#cbc7bd',.47,0,{grain:.000030,gs:.026,cloud:.22,scr:.20,id:'gdc'}),gdPa=mat('#dcd8ce',.44,0,{grain:.000010,gs:.02,cloud:.15,scr:.12,id:'gdp'}),gdMa=mat('#c9c6bf',.40,0,{grain:.000010,gs:.02,cloud:.2,scr:.16,id:'gdm'}),gdTe=mat('#8b8a88',.55,0,{grain:.000014,gs:.02,cloud:.2,id:'gdt'}),
- gdKe=mat('#c6d0d6',.42,0,{cloud:.15,id:'gdk',frag:'totalEmissiveRadiance+=vec3(.012,.020,.026);'}),gdAz=mat('#2a6595',.5,0,{cloud:.12,id:'gda'}),gdCe=mat('#86b9cf',.5,0,{cloud:.12,id:'gde'}),gdAm=mat('#d0bf55',.5,0,{cloud:.12,id:'gdy'}),gdGr=mat('#a3a39f',.5,0,{cloud:.12,id:'gdg'}),gdLe=mat('#50d060',.3,0,{id:'gdl',frag:'totalEmissiveRadiance+=vec3(.10,.95,.16);'}),
- gdBo=mat('#0e1420',.22,0,{id:'gdb'}),gdLu=mat('#4d8dff',.3,0,{id:'gdu',frag:'totalEmissiveRadiance+=vec3(.10,.34,1.25);'});
+ gdKe=mat('#c6d0d6',.42,0,{cloud:.15,id:'gdk',em:[.012,.020,.026],frag:' '}),gdAz=mat('#2a6595',.5,0,{cloud:.12,id:'gda'}),gdCe=mat('#86b9cf',.5,0,{cloud:.12,id:'gde'}),gdAm=mat('#d0bf55',.5,0,{cloud:.12,id:'gdy'}),gdGr=mat('#a3a39f',.5,0,{cloud:.12,id:'gdg'}),gdLe=mat('#50d060',.3,0,{id:'gdl',em:[.10,.95,.16],frag:' '}),
+ gdBo=mat('#0e1420',.22,0,{id:'gdb'}),gdLu=mat('#4d8dff',.3,0,{id:'gdu',em:[.10,.34,1.25],frag:' '});
 const gdImp=x=>{const Y=v=>69-v,T=(t,a,b,h,al,w)=>ciTx(x,t,a,Y(b)+h*.36,h,al,w),L=(P,c)=>ciPo(x,P.map(p=>[p[0],Y(p[1])]),c);x.textBaseline='alphabetic';
  // etiqueta celeste
  x.fillStyle='#5f9fb4';x.beginPath();x.moveTo(8.6,Y(60.6));x.lineTo(19,Y(60.6));x.bezierCurveTo(26.5,Y(60.6),27.4,Y(56),27.6,Y(50));x.lineTo(28.2,Y(29.4));x.bezierCurveTo(24,Y(33.6),16,Y(33.2),7.6,Y(33.2));x.closePath();x.fill();x.fillStyle='#22323a';T('GENERADOR',17.6,52.4,2.75,'center',800);T('de señales',17.6,47.9,2.6,'center',500);T('15 MHz',21.6,41.4,2.7,'center',600);
@@ -22,7 +22,7 @@ const gdImp=x=>{const Y=v=>69-v,T=(t,a,b,h,al,w)=>ciTx(x,t,a,Y(b)+h*.36,h,al,w),
 // tecla de menú: rectangular, con punta hacia la pantalla
 const gdPen=()=>ciC([[-5.4,0,.8],[-2.6,-3.1,.8],[5.4,-3.1,.9],[5.4,3.1,.9],[-2.6,3.1,.8]],.02,3);
 /* ----- el aparato. o: k, clave; trazo(x, w, h, estado): dibuja su pantalla ----- */
-function genDDS(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,y0,zp,L:LC}=GD,X=v=>v/1000,F0=O.F0=MX(-.097,y0,0),Q=(x,y,z=zp)=>MX(X(x),X(y),z);B.push(F0);
+function genDDS(o){const O=apa(o.k),B=O.B=new Pieza(O.g),{W,H,D,y0,zp,L:LC}=GD,X=v=>v/1000,F0=O.F0=MX(-.097,y0,0),Q=(x,y,z=zp)=>MX(X(x),X(y),z);B.push(F0);
  const CF=ciC([[4.5,0,7],[189.5,0,7],[194,27,46],[190.5,69,7],[3.5,69,7],[0,27,46]],.012,6),PL=ciR(7.2,6,186.2,62,3.2,.012,5),LW=ciE(28.6,10.8,85.6,55.4,2.2,4,[8,6]);
  // marco del frente, con el panel hundido en dos escalones y el hueco de la pantalla
  ciX(B,gdCa,undefined,CF,{r:.0024,z1:-.0170,n:5,s:.0050,H:[{C:PL,r:.0009,z1:zp-.0004}]});B.add(ciP(ciR(8.4,7.2,185,60.8,2.6,.012,4),.0003,zp+.0007,zp-.0002,true,2),gdCa);{const C=ciR(7.2,6,186.2,62,3.2,.02,5);B.add(ciF(C,0,[[ciR(8.4,7.2,185,60.8,2.6,.02,4),.0003]],zp+.0007,.02),gdCa)}
@@ -46,6 +46,7 @@ function genDDS(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,y0,zp,L:LC}=GD,
   // clavija de alimentación
   const e=q(91,17.4,.0016);B.add(lathe([[0,0],[.0048,0],[.0048,.0190],[.0040,.0210],[.0026,.0300],[0,.0300]],.0006,24),M.pla,mul(e,AZ));O.red=()=>O.sal({p:hacia(mul(F0,e),0,0,.0290),d:rumbo(mul(F0,e),0,0,1),m:mul(F0,e),c:'n'})}
  B.pop();
+ if(o.mas)o.mas(B,O);
  // calcomanía del frente y rótulos de las teclas, a su altura
  {const T=ciTex(194,69,COARSE?7:12,gdImp);B.add(ciQ([[7.4,6.2,186,61.8,zp+.00020],...GD.B.map(([,x,y])=>[x-4.2,y-3.1,x+4.2,y+3.1,zp+.00216])],194,69,0,0),ciCal(T,'gdA'),F0)}
  // la pantalla
