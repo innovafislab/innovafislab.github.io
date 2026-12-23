@@ -190,7 +190,8 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 /* entre una ventanita y otra se puede coger lo que hay detrás */
 .pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto}
 /* ventanitas de lectura: abajo en fila, o a la izquierda o a la derecha en columna */
-.pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}</style>
+.pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}
+@media (min-width:821px) and (min-height:521px){.mctl.bi{left:10px;right:auto}}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end}#pinL canvas{height:84px!important;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL canvas{border-color:#27313c}
 @media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL canvas{height:54px!important}#pinL figcaption{font-size:11.5px!important}}
 @media (min-width:1500px) and (min-height:800px){#pinL canvas{height:96px!important}}</style>
@@ -220,7 +221,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <p><i>U</i><sub>0</sub> se lee en el polímetro «Tensión U», en tensión continua. Su error es una unidad de la última cifra: 0,001&nbsp;V en el alcance de 2&nbsp;V.</p>
 <p>Si un polímetro enseña solo un 1 a la izquierda, la lectura no cabe en su alcance. En «Salida» se arregla subiendo <i>U</i>.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. En la escena también puedes tocar un filtro para ponerlo, tocar el pomo negro de la célula para taparla, arrastrar el cursor del reóstato y girar los mandos de los aparatos. El botón naranja enseña la luz, los electrones que salen del cátodo y la corriente de los cables.</p>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. En la escena también puedes tocar un filtro para ponerlo, tocar la pletina negra de la célula para taparla, arrastrar el cursor del reóstato y girar los mandos de los aparatos. El botón naranja enseña la luz, los electrones que salen del cátodo y la corriente de los cables.</p>
 <p class="note">Gemelo de la práctica: corriente de la célula calculada con el espectro de la lámpara, la banda de cada filtro y la ley de Fowler; el ánodo emite una pequeña corriente inversa, y el amplificador tiene ruido y deriva · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -1097,7 +1098,7 @@ GOL.L.push(k=>SON.mesa(k));
 /* ================= aparatos que comparten las prácticas de Física Cuántica ================= */
 // Copiados de las fotos de las fichas y de las del fabricante, a su tamaño, sin marcas y con los rótulos en español. En todos, el origen es el borde de abajo del frente, en el centro, y el eje z sale hacia quien mira
 const CU={
- ind:mat('#1c2146',.36,.04,{grain:.000030,gs:.030,cloud:.25,scr:.30,wear:.55,wcol:'#5d6486'}),   // marco de los aparatos, índigo
+ ind:mat('#1c1d3a',.36,.04,{grain:.000030,gs:.030,cloud:.25,scr:.30,wear:.55,wcol:'#5d6486'}),   // marco de los aparatos, índigo
  ant:mat('#34373c',.55,.04,{grain:.000050,gs:.026,cloud:.25,scr:.25,wear:.35,wcol:'#75787c'}),   // carcasa, antracita
  pan:mat('#f1f1ec',.42,0,{grain:.000008,gs:.02,cloud:.2}),                                        // frente, blanco
  neg:mat('#17181a',.42,0,{grain:.000018,gs:.022,cloud:.25,scr:.2}),                               // plástico negro liso
@@ -1149,32 +1150,46 @@ const cuRot=(B,w,h,k,f,id,m,c=.012)=>{const n=B.m.size,o=new Set(B.m.keys());rot
 const rejIN=(B,w,h,L,id,m,k=6)=>rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle='#15171a';for(const [u,v,p,q] of L){x.beginPath();const X=a/2+u-p/2,Y=b/2-v-q/2;x.roundRect?x.roundRect(X,Y,p,q,Math.min(p,q)/2):x.rect(X,Y,p,q);x.fill()}},'rj'+id,m);
 // texto con subíndices: «U_H_ comp.»; l: línea de base
 const cuT=(x,t,X,Y,h,al='center',w=600)=>{const P=t.split('_'),f=i=>{x.font=w+' '+h*(i%2?.68:1)+'px '+FONT;return i%2?h*.20:0};let m=0;P.forEach((q,i)=>{f(i);m+=x.measureText(q).width});let u=al==='center'?X-m/2:al==='right'?X-m:X;x.textAlign='left';P.forEach((q,i)=>{const d=f(i);x.fillText(q,u,Y+d);u+=x.measureText(q).width})};
-/* ----- caja de sobremesa: marco índigo, frente blanco algo hundido, carcasa antracita en dos mitades con rejilla ----- */
+/* ----- caja de sobremesa, como las del laboratorio: marco índigo que sobresale, frente blanco algo hundido, tapa y bandeja índigo con rejilla y costados claros con nervios a lo largo. La pequeña lleva un asa de estribo que gira en los costados; la grande (más de 21 cm de ancho), otra plegada sobre la tapa ----- */
 const CUZ=-.0014; // plano del frente
-function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000;B.add(cuExt(cuRR(-w,0,w,h,5,4),.0200,.0014,2,[cuRR(-w+6.6,6.6,w-6.6,h-6.6,2.2,2).reverse()],.045),CU.ind,MX(0,0,-.0180)).add(rbox(W-.0120,H-.0120,.0030,.0004,.0125),CU.pan,MX(0,H/2,CUZ-.0015));
- const z=-(D+.0170)/2,d=D-.0170;for(const [y0,y1] of[[.0006,H*.485],[H*.485+.0010,H-.0006]])B.add(rbox(W-.0016,y1-y0,d,.0034,.024),CU.ant,MX(0,(y0+y1)/2,z));B.add(rbox(W-.0040,.0040,d-.004,.0008,.05),M.blk2,MX(0,H*.485+.0005,z));
- const n=Math.floor((W-.050)/.0082),k=Math.round(W*1000)+'';for(const [q,l] of[[-.0480,.034],[-D+.034,.026]])rejIN(B,n*.0082,l+.002,Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.6,l*1000]),k+Math.round(l*1000),MX(0,H-.0003,q,-Math.PI/2));
- for(const s of[-1,1])rejIN(B,d*.62+.002,H*.46,[.30,.36,.42,.60,.66,.72].map(y=>[0,H*(y-.51)*1000,d*620,3]),k+'l',MX(s*(W/2-.0006),H*.51,z,0,s*Math.PI/2))}
-// espalda: tapa atornillada, rejilla, portafusible y placa; (xr, yr): la toma de red, vista desde delante
-function espaldaIN(B,W,H,D,xr,yr,L,id){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),M.las,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
+CU.cue=mat('#202242',.44,.03,{grain:.000060,gs:.030,cloud:.25,scr:.30,wear:.40,wcol:'#5a6182',id:'cue'});CU.cla=mat('#d2d2cc',.46,0,{grain:.000030,gs:.030,cloud:.22,scr:.25,wear:.20,wcol:'#b5b2a6',id:'cla'});
+function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000,G=W>.21,[ls,lb,lt]=G?[12,10,8]:[9,9,6.5];B.add(cuExt(cuRR(-w,0,w,h,4.5,4),.0210,.0016,2,[cuRR(-w+ls,lb,w-ls,h-lt,1.6,2).reverse()],.045),CU.ind,MX(0,0,-.0180)).add(rbox(W-(2*ls-1.6)/1000,H-(lb+lt-1.6)/1000,.0030,.0004,.0125),CU.pan,MX(0,(h+lb-lt)/2000,CUZ-.0015));
+ for(const s of[-1,1])B.add(cuTaco(.0004,.0007,.0196),M.blk2,MX(s*(W/2-.00005),H*.495,-.0076));
+ // cuerpo, y costados claros con tres nervios junto a cada extremo
+ const z=-(D+.0170)/2,d=D-.0170,yc=H*.50,ha=H*.66;B.add(rbox(W-.0110,H-.0036,d,.0040,.024),CU.cue,MX(0,H/2-.0012,z));for(const s of[-1,1]){B.add(rbox(.0036,ha,d-.0160,.0016,.026),CU.cla,MX(s*(W/2-.0051),yc,z));for(let i=0;i<8;i++)B.add(rbox(.0016,ha/8-.0034,d-.0220,.0007,.030),CU.cla,MX(s*(W/2-.0030),yc+ha*((i+.5)/8-.5)*.97,z))}
+ // rejillas de la tapa: una fila detrás; la grande, otra delante
+ const n=Math.floor((W-.050)/.0082),k=Math.round(W*1000)+'',ul=G?44:36;for(const [q,l] of G?[[-.0520,36],[-D+.0270,ul]]:[[-D+.0250,ul]])rejIN(B,n*.0082,l/1000+.002,Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.8,l]),k+l,MX(0,H-.0029,q,-Math.PI/2));
+ if(G){ // asa plegada en su hueco: dos brazos y un travesaño
+  const y=H-.0030;B.add(cuTaco(W-.0480,.0004,.0560),M.blk2,MX(0,y-.0001,-.1190));B.add(cuExt([[-w+17,-30],[-w+17,30],[w-17,30],[w-17,-30],[w-33,-30],[w-33,11],[-w+33,11],[-w+33,-30]].reverse(),.0076,.0016,2,[],.030),CU.ind,MX(0,y-.0012,-.1190,-Math.PI/2));for(const s of[-1,1])B.add(rbox(.0190,.0050,.0090,.0012,.02),CU.ind,MX(s*(W/2-.0250),y+.0014,-.0850));
+  rotulo(B,W-.0140,D-.0220,5,(x,a,b)=>{x.strokeStyle='rgba(8,9,24,.55)';x.lineWidth=.5;for(const u of[24,a-24])for(const v of[26,b-26]){x.beginPath();x.arc(u,v,11,0,7);x.stroke()}},'cir'+k,MX(0,H-.00285,-(D+.0170)/2,-Math.PI/2))}
+ else{ // asa de estribo: un botón en cada costado y un arco de pletina por encima de la tapa
+  const yp=H*.52,zp=-.0400,e=w+1.6,f=w+5.4,t=h+16.5,o=[[-f,yp*1000-3],[-f,t-5],[-f+1.5,t-1.5],[-f+5,t],[f-5,t],[f-1.5,t-1.5],[f,t-5],[f,yp*1000-3],[e,yp*1000-3],[e,t-7],[e-3,t-4.2],[-e+3,t-4.2],[-e,t-7],[-e,yp*1000-3]];for(const s of[-1,1])B.add(lathe([[0,-.0012],[.0218,-.0012],[.0218,.0040],[.0190,.0062],[0,.0070]],.0008,40),CU.ind,MX(s*(W/2-.0014),yp,zp,0,0,-s*Math.PI/2));B.add(cuExt(o.reverse(),.0170,.0012,2,[],.030),CU.ind,MX(0,0,zp-.0085))}}
+// espalda: tapa clara atornillada, rejilla, interruptor, portafusible y placa; (xr, yr): la toma de red, vista desde delante
+function espaldaIN(B,W,H,D,xr,yr,L,id,mt=CU.cla){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
  rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));B.add(lathe([[0,.0010],[.0076,.0010],[.0076,.0044],[.0066,.0054],[.0066,.0100],[.0056,.0112],[0,.0112]],.0006,28),M.pla,mul(MX(-xr+q*-.0330,yr,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-xr+q*-.0330,yr,.0110,0,0,.5));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
-// asa abatible, plegada debajo del frente, que inclina la caja, y dos pies de goma detrás. P: matriz de la caja; t: inclinación (< 0: el frente mira hacia arriba); y: altura del borde de abajo del frente
-function pataIN(B,P,W,D,t,y){const w=W*1000/2-10,q=mul(P,MX(0,0,-.020,-t)),yb=-(y-.020*Math.sin(-t));B.add(cuExt([[-w,.1],[-w,yb*1000+4],[-w+4,yb*1000],[w-4,yb*1000],[w,yb*1000+4],[w,.1],[w-9,.1],[w-9,yb*1000+9],[-w+9,yb*1000+9],[-w+9,.1]],.0090,.0010,1,[],.05),CU.neg,mul(q,MX(0,0,-.0045)));
- for(const s of[-1,1]){const z=-D+.022,h=y+z*Math.sin(-t);B.add(cyl(.0075,-h/Math.cos(t)-.0003,.0010,.0012,24),M.gom,mul(P,MX(s*(W/2-.022),0,z,-t)))}}
+// cuatro patas de goma; y: altura del borde de abajo del frente
+const patasIN=(B,W,D,y)=>{for(const s of[-1,1])for(const z of[-.0200,-D+.0200])B.add(lathe([[0,-y+.0002],[.0082,-y+.0002],[.0094,-y+.0018],[.0094,.0010],[0,.0010]],.0010,28),M.gom,MX(s*(W/2-.0230),0,z))};
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
 const CUS=.0062,aroIN=(ri,ro,y0,y1,f,n)=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n),discoIN=(r,y,n)=>lathe([[r,y],[0,y]],0,n), // solo las caras que se ven
  sockIN=(B,m,mt)=>B.add(aroIN(.0043,.0060,-.0004,.0012,.0004,24),mt,mul(m,AZ)).add(aroIN(.0021,.0034,-.0004,.0004,.0002,16),mt,mul(m,AZ)).add(discoIN(.0045,.00012,16),M.blk2,mul(m,AZ)),
  sockUP=(B,m,mt)=>B.add(aroIN(.0036,.0050,-.0004,.0008,.0003,24),mt,mul(m,AZ)).add(aroIN(.0021,.0037,-.0004,CUS,.0005,20),mt,mul(m,AZ)).add(discoIN(.0022,.0030,14),M.blk2,mul(m,AZ));
-// mando: faldón negro estriado, tapa gris y raya. Gira con su grupo: g.rotation.z
-function mandoIN(par,m,r=.0085,h=.0150){const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(m);par.add(o);o.add(g);const B=new Body(g);B.add(lathe([[0,.0006],[r,.0006],[r*.94,h-.0012],[r*.84,h],[0,h]],.0006,52,{mod:KN(26,.05),r0:r*.88,cell:.02}),CU.neg,AZ).add(cyl(r*.80,h-.0004,h+.0010,.0004,30),CU.tap,AZ).add(rbox(r*.13,r*.62,.0004,.0001,.01),M.blk2,MX(0,r*.44,h+.0010));B.done();return {g,B,h}}
+// mando: cuerpo negro acanalado con una raya blanca, y tapa gris con la suya. Gira con su grupo: g.rotation.z
+function mandoIN(par,m,r=.0085,h=.0150){const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(m);par.add(o);o.add(g);const B=new Body(g);B.add(lathe([[0,.0005],[r,.0005],[r*.94,h-.0010],[r*.90,h],[0,h]],.0005,60,{mod:KN(10,.05),r0:r*.88,cell:.02}),CU.neg,AZ).add(cyl(r*.885,h-.0004,h+.0020,.0006,36),CU.tap,AZ).add(rbox(r*.10,.0004,h*.86,.0001,.02),M.wht,MX(0,r*.965,h*.50,.030)).add(rbox(r*.12,r*.66,.0004,.0001,.01),M.blk2,MX(0,r*.42,h+.0020));B.done();return {g,B,h:h+.0020}}
 // escala de un mando: arco de 270°, n marcas (gruesas y numeradas las de L)
 function escMando(x,X,Y,r,n,L,h=3.4){x.lineWidth=.45;x.beginPath();x.arc(X,Y,r,(-135-90)*DEG,(135-90)*DEG);x.stroke();for(let i=0;i<=n;i++){const a=(-135+270*i/n)*DEG,s=Math.sin(a),c=-Math.cos(a),t=L[i];x.beginPath();x.moveTo(X+r*s,Y+r*c);x.lineTo(X+(r+(t?2.1:1.3))*s,Y+(r+(t?2.1:1.3))*c);x.stroke();if(t){x.font='600 '+h+'px '+FONT;x.textAlign='center';const q=r+3.6+x.measureText(t).width*.42;x.fillText(t,X+q*s,Y+q*c+h*.36)}}}
-// base en Y de fundición, con pies de nivelación blancos y el prisionero de la varilla cuadrada; a: hacia dónde va el primer brazo
-const TRY=.0140,TRH=.0270,TRL=112;const G_TRY=(()=>{const o=[],w=17,w1=15;for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),p=(u,v)=>o.push([u*c-v*s,u*s+v*c]);for(let i=0;i<=8;i++)p(14+(TRL+4-14)*i/8,-(w+(w1-w)*i/8));for(let i=1;i<8;i++){const a=-Math.PI/2+i/8*Math.PI;p(TRL+4+7*Math.cos(a),w1*Math.sin(a))}for(let i=8;i>=0;i--)p(14+(TRL+4-14)*i/8,w+(w1-w)*i/8)}return cuExt(o,TRH,.0036,3,[],.017,30).rotateX(-Math.PI/2)})();
-function tripIN(B,x,z,a=0){B.push(MX(x,0,z,0,a));B.add(G_TRY,CU.fun,MX(0,TRY,0)).add(cyl(.0230,TRY+TRH-.004,TRY+TRH+.0030,.0012,44),CU.fun).add(rbox(.0136,.0016,.0136,.0003,.01),M.blk2,MX(0,TRY+TRH+.0024,0));
- for(let k=0;k<3;k++){const t=k*2*Math.PI/3,q=MX(mm(TRL)*Math.cos(t)*.93,0,-mm(TRL)*Math.sin(t)*.93);B.add(lathe([[0,.0002],[.0150,.0002],[.0176,.0030],[.0176,.0090],[.0140,.0128],[.0070,.0136],[.0070,TRY+.002]],.0014,44),CU.pie,q)}
- B.add(cyl(.0100,.0010,TRY+.002,.0012,30,{mod:KN(18,.05)}),CU.neg);B.pop()}
-CU.fun=mat('#181d2f',.36,.05,{grain:.000060,gs:.055,cloud:.3,scr:.3,wear:.65,wcol:'#626c84',id:'fun'});CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});CU.pie=mat('#dcdfe0',.34,0,{grain:.000010,gs:.02,cloud:.25,scr:.35,id:'piet'});
+/* ----- soporte del laboratorio: base en Y azul marino, de brazos rectos achaflanados, con pies de goma gris y su palanca; y nuez doble gris, con dos tornillos gordos de palomilla ----- */
+CU.fun=mat('#161a33',.40,.05,{grain:.000060,gs:.055,cloud:.3,scr:.3,wear:.55,wcol:'#626c84',id:'fun'});CU.pie=mat('#5b6063',.62,0,{grain:.000040,gs:.030,cloud:.25,scr:.25,id:'piet'});CU.nuz=mat('#434a4f',.40,.10,{grain:.000040,gs:.040,cloud:.25,scr:.30,wear:.45,wcol:'#a4abae',id:'nuz'});CU.tor=mat('#74797c',.46,.05,{grain:.000020,gs:.020,cloud:.22,scr:.25,id:'tor'});
+const TRY=.0125,TRH=.0290,TRL=124,G_TRY=(()=>{const o=[],w=19;for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),p=(u,v)=>o.push([u*c-v*s,u*s+v*c]);p(26,-w);p(TRL-13,-w);p(TRL,-9);p(TRL,9);p(TRL-13,w);p(26,w)}return cuExt(o,TRH,.0055,1,[],.020,24).rotateX(-Math.PI/2)})();
+function tripPH(B,x,z,a=0){B.push(MX(x,0,z,0,a));B.add(G_TRY,CU.fun,MX(0,TRY,0)).add(ring(.0062,.0088,TRY+TRH-.0010,TRY+TRH+.0004,.0004,30),M.blk2).add(rbox(.0100,.0130,.0220,.0022,.01),CU.pie,MX(-.0300,TRY+TRH-.0060,0));
+ for(let k=0;k<3;k++){const t=k*2*Math.PI/3,u=mm(TRL-24);B.add(lathe([[0,.0002],[.0244,.0002],[.0256,.0014],[.0256,.0062],[.0240,.0070],[.0240,TRY+.0010],[0,TRY+.0010]],.0010,46),CU.pie,MX(u*Math.cos(t),0,-u*Math.sin(t)))}B.pop()}
+// varilla vertical en el origen (radio 6 mm); la horizontal, a lo largo de x, a la distancia dz por detrás (radio 5 mm)
+const G_ROS=(l,r=.0066)=>{const p=[[0,0]],n=Math.round(l/.0021);for(let i=0;i<n;i++)p.push([r*.86,l*i/n+.0002],[r,l*(i+.5)/n]);p.push([r*.86,l],[0,l]);return lathe(p,.0001,20,{cell:.05})};
+function nuezGR(B,dz){const N=CU.nuz,b=(x0,x1,y0,y1,z0,z1)=>B.add(rbox(x1-x0,y1-y0,z1-z0,.0018,.014),N,MX((x0+x1)/2,(y0+y1)/2,(z0+z1)/2)),pal=m=>B.add(rbox(.0190,.0210,.0048,.0016,.012),CU.tor,mul(m,MX(-.0085,0,0,.35))).add(cyl(.0074,-.0020,.0036,.0010,24),CU.tor,mul(m,MX(0,0,0,0,0,-Math.PI/2)));
+ // boca de la varilla vertical, abierta hacia delante
+ b(.0058,.0170,-.0160,.0160,-.0190,.0135);b(-.0310,-.0225,-.0160,.0160,-.0190,.0135);b(-.0310,.0170,-.0160,.0160,-.0190,-.0072);B.add(G_ROS(.0400),CU.tor,mul(MX(-.0062,0,0),MX(0,0,0,0,0,Math.PI/2)));pal(MX(-.0480,0,0));
+ // boca de la horizontal, abierta hacia arriba
+ const zb=dz-.0260;b(-.0150,.0170,-.0260,.0150,dz+.0050,-.0120);b(-.0150,.0170,-.0260,-.0170,zb-.0080,-.0120);b(-.0150,.0170,-.0260,.0170,zb-.0080,zb);B.add(G_ROS(.0420),CU.tor,mul(MX(.0010,0,dz-.0052),MX(0,0,0,-Math.PI/2)));pal(mul(MX(.0010,0,dz-.0490),MX(0,0,0,0,-Math.PI/2)))}
+CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});
 // rótulo grabado en la mesa, junto a un aparato: qué mide
 const rotMesa=(B,x,z,a,l1,l2,id)=>cuRot(B,.120,.030,16,(c,w,h)=>{const f=(d,q)=>{c.fillStyle=q;cuT(c,l1,w/2,12+d,9.4,'center',700);cuT(c,l2,w/2,23+d,7.6,'center',600)};f(.28,'rgba(255,255,255,.40)');f(0,'rgba(38,44,50,.74)')},'me'+id,MX(x,.0004,z,-Math.PI/2,a));
 /* ----- polímetro digital de 3½ cifras: 95 × 179 × 37 mm, de pie sobre su apoyo ----- */
@@ -1250,9 +1265,9 @@ function cuSombra(w,d,L,k=1,n=80){const m=Math.max(8,Math.round(n*d/w)),D=(COARS
 // la pone en el grupo par, a la altura y; devuelve la malla (material.opacity: cuánto se nota)
 const cuPonS=(par,s,y=.00035,o=1)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(s.w,s.d).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:s.t,color:0x000000,transparent:true,opacity:o,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));q.position.y=y;q.renderOrder=1;q.userData.noFit=true;q.raycast=()=>{};par.add(q);return q};
 /* ================= fuente, amplificador de medida, reóstato, clavijas apilables y cables (prácticas de Cuántica) ================= */
-// Usa cua_aparatos.js. Las dos cajas índigo son iguales por fuera: 194 × 140 × 130 mm, inclinadas sobre su asa
-const IN={W:.194,H:.140,D:.130,Y:.030,T:-.13},inM=mul(MX(0,IN.Y,0),MX(0,0,0,IN.T)),inX=(x,y,z=0)=>mul(inM,MX(mm(x),mm(y),CUZ+z)); // (x, y): milímetros desde el centro del borde de abajo del frente
-const INC='#bfe4ea',inR=(x,X,Y,W,H,r=1.6)=>{x.fillStyle=INC;x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H);x.fill()};
+// Usa cua_aparatos.js. Las dos cajas índigo son iguales por fuera: 194 × 140 × 130 mm, de pie sobre sus patas. Los frentes están medidos en las fotos del laboratorio
+const IN={W:.194,H:.140,D:.130,Y:.0085},inM=MX(0,IN.Y,0),inX=(x,y,z=0)=>mul(inM,MX(mm(x),mm(y),CUZ+z)); // (x, y): milímetros desde el centro del borde de abajo del frente
+const INC='#bfe4ea',inR=(x,X,Y,W,H,r=1.6)=>{x.fillStyle=INC;x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,r):x.rect(X,Y,W,H);x.fill()},inC=(x,X,Y,r)=>{x.fillStyle=INC;x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
 // texto con exponente: pre, exponente y post, centrado en X
 const cuSup=(x,pre,ex,post,X,Y,h,w=600)=>{const f=k=>{x.font=w+' '+h*k+'px '+FONT};x.textAlign='left';f(1);const a=x.measureText(pre).width,c=x.measureText(post).width;f(.70);const b=x.measureText(ex).width;let q=X-(a+b+c)/2;f(1);x.fillText(pre,q,Y);q+=a;f(.70);x.fillText(ex,q,Y-h*.40);q+=b;f(1);x.fillText(post,q,Y)};
 const masaS=(x,X,Y,k=1)=>{x.lineWidth=.45*k;for(const [q,l] of[[0,2.2],[1,1.4],[2,.6]]){x.beginPath();x.moveTo(X-l*k,Y+q*k);x.lineTo(X+l*k,Y+q*k);x.stroke()}x.beginPath();x.moveTo(X,Y-2*k);x.lineTo(X,Y);x.stroke()};
@@ -1261,34 +1276,41 @@ const marcaC=(x,X,Y,r,L,h=3.3)=>{x.lineWidth=.5;for(const [a,t] of L){const s=Ma
 // pulsador redondo: aro, vástago y tecla; g se hunde al pulsar
 // m: su sitio respecto de lo que ya lleva puesto B; F: su sitio en el grupo par
 function pulsaIN(par,B,m,F,mt,punto){B.add(ring(.0040,.0070,-.0004,.0016,.0005,34),CU.neg,mul(m,AZ)).add(ring(.0026,.0042,0,punto?.0060:.0030,.0005,28),CU.neg,mul(m,AZ));const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(F);par.add(o);o.add(g);const b=new Body(g);if(punto)b.add(cyl(.0025,.0010,.0096,.0005,24),CU.neg,AZ).add(rbox(.0022,.0022,.0004,.0001,.01),M.wht,MX(0,0,.0097));else b.add(cyl(.0039,-.0010,.0062,.0008,30),mt,AZ);b.done();return {g,B:b}}
+// escala de un mando del laboratorio: arco de a0 a a1 grados desde arriba, con rayas hacia fuera; L: [ángulo, rótulo o [base, exponente]]; q: radio de los rótulos
+function escIN(x,X,Y,r,a0,a1,L,q,h=3.7){x.lineWidth=.6;x.beginPath();x.arc(X,Y,r,(a0-90)*DEG,(a1-90)*DEG);x.stroke();for(const [a,t] of L){const s=Math.sin(a*DEG),c=-Math.cos(a*DEG);x.beginPath();x.moveTo(X+r*s,Y+r*c);x.lineTo(X+(r+1.9)*s,Y+(r+1.9)*c);x.stroke();if(Array.isArray(t))cuSup(x,t[0],t[1],'',X+q*s,Y+q*c+h*.36,h);else cuT(x,t,X+q*s,Y+q*c+h*.36,h)}}
 /* ----- fuente: continua de 0 a 12 V y 2 A, y alterna de 6 y 12 V ----- */
-const FSK={a0:[-78,26],a6:[-59,26],a12:[-40,26],dp:[29,26],dn:[52,26]},FBO=[-76,82],FMA=[[8,75],[63,75]];
-function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 1 A','90 VA'],'e'+id);for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
- cuRot(B,.180,.126,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)};inR(x,X(-86),Y(48),54,37);inR(x,X(19),Y(48),43,37);for(const a of[8,63]){inR(x,X(a)-2,Y(61),4,16)}inR(x,X(6),Y(50),59,5);x.fillStyle=x.strokeStyle='#22262b';
-  t('Fuente de alimentación',-83,121,5.2,'left',700);t('Continua regulada  0…12 V',-83,113.6,4.2,'left');t('Encendido',FBO[0],92.6,3.6);escMando(x,X(8),Y(75),11.5,12,{0:'0',2:'2',4:'4',6:'6',8:'8',10:'10',12:'12'});t('V ⎓',8,54.4,4.4,'center',700);escMando(x,X(63),Y(75),11.5,10,{0:'0',2:'0,4',4:'0,8',6:'1,2',8:'1,6',10:'2'});t('A',63,54.4,4.4,'center',700);
-  t('∼  máx. 5 A',-59,43,3.9);t('0',-78,35.4,4);t('6 V',-59,35.4,4);t('12 V',-40,35.4,4);t('0…12 V ⎓   2 A',40.5,43,3.9);t('+',29,35.4,5.4);t('−',52,35.4,5.4)},id,MX(0,IN.H/2,CUZ+.0002));
- B.pop();pataIN(B,inM,IN.W,IN.D,IN.T,IN.Y);B.push(inM);O.btn=pulsaIN(g,B,MX(mm(FBO[0]),mm(FBO[1]),CUZ),inX(...FBO),null,true);B.pop();B.done();
- O.led=[LEDO,LEDV].map(c=>{const b=new Body(g);ledAt(b,inX(FBO[0],101),c,.0015);return b.done()});O.lim=[LEDO,LEDR].map(c=>{const b=new Body(g);ledAt(b,inX(63,104),c,.0015);return b.done()});
- O.k=FMA.map(p=>mandoIN(g,inX(...p),.0078,.0140));
+const FSK={a0:[-71,27],a6:[-51,27],a12:[-31,27],dp:[30.5,27],dn:[50,27]},FBO=[-71,86],FMA=[[15,84.5],[65.5,84.5]];
+function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 1 A','90 VA'],'e'+id);for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
+ // disyuntor: casquillo negro y su botón
+ {const q=mul(MX(mm(FBO[0]),mm(FBO[1]),CUZ),AZ);B.add(lathe([[0,-.0002],[.0080,-.0002],[.0080,.0020],[.0070,.0032],[.0052,.0034],[.0050,.0060],[0,.0060]],.0006,40),CU.neg,q)}
+ cuRot(B,.180,.126,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)};inR(x,X(-86.4),Y(55),69.4,39);inR(x,X(11),Y(55),58,39);for(const [a,b] of FMA){inC(x,X(a),Y(b),9.7);inR(x,X(a)-2.4,Y(b-4),4.8,19,.1)}inR(x,X(12.6),Y(65.6),55.3,4.8,.1);inR(x,X(37.6),Y(62),4.8,8,.1);x.fillStyle=x.strokeStyle='#22262b';
+  t('Fuente regulada',-78,124.8,4.6,'left',700);t('0…12 V de continua',-78,119,4.6,'left',700);t('Encendido',-70.4,104.8,3.9);
+  escIN(x,X(FMA[0][0]),Y(FMA[0][1]),14,-137,137,['0','2','4','6','8','10','12'].map((s,i)=>[-135+45*i,s]),19,3.9);escIN(x,X(FMA[1][0]),Y(FMA[1][1]),14,-137,137,['0','0,2','0,4','0,6','0,8','1','1,2','1,4','1,6','1,8','2'].map((s,i)=>[-135+27*i,s]),19,3.6);t('V',29.6,64.8,4);t('A',80.2,64.8,4);
+  t('CA',-51,49.8,4.2);t('máx. 5 A',-51,44,4);t('0',-71,36.4,4);t('6 V ∼',-51,36.4,4);t('12 V ∼',-31,36.4,4);t('CC',40,49.8,4.2);t('0…12 V ⎓  0…2 A',40.2,37,3.9);t('+',20.6,25.2,5.4);t('−',60,25.2,5.4)},id,MX(0,IN.H/2,CUZ+.0002));
+ B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...FBO));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0038,.0040,.0112,.0006,26),CU.neg,AZ).add(rbox(.0024,.0024,.0004,.0001,.01),M.wht,MX(0,0,.0113));b.done();O.btn={g:q,B:b}}B.done();
+ O.led=[LEDO,LEDV].map(c=>{const b=new Body(g);ledAt(b,inX(-70.4,113.4),c,.0016);return b.done()});O.lim=[LEDO,LEDR].map(c=>{const b=new Body(g);ledAt(b,inX(65.5,109.8),c,.0016);return b.done()});
+ O.k=FMA.map(p=>mandoIN(g,inX(...p),.0072,.0150));
  // v, a: tensión y corriente de los mandos; on; lim: limitada por la corriente
  O.pon=(on,lim)=>{O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.lim[0].g.visible=!lim;O.lim[1].g.visible=!!lim};O.pon(1,0);O.ang=[v=>-(v/12*270-135)*DEG,a=>-(a/2*270-135)*DEG];return O}
-/* ----- amplificador de medida ----- */
-const ASK={bnc:[-69,24],in:[-42,24],gnd:[-23,24],op:[47,24],on:[66,24]},ABT=[-70,67],AMA={mode:[-42,67],zero:[-7,67],gain:[28,67],tau:[66,67]},AAN={mode:i=>i?34:-34,gain:i=>-100+40*i,tau:i=>-80+40*i};
-function ampliIN(par,id='am'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  T 50 mA','10 VA'],'e'+id);
- for(const [k,c] of[['in',CU.ama],['gnd',CU.neg],['op',CU.roj],['on',CU.neg]])sockIN(B,MX(mm(ASK[k][0]),mm(ASK[k][1]),CUZ),c);bncAt(B,MX(mm(ASK.bnc[0]),mm(ASK.bnc[1]),CUZ-.0002));
- // ajuste del cero del electrómetro, con destornillador
- {const m=MX(mm(ABT[0]),mm(51),CUZ);B.add(cyl(.0024,-.0004,.0001,.0001,20),M.blk2,mul(m,AZ));tornC(B,mul(m,MX(0,0,-.0004),AZ),.0018,'ran',M.bra,.7)}
- cuRot(B,.180,.126,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)},s=(p,e,q,a,b,z)=>{x.fillStyle='#22262b';cuSup(x,p,e,q,X(a),Y(b),z)};inR(x,X(-82),Y(47),70,36);inR(x,X(36),Y(47),41,36);inR(x,X(-44),Y(58),4,14);inR(x,X(26),Y(58),42,4.2);inR(x,X(55),Y(56),4,12);for(const a of[28,66])inR(x,X(a)-2,Y(60),4,4);x.fillStyle=x.strokeStyle='#22262b';
-  t('Amplificador de medida',-83,121,5.2,'left',700);
-  t('Electrómetro',-57,96,3.7);s('R ≥ 10','13',' Ω',-57,90.6,3.3);t('Low drift',-27,96,3.7);s('R = 10','4',' Ω',-27,90.6,3.3);x.lineWidth=.5;for(const i of[0,1]){const a=AAN.mode(i)*DEG,q=X(AMA.mode[0]),r=Y(67);x.beginPath();x.moveTo(q+10*Math.sin(a),r-10*Math.cos(a));x.lineTo(q+16*Math.sin(a),r-16*Math.cos(a));x.stroke()}
+/* ----- amplificador de medida. vj: el modelo antiguo, con el frente liso ----- */
+const ASK={bnc:[-69,27],in:[-40.7,27],gnd:[-21.3,27],op:[47.7,27],on:[66.6,27]},ABT=[-69.5,71.5],AMA={mode:[-40.5,71.5],zero:[-6,71.5],gain:[29,71.5],tau:[66.8,71.5]},AAN={mode:i=>i?14:-14,gain:i=>-77.5+31*i,tau:i=>-55+27.5*i};
+function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  T 50 mA','10 VA'],'e'+id);
+ for(const [k,c] of[['in',CU.ama],['gnd',M.wht],['op',CU.ama],['on',M.wht]])sockIN(B,MX(mm(ASK[k][0]),mm(ASK[k][1]),CUZ),c);bncAt(B,MX(mm(ASK.bnc[0]),mm(ASK.bnc[1]),CUZ-.0002));
+ B.add(ring(.0064,.0070,-.0004,.0003,.0002,36),CU.neg,mul(MX(mm(ABT[0]),mm(ABT[1]),CUZ),AZ));
+ cuRot(B,.180,.126,9,(x,w,h)=>{const c='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),V=vj?s=>s.toUpperCase():s=>s,P=vj?500:600,k=vj?.86:1,t=(s,a,b,z,al='center',q=P)=>{x.fillStyle=c;cuT(x,s,X(a),Y(b),z,al,q)},s=(p,e,q,a,b,z)=>{x.fillStyle=c;cuSup(x,p,e,q,X(a),Y(b),z,P)},[km,kz,kg,kt]=[AMA.mode[0],AMA.zero[0],AMA.gain[0],AMA.tau[0]];
+  if(!vj){inR(x,X(-79.3),Y(44),67,30.5);inR(x,X(38.5),Y(44),38,30.4);for(const a of[km,kz,kg,kt])inC(x,X(a),Y(71.5),9.7);inR(x,X(km)-2.6,Y(66),5.2,24,.1);inR(x,X(kz)-2.6,Y(66),5.2,15.8,.1);inR(x,X(kt)-2.6,Y(66),5.2,15.8,.1);inR(x,X(kz)-2.6,Y(55.2),kt-kz+5.2,5.2,1);inR(x,X(kg)-2.6,Y(66),5.2,29.6,.1);inR(x,X(kg)-2.6,Y(41.6),12,5.2,1)}x.fillStyle=x.strokeStyle=c;
+  t(V('Amplificador de medida'),-77,124.6,vj?4:5,'left',vj?500:700);t(V('Electrómetro'),-57,98.6,4.1*k);t(V('Baja deriva'),-27,98.6,4.1*k);s('R ≥ 10','13',' Ω',-54.5,90.4,4*k);s('R = 10','4',' Ω',-27.6,90.4,4*k);x.lineWidth=.6;x.beginPath();x.moveTo(X(km-4.4),Y(87.4));x.lineTo(X(km-3.4),Y(85));x.lineTo(X(km+3.4),Y(85));x.lineTo(X(km+4.4),Y(87.4));x.stroke();
   // cero: flecha en los dos sentidos
-  {const a=X(AMA.zero[0]),b=Y(67),r=11;x.lineWidth=.6;for(const q of[-1,1]){x.beginPath();x.arc(a,b,r,(-90+q*16)*DEG,(-90+q*52)*DEG,q<0);x.stroke();const e=(-90+q*56)*DEG,c=Math.cos(e),d=Math.sin(e),u=e+q*Math.PI/2;x.beginPath();x.moveTo(a+r*c+1.6*Math.cos(u),b+r*d+1.6*Math.sin(u));for(const k of[2.5,-2.5])x.lineTo(a+r*c+1.3*Math.cos(u+k),b+r*d+1.3*Math.sin(u+k));x.closePath();x.fillStyle='#22262b';x.fill()}t('0',AMA.zero[0],77,4.2,'center',700)}
-  x.strokeStyle='#22262b';t('Amplificación',28,91.5,3.7);x.fillStyle='#22262b';marcaC(x,X(28),Y(67),10,[0,1,2,3,4,5].map(i=>[AAN.gain(i),['10',String(i)]]),3.2);
-  t('Constante de tiempo',66,95,3.7);x.fillStyle='#22262b';x.font='600 3.3px '+FONT;marcaC(x,X(66),Y(67),10,['0','0,1','0,3','1','3'].map((q,i)=>[AAN.tau(i),q]),3.4);t('s',66,53.6,3.8);
-  t('Entrada',-47,41.6,3.7);t('máx. ±10 V',-55.5,13.6,3);t('Salida  0…±10 V',56.5,41.6,3.7);x.fillStyle=x.strokeStyle='#22262b';masaS(x,X(ASK.gnd[0]),Y(35));masaS(x,X(ASK.on[0]),Y(35));t('+',47,33.4,4.6);
-  t('0',-76.4,49.6,3.2);x.lineWidth=.45;x.beginPath();x.arc(X(-70),Y(51),4.2,-2.3,-.5);x.stroke()},id,MX(0,IN.H/2,CUZ+.0002));
- B.pop();pataIN(B,inM,IN.W,IN.D,IN.T,IN.Y);B.push(inM);O.btn=pulsaIN(g,B,MX(mm(ABT[0]),mm(ABT[1]),CUZ),inX(...ABT),M.wht,false);B.pop();B.done();
- O.k={};for(const k in AMA)O.k[k]=mandoIN(g,inX(...AMA[k]),.0072,.0130);return O}
+  {const a=X(kz),b=Y(71.5),r=14.6;x.lineWidth=.6;for(const q of[-1,1]){x.beginPath();x.arc(a,b,r,(-90+q*11)*DEG,(-90+q*39)*DEG,q<0);x.stroke();const e=(-90+q*42)*DEG,u=e+q*Math.PI/2,p=a+r*Math.cos(e),v=b+r*Math.sin(e);x.beginPath();x.moveTo(p+1.6*Math.cos(u),v+1.6*Math.sin(u));for(const d of[2.6,-2.6])x.lineTo(p+1.7*Math.cos(u+d),v+1.7*Math.sin(u+d));x.closePath();x.fillStyle=c;x.fill()}t('0',kz,84.6,4.2)}
+  t(V('Amplificación'),kg-.6,98.6,4.1*k);x.fillStyle=x.strokeStyle=c;escIN(x,X(kg),Y(71.5),14.4,-80,80,[0,1,2,3,4,5].map(i=>[AAN.gain(i),['10',String(i)]]),20.4,4*k);t(V('Constante de tiempo'),kt-1.6,98.6,3.7*k);x.fillStyle=x.strokeStyle=c;escIN(x,X(kt),Y(71.5),14.4,-57,57,['0','0,1','0,3','1','3'].map((q,i)=>[AAN.tau(i),q]),19,3.9*k);t('s',82,70.2,4);
+  t(V('Entrada'),-50.4,39.6,4.1*k);t(V('máx. ±10 V'),-50.4,34.6,4*k);t(V('Salida'),57.4,39.6,4.1*k);t('0…±10 V',57.4,34.6,4*k);
+  // debajo del pulsador, el dibujo de la puesta a cero del electrómetro
+  {const a=X(-69),b=Y(55);x.lineWidth=.6;x.beginPath();x.arc(a,b,3.6,0,7);x.stroke();for(const q of[-1,1]){x.beginPath();x.moveTo(a+q*3.6,b);x.lineTo(a+q*5.8,b);x.stroke()}x.beginPath();x.moveTo(a+1.9,b+2);x.lineTo(a-1.7,b-1.8);x.stroke();x.beginPath();x.arc(a,b+1.6,8,-2.1,-1);x.stroke();t('0',-75.6,57,3.4)}},id,MX(0,IN.H/2,CUZ+.0002));
+ B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...ABT));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0063,-.0010,.0062,.0008,36),CU.gcl,AZ);b.done();O.btn={g:q,B:b}}B.done();
+ // pilotos: qué entrada está en uso, la coaxial del electrómetro o las dos de 4 mm
+ const LE=[-69,-31].map(a=>[CU.lvo,LEDV].map(m=>{const b=new Body(g);ledAt(b,inX(a,40),m,.0016);return b.done()}));O.ent=i=>LE.forEach((L,j)=>L.forEach((b,e)=>{b.g.visible=(j===i)===(e===1)}));O.ent(1);
+ O.k={};for(const k in AMA)O.k[k]=mandoIN(g,inX(...AMA[k]),.0068,.0145);return O}
+CU.gcl=mat('#d6d7d5',.42,0,{grain:.000012,gs:.02,cloud:.2,id:'gcl'});
 CU.ama=mat('#c9a21a',.42,0,{grain:.00001,gs:.02,id:'ama'});
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada (la misma que en Electromagnetismo): el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
    Devuelve la salida del cable {p, d} y m: la hembrilla de su espalda, donde se enchufa otra */
@@ -1311,18 +1333,25 @@ function cuCab(A,Z,v,o={},H=[]){const r=o.r||CABR,P=q=>[q.x,q.y,q.z],k=o.k??.014
  if(hay){const R=o.R||.055,y0=q.map(p=>p.y),L=Math.min(.012,s[n-1]*.1);const env=i=>{let y=y0[i];for(let j=0;j<n;j++)if(N[j]>0){const d=s[i]-s[j];if(Math.abs(d)<.05)y=Math.max(y,N[j]-d*d/(2*R))}return y},Y=y0.map((v,i)=>s[i]<L||s[n-1]-s[i]<L?v:env(i));for(let k=0;k<6;k++){let a=Y[0];for(let i=1;i<n-1;i++){const b=Y[i];if(s[i]>=L&&s[n-1]-s[i]>=L)Y[i]=Math.max(.5*b+.25*(a+Y[i+1]),N[i],r+.0002);a=b}}for(let i=0;i<n;i++)q[i].y=Y[i]}
  const C=hay?new THREE.CatmullRomCurve3(q):c;C.L=C.getLength();C.r=r;H.push(C);return C}
 const cuTub=(B,c,mt,kr=9)=>{B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(c.L/.0044))),c.r,kr,false),mt);return c};
-/* ----- reóstato de cursor de 100 Ω y 1,8 A (mismo aparato que en Electromagnetismo): carcasa de chapa con la tapa ranurada y partida, tubo cerámico bobinado y cursor. Origen: borde de abajo del frente, en el centro; va hacia −z ----- */
-const RE={W:.0960,H:.1520,L:.4000,g:.0080,t:.0011,yc:.0800,rt:.0265,z0:-.0560,z1:-.3440},REP={w:[.0100,.1235],e:[-.0050,.0270],t:[.0290,.0270],f:[-.0050,.0270]};
-function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=mat('#c6c2b0',.48,.06,{grain:.000050,gs:.020,cloud:.22,scr:.40,wear:.40,wcol:'#8f8f88',id:'rec'}),fre=mat('#454c4b',.50,.03,{grain:.000046,gs:.022,cloud:.2,scr:.25,id:'ref'}),cer=mat('#d9d3c2',.72,0,{grain:.00003,gs:.02,id:'rez'});
- const O={g,o},B=new Body(g),{W,H,L,t}=RE,w=W/2;
- for(const s of[-1,1]){const r=.0055,q=[],Q=new THREE.Shape();for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;q.push([w-r+r*Math.cos(a),H-r+r*Math.sin(a)])}Q.moveTo(s*(w-.0090),.0040);Q.lineTo(s*w,.0040);
-  for(const y of[.0500,.1020]){Q.lineTo(s*w,y-.0022);Q.lineTo(s*(w-.0007),y-.0008);Q.lineTo(s*(w-.0007),y+.0008);Q.lineTo(s*w,y+.0022)}
-  q.forEach(p=>Q.lineTo(s*p[0],p[1]));Q.lineTo(s*(w-r-.0010),H);Q.lineTo(s*(w-r-.0010),H-t);for(let i=8;i>=0;i--){const a=i/8*Math.PI/2;Q.lineTo(s*(w-r+(r-t)*Math.cos(a)),H-r+(r-t)*Math.sin(a))}Q.lineTo(s*(w-t),.0040+t);Q.lineTo(s*(w-.0090),.0040+t);Q.closePath();
-  B.add(crease(new THREE.ExtrudeGeometry(Q,{depth:L,steps:22,bevelEnabled:false}).translate(0,0,-L),34),chap);
-  const x0=RE.g/2,x1=w-r-.0008,sh=(a,b,c,d,e)=>{const S=new THREE.Shape();S.moveTo(a,b);S.lineTo(c,b);S.lineTo(c,d);S.lineTo(a,d);S.closePath();for(const h of e){const p=new THREE.Path(),[u,v,U,V]=h,k=(V-v)/2;p.moveTo(u+k,v);p.absarc(u+k,v+k,k,-Math.PI/2,-1.5*Math.PI,true);p.lineTo(U-k,V);p.absarc(U-k,v+k,k,Math.PI/2,-Math.PI/2,true);p.closePath();S.holes.push(p)}return crease(new THREE.ExtrudeGeometry(S,{depth:t,bevelEnabled:false,curveSegments:3}),34)};
-  const N=10,l=L/N;for(let i=0;i<N;i++){const h=[];if(i>0&&i<N-1)for(let j=0;j<6;j++){const y=i*l+(j+.5)*l/6;h.push([x0+.0060,y-.0016,x1-.0045,y+.0016])}const G=sh(x0,i*l,x1,(i+1)*l,h),m=new THREE.Matrix4().makeBasis(V3(1,0,0),V3(0,0,-1),V3(0,1,0));if(s<0){G.scale(-1,1,1);const I=G.index.array;for(let k=0;k<I.length;k+=3){const a=I[k];I[k]=I[k+1];I[k+1]=a}}
-   m.setPosition(0,H-t,0);B.add(G,chap,m)}
-  for(const z of[-.0180,-L+.0180])tornC(B,MX(s*.0170,H,z,0,z*40+s),.0030,'cruz')}
+/* ----- reóstato de cursor ----- */
+// Como el del laboratorio, de 330 Ω y 1 A: hilo sobre un tubo de cerámica dentro de una funda de chapa con ranuras arriba y a los costados. z: a lo largo, hacia atrás; el frente, en z = 0
+const RE={W:.0960,H:.1520,L:.4000,g:.0046,t:.0012,yc:.0800,rt:.0265,z0:-.0560,z1:-.3440},REP={w:[.0100,.1235],e:[-.0050,.0270],t:[.0290,.0270],f:[-.0050,.0270]};
+// media funda, la de x > 0. La chapa, desarrollada: s va desde el borde de la abertura de arriba, por el canto y el costado, hasta el borde de abajo. Las ranuras la cruzan en cuatro filas; la primera dobla con el canto de arriba y la última, con el de abajo
+function fundaIN(){const {W,H,L,t}=RE,w=W/2,r=.0045,y0=.0040,A=[],arc=(cx,cy,a0,a1,n)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;A.push([cx+r*Math.cos(a),cy+r*Math.sin(a),Math.cos(a),Math.sin(a)])}};
+ // puntos de la sección (x, y, normal) y tramos con ranura: q = 1
+ const S=[],p=(x,y,nx,ny,q)=>S.push([x,y,nx,ny,q]),xa=RE.g/2,xs=w*.46,Y=[[H-.0245,0],[H-.0315,1],[H-.0555,1],[H-.0795,0],[H-.0865,1],[H-.1095,1],[H-.1325,0],[H-.1385,1]];
+ p(xa,H,0,1,0);p((xa+xs)/2,H,0,1,0);p(xs,H,0,1,1);p((xs+w-r)/2,H,0,1,1);arc(w-r,H-r,Math.PI/2,0,4);A.forEach(a=>p(...a,1));for(const [y,q] of Y)p(w,y,1,0,q);A.length=0;arc(w-r,y0+r,0,-Math.PI/2,3);A.forEach((a,i)=>p(...a,i<2?1:0));p(w-.0110,y0,0,-1,0);
+ const n=48,z0=-.0520,z1=-L+.0360,pa=(z1-z0)/n,Z=[[0,0],[-.0170,0],[-.0345,0]];for(let i=0;i<n;i++)Z.push([z0+i*pa,1],[z0+(i+.54)*pa,0]);Z.push([z0+n*pa,0],[-L+.0180,0],[-L,0]);
+ const P=[],N=[],I=[],K=new Map(),lib=(i,j)=>i<0||j<0||i>=S.length-1||j>=Z.length-1||(S[i][4]&&Z[j][1]),v=(i,j,d,nx,ny,nz)=>{const k=i+'_'+j+'_'+d+'_'+Math.round(nx*9)+'_'+Math.round(ny*9)+'_'+nz;let q=K.get(k);if(q===undefined){q=P.length/3;const s=S[i];P.push(s[0]-s[2]*d*t,s[1]-s[3]*d*t,Z[j][0]);N.push(nx,ny,nz);K.set(k,q)}return q},cuad=(a,b,c,d,nx,ny,nz)=>{ // sentido según la normal
+  const e=k=>V3(P[3*k],P[3*k+1],P[3*k+2]),u=e(b).sub(e(a)).cross(e(c).sub(e(a)));if(u.x*nx+u.y*ny+u.z*nz>0)I.push(a,b,c,a,c,d);else I.push(a,c,b,a,d,c)};
+ for(let i=0;i<S.length-1;i++)for(let j=0;j<Z.length-1;j++){if(lib(i,j))continue;const a=S[i],b=S[i+1];for(const d of[0,1]){const s=d?-1:1;cuad(v(i,j,d,s*a[2],s*a[3],0),v(i+1,j,d,s*b[2],s*b[3],0),v(i+1,j+1,d,s*b[2],s*b[3],0),v(i,j+1,d,s*a[2],s*a[3],0),s*a[2]+s*b[2],s*a[3]+s*b[3],0)}
+  // cantos: donde al lado no hay chapa
+  for(const [k,q] of[[j,1],[j+1,-1]])if(lib(i,q>0?j-1:j+1))cuad(v(i,k,0,0,0,q),v(i+1,k,0,0,0,q),v(i+1,k,1,0,0,q),v(i,k,1,0,0,q),0,0,q);
+  for(const [k,q] of[[i,-1],[i+1,1]])if(lib(q>0?i+1:i-1,j)){const c=S[k],x=q*c[3],y=-q*c[2];cuad(v(k,j,0,x,y,0),v(k,j+1,0,x,y,0),v(k,j+1,1,x,y,0),v(k,j,1,x,y,0),x,y,0)}}
+ return geo(P,N,I)}
+function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=mat('#a4a399',.46,.05,{grain:.000040,gs:.020,cloud:.22,scr:.34,wear:.30,wcol:'#8f8f88',id:'rec'}),fre=mat('#3b3a37',.50,.03,{grain:.000046,gs:.022,cloud:.2,scr:.25,id:'ref'}),cer=mat('#d9d3c2',.72,0,{grain:.00003,gs:.02,id:'rez'});
+ const O={g,o},B=new Body(g),{W,H,L,t}=RE,F=fundaIN(),E=F.clone().scale(-1,1,1);{const I=E.index.array;for(let k=0;k<I.length;k+=3){const a=I[k];I[k]=I[k+1];I[k+1]=a}const q=E.attributes.normal,p=E.attributes.position;for(let i=0;i<q.count;i++)if(q.getX(i)*F.attributes.normal.getX(i)>0)q.setX(i,-q.getX(i))}
+ B.add(F,chap).add(E,chap);for(const s of[-1,1])for(const z of[-.0180,-L+.0180])tornC(B,MX(s*.0140,H,z,0,z*40+s),.0030,'cruz');
  for(const [z,q] of[[-.0066,0],[-L+.0066,Math.PI]])B.add(rbox(W-2*t-.0002,H-t-.0044,.0012,.0003,.0145),fre,MX(0,(H-t+.0040)/2,z,0,q));B.add(rbox(W-2*t-.0004,.0016,L-.004,.0004,.10),fre,MX(0,.0052,-L/2));
  cuRot(B,W-.006,H-.010,8,(x,a,h)=>{const X=v=>a/2+v*1000,Y=v=>h-(v*1000-7),T=(s,u,v,f,al='center',c='#e8e9e3',q=600)=>{x.fillStyle=c;cuT(x,s,X(u),Y(v),f,al,q)};for(const [y,k] of[[.0790,0],[.0600,1]]){x.fillStyle='#e7bd1c';x.fillRect(X(.0235),Y(y+.0135),13.5,13.5);x.strokeStyle='#17181a';x.lineWidth=.9;x.lineJoin='round';x.beginPath();x.moveTo(X(.03025),Y(y+.0118));x.lineTo(X(.0357),Y(y+.0022));x.lineTo(X(.0248),Y(y+.0022));x.closePath();x.stroke();x.fillStyle='#17181a';if(k){x.fillRect(X(.02985),Y(y+.0088),.8,3.4);x.fillRect(X(.02985),Y(y+.0043),.8,.9)}else{x.lineWidth=.5;for(let i=0;i<3;i++){x.beginPath();x.moveTo(X(.0276+i*.0021),Y(y+.0036));x.quadraticCurveTo(X(.0286+i*.0021),Y(y+.0051),X(.0276+i*.0021),Y(y+.0062));x.quadraticCurveTo(X(.0268+i*.0021),Y(y+.0074),X(.0278+i*.0021),Y(y+.0084));x.stroke()}}}
   T('máx. 600 V⎓/∼',.0270,.0510,3.3);T('cursor',REP.w[0]+.0130,REP.w[1]-.0012,3.3,'left');T('extremo',REP.e[0]-.0125,REP.e[1]-.0012,3.3,'right');x.strokeStyle='#e8e9e3';masaS(x,X(REP.t[0]),Y(REP.t[1]-.0145))},'reo',MX(0,H/2+.002,-.0058));
@@ -1330,28 +1359,34 @@ function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=ma
  const vaso=(q,c)=>B.add(lathe([[.0052,0],[.0096,0],[.0096,.0060],[.0086,.0074],[.0052,.0074]],.0007,36,{cl:true}),c,mul(q,AZ)).add(ring(.0021,.0050,0,.0066,.0004,24),c,mul(q,AZ)).add(ring(.0020,.0026,.0010,.0072,.0002,18),M.nik,mul(q,AZ)).add(lathe([[.0021,.0050],[0,.0050]],.0001,16),M.blk2,mul(q,AZ));
  vaso(Q(...REP.w),CU.roj);vaso(Q(...REP.e),CU.neg);vaso(D(...REP.f),CU.neg);{const q=Q(...REP.t);B.add(cyl(.0062,0,.0040,.0006,6),M.nik,mul(q,AZ)).add(cyl(.0074,.0040,.0150,.0010,44),M.yel,mul(q,AZ)).add(ring(.0024,.0060,.0148,.0162,.0004,30),M.gre,mul(q,AZ)).add(cyl(.0023,.0140,.0152,.0002,18),M.blk2,mul(q,AZ))}
  const by=RE.yc;for(const q of[Q(0,by),D(0,by)])B.add(lathe([[.0105,0],[.0205,0],[.0215,.0016],[.0200,.0062],[.0150,.0072],[.0118,.0060],[.0105,.0010]],.0010,34,{cl:true}),M.gom,mul(q,AZ)).add(lathe([[0,-.004],[.0106,-.004],[.0106,.0020],[0,.0020]],.0004,30),M.blk2,mul(q,AZ)).add(ring(.0040,.0072,.0012,.0032,.0005,30),cer,mul(q,AZ));
- const Zc=z=>mul(MX(0,by,z),MX(0,0,0,-Math.PI/2)),l0=.0300,l1=L-.0300;B.add(lathe([[RE.rt-.0060,l0-.0100],[RE.rt-.0012,l0-.0100],[RE.rt-.0012,l1+.0100],[RE.rt-.0060,l1+.0100]],.0010,26,{cl:true,cell:.08}),cer,Zc(0)).add(devanado(RE.rt,l0,l1,(l1-l0)/150,{n:36,k:18}),hiloMat('reo','#8e908a',.34,.72,{ax:[0,0,1],irr:.35}),Zc(0));
+ const Zc=z=>mul(MX(0,by,z),MX(0,0,0,-Math.PI/2)),l0=.0300,l1=L-.0300;B.add(lathe([[RE.rt-.0060,l0-.0100],[RE.rt-.0012,l0-.0100],[RE.rt-.0012,l1+.0100],[RE.rt-.0060,l1+.0100]],.0010,26,{cl:true,cell:.08}),cer,Zc(0)).add(devanado(RE.rt,l0,l1,(l1-l0)/150,{n:36,k:18}),hiloMat('reo','#4d3a33',.40,.55,{ax:[0,0,1],irr:.35}),Zc(0));
  for(const y of[l0-.0050,l1-.0010])B.add(ring(RE.rt-.0014,RE.rt+.0022,y,y+.0060,.0006,40),M.bra,Zc(0));for(const s of[0,1])B.add(rbox(.0300,.0560,.0030,.0008,.012),fre,MX(0,.0480,s?-L+.0220:-.0220));
- B.add(rbox(.0090,.0090,L-.0140,.0006,.06),M.nik,MX(0,H-.0215,-L/2));for(const s of[-1,1])for(const z of[-.0240,-L+.0240])B.add(cyl(.0075,.0001,.0060,.0010,22),M.gom,MX(s*.0340,0,z));
- placaC(B,.0480,.0300,['Reóstato  100 Ω','máx. 1,8 A','600 V⎓/∼'],'reop',mul(MX(0,.1200,-L+.0058),MX(0,0,0,0,Math.PI)));B.done();O.B=B;
- // cursor: base que apoya en la tapa, cuerpo estriado, etiqueta y, por dentro, la escobilla que toca el hilo
- const G=new THREE.Group();g.add(G);O.cg=G;const C=new Body(G),y=H+.0003;C.add(rbox(.0560,.0030,.0480,.0009,.012),CU.neg,MX(0,y+.0015,0)).add(rbox(.0420,.0300,.0360,.0034,.010,3),CU.neg,MX(0,y+.0175,0));for(const s of[-1,1])for(let i=0;i<8;i++)C.add(rbox(.0012,.0220,.0018,.0005,.02),CU.neg,MX(s*.0213,y+.0170,-.0126+i*.0036));
- rotulo(C,.0370,.0310,14,(x,a,h)=>{x.fillStyle='#d5d7d2';x.beginPath();x.rect(.4,.4,a-.8,h-.8);x.fill();x.strokeStyle='#1c2024';x.lineWidth=.5;x.strokeRect(1.4,1.4,a-2.8,h-2.8);x.fillStyle='#1a1d20';cuT(x,'REÓSTATO',a/2,7.6,4.2,'center',700);cuT(x,'100 Ω',a/2,18.6,10.5,'center',800);cuT(x,'máx. 1,8 A',a/2,25.6,4.4,'center',600)},'reoc',MX(0,y+.0327,0,-Math.PI/2));
- C.add(rbox(.0062,.0240,.0300,.0006,.012),CU.neg,MX(0,H-.0105,0)).add(rbox(.0170,.0170,.0260,.0010,.012),M.bra,MX(0,H-.0215,0)).add(rbox(.0080,H-.0290-(by+RE.rt)-.0002,.0130,.0008,.012),M.bra,MX(0,(H-.0290+by+RE.rt)/2,0));C.done();O.C=cuSuelto(C);
- cuPonS(G,cuSombra(.0930,.1300,[{x0:-.028,x1:.028,y0:0,y1:.003,z0:-.024,z1:.024},{x0:-.021,x1:.021,y0:.003,y1:.0325,z0:-.018,z1:.018}]),H+.0005,.9);
+ B.add(rbox(.0090,.0090,L-.0140,.0006,.06),M.bra,MX(0,H-.0215,-L/2));for(const s of[-1,1])for(const z of[-.0240,-L+.0240])B.add(cyl(.0075,.0001,.0060,.0010,22),M.gom,MX(s*.0340,0,z));
+ placaC(B,.0480,.0300,['Reóstato  330 Ω','máx. 1 A','600 V⎓/∼'],'reop',mul(MX(0,.1200,-L+.0058),MX(0,0,0,0,Math.PI)));B.done();O.B=B;
+ // cursor: base con reborde que apoya en la tapa, cuerpo estriado, etiqueta y, por dentro, la escobilla que toca el hilo
+ const G=new THREE.Group();g.add(G);O.cg=G;const C=new Body(G),y=H+.0003;C.add(rbox(.0480,.0034,.0500,.0010,.012),CU.neg,MX(0,y+.0017,0)).add(cuExt([[-19.5,0],[19.5,0],[15.4,4.4],[15.4,15.2],[14.6,16],[-14.6,16],[-15.4,15.2],[-15.4,4.4]],.0470,.0006,1,[],.012),CU.neg,MX(0,y+.0030,-.0235));for(const s of[-1,1])for(let i=0;i<14;i++)C.add(cuTaco(.0010,.0096,.0014),CU.neg,MX(s*.0156,y+.0126,-.0195+i*.0030));
+ rotulo(C,.0420,.0268,16,(x,a,h)=>{x.fillStyle='#d9dad6';x.beginPath();x.rect(.3,.3,a-.6,h-.6);x.fill();x.fillStyle=x.strokeStyle='#1a1d20';x.lineWidth=.35;x.beginPath();x.moveTo(.3,7.6);x.lineTo(a-.3,7.6);x.stroke();cuT(x,'REÓSTATO',2.6,5.8,4.2,'left',700);cuT(x,'330 Ω',a/2,17.2,8.6,'center',800);cuT(x,'1,0 A      1,4 A / 15 min',a/2,23.4,3.4,'center',600)},'reoc',MX(0,y+.0193,0,-Math.PI/2,0,Math.PI/2,'XZY'));
+ C.add(rbox(.0034,.0240,.0300,.0006,.012),CU.neg,MX(0,H-.0105,0)).add(rbox(.0170,.0170,.0260,.0010,.012),M.bra,MX(0,H-.0215,0)).add(rbox(.0080,H-.0290-(by+RE.rt)-.0002,.0130,.0008,.012),M.bra,MX(0,(H-.0290+by+RE.rt)/2,0));C.done();O.C=cuSuelto(C);
+ cuPonS(G,cuSombra(.0930,.1300,[{x0:-.024,x1:.024,y0:0,y1:.0034,z0:-.025,z1:.025},{x0:-.0155,x1:.0155,y0:.0034,y1:.0190,z0:-.0235,z1:.0235}]),H+.0005,.9);
  O.u=0;O.set=u=>{O.u=u;G.position.z=RE.z0+(RE.z1-RE.z0)*u};O.uOf=p=>{const q=p.clone().applyMatrix4(g.matrixWorld.clone().invert());return (q.z-RE.z0)/(RE.z1-RE.z0)};O.set(0);return O}
 // arrastrar el cursor del reóstato O; k: su clave; get, set: posición (0 a 1)
 const reoK=(O,k,get,set)=>{tag(O.B,k);tag(O.C,k+'c');const c=()=>V3(0,RE.H*.7,-.10).applyMatrix4(O.g.matrixWorld);KEYS[k]={dbl:()=>[c(),.62,O.g.rotation.y+.25,.42]};KEYS[k+'c']={grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const d=get()-O.uOf(p);return {move(){const q=planePt(n,h.point);if(q)set(cl(O.uOf(q)+d,0,1))}}},dbl:KEYS[k].dbl}};
+// los cables no paran los toques: un botón que queda detrás de uno se puede pulsar igual
+const sinTocar=B=>{for(const q of B.casters)q.userData.paso=true};
+pickList=(f=>()=>{f();for(let i=PICK.length-1;i>=0;i--)if(PICK[i].userData.paso)PICK.splice(i,1)})(pickList);
 /* ================= las ventanitas de lectura, donde menos estorben ================= */
-// Se prueban abajo en fila, a la izquierda en columna y a la derecha en columna, con el panel de mandos arriba o abajo, y se queda la combinación con la que el montaje sale más grande (misma idea que tfe_ven.js). Solo se decide al abrir o al cambiar el tamaño de la ventana: durante la práctica nada se mueve. Se compara lo lejos que queda la cámara en la dirección en que se mira (dist se mide hasta TG, que cambia de sitio)
+// Se prueban abajo en fila, a la izquierda en columna y a la derecha en columna, con el panel de mandos arriba o abajo, y también las dos cosas a la izquierda, con el panel debajo, que es lo mejor en una ventana baja; se queda la combinación con la que el montaje sale más grande (misma idea que tfe_ven.js). Solo se decide al abrir o al cambiar el tamaño de la ventana: durante la práctica nada se mueve. Se compara lo lejos que queda la cámara en la dirección en que se mira (dist se mide hasta TG, que cambia de sitio)
 // P: lo que devuelve mkPin. o: {port, movil, tumb}: sitios que se prueban en el ordenador, en el móvil de pie y en el móvil tumbado
 function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const c of L)E.classList.toggle(c,c===k)},hue=(a,b,m)=>a.right+m>b.left&&a.left-m<b.right&&a.bottom+m>b.top&&a.top-m<b.bottom,
  cabe=()=>{const a=E.getBoundingClientRect(),b=box.getBoundingClientRect();if(!a.width)return true;if(a.top<b.top+4||a.right>b.right-4||a.left<b.left)return false;for(const q of document.querySelectorAll('.ctls .ctl>*'))if(q.offsetParent&&hue(a,q.getBoundingClientRect(),6))return false;return PM()||!hue(a,mcBox.getBoundingClientRect(),6)};
  let ul='vfi';pon(ul);
  fitV0=()=>{const v=V0(),pm=PM(),C=pm?(TALL?o.movil||['vfi']:o.tumb||['vfi','viz']):o.port||L;let b=null,bp=false,bk=C[0];
-  for(const p of pm?[false]:[false,true]){mcBox.classList.toggle('bt',p);for(const k of C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
-  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
+  const sit=p=>{mcBox.classList.toggle('bt',p>0);mcBox.classList.toggle('bi',p===2);E.style.bottom=p===2?mcBox.offsetHeight+18+'px':''};
+  for(const p of pm?[0]:[0,1,2]){sit(p);for(const k of p===2?C.filter(k=>k==='viz'):C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p===1?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
+  sit(+bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}
+// una fila de botones o de ventanitas que pasa del centro reserva toda su franja, también el centro justo: por esa rendija el encuadre metía la pieza más alta y dejaba el montaje a un lado
+deskZones=(f=>br=>{const Z=f(br);for(const z of Z)if(z.ex<=.0301)z.ex=1e-6;return Z})(deskZones);
 // Las pantallas copiadas en las ventanitas se dibujan de nuevo con un punto por cada punto del monitor: la copia reducida del lienzo del aparato salía a escalones
 {const RO=typeof ResizeObserver==='undefined'?null:new ResizeObserver(E=>{for(const e of E){const d=e.target,b=e.devicePixelContentBoxSize&&e.devicePixelContentBoxSize[0];d._pt=b?[b.inlineSize,b.blockSize]:null;d._dis.copia(d)}});
  Disp.prototype.dom=function(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;d.style.aspectRatio=d.width+'/'+d.height;if(cls)d.className=cls;d._dis=this;this.D.push(d);this.copia(d);if(RO)try{RO.observe(d,{box:'device-pixel-content-box'})}catch(e){RO.observe(d)}return d};
@@ -1360,50 +1395,57 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
 /* ================= el sitio de cada cosa ================= */
 // Como en la foto de la ficha: detrás, la fuente, el amplificador y su polímetro; delante, la lámpara y la célula, una frente a otra, con los filtros a la izquierda; a la derecha, el reóstato, a lo largo, y delante de él el polímetro que mide U.
 // [x, z, giro] de cada aparato; fil: sitio de cada filtro en la mesa
-const LAY={S:{fue:[-.226,-.170,.10],amp:[-.002,-.196,.03],m1:[.158,-.168,-.10],rh:[.290,.014,-.03],m2:[.128,.226,-.12],opt:[-.082,.034,0],fil:[[-.262,.150],[-.322,.118],[-.262,.088],[-.322,.056],[-.262,.026]],rot:.150},
+const LAY={S:{fue:[-.226,-.170,.10],amp:[-.002,-.196,.03],m1:[.158,-.196,-.10],rh:[.290,.014,-.03],m2:[.126,.190,-.10],opt:[-.100,.116,0],fil:[[-.268,.206],[-.328,.174],[-.268,.142],[-.328,.110],[-.268,.080]],rot:.122},
  T:{fue:[-.104,-.285,.04],amp:[.104,-.285,-.04],m1:[.112,.000,-.06],rh:[-.176,.232,.02],m2:[-.020,.014,.02],opt:[.040,.238,0],fil:[[-.150,.372],[-.088,.378],[-.026,.374],[.036,.380],[.098,.374]],rot:.128}};
 const LY=()=>LAY[TALL?'T':'S'];
 /* ================= aparatos comunes ================= */
-const FUE=fuenteIN(SC),AMP=ampliIN(SC),RHE=reostatoIN(SC),M1=polim('SALIDA','sa'),M2=polim('TENSIÓN U','u');
+const FUE=fuenteIN(SC),AMP=ampliIN(SC,'am',1),RHE=reostatoIN(SC),M1=polim('SALIDA','sa'),M2=polim('TENSIÓN U','u');
 /* ================= la lámpara y la célula fotoeléctrica ================= */
-// En el grupo OPT la luz va hacia +x, a la altura YAX. Lámpara de filamento de 6 V y 10 W; célula de vacío con su esquema en el frente. Cajas de chapa gris sobre bases negras, como las de la foto
-const OPT=new THREE.Group();SC.add(OPT);const YAX=.084,LX=-.071,CX=.065,LBX=.092,CBX=.080,BZ=.086,BAS=.026,LBH=.104,CBH=.112;
-const OPG=mat('#4d5357',.44,.05,{grain:.000040,gs:.030,cloud:.24,scr:.32,wear:.32,wcol:'#8d9296',id:'opg'}),OPT_N=mat('#141518',.36,.12,{grain:.000014,gs:.02,cloud:.25,scr:.25,wear:.35,wcol:'#6d7073'}),TOR=mat('#a2a8ab',.42,.25,{grain:.00002,gs:.02,cloud:.25,scr:.25}),CHA=mat('#c4c8cb',.30,.90,{brush:2,cloud:.25,scr:.35});
-const AXN=MX(0,0,0,0,0,Math.PI/2),AXP=MX(0,0,0,0,0,-Math.PI/2); // llevan el eje y a −x y a +x
-// caja de chapa sobre su base. Con ranuras (hu), la tapa va aparte y debajo queda hueco: por ellas se ve la luz de dentro
-function cajaOP(B,x,w,h,hu){const y=BAS+.0004;B.add(rbox(w,BAS,BZ,.0028,.016),CU.neg,MX(x,BAS/2+.0002,0));
- if(!hu)B.add(rbox(w,h,BZ,.0016,.0135),OPG,MX(x,y+h/2,0));else{for(const s of[-1,1])B.add(rbox(w,h,.0030,.0016,.0135,1),OPG,MX(x,y+h/2,s*(BZ/2-.0015))).add(rbox(.0030,h,BZ-.0030,.0013,.0135,1),OPG,MX(x+s*(w/2-.0015),y+h/2,0));const a=w*500,b=BZ*500;B.add(cuExt(cuRR(-a+2,-b+2,a-2,b-2,1,1),.0014,.0003,1,hu,.024),OPG,MX(x,y+h-.0017,0,-Math.PI/2))}
- for(const s of[-1,1])for(const q of[-1,1])B.add(cyl(.0070,0,.0010,.0003,14),M.gom,MX(x+s*(w/2-.012),0,q*(BZ/2-.012)))}
-const OPB=new Body(OPT);{const B=OPB,hu=[];for(let i=0;i<10;i++){const u=-28.8+i*6.4;hu.push(cuRR(u-1.6,-21,u+1.6,21,1.3,1).reverse())}cajaOP(B,LX,LBX,LBH,hu);cajaOP(B,CX,CBX,CBH);
- // lámpara: dos tornillos moleteados con los que se centra el filamento, su ranura, el rótulo de la base y la boca
- for(const s of[-1,1]){const m=MX(LX+s*.017,.0405,BZ/2);B.add(cyl(.0030,-.0010,.0050,.0003,16),M.nik,mul(m,AZ)).add(lathe([[0,.0030],[.0075,.0030],[.0075,.0115],[.0066,.0125],[0,.0125]],.0006,60,{mod:KN(30,.035),r0:.0070,cell:.02}),TOR,mul(m,AZ))}
- B.add(cuTaco(.0130,.0032,.0008),M.blk2,MX(LX,.0405,BZ/2));
- cuRot(B,.0800,.0160,14,(x,w,h)=>{x.fillStyle='#e6e7e1';cuT(x,'máx. 6 V / 10 W',w/2,10.6,6.6,'center',600)},'pll',MX(LX,BAS/2,BZ/2+.0002));
- B.add(ring(.0170,.0210,-.0010,.0100,.0008,48),OPT_N,mul(MX(LX+LBX/2,YAX,0),AXP)).add(ring(.0170,.0235,-.0004,.0016,.0005,48),OPT_N,mul(MX(LX+LBX/2,YAX,0),AXP));
- // célula: boca con la corredera entre dos guías, y el tubo en el que encajan los filtros
- {const c=[];for(let i=0;i<40;i++){const t=-i/40*2*Math.PI;c.push([19*Math.cos(t),19*Math.sin(t)])}B.add(cuExt(cuRR(-20.4,-21,20.4,21,2,3),.0020,.0004,1,[c],.010),OPT_N,mul(MX(CX-CBX/2-.0036,YAX,0),MX(0,0,0,0,-Math.PI/2)))}
- for(const s of[-1,1])B.add(rbox(.0036,.0034,.0408,.0004,.012),OPT_N,MX(CX-CBX/2-.0018,YAX+s*.0177,0));
- B.add(ring(.0190,.0220,0,.0164,.0006,52),OPT_N,mul(MX(CX-CBX/2-.0056,YAX,0),AXN)).add(cyl(.0190,-.0002,.0003,.0001,36),M.blk2,mul(MX(CX-CBX/2,YAX,0),AXN));
- // esquema de la célula: el ánodo, a la izquierda, y el cátodo, a la derecha, con sus dos conexiones hasta los bornes
- cuRot(B,.0740,.1060,11,(x,w,h)=>{const W='#eceee8',cx=w/2,cy=36,R=17;x.strokeStyle=x.fillStyle=W;x.lineWidth=1.05;x.lineCap='round';x.lineJoin='round';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.beginPath();x.moveTo(cx-6.4,cy-9.4);x.lineTo(cx-6.4,cy+9.4);x.stroke();x.beginPath();x.moveTo(cx+6.4,cy-6);x.lineTo(cx+6.4,cy+6);x.moveTo(cx+6.4,cy);x.lineTo(cx+1.4,cy-3.2);x.lineTo(cx+1.4,cy+3.2);x.closePath();x.stroke();
-  x.beginPath();x.moveTo(cx-6.4,cy);x.lineTo(cx-R-7.4,cy);x.lineTo(cx-R-7.4,cy+36);x.lineTo(cx-18,cy+36);x.lineTo(cx-18,h-1);x.moveTo(cx+6.4,cy);x.lineTo(cx+R+7.4,cy);x.lineTo(cx+R+7.4,cy+36);x.lineTo(cx+18,cy+36);x.lineTo(cx+18,h-1);x.stroke();cuT(x,'A',cx-24.5,h-5,7,'center',700);cuT(x,'K',cx+24.5,h-5,7,'center',700)},'pce',MX(CX,BAS+CBH/2-.0010,BZ/2+.0002));
+// En el grupo OPT la luz va hacia +x, a la altura YAX. Medidas sacadas de una foto del laboratorio: las dos cajas son iguales, de 74 × 92 × 127 mm, con dos placas negras que llegan hasta la mesa, una tapa de chapa gris entre ellas y la base más estrecha. La lámpara, de filamento, máx. 12 V y 10 W, lleva las ranuras arriba, una barra gris en el costado y un tubo en el que encajan los filtros; la célula, su esquema en el costado, una pletina negra que la tapa y su tubo
+const OPT=new THREE.Group();SC.add(OPT);const YAX=.0815,LX=-.0600,CX=.0580,LBX=.0740,CBX=.0740,BZ=.0920,BAS=.0340,BZB=.0700,OPH=.1270,TLA=.0123,TCE=.0123; // BZB: ancho de la base; TLA y TCE: lo que sobresalen los tubos de la lámpara y de la célula
+const OPG=mat('#5d6367',.46,.05,{grain:.000040,gs:.030,cloud:.24,scr:.28,wear:.25,wcol:'#8d9296',id:'opg'}),OPT_N=mat('#141518',.36,.12,{grain:.000014,gs:.02,cloud:.25,scr:.25,wear:.35,wcol:'#6d7073'}),BAG=mat('#70767a',.50,.02,{grain:.000024,gs:.026,cloud:.22,scr:.25,id:'bag'});
+const CEL_V=mat('#22343c',.10,.10,{cloud:.15,id:'celv'}); // la ampolla de la célula
+const AXN=MX(0,0,0,0,0,Math.PI/2),AXP=MX(0,0,0,0,0,-Math.PI/2),PLX=(x,y,z)=>mul(MX(x,y,z),MX(0,0,0,0,Math.PI/2)); // AXN y AXP llevan el eje y a −x y a +x; PLX: una chapa recortada, con su grosor a lo largo de x y su ancho hacia −z
+const cirIN=(r,n,x=0,y=0)=>Array.from({length:n},(_,i)=>{const t=-i/n*2*Math.PI;return [x+r*Math.cos(t),y+r*Math.sin(t)]});
+// hu: ranuras de la tapa; con ellas, por dentro se ve la luz. ho: orificio de la placa de −x
+function cajaOP(B,x,hu,ho=[]){const D=LBX,b=BZ*500,e=BZB*500,h=OPH*1000,y0=BAS*1000,t=.0030,l=D-2*t,o=[[-e+1,.2],[e-1,.2],[e,1.2],[e,y0],[b-1,y0+2.6],[b,y0+4]];for(const [s,A] of[[1,[0,1,2,3,4]],[-1,[4,3,2,1,0]]])for(const i of A){const a=i/4*Math.PI/2;o.push([s*(b-3.2+3.2*Math.cos(a)),h-3.2+3.2*Math.sin(a)])}o.push([-b,y0+4],[-b+1,y0+2.6],[-e,y0],[-e,1.2]);
+ for(const s of[-1,1])B.add(cuExt(o,t,.0006,1,s<0?ho:[],.014),OPT_N,PLX(x+s*(D/2-t/2)-t/2,0,0));
+ B.add(rbox(l+.0004,BAS-.0006,BZB-.0016,.0008,.016),CU.neg,MX(x,BAS/2+.0004,0)).add(rbox(l,.0032,BZ-.0014,.0005,.02),CU.neg,MX(x,BAS+.0018,0));
+ // tapa: dos costados doblados arriba y, entre ellos, la chapa de arriba
+ const L=[[b-.8,y0+3.6]];for(let i=0;i<=5;i++){const a=i/5*Math.PI/2;L.push([b-4.2+3.4*Math.cos(a),h-4.0+3.4*Math.sin(a)])}L.push([b-7,h-.6],[b-7,h-2]);for(let i=5;i>=0;i--){const a=i/5*Math.PI/2;L.push([b-4.2+2.0*Math.cos(a),h-4.0+2.0*Math.sin(a)])}L.push([b-2.2,y0+3.6]);
+ for(const q of[L,L.map(([u,v])=>[-u,v]).reverse()])B.add(cuExt(q,l,.0001,1,[],.0135),OPG,PLX(x-l/2,0,0));
+ B.add(cuExt(cuRR(-l*500,-b+6.9,l*500,b-6.9,.2,1),.0014,.0001,1,hu||[],.022),OPG,MX(x,OPH-.0020,0,-Math.PI/2));if(hu)B.add(rbox(l,.0020,BZ-.0060,.0004,.03),CU.neg,MX(x,BAS+.0044,0));
+ for(const s of[-1,1])for(const q of[-1,1])B.add(cyl(.0060,0,.0012,.0003,14),M.gom,MX(x+s*(D/2-.012),0,q*(BZB/2-.011)))}
+const OPB=new Body(OPT);{const B=OPB,hu=[];for(let i=0;i<10;i++){const u=-28.8+i*6.4;hu.push(cuRR(u-1.1,-15.5,u+1.1,15.5,1,1).reverse())}cajaOP(B,LX,hu);cajaOP(B,CX,null,[cirIN(7.6,26,0,YAX*1000)]);const zb=BZB/2-.0008,zc=BZ/2-.0008,xl=LX+LBX/2,xc=CX-CBX/2;
+ // lámpara: barra del costado, rótulo y raya de la base, y el tubo
+ B.add(rbox(.0480,.0190,.0128,.0024,.014,3),BAG,MX(LX,BAS+.0138,zc+.0062));
+ cuRot(B,.0660,.0300,14,(x,w,h)=>{x.fillStyle='#e6e7e1';cuT(x,'máx. 12 V/10 W',w/2-1.4,h-12.5,4.1,'right',600);x.fillRect(w/2+20,.4,.7,h-1.6)},'pll',MX(LX,BAS/2-.0004,zb+.0002));
+ B.add(ring(.0178,.0199,-.0006,TLA,.0007,52),OPT_N,mul(MX(xl,YAX,0),AXP));
+ // célula: placa en C, por la que corre la pletina, tubo encima y, detrás del orificio por el que entra la luz, la ampolla
+ {const o=[],a0=Math.asin(9.5/29);for(let i=0;i<=26;i++){const a=a0+i/26*(2*Math.PI-2*a0);o.push([-29*Math.cos(a),29*Math.sin(a)])}o.push([16.6,-9.5],[16.6,9.5]);B.add(cuExt(o.map(([u,v])=>[u,v]).reverse(),.0026,.0004,1,[],.012),OPT_N,PLX(xc-.0026,YAX,0))}
+ B.add(ring(.0178,.0199,.0026,TCE,.0006,52),OPT_N,mul(MX(xc,YAX,0),AXN)).add(lathe([[.0130,-.0110],[.0130,-.0030],[.0072,-.0030],[.0058,-.0016],[.0030,-.0009],[0,-.0007]],.0010,28),CEL_V,mul(MX(xc,YAX,0),AXN));
+ for(const [y,z,d] of[[.0246,0,.0026],[-.0256,0,.0026],[-.0066,-.0364,0]])tornC(B,mul(MX(xc-d,YAX+y,z),AXN),.0022,'hex',M.nik,y*90);
+ // esquema de la célula: a la izquierda el ánodo y a la derecha el cátodo, K, con sus dos conexiones hasta los bornes; debajo, un tornillo
+ cuRot(B,.0640,.0800,12,(x,w,h)=>{const W='#eceee8',cx=w/2,cy=h-(93.5-38.5),R=16.2,L=(...p)=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(cx+a,b):x.moveTo(cx+a,b));x.stroke()};x.strokeStyle=x.fillStyle=W;x.lineWidth=1.1;x.lineCap='butt';x.lineJoin='miter';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();L([-5.8,cy-8.8],[-5.8,cy+8.8]);L([5.8,cy-8.8],[5.8,cy+3.6]);L([5.8,cy+3.6],[0,cy+5.8],[5.8,cy+9],[5.8,cy+3.6]);
+  L([-5.8,cy],[-23,cy],[-23,cy+29.4],[-9.5,cy+29.4],[-9.5,h]);L([5.8,cy],[23,cy],[23,cy+29.4],[9.5,cy+29.4],[9.5,h]);x.lineWidth=.5;L([6.2,cy-3.6],[20.6,cy-11]);cuT(x,'K',cx+23.6,cy-10,6,'center',600)},'pce',MX(CX,.0385+.0400,zc+.0002));tornC(B,mul(MX(CX,.0484,zc),AZ),.0024,'hex',M.nik,.3);tornC(B,mul(MX(LX,.0484,-zc,0,Math.PI),AZ),.0024,'hex',M.nik,1.1);tornC(B,mul(MX(CX,.0484,-zc,0,Math.PI),AZ),.0024,'hex',M.nik,2.1);
 }
-// bornes: los de la lámpara, detrás; los de la célula, delante
-const OQ={l0:MX(LX+.0130,.0135,-BZ/2,0,Math.PI),l1:MX(LX-.0130,.0135,-BZ/2,0,Math.PI),A:MX(CX-.018,.0135,BZ/2),K:MX(CX+.018,.0135,BZ/2)};for(const k in OQ)sockIN(OPB,OQ[k],k==='A'?M.blu:k==='K'?CU.ama:CU.neg);OPB.done();
-/* ================= la corredera que tapa la célula ================= */
-const SHU=new THREE.Group();OPT.add(SHU);SHU.position.set(CX-CBX/2-.0018,YAX,0);const SHB=new Body(SHU);{const c=[];for(let i=0;i<32;i++){const t=-i/32*2*Math.PI;c.push([17+11.8*Math.cos(t),11.8*Math.sin(t)])}
- // en el plano de la pletina, x va hacia −z
- SHB.add(cuExt(cuRR(-36,-15.4,34,15.4,2,2),.0022,.0004,1,[c],.012),CHA,MX(-.0011,0,0,0,Math.PI/2)).add(cyl(.0024,.0340,.0620,.0004,14),CHA,MX(-.0016,0,0,Math.PI/2)).add(lathe([[0,.0600],[.0062,.0600],[.0078,.0620],[.0078,.0700],[.0062,.0725],[0,.0725]],.0012,36,{mod:KN(20,.04),r0:.0074}),CU.neg,MX(-.0016,0,0,Math.PI/2))}SHB.done();cuSuelto(SHB);
+// bornes: los de la lámpara, detrás; los de la célula, delante, en la base
+const OQ={l0:MX(LX+.0095,.0165,-(BZB/2-.0008),0,Math.PI),l1:MX(LX-.0095,.0165,-(BZB/2-.0008),0,Math.PI),A:MX(CX-.0095,.0165,BZB/2-.0008),K:MX(CX+.0095,.0165,BZB/2-.0008)};for(const k in OQ)sockIN(OPB,OQ[k],k==='A'?CU.roj:CU.neg);OPB.done();
+/* ================= la pletina que tapa la célula ================= */
+// Negra, con la punta redonda, una ranura y un tetón de níquel del que se tira: al empujarla hacia dentro, tapa el orificio. En su plano, x va hacia −z; en el dibujo está fuera, como al destapar
+const SHU=new THREE.Group();OPT.add(SHU);SHU.position.set(CX-CBX/2,YAX,0);const SHB=new Body(SHU);{const o=[[-9.5,-9.1],[-9.5,9.1],[-54.4,9.1]];for(let i=1;i<12;i++){const t=Math.PI/2+i/12*Math.PI;o.push([-54.4+9.1*Math.cos(t),9.1*Math.sin(t)])}o.push([-54.4,-9.1]);
+ SHB.add(cuExt(o,.0020,.0004,1,[cuRR(-37,-7,-35.6,7,.6,2).reverse()],.012),OPT_N,PLX(-.0023,0,0)).add(cyl(.0023,-.0004,.0112,.0005,18),M.nik,mul(MX(-.0022,0,.0570),AXN))}SHB.done();cuSuelto(SHB);
 /* ================= la luz de la lámpara: lo que se ve por las ranuras y por la boca ================= */
-const LUZ={on:-1};{const t=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#120b05';x.fillRect(0,0,w,h);const g=x.createRadialGradient(w*.52,h/2,4,w*.52,h/2,w*.62);g.addColorStop(0,'#fff7e2');g.addColorStop(.16,'#ffe2a6');g.addColorStop(.42,'#c98a3e');g.addColorStop(.75,'#553214');g.addColorStop(1,'#1a0e06');x.fillStyle=g;x.fillRect(0,0,w,h)});LUZ.a=new THREE.MeshBasicMaterial({map:t,toneMapped:false});const q=new THREE.Mesh(new THREE.PlaneGeometry(LBX-.004,BZ-.004).rotateX(-Math.PI/2),LUZ.a);q.position.set(LX,BAS+LBH-.016,0);q.userData.noFit=true;OPT.add(q);
- const u=canvasTex(128,128,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2);g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#fff3cf');g.addColorStop(.86,'#ffd48a');g.addColorStop(1,'#8a5a22');x.fillStyle=g;x.fillRect(0,0,w,h)});LUZ.b=new THREE.MeshBasicMaterial({map:u,toneMapped:false});const d=new THREE.Mesh(new THREE.CircleGeometry(.0171,36).rotateY(Math.PI/2),LUZ.b);d.position.set(LX+LBX/2+.0012,YAX,0);d.userData.noFit=true;OPT.add(d)}
+const LUZ={on:-1};{const t=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#120b05';x.fillRect(0,0,w,h);const g=x.createRadialGradient(w*.52,h/2,4,w*.52,h/2,w*.62);g.addColorStop(0,'#fff7e2');g.addColorStop(.16,'#ffe2a6');g.addColorStop(.42,'#c98a3e');g.addColorStop(.75,'#553214');g.addColorStop(1,'#1a0e06');x.fillStyle=g;x.fillRect(0,0,w,h)});LUZ.a=new THREE.MeshBasicMaterial({map:t,toneMapped:false});const q=new THREE.Mesh(new THREE.PlaneGeometry(LBX-.0060,BZ-.0044).rotateX(-Math.PI/2),LUZ.a);q.position.set(LX,OPH-.0180,0);q.userData.noFit=true;OPT.add(q);
+ const u=canvasTex(128,128,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,2,w/2,h/2,w/2);g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#fff3cf');g.addColorStop(.86,'#ffd48a');g.addColorStop(1,'#8a5a22');x.fillStyle=g;x.fillRect(0,0,w,h)});LUZ.b=new THREE.MeshBasicMaterial({map:u,toneMapped:false});const d=new THREE.Mesh(new THREE.CircleGeometry(.0178,36).rotateY(Math.PI/2),LUZ.b);d.position.set(LX+LBX/2+.0012,YAX,0);d.userData.noFit=true;OPT.add(d)}
 /* ================= los filtros de interferencia ================= */
 // Un aro negro con la longitud de onda grabada y un vidrio que refleja como un espejo teñido. El que no está puesto descansa en la mesa, en su sitio
 const FILT=[{l:366,c:'#4a2c9c',g:'#6a35e0'},{l:405,c:'#6f3fe0',g:'#8a4dff'},{l:436,c:'#2f74f5',g:'#3d6bff'},{l:546,c:'#33c765',g:'#52e05a'},{l:578,c:'#e6bd22',g:'#ffd22e'}]; // nm; color del vidrio y de la luz que pasa
-const FRO=.026,FH_=.012,uFE=FILT.map(()=>({value:0})),SOMF=cuSombra(.096,.096,[{r:FRO,y0:0,y1:FH_}],1);
-const FIL=FILT.map((F,i)=>{const gl=mat(F.c,.10,.55,{cloud:.12,scr:.18,uniforms:{uEm:uFE[i],uEc:{value:lin(F.g)}},head:'uniform float uEm;uniform vec3 uEc;',frag:'{float r=length(vOP.xz)/.0198;diffuseColor.rgb*=mix(1.18,.62,r*r*r);}totalEmissiveRadiance+=uEm*uEc;',id:'filv'}),
- tx_=canvasTex(384,384,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#f0f0ea';x.font='700 38px '+FONT;x.textAlign='center';const t=F.l+' nm',R=w/2*(.0229/FRO);x.translate(w/2,h/2);for(const a0 of[0,Math.PI]){x.save();x.rotate(a0-.215*(t.length-1)/2);for(const c of t){x.fillText(c,0,-R+13);x.rotate(.215)}x.restore()}}),gr=mat('#ffffff',.5,0,{map:tx_,transparent:true,depthWrite:false,nocast:true,id:'rtfil',order:3});tx_.minFilter=THREE.LinearMipMapLinearFilter;
- const o=cuMov(SC,(B,mt)=>{B.add(lathe([[FRO,0],[FRO,FH_],[.0196,FH_],[.0196,.0040],[.0223,.0040],[.0223,0]],.0005,44,{cl:true}),mt(OPT_N)).add(lathe([[.0256,.0030],[.0266,.0034],[.0266,.0081],[.0256,.0085]],.0003,72,{mod:KN(48,.028),r0:.0262}),mt(OPT_N)).add(cyl(.0198,.0056,.0088,.0002,36,{cell:.010}),mt(gl)).add(new THREE.PlaneGeometry(2*FRO,2*FRO).rotateX(-Math.PI/2),mt(gr),MX(0,FH_+.0001,0))});
+// Medidas: aro de 44 mm con un cuello que entra en el tubo de la lámpara; por fuera, su longitud de onda
+const FRO=.0219,FH_=.0126,FCU=.0056,uFE=FILT.map(()=>({value:0})),SOMF=cuSombra(.084,.084,[{r:.0172,y0:0,y1:FCU},{r:FRO,y0:FCU,y1:FH_}],1);
+const FIL=FILT.map((F,i)=>{const gl=mat(F.c,.10,.55,{cloud:.12,scr:.18,uniforms:{uEm:uFE[i],uEc:{value:lin(F.g)}},head:'uniform float uEm;uniform vec3 uEc;',frag:'{float r=length(vOP.xz)/.0172;diffuseColor.rgb*=mix(1.18,.62,r*r*r);}totalEmissiveRadiance+=uEm*uEc;',id:'filv'}),
+ tx_=canvasTex(1024,96,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#f0f0ea';x.font='700 70px '+FONT;x.textAlign='center';x.fillText(F.l+' nm',w/2,h*.76)}),gr=mat('#ffffff',.5,0,{map:tx_,transparent:true,depthWrite:false,nocast:true,id:'rtfil',order:3});tx_.minFilter=THREE.LinearMipMapLinearFilter;tx_.wrapS=THREE.RepeatWrapping;tx_.repeat.set(2,1);tx_.offset.set(.5,0);
+ const o=cuMov(SC,(B,mt)=>{B.add(lathe([[.0172,0],[.0172,FCU],[FRO,FCU],[FRO,FH_],[.0176,FH_],[.0170,FH_-.0014],[.0158,FH_-.0014],[.0158,0]],.0005,44,{cl:true}),mt(OPT_N)).add(cyl(.0168,FH_-.0044,FH_-.0024,.0002,36,{cell:.010}),mt(gl)).add(new THREE.CylinderGeometry(FRO+.0001,FRO+.0001,.0058,44,1,true),mt(gr),MX(0,(FCU+FH_)/2,0))});
  tag(o.B,'fil'+i);o.som=cuPonS(o.casa,SOMF);o.u=0;o.de=0;o.a=0;return o});
 /* ================= rótulos en la mesa ================= */
 const ROT=[['SALIDA','1 V = 10 nA','sa'],['TENSIÓN U','entre el ánodo y el cátodo','u']].map(([a,b,k])=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);rotMesa(B,0,0,0,a,b,'p'+k);B.done();return g});
@@ -1418,26 +1460,26 @@ const CBS={},CBC={S:{},T:{}},PLG={};const CLV={};
  const R=new Body(RHE.g);CLV.e1=P(R,RHE.q.e,'r',176);CLV.e2=P(R,CLV.e1.m,'r',-12);CLV.w1=P(R,RHE.q.w,'b',-140);CLV.w2=P(R,CLV.w1.m,'b',-52);R.done();
  // la del extremo de atrás mira hacia donde le llega el cable, que cambia de una disposición a otra
  PLG.f={};for(const [k,a] of[['S',4],['T',172]]){const B=new Body(RHE.g);CLV['f'+k]=P(B,RHE.q.f,'b',a);PLG.f[k]=B.done()}
- for(const [k,M_] of[['1',M1],['2',M2]]){const B=new Body(M_.G);CLV['V'+k]=P(B,M_.jack('V'),'r',-78);CLV['C'+k]=P(B,M_.jack('COM'),'b',-100);B.done();PLG[k]=B}PLG.F=F;PLG.A=A;PLG.O=O;PLG.R=R}
+ for(const [k,M_] of[['1',M1],['2',M2]]){const B=new Body(M_.G);CLV['V'+k]=P(B,M_.jack('V'),'r',k==='2'?-34:-78);CLV['C'+k]=P(B,M_.jack('COM'),'b',k==='2'?-72:-100);B.done();PLG[k]=B}PLG.F=F;PLG.A=A;PLG.O=O;PLG.R=R}
 function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),X={F:f(l.fue),A:f(l.amp),O:f(l.opt),R:f(l.rh),M1:f(l.m1),M2:f(l.m2)},H=[],B=new Body(SC),C=CBC[k],E=(m,c)=>enMar(X[m],CLV[c]),T=(n,a,z,v,o)=>{C[n]=cuTub(B,cuCab(a,z,v,o,H),CLM[a.c][1])};
- if(k==='S'){T('K1',E('O','l0'),E('F','a0'),[[-.190,-.048],[-.262,-.082]]);T('K2',E('O','l1'),E('F','a6'),[[-.205,-.034],[-.252,-.070]]);
+ if(k==='S'){T('K1',E('O','l0'),E('F','a0'),[[-.176,.036],[-.205,-.010],[-.262,-.062],[-.292,-.090]]);T('K2',E('O','l1'),E('F','a6'),[[-.196,.040],[-.224,.004],[-.262,-.044],[-.275,-.082]]);
   T('R2',E('F','dp1'),E('A','gnd'),[[-.118,-.112]]);
   T('B1',E('F','dn'),E('R','fS'),[[-.115,-.092],[.000,-.104],[.110,-.098],[.196,-.098],[.226,-.190],[.226,-.350],[.244,-.430]]);
   T('R1',E('F','dp2'),E('R','e1'),[[-.150,-.076],[-.040,-.070],[.090,-.050],[.180,-.010],[.225,.040]]);
-  T('Y1',E('O','K'),E('A','in'),[[.040,.092],[.052,.030],[.030,-.040],[-.030,-.100]]);
-  T('B3',E('O','A'),E('R','w1'),[[-.018,.110],[.050,.104],[.130,.082],[.205,.076],[.252,.074]]);
-  T('R4',E('A','op'),E('M1','V1'),[[.068,-.128],[.130,-.108],[.178,-.100]]);T('B4',E('A','on'),E('M1','C1'),[[.094,-.140],[.140,-.120]]);
-  T('R3',E('R','e2'),E('M2','V2'),[[.312,.110],[.300,.190],[.250,.262],[.190,.292]]);T('B2',E('R','w2'),E('M2','C2'),[[.332,.130],[.322,.215],[.268,.296],[.172,.318]])}
+  T('Y1',E('O','K'),E('A','in'),[[.018,.196],[.046,.160],[.040,.070],[.006,-.030],[-.036,-.104]]);
+  T('B3',E('O','A'),E('R','w1'),[[-.018,.206],[.030,.192],[.060,.130],[.100,.066],[.150,.046],[.205,.056],[.252,.070]]);
+  T('R4',E('A','op'),E('M1','V1'),[[.066,-.136],[.118,-.124],[.172,-.120]]);T('B4',E('A','on'),E('M1','C1'),[[.096,-.146],[.134,-.138]]);
+  T('R3',E('R','e2'),E('M2','V2'),[[.310,.106],[.300,.170],[.258,.222],[.210,.246]]);T('B2',E('R','w2'),E('M2','C2'),[[.330,.126],[.322,.190],[.276,.246],[.210,.274],[.166,.276]])}
  else{T('K1',E('O','l0'),E('F','a0'),[[-.050,.140],[-.088,.090],[-.094,-.060],[-.104,-.172],[-.142,-.222]]);T('K2',E('O','l1'),E('F','a6'),[[-.062,.150],[-.099,.100],[-.103,-.050],[-.114,-.170],[-.142,-.210]]);T('R2',E('F','dp1'),E('A','gnd'),[[.012,-.225]]);
   T('B1',E('F','dn'),E('R','fT'),[[-.048,-.205],[-.085,-.206],[-.120,-.200]]);
   T('R1',E('F','dp2'),E('R','e1'),[[-.076,-.170],[-.108,-.090],[-.111,.080],[-.112,.200],[-.128,.268]]);
   T('R3',E('R','e2'),E('M2','V2'),[[-.140,.316],[-.104,.268],[-.094,.160],[-.040,.108]]);T('B2',E('R','w2'),E('M2','C2'),[[-.136,.300],[-.112,.255],[-.103,.150],[-.060,.098]]);
   T('Y1',E('O','K'),E('A','in'),[[.158,.300],[.180,.240],[.184,.060],[.172,-.090],[.090,-.200]]);
-  T('B3',E('O','A'),E('R','w1'),[[.050,.322],[-.060,.324],[-.120,.316]]);
+  T('B3',E('O','A'),E('R','w1'),[[.064,.318],[.010,.332],[-.056,.334],[-.110,.324],[-.140,.306]]);
   T('R4',E('A','op'),E('M1','V1'),[[.166,-.190],[.178,-.090],[.176,.050],[.150,.082]]);T('B4',E('A','on'),E('M1','C1'),[[.190,-.190],[.194,-.070],[.188,.064],[.140,.098]])}
  // cables de red, por detrás de la mesa
  for(const [q,x] of[['F',-.05],['A',.05]]){const m=mul(X[q],inM,MX(-.052,.044,-IN.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cableRed(B,m,[[p.x+x*.2,-.420],[p.x+x*.3,-.480]])}
- B.done();B.g.visible=false;CBS[k]=B}
+ B.done();sinTocar(B);B.g.visible=false;CBS[k]=B}
 cables('S');cables('T');
 
 /* ================= cámara ================= */
@@ -1679,11 +1721,11 @@ function tablas(){IKT=[];const planck=(l,T)=>Math.pow(l,-5)/(Math.exp(HP*CL_/(l*
 // corriente de la célula, en nA, con el filtro k y la tensión de frenado U (ánodo negativo respecto del cátodo)
 function cellI(k,U){const T=IKT[k],x=Math.max(0,U)/DU,i=Math.floor(x),ik=i>=NU-1?0:T[i]+(T[i+1]-T[i])*(x-i);return ik-LAB.eta*T[0]*(1-Math.exp(-(Math.max(-.2,U)+.2)/.25))}
 const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
-const AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pf:0,pb:0,shu:null,fv:-1};
+const RREO=330,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pf:0,pb:0,shu:null,fv:-1};
 const vuela=()=>FIL.some(f=>f.u!==f.a);
 // Amplificador de medida. En «low drift» mide la corriente: la convierte en tensión con sus 10⁴ Ω de entrada y la amplifica (con 10⁴, 1 V de salida son 10 nA). En «electrómetro» casi no deja pasar corriente:
 // la célula se carga hasta que la tensión entre sus electrodos frena a todos los electrones, y lo que se amplifica es esa tensión. El cero se desplaza poco a poco con el tiempo (deriva).
-function mide(dt){let Vs=S.on?S.u:0,lim=0;if(Vs/100>S.i+1e-9){Vs=S.i*100;lim=S.on}const U=Vs*S.rh,luz=S.on&&!S.sh&&!vuela(),G=AMPG[S.ga],tau=AMPT[S.ta];let I=0,vin;D.dr+=gau()*2.5e-4*Math.sqrt(dt)-D.dr*dt/500;
+function mide(dt){let Vs=S.on?S.u:0,lim=0;if(Vs/RREO>S.i+1e-9){Vs=S.i*RREO;lim=S.on}const U=Vs*S.rh,luz=S.on&&!S.sh&&!vuela(),G=AMPG[S.ga],tau=AMPT[S.ta];let I=0,vin;D.dr+=gau()*2.5e-4*Math.sqrt(dt)-D.dr*dt/500;
  if(S.mo){I=luz?cellI(S.fi,U):0;vin=I*1e-5;D.vn=0}else{if(luz){let t=0,n=0;while(t<dt&&n++<5000){const i=cellI(S.fi,U+D.vn);let h=Math.min(dt-t,.02),dv=i*1e-9*h/2e-9;if(Math.abs(dv)>.02){h*=.02/Math.abs(dv);dv=Math.sign(dv)*.02}D.vn=cl(D.vn+dv,-12,12);t+=h}I=cellI(S.fi,U+D.vn)}vin=D.vn}
  const ob=cl(G*(vin+(S.ze+LAB.of+D.dr)*1e-4),-10.6,10.6);D.vo=D.vo===null?ob:D.vo+(ob-D.vo)*(tau?1-Math.exp(-dt/tau):1);D.out=cl(D.vo+gau()*G*1e-7/Math.sqrt(1+tau/.05),-10.6,10.6);D.U=U;D.I=I;D.Vs=Vs;D.lim=lim}
 function pant(){const a=PDI[S.d1],b=PDI[S.d2],x=pLee(a.fn==='OHM'?null:a.fn==='DCV'?D.out*LAB.g1:0,a),y=pLee(b.fn==='OHM'?null:b.fn==='DCV'?D.U*LAB.g2:0,b),c=x!==D.s1||y!==D.s2;D.s1=x;D.s2=y;return c}
@@ -1702,11 +1744,11 @@ const qA=new THREE.Quaternion(),qB=new THREE.Quaternion(),ease2=u=>u*u*(3-2*u);
 function filtros(dt){let mv=false;FIL.forEach((f,i)=>{const a=i===S.fi?1:0;f.a=a;if(f.u!==a){const otro=FIL.some((g,j)=>j!==i&&g.u>.45&&a);if(!(a&&otro)){f.u=a>f.u?Math.min(1,f.u+dt/.62):Math.max(0,f.u-dt/.62);if(f.u===a)SON[a?'aro':'goma'](PSO.fil(i))}mv=true}
   const k=ease2(f.u),A=f.casa,B=f.otro;A.getWorldQuaternion(qA);B.getWorldQuaternion(qB);f.g.position.lerpVectors(A.position,B.position,k);f.g.position.y+=.075*Math.sin(Math.PI*Math.min(1,k*1.02))*(1-.55*k);f.g.position.x-=0;f.g.quaternion.slerpQuaternions(qA,qB,sst(.10,.85,f.u));f.luz(k);f.som.material.opacity=1-sst(.0,.035,f.g.position.y);f.som.visible=f.som.material.opacity>.01});return mv}
 // corredera de la célula
-function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=.030*(1-D.shu)-.013;return mv}
+function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=-.0240*D.shu;return mv}
 function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(RHE.g,l.rh);p(OPT,l.opt);M1.at(...l.m1);M2.at(...l.m2);[l.m1,l.m2].forEach(([x,z,a],i)=>{ROT[i].position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);ROT[i].rotation.y=a});
- OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(CX-CBX/2-.0056-.0164+.0038,YAX,0),AXN),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
+ OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
-function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
+function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.mo);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
  const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});
  const a=PDI[S.d1],b=PDI[S.d2],t='Salida ('+a.un+')',u='Tensión <i>U</i> ('+b.un+')';if(CAP1._t!==t)CAP1.innerHTML=CAP1._t=t;if(CAP2._t!==u)CAP2.innerHTML=CAP2._t=u}
 const CAP1=document.createElement('figcaption'),CAP2=document.createElement('figcaption');
@@ -1755,7 +1797,7 @@ const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);retur
 // Por los cables, puntos claros que avanzan como lo hacen los electrones
 const AUGR={ok:false,ph:0,ac:0,E:[]};
 function augHaz(){const G=AUGR.G=new THREE.Group();OPT.add(G);const mt=(c,o)=>new THREE.MeshBasicMaterial({color:lin(c),transparent:true,opacity:o,depthTest:false,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}),bm=(xa,xb,ra,rb,m)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(rb,ra,xb-xa,30,1,true).rotateZ(-Math.PI/2),m);b.position.set((xa+xb)/2,YAX,0);b.renderOrder=9;G.add(b);return b};
- const xf=CX-CBX/2-.0220,xk=CX+CBX*.27,xa=CX-CBX*.10;Object.assign(AUGR,{xk,xa});AUGR.mC=mt('#ffffff',.40);AUGR.b1=bm(LX,xf-.006,.003,.0150,mt('#ffe7a6',.26));AUGR.b2=bm(xf-.002,CX-CBX/2,.0150,.0115,AUGR.mC);AUGR.b3=bm(CX-CBX/2,xk,.0112,.0100,AUGR.mC);
+ const xf=LX+LBX/2+TLA+.0036,xk=CX+CBX*.27,xa=CX-CBX*.10;Object.assign(AUGR,{xk,xa});AUGR.mC=mt('#ffffff',.40);AUGR.b1=bm(LX,xf,.003,.0150,mt('#ffe7a6',.26));AUGR.b2=bm(xf+.004,CX-CBX/2,.0150,.0071,AUGR.mC);AUGR.b3=bm(CX-CBX/2,xk,.0071,.0062,AUGR.mC);
  const c=new THREE.Mesh(new THREE.CylinderGeometry(.0130,.0130,.0016,34).rotateZ(Math.PI/2),mt('#8fa3b8',.88));c.position.set(xk+.0008,YAX,0);c.renderOrder=9;G.add(c);const a=new THREE.Mesh(new THREE.TorusGeometry(.0125,.0011,10,44).rotateY(Math.PI/2),mt('#dfe3e6',.92));a.position.set(xa,YAX,0);a.renderOrder=10;G.add(a);
  const N=26,ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3).fill(9),3));const t=canvasTex(64,64,(x,w,h)=>{x.clearRect(0,0,w,h);const g=x.createRadialGradient(32,32,0,32,32,30);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(120,225,255,1)');g.addColorStop(.7,'rgba(20,150,210,.75)');g.addColorStop(1,'rgba(20,150,210,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
  AUGR.p=new THREE.Points(ge,new THREE.PointsMaterial({map:t,size:.0085,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,sizeAttenuation:true}));AUGR.p.renderOrder=11;AUGR.p.frustumCulled=false;G.add(AUGR.p);for(let i=0;i<N;i++)AUGR.E.push({on:false});
@@ -1768,7 +1810,7 @@ function augPaso(dt){if(!AUGR.ok)return;const lamp=S.on,pu=FIL[S.fi].u===1,luz=l
  const Em=Math.max(0,HCNM/FILT[S.fi].l-LAB.W),U=D.U+D.vn,K=.75,P=AUGR.p.geometry.attributes.position;AUGR.ac+=(luz?5+9*Math.pow(IKT[S.fi][0]/IKT[3][0],.4):0)*dt;
  AUGR.E.forEach((e,i)=>{if(!e.on&&AUGR.ac>=1){AUGR.ac-=1;const a=rnd()*6.283,q=.0085*Math.sqrt(rnd()),b=a+(rnd()-.5)*1.2;Object.assign(e,{on:true,s:0,v:Math.sqrt(2*K*Em*(.06+.94*rnd())),y0:q*Math.cos(a),z0:q*Math.sin(a),y1:.0125*Math.cos(b),z1:.0125*Math.sin(b)})}
   if(e.on){e.v-=K*Math.max(0,U)*dt;e.s+=e.v*dt;if(e.s>=1||e.s<0)e.on=false}if(e.on){const k=e.s*e.s;P.setXYZ(i,AUGR.xk+(AUGR.xa-AUGR.xk)*e.s,YAX+e.y0+(e.y1-e.y0)*k,e.z0+(e.z1-e.z0)*k)}else P.setXYZ(i,0,-9,0)});if(AUGR.ac>2)AUGR.ac=2;P.needsUpdate=true;
- AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
+ AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/RREO/.0091)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=AUGR.C.S.visible=AUGR.C.T.visible=on;if(on)augPaso(0)}
 
 /* ================= panel ================= */
