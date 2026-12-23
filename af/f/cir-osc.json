@@ -1,0 +1,1 @@
+{"vertical": 1, "estados": [["inicial", null, 0]], "ok": [["haz", "osciDig", "cables en sus clavijas"], ["genDDS", "haz", "cables en sus clavijas"], ["cxBif", "haz", "cables en la bifurcación"], ["haz", "(coco|sonda)", "cables en su sonda y en sus pinzas"], ["coco", "(coco|sonda)", "pinzas que se muerden y punta enganchada"]], "vistas": []}

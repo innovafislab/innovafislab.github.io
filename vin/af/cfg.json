@@ -720,5 +720,26 @@
    150,
    2764
   ]
+ },
+ "cir-osc": {
+  "file": "_cir-osc.html",
+  "h4": "Manejo básico del osciloscopio",
+  "name": "cir-osciloscopio",
+  "lab": "circuitos",
+  "view": [
+   -0.06,
+   0.44,
+   0.83,
+   0.02,
+   0.028,
+   0.004
+  ],
+  "js": "window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }
