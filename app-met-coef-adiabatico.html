@@ -353,7 +353,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
 <script src="lib/meteo/motor.js"></script>
-<script src="lib/meteo/estudio.js?v=13"></script>
+<script src="lib/meteo/estudio.js?v=14"></script>
 <script src="lib/meteo/vidrieria.js?v=3"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
@@ -419,7 +419,8 @@ const fill=new THREE.DirectionalLight(0xdbedff,.52);fill.position.set(1.5,1.1,-.
 // Luz frontal suave, sin sombras, para que los paneles verticales (generador, polímetros, etiquetas) no queden apagados.
 const front=new THREE.DirectionalLight(0xffffff,.35);front.position.set(.15,.9,2.2);SC.add(front);
 if(R3)mesa.environment(()=>invalidate());
-const resolution=R3?mesa.resolution(R3,invalidate,1300000):{
+const resolution=R3?mesa.resolution(R3,invalidate,1300000,
+ ()=> 'oscilador-'+(LK==='F'?'f':TALL?'t':'s')+(dk()?'-osc':'')):{
  move(){},stop(){},frame(){},size(){flat?.resize()}
 };
 /* ================= utilidades ================= */
@@ -2041,11 +2042,12 @@ let lastPose='',lastY=null,staticDirty=true;
 const regions=[];
 function renderLab(){
  if(flat){flat.draw();return}
+ const display=resolution.display;if(!display)return;
  const W=box.clientWidth,H=box.clientHeight;
- const pose=[W,H,R3.getPixelRatio(),az,el,dist,TG.x,TG.y,TG.z,AUG.on,S.u,gate.choice,LAB.p0,BAR.userData.index.rotation.z,
+ const pose=[W,H,display.getPixelRatio(),az,el,dist,TG.x,TG.y,TG.z,AUG.on,S.u,gate.choice,LAB.p0,BAR.userData.index.rotation.z,
  GATE.userData.btn.position.y,SWT.userData.bR.position.z,SWT.userData.bS.position.z].join(' ');
- if(staticDirty||AUG.on||R3.shadowMap.needsUpdate||pose!==lastPose){
-  lastPose=pose;staticDirty=false;R3.render(SC,CAM)
+ if(staticDirty||AUG.on||display.shadowMap.needsUpdate||pose!==lastPose){
+  lastPose=pose;staticDirty=false;display.render(SC,CAM)
  }else{
   regions.length=0;
   if(Math.abs(BODY.position.y-lastY)>1e-8){
@@ -2058,10 +2060,10 @@ function renderLab(){
    regions.push([(x-r)*1000,(y-.002)*1000,(z-r)*1000,(x+r)*1000,(y+.002)*1000,(z+r)*1000])
   }
   if(INS[0].c._dirty)regions.push(GATE.userData.disp);
-  if(regions.length)mesa.renderArea(R3,CAM,SC,W,H,regions);
+  if(regions.length)mesa.renderArea(display,CAM,SC,W,H,regions);
   // El cronómetro está al otro extremo de la mesa. Su ventana cambia
   // a centésimas y puede actualizarse sin repintar el matraz de vidrio.
-  if(INS[1].c._dirty)mesa.renderArea(R3,CAM,SC,W,H,[SWT.userData.lcd]);
+  if(INS[1].c._dirty)mesa.renderArea(display,CAM,SC,W,H,[SWT.userData.lcd]);
  }
  lastY=BODY.position.y;blockedBefore=OS.blk
 }
@@ -2090,7 +2092,6 @@ function loop(now){frame=0;if(measuring||document.hidden)return;const dt=Math.ma
  const wt=watchT(),wc=Math.floor(wt*100+1e-6);if(wc!==wShown){wShown=wc;drawWatch(SWT,wt);INS[1].c._dirty=true}
  augStep(passed);camSet();CAM.updateMatrixWorld();resolution.frame(now,!!fly);renderLab();insDraw();
  frame=requestAnimationFrame(loop)}
-if(R3)cv.addEventListener('webglcontextrestored',()=>{R3.shadowMap.needsUpdate=true;invalidate()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;tPrev=0}else invalidate()});
 
 /* ================= aire y presión (vista añadida: en el laboratorio no se ve) ================= */
