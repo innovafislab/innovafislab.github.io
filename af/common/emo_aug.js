@@ -8,7 +8,7 @@ function corrientes(H,nom,o={}){const L={},V='uniform float uE;varying vec2 vU;v
  O.set=(n,I)=>{L[n].I=I};O.anda=(on,dt,s)=>{let any=false;for(const n of nom){const e=L[n],k=Math.min(1,Math.sqrt(Math.abs(e.I)));const v=on&&e.c&&k>.02;e.q.visible=v;if(!v)continue;any=true;if(s===undefined)e.m.uniforms.uF.value=(e.m.uniforms.uF.value+Math.sign(e.I)*.085*k*dt)%.046;else e.m.uniforms.uF.value=Math.sign(e.I)*.016*k*s;e.m.uniforms.uA.value=.30+.55*k}return any};
  return O}
 // Línea de campo: tubo fino que se ve a través de los aparatos. P: puntos [x, y, z]; o: cerrada, r, n, flechas: [posición (0…1)…], col
-const LB_COL='#0b84dc';
+const LB_COL='#0a3fd2';
 function lineaB(par,P,o={}){const c=P.getPointAt?P:new THREE.CatmullRomCurve3(P.map(q=>V3(...q)),!!o.cerrada,'centripetal'),m=o.m||new THREE.MeshBasicMaterial({color:lin(o.col||LB_COL),transparent:true,opacity:.9,depthTest:false,depthWrite:false,toneMapped:false}),G=new THREE.Group();par.add(G);const q=augN(new THREE.Mesh(new THREE.TubeGeometry(c,o.n||90,o.r||.0007,6,!!o.cerrada),m));q.renderOrder=12;G.add(q);
  const L=[];for(const t of o.flechas||[]){const f=augN(new THREE.Mesh(LB_CONO,m));f.scale.setScalar((o.r||.0007)/.0007);f.position.copy(c.getPointAt(t));f.userData.t=c.getTangentAt(t);f.quaternion.setFromUnitVectors(V3(0,1,0),f.userData.t);f.renderOrder=12;G.add(f);L.push(f)}
  return {G,m,c,L,sen(s){for(const f of L)f.quaternion.setFromUnitVectors(V3(0,1,0),f.userData.t.clone().multiplyScalar(s<0?-1:1))}}}

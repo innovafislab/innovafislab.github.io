@@ -1,24 +1,29 @@
 /* ================= generador de funciones ================= */
-// El de la foto: caja azul marino con el frente marfil, cuatro mandos (dos para la frecuencia, uno para la forma de la onda y otro para la amplitud) y un asa negra que le sirve de pie. Usa emo_fue.js (mandos y piloto) y emo_osc.js (asaU)
-const GF={W:.2250,H:.1680,D:.1900,t:.12,mu:[-.0665,.0850],fr:[-.0224,.0850],on:[.0223,.0850],am:[.0665,.0850],tr:[.0665,.0575],bn:[.0220,.0320],s:[.0560,.0320],m:[.0760,.0320]};
-const GMU=[1,10,100,1e3,1e4],GML=['1','10','100','1k','10k'];
-// o: k, clave; cl: {s: [color, salida], m: …}: clavijas puestas en la salida
-function generador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,t}=GF,h0=.0300,F=O.F=mul(MX(0,h0,0),MX(0,0,0,-t)),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D,{asas:[]});espaldaAZ(B,W,H,D,-.0600,RYE,['Generador de funciones','230 V ∼  50/60 Hz','Fusible  T 0,25 A','1 Hz … 100 kHz'],'gen'+o.k);tomaRed(O,B,F,D,-.0600,RYE);
- hemb(B,Q(...GF.s),'r');hemb(B,Q(...GF.m),'b');hemb(B,Q(...GF.tr),'k');bncAt(B,Q(...GF.bn));
- O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...GF[j],.0016),c,a));
- frenteAZ(B,W,H,(x,X,Y)=>{const m=q=>q.map(v=>v*1000);tx(x,'Generador de funciones',X(-95),Y(145.5),5.6,'left',700);x.lineWidth=.42;const [ax,ay]=m(GF.mu),[bx,by]=m(GF.fr),[cx,cy]=m(GF.on),[dx,dy]=m(GF.am),pt=(u,v,a,r)=>[X(u+r*Math.sin(a*DEG)),Y(v+r*Math.cos(a*DEG))],ra=(u,v,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(u,v,a,r0));x.lineTo(...pt(u,v,a,r1));x.stroke()};
-  tx(x,'Frecuencia (Hz)',X((ax+bx)/2),Y(ay+32.5),4.6,'center',700);
-  GML.forEach((s,i)=>{const a=-80+40*i;ra(ax,ay,a,11.2,14.2);const [u,v]=pt(ax,ay,a,18.4);tx(x,s,u,v+1.5,4.2,'center',600)});tx(x,'×',X((ax+bx)/2),Y(ay-14.5),6.2,'center',600);
-  for(let i=0;i<=18;i++)ra(bx,by,-135+15*i,11.2,i%2?12.8:14.2);for(let i=1;i<=10;i++){const [u,v]=pt(bx,by,-135+30*(i-1),18.0);tx(x,String(i),u,v+1.5,4.2,'center',600)}
-  // formas: senoidal, triangular y cuadrada
-  for(const [i,a] of[[0,-40],[1,0],[2,40]]){ra(cx,cy,a,11.2,14.2);const [u,v]=pt(cx,cy,a,19.4);x.save();x.translate(u,v);x.lineWidth=.55;x.lineJoin='round';x.beginPath();if(i===0)for(let k=0;k<=24;k++){const q=k/24;(k?x.lineTo:x.moveTo).call(x,-3.6+7.2*q,-2*Math.sin(2*Math.PI*q))}else if(i===1){x.moveTo(-3.6,0);x.lineTo(-1.8,-2.2);x.lineTo(1.8,2.2);x.lineTo(3.6,0)}else{x.moveTo(-3.6,2);x.lineTo(-3.6,-2);x.lineTo(0,-2);x.lineTo(0,2);x.lineTo(3.6,2);x.lineTo(3.6,-2)}x.stroke();x.restore()}
-  tx(x,'Forma',X(cx),Y(cy+32.5),4.6,'center',700);tx(x,'Amplitud',X(dx),Y(dy+32.5),4.6,'center',700);x.lineWidth=.42;
-  // cuña de la amplitud, de 0 a 10 V
-  {x.beginPath();for(let i=0;i<=30;i++){const a=-135+9*i,[u,v]=pt(dx,dy,a,11.6);(i?x.lineTo:x.moveTo).call(x,u,v)}for(let i=30;i>=0;i--){const a=-135+9*i,[u,v]=pt(dx,dy,a,11.9+2.6*i/30);x.lineTo(u,v)}x.closePath();x.fill();for(const [s,a] of[['0',-135],['5',0],['10 V',135]]){const [u,v]=pt(dx,dy,a,18.4);tx(x,s,u,v+1.5,4.2,'center',600)}}
-  tx(x,'Disparo',X(54.5),Y(56),4.0,'right',600);tx(x,'Salida',X(cx),Y(43.5),4.4,'center',700);x.beginPath();x.moveTo(X(30.5),Y(32));x.lineTo(X(47.4),Y(32));x.stroke();tx(x,'0 … 10 V',X(66),Y(43.5),3.9,'center',600);tx(x,'Encendido',X(82),Y(140.4),3.7)},'gen');
- B.pop();
- O.asa=asaU(B,F,[.0880,-.0760],W/2,MP.cas,{La:.1260,gx:.0074,gz:.0220,b:.0240,r:.0060,hub:.0135,hg:.0012});
- {const y=h0-(D-.0300)*Math.sin(t);for(const q of[-1,1])B.add(cyl(.0085,0,y+.0030,.0012,24),M.gom,mul(F,MX(q*(W/2-.030),0,-D+.030,t),MX(0,-y,0)))}
- B.done();
- O.M=mandoG(O,F,...GF.mu,{a0:-80,a1:80,v0:0,v1:4,rd:.0225});O.R=mandoG(O,F,...GF.fr,{v0:1,v1:10,rd:.0225});O.S=mandoG(O,F,...GF.on,{a0:-40,a1:40,v0:0,v1:2,rd:.0235});O.A=mandoG(O,F,...GF.am,{v0:0,v1:10,rd:.0225});O.led=piloto(O,mul(F,Q(.0820,.1350)),PIR,PIRo);O.led(1);
- O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1),d=.196/(2*Math.tan(CAM.fov*DEG/2)),w=.250/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(m,0,.0840-(TALL?0:.034),0),Math.max(d*(TALL?1:1.22),w),Math.atan2(n.x,n.z),Math.max(.16,Math.asin(n.y)+.10)]};O.cen=()=>hacia(O.W,0,.11,0);return O}
+// El del laboratorio: caja azul pequeña con el asa levantada; frente marfil con dos mandos para la frecuencia (la década y el factor de 1 a 10), uno para la forma de la onda, otro para la amplitud y uno pequeño para el nivel de continua; los que van juntos están unidos por una banda turquesa. Usa emo_pq.js y emo_fue.js (mandos y piloto)
+// Sitios en milímetros del panel, desde su esquina de abajo a la izquierda, medidos en las fotos
+const GF={mu:[31,64.5],fr:[70.5,64.5],on:[109.5,64.5],am:[149,64.5],of:[149,39.5],bn:[109,19.5],s:[139,19.5],m:[158,19.5],led:[158.5,101.5]};
+const GMU=[.1,1,10,100,1e3,1e4]; // década del mando de la izquierda (Hz)
+// o: k, clave; cl: {s: [color, salida], m: …}: clavijas puestas en la salida (s, señal, la amarilla; m, masa, la negra)
+function generador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),F=O.F=MX(0,CPQ.h0,0),Q=(q,z=0)=>pqX(q[0],q[1],z),k=.84;B.push(F);cajaPQ(B,{a:o.a||0});espaldaPQ(O,B,F,['Generador de funciones','230 V ∼  50/60 Hz','Fusible  T 0,25 A','0,1 Hz … 100 kHz'],'gen'+o.k);
+ // salida: coaxial sobre un aro negro, y dos hembrillas
+ B.add(lathe([[0,0],[.0076,0],[.0076,.0012],[.0066,.0022],[0,.0022]],.0005,36),ME.neg,mul(Q(GF.bn),AZ));bncAt(B,Q(GF.bn,.0012));hemb(B,Q(GF.s),'y');hemb(B,Q(GF.m),'k');
+ O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(GF[j],.0016),c,a));
+ // nivel de continua: mando pequeño, negro, hueco por delante
+ B.add(lathe([[0,0],[.0038,0],[.0038,.0012],[.0033,.0018],[.0031,.0100],[.0023,.0104],[.0021,.0082],[0,.0082]],.0004,30,{mod:KN(14,.04),r0:.0030}),ME.neg,mul(Q(GF.of),AZ)).add(rbox(.0006,.0022,.0004,.0001,.01,1),M.wht,mul(Q(GF.of),MX(0,.0010,.0083)));
+ frentePQ(B,(x,X,Y)=>{const pt=(q,a,r)=>[X(q[0]+r*Math.sin(a*DEG)),Y(q[1]+r*Math.cos(a*DEG))],ra=(q,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(q,a,r0));x.lineTo(...pt(q,a,r1));x.stroke()},ar=(q,r,a,b)=>{x.beginPath();x.arc(X(q[0]),Y(q[1]),r,(a-90)*DEG,(b-90)*DEG);x.stroke()},T=(t,u,v,h,al='center',w=600)=>tx(x,t,X(u),Y(v),h,al,w),rr=(a,b,c,d,r)=>{x.beginPath();const u=X(a),v=Y(d),w=c-a,h=d-b;x.moveTo(u+r,v);x.arcTo(u+w,v,u+w,v+h,r);x.arcTo(u+w,v+h,u,v+h,r);x.arcTo(u,v+h,u,v,r);x.arcTo(u,v,u+w,v,r);x.closePath();x.fill()};
+  // turquesa: alrededor de los mandos, de uno a otro y bajo la salida
+  x.fillStyle=TQ;for(const j of['mu','fr','on','am']){x.beginPath();x.arc(X(GF[j][0]),Y(GF[j][1]),10,0,7);x.fill()}{const a=GF.mu[0],b=GF.fr[0],y=GF.mu[1];rr(a-2.6,38,b+2.6,43,1.2);x.fillRect(X(a-2.6),Y(y),5.2,y-40);x.fillRect(X(b-2.6),Y(y),5.2,y-40);const c=GF.am;x.fillRect(X(c[0]-2.9),Y(c[1]),5.8,c[1]-39.5)}rr(98,4.6,169.5,30.4,1.6);
+  x.fillStyle=x.strokeStyle='#23262b';x.lineWidth=.42;x.lineCap='butt';
+  T('Generador de funciones',9,115.6,6.0,'left',700);T('Encendido',GF.led[0],106.6,4.2);
+  // frecuencia: década y factor
+  T('Frecuencia',50,87.2,4.8,'center',700);T('Hz',50.5,45.6,4.6);ar(GF.mu,12.6,-75,75);for(let i=0;i<6;i++){const a=-75+30*i;ra(GF.mu,a,i%5?12.6:12.0,14.4);const p=pt(GF.mu,a,i===5?17.7:i?18.6:19.4);tx10(x,i-1,p[0],p[1]+1.5)}
+  ar(GF.fr,12.6,-135,135);for(let i=0;i<10;i++){const a=-135+30*i;ra(GF.fr,a,12.6,14.4);const p=pt(GF.fr,a,i===9?18.6:17.6);tx(x,String(i+1),p[0],p[1]+1.55,4.3)}
+  // forma de la onda
+  ar(GF.on,13.4,-30,30);for(const a of[-30,0,30])ra(GF.on,a,13.4,15.4);for(const [i,a] of[[0,-30],[1,0],[2,30]]){const [u,v]=pt(GF.on,a,18.8);x.save();x.translate(u,v);x.rotate(a*DEG*.6);x.lineWidth=.55;x.lineJoin='round';x.beginPath();if(i===0)for(let j=0;j<=24;j++){const q=j/24;(j?x.lineTo:x.moveTo).call(x,-2.7+5.4*q,-1.5*Math.sin(2*Math.PI*q))}else if(i===1){x.moveTo(-2.3,1.0);x.lineTo(-1.1,-1.7);x.lineTo(1.1,1.7);x.lineTo(2.3,-1.0)}else{x.moveTo(-2.5,0);x.lineTo(-2.5,-1.7);x.lineTo(0,-1.7);x.lineTo(0,1.7);x.lineTo(2.5,1.7);x.lineTo(2.5,0)}x.stroke();x.restore()}
+  // amplitud: una cuña que engorda hacia la derecha
+  T('Amplitud',GF.am[0],87.2,4.8,'center',700);{x.beginPath();for(let i=0;i<=30;i++)(i?x.lineTo:x.moveTo).call(x,...pt(GF.am,-52+3.4*i,13.0));for(let i=30;i>=0;i--)x.lineTo(...pt(GF.am,-52+3.4*i,13.2+3.4*i/30));x.closePath();x.fill()}
+  T('Nivel CC',GF.of[0],46.2,4.0);
+  T('Salida',124,26.4,4.4,'center',700);x.lineWidth=.5;x.beginPath();x.moveTo(X(GF.bn[0]+7.6),Y(GF.bn[1]));x.lineTo(X(GF.s[0]-7),Y(GF.s[1]));x.stroke();T('máx. 10 Vpp   Ri = 50 Ω',103.5,7.0,3.6,'left')},'gen');
+ B.pop();B.done();
+ O.M=mandoG(O,F,Q(GF.mu).elements[12],Q(GF.mu).elements[13],{a0:-75,a1:75,v0:0,v1:5,rd:.0225,k});O.R=mandoG(O,F,Q(GF.fr).elements[12],Q(GF.fr).elements[13],{v0:1,v1:10,rd:.0200,k});O.S=mandoG(O,F,Q(GF.on).elements[12],Q(GF.on).elements[13],{a0:-30,a1:30,v0:0,v1:2,rd:.0215,k});O.A=mandoG(O,F,Q(GF.am).elements[12],Q(GF.am).elements[13],{v0:0,v1:10,rd:.0185,k});O.led=piloto(O,mul(F,Q(GF.led)),PIV,PIVo,.0017);O.led(1);
+ O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1),t=2*Math.tan(CAM.fov*DEG/2),d=.165/t,w=.215/(t*CAM.aspect);return [hacia(m,0,.0700-(TALL?0:.030),0),Math.max(d*(TALL?1:1.22),w),Math.atan2(n.x,n.z),.20]};O.cen=()=>hacia(O.W,0,.08,-.03);return O}
