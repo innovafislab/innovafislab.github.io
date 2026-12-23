@@ -83,9 +83,9 @@ typedef struct {
 } Surface;
 typedef struct {
     int w,h,x0,x1,y0,y1,spot;
-    float f,near,dark,power,dimming,edge,exposure;
-    V right,up,front,eye,key,bulb;
-    Img lab;
+    float f,near,dark,power,dimming,edge,exposure,roomLight;
+    V right,up,front,eye,key,bulb,paper,shine;
+    Img lab,flux;
     U32 *rgba,*table;
     float *z;
 } Frame;
@@ -102,14 +102,16 @@ static V proj;
 API(clearLight) void clearLight(void){
     for(int i=0;i<SIDE*SIDE;i++)shadow[i]=0;
 }
-API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int y0,int x1,int y1,U32 *lab,int w,int h){
+API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int y0,int x1,int y1,U32 *lab,int w,int h,
+                             U32 *field,int fw,int fh){
     f.right=values(m);f.up=values(m+4);f.front=mul(values(m+8),-1);f.eye=values(m+12);
     f.w=m[16];f.h=m[17];f.f=m[18];f.near=m[19];f.exposure=m[20];f.power=m[21];
     f.bulb=values(m+22);f.dark=m[25];f.spot=m[26];f.dimming=m[27];
     f.key=unit(values(m+28));proj=mul(f.key,1/max(.01f,f.key.y));
     f.edge=max(.98f,norm(f.eye)*.57f);
     f.x0=x0;f.x1=x1;f.y0=y0;f.y1=y1;
-    f.lab=(Img){lab,w,h};f.rgba=rgba;f.z=z;f.table=table;
+    f.roomLight=m[31];f.paper=mul(values(m+32),255);f.shine=values(m+35);
+    f.lab=(Img){lab,w,h};f.flux=(Img){field,fw,fh};f.rgba=rgba;f.z=z;f.table=table;
 }
 // Coordenadas esféricas, en vueltas. Error inferior a un píxel en el
 // panorama de iluminación. La tabla y los instrumentos usan el mismo eje.
@@ -164,17 +166,26 @@ static inline float shade(float x,float z){
 static inline U32 board(V ray){
     float t=f.eye.y/max(1e-6f,-ray.y),x=f.eye.x+t*ray.x,z=f.eye.z+t*ray.z;
     float edge=max(.69f*absf(x),absf(z));
-    float dim=(1-.48f*f.dark)*(1-.076f*f.power);
+    float dim=f.roomLight*(1-.076f*f.power);
     if(ray.y>=0||edge>f.edge+.026f)return pack(mul(room(ray),dim));
     float d2=x*x+z*z;
     float k=.925f+.133f/sq(1+.896f*(sq(x+.43f)+sq(z+.11f)))-.15f*smooth(.185f,2.1f,d2);
     k+=noise((int)(x*307.f),(int)(z*307.f))*.037f+noise((int)(x*41.f),(int)(z*45.f))*.019f;
-    V c=mul(f.dark?vec(56,68,80):vec(206,207,208),k);
+    V c=mul(f.paper,k);
     if(f.power>0){
         V d=sub(f.bulb,vec(x,0,z));float r=max(.01f,dot(d,d));
         float inv=1/__builtin_sqrtf(r);
         float pool=f.spot?.147f*smooth(.8f,.946f,d.x*inv)/r:1/sq(1+14.f*(sq(d.x)+sq(d.z)));
-        c=madd(c,warm,f.power*max(0,d.y)*inv*pool*86.f);
+        pool*=max(0,d.y)*inv;
+        float offset=max(absf(x),absf(z));
+        if(f.flux.pix&&offset<.444f){
+            float a=(x/.896f+.5f)*f.flux.w-.5f,b=(z/.896f+.5f)*f.flux.h-.5f;
+            float e=(sample(f.flux,a,b)&255)*(1.f/(255*.87f));
+            pool=lerp(1.41f*e*e,pool,smooth(.372f,.444f,offset));
+        }
+        V bounce=unit(vec(ray.x,-ray.y,ray.z));
+        float spec=sq(sat((dot(d,bounce)*inv-1)*18+1));
+        c=madd(c,f.shine,f.power*pool*(86.7f+19.38f*spec));
     }
     c=mul(c,1-shade(x,z)*(1+f.dark*.53f));
     if(edge>f.edge-.026f)c=mix(c,mul(room(ray),dim),smooth(f.edge-.026f,f.edge+.026f,edge));
