@@ -37,7 +37,7 @@ EST.push(MX(AX,0,0,0,ASO));{const bz=(y0,y1,r,t)=>EST.add(lathe([[0,y0],[r,y0],[
  // rodamientos: aro de acero en cada cubo
  for(const y of[YS+HS-.0004,YS+HB-.0004])EST.add(ring(.0050,.0092,y,y+.0010,.0003,40),M.ste).add(ring(.0040,.0052,y-.0010,y+.0003,.0002,36),M.blk2);
  // pletina que sujeta el extremo de fuera del muelle a la columna, con sus dos tornillos
- EST.add(rbox(.0022,.0300,.0150,.0006,.008),M.pla,MX(.0389,YM,.0010));for(const s of[-1,1])tornC(EST,mul(MX(.0379,YM+s*.0118,.0010),MX(0,0,0,0,0,Math.PI/2)),.0025,'ran',M.nik,.5+s);
+ EST.add(rbox(.0022,.0300,.0150,.0006,.008),M.pla,MX(.0389,YM,.0010));for(const s of[-1,1])tornM(EST,mul(MX(.0379,YM+s*.0118,.0010),MX(0,0,0,0,0,Math.PI/2)),.0025,'ran',M.nik,.5+s);
  EST.add(cyl(.0062,.0,.0100,.0006,28),MQ.nav,MX(-.0085,YS+HB*.5,.0100,Math.PI/2)).add(cyl(.0030,.0080,.0150,.0004,18,{cell:.001}),M.nik,MX(-.0085,YS+HB*.5,.0100,Math.PI/2))}EST.pop();EST.done();
 // el muelle: una cinta de acero pavonado de 18 mm de ancho; se abre y se cierra con el giro (uFi), con su largo siempre igual
 const MUE=(()=>{const g=new THREE.Group();SC.add(g);g.position.set(AX,YM,0);g.rotation.y=ASO;const B=new Body(g),uFi={value:0},ri=.0074,ro=.0352,W0=6.35*2*Math.PI,H=.0180,e=.00026,N=300,mt=mat('#474c57',.27,.42,{cloud:.35,scr:.45,dust:.05,uv:true,id:'mue',uniforms:{uFi},vhead:'uniform float uFi;',

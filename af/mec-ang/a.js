@@ -30,7 +30,7 @@ const YB=YD-TD-.0006,EST=new Body(SC);
 tripodeP(EST,0,0,-92*DEG);varilla(EST,0,0,.0200,YB-.0340,.0060);
 EST.add(lathe([[0,YB-.0470],[.0112,YB-.0470],[.0120,YB-.0460],[.0120,YB-.0368],[.0168,YB-.0350],[.0174,YB-.0342],[.0174,YB-.0094],[.0166,YB-.0084],[0,YB-.0084]],.0006,60,{cell:.008}),MQ.tor).add(cyl(.0021,.0100,.0128,.0002,6),M.blk2,MX(0,YB-.0415,0,Math.PI/2,.5)).add(cyl(.0062,YB-.0090,YB-.0040,.0004,34),M.nik);EST.done();
 // el platillo en el que se apoya el plato gira con él
-{const B=new Body(ROT);B.add(lathe([[0,YB-.0074],[.0140,YB-.0074],[.0290,YB-.0052],[.0300,YB-.0044],[.0300,YB],[0,YB]],.0006,84,{cell:.008}),MQ.tor);for(let k=0;k<3;k++)tornC(B,mul(MX(.0235*Math.cos(k*2.0944),YB-.0056,.0235*Math.sin(k*2.0944)),MX(0,0,0,Math.PI)),.0021,'cruz',M.nik,k);PLT.push(B.done())}
+{const B=new Body(ROT);B.add(lathe([[0,YB-.0074],[.0140,YB-.0074],[.0290,YB-.0052],[.0300,YB-.0044],[.0300,YB],[0,YB]],.0006,84,{cell:.008}),MQ.tor);for(let k=0;k<3;k++)tornM(B,mul(MX(.0235*Math.cos(k*2.0944),YB-.0056,.0235*Math.sin(k*2.0944)),MX(0,0,0,Math.PI)),.0021,'cruz',M.nik,k);PLT.push(B.done())}
 /* ================= mordazas, disparador y su cable ================= */
 const XPN=RP*Math.cos(AP),XDS=XPN-mm(DS.x),YDS=YD+.0050-mm(DS.pin)-mm(DS.h)/2,XQ=.2000,MOR=new Body(SC);mordazaP(MOR,XDS+mm(DS.v),ZE,TH);mordazaP(MOR,XQ,ZE,TH);varilla(MOR,XDS+mm(DS.v),ZP,-.1040,YDS-.0200);
 const DIS=disparador(SC);DIS.g.position.set(XDS,YDS,ZP);

@@ -7,7 +7,7 @@ const HEM_=lathe([[.0068,0],[.0068,.0016],[.0060,.0026],[.0044,.0026],[.0040,.00
 // hembrilla en m (z hacia fuera); c: su material
 const hemE=(B,m,c,k=1)=>{const e=mul(m,AZ,new THREE.Matrix4().makeScale(k,1,k));return B.add(HEM_,c,e).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(m,AZ))};
 const rrF=(p,x0,y0,x1,y1,r)=>{p.moveTo(x0+r,y0);p.lineTo(x1-r,y0);p.quadraticCurveTo(x1,y0,x1,y0+r);p.lineTo(x1,y1-r);p.quadraticCurveTo(x1,y1,x1-r,y1);p.lineTo(x0+r,y1);p.quadraticCurveTo(x0,y1,x0,y1-r);p.lineTo(x0,y0+r);p.quadraticCurveTo(x0,y0,x0+r,y0);return p};
-const marF=(W,H,x0,y0,x1,y1,re,ri,d,b)=>{const s=rrF(new THREE.Shape(),-W/2,0,W/2,H,re);s.holes.push(rrF(new THREE.Path(),x0,y0,x1,y1,ri));return junta(parte(crease(new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:5}).translate(0,0,b),40),.020))};
+const marF=(W,H,x0,y0,x1,y1,re,ri,d,b)=>{const s=rrF(new THREE.Shape(),-W/2,0,W/2,H,re);s.holes.push(rrF(new THREE.Path(),x0,y0,x1,y1,ri));return junta(parte(crease(new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2,curveSegments:4}).translate(0,0,b),40),.034))};
 // lámina de w × h con filas de vértices junto al borde: la sombra del marco se queda en el borde
 const lamF=(w,h,c=.013)=>{const ax=L=>{const a=L/2,o=[-a,-a+.0006,-a+.0028,-a+.0075],n=Math.max(1,Math.round((L-.015)/c));for(let i=1;i<n;i++)o.push(-a+.0075+(L-.015)*i/n);o.push(a-.0075,a-.0028,a-.0006,a);return o},X=ax(w),Y=ax(h),P=[],N=[],U=[],I=[],m=Y.length;for(const x of X)for(const y of Y){P.push(x,y,0);N.push(0,0,1);U.push(x/w+.5,y/h+.5)}for(let i=0;i<X.length-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,b,b+1,a+1)}return geo(P,N,I,U)};
 // texto en un frente
@@ -20,8 +20,8 @@ function fuenteU(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{
  B.add(marF(W,H,-W/2+.010,.0110,W/2-.010,H-.010,.0060,.0022,.0260,.0015),ME_.caj,MX(0,0,zf-.0260)).add(rbox(W-.0060,H-.0086,D-.0246,.0030,.018,3),ME_.caj,MX(0,(H-.0086)/2+.0008,-(D+.0246)/2+.0008)).add(lamF(W-.020,H-.021),ME_.pan,MX(0,(H+.001)/2,0));
  for(const s of[-1,1])B.add(rbox(.0090,.0940,D-.0420,.0030,.013,3),ME_.cre,MX(s*(W/2-.0018),.0690,-D/2-.0130));
  // tapa: dos filas de ranuras y, entre ellas, el asa plegada en su hueco; en las esquinas, los rebajes para apilar
- {const w=W*1000-6,d=D*1000-24.6,h=[],n=15,ra=(z0,z1)=>{for(let i=0;i<n;i++){const x=(i-(n-1)/2)*10.2;h.push(hueco(redon([[x-2.3,z0],[x+2.3,z0],[x+2.3,z1],[x-2.3,z1]],2.2,3).reverse()))}};ra(26,54);ra(150,178);
-  B.add(placaR(redon([[-w/2,0],[w/2,0],[w/2,d],[-w/2,d]],3,4),.0062,.0016,h,3,.013),ME_.caj,mul(MX(0,H-.0070,-.0236),MX(0,0,0,-Math.PI/2))).add(rbox(.158,.0010,.032,.0003,.03,1),M.blk2,MX(0,H-.0074,-.0636)).add(rbox(.158,.0010,.032,.0003,.03,1),M.blk2,MX(0,H-.0074,-.1876));
+ {const w=W*1000-6,d=D*1000-24.6,h=[],n=15,ra=(z0,z1)=>{for(let i=0;i<n;i++){const x=(i-(n-1)/2)*10.2;h.push(hueco(redon([[x-2.3,z0],[x+2.3,z0],[x+2.3,z1],[x-2.3,z1]],2.2,2).reverse()))}};ra(26,54);ra(150,178);
+  B.add(placaR(redon([[-w/2,0],[w/2,0],[w/2,d],[-w/2,d]],3,3),.0062,.0010,h,1,.034),ME_.caj,mul(MX(0,H-.0070,-.0236),MX(0,0,0,-Math.PI/2))).add(rbox(.158,.0010,.032,.0003,.03,1),M.blk2,MX(0,H-.0074,-.0636)).add(rbox(.158,.0010,.032,.0003,.03,1),M.blk2,MX(0,H-.0074,-.1876));
   B.add(rbox(.1540,.0006,.0400,.0002,.02,1),M.blk2,MX(0,H-.0007,-.1240)).add(rbox(.1520,.0088,.0170,.0034,.014,3),ME_.caj,MX(0,H+.0012,-.1240));for(const s of[-1,1])B.add(rbox(.0230,.0070,.0640,.0022,.012,3),ME_.caj,MX(s*.0850,H+.0008,-.1150)).add(rbox(.0130,.0008,.0044,.0003,.01,1),M.blk2,MX(s*.0850,H+.0042,-.0880));
   for(const s of[-1,1])for(const z of[-.0500,-.2040])B.add(lathe([[0,0],[.0122,0],[.0122,.0006],[0,.0006]],.0004,40),ME_.caj,MX(s*.0930,H-.0009,z))}
  for(const s of[-1,1])for(const z of[-.030,-D+.026])B.add(cyl(.0085,-.0045,.0012,.0010,22),M.gom,MX(s*(W/2-.028),0,z));
@@ -29,7 +29,7 @@ function fuenteU(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{
  {const y=v=>.0000+v/1000,R_=(x,v,z=0)=>MX(-x/1000,y(v),-D-.0004-z,0,Math.PI);B.add(rbox(W-.0300,.0800,.0020,.0006,.014,2),ME_.cre,R_(0,88,-.0004));cableRed(B,R_(72,72,.0006));B.RED=mul(F,R_(72,72,.0006));
   B.add(rbox(.0300,.0170,.0024,.0010,.01,2),M.blk2,R_(72,103,.0010));B.push(R_(72,103,.0022));B.add(rbox(.0230,.0115,.0032,.0010,.006,2),M.blk2,MX(0,.0002,.0004,0,.10));B.pop();
   rotulo(B,.0230,.0110,10,(x,w,h)=>{x.strokeStyle='#d8d8d4';x.lineWidth=.55;x.beginPath();x.arc(6,h/2,1.6,0,7);x.stroke();x.beginPath();x.moveTo(w-6,h/2-1.7);x.lineTo(w-6,h/2+1.7);x.stroke()},'fui',mul(R_(72,103.2,.0042),MX(0,0,.00012,0,.10)));
-  rotuloF(B,.0840,.0300,9,(x,w,h)=>{x.fillStyle='#b9bdbd';x.fillRect(0,0,w,h);x.fillStyle='#23282c';x.textBaseline='middle';[['Tensión de red','230 V ~   50/60 Hz'],['Salida de continua','0…18 V   0…5 A'],['Salida de alterna','2…15 V   máx. 5 A']].forEach(([a,b],i)=>{txF(x,a,4,7+8*i,3.1,'left');txF(x,b,41,7+8*i,3.1,'left')})},'fup',R_(-44,96,.0008));tornC(B,mul(R_(20,70,.0006),AZ),.0036,'cruz',M.nik,.5)}
+  rotuloF(B,.0840,.0300,9,(x,w,h)=>{x.fillStyle='#b9bdbd';x.fillRect(0,0,w,h);x.fillStyle='#23282c';x.textBaseline='middle';[['Tensión de red','230 V ~   50/60 Hz'],['Salida de continua','0…18 V   0…5 A'],['Salida de alterna','2…15 V   máx. 5 A']].forEach(([a,b],i)=>{txF(x,a,4,7+8*i,3.1,'left');txF(x,b,41,7+8*i,3.1,'left')})},'fup',R_(-44,96,.0008));tornM(B,mul(R_(20,70,.0006),AZ),.0036,'cruz',M.nik,.5)}
  // frente: rótulos, mandos, luces y hembrillas
  const X=FU.x,Y=FU.y,p=(x,y,z=0)=>MX(X(x),Y(y),z),[cx,cy]=FU.c;
  rotuloF(B,.210,.161,7.5,(x,w,h)=>{const q=v=>h-v;
@@ -64,7 +64,7 @@ function rectif(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{W
   x.textBaseline='middle';txF(x,'~',X(-25),Y(-zt+9),7);txF(x,'~',X(25),Y(-zt+9),7);txF(x,'máx. 30 V ~',cx,Y(-zt+8.2),4.2);txF(x,'−',X(-21),Y(zt-9.5),7.5);txF(x,'+',X(21),Y(zt-9.5),7.5);txF(x,'RECTIFICADOR',cx,Y(zt-7.6),3.0,'center',700)},'re',MX(0,H+.00012,0,-Math.PI/2));B.done();return {g,B,s}}
 /* ----- amperímetro de aguja: caja azul marino en cuña, con la tapa blanca, y la esfera bajo una ventana transparente; las hembrillas, detrás. set(a): amperios (fondo de escala, 1 A) ----- */
 const AM={W:.104,D:.156,h1:.0400,h2:.0640};
-function amperim(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,D,h1,h2}=AM,sl=Math.atan2(h2-h1,D),pr=(q,b)=>placaR(redon(q,1.6,3),W,b,[],3,.013).applyMatrix4(MX(-W/2,0,0,0,Math.PI/2)); // perfil (−z, y) extruido según x
+function amperim(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,D,h1,h2}=AM,sl=Math.atan2(h2-h1,D),pr=(q,b)=>placaR(redon(q,1.6,3),W,b,[],2,.022).applyMatrix4(MX(-W/2,0,0,0,Math.PI/2)); // perfil (−z, y) extruido según x
  B.add(pr([[-D/2*1000,2,3],[D/2*1000,2,3],[D/2*1000,h2*1000-17,0],[-D/2*1000,h1*1000-15,0]],.0022),ME_.caj).add(pr([[-D/2*1000-.6,h1*1000-15.4,0],[D/2*1000+.6,h2*1000-17.4,0],[D/2*1000+.6,h2*1000,3.2],[-D/2*1000-.6,h1*1000,3.2]],.0024),ME_.bla);for(const x of[-1,1])for(const z of[-1,1])B.add(cyl(.0052,0,.0046,.0008,18),M.gom,MX(x*(W/2-.012),0,z*(D/2-.014)));
  // C: plano de la tapa, con x a la derecha e y hacia atrás; z hacia fuera
  const C=mul(MX(0,(h1+h2)/2,0,sl),MX(0,0,0,-Math.PI/2)),yc=.0270,w=.0860,h=.0600;B.push(C);
