@@ -413,7 +413,7 @@ class Body{constructor(par,o={}){this.g=new THREE.Group();(par||SC).add(this.g);
 const M={
  ano:mat('#1b1c1e',.40,.12,{grain:.000016,gs:.024,cloud:.30,scr:.30}),   // aluminio anodizado negro
  pla:mat('#1c1d1f',.50,0,{grain:.000034,gs:.030,cloud:.22,scr:.22}),     // plástico negro
- las:mat('#1e1f21',.46,.08,{grain:.000046,gs:.040,cloud:.25,scr:.35}),   // chapa pintada de negro
+ las:mat('#1e1f21',.46,.08,{grain:.000046,gs:.040,cloud:.25,scr:.35,wear:.45,wcol:'#6d7073'}),   // chapa pintada de negro
  alu:mat('#c9ccd0',.30,.92,{brush:2,scr:.30,cloud:.2}),                  // aluminio cepillado
  aluv:mat('#c9ccd0',.34,.90,{brush:1,scr:.25,cloud:.25}),                // aluminio torneado
  nik:mat('#d3d4d2',.20,.95,{cloud:.35,scr:.30}),                         // níquel: tornillos y varillas
@@ -422,7 +422,7 @@ const M={
  gom:mat('#232426',.80,0,{grain:.000040,gs:.030}),                       // goma
  wht:mat('#f0efea',.50,0,{grain:.000014,gs:.020,cloud:.2}),              // plástico blanco
  gry:mat('#c9cccd',.46,0,{grain:.000030,gs:.030,cloud:.2,scr:.2}),       // plástico gris claro
- pnt:mat('#8a8f92',.40,.10,{cloud:.25,scr:.30,id:'pnt',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*13.,n),b=tri(vOP*4.1+.2,n),c=tri(vOP*37.+.4,n);float w=clamp((.0016/max(length(fwidth(vOP)),1e-7)-.7)/1.6,0.,1.);normal=bumpN(normal,-vViewPosition,(smoothstep(.25,.75,a.r)*.00010+c.r*.000025)*w);diffuseColor.rgb*=.90+.13*b.g+(a.r-.5)*.12*w;roughnessFactor=clamp(roughnessFactor+(b.g-.5)*.22+(a.r-.5)*.10,.2,.9);float q=smoothstep(.80,.98,c.r+b.g*.18)*.5;diffuseColor.rgb*=1.-.35*q;}'}),   // fundición pintada de gris
+ pnt:mat('#8a8f92',.40,.10,{cloud:.25,scr:.30,wear:.35,wcol:'#b4b8ba',id:'pnt',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*13.,n),b=tri(vOP*4.1+.2,n),c=tri(vOP*37.+.4,n);float w=clamp((.0016/max(length(fwidth(vOP)),1e-7)-.7)/1.6,0.,1.);normal=bumpN(normal,-vViewPosition,(smoothstep(.25,.75,a.r)*.00010+c.r*.000025)*w);diffuseColor.rgb*=.90+.13*b.g+(a.r-.5)*.12*w;roughnessFactor=clamp(roughnessFactor+(b.g-.5)*.22+(a.r-.5)*.10,.2,.9);float q=smoothstep(.80,.98,c.r+b.g*.18)*.5;diffuseColor.rgb*=1.-.35*q;}'}),   // fundición pintada de gris
  red:mat('#c4302b',.42,0,{grain:.00001,gs:.02}),blu:mat('#2458a6',.42,0,{grain:.00001,gs:.02}),yel:mat('#e2b91c',.44,0,{grain:.00001,gs:.02}),gre:mat('#2f8f4e',.44,0,{grain:.00001,gs:.02}),
  cab:mat('#26282b',.55,0,{grain:.00001,gs:.02}),cgr:mat('#8f9396',.55,0,{grain:.00001,gs:.02}), // cables
  blk2:mat('#0b0b0c',.9,0,{})};                                            // interiores oscuros
@@ -643,8 +643,8 @@ function reflejo(){if(!HQ||CAM.position.y<.01){uFT.uRk.value=0;return}const w=Ma
  const pl=new THREE.Plane(V3(0,1,0),-.0004).applyMatrix4(c.matrixWorldInverse),e=c.projectionMatrix.elements,q=new THREE.Vector4((Math.sign(pl.normal.x)+e[8])/e[0],(Math.sign(pl.normal.y)+e[9])/e[5],-1,(1+e[10])/e[14]),k=new THREE.Vector4(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant);k.multiplyScalar(2/k.dot(q));e[2]=k.x;e[6]=k.y;e[10]=k.z+1;e[14]=k.w;
  uFT.uRM.value.multiplyMatrices(RF.b,c.projectionMatrix).multiply(c.matrixWorldInverse);
  const vs=RF.hide.map(o=>{const v=o.visible;o.visible=false;return v}),bg=SC.background,cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha(),old=R3.getRenderTarget();SC.background=null;R3.setClearColor(0,0);R3.setRenderTarget(RF.rt);R3.clear();c.layers.mask=1;const ac=R3.autoClear;R3.autoClear=false;R3.render(SC,c);R3.autoClear=ac;R3.setRenderTarget(old);R3.setClearColor(cc,ca);SC.background=bg;RF.hide.forEach((o,i)=>o.visible=vs[i]);uFT.tRf.value=RF.rt.texture;uFT.uRk.value=1}
-// distancia a lo que se está mirando: la pieza a la que se ha acercado la vista o, si no, el eje del montaje
-function enfoca(){const q=typeof SCN.piv==='function'?SCN.piv():SCN.piv||[0,0,0,.2],p=FOC?FOC:V3(q[0],cl(TG.y,q[2],q[3]),q[1]),d=CAM.getWorldDirection(V3());uFT.uFo.value=cl(p.clone().sub(CAM.position).dot(d),.06,4)}
+// distancia a la que se enfoca y abertura: si se ha acercado la vista a una pieza, esa pieza; si no, a mitad de lo que se ve del montaje, y con el objetivo tan cerrado que todo él salga nítido
+function enfoca(){const d0=CAM.getWorldDirection(V3());if(!FOC&&DESK.pts&&DESK.pts.length){const P=DESK.pts,st=Math.max(1,Math.floor(P.length/500));let a=1e9,b=0;const v=V3();for(let i=0;i<P.length;i+=st){v.copy(P[i]).project(CAM);if(Math.abs(v.x)<1&&Math.abs(v.y)<1&&v.z<1){const z=v.copy(P[i]).sub(CAM.position).dot(d0);if(z>.03){a=Math.min(a,z);b=Math.max(b,z)}}}if(b>0){uFT.uFo.value=2*a*b/(a+b);AFI.th=Math.min(.0024,.6*uFT.uPx.value*(a+b)/Math.max(b-a,1e-4));return}}AFI.th=.0024;const q=typeof SCN.piv==='function'?SCN.piv():SCN.piv||[0,0,0,.2],p=FOC?FOC:V3(q[0],cl(TG.y,q[2],q[3]),q[1]),d=CAM.getWorldDirection(V3());uFT.uFo.value=cl(p.clone().sub(CAM.position).dot(d),.06,4)}
 // Con todo quieto, la imagen se afina: se promedian varias, cada una movida menos de un píxel y tomada desde un punto distinto del objetivo. Desaparecen los dientes de los bordes, y lo que está delante o detrás del montaje queda algo desenfocado, como en una fotografía
 const AFI=(()=>{const A={k:-1,n:COARSE?10:16,t:0,th:.0024,f:0,on:HQ};if(!HQ){A.reset=A.step=()=>false;A.anda=()=>drawView(CAM,null);return A}
  const S=new THREE.Scene(),C=new THREE.Camera(),mk=(f,o)=>new THREE.ShaderMaterial(Object.assign({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{a:{value:null},b:{value:null},k:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D a,b;uniform float k;varying vec2 u;void main(){'+f+'}'},o||{})),
