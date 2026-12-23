@@ -1,0 +1,4 @@
+/* ================= ventanitas de lectura: en fila abajo o en columna a la izquierda ================= */
+// Se prueban las dos disposiciones y se queda la que deja el montaje más grande (a igualdad, la columna). La columna se dibuja con la clase «col» de #pinL
+{const f0=fitV0;fitV0=()=>{const e=$('#pinL');if(!e)return f0();let b=null,m='',t=false;for(const c of['col','']){e.classList.toggle('col',!!c);const r=f0();if(r&&(!b||r.dist<b.dist*.985)){b=r;m=c;t=mcBox.classList.contains('bt')}}e.classList.toggle('col',!!m);mcBox.classList.toggle('bt',t);return b}}
+{const s=document.createElement('style');s.textContent='#pinL.col{flex-direction:column!important;align-items:flex-start!important;gap:6px}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}.fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}';document.head.appendChild(s)}

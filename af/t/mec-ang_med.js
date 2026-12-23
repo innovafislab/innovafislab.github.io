@@ -1,0 +1,7 @@
+// mide como un alumno: P=_mec-ang.html node ev.js mec-ang_med.js
+(()=>{const A=__app,O=[],DEG=Math.PI/180,lanza=()=>{A.soltar();let k=0;while(A.D.e!==1&&k++<4000)A.paso(.02);k=0;while(A.D.e===1&&k++<90000)A.paso(.02);return [A.S().t,A.S().d]};
+ const fit=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let a=0,b=0,c=0;X.forEach((x,i)=>{a+=(x-mx)*(Y[i]-my);b+=(x-mx)**2;c+=(Y[i]-my)**2});return [a/b,my-a/b*mx,a/Math.sqrt(b*c)]};
+ const g=9.8,I0=A.HP.I;
+ for(const [c,n] of[[2,9],[1,9],[0,9]]){A.canal(c);for(let k=0;k<400;k++)A.paso(.02);A.setN(n);const r=A.RG[c],m=(1+n)*1e-3,T2=[],F=[],W=[],TP=[];for(let f=45;f<=245;f+=20){A.setF(f);const q=[lanza(),lanza(),lanza()],t=(q[0][0]+q[1][0]+q[2][0])/3,d=(q[0][1]+q[1][1]+q[2][1])/3,tp=t+d/2;T2.push(tp*tp);F.push(f*DEG);W.push(.262/d);TP.push(tp)}
+  const a=fit(T2,F),b=fit(TP,W);O.push({canal:c,I1:(m*g*r/2/a[0]).toExponential(3),r1:a[2].toFixed(5),b1:a[1].toFixed(3),I2:(m*g*r/b[0]).toExponential(3),r2:b[2].toFixed(5),b2:b[1].toFixed(3),t:TP.map(x=>x.toFixed(2)).join(' ')})}
+ A.canal(2);for(let k=0;k<400;k++)A.paso(.02);A.setF(120);const M=[],AL=[];for(let n=0;n<=9;n++){A.setN(n);const q=[lanza(),lanza(),lanza()],t=(q[0][0]+q[1][0]+q[2][0])/3,d=(q[0][1]+q[1][1]+q[2][1])/3;M.push((1+n)*1e-3*g*A.RG[2]);AL.push(.262/d/(t+d/2))}const c=fit(M,AL);O.push({I3:(1/c[0]).toExponential(3),r3:c[2].toFixed(5),b3:c[1].toFixed(4),real:I0.toExponential(3)});return O})()
