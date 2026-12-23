@@ -1,0 +1,122 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   "__app.setVel(0)",
+   100
+  ],
+  [
+   "girado",
+   "__app.setVel(0);__app.D.sd=__app.S().s=.0310;__app.S().th=2.1;__app.coloca()",
+   100
+  ],
+  [
+   "latón pequeño",
+   "__app.setVel(0);__app.cilindro(1)",
+   600
+  ],
+  [
+   "aluminio y 1 kg",
+   "__app.setVel(0);__app.cilindro(2);__app.pesa(1)",
+   600
+  ],
+  [
+   "aluminio girado",
+   "__app.setVel(0);__app.cilindro(2);__app.pesa(1);__app.D.sd=__app.S().s=.0600;__app.S().th=4;__app.coloca()",
+   600
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a11",
+   "cuerpo@a51",
+   "varilla curvada metida en el agujero de la base"
+  ],
+  [
+   "cuerpo@a23",
+   "cuerpo@a44",
+   "vástago del cilindro enroscado en el casquillo"
+  ],
+  [
+   "cuerpo@a86",
+   "wingAt@a86",
+   "palomilla en su tornillo"
+  ],
+  [
+   "cuerpo@a86",
+   "pinzaC@a84",
+   "pinza en su articulación"
+  ],
+  [
+   "cuerpo@h90.*",
+   "cuerpo@h90.*",
+   "corredera del calibre sobre su regla"
+  ],
+  [
+   "cableAt@a103",
+   "termoMano@a98",
+   "cable en su conector"
+  ],
+  [
+   "cableAt@a103",
+   "sondaPt@a88",
+   "cable en el mango de la sonda"
+  ],
+  [
+   "cuerpo@a82",
+   "jaw@a82",
+   "las dos nueces, unidas por su pieza"
+  ],
+  [
+   "cuerpo@a28",
+   "tornC@a28",
+   "tornillo del mango en el brazo"
+  ],
+  [
+   "cuerpo@a53",
+   "cuerpo@a56",
+   "mosquetón colgado del agujero de la varilla"
+  ],
+  [
+   "cuerpo@a56",
+   "dinV@a57",
+   "ojo del dinamómetro colgado del mosquetón"
+  ],
+  [
+   "cuerpo@a61",
+   "cuerpo@a63",
+   "cinta cosida a su anilla"
+  ],
+  [
+   "cuerpo@a66",
+   "cuerpo@a67",
+   "cinta cosida a su anilla"
+  ],
+  [
+   "cuerpo@a67",
+   "cuerpo@a72",
+   "cordón colgado de la anilla"
+  ],
+  [
+   "cuerpo@a69",
+   "cuerpo@a72",
+   "cordón apretado al cuello de la pesa"
+  ],
+  [
+   "cuerpo@a15",
+   "cuerpo@a26",
+   "eje de la manivela en el cojinete"
+  ],
+  [
+   "cuerpo@a11",
+   "tableClamp@a80",
+   "mordaza apoyada en la base"
+  ],
+  [
+   "cuerpo@a44",
+   "sondaPt@a88",
+   "sonda dentro del agujero del cilindro"
+  ]
+ ]
+}
