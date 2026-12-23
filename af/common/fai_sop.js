@@ -12,8 +12,8 @@ const SPF={
  nik:mat('#d3cfc6',.23,.94,{cloud:.35,scr:.35,dust:.03,id:'sfn'}),                                                                 // níquel del tornillo de la nuez
  // pintura martelé de la nuez: gotas de un par de milímetros, unas más claras que otras
  mar:mat('#6d6e6e',.38,.10,{grain:.000050,gs:.0045,cloud:.20,scr:.22,wear:.35,wcol:'#a9aaaa',dust:.06,id:'sfm',frag:'{float w=smoothstep(.0011,.0004,gW);vec4 a=tz(260.,.2),b=tz(122.,.6);float h=smoothstep(.34,.70,a.g*.6+b.g*.4);diffuseColor.rgb*=1.+(h-.45)*.30*w;roughnessFactor*=1.+(.45-h)*.30*w;normal=bumpN(normal,-vViewPosition,h*.00003*w);}'}),
- oro:mat('#dcb250',.27,.90,Object.assign({cloud:.24,scr:.38,dust:.03,id:'sfo'},TORF(.16,60))),   // latón torneado de las pesas de 50 g
- orl:mat('#d3a84b',.31,.90,{brush:1,cloud:.30,scr:.40,dust:.03,id:'sfl'}),                                                          // latón de su varilla y de su gancho
+ oro:mat('#dab354',.39,.88,Object.assign({cloud:.24,scr:.42,dust:.05,id:'sfo'},TORF(.15,60))),   // latón torneado y ya mate de las pesas de 50 g: el tono sale de compararlo con el plástico blanco de la misma foto
+ orl:mat('#d0a94e',.35,.88,{brush:1,cloud:.32,scr:.42,dust:.04,id:'sfl'}),                                                          // latón de su varilla y de su gancho
  pla:mat('#d0cec9',.20,.94,Object.assign({cloud:.26,scr:.42,dust:.03,id:'sfr'},TORF(.24,44))),   // acero torneado de las pesas de ranura
  osc:mat('#0b0b0c',.9,0,{dust:0,id:'sfs'}),                                                                                     // el interior de la ranura, a la sombra
  ace:mat('#a89c8d',.34,.90,{brush:1,cloud:.45,scr:.45,dust:.04,id:'sfc'})};                                                         // varilla fina del portapesas, algo oxidada

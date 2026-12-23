@@ -1,4 +1,6 @@
 <style id="aaco">
+/* el lienzo, con las mismas esquinas redondeadas que su marco: sin esto, algún navegador las deja negras */
+#cv{border-radius:inherit}
 /* las dos pesas de cerca y el cronómetro, en columna, arriba a un lado */
 #pinA{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:8px;bottom:auto;top:54px}#pinA .rz{width:var(--aw,196px);height:calc(var(--aw,196px)*.70);border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinA .rz{border-color:#27313c}#pinA figcaption{line-height:18px;height:18px}
 @media (min-width:1400px) and (min-height:800px){#pinA{--aw:226px}}@media (min-width:821px) and (max-height:760px){#pinA{--aw:164px}}

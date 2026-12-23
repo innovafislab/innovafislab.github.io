@@ -64,7 +64,7 @@ tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={tap(){if(
 const HLG={m:[POR.B,...PES.map(p=>p.B)]};
 /* ================= lecturas: las dos pesas, de frente y de cerca, y el cronómetro ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZP=[0,1].map(i=>rz('La pesa del péndulo '+(i+1)+', de cerca','rp')),FNP=new THREE.Color('#aebcc6'),FZ_=V3(0,0,-1),UY_=V3(0,1,0);
+const RZP=[0,1].map(i=>rz('La pesa del péndulo '+(i+1)+', de cerca','rp')),FNP=new THREE.Color('#d5dbdc'),FZ_=V3(0,0,-1),UY_=V3(0,1,0);
 const PIN=mkPin('pinA','','Las dos pesas, de cerca, y el cronómetro',{cls:'lect fix',draw(br){const v=AG.visible,h=uHp.value;AG.visible=false;const X=reposo(D.Me);for(const i of[0,1]){const q=rectIn(RZP[i],br);uHp.value=Math.max(40,q.h*R3.getPixelRatio());drawOrtho(q,V3(i?X:-X,YS-LA*Math.cos(equil(D.Me)[0])-LC+.0100,0),FZ_,UY_,.0760,{near:.05,far:.0165,bg:FNP})}uHp.value=h;AG.visible=v}});
 PIN.el.append(fig('Péndulo 1',RZP[0]),fig('Péndulo 2',RZP[1]),fig('Cronómetro <i>t</i>',CHR.dom()));ventanitas(PIN,{port:['vsi'],movil:['vsd','vsi'],tumb:['vsi']});
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
