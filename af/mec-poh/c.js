@@ -52,14 +52,14 @@ const vuelta=a=>{if(a>4)SNM.golpe([[1650,.008,.05],[2850,.006,.04]],{r:[2200,1.6
 /* ================= todo en su sitio ================= */
 function wSync(){const f=D.f*DV,x=thd(D.ph),a=x*DV;ROT.rotation.z=-f;LEV.rotation.z=-a;MUE.set(f,a);DIC.rotation.z=D.ph;
  {const X=-BR*Math.sin(a),Y=-BR*Math.cos(a),P=MO.x+EX*Math.cos(D.ph),Q=MO.y+EX*Math.sin(D.ph);BIE.position.set(mm(X),mm(Y),BZ);BIE.rotation.z=Math.atan2(Q-Y,P-X)}
- MAN[0].set(S.h);MAN[1].set(S.g);FUE.set(D.kv,.65);FUE.puente(D.pi,D.pq,PQM,D.pu);AMP.set(D.ia);CHR.set(chrTxt(D.ct));if(AUGON)augStep()}
+ MAN[0].set(S.h);MAN[1].set(S.g);FUE.set(D.kv,.65);FUE.puente(D.pi,D.pq,PQM,D.pu,TALL?.12:.05);AMP.set(D.ia);CHR.set(chrTxt(D.ct));if(AUGON)augStep()}
 function applyState(){D.q=[];D.V=VB[S.v];D.pi=S.v||1;D.pq=D.pu=S.v?0:1;D.ia=.075*D.V;D.iw=0;D.kv=S.m?18:0;D.hm=0;D.ph=PH0;D.pa=false;D.ct=0;D.con=true;D.e=1;D.T=0;if(S.p<2){D.om=0;D.f=S.f;D.w=0}else{D.om=OMT();D.f=0;D.w=0}wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const p=Math.round(f('p',0,2,0));S={p,v:Math.round(f('v',0,3,p?1:0)),f:f('f',-FMX,FMX,12),g:f('g',0,10,2.6),h:f('h',0,10,5),m:p===2?Math.round(f('m',0,1,1)):0,r:Math.round(f('r',0,2,1)),x:Math.round(f('x',0,1,0))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.08,.40],T:[.10,.50],P:[-.02,.50]};
-function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.083,0);p(FUE.g,.150,-.170);p(REC.g,.175,.158,-Math.PI/2);p(AMP.g,.046,.187);p(CRG,-.130,.165,-.12)}else{p(PEN,.062,0);p(FUE.g,-.205,-.100);p(REC.g,-.150,.070);p(AMP.g,-.255,.088);p(CRG,.270,.150,-.16)}cablea();wSync()}
+function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.083,0);p(FUE.g,.150,-.170);p(REC.g,.183,.158,-Math.PI/2);p(AMP.g,.034,.187);p(CRG,-.130,.165,-.12)}else{p(PEN,.062,0);p(FUE.g,-.205,-.100);p(REC.g,-.150,.070);p(AMP.g,-.255,.088);p(CRG,.270,.150,-.16)}cablea();wSync()}
 const W3=(x,y,z=0)=>V3(PEN.position.x+mm(x),YA+mm(y),PEN.position.z+mm(z)),ZN=V3(0,0,1);
 const KEYS={rue:{grab(h){const p=planePt(ZN,h.point),o=W3(0,0);if(!p||S.p>1||D.hm||Math.hypot(p.x-o.x,p.y-o.y)<.018)return null;const an=q=>Math.atan2(q.x-o.x,q.y-o.y);let a=an(p),f=D.f,on=false;
   return {move(){const q=planePt(ZN,h.point);if(!q)return;if(!on){if(!down||!down.moved)return;on=true;a=an(q);f=D.f;D.e=0;D.w=0;D.pa=false;D.ct=0;D.con=false}const b=an(q),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f=cl(f+d/DV,-FMX,FMX);D.f=f;D.w=0;S.f=Math.round(f*10)/10;sig()},end(){if(!on)return;if(Math.abs(D.f)>.4){D.f=S.f;suelta()}else{D.f=0;sig()}}}},dbl:()=>[W3(0,60),.42,.02,.16]},
