@@ -807,7 +807,7 @@
   ]
  },
  "cua-int": {
-  "file": "_cua-int.html",
+  "file": "app-cua-interferencias.html",
   "h4": "Interferencias y difracción",
   "name": "cua-interferencias",
   "lab": "cuantica",
