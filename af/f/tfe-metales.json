@@ -1,0 +1,42 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   "__app.setVel(0)",
+   100
+  ],
+  [
+   "cobre",
+   "__app.setVel(0);__app.metal(1)",
+   600
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a25",
+   "cuerpo@a37",
+   "cable en su clavija"
+  ],
+  [
+   "cuerpo@a37",
+   "plugAt@a27",
+   "cable en su clavija"
+  ],
+  [
+   "cuerpo@a37",
+   "cuerpo@a25",
+   "cable en su clavija"
+  ],
+  [
+   "enchufeM@a28",
+   "redM@a42",
+   "clavija en la toma"
+  ],
+  [
+   "fuenteB@a10",
+   "redM@a42",
+   "toma de red encastrada en la tapa"
+  ]
+ ]
+}
