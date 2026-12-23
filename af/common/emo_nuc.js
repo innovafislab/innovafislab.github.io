@@ -24,7 +24,6 @@ function mordY(B,y,yv=.285){const {zr,bh}=NU,zm=ME.grv,h=.0215,ya=y+.0135;B.add(
 /* ----- bobina cerrada de 140 espiras con tomas: carcasa gris, ocho hembrillas en zigzag y el rótulo con las espiras de cada una ----- */
 const TAPV=[0,14,28,42,70,84,112,140],tapXY=i=>[i%2?-.0215:-.0060,.0100+i*.00945]; // sitio de cada hembrilla en la cara, desde el centro del borde de abajo
 const G_BO1=(()=>{const {cw,ch,cd,a}=NU,s=new THREE.Shape(),w=cw/2-.0004,d=cd/2,r=.0050,R=.0230;s.moveTo(-w+r,d);s.quadraticCurveTo(-w,d,-w,d-r);s.lineTo(-w,-d+R);s.quadraticCurveTo(-w,-d,-w+R,-d);s.lineTo(w-R,-d);s.quadraticCurveTo(w,-d,w,-d+R);s.lineTo(w,d-r);s.quadraticCurveTo(w,d,w-r,d);s.closePath();const q=a/2+.0014,h=new THREE.Path();h.moveTo(-q,-q);h.lineTo(-q,q);h.lineTo(q,q);h.lineTo(q,-q);h.closePath();s.holes.push(h);const b=.0018;return crease(new THREE.ExtrudeGeometry(s,{depth:ch-2*b,steps:7,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:9}).translate(0,0,b),36).rotateX(Math.PI/2).scale(1,-1,1)})();
-{const I=G_BO1.index.array;for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}}
 const G_COL=lathe([[.0068,-.0008],[.0068,.0022],[.0062,.0030],[.0046,.0030],[.0044,.0014]],.0005,24);
 const hembC=(B,m,mt)=>B.add(G_COL,mt,mul(m,AZ)).add(ring(.0021,.0045,-.0006,.0018,.0003,18),M.pla,mul(m,AZ)).add(ring(.0020,.0026,.0004,.0022,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0010],[0,.0010]],.0001,16),M.blk2,mul(m,AZ));
 function bobT(B,x,y,id,lado){const {cw,ch,cd}=NU;B.push(MX(x,y,0));B.add(G_BO1,ME.gri);

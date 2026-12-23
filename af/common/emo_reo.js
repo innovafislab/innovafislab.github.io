@@ -12,7 +12,7 @@ function reostato(o){const O=apa(o.k),B=new Cuerpo(O.g),{W,H,L,g,t}=RE,w=W/2;O.o
   const n=22,G=crease(new THREE.ExtrudeGeometry(Q,{depth:L,steps:n,bevelEnabled:false}).translate(0,0,-L),34);B.add(G,reChap);
   const x0=g/2,x1=w-r-.0008,sh=(a,b,c,d,e)=>{const S=new THREE.Shape();S.moveTo(a,b);S.lineTo(c,b);S.lineTo(c,d);S.lineTo(a,d);S.closePath();for(const h of e){const p=new THREE.Path(),[u,v,U,V]=h,k=(V-v)/2;p.moveTo(u+k,v);p.absarc(u+k,v+k,k,-Math.PI/2,-1.5*Math.PI,true);p.lineTo(U-k,V);p.absarc(U-k,v+k,k,Math.PI/2,-Math.PI/2,true);p.closePath();S.holes.push(p)}return crease(new THREE.ExtrudeGeometry(S,{depth:t,bevelEnabled:false,curveSegments:3}),34)};
   // por tramos, para que la luz calculada tenga detalle
-  const N=10,l=L/N;for(let i=0;i<N;i++){const h=[];if(i>0&&i<N-1)for(let j=0;j<6;j++){const y=i*l+(j+.5)*l/6;h.push([x0+.0060,y-.0016,x1-.0045,y+.0016])}const G=sh(x0,i*l,x1,(i+1)*l,h),m=new THREE.Matrix4().makeBasis(V3(s,0,0),V3(0,0,-1),V3(0,s>0?1:1,0));m.setPosition(0,H-t,0);if(s<0){const I=G.index.array;for(let a=0;a<I.length;a+=3){const u=I[a];I[a]=I[a+1];I[a+1]=u}}else{}B.add(G,reChap,m)}
+  const N=10,l=L/N;for(let i=0;i<N;i++){const h=[];if(i>0&&i<N-1)for(let j=0;j<6;j++){const y=i*l+(j+.5)*l/6;h.push([x0+.0060,y-.0016,x1-.0045,y+.0016])}const G=sh(x0,i*l,x1,(i+1)*l,h),m=new THREE.Matrix4().makeBasis(V3(s,0,0),V3(0,0,-1),V3(0,s>0?1:1,0));m.setPosition(0,H-t,0);B.add(G,reChap,m)}
   for(const z of[-.0180,-L+.0180])tornC(B,MX(s*.0170,H,z,0,z*40+s),.0030,'cruz')}
  // frente y espalda, metidos entre los costados; fondo oscuro
  for(const [z,q] of[[-.0060,0],[-L+.0060,Math.PI]])B.add(panG(W-2*t,H-t-.0040,.012),reFre,MX(0,(H-t+.0040)/2,z,0,q));B.add(rbox(W-2*t-.0004,.0016,L-.004,.0004,.03),reFre,MX(0,.0052,-L/2));
