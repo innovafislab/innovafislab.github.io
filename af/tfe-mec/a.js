@@ -1,9 +1,13 @@
 // la sombra del tablero (una losa común de 1,1 m) acaba donde acaba esta mesa
 for(const b of BODIES)for(const q of b.casters||[])if(q.layers.mask===2&&q.userData.noFit){const p=q.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,cl(p.getX(i),TBL.x0+.002,TBL.x1-.002));p.needsUpdate=true;q.geometry.computeBoundingBox();q.geometry.computeBoundingSphere()}
 /* ================= el aparato: base, cojinete y manivela ================= */
+// La misma pintura martelé del motor, más gris, como la de la foto. Lo que gira con la manivela recibe la luz según hacia dónde mira en cada momento (LGI), no la que le daba parado
+const copia=(m,hex,o={})=>{const u=m.userData.o;return mat(hex,m.roughness,m.metalness,Object.assign({},u,o,{frag:(u.frag||'')+(o.frag||''),head:(u.head||'')+(o.head||''),uniforms:Object.assign({},u.uniforms||{},o.uniforms||{})}))};
+const LGI=(()=>{const c=Array.from({length:9},()=>V3()),A=[3.141593,2.094395,2.094395,2.094395,.785398,.785398,.785398,.785398,.785398];for(const q of COARSE?ENVD.m:ENVD.g){const [x,y,z]=q,Y=[.282095,.488603*y,.488603*z,.488603*x,1.092548*x*y,1.092548*y*z,.315392*(3*z*z-1),1.092548*x*z,.546274*(x*x-y*y)];c.forEach((v,i)=>{v.x+=q[3]*Y[i]*A[i];v.y+=q[4]*Y[i]*A[i];v.z+=q[5]*Y[i]*A[i]})}return {head:'uniform vec3 uSH[9];vec3 shE(vec3 n){return uSH[0]*.282095+.488603*(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)+1.092548*(uSH[4]*n.x*n.y+uSH[5]*n.y*n.z+uSH[7]*n.x*n.z)+uSH[6]*.315392*(3.*n.z*n.z-1.)+uSH[8]*.546274*(n.x*n.x-n.y*n.y);}',uniforms:{uSH:{value:c}},frag:'{vec3 nw=inverseTransformDirection(normal,viewMatrix);IR.rgb=max(shE(nw),vec3(.0))*(.45+.55*IR.a)+vec3(.50,.46,.40)*max(0.,.5-.5*nw.y);}'}})();
+const MAR=copia(MP.mar,'#a3a9ae',{id:'marG'}),MARM=copia(MP.mar,'#a3a9ae',Object.assign({id:'marM'},LGI));
 // Medidas (m). El eje del cilindro va a lo largo de x, a la altura YC; XS: extremo del cilindro que se enrosca en el eje; RC: radio de la parte en que roza la cinta; RBO: el de los rebordes
 const YC=.058,RC=.0225,RBO=.025,LR=.011,XS=.022,ZB=RC+.0004,XB1=.0065,XB2=-.0065,HB=.0280,XV=-.082,ZV=-.030;
-const BAS=new Body(SC);{const m=MP.mar,cx=-.166,w=.196;
+const BAS=new Body(SC);{const m=MAR,cx=-.166,w=.196;
  BAS.add(rbox(w,HB-.0004,.074,.0034,.012,3),m,MX(cx,(HB+.0004)/2,-.022)).add(rbox(.0008,.0080,.0150,.0003,.01),M.blk2,MX(cx-w/2-.0001,.0140,-.0320));
  for(const [x,z] of[[cx-.080,-.050],[cx-.080,.006],[cx+.075,-.050],[cx+.075,.006]])BAS.add(cyl(.0060,.0000,.0006,.0002,20),M.gom,MX(x,0,z));
  BAS.add(rbox(.158,HB-.0012,.040,.0032,.012,3),m,MX(.007,HB/2,-.027));
@@ -17,26 +21,26 @@ BAS.done();
 const uGI={uGi:{value:0}},GIRO='mat3 gR(float a){float c=cos(a),s=sin(a);return mat3(c,0.,s,0.,1.,0.,-s,0.,c);}\n'; // el dibujo del metal gira aunque su luz no: el eje de cada pieza torneada es y
 const EJE=new Body(SC);{const po=mat('#efeee8',.38,0,{cloud:.12,id:'pom',uniforms:uGI,head:'uniform float uGi;'+GIRO,frag:'{vec3 p=gR(uGi)*vOP;vec4 a=tri(p*21.,normalize(gR(uGi)*vON));diffuseColor.rgb*=.93+.10*a.g-.22*a.b;}'});
  const g=lathe([[0,0],[.0112,0],[.0112,.0215],[.0142,.0235],[.0142,.0312],[0,.0312]],.0007,48);const q=new THREE.Group();SC.add(q);q.rotation.z=-Math.PI/2;q.position.set(XS+.0003,YC,0);EJE.g.parent.remove(EJE.g);q.add(EJE.g);EJE.add(g,po)}EJE.done();
-const LM_=.092,MAN=new THREE.Group();SC.add(MAN);MAN.position.set(0,YC,0);const MAB=new Body(MAN),PUB=new Body(MAN);{const m=MP.mar,x0=.0920;
+const LM_=.092,MAN=new THREE.Group();SC.add(MAN);MAN.position.set(0,YC,0);const MAB=new Body(MAN),PUB=new Body(MAN);{const m=MARM,x0=.0920;
  // cubo, con el tornillo moleteado que lo aprieta; brazo en U y mango negro. El brazo va hacia −y
  MAB.add(cyl(.0118,x0,x0+.0215,.0016,40),m,AXX).add(cyl(.0060,x0+.0200,x0+.0228,.0006,28),M.nik,AXX).add(cyl(.0030,.0100,.0165,.0003,16),M.nik,MX(x0+.0105,0,0)).add(lathe([[0,.0160],[.0068,.0160],[.0076,.0170],[.0076,.0212],[.0066,.0224],[0,.0224]],.0006,60,{mod:KN(26,.07),r0:.0060}),mat('#8c9194',.42,.35,{grain:.00003,gs:.02,cloud:.2,scr:.3,id:'mol'}),MX(x0+.0105,0,0));
  MAB.add(perfX([[-10.5,-4],[-7.4,-LM_*1000],[7.4,-LM_*1000],[10.5,-4]],x0+.0050,x0+.0092,.0008),m);for(const s of[-1,1])MAB.add(perfX(s<0?[[-10.6,-3],[-7.6,-LM_*1000+3],[-4.6,-LM_*1000+3],[-6.6,-3]]:[[6.6,-3],[4.6,-LM_*1000+3],[7.6,-LM_*1000+3],[10.6,-3]],x0+.0086,x0+.0160,.0010),m);
  MAB.add(cyl(.0086,x0+.0020,x0+.0180,.0014,34),m,mul(MX(0,-LM_,0),AXX));tornC(MAB,mul(MX(x0+.0020,-LM_,0),MX(0,0,0,0,0,Math.PI/2)),.0042,'ran',M.nik,.5);MAB.done();
- PUB.add(lathe([[0,x0+.0182],[.0066,x0+.0182],[.0078,x0+.0200],[.0076,x0+.0500],[.0092,x0+.0900],[.0088,x0+.0975],[.0060,x0+.1000],[0,x0+.1000]],.0014,40,{cell:.012}),mat('#141517',.24,0,{cloud:.3,scr:.5,wear:.2,id:'pun'}),mul(MX(0,-LM_,0),AXX));PUB.done()}
+ PUB.add(lathe([[0,x0+.0182],[.0066,x0+.0182],[.0078,x0+.0200],[.0076,x0+.0500],[.0092,x0+.0900],[.0088,x0+.0975],[.0060,x0+.1000],[0,x0+.1000]],.0014,40,{cell:.012}),mat('#141517',.24,0,Object.assign({cloud:.3,scr:.5,wear:.2,id:'pun'},LGI)),mul(MX(0,-LM_,0),AXX));PUB.done()}
 /* ================= los tres cilindros ================= */
 // Eje y: 0, la cara del agujero de la sonda; L, la cara del vástago roscado. De pie en la mesa, el vástago queda arriba
 const CIL=[{n:'Latón 640 g',m:.640,L:.044,c:385,h:.030},{n:'Latón 1280 g',m:1.280,L:.094,c:385,h:.045},{n:'Aluminio 390 g',m:.390,L:.094,c:897,h:.045}];
 const uCA={uCa:{value:0}}; // calor que se enseña con el botón naranja (0 a 1)
-const METT=(id,col,ro,tono)=>{const T=TORN(.085);return mat(col,ro,.96,{id:'cil'+id,vhead:T.vhead,vert:T.vert,rad:T.rad,uniforms:Object.assign({},uGI,uCA),head:'uniform float uGi,uCa;varying vec3 vAx,vRd;'+GIRO,dust:.02,frag:`{vec3 p=gR(uGi)*vOP,n=normalize(gR(uGi)*vON);float r=length(vOP.xz),cara=step(.7,abs(n.y));
+const METT=(id,col,ro,tono)=>{const T=TORN(.085);return mat(col,ro,.96,{id:'cil'+id,vhead:T.vhead,vert:T.vert,rad:T.rad+'radiance*=mix(.30,1.,smoothstep(0.,.0030,vWP.y))*mix(.80,1.,smoothstep(0.,.0180,vWP.y));',uniforms:Object.assign({},uGI,uCA),head:'uniform float uGi,uCa;varying vec3 vAx,vRd;'+GIRO,dust:.02,frag:`{vec3 p=gR(uGi)*vOP,n=normalize(gR(uGi)*vON);float r=length(vOP.xz),cara=step(.7,abs(n.y));
  // torneado: surcos a lo largo del eje en la pared y en círculos en las caras
  float u=mix(vOP.y,r,cara),s1=texture2D(tN,vec2(u*46.,.31)).a,s2=texture2D(tN,vec2(u*17.,.77)).a,s3=texture2D(tN,vec2(u*170.,.12)).a;float w=clamp((.00022/max(fwidth(u),1e-7)-.3)/1.2,0.,1.),w2=clamp((.0011/max(fwidth(u),1e-7)-.3)/1.2,0.,1.);
  vec4 a=tri(p*13.,n),b=tri(p*37.+.3,n);float roce=(1.-cara)*step(r,${(RC+.0006).toFixed(5)}),mk=smoothstep(.50,.72,texture2D(tN,vec2(vOP.y*27.,.55)).a)*(.55+.45*a.g);
- float ox=smoothstep(.46,.80,a.g*.75+b.g*.35);diffuseColor.rgb*=(.90+.14*s2+(s1-.5)*.16*w2+(s3-.5)*.14*w)*mix(vec3(1.),${tono},ox*mix(.75,.35,roce));diffuseColor.rgb*=1.-.26*roce*mk;
- roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.18+.12*ox+.16*b.b+(s2-.5)*.12+.10*roce*mk,.10,.8);normal=bumpN(normal,-vViewPosition,((s3-.5)*w+(s1-.5)*1.6*w2)*.0000030);
+ float ox=smoothstep(.46,.80,a.g*.75+b.g*.35);diffuseColor.rgb*=(.90+.14*s2+(s1-.5)*.16*w2+(s3-.5)*.14*w)*mix(vec3(1.),${tono},ox*mix(.60,.25,roce));diffuseColor.rgb*=1.-.10*roce*mk;
+ roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.12+.07*ox+.14*b.b+(s2-.5)*.12+.05*roce*mk,.10,.8);normal=bumpN(normal,-vViewPosition,((s3-.5)*w+(s1-.5)*1.6*w2)*.0000030);
  // taladro del reborde
  if(cara<.5&&r>${(RBO-.0012).toFixed(4)}&&vOP.y<.012){vec2 q=vec2(atan(p.x,p.z)*r,vOP.y-.0055);float d=length(q);float k=1.-smoothstep(.0015-fwidth(d),.0015,d);diffuseColor.rgb*=1.-.94*k;metalnessFactor*=1.-k;}}`,
  after:'totalEmissiveRadiance+=vec3(1.,.20,.03)*uCa*(.35+.65*(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.)));'})};
-const MLA=METT('l','#ddb765',.17,'vec3(.86,.77,.62)'),MAL=METT('a','#dadcdd',.20,'vec3(.90,.90,.91)'),PASTA=mat('#d9d8d2',.62,0,{grain:.00012,gs:.012,cloud:.3,id:'pas'});
+const MLA=METT('l','#dcc286',.17,'vec3(.88,.80,.66)'),MAL=METT('a','#c6ccd4',.20,'vec3(.88,.90,.92)'),PASTA=mat('#d9d8d2',.62,0,{grain:.00012,gs:.012,cloud:.3,id:'pas'});
 CIL.forEach((c,i)=>{const g=c.g=new THREE.Group();SC.add(g);const B=c.B=new Body(g),mt=i===2?MAL:MLA,L=c.L,rh=.0030;
  B.add(lathe([[0,c.h],[rh,c.h],[rh,.0012],[rh+.0011,0],[RBO,0],[RBO,LR],[RC,LR],[RC,L-LR],[RBO,L-LR],[RBO,L],[0,L]],.0005,84,{cell:.009}),mt).add(cyl(.0039,L-.001,L+.0092,.0005,24),mt).add(rosca(.0038,.0044,L+.0010,L+.0088,.00125,{n:26,q:6}),mt);
  // pasta térmica en la boca del agujero
@@ -72,8 +76,8 @@ const COR=PES.map((p,k)=>{const g=new THREE.Group();BAJ.add(g);const B=new Body(
  B.add(new THREE.SphereGeometry(.0021,14,10).scale(1.15,1.2,1),cdM,MX(0,top-.0045,0));const zf=rn*1.0;B.add(new THREE.SphereGeometry(.0020,14,10),cdM,MX(.002,yn,zf+.0008)).add(cordon([[.002,yn,zf+.0010],[.0055,yn-.0010,zf+.0040],[.0085,yn-.0060,zf+.0062],[.0092,yn-.0120,zf+.0066]],.0010,24),cdM).add(cordon([[.002,yn,zf+.0010],[-.0020,yn-.0004,zf+.0045],[-.0050,yn-.0045,zf+.0060],[-.0058,yn-.0090,zf+.0064]],.0010,24),cdM);
  B.done();return g});
 /* ================= la sonda de temperatura, su pinza y la mordaza ================= */
-const XP=-.135,XQ=-.171,ZQ=ZF+.0174;
-{const B=new Body(SC);tableClamp(B,XQ,ZF,TH,{y0:.0001});rodQ(B,XQ,ZF+.016+.0014,-.062,.205);
+const XP=-.135,XQ=-.171,ZQ=ZF+.0174,ACQ=mat('#aeb4ba',.42,.72,{cloud:.3,scr:.45,wear:.4,wcol:'#dfe3e6',id:'acq',frag:'{float v=texture2D(tN,vec2(vOP.y*1.4,vOP.x*31.+vOP.z*27.)).a;roughnessFactor*=.80+.4*v;diffuseColor.rgb*=.92+.14*v;}'});
+{const B=new Body(SC);tableClamp(B,XQ,ZF,TH,{y0:.0001});rodQ(B,XQ,ZF+.016+.0014,-.062,.205,ACQ);
  // nuez doble negra que une la varilla cuadrada con el vástago de la pinza, los dos verticales
  const y=.176;jaw(B,mul(MX(XQ,y,ZQ),MX(0,0,0,-Math.PI/2,0,Math.PI,'XYZ')));jaw(B,mul(MX(XP,y,ZQ),MX(0,0,0,-Math.PI/2,0,0,'XYZ')));B.add(rbox(.0060,.0220,.0260,.0010,.01),MP.pas,MX((XP+XQ)/2,y,ZQ));B.done()}
 {const B=new Body(SC),D=.080,cb=ZQ/D,sb=Math.sqrt(1-cb*cb),yJ=YC+D*sb,vd=mat('#5f6b69',.40,.25,{grain:.00004,gs:.022,cloud:.3,scr:.3,wear:.6,wcol:'#a3aaa8',id:'pzu'});
@@ -81,7 +85,7 @@ const XP=-.135,XQ=-.171,ZQ=ZF+.0174;
  // articulación con su palomilla y vástago
  B.add(cyl(.0105,-.0085,.0085,.0012,34),vd,mul(MX(XP,yJ,ZQ),AXX)).add(rbox(.0110,.0180,.0100,.0016,.006),vd,mul(m,MX(.0690,0,0))).add(cyl(.0060,-.0104,-.0084,.0005,24),M.nik,mul(MX(XP,yJ,ZQ),AXX));wingAt(B,mul(MX(XP+.0085,yJ,ZQ),MX(0,0,0,0,0,-Math.PI/2)),M.nik,.006);
  B.add(lathe([[0,.0060],[.0072,.0060],[.0072,.0300],[.0050,.0325],[.0050,.1500],[0,.1500]],.0008,28,{cell:.02}),vd,MX(XP,yJ,ZQ));B.done()}
-const SON=new THREE.Group();SC.add(SON);SON.rotation.z=Math.PI/2;const SOB=sondaPt(SON,.160);// el eje de la sonda, hacia −x; la punta, en el origen
+const SDA=new THREE.Group();SC.add(SDA);SDA.rotation.z=Math.PI/2;const SOB=sondaPt(SDA,.160);// el eje de la sonda, hacia −x; la punta, en el origen
 // sargento que aprieta la base contra la mesa
 {const B=new Body(SC),x=-.100,ch=mat('#2c3634',.36,.45,{cloud:.3,scr:.45,wear:.6,wcol:'#8d9492',id:'sar'}),z0=-.0060,z1=ZF+.0110,yt=HB+.0002,yb=-TH-.0560,q=.0085;
  B.add(perfX([[z0*1000,yt*1000],[(z1-.004)*1000,yt*1000],[z1*1000,(yt-.004)*1000],[z1*1000,(yb+.004)*1000],[(z1-.004)*1000,yb*1000],[.012*1000-14,yb*1000],[-2,(yb-q)*1000],[(z1+q-.006)*1000,(yb-q)*1000],[(z1+q)*1000,(yb-q+.006)*1000],[(z1+q)*1000,(yt+q-.006)*1000],[(z1+q-.006)*1000,(yt+q)*1000],[(z0+.003)*1000,(yt+q)*1000],[z0*1000,(yt+q-.003)*1000]],x-.0080,x+.0080,.0012),ch);
@@ -89,8 +93,9 @@ const SON=new THREE.Group();SC.add(SON);SON.rotation.z=Math.PI/2;const SOB=sonda
  const l=[];for(let i=0;i<=28;i++){const a=Math.PI/2+i/28*2*Math.PI;l.push([.0100*Math.cos(a)*(1+.25*Math.sin(a)),yb-.0610+.0120*Math.sin(a),0])}B.add(tube(l,.0021,70,10),MP.cro,MX(x,0,zs,0,.6));B.done()}
 /* ================= la mesa: termómetro, cronómetro y lo que no se usa ================= */
 // sitio de cada cosa: apaisado y vertical
-const LAY={S:{ter:[-.352,.004,-.32],chr:[-.452,-.012,-.25],cil:[[-.300,-.170],[-.392,-.178],[-.222,-.150]],pes:[-.478,-.172],din:[-.555,-.092,.10],cal:[-.700,-.030,-.02]},T:{ter:[-.330,-.060,-.42],chr:[-.330,.022,-.30],cil:[[-.215,-.190],[-.290,-.215],[-.150,-.215]],pes:[-.365,-.190],din:[-.400,-.290,.10],cal:[-.330,-.330,.06]}};
-const MT=new THREE.Group();SC.add(MT); // termómetro
+const LAY={S:{ter:[-.345,.000,-.32],chr:[-.436,-.008,-.25],cil:[[-.292,-.165],[-.356,-.172]],pes:[-.430,-.168],din:[-.470,-.092,.06],cal:[-.292,-.262,-.03]},T:{ter:[-.225,-.105,-.36],chr:[-.262,.012,-.25],cil:[[-.150,-.195],[-.215,-.215]],pes:[-.285,-.225],din:[-.300,-.290,.10],cal:[-.300,-.345,.02]}};
 const TER=termoMano(MX()),TGR=new THREE.Group();SC.add(TGR);TGR.add(TER.B.g,TER.d);
 const CRO=stopwatch(MX(),[[-4,36],[-13,46],[-26,50],[-38,44],[-41,30],[-36,16],[-37,2]]),CGR=new THREE.Group();SC.add(CGR);CGR.add(CRO.B.g);
 const CBS=[]; // cable de la sonda: uno por cada sitio de la sonda y disposición
+for(const k of['S','T'])for(const l of[0,1]){const L=LAY[k],B=new Body(SC),q=mul(MX(L.ter[0],0,L.ter[1],0,L.ter[2]),TER.cz),c=V3(0,0,0).applyMatrix4(q),d=V3(0,1,0).transformDirection(q),e=[XS-CIL[l].L+CIL[l].h-.160-.0915,YC,0],r=.0019,a=t=>c.clone().addScaledVector(d,t),A=v=>[v.x,v.y,v.z];
+ cableAt(B,[A(a(-.003)),A(a(.010)),[c.x+.004,c.y+.020,c.z-.026],[c.x+.014,c.y+.008,c.z-.048],[c.x+.024,c.y*.45,c.z-.054],[c.x+.036,r+.004,c.z-.034],[(c.x+.050+e[0]-.050)/2,r+.0002,c.z*.62],[e[0]-.044,.0100,-.022],[e[0]-.026,.0400,-.006],[e[0]-.010,YC-.0012,0],[e[0]+.004,YC,0]],M.cab,r);B.done();B.g.visible=false;CBS.push({k,l,B})}
