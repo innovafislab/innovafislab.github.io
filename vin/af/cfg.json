@@ -722,7 +722,7 @@
   ]
  },
  "cir-osc": {
-  "file": "_cir-osc.html",
+  "file": "app-cir-osciloscopio.html",
   "h4": "Manejo básico del osciloscopio",
   "name": "cir-osciloscopio",
   "lab": "circuitos",
