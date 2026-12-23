@@ -187,6 +187,8 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <style>#cv{border-radius:11px}
 /* botón del sonido */
 .fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}
+/* entre una ventanita y otra se puede coger lo que hay detrás */
+.pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto}
 /* ventanitas de lectura: abajo en fila, o a la izquierda o a la derecha en columna */
 .pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end}#pinL canvas{height:84px!important;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL canvas{border-color:#27313c}
@@ -908,6 +910,7 @@ function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.c
   if(m.userData.o&&m.userData.o.liso){let f=s.fragmentShader,v=s.vertexShader;const D='flat varying vec3 vCo;flat varying vec2 vPa;flat varying vec4 vGr;\n';v=c(v,'#include <common>','#include <common>\nattribute vec3 aCo;attribute vec2 aPa;attribute vec4 aGr;'+D);v=c(v,'#include <begin_vertex>','#include <begin_vertex>\nvCo=aCo;vPa=aPa;vGr=aGr;');f=c(f,'#include <common>','#include <common>\n'+D);f=c(f,'vec4 diffuseColor = vec4( diffuse, opacity );','vec4 diffuseColor=vec4(vCo,1.);');f=c(f,'#include <roughnessmap_fragment>','float roughnessFactor=vPa.x;');f=c(f,'#include <metalnessmap_fragment>','float metalnessFactor=vPa.y;');f=f.split('uGr.').join('vGr.');s.fragmentShader=f;s.vertexShader=v}
   // piezas que se mueven entre dos sitios (cua_mov.js): la luz de uno y la del otro, según por dónde vayan
   if(m.userData.o&&m.userData.o.mov&&HQ){let v=s.vertexShader;v=c(v,'uniform sampler2D tVA,tVB;uniform float uMx,uNm;','uniform sampler2D tVA,tVB;uniform float uMx,uNm,uVo,uVm;');v=c(v,'if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);}','if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);if(uVm>0.){int q=int(vid+uVo+.5);vIr=mix(vIr,texelFetch(tVA,ivec2(q%'+VTW+',q/'+VTW+'),0)*uNm,uVm);}}');s.vertexShader=v}
+   if(HQ&&typeof FOCO!=='undefined'&&FOCO.at)FOCO.pinta(s,m); // la luz de una lámpara del montaje (cua_foco.js)
  };m.customProgramCacheKey=()=>k.call(m)+'|cu'+(m.userData.o&&m.userData.o.madera?'m':'')+(m.userData.o&&m.userData.o.mov?'v':'');return m}
 NOISE.anisotropy=1;NOISE.needsUpdate=true;
 for(const m of MATS)cuLigero(m);mat=(f=>function(...a){return cuLigero(f(...a))})(mat);
@@ -953,8 +956,8 @@ CUM.parche=L=>{if(!AFI.on||!AFI.pres||WIN||fly||mode||HL.on||window.__draw===fal
 CUM.pend=null;AFI.step=(f=>now=>{const r=f(now);if(AFI.ok&&CUM.pend){const L=CUM.pend;CUM.pend=null;CUM.parche(L)}return r})(AFI.step);
 // 7. Menos triángulos cuando se mira de lejos: de cada pieza se guardan, además de la completa, dos versiones en las que se juntan los vértices que caen en el mismo píxel. Usan los mismos vértices (y la misma luz ya calculada): solo cambia qué triángulos se dibujan
 const CULOD=[0,.00045,.00095],CUB=[];
-function cuJunta(g,e,I=g.index.array){const P=g.attributes.position,N=g.attributes.normal,n=P.count,C=new Map(),cl_=new Int32Array(n),X=[],K=v=>Math.round(v/e);
- for(let i=0;i<n;i++){const k=K(P.getX(i))+','+K(P.getY(i))+','+K(P.getZ(i));let c=C.get(k);if(c===undefined){c=X.length;C.set(k,c);X.push([0,0,0,0,1e9,0])}cl_[i]=c;const q=X[c];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]++}
+function cuJunta(g,e,I=g.index.array){const P=g.attributes.position,N=g.attributes.normal,Co=g.attributes.aCo,n=P.count,C=new Map(),cl_=new Int32Array(n),X=[],K=v=>Math.round(v/e);
+ for(let i=0;i<n;i++){const k=K(P.getX(i))+','+K(P.getY(i))+','+K(P.getZ(i))+(Co?','+Co.getX(i)+Co.getY(i)+Co.getZ(i):'');let c=C.get(k);if(c===undefined){c=X.length;C.set(k,c);X.push([0,0,0,0,1e9,0])}cl_[i]=c;const q=X[c];q[0]+=P.getX(i);q[1]+=P.getY(i);q[2]+=P.getZ(i);q[3]++}
  // en cada celda manda el vértice más cercano a su centro; los que tienen otra orientación eligen el suyo lo más cerca posible de ese, para que no se abran juntas
  for(let i=0;i<n;i++){const q=X[cl_[i]],d=(P.getX(i)-q[0]/q[3])**2+(P.getY(i)-q[1]/q[3])**2+(P.getZ(i)-q[2]/q[3])**2;if(d<q[4]){q[4]=d;q[5]=i}}
  const R=new Map(),rep=new Int32Array(n),B=v=>v>.55?2:v<-.55?0:1,D=new Map();for(let i=0;i<n;i++){const c=cl_[i],m=X[c][5],k=c*27+B(N.getX(i))*9+B(N.getY(i))*3+B(N.getZ(i)),d=(P.getX(i)-P.getX(m))**2+(P.getY(i)-P.getY(m))**2+(P.getZ(i)-P.getZ(m))**2,o=R.get(k);if(o===undefined||d<D.get(k)-1e-14){R.set(k,i);D.set(k,d)}rep[i]=k}
@@ -975,7 +978,7 @@ function cuPintaL(b,I){const q=b.g.children.find(q=>q.isMesh&&q.material===CUPL)
 const _cs=new THREE.Vector3();
 // ppm: píxeles por metro. En la vista normal depende de lo lejos que está cada pieza; en los recuadros, de su escala
 function cuNivel(cam,q){const pr=R3.getPixelRatio(),or=cam.isOrthographicCamera,H=q?q.h:box.clientHeight,po=or?q.w*pr/(cam.right-cam.left):0,k=H*pr/(2*Math.tan(cam.fov*Math.PI/360)),vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
- for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<1.35)n=i;m.geometry.setDrawRange(L[n][0],L[n][1])}}
+ for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<1.70)n=i;m.geometry.setDrawRange(L[n][0],L[n][1])}}
 drawView=(f=>function(cam,q,...a){if(!(CAM.view&&CAM.view.enabled))cuNivel(cam,q);return f(cam,q,...a)})(drawView);
 // el reflejo de la mesa, borroso y pequeño, se dibuja con la versión de menos triángulos
 reflejo=(f=>function(){const R=CUB.map(m=>{const r=m.geometry.drawRange,a=[r.start,r.count],L=m.userData.lod;m.geometry.setDrawRange(...L[L.length-1]);return a});f();CUB.forEach((m,i)=>m.geometry.setDrawRange(...R[i]))})(reflejo);
@@ -1077,8 +1080,9 @@ function espaldaIN(B,W,H,D,xr,yr,L,id){const q=-Math.sign(xr||1);B.push(MX(0,0,-
 function pataIN(B,P,W,D,t,y){const w=W*1000/2-10,q=mul(P,MX(0,0,-.020,-t)),yb=-(y-.020*Math.sin(-t));B.add(cuExt([[-w,.1],[-w,yb*1000+4],[-w+4,yb*1000],[w-4,yb*1000],[w,yb*1000+4],[w,.1],[w-9,.1],[w-9,yb*1000+9],[-w+9,yb*1000+9],[-w+9,.1]],.0090,.0010,1,[],.05),CU.neg,mul(q,MX(0,0,-.0045)));
  for(const s of[-1,1]){const z=-D+.022,h=y+z*Math.sin(-t);B.add(cyl(.0075,-h/Math.cos(t)-.0003,.0010,.0012,24),M.gom,mul(P,MX(s*(W/2-.022),0,z,-t)))}}
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
-const CUS=.0062,sockIN=(B,m,mt)=>B.add(ring(.0043,.0060,-.0004,.0012,.0004,30),mt,mul(m,AZ)).add(ring(.0021,.0034,-.0004,.0004,.0002,22),mt,mul(m,AZ)).add(cyl(.0045,-.0006,.00012,.0001,24),M.blk2,mul(m,AZ)),
- sockUP=(B,m,mt)=>B.add(ring(.0036,.0050,-.0004,.0008,.0003,30),mt,mul(m,AZ)).add(ring(.0021,.0037,-.0004,CUS,.0005,26),mt,mul(m,AZ)).add(cyl(.0022,-.0004,.0030,.0001,18),M.blk2,mul(m,AZ));
+const CUS=.0062,aroIN=(ri,ro,y0,y1,f,n)=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n),discoIN=(r,y,n)=>lathe([[r,y],[0,y]],0,n), // solo las caras que se ven
+ sockIN=(B,m,mt)=>B.add(aroIN(.0043,.0060,-.0004,.0012,.0004,24),mt,mul(m,AZ)).add(aroIN(.0021,.0034,-.0004,.0004,.0002,16),mt,mul(m,AZ)).add(discoIN(.0045,.00012,16),M.blk2,mul(m,AZ)),
+ sockUP=(B,m,mt)=>B.add(aroIN(.0036,.0050,-.0004,.0008,.0003,24),mt,mul(m,AZ)).add(aroIN(.0021,.0037,-.0004,CUS,.0005,20),mt,mul(m,AZ)).add(discoIN(.0022,.0030,14),M.blk2,mul(m,AZ));
 // mando: faldón negro estriado, tapa gris y raya. Gira con su grupo: g.rotation.z
 function mandoIN(par,m,r=.0085,h=.0150){const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(m);par.add(o);o.add(g);const B=new Body(g);B.add(lathe([[0,.0006],[r,.0006],[r*.94,h-.0012],[r*.84,h],[0,h]],.0006,52,{mod:KN(26,.05),r0:r*.88,cell:.02}),CU.neg,AZ).add(cyl(r*.80,h-.0004,h+.0010,.0004,30),CU.tap,AZ).add(rbox(r*.13,r*.62,.0004,.0001,.01),M.blk2,MX(0,r*.44,h+.0010));B.done();return {g,B,h}}
 // escala de un mando: arco de 270°, n marcas (gruesas y numeradas las de L)
@@ -1113,7 +1117,7 @@ function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fill
 function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,3,[],.030,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,1,[],.022,34).translate(0,PH_/2,PD_-.0060);
  B.push(T);B.add(G_PB.h,CU.hol).add(G_PB.p,CU.bla);
  // la goma lleva nervios en los flancos
- for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(rbox(.0022,.0016,PD_*.50,.0006,.03),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
+ for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(cuTaco(.0022,.0013,PD_*.50),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
  // pantalla: marco, y pulsador de encendido
  B.add(rbox(mm(212*PU),mm(92*PU),.0016,.0006,.012),CU.neg,PMX(125,87,.0001)).add(rbox(mm(60*PU),mm(21*PU),.0034,.0009,.01),CU.neg,PMX(54,150,.0010)).add(rbox(mm(66*PU),mm(26*PU),.0010,.0004,.01),M.gry,PMX(54,150,.0001));
  cuRot(B,.0950,.1786,12,pCara,'pol',MX(0,PH_/2,PD_+.00025));rotulo(B,.0216,.0074,16,(x,w,h)=>{x.fillStyle='#e9ecea';x.textAlign='center';x.font='700 4.3px '+FONT;x.fillText('ON / OFF',w/2,5.2)},'polo',PMX(54,150,.0028));
@@ -1264,7 +1268,7 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
  let ul='vfi';pon(ul);
  fitV0=()=>{const v=V0(),pm=PM(),C=pm?(TALL?o.movil||['vfi']:o.tumb||['vfi','viz']):o.port||L;let b=null,bp=false,bk=C[0];
   for(const p of pm?[false]:[false,true]){mcBox.classList.toggle('bt',p);for(const k of C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
-  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
+  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}
 /* ================= el sitio de cada cosa ================= */
 // Como en la foto de la ficha: detrás, la fuente, el amplificador y su polímetro; delante, la lámpara y la célula, una frente a otra, con los filtros a la izquierda; a la derecha, el reóstato, a lo largo, y delante de él el polímetro que mide U.
@@ -1677,7 +1681,7 @@ function augPaso(dt){if(!AUGR.ok)return;const lamp=S.on,pu=FIL[S.fi].u===1,luz=l
  const Em=Math.max(0,HCNM/FILT[S.fi].l-LAB.W),U=D.U+D.vn,K=.75,P=AUGR.p.geometry.attributes.position;AUGR.ac+=(luz?5+9*Math.pow(IKT[S.fi][0]/IKT[3][0],.4):0)*dt;
  AUGR.E.forEach((e,i)=>{if(!e.on&&AUGR.ac>=1){AUGR.ac-=1;const a=rnd()*6.283,q=.0085*Math.sqrt(rnd()),b=a+(rnd()-.5)*1.2;Object.assign(e,{on:true,s:0,v:Math.sqrt(2*K*Em*(.06+.94*rnd())),y0:q*Math.cos(a),z0:q*Math.sin(a),y1:.0125*Math.cos(b),z1:.0125*Math.sin(b)})}
   if(e.on){e.v-=K*Math.max(0,U)*dt;e.s+=e.v*dt;if(e.s>=1||e.s<0)e.on=false}if(e.on){const k=e.s*e.s;P.setXYZ(i,AUGR.xk+(AUGR.xa-AUGR.xk)*e.s,YAX+e.y0+(e.y1-e.y0)*k,e.z0+(e.z1-e.z0)*k)}else P.setXYZ(i,0,-9,0)});if(AUGR.ac>2)AUGR.ac=2;P.needsUpdate=true;
- AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value-=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value-=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
+ AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=AUGR.C.S.visible=AUGR.C.T.visible=on;if(on)augPaso(0)}
 
 /* ================= panel ================= */
