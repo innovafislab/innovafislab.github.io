@@ -103,7 +103,7 @@ function cuPintaL(b,I){const q=b.g.children.find(q=>q.isMesh&&q.material===CUPL)
 const _cs=new THREE.Vector3();
 // ppm: píxeles por metro. En la vista normal depende de lo lejos que está cada pieza; en los recuadros, de su escala
 function cuNivel(cam,q){const pr=R3.getPixelRatio(),or=cam.isOrthographicCamera,H=q?q.h:box.clientHeight,po=or?q.w*pr/(cam.right-cam.left):0,k=H*pr/(2*Math.tan(cam.fov*Math.PI/360)),vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
- for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<1.35)n=i;m.geometry.setDrawRange(L[n][0],L[n][1])}}
+ for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<1.70)n=i;m.geometry.setDrawRange(L[n][0],L[n][1])}}
 drawView=(f=>function(cam,q,...a){if(!(CAM.view&&CAM.view.enabled))cuNivel(cam,q);return f(cam,q,...a)})(drawView);
 // el reflejo de la mesa, borroso y pequeño, se dibuja con la versión de menos triángulos
 reflejo=(f=>function(){const R=CUB.map(m=>{const r=m.geometry.drawRange,a=[r.start,r.count],L=m.userData.lod;m.geometry.setDrawRange(...L[L.length-1]);return a});f();CUB.forEach((m,i)=>m.geometry.setDrawRange(...R[i]))})(reflejo);

@@ -17,13 +17,13 @@ const TAL=mat('#c2c6c9',.30,.90,{cloud:.28,scr:.40,id:'tal'}),TUB=mat('#1e1b1a',
 // termopila de Moll: cuerpo de aluminio con su cono pulido, que lleva la radiación a las soldaduras ennegrecidas del fondo; el tubo negro solo deja llegar lo que viene de frente. Detrás, sus dos bornes
 const TER=new THREE.Group();BAN.add(TER);TER.position.x=XT;const TEB=new Body(TER);function termIN(B){const m=mul(MX(0,YAX,0),AXP);
  B.add(cyl(.0050,.0850,YAX-.0172,.0003,22),CU.ace).add(ring(.0051,.0080,YAX-.0300,YAX-.0160,.0008,30),BAQ);
- B.add(lathe([[0,-.0620],[.0170,-.0620],[.0170,.0220],[.0152,.0220],[.0052,.0040],[0,.0040]],.0004,52,{cell:.008}),TAL,m).add(cyl(.0050,.0036,.0043,.0001,24),M.blk2,m).add(ring(.0170,.0174,-.0400,-.0060,.0003,52,{cell:.008}),CU.pan,m).add(cyl(.0186,-.0690,-.0620,.0010,48),BAQ,m).add(ring(.0178,.0200,.0080,.1600,.0006,52,{cell:.010}),TUB,m);
+ B.add(lathe([[0,-.0620],[.0170,-.0620],[.0170,.0220],[.0152,.0220],[.0052,.0040],[0,.0040]],.0004,52,{cell:.008}),TAL,m).add(cyl(.0050,.0036,.0043,.0001,24),M.blk2,m).add(ring(.0170,.0174,-.0400,-.0060,.0003,52,{cell:.008}),CU.pan,m).add(cyl(.0186,-.0690,-.0620,.0010,48),BAQ,m).add(ring(.0178,.0200,.0080,.1600,.0006,40,{cell:.013}),TUB,m);
  const t=canvasTex(420,560,(x,w,h)=>{x.clearRect(0,0,w,h);x.save();x.translate(w/2,h/2);x.rotate(-Math.PI/2);x.scale(16,16);x.fillStyle='#22262b';cuT(x,'TERMOPILA',0,-.4,4.7,'center',700);cuT(x,'R_i_ ≈ 10 Ω',0,5.6,3.6,'center',600);x.restore()}),g=new THREE.CylinderGeometry(.01746,.01746,.0350,22,3,true,-.95,1.50);B.add(g,mat('#ffffff',.5,0,{map:t,transparent:true,depthWrite:false,nocast:true,id:'rtter',order:3}),mul(m,MX(0,-.0230,0)))}
 termIN(TEB);const TEQ=[.0085,-.0085].map(z=>MX(-.0690,YAX,z,0,-Math.PI/2));sockIN(TEB,TEQ[0],CU.roj);sockIN(TEB,TEQ[1],CU.neg);TEB.done();
 // bombilla de 6 V y 5 A, de vidrio claro, en su portalámparas de baquelita. El filamento, una espiral de wolframio, va de lado a lado del banco
 const LAM=new THREE.Group();BAN.add(LAM);LAM.position.x=XL;const LAB_=new Body(LAM);const YH=.1700,FIY=YAX,RBU=.0225,YBU=YAX+.0020;
 function bombIN(B){B.add(cyl(.0050,.0850,YH+.004,.0003,22),CU.ace);
- B.add(lathe([[.0051,YH],[.0120,YH],[.0150,YH+.0040],[.0150,YH+.0270],[.0166,YH+.0290],[.0166,YH+.0370],[.0152,YH+.0390],[.0152,YH+.0480],[.0132,YH+.0510],[.0098,YH+.0510],[.0098,YH+.0400]],.0008,56,{cell:.006}),BAQ).add(lathe([[.0149,YH+.0060],[.0155,YH+.0066],[.0155,YH+.0250],[.0149,YH+.0256]],.0004,72,{mod:KN(36,.03),r0:.0151}),BAQ).add(cyl(.0099,YH+.0390,YH+.0402,.0002,30),M.blk2);
+ B.add(lathe([[.0051,YH],[.0120,YH],[.0150,YH+.0040],[.0150,YH+.0270],[.0166,YH+.0290],[.0166,YH+.0370],[.0152,YH+.0390],[.0152,YH+.0480],[.0132,YH+.0510],[.0098,YH+.0510],[.0098,YH+.0400]],.0008,40,{cell:.009}),BAQ).add(lathe([[.0149,YH+.0060],[.0155,YH+.0066],[.0155,YH+.0250],[.0149,YH+.0256]],.0004,72,{mod:KN(36,.03),r0:.0151,cell:.02}),BAQ).add(cyl(.0099,YH+.0390,YH+.0402,.0002,30),M.blk2);
  // casquillo de rosca, pie de vidrio y los dos hilos que sostienen el filamento
  B.add(lathe([[0,YH+.0400],[.0062,YH+.0402],[.0070,YH+.0420],[.0066,YH+.0432],[.0070,YH+.0446],[.0066,YH+.0458],[.0070,YH+.0472],[.0066,YH+.0484],[.0072,YH+.0500],[.0074,YH+.0530],[.0070,YH+.0540],[0,YH+.0540]],.0004,34),M.nik);
  for(const s of[-1,1])B.add(tube([[0,YH+.0535,s*.0016],[0,YH+.0640,s*.0020],[0,FIY-.0080,s*.0052],[0,FIY,s*.0056]],.00042,14,6),M.nik)}
@@ -33,7 +33,7 @@ bombIN(LAB_);fundaIN(LAB_);LAB_.done();
 const uGL={value:V3()},FILM=new THREE.MeshBasicMaterial({color:0x3a3a3c,toneMapped:false});
 function filaIN(){const p=[],n=11,l=.0104,r=.00095;for(let i=0;i<=n*8;i++){const t=i/8*2*Math.PI;p.push(V3(r*Math.cos(t),FIY+r*Math.sin(t),-l/2+l*i/(n*8)))}const f=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),n*8,.00030,5,false),FILM);f.userData.noFit=true;f.raycast=()=>{};LAM.add(f)}filaIN();
 { // vidrio: cuello y esfera; primero se ve la pared de atrás y luego la de delante
- const q=[[.0078,YH+.0525]],a0=Math.asin(.0094/RBU);q.push([.0084,YH+.0570]);for(let i=0;i<=16;i++){const a=a0+(Math.PI-a0)*i/16;q.push([Math.max(0,RBU*Math.sin(a)),YBU-RBU*Math.cos(a)])}const g=lathe(q,.0010,44,{cell:.02});vidMesh(LAM,g,cuVid({side:THREE.BackSide,a:.015,e:.42,p:3.2,glow:uGL}),108);vidMesh(LAM,g,cuVid({a:.010,e:.50,p:3.4,glow:uGL}),112);
+ const q=[[.0078,YH+.0525]],a0=Math.asin(.0094/RBU);q.push([.0084,YH+.0570]);for(let i=0;i<=13;i++){const a=a0+(Math.PI-a0)*i/13;q.push([Math.max(0,RBU*Math.sin(a)),YBU-RBU*Math.cos(a)])}const g=lathe(q,.0010,38,{cell:.02});vidMesh(LAM,g,cuVid({side:THREE.BackSide,a:.015,e:.42,p:3.2,glow:uGL}),108);vidMesh(LAM,g,cuVid({a:.010,e:.50,p:3.4,glow:uGL}),112);
  vidMesh(LAM,lathe([[.0060,YH+.0530],[.0044,YH+.0580],[.0030,YH+.0650],[.0012,YH+.0672],[0,YH+.0674]],.0008,20),cuVid({a:.10,e:.55,p:2.2,glow:uGL}),109)}
 const RES=cuResplandor(LAM,0,FIY,0);FOCO.at=()=>V3(0,FIY,0).applyMatrix4(LAM.matrixWorld);
 /* ================= la caja de conexiones ================= */

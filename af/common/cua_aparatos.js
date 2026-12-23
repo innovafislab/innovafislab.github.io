@@ -37,8 +37,9 @@ function espaldaIN(B,W,H,D,xr,yr,L,id){const q=-Math.sign(xr||1);B.push(MX(0,0,-
 function pataIN(B,P,W,D,t,y){const w=W*1000/2-10,q=mul(P,MX(0,0,-.020,-t)),yb=-(y-.020*Math.sin(-t));B.add(cuExt([[-w,.1],[-w,yb*1000+4],[-w+4,yb*1000],[w-4,yb*1000],[w,yb*1000+4],[w,.1],[w-9,.1],[w-9,yb*1000+9],[-w+9,yb*1000+9],[-w+9,.1]],.0090,.0010,1,[],.05),CU.neg,mul(q,MX(0,0,-.0045)));
  for(const s of[-1,1]){const z=-D+.022,h=y+z*Math.sin(-t);B.add(cyl(.0075,-h/Math.cos(t)-.0003,.0010,.0012,24),M.gom,mul(P,MX(s*(W/2-.022),0,z,-t)))}}
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
-const CUS=.0062,sockIN=(B,m,mt)=>B.add(ring(.0043,.0060,-.0004,.0012,.0004,30),mt,mul(m,AZ)).add(ring(.0021,.0034,-.0004,.0004,.0002,22),mt,mul(m,AZ)).add(cyl(.0045,-.0006,.00012,.0001,24),M.blk2,mul(m,AZ)),
- sockUP=(B,m,mt)=>B.add(ring(.0036,.0050,-.0004,.0008,.0003,30),mt,mul(m,AZ)).add(ring(.0021,.0037,-.0004,CUS,.0005,26),mt,mul(m,AZ)).add(cyl(.0022,-.0004,.0030,.0001,18),M.blk2,mul(m,AZ));
+const CUS=.0062,aroIN=(ri,ro,y0,y1,f,n)=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n),discoIN=(r,y,n)=>lathe([[r,y],[0,y]],0,n), // solo las caras que se ven
+ sockIN=(B,m,mt)=>B.add(aroIN(.0043,.0060,-.0004,.0012,.0004,24),mt,mul(m,AZ)).add(aroIN(.0021,.0034,-.0004,.0004,.0002,16),mt,mul(m,AZ)).add(discoIN(.0045,.00012,16),M.blk2,mul(m,AZ)),
+ sockUP=(B,m,mt)=>B.add(aroIN(.0036,.0050,-.0004,.0008,.0003,24),mt,mul(m,AZ)).add(aroIN(.0021,.0037,-.0004,CUS,.0005,20),mt,mul(m,AZ)).add(discoIN(.0022,.0030,14),M.blk2,mul(m,AZ));
 // mando: faldón negro estriado, tapa gris y raya. Gira con su grupo: g.rotation.z
 function mandoIN(par,m,r=.0085,h=.0150){const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(m);par.add(o);o.add(g);const B=new Body(g);B.add(lathe([[0,.0006],[r,.0006],[r*.94,h-.0012],[r*.84,h],[0,h]],.0006,52,{mod:KN(26,.05),r0:r*.88,cell:.02}),CU.neg,AZ).add(cyl(r*.80,h-.0004,h+.0010,.0004,30),CU.tap,AZ).add(rbox(r*.13,r*.62,.0004,.0001,.01),M.blk2,MX(0,r*.44,h+.0010));B.done();return {g,B,h}}
 // escala de un mando: arco de 270°, n marcas (gruesas y numeradas las de L)
@@ -73,7 +74,7 @@ function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fill
 function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,3,[],.030,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,1,[],.022,34).translate(0,PH_/2,PD_-.0060);
  B.push(T);B.add(G_PB.h,CU.hol).add(G_PB.p,CU.bla);
  // la goma lleva nervios en los flancos
- for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(rbox(.0022,.0016,PD_*.50,.0006,.03),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
+ for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(cuTaco(.0022,.0013,PD_*.50),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
  // pantalla: marco, y pulsador de encendido
  B.add(rbox(mm(212*PU),mm(92*PU),.0016,.0006,.012),CU.neg,PMX(125,87,.0001)).add(rbox(mm(60*PU),mm(21*PU),.0034,.0009,.01),CU.neg,PMX(54,150,.0010)).add(rbox(mm(66*PU),mm(26*PU),.0010,.0004,.01),M.gry,PMX(54,150,.0001));
  cuRot(B,.0950,.1786,12,pCara,'pol',MX(0,PH_/2,PD_+.00025));rotulo(B,.0216,.0074,16,(x,w,h)=>{x.fillStyle='#e9ecea';x.textAlign='center';x.font='700 4.3px '+FONT;x.fillText('ON / OFF',w/2,5.2)},'polo',PMX(54,150,.0028));
