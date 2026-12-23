@@ -1,0 +1,6 @@
+
+/* ================= arranque ================= */
+TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();invalidate();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const f of FONTS)f();invalidate()});
+window.__app=Object.assign({AFI,uFT,inv:invalidate,draw:()=>drawView(CAM,null),R3,SC,CAM,BAKE,BODIES,HL,DESK,PINS,KEYS,WET,uL,HQ,VW,S:()=>S,LAB:()=>LAB,WIN:()=>WIN,TALL:()=>TALL,NV:()=>NV,setAug,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{fly=null;az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate()},V0,paso,
+ foc:()=>FOC,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}},API);

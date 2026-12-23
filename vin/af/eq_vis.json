@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  65.38,
+  95.14,
+  18.45
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">Q <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> πr<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">4</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">Δ</tspan>p<tspan font-family=\"KaTeX_Main\">/8</tspan>μl</text>",
+ "blk": "fluidos"
+}

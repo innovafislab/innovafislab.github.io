@@ -1,0 +1,74 @@
+
+/* ================= materiales de las piezas ================= */
+const M={
+ ano:mat('#1b1c1e',.40,.12,{grain:.000016,gs:.024,cloud:.30,scr:.30}),   // aluminio anodizado negro
+ pla:mat('#1c1d1f',.50,0,{grain:.000034,gs:.030,cloud:.22,scr:.22}),     // plástico negro
+ las:mat('#1e1f21',.46,.08,{grain:.000046,gs:.040,cloud:.25,scr:.35,wear:.45,wcol:'#6d7073'}),   // chapa pintada de negro
+ alu:mat('#c9ccd0',.30,.92,{brush:2,scr:.30,cloud:.2}),                  // aluminio cepillado
+ aluv:mat('#c9ccd0',.34,.90,{brush:1,scr:.25,cloud:.25}),                // aluminio torneado
+ nik:mat('#d3d4d2',.20,.95,{cloud:.35,scr:.30}),                         // níquel: tornillos y varillas
+ ste:mat('#d3d6d9',.19,.95,{cloud:.35,scr:.30,dust:.03}),                         // acero inoxidable
+ bra:mat('#d8b25a',.28,.92,{cloud:.30,scr:.25}),                         // latón
+ gom:mat('#232426',.80,0,{grain:.000040,gs:.030}),                       // goma
+ wht:mat('#f0efea',.50,0,{grain:.000014,gs:.020,cloud:.2}),              // plástico blanco
+ gry:mat('#c9cccd',.46,0,{grain:.000030,gs:.030,cloud:.2,scr:.2}),       // plástico gris claro
+ pnt:mat('#8a8f92',.40,.10,{cloud:.25,scr:.30,wear:.35,wcol:'#b4b8ba',id:'pnt',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*13.,n),b=tri(vOP*4.1+.2,n),c=tri(vOP*37.+.4,n);float w=clamp((.0016/max(length(fwidth(vOP)),1e-7)-.7)/1.6,0.,1.);vec3 qx=dFdx(vOP),qy=dFdy(vOP);\n#define HPN(q) (smoothstep(.25,.75,tri((q)*13.,n).r)*.00010+tri((q)*37.+.4,n).r*.000025)\nfloat h0=smoothstep(.25,.75,a.r)*.00010+c.r*.000025;normal=bumpG(normal,-vViewPosition,(HPN(vOP+qx)-h0)*w,(HPN(vOP+qy)-h0)*w);diffuseColor.rgb*=.90+.13*b.g+(a.r-.5)*.12*w;roughnessFactor=clamp(roughnessFactor+(b.g-.5)*.22+(a.r-.5)*.10,.2,.9);float q=smoothstep(.80,.98,c.r+b.g*.18)*.5;diffuseColor.rgb*=1.-.35*q;}'}),   // fundición pintada de gris
+ red:mat('#c4302b',.42,0,{grain:.00001,gs:.02}),blu:mat('#2458a6',.42,0,{grain:.00001,gs:.02}),yel:mat('#e2b91c',.44,0,{grain:.00001,gs:.02}),gre:mat('#2f8f4e',.44,0,{grain:.00001,gs:.02}),
+ cab:mat('#26282b',.55,0,{grain:.00001,gs:.02}),cgr:mat('#8f9396',.55,0,{grain:.00001,gs:.02}), // cables
+ blk2:mat('#0b0b0c',.9,0,{})};                                            // interiores oscuros
+// acero inoxidable de fregadero: satinado, con la veta del pulido, roces y cercos de cal; y pintura epoxi de grifería, con golpes
+const INOX=()=>mat('#cfd2d3',.34,.78,{id:'inox',frag:'{vec3 n=normalize(vON),w=abs(n);vec2 u=w.y>.6?vOP.xz:w.x>.6?vOP.zy:vOP.xy;float v=texture2D(tN,vec2(u.x*2.2,u.y*52.)).a,v2=texture2D(tN,vec2(u.x*4.7+.3,u.y*131.)).a,v3=texture2D(tN,vec2(u.x*.8+.6,u.y*3.)).a;vec4 a=tri(vOP*2.3,n),b=tri(vOP*7.7+.2,n);float h=clamp((.0010/max(length(fwidth(vOP)),1e-7)-.4)/1.2,0.,1.);roughnessFactor=clamp(roughnessFactor+(v-.5)*.16+(a.g-.5)*.22+b.b*.10,.16,.8);float h2=clamp((.0026/max(length(fwidth(vOP)),1e-7)-.4)/1.2,0.,1.);diffuseColor.rgb*=.955+(v-.5)*.10*h2+(v2-.5)*.12*h+(v3-.5)*.05;normal=bumpN(normal,-vViewPosition,(v2-.5)*.0000045*h+(a.g-.5)*.00018);}'});
+const EPOX=()=>mat('#e3e4df',.30,0,{id:'epox',frag:'{vec3 n=normalize(vON);vec4 a=tri(vOP*9.,n),b=tri(vOP*31.+.4,n);roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.20+b.b*.12,.14,.7);diffuseColor.rgb*=.93+.08*a.g-.05*b.b;normal=bumpN(normal,-vViewPosition,(b.g-.5)*.00005);}'});
+const MANG=()=>mat('#b3c2c5',.16,0,{grain:.000006,gs:.02,cloud:.2,id:'mang',frag:'{float c=abs(dot(normalize(vViewPosition),normalize(vNormal)));diffuseColor.rgb*=mix(.50,1.10,smoothstep(.10,.75,c))*(1.-.22*smoothstep(.90,.99,c));}'}); // plástico transparente: oscuro en los bordes, con el hueco algo más apagado
+const AZ=MX(0,0,0,Math.PI/2),AXX=MX(0,0,0,0,0,-Math.PI/2),mul=(...a)=>a.reduce((p,q)=>p.clone().multiply(q)); // AZ: lleva el eje de un torneado al eje z; AXX, al x
+const cyl=(r,y0,y1,f=.0004,n=24,o)=>lathe([[0,y0],[r,y0],[r,y1],[0,y1]],f,n,o),ring=(ri,ro,y0,y1,f=.0004,n=48,o={})=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n,Object.assign({cl:true},o));
+class Path3 extends THREE.CatmullRomCurve3{constructor(p){super(p.map(q=>V3(...q)),false,'centripetal')}}
+const tube=(p,r,n=80,k=10)=>new THREE.TubeGeometry(new Path3(p),n,r,k,false);
+const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0);let TALL=TALL0(); // pantalla más alta que ancha (móvil en vertical)
+const DEG=Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ================= cifras y escalas dibujadas en la propia superficie (nítidas a cualquier distancia) ================= */
+// Cifras y letras de las escalas: una tira con 0…9, «c» y «m»
+const DIG=(()=>{const K=2,c=document.createElement('canvas');c.width=768*K;c.height=96*K;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
+ t.draw=()=>{x.setTransform(K,0,0,K,0,0);x.fillStyle='#000';x.fillRect(0,0,768,96);x.fillStyle='#fff';x.textBaseline='alphabetic';x.font='600 84px '+FONT;x.textAlign='center';for(let i=0;i<10;i++)x.fillText(String(i),64*i+32,79);x.font='600 68px '+FONT;x.textAlign='right';x.fillText('c',64*11-3,72);x.textAlign='left';x.translate(64*11+2,72);x.scale(.86,1);x.fillText('m',0,0);t.needsUpdate=true};t.draw();return t})();
+const GLSL_NUM=`uniform sampler2D tD;const float ADV=.6667;
+float box(float d,float hw,float px){return clamp((hw-d)/px+.5,0.,1.)-clamp((-hw-d)/px+.5,0.,1.);}
+float tick(float c,float P,float hw,float px){return box(abs(fract(c/P+.5)-.5)*P,hw,px);}
+float glyph(vec2 q,float g){float ok=step(0.,q.x)*step(q.x,ADV)*step(0.,q.y)*step(q.y,1.);vec2 c=clamp(q,vec2(.005),vec2(ADV-.005,.995));return ok*texture2D(tD,vec2((g+c.x/ADV)/12.,c.y)).r;}
+float num(vec2 q,float k){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);return step(0.,i)*step(i,nd-.5)*glyph(vec2(x-i*ADV,q.y),dg);}
+float cm(vec2 q){return glyph(q,10.)+glyph(q-vec2(ADV,0.),11.);}`;
+const uD={tD:{value:DIG}};
+const FONTS=[()=>DIG.draw()]; // lo que hay que volver a dibujar cuando llega la tipografía
+
+/* ================= cifras de siete segmentos ================= */
+const SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg','-':'g',' ':''};
+// Las caras contiguas comparten la misma diagonal de inglete. Un pequeño
+// retranqueo en cada cara deja visible la junta entre dos electrodos del LCD.
+const electrodosLCD=(()=>{
+ const ancho=27,alto=52,r=6.15/2,m=alto/2,separacion=.64;
+ const a=[[-r/2,-r/2],[0,-r],[ancho,-r],[ancho+r/2,-r/2],[ancho-r,r],[r,r]];
+ const f=[[-r,0],[-r/2,-r/2],[r,r],[r,m-r],[0,m],[-r,m]];
+ const g=[[0,m],[r,m-r],[ancho-r,m-r],[ancho,m],[ancho-r,m+r],[r,m+r]];
+ const derecha=pts=>pts.map(([x,y])=>[ancho-x,y]),abajo=pts=>pts.map(([x,y])=>[x,alto-y]);
+ const piezas={a,b:derecha(f),c:abajo(derecha(f)),d:abajo(a),e:abajo(f),f,g};
+ for(const [id,p] of Object.entries(piezas)){
+  const n=p.length;
+  const signo=Math.sign(p.reduce((s,[x,y],i)=>{const b=p[(i+1)%n];return s+x*b[1]-y*b[0]},0));
+  const normales=p.map(([x,y],i)=>{const b=p[(i+1)%n],dx=b[0]-x,dy=b[1]-y,k=signo/Math.hypot(dx,dy);return [-dy*k,dx*k]});
+  piezas[id]=p.map(([x,y],i)=>{
+   const a=normales[(i+n-1)%n],b=normales[i],k=separacion*.5/(1+a[0]*b[0]+a[1]*b[1]);
+   return [x+k*(a[0]+b[0]),y+k*(a[1]+b[1])];
+  });
+ }
+ return piezas;
+})();
+function seg7(ctx,x,y,caracter,on,off){
+ ctx.save();ctx.translate(x,y);ctx.transform(1,0,-.1,1,0,0);
+ const encendidos=SEG[caracter]||'';
+ for(const [id,contorno] of Object.entries(electrodosLCD)){
+  ctx.beginPath();ctx.moveTo(contorno[0][0],contorno[0][1]);
+  for(let i=1;i<contorno.length;i++)ctx.lineTo(contorno[i][0],contorno[i][1]);
+  ctx.closePath();ctx.fillStyle=encendidos.includes(id)?on:off;ctx.fill();
+ }
+ ctx.restore();
+}

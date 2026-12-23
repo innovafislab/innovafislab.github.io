@@ -1,0 +1,14 @@
+require('./base.js')({p:'_vac.html'},async({p,ev,S,P,w,drag,ok})=>{let s;
+ const b=t=>p.locator('.mctl .mmbtn',{hasText:t}).first();
+ await b('Destapar').click();await w(1500);s=await S();ok('destapado: baja el nivel',s.p===0&&s.y<.377,s.y);await p.click('.mmbtn.go');await w(1200);await p.click('.mmbtn.go');s=await S();const s1=await S();await w(300);ok('cronómetro',s.st===2&&s.t>1&&(await S()).t===s.t,s.t);
+ await b('Tapar').click();await w(500);const y0=(await S()).y;await w(400);ok('tapado: el nivel no cambia',Math.abs((await S()).y-y0)<1e-9);
+ await b('Abrir grifo').click();await w(1500);s=await S();ok('grifo: sube, y se cierra solo arriba del todo',s.y>y0,[y0,s.y,s.g]);await w(1200);s=await S();ok('no rebosa',s.y<=.386&&s.g===0,[s.y,s.g]);
+ await p.mouse.click(...await P(.150,.255,-.17));await w(300);s=await S();ok('tocar el grifo (lleno: no abre)',s.g===0);await p.mouse.click(...await P(-.044,.062,0));await w(400);s=await S();ok('tocar el tapón lo quita',s.p===0);await w(2500);await p.mouse.click(...await P(.150,.285,-.205));await w(300);ok('tocar el mando del grifo lo abre',(await S()).g===1);
+ await p.mouse.click(...await P(-.205,.018,.150));await w(300);ok('tocar el cronómetro lo pone en marcha',(await S()).st===1);
+ await b('Medir').click();await w(300);ok('ventana del calibre',await ev(()=>__app.MED.on));await p.waitForTimeout(200);
+ const q=await ev(()=>{const r=document.querySelector('.cw .zi').getBoundingClientRect(),h=__app.V.px(-60+96+15,-31.2+4),g=__app.V.geo();return {x:r.left+h[0],y:r.top+h[1],k:g.k}});await drag([q.x,q.y],[q.x+60*q.k,q.y]);s=await S();ok('la corredera se para en la pared',Math.abs(s.qD-(await ev(()=>__app.LAB().D)))<1e-9,s.qD);
+ await p.locator('.seg').nth(1).click();await w(200);ok('pestaña del tubo',(await S()).md==='d');await p.locator('.msl input').first().evaluate(i=>{i.value=6;i.dispatchEvent(new Event('input'))});ok('deslizador en el tubo',(await S()).qd===6,(await S()).qd);
+ await p.goBack();await w(300);ok('atrás cierra la ventana',await ev(()=>!__app.MED.on&&location.pathname.includes('vac')));
+ const a=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',Math.abs(s.y-a.y)<.02&&s.qD===a.qD&&s.p===a.p&&s.st===2,[s.y,a.y]);
+ await p.click('#augBtn');await w(100);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.p===1&&s.st===0&&s.y===.378,s.y);
+});

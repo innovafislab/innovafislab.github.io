@@ -1,0 +1,8 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const go=async(lo,hi)=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking','--no-first-run']});
+const p=await b.newPage({viewport:{width:900,height:560}});await p.addInitScript(()=>{window.__draw=false});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());
+await p.goto('http://localhost:8790/'+(process.env.P||'_vis.html'),{waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0,null,{timeout:60000});
+const n=await p.evaluate(([lo,hi])=>{const W=[];__app.SC.traverse(q=>{if(q.isMesh&&(q.layers.mask&64))W.push(q)});window.W=W;W.forEach((q,i)=>{if(i<lo||i>=hi)q.parent.remove(q)});return W.length},[lo,hi]);
+let lost=false,info='';for(let i=0;i<3&&!lost;i++){await p.evaluate(()=>{window.__draw=true;__app.inv()});await p.waitForTimeout(600);lost=await p.evaluate(()=>__app.R3.getContext().isContextLost())}
+if(hi-lo<=2)info=await p.evaluate(([lo,hi])=>W.slice(lo,hi).map(q=>[q.geometry.type,q.renderOrder,q.material.type,Object.keys(q.material.uniforms||{}).join(','),q.geometry.index&&q.geometry.index.count,q.geometry.attributes.position.count,JSON.stringify(q.position)].join(' ')),[lo,hi]);await b.close();return [lost,n,info]};
+let [l,n]=await go(0,1e9);console.log('todo',l,n);let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;const [a,,i]=await go(lo,m);if(a){hi=m}else{const [c]=await go(m,hi);if(c)lo=m;else{console.log('combinado',lo,m,hi);break}}console.log(lo,hi,i)}const r=await go(lo,hi);console.log(r)})();

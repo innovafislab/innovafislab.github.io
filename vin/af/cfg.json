@@ -1,0 +1,214 @@
+{
+ "rot": {
+  "file": "app-flu-liquido-rotacion.html",
+  "h4": "Superficie de líquidos en rotación",
+  "name": "flu-liquido-rotacion",
+  "view": [
+   -0.36,
+   0.27,
+   0.92,
+   0.045,
+   0.215,
+   -0.05
+  ],
+  "js": "window.__frz=true;__app.setV(8.6);__app.steady();__app.ROT.rotation.y=-.2937;",
+  "wait": 300,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "c <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">−</tspan>ω<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan>a<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">/6</tspan>g",
+  "corner": "TR"
+ },
+ "vac": {
+  "file": "app-flu-vaciado-deposito.html",
+  "h4": "Vaciado de un depósito",
+  "name": "flu-vaciado-deposito",
+  "view": [
+   -0.3,
+   0.4,
+   0.86,
+   0.05,
+   0.17,
+   0.0
+  ],
+  "js": "__app.tapon();for(let i=0;i<20;i++)__app.paso(.05);__app.S().y=.235;__app.wSync();window.__frz=true;",
+  "wait": 300,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "v <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">√(</tspan><tspan font-family=\"KaTeX_Main\">2</tspan>α g y<tspan font-family=\"KaTeX_Main\">)</tspan>"
+ },
+ "vis": {
+  "file": "app-flu-viscosidad-agua.html",
+  "h4": "Viscosidad del agua",
+  "name": "flu-viscosidad-agua",
+  "view": [
+   -0.3,
+   0.27,
+   0.92,
+   0.005,
+   0.15,
+   0.0
+  ],
+  "js": "__app.S().y=.26;__app.recoger();for(let i=0;i<440;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "Q <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> πr<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">4</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">Δ</tspan>p<tspan font-family=\"KaTeX_Main\">/8</tspan>μl"
+ },
+ "dar": {
+  "file": "app-flu-darcy-weisbach.html",
+  "h4": "Ecuación de Darcy-Weisbach",
+  "name": "flu-darcy-weisbach",
+  "view": [
+   -0.16,
+   0.22,
+   1.25,
+   0.0,
+   0.305,
+   0.0
+  ],
+  "js": "__app.setH(.36);for(let i=0;i<400;i++)__app.paso(.05);__app.recoger();for(let i=0;i<160;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "h<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> f L u<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">/2</tspan>gD"
+ },
+ "arq": {
+  "file": "app-flu-arquimedes.html",
+  "h4": "Densidad por el principio de Arquímedes",
+  "name": "flu-arquimedes",
+  "view": [
+   -0.22,
+   0.24,
+   0.6,
+   0.085,
+   0.105,
+   0
+  ],
+  "js": "__app.dinam(2);__app.esfera(3);for(let i=0;i<200;i++)__app.paso(.05);__app.setH(.345);for(let i=0;i<200;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> w <tspan font-family=\"KaTeX_Main\">−</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan>g V"
+ },
+ "ten": {
+  "file": "app-flu-tension-superficial.html",
+  "h4": "Tensión superficial",
+  "name": "flu-tension-superficial",
+  "view": [
+   -0.05,
+   0.22,
+   0.62,
+   0.065,
+   0.243,
+   0
+  ],
+  "js": "__app.setF(8.4);__app.setV(50);for(let i=0;i<200;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">4</tspan>π R σ"
+ },
+ "den": {
+  "file": "app-flu-densidad-temperatura.html",
+  "h4": "Temperatura y densidad de los líquidos",
+  "name": "flu-densidad-temperatura",
+  "view": [
+   -0.42,
+   0.22,
+   0.62,
+   0.045,
+   0.165,
+   0
+  ],
+  "js": "__app.setB(.0584);for(let i=0;i<300;i++)__app.paso(.02);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "ρ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">[1 −</tspan> α<tspan font-family=\"KaTeX_Main\">(</tspan>T <tspan font-family=\"KaTeX_Main\">−</tspan> T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">)]</tspan>"
+ },
+ "mod": {
+  "file": "app-flu-modos-normales.html",
+  "h4": "Modos normales de vibración",
+  "name": "flu-modos-normales",
+  "view": [
+   -0.16,
+   0.24,
+   0.88,
+   0.0,
+   0.088,
+   0.03
+  ],
+  "js": "__app.setX(-.3);__app.setF(__app.arm(3));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>"
+ },
+ "vib": {
+  "file": "app-flu-vibracion-cuerdas.html",
+  "h4": "Vibración de cuerdas",
+  "name": "flu-vibracion-cuerdas",
+  "view": [
+   -0.1,
+   0.3,
+   1.02,
+   0.005,
+   0.112,
+   -0.09
+  ],
+  "js": "__app.setL(.5);__app.pulsa();for(let i=0;i<70;i++)__app.paso(.02);__app.pulsa();__app.paso(.05);__app.D.A=.006;__app.wSync();window.__frz=true;",
+  "wait": 400,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "f <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(1/2</tspan>l<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>ρS<tspan font-family=\"KaTeX_Main\">)</tspan>",
+  "corner": "TR"
+ },
+ "ond": {
+  "file": "app-flu-ondas-sonoras.html",
+  "h4": "Ondas sonoras acopladas",
+  "name": "flu-ondas-sonoras",
+  "view": [
+   -0.2,
+   0.28,
+   1.0,
+   -0.02,
+   0.105,
+   -0.02
+  ],
+  "js": "__app.pestana(1);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">b</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">|</tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">1</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">− </tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">|</tspan>"
+ }
+}

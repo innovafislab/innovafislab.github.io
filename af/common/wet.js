@@ -1,0 +1,71 @@
+
+/* ================= vidrio, metacrilato y líquidos ================= */
+// Lo opaco se dibuja primero; la imagen se copia y los líquidos la leen por detrás: en cada punto se sigue el rayo de luz dentro del recipiente (entra, se refracta, recorre el líquido, sale), así que lo que se ve a través del agua queda desplazado como en la realidad.
+// Capa 6: lo que se dibuja en esa segunda pasada, por este orden: caras traseras del vidrio (0), líquido (1), caras delanteras (2).
+const WET={n:0,tex:null,w:0,h:0,u:{tBg:{value:null},uBR:{value:new THREE.Vector4(0,0,1,1)},uVP:{value:new THREE.Matrix4()},uOr:{value:0},uVd:{value:V3()},uCm:{value:V3()},uCB:{value:new THREE.Color('#ffffff')},tEn:uEN.tEn,uBn:uEN.uBn,tBk:uEN.tBk,uFb:uEN.uFb,uTb:{value:new THREE.Vector4(TBL.x0,TBL.z0,TBL.x1,TBL.z1)}}};
+const WETG='#if __VERSION__ >= 300\n#define TX0(s,u) textureLod(s,u,0.)\n#else\n#define TX0(s,u) texture2D(s,u)\n#endif\n'+SKYG+`uniform sampler2D tBg;uniform mat4 uVP;uniform float uOr;uniform vec3 uVd,uCm,uCB;
+vec3 dec(vec3 c){return pow(max(c,0.),vec3(2.2));}vec3 enc(vec3 c){return pow(max(c,0.),vec3(.45455));}
+vec3 tm(vec3 c){c*=${(R3.toneMappingExposure/.6).toFixed(4)};c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c;vec3 a=c*(c+.0245786)-.000090537,b=c*(.983729*c+.4329510)+.238081;c=a/b;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}
+// luz que se suma a lo ya dibujado: la suma es de luz, no de tono
+vec3 addL(vec3 c){return enc(c+.20)-.4813;}
+float fres(float c,float f0){c=1.-clamp(c,0.,1.);float q=c*c;return f0+(1.-f0)*q*q*c;}
+uniform sampler2D tBk;uniform float uFb;uniform vec4 uTb;
+// el laboratorio desenfocado y la mesa, en la dirección d
+vec3 bkE(vec3 d){return mix(TXL(tBk,envU(d),0.).rgb*uFb,uBn,smoothstep(-.01,.05,-d.y));}
+// lo que se ve desde p mirando hacia d: la imagen ya dibujada, allí donde el rayo llega a la mesa; si no llega, a una distancia L (.25 o más: el fondo). Lo que cae fuera de la imagen sale de la fotografía del laboratorio
+vec3 bgAt(vec3 p,vec3 d,float L){vec3 f;if(uOr>.5)f=dec(uCB);else f=tm(L>0.?bkE(d):uBn);if(L>.24&&uOr<.5)L=1.6;if(d.y<-1e-4&&p.y>0.){float t=p.y/-d.y;vec2 q=p.xz+d.xz*t;if(t<L&&q.x>uTb.x&&q.x<uTb.z&&q.y>uTb.y&&q.y<uTb.w)L=t;else if(uOr<.5&&L>1.)f=tm(TXL(tBk,envU(d),0.).rgb*uFb);}vec4 c=uVP*vec4(p+d*L,1.);vec2 u=c.xy/(c.w>1e-3?c.w:1e-3)*.5+.5;if(!(u.x>-40.&&u.x<40.&&u.y>-40.&&u.y<40.))return f;vec2 e=min(u,1.-u);float k=c.w>0.?smoothstep(-.02,.0,min(e.x,e.y)):0.;return mix(f,dec(TX0(tBg,clamp(u,vec2(.001),vec2(.999))).rgb),k);}
+`;
+function wetMat(o,name){WET.n++;const m=new THREE.ShaderMaterial(Object.assign({toneMapped:false,transparent:true},o));m.uniforms=Object.assign({},WET.u,o.uniforms||{});return m}
+const wetMesh=(par,g,m,ord=1)=>{const q=new THREE.Mesh(g,m);q.layers.set(6);q.renderOrder=ord;par.add(q);return q};
+const WVS='varying vec3 vW,vL,vN;void main(){vL=position;vN=mat3(modelMatrix)*normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+// vidrio: cada pared refleja el laboratorio (más cuanto más de canto se mira) y deja pasar el resto; en los bordes, donde se mira a lo largo de la pared, se ve el laboratorio doblado por la refracción. col: tinte del canto; a: velo de la superficie (polvo, roces); e: cuánto se ve el canto; p: lo estrecho que es; k: brillo; solid: pieza maciza (bordes, varillas)
+function glassMat(o={}){return wetMat({side:o.side??THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVS,
+  uniforms:{uGc:{value:new THREE.Color(o.col||'#b9cfc9')},uGa:{value:new THREE.Vector4(o.a??.02,o.e??.8,o.k??1,o.p??3.2)},tN:{value:NOISE}},
+  fragmentShader:WETG+'varying vec3 vW,vL,vN;uniform vec3 uGc;uniform vec4 uGa;uniform sampler2D tN;void main(){vec3 V=uOr>.5?-uVd:normalize(uCm-vW),N=normalize(vN);if(dot(N,V)<0.)N=-N;float c=clamp(dot(N,V),0.,1.),F=fres(c,.043),F2=2.*F/(1.+F);vec3 R=reflect(-V,N),tn=dec(uGc);vec4 nz=texture2D(tN,vec2(atan(vL.x,vL.z)*.35+vL.x*2.,vL.y*3.)*1.3);'+
+   (o.solid?'vec3 g=refract(-V,N,.66),h=normalize(g-N*.62*(1.-.35*c));vec3 b=uOr>.5?dec(uCB)*mix(.45,1.,c):tm(mix(bkE(h),envL(h,2.),.45));float a=.90;gl_FragColor=vec4(enc(b*mix(tn,vec3(1.),c*.5))*a+addL(tm(mix(envL(R,1.6),uBn,smoothstep(-.01,.05,-R.y))*F*uGa.z*1.15)),a);}':
+   'vec3 r=tm(skyE(R)*F2*uGa.z*1.15);float q=pow(1.-c,uGa.w)*uGa.y;vec3 h1=normalize(-V*.75-N*(1.25-c)),h2=normalize(-V*.6+N*.9);vec3 b=uOr>.5?dec(uCB)*mix(.30,.75,smoothstep(.0,.35,c)):tm(mix(envL(h2,2.),bkE(h1),smoothstep(.04,.20,c)))*1.05;float v=uGa.x*(.4+1.3*nz.g+.9*nz.b);float a=clamp(q+v*(1.-q),0.,1.);vec3 o=enc(b*tn)*q+enc(tm(uBn*1.6))*v*(1.-q);float t=pow(1.-F2,.4545);a=1.-(1.-a)*t;'+(o.frag||'')+'gl_FragColor=vec4(o*t+addL(r),a);}')})}
+// aristas de una pieza de metacrilato: listones finos y oscuros que dibujan su contorno; w, h, d: medidas; c: centro; t: grueso
+function edgeBox(par,w,h,d,c,m,t=.0007,ord=3){const L=[],a=[-1,1],add=(x,y,z,l,k)=>L.push([k===0?l:t,k===1?l:t,k===2?l:t,x,y,z]);for(const i of a)for(const j of a){add(0,i*h/2,j*d/2,w,0);add(i*w/2,0,j*d/2,h,1);add(i*w/2,j*h/2,0,d,2)}
+ const P=[],N=[],I=[];for(const [x,y,z,X,Y,Z] of L){const g=new THREE.BoxGeometry(x,y,z).translate(X+c[0],Y+c[1],Z+c[2]),o=P.length/3;P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);for(const i of g.index.array)I.push(i+o)}return wetMesh(par,geo(P,N,I),m,ord)}
+const edgeMat=(o={})=>glassMat({solid:true,col:o.col||'#a9c4bd'});
+// líquido. o.cyl: recipiente cilíndrico (radio uB.x); si no, caja (semilados uB.x en x, uB.z en z); uB.y: fondo; uB.w: hasta dónde sube la envolvente
+// o.ob: GLSL de «float obH(vec3 p, vec3 d)», distancia a un objeto que está dentro del líquido (o -1 si el rayo no lo toca): donde lo toca se ve el objeto, ya desplazado por la refracción
+// o.obW: cómo es ese objeto, para no verlo dos veces (true, esfera uOb; 'cil', cilindros verticales uOc[nOb]: x, z, radio y altura de su extremo de arriba)
+// o.dif: el fondo no hace de espejo: se ve la mesa a través de él
+// o.h: GLSL de «float hs(vec2 q)», la altura de la superficie en cada punto; o.head: uniformes propios; col: color de la luz que deja pasar 1 cm de líquido; sc: [color que devuelve, por metro]
+function liquidMat(o){const s=new THREE.Color(o.col||'#cfe6ee'),sg=[s.r,s.g,s.b].map(v=>-Math.log(Math.pow(v,2.2))/(o.per||.12));
+ const u=Object.assign({uB:{value:new THREE.Vector4(...o.B)},uSg:{value:V3(...sg)},uSc:{value:new THREE.Vector4(...(o.sc||[.50,.66,.74,.35]))},uMM:{value:new THREE.Matrix4()},uIM:{value:new THREE.Matrix4()}},o.uniforms||{});
+ const m=wetMat({side:THREE.FrontSide,depthWrite:true,transparent:true,vertexShader:WVS,uniforms:u,fragmentShader:WETG+`varying vec3 vW,vL,vN;uniform vec4 uB,uSc;uniform vec3 uSg;uniform mat4 uMM,uIM;float MS=1.; // menisco: de lejos, más fino que un píxel, no se dibuja
+${o.head||''}
+${o.h||'uniform float uHl;float hs(vec2 q){return uHl;}'}
+${o.ob?'float obH(vec3 p,vec3 d){'+o.ob+'}':''}
+${o.obW==='cil'?'vec3 bgC(vec3 x,vec3 e,vec3 O,float y0){float y=(x.y+e.y)*.5;vec2 v=x.xz-e.xz;float R=O.z*1.08,D=length(v);v/=max(D,1e-6);float s=dot(O.xy-e.xz,v);if(mix(e.y,x.y,clamp(s/max(D,1e-6),0.,1.))>y0)return x;vec2 r=e.xz+v*s-O.xy;float l=length(r);if(l<R&&s<D)x.xz+=r/max(l,1e-6)*(R-l)*(uOr>.5?1.:D/max(s,1e-3));return x;}\nvec3 bgO(vec3 p,vec3 d,float L){if(d.y<-1e-4&&p.y>0.)L=min(L,p.y/-d.y);vec3 x=p+d*L,e=uOr>.5?x-uVd:uCm;for(int i=0;i<'+(o.nOb||1)+';i++){vec4 O=uOc[i];x=bgC(x,e,vec3((uMM*vec4(O.x,0.,O.y,1.)).xz,O.z),O.w);}return bgAt(x,vec3(0.,1.,0.),0.);}':o.obW?'// fondo sin el objeto sumergido: si en la imagen ya dibujada ese punto lo tapa el objeto, se toma el fondo justo al lado de su contorno\nvec3 bgO(vec3 p,vec3 d,float L){if(d.y<-1e-4&&p.y>0.)L=min(L,p.y/-d.y);vec4 O=vec4((uMM*vec4(uOb.xyz,1.)).xyz,uOb.w*1.05);vec3 x=p+d*L,e=uOr>.5?x-uVd:uCm,v=x-e;float D=length(v);v/=D;float s=dot(O.xyz-e,v);vec3 r=e+v*s-O.xyz;float l=length(r);if(l<O.w&&s<D)x+=r/max(l,1e-6)*(O.w-l)*(uOr>.5?1.:D/max(s,1e-3));return bgAt(x,vec3(0.,1.,0.),0.);}':''}
+// salida del recipiente desde dentro: distancia y normal hacia fuera
+float xit(vec3 p,vec3 d,out vec3 n){float t=1e3;n=vec3(0.,1.,0.);
+${o.cyl?'float a=dot(d.xz,d.xz),b=dot(p.xz,d.xz),c=dot(p.xz,p.xz)-uB.x*uB.x;if(a>1e-8){t=(-b+sqrt(max(b*b-a*c,0.)))/a;vec2 q=(p.xz+t*d.xz)/uB.x;n=vec3(q.x,0.,q.y);}':
+ 'if(abs(d.x)>1e-6){t=(sign(d.x)*uB.x-p.x)/d.x;n=vec3(sign(d.x),0.,0.);}if(abs(d.z)>1e-6){float s=(sign(d.z)*uB.z-p.z)/d.z;if(s<t){t=s;n=vec3(0.,0.,sign(d.z));}}'}
+ if(d.y<-1e-6){float s=(uB.y-p.y)/d.y;if(s<t){t=s;n=vec3(0.,-1.,0.);}}else if(d.y>1e-6){float s=(uB.w-p.y)/d.y;if(s<t){t=s;n=vec3(0.,1.,0.);}}return max(t,0.);}
+// primer cruce con la superficie en [0, tm]; -1 si no la cruza. sg: de qué lado se parte (1, encima; -1, dentro del agua)
+float srf(vec3 p,vec3 d,float tm,float sg){float a=0.,fa=p.y-hs(p.xz),b=0.;if(fa*sg<3e-5)fa=sg*1e-6;bool ok=false;for(int i=1;i<=${o.steps||14};i++){if(!ok){float c=tm*float(i)/${(o.steps||14).toFixed(1)};vec3 q=p+d*c;float f=q.y-hs(q.xz);if(fa*f<=0.&&f!=fa){ok=true;b=c;}else{a=c;fa=f;}}}
+ if(!ok)return -1.;for(int k=0;k<7;k++){float c=.5*(a+b);vec3 r=p+d*c;float f=r.y-hs(r.xz);if(fa*f<=0.)b=c;else{a=c;fa=f;}}return .5*(a+b);}
+vec3 srn(vec2 q){const float e=.0005;return normalize(vec3(hs(q-vec2(e,0.))-hs(q+vec2(e,0.)),2.*e,hs(q-vec2(0.,e))-hs(q+vec2(0.,e))));}
+void main(){MS=1.-smoothstep(.00022,.00060,length(fwidth(vL))*.7);vec3 rw=uOr>.5?uVd:normalize(vW-uCm),d=normalize(mat3(uIM)*rw),p=vL,n;float f0=p.y-hs(${o.cyl?'p.xz*(p.y>uB.y+1e-5?uB.x/max(length(p.xz),1e-5):1.)':'p.xz'}),T=0.,ed=0.,zf=gl_FragCoord.z;vec3 R=vec3(0.);float F=0.;
+ ${o.cyl?'vec3 wn=abs(p.y-uB.y)<1e-5?vec3(0.,-1.,0.):vec3(p.x/uB.x,0.,p.z/uB.x);':'vec3 wn;{vec3 g=vec3(abs(abs(p.x)-uB.x),abs(p.y-uB.y),abs(abs(p.z)-uB.z));wn=g.y<min(g.x,g.z)?vec3(0.,-1.,0.):g.x<g.z?vec3(sign(p.x),0.,0.):vec3(0.,0.,sign(p.z));}'}
+ if(f0<0.){ed=1.-smoothstep(0.,1.4,-f0/max(fwidth(f0),1e-6));d=refract(d,wn,.7502);}
+ else{float tm=xit(p+d*1e-5,d,n),t=srf(p,d,tm,1.);if(t<0.)discard;${o.ob?'{float s=obH(p,d);if(s>0.&&s<t)discard;}':''}p+=d*t;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
+ vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false;for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.10){tm=t;n=m;}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;hit=true;}':''}else{vec3 g=refract(d,-n,1.333);if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else d=reflect(d,-n);}}}
+ vec3 pw=(uMM*vec4(q,1.)).xyz,dw=normalize(mat3(uMM)*d);vec3 b=hit?bgAt(pw,dw,0.):${o.obW?'bgO':'bgAt'}(pw,dw,${(o.L||.30).toFixed(3)});if(Fx>.02&&!hit){vec3 z=q+rf*1e-5,m;float t=xit(z,rf,m);z+=rf*t;b=mix(b,bgAt((uMM*vec4(z,1.)).xyz,normalize(mat3(uMM)*rf),m.y<-.5?0.:.3)*exp(-uSg*t),Fx);}vec3 A=exp(-uSg*T);vec3 c=b*A+dec(uSc.rgb)*(1.-exp(-T*uSc.w));
+ c=c*(1.-F)+tm(R*F);c=mix(c,c*.45,ed*${(o.ed??.8).toFixed(2)});${o.frag||''}
+ gl_FragColor=vec4(enc(c),1.);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
+ m.extensions.fragDepth=true;m.userData.sync=q=>{u.uMM.value.copy(q.matrixWorld);u.uIM.value.copy(q.matrixWorld).invert()};return m}
+const liquidMesh=(par,g,m)=>{const q=wetMesh(par,g,m,1);q.onBeforeRender=()=>m.userData.sync(q);return q};
+// dibuja una vista completa en el rectángulo q (px de la página, desde arriba a la izquierda; sin él, toda la escena): lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk)
+const _db=new THREE.Vector2();
+function drawView(cam,q,mk=1,wk=64,seg=false){const H=box.clientHeight,pr=R3.getPixelRatio();if(cam===CAM&&!q){if(!seg){enfoca();reflejo()}uFT.uPx.value=2*Math.tan(CAM.fov*Math.PI/360)/(H*pr)}if(q){const y=H-q.y-q.h;R3.setViewport(q.x,y,q.w,q.h);R3.setScissor(q.x,y,q.w,q.h)}
+ cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
+ const L0=cam.layers.mask;cam.layers.mask=mk;R3.render(SC,cam);
+ if(WET.n){R3.getDrawingBufferSize(_db);const X=q?Math.floor(q.x*pr):0,Y=q?Math.floor((H-q.y-q.h)*pr):0,w=q?Math.floor(q.w*pr):_db.x,h=q?Math.floor(q.h*pr):_db.y;let T=q?WET.t2:WET.t1;
+  if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=new THREE.DataTexture(null,w,h,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;if(q)WET.t2=T;else WET.t1=T}
+  _db.set(X,Y);R3.copyFramebufferToTexture(_db,T);WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+  const bg=SC.background,ac=R3.autoClear;SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg;R3.autoClear=ac}
+ cam.layers.mask=L0}

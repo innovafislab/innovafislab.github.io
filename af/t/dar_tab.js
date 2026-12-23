@@ -1,0 +1,1 @@
+(()=>{const A=__app,D=A.D,r=[];for(let H=.045;H<.445;H+=.04){const u=A.vel(H);D.u=u;const s=A.S();s.y=H;s.h=H;const L=.4,d=.007,Re=u*d/1.002e-6;r.push([+(H*100).toFixed(1),+u.toFixed(3),Math.round(Re),+A.QD(u).toFixed(1),+(A.hcol(0)*100).toFixed(2),+(A.hcol(5)*100).toFixed(2),+((A.hcol(0)-A.hcol(5))*1000).toFixed(1)])}return r})()

@@ -1,0 +1,8 @@
+// la barrera cuenta solo si la cartulina corta el haz: se traza el haz contra la malla de la cartulina, vuelta a vuelta
+require('./base.js')({p:'_rot.html'},async({p,ev,ok})=>{
+ const r=await ev(()=>{const A=__app,R=A.ROT,H=A.BAR0(),f=[];A.S().v=0;A.D.w=0;const rc=new THREE.Raycaster(new THREE.Vector3(H.x,H.y1,H.z),new THREE.Vector3(0,-1,0),0,H.y1-H.y0+.0005);rc.layers.enableAll();let dif=0,n=0,luz=0;for(let i=0;i<7200;i++){const a=i/7200*2*Math.PI;R.rotation.y=a;R.updateMatrixWorld(true);const hit=rc.intersectObjects(A.FLG.casters,false).length>0,c=A.corta(a);if(hit)n++;if(hit!==c)dif++}
+  // el haz, sin cartulina, llega de un brazo al otro: solo toca las dos ventanas
+  const h2=rc.intersectObjects(A.BAR.casters,false).map(q=>+q.distance.toFixed(4));return {n,dif,h2,L:H.y1-H.y0}});
+ ok('la cartulina corta el haz de verdad (malla) una sola franja por vuelta',r.n>60&&r.n<160,r);ok('el contador y la malla coinciden',r.dif<=3,r.dif);
+ const q=await ev(()=>{const A=__app;A.S().v=6;A.D.w=0;A.steady();A.S().st=0;let c0=A.S().n,v=0,pre=false,N=0;const rc=new THREE.Raycaster();const H=A.BAR0();for(let i=0;i<60000;i++){A.paso(.0005);const c=A.corta(A.D.phi);if(c&&!pre)N++;pre=c}return {cuenta:A.S().n-c0,N,vueltas:A.D.w*30/(2*Math.PI)}});ok('30 s de giro: la cuenta es el número de cortes',q.cuenta===q.N&&Math.abs(q.N-q.vueltas)<2.5,q);
+ const g=await ev(()=>{const A=__app;A.S().st=0;A.S().v=9;A.steady();const c0=A.S().n,p0=A.D.phi;let t=0;for(let i=0;i<1800;i++)A.paso(1/60);return A.S().n-c0});const g2=await ev(()=>__app.D.w*30/(2*Math.PI));ok('con fotogramas de 1/60 s tampoco se pierde ninguno',Math.abs(g-g2)<3,[g,g2])});

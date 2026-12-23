@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  136.89,
+  18.74
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">ρ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">[1 −</tspan> α<tspan font-family=\"KaTeX_Main\">(</tspan>T <tspan font-family=\"KaTeX_Main\">−</tspan> T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">)]</tspan></text>",
+ "blk": "fluidos"
+}

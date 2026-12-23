@@ -1,0 +1,4 @@
+(()=>{const A=__app,L=A.LAB(),V=[];let T=0;const st=t=>{T+=t;for(let i=0;i<t/.02;i++)A.paso(.02)},R=Math.round(L.D/.05)*.05/2000;
+const una=Tp=>{A.setP(Tp);let q=0;if(Tp)while(Math.abs(A.S().T-Tp)>.3&&q++<6000)st(.05);A.setF(0);A.setV(15);st(4);let v=15,F=0;q=0;while(A.S().w&&q++<3000){if(A.D.y>-.0016&&v<56&&F<8.4){v+=.5;A.setV(v);st(.18)}else{F=+(F+(A.D.y<-.0016&&F<7?.2:.05)).toFixed(2);A.setF(F);st(.22)}}return [+A.S().T.toFixed(1),Math.round(F*20)/20,v,+A.D.br.toFixed(3)]};
+const T0=una(0);for(const t of[30,40,50,60,70,80,90,75,65,55,45,35])V.push(una(t));V.unshift(T0);
+const X=V.map(q=>q[0]-T0[0]),Y=V.map(q=>q[1]/1000/(4*Math.PI*R)),n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let s=0,sx=0,sy=0;for(let i=0;i<n;i++){s+=(X[i]-mx)*(Y[i]-my);sx+=(X[i]-mx)**2;sy+=(Y[i]-my)**2}const a=s/sx,b=my-a*mx;return {V,R,s0:Y[0],a,b,r:s/Math.sqrt(sx*sy),real:[A.sigA(T0[0]),L.a,L.b],Tc:T0[0]-b/a,min:T/60}})()

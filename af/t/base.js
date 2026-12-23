@@ -1,0 +1,10 @@
+// utilidades de las pruebas de comportamiento (sin dibujar, para ir deprisa)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+module.exports=async(o,fn)=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking','--disable-sync','--disable-component-update','--no-first-run']});
+const c=await b.newContext({viewport:{width:o.w||1100,height:o.h||700},hasTouch:!!o.touch,isMobile:!!o.touch,deviceScaleFactor:o.dpr||1});const p=await c.newPage();p.setDefaultTimeout(60000);const errs=[];await p.addInitScript(()=>{window.__draw=false});
+await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());p.on('pageerror',e=>errs.push(e.message+(e.stack||'').slice(0,300)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|Failed to load/.test(m.text()))errs.push(m.text().slice(0,400))});
+const U='http://localhost:8790/'+(process.env.P||o.p);await p.goto('http://localhost:8790/laboratorios.html',{waitUntil:'domcontentloaded'});await p.goto(U,{waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0||window.__app&&!__app.HQ);
+await p.evaluate(()=>{__app.BAKE.request=()=>{}});let mal=0;const T={p,U,ev:(f,a)=>p.evaluate(f,a),S:()=>p.evaluate(()=>Object.assign({},__app.S())),P:(x,y,z)=>p.evaluate(([x,y,z])=>__app.scrP(new THREE.Vector3(x,y,z)),[x,y,z]),w:t=>p.waitForTimeout(t),
+ drag:async(a,c,n=8)=>{await p.mouse.move(...a);await p.mouse.down();for(let i=1;i<=n;i++)await p.mouse.move(a[0]+(c[0]-a[0])*i/n,a[1]+(c[1]-a[1])*i/n);await p.mouse.up();await p.waitForTimeout(150)},
+ ok:(n,c,v)=>{if(!c)mal++;console.log(c?'ok  ':'MAL ',n,v===undefined?'':JSON.stringify(v))},cdp:()=>c.newCDPSession(p)};
+try{await fn(T)}catch(e){console.log('EXC',e.message.slice(0,600));mal++}console.log(errs.length?errs.slice(0,5).join('\n'):'sin errores de consola',mal?'FALLOS '+mal:'TODO BIEN');await b.close()};

@@ -1,0 +1,34 @@
+<h2>Objetivo</h2>
+<p>Medir cuánta energía pierde el agua por rozamiento al recorrer una tubería lisa y obtener, para distintas velocidades, el factor de fricción de Darcy <i>f</i>. Con él se comprueba qué ecuación lo describe mejor según el número de Reynolds.</p>
+<h2>Fundamento</h2>
+<p>El agua sube por cada tubo vertical hasta una altura que indica la presión que hay debajo. Como la tubería es horizontal y de sección constante, la velocidad <i>u</i> es la misma en toda ella, y lo que baja el agua entre el primer tubo y el último es la pérdida de carga:</p>
+<div class="eq" data-tex="h_f=h_1-h_2" aria-label="h f igual a h uno menos h dos"><i>h<sub>f</sub></i> = <i>h</i><sub>1</sub> − <i>h</i><sub>2</sub></div>
+<p>La ecuación de Darcy-Weisbach la relaciona con la velocidad:</p>
+<div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f igual a f por L u al cuadrado partido por dos g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
+<p>donde <i>L</i> es la distancia entre los dos tubos y <i>D</i>, el diámetro interior de la tubería. El régimen depende del número de Reynolds:</p>
+<div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re igual a ro u D partido por mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
+<p>Por debajo de unos 2100 es laminar, y la ley de Hagen-Poiseuille lleva a</p>
+<div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f igual a 64 partido por Re"><i>f</i> = 64/<i>Re</i></div>
+<p>Por encima de unos 4000 es turbulento, y en una tubería lisa se cumple la ecuación de Blasius:</p>
+<div class="eq" data-tex="f=\dfrac{0{,}316}{\sqrt[4]{Re}}" aria-label="f igual a 0,316 partido por la raíz cuarta de Re"><i>f</i> = 0,316/<i>Re</i><sup>1/4</sup></div>
+<h2>Qué hacer</h2>
+<p>El agua ya está circulando: sale del depósito, recorre la tubería y cae en el fregadero.</p>
+<p><b>La tubería.</b> Pulsa «Medir <i>D</i> y <i>L</i>». Para el diámetro interior, abre el calibre con «Abertura», o arrastrando su parte móvil, hasta que las dos orejas toquen la pared del agujero, y lee el nonio. Para la distancia, la regla se apoya en los tubos: arrástrala, o usa «Regla», y lee dónde queda el centro del primer tubo y el del último, que se ven ampliados.</p>
+<p><b>La altura del depósito.</b> Elige con «Nivel» la altura <i>H</i> del agua. En el laboratorio hay que regular el grifo con mucho cuidado hasta que el nivel se queda quieto; aquí el grifo se regula solo. Espera a que el nivel y las seis columnas dejen de moverse.</p>
+<p><b>Las columnas.</b> Lee <i>h</i><sub>1</sub> en el primer tubo y <i>h</i><sub>2</sub> en el último. Los recuadros de la esquina enseñan las dos de cerca, cada una junto a su escala, que tiene el cero en el eje de la tubería. Si el agua oscila un poco, toma el valor medio.</p>
+<p><b>El caudal.</b> Pulsa «Recoger agua»: el vaso, vacío, pasa bajo la salida y el cronómetro se pone en marcha. Cuando haya unos 700&nbsp;mL, pulsa «Parar» y lee el volumen <i>V</i> y el tiempo <i>t</i>. El caudal es <i>Q</i> = <i>V</i>/<i>t</i>.</p>
+<p>Repítelo con 11 alturas <i>H</i> diferentes, repartidas entre la más baja y la más alta.</p>
+<p><b>Resultado.</b> Calcula la velocidad <i>u</i> con el caudal y la sección de la tubería, después <i>Re</i> y, con la ecuación de Darcy-Weisbach, <i>f</i>. Representa <i>f</i> frente a <i>Re</i> y dibuja en la misma figura las dos ecuaciones, 64/<i>Re</i> y Blasius. Representa también ln&nbsp;<i>f</i> frente a ln&nbsp;<i>Re</i> y haz el ajuste lineal, ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>Re</i> + <i>b</i>, con los puntos que estén en el mismo régimen.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th></th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th></th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p><i>μ</i> = 0,00100 ± 0,00005&nbsp;Pa·s, a 20&nbsp;°C; <i>ρ</i> = 998 ± 1&nbsp;kg/m³; <i>g</i> = 9,800 ± 0,001&nbsp;m/s².</p>
+<p><i>D</i> se lee en el calibre: su error es lo que aprecia el nonio, 0,05&nbsp;mm. Pesa mucho en el resultado, porque interviene en la velocidad y otra vez en <i>f</i>.</p>
+<p><i>L</i> es la diferencia de dos lecturas en la regla, cada una con un error de 1&nbsp;mm.</p>
+<p><i>h</i><sub>1</sub> y <i>h</i><sub>2</sub> se leen en las escalas del tablero, con una raya por milímetro: el error de cada una es 1&nbsp;mm. Con el agua baja, la pérdida de carga es de pocos milímetros y ese error es el que manda.</p>
+<p><i>V</i> se lee en el vaso, con una raya cada 20&nbsp;mL; a ojo se aprecia la mitad, 10&nbsp;mL. Cuanta más agua recojas, menos importa.</p>
+<p><i>t</i> se lee en el cronómetro, que aprecia 0,01&nbsp;s, pero poner y quitar el vaso justo a la vez que el cronómetro no sale perfecto: cuenta con una o dos décimas.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. El mando verde del grifo también se gira arrastrándolo o con la rueda del ratón. Con el botón naranja se dibujan dos líneas: la naranja une lo que sube el agua en los seis tubos (la presión) y la azul le suma la energía del movimiento, <i>u</i>²/2<i>g</i>. Las dos bajan a la vez: esa bajada es la pérdida de carga.</p>
+<p class="note">Gemelo de la práctica: el agua sigue 64/<i>Re</i> en régimen laminar, Blasius en el turbulento y un paso gradual e inestable entre los dos; todo está a su tamaño real · CC BY-NC-SA 4.0</p>

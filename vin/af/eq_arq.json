@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  91.97,
+  18.19
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> w <tspan font-family=\"KaTeX_Main\">−</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan>g V</text>",
+ "blk": "fluidos"
+}
