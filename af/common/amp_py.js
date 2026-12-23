@@ -96,16 +96,16 @@ const PIR=mat('#e2331f',.22,0,{id:'pir',frag:'totalEmissiveRadiance+=vec3(.95,.0
 // La de las fotos: tres salidas de continua regulables (0…12 V, 0…50 V y 0…300 V), cada una con su mando y su piloto de corriente máxima; además, una fija de 300 V, otra de alterna de 6,3 V, la toma de tierra y un disyuntor. El interruptor de red está detrás. Medidas del frente (m), sacadas de la foto de frente
 // El primer mando llega más allá de su última cifra, como el de verdad: FT.v1 es la tensión con el mando a tope
 const FT={W:.2250,H:.1680,D:.2000,X:[-.0725,-.0355,.0010],ym:.0828,yl:.1069,yp:.0445,yn:.0260,x4:.0510,x5:.0760,xt:.0262,dis:[.0762,.0825],led:[.0762,.1272],v1:13.1};
-// o: k, clave; cl: clavijas puestas {p1, n1, p2, n2, p3, n3: [color, hacia dónde sale el cable]}; enc: otra clavija en la espalda de una ya puesta {nombre: [hembrilla, color, ángulo]}
-function fuente3(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,X,ym,yl,yp,yn,x4,x5,xt}=FT,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z),J=O.J={p1:[X[0],yp],n1:[X[0],yn],p2:[X[1],yp],n2:[X[1],yn],p3:[X[2],yp],n3:[X[2],yn]};
+// o: k, clave; cl: clavijas puestas {p1, n1, p2, n2, p3, n3, te (tierra), h1, h2 (6,3 V): [color, hacia dónde sale el cable]}; enc: otras clavijas, enchufadas en la espalda de las ya puestas {nombre: [hembrilla, color, ángulo]}; si hay varias en la misma, una tras otra
+function fuente3(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,X,ym,yl,yp,yn,x4,x5,xt}=FT,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z),J=O.J={p1:[X[0],yp],n1:[X[0],yn],p2:[X[1],yp],n2:[X[1],yn],p3:[X[2],yp],n3:[X[2],yn],te:[xt,yn],h1:[x5,yp],h2:[x5,yn]};
  // tecla del interruptor de red, en la espalda
  const s0=new THREE.Group(),sg=new THREE.Group(),SW=new Cuerpo(sg);O.g.add(s0);s0.add(sg);
  B.push(F);cajaAZ(B,W,H,D,{n:3});espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente regulada','230 V ∼  50/60 Hz','Fusible  T 1 A','0 … 600 V ⎓'],'f3'+o.k,SW);tomaRed(O,B,F,D,-.0600,RYE);SW.done();s0.applyMatrix4(mul(F,MX(0,0,-D,0,Math.PI),MX(...SW.sit)));
- for(const [j,[x,y]] of Object.entries(J))hemb(B,Q(x,y),j[0]==='p'?'r':'b');hemb(B,Q(x4,yp),'r');hemb(B,Q(x4,yn),'b');hemb(B,Q(x5,yp),'k');hemb(B,Q(x5,yn),'k');
+ for(const [j,[x,y]] of Object.entries(J))if(/[pn]/.test(j))hemb(B,Q(x,y),j[0]==='p'?'r':'b');hemb(B,Q(x4,yp),'r');hemb(B,Q(x4,yn),'b');hemb(B,Q(x5,yp),'k');hemb(B,Q(x5,yn),'k');
  {const m=mul(Q(xt,yn),AZ);B.add(lathe([[.0062,0],[.0070,0],[.0070,.0020],[.0062,.0028]],.0004,34,{cl:true}),SKC.y,m).add(ring(.0050,.0064,0,.0030,.0004,34),SKC.g,m).add(ring(.0021,.0052,0,.0022,.0004,30),SKC.y,m).add(ring(.0020,.0025,-.0006,.0026,.0002,14),M.nik,m).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,m)}
  // disyuntor: collar negro moleteado y su botón
  B.add(lathe([[.0044,0],[.0075,0],[.0075,.0050],[.0068,.0058],[.0046,.0058]],.0006,60,{mod:KN(40,.030),r0:.0070}),ME.neg,mul(Q(...FT.dis),AZ)).add(lathe([[0,-.0010],[.0042,-.0010],[.0042,.0092],[.0034,.0104],[0,.0106]],.0008,30),ME.neg,mul(Q(...FT.dis),AZ));
- O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...J[j],.0016),c,a));for(const [j,[q,c,a]] of Object.entries(o.enc||{}))O.cl[j]=enM(F,clav(B,mul(Q(...J[q],.0016),MX(0,0,CLH+.0001)),c,a));
+ O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...J[j],.0016),c,a));{const nv={};for(const [j,[q,c,a]] of Object.entries(o.enc||{})){nv[q]=(nv[q]||0)+1;O.cl[j]=enM(F,clav(B,mul(Q(...J[q],.0016),MX(0,0,(CLH+.0001)*nv[q])),c,a))}}
  frenteAZ(B,W,H,(x,U,V)=>{const k=v=>v*1000,y0=k(ym),arc=(u,r,a,b)=>{x.beginPath();x.arc(U(u),V(y0),r,(a-90)*DEG,(b-90)*DEG);x.stroke()};tx(x,'Fuente de alimentación',U(-94.6),V(150.0),5.0,'left',600);tx(x,'regulada  0 … 600 V ⎓',U(-94.6),V(142.4),5.0,'left',600);
   // n: rayas de extremo a extremo; g: cada cuántas va una larga; L: cifras [valor, texto]
   const esc=(i,mx,n,g,L)=>{const u=k(X[i]);x.lineWidth=.55;arc(u,12.7,-138,138);x.lineWidth=.45;dialR(x,U(u),V(y0),n,12.7,15.0,-138,138,g);for(const v of L){const a=(-138+276*v/mx)*DEG;tx(x,String(v),U(u+18.6*Math.sin(a)+(v>=100?1.2*Math.sign(Math.sin(a)):0)),V(y0+18.2*Math.cos(a)-1.25),3.6)}tx(x,'I máx.',U(u),V(112.0),3.7)};

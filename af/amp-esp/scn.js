@@ -1,0 +1,4 @@
+/* ================= la escena: mesa y luz ================= */
+// En el móvil, donde el montaje va en vertical, la mesa es más honda
+const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth;
+const SCN={tbl:{x0:-.76,x1:.76,z0:HONDA?-.70:-.50,z1:HONDA?.70:.50},ty:.05,piv:()=>[BOB?BOB.g.position.x:0,BOB?BOB.g.position.z:0,.02,.26]};

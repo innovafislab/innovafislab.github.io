@@ -5,7 +5,7 @@ require('./base.js')({p:'_amp-cel.html',w:1440,h:860},async({p,ev,S,w,drag,ok})=
   sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),esc=()=>p.locator('.mctl .mmbtn').first();
  let l=await lee();ok('al abrir: 150 V, y 1,5 V de salida en la escala de 10 kV/m',Math.abs(l.v-150)<1.2&&Math.abs(l.e-1.47)<.08,l);
  // deslizadores
- await sl(0,90);await w(200);s=await S();l=await lee();ok('deslizador de la tensión',s.u[2]===90&&Math.abs(l.v-90)<.8,l);await sl(1,.05);await w(200);s=await S();l=await lee();const e5=await ev(()=>__app.solve());ok('deslizador de la separación: el campo crece al acercar las placas',s.d===.05&&Math.abs(e5.E-1.8/(1+.12*(.05/.283)**2))<1e-6&&Math.abs(l.e-e5.out)<.03,[l,e5]);
+ await sl(0,90);await w(600);s=await S();l=await lee();ok('deslizador de la tensión',s.u[2]===90&&Math.abs(l.v-90)<.8,l);await sl(1,.05);await w(600);s=await S();l=await lee();const e5=await ev(()=>__app.solve());ok('deslizador de la separación: el campo crece al acercar las placas',s.d===.05&&Math.abs(e5.E-1.8/(1+.12*(.05/.283)**2))<1e-6&&Math.abs(l.e-e5.out)<.03,[l,e5]);
  // arrastre de la placa
  {const a=await en('B',.060-.05-.002,.38,.06);await drag(a,[a[0]-70,a[1]-18]);s=await S();ok('arrastrar la placa la separa',s.d>.07&&s.d<.22,s.d);await drag([a[0]-70,a[1]-18],[a[0]-900,a[1]-200]);s=await S();ok('y se queda en su tope',s.d<=.22+1e-9&&s.d>.1,s.d)}
  await sl(1,.1);await sl(0,150);

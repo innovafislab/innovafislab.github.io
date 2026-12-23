@@ -1,0 +1,1 @@
+(()=>{const A=__app,f=v=>v.toArray().map(x=>+x.toFixed(3)),o={};Object.assign(A.LAY.S,A.LAY.T);for(const [k,q] of[['bob',A.BOB],['fl',A.FL],['fr',A.FR],['da',A.DA],['dv',A.DV]])q.sit(...A.LAY.T[k]);for(const k of['c1','c2','c3','c4','a','w','k','h1','h2','j','l','vr','vb']){const [a,b]=A.K(k);o[k]=[f(a.p),f(a.d),f(b.p),f(b.d)]}return o})()
