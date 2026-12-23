@@ -49,7 +49,7 @@ const VIA={S:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.110,.066),[-.020,.226],enA
   G:{f:()=>[enA(DV,.056,.006,.028),enA(DV,.080,-.060),enA(DV,.076,-.120),enA(DV,.046,-.200),enA(FTE,-.158,-.060),enA(FTE,-.150,-.150),enB(.080,.190),enB(.126,.140,.050)]},
   E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.150),enA(FTE,-.100,-.226),enA(FTE,.040,-.232),enB(.276,.150),enB(.290,.092,.075),enB(.282,.052,.160)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.152),enA(FTE,-.106,-.235),enA(FTE,.040,-.241),enB(.268,.140),enB(.278,.092,.065),enB(.270,.054,.145)]},
   F1:{f:()=>[enB(.300,.020,.190),enB(.322,.066,.100),enB(.330,.140),enA(FTE,.150,.020),enA(DE,.078,-.060),enA(DE,.070,.012)]},F2:{f:()=>[enB(.290,.026,.180),enB(.311,.074,.085),enB(.318,.150),enA(FTE,.140,.024),enA(DE,.069,-.056),enA(DE,.061,.012)]}}};
-function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.f?v.f():v.v,v)}
+function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,v)}
 const RTP={dv:[0,.034],de:[0,.058]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const k of['A','B','C','G','E1','E2','F1','F2'])cable(k);HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
  for(const [k,o] of[['dv',DV],['de',DE]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
@@ -79,4 +79,4 @@ mcSl(()=>({l:()=>'<span class="lg">Tensión </span>Δ<i>V</i>',n:'Tensión entre
 mcSl(()=>({l:()=>'<span class="lg">Separación </span><i>d</i>',n:'Separación de las placas',a:DMIN,b:DMAX,s:.0005,f:.0005,g:()=>S.d,w:setD,hl:'mov'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del medidor de campo',a:-330,b:330,s:1,f:1,g:()=>S.zero,w:setZero,hl:'fz'}));
 mcActs([{h:()=>'<span>Escala <b class="lv">'+RANGES[S.rng]+' kV/m</b></span>',on(){setRng((S.rng+1)%3)}}]);polB([['Polím. Δ<i>V</i>',DV,'Δ<i>V</i>'],['Polím. <i>E</i>',DE,'<i>E</i>']]);
-const API={BNC,CMP,FTE,DV,DE,MG,HZ,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};
+const API={BNC,CMP,FTE,DV,DE,MG,HZ,HC,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};

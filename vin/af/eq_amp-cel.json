@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  62.73,
+  16.44
+ ],
+ "html": "<text class=\"m a\" style=\"font-size:14px\" data-eq=\"1\" x=\"20\" y=\"80\">E <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ΔV<tspan font-family=\"KaTeX_Main\">/</tspan>d</text>",
+ "blk": "ampliacion"
+}

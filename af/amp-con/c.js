@@ -53,7 +53,7 @@ let LK='';
 const enB=(x,z)=>{const p=hacia(BNC.W,x,0,z);return [p.x,p.z]},enP=(x,z)=>{const p=hacia(MM.W,x,0,z);return [p.x,p.z]};
 const VIA={S:{V:{f(){const a=MG.position.x+.030,x=t=>a+.055+(.205-a-.055)*t;return [enB(a,.132),enB(x(.40),.139),enB(x(.74),.133),enB(.205,.139),enP(-.186,.010),enP(-.166,.100),enP(-.104,.147),enP(.010,.155)]}},G:{f:()=>[[.075,.045],enP(-.168,.020),enP(-.150,.094),enP(-.094,.132),enP(.024,.140)]}},
  T:{V:{f(){const u=cl((DN-.02)/(DMAX-.02),0,1);return [[-.300+.030*u,-.040-.320*u],[-.304,.030-.150*u],[-.272,.128],[-.150,.205],[-.040,.290],[.075,.410],[.125,.458]]}},G:{v:[[.205,.030],[.240,.200],[.243,.400],[.205,.512]]}}};
-function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);HZ.set(k,a,b,v.f?v.f():v.v,v)}
+function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);(k==='V'?HV:HZ).set(k,a,b,v.f?v.f():v.v,v)}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);PIL.position.set(L.pil[0],0,L.pil[1]);PIL.rotation.y=L.pil[2];ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0004,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');
  cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RGG.position.set(L.reg[0],.0010,L.reg[1]);RGG.rotation.set(-Math.PI/2,0,L.reg[2]);const p=hacia(MM.W,L.rot[0],0,L.rot[1]);RT.position.set(p.x,.0003,p.z);RT.rotation.y=MM.g.rotation.y}
 /* ================= vistas y piezas que se manejan ================= */
@@ -93,4 +93,4 @@ tag(RGL,'reg');KEYS.reg={tap(){MED_L.show()},dbl:false};KEYS.cal={tap(){MED_G.sh
 /* ================= panel ================= */
 {const n=document.createElement('div');n.className='npl';n.innerHTML='<span>Planchas entre las placas</span><div class="tabs" id="ntabs" role="tablist"></div>';const t=n.querySelector('.tabs');for(let i=0;i<=SHT.length;i++){const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.setAttribute('aria-label',i+(i===1?' plancha':' planchas'));q.textContent=i;q.onclick=()=>setN(i);t.appendChild(q);MC.push(()=>{const on=S.n===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})}document.querySelector('header h1').after(n)}
 MC.push(()=>mcBox.classList.toggle('vac',S.n>0));mcSl(()=>S.n?null:{l:()=>'Separación',n:'Separación de las placas',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'mov'});
-const API={mueve,pone,BNC,MM,MG,PLA,HZ,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,MED_L,MED_G,CEL,sh:i=>{SHM=i;sig()}};
+const API={mueve,pone,BNC,MM,MG,PLA,HZ,HV,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,MED_L,MED_G,CEL,sh:i=>{SHM=i;sig()}};
