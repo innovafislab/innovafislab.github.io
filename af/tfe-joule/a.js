@@ -14,7 +14,6 @@ const JT={
  rjo:mat('#b3202a',.40,0,{cloud:.2,scr:.4,id:'bnd'})};
 // pintura de las botellas: golpes y roces de años de uso
 function BOT_G(c){return '{vec3 n=normalize(vON);vec4 a=tri(vOP*6.3,n),b=tri(vOP*23.+.4,n),d=tri(vOP*71.+.1,n);float k=smoothstep(.735,.79,a.r*.35+b.r*.45+d.r*.25);diffuseColor.rgb*=.86+.26*a.g;diffuseColor.rgb=mix(diffuseColor.rgb,'+c+',k*.85);roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.25+k*.25,.2,.85);normal=bumpN(normal,-vViewPosition,(b.g-.5)*.00012-k*.00003);}'}
-const juntaG=L=>{const P=[],N=[],U=[],I=[];let o=0;for(const g of L){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...g.attributes.uv.array);for(const i of g.index.array)I.push(i+o);o+=g.attributes.position.count}return geo(P,N,I,U)}; // varias formas en una
 
 /* ================= manómetros ================= */
 // La esfera mira hacia +z, con el centro en el origen; la escala da 270°, del cero (abajo a la izquierda) al fondo (abajo a la derecha)
@@ -46,8 +45,6 @@ const serpG=(ns,k)=>{const n=Math.round(NVU*ns),P=[],N=[],I=[],U=[],pz=2*XC/((NV
 const SEH=new Body(GA),SEL=new Body(GA);SEH.add(serpG(34,6),JT.cap);SEH.done();SEL.add(serpG(18,4),JT.cap);SEL.done();ligeras(SEH,SEL);
 // los dos rabillos del capilar, hasta la tuerca de cada boquilla
 for(const s of[-1,1])APA.add(tube([[s*XC,YB-.0002,-s*RB],[s*XC,YB+.0160,-s*(RB-.0002)],[s*(XC-.0012),YB+.0330,-s*(RB-.0040)],[s*XBA,YSH-.0100,-s*ZBA],[s*XBA,YSH-.0030,-s*ZBA]],RC,34,7),JT.cap);
-// boquilla con cuatro resaltes para manguera de 6 mm; el eje y es el suyo
-const boquilla=(B,m,L=.0240,r=.0032,mt=M.nik)=>{const p=[[0,0]],n=4;for(let i=0;i<n;i++){const a=L*i/n,b=L*(i+1)/n;p.push([r+.0010,a+.0006],[r,b-.0002])}p.push([r-.0006,L],[.0014,L],[.0014,L-.0060],[0,L-.0060]);return B.add(lathe(p,.0002,22,{cell:.02}),mt,m)};
 const orej=(x,z,r)=>{const c=new THREE.Path();c.absarc(mm(x),mm(z),mm(r),0,2*Math.PI,true);return c};
 for(const s of[-1,1]){const J=JT.bic,q=MX(s*XPL,0,0,0,s*Math.PI/2),c=[[-50,2],[-48,0],[48,0],[50,2],[50,110],[48,112],[-48,112],[-50,110]];
  // cara del extremo, con su ventana redonda y los tres tornillos que sujetan el serpentín

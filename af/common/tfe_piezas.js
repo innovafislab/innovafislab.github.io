@@ -1,4 +1,7 @@
 /* ================= piezas comunes de las prácticas de Termodinámica ================= */
+const juntaG=L=>{const P=[],N=[],U=[],I=[];let o=0;for(const g of L){P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...g.attributes.uv.array);for(const i of g.index.array)I.push(i+o);o+=g.attributes.position.count}return geo(P,N,I,U)}; // varias formas en una
+// boquilla con cuatro resaltes para manguera de 6 mm; el eje y es el suyo
+const boquilla=(B,m,L=.0240,r=.0032,mt=M.nik)=>{const p=[[0,0]],n=4;for(let i=0;i<n;i++){const a=L*i/n,b=L*(i+1)/n;p.push([r+.0010,a+.0006],[r,b-.0002])}p.push([r-.0006,L],[.0014,L],[.0014,L-.0060],[0,L-.0060]);return B.add(lathe(p,.0002,22,{cell:.02}),mt,m)};
 // cinta plana por unos puntos: P, puntos (V3); N, hacia dónde mira la cara de fuera en cada uno; w, ancho; t, grueso
 function fleje(P,N,w,t){const n=P.length,Q=[],M=[],I=[],U=[];let L=0;for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],T=b.clone().sub(a).normalize(),u=N[i].clone().normalize(),W=T.clone().cross(u).normalize();if(i)L+=P[i].distanceTo(P[i-1]);
   const c=(s,h)=>P[i].clone().addScaledVector(W,s*w/2).addScaledVector(u,h*t);for(const [a1,b1,nn] of[[c(-1,1),c(1,1),u],[c(1,1),c(1,0),W],[c(1,0),c(-1,0),u.clone().negate()],[c(-1,0),c(-1,1),W.clone().negate()]])for(const [p,s] of[[a1,0],[b1,1]]){Q.push(p.x,p.y,p.z);M.push(nn.x,nn.y,nn.z);U.push(L,s)}}
