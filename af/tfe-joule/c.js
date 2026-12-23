@@ -16,7 +16,7 @@ const signo=()=>D.b[S.g]>.02||D.o[S.g]>.02;
 // lo que se mueve lo anuncia cada pieza al girar; las cifras, aquí. Sin nada en marcha, el medidor se vuelve a mirar cuando toca renovar la lectura
 const CIF=[false,false];let ZGAS=null;
 function paso(dt){if(dt<=0)return 1;let mv=false;for(let q=dt;q>1e-6;q-=.1)mv=avanza(Math.min(q,.1))||mv;const l=gasStep(Math.min(dt,.1)),g=GOL.paso(dt);wSync();suena(dt);for(const i of[0,1])if(CIF[i]){CIF[i]=false;ZN.cifra(DSM[i])}
- if(l)for(const z of ZGAS||(ZGAS=gasZonas()))ZN.L.push(z);return l||mv&&ZN.L.length>0?true:mv||g?1:Math.max(30,500-D.tm*1000)}
+ if(l)for(const z of ZGAS||(ZGAS=gasZonas()))ZN.M.push(z);return l||mv&&ZN.hay()>0?true:mv||g?1:Math.max(30,500-D.tm*1000)}
 function avanza(dt){let mv=false;const g=S.g,h=1-g,ir=(o,k,q,v)=>{const d=q-o[k];if(!d)return false;o[k]+=cl(d,-dt*v,dt*v);return true},b0=D.b.slice(),o0=D.o.slice();
  // al abrir: primero la botella y luego la llave de paso; al cerrar, al revés. La otra botella se queda cerrada y con el reductor aflojado
  if(S.on&&D.o[h]<=0){mv=ir(D.b,g,1,1.5)||mv;if(D.b[g]>=1){if(D.o[g]<=0)golpe(.012);mv=ir(D.o,g,1,2)||mv}}else{mv=ir(D.o,g,0,2)||mv;if(D.o[g]<=0)mv=ir(D.b,g,0,1.5)||mv}
@@ -56,9 +56,10 @@ function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.mu)&&x.mu.length==
 
 /* ================= el gas, que no se ve (vista añadida) ================= */
 // Puntos que siguen el camino del gas: goma, serpentín, manguera, primera cámara, disco poroso, segunda cámara y salida. Más juntos donde hay más presión; el color sigue a la temperatura
-const GAS=(()=>{const N={g:150,s:340,m:26,a:190,b:150,o:26},n=Object.values(N).reduce((a,b)=>a+b),P=new Float32Array(n*3),C=new Float32Array(n),A=new Float32Array(n),Q=[];let k=0;for(const [t,c] of Object.entries(N))for(let i=0;i<c;i++)Q.push({t,u:(i+rnd()*.7)/c,r:Math.sqrt(rnd()),f:rnd()*2*Math.PI,v:.75+.5*rnd(),c,i:k++});
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aC',new THREE.BufferAttribute(C,1));g.setAttribute('aA',new THREE.BufferAttribute(A,1));
- const m=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,toneMapped:false,uniforms:{uH:{value:800},uA:{value:0}},vertexShader:'attribute float aC,aA;uniform float uH;varying float vC,vA;void main(){vC=aC;vA=aA;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(uH*.0044/-p.z,1.8,22.);}',fragmentShader:'varying float vC,vA;uniform float uA;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float z=sqrt(1.-r),l=.55+.45*clamp(dot(vec3(q.x,-q.y,z),vec3(-.4,.6,.7)),0.,1.);vec3 c=mix(vec3(1.,.55,.16),vec3(.16,.62,1.),vC);gl_FragColor=vec4(c*l+vec3(.25)*pow(max(0.,z-.75)*4.,2.)*step(q.x,.3),uA*vA*(1.-smoothstep(.72,1.,r)));}'});
+// Se ven a través de la pared de su propio tubo (aD: lo que hay del eje a la pared, y un poco más), pero lo que esté delante del tubo los tapa
+const GAS=(()=>{const N={g:150,s:340,m:26,a:190,b:150,o:26},n=Object.values(N).reduce((a,b)=>a+b),P=new Float32Array(n*3),C=new Float32Array(n),A=new Float32Array(n),E=new Float32Array(n),PA={g:RGO+.0012,s:RC+.0014,m:.0010,a:.0006,b:.0006,o:.0006},Q=[];let k=0;for(const [t,c] of Object.entries(N))for(let i=0;i<c;i++){E[k]=PA[t];Q.push({t,u:(i+rnd()*.7)/c,r:Math.sqrt(rnd()),f:rnd()*2*Math.PI,v:.75+.5*rnd(),c,i:k++})}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aC',new THREE.BufferAttribute(C,1));g.setAttribute('aA',new THREE.BufferAttribute(A,1));g.setAttribute('aD',new THREE.BufferAttribute(E,1));
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uH:{value:800},uA:{value:0}},vertexShader:'attribute float aC,aA,aD;uniform float uH;varying float vC,vA;void main(){vC=aC;vA=aA;vec4 p=modelViewMatrix*vec4(position,1.),q=projectionMatrix*vec4(p.xyz*(1.-aD/length(p.xyz)),1.);gl_Position=projectionMatrix*p;gl_Position.z=q.z/q.w*gl_Position.w;gl_PointSize=clamp(uH*.0044/-p.z,1.8,22.);}',fragmentShader:'varying float vC,vA;uniform float uA;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float z=sqrt(1.-r),l=.55+.45*clamp(dot(vec3(q.x,-q.y,z),vec3(-.4,.6,.7)),0.,1.);vec3 c=mix(vec3(1.,.55,.16),vec3(.16,.62,1.),vC);gl_FragColor=vec4(c*l+vec3(.25)*pow(max(0.,z-.75)*4.,2.)*step(q.x,.3),uA*vA*(1.-smoothstep(.72,1.,r)));}'});
  const o=new THREE.Points(g,m);o.frustumCulled=false;o.visible=false;o.layers.set(6);o.renderOrder=12;o.userData.noFit=o.userData.noFis=true;SC.add(o);return {o,g,m,P,C,A,Q,a:0}})();
 const MNG=[[-XBA,YSH+.0050,ZBA],[-XBA-.0030,YSH+.0700,ZBA-.0040],[-XBA+.0060,YSH+.1440,ZBA-.0260],[-XOL-.0050,YSH+.1300,-.0020],[-XOL,YSH+.0900,0],[-XOL,YT+.004,0]].map(q=>V3(...q)),MNC=new THREE.CatmullRomCurve3(MNG,false,'centripetal'),VG=V3();
 function gasPos(){if(!GAS.o.visible)return;GA.updateMatrixWorld();const M_=GA.matrixWorld,cu=GOM[TALL?1:0][S.g].cu,fr=cl(-D.d/1.05,0,1),dens=(1+D.P/100)/2,F=Math.min(1,D.P/12);
@@ -71,6 +72,7 @@ function gasPos(){if(!GAS.o.visible)return;GA.updateMatrixWorld();const M_=GA.ma
 function gasStep(dt){const on=AUGON&&!WIN,A=GAS.m.uniforms.uA;A.value=cl(A.value+(on?dt*3:-dt*4),0,.92);GAS.o.visible=A.value>0;if(!GAS.o.visible)return false;GAS.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));
  const G=caudal(D.P),d=1+D.P/100,V={g:.30*G,s:.0085*G,m:.95*G,a:.30*G/d*1.6,b:.50*G,o:1.6*G};for(const q of GAS.Q){q.u=(q.u+V[q.t]*q.v*dt)%1}gasPos();return on||A.value>0}
 function augSync(on){if(on)GAS.o.visible=true;sigue()}
+IM.mueve(); // el gas se dibuja sobre lo quieto, que se guarda aparte
 // por dónde pasa el gas: la goma y el aparato
 function gasZonas(){const L=[],v=V3(),cu=GOM[TALL?1:0][S.g].cu;for(let i=0;i<=16;i++){cu.getPointAt(i/16,v);L.push([v.x,v.y,v.z,.016])}for(const q of[[-.15,.10,0,.10],[-.05,.09,0,.10],[.05,.09,0,.10],[.15,.10,0,.10],[XOL,YT+.06,0,.05],[-.16,.20,0,.05]]){v.set(q[0],q[1],q[2]).applyMatrix4(GA.matrixWorld);L.push([v.x,v.y,v.z,q[3]])}return L}
 

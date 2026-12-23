@@ -19,68 +19,68 @@
  ],
  "ok": [
   [
-   "cuerpo@a120",
-   "cuerpo@a169",
+   "(cuerpo@a117|boquilla@a132)",
+   "cuerpo@a166",
    "goma metida en la boquilla del manorreductor"
   ],
   [
-   "cuerpo@a152",
-   "wingAt@a152",
+   "cuerpo@a149",
+   "wingAt@a149",
    "tuerca de mariposa en su tornillo"
   ],
   [
-   "cuerpo@a6[36]",
-   "(wetMesh@a72|cuerpo@a169)",
+   "(cuerpo|boquilla)@a6[03]",
+   "(wetMesh@a69|cuerpo@a166)",
    "manguera metida en su boquilla"
   ],
   [
-   "wetMesh@a72",
-   "wetMesh@a78",
+   "wetMesh@a69",
+   "wetMesh@a75",
    "manguera metida en la boca de vidrio"
   ],
   [
-   "cableAt@a178",
-   "cuerpo@a175",
+   "cableAt@a175",
+   "cuerpo@a172",
    "cable en su clavija"
   ],
   [
-   "wetMesh@a78",
-   "wetMesh@a80",
+   "wetMesh@a75",
+   "wetMesh@a77",
    "pared soldada al tubo"
   ],
   [
-   "cableAt@a172",
-   "cuerpo@a(86|104)",
+   "cableAt@a169",
+   "cuerpo@a(83|101)",
    "cable en su sonda y en su clavija"
   ],
   [
-   "cuerpo@a54",
-   "tornC@a54",
+   "cuerpo@a51",
+   "tornC@a51",
    "tornillo en la chapa"
   ],
   [
-   "cableRed@a177",
-   "espaldaPH@a94",
+   "cableRed@a174",
+   "espaldaPH@a91",
    "toma de red encastrada en la tapa"
   ],
   [
-   "cuerpo@a81",
-   "wetMesh@a78",
+   "cuerpo@a78",
+   "wetMesh@a75",
    "disco poroso dentro del vidrio"
   ],
   [
-   "cajaPH@a94",
-   "cuerpo@a109",
+   "cajaPH@a91",
+   "cuerpo@a106",
    "piloto montado en el frente"
   ],
   [
-   "cuerpo@a120",
-   "wetMesh@a154",
+   "cuerpo@a117",
+   "wetMesh@a151",
    "cristal del manómetro"
   ],
   [
-   "cuerpo@a46",
-   "cuerpo@a48",
+   "cuerpo@a45",
+   "cuerpo@a47",
    "el rabillo es el mismo tubo del serpentín"
   ]
  ]
