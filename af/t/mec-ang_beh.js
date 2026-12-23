@@ -1,4 +1,5 @@
 require('./base.js')({p:'_mec-ang.html',w:1280,h:700},async({p,ev,S,P,w,drag,ok})=>{let s;const D=()=>ev(()=>{const d=__app.D;return {e:d.e,th:d.th,pin:d.pin,yt:d.yt}}),sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v),go=()=>p.locator('.mctl .mmbtn.go').click(),YD=.197;
+ await ev(()=>{__app.LUZ.todo=()=>{};__app.BAKE.step=()=>false}); // sin rehacer la luz, que aquí no se mira y va muy despacio sin tarjeta
  const q=await ev(()=>{const A0=Math.PI-Math.asin(__app.SC?.0:0);return null});
  // arrastrar la puerta por su caja
  const pt=await ev(()=>{const b=__app.BODIES.find(b=>b.casters.some(q=>q.userData.k==='pf')),c=new THREE.Box3().setFromObject(b.g).getCenter(new THREE.Vector3());return c.toArray()});

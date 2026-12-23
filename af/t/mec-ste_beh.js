@@ -1,4 +1,5 @@
 require('./base.js')({p:'_mec-ste.html',w:1280,h:700},async({p,ev,S,P,w,drag,ok})=>{let s,d;const D=()=>ev(()=>{const d=__app.D;return {e:d.e,f:d.f,w:d.w,a:d.a,k:d.k,al:d.al,arm:d.arm,x:d.x}}),sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v),bt=t=>p.locator('.mctl .mmbtn',{hasText:t}).click(),AX=.115,YD=.2;
+ await ev(()=>{__app.LUZ.todo=()=>{};__app.BAKE.step=()=>false}); // sin rehacer la luz, que aquí no se mira y va muy despacio sin tarjeta
  await ev(()=>{__app.LUZ.todo=()=>{}}); // la luz ambiente, en la prueba, no hace falta rehacerla
  // al abrir ya oscila y mide
  d=await D();ok('al abrir oscila',d.e===1,d);await p.waitForFunction(()=>__app.S().t>0,null,{timeout:20000});s=await S();const T=await ev(()=>2*Math.PI*Math.sqrt(__app.ISZ(0)/__app.HP.D));ok('y mide el periodo sola',Math.abs(s.t-T)<.012,[s.t,T]);
