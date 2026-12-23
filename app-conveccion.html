@@ -109,6 +109,48 @@
  .toolbar #home svg{display:inline!important}
  .toolbar button,.toolbar .tool{font-size:11px;padding-inline:6px}
 }
+#profileCard strong{font-size:14px;color:var(--title)}
+#profileCard #localTemp{font-size:19px;letter-spacing:-.02em;color:var(--title);line-height:1.15;white-space:nowrap}
+#profileCard .note{font-size:13px}
+#panel #probeStops{display:flex;gap:0;margin-block:0}
+#panel #probeStops .pos{flex:1;background:none;border:0;border-radius:4px;padding:0;min-height:26px}
+#probeStops i{display:block;width:60%;height:6px;border:1px solid var(--mute);border-radius:1.5px}
+#probeStops button.taken i{background:var(--action);border-color:var(--action)}
+#probeStops button[aria-pressed=true] i,#probeStops button:hover i{height:13px;border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+#profileData{width:min(710px,100% - 24px)}
+#profileData .grid-field{flex-basis:219px;grid-template-columns:minmax(0,1fr)}
+#profileData select{width:100%;text-overflow:ellipsis}
+#profileData .stats{gap:7px 17px}
+#profileData .note{margin-top:7px}
+#profileData .dialog-inner{gap:13px}
+#profileData details p{margin-block:8px;font-size:14px}
+#panel #plotT3{--plot-height:clamp(120px,24vh,240px)}
+#panel #probeHint{font-size:12px}
+@media(min-width:861px) and (min-height:571px) and (max-height:686px) and (orientation:landscape){
+ #panel .control-card{padding:9px}
+ #panel .control-card>*+*{margin-top:5px}
+ #panel #probeHint{display:none}
+ #panel #plotT3{--plot-height:123px}
+}
+@media(max-height:570px),(max-width:860px),(orientation:portrait){
+ #profileChart{display:none}
+ #profileCard .note{font-size:12px}
+ #profileData .bar button{font-size:12px}
+ #profileData .bar h2{font-size:16px}
+}
+@media(min-width:366px) and (max-width:432px){
+ .toolbar #home{font-size:0;gap:0;min-width:30px}
+ .toolbar #home svg{display:inline!important}
+}
+@media(max-width:365px){
+ #panel #probeStops .pos{min-height:21px}
+ .toolbar{gap:4px;inset:5px 5px auto}
+}
+@media(max-height:570px) and (orientation:landscape),(max-width:860px) and (orientation:landscape){
+ #profileCard strong{font-size:12.5px}
+ #profileCard #localTemp{font-size:16px}
+ #probeState{flex:1;text-align:right}
+}
 </style>
 </head>
 <body>
@@ -119,8 +161,9 @@
 <script src="lib/meteo/estudio.js?v=4"></script>
 <script src="lib/meteo/banco.js?v=4"></script>
 <script src="lib/meteo/aparatos.js"></script>
-<script src="lib/meteo/conveccion-datos.js"></script>
-<script src="lib/meteo/conducto.js?v=4"></script>
-<script src="lib/meteo/conveccion.js"></script>
+<script src="lib/meteo/conveccion-datos.js?v=2"></script>
+<script src="lib/meteo/conducto.js?v=5"></script>
+<script src="lib/meteo/sonda.js"></script>
+<script src="lib/meteo/conveccion.js?v=2"></script>
 </body>
 </html>
