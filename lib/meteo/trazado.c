@@ -72,7 +72,7 @@ API(reduce) void reduce(U32 *p,int w,int h){
     }
 }
 enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN,WALL,WAVES};
-enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128};
+enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128,ERLEN=256};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
     int side,mode,flags,levels,level;
@@ -661,6 +661,142 @@ static void coldCup(V p,V *color,float *opacity,float *x,float *y,float scale){
     *color=mix(*color,mist,layer/(layer+*opacity+.0001f));
     *opacity+=layer*(1-*opacity);
 }
+// Erlenmeyer de un litro. Unidades locales en mm. En la pared cónica
+// el radio disminuye 39,8 mm en 132 mm de altura. La distancia normal
+// entre sus dos caras es 1,95 / sqrt(1 + pendiente²). Una circunferencia
+// tangente enlaza el fondo plano con el cono en el talón de la botella.
+#define GLASS_N 1.473f
+#define SLOPE .301515152f
+#define BASE_R 69.23333333f
+#define THICK 1.86698090f
+typedef struct {V front,inside,back,outside,exitRay;float edge,weight;} Path;
+static inline float radial(V p,V q){return p.x*q.x+p.z*q.z;}
+static inline float erlenProfile(V p,V *normal){
+    float r=__builtin_sqrtf(radial(p,p)),rim=r-49.2598856f,h=p.y-16.95f;
+    if(h<=SLOPE*max(rim,0)){
+        if(rim<=0){
+            *normal=vec(0,-1,0);return -h-14.23f;
+        }
+        float len=__builtin_sqrtf(sq(rim)+sq(h)),inv=1/max(.0001f,len);
+        float a=rim*inv/r;
+        *normal=vec(p.x*a,h*inv,p.z*a);return len-14.23f;
+    }
+    const float cs=.95742610036f,sn=.28867847572f;
+    float a=cs/max(.0001f,r);
+    *normal=vec(p.x*a,sn,p.z*a);return cs*rim+sn*h-14.23f;
+}
+// Ley de Snell vectorial. Cero indica reflexión total interna.
+static inline V snell(V i,V n,float eta){
+    float t=dot(i,n),k=1-sq(eta)*(1-t*t);
+    if(k<=0)return vec(0,0,0);
+    return madd(mul(i,eta),n,-(eta*t+__builtin_sqrtf(k)));
+}
+// Pared delgada. Dos pasos de Newton corrigen el cambio de normal.
+static inline V throughGlass(V p,V dir,V *n,float sign){
+    float t=THICK/max(.5f,sign*dot(dir,*n)),target=sign>0?THICK:0;
+    for(int j=0;j<2;j++){
+        float f0=erlenProfile(madd(p,dir,t),n)-target;
+        t-=sign*f0/max(.45f,sign*dot(dir,*n));
+    }
+    V hit=madd(p,dir,t);
+    erlenProfile(hit,n);
+    return hit;
+}
+// Salida de la cavidad de aire. Elegir primero la cara del cono o la
+// base. Solo si se cruza el talón se corrige la intersección curva.
+static inline V acrossAir(V p,V dir,V *n){
+    float t=dir.y<0?min(208,(p.y-2.72f)/max(.0001f,-dir.y)):
+        min(208,(168-p.y)/max(.0001f,dir.y));
+    V q=madd(p,dir,t);
+    float s=BASE_R-SLOPE*q.y;
+    if(radial(q,q)>s*s){
+        float r=BASE_R-SLOPE*p.y;
+        float a=radial(dir,dir)-sq(SLOPE*dir.y);
+        float b=radial(p,dir)+r*SLOPE*dir.y;
+        float c=min(0,radial(p,p)-r*r);
+        float z=__builtin_sqrtf(max(0,b*b-a*c));
+        t=min(b>0?-c/max(.00001f,z+b):(z-b)/max(.00001f,a),t);
+        q=madd(p,dir,t);
+    }
+    if(q.y<21.1f&&radial(q,q)>2426){
+        for(int j=0;j<9;j++){
+            float e=erlenProfile(q,n);
+            if(e<.000006f)break;
+            t=max(0,t-e/max(.0001f,dot(dir,*n)));
+            q=madd(p,dir,t);
+        }
+    }
+    erlenProfile(q,n);return q;
+}
+static inline Path erlenRay(V p,V ray){
+    V n;
+    float excess=erlenProfile(p,&n)-THICK;
+    p=madd(p,n,-excess);
+    Path q={0};
+    q.weight=(1-smooth(153,164,p.y))*smooth(.015f,.16f,-dot(ray,n));
+    if(q.weight<=0)return q;
+    V first=snell(ray,n,1/GLASS_N);
+    q.front=throughGlass(p,first,&n,-1);
+    q.inside=snell(first,n,GLASS_N);
+    if(dot(q.inside,q.inside)<.5f){q.edge=1;return q;}
+    q.edge=1-smooth(0,.27f,-dot(q.inside,n));
+    q.back=acrossAir(q.front,q.inside,&n);
+    q.weight*=1-smooth(153,165,q.back.y);
+    if(q.weight<=0)return q;
+    V second=snell(q.inside,mul(n,-1),1/GLASS_N);
+    q.outside=throughGlass(q.back,second,&n,1);
+    q.exitRay=snell(second,mul(n,-1),GLASS_N);
+    if(dot(q.exitRay,q.exitRay)<.5f){q.edge=1;return q;}
+    q.edge=max(q.edge,1-smooth(0,.27f,dot(q.exitRay,n)));
+    return q;
+}
+
+// Profundidad aproximada del fondo. La sonda y la muestra, dentro del
+// recipiente, se ven solo a través de la primera pared. La pata, el cable
+// y la mesa se ven a través de los cuatro cambios de medio.
+static void flaskView(int x,int y,float w,V p,V eye,V *color,float *opacity,float *px,float *py){
+    V local=mul(sub(p,mat.pos),1000);
+    if(local.y>=164)return;
+    V ray=mul(eye,-1);
+    Path q=erlenRay(local,ray);
+    if(q.weight<=0)return;
+    float dx=0,dy=0,glint=q.edge;
+    if(q.edge<1){
+        V a=q.front,h=q.inside;
+        float len=dot(sub(q.back,a),h);
+        float axis=min(len,max(0,-radial(a,h)/max(.0001f,radial(h,h))));
+        V closest=madd(a,h,axis);
+        float pin=mat.uv[3]*smooth(65,74,closest.y)*(1-smooth(3,10,__builtin_sqrtf(radial(closest,closest))));
+        float path=max(0,min(74,(q.outside.y+49)/max(.01f,-q.exitRay.y)));
+        V target=madd(q.outside,q.exitRay,path);
+        if(mat.uv[2]>0){
+            float ground=max(0,min(len,(a.y-6)/max(.001f,-h.y)));
+            V content=madd(a,h,ground);
+            float wet=(1-smooth(13,23,content.y))*(1-smooth(mat.uv[2],mat.uv[2]+7,__builtin_sqrtf(radial(content,content))));
+            target=mix(target,content,wet);
+        }
+        V rel=mul(sub(mix(target,closest,pin),local),.001f);
+        float z=dot(rel,f.front),inv=w/max(.001f,1+w*z);
+        dx=(f.f*dot(rel,f.right)-z*(x+.5f-.5f*f.w))*inv;
+        dy=(-f.f*dot(rel,f.up)-z*(y+.5f-.5f*f.h))*inv;
+        float scale=.024f*f.f*w,mag2=(dx*dx+dy*dy)/sq(scale);
+        float fit=1/__builtin_sqrtf(1+mag2);
+        dx*=fit;dy*=fit;
+        glint=max(glint,.62f*smooth(.28f,4,mag2));
+    }
+    float blend=q.weight*(1-q.edge);
+    *px+=blend*(x+dx-*px);
+    *py+=blend*(y+dy-*py);
+    float t=.69f*glint*q.weight;
+    V tint=prod(*color,vec(.54f,.66f,.69f));
+    *color=mix(*color,tint,t);
+    *opacity+=t*(1-*opacity);
+}
+#undef GLASS_N
+#undef SLOPE
+#undef BASE_R
+#undef THICK
+
 static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
     Window *cache=0;
     int slot=y*f.w+x-pane.start;
@@ -719,6 +855,7 @@ static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
     if(mat.uv[1]>0)dewar(p,eye,&c,&opacity,&px,&py);
     if(mat.uv[1]<0)coldCup(p,&c,&opacity,&px,&py,mat.uv[0]*f.f*w);
     px+=scale*dot(bend,f.right);py-=scale*dot(bend,f.up);
+    if(mat.flags&ERLEN)flaskView(x,y,w,p,eye,&c,&opacity,&px,&py);
     V tinta=mul(c,255);
     if(cache&&(!water||p.y<.128f||p.y>.135f)){
         *cache=(Window){pane.key,tinta,opacity,px,py};
