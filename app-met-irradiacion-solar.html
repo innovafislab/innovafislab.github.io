@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="thm">(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk");if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch(e){}})()</script>
+<title>Irradiación solar · INNOVA-FIS-LAB</title>
+<link rel="stylesheet" href="lib/meteo/practica.css">
+<link rel="stylesheet" href="lib/katex/0.16.9/katex.min.css">
+<script defer src="lib/katex/0.16.9/katex.min.js"></script>
+<script async data-goatcounter="https://innovafislab.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<style>
+#reading{width:max-content;min-width:151px}
+#reading span{font-size:.87em;color:var(--mute)}
+#reading .meter-val{display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+#reading small:last-child{padding-top:2px}
+#progress{font-size:13px;font-weight:600}
+#panel .slider output{min-width:64px!important}
+#read{min-width:5.7em}
+#panel .key{width:7.6em}
+@media (min-width:861px) and (min-height:571px) and (orientation:landscape){#desk{--panel-width:310px}}
+@media (max-width:860px),(max-height:570px),(orientation:portrait){
+ #reading{min-width:115px}#panel .key{width:auto}#progress{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:570px),(orientation:landscape) and (max-width:860px){
+ #panel .slider output{min-width:52px!important}#panel #meter{flex:1}
+}
+@media(max-height:360px) and (orientation:landscape){#reading small:last-child{display:none}}
+</style>
+</head>
+<body>
+<noscript>Activa JavaScript para usar este laboratorio.</noscript>
+<script src="lib/three/r128/three.min.js"></script>
+<script src="lib/meteo/datos.js"></script>
+<script src="lib/meteo/practica.js"></script>
+<script src="lib/meteo/estudio.js"></script>
+<script src="lib/meteo/banco.js"></script>
+<script src="lib/meteo/aparatos.js"></script>
+<script src="lib/meteo/solar.js"></script>
+</body>
+</html>
