@@ -14,14 +14,13 @@ function electr(){const T=S.Ts+273.15,R=LAB.g*GLO/(sigG(T)*GAR)+LAB.Rc,Is=S.on?S
 // las dos pantallas se renuevan unas tres veces por segundo, como en los aparatos
 function pant(){const p=PDI[S.md],a=S.on?(S.t?String(Math.round(S.Tb+LAB.dT)):String(Math.round(D.I*1e3)).replace('-0','0')):'off',b=pLee(p.fn==='OHM'?null:p.fn==='DCV'?D.V*LAB.km*(1+gau()*1.5e-4)+gau()*2e-5:0,p),ch=a!==D.sD||b!==D.sM;D.sD=a;D.sM=b;return ch}
 function calor(dt){let t=0;while(t<dt-1e-9){const k=Math.min(.05,dt-t);S.Tb+=k*((S.h&&S.on?LAB.dh:0)-(S.Tb-LAB.Ta))/LAB.tau;S.Ts+=k*(S.Tb-S.Ts)/TAUS;t+=k;if(S.h&&S.Tb+LAB.dT>=TMAX+.4){S.h=0;mcSync()}}}
-const caliente=()=>S.h||S.Tb-LAB.Ta>.35;
-function paso(dt){if(dt>0){calor(dt);electr()}let mv=false;D.tm-=dt;if(D.tm<=0){D.tm=.34;if(pant())mv=true}
+function paso(dt){if(dt>0){calor(dt);electr();tRel=performance.now()}let mv=false;D.tm-=dt;if(D.tm<=0){D.tm=.34;if(pant())mv=true}
  // los pulsadores vuelven solos y los mandos llegan a su sitio
  for(const k of['pd','ph','pf'])if(D[k]>0){D[k]=Math.max(0,D[k]-dt/.16);mv=true}
  if(giros(dt))mv=true;if(GOL.paso(dt))mv=true;if(AUGON){augPaso(dt);mv=true}
- if(caliente())mv=true;wSync();return mv}
-// sin nada que se mueva, el bucle se para; un reloj sigue atento a las lecturas
-setInterval(()=>{if(!document.hidden&&!RUN&&!caliente()&&window.__draw!==false){const a=D.sD+D.sM;calor(.34);electr();pant();if(a!==D.sD+D.sM){wSync();invalidate()}}},340);
+ wSync();return mv}
+// Mientras la placa se calienta o se enfría solo cambian las dos pantallas y los pilotos: se redibuja nada más ese trozo, tres veces por segundo
+let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.min(2,(t-tRel)/1000);tRel=t;if(document.hidden||RUN||window.__draw===false||window.__frz)return;const a=D.sD+D.sM+S.h;calor(dt);electr();pant();if(a!==D.sD+D.sM+S.h){wSync();requestAnimationFrame(()=>{if(!dirty&&!CUM.parche(VIVAS))invalidate()})}},340);
 /* ================= todo en su sitio ================= */
 // el mando de la corriente gana en finura cerca de cero: giro proporcional a la raíz de la corriente
 const uDe=i=>Math.sign(i)*Math.sqrt(Math.abs(i)/IPM),iDe=u=>Math.sign(u)*u*u*IPM,ANG=()=>({ip:-uDe(S.ip)*135*DEG,uc:-S.uc*135*DEG,pv:-(S.pv/12*270-135)*DEG,pa:-(S.pa/2*270-135)*DEG}),KG={ip:KNI.g,uc:KNU.g,pv:FMD[0].g,pa:FMD[1].g};
@@ -30,6 +29,7 @@ function layout(){const l=LY();FUE.position.set(l.fue[0],0,l.fue[1]);FUE.rotatio
 function wSync(){const w=GOL.t<4;WOB.rotation.set(w?GOL.y(11,5,.010,.4):0,w?GOL.y(17,7,.004):0,w?GOL.y(8,3.2,.0085):0);
  MDD.set(D.sD||'off');const o=S.on;[o&&S.h,o&&!S.t,o&&S.t].forEach((v,i)=>{MLD[i][0].g.visible=!v;MLD[i][1].g.visible=!!v});FLD[0].g.visible=!o;FLD[1].g.visible=!!o;POL.pon(S.md,!!S.mo,D.sM);
  PDB.g.position.z=-.0024*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.position.z=(o?-.0016:0)-.0018*D.pf;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t;const p=PDI[S.md],q='Polímetro ('+p.un+')';if(CAPP.textContent!==q)CAPP.textContent=q}
+const VIVAS=[MDP,POL.P,...MLD.flat().flatMap(b=>b.casters)];
 const CAPM=document.createElement('figcaption'),CAPP=document.createElement('figcaption');
 const sig=()=>{electr();pant();mcSync();invalidate()};
 function setI(v){v=cl(Math.round(v*100)/100,-IPM,IPM);if(v===S.ip)return;S.ip=v;sig()}
