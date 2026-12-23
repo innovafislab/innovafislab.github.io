@@ -1,8 +1,8 @@
 /* ================= estado y física ================= */
 // Modelo de tipo Schmidt del motor: el desplazador reparte el aire entre el extremo caliente y el frío con 90° de adelanto sobre el émbolo; V va de 32 a 44 cm³. Ajustado al motor del laboratorio y a la tabla del fabricante: sin carga, unas 945 min⁻¹ con T1 ≈ 150 °C y T2 ≈ 54 °C, y la presión oscila unos 570 hPa, 130° por delante del volumen: unos 0,40 J por ciclo. Al frenar, T1 sube, T2 baja, el ciclo crece algo, el rozamiento por ciclo baja linealmente con n y el motor se para con unos 22·10⁻³ N·m
-const PHY={VD:24,Vhd:2,Vcd:2,Vr:4,om:.25,kap:.15,eps:3.72,nL:230,q:3,c:.157,I:4e-4,NP:120,push:40,gu:.42},MMX=.025,DPI=2*Math.PI,SLW=60; // SLW: lo que frena la imagen la cámara lenta
+const PHY={VD:24,Vhd:2,Vcd:2,Vr:4,om:.25,kap:.15,eps:3.72,nL:255,q:3,c:.157,I:4e-4,NP:120,push:40,gu:.42},MMX=.025,DPI=2*Math.PI,SLW=60; // SLW: lo que frena la imagen la cámara lenta
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: temperatura (°C) y presión (hPa) del laboratorio, trabajo del ciclo, rozamiento y temperatura del foco caliente respecto de los de referencia
-function newLab(){const u=a=>(rnd()-.5)*2*a;return {Ta:21.4+2*rnd(),p:936+12*rnd(),kw:1+u(.012),kf:1+u(.030),dT:u(1.8)}}
+function newLab(){const u=a=>(rnd()-.5)*2*a;return {Ta:21.4+2*rnd(),p:936+12*rnd(),kw:1+u(.010),kf:1+u(.025),dT:u(1.5)}}
 let LAB=newLab();const SESV=2;
 const T1SS=n=>150+LAB.dT+.07*(945-n)-4*Math.exp(-n/120),T2SS=n=>38+20*(1-Math.exp(-n/600));
 // un ciclo a n vueltas por minuto con temperaturas T1 y T2 (°C): presión (hPa) en NP puntos del giro; p = p0 + a·dp, donde p0 solo depende de V y no encierra área. El aire del extremo caliente está bastante más caliente que el termopar (eps), y más cuanto más despacio gira
@@ -22,7 +22,7 @@ const D={th:0,w:0,T1:22,T2:22,a:1,fl:0,im:0,tv:.4,t0:.4,ph:0,phv:0,ll:1,vt:0,sl:
 const nrev=()=>D.w*30/Math.PI,Mset=()=>S.p===2?MMX*S.u:0;
 function fisica(dt){const n=nrev(),M=Mset();D.a+=-(D.a-1)/4*dt+.002*Math.sqrt(dt/2)*gauss();D.fl+=-D.fl/8*dt+.4*Math.sqrt(dt/4)*gauss();
  // mientras se calienta, la pared va por delante de lo que marca el termopar
- const s1=S.fu?T1SS(n)+D.fl:LAB.Ta,s2=S.fu?T2SS(n):LAB.Ta+(D.T1-LAB.Ta)*.12,ad=S.fu?PHY.gu*Math.max(0,s1-D.T1-4):0;ciclo(D.T1+ad,D.T2,n);
+ const s1=S.fu?T1SS(n)+D.fl:LAB.Ta,s2=S.fu?T2SS(n):LAB.Ta+(D.T1-LAB.Ta)*.12,ad=S.fu?PHY.gu*Math.max(0,140-D.T1):0;ciclo(D.T1+ad,D.T2,n);
  const Wp=CY.W*D.a,Wr=(PHY.c+PHY.k*n)*LAB.kf,Mb=M*Math.tanh(D.w/3),q=(Wp-Wr)/DPI-Mb;if(D.im>0){D.im-=dt;D.w=Math.max(D.w,PHY.push*(1-Math.max(0,D.im)/.32))}else if(D.w<.6&&q<=0)D.w=0;else D.w=Math.max(0,D.w+q/PHY.I*dt);
  D.th=(D.th+D.w*dt)%(DPI*1000);D.T1+=(s1-D.T1)/(S.fu?30:38)*dt;D.T2+=(s2-D.T2)/32*dt;D.Mb=Mb}
 // en régimen, con el freno en M (N·m)
@@ -144,15 +144,15 @@ function augSync(on){if(on){AIR.o.visible=AIR.h.visible=true;if(!S.len){lenta(tr
 
 /* ================= lo que se oye ================= */
 // El motor: el aire que se comprime y se expande, y los toques de las bielas en cada vuelta. Va a la velocidad del motor
-SON.bucle('mot',{g:.42,p:()=>enG(AX,AY,ZC),hace(sr){const V=16,L=Math.round(sr*60/945),N=L*V,d=new Float32Array(N),R=Math.random;let b=0,b2=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){const u=(i%L)/L,w=R()*2-1;b+=.14*(w-b);b2+=.018*(b-b2);if(k)d[i]=(b-b2)*(.22+.78*Math.pow(Math.abs(Math.sin(DPI*u)),1.4))*.34}
+SON.bucle('mot',{g:.30,p:()=>enG(AX,AY,ZC),hace(sr){const V=16,L=Math.round(sr*60/945),N=L*V,d=new Float32Array(N),R=Math.random;let b=0,b2=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){const u=(i%L)/L,w=R()*2-1;b+=.14*(w-b);b2+=.018*(b-b2);if(k)d[i]=(b-b2)*(.22+.78*Math.pow(Math.abs(Math.sin(DPI*u)),1.4))*.34}
  const g=(k,t,f,a,td)=>{const i0=Math.round((k+t+(R()-.5)*.008)*L),n=Math.round(td*7*sr);for(let j=0;j<n;j++)d[(i0+j+N)%N]+=a*Math.exp(-j/sr/td)*Math.sin(DPI*f*j/sr)*Math.min(1,j/(sr*.0007))};
  for(let k=0;k<V;k++){const a=.82+.36*R(),c=.7+.6*R();g(k,.02,94+5*R(),.30*a,.017);g(k,.02,188,.11*a,.011);g(k,.52,76,.15*a,.015);g(k,.09,1320+160*R(),.055*c,.0024);g(k,.09,2850,.028*c,.0015);g(k,.59,1040+140*R(),.044*c,.0026);g(k,.59,2260,.020*c,.0015)}return d}});
-SON.capa('sop',{r:'r',f:[['lowpass',560],['highpass',90]],g:.16,p:()=>enG(AX,AY,ZC)});SON.capa('lla',{r:'r',f:[['bandpass',230,.5],['lowpass',900]],g:.030,p:()=>enG(XBQ,YME,ZC)});SON.capa('roz',{r:'b',f:[['bandpass',2500,1.2],['highpass',1100]],g:.050,p:()=>enG(AX,AY,ZC+ZB)});SON.capa('ven',{r:'r',f:[['bandpass',430,.8]],g:.0052,p:()=>enO(150,70,-.05)});
+SON.capa('sop',{r:'r',f:[['lowpass',560],['highpass',90]],g:.16,p:()=>enG(AX,AY,ZC)});SON.capa('lla',{r:'r',f:[['bandpass',230,.5],['lowpass',900]],g:.030,p:()=>enG(XBQ,YME,ZC)});SON.capa('roz',{r:'b',f:[['bandpass',2500,1.2],['highpass',1100]],g:.110,p:()=>enG(AX,AY,ZC+ZB)});SON.capa('ven',{r:'r',f:[['bandpass',430,.8]],g:.0052,p:()=>enO(150,70,-.05)});
 SON.empuja=p=>{SON.roce({r:'r',f:[['bandpass',420,.7]],v:.34,a:.05,d:.30,p});SON.goma(p,.5)};
 SON.prende=p=>{for(const t of[0,.05])SON.roce({f:[['bandpass',4200,1.4]],v:.10,a:.001,d:.022,p,t});SON.roce({r:'r',f:[['lowpass',620]],v:.42,a:.035,d:.26,p,t:.10})};
 SON.apaga=p=>{SON.metal(p,.42,1.25);SON.roce({r:'r',f:[['bandpass',760,.6]],v:.26,a:.006,d:.17,p})};
 SON.rosca=p=>{SON.roce({f:[['bandpass',3500,3]],v:.075,a:.001,d:.012,p});SON.golpe([[1850,.010,.022],[2900,.006,.014]],1,p)};
-SON.pita=p=>SON.golpe([[2740,.030,.14],[5480,.004,.09]],1,p,.03);SON.pinza=p=>{SON.goma(p,.9);SON.metal(p,.30,1.4)};
+SON.pita=p=>SON.golpe([[2740,.060,.14],[5480,.008,.09]],1,p,.03);SON.pinza=p=>{SON.goma(p,.9);SON.metal(p,.30,1.4)};
 let sT=9,sCi=0;function suena(dt){const f=1-D.sl,v=cl(D.w/99,0,1.15);if(D.sl>.5&&D.w>.5){const c=Math.floor(D.tv/Math.PI);if(c!==sCi){sCi=c;const p=enG(AX,AY,ZC),z=c%2?.62:1;SON.golpe([[88,.20*z,.15],[176,.08*z,.10],[263,.03*z,.07]],1,p);SON.roce({f:[['bandpass',1150,1.6]],v:.10*z,a:.002,d:.030,p,t:.05})}}
  sT+=dt;if(sT<.07)return;sT=0;SON.marcha('mot',f*f*Math.pow(v,.8),Math.max(.05,D.w/98.96),.06);SON.pon('sop',D.sl>.5&&D.w>.5?Math.pow(Math.abs(Math.sin(D.tv)),1.3):0,1,.05);SON.pon('lla',D.ll*(.75+.5*rnd()),1,.10);SON.pon('roz',f*v*cl(D.Mb/.008,0,2.2)*(.7+.3*Math.sin(D.vt*31)),.9+.2*v,.03);SON.pon('ven',1)}
 
@@ -160,8 +160,8 @@ let sT=9,sCi=0;function suena(dt){const f=1-D.sl,v=cl(D.w/99,0,1.15);if(D.sl>.5&
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}
 const vis=(f,d,a=0,e=.30)=>()=>[f(),d,a,e],KEYS={vol:{tap:impulsa,dbl:vis(()=>enG(AX,AY,ZC+.03),.36,-.06,.12)},mot:{dbl:vis(()=>enG(AX+.045,AY-.018,ZC),.50,-.10,.22)},mec:{tap:mechero,dbl:vis(()=>enG(XBQ,HB+.045,ZC),.26,-.05,.20)},esc:{dbl:vis(()=>enG(AX+.040,AY+.052,ZC+ZES),.30,0,.06)},med:{dbl:vis(()=>V3(0,.120,0).applyMatrix4(GV.matrixWorld),.50,0,.08)},pan:{tap:pantalla,dbl:false},osc:{dbl:vis(()=>V3(0,.085,0).applyMatrix4(GO.matrixWorld),.52,0,.18)},cop:{tap:guarda,dbl:false}};
 const caja3=(par,m,g,k)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={pick:true,k,noFit:true};par.add(q);return q};
-for(const [b,k] of[[MOT,'mot'],[EJE,'vol'],[PVN.B,'med'],[OSI_.B,'osc'],[FRE,'esc'],[TUE,'tor']])tag(b,k);for(const q of PVN.d)q.userData={k:'med',pick:true,noFit:true};PAO.userData={k:'osc',pick:true,noFit:true};
-caja3(GE,MX(0,.0345,0),new THREE.CylinderGeometry(RV,RV,.006,40),'vol');caja3(GM,MX(XBQ,HB+.034,ZC),new THREE.CylinderGeometry(.0245,.0245,.066,24),'mec');caja3(GM,MX(AX+.100,AY,ZC,0,0,Math.PI/2),new THREE.CylinderGeometry(.017,.017,.120,20),'mot');caja3(GES,MX(.040,.052,-.001),new THREE.BoxGeometry(.110,.110,.002),'esc');
+for(const [b,k] of[[MOT,'mot'],[EJE,'vol'],[PVN.B,'med'],[OSI_.B,'osc'],[FRE,'esc'],[BES,'esc'],[TUE,'tor']])tag(b,k);for(const q of PVN.d)q.userData={k:'med',pick:true,noFit:true};PAO.userData={k:'osc',pick:true,noFit:true};
+caja3(GE,MX(0,.0345,0),new THREE.CylinderGeometry(RV,RV,.006,40),'vol');caja3(GM,MX(XBQ,HB+.034,ZC),new THREE.CylinderGeometry(.0245,.0245,.066,24),'mec');caja3(GM,MX(AX+.100,AY,ZC,0,0,Math.PI/2),new THREE.CylinderGeometry(.017,.017,.120,20),'mot');
 caja3(GV,MX(pX(.082),pY(.782),.004),new THREE.BoxGeometry(.020,.020,.010),'pan');caja3(GO,mul(MOS,oP(...OCO,.003)),new THREE.BoxGeometry(.018,.012,.008),'cop');
 {const g=()=>S.u,c=()=>scr(enG(AX,AY,ZC+ZB));KEYS.tor={wheel(q){setU(g()+q*.010)},dbl:KEYS.esc.dbl,grab(h,e){const x0=e.clientX,y0=e.clientY,u0=g();return {move(q){setU(u0+((q.clientX-x0)-(q.clientY-y0))*.0022)},end(){}}}};caja3(GTU,new THREE.Matrix4(),new THREE.SphereGeometry(.0110,14,10),'tor')}
 const HLG={tor:[...TUE.casters]};
@@ -172,7 +172,7 @@ const ROS=rz('Pantalla del osciloscopio','ros'),RPA=rz('Escala del medidor de pa
 const PIN=mkPin('pinL','','El medidor, el osciloscopio y la escala del par, de cerca',{cls:'lect fix',draw(br){const Z=ROS._rz;if(Z){const t='scale('+Z.z+') translate('+(-Z.x*100)+'%,'+(-Z.y*100)+'%)';if(OSD_._t!==t){OSD_._t=t;OSD_.style.transform=t}}if(S.p!==2)return;
  // la tira de la escala se queda quieta mientras la aguja está en ella; si se acerca al borde, la sigue
  const q=rectIn(RPA,br),f=D.ph;D.fv=cl(D.fv??.22,Math.max(.22,f-.22),Math.max(.22,f+.10));const v=D.fv,R=.0891;drawOrtho(q,V3(R*Math.sin(v),R*Math.cos(v),0).applyMatrix4(GES.matrixWorld),V3(0,0,-1),V3(Math.sin(v),Math.cos(v),0),Math.max(.058,.0236*q.w/Math.max(1,q.h)),{near:.012,far:.0012,bg:CLARO})}});
-{const g=document.createElement('div');g.className='gru';g.append(fig('<span class="lg">Giro </span><i>n</i> (min<sup>−1</sup>)',DN.dom('dme')),fig('',DT1.dom('dme')),fig('<i>T</i><sub>2</sub> (°C)',DT2.dom('dme')));PIN.el.append(g,fig('<span class="lg">Osciloscopio: </span>Ciclo <i>p</i>-<i>V</i>',ROS,'fos'),fig('Par <i>M</i> (10<sup>−3</sup> N·m)',RPA,'fpa'));const c=g.children[1].querySelector('figcaption');MC.push(()=>{const t=S.dT?'Δ<i>T</i> (°C)':'<i>T</i><sub>1</sub> (°C)';if(c._t!==t){c._t=t;c.innerHTML=t}})}
+{const g=document.createElement('div');g.className='gru';g.append(fig('<span class="lg">Giro </span><i>n</i> (min<sup>−1</sup>)',DN.dom('dme')),fig('',DT1.dom('dme')),fig('<i>T</i><sub>2</sub> (°C)',DT2.dom('dme')));PIN.el.append(g,fig('<span class="lg">Osciloscopio: ciclo</span><span class="sm">Ciclo</span> <i>p</i>-<i>V</i>',ROS,'fos'),fig('Par <i>M</i> (10<sup>−3</sup> N·m)',RPA,'fpa'));const c=g.children[1].querySelector('figcaption');MC.push(()=>{const t=S.dT?'Δ<i>T</i> (°C)':'<i>T</i><sub>1</sub> (°C)';if(c._t!==t){c._t=t;c.innerHTML=t}})}
 
 /* ================= panel ================= */
 const IC={usb:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.500 1.500 V9.500 M4.300 6.600 L7.500 9.800 L10.700 6.600 M2 13 H13" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',fue:'<svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 1 C6.500 4 10.500 5.500 10.500 9.500 A4.500 4.500 0 0 1 1.500 9.500 C1.500 7.500 2.800 6.700 3.400 5 C4.400 5.700 4.700 6.600 4.700 7.300 C5.800 5.800 6.300 3.500 6 1 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></svg>',gir:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.800 7.500 A5.300 5.300 0 1 1 10.500 3.100 M10.900 .8 V3.500 H8.200" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
