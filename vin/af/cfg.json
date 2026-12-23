@@ -42,7 +42,7 @@
   ]
  },
  "amp-cel": {
-  "file": "_amp-cel.html",
+  "file": "app-amp-campo-electrico.html",
   "h4": "Campo eléctrico",
   "name": "amp-campo-electrico",
   "lab": "ampliacion",
