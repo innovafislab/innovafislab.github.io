@@ -55,7 +55,7 @@ DESK.more=()=>{const o=[];for(let f=FMN;f<=FMX;f+=22){const a=A0+f*DEG;o.push(po
 
 /* ================= la escala, de cerca, y las pantallas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La escala del plato vista desde arriba; la línea roja marca el haz de la puerta','r1'),PIN=mkPin('pinL','','El ángulo de la puerta, el contador y el cronómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;HAZ.visible=true;const A=A0+S.f*DEG;drawOrtho(rectIn(RZ1,br),pol(.1790,A,YD),V3(0,-1,0),pol(1,A),.0330,{near:.030,far:.026});HAZ.visible=false;AG.visible=AUGON}});
+const RZ1=rz('La escala del plato vista desde arriba; la línea roja marca el haz de la puerta','r1'),PIN=mkPin('pinL','','El ángulo de la puerta, el contador y el cronómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;HAZ.visible=true;const A=A0+S.f*DEG;drawOrtho(rectIn(RZ1,br),pol(.1790,A,YD),V3(0,-1,0),pol(-1,A),.0330,{near:.030,far:.026});HAZ.visible=false;AG.visible=AUGON}});
 PIN.el.append(fig('Ángulo <i>φ</i> (°)',RZ1),fig('Contador Δ<i>t</i> (s)',LED.dom()),fig('Cronómetro <i>t</i>',CHR.dom()));
 
 /* ================= ventana de medida: el diámetro de cada canal, con el calibre ================= */
@@ -72,8 +72,8 @@ zoomable($('.cw .vnz'),invalidate);
 
 /* ================= los vectores (vista añadida: en el laboratorio no se ven) ================= */
 // Naranja, la fuerza con que el hilo tira del canal; negra, el peso; azul, el momento de esa fuerza, que no cambia; verde, el momento angular, que crece mientras el plato gira. Los dos últimos van en el eje, hacia abajo
-const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);
-const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0);return c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}}})();
+const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);RF.hide.push(AG);
+const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0);return c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=new THREE.Mesh(sh,mt),b=new THREE.Mesh(hd,mt);for(const q of[a,b]){q.renderOrder=40;q.frustumCulled=false;q.raycast=()=>{};g.add(q)}AG.add(g);return {g,a,b}}})();
 const A_F=mkA('#f0781c'),A_P=mkA(dk()?'#e8edf2':'#1c2733'),A_M=mkA('#1f6fd0'),A_L=mkA('#1f9d55');
 const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0015;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3)};
 function augStep(){const m=masa(S.n),r=RG[S.g],a=D.e===1&&!D.rt?acel():0,F=m*(GR-a*r),be=BET(S.g),k=.80,U=V3(Math.cos(be),0,Math.sin(be));setArr(A_F,V3(r*Math.sin(be),YD+D.yt,-r*Math.cos(be)),U.multiplyScalar(F*k),.0014,.013);setArr(A_P,PES.g.position.clone().add(V3(0,-.034,0)),V3(0,-m*GR*k,0),.0014,.013);
@@ -87,5 +87,5 @@ mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:28,b:112,s:.05,f:.0
 mcSl(()=>MED.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
 mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on:()=>MED.on?MED.hide():soltar()},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
 SNM.voz('aire',vozAire);SNM.pon('aire',1);SNM.ini();
-const API={LUZ,MOT,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
+const API={LUZ,MOT,CAL_T,CRO,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
 LNG.mas({'Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','El diámetro del canal, con el calibre':'Diameter of the groove, with the caliper','(s)':'(s)'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();

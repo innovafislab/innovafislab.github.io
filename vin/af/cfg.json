@@ -273,5 +273,27 @@
    300,
    2720
   ]
+ },
+ "mec-ang": {
+  "file": "_mec-ang.html",
+  "h4": "Momento y momento angular",
+  "name": "mec-momento-angular",
+  "lab": "mecanica",
+  "view": [
+   -0.12,
+   0.33,
+   1.06,
+   0.055,
+   0.108,
+   0.02
+  ],
+  "js": "__app.setF(62);__app.soltar();for(let i=0;i<58;i++)__app.paso(.02);window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   30,
+   150,
+   2790
+  ],
+  "corner": "TR"
  }
 }
