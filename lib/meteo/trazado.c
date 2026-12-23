@@ -71,8 +71,8 @@ API(reduce) void reduce(U32 *p,int w,int h){
         *next++=(pack(k)&0x00ffffffu)|(((s+2)/4)<<24);
     }
 }
-enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN,WALL,WAVES};
-enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128,ERLEN=256};
+enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN,WALL,WAVES,PEARL};
+enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32,WETSTEM=64,TOPFACE=128,ERLEN=256,MARIOTTE=512};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
     int side,mode,flags,levels,level;
@@ -90,6 +90,8 @@ typedef struct {
     float *z;
 } Frame;
 static Frame f;
+typedef struct {int l,t,r,b;} Rect;
+static struct {Rect old,now;U32 *canvas;int clipped;} motion;
 static Surface mat;
 static const V white={1,1,1},warm={1,.837f,.58f};
 
@@ -105,6 +107,7 @@ API(clearLight) void clearLight(void){
 API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int y0,int x1,int y1,U32 *lab,int w,int h,
                              U32 *field,int fw,int fh,U32 *metal){
     f.right=values(m);f.up=values(m+4);f.front=mul(values(m+8),-1);f.eye=values(m+12);
+    motion.canvas=0;motion.clipped=0;
     f.multi=m[38]!=0;
     f.w=m[16];f.h=m[17];f.f=m[18];f.near=m[19];f.exposure=m[20];f.power=m[21];
     f.bulb=values(m+22);f.dark=m[25];f.spot=m[26];f.dimming=m[27];
@@ -573,10 +576,76 @@ static inline float turnSin(float u){
 // banda donde cambia el nivel y los bordes subpíxel siguen en vivo.
 typedef struct {U32 key;V tint;float weight,x,y;} Window;
 _Static_assert(sizeof(Window)==28,"Formato de la imagen de vidrio");
-static struct {Window *table;int start,count;U32 first,key;} pane;
-API(panel) void panel(Window *table,int count,U32 first){
+static struct {Window *table;int start,count,fixed;U32 first,key;} pane;
+// La imagen de salida sirve de espacio de trabajo para el interior
+// del frasco. La imagen del cuadro anterior sigue en el lienzo.
+API(layer) void layer(U32 *still,U32 *work){
+    motion.old=motion.now;
+    motion.now=(Rect){f.w,f.h,-1,-1};
+    if(work){
+        motion.canvas=f.rgba;
+        f.rgba=work;
+        __builtin_memcpy(work,still,4*f.w*f.h);
+    }else __builtin_memcpy(still,f.rgba,4*f.w*f.h);
+}
+static void restoreLayer(void){
+    if(!motion.canvas)return;
+    __builtin_memcpy(motion.canvas,f.rgba,4*f.w*f.h);
+    f.rgba=motion.canvas;
+    motion.canvas=0;
+}
+static inline void include(Rect *a,int x,int y){
+    if(x<a->l)a->l=x;
+    if(x>a->r)a->r=x;
+    if(y<a->t)a->t=y;
+    if(y>a->b)a->b=y;
+}
+// La refracción aleja la imagen de una burbuja de su posición en la
+// pantalla. Incluir tanto el punto de entrada como las cuatro muestras
+// bilineales de cada rayo, en las posiciones nueva y anterior.
+static void refractedBounds(const Window *table,U32 token){
+    Rect a=motion.old,d=motion.now;
+    if(d.l<=d.r){include(&a,d.l,d.t);include(&a,d.r,d.b);}
+    if(a.l>a.r){
+        f.x1=f.y1=0;
+        return;
+    }
+    d=a;
+    // En los bordes sample() limita las coordenadas al último píxel.
+    float l=a.l>0?a.l-1:-1e20f,r=a.r<f.w-1?a.r+1:1e20f;
+    float t=a.t>0?a.t-1:-1e20f,b=a.b<f.h-1?a.b+1:1e20f;
+    for(int y=0;y<f.h;y++){
+        const Window *p=table+f.w*y;
+        for(int x=0;x<f.w;x++,p++){
+            if(p->key!=token||p->x<l||p->x>r||p->y<t||p->y>b)continue;
+            include(&d,x,y);
+        }
+    }
+    f.x0=d.l;f.y0=d.t;f.x1=d.r+1;f.y1=d.b+1;
+}
+API(panel) void panel(Window *table,int count,U32 first,int fixed){
+    restoreLayer();
     pane.table=table;pane.start=(f.w*f.h-count)/2;pane.count=count;
-    pane.first=first;
+    pane.first=first;pane.fixed=fixed;
+}
+// Si la cámara está fija y la columna llena ocupa el campo, todos
+// los puntos de salida siguen siendo válidos. Se toma la última cara
+// visible de cada píxel, sin recorrer otra vez los triángulos.
+API(projectGlass) void projectGlass(Window *table,U32 token){
+    if(motion.canvas){
+        refractedBounds(table,token);
+        f.rgba=motion.canvas;motion.canvas=0;
+        motion.clipped=1;
+    }
+    for(int y=f.y0;y<f.y1;y++){
+        int i=y*f.w+f.x0;
+        for(int x=f.x0;x<f.x1;x++,i++){
+            const Window *p=table+i;
+            if(p->key!=token){f.rgba[i]=f.under.pix[i];continue;}
+            V behind=rgb(sample(f.under,p->x,p->y));
+            f.rgba[i]=pack(mix(behind,p->tint,p->weight));
+        }
+    }
 }
 
 // Reflejo de las ventanas y los tubos del techo, con la misma orientación
@@ -792,24 +861,157 @@ static void flaskView(int x,int y,float w,V p,V eye,V *color,float *opacity,floa
     *color=mix(*color,tint,t);
     *opacity+=t*(1-*opacity);
 }
+// Frasco de Mariotte. Dos cilindros concéntricos de vidrio y una
+// cámara de aire sobre el agua. Las cotas del perfil están en mm.
+typedef struct {
+    V at,inside,axis,back,beyond,outside;
+    float height,weight,wet,rim,half;
+} Column;
+static inline Column enterColumn(V p,V i,float level){
+    const float r=59.43f,a=56.32f,delta=r*r-a*a;
+    Column path={0};
+    float weight=smooth(501,509,p.y)*(1-smooth(712,723,p.y))*smooth(.08f,.36f,radial(i,i));
+    if(weight<=0)return path;
+    V n=unit(vec(p.x,0,p.z));
+    p.x=r*n.x;p.z=r*n.z;
+    V glass=snell(i,n,1/GLASS_N);
+    float b=-radial(p,glass),t=delta/(b+__builtin_sqrtf(max(0,b*b-radial(glass,glass)*delta)));
+    path.at=madd(p,glass,t);
+    V front=mul(vec(path.at.x,0,path.at.z),1/a);
+    path.height=path.at.y-level;
+    path.wet=path.height<0;
+    float eta=GLASS_N/(path.wet?1.333f:1);
+    V mid=path.inside=snell(glass,front,eta);
+    path.weight=weight;
+    float ca=-dot(mid,front);
+    path.rim=1-smooth(.027f,.284f,ca);
+    if(ca<=0)return path;
+    // En el aire y en el agua se conserva n·sen θ. En el cruce
+    // por el eje la imagen del tubo tiene aumentos distintos.
+    path.half=a*ca/max(.0001f,radial(mid,mid));
+    path.axis=madd(path.at,mid,path.half);
+    path.back=madd(path.axis,mid,path.half);
+    V rear=mul(vec(-path.back.x,0,-path.back.z),1/a);
+    V through=snell(mid,rear,1/eta);
+    b=radial(path.back,through);
+    t=delta/(b+__builtin_sqrtf(b*b+radial(through,through)*delta));
+    path.beyond=madd(path.back,through,t);
+    path.outside=snell(through,mul(vec(-path.beyond.x,0,-path.beyond.z),1/r),GLASS_N);
+    return path;
+}
+static inline void columnCoat(V *color,float *alpha,V tone,float weight){
+    float a=weight*(1-*alpha);
+    *alpha+=a;
+    *color=mix(*color,tone,a/max(.00001f,*alpha));
+}
+static void mariotte(int x,int y,float w,V p,V eye,V *color,float *opacity,float *px,float *py){
+    V local=mul(sub(p,mat.pos),1000);
+    if(local.y<=501||local.y>=723)return;
+    Column u=enterColumn(local,mul(eye,-1),mat.uv[2]);
+    if(u.weight<=0)return;
+    float film=u.rim*u.weight;
+    if(film>0)columnCoat(color,opacity,vec(.095f,.177f,.193f),.85f*film);
+    if(u.rim>=1)return;
+    float radius=__builtin_sqrtf(radial(u.axis,u.axis));
+    float pixel=min(1.63f,max(.19f,1000/(w*f.f)));
+    float fill=1-smooth(-.62f*pixel,.62f*pixel,u.height);
+    float weight=u.weight*(1-u.rim);
+    columnCoat(color,opacity,mul(vec(.455f,.66f,.722f),.65f+.35f*f.roomLight),.103f*weight*fill);
+    // El tubo y las burbujas se muestrean cerca del eje. Para la
+    // abrazadera se desplaza el plano hacia la pared posterior.
+    V hit=mix(u.axis,u.beyond,(1-.49f*fill)*smooth(17,34,radius));
+    float over=u.back.y-mat.uv[2];
+    float cross=smooth(-pixel,pixel,over*(u.wet?1:-1));
+    float len=min(2*u.half,absf(u.height)/max(.0001f,absf(u.inside.y)));
+    if(cross>0){
+        V surface=madd(u.at,u.inside,len);
+        hit=mix(hit,surface,cross);
+        V refl=vec(u.inside.x,-u.inside.y,u.inside.z);
+        V tone=madd(vec(.047f,.082f,.093f),room(refl),.86f*f.roomLight/255);
+        float glancing=1-absf(u.inside.y),reflect=u.wet?1:.0204f+.9796f*glancing*sq(sq(glancing));
+        columnCoat(color,opacity,tone,weight*cross*(.12f+.55f*reflect));
+    }
+    V rel=mul(sub(hit,local),.001f);
+    float z=dot(rel,f.front),inv=w/max(.001f,1+w*z);
+    float dx=(f.f*dot(rel,f.right)-z*(x+.5f-.5f*f.w))*inv;
+    float dy=(-f.f*dot(rel,f.up)-z*(y+.5f-.5f*f.h))*inv;
+    float limit=min(1,min(min(x,f.w-1-x)/(absf(dx)+2),min(y,f.h-1-y)/(absf(dy)+2)));
+    *px+=weight*(x+dx*limit-*px);*py+=weight*(y+dy*limit-*py);
+    // El perímetro refleja el laboratorio y enmascara el límite
+    // del fondo en pantalla. El centro permanece transparente.
+    float outer=smooth(19,43,radius);
+    float side=outer*fill*(1-cross);
+    if(side>0){
+        V wall=madd(vec(.024f,.057f,.065f),room(u.outside),.924f*f.roomLight/255);
+        columnCoat(color,opacity,wall,weight*side*(.317f+.55f*smooth(38,46.2f,radius)));
+    }
+    // Perfil cóncavo en el contacto. La cota central del agua se
+    // calcula por volumen, descontando el radio del tubo de aire.
+    float dark=1-smooth(.09f,.47f+.58f*pixel,absf(u.height+.32f));
+    float line=1-smooth(.06f,.53f+.41f*pixel,absf(u.height-1.08f));
+    columnCoat(color,opacity,vec(.068f,.128f,.148f),.86f*dark*weight);
+    columnCoat(color,opacity,vec(.803f,.944f,.976f),.8f*line*weight);
+}
+
 #undef GLASS_N
 #undef SLOPE
 #undef BASE_R
 #undef THICK
 
+// Coeficientes de Fresnel de una burbuja o una gota, sin polarizador.
+static inline V droplet(float a,V r,float *alpha){
+    float ratio=mat.eta?1.333f:.7502f;
+    float ct=__builtin_sqrtf(max(0,1-sq(ratio)*(1-a*a)));
+    float rs=(ratio*a-ct)/max(.0001f,ratio*a+ct);
+    float rp=(a-ratio*ct)/max(.0001f,a+ratio*ct);
+    float fresnel=.5f*(rs*rs+rp*rp);
+    float glow=smooth(.828f,.968f,dot(r,vec(-.44f,.81f,.39f)));
+    V light=mul(room(r),1.f/255.f);
+    float spec=glow+.84f*smooth(.68f,.964f,light.y);
+    V c=mix(vec(.12f,.286f,.376f),vec(.739f,.904f,.964f),smooth(-.76f,.045f,-r.y));
+    c=mix(c,madd(vec(.074f,.074f,.074f),light,.93f),.41f+.47f*fresnel);
+    c=madd(c,vec(.104f,.134f,.16f),sq(1-a));
+    *alpha=min(.986f,(mat.eta?.193f:.684f)+.715f*fresnel+spec);
+    return mul(madd(c,white,spec),255);
+}
+static inline void capillaryWave(V *n,V p,V wave,float gain){
+    if(gain<=0)return;
+    float dx=p.x-wave.x,dz=p.z-wave.y,r=__builtin_sqrtf(dx*dx+dz*dz);
+    float s=(r-1.23f*wave.z)*.086f;
+    float k=gain*turnSin((r-wave.z)*.10f)/((1+sq(s*s))*max(1,r));
+    n->x+=k*dx;n->z+=k*dz;
+}
+
 static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
     Window *cache=0;
     int slot=y*f.w+x-pane.start;
-    if(mat.mode==WALL&&full&&pane.key&&(U32)slot<(U32)pane.count){
-        cache=pane.table+slot;
-        if(cache->key==pane.key){
+    U32 token=pane.key;
+    V ray=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
+    if(mat.mode==WALL&&pane.fixed){
+        cache=pane.table+slot;token=pane.first;
+    }else if(mat.mode==WALL&&full&&token&&(U32)slot<(U32)pane.count){
+        if(mat.flags&MARIOTTE){
+            // Pendiente axial máxima en aire. En vidrio o agua la
+            // refracción solo la reduce. Se reservan 3 mm para el
+            // menisco y el antialias. Cada triángulo dispone de tres
+            // claves consecutivas, una para seco y otra para mojado.
+            float dy=1000*(f.eye.y-mat.pos.y+ray.y/w)-mat.uv[2];
+            float span=126*ray.y/__builtin_sqrtf(max(.000001f,radial(ray,ray)));
+            if(dy+max(0,span)<-3)token++;
+            else if(dy+min(0,span)<=3)token=0;
+        }
+        if(token)cache=pane.table+slot;
+        if(cache&&cache->key==token){
             *alpha=1;
             return mix(rgb(sample(f.under,cache->x,cache->y)),cache->tint,cache->weight);
         }
     }
-    V ray=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
     V p=madd(f.eye,ray,1/w),eye=mul(unit(ray),-1);
-    if(mat.mode==WAVES&&mat.eta>0){
+    if(mat.mode==WAVES&&(mat.flags&MARIOTTE)){
+        V u=mul(sub(p,mat.pos),1000);
+        capillaryWave(&normal,u,values(mat.uv),mat.uv[3]);
+        capillaryWave(&normal,u,mat.emission,mat.eta);
+    }else if(mat.mode==WAVES&&mat.eta>0){
         V u=mul(p,1000),s=vec(u.x+13,0,u.z+52);
         float d=norm(s),t=mat.meniscus;
         float k=.056f*turnSin(.25f+.159154943f*(d*.41f-t*4.2f))/((1+.013f*d)*max(.0001f,d));
@@ -821,6 +1023,10 @@ static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
     float a=sat(dot(n,eye)),b=1-a;
     V r=madd(mul(eye,-1),n,2*a);
     float k=b*b*lerp(1,b,sat(mat.extra[3]-2));
+    if(mat.mode==PEARL){
+        if(mat.eta)include(&motion.now,x,y);
+        return droplet(a,r,alpha);
+    }
     V h=reflectedLab(r);
     if(f.power>0){
         float dotL=sat(dot(r,unit(sub(f.bulb,p))));
@@ -855,10 +1061,11 @@ static inline V glassPanel(int x,int y,float w,V normal,float *alpha,int full){
     if(mat.uv[1]>0)dewar(p,eye,&c,&opacity,&px,&py);
     if(mat.uv[1]<0)coldCup(p,&c,&opacity,&px,&py,mat.uv[0]*f.f*w);
     px+=scale*dot(bend,f.right);py-=scale*dot(bend,f.up);
+    if(mat.flags&MARIOTTE)mariotte(x,y,w,p,eye,&c,&opacity,&px,&py);
     if(mat.flags&ERLEN)flaskView(x,y,w,p,eye,&c,&opacity,&px,&py);
     V tinta=mul(c,255);
     if(cache&&(!water||p.y<.128f||p.y>.135f)){
-        *cache=(Window){pane.key,tinta,opacity,px,py};
+        *cache=(Window){token,tinta,opacity,px,py};
     }
     *alpha=1;
     return mix(rgb(sample(f.under,px,py)),tinta,opacity);
@@ -1437,6 +1644,8 @@ static inline int luma(U32 t){
     return ((t&255)+((t>>7)&510)+((t>>16)&255))>>2;
 }
 API(finish) void finish(U32 *out){
+    restoreLayer();
+    if(motion.clipped){f.x0=f.y0=0;f.x1=f.w;f.y1=f.h;}
     if(f.multi){
         const unsigned rb=0x00ff00ffu;
         for(int y=f.y0;y<f.y1;y++){
@@ -1473,6 +1682,7 @@ API(finish) void finish(U32 *out){
 // de las prácticas no necesita copiarlo ni reservar otra imagen.
 API(snapshot) void snapshot(U32 *out){
     f.under=(Img){out,f.w,f.h};
+    if(out==f.rgba)return;
     if(f.multi)finish(out);
     else for(int y=f.y0;y<f.y1;y++){
         int i=y*f.w+f.x0;
