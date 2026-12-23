@@ -1,0 +1,1 @@
+{"title": "Banco de Circuitos", "file": "_cir-banco.html", "lab": "circuitos", "labn": "Circuitos Eléctricos", "mods": ["phy.js", "emo_m2.js", "emo_apa.js", "emo_cab.js", "cir_base.js", "cir_sen.js", "cir_osc.js", "cir_gen.js", "cir_pla.js"], "aug": "Visualizar|corriente", "augsvg": "", "aria": "banco", "motor": 2}
