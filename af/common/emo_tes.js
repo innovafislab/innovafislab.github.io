@@ -30,15 +30,19 @@ function teslametro(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,dis,son,nu}
  // el valor se refresca unas tres veces por segundo
  let t0=0,pd=0,vl=null,rl=0;O.lee=(v,r)=>{vl=v;rl=r;const s=O.off?'off':teL(v,r);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now();if(now-t0<330){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl,rl))refresca()},335-(now-t0));return false}t0=now;clearTimeout(pd);pd=0;return L.set(s)};O.ya=()=>{t0=0};
  O.vista=()=>{const n=rumbo(mul(O.W,F),0,0,1),d=.196/(2*Math.tan(CAM.fov*DEG/2)),w=.250/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(mul(O.W,F),0,.0840,0),Math.max(d,w),Math.atan2(n.x,n.z),Math.max(.16,Math.asin(n.y)+.10)]};O.cen=()=>hacia(O.W,0,.11,0);return O}
-/* ----- sonda axial, en su soporte: base de tonel, varilla y nuez. Marco propio: el sensor está sobre el origen, a y de la mesa; la sonda sale hacia +x ----- */
-const SOX={l:.3000,m:.1000,st:.2620,h:.3050};
-const soVar=mat('#d0d3d5',.36,.90,{cloud:.14,scr:.08,dust:.03,id:'sov'}),soTub=mat('#aab0a9',.44,0,{grain:.000016,gs:.02,cloud:.25,scr:.25,id:'sot'});
-function sondaAx(k,y=.2280){const O=apa(k),B=O.B=new Cuerpo(O.g),{l,m,st,h}=SOX,H=(x,u=0)=>mul(MX(x,y,0),MX(0,0,0,0,0,-Math.PI/2),MX(0,u,0));
- B.add(lathe([[0,0],[.0024,0],[.0030,.0008],[.0030,l+.002],[0,l+.002]],.0003,22,{cell:.03}),soTub,H(-.0012)).add(cyl(.0012,-.00025,.0004,.0001,14),M.blk2,H(-.0012)).add(ring(.0030,.00312,.0120,.0132,.0001,24),M.blk2,H(0));
- B.add(lathe([[.0030,0],[.0044,0],[.0050,.0030],[.0062,.0120],[.0062,.0170],[.0030,.0170]],.0004,30,{cl:true}),M.nik,H(l-.0150));
- // mango gris de cuatro caras, afilado en las puntas, con su placa
- const g=deforma(rbox(m,.0230,.0230,.0040,.010,3),(x,v,w,a,b,c)=>{const u=Math.abs(x)/(m/2),k=1-.22*sst(.88,1,u);return [x,v*k,w*k,a,b,c]});B.add(g,M.gry,MX(l+m/2,y,0));
- for(const q of[0,1])rotulo(B,.0560,.0150,14,(x,W,H)=>{x.fillStyle='#eceeec';x.beginPath();x.rect(0,0,W,H);x.fill();x.strokeStyle='#8b9296';x.lineWidth=.2;x.strokeRect(.4,.4,W-.8,H-.8);x.fillStyle='#23282c';tx(x,'Sonda Hall axial',W/2,6.4,4.4,'center',700);tx(x,'máx. 2000 mT',W/2,11.8,3.5,'center',500)},'soa',mul(MX(l+m/2,y,0),MX(0,0,0,q?-Math.PI/2:0),MX(0,0,.01162)));
- B.add(lathe([[0,0],[.0062,0],[.0060,.0060],[.0044,.0200],[.0036,.0240],[0,.0240]],.0006,26),M.gry,H(l+m-.0010));O.cab=()=>O.sal({p:V3(l+m+.0225,y,0),d:V3(1,0,0),c:'s'});
- // soporte
- barrelBase(B,st,-NZD,Math.PI*.80);rodV(B,st,-NZD,.0195,h,.005,soVar);nuezD(B,mul(MX(st,y,-NZD),MX(0,0,0,0,-Math.PI/2)),.005,.003);B.done();return O}
+/* ----- sonda axial, en su soporte: tablero cuadrado azul, varilla galvanizada, nuez y pinza. Marco propio: el sensor está sobre el origen, a y de la mesa; la sonda sale hacia +x ----- */
+const SOX={l:.3000,m:.0960,h:.3150,zr:-.0720,L:.1800,g:.0200};
+const soVar=mat('#b4b8b6',.46,.70,{grain:.000030,gs:.016,cloud:.40,scr:.25,brush:1,id:'sov'}),soTub=mat('#8a5340',.36,.10,{grain:.000010,gs:.02,cloud:.25,scr:.20,dust:.03,id:'sot'}),soAzu=mat('#1f4c9a',.38,0,{grain:.000016,gs:.016,cloud:.20,scr:.42,id:'soa'}),soCan=mat('#cbc6ba',.55,0,{grain:.000030,gs:.018,cloud:.25,scr:.20,id:'soc'}),soMan=mat('#d5d3cb',.42,0,{grain:.000020,gs:.018,cloud:.2,scr:.2,id:'som'});
+function sondaAx(k,y=.2280){const O=apa(k),B=O.B=new Cuerpo(O.g),{l,m,h,zr,L,g}=SOX,H=(x,u=0)=>mul(MX(x,y,0),MX(0,0,0,0,0,-Math.PI/2),MX(0,u,0)),x1=l+.0480,xr=x1-NZD;
+ // tubo pardo, con el sensor en la punta; casquillo niquelado, mango y prensaestopas del cable
+ B.add(lathe([[0,0],[.0025,0],[.0030,.0006],[.0030,l+.002],[0,l+.002]],.0003,22,{cell:.03}),soTub,H(-.0012)).add(cyl(.0013,-.00025,.0004,.0001,14),M.blk2,H(-.0012));
+ B.add(lathe([[.0030,0],[.0042,0],[.0046,.0020],[.0062,.0060],[.0062,.0200],[.0030,.0200]],.0004,30,{cl:true,mod:KN(18,.03),r0:.006}),M.nik,H(l-.0180)).add(lathe([[0,0],[.0076,0],[.0084,.0010],[.0084,m-.0010],[.0076,m],[0,m]],.0008,34,{cell:.012}),soMan,H(l)).add(lathe([[0,0],[.0060,0],[.0058,.0060],[.0044,.0180],[.0036,.0230],[0,.0230]],.0006,26),M.gry,H(l+m-.0004));
+ rotulo(B,.0380,.0070,16,(x,W,H)=>{x.fillStyle='#2a2e32';tx(x,'Sonda Hall axial',W/2,3.4,3.3,'center',700);tx(x,'máx. 2000 mT',W/2,6.5,2.5,'center',600)},'soa',mul(MX(l+.0740,y,0),MX(0,0,0,-Math.PI*.28),MX(0,0,.00852)));O.cab=()=>O.sal({p:V3(l+m+.0215,y,0),d:V3(1,0,0),c:'s'});
+ // pinza de laboratorio, nuez y varilla
+ pinzaC(B,mul(MX(x1,y,0),new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(1,0,0),V3(0,-1,0))),.0084,-zr+.0420,.0050,true);nuezD(B,MX(xr,y,zr),.0058,.0050);
+ {const s=new THREE.Shape(),a=.0058;rrS(s,-a,-a,a,a,.0024);B.add(crease(new THREE.ExtrudeGeometry(s,{depth:h-.0240,steps:20,bevelEnabled:true,bevelThickness:.0016,bevelSize:.0012,bevelOffset:-.0012,bevelSegments:2,curveSegments:4}),40).rotateX(-Math.PI/2),soVar,MX(xr,.0240,zr))}
+ // tablero, con su cara azul, y brida con su tornillo de mariposa
+ B.add(rbox(L,g-.0032,L,.0012,.013,2),soCan,MX(xr,.0024+(g-.0032)/2,zr)).add(rbox(L-.0006,.0010,L-.0006,.0004,.012,1),soAzu,MX(xr,g-.0004,zr));for(const u of[-1,1])for(const v of[-1,1])B.add(cyl(.0080,0,.0030,.0008,20),M.gom,MX(xr+u*(L/2-.018),0,zr+v*(L/2-.018)));
+ B.add(lathe([[.0060,g],[.0190,g],[.0190,g+.0040],[.0182,g+.0050],[.0106,g+.0054],[.0100,g+.0066],[.0100,g+.0330],[.0092,g+.0340],[.0060,g+.0340]],.0007,44,{cl:true}),soMan,MX(xr,0,zr));for(let i=0;i<3;i++){const a=i*2*Math.PI/3+.6;tornC(B,MX(xr+.0146*Math.cos(a),g+.0050,zr+.0146*Math.sin(a)),.0022,'cruz',M.nik,a)}
+ {const q=mul(MX(xr,g+.0220,zr),MX(0,0,0,0,2.4),MX(0,0,0,0,0,-Math.PI/2));B.add(cyl(.0022,.0092,.0190,.0004,16),M.nik,q).add(rbox(.0060,.0090,.0160,.0016,.006,2),soAzu,mul(q,MX(0,.0225,0)))}
+ B.done();return O}
