@@ -20,7 +20,7 @@ const AFI=(()=>{const A={k:-1,n:COARSE?10:16,t:0,f:0,on:HQ};if(!HQ){A.pega=()=>{
  A.reset=now=>{A.k=0;A.f=0;A.t=now};
  A.pres=k=>{mP.uniforms.a.value=B.texture;mP.uniforms.b.value=R.texture;mP.uniforms.k.value=k;quad(mP)};
  const rt=t=>new THREE.WebGLRenderTarget(W,H,{type:t||THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),mide=()=>{R3.getDrawingBufferSize(Z);if(!R||W!==Z.x||H!==Z.y){W=Z.x;H=Z.y;for(const x of[B,R])if(x)x.dispose();B=rt(THREE.UnsignedByteType);R=rt()}};
- const mG=mk('gl_FragColor=vec4(texture2D(a,u).rgb,1.);');
+ const mG=mk('gl_FragColor=vec4(texture2D(a,u).rgb,1.);');A.programas=()=>[[mG,null],[mP,null],[mA,LM.v],[mG,LM.v]];
  // lleva al lienzo un recuadro {t: imagen, x, y, w, h}
  A.pega=r=>{mG.uniforms.a.value=r.t;R3.setViewport(r.x,r.y,r.w,r.h);quad(mG);R3.setViewport(0,0,box.clientWidth,box.clientHeight)};
  // toda la escena, siempre con toda la resolución

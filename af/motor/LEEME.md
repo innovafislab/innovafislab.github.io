@@ -52,6 +52,14 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - El panorama se lee en mapas cúbicos de 11 bits por color (`cubDe`): ni arcotangentes ni texturas de 16 bits.
 - La frecuencia de la tarjeta cambia tanto de un momento a otro que una medida suelta no dice nada: hay que intercalar la versión nueva con la de antes y quedarse con los mínimos.
 
+### Arranque (`pre.js`, `boot.js`)
+
+- La primera vez que se abre una práctica, el navegador traduce sus programas, uno por material: con ANGLE, de 100 a 400 ms cada uno. `pideProgramas` pide a la vez los de la primera imagen y espera sin bloquear la página; los demás, después, de uno en uno. De unos 3,5 s a 2 en el portátil.
+- El navegador guarda cada programa por su texto. Por eso lo que cambia de una práctica a otra (medidas del tablero, radio de un vaso) va en uniformes y no escrito en el programa: así, al pasar de una práctica a otra, dos tercios ya están traducidos. Dos materiales con el mismo texto comparten programa aunque tengan distinto `id`.
+- Una función larga llamada varias veces se copia entera cada vez: mejor un bucle con el número de vueltas en una variable (`PINTA` bajó de 700 ms a 120).
+- La imagen aparece (`#cv.ya`) cuando ya está calculada la luz de lo que no se mueve.
+- `af/t/programas.js` comprueba este camino; en la máquina de pruebas no existe la extensión y, sin eso, no se ejecutaría nunca.
+
 ### Vidrio fino, tubos y gotas
 
 En una pieza estrecha la superficie gira mucho dentro de un solo píxel, y si se mira un único punto salen motas y líneas a trozos que tiemblan. `glassMat` promedia el reflejo y el canto en cuatro puntos; el agua en tubos, los chorros y las gotas usan `PINTA`, que calcula el color entero en dos o cuatro puntos. No se ve en una captura con todo quieto, porque ahí la imagen ya está afinada: `af/t/vivo.js` saca las dos.

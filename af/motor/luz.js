@@ -2,7 +2,7 @@
 // Lo que no se mueve: para cada una de las más de cien direcciones de donde llega luz se dibuja el montaje visto desde ella (mapa de profundidad) y se suma, en cada vértice y en la mesa, la luz de esa dirección si nada la tapa. Se hace una vez y no depende de la cámara.
 // Lo que se mueve no entra en esa cuenta: la sombra que da y la luz que recibe se calculan en el mismo fotograma en que cambia de sitio, con unas pocas direcciones que resumen a todas (B.mueve). Así la sombra va siempre pegada a la pieza y no hay que rehacer nada al pararse.
 // Lo que se mueve se declara al final del montaje con movil(grupo, …); lo que no se declara pasa a móvil solo la primera vez que cambia de sitio. BAKE.request() hace falta únicamente si cambia de sitio algo de lo fijo (otra disposición del montaje).
-const VTW=1024,LM={},uL={tVA:{value:null},tTA:{value:null},uRoom:{value:1}};
+const VTW=1024,LM={},uL={tVA:{value:null},tTA:{value:null},uRoom:{value:1},uTq:{value:new THREE.Vector4(TBL.x0,TBL.z0,1/(TBL.x1-TBL.x0),1/(TBL.z1-TBL.z0))}};
 let NV=0;const BODIES=[]; // vértices numerados hasta ahora; piezas que reciben y dan sombra
 const BAKE=(()=>{const B={busy:false,want:false,done:0,k:0,per:COARSE?6:12,sucio:true,uk:1,O:[],Zs:[]};
  // direcciones: las del cielo del laboratorio (techo, paredes y las ventanas, que son la luz principal) y la luz que devuelve la mesa. d, hacia dónde está; c, luz; o, parte del cielo; t, abertura
@@ -110,6 +110,8 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
    if(At.ok&&q.c.distanceTo(At.c)+q.r<=At.r)return;if(!At.r){At.c.copy(q.c);At.r=q.r+.10}else{const d=q.c.distanceTo(At.c),r=Math.max(At.r,(d+q.r+At.r)/2)+.05;if(d>1e-6)At.c.addScaledVector(_v.copy(q.c).sub(At.c).normalize(),Math.min(d,r-At.r));At.r=r}fijo({c:At.c,r:At.r},B.Zs);At.ok=true});
   R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)};
  /* ---------- reparto del trabajo ---------- */
+ // lo que hay que pedir a la tarjeta antes de empezar (pre.js)
+ B.programas=()=>[zMat,pMat,sT.children[0].material,cMat,mMat,aMat,...[sO,sO2,sC,sV].map(s=>s.children[0].material)].map(m=>[m,LM.v]);
  B.init=()=>{const h=Math.ceil(NV/VTW),w=SCN.tres||(COARSE?640:832),tm=P=>{const u=Math.round(w*(P.k==='t'?1:.36)*P.A.length()/PLA[0].A.length());return [u,Math.max(8,Math.round(u*P.B.length()/P.A.length()))]};uVT.value.set(VTW,h);for(const k of['e','e2','s','v'])LM[k]=hf(VTW,h,THREE.NearestFilter);for(const P of PLA)for(const k of['e','2','s',''])LM[P.k+k]=hf(...tm(P),THREE.LinearFilter);uL.tVA.value=LM.v.texture;uL.tTA.value=LM.t.texture;uPA.tPA.value=LM.p.texture;B.request()};
  // anota dónde está cada cosa y, si lo fijo no está como la última vez, pide que se rehaga su luz
  B.request=()=>{SC.updateMatrixWorld(true);let c=!B.done;for(const b of BODIES){if(b.mov){if(!b.w)anota(b);continue}const m=b.g.matrixWorld.elements;let d=!b.w||seVe(b.g)!==b.vis;if(!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-b.w[i])>2e-6)d=true;if(d){c=true;anota(b)}}if(c)B.re=B.want=true;if(typeof invalidate==='function')invalidate()};

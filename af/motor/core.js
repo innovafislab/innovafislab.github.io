@@ -164,8 +164,8 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
 /* ================= bucle ================= */
 // La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
 // VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
-let LT=0,RUN=false,VQ=-1;
-function loop(now){frame=0;if(document.hidden)return;
+let LT=0,RUN=false,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
+function loop(now){frame=0;if(document.hidden||ESPERA_)return;
  const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;

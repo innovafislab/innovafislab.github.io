@@ -6,7 +6,7 @@ require('./base.js')({p:'_vis.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;c
  await p.mouse.click(...await P(.05,.176,.0));await w(300);ok('tocar el tubo abre la ventana',await ev(()=>__app.MED.on));
  const q=await ev(()=>{const r=document.querySelector('.tw .zi').getBoundingClientRect(),h=__app.V.px(200,-20),g=__app.V.geo();return {x:r.left+h[0],y:r.top+h[1],k:g.k}});await drag([q.x,q.y],[q.x+15*q.k,q.y]);s=await S();ok('regla arrastrada 15 mm',Math.abs(s.rx+5)<.6,s.rx);
  await p.locator('.seg').nth(1).click();await w(200);const c=await ev(()=>{const r=document.querySelector('.lup').getBoundingClientRect(),g=__app.VL.geo();return {x:r.left+r.width/2,y:r.top+r.height/2,k:g.k,n:document.querySelector('.lup').childElementCount}});await drag([c.x,c.y],[c.x-.3*c.k,c.y]);s=await S();ok('escala de la lupa arrastrada',s.md==='D'&&Math.abs(s.lx+.92)<.02,s.lx);
- await p.goBack();await w(300);ok('atrás cierra la ventana',await ev(()=>!__app.MED.on));const a=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',Math.abs(s.y-a.y)<.002&&s.V===a.V&&s.rx===a.rx,[s.y,s.V]);
+ await p.goBack();await w(300);ok('atrás cierra la ventana',await ev(()=>!__app.MED.on));const a=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',Math.abs(s.y-a.y)<.002&&s.V===a.V&&s.rx===a.rx,[s.y,s.V]);
  await p.mouse.click(...await P(.2204,.05,.074));await w(300);ok('tocar la probeta la pone a recoger',(await S()).st===1);
  await p.click('#augBtn');await w(100);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.st===0&&s.V===0&&Math.abs(s.y-.1535)<1e-3,s.y);
 });

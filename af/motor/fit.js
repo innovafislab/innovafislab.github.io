@@ -21,8 +21,10 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  for(const p of PA){const a=p.x*ca-p.z*sa,b=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(a/.007)+':'+Math.round(b/.007),o=cell.get(k);if(!o||g>o[2])cell.set(k,[a,b,g])}
  const n=cell.size,A=new Float64Array(n),B=new Float64Array(n),G=new Float64Array(n);let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9,i=0;for(const q of cell.values()){A[i]=q[0];B[i]=q[1];G[i]=q[2];i++;a0=Math.min(a0,q[0]);a1=Math.max(a1,q[0]);b0=Math.min(b0,q[1]);b1=Math.max(b1,q[1])}
  const K=Math.tan(CAM.fov*Math.PI/360),asp=W/H,kx=1/(K*asp*.97),kt=1/(K*.95),kb=1/(K*.97),Z=ZN.map(z=>({sx:z.sx,sy:z.sy,kx:1/(K*asp*z.ex),ky:1/(K*z.ey)})),nz=Z.length;
- // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla
- const need=(u,w)=>{let d=0;for(let i=0;i<n;i++){const a=A[i]-u,b=B[i]-w,g=G[i];let t=g+(a<0?-a:a)*kx;if(t>d)d=t;t=g+(b>0?b*kt:-b*kb);if(t>d)d=t;for(let k=0;k<nz;k++){const z=Z[k],ax=z.sx*a,by=z.sy*b;if(ax>0&&by>0){const tx=ax*z.kx,ty=by*z.ky;t=g+(tx<ty?tx:ty);if(t>d)d=t}}}return d};
+ // distancia mínima de la cámara para que todo quepa, mirando al punto (u, w) del plano de la pantalla. Es el máximo de lo que pide cada punto del montaje, y casi ninguno cuenta: de los cuatro lados basta el que más pide en cada uno; de cada zona reservada, los que no tienen otro que pida más a la vez a lo ancho y a lo alto (F)
+ let R=0,L=0,T=0,D=0;for(let i=0;i<n;i++){R=Math.max(R,G[i]+A[i]*kx);L=Math.max(L,G[i]-A[i]*kx);T=Math.max(T,G[i]+B[i]*kt);D=Math.max(D,G[i]-B[i]*kb)}
+ const F=Z.map(z=>{const Q=[];for(let i=0;i<n;i++)Q.push([G[i]+z.sx*A[i]*z.kx,G[i]+z.sy*B[i]*z.ky]);Q.sort((p,q)=>q[0]-p[0]||q[1]-p[1]);const P=[];let m=-1e9;for(const q of Q)if(q[1]>m){m=q[1];P.push(q)}return {P,x:z.sx*z.kx,y:z.sy*z.ky}});
+ const need=(u,w)=>{let d=Math.max(0,R-u*kx,L+u*kx,T-w*kt,D+w*kb);for(const f of F){const x=u*f.x,y=w*f.y;for(const p of f.P){const s=p[0]-x,t=p[1]-y,v=s<t?s:t;if(v>d)d=v}}return d};
  let bu=(a0+a1)/2,bw=(b0+b1)/2,bd=need(bu,bw),su=(a1-a0)/2,sw=(b1-b0)/2;
  for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?5:30;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.35:.08;sw*=pass?.35:.08}
  // con esa distancia, el montaje se centra en el hueco que queda libre

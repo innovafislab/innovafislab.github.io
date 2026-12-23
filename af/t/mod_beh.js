@@ -7,6 +7,6 @@ require('./base.js')({p:'_mod.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;c
  await rueda('la pantalla del generador',await P(-.04,.0655,.218),['f','a']);await rueda('el mando de la amplitud',await P(.0305,.0575,.229),['f','a']);
  const v=await P((await S()).x,.03,.045);await drag(v,[v[0]-25,v[1]]);s=await S();ok('arrastrar el vibrador',s.x<-.295,s.x);
  await p.locator('.mctl .mmbtn',{hasText:'Medir'}).click();await w(300);await sl(0,-300);await w(300);s=await S();ok('ventana: vibrador a 600 mm',Math.abs(s.x+.3)<1e-6,s.x);const q=await ev(()=>{const r=document.querySelector('.lw .zi').getBoundingClientRect(),h=__app.VL.px(300,-15),g=__app.VL.geo();return {x:r.left+h[0],y:r.top+h[1],k:g.k}});await drag([q.x,q.y],[q.x+12*q.k,q.y]);s=await S();ok('regla arrastrada 12 mm',Math.abs(s.rx+8)<1,s.rx);
- await p.goBack();await w(300);ok('atrás cierra la ventana',await ev(()=>!__app.MED.on));const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.f===g.f&&s.a===g.a&&s.x===g.x,s);
+ await p.goBack();await w(300);ok('atrás cierra la ventana',await ev(()=>!__app.MED.on));const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.f===g.f&&s.a===g.a&&s.x===g.x,s);
  await p.click('#augBtn');await w(400);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.a===70&&Math.abs(s.x+.282)<1e-9,s);
 });

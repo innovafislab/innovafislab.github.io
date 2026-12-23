@@ -7,6 +7,6 @@ require('./base.js')({p:'_den.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s,D
  a=await P(...await ev(()=>{const q=__app.JI[0].g.position;return [q.x,q.y+.0008,q.z]}));await drag(a,[a[0]+900,a[1]],12);await w(900);s=await S();ok('la mayor no pasa del cero',s.A===0,s.A);
  await sl(2,30);await w(13000);D=await dd();ok('termostato a 30: el líquido llega',Math.abs(D.T-30)<.7,D.T);const k=await ev(()=>{const v=__app.TKN.getWorldPosition(new THREE.Vector3());return __app.scrP(v)});await rueda('el mando del termostato',k,'P');
  await sg('Agua').click();await w(2400);s=await S();ok('cambia al agua',s.l===1&&(await ev(()=>__app.D.tr))===0);
- const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.l===1&&s.A===g.A&&Math.abs(s.B-g.B)<1e-9&&s.P===g.P,s);
+ const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.l===1&&s.A===g.A&&Math.abs(s.B-g.B)<1e-9&&s.P===g.P,s);
  await p.click('#augBtn');await w(200);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.l===0&&s.P===20&&s.A===12,s);
 });
