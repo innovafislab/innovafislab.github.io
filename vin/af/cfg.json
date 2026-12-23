@@ -254,7 +254,7 @@
   ]
  },
  "cua-pla": {
-  "file": "_cua-pla.html",
+  "file": "app-cua-planck.html",
   "h4": "Determinación de la constante de Planck",
   "name": "cua-planck",
   "lab": "cuantica",
