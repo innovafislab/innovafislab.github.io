@@ -187,6 +187,8 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <style>#cv{border-radius:11px}
 /* botón del sonido */
 .fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}
+/* entre una ventanita y otra se puede coger lo que hay detrás */
+.pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto}
 /* ventanitas de lectura: abajo en fila, o a la izquierda o a la derecha en columna */
 .pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}</style>
 <style>.side .pp{display:none}body[data-part="1"] .side .pp1,body[data-part="2"] .side .pp2,body[data-part="3"] .side .pp3{display:revert}
@@ -1406,7 +1408,7 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
  let ul='vfi';pon(ul);
  fitV0=()=>{const v=V0(),pm=PM(),C=pm?(TALL?o.movil||['vfi']:o.tumb||['vfi','viz']):o.port||L;let b=null,bp=false,bk=C[0];
   for(const p of pm?[false]:[false,true]){mcBox.classList.toggle('bt',p);for(const k of C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
-  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
+  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}
 /* ================= el sitio de cada cosa ================= */
 // Como en las fotos de la ficha: detrás, el banco con la termopila y la bombilla; a la izquierda, el amplificador; a la derecha, la fuente; en medio, los tres polímetros, y delante, la caja de conexiones.
@@ -1801,7 +1803,7 @@ function augHaz(){const G=AUGR.G=new THREE.Group();BAN.add(G);const mt=AUGR.m=ne
  const D_=[['P2','la',1],['L2','la',-1],['L1','la',1],['A1','la',-1],['P1','la',-1],['T1','te',-1],['T2','te',1]];AUGR.C={};for(const k of['S','T'])AUGR.C[k]=[0,1].map(p=>COR.grupo(CBC[k][p],D_));AUGR.ok=true}
 function augVe(on){AUGR.G.visible=on;for(const k of['S','T'])AUGR.C[k].forEach((g,p)=>g.visible=on&&(k==='T')===TALL&&p===S.p)}
 function augPaso(dt){if(!AUGR.ok)return;augVe(true);const q=Math.max(0,prad(D.T))/25,kr=Math.min(1,Math.sqrt(q)),tc=cl((D.T-600)/900,0,1),c=[1,.20+.52*tc,.07+.30*tc*tc],kt=Math.min(1,Math.pow(Math.max(0,D.vt)/4.5e-3,.4)),ki=Math.min(1,Math.sqrt(D.I/(S.p?4.5:.14)));AUGR.m.color.setRGB(...c);AUGR.m.opacity=.44*kr;AUGR.r.uniforms.uC.value.setRGB(...c);AUGR.r.uniforms.uA.value=.95*kr;
- AUGR.ph+=dt*2*Math.PI*.55;const u=COR.u;COR.pon('la',S.p?.85*ki*Math.cos(AUGR.ph):u.la.uP.value-ki*dt*1.5,ki<1e-3?0:.35+.6*ki);COR.pon('te',u.te.uP.value-kt*dt*.7,kt<.02?0:.2+.6*kt)}
+ AUGR.ph+=dt*2*Math.PI*.55;const u=COR.u;COR.pon('la',S.p?.85*ki*Math.cos(AUGR.ph):u.la.uP.value+ki*dt*1.5,ki<1e-3?0:.35+.6*ki);COR.pon('te',u.te.uP.value+kt*dt*.7,kt<.02?0:.2+.6*kt)}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;augVe(on);if(on)augPaso(0)}
 
 /* ================= panel ================= */
