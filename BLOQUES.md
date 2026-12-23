@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 1 | Acústica y Fluidos (`#fluidos`) y el motor común | `app-flu-*` | `af/common/`, `af/f/`, `af/t/` y las diez carpetas actuales |
 | Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | no usa el taller |
+| Termodinámica | Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 
 ## Bloques libres
 
@@ -13,7 +14,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 |---|---|---|
 | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
 | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
-| Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
 | Laboratorio de Física (`#fisica`) | `app-fis-*` | `af/fis-*`, `af/common/fis_*.js` |
@@ -35,3 +35,5 @@ Termodinámica: equivalente mecánico del calor, capacidad calorífica de los ga
 ## En marcha
 
 Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita al publicarla.
+
+Termodinámica: equivalente mecánico del calor (desde el 23 dic 2026).
