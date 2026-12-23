@@ -1,1 +1,47 @@
-<h2>Objetivo</h2><p>Provisional.</p>
+<h2>Objetivo</h2>
+<p>Comprobar que un circuito entrega la mayor potencia posible cuando la resistencia que se le conecta, <i>R</i><sub>e</sub>, es igual a su resistencia de Thévenin, <i>R</i><sub>th</sub>.</p>
+<h2>Fundamento</h2>
+<p>Visto desde los puntos A y B, un circuito con una fuente y varias resistencias equivale a una sola fuente de tensión <i>V</i><sub>th</sub> en serie con una sola resistencia <i>R</i><sub>th</sub>. Si entre A y B se conecta una resistencia <i>R</i><sub>e</sub>, por ella pasa la corriente</p>
+<div class="eq" data-tex="I=\dfrac{V_{\mathrm{th}}}{R_{\mathrm{th}}+R_e}" aria-label="I igual a V de Thévenin partido por la suma de R de Thévenin y R sub e"><i>I</i> = <i>V</i><sub>th</sub>/(<i>R</i><sub>th</sub> + <i>R</i><sub>e</sub>)</div>
+<p>y la potencia que recibe es</p>
+<div class="eq" data-tex="P_s=R_e\,I^2=\dfrac{R_e\,V_{\mathrm{th}}^2}{(R_{\mathrm{th}}+R_e)^2}" aria-label="P sub s igual a R sub e por I al cuadrado, igual a R sub e por V de Thévenin al cuadrado partido por el cuadrado de la suma de R de Thévenin y R sub e"><i>P</i><sub>s</sub> = <i>R</i><sub>e</sub>&thinsp;<i>I</i>² = <i>R</i><sub>e</sub>&thinsp;<i>V</i><sub>th</sub>²/(<i>R</i><sub>th</sub> + <i>R</i><sub>e</sub>)²</div>
+<p>Con una <i>R</i><sub>e</sub> muy pequeña pasa mucha corriente, pero entre A y B casi no hay tensión. Con una muy grande, la tensión es casi <i>V</i><sub>th</sub>, pero apenas pasa corriente. En los dos casos la potencia es pequeña, y el máximo queda en medio, cuando</p>
+<div class="eq" data-tex="R_e=R_{\mathrm{th}}" aria-label="R sub e igual a R de Thévenin"><i>R</i><sub>e</sub> = <i>R</i><sub>th</sub></div>
+<p>Si <i>R</i><sub>e</sub> se compara con <i>R</i><sub>th</sub>, la curva es la misma para cualquier circuito:</p>
+<div class="eq" data-tex="P_s=\dfrac{V_{\mathrm{th}}^2}{R_{\mathrm{th}}}\,\dfrac{x}{(1+x)^2}" aria-label="P sub s igual a V de Thévenin al cuadrado partido por R de Thévenin, por x partido por uno más x al cuadrado"><i>P</i><sub>s</sub> = (<i>V</i><sub>th</sub>²/<i>R</i><sub>th</sub>)&thinsp;<i>x</i>/(1 + <i>x</i>)²</div>
+<div class="eq" data-tex="x=\dfrac{R_e}{R_{\mathrm{th}}}" aria-label="x igual a R sub e partido por R de Thévenin"><i>x</i> = <i>R</i><sub>e</sub>/<i>R</i><sub>th</sub></div>
+<h2>Qué hacer</h2>
+<p>El circuito está montado y encendido. En la placa de inserción están la entrada de la fuente y las seis resistencias, como en el dibujo, y entre A y B, la caja de décadas, que hace de <i>R</i><sub>e</sub>. El polímetro naranja, en serie, mide la corriente <i>I</i> que entra en la caja. El azul, en paralelo con ella, mide la tensión <i>V</i><sub>AB</sub>.</p>
+<svg class="esq" viewBox="0 -5 372 156" role="img" aria-label="Esquema del montaje: la fuente y las seis resistencias, con el amperímetro en serie a la salida del punto A, y el voltímetro en paralelo con la resistencia R sub e, entre A y B">
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+<path d="M34 84 V56 M34 94 V128 H350 V108 M350 76 V56 H258 M232 56 H168 M34 56 V22 H76 M108 22 H148 V56 M34 56 H46 M78 56 H108 M140 56 H168 M92 56 V76 M92 108 V128 M148 56 V76 M148 108 V128 M182 56 V76 M182 108 V128 M302 56 V79 M302 105 V128"/>
+<path d="M22 84 H46"/><path d="M27 94 H41" stroke-width="4"/>
+<rect x="76" y="14" width="32" height="16"/><rect x="46" y="48" width="32" height="16"/><rect x="108" y="48" width="32" height="16"/>
+<rect x="84" y="76" width="16" height="32"/><rect x="140" y="76" width="16" height="32"/><rect x="174" y="76" width="16" height="32"/><rect x="342" y="76" width="16" height="32"/>
+<circle cx="245" cy="56" r="13"/><circle cx="302" cy="92" r="13"/>
+</g>
+<g fill="currentColor" stroke="none">
+<circle cx="214" cy="56" r="3"/><circle cx="214" cy="128" r="3"/><path d="M284 56 L274 51.600 V60.400 Z"/>
+<g font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic" font-size="14" text-anchor="middle">
+<text x="10" y="93">V<tspan font-size="9.500" dy="3">0</tspan></text><text x="92" y="7">R<tspan font-size="9.500" dy="3">4</tspan></text><text x="62" y="41">R<tspan font-size="9.500" dy="3">1</tspan></text><text x="124" y="41">R<tspan font-size="9.500" dy="3">3</tspan></text>
+<text x="72" y="96">R<tspan font-size="9.500" dy="3">2</tspan></text><text x="128" y="96">R<tspan font-size="9.500" dy="3">5</tspan></text><text x="203" y="96">R<tspan font-size="9.500" dy="3">6</tspan></text><text x="331" y="96">R<tspan font-size="9.500" dy="3">e</tspan></text><text x="279" y="44">I</text>
+</g>
+<g font-family="KaTeX_Main,'Times New Roman',serif" font-size="14" text-anchor="middle"><text x="245" y="61">A</text><text x="302" y="97">V</text><text x="214" y="46">A</text><text x="214" y="146">B</text></g>
+</g></svg>
+<p><b>El equivalente de Thévenin.</b> Pon la fuente entre 5 y 15&nbsp;V con «Fuente» y no la muevas en toda la práctica. Con «Abierto», las dos clavijas del borne rojo de la caja quedan fuera, no pasa corriente y el voltímetro mide <i>V</i><sub>th</sub>. Con «Corto», todos los interruptores de la caja están arriba, en FUERA; la caja une entonces A con B casi como un cable, y el amperímetro mide la corriente de cortocircuito, <i>I</i><sub>cc</sub>. Con las dos se obtiene la resistencia:</p>
+<div class="eq" data-tex="R_{\mathrm{th}}=\dfrac{V_{\mathrm{th}}}{I_{\mathrm{cc}}}" aria-label="R de Thévenin igual a V de Thévenin partido por I de cortocircuito"><i>R</i><sub>th</sub> = <i>V</i><sub>th</sub>/<i>I</i><sub>cc</sub></div>
+<p><b>La potencia.</b> Calcula en la tabla el valor de <i>x</i>&thinsp;<i>R</i><sub>th</sub> para las 21 <i>x</i> de la ficha, de 0,1 a 10. Pulsa «Carga» y pon cada uno en la caja, redondeado, con el deslizador <i>R</i><sub>e</sub> o con los interruptores: el que se baja, a DENTRO, suma el valor que tiene escrito encima. El botón «Caja» la acerca, y otro toque devuelve la vista. Anota en cada caso <i>R</i><sub>e</sub>, <i>V</i><sub>AB</sub> e <i>I</i>.</p>
+<p><b>El alcance.</b> Los botones <i>I</i> y <i>V</i><sub>AB</sub> acercan cada polímetro. Gira su selector hasta el alcance más pequeño en el que quepa la medida, que es el que da más cifras. Si no cabe, en la pantalla queda solo un 1 a la izquierda.</p>
+<p><b>Resultado.</b> Calcula la potencia de cada fila con la tensión y la corriente que has medido:</p>
+<div class="eq" data-tex="P_s=V_{AB}\,I" aria-label="P sub s igual a V sub A B por I"><i>P</i><sub>s</sub> = <i>V</i><sub>AB</sub>&thinsp;<i>I</i></div>
+<p>Represéntala frente a <i>R</i><sub>e</sub>, con el eje horizontal en escala logarítmica. Localiza el máximo, y compara la resistencia en la que está con la <i>R</i><sub>th</sub> que has medido.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>V</i><sub>th</sub> ± <i>ε</i> (V)</th><th><i>I</i><sub>cc</sub> ± <i>ε</i> (A)</th><th><i>R</i><sub>th</sub> ± <i>ε</i> (Ω)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<table><tr><th><i>x</i></th><th><i>x</i>&thinsp;<i>R</i><sub>th</sub> (Ω)</th><th><i>R</i><sub>e</sub> (Ω)</th><th><i>V</i><sub>AB</sub> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>P</i><sub>s</sub> ± <i>ε</i> (W)</th></tr><tr><td>0,1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0,125</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>0,158</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>La tensión y la corriente se leen en los polímetros, y su error es una unidad de la última cifra, que depende del alcance: 0,001&nbsp;V en el de 2&nbsp;V y 0,01&nbsp;V en el de 20&nbsp;V; 0,001&nbsp;mA en el de 2&nbsp;mA, 0,01&nbsp;mA en el de 20&nbsp;mA y 0,1&nbsp;mA en el de 200&nbsp;mA. En la tabla la corriente va en amperios.</p>
+<p>La resistencia <i>R</i><sub>e</sub> es la suma de los interruptores que están en DENTRO. Las resistencias de la caja son del 1&nbsp;%, y los contactos añaden 0,3&nbsp;Ω, que solo se notan en los valores más pequeños.</p>
+<p>El voltímetro tiene una resistencia de 10&nbsp;MΩ y el amperímetro, de 1&nbsp;Ω: ninguno de los dos cambia apenas lo que se mide.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato o sobre la placa para verlos de cerca, y otro para volver. El mando de la fuente y los selectores de los polímetros se giran arrastrándolos o tocando un número de su escala. Los interruptores de la caja cambian al tocarlos, y al tocar las dos clavijas del borne rojo, salen o entran. El altavoz quita o pone el sonido. El botón naranja enseña lo que no se ve: los agujeros de la placa que están unidos en cada punto del circuito; la corriente, que va más deprisa por donde pasa más, y el calor de las resistencias de la caja, que brillan más cuanta más potencia reciben.</p>
+<p class="note">Gemelo de la práctica: el valor real de cada resistencia cambia de un montaje a otro, dentro de su 5&nbsp;%, y por eso hay que volver a medir aquí <i>V</i><sub>th</sub> y <i>R</i><sub>th</sub> aunque ya se haya hecho la práctica de Thévenin · CC BY-NC-SA 4.0</p>
