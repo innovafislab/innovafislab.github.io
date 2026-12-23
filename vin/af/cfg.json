@@ -634,5 +634,27 @@
    142,
    2560
   ]
+ },
+ "met-adi": {
+  "file": "_met-adi.html",
+  "h4": "Coeficiente adiabático de los gases",
+  "name": "met-coef-adiabatico",
+  "lab": "meteo",
+  "view": [
+   -0.1,
+   0.32,
+   1.19,
+   0.012,
+   0.164,
+   0.0
+  ],
+  "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ],
+  "corner": "TL"
  }
 }
