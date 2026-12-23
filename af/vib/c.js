@@ -6,27 +6,29 @@ function newLab(){return {d:HIL.map(h=>h.d*(1+(rnd()-.5)*.012)),k:1+(rnd()-.5)*.
 let LAB=newLab();const SESV=1;
 // al abrir: constantán a 20 N, con las cuñas a 60 cm, ya vibrando
 const initState=()=>({h:0,T:20,x1:-.300,x2:.300,f:0,td:3,vd:2}); // td, vd: mandos de tiempo y de voltios del osciloscopio; hilo, tensión que marca el dinamómetro (N), posición de las cuñas (m), lo que enseña el contador (Hz)
-let S=initState();const N0=HI[0].n,D={A:0,t:0,ph:0,tp:9,n:0,T:20,y:new Float32Array(N0+1),am:new Float32Array(N0+1),p3:0,dir:1};
+let S=initState();const N0=HI[0].n,D={A:0,t:0,ph:0,tp:9,T:20,fe:1,cy:0,tc:0,y:new Float32Array(N0+1),am:new Float32Array(N0+1),p3:0,dir:1};
 const lon=()=>S.x2-S.x1;
 // frecuencia del modo fundamental, con la pequeña corrección por la rigidez del hilo en las cuñas
-function frec(){const h=S.h,d=LAB.d[h],T=S.T*LAB.k,mu=HIL[h].ro*Math.PI*d*d/4,l=lon(),I=Math.PI*d**4/64;return Math.sqrt(T/mu)/(2*l)*(1+.35*2/l*Math.sqrt(HIL[h].E*I/T))}
+function frec(t=S.T){const h=S.h,d=LAB.d[h],T=t*LAB.k,mu=HIL[h].ro*Math.PI*d*d/4,l=lon(),I=Math.PI*d**4/64;return Math.sqrt(T/mu)/(2*l)*(1+.35*2/l*Math.sqrt(HIL[h].E*I/T))}
+// la frecuencia a la que vibra en este momento: con la tensión y la longitud de ahora, y la pequeña diferencia de cada pulsación (D.fe). Si se gira la palomilla mientras vibra, cambia con ella
+const fvib=()=>frec(D.T)*D.fe;
 const bajo=()=>S.x1<=-XMN&&S.x2>=XMN,TAU=()=>1.5*LAB.z*Math.sqrt(lon()/.4);
-function pulsa(){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.22+rnd()*.12;D.tp=0;D.n=0;D.ph=0;D.fl=frec()*(1+(rnd()-.5)*.010);sig()}
+function pulsa(){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.22+rnd()*.12;D.tp=0;D.ph=0;D.fe=1+(rnd()-.5)*.010;D.cy=D.tc=0;sig()}
 function paso(dt){if(dt<=0)return true;let mv=false;const l=AUGON&&!WIN;const v=l?dt*.012:dt;if(D.A>0){D.A*=Math.exp(-v/TAU());D.p3*=Math.exp(-v/.35);if(D.A<5e-5)D.A=0;mv=true}
- // el contador abre su puerta un segundo; mientras la señal sea suficiente, renueva la lectura
- if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);if(k>k0&&k>=1){const ok=bajo()&&(l||D.A>.00035);if(ok){S.f=Math.round(D.fl*(1+.0016*Math.exp(-k))+(rnd()-.5)*.8)}else D.tp=9}mv=true;if(!bajo())S.f=0}
+ // el contador abre su puerta un segundo y cuenta las vibraciones que pasan (D.cy, en D.tc segundos); mientras la señal sea suficiente, renueva la lectura
+ if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);D.cy+=fvib()*(1+.0016*Math.exp(-k))*dt;D.tc+=dt;if(k>k0&&k>=0){const ok=bajo()&&(l||D.A>.00035);if(k>=1){if(ok)S.f=Math.round(D.cy/D.tc+(rnd()-.5)*.8);else D.tp=9}D.cy=D.tc=0}mv=true;if(!bajo())S.f=0}
  if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.2}mv=true}
- const dT=S.T-D.T;if(dT){D.T+=cl(dT,-dt*30,dt*30);mv=true}D.t+=dt;wSync();return mv}
+ const dT=S.T-D.T;if(dT){const T0=D.T;D.T+=cl(dT,-dt*30,dt*30);D.A*=Math.pow(T0/D.T,.25);mv=true}D.t+=dt;wSync();return mv}
 const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1);
 DYT.position.y=YE;const XD=()=>XF+DR.g+D.T*.001; // de dónde cuelga el dinamómetro: el tensor tira de él y la varilla del indicador sale lo que se estira el muelle
 function wSync(){const x=D.T*.001,X=XD();DYN.g.position.x=X;DYN.set(x);SED.position.set(X+.0020,YE,0);LZ.position.set(X+.0008,YE,0);{const a=XT-.0060-SED.position.x,b=.0036;SED.scale.x=Math.hypot(a,b);SED.rotation.z=Math.atan2(b,a)}EJE.rotation.z=-x/.0036;PAL.rotation.y=x/.0036*18+.5;
  CUN[0].g.position.x=S.x1;CUN[1].g.position.x=S.x2;HI.forEach((c,i)=>{const on=i===S.h;c.G.visible=HS[i][0].G.visible=on;if(!on)return;HS[i][0].pon(XG+.0050,S.x1,0,lin1(YE-YC,0,YL));HS[i][1].pon(S.x2,XF-.0036,0,lin1(0,YE-YC,YL));if(AUGON&&!WIN){for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.y[j]=D.A*Math.sin(u)*Math.cos(D.ph)-D.A*D.p3*Math.sin(3*u)*Math.cos(3*D.ph)}c.ins(S.x1,S.x2,0,D.y)}else{for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.am[j]=D.A*(Math.abs(Math.sin(u))+D.p3*Math.abs(Math.sin(3*u))*.6)}c.env(S.x1,S.x2,0,D.am)}});
  MAN.material.uniforms.uA.value=bajo()?D.A*1000:0;DSC.set((S.f/1000).toFixed(3));osciSync()}
-function osciSync(){const u=-S.x1/lon()*Math.PI,l=AUGON&&!WIN,A=bajo()?D.A:0;OSC.pon(S.td,S.vd);OSC.D.set([(Math.round(A/3e-5)*3e-5).toFixed(5),D.p3.toFixed(2),(D.fl||frec()).toFixed(1),S.td,S.vd,Math.sin(u).toFixed(3),Math.sin(3*u).toFixed(3),l?D.ph.toFixed(3):-1].join('|'));const t=tdTxt(S.td)+'/div';if(CAPO.lastChild.textContent!==t)CAPO.lastChild.textContent=t}
+function osciSync(){const u=-S.x1/lon()*Math.PI,l=AUGON&&!WIN,A=bajo()?D.A:0;OSC.pon(S.td,S.vd);OSC.D.set([(Math.round(A/3e-5)*3e-5).toFixed(5),D.p3.toFixed(2),fvib().toFixed(1),S.td,S.vd,Math.sin(u).toFixed(3),Math.sin(3*u).toFixed(3),l?D.ph.toFixed(3):-1].join('|'));const t=tdTxt(S.td)+'/div';if(CAPO.lastChild.textContent!==t)CAPO.lastChild.textContent=t}
 const CAPO=document.createElement('figcaption');CAPO.innerHTML='<span class="lg">Osciloscopio, </span><span></span>';
 function setO(k,v){v=cl(v,0,k==='td'?15:9);if(v===S[k])return;S[k]=v;wSync();sig()}
 const sig=()=>{mcSync();invalidate()};
-function setT(v){v=cl(Math.round(v*10)/10,TMN,TMX2);if(v===S.T)return;S.T=v;D.A*=.5;sig()}
+function setT(v){v=cl(Math.round(v*10)/10,TMN,TMX2);if(v===S.T)return;S.T=v;sig()}
 function setL(v){v=cl(v,LMN,LMX);const c=0;S.x1=c-v/2;S.x2=c+v/2;D.A=Math.min(D.A,.0004);sig()}
 function setX(i,v){if(i)v=cl(v,Math.max(XMN,S.x1+LMN),XMX);else v=cl(v,-XMX,Math.min(-XMN,S.x2-LMN));if(v===(i?S.x2:S.x1))return;if(i)S.x2=v;else S.x1=v;D.A=Math.min(D.A,.0004);sig()}
 function hilo(h){if(h===S.h)return;S.h=h;D.A=0;S.f=0;D.tp=9;sig()}

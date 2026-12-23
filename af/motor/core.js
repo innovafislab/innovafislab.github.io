@@ -25,7 +25,7 @@ function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;cons
 let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;relayout()}}if(!touched&&CAM.aspect)camReset()}).observe(box);
 // en pantallas estrechas, abajo a la derecha el panel de mandos taparía las ventanas de lectura: ahí no vale
 function pisa(){const a=mcBox.getBoundingClientRect();return PINS.some(p=>{if(!p.el.offsetParent)return false;const b=p.el.getBoundingClientRect();return b.right+6>a.left&&b.left<a.right&&b.bottom>a.top&&b.top<a.bottom})}
-function relayout(){layout();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=null;if(BAKE.done)BAKE.request();invalidate()}
+function relayout(){layout();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=null;if(BAKE.done){BAKE.request();BAKE.nuevo=false}invalidate()}
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=cl(TG.x,-1.8,1.8);TG.y=cl(TG.y,-1,1.6);TG.z=cl(TG.z,-1.6,1.4);invalidate(true)}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
@@ -168,9 +168,9 @@ let LT=0,RUN=false,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre
 function loop(now){frame=0;if(document.hidden||ESPERA_)return;
  const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
- const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
- if(dirty){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}
- if(AFI.on&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
+ const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
+ if(dirty&&!BAKE.nuevo){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}
+ if(AFI.on&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
  if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=false}else invalidate()});

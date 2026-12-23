@@ -6,6 +6,6 @@ function sonar(dt){const l=AUGON,f=S.t?[fA()*D.fj,fB()*D.fj]:[base(),0];c2*=Math
  tDi.set(l?[null,null,null]:[[f[0],.23*amp(D.a)*(S.t?.62:1)],S.t?[f[1],.15*amp(D.b)]:null,[f[0]*6.27,.032*c2*Math.max(amp(D.a),amp(D.b))]]);
  const m=D.seg.length?(D.seg[0].fin?2:1):0,a=cam('mz',m);if(a&&!m&&a[0]===2)SON.golpe('madera',{v:.16,r:1.2,pos:()=>MAZ.position});
  // el diapasón que se quita entra en su taladro y el nuevo, en el soporte
- const k=D.mv>.31?1:D.mv>0?2:0,b=cam('mv',k);if(b){if(k===2)SON.golpe('madera',{v:.24,r:1.05,pos:pBs(D.oi)});else if(!k&&b[0])SON.golpe('metal',{v:.16,r:.8,pos:pDi})}
+ if(cam('eb',D.eb[1]))SON.golpe('madera',{v:.24,r:1.05,pos:pBs(D.eb[0])});if(cam('es',D.es))SON.golpe('metal',{v:.16,r:.8,pos:pDi});
  sPe.pon(S.t?S.w*LAB.La:0,dt);sCa.pon(MED.on?S.q:0,dt);{const o=MED.on&&S.q<=bmm()+1e-6;if(cam('cl',o)&&o)SON.golpe('metal',{v:.10,r:1.25,pos:pDi})}
  if(cam('rec',!!D.rec)&&D.rec)SON.golpe('clic',{v:.16,r:.85,pos:()=>LPT.position})}

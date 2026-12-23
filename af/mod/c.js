@@ -1,6 +1,6 @@
 
 /* ================= estado y física ================= */
-const G=9.8,MAS=.0200,XVN=-.300,XV1=-.330,XV2=-.240,FMN=1,FMX=120; // masa que cuelga (kg), recorrido del vibrador (m) y de la frecuencia (Hz)
+const G=9.8,MAS=.0200,XV1=-.330,XV2=-.240,FMN=1,FMX=120; // masa que cuelga (kg), recorrido del vibrador (m) y de la frecuencia (Hz)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: densidad lineal de la cuerda (kg/m), rozamiento de la polea y anchura de las resonancias (Hz)
 function newLab(){return {mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.46+rnd()*.10}}
 let LAB=newLab();const SESV=1;
@@ -13,7 +13,7 @@ function amp(f){const L=XP-S.x,k=2*Math.PI*f/cel(),d=LAB.w/(2*f),a0=S.a/100*.001
 let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else{D.A.set(AT);m=0;for(const v of AT)if(v>m)m=v}D.mx=m;const dx=S.x-D.x;if(dx){D.x+=cl(dx,-dt*.25,dt*.25);mv=true}
  D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv}
-function wSync(){const x0=D.x,sh=x0-XVN;VIB.position.x=x0;for(const {q,p,b,w} of CBW)if(q.userData.sh!==sh){for(let i=0;i<w.length;i++)p.array[3*i]=b[3*i]+w[i]*sh;p.needsUpdate=true;q.userData.sh=sh;CBL.deforma(q)}
+function wSync(){const x0=D.x;VIB.position.x=x0;cables(x0);
  if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A,GAR);EJE.position.y=0;COL.pon(0,0,0)}
  DSG.set(S.f.toFixed(1).replace('.',',')+'|'+S.dg);KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0018:0)}
 const sig=()=>{mcSync();invalidate()};

@@ -45,6 +45,9 @@ const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.00
 // puntos de un cable que va de una clavija a otra tendido en la mesa: sale recto de las dos y la curva es suave. p, q: puntos de salida; d, e: hacia dónde sale en cada uno; k: lo que se abre la curva; r: altura en la mesa; h: metros que tarda en bajar
 const tendido=(p,d,q,e,k,r=.002,h=.026)=>{const f=k??p.distanceTo(q)*.42+.016,a=p.clone().addScaledVector(d,f),b=q.clone().addScaledVector(e,f),C=new THREE.CubicBezierCurve3(p,a,b,q),L=C.getLength(),n=Math.max(10,Math.round(L/.010)),o=[],S=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};for(let i=0;i<=n;i++){const u=i/n,c=C.getPointAt(u),y=r+(p.y-r)*(1-S(u*L/h))+(q.y-r)*(1-S((1-u)*L/h));o.push([c.x,y,c.z])}return o};
 
+// recorrido suave por unos puntos, a velocidad constante (u, de 0 a 1): para llevar una pieza de un sitio a otro sin que atraviese nada
+const ruta=(P,u)=>new THREE.CatmullRomCurve3(P,false,'centripetal').getPointAt(Math.min(1,Math.max(0,u)));
+
 /* ================= cronómetro de mano ================= */
 // 64 × 72 × 18 mm, con pantalla de cristal líquido; apoyado en la mesa, con la pantalla hacia arriba
 const lcdInk='#1a2320',lcdOff='rgba(26,35,32,.055)';

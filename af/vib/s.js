@@ -4,7 +4,7 @@ const NA=11,pHi=V3(0,YC,0),pPa=V3(XT-.010,YE,.01),pOs=V3(-.190,.12,-.18),pDi=()=
 let gA=[],A0=0,pP=9,vT=0;
 function sonar(dt){const h=S.h,d=LAB.d[h],T=Math.max(1,D.T*LAB.k),l=lon(),lenta=AUGON&&!WIN;
  if(D.tp<pP-1e-9&&D.A>0){A0=D.A;const p=.5+(Math.random()-.5)*.05;gA=[];for(let n=1;n<=NA;n++)gA.push(Math.abs(Math.sin(n*Math.PI*p))/Math.pow(n,.85));if(!lenta)SON.golpe('dedo',{v:.20,pos:pHi})}pP=D.tp;
- const on=!lenta&&D.A>1e-4&&A0>0,B=Math.PI**3*HIL[h].E*d**4/(64*T*l*l),fd=(D.fl||frec())/frec(),f1=frec()*Math.sqrt(D.T/S.T)*fd,q=[];
+ const on=!lenta&&D.A>1e-4&&A0>0,B=Math.PI**3*HIL[h].E*d**4/(64*T*l*l),f1=fvib(),q=[];
  for(let n=1;n<=NA;n++)q.push(on?[n*f1*Math.sqrt((1+B*n*n)/(1+B)),.085*gA[n-1]*Math.pow(Math.min(1,D.A/A0),1+.16*(n*n-1)/(1+.05*n*n))*Math.min(1,A0/.008)]:null);tHi.set(q);
  // la palomilla chirría un poco y da un chasquido cada media vuelta
  sPa.pon(D.T,dt);const g=Math.floor(PAL.rotation.y/Math.PI);if(cam('pal',g))SON.golpe('metal',{v:.05,r:.7,az:.2,pos:pPa});

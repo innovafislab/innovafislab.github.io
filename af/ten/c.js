@@ -24,7 +24,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.004)),h=
  if(D.col>0){D.col=Math.max(0,D.col-dt/.11);mv=true}if(D.rip>.01){D.rip*=Math.exp(-dt*2.1);mv=true}else D.rip=0;if(Math.abs(D.v)>1.5e-5)mv=true;D.t+=dt;wSync();return mv}
 const P3=V3(),TPT=()=>V3(0,CY+D.y-.0024,0);
 function wSync(){const t=D.t%1000,za=ZA+D.y;BRZ.rotation.z=Math.asin(-D.y/CX);RUE.rotation.z=-S.F*GRA;ANL.position.y=za;const nu=V3(0,za+HAN+YNU,0);for(let i=0;i<3;i++){const a=i*2.094+.5;pon(HLS[i],V3(RAN*Math.cos(a),za+HAN-.0004,RAN*Math.sin(a)),nu)}pon(HLS[3],nu,TPT());
- AGU.u.uHl.value=D.H;AGU.u.uRp.value.set(.0009*D.rip,t*30,0,0);const s=S.w?D.s:(D.cs||0)*D.col*D.col;FIL.visible=s>.00025;FIL.u.uF.value.set(D.H-.00015,s+.00015,LAB.D/2000,.0011+.0006*Math.min(1,s/SM));if(!S.w)FIL.u.uF.value.w=.0011;
+ AGU.u.uHl.value=D.H;uOc.value[2].set(0,0,LAB.D/2000+.00028,za+HAN);uOl.value[2]=za;AGU.u.uRp.value.set(.0009*D.rip,t*30,0,0);const s=S.w?D.s:(D.cs||0)*D.col*D.col;FIL.visible=s>.00025;FIL.u.uF.value.set(D.H-.00015,s+.00015,LAB.D/2000,.0011+.0006*Math.min(1,s/SM));if(!S.w)FIL.u.uF.value.w=.0011;
  const x=-D.V*1e-6/JAR;EMB.position.x=x-.0004;JAG.visible=D.V>.15;JAG.scale.x=Math.max(1e-4,-x);TER.set(S.T);PKN.rotation.z=-(-135+270*S.P/PMT)*Math.PI/180;LED.material.color.copy(lin(S.P>0?'#ff5a3a':'#3a1512'));if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setV(v){v=cl(v,0,VMX);if(v===S.V)return;S.V=v;sig()}

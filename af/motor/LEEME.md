@@ -20,6 +20,7 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - Lo que no se mueve lleva la luz calculada de antemano, con más de cien direcciones. Lo declarado con `movil` se ilumina y da sombra en el mismo fotograma: no queda ninguna sombra atrás.
 - Si algo se mueve y no se ha declarado, su sombra se queda donde estaba. `node af/t/mov1.js <práctica>` lo encuentra.
 - `node af/t/luz2.js` compara la luz al vuelo con la calculada entera.
+- Si al cambiar de parte salen a la mesa piezas que aún no tienen luz (los dos diapasones grandes), se verían negras un momento. `BAKE.request()` lo detecta (`BAKE.nuevo`) y `core.js` deja la imagen anterior hasta que la luz está: de 50 a 200 ms en el portátil. Las prácticas con su propio bucle tienen que mirarlo ellas.
 
 ## La sala (`env.js`, `eng.js`)
 
@@ -33,6 +34,7 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve. `crease` funde las esquinas que coinciden: cada vértice de más se ilumina y se dibuja en cada fotograma.
 - `invalidate(true)`: solo se ha movido la cámara. Entonces no se llama a `paso` ni se rehacen los recuadros. `invalidate()`: ha cambiado algo de la mesa.
 - Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno. Al pararse, todos, y al doble de tamaño.
+- El grano y la viñeta se ponen en el último dibujo (`foto.js`), no en una capa de la página encima del lienzo: los recuadros salen sin grano y el navegador compone una capa menos. Las prácticas con su propia `AFI.vista` conservan la capa (`capaFoto`).
 - En el portátil de Rubén (Intel UHD 620, 1800 × 960 puntos), con algo en marcha: de 19 a 21 ms por fotograma con la versión de la tarde, a 12 o 13.
 
 ### El programa de cada pieza (`som.js`)
@@ -91,7 +93,14 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 ## Vidrio y agua (`wet.js`, `vas.js`)
 
 - La ventana se refleja sin tapar lo que hay dentro (`sua`).
-- Lo que está dentro del agua se declara (`ob`, `obW`) para verlo desplazado por la refracción: ejemplo, el termómetro de `af/ten`.
+- Lo que está dentro del agua se declara (`ob`, `obW`) para verlo desplazado por la refracción: ejemplo, el termómetro y el anillo de `af/ten`. **Todo lo opaco que se pueda sumergir hay que declararlo**: sin eso, desaparece bajo el agua o sale encogido en otro sitio. Con `obL`, `uOl` da la altura de abajo de cada pieza (el anillo no llega al fondo).
+
+## Lo que va de un sitio a otro
+
+- `ruta(puntos,u)`: recorrido suave a velocidad constante. Una pieza metida en un taladro o colgada de un gancho sale primero en la dirección en la que está libre, y entra igual.
+- Que cada pieza tenga su propio avance (`D.q` en `af/ond`) y no un reloj común: si se elige otra a mitad de camino, sigue desde donde está y nada salta.
+- Un cable que va de una pieza que se mueve a otra que no: calcular su trazado entero para varias posiciones y pasar de una a otra (`cables` en `af/mod`). Estirar sus vértices en una sola dirección acaba en un pellizco.
+- Lo que depende de algo que se puede cambiar a mitad (la tensión de un hilo que vibra) se calcula en cada paso, no al empezar.
 
 ## Pruebas
 
@@ -99,5 +108,10 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.
 - `node af/t/<práctica>_beh.js`: se comporta como debe.
 - `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja y `__frz` congela la física.
+- `node af/t/tra.js <página> "A.diap(5)" /tmp/x az el dist x y z t0 dt n`: fotogramas de un movimiento. `vista.js`, lo mismo con un estado y varios puntos de vista; `hoja.py /tmp/x 3 640` los junta.
+- `node af/t/mat.js <práctica…>`: cada estado (también los extremos) desde cinco lados. Un anillo que desaparecía bajo el agua solo se veía con la jeringuilla vacía y desde arriba.
+- `node af/t/cab.js <práctica…>`: cables que se atraviesan entre sí o a sí mismos.
+- `vivo.js` y `vivo.py`, la imagen en movimiento frente a la afinada; `recuadros.js`, los recuadros a su tamaño; `tiembla.js`, qué cambia de un fotograma al siguiente; `encuadre.js`, la vista de partida en varios tamaños; `programas.js`, el arranque.
+- Para comprobar un movimiento entero con `corre.sh`, añadir de momento a `estados` un estado cada 70 ms.
 - `node af/t/fin.js <práctica…>`: lleva cada proceso hasta el final (el depósito se vacía y el chorro se acaba, el vaso se llena y rebosa, el motor se para) y comprueba que todo queda como debe. `F=1` guarda imágenes en `/tmp/fin`.
 - `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.

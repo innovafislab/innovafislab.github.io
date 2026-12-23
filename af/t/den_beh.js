@@ -6,7 +6,7 @@ require('./base.js')({p:'_den.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s,D
  a=await P(...await pj(1));await drag(a,[a[0]+px[0]*.5,a[1]+px[1]*.5],12);await w(700);const b0=s.B;s=await S();ok('arrastrar la pesa menor',Math.abs(s.B-b0-.05)<.006,[b0,s.B]);
  a=await P(...await ev(()=>{const q=__app.JI[0].g.position;return [q.x,q.y+.0008,q.z]}));await drag(a,[a[0]+900,a[1]],12);await w(900);s=await S();ok('la mayor no pasa del cero',s.A===0,s.A);
  await sl(2,30);await w(13000);D=await dd();ok('termostato a 30: el líquido llega',Math.abs(D.T-30)<.7,D.T);const k=await ev(()=>{const v=__app.TKN.getWorldPosition(new THREE.Vector3());return __app.scrP(v)});await rueda('el mando del termostato',k,'P');
- await sg('Agua').click();await w(2400);s=await S();ok('cambia al agua',s.l===1&&(await ev(()=>__app.D.tr))===0);
+ await sg('Agua').click();await w(350);const e0=await ev(()=>__app.D.e);await w(3600);s=await S();D=await dd();ok('cambia al agua: el tubo se vacía, el flotador se queda sin empuje, y se llena',s.l===1&&e0<.9&&(await ev(()=>__app.D.f===1&&__app.D.lq===1&&__app.D.e===1)),e0);await sg('Glicerol').click();await w(250);await sg('Agua').click();await w(2600);ok('si se cambia a medias, acaba con el último elegido',await ev(()=>__app.D.f===1&&__app.D.lq===1&&__app.S().l===1));
  const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.l===1&&s.A===g.A&&Math.abs(s.B-g.B)<1e-9&&s.P===g.P,s);
  await p.click('#augBtn');await w(200);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.l===0&&s.P===20&&s.A===12,s);
 });

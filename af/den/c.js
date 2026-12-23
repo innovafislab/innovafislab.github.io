@@ -9,19 +9,19 @@ let LAB=newLab();const SESV=1;
 const LQN=['Glicerol','Agua'],ro=(l,T)=>(l?roA(T):roG(T)*LAB.g)*LAB.f;
 // al abrir: glicerol a 20 °C, casi equilibrado: falta mover un poco la pesa menor
 const initState=()=>({l:0,P:20,T:20,Tb:20,A:12,B:Math.floor((ro(0,20)-1.2)*1000)/1000-.001}); // líquido, termostato (°C), temperatura del líquido y del baño, pesa mayor (décimas de g/cm³) y pesa menor (g/cm³)
-let S=initState();const D={th:0,v:0,t:0,tr:0,ol:0,a:12,b:S.B};let DRG=-1; // a y b: por dónde van las pesas; DRG: la que se está arrastrando
+let S=initState();const D={th:0,v:0,t:0,lq:0,f:1,e:1,a:12,b:S.B};let DRG=-1; // lq y f: líquido que hay en el tubo y hasta dónde lo llena; e: parte del flotador que está dentro del líquido; a y b: por dónde van las pesas; DRG: la que se está arrastrando
 const lec=()=>S.A/10+S.B; // lo que marcan las dos pesas (g/cm³)
 function paso(dt){if(dt<=0)return true;let mv=false;const n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;
  {const d=S.P-S.Tb,k=d>0?Math.min(1.8,.05+d*.6):-Math.min(1.2,.04-d*.3);if(Math.abs(d)>.002){S.Tb+=Math.abs(k*dt)>Math.abs(d)?d:k*dt;mv=true}else S.Tb=S.P;const e=S.Tb-S.T;if(Math.abs(e)>.004){S.T+=e*(1-Math.exp(-dt/2.2));mv=true}}
- if(D.tr){D.tr+=dt/1.6;mv=true;if(D.tr>=1)D.tr=0}
+ // al cambiar de líquido, el tubo se vacía y se llena del otro. Sin líquido no hay empuje, y el flotador cae hasta su tope
+ if(D.lq!==S.l){D.f=Math.max(0,D.f-dt/.65);if(!D.f)D.lq=S.l;mv=true}else if(D.f<1){D.f=Math.min(1,D.f+dt/.65);mv=true}D.e=cl((TY0+.0024+D.f*(YL-TY0-.0024)-FLO.position.y+FHH)/(2*FHH),0,1);
  // las pesas corren hasta su sitio
  {const e=S.A-D.a,f=S.B-D.b;if(DRG!==0&&e){D.a+=Math.abs(e)<.02?e:e*(1-Math.exp(-dt*(D.a>14&&D.a<16?30:9)));mv=true}if(DRG!==1&&f){D.b+=Math.abs(f)<.00001?f:f*(1-Math.exp(-dt*11));mv=true}}
- const l=D.tr&&D.tr<.5?D.ol:S.l,dr=ro(l,S.T)-(D.a/10+D.b),eq=cl(-dr*SEN,-TOP,TOP),om=l?4.6:3.6,z=l?.22:.85;for(let i=0;i<n;i++){D.v+=(-om*om*(D.th-eq)-2*z*om*D.v)*h;D.th+=D.v*h;if(D.th>TOP){D.th=TOP;D.v*=-.2}if(D.th<-TOP){D.th=-TOP;D.v*=-.2}}
+ const l=D.lq,dr=ro(l,S.T)*D.e-(D.a/10+D.b),eq=cl(-dr*SEN,-TOP,TOP),om=l?4.6:3.6,z=.08+(l?.14:.77)*D.e;for(let i=0;i<n;i++){D.v+=(-om*om*(D.th-eq)-2*z*om*D.v)*h;D.th+=D.v*h;if(D.th>TOP){D.th=TOP;D.v*=-.2}if(D.th<-TOP){D.th=-TOP;D.v*=-.2}}
  if(Math.abs(D.v)>2e-5||Math.abs(D.th-eq)>4e-5)mv=true;D.t+=dt;wSync();return mv||S.P>21} // con el termostato en marcha, la bomba mueve el agua
 const enBra=(x,y,z=0)=>V3(x,y,z).applyMatrix4(BRA.matrixWorld);
-function wSync(){const t=D.t%1000;BRA.rotation.z=D.th;BRA.updateMatrixWorld(true);const hk=enBra(-HKD,-.0236),s=D.tr,yF=.0620,hw=PY-.0236-yF-FHH-.0052;
- // al cambiar de líquido, el tubo se vacía y se llena del otro
- FLO.position.set(hk.x,hk.y-hw-FHH-.0052,0);const ye=FLO.position.y+FHH+.0060;HIL.position.set(hk.x,ye,0);HIL.scale.y=hk.y-ye;const l=s&&s<.5?D.ol:S.l,f=s?cl(Math.abs(s-.5)*4-.1,0,1):1;LIQ.scale.y=Math.max(.001,f);LIQ.position.y=(1-Math.max(.001,f))*(TY0+.0024);LIC.value.set(l?'#a9d8f0':'#dcc68c');LIA.value=l?.20:.30;
+function wSync(){const t=D.t%1000;BRA.rotation.z=D.th;BRA.updateMatrixWorld(true);const hk=enBra(-HKD,-.0236),yF=.0620,hw=PY-.0236-yF-FHH-.0052;
+ FLO.position.set(hk.x,hk.y-hw-FHH-.0052,0);const ye=FLO.position.y+FHH+.0060;HIL.position.set(hk.x,ye,0);HIL.scale.y=hk.y-ye;const l=D.lq,f=Math.max(.001,D.f);LIQ.scale.y=f;LIQ.position.y=(1-f)*(TY0+.0024);LIQ.visible=D.f>0;LIC.value.set(l?'#a9d8f0':'#dcc68c');LIA.value=l?.20:.30;
  // la pesa mayor entra en su muesca; entre dos, va por encima de los dientes
  const u=Math.abs(D.a-Math.round(D.a));JI[0].g.position.copy(enBra(xv(D.a/10,2),.0058+.0024*sst(.04,.14,u)));JI[1].g.position.copy(enBra(xv(D.b,.2),YF+.0030));
  AGU.u.uRp.value.set(S.P>21?.00022:.00006,t*5.2,0,0);TER.set(S.T);TEB.set(S.Tb);TKN.rotation.z=-(-135+270*cl((S.P-20)/40,0,1))*Math.PI/180;const q=S.P>S.Tb+.05;LEDS[0].material.color.copy(lin(q?'#ff9a2e':'#5a3410'));LEDS[0].material.emissive.copy(lin(q?'#ff7a10':'#000000'));LEDS[1].material.color.copy(lin('#5a1512'));if(AUGON)augStep()}
@@ -29,8 +29,8 @@ const sig=()=>{mcSync();invalidate()};
 function setA(v){v=cl(Math.round(v),0,20);if(v===S.A)return;S.A=v;sig()}
 function setB(v){v=cl(Math.round(v*1e4)/1e4,0,.2);if(v===S.B)return;S.B=v;sig()}
 function setP(v){v=cl(Math.round(v),20,TPX);if(v===S.P)return;S.P=v;sig()}
-function liq(l){if(l===S.l||D.tr)return;D.ol=S.l;S.l=l;D.tr=1e-6;sig()}
-function applyState(){D.tr=0;D.v=0;D.a=S.A;D.b=S.B;D.th=cl(-(ro(S.l,S.T)-lec())*SEN,-TOP,TOP);wSync();invalidate()}
+function liq(l){if(l===S.l)return;S.l=l;sig()}
+function applyState(){D.lq=S.l;D.f=D.e=1;D.v=0;D.a=S.A;D.b=S.B;D.th=cl(-(ro(S.l,S.T)-lec())*SEN,-TOP,TOP);wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.g>.99&&x.g<=1&&x.f>.999&&x.f<1.001&&x.T0>15&&x.T0<25))return;LAB={g:+x.g,f:+x.f,T0:+x.T0};const i=initState();S={l:s.l?1:0,P:Math.round(f('P',20,TPX,20)),T:f('T',15,TPX,20),Tb:f('Tb',15,TPX,20),A:Math.round(f('A',0,20,i.A)),B:f('B',0,.2,i.B)}}
 
@@ -56,7 +56,7 @@ PIN.el.append(fig('Regla de arriba',RZ1),fig('Regla de abajo',RZ2),fig('Fiel',RZ
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);const ARR=[];
 {const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),mk=c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}};ARR.push(mk('#1f6fd0'));for(let i=0;i<2;i++)ARR.push(mk('#f0781c'))}
 const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0008;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3)};
-function augStep(){const k=.046,w=2*HKD/LSC;setArr(ARR[0],FLO.position.clone(),V3(0,D.tr?0:ro(S.l,S.T)*k,0),.0013,.010);for(let i=0;i<2;i++)setArr(ARR[i+1],JI[i].g.position.clone().add(V3(0,i?-.0100:-.0060,.0085)),V3(0,-(i?.1:1)*w*k,0),i?.0004:.0011,i?.0016:.008)}
+function augStep(){const k=.046,w=2*HKD/LSC;setArr(ARR[0],FLO.position.clone(),V3(0,ro(D.lq,S.T)*D.e*k,0),.0013,.010);for(let i=0;i<2;i++)setArr(ARR[i+1],JI[i].g.position.clone().add(V3(0,i?-.0100:-.0060,.0085)),V3(0,-(i?.1:1)*w*k,0),i?.0004:.0011,i?.0016:.008)}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

@@ -7,8 +7,9 @@ let LAB=newLab();const SESV=1;
 const initState=()=>({t:0,i:2,w:.45,q:12}); // 0, los siete pequeños; 1, los dos grandes. Diapasón que está en el soporte; altura de la pesa (en longitudes de barra); abertura del calibre (mm)
 let S=initState();
 const flex=u=>u*u*(6-4*u+u*u)/3,fS=i=>KF(LAB.b,LAB.E,ROA)/(LAB.L[i]+DLT)**2,fA=()=>LAB.fa,fB=()=>(LAB.fa+LAB.db)/Math.sqrt(1+LAB.mu*flex(S.w)**2);
+// D.q: dónde va cada diapasón pequeño, de la base (0) al soporte (1); D.mv: 0 si no hay ninguno por el camino; D.gp: se ha pedido un golpe y se espera a que el diapasón esté en su sitio; D.eb y D.es: los que han llegado a la base (el último y cuántos van) y al soporte
 // D: amplitud compleja de cada diapasón (la de 1 es la de un golpe normal), vista desde un reloj que gira a la frecuencia base; el A y el B se acoplan un poco por el aire de las cajas
-const D={a:[0,0],b:[0,0],c:0,ph:0,pc:0,fj:1,cur:2,mv:0,oi:2,sl:0,sb:0,seg:[],now:null,viv:false,rec:false,tg:9,lt:0,t:0};
+const D={a:[0,0],b:[0,0],c:0,ph:0,pc:0,fj:1,cur:2,q:Array(NS).fill(0),mv:0,gp:false,eb:[0,0],es:0,sl:0,sb:0,seg:[],now:null,viv:false,rec:false,tg:9,lt:0,t:0};
 const TAU=[3.6,3.2],KAP=.16,amp=z=>Math.hypot(z[0],z[1]);
 const base=()=>S.t?F0:fS(D.cur)*D.fj;
 // un paso de reloj h (s); fuera de las medidas, a saltos de unos milisegundos
@@ -65,31 +66,36 @@ const MZR=()=>TALL?{p:V3(-.020,.0133,-.042),a:.05}:{p:V3(.275,.0133,.100),a:.02}
 // echado en la mesa: se apoya en el canto de la cabeza y en lo más grueso del mango, así que queda un poco inclinado
 const enMesa=()=>{const r=MZR();return {p:r.p,q:new THREE.Quaternion().setFromAxisAngle(YAX,r.a).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),.0163))}};
 function pose(k,th){const f=pieD(k),o=v(TALL),h=V3(f.x+f.s*(f.R+HMZ),f.y+f.L*.72,f.z).addScaledVector(XMZ,-LMZ),r=new THREE.Quaternion().setFromAxisAngle(YMZ,-f.s*th);h.add(XMZ.clone().multiplyScalar(LMZ).applyQuaternion(r));QG.setFromAxisAngle(YAX,o.r||0);return {p:h.applyQuaternion(QG).add(V3(o.g[0],0,o.g[1])),q:QG.clone().multiply(r).multiply(QMZ)}}
-function golpea(k){if(k!=='S'&&!S.t)k='S';if(k==='S'&&S.t)k='A';if(D.seg.some(s=>s.k===k&&s.hit))return;const last=D.seg.length?D.seg.findIndex(s=>s.fin):-1;if(last>=0)D.seg.length=last;else if(!D.seg.length)D.from={p:MAZ.position.clone(),q:MAZ.quaternion.clone()};
+function golpea(k){if(k!=='S'&&!S.t)k='S';if(k==='S'&&S.t)k='A';if(k==='S'&&D.q[D.cur]<1){D.gp=true;return}if(D.seg.some(s=>s.k===k&&s.hit))return;const last=D.seg.length?D.seg.findIndex(s=>s.fin):-1;if(last>=0)D.seg.length=last;else if(!D.seg.length)D.from={p:MAZ.position.clone(),q:MAZ.quaternion.clone()};
  D.seg.push({k,to:()=>pose(k,.48),d:.36,h:.05},{k,to:()=>pose(k,0),d:.085,acc:true,hit:true},{k,to:()=>pose(k,.40),d:.12,dec:true},{fin:true,to:enMesa,d:.42,h:.04});invalidate()}
 function mazo(dt){if(!D.seg.length)return false;D.lt+=dt;for(;;){const s=D.seg[0];if(!s)return true;if(D.lt<s.d){const u=D.lt/s.d,e=s.acc?u*u:s.dec?1-(1-u)*(1-u):ease(u),t=s.to();MAZ.position.copy(D.from.p).lerp(t.p,e);if(s.h)MAZ.position.y+=s.h*Math.sin(Math.PI*e);MAZ.quaternion.copy(D.from.q).slerp(t.q,e);return true}
   D.lt-=s.d;const t=s.to();MAZ.position.copy(t.p);MAZ.quaternion.copy(t.q);D.from=t;if(s.hit){toque(s.k);directo()}D.seg.shift();if(!D.seg.length){D.lt=0;return true}}}
 
 /* ================= paso del tiempo ================= */
+// cambio de diapasón: vuelve a la base el que no toca y, cuando ha dejado libre el soporte, sale el elegido. Si se elige otro a mitad de camino, cada uno sigue desde donde está
+function cambia(dt){const h=dt/.63;let m=0;for(let i=0;i<NS;i++)if(i!==D.cur&&D.q[i]>0){D.q[i]=Math.max(0,D.q[i]-h);if(!D.q[i])D.eb=[i,D.eb[1]+1];m=Math.max(m,D.q[i])}if(m<.2&&D.q[D.cur]<1){D.q[D.cur]=Math.min(1,D.q[D.cur]+h);if(D.q[D.cur]===1)D.es++}D.mv=Math.max(m,1-D.q[D.cur]);if(D.gp&&D.q[D.cur]===1){D.gp=false;golpea('S')}}
+const asienta=()=>{D.q.fill(0);D.q[D.cur]=1;D.mv=0;D.gp=false}; // cada uno en su sitio, sin recorrido
 const VIS=.0011; // desplazamiento que se dibuja en los extremos justo después del golpe (m)
 function paso(dt){if(dt<=0)return true;D.t+=dt;let mv=mazo(dt);
- if(D.mv){D.mv=Math.max(0,D.mv-dt/.75);mv=true}
+ if(D.mv){cambia(dt);mv=true}
  D.tg+=dt;if(D.viv){entra(dt);mv=true}
  else if(!AUGON){const n=Math.max(1,Math.ceil(dt/.004));for(let i=0;i<n;i++)osc(dt/n);D.c*=Math.exp(-dt/.09)}
  if(AUGON){D.sl+=dt*2*Math.PI*.55;D.sb+=dt*2*Math.PI*.55*fB()/fA();mv=true}
  if(amp(D.a)>.004||amp(D.b)>.004)mv=true;else if(!AUGON){D.a=[0,0];D.b=[0,0]}wSync();return mv}
-const PA=V3();
+
+// un diapasón va de la base (A) al soporte (E): sale de su taladro hacia arriba, pasa entre los demás y la regla, y entra en el soporte desde arriba
+const lleva=(A,E,u)=>u<=0?A:u>=1?E:ruta([A,V3(A.x,A.y+.036,A.z),V3(A.x*.82,E.y+.030,A.z*.70),V3(A.x*.28,E.y+.034,A.z*.60),V3(E.x,E.y+.032,A.z*.32),V3(E.x,E.y+.026,E.z),E],ease(u));
 function wSync(){const o=v(TALL),t=S.t;GP.visible=!t;GG.visible=!!t;
- for(let i=0;i<NS;i++){const q=DP[i],g=q.G;if(g.userData.fix)continue;const u=D.mv?1-D.mv:1,E=V3(0,YS,0),A=WR[i].clone().add(GBA.position);if(i===D.cur){const s=cl((u-.30)/.70,0,1),e=ease(s);g.position.copy(A).lerp(E,e);g.position.y+=.115*Math.sin(Math.PI*e);g.position.z+=.03*Math.sin(Math.PI*e)}else if(D.mv&&i===D.oi){const s=cl(u/.70,0,1),e=ease(s);g.position.copy(E).lerp(A,e);g.position.y+=.115*Math.sin(Math.PI*e);g.position.z+=.03*Math.sin(Math.PI*e)}else g.position.copy(A);
+ for(let i=0;i<NS;i++){const q=DP[i],g=q.G;if(g.userData.fix)continue;g.position.copy(lleva(WR[i].clone().add(GBA.position),V3(0,YS,0),D.q[i]));
   const A0=!t&&i===D.cur?amp(D.a):0;q.set(AUGON?.0052*Math.min(1,A0)*Math.cos(D.sl):A0*VIS,AUGON)}
  for(const i of[0,1]){const z=t?amp(i?D.b:D.a):0;DG[i].set(AUGON?.0066*Math.min(1,z)*Math.cos(i?D.sb:D.sl):z*VIS*1.2,AUGON);AIR[i].g.visible=AUGON&&!!t;if(AIR[i].g.visible)AIR[i].set(.0125*Math.min(1,z)*Math.cos(i?D.sb:D.sl))}
  const pb=PB(o);PES.position.set(pb[0]+XPB-DG[1].u.value.x*flex(S.w)*(AUGON?1:0),YG+S.w*LAB.La,pb[1]);if(G.dirty&&(!D.viv||D.t-(D.tp||0)>.06||D.t<(D.tp||0))){D.tp=D.t;pantalla();G.dirty=false;if(WIN===PAN)PAN.sucio=true}}
 const sig=()=>{mcSync();invalidate()};
 const FND=()=>{for(let i=0;i<NS;i++){DP[i].G.scale.set(LAB.b/BS,LAB.L[i]/LS[i],1);DP[i].u.value.y=LS[i];}for(const q of DG)q.G.scale.set(LAB.bl/.0080,LAB.La/LAl,1)};
-function diap(i){if(S.t||i===S.i)return;S.i=i;D.oi=D.cur;D.cur=i;D.mv=1;D.a=[0,0];D.c=0;borra();calUb();sig()}
-function pestana(t){if(t===S.t)return;S.t=t;D.a=[0,0];D.b=[0,0];D.c=0;D.fj=1;D.mv=0;D.seg.length=0;D.lt=0;coloca();deEntrada();if(AUGON)augSync(true);calUb();DESK.pts=null;wSync();SC.updateMatrixWorld(true);BAKE.request();sig()}
+function diap(i){if(S.t||i===S.i)return;S.i=i;D.cur=i;D.mv=1;D.gp=false;if(D.seg.some(q=>q.hit)){D.from={p:MAZ.position.clone(),q:MAZ.quaternion.clone()};D.seg=[{fin:true,to:enMesa,d:.42,h:.04}];D.lt=0}D.a=[0,0];D.c=0;borra();calUb();sig()}
+function pestana(t){if(t===S.t)return;S.t=t;D.a=[0,0];D.b=[0,0];D.c=0;D.fj=1;asienta();D.seg.length=0;D.lt=0;coloca();deEntrada();if(AUGON)augSync(true);calUb();DESK.pts=null;wSync();SC.updateMatrixWorld(true);BAKE.request();sig()}
 function setW(x){x=cl(x,.12,.965);if(x===S.w)return;S.w=x;wSync();sig()}
-function applyState(){D.cur=D.oi=S.i;D.mv=0;D.a=[0,0];D.b=[0,0];D.seg.length=0;D.fj=1;FND();deEntrada();coloca();calUb();wSync();invalidate()}
+function applyState(){D.cur=S.i;asienta();D.a=[0,0];D.b=[0,0];D.seg.length=0;D.fj=1;FND();deEntrada();coloca();calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();SC.updateMatrixWorld(true);DESK.pts=null;BAKE.request();mcSync()}
 function sesLoad(s,x,f){const nu=(q,a,b)=>typeof q==='number'&&q>a&&q<b;if(!(nu(x.E,18e10,21e10)&&nu(x.b,.0038,.0042)&&nu(x.EL,70e9,76e9)&&nu(x.bl,.0078,.0082)&&nu(x.La,.11,.13)&&nu(x.fa,439,441)&&nu(x.db,-1,1)&&nu(x.mu,.1,.4)&&Array.isArray(x.L)&&x.L.length===NS&&x.L.every((q,i)=>Math.abs(q/LS[i]-1)<.05)))return;LAB=x;S={t:s.t?1:0,i:Math.round(f('i',0,NS-1,2)),w:f('w',.12,.965,.45),q:f('q',LAB.b*1000,40,12)}}
 
@@ -103,7 +109,7 @@ function layout(){coloca();wSync()}
 DESK.more=()=>{const P=[];for(const t of[0,1]){const o=LAY[TALL?1:0][t],[x,z]=o.g,a=(p,q,r)=>P.push(V3(p,q,r)),b=(p,q,r)=>{const [X,Z]=EN(o,p,r);a(X,q,Z)};if(t){for(const i of[0,1])for(const s of[-1,1]){const p=PB(o),C=Math.cos(o.d||0),E=Math.sin(o.d||0);for(const e of[-1,1]){const h=e*CL/2,w=s*CW/2;b(i*p[0]+h*C+w*E,0,i*p[1]-h*E+w*C)}b(i*p[0]+s*DG[0].R,YG+LAl,i*p[1])}for(const s of[.017,.041])b(s,CY+CH+YRP+.164,0)}else{a(x-.055,.02,z+.03);a(x-.0085,YS+LS[0],z);for(const s of[-1,1])a(x+XR+(o.b?o.b[0]:0)+s*.10,0,z+ZR+(o.b?o.b[1]:0)+.021);for(const s of[.009,.033])a(x+s,YB+YRP+.164,z)}for(const s of[-1,1]){a(o.m[0]+s*.031,0,o.m[1]);a(o.m[0],0,o.m[1]+s*.031)}}return P};
 const yF=()=>S.t?YG:YS,LF=()=>S.t?LAB.La:LAB.L[D.cur];
 const KEYS={pes:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.w*LAB.La-p.y;return {move(){const q=planePt(n,h.point);if(q)setW((q.y+o)/LAB.La)}}},dbl:()=>{const [x,z]=EN(v(TALL),...PB(v(TALL)));return [V3(x,YG+.06,z),.30,(v(TALL).r||0)-.15,.18]}},pc:{tap(){PAN.show()},dbl:false},cal:{tap(){MED.show()},dbl:false},reg:{dbl:()=>[V3(RGG.position.x,yF()+LF()*.55,RGG.position.z),.30,(v(TALL).r||0)-.06,.08]},mic:{dbl:()=>[V3(MIC.position.x,.012,MIC.position.z),.20,-.25,.5]},itf:{dbl:()=>[V3(ITF.position.x,.012,ITF.position.z),.22,-.1,.6]},maz:{dbl:()=>[MAZ.position.clone(),.34,0,.6]},caj:{dbl:()=>{const [x,z]=EN(v(TALL),...PB(v(TALL)).map(q=>q/2));return [V3(x,.07,z),.58,.10,.30]}}};
-DP.forEach((q,i)=>{tag(q.B,'p'+i);KEYS['p'+i]={tap(){if(i===D.cur){if(!D.mv)golpea('S')}else diap(i)},dbl:false}});DG.forEach((q,i)=>{tag(q.B,'g'+i);KEYS['g'+i]={tap(){golpea('AB'[i])},dbl:false};tag(CAJ[i].B,'caj')});
+DP.forEach((q,i)=>{tag(q.B,'p'+i);KEYS['p'+i]={tap(){if(i===D.cur)golpea('S');else diap(i)},dbl:false}});DG.forEach((q,i)=>{tag(q.B,'g'+i);KEYS['g'+i]={tap(){golpea('AB'[i])},dbl:false};tag(CAJ[i].B,'caj')});
 tag(PEB,'pes');tag(LPB,'pc');PSC.userData={k:'pc',pick:true,noFit:true};tag(RGB,'reg');tag(MIB,'mic');tag(ITB,'itf');tag(MAB,'maz');
 const HLG={pes:[PEB]};DP.forEach((q,i)=>HLG['p'+i]=[q.B]);
 
