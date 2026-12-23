@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  5.0,
+  126.68,
+  75.44,
+  18.44
+ ],
+ "html": "<text x=\"5.0\" y=\"141.3\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">σ <tspan font-family=\"KaTeX_Main\">∝</tspan> e<tspan dy=\"-5.3\" dx=\"1.3\" font-size=\"10.1\"><tspan class=\"eqs\" font-family=\"KaTeX_Main\">−</tspan>E<tspan dy=\"2.8\" font-size=\"8.1\">g</tspan><tspan dy=\"-2.8\"><tspan font-family=\"KaTeX_Main\">/</tspan><tspan font-family=\"KaTeX_Main\">2</tspan>kT</tspan></tspan><tspan dy=\"5.3\"> </tspan></text>",
+ "blk": "cuantica"
+}
