@@ -13,10 +13,12 @@
   "tfe_luces.js",
   "tfe_vivo.js",
   "tfe_son.js",
-  "tfe_piezas.js"
+  "tfe_piezas.js",
+  "tfe_aparatos.js",
+  "tfe_uni.js"
  ],
  "aug": "Visualizar|fuerzas y calor",
  "augsvg": "<svg width=\"18\" height=\"17\" viewBox=\"0 0 18 17\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8.500\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.400\"/><path d=\"M9 5.500 V1.200 M7 3 L9 1 L11 3 M9 11.500 V15.800 M7 14 L9 16 L11 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.400\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
- "aria": "Montaje en 3D: en el canto de la mesa, un cilindro de latón con manivela; una cinta le da dos vueltas y por arriba cuelga de un dinamómetro sujeto a una varilla curvada y por abajo sostiene una pesa de cinco kilos; una sonda entra en el agujero del cilindro y da la temperatura en un termómetro digital; en la mesa hay un cronómetro, otros dos cilindros, otra pesa, otro dinamómetro y un calibre",
+ "aria": "Montaje en 3D: en la esquina de la mesa, sujeta con dos mordazas, una base de fundición que saca por delante un cilindro de latón con manivela; una cinta le da dos vueltas y por arriba cuelga de un dinamómetro sujeto a una varilla curvada y por abajo sostiene una pesa de cinco kilos; una sonda entra en el agujero del cilindro y da la temperatura en un termómetro digital; en la mesa hay un cronómetro amarillo, otros dos cilindros, otra pesa, otro dinamómetro y un calibre",
  "btns": "<button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Quitar el sonido\" title=\"Quitar el sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>"
 }

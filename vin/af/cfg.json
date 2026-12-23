@@ -445,7 +445,7 @@
   "corner": "TR"
  },
  "tfe-metales": {
-  "file": "_tfe-metales.html",
+  "file": "app-tfe-capacidad-metales.html",
   "h4": "Capacidad calorífica de los metales",
   "name": "tfe-capacidad-metales",
   "lab": "termo",
