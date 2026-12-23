@@ -153,7 +153,7 @@ const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=
  const Jp=mul(F,FUE.J(2)),Jn=mul(F,FUE.J(0)),Ma=mul(MA,AMP.J(1)),Mc=mul(MA,AMP.J(3)),Va=mul(MV_,VOL.J(2)),Vc=mul(MV_,VOL.J(3)),Er=mul(G,MX((S?-1:1)*XEL,YE,ZBO+.0008)),El=mul(G,MX((S?1:-1)*XEL,YE,ZBO+.0008)),sube=m=>mul(m,MX(0,0,CLH)),
   Er1=rol(Er,S?-Math.PI/2:Math.PI/2),El1=rol(El,S?Math.PI/2:0),Pa=rol(mul(I,PUL.J('a')),S?Math.PI/2:0),Pc=rol(mul(I,PUL.J('c')),S?-Math.PI/2:Math.PI),Pb=mul(I,PUL.J('b')),Cs=mul(C,CNT.J(0,0)),Cp=mul(C,CNT.J(1,0)),Cg=mul(C,CNT.J(1,1));
  for(const [m,t] of[[Jp,R],[Jn,A],[Ma,A],[Mc,A],[Va,R],[Vc,A],[sube(Er),R],[sube(El),A],[sube(Pa),Y],[sube(Pc),Y],[Pb,Y],[Cs,Y],[Cp,Y],[Cg,Y]])plugAt(B,m,t);for(const [m,t] of[[Er1,R],[El1,A],[Pa,A],[Pc,A]])clavL(B,m,t);
- const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(l/.0046)),r,8,false),t);if(cor!==undefined)O.cu[cor]=c};
+ const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(l/.0054)),r,7,false),t);if(cor!==undefined)O.cu[cor]=c};
  const W=S?{
   1:[[-.268,.024,.074],[-.252,.008,.082],[-.220,.074],[-.170,.044],[-.110,.020],[-.050,.012],[-.006,.0060,.018]],
   2:[[.092,.026,.040],[.106,.008,.066],[.114,.110],[.128,.156],[.1450,.0100,.174]],
@@ -181,4 +181,4 @@ const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=
  // manguera: del brazo derecho de la llave a la boquilla del manómetro
  {const K=mul(G,MX(0,YK,0,0,-L.b[2]+L.k)),M=MLA(L,'m'),a=EN(K,.0400,0,0),b=EN(K,.0560,0,0),c=EN(M,XBU,YPL+MH+.0060,0),n=[c[0]-b[0],c[2]-b[2]],l=Math.hypot(...n);
   const p=S?[a,b,EN(K,.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0052,14,false),GS.man);O.ho=h}
- B.done()}
+ B.done();for(const q of B.casters)q.userData.noRf=true} // los cables, tan finos, no se notan en el reflejo de la mesa
