@@ -1,7 +1,7 @@
 /* ================= aparatos de Electromagnetismo: lo común ================= */
 // Copiados de las fotos de las fichas, sin marcas y con los rótulos en español. Usa phy.js (cajas, mandos, espalda) y fino.js (tornillos)
 const ME={
- azm:mat('#243d5e',.52,.02,{grain:.000055,gs:.024,cloud:.14,scr:.30,wear:.35,wcol:'#7f93b4'}),   // caja azul
+ azm:mat('#243d5e',.52,.02,{grain:.000055,gs:.024,cloud:.14,scr:.30,wear:.22,wcol:'#4f678c'}),   // caja azul
  ala:mat('#b9bebb',.50,0,{grain:.000040,gs:.026,cloud:.25,scr:.30}),                               // asas laterales, gris claro
  gri:mat('#98a3a5',.52,0,{grain:.000036,gs:.024,cloud:.22,scr:.28}),                               // plástico gris de las bobinas
  grv:mat('#5f6d6c',.52,0,{grain:.000040,gs:.024,cloud:.22,scr:.28}),                               // plástico gris verdoso
