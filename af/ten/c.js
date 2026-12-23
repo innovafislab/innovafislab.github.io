@@ -41,10 +41,10 @@ function layout(){}
 const angD=()=>{const p=planePt(V3(0,0,1),V3(CX,CY,ZDF));return p?Math.atan2(p.x-CX,p.y-CY):0};
 let RAF=0;const irF=v=>{const a=S.F,t0=performance.now(),d=220+90*Math.abs(v-a);cancelAnimationFrame(RAF);const g=()=>{const u=Math.min(1,(performance.now()-t0)/d);setF(a+(v-a)*ease(u));if(u<1)RAF=requestAnimationFrame(g)};g()};
 const giro=()=>{let a0=angD(),f0=S.F;return {move(){const a=angD();let d=a-a0;d=Math.atan2(Math.sin(d),Math.cos(d));a0=a;f0=cl(f0+d/GRA,-.6,FMX+.6);setF(f0)}}};
-const KEYS={rue:{grab:giro,wheel(q){setF(S.F+q*.05)},dbl:()=>[V3(CX,CY,ZDF),.30,0,.04]},
- dia:{grab(h){const p=h.point,r=Math.hypot(p.x-CX,p.y-CY);if(p.z<ZDI||r<.030)return giro();const s=giro();let m=false;return {move(e){m=true;s.move(e)},end(){if(m)return;let a=Math.atan2(p.x-CX,p.y-CY);if(a<-.12)a+=2*Math.PI;irF(cl(Math.round(a/GRA*20)/20,0,FMX))}}},wheel(q){setF(S.F+q*.05)},dbl:()=>[V3(CX,CY,ZDF),.30,0,.04]},
+const KEYS={rue:{grab:giro,dbl:()=>[V3(CX,CY,ZDF),.30,0,.04]},
+ dia:{grab(h){const p=h.point,r=Math.hypot(p.x-CX,p.y-CY);if(p.z<ZDI||r<.030)return giro();const s=giro();let m=false;return {move(e){m=true;s.move(e)},end(){if(m)return;let a=Math.atan2(p.x-CX,p.y-CY);if(a<-.12)a+=2*Math.PI;irF(cl(Math.round(a/GRA*20)/20,0,FMX))}}},dbl:()=>[V3(CX,CY,ZDF),.30,0,.04]},
  jer:{grab(h){const n=V3(0,Math.sin(.6),Math.cos(.6)),p=planePt(n,h.point);if(!p)return null;const o=p.x,v0=S.V;return {move(){const q=planePt(n,h.point);if(q)setV(v0-(q.x-o)*JAR*1e6)}}},dbl:()=>[V3(JX-.08,JY,JZ),.34,-.1,.4]},
- pla:{wheel(q){setP(cl((S.P||20)+q*2,18,TPX))},dbl:()=>[V3(0,PYT,PZF),.30,-.05,.2]},ter:{dbl:()=>[V3(XTE,YTE+.135,ZTE),.22,.02,.05]},ani:{dbl:()=>[V3(0,ZA+.004,0),.13,.05,.12]},mar:{dbl:()=>[V3(XMA,CY,0),.14,.02,.05]},cal:{tap(){MED.show()},dbl:false}};
+ pla:{grab(h,e){const x0=e.clientX,y0=e.clientY,p0=S.P||18;return {move(q){setP(cl(p0+((q.clientX-x0)-(q.clientY-y0))*.35,18,TPX))}}},dbl:()=>[V3(0,PYT,PZF),.30,-.05,.2]},ter:{dbl:()=>[V3(XTE,YTE+.135,ZTE),.22,.02,.05]},ani:{dbl:()=>[V3(0,ZA+.004,0),.13,.05,.12]},mar:{dbl:()=>[V3(XMA,CY,0),.14,.02,.05]},cal:{tap(){MED.show()},dbl:false}};
 tag(RUB,'rue');tag(DIA,'dia');tag(JEB,'jer');tag(EMK,'jer');tag(PLA,'pla');tag(PKB,'pla');tag(TER.B,'ter');{const c=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,TER.L,10,1).translate(XTE,YTE+TER.L/2,ZTE),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'ter',noFit:true};SC.add(c)}tag(ANB,'ani');tag(MAR,'mar');tag(BRB,'mar');
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(JR+.002,JR+.002,JL,14,1).rotateZ(Math.PI/2).translate(-JL/2,0,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'jer',noFit:true};JER.add(c)}
 const HLG={rue:[RUB],jer:[EMK],pla:[PKB]};
@@ -80,4 +80,4 @@ mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:12,b:45,s:.05,f:.05
 const LR=mcSl(()=>MED.on?null:{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'}),LP=mcSl(()=>MED.on?null:{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:setP,hl:'pla'});
 mcActs([{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir 2<i>R</i></span>',on:()=>MED.on?MED.hide():MED.show()}]);
 MC.push(()=>{const o=MED.on;if(LR._o===o)return;LR._o=o;LR.parentNode.style.display=LP.parentNode.style.display=o?'none':''});
-const API={D,MED,V,setQ,setV,setF,setP,FM,niv,sigA,wSync,ZA,FIL,AGU,DIA};
+const API={VAC,D,MED,V,setQ,setV,setF,setP,FM,niv,sigA,wSync,ZA,FIL,AGU,DIA};

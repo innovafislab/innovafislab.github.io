@@ -1,0 +1,9 @@
+// repaso.js <W> <H> <dpr> <prefijo> <app>…: la capa naranja y las ventanas de medida, con el dibujo afinado
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const [W,H,D,pre,...A]=process.argv.slice(2);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking']});
+for(const a of A){const m=+W<700||+H<450,c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:+D,isMobile:m,hasTouch:m}),p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_|Failed to load/.test(m.text()))er.push(m.text().slice(0,300))});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());
+await p.goto('http://localhost:8790/_'+a+'.html');await p.waitForFunction(()=>window.__app&&window.__env&&__app.BAKE.done>0&&!__app.BAKE.busy,null,{timeout:120000});await p.waitForTimeout(1500);
+await p.evaluate(()=>document.getElementById('augBtn').click());await p.waitForTimeout(3500);await p.screenshot({path:pre+a+'_a.png'});await p.evaluate(()=>document.getElementById('augBtn').click());
+const B=await p.evaluate(()=>[...document.querySelectorAll('button')].filter(q=>/Medir/.test(q.textContent)&&q.offsetParent).map(q=>{q.dataset.k=q.textContent;return q.textContent}));let i=0;
+for(const t of [...new Set(B)]){await p.evaluate(t=>[...document.querySelectorAll('button')].find(q=>q.dataset.k===t&&q.offsetParent).click(),t).catch(()=>{});await p.waitForTimeout(3200);await p.screenshot({path:pre+a+'_m'+(i++)+'.png'});await p.goBack().catch(()=>{});await p.waitForTimeout(500)}
+console.log(a,B.join('/'),er.length?er.slice(0,2):'ok');await c.close()}await b.close()})();

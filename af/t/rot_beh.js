@@ -1,8 +1,7 @@
-require('./base.js')({p:'_rot.html'},async({p,ev,S,P,w,drag,ok})=>{let s;
+require('./base.js')({p:'_rot.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;
  const kn=()=>ev(()=>{const g=__app.KEYS&&null;const o=__app.HL&&0;const v=__app.KN().getWorldPosition(new THREE.Vector3());const q=a=>{const u=new THREE.Vector3(.008*Math.sin(a),.008*Math.cos(a),.010);return __app.scrP(__app.KN().localToWorld(u))};return {c:__app.scrP(v),a:[q(0),q(Math.PI/2),q(-Math.PI/2)]}});
  await ev(()=>{const v=__app.KN().getWorldPosition(new THREE.Vector3());__app.view(-.2,.25,.35,v.x,v.y,v.z)});await w(300);let k=await kn();s=await S();const v0=s.v;
- await p.mouse.move(...k.a[0]);await p.mouse.wheel(0,-100);await w(500);s=await S();ok('rueda del ratón en el mando V',Math.abs(s.v-v0-.02)<1e-6,[v0,s.v]);
- for(let i=0;i<8;i++){await p.mouse.wheel(0,-100);await w(40)}await w(200);s=await S();ok('rueda seguida: va más deprisa',s.v>v0+.5,s.v);
+ await rueda('el mando V',k.a[0],'v');s=await S();
  const v1=s.v;await p.mouse.move(...k.a[0]);await p.mouse.down();for(let i=1;i<=9;i++){const a=i*10*Math.PI/180;const q=await ev(a=>{const u=new THREE.Vector3(.008*Math.sin(a),.008*Math.cos(a),.010);return __app.scrP(__app.KN().localToWorld(u))},a);await p.mouse.move(...q)}await p.mouse.up();s=await S();ok('arrastrar el mando un cuarto de vuelta: +3,86 V (o el tope)',Math.abs(Math.min(12,v1+3.857)-s.v)<.25||Math.abs(s.v-v1)>3,[v1,s.v]);
  await ev(()=>__app.refit());await w(300);
  await p.locator('.msl input').first().evaluate(i=>{i.value=7;i.dispatchEvent(new Event('input'))});ok('deslizador',(await S()).v===7);

@@ -41,13 +41,13 @@ const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.33,-.33),GX=-.388,GZ=-.150,GR=grifoLab(G
 const HY=YT-.040,[HX,,HZ]=mangueraBorde(GR.b,TX,RI,RO,YT,HY);
 /* ================= vaso de precipitados, en el fondo del fregadero ================= */
 const YS=-SD+.0010;
-const VAS=new THREE.Group();SC.add(VAS);const VA=vaso(VAS,{ri:.0500,ro:.0523,h:.145,vol:900,es:{p:[20,100,200],l:[7,12,16],n:100,n0:.5,H:7,x0:-3,xn:-13.5,g:.22},agua:{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50]}}});
+const VAS=new THREE.Group();SC.add(VAS);const VA=vaso(VAS,{ri:.0500,ro:.0523,h:.145,mar:.0012,vol:900,es:{p:[20,100,200],l:[7,12,16],n:100,n0:.5,H:7,x0:-3,xn:-13.5,g:.22},agua:{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50]}}});
 const VZ0=.078,VZ1=0;
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(.050,.050,.145,20,1).translate(0,.0725,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'vas',noFit:true};VAS.add(c)}
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:140});CAU.upd(YA+.30,true);
 const STW=stopwatch(MX(.060,0,.120,0,-.10));CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.04;CAL_T.position.set(-.215,.0004,.115);
 /* ================= el agua que cae ================= */
-const JO=jet(SC,{r:.0045,n:90,ond:.6}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
+const JO=jet(SC,{r:.0045,n:90,ond:.6}),VAP=boca(SC,V3(XC-.0606,YS+.0006+.1466,0),{n:40,ond:.5}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 /* ================= para la ventana de medida: la boca de la tubería, suelta, y la regla ================= */
 const BOC=new THREE.Group();SC.add(BOC);BOC.position.set(0,2.2,0);const BOB=new Body(BOC);BOB.add(lathe([[.0055,-.050],[.0055,0],[.0035,0],[.0035,-.050]],.0002,56,{cl:true}),mat('#a9c6d2',.30,0,{grain:.000006,gs:.02,id:'boc'}),AZ).add(lathe([[.0035,-.012],[0,-.012]],.0001,40),M.blk2,AZ);BOB.done();
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.7,0);for(const q of[...RGL.casters,...BOB.casters])q.userData.noFit=true;BOC.traverse(q=>{q.userData.noFis=true});

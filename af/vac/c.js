@@ -7,23 +7,26 @@ let LAB=newLab();const SESV=1;
 // al abrir: el depósito lleno por encima de la marca de 35 cm, el tubo tapado y el grifo cerrado
 const initState=()=>({y:YAB,g:0,p:1,t:0,st:0,qD:96,qd:4.2,md:'D'}); // nivel (m), grifo abierto, tapón puesto, cronómetro (s; 0 a cero, 1 en marcha, 2 parado), aberturas del calibre (mm), qué se mide
 let S=initState();const D={tp:1,gr:0,t:0,q:0};
+const YMN=-RD+.0002; // el depósito se vacía hasta el borde de abajo del tubo
 const vO=y=>Math.sqrt(2*G*LAB.al*Math.max(0,y)); // velocidad de salida
-function flow(h){const k=(LAB.d/LAB.D)**2;let dy=0;if(!S.p&&D.tp<.35)dy-=k*vO(S.y);if(S.g)dy+=.046*D.gr;S.y=cl(S.y+dy*h,S.p?-.02:0.0012,YMX);if(S.g&&S.y>=YMX){S.g=0;mcSync()}}
-function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync();
- const run=S.st===1||S.g||D.gr>0||D.tp!==a||(!S.p&&S.y>.0013);return run||AUGON&&false}
+// caudal de salida (mL/s). Cuando el agua ya no cubre el tubo entero, corre por el fondo del tubo y sale cada vez menos, hasta que no sale nada
+const qO=y=>{const f=cl((y-YMN)/(RD-YMN),0,1);return f<.05?0:Math.PI*(LAB.d/2)**2*vO(Math.max(y,RD))*Math.pow(f,1.5)};
+function flow(h){const A=Math.PI*(LAB.D/2000)**2;D.q=!S.p&&D.tp<.35?qO(S.y):0;S.y=cl(S.y+(-D.q*1e-6/A+(S.g?.0180*D.gr:0))*h,YMN,YMX);if(S.g&&S.y>=YMX){S.g=0;mcSync()}}
+function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync(dt);
+ const run=S.st===1||S.g||D.gr>0||D.tp!==a||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004;return run||AUGON&&false}
 // coloca el agua, los chorros, el tapón y el mando según el estado
-function wSync(){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
+function wSync(dt=0){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
  const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);MAN.rotation.y=-D.gr*2.6;
- const on=!S.p&&D.tp<.35&&S.y>.0014,v=vO(S.y)*(on?1:0),yf=YO-YP0;JO.visible=on;if(on){const u=JO.u,tf=Math.sqrt(2*yf/G);u.uP0.value.set(XS-.001,YO-.0002,0);u.uV0.value.set(Math.max(.10,v),0,0);u.uLt.value=tf;u.uTt.value=t;u.uR.value=RD*.93*Math.min(1,.35+S.y/.02);POOL.u.uIm.value.set(XS+Math.max(.10,v)*tf,0,Math.min(1,.35+v))}else POOL.u.uIm.value.z*=.9;POOL.u.uTt.value=t;
- JI.visible=D.gr>.05;for(const q of MGS)q.W.visible=JI.visible;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
+ {const v=vO(Math.max(S.y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
+ JI.visible=D.gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
  if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function grifo(){S.g=S.g?0:S.y<YMX-.002?1:0;sig()}
-function tapon(){S.p=S.p?0:1;if(S.p&&S.y<0)S.y=0;sig()}
+function tapon(){S.p=S.p?0:1;sig()}
 function crono(){if(S.st===1)S.st=2;else{S.st=1;S.t=0}sig()}
-function applyState(){D.tp=S.p;D.gr=S.g;calUb();wSync();invalidate()}
+function applyState(){D.tp=S.p;D.gr=S.g;D.q=0;JO.fin();calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',0,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,qD:f('qD',60,LAB.D),qd:f('qd',.5,LAB.d),md:s.md==='d'?'d':'D'};if(!S.st)S.t=0}
+function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',YMN,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,qD:f('qD',60,LAB.D),qd:f('qd',.5,LAB.d),md:s.md==='d'?'d':'D'};if(!S.st)S.t=0}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.30,.40],T:[-.62,.42],P:[-.26,.34]};
@@ -70,4 +73,4 @@ const R3b=mcTabs([['D','Depósito, <i>D</i>'],['d','Tubo, <i>d</i>']],()=>S.md,m
 const R4=mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre, '+S.md,a:S.md==='D'?90:0,b:S.md==='D'?125:12,s:.05,f:.05,g:qv,w:setQ}:null).parentNode;
 mcActs([{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>D</i> y <i>d</i></span>',on:()=>MED.on?MED.hide():MED.show()}]);
 MC.push(()=>{const o=MED.on;if(R1._o===o)return;R1._o=o;R1.style.display=R2.style.display=o?'none':'';R3b.style.display=R4.style.display=o?'':'none'});
-const API={D,MED,V,setQ,medir,grifo,tapon,crono,vO,LQU,wSync,flow};
+const API={JO,POOL,D,MED,V,setQ,medir,grifo,tapon,crono,vO,LQU,wSync,flow};

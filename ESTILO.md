@@ -49,8 +49,8 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 
 - Arrastrar gira; rueda o dos dedos acercan hacia el punto donde está el puntero o los dedos; dos dedos o botón derecho desplazan. Al girar con zoom, se gira alrededor del objeto que se mira.
 - Doble clic en un aparato lo acerca; otro doble clic vuelve a la vista anterior.
-- La rueda sobre un mando giratorio (diales, selectores, palomillas) lo gira, con cambios que se noten. Sobre todo lo demás hace zoom. Pellizcar en el panel táctil sobre un mando hace zoom, no gira.
-- Un dial se puede arrastrar, girar con la rueda, o llevar a un número tocando ese número de su escala.
+- La rueda del ratón hace zoom siempre, también encima de un mando. Rubén lo pidió para todo Acústica y Fluidos el 23 de diciembre de 2026 por la tarde («quieres hacer zoom sobre algo y en vez de hacer zoom estás moviendo el dial»). En los bloques publicados antes con la rueda en los mandos, no se cambia hasta que lo pida.
+- Un dial se mueve con su deslizador, arrastrándolo o tocando un número de su escala.
 - Tocar un cable por cualquier punto coge uno de sus extremos.
 
 ## Mandos

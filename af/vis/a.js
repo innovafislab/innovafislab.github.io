@@ -34,12 +34,12 @@ const PAB=new Body(PAL);PAB.add(rbox(.0460,.0050,.0100,.0020,.01),M.red,MX(.0170
 /* ================= bandeja, probeta y cronómetro ================= */
 const BAN=new Body(SC),BX=XE+.035,BZ=.030;{const m=INOX(),W=.190,D=.170,H=.030;BAN.push(MX(BX,0,BZ));BAN.add(rbox(W-.0112,.0030,D-.0112,.001,.012),m,MX(0,.0018,0));BAN.add(frameSweep([[-.0030,.0010],[.0012,H-.003],[.0050,H-.002],[.0050,H],[0,H],[-.0016,H-.001],[-.0055,.0010]],W/2,D/2,.012,.0006),m);BAN.pop()}BAN.done();
 const PBN=pool(SC,new THREE.PlaneGeometry(.186,.166).rotateX(-Math.PI/2).translate(BX,.0072,BZ),{dep:.30});PBN.userData.noFit=true;
-const PRG=new THREE.Group();SC.add(PRG);const PR=probeta(PRG,{ri:.0095,ro:.0107,rb:.0270,h:.150,vol:25,agua:{mat:{col:'#c9dfe4',per:.060,sc:[.49,.615,.665,1.2]}},es:{p:[.5,1,5],l:[3.4,5.6,8.6],n:5,H:3.6,x0:-1,xn:-5.2,n0:.5}});
+const PRG=new THREE.Group();SC.add(PRG);const PR=probeta(PRG,{ri:.0095,ro:.0107,rb:.0270,h:.150,vol:25,mar:.0012,agua:{mat:{col:'#c9dfe4',per:.060,sc:[.49,.615,.665,1.2]}},es:{p:[.5,1,5],l:[3.4,5.6,8.6],n:5,H:3.6,x0:-1,xn:-5.2,n0:.5}});
 const PZ0=.074,PZ1=0; // la probeta, a un lado de la bandeja o bajo la boca del tubo
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.30,true);
 const STW=stopwatch(MX(XE-.128,0,.108,0,-.12));
 /* ================= el agua que cae ================= */
-const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=jet(SC,{r:.0042,n:50,ord:1,ond:.6});
+const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=boca(SC,V3(VX,-.0585,VZ-.196),{ond:.6});
 /* ================= para medir el tubo: regla y lupa graduada (solo en la ventana de medida) ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
 // lo que se mueve: su sombra se calcula en cada fotograma

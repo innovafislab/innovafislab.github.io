@@ -34,8 +34,8 @@ function sesLoad(s,x,f){if(!(x.k>2&&x.k<4&&x.a>.06&&x.a<.08))return;LAB={k:+x.k,
 const VW={S:[-.34,.30],T:[-.50,.30],P:[-.34,.24]};
 function layout(){}
 const onKnob=()=>{const g=KNB[0].g,n=V3(0,0,1).transformDirection(g.matrixWorld),o=g.getWorldPosition(V3()),p=planePt(n,o);if(!p)return null;g.worldToLocal(p);return Math.atan2(p.x,p.y)/DEG};
-let WV=0;const kKey={grab(){const a=onKnob();if(a===null)return null;let off=S.v-(a+140)/280*VMX;if(Math.abs(off)>1.2)off=0;let last=a;return {move(){const b=onKnob();if(b===null)return;let d=b-last;if(d>180)d-=360;if(d<-180)d+=360;last=b;setV(S.v+d/280*VMX)}}},
- wheel(q,h,e){WV+=q*.02*ruedaGan(e,q,1.35,25);const n=Math.trunc(WV*100)/100;if(n){WV-=n;setV(S.v+n)}},dbl:()=>[KNB[0].g.getWorldPosition(V3()),.30,-.20,.22]};
+const kKey={grab(){const a=onKnob();if(a===null)return null;let off=S.v-(a+140)/280*VMX;if(Math.abs(off)>1.2)off=0;let last=a;return {move(){const b=onKnob();if(b===null)return;let d=b-last;if(d>180)d-=360;if(d<-180)d+=360;last=b;setV(S.v+d/280*VMX)}}},
+ dbl:()=>[KNB[0].g.getWorldPosition(V3()),.30,-.20,.22]};
 const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},dbl:()=>[V3(-.060,.015,-.100),.24,.10,.95]},bar:{dbl:()=>[V3(BX+.045,.250,BZ+.014),.46,.12,.16]}};
 tag(BAR,'bar');G4.traverse(q=>{if(q.isMesh){q.userData.k='bar';q.userData.pick=q.material.map===CNT.t}});
 const HLG={kv:[KNB[0].B],chr:[STW.B],bar:[BAR]};
@@ -79,4 +79,4 @@ const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><pa
 mcSl(()=>FR.on&&S.md==='a'?{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s:.1,f:.1,g:()=>S.rx,w:setR}:{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:VMX,s:.01,f:.01,g:()=>S.v,w:setV,hl:'kv'});
 mcActs([{h:()=>'<span>Medir <i>c</i></span>',on:()=>FR.on&&S.md==='c'?FR.hide():medir('c'),act:()=>FR.on&&S.md==='c'},{h:()=>'<span>Medir 2<i>a</i></span>',on:()=>FR.on&&S.md==='a'?FR.hide():medir('a'),act:()=>FR.on&&S.md==='a'}]);
 mcActs([{go:true,h:()=>S.st===1||S.st===2?IS+'<span>Parar</span>':IP+'<span>Contar vueltas</span>',on:crono}]);
-const API={KN:()=>KNB[0].g,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,V,setR,LQU,steady,cOf,ROT};
+const API={LQU,BLT,setV,KN:()=>KNB[0].g,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,V,setR,LQU,steady,cOf,ROT};

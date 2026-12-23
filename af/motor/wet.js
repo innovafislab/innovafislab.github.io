@@ -64,15 +64,15 @@ void main(){MS=1.-smoothstep(.00022,.00060,length(fwidth(vL))*.7);vec3 rw=uOr>.5
  gl_FragColor=vec4(enc(c),1.);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
  m.extensions.fragDepth=true;m.userData.sync=q=>{u.uMM.value.copy(q.matrixWorld);u.uIM.value.copy(q.matrixWorld).invert()};return m}
 const liquidMesh=(par,g,m)=>{const q=wetMesh(par,g,m,1);q.onBeforeRender=()=>m.userData.sync(q);return q};
-// Salas: donde se dibuja cada vista antes de llevarla al lienzo. 'g', la escena entera; 'p', la escena más pequeña (en movimiento); 'r0', 'r1'…, los recuadros
+// Salas: donde se dibuja cada vista antes de llevarla al lienzo. 'g', la escena entera; 'r0', 'r1'…, los recuadros
 const SAL={},salaDe=(k,w,h)=>{let r=SAL[k];if(!r||r.width!==w||r.height!==h){if(r)r.dispose();r=SAL[k]=new THREE.WebGLMultisampleRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,encoding:THREE.sRGBEncoding,stencilBuffer:true,generateMipmaps:false});R3.setRenderTarget(r);r.depthBuffer=r.stencilBuffer=false}return r}; // la profundidad (24 bits) solo hace falta mientras se dibuja: quitando la marca después de crearla, no se copia
 const copiaTex=(w,h)=>{const T=new THREE.DataTexture(null,w,h,THREE.RGBFormat);T.minFilter=T.magFilter=THREE.LinearFilter;T.generateMipmaps=false;T.needsUpdate=true;return T};
-// dibuja una vista completa: lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk). q: null, toda la escena; {esc}, toda la escena a esa escala; {x, y, w, h}, un recuadro (px de la página) en la sala q.sala. Devuelve la imagen; sin salas la deja directamente en el lienzo
+// dibuja una vista completa: lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk). q: null, toda la escena; {x, y, w, h}, un recuadro (px de la página) en la sala q.sala. Devuelve la imagen; sin salas la deja directamente en el lienzo
 const _db=new THREE.Vector2();
-function drawView(cam,q,mk=1,wk=64,seg=false){const H=box.clientHeight,pr=R3.getPixelRatio(),esc=q&&q.esc,pal=!q||!!esc,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?Math.floor(_db.x*(esc||1)):Math.floor(q.w*pr)),h=Math.max(16,pal?Math.floor(_db.y*(esc||1)):Math.floor(q.h*pr));
+function drawView(cam,q,mk=1,wk=64,seg=false){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:Math.floor(q.h*pr));
  if(pal){if(!seg){BAKE.mueve();enfoca();reflejo()}uFT.uPx.value=LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
- const rt=HQ?salaDe(pal?esc?'p':'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
+ const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
  cam.layers.mask=mk;R3.render(SC,cam);
  if(WET.n){let T=rt&&rt.texture;if(!rt){const X=pal?0:Math.floor(q.x*pr),Y=pal?0:Math.floor((H-q.y-q.h)*pr),k=pal?'t1':'t2';T=WET[k];if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=WET[k]=copiaTex(w,h)}_db.set(X,Y);R3.copyFramebufferToTexture(_db,T)}
   WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg}

@@ -29,10 +29,9 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 
 ## Fluidez (`core.js`, `foto.js`)
 
-- `ESC` baja la resolución solo mientras algo se mueve, lo justo para el equipo, y vuelve a la máxima al pararse. La imagen quieta no se desenfoca.
+- La nitidez es fija: ni se baja la resolución ni se mezclan fotogramas cuando algo se mueve. Se probó y Rubén lo vio enseguida: todo se emborrona, los números pequeños se rompen y la imagen tiembla.
 - `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve.
 - Los recuadros solo se redibujan si cambia lo que enseñan. `invalidate(true)`: solo se ha movido la cámara.
-- Medido en un portátil sin tarjeta gráfica: de 14 a 20 ms por fotograma a plena resolución y de 8 a 12 en movimiento.
 
 ## Ventanitas
 
@@ -62,4 +61,6 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
 - `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.
 - `node af/t/<práctica>_beh.js`: se comporta como debe.
-- `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja, `__frz` congela la física y `__esc` fija la resolución en movimiento.
+- `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja y `__frz` congela la física.
+- `node af/t/fin.js <práctica…>`: lleva cada proceso hasta el final (el depósito se vacía y el chorro se acaba, el vaso se llena y rebosa, el motor se para) y comprueba que todo queda como debe. `F=1` guarda imágenes en `/tmp/fin`.
+- `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.

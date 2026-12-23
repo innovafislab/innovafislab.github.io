@@ -80,4 +80,4 @@ R1.classList.add('s5');
 mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:36,b:70,s:.05,f:.05,g:()=>S.q,w:setQ}:{l:()=>'Altura',n:'Altura del dinamómetro',a:0,b:100,s:.5,f:.5,g:()=>(S.h-HLOW)/(HTOP-HLOW)*100,w:v=>setH(HLOW+v/100*(HTOP-HLOW)),hl:'arm'});
 mcActs([{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir diámetros</span>',on:()=>MED.on?MED.hide():MED.show()}]);
 MC.push(()=>{const o=MED.on;if(R0b._o===o)return;R0b._o=o;R0b.style.display=o?'none':''});
-const API={D,MED,V,setQ,setH,esfera,dinam,medE,pes,vol,nivel,DIN,ESF,wSync,HTOP,HLOW,LRE,applyState};
+const API={VAC,rad,D,MED,V,setQ,setH,esfera,dinam,medE,pes,vol,nivel,DIN,ESF,wSync,HTOP,HLOW,LRE,applyState};

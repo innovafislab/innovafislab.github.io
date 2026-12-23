@@ -1,0 +1,11 @@
+// compara dos versiones de cada práctica, con la misma vista y todo quieto: node igual.js [nada|cerca] app…  → /tmp/ig/<app>_{a,b,d}.png y la diferencia media (niveles de 0 a 255)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');
+const V=(process.env.V||'').split(';').filter(Boolean).map(s=>s.split(',').map(Number)); // V='az,el,dist,x,y,z;…' otras vistas
+(async()=>{fs.mkdirSync('/tmp/ig',{recursive:true});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking']});
+const c=await b.newContext({viewport:{width:+(process.env.W||1280),height:+(process.env.H||600)},deviceScaleFactor:+(process.env.D||1.5)});
+await c.addInitScript(()=>{let s=12345;Math.random=()=>(s=s*16807%2147483647)/2147483647;window.__draw=false;window.__frz=true;sessionStorage.clear()});
+const saca=async(u,a,k)=>{const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>{if(/error|warn/i.test(m.type())&&!/ERR_FAILED|Failed to load|GPU stall|GroupMarker/.test(m.text()))er.push(m.text().slice(0,900))});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.goto('http://localhost:8790/'+u);await p.waitForFunction(()=>window.__app&&window.__env&&__app.BAKE.done>0&&!__app.BAKE.busy,null,{timeout:240000});
+ const L=[];for(const v of [null,...V]){const d=await p.evaluate(v=>{const A=__app;if(v)A.view(...v);A.scrP(new THREE.Vector3());A.SC.updateMatrixWorld();A.AFI.vista();if(A.insDraw)A.insDraw();const t0=performance.now();A.AFI.vista();const g=A.R3.getContext();g.finish();const ms=performance.now()-t0;return [document.getElementById('cv').toDataURL('image/png'),ms]},v);const f='/tmp/ig/'+a+(L.length?'_'+L.length:'')+'_'+k+'.png';fs.writeFileSync(f,Buffer.from(d[0].split(',')[1],'base64'));L.push([f,Math.round(d[1])])}
+ await p.close();if(er.length)console.log(a,k,'ERRORES',er.slice(0,3).join(' | ').slice(0,1500));return L};
+for(const a of process.argv.slice(2)){const A=await saca('_base_'+a+'.html',a,'a'),B=await saca('_'+a+'.html',a,'b');for(let i=0;i<A.length;i++)console.log(A[i][0],B[i][0],A[i][1],B[i][1])}
+await b.close()})();

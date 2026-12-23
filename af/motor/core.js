@@ -20,16 +20,6 @@ function fitV0(){const v=V0();let best=null,bp=false,bc=false;
  columna(bc);mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
-// Fluidez: con algo en movimiento se dibuja con menos resolución, la que haga falta para que no vaya a tirones, y se amplía; en cuanto se para, con toda. c: al mover la vista o una pieza; a: con algo en marcha y la vista quieta (ahí se suman fotogramas y lo que no se mueve queda nítido igualmente). Se ajusta sola según lo que tarda cada fotograma y se recuerda para la próxima vez
-const ESC=(()=>{const N=[1,.86,.74,.64,.55,.47],K='ifl:esc:'+location.pathname.split('/').pop(),ch=()=>({i:0,n:0,d:16,t:0,e:12000,p:0,d0:0,fija:false}),E={N,c:ch(),a:ch(),fz:window.__esc||null},auto=!navigator.webdriver;let gpu='';try{const x=GLX.getExtension('WEBGL_debug_renderer_info');gpu=String(x?GLX.getParameter(x.UNMASKED_RENDERER_WEBGL):'')}catch(e){}
- const mod=COARSE||!/nvidia|geforce|quadro|rtx|radeon (rx|pro)|apple/i.test(gpu);E.gpu=gpu; // tarjeta integrada o desconocida: se empieza por debajo
- E.ini=()=>{if(!auto)return;const r=R3.getPixelRatio();if(mod){while(E.c.i<3&&r*N[E.c.i]>1.2)E.c.i++;while(E.a.i<2&&r*N[E.a.i]>1.35)E.a.i++}try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.r===r.toFixed(2)){E.c.i=cl(o.c|0,0,N.length-1);E.a.i=cl(o.a|0,0,N.length-1)}}catch(e){}};
- const guarda=()=>{try{localStorage.setItem(K,JSON.stringify({r:R3.getPixelRatio().toFixed(2),c:E.c.i,a:E.a.i}))}catch(e){}};
- E.k=q=>E.fz||N[E[q].i];
- // d: milisegundos desde el fotograma anterior, los dos seguidos y del mismo tipo
- E.mide=(q,d,now)=>{const c=E[q];if(!auto||d>400||now<3500||c.fija)return;c.d+=(Math.min(d,90)-c.d)*(c.n<12?.2:.08);c.n++;
-  if(c.n>=12&&c.d>21.5){if(c.p&&c.d>c.d0*.93){if(++c.p>4){c.i=Math.min(c.i,1);c.fija=true;guarda();return}}else{c.p=1}c.d0=c.d;if(c.i<N.length-1){c.i=Math.min(N.length-1,c.i+(c.d>38?2:1));c.n=0;c.d=17;c.t=now;c.e=Math.min(c.e*1.8,2e5);guarda()}}
-  else if(c.n>150&&c.d<17.9&&c.i>0&&now-c.t>c.e){c.i--;c.n=0;c.t=now;c.p=0;guarda()}};return E})();
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // una disposición para pantallas apaisadas y otra para el móvil en vertical: si la ventana pasa de una forma a la otra, el montaje se recoloca y la vista de partida se vuelve a calcular
 let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;relayout()}}if(!touched&&CAM.aspect)camReset()}).observe(box);
@@ -69,9 +59,9 @@ function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;const zr=q.el&
 // recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
 function mkPin(id,html,lab,o={}){const el=document.createElement(o.click?'button':'div');if(o.click){el.type='button';el.onclick=o.click}el.id=id;el.className='pin '+(o.cls||'');if(lab)el.setAttribute('aria-label',lab);el.innerHTML=html;box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());const p=Object.assign({el},o);PINS.push(p);return p}
 let WIN=null; // ventana de medida abierta
-// Los recuadros solo se vuelven a dibujar si ha cambiado algo en la mesa; si solo se mueve la vista, se llevan otra vez al lienzo como estaban. al: con algo en movimiento en un ordenador justo, en uno de cada dos fotogramas
-const INS={v:-1,L:[],n:0};
-function insDraw(al){if(HQ&&!WIN&&(INS.v===VRS||al&&INS.v>=0&&INS.n++%2===0)){for(const r of INS.L)AFI.pega(r);return}INS.L=[];INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
+// Los recuadros solo se vuelven a dibujar si ha cambiado algo en la mesa; si solo se mueve la vista, se llevan otra vez al lienzo como estaban
+const INS={v:-1,L:[]};
+function insDraw(){if(HQ&&!WIN&&INS.v===VRS){for(const r of INS.L)AFI.pega(r);return}INS.L=[];INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
  for(const p of PINS)if(p.draw&&p.el.offsetParent){if(!p.zr){p.zr=true;for(const e of p.el.querySelectorAll('.rz'))detalle(e,p.el)}p.draw(br)}}
 // Los recuadros de detalle también se amplían: rueda o dos dedos, en el punto donde están (el segundo dedo puede caer fuera del recuadro); arrastrando se desplaza lo ampliado, y con doble clic o doble toque el recuadro entero se hace grande y vuelve
 function detalle(el,pin){const Z=el._rz={z:1,x:0,y:0},P=new Map(),fg=el.closest('figure')||el,ap=()=>{const m=.5-.5/Z.z;Z.x=cl(Z.x,-m,m);Z.y=cl(Z.y,-m,m);el.style.cursor=Z.z>1?'grab':'zoom-in';invalidate()},zp=(X,Y,z1)=>{const r=el.getBoundingClientRect(),q=1/Z.z-1/z1;Z.x+=(cl((X-r.left)/r.width,0,1)-.5)*q;Z.y+=(cl((Y-r.top)/r.height,0,1)-.5)*q;Z.z=z1};let d0=0,t0=0,mv=0,dn=null;
@@ -119,14 +109,13 @@ function ventana(o){const card=$('.left .card'),e=document.createElement('div'),
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; wheel(q, h, e): muescas de la rueda; dbl: [punto, distancia, giro, altura] de la vista de cerca
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
 function pick(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
 const PL=new THREE.Plane(),PQ=V3();
 const planePt=(n,p)=>{PL.setFromNormalAndCoplanarPoint(n,p);return ray.ray.intersectPlane(PL,PQ)?PQ.clone():null};
-let ruedaT=0,ruedaG=1,ruedaS=0;function ruedaGan(e,k,g=1.3,mx=32){const s=Math.sign(k),dt=e.timeStamp-ruedaT;ruedaG=(dt<350&&s===ruedaS)?Math.min(mx,ruedaG*g):1;ruedaT=e.timeStamp;ruedaS=s;return ruedaG}
 let mode=null,down=null;const PTR=new Map();let pd0=0,pm0=null;
 const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
 box.addEventListener('contextmenu',e=>e.preventDefault());
@@ -149,8 +138,8 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
  if(down&&!down.moved&&e.type==='pointerup'&&down.k&&KEYS[down.k]&&KEYS[down.k].tap)KEYS[down.k].tap(down.h);
  mode=null;down=null;box.classList.remove('dragging');if(!AFI.ok)invalidate()}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
-let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(e),q=-cl((e.deltaMode===1?e.deltaY*33:e.deltaY)/100,-1,1),K=h&&KEYS[h.object.userData.k];
- if(K&&K.wheel){K.wheel(q,h,e);return}
+// la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
+let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate(true)},{passive:false});
 box.addEventListener('dblclick',e=>{const h=pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
@@ -168,17 +157,13 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
 
 /* ================= bucle ================= */
 // La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
-// Una serie de cambios seguidos (racha) es un movimiento: se dibuja a la escala de ESC; el último fotograma, siempre con toda la resolución
-let LT=0,RUN=false,LD=0,racha=0,baja=false,LQ='';
+let LT=0,RUN=false;
 function loop(now){frame=0;if(document.hidden)return;
  const sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty?false:paso(dt,now);AFI.w=false;if(an){dirty=true;VRS++}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
- const fin=baja&&!dirty&&now-LD>(window.__lento?900:80);if(fin)dirty=true;
- if(dirty){dirty=false;if(window.__draw!==false){racha=!fin&&now-LD<(window.__lento||130)?racha+1:0;LD=now;camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);const q=an&&!fly&&!mode?'a':'c';if(LQ===q&&racha>1&&!lit&&!WIN)ESC.mide(q,sep,now);LQ=q;baja=false;
-   if(WIN)R3.clear();else if(q==='a')AFI.anda(ESC.k('a'));else{const k=racha?ESC.k('c'):1;AFI.vista(k);baja=k<.97}insDraw(racha>1&&ESC[q].i>0)}AFI.ok=false;AFI.k=-1}
- if(baja&&!frame)frame=requestAnimationFrame(loop);
- if(AFI.on&&!baja&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
+ if(dirty){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}
+ if(AFI.on&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
  if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=false}else invalidate()});

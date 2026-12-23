@@ -24,7 +24,7 @@ const ESM=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side
 
 /* ================= fregadero ================= */
 const FRG=new Body(SC);{const m=INOX(),cx=(SX0+SX1)/2,W=SX1-SX0,t=.006;
- FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.016),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.016),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.016),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
+ FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.025),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.025),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.025),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
  FRG.push(MX(cx,0,0));FRG.add(frameSweep([[.0170,.0004],[.0160,.0040],[.0140,.0052],[.0010,.0052],[-.0062,.0020],[-.0062,-.0060],[-.0010,-.0060],[0,.0004]],W/2,SZ,.004,.0008),m);FRG.pop();
  FRG.add(ring(.012,.020,-SD+.0008,-SD+.0030,.0006,40),M.ste,MX(SX1-.06,0,-.085)).add(cyl(.0121,-SD+.0006,-SD+.0012,.0002,30),M.blk2,MX(SX1-.06,0,-.085))}FRG.done();
 const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,2*SZ-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,0));POOL.userData.noFit=true;
@@ -49,6 +49,6 @@ const TP1=V3(XS+.0006,YO,0),TP0=V3(TX+.074,.0076,.112); // puesto y en la mesa
 const STW=stopwatch(MX(-.205,0,.150,0,.14));const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.3,true);
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,.0004,.215);
 /* ================= el agua que cae ================= */
-const JO=jet(SC,{r:RD*.93,n:110,ond:.55}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
+const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN,TAP,CAL);

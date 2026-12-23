@@ -71,3 +71,8 @@ Desde el 23 dic 2026 estas prácticas usan el motor 2 (`af/motor/`, ver su LEEME
 - Medir en el portátil: con EXT_disjoint_timer_query_webgl2 (ms de tarjeta); el reloj de la tarjeta sube y baja, hay que alternar variantes y repetir. UHD 620, 1290×1230: 8 a 15 ms quieto y 11 a 18 en marcha.
 - t/par.sh app vistas…: publicada frente a la de trabajo; t/parche.py app: diferencias como sustituciones, para probarlas en el portátil.
 - build.py, mk.py y pub.sh aceptan otro bloque: lab y labn en app.json y cfg.json.
+
+# LO QUE RUBÉN ENCONTRÓ AL USARLAS (23 dic 2026, 18 h) Y CÓMO SE EVITA
+- «Hay puntos negros por todos lados» y la mesa casi blanca, solo en su portátil: en Intel (UHD 620, ANGLE D3D11), el bucle de 9 muestras del reflejo del tablero (`for(int i…)` con `mod` y `textureLod(tRf…)`) da valores mucho más altos de lo que toca cuando el mismo sombreador lleva `discard` (mesa con fregadero). Los puntos oscuros eran los únicos bien calculados. Arreglo: muestras escritas una a una, sin bucle (motor/eng.js). `common/eng.js` conserva el bucle porque otros módulos lo buscan por su texto: si una práctica del motor común tiene fregadero, hay que cambiarlo.
+- «Cada vez que hay movimiento, todo se desenfoca y se pixela», «la imagen tiembla»: era la resolución variable y la mezcla de fotogramas. Quitadas. No se comprueba con imágenes fijas ni en el servidor: hay que mirarlo en su portátil y con la práctica en marcha.
+- «Se ha agotado el agua y sigue saliendo»: todo proceso se lleva hasta el final antes de publicar (t/fin.js). Un tope puesto a mano (`cl(…,0,…)`) esconde estos fallos: el caudal tiene que salir del nivel, y el chorro, del caudal. `boca()` (motor/jet.js) da el chorro, las últimas gotas y el final.
