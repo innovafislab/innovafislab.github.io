@@ -1,7 +1,7 @@
 /* ================= fuente regulada, de 0 a 12 V y de 0 a 2 A ================= */
 // La de la foto: a la izquierda, el interruptor con su piloto y las tomas fijas de alterna, que aquí no se usan; a la derecha, los mandos de la tensión y del límite de corriente, el piloto rojo de este y la salida de continua. Usa emo_apa.js y emo_fue.js
 const F12={W:.2250,H:.1680,D:.2000,V:[.0180,.0880],A:[.0735,.0880],sw:[-.0600,.0880],p:[.0480,.0470],n:[.0480,.0280],ac:[[-.0710,.0470],[-.0450,.0470],[-.0710,.0280],[-.0450,.0280]]};
-function fuente12(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=F12,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D);espaldaPH(B,W,H,D,-.0600,.0450,['Fuente regulada','230 V ∼  50/60 Hz','Fusible  T 1,6 A','0 … 12 V ⎓ / 0 … 2 A'],'f12'+o.k);tomaRed(O,B,F,D,-.0600,.0450);
+function fuente12(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=F12,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D);espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente regulada','230 V ∼  50/60 Hz','Fusible  T 1,6 A','0 … 12 V ⎓ / 0 … 2 A'],'f12'+o.k);tomaRed(O,B,F,D,-.0600,RYE);
  hemb(B,Q(...F12.p),'r');hemb(B,Q(...F12.n),'b');for(const q of F12.ac)hemb(B,Q(...q),'k');
  // interruptor de pulsador: collar de níquel con el hueco del botón
  B.add(lathe([[.0056,0],[.0086,0],[.0086,.0030],[.0076,.0042],[.0056,.0042]],.0006,38,{cl:true}),M.nik,mul(Q(...F12.sw),AZ)).add(lathe([[.0057,.0004],[0,.0004]],.0001,24),M.blk2,mul(Q(...F12.sw),AZ));

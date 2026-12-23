@@ -1,7 +1,7 @@
 /* ================= transformador regulable con rectificador ================= */
 // El de la foto: un mando grande con dos escalas, de 0 a 15 V de alterna (la de fuera) y de 0 a 12 V de continua (la de dentro); a la izquierda, sus dos salidas; a la derecha, las tomas fijas de 6 V y 12 V con sus disyuntores, que aquí no se usan. Usa emo_apa.js y emo_fue.js
 const FT={W:.2250,H:.1680,D:.2000,V:[.0000,.0990],a0:-150,a1:150,sw:[-.0650,.0790],p:[-.0800,.0495],n:[-.0800,.0305],q:[[-.0520,.0495],[-.0520,.0305]],ac:[[.0480,.0440],[.0745,.0440],[.0480,.0250],[.0745,.0250]],dy:[[.0480,.0760],[.0745,.0760]],t:[.0000,.0265]};
-function fuenteT(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=FT,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D);espaldaPH(B,W,H,D,-.0600,.0450,['Transformador regulable','230 V ∼  50/60 Hz','Fusible  T 1,25 A','0 … 15 V ∼ / 0 … 12 V ⎓  5 A'],'ft'+o.k);tomaRed(O,B,F,D,-.0600,.0450);
+function fuenteT(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=FT,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D);espaldaAZ(B,W,H,D,-.0600,RYE,['Transformador regulable','230 V ∼  50/60 Hz','Fusible  T 1,25 A','0 … 15 V ∼ / 0 … 12 V ⎓  5 A'],'ft'+o.k);tomaRed(O,B,F,D,-.0600,RYE);
  hemb(B,Q(...FT.p),'r');hemb(B,Q(...FT.n),'b');for(const q of FT.q.concat(FT.ac))hemb(B,Q(...q),'k');
  // interruptor y disyuntores: collar de níquel con un botón negro
  for(const [i,q] of[FT.sw,...FT.dy].entries())B.add(lathe([[.0044,0],[.0072,0],[.0072,.0028],[.0062,.0038],[.0044,.0038]],.0005,34,{cl:true}),M.nik,mul(Q(...q),AZ)).add(lathe([[0,-.0010],[.0042,-.0010],[.0042,i?.0062:.0044],[.0034,i?.0072:.0054],[0,i?.0074:.0056]],.0007,26),ME.neg,mul(Q(...q),AZ));

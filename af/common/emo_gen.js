@@ -3,7 +3,7 @@
 const GF={W:.2250,H:.1680,D:.1900,t:.12,mu:[-.0665,.0850],fr:[-.0224,.0850],on:[.0223,.0850],am:[.0665,.0850],tr:[.0665,.0575],bn:[.0220,.0320],s:[.0560,.0320],m:[.0760,.0320]};
 const GMU=[1,10,100,1e3,1e4],GML=['1','10','100','1k','10k'];
 // o: k, clave; cl: {s: [color, salida], m: …}: clavijas puestas en la salida
-function generador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,t}=GF,h0=.0300,F=O.F=mul(MX(0,h0,0),MX(0,0,0,-t)),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D,{asas:[]});espaldaPH(B,W,H,D,-.0600,.0450,['Generador de funciones','230 V ∼  50/60 Hz','Fusible  T 0,25 A','1 Hz … 100 kHz'],'gen'+o.k);tomaRed(O,B,F,D,-.0600,.0450);
+function generador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,t}=GF,h0=.0300,F=O.F=mul(MX(0,h0,0),MX(0,0,0,-t)),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D,{asas:[]});espaldaAZ(B,W,H,D,-.0600,RYE,['Generador de funciones','230 V ∼  50/60 Hz','Fusible  T 0,25 A','1 Hz … 100 kHz'],'gen'+o.k);tomaRed(O,B,F,D,-.0600,RYE);
  hemb(B,Q(...GF.s),'r');hemb(B,Q(...GF.m),'b');hemb(B,Q(...GF.tr),'k');bncAt(B,Q(...GF.bn));
  O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...GF[j],.0016),c,a));
  frenteAZ(B,W,H,(x,X,Y)=>{const m=q=>q.map(v=>v*1000);tx(x,'Generador de funciones',X(-95),Y(145.5),5.6,'left',700);x.lineWidth=.42;const [ax,ay]=m(GF.mu),[bx,by]=m(GF.fr),[cx,cy]=m(GF.on),[dx,dy]=m(GF.am),pt=(u,v,a,r)=>[X(u+r*Math.sin(a*DEG)),Y(v+r*Math.cos(a*DEG))],ra=(u,v,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(u,v,a,r0));x.lineTo(...pt(u,v,a,r1));x.stroke()};
