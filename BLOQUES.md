@@ -10,6 +10,7 @@
 | Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
 | Ampliación | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
+| FAI, Ing. Mecánica | Física Aplicada a la Ingeniería, IMec (`#fai`) | `app-fai-*` | `af/fai-*`, `af/common/fai_*.js` |
 
 ## Bloques libres
 
@@ -20,7 +21,7 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
 
-Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
+La carpeta `online/` y las `app-fai-*-exp.html` (simulaciones con código de los alumnos de FAI) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
 
 ## Prácticas sin simulación
 
@@ -45,3 +46,5 @@ Cuántica: las nueve prácticas ya tienen simulación. Se rehacen ocho con el mo
 Mecánica: las simulaciones del bloque, rehechas con el motor nuevo y con sonido (desde el 23 dic 2026). Publicadas: momento y momento angular, teorema de Steiner y oscilaciones forzadas. Ahora, sus colores (menos vivos) y el giróscopo. La rueda de Maxwell se queda en la versión anterior, por decisión del profesor: no se rehace (`af/mec-max` no se publica). Vibración de cuerdas enlaza la práctica de Acústica y Fluidos, `app-flu-vibracion-cuerdas.html?lab=mecanica`. Para el puesto 1: falta que `af/vib` lea `?lab=mecanica`, como hace Stefan-Boltzmann con `?lab=termo`, para que la flecha de la cabecera vuelva a Mecánica Clásica. Tres módulos que pueden servir a otros, sin tocar el motor común: `mec_luz.js` (la sombra se rehace en el mismo fotograma y solo en las baldosas de la mesa y en las piezas a las que llega: de 9 a 3 ms en el portátil), `mec_motor.js` (sombreado corto, orden de dibujo, menos triángulos de lejos y nitidez fija: de 14 a 7 ms por fotograma) y `mec_fondo.js` (un aula de laboratorio luminosa y desenfocada como fondo y como reflejo de los metales, en vez de la nave gris). Las tres que también están en IOI (momento y momento angular, Steiner y giróscopo) las hace Mecánica como `app-mec-*`: quien lleve IOI no tiene que repetirlas, solo enlazarlas.
 
 Ampliación: las siete simulaciones del bloque (resistencia interna, ley de Ohm, condensador, campo eléctrico, campo magnético, inducción y carga específica), con la mesa, la luz y los sonidos del motor nuevo, y los aparatos comparados con las fotos (desde el 23 dic 2026).
+
+FAI de Ingeniería Mecánica (encargado por el profesor el 23 dic 2026): circuito RLC, ahora; después, péndulos acoplados. Los dos se rehacen en 3D con el motor nuevo, con la misma física y el mismo código de montaje que la versión con código. El péndulo de Pohl y los modos normales de la cuerda se copian de Mecánica Clásica y de Acústica y Fluidos. El péndulo simple y la ley de Hooke esperan a que los rehaga el Laboratorio de Física.
