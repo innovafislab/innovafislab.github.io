@@ -1570,7 +1570,9 @@ const HILOS=[];HILOS.pon=()=>{const v=.62*2*Math.tan(CAM.fov*Math.PI/360)/Math.m
 function hiloL(par,m,r=.00028){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,8,1,true).translate(0,.5,0),m),u=V3(0,1,0);par.add(q);return {m:q,pon(a,b){const d=b.clone().sub(a),l=d.length();q.position.copy(a);q.scale.set(1,Math.max(l,1e-6),1);q.quaternion.setFromUnitVectors(u,d.multiplyScalar(1/(l||1)))}}}
 /* ================= las prácticas de Mecánica Clásica en el motor 2 ================= */
 // Las piezas que se mueven se declaran con LUZ.movil(grupo o cuerpo); LUZ.todo() rehace la luz de lo fijo cuando cambia la disposición
-const LUZ={mv:[],movil(o){const g=o.isObject3D?o:o.g;LUZ.mv.push(g);movil(g)},todo(){BAKE.request()}};
+const LUZ={mv:[],movil(o){const g=o.isObject3D?o:o.g;LUZ.mv.push(g);movil(g)},todo(){BAKE.request()},
+ // la sombra de una pieza grande que se mueve a medio metro de la pared sale a manchas: con pared(), la pared se queda con la luz de lo que no se mueve
+ pared(){const v=uPA.tPA.value;Object.defineProperty(uPA.tPA,'value',{get:()=>BAKE.done?LM.pe.texture:LM.p?LM.p.texture:v,set(){}})}};
 // piezas que se deforman en la tarjeta gráfica o que se dibujan por trozos: siempre con todos sus triángulos
 const sinLod=B=>{for(const q of B.casters){const l=q.geometry.userData.lod;l.fill(l[0])}};
 /* ================= partes de la práctica, en la cabecera (como en Electromagnetismo) ================= */
@@ -1715,9 +1717,7 @@ const CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-33],[14,-46
 CAL_T.userData.noFit=true;CAL_T.applyMatrix4(mul(MX(-.600,.0004,-.040,0,-.12),MX(0,0,0,-Math.PI/2)));
 const RGG=new THREE.Group();SC.add(RGG);const MRG=mul(MX(-.625,.0001,.060,0,-.10),MX(0,0,0,-Math.PI/2)),RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[DIS,PES,CUR,PTA,...ALI.todo,RGG,CAL,CSL])LUZ.movil(o);
-// la sombra del disco en la pared, a medio metro de él, sale a manchas: la pared se queda con la luz de lo que no se mueve
-{const v=uPA.tPA.value;Object.defineProperty(uPA.tPA,'value',{get:()=>BAKE.done?LM.pe.texture:LM.p?LM.p.texture:v,set(){}})}
+for(const o of[DIS,PES,CUR,PTA,...ALI.todo,RGG,CAL,CSL])LUZ.movil(o);LUZ.pared();
 
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
