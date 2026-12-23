@@ -1,8 +1,8 @@
 /* ================= materiales de esta práctica ================= */
 const MT={
- al:torneado('al','#dfe2e4',.19,'vec3(.88,.89,.90)'),cu:torneado('cu','#e9b299',.17,'vec3(.82,.66,.56)'),
+ al:torneado('al','#c6ccd4',.19,'vec3(.86,.88,.90)',{pie:1}),cu:torneado('cu','#e9b299',.17,'vec3(.82,.66,.56)',{pie:1}),
  ais:mat('#8d9296',.55,0,{cloud:.2,id:'ais'}),blo:mat('#17181a',.46,0,{grain:.000030,gs:.014,cloud:.2,scr:.35,wear:.3,wcol:'#55585c',id:'blo'}),
- crj:mat('#b51d18',.42,0,{cloud:.12,id:'crj'}),caz:mat('#1f55a8',.42,0,{cloud:.12,id:'caz'}),cne:mat('#1a1b1d',.45,0,{cloud:.12,id:'cne'})};
+ crj:mat('#a81a22',.42,0,{cloud:.12,id:'crj'}),caz:mat('#1f55a8',.42,0,{cloud:.12,id:'caz'}),cne:mat('#1a1b1d',.45,0,{cloud:.12,id:'cne'})};
 const MV=movs(4);
 
 /* ================= los aparatos, cada uno en su grupo ================= */

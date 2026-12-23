@@ -30,3 +30,5 @@ if(SCN.haya&&TABL){const H=SCN.haya,n=v=>v.toFixed(5),W=TBL.x1-TBL.x0,D=TBL.z1-T
  const m=TABL.material,f=m.onBeforeCompile,k=m.customProgramCacheKey,U={value:rt.texture};m.customProgramCacheKey=()=>k.call(m)+'haya';m.onBeforeCompile=s=>{f(s);s.uniforms.tHy=U;let t=s.fragmentShader;const i=t.indexOf('{vec2 p=vWP.xz;vec4 a=texture2D(tN,p*1.3+.21)'),j=t.indexOf('.24,.8);}',i);if(i<0||j<0){console.warn('tfe_luz: la mesa común ha cambiado');return}
   t=t.slice(0,i)+`{vec2 p=vWP.xz;vec4 a=texture2D(tHy,(p-vec2(${n(TBL.x0)},${n(TBL.z0)}))/vec2(${n(W)},${n(D)}));float fw=max(fwidth(p.x)+fwidth(p.y),1e-6),k2=clamp(.0007/fw-.35,0.,1.);vec3 c=a.rgb*a.rgb;if(k2>0.){vec4 b=texture2D(tN,vec2(p.x*5.3,p.y*97.)),d=texture2D(tN,vec2(p.x*13.,p.y*57.));c*=1.+k2*(.20*(b.r-.5)-.20*step(.63,d.r));}diffuseColor.rgb=c;roughnessFactor=clamp(.30+.22*(a.a-.4),.2,.7);}`+t.slice(j+9);s.fragmentShader=t.replace('uniform sampler2D tRf;','uniform sampler2D tRf,tHy;')}}
 uFT.uTh.value=.004; // el canto lejano de la mesa, apenas suavizado
+// el plástico rojo, al sol, se iba al naranja: algo más oscuro y más frío
+if(M.red)M.red.color.copy(lin('#ad1f2c'));

@@ -2,7 +2,7 @@
 // Un cilindro de metal con una resistencia dentro. La resistencia se calienta con la potencia I·V y le cede el calor al cilindro; este pierde un poco hacia el aire, más cuanto más caliente está. La sonda lo sigue con algo de retraso
 const NM=['Aluminio','Cobre'],MAS=[.2264,.7486],VMX=20,IMX=5,CH=3.5,KH=.75,TAUS=5; // masas (kg); tensión y corriente máximas de la fuente; capacidad de la resistencia (J/K) y cómo cede el calor (W/K); retraso de la sonda (s)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: resistencia de cada cilindro a 20 °C (Ω), temperatura del laboratorio (°C), calor específico de cada pieza (J/kg·K, según la aleación), pérdidas (W/K) y calibración del termopar
-function newLab(){const u=()=>rnd()*2-1;return {R:[11.15+.12*u(),11.15+.12*u()],Ta:20.6+1.6*rnd(),c:[866+3*u(),376+1.5*u()],g:.022+.0015*u(),kt:1+.002*u(),ot:.15*u()}}
+function newLab(){const u=()=>rnd()*2-1;return {R:[11.15+.12*u(),11.15+.12*u()],Ta:20.6+1.6*rnd(),c:[866+3*u(),373.5+1.5*u()],g:.022+.0015*u(),kt:1+.002*u(),ot:.15*u()}}
 let LAB=newLab();const SESV=1;
 // m: cilindro conectado (0, aluminio; 1, cobre); on: fuente encendida; vc, vf: mandos de tensión, grueso y fino (V); il: límite de corriente (A); t: cronómetro (s); run: en marcha; pa: tiempo parcial, si la pantalla lo está enseñando; vel: a cuántas veces lo real va el tiempo
 const initState=()=>({m:0,on:1,vc:12,vf:0,il:3,t:0,run:1,pa:null,vel:1});
@@ -42,7 +42,7 @@ function setVel(v){S.vel=v;SON.tecla(null,.25);sig()}
 function applyState(){D.kv=S.vc;D.kf=S.vf;D.ki=S.il;D.po=S.on;cual();red();D.tf=D.tt=D.tc=9;pantallas(0);wSync();invalidate()}
 function reinicio(){S=initState();D.T=[LAB.Ta,LAB.Ta];D.h=D.s=LAB.Ta;applyState();mcSync()}
 D.T=[LAB.Ta,LAB.Ta];D.h=D.s=LAB.Ta;
-function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.R)&&x.R.every(v=>v>10&&v<13)&&x.Ta>19&&x.Ta<24&&Array.isArray(x.c)&&x.c[0]>850&&x.c[0]<920&&x.c[1]>370&&x.c[1]<395&&x.g>.015&&x.g<.05&&Math.abs(x.kt-1)<.01&&Math.abs(x.ot)<.5))return;LAB={R:x.R.map(Number),Ta:+x.Ta,c:x.c.map(Number),g:+x.g,kt:+x.kt,ot:+x.ot};
+function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.R)&&x.R.every(v=>v>10&&v<13)&&x.Ta>19&&x.Ta<24&&Array.isArray(x.c)&&x.c[0]>850&&x.c[0]<920&&x.c[1]>365&&x.c[1]<395&&x.g>.015&&x.g<.05&&Math.abs(x.kt-1)<.01&&Math.abs(x.ot)<.5))return;LAB={R:x.R.map(Number),Ta:+x.Ta,c:x.c.map(Number),g:+x.g,kt:+x.kt,ot:+x.ot};
  S=Object.assign(initState(),{m:s.m?1:0,on:s.on?1:0,vc:f('vc',0,VMX,12),vf:f('vf',-.5,.5,0),il:f('il',0,IMX,3),t:f('t',0,5999,0),run:s.run?1:0,vel:[0,1,5,15].includes(s.vel)?s.vel:1});const T=Array.isArray(s.Z)&&s.Z.length===4&&s.Z.every(v=>v>15&&v<260)?s.Z:null;D.T=T?[T[0],T[1]]:[LAB.Ta,LAB.Ta];D.h=T?T[2]:LAB.Ta;D.s=T?T[3]:LAB.Ta}
 addEventListener('pagehide',()=>{S.Z=[...D.T,D.h,D.s]},{capture:true});document.addEventListener('visibilitychange',()=>{S.Z=[...D.T,D.h,D.s]},{capture:true});
 
@@ -89,7 +89,7 @@ tag(FUE.B,'fue');tag(POL.B,'pol');tag(CABZ,'cic');for(const m of[0,1]){tag(CIL[m
 // mandos de la fuente: se giran arrastrando alrededor o a los lados, con la rueda o tocando un número de la escala
 [['mi',0,()=>S.il,setI,0,IMX],['mf',1,()=>S.vf,setF,-.5,.5],['mv',2,()=>vSet(),setV,0,VMX]].forEach(([k,j,g,w,a,b])=>{const c=()=>scr(V3(FBK.kx[j],FBK.y0+FBK.ky,.018).applyMatrix4(GF.matrixWorld)),an=e=>{const [x,y]=c();return Math.atan2(e.clientX-x,-(e.clientY-y))},u=t=>cl((t/DEG+135)/270,0,1);
  KEYS[k]={wheel(q){w(g()+q*(b-a)*.02)},tap(h){},dbl:dbF,grab(h,e){let t0=an(e),v0=g(),t=0;return {move(q){const n=an(q);let d=n-t0;d=((d+3*Math.PI)%(2*Math.PI))-Math.PI;t0=n;t+=d;w(v0+t/(270*DEG)*(b-a))},end(){if(Math.abs(t)<.02){const [x,y]=c(),r=Math.hypot(e.clientX-x,e.clientY-y),R=Math.abs(scr(V3(FBK.kx[j]+.0125,FBK.y0+FBK.ky,.018).applyMatrix4(GF.matrixWorld))[0]-x);if(r>R*.95)w(a+u(an(e))*(b-a))}}}}};
- caja3(GF,mul(MX(FBK.kx[j],FBK.y0+FBK.ky,.0090),AZ),new THREE.CylinderGeometry(.0190,.0190,.0190,24),k)});
+ caja3(GF,mul(MX(FBK.kx[j],FBK.y0+FBK.ky,.0118),AZ),new THREE.CylinderGeometry(.0190,.0190,.0240,24),k)});
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}
 caja3(GF,MX(FBK.px,FBK.y0+FBK.py,.004),new THREE.BoxGeometry(.020,.020,.014),'int');caja3(GR,MX(.018,.010,0),new THREE.BoxGeometry(.036,.024,.086),'crd');caja3(GR,MX(-.018,.010,0),new THREE.BoxGeometry(.036,.024,.086),'cri');
 const HLG={};{const q=new THREE.Mesh(G_MFB(1)[0],M.nik);q.applyMatrix4(MX(FBK.kx[2],FBK.y0+FBK.ky,.0002));q.visible=false;GF.add(q);HLG.mv=[q]}
