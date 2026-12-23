@@ -45,6 +45,12 @@ const SON=(()=>{const K='ifl:son',K2='ifl:mudo';let c=null,M=null,on=true,A=[];t
   pinza(p,v=1){this.roce({f:[['bandpass',2600,1.3]],v:.07*v,a:.004,d:.018,p});this.golpe([[1480,.030,.045],[2870,.022,.030],[4350,.010,.018],[540,.040,.022]],v,p,.022);this.roce({f:[['bandpass',3600,1.6]],v:.10*v,a:.0005,d:.009,p,t:.022})},
   // un aparato que se apoya en la mesa
   apoya(p,v=1){this.madera(p,.55*v);this.goma(p,.5*v)},
+  // jinete que corre por el banco: metal sobre metal con algo de grasa, un siseo grave y algún roce suelto; d: lo que ha corrido (m)
+  jinete(p,d,v=1){const n=Math.min(7,1+Math.round(Math.abs(d)/.0022));for(let i=0;i<n;i++)this.roce({r:'m',f:[['bandpass',620+380*Math.random(),1.1],['highpass',260]],v:(.055+.05*Math.random())*v,a:.004,d:.030+.020*Math.random(),p,t:(i+Math.random()*.7)*.014});if(Math.random()<.18)this.golpe([[2150+700*Math.random(),.006,.03]],v,p)},
+  // plancha de plástico que roza al salir de la pila o al entrar entre las placas
+  plancha(p,v=1){this.roce({f:[['bandpass',2600,.8],['highpass',900],['lowpass',6200]],v:.055*v,a:.05,s:.10,d:.16,p});this.roce({r:'m',f:[['bandpass',340,1.2]],v:.10*v,a:.03,d:.18,p})},
+  // la placa llega a tope contra las planchas: golpe seco y sordo, con un poco del metal
+  golpea(p,v=1){this.madera(p,.42*v,1.5);this.golpe([[610,.030,.10],[1240,.012,.07],[2330,.006,.05]],v,p)},
  pasa(){on=!on;try{localStorage.setItem(K,on?'1':'0');localStorage.setItem(K2,on?'0':'1')}catch(e){}if(on)abre();else if(c)c.suspend().catch(()=>{});ui();return on}};
  const ui=()=>{const b=$('#sndBtn');if(!b)return;b.classList.toggle('mudo',!on);b.setAttribute('aria-pressed',on);b.title=on?'Quitar el sonido':'Activar el sonido';b.setAttribute('aria-label',b.title)};O.ui=ui;
  {const a=document.querySelector('#augBtn'),h='<svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true"><path d="M1.5 5.6 H4.3 L8.3 2.2 V13.8 L4.3 10.4 H1.5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path class="si" d="M11.3 5.3 a3.9 3.9 0 0 1 0 5.4 M13.7 3 a7.2 7.2 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="no" d="M11.7 5.7 L16.3 10.3 M16.3 5.7 L11.7 10.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',b=document.createElement('button');b.type='button';b.className='fbtn snd';b.id='sndBtn';b.innerHTML=h;(a||document.querySelector('#vwBtn')).after(b)}
