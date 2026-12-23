@@ -29,7 +29,7 @@ const F2=(u,v,z=0)=>MX(mm(u-80),mm(52.5-v),MD/2+z),B2=(u,v,z=0)=>mul(MX(mm(u-80)
 const MSK={h1:[70.5,10.5],h2:[89.5,10.5],u1:[34,81],u2:[126,81]},MRE={r1:[15,81],r2:[34,81]},KIP=[20,62.5],KUC=[137,62.5],MDB=[137,33],MHB=[137,31],NOU=46.5,NOV=34;
 const ABS=mat('#25282b',.52,.02,{grain:.000085,gs:.075,cloud:.25,scr:.20,wear:.12,wcol:'#5b5f62',id:'abs'}),VID=mat('#1a0807',.10,0,{cloud:.1,scr:.2,id:'vidr'});
 const MOB=new Body(MOD);{const a=[[-80,-52.5],[-33.5,-52.5],[-33.5,18.5],[33.5,18.5],[33.5,-52.5],[80,-52.5],[80,52.5],[-80,52.5]],o=[],n=a.length;a.forEach((p,i)=>{const e=a[(i+n-1)%n],f=a[(i+1)%n],u=q=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return [(q[0]-p[0])/l,(q[1]-p[1])/l,l]},A=u(e),C=u(f),r=i===2||i===3?4:2.6,s=[p[0]+A[0]*r,p[1]+A[1]*r],t=[p[0]+C[0]*r,p[1]+C[1]*r];for(let k=0;k<=5;k++){const w=k/5,v=1-w;o.push([v*v*s[0]+2*v*w*p[0]+w*w*t[0],v*v*s[1]+2*v*w*p[1]+w*w*t[1]])}const L=C[2]-2*r,m=Math.floor(L/9);for(let k=1;k<m;k++)o.push([t[0]+C[0]*L*k/m,t[1]+C[1]*L*k/m])});
- MOB.add(cuExt(o,MD,.0013,3,[],.0095),ABS,MX(0,0,-MD/2));
+ MOB.add(cuExt(o,MD,.0013,2,[],.013),ABS,MX(0,0,-MD/2));
  // junta entre las dos mitades de la caja, y ranura de los dos lados del hueco por la que entra la placa
  for(const s of[-1,1])MOB.add(rbox(.0004,MH-.006,.0009,.0001,.03),M.blk2,MX(s*(MW/2+.00002),0,-.002)).add(rbox(.0006,.069,.0040,.0002,.03),M.blk2,MX(s*(.0335-.0001),-.0170,0));
  // tornillos de hueco hexagonal, hundidos, delante y detrás

@@ -16,6 +16,8 @@ function cuDiv(P,L){for(let it=0;it<7;it++){const O=[];let ch=false;for(let i=0;
 // pieza recortada con los cantos redondeados: contorno en mm, grosor y bisel en m, n pasos del bisel; h: agujeros (contornos en mm); L: tamaño de las celdas
 function cuExt(pts,t,b=.001,n=3,h=[],L=.012,ang=38){const v=q=>q.map(p=>new THREE.Vector2(mm(p[0]),mm(p[1]))),s=new THREE.Shape(v(pts));for(const q of h)s.holes.push(new THREE.Path(v(q)));let g=new THREE.ExtrudeGeometry(s,{depth:t-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:n,curveSegments:8,steps:Math.max(1,Math.round(t/L))}).translate(0,0,b);
  if(g.index)g=g.toNonIndexed();const P=cuDiv(Array.from(g.attributes.position.array),L),o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));return crease(o,ang)}
+// ranura o listón diminuto: una caja sin cantos
+const cuTaco=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
 // contorno rectangular con las esquinas redondas, de (x0, y0) a (x1, y1), en mm
 const cuRR=(x0,y0,x1,y1,r,k=6)=>{const o=[];for(const [x,y,a] of[[x1-r,y1-r,0],[x0+r,y1-r,1],[x0+r,y0+r,2],[x1-r,y0+r,3]])for(let i=0;i<=k;i++){const t=(a+i/k)*Math.PI/2;o.push([x+r*Math.cos(t),y+r*Math.sin(t)])}return o};
 // rótulo sobre una cara plana, como rotulo(), pero dividido en celdas de c metros para que le llegue la misma luz que a la cara
@@ -24,10 +26,10 @@ const cuRot=(B,w,h,k,f,id,m,c=.012)=>{const n=B.m.size,o=new Set(B.m.keys());rot
 const cuT=(x,t,X,Y,h,al='center',w=600)=>{const P=t.split('_'),f=i=>{x.font=w+' '+h*(i%2?.68:1)+'px '+FONT;return i%2?h*.20:0};let m=0;P.forEach((q,i)=>{f(i);m+=x.measureText(q).width});let u=al==='center'?X-m/2:al==='right'?X-m:X;x.textAlign='left';P.forEach((q,i)=>{const d=f(i);x.fillText(q,u,Y+d);u+=x.measureText(q).width})};
 /* ----- caja de sobremesa: marco índigo, frente blanco algo hundido, carcasa antracita en dos mitades con rejilla ----- */
 const CUZ=-.0014; // plano del frente
-function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000;B.add(cuExt(cuRR(-w,0,w,h,5),.0200,.0014,3,[cuRR(-w+6.6,6.6,w-6.6,h-6.6,2.2).reverse()],.014),CU.ind,MX(0,0,-.0180)).add(rbox(W-.0120,H-.0120,.0030,.0004,.010),CU.pan,MX(0,H/2,CUZ-.0015));
+function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000;B.add(cuExt(cuRR(-w,0,w,h,5,4),.0200,.0014,2,[cuRR(-w+6.6,6.6,w-6.6,h-6.6,2.2,3).reverse()],.026),CU.ind,MX(0,0,-.0180)).add(rbox(W-.0120,H-.0120,.0030,.0004,.010),CU.pan,MX(0,H/2,CUZ-.0015));
  const z=-(D+.0170)/2,d=D-.0170;for(const [y0,y1] of[[.0006,H*.485],[H*.485+.0010,H-.0006]])B.add(rbox(W-.0016,y1-y0,d,.0034,.016),CU.ant,MX(0,(y0+y1)/2,z));B.add(rbox(W-.0040,.0040,d-.004,.0008,.05),M.blk2,MX(0,H*.485+.0005,z));
- const n=Math.floor((W-.050)/.0082);for(const [q,l] of[[-.0480,.034],[-D+.034,.026]])for(let i=0;i<n;i++)B.add(rbox(.0036,.0012,l,.0005,.05),M.blk2,MX((i-(n-1)/2)*.0082,H-.0010,q));
- for(const s of[-1,1])for(const y of[.30,.36,.42,.60,.66,.72])B.add(rbox(.0012,.0030,d*.62,.0005,.05),M.blk2,MX(s*(W/2-.0012),H*y,z))}
+ const n=Math.floor((W-.050)/.0082);for(const [q,l] of[[-.0480,.034],[-D+.034,.026]])for(let i=0;i<n;i++)B.add(cuTaco(.0036,.0012,l),M.blk2,MX((i-(n-1)/2)*.0082,H-.0010,q));
+ for(const s of[-1,1])for(const y of[.30,.36,.42,.60,.66,.72])B.add(cuTaco(.0012,.0030,d*.62),M.blk2,MX(s*(W/2-.0012),H*y,z))}
 // asa abatible, plegada debajo del frente, que inclina la caja, y dos pies de goma detrás. P: matriz de la caja; t: inclinación (< 0: el frente mira hacia arriba); y: altura del borde de abajo del frente
 function pataIN(B,P,W,D,t,y){const w=W*1000/2-10,q=mul(P,MX(0,0,-.020,-t)),yb=-(y-.020*Math.sin(-t));B.add(cuExt([[-w,.1],[-w,yb*1000+4],[-w+4,yb*1000],[w-4,yb*1000],[w,yb*1000+4],[w,.1],[w-9,.1],[w-9,yb*1000+9],[-w+9,yb*1000+9],[-w+9,.1]],.0090,.0010,2,[],.02),CU.neg,mul(q,MX(0,0,-.0045)));
  for(const s of[-1,1]){const z=-D+.022,h=y+z*Math.sin(-t);B.add(cyl(.0075,-h/Math.cos(t)-.0003,.0010,.0012,24),M.gom,mul(P,MX(s*(W/2-.022),0,z,-t)))}}
@@ -39,7 +41,7 @@ function mandoIN(par,m,r=.0085,h=.0150){const o=new THREE.Group(),g=new THREE.Gr
 // escala de un mando: arco de 270°, n marcas (gruesas y numeradas las de L)
 function escMando(x,X,Y,r,n,L,h=3.4){x.lineWidth=.45;x.beginPath();x.arc(X,Y,r,(-135-90)*DEG,(135-90)*DEG);x.stroke();for(let i=0;i<=n;i++){const a=(-135+270*i/n)*DEG,s=Math.sin(a),c=-Math.cos(a),t=L[i];x.beginPath();x.moveTo(X+r*s,Y+r*c);x.lineTo(X+(r+(t?2.1:1.3))*s,Y+(r+(t?2.1:1.3))*c);x.stroke();if(t){x.font='600 '+h+'px '+FONT;x.textAlign='center';const q=r+3.6+x.measureText(t).width*.42;x.fillText(t,X+q*s,Y+q*c+h*.36)}}}
 // base en Y de fundición, con pies de nivelación blancos y el prisionero de la varilla cuadrada; a: hacia dónde va el primer brazo
-const TRY=.0140,TRH=.0270,TRL=112;const G_TRY=(()=>{const o=[],w=17,w1=15;for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),p=(u,v)=>o.push([u*c-v*s,u*s+v*c]);for(let i=0;i<=8;i++)p(14+(TRL+4-14)*i/8,-(w+(w1-w)*i/8));for(let i=1;i<8;i++){const a=-Math.PI/2+i/8*Math.PI;p(TRL+4+7*Math.cos(a),w1*Math.sin(a))}for(let i=8;i>=0;i--)p(14+(TRL+4-14)*i/8,w+(w1-w)*i/8)}return cuExt(o,TRH,.0036,4,[],.012,30).rotateX(-Math.PI/2)})();
+const TRY=.0140,TRH=.0270,TRL=112;const G_TRY=(()=>{const o=[],w=17,w1=15;for(let k=0;k<3;k++){const t=k*2*Math.PI/3,c=Math.cos(t),s=Math.sin(t),p=(u,v)=>o.push([u*c-v*s,u*s+v*c]);for(let i=0;i<=8;i++)p(14+(TRL+4-14)*i/8,-(w+(w1-w)*i/8));for(let i=1;i<8;i++){const a=-Math.PI/2+i/8*Math.PI;p(TRL+4+7*Math.cos(a),w1*Math.sin(a))}for(let i=8;i>=0;i--)p(14+(TRL+4-14)*i/8,w+(w1-w)*i/8)}return cuExt(o,TRH,.0036,3,[],.017,30).rotateX(-Math.PI/2)})();
 function tripIN(B,x,z,a=0){B.push(MX(x,0,z,0,a));B.add(G_TRY,CU.fun,MX(0,TRY,0)).add(cyl(.0230,TRY+TRH-.004,TRY+TRH+.0030,.0012,44),CU.fun).add(rbox(.0136,.0016,.0136,.0003,.01),M.blk2,MX(0,TRY+TRH+.0024,0));
  for(let k=0;k<3;k++){const t=k*2*Math.PI/3,q=MX(mm(TRL)*Math.cos(t)*.93,0,-mm(TRL)*Math.sin(t)*.93);B.add(lathe([[0,.0002],[.0150,.0002],[.0176,.0030],[.0176,.0090],[.0140,.0128],[.0070,.0136],[.0070,TRY+.002]],.0014,44),CU.pie,q)}
  B.add(cyl(.0100,.0010,TRY+.002,.0012,30,{mod:KN(18,.05)}),CU.neg);B.pop()}
@@ -65,7 +67,7 @@ function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fill
  x.fillStyle='#d3d7d2';x.beginPath();x.roundRect?x.roundRect(26,381,198,68,6):x.rect(26,381,198,68);x.fill();for(const [j,t,X] of PJK){x.fillStyle=j==='mA'||j==='10A'?ro:az;x.textAlign='center';x.font='700 13.5px '+FONT;x.fillText(t,X,398)}
  x.fillStyle=az;x.font='600 7.4px '+FONT;for(const [t,X] of[['10 A MÁX.',44],['200 mA MÁX.',98],['COMÚN',152],['750 V MÁX.',206]])x.fillText(t,X,446.5);x.restore()}
 // Va en su grupo, O.G, que apoya en la mesa por su origen (borde de abajo, en el centro); O.at(x, z, giro) lo coloca. role: rótulo que lleva debajo de la pantalla; lean: cuánto se echa hacia atrás (rad)
-function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,4,[],.013,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,2,[],.009,34).translate(0,PH_/2,PD_-.0060);
+function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,3,[],.018,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,1,[],.014,34).translate(0,PH_/2,PD_-.0060);
  B.push(T);B.add(G_PB.h,CU.hol).add(G_PB.p,CU.bla);
  // la goma lleva nervios en los flancos
  for(const s of[-1,1])for(const [v,u] of[[56,122.6],[66,122.8],[76,123],[86,123.2],[255,119.6],[265,119.8],[275,119.6],[285,119.2],[405,113.2],[415,114],[425,115]])B.add(rbox(.0022,.0016,PD_*.50,.0006,.03),CU.hol,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));

@@ -94,4 +94,4 @@ mcSl(()=>({l:()=>'Corriente',n:'Corriente en la muestra',a:-1,b:1,s:.001,f:.002,
 mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>S.md,w:v=>setM(Math.round(v)),hl:'pol'}));
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
-const API={D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
+const API={CUM,CUB,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
