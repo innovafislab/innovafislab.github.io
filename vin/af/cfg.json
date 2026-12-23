@@ -594,19 +594,19 @@
   ]
  },
  "tfe-gases": {
-  "file": "app-tfe-capacidad-gases.html",
+  "file": "_tfe-gases.html",
   "h4": "Capacidad calorífica de los gases",
   "name": "tfe-capacidad-gases",
   "lab": "termo",
   "view": [
-   0.03,
-   0.31,
-   1.27,
+   0.02,
+   0.33,
+   1.32,
    0.012,
-   0.163,
-   -0.04
+   0.172,
+   -0.03
   ],
-  "js": "__app.calienta(1);for(let i=0;i<120;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.calienta(1);for(let i=0;i<105;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
   "crop": [
    110,
