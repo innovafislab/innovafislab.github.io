@@ -340,7 +340,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p data-en="&lt;b&gt;Stopwatch.&lt;/b&gt; The yellow button starts and stops the watch independently. The grey button resets it when stopped. For the table, use ‘Start’ to reset the counter and watch together and avoid pressing SET during a run."><b>Cronómetro.</b> El botón amarillo arranca y para el reloj de forma independiente. El gris lo pone a cero cuando está parado. Para registrar una serie en la tabla usa «Empezar» y evita pulsar SET durante la medida.</p>
 <p data-en="&lt;b&gt;Calliper.&lt;/b&gt; ‘Fit jaws’ brings the jaw into contact with the cylinder. Remove it and close the jaws to check zero. Enlarge the details with the wheel or pinch gesture. Close the calliper to resume the experiment."><b>Calibre.</b> «Ajustar» lleva la mordaza hasta el cilindro. Puedes retirarlo y cerrar a cero para comprobar la escala. Amplía el detalle con la rueda o dos dedos. Al cerrar el calibre se reanuda el experimento.</p>
 <p data-en="&lt;b&gt;Air and pressure.&lt;/b&gt; The orange control shows the air flow. The pulses travel faster at higher flow. The colour in the flask represents pressure relative to equilibrium. Red indicates compression and blue expansion."><b>Aire y presión.</b> El botón naranja muestra el recorrido del aire. Los pulsos viajan más deprisa cuanto mayor es el caudal. El color del matraz representa la presión respecto al equilibrio. El rojo indica compresión y el azul, expansión.</p>
-<p id="cameraGuide" data-en="&lt;b&gt;View.&lt;/b&gt; Drag to orbit. Zoom with the wheel or pinch. Pan with the right mouse button or two fingers. Use the magnifier or double-click to examine an instrument and repeat to return. The two enlarged displays also support zoom."><b>Vista.</b> Arrastra para girar, amplía con la rueda o con dos dedos y desplaza con el botón derecho o dos dedos. Acércate con la lupa o con doble clic y repite para volver. También puedes ampliar las dos pantallas de detalle.</p>
+<p id="cameraGuide" data-en="&lt;b&gt;View.&lt;/b&gt; Drag to orbit. Zoom with the wheel or pinch. Pan with the right mouse button or two fingers. Use the magnifier, double-click or double-tap an instrument to zoom in. Repeat to go back. The two enlarged displays also support zoom."><b>Vista.</b> Arrastra para girar, amplía con la rueda o con dos dedos y desplaza con el botón derecho o dos dedos. Para acercarte, usa la lupa, haz doble clic o da dos toques sobre el aparato. Repite para volver. También puedes ampliar las dos pantallas de detalle.</p>
 </details>
 <p class="note" data-en="The simulation accounts for flow fluctuations, leakage through the clearance and flow in both directions through the vent.">La simulación incluye fluctuaciones del caudal, fugas por la holgura y paso del aire en ambos sentidos por la ranura.</p>
 <p class="note"><a target="_blank" rel="noopener" href="https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/04/04368-00/0436800E.PDF" data-en="Gas oscillator · PHYWE 04368.00">Oscilador de gas · PHYWE 04368.00</a><br>INNOVA-FIS-LAB · Universidad Rey Juan Carlos<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
@@ -1495,7 +1495,25 @@ function fitV0(){deskLayout();insLayout();const v=V0();
  let best=null,bc='',bp=false;
  for(const p of(PM()?[false]:bottomControls()?[true]:[false,true]))for(const c of(p||TALL?['']:['','br'])){mcBox.classList.toggle('bt',p);insDiv.classList.toggle('br',c==='br');const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bc=c;bp=p}}
  mcBox.classList.toggle('bt',bp);insDiv.classList.toggle('br',bc==='br');return best||{az:v.az,el:v.el,dist:TALL?3.4:2.6,tg:V3(0,.16,0)}}
-function camReset(){const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg)}
+// Punto de giro en el hueco entre mandos y visores. Las coordenadas
+// son tangentes de los ángulos desde el centro óptico del encuadre.
+let aimU=0,aimV=0;
+function camReset(){
+ const v=fitV0();az=v.az;el=v.el;dist=v.dist;TG.copy(v.tg);
+ aimU=aimV=0
+}
+function pivotOffset(sign){
+ const ca=Math.cos(az),sa=Math.sin(az),se=Math.sin(el),m=sign*dist;
+ TG.x+=m*(aimU*ca-aimV*sa*se);
+ TG.y+=m*aimV*Math.cos(el);
+ TG.z-=m*(aimU*sa+aimV*ca*se)
+}
+function orbit(dx,dy){
+ pivotOffset(1);
+ az-=dx*.008;
+ el=Math.max(.03,Math.min(Math.PI/2-.012,el+dy*.006));
+ pivotOffset(-1)
+}
 function camSet(){TG.y=Math.max(TG.y,CAM.near-dist*Math.sin(el));CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;resolution.size(w,h);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // En apaisado hay dos disposiciones posibles: se prueba el encuadre de cada una y se queda la que deja el montaje más grande en la ventana. La que ya está puesta solo se cambia si la otra gana con claridad.
@@ -1503,20 +1521,51 @@ function pickLayout(free){ASP0=box.clientWidth/Math.max(1,box.clientHeight);if(T
  if(!R3){if(LK!=='S')applyLayout('S');return}
  const k0=LK==='T'||free?'':LK,D={};for(const k of['W','S']){applyLayout(k);D[k]=fitV0().dist}
  const best=D.S<D.W?'S':'W',k=k0&&D[k0]<=D[best]*1.03?k0:best;if(LK!==k)applyLayout(k)}
-// Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), el montaje se recoloca para aprovecharla; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
-let touched=false,ASP0=1;new ResizeObserver(()=>{size();insLayout();const w=box.clientWidth,h=box.clientHeight;if(w>50&&h>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;pickLayout()}else if(!touched&&Math.abs(w/h/ASP0-1)>.04)pickLayout()}if(!touched&&CAM.aspect)camReset();
- if(aligning&&w>50&&h>50){
-  const v=detailView('lift');fly=null;touched=true;
-  TG.copy(v.p);az=v.a;el=v.e;dist=v.d
- }
+// Al girar el móvil se recolocan los aparatos. Si había un instrumento
+// seleccionado se vuelve a encuadrar en el hueco que ahora queda libre.
+let touched=false,ASP0=1;
+new ResizeObserver(()=>{
+ size();insLayout();
+ const w=box.clientWidth,h=box.clientHeight;
+ if(w<=50||h<=50)return;
+ const key=aligning?'lift':zb&&!zb.manual&&zb.key!=='pt'?zb.key:'';
+ const tall=TALL0(),changed=tall!==TALL;
+ const home=changed||!zb?.prev.touched;
+ if(changed){
+  TALL=tall;touched=false;fly=null;zb=null;pickLayout()
+ }else if((!touched||key&&home)&&Math.abs(w/h/ASP0-1)>.04)pickLayout();
+ if(key){
+  const prev=home?{...fitV0(),touched:false}:zb.prev;
+  const q=detailView(key);
+  zb={key,tg:q.p.clone(),d:q.d,prev};fly=null;touched=true;
+  TG.copy(q.p);az=q.a;el=q.e;dist=q.d;aimU=q.u;aimV=q.v
+ }else if(!touched&&CAM.aspect)camReset()
 }).observe(box);
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=Math.max(-1.4,Math.min(1.4,TG.x));TG.y=Math.max(-.2,Math.min(.8,TG.y));TG.z=Math.max(-1.3,Math.min(.9,TG.z));invalidate()}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let fly=null;function flyTo(tg,d,a,e){touched=true;fly={t0:performance.now(),dur:matchMedia('(prefers-reduced-motion: reduce)').matches?1:520,a:{az,el,dist,tg:TG.clone()},b:{az:a===undefined?az:a,el:e===undefined?el:e,dist:d,tg:tg.clone()}};invalidate()}
-// doble clic: acerca; otro doble clic sobre lo mismo devuelve la vista anterior
-let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.dist:dist,en=zb&&cT.distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&cD<zb.d*1.7;if(en&&zb.key===key){const p=zb.prev;zb=null;flyTo(p.tg,p.dist,p.az,p.el);touched=p.touched;return}zb={key,tg:tg.clone(),d,prev:en?zb.prev:{az,el,dist,tg:TG.clone(),touched}};flyTo(tg,d,a,e)}
+let fly=null,zb=null;
+function viewpoint(){return {az,el,dist,tg:TG.clone(),touched,u:aimU,v:aimV}}
+function freeView(){touched=true;if(zb)zb.manual=true}
+function flyTo(tg,d,a=az,e=el,u=0,v=0){
+ fly={t0:performance.now(),dur:matchMedia('(prefers-reduced-motion: reduce)').matches?1:520,
+      a:viewpoint(),b:{az:a,el:e,dist:d,tg:tg.clone(),u,v}};
+ touched=true;invalidate()
+}
+function previousView(){
+ const p=zb.prev;
+ zb=null;flyTo(p.tg,p.dist,p.az,p.el,p.u,p.v);touched=p.touched
+}
+// Doble clic: acercar. Otro doble clic sobre el mismo instrumento
+// devuelve la vista anterior, incluso si se llegó desde otro detalle.
+function zoomTo(key,tg,d,a,e,u=0,v=0){
+ const cur=fly?fly.b:viewpoint();
+ const near=zb&&cur.tg.distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&cur.dist<zb.d*1.7;
+ if(near&&zb.key===key)return previousView();
+ zb={key,tg:tg.clone(),d,prev:near?zb.prev:viewpoint()};
+ flyTo(tg,d,a,e,u,v)
+}
 
 /* ================= recuadro de detalle: pantallas del contador y del cronómetro ================= */
 // Dos ventanas pequeñas en una esquina, que miran de frente a cada pantalla: son el propio aparato, visto de cerca.
@@ -1555,10 +1604,36 @@ function insDraw(){
 
 /* ================= interacción ================= */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
-const PICK=[],tag=(o,k)=>o.traverse(q=>{if(q.isMesh){q.userData.k=k;PICK.push(q)}});
+const PICK=[],SOLID=[],tag=(o,k)=>o.traverse(q=>{if(q.isMesh)q.userData.k=k});
 tag(BAR,'baro');tag(KNOB,'valve');tag(VAL.userData.halo,'valve');tag(GATE.userData.btn,'grst');tag(GATE.userData.sw,'gmode');tag(SWT.userData.bS,'wss');tag(SWT.userData.bR,'wrs');OGL.traverse(q=>{if(q.isMesh)q.userData.k='osc'});GATE.traverse(q=>{if(q.isMesh&&!q.userData.k)q.userData.k='osc'});
-function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
-function pick(e){setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
+let nearest;
+function setRay(e){
+ const b=cv.getBoundingClientRect();
+ ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+ camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM);
+ const k=-ray.ray.direction.dot(V3().setFromMatrixColumn(CAM.matrixWorld,2));
+ ray.near=CAM.near/k;ray.far=CAM.far/k;
+ nearest=undefined
+}
+// Una pieza opaca puede tapar el mando. El vidrio no interrumpe el
+// rayo de selección. Durante un arrastre se conserva el mando inicial.
+function frontSolid(){
+ if(nearest!==undefined)return nearest;
+ SOLID.length=0;
+ SC.traverseVisible(o=>{
+  if(o.isMesh&&!o.userData.noFit&&!o.userData.aug&&o.material.visible&&
+   !o.material.transparent&&!o.material.isShadowMaterial)SOLID.push(o)
+ });
+ nearest=ray.intersectObjects(SOLID,false)[0]||null;
+ return nearest
+}
+function pick(e){
+ setRay(e);
+ const h=ray.intersectObjects(PICK,false)[0];
+ if(!h)return null;
+ const first=frontSolid();
+ return first&&first.distance<h.distance-.00001?null:h
+}
 // el mando de la válvula se gira arrastrándolo en círculo alrededor de su eje: una vuelta y media de cerrada a abierta del todo
 // Coordenada de la corredera sobre su guía proyectada. Un toque avanza
 // una posición. Al arrastrar se recorren las cuatro posiciones en orden.
@@ -1566,16 +1641,29 @@ function gateTrack([x,y],[a,b],[c,d],drag=false){
  const u=c-a,v=d-b,l=u*u+v*v;
  if(l<16)return -1;
  const t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/l));
- if(!drag&&Math.hypot(x-a-t*u,y-b-t*v)>Math.max(9,Math.sqrt(l)*.22))return -1;
+ // A distancia la ranura es mucho más pequeña que el cuerpo de la
+ // barrera. Evitar que un toque en la carcasa también mueva el selector.
+ const length=Math.sqrt(l),tol=Math.max(2.5,Math.min(9,length*.38),length*.22);
+ if(!drag&&Math.hypot(x-a-t*u,y-b-t*v)>tol)return -1;
  return Math.round(3*t)
 }
 function gateAt(e,drag=false){
  const plate=GATE.userData.top,r=cv.getBoundingClientRect();
  const point=x=>{
   const p=plate.localToWorld(V3(mm(x),mm(2.2),mm(27))).project(CAM);
-  return [r.left+(p.x+1)*r.width/2,r.top+(1-p.y)*r.height/2]
+  return [r.left+(p.x+1)*r.width/2,r.top+(1-p.y)*r.height/2,p.z]
  };
- return gateTrack([e.clientX,e.clientY],point(24),point(36),drag)
+ const a=point(24),b=point(36);
+ if(!drag&&(a[2]<-1||a[2]>1||b[2]<-1||b[2]>1))return -1;
+ const index=gateTrack([e.clientX,e.clientY],a,b,drag);
+ if(drag||index<0)return index;
+ // No activar la corredera desde debajo del contador ni al observar
+ // otro instrumento situado delante de la barrera.
+ const normal=V3(0,1,0).transformDirection(plate.matrixWorld);
+ const center=plate.localToWorld(V3(mm(30),mm(2.2),mm(27)));
+ if(normal.dot(CAM.position.clone().sub(center))<=0)return -1;
+ const h=frontSolid();
+ return h&&normal.dot(h.point.clone().sub(center))>mm(2.2)?-1:index
 }
 function slideMode(index){
  if(index>=0&&index!==gate.mode)setMode(index)
@@ -1597,13 +1685,16 @@ function act(k){if(k==='grst'){press(GATE.userData.btn,'y',mm(1.2));resetGate()}
  else if(k==='wss'){press(SWT.userData.bS,'z',mm(1.3));if(S.auto||S.run)stopSeries();else{if(gate.hold)resetGate();watchStart()}}
  else if(k==='wrs'){press(SWT.userData.bR,'z',mm(1.3));if(!S.run)watchZero()}
  mcSync()}
-let mode=null,down=null,controlDown=false;const PTR=new Map();let pd0=0,pm0=null;
+let mode=null,down=null,controlDown=false,lastTap=null,touchDown=false;const PTR=new Map();let pd0=0,pm0=null;
 const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
 box.addEventListener('contextmenu',e=>e.preventDefault());
-box.addEventListener('pointerdown',e=>{fly=null;box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
- if(PTR.size>=2){keyState.held=false;mode='pinch';touched=true;pd0=pdist();pm0=pmid();return}
+box.addEventListener('pointerdown',e=>{
+ fly=null;box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
+ touchDown=e.pointerType==='touch';
+ if(!touchDown||PTR.size>1)lastTap=null;
+ if(PTR.size>=2){keyState.held=false;mode='pinch';freeView();pd0=pdist();pm0=pmid();return}
  down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k;
- controlDown=['grst','gmode','wss','wrs','valve'].includes(k);
+ controlDown=['grst','gmode','wss','wrs'].includes(k);
  if(e.button===0&&!e.shiftKey&&(k==='gmode'||(!k&&!aligning&&gateAt(e)>=0))){
   controlDown=true;down.k='gmode';mode='selector';box.classList.add('dragging');return
  }
@@ -1618,7 +1709,7 @@ box.addEventListener('pointerdown',e=>{fly=null;box.setPointerCapture(e.pointerI
  }
  if(k==='valve'&&e.button===0&&!e.shiftKey){const c=knobScr();down.a=Math.atan2(e.clientY-c[1],e.clientX-c[0]);mode='knob';box.classList.add('dragging');return}
  if(k==='grst'||k==='gmode'||k==='wss'||k==='wrs')down.k=k; // se confirma al soltar, si no se ha arrastrado
- mode=(e.button===2||e.shiftKey)?'pan':'orbit';touched=true;box.classList.add('dragging')});
+ mode=(e.button===2||e.shiftKey)?'pan':'orbit';box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
  if(PTR.has(e.pointerId)){resolution.move(true);PTR.set(e.pointerId,[e.clientX,e.clientY])}
  if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=Math.max(.03,Math.min(6,dist*pd0/d1));zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
@@ -1627,25 +1718,52 @@ box.addEventListener('pointermove',e=>{
  if(mode==='lift'){if(down.moved)slideGate(e);return}
  if(mode==='selector'){if(down.moved)slideMode(gateAt(e,true));return}
  if(mode==='index'){if(down.moved)turnIndex(e);return}
- if(mode==='knob'){const c=knobScr(),qx=e.clientX-c[0],qy=e.clientY-c[1];if(Math.hypot(qx,qy)>7){const a=Math.atan2(qy,qx),d=((a-down.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;down.a=a;setValve(S.u-d/(3*Math.PI))}return}
- if(mode==='orbit'){az-=(e.clientX-(down.px??down.x))*.008;el=Math.max(.03,Math.min(1.45,el+(e.clientY-(down.py??down.y))*.006));down.px=e.clientX;down.py=e.clientY}
- else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
+ if(mode==='knob'){if(!down.moved)return;const c=knobScr(),qx=e.clientX-c[0],qy=e.clientY-c[1];if(Math.hypot(qx,qy)>7){const a=Math.atan2(qy,qx),d=((a-down.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;down.a=a;setValve(S.u-d/(3*Math.PI))}return}
+ if(mode==='orbit'||mode==='pan'){
+  if(!down.moved)return;
+  freeView();
+  const x=e.clientX-(down.px??down.x),y=e.clientY-(down.py??down.y);
+  if(mode==='orbit')orbit(x,y);else pan(x,y);
+  down.px=e.clientX;down.py=e.clientY
+ }});
 function endPtr(e){if(mode==='lift')keyState.held=false;PTR.delete(e.pointerId);if(!PTR.size){resolution.stop();box.classList.remove('dragging')}if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
- if(down&&!down.moved&&down.k&&e.type==='pointerup')act(down.k);
+ if(down&&!down.moved&&e.type==='pointerup'){
+  if(down.k){lastTap=null;act(down.k)}
+  else if(touchDown&&!controlDown){
+   // Algunos navegadores no generan dblclick sobre un lienzo táctil.
+   // Detectar los dos toques sin repetir el zoom al recibirlo también.
+   const x=e.clientX,y=e.clientY,t=e.timeStamp;
+   if(lastTap&&t-lastTap.t<410&&Math.hypot(x-lastTap.x,y-lastTap.y)<22){
+    lastTap=null;inspectAt(e)
+   }else lastTap={x,y,t}
+  }
+ }else lastTap=null;
  mode=null;down=null;box.classList.remove('dragging')}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
 // Pellizco con dos dedos en el panel táctil (rueda con Ctrl): siempre zoom. La rueda solo gira el mando de la válvula.
 box.addEventListener('wheel',e=>{e.preventDefault();fly=null;resolution.move();const h=e.ctrlKey?null:pick(e);
  if(h&&h.object.userData.k==='valve'){setValve(S.u-.012*Math.max(-1,Math.min(1,(e.deltaMode===1?e.deltaY*33:e.deltaY)/100)));return}
- const nd=Math.max(.03,Math.min(6,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true},{passive:false});
-box.addEventListener('dblclick',e=>{if(controlDown)return;setRay(e);const hs=ray.intersectObjects(SC.children,true).filter(q=>q.object.isMesh&&q.object.visible&&!q.object.material.isShadowMaterial&&!q.object.userData.aug&&!q.object.userData.noFit&&q.object.material.visible!==false&&q.object.material.blending!==THREE.MultiplyBlending),h=hs[0];if(!h)return;
- const k=h.object.userData.k;if(k==='valve'||k==='grst'||k==='gmode'||k==='wss'||k==='wrs')return;
+ const nd=Math.max(.03,Math.min(6,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;freeView()},{passive:false});
+box.addEventListener('dblclick',e=>{if(!touchDown&&!controlDown)inspectAt(e)});
+function inspectAt(e){
+ const control=pick(e);
+ if(control?.object.userData.k==='valve'){inspect('valve');return}
+ const objects=[];
+ SC.traverseVisible(o=>{
+  if(o.isMesh&&!o.userData.aug&&!o.userData.noFit&&o.material.visible&&
+   !o.material.isShadowMaterial&&o.material.blending!==THREE.MultiplyBlending)objects.push(o)
+ });
+ const h=ray.intersectObjects(objects,false)[0];
+ if(!h)return;
+ const k=h.object.userData.k;
+ if(k==='grst'||k==='gmode'||k==='wss'||k==='wrs')return;
  if(k==='baro'){inspect('baro');return}
  for(const [obj,key] of [[GATE,'gate'],[SWT,'watch'],[DRY,'dryer'],[BOT,'bottle'],[PUMP,'pump'],[VAL,'valve']]){
   if(obj.getObjectById(h.object.id)){inspect(aligning&&obj===GATE?'lift':key);return}
  }
  if(k==='osc'){inspect(h.point.y<OG.yVent-mm(77)?'globe':'osc');return}
- zoomTo('pt',h.point,Math.max(.3,dist*.5))});
+ zoomTo('pt',h.point,Math.max(.3,dist*.5))
+}
 function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('ptr',k==='grst'||k==='gmode'||k==='wss'||k==='wrs'||!k&&!aligning&&gateAt(e)>=0);box.classList.toggle('grab',k==='valve'||k==='baro'&&dist<.95||!!hitClamp())}
 // Tamaño del campo de visión en el plano del instrumento. Al desplazar
 // el eje óptico sin inclinar el aparato, las escalas se leen sin paralaje.
@@ -1673,10 +1791,11 @@ function instrumentFrame(p,width,height,a,e){
   best=score;
   const m=mm(1)/scale,dx=m*(W/2-cx),dy=m*(cy-H/2),sa=Math.sin(a),ca=Math.cos(a);
   const tg=p.clone().add(V3(dx*ca-dy*Math.sin(e)*sa,dy*Math.cos(e),-dx*sa-dy*Math.sin(e)*ca));
-  view={p:tg,d:H*m/(2*Math.tan(CAM.fov*Math.PI/360)),a,e}
+  const d=H*m/(2*Math.tan(CAM.fov*Math.PI/360));
+  view={p:tg,d,a,e,u:-dx/d,v:-dy/d}
  }
  cell(edge,top,W-edge,H-edge,0);
- return view||{p,d:Math.max(.32,.33/CAM.aspect),a,e}
+ return view||{p,d:Math.max(.32,.33/CAM.aspect),a,e,u:0,v:0}
 }
 // El haz de infrarrojos es invisible en el laboratorio. Solo se muestra
 // como ayuda de alineación. El emisor está en el brazo de la pantalla.
@@ -1764,7 +1883,9 @@ function updateKnob(v){
 }
 function hitClamp(){
  if(!aligning||S.run||S.auto)return null;
- return ray.intersectObjects(GATE.children,true).find(h=>!h.object.userData.aug&&!h.object.material.transparent)
+ const h=frontSolid();
+ for(let p=h?.object;p;p=p.parent)if(p===GATE)return h;
+ return null
 }
 function startSlide(h){
  const n=CAM.position.clone().sub(h.point).setY(0);
@@ -1799,6 +1920,7 @@ function detailView(k){
  }
 }
 function inspect(key){
+ lastTap=null;
  if(key==='home'){$('#vwBtn').click();return}
  if(flat){flat.aim(key);return}
  const leave=aligning&&key==='lift';
@@ -1806,9 +1928,9 @@ function inspect(key){
  if(leave&&zb?.key!=='lift'){$('#vwBtn').click();return}
  const v=detailView(key);
  if(leave&&zb?.key==='lift'){
-  const p=zb.prev;zb=null;flyTo(p.tg,p.dist,p.az,p.el);touched=p.touched;return
+  return previousView()
  }
- if(v)zoomTo(key,v.p,v.d,v.a,v.e)
+ if(v)zoomTo(key,v.p,v.d,v.a,v.e,v.u,v.v)
 }
 const baroFocus=()=>inspect('baro');
 const ap=$('#apBtn'),menu=$('#inspect');
@@ -1877,7 +1999,11 @@ function renderLab(){
 let measuring=false,frame=0,tPrev=0,nShown=-1,bShown=null,wShown=-1;
 function invalidate(){staticDirty=true;if(!measuring&&!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 function loop(now){frame=0;if(measuring||document.hidden)return;const dt=Math.max(0,Math.min(1,(now-(tPrev||now))/1000));tPrev=now;
- if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null}
+ if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);
+  aimU=fly.a.u+u*(fly.b.u-fly.a.u);
+  aimV=fly.a.v+u*(fly.b.v-fly.a.v);
+  if(u>=1)fly=null
+ }
  const passed=dt*gate.speed;simRun(passed);BODY.position.y=OG.yVent+OS.y*KS;
  const missing=(S.auto||S.series||gate.mode&&gate.value===null)&&OS.t-gate.last>2;
  grip(now);
@@ -1975,6 +2101,12 @@ if(R3)for(const [g,skip] of [[PUMP],[SUP],[SWT,[SWT.userData.bS,SWT.userData.bR,
  [VAL,[KNOB,VAL.userData.halo]],[KNOB,[VAL.userData.ix]],[GATE],[BAR],[BAR.userData.head],[GATE.userData.top,[GATE.userData.btn,GATE.userData.sw,GATE.userData.disp]],[BOT]]){
  batchHardware(g,skip)
 }
+// Recoger los mandos después de unir las piezas rígidas. Las mallas
+// retiradas en la unión no deben seguir recibiendo pulsaciones.
+SC.traverseVisible(o=>{
+ const k=o.userData.k;
+ if(o.isMesh&&k&&k!=='osc'&&(o===VAL.userData.halo||!o.userData.noFit&&o.material.visible))PICK.push(o)
+});
 for(const o of [BODY,BAR.userData.index])o.traverse(q=>{q.userData.noFilm=true});
 mesa.ambient(R3,'oscilador',invalidate,[PUMP,BOT,VAL,OGL,SG,SWT,BAR,SUP]);
 function blancoFrontal(o){const m=o&&o.material;if(!m||!m.map||!m.map.image||!m.map.image.getContext)return;const c=m.map.image,L=[];try{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4*61)if(d[i+3]>127)L.push(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])}catch(e){return}
