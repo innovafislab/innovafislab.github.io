@@ -96,7 +96,7 @@ const RV=.0705;{const c=RV-.0007,ca=juntaG([lathe([[c,.0370],[.0060,.0370]],.000
  wetMesh(GE,ca,VMB({a:.004,e:.10,p:3.2,k:.5,col:'#cfdde2'}),2);wetMesh(GE,bo,VMB({a:.010,e:.55,p:1.5,k:.15,col:'#cfdde2'}),2);wetMesh(GE,ca,GLV({a:.008,e:.18,p:3.2,k:1.0,col:'#d3e0e4'}),12);wetMesh(GE,bo,GLV({a:.17,e:.80,p:1.3,k:.22,col:'#dfe9ec'}),13)}
 // marca roja en el borde del volante, para ver cómo gira
 const MARM=mat('#c0261f',.46,0,{id:'mvo',transparent:true,depthWrite:false,nocast:true,dust:0,head:GLG,uniforms:{uGi:GIR.uGi},frag:'{float a=atan(-vOP.z,vOP.x),k=gCov(a-1.5708,.090,fwidth(a)+1e-4);if(k<.004)discard;diffuseColor.a*=k;}'});
-{const B=new Body(GE);B.add(lathe([[RV+.00016,.0321],[RV+.00016,.03708],[.0622,.03708]],.0001,96,{cell:.02}),MARM);B.done()}
+const MRV=new Body(GE);MRV.add(lathe([[RV+.00016,.0321],[RV+.00016,.03708],[.0622,.03708]],.0001,96,{cell:.02}),MARM);MRV.done();
 
 /* ----- lo que va y viene: émbolo de latón, su biela y el desplazador de vidrio ----- */
 const PH0=.0300,PB0=AY-CR-LW-.0080,PB1=PB0+2*CR; // alto del émbolo; altura de su base, en el punto más bajo y en el más alto
@@ -113,7 +113,7 @@ const gCop=(c,r,m,vert,o={})=>mat(c,r,m,Object.assign({uv:true,transparent:true,
  // biela de plástico blanco: ojos en los extremos y alma en medio; s, a lo largo, de 0 (bulón) a 1 (muñequilla)
  const L=LW,b=juntaG([rbox(.0044,L-.0086,.0034,.0006,.006,1).translate(0,L/2,0),ring(.0019,.0046,-.0022,.0022,.0002,14).applyMatrix4(AZ),ring(.0028,.0054,-.0022,.0022,.0002,14).applyMatrix4(mul(MX(0,L,0),AZ))]);
  EMB.add(copias(b,1),gCop('#eceae3',.44,0,'vec2 d=normalize(uRB[i]-uRA[i]);mat2 R=mat2(d.y,-d.x,d.x,d.y);transformed.xy=uRA[i]+R*transformed.xy;vNormal=normalize(normalMatrix*vec3(R*objectNormal.xy,objectNormal.z));',{id:'bie'}))}
-EMB.done();EMB.g.traverse(q=>{q.userData.noFis=true});
+EMB.done();EMB.g.traverse(q=>{q.userData.noFis=true;q.frustumCulled=false});
 // desplazador: cilindro de vidrio cerrado, con su vástago de acero. X del grupo: su extremo izquierdo
 let DESP=null;const XD0=AX+.0590,LDS=.0870,RDS=.0147;const GDS=new THREE.Group();GM.add(GDS);GDS.position.set(XD0,AY,ZC);
 const gTapa=(n)=>[lathe([[.0016,.0016],[.0040,.0004],[RDS-.0040,0],[RDS-.0008,.0012],[RDS,.0050]],.0008,n,{cell:.05}).applyMatrix4(AXX),lathe([[RDS,LDS-.0130],[RDS-.0010,LDS-.0075],[RDS-.0040,LDS-.0030],[.0062,LDS-.0006],[0,LDS]],.0016,n,{cell:.05}).applyMatrix4(AXX)];

@@ -59,25 +59,25 @@ const OSC_=new Disp(1000,560,(x,W,H)=>{const run=D.w>.5,Y='#ffe95e',C='#5fe6ff',
 const PAO=dispMesh(GO,OSW_,OSH_,dispMat(OSC_.t),MPA);PAO.userData.noFit=true;let nOs=0;
 
 /* ================= lo que se mueve ================= */
-const LY=()=>LAY[TALL?'T':'S'],vz=V3(),enM=(x,y,z)=>vz.set(x,y,z).applyMatrix4(GM.matrixWorld),esf=(x,y,z,r)=>{enM(x,y,z);ZN.L.push([vz.x,vz.y,vz.z,r])};
+const LY=()=>LAY[TALL?'T':'S'],vz=V3(),enM=(x,y,z)=>vz.set(x,y,z).applyMatrix4(GM.matrixWorld),esf=(x,y,z,r)=>{enM(x,y,z);ZN.L.push([vz.x,vz.y,vz.z,r])},esm=(x,y,z,r)=>{enM(x,y,z);ZN.mov(vz.x,vz.y,vz.z,r)}; // esf: cambia algo quieto; esm: solo lo que se mueve
 // posición del mecanismo con el volante en t (0: volumen mínimo, muñequilla abajo); el volante gira en el sentido de las agujas del reloj
 const LRX=.0297,mec=t=>{const a=-Math.PI/2-t,px=CR*Math.cos(a),py=CR*Math.sin(a);return {a,px,py,yp:AY+py-Math.sqrt(LW*LW-px*px),xd:AX+px+Math.sqrt(LD*LD-py*py)+LRX}};
 let NIT=null;function postura(t0,t1){const G=GIR,ab=Math.abs(t1-t0),ni=ab<.14;for(let i=0;i<=KF;i++){const q=mec(t0+(t1-t0)*i/KF);G.uPY.value[i]=q.yp-.0080;G.uDX.value[i]=q.xd;if(i<KF){G.uRA.value[i].set(0,q.yp);G.uRB.value[i].set(q.px,AY+q.py)}}G.uGi.value.set((-Math.PI/2-(t0+t1)/2)%DPI,ab);GDS.position.x=(G.uDX.value[0]+G.uDX.value[KF])/2;
  if(ni!==NIT){NIT=ni;G.uAl.value=ni?1:.19;G.uNC.value=ni?1:KF;G.uDW.value=.17;for(const q of DESP.g)q.visible=ni;for(const q of DESP.m)q.visible=!ni}}
 const PFE={v:V3()};
 function zonasMotor(t0,t1){const h=Math.abs(t1-t0)/2+.12,c=-Math.PI/2-(t0+t1)/2+Math.PI/2;
- esf(AX,AY,ZC+.034,.031);if(h>1.4)esf(AX,AY,ZC+ZB-.02,RV+.004);else esf(AX+RV*.96*Math.cos(h)*Math.cos(c),AY+RV*.96*Math.cos(h)*Math.sin(c),ZC+.0345,RV*Math.sin(h)+.008);
- esf(AX,AY-.0310,ZC,.0360);esf(AX+.0597,AY,ZC,.0225);esf(AX+.1467,AY,ZC,.0225)}
+ esm(AX,AY,ZC+.034,.031);if(h>1.4)esm(AX,AY,ZC+ZB-.02,RV+.004);else esm(AX+RV*.96*Math.cos(h)*Math.cos(c),AY+RV*.96*Math.cos(h)*Math.sin(c),ZC+.0345,RV*Math.sin(h)+.008);
+ esm(AX,AY-.0310,ZC,.0360);esm(AX+.0597,AY,ZC,.0225);esm(AX+.1467,AY,ZC,.0225)}
 // el freno: la aguja se inclina hasta que el par de la pesa iguala al de rozamiento, y tiembla mientras el eje gira
 function freno(dt){const f=Math.asin(cl(D.Mb/MMX,0,1)),w0=11,z=.35;for(let q=dt;q>1e-6;q-=.008){const h=Math.min(q,.008);D.phv+=((f-D.ph)*w0*w0-2*z*w0*D.phv)*h;D.ph=cl(D.ph+D.phv*h,-.02,1.5)}const k=cl(D.w/40,0,1)*cl(D.ph/.06,0,1);D.tr=k*(.0036*Math.sin(D.vt*23)+.0026*Math.sin(D.vt*37.7+1)+.0016*Math.sin(D.vt*61+2));return D.ph+D.tr}
 let LPH=-9;function mueveFreno(dt){if(S.p!==2)return false;const f=freno(dt)+GOL.y(3.2,2.2,.016);if(Math.abs(f-LPH)<4e-4)return false;const a=LPH;LPH=f;ponFreno(1,f);GFR.updateMatrixWorld(true);
- const s=(r,q,R)=>{const m=(a>-8?(a+f)/2:f);esf(AX+r*Math.sin(m),AY+r*Math.cos(m),ZC+ZB,R+Math.abs(r)*Math.abs(f-a)/2)};s(.088,0,.013);s(.062,0,.013);s(.036,0,.013);s(.010,0,.043);s(-.049,0,.024);ZN.ins=true;return true}
+ const s=(r,q,R)=>{const m=(a>-8?(a+f)/2:f);esm(AX+r*Math.sin(m),AY+r*Math.cos(m),ZC+ZB,R+Math.abs(r)*Math.abs(f-a)/2)};s(.088,0,.013);s(.062,0,.013);s(.036,0,.013);s(.010,0,.043);s(-.049,0,.024);ZN.ins=true;return true}
 function tuerca(){GTU.rotation.x=S.u*22+GOL.y(9,6,.02)}
 /* ----- pantallas del medidor ----- */
 const CIF=[false,false,false,false];
 function pantallas(dt){D.tn+=dt;D.ts+=dt;const n=nrev();if(D.tn>=.48){D.tn=0;const p4=s=>String(s).padStart(4,' ');if(DN.set(p4(Math.round(n+(n>5?(rnd()-.5)*2.4:0)))))CIF[0]=true;if(DT1.set(p4(Math.round(S.dT?D.T1-D.T2:D.T1))))CIF[1]=true;const t=D.T2.toFixed(1);if(DT2.set(t.length<5?' '.repeat(5-t.length)+t:t))CIF[2]=true;PIL[0].visible=!S.dT;PIL[1].visible=S.dT}
  const live=D.w>.5||OE.av;if(D.ts>=(S.len?.05:.16)&&(live||D.ts<8)){D.ts=live?0:9;oscMide();if(OE.av&&D.vt>=OE.av.t)OE.av=null;OSC_.set(++nOs);CIF[3]=true}}
-const PAN=[...PVN.d,PAO];IM.vivo=true;
+const PAN=[...PVN.d,PAO];IM.vivo=true;IM.mueve(EJE.g,MRV.g,EMB.g,DESP.v.g,FRE.g,TUE.g);
 /* ----- cada imagen ----- */
 function paso(dt){if(dt<=0)return 1;if(dt>.25)dt=.25;for(let q=dt;q>1e-6;q-=.02)fisica(Math.min(q,.02));
  // la cámara lenta entra y sale poco a poco
@@ -85,20 +85,20 @@ function paso(dt){if(dt<=0)return 1;if(dt>.25)dt=.25;for(let q=dt;q>1e-6;q-=.02)
  const dg=D.w*dt*fr,t0=D.tv;D.tv+=dg;if(D.tv>1e4)D.tv-=DPI*Math.floor(D.tv/DPI);const t1=D.tv,ex=Math.min(dg,DPI*.98);
  let vivo=false;if(dg>1e-7||NIT===null){postura(t1-ex,t1);zonasMotor(t1-ex,t1);vivo=true}
  // llama
- const ll=S.fu?1:0;if(D.ll!==ll){D.ll=cl(D.ll+(ll?dt*3.2:-dt*4.5),0,1);uFL.value=D.ll;LLG.visible=D.ll>.003;esf(XBQ,HB+.045,ZC,.062)}LLM.uniforms.uT.value=D.vf;LLM.uniforms.uA.value=D.ll;if(D.ll>0){esf(XBQ,YME+.0115,ZC,.0185);vivo=true}
- const g=GOL.paso(dt),a=mueveFreno(dt);if(g||GOL.t<2.2){tuerca();if(S.p===2)ZN.malla(TUE.casters[0],.004)}
+ const ll=S.fu?1:0;if(D.ll!==ll){D.ll=cl(D.ll+(ll?dt*3.2:-dt*4.5),0,1);uFL.value=D.ll;LLG.visible=D.ll>.003;esf(XBQ,HB+.045,ZC,.062)}LLM.uniforms.uT.value=D.vf;LLM.uniforms.uA.value=D.ll;if(D.ll>0){esm(XBQ,YME+.0115,ZC,.0185);vivo=true}
+ const g=GOL.paso(dt),a=mueveFreno(dt);if(g||GOL.t<2.2||D.tu){D.tu=false;tuerca();if(S.p===2){GTU.updateMatrixWorld(true);ZN.malla(TUE.casters[0],.004,ZN.M)}}
  pantallas(dt);suena(dt);PAN.forEach((m,i)=>{if(CIF[i]){CIF[i]=false;ZN.cifra(m)}});if(aireStep(dt))aireZonas();
- if(D.led>0){D.led-=dt;const on=D.led>0&&Math.sin(D.led*38)>0;if(LEU.visible!==on){LEU.visible=on;ZN.malla(LEU,.003)}}
- if(ZN.L.length)return vivo||a?1:true;return vivo||g||a||D.im>0||D.led>0||GOL.t<2.2?1:110}
+ if(D.led>0){D.led-=dt;const on=D.led>0&&Math.sin(D.led*38)>0;if(LEU.visible!==on){LEU.visible=on;ZN.malla(LEU,.003,ZN.M)}}
+ if(ZN.hay())return vivo||a?1:true;return vivo||g||a||D.im>0||D.led>0||GOL.t<2.2?1:110}
 const sig=()=>{mcSync();sigue()};
 // piloto de la memoria USB
-const LEU=new THREE.Mesh(new THREE.SphereGeometry(.0011,10,8),new THREE.MeshBasicMaterial({color:'#5dff6a',toneMapped:false}));LEU.applyMatrix4(mul(MOS,oP(OUS[0],OUS[1]-3.8,.0330)));LEU.visible=false;LEU.userData.noFit=true;GO.add(LEU);
+const LEU=new THREE.Mesh(new THREE.SphereGeometry(.0011,10,8),new THREE.MeshBasicMaterial({color:'#5dff6a',toneMapped:false}));LEU.applyMatrix4(mul(MOS,oP(OUS[0],OUS[1]-3.8,.0330)));LEU.visible=false;LEU.userData.noFit=true;GO.add(LEU);IM.mueve(LEU);
 /* ----- lo que se puede hacer ----- */
 const enO=(X,Y,z)=>V3(0,0,0).applyMatrix4(mul(GO.matrixWorld,MOS,oP(X,Y,z))),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GM.matrixWorld);
 function impulsa(){if(D.im<=0&&D.w<PHY.push)D.im=.32;SON.empuja(enG(AX,AY,ZC));sig()}
 function mechero(){S.fu=!S.fu;S.fu?SON.prende(enG(XBQ,YME,ZC)):SON.apaga(enG(XBQ,YME,ZC));sig()}
 function pantalla(){S.dT=!S.dT;D.tn=9;SON.boton(V3(pX(.082),pY(.782),0).applyMatrix4(GV.matrixWorld));sig()}
-let tuU=0;function setU(u){u=cl(Math.round(u*1000)/1000,0,1);if(u===S.u||S.p!==2)return;S.u=u;tuerca();ZN.malla(TUE.casters[0],.004);if(Math.abs(u-tuU)>=.010){tuU=u;SON.rosca(enG(AX-.03,AY+.015,ZC+ZB))}dirty=true;sig()}
+let tuU=0;function setU(u){u=cl(Math.round(u*1000)/1000,0,1);if(u===S.u||S.p!==2)return;S.u=u;tuerca();D.tu=true;if(Math.abs(u-tuU)>=.010){tuU=u;SON.rosca(enG(AX-.03,AY+.015,ZC+ZB))}sig()}
 function guarda(){S.k=(S.k||0)+1;const d=new Date(),z=v=>String(v).padStart(2,'0'),n='stirling_'+z(S.k)+'.txt',s=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());OE.av={n,t:D.vt+2.6};D.ts=9;D.led=2.2;SON.tecla(enO(...OCO,0),1);SON.pita(enO(...OCO,0));bajar(n,archivo(s));sig()}
 function bajar(n,t){try{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){}}
 function lenta(on){S.len=!!on;D.ts=9;S.la=false;lenUi();sig()}
@@ -138,7 +138,7 @@ let ZAI=null;function airePos(){const H=PHY,t=D.tv,sn=Math.sin(t),q=mec(t),Tc=D.
   AIR.P[j]=X;AIR.P[j+1]=Y;AIR.P[j+2]=Z;AIR.C[i]=h*k;AIR.A[i]=a}
  for(const z of['position','aC','aA'])AIR.g.attributes[z].needsUpdate=true}
 function aireStep(dt){const on=AUGON&&!WIN,A=AIR.uA,a0=A.value;A.value=cl(a0+(on?dt*3:-dt*4),0,.95);AIR.o.visible=AIR.h.visible=A.value>0;if(!AIR.o.visible)return a0>0;AIR.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));airePos();return true}
-function aireZonas(){if(!ZAI){ZAI=[];for(const [x,y,r] of[[.056,0,.021],[.084,0,.021],[.112,0,.021],[.142,0,.023],[.024,-.038,.021],[0,-.042,.021]]){const v=enG(AX+x,AY+y,ZC);ZAI.push([v.x,v.y,v.z,r])}}for(const z of ZAI)ZN.L.push(z)}
+function aireZonas(){if(!ZAI){ZAI=[];for(const [x,y,r] of[[.056,0,.021],[.084,0,.021],[.112,0,.021],[.142,0,.023],[.024,-.038,.021],[0,-.042,.021]]){const v=enG(AX+x,AY+y,ZC);ZAI.push([v.x,v.y,v.z,r])}}for(const z of ZAI)ZN.M.push(z)}
 // con el aire a la vista, el motor va a cámara lenta: a su velocidad no se podría seguir. Al quitarlo, vuelve a como estaba
 function augSync(on){if(on){AIR.o.visible=AIR.h.visible=true;if(!S.len){lenta(true);S.la=true}}else if(S.la)lenta(false);sigue()}
 
