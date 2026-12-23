@@ -8,15 +8,15 @@ const afila=(g,h,kx,kz)=>{const X=(kx-1)/h,Z=(kz-1)/h;return deforma(g,(x,y,z,a,
 // fleje doblado: P, su línea media en milímetros; e, grosor (mm); w, ancho (m)
 const fleje=(P,e,w)=>{const c=new THREE.CatmullRomCurve3(P.map(q=>V3(q[0],q[1],0)),false,'centripetal').getPoints(P.length*4),A=[],B=[];c.forEach((q,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y),nx=-(b.y-a.y)/l*e/2,ny=(b.x-a.x)/l*e/2;A.push([q.x+nx,q.y+ny]);B.push([q.x-nx,q.y-ny])});return sheet(A.concat(B.reverse()),w,.0002).translate(0,0,-w/2)};
 // Haz de hilos esmaltados, uno al lado de otro. uv.x: número de hilo a lo ancho del haz; uv.y: metros a lo largo. El hilo vecino está hacia el producto del rumbo del hilo por la normal, así que vale para todas las caras del haz
-const hiloH=mat('#e2511a',.36,.24,{id:'hlh',uv:true,dust:.03,head:'uniform mat4 modelMatrix;',frag:`
+const hiloH=mat('#e2551c',.30,0,{id:'hlh',uv:true,dust:.03,head:'uniform mat4 modelMatrix;',frag:`
 vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
 float hu=vUU.x+(texture2D(tN,vec2(vUU.y*.16,vUU.x*.011)).g-.5)*2.0,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.17,.44,hp);
 float ht=clamp((fract(hu)*2.-1.)*(1.+.10*step(.80,hr)),-.96,.96),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
 {float s=texture2D(tN,vec2(vUU.y*7.+hr,hr)).r;diffuseColor.rgb*=mix(vec3(.96),mix(vec3(.58,.44,.40),vec3(1.38,1.38,1.20),hr)*(.90+.20*s),1.-smoothstep(.16,.50,hp));roughnessFactor*=mix(1.05,.80+.45*hr,1.-hf);}
 // de lejos, donde ya no se distingue cada hilo, quedan las vetas de los que asoman más
 {float g=texture2D(tN,vec2(vUU.y*.040,vUU.x*.071)).r*.6+texture2D(tN,vec2(vUU.y*.025+.3,vUU.x*.019)).g*.4,k=smoothstep(.10,.40,hp)*(1.-smoothstep(1.6,3.2,hp));diffuseColor.rgb*=mix(1.,.30+1.32*smoothstep(.20,.80,g),k*.90);}
-float hs=mix(.14+.86*smoothstep(.10,.90,hc),.66,hf);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.45)),diffuseColor.rgb,mix(hc,.6,hf));diffuseColor.rgb*=mix(1.,1.26,hf);IR*=vec4(vec3(hs),hs*mix(1.,.42,hf));`,
- rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*.42,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`});
+float hs=mix(.14+.86*smoothstep(.10,.90,hc),.66,hf);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.45)),diffuseColor.rgb,mix(hc,.6,hf));diffuseColor.rgb*=mix(1.,1.26,hf);IR*=vec4(vec3(hs),hs*mix(.62,.30,hf));`,
+ rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*.42,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W*vec3(1.,.62,.42),hf);}`});
 // el haz: anillo de sección rectangular de cantos redondos, alrededor del eje x. La costura del dibujo queda abajo, dentro del zócalo
 const G_HAZ=(()=>{const f=(n,k,lo)=>{const {R,w,t}=HC,r=.0050,S=[],a=w/2-r,b=t/2-r;let s=0;const pon=(x,y,nx,ny)=>{if(S.length){const q=S[S.length-1];s+=Math.hypot(x-q[0],y-q[1])}S.push([x,y,nx,ny,s])};
  pon(0,-t/2,0,-1);const C=[[a,-b,-90],[a,b,0],[-a,b,90],[-a,-b,180]];C.forEach(([x,y,g],j)=>{for(let i=0;i<=k;i++){const u=(g+90*i/k)*DEG;pon(x+r*Math.cos(u),y+r*Math.sin(u),Math.cos(u),Math.sin(u))}if(!lo&&j<3){const [X,Y]=[C[j+1][0],C[j+1][1]],u=(g+90)*DEG;pon((x+X)/2+r*Math.cos(u),(y+Y)/2+r*Math.sin(u),Math.cos(u),Math.sin(u))}});pon(0,-t/2,0,-1);

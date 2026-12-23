@@ -9,3 +9,5 @@ const HZ=haz(SC,{B1:['r'],B2:['r',150],B3:['r',130],B4:['b',110],E1:['y',190],E2
 const RT={mb:mesaT(0,0,0,'BOBINAS','I′, en amperios',.115),me:mesaT(0,0,0,'ESPIRA','I, en amperios',.115)};
 /* ================= lo que no se ve: corriente, campo de las bobinas, momento de la espira y par ================= */
 const AUG=new THREE.Group();HEL.g.add(AUG);AUG.visible=false;
+/* ================= lo que se mueve ================= */
+mueven(...ESQ.map(o=>o.g),HF.B.g);

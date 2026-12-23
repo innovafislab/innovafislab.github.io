@@ -42,7 +42,7 @@ const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateM
 // m(): matriz de su sitio, según el estado; ej: columna de esa matriz que da el eje por el que entra; h: lo que sube; por(): puntos por los que pasa, si hay algo que rodear; ci: cierra el circuito; cab: el cable que lleva detrás
 // El cable la sigue sin saltos: sus puntos pasan poco a poco de donde están a donde quedarán (P0 → P1), levantados del lado de la clavija
 const mues=(c,n=9)=>Array.from({length:n},(_,i)=>c.getPointAt((i+1)/(n+1)));
-function movil(O,m,o){const q=Object.assign({O,m,u:1,A:new THREE.Matrix4(),h:.046,T:.95,ej:2,ci:1},o);MOV.push(q);
+function traslada(O,m,o){const q=Object.assign({O,m,u:1,A:new THREE.Matrix4(),h:.046,T:.95,ej:2,ci:1},o);MOV.push(q);
  q.pon=()=>{pon(O,m());if(q.cab)cable(q.cab)};
  q.va=()=>{q.A.copy(O.W);if(q.cab){q.P0=mues(HZ.c[q.cab]);pon(O,m());const e=K(q.cab);q.P1=mues(cabC(...e,vias(q.cab,e),{k:.014}));pon(O,q.A)}q.C=null;q.u=0;SON.saca(O.g.position.clone(),q.ci?1:.8)};
  q.paso=dt=>{if(q.u>=1)return false;const a=q.u;q.u=Math.min(1,a+dt/q.T);const B=m(),u=q.u,k1=sst(0,.24,u),k2=sst(.14,.80,u),k3=1-sst(.70,1,u),n=V3().setFromMatrixColumn(q.A,q.ej),w=V3().setFromMatrixColumn(B,q.ej);q.A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);PA.addScaledVector(n,q.h);PB.addScaledVector(w,q.h);if(!q.C){const l=PA.distanceTo(PB);q.C=new THREE.CatmullRomCurve3([PA.clone(),...(q.por?q.por():[PA.clone().lerp(PB,.5).add(V3(0,l*.10,0))]),PB.clone()],false,'centripetal')}q.C.getPointAt(k2,PA);PA.addScaledVector(n,q.h*(k1-1)).addScaledVector(w,q.h*(k3-1));QA.slerp(QB,k2);MB.compose(PA,QA,ES);pon(O,MB);
@@ -52,11 +52,11 @@ function movil(O,m,o){const q=Object.assign({O,m,u:1,A:new THREE.Matrix4(),h:.04
 function llega(){if(MOV.some(q=>q.u<1))return;if(S.c===2){const a=Ck(1),b=Ck(2);S.u[1]=S.u[2]=(a*S.u[1]+b*S.u[2])/(a+b)}else S.u[2]=0;COR.pon();if(BAKE.done)BAKE.request(520);mcSync();if(D.pend){D.pend=0;conmuta()}}
 // giro de una clavija alrededor de su eje para que el cable salga hacia (x, z), en la mesa
 const haciaA=(W,x,z)=>{const v=V3(x,0,z).transformDirection(new THREE.Matrix4().copy(W).invert());return MX(0,0,0,0,0,Math.atan2(-v.z,v.x))},Z4=MX(0,0,.0004);
-const PM_={t:movil(QLT,()=>{const [c,s,f,e]=SITR[S.n-1],d=LAY[LK].dt[S.n-1];return mul(CRB.W,cn6(c,s,f,e),Z4,haciaA(CRB.W,...d))},{cab:'R3',h:.050}),
- p:movil(QLP,()=>S.c?mul(BOT.W,b32(1,-1,1),Z4,haciaA(BOT.W,...LAY[LK].dp[1])):mul(CCB.W,cn6(1,1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dp[0])),{cab:'B1',h:.060,T:1.45,por(){const L=LAY[LK].por.map(q=>V3(...q));return S.c?L:L.reverse()}}),
- n:movil(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.060,T:1.3})};
+const PM_={t:traslada(QLT,()=>{const [c,s,f,e]=SITR[S.n-1],d=LAY[LK].dt[S.n-1];return mul(CRB.W,cn6(c,s,f,e),Z4,haciaA(CRB.W,...d))},{cab:'R3',h:.050}),
+ p:traslada(QLP,()=>S.c?mul(BOT.W,b32(1,-1,1),Z4,haciaA(BOT.W,...LAY[LK].dp[1])):mul(CCB.W,cn6(1,1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dp[0])),{cab:'B1',h:.060,T:1.45,por(){const L=LAY[LK].por.map(q=>V3(...q));return S.c?L:L.reverse()}}),
+ n:traslada(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.060,T:1.3})};
 // puentes: puestos, uno en las hembrillas de dentro de cada lado; quitados, tumbados en la mesa junto a la caja
-PM_.b=PUS.map((O,i)=>movil(O,()=>{if(S.c===2)return mul(BOT.W,MX(0,B32.h+.0005,(i?-1:1)*B32.z));const [x,z,a]=LAY[LK].pu[i];return mul(MX(x,PUE.w/2+.0002,z,0,a),MX(0,0,0,Math.PI/2))},{ej:1,ci:0,h:.034,T:1.05}));
+PM_.b=PUS.map((O,i)=>traslada(O,()=>{if(S.c===2)return mul(BOT.W,MX(0,B32.h+.0005,(i?-1:1)*B32.z));const [x,z,a]=LAY[LK].pu[i];return mul(MX(x,PUE.w/2+.0002,z,0,a),MX(0,0,0,Math.PI/2))},{ej:1,ci:0,h:.034,T:1.05}));
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; pu: el de los puentes quitados; por: por dónde pasa la clavija que va de un condensador a otro; dt, dp, dn: hacia dónde sale el cable de cada clavija móvil, según dónde esté. S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{src:[-.205,-.085,.12],sw:[-.180,.050,0],cr:[-.018,.050,0],cc:[.004,-.120,0],bot:[.238,-.150,-1.0],met:[.118,.125,-.04],cro:[.232,.072,-.16],pu:[[.246,-.026,.5],[.284,-.020,-.5]],rc:-.062,por:[[.100,.112,-.050],[.205,.122,-.056],[.292,.112,-.092]],di:[[.8,.6],[-1,.35]],dt:[[.35,1],[.6,.8],[1,.25],[.8,.6]],dp:[[1,.35],[.55,.83]],dn:[[-1,.45],[-.95,.3]]},
@@ -79,7 +79,7 @@ function pantallas(dt){D.tl+=dt;if(D.tl>=.030){D.tl=0;if(CRO.set(S.pa??S.t))D.ch
 function paso(dt){let mv=false;for(const q of MOV)if(q.paso(dt))mv=true;if(CRO.paso(dt))mv=true;
  if(D.sw!==S.sw){D.sw=S.sw?Math.min(1,D.sw+dt/.10):Math.max(0,D.sw-dt/.10);SWB.pon(sst(0,1,D.sw));mv=true}
  if(D.V!==S.V){const e=S.V-D.V,p=dt*22;D.V=Math.abs(e)<=p?S.V:D.V+Math.sign(e)*p;SRC.V.pon(D.V);mv=true}
- const v=S.vel*dt;fisica(v);if(S.run)S.t+=v;pantallas(dt);D.tr+=dt;if(D.ch&&D.tr>.105){D.ch=false;D.tr=0;mv=true}
+ const v=S.vel*dt;fisica(v);if(S.run)S.t+=v;pantallas(dt);D.tr+=dt;if(D.ch&&D.tr>.105){D.ch=false;D.tr=0;refresca()}
  if(AUGON||D.av)mv=augPaso(dt)||mv;return mv?true:S.vel&&(S.run||Math.abs(D.I)>2e-9)||D.ch?2:false}
 /* ================= lo que no se ve: la corriente por los cables y la carga de las armaduras ================= */
 function augPaso(dt){const i=D.I/1e-5,on=AUGON;D.av=on;COR.set('R1',S.sw?0:i);COR.set('B3',S.sw?i:0);for(const k of['R2','R3','B1','B2'])COR.set(k,i);COR.anda(on,dt);CAG.forEach((c,j)=>{c.g.visible=on;if(!on)return;c.g.rotation.y=az-c.O.g.rotation.y;const n=Math.abs(S.u[j]*Ck(j))/QSG;for(const q of c.q)q.n(n)});return true}

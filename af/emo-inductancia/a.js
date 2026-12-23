@@ -11,3 +11,5 @@ const HZ=haz(SC,{R1:['r'],R2:['r'],Y1:['y'],Y2:['y'],B1:['b'],B2:['b']}),HR=haz(
 const RT={so:mesaT(0,0,0,'300 ESPIRAS','Ø 40 mm,  l = 160 mm',.150),caj:mesaT(0,0,0,'C = 1,47 nF','1 nF y 470 pF en paralelo',.140)};
 /* ================= lo que no se ve: corriente por los cables y campos de las dos bobinas ================= */
 const AUG=new THREE.Group();EXC.g.add(AUG);AUG.visible=false;
+/* ================= lo que se mueve ================= */
+mueven();

@@ -22,7 +22,7 @@ function mide(){let r=solve();if(S.jk&&r.I>.21&&S.fus){S.fus=0;SON.salto(A1.g.po
  const p=podP(S.d),am=p.fn==='OHM'||p.fn==='CAP'?null:p.fn==='DCA'&&(p.id==='DCA10')===!S.jk?I0*LAB.gA*(1+gauss()*.0004):0;let ch=A1.lee(am);
  // teslámetro: la componente del campo a lo largo de la sonda, más el desajuste del cero
  const q=PSO,b=cBob(q[0],HC.y,q[1]),v=S.ac?0:b[0]*I0*1e3*LAB.gT+LAB.off+S.z*ZST+gauss()*.0030;ch=TES.lee(v,S.tr)||ch;
- const k=I0/1.1;for(const n of['P1','P2','P3','PU','P4'])COR.set(n,k);CDE.forEach(n=>COD.set(n,k));zumba();if(ch)invalidate();return ch}
+ const k=I0/1.1;for(const n of['P1','P2','P3','PU','P4'])COR.set(n,k);CDE.forEach(n=>COD.set(n,k));zumba();if(ch)refresca();return ch}
 const ZST=.0012; // militeslas por grado del mando de cero, que da varias vueltas
 SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRC.g.position});function zumba(){SON.pon('src',S.on?1:0)}SON.alAbrir(()=>setTimeout(zumba,120));
 setInterval(()=>{if(!document.hidden)mide()},650);
@@ -46,8 +46,8 @@ function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.g.position,.7
 function setZ(a){a=cl(a,-120,120);if(a===S.z)return;S.z=a;TES.Z.pon(a);TES.ya();girM(TES.g.position);mide();sig()}
 function setPhi(a){a=cl(a,-30,30);if(a===S.phi)return;S.phi=a;coloca();const t=performance.now();if(t-gT>60){gT=t;SON.roce({f:[['bandpass',620+200*Math.random(),1.6]],v:.05,a:.008,d:.05,p:MAG.g.position})}sig()}
 /* ----- el relevo de la sonda y la brújula: de 0 (la sonda en el centro) a 1 (la brújula en el centro). Primero sale una; después entra la otra, levantada con la mano; al final, la primera se deja detrás ----- */
-const BRP=BR.lb+BR.ed/2,SAL=.190,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0,gol=[0,0];
-function coloca(){const u=ex,x0=SAL*sst(0,.30,u),ls=.055*sst(.56,.65,u)*(1-sst(.90,.985,u)),kz=sst(.60,.86,u),kx=sst(.76,1,u),x=x0+(XPA()-SAL)*kx,z=-.3480*kz,li=.2900*sst(.20,.38,u)*(1-sst(.62,.80,u)),zm=ZPA*(1-sst(.35,.65,u)),a=HEL.g.rotation.y,p=hacia(HEL.W,x,0,z),f=S.phi*DEG,q=hacia(HEL.W,-BRP*Math.sin(f),0,zm-BRP*(1-Math.cos(f)));
+const BRP=BR.lb+BR.ed/2,SALI=.190,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0,gol=[0,0];
+function coloca(){const u=ex,x0=SALI*sst(0,.30,u),ls=.055*sst(.56,.65,u)*(1-sst(.90,.985,u)),kz=sst(.60,.86,u),kx=sst(.76,1,u),x=x0+(XPA()-SALI)*kx,z=-.3480*kz,li=.2900*sst(.20,.38,u)*(1-sst(.62,.80,u)),zm=ZPA*(1-sst(.35,.65,u)),a=HEL.g.rotation.y,p=hacia(HEL.W,x,0,z),f=S.phi*DEG,q=hacia(HEL.W,-BRP*Math.sin(f),0,zm-BRP*(1-Math.cos(f)));
  if(!coloca.p||coloca.p[0]!==x||coloca.p[1]!==z||coloca.p[2]!==ls){coloca.p=[x,z,ls];PSO[0]=x;PSO[1]=z;SOA.sit(p.x,p.z,a,ls);cable('S')}
  MAG.sit(q.x,q.z,a-f,li);MAG.incl(tau)}
 const XPA=()=>LAY[LK].xp;

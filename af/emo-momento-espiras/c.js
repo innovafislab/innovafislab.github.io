@@ -69,7 +69,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];HEL.sit(...L.hel);BAL.sit(L.he
 const VW={S:[.0,.30],T:[.0,.46],P:[.0,.34]};
 function applyState(){D.a=S.a;D.on=1;cu=S.e;us.fill(0);us[cu]=1;if(S.ini){S.ini=0;S.T=parM(S.a*DEG)/LAB.kt}D.f=0;D.w=0;D.Tq=null;BAL.lee(S.T);BAL.cero(S.z/1e-4*3.2);BAL.orienta(S.a*DEG);SRB.V.pon(S.vb);SRB.A.pon(S.lb);STT.V.pon(S.ve);MIB.set(S.db);MIE.set(S.de);if(LK){ESP.forEach((_,i)=>pose(i,us[i]));quieta();BAL.gira(D.f);cuelga();hilos()}mide();zumba();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
-function mide(){const am=(o,I,g)=>{const p=podP(o.pos);return o.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*g*(1+gauss()*.0004):0)},a=am(MIB,Ib(),LAB.gB),b=am(MIE,Ie(),LAB.gE);SRB.led(S.on);SRB.lim(S.on&&S.vb/RCB>S.lb+1e-9);if(a||b)invalidate();return a||b}
+function mide(){const am=(o,I,g)=>{const p=podP(o.pos);return o.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*g*(1+gauss()*.0004):0)},a=am(MIB,Ib(),LAB.gB),b=am(MIE,Ie(),LAB.gE);SRB.led(S.on);SRB.lim(S.on&&S.vb/RCB>S.lb+1e-9);if(a||b)refresca();return a||b}
 setInterval(()=>{if(!document.hidden)mide()},650);
 function paso(dt){let mv=relevo(dt);if(D.a!==S.a){const e=S.a-D.a,p=dt*110;D.a=Math.abs(e)<=p?S.a:D.a+Math.sign(e)*p;BAL.orienta(D.a*DEG);cuelga();mv=true}
  if(D.Tq!==null){const e=D.Tq-S.T,p=dt*2.6e-4;setT(Math.abs(e)<=p?D.Tq:S.T+Math.sign(e)*p,1);if(S.T===D.Tq)D.Tq=null;mv=true}

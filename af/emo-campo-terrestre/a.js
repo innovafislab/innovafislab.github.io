@@ -12,3 +12,5 @@ const HZ=haz(SC,{P1:['r'],P2:['r',150],P3:['r',130],PU:['y',150],P4:['b']}),HS=h
 const RT={a1:mesaT(0,0,0,'INTENSIDAD','I, por las bobinas',.130),tes:mesaT(0,0,0,'CAMPO DE LAS BOBINAS','en militeslas',.165)};
 /* ================= lo que no se ve: corriente por los devanados y campos ================= */
 const AUG=new THREE.Group();HEL.g.add(AUG);AUG.visible=false;
+/* ================= lo que se mueve ================= */
+mueven();
