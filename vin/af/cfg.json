@@ -892,5 +892,26 @@
    2790
   ],
   "corner": "TL"
+ },
+ "cir-pot": {
+  "file": "app-cir-potencia.html",
+  "h4": "Máxima transferencia de potencia",
+  "name": "cir-potencia",
+  "lab": "circuitos",
+  "view": [
+   -0.02,
+   0.485,
+   0.885,
+   0.004,
+   0.06,
+   0.022
+  ],
+  "js": "window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }
