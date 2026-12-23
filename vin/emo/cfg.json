@@ -65,5 +65,27 @@
    2792
   ],
   "corner": "BR"
+ },
+ "carga-condensador": {
+  "file": "_emo-carga-condensador.html",
+  "h4": "Curva de carga de un condensador",
+  "name": "emo-carga-condensador",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.03,
+   0.42,
+   0.93,
+   -0.006,
+   0.034,
+   -0.05
+  ],
+  "js": "window.__frz=true;__app.setC(1);__app.salta();(s=>{s.sw=0;s.run=1;s.t=42.58;s.vel=1;__app.salta();s.u=[0,2.83,0];__app.fisica(0);__app.paso(.02);__app.paso(.2)})(__app.S());0",
+  "wait": 500,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "corner": "BR"
  }
 }

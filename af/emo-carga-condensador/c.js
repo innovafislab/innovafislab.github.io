@@ -40,13 +40,13 @@ const NUM=['una resistencia','dos resistencias','tres resistencias','cuatro resi
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4();
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
 // m(): matriz de su sitio, según el estado; ej: columna de esa matriz que da el eje por el que entra; h: lo que sube; por(): puntos por los que pasa, si hay algo que rodear; ci: cierra el circuito; cab: el cable que lleva detrás
-// El cable la sigue sin saltos: sus puntos pasan poco a poco de donde están a donde quedarán (P0 → P1)
+// El cable la sigue sin saltos: sus puntos pasan poco a poco de donde están a donde quedarán (P0 → P1), levantados del lado de la clavija
 const mues=(c,n=9)=>Array.from({length:n},(_,i)=>c.getPointAt((i+1)/(n+1)));
 function movil(O,m,o){const q=Object.assign({O,m,u:1,A:new THREE.Matrix4(),h:.046,T:.95,ej:2,ci:1},o);MOV.push(q);
  q.pon=()=>{pon(O,m());if(q.cab)cable(q.cab)};
  q.va=()=>{q.A.copy(O.W);if(q.cab){q.P0=mues(HZ.c[q.cab]);pon(O,m());const e=K(q.cab);q.P1=mues(cabC(...e,vias(q.cab,e),{k:.014}));pon(O,q.A)}q.C=null;q.u=0;SON.saca(O.g.position.clone(),q.ci?1:.8)};
  q.paso=dt=>{if(q.u>=1)return false;const a=q.u;q.u=Math.min(1,a+dt/q.T);const B=m(),u=q.u,k1=sst(0,.24,u),k2=sst(.14,.80,u),k3=1-sst(.70,1,u),n=V3().setFromMatrixColumn(q.A,q.ej),w=V3().setFromMatrixColumn(B,q.ej);q.A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);PA.addScaledVector(n,q.h);PB.addScaledVector(w,q.h);if(!q.C){const l=PA.distanceTo(PB);q.C=new THREE.CatmullRomCurve3([PA.clone(),...(q.por?q.por():[PA.clone().lerp(PB,.5).add(V3(0,l*.10,0))]),PB.clone()],false,'centripetal')}q.C.getPointAt(k2,PA);PA.addScaledVector(n,q.h*(k1-1)).addScaledVector(w,q.h*(k3-1));QA.slerp(QB,k2);MB.compose(PA,QA,ES);pon(O,MB);
-  if(q.cab&&u<1){const L=q.P0.map((p,i)=>{const r=p.clone().lerp(q.P1[i],k2);return [r.x,r.y,r.z]});HZ.set(q.cab,...K(q.cab),L,{k:.014})}
+  if(q.cab&&u<1){const nu=q.P0.length+1,L=q.P0.map((p,i)=>{const r=p.clone().lerp(q.P1[i],k2),t=(i+1)/nu,w=q.cab==='B1'?t:1-t;return [r.x,r.y+.062*Math.sin(Math.PI*Math.min(1,u*1.04))*sst(0,.75,w),r.z]});HZ.set(q.cab,...K(q.cab),L,{k:.014})}
   if(a<.93&&u>=.93)SON.enchufa(O.g.position.clone(),q.ci?1:.8);if(u>=1){q.pon();llega()}return true};return q}
 // al terminar un cambio: si se ponen en paralelo los dos botes, se reparten la carga; la corriente vuelve a los cables
 function llega(){if(MOV.some(q=>q.u<1))return;if(S.c===2){const a=Ck(1),b=Ck(2);S.u[1]=S.u[2]=(a*S.u[1]+b*S.u[2])/(a+b)}else S.u[2]=0;COR.pon();if(BAKE.done)BAKE.request(520);mcSync();if(D.pend){D.pend=0;conmuta()}}
