@@ -45,7 +45,7 @@
   "eq": "<tspan font-family=\"KaTeX_Main\">tg</tspan> α <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> B<tspan dy=\"3.9\" font-size=\"10.1\">H</tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan> <tspan dy=\"-5\" font-size=\"10.1\">h</tspan><tspan dy=\"5\">B</tspan><tspan dy=\"3.9\" font-size=\"10.1\">E</tspan>"
  },
  "inductancia": {
-  "file": "_emo-inductancia.html",
+  "file": "app-emo-inductancia.html",
   "h4": "Inductancia de solenoides",
   "name": "emo-inductancia",
   "lab": "electromagnetismo",
