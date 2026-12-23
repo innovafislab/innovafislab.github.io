@@ -41,3 +41,5 @@ Termodinámica, primer puesto: ha pasado a Física Cuántica (23 dic 2026). El e
 Termodinámica, segundo puesto (para no repetir, empieza por el final de la lista): expansión de Joule-Thomson y, después, capacidad calorífica de los metales (desde el 23 dic 2026). La de los gases, la que antes quede libre de las dos.
 
 Electromagnetismo: campo magnético terrestre y transformador, rehechos con el motor nuevo (desde el 23 dic 2026); después, las siete que faltan.
+
+Cuántica: las nueve prácticas ya tienen simulación. Se rehacen ocho con el motor nuevo, con la misma física, los mismos mandos y la misma guía (el borrador cuántico se queda como está). Ahora, la banda prohibida del germanio (desde el 23 dic 2026).
