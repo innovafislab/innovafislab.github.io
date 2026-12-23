@@ -29,8 +29,6 @@ Electromagnetismo: inductancia de solenoides, curva de carga de un condensador, 
 
 Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transferencia de potencia, dinámica de circuitos RC, medición de impedancias.
 
-Termodinámica: equivalente mecánico del calor, capacidad calorífica de los gases, capacidad calorífica de los metales, expansión de Joule-Thomson.
-
 «Dinámica de circuitos RC» está en Circuitos y en Electromagnetismo: la hace quien lleve Circuitos (`app-cir-rc.html`) y la enlaza en los dos sitios.
 
 ## En marcha
@@ -39,7 +37,7 @@ Termodinámica: equivalente mecánico del calor, capacidad calorífica de los ga
 
 Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita al publicarla.
 
-Termodinámica (un solo puesto, el que empezó como segundo, desde el 23 dic 2026): expansión de Joule-Thomson, ahora; después, capacidad calorífica de los metales, equivalente mecánico del calor (sigue lo empezado en `af/tfe-mec`), capacidad calorífica de los gases y repaso del motor de Stirling y del área del ciclo.
+Termodinámica (un solo puesto, desde el 23 dic 2026): el bloque está completo. Publicadas: motor de Stirling (rehecho; el archivo que guarda se abre en `app-tfe-area-stirling.html`, que sigue igual), expansión de Joule-Thomson, capacidad calorífica de los gases, capacidad calorífica de los metales y equivalente mecánico del calor, con los aparatos de las fotos del laboratorio. El coeficiente adiabático es de Meteorología. Van con el motor común y módulos propios (`tfe_*.js`): `tfe_som.js` escribe entero el programa de cada pieza (de 20 a 13 ms por fotograma en el portátil, sin bajar la resolución al girar), `tfe_ima.js` redibuja solo lo que cambia y `tfe_luz.js` pone el color y la mesa de haya. Aparatos que pueden servir a otros: en `tfe_uni.js`, la fuente universal y el cronómetro amarillo con su cordón; en `tfe_aparatos.js`, la fuente de laboratorio, el polímetro y el trípode; en `tfe_piezas.js`, el dinamómetro, las pesas y el termómetro de precisión con su sonda.
 
 Electromagnetismo: campo magnético terrestre y transformador, rehechos con el motor nuevo (desde el 23 dic 2026); después, las siete que faltan.
 
