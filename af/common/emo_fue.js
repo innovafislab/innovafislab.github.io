@@ -13,10 +13,6 @@ function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.mi
 // piloto: dos piezas, encendido y apagado, y se ve una de las dos
 const piloto=(O,m,on,off,r=.0021)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(cyl(r,-.0004,.0014,.0006,18),mt,mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
 const PIR=mat('#e2331f',.22,0,{id:'pir',frag:'totalEmissiveRadiance+=vec3(.95,.06,.02);'}),PIV=mat('#3fbf55',.22,0,{id:'piv',frag:'totalEmissiveRadiance+=vec3(.04,.58,.10);'}),PIRo=mat('#4c1210',.24,0,{id:'piro'}),PIVo=mat('#16351c',.24,0,{id:'pivo'});
-// toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
-const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
-// cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
-const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0240],[x,r+.0006,z-.0022],[x,-.0110,z-.0133],[x,-.0600,z-.0145]];return [A,{p:V3(x,-.3000,z-.0150),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 const FF={W:.2250,H:.1680,D:.2000,V:[-.0725,.0820],A:[-.0250,.0820],p:[-.0505,.0450],n:[-.0505,.0260],t:[-.0005,.0260],ac:[.0470,.0990]};
 function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D);espaldaPH(B,W,H,D,-.0600,.0450,['Fuente universal','230 V ∼  50/60 Hz','Fusible  T 1,25 A','0 … 18 V ⎓ / 0 … 5 A'],'fue'+o.k);tomaRed(O,B,F,D,-.0600,.0450);
  hemb(B,Q(...FF.p),'r');hemb(B,Q(...FF.n),'b');B.add(lathe([[.0021,0],[.0062,0],[.0062,.0030],[.0052,.0040],[.0021,.0040]],.0004,30,{cl:true}),M.nik,mul(Q(...FF.t),AZ)).add(G_HOLE,M.blk2,mul(Q(FF.t[0],FF.t[1],.0004),AZ));

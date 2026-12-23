@@ -7,6 +7,7 @@ import json,sys
 p='/home/claude/w/vin/emo/cfg.json';c=json.load(open(p));c[sys.argv[1]]['file']=sys.argv[2];json.dump(c,open(p,'w'),ensure_ascii=False,indent=1)
 PY
 cd /home/claude/w/vin/emo; timeout 400 node cap.js $K 2>/dev/null; python3 mk.py go $K
+N=$(python3 -c "import json;print(json.load(open('/home/claude/w/vin/emo/cfg.json'))['$K']['name'])"); for f in $W/img/vinetas/$N.webp $W/img/vinetas/$N-dk.webp; do [ "$(stat -c%s $f)" -gt 9000 ] || { echo "viñeta vacía: $f"; exit 1; }; done
 cd $W; git add "$F" laboratorios.html img/vinetas; git status --short | head -8; git commit -q -m "Electromagnetismo: $T
 
 $3

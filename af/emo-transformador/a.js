@@ -2,7 +2,7 @@
 // Fuente de tomas, reóstato, amperímetro 1 y bobina primaria, en serie; las dos bobinas van en el mismo núcleo; el conmutador lleva al voltímetro la tensión de una bobina o de la otra; en la parte II el amperímetro 2 cierra el secundario
 /* ----- transformador de tomas ----- */
 const TOMAS=[2,4,6,8,10,12,14],tomA=i=>-135+45*i,FU={W:.2250,H:.1680,D:.2000,sel:[-.0180,.0960],dis:[.0700,.1120]},FUJ={p:[.0420,.0560],n:[.0420,.0330],a:[.0780,.0560],b:[.0780,.0330]};
-const SRC=apa('src'),FUM=cajaM(0,0,0,.10);{const B=SRC.B=new Cuerpo(SRC.g),{W,H,D,sel,dis}=FU,Q=(x,y,z=0)=>MX(x,y,z);B.push(FUM);cajaAZ(B,W,H,D);espaldaPH(B,W,H,D,-.0600,.0450,['Transformador de tomas','230 V ∼  50/60 Hz','Fusible  T 0,63 A','2 … 14 V ∼ / 5 A · 70 VA'],'src');
+const SRC=apa('src'),FUM=cajaM(0,0,0,.10);{const B=SRC.B=new Cuerpo(SRC.g),{W,H,D,sel,dis}=FU,Q=(x,y,z=0)=>MX(x,y,z);B.push(FUM);cajaAZ(B,W,H,D);espaldaPH(B,W,H,D,-.0600,.0450,['Transformador de tomas','230 V ∼  50/60 Hz','Fusible  T 0,63 A','2 … 14 V ∼ / 5 A · 70 VA'],'src');tomaRed(SRC,B,FUM,D,-.0600,.0450);
  // siete topes negros alrededor del selector
  for(let i=0;i<7;i++){const a=tomA(i)*DEG;B.add(lathe([[0,0],[.0040,0],[.0040,.0030],[.0032,.0042],[0,.0042]],.0006,26),ME.neg,mul(Q(sel[0]+.0245*Math.sin(a),sel[1]+.0245*Math.cos(a)),AZ)).add(cyl(.0014,.0040,.0045,.0002,12),M.nik,mul(Q(sel[0]+.0245*Math.sin(a),sel[1]+.0245*Math.cos(a)),AZ))}
  B.add(ring(.0046,.0074,0,.0040,.0008,32),ME.neg,mul(Q(...dis),AZ));
@@ -35,7 +35,7 @@ const CM={w:.1300,h:.0460,d:.0980,zb:-.0310,zf:.0310,i1:-.0465,i2:-.0155,i3:.015
  const g=new THREE.Group();SWB.g.add(g);SWB.pal=g;const P=SWB.P=new Cuerpo(g);for(const k of['ca','cb'])pomoC(P,MX(CM[k],h,0));P.done()}
 /* ================= los cables ================= */
 // Rojo: de la fuente al reóstato, al amperímetro 1 y a la toma del primario; azul: del cero del primario a la fuente. Amarillo y negro: las tensiones, al conmutador y al voltímetro. Verde: el secundario, cerrado con el amperímetro 2
-const HZ=haz(SC,{P1:['r'],P2:['r'],P3:['r',130],P4:['b',130],Y1:['y'],Y2:['y'],K1:['k'],K2:['k'],YV:['y'],KV:['k'],G1:['g',130],G2:['g',130]}),COR=corrientes(HZ,['P1','P2','P3','P4','G1','G2']);
+const HR=haz(SC,{R:['n',110]},{r:.0032}),HZ=haz(SC,{P1:['r'],P2:['r'],P3:['r',130],P4:['b',130],Y1:['y'],Y2:['y'],K1:['k'],K2:['k'],YV:['y'],KV:['k'],G1:['g',130],G2:['g',130]}),COR=corrientes(HZ,['P1','P2','P3','P4','G1','G2']);
 /* ================= rótulos en la mesa ================= */
 const RT={a1:mesaT(0,0,0,'INTENSIDAD DEL PRIMARIO','I₁, en amperios'),a2:mesaT(0,0,0,'INTENSIDAD DEL SECUNDARIO','I₂, en amperios'),vm:mesaT(0,0,0,'TENSIÓN','V₁ o V₂, según el conmutador')};
 /* ================= flujo magnético en el núcleo (vista añadida) ================= */

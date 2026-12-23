@@ -68,3 +68,7 @@ const mesaT=(x,z,a,t1,t2,w=.150)=>{const W=1500,H=330,h=w*H/W,f=c=>{c.clearRect(
 function apa(k){const g=new THREE.Group();SC.add(g);const O={g,k,W:new THREE.Matrix4(),re:[]};O.sit=(x,z,a=0,y=0)=>{g.position.set(x,y,z);g.rotation.y=a;g.updateMatrixWorld(true);O.W.copy(g.matrixWorld);for(const f of O.re)f();return O};O.w=m=>mul(O.W,m);
  // salida de una clavija puesta en el aparato, en la escena
  O.sal=e=>({p:e.p.clone().applyMatrix4(O.W),d:e.d.clone().transformDirection(O.W),c:e.c});return O}
+// toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
+const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
+// cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
+const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0240],[x,r+.0006,z-.0022],[x,-.0110,z-.0133],[x,-.0600,z-.0145]];return [A,{p:V3(x,-.3000,z-.0150),d:V3(0,1,0)},P,{k2:.02,s:.012}]};

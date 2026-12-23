@@ -11,6 +11,7 @@ require('./base.js')({p:'_emo-transformador.html',w:1440,h:860},async({p,ev,S,w,
  a=await q('A.SWB.pal',.031,.0,0);await p.mouse.click(...await q('A.SWB.g',.031,.060,0));await w(300);ok('tocar el conmutador: mide V2',(await S()).sw===1,(await S()).sw);const f=await p.locator('#pinL figcaption').nth(1).textContent();ok('el rótulo dice V2',f==='V2',f);
  // polímetro: rueda y toque en el dial
  a=await q('A.VM.S.g',0,0,.004);await p.mouse.move(...a);const d0=(await S()).d[1];await p.mouse.wheel(0,-100);await w(200);s=await S();ok('rueda en el selector del voltímetro',s.d[1]!==d0,[d0,s.d[1]]);await ev(()=>__app.setDial(1,'ACV20'));
+ {const o=await ev(()=>{const A=__app,g=A.VM.gs.rotation.z,a=-g+22*Math.PI/180;return A.scrP(new THREE.Vector3(.0242*Math.sin(a),.0930+.0242*Math.cos(a),.0002).applyMatrix4(A.VM.F).applyMatrix4(A.VM.W))});await p.mouse.click(...o);await w(250);s=await S();ok('tocar un número del selector del voltímetro lo lleva allí',s.d[1]!=='ACV20',s.d);await ev(()=>__app.setDial(1,'ACV20'))}
  // doble clic: acerca y vuelve
  {const c0=await ev(()=>__app.camState().dist);a=await q('A.A1.g',0,.08,.0);await p.mouse.dblclick(...a);await w(1100);const c1=await ev(()=>__app.camState().dist);await p.mouse.dblclick(...await q('A.A1.g',0,.08,.0));await w(1100);const c2=await ev(()=>__app.camState().dist);ok('doble clic acerca, y otro vuelve',c1<c0*.7&&Math.abs(c2-c0)<.02,[c0,c1,c2])}
  // girar la vista con el fondo y con la rueda

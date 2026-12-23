@@ -42,7 +42,7 @@ const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl
 const VIA={S:{P1:{v:[[-.165,-.050]]}},T:{P1:{v:[[.075,-.258],[-.035,-.235],[-.082,-.130],[-.086,-.050]]},P2:{v:[[-.150,-.030],[-.202,-.008],[-.236,.060],[-.230,.190]]},P3:{v:[[-.110,.214],[-.105,.110],[-.070,.034],[-.004,.022]]},P4:{v:[[-.012,.004],[-.034,-.060],[-.020,-.150],[.060,-.200],[.148,-.222]]},YV:{v:[[-.045,.255],[-.010,.350],[.070,.402]]},KV:{v:[[.018,.250],[.034,.335],[.072,.372]]}}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.v,v)}
 function cablesB(s){for(const k of s?['Y2','G1']:['P3','Y1'])if(k!=='G1'||S.part===1)cable(k);COR.pon()}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redA(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
  for(const [k,o] of[['a1',A1],['a2',A2],['vm',VM]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.05,.46],T:[-.02,.60],P:[-.05,.55]};
