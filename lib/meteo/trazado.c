@@ -393,8 +393,8 @@ static void surface(float *m,U32 *pix,int w,int h,int levels){
     mat.level=(int)min(7,max(0,q<.4f?.5f+(q-.115f)*10.526316f:3.5f+(q-.4f)*7.5f));
     for(int i=0;i<4;i++){mat.uv[i]=m[32+i];mat.extra[i]=m[36+i];}
     mat.texture=(Img){pix,w,h};mat.levels=levels;
-    if(mat.mode==WALL&&mat.uv[1]<0){
-        mat.grain=mat.texture;mat.texture.pix=0;
+    if(mat.mode==ICE||(mat.mode==WALL&&mat.uv[1]<0)){
+        mat.grain=mat.texture;mat.texture.pix=0;mat.levels=0;
     }
     if(mat.mode==PRINT)mat.base=mul(display(mat.base),255);
 }
@@ -445,6 +445,11 @@ static void vertices(Vert *v,int count,const float *pos,const float *normal,cons
             color=mix(color,vec(.982f,.173f,.013f),smooth(.44f,.9f,k));
             color=mul(color,255);
             alpha=.86f*smooth(0,.81f,y)*(1-smooth(.9f,1,y));
+        }else if(mat.mode==ICE&&mat.grain.pix){
+            color=values(normal+3*i);
+            V q=madd(mul(color,.36f),unit(values(pos+3*i)),.64f);
+            V dir=unit(basis(mat.a,mat.b,mat.c,q.x,q.y,q.z));
+            r->u=.25f*mat.uv[3]+.65f*dot(values(mat.uv),dir);
         }else if(mat.mode==RIPPLE){
             color=vec(235,249,255);alpha=.6f;
         }else if(mat.mode==PRINT){
@@ -771,6 +776,83 @@ static inline V capillary(int x,int y,float w,V film,float *alpha,float u0,float
     *alpha+=k;
     return mix(film,core,k/max(.0001f,*alpha));
 }
+// Los mismos planos de fractura de hielo.js sirven para localizar la
+// salida del rayo en coordenadas del grano. Las normales no se vuelven
+// a rotar en cada fragmento. Los planos están en mm y la vista en m.
+static struct {const float *hull;int count;V x,y,z;float scale;} chip;
+static inline V worldDir(V v){return basis(chip.x,chip.y,chip.z,v.x,v.y,v.z);}
+static inline V localDir(V v){return vec(dot(v,chip.x),dot(v,chip.y),dot(v,chip.z));}
+static inline float shoulder(float x){
+    float above=max(0,x-.83f);
+    return min(.83f,x)+above/(1+4.74f*above);
+}
+static inline V crystal(int x,int y,float w,V n,float occlusion){
+    V r=basis(f.right,f.up,f.front,(x+.5f-.5f*f.w)/f.f,(.5f*f.h-y-.5f)/f.f,1);
+    V p=madd(f.eye,r,1/w),v=mul(unit(r),-1);
+    V q=mul(localDir(sub(p,mat.pos)),1000/chip.scale);
+    V eye=localDir(v),tint=mat.base;
+    float u=absf(n.x)>max(absf(n.y),absf(n.z))?q.z:q.x;
+    float t=absf(n.y)>max(absf(n.x),absf(n.z))?q.z:q.y;
+    u+=tint.x*51;t+=tint.y*51;
+    float wet=mat.eta,h=1000*(p.y-mat.extra[0]);
+    float water=1-smooth(-.18f,.15f,h),frost=(1-water)*(1-.56f*wet);
+    float pixels=chip.scale*.001f*f.f*w;
+    float resolve=sat(pixels*.54f);
+    V micro=mul(madd(grain(u*.0174f,t*.0174f),white,-.5f),resolve);
+    V flaws=mul(madd(grain(u*.0038f,t*.0038f),white,-.5f),sat(1.7f*pixels));
+    V N=unit(madd(n,madd(mul(micro,.164f),flaws,.085f),.36f+.73f*frost));
+    float cosine=sat(dot(N,eye)),eta=lerp(1,1.333f,water)/1.309f;
+    float k=1-eta*eta*(1-cosine*cosine);
+    V ray=madd(mul(eye,-eta),N,eta*cosine-__builtin_sqrtf(max(0,k)));
+    float distance=32,seam=8;
+    V back=mul(n,-1);
+    if(pixels<.86f||mat.rough>0){
+        // En movimiento o por debajo de un píxel por mm solo se usa la
+        // anchura media. Se mantiene la mezcla con el fondo sumergido.
+        distance=5.1f;
+    }else{
+        const float *plane=chip.hull;
+        for(int i=0;i<chip.count;i++,plane+=4){
+            V b=values(plane);
+            float d=plane[3]-dot(q,b),a=dot(ray,b);
+            if(a>.001f&&d<distance*a){distance=max(0,d)/a;back=b;}
+            if(dot(n,b)<.997f)seam=min(seam,d);
+        }
+    }
+    distance*=chip.scale;
+    V path=worldDir(ray);
+    float exit=h+path.y*distance;
+    float ratio=1.309f/lerp(1.333f,1,smooth(-.18f,.15f,exit));
+    float c=sat(dot(ray,back)),j=1-sq(ratio)*(1-c*c);
+    V out=j<0?madd(ray,back,-2*c):madd(mul(ray,ratio),back,__builtin_sqrtf(j)-ratio*c);
+    V behind=worldDir(out),mirror=worldDir(madd(mul(eye,-1),N,2*dot(eye,N)));
+    float wall=room(mirror).y/255,inside=room(behind).y/255;
+    V key=vec(-.43f,.815f,.39f),S=worldDir(N);
+    float rim=1-cosine,edge=(1-smooth(.008f,.142f,seam*chip.scale))*(.73f+.58f*micro.y);
+    float sparkle=smooth(.954f,.999f,dot(mirror,key))+.61f*smooth(.78f,.97f,wall);
+    float glint=smooth(.941f,.998f,dot(behind,key))+.47f*smooth(.72f,.94f,inside);
+    float radius=1000*__builtin_sqrtf(sq(p.x-mat.extra[2])+sq(p.z-mat.extra[3]));
+    float depth=sat((mat.extra[1]-p.y)*48)*max(.24f,sat((36-radius)*.073f));
+    float shade=smooth(.04f,1.21f,occlusion);
+    float scattered=.791f-.13f*depth+.184f*(tint.x-.45f)+.126f*dot(S,key)+.062f*S.y;
+    float vein=1-smooth(.006f,.148f,absf(flaws.x+.112f*micro.y));
+    float dust=.232f*micro.x+.261f*flaws.y+.067f*vein;
+    float light=.625f+.417f*inside+.125f*behind.y+.05f*glint;
+    float a=lerp(light,scattered,.32f+.23f*tint.z+.18f*frost)+dust*(.32f+.51f*frost);
+    a+=.26f*(wall-.38f)+.083f*rim*rim+.034f*edge;
+    a+=.071f*(.53f-tint.y)+.124f*tint.z*frost-.071f*water-.047f*wet-(.127f+.079f*frost)*shade;
+    V ice=mul(mix(vec(.936f,.966f,1),vec(1,.992f,.977f),tint.y),a);
+    if(water>0&&wet>0){
+        V dev=madd(mul(add(path,v),distance),add(behind,v),.64f);
+        float gain=.001f*f.f*w;
+        V base=mul(rgb(sample(f.under,x+dot(dev,f.right)*gain,y-dot(dev,f.up)*gain)),1/255.f);
+        float transmission=water*(.37f+.39f*wet)*(.96f-.36f*tint.z-.13f*edge);
+        ice=mix(ice,base,transmission*(1-smooth(.52f,1,rim)));
+    }
+    ice=madd(ice,white,(.41f*sparkle+.121f*glint+.051f*edge*edge)*(1-.63f*water)*(1-.41f*shade));
+    if(k<0)ice=mix(ice,mul(white,.51f+.45f*wall),.81f);
+    return mul(vec(shoulder(ice.x),shoulder(ice.y),shoulder(ice.z)),255);
+}
 static void triangle(Vert a,Vert b,Vert c){
     float det=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
     if((!mat.side&&det>=0)||(mat.side==1&&det<=0)||absf(det)<1.e-7f)return;
@@ -882,6 +964,7 @@ static void triangle(Vert a,Vert b,Vert c){
                 col=blown(x,y,col,&alpha);
                 if(mat.mode==SHELL)col=hollow(x,y,w,col,&alpha);
             }
+            else if(mat.mode==ICE&&mat.grain.pix)col=crystal(x,y,w,col,(a.u*s+b.u*p+c.u*q)/w);
             else if(flags&ROUGH)col=mul(col,1+.054f*noise(x,y));
             if(alpha<mat.alphaTest||alpha<.001f)continue;
             if(!multi){
@@ -1180,6 +1263,12 @@ API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
     float *pos,float *normal,float *uv,U8 *ao,float *heat,void *index,int bytes,
     U32 *pix,int w,int h,int levels,float height,unsigned faces,int coil){
     surface(m,pix,w,h,levels);
+    if(mat.mode==ICE&&mat.grain.pix){
+        chip.hull=heat;
+        chip.count=(int)mat.meniscus;
+        chip.x=unit(mat.a);chip.y=unit(mat.b);chip.z=unit(mat.c);
+        chip.scale=max(norm(mat.a)*1000,1e-6f);
+    }
     if(faces){
         waterImages((Wet *)v,count,start,end,pos,normal,uv,ao,index,bytes,height,faces,coil);
         return;
