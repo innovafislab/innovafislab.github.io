@@ -20,11 +20,18 @@
 #runRow select{width:5.5em}
 #reading{font-size:14px}
 #reading .pair{display:flex;align-items:center;gap:14px;text-align:left}
- #reading .pair>div{min-width:5.25em;white-space:nowrap}
+#reading .pair button{font-size:inherit;pointer-events:auto;background:none;border:0;text-align:left;display:block;padding:0;min-width:5.6em;white-space:nowrap;line-height:inherit;border-radius:4px}
+#reading .pair button small{font-weight:650;text-decoration:underline dotted;text-underline-offset:3px}
+#reading .pair button:hover small{text-decoration-style:solid}
+#instruments{max-width:min(100% - 24px,435px)}
+#screenCopy{font:600 1.65rem/1.1 ui-monospace,monospace;text-align:center;display:block;background:var(--soft);border-radius:8px;padding:12px}
+#instruments .row button{min-width:60px;white-space:nowrap}
+#instruments p{line-height:1.45;font-size:.95rem;margin-bottom:0}
 #reading b{font-size:1.358em}
 #reading .pair b{white-space:nowrap;display:block}
 #reading .ambient{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
-#reading .t1,#reading .t2{font-weight:700}
+#reading .t1{color:var(--focus)}
+#reading .t2{color:var(--warn)}
 .t1{color:var(--focus)}
 .t2{color:var(--warn)}
 #tabHeader h3{margin:0}
