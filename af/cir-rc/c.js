@@ -1,7 +1,7 @@
 //@@FILE ../common/emo_fin.js
 /* ================= estado ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: el valor real de la resistencia (marcada con un 5 %) y del condensador (con un 10 %), y la calibración de los dos canales
-function newLab(){const u=k=>(rnd()-.5)*2*k;return {r:1000*(1+u(.03)),c:1e-6*(1+u(.055)),g:[1+u(.012),1+u(.012)],z:[u(.03),u(.03)]}}
+function newLab(){const u=k=>(rnd()-.5)*2*k;return {r:1000*(1+u(.025)),c:1e-6*(.968+u(.045)),g:[1+u(.012),1+u(.012)],z:[u(.03),u(.03)]}}
 let LAB=newLab();const SESV=1;
 // al abrir: onda cuadrada de 1 V de amplitud y 50 Hz, los dos canales a la vista y los cursores en seguimiento sobre el canal 2. p: 0, se mide el condensador; 1, la resistencia. tb: lo que mueven los dos deslizadores
 const initState=()=>({p:0,tb:4,g:gdIni(),o:osIni({c:[{on:1,v:7,p:2.6,ac:0,inv:0},{on:1,v:6,p:-1.4,ac:0,inv:0}],t:osT(1e-3),x:-6,cu:{on:1,t:3,l:1,s:1,x:[-6,-3],y:[1,-1]}})});let S=initState();
@@ -41,13 +41,13 @@ const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.
 const VIA={S:{G:{v:[[-.128,-.004],[-.070,.034],[-.036,.090]]},R:{v:[[.046,.197],[.072,.211]]},K:{v:[[.040,.208],[.078,.231],[.112,.226]]}},T:{}},VM={M0:[[-.0035,.0030,-.089],[.004,-.084],[.030,-.081],[.053,-.062]],M1:[[.045,-.098],[.080,-.086],[.101,-.052],[.094,.0115,-.020]]};
 const sal=(O,k)=>O.sal(EXI[k]);
 function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||{})};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));for(const i of[0,1]){s(HS,'S'+i,sal(OS,'o'+i),sal(PLA,'s'+i));HM.set('M'+i,sal(PLA,'m'+i),sal(PLA,'n'+(1-i)),VM['M'+i].map(q=>{const p=hacia(PLA.W,q[0],q.length>2?q[1]:.0011,q[q.length-1]);return [p.x,p.y,p.z]}),{k:i?.010:.003,k2:.010})}s(HP,'R',sal(BIF,'br'),sal(PLA,'r'));s(HP,'K',sal(BIF,'bk'),sal(PLA,'k'));
- {const a=OS.red();HR.set('O',...redA(a,a.p.x-.020,[[a.p.x-.012,a.p.z-.060]]))}{const a=GE.red();HN.set('N',...redA(a,a.p.x+.010,[[a.p.x+.004,a.p.z-.040]]))}
+ {const a=OS.red();HR.set('O',...redA(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redA(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}
  COP.pon();caminos()}
 // el camino de la corriente por los componentes y por dentro de la placa
 function caminos(){const w=(x,y,z)=>V3(x,y,z).applyMatrix4(PLA.W),y=PI.H,z=ZH,a=xN(0),b=xN(1),c=xN(2),lin3=P=>{const q=piCod(P.map(p=>w(...p).toArray()),.0011);q.L=q.getLength();return q};const m=(a+b)/2,n=(b+c)/2,hR=y+.0044,hC=y+.0034,R=(u,v,k)=>S.p===k?[[u,y,z],[u,hR,z],[v,hR,z]]:[[u,y,z],[u,hC,z],[v,hC+.0012,z]];HC.c={L1:lin3(R(a,m-.0028*1,0)),L2:lin3(R(b,m+.0028,0).reverse()),L3:lin3(R(b,n-.0028,1)),L4:lin3(R(c,n+.0028,1).reverse())};CORC.pon();for(const k in CORC.L){const e=CORC.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*7}}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['pla',PLA],['bif',BIF]])o.sit(...L[k]);pone(S.p);cables()}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[-.02,.47],T:[0,.60],P:[-.02,.47]};
+const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};
 function applyState(){CAM_B.on=false;CAM_B.u=S.p;pone(S.p);if(LK)caminos();pintaG();adq();mcSync();invalidate()}
 // a cámara lenta, una vuelta de la señal dura 6 s
 const TL=6;let fL=0;const ptx=()=>{const t=fL*SIG.T,o=S.o,td=OST[o.t];if(!OSE.per)return null;let x=o.x+(t-((TR.t0%SIG.T)+SIG.T)%SIG.T)/td;const p=SIG.T/td;while(x-p>=-7.6)x-=p;while(x<-7.6)x+=p;return x<=7.6?x:null};
@@ -63,7 +63,7 @@ function carga(v){const m=Math.max(1e-6,S.g.a/2+Math.abs(S.g.o)),x=Math.min(1,Ma
  QS.forEach((l,i)=>l.forEach((p,j)=>{const on=(v>=0)===(i===j)?x:0;p[0].n(le?0:5*on);p[1].n(le?on:0);if(le)p[1].q.material.uniforms.uH.value=(PM()?15:17)/pm}))}carga(0);VIS.q=null;
 function augSync(){tA=1;if(!AUGON){TR&&(TR.pt=null);pinta()}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,960,1040)&&ok(x.c,9.4e-7,1.06e-6)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,c:x.c,g:x.g.map(Number),z:x.z.map(Number)};S=initState();S.p=s.p?1:0;S.tb=Math.round(f('tb',0,4,4));
+function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,970,1030)&&ok(x.c,9.2e-7,1.02e-6)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,c:x.c,g:x.g.map(Number),z:x.z.map(Number)};S=initState();S.p=s.p?1:0;S.tb=Math.round(f('tb',0,4,4));
  const g=s.g||{},o=s.o||{},n=(q,k,a,b,d)=>{const v=+q[k];return isFinite(v)?cl(v,a,b):d};S.g=Object.assign(gdIni(),{f:n(g,'f',.01,1.5e7,50),a:n(g,'a',0,20,2),o:n(g,'o',-9.99,9.99,0),d:n(g,'d',.1,99.9,50),w:Math.round(n(g,'w',0,2,1)),on:g.on===0?0:1,s:Math.round(n(g,'s',0,3,0))});
  const O=S.o;for(const i of[0,1]){const c=(o.c||[])[i]||{};O.c[i]={on:c.on===0?0:1,v:Math.round(n(c,'v',0,9,i?6:7)),p:n(c,'p',-4,4,i?-1.4:2.6),ac:Math.round(n(c,'ac',0,2,0)),inv:c.inv?1:0}}O.run=o.run===0?0:1;O.t=Math.round(n(o,'t',osT(2e-6),osT(.1),osT(1e-3)));O.x=n(o,'x',-7.6,7.6,-6);const r=o.tr||{},u=o.cu||{};O.tr={s:r.s?1:0,l:n(r,'l',-40,40,0),e:r.e?1:0,m:r.m?1:0};const q=(v,m,d)=>[0,1].map(i=>{const z=+(v||[])[i];return isFinite(z)?cl(z,-m,m):d[i]});O.cu={on:u.on===0?0:1,t:Math.round(n(u,'t',0,3,3)),l:Math.round(n(u,'l',0,2,1)),s:u.s?1:0,x:q(u.x,7.6,[-6,-3]),y:q(u.y,4,[1,-1])};
  O.me=(Array.isArray(o.me)?o.me:[]).filter(m=>Array.isArray(m)&&(m[0]===0||m[0]===1)&&OSM[m[1]]).slice(0,8);O.aq=o.aq?1:0;O.ma=Math.round(n(o,'ma',0,2,0));O.mp=n(o,'mp',-4,4,0);O.mv=Math.round(n(o,'mv',0,9,6))}
@@ -71,8 +71,8 @@ function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(o
 const TOC={p:null};
 // giro de una rueda de centro C (en la escena) y radio r: en pantalla, de muesca en muesca; f(n)
 const girar=(C,r,e,f)=>{const [cx,cy]=__app.scrP(C),b=__app.scrP(C.clone().add(V3(r,0,0))),R=Math.max(16,Math.hypot(b[0]-cx,b[1]-cy)*.75);let x=e.clientX-cx,y=e.clientY-cy,a=0;return {move(q){const X=q.clientX-cx,Y=q.clientY-cy,u=(x+X)/2,v=(y+Y)/2;a+=(u*(Y-y)-v*(X-x))/Math.max(u*u+v*v,R*R);x=X;y=Y;const n=Math.trunc(a/(15*DEG));if(n){a-=n*15*DEG;f(n)}}}};
-const KEYS={osc:{grab(h,e){TOC.p=h.point;const q=OS.en(h.point);return q&&q[0]==='k'?girar(OS.pt(q[2],q[3],12),.0073,e,n=>MO.rueda(q[1],n)):null},tap(h){const q=OS.en(h.point);if(!q)return;q[0]==='k'?MO.cero(q[1]):q[0]==='b'?MO.pulsa(q[1]):q[0]==='s'?MO.menu(q[1]):0},dbl(){const q=TOC.p&&OS.en(TOC.p);return OS.vista(q&&q[0]==='p')}},
- gen:{grab(h,e){const q=GE.en(h.point);return q&&q[0]==='k'?girar(GE.pt(...GD.K,16),.0112,e,n=>MG.rueda(n)):null},tap(h){const q=GE.en(h.point);if(!q)return;q[0]==='b'?MG.pulsa(q[1]):q[0]==='s'?MG.menu(q[1]):0},dbl:()=>GE.vista()},
+const KEYS={osc:{grab(h,e){TOC.p=h.point;const q=OS.en(h.point);return q&&q[0]==='k'?girar(OS.pt(q[2],q[3],.012),.0073,e,n=>MO.rueda(q[1],n)):null},tap(h){const q=OS.en(h.point);if(!q)return;q[0]==='k'?MO.cero(q[1]):q[0]==='b'?MO.pulsa(q[1]):q[0]==='s'?MO.menu(q[1]):0},dbl(){const q=TOC.p&&OS.en(TOC.p);return OS.vista(q&&q[0]==='p')}},
+ gen:{grab(h,e){const q=GE.en(h.point);return q&&q[0]==='k'?girar(GE.pt(...GD.K,.016),.0112,e,n=>MG.rueda(n)):null},tap(h){const q=GE.en(h.point);if(!q)return;q[0]==='b'?MG.pulsa(q[1]):q[0]==='s'?MG.menu(q[1]):0},dbl:()=>GE.vista()},
  pla:{dbl:()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72]}};
 KEYS.com={tap(){setP(S.p?0:1)},dbl:KEYS.pla.dbl};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};
 tag(OS.B,'osc');tag(OS.R.B,'osc');tag(GE.B,'gen');tag(GE.R.B,'gen');tag(PLA.B,'pla');tag(PZR,'com');tag(PZC,'com');tag(BIF.B,'bif');
@@ -85,10 +85,10 @@ const PIN=mkPin('pinL','','La pantalla del osciloscopio, ampliada, con las lectu
  PCV.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();mv=0;const u=S.o.cu,[x,y]=pos(e);dr=null;if(u.on){const w=u.t===1?u.y:u.x,v=u.t===1?y:x,d=w.map(q=>Math.abs(q-v)),j=d[0]<=d[1]?0:1;if(d[j]<(e.pointerType==='touch'?1.3:.7)&&Math.abs(y)<4.4)dr={j,o:w[j]-v,w,t:u.t===1};if(dr){u.l=j;try{PCV.setPointerCapture(e.pointerId)}catch(_){}}}});
  PCV.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(!dr){const u=S.o.cu;PCV.style.cursor=u.on&&Math.abs(y)<4.4&&(u.t===1?u.y.some(q=>Math.abs(q-y)<.3):u.x.some(q=>Math.abs(q-x)<.3))?(u.t===1?'ns-resize':'ew-resize'):'default';return}mv=1;const m=dr.t?4:7.6,v=cl(Math.round(((dr.t?y:x)+dr.o)/.02)*.02,-m,m);if(v!==dr.w[dr.j]){dr.w[dr.j]=v;pinta();refresca();mcSync()}});
  const up=e=>{dr=null;if(e.type==='pointerup'&&!mv){if(e.timeStamp-t0<380){t0=0;grande()}else t0=e.timeStamp}};PCV.addEventListener('pointerup',up);PCV.addEventListener('pointercancel',up)}
-function grande(){const f=PIN.el.querySelector('.fos'),on=f.classList.toggle('gra');if(on){const w=PCV.offsetWidth,h=PCV.offsetHeight,k=Math.min((box.clientWidth-26)/w,(box.clientHeight-60)/h,2.2);PCV.style.setProperty('width',Math.round(w*k)+'px','important');PCV.style.setProperty('height',Math.round(h*k)+'px','important')}else{PCV.style.removeProperty('width');PCV.style.removeProperty('height')}pinta()}
+function grande(){const f=PIN.el.querySelector('.fos'),on=f.classList.toggle('gra');if(on){let w=Math.min(box.clientWidth-26,1040);const g=cl(620/w,1,1.95),a=800/osGA(g,2);w=Math.min(w,(box.clientHeight-(PM()?56:20))*a);GPI=g;PCV.style.setProperty('width',Math.round(w)+'px','important');PCV.style.setProperty('height',Math.round(w/a)+'px','important')}else{PCV.style.removeProperty('width');PCV.style.removeProperty('height');PCV._h=0;ajP()}pinta()}
 // el tamaño de las cifras y la altura del recuadro salen de su anchura
 const ajP=()=>{const w=PCV.offsetWidth;if(!w||PIN.el.querySelector('.fos').classList.contains('gra'))return false;const g=cl(620/w,1.12,1.95);if(Math.abs(g-GPI)<.01&&PCV._h)return false;GPI=g;PCV._h=1;PCV.style.setProperty('--asp',(800/osGA(g,2)).toFixed(4));return true};
-ajP();ventanitas(PIN,{port:['vfi'],movil:['vfi'],tumb:['vfi']});new ResizeObserver(()=>{if(ajP()&&!touched&&CAM.aspect)camReset();pinta()}).observe(PCV);
+ajP();ventanitas(PIN,{port:['vfi'],movil:['vfi'],tumb:['vfi']});{const f=fitV0;fitV0=()=>{const r=f();return PM()&&ciEnc(r)||r}}new ResizeObserver(()=>{if(ajP()&&!touched&&CAM.aspect)camReset();pinta()}).observe(PCV);
 /* ================= panel ================= */
 mcTabs([[0,'Medir <i>V</i><sub>C</sub>'],[1,'Medir <i>V</i><sub>R</sub>']],()=>S.p,setP,'Componente que mide el canal 2').classList.add('vcr');
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Cursores']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;mcSync()},'Mandos').classList.add('tbs');
@@ -99,5 +99,5 @@ const curC=j=>({l:()=>'Cursor '+'ab'[j],n:'Cursor '+'ab'[j],a:S.o.cu.t===1?-4:-7
 const DEF=[[{l:()=>'<i>f</i> = <b>'+co(+S.g.f.toPrecision(3))+' Hz</b>',n:'Frecuencia del generador',a:1,b:3.7,s:.01,f:.01,g:()=>Math.log10(cl(S.g.f,10,5000)),w:v=>{let f=pF(v);if(f===S.g.f){const e=Math.pow(10,Math.floor(Math.log10(f)+1e-9)-1);f+=Math.sign(v-Math.log10(S.g.f))*e}S.g.s=0;GE.gira(GE.a+Math.sign(f-S.g.f)*15*DEG);suenaG('muesca');MG.pon(0,cl(f,10,5000))},hl:'gen'},{l:()=>'Amplitud <b>'+co(+(S.g.a/2).toPrecision(3))+' V</b>',n:'Amplitud de la onda',a:.1,b:5,s:.1,f:.1,g:()=>S.g.a/2,w:v=>{S.g.s=1;GE.gira(GE.a+Math.sign(v-S.g.a/2)*15*DEG);suenaG('muesca');MG.pon(1,2*v)},hl:'gen'}],[escC(0),posC(0)],[escC(1),posC(1)],
  [{l:()=>'Escala <b>'+osTx(S.o.t)+'</b>',n:'Tiempo por división',a:-osT(.1),b:-osT(2e-6),s:1,f:1,g:()=>-S.o.t,w:v=>MO.rueda('hs',Math.round(v)+S.o.t),hl:'hs'},{l:()=>'Posición',n:'Posición horizontal',a:-7.6,b:7.6,s:.04,f:.04,g:()=>S.o.x,w:v=>{const n=Math.round((v-S.o.x)/.04);if(n)pasos('hp',n)},hl:'hp'}],[null,null]];
 for(const i of[0,1])mcSl(()=>S.tb===4?curC(i):DEF[S.tb][i]);
-mcActs([{h:()=>'Ajuste automático',on:()=>MO.pulsa('auto')},{go:true,h:()=>S.o.run?'Parar la imagen':'Seguir midiendo',on:()=>MO.pulsa('run')}]);
-const API={fase:v=>{fL=v},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande,PCV,osPasa,OST,OSV,osT};
+mcActs([{h:()=>'<span class="lg">Ajuste automático</span><span class="sm">Auto</span>',on:()=>MO.pulsa('auto')},{go:true,h:()=>S.o.run?'<span>Parar<span class="lg"> la imagen</span></span>':'<span>Seguir<span class="lg"> midiendo</span></span>',on:()=>MO.pulsa('run')}]);
+const API={mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande,PCV,osPasa,OST,OSV,osT};

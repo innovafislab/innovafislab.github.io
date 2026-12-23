@@ -657,5 +657,26 @@
    2560
   ],
   "corner": "TL"
+ },
+ "cir-rc": {
+  "file": "_cir-rc.html",
+  "h4": "Dinámica de circuitos RC",
+  "name": "cir-rc",
+  "lab": "circuitos",
+  "view": [
+   -0.06,
+   0.45,
+   0.86,
+   0.018,
+   0.03,
+   0.005
+  ],
+  "js": "window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   110,
+   142,
+   2560
+  ]
  }
 }

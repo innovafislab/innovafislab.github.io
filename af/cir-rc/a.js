@@ -22,7 +22,7 @@ const GR=new THREE.Group(),GC=new THREE.Group();PLA.g.add(GR,GC);const PZR=new P
 /* ----- la bifurcación del cable del generador, en la mesa ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
 /* ================= los cables ================= */
-const HG=haz(SC,{G:['k',110]},{r:.0023,k:10}),HS=haz(SC,{S0:['k',90],S1:['k',90]},{r:.0018}),HP=haz(SC,{R:['r',70],K:['k',70]},{r:.0014}),HM=haz(SC,{M0:['k',80],M1:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',90]},{r:.0032}),HN=haz(SC,{N:['n',90]},{r:.0017});
+const HG=haz(SC,{G:['k',110]},{r:.0023,k:10}),HS=haz(SC,{S0:['k',90],S1:['k',90]},{r:.0018}),HP=haz(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=haz(SC,{M0:['k',80],M1:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',90]},{r:.0032}),HN=haz(SC,{N:['n',90]},{r:.0017});
 /* ================= la corriente y la carga (vista añadida) ================= */
 const COP=corrientes(HP,['R','K'],{r:.0014}),HC={c:{}},CORC=corrientes(HC,['L1','L2','L3','L4'],{r:PIR});for(const k in CORC.L){const m=CORC.L[k].m;m.fragmentShader=m.fragmentShader.replace('vec4(1.,.97,.80,a*uA)','vec4(1.,.60,.06,min(1.,a*uA*1.3))');m.uniforms.uE.value=.00030} // en las patillas, de metal claro, el destello va en naranja
 /* ================= lo que se mueve ================= */
