@@ -173,6 +173,15 @@
  #tabs button{border-radius:7px}
 }
 
+#reading #refTitle{display:block;color:var(--mute);font-size:.87em;pointer-events:auto;font-weight:550;padding:0;min-height:1.55em;background:none;border:none;text-decoration:underline;text-underline-offset:.2em}
+#readout{max-width:min(100% - 18px,465px)}
+#vfd{white-space:pre;background:#04182d;color:#90dafe;text-shadow:0 0 6px #56abfb9c;border:5px solid #49546a;border-radius:8px;font-family:ui-monospace,monospace;text-align:center;padding:11px 6px;font-size:clamp(20px,4vw,27px)}
+#keypad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#keypad button{font-size:13px;padding:4px 2px}
+#keypad #soft5{grid-column:2}
+@media(min-width:861px) and (min-height:571px) and (orientation:landscape){
+ #reading{min-width:139px}
+}
 </style>
 </head>
 <body>
