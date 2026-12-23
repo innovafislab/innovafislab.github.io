@@ -87,5 +87,5 @@ mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:28,b:112,s:.05,f:.0
 mcSl(()=>MED.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
 mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on:()=>MED.on?MED.hide():soltar()},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
 SNM.voz('aire',vozAire);SNM.pon('aire',1);SNM.ini();
-const API={D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
+const API={LUZ,MOT,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
 LNG.mas({'Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','El diámetro del canal, con el calibre':'Diameter of the groove, with the caliper','(s)':'(s)'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();

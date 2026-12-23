@@ -94,4 +94,4 @@ vec4 lit(vec3 p,vec3 n,float h){float c=dot(n,uD);if(c<=.001)return vec4(0.);flo
   if(kk>=A.length){BAKE.busy=false;BAKE.done++;if(fase===1){cambia();usa();uL.uNm.value=1;fin=true}else{t1=now;uL.uMx.value=.001}fase=0;if(pend)BAKE.want=true;return true}
   if(fase===2){despierta();return false}return true};
  liveReq=()=>invalidate();{const r0=relayout;relayout=()=>{r0();L.todo()}}
- L.zMat=zMat;L.ver=()=>({R,ctr,ms:L.ms,n:L.n,N:A.length,cas:CAS.length,pts:PTS.length});L.mira=mira;L.pasoK=Z=>entorno(()=>ventanaK(Z));return L})();
+ L.zMat=zMat;L.partes={get CAS(){return CAS},get PTS(){return PTS},fondo,puntos,lienzo,trozo,entorno,luzCam,VK,ZK,get tK(){return tK},get tK0(){return tK0},sTk};L.ver=()=>({R,ctr,ms:L.ms,n:L.n,N:A.length,cas:CAS.length,pts:PTS.length});L.mira=mira;L.pasoK=Z=>entorno(()=>ventanaK(Z));return L})();
