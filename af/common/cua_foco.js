@@ -30,7 +30,8 @@ vec2 foc(vec3 p,vec3 n){vec3 L=uP-p;float d2=dot(L,L),d=sqrt(d2),c=dot(n,L)/d;if
   f=c(f,'#include <common>','#include <common>\nvarying float vFv;uniform sampler2D tTF;uniform vec3 uFc,uFp;');
   f=c(f,'{vec3 oN=normalize(vON);','float cuFv=vFv;'+(pl==='t'?'if(uFc.x>0.){vec2 f=texture2D(tTF,'+LU+').rg;IR.rgb+=uFc*f.x;cuFv=f.y;}':'')+'{vec3 oN=normalize(vON);');
   if(!pl)f=c(f,'vec3 tb=textureLod(tTA,q,0.).rgb*uNm;','vec3 tb=textureLod(tTA,q,0.).rgb*uNm+uFc*textureLod(tTF,q,0.).r;',1);
-  f=c(f,'#include <aomap_fragment>','if(uFc.x>0.&&cuFv>.004){vec3 Lw=uFp-vWP;float d2=dot(Lw,Lw);vec3 L=normalize((viewMatrix*vec4(Lw,0.)).xyz),H=normalize(L+geometry.viewDir);float nl=saturate(dot(geometry.normal,L)),nh=saturate(dot(geometry.normal,H)),lh=saturate(dot(L,H)),a=max(material.specularRoughness*material.specularRoughness,.03),a2=a*a,q=nh*nh*(a2-1.)+1.,D=min(a2/(3.1416*q*q),45.);reflectedLight.directSpecular+=uFc*(.01/d2*nl*cuFv*.25*D/max(lh*lh,.1))*(material.specularColor+(1.-material.specularColor)*exp2(-8.35*lh));}\n#include <aomap_fragment>');
+  // su brillo en lo pulido: la mancha alrededor de la dirección reflejada, más ancha cuanto más mate
+  f=c(f,'radiance*=so*uRoom;','{vec3 Lw=uFp-vWP;float q=dot(Lw,Lw),r=material.specularRoughness*material.specularRoughness,l=.5/(r*r+.006);radiance+=uFc*(cuFv*.00159*l/q)*exp2(1.44*l*(dot(cuR,Lw)*inversesqrt(q)-1.));}radiance*=so*uRoom;');
   s.vertexShader=v;s.fragmentShader=f};
  {const f=BAKE.step;BAKE.step=now=>{const r=f(now);if(F.at&&BAKE.done&&!BAKE.busy&&F.n!==BAKE.done){F.n=BAKE.done;F.calc()}return r}}
  return F})();
