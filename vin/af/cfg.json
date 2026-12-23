@@ -637,7 +637,7 @@
   ]
  },
  "met-adi": {
-  "file": "_met-adi.html",
+  "file": "app-met-coef-adiabatico.html",
   "h4": "Coeficiente adiabático de los gases",
   "name": "met-coef-adiabatico",
   "lab": "meteo",
