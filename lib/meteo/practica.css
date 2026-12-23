@@ -105,7 +105,7 @@ code{font:inherit;font-weight:600}
 .row output{white-space:nowrap}
 .msg{position:absolute;left:50%;top:60px;z-index:4;transform:translateX(-50%);background:var(--title);color:var(--paper);box-shadow:var(--shadow);padding:7px 12px;border-radius:9px;font-size:13px;text-align:center;width:max-content;max-width:85%;pointer-events:none}
 .msg:empty{display:none}
-#guide{border-radius:15px;border:1px solid var(--line);background:var(--paper);padding:clamp(13px,1.25vw,22px);font-size:clamp(14px,1.12vw,18px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#guide{position:relative;border-radius:15px;border:1px solid var(--line);background:var(--paper);padding:clamp(13px,1.25vw,22px);font-size:clamp(14px,1.12vw,18px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #guide p,#guide ol,#guide ul{margin:.46em 0 1em}
 #guide h2{margin-top:1.12em;font-size:1.06em}
 #guide #closeGuide+h2,#guide h2:first-child{margin-top:0}
