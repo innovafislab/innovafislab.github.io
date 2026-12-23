@@ -72,9 +72,9 @@ const nuezC=(B,m,r=.005,l=.0200)=>{const k=r*1300;B.add(sheet([[k,0],[k-5.4,6.6]
 const NZD=.0270,nuezD=(B,m,a=.005,b=.005)=>{const V=(q,r)=>{const k=r*1.30,L=NZD/2;B.add(sheet([[k*1000,0],[k*1000-5.4,6.6],[k*1000-5.4,8.25],[L*1000+1.4,8.25],[L*1000+1.4,-8.25],[k*1000-5.4,-8.25],[k*1000-5.4,-6.6]],.0165,.0007).translate(0,0,-.00825),MP.zam,mul(q,MX(0,0,0,Math.PI/2)))},
   G=(q,r)=>{B.add(G_CC,MP.zam,mul(q,MX(0,0,0,Math.PI/2))).add(lathe([[.0035,.0100],[.0072,.0100],[.0072,.0250],[.0035,.0250]],.0006,28,{cl:true}),MP.zam,mul(q,MX(0,0,0,0,0,Math.PI/2)));palaAt(B,mul(q,MX(-r-.0001,0,0,0,0,Math.PI/2)),.0290);V(q,r)};
  G(m,a);G(mul(m,new THREE.Matrix4().makeBasis(V3(-1,0,0),V3(0,0,1),V3(0,1,0)).setPosition(NZD,0,0)),b);return B};
-/* ----- toma de red en la espalda de un aparato y su cable, que va por la mesa hasta el canto de atrás y cae por detrás. m: la toma (z, hacia fuera); p: puntos (x, z) de la mesa por los que pasa; el último, en el canto ----- */
+/* ----- toma de red en la espalda de un aparato y su cable, que va por la mesa hasta el canto de atrás y cae por detrás hasta el suelo. m: la toma (z, hacia fuera); p: puntos (x, z) de la mesa por los que pasa; el último, en el canto ----- */
 function cableRed(B,m,p,r=.0032){const q=(x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};B.add(rbox(.0290,.0210,.0030,.0008,.01),M.blk2,mul(m,MX(0,0,.0008))).add(rbox(.0240,.0165,.0220,.0026,.01),M.pla,mul(m,MX(0,0,.0115))).add(lathe([[0,.0215],[.0060,.0215],[.0042,.0400],[0,.0400]],.0008,22),M.pla,mul(m,AZ));
- if(!p)return B;const [x,z]=p[p.length-1];return cableAt(B,[q(0,0,.0380),q(0,-.0006,.0460),(()=>{const a=q(0,0,.0460),b=p[0];return [a[0]+(b[0]-a[0])*.48,a[1]*.36+.0010,a[2]+(b[1]-a[2])*.48]})(),...p.slice(0,-1).map(([a,c])=>[a,r+.0002,c]),[x,r+.0002,z+.020],[x,r-.0010,z-.0030],[x,-.0120,z-.0125],[x,-.0600,z-.0145],[x,-.3000,z-.0150]],M.cab,r)}
+ if(!p)return B;const [x,z]=p[p.length-1];return cableAt(B,[q(0,0,.0380),q(0,-.0006,.0460),(()=>{const a=q(0,0,.0460),b=p[0];return [a[0]+(b[0]-a[0])*.48,a[1]*.36+.0010,a[2]+(b[1]-a[2])*.48]})(),...p.slice(0,-1).map(([a,c])=>[a,r+.0002,c]),[x,r+.0002,z+.020],[x,r-.0010,z-.0030],[x,-.0120,z-.0125],[x,-.0600,z-.0145],[x,-.3200,z-.0150],[x,-.6480,z-.0150]],M.cab,r)}
 /* ----- dinamómetro de tubo: la escala va en el tubo transparente, con el cero arriba; el muelle cuelga dentro y arrastra un indicador rojo; asoma por abajo la varilla con el gancho -----
    Origen: el punto del que cuelga. o: n, fondo de escala (N); c, color; p, divisiones (N): menor, media y numerada; l; k, dec: como en escala. DR.z: del origen al cero; DR.g: del origen a la punta del gancho sin carga; 100 mm de recorrido */
 const DR={T0:.0260,L:.2050,R:.0080,z:.1050,g:.2510,s:.100},G_MUD=(()=>{const n=44,p=[];for(let i=0;i<=n*12;i++){const a=i/12*2*Math.PI;p.push(V3(.0040*Math.cos(a),-i/(n*12),.0040*Math.sin(a)))}return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),n*14,.00055,6,false)})();
@@ -92,7 +92,7 @@ function dinamo(par,o){const g=new THREE.Group(),sl=new THREE.Group(),mu=new THR
  // indicador rojo de canto vivo, varilla blanca y gancho
  S.add(lathe([[0,-DR.z-.0022],[.0024,-DR.z-.0022],[.0062,-DR.z-.0002],[.0062,-DR.z+.0002],[.0024,-DR.z+.0022],[0,-DR.z+.0022]],.0001,40),M.red).add(cyl(.0014,-E-.0095,-DR.z,.0003,16,{cell:.03}),M.wht);
  {const y=-E-.0085,p=[[0,y+.0010,0],[0,y-.0030,0],[.0020,y-.0050,0],[.0042,y-.0085,0],[.0030,y-.0122,0],[0,y-.0135,0],[-.0032,y-.0120,0],[-.0044,y-.0088,0]];S.add(tube(p,.0009,54,10),MP.cro)}S.done();
- const Z=escala(Object.assign({R:R+.00012,y0:-DR.z,dn:true,u:100/o.m,m:o.m,x0:1.2,xn:-4.3,w:0,g:.095,H:3.4,an:1.5,op:.98,ink:'.04,.05,.06'},o.e));g.add(Z);
+ const Z=escala(Object.assign({R:R+.00012,y0:-DR.z,dn:true,u:100/o.m,m:o.m,l:[1.9,2.7,3.6],x0:3.9,xr:-.25,w:0,g:.095,H:3.4,an:1.5,op:.98,ink:'.04,.05,.06'},o.e));g.add(Z);
  const q=new Body(mu);q.add(G_MUD,mat('#3b3e42',.32,.85,{id:'mud'}));q.done();mu.position.y=-T-.0640;
  const O={g,sl,mu,B,S,MB:q,E:Z,V,set(x){sl.position.y=-x;mu.scale.y=DR.z-T-.0640-.0020+x}};O.set(0);return O}
 /* ----- termómetro de vidrio: vástago fino y, arriba, la parte ancha con la escala dentro. Origen: el extremo del bulbo; eje y hacia arriba. o: t0, t1 (°C), u: mm por grado, y0: del extremo a la raya de t0 (m) ----- */
@@ -100,7 +100,7 @@ function termo(par,o){const g=new THREE.Group();par.add(g);const B=new Body(g),r
  B.add(rbox(r*1.45,ye-ys+.0130,.0005,.0002,.02),mat('#f4f4ef',.5,0,{id:'tes'}),MX(0,(ye+ys)/2+.0015,-r*.30)).add(lathe([[0,.0010],[r1*.60,.0022],[r1*.66,.0100],[.0005,.0125],[0,.0125]],.0005,24),mat(co,.25,0,{id:'tli'}));B.done();
  const c=new THREE.Mesh(new THREE.CylinderGeometry(.00050,.00050,1,10,1).translate(0,.5,0),new THREE.MeshStandardMaterial({color:lin(co),roughness:.3,envMapIntensity:.6}));c.position.y=.0110;g.add(c);
  const pf=[[0,0],[r1*.8,.0008],[r1,.0030],[r1,ys-.0110],[r,ys-.0065],[r,L-.0030],[r*.6,L-.0004],[0,L]];wetMesh(g,lathe(pf,.0006,30,{cell:.03}),glassMat({a:.02,e:.5,p:2.8,side:THREE.BackSide}),0);wetMesh(g,lathe(pf,.0006,30,{cell:.03}),glassMat({a:.03,e:.85,p:2.6}),3);
- const m=o.t1-o.t0,Z=escala({R:r*.80,y0:ys,u:o.u,p:o.p||[1,5,10],l:[.8,1.1,1.4],n:10,k:1,n0:-.5,m,x0:.45,xn:-2.0,w:0,g:.055,H:o.H||1.55,an:1.3,op:.96,off:o.t0});g.add(Z);
+ const m=o.t1-o.t0,Z=escala({R:r*.80,y0:ys,u:o.u,p:o.p||[1,5,10],l:[.8,1.1,1.4],n:10,k:1,n0:-.5,m,x0:.45,xr:-1.15,w:0,g:.055,H:o.H||1.55,an:1.3,op:.96,off:o.t0});g.add(Z);
  return {g,B,c,L,E:Z,y:T=>ys+(T-o.t0)*o.u/1000,set(T){c.scale.y=ys+(T-o.t0)*o.u/1000-.0110}}}
 /* ----- pinza de dos dedos con almohadillas de corcho, al final de una varilla. Lo que sujeta (radio r) pasa por el origen, vertical; la varilla sale hacia +x, hasta l ----- */
 function pinzaU(B,m,r,l){const k=CORCHO;B.push(m);for(const s of[-1,1])B.add(rbox(.0120,.0130,.0032,.0010,.006),k,MX(0,0,s*(r+.0016))).add(rbox(.0400,.0120,.0026,.0008,.01),M.nik,MX(.0150,0,s*(r+.0056),0,s*.13));

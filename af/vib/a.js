@@ -19,7 +19,7 @@ const CUN=[0,1].map(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g)
 const RHI=.00048,CHI=['#b3ac9e','#d98452'],INC=0,HI=[0,1].map(i=>cuerda(SC,{n:160,r:RHI,col:CHI[i],me:.92,ro:.22})),HS=HI.map((c,i)=>{c.G.position.y=YC;c.G.rotation.x=INC;const m=new THREE.MeshStandardMaterial({color:lin(CHI[i]),roughness:.22,metalness:.92,envMapIntensity:1}),G=new THREE.Group();G.position.y=YC;SC.add(G);const a=c.tb(m),b=c.tb(m);G.add(a,b);const z=new THREE.Mesh(new THREE.TorusGeometry(.0018,RHI,8,24).rotateX(Math.PI/2),m);z.position.set(XF-.0020,YE-YC,0);G.add(z);a.G=G;return [a,b]}); // cada hilo, con su lazada en el dinamómetro
 {const L=new Body(SC);L.add(new THREE.TorusGeometry(.0056,RHI,8,30),mat('#b3ac9e',.22,.92,{id:'laz'}),MX(XG,YE,0));L.done()} // lazada en el gancho
 /* ================= el dinamómetro de 100 N, tumbado ================= */
-const DYT=new THREE.Group();SC.add(DYT);DYT.rotation.x=-.40;const DYN=dinamo(DYT,{n:100,c:'#df7d1c',m:100,gt:-Math.PI/2,e:{p:[1,5,10],l:[2.6,3.8,5.2],n:10,n0:-.5}});DYN.g.rotation.z=-Math.PI/2;
+const DYT=new THREE.Group();SC.add(DYT);DYT.rotation.x=-.40;const DYN=dinamo(DYT,{n:100,c:'#df7d1c',m:100,gt:-Math.PI/2,e:{p:[1,5,10],n:10,n0:-.5}});DYN.g.rotation.z=-Math.PI/2;
 /* ================= el tensor: eje con el sedal, rueda y palomilla ================= */
 const EJE=new THREE.Group(),PAL=new THREE.Group();SC.add(EJE,PAL);EJE.position.set(XT-.0060,YE,0);PAL.position.set(XT-.0135,YE,.0150);const EJB=new Body(EJE),PAB=new Body(PAL);
 EJB.add(cyl(.0024,-.0135,.0165,.0004,20),M.nik,AZ).add(lathe([[0,-.0040],[.0034,-.0040],[.0034,.0040],[0,.0040]],.0004,24,{cell:.0009,mod:null}),mat('#dfe4e6',.35,0,{id:'sed'}),AZ).add(lathe([[0,.0125],[.0058,.0125],[.0058,.0162],[0,.0162]],.0002,162,{mod:t=>{const u=Math.abs(((t*18/(2*Math.PI))%1)-.5)*2;return 1-.17*Math.max(0,Math.min(1,(u-.36)/.34))},r0:.0050}),M.bra,AZ).add(cyl(.0034,.0160,.0170,.0003,24),M.bra,AZ);tornC(EJB,mul(MX(0,0,.0169),AZ),.0021,'ran',M.nik,.4);EJB.done();
@@ -105,7 +105,7 @@ const OSC=osciloscopio(-.190,-.225,(x,X,Y,s)=>{const [A,p,f,td,vd,a,b,ph]=s.spli
  cableAt(CAB,[[-x+.002,YH,ZL],[-x-.012,YH-.0010,ZL],[-x-.027,YH-.0200,ZL-.0020],[-x-.024,.0260,ZL-.0060],[-x+.006,.0040,ZL-.0070],[-.020,.0024,-.0570],[.040,.0024,-.0520],[.110,.0024,-.0640],[.200,.0024,-.0960],[.300,.0024,-.1180],[.410,.0024,-.1290],C(.0690,-.0130,.0860),C(.0770,.0120,.0660),C(.0790,.0260,.0500),C(.0790,.0260,.0360)],M.blu,.0018);
  // los tres aparatos, enchufados a la red
  cableRed(CAB,mul(PMA,MX(-.0600,.0560,-CD,0,Math.PI)),[[AMX-.060,-.4860],[AMX-.060,-.5200]]);cableRed(CAB,mul(PMC,MX(.0500,.0560,-CD,0,Math.PI)),[[COX+.050,-.4860],[COX+.050,-.5200]]);
- {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480);cableAt(CAB,[e,f,[f[0],f[1]-.0150,f[2]-.0130],[f[0],f[1]-.0500,f[2]-.0170],[f[0],f[1]-.1400,f[2]-.0180],[f[0],-.3000,f[2]-.0180]],M.cab,.0032,{libre:1})}
+ {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480);cableAt(CAB,[e,f,[f[0],f[1]-.0150,f[2]-.0130],[f[0],f[1]-.0500,f[2]-.0170],[f[0],f[1]-.1400,f[2]-.0180],[f[0],-.3200,f[2]-.0180],[f[0],-.6480,f[2]-.0180]],M.cab,.0032,{libre:1})}
 CAB.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(...CUN.map(c=>c.g),DYN.g,EJE,PAL,OSC.T.g,OSC.V.g);

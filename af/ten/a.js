@@ -86,6 +86,6 @@ JER.updateMatrixWorld(true);const JP=x=>{const v=V3(x,0,0).applyMatrix4(JER.matr
 {const f=glassMat({a:.05,e:.9,p:2.2}),b=glassMat({a:.03,e:.6,p:2.4,side:THREE.BackSide}),g=lathe([[.0018,YF+.004],[.0030,YF+.004],[.0030,YTU],[.0018,YTU]],.0002,24,{cl:true,cell:.03});g.translate(XTU,0,ZTU);wetMesh(SC,g,b,0);wetMesh(SC,g,f,3)}
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.06;CAL_T.position.set(.030,.0004,.150);
 /* ================= para la ventana de medida: el anillo, suelto, de frente ================= */
-const AN2=new THREE.Group();SC.add(AN2);AN2.position.set(0,2.2,0);const ANC=new Body(AN2);ANC.add(lathe([[RAN+.00028,.0010],[RAN+.00028,HAN],[RAN-.00028,HAN],[RAN-.00028,.0010],[RAN,0]],.00006,120,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}),AZ);ANC.done();AN2.traverse(q=>{q.userData.noFit=q.userData.noFis=true});
+const AN2=new THREE.Group();SC.add(AN2);AN2.position.set(0,2.2,0);const ANC=new Body(AN2);ANC.add(lathe([[RAN+.00028,.0010],[RAN+.00028,HAN],[RAN-.00028,HAN],[RAN-.00028,.0010],[RAN,0]],.00006,120,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}),AZ);ANC.done();AN2.traverse(q=>{q.userData.noFit=q.userData.noFis=true;q.layers.mask=q.layers.mask&~1|8}); // en la capa 3: solo se ve en la ventana de medida
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(RUE,BRZ,ANL,EMB,PKN,CAL);

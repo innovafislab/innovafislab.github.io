@@ -57,7 +57,7 @@ const CAL_d=new THREE.Group();SC.add(CAL_d);const YJ=31.2;
 function calUb(){const on=typeof MED!=='undefined'&&MED.on&&S.md==='D',par=on?CAL_d:CAL_T;if(CAL.parent!==par)par.add(CAL);calSet(on?S.q:24);CAL_d.position.set(-mm(LAB.D/2),2.2-mm(YJ),.0008)}
 function setQ(v){v=cl(v,.5,LAB.D);if(v===S.q)return;S.q=v;calUb();sig()}
 const rgl=v=>{for(const q of RGL.casters)q.layers.mask=v?1:0};rgl(false);
-const mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),2.2+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.06}),ml=(q,cx,cy,sx)=>drawOrtho(q,V3(X1+mm(cx),YA+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.0135});
+const mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),2.2+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.06,mk:9}),ml=(q,cx,cy,sx)=>drawOrtho(q,V3(X1+mm(cx),YA+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.0135});
 var MED=ventana({title:'La tubería',cls:'dw',html:'<div class="zg za"><div class="zi" role="img" aria-label="La boca de la tubería, suelta, con el calibre"><div class="mk"></div></div><div class="zc"><figure class="nz"><figcaption>Detalle del nonio</figcaption><div class="vnz" role="img" aria-label="Detalle del nonio del calibre: la parte recuadrada en rojo, ampliada"></div></figure></div></div>'+
  '<div class="zg zb"><div class="zi" role="img" aria-label="La tubería con una regla apoyada en los tubos"><div class="mk"></div><div class="mk m2"></div></div><figure class="nz"><figcaption>El primer tubo y el último, ampliados</figcaption><div class="vv"><div class="vnz v1"></div><div class="vnz v2"></div></div></figure></div>',
  open(){cpt();calUb();V.home();VL.home()},close(){calUb()},resize(){V.clamp();VL.clamp()},

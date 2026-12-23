@@ -59,7 +59,7 @@ PIN.el.append(fig('Rueda (mN)',RZ1),fig('Brazo',RZ2),fig('Anillo',RZ3),fig('Term
 const CAL_d=new THREE.Group(),YJ=31;SC.add(CAL_d);
 function calUb(){const on=typeof MED!=='undefined'&&MED.on,par=on?CAL_d:CAL_T;if(CAL.parent!==par)par.add(CAL);calSet(on?S.q:14);CAL_d.position.set(-mm(LAB.D/2),2.2+mm(YJ),.0010)}
 function setQ(v){v=cl(v,LAB.D,45);if(v===S.q)return;S.q=v;calUb();sig()}
-const mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),2.2+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.06});
+const mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),2.2+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.06,mk:9});
 var MED=ventana({title:'El diámetro del anillo, con el calibre',cls:'cw',html:'<div class="zg"><div class="zi" role="img" aria-label="El calibre, con el anillo entre sus patas"><div class="mk"></div></div><div class="zc"><figure class="nz"><figcaption>Detalle del nonio</figcaption><div class="vnz" role="img" aria-label="Detalle del nonio del calibre: la parte recuadrada en rojo, ampliada"></div></figure></div></div>',
  open(){calUb();V.home()},close(){calUb()},resize(){V.clamp()},
  draw(br){AG.visible=false;CALU.uFr.value=1;const g=V.geo(),vz=$('.cw .vnz'),r=nzRect(vz.clientWidth||1,vz.clientHeight||1,S.q),X=-LAB.D/2+r.x,Y=YJ+r.y;mv(rectIn($('.cw .zi'),br),V.cx,V.cy,g.sx);const q=rectIn(vz,br),z=vz._z||1;mv(q,X+(vz._px||0)*r.sx,Y-(vz._py||0)*r.sy,r.sx/z);const [a,b]=V.px(X-r.sx/2,Y+r.sy/2);$('.cw .mk').style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(r.sx*g.k).toFixed(1)+'px;height:'+(r.sy*g.k).toFixed(1)+'px';CALU.uFr.value=0;AG.visible=AUGON}});

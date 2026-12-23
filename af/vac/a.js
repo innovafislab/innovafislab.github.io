@@ -23,11 +23,11 @@ const ESM=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side
 {const g=new THREE.CylinderGeometry(.0643,.0643,.380,60,1,true,-1.36,2.72).translate(0,YO+.182,0),f=new THREE.Mesh(g,ESM(THREE.FrontSide)),b=new THREE.Mesh(g,ESM(THREE.BackSide));f.layers.set(6);f.renderOrder=5;b.renderOrder=3;f.userData.noFit=b.userData.noFit=true;LG.add(f,b)}
 
 /* ================= fregadero ================= */
-const FRG=new Body(SC);{const m=INOX(),cx=(SX0+SX1)/2,W=SX1-SX0,t=.006;
+const FRG=new Body(SC);{const m=INOX([SX0,SX1,-SZ,SZ]),cx=(SX0+SX1)/2,W=SX1-SX0,t=.006;
  FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.025),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.025),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.025),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
  FRG.push(MX(cx,0,0));FRG.add(frameSweep([[.0170,.0004],[.0160,.0040],[.0140,.0052],[.0010,.0052],[-.0062,.0020],[-.0062,-.0060],[-.0010,-.0060],[0,.0004]],W/2,SZ,.004,.0008),m);FRG.pop();
  FRG.add(ring(.012,.020,-SD+.0008,-SD+.0030,.0006,40),M.ste,MX(SX1-.06,0,-.085)).add(cyl(.0121,-SD+.0006,-SD+.0012,.0002,30),M.blk2,MX(SX1-.06,0,-.085))}FRG.done();
-const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,2*SZ-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,0));POOL.userData.noFit=true;
+const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,2*SZ-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,0),{hue:[SX0,SX1,-SZ,SZ]});POOL.userData.noFit=true;
 
 /* ================= grifo de laboratorio y manguera ================= */
 const GX=.150,GZ=-.205,GRI=new Body(SC),MAN=new THREE.Group();SC.add(MAN);{const ep=EPOX();

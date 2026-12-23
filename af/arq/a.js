@@ -25,7 +25,7 @@ const BAS=new Body(SC);{const w=mat('#c99a63',.52,0,{grain:.00002,gs:.05,scr:.25
 /* ================= los tres dinamómetros ================= */
 // Los del laboratorio: cada alcance, con su color. LT0: del punto del que cuelga al cero de la escala; LGA: del cero a la punta del gancho, sin carga
 const DIN=[{n:1,k:1,c:'#e2ac12'},{n:2,k:2,c:'#d42a26'},{n:5,k:5,c:'#2a5cb8'}],LT0=DR.z,LGA=DR.g-DR.z,LHI=.0180;
-for(const d of DIN)Object.assign(d,dinamo(SC,{n:d.n,c:d.c,m:10,gt:-Math.PI/2,ga:Math.atan2(-.0620,.1150)+Math.PI/2,e:{p:[.1,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5,k:d.k,dec:true}}));
+for(const d of DIN)Object.assign(d,dinamo(SC,{n:d.n,c:d.c,m:10,gt:-Math.PI/2,ga:Math.atan2(-.0620,.1150)+Math.PI/2,e:{p:[.1,.5,1],n:1,n0:-.5,k:d.k,dec:true}}));
 // lazo de hilo de nailon: abraza el alambre del gancho y el del ojal de la esfera, con su nudo. Origen: el punto del que cuelga el dinamómetro, sin carga
 const HIL=(()=>{const a=-(LT0+LGA+.0020),b=-(LT0+LGA+LHI+YOJ)+R0+.0072,p=[];for(let i=0;i<=8;i++){const t=i/8*Math.PI;p.push(V3(0,a+.00125*Math.sin(t),.00125*Math.cos(t)))}for(let i=1;i<4;i++)p.push(V3(0,a+(b-a)*i/4,-.00125+.00005*i));for(let i=0;i<=8;i++){const t=i/8*Math.PI;p.push(V3(0,b-.00105*Math.sin(t),-.00105*Math.cos(t)))}for(let i=1;i<4;i++)p.push(V3(0,b+(a-b)*i/4,.00105+.00005*i));
  const m=new THREE.MeshStandardMaterial({color:lin('#c9d0d2'),roughness:.35,envMapIntensity:.9}),h=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,true,'centripetal'),140,.00026,8,true),m),n=new THREE.Mesh(new THREE.SphereGeometry(.00062,12,10).scale(1,1.4,1).translate(0,a+(b-a)*.36,-.0012),m);n.userData.noFit=true;h.add(n);return h})();SC.add(HIL);HIL.userData.noFit=true;

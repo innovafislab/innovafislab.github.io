@@ -15,10 +15,10 @@ for(const q of[TBG,TBA])q.layers.enable(3);
 const XPI=XE-.080,XS=XPI-NZD,ZS=-.110,SOP=new Body(SC);barrelBase(SOP,XS,ZS,2.6);rodV(SOP,XS,ZS,.030,.290);nuezD(SOP,MX(XS,YO,ZS));pinzaC(SOP,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)).setPosition(XPI,YO,0),.0027,-ZS+.030);SOP.done();
 
 /* ================= fregadero, grifo y manguera ================= */
-const FRG=new Body(SC);{const m=INOX(),cx=(SX0+SX1)/2,cz=(SZ0+SZ1)/2,W=SX1-SX0,D=SZ1-SZ0,t=.006;FRG.push(MX(cx,0,cz));
+const FRG=new Body(SC);{const m=INOX([SX0,SX1,SZ0,SZ1]),cx=(SX0+SX1)/2,cz=(SZ0+SZ1)/2,W=SX1-SX0,D=SZ1-SZ0,t=.006;FRG.push(MX(cx,0,cz));
  FRG.add(rbox(W-.001,t,D-.001,.002,.03),m,MX(0,-SD-t/2+.001,0));for(const s of[-1,1])FRG.add(rbox(W-.001,SD,t,.002,.03),m,MX(0,-SD/2,s*(D/2-t/2-.0004))).add(rbox(t,SD,D-2*t,.002,.03),m,MX(s*(W/2-t/2-.0004),-SD/2,0));
  FRG.add(frameSweep([[.0170,.0004],[.0160,.0040],[.0140,.0052],[.0010,.0052],[-.0062,.0020],[-.0062,-.0060],[-.0010,-.0060],[0,.0004]],W/2,D/2,.004,.0008),m).add(ring(.012,.020,-SD+.0008,-SD+.0030,.0006,40),M.ste,MX(.10,0,-.05)).add(cyl(.0121,-SD+.0006,-SD+.0012,.0002,30),M.blk2,MX(.10,0,-.05));FRG.pop()}FRG.done();
-const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,SZ1-SZ0-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,(SZ0+SZ1)/2));POOL.userData.noFit=true;
+const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,SZ1-SZ0-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,(SZ0+SZ1)/2),{hue:[SX0,SX1,SZ0,SZ1]});POOL.userData.noFit=true;
 const GX=-.020,GZ=-.330,GRI=new Body(SC),MAN=new THREE.Group();SC.add(MAN);{const ep=EPOX();
  GRI.push(MX(GX,0,GZ,0,-.6));GRI.add(lathe([[0,.0004],[.0250,.0004],[.0265,.0020],[.0265,.0090],[.0240,.0120],[.0135,.0135],[.0125,.0150],[.0125,.2350],[.0165,.2400],[.0165,.2700],[.0140,.2730],[0,.2730]],.0014,48),ep);
  GRI.add(lathe([[0,.010],[.0125,.010],[.0125,.034],[.0105,.037],[.0075,.040],[.0075,.052],[0,.052]],.0010,36),ep,mul(MX(0,.2550,0),AZ));

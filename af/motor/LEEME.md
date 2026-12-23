@@ -94,6 +94,16 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 
 - La ventana se refleja sin tapar lo que hay dentro (`sua`).
 - Lo que está dentro del agua se declara (`ob`, `obW`) para verlo desplazado por la refracción: ejemplo, el termómetro y el anillo de `af/ten`. **Todo lo opaco que se pueda sumergir hay que declararlo**: sin eso, desaparece bajo el agua o sale encogido en otro sitio. Con `obL`, `uOl` da la altura de abajo de cada pieza (el anillo no llega al fondo).
+- Si lo de dentro son piezas rectas quietas, mejor `seg` (ejemplo, la cuba de `af/den`): se dan los extremos, el radio y, si es hueca, el radio de dentro; valen inclinadas. Las opacas llevan un material propio con `opacity:.5` y sin `transparent`: no cambia cómo se ven, pero marca en la imagen dónde están, y así el agua no enseña trozos sueltos ni dobles. Cuesta menos que declararlas con `ob`.
+- Lo que hay dentro de un hueco no refleja la ventana: `INOX([x0,x1,z0,z1])` y `pool(…,{hue:[x0,x1,z0,z1]})` para un fregadero. Sin eso, el fondo salía blanco mirando a contraluz.
+- Mirando a plomo una superficie de agua no hay nada que refractar: en una ventana de medida desde arriba, un disco (`SUP` en `af/vac`).
+
+## Escalas y ventanas de medida
+
+- `escala`: con `xr` en lugar de `xn`, el número acaba siempre a la izquierda de su raya, tenga una cifra o tres. Con `xn` hay que comprobar que la raya larga no lo tacha.
+- `num(q,k,dx,dy)`: si la casilla cambia a mitad de una cifra (el nonio), hay que darle `dx` y `dy`; si no, sale una raya clara partiendo la cifra.
+- Una pieza que solo se enseña en una ventana de medida se aparca en y = 2,2, **en la capa 3** (`q.layers.mask=q.layers.mask&~1|8`), y la ventana se dibuja con `mk:9`. En la capa 0 se ve flotando en cuanto se aleja la vista.
+- Un cable de red llega hasta el suelo (y = -.648): por detrás de la mesa también se mira.
 
 ## Lo que va de un sitio a otro
 
@@ -110,6 +120,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja y `__frz` congela la física.
 - `node af/t/tra.js <página> "A.diap(5)" /tmp/x az el dist x y z t0 dt n`: fotogramas de un movimiento. `vista.js`, lo mismo con un estado y varios puntos de vista; `hoja.py /tmp/x 3 640` los junta.
 - `node af/t/mat.js <práctica…>`: cada estado (también los extremos) desde cinco lados. Un anillo que desaparecía bajo el agua solo se veía con la jeringuilla vacía y desde arriba.
+- `node af/t/vuelta.js _<práctica>…` y `python3 af/t/vuelta.py _<práctica>`: diez vistas alrededor, bien encuadradas. `lejos.js`, piezas aparcadas a la vista. `ventanas.js`, las ventanas de medida a tamaño real.
 - `node af/t/cab.js <práctica…>`: cables que se atraviesan entre sí o a sí mismos.
 - `vivo.js` y `vivo.py`, la imagen en movimiento frente a la afinada; `recuadros.js`, los recuadros a su tamaño; `tiembla.js`, qué cambia de un fotograma al siguiente; `encuadre.js`, la vista de partida en varios tamaños; `programas.js`, el arranque.
 - Para comprobar un movimiento entero con `corre.sh`, añadir de momento a `estados` un estado cada 70 ms.
