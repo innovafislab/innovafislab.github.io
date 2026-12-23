@@ -1,0 +1,10 @@
+// Calor latente y calor específico, medidos como un alumno: P=_met-cal.html node met-cal_med.js
+require('./base.js')({p:'_met-cal.html',w:1100,h:700},async T=>{const {ev,ok}=T;const R=await ev(()=>{const a=__app,O=[],r5=v=>Math.round(v*2)/2,r2=v=>Math.round(v*100)/100,fit=L=>{const n=L.length,x=L.reduce((s,p)=>s+p[0],0)/n,y=L.reduce((s,p)=>s+p[1],0)/n,sx=L.reduce((s,p)=>s+(p[0]-x)**2,0),m=L.reduce((s,p)=>s+(p[0]-x)*(p[1]-y),0)/sx,b=y-m*x,e=Math.sqrt(L.reduce((s,p)=>s+(p[1]-m*p[0]-b)**2,0)/(n-2)/sx);return {m,b,e}};
+ for(let k=0;k<8;k++){a.reini();{const L=a.LABF(),u=q=>1+(Math.random()-.5)*q;Object.assign(L,{R:6.8*u(.05),Ta:22.3+(Math.random()-.5)*1.4,C:9*u(.2),G:.017*u(.2),kv:u(.005),ki:u(.007)})}a.empezar();const S=()=>a.S();S().f=1;S().Tc=S().Th=a.LABF().Ta;for(let i=0;i<20;i++)a.fisica(.25);S().f=2;S().t=0;a.mide();const L=a.LABF(),V=r2(a.D.V*L.kv),I=r2(a.D.I*L.ki),P=V*I,m=S().m,lee=()=>r5(S().Th),D=[];let t=0;
+  // se agita 25 s y se lee
+  const lectura=dt=>{for(let i=0;i<(dt-25)*4;i++)a.fisica(.25);for(let i=0;i<100;i++){S().g=Math.min(1,S().g+.1);a.AGI.t=1;a.fisica(.25)}a.AGI.t=0;t+=dt;D.push([t,lee()])};
+  while(t<1440&&(D.length<3||D[D.length-1][1]<1.5))lectura(120);const t0=t;while(D[D.length-1][1]<23&&t<4000)lectura(30);
+  const fr=D.filter(d=>d[1]<=.5),fin=fr[fr.length-1][0],sig=D.find(d=>d[0]>fin)[0],C=D.filter(d=>d[1]>=3&&d[1]<=23),f=fit(C),tx=-f.b/f.m,eP=Math.hypot(I*.01,V*.01),
+   t1=(fin+sig)/2,e1=(sig-fin)/2,Lf=P*t1/m,eL=Lf*Math.hypot(eP/P,e1/t1,.1/m),L2=P*tx/m,c=P/(m*1e-3*f.m),ec=c*Math.hypot(eP/P,.1/m,f.e/f.m);O.push({m,V,I,P:+P.toFixed(2),n:D.length,fin:[fin,sig],tx:Math.round(tx),Lf:+Lf.toFixed(1),eL:+eL.toFixed(1),L2:+L2.toFixed(1),c:Math.round(c),ec:Math.round(ec),ea:+(100*f.e/f.m).toFixed(1)})}return O});
+ for(const o of R)console.log(JSON.stringify(o));const md=k=>R.reduce((s,o)=>s+o[k],0)/R.length;console.log('medias: Lf',md('Lf').toFixed(1),' por el corte de la recta',md('L2').toFixed(1),' c',md('c').toFixed(0));
+ ok('Lf dentro del error o a menos del 5 % de 334,4 kJ/kg',R.every(o=>Math.abs(o.Lf-334.4)<Math.max(o.eL*1.5,17)));ok('c a menos del 5 % de 4186 J/(kg K)',R.every(o=>Math.abs(o.c-4186)<210))});
