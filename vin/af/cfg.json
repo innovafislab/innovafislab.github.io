@@ -318,7 +318,7 @@
   ]
  },
  "mec-ste": {
-  "file": "_mec-ste.html",
+  "file": "app-mec-steiner.html",
   "h4": "Momento de inercia. Teorema de Steiner",
   "name": "mec-steiner",
   "lab": "mecanica",
