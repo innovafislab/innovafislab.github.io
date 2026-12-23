@@ -7,6 +7,7 @@
 | Termodinámica | Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 | Electromagnetismo | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
+| Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 
 ## Bloques libres
 
@@ -15,7 +16,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 | Bloque | Archivos en `main` | Carpetas y módulos en `taller` |
 |---|---|---|
 | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
-| Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
 | Laboratorio de Física (`#fisica`) | `app-fis-*` | `af/fis-*`, `af/common/fis_*.js` |
 | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
@@ -43,3 +43,5 @@ Termodinámica, segundo puesto (para no repetir, empieza por el final de la list
 Electromagnetismo: campo magnético terrestre y transformador, rehechos con el motor nuevo (desde el 23 dic 2026); después, las siete que faltan.
 
 Cuántica: las nueve prácticas ya tienen simulación. Se rehacen ocho con el motor nuevo, con la misma física, los mismos mandos y la misma guía (el borrador cuántico se queda como está). Ahora, la banda prohibida del germanio (desde el 23 dic 2026).
+
+Mecánica: las simulaciones del bloque, rehechas con el motor nuevo y con sonido (desde el 23 dic 2026), en este orden: momento y momento angular, teorema de Steiner, oscilaciones forzadas, rueda de Maxwell, giróscopo y vibración de cuerdas. Las tres que también están en IOI (momento y momento angular, Steiner y giróscopo) las hace Mecánica como `app-mec-*`: quien lleve IOI no tiene que repetirlas, solo enlazarlas.
