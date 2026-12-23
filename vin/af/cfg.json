@@ -468,7 +468,7 @@
   ]
  },
  "tfe-stirling": {
-  "file": "_tfe-stirling.html",
+  "file": "app-tfe-motor-stirling.html",
   "h4": "Motor de Stirling",
   "name": "tfe-motor-stirling",
   "lab": "termo",
