@@ -1,0 +1,90 @@
+<p class="codeg"></p>
+<h2>Objetivo</h2>
+<p>Medir el periodo propio de un péndulo de Pohl, una rueda de cobre unida a un muelle espiral, y ver cómo se apagan sus oscilaciones cuando se frena con un electroimán.</p>
+<p class="pp pp1">En esta parte se mide el periodo propio <i>T</i><sub>0</sub>, con el freno apagado.</p>
+<p class="pp pp2">En esta parte se leen los máximos sucesivos con tres tensiones del freno, para obtener el decremento logarítmico <i>δ</i>, el ritmo de amortiguamiento <i>γ</i> y el factor de calidad <i>Q</i>.</p>
+<h2>Fundamento</h2>
+<div class="pp pp1">
+<p>Si se gira la rueda y se suelta, el muelle tira de ella hacia el cero de la escala y la rueda oscila a un lado y a otro. Sin freno apenas pierde amplitud. El tiempo de una oscilación completa es el periodo propio, <i>T</i><sub>0</sub>, y la frecuencia propia es</p>
+<div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}" aria-label="omega sub cero igual a dos pi partido por T sub cero"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div>
+</div>
+<div class="pp pp2">
+<p>El freno es un electroimán. Cuando la rueda gira entre sus polos aparecen en el cobre corrientes que la frenan, con más fuerza cuanto más rápido gira. Si <i>x</i> es la posición de la flecha sobre la escala, en divisiones, el movimiento es el de un oscilador amortiguado:</p>
+<div class="eq" data-tex="\ddot x+\gamma\,\dot x+\omega_0^2\,x=0" aria-label="x dos puntos más gamma por x punto más omega sub cero al cuadrado por x igual a cero"><i>ẍ</i> + <i>γ ẋ</i> + <i>ω</i><sub>0</sub>² <i>x</i> = 0</div>
+<p>donde <i>ω</i><sub>0</sub> es la frecuencia propia y <i>γ</i>, el ritmo de amortiguamiento, que crece con la corriente del freno. La rueda sigue oscilando, pero cada máximo es menor que el anterior, siempre en la misma proporción. Si <i>x</i><sub>n</sub> y <i>x</i><sub>n+1</sub> son dos máximos seguidos a la derecha, separados un periodo <i>T</i>, el decremento logarítmico es</p>
+<div class="eq" data-tex="\delta=\ln\dfrac{x_n}{x_{n+1}}=\dfrac{\gamma T}{2}" aria-label="delta igual al logaritmo de x n partido por x n más uno, igual a gamma por T partido por 2"><i>δ</i> = ln(<i>x</i><sub>n</sub>/<i>x</i><sub>n+1</sub>) = <i>γT</i>/2</div>
+<p>y los máximos cumplen</p>
+<div class="eq" data-tex="\ln x_n=\ln x_0-\delta\,n" aria-label="logaritmo de x n igual a logaritmo de x cero menos delta por n">ln <i>x</i><sub>n</sub> = ln <i>x</i><sub>0</sub> − <i>δ n</i></div>
+<p>Como el amortiguamiento es débil, <i>T</i> es prácticamente igual a <i>T</i><sub>0</sub>. El factor de calidad es</p>
+<div class="eq" data-tex="Q=\dfrac{\omega_0}{\gamma}" aria-label="Q igual a omega sub cero partido por gamma"><i>Q</i> = <i>ω</i><sub>0</sub>/<i>γ</i></div>
+</div>
+<h2>Qué hacer</h2>
+<div class="pp pp1">
+<p>Con el freno en «0 V», el puente negro de la fuente está en la mesa y no llega corriente al freno. El motor no se usa en esta práctica.</p>
+<p>Desvía la rueda 15 divisiones con «Desviación», o arrastrándola, y pulsa «Soltar». El cronómetro se pone en marcha en ese momento.</p>
+<p>Cuenta veinte oscilaciones completas y pulsa «Paro» cuando la flecha llegue por vigésima vez a su máximo de la derecha: el cronómetro marca <i>t</i><sub>20</sub>. Se miden veinte, y no una, para que pese poco el error al pararlo. Repite la medida cinco veces y, con la media, calcula <i>T</i><sub>0</sub> y <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+<p>Elige la tensión del freno con «4 V», «6 V» y «8 V»: el puente negro se enchufa en la fuente en esa tensión. El rectificador convierte la corriente alterna en continua y el amperímetro marca la que llega al freno, que no debe pasar de 1 A.</p>
+<p>Con cada tensión, desvía la rueda 15 divisiones a la derecha, que es <i>x</i><sub>0</sub>, y pulsa «Soltar». Lee en la escala los máximos sucesivos a la derecha, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, hasta <i>x</i><sub>9</sub> o hasta que sean menores que 1 división, lo que ocurra antes.</p>
+<p>La flecha va demasiado deprisa para apuntar todas las lecturas. Con «Parar en los máximos» la imagen se detiene cada vez que la flecha llega a un máximo de la derecha, como al pausar un vídeo, y con «Continuar» sigue hasta el siguiente.</p>
+<p>Representa en una misma gráfica ln <i>x</i><sub>n</sub> frente a <i>n</i> para las tres tensiones y ajusta una recta a cada serie. A partir de cada ajuste, obtén <i>δ</i>, <i>γ</i> y <i>Q</i>.</p>
+</div>
+<p>El cronómetro también se pone en marcha y se para con la barra espaciadora o tocándolo en la mesa.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th>…</th><th><i>t</i><sub>20,5</sub> (s)</th><th><i>T</i><sub>0</sub> ± <i>ε</i> (s)</th><th><i>ω</i><sub>0</sub> ± <i>ε</i> (rad/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>n</i></th><th><i>x</i><sub>n</sub> (4 V)</th><th>ln <i>x</i><sub>n</sub> (4 V)</th><th><i>x</i><sub>n</sub> (6 V)</th><th>…</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>V</i><sub>B</sub> (V)</th><th><i>δ</i> ± <i>ε</i></th><th><i>γ</i> ± <i>ε</i> (s⁻¹)</th><th><i>Q</i> ± <i>ε</i></th></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p class="pp pp1"><i>t</i><sub>20</sub> se lee en el cronómetro, que da centésimas de segundo: el error de la lectura es 0,01 s. Al pararlo a mano se comete otro mayor, que se nota en lo que cambian las cinco medidas entre sí.</p>
+<p class="pp pp2"><i>x</i> se lee en la escala del aro. Cada división tiene cinco partes, así que la raya más pequeña vale 0,2 divisiones: ese es el error de cada lectura.</p>
+<p>Los errores de las medias, de las magnitudes indirectas y de los ajustes se calculan como se explica en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. El botón naranja enseña lo que no se ve: en azul, el momento con que el muelle tira de la rueda; en verde, su velocidad; en amarillo, en el freno, las corrientes que aparecen en el cobre y el momento con que frenan, dibujado a otra escala. El altavoz quita o pone el sonido.</p>
+<p class="note">Gemelo de la práctica: el periodo y el amortiguamiento dependen del código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<p class="codeg"></p>
+<h2>Aim</h2>
+<p>To measure the natural period of a Pohl pendulum, a copper wheel attached to a spiral spring, and to see how its oscillations die out when it is slowed down by an electromagnet.</p>
+<p class="pp pp1">In this part you measure the natural period <i>T</i><sub>0</sub>, with the brake off.</p>
+<p class="pp pp2">In this part you read the successive maxima with three voltages of the brake, to find the logarithmic decrement <i>δ</i>, the damping rate <i>γ</i> and the quality factor <i>Q</i>.</p>
+<h2>Theory</h2>
+<div class="pp pp1">
+<p>If the wheel is turned and released, the spring pulls it towards the zero of the scale and the wheel oscillates from side to side. Without the brake it hardly loses amplitude. The time of one complete oscillation is the natural period, <i>T</i><sub>0</sub>, and the natural frequency is</p>
+<div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}" aria-label="omega sub zero equals two pi over T sub zero"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div>
+</div>
+<div class="pp pp2">
+<p>The brake is an electromagnet. When the wheel turns between its poles, currents appear in the copper that slow it down, more strongly the faster it turns. If <i>x</i> is the position of the pointer on the scale, in divisions, the motion is that of a damped oscillator:</p>
+<div class="eq" data-tex="\ddot x+\gamma\,\dot x+\omega_0^2\,x=0" aria-label="x double dot plus gamma times x dot plus omega sub zero squared times x equals zero"><i>ẍ</i> + <i>γ ẋ</i> + <i>ω</i><sub>0</sub>² <i>x</i> = 0</div>
+<p>where <i>ω</i><sub>0</sub> is the natural frequency and <i>γ</i>, the damping rate, which grows with the current in the brake. The wheel goes on oscillating, but each maximum is smaller than the previous one, always in the same proportion. If <i>x</i><sub>n</sub> and <i>x</i><sub>n+1</sub> are two consecutive maxima on the right, one period <i>T</i> apart, the logarithmic decrement is</p>
+<div class="eq" data-tex="\delta=\ln\dfrac{x_n}{x_{n+1}}=\dfrac{\gamma T}{2}" aria-label="delta equals the logarithm of x n over x n plus one, equal to gamma times T over 2"><i>δ</i> = ln(<i>x</i><sub>n</sub>/<i>x</i><sub>n+1</sub>) = <i>γT</i>/2</div>
+<p>and the maxima satisfy</p>
+<div class="eq" data-tex="\ln x_n=\ln x_0-\delta\,n" aria-label="logarithm of x n equals logarithm of x zero minus delta times n">ln <i>x</i><sub>n</sub> = ln <i>x</i><sub>0</sub> − <i>δ n</i></div>
+<p>Since the damping is weak, <i>T</i> is practically equal to <i>T</i><sub>0</sub>. The quality factor is</p>
+<div class="eq" data-tex="Q=\dfrac{\omega_0}{\gamma}" aria-label="Q equals omega sub zero over gamma"><i>Q</i> = <i>ω</i><sub>0</sub>/<i>γ</i></div>
+</div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p>With the brake at «0 V», the black bridging plug of the power supply lies on the table and no current reaches the brake. The motor is not used in this experiment.</p>
+<p>Turn the wheel 15 divisions with «Deflection», or by dragging it, and press «Release». The stopwatch starts at that moment.</p>
+<p>Count twenty complete oscillations and press «Stop» when the pointer reaches its maximum on the right for the twentieth time: the stopwatch shows <i>t</i><sub>20</sub>. Twenty are measured, instead of one, so that the error in stopping it matters little. Take the measurement five times and, with the mean, calculate <i>T</i><sub>0</sub> and <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+<p>Choose the voltage of the brake with «4 V», «6 V» and «8 V»: the black bridging plug is plugged into the power supply at that voltage. The rectifier turns the alternating current into direct current, and the ammeter shows the current that reaches the brake, which must not exceed 1 A.</p>
+<p>With each voltage, turn the wheel 15 divisions to the right, which is <i>x</i><sub>0</sub>, and press «Release». Read on the scale the successive maxima on the right, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, up to <i>x</i><sub>9</sub> or until they are smaller than 1 division, whichever happens first.</p>
+<p>The pointer moves too fast to write down every reading. With «Stop at the maxima» the image stops each time the pointer reaches a maximum on the right, like pausing a video, and «Continue» takes it to the next one.</p>
+<p>Plot ln <i>x</i><sub>n</sub> against <i>n</i> for the three voltages on the same graph and fit a line to each series. From each fit, find <i>δ</i>, <i>γ</i> and <i>Q</i>.</p>
+</div>
+<p>The stopwatch can also be started and stopped with the space bar or by touching it on the table.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th>…</th><th><i>t</i><sub>20,5</sub> (s)</th><th><i>T</i><sub>0</sub> ± <i>ε</i> (s)</th><th><i>ω</i><sub>0</sub> ± <i>ε</i> (rad/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>n</i></th><th><i>x</i><sub>n</sub> (4 V)</th><th>ln <i>x</i><sub>n</sub> (4 V)</th><th><i>x</i><sub>n</sub> (6 V)</th><th>…</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>V</i><sub>B</sub> (V)</th><th><i>δ</i> ± <i>ε</i></th><th><i>γ</i> ± <i>ε</i> (s⁻¹)</th><th><i>Q</i> ± <i>ε</i></th></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p class="pp pp1"><i>t</i><sub>20</sub> is read on the stopwatch, which shows hundredths of a second: the error of the reading is 0.01 s. Stopping it by hand gives a larger one, which shows in how much the five measurements differ from each other.</p>
+<p class="pp pp2"><i>x</i> is read on the scale of the ring. Each division has five parts, so the smallest mark is worth 0.2 divisions: that is the error of each reading.</p>
+<p>The errors of the means, of the calculated quantities and of the fits are worked out as explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument to see it close up. The orange button shows what cannot be seen: in blue, the torque with which the spring pulls the wheel; in green, its velocity; in yellow, at the brake, the currents that appear in the copper and the torque with which they slow it down, drawn to another scale. The loudspeaker turns the sound on or off.</p>
+<p class="note">Twin of the experiment: the period and the damping depend on the code · CC BY-NC-SA 4.0</p>
+</template>

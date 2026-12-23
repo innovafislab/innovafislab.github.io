@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  53.54,
+  16.44
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">δ<tspan font-family=\"KaTeX_Main\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> γT<tspan font-family=\"KaTeX_Main\">/2</tspan></text>",
+ "blk": "fai"
+}

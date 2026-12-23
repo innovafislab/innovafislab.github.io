@@ -1,0 +1,13 @@
+// péndulo de Pohl de FAI: la práctica entera, medida como un alumno. x se lee en la escala, con rayas cada 0,2 divisiones; el cronómetro se para a mano
+require('./base.js')({p:'_fai-poh.html',w:1440,h:860},async({p,U,ev,w,ok})=>{
+ for(const c of['','12345','90001','31415','27182'].map(c=>c&&c+[1,3,7,9,1].reduce((t,k,i)=>t+k*+c[i],0)%10)){await p.goto(U+(c?'?c='+c:''),{waitUntil:'load'});await p.waitForFunction(()=>window.__app);
+  const r=await ev(()=>{window.__frz=true;const A=__app,D=A.D,H=A.HP,paso=A.paso,out={},g=()=>{let u=0;for(let i=0;i<12;i++)u+=Math.random();return u-6},corre=t=>{for(let s=0;s<t;s+=1/60)paso(1/60)},med=L=>L.reduce((a,b)=>a+b)/L.length,sig=L=>{const m=med(L);return Math.sqrt(L.reduce((a,b)=>a+(b-m)**2,0)/(L.length-1)/L.length)};
+   // parte A: cinco veces veinte oscilaciones; se para al vigésimo máximo de la derecha, con 0,08 s de más o de menos
+   const t20=[];for(let k=0;k<5;k++){A.setF(15);A.soltar();let n=0;while(n<20){const w0=D.w;paso(1/60);if(w0>0&&D.w<=0)n++;if(D.ct>80)break}t20.push(+(D.ct+g()*.08).toFixed(2))}const T0=med(t20)/20,eT=Math.max(sig(t20),.01)/20;out.A={t20,T0,eT,w0:2*Math.PI/T0};
+   // parte B: con «Parar en los máximos», hasta x9 o hasta que baje de 1 división
+   A.setPart(1);corre(3);A.setX();out.B={};for(const [i,V] of[[1,4],[2,6],[3,8]]){A.setV(i);corre(1.5);A.setF(15);A.soltar();const X=[15];for(let n=1;n<=9;n++){let k=0;while(!D.pa&&k++<900)paso(1/60);if(!D.pa)break;const x=Math.round((D.f+g()*.06)/.2)*.2;if(x<1){A.seguir();break}X.push(+x.toFixed(1));A.seguir()}
+    const N=X.length,y=X.map(Math.log),sx=N*(N-1)/2,sxx=(N-1)*N*(2*N-1)/6,sy=y.reduce((a,b)=>a+b),sxy=y.reduce((a,b,n)=>a+n*b,0),De=N*sxx-sx*sx,B=(N*sxy-sx*sy)/De,a0=(sy-B*sx)/N,syy=y.reduce((a,b)=>a+b*b,0),rr=(N*sxy-sx*sy)/Math.sqrt(De*(N*syy-sy*sy)),s=Math.sqrt(y.reduce((a,b,n)=>a+(b-a0-B*n)**2,0)/(N-2)),eB=s*Math.sqrt(N/De),ga=-2*B/T0,eg=ga*Math.hypot(eB/B,eT/T0),Q=out.A.w0/ga;out.B[V]={X,de:-B,ed:eB,r:rr,ga,eg,Q,eQ:Q*Math.hypot(eg/ga,eT/T0),gt:H['g'+V],Qt:2*Math.PI/H.T0/H['g'+V]}}
+   out.T=H.T0;return out});
+  ok(`código ${c||'(ninguno)'}, parte A: t20 = ${r.A.t20.join('  ')} s; T0 = ${r.A.T0.toFixed(4)} ± ${r.A.eT.toFixed(4)} s (${r.T.toFixed(4)})`,Math.abs(r.A.T0-r.T)<Math.max(3.5*r.A.eT,.006));
+  for(const V in r.B){const b=r.B[V];ok(`   parte B, ${V} V: x = ${b.X.join(' ')}; δ = ${b.de.toFixed(4)} ± ${b.ed.toFixed(4)}; r = ${b.r.toFixed(5)}; γ = ${b.ga.toFixed(4)} ± ${b.eg.toFixed(4)} (${b.gt.toFixed(4)}); Q = ${b.Q.toFixed(1)} ± ${b.eQ.toFixed(1)} (${b.Qt.toFixed(1)})`,b.X.length>=5&&Math.abs(b.ga-b.gt)<Math.max(3.5*b.eg,.03*b.gt))}}
+});
