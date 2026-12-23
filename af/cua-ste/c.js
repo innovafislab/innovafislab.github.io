@@ -88,7 +88,7 @@ function augHaz(){const G=AUGR.G=new THREE.Group();BAN.add(G);const mt=AUGR.m=ne
  const D_=[['P2','la',1],['L2','la',-1],['L1','la',1],['A1','la',-1],['P1','la',-1],['T1','te',-1],['T2','te',1]];AUGR.C={};for(const k of['S','T'])AUGR.C[k]=[0,1].map(p=>COR.grupo(CBC[k][p],D_));AUGR.ok=true}
 function augVe(on){AUGR.G.visible=on;for(const k of['S','T'])AUGR.C[k].forEach((g,p)=>g.visible=on&&(k==='T')===TALL&&p===S.p)}
 function augPaso(dt){if(!AUGR.ok)return;augVe(true);const q=Math.max(0,prad(D.T))/25,kr=Math.min(1,Math.sqrt(q)),tc=cl((D.T-600)/900,0,1),c=[1,.20+.52*tc,.07+.30*tc*tc],kt=Math.min(1,Math.pow(Math.max(0,D.vt)/4.5e-3,.4)),ki=Math.min(1,Math.sqrt(D.I/(S.p?4.5:.14)));AUGR.m.color.setRGB(...c);AUGR.m.opacity=.44*kr;AUGR.r.uniforms.uC.value.setRGB(...c);AUGR.r.uniforms.uA.value=.95*kr;
- AUGR.ph+=dt*2*Math.PI*.55;const u=COR.u;COR.pon('la',S.p?.85*ki*Math.cos(AUGR.ph):u.la.uP.value-ki*dt*1.5,ki<1e-3?0:.35+.6*ki);COR.pon('te',u.te.uP.value-kt*dt*.7,kt<.02?0:.2+.6*kt)}
+ AUGR.ph+=dt*2*Math.PI*.55;const u=COR.u;COR.pon('la',S.p?.85*ki*Math.cos(AUGR.ph):u.la.uP.value+ki*dt*1.5,ki<1e-3?0:.35+.6*ki);COR.pon('te',u.te.uP.value+kt*dt*.7,kt<.02?0:.2+.6*kt)}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;augVe(on);if(on)augPaso(0)}
 
 /* ================= panel ================= */

@@ -6,5 +6,5 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
  let ul='vfi';pon(ul);
  fitV0=()=>{const v=V0(),pm=PM(),C=pm?(TALL?o.movil||['vfi']:o.tumb||['vfi','viz']):o.port||L;let b=null,bp=false,bk=C[0];
   for(const p of pm?[false]:[false,true]){mcBox.classList.toggle('bt',p);for(const k of C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
-  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
+  mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}

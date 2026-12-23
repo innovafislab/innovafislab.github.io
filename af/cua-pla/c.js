@@ -107,7 +107,7 @@ function augPaso(dt){if(!AUGR.ok)return;const lamp=S.on,pu=FIL[S.fi].u===1,luz=l
  const Em=Math.max(0,HCNM/FILT[S.fi].l-LAB.W),U=D.U+D.vn,K=.75,P=AUGR.p.geometry.attributes.position;AUGR.ac+=(luz?5+9*Math.pow(IKT[S.fi][0]/IKT[3][0],.4):0)*dt;
  AUGR.E.forEach((e,i)=>{if(!e.on&&AUGR.ac>=1){AUGR.ac-=1;const a=rnd()*6.283,q=.0085*Math.sqrt(rnd()),b=a+(rnd()-.5)*1.2;Object.assign(e,{on:true,s:0,v:Math.sqrt(2*K*Em*(.06+.94*rnd())),y0:q*Math.cos(a),z0:q*Math.sin(a),y1:.0125*Math.cos(b),z1:.0125*Math.sin(b)})}
   if(e.on){e.v-=K*Math.max(0,U)*dt;e.s+=e.v*dt;if(e.s>=1||e.s<0)e.on=false}if(e.on){const k=e.s*e.s;P.setXYZ(i,AUGR.xk+(AUGR.xa-AUGR.xk)*e.s,YAX+e.y0+(e.y1-e.y0)*k,e.z0+(e.z1-e.z0)*k)}else P.setXYZ(i,0,-9,0)});if(AUGR.ac>2)AUGR.ac=2;P.needsUpdate=true;
- AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value-=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value-=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
+ AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/100/.03)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=AUGR.C.S.visible=AUGR.C.T.visible=on;if(on)augPaso(0)}
 
 /* ================= panel ================= */
