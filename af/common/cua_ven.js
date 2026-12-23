@@ -8,6 +8,8 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
   for(const p of pm?[false]:[false,true]){mcBox.classList.toggle('bt',p);for(const k of C){pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p?.985:1)*(k===C[0]?.985:1);if(!b||q<b.q-1e-4){b=Object.assign(r,{q});bp=p;bk=k}}}
   mcBox.classList.toggle('bt',bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}
+// una fila de botones o de ventanitas que pasa del centro reserva toda su franja, también el centro justo: por esa rendija el encuadre metía la pieza más alta y dejaba el montaje a un lado
+deskZones=(f=>br=>{const Z=f(br);for(const z of Z)if(z.ex<=.0301)z.ex=1e-6;return Z})(deskZones);
 // Las pantallas copiadas en las ventanitas se dibujan de nuevo con un punto por cada punto del monitor: la copia reducida del lienzo del aparato salía a escalones
 {const RO=typeof ResizeObserver==='undefined'?null:new ResizeObserver(E=>{for(const e of E){const d=e.target,b=e.devicePixelContentBoxSize&&e.devicePixelContentBoxSize[0];d._pt=b?[b.inlineSize,b.blockSize]:null;d._dis.copia(d)}});
  Disp.prototype.dom=function(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;d.style.aspectRatio=d.width+'/'+d.height;if(cls)d.className=cls;d._dis=this;this.D.push(d);this.copia(d);if(RO)try{RO.observe(d,{box:'device-pixel-content-box'})}catch(e){RO.observe(d)}return d};
