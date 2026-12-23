@@ -43,7 +43,10 @@
 #episodesShort summary small{display:block;color:var(--mute);font-size:13px;font-weight:500;line-height:1.55;padding:4px 0 0 17px}
 #episodesShort .stats{gap:9px 13px;padding:8px 0 0 16px}
 #episodesShort .stats div{display:grid;font-size:13px}
-@media(max-width:1020px){
+@media(max-width:1340px){
+  #episodes :is(th,td){font-size:13px;padding:7px 5px}
+}
+@media(max-width:1140px){
   #episodes:not(:has(.empty)){display:none}
   #episodesShort:has(details){display:block}
   #pulseRows tr>:nth-child(n+7){display:none}
@@ -220,13 +223,13 @@
 <body>
 <noscript>Activa JavaScript para usar este laboratorio.</noscript>
 <script src="lib/three/r128/three.min.js"></script>
-<script src="lib/meteo/datos.js?v=2"></script>
+<script src="lib/meteo/datos.js?v=3"></script>
 <script src="lib/meteo/practica.js"></script>
 <script src="lib/meteo/estudio.js?v=4"></script>
 <script src="lib/meteo/banco.js?v=4"></script>
 <script src="lib/meteo/aparatos.js"></script>
 <script src="lib/meteo/idf.js?v=2"></script>
 <script src="lib/meteo/pluviometro.js?v=5"></script>
-<script src="lib/meteo/curvas-idf.js?v=5"></script>
+<script src="lib/meteo/curvas-idf.js?v=6"></script>
 </body>
 </html>
