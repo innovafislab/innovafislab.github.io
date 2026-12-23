@@ -13,8 +13,9 @@ const CUTRI='vec4 tri(vec3 p,vec3 n){vec3 w=abs(n);float a=max(w.x,max(w.y,w.z))
  'vec3 cuB(vec3 N,vec3 dx,vec3 dy,float hx,float hy){vec3 r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(hx*r1+hy*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}';
 function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.cul=true;const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=s=>{f(s);let t=s.fragmentShader;const c=CUV.cam;
   t=t.replace(/vec4 tri\(vec3 p,vec3 n\)\{[^}]*\}/,CUTRI);
-  t=c(t,'vec4 nA=tri(vOP*uGr.y,oN),nB=tri(vOP*uGr.y*.23+.37,oN);','vec4 nA,nB;{vec3 w=abs(oN);float a=max(w.x,max(w.y,w.z)),b=w.x+w.y+w.z-a-min(w.x,min(w.y,w.z)),k=smoothstep(.0,.09,a-b);vec2 q=(w.x>=a?vOP.zy:w.y>=a?vOP.xz:vOP.xy)*uGr.y;nA=mix(vec4(.5,.5,0.,.5),texture2D(tN,q),k);nB=mix(vec4(.5,.5,0.,.5),texture2D(tN,q*.23+.37),k);}',1);
-  t=c(t,'normal=bumpN(normal,-vViewPosition,(nA.r-.5)*uGr.x);','{float bh=(nA.r-.5)*uGr.x;vec3 bx=-dFdx(vViewPosition),by=-dFdy(vViewPosition);float hx=dFdx(bh),hy=dFdy(bh),bp=(dot(bx,bx)+dot(by,by))*uGr.y*uGr.y;if(bp<5.6e-4&&uGr.x>0.)normal=cuB(normal,bx,by,hx,hy);}',1);
+  // las manchas, siempre; el grano fino y su relieve, solo donde se distinguen (los tres puntos con los que se mide la pendiente se leen allí)
+  t=c(t,'vec4 nA=tri(vOP*uGr.y,oN),nB=tri(vOP*uGr.y*.23+.37,oN);','vec4 nB;{vec3 w=abs(oN);float a=max(w.x,max(w.y,w.z)),b=w.x+w.y+w.z-a-min(w.x,min(w.y,w.z)),k=smoothstep(.0,.09,a-b);vec2 q=(w.x>=a?vOP.zy:w.y>=a?vOP.xz:vOP.xy)*uGr.y;nB=mix(vec4(.5,.5,0.,.5),texture2D(tN,q*.23+.37),k);vec3 bx=-dFdx(vViewPosition),by=-dFdy(vViewPosition);vec2 qx=dFdx(q),qy=dFdy(q);if((dot(bx,bx)+dot(by,by))*uGr.y*uGr.y<5.6e-4&&uGr.x*k>0.){float h=textureGrad(tN,q,qx,qy).r;normal=cuB(normal,bx,by,(textureGrad(tN,q+qx,qx,qy).r-h)*uGr.x*k,(textureGrad(tN,q+qy,qx,qy).r-h)*uGr.x*k);}}',1);
+  t=c(t,'normal=bumpN(normal,-vViewPosition,(nA.r-.5)*uGr.x);','',1);
   t=CUV.entre(t,'{float wy=inverseTransformDirection(normal,viewMatrix).y,du=','metalnessFactor*=1.-du;}','');
   if(CUBO&&!m.clearcoat){
    t=c(t,'#include <lights_fragment_begin>','GeometricContext geometry;geometry.position=-vViewPosition;geometry.normal=normal;geometry.viewDir=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);vec3 iblIrradiance=vec3(0.),radiance=vec3(0.),clearcoatRadiance=vec3(0.),irradiance=vec3(0.);');
@@ -35,6 +36,7 @@ function cuLigero(m){if(m.userData.cul||!m.onBeforeCompile)return m;m.userData.c
   // piezas que se mueven entre dos sitios (cua_mov.js): la luz de uno y la del otro, según por dónde vayan
   if(m.userData.o&&m.userData.o.mov&&HQ){let v=s.vertexShader;v=c(v,'uniform sampler2D tVA,tVB;uniform float uMx,uNm;','uniform sampler2D tVA,tVB;uniform float uMx,uNm,uVo,uVm;');v=c(v,'if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);}','if(uMx>0.)vIr=mix(vIr,texelFetch(tVB,ij,0),uMx);if(uVm>0.){int q=int(vid+uVo+.5);vIr=mix(vIr,texelFetch(tVA,ivec2(q%'+VTW+',q/'+VTW+'),0)*uNm,uVm);}}');s.vertexShader=v}
  };m.customProgramCacheKey=()=>k.call(m)+'|cu'+(m.userData.o&&m.userData.o.madera?'m':'')+(m.userData.o&&m.userData.o.mov?'v':'');return m}
+NOISE.anisotropy=1;NOISE.needsUpdate=true;
 for(const m of MATS)cuLigero(m);mat=(f=>function(...a){return cuLigero(f(...a))})(mat);
 // 3. La mesa: madera clara laminada, con su veta y su poro. El dibujo se hace una vez, en una textura del tamaño de la mesa; de cerca se calcula en cada punto
 const CUMAD=`vec4 cuMad(vec2 p,vec2 a,vec2 b){vec4 g0=textureGrad(tN,vec2(p.x*.42,p.y*1.9)+.13,a*vec2(.42,1.9),b*vec2(.42,1.9)),g1=textureGrad(tN,vec2(p.x*1.6+.4,p.y*17.)+g0.g*.05,a*vec2(1.6,17.),b*vec2(1.6,17.)),g2=textureGrad(tN,vec2(p.x*5.5+.2,p.y*96.),a*vec2(5.5,96.),b*vec2(5.5,96.));float px=abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),h=clamp((.0016/max(px,1e-6)-.4)/1.4,0.,1.),h1=clamp((.010/max(px,1e-6)-.5)/1.5,0.,1.);
