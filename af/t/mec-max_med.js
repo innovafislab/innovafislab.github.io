@@ -1,7 +1,0 @@
-// mide como un alumno: P=_mec-max.html node ev.js mec-max_med.js
-(()=>{const A=__app,O=[],lanza=()=>{A.soltar();let k=0;while(A.D.e!==1&&k++<4000)A.paso(.02);k=0;while(!A.D.c1&&k++<90000)A.paso(.02);return [A.S().t,A.S().d]};
- const fit=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let a=0,b=0,c=0;X.forEach((x,i)=>{a+=(x-mx)*(Y[i]-my);b+=(x-mx)**2;c+=(Y[i]-my)**2});return [a/b,my-a/b*mx,a/Math.sqrt(b*c)]};
- const g=9.8,m=.52,fi=Math.round(2000*A.HP.r/.05)*.05e-3,r=fi/2,mm=v=>Math.round(v*1000)/1000,Y0=.872,YC=.015,up=mm(Y0-YC);
- const T=[],D=[],S=[],V=[];for(const f of[13.2,26.5,39.1,52.4,64.7]){A.setF(f);const q=[lanza(),lanza(),lanza()],t=(q[0][0]+q[1][0]+q[2][0])/3,d=(q[0][1]+q[1][1]+q[2][1])/3;S.push(up-mm(Y0-f/100-YC));T.push(t);D.push(d);V.push(fi/d)}
- const a=fit(T.map(t=>t*t),S),b=fit(T,V),I1=m*r*r*(g/2/a[0]-1),I2=m*r*r*(g/b[0]-1);O.push({fi:(fi*1000).toFixed(2),fireal:(2000*A.HP.r).toFixed(3),s:S.map(x=>x.toFixed(3)).join(' '),t:T.map(x=>x.toFixed(2)).join(' '),dt:D.map(x=>x.toFixed(4)).join(' '),v:V.map(x=>x.toFixed(4)).join(' '),r1:a[2].toFixed(5),b1:a[1].toFixed(4),I1:I1.toExponential(3),r2:b[2].toFixed(5),b2:b[1].toFixed(4),I2:I2.toExponential(3),real:A.HP.Iz.toExponential(3)});
- const I=(I1+I2)/2;O.push(T.map((t,i)=>{const p=-m*g*S[i],R=.5*I*(V[i]/r)**2,k=.5*m*V[i]**2;return [p.toFixed(3),R.toFixed(3),k.toFixed(4),(p+R+k).toFixed(3)].join(' ')}));return O})()
