@@ -1,0 +1,109 @@
+{
+"vertical": 1,
+"estados": [
+[
+"inicial",
+null,
+0
+],
+[
+"otros",
+"__app.setB(4738);__app.setVd(1);__app.setTd(0);__app.setPo(-.8);__app.setPh(3);__app.CAJ.pon(__app.S().r,true)",
+120
+]
+],
+"ok": [
+[
+"cableAt_ro",
+"clavA",
+"cable en su clavija"
+],
+[
+"cableAt_rj",
+"clavA",
+"cable en su clavija"
+],
+[
+"cableAt_rj",
+"cocoF",
+"cable en su pinza"
+],
+[
+"cableAt_ma",
+"cocoF",
+"cable en su pinza"
+],
+[
+"cableAt_(ma|so)",
+"sondaG",
+"cable en la sonda"
+],
+[
+"cableAt_(co|ro|ne)",
+"empY",
+"cable en el empalme"
+],
+[
+"cableAt_ne",
+"clavR",
+"cable en su clavija"
+],
+[
+"cableAt_co",
+"bncG",
+"cable en su conector"
+],
+[
+"cableAt_so",
+"bncS",
+"cable en su conector"
+],
+[
+"cableAt_re",
+"(cajaOD|osciloscopioD)",
+"cable en su clavija"
+],
+[
+"cableAt_rg",
+"generadorD",
+"cable en su aparato"
+],
+[
+"pataC",
+"protoboard",
+"patas en sus agujeros"
+],
+[
+"clavA",
+"cajaDecadas",
+"clavija en su borne"
+],
+[
+"bncG",
+"generadorD",
+"conector en su base"
+],
+[
+"bncS",
+"osciloscopioD",
+"conector en su base"
+],
+[
+"clavR",
+"cocoF",
+"la pinza de la sonda muerde la espiga"
+],
+[
+"pataC",
+"sondaG",
+"el gancho coge la pata"
+]
+],
+"vistas": [],
+"sujeto": [
+[
+"osciloscopioD@a\\d+#2",
+"refuerzo interior, detrás de la cara"
+]
+]
+}

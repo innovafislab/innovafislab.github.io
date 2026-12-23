@@ -1,0 +1,21 @@
+<style id="afai">
+/* la pantalla del osciloscopio, ampliada */
+#pinO figure{margin:0}#pinO .vp{position:relative;overflow:hidden;height:var(--oh,236px);aspect-ratio:1.793;border-radius:6px;box-shadow:0 0 0 3px #24272b,0 0 0 4px rgba(20,30,45,.35),0 3px 9px rgba(20,30,45,.22);margin:3px;background:#05070d;touch-action:none;cursor:zoom-in}#pinO .vp canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:50% 50%}
+#pinO{--oh:200px}@media (min-width:1400px) and (min-height:800px){#pinO{--oh:238px}}@media (max-width:820px),(max-height:520px){#pinO{--oh:126px}#pinO .vp{margin:2px;box-shadow:0 0 0 2px #24272b,0 2px 6px rgba(20,30,45,.25)}}@media (orientation:landscape) and (max-height:520px){#pinO{--oh:128px}}
+.pin.lect.vsi,.pin.lect.vsd{top:54px;bottom:auto;align-items:flex-start}.pin.lect.vsd,.pin.lect.vfd{left:auto;right:10px}@media (min-width:821px) and (min-height:521px){.pin.lect.vsd{top:10px}}@media (max-width:820px),(max-height:520px){.pin.lect.vsi,.pin.lect.vsd{top:46px}.pin.lect.vsd,.pin.lect.vfd{right:7px}}
+/* la caja de resistencias: una cifra por década */
+.mrow.dec{display:flex;align-items:center;gap:8px;margin-bottom:4px}.dec .dl{flex:1 1 0;min-width:0;font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap}.dec .dl b{display:block;font:700 16px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.dec .dl.lar b{font-size:12.5px;line-height:19px;letter-spacing:-.02em}
+.dec .dc{flex:none;width:33px;display:flex;flex-direction:column;border:1px solid var(--fk-bd,var(--line));border-radius:8px;overflow:hidden;background:linear-gradient(var(--fk-b1,#fff),var(--fk-b2,#f4f6f8));touch-action:none;user-select:none;-webkit-user-select:none}.dec .dc button{appearance:none;border:0;background:none;padding:0;margin:0;height:15px;font:600 14px/14px Inter,system-ui,sans-serif;color:var(--slate);cursor:pointer}.dec .dc button:hover{background:rgba(127,140,155,.16);color:var(--ink)}.dec .dc span{height:19px;text-align:center;font:700 17px/19px Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mctl .msl>span b{font-weight:700}
+@media (max-width:820px),(max-height:520px){.dec .dc{width:46px}.dec .dc button{height:25px;font-size:18px;line-height:24px}.dec .dc span{height:20px;font-size:18px;line-height:20px}.dec .dl b{font-size:17px}}
+@media (max-width:820px) and (orientation:portrait){.mrow.dec{max-width:420px;margin:0 auto 4px!important;width:100%}}
+@media (orientation:landscape) and (max-height:520px){.mrow.dec{flex-wrap:wrap;gap:5px;margin-bottom:0}.dec .dl{flex:1 1 100%;display:flex;gap:6px;align-items:baseline}.dec .dl b{display:inline;font-size:15px}.dec .dc{flex:1 1 0;width:auto}.dec .dc button{height:22px;line-height:21px}
+html body:not(#_) .mctl .msl{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center!important;column-gap:0}html body:not(#_) .mctl .msl>span{grid-column:1/-1;width:auto!important;min-width:0!important;max-width:none!important;font-size:12.5px!important;line-height:1.1!important;white-space:nowrap;overflow:visible!important;padding-top:3px}html body:not(#_) .mctl .msl input{min-width:0!important;width:100%}}
+.side .dat{border-collapse:collapse}.side .codeg b{font-family:'IBM Plex Mono',ui-monospace,monospace}
+@media (max-width:820px),(max-height:520px){h1 .lgt{display:none}}
+@media (min-width:821px) and (min-height:521px){.mctl .msl>span{min-width:7.4em!important;width:7.4em!important}}
+/* móvil en vertical: mandos más juntos, para que la escena sea lo más alta posible */
+@media (max-width:820px) and (orientation:portrait){.dec .dc button{height:21px;line-height:20px}.mrow.dec{margin-bottom:2px!important}.mctl .mrow:not(.acts):not(.dec){min-height:31px!important}.mctl .msl{min-height:28px!important;height:28px!important}}
+@media (max-width:820px) and (orientation:portrait) and (max-height:770px){#pinO{--oh:108px}.dec .dc button{height:19px;line-height:18px}.mctl .mrow:not(.acts):not(.dec){min-height:28px!important;margin-top:0!important}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:4px!important}}
+</style>
