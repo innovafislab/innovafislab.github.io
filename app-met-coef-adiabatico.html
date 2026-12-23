@@ -330,7 +330,7 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p class="note"><a target="_blank" rel="noopener" href="https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/04/04368-00/0436800E.PDF" data-en="Gas oscillator · PHYWE 04368.00">Oscilador de gas · PHYWE 04368.00</a><br>INNOVA-FIS-LAB · Universidad Rey Juan Carlos<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
-<script src="lib/meteo/estudio.js?v=2"></script>
+<script src="lib/meteo/estudio.js?v=3"></script>
 <script src="lib/meteo/vidrieria.js"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
@@ -364,7 +364,8 @@ const dk=()=>document.documentElement.classList.contains('dk');
 
 /* ================= renderizador, escena y luces ================= */
 /* Materiales y luz del banco. El atlas incluye los reflejos difusos y especulares a varias rugosidades. */
-const R3=MeteoStudio.renderer(THREE,cv,true);
+const R3=MeteoStudio.renderer(THREE,cv,true)||
+ await MeteoStudio.software?.(THREE,cv,()=>{},()=>{})?.ready||null;
 let flat=null;
 if(R3){
 R3.outputEncoding=THREE.sRGBEncoding;
@@ -381,6 +382,7 @@ R3.shadowMap.autoUpdate=false;
 }
 const ANI=R3?Math.min(8,R3.capabilities.getMaxAnisotropy()):1;
 const SC=new THREE.Scene(),mesa=MeteoStudio(THREE,SC,dk());
+SC.userData.software=!!R3?.software;
 const CAM=new THREE.PerspectiveCamera(34,1,.008,30);
 SC.add(new THREE.HemisphereLight(0xf5f8ff,0xe7d9c1,.74));
 const sun=new THREE.DirectionalLight(0xfff3df,1.87);
@@ -400,7 +402,7 @@ const resolution=R3?mesa.resolution(R3,invalidate,1300000):{
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
 const std=(c,r=.6,m=0,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
 const shadow=o=>{o.traverse(q=>{if(q.isMesh){q.castShadow=true;q.receiveShadow=true}});return o};
-function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;return t}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:!!R3?.software});draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;return t}
 function rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
 function roundBox(w,h,d,r,bev){const s=new THREE.Shape();const x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
  const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:2,curveSegments:5});g.translate(0,0,-(d-2*bev)/2);return g}
@@ -893,6 +895,7 @@ function makeGate(){
  }
  pbox(top,mm(35.5),mm(.95),mm(16.2),mm(1.1),blackPlastic,mm(-57.5),mm(.28),mm(-15),mm(.15));
  const cv2=document.createElement('canvas');cv2.width=368;cv2.height=136;
+ if(R3?.software)cv2.getContext('2d',{willReadFrequently:true});
  const tex=new THREE.CanvasTexture(cv2);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANI;
  const disp=new THREE.Mesh(new THREE.PlaneGeometry(GT.DW,GT.DH),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
  disp.rotation.x=-Math.PI/2;disp.position.set(mm(-57.5),mm(.85),mm(-15));top.add(disp);
@@ -985,6 +988,7 @@ function makeWatch(){
  const face=new THREE.Mesh(faceGeo,new THREE.MeshStandardMaterial({map:canvasTex(640,800,drawWatchFace),roughness:.5}));
  face.position.z=T/2+mm(.11);g.add(face);
  const c=document.createElement('canvas');c.width=460;c.height=220;
+ if(R3?.software)c.getContext('2d',{willReadFrequently:true});
  const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANI;
  const lcd=new THREE.Mesh(new THREE.PlaneGeometry(LW,LH),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
  lcd.position.set(0,fh*(.5-29.5/80),T/2+mm(.18));g.add(lcd);
