@@ -11,6 +11,7 @@
 | Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
 | Ampliación | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 | FAI, Ing. Mecánica | Física Aplicada a la Ingeniería, IMec (`#fai`) | `app-fai-*` | `af/fai-*`, `af/common/fai_*.js` |
+| Circuitos | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
 
 ## Bloques libres
 
@@ -18,7 +19,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 
 | Bloque | Archivos en `main` | Carpetas y módulos en `taller` |
 |---|---|---|
-| Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
 
 La carpeta `online/` y las `app-fai-*-exp.html` (simulaciones con código de los alumnos de FAI) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
@@ -48,3 +48,5 @@ Mecánica: las simulaciones del bloque, rehechas con el motor nuevo y con sonido
 Ampliación: las siete simulaciones del bloque (resistencia interna, ley de Ohm, condensador, campo eléctrico, campo magnético, inducción y carga específica), con la mesa, la luz y los sonidos del motor nuevo, y los aparatos comparados con las fotos (desde el 23 dic 2026).
 
 FAI de Ingeniería Mecánica (encargado por el profesor el 23 dic 2026): circuito RLC, ahora; después, péndulos acoplados. Los dos se rehacen en 3D con el motor nuevo, con la misma física y el mismo código de montaje que la versión con código. El péndulo de Pohl y los modos normales de la cuerda se copian de Mecánica Clásica y de Acústica y Fluidos. El péndulo simple y la ley de Hooke esperan a que los rehaga el Laboratorio de Física.
+
+Circuitos (encargado por el profesor el 23 dic 2026): las cinco que faltan, con el motor nuevo: manejo básico del osciloscopio, teorema de Thévenin, máxima transferencia de potencia, dinámica de circuitos RC (también para Electromagnetismo) y medición de impedancias. La ley de Ohm la hace Ampliación; aquí solo se enlazará. Ahora, las fotos y las fichas.
