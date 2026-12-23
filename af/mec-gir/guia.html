@@ -1,0 +1,120 @@
+<h2>Objetivo</h2>
+<p>Medir de dos formas el momento de inercia <i>I<sub>p</sub></i> de un giróscopo respecto a su eje y estudiar su movimiento de precesión.</p>
+<p class="pp pp1">En esta parte el giróscopo solo puede girar alrededor de su eje. Lo acelera una pesa que cae, y de cómo crece el tiempo de caída con la altura se obtiene <i>I<sub>p</sub></i>.</p>
+<p class="pp pp2">En esta parte el giróscopo está libre. Con el disco girando, una pesa colgada en un extremo del eje lo hace precesar, y de cómo cambia la precesión con la rotación del disco se obtiene de nuevo <i>I<sub>p</sub></i>.</p>
+<h2>Fundamento</h2>
+<div class="pp pp1">
+<p>Una varilla con una nuez sujeta el eje del giróscopo. La pesa, de masa <i>m</i>, cuelga de un hilo enrollado en el tambor del disco, de radio <i>r</i>. Mientras cae con una aceleración <i>a</i>, el hilo tira del tambor con una fuerza</p>
+<div class="eq" data-tex="F=m\,(g-a)" aria-label="F igual a m por g menos a"><i>F</i> = <i>m</i>(<i>g</i> − <i>a</i>)</div>
+<p>donde <i>g</i> es la aceleración de la gravedad. El momento de esa fuerza da al disco una aceleración angular <i>α</i>:</p>
+<div class="eq" data-tex="F\,r=I_p\,\alpha" aria-label="F por r igual a I sub p por alfa"><i>Fr</i> = <i>I<sub>p</sub>α</i></div>
+<p>La pesa parte del reposo y tarda un tiempo <i>t</i> en caer desde la altura <i>h</i>. Como el hilo no resbala,</p>
+<div class="eq" data-tex="a=\dfrac{2h}{t^{2}}" aria-label="a igual a dos h partido por t al cuadrado"><i>a</i> = 2<i>h</i>/<i>t</i>²</div>
+<div class="eq" data-tex="\alpha=\dfrac{a}{r}" aria-label="alfa igual a a partido por r"><i>α</i> = <i>a</i>/<i>r</i></div>
+<p>y con todo ello se llega a</p>
+<div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h" aria-label="t al cuadrado igual a dos I sub p más dos m r al cuadrado, partido por m g r al cuadrado, por h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div>
+</div>
+<div class="pp pp2">
+<p>El contrapeso mantiene el giróscopo en equilibrio, con el eje horizontal. Cuando el disco gira con una velocidad angular <i>ω<sub>R</sub></i>, su momento angular va a lo largo del eje y vale</p>
+<div class="eq" data-tex="L=I_p\,\omega_R" aria-label="L igual a I sub p por omega sub R"><i>L</i> = <i>I<sub>p</sub>ω<sub>R</sub></i></div>
+<p>Una pesa de masa <i>m</i> colgada a una distancia <i>r</i>* del eje vertical de giro ejerce un momento</p>
+<div class="eq" data-tex="M^{*}=m\,g\,r^{*}" aria-label="M asterisco igual a m g r asterisco"><i>M</i>* = <i>mgr</i>*</div>
+<p>donde <i>g</i> es la aceleración de la gravedad. Ese momento es horizontal y perpendicular al momento angular, así que cambia su dirección y no su valor. Por eso el eje no se vuelca, sino que da vueltas despacio en horizontal. Es la precesión, y su velocidad angular vale</p>
+<div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}" aria-label="omega sub P igual a m g r asterisco partido por I sub p omega sub R"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div>
+<p>Si <i>t<sub>R</sub></i> es el periodo de rotación del disco y <i>t<sub>P</sub></i>, el tiempo de una vuelta de precesión,</p>
+<div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P" aria-label="uno partido por t sub R igual a m g r asterisco partido por cuatro pi al cuadrado, por uno partido por I sub p, por t sub P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div>
+<p>Al soltar el eje se nota además un balanceo pequeño y rápido, la nutación, que se apaga enseguida.</p>
+</div>
+<h2>Qué hacer</h2>
+<div class="pp pp1">
+<p><b>Las piezas.</b> Pulsa «Medir piezas» y elige arriba lo que vas a medir. Con «<i>R</i>» se mide el diámetro del disco: mueve la regla con «Regla» y lee en ella los dos bordes; el radio <i>R</i> es la mitad. Con «<i>d</i>» y «<i>r</i>», cierra el calibre con «Abertura» hasta que las patas toquen la pieza y lee en el nonio la anchura <i>d</i> del disco y el diámetro del tambor; <i>r</i> es la mitad.</p>
+<p><b>La altura.</b> Cámbiala con «Altura <i>h</i>» o arrastrando la pesa. El canto de arriba del cursor rojo llega a la base de la pesa, y <i>h</i> se lee en la regla blanca, que tiene el cero en el suelo. El recuadro la muestra de cerca.</p>
+<p><b>El tiempo.</b> Pulsa «Soltar»: el cronómetro se pone en marcha al soltar la pesa y se para cuando llega al suelo. La próxima vez que lo pulses, primero se recoge el hilo. Hazlo tres veces con cada altura, para ocho alturas distintas. Con «×4» la imagen va más deprisa, pero el cronómetro marca el tiempo que de verdad tarda la pesa.</p>
+<p>Representa la media de <i>t</i>² frente a <i>h</i> y ajusta la recta. Con el ajuste, obtén <i>I<sub>p</sub></i>.</p>
+</div>
+<div class="pp pp2">
+<p><b>La rotación.</b> Al entrar en esta parte se tira de la cuerda enrollada en el tambor y el disco empieza a girar. La puerta fotoeléctrica mide lo que tarda la lengüeta de cartón en volver a cortar el haz: es el periodo <i>t</i><sub>R1</sub>. Para medirlo otra vez, pulsa «Medir <i>t<sub>R</sub></i>».</p>
+<p><b>La precesión.</b> Pulsa «Colgar la pesa». La puerta se aparta, la pesa se cuelga en la ranura de atrás del eje y el cronómetro mide el tiempo <i>t<sub>P</sub></i> de una vuelta completa. Entonces el eje se sujeta: pulsa «Medir <i>t<sub>R</sub></i>» y lee el periodo del disco después de la vuelta, <i>t</i><sub>R2</sub>. A esa precesión le corresponde la media de los dos periodos.</p>
+<p>Repite hasta tener ocho valores: «Medir <i>t<sub>R</sub></i>», «Soltar el eje» y otra vez «Medir <i>t<sub>R</sub></i>». No hace falta quitar la pesa ni volver a tirar de la cuerda, porque el disco se frena poco a poco y cada medida es con una rotación más lenta. Para empezar de nuevo, pulsa «Tirar de la cuerda».</p>
+<p><b>La distancia <i>r</i>*.</b> En «Medir piezas», elige «<i>r</i>*». La regla va desde la ranura en la que se cuelga la pesa hasta el pasador del pivote, que está en el eje vertical de giro. Lee las dos posiciones; <i>r</i>* es la diferencia.</p>
+<p>Representa la inversa de la media de <i>t<sub>R</sub></i> frente a <i>t<sub>P</sub></i> y ajusta la recta. Con el ajuste, obtén <i>I<sub>p</sub></i> y compáralo con el de la parte I.</p>
+</div>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th><i>h</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1,2,3</sub> ± <i>ε</i> (s)</th><th><span class="ov"><i>t</i></span> ± <i>ε</i> (s)</th><th><span class="ov"><i>t</i>²</span> ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i><sub>R1</sub> ± <i>ε</i> (s)</th><th><i>t</i><sub>R2</sub> ± <i>ε</i> (s)</th><th><span class="ov"><i>t<sub>R</sub></i></span> ± <i>ε</i> (s)</th><th><span class="ov"><i>t<sub>R</sub></i></span><sup>−1</sup> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>t<sub>P</sub></i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>Pesa con su portapesas, <i>m</i> = 70,0 ± 0,1&nbsp;g; <i>g</i> = 9,80 ± 0,01&nbsp;m/s².</p>
+<div class="pp pp1">
+<p>La altura <i>h</i> y el diámetro del disco se leen en reglas divididas en milímetros; la anchura del disco y el diámetro del tambor, en el nonio del calibre, que aprecia 0,05&nbsp;mm.</p>
+<p><i>t</i> se lee en el cronómetro, que da centésimas de segundo. Al ponerlo en marcha y pararlo a mano se comete un error mayor: compara esa última cifra con lo que cambian entre sí las tres medidas de una altura.</p>
+</div>
+<div class="pp pp2">
+<p><i>t<sub>R</sub></i> se lee en el contador de la puerta, que da milésimas de segundo, y <i>t<sub>P</sub></i>, en el cronómetro, que da centésimas; al ponerlo en marcha y pararlo a mano el error es mayor que esa última cifra.</p>
+<p><i>r</i>* sale de dos lecturas en una regla dividida en milímetros.</p>
+</div>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. El altavoz calla los sonidos.</p>
+<p class="pp pp1">El botón naranja muestra lo que no se ve: en negro, el peso; en naranja, la fuerza con que el hilo sostiene la pesa; en azul, el momento de esa fuerza sobre el disco, a lo largo del eje; en verde, el momento angular del disco.</p>
+<p class="pp pp2">El botón naranja muestra lo que no se ve: en negro, el peso; en azul, su momento, que señala hacia dónde se mueve la punta del eje; en verde, el momento angular del disco; en amarillo, la velocidad angular de precesión.</p>
+<p class="note">Gemelo de la práctica: el disco, el tambor y la distancia a la pesa cambian con el código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure in two ways the moment of inertia <i>I<sub>p</sub></i> of a gyroscope about its axis, and to study its precession.</p>
+<p class="pp pp1">In this part the gyroscope can only spin about its axis. A falling weight accelerates it, and <i>I<sub>p</sub></i> is found from how the falling time grows with the height.</p>
+<p class="pp pp2">In this part the gyroscope is free. With the disc spinning, a weight hung at one end of the axle makes it precess, and <i>I<sub>p</sub></i> is found again from how the precession changes with the rotation of the disc.</p>
+<h2>Theory</h2>
+<div class="pp pp1">
+<p>A rod with a clamp holds the axle of the gyroscope. The weight, of mass <i>m</i>, hangs from a thread wound on the drum of the disc, of radius <i>r</i>. While it falls with an acceleration <i>a</i>, the thread pulls the drum with a force</p>
+<div class="eq" data-tex="F=m\,(g-a)"><i>F</i> = <i>m</i>(<i>g</i> − <i>a</i>)</div>
+<p>where <i>g</i> is the acceleration of gravity. The torque of that force gives the disc an angular acceleration <i>α</i>:</p>
+<div class="eq" data-tex="F\,r=I_p\,\alpha"><i>Fr</i> = <i>I<sub>p</sub>α</i></div>
+<p>The weight starts from rest and takes a time <i>t</i> to fall from the height <i>h</i>. As the thread does not slip,</p>
+<div class="eq" data-tex="a=\dfrac{2h}{t^{2}}"><i>a</i> = 2<i>h</i>/<i>t</i>²</div>
+<div class="eq" data-tex="\alpha=\dfrac{a}{r}"><i>α</i> = <i>a</i>/<i>r</i></div>
+<p>and all this leads to</p>
+<div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div>
+</div>
+<div class="pp pp2">
+<p>The counterweight keeps the gyroscope balanced, with its axle horizontal. When the disc spins with an angular velocity <i>ω<sub>R</sub></i>, its angular momentum points along the axle and equals</p>
+<div class="eq" data-tex="L=I_p\,\omega_R"><i>L</i> = <i>I<sub>p</sub>ω<sub>R</sub></i></div>
+<p>A weight of mass <i>m</i> hung at a distance <i>r</i>* from the vertical axis of rotation exerts a torque</p>
+<div class="eq" data-tex="M^{*}=m\,g\,r^{*}"><i>M</i>* = <i>mgr</i>*</div>
+<p>where <i>g</i> is the acceleration of gravity. That torque is horizontal and perpendicular to the angular momentum, so it changes its direction and not its value. That is why the axle does not tip over, but turns slowly in a horizontal plane. This is the precession, and its angular velocity is</p>
+<div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div>
+<p>If <i>t<sub>R</sub></i> is the rotation period of the disc and <i>t<sub>P</sub></i> is the time of one turn of precession,</p>
+<div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div>
+<p>When the axle is released, a small and quick wobble is also seen, the nutation, which soon dies away.</p>
+</div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p><b>The parts.</b> Press «Measure parts» and choose at the top what you are going to measure. With «<i>R</i>» you measure the diameter of the disc: move the ruler with «Ruler» and read both edges on it; the radius <i>R</i> is half of it. With «<i>d</i>» and «<i>r</i>», close the caliper with «Opening» until its jaws touch the part, and read on the vernier the width <i>d</i> of the disc and the diameter of the drum; <i>r</i> is half of it.</p>
+<p><b>The height.</b> Change it with «Height <i>h</i>» or by dragging the weight. The upper edge of the red cursor reaches the base of the weight, and <i>h</i> is read on the white ruler, whose zero is on the floor. The window shows it close up.</p>
+<p><b>The time.</b> Press «Release»: the stopwatch starts when the weight is released and stops when it reaches the floor. The next time you press it, the thread is wound first. Do it three times with each height, for eight different heights. With «×4» the image runs faster, but the stopwatch shows the time the weight really takes.</p>
+<p>Plot the mean of <i>t</i>² against <i>h</i> and fit the line. With the fit, find <i>I<sub>p</sub></i>.</p>
+</div>
+<div class="pp pp2">
+<p><b>The rotation.</b> On entering this part, the cord wound on the drum is pulled and the disc starts to spin. The light gate measures how long the cardboard flag takes to cut the beam again: this is the period <i>t</i><sub>R1</sub>. To measure it again, press «Measure <i>t<sub>R</sub></i>».</p>
+<p><b>The precession.</b> Press «Hang the weight». The gate moves away, the weight is hung in the rear groove of the axle and the stopwatch measures the time <i>t<sub>P</sub></i> of one complete turn. The axle is then held: press «Measure <i>t<sub>R</sub></i>» and read the period of the disc after the turn, <i>t</i><sub>R2</sub>. The mean of the two periods corresponds to that precession.</p>
+<p>Repeat until you have eight values: «Measure <i>t<sub>R</sub></i>», «Release the axle» and again «Measure <i>t<sub>R</sub></i>». There is no need to take the weight off or to pull the cord again, because the disc slows down little by little and each measurement is made with a slower rotation. To start again, press «Pull the cord».</p>
+<p><b>The distance <i>r</i>*.</b> In «Measure parts», choose «<i>r</i>*». The ruler goes from the groove where the weight is hung to the pivot pin, which is on the vertical axis of rotation. Read both positions; <i>r</i>* is the difference.</p>
+<p>Plot the inverse of the mean of <i>t<sub>R</sub></i> against <i>t<sub>P</sub></i> and fit the line. With the fit, find <i>I<sub>p</sub></i> and compare it with that of part I.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>h</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1,2,3</sub> ± <i>ε</i> (s)</th><th><span class="ov"><i>t</i></span> ± <i>ε</i> (s)</th><th><span class="ov"><i>t</i>²</span> ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i><sub>R1</sub> ± <i>ε</i> (s)</th><th><i>t</i><sub>R2</sub> ± <i>ε</i> (s)</th><th><span class="ov"><i>t<sub>R</sub></i></span> ± <i>ε</i> (s)</th><th><span class="ov"><i>t<sub>R</sub></i></span><sup>−1</sup> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>t<sub>P</sub></i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>Weight with its holder, <i>m</i> = 70.0 ± 0.1&nbsp;g; <i>g</i> = 9.80 ± 0.01&nbsp;m/s².</p>
+<div class="pp pp1">
+<p>The height <i>h</i> and the diameter of the disc are read on rulers divided in millimetres; the width of the disc and the diameter of the drum, on the vernier of the caliper, which resolves 0.05&nbsp;mm.</p>
+<p><i>t</i> is read on the stopwatch, which shows hundredths of a second. Starting and stopping it by hand gives a larger error: compare that last digit with how much the three measurements of one height differ.</p>
+</div>
+<div class="pp pp2">
+<p><i>t<sub>R</sub></i> is read on the counter of the gate, which shows thousandths of a second, and <i>t<sub>P</sub></i>, on the stopwatch, which shows hundredths; starting and stopping it by hand gives an error larger than that last digit.</p>
+<p><i>r</i>* comes from two readings on a ruler divided in millimetres.</p>
+</div>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument to see it close up. The loudspeaker turns the sounds off.</p>
+<p class="pp pp1">The orange button shows what cannot be seen: in black, the weight force; in orange, the force with which the thread holds the weight; in blue, the torque of that force on the disc, along the axle; in green, the angular momentum of the disc.</p>
+<p class="pp pp2">The orange button shows what cannot be seen: in black, the weight force; in blue, its torque, which points where the tip of the axle is moving; in green, the angular momentum of the disc; in yellow, the angular velocity of precession.</p>
+<p class="note">Twin of the experiment: the disc, the drum and the distance to the weight change with the code · CC BY-NC-SA 4.0</p>
+</template>

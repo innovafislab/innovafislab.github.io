@@ -1,0 +1,235 @@
+{
+ "vertical": 0,
+ "estados": [
+  [
+   "I-80",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.8;__app.D.y=0.8;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.8-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-79",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.8;__app.D.y=0.785;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.785-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-77",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.8;__app.D.y=0.77;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.77-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-60",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.6;__app.D.y=0.6;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.6-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-55",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.6;__app.D.y=0.55;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.55-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-20",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.2;__app.D.y=0.2;__app.D.sl=0;__app.D.e=2;__app.D.u=1.3+(0.2-0)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "I-0",
+   "__app.S().p=0;__app.applyState();__app.S().h=0.6;__app.D.y=0;__app.D.sl=0.035;__app.D.e=2;__app.D.u=1.3+(0-0.035)/(6.283185*__app.HP.r);__app.D.a=-6.283185*__app.D.u;__app.wSync()",
+   100
+  ],
+  [
+   "II-g1",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 1, \"gt\": 1, \"c\": 0, \"ct\": 0, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-g1a",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 1, \"gt\": 1, \"c\": 0, \"ct\": 0, \"a\": 0.34, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-g1b",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 1, \"gt\": 1, \"c\": 0, \"ct\": 0, \"a\": 0.8, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-g6",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0.6, \"gt\": 1, \"c\": 0, \"ct\": 0, \"a\": 0.2, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-g3",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0.3, \"gt\": 1, \"c\": 0, \"ct\": 0, \"a\": 0.2, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c12",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.12, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c30",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.3, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c50",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.5, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c70",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.7, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c85",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.85, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-c96",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 0.96, \"ct\": 1, \"a\": 0, \"ph\": 0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-p0",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": -1.57, \"ph\": 0.0, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-p45",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": 0, \"ph\": 0.785398, \"pi\": 0.03});__app.wSync()",
+   100
+  ],
+  [
+   "II-p90",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": 1.57, \"ph\": 1.570796, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-p135",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": -1.57, \"ph\": 2.3561940000000003, \"pi\": 0.03});__app.wSync()",
+   100
+  ],
+  [
+   "II-p180",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": 0, \"ph\": 3.141592, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-p225",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": 1.57, \"ph\": 3.92699, \"pi\": 0.03});__app.wSync()",
+   100
+  ],
+  [
+   "II-p270",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": -1.57, \"ph\": 4.712388000000001, \"pi\": 0});__app.wSync()",
+   100
+  ],
+  [
+   "II-p315",
+   "__app.S().p=1;__app.applyState();Object.assign(__app.D,{\"e\": 0, \"u\": 0, \"cu\": 0, \"T\": 0, \"g\": 0, \"gt\": 0, \"c\": 1, \"ct\": 1, \"a\": 0, \"ph\": 5.4977860000000005, \"pi\": 0.03});__app.wSync()",
+   100
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a49",
+   "cuerpo@a60",
+   "el pasador del pivote en el casquillo del eje"
+  ],
+  [
+   "cuerpo@a58",
+   "cuerpo@a(61|63|66|67)$",
+   "el eje en el contrapeso, en el aro del puntero, en el rodamiento y en el tambor"
+  ],
+  [
+   "cuerpo@h1\\d\\d\\d",
+   "cuerpo@h1\\d\\d\\d",
+   "piezas del calibre"
+  ],
+  [
+   "cuerpo@a114",
+   "palaG@a114",
+   "palomilla de la base de la regla en su tornillo"
+  ],
+  [
+   "cuerpo@a52",
+   "tornM@a53",
+   "tornillos en su placa"
+  ],
+  [
+   "cuerpo@a(80|81|83|86)$",
+   "cuerpo@a(80|81|83|86)$|hiloL@a81",
+   "el hilo, atado al gancho y enrollado en el tambor"
+  ],
+  [
+   "cuerpo@a80",
+   "hiloL@a81",
+   "ídem"
+  ],
+  [
+   "MESA#4",
+   "cuerpo@a111",
+   "el zócalo, bajo el mueble"
+  ],
+  [
+   "cuerpo@a49",
+   "varilla@a35",
+   "la varilla en el bloque de la cabeza"
+  ],
+  [
+   "cuerpo@a60",
+   "cuerpo@a66",
+   "el aro negro contra el rodamiento"
+  ],
+  [
+   "cuerpo@a66",
+   "cuerpo@a(67|72)$",
+   "el tambor y las cintas, pegados al disco"
+  ],
+  [
+   "cuerpo@a33",
+   "varilla@a45",
+   "la segunda varilla, en el fondo de su soporte"
+  ],
+  [
+   "puertaF",
+   "varilla",
+   "la varilla en la puerta"
+  ],
+  [
+   "tonelG",
+   "varilla",
+   "la varilla en la base"
+  ],
+  [
+   "adapta",
+   "cableAt",
+   "el cable en el adaptador"
+  ],
+  [
+   "Alim",
+   "MESA",
+   "los cables que cambian de forma se comprueban con mec_cab.js; aquí están sin deformar, en el origen"
+  ]
+ ],
+ "sujeto": [
+  [
+   "cara@",
+   "caras del mueble"
+  ],
+  [
+   "cuerpo@h1\\d\\d\\d",
+   "mueble de la mesa"
+  ],
+  [
+   "cuerpo@a86",
+   "la pesa, en la mano"
+  ],
+  [
+   "Alim@a126#4$",
+   "el conector cuelga de sus dos hilos"
+  ]
+ ]
+}
