@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  157.0,
+  17.2,
+  66.0,
+  18.67
+ ],
+ "html": "<text x=\"157.0\" y=\"29.8\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">E <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.9\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.9\"> </tspan> g V</text>",
+ "blk": "fisica"
+}

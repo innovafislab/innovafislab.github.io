@@ -1,0 +1,196 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "plomo dentro",
+   "__app.esfera(3);for(let i=0;i<900;i++)__app.paso(.01);__app.sumerge();for(let i=0;i<900;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cambio",
+   "__app.esfera(1);for(let i=0;i<400&&!(__app.D.tr>.5);i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cilindros",
+   "__app.setP(1);__app.setN(3);for(let i=0;i<2500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cinco dentro",
+   "__app.setN(5);for(let i=0;i<1500;i++)__app.paso(.01);__app.sumerge();for(let i=0;i<900;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "sin pesas",
+   "__app.setN(0);for(let i=0;i<2200;i++)__app.paso(.01);__app.sumerge();for(let i=0;i<900;i++)__app.paso(.01)",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "cuerpo@a19",
+   "cuerpo@a(32|38)",
+   "el cordón entra por el taladro de la esfera"
+  ],
+  [
+   "cuerpo@a19",
+   "cuerpo@a22",
+   "nudo que asoma por debajo del taladro"
+  ],
+  [
+   "cuerpo@a32",
+   "dinaT",
+   "el cordón pasa por el gancho"
+  ],
+  [
+   "portaP",
+   "dinaT",
+   "portapesas colgado del gancho"
+  ],
+  [
+   "from@a",
+   "portaP",
+   "la varilla del portapesas pasa por la ranura de la pesa"
+  ],
+  [
+   "(cuerpo@a(19|22|32)|dinaT)",
+   "vaso@",
+   "esfera, cordón y gancho dentro del vaso"
+  ],
+  [
+   "(portaP|from@a|dinaT)",
+   "probetaV",
+   "pesas y gancho dentro de la probeta"
+  ],
+  [
+   "MESA",
+   "vaso@",
+   "lámina transparente de la escala, que sobresale sin dibujar nada"
+  ],
+  [
+   "tripode",
+   "rodV",
+   "varilla en el agujero de su base"
+  ],
+  [
+   "cuerpo@a26",
+   "nuezC",
+   "brazo dentro de su casquillo"
+  ],
+  [
+   "cuerpo@a26",
+   "dinaT",
+   "el gancho se apoya en la V del brazo"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "cuerpo@h\\d+",
+   "piezas del calibre: la corredera abraza la regla"
+  ],
+  [
+   "dinaT",
+   "dinaT",
+   "piezas del mismo dinamómetro"
+  ],
+  [
+   "dinaT",
+   "(glassCyl|from@h)",
+   "tapones dentro del tubo"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   0,
+   0.4,
+   0.9,
+   0,
+   0.1,
+   0
+  ],
+  [
+   "pie",
+   -0.5,
+   0.45,
+   0.34,
+   -0.09,
+   0.03,
+   0
+  ],
+  [
+   "nuez",
+   -0.3,
+   0.25,
+   0.26,
+   -0.05,
+   0.59,
+   0
+  ],
+  [
+   "dinamometro",
+   -0.15,
+   0.1,
+   0.24,
+   0,
+   0.42,
+   0
+  ],
+  [
+   "por detras",
+   2.9,
+   0.1,
+   0.26,
+   0,
+   0.46,
+   0
+  ],
+  [
+   "gancho",
+   -0.35,
+   0.14,
+   0.2,
+   0,
+   0.22,
+   0
+  ],
+  [
+   "pano",
+   -0.12,
+   0.5,
+   0.36,
+   0.29,
+   0.01,
+   0.02
+  ],
+  [
+   "vaso",
+   -0.2,
+   0.25,
+   0.32,
+   0,
+   0.07,
+   0
+  ],
+  [
+   "probeta",
+   -0.1,
+   0.2,
+   0.36,
+   0.14,
+   0.12,
+   -0.15
+  ]
+ ],
+ "sujeto": [
+  [
+   "cuerpo@a(19|22|32)",
+   "esfera en el aire, de camino entre el gancho y el paño"
+  ]
+ ]
+}
