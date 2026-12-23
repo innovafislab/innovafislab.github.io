@@ -1,4 +1,5 @@
 {
+ "motor": 2,
  "title": "Oscilaciones forzadas",
  "file": "app-mec-oscilaciones-forzadas.html",
  "lab": "mecanica",
@@ -8,10 +9,7 @@
   "mec_cod.js",
   "mec_son.js",
   "mec_piezas.js",
-  "mec_luz.js",
-  "mec_fondo.js",
-  "mec_motor.js",
-  "mec_ui.js",
+  "mec_m2.js",
   "cua_tab.js",
   "mec_ele.js"
  ],

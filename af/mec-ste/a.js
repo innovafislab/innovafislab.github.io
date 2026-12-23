@@ -9,19 +9,19 @@ const pol=(r,a,y=0)=>V3(AX+r*Math.cos(a),y,-r*Math.sin(a));
 const ROT=new THREE.Group();SC.add(ROT);ROT.position.set(AX,0,0);const DIS=new THREE.Group();ROT.add(DIS);DIS.position.y=YD;
 const XH=[-4,-3,-2,-1,0,1,2,3,4].map(i=>Math.sign(i)*AH[Math.abs(i)]),RHO=.0030;
 // uPo: altura de la tuerca sobre el disco (m); el hueco oscuro que deja a su alrededor es lo que tapa un círculo a esa altura
-const uPo={value:.0018},DM=mat('#f7f7f4',.37,0,{plane:'p',nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),head:'uniform float uPo;'+GLSL_NUM,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
+const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),head:'uniform float uPo;'+GLSL_NUM,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
 {vec2 p=vOP.xz*1000.;float r=length(p),px=max(length(fwidth(p))*.71,1e-4),R=${(RD*1000).toFixed(3)},d=atan(p.y,p.x)*57.29578,k=.01745329*max(r,1.),e1=clamp((R-.8-r)/px+.5,0.,1.);
- float f5=clamp((5.*k/px-1.6)/1.4,0.,1.),t=tick(d*k,5.*k,.21,px)*clamp((r-(R-10.6))/px+.5,0.,1.)*f5*.93;
+ float f5=clamp((5.*k/px-1.6)/1.4,0.,1.),t=tick(d*k,5.*k,.30,px)*clamp((r-(R-10.6))/px+.5,0.,1.)*f5;
  float az=abs(p.y),ax=abs(p.x),m=box(az,1.05,px)*clamp((ax-(R-9.5))/px+.5,0.,1.);m=max(m,box(ax,1.25,px)*clamp((az-(p.y<0.?R-47.:R-13.))/px+.5,0.,1.));t=max(t,m)*e1;
  vec4 u1=texture2D(tN,vOP.xz*2.3),u2=texture2D(tN,vOP.xz*9.1+.3),u3=texture2D(tN,vOP.xz*37.);
  // cercos que deja la tuerca alrededor de los agujeros donde se atornilla
  float h=clamp(floor(p.x/30.+.5),0.,4.),c=length(p-vec2(30.*h,0.)),w=smoothstep(14.8,13.6,c)*smoothstep(7.5,13.2,c)*(.35+.9*u2.g);
  diffuseColor.rgb*=.968+.05*u1.g-.055*w;roughnessFactor=clamp(roughnessFactor*(.88+.26*u1.g)+u2.b*.12+u1.b*.08-.09*w,.08,1.);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016,.017,.020)*(1.+.5*u3.r),t);roughnessFactor=mix(roughnessFactor,.45,t);}`}),DB=new Body(DIS);
-{const n=170,R=RD-.0007,cor=(r,k)=>{const s=new THREE.Shape(circ(r*1000,n).map(q=>new THREE.Vector2(mm(q[0]),mm(q[1]))));for(const x of XH)s.holes.push(hoyo(x*1000,0,RHO*1000+.4,24));return new THREE.ShapeGeometry(s,k)};
- DB.add(cor(R,1).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.42,0,{cloud:.25,scr:.35,dust:.02,id:'dsc'});
- DB.add(parte(cor(R,1),.016).rotateX(Math.PI/2).translate(0,-TD,0),pl).add(lathe([[RD-.0016,-TD],[RD,-TD],[RD,-.00001],[RD-.0016,-.00001]],.0007,n,{cell:.003,fs:2}),pl);
- for(const x of XH)DB.add(lathe([[RHO+.0004,0],[RHO,-.0004],[RHO,-TD+.0004],[RHO+.0004,-TD]],.0001,24),pl,MX(x,0,0))}DB.done();
+{const n=170,R=RD-.0007;
+ DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.42,0,{cloud:.25,scr:.35,dust:.02,id:'dsc'});
+ DB.add(tapaR(R,n,.015,XH.map(x=>[x,RHO+.0004])).rotateX(Math.PI/2).translate(0,-TD,0),pl).add(lathe([[RD-.0016,-TD],[RD,-TD],[RD,-.00001],[RD-.0016,-.00001]],.0007,n,{cell:.003,fs:2}),pl);
+ for(const x of XH)DB.add(lathe([[RHO+.0004,0],[RHO,-.0004],[RHO,-TD+.0004],[RHO+.0004,-TD]],.0001,32),pl,MX(x,0,0))}DB.done();
 // la lengüeta que corta el haz: tira de cartulina blanca pegada con cinta adhesiva en la línea de los agujeros
 const LEN=new Body(DIS),LW=.0080,LX=.0215;{const car=mat('#f1efe6',.80,0,{grain:.00002,gs:.008,cloud:.25,scr:.15,dust:.02,id:'dcr'}),cin=mat('#f3eedb',.13,0,{transparent:true,opacity:.34,depthWrite:false,nocast:true,polygonOffset:true,polygonOffsetFactor:-2,id:'dcn',order:2,frag:'{vec4 a=texture2D(tN,vOP.xz*21.);diffuseColor.a*=.75+.7*a.g;normal=bumpN(normal,-vViewPosition,(a.g-.5)*.00012);}'}),x1=RD-.0480,x2=RD+LX;
  LEN.add(rbox(x2-x1,.0005,LW,.0002,.008),car,MX(-(x1+x2)/2,.0003,0));LEN.add(new THREE.PlaneGeometry(.0190,.0380,6,10).rotateX(-Math.PI/2),cin,MX(-(RD-.0125),.00062,0)).add(new THREE.PlaneGeometry(.0190,.0300,6,8).rotateX(-Math.PI/2),cin,MX(-(RD-.0400),.00062,0));
@@ -48,7 +48,7 @@ const MUE=(()=>{const g=new THREE.Group();SC.add(g);g.position.set(AX,YM,0);g.ro
  for(const y of[H/2,-H/2]){const o=P.length/3;for(let i=0;i<=N;i++){const [c,z,r]=pt(i/N);for(const sd of[0,1]){const k=r+(sd-.5)*2*e;P.push(c*k,y,z*k);Q.push(0,Math.sign(y),0);U.push(i/N,sd)}}for(let i=0;i<N;i++){const a=o+2*i;if(y>0)I.push(a,a+2,a+1,a+1,a+2,a+3);else I.push(a,a+1,a+2,a+1,a+3,a+2)}}
  B.add(geo(P,Q,I,U),mt);
  // último tramo, ya fuera de la espiral, hasta la pletina
- const [c,z,r]=pt(1),x0=c*r,z0=z*r;B.add(rbox(.0040,H,.0006,.0002,.01,1),mt,MX(x0+.0006,0,z0-.0002));B.done();for(const q of B.casters)q.userData.lod=[[0,q.geometry.index.count]];return {g,B,uFi}})();
+ const [c,z,r]=pt(1),x0=c*r,z0=z*r;B.add(rbox(.0040,H,.0006,.0002,.01,1),mt,MX(x0+.0006,0,z0-.0002));B.done();sinLod(B);return {g,B,uFi}})();
 /* ----- lo que gira con el disco: el eje, el casquillo y la espiga ----- */
 const EJE=new Body(ROT);EJE.add(cyl(.0040,YS+.0100,YD-TD-.0085,.0003,30,{cell:.012}),MP.cro).add(lathe([[0,YM-.0095],[.0072,YM-.0095],[.0072,YM+.0095],[0,YM+.0095]],.0006,30),M.nik).add(lathe([[0,YD-TD-.0100],[.0070,YD-TD-.0100],[.0088,YD-TD-.0086],[.0088,YD-TD-.00005],[0,YD-TD-.00005]],.0006,40,{cell:.006}),MP.cro).add(cyl(.0026,YD-TD-.001,YD+.0065,.0004,20),M.nik);
 EJE.add(cyl(.0018,.0080,.0096,.0003,16),M.nik,MX(0,YD-TD-.0050,0,Math.PI/2)).add(rbox(.0024,.0005,.0010,.0001,.01,1),M.blk2,MX(0,YD-TD-.0050,.0096));EJE.done();
@@ -57,12 +57,12 @@ const POM=new THREE.Group();ROT.add(POM);POM.position.y=YD;const PMB=new Body(PO
  PMB.add(lathe([[.0030,.0001],[.0136,.0001],[.0142,.0008],[.0142,.0026],[.0136,.0032],[.0050,.0034],[.0046,.0038],[.0046,.0128],[.0052,.0133],[.0086,.0134],[.0092,.0140],[.0092,.0172],[.0086,.0178],[.0040,.0180],[.0034,.0174],[.0030,.0150],[0,.0150]],.0003,132,{cell:.006,mod:t=>1-.022*Math.pow(Math.abs(Math.sin(t*33)),.6),r0:.0088}),ni);PMB.add(cyl(.0029,.0080,.0151,.0002,18),M.blk2)}PMB.done();
 /* ================= la puerta fotoeléctrica, su base y sus cables ================= */
 const PTA=new THREE.Group();SC.add(PTA);PTA.position.set(BX(0),YH,0);const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2),BOT=new THREE.Group();PTA.add(BOT);const BOB=new Body(BOT);
-BOB.push(MPF);PFB.push(MPF);puertaF(PFB,LED,{k:'pf',per:true,modo:3,bot:BOB});clavA(PFB,pfSock(PFS.mas,-60*DEG),M.red);clavA(PFB,pfSock(PFS.men,-78*DEG),M.blu);PFB.pop();BOB.pop();BOB.done();
+BOB.push(MPF);PFB.push(MPF);puertaF(PFB,LED,{k:'pf',per:true,modo:3,bot:BOB});clavA(PFB,pfSock(PFS.mas,-60*DEG),M.red);clavA(PFB,pfSock(PFS.men,-78*DEG),M.pla);PFB.pop();BOB.pop();BOB.done();
 varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,-.9);PFB.pop();PFB.done();
-const CA1=new CabV(M.cab,.0011,130,6),CA2=new CabV(M.cab,.0011,130,6);
+const CA1=new CabV(M.gom,.0012,130,6),CA2=new CabV(M.gom,.0012,130,6);
 // los cables de la alimentación siguen a la puerta: bajan por detrás a la mesa y se van por el canto de atrás
-function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),z0=SCN.tbl.z0;[[CA1,PFS.mas,-60*DEG,0],[CA2,PFS.men,-78*DEG,1]].forEach(([c,s,g,d])=>{const m=mul(M0,pfSock(s,g)),a=enM(m,CLE),b=enM(m,[0,-.0260,.0275]),X=x-.112-.0065*d,xe=X-.010;c.pon([a,b,[x-.106-.009*d,.175-.016*d,-.0700+.004*d],[X,.0760,-.1080],[X,.0200,-.1330],[X,.0014,-.1620],[X-.004+.010*Math.sin(X*30),.0014,(z0-.16)/2],[xe,.0014,z0+.030],[xe,.0004,z0-.0020],[xe,-.0150,z0-.0115],[xe,-.0700,z0-.0130],[xe,-.3000,z0-.0135]],{s:.013})})}
+function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),z0=SCN.tbl.z0;[[CA1,PFS.mas,-60*DEG,0],[CA2,PFS.men,-78*DEG,1]].forEach(([c,s,g,d])=>{const m=mul(M0,pfSock(s,g)),a=enM(m,CLE),b=enM(m,[0,-.0260,.0275]),X=x-.112-.0026*d,xe=X-.010;c.pon([a,b,[x-.106-.0045*d,.175-.010*d,-.0700+.002*d],[X,.0760,-.1080],[X,.0200,-.1330],[X,.0014,-.1620],[X-.004+.010*Math.sin(X*30),.0014,(z0-.16)/2],[xe,.0014,z0+.030],[xe,.0004,z0-.0020],[xe,-.0150,z0-.0115],[xe,-.0700,z0-.0130],[xe,-.3000,z0-.0135]],{s:.013})})}
 /* ================= la regla, en la mesa ================= */
 const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,200),MRG=mul(MX(-.1260,.0002,.1090,0,.045),MX(0,0,0,-Math.PI/2));RGG.applyMatrix4(MRG);
 /* ================= lo que se mueve: su sombra va con ello ================= */
-LUZ.movil(DIS,{x:0,z:0,r:.300});LUZ.movil(PTA,{x:-.077,z:0,r:.070});for(const o of[CA1.B,CA2.B,RGG,POM])LUZ.movil(o);LUZ.movil(EJE,{sim:true});
+for(const o of[DIS,PTA,CA1.B,CA2.B,RGG,POM,EJE])LUZ.movil(o);

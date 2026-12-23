@@ -16,11 +16,11 @@ function medT(){SNM.abre();if(D.e===3)return;D.b=1;D.arm=true;D.n=0;D.tt=0;S.t=0
 function setF(v){v=cl(v,AMN,AMX);if(D.e===3){S.f=v;sig();return}S.f=v;D.e=0;D.w=0;D.f=v*DEG;sig()}
 /* ----- cambio de agujero: el disco se para, se afloja la tuerca, se levanta, se corre hasta el otro agujero mientras la puerta va detrás de la lengüeta, y se vuelve a apretar ----- */
 const FT=[.34,.46,.86,.46,.42]; // duración de cada paso (s)
-function agujero(i){if(D.e===3){D.q=i;return}if(i===S.n)return;SNM.abre();D.n0=S.n;S.n=i;S.t=0;D.arm=false;D.n=0;D.tt=0;D.e=3;D.T=0;D.f0=D.f;D.w=0;D.p=-1;D.q=null;simil();sig()}
+function agujero(i){if(D.e===3){D.q=i;return}if(i===S.n)return;SNM.abre();D.n0=S.n;S.n=i;S.t=0;D.arm=false;D.n=0;D.tt=0;D.e=3;D.T=0;D.f0=D.f;D.w=0;D.p=-1;D.q=null;sig()}
 function cambio(dt){D.T+=dt;let t=D.T,i=0;while(i<5&&t>=FT[i]){t-=FT[i];i++}const u=i<5?t/FT[i]:1,a0=AH[D.n0],a1=AH[S.n];
  if(i!==D.p){for(let j=D.p+1;j<=i;j++){if(j===1||j===3)for(let k=0;k<5;k++)SNM.golpe([[3300+k*90,.030,.035],[5100,.018,.03]],{r:[4200,1.2,.05,.012],en:.05+k*.075});if(j===2){SNM.golpe([[620,.05,.05]],{r:[1500,.8,.07,.03]});SNM.golpe([],{r:[520,.6,.11,.62],en:.12})}if(j===3)SNM.golpe([[172,.17,.16],[398,.11,.11],[905,.05,.07]],{r:[1300,.8,.16,.035]})}D.p=i}
  D.f=i===0?D.f0*(1-ease(u)):i===4?S.f*DEG*ease(u):i>4?S.f*DEG:0;D.k=i===1?ease(u):i===2?1:i===3?1-ease(u):0;D.al=i===2?.0135*Math.min(1,Math.min(u,1-u)/.20*(2-Math.min(1,Math.min(u,1-u)/.20))):0;D.a=i<2?a0:i>2?a1:a0+(a1-a0)*ease(cl((u-.16)/.68,0,1));
- if(i>4){D.e=0;D.a=a1;D.h=cl(gau()*.00012,-.00025,.00025);D.f=S.f*DEG;simil();LUZ.todo();if(D.q!==null&&D.q!==S.n)agujero(D.q);D.q=null;sig()}}
+ if(i>4){D.e=0;D.a=a1;D.h=cl(gau()*.00012,-.00025,.00025);D.f=S.f*DEG;LUZ.todo();if(D.q!==null&&D.q!==S.n)agujero(D.q);D.q=null;sig()}}
 function paso(dt){if(dt<=0)return true;let mv=false;
  if(D.b>0){D.b=Math.max(0,D.b-dt/.16);mv=true}
  if(D.e===1){const G=GAM,w2=HP.D/ISZ(S.n,D.h),wd=Math.sqrt(w2-G*G),n=Math.max(1,Math.ceil(dt/.004)),h=dt/n,c=Math.cos(wd*h),s=Math.sin(wd*h)/wd,g=Math.exp(-G*h),d=dfl();
@@ -32,16 +32,13 @@ function paso(dt){if(dt<=0)return true;let mv=false;
 // al cambiar de sentido, el muelle da un crujido muy leve
 const vuelta=a=>{if(a>25*DEG)SNM.golpe([[1720,.010,.05],[2950,.007,.04]],{r:[2300,1.6,.016*a,.03]})};
 /* ================= todo en su sitio ================= */
-function wSync(){const on=typeof MED!=='undefined'&&MED.on;ROT.rotation.y=D.f;DIS.position.set(-D.a,on?TD:YD+D.al,0);POM.position.y=YD+D.al*(D.k>0?1:0)+.0245*D.k;POM.rotation.y=D.k*5*Math.PI;MUE.uFi.value=D.f;LUZ.alza('P',on?TD:YD+D.al);BOT.position.z=-.0016*Math.sin(Math.PI*Math.min(1,D.b));
+function wSync(){const on=typeof MED!=='undefined'&&MED.on;ROT.rotation.y=D.f;DIS.position.set(-D.a,on?TD:YD+D.al,0);POM.position.y=YD+D.al*(D.k>0?1:0)+.0245*D.k;POM.rotation.y=D.k*5*Math.PI;MUE.uFi.value=D.f;BOT.position.z=-.0016*Math.sin(Math.PI*Math.min(1,D.b));
  const x=BX(D.a);if(D.x!==x){D.x=x;PTA.position.x=x;cables(x)}
  // en la ventana de la regla el disco está suelto, sobre la mesa despejada
  uPo.value=on?1:.0018+.0245*D.k;if(D.on!==on){D.on=on;for(const g of[POM,PTA,CA1.B.g,CA2.B.g,EST.g,MUE.g,EJE.g])g.visible=!on;if(!on){RGG.matrix.copy(MRG);RGG.matrix.decompose(RGG.position,RGG.quaternion,RGG.scale)}}if(on){RGG.position.set(AX-D.a+mm(S.x),TD+.00012,0);RGG.rotation.set(-Math.PI/2,0,0)}
  LED.set((D.arm?D.tt:S.t).toFixed(3));if(AUGON)augStep()}
-// lo que gira sobre su propio eje no cambia de sombra: con el eje en el centro, tampoco el disco
-const SIM=new Set();for(const b of[DB,LEN,PMB,EJE])b.g.traverse(o=>{if(o.isMesh)SIM.add(o)});
-function simil(){if(!LUZ.partes)return;for(const c of LUZ.partes.CAS)if(SIM.has(c.o))c.sim=D.e!==3&&(S.n===0||c.o.parent===PMB.g||c.o.parent===EJE.g)}
 const sig=()=>{mcSync();invalidate()};
-function applyState(){D.e=1;D.f=S.f*DEG;D.w=0;D.T=0;D.a=AH[S.n];D.al=D.k=D.b=0;D.x=null;D.q=null;D.arm=!S.t;D.n=0;D.tt=0;wSync();simil();invalidate()}
+function applyState(){D.e=1;D.f=S.f*DEG;D.w=0;D.T=0;D.a=AH[S.n];D.al=D.k=D.b=0;D.x=null;D.q=null;D.arm=!S.t;D.n=0;D.tt=0;wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={n:Math.round(f('n',0,4,0)),f:f('f',AMN,AMX,60),t:f('t',0,9.999,0),q:Math.round(f('q',0,4,0)),x:f('x',-15,40,0)}}
 
@@ -68,7 +65,7 @@ function verQ(i){if(i===S.q)return;S.q=i;const z=$('.dre .v2');if(z){z._z=1;z._p
 const DWN=V3(0,-1,0),ATR=V3(0,0,-1),mv=(q,cx,cy,sx)=>drawOrtho(q,V3(AX-D.a+mm(cx),TD,-mm(cy)),DWN,ATR,mm(sx),{near:.030,far:.030});
 var MED=ventana({title:'El disco, con la regla',cls:'dre',html:'<div class="zg"><div class="zi" role="img" aria-label="El disco visto desde arriba, con la regla sobre la línea de los agujeros"><div class="mk"></div><div class="mk m2"></div></div><figure class="nz"><figcaption class="cp"></figcaption><div class="vv"><div class="vnz v1" role="img" aria-label="El agujero del centro, ampliado, con la regla"></div><div class="vnz v2" role="img" aria-label="El agujero elegido o el borde del disco, ampliado, con la regla"></div></div></figure></div>',
  open(){if(D.e===3){D.a=AH[S.n];D.al=0;D.q=null}D.e=0;D.f=0;D.w=0;D.k=0;D.arm=false;wSync();LUZ.todo();V.home();SNM.golpe([[880,.05,.05],[2150,.03,.04]],{r:[2300,.8,.09,.02]});sig()},close(){D.e=0;D.f=S.f*DEG;D.k=0;wSync();LUZ.todo();sig()},resize(){V.clamp()},
- draw(br){AG.visible=false;SC.updateMatrixWorld(true);const g=V.geo(),mk=MED.el.querySelectorAll('.mk');mv(rectIn($('.dre .zi'),br),V.cx,V.cy,g.sx);
+ draw(br){BAKE.mueve();AG.visible=false;SC.updateMatrixWorld(true);const g=V.geo(),mk=MED.el.querySelectorAll('.mk');mv(rectIn($('.dre .zi'),br),V.cx,V.cy,g.sx);
   [['.v1',0],['.v2',xm(S.q)]].forEach(([k,x],i)=>{const el=$('.dre '+k),q=rectIn(el,br),z=el._z||1,sx=Math.max(24,17.5*q.w/Math.max(1,q.h)),sy=sx*q.h/q.w,cy=-3.7;mv(q,x+(el._px||0)*sx,cy-(el._py||0)*sy,sx/z);const [a,b]=V.px(x-sx/2,cy+sy/2);mk[i].style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sy*g.k).toFixed(1)+'px'});AG.visible=AUGON}});
 const V=visor($('.dre .zi'),{w:238,h:104,cx:93,cy:-6,lim:[-160,260,-160,160],zm:16,hit(m,tol){if(m[1]<2+tol&&m[1]>-29-tol&&m[0]>S.x-8-tol&&m[0]<S.x+208+tol){const o=S.x-m[0];return {cur:'ew-resize',move(q){setX(q[0]+o)}}}for(let i=0;i<5;i++)if(Math.abs(m[0]-xm(i))<5+tol&&Math.abs(m[1])<9+tol)return {cur:'pointer',tap(){verQ(i)}};return null}});
 for(const k of['.v1','.v2'])zoomable($('.dre '+k),invalidate);
@@ -92,6 +89,6 @@ mcSl(()=>MED.on?{l:()=>'Regla',n:'Posición de la regla',a:-15,b:40,s:.1,f:.1,g:
 mcActs([{go:true,h:()=>MED.on?IB+'<span>Volver</span>':IS+'<span>Soltar</span>',on:()=>MED.on?MED.hide():soltar()},{h:()=>'<span>Medir <i>T</i></span>',on:medT,off:()=>MED.on},{h:()=>'<span>Medir disco</span>',on:()=>MED.show(),off:()=>MED.on}]);
 /* ================= sonido del giro: el rodamiento, el roce del muelle y el aire que mueve el disco ================= */
 SNM.voz('giro',(c,s)=>{const N=SNM.ruido(c,s,[['bandpass',540,.9,.55],['bandpass',2350,1.3,.13],['lowpass',170,.5,.60]]),l=c.createOscillator(),lg=c.createGain();l.frequency.value=3;lg.gain.value=0;l.connect(lg);lg.connect(N.L[0].h.gain);l.start();return v=>{const t=c.currentTime;N.g.gain.setTargetAtTime(.130*Math.pow(v,1.35),t,.05);l.frequency.setTargetAtTime(2+9*v,t,.05);lg.gain.setTargetAtTime(.22*v,t,.05);N.L[0].b.frequency.setTargetAtTime(400+260*v,t,.06)}});SNM.ini();
-const API={LUZ,MOT,D,MED,V,HP,AH,RD,setF,setX,agujero,verQ,soltar,medT,lleva,wSync,LED,SNM,ISZ,applyState,DIS,ROT,POM,PTA,RGG,MUE,EST,CA1,CA2};
+const API={LUZ,D,MED,V,HP,AH,RD,setF,setX,agujero,verQ,soltar,medT,lleva,wSync,LED,SNM,ISZ,applyState,DIS,ROT,POM,PTA,RGG,MUE,EST,CA1,CA2};
 LNG.guias.push(()=>{for(const e of document.querySelectorAll('.mdat'))e.textContent=Math.round(HP.m*1000)});
 LNG.mas({'Teorema de Steiner':'Steiner’s theorem','ejes':'axes','Centro':'Centre','Borde':'Rim','Agujero':'Hole','Ampliar':'Zoom','Volver':'Back','Medir':'Measure','Soltar':'Release','Medir disco':'Measure disc','Regla':'Ruler','Contador':'Counter','El disco, con la regla':'The disc, with the ruler','El agujero del centro y el borde, ampliados':'The centre hole and the rim, enlarged'});for(let i=1;i<5;i++)LNG.mas({['El agujero del centro y el agujero '+i+', ampliados']:'The centre hole and hole '+i+', enlarged'});for(let i=AMN;i<=AMX;i++)LNG.mas({['Ángulo: '+i+'°']:'Angle: '+i+'°'});LNG.ini();

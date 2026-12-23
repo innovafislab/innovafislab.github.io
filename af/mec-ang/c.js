@@ -33,23 +33,23 @@ function wSync(){HILOS.pon();ROT.rotation.y=-(A0+D.th);DIS.p.position.y=-.0095*(
  const c=V3(XQ,0,ZP).addScaledVector(U,PO.v);W1.set(r*Math.sin(be),y1,-r*Math.cos(be));W2.set(c.x,yh+.0001,c.z);HL1.pon(W1,W2);PLE.set(-s);
  const px=c.x+U.x*PO.r,pz=c.z+U.z*PO.r,yp=yh-PO.r,L=.046+s+.0016*(D.vb||0)*Math.sin((D.vt||0)*70);PES.g.position.set(px,yp-L,pz);PES.g.rotation.y=-be+.4;HL2.pon(W1.set(px,yp-L-.0002,pz),W2.set(px,yp,pz));PES.set(S.n);
  const A=A0+S.f*DEG;if(D.fa!==A){D.fa=A;const p=pol(RH,A);PTA.position.set(p.x,YH,p.z);PTA.rotation.y=Math.PI-A;cables(A)}
- const run=D.e===1;CHR.set(chrTxt(run?D.ct:S.t));LED.set((run?D.cd||0:S.d).toFixed(3));if(AUGON)augStep();const h=D.th+S.f*7+S.n*31+D.yt*1e4+(D.pz||0);if(h!==D.lh){D.lh=h;LUZ.mueve()}}
+ const run=D.e===1;CHR.set(chrTxt(run?D.ct:S.t));LED.set((run?D.cd||0:S.d).toFixed(3));if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
-function setF(v){v=cl(v,FMN,FMX);if(v===S.f)return;S.f=v;sig();liveReq()}
+function setF(v){v=cl(v,FMN,FMX);if(v===S.f)return;S.f=v;sig()}
 function canal(i){if(MED.on){medC(i);return}if(i===S.g)return;S.g=i;if(D.th>1e-3||D.e)enrolla(0);D.mv=true;SNM.golpe([[520,.05,.05]],{r:[1500,1,.08,.05]});sig()}
-function setN(v){v=Math.round(cl(v,0,9));if(v===S.n)return;const m=v>S.n;S.n=v;if(D.e===1||D.e===3)enrolla(0);SNM.golpe([[3300,.05,.10],[5200,.035,.08],[7400,.02,.05]],{g:m?1:.7});sig();liveReq(60)}
+function setN(v){v=Math.round(cl(v,0,9));if(v===S.n)return;const m=v>S.n;S.n=v;if(D.e===1||D.e===3)enrolla(0);SNM.golpe([[3300,.05,.10],[5200,.035,.08],[7400,.02,.05]],{g:m?1:.7});sig()}
 function applyState(){D.e=0;D.th=0;D.T=0;D.w=0;D.pin=D.pz=0;D.rt=false;D.yt=GY[S.g];D.fa=null;wSync();calUb();invalidate()}
-function reinicio(){S=initState();applyState();BAKE.request();mcSync()}
+function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={g:Math.round(f('g',0,2,2)),n:Math.round(f('n',0,9,9)),f:f('f',FMN,FMX,90),t:f('t',0,99,0),d:f('d',0,9.99,0),q:f('q',30,112,104)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.08,.35],T:[.95,.42],P:[-.08,.35]};
 function layout(){}
-const KEYS={pf:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;let a=Math.atan2(p.z,p.x),f=S.f;return {move(){const q=planePt(n,h.point);if(!q)return;const b=Math.atan2(q.z,q.x),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f+=d/DEG;setF(f)},end(){BAKE.request()}}},dbl:()=>[pol(RH+.02,A0+S.f*DEG,YH-.01),.42,Math.PI/2-(A0+S.f*DEG)+Math.PI-.75,.25]},
+const KEYS={pf:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;let a=Math.atan2(p.z,p.x),f=S.f;return {move(){const q=planePt(n,h.point);if(!q)return;const b=Math.atan2(q.z,q.x),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f+=d/DEG;setF(f)},end(){}}},dbl:()=>[pol(RH+.02,A0+S.f*DEG,YH-.01),.42,Math.PI/2-(A0+S.f*DEG)+Math.PI-.75,.25]},
  pla:{tap(){},dbl:()=>[V3(0,YD,0),.46,-.12,.62]},eje:{dbl:()=>[V3(0,YD+.008,0),.24,-.12,.40]},dis:{tap:soltar,dbl:()=>[V3(XDS,YDS+.01,ZP),.30,-.30,.30]},pol:{dbl:()=>[V3(XQ+PO.v*Math.cos(BET(S.g)),YD-.03,ZP+PO.v*Math.sin(BET(S.g))),.30,-.35,.14]},pes:{tap(){setN(S.n<9?S.n+1:0)},dbl:()=>[PES.g.position.clone().add(V3(0,-.03,0)),.20,-.30,.20]},chr:{dbl:()=>[V3(.159,.01,.080),.24,0,.85]},cal:{tap(){MED.show()},dbl:false}};
-tag(PFB,'pf');tag(DB,'pla');tag(MSK,'pla');for(const h of HU)tag(h,'eje');tag(DIS.B,'dis');tag(DIS.P,'dis');tag(EMB.P,'dis');tag(PLE.B,'pol');tag(PLE.W,'pol');tag(PES.B,'pes');tag(PES.P,'pes');
+tag(PFB,'pf');tag(DB,'pla');tag(MSK,'pla');for(const h of HU)tag(h,'eje');tag(DIS.B,'dis');tag(DIS.P,'dis');tag(EMB.P,'dis');tag(PLE.B,'pol');tag(PLE.W,'pol');for(const b of[PES.B,...PES.P])tag(b,'pes');
 {const q=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.052,12,1).translate(0,-.022,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'pes',pick:true,noFit:true,noFis:true};PES.g.add(q)}
-const HLG={pf:[PFB],pes:[PES.B,PES.P],eje:HU};
+const HLG={pf:[PFB],pes:[PES.B,...PES.P],eje:HU};
 // la puerta da la vuelta por detrás del plato y las pesas bajan por delante de la mesa: el encuadre lo tiene en cuenta
 DESK.more=()=>{const o=[];for(let f=FMN;f<=FMX;f+=22){const a=A0+f*DEG;o.push(pol(RB+.018,a,YH+.086),pol(RB+.036,a,0))}const p=PES.g.position;o.push(V3(p.x,-.118,p.z));return o};
 
@@ -66,7 +66,7 @@ function medC(i){if(i===S.g)return;S.g=i;S.q=Math.min(112,DCM(i)+14);D.yt=GY[i];
 const DWN=V3(0,-1,0),ATR=V3(0,0,-1),mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),YD+GY[S.g],-mm(cy)),DWN,ATR,mm(sx),{near:.012,far:.05});
 var MED=ventana({title:'El diámetro del canal, con el calibre',cls:'cw',html:'<div class="zg"><div class="zi" role="img" aria-label="El calibre, con el canal entre sus patas"><div class="mk"></div></div><div class="zc"><figure class="nz"><figcaption>Detalle del nonio</figcaption><div class="vnz" role="img" aria-label="Detalle del nonio del calibre: la parte recuadrada en rojo, ampliada"></div></figure></div></div>',
  open(){if(D.th>1e-3||D.e){D.e=0;D.th=0;D.pin=D.pz=0;D.rt=false}D.yt=GY[S.g];S.q=Math.min(112,DCM(S.g)+14);calUb();wSync();V.home();sig()},close(){calUb();wSync()},resize(){V.clamp()},
- draw(br){AG.visible=false;CALU.uFr.value=1;HU.forEach((h,i)=>h.g.visible=i<=2-S.g);const hid=[HL1.m,HL2.m,PTA],vs=hid.map(o=>o.visible);hid.forEach(o=>o.visible=false);SC.updateMatrixWorld(true);const g=V.geo(),vz=$('.cw .vnz'),r=nzRect(vz.clientWidth||1,vz.clientHeight||1,S.q),X=-DCM(S.g)/2+r.x,Y=YJ+r.y;mv(rectIn($('.cw .zi'),br),V.cx,V.cy,g.sx);const q=rectIn(vz,br),z=vz._z||1;mv(q,X+(vz._px||0)*r.sx,Y-(vz._py||0)*r.sy,r.sx/z);const [a,b]=V.px(X-r.sx/2,Y+r.sy/2);$('.cw .mk').style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(r.sx*g.k).toFixed(1)+'px;height:'+(r.sy*g.k).toFixed(1)+'px';HU.forEach(h=>h.g.visible=true);hid.forEach((o,i)=>o.visible=vs[i]);CALU.uFr.value=0;AG.visible=AUGON;SC.updateMatrixWorld(true)}});
+ draw(br){BAKE.mueve();AG.visible=false;CALU.uFr.value=1;HU.forEach((h,i)=>h.g.visible=i<=2-S.g);const hid=[HL1.m,HL2.m,PTA],vs=hid.map(o=>o.visible);hid.forEach(o=>o.visible=false);SC.updateMatrixWorld(true);const g=V.geo(),vz=$('.cw .vnz'),r=nzRect(vz.clientWidth||1,vz.clientHeight||1,S.q),X=-DCM(S.g)/2+r.x,Y=YJ+r.y;mv(rectIn($('.cw .zi'),br),V.cx,V.cy,g.sx);const q=rectIn(vz,br),z=vz._z||1;mv(q,X+(vz._px||0)*r.sx,Y-(vz._py||0)*r.sy,r.sx/z);const [a,b]=V.px(X-r.sx/2,Y+r.sy/2);$('.cw .mk').style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(r.sx*g.k).toFixed(1)+'px;height:'+(r.sy*g.k).toFixed(1)+'px';HU.forEach(h=>h.g.visible=true);hid.forEach((o,i)=>o.visible=vs[i]);CALU.uFr.value=0;AG.visible=AUGON;SC.updateMatrixWorld(true)}});
 const V=visor($('.cw .zi'),{w:176,h:140,cx:24,cy:22,lim:[-80,190,-70,115],zm:14,hit(m,tol,t){const u=m[0]+DCM(S.g)/2,v=m[1]-YJ,s=S.q,b=(a,c,d,e)=>u>a-tol&&u<c+tol&&v>d-tol&&v<e+tol;if(b(s-1.7,s+40,-8,20)||b(s,s+13,-PATA,-8)||b(s-6,s,19,34)||t&&b(s-2,s+40,-PATA-5,34)){const o=s-m[0];return {cur:'ew-resize',move(q){setQ(q[0]+o)}}}return null}});
 zoomable($('.cw .vnz'),invalidate);
 
@@ -87,5 +87,5 @@ mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:28,b:112,s:.05,f:.0
 mcSl(()=>MED.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
 mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on:()=>MED.on?MED.hide():soltar()},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
 SNM.voz('aire',vozAire);SNM.pon('aire',1);SNM.ini();
-const API={LUZ,MOT,CAL_T,CRO,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
+const API={LUZ,CAL_T,CRO,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};
 LNG.mas({'Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','El diámetro del canal, con el calibre':'Diameter of the groove, with the caliper','(s)':'(s)'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();

@@ -4,11 +4,11 @@
 const HP=COD.q('mec-pohl','Y14Wpgi+jxlt5MMTO8ORjcZ9oz7ipMyTn0vPVwh74e/QnqMMaLNpqB2hvwKIwtZsHxEuCPdgxAyTqAlubGHxzsUMoqt2mi9S4JIHWFsfrpzMMt0RJfx0MJyygmx0OLiwqxXhVbE='),DV=7.2*DEG,YB=.0300,YA=.1720;
 const PEN=new THREE.Group();SC.add(PEN);const EJ=new THREE.Group();PEN.add(EJ);EJ.position.y=YA;
 /* ----- materiales ----- */
-const MH={ivo:mat('#d8d2bf',.40,.02,{grain:.000045,gs:.018,cloud:.22,scr:.30,dust:.05,id:'phi'}),
+const MH={ivo:mat('#cdc8b9',.44,.02,{grain:.000045,gs:.018,cloud:.22,scr:.30,dust:.05,id:'phi'}),
  neg:mat('#1c1e20',.44,.05,{grain:.00003,gs:.016,cloud:.24,scr:.32,wear:.30,wcol:'#5b5d60',dust:.05,id:'phn'}),
- cob:mat('#cf8355',.38,.50,{cloud:.42,scr:.42,dust:.04,id:'phc',frag:'{vec4 a=tri(vOP*3.1,normalize(vON)),b=tri(vOP*11.,normalize(vON));diffuseColor.rgb*=mix(vec3(.80,.74,.70),vec3(1.10,1.06,1.02),smoothstep(.25,.75,a.g*.65+b.r*.35));roughnessFactor=clamp(roughnessFactor*(.80+.45*a.b),.1,1.);}'}),
- bla:mat('#f3f1ea',.40,0,{cloud:.15,scr:.30,dust:.03,id:'phb'}),bob:mat('#b5642a',.30,.10,{uv:true,cloud:.3,scr:.2,id:'phw',frag:'{float s=fract(vOP.z*2600.),h=abs(s-.5)*2.;diffuseColor.rgb*=mix(1.18,.52,smoothstep(.55,1.,h));roughnessFactor*=mix(.8,1.3,h);}'}),bak:mat('#8a4a1f',.34,0,{grain:.00001,gs:.02,cloud:.35,scr:.3,id:'phk'}),
- azu:mat('#2b5f9e',.36,.25,{cloud:.2,scr:.35,id:'pha'}),mue:null};
+ cob:mat('#b27c5c',.42,.38,{cloud:.42,scr:.42,dust:.04,id:'phc',frag:'{vec4 a=tri(vOP*3.1,normalize(vON)),b=tri(vOP*11.,normalize(vON));diffuseColor.rgb*=mix(vec3(.80,.74,.70),vec3(1.10,1.06,1.02),smoothstep(.25,.75,a.g*.65+b.r*.35));roughnessFactor=clamp(roughnessFactor*(.80+.45*a.b),.1,1.);}'}),
+ bla:mat('#f3f1ea',.40,0,{cloud:.15,scr:.30,dust:.03,id:'phb'}),bob:mat('#a0663c',.30,.10,{uv:true,cloud:.3,scr:.2,id:'phw',frag:'{float s=fract(vOP.z*2600.),h=abs(s-.5)*2.;diffuseColor.rgb*=mix(1.18,.52,smoothstep(.55,1.,h));roughnessFactor*=mix(.8,1.3,h);}'}),bak:mat('#8a4a1f',.34,0,{grain:.00001,gs:.02,cloud:.35,scr:.3,id:'phk'}),
+ azu:mat('#3b5f86',.36,.25,{cloud:.2,scr:.35,id:'pha'}),mue:null};
 // el aro: pintura negra con la escala blanca; la escala se dibuja en el sombreador para que se lea con cualquier aumento
 MH.aro=mat('#1b1d20',.54,.04,{grain:.00003,gs:.014,cloud:.24,scr:.26,dust:.05,id:'phr',uniforms:uD,head:GLSL_NUM,frag:`if(vON.z>.7){vec2 p=(vOP.xy)*1000.;float r=length(p),px=max(length(fwidth(p))*.71,1e-4),d=atan(p.x,p.y)*57.29578,k=.01745329*r,u=d/7.2,I=0.;
  if(r<127.5&&abs(u)<20.6){float m=step(abs(u),20.05),f=clamp((1.44*k/px-1.6)/1.4,0.,1.);I=m*tick(d*k,1.44*k,.17,px)*clamp((r-111.7)/px+.5,0.,1.)*clamp((116.-r)/px+.5,0.,1.)*f;I=max(I,m*tick(d*k,7.2*k,.21,px)*clamp((r-111.7)/px+.5,0.,1.)*clamp((118.6-r)/px+.5,0.,1.));
@@ -23,7 +23,7 @@ function muelleP(par,o){const g=new THREE.Group();par.add(g);g.position.z=mm(o.z
  const P=[],Q=[],I=[],U=[],pt=s=>{const a=Math.PI/2-(1-s)*W0;return [Math.cos(a),Math.sin(a),ri+(ro-ri)*s]};
  for(const sd of[1,0]){const b=P.length/3;for(let i=0;i<=N;i++){const [c,z,r]=pt(i/N),k=r+(sd-.5)*2*e;for(const y of[-H/2,0,H/2]){P.push(c*k,z*k,y);const u=sd?1:-1;Q.push(c*u,z*u,0);U.push(i/N,sd)}}for(let i=0;i<N;i++)for(let j=0;j<2;j++){const a=b+3*i+j,d=a+1,c=a+3,f=c+1;if(sd)I.push(a,c,d,d,c,f);else I.push(a,d,c,d,f,c)}}
  for(const y of[H/2,-H/2]){const b=P.length/3;for(let i=0;i<=N;i++){const [c,z,r]=pt(i/N);for(const sd of[0,1]){const k=r+(sd-.5)*2*e;P.push(c*k,z*k,y);Q.push(0,0,Math.sign(y));U.push(i/N,sd)}}for(let i=0;i<N;i++){const a=b+2*i;if(y>0)I.push(a,a+1,a+2,a+1,a+3,a+2);else I.push(a,a+2,a+1,a+1,a+2,a+3)}}
- B.add(geo(P,Q,I,U),mt);B.done();for(const q of B.casters)q.userData.lod=[[0,q.geometry.index.count]];return {g,B,set(f,a){uFi.value=f-a;uAl.value=a}}}
+ B.add(geo(P,Q,I,U),mt);B.done();sinLod(B);return {g,B,set(f,a){uFi.value=f-a;uAl.value=a}}}
 // mando del motor: botón negro estriado con tapa plateada sobre un disco azul con su escala, de 0 a 10. set(v)
 function mandoP(par,M0,PB,i){const g0=new THREE.Group(),g=new THREE.Group();par.add(g0);g0.applyMatrix4(M0);g0.add(g);PB.add(lathe([[0,0],[.0230,0],[.0230,.0010],[0,.0010]],.0003,60,{cell:.008}),MH.azu,mul(M0,AZ));
  rotulo(PB,.0460,.0460,11,(x,w,h)=>{const c=w/2;x.strokeStyle=x.fillStyle='#eef1f4';x.textBaseline='middle';for(let k=0;k<=50;k++){const a=(-135+270*k/50)*DEG,s=Math.sin(a),q=-Math.cos(a),l=k%5?1.3:2.3;x.lineWidth=k%5?.2:.34;x.beginPath();x.moveTo(c+14.6*s,c+14.6*q);x.lineTo(c+(14.6+l)*s,c+(14.6+l)*q);x.stroke();if(k%5===0)txF(x,String(k/5),c+19.6*s,c+19.6*q,3.1)}txF(x,i?'APROXIMADO':'FINO',c,c+19.4,2.3,'center',700)},'phd'+i,mul(M0,MX(0,0,.00112)));
@@ -115,4 +115,4 @@ function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
  PQM.multiply(MX(0,0,0,0,0,Math.PI/2));
  const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g,{sim:true});LUZ.movil(FUE.kv.g,{sim:true});
+for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);
