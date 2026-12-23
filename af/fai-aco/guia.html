@@ -26,3 +26,33 @@
 <h2>Vista</h2>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. El altavoz quita o pone el sonido. El botón naranja enseña lo que no se ve: en azul, la fuerza con la que cada péndulo vuelve a su sitio por su propio peso; en naranja, la que le hace el otro péndulo a través del hilo, dibujada cuatro veces mayor. También señala la longitud <i>L</i>.</p>
 <p class="note">Gemelo de la práctica: la longitud de los péndulos y su acoplamiento dependen del código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<p class="codeg"></p>
+<h2>Aim</h2>
+<p>To measure the frequencies of the two normal modes of two equal pendulums joined by a thread with a weight, to see how the frequency of the antiphase mode changes with that weight, and to observe the beats.</p>
+<h2>Theory</h2>
+<p>A mass <i>M</i> hangs from the centre of the thread that joins the pendulums, and the thread forms a V. If the two pendulums are released on the same side, they move together and the V does not deform. This is the in-phase mode, and its angular frequency <i>ω</i><sub>1</sub> is almost that of a free pendulum of length <i>L</i>:</p>
+<div class="eq" data-tex="\omega_1\simeq\sqrt{\dfrac{g}{L}}" aria-label="omega sub one, almost equal to the square root of g over L"><i>ω</i><sub>1</sub> ≃ √(<i>g</i>/<i>L</i>)</div>
+<p>If they are released on opposite sides, the V opens and closes and the weight goes up and down: the thread acts as a spring between the two pendulums, which oscillate somewhat faster. This is the antiphase mode, with angular frequency <i>ω</i><sub>2</sub>:</p>
+<div class="eq" data-tex="\omega_2^2=\omega_1^2+c\,M" aria-label="omega sub two squared equals omega sub one squared plus c times M"><i>ω</i><sub>2</sub>² = <i>ω</i><sub>1</sub>² + <i>c M</i></div>
+<p>where <i>c</i> is a constant of the setup. If only one is released, the oscillation passes from one pendulum to the other and back: these are the beats. The time between two consecutive stops of the same pendulum is the beat period:</p>
+<div class="eq" data-tex="T_b=\dfrac{2\pi}{\omega_2-\omega_1}" aria-label="T sub b equals two pi over omega sub two minus omega sub one"><i>T</i><sub>b</sub> = 2π/(<i>ω</i><sub>2</sub> − <i>ω</i><sub>1</sub>)</div>
+<h2>What to do</h2>
+<p>The setup is ready. The length <i>L</i>, measured with a tape measure, is written on the panel. «In phase», «Antiphase» and «Only 1» pull the pendulums 2&nbsp;cm aside and release them at the same time; «Release» repeats it. The two insets show the weights from the front and close up.</p>
+<p><b>Part A: in-phase mode.</b> Press «In phase». The stopwatch starts by itself when the pendulums are released: count ten complete oscillations and press «Stop» at the end of the tenth. Take the measurement three times. With the mean, calculate <i>T</i><sub>1</sub>, <i>ω</i><sub>1</sub> and <i>ω</i><sub>1</sub>².</p>
+<p><b>Part B: antiphase mode.</b> Press «Antiphase» and measure the time of ten oscillations in the same way, three times with each mass: <i>M</i>&nbsp;=&nbsp;30, 40, 50 and 60&nbsp;g. The mass is changed with its slider, or by touching the slotted weights. <i>M</i> is the mass of the weight hanger, 10&nbsp;g, plus that of the weights it carries.</p>
+<p><b>Part C: beats.</b> With <i>M</i>&nbsp;=&nbsp;60&nbsp;g, press «Only 1». Here the stopwatch is worked by hand: press «Start» at a moment when pendulum 1 is at rest and «Stop» the next time it comes to rest. That time is <i>T</i><sub>b</sub>. Meanwhile, count the complete oscillations of pendulum 1, <i>N</i>. Do it three times.</p>
+<p>The stopwatch can also be started and stopped with the space bar or by touching it on the table. «Pause» stops the pendulums and the stopwatch at the same time.</p>
+<p><b>Result.</b> Plot <i>ω</i><sub>2</sub>² against <i>M</i> and fit the line <i>ω</i><sub>2</sub>²&nbsp;=&nbsp;<i>B&nbsp;M</i>&nbsp;+&nbsp;<i>A</i> by least squares, with its correlation coefficient <i>r</i>. From the fit, find <i>ω</i><sub>1</sub> and compare it with the one you measured in part A. Calculate as well the theoretical <i>T</i><sub>b</sub> for 60&nbsp;g, compare it with the measured one and check whether <i>T</i><sub>b</sub>/<i>N</i> lies between <i>T</i><sub>2</sub> and <i>T</i><sub>1</sub>.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>L</i> ± <i>ε</i> (m)</th></tr><tr><td>&nbsp;</td></tr></table>
+<table><tr><th><i>t</i><sub>10,1</sub> (s)</th><th><i>t</i><sub>10,2</sub> (s)</th><th><i>t</i><sub>10,3</sub> (s)</th><th><i>T</i><sub>1</sub> (s)</th><th><i>ω</i><sub>1</sub> (rad/s)</th><th><i>ω</i><sub>1</sub>² (s⁻²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>M</i> (g)</th><th><i>t</i><sub>10,1</sub> (s)</th><th><i>t</i><sub>10,2</sub> (s)</th><th><i>t</i><sub>10,3</sub> (s)</th><th><i>T</i><sub>2</sub> (s)</th><th><i>ω</i><sub>2</sub> (rad/s)</th><th><i>ω</i><sub>2</sub>² (s⁻²)</th></tr><tr><td>30</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>60</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>M</i> = 60 g</th><th>1st</th><th>2nd</th><th>3rd</th><th>Mean</th></tr><tr><td><i>T</i><sub>b</sub> (s)</td><td></td><td></td><td></td><td></td></tr><tr><td><i>N</i></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p class="datos"></p>
+<p>Times are read on the stopwatch, which shows hundredths of a second: the error of each reading is 0.01&nbsp;s. Stopping it by hand gives a larger one, which shows in how much the three measurements differ from each other. The errors of the means, of the calculated quantities and of the fits are worked out as explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument to see it close up. The loudspeaker turns the sound on or off. The orange button shows what cannot be seen: in blue, the force with which each pendulum returns to its place because of its own weight; in orange, the force the other pendulum exerts on it through the thread, drawn four times larger. It also marks the length <i>L</i>.</p>
+<p class="note">Twin of the experiment: the length of the pendulums and their coupling depend on the code · CC BY-NC-SA 4.0</p>
+</template>
