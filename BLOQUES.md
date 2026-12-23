@@ -6,6 +6,7 @@
 | Meteorología | Meteorología y Clima (`#meteo`) | `app-met-*`, `app-calorimetria.html`, `app-conveccion.html` | no usa el taller |
 | Termodinámica | Termodinámica y Física Estadística (`#termo`) | `app-tfe-*` | `af/tfe-*`, `af/common/tfe_*.js` |
 | Electromagnetismo | Electromagnetismo (`#electromagnetismo`) | `app-emo-*` | `af/emo-*`, `af/common/emo_*.js` |
+| Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 
 ## Bloques libres
 
@@ -18,7 +19,6 @@ El coordinador dice a cada puesto cuál le toca. Al empezar, se pasa su fila a l
 | Física Aplicada, IOI (`#faioi`) | `app-ioi-*` | `af/ioi-*`, `af/common/ioi_*.js` |
 | Laboratorio de Física (`#fisica`) | `app-fis-*` | `af/fis-*`, `af/common/fis_*.js` |
 | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
-| Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 
 Las simulaciones de FAI de Ingeniería Mecánica (`app-fai-*` y `online/`) no se tocan: están en uso. Los demás bloques no se tocan sin avisar antes al coordinador.
 
@@ -36,7 +36,7 @@ Termodinámica: equivalente mecánico del calor, capacidad calorífica de los ga
 
 Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita al publicarla.
 
-Termodinámica: equivalente mecánico del calor (desde el 23 dic 2026).
+Termodinámica, primer puesto: ha pasado a Física Cuántica (23 dic 2026). El equivalente mecánico del calor queda libre y a medias en `af/tfe-mec` (lo hecho y lo que falta, en su `NOTAS.md`); la de los gases, también libre.
 
 Termodinámica, segundo puesto (para no repetir, empieza por el final de la lista): expansión de Joule-Thomson y, después, capacidad calorífica de los metales (desde el 23 dic 2026). La de los gases, la que antes quede libre de las dos.
 
