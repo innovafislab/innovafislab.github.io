@@ -71,7 +71,7 @@ API(reduce) void reduce(U32 *p,int w,int h){
         *next++=(pack(k)&0x00ffffffu)|(((s+2)/4)<<24);
     }
 }
-enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM};
+enum {BRDF,PRINT,GLASS,ICE,FOAM,STREAM,DROP,RIPPLE,STEM,SHELL,BLOWN};
 enum {WRITE=1,TEST=2,ADD=4,REPEAT=8,ROUGH=16,REPEATT=32};
 typedef struct {
     V a,b,c,pos,na,nb,nc;
@@ -85,7 +85,7 @@ typedef struct {
     int w,h,x0,x1,y0,y1,spot,multi;
     float f,near,dark,power,dimming,edge,exposure,roomLight;
     V right,up,front,eye,key,bulb,paper,shine;
-    Img lab,flux,metal;
+    Img lab,flux,metal,under;
     U32 *rgba,*table;
     float *z;
 } Frame;
@@ -118,7 +118,7 @@ API(configure) void configure(float *m,U32 *rgba,U32 *table,float *z,int x0,int 
 // panorama de iluminación. La tabla y los instrumentos usan el mismo eje.
 static inline float bearing(float x,float z){
     float a=absf(x),b=absf(z),t=min(a,b)/max(1e-9f,max(a,b));
-    float q=t*(.125f+(.051f-.0074f*t)*(1-t));
+    float q=t*(.125f+(.03457351f+t*(.03228295f-.02223697f*t))*(1-t));
     if(a>b)q=.25f-q;
     if(z<0)q=.5f-q;
     return x<0?-q:q;
@@ -126,8 +126,9 @@ static inline float bearing(float x,float z){
 static inline V room(V ray){
     if(!f.lab.pix)return vec(166,187,209);
     float u=bearing(ray.x,-ray.z)+.5f;
-    float v=.5f-bearing(ray.y,__builtin_sqrtf(sq(ray.x)+sq(ray.z)));
-    return rgb(sample(f.lab,u*(f.lab.w-1),v*(f.lab.h-1)));
+    // La longitud recorre una vuelta y la latitud solo media vuelta.
+    float v=.5f-2*bearing(ray.y,__builtin_sqrtf(sq(ray.x)+sq(ray.z)));
+    return rgb(sample(f.lab,u*f.lab.w-.5f,v*f.lab.h-.5f));
 }
 // Proyectar una fuente extensa. Cada elemento de la silueta reparte
 // su sombra en función de su altura. Las sumas parciales en dos ejes
@@ -300,7 +301,7 @@ static V film(V n,V view,V p,float *alpha){
     float rim=sq(1-sat(angle));
     float s=max(h.x,max(h.y,h.z));
     float shine=smooth(.7f,2.4f,s);
-    if(mat.mode==GLASS||mat.mode==STEM){
+    if(mat.mode==GLASS||mat.mode==STEM||mat.mode==SHELL){
         float g=shine*(mat.side==1?.34f:.76f)*mat.extra[2];
         float k=rim*lerp(1,1-angle,sat(mat.extra[3]-2));
         *alpha=min(.96f,mat.extra[0]*(1.47f-.75f*angle)+k*mat.extra[1]*1.68f+g);
@@ -400,13 +401,27 @@ static inline void project(Vert *p){
     p->y=.5f*f.h+p->y*p->q;
     p->u*=p->q;p->v*=p->q;
 }
+// Calcular el acabado solo si un triángulo puede incidir en un píxel.
+// Los vértices aún sin iluminar guardan la posición mundial en el campo
+// del color. Tras el primer uso sus vecinos reutilizan el resultado.
+static inline void illuminate(Vert *r,int i,const float *normal,const U8 *ao){
+    V p=vec(r->r,r->g,r->b),view=unit(sub(f.eye,p));
+    V n=normal?unit(transform(mat.na,mat.nb,mat.nc,normal+3*i)):vec(0,1,0);
+    if(mat.side==1||(mat.side==2&&dot(n,view)<0))n=mul(n,-1);
+    V color;
+    r->a=mat.opacity;
+    if(mat.mode==SHELL||mat.mode==BLOWN)color=n;
+    else if(mat.mode==BRDF)color=coat(n,view,p,ao?ao[3*i]*.003921569f:1);
+    else color=film(n,view,p,&r->a);
+    r->r=color.x;r->g=color.y;r->b=color.z;
+}
 static void vertices(Vert *v,int count,const float *pos,const float *normal,const float *uv,const U8 *ao,const float *heat,int pass){
     V axis=vec(dot(mat.b,f.up),dot(mat.b,f.right),0);
     if(mat.mode==STREAM)axis=unit(axis);
     for(int i=0;i<count;i++){
         V p=add(mat.pos,transform(mat.a,mat.b,mat.c,pos+3*i));
         Vert *r=v+i;
-        if(pass){
+        if(pass==1){
             r->x=SIDE*.5f+(p.x-p.y*proj.x)*STEP;
             r->y=SIDE*.5f+(p.z-p.y*proj.z)*STEP;
             r->z=p.y;
@@ -432,13 +447,10 @@ static void vertices(Vert *v,int count,const float *pos,const float *normal,cons
         }else if(mat.mode==PRINT){
             if(ao){color=vec(0,0,0);alpha*=1-ao[i*3]*.003921569f;}
         }else{
-            V n=normal?unit(transform(mat.na,mat.nb,mat.nc,normal+3*i)):vec(0,1,0);
-            V view=unit(mul(rel,-1));
-            if(mat.side==1||(mat.side==2&&dot(n,view)<0))n=mul(n,-1);
-            if(mat.mode==BRDF)color=coat(n,view,p,ao?ao[3*i]*.003921569f:1);
-            else color=film(n,view,p,&alpha);
+            color=p;alpha=-1;
         }
         r->r=color.x;r->g=color.y;r->b=color.z;r->a=alpha;
+        if(pass!=3&&alpha<0)illuminate(r,i,normal,ao);
         if(r->z>=f.near)project(r);
         else r->q=0;
     }
@@ -469,6 +481,78 @@ static inline void cover(int i,V col,float alpha){
     else if(alpha>.998f)*d=pack(col);
     else *d=pack(mix(rgb(*d),col,alpha));
 }
+// Reflejo de las ventanas y de los paneles de luz en el vidrio soplado.
+// Resolverlo en el píxel evita las franjas triangulares en el balón y
+// permite distinguir el tubo fino incluso delante de un soporte oscuro.
+static inline V blown(int x,int y,V n,float *alpha){
+    n=unit(n);
+    V view=unit(basis(f.right,f.up,f.front,.5f*(f.w-1)-x,y-.5f*(f.h-1),-f.f));
+    float ndv=dot(n,view);
+    V r=madd(mul(view,-1),n,2*ndv);
+    float a=sat(absf(ndv)),b=1-a;
+    float k=b*b*lerp(1,b,sat(mat.extra[3]-2));
+    V hdr=mul(room(r),1.f/255.f);
+    V h=mix(prod(hdr,hdr),mul(f.paper,.54f/255.f),smooth(.08f,.42f,-r.y));
+    float env=smooth(.832f,1,hdr.y)*2.94f;
+    float z=max(.0001f,r.z);
+    float left=absf(r.x/z+.345f),right=absf(r.x/z-.53f);
+    float panel=(1-smooth(.071f,.152f,right))*(1-smooth(.45f,.69f,absf(r.y/z-.6f)));
+    float rim=(1-smooth(.075f,.125f,left))*(1-smooth(.25f,.59f,absf(r.y/z-.63f)));
+    float X=max(.001f,absf(r.x)),az=r.z/X;
+    float stripe=(1-smooth(.32f,.52f,absf(az-.14f)))*(1-smooth(.51f,.82f,absf(r.y/X-.34f)));
+    float seam=smooth(.014f,.043f,absf(fract(3*az+.16f)-.5f));
+    float side=stripe*seam*(r.x<0?1.27f:.79f);
+    V mid=add(madd(h,vec(.95f,.99f,1),env+side),vec(.08f,.096f,.11f));
+    h=madd(mid,vec(1,.981f,.92f),panel*2.88f+rim*1.6f);
+    float g=smooth(.57f,3.54f,max(h.x,max(h.y,h.z)))*(mat.side==1?.293f:.78f)*mat.extra[2];
+    *alpha=min(.96f,mat.extra[0]*(.72f+.75f*b)+k*mat.extra[1]*1.78f+g);
+    V edge=mul(mat.base,.24f+.4f*smooth(0,.22f,a));
+    V c=mix(mix(mat.base,madd(mul(mat.base,.31f),h,.56f),.37f),edge,smooth(.04f,.77f,k));
+    return mul(mix(c,vec(sat(h.x),sat(h.y),sat(h.z)),sat(1.65f*g)),255);
+}
+// Envolvente hueca del oscilador. Mismos cuatro pasos aire / vidrio que
+// en vidrieria.js. El tubo interior se compone después de desviar el fondo.
+static inline V hollow(int x,int y,float w,V film,float *alpha){
+    float nx=(x+.5f-.5f*f.w)/f.f,ny=(.5f*f.h-y-.5f)/f.f;
+    V ray=basis(f.right,f.up,f.front,nx,ny,1);
+    float h=mat.uv[3],radius=mat.uv[1],k=mat.uv[2];
+    V center=madd(mat.pos,mat.b,mat.uv[0]);
+    V P=mul(madd(sub(f.eye,center),ray,1/w),1/radius);
+    V I=unit(ray);
+    float radial=1,valid=1,n2=2.169729f;
+    if(h>0){
+        radial=dot(I,I)-sq(I.y);
+        valid=(1-smooth(.88f,1.046f,absf(P.y)*radius/h))*smooth(.02f,.19f,radial);
+        n2=(n2-I.y*I.y)/max(.0001f,radial);
+        radial=__builtin_sqrtf(max(.000001f,radial));
+        I=vec(I.x/radial,0,I.z/radial);P.y=0;
+    }
+    valid*=1-smooth(.005f,.051f,absf(norm(P)-1));
+    float a=dot(I,P);
+    V T=madd(P,I,-a);
+    float b=norm(T);
+    if(valid<=0||b>=k+.029f)return film;
+    float b0=min(b,k),B=sq(b0),q=B/n2;
+    float s1=(1/k-k)*b0/(__builtin_sqrtf(max(0,1-B))+__builtin_sqrtf(max(0,k*k-B)));
+    float s2=(1/k-k)*__builtin_sqrtf(q)/(__builtin_sqrtf(1-q)+__builtin_sqrtf(k*k-q));
+    float sf=s1*__builtin_sqrtf(1-sq(s2))-s2*__builtin_sqrtf(1-sq(s1));
+    float ca=1-2*sq(sf),sa=2*sf*__builtin_sqrtf(1-sq(sf));
+    const float L=1.42f;
+    float shift=(b0*(1-ca)+L*sa)/ca;
+    V dev=mul(T,valid*(1-smooth(k-.016f,k+.002f,b))*shift*radius/max(.0001f,b));
+    float dz=dot(f.front,dev);
+    float z=1/w+(L-a)*radius/(max(.05f,radial)*norm(ray))+dz;
+    float gain=f.f/max(.001f,z);
+    float dx=gain*(dot(f.right,dev)-nx*dz),dy=gain*(ny*dz-dot(f.up,dev));
+    float border=min(min(x+.5f,f.w-x-.5f)/(absf(dx)+2),min(y+.5f,f.h-y-.5f)/(absf(dy)+2));
+    V behind=rgb(sample(f.under,x+dx*sat(border),y+dy*sat(border)));
+    float gleam=smooth(k-.052f,k,b)*(1-smooth(k,k+.029f,b))*valid;
+    V tint=mix(mul(mat.base,.42f*255),film,.62f);
+    behind=mix(behind,tint,.56f*gleam);
+    float blend=*alpha;*alpha=1;
+    return mix(behind,film,blend);
+}
+
 // Rayo que atraviesa la varilla en la versión sin WebGL. Se mide en mm
 // desde el eje del termómetro. Reutiliza el sombreado de la cara de vidrio.
 static inline V capillary(int x,int y,float w,V film,float *alpha){
@@ -611,6 +695,10 @@ static void triangle(Vert a,Vert b,Vert c){
                 alpha*=t[3]*absf(slope)*(1-smooth(17,25,r));
                 if(slope<0)col=vec(15,57,79);
             }else if(mat.mode==STEM)col=capillary(x,y,w,col,&alpha);
+            else if(mat.mode==SHELL||mat.mode==BLOWN){
+                col=blown(x,y,col,&alpha);
+                if(mat.mode==SHELL)col=hollow(x,y,w,col,&alpha);
+            }
             else if(flags&ROUGH)col=mul(col,1+.054f*noise(x,y));
             if(alpha<mat.alphaTest||alpha<.001f)continue;
             if(!multi){
@@ -668,16 +756,36 @@ static inline int indexOf(const void *idx,int bytes,int i){
     if(bytes==4)return (int)((const U32 *)idx)[i];
     return ((const U8 *)idx)[i];
 }
+static inline int samples(const Vert *a,const Vert *b,const Vert *c){
+    if(!(a->q&&b->q&&c->q))return a->q||b->q||c->q;
+    float det=(b->x-a->x)*(c->y-a->y)-(b->y-a->y)*(c->x-a->x);
+    if((!mat.side&&det>=0)||(mat.side==1&&det<=0)||absf(det)<1.e-7f)return 0;
+    float band=f.multi?.375f:0;
+    float x0=max(f.x0+.5f,min(a->x,min(b->x,c->x))-band);
+    float x1=min(f.x1-.5f,max(a->x,max(b->x,c->x))+band);
+    if(__builtin_ceilf(x0-.5f)>x1-.5f)return 0;
+    float y0=max(f.y0+.5f,min(a->y,min(b->y,c->y))-band);
+    float y1=min(f.y1-.5f,max(a->y,max(b->y,c->y))+band);
+    return __builtin_ceilf(y0-.5f)<=y1-.5f;
+}
 // Para cada lote se reutiliza el bloque de vértices transformados.
 API(mesh) void mesh(int pass,float *m,Vert *v,int count,int start,int end,
     float *pos,float *normal,float *uv,U8 *ao,float *heat,void *index,int bytes,
     U32 *pix,int w,int h,int levels){
     surface(m,pix,w,h,levels);
     // 0 = escena, 1 = silueta, 2 = misma proyección de la escena.
+    // 3 = iluminación a demanda, en los lotes grandes sin caché de vista.
+    if(pass==3&&(count<86||mat.mode==STREAM||mat.mode==PRINT||mat.mode==RIPPLE))pass=0;
     if(pass!=2)vertices(v,count,pos,normal,uv,ao,heat,pass);
     for(int i=start;i+2<end;i+=3){
         int a=indexOf(index,bytes,i),b=indexOf(index,bytes,i+1),c=indexOf(index,bytes,i+2);
         if((U32)a>=(U32)count||(U32)b>=(U32)count||(U32)c>=(U32)count)continue;
+        if(pass==3){
+            if(!samples(v+a,v+b,v+c))continue;
+            if(v[a].a<0)illuminate(v+a,a,normal,ao);
+            if(v[b].a<0)illuminate(v+b,b,normal,ao);
+            if(v[c].a<0)illuminate(v+c,c,normal,ao);
+        }
         if(pass==1)silhouette(v[a],v[b],v[c]);
         else if(v[a].q&&v[b].q&&v[c].q)triangle(v[a],v[b],v[c]);
         else clipped(v[a],v[b],v[c]);
@@ -720,5 +828,15 @@ API(finish) void finish(U32 *out){
             if(v*a<440&&v*b<440)continue;
             out[i]=bilinear(c,bilinear(t[dx],t[dy],128),78);
         }
+    }
+}
+// Se reutiliza el búfer de salida para el fondo de los frascos. El resto
+// de las prácticas no necesita copiarlo ni reservar otra imagen.
+API(snapshot) void snapshot(U32 *out){
+    f.under=(Img){out,f.w,f.h};
+    if(f.multi)finish(out);
+    else for(int y=f.y0;y<f.y1;y++){
+        int i=y*f.w+f.x0;
+        __builtin_memcpy(out+i,f.rgba+i,(f.x1-f.x0)*4);
     }
 }

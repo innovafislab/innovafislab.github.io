@@ -346,8 +346,8 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p class="note"><a target="_blank" rel="noopener" href="https://phywe-itemservice.s3.eu-central-1.amazonaws.com/sites/DMS-Phywe/PROD/de-DE/item/phy_operatingmanuals/04/04368-00/0436800E.PDF" data-en="Gas oscillator · PHYWE 04368.00">Oscilador de gas · PHYWE 04368.00</a><br>INNOVA-FIS-LAB · Universidad Rey Juan Carlos<br><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres reiniciar el montaje y borrar las series anotadas?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
-<script src="lib/meteo/estudio.js?v=6"></script>
-<script src="lib/meteo/vidrieria.js"></script>
+<script src="lib/meteo/estudio.js?v=7"></script>
+<script src="lib/meteo/vidrieria.js?v=2"></script>
 <script src="lib/meteo/calibre.js"></script>
 <script>
 if(flEnglish){
@@ -393,7 +393,7 @@ R3.shadowMap.enabled=true;
 R3.shadowMap.type=THREE.PCFSoftShadowMap;
 R3.shadowMap.autoUpdate=false;
 }else{
- await cargar('lib/meteo/oscilador2d.js');
+ await cargar('lib/meteo/oscilador2d.js?v=2');
  box.setAttribute('aria-label',flText('Vista fija del montaje con cilindro, contador y cronómetro en movimiento','Fixed view with moving cylinder, counter and stopwatch'));
  document.body.classList.add('still');
 }
@@ -609,7 +609,10 @@ const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase(),L
 if(LABN[LABQ]){document.body.dataset.lab=LABQ;const bk=document.querySelector('header a.back');if(bk){bk.href='laboratorios.html#'+LABQ;bk.setAttribute('aria-label',flText('Volver al Laboratorio de '+LABN[LABQ],LABQ==='termo'?'Back to Thermodynamics':'Back to Meteorology and Climate'))}}
 // Ejes de la escena: x hacia la derecha, y hacia arriba, z hacia quien mira. Todo está hecho a 1,25 veces su tamaño real, como en los demás montajes.
 const KS=1.25,mm=v=>v*KS/1000; // de milímetros reales a metros de la escena
-const glassMat=mesa.glass,glassObj=(geo,o)=>mesa.wall(null,geo,o);
+const glassMat=mesa.glass,glassObj=(geo,o={})=>{
+ const g=mesa.wall(null,geo,o);
+ return o.shell||o.blown?MeteoGlass.polish(g):g
+};
 const duoMM=([r,y])=>[mm(r),mm(y)];
 const lathe=(P,n=56)=>new THREE.LatheGeometry(P.map(([r,y])=>new THREE.Vector2(r,y)),n);
 const pathTube=(P,r,n=40,rs=14)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,false,'centripetal'),n,r,rs,false);
@@ -653,7 +656,7 @@ function makeBottle(){
  wall([[0,1.9],[29,1.4],[44,.2],[47,0],[50,.85],[52,3],[53.5,8],[53.5,126],
   [53.05,130],[51.8,133],[49.9,136],[22.7,161.4],[19.9,164.5],[18.45,168],
   [18.1,172],[18.1,194],[18.45,195],[20.6,196.1],[20.8,198.8],[20.1,200],[14.5,200]],
-  12,78,{a0:.04,a1:.64,ro:8,wallMM:KS*2.6});
+  12,78,{a0:.036,a1:.61,ro:8,color:0xb5c6c7,shell:MeteoGlass.shell(THREE,mm(67),R,mm(2.6),mm(59))});
  wall([[0,5.1],[29,4.7],[44,3.8],[47,4],[49,5.1],[50.1,7],[50.9,11],[50.9,126],
   [50.5,129],[49.4,131.6],[48,134],[20.5,159.6],[17.7,163],[16,166.4],[15.4,169],
   [14.3,172],[13.2,174],[14.5,200]],9.55,78,{a0:.014,a1:.22,ro:3,spec:.38});
@@ -730,33 +733,50 @@ function makeDryer(){const g=new THREE.Group(),r=mm(9.5),L=mm(112),e=mm(22),P=[[
 // Matraz de fondo plano con una boca lateral inclinada, por la que entra el tubo de alimentación, y tubo de precisión vertical unido por un esmerilado.
 // Geometría en milímetros. El sistema se afora hasta la ranura, con el tubo
 // de admisión montado. El frasco amortiguador queda fuera del volumen V.
-const OG={R:mm(66.457),rb:mm(30),rn:mm(18),yNeck:mm(172),ri:mm(6),ro:mm(7.8),yVent:mm(276),up:mm(89),down:mm(78),rBody:mm(5.95),LBody:mm(30),rings:[-30,-20,20,30].map(mm),yBeam:mm(276+55),xRod:mm(136)};
+const OG={R:mm(66.47886),rb:mm(30),rn:mm(18),yNeck:mm(172),ri:mm(6),ro:mm(7.8),yVent:mm(276),up:mm(89),down:mm(78),rBody:mm(5.95),LBody:mm(30),rings:[-30,-20,20,30].map(mm),yBeam:mm(276+55),xRod:mm(136)};
 function makeOscillator(){
  const g=new THREE.Group(),{R,rb,rn,yNeck,ri,ro,yVent,up,down,rBody,LBody}=OG;
  const yc=OG.yc=Math.sqrt(R*R-rb*rb),y0=yVent-down,y1=yVent+up;
- const globe=(a,b,c,detail)=>{
-  const P=[],f0=Math.asin(b/a),f1=Math.PI-Math.asin(c/a);
-  for(let i=0;i<=detail;i++){
-   const f=f0+(f1-f0)*i/detail;
-   P.push([a*Math.sin(f),yc-a*Math.cos(f)])
-  }return P
- };
- const outside=globe(R,rb,rn+mm(5),36),yj=outside[outside.length-1][1];
- const outsideWall=[[0,mm(1.7)],[mm(18),mm(1.28)],[mm(26),mm(.38)],...outside,
-  [rn+mm(1.6),yj+mm(5)],[rn,yj+mm(11)],[rn,yNeck-mm(9)],
+ // Arcos tangentes en el apoyo, el balón y el hombro. Las paredes
+ // interior y exterior tienen centros comunes y espesor normal de 2,2 mm.
+ const heel=mm(4.5),toe=Math.sqrt((R-heel)**2-(yc-heel)**2);
+ const fillet=mm(8),xc=rn+fillet,yj=yc+Math.sqrt((R+fillet)**2-xc*xc);
+ const f0=Math.asin(toe/(R-heel)),f1=Math.PI-Math.asin(xc/(R+fillet));
+ function globe(t){
+  const P=[];
+  const point=(x,y,r,a)=>{
+   const nx=Math.sin(a),ny=-Math.cos(a);
+   P.push([x+r*nx,y+r*ny,nx,ny])
+  };
+  for(let i=0;i<=6;i++)point(toe,heel,heel-t,f0*i/6);
+  for(let i=1;i<=38;i++)point(0,yc,R-t,f0+(f1-f0)*i/38);
+  for(let i=1;i<=10;i++)point(xc,yj,-(fillet+t),f1+(Math.PI/2-f1)*i/10);
+  return P
+ }
+ const outsideWall=[[0,mm(1.7)],[mm(18),mm(1.28)],[mm(26),mm(.38)],...globe(0),
+  [rn,yNeck-mm(9)],
   [rn+mm(1),yNeck-mm(4)],[rn+mm(2.1),yNeck-mm(2)],[rn+mm(2.1),yNeck-mm(.7)],
   [rn+mm(1.4),yNeck],[mm(14.5),yNeck]];
- const inside=globe(R-mm(2.2),rb,rn+mm(4),36),zi=inside[inside.length-1][1];
- const insideWall=[[0,mm(3.55)],[mm(19),mm(3.55)],[mm(27),mm(2.8)],...inside,
-  [rn-mm(.45),zi+mm(6)],[rn-mm(2.2),zi+mm(13)],[rn-mm(2.2),yNeck-mm(36)],
-  [mm(12.9),yNeck-mm(32)]];
+ const insideWall=[[0,mm(3.55)],[mm(19),mm(3.55)],[mm(26),mm(2.69)],...globe(mm(2.2)),
+  [rn-mm(2.2),yNeck-mm(36)],[mm(12.9),yNeck-mm(32)]];
  // La admisión atraviesa la pared del matraz por una tubuladura GL 18.
  // Su borde inferior queda 5 mm por encima del fondo, según 04368.00.
  const an=60*Math.PI/180,d=V3(-Math.cos(an),Math.sin(an),0),pin=V3(mm(2.4),mm(10.35),0);
  const at=t=>pin.clone().addScaledVector(d,mm(t)),q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d);
  const bulb=(P,r,L,o)=>g.add(glassObj(MeteoGlass.vessel(THREE,P,80,pin,d,mm(r),mm(L)),o));
- bulb(outsideWall,9,133,{a0:.04,a1:.64,ro:8,wallMM:KS*2.2});
+ bulb(outsideWall,9,133,{a0:.036,a1:.61,ro:8,color:0xb5c6c7,shell:MeteoGlass.shell(THREE,yc,R,mm(2.2))});
  bulb(insideWall,6.6,133,{a0:.016,a1:.17,ro:3,spec:.38});
+ // Esmalte blanco sobre la esfera. La inscripción es de la junta,
+ // el volumen útil se determina con el tubo y la admisión montados.
+ const stamp=canvasTex(320,192,(c,w,h)=>{
+  c.clearRect(0,0,w,h);c.fillStyle=c.strokeStyle='#fffef4';c.lineWidth=5;
+  c.strokeRect(29,25,262,77);c.font='bold 54px '+FONT;c.textAlign='center';
+  c.fillText('BORO 3.3',160,83);c.font='bold 43px '+FONT;
+  c.fillText('NS 29/32',160,164);
+ });
+ const mark=new THREE.Mesh(new THREE.SphereGeometry(R,18,8,Math.PI*.5-.093,.398,.955,.212),
+  new THREE.MeshBasicMaterial({map:stamp,transparent:true,opacity:.73,depthWrite:false,toneMapped:false}));
+ mark.position.y=yc;mark.renderOrder=11;mark.userData.noFit=true;g.add(mark);
  function inline(P,mat){
   const m=mat.isMaterial?turned(P,mat,48):glassObj(lathe(P,40),mat);
   m.position.copy(pin);m.quaternion.copy(q);g.add(m);return m
@@ -776,7 +796,7 @@ function makeOscillator(){
  inline([[2.45,.3],[2.65,0],[3.38,0],[3.6,.33],[3.6,tE-18],
   [4.1,tE-17.5],[4.1,tE-15.6],[3.6,tE-15],[3.6,tE-13],
   [4.35,tE-12],[3.6,tE-9],[3.6,tE-7],[4.35,tE-6],[3.6,tE-.3],[3.28,tE],[2.58,tE],[2.45,tE-.23],[2.45,.3]].map(duoMM),
-  {a0:.068,a1:.49,ro:4,color:0x9eb7b4});
+  {a0:.086,a1:.57,ro:4,color:0xbfc6bf,spec:1.26,blown:true});
  g.userData.inP=at(tE);g.userData.inD=d.clone();
  // Juntas esmeriladas NS 29/32. Diámetros de 25,8 y 29 mm, con conicidad 1:10.
  const jointMat=new THREE.MeshStandardMaterial({color:new THREE.Color(0xecefe6).convertSRGBToLinear(),roughness:.89,transparent:true,opacity:.64,depthWrite:false,side:THREE.DoubleSide});
@@ -819,7 +839,7 @@ function makeOscillator(){
  const bm=turned([[0,0],[rBody-mm(.22),0],[rBody-mm(.055),mm(.06)],[rBody,mm(.24)],
   [rBody,LBody-mm(.24)],[rBody-mm(.055),LBody-mm(.06)],[rBody-mm(.22),LBody],[0,LBody]],bodyRed,96);
  body.add(bm);g.add(body);g.userData.body=body;
- mesa.base(g,0,0,rb);mesa.foot(g,0,0,R*3,R*3,.20);return g}
+ mesa.base(g,0,0,toe);mesa.foot(g,0,0,R*3,R*3,.20);return g}
 
 /* ================= soporte: pie, varilla, nueces y pinza ================= */
 // Nuez prismática para barras de hasta 13 mm. Dos alojamientos ortogonales
@@ -1190,7 +1210,7 @@ let TALL=TALL0();
 // T: en profundidad, para el móvil en vertical.
 const LX=.25,LZ=0,Q=Math.PI/2,ROW={pump:[LX-.287,LZ-.20,0],bot:[LX-.635,LZ-.20,-Q,-Q],val:[LX-.536,LZ,0],dry:[LX-.3595,LZ,0],osc:[LX,LZ]},
  LAYS={S:Object.assign({sup:[LX+.266,LZ+.124,0],sw:[LX-.06,LZ+.24,-.1],bar:[LX-.66,LZ+.17,.1]},ROW),
-       W:Object.assign({sup:[LX+.295,LZ+.086,0],sw:[LX+.02,LZ+.155,-.1],bar:[LX-.86,LZ-.10,.25]},ROW),
+       W:Object.assign({sup:[LX+.295,LZ+.086,0],sw:[LX-.03,LZ+.203,-.1],bar:[LX-.86,LZ-.10,.25]},ROW),
        T:{pump:[.128,-.60,0],bot:[-.22,-.60,-Q,-Q],val:[-.22,-.329337,-Q],dry:[-.22,-.152837,-Q],osc:[.042,.125],sup:[.277,.396,0],sw:[.035,.432,-.2],bar:[-.197,.37,.15]}};
 let LK=TALL?'T':'S',LAY=LAYS[LK];
 function put(o,A){o.position.set(A[0],0,A[1]);o.rotation.y=A[2]||0}
