@@ -1002,7 +1002,7 @@
   ]
  },
  "cua-hid": {
-  "file": "_cua-hid.html",
+  "file": "app-cua-hidrogeno.html",
   "h4": "Series espectrales del hidrógeno",
   "name": "cua-hidrogeno",
   "lab": "cuantica",
