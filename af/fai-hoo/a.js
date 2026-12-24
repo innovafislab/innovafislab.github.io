@@ -4,8 +4,8 @@ const HP=COD.ini('hooke');
 // El aparato es el del Laboratorio de Física (af/common/fis_tub.js). Los muelles de los códigos de FAI son más blandos que los de allí y se alargan hasta 20 cm, así que el tubo y su escala van 8 cm más largos
 Object.assign(HT,{s:.2000,yb:.3565,g:.37035});
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
-// Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
-const HA=.6640,YRT=.7220,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();
+// Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto; con el muelle más blando y todas las pesas, el portapesas se queda a más de un centímetro de la mesa
+const HA=.6840,YRT=.7410,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();
 /* ================= los dos tubos: el del muelle rojo, blando, y el del azul, duro ================= */
 const TUB=['rojo','azul'].map(col=>tuboH(SC,{col,ga:AB+Math.PI/2}));
 /* ================= portapesas, cinco pesas de 10 g y cinco de 20 g ================= */
