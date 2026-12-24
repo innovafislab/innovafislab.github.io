@@ -2,6 +2,8 @@
 // Los valores salen del código de FAI: kr y kb, constantes de los muelles rojo y azul (N/m); m0r y m0b, la masa que oscila con cada uno además de la colgada; mp, el portapesas; wr y wb, las cinco pesas de 10 g y las cinco de 20 g (kg).
 // Los muelles son los del laboratorio, de 10 y de 20 N/m (lo pidió el profesor el 24 dic 2026). La versión con código (app-fai-hooke-exp.html) los lleva 2,5 veces más blandos: con un código, aquí cada constante es la de allí por 2,5, y lo demás, igual. Sin código, 10 y 20 justos
 const HP=COD.ini('hooke');if(COD.c){HP.kr*=2.5;HP.kb*=2.5}else{HP.kr=10;HP.kb=20}
+// las varillas, de acero satinado, como en las fotos: más oscuras que un cromado, se distinguen bien de la pared
+MP.cro.color.copy(lin('#a0a1a3'));MP.cro.roughness=.20;MF.cnq.color.multiplyScalar(.80);
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
 // Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
 const HA=.5320,YRT=.5960,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();

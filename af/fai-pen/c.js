@@ -63,21 +63,19 @@ function lista(){const e=LNG.en();if(LST._t===D.T&&LST._e===e)return;LST._t=D.T;
 PIN.el.append(fig('La puerta, de cerca',RZ1,'f1'),fig('Contador (s)',LED.dom(),'f2'),fig('Periodos <i>T</i> (s)',LST,'f3'));
 
 /* ================= vista añadida: el ángulo y las fuerzas, que en el laboratorio no se ven ================= */
-// Con la esfera sujeta, la figura de la ficha: la vertical, la separación x y el ángulo θ0. Al oscilar, las fuerzas: negra, el peso de la esfera; naranja, la tensión del hilo, m(g cos θ + ℓω²)
+// Con la esfera sujeta, la figura de la ficha: la vertical, la separación x y el ángulo θ0. Al oscilar, las fuerzas: roja, el peso de la esfera; naranja, la tensión del hilo, m(g cos θ + ℓω²)
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);RF.hide.push(AG,HAZ);
-const mAG=(c,o=1)=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true,opacity:o}),G_FC=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),G_FP=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),mBL=mAG('#ffffff');
-const mkA=c=>{const mt=mAG(c),g=new THREE.Group(),a=capa(g,G_FC,mt,12),b=capa(g,G_FP,mt,12),e=capa(g,G_FC,mBL,11),f=capa(g,G_FP,mBL,11);AG.add(g);return {g,a,b,e,f}},A_W=mkA('#1c2733'),A_T=mkA('#f0781c');
-const setArr=(o,p,d,r,hm,w=.0008)=>{const l=d.length();o.g.visible=l>.0015;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3);o.e.scale.set(r+w,l-h,r+w);o.f.position.y=l-h-w;o.f.scale.set(r*3+w*1.6,h+w*3.4,r*3+w*1.6)}; // con un filo blanco, para que se distinga también sobre lo negro
+const mAG=(c,o=1)=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true,opacity:o}),G_FC=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),A_W=flecha(AG,'peso'),A_T=flecha(AG,'hilo'); // flecha: fis_real.js
 // la vertical, el arco del ángulo, la separación (una flecha con dos puntas) y sus letras
-const GEOM=(()=>{const g=new THREE.Group(),m=mAG('#1c2733'),RA=.150,v=[mAG('#1c2733',.75)].map(t=>capa(g,G_FC,t,12))[0],X=[mkA('#1c2733'),mkA('#1c2733')];AG.add(g);for(const x of X){AG.remove(x.g);g.add(x.g)}
+const GEOM=(()=>{const g=new THREE.Group(),m=mAG('#1c2733'),RA=.150,v=[mAG('#1c2733',.75)].map(t=>capa(g,G_FC,t,12))[0],X=[0,1].map(()=>{const f=flecha(g,'#1c2733');f.children[0].material.uniforms.y0.value=1;return f});AG.add(g);
  const N=28,K=6,P=new Float32Array((N+1)*K*3),I=[];for(let i=0;i<N;i++)for(let j=0;j<K;j++){const a=i*K+j,b=i*K+(j+1)%K,c=a+K,d=b+K;I.push(a,c,b,b,c,d)}const ga=new THREE.BufferGeometry();ga.setAttribute('position',new THREE.BufferAttribute(P,3));ga.setIndex(I);const ar=capa(g,ga,m,12);
  const letra=(t,sub)=>{const k=canvasTex(256,256,()=>{}),f=()=>{const x=k.image.getContext('2d');x.clearRect(0,0,256,256);x.textBaseline='alphabetic';x.lineJoin='round';x.strokeStyle='rgba(255,255,255,.95)';x.fillStyle='#1c2733';const L=[[t,'italic 400 176px "KaTeX_Math",Georgia,serif',sub?40:128-44,178,24]];if(sub)L.push([sub,'400 104px "KaTeX_Main",Georgia,serif',134,204,20]);for(const [s,o,a,b,w] of L){x.font=o;x.lineWidth=w;x.strokeText(s,a,b)}for(const [s,o,a,b] of L){x.font=o;x.fillText(s,a,b)}k.needsUpdate=true};f();FONTS.push(f);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:k,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));s.renderOrder=13;s.raycast=()=>{};g.add(s);return s},lx=letra('x'),lt=letra('θ','0');
  return {g,pon(L,th){const x=L*Math.sin(th),y=PY-L*Math.cos(th),r=.0011;v.position.set(0,PY-L-.045,0);v.scale.set(.0007,L+.045,.0007);
   // la flecha va de la vertical al centro de la esfera, a su altura
-  const c=V3(0,y,x/2),h=Math.min(.017,x*.30);setArr(X[0],c,V3(0,0,x/2),r,h,.0006);setArr(X[1],c,V3(0,0,-x/2),r,h,.0006);
+  const c=V3(0,y,x/2);X[0].pon(c,V3(0,0,x/2),r,12);X[1].pon(c,V3(0,0,-x/2),r,12);
   ar.visible=th>.05;if(ar.visible){for(let i=0;i<=N;i++){const a=th*i/N,s=Math.sin(a),q=Math.cos(a);for(let j=0;j<K;j++){const b=j/K*2*Math.PI,o=3*(i*K+j),R=RA+.0010*Math.cos(b);P[o]=.0010*Math.sin(b);P[o+1]=PY-R*q;P[o+2]=R*s}}ga.attributes.position.needsUpdate=true}
   const e=cl(dist/2.4,.35,1.25);lx.scale.set(.062*e,.062*e,1);lx.position.set(0,y+.030*e,x/2);lt.scale.set(.066*e,.066*e,1);lt.position.set(0,PY-RA*.94,-.040*e)}}})();
-function augStep(){const L=largo(),s=Math.sin(D.th),c=Math.cos(D.th),p=V3(0,PY-L*c,L*s),k=.100,os=D.f===2;GEOM.g.visible=!os;A_W.g.visible=A_T.g.visible=false;if(os){setArr(A_W,p,V3(0,-k,0),.0017,.015);setArr(A_T,p,V3(0,c,-s).multiplyScalar(k*(c+(S.l+HP.dL)*D.w*D.w/GR)),.0017,.015)}else GEOM.pon(L,D.th)}
+function augStep(){const L=largo(),s=Math.sin(D.th),c=Math.cos(D.th),p=V3(0,PY-L*c,L*s),k=.100,os=D.f===2;GEOM.g.visible=!os;A_W.visible=A_T.visible=false;if(os){A_W.pon(p,V3(0,-k,0));A_T.pon(p,V3(0,c,-s).multiplyScalar(k*(c+(S.l+HP.dL)*D.w*D.w/GR)))}else GEOM.pon(L,D.th)}
 function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

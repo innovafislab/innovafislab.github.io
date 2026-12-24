@@ -7,8 +7,8 @@ const TORF=(ani,k)=>({vhead:'varying vec3 vAx,vRd;',head:'varying vec3 vAx,vRd;'
 const SPF={
  pie:mat('#17181a',.36,0,{grain:.000014,gs:.020,cloud:.22,scr:.25,dust:.05,id:'sfp'}),                                              // goma negra de los pies, algo brillante
  ala:mat('#8d8a80',.54,0,{grain:.000030,gs:.012,cloud:.25,scr:.30,wear:.30,wcol:'#bdb9ae',dust:.05,id:'sfa'}),                      // palomilla gris claro
- var:mat('#c4c2bc',.23,.95,{brush:1,cloud:.32,scr:.42,dust:.03,id:'sfv'}),                                                         // acero inoxidable de las varillas
- gan:mat('#b9b4ab',.25,.95,{cloud:.42,scr:.45,dust:.03,id:'sfg'}),                                                                 // acero del gancho
+ var:mat('#8f8d88',.25,.95,{brush:1,cloud:.32,scr:.42,dust:.03,id:'sfv'}),                                                         // acero inoxidable de las varillas
+ gan:mat('#8c8780',.27,.95,{cloud:.42,scr:.45,dust:.03,id:'sfg'}),                                                                 // acero del gancho
  nik:mat('#d3cfc6',.23,.94,{cloud:.35,scr:.35,dust:.03,id:'sfn'}),                                                                 // níquel del tornillo de la nuez
  // pintura martelé de la nuez: gotas de un par de milímetros, unas más claras que otras
  mar:mat('#6d6e6e',.38,.10,{grain:.000050,gs:.0045,cloud:.20,scr:.22,wear:.35,wcol:'#a9aaaa',dust:.06,id:'sfm',frag:'{float w=smoothstep(.0011,.0004,gW);vec4 a=tz(260.,.2),b=tz(122.,.6);float h=smoothstep(.34,.70,a.g*.6+b.g*.4);diffuseColor.rgb*=1.+(h-.45)*.30*w;roughnessFactor*=1.+(.45-h)*.30*w;normal=bumpN(normal,-vViewPosition,h*.00003*w);}'}),

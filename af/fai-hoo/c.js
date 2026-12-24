@@ -69,12 +69,10 @@ const PIN=mkPin('pinL','','El cronómetro y el número de oscilaciones',{cls:'le
 function cuenta(){const t=String(D.cnt);if(CNT_._t!==t)CNT_.textContent=CNT_._t=t}
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
-// Negra, el peso de lo que cuelga; naranja, la fuerza del muelle, kx. En equilibrio son iguales; al oscilar, la del muelle cambia y el peso no. Con el muelle azul, a la mitad de escala, para que no lleguen a la mesa
+// Roja, el peso de lo que cuelga; naranja, la fuerza del muelle, kx. En equilibrio son iguales; al oscilar, la del muelle cambia y el peso no. Con el muelle azul, a la mitad de escala, para que no lleguen a la mesa
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);RF.hide.push(AG);
-const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),m=c=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),bl=m('#ffffff'),capa=(par,g,t,o)=>{const q=new THREE.Mesh(g,t);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q};return c=>{const mt=m(c),g=new THREE.Group(),a=capa(g,sh,mt,12),b=capa(g,hd,mt,12),e=capa(g,sh,bl,11),f=capa(g,hd,bl,11);AG.add(g);return {g,a,b,e,f}}})();
-const A_W=mkA('#1c2733'),A_T=mkA('#f0781c');
-const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0015;if(!o.g.visible)return;const z=cl(l/.042,.42,1),h=Math.min(hm*z,l*.46);r*=z;o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3);const w=.0008;o.e.scale.set(r+w,l-h,r+w);o.f.position.y=l-h-w;o.f.scale.set(r*3+w*1.6,h+w*3.4,r*3+w*1.6)}; // las cortas, más finas; con un filo blanco, para que se distinga también sobre el pie negro
-function augStep(){if(D.tr){A_W.g.visible=A_T.g.visible=false;return}const k=D.k?.0425:.085,q=V3(Math.cos(az),0,-Math.sin(az)),n=enP(),c=POS.position.clone().add(V3(0,hPila(D.k,n)/2,0)),P=masa(D.k,n)*GR;setArr(A_W,c.clone().addScaledVector(q,-.0075),V3(0,-P*k,0),.0021,.017);setArr(A_T,c.clone().addScaledVector(q,.0075),V3(0,D.x*kM(D.k)*k,0),.0021,.017)}
+const A_W=flecha(AG,'peso'),A_T=flecha(AG,'hilo'),fz=(o,p,d)=>o.pon(p,d,.0021*cl(d.length()/.042,.42,1)); // las cortas, más finas (flecha: fis_real.js)
+function augStep(){if(D.tr){A_W.visible=A_T.visible=false;return}const k=D.k?.0425:.085,q=V3(Math.cos(az),0,-Math.sin(az)),n=enP(),c=POS.position.clone().add(V3(0,hPila(D.k,n)/2,0)),P=masa(D.k,n)*GR;fz(A_W,c.clone().addScaledVector(q,-.0075),V3(0,-P*k,0));fz(A_T,c.clone().addScaledVector(q,.0075),V3(0,D.x*kM(D.k)*k,0))}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

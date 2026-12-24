@@ -2,6 +2,8 @@
 // Los valores salen del código de FAI: g, la gravedad (m/s²); dL, lo que el péndulo es más largo de lo que se lee con la cinta (m): el hilo no gira justo donde asoma, sino algo más arriba, entre las placas. Por eso la recta de T² frente a L no pasa por el origen
 const HP=COD.ini('pendulo');
 // El montaje es el mismo que en el Laboratorio de Física (af/fis-pen/a.js). No se toma de allí con //@@FILE porque el motor ya usa el nombre «ruta»: aquí se llama «vueltas»
+// las varillas, de acero satinado, como en las fotos: más oscuras que un cromado, se distinguen bien de la pared; y la sombra que el montaje echa en ella, muy difuminada
+MP.cro.color.copy(lin('#a0a1a3'));MP.cro.roughness=.20;paredSuave();
 /* ================= soporte: trípode azul marino, varilla de 12 mm, nuez gris y portaplacas ================= */
 // El hilo sale de las placas en (0, PY, 0) y la esfera oscila según z. El haz de la puerta va según x. RX, RZ: la varilla, a la derecha y algo por detrás, para que las dos varillas horizontales queden encima una de otra
 const PY=.9750,RS=.0125,RX=.1130,RZ=-NLZ,YRT=PY+HPL+.0560,SOP=new Body(SC);tripodeP(SOP,RX,RZ,-150*DEG);varilla(SOP,RX,RZ,.0200,YRT,.0060);
