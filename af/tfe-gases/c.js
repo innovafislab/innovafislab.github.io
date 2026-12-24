@@ -131,7 +131,7 @@ const HLG={pul:[PUL.Q],mv:[MV.L[0]]};
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // el tubo, puesto horizontal: de un poco antes del cero a 1,2 hPa; si el aceite pasa de ahí, la vista lo sigue
 const RZ1=rz('El tubo del manómetro y su escala','r1');const PIN=mkPin('pinL','','La escala del manómetro, de cerca',{cls:'lect',draw(br){const vi=AIR.o.visible,vh=AIR.h.visible;AIR.o.visible=AIR.h.visible=false;const q=rectIn(RZ1,br),w=Math.max(.0885,.0158*q.w/Math.max(1,q.h)),c=Math.max(w/2-.0058,D.m*HPA-w/2+.0043),up=V3(-Math.sin(TI),Math.cos(TI),0).transformDirection(GM.matrixWorld),d=V3(0,0,-1).transformDirection(GM.matrixWorld);drawOrtho(q,enM(c,.0053,0),d,up,w,{near:.024,far:.016,bg:CLARO,e:['x',enM(0),HPA*.1,1.2]});AIR.o.visible=vi;AIR.h.visible=vh}});
-PIN.el.append(fig('Manómetro: Δ<i>p</i> (mbar)',RZ1));
+PIN.el.append(fig('Manómetro: Δ<i>p</i> (mbar)',RZ1));sobra(RZ1,()=>{const w=Math.max(.0885,.0158*RZ1.clientWidth/Math.max(1,RZ1.clientHeight));return [enM(Math.max(w/2-.0058,D.m*HPA-w/2+.0043),.0053,0),V3(0,0,1).transformDirection(GM.matrixWorld),w]});
 
 /* ================= panel ================= */
 const ICA='<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M2.500 14 C.5 11.500 4.500 10 2.500 7 C1 4.800 3.600 3.600 2.800 1 M6.700 14 C4.700 11.500 8.700 10 6.700 7 C5.200 4.800 7.800 3.600 7 1 M10.900 14 C8.900 11.500 12.900 10 10.900 7 C9.400 4.800 12 3.600 11.200 1" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"/></svg>';

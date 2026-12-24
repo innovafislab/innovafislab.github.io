@@ -1,5 +1,5 @@
 /* ================= los sonidos del experimento (prácticas de Termodinámica) ================= */
-// Todo se genera aquí, sin archivos: ruido filtrado para el gas y los roces, y golpes hechos con los modos propios de cada material. El navegador solo deja sonar después del primer toque del usuario.
+// Los golpes, las teclas, los roces y las llaves son grabaciones, las de cada práctica (grab.js, que hace af/t/tfe_graba.py): SON.toca. El gas y los roces de fondo son ruido filtrado. El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g}): un sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe, SON.roce, SON.boton…: sonidos sueltos. p: punto de la escena del que sale (para el estéreo)
 const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localStorage.getItem(K)!=='0'}catch(e){}const N={},C={},Q={},G={},CUR=Float32Array.from({length:17},(_,i)=>Math.sin(i/16*Math.PI/2)),v3=V3(),
  // ruidos: b, blanco; r, rosa; m, marrón (grave)

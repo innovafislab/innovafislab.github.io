@@ -96,6 +96,7 @@ const HLG={man:[MAB,PUB],c0:[CIL[0].B],c1:[CIL[1].B],c2:[CIL[2].B]};
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const DN=V3(-Math.sin(GYH),0,-Math.cos(GYH)),RZ1=rz('La escala del dinamómetro, junto al borde del tubo verde','r1');const PIN=mkPin('pinL','','El dinamómetro, el termómetro y el cronómetro, de cerca',{cls:'lect',draw(br){AG.visible=false;const p=V3(0,YO-DV.e-.0060,0);TOP.localToWorld(p);drawOrtho(rectIn(RZ1,br),p,DN,UPY,.0185,{near:.03,far:.03,bg:CLARO});AG.visible=AUGON}});
 PIN.el.append(fig('Dinamómetro (N)',RZ1),fig('Temperatura (°C)',TMD.dom('dte')),fig('Cronómetro (min:s)',CHR.dom('dcr')));
+sobra(RZ1,()=>[TOP.localToWorld(V3(0,YO-DV.e-.0060,0)),DN.clone().negate(),.0185]);sobra(PIN.el.querySelector('.dte'),TER.d);sobra(PIN.el.querySelector('.dcr'),CRO.d);
 
 /* ================= ventana de medida: el diámetro del cilindro, con el calibre ================= */
 const CAL_d=new THREE.Group(),YJ=33;SC.add(CAL_d);

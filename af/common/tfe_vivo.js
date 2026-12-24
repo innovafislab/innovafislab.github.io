@@ -8,3 +8,13 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
 // Cambio de una pieza por otra: la imagen anterior se funde con la nueva
 const fundido=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.style.cssText='position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none;opacity:0;border-radius:11px;z-index:0';c.setAttribute('aria-hidden','true');let t=0;
  return f=>{if(!c.parentNode)cv.after(c);if(window.__draw!==false&&!document.hidden&&cv.width>8){camSet();CAM.updateMatrixWorld();drawView(CAM,null);c.width=cv.width;c.height=cv.height;x.drawImage(cv,0,0);c.style.transition='none';c.style.opacity=1;clearTimeout(t);requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='opacity .55s ease';c.style.opacity=0}));t=setTimeout(()=>{c.width=c.height=1},900)}f();invalidate()}})();
+/* ----- los recuadros que repiten lo que ya se lee en el aparato ----- */
+// sobra(el, f): el, lo que enseña el recuadro; f, la pantalla del aparato (una malla plana) o una función que da [punto del aparato, hacia dónde mira, lo que se ve a lo ancho en el recuadro (m)]. Al acercarse, cuando el aparato se ve casi tan grande como en su recuadro y de frente, el recuadro se retira y deja ver lo que tapaba; al alejarse, vuelve. Si se ha ampliado a propósito (.gra), se queda
+const sobra=(()=>{const L=[],p=V3(),d=V3(),st=document.createElement('style'),dibuja=insDraw;st.textContent='.pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto;transition:opacity .16s,visibility .16s}.pin.lect figure.sob{opacity:0;visibility:hidden!important;pointer-events:none}';document.head.append(st);
+ const mide=s=>{if(!s.f.isMesh)return s.f();const m=s.f.matrixWorld;return [V3().setFromMatrixPosition(m),V3(0,0,1).transformDirection(m),s.f.geometry.parameters.width]},
+ mira=s=>{const a=s.el.clientWidth;if(!a)return false;const [c,n,w]=mide(s),z=p.copy(c).sub(CAM.position).dot(CAM.getWorldDirection(d));let v=false;
+  if(z>.01&&!s.g.classList.contains('gra')){const k=box.clientHeight/(2*Math.tan(CAM.fov*DEG/2)*z)*w/a,fr=-p.normalize().dot(n);p.copy(c).project(CAM);v=fr>.70&&Math.abs(p.x)<.94&&Math.abs(p.y)<.94&&k>(s.on?.68:.80)}
+  if(v===s.on){if(v)s.el._off=true;return false}
+  s.on=v;const h=s.g.parentNode.querySelector('figure.gra');s.el._off=v||!!h&&h!==s.g;s.g.classList.toggle('sob',v);return true};
+ insDraw=function(){if(!WIN){let c=false;for(const s of L)c=mira(s)||c;if(c)VRS++}dibuja()};
+ return (el,f)=>{L.push({el,f,g:el.closest('figure'),on:false})}})();

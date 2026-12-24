@@ -111,7 +111,7 @@ const HLG={re0:[MV.L[7]],re1:[MV.L[8]]};
 /* ================= el manómetro del aparato, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La esfera del manómetro del aparato, de frente','cir'),PIN=mkPin('pinL','','El manómetro del aparato, de cerca',{cls:'lect',draw(br){const q=GA.matrixWorld,c=V3(XM,YM,ZM+.0130).applyMatrix4(q),d=V3(0,0,-1).transformDirection(q);drawOrtho(rectIn(RZ1,br),c,d,V3(0,1,0),.0640,{near:.020,far:.0170})}});
-PIN.el.append(fig('Manómetro (bar)',RZ1));
+PIN.el.append(fig('Manómetro (bar)',RZ1));sobra(RZ1,()=>[V3(XM,YM,ZM+.0130).applyMatrix4(GA.matrixWorld),V3(0,0,1).transformDirection(GA.matrixWorld),.0640]);
 
 /* ================= panel ================= */
 const IG='<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><path d="M7.500 1 V6"/><path d="M4.300 3.200 A5.300 5.300 0 1 0 10.700 3.200"/></g></svg>';

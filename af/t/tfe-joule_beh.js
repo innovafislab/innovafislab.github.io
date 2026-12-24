@@ -30,6 +30,7 @@ require('./base.js')({p:'_tfe-joule.html',w:1300,h:860},async({p,ev,w,drag,ok,mi
  await p.locator('#augBtn').click();await st(1);ok('botón naranja: se ve el gas',await ev(()=>__app.GAS.o.visible));await p.locator('#augBtn').click();await st(1);ok('y se quita',!(await ev(()=>__app.GAS.o.visible)));
  await p.locator('#sndBtn').click();await w(100);ok('sonido: se quita',await p.locator('#sndBtn').getAttribute('aria-pressed')==='false');await p.locator('#sndBtn').click();await w(100);ok('y se pone',await p.locator('#sndBtn').getAttribute('aria-pressed')==='true');
  q=await pt('GT',.02,0,.10);await p.mouse.click(...q);await w(100);ok('golpe en la mesa',await ev(()=>__app.GOL.t<2),await ev(()=>__app.GOL.t));
+ await require('./tfe_sobra.js')({p,ev,w,ok},[['man','#pinL .rz']]);
  await ev(()=>{__app.setP(37);__app.gira1('vl')});const a=await d();await p.goto('http://localhost:8790/laboratorios.html',{waitUntil:'domcontentloaded'});await p.goBack({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);s=await d();ok('al volver sigue como estaba',s.p===a.p&&s.g===a.g&&s.vl===0&&s.vb===1,[a.p,s.p,s.vl]);
  await p.locator('#rstBtn').click();await p.locator('#dlgYes').click();await w(200);s=await d();ok('reinicio',s.p===100&&s.g===0&&s.vl===1&&s.gc===0);
 });
