@@ -1,0 +1,6 @@
+/* ================= sombras más finas de lo que se mueve ================= */
+// En un montaje que se hace a mano se mueve todo: piezas, clavijas y cables. Un cable que va por el aire da una sombra muy difusa, y con las pocas muestras con las que el motor calcula la de lo móvil saldría a manchas. Aquí se le dan más muestras y una imagen con más detalle; el resto del cálculo es el del motor (luz.js)
+if(HQ){const rt=n=>new THREE.WebGLRenderTarget(n,n,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),k=COARSE?.62:1,N=[[14,44,14],[10,26,10]][COARSE?1:0];
+ LM.tos=rt(Math.round(576*k));LM.tos2=rt(Math.round(288*k));LM.to=rt(Math.round(384*k));LM.to2=rt(Math.round(192*k));
+ const cam=(s,a,b)=>s.split('i<'+a+';i++){vec2 o=i==0?vec2(0.):vd(i,'+a+'.').join('i<'+b+';i++){vec2 o=i==0?vec2(0.):vd(i,'+b+'.'),pcf=(s,a,b)=>s.split('i<'+a+';i++){vec2 o=vd(i,'+a+'.,float(j)*1.7)*r;').join('i<'+b+';i++){vec2 o=vd(i,'+b+'.,float(j)*1.7)*r;').split('return A/'+a+'.;').join('return A/'+b+'.;');
+ for(const [m] of BAKE.programas()){if(!/E\/uW/.test(m.fragmentShader))continue;let s=m.fragmentShader;s=cam(s,5,N[0]);s=pcf(s,9,N[1]);s=pcf(s,5,N[2]);m.fragmentShader=s}}

@@ -25,7 +25,7 @@ const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).tran
 const CLH=.0300,CLP=[.0108,.0268],CLD=[.79,.61]; // alto de la clavija; salida del cable (lateral, altura) y su dirección
 const G_CLA=(()=>{const s=new THREE.Shape(),q=[[-4.1,.2],[4.1,.2],[4.1,3.6],[5.6,9.4],[5.6,30],[-5.0,30],[-5.0,9.4],[-4.1,6.0]],n=q.length,f=[.6,.6,1.2,1.6,1.4,1.4,1.6,1.2];q.forEach((b,i)=>{const a=q[(i+n-1)%n],c=q[(i+1)%n],t=u=>{const l=Math.hypot(u[0]-b[0],u[1]-b[1]),k=Math.min(f[i],l*.45)/l;return [mm(b[0]+(u[0]-b[0])*k),mm(b[1]+(u[1]-b[1])*k)]},A=t(a),C=t(c);i?s.lineTo(...A):s.moveTo(...A);s.quadraticCurveTo(mm(b[0]),mm(b[1]),...C)});s.closePath();const h=.0013;
  return crease(new THREE.ExtrudeGeometry(s,{depth:.0096-2*h,bevelEnabled:true,bevelThickness:h,bevelSize:h,bevelOffset:-h,bevelSegments:2,curveSegments:3}).translate(0,0,h-.0048),36).rotateX(Math.PI/2).scale(1,-1,1)})();
-const G_CLR=lathe([[0,-.0075],[.0040,-.0075],[.0040,-.0010],[.0035,.0002],[.0035,.0016],[.0039,.0020],[.0039,.0032],[.0033,.0036],[.0033,.0050],[.0036,.0054],[.0036,.0064],[.0029,.0070],[0,.0070]],.0003,14),G_CLS=ring(.0021,.0036,-.0004,.0002,.0002,16);
+const G_CLR=lathe([[0,-.0075],[.0040,-.0075],[.0040,-.0010],[.0035,.0002],[.0035,.0016],[.0039,.0020],[.0039,.0032],[.0033,.0036],[.0033,.0050],[.0036,.0054],[.0036,.0064],[.0029,.0070],[0,.0070]],.0003,14),G_CLS=ring(.0021,.0036,-.0004,.0002,.0002,28);
 const clav=(B,m,c,a=0)=>{const mt=CLC[c][0],q=mul(m,MX(0,0,0,0,0,a*DEG)),u=Math.atan2(CLD[0],CLD[1]);B.add(G_CLA,mt,q).add(G_CLR,mt,mul(q,MX(CLP[0]-CLD[0]*.0062,0,CLP[1]-CLD[1]*.0062),MX(0,0,0,0,u),AZ)).add(G_CLS,M.nik,mul(q,MX(0,0,CLH),AZ)).add(G_HOLE,M.blk2,mul(q,MX(0,0,CLH-.0001),AZ));
  return {p:hacia(q,CLP[0],0,CLP[1]),d:rumbo(q,CLD[0],0,CLD[1]),m:mul(m,MX(0,0,CLH)),c}};
 const enM=(F,e)=>({p:e.p.clone().applyMatrix4(F),d:e.d.clone().transformDirection(F),m:mul(F,e.m),c:e.c}); // la misma salida, vista desde fuera del marco F
@@ -38,9 +38,9 @@ function cabC(A,Z,v,o={}){const r=o.r||CABR,P=q=>[q.x,q.y,q.z],k=o.k??.014,k2=o.
  return relaja(new PathM([f(A,-.004),P(A.p),...(v?[f(A,k)]:[]),...w,...(v?[f(Z,k2)]:[]),P(Z.p),f(Z,-.004)],o.libre?0:r+.0001),r,S)}
 function cabo(B,A,Z,v,o={}){const r=o.r||CABR,c=cabC(A,Z,v,o),L=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(L/.0034))),r,o.kr||10,false),o.mt||CLC[A.c||Z.c][1]);c.L=L;c.r=r;return c}
 /* ----- hembrilla de panel: aro de color con su tuerca, y el hueco metálico ----- */
-const G_HB=lathe([[.0068,0],[.0068,.0016],[.0060,.0026],[.0044,.0026],[.0040,.0020],[.0022,.0018],[.0022,-.0008]],.0004,24);
+const G_HB=lathe([[.0068,0],[.0068,.0016],[.0060,.0026],[.0044,.0026],[.0040,.0020],[.0022,.0018],[.0022,-.0008]],.0004,36);
 const SKC=(()=>{const f=(c,k)=>mat(c,.38,0,{cloud:.2,scr:.15,dust:.03,envMapIntensity:.62,id:'sk'+k});return {r:f('#a01d19','r'),b:f('#1c4a8f','b'),y:f('#d8ae20','y'),k:f('#1d1e20','k'),g:f('#287a3f','g')}})();
-const hemb=(B,m,c)=>B.add(G_HB,SKC[c],mul(m,AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(m,AZ));
+const hemb=(B,m,c)=>B.add(G_HB,SKC[c],mul(m,AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,24),M.nik,mul(m,AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(m,AZ));
 /* ----- marcos y paneles ----- */
 const rrS=(p,x0,y0,x1,y1,r)=>{p.moveTo(x0+r,y0);p.lineTo(x1-r,y0);p.quadraticCurveTo(x1,y0,x1,y0+r);p.lineTo(x1,y1-r);p.quadraticCurveTo(x1,y1,x1-r,y1);p.lineTo(x0+r,y1);p.quadraticCurveTo(x0,y1,x0,y1-r);p.lineTo(x0,y0+r);p.quadraticCurveTo(x0,y0,x0+r,y0);return p};
 const marcoG=(W,H,x0,y0,x1,y1,re,ri,d,b)=>{const s=rrS(new THREE.Shape(),-W/2,0,W/2,H,re);s.holes.push(rrS(new THREE.Path(),x0,y0,x1,y1,ri));return crease(new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:5}).translate(0,0,b),40)};

@@ -126,20 +126,20 @@
   ]
  },
  "amp-ohm": {
-  "file": "app-amp-ley-ohm-3d.html",
+  "file": "_amp-ohm.html",
   "h4": "Ley de Ohm",
   "name": "amp-ley-ohm",
   "lab": "ampliacion",
   "view": [
-   0,
-   0.45,
-   0.95,
-   0,
-   0.05,
-   0
+   0.1,
+   0.46,
+   0.92,
+   0.02,
+   0.055,
+   0.0
   ],
-  "js": "window.__frz=true;",
-  "wait": 500,
+  "js": "window.__frz=true;__app.irA(1);__app.LAB().g=[1,1];__app.M1.ms=__app.M2.ms=-1;__app.mide();",
+  "wait": 900,
   "crop": [
    60,
    250,
