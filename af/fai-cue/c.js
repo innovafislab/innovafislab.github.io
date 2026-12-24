@@ -3,14 +3,19 @@
 const G=9.81,FMN=10,FMX=100,VEL=Math.sqrt(HP.M*G/HP.mu),F1=VEL/(2*HP.L),WR=F1/40; // VEL: velocidad de las ondas (m/s); F1: frecuencia del primer modo (Hz)
 const LAB={c:COD.c||''},SESV=1;
 // f: frecuencia (Hz); a: amplitud del generador (%); dg: cifra que cambian sus botones. Al abrir, la cuerda vibra cerca del segundo modo
-const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0};
+const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),C:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0,tv:0,yv:0};
 const arm=n=>n*F1;
+// lo que se mueve el vástago del vibrador (m), menos cuanto más deprisa va
+const VAS=f=>S.a/100*.00135/Math.sqrt(1+(f/95)**2);
 // amplitud de cada punto en régimen estacionario: un extremo se mueve con el vibrador y el otro está fijo en la polea
-function amp(f){const L=HP.L,k=2*Math.PI*f/VEL,d=WR/(2*f),a0=S.a/100*.00135/Math.sqrt(1+(f/95)**2),q=Math.sinh(k*d*L)**2+Math.sin(k*L)**2,o=new Float32Array(N0+1);for(let i=0;i<=N0;i++){const u=L*(1-i/N0),v=a0*Math.sqrt((Math.sin(k*u)**2+Math.sinh(k*d*u)**2)/q);o[i]=.032*Math.tanh(v/.032)}return o}
+function amp(f){const L=HP.L,k=2*Math.PI*f/VEL,d=WR/(2*f),a0=VAS(f),q=Math.sinh(k*d*L)**2+Math.sin(k*L)**2,o=new Float32Array(N0+1);for(let i=0;i<=N0;i++){const u=L*(1-i/N0),v=a0*Math.sqrt((Math.sin(k*u)**2+Math.sinh(k*d*u)**2)/q);o[i]=.032*Math.tanh(v/.032)}return o}
 let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else{D.A.set(AT);m=0;for(const v of AT)if(v>m)m=v}D.mx=m;
- D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv}
-function wSync(){if(AUGON)lenta();else{CU.env(X0,XP,0,D.A,GAR);EJE.position.y=0;COL.pon(0,0,0)}
+ D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}
+ // a su velocidad, el vástago y la membrana solo se ven temblar: unas treinta veces por segundo, en un punto cualquiera de su recorrido. 'v': lo único que se mueve es eso (core.js)
+ const v=!AUGON&&VAS(S.f)>3e-5;D.tv+=dt;if(!v)D.yv=0;else if(D.tv>=.028){D.tv=0;D.yv=VAS(S.f)*Math.sin(Math.random()*2*Math.PI)}
+ wSync();return mv||(v?'v':false)}
+function wSync(){if(AUGON)lenta();else{const y=EJE.position.y=window.__frz?0:D.yv;for(let i=0;i<14;i++)D.C[i]=y*(1-i/14)**2;CU.env(X0,XP,0,D.A,GAR,null,null,D.C);COL.pon(0,0,0)}MBV.value=EJE.position.y;
  {const t=S.f.toFixed(1)+'|'+S.dg;DSG.set(t);DSP.set(t)}KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0022:0)}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
@@ -37,7 +42,7 @@ PIN.el.append(fig('Cuerda',RZ1),fig('Generador',DSP.dom()));
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
 // La cuerda en cada instante, muy frenada: y = Re{ a0 e^(iwt) sen(K(L-x))/sen(KL) }, con K = k(1 - i d), que tiene en cuenta el rozamiento
-function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/VEL,d=WR/(2*S.f),a0=S.a/100*.00135/Math.sqrt(1+(S.f/95)**2),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
+function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/VEL,d=WR/(2*S.f),a0=VAS(S.f),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
  for(let i=0;i<=N0;i++){const u=L*(1-i/N0);D.Y[i]=c*(Math.exp(b*u)*Math.cos(g+k*u)-Math.exp(-b*u)*Math.cos(g-k*u))}
  // La cuerda llega recta y tangente a la garganta. s: su pendiente. Si viene de abajo, se ciñe a la polea antes de la vertical de su eje; si viene de arriba, después
  const s=-D.Y[N0-1]*N0/L,t=Math.atan(s),al=RGA*(1/Math.cos(t)-1),u0=RGA*Math.max(0,Math.sin(t));for(let i=N0;i>=0;i--){const u=L*(1-i/N0);if(u>.16)break;D.Y[i]=u<u0?GAR(u):D.Y[i]+al*Math.exp(-(((u-u0)/.05)**2))}
@@ -51,5 +56,5 @@ mcSl(()=>({l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S
 /* ----- los datos de este montaje, en la guía y en el panel ----- */
 const TXL=()=>{const t=(HP.L*100).toFixed(2);return (LNG.en()?t+' ± 0.05':t.replace('.',',')+' ± 0,05')+' cm'};{const r=mcRow('dat');r.innerHTML='<span>Longitud</span><b></b>';mcBox.prepend(r);LNG.cambio.push(()=>{r.lastChild.innerHTML='<i>L</i> = '+TXL().replace(/ /g,'\u202f')})}
 LNG.guias.push(()=>{const e=$('#side .datos'),l='<i>L</i>&nbsp;=&nbsp;'+TXL().replace(/ /g,'&nbsp;');if(e)e.innerHTML=LNG.t('La longitud de la cuerda que vibra es '+l+'. Está medida con la cinta métrica, desde el vástago del vibrador hasta el punto de apoyo en la polea, y su error es media división de la cinta. La masa que cuelga es <i>M</i>&nbsp;=&nbsp;20,0&nbsp;±&nbsp;0,1&nbsp;g.','The length of the string that vibrates is '+l+'. It was measured with a tape measure, from the rod of the vibrator to the point where the string rests on the pulley, and its error is half a division of the tape. The hanging mass is <i>M</i>&nbsp;=&nbsp;20.0&nbsp;±&nbsp;0.1&nbsp;g.')});
-const API={D,HP,VEL,F1,S:()=>S,setF,setA,boton,arm,amp,wSync,applyState,CU,VIB,GNG,XP};
+const API={D,HP,VEL,F1,S:()=>S,setF,setA,boton,arm,amp,wSync,applyState,CU,VIB,EJE,GNG,XP};
 LNG.mas({'Modos normales de una cuerda tensa':'Normal modes of a stretched string','Longitud':'Length','Frecuencia':'Frequency','Frecuencia del generador':'Frequency of the generator','Amplitud':'Amplitude','Amplitud del generador':'Amplitude of the generator','Cuerda':'String','Generador':'Generator','Un trozo de la cuerda, cerca de la polea, visto de frente':'A piece of the string, near the pulley, seen from the front','La frecuencia del generador y un trozo de la cuerda, de cerca':'The frequency of the generator and a piece of the string, close up','Montaje en 3D: una cuerda elástica horizontal, unida por un extremo a un vibrador mecánico y tensada en el otro por una pesa que cuelga de una polea; delante, el generador de funciones, con la frecuencia en cifras rojas; la cuerda vibra y dibuja los husos de la onda estacionaria':'3D setup: a horizontal elastic string, attached at one end to a mechanical vibrator and stretched at the other by a weight that hangs over a pulley; in front, the function generator, with the frequency in red digits; the string vibrates and draws the loops of the standing wave'});LNG.ini();

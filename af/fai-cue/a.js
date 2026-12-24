@@ -11,7 +11,7 @@ for(const m of MATS)if(m.userData.o.id==='canto')m.userData.o.vert=m.userData.o.
 for(const b of BODIES)for(const q of b.g.children)if(q.isMesh&&q.material.userData.o&&q.material.userData.o.id==='canto'){const I=q.geometry.index.array,N=q.geometry.attributes.normal.array;for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}for(let i=0;i<N.length;i++)N[i]=-N[i];b.L.N.set(N,3*q.userData.v0)}
 /* ================= el vibrador ================= */
 // El cuerpo se puede girar en la mesa; el vástago, no: su agujero mira siempre a la polea
-const VIB=new THREE.Group();VIB.position.x=X0;SC.add(VIB);const VBN=vibraN(VIB,.25,YC),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;const VIV=new THREE.Group();VIV.position.x=X0;SC.add(VIV);VIV.add(EJE);
+const VIB=new THREE.Group();VIB.position.x=X0;SC.add(VIB);const VBN=vibraN(VIB,.25,YC),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;const VAG=new THREE.Group();VAG.position.x=X0;SC.add(VAG);VAG.add(EJE);
 /* ================= la polea, en su portaplacas, sujeto por la mordaza al extremo de la mesa ================= */
 const PSO=new Body(SC),YHB=AY+mm(PLN.b-5.8);portaN(PSO,MX(XRO,YHB,ZH),2*PLN.g+.1,-38-YHB*1000);mordN(PSO,XE,ZH,SCN.edge.t*1000);PSO.done();
 const PLG=new THREE.Group();PLG.position.set(XP,AY,0);SC.add(PLG);const POL=poleaN(PLG);

@@ -41,6 +41,11 @@
    "cuerda@",
    "vibraN",
    "la cuerda pasa por el agujero del vástago"
+  ],
+  [
+   "cuerda@",
+   "cuerpo@a3[0-9]",
+   "la banda que barre la cuerda y el trozo que sigue por la polea: es la misma cuerda"
   ]
  ],
  "sujeto": [],

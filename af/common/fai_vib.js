@@ -1,11 +1,12 @@
 /* ================= ondas en una cuerda: el material del laboratorio ================= */
 // Medido en las fotos del 21 de abril de 2023 (el montaje), del 20 de septiembre de 2024 (el vibrador, el generador y las mordazas, de cerca) y del 16 de noviembre de 2020 (el portaplacas), y en las hojas de los fabricantes (la rueda de la polea, 50 mm). Va detrás de mec_piezas.js, fai_sop.js y fai_mal.js. Sin marcas y con los rótulos en español
-const VM={
+// MBV: lo que sube la membrana del vibrador, que va con el vástago: entera en el centro y cada vez menos hacia el borde (m)
+const MBV={value:0},VM={
  neg:mat('#18191c',.41,.04,{grain:.000030,gs:.0095,cloud:.16,scr:.24,wear:.16,wcol:'#6a6d70',dust:.04,id:'vne'}),      // cuerpo del vibrador
  lis:mat('#141517',.24,.02,{cloud:.2,scr:.2,dust:.03,id:'vli'}),                                                        // sus bornes y el portafusibles
  fie:mat('#121214',.94,0,{grain:.00012,gs:.0060,cloud:.3,dust:.09,id:'vfi'}),                                            // el fieltro de su pie
  pos:mat('#54585c',.46,.05,{cloud:.2,scr:.2,id:'vpo'}),
- mem:mat('#8f5b3b',.86,0,{grain:.00005,gs:.004,cloud:.25,id:'vme',frag:'{vec2 p=vOP.xz*1000./1.1,g=abs(fract(p)-.5);float px=max(fwidth(p.x),fwidth(p.y)),w=clamp(1.2-px*1.6,0.,1.);diffuseColor.rgb*=1.-.30*w*smoothstep(.26,.40,max(g.x,g.y));}'}), // tela de la membrana
+ mem:mat('#8f5b3b',.86,0,{grain:.00005,gs:.004,cloud:.25,id:'vme',uniforms:{uMb:MBV},vhead:'uniform float uMb;',vert:'transformed.y+=uMb*smoothstep(.0432,.0150,length(position.xz))*step(.0395,position.y);',frag:'{vec2 p=vOP.xz*1000./1.1,g=abs(fract(p)-.5);float px=max(fwidth(p.x),fwidth(p.y)),w=clamp(1.2-px*1.6,0.,1.);diffuseColor.rgb*=1.-.30*w*smoothstep(.26,.40,max(g.x,g.y));}'}), // tela de la membrana
  alu:mat('#c7c8c7',.30,.90,{brush:1,scr:.30,cloud:.25,dust:.03,id:'val'}),
  cad:mat('#b4b6b0',.38,.86,{brush:2,scr:.50,cloud:.30,dust:.04,id:'vca'}),                                              // aluminio del portaplacas
  gri:mat('#999e9f',.46,0,{grain:.000016,gs:.018,cloud:.20,scr:.28,wear:.25,wcol:'#c4c8c8',dust:.05,id:'vgr'}),            // plástico gris: moletas, palomillas y platos
