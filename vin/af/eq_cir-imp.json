@@ -2,10 +2,10 @@
  "n": 1,
  "bb": [
   22,
-  105.04,
-  78.57,
-  14.25
+  125.25,
+  79.28,
+  16.57
  ],
- "html": "<text x=\"22\" y=\"116\" class=\"m a\" font-size=\"12\">φ <tspan class=\"eqs\">=</tspan> 2π Δt/T</text>",
+ "html": "<text x=\"22.0\" y=\"137.8\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">φ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π <tspan font-family=\"KaTeX_Main\">Δ</tspan>t<tspan font-family=\"KaTeX_Main\">/</tspan>T</text>",
  "blk": "circuitos"
 }
