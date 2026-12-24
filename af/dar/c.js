@@ -1,6 +1,6 @@
 
 /* ================= estado y física ================= */
-const G=9.8,NU=1.002e-6,HMN=.045,HMX=.440,VMX=(.1433-.0022)*1000/VA.u,A2=Math.PI*RI*RI,QMX=160; // viscosidad cinemática a 20 °C; altura máxima (m); sección del depósito; caudal máximo del grifo (mL/s); lo que cabe en el vaso antes de rebosar por el pico (mL)
+const G=9.8,NU=1.002e-6,HMN=.045,HMX=.440,VMX=(.1420-.0022)*1000/VA.u,A2=Math.PI*RI*RI,QMX=160; // viscosidad cinemática a 20 °C; altura máxima (m); sección del depósito; caudal máximo del grifo (mL/s); lo que cabe en el vaso antes de rebosar por el pico (mL)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: diámetro interior (mm), distancia entre el primer tubo y el último (mm) y una pequeña desviación del factor de fricción
 function newLab(){return {D:7+(rnd()-.5)*.16,L:400+(rnd()-.5)*2.4,e:(rnd()-.5)*.03}}
 let LAB=newLab();const SESV=1;
@@ -49,7 +49,7 @@ const HLG={gri:[GR.K],vas:[VA.g.children.find(q=>q.isMesh)]};HLG.vas=[];
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=l=>{const d=document.createElement('div');d.className='rz';d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('El agua del primer tubo, junto a su escala'),RZ2=rz('El agua del último tubo, junto a su escala'),RZ3=rz('El agua del vaso, de cerca'),PIN=mkPin('pinL','','Las dos columnas, el vaso y el cronómetro, de cerca',{cls:'lect fix',draw(br){const o={near:.03,far:.03,e:['y',YA]};AG.visible=false;
  drawOrtho(rectIn(RZ1,br),V3(X1-.0085,YA+Math.max(.012,hcol(0)),0),FZ,UPY,.033,o);drawOrtho(rectIn(RZ2,br),V3(X6+.0085,YA+Math.max(.012,hcol(5)),0),FZ,UPY,.033,o);
- drawOrtho(rectIn(RZ3,br),V3(VAS.position.x,VAS.position.y+VA.y(cl(S.V,130,1010)),VAS.position.z),FZ,UPY,.066,{near:.060,far:.055,e:['y',VAS.position.y+VA.y(0),VA.u*.020]});AG.visible=AUGON}});
+ TBA.g.visible=false;drawOrtho(rectIn(RZ3,br),V3(VAS.position.x,VAS.position.y+VA.y(cl(S.V,130,1010)),VAS.position.z),FZ,UPY,.066,{near:.060,far:.055,e:['y',VAS.position.y+VA.y(0),VA.u*.020]});TBA.g.visible=true;AG.visible=AUGON}});
 PIN.el.append(fig('<i>h</i><sub>1</sub> (cm)',RZ1),fig('<i>h</i><sub>2</sub> (cm)',RZ2),fig('Vaso (mL)',RZ3),fig('Cronómetro',CHR.dom()));
 
 /* ================= ventana de medida: el diámetro, con el calibre, y la distancia entre tubos, con una regla ================= */

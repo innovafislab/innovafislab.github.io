@@ -42,7 +42,7 @@ const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.33,-.33),GX=-.388,GZ=-.150,GR=grifoLab(G
 const HY=YT-.040,[HX,,HZ]=mangueraBorde(GR.b,TX,RI,RO,YT,HY);
 /* ================= vaso de precipitados, en el fondo del fregadero ================= */
 const YS=-SD+.0010;
-const VAS=new THREE.Group();SC.add(VAS);const VA=vaso(VAS,{ri:.0500,ro:.0523,h:.145,mar:.0012,vol:900,es:{p:[20,100,200],l:[7,12,16],n:100,n0:.5,H:7,x0:-3,xn:-13.5,g:.22},agua:{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50]}}});
+const VAS=new THREE.Group();SC.add(VAS);const VA=vaso(VAS,{ri:.0500,ro:.0523,h:.145,mar:.0012,vol:900,es:{p:[20,100,200],l:[7,12,16],n:100,n0:.5,H:7,x0:-3,xn:-13.5,g:.22},agua:{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50],dif:true,cfv:[.20,.20,.195]}}});
 const VZ0=.078,VZ1=0;
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(.050,.050,.145,20,1).translate(0,.0725,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'vas',noFit:true};VAS.add(c)}
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:140});CAU.upd(YA+.30,true);
