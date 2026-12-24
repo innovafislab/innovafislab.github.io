@@ -39,7 +39,7 @@ const PBN=pool(SC,(()=>{const s=new THREE.Shape(),a=.0906,b=.0806,r=.0076;[[a-r,
 const PRG=new THREE.Group();SC.add(PRG);const PR=probeta(PRG,{ri:.0095,ro:.0107,rb:.0270,h:.150,vol:25,mar:.0012,agua:{mat:{col:'#c9dfe4',per:.060,sc:[.49,.615,.665,1.2]}},es:{p:[.5,1,5],l:[3.4,5.6,8.6],n:5,H:3.6,x0:-1,xn:-5.2,n0:.5}});
 const PZ0=.074,PZ1=0; // la probeta, a un lado de la bandeja o bajo la boca del tubo
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.30,true);
-const STW=stopwatch(MX(XE-.128,0,.108,0,-.12));
+const STW=cronoM(MX(XE-.128,0,.108,0,-.12),[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 /* ================= el agua que cae ================= */
 const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=boca(SC,V3(XFM,-.0585,ZFM),{ond:.6});
 /* ================= la regla ================= */

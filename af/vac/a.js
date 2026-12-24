@@ -35,7 +35,7 @@ const HLR=.0385,HLL=Math.hypot(GX-TX,GZ+.0440),HX=TX+(GX-TX)/HLL*HLR,HZ=(GZ+.044
 /* ================= tapón, cronómetro y calibre ================= */
 const TAP=new THREE.Group();SC.add(TAP);const TPN=new Body(TAP);TPN.add(lathe([[0,-.0100],[.0034,-.0100],[.0046,.0010],[.0076,.0012],[.0084,.0160],[.0078,.0170],[0,.0170]],.0006,40),M.red,AXX);TPN.done();
 const TP1=V3(XS+.0006,YO,0),TP0=V3(TX+.074,.0076,.112); // puesto y en la mesa
-const STW=stopwatch(MX(-.205,0,.150,0,.14));const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.3,true);
+const STW=cronoM(MX(-.205,0,.150,0,.14),[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.3,true);
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,.0004,.215);
 /* ================= el agua que cae ================= */
 const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});

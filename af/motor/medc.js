@@ -27,8 +27,9 @@ const calAqui=o=>{const n=o.P.length,C={on:false,u:Array(n).fill(0),P:o.P},QR=18
  C.ir=i=>{if(i===im())return;S.m=i;if(C.on){ini();if(o.ir)o.ir(i);ve();ME.va()}sig()};
  C.sl=()=>{const P=cur();return P.sl||{l:()=>'Abertura',n:'Abertura del calibre',a:P.a,b:P.b,s:.05,f:.05,g:()=>S.q,w:C.set}};
  // lo que se arrastra a lo largo de la regla: la parte móvil del calibre, o la regla entera
- const tira=(I,g,w)=>({tap(){if(!C.on)C.show()},dbl:()=>usa(I)?[...cur().v()]:false,grab(h){if(!usa(I)||!C.dentro())return null;const e=I.g.matrixWorld.elements,nz=V3(e[8],e[9],e[10]).normalize(),x=V3(e[0],e[1],e[2]).normalize(),p0=planePt(nz,h.point),q0=g();if(!p0)return null;return {move(){const p=planePt(nz,h.point);if(p)w(q0+p.sub(p0).dot(x)*1000)}}}});
- C.keys=HCAL?{cal:{tap(){if(!C.on)C.show()},dbl:()=>usa(CI)?[...cur().v()]:false},csl:tira(CI,()=>S.q,v=>C.set(v))}:{};for(const q of o.P)if(q.rg)C.keys[q.rg.k]=Object.assign(tira(q.rg,()=>q.sl.g(),v=>q.sl.w(v)),{tap(){if(!C.on){S.m=o.P.indexOf(q);C.show()}}});
+ // tocar un aparato que está en la mesa abre lo que se mide con él
+ const abre=I=>{if(C.on)return;if(ins(cur())!==I)S.m=o.P.findIndex(q=>ins(q)===I);C.show()},tira=(I,g,w)=>({tap(){abre(I)},dbl:()=>usa(I)?[...cur().v()]:false,grab(h){if(!usa(I)||!C.dentro())return null;const e=I.g.matrixWorld.elements,nz=V3(e[8],e[9],e[10]).normalize(),x=V3(e[0],e[1],e[2]).normalize(),p0=planePt(nz,h.point),q0=g();if(!p0)return null;return {move(){const p=planePt(nz,h.point);if(p)w(q0+p.sub(p0).dot(x)*1000)}}}});
+ C.keys=HCAL?{cal:{tap(){abre(CI)},dbl:()=>usa(CI)?[...cur().v()]:false},csl:tira(CI,()=>S.q,v=>C.set(v))}:{};for(const q of o.P)if(q.rg)C.keys[q.rg.k]=tira(q.rg,()=>q.sl.g(),v=>q.sl.w(v));
  // los recuadros: el nonio, del cero a la última raya, con las cifras de la regla; y los dos extremos de lo que se mide con una regla
  const rz=(l,c='')=>{const d=document.createElement('div');d.className='rz '+c;d.setAttribute('role','img');d.setAttribute('aria-label',l);return d},fig=(t,e)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(e);return g};
  const eje=(g,i)=>{const e=g.matrixWorld.elements;return V3(e[4*i],e[4*i+1],e[4*i+2]).normalize()},sinAug=f=>{const v=typeof AG!=='undefined'&&AG.visible;if(v)AG.visible=false;f();if(v)AG.visible=true};

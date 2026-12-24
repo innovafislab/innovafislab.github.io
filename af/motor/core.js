@@ -164,7 +164,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate(true)},{passive:false});
-box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */

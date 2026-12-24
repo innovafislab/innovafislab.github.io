@@ -48,7 +48,7 @@ const VAS=new THREE.Group();SC.add(VAS);const VA=vaso(VAS,{ri:.0500,ro:.0523,h:.
 const VZ0=.078,VZ1=0;
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(.050,.050,.145,20,1).translate(0,.0725,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'vas',noFit:true};VAS.add(c)}
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:140});CAU.upd(YA+.30,true);
-const STW=stopwatch(MX(.060,0,.120,0,-.10));CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.04;CAL_T.position.set(-.215,.0004,.115);
+const STW=cronoM(MX(.060,0,.120,0,-.10),[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.04;CAL_T.position.set(-.215,.0004,.115);
 /* ================= el agua que cae ================= */
 const JO=jet(SC,{r:.0045,n:90,ond:.6}),VAP=boca(SC,V3(XC-.0606,YS+.0006+.1466,0),{n:40,ond:.5}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 /* ================= la regla ================= */
