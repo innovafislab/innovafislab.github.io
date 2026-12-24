@@ -6,15 +6,19 @@ function newLab(){return {d:HIL.map(h=>h.d*(1+(rnd()-.5)*.012)),k:1+(rnd()-.5)*.
 let LAB=newLab();const SESV=1;
 // al abrir: constantán a 20 N, con las cuñas a 60 cm, ya vibrando
 const initState=()=>({h:0,T:20,x1:-.300,x2:.300,f:0,td:3,vd:2}); // td, vd: mandos de tiempo y de voltios del osciloscopio; hilo, tensión que marca el dinamómetro (N), posición de las cuñas (m), lo que enseña el contador (Hz)
-let S=initState();const N0=HI[0].n,D={A:0,t:0,ph:0,tp:9,T:20,fe:1,cy:0,tc:0,y:new Float32Array(N0+1),am:new Float32Array(N0+1),p3:0,dir:1};
+let S=initState();const N0=HI[0].n,D={A:0,t:0,ph:0,tp:9,T:20,fe:1,cy:0,tc:0,y:new Float32Array(N0+1),am:new Float32Array(N0+1),p3:0,dir:1,g:-1,gx:.12,gy:0,Y:new Float32Array(N0+1)}; // g: tiempo desde que el dedo aparece (s), o −1; gx: dónde pulsa (m); gy: lo que ha bajado el hilo; Y: la forma del hilo mientras lo aprieta
 const lon=()=>S.x2-S.x1;
 // frecuencia del modo fundamental, con la pequeña corrección por la rigidez del hilo en las cuñas
 function frec(t=S.T){const h=S.h,d=LAB.d[h],T=t*LAB.k,mu=HIL[h].ro*Math.PI*d*d/4,l=lon(),I=Math.PI*d**4/64;return Math.sqrt(T/mu)/(2*l)*(1+.35*2/l*Math.sqrt(HIL[h].E*I/T))}
 // la frecuencia a la que vibra en este momento: con la tensión y la longitud de ahora, y la pequeña diferencia de cada pulsación (D.fe). Si se gira la palomilla mientras vibra, cambia con ella
 const fvib=()=>frec(D.T)*D.fe;
 const bajo=()=>S.x1<=-XMN&&S.x2>=XMN,TAU=()=>1.5*LAB.z*Math.sqrt(lon()/.4);
-function pulsa(){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.22+rnd()*.12;D.tp=0;D.ph=0;D.fe=1+(rnd()-.5)*.010;D.cy=D.tc=0;sig()}
-function paso(dt){if(dt<=0)return true;let mv=false;const l=AUGON&&!WIN;const v=l?dt*.012:dt;if(D.A>0){D.A*=Math.exp(-v/TAU());D.p3*=Math.exp(-v/.35);if(D.A<5e-5)D.A=0;mv=true}
+// El dedo aparece ya apoyado en el hilo (GT[0], s), lo baja y lo suelta (GT[1]); después se desvanece (GT[2])
+const GT=[.06,.24,.56];
+function pulsa(){if(D.g>=0&&D.g<GT[1])return;D.g=0;D.gy=0;D.gx=cl(S.x2*.42,.045,.120);D.A=0;D.tp=9;sig()}
+function dedo(dt){const t0=D.g,t=D.g+=dt,A=.0095*Math.pow(lon()/.6,.75);if(t0<GT[1]&&t>=GT[1]){D.gy=0;suelta()}else if(t<GT[1])D.gy=A*sst(.03,GT[1]-.02,t);const f=sst(GT[1],GT[1]+.07,t),v=t<GT[1]?sst(-.02,GT[0],t):1-sst(GT[1]+.06,GT[2],t);if(t>=GT[2])D.g=-1;DEDO.G.position.set(D.gx,YC+HIL[S.h].d/2,0);DEDO.pon(D.g<0?0:v,f,t<GT[1]?D.gy:A*(1-1.5*f));SDE.position.set(D.gx+.012,.0007,0);SDE.visible=D.g>=0;SDE.material.uniforms.uA.value=.34*v}
+function suelta(){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.22+rnd()*.12;D.tp=0;D.ph=0;D.fe=1+(rnd()-.5)*.010;D.cy=D.tc=0;sig()}
+function paso(dt){if(dt<=0)return true;let mv=false;if(D.g>=0){dedo(dt);mv=true}const l=AUGON&&!WIN;const v=l?dt*.012:dt;if(D.A>0){D.A*=Math.exp(-v/TAU());D.p3*=Math.exp(-v/.35);if(D.A<5e-5)D.A=0;mv=true}
  // el contador abre su puerta un segundo y cuenta las vibraciones que pasan (D.cy, en D.tc segundos); mientras la señal sea suficiente, renueva la lectura
  if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);D.cy+=fvib()*(1+.0016*Math.exp(-k))*dt;D.tc+=dt;if(k>k0&&k>=0){const ok=bajo()&&(l||D.A>.00035);if(k>=1){if(ok)S.f=Math.round(D.cy/D.tc+(rnd()-.5)*.8);else D.tp=9}D.cy=D.tc=0}mv=true;if(!bajo())S.f=0}
  if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.2}mv=true}
@@ -22,7 +26,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;const l=AUGON&&!WIN;const v=
 const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1);
 DYT.position.y=YE;const XD=()=>XF+DR.g+D.T*.001; // de dónde cuelga el dinamómetro: el tensor tira de él y la varilla del indicador sale lo que se estira el muelle
 function wSync(){const x=D.T*.001,X=XD();DYN.g.position.x=X;DYN.set(x);SED.position.set(X+.0020,YE,0);LZ.position.set(X+.0008,YE,0);{const a=XT-.0060-SED.position.x,b=.0036;SED.scale.x=Math.hypot(a,b);SED.rotation.z=Math.atan2(b,a)}EJE.rotation.z=-x/.0036;PAL.rotation.y=x/.0036*18+.5;
- CUN[0].g.position.x=S.x1;CUN[1].g.position.x=S.x2;HI.forEach((c,i)=>{const on=i===S.h;c.G.visible=HS[i][0].G.visible=on;if(!on)return;HS[i][0].pon(XG+.0050,S.x1,0,lin1(YE-YC,0,YL));HS[i][1].pon(S.x2,XF-.0036,0,lin1(0,YE-YC,YL));if(AUGON&&!WIN){for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.y[j]=D.A*Math.sin(u)*Math.cos(D.ph)-D.A*D.p3*Math.sin(3*u)*Math.cos(3*D.ph)}c.ins(S.x1,S.x2,0,D.y)}else{for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.am[j]=D.A*(Math.abs(Math.sin(u))+D.p3*Math.abs(Math.sin(3*u))*.6)}c.env(S.x1,S.x2,0,D.am)}});
+ CUN[0].g.position.x=S.x1;CUN[1].g.position.x=S.x2;HI.forEach((c,i)=>{const on=i===S.h;c.G.visible=HS[i][0].G.visible=on;if(!on)return;HS[i][0].pon(XG+.0050,S.x1,0,lin1(YE-YC,0,YL));HS[i][1].pon(S.x2,XF-.0036,0,lin1(0,YE-YC,YL));if(D.gy>0){const k=(D.gx-S.x1)/lon();for(let j=0;j<=N0;j++){const u=j/N0;D.Y[j]=-D.gy*(u<k?u/k:(1-u)/(1-k))}c.ins(S.x1,S.x2,0,D.Y)}else if(AUGON&&!WIN){for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.y[j]=D.A*Math.sin(u)*Math.cos(D.ph)-D.A*D.p3*Math.sin(3*u)*Math.cos(3*D.ph)}c.ins(S.x1,S.x2,0,D.y)}else{for(let j=0;j<=N0;j++){const u=j/N0*Math.PI;D.am[j]=D.A*(Math.abs(Math.sin(u))+D.p3*Math.abs(Math.sin(3*u))*.6)}c.env(S.x1,S.x2,0,D.am)}});
  MAN.material.uniforms.uA.value=bajo()?D.A*1000:0;DSC.set((S.f/1000).toFixed(3));osciSync()}
 function osciSync(){const u=-S.x1/lon()*Math.PI,l=AUGON&&!WIN,A=bajo()?D.A:0;OSC.pon(S.td,S.vd);OSC.D.set([(Math.round(A/3e-5)*3e-5).toFixed(5),D.p3.toFixed(2),fvib().toFixed(1),S.td,S.vd,Math.sin(u).toFixed(3),Math.sin(3*u).toFixed(3),l?D.ph.toFixed(3):-1].join('|'));const t=tdTxt(S.td)+'/div';if(CAPO.lastChild.textContent!==t)CAPO.lastChild.textContent=t}
 const CAPO=document.createElement('figcaption');CAPO.innerHTML='<span class="lg">Osciloscopio, </span><span></span>';
@@ -63,5 +67,5 @@ mcTabs(HIL.map((h,i)=>[i,h.n]),()=>S.h,hilo,'Hilo');
 mcSl(()=>({l:()=>'Tensión',n:'Tensión del hilo, con la palomilla',a:TMN,b:TMX2,s:.5,f:.5,g:()=>S.T,w:setT,hl:'pal'}));
 mcSl(()=>({l:()=>'Cuñas',n:'Separación de las cuñas',a:LMN*1000,b:LMX*1000,s:1,f:1,g:()=>lon()*1000,w:v=>setL(v/1000),hl:'cun'}));
 mcActs([{go:true,h:()=>IP+'<span>Pulsar el hilo</span>',on:pulsa}]);
-const API={D,OSC,setO,setT,setL,setX,hilo,pulsa,frec,lon,wSync,HIL,HI};
+const API={DEDO,SDE,GT,dedo,suelta,D,OSC,setO,setT,setL,setX,hilo,pulsa,frec,lon,wSync,HIL,HI};
 setTimeout(()=>{if(D.A===0&&window.__draw!==false)pulsa()},900);
