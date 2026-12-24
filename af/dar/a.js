@@ -19,7 +19,9 @@ const PIE=new Body(SC);{PIE.add(lathe([[.0056,-.0010],[.0110,-.0010],[.0118,.004
 for(const q of COL)wetMesh(TUB,lathe([[.0041,.0040],[.0072,.0046],[.0060,.0072],[.0041,.0100]],.0006,28).translate(q.x,YA,0),glassMat({solid:true,col:'#d3dcda'}),3);
 // salida en cuello de cisne: la tubería sube y vuelve a bajar, de modo que siempre va llena; HS, altura de la boca sobre el eje
 const XC=XE+.056,YC=YA+HS,CUR=new THREE.CatmullRomCurve3([V3(XE-.0005,YA,0),V3(XE+.0100,YA+.0002,0),V3(XE+.0195,YA+.0062,0),V3(XE+.0235,YA+.0200,0),V3(XE+.0270,YA+.0380,0),V3(XE+.0385,YA+.0490,0),V3(XE+.0510,YA+.0440,0),V3(XE+.0558,YA+.0350,0),V3(XC,YC,0)],false,'centripetal');
-{const g=new THREE.TubeGeometry(CUR,72,.0055,24,false);wetMesh(TUB,g,gT,3);wetMesh(TUB,g,gB,0);{const n=72,w=new THREE.TubeGeometry(CUR,n,.0050,24,false),a=[];for(let i=0;i<=n;i++){const t=CUR.getTangentAt(i/n);for(let j=0;j<=24;j++)a.push(t.x,t.y,t.z)}w.setAttribute('aT',new THREE.Float32BufferAttribute(a,3));aguaTubo(TUB,w,.0050,PLA)}wetMesh(TUB,new THREE.RingGeometry(.0035,.0055,28).rotateX(Math.PI/2).translate(XC,YC,0),glassMat({solid:true,side:THREE.DoubleSide,col:'#d3dcda'}),3)}
+// el agua del cuello: NEC.pon(vc, y) la corta cuando entra aire por la boca (vc, de 0, lleno, a 1); entonces solo queda en la rama que sube, hasta la altura y del agua del depósito
+const NEC={h:[],c:0,m:-1,r:new THREE.Mesh(new THREE.TorusGeometry(.0046,.0004,6,28),new THREE.MeshBasicMaterial({color:lin('#2f6078'),toneMapped:false})),pon(vc,y){let k=0;while(k<this.c&&this.h[k]<y)k++;const m=Math.round(72+(k-72)*vc);if(m===this.m)return;this.m=m;this.w.geometry.setDrawRange(0,m*24*6);this.r.visible=m<72;if(m<72){this.r.position.copy(CUR.getPointAt(m/72));this.r.quaternion.setFromUnitVectors(V3(0,0,1),CUR.getTangentAt(m/72))}}};for(let i=0;i<=72;i++){NEC.h.push(CUR.getPointAt(i/72).y-YA);if(NEC.h[i]>NEC.h[NEC.c])NEC.c=i}TUB.add(NEC.r);
+{const g=new THREE.TubeGeometry(CUR,72,.0055,24,false);wetMesh(TUB,g,gT,3);wetMesh(TUB,g,gB,0);{const n=72,w=new THREE.TubeGeometry(CUR,n,.0050,24,false),a=[];for(let i=0;i<=n;i++){const t=CUR.getTangentAt(i/n);for(let j=0;j<=24;j++)a.push(t.x,t.y,t.z)}w.setAttribute('aT',new THREE.Float32BufferAttribute(a,3));NEC.w=aguaTubo(TUB,w,.0050,PLA)}wetMesh(TUB,new THREE.RingGeometry(.0035,.0055,28).rotateX(Math.PI/2).translate(XC,YC,0),glassMat({solid:true,side:THREE.DoubleSide,col:'#d3dcda'}),3)}
 
 /* ================= el tablero con las escalas ================= */
 // Detrás de los tubos: una raya cada centímetro y, junto al primer tubo y al último, una escala en milímetros. El cero, en el eje de la tubería
@@ -49,8 +51,8 @@ const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:140});CAU.upd(YA+.30,tr
 const STW=stopwatch(MX(.060,0,.120,0,-.10));CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.04;CAL_T.position.set(-.215,.0004,.115);
 /* ================= el agua que cae ================= */
 const JO=jet(SC,{r:.0045,n:90,ond:.6}),VAP=boca(SC,V3(XC-.0606,YS+.0006+.1466,0),{n:40,ond:.5}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
-/* ================= para la ventana de medida: la boca de la tubería, suelta, y la regla ================= */
-const BOC=new THREE.Group();SC.add(BOC);BOC.position.set(0,2.2,0);const BOB=new Body(BOC);BOB.add(lathe([[.0055,-.050],[.0055,0],[.0035,0],[.0035,-.050]],.0002,56,{cl:true}),mat('#a9c6d2',.30,0,{grain:.000006,gs:.02,id:'boc'}),AZ).add(lathe([[.0035,-.012],[0,-.012]],.0001,40),M.blk2,AZ);BOB.done();
-const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.7,0);for(const q of[...RGL.casters,...BOB.casters])q.userData.noFit=true;BOC.traverse(q=>{q.userData.noFis=true;q.layers.set(3)}); // en la capa 3: solo se ve en la ventana de medida, y no da sombra en la mesa
+/* ================= la regla ================= */
+// De plástico blanco, de 50 cm. Descansa de canto, apoyada en los pies del tablero (RRE); para medir la distancia entre los tubos se acerca a ellos
+const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=MX(-.343,.0263,.0592,-.10);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(GR.M,VAS,CAL);
+movil(GR.M,VAS,CAL,RGG);
