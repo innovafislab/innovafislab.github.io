@@ -871,7 +871,7 @@ function stopwatch(m,k=[[-4,36],[-11,44],[-15,56],[-10,68],[3,73],[15,65],[15,52
  O.d=dispMesh(B.g,.0372,.0133,dispMat(CHR.t),mul(m,MX(0,.01692,-.0042,-Math.PI/2)));for(const c of B.casters)c.userData.k='chr';q.userData.k=O.d.userData.k='chr';CHR.set(chrTxt(0));return O}
 
 /* ================= la mesa del laboratorio ================= */
-// Tablero laminado azul con canto de goma, como los de los laboratorios de la URJC, sobre un mueble blanco. SCN.edge = {z, t}: canto de delante en z y grosor t, si ahí se sujetan mordazas; SCN.hole: hueco [x0, x1, z0, z1] de un fregadero.
+// Tablero laminado azul con canto de goma, como los de los laboratorios de la URJC, sobre un mueble blanco. SCN.edge = {z, t, x}: canto de delante en z y grosor t, si se sujetan mordazas al tablero; x, el canto derecho, si van en ese; SCN.hole: hueco [x0, x1, z0, z1] de un fregadero.
 const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,cx=(TBL.x0+TBL.x1)/2,cz=(TBL.z0+TBL.z1)/2,t=E?E.t:.030,g4=v=>v.toFixed(4),V2=(a,b)=>'vec2('+g4(a)+','+g4(b)+')';SC.add(G);
  // el dibujo del laminado se calcula una vez, en una imagen de todo el tablero (r: tono; g: roces; b: rugosidad); de cerca se le suma el moteado
  const LAM='vec4 a=texture2D(tN,p*1.3+.21),b=texture2D(tN,p*4.7+.37),e=texture2D(tN,vec2(p.x*.61+p.y*.22,p.y*.57-p.x*.2)+.6);float q=b.b*.55+e.b*.45;vec3 l=vec3(1.+(a.g-.5)*.045+(e.g-.5)*.035+(b.r-.5)*.04,q,(a.g-.5)*.26+(e.g-.5)*.16+q*.12);',tLa=CORTO?(()=>{const w=COARSE?1024:2048,rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false}),m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D tN;void main(){vec2 p='+V2(TBL.x0,TBL.z0)+'+u*'+V2(W,D)+';'+LAM+'gl_FragColor=vec4(l.r*.5,l.g,l.b+.5,1.);}'}),z=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),o=R3.getRenderTarget();q.frustumCulled=false;z.add(q);R3.setRenderTarget(rt);R3.render(z,new THREE.Camera());R3.setRenderTarget(o);m.dispose();q.geometry.dispose();return rt.texture})():null;
@@ -884,7 +884,7 @@ const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.
  const st=E?.075:.034,B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);
  if(E)for(const s of[-1,1])B.add(rbox(W-.056,.0018,st-.016,.0003,.06),mb,MX(0,-t+.0012,s*(D/2-.028-(st-.016)/2))).add(rbox(st-.016,.0018,D-.056,.0003,.06),mb,MX(s*(W/2-.028-(st-.016)/2),-t+.0012,0)); // la cara de abajo del tablero, hasta detrás de las paredes del mueble
  for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
- if(E){const S=new Body(SC);S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
+ if(E){const S=new Body(SC);E.x===undefined?S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104)):S.add(rbox(.62,E.t-.001,D-.001,.002,.2),M.gom,MX(E.x-.3104,-E.t/2-.0009,cz));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
  G.traverse(q=>{q.userData.noFit=true;q.renderOrder=q===m?800:810});return G})(); // la mesa, después de los aparatos: solo se pinta lo que no tapan
 // Rejilla de ranuras en una chapa plana. w: largo de las ranuras (a lo largo de x); n: cuántas (una tras otra a lo largo de y); p: de una a la siguiente; mt: el material de la chapa; m: dónde va, mirando a +z, una décima por delante de la cara. Cada ranura ocupa el 43 % del paso y enseña el canto de la chapa del lado de allá. Lo que tapa cada punto de la pantalla se calcula entero: de lejos se funden en un gris. Hechas con listones, en movimiento hacían aguas y al pararse cambiaban de aspecto
 const REJAS=new Map();function rejilla(B,w,n,p,mt,m){const L=w*1.06,g=new THREE.PlaneGeometry(L,n*p,Math.max(1,Math.round(L/.018)),Math.max(1,Math.round(n*p/.018))),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(u.getX(i)*2-1)*1.06,u.getY(i)*n-.5);
@@ -1368,22 +1368,32 @@ function brazoP(B,x0,z0,y,x1,z1,r,rp=.005,gris=true){const a=Math.atan2(-(z0-z1)
 /* ----- base de chapa plegada, gris oscura, con la varilla a dx de su centro; ocupa w × d ----- */
 const baseCh=(B,x,z,w,d)=>{const c=mat('#3d4752',.42,.15,{grain:.00006,gs:.020,cloud:.3,scr:.25,id:'bch'});B.push(MX(x,0,z));B.add(rbox(w,.0050,d,.0016,.012),c,MX(0,.0270,0));for(const s of[-1,1]){B.add(rbox(w,.0130,.0040,.0012,.012),c,MX(0,.0205,s*(d/2-.0020)));for(const q of[-1,1])B.add(rbox(.0190,.0240,.0040,.0012,.012),c,MX(q*(w/2-.0095),.0125,s*(d/2-.0020))).add(rbox(.0200,.0040,.0090,.0012,.01),M.gom,MX(q*(w/2-.0095),.0021,s*(d/2-.0040)))}B.pop();return B};
 /* ================= cuerda que vibra ================= */
-// Vibra en el plano vertical z = 0. Cuando va deprisa se ve como en la realidad: una banda translúcida entre los dos extremos del movimiento, más marcada en los bordes, donde la cuerda pasa más tiempo; en los nodos queda nítida. env(x0, x1, y0, A): esa banda, con la amplitud A[i] de cada punto (m); ins(x0, x1, y0, Y): la cuerda en un instante, con el desplazamiento Y[i]
+// Vibra de arriba abajo y, cuando se abre mucho, también algo hacia los lados: cada punto recorre una elipse estrecha, como se ve en las cuerdas de verdad. Cuando va deprisa se ve como en la realidad: una superficie translúcida con esa forma, más marcada donde la cuerda pasa más tiempo o se mira de canto; en los nodos queda nítida.
+// Tiene volumen: se ve desde cualquier lado, también de perfil y desde arriba. env(x0, x1, y0, A, sue, B, sg, C): esa superficie, con lo que se mueve cada punto en vertical, A[i], y a los lados, B[i] (m; si no se da, sale de A); sue(u): altura por debajo de la que no puede pasar a una distancia u del final; sg[i]: signo del huso; C[i]: altura del centro del movimiento, si no es la de reposo.
+// ins(x0, x1, y0, Y, Z): la cuerda en un instante, con el desplazamiento de cada punto, vertical Y[i] y hacia los lados Z[i]. gira(a): inclina el plano en el que vibra
 // o: n, tramos; r, radio (m); col, color
 // Cordón torcido en las cuerdas que se deforman. uv.x: longitud (m); uv.y: vuelta (0…1); pa: paso de cada cabo (m); nc: cabos
 function torcido(m,pa=.0022,nc=2){m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vSV;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSV=uv;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vSV;').replace('#include <color_fragment>','#include <color_fragment>\n{float a=vSV.x/'+pa.toFixed(5)+',b=a+vSV.y*'+nc.toFixed(1)+',t=fract(b)*2.-1.,h=sqrt(max(0.,1.-t*t)),f=smoothstep(.35,.9,fwidth(a));float g=fract(sin(floor(b)*7.13)*437.5);diffuseColor.rgb*=mix((.36+.74*h)*(.88+.22*g),.90,f);}')};m.extensions={derivatives:true};m.customProgramCacheKey=()=>'tor'+pa+nc;return m}
-function cuerda(par,o){const n=o.n||240,r=o.r,G=new THREE.Group();par.add(G);const m=5,P=new Float32Array((n+1)*m*3),T=new Float32Array((n+1)*m),A=new Float32Array((n+1)*m),I=[];for(let i=0;i<=n;i++)for(let j=0;j<m;j++)T[i*m+j]=j/(m-1)*2-1;for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,b,b+1,a+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aT',new THREE.BufferAttribute(T,1));g.setAttribute('aA',new THREE.BufferAttribute(A,1));g.setIndex(I);
- const mt=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{uC:{value:new THREE.Color(o.env||o.col)},uR:{value:r},uT:{value:0}},vertexShader:'attribute float aT,aA;varying float vT,vA;void main(){vT=aT;vA=aA;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying float vT,vA;uniform vec3 uC;uniform float uR,uT;void main(){
- // tiempo que pasa el hilo en cada altura: mucho en los extremos, poco en el centro; se añaden unas pocas imágenes sueltas, como las que retiene el ojo
- float k=uR/max(vA+uR,1e-6),q=max(0.,1.-vT*vT),a=${(o.op||2.7).toFixed(2)}*2.*k/(3.14159*sqrt(q+1.4*k)),p=max(fwidth(vT),1e-4),L=0.;for(int i=0;i<5;i++){float t=sin(uT*(1.1+.23*float(i))+float(i)*2.4);L+=clamp((k-abs(vT/(1.-k)-t))/p+.5,0.,1.)*min(1.,2.*k/p);}
- a=clamp(a+${(o.vel??.055).toFixed(3)}*smoothstep(1.,.96,abs(vT))+L*.16,0.,.86);a=mix(1.,a,smoothstep(.0002,.0022,vA));vec3 c=uC*mix(1.,.80,smoothstep(.0,.9,abs(vT)));gl_FragColor=vec4(c,a);}`}),E=new THREE.Mesh(g,mt);E.frustumCulled=false;E.userData.noFit=true;E.renderOrder=6;E.onBeforeRender=()=>{mt.uniforms.uT.value=performance.now()/1000%600};mt.extensions={derivatives:true};G.add(E);
+const ELI=(M,k=.34)=>{const t=Math.min(1,Math.max(0,(M-.0020)/.0060));return k*t*t*(3-2*t)}; // lo que se mueve a los lados, en parte de lo que se mueve en vertical: solo si se abre bastante
+function cuerda(par,o){const n=o.n||240,r=o.r,G=new THREE.Group();par.add(G);const m=20,nv=(n+1)*(m+1),P=new Float32Array(nv*3),T=new Float32Array(nv),A=new Float32Array(nv*4),SG=new Float32Array(nv),I=[];for(let i=0;i<=n;i++)for(let j=0;j<=m;j++)T[i*(m+1)+j]=j/m*2*Math.PI;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*(m+1)+j,b=a+m+1;I.push(a,b,a+1,b,b+1,a+1)}
+ const g=new THREE.BufferGeometry(),at=(k,a,q)=>{const t=new THREE.BufferAttribute(a,q);t.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,t);return t},aP=at('position',P,3),aA=at('aA',A,4),aS=at('aS',SG,1);g.setAttribute('aT',new THREE.BufferAttribute(T,1));g.setIndex(I);
+ // aT: ángulo en la elipse; aA: semiejes (vertical y horizontal) y lo que cambian a lo largo de la cuerda; aS: 0 o π, según el huso
+ const mt=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{uC:{value:new THREE.Color(o.env||o.col)},uR:{value:r},uT:{value:0}},vertexShader:'attribute float aT,aS;attribute vec4 aA;varying float vT;varying vec2 vA;varying vec3 vN,vV;varying float vS;void main(){vT=aT;vS=aS;vA=aA.xy;float c=cos(aT),s=sin(aT);vN=normalMatrix*vec3(-(aA.z*aA.y*c*c+aA.x*aA.w*s*s),aA.y*c,aA.x*s);vec4 q=modelViewMatrix*vec4(position,1.);vV=-q.xyz;gl_Position=projectionMatrix*q;}',
+  fragmentShader:`varying float vT,vS;varying vec2 vA;varying vec3 vN,vV;uniform vec3 uC;uniform float uR,uT;void main(){
+ // tiempo que pasa la cuerda en cada sitio de la elipse: el que tarda en recorrerlo; de canto se atraviesa más superficie. Se añaden unas pocas imágenes sueltas, como las que retiene el ojo, que van girando despacio
+ float c=cos(vT),s=sin(vT),v=sqrt(vA.x*vA.x*s*s+vA.y*vA.y*c*c),nv=isOrthographic?abs(normalize(vN).z):abs(dot(normalize(vN),normalize(vV))),k=uR/(3.14159*max(v,uR*.5)),w=max(fwidth(vT)*v,1e-6),L=0.;
+ for(int i=0;i<5;i++){float t=uT*(.55+.13*float(i))+float(i)*2.4+vS,d=abs(mod(vT-t+3.14159,6.28318)-3.14159)*v;L+=clamp((uR-d)/w+.5,0.,1.)*min(1.,2.*uR/w);}
+ float a=1.-exp(-(${(o.op||2.7).toFixed(2)}*k+${((o.vel??.055)*.45).toFixed(4)})/max(nv,.10));a=clamp(a+L*.17,0.,.86);a=mix(1.,a,smoothstep(.0002,.0022,vA.x-uR));gl_FragColor=vec4(uC*mix(.80,1.,smoothstep(.10,.65,nv)),a);}`}),E=new THREE.Mesh(g,mt);E.frustumCulled=false;E.userData.noFit=true;E.renderOrder=6;E.onBeforeRender=()=>{mt.uniforms.uT.value=performance.now()/1000%600};mt.extensions={derivatives:true};G.add(E);
  const k=10,Q=new Float32Array((n+1)*k*3),N=new Float32Array((n+1)*k*3),J=[];for(let i=0;i<n;i++)for(let j=0;j<k-1;j++){const a=i*k+j,b=a+1;J.push(a,b,a+k,b,b+k,a+k)}
  const tb=c=>{const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.BufferAttribute(Q.slice(),3));h.setAttribute('normal',new THREE.BufferAttribute(N.slice(),3));const U=new Float32Array((n+1)*k*2);for(let i=0;i<=n;i++)for(let j=0;j<k;j++)U[(i*k+j)*2+1]=j/(k-1);h.setAttribute('uv',new THREE.BufferAttribute(U,2));h.setIndex(J);const q=new THREE.Mesh(h,c);q.frustumCulled=false;q.userData.noFit=true;G.add(q);
-  q.pon=(x0,x1,y0,Y,rr=r)=>{const p=h.attributes.position.array,u=h.attributes.normal.array,dx=(x1-x0)/n;for(let i=0;i<=n;i++){const s=((Y[Math.min(n,i+1)]||0)-(Y[Math.max(0,i-1)]||0))/(dx*(i===0||i===n?1:2)),l=Math.hypot(1,s),nx=-s/l,ny=1/l;for(let j=0;j<k;j++){const f=j/(k-1)*6.28319,c=Math.cos(f),e=Math.sin(f),o=(i*k+j)*3;u[o]=nx*c;u[o+1]=ny*c;u[o+2]=e;p[o]=x0+dx*i+rr*nx*c;p[o+1]=y0+(Y[i]||0)+rr*ny*c;p[o+2]=rr*e;U[(i*k+j)*2]=x0+dx*i}}h.attributes.position.needsUpdate=h.attributes.normal.needsUpdate=h.attributes.uv.needsUpdate=true};return q};
+  q.pon=(x0,x1,y0,Y,rr=r,Zl=null)=>{const p=h.attributes.position.array,u=h.attributes.normal.array,dx=(x1-x0)/n;for(let i=0;i<=n;i++){const s=((Y[Math.min(n,i+1)]||0)-(Y[Math.max(0,i-1)]||0))/(dx*(i===0||i===n?1:2)),l=Math.hypot(1,s),nx=-s/l,ny=1/l;for(let j=0;j<k;j++){const f=j/(k-1)*6.28319,c=Math.cos(f),e=Math.sin(f),o=(i*k+j)*3;u[o]=nx*c;u[o+1]=ny*c;u[o+2]=e;p[o]=x0+dx*i+rr*nx*c;p[o+1]=y0+(Y[i]||0)+rr*ny*c;p[o+2]=(Zl?Zl[i]:0)+rr*e;U[(i*k+j)*2]=x0+dx*i}}h.attributes.position.needsUpdate=h.attributes.normal.needsUpdate=h.attributes.uv.needsUpdate=true};return q};
  const TB=tb((o.tor?m=>torcido(m,...o.tor):m=>m)(new THREE.MeshStandardMaterial({color:lin(o.col),roughness:o.ro??.55,metalness:o.me??0,envMapIntensity:.9,emissive:lin(o.me?'#000000':o.col),emissiveIntensity:o.em??.45}))),Z=new Float32Array(n+1);
- return {G,n,E,T:TB,tb,env(x0,x1,y0,Am,sue){const dx=(x1-x0)/n;let mx=0;for(let i=0;i<=n;i++){const a=Am[i];if(a>mx)mx=a;for(let j=0;j<m;j++){const o=i*m+j;P[3*o]=x0+dx*i;P[3*o+1]=y0+(sue?Math.max(T[o]*(a+r),sue(x1-x0-dx*i)-r):T[o]*(a+r));P[3*o+2]=0;A[o]=a}}g.attributes.position.needsUpdate=g.attributes.aA.needsUpdate=true;E.visible=mx>.00025;TB.visible=!E.visible;if(TB.visible)TB.pon(x0,x1,y0,Z)},ins(x0,x1,y0,Y){E.visible=false;TB.visible=true;TB.pon(x0,x1,y0,Y)}}}
+ let h0='';
+ return {G,n,E,T:TB,tb,gira(a){E.rotation.x=a},env(x0,x1,y0,Am,sue,Bm,sg,Cm){const dx=(x1-x0)/n;let mx=0,hs=0;for(let i=0;i<=n;i++){const a=Am[i];if(a>mx)mx=a;hs=(hs*31+a*1e6+(Bm?Bm[i]*3e5:0)+(Cm?Cm[i]*7e5:0)+(sg?sg[i]:0))%1e9}E.visible=mx>.00025;TB.visible=!E.visible;if(TB.visible){TB.pon(x0,x1,y0,Z);return}
+  const h=[x0,x1,y0,mx,hs].join();if(h===h0)return;h0=h;const e=ELI(mx),q0=i=>Math.min(1,i*dx/.006),a=i=>Am[i]*q0(i)+r,b=i=>(Bm?Bm[i]:Am[i]*e*Math.min(1,i*dx/.04))*q0(i)+r; // q0: donde está atada sale cerrada, no abierta como un tubo
+ 
+  for(let i=0;i<=n;i++){const ai=a(i),bi=b(i),p=Math.max(0,i-1),q=Math.min(n,i+1),da=(a(q)-a(p))/(dx*(q-p)),db=(b(q)-b(p))/(dx*(q-p)),y1=sue?sue(x1-x0-dx*i)-r:-1e9,sn=sg&&sg[i]<0?Math.PI:0,cn=Cm?Cm[i]:0;for(let j=0;j<=m;j++){const o=i*(m+1)+j,t=T[o];P[3*o]=x0+dx*i;P[3*o+1]=y0+Math.max(y1,cn+ai*Math.cos(t));P[3*o+2]=bi*Math.sin(t);A[4*o]=ai;A[4*o+1]=bi;A[4*o+2]=da;A[4*o+3]=db;SG[o]=sn}}
+  aP.needsUpdate=aA.needsUpdate=aS.needsUpdate=true},ins(x0,x1,y0,Y,Zl){h0='';E.visible=false;TB.visible=true;TB.pon(x0,x1,y0,Y,r,Zl)}}}
 /* ================= piezas de las prácticas de Mecánica Clásica ================= */
 // Copiadas de las fotos de las fichas y de los fabricantes, sin marcas y con los rótulos en español. Medidas en milímetros donde se indica; el resto, en metros.
 const Mm=(x=0,y=0,z=0,a=0,b=0,c=0)=>MX(x/1000,y/1000,z/1000,a,b,c);
@@ -1734,12 +1744,13 @@ const contN=(C,e)=>C.map((p,i)=>{const n=C.length,a=C[(i+n-1)%n],b=C[(i+1)%n],u=
  trozosN=(C,L)=>C.flatMap((p,i)=>{const q=C[(i+1)%C.length],n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/L));return Array.from({length:n},(_,j)=>[p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])});
 /* ================= ondas en una cuerda: el material del laboratorio ================= */
 // Medido en las fotos del 21 de abril de 2023 (el montaje), del 20 de septiembre de 2024 (el vibrador, el generador y las mordazas, de cerca) y del 16 de noviembre de 2020 (el portaplacas), y en las hojas de los fabricantes (la rueda de la polea, 50 mm). Va detrás de mec_piezas.js, fai_sop.js y fai_mal.js. Sin marcas y con los rótulos en español
-const VM={
+// MBV: lo que sube la membrana del vibrador, que va con el vástago: entera en el centro y cada vez menos hacia el borde (m)
+const MBV={value:0},VM={
  neg:mat('#18191c',.41,.04,{grain:.000030,gs:.0095,cloud:.16,scr:.24,wear:.16,wcol:'#6a6d70',dust:.04,id:'vne'}),      // cuerpo del vibrador
  lis:mat('#141517',.24,.02,{cloud:.2,scr:.2,dust:.03,id:'vli'}),                                                        // sus bornes y el portafusibles
  fie:mat('#121214',.94,0,{grain:.00012,gs:.0060,cloud:.3,dust:.09,id:'vfi'}),                                            // el fieltro de su pie
  pos:mat('#54585c',.46,.05,{cloud:.2,scr:.2,id:'vpo'}),
- mem:mat('#8f5b3b',.86,0,{grain:.00005,gs:.004,cloud:.25,id:'vme',frag:'{vec2 p=vOP.xz*1000./1.1,g=abs(fract(p)-.5);float px=max(fwidth(p.x),fwidth(p.y)),w=clamp(1.2-px*1.6,0.,1.);diffuseColor.rgb*=1.-.30*w*smoothstep(.26,.40,max(g.x,g.y));}'}), // tela de la membrana
+ mem:mat('#8f5b3b',.86,0,{grain:.00005,gs:.004,cloud:.25,id:'vme',uniforms:{uMb:MBV},vhead:'uniform float uMb;',vert:'transformed.y+=uMb*smoothstep(.0432,.0150,length(position.xz))*step(.0395,position.y);',frag:'{vec2 p=vOP.xz*1000./1.1,g=abs(fract(p)-.5);float px=max(fwidth(p.x),fwidth(p.y)),w=clamp(1.2-px*1.6,0.,1.);diffuseColor.rgb*=1.-.30*w*smoothstep(.26,.40,max(g.x,g.y));}'}), // tela de la membrana
  alu:mat('#c7c8c7',.30,.90,{brush:1,scr:.30,cloud:.25,dust:.03,id:'val'}),
  cad:mat('#b4b6b0',.38,.86,{brush:2,scr:.50,cloud:.30,dust:.04,id:'vca'}),                                              // aluminio del portaplacas
  gri:mat('#999e9f',.46,0,{grain:.000016,gs:.018,cloud:.20,scr:.28,wear:.25,wcol:'#c4c8c8',dust:.05,id:'vgr'}),            // plástico gris: moletas, palomillas y platos
@@ -1907,7 +1918,7 @@ for(const m of MATS)if(m.userData.o.id==='canto')m.userData.o.vert=m.userData.o.
 for(const b of BODIES)for(const q of b.g.children)if(q.isMesh&&q.material.userData.o&&q.material.userData.o.id==='canto'){const I=q.geometry.index.array,N=q.geometry.attributes.normal.array;for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}for(let i=0;i<N.length;i++)N[i]=-N[i];b.L.N.set(N,3*q.userData.v0)}
 /* ================= el vibrador ================= */
 // El cuerpo se puede girar en la mesa; el vástago, no: su agujero mira siempre a la polea
-const VIB=new THREE.Group();VIB.position.x=X0;SC.add(VIB);const VBN=vibraN(VIB,.25,YC),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;const VIV=new THREE.Group();VIV.position.x=X0;SC.add(VIV);VIV.add(EJE);
+const VIB=new THREE.Group();VIB.position.x=X0;SC.add(VIB);const VBN=vibraN(VIB,.25,YC),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;const VAG=new THREE.Group();VAG.position.x=X0;SC.add(VAG);VAG.add(EJE);
 /* ================= la polea, en su portaplacas, sujeto por la mordaza al extremo de la mesa ================= */
 const PSO=new Body(SC),YHB=AY+mm(PLN.b-5.8);portaN(PSO,MX(XRO,YHB,ZH),2*PLN.g+.1,-38-YHB*1000);mordN(PSO,XE,ZH,SCN.edge.t*1000);PSO.done();
 const PLG=new THREE.Group();PLG.position.set(XP,AY,0);SC.add(PLG);const POL=poleaN(PLG);
@@ -2150,18 +2161,18 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
   u.uA.value=Math.min(1,t/.12)*(1-Math.pow(Math.max(0,(t-1.2)/.7),1.5))*(.74+.26*Math.cos(2*Math.PI*t/.62));return true};return H})();
 
 /* ================= bucle ================= */
-// La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
+// La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma. Si devuelve 'v', lo único que se mueve es una vibración muy pequeña (una membrana, un vástago): se dibuja unas treinta veces por segundo, sin rehacer los recuadros
 // VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
-let LT=0,RUN=false,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
+let LT=0,RUN=false,VIV=false,TV=0,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
 function loop(now){frame=0;if(document.hidden||ESPERA_)return;
- const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now));AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
+ const v0=VRS,sep=now-LT,dt=RUN||VIV?cl(sep/1000,0,1):0,ps=window.__frz||AFI.w&&!dirty||!RUN&&!VIV&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now)),an=!!ps&&ps!=='v';AFI.w=false;VIV=ps==='v';if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f||VIV&&now-TV>=30)dirty=true}if(dirty)TV=now;
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
- const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
+ const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=an;
  if(dirty&&!BAKE.nuevo){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}
- if(AFI.on&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
- if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();
+ if(AFI.on&&!AFI.ok&&!WIN&&!an&&!VIV&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
+ if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();else if(VIV&&!frame)frame=requestAnimationFrame(loop);
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=false}else invalidate()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=VIV=false}else invalidate()});
 /* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó ================= */
 const SESK='ifl:ses:'+location.pathname;
 function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB}))}catch(e){}}
@@ -2293,14 +2304,19 @@ const CAM_={},cam=(k,v)=>{const a=CAM_[k];CAM_[k]=v;return a!==undefined&&a!==v?
 const G=9.81,FMN=10,FMX=100,VEL=Math.sqrt(HP.M*G/HP.mu),F1=VEL/(2*HP.L),WR=F1/40; // VEL: velocidad de las ondas (m/s); F1: frecuencia del primer modo (Hz)
 const LAB={c:COD.c||''},SESV=1;
 // f: frecuencia (Hz); a: amplitud del generador (%); dg: cifra que cambian sus botones. Al abrir, la cuerda vibra cerca del segundo modo
-const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0};
+const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),C:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0,tv:0,yv:0};
 const arm=n=>n*F1;
+// lo que se mueve el vástago del vibrador (m), menos cuanto más deprisa va
+const VAS=f=>S.a/100*.00135/Math.sqrt(1+(f/95)**2);
 // amplitud de cada punto en régimen estacionario: un extremo se mueve con el vibrador y el otro está fijo en la polea
-function amp(f){const L=HP.L,k=2*Math.PI*f/VEL,d=WR/(2*f),a0=S.a/100*.00135/Math.sqrt(1+(f/95)**2),q=Math.sinh(k*d*L)**2+Math.sin(k*L)**2,o=new Float32Array(N0+1);for(let i=0;i<=N0;i++){const u=L*(1-i/N0),v=a0*Math.sqrt((Math.sin(k*u)**2+Math.sinh(k*d*u)**2)/q);o[i]=.032*Math.tanh(v/.032)}return o}
+function amp(f){const L=HP.L,k=2*Math.PI*f/VEL,d=WR/(2*f),a0=VAS(f),q=Math.sinh(k*d*L)**2+Math.sin(k*L)**2,o=new Float32Array(N0+1);for(let i=0;i<=N0;i++){const u=L*(1-i/N0),v=a0*Math.sqrt((Math.sin(k*u)**2+Math.sinh(k*d*u)**2)/q);o[i]=.032*Math.tanh(v/.032)}return o}
 let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else{D.A.set(AT);m=0;for(const v of AT)if(v>m)m=v}D.mx=m;
- D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv}
-function wSync(){if(AUGON)lenta();else{CU.env(X0,XP,0,D.A,GAR);EJE.position.y=0;COL.pon(0,0,0)}
+ D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}
+ // a su velocidad, el vástago y la membrana solo se ven temblar: unas treinta veces por segundo, en un punto cualquiera de su recorrido. 'v': lo único que se mueve es eso (core.js)
+ const v=!AUGON&&VAS(S.f)>3e-5;D.tv+=dt;if(!v)D.yv=0;else if(D.tv>=.028){D.tv=0;D.yv=VAS(S.f)*Math.sin(Math.random()*2*Math.PI)}
+ wSync();return mv||(v?'v':false)}
+function wSync(){if(AUGON)lenta();else{const y=EJE.position.y=window.__frz?0:D.yv;for(let i=0;i<14;i++)D.C[i]=y*(1-i/14)**2;CU.env(X0,XP,0,D.A,GAR,null,null,D.C);COL.pon(0,0,0)}MBV.value=EJE.position.y;
  {const t=S.f.toFixed(1)+'|'+S.dg;DSG.set(t);DSP.set(t)}KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0022:0)}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
@@ -2327,7 +2343,7 @@ PIN.el.append(fig('Cuerda',RZ1),fig('Generador',DSP.dom()));
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
 // La cuerda en cada instante, muy frenada: y = Re{ a0 e^(iwt) sen(K(L-x))/sen(KL) }, con K = k(1 - i d), que tiene en cuenta el rozamiento
-function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/VEL,d=WR/(2*S.f),a0=S.a/100*.00135/Math.sqrt(1+(S.f/95)**2),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
+function lenta(){const L=XP-D.x,k=2*Math.PI*S.f/VEL,d=WR/(2*S.f),a0=VAS(S.f),b=k*d,sr=Math.sin(k*L)*Math.cosh(b*L),si=-Math.cos(k*L)*Math.sinh(b*L),mr=a0/Math.sqrt(sr*sr+si*si),c=Math.min(1,.032/Math.max(1e-6,mr)*Math.tanh(mr/.032))*mr/2,g=D.ph-Math.atan2(si,sr)-Math.PI/2;
  for(let i=0;i<=N0;i++){const u=L*(1-i/N0);D.Y[i]=c*(Math.exp(b*u)*Math.cos(g+k*u)-Math.exp(-b*u)*Math.cos(g-k*u))}
  // La cuerda llega recta y tangente a la garganta. s: su pendiente. Si viene de abajo, se ciñe a la polea antes de la vertical de su eje; si viene de arriba, después
  const s=-D.Y[N0-1]*N0/L,t=Math.atan(s),al=RGA*(1/Math.cos(t)-1),u0=RGA*Math.max(0,Math.sin(t));for(let i=N0;i>=0;i--){const u=L*(1-i/N0);if(u>.16)break;D.Y[i]=u<u0?GAR(u):D.Y[i]+al*Math.exp(-(((u-u0)/.05)**2))}
@@ -2341,7 +2357,7 @@ mcSl(()=>({l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S
 /* ----- los datos de este montaje, en la guía y en el panel ----- */
 const TXL=()=>{const t=(HP.L*100).toFixed(2);return (LNG.en()?t+' ± 0.05':t.replace('.',',')+' ± 0,05')+' cm'};{const r=mcRow('dat');r.innerHTML='<span>Longitud</span><b></b>';mcBox.prepend(r);LNG.cambio.push(()=>{r.lastChild.innerHTML='<i>L</i> = '+TXL().replace(/ /g,'\u202f')})}
 LNG.guias.push(()=>{const e=$('#side .datos'),l='<i>L</i>&nbsp;=&nbsp;'+TXL().replace(/ /g,'&nbsp;');if(e)e.innerHTML=LNG.t('La longitud de la cuerda que vibra es '+l+'. Está medida con la cinta métrica, desde el vástago del vibrador hasta el punto de apoyo en la polea, y su error es media división de la cinta. La masa que cuelga es <i>M</i>&nbsp;=&nbsp;20,0&nbsp;±&nbsp;0,1&nbsp;g.','The length of the string that vibrates is '+l+'. It was measured with a tape measure, from the rod of the vibrator to the point where the string rests on the pulley, and its error is half a division of the tape. The hanging mass is <i>M</i>&nbsp;=&nbsp;20.0&nbsp;±&nbsp;0.1&nbsp;g.')});
-const API={D,HP,VEL,F1,S:()=>S,setF,setA,boton,arm,amp,wSync,applyState,CU,VIB,GNG,XP};
+const API={D,HP,VEL,F1,S:()=>S,setF,setA,boton,arm,amp,wSync,applyState,CU,VIB,EJE,GNG,XP};
 LNG.mas({'Modos normales de una cuerda tensa':'Normal modes of a stretched string','Longitud':'Length','Frecuencia':'Frequency','Frecuencia del generador':'Frequency of the generator','Amplitud':'Amplitude','Amplitud del generador':'Amplitude of the generator','Cuerda':'String','Generador':'Generator','Un trozo de la cuerda, cerca de la polea, visto de frente':'A piece of the string, near the pulley, seen from the front','La frecuencia del generador y un trozo de la cuerda, de cerca':'The frequency of the generator and a piece of the string, close up','Montaje en 3D: una cuerda elástica horizontal, unida por un extremo a un vibrador mecánico y tensada en el otro por una pesa que cuelga de una polea; delante, el generador de funciones, con la frecuencia en cifras rojas; la cuerda vibra y dibuja los husos de la onda estacionaria':'3D setup: a horizontal elastic string, attached at one end to a mechanical vibrator and stretched at the other by a weight that hangs over a pulley; in front, the function generator, with the frequency in red digits; the string vibrates and draws the loops of the standing wave'});LNG.ini();
 /* ================= los sonidos de la práctica ================= */
 // El vibrador ronronea a la frecuencia del generador, y la cuerda suena con ella tanto más cuanto más ancha es su vibración: al pasar por una resonancia se oye. A cámara lenta, una vibración de unos hercios ya no se oye
