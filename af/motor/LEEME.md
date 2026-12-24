@@ -54,6 +54,8 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - El panorama se lee en mapas cúbicos de 11 bits por color (`cubDe`): ni arcotangentes ni texturas de 16 bits.
 - La frecuencia de la tarjeta cambia tanto de un momento a otro que una medida suelta no dice nada: hay que intercalar la versión nueva con la de antes y quedarse con los mínimos.
 
+- La luz de cada vértice se calcula por rectángulos de píxeles: los puntos (sitio y dirección) van en una imagen, `gF` o `gM`, con el mismo orden que la de la luz, y cada pieza ocupa unas filas. Con `THREE.Points` salía lo mismo, pero el navegador monta un cuadradito por punto: en el portátil, 1,2 ms más por fotograma en `af/rot`, y el arranque, más lento. Quien cambie `B.L.P` o `B.L.N` a mano tiene que llamar a `deforma` (o a `needsUpdate`, como hasta ahora) para que se manden.
+
 ### Arranque (`pre.js`, `boot.js`)
 
 - La primera vez que se abre una práctica, el navegador traduce sus programas, uno por material: con ANGLE, de 100 a 400 ms cada uno. `pideProgramas` pide a la vez los de la primera imagen y espera sin bloquear la página; los demás, después, de uno en uno. De unos 3,5 s a 2 en el portátil.
