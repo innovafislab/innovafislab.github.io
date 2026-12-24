@@ -25,13 +25,13 @@ const G_CAP=(()=>{let r=null;return ()=>{if(r)return r;const {w,h,yc,y0,th,rf,rh
 // suelo de la caperuza: en planta, con las esquinas de fuera tan redondas como la caperuza
 const G_PIS=(()=>{let r=null;return ()=>{if(r)return r;const {w,rf,y0}=PR,X=prX(y0)-.0004,a=w-.0004,s=new THREE.Shape();s.moveTo(-a,-.0002);s.lineTo(a,-.0002);s.lineTo(a,X-rf);s.quadraticCurveTo(a-.0002,X-.0002,a-rf,X);s.lineTo(-a+rf,X);s.quadraticCurveTo(-a+.0002,X-.0002,-a,X-rf);s.closePath();return r=plancha(s,.0030,.0004,.011).applyMatrix4(new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0)))}})();
 // hilo rojo: como cobreS (emo_cob.js), con las espiras a la vista en el perfil: cerca del borde, el hueco entre dos espiras deja ver lo que hay detrás
-const prHil=(()=>{const p=1/PR.n1,W=.955;return mat('#7f2118',.19,.86,{id:'prh',uv:true,dust:.012,head:'uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;',frag:`
-vec3 hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*vec3(1.,0.,0.)),hN=normal;float hu=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*.10,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.36,.80,hp);
+const prHil=(()=>{const p=1/PR.n1,W=.955;return mat('#7f2118',.19,.86,{id:'prh',uv:true,dust:.012,uniforms:{uFi:FINO},head:'uniform float uFi;uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;',frag:`
+vec3 hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*vec3(1.,0.,0.)),hN=normal;float hu=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*.10,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(mix(.22,.36,uFi),mix(.46,.80,uFi),hp);
 float hq=(fract(hu)*2.-1.)/${W.toFixed(3)},ht=clamp(hq*(1.+.05*step(.86,hr)),-.985,.985),hc=sqrt(1.-ht*ht);
 {float g=abs(dot(hN,normalize(vViewPosition))),s=${PR.R.toFixed(4)}*(1.-sqrt(max(0.,1.-g*g)));if(!isOrthographic&&s<${(p/2*W).toFixed(6)}*(1.-hc)*(1.-hf))discard;}
 normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);float hg=texture2D(tN,vec2(vUU.y*.9,vUU.x*.021)).g;
 {float s=texture2D(tN,vec2(vUU.y*9.+hr,hr)).r;diffuseColor.rgb*=mix(1.,.82+.28*hr+.10*(s-.5),1.-smoothstep(.12,.40,hp))*(.90+.20*hg);roughnessFactor*=mix(1.02,.82+.40*hr,1.-hf);}
-float hin=1.-smoothstep(1.-min(.9,hp*1.3),1.+hp*1.3,abs(hq)),hv=mix(hin,.94,hf);diffuseColor.rgb=mix(vec3(.010,.0025,.002),diffuseColor.rgb,hv);metalnessFactor*=hv;roughnessFactor=mix(.6,roughnessFactor,hv);
+float hin=1.-smoothstep(1.-min(.9,hp*1.3),1.+hp*1.3,abs(hq)),hv=mix(hin,.94,hf);diffuseColor.rgb=mix(vec3(.010,.0025,.002),diffuseColor.rgb,hv);diffuseColor.rgb*=mix(vec3(1.),vec3(1.32,4.9,6.8),hf);totalEmissiveRadiance+=hf*(.25+clamp(IR.a,0.,1.))*vec3(.0040,.0150,.0170);metalnessFactor*=hv;roughnessFactor=mix(.6,roughnessFactor,hv);
 float hs=mix(.03+.97*smoothstep(.22,.92,hc),.72,hf);hs=mix(.10,hs,hv);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.15)),diffuseColor.rgb,mix(hc,.7,hf));IR*=vec4(vec3(hs),hs);cuF=hv*mix(.55+.45*smoothstep(.2,1.,hc),.86,hf)*(.66+.68*mix(hr,hg,hf));cuA=hA;cuN=hN;`,
  rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`,
  // las luces de la sala, que en un hilo salen como franjas a lo largo de la bobina: la ventana y dos tubos del techo
