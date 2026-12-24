@@ -1,0 +1,35 @@
+<h2>Objetivo</h2>
+<p>Medir el ciclo de histéresis de dos núcleos de hierro, uno macizo y otro laminado, y obtener de cada uno su campo de saturación, su campo remanente, su campo coercitivo y la energía que se pierde en cada ciclo.</p>
+<h2>Fundamento</h2>
+<p>La corriente de las bobinas crea en el núcleo una excitación magnética <b><i>H</i></b>. El hierro responde con su propia imanación <b><i>M</i></b>, y el campo magnético dentro del núcleo es</p>
+<div class="eq" data-tex="\vec B=\mu_0\left(\vec H+\vec M\right)" aria-label="vector B igual a mu sub cero por, abre paréntesis, vector H más vector M, cierra paréntesis"><b><i>B</i></b> = <i>μ</i><sub>0</sub>(<b><i>H</i></b> + <b><i>M</i></b>)</div>
+<p>La relación entre <i>B</i> y <i>H</i> no es una recta y depende de lo que le haya pasado antes al hierro. Al aumentar <i>H</i>, <i>B</i> crece cada vez más despacio hacia el campo de saturación, <i>B</i><sub>s</sub>. Al volver a <i>H</i>&nbsp;=&nbsp;0, el núcleo conserva un campo remanente, <i>B</i><sub>r</sub>. Para anularlo hay que aplicar una excitación en sentido contrario, el campo coercitivo, <i>H</i><sub>c</sub>.</p>
+<p>En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada. La energía que se pierde en cada ciclo es</p>
+<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U igual al volumen por la integral cerrada de H diferencial de B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
+<p>donde Vol es el volumen del núcleo. <i>H</i> se obtiene de la corriente <i>I</i> con la ley de Ampère:</p>
+<div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H por l igual a N sub uno por I más N sub dos por I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
+<p>donde <i>l</i> es la longitud media del circuito magnético, y <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>, las espiras de las dos bobinas, que están en serie.</p>
+<h2>Qué hacer</h2>
+<p>El montaje ya está hecho y encendido. La misma corriente <i>I</i> pasa por el amperímetro y por las dos bobinas. La sonda Hall está en el entrehierro, entre la rama derecha del núcleo y el yugo que lo cierra, y el teslámetro marca allí el campo <i>B</i>.</p>
+<p><b>Una serie.</b> «Corriente» cambia <i>I</i>; con sus signos − y +, de 0,05&nbsp;A en 0,05&nbsp;A. En cada serie, <i>I</i> tiene que cambiar siempre en el mismo sentido: si te pasas de un valor no vuelvas atrás, porque el hierro seguiría otro camino. «Invertir cables» cambia de borne las dos clavijas de la fuente, y la corriente pasa a ir en sentido contrario.</p>
+<div class="pp pp1">
+<p><b>Parte I: núcleo macizo.</b> Sube <i>I</i> hasta 2&nbsp;A para saturar el núcleo. Esta primera subida no forma parte del ciclo.</p>
+<p>Mide ahora las cuatro series del ciclo. Baja <i>I</i> hasta 0, anotando <i>I</i> y <i>B</i> cada 0,2&nbsp;A. Pulsa «Invertir cables» y sube hasta 2&nbsp;A en sentido contrario. Baja otra vez hasta 0. Pulsa de nuevo «Invertir cables» y sube hasta 2&nbsp;A.</p>
+<p>Al empezar cada subida anota más puntos, cada 0,05&nbsp;A, hasta que <i>B</i> haya cambiado de signo.</p>
+</div>
+<div class="pp pp2">
+<p><b>Parte II: núcleo laminado.</b> El otro núcleo está hecho de chapas finas. Al pasar a esta parte, la corriente baja a 0 y los núcleos se cambian.</p>
+<p>Sube <i>I</i> hasta 2&nbsp;A y mide las mismas cuatro series: bajada a 0, subida con los cables invertidos, bajada a 0 y subida con los cables como al principio. Al empezar cada subida anota más puntos, cada 0,05&nbsp;A.</p>
+</div>
+<p><b>Resultado.</b> Calcula <i>H</i> en cada medida y representa <i>B</i> frente a <i>H</i> para los dos núcleos. Obtén de cada curva <i>B</i><sub>s</sub>, <i>B</i><sub>r</sub>, <i>H</i><sub>c</sub> y la energía <i>U</i> que se pierde en cada ciclo; el área se puede calcular con la función polyarea de Matlab o contando cuadros en papel milimetrado.</p>
+<p>Calcula también la potencia que se perdería por histéresis en cada núcleo con una corriente alterna de 50&nbsp;Hz que llegara a saturarlo.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th>Serie</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, bajada</td><td>2,00</td><td></td><td></td></tr><tr><td></td><td>1,80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>2, subida, cables invertidos</td><td>−0,05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>3, bajada</td><td>−1,80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>4, subida</td><td>0,05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p><i>I</i> se lee en el amperímetro, en el alcance de 10&nbsp;A: su error es una unidad de la última cifra, 0,01&nbsp;A.</p>
+<p><i>B</i> se lee en el teslámetro, en militeslas. Su error es una unidad de la última cifra: 0,1&nbsp;mT hasta 200&nbsp;mT y 1&nbsp;mT por encima.</p>
+<table><tr><th>Núcleo</th><th><i>S</i> (cm<sup>2</sup>)</th><th><i>l</i> (cm)</th></tr><tr><td>Macizo</td><td>9,0 ± 0,1</td><td>36,4 ± 0,2</td></tr><tr><td>Laminado</td><td>9,0 ± 0,1</td><td>35,4 ± 0,2</td></tr></table>
+<p><i>S</i> es la sección del núcleo. Cada bobina tiene 600 espiras, <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600, y el entrehierro, el grueso de la sonda, <i>d</i>&nbsp;=&nbsp;2,0&nbsp;±&nbsp;0,1&nbsp;mm. Por las bobinas no deben pasar más de 2&nbsp;A.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca. Los mandos de la fuente y el selector del polímetro se giran arrastrándolos o tocando un número de su escala. Tocar las clavijas de la fuente las cambia de borne, y tocar el núcleo que espera en la mesa lo pone en el montaje. El altavoz quita o pone el sonido. El botón naranja enseña la corriente por los cables y el campo <b><i>B</i></b> dentro del núcleo.</p>
+<p class="note">Gemelo de la práctica: imanación con saturación e histéresis, distinta en cada hierro, y con el entrehierro de la sonda · CC BY-NC-SA 4.0</p>

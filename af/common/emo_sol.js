@@ -6,22 +6,6 @@ const SO={R:.0345,ch:.0300,e:.0026,mg:.0125,hz:.0105,sk:.0095,sy:.0225,sh:.0115}
 const SOL=[{n:300,d:.0400,l:.1600,w:.00050,i:'1,2 A'},{n:300,d:.0320,l:.1600,w:.00050,i:'1,2 A'},{n:300,d:.0260,l:.1600,w:.00050,i:'1,2 A'},{n:200,d:.0400,l:.1050,w:.00050,i:'1,2 A'},{n:100,d:.0400,l:.0530,w:.00050,i:'1,2 A'},{n:150,d:.0260,l:.1600,w:.00100,i:'4 A'},{n:75,d:.0260,l:.1600,w:.00100,i:'4 A'}];
 const soH=i=>SOL[i].l+2*(SO.e+SO.mg); // alto total, sin las hembrillas
 const soGri=mat('#a29f97',.48,0,{grain:.000030,gs:.024,cloud:.22,scr:.28,id:'sog'}),soCar=mat('#47474a',.50,0,{grain:.000020,gs:.02,cloud:.2,scr:.2,id:'soc'}),soHil=mat('#c8691e',.30,.80,{id:'soh'});
-// Hilo de cobre esmaltado en una capa: cada espira refleja la luz por su cuenta, y por eso las luces de la sala salen como franjas a lo largo de la bobina. W: parte del paso que ocupa el hilo; hu: color de lo que se ve entre espiras; eje: el de la bobina, en su marco
-const cobreS=(id,W,hu,o={})=>mat(o.col||'#d27a48',o.ro??.22,.90,{id:'cs'+id,uv:true,dust:.012,head:`uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;`,frag:`
-vec3 hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*vec3(${(o.eje||[0,1,0]).map(v=>v.toFixed(1)).join(',')})),hN=normal;float hu=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*${(o.irr??.30).toFixed(2)},hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.22,.55,hp);
-float hq=(fract(hu)*2.-1.)/${W.toFixed(3)},hin=${W>.93?'1.':'1.-smoothstep(1.-min(.9,hp*1.3),1.+hp*1.3,abs(hq))'},ht=clamp(hq*(1.+.08*step(.86,hr)),-.97,.97),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
-float hg=texture2D(tN,vec2(vUU.y*.9,vUU.x*.021)).g;
-{float s=texture2D(tN,vec2(vUU.y*9.+hr,hr)).r;diffuseColor.rgb*=mix(1.,.80+.34*hr+.12*(s-.5),1.-smoothstep(.12,.40,hp))*(.90+.20*hg);roughnessFactor*=mix(1.02,.80+.45*hr,1.-hf);}
-// algunas espiras quedan algo separadas: rayas oscuras alrededor del tubo
-{float k=step(.962,hr)*mix(smoothstep(.45,.95,abs(hq)),.42,smoothstep(.10,.32,hp))*(1.-smoothstep(.6,1.5,hp));diffuseColor.rgb*=1.-.72*k;}
-float hv=mix(hin,${Math.min(1,W>.93?1:W*1.04).toFixed(3)},hf);diffuseColor.rgb=mix(vec3(${lin(hu).toArray().map(v=>v.toFixed(4)).join(',')}),diffuseColor.rgb,hv);metalnessFactor*=hv;roughnessFactor=mix(.6,roughnessFactor,hv);
-float hs=mix(.30+.70*smoothstep(0.,.8,hc),.80,hf);hs=mix(.42,hs,hv);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.15)),diffuseColor.rgb,mix(hc,.7,hf));IR*=vec4(vec3(hs),hs);cuF=hv*mix(.55+.45*smoothstep(.2,1.,hc),.86,hf)*(.62+.76*mix(hr,hg,hf));cuA=hA;cuN=hN;`,
- rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`,
- // lo que refleja de las paredes, más apagado que las luces; y las luces: la ventana y dos tubos del techo
- after:`{float L=max(radiance.r,max(radiance.g,radiance.b));radiance*=mix(.86,1.12,smoothstep(.35,2.6,L));vec3 T=normalize(cross(cuA,cuN)),V=geometry.viewDir;float s=0.;
-#define FRJ(l,w,k) {vec3 H=normalize((viewMatrix*vec4(l,0.)).xyz+V);float a=dot(H,T)/w,b=dot(H,cuA)/.95,c=max(dot(H,cuN),.04);s+=k*exp(-(a*a+b*b)/(c*c))*step(.04,dot(H,cuN));}
-FRJ(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.105,5.)FRJ(vec3(-.18,.93,.32),.050,8.)FRJ(vec3(.52,.80,-.10),.055,5.5)
-radiance+=vec3(1.,1.45,1.9)*s*cuF*(.25+.75*clamp(IR.a,0.,1.));}`});
 const CUS={a:cobreS('a',.97,'#2c150a'),g:cobreS('g',.94,'#1e1512',{irr:.12,col:'#c26d3e',ro:.18}),s:cobreS('s',.469,'#3a3634',{irr:.16,col:'#c26d3e',ro:.18})};
 // contorno de una brida: círculo con un canto plano
 const soCon=(()=>{const P=[],R=SO.R*1000,a=Math.acos(SO.ch/SO.R),n=72;for(let i=0;i<=n;i++){const t=-Math.PI/2+a+(2*Math.PI-2*a)*i/n;P.push([R*Math.cos(t),R*Math.sin(t)])}return P})();
@@ -48,9 +32,6 @@ function solenoide(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,ch,e,mg,hz,sk,sy
 const EXB={L:.0680,zc:.0335,y0:.0500,y1:.0650,y2:.0800,zt:.0170,yh:.0325,b:.0044,sx:.0205,hm:.0276,rm:.0125},exGri=mat('#7f8b88',.50,0,{grain:.000034,gs:.024,cloud:.22,scr:.28,id:'exg'});
 // el devanado, bajo una lámina barnizada: solo se adivinan las espiras
 const exHil=mat('#b9683d',.36,.30,{id:'exh',uv:true,cloud:.22,scr:.10,dust:.02,frag:`{float hp=fwidth(vUU.x),k=1.-smoothstep(.20,.55,hp),h=texture2D(tN,vec2(vUU.y*.5,vUU.x*.0097)).r,g=texture2D(tN,vec2(vUU.y*.22,vUU.x*.0031)).g;diffuseColor.rgb*=.82+.20*h+.18*g;float t=fract(vUU.x)*2.-1.;normal=bumpN(normal,-vViewPosition,(1.-t*t)*.00006*k);diffuseColor.rgb*=1.-.22*k*smoothstep(.6,1.,abs(t));}`});
-// devanado de sección cuadrada de cantos redondos alrededor del eje x: medio lado a, radio de los cantos r, entre −L/2 y L/2, con paso p
-function devCua(a,r,L,p,k){const S=[],P=[],N=[],U=[],I=[],q=a-r;let s=0;const pon=(y,z,ny,nz)=>{if(S.length){const e=S[S.length-1];s+=Math.hypot(y-e[0],z-e[1])}S.push([y,z,ny,nz,s])},C=[[q,q,0],[q,-q,-1],[-q,-q,-2],[-q,q,-3]];C.forEach(([y,z,g])=>{const m=Math.max(3,k);if(g){const e=S[S.length-1];for(let i=1;i<4;i++){const t=i/4,u=(g*90+90)*DEG;pon(e[0]+(y+r*Math.cos(u)-e[0])*t,e[1]+(z+r*Math.sin(u)-e[1])*t,Math.cos(u),Math.sin(u))}}for(let i=0;i<=m;i++){const u=(g*90+90-90*i/m)*DEG;pon(y+r*Math.cos(u),z+r*Math.sin(u),Math.cos(u),Math.sin(u))}});const e0=S[S.length-1],f=S[0];for(let i=1;i<=4;i++)pon(e0[0]+(f[0]-e0[0])*i/4,e0[1]+(f[1]-e0[1])*i/4,f[2],f[3]);
- const n=Math.max(4,k),m=S.length;for(let i=0;i<=n;i++){const x=-L/2+L*i/n;for(const [y,z,ny,nz,l] of S){P.push(x,y,z);N.push(0,ny,nz);U.push((x+L/2)/p,l)}}for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,b,b+1,a+1)}const g=geo(P,N,I,U);{const A=V3().fromArray(P,0),b=V3().fromArray(P,3*m),c=V3().fromArray(P,3),q=b.sub(A).cross(c.sub(A));if(q.dot(V3(...N.slice(0,3)))<0)for(let i=0;i<I.length;i+=3){const u=g.index.array[i];g.index.array[i]=g.index.array[i+1];g.index.array[i+1]=u}}return g}
 // o.cl: {i: [color, salida], d: …}: clavijas puestas en la hembrilla de la izquierda y en la de la derecha
 function excitadora(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,zc,y0,y1,y2,zt,yh,b,sx,hm,rm}=EXB,w2=L/2,q=.0155,A=(g,x)=>g.rotateY(Math.PI/2).translate(x,0,0); // del plano (z, y) al de la bobina
  // placas de los lados, con patas y el hueco cuadrado
