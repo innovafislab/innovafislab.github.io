@@ -34,8 +34,8 @@ const HIL=(()=>{const a=-(LT0+LGA+.0020),b=-(LT0+LGA+LHI+YOJ)+R0+.0072,p=[];for(
 const RX=-.1150,RZ=-.0620,YRT=.600,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripode(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);SOP.done();
 const ARM=new THREE.Group();SC.add(ARM);const AR=new Body(ARM);{const L=Math.hypot(RX,RZ);AR.push(MX(RX,0,RZ,0,AB));nuezC(AR,MX(0,.0110,0));
  AR.add(tube([[.0300,.0110,0],[L-.0300,.0110,0],[L-.0210,.0104,0],[L-.0120,.0062,0],[L-.0040,.0004,0],[L,-.0025,0]],.0019,70,16),MP.cro).add(tube([[L,-.0025,0],[L+.0045,.0023,0],[L+.0085,.0066,0]],.0019,10,16),MP.cro).add(new THREE.SphereGeometry(.0019,18,12),MP.cro,MX(L,-.0025,0)).add(new THREE.SphereGeometry(.0019,18,12),MP.cro,MX(L+.0085,.0066,0));AR.pop()}AR.done();
-/* ================= vaso de plástico con agua ================= */
-const VRI=.0445,VAE=.0022,VH=.125,VA0=.0820,VAC=Math.PI*VRI*VRI,VA=vaso(SC,{ri:VRI,ro:.0464,h:VH,vol:600,m:{a:.30,e:.42,col:'#eef1f1'},es:{p:[50,100,100],l:[8,14,14],n:100,n0:.5,H:6.4,x0:16,xn:27,g:.26,an:1.1,op:.55,ink:'.10,.22,.42'},agua:Object.assign({mat:{per:.090,sc:[.36,.64,.86,2.0],dif:true}},obEsf(.0036,.0085))});
+/* ================= vaso de plástico con agua (polipropileno, como los del laboratorio: la pared es lechosa y el agua no tiene color propio) ================= */
+const VRI=.0445,VAE=.0022,VH=.125,VA0=.0820,VAC=Math.PI*VRI*VRI,VA=vaso(SC,{ri:VRI,ro:.0464,h:VH,vol:600,m:{a:.34,ab:.17,e:.42,k:.6,rg:4,col:'#eef1f1',vl:[.82,.845,.85]},es:{p:[50,100,100],l:[8,14,14],n:100,n0:.5,H:6.4,x0:16,xn:27,g:.26,an:1.1,op:.55,ink:'.10,.22,.42'},agua:Object.assign({mat:{per:.12,col:'#dbe7e6',sc:[.68,.72,.73,1.9],dif:true}},obEsf(.0036,.0085))});
 {const c=new THREE.Mesh(new THREE.CylinderGeometry(VRI,VRI,VH,20,1).translate(0,VH/2,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={k:'vas',noFit:true};SC.add(c)}
 const CAU=caustica({x:0,z:0,ri:VRI,ro:.0464,h:VH});CAU.upd(VA0,true); // sombra del vaso, con la luz que concentra el agua
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(-.150,.0004,.120);
