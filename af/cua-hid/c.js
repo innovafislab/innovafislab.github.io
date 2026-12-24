@@ -46,7 +46,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('xt',326,334)&&
 const VW={S:[.42,.30],T:[.62,.34],P:[.42,.28]};
 pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};for(const h of ray.intersectObjects(PICK,false))if(ve(h.object))return h;return null};
 const UPZ=V3(0,0,1),fueV=()=>{const p=PSO.w(FAT.g,0,.095,0);return [p,.42,FAT.g.rotation.y,.16]};
-const KEYS={fue:{dbl:fueV},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){MED.show()},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){MED.show()},dbl:()=>[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(0,YR,ZS),.60,0,.08]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
+const KEYS={fue:{dbl:fueV},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){MED.show()},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){MED.show()},dbl:()=>[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(.02,YR,ZS),.46,.30,.12]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
 for(const i of[0,1])KEYS['cu'+i]={grab(h){const c=h.point.clone(),p=planePt(UPZ,c);if(!p)return null;const o=S.c[i]-p.x*1000;return {move(){const q=planePt(UPZ,c);if(q)setC(i,Math.round((o+q.x*1000)*2)/2)}}},dbl:()=>[V3(mm(S.c[i]-LAB.xt),YR,ZS),.22,0,.06]};
 mando('kv',FAT.k,'fue',()=>FAT.ang(S.kv),a=>setKv(FAT.val(a)),finoR(n=>setKv(S.kv+n*.1),3),.0260,.0190,150);
 tag(FAT.B,'fue');tag(SOB,'sop');tag(FNB,'tub');for(const i of[0,1]){tag(TUB[i].B,'tub');tag(TUS[i].B,'mes');tag(CUR[i].B,'cu'+i)}tag(REB,'red');// el tubo de la mesa se toca en cualquier punto, vidrio incluido

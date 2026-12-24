@@ -70,7 +70,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('uc',1.1,2.2)&&
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.12,.45],T:[-.10,.48],P:[-.12,.42]};
-const cerca=(g,x,y,z,d,a,e)=>()=>[PSO.w(g,x,y,z),d*(CAM.aspect<1?1.25/Math.max(.62,CAM.aspect)*.9:1),g.rotation.y+a,e];
+const cerca=(g,x,y,z,d,a,e)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+a,e];
 // el osciloscopio, de frente: la pantalla y los mandos de los dos canales, en el hueco que dejan las ventanitas
 const vOsc=()=>{const W=box.clientWidth,H=box.clientHeight,b=box.getBoundingClientRect(),R=[FGM,FGU,FGE].map(e=>e.getBoundingClientRect()),ar=46,mw=.318,mh=.152,L=[[Math.max(...R.map(q=>q.right))-b.left+8,0],[0,b.bottom-Math.min(...R.map(q=>q.top))+6]].map(([iz,ab])=>({iz,ab,m:Math.max(mw/Math.max(9,W-iz-10),mh/Math.max(9,H-ab-ar-6))})).sort((u,v)=>u.m-v.m)[0],m=L.m,dx=-L.iz/2*m,dy=(L.ab-ar)/2*m;return [ocX(dx,.0700-dy,0).premultiply(OSC.g.matrixWorld).elements.slice(12,15),m*H/(2*Math.tan(CAM.fov*DEG/2)),LAY.osc[2],.46]}; // desde un poco más arriba que la perpendicular, por encima del aparato de control
 const KEYS={uni:{dbl:cerca(UNI.g,0,.080,0,.44,0,.16)},est:{dbl:cerca(EST.g,0,.200,0,.80,0,.12)},osc:{dbl:vOsc},mb:{tap:()=>setMan(!S.man),dbl:false},pb:{tap:setPe,dbl:false},sw:{tap:setOh,dbl:false},opw:{tap:setOo,dbl:false}};

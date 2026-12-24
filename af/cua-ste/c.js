@@ -62,8 +62,9 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('r0',.15,.18)&&
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.06,.60],T:[.10,.60],P:[.06,.46]};
-const cerca=(g,x,y,z,d,a,e)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+a,e],enB=(x,y,d,a,e)=>()=>[PSO.w(BAN,x,y,0),d,(TALL?.0:BAN.rotation.y)+a,e];
-const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16)},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20)},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},abt:{tap:descarga,dbl:false}};
+// t: giro y altura en el móvil de pie, donde los polímetros quedan delante
+const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],enB=(x,y,d,a,e)=>()=>[PSO.w(BAN,x,y,0),d,(TALL?.0:BAN.rotation.y)+a,e];
+const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16,[.18,.62])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20,[.32,.80])},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},abt:{tap:descarga,dbl:false}};
 mando('kf',FUE.k,'fue',()=>ANG().kf,a=>setK(Math.round(FUE.val(a)*20)/20),(q,e)=>setK(S.k[S.p]+q*(e?ruedaGan(e,q,1.5,60):1)*.01),.0420,.0195,166);
 mando('kmo',AMP.k.mode,'amp',()=>ANG().mode,a=>setC('mo',a>0?1:0,2),pasoR(q=>setC('mo',q>0?1:0,2)));mando('kze',AMP.k.zero,'amp',()=>ANG().zero,a=>setN('ze',a/135*ZR,-ZR,ZR),(q,e)=>setN('ze',S.ze+q*(e?ruedaGan(e,q,1.35,30):1)*.001,-ZR,ZR));
 mando('kga',AMP.k.gain,'amp',()=>ANG().gain,a=>setC('ga',cercaDe(a,6,AAN.gain),6),pasoR(q=>setC('ga',cl(S.ga+q,0,5),6)));mando('kta',AMP.k.tau,'amp',()=>ANG().tau,a=>setC('ta',cercaDe(a,5,AAN.tau),5),pasoR(q=>setC('ta',cl(S.ta+q,0,4),5)));

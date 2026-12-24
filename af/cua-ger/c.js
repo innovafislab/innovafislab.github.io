@@ -58,8 +58,8 @@ const KEYS={mod:{dbl:()=>MCE()},pla:{dbl:()=>{const l=LY();return [V3(l.mod[0],l
 function mando(k,o,g,s,w){const c=V3(),n=V3(),x=V3(),y=V3(),pr=()=>{const m=o.g.parent.matrixWorld;n.set(0,0,1).transformDirection(m);c.setFromMatrixPosition(m).addScaledVector(n,o.h);x.set(1,0,0).transformDirection(m);y.set(0,1,0).transformDirection(m)},an=p=>{const v=p.clone().sub(c);return Math.atan2(v.dot(x),v.dot(y))};
  KEYS[k]={wheel(q,h,e){w(q,e)},grab(){pr();const p=planePt(n,c);if(!p)return null;let a=an(p),u=g();return {move(){pr();const q=planePt(n,c);if(!q)return;const b=an(q);let d=b-a;d-=2*Math.PI*Math.round(d/(2*Math.PI));a=b;u=cl(u+d/(135*DEG),-1.15,1.15);s(cl(u,-1,1))}}}};tag(o.B,k);
  const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.016,20).rotateX(Math.PI/2).translate(0,0,.008),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};o.g.parent.add(m)}
-mando('kip',KNI,()=>uDe(S.ip),u=>setI(Math.round(iDe(u)*10)/10),(q,e)=>setI(S.ip+q*(e?ruedaGan(e,q,1.35,30):1)*.1));KEYS.kip.dbl=()=>MCE();
-mando('kuc',KNU,()=>S.uc,u=>setP('uc',u,-1,1),q=>setP('uc',S.uc+q*.05,-1,1));KEYS.kuc.dbl=()=>MCE();
+mando('kip',KNI,()=>uDe(S.ip),u=>setI(Math.round(iDe(u)*10)/10),(q,e)=>setI(S.ip+q*(e?ruedaGan(e,q,1.35,30):1)*.1));KEYS.kip.dbl=KEYS.mod.dbl;
+mando('kuc',KNU,()=>S.uc,u=>setP('uc',u,-1,1),q=>setP('uc',S.uc+q*.05,-1,1));KEYS.kuc.dbl=KEYS.mod.dbl;
 mando('kfv',FMD[0],()=>S.pv/6-1,u=>setP('pv',(u+1)*6,0,12),q=>setP('pv',S.pv+q*.25,0,12));KEYS.kfv.dbl=KEYS.fue.dbl;
 mando('kfa',FMD[1],()=>S.pa-1,u=>setP('pa',u+1,0,2),q=>setP('pa',S.pa+q*.05,0,2));KEYS.kfa.dbl=KEYS.fue.dbl;
 pMando(POL,'pol',()=>S.md,setM,pOn);

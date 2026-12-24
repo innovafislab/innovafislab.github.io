@@ -72,7 +72,8 @@ function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('W',1.7,1.86)
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.08,.56],T:[-.04,.62],P:[.08,.46]};
-const cerca=(g,x,y,z,d,a,e)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+a,e],KEYS={fue:{dbl:cerca(FUE.g,0,.10,0,.46,0,.20)},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20)},opt:{dbl:cerca(OPT,0,.075,.02,.46,-.12,.42)},fbt:{tap:red_,dbl:false},abt:{tap:descarga,dbl:false},shu:{tap:tapa,dbl:false}};FILT.forEach((F,i)=>{KEYS['fil'+i]={tap:()=>setFil(i),dbl:false}});
+// t: giro y altura en el móvil de pie, donde los polímetros y el reóstato quedan delante
+const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],KEYS={fue:{dbl:cerca(FUE.g,0,.10,0,.46,0,.34,[.18,.75])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.32,[0,.64])},opt:{dbl:cerca(OPT,0,.075,.02,.46,-.12,.42)},fbt:{tap:red_,dbl:false},abt:{tap:descarga,dbl:false},shu:{tap:tapa,dbl:false}};FILT.forEach((F,i)=>{KEYS['fil'+i]={tap:()=>setFil(i),dbl:false}});
 // mandos: se giran arrastrando alrededor de su eje, con la rueda o tocando un número de su escala. A: ángulo de la posición; I: posición de un ángulo (grados desde arriba, en sentido horario)
 function mando(k,o,par,g,I,w,r=.016){const c=V3(),n=V3(),x=V3(),y=V3(),pr=()=>{const m=o.g.parent.matrixWorld;n.set(0,0,1).transformDirection(m);c.setFromMatrixPosition(m).addScaledVector(n,o.h);x.set(1,0,0).transformDirection(m);y.set(0,1,0).transformDirection(m)},an=p=>{const v=p.clone().sub(c);return [Math.atan2(v.dot(x),v.dot(y))/DEG,v.length()]};
  KEYS[k]={wheel(q,h,e){w(q,e)},grab(){pr();const p=planePt(n,c);if(!p)return null;let [a,r0]=an(p),u=-g()/DEG,mv=false;const b0=a;return {move(){pr();const q=planePt(n,c);if(!q)return;const b=an(q)[0];let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>.4)mv=true;a=b;u=cl(u+d,-150,150);I(u)},end(){if(!mv&&r0>.0078)I(b0)}}},dbl:KEYS[par].dbl};tag(o.B,k);

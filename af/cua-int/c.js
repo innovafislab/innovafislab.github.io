@@ -57,7 +57,7 @@ const VW={S:[-1.18,.42],T:[-1.30,.50],P:[-1.10,.37]};
 // solo cuentan las piezas que se ven: una placa está dibujada en dos sitios
 pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};for(const h of ray.intersectObjects(PICK,false))if(ve(h.object))return h;return null};
 const UPY=V3(0,1,0),cPla=()=>[V3(XE,YAX-.002,0),.23,-1.30,.16];
-const KEYS={ban:{dbl:()=>[V3(XB,.16,0),.86,-.55,.34]},las:{dbl:()=>[V3(XLA+.004,YAX-.022,.02),.46,-.10,.16]},llv:{tap(){setOn(!S.on)},dbl:false},len:{dbl:()=>[V3(XLE,YAX,0),.34,-1.15,.22]},por:{dbl:cPla},lem:{dbl:()=>[V3(LEM[0],.012,LEM[1]),.20,-1.0,.60]},cin:{dbl:()=>[V3(XE+.10,.01,TAP.z),.30,-.05,.80]},
+const KEYS={ban:{dbl:()=>[V3(XB,.16,0),.86,-.55,.34]},las:{dbl:()=>[V3(XLA+.004,YAX-.022,.02),.46,-.10,.16]},llv:{tap(){setOn(!S.on)},dbl:false},len:{dbl:()=>[V3(XLE,YAX,0),.34,1.05,.22]},por:{dbl:cPla},lem:{dbl:()=>[V3(LEM[0],.012,LEM[1]),.20,-1.0,.60]},cin:{dbl:()=>[V3(XE+.10,.01,TAP.z),.30,-.05,.80]},
  // la pantalla se acerca o se aleja arrastrándola a lo largo de la cinta; con un toque se ve de frente
  scr:{grab(h){const c=h.point.clone(),p=planePt(UPY,c);if(!p)return null;const o=S.a-(p.x-XE)*1000;return {move(){const q=planePt(UPY,c);if(q)setA(Math.round((o+(q.x-XE)*1000)*2)/2)}}},tap(){MED.show()},dbl:false}};
 for(let k=0;k<4;k++){KEYS['m'+k]={tap(){setK(k)},dbl:false};tag(PLT_[k].B,'m'+k);tag(PLH[k].B,'por')}
