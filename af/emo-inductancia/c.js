@@ -45,7 +45,9 @@ function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);sig()}
 // su interruptor está detrás. mu: ya ha sonado
 function setOn(v,mu){v=v?1:0;if(v===S.on)return;S.on=v;GEN.led(v);vivPon(GEN.B,'red',v);if(!mu)SON.bascula(GEN.g.position);sig()}GEN.B.enc=v=>setOn(v,1);
 function setC(i){if(i===S.c)return;S.c=i;if(!PAR[S.part].includes(i)){const p=PAR.findIndex(q=>q.includes(i));if(p>=0)S.part=p}rotulos();sig()}
-function setPart(p){if(p===S.part)return;S.part=p;if(!PAR[p].includes(S.c)){S.c=PAR[p][0];rotulos()}sig()}
+// cada parte se abre con la onda entera en la pantalla: la sensibilidad mayor en la que cabe
+function encaja(){const E=FIS[S.c].M*S.ga/L1;if(S.gs===2&&E)for(let i=9;i>5;i--){const a=E/OVD[i];if(3*a+S.py<4.05&&S.py-a>-4.05){if(i!==S.vd){S.vd=i;OSC.V.pon(i)}return}}}
+function setPart(p){if(p===S.part)return;S.part=p;if(!PAR[p].includes(S.c)){S.c=PAR[p][0];rotulos()}encaja();sig()}
 const rotulos=()=>{const q=SOL[S.c];RT.so.pon(q.n+' ESPIRAS','Ø '+Math.round(q.d*1000)+' mm,  l = '+Math.round(q.l*1000)+' mm')};
 /* ----- el relevo de los solenoides: primero salen las clavijas; después, el que estaba vuelve a su sitio y el nuevo ocupa el suyo, llevados por encima de los demás; al final se enchufan las clavijas ----- */
 let cu=S.c,pl=1;const us=SOL.map((_,i)=>+(i===cu)),QY=V3(0,1,0),Q0=new THREE.Quaternion(),Q1=new THREE.Quaternion(),MB=new THREE.Matrix4(),VC=V3(),V1=V3(),TIE=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)); // de pie → tumbado, con las hembrillas hacia −x
