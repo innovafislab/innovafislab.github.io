@@ -1,10 +1,29 @@
-De dónde salen las imágenes de lib/meteo/tierra/ (dia*.webp y luces.webp)
+De dónde salen las imágenes de lib/meteo/tierra/ y cómo se hacen (diciembre de 2026)
 
-Son peticiones WMS a NASA GIBS (gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi), EPSG:4326, TIME=2024-10-29, JPEG de 1440 x 720 puntos (16 por grado) guardados en src/:
-  viirs_{n,t,s}{0..3}.jpg   VIIRS_NOAA20_CorrectedReflectance_TrueColor, bandas 67,5…22,5 N, 22,5 N…22,5 S y 22,5…67,5 S, de 90 en 90 grados desde 180 O
-  snpp_{t,s}{0..3}.jpg      VIIRS_SNPP_CorrectedReflectance_TrueColor, las dos bandas de abajo
-  eu_{n,s}.jpg              VIIRS_NOAA20, 22,5 O…22,5 E y 67,5…45 / 45…22,5 N, a 32 puntos por grado
-  ir_norte.jpg              MODIS_Terra_Brightness_Temp_Band31_Day, 60…90 N
-  bm_{nw,ne,sw,se}.jpg      VIIRS_Black_Marble (2016)
-Primero junta.py (mapa de 5760 x 2880 sin franjas de reflejo y con el casquete norte relleno) y después saca.py (archivos webp de la página).
-junta.py toma los polos de viirs-noaa20.webp, que estuvo en lib/meteo/tierra/ hasta diciembre de 2026 (está en el historial de main).
+La imagen de satélite de «Observación con Earth» se dibuja en dos capas: un mapa del suelo sin nubes y, encima, la opacidad de las nubes a cada hora, de 0 a 1. La luz la pone globo.js. Así se mueve todo el globo, no solo la península.
+
+Lo que hay que bajar (WMS, EPSG:4326 o CRS:84, JPEG o PNG), con estos nombres, en la carpeta de trabajo:
+  disco-HH.jpg  view.eumetsat.int/geoserver/wms, mtg_fd:rgb_geocolour, -76,-62,76,62, 1216x992, TIME=2024-10-29T HH (00, 03 ... 21) y 24 = 30 de octubre a las 00
+  eum-HH.jpg    lo mismo, -30,28,30,62, 1440x816
+  esp-24.jpg    lo mismo, -14,32,9,47, 1340x874, 30 de octubre a las 00
+  src/mtg-HH.webp  las 24 horas de la península (-14,32,9,47, 1472x960); estuvieron en lib/meteo/tierra/ hasta diciembre de 2026: están en el historial de main
+  irm-HH.jpg    mumi:worldcloudmap_ir108, -180,-75,180,75, 1552x646, cada tres horas
+  tif-HH.jpg    lo mismo, 107,4,147,34, 1200x900
+  bm-{n,s}{0,1,2}.jpg, bme.jpg, bms.jpg   gibs.earthdata.nasa.gov/wms/epsg4326/best, BlueMarble_NextGeneration: el mundo en seis trozos de 120 x 67,5 grados (1440x810), Europa y la península
+  bmar-t.jpg    VIIRS_Black_Marble, 4,107,34,147, 1200x900
+  src/octubre.webp  Blue Marble de octubre (también en el historial de main)
+  mapa.png      mosaico VIIRS del día, 5760x2880: junta.py y saca.py anteriores (historial de esta rama)
+
+Orden:
+  node viento.js     viento a 850 hPa, sacado de altura.bin
+  python3 suelo.py   suelo sin nubes a tres resoluciones
+  python3 mundo.py   opacidad en el disco de Meteosat, en la imagen térmica y en el mosaico VIIRS
+  python3 junta.py   un mapa del planeta por hora
+  python3 cerca.py   Europa y la península, y las luces de las ciudades
+  python3 tifon.py   el tifón Kong-rey
+  python3 saca.py    los archivos de la página y el movimiento de las nubes entre horas (flujo.bin)
+  node costas.js     costas.bin (npm i world-atlas topojson-client)
+
+lib.py: lo común. est.py: abre los discos. flujo.py: flujo óptico y su comprobación (interpolar la hora de en medio y compararla con la de verdad).
+
+Para otro día hacen falta las mismas imágenes de ese día (EUMETView guarda desde junio de 2021 la térmica mundial) y el análisis GFS de las 12 UTC (noaa-gfs-bdp-pds.s3.amazonaws.com).

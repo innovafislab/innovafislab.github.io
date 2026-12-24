@@ -19,45 +19,61 @@ float cha(float X,float m){float c=sqrt(X*1.5708);if(m>=0.)return c/((c-1.)*m+1.
 vec3 pro(float h,float m){return BR*HR*exp(-h/HR)*cha((1.+h)/HR,m)+BM*1.1*HM*exp(-h/HM)*cha((1.+h)/HM,m);}
 vec3 alSol(vec3 p,vec3 s){float r=length(p),m=dot(p,s)/r;if(m<0.&&r*sqrt(max(0.,1.-m*m))<1.)return vec3(0.);return exp(-pro(max(r-1.,0.),m));}
 // b: P·v; w: punto de la mirada más cercano al centro; rm: su distancia; suelo: si llega a la superficie. Devuelve la luz que añade el aire y, en T, la parte de la del suelo que llega
-vec3 aire(vec3 v,vec3 w,float rm,bool su,vec3 s,out vec3 T){T=vec3(1.);if(rm>=RT)return vec3(0.);float z1=sqrt(RT*RT-rm*rm),z0=su?sqrt(max(0.,1.-rm*rm)):-z1,L=z1-z0;vec3 S=vec3(0.),t=vec3(0.);float c=dot(v,s),pR=.0597*(1.+c*c),g=.76,pM=.0796*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);const int N=14;
+vec3 aire(vec3 v,vec3 w,float rm,bool su,vec3 s,out vec3 T){T=vec3(1.);if(rm>=RT)return vec3(0.);float z1=sqrt(RT*RT-rm*rm),z0=su?sqrt(max(0.,1.-rm*rm)):-z1,L=z1-z0;vec3 S=vec3(0.),t=vec3(0.);float c=dot(v,s),pR=.0597*(1.+c*c),g=.76,pM=.0796*(1.-g*g)/pow(1.+g*g-2.*g*c,1.5);int N=su&&rm<.93?7:14; // lejos del borde el aire se cruza casi de frente, y bastan la mitad de pasos
  for(int i=0;i<N;i++){float u=(float(i)+.5)/float(N),z,dz;if(su){z=z0+L*(1.-u)*(1.-u);dz=2.*L*(1.-u)/float(N);}else{float q=1.-2.*u;z=.5*L*q*abs(q);dz=2.*L*abs(q)/float(N);}
   vec3 p=w-v*z;float h=max(length(p)-1.,0.),dR=exp(-h/HR),dM=exp(-h/HM);vec3 e=(BR*dR+BM*1.1*dM)*dz;t+=.5*e;S+=exp(-t)*alSol(p,s)*(BR*dR*pR+BM*dM*pM)*dz;t+=.5*e;}
  T=exp(-t);return S*3.14159;}
 `;
-const FRG=CAB+CAMG+`uniform vec3 uS;uniform int uM,uIso;uniform vec4 uL;uniform vec2 uReg;uniform float uNi,uMal,uDpr;uniform sampler2D tDia,tLuz,tRel,tCg,tCr,tMg,tMr,tRam,tMet;uniform sampler2DArray tAlt;uniform int uTe[9];uniform float uMet;out vec4 o;
-const float PI=3.14159265;
-`+ATM+`
-vec3 lin(vec3 c){return pow(c,vec3(2.2));}
-// un campo, suavizado (B-spline cúbica con cuatro lecturas): así ni los colores ni las isobaras enseñan la cuadrícula
+const PRE='const float PI=3.14159265;\n'+ATM+`vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+float ruido(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+// la película: comprime las luces más vivas sin quemarlas
+vec4 revela(vec3 c){vec3 e=c/(1.+max(vec3(0.),c-.55)*.62);e=min(e,vec3(1.));e=pow(e,vec3(1./2.2));e+=(ruido(gl_FragCoord.xy)-.5)/200.;return vec4(e,1.);}
+`,
+// lo que se mira desde cada punto de la pantalla: v, hacia dónde; n, el punto de la Tierra; l, su longitud y su latitud; uv, su sitio en un mapa del mundo; gx y gy, lo que cambia uv de un punto al de al lado; cb, cuánto del punto cae dentro del globo
+MIRA=`vec2 q=(gl_FragCoord.xy-uC)/uF;vec3 v=normalize(uFw+q.x*uR+q.y*uU);float b=dot(uP,v);vec3 w=uP-b*v;float rm=length(w),px=-b/uF,cb=b<0.?clamp((1.-rm)/px+.5,0.,1.):0.;vec3 n=rm<1.?w-v*sqrt(1.-rm*rm):w/rm;
+ vec2 l=vec2(atan(n.y,n.x),asin(clamp(n.z,-1.,1.)))*180./PI,uv=vec2(l.x/360.+.5,.5-l.y/180.);float x2=fract(uv.x+.5)-.5;vec2 u2=vec2(x2,uv.y),gx=dFdx(uv),gy=dFdy(uv),hx=dFdx(u2),hy=dFdy(u2);if(abs(hx.x)+abs(hy.x)<abs(gx.x)+abs(gy.x)){gx=hx;gy=hy;}
+`;
+/* ----- la imagen de satélite ----- */
+// El suelo es un mapa sin nubes; encima van las nubes de esa hora, y el sol alumbra donde toca. Hay hasta tres recuadros, cada uno con más detalle que el anterior: todo el planeta, Europa (o el tifón) y la península. uT: por dónde va cada uno entre sus dos imágenes; uW: cuánto se ve
+const FRS=CAB+CAMG+`uniform vec3 uS,uT,uW;uniform vec4 uR1,uR2;uniform vec2 uQ;uniform sampler2D tSu,tS1,tS2,tLz,tL1,tL2,tA0,tB0,tF0,tA1,tB1,tF1,tA2,tB2,tF2;out vec4 o;
+`+PRE+`const vec2 E0=vec2(360.,180.),SG=vec2(1.,-1.);
+// entre dos imágenes, cada nube va de su sitio en la primera al que tiene en la segunda: F, los grados que se mueve; e, el tamaño del recuadro, en grados
+float nube(sampler2D A,sampler2D B,sampler2D F,vec2 u,vec2 e,float t,vec2 gx,vec2 gy){if(t<=0.)return textureGrad(A,u,gx,gy).r;vec2 f=textureLod(F,u,0.).rg/e;return mix(textureGrad(A,u-f*t,gx,gy).r,textureGrad(B,u+f*(1.-t),gx,gy).r,t);}
+// un recuadro no pesa nada en su borde y manda del todo un poco más adentro
+float peso(vec2 m,vec2 e,float k){vec2 z=min(m,1.-m)*e;return k*smoothstep(0.,min(e.x,e.y)*.085,min(z.x,z.y));}
+// opacidad de las nubes en un punto; gx y gy, en grados
+float nubes(vec2 l,vec2 gx,vec2 gy){vec2 m1=vec2(l.x-uR1.x,uR1.y-l.y)/uR1.zw,m2=vec2(l.x-uR2.x,uR2.y-l.y)/uR2.zw;float k1=peso(m1,uR1.zw,uW.y),k2=peso(m2,uR2.zw,uW.z),c=0.;
+ // donde un recuadro manda del todo, no hace falta mirar los de debajo
+ if(k2<1.){if(k1<1.)c=nube(tA0,tB0,tF0,vec2(l.x+180.,90.-l.y)/E0,E0,uT.x,gx*SG/E0,gy*SG/E0);if(k1>0.)c=mix(c,nube(tA1,tB1,tF1,m1,uR1.zw,uT.y,gx*SG/uR1.zw,gy*SG/uR1.zw),k1);}
+ if(k2>0.)c=mix(c,nube(tA2,tB2,tF2,m2,uR2.zw,uT.z,gx*SG/uR2.zw,gy*SG/uR2.zw),k2);return c;}
+void main(){`+MIRA+`vec3 T,A=aire(v,w,rm,rm<1.,uS,T),c=vec3(0.);
+ if(cb>0.){vec2 dx=gx*E0*SG,dy=gy*E0*SG;float nq=nubes(l,dx,dy),nu=1.-pow(1.-nq,1.3),lu=textureGrad(tLz,uv,gx,gy).r,k,so=dot(n,uS);vec3 g=textureGrad(tSu,uv,gx,gy).rgb;
+  {vec2 m=vec2(l.x-uR1.x,uR1.y-l.y)/uR1.zw,a=dx*SG/uR1.zw,b=dy*SG/uR1.zw;if((k=peso(m,uR1.zw,uW.y))>0.){g=mix(g,textureGrad(tS1,m,a,b).rgb,k*uQ.x);lu=mix(lu,textureGrad(tL1,m,a,b).r,k*uQ.y);}m=vec2(l.x-uR2.x,uR2.y-l.y)/uR2.zw;a=dx*SG/uR2.zw;b=dy*SG/uR2.zw;if((k=peso(m,uR2.zw,uW.z))>0.){g=mix(g,textureGrad(tS2,m,a,b).rgb,k);lu=mix(lu,textureGrad(tL2,m,a,b).r,k);}}
+  // el relieve de las nubes, con el sol bajo: más clara la cara que le da la luz y más oscura la otra
+  float re=1.;if(so>-.03&&so<.9&&nq>.015){vec3 E=normalize(vec3(-n.y,n.x,1e-5)),N=cross(n,E);vec2 d=vec2(dot(uS,E),dot(uS,N));float hz=length(d),pa=clamp(1.6*max(length(dx),length(dy)),.055,.22);d/=max(hz,1e-4);re=clamp(1.+(nq-nubes(l+d*pa*vec2(1./max(.2,cos(l.y*PI/180.)),1.),dx,dy))*.026/pa*min(hz/max(so,.13),5.),.55,1.18);}
+  float mx=max(g.r,max(g.g,g.b)),mar=max(smoothstep(.17,.09,mx)*smoothstep(-.004,.012,g.b-g.r),smoothstep(.075,.045,mx))*(1.-nu)*(1.-nu),no=1.-smoothstep(-.14,.02,so);g=mix(vec3(dot(g,vec3(.3,.6,.1))),g,.84);vec3 a=lin(mix(g,mix(vec3(.80,.81,.82),vec3(.968,.972,.975),smoothstep(.55,.98,nq)),nu))+mar*vec3(.0015,.0065,.0150);
+  vec3 I=so>-.1?alSol(n*(1.00001+.0014*nu),uS):vec3(0.),am=vec3(.42,.63,1.)*.055*smoothstep(-.06,.45,so);
+  // como en las fotos de satélite, se aclara un poco lo que el sol alumbra de lado, y el blanco de las nubes queda neutro
+  I=mix(vec3(dot(I,vec3(.3,.5,.2))),I,mix(1.,.5,smoothstep(.02,.30,so)));c=a*(I*pow(max(so+.012*nu,0.),.56)*re+am);
+  // el mar refleja el sol; el viento lo emborrona
+  {vec3 H=normalize(uS-v);float h=max(dot(n,H),0.);c+=mar*I*(.42*pow(h,220.)+.10*pow(h,46.)+.022*pow(h,12.))*smoothstep(0.,.1,so);}
+  // de noche: las ciudades, apagadas donde las tapa una nube, y las nubes, a la luz de la luna
+  c+=no*(vec3(1.,.70,.36)*lu*lu*2.4*(1.-.92*smoothstep(.1,.8,nu))+a*vec3(.033,.042,.064));c=c*T+A*.68;}
+ o=revela(mix(A,c,cb)*vec3(2.20,2.32,2.62));}`,
+/* ----- los mapas de datos ----- */
+FRG=CAB+CAMG+`uniform int uIso;uniform vec4 uL;uniform float uNi,uMal,uDpr;uniform sampler2D tSu,tCg,tCr,tMg,tMr,tRam;out vec4 o;
+`+PRE+`// un campo, suavizado (B-spline cúbica con cuatro lecturas): así ni los colores ni las isobaras enseñan la cuadrícula
 vec2 cub(sampler2D t,vec2 x,vec2 n){vec2 i=floor(x),f=x-i,a=1.-f,w0=a*a*a/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,w2=1.-w0-w1-w3,g0=w0+w1,g1=w2+w3,p=(i-.5+w1/g0)/n,q=(i+1.5+w3/g1)/n;return (textureLod(t,vec2(p.x,p.y),0.).rg*g0.x+textureLod(t,vec2(q.x,p.y),0.).rg*g1.x)*g0.y+(textureLod(t,vec2(p.x,q.y),0.).rg*g0.x+textureLod(t,vec2(q.x,q.y),0.).rg*g1.x)*g1.y;}
 vec2 campo(sampler2D g,sampler2D r,vec2 l){float m=clamp(min(min(l.x+22.,19.-l.x),min(55.-l.y,l.y-23.)),0.,1.);vec2 v=cub(g,vec2(l.x,90.-l.y),vec2(360.,181.));return m>0.?mix(v,cub(r,vec2(l.x+22.,55.-l.y)*4.,vec2(165.,129.)),m):v;}
-// la imagen del día: el mapa general y, de cerca, las teselas con más detalle
-vec3 dia(vec2 l,vec2 uv,vec2 gx,vec2 gy){vec3 c=textureGrad(tDia,uv,gx,gy).rgb;float e=max(length(gx*vec2(5760.,2880.)),length(gy*vec2(5760.,2880.)));if(e<1.9){int i=int(floor((l.x+180.)/90.))%4,j=l.y>=0.?0:1,t=uTe[i+4*j];float k=smoothstep(1.9,1.2,e);if(t>=0)c=mix(c,textureLod(tAlt,vec3(fract((l.x+180.)/90.),fract((90.-l.y)/90.),float(t)),0.).rgb,k);
-  vec2 q=vec2(l.x+22.5,67.5-l.y)/45.;if(uTe[8]>=0&&e<1.3){float m=min(min(q.x,1.-q.x),min(q.y,1.-q.y));if(m>0.)c=mix(c,textureLod(tAlt,vec3(q,float(uTe[8])),0.).rgb,smoothstep(0.,.03,m)*smoothstep(1.3,.9,e));}}return c;}
-float ruido(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-void main(){vec2 q=(gl_FragCoord.xy-uC)/uF;vec3 v=normalize(uFw+q.x*uR+q.y*uU);float b=dot(uP,v);vec3 w=uP-b*v;float rm=length(w),px=-b/uF,cb=b<0.?clamp((1.-rm)/px+.5,0.,1.):0.;vec3 n=rm<1.?w-v*sqrt(1.-rm*rm):w/rm;
- vec2 l=vec2(atan(n.y,n.x),asin(clamp(n.z,-1.,1.)))*180./PI,uv=vec2(l.x/360.+.5,.5-l.y/180.);float x2=fract(uv.x+.5)-.5;vec2 u2=vec2(x2,uv.y),gx=dFdx(uv),gy=dFdy(uv),hx=dFdx(u2),hy=dFdy(u2);if(abs(hx.x)+abs(hy.x)<abs(gx.x)+abs(gy.x)){gx=hx;gy=hy;}
- vec3 s=uM==0?uS:normalize(uP),T,A=aire(v,w,rm,rm<1.,s,T),c=vec3(0.);float mu=max(0.,-dot(n,v));
- if(cb>0.){if(uM==0){vec3 a=lin(dia(l,uv,gx,gy));float so=dot(n,s),de=smoothstep(-.02,.14,so),no=1.-smoothstep(-.14,.02,so),f=0.,nm=0.;vec3 em=vec3(0.);
-   // el recuadro de Meteosat, de la hora elegida, con el color ajustado al del otro satélite; al ponerse el sol, el propio Meteosat pasa a la imagen de noche (nm)
-   vec2 m=vec2((l.x+14.)/23.,(47.-l.y)/15.);if(uMet>0.&&m.x>0.&&m.x<1.&&m.y>0.&&m.y<1.){vec2 z=min(m,1.-m)*vec2(23.,15.);f=smoothstep(0.,1.6,min(z.x,z.y))*uMet;vec3 g=textureGrad(tMet,m,gx*vec2(360./23.,12.),gy*vec2(360./23.,12.)).rgb,h=lin(clamp(vec3(.0443,.004,.0176)+g*(vec3(-.0598,-.0306,.118)+g*(vec3(2.9317,3.0797,2.839)-g*vec3(1.7913,1.9501,1.904))),0.,1.));a=mix(a,h,f);nm=1.-smoothstep(.03,.26,so);em=lin(g)*vec3(.34,.36,.40);}
-   float cla=max(a.r,max(a.g,a.b)),mar=(1.-smoothstep(.010,.40,cla))*smoothstep(-.005,.003,a.b-a.r);vec3 I=so>-.1?alSol(n*1.00001,s):vec3(0.);
-   vec3 am=vec3(.42,.63,1.)*.055*smoothstep(-.06,.45,so);c=a*(I*max(so,0.)+am);
-   // el mar refleja el sol; el viento lo emborrona
-   vec3 H=normalize(s-v);float k=max(dot(n,H),0.);c+=mar*I*(.42*pow(k,220.)+.10*pow(k,46.)+.022*pow(k,12.))*smoothstep(0.,.1,so);
-   // de noche: las ciudades y las nubes, a la luz de la luna
-   float lu=texture(tLuz,uv).r;c+=no*(1.-f)*(vec3(1.,.70,.36)*lu*lu*1.6*smoothstep(.55,.12,cla)+a*vec3(.040,.050,.074));c=mix(c,em*T,f*nm);
-   c=c*T+A;}
-  else{vec2 d=campo(tCg,tCr,l);float val=uL.w>.5&&uL.w<1.5?length(d):d.x+uL.z,k=uL.w>1.5?log(1.+max(0.,val))/log(1.+uL.y):(val-uL.x)/(uL.y-uL.x);vec3 r=textureGrad(tRel,uv,gx,gy).rgb;float re=dot(lin(r),vec3(.3,.6,.1)),mar=smoothstep(.030,.010,re);
+void main(){`+MIRA+`vec3 T,A=aire(v,w,rm,rm<1.,normalize(uP),T),c=vec3(0.);float mu=max(0.,-dot(n,v));
+ if(cb>0.){vec2 d=campo(tCg,tCr,l);float val=uL.w>.5&&uL.w<1.5?length(d):d.x+uL.z,k=uL.w>1.5?log(1.+max(0.,val))/log(1.+uL.y):(val-uL.x)/(uL.y-uL.x);vec3 r=textureGrad(tSu,uv,gx,gy).rgb;float re=dot(lin(r),vec3(.3,.6,.1)),mar=smoothstep(.030,.010,re);
    c=lin(texture(tRam,vec2((clamp(k,0.,1.)*255.+.5)/256.,.5)).rgb);c*=mix(.90+.42*sqrt(re),.90,mar);
    if(uNi>0.){vec2 g=campo(tMg,tMr,l);float z=min(g.x,g.y*.1),e=fwidth(z)+1e-5,t=smoothstep(-e,e,z);vec3 gr=mix(vec3(.052,.058,.068),vec3(.12,.125,.13),clamp(sqrt(re)*1.5,0.,1.));c=mix(gr,c,t);}
    if(uIso==1){float z=val/4.,e=length(vec2(dFdx(z),dFdy(z))),t=abs(fract(z-.5)-.5)/max(e,1e-5),gr=abs(fract(val/20.-.5)-.5)*5./max(e,1e-5);float li=max(1.-smoothstep(.25*uDpr,.95*uDpr,t),1.-smoothstep(.55*uDpr,1.25*uDpr,gr))*smoothstep(.30,.12,e);c=mix(c,vec3(.97,.98,1.),.86*li);}
    // paralelos y meridianos
    {vec2 z=vec2(l.x,l.y)/uMal,e=vec2(length(vec2(gx.x,gy.x))*360.,length(vec2(gx.y,gy.y))*180.)/uMal,t=abs(fract(z-.5)-.5)/max(e,vec2(1e-6));float li=max((1.-smoothstep(.25*uDpr,.95*uDpr,t.x))*step(abs(l.y),80.01),1.-smoothstep(.25*uDpr,.95*uDpr,t.y));c=mix(c,vec3(1.),.17*li);}
-   c*=.66+.34*pow(mu,.42);c=c*mix(vec3(1.),T,.35)+A*.42*pow(1.-mu,2.2);}}
- vec3 f=A*(uM==0?1.:.55);c=mix(f,c,cb);c*=uM==0?vec3(2.20,2.32,2.62):vec3(1.);
- // la película: comprime las luces más vivas sin quemarlas
- vec3 e=c/(1.+max(vec3(0.),c-.55)*.62);e=min(e,vec3(1.));e=pow(e,vec3(1./2.2));e+=(ruido(gl_FragCoord.xy)-.5)/200.;o=vec4(e,1.);}`;
+   c*=.66+.34*pow(mu,.42);c=c*mix(vec3(1.),T,.35)+A*.42*pow(1.-mu,2.2);}
+ o=revela(mix(A*.55,c,cb));}`;
 // costas y trazos del viento: segmentos con grosor en puntos de la pantalla
 const VCO='#version 300 es\n'+CAMG+`uniform vec2 uV;uniform float uG;in vec2 a;in vec3 p,q;out float d,vi;
 vec2 pr(vec3 x){vec3 k=x-uP;return uC+uF*vec2(dot(k,uR),dot(k,uU))/max(dot(k,uFw),1e-3);}
@@ -68,22 +84,22 @@ void main(){vec2 A=pr(p),B=pr(q),t=B-A;float l=length(t);t=l>1e-4?t/l:vec2(1.,0.
  FCP=CAB+'uniform sampler2D t;out vec4 o;void main(){o=texelFetch(t,ivec2(gl_FragCoord.xy),0);}';
 const TIE=(()=>{const g=GL,T={ok:HQ,n:0};if(!g)return T;
  const prog=(v,f,A)=>{const p=g.createProgram();for(const [t,s] of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h)}A.forEach((n,i)=>g.bindAttribLocation(p,i,n));g.linkProgram(p);return {p,A,u:{}}},lis=P=>{if(P.ok)return;if(!g.getProgramParameter(P.p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(P.p)+g.getAttachedShaders(P.p).map(s=>g.getShaderInfoLog(s)).join(''));P.ok=true},U=(P,n)=>P.u[n]===undefined?P.u[n]=g.getUniformLocation(P.p,n):P.u[n];
- const pg=prog(VTX,FRG,['a']),pc=prog(VCO,FCO,['a','p','q']),pv=prog(VVI,FVI,['a','s','k']),pp=prog(VTX,FCP,['a']);
+ const ps=prog(VTX,FRS,['a']),pg=prog(VTX,FRG,['a']),pc=prog(VCO,FCO,['a','p','q']),pv=prog(VVI,FVI,['a','s','k']),pp=prog(VTX,FCP,['a']);
  const buf=d=>{const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);if(d)g.bufferData(g.ARRAY_BUFFER,d,g.STATIC_DRAW);return b},bT=buf(new Float32Array([-1,-1,3,-1,-1,3])),bQ=buf(new Float32Array([0,0,1,0,0,1,1,1]));
  const vao=f=>{const v=g.createVertexArray();g.bindVertexArray(v);f();g.bindVertexArray(null);return v},at=(i,b,n,st,of,dv)=>{g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,st,of);if(dv)g.vertexAttribDivisor(i,1)};
  const vT=vao(()=>at(0,bT,2,0,0));
  /* texturas */
  const TX={},pon=(k,wS,wT,mi,ma)=>{const t=TX[k]||(TX[k]={t:g.createTexture()});g.bindTexture(g.TEXTURE_2D,t.t);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,wS);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,wT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,mi);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,ma);return t},C=g.CLAMP_TO_EDGE,R=g.REPEAT,Li=g.LINEAR;g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);
- const vacia=(k,q)=>{pon(k,C,C,Li,Li);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(q))};for(const k of['tDia','tLuz','tRel','tRam','tMet'])vacia(k,[0,0,0,255]);
+ const vacia=(k,q)=>{pon(k,C,C,Li,Li);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(q))};for(const k of['suelo','tRam','nada'])vacia(k,[0,0,0,255]);
  const aniso=g.getExtension('EXT_texture_filter_anisotropic');
- T.imagen=(k,im,rep)=>{pon(k,rep?R:C,C,g.LINEAR_MIPMAP_LINEAR,Li);if(aniso)g.texParameterf(g.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,g.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D)};
+ // una imagen, en color o en gris (un byte por punto); rep: si da la vuelta al mundo
+ T.imagen=(k,im,rep,gris)=>{pon(k,rep?R:C,C,g.LINEAR_MIPMAP_LINEAR,Li);if(aniso)g.texParameterf(g.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,g.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));if(gris)g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,im);else g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D)};
  const HF=THREE.DataUtils.toHalfFloat,camp=(k,a,b,q,w,h,rep,of)=>{const d=new Uint16Array(w*h*2);for(let i=0;i<w*h;i++){d[2*i]=HF(a[i]-of);d[2*i+1]=b?HF(b[i]):0}pon(k,rep?R:C,C,Li,Li);g.texImage2D(g.TEXTURE_2D,0,g.RG16F,w,h,0,g.RG,g.HALF_FLOAT,d)};for(const k of['tCg','tCr','tMg','tMr'])camp(k,[0],null,0,1,1,false,0);
  T.campo=(k,a,b,of=0)=>{camp('t'+k+'g',a[0],b&&b[0],0,360,181,true,of);camp('t'+k+'r',a[1],b&&b[1],0,165,129,false,of)};
+ T.quita=k=>{if(TX[k]){g.deleteTexture(TX[k].t);delete TX[k]}};T.max=g.getParameter(g.MAX_TEXTURE_SIZE);
+ // lo que se mueven las nubes de una imagen a la siguiente: grados hacia el este y hacia el sur
+ T.flujo=(k,u,v,w,h,rep)=>{const d=new Uint16Array(w*h*2);for(let i=0;i<w*h;i++){d[2*i]=HF(u[i]*.02);d[2*i+1]=HF(v[i]*.02)}pon(k,rep?R:C,C,Li,Li);g.texImage2D(g.TEXTURE_2D,0,g.RG16F,w,h,0,g.RG,g.HALF_FLOAT,d)};
  T.rampa=L=>{const d=new Uint8Array(1024),c=L.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));for(let i=0;i<256;i++){const x=i/255*(c.length-1),j=Math.min(c.length-2,Math.floor(x));for(let q=0;q<3;q++)d[4*i+q]=Math.round(c[j][q]+(x-j)*(c[j+1][q]-c[j][q]));d[4*i+3]=255}pon('tRam',C,C,Li,Li);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,256,1,0,g.RGBA,g.UNSIGNED_BYTE,d)};
- /* teselas: hasta ocho a la vez; la que lleva más tiempo sin verse deja su sitio */
- const TE=T.te={n:COARSE?5:8,L:[],pos:new Int32Array(9).fill(-1),t:null};T.tesela=(i,im)=>{if(!TE.t){TE.t=g.createTexture();g.bindTexture(g.TEXTURE_2D_ARRAY,TE.t);g.texStorage3D(g.TEXTURE_2D_ARRAY,1,g.RGBA8,1440,1440,TE.n);for(const [p,v] of[[g.TEXTURE_WRAP_S,C],[g.TEXTURE_WRAP_T,C],[g.TEXTURE_MIN_FILTER,Li],[g.TEXTURE_MAG_FILTER,Li]])g.texParameteri(g.TEXTURE_2D_ARRAY,p,v);TE.L=Array.from({length:TE.n},()=>({i:-1,u:0}))}
-  if(TE.pos[i]>=0)return;let j=0;TE.L.forEach((q,m)=>{if(q.i<0&&TE.L[j].i>=0||(q.i<0)===(TE.L[j].i<0)&&q.u<TE.L[j].u)j=m});if(TE.L[j].i>=0)TE.pos[TE.L[j].i]=-1;TE.L[j]={i,u:performance.now()};TE.pos[i]=j;g.bindTexture(g.TEXTURE_2D_ARRAY,TE.t);g.texSubImage3D(g.TEXTURE_2D_ARRAY,0,0,0,j,1440,1440,1,g.RGBA,g.UNSIGNED_BYTE,im)};
- T.usa=i=>{const j=TE.pos[i];if(j>=0)TE.L[j].u=performance.now()};
  /* costas */
  let vC=null,nC=0;T.costas=A=>{const o=[];for(let j=0;j<A.length;){const n=A[j++];let a=null;for(let i=0;i<n;i++,j+=2){const b=dirG(A[j]/160,A[j+1]/160);if(a)o.push(...a,...b);a=b}}nC=o.length/6;const b=buf(new Float32Array(o));vC=vao(()=>{at(0,bQ,2,0,0);at(1,b,3,24,0,1);at(2,b,3,24,12,1)})};
  /* trazos del viento */
@@ -91,12 +107,14 @@ const TIE=(()=>{const g=GL,T={ok:HQ,n:0};if(!g)return T;
  /* lienzo intermedio: el globo, que solo se rehace si cambia algo */
  const fb=g.createFramebuffer();let fw=0,fh=0;const lienzo=(w,h)=>{if(w===fw&&h===fh)return;fw=w;fh=h;pon('tFb',C,C,g.NEAREST,g.NEAREST);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,TX.tFb.t,0)};
  const cam=(P,k)=>{for(const [n,v] of[['uP',CM.P],['uR',CM.R],['uU',CM.U],['uFw',CM.F]])g.uniform3f(U(P,n),...v);g.uniform2f(U(P,'uC'),CM.cx*k,(CM.h-CM.cy)*k);g.uniform1f(U(P,'uF'),CM.f*k)};
- const SA=['tDia','tLuz','tRel','tCg','tCr','tMg','tMr','tRam','tMet'];
- // o: {M: 0, satélite; 1, datos; S: hacia el sol; iso; L: [a, b, lo que se restó al campo, forma]; ni: nivel; mal: grados entre líneas de la malla; met: cuánto se ve el recuadro de Meteosat; costa: grosor}
- T.globo=(o,k)=>{lis(pg);lis(pc);const w=Math.round(CM.w*k),h=Math.round(CM.h*k);lienzo(w,h);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,w,h);g.disable(g.BLEND);g.useProgram(pg.p);cam(pg,k);SA.forEach((n,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,TX[n].t);g.uniform1i(U(pg,n),i)});g.activeTexture(g.TEXTURE0+9);g.bindTexture(g.TEXTURE_2D_ARRAY,TE.t);g.uniform1i(U(pg,'tAlt'),9);g.activeTexture(g.TEXTURE0);g.uniform1iv(U(pg,'uTe'),TE.pos);
-  g.uniform1i(U(pg,'uM'),o.M);g.uniform3f(U(pg,'uS'),...o.S);g.uniform1i(U(pg,'uIso'),o.iso?1:0);g.uniform4f(U(pg,'uL'),...o.L);g.uniform1f(U(pg,'uNi'),o.ni);g.uniform1f(U(pg,'uMal'),o.mal);g.uniform1f(U(pg,'uMet'),o.met);g.uniform1f(U(pg,'uDpr'),k);g.bindVertexArray(vT);g.drawArrays(g.TRIANGLES,0,3);
+ const pinta=(P,k,TT)=>{g.useProgram(P.p);cam(P,k);TT.forEach(([n,t],i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,(TX[t]||TX.nada).t);g.uniform1i(U(P,n),i)});g.activeTexture(g.TEXTURE0);g.bindVertexArray(vT)};
+ // o: {sat: null, si son datos; o {S: hacia el sol; N: los tres recuadros, [{a, b, f: texturas; t: por dónde va; w: cuánto se ve; r: [oeste, norte, ancho, alto]; s, l: suelo y luces}]}; iso; L: [a, b, lo que se restó al campo, forma]; ni: nivel; mal: grados entre líneas de la malla; costa: grosor}
+ T.globo=(o,k)=>{lis(ps);lis(pg);lis(pc);const w=Math.round(CM.w*k),h=Math.round(CM.h*k),q=o.sat;lienzo(w,h);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,w,h);g.disable(g.BLEND);
+  if(q){const N=q.N;pinta(ps,k,[['tSu','suelo'],['tLz','luces'],['tS1',N[1].s],['tL1',N[1].l],['tS2',N[2].s],['tL2',N[2].l],...N.flatMap((z,i)=>[['tA'+i,z.a],['tB'+i,z.b],['tF'+i,z.f]])]);g.uniform3f(U(ps,'uS'),...q.S);g.uniform3f(U(ps,'uT'),...N.map(z=>z.t));g.uniform3f(U(ps,'uW'),...N.map(z=>z.w));g.uniform4f(U(ps,'uR1'),...N[1].r);g.uniform4f(U(ps,'uR2'),...N[2].r);g.uniform2f(U(ps,'uQ'),N[1].s?1:0,N[1].l?1:0)}
+  else{pinta(pg,k,[['tSu','suelo'],...['tCg','tCr','tMg','tMr','tRam'].map(n=>[n,n])]);g.uniform1i(U(pg,'uIso'),o.iso?1:0);g.uniform4f(U(pg,'uL'),...o.L);g.uniform1f(U(pg,'uNi'),o.ni);g.uniform1f(U(pg,'uMal'),o.mal);g.uniform1f(U(pg,'uDpr'),k)}
+  g.drawArrays(g.TRIANGLES,0,3);
   if(vC&&o.costa){g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.useProgram(pc.p);cam(pc,k);g.uniform2f(U(pc,'uV'),w,h);g.bindVertexArray(vC);for(const [r,q] of o.color?[[o.costa*k*.42,o.color]]:[[o.costa*k*.5+.7*k,[.02,.05,.09,.42]],[o.costa*k*.5,[.97,.98,1,.92]]]){g.uniform1f(U(pc,'uG'),r);g.uniform4f(U(pc,'uK'),...q);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,nC)}g.disable(g.BLEND)}T.n++};
  // al lienzo de la página, con n trazos de viento encima (d: x0, y0, x1, y1 en puntos de la página, opacidad)
  T.pinta=(k,d,n,gr=1)=>{const w=Math.round(CM.w*k),h=Math.round(CM.h*k);lis(pp);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.disable(g.BLEND);g.useProgram(pp.p);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,TX.tFb.t);g.uniform1i(U(pp,'t'),0);g.bindVertexArray(vT);g.drawArrays(g.TRIANGLES,0,3);
   if(n){lis(pv);g.bindBuffer(g.ARRAY_BUFFER,bV);g.bufferSubData(g.ARRAY_BUFFER,0,d,0,n*5);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.useProgram(pv.p);g.uniform2f(U(pv,'uV'),w,h);g.uniform1f(U(pv,'uKp'),k);g.bindVertexArray(vV);for(const [r,q] of[[1.25*k*gr,[.02,.05,.10,.38]],[.62*k*gr,[1,1,1,.95]]]){g.uniform1f(U(pv,'uG'),r);g.uniform4f(U(pv,'uK'),...q);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,n)}g.disable(g.BLEND)}g.bindVertexArray(null)};
- const KH=g.getExtension('KHR_parallel_shader_compile');T.listos=()=>!KH||[pg,pc,pv,pp].every(P=>P.ok||g.getProgramParameter(P.p,KH.COMPLETION_STATUS_KHR));cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());T.px=()=>{const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)};return T})();
+ const KH=g.getExtension('KHR_parallel_shader_compile');T.listos=()=>!KH||[ps,pg,pc,pv,pp].every(P=>P.ok||g.getProgramParameter(P.p,KH.COMPLETION_STATUS_KHR));cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());T.px=()=>{const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)};return T})();

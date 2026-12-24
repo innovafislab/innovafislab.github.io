@@ -1,14 +1,41 @@
-# De los mapas juntados a los archivos de la página
-import numpy as np,cv2
-from PIL import Image
-D='/home/claude/tmp/ear/src/';O='/home/claude/w/webrepo/lib/meteo/tierra/'
-A=np.load('/home/claude/tmp/ear/A.npy').astype(np.float32);rd=lambda f:cv2.imread(f,cv2.IMREAD_COLOR)[:,:,::-1].astype(np.float32)
-A[2520:,2878:2884]=A[2520:,2872:2878]
-def sv(x,n,q):Image.fromarray(x.clip(0,255).round().astype(np.uint8)).save(O+n,'WEBP',quality=q,method=6)
-sv(cv2.resize(A,(2560,1280),interpolation=cv2.INTER_AREA),'dia.webp',73)
-for j in range(2):
-    for i in range(4):sv(A[1440*j:1440*j+1440,1440*i:1440*i+1440],f'dia-{i}{j}.webp',74)
-# Europa y el norte de África, al doble de detalle; el borde negro de arriba, con el mapa general
-E=np.vstack([rd(D+'eu_n.jpg'),rd(D+'eu_s.jpg')]);g=cv2.resize(A[360:1080,2520:3240],(1440,1440),interpolation=cv2.INTER_CUBIC);z=(E.max(2)>9).astype(np.uint8);z=cv2.morphologyEx(z,cv2.MORPH_CLOSE,np.ones((15,15)));z[120:]=1;f=cv2.GaussianBlur(cv2.dilate(1-z,np.ones((13,13))).astype(np.float32),(0,0),7);f=np.clip(2*f,0,1)[...,None];sv(E*(1-f)+g*f,'dia-eu.webp',78)
-# luces de las ciudades: lo cálido y brillante del mapa nocturno, sin el fondo azulado
-N=np.vstack([np.hstack([rd(D+'bm_nw.jpg'),rd(D+'bm_ne.jpg')]),np.hstack([rd(D+'bm_sw.jpg'),rd(D+'bm_se.jpg')])]);l=np.clip((N[...,1]*.6+N[...,0]*.4-.62*N[...,2]-14)*1.35,0,255);l=np.where(l<8,0,l);Image.fromarray(l.astype(np.uint8)).convert('RGB').save(O+'luces.webp','WEBP',quality=72,method=6)
+# Escribe los archivos de la página: suelo sin nubes, luces, opacidad de las nubes por hora y el movimiento de una hora a la siguiente
+from lib import *
+from flujo import flujo
+import struct,sys,os,subprocess
+D=T;W_=lambda f,a,q:cv2.imwrite(D+f,a,[cv2.IMWRITE_WEBP_QUALITY,q])
+HS=list(range(0,25,3));u8=lambda a:(a*255+.5).clip(0,255).astype(np.uint8)
+def rice(o,w):
+    n=len(o);o=o.astype(np.int64);e=np.zeros(n,np.int64);f=np.zeros(n,np.int64);g=np.zeros(n,np.int64);x=np.arange(n)%w;e[1:]=o[:-1];e[x==0]=0;f[w:]=o[:-w];g[w+1:]=o[:-w-1];g[x==0]=0;g[:w]=0;lo=np.minimum(e,f);hi=np.maximum(e,f);p=np.where(g>=hi,lo,np.where(g<=lo,hi,e+f-g));d=o-p;v=np.where(d>=0,2*d,-2*d-1);B=bytearray();acc=0;nb=0
+    def pon(val,l):
+        nonlocal acc,nb
+        acc|=val<<nb;nb+=l
+        while nb>=8:B.append(acc&255);acc>>=8;nb-=8
+    for i in range(0,n,32):
+        s=[int(q) for q in v[i:i+32]]
+        if not any(s):pon(15,4);continue
+        k=min(range(13),key=lambda k:sum((q>>k)+1+k for q in s));pon(k,4)
+        for q in s:
+            z=q>>k;pon(1<<z,z+1)
+            if k:pon(q&((1<<k)-1),k)
+    if nb:B.append(acc&255)
+    B+=b'\x01\x01';return bytes(B)
+if __name__=='__main__':
+    if 'suelo' in sys.argv or len(sys.argv)<2:
+        W_('suelo.webp',cv2.imread('S/mundo.png'),80);W_('suelo-e.webp',cv2.imread('S/europa.png'),82);W_('suelo-s.webp',cv2.imread('S/espana.png'),82)
+        for a,b in(('eu','e'),('es','s')):W_(f'luces-{b}.webp',u8(cv2.imread(f'S/luz-{a}.png',0).astype(np.float32)/255*.85),72)
+    y=Y(rd('bmar-t.jpg'));W_('luces-t.webp',u8(np.clip((y-.10)/.90,0,1)*.82),70)   # Black Marble de GIBS, 107…147 E y 4…34 N
+    F=bytearray(b'NUB1');F+=struct.pack('<I',20241029)
+    niv=[('w',{h:np.load(f'M/m{h:02d}.npy').astype(np.float32) for h in HS},360/2880,(1440,720),(180,90),True,7.,40)]
+    for k,f,px,tr,gr,sg,q in(('e','eu',60/1440,(720,408),(60,34),9.,46),('t','tif',40/1200,(600,450),(80,60),9.,46),('s','es',23/1472,(736,480),(46,30),16.,42)):z=np.load(f'M/{f}.npz');niv.append((k,{int(h):z[h].astype(np.float32)/255 for h in z.files},px,tr,gr,False,sg,q))
+    tot={}
+    for k,I,px,tr,gr,rep,sg,q in niv:
+        hs=sorted(I);b0=len(F)
+        for h in hs:W_(f'nub-{k}{h:02d}.webp',u8(I[h]),q);tot[k]=tot.get(k,0)+os.path.getsize(D+f'nub-{k}{h:02d}.webp')
+        p={h:cv2.resize(I[h],tr,interpolation=cv2.INTER_AREA) for h in hs};esc=px*I[hs[0]].shape[1]/tr[0]
+        for a,b in zip(hs,hs[1:]):
+            f,_=flujo(p[a],p[b],rep,sg=sg);f=f*esc
+            if rep:la=90-(np.arange(tr[1])+.5)/tr[1]*180;f=f*np.clip((74-abs(la))/5,0,1)[:,None,None].astype(np.float32)
+            f=np.dstack([cv2.resize(f[...,i],gr,interpolation=cv2.INTER_AREA) for i in(0,1)])
+            for i in(0,1):r=rice(np.round(f[...,i]/.02).astype(int).ravel(),gr[0]);F+=struct.pack('<I',len(r))+r
+        print(k,len(hs),'imágenes',round(tot[k]/1024),'KB; movimiento',round((len(F)-b0)/1024),'KB',flush=True)
+    open(D+'flujo.bin','wb').write(F);print('flujo.bin',len(F))

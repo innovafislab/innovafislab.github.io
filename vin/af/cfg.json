@@ -1229,7 +1229,7 @@
    0.24
   ],
   "js": "__app.setHora(12);{const e=document.createElement('style');e.textContent='.mar{display:none!important}';document.head.append(e)}",
-  "wait": 3500,
+  "wait": 7000,
   "crop": [
    90,
    190,

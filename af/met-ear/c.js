@@ -1,7 +1,7 @@
 /* ================= estado ================= */
 // capa: qué se ve; niv: nivel (0, la superficie; 1…5, los de NIV); hora: la de la imagen de satélite; lo, la: punto de medida
 const nuevo=()=>({capa:'sat',niv:0,hora:12,lo:-3.7,la:40.4}),SESV=1;let S=nuevo(),LAB={};
-const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches,WIN=null,HL={show(){}},pres=()=>CAPAS[S.capa].niv?NIV[S.niv]:0;
+const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches,WIN=null,MDAQ=null,HL={show(){}},pres=()=>CAPAS[S.capa].niv?NIV[S.niv]:0;
 const nivT=p=>p?p+' hPa':'Superficie',es=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−'),dos=n=>(n<10?'0':'')+n;
 const coor=(lo,la)=>[es(Math.abs(la),2)+'° '+(la<0?'S':'N'),es(Math.abs(lo),2)+'° '+(lo<0?'O':'E')];
 const ROS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'],rosa=g=>ROS[Math.round(g/22.5)%16];
@@ -38,19 +38,42 @@ let T1=0,X1=null;function suelta(e){if(!PTR.delete(e.pointerId))return;if(mode==
 for(const k of['pointerup','pointercancel'])box.addEventListener(k,suelta);
 function doble(x,y){if(zb){zoomTo(zb.key);return}camara(V);const p=aTierra(x,y);if(p){const [lon,lat]=lola(p);zoomTo('pt',{lon,lat:cl(lat,-86,86)},Math.max(DMIN,Math.min(.95,V.d*.45)))}}
 box.addEventListener('wheel',e=>{e.preventDefault();fly=null;acerca(...rel(e),Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)))},{passive:false});
-/* ================= lo que hay que traer de la red ================= */
-const IM={},FOTO={},cargaIm=n=>IM[n]||(IM[n]=fetch(DIR+n+'.webp').then(r=>{if(!r.ok)throw Error(n);return r.blob()}).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).catch(e=>{IM[n]=null;throw e}));
-const pideIm=(n,k,rep)=>{if(FOTO[n])return;FOTO[n]=1;cargaIm(n).then(b=>{TIE.imagen(k,b,rep);b.close&&b.close();FOTO[n]=2;invalidate()}).catch(()=>{FOTO[n]=0})};
-// teselas con más detalle: las que se ven, cuando hacen falta; de dos en dos
-let enC=0;function teselas(){if(S.capa!=='sat'||!TIE.ok)return;const k=CM.f*DPR/V.d*G;if(k<(COARSE?13:10.5))return;const L=new Map(),n=7;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const p=aTierra(CM.w*i/n,CM.h*j/n);if(!p)continue;const [a,b]=lola(p),t=Math.floor((a+180)/90)%4+(b>=0?0:4),r=dot(p,uni(CM.P));L.set(t,Math.max(L.get(t)||0,r));if(k>18&&a>-22&&a<22&&b>23&&b<67)L.set(8,2)}
- for(const [t] of[...L].sort((a,b)=>b[1]-a[1]).slice(0,TIE.te.n)){TIE.usa(t);if(TIE.te.pos[t]<0&&enC<2){const m=t===8?'dia-eu':'dia-'+(t%4)+(t>>2);enC++;cargaIm(m).then(b=>{TIE.tesela(t,b);invalidate()}).catch(()=>{}).finally(()=>{enC--;invalidate()})}}}
-// la imagen de Meteosat de la hora elegida; mientras llega, sigue la anterior
-let METV=-1,METQ=-1;const METL=[];function meteosat(){if(METV===S.hora||METQ===S.hora)return;const h=METQ=S.hora,n='mtg-'+dos(h);cargaIm(n).then(b=>{METL.push(n);while(METL.length>9){const q=METL.shift();if(!METL.includes(q)&&q!==n)IM[q]=null}if(METQ!==h)return;TIE.imagen('tMet',b,false);METV=h;METQ=-1;invalidate();lee();for(const q of[(h+1)%24,(h+23)%24])cargaIm('mtg-'+dos(q)).then(()=>METL.push('mtg-'+dos(q))).catch(()=>{})}).catch(()=>{if(METQ===h)METQ=-1})}
+/* ================= las imágenes: el suelo, las luces y las nubes ================= */
+const cargaIm=n=>fetch(DIR+n+'.webp').then(r=>{if(!r.ok)throw Error(n);return r.blob()}).then(b=>createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).then(b=>b.width<=TIE.max?b:createImageBitmap(b,{resizeWidth:TIE.max,resizeHeight:Math.round(b.height*TIE.max/b.width),resizeQuality:'high'}));
+// FOTO[n]: 1, pedida; 2, en la tarjeta gráfica. De tres en tres como mucho, primero las que hacen falta ya
+const FOTO={},COLA=[];let enC=0;function pideIm(n,gris,rep){if(FOTO[n])return;FOTO[n]=1;COLA.push([n,gris,rep]);tira()}
+function tira(){while(enC<3&&COLA.length){const [n,gris,rep]=COLA.shift();enC++;cargaIm(n).then(b=>{TIE.imagen(n,b,rep,gris);b.close&&b.close();FOTO[n]=2;if(COARSE)poda();invalidate()}).catch(()=>{FOTO[n]=0;setTimeout(invalidate,1500)}).finally(()=>{enC--;tira()})}}
+// Cuatro recuadros con cada vez más detalle: el planeta (w), Europa (e), el tifón (t) y la península (s). De los tres primeros hay una imagen cada tres horas; de la península, una cada hora. h: horas entre dos imágenes; r: oeste, norte, ancho y alto en grados; m: malla del movimiento de las nubes; k: puntos por grado a partir de los que hace falta; s y l: si trae su propio suelo y sus propias luces
+const REC={w:{h:3,r:[-180,90,360,180],m:[180,90]},e:{h:3,r:[-30,62,60,34],m:[60,34],k:8.8,s:1,l:1},t:{h:3,r:[107,34,40,30],m:[80,60],k:8.8,l:1},s:{h:1,r:[-14,47,23,15],m:[46,30],k:21,s:1,l:1}},VE={e:0,t:0,s:0};
+let FLU=0;function traeFlujo(){if(FLU)return;FLU=1;fetch(DIR+'flujo.bin').then(r=>{if(!r.ok)throw Error('flujo');return r.arrayBuffer()}).then(b=>{const v=new DataView(b);if(v.getUint32(0)!==0x4e554231)throw Error('flujo');let p=8;const lee=(w,h)=>{const l=v.getUint32(p,true),a=desdobla(new Uint8Array(b,p+4,l),w*h,w);p+=4+l;return a};for(const k of['w','e','t','s']){const [w,h]=REC[k].m;for(let i=0;i<24/REC[k].h;i++)TIE.flujo('f'+k+i,lee(w,h),lee(w,h),w,h,k==='w')}FLU=2;invalidate()}).catch(()=>{FLU=0;setTimeout(invalidate,2000)})}
+// HT: la hora que se ve, de 0 a 24, seguida; FU: al acabar el día, cuánto se ha fundido su última imagen con la primera, para volver a empezar sin salto; PL: si está pasando el día
+let HT=12,FU=0,PL=false,ESPERA=0;const PV=2,nub=(k,h)=>'nub-'+k+dos(h);
+const tramo=(k,t)=>{const h=REC[k].h,i=Math.min(24/h-1,Math.floor(t/h+1e-6)),f=cl(t/h-i,0,1);return f<1e-3?{a:i*h,i,f:0}:f>.999?{a:i*h+h,i,f:0}:{a:i*h,b:i*h+h,i,f}};
+const hay=(k,t)=>{const q=tramo(k,t);return FOTO[nub(k,q.a)]===2&&(!q.f||FLU===2&&FOTO[nub(k,q.b)]===2)&&(!REC[k].s||FOTO['suelo-'+k]===2)&&(!REC[k].l||FOTO['luces-'+k]===2)};
+const pideNub=(k,h)=>pideIm(nub(k,cl(h,0,24)),true,k==='w');
+// qué recuadros hacen falta: los que se ven con más detalle del que tiene el mapa del planeta
+let usa=['w'],USK='';function mira(){const z=CM.f*DPR/V.d*G,id=[V.lon.toFixed(1),V.lat.toFixed(1),V.d.toFixed(2),V.inc.toFixed(1),CM.w,CM.h].join();if(id===USK)return;USK=id;const L=[];for(let i=0;i<9;i++)for(let j=0;j<9;j++){const p=aTierra(CM.w*(i+.5)/9,CM.h*(j+.5)/9);if(p)L.push(lola(p))}usa=['w'];for(const k of['e','t','s']){const {r,k:m}=REC[k];if(z>m&&L.filter(([x,y])=>x>r[0]&&x<r[0]+r[2]&&y<r[1]&&y>r[1]-r[3]).length>1)usa.push(k)}}
+function pideNubes(){pideIm('suelo',false,true);pideIm('luces',true,true);for(const k of usa){if(REC[k].s)pideIm('suelo-'+k,false,false);if(REC[k].l)pideIm('luces-'+k,true,false);for(const t of HT===S.hora?[HT]:[HT,S.hora]){const q=tramo(k,t);pideNub(k,q.a);if(q.f)pideNub(k,q.b)}}
+ // después, con calma, las de antes y después; y si está pasando el día, las que vienen
+ if(COLA.length||enC>1||!hay('w',HT))return;traeFlujo();for(const n of PL?[1,2,3]:[1,-1,2])for(const k of usa){const q=(tramo(k,HT).i+n)*REC[k].h;if(q>=0&&q<=24&&!FOTO[nub(k,q)]){pideNub(k,q);return}}if(PL&&HT>15)for(const k of usa)if(!FOTO[nub(k,0)]){pideNub(k,0);return}}
+// en el móvil, para no llenarle la memoria, de la península solo se guardan las doce horas más próximas a la que se ve
+function poda(){const L=[];for(let h=0;h<=24;h++)if(FOTO[nub('s',h)]===2&&h!==S.hora)L.push([Math.min(Math.abs(h-HT),24-Math.abs(h-HT)),h]);L.sort((a,b)=>a[0]-b[0]);for(const [,h] of L.slice(12)){TIE.quita(nub('s',h));FOTO[nub('s',h)]=0}}
+// el paso del tiempo; devuelve si ha cambiado algo de lo que se ve
+function pasaHora(dt){let mv=false;const e0=ESPERA>.5;const ok=t=>usa.every(k=>hay(k,t))||ESPERA>2.5&&hay('w',t);
+ if(window.__hora>=0){if(HT!==__hora&&ok(__hora)){HT=__hora;mv=true}} // para los ensayos: una hora cualquiera, quieta
+ else if(PL){if(FU>0){FU+=dt/.9;mv=true;if(FU>=1){FU=0;HT=0}}else{const x=Math.min(24,HT+dt*PV);if(HT<24&&ok(x)){HT=x;ESPERA=0;mv=true}else if(HT>=24&&hay('w',0)&&ok(24)){FU=1e-3;ESPERA=0;mv=true}else ESPERA+=dt}
+  const h=Math.floor(HT+1e-6)%24;if(h!==S.hora){S.hora=h;lee();mcSync()}}
+ else if(HT!==S.hora||FU>0){FU=0;if(HT===24&&!S.hora)HT=0;const d=S.hora-HT;let q=ok(S.hora);if(q){for(let t=Math.min(HT,S.hora);t<Math.max(HT,S.hora);t+=1)if(!hay('w',t)||!hay('w',Math.min(24,t+.5)))q=false;const v=Math.max(4.5,Math.abs(d)*3.2);HT=q&&Math.abs(d)>dt*v?HT+Math.sign(d)*dt*v:S.hora;ESPERA=0;mv=true}else ESPERA+=dt}
+ if(e0!==ESPERA>.5)lee();
+ for(const k in VE){const q=usa.includes(k)&&hay(k,HT);if(!q&&!hay(k,HT)){if(VE[k]){VE[k]=0;mv=true}}else{const z=q?1:0,n=VE[k]+cl(z-VE[k],-dt*3.5,dt*3.5);if(n!==VE[k]){VE[k]=NF?n:z;mv=true}}}return mv}
+const quieta=()=>!PL&&HT===S.hora&&!FU&&['e','t','s'].every(k=>VE[k]===(usa.includes(k)&&hay(k,HT)?1:0));
+// lo que necesita el globo para pintar un recuadro
+function cuadro(k){const R=REC[k],q=FU?{a:24,b:0,f:FU}:tramo(k,HT);return {a:nub(k,q.a),b:q.f?nub(k,q.b):'nada',f:q.f&&!FU?'f'+k+q.i:'nada',t:q.f,w:k==='w'?1:FU&&FOTO[nub(k,0)]!==2?0:VE[k],r:R.r,s:R.s&&'suelo-'+k,l:R.l&&'luces-'+k}}
 /* ================= la capa que se ve ================= */
 let PUE='',ERR=false;const lista=(c,p)=>archivos(c,p).every(n=>LISTO[n]),LISTO={};
 function pideDatos(L){for(const n of L)if(!LISTO[n])trae(n).then(()=>{LISTO[n]=true;ERR=false;invalidate();lee()}).catch(()=>{ERR=true;lee()})}
 // pone en la tarjeta el campo de la capa, si ya están sus datos; devuelve si se puede ver
-function campoCapa(){const C=CAPAS[S.capa],p=pres();if(S.capa==='sat')return true;pideDatos(archivos(S.capa,p));if(p)pideDatos(['perfiles']);pideIm('octubre','tRel',true);if(!lista(S.capa,p)||p&&!LISTO.perfiles)return false;const id=S.capa+p;if(PUE!==id){PUE=id;if(S.capa==='vel')TIE.campo('C',DAT['u'+p],DAT['v'+p]);else TIE.campo('C',DAT[C.k(p)],null,S.capa==='pres'?1000:0);if(p){const m=[0,1].map(i=>{const a=DAT.ps[i],z=DAT['z'+p][i],h=DAT.z0[i];return [a.map(v=>v-p),z.map((v,j)=>cl(v-h[j],-900,900))]});TIE.campo('M',[m[0][0],m[1][0]],[m[0][1],m[1][1]])}TIE.rampa(RAMPA[C.c])}return true}
+function campoCapa(){const C=CAPAS[S.capa],p=pres();if(S.capa==='sat')return true;pideDatos(archivos(S.capa,p));if(p)pideDatos(['perfiles']);pideIm('suelo',false,true);if(!lista(S.capa,p)||p&&!LISTO.perfiles)return false;const id=S.capa+p;if(PUE!==id){PUE=id;if(S.capa==='vel')TIE.campo('C',DAT['u'+p],DAT['v'+p]);else TIE.campo('C',DAT[C.k(p)],null,S.capa==='pres'?1000:0);if(p){const m=[0,1].map(i=>{const a=DAT.ps[i],z=DAT['z'+p][i],h=DAT.z0[i];return [a.map(v=>v-p),z.map((v,j)=>cl(v-h[j],-900,900))]});TIE.campo('M',[m[0][0],m[1][0]],[m[0][1],m[1][1]])}TIE.rampa(RAMPA[C.c])}return true}
 /* ================= el viento ================= */
 // Cada trazo es el camino que recorre el aire en un rato fijo: cuanto más largo, más viento. Se mueve con él y, al cabo de dos o tres segundos, sale otro en un sitio al azar
 const VI={on:false,L:[],d:new Float32Array(26000*5),n:0},KV=10,VEL=4.2;const vientoOn=()=>AUGON||S.capa==='vel',pV=()=>S.capa==='vel'||CAPAS[S.capa].niv?NIV[S.niv]:0;
@@ -68,11 +91,12 @@ function vientoPaso(dt,quieto){const p=pV(),F=p?'altura':'superficie';if(!LISTO[
 let LT=0,ESP=true,NF=0;
 function loop(now){frame=0;if(document.hidden||ESP)return;const dt=cl((now-LT)/1000,0,.1);LT=now;
  if(fly){const u=Math.min(1,(now-fly.t0)/fly.dur),e=ease(u);for(const k of['lon','lat','az','inc'])V[k]=fly.a[k]+(fly.b[k]-fly.a[k])*e;V.d=Math.exp(Math.log(fly.a.d)+(Math.log(fly.b.d)-Math.log(fly.a.d))*e);V.lon=vuelta(V.lon);sucio=true;if(u>=1)fly=null}
- const vi=vientoOn(),mueve=vi&&!window.__frz;if(window.__draw===false){if(sucio){sucio=false;camara(V);campoCapa();if(S.capa==='sat')meteosat();NF++;coloca()}if(vi)vientoPaso(dt);if(vi||fly)frame=requestAnimationFrame(loop);return}
- if(sucio){sucio=false;camara(V);const ve=campoCapa();if(ve||!NF){VISTA=ve?{c:S.capa,p:pres()}:{c:'sat',p:0}}const q=VISTA,Q=CAPAS[q.c];if(q.c==='sat'){pideIm('dia','tDia',true);pideIm('luces','tLuz',true);meteosat();teselas()}
-  const [a,b]=Q.r?Q.r(q.p):[0,1];TIE.globo({M:q.c==='sat'?0:1,S:SOL(METV<0?S.hora:METV),iso:q.c==='pres',L:[a,b,q.c==='pres'?1000:0,q.c==='vel'?1:Q.log?2:0],ni:q.p?1:0,mal:V.d>1.6?30:10,met:METV<0?0:1,costa:q.c==='sat'?0:(V.d<1.2?1.5:1.15)*(PM()?.66:1),color:q.c==='pres'?[.03,.06,.12,.82]:q.c==='nub'?[.93,.50,.10,.95]:null},DPR);NF++;coloca();rotula(q.c==='pres')}
+ const vi=vientoOn(),mueve=vi&&!window.__frz,sat=S.capa==='sat';if(sat){camara(V);mira();if(pasaHora(dt))sucio=true;pideNubes()}const sigue=sat&&!quieta();
+ if(window.__draw===false){if(sucio){sucio=false;camara(V);campoCapa();NF++;coloca()}if(vi)vientoPaso(dt);if(vi||fly||sigue)frame=requestAnimationFrame(loop);return}
+ if(sucio){sucio=false;camara(V);const ve=campoCapa();if(ve||!NF)VISTA=ve?{c:S.capa,p:pres()}:{c:'sat',p:0};const q=VISTA,Q=CAPAS[q.c],[a,b]=Q.r?Q.r(q.p):[0,1];
+  TIE.globo({sat:q.c==='sat'?{S:SOL(HT),N:[cuadro('w'),cuadro(VE.t>VE.e?'t':'e'),cuadro('s')]}:null,iso:q.c==='pres',L:[a,b,q.c==='pres'?1000:0,q.c==='vel'?1:Q.log?2:0],ni:q.p?1:0,mal:V.d>1.6?30:10,costa:q.c==='sat'?0:(V.d<1.2?1.5:1.15)*(PM()?.66:1),color:q.c==='pres'?[.03,.06,.12,.82]:q.c==='nub'?[.93,.50,.10,.95]:null},DPR);NF++;coloca();rotula(q.c==='pres')}
  if(vi)vientoPaso(mueve?dt:0,!mueve);else VI.n=0;TIE.pinta(DPR,VI.d,VI.n,PM()?.74:1);
- if(mueve||fly||sucio)frame=requestAnimationFrame(loop)}
+ if(mueve||fly||sucio||sigue)frame=requestAnimationFrame(loop)}
 let VISTA={c:'sat',p:0};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0}else invalidate()});
 /* ================= los números de las isobaras ================= */
@@ -88,45 +112,53 @@ function rotula(on){if(!on&&!rotV)return;const w=Math.round(CM.w*DPR),h=Math.rou
 /* ================= la marca del punto y la lectura ================= */
 const MAR=document.createElement('div');MAR.className='mar';MAR.innerHTML='<svg width="38" height="38" viewBox="-19 -19 38 38" aria-hidden="true"><g fill="none" stroke-linecap="round"><g stroke="rgba(8,14,24,.62)" stroke-width="4.2"><circle r="8.5"/><path d="M0 -16.500V-12M0 16.500V12M-16.500 0H-12M16.500 0H12"/></g><g stroke="#fff" stroke-width="2"><circle r="8.5"/><path d="M0 -16.500V-12M0 16.500V12M-16.500 0H-12M16.500 0H12"/></g></g><circle r="1.700" fill="#fff" stroke="rgba(8,14,24,.62)" stroke-width="1"/></svg>';box.appendChild(MAR);
 function coloca(){camara(V);const q=aPant(dirG(S.lo,S.la));MAR.style.visibility=q&&q[0]>-20&&q[0]<CM.w+20&&q[1]>-20&&q[1]<CM.h+20?'visible':'hidden';if(q)MAR.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`}
-var LEC=document.createElement('div');LEC.id='pinL';LEC.className='pin lect fix ear';LEC.setAttribute('aria-live','polite');LEC.innerHTML='<div class="lx"><div class="l1"><b></b><span></span></div><div class="l2"><strong></strong><div class="l3"><span></span><span></span></div></div><div class="l4"><canvas></canvas><i></i><div></div><p>Imágenes: NASA y EUMETSAT</p></div></div>';box.appendChild(LEC);for(const k of['pointerdown','dblclick','wheel'])LEC.addEventListener(k,e=>e.stopPropagation());
-const LE={b:LEC.querySelector('.l1 b'),f:LEC.querySelector('.l1 span'),v:LEC.querySelector('strong'),c:LEC.querySelectorAll('.l3 span')[0],w:LEC.querySelectorAll('.l3 span')[1],e:LEC.querySelector('.l4'),k:LEC.querySelector('.l4 canvas'),i:LEC.querySelector('.l4 i'),m:LEC.querySelector('.l4 div')};
-const txt=(e,t)=>{if(e._t!==t){e._t=t;e.innerHTML=t}};
+var LEC=document.createElement('div');LEC.id='pinL';LEC.className='pin lect fix ear';LEC.setAttribute('aria-live','polite');LEC.innerHTML='<div class="lx"><div class="l1"><b></b><span></span></div><div class="l2"><strong></strong><div class="l3"><span></span><span></span></div></div><div class="l4"><canvas></canvas><i></i><div></div><p>Día de la DANA de Valencia</p></div></div>';box.appendChild(LEC);for(const k of['pointerdown','dblclick','wheel'])LEC.addEventListener(k,e=>e.stopPropagation());
+const LE={b:LEC.querySelector('.l1 b'),f:LEC.querySelector('.l1 span'),v:LEC.querySelector('strong'),c:LEC.querySelectorAll('.l3 span')[0],w:LEC.querySelectorAll('.l3 span')[1],e:LEC.querySelector('.l4'),k:LEC.querySelector('.l4 canvas'),i:LEC.querySelector('.l4 i'),m:LEC.querySelector('.l4 div'),p:LEC.querySelector('.l4 p')};
+const txt=(e,t)=>{if(e._t!==t){e._t=t;e.innerHTML=t}},OND=document.createElement('i');OND.className='ond';OND.setAttribute('aria-hidden','true');OND.innerHTML='<svg width="17" height="14" viewBox="0 0 17 14"><path d="M1 5 H3.600 L7 2 V12 L3.600 9 H1 Z" fill="currentColor"/><path d="M9.600 4.600 A3.400 3.400 0 0 1 9.600 9.400 M11.900 2.600 A6.200 6.200 0 0 1 11.900 11.400" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';LEC.querySelector('.lx').appendChild(OND);const ondas=v=>{if(OND._v!==v){OND._v=v;OND.classList.toggle('on',v)}};
 // lo que se mide en el punto: número y texto; mientras llegan los datos, puntos suspensivos
 function medida(){const C=CAPAS[S.capa],p=pres();if(S.capa==='sat')return {t:coor(S.lo,S.la).join('&ensp;'),no:1};if(!lista(S.capa,p)||p&&!LISTO.perfiles)return {t:ERR?'sin conexión':'…'};if(suelo(S.lo,S.la,p))return {t:'bajo el suelo',no:1};const v=S.capa==='vel'?viento(S.lo,S.la,p).m:vale(C.k(p),S.lo,S.la);return {v,t:es(v,C.d)+' <small>'+C.u+'</small>'}}
 function lee(){const C=CAPAS[S.capa],p=pres(),m=medida(),[la,lo]=coor(S.lo,S.la),alt=S.capa==='sat'?'':C.niv?(p?p+' hPa':S.capa==='vel'?'superficie (10 m)':'superficie (2 m)'):C.alt;
- txt(LE.b,C.n+(alt?', <em>'+alt+'</em>':''));txt(LE.f,'29 oct. 2024, '+dos(S.capa==='sat'?S.hora:12)+':00 UTC');txt(LE.v,m.t);LE.v.classList.toggle('no',!!m.no||m.t==='sin conexión');txt(LE.c,S.capa==='sat'?'':la+'&ensp;'+lo);
- let w='';if(vientoOn()){const q=pV();if(LISTO[q?'altura':'superficie']&&(!q||LISTO.perfiles)&&!suelo(S.lo,S.la,q)){const z=viento(S.lo,S.la,q);w=(S.capa==='vel'?'viento ':'viento '+es(z.m,1)+' m/s ')+(z.m<.25?'en calma':'del '+rosa(z.de)+' ('+Math.round(z.de)%360+'°)')}}txt(LE.w,w);
+ txt(LE.b,C.n+(alt?', <em>'+alt+'</em>':''));txt(LE.f,'29 oct. 2024, '+dos(S.capa==='sat'?S.hora:12)+':00 UTC'+(S.capa==='sat'&&ESPERA>.5?' …':''));txt(LE.v,m.t);LE.v.classList.toggle('no',!!m.no||m.t==='sin conexión');txt(LE.c,S.capa==='sat'?'':la+'&ensp;'+lo);
+ let w='';if(vientoOn()){const q=pV();if(LISTO[q?'altura':'superficie']&&(!q||LISTO.perfiles)&&!suelo(S.lo,S.la,q)){const z=viento(S.lo,S.la,q);w=(S.capa==='vel'?'viento ':'viento '+es(z.m,1)+' m/s ')+(z.m<.25?'en calma':'del '+rosa(z.de)+' ('+Math.round(z.de)%360+'°)')}}
+ // sobre la imagen de satélite, el viento va en la línea de abajo, y se dice que es el de las 12:00
+ const sat=S.capa==='sat';txt(LE.w,sat?'':w);txt(LE.p,sat&&w?'Viento a las 12:00: '+w.slice(7):'Día de la DANA de Valencia');
  LE.e.classList.toggle('cre',!C.u);if(C.u){const id=S.capa+p;if(LE.id!==id){LE.id=id;const c=LE.k,x=c.getContext('2d');c.width=256;c.height=1;const g=x.createLinearGradient(0,0,256,0);RAMPA[C.c].forEach((h,i,L)=>g.addColorStop(i/(L.length-1),h));x.fillStyle=g;x.fillRect(0,0,256,1);const [a,b,st]=C.r(p),T=C.log?[0,1,3,10,32]:Array.from({length:Math.floor((b-a)/st+1e-6)+1},(_,i)=>a+i*st);LE.m.innerHTML=T.map(v=>'<span style="left:'+(100*parte(C,p,v)).toFixed(1)+'%">'+es(v,0)+'</span>').join('')}LE.i.style.visibility=m.v===undefined?'hidden':'';if(m.v!==undefined)LE.i.style.left=100*cl(parte(C,p,m.v),0,1)+'%'}}
 /* ================= lo que hace el alumno ================= */
 const SO={toca:0};
-function setCapa(c){if(!CAPAS[c]||c===S.capa)return;S.capa=c;lee();mcSync();invalidate()}
+function setCapa(c){if(!CAPAS[c]||c===S.capa)return;PL=false;S.capa=c;lee();mcSync();invalidate()}
 function setNiv(n){n=cl(Math.round(n),0,5);if(n===S.niv)return;S.niv=n;lee();mcSync();invalidate()}
-function setHora(h){h=((Math.round(h)%24)+24)%24;if(h===S.hora)return;S.hora=h;lee();mcSync();invalidate()}
+function setHora(h){h=((Math.round(h)%24)+24)%24;if(PL){PL=false;FU=0}else if(h===S.hora)return;S.hora=h;ESPERA=0;lee();mcSync();invalidate()}
+// ver pasar el día entero, desde la hora en que está, y pararlo
+function pasaDia(on=!PL){if(on&&S.capa!=='sat')setCapa('sat');PL=on;ESPERA=0;if(!on)S.hora=Math.round(HT)%24;lee();mcSync();invalidate()}
 function setPunto(lo,la){S.lo=vuelta(lo);S.la=cl(la,-90,90);lee();coloca()}
 // guarda en una imagen lo que se ve, con un pie que dice qué es
 function captura(){if(!NF)return null;camara(V);sucio=true;const f=frame;loop(performance.now());const C=CAPAS[S.capa],p=pres(),W=cv.width,k=W/Math.max(CM.w,1),z=Math.max(1,W/1100)*(W<900?1.25:1),H=Math.round(96*z),c=document.createElement('canvas');c.width=W;c.height=cv.height+H;const x=c.getContext('2d');x.drawImage(cv,0,0);if(rotV){x.save();x.scale(k,k);pintaNum(x,true);x.restore()}
  const q=aPant(dirG(S.lo,S.la));if(q){x.save();x.translate(q[0]*k,q[1]*k);x.scale(k,k);for(const [g,l] of[['rgba(8,14,24,.62)',4.2],['#fff',2]]){x.strokeStyle=g;x.lineWidth=l;x.lineCap='round';x.beginPath();x.arc(0,0,8.5,0,7);for(const [a,b] of[[0,-1],[0,1],[-1,0],[1,0]]){x.moveTo(a*12,b*12);x.lineTo(a*16.5,b*16.5)}x.stroke()}x.restore()}
- x.fillStyle='#0c1420';x.fillRect(0,cv.height,W,H);x.save();x.translate(18*z,cv.height);x.scale(z,z);const t=(s,a,b,n,f='600',o='left',w)=>{x.font=f+' '+n+'px Inter,system-ui,sans-serif';x.textAlign=o;x.fillText(s,a,b,w)};const li=e=>{const d=document.createElement('div');d.innerHTML=e;return d.textContent},an=W/z-36;x.fillStyle='#fff';t(li(LE.b._t),0,28,17,'700','left',an*.6);t(li(LE.f._t),an,28,14,'600','right');x.fillStyle='#cfdae6';t((S.capa==='sat'?'':li(LE.c._t)+'     ')+li(LE.v._t||'')+(LE.w._t?'     '+LE.w._t:''),0,50,14,'600','left',an);
+ x.fillStyle='#0c1420';x.fillRect(0,cv.height,W,H);x.save();x.translate(18*z,cv.height);x.scale(z,z);const t=(s,a,b,n,f='600',o='left',w)=>{x.font=f+' '+n+'px Inter,system-ui,sans-serif';x.textAlign=o;x.fillText(s,a,b,w)};const li=e=>{const d=document.createElement('div');d.innerHTML=e;return d.textContent},an=W/z-36;x.fillStyle='#fff';t(li(LE.b._t),0,28,17,'700','left',an*.6);t(li(LE.f._t),an,28,14,'600','right');x.fillStyle='#cfdae6';t((S.capa==='sat'?'':li(LE.c._t)+'     ')+li(LE.v._t||'')+(LE.w._t?'     '+LE.w._t:S.capa==='sat'&&vientoOn()?'     '+LE.p._t:''),0,50,14,'600','left',an);
  if(C.u){const g=x.createLinearGradient(0,0,Math.min(420,an*.62),0),l=Math.min(420,an*.62);RAMPA[C.c].forEach((h,i,L)=>g.addColorStop(i/(L.length-1),h));x.fillStyle=g;x.fillRect(0,62,l,8);x.fillStyle='#cfdae6';for(const s of LE.m.children)t(s.textContent,parseFloat(s.style.left)/100*l,84,11,'600',parseFloat(s.style.left)<3?'left':parseFloat(s.style.left)>97?'right':'center')}
- x.fillStyle='#8fa0b2';t(S.capa==='sat'?'Imágenes: NASA (VIIRS) y EUMETSAT (Meteosat-12)':'Datos: NOAA (GFS)',an,84,11,'500','right');x.restore();
+ x.fillStyle='#8fa0b2';t(S.capa==='sat'?'Imágenes: EUMETSAT (Meteosat, GOES, Himawari) y NASA':'Datos: NOAA (GFS)',an,84,11,'500','right');x.restore();
  const n=[C.n.replace(/ /g,'_').toLowerCase(),C.niv?p?p+'hPa':'superficie':S.capa==='sat'?dos(S.hora)+'UTC':'',...coor(S.lo,S.la).map(t=>t.replace('° ','').replace(',','.'))].filter(Boolean).join('_').normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.png';return {c,n}}
 function guarda(){const o=captura();if(!o)return;SO.foto=(SO.foto||0)+1;o.c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}
-function reinicio(){S=nuevo();lee();mcSync()}
+function reinicio(){PL=false;FU=0;S=nuevo();lee();mcSync()}
 function applyState(){lee();mcSync()}
 function augSync(){lee()}
-function sesLoad(s,x,f){S=Object.assign(nuevo(),{capa:CAPAS[s.capa]?s.capa:'sat',niv:Math.round(f('niv',0,5,0)),hora:Math.round(f('hora',0,23,12)),lo:f('lo',-180,180,-3.7),la:f('la',-90,90,40.4)})}
+function sesLoad(s,x,f){PL=false;S=Object.assign(nuevo(),{capa:CAPAS[s.capa]?s.capa:'sat',niv:Math.round(f('niv',0,5,0)),hora:Math.round(f('hora',0,23,12)),lo:f('lo',-180,180,-3.7),la:f('la',-90,90,40.4)});HT=S.hora}
 //@@COMUN sesion y mandos
 /* ================= panel ================= */
 const K_=Object.keys(CAPAS);for(const L of[K_.slice(0,4),K_.slice(4)])mcTabs(L.map(k=>[k,CAPAS[k].b]),()=>S.capa,setCapa,'Qué se ve').classList.add('capas');
 mcSl(()=>S.capa==='sat'?{l:()=>'<b>'+dos(S.hora)+':00</b> UTC',n:'Hora de la imagen',a:0,b:23,s:1,f:1,g:()=>S.hora,w:setHora}:CAPAS[S.capa].niv?{l:()=>'<b>'+nivT(NIV[S.niv])+'</b>',n:'Nivel',a:0,b:5,s:1,f:1,g:()=>S.niv,w:setNiv}:null);
-mcActs([{h:()=>'<svg width="16" height="13" viewBox="0 0 16 13" aria-hidden="true"><path d="M1.700 3.300 H4.600 L5.700 1.500 H10.300 L11.400 3.300 H14.300 V11.500 H1.700 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/><circle cx="8" cy="7.100" r="2.300" fill="none" stroke="currentColor" stroke-width="1.400"/></svg><span>Guardar imagen</span>',on:guarda}]);
+mcActs([{h:()=>PL?'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2.500 1.500 H5 V11.500 H2.500 Z M8 1.500 H10.500 V11.500 H8 Z" fill="currentColor"/></svg><span>Parar</span>':'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M2.500 1.300 V11.700 L11.500 6.500 Z" fill="currentColor"/></svg><span>Pasar el día</span>',on:()=>pasaDia(),act:()=>PL},{h:()=>'<svg width="16" height="13" viewBox="0 0 16 13" aria-hidden="true"><path d="M1.700 3.300 H4.600 L5.700 1.500 H10.300 L11.400 3.300 H14.300 V11.500 H1.700 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/><circle cx="8" cy="7.100" r="2.300" fill="none" stroke="currentColor" stroke-width="1.400"/></svg><span>Guardar imagen</span>',on:guarda}]);
+// los dos sitios que nombra la guía: se va hasta ellos girando el globo, sin cambiar de mapa
+const SITIO={dana:[{lon:-3.5,lat:39.6},.62],tifon:[{lon:126.5,lat:18.6},.78]};
+function ve(k){const [g,d]=SITIO[k],n=Math.acos(cl(dot(dirG(V.lon,V.lat),dirG(g.lon,g.lat)),-1,1));document.body.classList.remove('guide');zb=null;flyTo(g,d,0,0);fly.dur=1000+900*n}
+document.querySelectorAll('[data-ve]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ve(a.dataset.ve)}));
 /* ================= arranque ================= */
 {const q=new URLSearchParams(location.search).get('lab'),b=document.querySelector('header a.back'),L={agua:0};if(b&&q&&L.hasOwnProperty(q))document.body.dataset.lab=q}
 if(!HQ){const m=document.createElement('p');m.className='sinGL';m.textContent='Este navegador no puede dibujar el globo: hace falta WebGL 2.';box.appendChild(m)}
 sesIni(sesLoad);applyState();size();
 if(HQ){pideDatos(['superficie']);fetch(DIR+'costas.bin').then(r=>r.arrayBuffer()).then(b=>{TIE.costas(new Int16Array(b));invalidate()}).catch(()=>{});
- const ya=()=>{ESP=false;invalidate();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('ya')))};(function mira(n){const hay=S.capa==='sat'?FOTO.dia===2:campoCapa()&&FOTO.octubre===2;if((hay||n>160)&&TIE.listos())ya();else{if(S.capa==='sat')pideIm('dia','tDia',true);setTimeout(()=>mira(n+1),50)}})(0)}
-window.__env=1;window.__app={S:()=>S,LABF:()=>LAB,V,CM,TIE,VI,SO,DAT,LISTO,CAPAS,NIV,vale,viento,suelo,setCapa,setNiv,setHora,setPunto,setAug,captura,camara,aPant,aTierra,lola,dirG,inv:invalidate,medida,LEC,camState:()=>({...V}),reini:reinicio,FOTO,MET:()=>METV,NF:()=>NF,paso:dt=>vientoPaso(dt),
+ const ya=()=>{ESP=false;invalidate();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('ya')))};(function arranca(n){const ya_=S.capa==='sat'?FOTO.suelo===2&&hay('w',HT):campoCapa()&&FOTO.suelo===2;if((ya_||n>200)&&TIE.listos())ya();else{if(S.capa==='sat')pideNubes();setTimeout(()=>arranca(n+1),50)}})(0)}
+window.__env=1;window.__app={S:()=>S,LABF:()=>LAB,V,CM,TIE,VI,SO,DAT,LISTO,CAPAS,NIV,vale,viento,suelo,setCapa,setNiv,setHora,setPunto,setAug,captura,camara,aPant,aTierra,lola,dirG,inv:invalidate,medida,LEC,camState:()=>({...V}),reini:reinicio,ve,pasaDia,pasaHora,FOTO,REC,VE,HT:()=>HT,PL:()=>PL,FU:()=>FU,usa:()=>usa,quieta,hay,cuadro,OYE:()=>OYE,NF:()=>NF,paso:dt=>vientoPaso(dt),
  // vista para las capturas de la tarjeta: longitud, latitud, distancia, inclinación, hacia dónde queda el norte
  view:(lon,lat,d,inc=0,az=0)=>{fly=null;Object.assign(V,{lon,lat,d,inc,az});touched=true;invalidate()},BAKE:{done:1,busy:false,want:false,per:1},uL:{},R3:{getContext:()=>GL}};
 //@@COMUN arranque del sonido

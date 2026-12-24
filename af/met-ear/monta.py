@@ -25,7 +25,7 @@ body = '\n'.join([incluye(R(M/'css.html'), M), R(D/'css.html'),
  '</div><div class="mctl" id="mctl"></div></section>', '<aside class="side card" id="side">', R(D/'guia.html'), '</aside></main>'])
 core = incluye(R(M/'core.js'), M); i = core.index('/* ================= sesión:'); comun = core[i:]
 js = R(D/'c.js')
-js = cambia(js, '//@@COMUN sesion y mandos', comun+'\n'+incluye(R(M/'son.js'), M)+'\n'+R(D/'s.js'))
+js = cambia(js, '//@@COMUN sesion y mandos', comun+'\n'+incluye(R(M/'son.js'), M)+'\n'+incluye(R(D/'s.js'), D))
 boot = R(M/'boot.js'); k = boot.index("if(typeof SON==='object')"); js = cambia(js, '//@@COMUN arranque del sonido', boot[k:].split('\n')[0])
 pre = '\n'.join(L(187, 193))+"\nconst cl=(v,a,b)=>Math.max(a,Math.min(b,v)),V3=(x,y,z)=>new THREE.Vector3(x,y,z),CAM=new THREE.PerspectiveCamera(30,1,.02,12);"
 txt = '\n'.join([head, body, pre, R(D/'tierra.js'), R(D/'globo.js'), js, tail])
