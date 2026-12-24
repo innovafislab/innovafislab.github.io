@@ -40,7 +40,7 @@ function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.rou
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-e),d=TBL.x1+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
  for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
  return new THREE.CatmullRomCurve3(q)}
-const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/.0052))),r,9,false),mt)};
+const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
 // puntos de un cable que va de una clavija a otra tendido en la mesa: sale recto de las dos y la curva es suave. p, q: puntos de salida; d, e: hacia dónde sale en cada uno; k: lo que se abre la curva; r: altura en la mesa; h: metros que tarda en bajar
 const tendido=(p,d,q,e,k,r=.002,h=.026)=>{const f=k??p.distanceTo(q)*.42+.016,a=p.clone().addScaledVector(d,f),b=q.clone().addScaledVector(e,f),C=new THREE.CubicBezierCurve3(p,a,b,q),L=C.getLength(),n=Math.max(10,Math.round(L/.010)),o=[],S=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};for(let i=0;i<=n;i++){const u=i/n,c=C.getPointAt(u),y=r+(p.y-r)*(1-S(u*L/h))+(q.y-r)*(1-S((1-u)*L/h));o.push([c.x,y,c.z])}return o};
@@ -63,7 +63,7 @@ function stopwatch(m,k=[[-4,36],[-11,44],[-15,56],[-10,68],[3,73],[15,65],[15,52
  B.add(rbox(.0190,.0100,.0070,.0026,.006,3),M.pla,MX(0,.0084,-.0392)).add(rbox(.0230,.0012,.0024,.0005,.006),M.blk2,MX(0,.0158,-.0315));
  for(const s of[-1,1]){const a=s*.83;B.add(cyl(.0058,.0310,.0424,.0012,26),M.pla,mul(MX(0,.0082,0,0,-a),MX(0,0,0,-Math.PI/2)))}
  B.add(rbox(.0150,.0070,.0050,.0016,.006),M.pla,MX(0,.0052,.0335));B.pop();
- B.add(new THREE.TubeGeometry(new Path3(k.map(([x,z],i)=>{const e=Math.min(i,k.length-1-i),v=V3(mm(x),e===0?.0052:e===1?.0030:.0014,mm(z)).applyMatrix4(m);return [v.x,v.y,v.z]})),90,.0013,8,false),M.gom);B.done();
+ B.add(conTapas(new THREE.TubeGeometry(new Path3(k.map(([x,z],i)=>{const e=Math.min(i,k.length-1-i),v=V3(mm(x),e===0?.0052:e===1?.0030:.0014,mm(z)).applyMatrix4(m);return [v.x,v.y,v.z]})),90,.0013,8,false)),M.gom);B.done();
  const tx=(x,w,h)=>{const K=w/48,X=v=>(v+24)*K,Y=v=>(28-v)*K;x.clearRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';const T=(t,a,b,f,c,r=0)=>{x.save();x.translate(X(a),Y(b));x.rotate(r);x.fillStyle=c;x.font='700 '+f*K+'px '+FONT;x.fillText(t,0,0);x.restore()},w1='#eef1f3',bl='#4f86d8';
   T('PARCIAL',-17.3,20.6,1.9,w1,-.79);T('A CERO',-15.9,19.2,1.9,w1,-.79);T('MODO',0,24.0,1.9,w1);T('MARCHA',17.3,20.6,1.9,w1,.79);T('PARO',15.9,19.2,1.9,w1,.79);
   ['D','L','M','X','J','V','S'].forEach((t,i)=>T(t,-12.6+4.2*i,14.9,2.0,bl));

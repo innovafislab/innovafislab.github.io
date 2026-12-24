@@ -32,7 +32,7 @@ const botonPH=(B,m,r=.0048)=>B.add(cyl(r+.0010,0,.0012,.0004,28),M.gry,mul(m,AZ)
 const LEDR=mat('#c8362c',.25,0,{id:'ledr',frag:'totalEmissiveRadiance+=vec3(.9,.10,.04);'}),LEDO=mat('#5a1512',.3,0,{id:'ledo'}),LEDV=mat('#3c8a3c',.25,0,{id:'ledv',frag:'totalEmissiveRadiance+=vec3(.12,.75,.14);'});
 const ledAt=(B,m,mt=LEDR,r=.0016)=>B.add(cyl(r,0,.0012,.0005,14),mt,mul(m,AZ));
 /* ----- conector coaxial: el de panel y el del cable (a BNCL del panel sale el cable) ----- */
-const BNCL=.040,G_BNC=lathe([[.0062,0],[.0062,.0022],[.0048,.0026],[.0048,.0110],[.0039,.0110],[.0039,.0030],[0,.0030]],.0003,26);
+const BNCL=.040,G_BNC=lathe([[0,0],[.0062,0],[.0062,.0022],[.0048,.0026],[.0048,.0110],[.0039,.0110],[.0039,.0030],[0,.0030]],.0003,26);
 const bncAt=(B,m)=>{B.add(cyl(.0074,0,.0014,.0003,6),M.wht,mul(m,AZ)).add(G_BNC,M.nik,mul(m,AZ)).add(cyl(.0009,.003,.0085,.0002,10),M.bra,mul(m,AZ));for(const s of[-1,1])B.add(cyl(.0009,.0046,.0060,.0002,10),M.nik,mul(m,MX(0,0,.0085),MX(0,0,0,0,0,-s*Math.PI/2)));return B};
 const bncPlug=(B,m)=>B.add(lathe([[0,.0036],[.0070,.0036],[.0074,.0046],[.0074,.0110],[.0066,.0120],[.0066,.0160],[.0056,.0175],[0,.0175]],.0004,40,{mod:KN(16,.05),r0:.0072}),M.nik,mul(m,AZ)).add(lathe([[0,.0172],[.0050,.0172],[.0046,.0300],[.0030,.0400],[0,.0400]],.0005,22),M.pla,mul(m,AZ));
 /* ----- adaptador de clavijas de 4 mm, separadas 19 mm, a coaxial: se enchufa en dos hembrillas y el cable sale de frente. El eje y de m une las dos clavijas; el z sale del panel; ADZ: dónde queda su conector ----- */

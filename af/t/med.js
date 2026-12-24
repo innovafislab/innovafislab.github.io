@@ -1,0 +1,5 @@
+// node med.js <práctica>… : hace la medida entera como un alumno (con <práctica>_med.js) y enseña lo que sale
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking']});
+for(const a of process.argv.slice(2)){const p=await b.newPage({viewport:{width:900,height:560}});p.on('pageerror',e=>console.log('ERR',a,e.message));await p.addInitScript(()=>{window.__draw=false});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.goto('http://localhost:8790/_'+a+'.html');await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0,null,{timeout:120000});await p.evaluate(()=>{window.__frz=true});
+const r=await p.evaluate(fs.readFileSync(__dirname+'/'+a+'_med.js','utf8')).catch(e=>'EXC '+e.message.slice(0,300));console.log('== '+a+' '+(typeof r==='string'?r:JSON.stringify(r)).slice(0,1500));await p.close()}await b.close()})();

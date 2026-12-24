@@ -2,19 +2,19 @@
 /* ================= el depósito ================= */
 // Medidas (m): TX, eje; RI y RO, radios; YF, fondo; YA, eje de la tubería, que es el origen de alturas; YT, borde
 const TX=-.300,RI=.035,RO=.0385,YA=.062,YF=YA-.024,YT=YA+.462;
-const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.0550,.0004],[.0566,.0022],[.0566,.0170],[.0545,.0190],[.0455,.0190],[.0455,YF],[.0392,YF],[.0392,.0240],[0,.0240]],.0010,72),M.wht,MX(TX,0,0)).add(cyl(.0345,.0230,YF,.0004,56),M.wht,MX(TX,0,0));DEP.done();
-const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,.0242,YT,{n:60});
-const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50]}});
-LG.add(escala({R:RO+.0003,y0:YA,u:10,p:[.1,.5,1],l:[3.0,4.4,6.0],n:1,m:45,w:8,x0:8,xn:-3.4,H:5.2,an:1.2,b1:4}));
+const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.0550,.0004],[.0566,.0022],[.0566,.0170],[.0545,.0190],[.0455,.0190],[.0455,YF],[.0400,YF],[.0345,YF],[.0200,YF],[0,YF]],.0010,72),M.wht,MX(TX,0,0));DEP.done();
+const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,YF+.0001,YT,{n:60});
+const ESC=escala({agua:1,R:RO+.0003,y0:YA,u:10,p:[.1,.5,1],l:[3.0,4.4,6.0],n:1,m:45,w:8,x0:8,xn:-3.4,H:5.2,an:1.2,b1:4});LG.add(ESC);
 /* ================= la tubería y los seis tubos ================= */
 // Metacrilato: 7 mm por dentro y 11 por fuera; X1 y X6, el primer tubo y el último; LTB, longitud total hasta la salida; XE, la salida
 const X1=-.195,DX=.080,X6=X1+5*DX,X0=TX+RI,XE=X6+.022,HS=.030,TUB=new THREE.Group();SC.add(TUB);
 const BW=.520,BZ=-.0140,BX=(X1+X6)/2,PLA={pl:[BZ,BX-BW/2,BX+BW/2,0],py:[.0275,YA+.444]};
+const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50],tab:PLA,esc:ESC.tras,dif:true,apo:[TX,0,YF,.0455],cf:[.8,.8,.78]}});
 const gT=glassMat({a:.03,e:.80,k:1,col:'#c6d6d6',p:2.0}),gB=glassMat({a:.015,e:.5,k:.8,col:'#c6d6d6',p:2.2,side:THREE.BackSide}),cap=(r,l)=>new THREE.CylinderGeometry(r,r,l,24,1,true);
 {const L=XE-X0;wetMesh(TUB,cap(.0055,L).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),gT,3);wetMesh(TUB,cap(.0055,L).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),gB,0);aguaTubo(TUB,new THREE.CylinderGeometry(.0052,.0052,L,28,1,true).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),.0052,{eje:[1,0,0],...PLA})}
 const COL=[],HC=.425;for(let i=0;i<6;i++){const x=X1+i*DX;wetMesh(TUB,cap(.0040,HC).translate(x,YA+.0055+HC/2,0),gT,3);wetMesh(TUB,cap(.0040,HC).translate(x,YA+.0055+HC/2,0),gB,0);const c=aguaTubo(TUB,new THREE.CylinderGeometry(.0037,.0037,1,24,1).translate(0,.5,0),.0037,PLA);c.position.set(x,YA+.0040,0);
  const m=new THREE.Mesh(new THREE.TorusGeometry(.0034,.0004,6,28).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:lin('#2f6078'),toneMapped:false}));m.position.set(x,YA,0);TUB.add(m);COL.push({c,m,x})}
-const PIE=new Body(SC);{PIE.add(lathe([[.0056,-.0010],[.0110,-.0010],[.0118,.0040],[.0118,.0140],[.0100,.0160],[.0056,.0160]],.0006,36),M.pla,mul(MX(TX+RO,YA,0),AXX));}PIE.done();
+const PIE=new Body(SC);{PIE.add(lathe([[.0056,-.0010],[.0110,-.0010],[.0118,.0040],[.0118,.0140],[.0100,.0160],[.0056,.0160]],.0006,36,{cl:true}),M.pla,mul(MX(TX+RO,YA,0),AXX));}PIE.done();
 // cordón de pegamento transparente en cada unión
 for(const q of COL)wetMesh(TUB,lathe([[.0041,.0040],[.0072,.0046],[.0060,.0072],[.0041,.0100]],.0006,28).translate(q.x,YA,0),glassMat({solid:true,col:'#d3dcda'}),3);
 // salida en cuello de cisne: la tubería sube y vuelve a bajar, de modo que siempre va llena; HS, altura de la boca sobre el eje
@@ -34,7 +34,8 @@ const TBA=new Body(SC),BH=.4785;{const r=n=>'('+n.toFixed(4)+')',pv=mat('#f1f1ec
  for(const x of[BX-BW*.30,BX+BW*.26])TBA.add(rbox(.0260,.0400,.1500,.0025,.02),M.gry,MX(x,-YA+.0202,-.0025));
  // abrazaderas de presión que sujetan la tubería, y listón que sujeta los tubos por arriba
  const ab=(()=>{const o=[[14,-9],[14,9],[12.2,9],[12.2,3.5],[6.75,3.5]],A=(r,a,b,n)=>{for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*DEG;o.push([r*Math.cos(t),r*Math.sin(t)])}};A(7.6,32,132,12);A(5.6,132,-132,26);A(7.6,-132,-32,12);o.push([6.75,-3.5],[12.2,-3.5],[12.2,-9]);return sheet(o,.0090,.0004).translate(0,0,-.0045)})();
- for(const x of[X1-.026,X1+2.5*DX,X6+.015])TBA.add(ab,M.gry,MX(x,0,-BZ,0,Math.PI/2));TBA.add(rbox(5*DX+.026,.0090,.0070,.0014,.02),M.gry,MX(BX,.4180,.0040));for(const e of[-1,1])tornC(TBA,mul(MX(BX+e*(2.5*DX+.0085),.4180,.0074),AZ),.0024,'cruz',M.nik,e);for(const e of[-1,1])for(const y of[-.0220,BH-.0480])tornC(TBA,mul(MX(BX+e*(BW/2-.0120),y,-.0001),AZ),.0036,'cruz',M.nik,e*2+y*9);for(const q of COL)TBA.add(ring(.0041,.0068,-.0045,.0045,.0006,26),M.pla,MX(q.x,.4180,-BZ))}TBA.done();
+ const AB=new Body(TBA.g);for(const x of[X1-.026,X1+2.5*DX,X6+.015])AB.add(ab,M.gry,MX(x,0,-BZ,0,Math.PI/2));AB.done();RF.hide.push(AB.g); // sin la tubería, que es de vidrio, su reflejo en la mesa parecería una mancha
+ TBA.add(rbox(5*DX+.026,.0090,.0070,.0014,.02),M.gry,MX(BX,.4180,.0040));for(const e of[-1,1])tornC(TBA,mul(MX(BX+e*(2.5*DX+.0085),.4180,.0074),AZ),.0024,'cruz',M.nik,e);for(const e of[-1,1])for(const y of[-.0220,BH-.0480])tornC(TBA,mul(MX(BX+e*(BW/2-.0120),y,-.0001),AZ),.0036,'cruz',M.nik,e*2+y*9);for(const q of COL)TBA.add(ring(.0041,.0068,-.0045,.0045,.0006,26),M.pla,MX(q.x,.4180,-BZ))}TBA.done();
 
 /* ================= grifo, manguera y fregadero ================= */
 const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.33,-.33),GX=-.388,GZ=-.150,GR=grifoLab(GX,GZ,.35);
@@ -50,6 +51,6 @@ const STW=stopwatch(MX(.060,0,.120,0,-.10));CAL_T.rotation.set(-Math.PI/2,0,0);C
 const JO=jet(SC,{r:.0045,n:90,ond:.6}),VAP=boca(SC,V3(XC-.0606,YS+.0006+.1466,0),{n:40,ond:.5}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 /* ================= para la ventana de medida: la boca de la tubería, suelta, y la regla ================= */
 const BOC=new THREE.Group();SC.add(BOC);BOC.position.set(0,2.2,0);const BOB=new Body(BOC);BOB.add(lathe([[.0055,-.050],[.0055,0],[.0035,0],[.0035,-.050]],.0002,56,{cl:true}),mat('#a9c6d2',.30,0,{grain:.000006,gs:.02,id:'boc'}),AZ).add(lathe([[.0035,-.012],[0,-.012]],.0001,40),M.blk2,AZ);BOB.done();
-const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.7,0);for(const q of[...RGL.casters,...BOB.casters])q.userData.noFit=true;BOC.traverse(q=>{q.userData.noFis=true;q.layers.mask=q.layers.mask&~1|8}); // en la capa 3: solo se ve en la ventana de medida
+const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.7,0);for(const q of[...RGL.casters,...BOB.casters])q.userData.noFit=true;BOC.traverse(q=>{q.userData.noFis=true;q.layers.set(3)}); // en la capa 3: solo se ve en la ventana de medida, y no da sombra en la mesa
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,VAS,CAL);

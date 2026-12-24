@@ -2,26 +2,15 @@
 /* ================= el depósito ================= */
 // Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo; RD, su radio interior
 const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.112,RD=.004;
-const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,.0220],[.0795,.0245],[.0700,.0245],[.0700,.0400],[.0648,.0400],[.0648,.0300],[0,.0300]],.0010,80),M.wht,MX(TX,0,0)).add(cyl(.0594,.030,YF,.0004,64),M.wht,MX(TX,0,0));DEP.done();
+const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,.0220],[.0795,.0245],[.0700,.0245],[.0700,.0400],[.0648,.0400],[.0594,.0400],[.0350,.0400],[0,.0400]],.0010,80),M.wht,MX(TX,0,0));DEP.done();
 // tubo de salida, con su casquillo en la pared
-const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX);TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,44,{cl:true}),M.bra,m).add(lathe([[.0062,-.0520],[.0110,-.0520],[.0110,-.0420],[.0098,-.0405],[.0062,-.0405]],.0006,44),M.pla,m).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
-glassCyl(new THREE.Group().translateX(TX),RI,RO,.0302,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
-const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
-const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],col:'#c9dfe4',per:.12,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
-const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);
-/* ================= escala y marcas de altura, pegadas al depósito ================= */
+const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX);TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,44,{cl:true}),M.bra,m).add(lathe([[.0062,-.0520],[.0110,-.0520],[.0110,-.0420],[.0098,-.0405],[.0062,-.0405]],.0006,44,{cl:true}),M.pla,m).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
+glassCyl(new THREE.Group().translateX(TX),RI,RO,YF+.0001,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
-const ESU={tD:{value:DIG},uDk:{value:dk()?1:0}};
-const ESM=side=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side,toneMapped:false,uniforms:ESU,vertexShader:'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:GLSL_NUM+`varying vec3 vP,vN;void main(){float s=atan(vP.x,vP.z)*64.3,y=(vP.y-${YO.toFixed(4)})*1000.;float px=max(fwidth(y),max(fwidth(s),1e-4));vec3 c=vec3(0.);float a=0.;
- float in1=step(-6.,y)*step(y,372.),w=in1*clamp((9.-abs(s))/px+.5,0.,1.);
- if(w>0.){float t=0.,x=9.-s,b=9.+s;float iy=step(-.2,y)*step(y,370.2);t=max(t,tick(y,1.,.085,px)*step(x,3.2)*clamp((1./px-1.4)/1.4,0.,1.));t=max(t,tick(y,5.,.10,px)*step(x,4.8)*clamp((5./px-1.4)/1.4,0.,1.));t=max(t,tick(y,10.,.13,px)*step(x,6.4));t*=iy;
-  float k=floor(y/10.+.5);const float H=5.4;float n=step(-.5,k)*step(k,36.5)*num(vec2((s+3.6)/H,(y-10.*k)/H+.5),k)*clamp((H/px-3.5)/3.,0.,1.);
-  c=mix(vec3(.955,.950,.925),vec3(.07,.08,.10),max(t,n));a=w;}
- float r=clamp((.55-abs(y-50.*floor(y/50.+.5)))/px+.5,0.,1.)*step(40.,y)*step(y,360.)*step(9.,abs(s));c=mix(c,vec3(.80,.13,.10),r);a=max(a,r*.95);
- if(a<.01)discard;gl_FragColor=vec4(c*(.80+.20*clamp(vN.z*.8+vN.y+.35,0.,1.)),a);}`});
-{const g=new THREE.CylinderGeometry(.0643,.0643,.380,60,1,true,-1.36,2.72).translate(0,YO+.182,0),f=new THREE.Mesh(g,ESM(THREE.FrontSide)),b=new THREE.Mesh(g,ESM(THREE.BackSide));f.layers.set(6);f.renderOrder=5;b.renderOrder=3;f.userData.noFit=b.userData.noFit=true;LG.add(f,b)}
-
+const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:2});
+const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
+const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
+const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);LG.add(ESC);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);
 /* ================= fregadero ================= */
 const FRG=new Body(SC);{const m=INOX([SX0,SX1,-SZ,SZ]),cx=(SX0+SX1)/2,W=SX1-SX0,t=.006;
  FRG.add(rbox(W-.001,t,2*SZ-.001,.002,.025),m,MX(cx,-SD-t/2+.001,0));for(const s of[-1,1]){FRG.add(rbox(W-.001,SD,t,.002,.025),m,MX(cx,-SD/2,s*(SZ-t/2-.0004))).add(rbox(t,SD,2*SZ-2*t,.002,.025),m,MX(s>0?SX1-t/2-.0004:SX0+t/2+.0004,-SD/2,0))}
