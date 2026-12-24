@@ -42,7 +42,7 @@ function sesLoad(s,x,f){if(!(x.D>6.8&&x.D<7.2&&x.L>396&&x.L<404&&Math.abs(x.e)<.
 const VW={S:[-.12,.26],T:[-.30,.30],P:[-.12,.22]};
 function layout(){}
 const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},chr:{dbl:()=>[V3(.060,.015,.120),.26,.05,.95]},cal:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>[V3(BX,YA+.16,0),.62,0,.06]}};
-tag(GR.K,'gri');tag(DEP,'dep');tag(TBA,'tba');
+tag(GR.K,'gri');tag(DEP,'dep');tag(TBA,'tba');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[GR.K],vas:[VA.g.children.find(q=>q.isMesh)]};HLG.vas=[];
 
 /* ================= las dos columnas y el vaso, de cerca ================= */

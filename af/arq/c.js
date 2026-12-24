@@ -45,7 +45,7 @@ const KEYS={arm:{grab:subir,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{dbl:()=>[V
 for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);KEYS['e'+i]={grab:h=>D.e===i?subir(h):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z,0),.30,-.12,.16]:false}}
 for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:h=>D.d===i?subir(h):null,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
 for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||[V3(.24,.03,.02),.36,.0,.62]}}
-tag(AR,'arm');
+tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
 const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];
 
 /* ================= la escala y la esfera, de cerca ================= */

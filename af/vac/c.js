@@ -32,7 +32,7 @@ function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48)
 const VW={S:[-.30,.40],T:[-.62,.42],P:[-.26,.34]};
 function layout(){}
 const KEYS={gri:{tap:grifo,des:1,dbl:()=>[V3(GX,.25,GZ+.02),.36,-.2,.35]},tpn:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},tub:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},chr:{tap:crono,des:1,dbl:()=>[V3(-.205,.015,.150),.26,.05,.95]},cal:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
-tag(GRI,'gri');tag(MAN,'gri');tag(TAP,'tpn');tag(TUB,'tub');tag(DEP,'dep');
+tag(GRI,'gri');tag(MAN,'gri');tag(TAP,'tpn');tag(TUB,'tub');tag(DEP,'dep');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[MND],tpn:[TPN],chr:[STW.B]};
 
 /* ================= el nivel, de cerca ================= */

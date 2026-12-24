@@ -122,8 +122,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidde
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
-// lo primero que toca el rayo, de lo que se ve: ni piezas guardadas ni lo que tapa la mesa
-function toca(){for(const h of ray.intersectObjects(PICK,false)){let o=h.object;while(o&&o.visible)o=o.parent;if(o)continue;const p=ray.ray.origin,d=ray.ray.direction,H=SCN.hole;if(TBL&&h.point.y<-.003&&p.y>0){const t=-p.y/d.y,x=p.x+d.x*t,z=p.z+d.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1&&!(H&&x>H[0]&&x<H[1]&&z>H[2]&&z<H[3]))return null}return h}return null}
+// Lo primero que toca el rayo, de lo que se ve: ni piezas guardadas ni lo que tapa la mesa. El vidrio de un recipiente (zonaV, en vas.js) solo cuenta si no hay nada dentro: vid es lo ancho que es
+function toca(){let v=null,l=0;for(const h of ray.intersectObjects(PICK,false)){let o=h.object;while(o&&o.visible)o=o.parent;if(o)continue;if(v&&h.distance>l)break;if(h.object.userData.vid){v=h;l=h.distance+h.object.userData.vid;continue}
+  const p=ray.ray.origin,d=ray.ray.direction,H=SCN.hole;if(TBL&&h.point.y<-.003&&p.y>0){const t=-p.y/d.y,x=p.x+d.x*t,z=p.z+d.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1&&!(H&&x>H[0]&&x<H[1]&&z>H[2]&&z<H[3]))return v}return h}return v}
 function pick(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);return toca()}
 const PL=new THREE.Plane(),PQ=V3();
 const planePt=(n,p)=>{PL.setFromNormalAndCoplanarPoint(n,p);return ray.ray.intersectPlane(PL,PQ)?PQ.clone():null};
