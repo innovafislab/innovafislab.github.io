@@ -3,7 +3,7 @@
 function newLab(){const u=k=>1+(rnd()-.5)*k,s=()=>rnd()<.5?-1:1;return {gA:u(.008),gT:u(.010),gK:u(.016),off:s()*(.02+.04*rnd()),be:25.6e-6*u(.06),di:55.9+(rnd()-.5)*2.4,ph:s()*(7+7*rnd())}}
 let LAB=newLab();const SESV=3;
 // al abrir, todo encendido: 1 A por las bobinas y la sonda en su centro. aj, los mandos de la fuente en cada parte: [tensión, su ajuste fino, límite de corriente, su ajuste fino]
-const initState=()=>({part:0,on:1,aj:[[3.92,.40,2.5,0],[1.28,.90,2.5,0],[1.28,.90,2.5,0]],d:'DCA10',jk:0,fus:1,tr:0,ac:0,z:0,phi:LAB.ph});let S=initState();
+const initState=()=>({part:0,on:1,aj:[[3.92,.40,2.5,0],[1.28,.90,2.5,0],[1.28,.90,2.5,0]],d:'DCA10',jk:0,fus:1,tr:0,ac:0,z:0,phi:LAB.ph});let S=initState();const D={};
 const AJ=()=>S.aj[S.part];
 /* ================= física ================= */
 const MU0=4e-7*Math.PI,WC=.003,RCO=4.2,RLD=.11; // resistencia de las dos bobinas en serie y la de los cables y contactos, en ohmios
@@ -91,7 +91,7 @@ function augSync(){invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(n(x.gA,.99,1.01)&&n(x.gT,.99,1.01)&&n(x.gK,.98,1.02)&&n(x.off,-.07,.07)&&n(x.be,2.4e-5,2.7e-5)&&n(x.di,54,58)&&n(x.ph,-15,15)))return;LAB={gA:x.gA,gT:x.gT,gK:x.gK,off:x.off,be:x.be,di:x.di,ph:x.ph};const o=initState(),r=(k,a,b,d)=>Math.round(f(k,a,b,d));S={part:r('part',0,2,0),on:r('on',0,1,1),aj:o.aj.map((q,i)=>{const w=Array.isArray(s.aj)&&s.aj[i];return Array.isArray(w)&&w.length===4&&MF.every((m,i)=>n(w[i],0,m[1]))?w.slice():q}),d:podP(s.d)?s.d:o.d,jk:r('jk',0,1,0),fus:r('fus',0,1,1),tr:r('tr',0,2,0),ac:r('ac',0,1,0),z:f('z',-120,120,0),phi:f('phi',-30,30,LAB.ph)}}
 /* ================= piezas que se manejan ================= */
-const KEYS={hel:{dbl:()=>[HEL.cen(),.80,HEL.g.rotation.y-.55,.42]},mag:{dbl:()=>[MAG.cen(),.42,S.part===2?HEL.g.rotation.y-1.20:HEL.g.rotation.y-.25,S.part===2?.20:.75]},soa:{dbl:()=>[hacia(SOA.W,.22,HC.y-.05,-.03),.74,HEL.g.rotation.y,.36]},src:{dbl:()=>SRC.vista()},tes:{dbl:()=>TES.vista()}};
+const KEYS={hel:{dbl:()=>[HEL.cen(),.80,HEL.g.rotation.y-.55,.42]},mag:{dbl:()=>[MAG.cen(),.42,S.part===2?HEL.g.rotation.y-1.20:HEL.g.rotation.y-.25,S.part===2?.20:.75]},soa:{dbl:()=>[hacia(SOA.W,.22,HC.y-.05,-.03),.74,HEL.g.rotation.y-(TALL?0:.36),TALL?.36:.54]},src:{dbl:()=>SRC.vista()},tes:{dbl:()=>TES.vista()}};
 polK(A1,setDial);tag(HEL.B,'hel');tag(SOA.B,'soa');tag(SRC.B,'src');tag(TES.B,'tes');tag(A1.JB,'jk');KEYS.jk={tap(){setJk(S.jk?0:1)},dbl:KEYS.a1.dbl};
 MF.forEach(([k,m],q)=>mandoK('sr'+k,SRC[k],{get:()=>AJ()[q],set:v=>setF(q,v),p:m/900,r:m/36},KEYS.src.dbl));tag(SRC.S,'srs');KEYS.srs={tap(){setOn(!S.on)},dbl:KEYS.src.dbl};mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1,mx:1},KEYS.tes.dbl);mandoK('teZ',TES.Z,{get:()=>S.z,set:setZ,p:1,r:1},KEYS.tes.dbl);KEYS.teZ.tap=undefined;tag(TES.T,'teS');KEYS.teS={tap(){setAc(!S.ac)},dbl:KEYS.tes.dbl};
 // tocar el borne libre lleva allí la clavija

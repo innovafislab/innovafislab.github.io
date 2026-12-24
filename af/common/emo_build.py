@@ -34,7 +34,7 @@ body = F(M2/'css.html') + ([] if not (D/'css.html').exists() else F(D/'css.html'
 PHX = [] if not os.environ.get('PHX') else ['const PHSKIP='+json.dumps(re.findall(r'(?:function |const |,)([A-Za-z_]\w*)(?:=\([^)]*\)=>|=\w+=>|\()', '\n'.join(F(D/'a.js'))))+';']+F(C.parent/'f'/'phx.js')
 if PHX: assert len(sys.argv) > 2 and '_f_' in sys.argv[2]
 X = lambda n: M2/n if (M2/n).exists() else C/n
-js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(M2/'boot.js')
+js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(C/'emo_des.js')+F(M2/'boot.js')
 txt = '\n'.join(head+body+L(187, 193)+js+tail); dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
 dst.write_text(txt, encoding='utf8'); print(dst, dst.stat().st_size, 'bytes')
 # una función con el nombre de otra del motor la pisa sin avisar

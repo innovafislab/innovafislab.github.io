@@ -105,7 +105,7 @@ const KEYS={gen:{dbl:()=>GEN.vista()},cur:{grab(h){const n=V3(0,1,0),p=planePt(n
  caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y+(TALL?Math.PI/2:0),.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y+(TALL?Math.PI/2:0),.62]}};
 tag(GEN.B,'gen');tag(PTH.B,'pue');tag(CUR.B,'cur');tag(CUR.Q,'cur');tag(CAJ.B,'caj');tag(AUR.B,'aur');for(const o of [...KCA,...KBO])tag(o.B,'caj');
 // tocar una cápsula o una bobina de las que esperan la pone en el circuito
-[[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(TALL?Math.PI/2:0),.62]}}));
+[[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(TALL?Math.PI/2:!i&&p===0?-.18:0),p===2&&TALL?1.05:!i&&p===0?.80:.62]}}));
 mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR',GEN.R,{get:()=>S.gr,set:setGr,p:.05,r:1},KEYS.gen.dbl);mandoK('gS',GEN.S,{get:()=>S.gs,set:setGs,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gA',GEN.A,{get:()=>S.ga,set:setGa,p:.1,r:1},KEYS.gen.dbl);
 const HLG={x:[CUR.B,CUR.Q]};
 /* ================= lectura: la escala en el cursor, desde arriba, y lo que se oye ================= */

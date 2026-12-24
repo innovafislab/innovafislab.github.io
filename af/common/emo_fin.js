@@ -38,5 +38,7 @@ loop=function(now){frame=0;if(document.hidden||ESPERA_)return;
  if(AFI.on&&!AFI.ok&&!WIN&&!mv&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
  RUN=!!an;if(mv||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();else if(an&&!frame)frame=requestAnimationFrame(loop);
  if(fly&&!frame)frame=requestAnimationFrame(loop)};
+// primer plano de un aparato girado g y, si se da, desde la altura e, para que no lo tapen los de delante (emo-banco/tapa.js lo mide)
+const ladea=(v,g,e)=>{v[2]+=g;if(e)v[3]=e;return v};
 // el segundo doble clic en un aparato vuelve a la vista de antes aunque caiga en otro de sus mandos: si la vista de cerca es la misma, cuenta como la misma pieza
 {const z=zoomTo;zoomTo=(k,tg,d,a,e)=>z(zb&&zb.tg.distanceTo(tg)<.004&&Math.abs(zb.d-d)<.004?zb.key:k,tg,d,a,e)}

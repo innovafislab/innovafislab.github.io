@@ -3,7 +3,7 @@
 function newLab(){const u=k=>1+(rnd()-.5)*k;return {g:[u(.012),u(.012),u(.010)],j:5.4e4*u(.26),d:3.6e6*u(.1)}}
 let LAB=newLab();const SESV=2;
 // al abrir: 6 V en la fuente, 84 espiras en cada bobina, los polímetros encendidos y en su alcance, y el voltímetro en el primario
-const initState=()=>({part:0,tap:2,trip:0,rh:.30,n:[5,5],sw:0,d:['ACA10','ACV20','ACA10']});let S=initState();
+const initState=()=>({part:0,tap:2,trip:0,rh:.30,n:[5,5],sw:0,d:['ACA10','ACV20','ACA10']});let S=initState();const D={};
 const POL=[A1,VM,A2];
 /* ================= física ================= */
 // El transformador real: cada bobina tiene resistencia y flujo de dispersión, y el núcleo necesita una corriente para imanarse que depende de lo imanado que esté.
@@ -57,7 +57,7 @@ function augSync(){invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.g)&&x.g.length===3&&x.g.every(v=>Math.abs(v-1)<.02)&&x.j>2e4&&x.j<8e4&&x.d>3e6&&x.d<4.2e6))return;LAB={g:x.g.map(Number),j:+x.j,d:+x.d};const r=(k,a,b,d)=>Math.round(f(k,a,b,d)),n=Array.isArray(s.n)?s.n:[5,5];S={part:r('part',0,2,0),tap:r('tap',0,6,2),trip:s.trip?1:0,rh:f('rh',0,1,.3),n:[0,1].map(i=>cl(Math.round(+n[i]||5),1,7)),sw:s.sw?1:0,d:initState().d.map((d,i)=>Array.isArray(s.d)&&podP(s.d[i])?s.d[i]:d)}}
 const nucC=()=>hacia(NUC.W,0,.095,0);
-const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.11,0),.46,SRC.g.rotation.y,.24]},nuc:{dbl:()=>[nucC(),.46,NUC.g.rotation.y,.34]},sw:{tap(){setSw(S.sw?0:1)},dbl:()=>[hacia(SWB.W,0,.045,0),.36,SWB.g.rotation.y,.85]}};KEYS.swp={tap:KEYS.sw.tap,dbl:KEYS.sw.dbl};
+const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.11,0),.46,SRC.g.rotation.y+(TALL?0:.18),.24]},nuc:{dbl:()=>[nucC(),.46,NUC.g.rotation.y-(TALL?0:.18),TALL?.44:.34]},sw:{tap(){setSw(S.sw?0:1)},dbl:()=>[hacia(SWB.W,0,.045,0),.36,SWB.g.rotation.y,.85]}};KEYS.swp={tap:KEYS.sw.tap,dbl:KEYS.sw.dbl};
 POL.forEach((o,i)=>polK(o,id=>setDial(i,id)));reoK(RHE,()=>S.rh,setRh);tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}tag(NUC.B,'nuc');tag(SWB.B,'sw');SWB.P.forEach(q=>tag(q,'swp'));
 // puente de la fuente: se cambia de toma arrastrándolo, con la rueda o tocando un número; el disyuntor se rearma pulsándolo
 {const tA=a=>{let b=0,d=1e9;for(let i=0;i<7;i++){const q=Math.abs(((a-ftA(i))%360+540)%360-180);if(q<d){d=q;b=i}}return b};KEYS.sel={wheel(q){setTap(S.tap+Math.sign(q))},grab(h){const n=SRC.N(),p=planePt(n,h.point);if(!p)return null;let a=SRC.ang(p)[0],s=ftA(S.tap);return {move(){const q=planePt(n,h.point);if(!q)return;const b=SRC.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,-150,150);setTap(tA(s))}}},tap(h){const [a,d]=SRC.ang(h.point);if(d>.0095)setTap(tA(a))},dbl:KEYS.src.dbl};tag(SRC.S,'sel');const m=new THREE.Mesh(new THREE.CircleGeometry(.0330,40),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(mul(SRC.F,MX(...FF.ac,.0050)));m.userData={pick:true,k:'sel',noFit:true};SRC.g.add(m);
