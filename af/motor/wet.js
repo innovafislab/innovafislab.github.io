@@ -23,7 +23,7 @@ vec3 sua(vec3 c){return c*(1.25/(1.+max(c.r,max(c.g,c.b))*.2222));}
 float fres(float c,float f0){c=1.-clamp(c,0.,1.);float q=c*c;return f0+(1.-f0)*q*q*c;}
 uniform float uFb;uniform vec4 uTb;float lR=0.; // lR: lo emborronado que sale un reflejo, según lo que gira la superficie dentro de un píxel
 // lo que se ve desde p en la dirección d: la mesa, si el rayo cae en ella; si no, la sala (l: lo borrosa que está; -1, como se ve al fondo). Dentro del fregadero, sus paredes
-${SCN.hon?`const vec3 ACF=vec3(${MESA.alb.map(v=>(.20/v).toFixed(4)).join(',')});bool msH(vec2 q){return q.x>${SCN.hole[0].toFixed(4)}&&q.x<${SCN.hole[1].toFixed(4)}&&q.y>${SCN.hole[2].toFixed(4)}&&q.y<${SCN.hole[3].toFixed(4)};}
+${SCN.hon?`const vec3 ACF=vec3(${MESA.alb.map((v,i)=>([.32,.305,.265][i]/v).toFixed(4)).join(',')});bool msH(vec2 q){return q.x>${SCN.hole[0].toFixed(4)}&&q.x<${SCN.hole[1].toFixed(4)}&&q.y>${SCN.hole[2].toFixed(4)}&&q.y<${SCN.hole[3].toFixed(4)};}
 `:''}vec3 salaE(vec3 p,vec3 d,float l){${SCN.hon?`bool fr=uOr<.5&&p.y<-.002&&msH(p.xz);if(fr&&(d.y<1e-3||!msH(p.xz+d.xz*(-p.y/max(d.y,1e-4)))))return uBn*ACF;`:''}vec3 c=l<0.?textureLod(tBc,d,0.).rgb*uFb:textureLod(tSk,d,l>0.?l+1.:0.).rgb;if(d.y<-1e-3){vec2 q=p.xz+d.xz*(max(p.y,0.)/-d.y),e=min(q-uTb.xy,uTb.zw-q);c=mix(c,${SCN.hon?'uOr<.5&&msH(q)?uBn*ACF:':''}uBn,smoothstep(-.02,.06,min(e.x,e.y)));}return c;}
 #define bkE(d) salaE(vW,(d),-1.)
 #define skyE(d) salaE(vW,(d),max(lR-1.,0.))

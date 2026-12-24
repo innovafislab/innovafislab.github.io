@@ -84,7 +84,7 @@ Con `?lab=mecanica` en el enlace, la flecha de la cabecera vuelve a ese laborato
 
 ## Sonido (`son.js` y `s.js`)
 
-Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran el sonido y su botón. Solo suena lo que en el laboratorio hace ruido: girar un mando, deslizar una regla o tener encendida una fuente, no. Lo continuo (agua, motores, cuerdas, diapasones) se calcula; los golpes y las teclas pueden ser grabaciones: con `//@@FILE mue.js` en `s.js`, `SON.golpe` usa las de `MUE` cuando tienen ese nombre. `common/flu_mue.py` escribe ese archivo con las que la práctica pide, y no más (boton, bascula, muesca, dial, rele, tope, vidrio, madera, capsula; todas CC0). `sonar` se llama 25 veces por segundo, mira el estado y pone los sonidos.
+Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran el sonido y su botón. Solo suena lo que en el laboratorio hace ruido: girar un mando, deslizar una regla o tener encendida una fuente, no. Lo continuo (agua, motores, cuerdas, diapasones) se calcula; los golpes y las teclas pueden ser grabaciones: con `//@@FILE mue.js` en `s.js`, `SON.golpe` usa las de `MUE` cuando tienen ese nombre. `common/flu_mue.py` escribe ese archivo con las que la práctica pide, y no más (boton, bascula, muesca, dial, rele, tope, vidrio, madera, capsula, gota, corcho; todas CC0). Con `gota`, `SON.gota` alterna seis gotas grabadas. `python3 common/flu_mue.py haz <carpeta>` prepara trozos nuevos a partir de grabaciones CC0 (quedan en `common/flu_gra.js`). `sonar` se llama 25 veces por segundo, mira el estado y pone los sonidos.
 
 - `SON.agua(sitio,{metal,fc})`: agua que cae. `set({Q,v,L,a,k})`: caudal en mL/s, velocidad, columna de aire del recipiente (el tono sube al llenarse) y radio de la boca.
 - `SON.motor(sitio,{n,R,lo,hi,am})`: algo que gira o vibra. `set(vueltas por segundo, golpeteo, siseo)`.
@@ -108,7 +108,8 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Lo que está **al lado** y se aleja de la cámara (el tablero de `af/dar`) se declara con `tab`: solo se ve si el rayo da en él. Sin eso, los números del tablero salían como motas dentro del depósito.
 - `apo:[x,z,y,radio]` y `cf`: la base sobre la que está el recipiente y su color (`cfv`, si se toma de la pantalla: el cuadrado de su tono); con `dif:true`, el fondo no hace de espejo.
 - Una escala pegada al recipiente lleva `agua:1`, y el líquido, `esc: esa.tras`: a través del agua se ve al doble de ancho, como en la realidad; una cinta de papel, por detrás, en blanco. `probeta` y `vaso` ya lo hacen.
-- Lo que hay dentro de un hueco no refleja la ventana: `INOX([x0,x1,z0,z1])` y `pool(…,{hue:[x0,x1,z0,z1]})` para un fregadero; con un quinto número, la altura de la boca, para una bandeja. Sin eso, el fondo salía blanco mirando a contraluz.
+- `fregadero(x0,x1,z0,z1,hondo,dx,dz,agua)` y `grifoLab(x,z,ángulo)` hacen el fregadero crema de reborde levantado y el grifo de tubo gris con el mando verde en la punta, como los de las mesas del laboratorio. Los usan `af/vac`, `af/vis` y `af/dar`. En `scn.js`, `SCN.hole` abre el hueco en la mesa.
+- Lo que hay dentro de un hueco no refleja la ventana: `INOX([x0,x1,z0,z1])`, `GRES([x0,x1,z0,z1])` y `pool(…,{hue:[x0,x1,z0,z1]})` para un fregadero; con un quinto número, la altura de la boca, para una bandeja. Sin eso, el fondo salía blanco mirando a contraluz.
 - Una lámina de agua sigue el contorno de su recipiente, también en las esquinas: un rectángulo en una bandeja de esquinas redondeadas asoma por fuera (`PBN` en `af/vis`).
 - El líquido guarda su profundidad un milímetro más atrás que la cara de dentro del recipiente, que está en el mismo sitio. Si no, unas caras del vidrio la tapaban y otras no, y el agua salía con rayas verticales.
 - Un chorro mira más cerca cuanto más cerca está de su boca: si no, el tubo del que sale aparecía pintado en el agua.
@@ -163,6 +164,21 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 ## El cronómetro del laboratorio (`cro.js`)
 
 `cronoP(cronoM(…), {pos, run, marcha, cero})`: el amarillo, con los tres pulsadores vivos. MARCHA/PARO hace lo que mande la práctica; PARCIAL/A CERO congela y suelta la cifra o, parado, la pone a cero; MODO, la hora. En `mods`, `"cro.js", {"en": ["mec_viv.js", "mec_piezas.js"], "da": "cronoM,TEC,HORA"}`; en `paso`, `CR.paso(dt)`; en la pantalla, `CHR.set(CR.txt)`; en `KEYS`, `...CR.keys(vista)`. Al empezar una medida desde el panel, `CR.libre()`. Se prueba con `node af/t/cro.js _<práctica>`.
+
+## Piezas hechas, medidas sobre las fotos del laboratorio
+
+| Archivo | Qué es | Práctica de ejemplo |
+|---|---|---|
+| `gen.js` | generador de funciones digital, con sus cuatro botones, su mando y sus bornes | `af/mod` |
+| `acu.js` | amplificador de baja frecuencia y contador digital | `af/vib` |
+| `caja.js` | caja azul de sobremesa, con la quinta parte de triángulos | `af/vib` |
+| `polea.js` | polea con su pinza | `af/mod` |
+| `mano.js`, `mano_d.js` | la mano que pulsa una cuerda | `af/vib` |
+| `cro.js` | cronómetro amarillo | `af/vac` |
+| `cal.js`, `cinta.js` | calibre, y cinta métrica | `af/vac`, `af/mod` |
+| `vas.js` | vaso, probeta, fregadero, grifo, mangueras | `af/dar` |
+
+Cada archivo explica al principio cómo se usa.
 
 ## Manejo
 

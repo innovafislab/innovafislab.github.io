@@ -122,4 +122,4 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAZ,PES,CAL,...DP.map(d=>d.G));
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();

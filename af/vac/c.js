@@ -22,7 +22,7 @@ function paso(dt){if(dt<=0)return true;const cr=CR.paso(dt),mv=CM.paso(dt)|vacia
 const CR=cronoP(STW,{pos:V3(-.205,.015,.150),run:()=>S.st===1,marcha:()=>crono(),cero(){S.st=0;S.t=0}});
 // coloca el agua, los chorros, el tapón y el mando según el estado
 function wSync(dt=0){const t=D.t%1000,as=D.as,y=as?D.y:S.y,gr=as?D.ga:D.gr;LQU.uHl.value=YO+y;CAU.upd(YO+y);LQU.uRp.value.set(.0011*gr,t*26,0,0);CHR.set(CR.txt);
- const e=ease(as?D.ta:D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);if(LQM.uniforms.uQa)LQM.uniforms.uQa.value[2].w=e<1?0:.0082;MAN.rotation.y=-gr*2.6;
+ const e=ease(as?D.ta:D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);if(LQM.uniforms.uQa)LQM.uniforms.uQa.value[2].w=e<1?0:.0082;GR.M.rotation.y=-gr*2.6;
  {const v=vO(Math.max(y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
  JI.visible=gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*gr}
  if(AUGON)augStep()}
@@ -44,9 +44,9 @@ const medir=i=>CM.ir(i);
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.30,.40],T:[-.62,.42],P:[-.26,.34]};
 function layout(){}
-const KEYS={gri:{tap:grifo,des:1,dbl:()=>[V3(GX,.25,GZ+.02),.36,-.2,.35]},tpn:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},tub:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},...CR.keys(()=>[V3(-.205,.015,.150),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
-tag(GRI,'gri');tag(MAN,'gri');tag(TAP,'tpn');tag(TUB,'tub');tag(DEP,'dep');zonaV(SC,'dep',RO,YF,YT,TX);
-const HLG={gri:[MND],tpn:[TPN],chr:[STW.B]};
+const KEYS={gri:{tap:grifo,des:1,dbl:()=>[V3(GX,.265,GZ),.40,-.5,.30]},tpn:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},tub:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},...CR.keys(()=>[V3(-.205,.015,.150),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
+tag(GR.B,'gri');tag(GR.K,'gri');tag(TAP,'tpn');tag(TUB,'tub');tag(DEP,'dep');zonaV(SC,'dep',RO,YF,YT,TX);
+const HLG={gri:[GR.K],tpn:[TPN],chr:[STW.B]};
 
 /* ================= el nivel, de cerca ================= */
 // Recuadro: el depósito visto de frente a la altura del agua, para saber cuándo pasa por una marca

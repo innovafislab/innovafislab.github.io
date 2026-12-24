@@ -44,4 +44,4 @@ const QT=new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),-.0087).multiply(new 
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ARM,CAL,...ESF.map(e=>e.g),...DIN.map(d=>d.g));
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();

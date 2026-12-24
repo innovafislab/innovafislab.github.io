@@ -146,4 +146,4 @@ for(const s of[-1,1]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.0003,2*(HD
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPR,FU.V.g,FU.A.g,FU.SW.g,FU.bot[0].g,BRB,BRS,RGL.g);
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();

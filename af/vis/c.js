@@ -28,7 +28,7 @@ const CR=cronoP(STW,{pos:V3(XE-.128,.015,.108),run:()=>S.st===1,marcha:()=>recog
 // el tubo, de su sitio en el tapón y la pinza a la mesa, junto a la regla: sale recto, pasa por delante y por encima del soporte y baja
 function tubo(){const l=mm(LAB.l),x=XE-l,u=CM.u[0];if(u<=0)TUB.position.set(x,YO,0);else TUB.position.copy(ruta([V3(x,YO,0),V3(x+.028,YO,0),V3(x+.040,YO+.020,.045),V3(x+.12,YO+.165,.020),V3(XT0-.01,YO+.150,-.150),V3(XT0,.060,ZRG-.0031),V3(XT0,.0029,ZRG-.0031)],ease(u)));const k=u>0?1-sst(.0030,.0200,TUB.position.y):0;TSO.visible=k>0;if(k>0){TSO.position.set(TUB.position.x,0,TUB.position.z);TSO.scale.x=l/TL;TSO.material.opacity=k}}
 function wSync(dt,Q){const t=D.t%1000,y=D.as?D.y:S.y;tubo();LIQ.u.uHl.value=YO+y;CAU.upd(YO+y);LIQ.u.uRp.value.set(.0010*D.gr,t*26,.012,-.030);CHR.set(CR.txt);PR.set(S.V);if(PRG.position.z!==D.z||PRG.position.x!==PB.x+D.px){PRG.position.set(PB.x+D.px,PRY,D.z)}
- MAN.rotation.y=-D.gr*3.4;{const a=PAL.rotation.y=-(1+D.pa)*Math.PI/2,u=LIQ.material.uniforms;if(u.uQa){const x=Math.cos(a),z=-Math.sin(a);u.uQa.value[5].set(PAL.position.x-.006*x,PAL.position.y+.001,-.006*z,.0040);u.uQb.value[5].set(x,0,z,.0460)}}
+ GR.M.rotation.y=-D.gr*3.4;{const a=PAL.rotation.y=-(1+D.pa)*Math.PI/2,u=LIQ.material.uniforms;if(u.uQa){const x=Math.cos(a),z=-Math.sin(a);u.uQa.value[5].set(PAL.position.x-.006*x,PAL.position.y+.001,-.006*z,.0040);u.uQb.value[5].set(x,0,z,.0460)}}
  const inP=D.z<.004;GOT.set(Q,VG,PB.y-(inP?PRY+PR.y(S.V):.0072),dt,!D.jet);PBN.u.uTt.value=t;const k=inP?0:D.jet?1.2:Math.max(0,1-GOT.f*2.2);JO.visible=D.jet;JW.visible=false;let xc=PB.x;
  if(D.jet){const u=uM(Q*1e-6),j=JO.u,w=JW.u,yS=inP?PRY+PR.y(S.V):.0072,y0=YO-.0002;let tf=Math.sqrt(2*(y0-yS)/G);const xw=PB.x+D.px+.0095-.0009,tw=(xw-XE)/u;if(inP&&tw<tf){const yw=y0-.5*G*tw*tw,v0=.45;tf=tw;JW.visible=true;w.uP0.value.set(xw,yw,0);w.uV0.value.set(0,-v0,0);w.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*(yw-yS)))/G;w.uTt.value=t}j.uP0.value.set(XE-.0004,y0,0);j.uV0.value.set(u,0,0);j.uR.value=LAB.D/2000;j.uLt.value=tf;j.uTt.value=t;xc=XE+u*tf}
  if(inP&&S.V>=VPR-1e-6&&Q>0)PBN.u.uIm.value.set(PRG.position.x,PB.z+.030,.30);else PBN.u.uIm.value.set(xc,PB.z,.45*k); // si la probeta está llena, rebosa
@@ -54,10 +54,10 @@ function setR(v){v=cl(v,-40,20);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.22,.24],T:[-.42,.26],P:[-.20,.20]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vlv:{tap:vaciar,des:1,dbl:()=>[V3(VX-.02,VY-.01,-.01),.34,-.55,.38]},prb:{tap:recoger,des:1,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},...CR.keys(()=>[V3(XE-.128,.015,.108),.26,.05,.95]),tub:{tap(){if(!CM.on)CM.show()},dbl:false},...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
-tag(MND,'gri');tag(VLV,'vlv');tag(PAB,'vlv');tag(PR.B,'prb');tag(DEP,'dep');tag(RGL,'reg');zonaV(SC,'dep',RO,YF,YT,TX);zonaV(PRG,'prb',.0107,.008,.150);
+const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.265,GZ),.40,-.25,.30]},vlv:{tap:vaciar,des:1,dbl:()=>[V3(VX-.02,VY-.01,-.01),.34,-.55,.38]},prb:{tap:recoger,des:1,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},...CR.keys(()=>[V3(XE-.128,.015,.108),.26,.05,.95]),tub:{tap(){if(!CM.on)CM.show()},dbl:false},...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
+tag(GR.K,'gri');tag(VLV,'vlv');tag(PAB,'vlv');tag(PR.B,'prb');tag(DEP,'dep');tag(RGL,'reg');zonaV(SC,'dep',RO,YF,YT,TX);zonaV(PRG,'prb',.0107,.008,.150);
 {const c=new THREE.Mesh(new THREE.BoxGeometry(.040,.150,.040).translate(0,.075,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'prb',noFit:true};PRG.add(c);const d=new THREE.Mesh(new THREE.BoxGeometry(TL-.03,.016,.016).translate(TL/2,0,0),c.material);d.userData={pick:true,k:'tub',noFit:true};TUB.add(d)}
-const HLG={gri:[MND],vlv:[PAB],prb:[PR.B]};
+const HLG={gri:[GR.K],vlv:[PAB],prb:[PR.B]};
 
 /* ================= el nivel y la probeta, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=l=>{const d=document.createElement('div');d.className='rz';d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};

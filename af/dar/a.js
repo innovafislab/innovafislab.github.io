@@ -40,7 +40,7 @@ const TBA=new Body(SC),BH=.4785;{const r=n=>'('+n.toFixed(4)+')',pv=mat('#f1f1ec
  TBA.add(rbox(5*DX+.026,.0090,.0070,.0014,.02),M.gry,MX(BX,.4180,.0040));for(const e of[-1,1])tornC(TBA,mul(MX(BX+e*(2.5*DX+.0085),.4180,.0074),AZ),.0024,'cruz',M.nik,e);for(const e of[-1,1])for(const y of[-.0220,BH-.0480])tornC(TBA,mul(MX(BX+e*(BW/2-.0120),y,-.0001),AZ),.0036,'cruz',M.nik,e*2+y*9);for(const q of COL)TBA.add(ring(.0041,.0068,-.0045,.0045,.0006,26),M.pla,MX(q.x,.4180,-BZ))}TBA.done();
 
 /* ================= grifo, manguera y fregadero ================= */
-const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.33,-.33),GX=-.388,GZ=-.150,GR=grifoLab(GX,GZ,.35);
+const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.33,-.33),GX=-.418,GZ=-.150,GR=grifoLab(GX,GZ,.20);
 const HY=YT-.040,[HX,,HZ]=mangueraBorde(GR.b,TX,RI,RO,YT,HY);
 /* ================= vaso de precipitados, en el fondo del fregadero ================= */
 const YS=-SD+.0010;
@@ -57,4 +57,4 @@ const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'})
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,VAS,CAL,RGG);
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();

@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
 """flu_mue.py [práctica…]: las grabaciones que lleva cada práctica de Acústica y Fluidos → af/<práctica>/mue.js. Se vuelve a pasar si cambia lo que suena en su s.js.
-Son de dominio público (CC0: Kenney, OpenGameArt y freesound) y salen de las que ya prepararon Electromagnetismo (emo_mue.js, con emo-banco/mue.py) y Cuántica (cua_mue.js, con oido/cua_mue.py). Cada página lleva solo las que usa.
+Son de dominio público (CC0: Kenney, OpenGameArt y freesound) y salen de las que ya prepararon Electromagnetismo (emo_mue.js, con emo-banco/mue.py) y Cuántica (cua_mue.js, con oido/cua_mue.py). Cada página lleva solo las que usa. Las propias (gotas sueltas y un tapón que sale) están en common/flu_gra.js, que se rehace con
+ python3 flu_mue.py haz <carpeta>: la de github.com/zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt, CC0), con skippy-fish-water-sound-collection y fantasy-sound-effects-tinysized-sfx
 MUE = {nombre: [ganancia, [mp3 en base64, …]]}; la ganancia las deja con la sonoridad de la pieza calculada a la que sustituyen (motor/son.js), y así la fuerza v de SON.golpe significa lo mismo en todas"""
 import sys,re,json,os,subprocess,base64,numpy as np
 from scipy.signal import butter,sosfilt,lfilter
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ);SR=44100
 # nombre: [archivo, pieza, sonoridad que debe tener (dB, ponderación K, los 60 ms más fuertes)]
 P={'boton':['emo_mue.js','boton',-23],'bascula':['emo_mue.js','bascula',-22],'muesca':['emo_mue.js','muesca',-24],'dial':['emo_mue.js','dial',-24],'rele':['cua_mue.js','rele',-24],
- 'tope':['emo_mue.js','tope',-18],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
+ 'gota':['flu_gra.js','gota',-22],'corcho':['flu_gra.js','corcho',-17],'tope':['emo_mue.js','tope',-18],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
 def lee(f):t=open(os.path.join(AQ,f),encoding='utf8').read();return json.JSONDecoder().raw_decode(t[t.index('MUE=')+4:])[0]
 def dec(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','1','-ar',str(SR),'-f','f32le','-'],input=base64.b64decode(b),capture_output=True).stdout,np.float32).astype(float)
 def sonor(x):
     G=10**(4/20);Q=.7072;w=np.tan(np.pi*1681/SR);B=G**.4996;a0=1+w/Q+w*w;y=lfilter([(G+B*w/Q+w*w)/a0,2*(w*w-G)/a0,(G-B*w/Q+w*w)/a0],[1,2*(w*w-1)/a0,(1-w/Q+w*w)/a0],sosfilt(butter(2,38,'hp',fs=SR,output='sos'),np.pad(x,(0,4000))));n=int(.06*SR);return 10*np.log10(np.convolve(y**2,np.ones(n)/n,'same').max()+1e-12)
+def haz(K):
+    import glob
+    busca=lambda n:glob.glob(K+'/**/'+n,recursive=True)[0]
+    abre=lambda f:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
+    def mp3(x):return base64.b64encode(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','80k','-write_xing','0','-id3v2_version','0','-f','mp3','-'],input=np.concatenate([np.zeros(64),x,np.zeros(500)]).astype(np.float32).tobytes(),capture_output=True).stdout).decode()
+    def corta(x,a,b,lo,cae,s):
+        y=sosfilt(butter(2,lo,'hp',fs=SR,output='sos'),x)[int(a*SR):int(b*SR)].copy();n=len(y);k=int(.0008*SR);y[:k]*=np.linspace(0,1,k);c=int(cae*SR);y[-c:]*=np.cos(np.linspace(0,np.pi/2,c))**1.5;return y*10**((s-sonor(y))/20)
+    # gotas sueltas de una grabación de chapoteos: el golpecito y la burbuja que atrapa cada una
+    w=abre(busca('swim.*'));O={'gota':[mp3(corta(w,a,b,220,.75*(b-a),-22)) for a,b in[(1.262,1.345),(1.628,1.700),(1.565,1.630),(.474,.550),(1.716,1.790),(.4185,.470)]]}
+    w=abre(busca('vial-glass-uncork-01.*'));O['corcho']=[mp3(corta(w,.020,.260,90,.20,-17))]
+    open(os.path.join(AQ,'flu_gra.js'),'w',encoding='utf8').write('// Grabaciones propias de Acústica y Fluidos, de dominio público (OpenGameArt, CC0), preparadas con common/flu_mue.py haz\nconst MUE='+json.dumps(O,separators=(',',':'))+';\n');print({k:[len(x) for x in v] for k,v in O.items()})
+if sys.argv[1:2]==['haz']:haz(sys.argv[2]);sys.exit()
 A={}
 for a in sys.argv[1:] or 'rot vac vis dar arq ten den mod vib ond'.split():
-    D=os.path.join(AF,a);T=open(D+'/s.js',encoding='utf8').read();U=[k for k in P if re.search(r"SON\.golpe\('"+k+"'",T) or k=='boton' and 'SON.crono(' in T];O={}
+    D=os.path.join(AF,a);T=open(D+'/s.js',encoding='utf8').read();U=[k for k in P if re.search(r"SON\.golpe\('"+k+"'",T) or k=='boton' and 'SON.crono(' in T or k=='gota' and 'SON.gota(' in T];O={}
     for k in U:
         f,q,s=P[k];A.setdefault(f,lee(f));L=A[f][q];O[k]=[round(10**((s-np.mean([sonor(dec(b)) for b in L]))/20),3),L]
     open(D+'/mue.js','w',encoding='utf8').write('// Las grabaciones que usa esta práctica, de dominio público (CC0). Lo escribe common/flu_mue.py; no se toca a mano\nconst MUE='+json.dumps(O,separators=(',',':'))+';\n');print(a,{k:v[0] for k,v in O.items()},sum(len(x) for v in O.values() for x in v[1])//1024,'kB')

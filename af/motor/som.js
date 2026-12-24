@@ -24,7 +24,7 @@ uniform vec3 diffuse,emissive;uniform float roughness,metalness,opacity,envMapIn
 struct PhysicalMaterial{float specularRoughness;};
 varying vec3 vOP,vON,vWP;${o.uv?'varying vec2 vUU;':''}${CEN}varying vec4 vIr;uniform sampler2D tN,tTA;uniform samplerCube tEC;uniform float uRoom,uDs;uniform vec2 uDz;uniform vec4 uGr,uTq;
 ${TONS}${GRANO}${Object.entries(OTRAS).filter(([k])=>[o.head,o.frag,o.rad,o.after,o.end].join().includes(k+'(')).map(e=>e[1]).join('')}vec3 bumpN(vec3 N,vec3 P,float h){vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);g*=min(1.,.30*abs(d)/max(length(g),1e-14));return normalize(abs(d)*N-g);}
-vec3 alMundo(vec3 v){return (vec4(v,0.)*viewMatrix).xyz;}
+vec3 alMundo(vec3 v){return (vec4(v,0.)*viewMatrix).xyz;}${MESAH}
 vec3 radi(vec3 v,vec3 n,float r){return textureLod(tEC,alMundo(mix(reflect(-v,n),n,r*r)),clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}
 ${o.head||''}
 void main(){vec4 diffuseColor=vec4(diffuse,opacity);
@@ -50,7 +50,7 @@ if(isOrthographic)radiance=mix(radiance,radiance*.5/(1.+max(radiance.r,max(radia
 ${o.rad||''}
 float ao=clamp(IR.a,0.,1.),so;{float x=min(nv+ao,1.),e=exp2(-16.*r-1.);so=mix(clamp(x/(e*(1.-x)+x)-1.+ao,0.,1.),ao,.35);}
 `+(T?`if(uRk>0.&&!isOrthographic){vec4 q=uRM*vec4(vWP,1.);vec2 u=q.xy/q.w;vec4 R=textureLod(tRf,u,3.)*.36+textureLod(tRf,u+vec2(.0050,.0170),4.)*.28+textureLod(tRf,u-vec2(.0050,.0170),4.)*.28;so=mix(so,1.,.45);if(R.a>.002){vec3 c=min(R.rgb/R.a,${(SCN.rfx??1).toFixed(2)});c*=c*(.79+.21*c);float p=max(c.r,max(c.g,c.b));if(p>.72)c*=min(.0784/max(1.-p,.022)+.44,4.)/p;radiance=mix(radiance,(c+.04)*${(.9/.88).toFixed(4)}/so,min(R.a,1.));}}else so=mix(so,1.,.45);
-`:pl?'':`{vec3 Rm=alMundo(reflect(-V,normalize(mix(geometryNormal,normal,.3))));if(Rm.y<-.004&&vWP.y>-.002&&vWP.y<1.4){vec2 q=(vWP.xz+Rm.xz*(max(vWP.y,.0004)/-Rm.y)-uTq.xy)*uTq.zw;float rg=smoothstep(.12,.42,r);vec2 e=smoothstep(vec2(-.6*rg),vec2(.05+.35*rg),min(q,1.-q));float k=e.x*e.y;if(k>0.){vec3 tb=${v3(E0V.map(v=>v*.9))};if(rg<.98)tb=mix(textureLod(tTA,q,0.).rgb,tb,rg);radiance=mix(radiance,tb*${v3(MESA.alb.map(v=>v*.3183))},k*smoothstep(0.,mix(.08,.5,rg),-Rm.y));}}}
+`:pl?'':`{vec3 Rm=alMundo(reflect(-V,normalize(mix(geometryNormal,normal,.3))));if(Rm.y<-.004&&vWP.y>-.002&&vWP.y<1.4){vec2 q=(vWP.xz+Rm.xz*(max(vWP.y,.0004)/-Rm.y)-uTq.xy)*uTq.zw;float rg=smoothstep(.12,.42,r);vec2 e=smoothstep(vec2(-.6*rg),vec2(.05+.35*rg),min(q,1.-q));float k=e.x*e.y;if(k>0.){vec3 tb=${v3(E0V.map(v=>v*.9))};if(rg<.98)tb=mix(textureLod(tTA,q,0.).rgb,tb,rg);radiance=mix(radiance,tb*${MESAQ()},k*smoothstep(0.,mix(.08,.5,rg),-Rm.y));}}}
 `)+`radiance*=so*uRoom;
 ${o.after||''}
 vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 ab=vec2(-1.04,1.04)*a+q.zw;vec3 Fs=((max(vec3(1.-r),F0)-F0)*exp2((-5.55473*nv-6.98316)*nv)+F0)*ab.x+ab.y,x1=(1.-ab.x-ab.y)*(F0*.952381+.047619),Fm=Fs*x1*(1.+x1+x1*x1),ir=IR.rgb*(uRoom*.3183099);

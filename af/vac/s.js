@@ -1,7 +1,7 @@
 /* ================= los sonidos de la práctica ================= */
 //@@FILE mue.js
 // El agua del grifo cae en el depósito y hace resonar la columna de aire que queda encima: el tono sube al llenarse. El chorro de salida golpea el agua del fregadero con la velocidad que le da la altura: baja con ella
-const pGr=V3(GX,.24,GZ),pDe=V3(TX,YO+.2,0),pFr=V3(XS+.12,-.10,0),pTu=V3(XS,YO,0),pCr=V3(-.205,.015,.150),aGr=SON.agua(pDe),aFr=SON.agua(pFr,{metal:true}),sGr=SON.soplo(pGr,{f:4200,q:.6,bl:1});
+const pGr=V3(GX,.24,GZ),pDe=V3(TX,YO+.2,0),pFr=V3(XS+.12,-.10,0),pTu=V3(XS,YO,0),pCr=V3(-.205,.015,.150),aGr=SON.agua(pDe),aFr=SON.agua(pFr),sGr=SON.soplo(pGr,{f:4200,q:.6,bl:1});
 let gl=0,nD=0;
 function sonar(dt){const y=D.as?D.y:S.y,gr=D.as?D.ga:D.gr,h=Math.max(.002,HY-(YO+y)),L=Math.max(0,YT-(YO+y));
  aGr.set({Q:204*gr,v:Math.sqrt(.3+2*G*h),L,a:RI,k:.95});sGr.set(.018*gr);

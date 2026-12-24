@@ -16,20 +16,13 @@ const TAP=new THREE.Group();TAP.position.copy(TUB.position);SC.add(TAP);const TB
 const XPI=XE-.080,XS=XPI-NZD,ZS=-.110,SOP=new Body(SC);barrelBase(SOP,XS,ZS,2.6,.058,.0365,.0053);rodV(SOP,XS,ZS,.0187,.290);nuezD(SOP,MX(XS,YO,ZS));pinzaC(SOP,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)).setPosition(XPI,YO,0),.0027,-ZS+.030);SOP.done();
 
 /* ================= fregadero, grifo y manguera ================= */
-const FRG=new Body(SC);{const m=INOX([SX0,SX1,SZ0,SZ1]),cx=(SX0+SX1)/2,cz=(SZ0+SZ1)/2,W=SX1-SX0,D=SZ1-SZ0,t=.006;FRG.push(MX(cx,0,cz));
- FRG.add(rbox(W-.001,t,D-.001,.002,.03),m,MX(0,-SD-t/2+.001,0));for(const s of[-1,1])FRG.add(rbox(W-.001,SD,t,.002,.03),m,MX(0,-SD/2,s*(D/2-t/2-.0004))).add(rbox(t,SD,D-2*t,.002,.03),m,MX(s*(W/2-t/2-.0004),-SD/2,0));
- FRG.add(frameSweep([[.0170,.0004],[.0160,.0040],[.0140,.0052],[.0010,.0052],[-.0062,.0020],[-.0062,-.0060],[-.0010,-.0060],[0,.0004]],W/2,D/2,.004,.0008),m).add(ring(.012,.020,-SD+.0008,-SD+.0030,.0006,40),M.ste,MX(.10,0,-.05)).add(cyl(.0121,-SD+.0006,-SD+.0012,.0002,30),M.blk2,MX(.10,0,-.05));FRG.pop()}FRG.done();
-const YP0=-SD+.0065,POOL=pool(SC,new THREE.PlaneGeometry(SX1-SX0-.013,SZ1-SZ0-.013).rotateX(-Math.PI/2).translate((SX0+SX1)/2,YP0,(SZ0+SZ1)/2),{hue:[SX0,SX1,SZ0,SZ1]});POOL.userData.noFit=true;
-const GX=-.020,GZ=-.330,GRI=new Body(SC),MAN=new THREE.Group();SC.add(MAN);{const ep=EPOX();
- GRI.push(MX(GX,0,GZ,0,-.6));GRI.add(lathe([[0,.0004],[.0250,.0004],[.0265,.0020],[.0265,.0090],[.0240,.0120],[.0135,.0135],[.0125,.0150],[.0125,.2350],[.0165,.2400],[.0165,.2700],[.0140,.2730],[0,.2730]],.0014,48),ep);
- GRI.add(lathe([[0,.010],[.0125,.010],[.0125,.034],[.0105,.037],[.0075,.040],[.0075,.052],[0,.052]],.0010,36),ep,mul(MX(0,.2550,0),AZ));
- GRI.add(lathe([[0,-.0360],[.0032,-.0360],[.0050,-.0290],[.0040,-.0288],[.0052,-.0215],[.0042,-.0213],[.0054,-.0140],[.0044,-.0138],[.0044,-.0020],[.0070,0],[0,0]],.0003,30),M.nik,MX(0,.2550,.0440));GRI.pop();GRI.done();MAN.position.set(GX,.2730,GZ)}
-const MND=new Body(MAN);MND.add(cyl(.0060,-.001,.010,.0006,24),M.nik).add(lathe([[0,.0085],[.0200,.0085],[.0215,.0100],[.0215,.0190],[.0190,.0225],[0,.0235]],.0012,60,{mod:t=>1+.085*Math.cos(4*t),r0:.010}),M.gre);MND.done();
-const hm=MANG(),[HX,HY,HZ]=mangueraBorde([GX+Math.sin(-.6)*.0440,.2360,GZ+Math.cos(-.6)*.0440],TX,RI,RO,YT,YT-.030);
+const FRG=fregadero(SX0,SX1,SZ0,SZ1,SD,.263,-.179,.0065),POOL=FRG.P,YP0=FRG.y;
+const GX=-.020,GZ=-.330,GR=grifoLab(GX,GZ,-.6);
+const hm=MANG(),[HX,HY,HZ]=mangueraBorde(GR.b,TX,RI,RO,YT,YT-.030);
 /* ================= llave de vaciado ================= */
 // En el lado izquierdo del depósito, a la vista, con una manguera que pasa sobre el borde del fregadero. VX, VY: donde atraviesa la pared; XFM, ZFM: el extremo de la manguera
 const VLV=new Body(SC),PAL=new THREE.Group();SC.add(PAL);const VY=YF+.014,VX=TX-RO,XFM=-.407,ZFM=-.2350;{const a=mul(MX(TX,VY,0),MX(0,0,0,0,0,Math.PI/2));VLV.add(lathe([[0,RO-.004],[.0085,RO-.004],[.0085,RO+.004],[.0060,RO+.006],[.0060,RO+.030],[0,RO+.030]],.0006,32),M.bra,a).add(lathe([[0,RO+.012],[.0105,RO+.012],[.0112,RO+.016],[.0112,RO+.028],[.0105,RO+.032],[0,RO+.032]],.0008,32),M.bra,a).add(cyl(.0050,0,.014,.0005,22),M.bra,MX(VX-.022,VY+.006,0));
- VLV.add(lathe([[0,RO+.030],[.0046,RO+.030],[.0052,RO+.034],[.0044,RO+.046],[0,RO+.046]],.0004,24),M.bra,a);cableAt(VLV,[[VX-.036,VY,0],[VX-.050,VY-.0008,-.0006],[VX-.067,VY-.0090,-.0080],[VX-.079,VY-.0330,-.0300],[VX-.083,VY-.0680,-.0680],[VX-.081,.0620,-.1120],[VX-.077,.0352,-.1520],[VX-.0715,.0162,-.1900],[-.4115,.0120,-.2070],[-.4095,-.0008,-.2230],[-.4080,-.0270,-.2320],[XFM,-.0580,ZFM]],hm,.0062,{hueca:.74,s:.014})}VLV.done();PAL.position.set(VX-.022,VY+.0200,0);
+ VLV.add(lathe([[0,RO+.030],[.0046,RO+.030],[.0052,RO+.034],[.0044,RO+.046],[0,RO+.046]],.0004,24),M.bra,a);cableAt(VLV,[[VX-.036,VY,0],[VX-.050,VY-.0008,-.0006],[VX-.067,VY-.0090,-.0080],[VX-.079,VY-.0330,-.0300],[VX-.083,VY-.0680,-.0680],[VX-.081,.0620,-.1120],[VX-.077,.0382,-.1500],[VX-.0715,.0226,-.1850],[-.4115,.0190,-.2045],[-.4095,.0060,-.2240],[-.4080,-.0230,-.2345],[XFM,-.0580,ZFM]],hm,.0062,{hueca:.74,s:.014})}VLV.done();PAL.position.set(VX-.022,VY+.0200,0);
 const PAB=new Body(PAL);PAB.add(rbox(.0460,.0050,.0100,.0020,.01),M.red,MX(.0170,.0010,0)).add(cyl(.0052,-.002,.0040,.0006,22),M.nik);PAB.done();
 
 /* ================= bandeja, probeta y cronómetro ================= */
@@ -46,6 +39,6 @@ const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.
 // De plástico blanco, de 50 cm, tumbada en la mesa detrás de la bandeja, con la graduación en el canto de atrás (ZRG). XT0: dónde se deja el extremo izquierdo del tubo para medirlo
 const ZRG=-.2005,XT0=.070,RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=x=>MX(XT0+x/1000,.0007,ZRG,-Math.PI/2);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(MAN,PAL,PRG,RGG,TUB);
+movil(GR.M,PAL,PRG,RGG,TUB);
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
