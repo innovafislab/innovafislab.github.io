@@ -1,0 +1,186 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "sujeta",
+   "__app.para();for(let i=0;i<200;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "corto, muy apartada",
+   "__app.setL(.2);__app.setX(.19);for(let i=0;i<600;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "corto, al otro lado",
+   "__app.soltar();for(let i=0;i<300&&!(__app.D.f===2&&__app.D.th<0&&__app.D.w>0);i++)__app.paso(.005)",
+   0
+  ],
+  [
+   "medio, apartada",
+   "__app.para();__app.setL(.5);__app.setX(.25);for(let i=0;i<600;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "medio, abajo",
+   "__app.soltar();for(let i=0;i<300&&!(__app.D.f===2&&__app.D.th<0);i++)__app.paso(.002)",
+   0
+  ],
+  [
+   "medio, al otro lado",
+   "for(let i=0;i<600&&!(__app.D.w>0);i++)__app.paso(.004)",
+   0
+  ],
+  [
+   "largo, apartada",
+   "__app.para();__app.setL(.8);for(let i=0;i<600;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "largo, al otro lado",
+   "__app.soltar();for(let i=0;i<900&&!(__app.D.f===2&&__app.D.th<0&&__app.D.w>0);i++)__app.paso(.005)",
+   0
+  ],
+  [
+   "cable, 77 cm",
+   "__app.para();__app.setX(.02);__app.setL(0.77);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cable, 74 cm",
+   "__app.para();__app.setX(.02);__app.setL(0.74);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cable, 70 cm",
+   "__app.para();__app.setX(.02);__app.setL(0.7);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cable, 62 cm",
+   "__app.para();__app.setX(.02);__app.setL(0.62);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cable, 35 cm",
+   "__app.para();__app.setX(.02);__app.setL(0.35);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "tripodeP",
+   "varilla",
+   "varilla en el agujero de su base"
+  ],
+  [
+   "nuezP",
+   "varilla",
+   "varilla sujeta en la mordaza de la nuez"
+  ],
+  [
+   "adapta",
+   "cableAt",
+   "cable en su clavija"
+  ],
+  [
+   "Alim",
+   "MESA",
+   "los cables que cambian de forma se comprueban con mec_cab.js"
+  ],
+  [
+   "bolaP",
+   "hiloL",
+   "el hilo llega al nudo de la anilla"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   0,
+   0.4,
+   0.9,
+   0,
+   0.1,
+   0
+  ],
+  [
+   "nuez gris",
+   -0.6,
+   0.2,
+   0.3,
+   0.09,
+   0.99,
+   -0.01
+  ],
+  [
+   "nuez gris por detras",
+   2.6,
+   0.1,
+   0.3,
+   0.1,
+   0.99,
+   -0.02
+  ],
+  [
+   "portaplacas",
+   -0.8,
+   0.1,
+   0.18,
+   0,
+   0.99,
+   0
+  ],
+  [
+   "puerta",
+   -0.6,
+   0.35,
+   0.45,
+   0,
+   0.12,
+   0
+  ],
+  [
+   "puerta por detras",
+   2.6,
+   0.35,
+   0.45,
+   0,
+   0.12,
+   0
+  ],
+  [
+   "esfera",
+   -0.5,
+   0.2,
+   0.14,
+   0,
+   0.16,
+   0
+  ],
+  [
+   "pie",
+   0.6,
+   0.45,
+   0.45,
+   0.11,
+   0.03,
+   -0.02
+  ],
+  [
+   "cable",
+   -0.3,
+   0.8,
+   0.55,
+   -0.18,
+   0.0,
+   -0.25
+  ]
+ ],
+ "sujeto": [
+  [
+   "Alim",
+   "el conector cuelga de sus dos hilos"
+  ]
+ ]
+}

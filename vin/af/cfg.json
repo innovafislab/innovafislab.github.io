@@ -1064,5 +1064,27 @@
    150,
    2764
   ]
+ },
+ "fai-pen": {
+  "file": "_fai-pen.html",
+  "lab": "fai",
+  "h4": "Péndulo simple",
+  "name": "fai-pendulo-simple",
+  "view": [
+   -0.62,
+   0.25,
+   0.9,
+   -0.045,
+   0.232,
+   0.01
+  ],
+  "js": "__app.para();__app.setL(.75);__app.setX(.12);for(let i=0;i<300;i++)__app.paso(.02);__app.soltar();for(let i=0;i<6000&&!(__app.D.T.length>1&&__app.D.w<0&&__app.D.th<.018&&__app.D.th>0);i++)__app.paso(.005);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan>"
  }
 }

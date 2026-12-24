@@ -1,0 +1,18 @@
+{
+ "motor": 2,
+ "title": "Péndulo simple: periodo y amplitud",
+ "file": "app-fai-pendulo-simple.html",
+ "lab": "fai",
+ "labn": "Física Aplicada a la Ingeniería",
+ "mods": [
+  "phy.js",
+  "mec_piezas.js",
+  "fai_cod.js",
+  "fis_apa.js",
+  "fis_vis.js",
+  "fis_pen.js"
+ ],
+ "aug": "Visualizar|ángulo y fuerzas",
+ "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M3.500 1.300 H12.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path d=\"M8 1.300 V12.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.100\" stroke-dasharray=\"2 1.500\"/><path d=\"M8 1.300 L13.700 11.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.200\" stroke-linecap=\"round\"/><path d=\"M8 7.600 A6.300 6.300 0 0 0 11.100 6.800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.200\" stroke-linecap=\"round\"/><circle cx=\"14.300\" cy=\"12.700\" r=\"2.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.400\"/></svg>",
+ "aria": "Montaje en 3D: de un portaplacas sujeto a un soporte alto cuelga de un hilo una esfera de acero, separada de su posición de reposo; al soltarla oscila entre los brazos de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas, sujeta a la misma varilla y enchufada a su adaptador"
+}

@@ -1,0 +1,54 @@
+<p class="codeg"></p>
+<h2>Objetivo</h2>
+<p>Medir el periodo de un péndulo simple para varias longitudes y obtener de ellas la aceleración de la gravedad <i>g</i>. Comprobar después que, cuando la amplitud deja de ser pequeña, el periodo aumenta.</p>
+<h2>Fundamento</h2>
+<p>Un péndulo simple es una masa colgada de un hilo de longitud <i>L</i>, medida hasta el centro de la esfera. Si la amplitud es pequeña, el periodo solo depende de la longitud:</p>
+<div class="eq" data-tex="T_0=2\pi\sqrt{\dfrac{L}{g}}" aria-label="T sub cero igual a dos pi por la raíz de L partido por g"><i>T</i><sub>0</sub> = 2π√(<i>L</i>/<i>g</i>)</div>
+<p>La amplitud <i>θ</i><sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. Se obtiene de la separación <i>x</i>, que es la distancia horizontal entre la posición de reposo de la esfera y el punto desde el que se suelta:</p>
+<div class="eq" data-tex="\operatorname{sen}\theta_0=\dfrac{x}{L}" aria-label="seno de theta sub cero igual a x partido por L">sen <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i></div>
+<p>Si la amplitud no es pequeña, el periodo <i>T</i> crece con ella. Para amplitudes moderadas, con <i>θ</i><sub>0</sub> en radianes,</p>
+<div class="eq" data-tex="\dfrac{T}{T_0}\simeq 1+\dfrac{\theta_0^2}{16}" aria-label="T partido por T sub cero, casi igual a uno más theta sub cero al cuadrado partido por dieciséis"><i>T</i>/<i>T</i><sub>0</sub> ≃ 1 + <i>θ</i><sub>0</sub>²/16</div>
+<h2>Qué hacer</h2>
+<p>La puerta fotoeléctrica está en la posición de reposo de la esfera. Su contador mide el periodo de cada oscilación, de una pasada a la siguiente en el mismo sentido, y guarda los cinco primeros en la lista que hay debajo de él. «Soltar» deja libre la esfera; «Volver a empezar» la lleva otra vez a su punto de partida y borra los periodos.</p>
+<p><b>Parte A: periodo y longitud.</b> Deja la separación en <i>x</i>&nbsp;=&nbsp;2&nbsp;cm. Para siete longitudes, de 20 a 80&nbsp;cm, de 10 en 10&nbsp;cm, suelta la esfera y anota los cinco periodos. Calcula su media, <i>T</i><sub>0</sub>, y <i>T</i><sub>0</sub>². No hace falta que las longitudes sean exactamente esas, pero anota la que se lee.</p>
+<p><b>Parte B: periodo y amplitud.</b> Deja la longitud en <i>L</i>&nbsp;=&nbsp;50&nbsp;cm y suelta la esfera desde <i>x</i>&nbsp;=&nbsp;5, 10, 15, 20 y 25&nbsp;cm. Anota cada vez el primer periodo de la lista. Toma como <i>T</i><sub>0</sub> el periodo medido con <i>x</i>&nbsp;=&nbsp;5&nbsp;cm y calcula <i>θ</i><sub>0</sub> en radianes, el cociente medido <i>T</i>/<i>T</i><sub>0</sub> y el que predice la teoría, 1&nbsp;+&nbsp;<i>θ</i><sub>0</sub>²/16.</p>
+<p><b>Resultado.</b> Representa <i>T</i><sub>0</sub>² frente a <i>L</i>, con sus barras de error, y ajusta por mínimos cuadrados la recta <i>T</i><sub>0</sub>²&nbsp;=&nbsp;<i>B&nbsp;L</i>&nbsp;+&nbsp;<i>A</i>, con su coeficiente de correlación <i>r</i>. A partir del ajuste, obtén <i>g</i> con su error y compárala con 9,81&nbsp;m/s².</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>L</i> (m)</th><th><i>T</i><sub>1</sub> … <i>T</i><sub>5</sub> (s)</th><th><i>T</i><sub>0</sub> (s)</th><th><i>T</i><sub>0</sub>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>x</i> (m)</th><th><i>θ</i><sub>0</sub> (rad)</th><th><i>T</i> (s)</th><th><i>T</i>/<i>T</i><sub>0</sub></th><th>1 + <i>θ</i><sub>0</sub>²/16</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>B</i> (s²/m)</th><th><i>A</i> (s²)</th><th><i>r</i></th><th><i>g</i> ± <i>ε</i> (m/s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p>La longitud <i>L</i> está medida con la cinta métrica, desde el punto de fijación del hilo hasta el centro de la esfera, y la separación <i>x</i>, con una regla horizontal a la altura de la esfera. Las dos aparecen en el panel con su error, que es media división de la escala, 0,05&nbsp;cm. El periodo se lee en el contador, que da milésimas de segundo: el error de cada lectura es 0,001&nbsp;s.</p>
+<p>Los errores de las medias, de las magnitudes indirectas y del ajuste se calculan como se explica en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. La longitud también se cambia arrastrando la puerta por la varilla, y la separación, arrastrando la esfera; al tocarla se suelta. El recuadro enseña la puerta de cerca, con su haz en rojo: cuando la esfera lo corta, no llega al otro brazo. El altavoz quita o pone el sonido.</p>
+<p>El botón naranja enseña lo que en el laboratorio no se ve. Con la esfera sujeta, el ángulo <i>θ</i><sub>0</sub> y la separación <i>x</i>. Mientras oscila, las fuerzas: en negro, el peso; en naranja, la tensión del hilo.</p>
+<p class="note">Gemelo de la práctica: el montaje depende del código · CC BY-NC-SA 4.0</p>
+<template id="guiaEN">
+<p class="codeg"></p>
+<h2>Aim</h2>
+<p>To measure the period of a simple pendulum for several lengths and to obtain from them the acceleration due to gravity <i>g</i>. Then, to check that the period increases when the amplitude is no longer small.</p>
+<h2>Theory</h2>
+<p>A simple pendulum is a mass hanging from a thread of length <i>L</i>, measured to the centre of the sphere. If the amplitude is small, the period depends only on the length:</p>
+<div class="eq" data-tex="T_0=2\pi\sqrt{\dfrac{L}{g}}" aria-label="T sub zero equals two pi times the square root of L over g"><i>T</i><sub>0</sub> = 2π√(<i>L</i>/<i>g</i>)</div>
+<p>The amplitude <i>θ</i><sub>0</sub> is the angle between the thread and the vertical when the sphere is released. It is obtained from the displacement <i>x</i>, which is the horizontal distance between the rest position of the sphere and the point from which it is released:</p>
+<div class="eq" data-tex="\sin\theta_0=\dfrac{x}{L}" aria-label="sine of theta sub zero equals x over L">sin <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i></div>
+<p>If the amplitude is not small, the period <i>T</i> grows with it. For moderate amplitudes, with <i>θ</i><sub>0</sub> in radians,</p>
+<div class="eq" data-tex="\dfrac{T}{T_0}\simeq 1+\dfrac{\theta_0^2}{16}" aria-label="T over T sub zero, almost equal to one plus theta sub zero squared over sixteen"><i>T</i>/<i>T</i><sub>0</sub> ≃ 1 + <i>θ</i><sub>0</sub>²/16</div>
+<h2>What to do</h2>
+<p>The light gate is at the rest position of the sphere. Its counter measures the period of each oscillation, from one pass to the next in the same direction, and stores the first five in the list below it. «Release» sets the sphere free; «Start again» takes it back to its starting point and clears the periods.</p>
+<p><b>Part A: period and length.</b> Leave the displacement at <i>x</i>&nbsp;=&nbsp;2&nbsp;cm. For seven lengths, from 20 to 80&nbsp;cm, in steps of 10&nbsp;cm, release the sphere and write down the five periods. Calculate their mean, <i>T</i><sub>0</sub>, and <i>T</i><sub>0</sub>². The lengths need not be exactly those, but write down the one you read.</p>
+<p><b>Part B: period and amplitude.</b> Leave the length at <i>L</i>&nbsp;=&nbsp;50&nbsp;cm and release the sphere from <i>x</i>&nbsp;=&nbsp;5, 10, 15, 20 and 25&nbsp;cm. Each time, write down the first period of the list. Take as <i>T</i><sub>0</sub> the period measured with <i>x</i>&nbsp;=&nbsp;5&nbsp;cm and calculate <i>θ</i><sub>0</sub> in radians, the measured ratio <i>T</i>/<i>T</i><sub>0</sub> and the one predicted by the theory, 1&nbsp;+&nbsp;<i>θ</i><sub>0</sub>²/16.</p>
+<p><b>Result.</b> Plot <i>T</i><sub>0</sub>² against <i>L</i>, with error bars, and fit the line <i>T</i><sub>0</sub>²&nbsp;=&nbsp;<i>B&nbsp;L</i>&nbsp;+&nbsp;<i>A</i> by least squares, with its correlation coefficient <i>r</i>. From the fit, find <i>g</i> with its error and compare it with 9.81&nbsp;m/s².</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>L</i> (m)</th><th><i>T</i><sub>1</sub> … <i>T</i><sub>5</sub> (s)</th><th><i>T</i><sub>0</sub> (s)</th><th><i>T</i><sub>0</sub>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>x</i> (m)</th><th><i>θ</i><sub>0</sub> (rad)</th><th><i>T</i> (s)</th><th><i>T</i>/<i>T</i><sub>0</sub></th><th>1 + <i>θ</i><sub>0</sub>²/16</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>B</i> (s²/m)</th><th><i>A</i> (s²)</th><th><i>r</i></th><th><i>g</i> ± <i>ε</i> (m/s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>The length <i>L</i> was measured with a tape measure, from the point where the thread is fixed to the centre of the sphere, and the displacement <i>x</i>, with a horizontal ruler at the height of the sphere. Both appear on the panel with their error, which is half a division of the scale, 0.05&nbsp;cm. The period is read on the counter, which shows thousandths of a second: the error of each reading is 0.001&nbsp;s.</p>
+<p>The errors of the means, of the calculated quantities and of the fit are worked out as explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click a part to see it close up. The length can also be changed by dragging the gate along the rod, and the displacement, by dragging the sphere; touching it releases it. The inset shows the gate close up, with its beam in red: when the sphere cuts it, it does not reach the other arm. The loudspeaker turns the sound on or off.</p>
+<p>The orange button shows what cannot be seen in the laboratory. With the sphere held, the angle <i>θ</i><sub>0</sub> and the displacement <i>x</i>. While it oscillates, the forces: in black, the weight; in orange, the tension of the thread.</p>
+<p class="note">Twin of the experiment: the setup depends on the code · CC BY-NC-SA 4.0</p>
+</template>
