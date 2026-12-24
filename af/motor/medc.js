@@ -2,7 +2,7 @@
 // calAqui(o): el aparato deja su sitio en la mesa, va hasta lo que se mide y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer (el nonio; o, cuando ya están en su sitio, los dos extremos junto a la regla). Al cerrar, vuelve a la mesa. El calibre es el de cal.js, y su sitio en la mesa, CAL_T; con calibre hace falta S.q (su abertura, mm). Si solo se usan reglas, cal.js no hace falta. Si se miden varias cosas, S.m dice cuál.
 // o.P: lo que se puede medir. De cada cosa: m(), el sitio del aparato (matriz; en el calibre: origen en la cara de la pata fija, en el canto de abajo de la regla; x, hacia donde se abre; z, la cara rotulada); sal, hacia dónde se aparta antes de irse (m); v(), la vista [punto, distancia, giro, altura]
 //  con el calibre: lo(), lo que mide la cosa (mm); in: 1, si es un hueco y se mide con las orejas; q0, la abertura al llegar; a y b, los topes del deslizador
-//  con una regla: rg, {g: su grupo, rest(): su sitio en la mesa (matriz), k: su clave de KEYS, sal: hacia dónde se aparta al dejar ese sitio, si no es hacia arriba}; sl, su deslizador ({l, n, a, b, s, f, g, w}, como en mcSl), que la desplaza a lo largo de x; ex, los dos extremos: [{t: rótulo, c(): punto, ancho: m}…]
+//  con una regla: rg, {g: su grupo, rest(): su sitio en la mesa (matriz), k: su clave de KEYS, sal: hacia dónde se aparta al dejar ese sitio, si no es hacia arriba}; sl, su deslizador ({l, n, a, b, s, f, g, w}, como en mcSl), que la desplaza a lo largo de x; ex, los dos extremos: [{t: rótulo, c(): punto, ancho: m}…]; ok(), si le falta algo para poder leer (una cinta que aún está saliendo)
 // o.open(), o.close(): lo que cambia en el montaje; o.esp: segundos que tarda en llegar la pieza a su sitio; o.listo(i): si ya puede salir
 // Devuelve C: on; m, lo que se está midiendo; u[i], de 0 a 1, cuánto ha llegado a su sitio la pieza i; s, de 0 a 1, el camino del aparato; show(), hide(), ir(i), set(v), sync() (recolocar), paso(dt) (true mientras se mueva algo), sl() (el deslizador del panel), keys (entradas de KEYS), dentro() (true si ya se puede leer)
 const CMV=new THREE.Group(),HCAL=typeof CAL!=='undefined';SC.add(CMV);if(HCAL){CMV.add(CAL);tag(CSL,'csl')}
@@ -19,7 +19,7 @@ const calAqui=o=>{const n=o.P.length,C={on:false,u:Array(n).fill(0),P:o.P},QR=18
  Object.defineProperty(C,'s',{get:()=>Math.min(...IN.map(I=>I.s))});
  // el sitio del aparato cambia (otra pieza en el mismo sitio, otra medida): se recoloca sin camino si no se estaba moviendo
  C.sync=()=>{for(const I of IN)if(I.s>=1){const h=usa(I);pon(I,pose(h?cur().m():I.rest()));if(I===CI)calSet(h?S.q:QR)}};
- C.dentro=()=>C.on&&C.s>=1&&C.u[im()]>=1;
+ C.dentro=()=>C.on&&C.s>=1&&C.u[im()]>=1&&(!cur().ok||cur().ok());
  C.set=v=>{const P=cur(),l=P.lo();v=P.in?cl(v,P.a??0,l):cl(v,l,P.b);v=Math.abs(v-l)<.024?l:Math.round(v*100)/100;if(v===S.q)return;S.q=v;if(CI.s>=1)calSet(v);sig()};
  let F=[],vi=null;const ver=()=>{const v=C.dentro();if(v!==vi){vi=v;card.classList.toggle('medl',v)}},cls=()=>{const h=!!(C.on&&cur().rg);card.classList.toggle('medr',h);if(h)cur().ex.forEach((x,i)=>{const c=F[i].querySelector('figcaption');if(c.innerHTML!==x.t)c.innerHTML=x.t})},ini=()=>{if(!cur().rg)S.q=cur().q0;cls()};
  const ME=medirAqui({vista:()=>cur().v(),open(){if(o.open)o.open();C.on=true;ini();ve()},close(){C.on=false;card.classList.remove('medc');cls();if(o.close)o.close();ve()}});

@@ -55,7 +55,8 @@ const CBL=new Body(SC),CLV=new Body(VIB),CBK=[-.330,-.3075,-.285,-.2625,-.240],C
  CBL.done();CLV.done();for(const c of CBS)c.q=CBL.casters.find(q=>q.material===c.mt)}
 function cables(x){for(const {q,F} of CBS){if(q.userData.x===x)continue;q.userData.x=x;const u=cl((x-CBK[0])/(CBK[4]-CBK[0]),0,1)*4,i=Math.min(3,Math.floor(u)),t=u-i,A=F[i],B=F[i+1],P=q.geometry.attributes.position,N=q.geometry.attributes.normal;for(let j=0;j<P.array.length;j++){P.array[j]=A.p[j]+(B.p[j]-A.p[j])*t;N.array[j]=A.n[j]+(B.n[j]-A.n[j])*t}P.needsUpdate=N.needsUpdate=true;CBL.deforma(q)}}
 {const B=new Body(SC);cableRed(B,mul(MX(GX,0,GZ),GN.red),[[GX-.045,.010],[GX-.068,-.060],[GX-.060,-.200],[GX-.078,-.360]]);B.done()} // el generador, enchufado a la red
-/* ================= para medir la longitud: la regla ================= */
-const RGG=new THREE.Group(),RGL=regla(RGG,700,28,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.rotation.x=-Math.PI/2;RGG.position.set(-.35,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
+/* ================= la cinta métrica ================= */
+// Recogida, está en la mesa, detrás del generador (RRE). Para medir se lleva el cero cerca del vástago (X00) y se saca hasta pasar la polea (ESA), con el canto de las rayas al lado de la cuerda, a ZRG de ella y a su altura
+const CTA=cinta(SC,{L:.80}),RGG=CTA.g,ZRG=.0108,X00=-.340,ESA=.725,RRE=mul(MX(.105,CIN.b+.0002,-.115,0,.28),MX(0,0,0,-Math.PI/2)),RME=x=>MX(X00+x/1000,YC-.0004,ZRG,-Math.PI/2);
 // lo que se mueve: su sombra se calcula en cada fotograma. Los cables, que cambian poco, cuentan como fijos cuando están quietos (c.js)
-EJB.vib=.008;movil(VIB,KNG,GN.sg,...BTB.map(b=>b.g));
+EJB.vib=.008;movil(VIB,KNG,GN.sg,RGG,...BTB.map(b=>b.g));
