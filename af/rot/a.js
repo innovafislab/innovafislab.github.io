@@ -14,7 +14,7 @@ const PUL=new Body(ROT);{const m=mat('#eceae4',.42,0,{grain:.00001,gs:.02,cloud:
  PUL.add(lathe([[0,.0547],[.0300,.0547],[.0300,.0561],[.0272,.0575],[.0272,.0605],[.0300,.0619],[.0300,.0665],[0,.0665]],.0004,64),m)}PUL.done();
 // cartulina blanca de 1 cm de ancho, en horizontal, doblada y pegada con cinta al canto de la celda: pasa entre los dos brazos de la barrera y corta su haz, que es vertical
 const FLY=.2270,FX0=-(A0+WL),FX1=-.1200,FW2=.0050;const FLG=new Body(ROT);FLG.add(rbox(FX0-FX1,.0005,2*FW2,.0002,.006,1),M.wht,MX((FX0+FX1)/2-.0002,FLY,0)).add(rbox(.0004,.0150,2*FW2,.00015,.006,1),M.wht,MX(FX0-.0003,FLY-.0073,0)).add(rbox(.0003,.0110,.0170,.0001,.006,1),mat('#b79a6a',.38,0,{grain:.00001,gs:.02,cloud:.3,id:'cinta'}),MX(FX0-.0006,FLY-.0090,0));FLG.done();
-for(const b of[CEL,PUL,FLG])for(const q of b.casters)q.layers.enable(3);
+for(const b of[CEL,PUL])for(const q of b.casters)q.layers.enable(3); // la cartulina, vista de canto, en esa ventana sería una raya suelta
 
 /* ================= lámina graduada, pegada por detrás al líquido ================= */
 // En milímetros, desde el centro de la línea horizontal: la línea, tres parábolas (1,0, 1,5 y 2,0 veces la misma velocidad angular) y, en el eje, la escala del punto más bajo, con una raya por milímetro y su número cada centímetro.

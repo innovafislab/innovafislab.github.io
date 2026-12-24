@@ -8,10 +8,12 @@ let LAB=newLab();const SESV=1;
 const initState=()=>({v:6.2,t:0,n:0,st:0,rx:-.0,md:'c'}); // tensión (V); cronómetro (s) y vueltas; 0 a cero, 1 a la espera de la cartulina, 2 en marcha, 3 parado; posición de la regla (mm); qué se mide de frente
 let S=initState();
 const wT=v=>Math.max(0,LAB.k*(v-LAB.v0));
-const D={df:.0167,phi:0,w:0,u:0,du:0,dr:0,t:0,cut:false,vis:false}; // cut: la cartulina está ahora en el haz; vis: lo ha estado en este fotograma; ángulo, velocidad angular, ω² con el que está el líquido y su ritmo de cambio, deriva del motor, reloj, vueltas de la barrera
+const D={df:.0167,phi:0,w:0,u:0,du:0,dr:0,t:0,cut:false,vis:false,cv:0,cs:false}; // cut: la cartulina está ahora en el haz; vis: lo ha estado en este fotograma; ángulo, velocidad angular, ω² con el que está el líquido y su ritmo de cambio, deriva del motor, reloj, vueltas de la barrera
 const cOf=u=>-u*LAB.a*LAB.a/(6*G);
 function liqSync(){const k=D.u/(2*G),v=D.w/30,sl=D.du*.000012;LQU.uPk.value=k;LQU.uPc.value=YL-.0007+LAB.y0+cOf(D.u)+.00010*v*Math.sin(D.t*31)+.00007*v*Math.sin(D.t*47+1);LQU.uRz.value.set(.00014*v,190,D.t*23,0)}
-function steady(){D.w=wT(S.v);D.u=D.w*D.w;D.du=0;liqSync()}
+// D.cv: altura (mm) a la que mira el detalle del punto más bajo. Se queda quieta mientras el agua no se aparte de ella más de 1,5 mm: tiembla el agua, no la escala
+const cMed=()=>cl((LAB.y0-.0007+cOf(D.u))*1000,-108,0);function sigue(dt){const e=cMed()-D.cv;if(Math.abs(e)>1.5)D.cs=true;else if(Math.abs(e)<.12)D.cs=false;if(D.cs)D.cv+=e*(1-Math.exp(-dt/.12))}
+function steady(){D.w=wT(S.v);D.u=D.w*D.w;D.du=0;D.cv=cMed();D.cs=false;liqSync()}
 const vt=n=>String(n%10000).padStart(4,'0');
 function paso(dt){if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return D.w>.02||S.v>LAB.v0||AUGON}
  const n=Math.max(1,Math.ceil(dt/.01)),h=dt/n;for(let i=0;i<n;i++){D.dr+=(-D.dr/6)*h+.0011*Math.sqrt(h)*(rnd()+rnd()+rnd()-1.5)*2;D.w+=(wT(S.v)*(1+D.dr)-D.w)*h/.75;if(D.w<.05&&S.v<=LAB.v0)D.w=0;
@@ -19,7 +21,7 @@ function paso(dt){if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return D.w
   // la barrera solo cuenta cuando la cartulina, al girar, llega al haz: se mira a lo largo del giro, a trozos más estrechos que la cartulina
   const m=Math.max(1,Math.ceil((D.phi-p0)/.02));for(let j=1;j<=m;j++){const q=p0+(D.phi-p0)*j/m,c=corta(q);if(c&&!D.cut){const f=D.w>0?(D.phi-q)/D.w:0;if(S.st===1){S.st=2;S.t=f;S.n=0;mcSync()}else if(S.st!==3)S.n++}D.cut=c;if(c)D.vis=true}}
  if(D.phi>400*Math.PI){D.phi-=400*Math.PI}
- ROT.rotation.y=D.phi;beltSync();CNT.set(vt(S.n));CHR.set(chrTxt(S.t));liqSync();if(AUGON)augStep();return D.w>0||S.v>LAB.v0||Math.abs(D.du)>1e-3||AUGON}
+ ROT.rotation.y=D.phi;beltSync();CNT.set(vt(S.n));CHR.set(chrTxt(S.t));liqSync();sigue(dt);if(AUGON)augStep();return D.w>0||S.v>LAB.v0||Math.abs(D.du)>1e-3||AUGON||D.cs}
 // la correa corre con la celda: arrastra su dibujo, el empalme y la polea del motor, y los tramos rectos tiemblan un poco. Cuando entre dos fotogramas avanza más de un tercio de su dibujo, el cabo azul se funde en un trazo, para que no parezca girar al revés
 function beltSync(){const u=BLT.mt.userData.cd,t=D.t,a=D.w/30;MPG.rotation.z=(-D.phi*BLT.m)%(2*Math.PI);u.uS.value=-(D.phi*BLT.k%BLT.L);{const v=D.w*BLT.k,q=sst(.34,.50,v*D.df/BLT.P);u.uW.value=v*.007*(1-q)+BLT.P*q}u.uVb.value.set(.0011*a*(.55+.45*Math.sin(t*1.3)*Math.sin(t*.37+1)),t*71%6.2832,t*83%6.2832,t*59%6.2832)}
 function setV(v){v=cl(Math.round(v*100)/100,0,VMX);if(v===S.v)return;S.v=v;knobSync();mcSync();invalidate()}
@@ -45,12 +47,12 @@ const HLG={kv:[KNB[0].B],chr:[STW.B],bar:[BAR]};
 const RLN=200,RGL=new Body(SC);RGL.add(rbox((RLN+10)/1000,.024,.0010,.0003,.02,1),mat('#cfd3d6',.40,.55,{cloud:.2,scr:.3,id:'rgl',uniforms:uD,head:GLSL_NUM,frag:'{vec2 p=vec2(vOP.x*1000.+'+(RLN/2).toFixed(1)+',12.-vOP.y*1000.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4);if(vON.z>.7){float in1=step(-.2,p.x)*step(p.x,'+RLN+'.2),t=0.,y=p.y;t=max(t,tick(p.x,1.,.075,px)*step(y,4.6)*clamp((1./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,5.,.085,px)*step(y,6.4)*clamp((5./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,10.,.11,px)*step(y,8.2));t*=in1;float k=floor(p.x/10.+.5);const float HS=5.2;float nk=step(-.5,k)*step(k,20.5)*num(vec2((p.x-10.*k)/HS,(14.6-y)/HS),k)*clamp((HS/px-3.)/3.,0.,1.);float un=cm(vec2((p.x-3.2)/2.9,(13.4-y)/2.9))*clamp((2.9/px-3.)/3.,0.,1.);float I=max(t,max(nk,un));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),I);metalnessFactor*=1.-I;}}'}));RGL.done();
 for(const q of RGL.casters){q.layers.mask=0;q.userData.noFit=true}const rgl=v=>{for(const q of RGL.casters)q.layers.mask=v?8:0};RGL.g.position.set(0,.41,.0132);
 const FW=V3(0,0,-1),UP=V3(0,1,0),YR=.446; // altura a la que se apoya la regla (canto de arriba)
-const front=(q,cx,cy,sx)=>drawOrtho(q,V3(cx/1000,YL+cy/1000,0),FW,UP,sx/1000,{near:.2,far:.2,mk:8,wk:128});
+const front=(q,cx,cy,sx,sy)=>drawOrtho(q,V3(cx/1000,YL+cy/1000,0),FW,UP,sx/1000,{near:.2,far:.2,mk:8,wk:128,sy});
 const FR=ventana({title:'La celda, de frente',cls:'frn',html:'<div class="zg"><div class="zi" role="img" aria-label="La celda vista de frente, con la lámina graduada y el agua"><div class="mk"></div><div class="mk m2"></div></div><div class="zc"><figure class="nz"><figcaption class="cp"></figcaption><div class="vv"><div class="vnz v1"></div><div class="vnz v2"></div></div></figure><div class="lect ld"></div></div></div>',
  open(){ROT.updateMatrixWorld(true);V.clamp();cpt()},close(){rgl(false)},resize(){V.clamp()},
  draw(br){const r0=ROT.rotation.y;ROT.rotation.y=0;rgl(S.md==='a');RGL.g.position.set(mm(S.rx)+.0,YR-.012,HD+WF+.0012);SC.updateMatrixWorld(true);const g=V.geo(),mk=FR.el.querySelectorAll('.mk');front(rectIn($('.frn .zi'),br),V.cx,V.cy,g.sx);
-  const one=(el,m,cx,cy,sx)=>{const q=rectIn(el,br);const z=el._z||1;if(q.w>20){front(q,cx+(el._px||0)*sx,cy-(el._py||0)*sx*q.h/q.w,sx/z)}const [x0,y0]=V.px(cx-sx/2,cy+sx*q.h/q.w/2);m.style.cssText=q.w>20?'left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sx*q.h/q.w*g.k).toFixed(1)+'px':'display:none'};
-  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],3.5,cl((LQU.uPc.value-YL)*1000,-108,0),26);mk[1].style.display='none'}else{const y=(YR-YL)*1000-4.6;one(v1,mk[0],-a,y,16);one(v2,mk[1],a,y,16)}
+  const one=(el,m,cx,cy,sx)=>{const q=rectIn(el,br);const z=el._z||1;if(q.w>20){front(q,cx+(el._px||0)*sx,cy-(el._py||0)*sx*q.h/q.w,sx/z,S.md==='c')}const [x0,y0]=V.px(cx-sx/2,cy+sx*q.h/q.w/2);m.style.cssText=q.w>20?'left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sx*q.h/q.w*g.k).toFixed(1)+'px':'display:none'};
+  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],3.5,D.cv,26);mk[1].style.display='none'}else{const y=(YR-YL)*1000-4.6;one(v1,mk[0],-a,y,16);one(v2,mk[1],a,y,16)}
   ROT.rotation.y=r0;rgl(false);SC.updateMatrixWorld(true)}});
 const V=visor($('.frn .zi'),{w:176,h:362,cx:0,cy:36,lim:[-112,112,-150,222],zm:14,hit(m,tol,t){if(S.md!=='a')return null;const y=(YR-YL)*1000,x=S.rx;if(m[0]>x-105-tol&&m[0]<x+105+tol&&m[1]<y+tol&&m[1]>y-24-tol*(t?3:1)){const o=x-m[0];return {cur:'ew-resize',move(q){setR(q[0]+o)}}}return null}});
 for(const k of['.v1','.v2'])zoomable($('.frn '+k),invalidate);
