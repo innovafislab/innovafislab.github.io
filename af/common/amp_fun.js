@@ -2,7 +2,7 @@
 // Copia congelada de la de Electromagnetismo (emo_fue.js), hecha con las fotos del mismo aparato: continua regulable, de 0 a 18 V y de 0 a 5 A, con un mando para cada cosa; a la derecha, su salida de alterna por tomas, que aquí no se usa. El interruptor de red está detrás. Usa amp_py.js
 const FF={W:.2250,H:.1680,D:.2000,V:[-.0760,.0845],A:[-.0255,.0845],p:[-.0505,.0460],n:[-.0505,.0275],t:[-.0002,.0270],ac:[.0510,.0975],a:[.0505,.0455],b:[.0505,.0273],dis:[.0500,.0690],r:.0190};
 const FTO=[2,4,6,8,10,12,15],ftA=i=>-135+45*i; // tomas de alterna (V) y su sitio en el corro (grados, 0 arriba)
-const G_TOM=lathe([[.0021,-.0004],[.0021,.0042],[.0031,.0042],[.0032,.0002],[.0040,0],[.0040,-.0004]],.0003,20);
+const G_TOM=lathe([[.0040,-.0004],[.0040,0],[.0032,.0002],[.0031,.0042],[.0021,.0042],[.0021,-.0004]],.0003,20);
 // puente negro que une la hembrilla del centro con la de una toma; el eje y va del centro a la toma
 const puenteAC=(B,m)=>{const s=new THREE.Shape(),q=[[-5.2,4.6],[-5.2,18.6],[-1.4,23.6],[20.4,23.6],[24.2,18.6],[24.2,4.6],[14.2,4.6],[14.2,9.2]];q.forEach((a,i)=>s[i?'lineTo':'moveTo'](mm(a[0]),mm(a[1])));s.quadraticCurveTo(mm(14.2),mm(13.8),mm(9.5),mm(13.8));s.quadraticCurveTo(mm(4.8),mm(13.8),mm(4.8),mm(9.2));s.lineTo(mm(4.8),mm(4.6));s.closePath();const b=.0008,w=.0088;
  B.add(crease(new THREE.ExtrudeGeometry(s,{depth:w-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2,curveSegments:6}).translate(0,0,b-w/2),36),ME.neg,mul(m,new THREE.Matrix4().makeBasis(V3(0,1,0),V3(0,0,1),V3(1,0,0))));for(const y of[0,.019])B.add(cyl(.0020,-.0030,.0052,.0002,16),M.nik,mul(m,MX(0,y,0),AZ))};
