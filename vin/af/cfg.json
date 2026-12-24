@@ -1088,7 +1088,7 @@
   "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan>"
  },
  "met-sol": {
-  "file": "_met-sol.html",
+  "file": "app-met-irradiacion-solar.html",
   "h4": "Irradiación solar",
   "name": "met-irradiacion-solar",
   "lab": "meteo",
