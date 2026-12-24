@@ -17,21 +17,21 @@ const lluvia=()=>s1(S.n*.2),s1=v=>v.toFixed(1).replace('.',','),mmss=t=>{t=Math.
 // t: pluviómetro, con su trípode, su vaso y su cabezal [x, z, giro]; c: bomba; g: lámina, en la pared [x, y, tamaño]; n: por dónde sale el cable de la red. v: por dónde van los tubos y los cables: w(x, y, z), un punto dado desde el pluviómetro (y = null: en la mesa); c(x, z), uno de la mesa dado desde la bomba, o c(x, z, y)
 const sale=(e,l)=>[e.p.x+e.d.x*l,e.p.z+e.d.z*l],ZPA=TBL.z0-.11;
 // el que sube por la varilla, sujeto con sus bridas, aparta la nuez y entra en el codo del cabezal
-const VAR=w=>[w(-.0094,.150,-.1600),w(-.0092,.200,-.1600),w(-.0092,.330,-.1600),w(-.0190,.440,-.1660),w(-.0220,.500,-.1580),w(-.0175,.5420,-.1220),w(-.0070,.5590,-.0720)];
-const LAY={S:{t:[.170,-.040,.0],l:-1,c:[-.182,.085,.10],g:[-.222,.348,1],n:-.330,
-  v:{i:(A,Z,w,c)=>[c(.0740,.052),c(.106,.082),c(.166,.092),w(-.1080,null,.1080),w(-.0700,null,.0900)],
-   o:(A,Z,w,c)=>[c(.1290,.044),c(.156,.060),c(.192,.034),c(.202,-.030),w(-.142,null,-.120),w(-.075,.052,-.168),...VAR(w)],
-   p:(A,Z,w,c)=>[w(.0120,.120,-.1130),w(-.034,.034,-.1070),w(-.084,null,-.0930),w(-.120,null,-.0800),c(.187,-.040),c(.182,.030),c(.168,.062,.022),c(.1530,.070,.040)],N:(A)=>[sale(A,.030)]}},
- T:{t:[.104,-.120,.0],l:1,c:[-.020,.290,.0],g:[-.150,.408,.66],n:-.080,
-  v:{i:(A,Z,w,c)=>[c(.0720,.060),c(.112,.098),c(.186,.092),c(.205,.020),c(.200,-.150),w(.108,null,.100),w(.078,null,.0860)],
-   o:(A,Z,w,c)=>[c(.1290,.050),c(.158,.072),c(.186,.030),c(.186,-.190),w(.140,null,-.060),w(.080,null,-.1000),w(.040,.060,-.150),...VAR(w)],
-   p:(A,Z,w,c)=>[w(.0220,.120,-.1130),w(.050,.034,-.1070),w(.092,null,-.088),w(.128,null,-.010),c(.190,-.170),c(.182,-.020),c(.176,.030),c(.168,.062,.022),c(.1530,.070,.040)],N:(A,Z,w)=>[sale(A,.030)]}}};
+const VAR=w=>[w(-.0118,.150,-.1600),w(-.0110,.200,-.1600),w(-.0110,.265,-.1600),w(-.0110,.330,-.1600),w(-.0196,.440,-.1660),w(-.0230,.500,-.1590),w(-.0186,.5420,-.1230),w(-.0070,.5590,-.0720)],ENG=(w,l)=>[w(l*.0740,null,.0960),w(l*.0540,.0220,.0745)],CON=c=>[c(.1540,.074,.044),c(.1660,.090,.014)];
+const LAY={S:{t:[.170,-.040,.0],l:-1,c:[-.182,.085,.10],g:[-.222,.348,1],n:-.300,
+  v:{i:(A,Z,w,c)=>[c(.0740,.052),c(.106,.082),c(.166,.094),w(-.1120,null,.1120),...ENG(w,-1)],
+   o:(A,Z,w,c)=>[c(.1290,.044),c(.156,.060),c(.192,.034),c(.202,-.030),w(-.142,null,-.120),w(-.078,.052,-.164),w(-.0330,.095,-.1610),...VAR(w)],
+   p:(A,Z,w,c)=>[w(.0120,.120,-.1130),w(-.034,.034,-.1070),w(-.084,null,-.0930),w(-.120,null,-.0800),c(.187,-.040),c(.186,.040),...CON(c).reverse()],N:(A)=>[sale(A,.050)]}},
+ T:{t:[.104,-.092,.0],l:1,c:[-.020,.318,.0],g:[-.150,.408,.66],n:-.110,
+  v:{i:(A,Z,w,c)=>[c(.0720,.060),c(.112,.098),c(.186,.092),c(.205,.020),c(.205,-.150),w(.108,null,.114),...ENG(w,1)],
+   o:(A,Z,w,c)=>[c(.1290,.050),c(.158,.072),c(.186,.030),c(.186,-.190),w(.146,null,-.050),w(.100,null,-.1030),w(.056,.045,-.1330),w(.016,.088,-.1430),w(-.0060,.120,-.1500),...VAR(w).slice(1)],
+   p:(A,Z,w,c)=>[w(.0240,.120,-.1160),w(.058,.036,-.1060),w(.100,null,-.082),w(.130,null,-.010),c(.194,-.170),c(.186,-.020),c(.184,.050),...CON(c).reverse()],N:(A)=>[sale(A,.050)]}}};
 // en un móvil en horizontal sobra ancho y falta alto: la lámina va al lado, no encima
 LAY.W=Object.assign({},LAY.S,{g:[-.655,.275,.92]});let LK='S';const cualL=()=>TALL?'T':box.clientHeight<460&&box.clientWidth>1.5*box.clientHeight?'W':'S';
 const inv4=m=>{const q=new THREE.Matrix4();if(q.invert)q.copy(m).invert();else q.getInverse(m);return q};
 function tiende(){const L=LAY[LK],W=TOR.matrixWorld,w=(x,y,z)=>{const p=V3(x,y||0,z).applyMatrix4(W);return y===null?[p.x,p.z]:[p.x,p.y,p.z]},c=(x,z,y)=>{const p=V3(x,y||0,z).applyMatrix4(BOM.g.matrixWorld);return y?[p.x,p.y,p.z]:[p.x,p.z]},pon=(H,n,A,Z)=>H.set(n,A,Z,L.v[n](A,Z,w,c));
  VAS.tubo(L.l);pon(HTU,'i',BOM.ent(),VAS.fuera());pon(HTU,'o',BOM.sale(),CAB_.ent());pon(HPL,'p',PLU.sal(),BOM.sal(BOM.plu));const N=BOM.red();HRE.set('N',...redA(N,L.n,L.v.N(N,null,w,c)));
- const Q=[[HRE,'N',.0032],[HTU,'o',.0042],[HTU,'i',.0042],[HPL,'p',.0019]],iT=inv4(W),iC=inv4(mul(BOM.W,BOM.F));peina(Q.map(([H,n,r])=>({c:H.c[n],r})),[{m:iT,a:[-.097,-.01,-.237],z:[.097,.0300,-.113],lado:1},{m:iC,a:[-BO.W/2,-.029,-BO.D],z:[BO.W/2,BO.H,.0026],lado:1}]).forEach((c,i)=>Q[i][0].pon(Q[i][1],c))}
+ const Q=[[HRE,'N',.0032],[HTU,'o',.0042],[HTU,'i',.0042],[HPL,'p',.0019]],iT=inv4(W),iC=inv4(mul(BOM.W,BOM.F));peina(Q.map(([H,n,r])=>({c:H.c[n],r})),[{m:iT,a:[-.102,-.01,-.267],z:[.102,.0260,-.113],lado:1},{m:iC,a:[-BO.W/2,-.029,-BO.D],z:[BO.W/2,BO.H,.0026],lado:1}]).forEach((c,i)=>Q[i][0].pon(Q[i][1],c))}
 function layout(){LK=cualL();const L=LAY[LK];TOR.position.set(L.t[0],0,L.t[1]);TOR.rotation.y=L.t[2];TOR.updateMatrixWorld(true);BOM.sit(L.c[0],L.c[1],L.c[2]);LAM.esc(L.g[2]);GLA.position.set(L.g[0],L.g[1],ZPA+(L.g[2]-1)*LAP);GLA.updateMatrixWorld(true);tiende()}
 /* ================= lo que hace el alumno ================= */
 const sig=()=>{mcSync();invalidate()},para=()=>{if(S.f===1){S.f=2;D.q=0}};

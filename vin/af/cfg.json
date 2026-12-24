@@ -1178,12 +1178,12 @@
   "name": "met-curvas-idf",
   "lab": "meteo",
   "view": [
-   0.13,
-   0.24,
-   1.4,
-   0.095,
-   0.287,
-   -0.08
+   0.1,
+   0.25,
+   1.38,
+   0.128,
+   0.283,
+   -0.06
   ],
   "js": "window.__frz=true;__app.setT(5);__app.setD(10);__app.marcha();__app.avanza(4);document.querySelector('#augBtn').click();for(let i=0;i<60;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
   "wait": 2600,
