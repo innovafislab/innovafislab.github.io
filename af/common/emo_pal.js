@@ -1,7 +1,0 @@
-/* ================= una sola llamada de dibujo para todos los plásticos y metales lisos de un aparato ================= */
-// Los materiales sin textura propia solo se diferencian en su color, brillo y grano: aquí van todos en uno, que los busca en una tabla. El número de la tabla viaja en uv.x.
-// Cuerpo se usa igual que Body: al añadir una pieza con un material liso, la pasa a la tabla
-const PAL=(()=>{const N=56,A=[],B=[],C=[];for(let i=0;i<N;i++){A.push(new THREE.Vector4(.5,.5,.5,.5));B.push(new THREE.Vector4(0,0,50,0));C.push(new THREE.Vector4(0,.016,0,0))}
- const m=mat('#808080',.5,0,{pal:N,id:'pal',uniforms:{uQa:{value:A},uQb:{value:B},uQc:{value:C}}}),I=new Map();let n=0;const liso=o=>o&&!['frag','map','brush','wear','wood','plane','side','transparent','clearcoat','rad','vert','uv','nocast','order','end','envMapIntensity','pal'].some(k=>o[k]);
- return {m,i(mt){let i=I.get(mt);if(i!==undefined)return i;const u=mt.userData&&mt.userData.u;i=-1;if(u&&liso(mt.userData.o)&&n<N){i=n++;const g=u.uGr.value;A[i].set(mt.color.r,mt.color.g,mt.color.b,mt.roughness);B[i].set(mt.metalness,g.x,g.y,g.z);C[i].set(g.w,u.uDs.value,0,0)}I.set(mt,i);return i},n:()=>n}})();
-class Cuerpo extends Body{add(g,mt,m){const i=PAL.i(mt);if(i<0)return super.add(g,mt,m);const q=g.clone();for(const e of[q,q.lo])if(e){const n=e.attributes.position.count,u=new Float32Array(2*n);for(let k=0;k<n;k++)u[2*k]=i;e.setAttribute('uv',new THREE.BufferAttribute(u,2))}return super.add(q,PAL.m,m)}}
