@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  65.38,
+  98.7,
+  18.45
+ ],
+ "html": "<text class=\"m a\" style=\"font-size:14px\" data-eq=\"1\" x=\"20\" y=\"80\">e<tspan font-family=\"KaTeX_Main\">/</tspan>m <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>U<tspan font-family=\"KaTeX_Main\">/</tspan>B<tspan dy=\"-5.3\" dx=\"1.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan>r<tspan dy=\"-5.3\" dx=\"1.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan></text>",
+ "blk": "ampliacion"
+}

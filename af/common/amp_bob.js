@@ -9,9 +9,9 @@ const HBM={gri:mat('#62676b',.50,.08,{grain:.000030,gs:.022,cloud:.24,scr:.26,we
 // Hilos esmaltados, uno al lado de otro. uv.x: número de espira a lo ancho; en las dos caras, 100 más el número de capa: ahí las capas pares asoman y las impares quedan hundidas entre ellas. uv.y: metros a lo largo
 const HILO=mat('#5a1f1c',.24,0,{id:'hlb',uv:true,dust:.03,head:'uniform mat4 modelMatrix;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(1.55,.74,.70),vec3(2.1,1.35,1.22),smoothstep(.9,5.,q));}',frag:`
 vec3 hN=normal,oT=normalize(cross(vec3(0.,0.,1.),vOP-vec3(0.,${HB.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
-float ca=step(50.,vUU.x),hu=vUU.x+(texture2D(tN,vec2(vUU.y*.9,vUU.x*.011)).g-.5)*.26,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.17,.44,hp),hd=ca*step(.5,fract(hi*.5+.01));
+float ca=step(50.,vUU.x),hu=vUU.x+(texture2D(tN,vec2(vUU.y*.9,vUU.x*.011)).g-.5)*.26,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.25,.58,hp),hd=ca*step(.5,fract(hi*.5+.01));
 float ht=clamp(fract(hu)*2.-1.,-.96,.96),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
-{float s=texture2D(tN,vec2(vUU.y*7.+hr,hr)).r;diffuseColor.rgb*=mix(vec3(.98),mix(vec3(.80,.73,.70),vec3(1.20,1.18,1.12),hr)*(.90+.20*s),1.-smoothstep(.16,.50,hp));roughnessFactor*=mix(1.05,.86+.32*hr,1.-hf);}
+{float s=texture2D(tN,vec2(vUU.y*7.+hr,hr)).r;diffuseColor.rgb*=mix(vec3(.98),mix(vec3(.80,.73,.70),vec3(1.20,1.18,1.12),hr)*(.90+.20*s),1.-smoothstep(.26,.75,hp));roughnessFactor*=mix(1.05,.86+.32*hr,1.-hf);}
 // en las caras: parte del píxel que ocupan las capas que asoman
 float hw=max(hp*.5,.02),h1=hu*.5-hw*.5,h2=hu*.5+hw*.5,cv=(floor(h2)*.5+min(fract(h2),.5)-floor(h1)*.5-min(fract(h1),.5))/hw,fa=mix(1.,mix(.30,1.14,cv),ca);
 float hs=mix(.14+.86*smoothstep(.10,.90,hc),.70,hf)*fa;diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.42)),diffuseColor.rgb,mix(hc,.80,hf));diffuseColor.rgb*=mix(1.,1.20,hf);IR*=vec4(vec3(hs),hs*mix(.66,.85,hf));`,

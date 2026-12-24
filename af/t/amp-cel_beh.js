@@ -1,6 +1,6 @@
 // amp-cel_beh.js: la fuente, el medidor de campo, la placa, los polímetros, la vista de lo que no se ve y la sesión hacen lo que deben
 require('./base.js')({p:'_amp-cel.html',w:1440,h:860},async({p,ev,S,w,drag,ok})=>{let s;
- const lee=()=>ev(()=>{__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {v:n(__app.DV.L.s),e:n(__app.DE.L.s),V:f(__app.DV.L.s),E:f(__app.DE.L.s)}}),
+ const lee=()=>ev(()=>{__app.DV.ms=__app.DE.ms=-1;__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {v:n(__app.DV.L.s),e:n(__app.DE.L.s),V:f(__app.DV.L.s),E:f(__app.DE.L.s)}}),
   en=(o,x,y,z)=>ev(([o,x,y,z])=>{const A=__app;A.SC.updateMatrixWorld(true);const m=o==='FM'?A.CMP.W():o==='FF'?A.FTE.W.clone().multiply(A.FTE.F):o==='B'?A.BNC.W:A[o].M;return A.scrP(new THREE.Vector3(x,y,z).applyMatrix4(m))},[o,x,y,z]),
   sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),esc=()=>p.locator('.mctl .mmbtn').first();
  let l=await lee();ok('al abrir: 150 V, y 1,5 V de salida en la escala de 10 kV/m',Math.abs(l.v-150)<1.2&&Math.abs(l.e-1.47)<.08,l);

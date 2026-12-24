@@ -1,6 +1,6 @@
 // amp-esp_beh.js: las dos fuentes, el haz y sus travesaños, los polímetros, la vista de lo que no se ve y la sesión hacen lo que deben
 require('./base.js')({p:'_amp-esp.html',w:1440,h:860},async({p,ev,S,w,drag,ok})=>{let s;
- const lee=()=>ev(()=>{__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {i:n(__app.DA.L.s),v:n(__app.DV.L.s),I:f(__app.DA.L.s),V:f(__app.DV.L.s)}}),
+ const lee=()=>ev(()=>{__app.DA.ms=__app.DV.ms=-1;__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {i:n(__app.DA.L.s),v:n(__app.DV.L.s),I:f(__app.DA.L.s),V:f(__app.DV.L.s)}}),
   en=(o,x,y,z)=>ev(([o,x,y,z])=>{const A=__app;A.SC.updateMatrixWorld(true);const m=o==='L'?A.FL.W.clone().multiply(A.FL.F):o==='R'?A.FR.W.clone().multiply(A.FR.F):o==='T'?A.TUB.G.matrixWorld:A[o].M;return A.scrP(new THREE.Vector3(x,y,z).applyMatrix4(m))},[o,x,y,z]),
   sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),haz=()=>ev(()=>{const P=__app.TUB.P,v=__app.TUB.H.q.visible;return P&&v?{t:P.end.t,k:P.end.k,dx:P.end.dx,gl:__app.TUB.tr.map(t=>t.u.uGl.value)}:null}),
   mira=f=>ev(f=>{const [t,d,a,e]=eval('__app.'+f);__app.view(a,e,d,t.x,t.y,t.z)},f);

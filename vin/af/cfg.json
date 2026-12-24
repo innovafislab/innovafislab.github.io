@@ -84,20 +84,20 @@
   ]
  },
  "amp-esp": {
-  "file": "app-amp-carga-especifica.html",
+  "file": "_amp-esp.html",
   "h4": "Carga específica del electrón",
   "name": "amp-carga-especifica",
   "lab": "ampliacion",
   "view": [
    0,
-   0.45,
-   0.95,
-   0,
-   0.05,
-   0
+   0.38,
+   1.52,
+   0.015,
+   0.155,
+   -0.06
   ],
-  "js": "window.__frz=true;",
-  "wait": 500,
+  "js": "window.__frz=true;__app.LAB().g=[1,1,1];__app.setL(1,1.1);__app.DA.ms=-1;__app.mide();",
+  "wait": 700,
   "crop": [
    60,
    250,

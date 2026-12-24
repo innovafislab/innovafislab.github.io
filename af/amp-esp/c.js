@@ -19,7 +19,7 @@ setInterval(()=>{if(!document.hidden)mide()},650);
 const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat})};
 /* ================= lo que suena ================= */
 // el zumbido de los transformadores: el de la fuente de las bobinas crece con la corriente que da
-SON.capa('rl',{osc:[[100,.60],[200,.34],[300,.18],[400,.08],[600,.03]],g:.017,p:()=>FL.cen()});SON.capa('rr',{osc:[[100,.52],[200,.38],[300,.13],[500,.05]],g:.011,p:()=>FR.cen()});
+SON.capa('rl',{osc:[[100,.60],[200,.34],[300,.18],[400,.08],[600,.03]],g:.022,p:()=>FL.cen()});SON.capa('rr',{osc:[[100,.52],[200,.38],[300,.13],[500,.05]],g:.015,p:()=>FR.cen()});
 function zumba(){const s=NOW;SON.pon('rl',S.L.on?.62+.48*Math.min(1,s.I/4.2):0,1,.05);SON.pon('rr',S.R.on?1:0,1,.05)}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
