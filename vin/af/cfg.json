@@ -1150,5 +1150,27 @@
    150,
    2764
   ]
+ },
+ "met-con": {
+  "file": "_met-con.html",
+  "h4": "Convección térmica",
+  "name": "met-conveccion",
+  "lab": "meteo",
+  "view": [
+   -0.16,
+   0.24,
+   1.34,
+   0.0,
+   0.262,
+   -0.02
+  ],
+  "js": "window.__frz=true;__app.setP(6);__app.avanza(7200);__app.S().t=2712;document.querySelector('#augBtn').click();for(let i=0;i<60;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
+  "wait": 2600,
+  "crop": [
+   90,
+   190,
+   2560
+  ],
+  "corner": "TL"
  }
 }
