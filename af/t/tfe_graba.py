@@ -5,7 +5,7 @@ Todas salen de colecciones de dominio público (CC0) y no están en el repositor
 af/oido/oido.py dice qué cree que suena (hace falta su modelo)."""
 import sys,subprocess,base64,json,numpy as np
 from scipy.signal import butter,sosfiltfilt
-SR=44100;H='/home/claude/w/';L=H+'oido/k/free-sfx-library/sounds/lavender-cc0-sounds/';W=H+'oido/k/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - ';T=L+'bb - Toolbox Rummaging (Sept 2021)/';M=L+'bb - Smol Mechanisms (May 2021)/';R=L+'100-CC0-wood-metal-SFX/';K=L+'kenney_impactsounds/Audio/'
+SR=44100;H='/home/claude/w/';L=H+'oido/k/free-sfx-library/sounds/lavender-cc0-sounds/';W=H+'oido/k/opengameart-sound-effect-11/68-workshop-sounds/workshop/workshop/workshop - ';T=L+'bb - Toolbox Rummaging (Sept 2021)/';M=L+'bb - Smol Mechanisms (May 2021)/';R=L+'100-CC0-wood-metal-SFX/';K=L+'kenney_impactsounds/Audio/';B=L+'bb - Keyboard Sounds (Mar 2021)/';C=L+'BB_Retail Therapy Sample Pack/'
 def lee(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 def bp(x,lo=0,hi=0,n=2):
     if lo:x=sosfiltfilt(butter(n,lo,'hp',fs=SR,output='sos'),x)
@@ -39,7 +39,15 @@ def manivela(Tv=.6,seed=5,gb=1.,gr=1.05,gc=.85):
         for fr,g in((.08,1.),(.57,.55)):
             c0,d,k=C[o[j%len(C)]];j+=1;z=trozo(P,c0,d);z=z*np.cos(np.linspace(0,np.pi/2,len(z)))**.7;z/=abs(z).max();i=int((v+fr+rg.normal(0,.012))*N)%n;e=min(len(z),n-i);y[i:i+e]+=gc*g*(.8+.4*rg.random())*.34*z[:e]
     f=int(.006*SR);y[:f]*=np.linspace(0,1,f);y[-f:]*=np.linspace(1,0,f);return y/abs(y).max()
-RECETAS={'tfe-mec':{
+# las que comparten varias prácticas: una tecla blanda, la muesca de una rueda y un golpe de nudillos en la mesa
+TECLA={'tecla':(lambda:suelto(B+'Keyboard - Key 1.wav',0,.085,150,9000),56),'muesca':(lambda:suelto(B+'Model D - Switch 7.wav',.094,.10,120,10000),56)}
+MESA={'mesa':(lambda:suma((suelto(T+'Big Thump.wav',.462,.50,45,2600,k=1.18),0),(suelto(T+'Good Thunk.wav',0,.26,60,3500,k=.95,g=.4),.003)),56)}
+RECETAS={'tfe-gases':{**TECLA,**MESA,
+ # el pulsador del circuito, al apretarlo y al soltarlo
+ 'pulsa':(lambda:suelto(B+'Button - Push 1.wav',.010,.110,90,10000),64),'suelta':(lambda:suelto(B+'Button - Push 1.wav',.118,.13,90,10000),56),
+ # el macho esmerilado de la llave, que gira en su vaso, y el vidrio de la botella, grande y con aire dentro
+ 'esmeril':(lambda:suelto(C+'Ceramic Bowl 6.wav',1.22,.50,260,10500,cola=.35),64),'vidrio':(lambda:suelto(L+'100-CC0-SFX/glass_04.ogg',.097,.50,150,9000,k=.62),64)},
+ 'tfe-mec':{
  'giro':(manivela,72),
  # el cilindro se desenrosca y se deja en la mesa; el de aluminio suena más claro
  'rosca':(lambda:suma((suelto(M+'Pipe Wrench 4.wav',.40,.22,300,9000,g=.7),0),(suelto(M+'Pipe Wrench 4.wav',.74,.24,300,9000,g=.8),.24)),64),

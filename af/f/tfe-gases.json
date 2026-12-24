@@ -15,7 +15,7 @@
  "ok": [
   [
    "sockL@.*|clavL@.*",
-   "cuerpo@a(118|119|129|158)(#.*)?",
+   "cuerpo@a(122|133|163)(#.*)?",
    "hembrillas, montadas en su caja o en su clavija"
   ],
   [
@@ -44,41 +44,46 @@
    "macho de la llave, en su vaso"
   ],
   [
-   "cuerpo@a69(#.*)?",
-   "rodV@.*|tornC@a71(#.*)?",
-   "el soporte del manómetro, en su varilla y con su tornillo"
+   "cuerpo@a70(#.*)?",
+   "rodV@.*|(tornC|cuerpo)@a72(#.*)?",
+   "el soporte del manómetro, en su varilla, con su tornillo y su pomo"
   ],
   [
-   "rodV@a66(#.*)?",
+   "rodV@a67(#.*)?",
    "tripodeL@.*",
    "varilla metida en el trípode"
   ],
   [
-   "(cuerpo|wetMesh|edgeBox)@a(72|74|75|78|79|81|82|83|84|86|87|94|100|101|102|103)(#.*)?",
-   "(cuerpo|wetMesh|edgeBox)@a(72|74|75|78|79|81|82|83|94|100|101|102|103)(#.*)?",
+   "(cuerpo|wetMesh|edgeBox)@a(73|75|76|79|80|82|83|84|85|87|88|95|101|102|103|104)(#.*)?",
+   "(cuerpo|wetMesh|edgeBox)@a(73|75|76|79|80|82|83|84|85|87|88|95|101|102|103|104)(#.*)?",
    "lo que va dentro del bloque de metacrilato del manómetro: conductos, aceite, regleta, nivel, tacos y tornillos"
   ],
   [
-   "cuerpo@a160(#.*)?",
+   "cuerpo@a170(#.*)?",
    "wetMesh@a54(#.*)?",
    "la manguera, calada en el brazo de la llave"
+  ],
+  [
+   "correa@.*",
+   "cronoA@.*",
+   "el cordón, metido por la anilla del cronómetro"
   ]
  ],
  "sujeto": [
   [
-   "cuerpo@a81",
+   "cuerpo@a82",
    "el nivel, embutido en el metacrilato"
   ],
   [
-   "cuerpo@a94",
+   "cuerpo@a95",
    "la regleta, embutida en el metacrilato"
   ],
   [
-   "cuerpo@a87",
+   "cuerpo@a88",
    "el tornillo de limpieza del tubo, roscado en el metacrilato"
   ],
   [
-   "cuerpo@a160",
+   "cuerpo@a170",
    "la manguera, calada en el brazo de la llave y en la boquilla del manómetro"
   ]
  ]
