@@ -20,6 +20,9 @@ void main(){vec3 d=normalize(vD);vec2 q=vec2(atan(d.x,-d.z)*.9549297+.5+uFz.x,as
  if(isOrthographic)c=vec3(.62);
  gl_FragColor=vec4(tonS(c*uFz.y),1.);}`;m.needsUpdate=true;
  const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;if(typeof invalidate==='function')invalidate()};im.src=FONDO;tablero(o);return u};
+/* ----- un cable que cae por detrás de la mesa ----- */
+// Los últimos puntos de su recorrido: va apoyado en el tablero, dobla el canto con un arco, pegado a él, y cuelga. x: por dónde pasa; z: el canto; r: radio del cable
+const porBorde=(x,z,r)=>{const R=.013,y=r+.0002,c=z+.0012,P=[[x,y,z+.060],[x,y,z+.028]];for(let i=0;i<5;i++){const a=i*Math.PI/8;P.push([x,y-R*(1-Math.cos(a)),c-R*Math.sin(a)])}for(const h of[.034,.090,.300,.640])P.push([x,-h,c-R-.0003]);return P};
 /* ----- el tablero ----- */
 // Laminado azul claro, satinado: hacia el fondo, mirado de refilón, coge el brillo de la sala. Tiene la junta entre dos planchas (o.jx: por dónde va) y sus cantos lejanos se desenfocan como todo lo que hay a esa distancia: una franja, la orilla, se dibuja aparte, después del fondo, para que se funda con él
 const tablero=o=>{let T=null;BANCO.traverse(q=>{if(q.isMesh&&q.material.userData.o&&q.material.userData.o.plane==='t')T=q});if(!T||T.userData.fis)return;T.userData.fis=1;const m=T.material,O=m.userData.o,f=v=>v.toFixed(4),jx=o.jx??(TBL.x1-.33),a=.055,X0=TBL.x0,X1=TBL.x1,Z0=TBL.z0,Z1=TBL.z1;

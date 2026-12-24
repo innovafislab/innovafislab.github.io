@@ -42,7 +42,7 @@ const A3=v=>[v.x,v.y,v.z],RCB=.0018,sal=(M_,m,l=0)=>{const q=mul(M_,m),p=V3(...C
  cableAt(B,[a.e(-.003),a.e(.006),a.e(.018),W(56,146,57),W(66,104,69),W(82,56,82),W(98,26,95),W(110,14.6,88),W(116,13.7,66),W(118,13.7,16),W(119,13.8,-42),W(121,14.4,-76),W(126,8.5,-97),W(136,RCB*1000,-126),W(160,RCB*1000,-182),W(206,RCB*1000,-219),W(256,RCB*1000,-230),...lin_(-231,0),W(862,RCB*1000,-230),b.e(.092),b.e(.024),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
  cableAt(B,[c.e(-.003),c.e(.006),c.e(.016),W(-33,118,-57),W(-37,62,-88),W(-24,18,-130),W(14,RCB*1000,-174),W(86,RCB*1000,-210),W(170,RCB*1000,-230),...lin_(-238,.5),W(884,RCB*1000,-239),d.e(.088),d.e(.022),d.e(.004),d.e(-.003)],M.red,RCB,{paso:.005});
  // el de la red, por detrás
- const m=mul(TMG.matrixWorld,CRN.red),z=SCN.tbl.z0,q=V3(0,0,.06).applyMatrix4(m);cableRed(B,m,[[q.x+.012,z+.040],[q.x+.020,z]]);B.done()}
+ const m=mul(TMG.matrixWorld,CRN.red),z=SCN.tbl.z0,q=(a,b)=>A3(V3(0,b,a).applyMatrix4(m)),x=q(.046,0)[0];cableRed(B,m);cableAt(B,[q(.038,0),q(.046,-.0006),[x+.006,.1400,-.500],[x+.012,.1110,-.552],[x+.018,.0680,-.602],[x+.024,.0290,-.645],[x+.029,.0080,-.684],[x+.033,.0034,-.714],...porBorde(x+.038,z,.0032)],M.cab,.0032);B.done()}
 // para los accesorios sueltos se dan aparte las clavijas del disparador
 {const B=new Body(DIS.g);clavA(B,mul(DIS.enc(1),MX(0,0,0,0,0,.12)),M.blu);clavA(B,mul(DIS.enc(-1),MX(0,0,0,0,0,.10)),M.red);B.done();DIS.C=B}
 /* Los tres de la puerta no cambian de longitud: van juntos por la mesa hacia la izquierda, dan media vuelta y vuelven al cronómetro. Al correr la puerta, la vuelta avanza la mitad */

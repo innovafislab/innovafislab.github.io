@@ -24,7 +24,7 @@ const YV=-.0770;PB.add(lathe([[0,.0838],[.0050,.0838],[.0050,.1840],[0,.1840]],.
 nuezP(PB,MX(RX,YV-NZB,RZ,0,-Math.PI/2),MQ.nav,{a:.9,b:.55});PB.done();
 /* ================= la alimentación: los dos hilos, el conector y el cable hasta el adaptador ================= */
 // Dos sitios para el adaptador: a la izquierda, y, en el móvil en vertical, a la derecha, por detrás del trípode. Solo se ve uno
-const ALI=new Alim(270),ADPS=[[MX(-.300,0,-.318,0,1.34),-1],[MX(.466,0,-.326,0,-1.22),1]].map(([m,s])=>{const B=new Body(SC),A=adapta(B,m),a=A.ac,d=A.acd,z=SCN.tbl.z0;B.g.userData.noFit=true;cableAt(B,[a,d,[d[0]+s*.034,.0031,d[2]-.004],[d[0]+s*.062,.0031,d[2]-.026],[d[0]+s*.070,.0031,z+.030],[d[0]+s*.068,.0010,z-.0020],[d[0]+s*.067,-.0150,z-.0125],[d[0]+s*.067,-.0700,z-.0140],[d[0]+s*.067,-.3000,z-.0145]],ME_N,.0029);B.done();return {B,A,s}});
+const ALI=new Alim(270),ADPS=[[MX(-.300,0,-.318,0,1.34),-1],[MX(.466,0,-.326,0,-1.22),1]].map(([m,s])=>{const B=new Body(SC),A=adapta(B,m),a=A.ac,d=A.acd,z=SCN.tbl.z0;B.g.userData.noFit=true;cableAt(B,[a,d,[d[0]+s*.034,.0031,d[2]-.004],[d[0]+s*.062,.0031,d[2]-.026],...porBorde(d[0]+s*.072,z,.0029)],ME_N,.0029);B.done();return {B,A,s}});
 let ADA_=ADPS[0];function coloca(t){ADA_=ADPS[t?1:0];ADPS.forEach(o=>{const v=o===ADA_;o.B.g.visible=v;o.B.g.position.y=v?0:-9;o.B.g.updateMatrixWorld(true)})}coloca(TALL);
 // El cable siempre mide lo mismo: lo que sobra está recogido en la mesa, en dos vueltas; al subir la puerta se estrechan. Sale por dentro y pasa por encima de ellas hacia el adaptador
 let RUTA=null;ALI.c.pon=()=>CabV.prototype.pon.call(ALI.c,RUTA,{recto:true});

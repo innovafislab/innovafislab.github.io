@@ -748,10 +748,10 @@
   "lab": "fisica",
   "view": [
    -0.26,
-   0.2,
-   0.86,
-   0.075,
-   0.235,
+   0.17,
+   0.62,
+   0.105,
+   0.175,
    0.02
   ],
   "js": "__app.setN(5);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
@@ -760,7 +760,8 @@
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "TR"
  },
  "met-cal": {
   "file": "app-met-calor-latente.html",

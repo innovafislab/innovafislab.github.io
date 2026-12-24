@@ -29,6 +29,6 @@ varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34
 // Tienen dos sitios: a la izquierda y, en el móvil en vertical, delante
 const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(new THREE.Matrix4(),[[-8,32],[-15,52],[-38,68],[-68,70],[-92,88],[-88,120],[-56,133],[-26,118],[-5,93],[9,64],[8,32]]);{const g=CRO.B.g;SC.remove(g);CRG.add(g)}
 /* ================= la alimentación de la puerta ================= */
-const zR=TBL.z0,ALI=aliP([{ad:MX(.600,0,-.235,0,-2.05),c:[.372,-.105],v:2.15,s:1,gi:.45,L:1.62,red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.800,.0031,-.420],[.770,.0031,-.640],[.735,.0031,zR+.060],[.733,.0010,zR-.002],[.732,-.0150,zR-.0125],[.732,-.0700,zR-.0140],[.732,-.3000,zR-.0145]]}}]);
+const zR=TBL.z0,ALI=aliP([{ad:MX(.600,0,-.235,0,-2.05),c:[.372,-.105],v:2.15,s:1,gi:.45,L:1.62,red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.800,.0031,-.420],[.770,.0031,-.640],...porBorde(.735,zR,.0029)]}}]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,CU2,WR,CAL,...ALI.todo);
