@@ -112,7 +112,7 @@ const PSM=mul(MX(PSX,.030,PSZ,0,PSR),MX(0,0,0,PST));
 const PSU=new Body(SC),KNB=[];{PSU.push(PSM);espaldaPH(PSU,PSW,PSH,PSD,.0600,.0500,['Fuente regulada','230 V ~  50/60 Hz','Fusible  T 1,6 A','150 VA'],'f');
  PSU.add(rbox(PSW,PSH,.0200,.0060,.016,3),M.las,MX(0,PSH/2,-.0100)).add(rbox(PSW-.004,PSH-.004,PSD-.02,.0050,.018),M.las,MX(0,PSH/2,-PSD/2-.010));
  PSU.add(rbox(PSW-.018,PSH-.022,.0030,.0010,.012),mat('#ebe9e1',.46,0,{grain:.00001,gs:.02,cloud:.2}),MX(0,PSH/2,.0002));
- for(let i=0;i<9;i++)PSU.add(rbox(PSW-.050,.0016,.0060,.0006,.05),M.pla,MX(0,PSH-.0024,-.045-i*.014));
+ rejilla(PSU,PSW-.050,9,.014,M.las,MX(0,PSH-.0019,-.101,-Math.PI/2));
  PSU.add(rbox(.010,.052,.110,.0030,.012),M.gry,MX(PSW/2+.0025,PSH*.56,-.095));for(let i=0;i<6;i++)PSU.add(rbox(.0022,.0030,.100,.0008,.05),M.gry,MX(PSW/2+.0080,PSH*.56-.0195+i*.0078,-.095));
  const S=(x,y,m)=>sockAt(PSU,MX(x,y,.0017),m);for(const x of[-.084,-.057])for(const y of[.0450,.0250])S(x,y,M.ano);S(.039,.0450,M.red);S(.039,.0235,M.blu);
  PSU.add(ring(.0042,.0064,0,.0030,.0006,30),M.nik,mul(MX(-.0676,.090,.0017),AZ)).add(lathe([[0,0],[.0044,0],[.0044,.0068],[.0036,.0078],[0,.0078]],.0006,28),M.ano,mul(MX(-.0676,.090,.0017),AZ)).add(cyl(.0032,0,.0022,.0010,18),mat('#c8362c',.25,0,{id:'led',frag:'totalEmissiveRadiance+=vec3(.9,.10,.04);'}),mul(MX(-.0676,.1145,.0017),AZ)).add(cyl(.0022,0,.0018,.0008,16),mat('#6a1a18',.25,0,{id:'ledA'}),mul(MX(.077,.1185,.0017),AZ));

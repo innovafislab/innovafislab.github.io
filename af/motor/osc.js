@@ -14,7 +14,7 @@ function osciloscopio(xo,zo,pant){const MO=mul(MX(xo,OSY,zo),MX(0,0,0,-OSI)),B=n
  SX=-.0855,SY=.0760,SW=.104,SH=.0832,PX0=-.0190,PX1=.1435,PY0=.0065,PY1=.1335,W2=OSW/2;
  B.push(MO);
  // caja de chapa, con rejillas arriba y a los lados
- B.add(rbox(OSW-.006,OSH-.006,OSD-.012,.0040,.018),mg,MX(0,OSH/2,-OSD/2-.006));for(let i=0;i<12;i++)B.add(rbox(.120,.0010,.0030,.0004,.05),M.blk2,MX(.040,OSH-.0032,-.110-i*.0085));for(const s of[-1,1])for(let i=0;i<9;i++)B.add(rbox(.0010,.0400,.0030,.0004,.05),M.blk2,MX(s*(W2-.0032),.066,-.150-i*.0085));
+ B.add(rbox(OSW-.006,OSH-.006,OSD-.012,.0040,.018),mg,MX(0,OSH/2,-OSD/2-.006));rejilla(B,.120,12,.0085,mg,MX(.040,OSH-.0029,-.1568,-Math.PI/2));for(const s of[-1,1])rejilla(B,.0400,9,.0085,mg,MX(s*(W2-.0029),.066,-.184,0,s*Math.PI/2,Math.PI/2));
  // frente: marco con dos huecos, el de la pantalla y el de los mandos
  {const s=rr(new THREE.Shape(),-W2,0,W2,OSH,.0070);s.holes.push(rr(new THREE.Path(),SX-SW/2-.0070,SY-SH/2-.0070,SX+SW/2+.0070,SY+SH/2+.0070,.0050),rr(new THREE.Path(),PX0,PY0,PX1,PY1,.0030));
   B.add(crease(new THREE.ExtrudeGeometry(s,{depth:.0240,bevelEnabled:true,bevelThickness:.0016,bevelSize:.0016,bevelOffset:-.0016,bevelSegments:3,curveSegments:6}).translate(0,0,-.0236),40),mb)}
