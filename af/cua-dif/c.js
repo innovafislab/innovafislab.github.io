@@ -50,9 +50,9 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n
 // el contorno de la base entra entero en el encuadre: la ventanita no pisa su borde
 {const P=[[-23.6,-115.7],[23.6,-115.7],[95,-78],[95,-17.6],[29,17],[-29,17],[-95,-17.6],[-95,-78]];P.forEach((a,i)=>{const b=P[(i+1)%8];for(let k=0;k<5;k++)for(const y of[8,33])DESK.extra.push(V3(mm(a[0]+(b[0]-a[0])*k/5),mm(y),-mm(a[1]+(b[1]-a[1])*k/5)).applyMatrix4(HOL.matrixWorld))})}
 const VW={S:[.06,.36],T:[-.70,.39],P:[.06,.33]};
-const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},hol:{dbl:cerT},cal:{tap(){if(!MED.on)MED.show()},dbl:false}};
+const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
 mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),finoR(n=>setKv(S.kv+n*.01),5,1.25,6),.0230,.0140,150);
-tag(FUE.B,'fue');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');
+tag(FUE.B,'fue');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
 // el tubo se toca en cualquier punto de la ampolla, vidrio incluido
 {const m=new THREE.Mesh(new THREE.SphereGeometry(TD.R,24,16),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'hol',noFit:true};TUG.add(m)}
 const HLG={};

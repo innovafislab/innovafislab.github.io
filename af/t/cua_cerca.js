@@ -1,4 +1,4 @@
-// node cua_cerca.js app [W H d] → shots/ce_<n>.png: la vista de cerca de cada aparato (la del doble clic), por delante y por detrás
+// node cerca.js app [W H d] → shots/ce_<n>.png: la vista de cerca de cada aparato (la del doble clic), por delante y por detrás
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');
 (async()=>{const a=process.argv[2],W=+(process.argv[3]||900),H=+(process.argv[4]||620),d=+(process.argv[5]||1.3),PRE=process.argv[6]||'';const pg='_'+a+'.html';
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking','--no-first-run']});

@@ -159,7 +159,8 @@ const _cs=new THREE.Vector3();
 // ppm: píxeles por metro. En la vista normal depende de lo lejos que está cada pieza; en los recuadros, de su escala
 function cuNivel(cam,q){const pr=R3.getPixelRatio(),or=cam.isOrthographicCamera,H=q?q.h:box.clientHeight,po=or?q.w*pr/(cam.right-cam.left):0,k=H*pr/(2*Math.tan(cam.fov*Math.PI/360)),vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
  for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const d=Math.max(.05,_cs.distanceTo(cam.position)-m.geometry.boundingSphere.radius*.6);p=k/d}const L=m.userData.lod,a=m.userData.niv;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<(i>a?1.35:1.55))n=i;m.userData.niv=n;m.geometry.setDrawRange(L[n][0],L[n][1])}}
-drawView=(f=>function(cam,q,...a){CUM.luzMesa();cuNivel(cam,q);return f(cam,q,...a)})(drawView);
+// la primera imagen completa: se quita el aviso de que se está preparando
+drawView=(f=>function(cam,q,...a){CUM.luzMesa();cuNivel(cam,q);f(cam,q,...a);if(!CUM.ya&&(BAKE.done||!HQ)){CUM.ya=true;requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('lista')))}})(drawView);
 // la mesa se rehace con las divisiones justas: el canto de goma y el mueble de debajo
 for(const b of BODIES.slice())if(b.g.parent===BANCO){const K=b.g.children.filter(q=>q.isMesh).map(q=>q.material),t=SCN.edge?SCN.edge.t:.030,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,st=SCN.edge?.075:.034,gm=K.find(m=>m.userData.o.id==='canto'),mb=K.find(m=>m.userData.o.id==='mueble');if(!gm||!mb)continue;
  // canto de la misma madera, algo más oscuro, con las capas del tablero

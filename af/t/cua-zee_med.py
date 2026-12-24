@@ -8,7 +8,7 @@ CEN={}
 def anillos(c):
     a=np.asarray(Image.open('/tmp/zee/%s.png'%c['n']).convert('RGB')).astype(float);g=c['g'];h,w,_=a.shape;px=w/g['sx'];L=a.sum(2);x0,y0=w/2-g['cx']*px,h/2+g['cy']*px
     # solo cuenta la imagen de la cámara, sin el marco
-    def nit(q):p=perfil(L,q,px,8.);return ((p[1:]-p[:-1])**2).sum()
+    def nit(q):p=perfil(L,q,px,8.)[40:];return ((p[1:]-p[:-1])**2).sum() # sin lo de más adentro, donde hay casillas sin ningún punto
     if c['v'] in CEN:best=(w/2+(CEN[c['v']][0]-g['cx'])*px,h/2-(CEN[c['v']][1]-g['cy'])*px);paso=.04*px
     else:
         # primero, a ojo, por toda la zona del centro; después, afinando

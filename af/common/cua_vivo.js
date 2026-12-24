@@ -10,4 +10,17 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
 zoomTo=(f=>function(key,tg,d,a,e){const as=box.clientWidth/Math.max(1,box.clientHeight),F=1.25/as,g=KEYS[key]&&KEYS[key].dbl;
  if(F>1&&g){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
   for(const m of PICK){const k=m.userData.k;if(!k||!KEYS[k]||KEYS[k].dbl!==g||m.userData.pick||!ve(m))continue;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){c.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/t+c.dot(n))}}
-  d=Math.min(d*F,D)}return f(key,tg,d,a,e)})(zoomTo);
+  d=Math.min(d*F,D)}
+ // otra pieza del mismo aparato (un mando suyo) o su botón del panel: llevarían a la vista en la que ya se está, así que es el segundo doble clic y se vuelve a la de antes
+ if(zb&&key!==zb.key&&zb.tg.distanceTo(tg)<.01&&Math.abs(zb.d-d)<.15*d)key=zb.key;return f(key,tg,d,a,e)})(zoomTo);
+/* ================= tocar: solo lo que se ve ================= */
+// Lo primero que toca el rayo: ni piezas guardadas (visible=false, ellas o su grupo) ni lo que queda detrás del tablero (misma idea que toca, en af/motor/core.js)
+pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const p=ray.ray.origin,d=ray.ray.direction;for(const h of ray.intersectObjects(PICK,false)){let o=h.object;while(o&&o.visible)o=o.parent;if(o)continue;if(h.point.y<-.003&&p.y>0){const t=-p.y/d.y,x=p.x+d.x*t,z=p.z+d.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)return null}return h}return null};
+/* ================= un toque y dos ================= */
+// En una pieza que además se ve de cerca con doble clic, lo que hace un toque (abrir una ventana, llevar el mando al número que se toca) espera un momento, por si es el primero de los dos: unToque(f). Un doble clic solo acerca la vista; si el segundo toque llega tarde, lo que cambió el primero se deshace. Con el dedo, el navegador da por doble clic dos toques seguidos en sitios distintos: si lo son, cada uno hace lo suyo
+const TOQ={t:0,f:null,c:null,L:[],ya(){clearTimeout(TOQ.t);TOQ.t=0;const a=JSON.parse(JSON.stringify(S)),c={},w=WIN;TOQ.f();for(const k in a)if(JSON.stringify(a[k])!==JSON.stringify(S[k]))c[k]=a[k];TOQ.c={c,w:!w&&WIN,t:performance.now()}}};
+function unToque(f){clearTimeout(TOQ.t);TOQ.f=f;TOQ.t=setTimeout(TOQ.ya,280)}
+// si entretanto se toca otra cosa o se gira la rueda, no se espera más
+addEventListener('pointerdown',e=>{const u=TOQ.L[TOQ.L.length-1];if(TOQ.t&&!(u&&Math.hypot(e.clientX-u[0],e.clientY-u[1])<=u[2]))TOQ.ya()},true);addEventListener('wheel',()=>{if(TOQ.t)TOQ.ya()},{capture:true,passive:true});
+box.addEventListener('pointerup',e=>{TOQ.L.push([e.clientX,e.clientY,e.pointerType==='touch'?22:9]);if(TOQ.L.length>2)TOQ.L.shift()},true);
+box.addEventListener('dblclick',e=>{const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||performance.now()-q.t>600)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);

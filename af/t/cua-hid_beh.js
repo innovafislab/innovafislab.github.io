@@ -6,7 +6,7 @@ require('./base.js')({p:'_cua-hid.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  await sl(1,150.5);await sl(2,500);d=await sim(.2);ok('deslizadores de los cursores',Math.abs(d.c[0]-150.5)<1e-6&&Math.abs(d.c[1]-500)<1e-6,d.c);await p.locator('.mst').nth(3).click();await w(150);ok('el signo + corre el cursor un poco',(await S()).c[0]>150.5&&(await S()).c[0]<=153,(await S()).c[0]);
  // cambio de tubo desde la pestaña: baja la tensión, se cambia y vuelve a subir
  await p.locator('button',{hasText:'hidrógeno'}).first().click();d=await sim(.12);const a1=[d.cam,+d.kv.toFixed(2),d.t];ok('al cambiar de tubo, primero baja la tensión',d.cam===1&&d.kv<5&&d.t==='10',a1);d=await sim(.4);ok('luego se cambia, sin tensión',d.kv<.06&&d.t==='01'&&!d.L,[d.kv,d.t]);d=await sim(1.6);ok('y vuelve a subir',d.kv===5&&d.cam===0&&d.i===1&&d.m==='10',d);
- await ev(()=>__app.refit());await w(400);await p.mouse.click(...await P(.232,.012,.158));await w(200);d=await sim(2.5);ok('tocar el tubo de la mesa también los cambia',(await S()).k===0&&d.t==='10'&&d.kv===5,d);
+ await ev(()=>__app.refit());await w(400);await p.mouse.click(...await P(.232,.012,.158));await w(500);d=await sim(2.5);ok('tocar el tubo de la mesa también los cambia',(await S()).k===0&&d.t==='10'&&d.kv===5,d);
  // arrastrar los cursores por la regla
  await ev(()=>__app.refit());await w(400);for(const [i,a] of[[0,220],[1,440]]){const u=await pie(i),v=await P(await X(a)+(i?-.018:.018),YR-.008,ZS+.002);await drag(u,v,12);s=await S();ok('arrastrar el cursor '+(i?'derecho':'izquierdo'),Math.abs(s.c[i]-a)<4,s.c[i]);ok('de medio en medio milímetro',Number.isInteger(s.c[i]*2),s.c[i])}
  await rueda('un cursor',await pie(0),'c');
@@ -14,7 +14,7 @@ require('./base.js')({p:'_cua-hid.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  await ev(()=>{const g=__app.FAT.k.g.getWorldPosition(new THREE.Vector3());__app.view(__app.FAT.g.rotation.y,.1,.35,g.x,g.y,g.z)});await w(300);{const c=await ev(()=>{const g=__app.FAT.k.g.getWorldPosition(new THREE.Vector3());return [g.x,g.y,g.z]}),q=await P(...c);
   const pt=async(a,r)=>ev(([a,r])=>{const k=__app.FAT.k.g.parent;k.updateWorldMatrix(true,false);const v=new THREE.Vector3(r*Math.sin(a),r*Math.cos(a),.012).applyMatrix4(k.matrixWorld);return __app.scrP(v)},[a,r]);const v0=(await S()).kv;await p.mouse.move(...await pt(0,.014));await p.mouse.down();for(let i=1;i<=10;i++)await p.mouse.move(...await pt(.9*i/10,.014));await p.mouse.up();await w(150);const v1=(await S()).kv;ok('arrastrar el mando sube la tensión',v1>v0+.8,[v0,v1]);
   await p.mouse.move(...q);await p.mouse.wheel(0,100);await w(300);const v2=(await S()).kv;ok('la rueda del ratón también lo gira',Math.abs(v2-v1)>.25&&Math.abs(v2-v1)<1.2,[v1,v2]);
-  await p.mouse.click(...await pt(((-150+30*3))*Math.PI/180,.0245));await w(200);await sim(.4);ok('tocar un punto de la escala lleva allí el mando',Math.abs((await S()).kv-3)<.35,(await S()).kv);await sl(0,5);await sim(.6)}
+  await p.mouse.click(...await pt(((-150+30*3))*Math.PI/180,.0245));await w(500);await sim(.4);ok('tocar un punto de la escala lleva allí el mando',Math.abs((await S()).kv-3)<.35,(await S()).kv);await sl(0,5);await sim(.6)}
  // la luz del laboratorio
  await gb('Apagar la luz').click();d=await sim(1);ok('apagar la luz',(await S()).lz===0&&d.r<.2&&await gb('Encender la luz').isVisible(),d.r);await gb('Encender la luz').click();d=await sim(1);ok('encenderla',(await S()).lz===1&&d.r>.99,d.r);
  // vistas de cerca: doble clic y vuelta
@@ -27,7 +27,7 @@ require('./base.js')({p:'_cua-hid.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
   for(const i of[0,1]){const e=await p.locator('.pw .t'+i).boundingBox();await p.mouse.move(e.x+e.width*.5,e.y+e.height*.5);for(let k=0;k<5;k++)await p.mouse.wheel(0,-100);await w(150);ok('la regla '+(i?'derecha':'izquierda')+' también se amplía',await p.locator('.pw .t'+i).evaluate(q=>q._z>1.5));await p.mouse.dblclick(e.x+e.width*.5,e.y+e.height*.5)}
   await sl(1,120);await w(200);ok('los cursores se mueven con la ventana abierta',(await S()).c[0]===120)}
  await p.locator('header a, header button, .bk').first().click();await w(400);ok('la flecha vuelve primero al montaje',await ev(()=>!!window.__app&&!__app.WIN()));
- await ev(()=>__app.refit());await w(300);await p.mouse.click(...await P(.05,.335,.238));await w(400);ok('tocar la red abre lo que se ve por ella',await ev(()=>__app.WIN()===__app.MED));await ev(()=>__app.MED.hide());
+ await ev(()=>__app.refit());await w(300);await p.mouse.click(...await P(.05,.335,.238));await w(500);ok('tocar la red abre lo que se ve por ella',await ev(()=>__app.WIN()===__app.MED));await ev(()=>__app.MED.hide());
  await ev(()=>__app.refit());await w(300);await p.mouse.click(...await P(.12,0,.05));await w(120);ok('golpe en la mesa',await ev(()=>__app.GOL.t<2),await ev(()=>__app.GOL.t));await sim(3);
  // sesión, vista añadida y reinicio
  await p.locator('button',{hasText:'hidrógeno'}).first().click();await sim(3);await gb('Apagar la luz').click();await sim(1);const g=await S(),L=await ev(()=>__app.LAB());await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();d=await sim(.1);ok('sesión',s.k===1&&s.lz===0&&s.kv===g.kv&&s.c.join()===g.c.join()&&d.t==='01'&&(await ev(()=>__app.LAB())).xt===L.xt&&d.i===1,s);

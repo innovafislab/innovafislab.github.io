@@ -9,9 +9,9 @@ require('./base.js')({p:'_cua-int.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  // arrastrar la pantalla, a lo largo de la cinta
  await sl(0,1000);await ev(()=>__app.refit());await w(400);{const a=await P(-.48+1.0,.16,-.12),b=await P(-.48+1.35,.16,-.12);await drag(a,b,12);s=await S();ok('arrastrar la pantalla',s.a>1250&&s.a<1450,s.a);ok('de medio en medio milímetro',Number.isInteger(s.a*2),s.a)}
  // tocar una placa de la mesa la monta
- await ev(()=>__app.refit());await w(400);await p.mouse.click(...await P(-.560,.002,.192));await w(200);d=await sim(1);ok('tocar la placa de la abertura',(await S()).p===1&&d.v==='0100',d.v);await p.mouse.click(...await P(-.632,.003,.186));await w(200);d=await sim(1);ok('tocar la de las rendijas',(await S()).p===0&&d.v==='1000',d.v);
+ await ev(()=>__app.refit());await w(400);await p.mouse.click(...await P(-.560,.002,.192));await w(500);d=await sim(1);ok('tocar la placa de la abertura',(await S()).p===1&&d.v==='0100',d.v);await p.mouse.click(...await P(-.632,.003,.186));await w(500);d=await sim(1);ok('tocar la de las rendijas',(await S()).p===0&&d.v==='1000',d.v);
  // la llave del láser
- await ev(()=>__app.view(-2.0,.25,.30,-1.03,.27,0));await w(300);{const k=await P(-.920-.1078-.030,.280,0);await p.mouse.click(...k);await w(200);d=await sim(.3);ok('la llave apaga el láser',(await S()).on===0&&d.I===0,d.I);await p.mouse.click(...await P(-.920-.1078-.030,.280,0));await w(200);d=await sim(.5);const i0=d.I;d=await sim(2);ok('y lo enciende, con su retardo',i0===0&&d.I===1&&(await S()).on===1,[i0,d.I])}
+ await ev(()=>__app.view(-2.0,.25,.30,-1.03,.27,0));await w(300);{const k=await P(-.920-.1078-.030,.280,0);await p.mouse.click(...k);await w(500);d=await sim(.3);ok('la llave apaga el láser',(await S()).on===0&&d.I===0,d.I);await p.mouse.click(...await P(-.920-.1078-.030,.280,0));await w(200);d=await sim(.5);const i0=d.I;d=await sim(2);ok('y lo enciende, con su retardo',i0===0&&d.I===1&&(await S()).on===1,[i0,d.I])}
  // la luz del laboratorio
  await gb('Apagar la luz').click();d=await sim(1);ok('apagar la luz',(await S()).lz===0&&d.r<.2&&await gb('Encender la luz').isVisible(),d.r);await gb('Encender la luz').click();d=await sim(1);ok('encenderla',(await S()).lz===1&&d.r>.99,d.r);
  // vistas de cerca: doble clic y vuelta

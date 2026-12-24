@@ -5,4 +5,10 @@
 .pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto}
 /* ventanitas de lectura: abajo en fila, o a la izquierda o a la derecha en columna */
 .pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}
-@media (min-width:821px) and (min-height:521px){.mctl.bi{left:10px;right:auto}}</style>
+@media (min-width:821px) and (min-height:521px){.mctl.bi{left:10px;right:auto}}
+/* nada de la escena ni de sus cuadros se selecciona como texto, tampoco con un doble clic */
+.left{user-select:none;-webkit-user-select:none}.left input:not([type=range]){user-select:text;-webkit-user-select:text}
+/* la primera vez, la imagen tarda unos segundos en estar lista: mientras, se dice (como en af/motor) */
+.sim3:not(.lista)::before{content:'Preparando el montaje…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%;font:600 15px/1.4 Inter,system-ui,sans-serif;color:var(--slate);opacity:0;animation:espera .9s ease-in-out .5s infinite alternate;pointer-events:none}@keyframes espera{from{opacity:.25}to{opacity:.9}}
+.sim3:has(>[role=alert])::before{content:none!important}
+html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}</style>
