@@ -94,7 +94,7 @@ const mrFin=()=>mul(BOB.W,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(1,0,0),V3(
 function ponRegla(){const t=MR.t,[x,z,a]=LAY[LK].reg;if(t<=0){REG.sit(x,z,a);return}const F=mrFin();mul(MX(x,0,z,0,a)).decompose(mrA,mrQ,mrS);F.decompose(mrB,mrR,mrS);
  // se levanta hacia delante, da la vuelta por delante de la bobina y llega a ella de lado, sin rozar nada
  const c=RGL.L/2,ca=mrA.clone().add(V3(c,0,0).applyQuaternion(mrQ)),cb=mrB.clone().add(V3(c,0,0).applyQuaternion(mrR)),k=sst(0,1,t),P=new THREE.CatmullRomCurve3([ca,V3(ca.x*.55+cb.x*.45+.05,CMG.y+.12,Math.max(ca.z,cb.z+.30)+(LK==='S'?.26:.02)),V3(cb.x+.13,CMG.y+.09,cb.z+.34),cb],false,'catmullrom',.5).getPoint(k),q=mrQ.clone().slerp(mrR,sst(.14,.62,k));
- P.sub(V3(c,0,0).applyQuaternion(q));mrM.compose(P,q,mrS.set(1,1,1)).decompose(REG.g.position,REG.g.quaternion,REG.g.scale);REG.g.updateMatrixWorld(true);REG.W.copy(REG.g.matrixWorld)}
+ P.sub(V3(c,0,0).applyQuaternion(q));mrM.compose(P,q,mrS.set(1,1,1)).decompose(REG.g.position,REG.g.quaternion,REG.g.scale);REG.g.updateMatrixWorld(true);REG.W.copy(REG.g.matrixWorld);SOM.sucio=true}
 function mueveRegla(dt){const f=MR.on?1:0;if(MR.t===f)return false;MR.t=f?Math.min(1,MR.t+dt/1.25):Math.max(0,MR.t-dt/1.15);ponRegla();if(MR.t===f)SON.madera(f?BOB.cen():REG.pto(.25),f?.30:.42,f?1.5:1);return true}
 const mrVista=()=>{const t=Math.tan(CAM.fov*DEG/2),n=rumbo(BOB.W,1,0,0);return [hacia(BOB.W,.02,CMG.y-.030,-.045),Math.max(.300/t,.310/(t*CAM.aspect))+.06,Math.atan2(n.x,n.z)+.22,.30]};
 function mide2R(v){v=!!v;if(v===MR.on)return;MR.on=v;MR.G.visible=v;document.body.classList.toggle('r2',v);MK.ver(!v);MRB.classList.toggle('on',v);if(v){MR.prev={az,el,dist,tg:TG.clone(),touched,zb};zb=null;flyTo(...mrVista())}else{const p=MR.prev;zb=p.zb;flyTo(p.tg,p.dist,p.az,p.el);touched=p.touched}SON.apoya(REG.pto(.25),.25);mcSync();invalidate()}
@@ -112,8 +112,7 @@ mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1},()=>TES.vista());mandoK('teZ
 polK(AMM,setDial,enciende);
 const HLG={fa:[FU.A.B],ce:[TES.Z.B],so:[SNO.B]};
 /* ================= lecturas ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Las pantallas del teslámetro y del amperímetro, de cerca',{cls:'lect fix lcds'});
-PIN.el.append(fig('Campo <i>B</i>',TES.L.dom()),fig('Intensidad <i>I</i>',AMM.L.dom()));ventanitas(PIN,{port:['vfi','viz','vsi'],movil:['vfi'],tumb:['vfi','viz','vsi']});
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
 // los dos extremos del diámetro, de cerca, mientras se mide con la regla
 const rz=t=>{const e=document.createElement('div');e.className='rz';e.setAttribute('role','img');e.setAttribute('aria-label',t);return e},RZ=[rz('La marca del centro del devanado de un lado, junto al cero de la regla'),rz('La marca del centro del devanado del otro lado, sobre la regla')],BGR=new THREE.Color(0xdfe3e4),
  PRE=mkPin('pinR','','',{cls:'lect fix',draw(br){const M=BOB.W,a=MK.G.visible,b=CBO.G.visible,l=uL.uRoom.value;MK.ver(false);CBO.G.visible=false;uL.uRoom.value=l*1.45;RZ.forEach((e,i)=>drawOrtho(rectIn(e,br,2),hacia(M,.018,CMG.y-.004,i?-CMG.R:CMG.R),rumbo(M,-1,0,0),rumbo(M,0,1,0),.050,{near:.03,far:.05,bg:BGR}));MK.ver(a);CBO.G.visible=b;uL.uRoom.value=l}});

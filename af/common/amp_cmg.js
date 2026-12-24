@@ -59,7 +59,7 @@ CLC.h=[M.gry,mat('#6d757a',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03,id:'cm
    La escala de z va delante, a re centímetros del eje, para que el zócalo de la bobina no la tape
    P: puntos fuera del eje que pide la ficha, [z, ρ] en cm; rs: cada cuántos centímetros se numera ρ */
 const RJ={z:20,r:24,re:9.4,m0:6.0,m1:1.3,mt:1.3,mb:14.6};
-function rejilla(P,rs){const {z:Z,r:R,re,m0,m1,mt,mb}=RJ,K=COARSE?48:64,W=Z+m0+m1,H=R+mt+mb,U=z=>(Z+m0-z)*K,V=r=>(R-r+mt)*K,INK='#1c242c',f=c=>{c.clearRect(0,0,W*K,H*K);c.strokeStyle=c.fillStyle=INK;c.lineCap='round';const k=K/64;
+function rejaM(P,rs){const {z:Z,r:R,re,m0,m1,mt,mb}=RJ,K=COARSE?48:64,W=Z+m0+m1,H=R+mt+mb,U=z=>(Z+m0-z)*K,V=r=>(R-r+mt)*K,INK='#1c242c',f=c=>{c.clearRect(0,0,W*K,H*K);c.strokeStyle=c.fillStyle=INK;c.lineCap='round';const k=K/64;
   // el trazo del lápiz no es igual de fuerte en toda la línea
   const li=(x0,y0,x1,y1,w,a)=>{const n=26;for(let i=0;i<n;i++){const t=i/n,u=(i+1.15)/n,h=Math.sin(x0*7.13+y0*3.71+i*2.3)*.5+Math.sin(x0*1.9+y0*5.3+i*.71)*.5;c.globalAlpha=a*(.90+.10*h);c.lineWidth=w*k*(1+.10*h);c.beginPath();c.moveTo(x0+(x1-x0)*t,y0+(y1-y0)*t);c.lineTo(x0+(x1-x0)*Math.min(1,u),y0+(y1-y0)*Math.min(1,u));c.stroke()}};
   for(let z=0;z<=Z;z++)li(U(z),V(0),U(z),V(R),z%5?1.7:3.4,z%5?.40:.80);for(let r=0;r<=R;r++)li(U(Z),V(r),U(0),V(r),r===0?5.2:r%5?1.7:3.4,r===0?.95:r%5?.40:.80);

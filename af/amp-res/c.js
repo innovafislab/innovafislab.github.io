@@ -41,8 +41,6 @@ const KEYS={pil:{dbl:()=>[hacia(PIL[S.bat].W,0,.045,0),.30,PIL[S.bat].g.rotation
 POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));RHO.forEach((o,i)=>reoK(o,()=>S.u[i],u=>setU(i,u)));for(const p of PIL)tag(p.B,'pil');
 const HLG={ra:[RA.C],rb:[RB.C]};
 /* ================= lecturas ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});
-PIN.el.append(fig('Voltímetro',VM.L.dom()),fig('Amperímetro',AM.L.dom()));ventanitas(PIN,{movil:['vfi']});
 /* ================= panel ================= */
 {const n=document.createElement('div');n.className='tabs';n.id='ptabs';n.setAttribute('role','tablist');[['Pila de petaca','Petaca',' (4,5 V)'],['Pila de 9 V','Pila 9 V','']].forEach(([a,b,c],i)=>{const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.innerHTML='<span class="tl">'+a+'</span><span class="tc">'+b+'</span>'+(c?'<span class="pr">'+c+'</span>':'');q.onclick=()=>setBat(i);n.appendChild(q);MC.push(()=>{const on=S.bat===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);MC.push(()=>{const k=String(S.bat+1);if(document.body.dataset.part!==k)document.body.dataset.part=k})}
 mcSl(()=>({l:()=>'<span class="lg">Reóstato </span>100 Ω',n:'Cursor del reóstato de 100 Ω',a:0,b:1,s:.002,f:.005,g:()=>S.u[0],w:v=>setU(0,v),hl:'ra'}));

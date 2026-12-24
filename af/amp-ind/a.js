@@ -4,7 +4,7 @@
 // Las siete bobinas de inducción, en el orden de siempre: espiras, diámetro y longitud del devanado, grueso del hilo y corriente máxima
 SOL.splice(0,7,{n:300,d:.041,l:.160,w:.00050,i:'1,2 A'},{n:200,d:.041,l:.105,w:.00050,i:'1,2 A'},{n:100,d:.041,l:.053,w:.00050,i:'1,2 A'},{n:300,d:.033,l:.160,w:.00050,i:'1,2 A'},{n:300,d:.026,l:.160,w:.00050,i:'1,2 A'},{n:150,d:.026,l:.160,w:.00100,i:'4 A'},{n:75,d:.026,l:.160,w:.00100,i:'4 A'});
 const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-58],COM:['b',-40]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-50],m:['b',-24]}}),PRI=primaria('pri',{cl:{i:['r',-40],d:['b',215]}});
-const AMM=polimetro({k:'amm',mod:'az',pos:'ACA200m',cl:{mA:['r',-112],COM:['r',-62]}}),VOL=polimetro({k:'vol',mod:'az',pos:'ACV2',cl:{V:['y',-122],COM:['k',-136]}});
+const AMM=polimetro({k:'amm',col:'am',pos:'ACA200m',cl:{mA:['r',-112],COM:['r',-62]}}),VOL=polimetro({k:'vol',col:'az',pos:'ACV2',cl:{V:['y',-122],COM:['k',-136]}});
 const SEC=SOL.map((_,i)=>solenoide('so'+i,i));
 // las clavijas del polímetro de sobremesa, enchufadas en la espalda de las del circuito
 {const B=new Cuerpo(GEN.g);GEN.cl.s2=clav(B,GEN.cl.s.m,'r',-96);GEN.cl.m2=clav(B,GEN.cl.m.m,'b',-84);GEN.B2=B;B.done()}

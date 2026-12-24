@@ -7,7 +7,7 @@ const CMP=campimetro(BNC,XI+EM.hx,{cl:{pp:['y',-125],pn:['k',-125],op:['r',-55],
 const cM=portaplaca(MG,MB,0,1,'r',90,{nz:BOM.na,a:[.55,.30],atras:1,fi:1.15,mt:ALU(-BO.da,'balm')});MB.done();BNC.B.done();
 // fuente: la primera salida alimenta el medidor de campo; la tercera da la tensión entre las placas
 const FTE=fuente3({k:'fa',cl:{p1:['y',-150],n1:['k',-120],p3:['r',-150],n3:['b',-120]}});
-const DV=polimetro({k:'dv',mod:'az',pos:'DCV200',cl:{V:['r',-52],COM:['b',-100]}}),DE=polimetro({k:'de',mod:'na',pos:'DCV20',cl:{V:['r',-60],COM:['b',-30]}});
+const DV=polimetro({k:'dv',col:'az',pos:'DCV200',cl:{V:['r',-52],COM:['b',-100]}}),DE=polimetro({k:'de',col:'ve',pos:'DCV20',cl:{V:['r',-60],COM:['b',-30]}});
 // resistencia de 10 MΩ, en la espalda de la clavija del borne V; encima, la clavija del cable que va a la placa
 const RB=new Cuerpo(DV.g),cR=clav(RB,resisT(RB,mul(DV.cl.V.m,MX(0,0,.0001))),'r',-15);
 // y en la del borne COM, la clavija que pone a tierra el medidor de campo y, con él, la placa fija

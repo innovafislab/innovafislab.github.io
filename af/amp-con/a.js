@@ -18,5 +18,6 @@ const RGG=new THREE.Group(),RGL=regla(RGG,300,28,{H:5.4,big:1.1,col:'#ecd9a2'});
 const CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,BO.dz);const CEL=campoPlacas(CEG,{L:SL}),QP=cargas(CEG,reparto(130,SL*.94,.0004,0,0),1,.0085,[1,0,0]),QN=cargas(BNC.g,reparto(130,SL*.94,XI-.0004,BO.yc,BO.dz),-1,.0085,[-1,0,0]);
 /* ================= rótulo en la mesa ================= */
 const RT=mesaT(0,0,0,'CAPACIDAD','C_m, en nanofaradios');
+SOM.grupo(RGG);SOM.grupo(CAL,.0026);
 /* ================= lo que se mueve ================= */
 mueven(MG,...PLA.map(p=>p.g),MM.gp);

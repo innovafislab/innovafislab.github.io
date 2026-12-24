@@ -71,8 +71,8 @@ POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));
 const HLG={mov:[MB],v3:[FTE.V[2].B],fz:[CMP.Z.B]};
 /* ================= lecturas: la regla, con el ojo en el plano de la placa móvil, y las dos pantallas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La regla del banco bajo la placa móvil: su cara interior marca la separación');
-const TR=62*DEG,PIN=mkPin('pinL','','La regla y las pantallas de los polímetros, de cerca',{cls:'lect fix lcds',draw(br){const v=CEL.q.visible,a=QP.q.visible,b=QN.q.visible;HG.visible=CEL.q.visible=QP.q.visible=QN.q.visible=false;const c=hacia(BNC.W,XI-S.d+.0040,BO.e+.0006,BO.zr-.0062),d=rumbo(BNC.W,0,-Math.sin(TR),-Math.cos(TR)),u=rumbo(BNC.W,0,Math.cos(TR),-Math.sin(TR));drawOrtho(rectIn(RZ,br,2),c,d,u,.0400,{near:.18,far:.03,e:['x',hacia(BNC.W,XI,0,0)]});HG.visible=true;CEL.q.visible=v;QP.q.visible=a;QN.q.visible=b}});
-PIN.el.append(fig('Separación <i>d</i>',RZ),fig('Tensión Δ<i>V</i>',DV.L.dom()),fig('Salida <i>E</i>',DE.L.dom()));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
+const TR=62*DEG,PIN=mkPin('pinL','','La regla, de cerca',{cls:'lect fix lcds',draw(br){const v=CEL.q.visible,a=QP.q.visible,b=QN.q.visible;HG.visible=CEL.q.visible=QP.q.visible=QN.q.visible=false;const c=hacia(BNC.W,XI-S.d+.0040,BO.e+.0006,BO.zr-.0062),d=rumbo(BNC.W,0,-Math.sin(TR),-Math.cos(TR)),u=rumbo(BNC.W,0,Math.cos(TR),-Math.sin(TR));drawOrtho(rectIn(RZ,br,2),c,d,u,.0400,{near:.18,far:.03,e:['x',hacia(BNC.W,XI,0,0)]});HG.visible=true;CEL.q.visible=v;QP.q.visible=a;QN.q.visible=b}});
+PIN.el.append(fig('Separación <i>d</i>',RZ));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= panel ================= */
 partes([['I','tensión'],['II','separación']],()=>S.p,i=>{if(S.p===i)return;S.p=i;SON.tic();sig()});
 mcSl(()=>({l:()=>'<span class="lg">Tensión </span>Δ<i>V</i>',n:'Tensión entre las placas',a:0,b:300,s:.5,f:.5,g:()=>S.u[2],w:v=>setU(2,v),hl:'v3'}));

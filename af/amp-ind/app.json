@@ -4,8 +4,7 @@
  "lab": "ampliacion",
  "labn": "Ampliación de Física",
  "motor": 2,
- "mods": [
-  "phy.js",
+ "mods": ["amp_luz.js", "amp_som.js", "phy.js",
   "amp_ven.js",
   "amp_son.js",
   "amp_rue.js",

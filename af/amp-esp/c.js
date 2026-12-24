@@ -72,8 +72,8 @@ POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));
 const HLG={la:[FL.A.B],r3:[FR.V[2].B]};
 /* ================= lecturas: el haz visto de frente, a oscuras, y las dos pantallas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El haz de electrones y los cuatro travesaños de la escalerilla, vistos de frente');
-const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente y las pantallas de los polímetros, de cerca',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;drawOrtho(rectIn(RZ,br,2),hacia(M,.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;for(const q of TUB.A)q.visible=true}});
-PIN.el.append(fig('Haz y travesaños',RZ),fig('Intensidad <i>I</i>',DA.L.dom()),fig('Tensión <i>V</i>',DV.L.dom()));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
+const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;drawOrtho(rectIn(RZ,br,2),hacia(M,.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;for(const q of TUB.A)q.visible=true}});
+PIN.el.append(fig('Haz y travesaños',RZ));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'<i>I</i><span class="lg"> bobinas</span>',n:'Intensidad de las bobinas',a:0,b:5,s:.01,f:.01,g:()=>S.L.u[1],w:v=>setL(1,v),hl:'la'}));
 mcSl(()=>({l:()=>'<i>V</i><span class="lg"> aceleración</span>',n:'Tensión de aceleración',a:0,b:300,s:.5,f:.5,g:()=>S.R.u[2],w:v=>setR(2,v),hl:'r3'}));

@@ -70,8 +70,6 @@ const KEYS={ban:{dbl:vRegla(()=>XI)},pln:{tap(h){const i=PLA.findIndex(p=>p.B.ca
 tag(BNC.B,'ban');tag(MB,'mov');for(const p of PLA)tag(p.B,'pln');bmmK(MM,tecla,enciende);
 const HLG={mov:[MB]};
 /* ================= lectura ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantalla del polímetro',{cls:'lect fix lcds'});
-PIN.el.append(fig('Capacidad <i>C</i><sub>m</sub>',MM.L2.dom()));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= ventanas de medida: el lado L, con la regla, y el grosor de cada plancha, con el calibre ================= */
 const FZ=V3(0,0,-1),UPY=V3(0,1,0),YM=2.2,CAL_d=new THREE.Group();SC.add(CAL_d);CAL_d.position.set(0,YM,-.0015);let SHM=0; // plancha que está en el calibre
 const mvw=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),YM+mm(cy),0),FZ,UPY,mm(sx),{near:.08,far:.08}),marca=(e,V,g,x,y,sx,sy)=>{const [a,b]=V.px(x-sx/2,y+sy/2);e.style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sy*g.k).toFixed(1)+'px'};
@@ -83,7 +81,7 @@ var MED_L=ventana({title:'Lado <i>L</i> de una plancha, con la regla',cls:'lw',h
   [['.v1',-l/2],['.v2',l/2]].forEach(([k,x],i)=>{const el=$('.lw '+k),q=rectIn(el,br),z=el._z||1,sx=Math.max(24,22*q.w/Math.max(1,q.h)),sy=sx*q.h/q.w,y=-6.5;mvw(q,x+(el._px||0)*sx,y-(el._py||0)*sy,sx/z);marca(mk[i],VL,g,x,y,sx,sy)})});RGG.position.copy(a);RGG.quaternion.copy(b);SC.updateMatrixWorld(true)}});
 const VL=visor($('.lw .zi'),{w:338,h:120,cx:8,cy:20,lim:[-190,200,-60,300],zm:14});for(const k of['.v1','.v2'])zoomable($('.lw '+k),invalidate);
 var MED_G=ventana({title:'Grosor de cada plancha, con el calibre',cls:'cw',html:'<div class="zg"><div class="zi" role="img" aria-label="El calibre, con el canto de una plancha entre sus patas"><div class="mk"></div></div><div class="zc"><figure class="nz"><figcaption>Detalle del nonio</figcaption><div class="vnz" role="img" aria-label="Detalle del nonio del calibre: la parte recuadrada en rojo, ampliada"></div></figure></div></div>',
- open(){CAL_d.add(CAL);VG.home()},close(){CAL_T.add(CAL);calSet(0)},resize(){VG.clamp()},
+ open(){CAL_d.add(CAL);SOM.sucio=true;VG.home()},close(){CAL_T.add(CAL);calSet(0);SOM.sucio=true},resize(){VG.clamp()},
  draw(br){const p=PLA[SHM],s=p.t*1000;calSet(s);CALU.uFr.value=1;enVent(p,p.t/2,YM-.0135-SL/2,.0095-SL/2,QY(0),()=>{const g=VG.geo(),vz=$('.cw .vnz'),r=nzRect(vz.clientWidth||1,vz.clientHeight||1,s);mvw(rectIn($('.cw .zi'),br),VG.cx,VG.cy,g.sx);const q=rectIn(vz,br),z=vz._z||1;mvw(q,r.x+(vz._px||0)*r.sx,r.y-(vz._py||0)*r.sy,r.sx/z);marca($('.cw .mk'),VG,g,r.x,r.y,r.sx,r.sy)});CALU.uFr.value=0;SC.updateMatrixWorld(true)}});
 const VG=visor($('.cw .zi'),{w:104,h:84,cx:24,cy:-6,lim:[-60,190,-110,60],zm:14});zoomable($('.cw .vnz'),invalidate);
 // qué plancha se mide

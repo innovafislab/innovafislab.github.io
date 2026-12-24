@@ -28,7 +28,7 @@ if(HQ){const A=AFI,NIT=t=>'vec2 e=1./vec2(textureSize('+t+',0));vec3 c=G(u),n=G(
 let REF=false;function refresca(){if(AFI.on&&!WIN&&!mode&&!fly)REF=true;else dirty=true;if(!frame&&!document.hidden)frame=requestAnimationFrame(loop)}
 /* ================= bucle ================= */
 // Como el del motor (core.js); además, si solo ha cambiado una pantalla (REF) se rehace su trozo
-loop=function(now){frame=0;if(document.hidden||ESPERA_)return;
+loop=function(now){frame=0;if(document.hidden||ESPERA_)return;if(SOM.pinta())dirty=true;
  const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty&&!REF||!RUN&&!REF&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now));AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
