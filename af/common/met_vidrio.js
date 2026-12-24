@@ -1,9 +1,9 @@
 /* ================= termómetro y vasos de plástico del laboratorio ================= */
 // Usa phy.js, vas.js y met_piezas.js
-/* ----- termómetro de vidrio con el fondo esmaltado en amarillo, de −10 a 110 °C, de grado en grado. Origen: el extremo del bulbo; eje y, hacia arriba; la escala mira a +z. o.y0: altura de la raya de 0 °C (m); o.u: milímetros por grado ----- */
+/* ----- termómetro de vidrio con el fondo esmaltado en amarillo, de −10 a 110 °C, de grado en grado. Origen: el extremo del bulbo; eje y, hacia arriba; la escala mira a +z. o.y0: altura de la raya de 0 °C (m); o.u: milímetros por grado; o.op: .5 si se mete en un agua con piezas declaradas (wet.js, seg) ----- */
 // La escala y la columna se pintan en la propia superficie: la columna llega hasta donde marca uTy (mm sobre el 0)
 function termoA(par,o={}){const g=new THREE.Group();par.add(g);const r=.0035,u=o.u||1.40,y0=o.y0||.1300,L=y0+110*u/1000+.0150,uT={uTy:{value:20*u}},f=v=>v.toFixed(4),
- cu=mat('#dfa31a',.13,0,{uniforms:Object.assign({},uD,uT),head:GLSL_NUM+'uniform float uTy;',id:'tma'+f(y0)+f(u),dust:.02,frag:`{float a=atan(vOP.x,vOP.z),s=a*3.5,y=(vOP.y-${f(y0)})*1000.,v=y/${f(u)},px=max(fwidth(y),1e-4),ps=max(length(vec2(dFdx(vOP.x),dFdy(vOP.x)))*1000./max(cos(a),.25),1e-4);
+ xo=o.op?{opacity:o.op}:{},cu=mat('#dfa31a',.13,0,{...xo,uniforms:Object.assign({},uD,uT),head:GLSL_NUM+'uniform float uTy;',id:'tma'+f(y0)+f(u),dust:.02,frag:`{float a=atan(vOP.x,vOP.z),s=a*3.5,y=(vOP.y-${f(y0)})*1000.,v=y/${f(u)},px=max(fwidth(y),1e-4),ps=max(length(vec2(dFdx(vOP.x),dFdy(vOP.x)))*1000./max(cos(a),.25),1e-4);
  // por delante se ve el esmalte amarillo entero, ampliado por el vidrio; por detrás, solo su tira
  float bk=smoothstep(1.75,2.05,abs(a)),ti=smoothstep(2.62,2.72,abs(a));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.60,.61,.55),vec3(.80,.62,.22),ti),bk);diffuseColor.rgb*=1.-.16*smoothstep(1.15,1.60,abs(a))*(1.-bk);
  if(abs(a)<1.5){float iy=step(-10.06,v)*step(v,110.06),t=0.;t=max(t,tick(y,${f(u)},.075,px)*step(s,2.5)*clamp((${f(u)}/px-1.4)/1.4,0.,1.));t=max(t,tick(y,${f(5*u)},.085,px)*step(s,3.3));t=max(t,tick(y,${f(10*u)},.10,px)*step(s,4.4));t*=iy*step(.75,s);
@@ -13,7 +13,7 @@ function termoA(par,o={}){const g=new THREE.Group();par.add(g);const r=.0035,u=o
   float c=clamp((.62-abs(s))/ps+.5,0.,1.),q=clamp((uTy-y)/px+.5,0.,1.);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.86,.70,.30),vec3(.50,.012,.012),q),c);}}`}),
  B=new Body(g);
  B.add(lathe([[0,.0128],[.0030,.0132],[r,.0150],[r,L-.0050],[r*.86,L-.0020],[r*.46,L],[.0013,L+.0030],[.0013,L+.0085],[.0020,L+.0105],[.0014,L+.0122],[0,L+.0126]],.0008,30,{cell:.012}),cu);
- B.add(lathe([[0,.0012],[.0018,.0020],[.0022,.0042],[.0022,.0098],[.0010,.0122],[0,.0124]],.0005,22),mat('#a11511',.20,0,{id:'tmb'}));B.done();
+ B.add(lathe([[0,.0012],[.0018,.0020],[.0022,.0042],[.0022,.0098],[.0010,.0122],[0,.0124]],.0005,22),mat('#a11511',.20,0,{...xo,id:'tmb'}));B.done();
  const pf=[[0,0],[.0021,.0006],[.0030,.0026],[.0032,.0050],[.0032,.0126],[.0035,.0150]];wetMesh(g,lathe(pf,.0006,26,{cell:.02}),VDR({a:.03,e:.80,p:2.4}),3);
  return {g,B,L,r,y:T=>y0+T*u/1000,set(T){const v=T*u;if(Math.abs(uT.uTy.value-v)<1e-4)return false;uT.uTy.value=v;return true}}}
 /* ----- vaso de plástico translúcido, algo cónico, con reborde y pico. o: rb, rt, radios de fuera abajo y arriba (m); h, alto; e, grueso; sp, hacia dónde mira el pico (rad, desde +z); op, lo opaco que es; velo: GLSL con lo que se trasluce por fuera, borroso; id; esc: [dibujo(x, w, h), ancho, alto, altura del centro (m), giro] ----- */

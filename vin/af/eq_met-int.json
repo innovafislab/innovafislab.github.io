@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  100,
+  125.45,
+  78.51,
+  17.86
+ ],
+ "html": "<text x=\"100\" y=\"138\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">T<tspan dy=\"2.8\" dx=\"-0.6\" font-size=\"9.8\" font-family=\"KaTeX_Main\">v</tspan><tspan dy=\"-2.8\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> m T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">+</tspan> b</text>",
+ "blk": "meteo"
+}
