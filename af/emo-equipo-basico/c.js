@@ -56,7 +56,7 @@ const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateM
 function traslada(O,m,o){const q=Object.assign({O,m,u:1,w:0,A:new THREE.Matrix4(),h:.050,T:1.0},o),n=V3(),w=V3();MOV.push(q);q.pon=()=>{pon(O,m());cable(q.cab)};q.sale=(t=0)=>{q.A.copy(O.W);q.C=null;q.u=0;q.w=t};
  q.paso=dt=>{if(q.u>=1)return false;if(q.w>0){q.w-=dt;return true}if(q.u===0){SON.saca(O.g.position.clone());D.g=null}const a=q.u;q.u=Math.min(1,a+dt/q.T);const B=m(),u=q.u,k1=sst(0,.26,u),k2=sst(.16,.80,u),k3=1-sst(.70,1,u);n.setFromMatrixColumn(q.A,2);w.setFromMatrixColumn(B,2);q.A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);PA.addScaledVector(n,q.h);PB.addScaledVector(w,q.h);if(!q.C){const l=PA.distanceTo(PB);q.C=new THREE.CatmullRomCurve3([PA.clone(),PA.clone().lerp(PB,.5).add(V3(0,l*.14,l*.10)),PB.clone()],false,'centripetal')}q.C.getPointAt(k2,PA);PA.addScaledVector(n,q.h*(k1-1)).addScaledVector(w,q.h*(k3-1));QA.slerp(QB,k2);MB.compose(PA,QA,ES);pon(O,MB);cable(q.cab);
   if(a<.93&&u>=.93)SON.enchufa(O.g.position.clone());if(u>=1){q.pon();llega()}return true};return q}
-function llega(){if(MOV.some(q=>q.u<1))return;D.g=S.part===2?1:0;if(BAKE.done)quietos();sig()}
+function llega(){if(MOV.some(q=>q.u<1))return;D.g=S.part===2?1:0;sig()}
 const Z4=MX(0,0,.0004),giro=a=>MX(0,0,0,0,0,a*DEG),AVP={S:[-100,-165],T:[-100,-165]},AVC=()=>S.part===2?AVP[LK||'S']:[-70,-18]; // hacia dónde sale el cable de cada clavija
 VCL.forEach((O,i)=>traslada(O,()=>S.part===2?mul(BAS.bor(i?'bn':'bp'),giro(AVC()[i])):mul(BAS.W,BAS.cl[i?'m':'s'].m,Z4,giro(AVC()[i])),{cab:'V'+(i+1)}));
 /* ================= disposición y cables ================= */
@@ -118,4 +118,4 @@ mcActs([{go:true,h:()=>S.part===2?dos(S.ou?'Apagar':'Encender','salidas'):FGO.cl
  {h:()=>S.part===0?'<span><i>f</i> ÷ 10</span>':S.part===1?'−20 dB':dos('Fuente A','en '+(S.ma?'V':'mA')),on(){S.part===0?setRg(-1):setB(S.part===1?'a1':'ma')},act:()=>S.part===1&&S.a1},
  {h:()=>S.part===0?'<span><i>f</i> × 10</span>':S.part===1?'−20 dB':dos('Fuente B','en '+(S.mb?'V':'mA')),on(){S.part===0?setRg(1):setB(S.part===1?'a2':'mb')},act:()=>S.part===1&&S.a2},
  {h:polT,on:verP}]);
-const API={BAS,OSC,MUL,VCL,HZ,HV,HR,D,MOV,LAY,TIR,TI3,AVP,RT,TUB,RFS,HTD,HVD,fG,aG,oG,vF,vMul,fase,geL,fuL,setM,setTd,setVd,setB,setRg,setFu,setDm,setPart,cable,layout,mide,quietos,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon()}D.v=null;applyState();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
+const API={BAS,OSC,MUL,VCL,HZ,HV,HR,D,MOV,LAY,TIR,TI3,AVP,RT,TUB,RFS,HTD,HVD,fG,aG,oG,vF,vMul,fase,geL,fuL,setM,setTd,setVd,setB,setRg,setFu,setDm,setPart,cable,layout,mide,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon()}D.v=null;applyState();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};

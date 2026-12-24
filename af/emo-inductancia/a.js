@@ -12,4 +12,4 @@ const RT={so:mesaT(0,0,0,'300 ESPIRAS','Ø 40 mm,  l = 160 mm',.150),caj:mesaT(0
 /* ================= lo que no se ve: corriente por los cables y campos de las dos bobinas ================= */
 const AUG=new THREE.Group();EXC.g.add(AUG);AUG.visible=false;
 /* ================= lo que se mueve ================= */
-mueven();
+mueven();const FIJA=()=>[...SOS,...PLG].map(o=>o.g); // lo que se lleva de un sitio a otro (emo_des.js)

@@ -27,4 +27,4 @@ const LTE=letra(AUG,'E',[0,0,0],.034,COL_E);
 const CHI=(()=>{const t=canvasTex(64,64,(x,W,H)=>{const g=x.createRadialGradient(32,32,1,32,32,31);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(222,214,255,.95)');g.addColorStop(.45,'rgba(140,130,255,.35)');g.addColorStop(1,'rgba(110,100,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}),q=augN(new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false})));q.renderOrder=15;q.visible=false;SC.add(q);return q})();
 /* ================= lo que se mueve ================= */
 // las esferas, los hemisferios y el polímetro naranja solo se mueven al cambiar de parte: mientras están quietos cuentan como fijos, que da una luz más limpia
-mueven(...Object.values(PZ).map(o=>o.g),HZ.B.g,HP.B.g,HN.B.g);const quietos=()=>BAKE.fija(...ESM.map(o=>o.g),CAV.g,MV2.g,HP.B.g,...['pr','pb','pf','ph'].map(k=>PZ[k].g));
+mueven(...Object.values(PZ).map(o=>o.g),HZ.B.g,HP.B.g,HN.B.g);const FIJA=()=>[...ESM.map(o=>o.g),CAV.g,MV2.g,...Object.values(PZ).map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)

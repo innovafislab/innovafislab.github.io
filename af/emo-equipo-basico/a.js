@@ -25,5 +25,4 @@ const HAZ={n:12,q:[1,.42].map((o,i)=>{const g=new THREE.BufferGeometry();g.setAt
 const PTO=auG(new THREE.CircleGeometry(.0052,30),new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,toneMapped:false,vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;void main(){float r=length(u);gl_FragColor=vec4(mix(vec3(.45,1.,.80),vec3(1.),smoothstep(.55,.0,r)),smoothstep(1.,.25,r));}'}),12);
 /* ================= lo que se mueve ================= */
 mueven();
-// lo que cambia de sitio de vez en cuando: al terminar, su luz vuelve a contar con la de todo lo que está quieto
-const quietos=()=>BAKE.fija(HV.B.g,...VCL.map(o=>o.g));
+const FIJA=()=>VCL.map(o=>o.g); // lo que se lleva de un sitio a otro (emo_des.js)

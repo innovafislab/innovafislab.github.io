@@ -10,4 +10,4 @@ const RT={mb:mesaT(0,0,0,'BOBINAS','I′, en amperios',.115),me:mesaT(0,0,0,'ESP
 /* ================= lo que no se ve: corriente, campo de las bobinas, momento de la espira y par ================= */
 const AUG=new THREE.Group();HEL.g.add(AUG);AUG.visible=false;
 /* ================= lo que se mueve ================= */
-mueven(...ESQ.map(o=>o.g),HF.B.g);
+mueven(...ESQ.map(o=>o.g),HF.B.g);const FIJA=()=>ESQ.map(o=>o.g); // lo que se lleva de un sitio a otro (emo_des.js)

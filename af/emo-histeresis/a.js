@@ -13,4 +13,4 @@ const RT={mb:mesaT(0,0,0,'CORRIENTE','I, por las dos bobinas',.115),te:mesaT(0,0
 /* ================= lo que no se ve: el campo dentro del núcleo ================= */
 const FLU=new THREE.Group();PIE.g.add(FLU);FLU.visible=false;
 /* ================= lo que se mueve ================= */
-mueven(...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g),HZ.B.g,HS.B.g);
+mueven(...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g),HZ.B.g,HS.B.g);const FIJA=()=>[...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)

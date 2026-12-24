@@ -37,7 +37,7 @@ function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(G
 function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);girM(GEN.g.position);sig()}
 function setGs(v){v=ent(v,2);if(v===S.gs)return;S.gs=v;GEN.S.pon(v);SON.muesca(GEN.g.position);sig()}
 function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);girM(GEN.g.position);sig()}
-function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();rotulos();if(BAKE.done)quietos();sig()}
+function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();rotulos();sig()}
 // otra desconocida: en las dos primeras partes, la cápsula de la caja vuelve a la mesa y entra la nueva; en la tercera, las dos clavijas pasan a la otra bobina
 function setU(i){const p=S.part,a=S.u[p];if(i===a)return;S.u[p]=i;if(p<2){const L=p?MCO:MRE;for(let j=1;j<4;j++)if(j!==i+1&&L[j].en!==0)L[j].va(0);L[i+1].va(1,.62)}else for(const q of MBO)q.va();sig()}
 const rotulos=()=>RT.ref.pon(['R = 1 kΩ','C = 1 nF','L = 15 mH'][S.part],S.part<2?(LK==='T'?'la conocida, la de delante en la caja':'la conocida, a la derecha en la caja'):LK==='T'?'la conocida, la bobina de delante':'la conocida, la bobina de la derecha');
@@ -50,7 +50,7 @@ function traslada(O,m,o){const q=Object.assign({O,m,u:1,w:0,A:new THREE.Matrix4(
  q.sale=(t=0)=>{q.A.copy(O.W);q.C=null;q.u=0;q.w=t};
  q.paso=dt=>{if(q.u>=1)return false;if(q.w>0){q.w-=dt;return true}if(q.u===0)SON.saca(O.g.position.clone());const a=q.u;q.u=Math.min(1,a+dt/q.T);const B=m(),u=q.u,k1=sst(0,.26,u),k2=sst(.16,.80,u),k3=1-sst(.70,1,u);eje(q.A,n);eje(B,w);q.A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);PA.addScaledVector(n,q.h);PB.addScaledVector(w,q.h);if(!q.C){const l=PA.distanceTo(PB);q.C=new THREE.CatmullRomCurve3([PA.clone(),PA.clone().lerp(PB,.5).add(V3(0,l*.14,0)),PB.clone()],false,'centripetal')}q.C.getPointAt(k2,PA);PA.addScaledVector(n,q.h*(k1-1)).addScaledVector(w,q.h*(k3-1));QA.slerp(QB,k2);MB.compose(PA,QA,ES);pon(O,MB);if(q.cab)cable(q.cab);
   if(a<.93&&u>=.93){if(q.en===0)SON.tecla(O.g.position.clone(),1.4);else SON.enchufa(O.g.position.clone())}if(u>=1){q.pon();llega()}return true};return q}
-function llega(){if(MOV.some(q=>q.u<1))return;COR.pon();if(BAKE.done)quietos();mcSync()}
+function llega(){if(MOV.some(q=>q.u<1))return;COR.pon();mcSync()}
 const Z4=MX(0,0,.0004);
 // cápsulas: en la caja, la conocida entre el nudo del centro y el de la derecha, y la desconocida entre el de la izquierda y el del centro; las demás, tumbadas en la mesa
 const caps=(L,t)=>L.map((O,j)=>{const q=traslada(O,()=>q.en?mul(CAJ.W,MX(j?-.0250:.0250,CN6.h,-CN6.zo,0,-Math.PI/2)):mul(LAY[LK][t][j].length?capTum(...LAY[LK][t][j]):null),{en:0,T:.85});q.va=(en,w)=>{q.en=en;q.sale(w)};return q}),MRE=caps(CRE,'re'),MCO=caps(CCO,'co');

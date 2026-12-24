@@ -22,5 +22,4 @@ const HHI={c:{}},COH=corrientes(HHI,['i','d'],{r:.0011});
 const RT={ref:mesaT(0,0,0,'R = 1 kΩ','la conocida, a la derecha en la caja',.270)};
 /* ================= lo que se mueve ================= */
 mueven(CUR.g,CUR.q,HY.B.g);
-// lo que cambia de sitio de vez en cuando: al terminar, su luz vuelve a contar con la de todo lo que está quieto
-const quietos=()=>BAKE.fija(HK.B.g,...[...KCA,...KBO,...CRE,...CCO].map(o=>o.g));
+const FIJA=()=>[...KCA,...KBO,...CRE,...CCO].map(o=>o.g); // lo que se lleva de un sitio a otro (emo_des.js)

@@ -12,4 +12,4 @@ const RT={a1:mesaT(0,0,0,'INTENSIDAD','I, por las bobinas',.130),tes:mesaT(0,0,0
 /* ================= lo que no se ve: corriente por los devanados y campos ================= */
 const AUG=new THREE.Group();HEL.g.add(AUG);AUG.visible=false;
 /* ================= lo que se mueve ================= */
-mueven();
+mueven();const FIJA=()=>[MAG.g,SOA.g]; // lo que se lleva de un sitio a otro (emo_des.js)

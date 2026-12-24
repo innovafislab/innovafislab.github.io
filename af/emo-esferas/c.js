@@ -92,9 +92,9 @@ const MOVILES=['H','G','Y','F','V1','V2'];
 function relevo(dt){if(!D.rel)return false;const a=D.v,d=D.rel;D.v=cl(a+d*dt/4.2,0,1);coloca();for(const k of MOVILES)cable(k);
  const pasa=(t,f)=>{if((a<t)!==(D.v<t))f()};pasa(.03,()=>SON.saca(ESM[1].g.position,.5));pasa(.68,()=>SON.apoya(CAV.g.position,.9));pasa(.78,()=>SON.apoya(MV2.g.position,.6));pasa(.12,()=>SON.saca(PZ.ph.g.position,1));pasa(.31,()=>SON.enchufa(PZ.ph.g.position,1));for(const [t,o] of[[.94,PZ.pr],[.98,PZ.pb],[.89,PZ.pf],[.95,PZ.pg]])pasa(t,()=>SON.enchufa(o.g.position,.9));pasa(.35,()=>SON.apoya(ESM[1].g.position,.5));
  if(d>0?D.v>=1:D.v<=0){D.rel=0;corre();desdeV();fin()}return true}
-function fin(){SAT.selec(S.part,S.on);perV();COR.pon();CON.pon();quietos();sig()}
+function fin(){SAT.selec(S.part,S.on);perV();COR.pon();CON.pon();sig()}
 // los hemisferios, enteros o transparentes
-function abre(v){if(CAV.ab===v)return;CAV.ab=v;CAV.abre(v);if(!D.rel)quietos()}
+function abre(v){if(CAV.ab===v)return;CAV.ab=v;CAV.abre(v)}
 function setPart(p){if(p===S.part||D.rel||D.mv)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;SAT.selec(p,S.on);SON.muesca(SAT.g.position,1);sig()}
 /* ----- las tres clavijas que se llevan a la esfera ----- */
 const HAC={tierra:['py','y','Y'],carga:['pg','g','G'],mide:['pn','n','N']};

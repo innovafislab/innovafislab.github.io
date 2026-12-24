@@ -19,4 +19,4 @@ const QSG=16e-6,CAG=(()=>{const G=(O,x,y,z)=>{const g=new THREE.Group();g.positi
  const a=G(CCB,-.0250,CN6.h,CN6.zi);L.push({g:a,O:CCB,q:[1,-1].map(s=>cargas(a,col(s,[.0056],.0150,.0064,4,.0188),s,.0056))});
  for(const s of[1,-1]){const b=G(BOT,s*B32.x,B32.h,0);L.push({g:b,O:BOT,q:[1,-1].map(q=>cargas(b,col(q,[.0050,.0116],.0160,.0098,26,B32.R+.0008),q,.0058))})}return L})();
 /* ================= lo que se mueve ================= */
-mueven(QLT.g,QLP.g,QLN.g,...PUS.map(o=>o.g),HZ.B.g);
+mueven(QLT.g,QLP.g,QLN.g,...PUS.map(o=>o.g),HZ.B.g);const FIJA=()=>[QLT.g,QLP.g,QLN.g,...PUS.map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)
