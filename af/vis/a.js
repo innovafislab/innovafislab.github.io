@@ -7,12 +7,13 @@ const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,YF+.000
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:43,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:4});LG.add(ESC);
 const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI-.001,YO,0],[1,0,0],.0140,.0098,.0027,'#1d2022']],[[[TX-RO+.004,YF+.014,0],[-1,0,0],.0160,.0085,0,'#b98d2f'],[[TX-RO-.012,YF+.014,0],[-1,0,0],.0200,.0112,0,'#b98d2f'],[[TX-RO-.030,YF+.014,0],[-1,0,0],.0160,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.020,0],[0,1,0],.0140,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.035,-.006],[0,0,1],.0460,.0040,0,'#cf3a33'],[[TX-RO-.036,YF+.014,0],[-.031,-.009,-.008],.0340,.0062,0,'#a9bcc2']]]),apo:[TX,0,YF,.0800],cf:[.8,.8,.78]}});LIQ.u.uRp.value.set(0,0,.012,-.030);
 /* ================= el tubo fino ================= */
-// Vidrio de 5,4 mm por fuera y 1,4 mm por dentro; por dentro va lleno de agua. Atraviesa la pared con un tapón de goma
-const TUB=new THREE.Group();SC.add(TUB);TUB.position.set(TX+RI,YO,0);const mV=glassMat({a:.03,e:.85,k:1.2,p:1.6}),TBG=wetMesh(TUB,new THREE.CylinderGeometry(.0027,.0027,TL,28,1,true).rotateZ(Math.PI/2).translate(TL/2,0,0),mV,3),TBA=aguaTubo(TUB,new THREE.CylinderGeometry(.0011,.0011,TL-.0006,18,1).rotateZ(Math.PI/2).translate(TL/2,0,0),.0011,{eje:[1,0,0]});
-const TBC=new Body(TUB);TBC.add(lathe([[.0027,-.0010],[.0075,-.0010],[.0082,.0030],[.0098,.0032],[.0100,.0120],[.0092,.0130],[.0027,.0130]],.0006,36,{cl:true}),M.gom,AXX);TBC.done();
-for(const q of[TBG,TBA])q.layers.enable(3);
+// Vidrio de 5,4 mm por fuera y 1,4 mm por dentro; por dentro va lleno de agua. Atraviesa la pared con un tapón de goma, del que se saca para medirlo
+const TUB=new THREE.Group();SC.add(TUB);TUB.position.set(TX+RI,YO,0);aguaTubo(TUB,new THREE.CylinderGeometry(.0027,.0027,TL,32,1).rotateZ(Math.PI/2).translate(TL/2,0,0),.0027,{eje:[1,0,0],n:1.5,bo:.0007,col:'#e1ebe8',ord:3});
+// su sombra en la mesa cuando se deja en ella: oscura a los lados y con la raya de luz que junta el vidrio en medio
+const TSO=(()=>{const c=document.createElement('canvas');c.width=4;c.height=64;const x=c.getContext('2d'),d=x.createImageData(4,64);for(let j=0;j<64;j++){const z=(j-31.5)/64*18+.9,s=.20*Math.exp(-Math.pow(Math.abs(z)/3.6,2.4)),l=.56*Math.exp(-Math.pow(z/.95,2)),a=s+l*(1-s);for(let i=0;i<4;i++)d.data.set([255*l/Math.max(a,1e-3),255*l/Math.max(a,1e-3),255*l/Math.max(a,1e-3),255*a],(j*4+i)*4)}x.putImageData(d,0,0);const T=new THREE.CanvasTexture(c),q=new THREE.Mesh(new THREE.PlaneGeometry(TL,.018).rotateX(-Math.PI/2).translate(TL/2,.0003,0),new THREE.MeshBasicMaterial({map:T,transparent:true,depthWrite:false,toneMapped:false}));q.visible=false;SC.add(q);return q})();
+const TAP=new THREE.Group();TAP.position.copy(TUB.position);SC.add(TAP);const TBC=new Body(TAP);TBC.add(lathe([[.0027,-.0010],[.0075,-.0010],[.0082,.0030],[.0098,.0032],[.0100,.0120],[.0092,.0130],[.0027,.0130]],.0006,36,{cl:true}),M.gom,AXX);TBC.done();
 // soporte, cerca de la boca: pie, varilla, nuez doble y pinza. La varilla de la pinza va por detrás del tubo y cruza la del pie por un lado, a NZD
-const XPI=XE-.080,XS=XPI-NZD,ZS=-.110,SOP=new Body(SC);barrelBase(SOP,XS,ZS,2.6);rodV(SOP,XS,ZS,.030,.290);nuezD(SOP,MX(XS,YO,ZS));pinzaC(SOP,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)).setPosition(XPI,YO,0),.0027,-ZS+.030);SOP.done();
+const XPI=XE-.080,XS=XPI-NZD,ZS=-.110,SOP=new Body(SC);barrelBase(SOP,XS,ZS,2.6,.058,.0365,.0053);rodV(SOP,XS,ZS,.0187,.290);nuezD(SOP,MX(XS,YO,ZS));pinzaC(SOP,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)).setPosition(XPI,YO,0),.0027,-ZS+.030);SOP.done();
 
 /* ================= fregadero, grifo y manguera ================= */
 const FRG=new Body(SC);{const m=INOX([SX0,SX1,SZ0,SZ1]),cx=(SX0+SX1)/2,cz=(SZ0+SZ1)/2,W=SX1-SX0,D=SZ1-SZ0,t=.006;FRG.push(MX(cx,0,cz));
@@ -41,7 +42,8 @@ const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.30,tr
 const STW=stopwatch(MX(XE-.128,0,.108,0,-.12));
 /* ================= el agua que cae ================= */
 const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=boca(SC,V3(XFM,-.0585,ZFM),{ond:.6});
-/* ================= para medir el tubo: regla y lupa graduada (solo en la ventana de medida) ================= */
-const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
+/* ================= la regla ================= */
+// De plástico blanco, de 50 cm, tumbada en la mesa detrás de la bandeja, con la graduación en el canto de atrás (ZRG). XT0: dónde se deja el extremo izquierdo del tubo para medirlo
+const ZRG=-.2005,XT0=.070,RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=x=>MX(XT0+x/1000,.0007,ZRG,-Math.PI/2);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(MAN,PAL,PRG);
+movil(MAN,PAL,PRG,RGG,TUB);
