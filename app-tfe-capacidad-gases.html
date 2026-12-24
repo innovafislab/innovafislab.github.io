@@ -466,8 +466,9 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>(i===13&&b.vib||2e-6)){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
  const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1};
  // B.viejo: hay puntos que miran hacia el otro lado con la luz sin poner al día; si nada se mueve pero la cámara sí, se ponen
- const cP=V3();
- B.mueve=()=>{if(!LM.v||!Z)return;const t=performance.now(),M=mirar(t),gira=B.viejo&&cP.distanceToSquared(CAM.position)>1e-9;if(!M.length&&!B.sucio&&!gira)return;const nuevo=B.sucio||M.some(b=>!A.has(b)||!activo(b))||t-tA>1500&&[...A].some(b=>t-b.tm>1500);B.sucio=false;
+ // Hasta que la luz se ha calculado una vez, lo sumado solo está a la vista dentro de B.step (en): si algo ya se mueve al abrir y la imagen aparece antes de acabar la cuenta (un equipo lento, boot.js), rehacer la luz desde fuera tomaría el mapa vacío y la escena saldría negra
+ const cP=V3();let en=false;
+ B.mueve=()=>{if(!LM.v||!Z||!B.done&&!en)return;const t=performance.now(),M=mirar(t),gira=B.viejo&&cP.distanceToSquared(CAM.position)>1e-9;if(!M.length&&!B.sucio&&!gira)return;const nuevo=B.sucio||M.some(b=>!A.has(b)||!activo(b))||t-tA>1500&&[...A].some(b=>t-b.tm>1500);B.sucio=false;
   const old=R3.getRenderTarget(),au=R3.autoClear,cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);
   Q.uCam.value.copy(CAM.position);cP.copy(CAM.position);Q.uTo.value=nuevo||!M.length?1:0;B.viejo=!Q.uTo.value;if(nuevo){B.entera=true;tA=t;A=new Set(BODIES.filter(b=>b.mov&&activo(b)&&t-(b.tm??-1e9)<1500));const O=BODIES.filter(b=>b.mov&&activo(b)&&!A.has(b));for(const f of Fs)f.on=false;const Zs=Fs.filter(f=>f.z);
    copia(LM.e,LM.s,B.uk);aplica(O,LM.e,LM.s,'e','s',B.uk,[],q=>fijo(q,Zs));copia(LM.s,LM.v,1);
@@ -486,7 +487,7 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  // un paso por fotograma: unas cuantas direcciones. La primera vez se va viendo según se calcula: lo sumado hasta ahora, llevado a escala
  B.step=now=>{if(!LM.v)return false;if(!B.busy||B.re){if(!B.want)return false;const ca=R3.getClearAlpha(),cc=R3.getClearColor(new THREE.Color()),old=R3.getRenderTarget();R3.setClearColor(0,0);begin();R3.setRenderTarget(old);R3.setClearColor(cc,ca)}
   const au=R3.autoClear,old=R3.getRenderTarget(),n=B.nuevo?COARSE?20:50:Math.ceil(B.per*(B.done?1:2));R3.autoClear=false;for(let i=0;i<n&&B.k<D.length;i++)pass(D[B.k++]);R3.setRenderTarget(old);R3.autoClear=au;const fin=B.k>=D.length,sw=()=>{for(const k of['e','te','pe']){const n=k==='e'?'e2':k[0]+'2';[LM[k],LM[n]]=[LM[n],LM[k]]}};
-  if(fin){B.busy=B.nuevo=false;B.done++;sw();B.uk=1;B.sucio=true}else if(!B.done){sw();B.uk=D.length/B.k;if(B.k<=n){B.sucio=true;B.mueve()}else{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);copia(LM.e,LM.v,B.uk);uSi.value=0;for(const P of PLA){uT_.value=LM[P.k+'e'].texture;pinta(sC,LM[P.k])}R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)}sw()}return true};
+  if(fin){B.busy=B.nuevo=false;B.done++;sw();B.uk=1;B.sucio=true}else if(!B.done){sw();B.uk=D.length/B.k;if(B.k<=n){B.sucio=true;en=true;B.mueve();en=false}else{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);copia(LM.e,LM.v,B.uk);uSi.value=0;for(const P of PLA){uT_.value=LM[P.k+'e'].texture;pinta(sC,LM[P.k])}R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)}sw()}return true};
  return B})();
 // declara móviles los cuerpos que cuelgan de esos grupos
 const movil=(...G)=>{for(const b of BODIES)for(let o=b.g;o;o=o.parent)if(G.includes(o)){b.mov=true;break}};
@@ -1467,6 +1468,7 @@ const tecla=(par,m,w,h,col=['#1c4a2d','#2b8547'])=>{const g=new THREE.Group(),u=
  return {B,G,g,u,pon(v){v=v?1:0;u.uOn.value=v;G.rotation.x=v?-.14:.14}}};
 /* ================= la sala de Termodinámica, con el motor 2 ================= */
 // La mesa de haya de siempre y, detrás, el laboratorio desenfocado (SCN.sala) o la pared de azulejo del motor. Aquí va también lo que las piezas del bloque esperan del motor
+if(SCN.pared&&Math.abs(TBL.z0-ROOM.a[2]-SCN.pared)>.005)console.error('tfe_pared.js: la pared no está a la distancia que dice SCN.pared');
 
 /* ----- tablero de haya alistonado y barnizado ----- */
 // El dibujo de la madera se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. SCN.haya: {l: ancho del listón (m), f: anillos}
@@ -1529,6 +1531,16 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
 // Cambio de una pieza por otra: la imagen anterior se funde con la nueva
 const fundido=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.style.cssText='position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none;opacity:0;border-radius:11px;z-index:0';c.setAttribute('aria-hidden','true');let t=0;
  return f=>{if(!c.parentNode)cv.after(c);if(window.__draw!==false&&!document.hidden&&cv.width>8){camSet();CAM.updateMatrixWorld();drawView(CAM,null);c.width=cv.width;c.height=cv.height;x.drawImage(cv,0,0);c.style.transition='none';c.style.opacity=1;clearTimeout(t);requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='opacity .55s ease';c.style.opacity=0}));t=setTimeout(()=>{c.width=c.height=1},900)}f();invalidate()}})();
+/* ----- los recuadros que repiten lo que ya se lee en el aparato ----- */
+// sobra(el, f): el, lo que enseña el recuadro; f, la pantalla del aparato (una malla plana) o una función que da [punto del aparato, hacia dónde mira, lo que se ve a lo ancho en el recuadro (m)]. Al acercarse, cuando el aparato se ve casi tan grande como en su recuadro y de frente, el recuadro se retira y deja ver lo que tapaba; al alejarse, vuelve. Si se ha ampliado a propósito (.gra), se queda
+const sobra=(()=>{const L=[],p=V3(),d=V3(),st=document.createElement('style'),dibuja=insDraw;st.textContent='.pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto;transition:opacity .16s,visibility .16s}.pin.lect figure.sob{opacity:0;visibility:hidden!important;pointer-events:none}';document.head.append(st);
+ const mide=s=>{if(!s.f.isMesh)return s.f();const m=s.f.matrixWorld;return [V3().setFromMatrixPosition(m),V3(0,0,1).transformDirection(m),s.f.geometry.parameters.width]},
+ mira=s=>{const a=s.el.clientWidth;if(!a)return false;const [c,n,w]=mide(s),z=p.copy(c).sub(CAM.position).dot(CAM.getWorldDirection(d));let v=false;
+  if(z>.01&&!s.g.classList.contains('gra')){const k=box.clientHeight/(2*Math.tan(CAM.fov*DEG/2)*z)*w/a,fr=-p.normalize().dot(n);p.copy(c).project(CAM);v=fr>.70&&Math.abs(p.x)<.94&&Math.abs(p.y)<.94&&k>(s.on?.68:.80)}
+  if(v===s.on){if(v)s.el._off=true;return false}
+  s.on=v;const h=s.g.parentNode.querySelector('figure.gra');s.el._off=v||!!h&&h!==s.g;s.g.classList.toggle('sob',v);return true};
+ insDraw=function(){if(!WIN){let c=false;for(const s of L)c=mira(s)||c;if(c)VRS++}dibuja()};
+ return (el,f)=>{L.push({el,f,g:el.closest('figure'),on:false})}})();
 /* ================= los sonidos del experimento (prácticas de Termodinámica) ================= */
 // Todo se genera aquí, sin archivos: ruido filtrado para el gas y los roces, y golpes hechos con los modos propios de cada material. El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g}): un sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe, SON.roce, SON.boton…: sonidos sueltos. p: punto de la escena del que sale (para el estéreo)
@@ -1638,7 +1650,7 @@ function pesaF(par,r,h,rp,txt){const g=new THREE.Group();par.add(g);const B=new 
  rotuloC(B,r+.00015,r*1.3,r*.62,8,(x,w,H)=>{x.font='800 '+H*.80+'px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(0,0,0,.55)';x.fillText(txt,w/2+.25,H/2+.45);x.fillStyle='rgba(150,150,148,.30)';x.fillText(txt,w/2,H/2)},'pf'+txt,MX(0,h*.50,0));
  B.done();return {g,B,yn:h+hc*.45,y1,rn:rp*.58,rp,yr:yn+hp*.45}}
 /* ================= aparatos que comparten las prácticas de Termodinámica ================= */
-// Copiados de las fotos de las fichas, a su tamaño, sin marcas y con los rótulos en español. Usa phy.js, fino.js y tfe_mov.js
+// Copiados de las fotos de las fichas, a su tamaño, sin marcas y con los rótulos en español. Usa phy.js, fino.js y tfe_m2.js
 const TXT=(x,t,X,Y,h,al='center',w=600)=>{x.font=w+' '+h+'px '+FONT;x.textAlign=al;x.fillText(t,X,Y)};
 // rejillas: ranuras estampadas en una chapa, dibujadas. n × m grupos, cada uno de a × b ranuras
 const ranuras=(x,w,h,gx,gy,a,b,rw,rh)=>{for(let i=0;i<gx;i++)for(let j=0;j<gy;j++)for(let p=0;p<a;p++)for(let q=0;q<b;q++){const W=w/gx,H=h/gy,X=W*i+W*.12+(W*.76)*(p+.5)/a,Y=H*j+H*.12+(H*.76)*(q+.5)/b;x.fillStyle='rgba(255,250,235,.55)';x.beginPath();x.roundRect(X-rw/2+.12,Y-rh/2+.22,rw,rh,Math.min(rw,rh)/2);x.fill();x.fillStyle='#17150f';x.beginPath();x.roundRect(X-rw/2,Y-rh/2,rw,rh,Math.min(rw,rh)/2);x.fill()}};
@@ -1717,7 +1729,7 @@ function enchufeM(n=1){const B=new Body(SC),z=SCN.tbl.z0+.0280,[x,y]=ENCH,w=mat(
  for(const s of n>1?[-1,1]:[-1])B.add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(x+s*.0360,.0094),AZ)).add(cyl(.0055,0,.0200,.0012,20),M.pla,MX(x+s*.0360,y+.0120,z-.0200));B.done();ATRAS.push(B.g);return B}
 const redM=(B,m,P,r=.0032,s=-1)=>{const z0=SCN.tbl.z0,xe=ENCH[0]+s*.0360,ye=ENCH[1]+.0300,ze=z0+.0080,e=(x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(B,m);cableAt(B,[e(0,0,.0380),e(0,-.0006,.0460),e(0,-.0300,.0560),...P.map(q=>[q[0],q[2]??r+.0002,q[1]]),[xe-.0010,.0010,z0-.0050],[xe,-.0200,z0-.0110],[xe,-.0700,z0-.0040],[xe,ye+.0240,ze],[xe,ye,ze],[xe,ye-.0100,ze]],M.cab,r)};
 /* ================= aparatos del laboratorio, copiados de sus fotos (de 2021 a 2026) ================= */
-// Sin marcas y con los rótulos en español: la fuente universal, el cronómetro amarillo y los bornes. Usa phy.js, tfe_mov.js, tfe_piezas.js y tfe_aparatos.js
+// Sin marcas y con los rótulos en español: la fuente universal, el cronómetro amarillo y los bornes. Usa phy.js, tfe_m2.js, tfe_piezas.js y tfe_aparatos.js
 // contorno cerrado (mm) con las esquinas redondeadas: r, el radio; n, puntos por esquina
 const redU=(P,r,n=4)=>{const o=[],m=P.length;P.forEach((b,i)=>{const a=P[(i+m-1)%m],c=P[(i+1)%m],R=b[2]??r,la=Math.hypot(a[0]-b[0],a[1]-b[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]),k=Math.min(R,la*.49,lc*.49),p=[b[0]+(a[0]-b[0])/la*k,b[1]+(a[1]-b[1])/la*k],q=[b[0]+(c[0]-b[0])/lc*k,b[1]+(c[1]-b[1])/lc*k];if(k<.02){o.push([b[0],b[1]]);return}for(let j=0;j<=n;j++){const t=j/n,u=1-t;o.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]])}});return o},
  huecoU=P=>{const c=new THREE.Path();P.forEach((q,k)=>k?c.lineTo(mm(q[0]),mm(q[1])):c.moveTo(mm(q[0]),mm(q[1])));c.closePath();return c},
@@ -2316,7 +2328,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate(true)},{passive:false});
-box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
@@ -2505,7 +2517,7 @@ const HLG={pul:[PUL.Q],mv:[MV.L[0]]};
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // el tubo, puesto horizontal: de un poco antes del cero a 1,2 hPa; si el aceite pasa de ahí, la vista lo sigue
 const RZ1=rz('El tubo del manómetro y su escala','r1');const PIN=mkPin('pinL','','La escala del manómetro, de cerca',{cls:'lect',draw(br){const vi=AIR.o.visible,vh=AIR.h.visible;AIR.o.visible=AIR.h.visible=false;const q=rectIn(RZ1,br),w=Math.max(.0885,.0158*q.w/Math.max(1,q.h)),c=Math.max(w/2-.0058,D.m*HPA-w/2+.0043),up=V3(-Math.sin(TI),Math.cos(TI),0).transformDirection(GM.matrixWorld),d=V3(0,0,-1).transformDirection(GM.matrixWorld);drawOrtho(q,enM(c,.0053,0),d,up,w,{near:.024,far:.016,bg:CLARO,e:['x',enM(0),HPA*.1,1.2]});AIR.o.visible=vi;AIR.h.visible=vh}});
-PIN.el.append(fig('Manómetro: Δ<i>p</i> (mbar)',RZ1));
+PIN.el.append(fig('Manómetro: Δ<i>p</i> (mbar)',RZ1));sobra(RZ1,()=>{const w=Math.max(.0885,.0158*RZ1.clientWidth/Math.max(1,RZ1.clientHeight));return [enM(Math.max(w/2-.0058,D.m*HPA-w/2+.0043),.0053,0),V3(0,0,1).transformDirection(GM.matrixWorld),w]});
 
 /* ================= panel ================= */
 const ICA='<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M2.500 14 C.5 11.500 4.500 10 2.500 7 C1 4.800 3.600 3.600 2.800 1 M6.700 14 C4.700 11.500 8.700 10 6.700 7 C5.200 4.800 7.800 3.600 7 1 M10.900 14 C8.900 11.500 12.900 10 10.900 7 C9.400 4.800 12 3.600 11.200 1" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"/></svg>';
