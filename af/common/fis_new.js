@@ -1,6 +1,6 @@
 /* ================= leyes de Newton: carril de aluminio con su carrito, disparador de cable, puerta de horquilla, polea, tope, portapesas y cronómetro de cuatro ventanas ================= */
 // Del montaje del 25 de septiembre de 2024 (01_Fisica/Leyes_de_Newton); el cronómetro, de las fotos del 12 de marzo de 2025 (20_Instrumentos). Las medidas salen de ellas, con la cámara ajustada a la regla del carril en cuatro fotos. Sin marcas y con los rótulos en español. Medidas en mm
-MF.anc=mat('#dededb',.33,.95,{uv:true,grain:.000004,gs:.010,cloud:.035,scr:.26,dust:.012,id:'anc',frag:'{float b=texture2D(tN,vec2(vOP.x*2.3+.1,vOP.y*47.+vOP.z*39.)).a;diffuseColor.rgb*=(.97+.06*b)*(1.-vUU.x);roughnessFactor*=.90+.20*b;if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*(.50+.45*clamp(vON.y,0.,1.));diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}}'}); // aluminio anodizado claro del carril y del carrito; uv.x: lo hundido que queda, que recibe menos luz. En los recuadros y en la ventana del calibre, con luz pareja
+MF.anc=mat('#dededb',.33,.95,{uv:true,grain:.000003,gs:.010,cloud:.02,dust:.006,id:'anc',frag:'{IR.a=mix(IR.a,1.,.65);diffuseColor.rgb*=1.-.55*vUU.x;if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*(.50+.45*clamp(vON.y,0.,1.));diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}}'}); // aluminio anodizado claro del carril y del carrito, satinado y liso; uv.x: lo hundido que queda, que recibe menos luz. IR.a: el reflejo no se apaga del todo en las ranuras, y no salen manchas en lo que se mueve. En los recuadros y en la ventana del calibre, con luz pareja
 MF.tac=mat('#3b4580',.50,0,{grain:.000020,gs:.020,cloud:.10,scr:.32,wear:.34,wcol:'#7580b8',dust:.045,id:'tac'});            // plástico azul violeta de las tapas
 MF.hor=mat('#1b1c1e',.42,.02,{grain:.000024,gs:.016,cloud:.22,scr:.36,wear:.26,wcol:'#5c5d60',dust:.055,id:'hor'});         // plástico negro de la puerta y de la polea
 MF.pib=mat('#20232d',.46,.04,{grain:.000060,gs:.012,cloud:.22,scr:.30,wear:.42,wcol:'#6c7080',dust:.07,id:'pib'});          // acero pintado de azul muy oscuro: barra de los pies y placa del soporte
@@ -112,8 +112,8 @@ function portaN(B){B.add(G_PSN,MF.pes,MX(0,.0002,0,0,.5)).add(G_PSN,MF.pes,MX(0,
  const p=[[0,.0740,0],[0,.0900,0],[.0006,.0925,0],[.0042,.0962,0],[.0052,.0988,0],[.0044,.1018,0],[.0018,.1036,0],[-.0014,.1034,0],[-.0040,.1012,0],[-.0050,.0994,0]];B.add(tube(p,.0016,60,14),MF.vga).add(lathe([[0,.0735],[.0021,.0735],[.0021,.0905],[0,.0905]],.0003,22),MF.vga);return B}
 
 /* ================= soporte del disparador: placa, varilla gruesa y nuez para dos varillas en paralelo ================= */
-// La placa queda bajo el extremo del carril, entre los dos pomos. X, Z: la varilla; h: hasta dónde llega
-function soporteN(B,X,Z,h){const w=105,d=80,c=7,P=[[-w+c,-d],[w-c,-d],[w,-d+c],[w,d-c],[w-c,d],[-w+c,d],[-w,d-c],[-w,-d+c]],cx=X-88,cz=-10;B.add(placaR(redon(P,2,3),.0095,.0010,[],2,.012).applyMatrix4(MX(0,0,0,-Math.PI/2)),MF.pib,Mm(cx,2.1,cz));for(const x of[-88,88])for(const z of[-64,64])B.add(cyl(.0080,.0001,.0024,.0005,24),M.gom,Mm(cx+x,0,cz+z));
+// La placa queda bajo el extremo del carril, entre los dos pomos. X, Z: la varilla; h: hasta dónde llega; s: de qué lado de la placa sube (1, el derecho; −1, el izquierdo)
+function soporteN(B,X,Z,h,s=1,cz=Z+50){const w=105,d=80,c=7,P=[[-w+c,-d],[w-c,-d],[w,-d+c],[w,d-c],[w-c,d],[-w+c,d],[-w,d-c],[-w,-d+c]],cx=X-88*s;B.add(placaR(redon(P,2,3),.0095,.0010,[],2,.012).applyMatrix4(MX(0,0,0,-Math.PI/2)),MF.pib,Mm(cx,2.1,cz));for(const x of[-88,88])for(const z of[-64,64])B.add(cyl(.0080,.0001,.0024,.0005,24),M.gom,Mm(cx+x,0,cz+z));
  B.add(ring(.0062,.0105,.0114,.0190,.0008,40),MF.pib,Mm(X,0,Z)).add(lathe([[0,.0100],[.0060,.0100],[.0060,mm(h)],[0,mm(h)]],.0010,36,{cell:.020}),MP.cro,Mm(X,0,Z));return B}
 // nuez de fundición: una placa con dos ventanas por las que pasan las varillas, un cajón debajo de la primera, con un tornillo de lado, y una pata al final de la segunda, con otro a lo largo. a: varilla fina; b: la gruesa (x, z, en metros); y: altura de los tornillos
 const G_NUD={};
@@ -140,6 +140,11 @@ function bloqueN(par){const g=new THREE.Group(),p=new THREE.Group();par.add(g);g
  B.add(lathe([[0,mm(h/2)-.0004],[.0034,mm(h/2)-.0004],[.0034,mm(h/2)+.0028],[.0024,mm(h/2)+.0036],[.0024,mm(h/2)+.0074],[.0033,mm(h/2)+.0088],[.0033,mm(h/2)+.0170],[.0026,mm(h/2)+.0190],[0,mm(h/2)+.0190]],.0003,34),M.nik,Mm(xc,0,0)).add(cyl(.0017,-.0004,.0002,.0001,6),M.blk2,mul(Mm(xv,10,d/2),AZ)).add(ring(.0051,.0064,mm(h/2)-.0004,mm(h/2)+.0002,.0001,34),M.blk2,Mm(xv,0,0));B.done();
  P.add(lathe([[0,-mm(h/2+pin)],[.0014,-mm(h/2+pin)],[.0025,-mm(h/2+pin)+.0022],[.0025,-mm(h/2)-.0050],[0,-mm(h/2)-.0050]],.0003,26),M.ste);P.done();
  return {g,p,B,P,enc:s=>mul(Mm(s*w/2,2,0,0,s*Math.PI/2),Mm(0,0,1.6)),cab:Mm(xc,h/2+18.4,0),var:[xv,h/2]}}
+
+/* ----- banqueta de madera para levantar un aparato: tablero y dos costados. Origen: el centro de su planta, en la mesa; w, d, h: ancho, fondo y altura ----- */
+MF.mad=mat('#c0a07a',.56,0,{grain:.000010,gs:.012,cloud:.05,scr:.04,dust:.015,id:'mad',wood:{ax:'x',s:.62,k:.62,o:[.090,-.120],f:210}});
+MF.mac=mat('#b89871',.60,0,{grain:.000010,gs:.012,cloud:.05,scr:.04,dust:.012,id:'mac',wood:{ax:'z',s:.62,k:.55,o:[.110,-.080],f:210}});
+function banquetaN(B,w,d,h){const t=.0140;B.add(rbox(w,t,d,.0014,.012,2),MF.mad,MX(0,h-t/2,0));for(const s of[-1,1])B.add(rbox(t,h-t-.0012,d-.016,.0012,.010,2),MF.mac,MX(s*(w/2-.020),(h-t+.0008)/2,0));return B}
 
 /* ================= cronómetro de cuatro ventanas ================= */
 // Origen: el centro de su planta, en la mesa; +z, hacia el frente. PA: panel de 190 × 106; u, desde su izquierda; v, desde arriba (mm). VTN: las cuatro ventanas; las dos de la derecha son las que miden: el tiempo hasta el corte del haz y lo que dura

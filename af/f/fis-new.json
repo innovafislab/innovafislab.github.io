@@ -7,13 +7,13 @@
    0
   ],
   [
-   "puerta en 90",
-   "__app.setG(90);for(let i=0;i<300;i++)__app.paso(.01)",
+   "puerta en 77",
+   "__app.setG(77);for(let i=0;i<300;i++)__app.paso(.01)",
    0
   ],
   [
    "corre, a mitad",
-   "__app.setG(70);for(let i=0;i<300;i++)__app.paso(.01);__app.soltar();{let n=0;while(n++<20000&&__app.D.d<.40)__app.paso(.004)}",
+   "__app.setG(57);for(let i=0;i<300;i++)__app.paso(.01);__app.soltar();{let n=0;while(n++<20000&&__app.D.d<.40)__app.paso(.004)}",
    0
   ],
   [
@@ -99,9 +99,19 @@
    "clavija en su hembrilla"
   ],
   [
-   "cuerpo@a60",
+   "cuerpo@a61",
    "ruedaN",
    "el hilo, en la garganta de la polea"
+  ],
+  [
+   "cableAt",
+   "soporteN",
+   "el cable azul pasa por encima de la placa, apoyado"
+  ],
+  [
+   "cronoN",
+   "banquetaN",
+   "el cronómetro, sobre la banqueta"
   ]
  ],
  "vistas": [
@@ -119,8 +129,8 @@
    -0.5,
    0.25,
    0.45,
-   -0.6,
-   0.18,
+   -0.72,
+   0.16,
    0
   ],
   [
@@ -146,9 +156,9 @@
    -0.1,
    0.35,
    0.5,
-   0.39,
-   0.06,
-   -0.28
+   0.37,
+   0.14,
+   -0.3
   ],
   [
    "suelo",
@@ -166,7 +176,7 @@
    "el mueble llega al suelo de la sala, que no es una pieza"
   ],
   [
-   "clavA@a35",
+   "clavA@a36",
    "las clavijas de los cables que cambian de forma"
   ]
  ]

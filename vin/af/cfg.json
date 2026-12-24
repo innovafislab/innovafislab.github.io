@@ -1286,14 +1286,14 @@
   "name": "fis-newton",
   "lab": "fisica",
   "view": [
-   -0.7,
-   0.37,
-   1.0,
-   -0.315,
-   0.095,
-   -0.1
+   -0.62,
+   0.33,
+   1.02,
+   -0.455,
+   0.1,
+   -0.08
   ],
-  "js": "__app.setG(60);__app.applyState();__app.COT.visible=false;__app.CAL_T.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.27;i++)__app.paso(.004);window.__frz=true;",
+  "js": "__app.setG(47);__app.applyState();__app.COT.visible=false;__app.CAL_T.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.27;i++)__app.paso(.004);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
