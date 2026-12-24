@@ -42,6 +42,15 @@ uniform vec4 uTa;uniform vec2 uTy;uniform vec3 uT0,uT1;
 // si en la imagen el punto x lo tapa el tablero de al lado
 bool tapT(vec3 x){vec3 e=uOr>.5?x-uVd*3.:uCm,v=x-e,w=v+vec3(lessThan(abs(v),vec3(1e-6)))*1e-6,a=(uT0-e)/w,b=(uT1-e)/w,m=min(a,b),M=max(a,b);float s=max(m.x,max(m.y,m.z));return s<min(M.x,min(M.y,M.z))&&s>0.&&s<.999;}
 #endif
+// la base del recipiente, en el punto p, tal como está en la imagen. Donde la tapa algo que queda por delante (un aro, un hilo), el color que tiene alrededor; y si tampoco se ve, cF
+vec3 base(vec3 p,vec4 c){vec2 g=2./vec2(textureSize(tBg,0)),u=clamp(c.xy/max(c.w,1e-3)*.5+.5,g,1.-g);vec4 t=textureLod(tBg,u,0.),s=vec4(0.);
+ if(c.w>.01&&min(t.a,min(min(textureLod(tBg,u+vec2(g.x,0.),0.).a,textureLod(tBg,u-vec2(g.x,0.),0.).a),min(textureLod(tBg,u+vec2(0.,g.y),0.).a,textureLod(tBg,u-vec2(0.,g.y),0.).a)))>=1.-.96*exp2(.023-c.w))return dec(t.rgb);
+ for(int i=0;i<12;i++){float a=float(i)*.5236,r=.008+.010*float(i-i/3*3);vec3 q=p+vec3(cos(a),0.,sin(a))*r;
+#ifdef APO
+  if(length(q.xz-uAp.xy)>uAp.w-.001)continue;
+#endif
+  c=uVP*vec4(q,1.);if(c.w<.01)continue;u=c.xy/c.w*.5+.5;if(min(min(u.x,u.y),min(1.-u.x,1.-u.y))<0.)continue;t=textureLod(tBg,u,0.);if(t.a>=1.-.96*exp2(.023-c.w))s+=vec4(dec(t.rgb),1.)/r;}
+ return s.a>0.?s.rgb/s.a:cF;}
 vec3 bgAt(vec3 p,vec3 d,float L){bool s=L>0.,fo=false,me=false,tb=false,ap=false;if(L>.24&&uOr<.5)L=1.6;
 #ifdef TAB
  if(s){float t=(uTa.x-p.z)/(abs(d.z)<1e-5?1e-5:d.z);vec2 h=p.xy+d.xy*t;if(t>0.&&t<L&&h.x>uTa.y&&h.x<uTa.z&&h.y>uTy.x&&h.y<uTy.y){L=t;tb=true;}}
@@ -50,11 +59,11 @@ vec3 bgAt(vec3 p,vec3 d,float L){bool s=L>0.,fo=false,me=false,tb=false,ap=false
 #ifdef APO
  if(s){float t=apo(p,d);if(t<L){L=t;me=ap=true;tb=fo=false;}}
 #endif
- vec4 c=uVP*vec4(p+d*L,1.);vec2 u=c.xy/max(c.w,1e-3)*.5+.5,e=min(u,1.-u);float k=c.w>0.?smoothstep(-.02,.0,min(e.x,e.y)):0.;if(k>=1.){
+ vec4 c=uVP*vec4(p+d*L,1.);if(cF.x>=0.&&uOr<.5&&uDz>.5)return base(p,c);vec2 u=c.xy/max(c.w,1e-3)*.5+.5,e=min(u,1.-u);float k=c.w>0.?smoothstep(-.02,.0,min(e.x,e.y)):0.;if(k>=1.){
 #ifdef TAB
   if(s&&!tb&&tapT(p+d*L))return fdo(d,me);
 #endif
-  vec4 t=textureLod(tBg,u,0.);if(uDz>.5&&uOr<.5&&!ap){float w=wR>0.?wR:s&&(me||L>1.)?(uVP*vec4(p,1.)).w:-1.;if(w>0.){vec2 g=1.2/vec2(textureSize(tBg,0));w=1.-.96*exp2(.003-w);if(min(t.a,min(min(textureLod(tBg,u+vec2(g.x,0.),0.).a,textureLod(tBg,u-vec2(g.x,0.),0.).a),min(textureLod(tBg,u+vec2(0.,g.y),0.).a,textureLod(tBg,u-vec2(0.,g.y),0.).a)))<w)return cF.x>=0.?cF:s?fdo(d,me):fdo(dR,p.y<.004&&msa(p.xz));}}
+  vec4 t=textureLod(tBg,u,0.);if(uDz>.5&&uOr<.5&&!ap){float w=wR>0.?wR:s&&(me||L>1.)?(uVP*vec4(p,1.)).w:-1.;if(w>0.){vec2 g=2./vec2(textureSize(tBg,0));w=1.-.96*exp2(.003-w);if(min(t.a,min(min(textureLod(tBg,u+vec2(g.x,0.),0.).a,textureLod(tBg,u-vec2(g.x,0.),0.).a),min(textureLod(tBg,u+vec2(0.,g.y),0.).a,textureLod(tBg,u-vec2(0.,g.y),0.).a)))<w)return s?fdo(d,me):fdo(dR,p.y<.004&&msa(p.xz));}}
   return dec(t.rgb);}
  vec3 f=uOr>.5?dec(uCB):tm(fo?textureLod(tBc,d,0.).rgb*uFb:s?salaE(p,d,-1.):uBn);return k<=0.?f:mix(f,dec(textureLod(tBg,clamp(u,vec2(.001),vec2(.999)),0.).rgb),k);}
 `:'#if __VERSION__ >= 300\n#define TX0(s,u) textureLod(s,u,0.)\n#else\n#define TX0(s,u) texture2D(s,u)\n#endif\n'+SKYG+`uniform sampler2D tBg;uniform mat4 uVP;uniform float uOr;uniform vec3 uVd,uCm,uCB;
@@ -77,6 +86,9 @@ vec3 salaE(vec3 p,vec3 d,float l){vec3 c=l<0.?TXL(tBk,envU(d),0.).rgb*uFb:envL(d
 vec3 bgAt(vec3 p,vec3 d,float L){vec3 f;if(uOr>.5)f=dec(uCB);else f=tm(L>0.?salaE(p,d,-1.):uBn);if(L>.24&&uOr<.5)L=1.6;if(d.y<-1e-4&&p.y>0.){float t=p.y/-d.y;vec2 q=p.xz+d.xz*t;if(t<L&&q.x>uTb.x&&q.x<uTb.z&&q.y>uTb.y&&q.y<uTb.w)L=t;else if(uOr<.5&&L>1.)f=tm(TXL(tBk,envU(d),0.).rgb*uFb);}vec4 c=uVP*vec4(p+d*L,1.);vec2 u=c.xy/(c.w>1e-3?c.w:1e-3)*.5+.5;if(!(u.x>-40.&&u.x<40.&&u.y>-40.&&u.y<40.))return f;vec2 e=min(u,1.-u);float k=c.w>0.?smoothstep(-.02,.0,min(e.x,e.y)):0.;return mix(f,dec(TX0(tBg,clamp(u,vec2(.001),vec2(.999))).rgb),k);}
 `;
 function wetMat(o,name){WET.n++;const m=new THREE.ShaderMaterial(Object.assign({toneMapped:false,transparent:true},o));m.uniforms=Object.assign({},WET.u,o.uniforms||{});return m}
+// Todo lo opaco deja en la opacidad de la imagen a qué distancia está (uDz), también los hilos y las piezas sueltas que no pasan por mat(); si no, un hilo que cuelga por delante del vaso sale dibujado en su fondo. Los rótulos y las calcas dejan la de la pieza que tienen debajo
+if(CORTO)for(const k of['MeshStandardMaterial','MeshBasicMaterial'])THREE[k].prototype.onBeforeCompile=function(s){s.uniforms.uDz=this.transparent?{value:0}:uL.uDz;s.fragmentShader='uniform float uDz;\n'+s.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','gl_FragColor=vec4(outgoingLight,uDz>.5?1.-.96*exp2(-1./gl_FragCoord.w):diffuseColor.a);')};
+const calcas=()=>{WET.cp=true;if(uL.uDz.value>.5)SC.traverse(o=>{if(o.layers.mask&1)for(const m of[].concat(o.material||[]))if(m.transparent&&m.blending===THREE.NormalBlending&&!m.premultipliedAlpha){m.blending=THREE.CustomBlending;m.blendSrc=THREE.SrcAlphaFactor;m.blendDst=THREE.OneMinusSrcAlphaFactor;m.blendSrcAlpha=THREE.ZeroFactor;m.blendDstAlpha=THREE.OneFactor}})};
 const wetMesh=(par,g,m,ord=1)=>{const q=new THREE.Mesh(g,m);q.layers.set(6);q.renderOrder=ord;par.add(q);return q};
 const WVS='varying vec3 vW,vL,vN;void main(){vL=position;vN=mat3(modelMatrix)*normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
 // Piezas finas o curvas (mangueras, tubos, gotas, bordes de un vaso): dentro de un solo píxel la superficie gira mucho, y mirando un único punto salen motas y líneas a trozos que tiemblan al moverse. Ahí el color se calcula en dos o cuatro puntos del píxel y se promedia. decl: declaraciones; body: cuerpo de «vec4 pinta(vec3 vW, vec3 vN)»; pre: lo que se lee una sola vez
@@ -167,7 +179,7 @@ const _db=new THREE.Vector2();
 function drawView(cam,q,mk=1,wk=64,seg=false,ss=1,sy=ss){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:ss*Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:sy*Math.floor(q.h*pr));
  if(pal){if(!seg){BAKE.mueve();reflejo()}LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
- const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
+ if(!WET.cp)calcas();const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
  cam.layers.mask=mk;R3.render(SC,cam);
  if(WET.n){let T=rt&&rt.texture;if(!rt){const X=pal?0:Math.floor(q.x*pr),Y=pal?0:Math.floor((H-q.y-q.h)*pr),k=pal?'t1':'t2';T=WET[k];if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=WET[k]=copiaTex(w,h)}_db.set(X,Y);R3.copyFramebufferToTexture(_db,T)}
   WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg}
