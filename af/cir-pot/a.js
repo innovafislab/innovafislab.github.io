@@ -13,7 +13,7 @@ const CAJ=cajaDecadas('caj');
 const TOR=(()=>{const B=new Cuerpo(null,{mov:true}),g=B.g,a=clav(B,MX(),'y',150),b=clav(B,a.m,'g',58);B.done();const s=e=>()=>({p:e.p.clone().applyMatrix4(g.matrixWorld),d:e.d.clone().transformDirection(g.matrixWorld),c:e.c});return {B,g,cur:{p:V3(),q:new THREE.Quaternion(),s:0},pon(P){this.cur=P;g.position.copy(P.p);g.quaternion.copy(P.q);g.updateMatrixWorld(true);cable('Y2');cable('G1')},y:s(a),g_:s(b)}})();
 /* ================= los cables ================= */
 // Rojo y azul, de la fuente a la placa; amarillo, de A al amperímetro y del amperímetro a la caja; negro, de la caja a B; verde, el voltímetro
-const HF=haz(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=haz(SC,{Y1:['oy',90],K:['on',90],Y2:['oy',90],G1:['g',80],G2:['g',80]},{r:.0017}),HN=haz(SC,{N:['n',90]},{r:.0032});
+const HF=haz(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=haz(SC,{Y1:['oy',90],K:['on',90],Y2:['oy',90],G1:['g',80],G2:['g',80]},{r:.0017}),HN=haz(SC,{N:['n',170]},{r:.0032});
 /* ================= la corriente, los nudos y la potencia (vista añadida) ================= */
 const NUD=rdNudos(PLA,{r:1}),COF=corrientes(HF,['R','B'],{r:.0017}),COM_=corrientes(HM,['Y1','Y2','K'],{r:.0017}),HR={c:{}},COR=corrientes(HR,['1','2','3','4','5','6'],{r:PIHR});
 for(const k in COR.L){const m=COR.L[k].m;m.fragmentShader=m.fragmentShader.replace('vec4(1.,.97,.80,a*uA)','vec4(1.,.60,.06,min(1.,a*uA*1.3))');m.uniforms.uE.value=.00030} // en las patillas, de metal claro, el destello va en naranja

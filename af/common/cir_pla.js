@@ -20,7 +20,7 @@ function placaIns(o){const O=apa(o.k),B=O.B=new Pieza(O.g),{H,W,D}=PI;PI.uM.valu
  for(const x of[-.0615,-.0205,.0205,.0615])B.add(cyl(.0016,.0012,.0066,.0004,16),piB,MX(x,0,D/2+.0008)).add(rbox(.0018,.0054,.0012,.0002,.01,1),piB,MX(x,.0039,D/2+.0002));for(const z of[-.0072,.0072])B.add(cyl(.0016,.0012,.0066,.0004,16),piB,MX(W/2+.0008,0,z)).add(rbox(.0012,.0054,.0018,.0002,.01,1),piB,MX(W/2+.0002,.0039,z));
  // números y letras, moldeados en el plástico
  {const T=ciTex(165,55,COARSE?9:16,x=>{x.textBaseline='middle';x.textAlign='center';const f=(t,X,Z,h,r)=>{x.save();x.translate(X+82.5,Z+27.5);x.rotate(r);x.font='500 '+h+'px '+FONT;x.fillStyle='rgba(255,255,255,.75)';x.fillText(t,.07,.07);x.fillStyle='rgba(120,119,112,.72)';x.fillText(t,0,0);x.restore()};for(const c of[1,5,10,15,20,25,30,35,40,45,50,55,60]){f(String(c),PI.x(c)*1000,-16.15,1.75,0);f(String(c),PI.x(c)*1000,16.15,1.75,0)}
-   for(const l of 'abcdefghij')for(const s of[-1,1])f(l,s*81,PI.z(l)*1000,1.6,0);for(const s of[-1,1])f('W',0,s*22.6,3.6,0)});B.add(ciQ([[0,0,165,55,0]],165,55,-.0825,-.0275,8).rotateX(-Math.PI/2),ciCal(T,'piT'),MX(0,H+.00016,0))}
+   for(const l of 'abcdefghij')for(const s of[-1,1])f(l,s*81,PI.z(l)*1000,1.6,0)});B.add(ciQ([[0,0,165,55,0]],165,55,-.0825,-.0275,8).rotateX(-Math.PI/2),ciCal(T,'piT'),MX(0,H+.00016,0))}
  if(o.mas)o.mas(B,O);B.done();O.hu=(c,f,y=H)=>V3(PI.x(c),y,PI.z(f));return O}
 /* ================= componentes ================= */
 const piHi=mat('#bcbec0',.30,.88,{cloud:.3,scr:.2,id:'pih'}),PIHR=.00031; // hilo de cobre estañado, de 0,6 mm

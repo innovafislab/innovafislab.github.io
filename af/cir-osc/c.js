@@ -17,10 +17,10 @@ const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,c
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],sue:[.116,.140,0],bif:[-.006,.146,.75]},T:{osc:[.055,-.190,0],gen:[-.107,.090,.05],sue:[.078,.094,0],bif:[-.008,.150,.95]}};let LK='';
-const VIA={S:{G:{v:[[-.128,-.004],[-.070,.034],[-.034,.088]]},R:{v:[[.040,.194]]},K:{v:[[.036,.204],[.074,.226],[.108,.222]]}},T:{R:{v:[[.020,.156]]},K:{v:[[.044,.178],[.078,.166]]}}};
+const VIA={S:{},T:{}},CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
 const sal=(O,k)=>O.sal(EXI[k]);
-function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||{})};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));s(HS,'S0',sal(OS,'o0'),sal(SUE,'s'));s(HP,'R',sal(BIF,'br'),sal(SUE,'r'));s(HP,'K',sal(BIF,'bk'),sal(SUE,'k'));s(HM,'M0',sal(SUE,'m'),sal(SUE,'n'));
- {const a=OS.red();HR.set('O',...redA(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redA(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}}
+function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||CO)};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));s(HS,'S0',sal(OS,'o0'),sal(SUE,'s'));s(HP,'R',sal(BIF,'br'),sal(SUE,'r'));s(HP,'K',sal(BIF,'bk'),sal(SUE,'k'));s(HM,'M0',sal(SUE,'m'),sal(SUE,'n'));
+ {const a=OS.red();HR.set('O',...redS(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redS(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['sue',SUE],['bif',BIF]])o.sit(...L[k]);cables()}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};

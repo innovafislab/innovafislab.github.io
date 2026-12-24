@@ -61,7 +61,7 @@ function cable(k){if(!LK)return;const [a,z]=EX[k]();(k==='R'||k==='B'?HF:HM).set
 const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(mesaT(0,0,0,['RESISTENCIA','TENSIÓN','CORRIENTE'][i],'',[.095,.105,.100][i]),{f})),RTP={S:[.012,.016],T:[0,.026]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
 // el camino de la corriente por las patillas de cada resistencia
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redA(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
  for(const r of RT){const p=hacia(VM.W,RTP[LK][0],0,RTP[LK][1]);r.position.set(p.x,.0003,p.z);r.rotation.y=VM.g.rotation.y}}
 /* ================= vistas ================= */
 const VW={S:[-.02,.56],T:[0,.62],P:[-.02,.56]};

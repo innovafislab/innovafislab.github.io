@@ -21,7 +21,7 @@ setInterval(()=>{if(document.hidden)return;RUI=[0,0].map(()=>1+(Math.random()-.5
 const LAY={S:{src:[-.165,-.030,.06],pla:[-.122,.122,0],am:[.035,-.018,.03],vm:[.170,-.020,-.04],caj:[.100,.150,0],cf:[.176,.140,3.06,-.45],d:{r:[-2.30,.32],b:[-2.15,.30],y:[2.05,.32],k:[1.30,.26]}},
  T:{src:[-.045,-.204,0],pla:[-.088,.082,0],am:[.010,-.022,0],vm:[.112,-.026,-.03],caj:[.106,.146,0],cf:[.022,.206,3.0,-.45],d:{r:[-2.60,.32],b:[-2.15,.30],y:[2.40,.36],k:[.50,.26]}}};let LK='';
 // por dónde pasa en la mesa un cable que, si no, rozaría algo. Y2m y G1m: con las clavijas fuera
-const VIA={S:{B:[[-.225,.036],[-.200,.072]]},T:{}};
+const VIA={S:{B:[[-.225,.036],[-.200,.072]]},T:{R:[[-.088,.0090,-.078]]}};
 // rótulos en la mesa, delante de cada polímetro: [x, z] desde el centro de su borde de abajo
 const RT={am:mesaT(0,0,0,'CORRIENTE','',.120),vm:mesaT(0,0,0,'TENSIÓN','',.120)},RTP=[0,.022];
 const VL=rdVu();let FU=null; // FU: si las dos clavijas están fuera de la caja
@@ -45,7 +45,7 @@ function cable(k){if(!LK)return;const [H,a,b]=CB[k];H.set(k,a(),b(),VIA[LK][k],C
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['am',AM],['vm',VM],['pla',PLA],['caj',CAJ]])o.sit(...L[k]);const W=PLA.W;RR.forEach((r,i)=>r.pon(rdEn(W,i)));PZ.r.pon(rdMu(W,'r',...L.d.r));PZ.b.pon(rdMu(W,'b',...L.d.b));PZ.y.pon(rdMu(W,'a',...L.d.y));PZ.k.pon(rdMu(W,'k',...L.d.k));lleva(false);for(const k in CB)cable(k);caminos();
  for(const [k,o] of[['am',AM],['vm',VM]]){const p=hacia(o.W,RTP[0],0,RTP[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}
- const s=SRC.red();HN.set('N',...redA(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
+ const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
 /* ================= la potencia de la carga (vista añadida) ================= */
 // Las resistencias puestas de la caja se calientan: bajo cada interruptor de los de dentro, un resplandor según la potencia que recibe esa resistencia, respecto de la mayor que puede dar el circuito
 const PTC=(()=>{const P=[],Q=[],K=[],I=[],R=.0170,y=mm(CD.yp+.35);CAJ.J.forEach(([f,c],i)=>{const x=mm(CDu(CD.u[c])),z=mm(CDv(CD.v[f]+9.6));for(const [a,b] of[[-1,-1],[1,-1],[1,1],[-1,1]]){P.push(x+a*R,y,z+b*R);Q.push(a,b);K.push(0)}const q=4*i;I.push(q,q+2,q+1,q,q+3,q+2)});

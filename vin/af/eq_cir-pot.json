@@ -2,10 +2,10 @@
  "n": 1,
  "bb": [
   4,
-  126.18,
-  136.48,
-  18.91
+  125.86,
+  136.84,
+  19.04
  ],
- "html": "<text x=\"4.0\" y=\"139.3\" class=\"m a\" style=\"font-size:13px\" data-eq=\"1\">P <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> V<tspan dy=\"3.6\" font-size=\"9.4\">th</tspan><tspan dy=\"-8.5\" dx=\"-8.6\" font-size=\"9.4\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"4.9\" dx=\"4.5\"> </tspan>R<tspan dy=\"3.6\" font-size=\"9.4\">L</tspan><tspan dy=\"-3.6\"> </tspan><tspan font-family=\"KaTeX_Main\">/(</tspan>R<tspan dy=\"3.6\" font-size=\"9.4\">th</tspan><tspan dy=\"-3.6\"> </tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">+</tspan> R<tspan dy=\"3.6\" font-size=\"9.4\">L</tspan><tspan dy=\"-3.6\"> </tspan><tspan font-family=\"KaTeX_Main\">)</tspan><tspan dy=\"-4.9\" dx=\"1.3\" font-size=\"9.4\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"4.9\"> </tspan></text>",
+ "html": "<text x=\"4.0\" y=\"139.3\" class=\"m a\" style=\"font-size:13px\" data-eq=\"1\">P<tspan dy=\"3.6\" font-size=\"9.4\">s</tspan><tspan dy=\"-3.6\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> V<tspan dy=\"3.6\" font-size=\"9.4\">th</tspan><tspan dy=\"-8.5\" dx=\"-8.6\" font-size=\"9.4\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"4.9\" dx=\"4.5\"> </tspan>R<tspan dy=\"3.6\" font-size=\"9.4\">e</tspan><tspan dy=\"-3.6\"> </tspan><tspan font-family=\"KaTeX_Main\">/(</tspan>R<tspan dy=\"3.6\" font-size=\"9.4\">th</tspan><tspan dy=\"-3.6\"> </tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">+</tspan> R<tspan dy=\"3.6\" font-size=\"9.4\">e</tspan><tspan dy=\"-3.6\"> </tspan><tspan font-family=\"KaTeX_Main\">)</tspan><tspan dy=\"-4.9\" dx=\"1.3\" font-size=\"9.4\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"4.9\"> </tspan></text>",
  "blk": "circuitos"
 }

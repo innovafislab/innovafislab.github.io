@@ -11,7 +11,7 @@ const PLA=rdPlaca('pla'),HOJ=hojaTh('hoj'),RES=new Resis(6),RR=[0,1,2,3,4,5].map
 const PZ={r:rdPinza('r',()=>cable('R')),b:rdPinza('b',()=>cable('B')),y:rdPinza('y',()=>cable('Y')),k:rdPinza('k',()=>cable('K'))};
 const PUE=(()=>{const a=rdA(RDN.w),b=rdA(33),B=new Pieza(null,{mov:true}),g=B.g,s=a.distanceTo(b)/2;rdPu(B,MX(0,-.0062,0),s,COCV.g);B.done();const x=b.clone().sub(a).normalize(),y=V3(0,1,0),m=new THREE.Matrix4().makeBasis(x,y,x.clone().cross(y)).setPosition(a.add(b).multiplyScalar(.5).setY(PI.H+.0062));return {B,g,cur:{p:V3(),q:new THREE.Quaternion(),s:0},pon(P){this.cur=P;g.position.copy(P.p);g.quaternion.copy(P.q);g.updateMatrixWorld(true)},en:W=>rdPo(mul(W,m)),me:(x,z,a)=>rdPo(mul(MX(x,.0009,z,0,a),MX(0,0,0,-(Math.PI/2-.02))))}})();
 /* ================= los cables ================= */
-const HF=haz(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=haz(SC,{Y:['oy',90],K:['on',90]},{r:.0017}),HN=haz(SC,{N:['n',90]},{r:.0032});
+const HF=haz(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=haz(SC,{Y:['oy',90],K:['on',90]},{r:.0017}),HN=haz(SC,{N:['n',170]},{r:.0032});
 /* ================= la corriente y los nudos (vista añadida) ================= */
 const NUD=rdNudos(PLA,{r:1}),COF=corrientes(HF,['R','B'],{r:.0017}),COM_=corrientes(HM,['Y','K'],{r:.0017}),HR={c:{}},COR=corrientes(HR,['1','2','3','4','5','6'],{r:PIHR});
 for(const k in COR.L){const m=COR.L[k].m;m.fragmentShader=m.fragmentShader.replace('vec4(1.,.97,.80,a*uA)','vec4(1.,.60,.06,min(1.,a*uA*1.3))');m.uniforms.uE.value=.00030} // en las patillas, de metal claro, el destello va en naranja
