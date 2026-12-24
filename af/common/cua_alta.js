@@ -3,7 +3,7 @@
 CU.por=mat('#c6bfae',.19,0,{cloud:.18,scr:.10,id:'por'});                                                     // cerámica vidriada de los aisladores
 CU.gra=mat('#3a424d',.46,0,{grain:.000016,gs:.020,cloud:.2,scr:.2,id:'gra'});                                 // plástico gris azulado de los tornillos moleteados
 CU.fnd=mat('#19181b',.58,0,{grain:.000016,gs:.018,cloud:.22,scr:.26,wear:.25,wcol:'#57565a',id:'fnd'});       // funda negra del tubo
-CU.cur=mat('#b01509',.34,0,{grain:.000006,gs:.020,cloud:.14,scr:.24,id:'cur'});                               // plástico rojo de los cursores
+CU.cur=mat('#bb3527',.36,0,{grain:.000006,gs:.020,cloud:.14,scr:.24,id:'cur'});                               // plástico rojo de los cursores
 CU.cha=mat('#b9bab6',.33,.88,{cloud:.30,scr:.40,brush:2,id:'cha'});                                           // pletina de acero de los brazos
 // dobla una chapa hecha con cuExt (x, lo largo; y, el alto; z, el grueso) y la cierra en un tubo de radio interior ri. R: radio en el que se mide lo largo. El punto x = 0 queda mirando a +z
 const cuCurva=(g,ri,R)=>{const f=q=>{const P=q.attributes.position.array,N=q.attributes.normal.array;for(let i=0;i<P.length;i+=3){const t=P[i]/R,s=Math.sin(t),c=Math.cos(t),r=ri+P[i+2],a=N[i],b=N[i+2];P[i]=r*s;P[i+2]=r*c;N[i]=a*c+b*s;N[i+2]=-a*s+b*c}return q};f(g);if(g.lo)f(g.lo);return g};
