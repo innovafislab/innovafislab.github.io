@@ -19,9 +19,18 @@ def auto(k,v):
     if v[8] and not ca:
         h=[q for q in (a,b) if not q.startswith('cuerpo')]
         if not h or v[0]<.0015: return 'mismo cuerpo'
-for st in sorted(os.listdir(f'{D}/out/{A}')):
+BK=os.path.dirname(os.path.abspath(__file__));RF=f'{D}/out/{A}/inicial.bin';R0=None
+if not os.path.exists(BK+'/fism') or os.path.getmtime(BK+'/fism')<os.path.getmtime(BK+'/fism.c'): subprocess.run(['gcc','-O3','-march=native','-fopenmp','-o',BK+'/fism',BK+'/fism.c','-lm'],check=True)
+def cruza(f):
+    # las parejas que no se han movido desde el estado inicial no se vuelven a mirar
+    global R0
+    if R0 is None and os.path.exists(RF): R0=subprocess.run([BK+'/fism',RF],capture_output=True,text=True).stdout.split('\n')
+    if R0 is None: return subprocess.run([BK+'/fism',f],capture_output=True,text=True).stdout.split('\n')
+    if f==RF: return R0
+    L=subprocess.run([BK+'/fism',f,RF],capture_output=True,text=True).stdout.split('\n');C=set(L[0].split()[1:]);return [l for l in R0 if l and not (l.split()[0] in C or l.split()[1] in C)]+L[1:]
+for st in sorted(os.listdir(f'{D}/out/{A}'),key=lambda s:(not s.startswith('inicial'),s)):
     if not st.endswith('.bin'): continue
-    n=st[:-4];P=json.load(open(f'{D}/out/{A}/{n}.json'));R=subprocess.run([f'{D}/fis',f'{D}/out/{A}/{st}'],capture_output=True,text=True).stdout.split('\n')
+    n=st[:-4];P=json.load(open(f'{D}/out/{A}/{n}.json'));R=cruza(f'{D}/out/{A}/{st}')
     par=list(range(len(P)));pg=list(range(len(P)))
     def fi(p,x):
         while p[x]!=x: p[x]=p[p[x]];x=p[x]
@@ -53,7 +62,7 @@ for st in sorted(os.listdir(f'{D}/out/{A}')):
             if k not in X or v[0]>X[k][0]: X[k]=v
     print(f'== {A} · {n}: {len(P)} piezas, {len(name) and len(set(name.values()))} objetos')
     for k,v in sorted(X.items(),key=lambda t:-t[1][0]):
-        w=just(*k) or auto(k,v) or ('cable en su clavija' if ('haz@' in k[0])!=('haz@' in k[1]) and (.0018<v[0]<.0021 and .0044<v[1]<.0057 or .0018<v[0]<.0040 and .0074<v[1]<.0095 and re.search('teslametro|fuente|sondaAx|tomaRed|osciloscopio2|generador',k[0]+k[1]) or .0010<v[0]<.0043 and .0055<v[1]<.0095 and re.search('teslaF|sondaH',k[0]+k[1])) else None)
+        w=just(*k) or auto(k,v) or ('cable en su clavija' if ('haz@' in k[0])!=('haz@' in k[1]) and (.0018<v[0]<.0021 and .0044<v[1]<.0057 or .0018<v[0]<.0040 and .0074<v[1]<.0095 and re.search('teslametro|fuente|sondaAx|tomaRed|osciloscopio2|generador',k[0]+k[1]) or .0010<v[0]<.0043 and .0055<v[1]<.0095 and re.search('teslaF|sondaH|amplificador',k[0]+k[1]) or .0018<v[0]<.0024 and .0044<v[1]<.0078 and 'puntaS' in k[0]+k[1]) else None)
         if w:
             if V: print('   justificado:',k,f'{v[0]*1000:.1f} mm',w)
             continue
