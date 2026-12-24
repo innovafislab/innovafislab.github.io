@@ -85,4 +85,4 @@ function bancoMM(o){const {W,H,D,t,X,Y,zp}=BM,O=apa(o.k),B=new Cuerpo(O.g),I=new
  O.uv=p=>{const e=p.clone().applyMatrix4(I);return [e.x*1000+125.5,91-e.y*1000,e.z]};O.tecla=p=>{const [u,v,z]=O.uv(p);if(z<-.006)return null;if(Math.hypot(u-BM.pw[0],v-BM.pw[1])<10)return 'POW';for(let i=0;i<14;i++)if(Math.abs(u-BM.ku(i))<BM.kw/2+1.2&&Math.abs(v-BM.kv(i))<BM.kh/2+1.2)return BM.K[i][0];return null};
  O.vista=(k=1)=>{const e=Math.asin(O.n.y),q=2*Math.tan(CAM.fov*DEG/2),d=Math.max(H*1.25/q,W*1.10/(q*CAM.aspect))*k;return [hacia(O.M,0,H/2,0),d,Math.atan2(O.n.x,O.n.z),Math.max(.16,e)]};return O}
 // teclas e interruptor: un toque; doble clic: acerca la vista. fn(id): se ha pulsado una tecla; enc(): el interruptor
-const bmmK=(O,fn,enc)=>{const k=O.k;tag(O.B,k);tag(O.Bp,k+'p');KEYS[k]={tap(h){const t=O.tecla(h.point);if(t==='POW')enc();else if(t)fn(t)},dbl:()=>O.vista()};KEYS[k+'p']={tap:enc,dbl:()=>O.vista()}};
+const bmmK=(O,fn,enc)=>{const k=O.k;tag(O.B,k);tag(O.Bp,k+'p');KEYS[k]={tap(h){const t=O.tecla(h.point);if(t==='POW')enc();else if(t)fn(t)},dbl:()=>O.vista(),des:1};KEYS[k+'p']={tap:enc,dbl:()=>O.vista(),des:1}};

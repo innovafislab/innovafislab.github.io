@@ -65,7 +65,7 @@ function augSync(){CEL.ver(AUGON);const N=AUGON?130*Math.sqrt(Math.max(0,solve()
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const b=s.bm||{};S={n:Math.round(f('n',0,SHT.length,0)),d:f('d',DMIN,DMAX,DMAX),bm:{on:b.on!==false,fn:FNS.includes(b.fn)?b.fn:'CAP'}}}
 const vRegla=x=>()=>[hacia(BNC.W,x(),BO.e,.034),.40,BNC.g.rotation.y,.72];
-const KEYS={ban:{dbl:vRegla(()=>XI)},pln:{tap(h){const i=PLA.findIndex(p=>p.B.casters.includes(h.object));if(i<0)return;setN(PLA[i].q>=.5?S.n-1:S.n+1)}}, // un toque en la pila mete la siguiente; en las ya puestas, saca la última
+const KEYS={ban:{dbl:vRegla(()=>XI)},pln:{tap(h){const i=PLA.findIndex(p=>p.B.casters.includes(h.object));if(i<0)return;setN(PLA[i].q>=.5?S.n-1:S.n+1)},dbl:false}, // un toque en la pila mete la siguiente; en las ya puestas, saca la última; dos seguidos, dos planchas
  mov:{grab(h){if(S.n)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const I=new THREE.Matrix4().copy(BNC.W),bx=q=>q.clone().applyMatrix4(I).x;if(I.invert)I.invert();else I.getInverse(BNC.W);const o=DN+bx(p);return {move(){const q=planePt(n,h.point);if(q)setD(o-bx(q))},end(){mide()}}},dbl:vRegla(()=>XI-DN)}};
 tag(BNC.B,'ban');tag(MB,'mov');for(const p of PLA)tag(p.B,'pln');bmmK(MM,tecla,enciende);
 const HLG={mov:[MB]};

@@ -104,7 +104,7 @@ function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(Ar
  S={ori:s.ori===1?1:0,p:{z:m(p.z,RJ.z),r:m(p.r,RJ.r)},on:s.on!==false,u:[q(u[0],0,12,i.u[0]),q(u[1],0,2,i.u[1])],am:s.am!==false,d:podP('na',s.d)?s.d:i.d,tr:Math.round(q(s.tr,0,2,0)),ac:s.ac?1:0,ce:q(s.ce,-1.5,1.5,0)}}
 /* ================= piezas que se manejan ================= */
 const aRej=()=>{const p=planePt(V3(0,1,0),V3());if(!p)return;const [z,r]=deSc(p);if(z>-.6&&z<RJ.z+.6&&r>-.6&&r<RJ.r+.6)setP(z,r,true)}; // un toque en la rejilla lleva la punta a ese punto
-const KEYS={bob:{tap:aRej,dbl:()=>[BOB.cen(),.62,-.50,.30]},rej:{tap:aRej,dbl:()=>{const [x,z]=aSc(11,7);return [V3(x,0,z),.70,0,1.40]}},fu:{dbl:()=>FU.vista()},fus:{tap:enchufa,dbl:()=>FU.vista()},tes:{dbl:()=>TES.vista()},teS:{tap(){setAc(!S.ac)},dbl:()=>TES.vista()},
+const KEYS={bob:{des:1,tap:aRej,dbl:()=>[BOB.cen(),.62,-.50,.30]},rej:{des:1,tap:aRej,dbl:()=>{const [x,z]=aSc(11,7);return [V3(x,0,z),.70,0,1.40]}},fu:{dbl:()=>FU.vista()},fus:{des:1,tap:enchufa,dbl:()=>FU.vista()},tes:{dbl:()=>TES.vista()},teS:{des:1,tap(){setAc(!S.ac)},dbl:()=>TES.vista()},
  son:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const [z0,r0]=deSc(p),a=S.p.z-z0,b=S.p.r-r0;agarra=true;return {move(){const q=planePt(n,h.point);if(q){const [z,r]=deSc(q);setP(z+a,r+b)}},end(){agarra=false;setP(S.p.z,S.p.r,true)}}},dbl:()=>{const [x,z]=aSc(SV.z,SV.r);return [V3(x-.10,CMG.y*.7,z),.62,az,Math.max(el,.55)]}}};
 tag(BOB.B,'bob');tag(SNO.B,'son');tag(FU.B,'fu');tag(FU.SW,'fus');tag(TES.B,'tes');tag(TES.T,'teS');tag(REG.B,'reg');KEYS.reg={tap(){mide2R(true)},dbl:false};
 [['fv',FU.V,0,.05,1],['fa',FU.A,1,.01,.25]].forEach(([k,V,i,p,r])=>mandoK(k,V,{get:()=>S.u[i],set:v=>setU(i,v),p,r},()=>FU.vista()));
