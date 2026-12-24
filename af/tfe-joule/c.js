@@ -1,58 +1,65 @@
-
 /* ================= estado y física ================= */
 const PMX=104,GN=['CO₂','N₂'],TAUT=9,TAUP=1.3; // presión máxima (kPa); lo que tarda en estabilizarse la temperatura y la presión (s)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: coeficiente de cada gas con ese disco poroso (K/kPa), temperatura del laboratorio (°C), diferencia entre las dos sondas (K), calibración del manómetro y presión de cada botella (bar)
 function newLab(){const u=()=>rnd()*2-1,T=21.2+rnd()*2.4,k=.975+u()*.012;return {mu:[.01112*k*(1-.0042*(T-20)),.00228*k*(1-.005*(T-20))],T,o:(rnd()<.5?-1:1)*(.02+.03*rnd()),k:1+u()*.012,pb:[57.3+1.32*(T-20)-1,130+rnd()*45]}}
-let LAB=newLab();const SESV=1;
-// m: pantallas del medidor; cada una, [sonda, sonda que se resta (−1: ninguna), kelvin, tara (o null)]
-const initState=()=>({g:0,on:1,p:100,m:[[0,-1,0,null],[1,0,1,null]],aj:null});
-let S=initState(),PIN=null;
-// D: botella y llave de paso de cada gas (0, cerrada; 1, abierta), giro del reductor, presión en el aparato (kPa) y en el reductor (bar), diferencia de temperatura que ven las sondas (K), deriva y ruido, y temblor de las agujas
-const D={b:[1,0],o:[1,0],r:[1,0],P:100,Pr:[4.9,0],Ph:[0,0],w:0,d:0,dr:0,n:[0,0],tm:0,sh:0,st:0,ph:0,te:0,tq:0,fl:1};
+let LAB=newLab();const SESV=2;
+// g: gas elegido; vb, vl: volante de su botella y llave de salida de su manorreductor, abiertos (1) o cerrados (0); p: presión pedida con el tornillo (kPa); m: pantallas del medidor; cada una, [sonda, sonda que se resta (−1: ninguna), kelvin, tara (o null)]; aj: ajuste de las sondas; re: qué pantalla va al registrador
+const initState=()=>({g:0,vb:1,vl:1,p:100,m:[[0,-1,0,null],[1,0,1,null]],aj:null,re:0});
+let S=initState();
+// D: gc, botella a la que está enchufada la goma; b, o: volante y llave de cada botella (0, cerrada; 1, abierta); r: giro del tornillo del reductor; sq: 1, abriendo en orden (la botella y luego la llave); -1, cerrando en orden; 0, cada cosa por su cuenta; P: presión en el aparato (kPa); Pr, Ph: las de los dos manómetros del reductor (bar); d: diferencia de temperatura que ven las sondas (K); dr, n: deriva y ruido; te, tq, sh, st: temblor de las agujas; tk, tz: pulsadores del medidor
+const D={gc:0,b:[1,0],o:[1,0],r:[1,0],sq:0,P:100,Pr:[4.9,0],Ph:[0,0],w:0,d:0,dr:0,n:[0,0],tm:0,sh:0,st:0,ph:0,te:0,tq:0,tk:Array(10).fill(0),tz:Array(10).fill(0)};
 // en el serpentín se pierde presión: la que hay que poner en el reductor es bastante mayor que la que llega al tubo de vidrio
 const PRE=P=>{const a=1+P/100,G=a*a-1;return Math.sqrt(a*a+4.68*Math.pow(Math.max(G,0),1.75))-1},caudal=P=>{const a=1+P/100;return (a*a-1)/3};
 const golpe=a=>{D.sh=Math.max(D.sh,a);D.st=0};
-const signo=()=>D.b[S.g]>.02||D.o[S.g]>.02;
-// lo que se mueve lo anuncia cada pieza al girar; las cifras, aquí. Sin nada en marcha, el medidor se vuelve a mirar cuando toca renovar la lectura
-const CIF=[false,false];let ZGAS=null;
-function paso(dt){if(dt<=0)return 1;let mv=false;for(let q=dt;q>1e-6;q-=.1)mv=avanza(Math.min(q,.1))||mv;const l=gasStep(Math.min(dt,.1)),g=GOL.paso(dt);wSync();suena(dt);for(const i of[0,1])if(CIF[i]){CIF[i]=false;ZN.cifra(DSM[i])}
- if(l)for(const z of ZGAS||(ZGAS=gasZonas()))ZN.M.push(z);return l||mv&&ZN.hay()>0?true:mv||g?1:Math.max(30,500-D.tm*1000)}
-function avanza(dt){let mv=false;const g=S.g,h=1-g,ir=(o,k,q,v)=>{const d=q-o[k];if(!d)return false;o[k]+=cl(d,-dt*v,dt*v);return true},b0=D.b.slice(),o0=D.o.slice();
- // al abrir: primero la botella y luego la llave de paso; al cerrar, al revés. La otra botella se queda cerrada y con el reductor aflojado
- if(S.on&&D.o[h]<=0){mv=ir(D.b,g,1,1.5)||mv;if(D.b[g]>=1){if(D.o[g]<=0)golpe(.012);mv=ir(D.o,g,1,2)||mv}}else{mv=ir(D.o,g,0,2)||mv;if(D.o[g]<=0)mv=ir(D.b,g,0,1.5)||mv}
- mv=ir(D.o,h,0,2)||mv;if(D.o[h]<=0)mv=ir(D.b,h,0,1.5)||mv;mv=ir(D.r,g,S.p/PMX,1.6)||mv;mv=ir(D.r,h,0,.9)||mv;
- for(const i of[0,1]){if(D.b[i]!==b0[i]&&(b0[i]===0||b0[i]===1)){SON.volante(PVO[i],.62,1);if(b0[i]===0)SON.roce({r:'r',f:[['bandpass',1500,.8]],v:.16,a:.05,s:.10,d:.42,p:PVO[i],t:.10})}if(D.b[i]!==b0[i]&&(D.b[i]===0))SON.metal(PVO[i],.16,.8);if(D.o[i]!==o0[i]&&(o0[i]===0||o0[i]===1))for(let k=0;k<6;k++)setTimeout(()=>SON.tecla(PLL[i],.8),k*75)}
- // presiones: la de la botella solo se ve con su grifo abierto; al cerrarlo, el manorreductor se vacía por el aparato
- for(const i of[0,1]){const q=D.b[i]>0?LAB.pb[i]:0,l=D.b[i]>0?PRE(D.r[i]*PMX):0;D.Ph[i]+=(q-D.Ph[i])*(1-Math.exp(-dt/(D.b[i]>0?.25:.55)));D.Pr[i]+=(l-D.Pr[i])*(1-Math.exp(-dt/(D.b[i]>0?.22:.60)));if(Math.abs(q-D.Ph[i])>.2||Math.abs(l-D.Pr[i])>.01)mv=true}
- const P0=D.P,q=D.o[g]*(D.b[g]>0||D.Pr[g]>.02?1:0)*(D.b[g]>0?D.r[g]*PMX:Math.min(D.r[g]*PMX,D.Pr[g]*20));D.P+=(q-D.P)*(1-Math.exp(-dt/TAUP));if(Math.abs(q-D.P)<.02)D.P=q;else mv=true;
+let uT=0; // cuándo se dio el último paso
+function paso(dt){if(dt<=0)return true;let mv=false;for(let q=Math.min(dt,2);q>1e-6;q-=.1)mv=avanza(Math.min(q,.1))||mv;uT=performance.now();const t=teclas(dt),g=GOL.paso(dt),l=gasStep(Math.min(dt,.1));wSync();suena(dt);return !!(mv||t||g||l||GOL.t<2.2)}
+// con todo quieto, la temperatura sigue cambiando: se cuenta sin dibujar, y solo se vuelve a dibujar cuando cambia una cifra
+setInterval(()=>{const n=performance.now(),q=(n-uT)/1000;if(RUN||document.hidden||window.__frz||WIN||q<.25)return;uT=n;let c=false;for(let r=Math.min(q,1);r>1e-6;r-=.1)c=avanza(Math.min(r,.1))||c;if(c){wSync();VRS++;invalidate()}},300);
+function teclas(dt){let m=false;for(let i=0;i<10;i++){D.tk[i]=Math.max(0,D.tk[i]-dt);const d=(D.tk[i]>0?1:0)-D.tz[i];if(Math.abs(d)>1e-6){D.tz[i]+=cl(d,-dt*14,dt*22);m=true}if(D.tk[i]>0)m=true}return m}
+// devuelve true si se ha movido algo que se ve o ha cambiado una cifra
+function avanza(dt){let mv=false;const g=D.gc,h=1-g,yo=S.g===g,vb=yo?S.vb:0,vl=yo?S.vl:0,sq=yo?D.sq:-1,ir=(o,k,q,v)=>{const d=q-o[k];if(!d)return false;o[k]+=cl(d,-dt*v,dt*v);return true},b0=D.b.slice(),o0=D.o.slice();
+ mv=ir(D.b,g,vb,1.5)||mv;
+ // al abrir en orden, la llave espera a la botella; al cerrar, a que el manorreductor se haya vaciado por el aparato
+ if(vl?sq<=0||D.b[g]>=1:sq>=0||D.b[g]<=0&&D.Pr[g]<.05&&D.Ph[g]<.1){if(vl&&D.o[g]<=0&&D.Pr[g]>.1)golpe(.012);mv=ir(D.o,g,vl,2)||mv}
+ mv=ir(D.r,g,yo||D.Pr[g]>.05?S.p/PMX:0,1.6)||mv;mv=ir(D.r,h,0,.9)||mv;
+ for(const i of[0,1]){if(D.b[i]!==b0[i]&&(b0[i]===0||b0[i]===1)){SON.valvula(PVO(i));if(b0[i]===0)SON.roce({r:'r',f:[['bandpass',1500,.8]],v:.14,a:.05,s:.10,d:.42,p:PVO(i),t:.10})}if(D.b[i]!==b0[i]&&D.b[i]===0)SON.toca('tope',{v:.13,p:PVO(i)})||SON.metal(PVO(i),.12,.8);if(D.o[i]!==o0[i]&&(o0[i]===0||o0[i]===1))for(let k=0;k<6;k++)setTimeout(()=>SON.muesca(PLL(i),.8),k*75)}
+ // presiones: el manorreductor solo se vacía si su llave está abierta
+ for(const i of[0,1]){const a=D.b[i]>0,s=i===g&&D.o[i]>0,q=a?LAB.pb[i]:s?0:D.Ph[i],l=a?PRE(D.r[i]*PMX):s?0:D.Pr[i];D.Ph[i]+=(q-D.Ph[i])*(1-Math.exp(-dt/(a?.25:.55)));D.Pr[i]+=(l-D.Pr[i])*(1-Math.exp(-dt/(a?.22:.60)));if(Math.abs(q-D.Ph[i])>.2||Math.abs(l-D.Pr[i])>.01)mv=true}
+ const P0=D.P,q=D.o[g]*(D.b[g]>0?D.r[g]*PMX:Math.min(D.r[g]*PMX,Math.max(0,D.Pr[g]-.02)*20));D.P+=(q-D.P)*(1-Math.exp(-dt/TAUP));if(Math.abs(q-D.P)<.02)D.P=q;else mv=true;
  // temperatura: el gas se enfría al cruzar el disco, y las sondas y el vidrio tardan en seguirlo
  const T=-LAB.mu[g]*D.P;D.d+=(T-D.d)*(1-Math.exp(-dt/TAUT));D.dr+=-D.dr*dt/160+.0075*Math.sqrt(2*dt/160)*(rnd()+rnd()+rnd()-1.5)*2;
  // el medidor renueva las cifras dos veces por segundo
- D.tm+=dt;if(D.tm>=.499){D.tm=0;D.n=[(rnd()+rnd()-1)*.0052,(rnd()+rnd()-1)*.0052];mide()}
+ D.tm+=dt;if(D.tm>=.499){D.tm=0;D.n=[(rnd()+rnd()-1)*.0052,(rnd()+rnd()-1)*.0052];mv=mide()||mv}
  if(D.sh>1e-4){D.sh*=Math.exp(-dt/.30);D.st+=dt;mv=true}else D.sh=0;
  {const a=Math.abs(D.P-P0)/Math.max(dt,.001);D.te+=(Math.min(1,a/60)-D.te)*(1-Math.exp(-dt/.16));if(D.te>.004){D.tq+=dt;mv=true}else D.te=0}
- D.ph+=dt;return mv}
+ D.ph+=dt;
+ // cerrada la primera, la goma pasa a la otra botella y se abre
+ if(!yo&&D.o[g]<=0&&D.b[g]<=0){D.gc=S.g;D.sq=1;D.P=0;SON.tubo(PLL(g),1.12);setTimeout(()=>SON.tubo(PLL(D.gc),.94),330);fundido(()=>{cual();SC.updateMatrixWorld(true);gasPos();BAKE.request()});golpe(.016);mv=true}
+ return mv}
 // lo que marca cada sonda (°C); la segunda, a la salida
 const sonda_=i=>i>1?NaN:LAB.T+Math.sin(D.ph/170)*.06+(i?D.d+LAB.o+D.dr+D.n[1]+(S.aj??0):D.n[0]);
-function mide(){const q=S.m.map(([a,b,k,t])=>{let v=sonda_(a);if(b>=0)v-=sonda_(b);else if(k)v+=273.15;const f=b>=0||t!==null;if(t!==null)v-=t;return isNaN(v)?'----':v.toFixed(f?2:1).replace('-0.00','0.00')});for(const i of[0,1])if(DS[i].set(q[i]))CIF[i]=true;
- const L=new Set();S.m.forEach(([a,b,k,t],i)=>{L.add(2*a+i);if(b>=0)L.add(2*b+i);const o=8+4*i;L.add(k||b>=0||t!==null?o+1:o);if(b>=0)L.add(o+2);if(t!==null)L.add(o+3)});if(S.aj!==null)L.add(16);L.add(17);const s=[...L].join();if(s!==D.pi){D.pi=s;pilotos(L);invalidate()}if(PIN)rotulos()}
+function mide(){let c=false;S.m.forEach(([a,b,k,t],i)=>{let v=sonda_(a);if(b>=0)v-=sonda_(b);else if(k)v+=273.15;const f=b>=0||t!==null;if(t!==null)v-=t;if(DS[i].set(isNaN(v)?'----':v.toFixed(f?2:1).replace('-0.00','0.00')))c=true});
+ const L=new Set();S.m.forEach(([a,b,k,t],i)=>{L.add(2*a+i);if(b>=0)L.add(2*b+i);const o=8+4*i;L.add(k||b>=0||t!==null?o+1:o);if(b>=0)L.add(o+2);if(t!==null)L.add(o+3)});if(S.aj!==null)L.add(16);L.add(17+S.re);const s=[...L].join();if(s!==D.pi){D.pi=s;pilotos(L);c=true}return c}
 // pulsadores del medidor. f: pantalla (0, 1); k: 0, sonda; 1, °C o K; 2, diferencia; 3, poner a cero
-function pulsaM(f,k){SON.boton(PME(),1);const m=S.m[f];if(k===0){if(m[1]>=0){let b=m[1];do b=(b+1)%4;while(b===m[0]);m[1]=b}else m[0]=(m[0]+1)%4;m[3]=null}else if(k===1){if(m[1]<0&&m[3]===null)m[2]=m[2]?0:1}else if(k===2){m[1]=m[1]>=0?-1:(m[0]?0:1);m[2]=m[1]>=0?1:0;m[3]=null}else if(m[3]!==null)m[3]=null;else{const a=sonda_(m[0]),v=m[1]>=0?a-sonda_(m[1]):a+(m[2]?273.15:0);if(!isNaN(v))m[3]=v}mide();sig()}
-function ajuste(){SON.boton(PME(),1);if(S.aj!==null)S.aj=null;else{S.aj=0;S.aj=sonda_(0)-sonda_(1)}mide();sig()}
+const hunde=i=>{D.tk[i]=.13;SON.toca('tecla',{v:.44,p:PME(),k:.94+.08*Math.random()})||SON.boton(PME(),1)};
+function pulsaM(f,k){hunde(4*f+k);const m=S.m[f];if(k===0){if(m[1]>=0){let b=m[1];do b=(b+1)%4;while(b===m[0]);m[1]=b}else m[0]=(m[0]+1)%4;m[3]=null}else if(k===1){if(m[1]<0&&m[3]===null)m[2]=m[2]?0:1}else if(k===2){m[1]=m[1]>=0?-1:(m[0]?0:1);m[2]=m[1]>=0?1:0;m[3]=null}else if(m[3]!==null)m[3]=null;else{const a=sonda_(m[0]),v=m[1]>=0?a-sonda_(m[1]):a+(m[2]?273.15:0);if(!isNaN(v))m[3]=v}mide();sig()}
+function ajuste(){hunde(8);if(S.aj!==null)S.aj=null;else{S.aj=0;S.aj=sonda_(0)-sonda_(1)}mide();sig()}
+function registra(){hunde(9);S.re=1-S.re;mide();sig()}
 /* ----- lo que se mueve ----- */
 function wSync(){const z=D.sh*Math.sin(2*Math.PI*13*D.st),f=D.te*.03*Math.sin(D.ph*31)*Math.sin(D.ph*7.3);aguja(0,D.P*LAB.k/100,z+f);
- for(const i of[0,1]){aguja(1+2*i,D.Ph[i]/250,z*.5);aguja(2+2*i,D.Pr[i]/16,z*.6+(i===S.g?f*.7:0));MV.gira(5+i,-D.b[i]*3.6*Math.PI);MV.gira(7+i,-D.r[i]*5*Math.PI,-D.r[i]*.0060);MV.gira(9+i,-D.o[i]*1.5*Math.PI)}
+ for(const i of[0,1]){aguja(1+2*i,D.Ph[i]/250,z*.5);aguja(2+2*i,D.Pr[i]/16,z*.6+(i===D.gc?f*.7:0));MV.gira(5+i,-D.b[i]*3.6*Math.PI);MV.gira(7+i,-D.r[i]*5*Math.PI,-D.r[i]*.0060);MV.gira(9+i,-D.o[i]*1.5*Math.PI)}
+ for(let i=0;i<10;i++)MV.gira(11+i,0,-.0024*D.tz[i]);
  JT.gom.userData.u.uTe.value.set(.0022*D.te,.0012*D.te,.0018*D.te,D.tq*5.2)}
-const sig=()=>{mcSync();sigue()};
-let tuP=100;function setP(v){v=cl(v,0,PMX);if(v===S.p)return;S.p=v;if(Math.abs(v-tuP)>=3){tuP=v;SON.tecla(PRE_[S.g],.75);SON.roce({f:[['bandpass',1250,2.4]],v:.018,a:.006,d:.03,p:PRE_[S.g]})}sig()}
-function gas(g){if(g===S.g)return;SON.goma(PLL[S.g],1);SON.roce({r:'r',f:[['bandpass',2300,.7]],v:.10*Math.min(1,D.P/40),a:.004,d:.30,p:PLL[S.g]});S.g=g;S.on=1;D.P=Math.min(D.P,2);cual();ZGAS=null;invalidate();golpe(.016);setTimeout(()=>SON.goma(PLL[g],1.2),330);SC.updateMatrixWorld(true);LUCES.a();sig()}
-function abre(on){S.on=on?1:0;SON.boton(null,.35);sig()}
-// las dos gomas de esta disposición reciben siempre la luz, pero solo se ve, y da sombra, la que está puesta: así, al cambiar de gas, la nueva aparece ya iluminada
-const cual=()=>{GOM.forEach((r,i)=>r.forEach((b,j)=>{const e=i===(TALL?1:0),on=e&&j===S.g;b.g.visible=e;for(const q of b.g.children)if(q.isMesh){if(on){q.layers.enable(0);q.layers.enable(1)}else{q.layers.disable(0);q.layers.disable(1)}q.userData.noFit=!on}}))};
-function quieto(){const g=S.g;D.b=[0,0];D.o=[0,0];D.r=[0,0];D.b[g]=D.o[g]=S.on;D.r[g]=S.p/PMX;D.P=S.on?S.p:0;D.Pr=[0,0];D.Ph=[0,0];if(S.on){D.Pr[g]=PRE(S.p);D.Ph[g]=LAB.pb[g]}D.d=-LAB.mu[g]*D.P;D.sh=D.te=0}
-function applyState(){quieto();cual();mide();gasPos();wSync();invalidate()}
-function reinicio(){S=initState();applyState();LUCES.a();mcSync()}
-function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.mu)&&x.mu.length===2&&x.mu.every((v,i)=>v>c.mu[i]*.9&&v<c.mu[i]*1.1)&&x.T>20&&x.T<25&&Math.abs(x.o)<.06&&Math.abs(x.k-1)<.02&&Array.isArray(x.pb)&&x.pb.every(v=>v>20&&v<200)))return;LAB={mu:x.mu.map(Number),T:+x.T,o:+x.o,k:+x.k,pb:x.pb.map(Number)};S=Object.assign(initState(),{g:s.g?1:0,on:s.on?1:0,p:f('p',0,PMX,100)});if(Array.isArray(s.m)&&s.m.length===2&&s.m.every(q=>Array.isArray(q)&&q.length===4&&q[0]>=0&&q[0]<4&&q[1]>=-1&&q[1]<4))S.m=s.m.map(q=>[q[0]|0,q[1]|0,q[2]?1:0,typeof q[3]==='number'?q[3]:null]);S.aj=typeof s.aj==='number'&&Math.abs(s.aj)<2?s.aj:null}
+const sig=()=>{mcSync();invalidate()};
+let tuP=100;function setP(v){v=cl(v,0,PMX);if(v===S.p)return;S.p=v;if(Math.abs(v-tuP)>=3){tuP=v;SON.muesca(PRE_(D.gc),.75);SON.roce({f:[['bandpass',1250,2.4]],v:.018,a:.006,d:.03,p:PRE_(D.gc)})}sig()}
+function gas(g){if(g===S.g)return;S.g=g;S.vb=S.vl=1;D.sq=1;sig()}
+function abre(on){S.vb=S.vl=on?1:0;D.sq=on?1:-1;sig()}
+function gira1(k){S[k]=1-S[k];D.sq=0;sig()} // solo el volante de la botella (vb) o solo la llave de salida (vl)
+const cual=()=>GOM.forEach((r,i)=>r.forEach((b,j)=>b.g.visible=i===(TALL?1:0)&&j===D.gc));
+function quieto(){const g=D.gc=S.g,on=S.vb&&S.vl;D.b=[0,0];D.o=[0,0];D.r=[0,0];D.b[g]=S.vb;D.o[g]=S.vl;D.r[g]=S.p/PMX;D.sq=0;D.P=on?S.p:0;D.Pr=[0,0];D.Ph=[0,0];if(S.vb){D.Pr[g]=PRE(S.p);D.Ph[g]=LAB.pb[g]}D.d=-LAB.mu[g]*D.P;D.sh=D.te=0;D.tk.fill(0);D.tz.fill(0)}
+function applyState(){quieto();cual();mide();gasPos();wSync();BAKE.request();invalidate()}
+function reinicio(){S=initState();applyState();mcSync()}
+function sesLoad(s,x,f){const c=newLab();if(!(Array.isArray(x.mu)&&x.mu.length===2&&x.mu.every((v,i)=>v>c.mu[i]*.9&&v<c.mu[i]*1.1)&&x.T>20&&x.T<25&&Math.abs(x.o)<.06&&Math.abs(x.k-1)<.02&&Array.isArray(x.pb)&&x.pb.every(v=>v>20&&v<200)))return;LAB={mu:x.mu.map(Number),T:+x.T,o:+x.o,k:+x.k,pb:x.pb.map(Number)};S=Object.assign(initState(),{g:s.g?1:0,vb:s.vb?1:0,vl:s.vl?1:0,re:s.re?1:0,p:f('p',0,PMX,100)});if(Array.isArray(s.m)&&s.m.length===2&&s.m.every(q=>Array.isArray(q)&&q.length===4&&q[0]>=0&&q[0]<4&&q[1]>=-1&&q[1]<4))S.m=s.m.map(q=>[q[0]|0,q[1]|0,q[2]?1:0,typeof q[3]==='number'?q[3]:null]);S.aj=typeof s.aj==='number'&&Math.abs(s.aj)<2?s.aj:null}
 
 /* ================= el gas, que no se ve (vista añadida) ================= */
 // Puntos que siguen el camino del gas: goma, serpentín, manguera, primera cámara, disco poroso, segunda cámara y salida. Más juntos donde hay más presión; el color sigue a la temperatura
@@ -62,7 +69,7 @@ const GAS=(()=>{const N={g:150,s:340,m:26,a:190,b:150,o:26},n=Object.values(N).r
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uH:{value:800},uA:{value:0}},vertexShader:'attribute float aC,aA,aD;uniform float uH;varying float vC,vA;void main(){vC=aC;vA=aA;vec4 p=modelViewMatrix*vec4(position,1.),q=projectionMatrix*vec4(p.xyz*(1.-aD/length(p.xyz)),1.);gl_Position=projectionMatrix*p;gl_Position.z=q.z/q.w*gl_Position.w;gl_PointSize=clamp(uH*.0044/-p.z,1.8,22.);}',fragmentShader:'varying float vC,vA;uniform float uA;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float z=sqrt(1.-r),l=.55+.45*clamp(dot(vec3(q.x,-q.y,z),vec3(-.4,.6,.7)),0.,1.);vec3 c=mix(vec3(1.,.55,.16),vec3(.16,.62,1.),vC);gl_FragColor=vec4(c*l+vec3(.25)*pow(max(0.,z-.75)*4.,2.)*step(q.x,.3),uA*vA*(1.-smoothstep(.72,1.,r)));}'});
  const o=new THREE.Points(g,m);o.frustumCulled=false;o.visible=false;o.layers.set(6);o.renderOrder=12;o.userData.noFit=o.userData.noFis=true;SC.add(o);return {o,g,m,P,C,A,Q,a:0}})();
 const MNG=[[-XBA,YSH+.0050,ZBA],[-XBA-.0030,YSH+.0700,ZBA-.0040],[-XBA+.0060,YSH+.1440,ZBA-.0260],[-XOL-.0050,YSH+.1300,-.0020],[-XOL,YSH+.0900,0],[-XOL,YT+.004,0]].map(q=>V3(...q)),MNC=new THREE.CatmullRomCurve3(MNG,false,'centripetal'),VG=V3();
-function gasPos(){if(!GAS.o.visible)return;GA.updateMatrixWorld();const M_=GA.matrixWorld,cu=GOM[TALL?1:0][S.g].cu,fr=cl(-D.d/1.05,0,1),dens=(1+D.P/100)/2,F=Math.min(1,D.P/12);
+function gasPos(){if(!GAS.o.visible)return;GA.updateMatrixWorld();const M_=GA.matrixWorld,cu=GOM[TALL?1:0][D.gc].cu,fr=cl(-D.d/1.05,0,1),dens=(1+D.P/100)/2,F=Math.min(1,D.P/12);
  for(const q of GAS.Q){let c=0,a=1,w=false;const u=q.u;if(q.t==='g'){cu.getPointAt(1-(1-u)*.997,VG);w=true;a=.70}else if(q.t==='s'){const s=SERP(u);VG.set(s[0],s[1],s[2]);a=.50}else if(q.t==='m'){MNC.getPointAt(u,VG)}
   else if(q.t==='a'){const x=-.121+.1185*u,k=sst(.0,.10,u)*(1-sst(.86,1,u)),R=.0052+k*.0140+.0045*sst(.86,1,u),j=.0016*Math.sin(D.ph*3*q.v+q.f*5);VG.set(x,YT+(q.r*R)*Math.sin(q.f)+j,q.r*R*Math.cos(q.f)+j*.7);a=q.i%100<100*dens?1:0}
   else if(q.t==='b'){const x=.0030+.1200*u,k=sst(.27,.36,u)*(1-sst(.90,1,u)),R=.0086*(1-sst(.9,1,u)*.5)+k*.0100,j=.0020*Math.sin(D.ph*3.4*q.v+q.f*5);VG.set(x,YT+(q.r*R)*Math.sin(q.f)+j,q.r*R*Math.cos(q.f)+j*.7);c=fr;a=q.i%100<62?1:0}
@@ -71,48 +78,44 @@ function gasPos(){if(!GAS.o.visible)return;GA.updateMatrixWorld();const M_=GA.ma
  for(const k of['position','aC','aA'])GAS.g.attributes[k].needsUpdate=true}
 function gasStep(dt){const on=AUGON&&!WIN,A=GAS.m.uniforms.uA;A.value=cl(A.value+(on?dt*3:-dt*4),0,.92);GAS.o.visible=A.value>0;if(!GAS.o.visible)return false;GAS.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));
  const G=caudal(D.P),d=1+D.P/100,V={g:.30*G,s:.0085*G,m:.95*G,a:.30*G/d*1.6,b:.50*G,o:1.6*G};for(const q of GAS.Q){q.u=(q.u+V[q.t]*q.v*dt)%1}gasPos();return on||A.value>0}
-function augSync(on){if(on)GAS.o.visible=true;sigue()}
-IM.mueve(); // el gas se dibuja sobre lo quieto, que se guarda aparte
-// por dónde pasa el gas: la goma y el aparato
-function gasZonas(){const L=[],v=V3(),cu=GOM[TALL?1:0][S.g].cu;for(let i=0;i<=16;i++){cu.getPointAt(i/16,v);L.push([v.x,v.y,v.z,.016])}for(const q of[[-.15,.10,0,.10],[-.05,.09,0,.10],[.05,.09,0,.10],[.15,.10,0,.10],[XOL,YT+.06,0,.05],[-.16,.20,0,.05]]){v.set(q[0],q[1],q[2]).applyMatrix4(GA.matrixWorld);L.push([v.x,v.y,v.z,q[3]])}return L}
+function augSync(on){if(on)GAS.o.visible=true;invalidate()}
 
 /* ================= lo que se oye ================= */
+//@@FILE grab.js
 // El gas silba al cruzar el disco y salir por la boca del tubo, más cuanto más pasa; en el manorreductor se oye más grave. El medidor zumba muy bajo, como cualquier aparato con transformador
-const PVO=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(0,.042,0)))),PLL=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(.185,0,0)))),PRE_=BOT.map(b=>V3().setFromMatrixPosition(mul(b.v,MX(.125,-.10,0)))),PME=()=>V3(0,.10,0).applyMatrix4(GT.matrixWorld),PBO=()=>V3(XOL,YT+.02,0).applyMatrix4(GA.matrixWorld);
-SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.078,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.10,t:.22,p:()=>PRE_[S.g]});SON.capa('zum',{osc:[[100,1],[200,.35],[300,.22],[400,.06]],g:.0024,p:PME});
+const enB=(i,m)=>V3().setFromMatrixPosition(GC.matrixWorld.clone().multiply(mul(BOT[i].v,m))),PVO=i=>enB(i,MX(0,.042,0)),PLL=i=>enB(i,MX(.185,0,0)),PRE_=i=>enB(i,MX(.125,-.10,0)),PME=()=>V3(0,.10,0).applyMatrix4(GT.matrixWorld),PBO=()=>V3(XOL,YT+.02,0).applyMatrix4(GA.matrixWorld);
+SON.valvula=p=>SON.toca('valv',{v:.34,p})||SON.volante(p,.62,1);SON.tubo=(p,k)=>SON.toca('goma',{v:.42,k,p})||SON.goma(p,1);
+{const m0=SON.muesca.bind(SON);SON.muesca=(p,v=1)=>{const t=performance.now();if(t-(SON.tn||0)<24)return;SON.tn=t;SON.toca('muesca',{v:.20*v,p,k:.95+.1*Math.random()})||m0(p,v)}}
+SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.056,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.10,t:.22,p:()=>PRE_(D.gc)});SON.capa('zum',{osc:[[100,1],[200,.35],[300,.22],[400,.06]],g:.0024,p:PME});
 let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D.te;SON.pon('gas',Math.pow(G,.85),.72+.34*Math.sqrt(G));SON.pon('red',Math.min(1.4,.55*G+e*.9),1+.5*e);SON.pon('zum',1)}
-GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.mesa(k)});
+GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.toca('mesa',{v:.55*k})||SON.mesa(k)});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.02,.40],T:[.08,.60],P:[.02,.36]};
-function coloca(){const i=TALL?1:0,o=LAY[i];GA.position.set(o.a[0],0,o.a[1]);GA.rotation.y=o.a[2];GT.position.set(o.t[0],0,o.t[1]);GT.rotation.y=o.t[2];CAS.forEach((b,j)=>b.g.visible=j===i);RED.forEach((b,j)=>b.g.visible=j===i);cual()}
-function layout(){ZGAS=null;coloca();SC.updateMatrixWorld(true);gasPos();wSync()}
-const W3=(o,m)=>V3().setFromMatrixPosition(o.matrixWorld.clone().multiply(m)),tapaz=i=>()=>LAY[TALL?1:0][i][2];
-const KEYS={man:{tap(){golpe(.05);SON.cristal(PBO(),.8)},dbl:()=>[W3(GA,MX(XM,YM,ZM+.013)),.22,LAY[TALL?1:0].a[2],.06]},apa:{dbl:()=>[W3(GA,MX(0,.110,0)),.62,LAY[TALL?1:0].a[2],.30]},med:{dbl:()=>[W3(GT,mul(PMT,MX(0,.084,0))),.44,LAY[TALL?1:0].t[2],.12]}};
+const VW={S:[.03,.38],T:[.08,.56],P:[.02,.36]};
+function coloca(){const i=TALL?1:0,o=LAY[i];for(const [g,q] of[[GA,o.a],[GT,o.t],[GC,o.b]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}CAS.forEach((b,j)=>b.g.visible=j===i);RED.forEach((b,j)=>b.g.visible=j===i);cual()}
+function layout(){coloca();SC.updateMatrixWorld(true);gasPos();wSync()}
+const W3=(o,m)=>V3().setFromMatrixPosition(o.matrixWorld.clone().multiply(m)),LYO=()=>LAY[TALL?1:0];
+const KEYS={man:{tap(){golpe(.05);SON.cristal(PBO(),.8)},dbl:()=>[W3(GA,MX(XM,YM,ZM+.013)),.22,LYO().a[2],.06]},apa:{dbl:()=>[W3(GA,MX(0,.110,0)),.62,LYO().a[2],.30]},med:{dbl:()=>[W3(GT,mul(PMT,MX(0,.084,0))),.44,LYO().t[2],.12]}};
 const caja3=(par,m,g,k)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={pick:true,k,noFit:true};par.add(q);return q};
-tag(APA,'apa');tag(TME,'med');for(const q of DSM)q.userData={k:'med',pick:true,noFit:true};caja3(GA,MX(XM,YM,ZM-.002,Math.PI/2),new THREE.CylinderGeometry(.0318,.0318,.038,24),'man');
-BOT.forEach((b,i)=>{const c=mul(b.v,MX(.1250,.0200,0)),z=()=>[V3().setFromMatrixPosition(c),.46,.02,.16],act=f=>()=>{if(S.g!==i)gas(i);else f()};
- KEYS['bo'+i]={tap:act(()=>abre(!S.on)),dbl:z};KEYS['ll'+i]=KEYS['bo'+i];KEYS['mh'+i]={tap(){golpe(.05);SON.cristal(PLL[i],.8)},dbl:()=>[V3().setFromMatrixPosition(mul(b.v,MX(.1250,.0660,0))),.24,.10,.06]};
- // el tornillo del reductor: se gira arrastrando a los lados o con la rueda
- KEYS['re'+i]={tap:act(()=>{}),wheel(q){if(S.g===i)setP(S.p+q*4)},grab(h,e){if(S.g!==i)return null;const x=e.clientX,p=S.p;return {move(q){setP(p+(q.clientX-x)*.28)}}},dbl:z};
- caja3(SC,mul(b.v,MX(0,.0425,0)),new THREE.CylinderGeometry(.0305,.0270,.0340,20),'bo'+i);caja3(SC,mul(b.v,MX(.1845,0,0,0,0,Math.PI/2)),new THREE.CylinderGeometry(.0140,.0140,.0300,18),'ll'+i);caja3(SC,mul(b.v,MX(.1250,-.1080,0)),new THREE.CylinderGeometry(.0200,.0160,.0460,18),'re'+i);
- for(const s of[-1,1])caja3(SC,mul(b.v,MX(.1250+s*.0400,.0660,0),MX(0,0,0,-.10,-b.a+.10),MX(0,0,-.0080,Math.PI/2)),new THREE.CylinderGeometry(.0302,.0302,.0320,22),'mh'+i)});
-for(const f of[0,1])for(let k=0;k<4;k++){KEYS['t'+f+k]={tap:()=>pulsaM(f,k),dbl:KEYS.med.dbl};caja3(GT,mul(PMT,TX(BXT[k],DYD[f]+.0010,.0050)),new THREE.BoxGeometry(.0170,.0170,.0100),'t'+f+k)}
-KEYS.taj={tap:ajuste,dbl:KEYS.med.dbl};caja3(GT,mul(PMT,TX(XAJ,YDI,.0050)),new THREE.BoxGeometry(.0170,.0170,.0100),'taj');
-const HLG={};const hlR=()=>{const a=[];BOT.forEach((b,i)=>{const q=new THREE.Mesh(juntaG([cyl(.0090,.0160,.0310,.0010,20).rotateX(Math.PI/2),cyl(.0058,-.0205,.0205,.0010,16).rotateZ(Math.PI/2).translate(0,0,.0235)]),M.nik);q.applyMatrix4(mul(b.v,MX(.1250,-.0880,0,Math.PI/2)));q.visible=false;SC.add(q);HLG['re'+i]=[q]})};hlR();
+tag(APA,'apa');tag(SER,'apa');tag(TME,'med');for(const q of DSM)q.userData={k:'med',pick:true,noFit:true};caja3(GA,MX(XM,YM,ZM-.002,Math.PI/2),new THREE.CylinderGeometry(.0318,.0318,.038,24),'man');
+BOT.forEach((b,i)=>{const c=MX(.1250,.0200,0),z=()=>[enB(i,c),.46,.02,.16],act=f=>()=>{if(S.g!==i)gas(i);else f()};
+ KEYS['bo'+i]={tap:act(()=>gira1('vb')),dbl:z,des:1};KEYS['ll'+i]={tap:act(()=>gira1('vl')),dbl:z,des:1};KEYS['mh'+i]={tap(){golpe(.05);SON.cristal(PLL(i),.8)},dbl:()=>[enB(i,MX(.1250,.0660,0)),.24,.10,.06]};
+ // el tornillo del reductor: se gira arrastrando a los lados
+ KEYS['re'+i]={tap:act(()=>{}),grab(h,e){if(D.gc!==i||S.g!==i)return null;const x=e.clientX,p=S.p;return {move(q){setP(p+(q.clientX-x)*.28)}}},dbl:z};
+ tag(MV.L[5+i],'bo'+i);tag(MV.L[7+i],'re'+i);tag(MV.L[9+i],'ll'+i);
+ caja3(GC,mul(b.v,MX(0,.0425,0)),new THREE.CylinderGeometry(.0305,.0270,.0340,20),'bo'+i);caja3(GC,mul(b.v,MX(.1845,0,0,0,0,Math.PI/2)),new THREE.CylinderGeometry(.0140,.0140,.0300,18),'ll'+i);caja3(GC,mul(b.v,MX(.1250,-.1080,0)),new THREE.CylinderGeometry(.0200,.0160,.0460,18),'re'+i);
+ for(const s of[-1,1])caja3(GC,mul(b.v,MX(.1250+s*.0400,.0660,0),MX(0,0,0,-.10,-b.a+.10),MX(0,0,-.0080,Math.PI/2)),new THREE.CylinderGeometry(.0302,.0302,.0320,22),'mh'+i)});
+BOTM.forEach(([x,y],i)=>{const k='t'+i;KEYS[k]={tap:i<8?()=>pulsaM(i>>2,i&3):i===8?ajuste:registra,dbl:KEYS.med.dbl,des:1};tag(MV.L[11+i],k);caja3(GT,mul(PMT,TX(x,y,.0050)),new THREE.BoxGeometry(.0170,.0170,.0100),k)});
+const HLG={re0:[MV.L[7]],re1:[MV.L[8]]};
 
-/* ================= lecturas, de cerca ================= */
+/* ================= el manómetro del aparato, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La esfera del manómetro del aparato, de frente','cir'); PIN=mkPin('pinL','','El manómetro y las dos pantallas del medidor, de cerca',{cls:'lect fix',draw(br){const q=GA.matrixWorld,c=V3(XM,YM,ZM+.0130).applyMatrix4(q),d=V3(0,0,-1).transformDirection(q);drawOrtho(rectIn(RZ1,br),c,d,V3(0,1,0),.0640,{near:.020,far:.0170})}});
-const FGS=DS.map(d=>fig('',d.dom()));{const g=document.createElement('div');g.className='co';g.append(...FGS);PIN.el.append(fig('Manómetro (bar)',RZ1),g)}
-const SUB=['₁','₂','₃','₄'];function rotulos(){S.m.forEach(([a,b,k,t],i)=>{const s=b>=0?(a===1&&b===0?'ΔT = T₂ − T₁ (K)':'T'+SUB[a]+' − T'+SUB[b]+' (K)'):t!==null?'Cambio de T'+SUB[a]+' (K)':'T'+SUB[a]+(k?' (K)':' (°C)'),c=FGS[i].lastChild;if(c.textContent!==s)c.textContent=s})}
+const RZ1=rz('La esfera del manómetro del aparato, de frente','cir'),PIN=mkPin('pinL','','El manómetro del aparato, de cerca',{cls:'lect',draw(br){const q=GA.matrixWorld,c=V3(XM,YM,ZM+.0130).applyMatrix4(q),d=V3(0,0,-1).transformDirection(q);drawOrtho(rectIn(RZ1,br),c,d,V3(0,1,0),.0640,{near:.020,far:.0170})}});
+PIN.el.append(fig('Manómetro (bar)',RZ1));
 
 /* ================= panel ================= */
 const IG='<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><path d="M7.500 1 V6"/><path d="M4.300 3.200 A5.300 5.300 0 1 0 10.700 3.200"/></g></svg>';
 mcTabs([[0,'CO₂'],[1,'N₂']],()=>S.g,gas,'Gas');
-mcSl(()=>({l:()=>'Presión',n:'Presión, con el tornillo del manorreductor',a:0,b:PMX,s:.1,f:1,g:()=>S.p,w:setP,hl:'re'+S.g}));
-mcActs([{go:true,h:()=>IG+'<span>'+(S.on?'Cerrar el gas':'Abrir el gas')+'</span>',on:()=>abre(!S.on)}]);
-ventanitas(PIN);
-// la luz con cada una de las dos gomas
-LUCES.def(()=>[0,1],()=>S.g,k=>GOM[TALL?1:0].forEach((b,j)=>{for(const q of b.g.children)if(q.isMesh)j===k?q.layers.enable(1):q.layers.disable(1)}));
-const API={SON,GOL,IM,ZN,LUCES,DSM,D,GA,GT,GOM,CAS,LAY,setP,gas,abre,pulsaM,ajuste,wSync,quieto,PRE,GAS,DS,MV,BOT};
+mcSl(()=>({l:()=>'Presión',n:'Presión, con el tornillo del manorreductor',a:0,b:PMX,s:.1,f:1,g:()=>S.p,w:setP,hl:'re'+D.gc}));
+mcActs([{go:true,h:()=>IG+'<span>'+(S.vb&&S.vl?'Cerrar el gas':'Abrir el gas')+'</span>',on:()=>abre(!(S.vb&&S.vl))}]);
+const API={SON,GOL,D,GA,GT,GC,GOM,CAS,SER,LAY,DSM,setP,gas,abre,gira1,pulsaM,ajuste,registra,wSync,quieto,avanza,mide,PRE,GAS,DS,MV,BOT,BOTM};

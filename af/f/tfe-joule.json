@@ -8,80 +8,95 @@
   ],
   [
    "n2",
-   "__app.gas(1);for(let i=0;i<400;i++)__app.paso(.02)",
+   "__app.gas(1);for(let i=0;i<700;i++)__app.paso(.02)",
    100
   ],
   [
    "cerrado",
-   "__app.abre(0);for(let i=0;i<400;i++)__app.paso(.02)",
+   "__app.abre(0);for(let i=0;i<700;i++)__app.paso(.02)",
    100
   ]
  ],
  "ok": [
   [
-   "(cuerpo@a117|boquilla@a132)",
-   "cuerpo@a166",
+   "(cuerpo@a121|boquilla@a136)",
+   "cuerpo@a170",
    "goma metida en la boquilla del manorreductor"
   ],
   [
-   "cuerpo@a149",
-   "wingAt@a149",
+   "cuerpo@a153",
+   "wingAt@a153",
    "tuerca de mariposa en su tornillo"
   ],
   [
-   "(cuerpo|boquilla)@a6[03]",
-   "(wetMesh@a69|cuerpo@a166)",
+   "(cuerpo|boquilla)@a6[14]",
+   "(wetMesh@a70|cuerpo@a170)",
    "manguera metida en su boquilla"
   ],
   [
-   "wetMesh@a69",
-   "wetMesh@a75",
+   "wetMesh@a70",
+   "wetMesh@a76",
    "manguera metida en la boca de vidrio"
   ],
   [
-   "cableAt@a175",
-   "cuerpo@a172",
+   "cableAt@a179",
+   "cuerpo@a176",
    "cable en su clavija"
   ],
   [
-   "wetMesh@a75",
-   "wetMesh@a77",
+   "wetMesh@a76",
+   "wetMesh@a78",
    "pared soldada al tubo"
   ],
   [
-   "cableAt@a169",
-   "cuerpo@a(83|101)",
+   "cableAt@a173",
+   "cuerpo@a(84|104)",
    "cable en su sonda y en su clavija"
   ],
   [
-   "cuerpo@a51",
-   "tornC@a51",
+   "cuerpo@a52",
+   "tornC@a52",
    "tornillo en la chapa"
   ],
   [
-   "cableRed@a174",
-   "espaldaPH@a91",
+   "cableRed@a178",
+   "espaldaPH@a94",
    "toma de red encastrada en la tapa"
   ],
   [
-   "cuerpo@a78",
-   "wetMesh@a75",
+   "cuerpo@a79",
+   "wetMesh@a76",
    "disco poroso dentro del vidrio"
   ],
   [
-   "cajaPH@a91",
-   "cuerpo@a106",
+   "cajaPH@a94",
+   "cuerpo@a109",
    "piloto montado en el frente"
   ],
   [
-   "cuerpo@a117",
-   "wetMesh@a151",
+   "cuerpo@a121",
+   "wetMesh@a155",
    "cristal del manómetro"
   ],
   [
-   "cuerpo@a45",
-   "cuerpo@a47",
+   "cuerpo@a46",
+   "cuerpo@a48",
    "el rabillo es el mismo tubo del serpentín"
+  ],
+  [
+   "cajaPH@a94",
+   "cuerpo@a96",
+   "pulsador en su agujero del frente"
+  ]
+ ],
+ "sujeto": [
+  [
+   "cuerpo@a121",
+   "el carro de las botellas, de pie en el suelo del laboratorio, detrás de la mesa"
+  ],
+  [
+   "cuerpo@a170",
+   "la goma, calada en las dos boquillas y apretada con sus abrazaderas"
   ]
  ]
 }

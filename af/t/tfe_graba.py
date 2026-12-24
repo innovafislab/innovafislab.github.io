@@ -62,6 +62,12 @@ RECETAS={'tfe-metales':{**TECLA,**MESA,**CIRC,
  'pesa1':(lambda:suelto(T+'Good Thunk.wav',0,.34,60,5000,k=1.05),56),
  'gancho':(lambda:suelto(T+'Metal Hinge 2.wav',.02,.52,300,11000),64),
  'muelle':(lambda:suelto(R+'metal_spring_02.ogg',0,.42,200,9000),64)}}
+RECETAS['tfe-joule']={**TECLA,**MESA,
+ # el volante de una botella, que gira en su rosca, y el tope al cerrarlo
+ 'valv':(lambda:suma((suelto(M+'Pipe Wrench 4.wav',.40,.23,200,6800,k=.76,g=.75),0),(suelto(M+'Pipe Wrench 4.wav',.70,.25,200,6800,k=.76,g=.95),.25),(suelto(M+'Pipe Wrench 4.wav',1.10,.16,200,6800,k=.76,g=.45),.50)),64),
+ 'tope':(lambda:suelto(W+'metal tapping.wav',1.453,.26,160,9000,k=.82),56),
+ # la goma que entra en su boquilla
+ 'goma':(lambda:suelto(C+'Cork Lid 2.wav',.560,.20,80,5200,k=.88),56)}
 RECETAS['tfe-metales'].update({k:RECETAS['tfe-mec'][k] for k in('laton','alum')})
 def mp3(x,kb):
     p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a',f'{kb}k','-map_metadata','-1','-id3v2_version','0','-f','mp3','-'],input=(x*.89).astype(np.float32).tobytes(),capture_output=True);return p.stdout
