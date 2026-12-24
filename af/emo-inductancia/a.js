@@ -1,6 +1,6 @@
 /* ================= el montaje de la ficha ================= */
 // Circuito inductor (cables rojos): el generador y la bobina de excitación, de 1200 espiras. Circuito inducido (amarillos): el solenoide que se mide, en paralelo con los dos condensadores de la caja. Los azules llevan la señal al osciloscopio
-const OSC=osciloscopio2({k:'osc',trazo:(x,X,Y,s,u)=>senal(x,X,Y,s,u),cl:{s:['b',-104],m:['b',-76]}}),GEN=generador({k:'gen',cl:{s:['r',-108],m:['r',-72]}}),EXC=excitadora('exc',{cl:{i:['r',122],d:['r',64]}});
+const OSC=osciloscopio2({k:'osc',trazo:(x,X,Y,s,u)=>senal(x,X,Y,s,u),cl:{s:['b',-104],m:['b',-76]}}),GEN=generador({k:'gen',cl:{s:['r',-108],m:['r',-72]}}),EXC=excitadora('exc',{cl:{i:['r',122],d:['r',46]}});
 const CAJ=cajaC('caj',{cl:{oa:[2,-1,-1,'b',108],ob:[2,-1,1,'b',128],ba:[2,1,-1,'y',18],bb:[2,1,1,'y',-18]},cond:[[2,-1,'1 nF',1],[2,1,'470 pF',0,1]]}),SOS=SOL.map((q,i)=>solenoide('so'+i,i));
 // las dos clavijas amarillas que se cambian de un solenoide a otro: cada una en su grupo, con la salida del cable hacia +x
 const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),'y',0);espiga(O.B,MX());O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});

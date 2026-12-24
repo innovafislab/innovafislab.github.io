@@ -37,3 +37,6 @@ X = lambda n: M2/n if (M2/n).exists() else C/n
 js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(M2/'boot.js')
 txt = '\n'.join(head+body+L(187, 193)+js+tail); dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
 dst.write_text(txt, encoding='utf8'); print(dst, dst.stat().st_size, 'bytes')
+# una función con el nombre de otra del motor la pisa sin avisar
+import subprocess; r = subprocess.run(['python3', str(C.parent/'emo-banco'/'dupf.py'), str(dst)], capture_output=True, text=True)
+if r.returncode: print('NOMBRES REPETIDOS', r.stdout, r.stderr); sys.exit(1)

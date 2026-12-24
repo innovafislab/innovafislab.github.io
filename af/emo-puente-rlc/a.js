@@ -2,7 +2,7 @@
 // El generador alimenta a la vez el hilo del puente y, en serie, la impedancia desconocida y la conocida, enchufadas en la caja de conexiones. Los auriculares van del punto en que se unen las dos al cursor del hilo
 const GEN=generador({k:'gen',cl:{s:['r',-66],m:['b',-50]}}),PTH=puenteHilo('pue',{cl:{i:['r',90],d:['b',90]}}),CUR=cursorP('cur');
 // nudos de la caja: a, el de la izquierda; b, el de la derecha; en el centro, detrás, el punto de unión de las dos impedancias, y delante, el del cursor
-const CAJ=cajaN('caj',{cl:{ga:[0,-1,-1,1,'r',135],pa:[0,-1,-1,0,'r',198],gb:[2,1,-1,1,'b',70],pb:[2,1,-1,0,'b',-42],ha:[1,1,-1,0,'k',4],hb:[1,1,1,0,'k',14],cu:[1,1,1,1,'y',-150]}});
+const CAJ=cajaN('caj',{cl:{ga:[0,-1,-1,1,'r',135],pa:[0,-1,-1,0,'r',198],gb:[2,1,-1,1,'b',128],pb:[2,1,-1,0,'b',-42],ha:[1,1,-1,0,'k',4],hb:[1,1,1,0,'k',14],cu:[1,1,1,1,'y',-150]}});
 /* ----- auriculares, con su cable y su adaptador: todo en el marco de la caja ----- */
 const AUP=[.352,-.100],AUR=apa('aur');{const B=AUR.B=new Cuerpo(AUR.g),z=adaptadorA(B,CAJ.cl.ha,CAJ.cl.hb,{p:V3(.0900,.0900,-.0030),d:V3(.70,-.70,.10)},[.150,.0230,0],[[.1190,.0480,.0050],[.1300,.0110,.0170]]),h=auricularesA(B,MX(AUP[0],0,AUP[1])),y0=h.p.y,
  c=new THREE.CatmullRomCurve3([[h.p.x,h.p.z],[h.p.x+.0010,h.p.z+.0200],[h.p.x+.0100,h.p.z+.0400],[h.p.x+.0330,h.p.z+.0505],[.4460,.0060],[.4610,.0130],[.4670,.0250],[.4590,.0370],[.4400,.0415],[.4000,.0420],[.3500,.0420],[.3000,.0420],[.2700,.0410],[.2560,.0350],[.2450,.0262],[z.p.x,z.p.z]].map(q=>V3(q[0],0,q[1])),false,'centripetal'),L=c.getLength(),r=.0019;
