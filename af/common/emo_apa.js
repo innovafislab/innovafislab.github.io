@@ -10,9 +10,9 @@ const ME={
  bla:mat('#ebeae4',.46,0,{grain:.000012,gs:.020,cloud:.2,scr:.12}),                                // cajas de conexiones, blancas
  neg:mat('#191a1c',.52,0,{grain:.000024,gs:.022,cloud:.2,scr:.22,id:'neg',after:GRIS}),                                // mandos y pomos negros
  rj:mat('#b71d20',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),az:mat('#1d5fb0',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
- am:mat('#e6b714',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#24272a',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8d4d',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
+ am:mat('#e2d32c',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#24272a',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8d4d',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
  // cables de silicona: mate, con un brillo suave y desigual
- crj:mat('#b31c20',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b59a6',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#dcac12',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#222528',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2a8247',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
+ crj:mat('#b31c20',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b59a6',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#dccb34',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#222528',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2a8247',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
 const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve],s:[M.gry,mat('#8f9598',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})],n:[M.pla,M.cab]}; // s: el cable gris de una sonda; n: el negro de la red
 const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).transformDirection(m);
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada, como las de las fotos: el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
@@ -82,7 +82,7 @@ function tapaR(B,c,x,z0,z1,F,l,b,h,hu,AB=ABI){const r=.0022,t=.0026,q=.0110,xi=x
  // ranuras ciegas
  if(AB===ABI)for(const i of CIE){const f=(a,e)=>B.add(rbox(RWD,.0004,e-a,.0002,.012,1),M.blk2,MX(i*RPS,.00002,-(a+e)/2)).add(rbox(RWD-.0009,.0006,e-a-.0009,.0002,.012,1),c,MX(i*RPS,.00004,-(a+e)/2));if(F)f(...F);f(zr,z1-.0024)}return B}
 /* La caja de las fotos: marco del frente, cuerpo algo más estrecho con la tapa ranurada (la fila de atrás dobla por la espalda), el asa plegada en su hueco, costados crema con estrías y un pie negro.
-   o.asas: costados que lleva; o.mt: otro color; o.nota: false, sin la etiqueta de inventario */
+   o.asas: costados que lleva; o.mt: otro color; o.ab: qué ranuras lleva la tapa, si no son las de siempre; o.nota: false, sin la etiqueta de inventario */
 const CJ={m:.0070,z:.0225,y0:.265,y1:.700},RAN=Array.from({length:15},(_,i)=>i-7),ABI=RAN.filter((_,i)=>i%4!==3),CIE=RAN.filter((_,i)=>i%4===3);
 const G_COS=(()=>{const c=new Map();return (H,D)=>{const k=H+'|'+D;if(c.has(k))return c.get(k);const y0=H*CJ.y0,y1=H*CJ.y1,z0=.0250,z1=D+.0012,s=new THREE.Shape(),f=new THREE.Shape(),q=.0140,zf=.0560;s.moveTo(z0,y0);s.lineTo(z1,y0);s.lineTo(z1,y1);s.lineTo(z0+q*1.2,y1);s.lineTo(z0,y1-q);s.closePath();f.moveTo(z0,y0);f.lineTo(zf,y0);f.lineTo(zf,y1);f.lineTo(z0+q*1.2,y1);f.lineTo(z0,y1-q);f.closePath();
  const n=8,p=(y1-y0)/n,r={b:plancha(s,.0054,.0005,.030,1),f:plancha(f,.0014,.0005,.024,1),l:rbox(z1-zf+.0010,p-.0030,.0020,.0008,.036,1),n,p,y0,zf,z1};c.set(k,r);return r}})();
@@ -92,7 +92,7 @@ function cajaAZ(B,W,H,D,o={}){const c=o.mt||ME.azm,zf=.0024,bw=W-2*CJ.m,yt=H-.00
  // cuerpo macizo hasta donde empiezan las ranuras; encima, hueco y oscuro
  B.add(rbox(bw,H*.700,D-CJ.z-.0030,.0030,.018,2),c,MX(0,H*.350+.0004,-(D+CJ.z-.0030)/2)).add(rbox(bw-.0050,.0010,D-CJ.z-.0050,.0003,.03,1),M.blk2,MX(0,H-.0230,-(D+CJ.z)/2)).add(rbox(bw-.0050,H*.290,.0010,.0002,.03,1),M.blk2,MX(0,yt-.0030-H*.150,-CJ.z-.0010));
  // tapa con sus dos filas de ranuras y el hueco del asa
- const A=bw/2-.0115,A1=A-.0180,Ya=D*.392,Yb=D*.628,Yd=D*.462;B.push(MX(0,yt,0));tapaR(B,c,bw/2,CJ.z,D,[D*.172,D*.318],.0310,.0260,H*.300,{z:[Ya,Yb],r:[[-A1,A1,Ya,Yd],[-bw/2+.0110,-A,Ya,Yb],[A,bw/2-.0110,Ya,Yb]]});
+ const A=bw/2-.0115,A1=A-.0180,Ya=D*.392,Yb=D*.628,Yd=D*.462;B.push(MX(0,yt,0));tapaR(B,c,bw/2,CJ.z,D,[D*.172,D*.318],.0310,.0260,H*.300,{z:[Ya,Yb],r:[[-A1,A1,Ya,Yd],[-bw/2+.0110,-A,Ya,Yb],[A,bw/2-.0110,Ya,Yb]]},o.ab);
  for(const x of[-1,1])for(const y of[D*.200,D-.0200])B.add(ring(.0098,.0104,-.0005,.00028,.0002,40),c,MX(x*(bw/2-.0215),0,-y));
  // asa: dos brazos con su bisagra y la barra; delante, el hueco para los dedos. Paredes del hueco
  B.add(rbox(2*A+.0040,.0012,Yb-Ya+.0040,.0003,.014,1),c,MX(0,-.0118,-(Ya+Yb)/2)).add(rbox(2*A1,.0114,.0010,.0001,.014,1),c,MX(0,-.0058,-Yd+.0005)).add(rbox(2*A,.0114,.0010,.0001,.014,1),c,MX(0,-.0058,-Yb-.0005));

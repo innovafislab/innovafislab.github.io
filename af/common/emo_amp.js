@@ -1,0 +1,29 @@
+/* ================= amplificador de medida ================= */
+// De las fotos del laboratorio. Caja azul pequeña. A la izquierda, el botón blanco que descarga la entrada; mandos: electrómetro o deriva baja, cero, amplificación y constante de tiempo; salida, a las clavijas del polímetro. Usa emo_apa.js, emo_fue.js, emo_pq.js y emo_bnc.js
+// o.cl: clavijas puestas en la entrada (ia, ib) y en la salida (oa, ob). o.te: en la entrada coaxial, la te, el condensador en su cápsula y el cable de medida (usa emo_rc.js). Sitios en milímetros del panel
+const AM={bo:[20,63.5],mo:[48,63.5],ze:[83.5,63.5],ga:[118.8,63.5],tc:[157.8,63.5],in:[19.4,19.8],ia:[48.5,19.8],ib:[68,19.8],oa:[139.4,19.8],ob:[158,19.8],l:[[19.8,31],[58,31]]};
+const amAma=mat('#e3d9b0',.40,0,{grain:.000010,gs:.02,cloud:.2,id:'amm'});
+function amplificador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),F=O.F=MX(0,CPQ.h0,0),Q=(q,z=0)=>pqX(q[0],q[1],z),k=.84;B.push(F);cajaPQ(B,{a:o.a||0});espaldaPQ(O,B,F,['Amplificador de medida','230 V ∼  50/60 Hz','Fusible  T 0,1 A','salida ± 10 V'],'am'+o.k);
+ bncAt(B,Q(AM.in));hemb(B,Q(AM.ia),'y');hemb(B,Q(AM.oa),'y');for(const q of[AM.ib,AM.ob]){B.add(G_HB,M.wht,mul(Q(q),AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(Q(q),AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(Q(q),AZ))}
+ // entrada: te, adaptador con el condensador y cable de medida
+ if(o.te){const m=Q(AM.in),a=teM(m,-1);teB(B,m);O.cx=coaxP(B,teM(m,1));O.cab=()=>O.sal(enM(F,O.cx));
+  // el condensador, de 10 nF, en su cápsula transparente, con las dos patas metidas en el adaptador
+  B.push(mul(adaP(B,a),MX(0,0,0,Math.PI/2)));capsula(B,.0262,.0372,.0300,(x,W,H)=>{x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/2);x.lineWidth=1.3;const L=H/2;x.beginPath();x.moveTo(-L+2,0);x.lineTo(-1.6,0);x.moveTo(1.6,0);x.lineTo(L-2,0);x.moveTo(-1.6,-5);x.lineTo(-1.6,5);x.moveTo(1.6,-5);x.lineTo(1.6,5);x.stroke();tx(x,'10 nF',0,-7,4.6,'center',700);tx(x,'250 V',0,11,3.6,'center',600);x.restore()},'amc',{blanca:1});
+  B.add(rbox(.0062,.0125,.0132,.0014,.006,2),amAma,MX(0,.0170,0));for(const s of[-1,1])B.add(tube([[0,.0070,s*CN6.zi],[0,.0092,s*.0088],[0,.0100,s*.0042],[0,.0124,s*.0036]],.00035,16,6),M.nik);B.pop()}
+ O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(AM[j],.0016),c,a));
+ frentePQ(B,(x,X,Y)=>{const pt=(q,a,r)=>[X(q[0]+r*Math.sin(a*DEG)),Y(q[1]+r*Math.cos(a*DEG))],ra=(q,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(q,a,r0));x.lineTo(...pt(q,a,r1));x.stroke()},ar=(q,r,a,b)=>{x.beginPath();x.arc(X(q[0]),Y(q[1]),r,(a-90)*DEG,(b-90)*DEG);x.stroke()},T=(t,u,v,h,al='center',w=600)=>tx(x,t,X(u),Y(v),h,al,w),R=(a,b,c,d,r=1.4)=>{x.beginPath();if(x.roundRect)x.roundRect(X(a),Y(d),c-a,d-b,r);else x.rect(X(a),Y(d),c-a,d-b);x.fill()};
+  x.fillStyle='#96cccf';for(const j of['mo','ze','ga','tc']){x.beginPath();x.arc(X(AM[j][0]),Y(AM[j][1]),10,0,7);x.fill()}R(10,4.6,77,34.6);R(129,4.6,168.6,35.4);R(AM.mo[0]-2.6,30,AM.mo[0]+2.6,63,.2);R(AM.ze[0]-2.6,41.4,AM.tc[0]+2.6,46.2,1.2);R(AM.ze[0]-2.6,44,AM.ze[0]+2.6,63,.2);R(AM.tc[0]-2.6,44,AM.tc[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,AM.ga[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,131,31.6,.8);
+  x.fillStyle=x.strokeStyle='#23262b';x.lineWidth=.42;x.lineCap='butt';T('Amplificador de medida',10.6,115.6,5.8,'left',700);
+  T('Electrómetro',30.6,91.4,4.3);T('Deriva baja',61.6,91.4,4.3);{const e=(t,p,u,v)=>{T(t,u,v,3.9,'left');const w=x.measureText(t).width;x.font='600 2.5px '+FONT;x.fillText(p,X(u)+w+.2,Y(v)-1.7);const z=x.measureText(p).width;x.font='600 3.9px '+FONT;x.fillText(' Ω',X(u)+w+z-.2,Y(v))};e('Ri ≥ 10','13',22.6,82.6);e('Ri = 10','4',53.2,82.6)}
+  x.beginPath();x.moveTo(X(44),Y(79.4));x.lineTo(X(44.8),Y(77.4));x.lineTo(X(51.2),Y(77.4));x.lineTo(X(52),Y(79.4));x.stroke();
+  // cero de la entrada
+  T('0',14.6,46.2,3.6);x.lineWidth=.5;x.beginPath();x.arc(X(20),Y(45.0),3.5,0,7);x.moveTo(X(18),Y(47));x.lineTo(X(22),Y(43));x.moveTo(X(14),Y(45));x.lineTo(X(16.5),Y(45));x.moveTo(X(23.5),Y(45));x.lineTo(X(26),Y(45));x.stroke();x.lineWidth=.42;
+  T('0',AM.ze[0],79.4,4.2);for(const s of[-1,1]){x.beginPath();x.arc(X(AM.ze[0]),Y(AM.ze[1]),14,(-90+s*10)*DEG,(-90+s*34)*DEG,s<0);x.stroke();const [u,v]=pt(AM.ze,s*40,14);x.beginPath();x.moveTo(u,v);const [a,b]=pt(AM.ze,s*31,15.2),[c,d]=pt(AM.ze,s*31,12.8);x.lineTo(a,b);x.lineTo(c,d);x.closePath();x.fill()}
+  T('Amplificación',AM.ga[0],91.6,4.6);ar(AM.ga,13.4,-75,75);for(let i=0;i<6;i++){const a=-75+30*i;ra(AM.ga,a,13.4,15.2);const p=pt(AM.ga,a,19.4);tx10(x,i,p[0],p[1]+1.5,4.1)}
+  T('Constante de tiempo',AM.tc[0]-1.4,91.6,3.9);ar(AM.tc,13.4,-60,60);['0','0,1','0,3','1','3'].forEach((t,i)=>{const a=-60+30*i;ra(AM.tc,a,13.4,15.2);const p=pt(AM.tc,a,18.6);tx(x,t,p[0]+(i?0:1.2),p[1]+(i?1.4:.5),4.0)});T('s',174.4,61.6,4.0);
+  T('Entrada',38.6,30.6,4.3,'center',700);T('máx. ± 10 V',38.6,25.8,3.7);T('Salida',148.8,30.6,4.3,'center',700);T('0 … ± 10 V',148.8,25.8,3.7)},'am');
+ B.pop();B.done();const LE=AM.l.map(q=>piloto(O,mul(F,Q(q)),PIV,PIVo,.0012));
+ const G=(q,p)=>mandoG(O,F,Q(q).elements[12],Q(q).elements[13],Object.assign({k,rd:.0205},p));O.M=G(AM.mo,{a0:-14,a1:14,v0:0,v1:1,rd:.0190});O.Z=G(AM.ze,{a0:-135,a1:135,v0:-20,v1:20,rd:.0180});O.A=G(AM.ga,{a0:-75,a1:75,v0:0,v1:5,rd:.0215});O.T=G(AM.tc,{a0:-60,a1:60,v0:0,v1:4,rd:.0210});O.modo=v=>{O.M.pon(v);LE[0](!v);LE[1](v)};O.modo(0); // 0, electrómetro; 1, deriva baja
+ // botón blanco
+ {const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(AM.bo)));g0.add(g);const P=O.P=new Cuerpo(g,{quieto:true});P.add(lathe([[0,-.0040],[.0064,-.0040],[.0064,.0096],[.0052,.0112],[0,.0114]],.0010,40),M.wht,AZ);P.done();O.pulsa=u=>{g.position.z=-.0050*u}}
+ O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1),t=2*Math.tan(CAM.fov*DEG/2),d=.170/t,w=.250/(t*CAM.aspect);return [hacia(m,-.012,.0700-(TALL?0:.030),0),Math.max(d*(TALL?1:1.22),w),Math.atan2(n.x,n.z),.20]};O.cen=()=>hacia(O.W,0,.08,-.03);return O}

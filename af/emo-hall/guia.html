@@ -1,0 +1,27 @@
+<h2>Objetivo</h2>
+<p>Medir la tensión Hall en una hoja de cinc, primero en función de la corriente que la recorre y después en función del campo magnético, y obtener el coeficiente de Hall del cinc.</p>
+<h2>Fundamento</h2>
+<p>Una corriente <i>I</i> recorre una banda metálica de espesor <i>d</i>, colocada perpendicularmente a un campo magnético <b><i>B</i></b>. Sobre cada portador de carga <i>q</i> y velocidad <b><i>v</i></b> actúa la fuerza de Lorentz</p>
+<div class="eq" data-tex="\vec F=q\left(\vec v\times\vec B\right)" aria-label="vector F igual a q por, abre paréntesis, vector v por vector B, cierra paréntesis"><b><i>F</i></b> = <i>q</i>(<b><i>v</i></b> × <b><i>B</i></b>)</div>
+<p>que lo empuja hacia uno de los bordes de la banda. La carga acumulada crea entre los dos bordes una diferencia de potencial, la tensión Hall:</p>
+<div class="eq" data-tex="U_H=\frac{R_H\,B\,I}{d}" aria-label="U sub H igual a R sub H por B por I entre d"><i>U</i><sub>H</sub> = <i>R</i><sub>H</sub> <i>B I</i> / <i>d</i></div>
+<p>donde <i>R</i><sub>H</sub> es el coeficiente de Hall del metal. Su signo es el de los portadores de carga: negativo si son electrones (efecto Hall normal) y positivo si son huecos (efecto Hall anómalo).</p>
+<h2>Qué hacer</h2>
+<p>El montaje ya está hecho y encendido. La fuente grande da la corriente <i>I</i> de la placa, que se lee en el polímetro naranja. La otra fuente da la corriente de las dos bobinas, que crean el campo <i>B</i> en el entrehierro; lo mide el teslámetro, con su sonda junto a la hoja de cinc.</p>
+<p>Entre los bordes de la hoja solo hay unos microvoltios. El amplificador los multiplica por 10<sup>5</sup>, y el polímetro azul marca la tensión <i>U</i> a su salida.</p>
+<p><b>Antes de medir.</b> Los contactos de los dos bordes no están exactamente uno enfrente del otro. Por eso, aunque no haya campo, queda entre ellos una tensión proporcional a <i>I</i>, que se anula con el potenciómetro de la placa. Pulsa «Quitar campo» y, con la placa a 10&nbsp;A, mueve «Compensación» hasta que <i>U</i> sea cero. Pulsa después «Poner campo».</p>
+<p><b><i>U</i><sub>H</sub> frente a <i>I</i>.</b> Ajusta «Corriente bobinas» para que <i>B</i> esté cerca de 0,25&nbsp;T y anota su valor. Cambia «Corriente placa» y anota <i>I</i> y <i>U</i> en diez medidas, de 1&nbsp;A a 10&nbsp;A.</p>
+<p><b><i>U</i><sub>H</sub> frente a <i>B</i>.</b> Deja la placa a 10&nbsp;A. Cambia «Corriente bobinas» y anota <i>B</i> y <i>U</i> en diez medidas, hasta el campo más alto.</p>
+<p><b>Resultado.</b> Calcula <i>U</i><sub>H</sub>&nbsp;=&nbsp;<i>U</i>/10<sup>5</sup> en cada medida. Representa <i>U</i><sub>H</sub> frente a <i>I</i> y <i>U</i><sub>H</sub> frente a <i>B</i>, ajusta una recta a cada serie y obtén de cada una el coeficiente <i>R</i><sub>H</sub> del cinc.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>1,00</td><td></td><td></td></tr><tr><td>2,00</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10,00</td><td></td><td></td></tr></table>
+<table><tr><th><i>B</i> ± <i>ε</i> (T)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>0,030</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>0,350</td><td></td><td></td></tr></table>
+<h2>Datos y errores</h2>
+<p><i>I</i> se lee en el polímetro naranja, en el alcance de 10&nbsp;A: su error es una unidad de la última cifra, 0,01&nbsp;A.</p>
+<p><i>B</i> se lee en el teslámetro, en militeslas. Su error es una unidad de la última cifra: 0,1&nbsp;mT hasta 200&nbsp;mT y 1&nbsp;mT por encima.</p>
+<p><i>U</i> se lee en el polímetro azul, en el alcance de 2&nbsp;V. Con tanta amplificación, la última cifra no se queda quieta: anota el valor central y toma como error lo que se aparta de él. El error de <i>U</i><sub>H</sub> es 10<sup>5</sup> veces menor.</p>
+<p>El espesor de la hoja es <i>d</i>&nbsp;=&nbsp;25&nbsp;µm. Por el polímetro naranja no deben pasar más de 10&nbsp;A.</p>
+<p>El cable rojo de la entrada del amplificador va al borde de arriba de la hoja, y el azul, al de abajo: si <i>U</i> es positiva, el borde de arriba está a mayor potencial.</p>
+<h2>Vista</h2>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato para verlo de cerca, y sobre la placa para ver el entrehierro. Los mandos de las fuentes y del amplificador, el potenciómetro de la placa y los selectores de los polímetros se giran arrastrándolos o tocando un número de su escala. El altavoz quita o pone el sonido. El botón naranja enseña el sentido de la corriente, el campo <b><i>B</i></b> que cruza la hoja y la carga acumulada en sus bordes.</p>
+<p class="note">Gemelo de la práctica: tensión Hall del cinc, con la tensión que queda por la posición de los contactos, el campo remanente del hierro y el ruido del amplificador · CC BY-NC-SA 4.0</p>

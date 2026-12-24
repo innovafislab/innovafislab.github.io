@@ -23,20 +23,22 @@ function nucleoH(k,i){const {a,W,ex}=HI,H=HI.H[i],mt=i?hiMar:hiPin,ca=i?hiLam:hi
 /* ----- pie negro en el que se mete la U ----- */
 function pieH(B){const {bw,bd,bh,W,a}=HI;B.add(rbox(bw,bh-.0030,bd,.0042,.011,3),hiNeg,MX(0,(bh-.0030)/2+.0030,0)).add(rbox(bw-.012,.0034,bd-.012,.0008,.02),M.gom,MX(0,.0017,0)).add(rbox(W+.0014,.0004,a+.0014,.0001,.01,1),M.blk2,MX(0,bh,0));
  return rotulo(B,.0460,.0160,16,(x,X,Y)=>{x.fillStyle='#bfc2c2';x.fillRect(0,0,X,Y);x.strokeStyle='#7d8182';x.lineWidth=.5;x.strokeRect(.7,.7,X-1.4,Y-1.4);x.fillStyle='#16181c';tx(x,'Núcleo en U',X/2,6.6,4.8,'center',700);tx(x,'sección 30 mm × 30 mm',X/2,11.6,2.9,'center',600)},'hiR1',MX(0,bh*.52,bd/2+.00012))}
-/* ----- las dos bobinas, con sus clavijas: van juntas. s: −1, la de la izquierda, girada media vuelta; 1, la de la derecha ----- */
+/* ----- las dos bobinas, con sus clavijas: van juntas. s: −1, la de la izquierda, girada media vuelta; 1, la de la derecha; n: espiras de cada una, 600 o 300 ----- */
 // contorno de las bridas: redondo por dentro y recto donde empieza la caja de los bornes, en x1
 const HB={x0:-.0345,x1:.0446,w:.0350,x2:.0625,x3:.0755,wb:.0362,wc:.0205,yb:[.0155,.0330,.0505],xb:.0800,xc:.0855};
 const G_BRH=(()=>{const {x0,x1,w}=HB,R=.0200,q=.0164,s=new THREE.Shape();s.moveTo(x1,-w);s.lineTo(x0+R,-w);s.absarc(x0+R,-w+R,R,-Math.PI/2,-Math.PI,true);s.lineTo(x0,w-R);s.absarc(x0+R,w-R,R,Math.PI,Math.PI/2,true);s.lineTo(x1,w);s.closePath();const h=new THREE.Path();h.moveTo(-q,-q);h.lineTo(-q,q);h.lineTo(q,q);h.lineTo(q,-q);h.closePath();s.holes.push(h);return plancha(s,.0040,.0009,.011,2).rotateX(-Math.PI/2)})();
 const G_CJH=(()=>{const {x1,x2,x3,wb,wc}=HB,s=new THREE.Shape();[[x1,-wb],[x2,-wb],[x3,-wc],[x3,wc],[x2,wb],[x1,wb]].forEach((q,i)=>s[i?'lineTo':'moveTo'](...q));s.closePath();return plancha(s,HI.ch+.0008,.0009,.011,2).rotateX(-Math.PI/2)})();
-const G_DEV=(()=>{const L=HI.ch-.0078,g=devSup(.0290,2.8,L,.00106,14);g.lo=devSup(.0290,2.8,L,.00106,7);return g})();
-function bobH(B,s){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=Math.atan2(x3-x2,wb-wc);B.push(MX(s*ex,yc,0,0,s<0?Math.PI:0));
- B.add(G_BRH,hiAzu).add(G_BRH,hiAzu,MX(0,ch-.0040,0)).add(G_CJH,hiAzu,MX(0,-.0004,0)).add(G_DEV,hiCob,MX(0,ch/2,0,0,0,Math.PI/2));
+const devH=p=>{const L=HI.ch-.0078,g=devSup(.0290,2.8,L,p,14);g.lo=devSup(.0290,2.8,L,p,7);return g};
+// tipos de bobina: espiras, características y paso del hilo
+const BOH={600:['2 A    2,5 Ω    9 mH',devH(.00106)],300:['4 A    0,8 Ω    2 mH',devH(.00150)]};
+function bobH(B,s,n=600){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=Math.atan2(x3-x2,wb-wc);B.push(MX(s*ex,yc,0,0,s<0?Math.PI:0));
+ B.add(G_BRH,hiAzu).add(G_BRH,hiAzu,MX(0,ch-.0040,0)).add(G_CJH,hiAzu,MX(0,-.0004,0)).add(BOH[n][1],hiCob,MX(0,ch/2,0,0,0,Math.PI/2));
  // tubo cuadrado por el que pasa la rama, y el fondo oscuro de la caja, con las puntas del hilo
  for(const [x,z,w,d] of[[q+.0006,0,.0012,2*q+.0024],[-q-.0006,0,.0012,2*q+.0024],[0,q+.0006,2*q,.0012],[0,-q-.0006,2*q,.0012]])B.add(rbox(w,ch-.0020,d,.0002,.016,1),hiAzu,MX(x,ch/2,z));
  B.add(rbox(.0006,ch-.0084,2*wb-.0060,.0002,.012,1),M.blk2,MX(x1-.0002,ch/2,0));for(const [y,z] of[[.0100,.0180],[ch-.0120,-.0160]])B.add(tube([[.0288,y,z*.6],[.0340,y+.0010,z*.8],[.0400,y+.0004,z],[x1,y,z]],.00055,16,6),hiCob);
  // rejillas de los costados de la caja, que siguen un poco por el chaflán; muescas de arriba; características, en el chaflán
  for(const v of[-1,1]){for(let i=0;i<8;i++){const y=.0116+i*.0061;B.add(rbox(.0104,.0020,.0008,.0003,.01,1),M.blk2,MX(x2-.0058,y,v*(wb-.0003))).add(rbox(.0008,.0020,.0040,.0003,.01,1),M.blk2,mul(MX(x2,y,v*wb),MX(0,0,0,0,-v*ac),MX(-.0003,0,-v*.0018)))}B.add(rbox(.0096,.0006,.0016,.0002,.01,1),M.blk2,MX(x2-.0070,ch+.0003,v*(wb-.0090),0,v*.10))}
- for(const v of[-1,1])rotulo(B,.0120,.0560,14,(x,X,Y)=>{x.fillStyle='#e9ebf2';x.save();x.translate(X/2,Y/2);x.rotate(-Math.PI/2);tx(x,'600 espiras',0,-.6,5.0,'center',700);tx(x,'2 A    2,5 Ω    9 mH',0,3.9,3.0,'center',600);x.restore()},'hiR2',mul(MX((x2+x3)/2+.00012*Math.cos(ac),ch/2,v*((wb+wc)/2+.00012*Math.sin(ac))),MX(0,0,0,0,v>0?Math.PI/2-ac:Math.PI/2+ac)));
+ for(const v of[-1,1])rotulo(B,.0120,.0560,14,(x,X,Y)=>{x.fillStyle='#e9ebf2';x.save();x.translate(X/2,Y/2);x.rotate(-Math.PI/2);tx(x,n+' espiras',0,-.6,5.0,'center',700);tx(x,BOH[n][0],0,3.9,3.0,'center',600);x.restore()},'hiR2',mul(MX((x2+x3)/2+.00012*Math.cos(ac),ch/2,v*((wb+wc)/2+.00012*Math.sin(ac))),MX(0,0,0,0,v>0?Math.PI/2-ac:Math.PI/2+ac)));
  // sentido del devanado, en blanco, sobre la brida de arriba
  rotulo(B,x1-HB.x0,2*HB.w,12,(x)=>{const p=(u,v)=>[(u-HB.x0*1000),v+HB.w*1000],P=[[44.6,5],[37,4,36,-6,31,-13],[24,-23,8,-28,-2,-28],[-20,-28,-29,-14,-29,0],[-29,16,-18,27.6,-2,28],[8,28.2,14,27.6,20,26]];x.strokeStyle='#eef0f3';x.lineWidth=3.5;x.lineCap='butt';x.beginPath();P.forEach((c,i)=>i?x.bezierCurveTo(...p(c[0],c[1]),...p(c[2],c[3]),...p(c[4],c[5])):x.moveTo(...p(c[0],c[1])));x.stroke()},'hiR3',MX((x1+HB.x0)/2,ch+.00012,0,-Math.PI/2));
  // tres bornes en su resalte; el del centro es una toma que aquí no se usa
@@ -44,23 +46,26 @@ function bobH(B,s){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=M
  B.pop();return B}
 // borne de una bobina, por fuera del collar claro de su clavija: s, la bobina; j, 0 el de abajo y 2 el de arriba. El eje z sale del borne
 const borH=(s,j)=>mul(MX(s*HI.ex,HI.yc,0,0,s<0?Math.PI:0),MX(HB.xc,HB.yb[j],0,0,Math.PI/2));
-function bobinasH(k,cl){const O=apa(k),B=O.B=new Cuerpo(O.g);bobH(B,-1);bobH(B,1);O.cl={};for(const [j,[s,t,c,a]] of Object.entries(cl)){const m=borH(s,t);B.add(lathe([[0,-.0062],[.0043,-.0062],[.0043,.0010],[0,.0010]],.0004,20),hiCol,mul(m,AZ));O.cl[j]=clav(B,m,c,a)}B.done();return O}
-/* ----- sonda Hall plana, con su pinza, en el soporte de tres patas. O.g: lo fijo (base y varilla), con la varilla en el origen; O.b: lo que gira alrededor de la varilla. La punta de la sonda queda a (−L, y, z1) de la varilla; y: cara de abajo de la lámina ----- */
-const SOH={L:.1180,z1:.1540,dn:.0240,h:.2360,lh:.0800};
-function sondaH(k,y,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,z1,dn,h,lh}=SOH;triE(B,MX(0,0,0,0,o.tri||0),hiBas,hiGom);
- rodQ(B,0,0,TRI.y0+.0060,h,toGal);B.done();
- const g=new THREE.Group();O.g.add(g);O.b=g;const N=O.N=new Cuerpo(g),yh=y+.0010,zt=z1,zf=z1-lh,zc=dn; // zf: donde acaba la lámina y empieza el mango; zc: por donde lo coge la pinza
+function bobinasH(k,cl,n){const O=apa(k),B=O.B=new Cuerpo(O.g);bobH(B,-1,n);bobH(B,1,n);O.cl={};for(const [j,[s,t,c,a]] of Object.entries(cl)){const m=borH(s,t);B.add(lathe([[0,-.0062],[.0043,-.0062],[.0043,.0010],[0,.0010]],.0004,20),hiCol,mul(m,AZ));O.cl[j]=clav(B,m,c,a)}B.done();return O}
+/* ----- sonda Hall plana. Marco: origen en la punta; z, hacia fuera por la punta (el mango queda en −z); y, perpendicular a la lámina, con la etiqueta en +y. lh: lo que mide la lámina hasta el mango ----- */
+const SOH={L:.1180,z1:.1540,dn:.0240,h:.2360,lh:.0800,zc:.0500};
+function sondaP(N,m){const lh=SOH.lh;N.push(m);
  // lámina, con el sensor cerca de la punta
- N.add(rbox(.0080,HI.d,lh+.0040,.0004,.010,1),hiBla,MX(-L,yh,zt-(lh+.0040)/2)).add(rbox(.0026,.0001,.0020,.00004,.01,1),M.blk2,MX(-L,yh+HI.d/2,zt-.0040));
+ N.add(rbox(.0080,HI.d,lh+.0040,.0004,.010,1),hiBla,MX(0,0,-(lh+.0040)/2)).add(rbox(.0026,.0001,.0020,.00004,.01,1),M.blk2,MX(0,HI.d/2,-.0040));
  // mango: cuello, hombros y cuerpo; por detrás, el cable
- N.add(lathe([[0,0],[.0082,0],[.0094,.0012],[.0112,.0150],[.0112,.0240],[0,.0240]],.0010,36,{cell:.008}),ME.neg,mul(MX(-L,yh,zf+.0006),MX(0,0,0,-Math.PI/2)));
- {const s=poliR([[-8,14,3],[8,14,3],[19,31,6],[19,82,6],[13,88,4],[-13,88,4],[-19,82,6],[-19,31,6]]),b=.0048;N.add(fina(crease(new THREE.ExtrudeGeometry(s,{depth:.0260-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:4}).translate(0,0,b-.0130),34),.012),ME.neg,mul(MX(-L,yh,zf),MX(0,0,0,-Math.PI/2)))}
- for(const [u,v] of[[-10,24],[10,24],[-13,80],[13,80]])N.add(cyl(.0017,0,.0002,.0001,14),M.blk2,MX(-L+u/1000,yh+.0130,zf-v/1000));
- rotulo(N,.0250,.0110,16,(x,X,Y)=>{x.fillStyle='#e4e6e6';tx(x,'Sonda Hall',X/2,4.8,4.0,'center',700);tx(x,'grueso 2,0 mm',X/2,9.2,2.9,'center',600)},'hiR5',MX(-L,yh+.01312,zf-.0745,-Math.PI/2));
- N.add(lathe([[0,0],[.0052,0],[.0050,.0050],[.0036,.0180],[.0030,.0200],[0,.0200]],.0006,24),M.pla,mul(MX(-L,yh,zf-.0874),MX(0,0,0,-Math.PI/2)));
- O.cab=()=>{const m=mul(O.W,new THREE.Matrix4().makeRotationY(g.rotation.y));return {p:hacia(m,-L,yh,zf-.1070),d:rumbo(m,0,0,-1),c:'n'}};
- // pinza y nuez
- pinzaC(N,mul(MX(-L,yh,zc),new THREE.Matrix4().makeBasis(V3(1,0,0),V3(0,0,1),V3(0,-1,0))),.0131,L+.0460,.0050,true);N.push(MX(0,0,0,0,-Math.PI/2));nuezE(N,0,yh,0,dn);N.pop();N.done();
+ N.add(lathe([[0,0],[.0082,0],[.0094,.0012],[.0112,.0150],[.0112,.0240],[0,.0240]],.0010,36,{cell:.008}),ME.neg,mul(MX(0,0,-lh+.0006),MX(0,0,0,-Math.PI/2)));
+ {const s=poliR([[-8,14,3],[8,14,3],[19,31,6],[19,82,6],[13,88,4],[-13,88,4],[-19,82,6],[-19,31,6]]),b=.0048;N.add(fina(crease(new THREE.ExtrudeGeometry(s,{depth:.0260-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:4}).translate(0,0,b-.0130),34),.012),ME.neg,mul(MX(0,0,-lh),MX(0,0,0,-Math.PI/2)))}
+ for(const [u,v] of[[-10,24],[10,24],[-13,80],[13,80]])N.add(cyl(.0017,0,.0002,.0001,14),M.blk2,MX(u/1000,.0130,-lh-v/1000));
+ rotulo(N,.0250,.0110,16,(x,X,Y)=>{x.fillStyle='#e4e6e6';tx(x,'Sonda Hall',X/2,4.8,4.0,'center',700);tx(x,'grueso 2,0 mm',X/2,9.2,2.9,'center',600)},'hiR5',MX(0,.01312,-lh-.0745,-Math.PI/2));
+ N.add(lathe([[0,0],[.0052,0],[.0050,.0050],[.0036,.0180],[.0030,.0200],[0,.0200]],.0006,24),M.pla,mul(MX(0,0,-lh-.0874),MX(0,0,0,-Math.PI/2)));N.pop();
+ return {p:hacia(m,0,0,-lh-.1070),d:rumbo(m,0,0,-1),m,c:'n'}}
+/* ----- la sonda, tumbada, con su pinza, en el soporte de tres patas. O.g: lo fijo (base y varilla), con la varilla en el origen; O.b: lo que gira alrededor de la varilla. La punta de la sonda queda a (−L, y, z1) de la varilla; y: cara de abajo de la lámina ----- */
+function sondaH(k,y,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,z1,dn,h,zc}=SOH;triE(B,MX(0,0,0,0,o.tri||0),hiBas,hiGom);
+ rodQ(B,0,0,TRI.y0+.0060,h,toGal);B.done();
+ const g=new THREE.Group();O.g.add(g);O.b=g;const N=O.N=new Cuerpo(g),yh=y+.0010,e=sondaP(N,MX(-L,yh,z1));
+ O.cab=()=>{const m=mul(O.W,new THREE.Matrix4().makeRotationY(g.rotation.y));return {p:e.p.clone().applyMatrix4(m),d:e.d.clone().transformDirection(m),c:'n'}};
+ // pinza y nuez: coge el mango a zc de donde acaba la lámina
+ pinzaC(N,mul(MX(-L,yh,z1-SOH.lh-zc),new THREE.Matrix4().makeBasis(V3(1,0,0),V3(0,0,1),V3(0,-1,0))),.0131,L+.0460,.0050,true);N.push(MX(0,0,0,0,-Math.PI/2));nuezE(N,0,yh,0,dn);N.pop();N.done();
  O.gira=a=>{g.rotation.y=a};O.cen=()=>hacia(O.W,-L*.5,y,z1*.5);return O}
 /* ----- teslámetro de sobremesa: caja de aluminio con dos tapas azules a los lados y pantalla de cristal líquido. Cambia solo de alcance: décimas de militesla hasta 200 mT, y unidades desde ahí ----- */
 const TF={W:.1720,H:.1080,D:.0650,m:.0110,t:.05,son:[-.0540,.0635],dis:[.0015,.0635,.0470,.0152],pw:[.0560,.0635]};

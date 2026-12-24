@@ -49,9 +49,9 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  // espalda: tapa con tornillos, pata y placa
  const zb=-D0;B.add(rbox(.0560,.1500,.0016,.0007,.02),poCue,MX(0,.0930,zb-.0002));for(const s of[-1,1])for(const y of[.0260,.1590])tornC(B,mul(MX(s*.0210,y,zb-.0008),MX(0,0,0,-Math.PI/2)),.0022,'cruz',M.nik,s+y*20);
  placaC(B,.0420,.0260,['Polímetro digital','Fusibles: F 0,2 A y 10 A','Pila 9 V · CAT II 1000 V'],'po',mul(MX(0,.0520,zb-.0011),MX(0,0,0,0,Math.PI)));
- // pata: de la bisagra a la mesa
- {const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
-  for(const s of[-1,1])B.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));B.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F)}
+ // pata: de la bisagra a la mesa. o.tumb: va aparte, porque a veces el polímetro se deja tumbado en la mesa, con la pata plegada
+ {let q=B;if(o.tumb){O.pa=new THREE.Group();O.g.add(O.pa);q=new Cuerpo(O.pa)}const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
+  for(const s of[-1,1])q.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));q.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F);if(o.tumb)q.done()}
  B.pop();B.done();O.P=B.g.children.find(q=>q.material===pm);
  // selector
  const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,MX(PO.cx,PO.cy,-.0003)));g0.add(g);const S=new Cuerpo(g),rk=PO.rk;S.add(lathe([[0,0],[rk,0],[rk,.0016],[rk-.0010,.0030],[0,.0030]],.0007,64),poBas,AZ).add(lathe([[0,.0028],[rk-.0022,.0028],[rk-.0030,.0056],[0,.0056]],.0008,64),Q.sel,AZ);
@@ -61,7 +61,9 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  let t0=0,ul='',pd=0,vl=null;O.set=id=>{O.pos=id;const p=podP(id);g.rotation.z=-p.an*DEG;t0=0;O.lee(vl)};O.lee=v=>{vl=v;const p=podP(O.pos),s=O.off?'off':polL(v,p);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now(),q=s.split('|').slice(3).join();const ms=O.ms||330;if(q===ul&&now-t0<ms){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl))refresca()},ms+5-(now-t0));return false}ul=q;t0=now;clearTimeout(pd);pd=0;return L.set(s)};
  // dónde cae un punto del frente, respecto del selector: ángulo (grados, 0 arriba) y distancia
  O.ang=p=>{const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x-PO.cx,q.y-PO.cy)/DEG,Math.hypot(q.x-PO.cx,q.y-PO.cy)]};
- O.vista=(k=1)=>{const e=Math.asin(O.n.y),d=(TALL?PO.H*1.10:PO.H*1.12)/(2*Math.tan(CAM.fov*DEG/2))*k,dw=PO.W*1.12/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(O.M,0,PO.H/2,0),Math.max(d,dw),Math.atan2(O.n.x,O.n.z),e]};
+ // O.tumba(v): tumbado (true) o apoyado en su pata; vale desde la siguiente vez que se coloca
+ if(o.tumb){const si=O.sit,g1=O.g,q=Math.PI/2-th;let fl=false;g1.rotation.order='YXZ';O.tumba=v=>{fl=!!v;O.pa.visible=!fl};O.sit=(x,z,a=0,y=0)=>{g1.rotation.x=fl?-q:0;const s=fl?y0*Math.sin(q):0;return si(x+s*Math.sin(a),z+s*Math.cos(a),a,fl?y+D0+.0022-y0*Math.cos(q):y)}}
+ O.vista=(k=1)=>{const e=Math.min(1.30,Math.asin(Math.min(1,O.n.y))),d=(TALL?PO.H*1.10:PO.H*1.12)/(2*Math.tan(CAM.fov*DEG/2))*k,dw=PO.W*1.12/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(O.M,0,PO.H/2,0),Math.max(d,dw),O.n.y>.99?O.g.rotation.y:Math.atan2(O.n.x,O.n.z),e]};
  if(o.x!==undefined)O.sit(o.x,o.z,o.a||0);return O}
 // alcance más cercano a un ángulo, y mandos: arrastrar, rueda, tocar un número, doble clic
 const podA=a=>POD.reduce((b,p)=>{const d=Math.abs(((a-p.an)%360+540)%360-180);return d<b[0]?[d,p]:b},[1e9,null])[1];

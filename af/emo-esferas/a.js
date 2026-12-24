@@ -1,6 +1,6 @@
 /* ================= el montaje de la ficha ================= */
 // La fuente de alta tensión, con su polo negativo unido a tierra, da la tensión a través de dos resistencias de 10 MΩ. Tres clavijas se llevan en la mano: la verde, a la alta tensión; la amarilla y verde, a tierra; la negra, a la entrada del amplificador, que tiene un condensador de 10 nF en paralelo
-const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',cl:{oa:['r',-104],ob:['r',-76]}});
+const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',te:1,cl:{oa:['r',-104],ob:['r',-76]}});
 const MV1=polimetro({k:'mv1',col:'az',pos:'DCV20',cl:{V:['r',-56],COM:['r',-124]}}),MV2=polimetro({k:'mv2',col:'na',pos:'DCV1000',cl:{V:['r',-56],COM:['b',-124]}});
 const CJA=cajaR10('cja',{i:[0,'g',200],d:[5,'y',48]}),ESM=[0,1].map(i=>esferaM('es'+i,i)),CAV=cavendish('cav');
 // clavijas sueltas: pg, la verde; py, la de tierra; pn, la negra; ph, la amarilla de la alta tensión; pr y pb, las del polímetro naranja; pf, la del papel de aluminio
