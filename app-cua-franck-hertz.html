@@ -197,7 +197,9 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 /* la primera vez, la imagen tarda unos segundos en estar lista: mientras, se dice (como en af/motor) */
 .sim3:not(.lista)::before{content:'Preparando el montaje…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%;font:600 15px/1.4 Inter,system-ui,sans-serif;color:var(--slate);opacity:0;animation:espera .9s ease-in-out .5s infinite alternate;pointer-events:none}@keyframes espera{from{opacity:.25}to{opacity:.9}}
 .sim3:has(>[role=alert])::before{content:none!important}
-html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}</style>
+html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
+/* la copia oculta de cada ecuación (la que leen los lectores de pantalla) se queda dentro de la guía: si no, alarga la página y sale una segunda barra */
+.side{position:relative}.side .eq,.side .katex{position:relative}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end;gap:8px}#pinL figure{margin:0}#pinL canvas{display:block;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22);box-sizing:content-box}html.dk #pinL canvas{border-color:#27313c}#pinL .co{display:flex;flex-direction:column;gap:6px}
 #pinL .oc{width:270px!important;height:216px!important}#pinL .fm canvas{width:170px!important;height:69px!important}#pinL .fu canvas{width:170px!important;height:82.7px!important}#pinL .fe canvas{width:170px!important;height:44.2px!important}
 #pinL figcaption.vd{display:flex;gap:4px;height:24px;line-height:24px;padding:0 5px!important;align-items:center}#pinL .vd span{display:inline-flex;align-items:center;white-space:nowrap}#pinL .vd i{font-style:normal;font-weight:700;margin-right:1px}#pinL .vd small{font-size:1em}#pinL .vd b{min-width:74px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}#pinL .vd button{all:unset;cursor:pointer;width:22px;height:24px;text-align:center;font-size:17px;line-height:22px;touch-action:manipulation;-webkit-user-select:none;user-select:none}#pinL .vd button:hover{color:#bfe3ff}#pinL .vd button:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:5px}
@@ -1087,6 +1089,10 @@ function unToque(f){clearTimeout(TOQ.t);TOQ.f=f;TOQ.k=TOQ.n;TOQ.t=setTimeout(TOQ
 addEventListener('pointerdown',e=>{const u=TOQ.L[TOQ.L.length-1];if(TOQ.t&&!(u&&Math.hypot(e.clientX-u[0],e.clientY-u[1])<=u[2]))TOQ.ya()},true);addEventListener('wheel',()=>{if(TOQ.t)TOQ.ya()},{capture:true,passive:true});
 box.addEventListener('pointerup',e=>{TOQ.n++;TOQ.L.push([e.clientX,e.clientY,e.pointerType==='touch'?22:9]);if(TOQ.L.length>2)TOQ.L.shift()},true);
 box.addEventListener('dblclick',e=>{const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||q.k<TOQ.n-1)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);
+/* ================= lo que se cambia se pone en marcha ================= */
+// El bucle da dt=0 en el primer fotograma después de estar todo quieto, y lo que solo avanza con dt>0 (la luz del laboratorio, el imán, el cambio de tubo) no arrancaba nunca. Cada cambio pasa por mcSync: pide que haya al menos un paso de verdad
+let PASOP=false;mcSync=(f=>()=>{PASOP=true;f()})(mcSync);
+paso=(f=>(dt,now)=>{const r=f(dt,now);if(dt>0){PASOP=false;return r}return r||PASOP})(paso);
 /* ================= los sonidos del experimento (prácticas de Cuántica) ================= */
 // Todo se genera aquí, sin archivos: ruido filtrado para los roces y golpes hechos con los modos propios de cada material (mismas piezas de partida que tfe_son.js). El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g} u {osc, g}): sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe y SON.roce: sonidos sueltos. SON.cada(f): f(dt) unas dieciséis veces por segundo, para lo que suena sin parar. p: punto de la escena del que sale (estéreo y distancia)
