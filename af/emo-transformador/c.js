@@ -34,19 +34,19 @@ function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;sec
 // en la parte II el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
 function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb.visible=on;if(on){cable('G1');cable('G2')}else{const p=hacia(NUC.W,0,.0001,0);HZ.quita('G1',p);HZ.quita('G2',p)}}
 /* ================= disposición y cables ================= */
-// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{src:[-.105,-.185,.04],rhe:[-.305,-.045,.03],a1:[-.150,.165,.08],nuc:[.120,-.120,0],sw:[.062,.095,0],vm:[.186,.215,-.04],a2:[.342,-.055,-.17]},T:{src:[.020,-.300,.02],rhe:[-.170,-.100,.03],a1:[-.165,.170,.08],nuc:[.116,-.075,-.03],sw:[-.030,.150,0],vm:[.108,.330,-.05],a2:[.236,.120,-.12]}};
+// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad. El transformador, en el centro; nada tapa nada (emo-banco/tapado.js)
+const LAY={S:{src:[-.200,-.265,.09],rhe:[-.390,-.075,.10],a1:[-.215,.145,.09],nuc:[.022,-.050,0],sw:[.012,.180,0],vm:[.172,.215,-.07],a2:[.320,-.025,-.20]},T:{rhe:[-.150,-.265,.03],src:[.118,-.340,-.04],nuc:[-.022,-.045,0],a1:[-.196,.100,.08],a2:[.204,-.010,-.12],sw:[-.045,.172,0],vm:[.100,.285,-.05]}};
 const RTP={a1:[0,.026],a2:[.001,.022],vm:[0,.026]};
 let LK='';
 const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl.e),A1.sal(A1.cl['10A'])],P3:()=>[A1.sal(A1.cl.COM),CLB[0].sal('ta')],P4:()=>[CLB[0].sal('ba'),SRC.sal(SRC.cl.b)],Y1:()=>[CLB[0].sal('tb'),SWB.sal(SWB.cl.i1)],K1:()=>[CLB[0].sal('bb'),SWB.sal(SWB.cl.i3)],Y2:()=>[CLB[1].sal('ta'),SWB.sal(SWB.cl.i2)],K2:()=>[CLB[1].sal('ba'),SWB.sal(SWB.cl.i4)],YV:()=>[SWB.sal(SWB.cl.ca),VM.sal(VM.cl.V)],KV:()=>[SWB.sal(SWB.cl.cb),VM.sal(VM.cl.COM)],G1:()=>[CLB[1].sal('tb'),A2.sal(A2.cl['10A'])],G2:()=>[CLB[1].sal('bb'),A2.sal(A2.cl.COM)]})[k]();
-const VIA={S:{P1:{v:[[-.165,-.050]]},P3:{v:[[-.106,.226],[-.060,.150],[-.024,.060],[-.002,.002],[.034,-.032]]}},T:{P1:{v:[[.075,-.258],[-.035,-.235],[-.082,-.130],[-.086,-.050]]},P2:{v:[[-.150,-.030],[-.202,-.008],[-.236,.060],[-.230,.190]]},P3:{v:[[-.110,.214],[-.105,.110],[-.070,.034],[-.004,.022]]},P4:{v:[[-.012,.004],[-.034,-.060],[-.020,-.150],[.060,-.200],[.148,-.222]]},YV:{v:[[-.045,.255],[-.010,.350],[.070,.402]]},KV:{v:[[.018,.250],[.034,.335],[.072,.372]]}}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
+const VIA={S:{},T:{}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
 // los cuatro que van de las bobinas al conmutador son cortos: se curvan en el aire
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,/^[YK][12]$/.test(k)?arcoC(a,b,.62,.004,.62):v.v,v)}
 function cablesB(s){for(const k of s?['Y2','K2','G1','G2']:['P3','Y1','P4','K1'])if(k[0]!=='G'||S.part===1)cable(k);COR.pon()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redC(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
  for(const [k,o] of[['a1',A1],['a2',A2],['vm',VM]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[-.05,.46],T:[-.02,.60],P:[-.05,.55]};
+const VW={S:[0,.58],T:[-.02,.60],P:[0,.58]};
 function applyState(){PU.a=ftA(S.tap);PU.z=0;SRC.puente(PU.a,0);SRC.salta(S.trip);RHE.set(S.rh);CLB.forEach((c,i)=>c.pon(S.n[i]));PX=S.sw?1:-1;SWB.gira(PX);POL.forEach((o,i)=>o.set(S.d[i]));if(LK){cablesB(0);cablesB(1);secu();COR.pon()}mide();invalidate()}
 let PX=-1,FA=0;const PU={a:0,z:0};
 function paso(dt){let mv=false;const X=S.sw?1:-1;if(PX!==X){const d=X-PX,q=dt*14;PX=Math.abs(d)<=q?X:PX+Math.sign(d)*q;SWB.gira(PX);mv=true}

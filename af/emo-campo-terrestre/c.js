@@ -45,8 +45,8 @@ function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.g.position,.7
 function setZ(a){a=cl(a,-120,120);if(a===S.z)return;S.z=a;TES.Z.pon(a);TES.ya();girM(TES.g.position);mide();sig()}
 function setPhi(a){a=cl(a,-30,30);if(a===S.phi)return;S.phi=a;coloca();const t=performance.now();if(t-gT>60){gT=t;SON.roce({f:[['bandpass',620+200*Math.random(),1.6]],v:.05,a:.008,d:.05,p:MAG.g.position})}sig()}
 /* ----- el relevo de la sonda y la brújula: de 0 (la sonda en el centro) a 1 (la brújula en el centro). La sonda se retira a lo largo del eje, con su soporte; después la brújula, levantada con la mano, pasa por encima del travesaño y se posa ----- */
-const SALI=.190,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0;
-function coloca(){const u=ex,x=SALI*sst(0,.40,u),li=.2900*sst(.34,.52,u)*(1-sst(.76,.94,u)),zm=ZPA*(1-sst(.48,.78,u)),a=HEL.g.rotation.y,f=S.phi*DEG*sst(.85,.94,u),q=hacia(HEL.W,-BR.pz*Math.sin(f),0,zm-BR.pz*(1-Math.cos(f)));
+const SALI=.150,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0;
+function coloca(){const u=ex,x=SALI*sst(0,.40,u),li=.2900*sst(.34,.52,u)*(1-sst(.76,.94,u)),zm=ZPA*(1-sst(.48,.78,u)),a=HEL.g.rotation.y,f=S.phi*DEG*sst(.85,.94,u),[mx,mz]=LAY[LK].ma,k=1-sst(.30,.50,u),q=hacia(HEL.W,mx*k-BR.pz*Math.sin(f),0,zm+mz*k-BR.pz*(1-Math.cos(f)));
  if(coloca.p!==x){coloca.p=x;PSO[0]=x;const p=hacia(HEL.W,x,0,0);SOA.sit(p.x,p.z,a);cable('S')}
  MAG.sit(q.x,q.z,a-f,li);MAG.incl(tau)}
 function setPart(p){if(p===S.part)return;const a=S.part;S.part=p;MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));
@@ -56,20 +56,20 @@ function setPart(p){if(p===S.part)return;const a=S.part;S.part=p;MF.forEach(([k]
 const rotT=()=>{RT.tes.visible=!S.part};
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{hel:[-.020,-.080,.42],src:[-.300,.060,.22],a1:[.060,.235,-.02],tes:[.330,.070,-.22]},T:{hel:[.030,-.400,.95],src:[-.175,.040,.10],a1:[-.046,.240,.02],tes:[.124,.040,-.05]}};
+const LAY={S:{hel:[-.045,-.100,.26],src:[-.325,.055,.22],a1:[.150,.215,-.08],tes:[.380,.110,-.26],ma:[-.135,-.128]},T:{hel:[.030,-.400,.95],src:[-.175,.040,.10],a1:[-.046,.240,.02],tes:[.124,.040,-.05],ma:[0,0]}};
 let LK='';const K=k=>({P1:()=>[SRC.sal(SRC.cl.p),A1.sj()],P2:()=>[A1.sal(A1.cl.COM),HEL.j('d2')],PU:()=>[HEL.j('d1'),HEL.j('i1')],P3:()=>[HEL.j('i2'),SRC.sal(SRC.cl.n)],S:()=>[SOA.cab(),TES.son()]})[k]();
 const enB=(x,z)=>{const p=hacia(HEL.W,x,0,z);return [p.x,p.z]},enT=(x,z)=>{const p=hacia(TES.W,x,0,z);return [p.x,p.z]};
 // por dónde pasa cada cable en la mesa
 const cae=(k,p,l)=>{const c=SOA.cab(),x=c.p.x+c.d.x*l,z=c.p.z+c.d.z*l;return [x+(p[0]-x)*k,z+(p[1]-z)*k]}; // donde toca la mesa el cable de la sonda, de camino a p
 const PUV=()=>[enB(.184,.040),enB(.158,.118),enB(0,.128),enB(-.165,.112)];
-const VIA={S:{P1:()=>[[-.215,.185],[-.110,.285],[-.010,.318]],P2:()=>[[.110,.300],[.163,.200],[.176,.060],[.177,-.030],enB(.208,.058),enB(.203,-.012)],PU:PUV,P3:()=>[[-.206,.046],[-.224,.100],[-.250,.142],[-.280,.142]],S:()=>{const u=sst(.02,.17,PSO[0]),c=SOA.cab().p,m=(p,q)=>p.map((v,i)=>v+(q[i]-v)*u);return [m([c.x+.022,c.z+.046],[c.x-.004,c.z+.062]),m([.372,.0030,-.190],[.408,.0112,-.184]),m([.290,-.172],[.290,-.176]),[.240,-.108],[.215,.004],enT(-.112,.058)]}},
+const VIA={S:{P1:()=>[[-.240,.180],[-.145,.265],[-.025,.300],[.074,.284]],P2:()=>[[.184,.258],[.216,.236],[.226,.160],[.216,.070],[.196,-.015],enB(.208,.058),enB(.203,-.012)],PU:PUV,P3:()=>[[-.222,.040],[-.236,.095],[-.265,.137],[-.302,.138]],S:()=>{const u=sst(.02,.17,PSO[0]),c=SOA.cab().p,m=(p,q)=>p.map((v,i)=>v+(q[i]-v)*u);return [m([c.x+.022,c.z+.046],[c.x-.004,c.z+.062]),m([.340,-.172],[.404,-.178]),m([.308,-.160],[.326,-.168]),[.288,-.090],[.262,.010],enT(-.112,.058)]}},
  T:{P1:()=>[[-.150,.180],[-.140,.300],[-.085,.335]],P2:()=>[[.024,.320],[.026,.210],[.010,.095],[-.030,.020],[-.048,-.090],[.020,-.200],[.140,-.262],enB(.219,.060),enB(.205,-.012)],PU:PUV,P3:()=>[enB(-.215,.030),[-.255,.060]],S:()=>{const p=[.305,-.430];return [cae(.35,p,.050),p,[.262,.0118,-.262],[.225,.0030,-.182],[.110,-.177],[-.012,-.150],[-.012,-.020],[.012,.082]]}}};
 function cable(k){const [a,b]=K(k),v=VIA[LK][k];(k==='S'?HS:HZ).set(k,a,b,v&&v(),{})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['hel',HEL],['src',SRC],['a1',A1],['tes',TES]])o.sit(...L[k]);HI.copy(HEL.W).invert();QH.setFromRotationMatrix(HI);coloca.p=null;coloca();for(const k of['P1','P2','PU','P3'])cable(k);
- {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.199,-.262],[.238,-.312],[.330,-.352],[.408,-.470],[.421,-.860]]):redA(t,.610,[[.447,-.184],[.470,-.200],[.524,-.214],[.592,-.270]])))}COR.pon();COD.pon();
+ {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.199,-.262],[.238,-.312],[.330,-.352],[.408,-.470],[.421,-.860]]):redA(t,.600,[[.522,.030,-.132],[.553,.0034,-.146],[.585,-.182],[.598,-.262]])))}COR.pon();COD.pon();
  for(const [k,o,d] of[['a1',A1,.028],['tes',TES,.052]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas ================= */
-const VW={S:[-.14,.50],T:[-.02,.62],P:[-.12,.56]};
+const VW={S:[-.06,.52],T:[-.02,.62],P:[-.06,.52]};
 function applyState(){MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));SRC.pon(S.on);A1.set(S.d);A1.jm.position.x=S.jk?A1.jx:0;TES.R.pon(S.tr);TES.Z.pon(S.z);TES.sw(S.ac);TES.ya();ex=S.part?1:0;tau=S.part===2?Math.PI/2:0;rolX=S.part===2?1:0;if(LK){coloca.p=null;coloca();cable('P1');COR.pon()}mide();SRC.ya();reposa();rotT();invalidate()}
 function paso(dt){let mv=false;const X=S.part?1:0,T=S.part===2?1:0;if(ex!==X){const a=ex,d=dt/3.0;ex=Math.abs(X-ex)<=d?X:ex+Math.sign(X-ex)*d;coloca();mv=true;
   // al apoyarse, cada cosa suena donde toca la mesa

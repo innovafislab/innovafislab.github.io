@@ -56,14 +56,14 @@ function relevo(dt){const R=D.rel;if(!R)return false;const a=R.u;R.u=Math.min(2,
  if(u>=2){espera(R.a,LAY[LK].es);desde();D.k=R.b;D.rel=null;SON.golpe([[1850,.060,.12],[3100,.035,.09],[820,.05,.06]],1,g);D.I=0;COR.pon();if(BAKE.done)BAKE.request(520);sig()}return true}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; nu: núcleo; es: dónde espera el otro núcleo; et: donde se deja un momento el que sale; al: cuánto se levanta al llevarlo; ph: giro de la sonda con su soporte; gp: cuánto se aparta la sonda (rad). S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{nu:[.088,.112,-.16],srb:[-.172,-.060,.06],te:[.036,-.200,0],mb:[-.215,.200,.06],es:[.236,.282,-.34],et:[-.045,.300,-.10],al:0,ph:0,gp:.95},
- T:{nu:[0,-.044,-.10],srb:[-.102,-.372,0],te:[.126,-.410,0],mb:[-.100,.212,.10],es:[.105,.146,-.20],et:[.105,.246,-.20],al:.135,mx:.052,ph:.74,gp:-2.1}};
+const LAY={S:{nu:[.000,.105,-.14],srb:[-.300,-.195,.13],te:[.352,-.205,-.24],mb:[-.285,.215,.09],es:[.268,.250,-.32],et:[.085,.335,-.10],al:0,ph:0,gp:.95},
+ T:{nu:[0,-.050,-.10],srb:[-.125,-.400,.03],te:[.166,-.420,-.06],mb:[-.112,.262,.08],es:[.100,.215,-.20],et:[.100,.315,-.20],al:.135,mx:.052,ph:.74,gp:-2.1}};
 D.k=0;let LK='';const K=k=>({A1:()=>[CPS[0].cab(),MIB.sal(MIB.cl['10A'])],A2:()=>[MIB.sal(MIB.cl.COM),COB.sal(COB.cl.i2)],P1:()=>[COB.sal(COB.cl.i0),COB.sal(COB.cl.d0)],A3:()=>[COB.sal(COB.cl.d2),CPS[1].cab()]})[k]();
 const enB=(x,z,y)=>{const p=hacia(PIE.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,y,p.z]};
 // mientras las bobinas están levantadas, los cables suben con ellas
 const lev=()=>COB.g.position.y,sube=(L,w)=>{const h=lev();return h<1e-4?L:L.map((q,i)=>{const t=(i+1)/(L.length+1),k=w==='z'?t**4:w==='a'?(1-t)**4:Math.pow(Math.abs(2*t-1),2.2);return q.length===2?[q[0],CABR+.0002+h*.86*k,q[1]]:[q[0],q[1]+h*k,q[2]]})};
-const VIA={S:{A1:()=>[[-.148,.010],[-.204,.004],[-.272,.030],[-.314,.100],[-.324,.180],[-.306,.244],[-.270,.256]],A2:()=>[[-.158,.300],[-.122,.268],[-.106,.200],enB(-.160,.040)],P1:()=>[enB(-.136,-.018),enB(-.100,-.076),enB(0,-.088),enB(.090,-.080),enB(.134,-.024)],A3:()=>[enB(.150,-.020),enB(.124,-.094),enB(.040,-.112),enB(-.080,-.108),[-.058,.020],[-.100,.004]]},
- T:{A1:()=>[[-.060,-.222],[-.140,-.180],[-.194,-.060],[-.194,.110],[-.182,.230]],A2:()=>[[-.056,.296],[-.030,.238],[-.044,.120],[-.084,.030],enB(-.146,.026)],P1:()=>[enB(-.136,-.018),enB(-.100,-.070),enB(0,-.080),enB(.090,-.074),enB(.134,-.024)],A3:()=>[enB(.152,-.020),enB(.128,-.084),enB(.050,-.112),[-.010,-.212]]}};
+const VIA={S:{A1:()=>[[-.270,-.050],[-.340,.030],[-.386,.140],[-.390,.230],[-.366,.276],[-.338,.276]],A2:()=>[[-.226,.296],[-.186,.284],[-.160,.226],[-.152,.150]],P1:()=>[enB(-.136,-.018),enB(-.100,-.076),enB(0,-.088),enB(.090,-.080),enB(.134,-.024)],A3:()=>[enB(.150,-.020),enB(.124,-.094),enB(.040,-.112),enB(-.080,-.108),[-.140,.012],[-.200,-.036]]},
+ T:{A1:()=>[[-.084,-.250],[-.150,-.200],[-.198,-.080],[-.204,.110],[-.204,.236],[-.194,.300],[-.170,.316]],A2:()=>[[-.062,.336],[-.030,.300],[-.028,.200],[-.070,.070],enB(-.146,.026)],P1:()=>[enB(-.136,-.018),enB(-.100,-.070),enB(0,-.080),enB(.090,-.074),enB(.134,-.024)],A3:()=>[enB(.152,-.020),enB(.128,-.084),enB(.050,-.112),[-.010,-.212]]}};
 function cable(k){const e=K(k);let v=VIA[LK][k](e);if(k!=='A1')v=sube(v,k==='A2'?'z':k==='A3'?'a':'p');HZ.set(k,...e,v,{k:.014})}
 // el cable de la sonda: k, cuánto se ha apartado (de 0 a 1). En vertical, al apartarla, se levanta de la mesa y rodea la varilla por delante, sin salir de debajo de la pata de atrás
 const VIS={S:()=>[[.166,-.150],[.112,-.128],[.060,-.114],[.020,-.112]],T:k=>{const a=sst(0,.30,k),b=sst(.28,1,k);return [[-.066,-.190,.085,.116,-.176],[-.036,-.230,.014,.094,-.200],[-.014,-.254,-.004,.060,-.246],[.006,-.272,-.008,.008,-.286],[.050,-.286,.046,.0026,-.290]].map(([x,z,X,Y,Z])=>[lerp(x,X,b),lerp(.0026,Y,a),lerp(z,Z,b)])}};
@@ -72,7 +72,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];PIE.sit(...L.nu);{const p=haci
  {const s=SRB.red();HR.set('M1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));const t=TES.ali(),b=hacia(TES.W,.1050,0,.0100),c=hacia(TES.W,.1100,0,-.0500);HR.set('M2',...redC(t,c.x+.010,[[t.p.x+.004,.0034,t.p.z+.016],[b.x,b.z],[c.x,c.z]]))}COR.pon();
  for(const [k,o,d] of[['mb',MIB,.0250],['te',TES,TF.D/2+.0260]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
-const VW={S:[-.12,.44],T:[.0,.56],P:[.0,.50]};
+const VW={S:[0,.56],T:[.0,.62],P:[.0,.56]};
 function applyState(){D.k=S.part;D.rel=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();zumba();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){const p=podP(MIB.pos),I=D.I,a=MIB.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*LAB.gA*(1+gauss()*.0004):0);SRB.lim(S.on&&S.v/RCB>S.i+1e-9);const b=TES.lee(Bya()*LAB.gT+gauss()*3e-5);if(a||b)refresca();return a||b}
