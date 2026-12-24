@@ -4,7 +4,7 @@
 const u1=k=>1+(rnd()-.5)*k;function newLab(){return {K:u1(.12),b:.021*u1(.4),I:1480*u1(.12),s:58*u1(.4),c:u1(.05)}}
 let LAB=newLab();const SESV=1;
 // a: ángulo entre la luz y la superficie de la célula (grados); d: de la bombilla a la célula (m); on: foco encendido; f: sensor del fotómetro junto a la célula; u: su unidad; lx: encendido; ret: lectura retenida; pos: alcance del polímetro
-const initState=()=>({a:60,d:.75,on:1,f:0,u:'lx',lx:1,ret:0,pos:'DCV2'});let S=initState();
+const initState=()=>({a:30,d:.75,on:1,f:0,u:'lx',lx:1,ret:0,pos:'DCV2'});let S=initState();
 /* ================= física ================= */
 // Marco de la regla: u, desde su cero hacia donde alumbra el foco; y, altura; v, hacia quien mira. La bombilla es un disco de radio RBO que alumbra menos hacia los lados. Las células quedan a CEL.z de la varilla: el cero de la regla está ese poco por delante de la bombilla, y así la marca del disco da la distancia de una a otras
 const DMIN=.30,DMAX=1,UF=-CEL.z,RBO=.045,D={V:0,E:0,n:0};
@@ -17,9 +17,9 @@ const RSH=.060,IDS=2.1e-5,VTH=.0385,celdaV=I=>{let v=Math.min(I*RSH,.30+VTH*Math
 function voltios(a,d,k){const t=a*DEG,ex=Math.cos(t),ez=Math.sin(t),n=[-ez,0,ex],z=CEL.z;let V=0;for(let i=0;i<4;i++){let E=0;for(let j=-1;j<2;j++)for(const w of[-.0134,.0134]){const x=-.0396+.0264*i+j*.0083,[g,c]=luzP(d+x*ex+z*n[0],HC+w,x*ez+z*n[2],n);if(g)E+=g*c*FR(c)/FR0}V+=celdaV(E/6*k*LAB.K+LAB.b)}return V}
 /* ================= disposición ================= */
 // o: el cero de la regla en la mesa [x, z]; g: hacia dónde alumbra el foco (giro alrededor de y); p: polímetro; l: fotómetro; r: su sensor en la mesa [x, z, giro]; s: interruptor; n: por dónde sale el cable de la red
-const LAY={S:{o:[-.42,-.36],g:0,p:[.435,-.030,-.06],l:[.060,-.070,.10],r:[.205,-.110,.30],s:[-.520,-.105,.10],n:-.470,tp:[.435,.045,-.06],tl:[.073,.062,.10],
+const LAY={S:{o:[-.42,-.36],g:0,p:[.030,.150,.16],l:[.400,.060,.06],r:[.550,-.050,-.20],s:[-.520,-.105,.10],n:-.470,tp:[.042,.226,.16],tl:[.408,.194,.06],
   vl:(a,e)=>[[a.x-.010,.045,a.z+.004],[a.x-.012,a.z+.050],[-.738,-.215],[-.705,-.135],[e.x-.050,e.z-.010]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[-.405,-.150],[-.418,-.215],[-.448,-.300],[-.462,-.420],[-.468,-.530]]},
- T:{o:[-.20,.30],g:Math.PI/3,p:[.30,.40,-.06],l:[.12,.44,.06],r:[.18,.26,.2],s:[-.10,.52,.22],n:-.60,tp:[.30,.50,-.06],tl:[.12,.60,.06],vl:(a,e)=>[[a.x,.040,a.z+.02],[(a.x+e.x)/2,(a.z+e.z)/2]],vn:(p,d)=>[[p.x+d.x*.03,p.z+.02],[-.30,p.z+.05],[-.58,p.z],[-.60,0]]}};
+ T:{o:[-.20,.42],g:Math.PI/3,p:[.215,.500,.06],l:[.345,.110,.02],r:[.348,-.095,2.75],s:[-.010,.590,.30],n:-.300,tp:[.220,.574,.06],tl:[.347,.242,.02],vl:(a,e)=>[[a.x-.004,.045,a.z+.010],[a.x+.030,a.z+.040],[e.x-.050,e.z+.018]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[p.x+.020,p.z-.090],[-.110,.330],[-.235,.250],[-.285,-.050]]}};
 let LK='S',UX=[1,0],VX=[0,1];
 const B2W=(u,v)=>{const o=LAY[LK].o;return [o[0]+u*UX[0]+v*VX[0],o[1]+u*UX[1]+v*VX[1]]},W2B=(x,z)=>{const o=LAY[LK].o,a=x-o[0],b=z-o[1];return [a*UX[0]+b*UX[1],a*VX[0]+b*VX[1]]};
 // rectángulos que tapan la luz del foco: la placa, su canto y el sensor
@@ -30,14 +30,17 @@ function sensor(u){UF_=u;const L=LAY[LK],[x,z]=B2W(S.d-BAR.R-.0008,0),e=sst(0,1,
  g.position.set(L.r[0]+(x-L.r[0])*e,.0002+(DIS.t+.0276-.0002)*e+.105*Math.sin(Math.PI*e),L.r[1]+(z-L.r[1])*e);g.quaternion.copy(_qa).slerp(_qb,sst(.08,.86,u));g.updateMatrixWorld(true)}
 /* ================= cables que siguen a la célula y al sensor ================= */
 // Cada uno sale de su clavija, cae a la mesa, rodea el disco si hace falta y va hasta el aparato. A, Z: salidas {p, d}; r: radio del cable; R: a qué distancia rodea el eje del disco; f, g: tramo en el que baja a la mesa por cada extremo (m); w: puntos de paso en la mesa
+// curva más suave que pasa cerca de los puntos P, separados h, y sale de sus extremos en la misma dirección (los dos primeros y los dos últimos no se mueven). l: hasta qué longitud se suavizan los codos
+function alisa(P,h,l){const n=P.length,m=(l/h)**4,D=[],E=[],F=[],w=i=>i<2||i>n-3?1e7*(1+m):1;for(let i=0;i<n;i++){const k=Math.min(i,n-1-i);let d=w(i)+m*(k?k>1?6:5:1);if(i>0)d-=E[i-1]*E[i-1]*D[i-1];if(i>1)d-=F[i-2]*F[i-2]*D[i-2];D.push(d);E.push(i<n-1?(m*(i===0||i===n-2?-2:-4)-(i>0?F[i-1]*E[i-1]*D[i-1]:0))/d:0);F.push(i<n-2?m/d:0)}
+ const o=P.map(()=>[0,0]);for(let j=0;j<2;j++){const z=[];for(let i=0;i<n;i++)z.push(w(i)*P[i][j]-(i>0?E[i-1]*z[i-1]:0)-(i>1?F[i-2]*z[i-2]:0));for(let i=n-1;i>=0;i--)o[i][j]=z[i]/D[i]-(i<n-1?E[i]*o[i+1][j]:0)-(i<n-2?F[i]*o[i+2][j]:0)}return o}
 const _h=d=>{const l=Math.hypot(d.x,d.z)||1;return [d.x/l,d.z/l]},NPC=66;
-function traza(A,Z,r,R,f,g,w=[]){const c=[CAR.position.x,CAR.position.z],h=_h(A.d),k=_h(Z.d),p=[A.p.x,A.p.z],z=[Z.p.x,Z.p.z],q=[p[0]-c[0],p[1]-c[1]],L2=[z[0]+k[0]*g,z[1]+k[1]*g],Q=[p,[p[0]+h[0]*.012,p[1]+h[1]*.012]],fi=P=>Math.atan2((P[0]-c[0])*VX[0]+(P[1]-c[1])*VX[1],-(P[0]-c[0])*UX[0]-(P[1]-c[1])*UX[1]);
+function traza(A,Z,r,R,f,g,w=[],o={}){const c=[CAR.position.x,CAR.position.z],h=_h(A.d),k=_h(Z.d),p=[A.p.x,A.p.z],z=[Z.p.x,Z.p.z],q=[p[0]-c[0],p[1]-c[1]],L2=[z[0]+k[0]*g,z[1]+k[1]*g],Q=[p,[p[0]+h[0]*.016,p[1]+h[1]*.016]],fi=P=>Math.atan2((P[0]-c[0])*VX[0]+(P[1]-c[1])*VX[1],-(P[0]-c[0])*UX[0]-(P[1]-c[1])*UX[1]);
  const b=q[0]*h[0]+q[1]*h[1],n2=q[0]*q[0]+q[1]*q[1],L1=n2<R*R?(t=>[p[0]+h[0]*t,p[1]+h[1]*t])(-b+Math.sqrt(b*b-n2+R*R)):[p[0]+h[0]*f,p[1]+h[1]*f],X=w.length?w[0]:L2,D=Math.hypot(X[0]-c[0],X[1]-c[1]);Q.push(L1);
  if(D>R){let a=fi(L1),t=fi(X),e=Math.acos(R/D),m=0;while(t-a>Math.PI)t-=2*Math.PI;while(t-a<-Math.PI)t+=2*Math.PI;if(a<t-e)m=t-e-a;else if(a>t+e)m=t+e-a;const n=Math.ceil(Math.abs(m)/.30);for(let i=1;i<=n;i++){const s=a+m*i/n;Q.push([c[0]+R*(-UX[0]*Math.cos(s)+VX[0]*Math.sin(s)),c[1]+R*(-UX[1]*Math.cos(s)+VX[1]*Math.sin(s))])}}
- Q.push(...w,L2,[z[0]+k[0]*.010,z[1]+k[1]*.010],z);
+ Q.push(...w,L2,[z[0]+k[0]*.016,z[1]+k[1]*.016],z);
  // a pasos iguales, y suavizado
  const rep=(Q,n)=>{const s=[0];for(let i=1;i<Q.length;i++)s.push(s[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));const o=[];let j=1;for(let i=0;i<n;i++){const t=s[s.length-1]*i/(n-1);while(j<Q.length-1&&s[j]<t)j++;const u=(t-s[j-1])/Math.max(s[j]-s[j-1],1e-9);o.push([Q[j-1][0]+(Q[j][0]-Q[j-1][0])*u,Q[j-1][1]+(Q[j][1]-Q[j-1][1])*u])}return [o,s[s.length-1]]};
- let [P,L]=rep(Q,NPC);for(let it=0;it<26;it++){const o=P.map(a=>a.slice());for(let i=2;i<NPC-2;i++)for(let j=0;j<2;j++)o[i][j]=P[i][j]*.5+(P[i-1][j]+P[i+1][j])*.25;P=o}[P,L]=rep(P,NPC);
+ let [P,L]=rep(Q,NPC);[P,L]=rep(alisa(P,L/(NPC-1),o.l||.050),NPC);
  // altura: baja con la pendiente con la que sale de la clavija; en la mesa, apoyado en lo que tiene debajo
  const pe=d=>d.y/Math.max(Math.hypot(d.x,d.z),.25),baja=(y0,m,s,f,b)=>{if(s>=f)return b;const t=s/f,u=1-t;return Math.max(b,(1+2*t)*u*u*y0+t*u*u*f*m+t*t*(3-2*t)*b)},H=[];
  for(let i=0;i<NPC;i++){const s=L*i/(NPC-1),e=Math.hypot(P[i][0]-c[0],P[i][1]-c[1]),b=r+.0002+DIS.t*(1-sst(DIS.R-.002,DIS.R+.010,e));H.push(Math.max(baja(A.p.y,pe(A.d),s,f,b),baja(Z.p.y,pe(Z.d),L-s,g,b)))}
@@ -47,11 +50,14 @@ function cruza(j,i){const a=j.P,b=i.P,n=NPC-1,X=[];for(let s=1;s<n-1;s++)for(let
  for(const [s,e] of X){const p=a[Math.floor(s)],q=a[Math.floor(s)+1],l=Math.hypot(q[0]-p[0],q[1]-p[1])||.01;for(let m=0;m<NPC;m++){const d=(m-s)*l/.021;if(Math.abs(d)<1)j.H[m]+=e*1.06*(1-d*d)**2}}}
 const curva=t=>{const v=t.P.map((p,i)=>V3(p[0],t.H[i],p[1])),e=(E,q)=>E.p.clone().addScaledVector(E.d,q);return new THREE.CatmullRomCurve3([e(t.A,-.004),t.A.p.clone(),e(t.A,.006),...v.slice(1,-1).filter(p=>p.distanceTo(t.A.p)>.012&&p.distanceTo(t.Z.p)>.012),e(t.Z,.006),t.Z.p.clone(),e(t.Z,-.004)],false,'centripetal')};
 const enW=(m,e)=>({p:e.p.clone().applyMatrix4(m),d:e.d.clone().transformDirection(m)});
-function cables(){const m=CELU.g.matrixWorld,L=LAY[LK],[k,r]=CELU.J.map(e=>enW(m,e)),a=traza(k,POL.sal(POL.cl.COM),CABR,.150,.100,.055,L.wk?L.wk():[]),b=traza(r,POL.sal(POL.cl.V),CABR,.132,.100,.050,L.wr?L.wr():[]),s=traza(enW(LXO.S.g.matrixWorld,LXO.S.sal),LXO.sal(LXO.sal0),.0019,.116,UF_>.02?.060:.030,.030,L.ws?L.ws():[]);cruza(b,a);cruza(s,a);cruza(s,b);CBV.pon('k',curva(a));CBV.pon('r',curva(b));CBS.pon('s',curva(s))}
+// Desde un aparato hacia t: si la recta lo atraviesa, el cable sube por el lado por el que sale y, si hace falta, pasa por detrás. m: su sitio; a: medio ancho; b, c: su fondo, de atrás adelante
+const corta=(p,q,R)=>{let u=0,v=1;for(let i=0;i<2;i++){const d=q[i]-p[i];if(Math.abs(d)<1e-9){if(p[i]<R[i]||p[i]>R[i+2])return false;continue}const a=(R[i]-p[i])/d,b=(R[i+2]-p[i])/d;u=Math.max(u,Math.min(a,b));v=Math.min(v,Math.max(a,b))}return u<v};
+function esquiva(p,t,m,a,b,c){const i=m.clone().invert(),l=q=>{const v=V3(q[0],0,q[1]).applyMatrix4(i);return [v.x,v.z]},g=(x,z)=>{const v=V3(x,0,z).applyMatrix4(m);return [v.x,v.z]},P=l(p),q=P[0]<0?-1:1,T=l(t),o=[];P[0]*=q;T[0]*=q;if(corta(P,T,[-a,b,a,c])){o.push(g(q*(a+.004),b-.004));if(corta([a+.002,b-.002],T,[-a,b,a-.004,c]))o.unshift(g(-q*(a+.004),b-.004))}return o}
+function cables(){const m=CELU.g.matrixWorld,ce=[CAR.position.x,CAR.position.z],[k,r]=CELU.J.map(e=>enW(m,e)),va=(e,g,x)=>{const h=_h(e.d);return esquiva([e.p.x+h[0]*g,e.p.z+h[1]*g],ce,POL.W,.045+x,-.150-x,.010)},q=PCL[LK],zk=POL.sal(q.COM),zr=POL.sal(q.V),a=traza(k,zk,CABR,.150,.190,.070,va(zk,.070,.030)),b=traza(r,zr,CABR,.132,.190,.060,va(zr,.060,.016)),s=traza(enW(LXO.S.g.matrixWorld,LXO.S.sal),LXO.sal(LXO.sal0),.0019,UF_>.02?.116:.02,UF_>.02?.070:.030,.050,[],{l:.034});cruza(b,a);cruza(s,a);cruza(s,b);CBV.pon('k',curva(a));CBV.pon('r',curva(b));CBS.pon('s',curva(s))}
 /* ================= montaje ================= */
-function pon(){const [x,z]=B2W(S.d,0);CAR.position.set(x,0,z);CELU.g.rotation.y=-S.a*DEG;CAR.updateMatrixWorld(true);if(!AN)sensor(S.f);else sensor(UF_);cables();LUZF.toca()}
+function pon(){const [x,z]=B2W(S.d,0);CAR.position.set(x,0,z);CELU.g.rotation.y=-S.a*DEG;CAR.updateMatrixWorld(true);if(!AN)sensor(S.f);else sensor(UF_);cables();LUZF.toca();if(AUGON)rayos()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK],g=L.g;UX=[Math.cos(g),-Math.sin(g)];VX=[Math.sin(g),Math.cos(g)];let p=B2W(UF+.0330-.1950,FCO.XR);FCO.G.position.set(p[0],0,p[1]);FCO.R.rotation.y=g+Math.PI/2;FCO.G.updateMatrixWorld(true);
- p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2]}
+ p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);for(const k of['S','T'])PCL[k].g.visible=k===LK;LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2]}
  const m=FCO.H.matrixWorld,a=FCO.sal.p.clone().applyMatrix4(m),d=FCO.sal.d.clone().transformDirection(m),i=SWI.sal(-1);HL_.set('L',{p:a,d,c:'n'},i,L.vl(a.clone().addScaledVector(d,.026),i.p.clone().addScaledVector(i.d,.040)),{});const s=SWI.sal(1);HR.set('N',...redA(s,L.n,L.vn(s.p,s.d)));
  const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const d of[DMIN,DMAX])for(const [u,y,v] of[[-.103,0,0],[.103,0,0],[0,0,.103],[-.056,.245,0],[.056,.245,0],[0,.245,.056],[0,.245,-.056]]){const q=B2W(d+u,v);DESK.extra.push(V3(q[0],y,q[1]))}pon()}
 /* ================= lo que hace el alumno ================= */
@@ -70,10 +76,10 @@ function paso(dt){dt=Math.min(dt,.1);let mv=false;
  {const m=S.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true}
  if(AN){AN.t+=dt;const u=cl(AN.t/1.05,0,1);sensor(AN.a+(AN.b-AN.a)*u);cables();LUZF.toca();if(u>=1){AN=null;sensor(S.f);mcSync()}mv=true}
  FL+=-FL*dt/1.1+gau()*Math.sqrt(2*dt/1.1);const k=KL*(1+.0042*FL);
- if(LXO.paso(dt))mv=true;if(lee(k))refresca();return mv?true:2}
+ if(LXO.paso(dt))mv=true;if(rayStep(dt))mv=true;if(lee(k))refresca();return mv?true:2}
 function lee(k){D.V=voltios(S.a,S.d,k);const m=LXO.S.g.matrixWorld,p=LXO.S.dom.clone().applyMatrix4(m),n=rumbo(m,0,1,0),[u,v]=W2B(p.x,p.z),[g,c]=luzP(u,p.y,v,[n.x*UX[0]+n.z*UX[1],n.y,n.x*VX[0]+n.z*VX[1]]);D.E=(LAB.I*g*c*k+LAB.s)*LAB.c;const a=POL.lee(D.V+.00035*gau()),b=LXO.lee(D.E);return a||b}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[0,.52],T:[0,.66],P:[0,.46]};
+const VW={S:[.36,.57],T:[0,.66],P:[.2,.50]};
 function applyState(){AN=null;KL=S.on?1:0;LUZF.luz(KL);SWI.pon(!!S.on);POL.set(S.pos);lxEst();pon();lee(KL);mcSync()}
 function reinicio(){S=initState();applyState()}
 function sesLoad(s,x,f){if(!(Math.abs(x.K-1)<.07&&x.b>.012&&x.b<.03&&x.I>1300&&x.I<1650&&x.s>40&&x.s<80&&Math.abs(x.c-1)<.03))return;LAB={K:+x.K,b:+x.b,I:+x.I,s:+x.s,c:+x.c};S={a:f('a',0,90,60),d:f('d',DMIN,DMAX,.75),on:s.on?1:0,f:s.f?1:0,u:s.u==='fc'?'fc':'lx',lx:s.lx?1:0,ret:0,pos:podP(s.pos)?s.pos:'DCV2'}}
@@ -88,14 +94,24 @@ const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcap
 const RZA=rz('El disco graduado, visto desde arriba, con el canto de la célula','ra'),RZD=rz('La regla, junto a la marca del disco','rd');
 let VEZ=0;const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br),z=el._rz||{z:1,x:0,y:0},n=[q.x,q.y,q.w,q.h,z.z,z.x,z.y,S.a,S.d,UF_.toFixed(3),KL.toFixed(2),BAKE.done,TALL,R3.getPixelRatio(),VEZ].join();if(HQ&&r&&n===k&&INS.L.length===r.i){INS.L.push(r);AFI.pega(r);return}const j=INS.L.length;f(q);r=INS.L[j];if(r)r.i=j;k=n}};
 const arr=()=>V3(-VX[0],0,-VX[1]),ABA=V3(0,-1,0);
-const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z),ABA,arr(),.118,{near:.150,far:.125,bg:CLARO})}),dD=quieto(RZD,q=>{const [x,z]=B2W(S.d,-DIS.R-.0060);drawOrtho(q,V3(x,.010,z),ABA,arr(),.062,{near:.010,far:.012,bg:CLARO})});
+const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z),ABA,arr(),.118,{near:.150,far:.125,bg:CLARO})}),dD=quieto(RZD,q=>{const [x,z]=B2W(S.d,-DIS.R-.0108);drawOrtho(q,V3(x,.010,z),ABA,arr(),.062,{near:.010,far:.012,bg:CLARO})});
 const PIN=mkPin('pinL','','El polímetro, el ángulo, la distancia y el fotómetro, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});
-PIN.el.append(fig('Tensión',POL.L.dom()),fig('Ángulo',RZA),fig('Distancia',RZD),fig('Fotómetro',LXO.L.dom()));
-function augSync(on){sig()}
+{const c=document.createElement('div');c.className='dos';c.append(fig('Fotómetro',LXO.L.dom()),fig('Tensión',POL.L.dom()));PIN.el.append(c,fig('Ángulo',RZA),fig('Distancia',RZD))}
+/* ================= la luz (vista añadida) ================= */
+// Rayos que salen de la bombilla, todos separados lo mismo (PRA grados). Los que dan en las células van en naranja y acaban en ellas; los demás, tenues, se pierden. Al inclinar la célula o alejarla le llegan menos
+const PRA=1.6,NRH=8,NRV=4,RAY=(()=>{const n=(2*NRH+1)*(2*NRV+1),g=new THREE.BufferGeometry(),A={};for(const [k,m] of[['position',3],['aD',3],['aQ',2],['aP',2]])g.setAttribute(k,A[k]=new THREE.BufferAttribute(new Float32Array(n*4*m),m));const I=[],L=[];for(let i=0;i<n;i++){[[0,-1],[1,-1],[1,1],[0,1]].forEach((q,j)=>A.aQ.array.set(q,(4*i+j)*2));I.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)}g.setIndex(I);for(let a=-NRH;a<=NRH;a++)for(let b=-NRV;b<=NRV;b++){const x=Math.tan(a*PRA*DEG),y=Math.tan(b*PRA*DEG),l=Math.hypot(1,x,y);L.push([1/l,y/l,x/l])}
+ // aD: del principio al final; aP: 1, si da en las células; cuánto se ve
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{uA:{value:0},uH:{value:800}},vertexShader:'attribute vec3 aD;attribute vec2 aQ,aP;varying vec2 vQ,vP;varying float vW;uniform float uH;void main(){vP=aP;vQ=aQ;vec3 p=position+aD*aQ.x,v=cameraPosition-p,s=normalize(cross(aD,v));vec4 c=projectionMatrix*viewMatrix*vec4(p,1.);float px=c.w/(uH*projectionMatrix[1][1]*.5),w=max(mix(.00030,.00050,aP.x),px*mix(.42,.55,aP.x));vW=w/px;c=projectionMatrix*viewMatrix*vec4(p+s*aQ.y*(w+px*.7),1.);vQ.y=aQ.y*(w+px*.7)/px;gl_Position=c;}',
+  fragmentShader:'uniform float uA;varying vec2 vQ,vP;varying float vW;void main(){float a=clamp(vW+.5-abs(vQ.y),0.,1.)*vP.y*uA*smoothstep(0.,mix(.30,.40,vP.x),vQ.x)*(vP.x>.5?1.:1.-smoothstep(.35,1.,vQ.x));if(a<.004)discard;gl_FragColor=vec4(mix(vec3(.96,.66,.16),vec3(1.,.50,.02),vP.x),a);}'}),
+ q=augN(new THREE.Mesh(g,m));q.frustumCulled=false;q.renderOrder=16;q.visible=false;q.layers.set(6);SC.add(q);return {q,m,A,L,n:0}})();
+function rayos(){const t=S.a*DEG,n=[-Math.sin(t),Math.cos(t)],e=[Math.cos(t),Math.sin(t)],z=CEL.z,c=[S.d+z*n[0],z*n[1]],A=RAY.A;let k=0;RAY.n=0;for(const [a,b,h] of RAY.L){const w=a*n[0]+h*n[1];let l=1.30,p=0;const s=((c[0]-UF)*n[0]+c[1]*n[1])/w;if(w<-1e-6&&s>0){const u=UF+a*s-c[0],v=h*s-c[1],x=u*e[0]+v*e[1],y=HC+b*s;if(Math.abs(x)<CEL.W/2&&Math.abs(y-DIS.t-CEL.y0-CEL.H/2)<CEL.H/2){l=s;p=Math.abs(x)<CEL.a&&Math.abs(y-HC)<(CEL.b1-CEL.b0)/2?1:0}}if(b<0)l=Math.min(l,(HC-.004)/-b);RAY.n+=p;
+  const f=.050,[X0,Z0]=B2W(UF+a*f,h*f),[X1,Z1]=B2W(UF+a*l,h*l);for(let j=0;j<4;j++){A.position.setXYZ(k+j,X0,HC+b*f,Z0);A.aD.setXYZ(k+j,X1-X0,b*(l-f),Z1-Z0);A.aP.setXY(k+j,p,p?.90:.34)}k+=4}for(const i of['position','aD','aP'])A[i].needsUpdate=true}
+function rayStep(dt){const on=AUGON&&S.on,U=RAY.m.uniforms,a=cl(U.uA.value+(on?dt*3.5:-dt*5),0,1);U.uH.value=box.clientHeight*1;if(a===U.uA.value)return false;U.uA.value=a;RAY.q.visible=a>0;return true}
+function augSync(on){if(on)rayos();sig()}
 /* ================= panel ================= */
-mcSl(()=>({l:()=>'<i>α</i>',n:'Ángulo entre la luz y la célula',a:0,b:90,s:.5,f:1,g:()=>S.a,w:setA,hl:'cel'}));
-mcSl(()=>({l:()=>'<i>d</i>',n:'Distancia de la bombilla a la célula',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'dis'}));
+mcSl(()=>({l:()=>'Ángulo <i>α</i>',n:'Ángulo entre la luz y la célula',a:0,b:90,s:.5,f:1,g:()=>S.a,w:setA,hl:'cel'}));
+mcSl(()=>({l:()=>'Distancia <i>d</i>',n:'Distancia de la bombilla a la célula',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'dis'}));
 const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>'};
 mcActs([{h:()=>IC.on+'<span>Foco</span>',on:foco_,act:()=>!!S.on},{h:()=>'<span>Fotómetro</span>',on:fotom,act:()=>!!S.f,off:()=>!!AN}]);
-polB([['Polímetro',POL]]);mcTabs([['lx','lx'],['fc','fc']],()=>S.u,tecla,'Unidad del fotómetro');
-const API={reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW};
+polB([['Polímetro',POL]],{h:()=>'<span title="Unidad del fotómetro">Unidad <small>'+S.u+'</small></span>',on(){tecla(S.u==='lx'?'fc':'lx')},off:()=>!S.lx});
+const API={reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};
