@@ -1,6 +1,10 @@
 //@@FILE ../common/fis_css.html
-<style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end}#pinL .rz{width:118px;height:150px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}#pinL .r2{width:150px}
-@media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:92px;height:118px}#pinL .r2{width:118px}}
-@media (min-width:1500px) and (min-height:800px){#pinL .rz{width:158px;height:204px}#pinL .r2{width:204px}}
+<style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end}#pinL .rz{border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}
+#pinL .r1{width:130px;height:calc((100vh - 200px)*.42)}#pinL .r2{width:212px;height:calc((100vh - 200px)*.57)}
+@media (min-width:1500px) and (min-height:800px){#pinL .r1{width:176px}#pinL .r2{width:286px}}
+@media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .r1{width:92px;height:calc((100vh - 116px)*.42)}#pinL .r2{width:132px;height:calc((100vh - 116px)*.56)}}
+@media (max-width:820px) and (orientation:portrait){#pinL .r1{width:96px;height:calc(19vh)}#pinL .r2{width:142px;height:calc(23vh)}}
+/* en una tableta, la escena es más alta que ancha y el montaje se coloca como en el móvil: los recuadros, a la derecha, bajo el panel */
+@media (min-width:821px) and (min-height:521px){.sim3.alto #pinL{left:auto;right:10px;top:84px;bottom:auto;flex-direction:column;align-items:flex-end}.sim3.alto #pinL figure{align-items:flex-end}.sim3.alto #pinL .r1{width:130px;height:calc((100vh - 240px)*.40)}.sim3.alto #pinL .r2{width:176px;height:calc((100vh - 240px)*.44)}}
 html body:not(#_) .mctl .mrow.segs.s4 .seg{flex:1 1 auto;padding:0 3px!important}
 .mctl .mmbtn i{font-style:italic}</style>

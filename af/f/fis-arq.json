@@ -34,17 +34,17 @@
  ],
  "ok": [
   [
-   "cuerpo@a19",
-   "cuerpo@a(32|38)",
+   "cuerpo@a20",
+   "cuerpo@a(33|39)",
    "el cordón entra por el taladro de la esfera"
   ],
   [
-   "cuerpo@a19",
-   "cuerpo@a22",
+   "cuerpo@a20",
+   "cuerpo@a23",
    "nudo que asoma por debajo del taladro"
   ],
   [
-   "cuerpo@a32",
+   "cuerpo@a33",
    "dinaT",
    "el cordón pasa por el gancho"
   ],
@@ -59,7 +59,7 @@
    "la varilla del portapesas pasa por la ranura de la pesa"
   ],
   [
-   "(cuerpo@a(19|22|32)|dinaT)",
+   "(cuerpo@a(20|23|33)|dinaT)",
    "vaso@",
    "esfera, cordón y gancho dentro del vaso"
   ],
@@ -79,12 +79,12 @@
    "varilla en el agujero de su base"
   ],
   [
-   "cuerpo@a26",
+   "cuerpo@a27",
    "nuezC",
    "brazo dentro de su casquillo"
   ],
   [
-   "cuerpo@a26",
+   "cuerpo@a27",
    "dinaT",
    "el gancho se apoya en la V del brazo"
   ],
@@ -189,7 +189,7 @@
  ],
  "sujeto": [
   [
-   "cuerpo@a(19|22|32)",
+   "cuerpo@a(20|23|33)",
    "esfera en el aire, de camino entre el gancho y el paño"
   ]
  ]

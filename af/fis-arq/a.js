@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('arquimedes',151318301,'cy/42AWuIfmKPoJuFIgmz6v0T0E4GlgFF8ufATmHC1/yNzNCRCjQrkdzHBlC9UGLFqko6LEGNvQCoJLcVd3cCgmZTPNOYCS6rEQ49xd4utQBxlttgiF0plMI39+cGKf9x1yN1E2Hh0lRR60RAmD86/hpAto4VueVzIVGGHgyE0/SzAZFS7+yTbCacERhssOxN9WNwSUQ1diqTq+/pvtcFadJdsgmPVSnbglWOkPtPcOTravqfRp3cn04da2Uq20qkKswrrJ/MBj8/RcFaBts653QJlqUyuFmFgUeUDdY0jtrENpQnpAa/eM8z4fgKBR1B9MqFa4=');
-sala({k:.90});mesaSuave();
+const SALA=sala({az:6,k:.87});mesaSuave();
 /* ================= las cuatro esferas ================= */
 // R0, radio nominal (m): cada una se escala a su diámetro. Llevan un taladro de lado a lado por el que pasa el cordón, con un nudo por debajo
 const PW=.246,PD=.176; // lados del paño en el que descansa lo que no se está usando
@@ -39,7 +39,7 @@ const SIT=[[-.080,.030,1.38,1.02],[-.028,.044,1.25,1.12],[.026,.032,1.75,.96],[.
 const SUE=SIT.map((s,i)=>{const B=new Body(GPA),r=.00042,y=PAN.y+r,d=V3(Math.cos(s.f),0,-Math.sin(s.f)),l=V3(-d.z,0,d.x),P=(u,v,h)=>s.l.clone().setY(h).addScaledVector(d,u).addScaledVector(l,v),t0=s.l.clone().addScaledVector(s.a,R0-.0008),t1=s.l.clone().addScaledVector(s.a,R0+.0050),k=[1,-1,1,-1][i],w=[.012,.015,.010,.013][i];
  B.add(cordon([t0.clone().addScaledVector(l,.0004),t1.clone().addScaledVector(l,.0007),P(.0215,.0016*k,.0062),P(.0290,.0050*k,y+.0011),P(.0400,w*k,y+.0002),P(.0530,w*.95*k,y),P(.0610,.0030*k,y),P(.0560,-w*.62*k,y),P(.0440,-w*.80*k,y),P(.0310,-.0050*k,y+.0008),P(.0220,-.0012*k,.0050),t1.clone().addScaledVector(l,-.0006),t0.clone().addScaledVector(l,-.0004)],r,150,8),CORD);
  const n=P(.0440,-w*.80*k,y+.0011);B.add(nudoG(.00095),CORD,MX(n.x,n.y,n.z,.5,i)).add(cordon([n,P(.0465,-w*1.15*k,y+.0003),P(.0505,-w*1.28*k,y+.00015)],r,16),CORD).add(cordon([n,P(.0425,-w*1.22*k,y+.0003),P(.0392,-w*1.48*k,y+.00015)],r,16),CORD);B.done();B.g.userData.noFit=true;return B});
-/* ================= vaso de plástico con agua ================= */
+/* ================= vaso de plástico con agua (polipropileno, como los del laboratorio: la pared es algo lechosa y el agua no tiene color propio; el azul que se ve en ella es el de la mesa) ================= */
 // lo que se ve dentro del agua, además de la esfera. Primero, el fondo: si el punto que toca lo tapa el cordón en lo ya dibujado, se toma el de al lado. Después, el nudo que queda por debajo: se sigue el rayo ya refractado hasta el nudo (una bola) o hasta su cabo (un cilindro de puntas redondas)
 const NUDO=`if(uOb.y<8.){if(!hit){float L=.30;if(dw.y<-1e-4&&pw.y>0.)L=min(L,pw.y/-dw.y);vec4 O=vec4((uMM*vec4(uOb.xyz,1.)).xyz,uOb.w*1.05);vec3 x=pw+dw*L,j=uOr>.5?x-uVd:uCm,v=x-j;float D=length(v);v/=D;float s=dot(O.xyz-j,v);vec3 r=j+v*s-O.xyz;float l=length(r);if(l<O.w&&s<D)x+=r/max(l,1e-6)*(O.w-l)*(uOr>.5?1.:D/max(s,1e-3));
  vec2 V=x.xz-j.xz;D=length(V);V/=max(D,1e-6);s=dot(O.xz-j.xz,V);vec2 g=j.xz+V*s-O.xz;l=length(g);if(l<.0021&&s>0.&&s<D&&mix(j.y,x.y,s/D)>O.y+O.w*.8){vec3 y=x;y.xz+=g/max(l,1e-6)*(.0021-l)*(uOr>.5?1.:D/max(s,1e-3));c+=(bgAt(y,vec3(0.,1.,0.),0.)-bgAt(x,vec3(0.,1.,0.),0.))*(1.-(Fx>.02?Fx:0.))*A*(1.-F)*(1.-ed*.44);}}
@@ -48,14 +48,14 @@ const NUDO=`if(uOb.y<8.){if(!hit){float L=.30;if(dw.y<-1e-4&&pw.y>0.)L=min(L,pw.
  vec3 P=vec3(.0010,-.0139,.0002)*k,Q=vec3(.0007,-.0183,.0011)*k;r=.00046*k;vec3 b=Q-P,oa=o-P;float bb=dot(b,b),be=dot(b,e),bo=dot(b,oa),eo=dot(e,oa);A=bb-be*be;B=bb*eo-bo*be;h=B*B-A*(bb*dot(oa,oa)-bo*bo-r*r*bb);if(h>0.){float s=(-B-sqrt(h))/A,y=clamp((bo+s*be)/bb,0.,1.);vec3 z=o-P-b*y;float q=dot(e,z),w=q*q-dot(z,z)+r*r;if(w>0.){s=-q-sqrt(w);if(s<t){t=s;N=normalize(z+e*s);W=.78+.32*sin(y*34.+dot(N,vec3(2.4,0.,1.8)));}}}
  if(t<9e2&&uOb.y+o.y+e.y*t<uHl){float s=obH(p,e),w=l+t;if(w>0.&&(s<0.||s>w)){vec3 K=(vec3(.040,.043,.050)+vec3(.135,.140,.155)*max(dot(N,vec3(-.55,.62,.56)),0.))*W;c=(K*exp(-uSg*w)+dec(uSc.rgb)*(1.-exp(-w*uSc.w)))*(1.-F)+tm(R*F);}}}}`;
 // VAS y PRO cambian de sitio con la parte de la práctica: uno, bajo el dinamómetro; el otro, detrás
-const VRI=.0445,VRO=.0464,VH=.125,VA0=.0830,VAC=Math.PI*VRI*VRI,VA=vaso(SC,{ri:VRI,ro:VRO,h:VH,vol:600,m:{a:.30,e:.42,col:'#eef1f1'},es:{p:[50,100,100],l:[8,14,14],n:100,n0:.5,H:6.4,x0:20,xn:31,g:.26,an:1.2,op:.62,ink:'.05,.24,.52'},agua:{mat:{per:.090,sc:[.36,.64,.86,2.0],dif:true,frag:NUDO},u:{uOb:{value:new THREE.Vector4(0,9,0,.001)}},head:'uniform vec4 uOb;',
+const VRI=.0445,VRO=.0464,VH=.125,VA0=.0830,VAC=Math.PI*VRI*VRI,VA=vaso(SC,{ri:VRI,ro:VRO,h:VH,vol:600,m:{a:.26,ab:.12,e:.42,k:.6,rg:4,col:'#eef1f1',vl:[.82,.845,.85]},es:{p:[50,100,100],l:[8,14,14],n:100,n0:.5,H:6.4,x0:20,xn:31,g:.26,an:1.2,op:.62,ink:'.05,.24,.52'},agua:{mat:{per:.12,col:'#dbe7e6',sc:[.60,.70,.76,1.6],dif:true,frag:NUDO},u:{uOb:{value:new THREE.Vector4(0,9,0,.001)}},head:'uniform vec4 uOb;',
  // dentro del agua: la esfera y el cordón que sube
  ob:'vec3 c=p-uOb.xyz;float r=-1.,B=dot(c,d),C=dot(c,c)-uOb.w*uOb.w,q=B*B-C;if(q>0.){float s=-B-sqrt(q);if(s>0.)r=s;}float e=dot(d.xz,d.xz),f=dot(c.xz,d.xz),g=dot(c.xz,c.xz)-1.1e-6,h=f*f-e*g;if(h>0.&&e>1e-6){float s=(-f-sqrt(h))/e,y=c.y+d.y*s;if(s>0.&&y>uOb.w*.9&&y<uOb.w+.04&&(r<0.||s<r))r=s;}return r;'}});
 const CAU=caustica({x:0,z:0,ri:VRI,ro:VRO,h:VH,par:VA.g});CAU.upd(VA0,true); // sombra del vaso, con la luz que concentra el agua
 /* ================= probeta con 70 mL de agua ================= */
 // lo sumergido: la pila de pesas (uOh: altura de abajo y de arriba, radio de la varilla y su extremo), que por la refracción llena la probeta de lado a lado. uOb: una esfera que la abarca, para no verla dos veces
 const uOb={value:new THREE.Vector4(0,9,0,.001)},uOh={value:new THREE.Vector4(9,9,.0013,9)};
-const PR=probetaV(SC,{ri:.0138,ro:.0160,rb:.0355,h:.2520,yb:.0185,pico:-1.05,gp:.12,ge:-.05,agua:{u:{uOb,uOh},head:'uniform vec4 uOb,uOh;',ob:'float a=dot(d.xz,d.xz),b=dot(p.xz,d.xz),r=-1.,C=dot(p.xz,p.xz)-1.44e-4,h=b*b-a*C;if(h>0.&&a>1e-8){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y>uOh.x&&y<uOh.y)r=s;}if(abs(d.y)>1e-6){float s=((d.y<0.?uOh.y:uOh.x)-p.y)/d.y;if(s>0.){vec2 q=p.xz+d.xz*s;if(dot(q,q)<1.44e-4&&(r<0.||s<r))r=s;}}C=dot(p.xz,p.xz)-uOh.z*uOh.z;h=b*b-a*C;if(h>0.&&a>1e-8){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y>uOh.y&&y<uOh.w&&(r<0.||s<r))r=s;}return r;',mat:{dif:true,steps:12,per:.30,sc:[.66,.72,.74,.10]}}});
+const PR=probetaV(SC,{ri:.0138,ro:.0160,rb:.0355,h:.2520,yb:.0185,pico:-1.05,gp:.12,ge:-.05,agua:{u:{uOb,uOh},head:'uniform vec4 uOb,uOh;',ob:'float a=dot(d.xz,d.xz),b=dot(p.xz,d.xz),r=-1.,C=dot(p.xz,p.xz)-1.44e-4,h=b*b-a*C;if(h>0.&&a>1e-8){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y>uOh.x&&y<uOh.y)r=s;}if(abs(d.y)>1e-6){float s=((d.y<0.?uOh.y:uOh.x)-p.y)/d.y;if(s>0.){vec2 q=p.xz+d.xz*s;if(dot(q,q)<1.44e-4&&(r<0.||s<r))r=s;}}C=dot(p.xz,p.xz)-uOh.z*uOh.z;h=b*b-a*C;if(h>0.&&a>1e-8){float s=(-b-sqrt(h))/a,y=p.y+d.y*s;if(s>0.&&y>uOh.y&&y<uOh.w&&(r<0.||s<r))r=s;}return r;',mat:{dif:true,steps:12,per:.30,sc:[.52,.68,.78,.60]}}});
 const V70=70,CAP=caustica({x:0,z:0,ri:PR.ri,ro:PR.ro,h:PR.h,par:PR.g});CAP.upd(PR.y(V70),true);
 /* ================= portapesas y pesas de 20 g ================= */
 // La altura de cada pesa sale de su masa y de la densidad del metal, con la ranura descontada
@@ -64,7 +64,7 @@ const GIR=[.5,2.9,-1.2,1.9,-2.6],PEW=Array.from({length:NP},(_,i)=>{const g=new 
 // sitio de cada pesa que no está en el portapesas: una pila de tres y otra de dos, algo descolocadas; el portapesas se queda de pie en el paño
 const SPE=[[-.026,-.050,0],[-.0268,-.0494,1],[-.0254,-.0503,2],[.006,-.0540,0],[.0068,-.0546,1]].reverse().map(([x,z,k],i)=>({l:V3(x,PAN.y+k*(HPE+.00002),z),a0:[1.1,-2.2,.4,2.6,-.7][i],p:V3(),a:0})),SPO=V3(),SPL=V3(.050,PAN.y,-.052);
 function tiende(x,z,a){GPA.position.set(x,0,z);GPA.rotation.y=a;uPan.value.set(x,z,Math.cos(a),Math.sin(a));const q=new THREE.Quaternion().setFromAxisAngle(EY,a),w=(l,o)=>o.copy(l).applyQuaternion(q).add(GPA.position);for(const s of SIT){w(s.l,s.c);s.q.copy(q).multiply(s.q0)}for(const s of SPE){w(s.l,s.p);s.a=s.a0+a}w(SPL,SPO)}
-tiende(.282,.030,-.035);
+tiende(.264,.036,-.035);
 /* ================= dónde esperan el vaso y la probeta ================= */
 const ESP=V3(.140,0,-.150);
 // lo que se mueve: su sombra se calcula en cada fotograma
