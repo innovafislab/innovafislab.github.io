@@ -380,7 +380,7 @@
   ]
  },
  "tfe-joule": {
-  "file": "_tfe-joule.html",
+  "file": "app-tfe-joule-thomson.html",
   "h4": "Expansión de Joule-Thomson",
   "name": "tfe-joule-thomson",
   "lab": "termo",
@@ -395,9 +395,9 @@
   "js": "for(let i=0;i<30;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
   "crop": [
-   110,
+   90,
    142,
-   2560
+   2690
   ]
  },
  "cua-pla": {
