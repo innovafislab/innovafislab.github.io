@@ -52,7 +52,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={k:Math.round(f('k',0,1,0)
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.20],T:[-.20,.24],P:[-.16,.16]};
-function layout(){const t=TALL;coloca(t);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
+function layout(){const t=TALL;coloca(t);if(typeof PIN!=='undefined')PIN.zone=t&&innerWidth<=820?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
 const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
 for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
  for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
