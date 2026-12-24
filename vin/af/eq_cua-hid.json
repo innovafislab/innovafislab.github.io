@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  10,
+  25.96,
+  143.28,
+  18.85
+ ],
+ "html": "<text x=\"10\" y=\"40\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\"><tspan font-family=\"KaTeX_Main\">1/</tspan>λ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> R<tspan dy=\"2.8\" font-size=\"9.8\">H</tspan><tspan dy=\"-2.8\" dx=\"1\">&#8202;</tspan><tspan font-family=\"KaTeX_Main\">(1/2</tspan><tspan dy=\"-5\" font-size=\"9.8\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"5\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">−</tspan> <tspan font-family=\"KaTeX_Main\">1/</tspan>n<tspan dy=\"-5\" dx=\".6\" font-size=\"9.8\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"5\" font-family=\"KaTeX_Main\">)</tspan></text>",
+ "blk": "cuantica"
+}

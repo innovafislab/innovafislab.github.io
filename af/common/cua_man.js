@@ -6,6 +6,8 @@ function mando(k,o,par,g,I,w,r=.016,r0=.0078,lm=150){const c=V3(),n=V3(),x=V3(),
 // zona invisible, redonda, que recoge los toques; g: grupo del mando o del pulsador
 const tocable=(g,k,r=.0085,h=.012)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24).rotateX(Math.PI/2).translate(0,0,h/2),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};g.add(m)};
 // conmutadores: una posición por muesca de la rueda; y la posición más cercana a un ángulo
+// mandos de valor redondeado: pasos enteros por muesca (n), más deprisa si se sigue girando; lo que sobra se guarda, para que también responda a los movimientos pequeños del panel táctil
+const finoR=(f,n=1,g=1.25,mx=4)=>{let ac=0,tw=0;return (q,e)=>{if(!e){f(Math.sign(q));return}if(e.timeStamp-tw>500||ac*q<0)ac=0;tw=e.timeStamp;ac+=q*n*ruedaGan(e,q,g,mx);const k=Math.trunc(ac);if(k){ac-=k;f(k)}}};
 const pasoR=f=>{let ac=0,tw=0;return (q,e)=>{if(e&&e.timeStamp-tw>400)ac=0;tw=e?e.timeStamp:0;ac+=q;if(Math.abs(ac)>=.5||Math.abs(q)>=.5){f(Math.sign(ac||q));ac=0}}},cercaDe=(a,n,f)=>{let b=0,d=1e9;for(let i=0;i<n;i++){const e=Math.abs(a-f(i));if(e<d){d=e;b=i}}return b};
 // botones de los polímetros: dicen en qué alcance está cada uno y acercan la vista a él; otro toque la devuelve. L: [[rótulo, polímetro, posición del selector]…]
 const mcMet=L=>mcActs(L.map(([t,O,g],i)=>({h:()=>{const p=PDI[g()];return '<span>'+t+' <small>'+p.lab.replace(/[mk]/,'')+' '+(p.fn==='OHM'?(p.lab==='2k'?'kΩ':'Ω'):(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓'))+'</small></span>'},on:()=>{const a=O.cerca(PM()&&TALL?1.02:1.12);zoomTo('met'+i,a[0],a[1],a[2],a[3])}})));
