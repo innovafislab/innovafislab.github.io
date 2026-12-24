@@ -47,16 +47,16 @@ function paso(dt){let mv=false;if(dt>0){let d=S.x-D.x;if(Math.abs(d)>1e-4){const
  if(mv)wSync();return mv}
 function wSync(){IMA.pon(D.x);IMA.k.g.rotation.z=-(D.x-37)/2*2*Math.PI;for(const p of[POB,POM])p.k.rotation.x=-D.ang*DEG;anillos();if(AUGON)haz()}
 function monta(p){POB.g.visible=!!p;POM.g.visible=!p}
-function layout(){monta(S.pol);SC.updateMatrixWorld(true);wSync()}
+function layout(){const l=LY();for(const [g,q] of[[PSU.g,l.psu],[ORD.g,l.ord]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}for(const k in CBS)CBS[k].g.visible=(k==='T')===TALL;monta(S.pol);SC.updateMatrixWorld(true);wSync()}
 /* ================= la luz de la lámpara ================= */
 FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setRGB(.86,1,1);LAM.res.pon([.075,.150,.185],.050);drawView=(f=>function(cam,...a){if(cam===CAM)LAM.res.mira();return f(cam,...a)})(drawView);
 /* ================= lo que se oye ================= */
-const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(PSU.g,0,.08,-.1),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.05,-.12),pol:()=>S.pol?V3(XPO,ZYA,0):V3(POT[0],0,POT[1])};
-SON.trafo('red',()=>PSO.fue(),.036);SON.capa('ven',{r:'r',f:[['bandpass',430,.55],['lowpass',1500]],g:.050,p:()=>PSO.ord()});
-SON.capa('hus',{r:'r',f:[['bandpass',980,.9],['highpass',320]],g:.42,t:.5,p:()=>PSO.vol()});SON.capa('pal',{r:'r',f:[['bandpass',2300,1.1],['highpass',900]],g:.26,t:.4,p:()=>PSO.pol()});
+const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(PSU.g,0,.08,-.1),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.05,-.12),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
+SON.trafo('red',()=>PSO.fue(),.020);SON.capa('ven',{r:'r',f:[['lowpass',1100],['peaking',240,1.2,7],['peaking',520,1.6,5]],par:[[166,.05],[332,.028],[498,.012]],fl:.9,g:.017,p:()=>PSO.ord()});
+SON.capa('hus',{r:'roz',vk:.7,f:[['highpass',280],['peaking',600,1.2,6],['lowpass',2800]],g:.5,t:.4,p:()=>PSO.vol()});SON.capa('pal',{r:'roz',f:[['highpass',900],['lowpass',6000]],g:.34,t:.3,p:()=>PSO.pol()});
 SON.cada(dt=>{SON.pon('red',1,1,.12);SON.pon('ven',1,1,.3);D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.8)),.8+.5*Math.min(1,D.v/.6),.035);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.8)),.85+.4*Math.min(1,D.va/30),.03)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
-function sPol(on){const a=V3(XPO,ZYA-.07,0),b=V3(POT[0],0,POT[1]),va=(p,t)=>{SON.roce({f:[['bandpass',2600,1.4],['highpass',1100]],v:.16,a:.02,s:.10,d:.07,p,t});SON.golpe([[1870,.040,.10],[3340,.026,.08],[5200,.012,.05],[640,.045,.05]],.9,p,t+.17)},to=(p,t)=>{for(let i=0;i<3;i++)SON.roce({f:[['bandpass',3300,1.6],['highpass',1500]],v:.075,a:.008,d:.045,p,t:t+i*.085})},me=(p,t)=>{SON.golpe([[118,.20,.09],[236,.12,.07],[410,.07,.05],[1320,.020,.03]],1.0,p,t)};if(on){me(b,0);va(a,.16);to(a,.40)}else{to(a,0);va(a,.24);me(b,.52)}}
+function sPol(on){const a=V3(XPO,ZYA-.07,0),b=V3(LY().pot[0],0,LY().pot[1]),va=t=>{SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.12,a:.02,s:.10,d:.07,p:a,t});SON.metal(a,.42,1.05,t+.17)},to=t=>{for(let i=0;i<3;i++)SON.roce({f:[['bandpass',3300,.9],['highpass',1500]],v:.06,a:.008,d:.045,p:a,t:t+i*.095})},me=t=>SON.madera(b,.75,.82,t);if(on){me(0);va(.16);to(.42)}else{to(0);va(.24);me(.52)}}
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
 function setX(x){x=cl(Math.round(x*100)/100,...LX);if(x===S.x)return;S.x=x;mcSync();invalidate()}
@@ -66,14 +66,14 @@ function applyState(){D.x=S.x;D.ang=S.ang;D.v=D.va=0;monta(S.pol);wSync();if(typ
 function reinicio(){const p=S.pol;S=initState();if(p!==S.pol)LUCES.a();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('eps',.1,.9)&&n('cx',-.7,.7)&&n('cy',-.6,.6)&&n('kB',.99,1.01)))return;LAB={eps:+x.eps,cx:+x.cx,cy:+x.cy,kB:+x.kB};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={x:f(s.x,...LX,44),pol:s.pol?1:0,ang:f(s.ang,0,AMX,0),r:f(s.r,.2,14.5,5),cx:f(s.cx,-12,12,0),cy:f(s.cy,-9,9,0)}}
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.76,.39],T:[1.16,.46],P:[.76,.37]};
-const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.80,.28]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.12,.30]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>[PSO.w(PSU.g,0,.09,0),.52,PSA,.14]},ord:{dbl:()=>[PSO.w(ORD.g,0,.29,-.06),.72,ORA,.10]},
- mon:{tap(){unToque(()=>MED.show())},dbl:()=>[PSO.w(ORD.g,0,.285,-.06),.74,ORA,.22]},pom:{tap(){unToque(()=>setPol(1))},dbl:()=>[V3(POT[0],.012,POT[1]),.36,.30,.85]}};
+const VW={S:[.55,.34],T:[1.16,.46],P:[.55,.33]};
+const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.80,.28]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.12,.30]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>[PSO.w(PSU.g,0,.09,0),.52,LY().psu[2],.14]},ord:{dbl:()=>[PSO.w(ORD.g,0,.29,-.06),.72,LY().ord[2],.10]},
+ mon:{tap(){unToque(()=>MED.show())},dbl:()=>[PSO.w(ORD.g,0,.285,-.06),.74,LY().ord[2],.22]},pom:{tap(){unToque(()=>setPol(1))},dbl:()=>[V3(LY().pot[0],.012,LY().pot[1]),.36,.30,.85]}};
 // el volante da todas las vueltas que haga falta: dos milímetros de escala por vuelta; en el sentido de las agujas del reloj, las piezas polares se separan
 {const W=finoR(n=>setX(S.x+n*.05),5,1.25,4),n=V3(0,0,1),an=(p,c)=>Math.atan2(p.x-c.x,p.y-c.y);KEYS.vol={wheel(q,h,e){W(q,e)},dbl:()=>[V3(XIM,.170,.09),.46,.42,.34],grab(){const c=V3(XIM,IMA.F.elements[13]+mm(IZ.ys),mm(127)),p=planePt(n,c);if(!p)return null;let a=an(p,c),x=S.x;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.004)return;const b=an(q,c);let d=b-a;d-=2*Math.PI*Math.round(d/2/Math.PI);a=b;x=cl(x+d/Math.PI,LX[0]-.2,LX[1]+.2);setX(x)}}}}}
 // la palanca del polarizador se arrastra alrededor de su eje; un toque en un número de la escala la lleva hasta él
 {const W=finoR(n=>setAng(S.ang+n),5,1.2,3),n=V3(1,0,0),an=(p,c)=>Math.atan2(-(p.z-c.z),p.y-c.y)/DEG;KEYS.pol={wheel(q,h,e){W(q,e)},dbl:()=>[V3(XPO,ZYA,-.008),.42,1.2,.72],grab(){const c=V3(XPO+.0070,ZYA,0),p=planePt(n,c);if(!p)return null;const a0=an(p,c),d0=p.distanceTo(c);let a=a0,x=S.ang,mv=false;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.006)return;const b=an(q,c);let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>.6)mv=true;a=b;x=cl(x+d,-20,AMX+20);setAng(x)},end(){if(!mv&&d0>.048&&d0<.076){const b=(a0+360)%360;if(b<=AMX+4)unToque(()=>setAng(b));else if(b>352)unToque(()=>setAng(0))}}}}}}
-tag(BAB,'ban');tag(IMA.B,'ima');for(const c of IMA.m)tag(c.B,'ima');tag(IMA.k.B,'vol');tag(LAM.B,'ima');tag(LE1.B,'le1');tag(LE2.B,'le2');tag(LE3.B,'le3');tag(FAB.B,'fab');tag(CAZ.B,'cam');tag(PSU.B,'fue');tag(PSU.led,'fue');tag(ORD.B,'ord');tag(POB.B,'pol');tag(POB.K,'pol');tag(POM.B,'pom');tag(POM.K,'pom');tag(CBL,'ord');
+tag(BAB,'ban');tag(IMA.B,'ima');for(const c of IMA.m)tag(c.B,'ima');tag(IMA.k.B,'vol');tag(LAM.B,'ima');tag(LE1.B,'le1');tag(LE2.B,'le2');tag(LE3.B,'le3');tag(FAB.B,'fab');tag(CAZ.B,'cam');tag(PSU.B,'fue');tag(PSU.led,'fue');tag(ORD.B,'ord');tag(POB.B,'pol');tag(POB.K,'pol');tag(POM.B,'pom');tag(POM.K,'pom');for(const k in CBS)tag(CBS[k],'ord');
 {const z=(g,geo,k,f)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};if(f)f(m);g.add(m)};z(IMA.k.o,new THREE.CylinderGeometry(.0385,.0385,.0135,40).rotateX(Math.PI/2).translate(0,0,.1215),'vol');z(ORD.g,new THREE.PlaneGeometry(MOP.w,MOP.h),'mon',m=>m.applyMatrix4(mul(ORD.m,MX(0,0,-.0060))));for(const [p,k] of[[POB,'pol'],[POM,'pom']])z(p.g,new THREE.CylinderGeometry(.0760,.0760,.0200,40).rotateZ(Math.PI/2),k)}
 const HLG={};
 /* ================= de cerca: la escala del imán ================= */

@@ -1,11 +1,11 @@
 /* ================= aparatos que comparten las prácticas de Física Cuántica ================= */
 // Copiados de las fotos de las fichas y de las del fabricante, a su tamaño, sin marcas y con los rótulos en español. En todos, el origen es el borde de abajo del frente, en el centro, y el eje z sale hacia quien mira
 const CU={
- ind:mat('#1c1d3a',.36,.04,{grain:.000030,gs:.030,cloud:.25,scr:.30,wear:.55,wcol:'#5d6486'}),   // marco de los aparatos, índigo
+ ind:mat('#272a3b',.40,.03,{grain:.000042,gs:.024,cloud:.20,scr:.18,wear:.16,wcol:'#484b60'}),   // marco de los aparatos, azul marino casi negro
  ant:mat('#34373c',.55,.04,{grain:.000050,gs:.026,cloud:.25,scr:.25,wear:.35,wcol:'#75787c'}),   // carcasa, antracita
  pan:mat('#f1f1ec',.42,0,{grain:.000008,gs:.02,cloud:.2}),                                        // frente, blanco
  neg:mat('#17181a',.42,0,{grain:.000018,gs:.022,cloud:.25,scr:.2}),                               // plástico negro liso
- tap:mat('#c3c7c9',.34,.30,{cloud:.25,scr:.25,brush:2}),                                          // tapa gris de los mandos
+ tap:mat('#7b7c7d',.42,.08,{grain:.000006,gs:.016,cloud:.18,scr:.22}),                           // tapa gris de los mandos
  hol:mat('#3b465c',.62,0,{grain:.000060,gs:.030,cloud:.25,scr:.15,wear:.25,wcol:'#77839b'}),      // goma del polímetro
  ner:mat('#55617c',.62,0,{id:'ner'}),                                                             // y sus nervios
  bla:mat('#e9ebe6',.44,0,{grain:.000020,gs:.022,cloud:.2,scr:.2})};                               // frente del polímetro
@@ -55,11 +55,17 @@ const rejIN=(B,w,h,L,id,m,k=6)=>rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle='#15171a';f
 const cuT=(x,t,X,Y,h,al='center',w=600)=>{const P=t.split('_'),f=i=>{x.font=w+' '+h*(i%2?.68:1)+'px '+FONT;return i%2?h*.20:0};let m=0;P.forEach((q,i)=>{f(i);m+=x.measureText(q).width});let u=al==='center'?X-m/2:al==='right'?X-m:X;x.textAlign='left';P.forEach((q,i)=>{const d=f(i);x.fillText(q,u,Y+d);u+=x.measureText(q).width})};
 /* ----- caja de sobremesa, como las del laboratorio: marco índigo que sobresale, frente blanco algo hundido, tapa y bandeja índigo con rejilla y costados claros con nervios a lo largo. La pequeña lleva un asa de estribo que gira en los costados; la grande (más de 21 cm de ancho), otra plegada sobre la tapa ----- */
 const CUZ=-.0014; // plano del frente
-CU.cue=mat('#202242',.44,.03,{grain:.000060,gs:.030,cloud:.25,scr:.30,wear:.40,wcol:'#5a6182',id:'cue'});CU.cla=mat('#d2d2cc',.46,0,{grain:.000030,gs:.030,cloud:.22,scr:.25,wear:.20,wcol:'#b5b2a6',id:'cla'});
-function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000,G=W>.21,[ls,lb,lt]=G?[12,10,8]:[9,9,6.5];B.add(cuExt(cuRR(-w,0,w,h,4.5,4),.0210,.0016,2,[cuRR(-w+ls,lb,w-ls,h-lt,1.6,2).reverse()],.045),CU.ind,MX(0,0,-.0180)).add(rbox(W-(2*ls-1.6)/1000,H-(lb+lt-1.6)/1000,.0030,.0004,.0125),CU.pan,MX(0,(h+lb-lt)/2000,CUZ-.0015));
- for(const s of[-1,1])B.add(cuTaco(.0004,.0007,.0196),M.blk2,MX(s*(W/2-.00005),H*.495,-.0076));
- // cuerpo, y costados claros con tres nervios junto a cada extremo
- const z=-(D+.0170)/2,d=D-.0170,yc=H*.50,ha=H*.66;B.add(rbox(W-.0110,H-.0036,d,.0040,.024),CU.cue,MX(0,H/2-.0012,z));for(const s of[-1,1]){B.add(rbox(.0036,ha,d-.0160,.0016,.026),CU.cla,MX(s*(W/2-.0051),yc,z));for(let i=0;i<8;i++)B.add(rbox(.0016,ha/8-.0034,d-.0220,.0007,.030),CU.cla,MX(s*(W/2-.0030),yc+ha*((i+.5)/8-.5)*.97,z))}
+CU.cue=mat('#2a2d3e',.46,.02,{grain:.000055,gs:.028,cloud:.22,scr:.20,wear:.14,wcol:'#4b4e62',id:'cue'});CU.cla=mat('#b2b0a9',.52,0,{grain:.000034,gs:.028,cloud:.20,scr:.18,id:'cla'});
+// frente de chapa pintada, metido en su marco: el rincón se oscurece. vUU.x: distancia al marco, hasta 7 mm
+CU.fre=mat('#e6e4de',.40,0,{grain:.000006,gs:.018,cloud:.12,scr:.14,uv:true,id:'fre',frag:'{float t=1.-vUU.x;diffuseColor.rgb*=1.-.34*t*t*t;}'});
+function frenteIN(B,x0,y0,x1,y1,z){const e=.007,c=.0125,L=(a,b)=>{const n=Math.max(1,Math.round((b-a-2*e)/c)),o=[a];for(let i=0;i<=n;i++)o.push(a+e+(b-a-2*e)*i/n);o.push(b);return o},X=L(x0,x1),Y=L(y0,y1),P=[],U=[],v=(i,j)=>{P.push(X[i],Y[j],z);U.push(i&&j&&i<X.length-1&&j<Y.length-1?1:0,0)};
+ for(let i=0;i<X.length-1;i++)for(let j=0;j<Y.length-1;j++){const s=(i===0)===(j===0)||(i===X.length-2&&j===Y.length-2);if((i===0&&j===Y.length-2)||(i===X.length-2&&j===0)||!s){v(i,j);v(i+1,j);v(i,j+1);v(i+1,j);v(i+1,j+1);v(i,j+1)}else{v(i,j);v(i+1,j);v(i+1,j+1);v(i,j);v(i+1,j+1);v(i,j+1)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();return B.add(g,CU.fre)}
+function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000,G=W>.21,[ls,lb,lt]=G?[12,10,8]:[9,9,6.5],F=G?.0400:.0300;B.add(cuExt(cuRR(-w,0,w,h,5.5,5),F,.0022,4,[cuRR(-w+ls,lb,w-ls,h-lt,2.4,3).reverse()],.045),CU.ind,MX(0,0,.0030-F));frenteIN(B,-W/2+(ls-.6)/1000,(lb-.6)/1000,W/2-(ls-.6)/1000,H-(lt-.6)/1000,CUZ);B.add(cuTaco(W-.0200,H-.0200,.0016),M.blk2,MX(0,H/2,CUZ-.0012));
+ // las dos mitades del marco se juntan a media altura
+ for(const s of[-1,1])B.add(cuTaco(mm(ls)-.0006,.0006,F-.0006),M.blk2,MX(s*(W/2-mm(ls)/2-.00025),H*.495,.0030-F/2));
+ // cuerpo, y costados claros que sobresalen, con siete nervios finos a lo largo
+ const z=-(D+F-.0040)/2,d=D-F+.0040,l=d*.92,zc=-D+.0030+l/2,ha=H*(G?.47:.50),yc=H*.50,xs=W/2+(G?.0018:.0002);B.add(rbox(W-.0040,H-.0036,d,.0045,.024),CU.cue,MX(0,H/2-.0012,z));for(const s of[-1,1]){B.add(rbox(.0060,ha,l,.0018,.020,3),CU.cla,MX(s*(xs-.0030),yc,zc));for(let i=0;i<7;i++)B.add(rbox(.0024,.0030,l*.68,.0011,.040,3),CU.cla,MX(s*(xs-.0002),yc+ha*(i-3)*.118,zc-l*.10))}
  // rejillas de la tapa: una fila detrás; la grande, otra delante
  const n=Math.floor((W-.050)/.0082),k=Math.round(W*1000)+'',ul=G?44:36;for(const [q,l] of G?[[-.0520,36],[-D+.0270,ul]]:[[-D+.0250,ul]])rejIN(B,n*.0082,l/1000+.002,Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.8,l]),k+l,MX(0,H-.0029,q,-Math.PI/2));
  if(G){ // asa plegada en su hueco: dos brazos y un travesaño
@@ -92,7 +98,7 @@ function nuezGR(B,dz){const N=CU.nuz,b=(x0,x1,y0,y1,z0,z1)=>B.add(rbox(x1-x0,y1-
  b(.0058,.0170,-.0160,.0160,-.0190,.0135);b(-.0310,-.0225,-.0160,.0160,-.0190,.0135);b(-.0310,.0170,-.0160,.0160,-.0190,-.0072);B.add(G_ROS(.0400),CU.tor,mul(MX(-.0062,0,0),MX(0,0,0,0,0,Math.PI/2)));pal(MX(-.0480,0,0));
  // boca de la horizontal, abierta hacia arriba
  const zb=dz-.0260;b(-.0150,.0170,-.0260,.0150,dz+.0050,-.0120);b(-.0150,.0170,-.0260,-.0170,zb-.0080,-.0120);b(-.0150,.0170,-.0260,.0170,zb-.0080,zb);B.add(G_ROS(.0420),CU.tor,mul(MX(.0010,0,dz-.0052),MX(0,0,0,-Math.PI/2)));pal(mul(MX(.0010,0,dz-.0490),MX(0,0,0,0,-Math.PI/2)))}
-CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});
+CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});CU.lve=mat('#1c5c22',.25,0,{id:'lve',frag:'totalEmissiveRadiance+=vec3(.02,.40,.04);'}); // piloto verde, apagado y encendido
 // rótulo grabado en la mesa, junto a un aparato: qué mide
 const rotMesa=(B,x,z,a,l1,l2,id)=>cuRot(B,.120,.030,16,(c,w,h)=>{const f=(d,q)=>{c.fillStyle=q;cuT(c,l1,w/2,12+d,9.4,'center',700);cuT(c,l2,w/2,23+d,7.6,'center',600)};f(.28,'rgba(255,255,255,.40)');f(0,'rgba(38,44,50,.74)')},'me'+id,MX(x,.0004,z,-Math.PI/2,a));
 /* ----- polímetro digital de 3½ cifras: 95 × 179 × 37 mm, de pie sobre su apoyo ----- */

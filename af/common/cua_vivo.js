@@ -8,12 +8,15 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
 /* ================= de cerca, en una ventana estrecha ================= */
 // En el móvil de pie, la vista de cerca de un aparato ancho lo dejaría cortado por los lados: se aleja lo justo para que quepa entero
 zoomTo=(f=>function(key,tg,d,a,e){const as=box.clientWidth/Math.max(1,box.clientHeight),F=1.25/as,g=KEYS[key]&&KEYS[key].dbl;
- if(F>1&&g){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
+ if(F>1&&g&&!(KEYS[key].tal&&KEYS[key].tal())){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
   // sus piezas; si no tiene (la imagen del monitor), la zona que recoge los toques
   const L=PICK.filter(m=>{const k=m.userData.k;return k&&KEYS[k]&&KEYS[k].dbl===g&&ve(m)}),R=L.filter(m=>!m.userData.pick);for(const m of R.length?R:L){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){c.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/t+c.dot(n))}}
   d=Math.min(d*F,D)}
  // otra pieza del mismo aparato (un mando suyo) o su botón del panel: llevarían a la vista en la que ya se está, así que es el segundo doble clic y se vuelve a la de antes
  if(zb&&key!==zb.key&&zb.tg.distanceTo(tg)<.01&&Math.abs(zb.d-d)<.15*d)key=zb.key;return f(key,tg,d,a,e)})(zoomTo);
+/* ================= acercarse a lo que se señala ================= */
+// La rueda y los dos dedos acercan la vista al plano que pasa por TG: si la pieza señalada está más lejos, la cámara se paraba antes de llegar, y si está más cerca, la atravesaba. Al empezar a acercarse, ese plano se lleva a la pieza; la cámara no se mueve, así que no se nota
+foco=(f=>(x,y)=>{FOC=null;f(x,y);if(!FOC)return;camSet();const n=V3().copy(TG).sub(CAM.position).normalize(),d=FOC.clone().sub(CAM.position).dot(n),t=CAM.position.clone().addScaledVector(n,d);if(d<.051||d>7||Math.abs(t.x)>1.39||t.y<-.24||t.y>1.19||t.z<-1.29||t.z>.89)return;TG.copy(t);dist=d})(foco);
 /* ================= tocar: solo lo que se ve ================= */
 // Lo primero que toca el rayo: ni piezas guardadas (visible=false, ellas o su grupo) ni lo que queda detrás del tablero (misma idea que toca, en af/motor/core.js)
 pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const p=ray.ray.origin,d=ray.ray.direction;for(const h of ray.intersectObjects(PICK,false)){let o=h.object;while(o&&o.visible)o=o.parent;if(o)continue;if(h.point.y<-.003&&p.y>0){const t=-p.y/d.y,x=p.x+d.x*t,z=p.z+d.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)return null}return h}return null};

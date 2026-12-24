@@ -38,7 +38,7 @@ const ANG=()=>({kv:FUE.ang[0](S.u),ka:FUE.ang[1](S.i),mode:-AAN.mode(S.mo)*DEG,z
 function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D.A[k]??a[k]);if(Math.abs(d)>1e-4){D.A[k]=a[k]-d*Math.exp(-dt*26);mv=true}else D.A[k]=a[k];KG[k].rotation.z=D.A[k]}return mv}
 // el filtro que se quita vuelve a su sitio de la mesa y el que se pone va hasta la boca de la célula: u, de 0 (mesa) a 1 (puesto)
 const qA=new THREE.Quaternion(),qB=new THREE.Quaternion(),ease2=u=>u*u*(3-2*u);
-function filtros(dt){let mv=false;FIL.forEach((f,i)=>{const a=i===S.fi?1:0;f.a=a;if(f.u!==a){const otro=FIL.some((g,j)=>j!==i&&g.u>.45&&a);if(!(a&&otro)){f.u=a>f.u?Math.min(1,f.u+dt/.62):Math.max(0,f.u-dt/.62);if(f.u===a)SON[a?'aro':'goma'](PSO.fil(i))}mv=true}
+function filtros(dt){let mv=false;FIL.forEach((f,i)=>{const a=i===S.fi?1:0;f.a=a;if(f.u!==a){const otro=FIL.some((g,j)=>j!==i&&g.u>.45&&a);if(!(a&&otro)){f.u=a>f.u?Math.min(1,f.u+dt/.62):Math.max(0,f.u-dt/.62);if(f.u===a)SON.aro(PSO.fil(i),a)}mv=true}
   const k=ease2(f.u),A=f.casa,B=f.otro;A.getWorldQuaternion(qA);B.getWorldQuaternion(qB);f.g.position.lerpVectors(A.position,B.position,k);f.g.position.y+=.075*Math.sin(Math.PI*Math.min(1,k*1.02))*(1-.55*k);f.g.position.x-=0;f.g.quaternion.slerpQuaternions(qA,qB,sst(.10,.85,f.u));f.luz(k);f.som.material.opacity=1-sst(.0,.035,f.g.position.y);f.som.visible=f.som.material.opacity>.01});return mv}
 // corredera de la célula
 function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=-.0240*D.shu;return mv}
@@ -52,9 +52,9 @@ const CAP1=document.createElement('figcaption'),CAP2=document.createElement('fig
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba un poco; los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato rozan al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
-SON.aro=p=>{SON.metal(p,.42,1.35);SON.roce({f:[['bandpass',2300,1.4]],v:.10,a:.002,d:.03,p})};
-SON.trafo('red',()=>PSO.fue(),.045);SON.capa('reo',{r:'b',f:[['highpass',900],['bandpass',2700,.9]],g:.20,p:()=>PSO.reo(),t:.5});
-{let u=S.rh,v=0;SON.cada(dt=>{SON.pon('red',S.on?.42:0,1,.06);const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?v:0,.8+.5*v,.03)})}
+SON.aro=(p,e)=>{SON.roce({f:[['bandpass',e?2600:2200,.8]],v:e?.10:.08,a:.02,s:.03,d:.05,p});SON.toca('sel',e?.42:.26,p,{i:0,k:e?.86:.74,t:e?.07:0})}; // un filtro que entra en su tubo (e: 1) o sale de él
+SON.trafo('red',()=>PSO.fue());SON.capa('reo',{r:'zip',vel:1,f:[['highpass',700],['lowpass',7500]],g:.42,p:()=>PSO.reo(),t:.3}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
+{let u=S.rh,v=0;SON.cada(dt=>{SON.pon('red',S.on?.42:0,1,.06);const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?.25+.75*v:0,.70+.65*v,.03)})}
 /* ================= mandos ================= */
 const sig=()=>{mide(.02);pant();mcSync();invalidate()};
 function setN(k,v,a,b){v=cl(v,a,b);if(v===S[k])return;S[k]=v;sig()}
@@ -63,8 +63,8 @@ function setM(k,i){if(i===S[k])return;S[k]=i;SON.selector(PSO[k==='d1'?'m1':'m2'
 function pOn(k){S[k]=S[k]?0:1;SON.boton(PSO[k](),.8);sig()}
 function red_(){D.pf=1;S.on=S.on?0:1;SON.interruptor(PSO.fue());sig()}
 function descarga(){D.pb=1;D.vn=0;D.vo=null;SON.boton(PSO.amp());sig()} // une un instante la entrada con masa: en «electrómetro» descarga la célula
-function setFil(i){if(i===S.fi)return;S.fi=i;SON.roce({f:[['bandpass',1500,1]],v:.05,a:.01,d:.05,p:PSO.fil(i)});sig()}
-function tapa(){S.sh=S.sh?0:1;const p=PSO.cel();SON.roce({f:[['bandpass',2400,1.1],['highpass',900]],v:.16,a:.02,s:.07,d:.04,p});setTimeout(()=>SON.metal(p,.30,1.1),150);sig()}
+function setFil(i){if(i===S.fi)return;S.fi=i;SON.roce({f:[['bandpass',1500,.8]],v:.06,a:.02,d:.06,p:PSO.fil(i)});sig()}
+function tapa(){S.sh=S.sh?0:1;const p=PSO.cel();SON.roce({f:[['bandpass',3000,.8],['highpass',900]],v:.13,a:.02,s:.07,d:.04,p});SON.toca('sel',.34,p,{i:1,k:1.12,t:.14});sig()}
 function applyState(){tablas();D.vn=0;D.vo=null;mide(.4);pant();D.A={};D.shu=null;for(const f of FIL)f.u=-1;FIL.forEach((f,i)=>{f.u=f.a=i===S.fi?1:0});giros(0);filtros(0);corre(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('W',1.7,1.86)&&n('eta',3e-4,1.4e-3)&&n('lum',.8,1.2)&&n('g1',.99,1.01)&&n('g2',.99,1.01)&&n('of',-.08,.08)))return;LAB={};for(const k of['W','eta','lum','g1','g2','of'])LAB[k]=+x[k];const e=(k,b,d)=>Math.round(f(k,0,b,d));

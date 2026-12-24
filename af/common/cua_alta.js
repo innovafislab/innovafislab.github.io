@@ -3,7 +3,7 @@
 CU.por=mat('#c6bfae',.19,0,{cloud:.18,scr:.10,id:'por'});                                                     // cerámica vidriada de los aisladores
 CU.gra=mat('#3a424d',.46,0,{grain:.000016,gs:.020,cloud:.2,scr:.2,id:'gra'});                                 // plástico gris azulado de los tornillos moleteados
 CU.fnd=mat('#19181b',.58,0,{grain:.000016,gs:.018,cloud:.22,scr:.26,wear:.25,wcol:'#57565a',id:'fnd'});       // funda negra del tubo
-CU.cur=mat('#bb3527',.36,0,{grain:.000006,gs:.020,cloud:.14,scr:.24,id:'cur'});                               // plástico rojo de los cursores
+CU.cur=mat('#ab3425',.36,0,{grain:.000006,gs:.020,cloud:.14,scr:.24,id:'cur'});                               // plástico rojo de los cursores
 CU.cha=mat('#b9bab6',.33,.88,{cloud:.30,scr:.40,brush:2,id:'cha'});                                           // pletina de acero de los brazos
 // dobla una chapa hecha con cuExt (x, lo largo; y, el alto; z, el grueso) y la cierra en un tubo de radio interior ri. R: radio en el que se mide lo largo. El punto x = 0 queda mirando a +z
 const cuCurva=(g,ri,R)=>{const f=q=>{const P=q.attributes.position.array,N=q.attributes.normal.array;for(let i=0;i<P.length;i+=3){const t=P[i]/R,s=Math.sin(t),c=Math.cos(t),r=ri+P[i+2],a=N[i],b=N[i+2];P[i]=r*s;P[i+2]=r*c;N[i]=a*c+b*s;N[i+2]=-a*s+b*c}return q};f(g);if(g.lo)f(g.lo);return g};
@@ -39,12 +39,13 @@ function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Bo
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-AT.Y+.0002],[.0095,-AT.Y+.0002],[.0110,-AT.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  for(const y of AT.S[1]){const m=mul(MX(mm(AT.S[0]),mm(y),CUZ),AZ);B.add(G_ATC,CU.neg,m).add(discoIN(.0076,.0030,24),M.blk2,m)}
  {const m=mul(MX(-.0005,.0295,CUZ),AZ);B.add(ring(.0044,.0070,-.0004,.0014,.0004,34),M.yel,m).add(ring(.0021,.0036,-.0004,.0006,.0002,22),M.gre,m).add(cyl(.0046,-.0006,.00012,.0001,24),M.blk2,m)}
- // conmutador pequeño, fijo en la salida de 10 kV
- {B.push(mul(MX(.0340,.1300,CUZ),MX(0,0,0,0,0,-.62)));B.add(lathe([[0,.0005],[.0076,.0005],[.0072,.0100],[0,.0100]],.0006,40,{mod:KN(10,.05),r0:.0066,cell:.02}),CU.neg,AZ).add(cyl(.0068,.0098,.0128,.0008,34),CU.tap,AZ).add(rbox(.0011,.0050,.0004,.0001,.01),M.blk2,MX(0,.0034,.0128));B.pop()}
- // hueco de la pantalla
- {const [x,y]=AT.D7;B.add(cuExt(cuRR(-38.9,-16.4,38.9,16.4,1.8,3),.0016,.0005,1,[cuRR(-37,-14.6,37,14.6,.8,2).reverse()],.03),CU.neg,MX(mm(x),mm(y),CUZ-.0004))}
+ // conmutador pequeño, fijo en su posición del medio, y pilotos verdes: el suyo y el del borne de arriba, encendidos
+ for(const a of[-36,0,36])ledAt(B,MX(.034+.014*Math.sin(a*DEG),.130+.014*Math.cos(a*DEG),CUZ),a?CU.lvo:CU.lve,.0013);AT.S[1].forEach((y,i)=>ledAt(B,MX(.0332,mm(y),CUZ),i?CU.lvo:CU.lve,.0014));
+ {B.push(MX(.0340,.1300,CUZ));B.add(lathe([[0,.0005],[.0076,.0005],[.0072,.0100],[0,.0100]],.0006,40,{mod:KN(10,.05),r0:.0066,cell:.02}),CU.neg,AZ).add(cyl(.0068,.0098,.0128,.0008,34),CU.tap,AZ).add(rbox(.0011,.0050,.0004,.0001,.01),M.blk2,MX(0,.0034,.0128));B.pop()}
+ // ventana de la pantalla: una placa negra de esquinas redondas y, encima, su cristal
+ {const [x,y]=AT.D7;B.add(cuExt(cuRR(-38.6,-16.2,38.6,16.2,2.2,4),.0010,.0003,2,[],.03),CU.neg,MX(mm(x),mm(y),CUZ-.0002))}
  cuRot(B,.216,.154,8,(x,w,h)=>{const T='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=T;cuT(x,s,X(a),Y(b),z,al,q)},L=(p,g=.55)=>{x.lineWidth=g;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(X(a),Y(b)):x.moveTo(X(a),Y(b)));x.stroke()},dot=(a,b,r=1.25)=>{x.fillStyle=T;x.beginPath();x.arc(X(a),Y(b),r,0,7);x.fill()};x.strokeStyle=T;x.lineJoin='miter';
-  t('Fuente de alta tensión   0…10 kV ⎓',-95,150.6,5.2,'left',600);t('kV',1.5,121,24,'center',500);for(const a of[-36,0,36])dot(34+14*Math.sin(a*DEG),130+14*Math.cos(a*DEG));
+  t('Fuente de alta tensión   0…10 kV ⎓',-95,150.6,5.2,'left',600);t('kV',1.5,121,24,'center',500);
   // rayo y triángulo de aviso
   x.fillStyle=T;x.beginPath();[[3.6,10.6],[-3.6,-1.2],[-.5,-1.2],[-1.6,-7.4],[-3.2,-6.8],[-.6,-11.2],[2.6,-7.6],[.9,-7.6],[3.2,1.4],[-.2,1.4],[5.4,10.6]].forEach(([a,b],i)=>i?x.lineTo(X(67+a),Y(130+b)):x.moveTo(X(67+a),Y(130+b)));x.closePath();x.fill();
   x.lineWidth=1;x.lineJoin='round';x.beginPath();x.moveTo(X(-84.5),Y(38));x.lineTo(X(-73),Y(18.6));x.lineTo(X(-96),Y(18.6));x.closePath();x.stroke();x.lineJoin='miter';L([[-84.5,32],[-84.5,25.4]],1.3);dot(-84.5,22.2,.95);
@@ -52,16 +53,20 @@ function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Bo
   {const [cx,cy]=AT.K,n=40;x.fillStyle=T;x.beginPath();for(let i=0;i<=n;i++){const a=(-52+103*i/n-90)*DEG;x.lineTo(X(cx)+30.6*Math.cos(a),Y(cy)+30.6*Math.sin(a))}for(let i=n;i>=0;i--){const a=(-52+103*i/n-90)*DEG,r=30.5-5*Math.pow(i/n,1.15);x.lineTo(X(cx)+r*Math.cos(a),Y(cy)+r*Math.sin(a))}x.closePath();x.fill()}
   // salidas
   const [sx,[y1,y2,y3]]=AT.S;for(const [a,b] of[[y1,y2],[y2,y3]]){L([[sx-12,a-1],[44.5,a-1],[44.5,(a+b)/2+5]]);L([[44.5,(a+b)/2-5],[44.5,b+1],[sx-12,b+1]]);t('0…5 kV',46.6,(a+b)/2-1.5,4,'center')}L([[sx+12,y1],[90.5,y1],[90.5,y2+6]]);L([[90.5,y2-6],[90.5,y3],[sx+12,y3]]);t('0…10',91,y2+.7,3.9);t('kV',91,y2-4,3.9);
-  t('+',35.6,y1-2.4,6);t('−',35.6,y3-2.4,6);masaS(x,X(-.5),Y(17.5),1.1)},id,MX(0,H/2,CUZ+.0002));
+  masaS(x,X(-.5),Y(17.5),1.1)},id,MX(0,H/2,CUZ+.0002));
  B.pop();B.done();
  // pantalla roja de tres cifras
- O.D=new Disp(592,234,(x,w,h,s)=>{const G=x.createLinearGradient(0,0,0,h);G.addColorStop(0,'#1d0406');G.addColorStop(1,'#120203');x.fillStyle=G;x.fillRect(0,0,w,h);const k=3.02,on=s!=='off',v=(on?s:'  . ').replace(',','.'),C=v.split('.').join('');x.shadowColor='rgba(255,40,30,.65)';x.shadowBlur=on?13:0;for(let i=0;i<3;i++){x.save();x.translate(66+i*166,38);x.scale(k,k);seg7(x,0,0,C[i],'#ff3a2c','rgba(255,70,60,.055)');x.restore()}x.fillStyle=on?'#ff3a2c':'rgba(255,70,60,.06)';x.beginPath();x.arc(66+166+106,38+50*k,8,0,7);x.fill();x.shadowBlur=0});
- dispMesh(g,.0740,.0292,dispMat(O.D.t),atX(...AT.D7,.0002)).userData.noFit=true;
+ O.D=new Disp(592,234,(x,w,h,s)=>{const G=x.createLinearGradient(0,0,0,h);G.addColorStop(0,'#160405');G.addColorStop(1,'#0d0203');x.fillStyle=G;x.fillRect(0,0,w,h);const k=3.02,on=s!=='off',v=(on?s:'  . ').replace(',','.'),C=v.split('.').join('');x.shadowColor='rgba(255,40,30,.65)';x.shadowBlur=on?13:0;for(let i=0;i<3;i++){x.save();x.translate(66+i*166,38);x.scale(k,k);seg7(x,0,0,C[i],'#ff3a2c','rgba(255,70,60,.055)');x.restore()}x.fillStyle=on?'#ff3a2c':'rgba(255,70,60,.06)';x.beginPath();x.arc(66+166+106,38+50*k,8,0,7);x.fill();x.shadowBlur=0});
+ dispMesh(g,.0740,.0292,dispMat(O.D.t),atX(...AT.D7,.0009)).userData.noFit=true;{const v=vidMesh(g,new THREE.PlaneGeometry(.0764,.0316),cuVid({a:.015,e:.42,p:2.4}),111);v.applyMatrix4(atX(...AT.D7,.0012));v.raycast=()=>{};
+  // con el laboratorio a oscuras, la pantalla tiñe de rojo la mesa
+  // d, u: distancia al frente y hacia un lado; q: altura de la pantalla
+  const t=canvasTex(96,64,(x,w,h)=>{const I=x.createImageData(w,h),q=.142,E=(u,d)=>d*q/((d*d+u*u+q*q)**2),m=E(0,q/Math.sqrt(3));for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=((i+.5)/w-.5)*.60,d=(j+.5)/h*.34,b=E(u,d)/m*Math.max(0,1-(u/.30)**4)*Math.max(0,1-(d/.34)**4),k=4*(j*w+i);I.data[k]=I.data[k+1]=I.data[k+2]=255*b;I.data[k+3]=255}x.putImageData(I,0,0)}),m=new THREE.MeshBasicMaterial({map:t,color:0,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),c=new THREE.Mesh(new THREE.PlaneGeometry(.60,.34),m);c.applyMatrix4(MX(mm(AT.D7[0]),.0006,.170,-Math.PI/2));c.renderOrder=60;c.userData.noFit=c.userData.noFis=true;c.raycast=()=>{};c.visible=false;g.add(c);O.charco=v=>{m.color.setRGB(.135*v,.008*v,.014*v);c.visible=v>.02}}
  // mando grande
  {const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(atX(...AT.K));g.add(o);o.add(q);const b=new Body(q);b.add(lathe([[0,.0005],[.0185,.0005],[.0188,.0012],[.0180,.0140],[0,.0140]],.0006,84,{mod:KN(28,.022),r0:.0172,cell:.02}),CU.neg,AZ).add(lathe([[0,.0136],[.0172,.0136],[.0170,.0168],[.0156,.0180],[0,.0184]],.0008,60),CU.tap,AZ).add(rbox(.0011,.0130,.0004,.0001,.01),M.blk2,MX(0,.0084,.01835));b.done();O.k={g:q,B:b,h:.0184}}
  O.ang=v=>-ATA(v)*DEG;O.val=a=>(a+150)/30;return O}
 // clavija recta de alta tensión metida en su casquillo; m: el borne, con el eje z hacia fuera. Devuelve la salida del cable
-const clavHV=(B,m)=>{B.add(lathe([[0,.0040],[.0064,.0040],[.0066,.0060],[.0066,.0300],[.0058,.0318],[.0046,.0322],[.0040,.0350],[.0032,.0420],[.0024,.0425],[0,.0425]],.0006,34),M.red,mul(m,AZ));return {p:V3(0,0,.0424).applyMatrix4(m),d:V3(0,0,1).transformDirection(m),c:'r'}};
+const G_CHV=(()=>{const p=[[0,.0040],[.0064,.0040],[.0066,.0060],[.0066,.0256],[.0060,.0266],[.0051,.0270]];for(let i=0;i<5;i++){const y=.0276+.0026*i,r=.0051-.00036*i;p.push([r,y],[r,y+.0013],[r-.0007,y+.0017],[r-.0007,y+.0024])}p.push([.0030,.0408],[.0024,.0425],[0,.0425]);return lathe(p,.0003,34)})(),
+ clavHV=(B,m)=>{B.add(G_CHV,M.red,mul(m,AZ));return {p:V3(0,0,.0424).applyMatrix4(m),d:V3(0,0,1).transformDirection(m),c:'r'}};
 /* ----- tubo espectral: dos ampollas unidas por un capilar, con los electrodos dentro y un casquete de níquel en cada extremo ----- */
 // Eje, según y; el origen, en el centro de la rendija de su funda. De −166 a +141 mm, entre los asientos de los dos brazos. k: 0, mercurio; 1, hidrógeno
 const TE={y0:-.1660,y1:.1410,cap:.0010,N:[['Mercurio','Hg   N.º 1116'],['Hidrógeno','H₂   N.º 1016']]},
@@ -78,11 +83,13 @@ function tuboES(par,k){const g=new THREE.Group();par.add(g);const B=new Body(g),
 /* ----- regla de un metro de aluminio, con la escala grabada en la cara de delante, y cursores de plástico que cuelgan de su canto ----- */
 // p: milímetros desde el cero y desde el canto de abajo. Rayas de 5, 7 y 11 mm; las decenas, con sus dos cifras; las centenas, más grandes y con la raya más larga
 const RG={L:1000,H:27,T:8};
-CU.reg=mat('#a9abaa',.42,.30,{cloud:.12,scr:.30,uv:true,id:'reg',uniforms:uD,head:GLSL_NUM,frag:`{vec2 p=vUU*vec2(${RG.L}.,${RG.H}.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),y=p.y,f1=clamp((1./px-2.)/2.,0.,1.),f5=clamp((5./px-2.)/3.,0.,1.),f10=clamp((10./px-2.5)/3.,0.,1.),de=step(-.2,p.x)*step(p.x,${RG.L}.2);
+// uGl: luz que le llega del tubo, en el milímetro uGl.a
+const uGLR={value:new THREE.Vector4(0,0,0,330)};
+CU.reg=mat('#a9abaa',.42,.30,{cloud:.12,scr:.30,uv:true,id:'reg',uniforms:Object.assign({uGl:uGLR},uD),head:'uniform vec4 uGl;'+GLSL_NUM,frag:`{vec2 p=vUU*vec2(${RG.L}.,${RG.H}.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),y=p.y,f1=clamp((1./px-2.)/2.,0.,1.),f5=clamp((5./px-2.)/3.,0.,1.),f10=clamp((10./px-2.5)/3.,0.,1.),de=step(-.2,p.x)*step(p.x,${RG.L}.2);
  float t=tick(p.x,1.,.10,px)*step(y,5.)*f1;t=max(t,tick(p.x,5.,.10,px)*step(y,7.)*f5);t=max(t,tick(p.x,10.,.12,px)*step(y,11.)*f10);t=max(t,tick(p.x,100.,.14,px)*step(y,18.2));
  float k=floor(p.x/10.+.5),h=floor(p.x/100.+.5),fn=clamp((3.3/px-4.)/3.,0.,1.),fh=clamp((5.8/px-4.)/3.,0.,1.),nh=step(.5,h)*step(h,9.5)*num(vec2((p.x-100.*h)/5.8,(y-19.1)/5.8),100.*h)*fh,nd=step(.5,mod(k,10.))*step(.5,k)*step(k,99.5)*num(vec2((p.x-10.*k)/3.3,(y-11.9)/3.3),10.*mod(k,10.))*fn;
  nd=max(nd,step(p.x,12.)*glyph(vec2((p.x-3.2)/3.3,(y-19.1)/3.3),11.)*fn+step(p.x,12.)*glyph(vec2((p.x-3.2)/3.3-ADV,(y-19.1)/3.3),11.)*fn);
- float I=max(t,max(nh,nd))*de;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.013,.016),I*.96);metalnessFactor*=1.-I;}`});
+ float I=max(t,max(nh,nd))*de;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.013,.016),I*.96);metalnessFactor*=1.-I;{float g=(p.x-uGl.a)/62.;totalEmissiveRadiance+=uGl.rgb*diffuseColor.rgb*(1./(1.+g*g*2.2)-.04)*step(abs(g),3.3);}}`});
 // la cara de una escala no llega a los bordes de su regla: cada punto lleva la medida de donde está. L, H: tamaño de la regla; a, b: lo que le falta en cada borde (m)
 const caraRG=(L,H,a,b,n=48)=>{const g=new THREE.PlaneGeometry(L-2*a,H-2*b,n,3),u=g.attributes.uv.array;for(let i=0;i<u.length;i+=2){u[i]=(a+u[i]*(L-2*a))/L;u[i+1]=(b+u[i+1]*(H-2*b))/H}return g};
 // el cero, en x = 0; la cara de la escala, en z = 0; el canto de abajo, en y = 0

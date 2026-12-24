@@ -16,7 +16,7 @@ const lamPm=U=>1226.43/Math.sqrt(U*(1+.97848e-6*U)),
 // luz de la pantalla: nada por debajo de 1,2 kV y cada vez más con la tensión. Al ojo le llega comprimida (exponente .42), y así los anillos se distinguen igual de bien con todas las tensiones de la tabla
  lumOf=v=>v<=1.2?0:Math.pow((v-1.2)/(KV0-1.2),1.5);
 // D.kv: tensión que da la fuente en este momento; D.lz: luz del laboratorio; D.t: reloj de los electrones dibujados
-const D={kv:KV0,lz:1,t:0,dv:0};
+const D={kv:KV0,lz:1,t:0};
 function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumOf(D.kv),A=Math.pow(l,.42)*(1-.16*(1-D.lz)),G=EDU.uG.value.set(0,0,TD.Ri-mm(LAB.L)),P=V3(mm(LAB.ox),mm(LAB.oy),0);P.z=Math.sqrt(TD.Ri**2-P.x**2-P.y**2);EDU.uU.value.copy(P).sub(G).normalize();
  EDU.uAl.value.set(...DHK.map(d=>coneOf(U,d)));EDU.uAm.value.set(...AHK.map(a=>a*.95*A));EDU.uSp.value.set(.0078*Math.sqrt(KV0/Math.max(1,D.kv)),30*A,.42*A);EDU.uSd.value=LAB.sd;
  EDU.uCo.value=1-.86*Math.min(1,l*2.2);EDU.uCa.value=1.8*uL.uRoom.value;const q=(2.0+4.3*(1-D.lz))*A/uL.uRoom.value;FOCO.luz(.06*q,q,.24*q)}
@@ -26,7 +26,7 @@ const calZ=()=>{const a=S.x,b=S.x+S.s,r=Math.min(a<0?-a:Math.max(0,a-13),b>0?b:M
 function calUb(){const on=MED.on,p=on?CAL_D:CAL_T;if(CAL.parent!==p)p.add(CAL);CAL_D.position.set(mm(S.x),mm(S.y),calZ());calSet(on?S.s:18)}
 /* ================= en cada fotograma: lo que se está moviendo ================= */
 function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;SALA(D.lz);mv=true}
-  const d=S.kv-D.kv;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.003?S.kv:D.kv+d*(1-Math.exp(-dt/.045));D.dv+=Math.abs(n-D.kv);D.kv=n;mv=true}
+  const d=S.kv-D.kv;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.003?S.kv:D.kv+d*(1-Math.exp(-dt/.045));D.kv=n;mv=true}
   if(AUGON&&lumOf(D.kv)>0){D.t=(D.t+dt*.55*Math.sqrt(D.kv/KV0))%1;mv=true}}
  {const a=FUE.ang(S.kv),d=a-FUE.k.g.rotation.z;if(Math.abs(d)>1e-3){FUE.k.g.rotation.z=dt>0?a-d*Math.exp(-dt*22):FUE.k.g.rotation.z;mv=true}}
  if(GOL.paso(dt)){mv=true;TUB.g.rotation.x=GOL.y(11,7,.0040);TUB.g.rotation.y=GOL.y(8.3,6,.0030)}
@@ -35,15 +35,14 @@ function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)ha
 function layout(){calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.05,-.1),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
-SON.trafo('red',()=>PSO.fue(),.025);SON.capa('at',{r:'r',f:[['highpass',5200],['lowpass',9500]],g:.028,t:.2,p:()=>PSO.fue()});SON.capa('roz',{r:'r',f:[['bandpass',3100,1.3],['highpass',1200]],g:.30,t:.05,p:()=>PSO.amp()});
-// al cambiar la alta tensión, el vidrio se carga y crepita
-SON.cada(dt=>{SON.pon('red',.6+.4*Math.min(1,D.kv/4),1,.12);SON.pon('at',Math.max(0,(D.kv-1)/4),.9+.05*D.kv,.10);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03);if(D.dv>.02&&Math.random()<Math.min(.8,D.dv*3))SON.crujido(PSO.amp(),Math.min(.9,.25+D.dv));D.dv*=Math.exp(-dt/.25)});
+SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vk:1.25,f:[['highpass',1500],['lowpass',9000]],g:.36,t:.3,p:()=>PSO.amp()}); // la corredera del calibre
+SON.cada(dt=>{SON.pon('red',.6+.4*Math.min(1,D.kv/4),1,.12);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
 function setKv(v){v=cl(Math.round(v*100)/100,0,KVM);if(v===S.kv)return;S.kv=v;sig()}
 function setCal(x,y,s){x=cl(x,...CXR);y=cl(y,...CYR);s=cl(Math.round(s*100)/100,...CSR);D.r=(D.r||0)+Math.min(50,Math.abs(s-S.s)*5+Math.abs(x-S.x)*2);Object.assign(S,{x,y,s});calUb();mcSync();invalidate()}
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
-function applyState(){D.kv=S.kv;D.lz=S.lz;D.dv=0;FUE.k.g.rotation.z=FUE.ang(S.kv);SALA(D.lz);calUb();wSync();invalidate()}
+function applyState(){D.kv=S.kv;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(S.kv);SALA(D.lz);calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n('ox',-3,3)&&n('oy',-3,3)&&n('gk',.99,1.01)))return;LAB={L:+x.L,ox:+x.ox,oy:+x.oy,gk:+x.gk,sd:+x.sd||0};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d,i=initState();S={kv:f(s.kv,0,KVM,KV0),x:f(s.x,...CXR,i.x),y:f(s.y,...CYR,i.y),s:f(s.s,...CSR,i.s),lz:s.lz?1:0}}
 /* ================= vistas de partida y piezas que se manejan ================= */
@@ -76,7 +75,7 @@ const VO={w:150,h:112,cx:0,cy:11,lim:[-78,78,-66,80],z0:1,zm:14,
   if(d(s,s+12,-40-b,0)||d(s-2,s+41,-9,21)||d(s-6,s,15,33))return {cur:'ew-resize',move:(o=>p=>setCal(S.x,S.y,p[0]+o))(s-m[0])};
   if(d(-13,0,-40-b,33)||d(-13,Math.max(172,s+60),0,15))return {cur:'move',move:((a,c)=>p=>setCal(p[0]+a,p[1]+c,S.s))(S.x-m[0],S.y-m[1])};return null}};
 var MED=ventana({title:'La pantalla, de frente',cls:'pw',html:'<div class="zg"><div class="zi" role="img" aria-label="La pantalla del tubo vista de frente, con los anillos de difracción y el calibre apoyado en la ampolla"></div><div class="tiras"><figure class="nz"><figcaption>Nonio del calibre</figcaption><div class="vnz t0" role="img" aria-label="La regla y el nonio del calibre, de cerca"></div></figure></div></div>',
- open(){calUb();lado();VL.home();SON.metal(PSO.amp(),.25,1.3);SON.cristal(PSO.amp(),.22)},close(){calUb();SON.metal(V3(CAX,0,CAZ),.5);SON.madera(V3(CAX,0,CAZ),.35)},resize(){lado();VL.clamp()},
+ open(){calUb();lado();VL.home();SON.metal(PSO.amp(),.20,1.3);SON.cristal(PSO.amp(),.22,.9,.02)},close(){calUb();SON.metal(V3(CAX,0,CAZ),.5);SON.madera(V3(CAX,0,CAZ),.35)},resize(){lado();VL.clamp()},
  draw(br){const g=VL.geo();vPan(rectIn($('.pw .zi'),br),VL.cx,VL.cy,g.sx);const e=$('.pw .t0');vNon(rectIn(e,br),e)}});
 const VL=visor($('.pw .zi'),VO);zoomable($('.pw .t0'),invalidate);
 /* ================= el camino de los electrones (vista añadida) ================= */

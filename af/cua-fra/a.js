@@ -1,6 +1,6 @@
 /* ================= el sitio de cada cosa ================= */
-// Los mismos aparatos de las fotos de la ficha y del fabricante, en dos filas para poder verlos de cerca sin que ninguno tape a otro. Detrás, la estufa con el tubo y el osciloscopio; delante, el polímetro y el aparato de control, que son más bajos. [x, z, giro]
-const LAY={est:[-.170,-.250,.16],osc:[.112,-.240,-.05],m1:[-.212,.165,.10],uni:[.074,.180,-.04],rot:[0,.112]};
+// Los mismos aparatos de las fotos de la ficha y del fabricante, uno al lado de otro, para que ninguno tape a otro: la estufa con el tubo, el polímetro, el aparato de control y el osciloscopio. En el móvil de pie, donde esa fila quedaría diminuta, en dos: delante van los más bajos. [x, z, giro]
+const LAY={S:{est:[-.372,-.150,.17],m1:[-.206,-.110,.08],uni:[-.020,-.120,.0],osc:[.292,-.180,-.13],rot:[.004,.214]},T:{est:[-.170,-.250,.16],osc:[.112,-.240,-.05],m1:[-.212,.165,.10],uni:[.074,.180,-.04],rot:[0,.112]}},LY=()=>LAY[TALL?'T':'S'];
 const enM=q=>MX(q[0],0,q[1],0,q[2]);
 CLM.g=[M.gre,M.gre];CLM.h=[CU.neg,M.cgr]; // clavijas y cables verdes; coaxial gris
 /* ================= aparato de control ================= */
@@ -127,7 +127,7 @@ const UNI=controlIN(SC),EST=estufaIN(SC),OSC=osciIN(SC),M1=polim('TENSIÓN U_A_'
 const ROT=(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);rotMesa(B,0,0,0,'TENSIÓN U_A_','entre los bornes A y K','ua');B.done();return g})();
 /* ================= clavijas y cables ================= */
 // Amarillo y azul: el filamento, de F y K del aparato de control a F y K del tubo. Rojo: el ánodo, A. Coaxial negro: el colector, E. Al osciloscopio, con adaptadores de conector coaxial a hembrillas de 4 mm: verde, U_X, al canal 1; negro, la masa común; naranja, U_Y, al canal 2. Rojo y negro: el polímetro, enchufado encima de A y de K
-const CLV={},CBC={};CLM.n=[M.red,mat('#c9582a',.44,0,{id:'cna'})];
+const CLV={},CBC={S:{},T:{}},CBS={};CLM.n=[M.red,mat('#c9582a',.44,0,{id:'cna'})];
 {const P=(B,m,c,a)=>clavA(B,m,c,a),U=new Body(UNI.g),E=new Body(EST.g),O=new Body(OSC.g),G=new Body(M1.G);
  CLV.uF=P(U,UNI.sk('F'),'y',-158);CLV.uK=P(U,UNI.sk('K'),'b',-146);CLV.uA=P(U,UNI.sk('A'),'r',-112);CLV.mA=P(U,CLV.uA.m,'r',-138);CLV.mK=P(U,CLV.uK.m,'k',-122);
  CLV.uX=P(U,UNI.sk('X'),'g',-78);CLV.uN=P(U,UNI.sk('N'),'k',-64);CLV.uY=P(U,UNI.sk('Y'),'n',-48);
@@ -135,14 +135,27 @@ const CLV={},CBC={};CLM.n=[M.red,mat('#c9582a',.44,0,{id:'cna'})];
  const co=(B,m,c)=>{bncPlug(B,m);return {p:V3(0,0,BNCL-.001).applyMatrix4(m),d:V3(0,0,1).transformDirection(m),c}};CLV.uE=co(U,unX(...USK.E,.0002),'k');CLV.eE=co(E,hoX(...HSK.E,.0210),'k');
  const a1=adapBN(O,OSC.sk(0)),a2=adapBN(O,OSC.sk(1));CLV.oX=P(O,a1.r,'g',-80);CLV.oN=P(O,a1.k,'k',-90);CLV.oY=P(O,a2.r,'n',-96);
  CLV.V=P(G,M1.jack('V'),'r',-72);CLV.C=P(G,M1.jack('COM'),'k',-104);for(const b of[U,E,O,G])b.done()}
-{const l=LAY,X={U:enM(l.uni),E:enM(l.est),O:enM(l.osc),G:enM(l.m1)},K=(m,c)=>enMar(X[m],CLV[c]),H=[],B=new Body(SC),T=(n,a,z,v,o)=>{CBC[n]=cuTub(B,cuCab(a,z,v,o,H),CLM[a.c][1])};
+function cables(k){const l=LAY[k],X={U:enM(l.uni),E:enM(l.est),O:enM(l.osc),G:enM(l.m1)},K=(m,c)=>enMar(X[m],CLV[c]),H=[],B=new Body(SC),C=CBC[k],T=(n,a,z,v,o)=>{C[n]=cuTub(B,cuCab(a,z,v,o,H),CLM[a.c][1])},V=L=>L.map(q=>q.length===2?[q[0],q[1]+l.uni[1]]:[q[0],q[1],q[2]+l.uni[1]]);
+ if(k==='S'){ // las distancias al borde, desde el frente del aparato de control
+  T('N',K('U','uN'),K('O','oN'),V([[.078,.092],[.160,.114],[.244,.108],[.286,.030,.076]]));
+  T('X',K('U','uX'),K('O','oX'),V([[.056,.112],[.150,.136],[.262,.126],[.306,.030,.072]]));
+  T('Y',K('U','uY'),K('O','oY'),V([[.098,.066],[.180,.074],[.300,.056],[.402,.052],[.424,.030,.042]]));
+  T('m2',K('U','mK'),K('G','C'),V([[-.112,.078],[-.150,.094],[-.186,.084]]));
+  T('m1',K('U','mA'),K('G','V'),V([[-.046,.092],[-.110,.108],[-.158,.088]]));
+  T('K',K('U','uK'),K('E','eK'),V([[-.118,.108],[-.190,.126],[-.290,.116],[-.340,.030,.078]]));
+  T('F',K('U','uF'),K('E','eF'),V([[-.126,.120],[-.200,.142],[-.310,.134],[-.378,.030,.088]]));
+  T('A',K('U','uA'),K('E','eA'),V([[-.040,.130],[-.130,.162],[-.250,.156],[-.306,.034,.106],[-.316,.110,.072]]));
+  T('E',K('U','uE'),K('E','eE'),V([[.018,.030,.110],[-.010,.156],[-.110,.184],[-.270,.184],[-.396,.156],[-.456,.030,.090],[-.462,.140,.046],[-.414,.250,.042]]),{r:.0028,s:.030});
+ }else{
  T('N',K('U','uN'),K('O','oN'),[[.178,.240],[.204,.200],[.209,.120],[.206,.030],[.180,-.022],[.138,-.050],[.118,.030,-.098]]);
- T('X',K('U','uX'),K('O','oX'),[[.150,.262],[.196,.250],[.221,.200],[.224,.110],[.220,.010],[.194,-.040],[.158,-.066],[.136,.030,-.104]]);
- T('Y',K('U','uY'),K('O','oY'),[[.184,.224],[.196,.190],[.200,.140],[.218,.070],[.238,.000],[.248,-.050],[.252,.030,-.102]]);
- T('F',K('U','uF'),K('E','eF'),[[-.044,.190],[-.058,.120],[-.070,.010],[-.112,-.084],[-.184,-.140],[-.226,.022,-.172],[-.224,.084,-.200]]);T('K',K('U','uK'),K('E','eK'),[[-.034,.214],[-.050,.120],[-.060,.010],[-.100,-.074],[-.170,-.122],[-.206,.018,-.152],[-.198,.074,-.180]]);
- T('A',K('U','uA'),K('E','eA'),[[.050,.250],[-.010,.252],[-.036,.190],[-.044,.080],[-.046,-.020],[-.052,-.100],[-.060,.022,-.160],[-.078,.090,-.186],[-.100,.166,-.196]]);
- T('E',K('U','uE'),K('E','eE'),[[.118,.030,.262],[.100,.276],[.020,.280],[-.050,.262],[-.080,.180],[-.084,.050],[-.130,-.050],[-.216,-.098],[-.262,.026,-.128],[-.266,.120,-.150],[-.226,.236,-.152]],{r:.0028,s:.030});
- T('m1',K('U','mA'),K('G','V'),[[.040,.262],[-.030,.274],[-.100,.264],[-.150,.236]]);T('m2',K('U','mK'),K('G','C'),[[-.030,.240],[-.080,.238],[-.140,.228],[-.190,.220]]);
+  T('X',K('U','uX'),K('O','oX'),[[.150,.262],[.196,.250],[.221,.200],[.224,.110],[.220,.010],[.194,-.040],[.158,-.066],[.136,.030,-.104]]);
+  T('Y',K('U','uY'),K('O','oY'),[[.184,.224],[.196,.190],[.200,.140],[.218,.070],[.238,.000],[.248,-.050],[.252,.030,-.102]]);
+  T('F',K('U','uF'),K('E','eF'),[[-.044,.190],[-.058,.120],[-.070,.010],[-.112,-.084],[-.184,-.140],[-.226,.022,-.172],[-.224,.084,-.200]]);T('K',K('U','uK'),K('E','eK'),[[-.034,.214],[-.050,.120],[-.060,.010],[-.100,-.074],[-.170,-.122],[-.206,.018,-.152],[-.198,.074,-.180]]);
+  T('A',K('U','uA'),K('E','eA'),[[.050,.250],[-.010,.252],[-.036,.190],[-.044,.080],[-.046,-.020],[-.052,-.100],[-.060,.022,-.160],[-.078,.090,-.186],[-.100,.166,-.196]]);
+  T('E',K('U','uE'),K('E','eE'),[[.118,.030,.262],[.100,.276],[.020,.280],[-.050,.262],[-.080,.180],[-.084,.050],[-.130,-.050],[-.216,-.098],[-.262,.026,-.128],[-.266,.120,-.150],[-.226,.236,-.152]],{r:.0028,s:.030});
+  T('m1',K('U','mA'),K('G','V'),[[.040,.262],[-.030,.274],[-.100,.264],[-.150,.236]]);T('m2',K('U','mK'),K('G','C'),[[-.030,.240],[-.080,.238],[-.140,.228],[-.190,.220]]);
+ }
  // cables de red, por detrás
- for(const [m,a,b,d,v] of[[X.U,-.060,UN.Y+.034,-UN.D,[[.006,-.070],[-.040,-.170],[-.056,-.300],[-.060,-.692]]],[X.E,-.046,HO.F+.026,-HO.D+.002,[[-.205,-.480],[-.212,-.692]]]])cableRed(B,mul(m,MX(a,b,d,0,Math.PI)),v);cableRed(B,mul(X.O,OCM,MX(-.100,.030,-OC.D-.0012,0,Math.PI)),[[.030,-.664],[.026,-.694]]);
- B.done();sinTocar(B)}
+ const at=(m,a,b,d,v)=>cableRed(B,mul(m,MX(a,b,d,0,Math.PI)),v),zr=k==='S'?-.694:-.692;at(X.U,-.060,UN.Y+.034,-UN.D,k==='S'?[[-.080,-.380],[-.070,-.540],[-.074,zr]]:[[.006,-.070],[-.040,-.170],[-.056,-.300],[-.060,zr]]);at(X.E,-.046,HO.F+.026,-HO.D+.002,k==='S'?[[-.390,-.420],[-.380,-.560],[-.384,zr]]:[[-.205,-.480],[-.212,zr]]);cableRed(B,mul(X.O,OCM,MX(-.100,.030,-OC.D-.0012,0,Math.PI)),k==='S'?[[.246,-.650],[.244,-.694]]:[[.030,-.664],[.026,-.694]]);
+ B.done();sinTocar(B);B.g.visible=false;CBS[k]=B}
+for(const k of['S','T'])cables(k);

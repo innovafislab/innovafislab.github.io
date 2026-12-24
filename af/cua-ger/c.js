@@ -42,7 +42,7 @@ function setM(i){if(i===S.md)return;S.md=i;SON.selector(PSO.pol());sig()}
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba, más cuando alimenta el calefactor; el módulo chasca al calentarse y al enfriarse; y cada pulsador, interruptor o selector tiene su golpe
 const PSO={w:(g,z=0)=>V3(0,0,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE).setY(.07),mod:()=>PSO.w(MOD),pd:()=>PSO.w(PDB.g.parent),ph:()=>PSO.w(PHB.g.parent),pol:()=>PSO.w(POL.P)};
-SON.trafo('red',()=>PSO.fue(),.045);{let T=S.Tb;SON.cada(dt=>{SON.pon('red',S.on?(S.h?1:.34):0,1,.06);const v=Math.abs(S.Tb-T)/Math.max(dt,.01);T=S.Tb;if(v<6&&Math.random()<dt*Math.min(.5,v*.32))SON.crujido(PSO.mod(),.8)})}
+SON.trafo('red',()=>PSO.fue());SON.cada(()=>SON.pon('red',S.on?(S.h?1:.45):0,1,.10));
 function applyState(){electr();pant();D.A={};giros(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('Ta',15,25)&&n('N',1e13,3e13)&&n('Rc',.4,1.1)&&n('g',.9,1.1)&&n('ki',.95,1.05)&&n('km',.99,1.01)&&n('dT',-1,1)&&n('of',-1e-3,1e-3)&&n('dh',190,230)&&n('tau',150,210)))return;LAB={};for(const k of['Ta','N','Rc','g','ki','km','dT','of','dh','tau'])LAB[k]=+x[k];

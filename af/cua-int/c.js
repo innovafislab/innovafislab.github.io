@@ -31,12 +31,12 @@ function monta(k){for(let i=0;i<4;i++){PLH[i].g.visible=i===k;PLT_[i].g.visible=
 function layout(){monta(kPl());PAN.g.position.x=XE+mm(S.a);SC.updateMatrixWorld(true);wSync()}
 function wSync(){PIL[0].g.visible=!S.on;PIL[1].g.visible=!!S.on;PAN.g.position.x=XE+mm(S.a);PAN.luz((S.a-AMN)/(AMX-AMN));luzPap();if(AUGON)haces()}
 /* ================= lo que se oye ================= */
-// la fuente del láser zumba un poco; la base de hierro roza la mesa al arrastrarla; las placas de vidrio, la de aluminio y la montura de la lente suenan cada una a lo suyo al ponerlas y al dejarlas; y la llave, el interruptor de la luz y la mordaza tienen su golpe
+// la fuente del láser apenas zumba; la base de hierro roza la mesa al arrastrarla; las placas de vidrio, la de aluminio y la montura de la lente suenan cada una a lo suyo al ponerlas y al dejarlas
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),las:()=>PSO.w(LAS),por:()=>PSO.w(POR),len:()=>PSO.w(PLE),pan:()=>PSO.w(PAN.g,0,.05,0),mes:k=>V3(MES[k][0],0,MES[k][1])};
-SON.trafo('red',()=>PSO.las(),.020);SON.capa('arr',{r:'r',f:[['bandpass',480,.7],['lowpass',1900]],g:.60,t:.5,p:()=>PSO.pan()});
+SON.trafo('red',()=>PSO.las(),.010);SON.capa('arr',{r:'roz',vk:.75,f:[['highpass',260],['peaking',430,1.5,8],['peaking',950,1.5,6],['lowpass',3400]],g:.9,t:.5,p:()=>PSO.pan()});
 SON.cada(dt=>{SON.pon('red',S.on?1:0,1,.10);D.v*=Math.exp(-dt/.07);SON.pon('arr',Math.min(1,Math.pow(D.v/60,.8)),.85+.35*Math.min(1,D.v/90),.035)});
-const sPla=(k,p,t,mesa)=>{SON.roce({f:[['bandpass',k===1?3600:2900,1.1],['highpass',1100]],v:.10,a:.02,s:.03,d:.06,p,t});if(k===1)SON.golpe([[1480,.030,.07],[3350,.022,.09],[5400,.012,.06],[420,.030,.03]],mesa?.8:.55,p,t+.07);else SON.golpe([[2150,.030,.045],[3900,.022,.040],[6100,.010,.025],[610,.034,.028]],mesa?.9:.6,p,t+.07)},
- sMor=t=>SON.golpe([[690,.040,.028],[1750,.022,.016],[330,.050,.040]],1.2,PSO.por(),t),sLen=(p,t)=>{SON.roce({f:[['bandpass',1500,1.2]],v:.16,a:.01,s:.02,d:.05,p,t});SON.golpe([[520,.055,.040],[1240,.030,.022],[2600,.012,.012],[250,.050,.050]],1.2,p,t+.05)};
+const sPla=(k,p,t,mesa)=>{SON.roce({f:[['bandpass',k===1?3400:2800,.8],['highpass',900]],v:.08,a:.02,s:.03,d:.06,p,t});SON[k===1?'metal':'cristal'](p,mesa?.30:.20,k===1?1.35:1.25,t+.07);if(mesa)SON.madera(p,.28,1.5,t+.07)},
+ sMor=t=>SON.toca('boton',.40,PSO.por(),{i:1,k:.9,t}),sLen=(p,t)=>{SON.roce({f:[['bandpass',1700,.8]],v:.10,a:.01,s:.03,d:.05,p,t});SON.toca('sel',.42,p,{i:0,k:.8,t:t+.05})};
 function sCambio(a,b){sMor(0);sPla(a,PSO.por(),.05,0);sPla(a,PSO.mes(a),.20,1);sPla(b,PSO.por(),.36,0);sMor(.47);if((a===1)!==(b===1))sLen(b===1?PSO.len():V3(LEM[0],0,LEM[1]),.60)}
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
@@ -44,8 +44,8 @@ function setA(a){a=cl(a,AMN,AMX);if(a===S.a)return;D.v+=Math.min(60,Math.abs(a-S
 // pone la placa k en el portadiafragmas y deja en la mesa la que había; la lente solo hace falta con la abertura
 function setK(k){const a=kPl();if(k===a)return;if(k>1){S.p=2;S.g=k-2}else S.p=k;sCambio(a,k);if(k===0)PLH[0].g.position.z=-mm(PZ[S.i]);LUCES.a();sig()}
 const setP=p=>{if(p!==S.p)setK(p===2?2+S.g:p)};
-function setPar(i){if(i===S.i)return;S.i=i;SON.roce({f:[['bandpass',2700,1.1],['highpass',1000]],v:.10,a:.02,s:.09,d:.08,p:PSO.por()});sig()}
-function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;D.ti=0;SON.interruptor(PSO.las(),.6);SON.golpe([[3100,.014,.03],[4700,.008,.02]],1,PSO.las(),.02);sig()}
+function setPar(i){if(i===S.i)return;S.i=i;SON.roce({f:[['bandpass',2700,.8],['highpass',1000]],v:.09,a:.02,s:.09,d:.08,p:PSO.por()});sig()}
+function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;D.ti=0;SON.interruptor(PSO.las(),.55);sig()}
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
 function applyState(){D.I=S.on?1:0;D.ti=9;D.lz=S.lz;LLA.rotation.x=S.on?Math.PI/2:0;PLH[0].g.position.z=-mm(PZ[S.i]);luzSala();monta(kPl());wSync();invalidate()}
 function reinicio(){const k=kPl();S=initState();if(k!==kPl())LUCES.a();applyState();mcSync()}

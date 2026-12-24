@@ -6,7 +6,7 @@ const CUTO={A:3.17066,B:.77363,C:3.16581,D:.97226,E:.28478,O:.00787,sat:1.10,viv
  'vec3 cuI(vec3 v){v=clamp(v,0.,.985);vec3 a='+f(q.A)+'-v*'+f(q.C)+',b='+f(q.B)+'-v*'+f(q.D)+';return (sqrt(b*b+4.*a*v*'+f(q.E)+')-b)/(2.*a)+'+f(q.O)+'*step(.002,v);}\n'})();
 {const K=THREE.ShaderChunk,k='tonemapping_pars_fragment',a='vec3 CustomToneMapping( vec3 color ) { return color; }';if(!K[k].includes(a))console.warn('cua_motor: tono');K[k]=K[k].replace(a,CUTG+'vec3 CustomToneMapping(vec3 color){color=cuT(color);return mix(pow((color+.055)/1.055,vec3(2.4)),color/12.92,vec3(lessThan(color,vec3(.04045))));}');R3.toneMapping=THREE.CustomToneMapping;R3.toneMappingExposure=1}
 // los plásticos de cables, clavijas y bornes, con el color que tienen en las fotos del laboratorio
-for(const [k,h] of[['red','#a8282c'],['blu','#27508f'],['yel','#d9ae24'],['gre','#3a8550']])M[k].color.copy(lin(h));
+for(const [k,h] of[['red','#7a262c'],['blu','#30507e'],['yel','#bd8c1e'],['gre','#39694a']])M[k].color.copy(lin(h));
 // 2. Los materiales. Los corrientes (casi todo lo que se ve) llevan un sombreador escrito aquí entero, CUSH, con las mismas cuentas de luz y nada más; los que traen código propio siguen con el de three, aligerado: el grano se lee de una vez, en la cara que más mira hacia el punto; el relieve, solo de cerca; los reflejos, en una pasada
 const CUV={no:new Set(),
  cam(t,a,b,opc){const i=t.indexOf(a);if(i<0){if(!opc)CUV.no.add(a.slice(0,60));return t}return t.slice(0,i)+b+t.slice(i+a.length)},
