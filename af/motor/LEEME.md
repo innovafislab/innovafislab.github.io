@@ -25,7 +25,7 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 ## La sala (`env.js`, `eng.js`)
 
 - Mesa azul de laminado, pared de azulejo blanco a 11 cm de la mesa y luz de ventana. El panorama es propio: se calcula con `af/sala/sala.c` y `mkenv.py`.
-- La curva de tono no tiñe: lo blanco queda blanco. `SCN.mesa:{alb,col}` cambia el color de la mesa.
+- La curva de tono no tiñe: lo blanco queda blanco. Los rojos y los naranjas muy vivos se apagan un poco solos (`rojo`, en `eng.js`), porque al profesor le parecían irreales («término medio»: ni gris ni saturado). Un material que ya tenía un rojo apagado casi no cambia. `SCN.mesa:{alb,col}` cambia el color de la mesa.
 - Los bordes de la mesa son nítidos.
 
 ## Fluidez (`core.js`, `foto.js`, `som.js`)
@@ -33,7 +33,7 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - La nitidez es fija: ni se baja la resolución ni se mezclan fotogramas cuando algo se mueve. Se probó y Rubén lo vio enseguida: todo se emborrona, los números pequeños se rompen y la imagen tiembla.
 - `aligera` guarda de cada pieza cuatro versiones con menos triángulos y elige según lo grande que se ve. `crease` funde las esquinas que coinciden: cada vértice de más se ilumina y se dibuja en cada fotograma.
 - `invalidate(true)`: solo se ha movido la cámara. Entonces no se llama a `paso` ni se rehacen los recuadros. `invalidate()`: ha cambiado algo de la mesa.
-- Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno. Al pararse, todos, y al doble de tamaño.
+- Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno; al pararse, todos. Se dibujan siempre al doble de tamaño: si solo se hiciera al pararse, cambiarían de aspecto en ese momento. Una vista de medida más grande, con `sy:true`, se dibuja el doble de alta (para que la línea del agua no salga a escalones).
 - El grano y la viñeta se ponen en el último dibujo (`foto.js`), no en una capa de la página encima del lienzo: los recuadros salen sin grano y el navegador compone una capa menos. Las prácticas con su propia `AFI.vista` conservan la capa (`capaFoto`).
 - En el portátil de Rubén (Intel UHD 620, 1800 × 960 puntos), con algo en marcha: de 19 a 21 ms por fotograma con la versión de la tarde, a 12 o 13.
 
@@ -101,6 +101,10 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Una escala pegada al recipiente lleva `agua:1`, y el líquido, `esc: esa.tras`: a través del agua se ve al doble de ancho, como en la realidad; una cinta de papel, por detrás, en blanco. `probeta` y `vaso` ya lo hacen.
 - Lo que hay dentro de un hueco no refleja la ventana: `INOX([x0,x1,z0,z1])` y `pool(…,{hue:[x0,x1,z0,z1]})` para un fregadero; con un quinto número, la altura de la boca, para una bandeja. Sin eso, el fondo salía blanco mirando a contraluz.
 - Una lámina de agua sigue el contorno de su recipiente, también en las esquinas: un rectángulo en una bandeja de esquinas redondeadas asoma por fuera (`PBN` en `af/vis`).
+- La orilla del agua va suavizada en el propio programa (`al`, en `liquidMat`): donde el agua solo ocupa una parte del punto, solo tapa esa parte. Así no hay escalones tampoco mientras algo se mueve.
+- En una ventana de medida, la vista no sigue a lo que tiembla: se queda quieta mientras el agua no se aparte más de 1,5 mm (`sigue`, en `af/rot`). Si no, tiemblan la escala y los números en lugar del agua.
+- En una ventana de medida no debe colarse nada de lo que está en marcha: chorros, gotas, flechas de la capa naranja. Se ocultan al dibujarla y se devuelven después (`W`, en `af/vac/c.js`).
+- Lo que la capa naranja dibuja delante de un tablero opaco no se ve desde detrás (`nf`, en `af/dar/c.js`).
 - Mirando a plomo una superficie de agua no hay nada que refractar: en una ventana de medida desde arriba, un disco (`SUP` en `af/vac`).
 
 ## Escalas y ventanas de medida
@@ -114,7 +118,8 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 
 - `tube` y `cableAt` cierran sus dos puntas (`conTapas`); una manguera, con `hueca` (parte hueca del radio), enseña el hueco. Con `THREE.TubeGeometry` a secas, por la punta de un gancho se ve que no tiene nada dentro.
 - Un torneado que no llega al eje va con `cl:true`, para que tenga también la cara de dentro.
-- `THREE.ExtrudeGeometry` está corregida en `eng.js`: con el canto matado, la biblioteca dejaba algún triángulo del revés, una rendija que se veía en las nueces, en la polea y en el asa del osciloscopio.
+- `THREE.ExtrudeGeometry` es una propia, en `eng.js`, con las mismas opciones que la de la biblioteca. Al matar el canto encoge el contorno de verdad: el tramo que llega a medir cero desaparece y los de al lado se cortan entre sí. Ni rendijas ni lazos en las esquinas más cerradas que el canto; y si el canto no cabe (una pared más fina que él), lo hace más pequeño. `fis_geo.js` y `fai_geo.js` ya no hacen falta (no estorban).
+- El tablero con mordazas (`SCN.edge`) tiene su cara de abajo hasta detrás del mueble: mirando desde abajo ya no se ve la pared a través de la mesa.
 - `node af/t/reves.js _<práctica>…` encuentra las caras del revés mirando cada pieza desde todos los lados, y `reves1.js` pinta de magenta una vista. Si un sitio sale en una sola vista y con miles de puntos, suele ser la cámara metida en otra pieza.
 
 ## Lo que va de un sitio a otro
@@ -138,4 +143,8 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `vivo.js` y `vivo.py`, la imagen en movimiento frente a la afinada; `recuadros.js`, los recuadros a su tamaño; `tiembla.js`, qué cambia de un fotograma al siguiente; `encuadre.js`, la vista de partida en varios tamaños; `programas.js`, el arranque.
 - Para comprobar un movimiento entero con `corre.sh`, añadir de momento a `estados` un estado cada 70 ms.
 - `node af/t/fin.js <práctica…>`: lleva cada proceso hasta el final (el depósito se vacía y el chorro se acaba, el vaso se llena y rebosa, el motor se para) y comprueba que todo queda como debe. `F=1` guarda imágenes en `/tmp/fin`.
+- `node af/t/mono.js _<práctica>…` (desde `af/t`): un alumno que toca todo al azar; con `FOTOS=/tmp/mm`, guarda imágenes. `N`, cuántas acciones; `SEM`, semillas.
+- `node af/t/ventanas2.js salida <práctica…>`: las ventanas de medida con el agua corriendo y la capa naranja puesta.
+- `node af/t/barras.js <práctica…>`: barras de desplazamiento de más, en siete tamaños de ventana.
+- El primer plano de un aparato (doble clic) no puede poner la cámara dentro del recorrido de algo que gira: en `af/rot`, el del cronómetro quedaba dentro de la celda.
 - `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.

@@ -33,6 +33,8 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 ## En marcha
 
+**Motor, avisos resueltos (24 dic 2026).** Ya están en `af/motor`: las caras de las piezas recortadas en esquinas cerradas (`ExtrudeGeometry` propia; `fis_geo.js` y `fai_geo.js` dejan de hacer falta), la segunda barra de desplazamiento de la guía, las esquinas del lienzo, la cara de abajo de la mesa con mordazas y `//@@FILE` buscando también en `af/common`. Además, los rojos y naranjas muy vivos se apagan un poco solos, los recuadros se ven igual en marcha que parados y la orilla del agua no hace escalones. Las 36 prácticas de los demás bloques que usan el motor 2 se han montado con él y arrancan sin avisos; no hace falta volver a publicarlas.
+
 **Motor 2, más ligero (23 dic 2026, noche).** Un tercio menos por fotograma en el portátil del profesor, y sin motas en los vidrios finos. Todo lo que cambia está en `af/motor/LEEME.md`, «Fluidez». Las cinco prácticas de Electromagnetismo y las tres de Mecánica que ya usan el motor 2 se han montado con él: compilan sin avisos y se ven igual que antes. Si un bloque tiene módulos propios que cambiaban la luz o el sombreado para ir más deprisa, puede que ya no hagan falta: conviene medir con y sin ellos.
 
 Cada uno apunta aquí la práctica que tiene entre manos y la fecha, y la quita al publicarla.
