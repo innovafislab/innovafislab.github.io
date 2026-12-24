@@ -1,0 +1,35 @@
+// Observación con Earth: se comporta como debe (P=_met-ear.html node met-ear_beh.js)
+require('./base.js')({p:'_met-ear.html',w:1500,h:900},async T=>{const {p,ev,ok,w}=T,S=T.S,btn=t=>p.locator('.mmbtn',{hasText:t}).first(),cer=(a,b,e)=>Math.abs(a-b)<=e,V=()=>ev(()=>({...__app.V})),tx=()=>ev(()=>document.querySelector('#pinL').innerText.replace(/\s+/g,' ').trim()),
+ // dónde se ve un punto de la Tierra, y qué punto se ve en un sitio de la pantalla
+ don=(lo,la)=>ev(([lo,la])=>{__app.camara(__app.V);const q=__app.aPant(__app.dirG(lo,la)),b=document.querySelector('#v3').getBoundingClientRect();return q&&[q[0]+b.left,q[1]+b.top]},[lo,la]),que=(x,y)=>ev(([x,y])=>{__app.camara(__app.V);const b=document.querySelector('#v3').getBoundingClientRect(),q=__app.aTierra(x-b.left,y-b.top);return q&&__app.lola(q)},[x,y]);
+ let s=await S(),v0=await V(),q,a,b,r;ok('al abrir: satélite, 12:00 UTC, el globo entero',s.capa==='sat'&&s.hora===12&&v0.inc===0,s);q=await tx();ok('la lectura da la fecha, la hora y el punto',/Imagen de satélite 29 oct. 2024, 12:00 UTC 40,40° N 3,70° O/.test(q),q);
+ // el globo cabe entero
+ r=await ev(()=>{__app.camara(__app.V);const f=__app.CM.f/Math.sqrt((1+__app.V.d)**2-1);return [f,__app.CM.w,__app.CM.h,__app.CM.cx,__app.CM.cy]});ok('y se ve entero, lo más grande que cabe',r[0]*2<Math.min(r[1],r[2])&&r[0]*2>.94*Math.min(r[1],r[2]),r);
+ // tocar un punto
+ q=await don(-30,40);await p.mouse.click(...q);await w(400);s=await S();ok('tocar el globo pone la marca en ese punto',cer(s.lo,-30,.25)&&cer(s.la,40,.25),[s.lo,s.la]);q=await tx();ok('y la lectura da sus coordenadas',new RegExp(Math.abs(s.la).toFixed(2).replace('.',',')+'° N').test(q)&&/O/.test(q),q);
+ a={...s};await p.mouse.click(30,480);await w(400);s=await S();ok('tocar fuera del globo no hace nada',s.lo===a.lo&&s.la===a.la);
+ // girar arrastrando: el punto agarrado sigue al puntero
+ q=await don(0,20);a=await que(...q);await p.mouse.move(...q);await p.mouse.down();for(let i=1;i<=10;i++)await p.mouse.move(q[0]+14*i,q[1]-9*i);b=await que(q[0]+140,q[1]-90);await p.mouse.up();ok('al arrastrar, el punto agarrado sigue al puntero',cer(a[0],b[0],.2)&&cer(a[1],b[1],.2),[a,b]);s=await S();ok('y la marca sigue en su sitio de la Tierra',cer(s.lo,-30,.25));
+ // rueda: acerca hacia el puntero
+ q=await don(-3,40);a=await que(...q);v0=await V();await p.mouse.move(...q);for(let i=0;i<6;i++){await p.mouse.wheel(0,-180);await w(60)}b=await que(...q);r=await V();ok('la rueda acerca hacia donde está el puntero',r.d<v0.d*.5&&cer(a[0],b[0],.1)&&cer(a[1],b[1],.1),[v0.d,r.d,a,b]);
+ // inclinar con el botón derecho
+ await p.mouse.move(600,500);await p.mouse.down({button:'right'});await p.mouse.move(600,440);await p.mouse.move(600,330);await p.mouse.up({button:'right'});r=await V();ok('de cerca, el botón derecho inclina la vista',r.inc>.2,r);await p.locator('#vwBtn').click();await w(1100);r=await V();ok('«Vista inicial» vuelve al globo entero, sin inclinar',r.inc===0&&cer(r.lat,36,.01)&&cer(r.lon,-2,.01)&&r.d>3,r);
+ await p.mouse.move(600,500);await p.mouse.down({button:'right'});await p.mouse.move(600,440);await p.mouse.move(600,330);await p.mouse.up({button:'right'});ok('de lejos no se inclina',(await V()).inc===0);
+ // doble clic
+ v0=await V();q=await don(-5,42);await p.mouse.dblclick(...q);await w(1200);r=await V();ok('doble clic acerca a ese punto',r.d<v0.d*.5&&cer(r.lon,-5,1)&&cer(r.lat,42,1),r);await p.mouse.dblclick(560,460);await w(1200);r=await V();ok('y otro vuelve',cer(r.d,v0.d,.01)&&cer(r.lat,v0.lat,.01),[r.d,v0.d]);
+ // capas y niveles
+ await ev(()=>__app.setPunto(-30,40));await btn('Temp.').click();await p.waitForFunction(()=>__app.LISTO.superficie);await w(300);q=await tx();ok('temperatura en superficie',/Temperatura, superficie \(2 m\)/.test(q)&&/19,1 °C/.test(q),q);
+ const mas=i=>p.locator('.msl').first().locator('button').nth(i),L=[];for(let i=0;i<5;i++){await mas(1).click();await p.waitForFunction(()=>__app.LISTO.perfiles);await w(200);L.push(await tx())}ok('el deslizador recorre los cinco niveles',['1000','850','700','500','250'].every((n,i)=>L[i].includes('Temperatura, '+n+' hPa')),L.map(t=>t.slice(0,24)));ok('y da la temperatura de cada uno',['16,7','5,3','7,1','−9,3','−49,2'].every((n,i)=>L[i].includes(n+' °C')),L.map(t=>(t.match(/[−\d,]+ °C/)||[])[0]));
+ await ev(()=>{__app.setPunto(90,30);__app.setNiv(2)});await w(200);q=await tx();ok('donde el terreno llega más alto, «bajo el suelo»',/bajo el suelo/.test(q),q);await ev(()=>{__app.setPunto(-.5,39.5);__app.setNiv(0)});
+ for(const [n,t] of[['Presión',/Presión, al nivel del mar .*1017,2 hPa/],['Humedad',/Humedad relativa, superficie \(2 m\) .*90 %/],['Agua',/Agua precipitable, en toda la columna .*32,9 mm/],['Lluvia',/Lluvia, en ese momento .*0,1 mm\/h/],['Nubes',/Cielo cubierto, todas las alturas .*%/],['Viento',/Viento, superficie \(10 m\) .*7,8 m\/s .*viento del NE \(48°\)/]]){await btn(n).click();await w(350);q=await tx();ok('«'+n+'»',t.test(q),q)}
+ ok('en «Presión» no hay deslizador',await (async()=>{await btn('Presión').click();await w(100);return ev(()=>getComputedStyle(document.querySelector('.msl')).visibility)})()==='hidden');
+ // el viento
+ await btn('Temp.').click();ok('sin pedirlo, no hay viento',!/viento/.test(await tx()));await p.locator('#augBtn').click();await w(900);q=await tx();ok('el botón naranja dibuja el viento y lo lee',/viento 7,8 m\/s del NE \(48°\)/.test(q)&&await ev(()=>__app.VI.n)>400,[q,await ev(()=>__app.VI.n)]);
+ // cada trazo es más largo cuanto más viento: se compara el jet con la superficie
+ a=await ev(()=>{const f=()=>{let s=0,n=0;const d=__app.VI.d;for(let i=0;i<__app.VI.n;i++){s+=Math.hypot(d[5*i]-d[5*i+2],d[5*i+1]-d[5*i+3]);n++}return s/n};return f()});await ev(()=>__app.setNiv(5));await p.waitForFunction(()=>__app.LISTO.altura);await w(2600);b=await ev(()=>{let s=0;const d=__app.VI.d;for(let i=0;i<__app.VI.n;i++)s+=Math.hypot(d[5*i]-d[5*i+2],d[5*i+1]-d[5*i+3]);return s/__app.VI.n});ok('a 250 hPa los trazos son más largos: hay más viento',b>1.8*a,[a,b]);await p.locator('#augBtn').click();
+ // horas del satélite
+ await btn('Satélite').click();await p.waitForFunction(()=>__app.MET()===12);await mas(1).click();await p.waitForFunction(()=>__app.MET()===13);q=await tx();ok('en «Satélite», el deslizador cambia la hora',/13:00 UTC/.test(q),q);await mas(0).click();
+ // guardar imagen
+ {const [d]=await Promise.all([p.waitForEvent('download'),btn('Guardar imagen').click()]);ok('«Guardar imagen» baja un PNG con nombre que dice qué es',d.suggestedFilename()==='imagen_de_satelite_12UTC_39.50N_0.50O.png',d.suggestedFilename())}
+ // sesión y reinicio
+ await ev(()=>{__app.setCapa('hum');__app.setNiv(3);__app.setPunto(12.34,-5.67)});await p.reload({waitUntil:'load'});await w(600);s=await S();ok('al volver, sigue como se dejó',s.capa==='hum'&&s.niv===3&&s.lo===12.34&&s.la===-5.67,s);await p.locator('#rstBtn').click();await w(200);await p.locator('#dlgYes').click();await w(1000);s=await S();ok('reiniciar vuelve al principio',s.capa==='sat'&&s.niv===0&&s.lo===-3.7,s)});

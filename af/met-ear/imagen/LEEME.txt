@@ -1,0 +1,10 @@
+De dónde salen las imágenes de lib/meteo/tierra/ (dia*.webp y luces.webp)
+
+Son peticiones WMS a NASA GIBS (gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi), EPSG:4326, TIME=2024-10-29, JPEG de 1440 x 720 puntos (16 por grado) guardados en src/:
+  viirs_{n,t,s}{0..3}.jpg   VIIRS_NOAA20_CorrectedReflectance_TrueColor, bandas 67,5…22,5 N, 22,5 N…22,5 S y 22,5…67,5 S, de 90 en 90 grados desde 180 O
+  snpp_{t,s}{0..3}.jpg      VIIRS_SNPP_CorrectedReflectance_TrueColor, las dos bandas de abajo
+  eu_{n,s}.jpg              VIIRS_NOAA20, 22,5 O…22,5 E y 67,5…45 / 45…22,5 N, a 32 puntos por grado
+  ir_norte.jpg              MODIS_Terra_Brightness_Temp_Band31_Day, 60…90 N
+  bm_{nw,ne,sw,se}.jpg      VIIRS_Black_Marble (2016)
+Primero junta.py (mapa de 5760 x 2880 sin franjas de reflejo y con el casquete norte relleno) y después saca.py (archivos webp de la página).
+junta.py toma los polos de viirs-noaa20.webp, que estuvo en lib/meteo/tierra/ hasta diciembre de 2026 (está en el historial de main).

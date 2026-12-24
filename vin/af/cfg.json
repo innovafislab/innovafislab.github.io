@@ -1215,5 +1215,26 @@
    150,
    2764
   ]
+ },
+ "met-ear": {
+  "file": "_met-ear.html",
+  "h4": "Observación con Earth y perfil vertical de temperatura",
+  "name": "met-earth",
+  "lab": "meteo",
+  "view": [
+   -4,
+   36.5,
+   0.74,
+   0.95,
+   0.24
+  ],
+  "js": "__app.setHora(12);{const e=document.createElement('style');e.textContent='.mar{display:none!important}';document.head.append(e)}",
+  "wait": 3500,
+  "crop": [
+   90,
+   190,
+   2560
+  ],
+  "corner": "TL"
  }
 }
