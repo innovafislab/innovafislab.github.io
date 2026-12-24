@@ -65,7 +65,7 @@ const MT=()=>S.part?montado(cfgKey()):S.F;
 /* ================= disposición ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad. Lo alto, detrás; delante, la placa, con los cables sin usar a un lado y las piezas al otro
 // ck: cables sin usar (x y z del primero, separación entre columnas y entre filas, columnas, cuánto más corto es el lazo); pk: piezas sin usar (lo mismo); rt: rótulo de un polímetro; rc, rp, ri: los demás rótulos
-const LAY={S:{fu:[-.080,-.215,0],pla:[0,.085,0],m1:[-.190,.165,.06],m2:[.190,.165,-.06],ck:[-.3780,-.350,.044,.132,4],pk:[.0780,-.332,.0650,.0820,4],rt:.030,rc:[-.3080,-.206],rp:[.1020,-.166],ri:[0,.262]},
+const LAY={S:{fu:[-.080,-.215,0],pla:[0,.085,0],m1:[-.190,.165,.06],m2:[.190,.165,-.06],ck:[-.3780,-.350,.044,.132,4],pk:[.0780,-.332,.0650,.0820,4],rt:.030,rc:[-.2920,-.234],rp:[.1020,-.166],ri:[0,.262]},
  T:{fu:[-.070,-.250,0],pla:[0,.030,0],m1:[-.150,.110,.05],m2:[.150,.110,-.05],ck:[-.1420,.362,.0560,.100,4,-.008],pk:[-.0960,.208,.0640,.0780,4],rt:.018,rx:.014,rc:null,rp:null,ri:[-.060,.520]}};
 const ROT=()=>!!LAY[LK].rc&&!PM(); // los rótulos con lo que hay que hacer, solo donde se leen
 let LK='';const BOR={},BORL=[]; // matriz de cada borne (el eje z sale de él), su inversa y su punto

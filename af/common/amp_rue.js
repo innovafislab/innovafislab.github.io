@@ -11,4 +11,4 @@ const D={},TOQ=[];box.addEventListener('pointerup',e=>{TOQ.push({x:e.clientX,y:e
 box.addEventListener('dblclick',e=>{const [a,b]=TOQ;if(b&&Math.hypot(a.x-b.x,a.y-b.y)>b.r)e.stopImmediatePropagation()},true);
 deshaz=()=>{S=JSON.parse(TOQ[0].S);applyState();mcSync();invalidate()};
 // Todo lo que en un aparato de verdad se puede tocar, aquí también: los botones de botonG (disyuntores, teclas) ceden y suenan aunque en la práctica no cambien nada. q.fn: lo que hacen, si hacen algo; q.son: cómo suenan (1, un botón; más, más seco)
-const vivosK=(...L)=>{for(const O of L)(O.bot||[]).forEach((q,i)=>{const k=O.k+'b'+i;tag(q.B,k);q.e.userData.k=k;KEYS[k]={tap(){pulsa(q.g,q.d);SON.boton(hacia(q.g.matrixWorld,0,0,0),q.son||.6);if(q.fn)q.fn()},dbl:()=>O.vista(),des:1}})};
+const vivosK=(...L)=>{for(const O of L)(O.bot||[]).forEach((q,i)=>{const k=O.k+'b'+i;tag(q.B,k);q.e.userData.k=k;KEYS[k]={tap(){pulsa(q.g,q.d);if(q.son!==0)SON.boton(hacia(q.g.matrixWorld,0,0,0),q.son||.6);if(q.fn)q.fn()},dbl:()=>O.vista(),des:1}})};

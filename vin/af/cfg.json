@@ -141,9 +141,9 @@
   "js": "window.__frz=true;__app.irA(1);__app.LAB().g=[1,1];__app.M1.ms=__app.M2.ms=-1;__app.mide();",
   "wait": 900,
   "crop": [
-   60,
-   250,
-   2720
+   130,
+   190,
+   2500
   ]
  },
  "rot": {
