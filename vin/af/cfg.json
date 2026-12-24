@@ -63,7 +63,7 @@
   ]
  },
  "amp-cmg": {
-  "file": "_amp-cmg.html",
+  "file": "app-amp-campo-magnetico.html",
   "h4": "Campo magnético",
   "name": "amp-campo-magnetico",
   "lab": "ampliacion",
