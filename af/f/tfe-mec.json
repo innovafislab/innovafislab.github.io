@@ -29,108 +29,108 @@
  ],
  "ok": [
   [
-   "cuerpo@a29",
-   "cuerpo@a50",
+   "cuerpo@a28",
+   "cuerpo@a47",
    "eje de la manivela en el cojinete"
   ],
   [
-   "cuerpo@a50",
-   "cuerpo@a75",
+   "cuerpo@a47",
+   "cuerpo@a73",
    "vástago del cilindro enroscado en el casquillo"
   ],
   [
-   "cuerpo@a25",
-   "cuerpo@a85",
+   "cuerpo@a24",
+   "cuerpo@a83",
    "varilla curvada metida en el agujero de la base"
   ],
   [
-   "cuerpo@a34",
-   "cuerpo@a85",
+   "cuerpo@a33",
+   "cuerpo@a83",
    "varilla en su casquillo"
   ],
   [
-   "cuerpo@a57",
-   "tornC@a58",
+   "cuerpo@a54",
+   "tornC@a55",
    "tornillo del mango en el brazo"
   ],
   [
-   "cuerpo@a58",
-   "tornC@a58",
+   "cuerpo@a55",
+   "tornC@a55",
    "tornillo del mango en el brazo"
   ],
   [
-   "cuerpo@a87",
-   "cuerpo@a90",
+   "cuerpo@a85",
+   "cuerpo@a88",
    "mosquetón colgado del agujero de la varilla"
   ],
   [
-   "cuerpo@a90",
-   "dinV@a91",
+   "cuerpo@a88",
+   "dinV@a89",
    "ojo del dinamómetro colgado del mosquetón"
   ],
   [
+   "cuerpo@a93",
    "cuerpo@a95",
-   "cuerpo@a97",
    "cinta cosida a su anilla"
   ],
   [
-   "cuerpo@a97",
-   "cuerpo@a98",
+   "cuerpo@a95",
+   "cuerpo@a96",
    "la misma cinta: el trozo que cuelga y las vueltas"
   ],
   [
-   "cuerpo@a100",
-   "cuerpo@a101",
+   "cuerpo@a98",
+   "cuerpo@a99",
    "cinta cosida a su anilla"
   ],
   [
-   "cuerpo@a101",
-   "cuerpo@a106",
+   "cuerpo@a99",
+   "cuerpo@a104",
    "cordón colgado de la anilla"
   ],
   [
-   "cuerpo@a103",
-   "cuerpo@a106",
+   "cuerpo@a101",
+   "cuerpo@a104",
    "cordón apretado al cuello de la pesa"
   ],
   [
-   "cuerpo@a116",
-   "jaw@a116",
+   "cuerpo@a114",
+   "jaw@a114",
    "las dos nueces, unidas por su pieza"
   ],
   [
-   "cuerpo@a120",
-   "wingAt@a120",
+   "cuerpo@a118",
+   "wingAt@a118",
    "palomilla en su tornillo"
   ],
   [
-   "cuerpo@a120",
-   "pinzaC@a118",
+   "cuerpo@a118",
+   "pinzaC@a116",
    "pinza en su articulación"
   ],
   [
-   "cuerpo@a75",
-   "sondaPt@a122",
+   "cuerpo@a73",
+   "sondaPt@a120",
    "sonda dentro del agujero del cilindro"
   ],
   [
-   "cableAt@a134",
-   "termoMano@a127",
+   "cableAt@a132",
+   "termoMano@a125",
    "cable en su conector"
   ],
   [
-   "cableAt@a134",
-   "sondaPt@a122",
+   "cableAt@a132",
+   "sondaPt@a120",
    "cable en el mango de la sonda"
   ],
   [
-   "cuerpo@h9.*",
-   "cuerpo@h9.*",
+   "cuerpo@h1[0-9]*",
+   "cuerpo@h1[0-9]*",
    "corredera del calibre sobre su regla"
   ],
   [
-   "correa@a130",
-   "cronoA@a128",
+   "correa@a128",
+   "cronoA@a126",
    "el cordón entra en la anilla del cronómetro"
   ]
  ]
