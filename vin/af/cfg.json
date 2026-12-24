@@ -1050,14 +1050,14 @@
   "name": "fis-rueda-maxwell",
   "lab": "fisica",
   "view": [
-   -0.36,
-   0.25,
-   0.76,
-   0.015,
-   0.565,
-   0.03
+   0.24,
+   0.36,
+   0.5,
+   0.075,
+   0.515,
+   0
   ],
-  "js": "__app.soltar();for(let i=0;i<9000&&__app.D.d<.262;i++)__app.paso(.005);window.__frz=true;",
+  "js": "__app.CAL_T.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.347;i++)__app.paso(.005);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,

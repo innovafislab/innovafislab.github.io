@@ -1,6 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('pendulo',1539806946,'XqCB8myVG7fkDtKwngNrNQgX9B4k7GJKfx9c5ht0aMz6J0GJkFDESQ==');
+paredF();mesaSuave();
 /* ================= soporte: trípode azul marino, varilla de 12 mm, nuez gris y portaplacas ================= */
 // El hilo sale de las placas en (0, PY, 0) y la esfera oscila según z. El haz de la puerta va según x. RX, RZ: la varilla, a la derecha y algo por detrás, para que las dos varillas horizontales queden encima una de otra
 const PY=.9750,RS=.0125,RX=.1130,RZ=-NLZ,YRT=PY+HPL+.0560,SOP=new Body(SC);tripodeP(SOP,RX,RZ,-150*DEG);varilla(SOP,RX,RZ,.0200,YRT,.0060);

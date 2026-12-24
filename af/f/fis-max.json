@@ -34,16 +34,6 @@
  ],
  "ok": [
   [
-   "Alim",
-   "MESA",
-   "los cables que cambian de forma se comprueban con mec_cab.js"
-  ],
-  [
-   "adapta",
-   "cableAt",
-   "cable en su clavija"
-  ],
-  [
    "cuerpo@h\\d+",
    "cuerpo@h\\d+",
    "piezas del calibre: la corredera abraza la regla"
@@ -57,11 +47,6 @@
    "hiloL",
    "(tensorM|lazoM)",
    "el hilo llega a su nudo"
-  ],
-  [
-   "cuerpo@a24",
-   "(emboloP|disparador)",
-   "cable de disparo dentro de sus conteras"
   ],
   [
    "puertaF",
@@ -80,51 +65,37 @@
    -0.2,
    0.3,
    1.2,
-   -0.05,
+   0.05,
    0.5,
    0
   ],
   [
    "barra",
-   -0.5,
+   -0.4,
    0.25,
    0.4,
-   -0.09,
+   0.05,
    0.98,
-   0.03
-  ],
-  [
-   "sujetador",
-   0.3,
-   0.3,
-   0.4,
-   0.0,
-   0.86,
-   -0.04
+   -0.03
   ],
   [
    "puerta",
-   -0.3,
-   0.4,
-   0.5,
-   -0.06,
-   0.48,
-   0.1
+   0.3,
+   0.45,
+   0.45,
+   0.1,
+   0.46,
+   0.02
   ],
   [
    "base",
    -0.2,
    0.6,
    0.6,
-   -0.04,
    0.03,
-   0.0
+   0.03,
+   -0.08
   ]
  ],
- "sujeto": [
-  [
-   "Alim",
-   "el conector cuelga de sus dos hilos"
-  ]
- ]
+ "sujeto": []
 }
