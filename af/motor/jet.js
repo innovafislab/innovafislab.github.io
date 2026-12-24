@@ -1,12 +1,13 @@
 
 /* ================= chorros de agua ================= */
+// Junto a la boca se mira más cerca, para que en el agua no salga pintado el tubo del que sale
 // Vena líquida: sale de uP0 con velocidad uV0, radio uR, y cae; se afina al ganar velocidad y, lejos de la boca, se ondula. uLt: tiempo de vuelo (s); uTt: reloj; uOnd: cuánto se ondula
 const JETV='attribute float aS,aF;uniform vec3 uP0,uV0;uniform float uR,uLt,uTt,uOnd;'+(CORTO?'centroid ':'')+'varying vec3 vW,vN;void main(){float t=aS*uLt;vec3 g=vec3(0.,-9.8,0.),p=uP0+uV0*t+.5*g*t*t,v=uV0+g*t,T=normalize(v+vec3(1e-6,0.,0.));float q=length(v),q0=max(length(uV0),.02),s=length(p-uP0);vec3 A=normalize(cross(T,vec3(.12,.05,1.))),B=cross(T,A);'+
  'float r=uR*sqrt(clamp(q0/max(q,.02),.05,1.)),w=uOnd*smoothstep(.02,.22,s);r*=1.+w*(.30*sin(s*330.-uTt*330.*q)+.16*sin(s*171.-uTt*171.*q+1.7));vec3 c=(A*sin(s*42.-uTt*42.*q)+B*cos(s*31.-uTt*31.*q))*w*.0011;vN=A*cos(aF)+B*sin(aF);vec4 W=vec4(p+c+vN*r,1.);vW=W.xyz;gl_Position=projectionMatrix*viewMatrix*W;}';
 function jet(par,o={}){const n=o.n||90,k=14,S=[],F=[],I=[];for(let i=0;i<=n;i++)for(let j=0;j<k;j++){S.push(i/n);F.push(j/k*2*Math.PI)}for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=i*k+j,b=i*k+(j+1)%k;I.push(a,b,a+k,b,b+k,a+k)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(S.length*3),3));g.setAttribute('aS',new THREE.Float32BufferAttribute(S,1));g.setAttribute('aF',new THREE.Float32BufferAttribute(F,1));g.setIndex(I);
  const u={uP0:{value:V3()},uV0:{value:V3()},uR:{value:o.r||.003},uLt:{value:.1},uTt:{value:0},uOnd:{value:o.ond??1},uTi:{value:new THREE.Color(o.col||'#dff0f6')}};
- const m=wetMat({side:THREE.DoubleSide,depthWrite:true,vertexShader:JETV,uniforms:u,fragmentShader:WETG+PINTA('varying vec3 vW,vN;uniform vec3 uTi;','vec3 rw=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=-dot(N,rw);if(c<0.){N=-N;c=-c;}vec3 d=refract(rw,N,.7502);float F=fres(c,.03);vec3 b=bgAt(vW,normalize(mix(rw,d,.9)),.10)*mix(vec3(1.),dec(uTi),.35+.65*c);b*=mix(.62,1.,smoothstep(0.,.45,c));vec3 r=tm(skyE(reflect(rw,N))*F*1.5);return vec4(enc(b*(1.-F)+r),1.);')});
+ const m=wetMat({side:THREE.DoubleSide,depthWrite:true,vertexShader:JETV,uniforms:u,fragmentShader:WETG+PINTA('varying vec3 vW,vN;uniform vec3 uTi,uP0;','vec3 rw=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=-dot(N,rw);if(c<0.){N=-N;c=-c;}vec3 d=refract(rw,N,.7502);float F=fres(c,.03);vec3 b=bgAt(vW,normalize(mix(rw,d,.9)),min(.10,.7*distance(vW,uP0)))*mix(vec3(1.),dec(uTi),.35+.65*c);b*=mix(.62,1.,smoothstep(0.,.45,c));vec3 r=tm(skyE(reflect(rw,N))*F*1.5);return vec4(enc(b*(1.-F)+r),1.);')});
  const q=wetMesh(par,g,m,o.ord??2);q.frustumCulled=false;q.userData.noFit=true;q.u=u;return q}
 /* ================= gotas ================= */
 // Gotas que caen de una boca: o.r, radio de la gota. set(caudal en mL/s, volumen de gota, desnivel, dt): actualiza la gota que cuelga y las que caen

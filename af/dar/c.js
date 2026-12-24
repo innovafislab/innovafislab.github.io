@@ -28,7 +28,7 @@ function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);LIQ.u.uHl.
  // el vaso lleno rebosa por el pico
  D.re=inV&&S.V>=VMX-1e-6&&Q>.4?Q:0;{const z=D.z,h=VAP.p.y-FRG.y;VAP.p.z=z;VAP.set(D.re,[-.16,-.10,0],h,dt,t);if(VAP.q>0&&inV)FRG.P.u.uIm.value.set(VAP.x,z,VAP.jet?.45:.2*Math.max(0,1-VAP.A.f*2.2));else FRG.P.u.uIm.value.set(XC,0,inV?.0:.45*k+.15)}
  JI.visible=D.gr>.3;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YA+S.y)),v=.25+.4*D.gr/QMX;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v,0);u.uLt.value=(-v+Math.sqrt(v*v+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*Math.min(1,.45+D.gr/60)}
- if(AUGON)augStep()}
+ if(AUGON)augStep(dt)}
 const sig=()=>{mcSync();invalidate()};
 // el grifo se regula solo: se abre o se cierra hasta que el nivel llega a la altura elegida, y entonces lo mantiene
 function setH(v){v=cl(Math.round(v*1000)/1000,HMN,HMX);if(v===S.h)return;S.h=v;sig()}
@@ -78,7 +78,8 @@ function medir(k){S.md=k;cpt();calUb();if(k==='D')V.home();else VL.home();sig()}
 const AG=new THREE.Group();AG.visible=false;SC.add(AG);const nf=q=>{q.userData.noFit=true;q.frustumCulled=false;const o=q.material.opacity;q.onBeforeRender=(r,s,c)=>{q.material.opacity=c.position.z>-.006?o:0};return q},LN=(c,r,p)=>nf(wetMesh(AG,new THREE.CylinderGeometry(1,1,1,10,1).rotateZ(Math.PI/2),new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true,opacity:p}),9)),
  LP=LN('#f0781c',1,.95),LE=LN('#1f6fd0',1,.95),L0=LN('#1f6fd0',1,.40),DOT=[],put=(q,a,b,r)=>{const d=b.clone().sub(a),l=d.length();q.position.copy(a).addScaledVector(d,.5);q.quaternion.setFromUnitVectors(V3(1,0,0),d.divideScalar(l));q.scale.set(l,r,r)};
 {const sp=new THREE.SphereGeometry(.0016,10,8),m=new THREE.MeshBasicMaterial({color:lin('#ffffff'),toneMapped:false,depthTest:false,transparent:true,opacity:.9});for(let i=0;i<16;i++){const q=nf(wetMesh(AG,sp,m,8));DOT.push(q)}}
-function augStep(){const k=D.u*D.u/(2*G),D1=LAB.D/1000,h0=HS+KE*k+fric(D.u*D1/NU)*LTT()*k/D1,h9=HS+KE*k+fric(D.u*D1/NU)*(XE-X6+LC)*k/D1,z=.0045,p=(x,y)=>V3(x,YA+Math.max(0,y),z);put(LP,p(X0,h0),p(X6,h9),.0009);put(LE,p(X0,h0+k),p(X6,h9+k),.0009);put(L0,p(TX,S.y),p(XE,S.y),.0005);D.ph=((D.ph||0)+D.u*.12*.016)%(1/16*(XE-X0));DOT.forEach((q,i)=>q.position.set(X0+i/16*(XE-X0)+D.ph,YA,0))}
+const XD=TX+RO+.017; // los puntos, a partir del racor, que es opaco
+function augStep(dt=0){const k=D.u*D.u/(2*G),D1=LAB.D/1000,h0=HS+KE*k+fric(D.u*D1/NU)*LTT()*k/D1,h9=HS+KE*k+fric(D.u*D1/NU)*(XE-X6+LC)*k/D1,z=.0045,p=(x,y)=>V3(x,YA+Math.max(0,y),z);put(LP,p(X0,h0),p(X6,h9),.0009);put(LE,p(X0,h0+k),p(X6,h9+k),.0009);put(L0,p(TX,S.y),p(XE,S.y),.0005);D.ph=((D.ph||0)+D.u*.12*dt)%(1/16*(XE-XD));DOT.forEach((q,i)=>q.position.set(XD+i/16*(XE-XD)+D.ph,YA,0))}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

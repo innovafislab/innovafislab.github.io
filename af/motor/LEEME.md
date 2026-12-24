@@ -101,6 +101,8 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Una escala pegada al recipiente lleva `agua:1`, y el líquido, `esc: esa.tras`: a través del agua se ve al doble de ancho, como en la realidad; una cinta de papel, por detrás, en blanco. `probeta` y `vaso` ya lo hacen.
 - Lo que hay dentro de un hueco no refleja la ventana: `INOX([x0,x1,z0,z1])` y `pool(…,{hue:[x0,x1,z0,z1]})` para un fregadero; con un quinto número, la altura de la boca, para una bandeja. Sin eso, el fondo salía blanco mirando a contraluz.
 - Una lámina de agua sigue el contorno de su recipiente, también en las esquinas: un rectángulo en una bandeja de esquinas redondeadas asoma por fuera (`PBN` en `af/vis`).
+- El líquido guarda su profundidad un milímetro más atrás que la cara de dentro del recipiente, que está en el mismo sitio. Si no, unas caras del vidrio la tapaban y otras no, y el agua salía con rayas verticales.
+- Un chorro mira más cerca cuanto más cerca está de su boca: si no, el tubo del que sale aparecía pintado en el agua.
 - La orilla del agua va suavizada en el propio programa (`al`, en `liquidMat`): donde el agua solo ocupa una parte del punto, solo tapa esa parte. Así no hay escalones tampoco mientras algo se mueve.
 - En una ventana de medida, la vista no sigue a lo que tiembla: se queda quieta mientras el agua no se aparte más de 1,5 mm (`sigue`, en `af/rot`). Si no, tiemblan la escala y los números en lugar del agua.
 - En una ventana de medida no debe colarse nada de lo que está en marcha: chorros, gotas, flechas de la capa naranja. Se ocultan al dibujarla y se devuelven después (`W`, en `af/vac/c.js`).
@@ -145,6 +147,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `node af/t/fin.js <práctica…>`: lleva cada proceso hasta el final (el depósito se vacía y el chorro se acaba, el vaso se llena y rebosa, el motor se para) y comprueba que todo queda como debe. `F=1` guarda imágenes en `/tmp/fin`.
 - `node af/t/mono.js _<práctica>…` (desde `af/t`): un alumno que toca todo al azar; con `FOTOS=/tmp/mm`, guarda imágenes. `N`, cuántas acciones; `SEM`, semillas.
 - `node af/t/ventanas2.js salida <práctica…>`: las ventanas de medida con el agua corriendo y la capa naranja puesta.
+- `SEM=3 N=9 node af/t/azar.js /tmp/az <práctica…>` y `python3 af/t/azar.py /tmp/az <práctica…>`: piezas al azar, de cerca y desde cualquier lado, con la práctica en estados al azar.
 - `node af/t/barras.js <práctica…>`: barras de desplazamiento de más, en siete tamaños de ventana.
 - El primer plano de un aparato (doble clic) no puede poner la cámara dentro del recorrido de algo que gira: en `af/rot`, el del cronómetro quedaba dentro de la celda.
 - `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.
