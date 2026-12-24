@@ -16,6 +16,34 @@
    100
   ]
  ],
- "ok": [],
- "sujeto": []
+ "ok": [
+  [
+   "mordN",
+   "portaN",
+   "la varilla del portaplacas, metida en la ranura de la mordaza"
+  ],
+  [
+   "cableAt",
+   "clavR",
+   "cable metido en su clavija"
+  ],
+  [
+   "cableRed",
+   "geneN",
+   "toma en la espalda del generador"
+  ],
+  [
+   "cuerpo@a2[0-9]",
+   "cuerpo@a3[0-9]",
+   "la cuerda acaba en el nudo del lazo"
+  ],
+  [
+   "cuerda@",
+   "vibraN",
+   "la cuerda pasa por el agujero del vástago"
+  ]
+ ],
+ "sujeto": [],
+ "vertical": 1,
+ "vistas": []
 }

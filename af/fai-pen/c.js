@@ -39,7 +39,7 @@ const VW={S:[-.66,.35],T:[-.60,.30],P:[-.62,.30]};
 function layout(){const t=TALL;coloca(t);box.classList.toggle('alto',t);PUE._y=null;wSync()}
 const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},
  // la esfera se aparta arrastrándola por el plano en el que oscila; con un toque se suelta
- bol:{tap:soltar,grab(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}},dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
+ bol:{des:1,tap:soltar,grab(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}},dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
  sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(.021,12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
@@ -52,8 +52,8 @@ DESK.more=()=>{const o=[];for(const l of[LMIN,LMAX]){const y=PY-l,a=Math.asin(Ma
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q};
 /* ================= el haz de la puerta ================= */
 // En el laboratorio no se ve. En el recuadro se dibuja siempre; en el montaje, con el botón naranja. Cuando la esfera lo corta, no llega al otro brazo
-const HAZ=new THREE.Group();HAZ.visible=false;HAZ.userData.noFit=true;PUE.add(HAZ);const HZ=(()=>{const g=new THREE.CylinderGeometry(1,1,1,10,1,true).translate(0,.5,0).rotateZ(-Math.PI/2),k=(c,o,n)=>capa(HAZ,g,new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:true,opacity:o,depthWrite:false}),n),a=k('#ff3a24',.95,10),b=k('#ff5a3c',.22,9);for(const q of[a,b])q.position.x=-.0338;return [a,b]})();
-function haz(){const z=largo()*Math.sin(D.th),y=largo()*(1-Math.cos(D.th)),r=RS*RS-z*z-y*y,x=r>0?.0338-Math.sqrt(r):.0676;HZ[0].scale.set(x,.00042,.00042);HZ[1].scale.set(x,.0013,.0013)}
+const HAZ=new THREE.Group();HAZ.visible=false;HAZ.userData.noFit=true;PUE.add(HAZ);const HZ=(()=>{const g=new THREE.CylinderGeometry(1,1,1,10,1,true).translate(0,.5,0).rotateZ(-Math.PI/2),k=(c,o,n)=>capa(HAZ,g,new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:true,opacity:o,depthWrite:false}),n),a=k('#ff3a24',.95,10),b=k('#ff5a3c',.22,9);for(const q of[a,b])q.position.x=-.0350;return [a,b]})();
+function haz(){const z=largo()*Math.sin(D.th),y=largo()*(1-Math.cos(D.th)),r=RS*RS-z*z-y*y,x=r>0?.0350-Math.sqrt(r):.0700;HZ[0].scale.set(x,.00042,.00042);HZ[1].scale.set(x,.0013,.0013)}
 
 /* ================= la puerta de cerca, su contador y su memoria, a la izquierda ================= */
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};

@@ -15,16 +15,18 @@ const HSR=.00026,HSV=.0050+HSR,HSP=.00056,HSN=24,SOB=(()=>{const n=HSN*20,p=[],q
  // solo se dibuja el hilo que sobra: vuelta y media, más lo recogido
  return {B,pon(s){const k=Math.round(N/6*Math.min(1,(T-(HSN-1.5)*v+s)/T))*6;for(const q of L){q[0]=0;q[1]=k}}}})();
 /* ================= la esfera y su hilo ================= */
+// lo que la esfera refleja de la puerta: los dos brazos y el travesaño, con las medidas de esta
+{const o=MF.bol.userData.o;for(const [a,b] of[['vec3(-.0595,-.0415,0.),vec3(.0255,.0535,.0125)','vec3(-.0575,-.0410,0.),vec3(.0225,.0525,.0125)'],['vec3(.0595,-.0415,0.),vec3(.0255,.0535,.0125)','vec3(.0575,-.0410,0.),vec3(.0225,.0525,.0125)'],['vec3(0.,-.0770,0.),vec3(.0340,.0180,.0125)','vec3(0.,-.0765,0.),vec3(.0350,.0170,.0125)']])o.after=o.after.replace(a,b)}
 const PEN=new THREE.Group();PEN.position.set(0,PY,0);SC.add(PEN);const BOL=new THREE.Group();PEN.add(BOL);const BB=new Body(BOL);bolaP(BB);BB.done();
 const HIM=hiloM({c:'#4a4c4e',ro:.6,r:.00026}),HI=hiloL(PEN,HIM,.00026);
 /* ================= la puerta fotoeléctrica, su varilla y su nuez ================= */
 // Se corre por la varilla del soporte con la esfera. LED: lo que marca su contador; el conmutador está en la cuarta posición, la de la oscilación completa
-const PUE=new THREE.Group();SC.add(PUE);const LED=ledDisp(),PB=new Body(PUE);puertaF(PB,LED,{k:'pue',per:true,modo:3});clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);
-const YV=-.0770;PB.add(lathe([[0,.0838],[.0050,.0838],[.0050,.1840],[0,.1840]],.0009,30,{cell:.03}),MP.cro,MX(0,YV,0,0,0,-Math.PI/2)).add(ring(.0051,.0072,.0849,.0855,.0002,34),M.blk2,MX(0,YV,0,0,0,-Math.PI/2));
+const PUE=new THREE.Group();SC.add(PUE);const LED=ledDispN(),PB=new Body(PUE);puertaN(PB,LED,{k:'pue',modo:3});clavR(PB,pnClav(PNS.mas),MQ.frb);clavR(PB,pnClav(PNS.men),M.pla);
+const YV=-.0770;PB.add(lathe([[0,.0788],[.0050,.0788],[.0050,.1840],[0,.1840]],.0009,30,{cell:.03}),MP.cro,MX(0,YV,0,0,0,-Math.PI/2)).add(ring(.0051,.0072,.0799,.0805,.0002,34),M.blk2,MX(0,YV,0,0,0,-Math.PI/2));
 nuezP(PB,MX(RX,YV-NZB,RZ,0,-Math.PI/2),MQ.nav,{a:.9,b:.55});PB.done();
 /* ================= la alimentación: los dos hilos, el conector y el cable hasta el adaptador ================= */
 // Dos sitios para el adaptador: a la izquierda, y, en el móvil en vertical, a la derecha, por detrás del trípode. Solo se ve uno
-const ALI=new Alim(270),ADPS=[[MX(-.300,0,-.318,0,1.34),-1],[MX(.466,0,-.326,0,-1.22),1]].map(([m,s])=>{const B=new Body(SC),A=adapta(B,m),a=A.ac,d=A.acd,z=SCN.tbl.z0;B.g.userData.noFit=true;cableAt(B,[a,d,[d[0]+s*.034,.0031,d[2]-.004],[d[0]+s*.062,.0031,d[2]-.026],[d[0]+s*.070,.0031,z+.030],[d[0]+s*.068,.0010,z-.0020],[d[0]+s*.067,-.0150,z-.0125],[d[0]+s*.067,-.0700,z-.0140],[d[0]+s*.067,-.3000,z-.0145]],ME_N,.0029);B.done();return {B,A,s}});
+const ALI=new AlimN(270),ADPS=[[MX(-.300,0,-.318,0,1.34),-1],[MX(.466,0,-.326,0,-1.22),1]].map(([m,s])=>{const B=new Body(SC),A=adapta(B,m),a=A.ac,d=A.acd,z=SCN.tbl.z0;B.g.userData.noFit=true;cableAt(B,[a,d,[d[0]+s*.034,.0031,d[2]-.004],[d[0]+s*.062,.0031,d[2]-.026],[d[0]+s*.070,.0031,z+.030],[d[0]+s*.068,.0010,z-.0020],[d[0]+s*.067,-.0150,z-.0125],[d[0]+s*.067,-.0700,z-.0140],[d[0]+s*.067,-.3000,z-.0145]],ME_N,.0029);B.done();return {B,A,s}});
 let ADA_=ADPS[0];function coloca(t){ADA_=ADPS[t?1:0];ADPS.forEach(o=>{const v=o===ADA_;o.B.g.visible=v;o.B.g.position.y=v?0:-9;o.B.g.updateMatrixWorld(true)})}coloca(TALL);
 // El cable siempre mide lo mismo: lo que sobra está recogido en la mesa, en dos vueltas; al subir la puerta se estrechan. Sale por dentro y pasa por encima de ellas hacia el adaptador
 let RUTA=null;ALI.c.pon=()=>CabV.prototype.pon.call(ALI.c,RUTA,{recto:true});
@@ -44,7 +46,7 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
  const w=sst(.045,.150,y0),a=reparte(lo,40),b=reparte(hi,40),p=a.map((q,i)=>q.map((v,j)=>v+(b[i][j]-v)*w));
  for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],RCA+.0044*sst(F-.75,F,a),q[1]])}
  const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
-function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
+function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.0825,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,...ALI.todo.map(o=>o.isObject3D?o:o.g));

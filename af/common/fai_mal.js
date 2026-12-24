@@ -1,0 +1,21 @@
+/* ================= mallas en milímetros, para cajas de fundición y de chapa con agujeros ================= */
+// Lo que usan fai_pue.js y fai_vib.js; va delante de ellos en mods
+// Triángulos sueltos en milímetros; al final, crease une los vértices y suaviza las caras que forman menos de 42°
+const triN=()=>{const P=[],T={P,t(...v){for(const p of v)P.push(p[0]/1000,p[1]/1000,p[2]/1000);return T},
+ // entre dos contornos con los mismos puntos; mirando hacia fuera si A es el de abajo y los dos giran a izquierdas
+ banda(A,B){A.forEach((p,i)=>{const j=(i+1)%A.length;T.t(p,A[j],B[i]).t(A[j],B[j],B[i])});return T},
+ geo:(an=42)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));return crease(g,an)}};return T};
+// rectángulo de esquinas redondas centrado en el origen (un círculo, si r es la mitad del lado), agrandado e; m, n: en cuántos trozos se parte cada lado
+const recN=(w,h,r,m=1,n=1,k=6)=>e=>{const o=[],X=w/2+e,Y=h/2+e,R=r+e,C=[[1,-1,-90],[1,1,0],[-1,1,90],[-1,-1,180]],A=C.map(([a,b,g])=>Array.from({length:k+1},(_,i)=>{const t=(g+i/k*90)*DEG;return [a*(X-R)+R*Math.cos(t),b*(Y-R)+R*Math.sin(t)]}));A.forEach((q,i)=>{o.push(...q);const a=q[k],b=A[(i+1)%4][0],s=i%2?m:n;if(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-6)o.pop();else for(let j=1;j<s;j++)o.push([a[0]+(b[0]-a[0])*j/s,a[1]+(b[1]-a[1])*j/s])});return o};
+// Cara plana con agujeros, en triángulos parecidos entre sí (Delaunay, con puntos repartidos por dentro): la luz calculada en los vértices no hace estrías alrededor de cada agujero
+const caraN=(T,C,H,z,s,L=10)=>{const D=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),den=(p,Q)=>{let r=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>p[1])!==(Q[j][1]>p[1])&&p[0]<(Q[j][0]-Q[i][0])*(p[1]-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])r=!r;return r},bien=p=>den(p,C)&&!H.some(h=>den(p,h)),V=[...C,...H.flat()],n0=V.length;
+ let u=7;const az=()=>((u=(u*16807)%2147483647)/2147483647-.5)*.12*L,x0=Math.min(...C.map(p=>p[0])),x1=Math.max(...C.map(p=>p[0])),y0=Math.min(...C.map(p=>p[1])),y1=Math.max(...C.map(p=>p[1]));for(let y=y0+L*.6;y<y1;y+=L)for(let x=x0+L*.6;x<x1;x+=L){const p=[x+az(),y+az()];if(bien(p)&&V.slice(0,n0).every(q=>D(p,q)>L*.52))V.push(p)}
+ // un punto cada vez: los triángulos cuyo círculo lo contiene dejan un hueco, que se rellena desde él
+ const G=1e4,W=[...V,[-3*G,-G],[3*G,-G],[0,4*G]],n=V.length,cc=(a,b,c)=>{const [A,B,E]=[a,b,c].map(i=>W[i]),d=2*(A[0]*(B[1]-E[1])+B[0]*(E[1]-A[1])+E[0]*(A[1]-B[1]))||1e-12,q=p=>p[0]*p[0]+p[1]*p[1],x=(q(A)*(B[1]-E[1])+q(B)*(E[1]-A[1])+q(E)*(A[1]-B[1]))/d,y=(q(A)*(E[0]-B[0])+q(B)*(A[0]-E[0])+q(E)*(B[0]-A[0]))/d;return {v:[a,b,c],x,y,r:(A[0]-x)**2+(A[1]-y)**2}};
+ let F=[cc(n,n+1,n+2)];for(let i=0;i<n;i++){const p=W[i],E=new Map(),R=[];for(const f of F)if((p[0]-f.x)**2+(p[1]-f.y)**2<f.r*(1-1e-12)-1e-10)for(let k=0;k<3;k++){const a=f.v[k],b=f.v[(k+1)%3],q=b+','+a;if(E.has(q))E.delete(q);else E.set(a+','+b,[a,b])}else R.push(f);for(const [a,b] of E.values())R.push(cc(a,b,i));F=R}
+ let S=0;for(const f of F){if(f.v.some(i=>i>=n))continue;const [a,b,c]=f.v.map(i=>W[i]),k=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(k)<1e-6||!bien([(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3]))continue;S+=Math.abs(k)/2;const v=[a,b,c].map(p=>[p[0],p[1],z]);k*s>0?T.t(...v):T.t(v[0],v[2],v[1])}return S};
+// pozo: paredes de un agujero, del borde hacia dentro. q: su contorno; N: [cuánto se abre, profundidad]; f: con fondo
+const pozoN=(q,N,f)=>{const T=triN(),L=N.map(([e,z])=>q(e).map(p=>[p[0],p[1],z]));for(let i=1;i<L.length;i++)T.banda(L[i-1],L[i]);if(f){const l=L[L.length-1],z=N[N.length-1][1];l.forEach((p,i)=>T.t(p,l[(i+1)%l.length],[0,0,z]))}return T.geo(40)};
+// contorno C, que gira a izquierdas, encogido e: cada punto se mueve por la bisectriz de sus dos lados. trozosN: parte los lados de más de L
+const contN=(C,e)=>C.map((p,i)=>{const n=C.length,a=C[(i+n-1)%n],b=C[(i+1)%n],u=(x,y)=>{const l=Math.hypot(x,y)||1;return [x/l,y/l]},A=u(p[0]-a[0],p[1]-a[1]),B=u(b[0]-p[0],b[1]-p[1]),k=1+A[0]*B[0]+A[1]*B[1];return [p[0]-e*(A[1]+B[1])/k,p[1]+e*(A[0]+B[0])/k]}),
+ trozosN=(C,L)=>C.flatMap((p,i)=>{const q=C[(i+1)%C.length],n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/L));return Array.from({length:n},(_,j)=>[p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])});

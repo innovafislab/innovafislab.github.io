@@ -20,10 +20,10 @@ function acero(){D.con=false;D.ct=0;sig()}
 /* ----- las pesas de ranura: se ponen y se quitan de una en una, siempre la de más arriba ----- */
 const TPE=.62;
 function mueve(){if(D.mo||D.e||D.x[0]||D.x[1])return;const q=PUE(),k=D.pi.findIndex(i=>!q.includes(i));if(k>=0){const j=D.pi[D.pi.length-1];D.mo={j,s:-1,t:0};D.pi.pop();return}const j=q.find(i=>!D.pi.includes(i));if(j!==undefined)D.mo={j,s:1,t:0}}
-function pesas(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(D.mo.j);D.mo=null}}mueve();const m=mPi(),d=m-D.Me;if(Math.abs(d)<2e-7&&!D.pMe){D.Me=m;return !!D.mo}
+function pesasT(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(D.mo.j);D.mo=null}}mueve();const m=mPi(),d=m-D.Me;if(Math.abs(d)<2e-7&&!D.pMe){D.Me=m;return !!D.mo}
  // al cargar o descargar, la uve cede y se asienta sin apenas rebote
  const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){D.pMe+=h*(900*(m-D.Me)-42*D.pMe);D.Me+=h*D.pMe}if(Math.abs(m-D.Me)<2e-7&&Math.abs(D.pMe)<2e-6){D.Me=m;D.pMe=0}return true}
-function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesas(dt),re=false;if(!D.pa){
+function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesasT(dt),re=false;if(!D.pa){
  if(D.con){D.ct=Math.min(5999.99,D.ct+dt);re=true}
  if(D.e===2){D.T+=dt;const u=Math.min(1,D.T/D.Tr),s=ease(u);D.x=[0,1].map(i=>D.x0[i]+(D.to[i]-D.x0[i])*s);mv=true;if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else D.e=0;mcSync()}}
  else if(D.e===1){D.t+=dt;D.x=xde(S.m,S.M,D.t);mv=true}
@@ -56,7 +56,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.09,.35],T:[-.05,.35],P:[-.09,.33]};
 function layout(){CRG.position.set(.168,0,.166);CRG.rotation.y=-.30;PES[1].s.set(-.018,.0001,.158);PES[1].sa=1.1;PES[2].s.set(.020,.0001,.166);PES[2].sa=-.5;PES[0].s.set(-.05,.0001,.16);RNU[0].position.x=-.058;RNU[1].position.x=.052;for(const q of RNU)q.position.z=.084;if(D.Me)wSync()}
-const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.26,.05,1.0]}};
+const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.26,.05,1.0]}};
 for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,YS-.660,0),.36,-.10,.30]};KEYS[n]={dbl:()=>[V3(NU[i].g.position.x,NU[i].g.position.y,0),.26,-.10,.12]};tag(ORO[i].B,k);tag(NU[i].B,n);tag(HA[i].B,n);tag(HB[i].B,n);tag(HV[i].B,n)}
 // cada base lleva su varilla y su nuez: arriba, la nuez; abajo, la base
 for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}

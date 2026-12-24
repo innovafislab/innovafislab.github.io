@@ -964,14 +964,14 @@
   "h4": "Modos normales de una cuerda tensa",
   "name": "fai-modos-cuerda",
   "view": [
-   -0.34,
    0.3,
-   0.95,
-   -0.025,
-   0.088,
+   0.21,
+   0.965,
+   0.012,
+   0.003,
    0.03
   ],
-  "js": "__app.setA(80);__app.setF(__app.arm(4));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
+  "js": "__app.setA(85);__app.setF(__app.arm(3));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
   "crop": [
    30,
