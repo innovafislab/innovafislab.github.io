@@ -5,7 +5,7 @@ const TX=-.270,RI=.070,RO=.074,YJ=.124,YF=YJ+.030,YO=YF+.022,YT=YO+.448,TL=.420,
 const DEP=new Body(SC);labJack(DEP,TX,0,YJ,.170,-.0);DEP.add(lathe([[0,.0003],[.086,.0003],[.088,.0020],[.088,.0150],[.0855,.0175],[.0800,.0175],[.0800,.0300],[.0748,.0300],[.0694,.0300],[.0400,.0300],[0,.0300]],.0010,80),M.wht,MX(TX,YJ,0));DEP.done();
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,YF+.0001,YT);
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:43,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:4});LG.add(ESC);
-const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.12,sc:[.49,.615,.665,.40],esc:ESC.tras,dif:true,apo:[TX,0,YF,.0800],cf:[.8,.8,.78]}});LIQ.u.uRp.value.set(0,0,.012,-.030);
+const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.12,sc:[.49,.615,.665,.40],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI-.001,YO,0],[1,0,0],.0140,.0098,.0027,'#1d2022']],[[[TX-RO+.004,YF+.014,0],[-1,0,0],.0160,.0085,0,'#b98d2f'],[[TX-RO-.012,YF+.014,0],[-1,0,0],.0200,.0112,0,'#b98d2f'],[[TX-RO-.030,YF+.014,0],[-1,0,0],.0160,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.020,0],[0,1,0],.0140,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.035,-.006],[0,0,1],.0460,.0040,0,'#cf3a33'],[[TX-RO-.036,YF+.014,0],[-.031,-.009,-.008],.0340,.0062,0,'#a9bcc2']]]),apo:[TX,0,YF,.0800],cf:[.8,.8,.78]}});LIQ.u.uRp.value.set(0,0,.012,-.030);
 /* ================= el tubo fino ================= */
 // Vidrio de 5,4 mm por fuera y 1,4 mm por dentro; por dentro va lleno de agua. Atraviesa la pared con un tapón de goma
 const TUB=new THREE.Group();SC.add(TUB);TUB.position.set(TX+RI,YO,0);const mV=glassMat({a:.03,e:.85,k:1.2,p:1.6}),TBG=wetMesh(TUB,new THREE.CylinderGeometry(.0027,.0027,TL,28,1,true).rotateZ(Math.PI/2).translate(TL/2,0,0),mV,3),TBA=aguaTubo(TUB,new THREE.CylinderGeometry(.0011,.0011,TL-.0006,18,1).rotateZ(Math.PI/2).translate(TL/2,0,0),.0011,{eje:[1,0,0]});
@@ -26,9 +26,9 @@ const GX=-.020,GZ=-.330,GRI=new Body(SC),MAN=new THREE.Group();SC.add(MAN);{cons
 const MND=new Body(MAN);MND.add(cyl(.0060,-.001,.010,.0006,24),M.nik).add(lathe([[0,.0085],[.0200,.0085],[.0215,.0100],[.0215,.0190],[.0190,.0225],[0,.0235]],.0012,60,{mod:t=>1+.085*Math.cos(4*t),r0:.010}),M.gre);MND.done();
 const hm=MANG(),[HX,HY,HZ]=mangueraBorde([GX+Math.sin(-.6)*.0440,.2360,GZ+Math.cos(-.6)*.0440],TX,RI,RO,YT,YT-.030);
 /* ================= llave de vaciado ================= */
-// En la parte de atrás del depósito, con una manguera hasta el fregadero
-const VLV=new Body(SC),PAL=new THREE.Group();SC.add(PAL);const VY=YF+.014,VZ=-RO,VX=TX-.004;{const a=mul(MX(VX,VY,0),MX(0,0,0,-Math.PI/2));VLV.add(lathe([[0,RO-.004],[.0085,RO-.004],[.0085,RO+.004],[.0060,RO+.006],[.0060,RO+.030],[0,RO+.030]],.0006,32),M.bra,a).add(lathe([[0,RO+.012],[.0105,RO+.012],[.0112,RO+.016],[.0112,RO+.028],[.0105,RO+.032],[0,RO+.032]],.0008,32),M.bra,a).add(cyl(.0050,0,.014,.0005,22),M.bra,MX(VX,VY+.006,VZ-.022));
- VLV.add(lathe([[0,RO+.030],[.0046,RO+.030],[.0052,RO+.034],[.0044,RO+.046],[0,RO+.046]],.0004,24),M.bra,a);cableAt(VLV,[[VX,VY,VZ-.036],[VX,VY-.001,VZ-.052],[VX,VY-.012,VZ-.072],[VX,VY-.050,VZ-.092],[VX,.085,VZ-.112],[VX,.030,VZ-.140],[VX,-.010,VZ-.172],[VX,-.058,VZ-.196]],hm,.0062,{hueca:.74})}VLV.done();PAL.position.set(VX,VY+.0200,VZ-.022);
+// En el lado izquierdo del depósito, a la vista, con una manguera que pasa sobre el borde del fregadero. VX, VY: donde atraviesa la pared; XFM, ZFM: el extremo de la manguera
+const VLV=new Body(SC),PAL=new THREE.Group();SC.add(PAL);const VY=YF+.014,VX=TX-RO,XFM=-.407,ZFM=-.2350;{const a=mul(MX(TX,VY,0),MX(0,0,0,0,0,Math.PI/2));VLV.add(lathe([[0,RO-.004],[.0085,RO-.004],[.0085,RO+.004],[.0060,RO+.006],[.0060,RO+.030],[0,RO+.030]],.0006,32),M.bra,a).add(lathe([[0,RO+.012],[.0105,RO+.012],[.0112,RO+.016],[.0112,RO+.028],[.0105,RO+.032],[0,RO+.032]],.0008,32),M.bra,a).add(cyl(.0050,0,.014,.0005,22),M.bra,MX(VX-.022,VY+.006,0));
+ VLV.add(lathe([[0,RO+.030],[.0046,RO+.030],[.0052,RO+.034],[.0044,RO+.046],[0,RO+.046]],.0004,24),M.bra,a);cableAt(VLV,[[VX-.036,VY,0],[VX-.050,VY-.0008,-.0006],[VX-.067,VY-.0090,-.0080],[VX-.079,VY-.0330,-.0300],[VX-.083,VY-.0680,-.0680],[VX-.081,.0620,-.1120],[VX-.077,.0352,-.1520],[VX-.0715,.0162,-.1900],[-.4115,.0120,-.2070],[-.4095,-.0008,-.2230],[-.4080,-.0270,-.2320],[XFM,-.0580,ZFM]],hm,.0062,{hueca:.74,s:.014})}VLV.done();PAL.position.set(VX-.022,VY+.0200,0);
 const PAB=new Body(PAL);PAB.add(rbox(.0460,.0050,.0100,.0020,.01),M.red,MX(.0170,.0010,0)).add(cyl(.0052,-.002,.0040,.0006,22),M.nik);PAB.done();
 
 /* ================= bandeja, probeta y cronómetro ================= */
@@ -40,7 +40,7 @@ const PZ0=.074,PZ1=0; // la probeta, a un lado de la bandeja o bajo la boca del 
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.30,true);
 const STW=stopwatch(MX(XE-.128,0,.108,0,-.12));
 /* ================= el agua que cae ================= */
-const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=boca(SC,V3(VX,-.0585,VZ-.196),{ond:.6});
+const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.8}),JW=jet(SC,{r:.0010,n:40,ord:1,ond:.2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8}),JD=boca(SC,V3(XFM,-.0585,ZFM),{ond:.6});
 /* ================= para medir el tubo: regla y lupa graduada (solo en la ventana de medida) ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.position.set(-.3,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
 // lo que se mueve: su sombra se calcula en cada fotograma

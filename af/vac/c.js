@@ -16,7 +16,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.02)),h=d
  const run=S.st===1||S.g||D.gr>0||D.tp!==a||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004;return run||AUGON&&false}
 // coloca el agua, los chorros, el tapón y el mando según el estado
 function wSync(dt=0){const t=D.t%1000;LQU.uHl.value=YO+S.y;CAU.upd(YO+S.y);LQU.uRp.value.set(.0011*D.gr,t*26,0,0);CHR.set(chrTxt(S.t));
- const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);MAN.rotation.y=-D.gr*2.6;
+ const e=ease(D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);if(LQM.uniforms.uQa)LQM.uniforms.uQa.value[2].w=e<1?0:.0082;MAN.rotation.y=-D.gr*2.6;
  {const v=vO(Math.max(S.y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
  JI.visible=D.gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+S.y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*D.gr}
  if(AUGON)augStep()}

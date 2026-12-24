@@ -20,7 +20,7 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.03)),h=d
   D.z+=cl((S.st===1?PZ1:PZ0)-D.z,-h*.55,h*.55)}
  regimen(Q);if(S.st!==1)D.px+=cl(D.xt-D.px,-dt*.12,dt*.12);D.t+=dt;wSync(dt,Q*1e6);return true}
 function wSync(dt,Q){const t=D.t%1000;LIQ.u.uHl.value=YO+S.y;CAU.upd(YO+S.y);LIQ.u.uRp.value.set(.0010*D.gr,t*26,.012,-.030);CHR.set(chrTxt(S.t));PR.set(S.V);if(PRG.position.z!==D.z||PRG.position.x!==PB.x+D.px){PRG.position.set(PB.x+D.px,PRY,D.z)}
- MAN.rotation.y=-D.gr*3.4;PAL.rotation.y=D.pa*Math.PI/2;
+ MAN.rotation.y=-D.gr*3.4;{const a=PAL.rotation.y=-(1+D.pa)*Math.PI/2,u=LIQ.material.uniforms;if(u.uQa){const x=Math.cos(a),z=-Math.sin(a);u.uQa.value[5].set(PAL.position.x-.006*x,PAL.position.y+.001,-.006*z,.0040);u.uQb.value[5].set(x,0,z,.0460)}}
  const inP=D.z<.004;GOT.set(Q,VG,PB.y-(inP?PRY+PR.y(S.V):.0072),dt,!D.jet);PBN.u.uTt.value=t;const k=inP?0:D.jet?1.2:Math.max(0,1-GOT.f*2.2);JO.visible=D.jet;JW.visible=false;let xc=PB.x;
  if(D.jet){const u=uM(Q*1e-6),j=JO.u,w=JW.u,yS=inP?PRY+PR.y(S.V):.0072,y0=YO-.0002;let tf=Math.sqrt(2*(y0-yS)/G);const xw=PB.x+D.px+.0095-.0009,tw=(xw-XE)/u;if(inP&&tw<tf){const yw=y0-.5*G*tw*tw,v0=.45;tf=tw;JW.visible=true;w.uP0.value.set(xw,yw,0);w.uV0.value.set(0,-v0,0);w.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*(yw-yS)))/G;w.uTt.value=t}j.uP0.value.set(XE-.0004,y0,0);j.uV0.value.set(u,0,0);j.uR.value=LAB.D/2000;j.uLt.value=tf;j.uTt.value=t;xc=XE+u*tf}
  if(inP&&S.V>=VPR-1e-6&&Q>0)PBN.u.uIm.value.set(PRG.position.x,PB.z+.030,.30);else PBN.u.uIm.value.set(xc,PB.z,.45*k); // si la probeta está llena, rebosa
@@ -40,7 +40,7 @@ function sesLoad(s,x,f){if(!(x.D>1.3&&x.D<1.5&&x.l>415&&x.l<425&&x.mu>9e-4&&x.mu
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.22,.24],T:[-.42,.26],P:[-.20,.20]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vlv:{tap:vaciar,dbl:()=>[V3(VX,VY,VZ-.02),.34,Math.PI-.4,.35]},prb:{tap:recoger,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},chr:{dbl:()=>[V3(XE-.128,.015,.108),.26,.05,.95]},tub:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
+const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vlv:{tap:vaciar,dbl:()=>[V3(VX-.02,VY-.01,-.01),.34,-.55,.38]},prb:{tap:recoger,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},chr:{dbl:()=>[V3(XE-.128,.015,.108),.26,.05,.95]},tub:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
 tag(MND,'gri');tag(VLV,'vlv');tag(PAB,'vlv');tag(PR.B,'prb');tag(DEP,'dep');
 {const c=new THREE.Mesh(new THREE.BoxGeometry(.040,.150,.040).translate(0,.075,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'prb',noFit:true};PRG.add(c);const d=new THREE.Mesh(new THREE.BoxGeometry(TL-.03,.016,.016).translate(TL/2,0,0),c.material);d.userData={pick:true,k:'tub',noFit:true};TUB.add(d)}
 const HLG={gri:[MND],vlv:[PAB],prb:[PR.B]};

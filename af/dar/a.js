@@ -9,7 +9,7 @@ const ESC=escala({agua:1,R:RO+.0003,y0:YA,u:10,p:[.1,.5,1],l:[3.0,4.4,6.0],n:1,m
 // Metacrilato: 7 mm por dentro y 11 por fuera; X1 y X6, el primer tubo y el último; LTB, longitud total hasta la salida; XE, la salida
 const X1=-.195,DX=.080,X6=X1+5*DX,X0=TX+RI,XE=X6+.022,HS=.030,TUB=new THREE.Group();SC.add(TUB);
 const BW=.520,BZ=-.0140,BX=(X1+X6)/2,PLA={pl:[BZ,BX-BW/2,BX+BW/2,0],py:[.0275,YA+.444]};
-const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50],tab:PLA,esc:ESC.tras,dif:true,apo:[TX,0,YF,.0455],cf:[.8,.8,.78]}});
+const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.10,sc:[.49,.615,.665,.50],tab:PLA,esc:ESC.tras,dif:true,pz:piezas([[[[TX+RO-.001,YA,0],[1,0,0],.0170,.0117,.0056,'#1d2022']]]),apo:[TX,0,YF,.0455],cf:[.8,.8,.78]}});
 const gT=glassMat({a:.03,e:.80,k:1,col:'#c6d6d6',p:2.0}),gB=glassMat({a:.015,e:.5,k:.8,col:'#c6d6d6',p:2.2,side:THREE.BackSide}),cap=(r,l)=>new THREE.CylinderGeometry(r,r,l,24,1,true);
 {const L=XE-X0;wetMesh(TUB,cap(.0055,L).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),gT,3);wetMesh(TUB,cap(.0055,L).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),gB,0);aguaTubo(TUB,new THREE.CylinderGeometry(.0052,.0052,L,28,1,true).rotateZ(Math.PI/2).translate((X0+XE)/2,YA,0),.0052,{eje:[1,0,0],...PLA})}
 const COL=[],HC=.425;for(let i=0;i<6;i++){const x=X1+i*DX;wetMesh(TUB,cap(.0040,HC).translate(x,YA+.0055+HC/2,0),gT,3);wetMesh(TUB,cap(.0040,HC).translate(x,YA+.0055+HC/2,0),gB,0);const c=aguaTubo(TUB,new THREE.CylinderGeometry(.0037,.0037,1,24,1).translate(0,.5,0),.0037,PLA);c.position.set(x,YA+.0040,0);

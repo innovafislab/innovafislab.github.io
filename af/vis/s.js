@@ -1,6 +1,6 @@
 /* ================= los sonidos de la práctica ================= */
 // Cada gota suena al llegar: en el agua de la bandeja o dentro de la probeta, que es un tubo cerrado cuyo tono sube según se llena. Cuando el agua sale en un hilo, el sonido es continuo
-const pGr=V3(GX,.24,GZ),pDe=V3(TX,YO+.2,0),pFr=V3(VX,-.10,VZ-.2),pPr=()=>PRG.position,pBa=V3(XE,.007,.01),pCr=V3(XE-.128,.015,.108),aGr=SON.agua(pDe),aFr=SON.agua(pFr,{metal:true}),aPr=SON.agua(pPr),aBa=SON.agua(pBa),sGr=SON.soplo(pGr,{f:4200,q:.6,bl:1}),sMn=SON.roce(pGr,{u:2.2,g:.09,f:900,q:3}),sPa=SON.roce(pDe,{u:3,g:.12,f:1300,q:3}),sPr=SON.roce(pPr,{u:.5,g:.12,f:2100}),sRg=SON.roce(pBa,{u:120,g:.05,f:1700});
+const pGr=V3(GX,.24,GZ),pDe=V3(TX,YO+.2,0),pFr=V3(XFM,-.10,ZFM),pPr=()=>PRG.position,pBa=V3(XE,.007,.01),pCr=V3(XE-.128,.015,.108),aGr=SON.agua(pDe),aFr=SON.agua(pFr,{metal:true}),aPr=SON.agua(pPr),aBa=SON.agua(pBa),sGr=SON.soplo(pGr,{f:4200,q:.6,bl:1}),sMn=SON.roce(pGr,{u:2.2,g:.09,f:900,q:3}),sPa=SON.roce(pDe,{u:3,g:.12,f:1300,q:3}),sPr=SON.roce(pPr,{u:.5,g:.12,f:2100}),sRg=SON.roce(pBa,{u:120,g:.05,f:1700});
 let nG=-1,nD=0,gl=0;
 function sonar(dt){const y=S.y,Q=caudal(y)*1e6,h=Math.max(.002,HY-(YO+y)),L=Math.max(0,YT-(YO+y)),inP=D.z<.004,lp=Math.max(.004,PRH-PR.y(S.V));
  aGr.set({Q:141*Math.pow(D.gr,1.6),v:Math.sqrt(.15+2*G*h),L,a:RI,k:.95});sGr.set(.018*Math.pow(D.gr,.7)*(D.gr<.35?1.4:1),5200-2000*D.gr);sMn.pon(D.gr,dt);
