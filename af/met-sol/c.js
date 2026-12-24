@@ -3,8 +3,8 @@
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: lo que responde la célula (K), la luz de la sala que recibe (b), la intensidad del foco (I, cd), la luz de la sala en el fotómetro (s, lx) y lo que se desvía el fotómetro (c)
 const u1=k=>1+(rnd()-.5)*k;function newLab(){return {K:u1(.12),b:.021*u1(.4),I:1480*u1(.12),s:58*u1(.4),c:u1(.05)}}
 let LAB=newLab();const SESV=1;
-// a: ángulo entre la luz y la superficie de la célula (grados); d: de la bombilla a la célula (m); on: foco encendido; f: sensor del fotómetro junto a la célula; u: su unidad; lx: encendido; ret: lectura retenida; pos: alcance del polímetro
-const initState=()=>({a:30,d:.75,on:1,f:0,u:'lx',lx:1,ret:0,pos:'DCV2'});let S=initState();
+// a: ángulo entre la luz y la superficie de la célula (grados); d: de la bombilla a la célula (m); on: foco encendido; f: sensor del fotómetro junto a la célula; u: su unidad; lx: encendido; ret: lectura retenida; pos: alcance del polímetro; ep: encendido
+const initState=()=>({a:30,d:.75,on:1,f:0,u:'lx',lx:1,ret:0,pos:'DCV2',ep:1});let S=initState();
 /* ================= física ================= */
 // Marco de la regla: u, desde su cero hacia donde alumbra el foco; y, altura; v, hacia quien mira. La bombilla es un disco de radio RBO que alumbra menos hacia los lados. Las células quedan a CEL.z de la varilla: el cero de la regla está ese poco por delante de la bombilla, y así la marca del disco da la distancia de una a otras
 const DMIN=.30,DMAX=1,UF=-CEL.z,RBO=.045,D={V:0,E:0,n:0};
@@ -62,7 +62,8 @@ function pon(){const [x,z]=B2W(S.d,0);CAR.position.set(x,0,z);CELU.g.rotation.y=
 function layout(){LK=TALL?'T':'S';const L=LAY[LK],g=L.g;UX=[Math.cos(g),-Math.sin(g)];VX=[Math.sin(g),Math.cos(g)];let p=B2W(UF+.0330-.1950,FCO.XR);FCO.G.position.set(p[0],0,p[1]);FCO.R.rotation.y=g+Math.PI/2;FCO.G.updateMatrixWorld(true);
  p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);for(const k of['S','T'])PCL[k].g.visible=k===LK;LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2]}
  const m=FCO.H.matrixWorld,a=FCO.sal.p.clone().applyMatrix4(m),d=FCO.sal.d.clone().transformDirection(m),i=SWI.sal(-1);HL_.set('L',{p:a,d,c:'n'},i,L.vl(a.clone().addScaledVector(d,.026),i.p.clone().addScaledVector(i.d,.040)),{});const s=SWI.sal(1);HR.set('N',...redA(s,L.n,L.vn(s.p,s.d)));
- const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const d of[DMIN,DMAX])for(const [u,y,v] of[[-.103,0,0],[.103,0,0],[0,0,.103],[-.056,.245,0],[.056,.245,0],[0,.245,.056],[0,.245,-.056]]){const q=B2W(d+u,v);DESK.extra.push(V3(q[0],y,q[1]))}pon()}
+ const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const t of[L.tp,L.tl])for(const s of[-.050,.050])DESK.extra.push(V3(t[0]+s*Math.cos(t[2]),0,t[1]-s*Math.sin(t[2])+.016)); // también los rótulos de la mesa
+ for(const d of[DMIN,DMAX])for(const [u,y,v] of[[-.103,0,0],[.103,0,0],[0,0,.103],[-.056,.245,0],[.056,.245,0],[0,.245,.056],[0,.245,-.056]]){const q=B2W(d+u,v);DESK.extra.push(V3(q[0],y,q[1]))}pon()}
 /* ================= lo que hace el alumno ================= */
 const sig=()=>{mcSync();invalidate()};
 function setA(a){a=cl(a,0,90);if(a===S.a)return;S.a=a;pon();sig()}
@@ -71,7 +72,7 @@ function foco_(){S.on=S.on?0:1;SWI.pon(!!S.on);sig()}
 let AN=null;function fotom(){if(AN)return;S.f=S.f?0:1;AN={t:0,a:UF_,b:S.f};sig()}
 function tecla(id){lxPulsa(LXO,id);if(id==='on')S.lx=1;else if(id==='off'){S.lx=0;S.ret=0}else if(!S.lx){sig();return}else if(id==='ret')S.ret=S.ret?0:1;else S.u=id;lxEst();sig()}
 const lxEst=()=>{LXO.on=!!S.lx;LXO.u=S.u;LXO.ret=!!S.ret;LXO.ya=true;LXO.lee(LXO.val())};
-const setPol=id=>{if(id===S.pos)return;S.pos=id;POL.set(id);sig()};
+const setPol=id=>{if(id===S.pos)return;S.pos=id;POL.set(id);lee(KL);sig()},encPol=()=>{S.ep=S.ep?0:1;POL.enc(S.ep);sig()};
 /* ================= el tiempo ================= */
 // La luz del foco sube y baja un poco con la tensión de la red
 let KL=0,FL=0,fl2=0;const gau=()=>{let s=0;for(let i=0;i<6;i++)s+=Math.random();return (s-3)*1.414};
@@ -83,14 +84,14 @@ function paso(dt){dt=Math.min(dt,.1);let mv=false;
 function lee(k){D.V=voltios(S.a,S.d,k);const m=LXO.S.g.matrixWorld,p=LXO.S.dom.clone().applyMatrix4(m),n=rumbo(m,0,1,0),[u,v]=W2B(p.x,p.z),[g,c]=luzP(u,p.y,v,[n.x*UX[0]+n.z*UX[1],n.y,n.x*VX[0]+n.z*VX[1]]);D.E=(LAB.I*g*c*k+LAB.s)*LAB.c;const a=POL.lee(D.V+.00035*gau()),b=LXO.lee(D.E);return a||b}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[.36,.57],T:[0,.66],P:[.2,.50]};
-function applyState(){AN=null;KL=S.on?1:0;LUZF.luz(KL);SWI.pon(!!S.on);POL.set(S.pos);lxEst();pon();lee(KL);mcSync()}
+function applyState(){AN=null;KL=S.on?1:0;LUZF.luz(KL);SWI.pon(!!S.on);POL.set(S.pos);POL.enc(S.ep);lxEst();pon();lee(KL);mcSync()}
 function reinicio(){S=initState();applyState()}
-function sesLoad(s,x,f){if(!(Math.abs(x.K-1)<.07&&x.b>.012&&x.b<.03&&x.I>1300&&x.I<1650&&x.s>40&&x.s<80&&Math.abs(x.c-1)<.03))return;LAB={K:+x.K,b:+x.b,I:+x.I,s:+x.s,c:+x.c};S={a:f('a',0,90,60),d:f('d',DMIN,DMAX,.75),on:s.on?1:0,f:s.f?1:0,u:s.u==='fc'?'fc':'lx',lx:s.lx?1:0,ret:0,pos:podP(s.pos)?s.pos:'DCV2'}}
+function sesLoad(s,x,f){if(!(Math.abs(x.K-1)<.07&&x.b>.012&&x.b<.03&&x.I>1300&&x.I<1650&&x.s>40&&x.s<80&&Math.abs(x.c-1)<.03))return;LAB={K:+x.K,b:+x.b,I:+x.I,s:+x.s,c:+x.c};S={a:f('a',0,90,60),d:f('d',DMIN,DMAX,.75),on:s.on?1:0,f:s.f?1:0,u:s.u==='fc'?'fc':'lx',lx:s.lx?1:0,ret:0,pos:podP(s.pos)?s.pos:'DCV2',ep:s.ep===0?0:1}}
 const cenW=(o,y)=>o.getWorldPosition(V3()).add(V3(0,y,0));
 const KEYS={cel:{grab(h){const n=V3(0,1,0),c=CAR.position,q=h.point.clone(),lej=Math.hypot(q.x-c.x,q.z-c.z)>.018,an=p=>Math.atan2(-(p.z-c.z),p.x-c.x);let a0=an(q),a=S.a,x0=null;return {move(e){if(lej){const p=planePt(n,q);if(!p)return;const b=an(p);let d=b-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;a0=b;a=cl(a-d/DEG,-8,98)}else{if(x0!==null)a=cl(a+(e.clientX-x0)*.45,-8,98);x0=e.clientX}setA(a)}}},dbl:()=>[cenW(CAR,.17),.62,.10,.30]},
  dis:{grab(h){const n=V3(0,1,0),q=h.point.clone(),p0=planePt(n,q),d0=S.d;return p0?{move(){const p=planePt(n,q);if(p)setD(d0+(p.x-p0.x)*UX[0]+(p.z-p0.z)*UX[1])}}:null},dbl:()=>[cenW(CAR,.01),.46,0,.95]},
  reg:{dbl:()=>{const [x,z]=B2W(S.d,-DIS.R-.012);return [V3(x,.005,z),.26,0,1.0]}},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.78,.55,.28]},swi:{tap:foco_,dbl:()=>[cenW(SWI.g,.01),.30,SWI.g.rotation.y,.80]},sen:{tap:fotom,dbl:()=>[cenW(LXO.S.g,.01),.34,0,.55]},lux:{dbl:()=>[cenW(LXO.g,.02),.46,LXO.g.rotation.y,.95]}};
-tag(CELU.B,'cel');tag(DSC.B,'dis');DSC.q.userData.k='dis';DSC.q.userData.pick=true;tag(RGB_,'reg');for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');tag(LXO.S.B,'sen');tag(LXO.B,'lux');for(const [id,t] of Object.entries(LXO.T)){tag(t.B,'t'+id);KEYS['t'+id]={tap:()=>tecla(id),dbl:KEYS.lux.dbl}}polK(POL,setPol);
+tag(CELU.B,'cel');tag(DSC.B,'dis');DSC.q.userData.k='dis';DSC.q.userData.pick=true;tag(RGB_,'reg');for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');tag(LXO.S.B,'sen');tag(LXO.B,'lux');for(const [id,t] of Object.entries(LXO.T)){tag(t.B,'t'+id);KEYS['t'+id]={tap:()=>tecla(id),dbl:KEYS.lux.dbl}}polK(POL,setPol,encPol);
 const HLG={cel:[CELU.B],dis:[DSC.B,CELU.B]};
 /* ================= lo que se lee, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -98,8 +99,8 @@ const RZA=rz('El disco graduado, visto desde arriba, con el canto de la célula'
 let VEZ=0;const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br),z=el._rz||{z:1,x:0,y:0},n=[q.x,q.y,q.w,q.h,z.z,z.x,z.y,S.a,S.d,UF_.toFixed(3),KL.toFixed(2),BAKE.done,TALL,R3.getPixelRatio(),VEZ].join();if(HQ&&r&&n===k&&INS.L.length===r.i){INS.L.push(r);AFI.pega(r);return}const j=INS.L.length;f(q);r=INS.L[j];if(r)r.i=j;k=n}};
 const arr=()=>V3(-VX[0],0,-VX[1]),ABA=V3(0,-1,0);
 const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z),ABA,arr(),.118,{near:.150,far:.125,bg:CLARO,wk:0})}),dD=quieto(RZD,q=>{const [x,z]=B2W(S.d,-DIS.R-.0108),o=B2W(0,0);drawOrtho(q,V3(x,.010,z),ABA,arr(),.062,{near:.010,far:.012,bg:CLARO,wk:0,e:['x',V3(o[0],0,o[1])]})});
-const PIN=mkPin('pinL','','El polímetro, el ángulo, la distancia y el fotómetro, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});
-{const c=document.createElement('div');c.className='dos';c.append(fig('Fotómetro',LXO.L.dom()),fig('Tensión',POL.L.dom()));PIN.el.append(c,fig('Ángulo',RZA),fig('Distancia',RZD))}
+// el polímetro y el fotómetro se leen en la propia escena
+const PIN=mkPin('pinL','','El ángulo y la distancia, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});PIN.el.append(fig('Ángulo',RZA),fig('Distancia',RZD));
 /* ================= la luz (vista añadida) ================= */
 // Rayos que salen de la bombilla, todos separados lo mismo (PRA grados). Los que dan en las células van en naranja y acaban en ellas; los demás, tenues, se pierden. Al inclinar la célula o alejarla le llegan menos
 const PRA=1.3,NRH=10,NRV=5,RAY=(()=>{const n=(2*NRH+1)*(2*NRV+1),g=new THREE.BufferGeometry(),A={};for(const [k,m] of[['position',3],['aD',3],['aQ',2],['aP',2]])g.setAttribute(k,A[k]=new THREE.BufferAttribute(new Float32Array(n*4*m),m));const I=[],L=[];for(let i=0;i<n;i++){[[0,-1],[1,-1],[1,1],[0,1]].forEach((q,j)=>A.aQ.array.set(q,(4*i+j)*2));I.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)}g.setIndex(I);for(let a=-NRH;a<=NRH;a++)for(let b=-NRV;b<=NRV;b++){const x=Math.tan(a*PRA*DEG),y=Math.tan(b*PRA*DEG),l=Math.hypot(1,x,y);L.push([1/l,y/l,x/l])}

@@ -6,3 +6,4 @@ function sonar(dt){sDe.pon(S.d,dt);sGi.pon(S.a,dt);if(cam('on',S.on)){SON.golpe(
  for(const [k,t] of Object.entries(LXO.T))if(cam('t'+k,t.t>0)&&t.t>0){SON.golpe('dedo',{v:.10,r:1.7,pos:()=>LXO.g.position});SON.golpe('plastico',{v:.05,r:1.9,pos:()=>LXO.g.position,t:.012})}
  const f=cam('f',!!AN);if(f){if(AN)SON.golpe('plastico',{v:.05,r:1.5,pos:pSe});else{SON.golpe('plastico',{v:.13,r:1.10,pos:pSe});if(S.f)SON.golpe('metal',{v:.035,r:.9,fc:2600,pos:pSe,t:.02})}}
  tCh+=dt;if(tCh<90&&R_()<dt*.55*Math.exp(-tCh/30))SON.golpe('metal',{v:.022+.055*R_()*R_(),r:1.7+1.2*R_(),fc:7500,pos:pFc})}
+//@@FILE ../common/met_voz.js

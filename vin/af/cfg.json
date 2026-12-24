@@ -1100,8 +1100,8 @@
    0.14,
    -0.25
   ],
-  "js": "window.__frz=true;__app.setA(58);__app.setD(.56);document.querySelector('#augBtn').click();for(let i=0;i<40;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
-  "wait": 2600,
+  "js": "window.__frz=true;__app.setA(58);__app.setD(.56);__app.POL.set('DCV2');__app.LXO.ya=true;__app.paso(.05);",
+  "wait": 1200,
   "crop": [
    70,
    190,
