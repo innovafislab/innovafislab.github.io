@@ -1271,7 +1271,7 @@
    0.152,
    -0.06
   ],
-  "js": "window.__frz=true;Object.assign(__app.LABF(),{T0:21.6,a:1.021,b:.72,f:1,k:.2});__app.setP(45);__app.avanza(900);__app.setP(50);for(let i=0;i<20;i++)__app.paso(.02);__app.S().Td=45.12;__app.TMD.set('45.12')",
+  "js": "window.__frz=true;Object.assign(__app.LABF(),{T0:21.6,a:1.021,b:.72,f:1,k:.2});__app.setP(45);__app.avanza(900);__app.setP(50);for(let i=0;i<20;i++)__app.paso(.02);__app.S().Td=45.12;__app.TMD.set('45.12||')",
   "wait": 2600,
   "crop": [
    160,
