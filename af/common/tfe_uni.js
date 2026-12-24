@@ -1,5 +1,5 @@
 /* ================= aparatos del laboratorio, copiados de sus fotos (de 2021 a 2026) ================= */
-// Sin marcas y con los rótulos en español: la fuente universal, el cronómetro amarillo y los bornes. Usa phy.js, tfe_mov.js, tfe_piezas.js y tfe_aparatos.js
+// Sin marcas y con los rótulos en español: la fuente universal, el cronómetro amarillo y los bornes. Usa phy.js, tfe_m2.js, tfe_piezas.js y tfe_aparatos.js
 // contorno cerrado (mm) con las esquinas redondeadas: r, el radio; n, puntos por esquina
 const redU=(P,r,n=4)=>{const o=[],m=P.length;P.forEach((b,i)=>{const a=P[(i+m-1)%m],c=P[(i+1)%m],R=b[2]??r,la=Math.hypot(a[0]-b[0],a[1]-b[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]),k=Math.min(R,la*.49,lc*.49),p=[b[0]+(a[0]-b[0])/la*k,b[1]+(a[1]-b[1])/la*k],q=[b[0]+(c[0]-b[0])/lc*k,b[1]+(c[1]-b[1])/lc*k];if(k<.02){o.push([b[0],b[1]]);return}for(let j=0;j<=n;j++){const t=j/n,u=1-t;o.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]])}});return o},
  huecoU=P=>{const c=new THREE.Path();P.forEach((q,k)=>k?c.lineTo(mm(q[0]),mm(q[1])):c.moveTo(mm(q[0]),mm(q[1])));c.closePath();return c},

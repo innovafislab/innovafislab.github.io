@@ -1,8 +1,0 @@
-/* ================= piezas que giran, en un solo dibujo ================= */
-// Las agujas, los volantes y los pomos giran cada uno por su lado sin gastar un dibujo cada uno: cada vértice lleva en uv.x el número de su pieza, y la tarjeta gráfica le aplica el giro de esa pieza.
-// movs(n): n piezas. mt(...): material como el de mat(); add(B, i, g, m, P): añade al cuerpo B la forma g de la pieza i, colocada con m; P: matriz de su eje de giro (el eje z) en el cuerpo B; gira(i, a): la gira a radianes
-// Cada pieza que gira avisa de la zona de la escena que ha cambiado (ZN), para que solo se vuelva a dibujar ese trozo de la imagen
-function movs(n){const Q=Array.from({length:n},()=>new THREE.Matrix4()),P=[],R=[],G=[],A=[],u={uMv:{value:Q}},v=V3(),e=new THREE.Vector3();
- return {n,Q,P,mt:(h,r,m,o={})=>mat(h,r,m,Object.assign({},o,{uv:true,uniforms:u,id:'mv'+n+(o.id||''),vhead:'uniform mat4 uMv['+n+'];',vert:'{mat4 qM=uMv[int(uv.x+.5)];transformed=(qM*vec4(transformed,1.)).xyz;vNormal=normalize(normalMatrix*(mat3(qM)*objectNormal));}'})),
-  add(B,i,g,mt,m,p){g=g.clone();const U=g.attributes.uv;for(let k=0;k<U.count;k++)U.setXY(k,i,0);if(p&&!P[i])P[i]=[p.clone(),p.clone().invert()];g.computeBoundingSphere();v.copy(g.boundingSphere.center);if(m)v.applyMatrix4(m);R[i]=Math.max(R[i]||0,v.distanceTo(e.setFromMatrixPosition(P[i][0]))+g.boundingSphere.radius);G[i]=B.g;B.add(g,mt,m)},
-  gira(i,a,z=0){const p=P[i],o=A[i];if(!p||o&&Math.abs(o[0]-a)<6e-4&&Math.abs(o[1]-z)<4e-5)return;A[i]=[a,z];Q[i].copy(p[0]).multiply(MX(0,0,z,0,0,a)).multiply(p[1]);if(typeof ZN!=='undefined')ZN.esf(v.setFromMatrixPosition(p[0]).applyMatrix4(G[i].matrixWorld),R[i]+.002)}}}

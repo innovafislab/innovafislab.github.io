@@ -1,5 +1,5 @@
 /* ================= aparatos que comparten las prácticas de Termodinámica ================= */
-// Copiados de las fotos de las fichas, a su tamaño, sin marcas y con los rótulos en español. Usa phy.js, fino.js y tfe_mov.js
+// Copiados de las fotos de las fichas, a su tamaño, sin marcas y con los rótulos en español. Usa phy.js, fino.js y tfe_m2.js
 const TXT=(x,t,X,Y,h,al='center',w=600)=>{x.font=w+' '+h+'px '+FONT;x.textAlign=al;x.fillText(t,X,Y)};
 // rejillas: ranuras estampadas en una chapa, dibujadas. n × m grupos, cada uno de a × b ranuras
 const ranuras=(x,w,h,gx,gy,a,b,rw,rh)=>{for(let i=0;i<gx;i++)for(let j=0;j<gy;j++)for(let p=0;p<a;p++)for(let q=0;q<b;q++){const W=w/gx,H=h/gy,X=W*i+W*.12+(W*.76)*(p+.5)/a,Y=H*j+H*.12+(H*.76)*(q+.5)/b;x.fillStyle='rgba(255,250,235,.55)';x.beginPath();x.roundRect(X-rw/2+.12,Y-rh/2+.22,rw,rh,Math.min(rw,rh)/2);x.fill();x.fillStyle='#17150f';x.beginPath();x.roundRect(X-rw/2,Y-rh/2,rw,rh,Math.min(rw,rh)/2);x.fill()}};

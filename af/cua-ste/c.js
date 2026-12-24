@@ -40,10 +40,10 @@ function wSync(){FUE.pon(!S.tr,S.tr);FUE.btn.g.position.z-=.0016*D.pf;FUE.fij.fo
  S.d[S.p].forEach((q,i)=>{const t=['Salida','<i>I</i>','<i>V</i>'][i]+' ('+PDI[q].un+')';if(CAP[i]._t!==t)CAP[i].innerHTML=CAP[i]._t=t})}
 const CAP=[0,1,2].map(()=>document.createElement('figcaption'));
 /* ================= lo que se oye ================= */
-// el transformador de la fuente zumba, más cuanta más corriente da; el vidrio y los soportes de la bombilla crujen un poco al calentarse y al enfriarse; los pulsadores, los conmutadores y las clavijas tienen su golpe
+// el transformador de la fuente zumba, más cuanta más corriente da; los pulsadores, los conmutadores y las clavijas tienen su golpe
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m:i=>PSO.w([M1,M2,M3][i].G,0,.08,0),lam:()=>PSO.w(LAM,0,YAX,0),caj:()=>PSO.w(CAJ,0,.05,0)};
-SON.clavija=(p,t=0,sa)=>{SON.roce({f:[['bandpass',sa?2100:1700,1.2],['highpass',700]],v:.17,a:.012,s:.03,d:.05,p,t});SON.golpe([[1240,.030,.020],[2650,.018,.014],[420,.045,.03]],1.5,p,t+(sa?.004:.075))};
-SON.trafo('red',()=>PSO.fue(),.050);SON.cada(dt=>{const I=S.p?D.I:0;SON.pon('red',S.tr?0:.26+.75*Math.pow(Math.min(1,I/5),1.4),1,.08);const q=Math.abs(D.dT);if(q>25&&Math.random()<dt*Math.min(3.2,q/75))SON.crujido(PSO.lam(),.22+.30*Math.min(1,q/400))});
+SON.clavija=(p,t=0,sa)=>SON.toca('sel',sa?.30:.38,p,{i:0,t,k:sa?1.06:1});
+SON.trafo('red',()=>PSO.fue(),.050);SON.cada(dt=>{const I=S.p?D.I:0;SON.pon('red',S.tr?0:.26+.75*Math.pow(Math.min(1,I/5),1.4),1,.08)});
 /* ================= mandos ================= */
 const sig=()=>{lee();mcSync();invalidate()};
 function setK(v){v=cl(v,0,FUE.max);if(v===S.k[S.p])return;S.k[S.p]=v;fis(.001);sig()}

@@ -1,5 +1,6 @@
 /* ================= la sala de Termodinámica, con el motor 2 ================= */
 // La mesa de haya de siempre y, detrás, el laboratorio desenfocado (SCN.sala) o la pared de azulejo del motor. Aquí va también lo que las piezas del bloque esperan del motor
+if(SCN.pared&&Math.abs(TBL.z0-ROOM.a[2]-SCN.pared)>.005)console.error('tfe_pared.js: la pared no está a la distancia que dice SCN.pared');
 
 /* ----- tablero de haya alistonado y barnizado ----- */
 // El dibujo de la madera se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. SCN.haya: {l: ancho del listón (m), f: anillos}
