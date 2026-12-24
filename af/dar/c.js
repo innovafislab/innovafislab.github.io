@@ -56,7 +56,7 @@ const medir=i=>CM.ir(i);
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.12,.26],T:[-.30,.30],P:[-.12,.22]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX,.265,GZ),.40,-.2,.30]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},...CR.keys(()=>[V3(.060,.015,.120),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>{const c=PIN.el.classList.contains('col'),w=c?.60:.50;return [V3(BX-(c?.075*w:0),YA+.16,0),w/KV(),0,.06]}}};
+const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX+.004,.265,GZ+.02),TALL?.50:.40,-.35,.30]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},...CR.keys(()=>[V3(.060,.015,.120),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>{const c=PIN.el.classList.contains('col'),w=c?.60:.50;return [V3(BX-(c?.075*w:0),YA+.16,0),w/KV(),0,.06]}}};
 tag(GR.K,'gri');tag(DEP,'dep');tag(RGL,'reg');tag(TBA,'tba');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[GR.K],vas:[VA.g.children.find(q=>q.isMesh)]};HLG.vas=[];
 
