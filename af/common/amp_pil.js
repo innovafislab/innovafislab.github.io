@@ -1,6 +1,6 @@
 /* ================= pilas y pinzas de cocodrilo ================= */
 // Pila de petaca (3LR12, 62 × 22 × 67 mm), como la de la foto: vaso plateado, tapa negra y dos lengüetas, la corta (+) y la larga (−). Pila de 9 V (6LR61, 26,5 × 17,5 × 48,5 mm), con sus dos bornes de corchete. Sin marcas
-const PIM={tap:mat('#1d1c1b',.46,0,{grain:.000030,gs:.014,cloud:.22,scr:.30,id:'pit'}),len:mat('#c9bf9c',.30,.85,{cloud:.35,scr:.45,id:'pil'}),
+const PIM={tap:mat('#1d1c1b',.46,0,{grain:.000030,gs:.014,cloud:.22,scr:.30,id:'pit'}),len:mat('#ab9d7c',.36,.92,{cloud:.45,scr:.70,id:'pil'}),
  qui:mat('#c4c6c4',.26,.92,{cloud:.35,scr:.40,id:'piq'})};
 // vaso de contorno out (mm, cerrado) y alto h (m), con los cantos redondeados f; el dibujo da la vuelta entera, empezando por el centro de la espalda
 function vaso3(out,h,f){const n=out.length,g=[];let a=0;for(let i=0;i<n;i++){const p=out[i],q=out[(i+1)%n];a+=p[0]*q[1]-q[0]*p[1]}const N=out.map((p,i)=>{const u=out[(i+n-1)%n],v=out[(i+1)%n],x=v[1]-u[1],y=u[0]-v[0],l=Math.hypot(x,y)||1,s=a>0?1:-1;return [s*x/l,s*y/l]});
@@ -18,20 +18,41 @@ function pinzaCo(B,P,dir,nor,c,ab=.00015){const Z=dir.clone().normalize(),Y=nor.
  B.add(cyl(.0011,-.0040,.0040,.0003,14),PIM.qui,mul(m,MX(0,0,-.0105),MX(0,0,0,0,0,Math.PI/2)));const f=mul(m,new THREE.Matrix4().makeScale(1,.86,1),AZ);B.add(G_FUN,mt,f);
  // boca de la funda, oscura por dentro
  B.add(lathe([[0,-.0170],[.0038,-.0170],[.0044,-.0091]],.0003,24),M.blk2,f);return {p:hacia(m,0,0,-PZL),d:rumbo(m,0,0,-1),c}}
-/* ----- pila de petaca. cl: pinzas {nombre: [polo (1 o −1), a qué altura de la lengüeta muerde, dirección, color]} ----- */
-const PTC={h:.0600,ht:.0670,a:20,r:11,tab:{'1':[.0215,72*DEG,.0190],'-1':[.0090,150*DEG,.0365]}};
-function petaca(cl){const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r}=PTC,w=.0070,G=vaso3(estadio(a,r),h,.0009),K=9,W=Math.round(G.per*K),H=Math.round(h*1000*K),dib=(x)=>{x.setTransform(1,0,0,1,0,0);const g=x.createLinearGradient(0,0,W,0);for(let i=0;i<=16;i++)g.addColorStop(i/16,i%2?'#b9bcbd':'#a9adaf');x.fillStyle=g;x.fillRect(0,0,W,H);x.setTransform(K,0,0,K,W/2,0);const y=h*1000;
-  x.strokeStyle='rgba(60,62,64,.30)';x.lineWidth=.12;for(const u of[-1,1]){x.beginPath();x.moveTo(u*G.per/2-u*.2,0);x.lineTo(u*G.per/2-u*.2,y);x.stroke()}
-  x.fillStyle='#1b1c1e';tx(x,'4,5 V',0,26,15.5,'center',800);tx(x,'PILA ALCALINA',0,34.6,3.5,'center',700);tx(x,'3LR12',0,40.4,3.5,'center',700);x.fillStyle='#a8262b';x.fillRect(-15,45,30,1.5);x.fillStyle='#8f9395';x.fillRect(-15,47.4,30,.7);x.fillStyle='#33373b';for(const u of[-1,1]){['No recargar.','No arrojar al fuego.','No cortocircuitar.'].forEach((t,i)=>tx(x,t,u*50,22+3.1*i,1.9,'center',500));tx(x,u<0?'−  larga':'+  corta',u*50,14,2.6,'center',700)}x.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,dib);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{dib(t.image.getContext('2d'));t.needsUpdate=true});
- B.add(G,mat('#ffffff',.34,.38,{map:t,grain:.000010,gs:.02,cloud:.25,scr:.45,id:'pilv'}));
- // tapa negra que abraza el vaso, con un reborde fino
- {const e=estadio(a,r+.35),q=(k,y)=>estadio(a,r+.35-k).map(p=>[mm(p[0]),y,mm(p[1])]),L=[q(.35,h-.0085),q(0,h-.0082),q(0,h-.0040),q(0,h),q(0,ht-.0010),q(.25,ht-.0002),q(.7,ht),q(1.5,ht-.0001),q(1.7,ht-.0007),q(4,ht-.0008),q(7,ht-.0008),q(r+.35,ht-.0008)];B.add(loft(L),PIM.tap)}
- // signos en relieve y lengüetas de latón niquelado, que salen de sus ranuras
- rotulo(B,.0560,.0170,12,(x,W0,H0)=>{x.fillStyle='rgba(214,214,206,.80)';tx(x,'+',W0/2+27.4,H0/2+1.6,5.2,'center',700);tx(x,'−',W0/2-24.0,H0/2+1.6,5.2,'center',700)},'pis',MX(0,ht-.0006,0,-Math.PI/2));
- const yb=ht-.0008,T={};for(const s of[1,-1]){const [x0,an,l]=PTC.tab[s],u=[Math.cos(an),Math.sin(an)];B.add(rbox(.0016,.0008,w+.0014,.0003,.01),M.blk2,MX(x0,yb+.0001,0));
-  const S=new THREE.Shape(),c=.0026;S.moveTo(-.0030,-w/2);S.lineTo(l-c,-w/2);S.quadraticCurveTo(l,-w/2,l,-w/2+c);S.lineTo(l,w/2-c);S.quadraticCurveTo(l,w/2,l-c,w/2);S.lineTo(-.0030,w/2);S.closePath();
-  B.add(crease(new THREE.ExtrudeGeometry(S,{depth:.00040,bevelEnabled:true,bevelThickness:.00006,bevelSize:.00006,bevelOffset:-.00006,bevelSegments:1,curveSegments:6}).translate(0,0,-.00020),40),PIM.len,mul(MX(x0,yb,0,0,0,an),MX(0,0,0,Math.PI/2)));T[s]={at:q=>V3(x0+u[0]*q,yb+u[1]*q,0),n:V3(-u[1],u[0],0)}}
- O.cl={};for(const [k,[s,q,d,c]] of Object.entries(cl))O.cl[k]=pinzaCo(B,T[s].at(q),V3(...d),T[s].n,c);B.done();return O}
+/* ----- pila de petaca. cl: pinzas {nombre: [polo (1 o −1), a qué distancia de la tapa muerde, dirección, color]} ----- */
+// tab: de cada lengüeta, su ranura (x), el ángulo con el que sale, lo que se curva hacia la punta y su largo: la corta (+) sale por un extremo de la tapa y la larga (−), por el otro, dobladas a mano hacia arriba
+const PTC={h:.0600,ht:.0670,a:20,r:11,w:.0066,tab:{'1':[.0238,80*DEG,-14*DEG,.0170],'-1':[-.0238,66*DEG,-30*DEG,.0365]}};
+// lengüeta de chapa fina que sale de (x0, y0), con la punta redonda. at(q): el punto a la distancia q de la tapa; dir(q): hacia dónde va ahí
+function tira(x0,y0,an,cu,l,w,t){const T=[],d=.0002;let x=x0,y=y0-.0030;for(let i=0;i*d<=l+.0030+1e-9;i++){const q=i*d-.0030,k=sst(-.0012,.0026,q),e=cl(q/l,0,1),th=Math.PI/2+(an-Math.PI/2)*k+cu*e*e;T.push([x,y,th]);x+=Math.cos(th)*d;y+=Math.sin(th)*d}
+ const en=q=>T[Math.round(cl((q+.0030)/d,0,T.length-1))],r=w/2,Q=[-.0030];for(let q=-.0010;q<.0032;q+=.0006)Q.push(q);for(let q=.0040;q<l-r;q+=.0018)Q.push(q);for(let i=0;i<=9;i++)Q.push(l-r+r*Math.sin(Math.PI/2*i/9));const h=t/2,b=t*.3,L=Q.map(q=>{const [x,y,a]=en(q),v=q<=l-r?r:Math.sqrt(Math.max(1e-9,r*r-(q-l+r)**2)),c=Math.min(b,v*.6),nx=-Math.sin(a),ny=Math.cos(a);return [[-v+c,h],[v-c,h],[v,h-b],[v,-h+b],[v-c,-h],[-v+c,-h],[-v,-h+b],[-v,h-b]].map(([z,n])=>[x+nx*n,y+ny*n,z])});
+ return {g:crease(loft(L),30),at:q=>V3(en(q)[0],en(q)[1],0),nor:q=>V3(-Math.sin(en(q)[2]),Math.cos(en(q)[2]),0)}}
+// símbolo del contenedor tachado, en milímetros
+const conte=(x,X,Y,s,c)=>{x.strokeStyle=c;x.fillStyle=c;x.lineWidth=s*.07;x.strokeRect(X-s*.24,Y-s*.18,s*.48,s*.52);x.fillRect(X-s*.32,Y-s*.32,s*.64,s*.09);x.beginPath();x.arc(X+s*.16,Y+s*.42,s*.085,0,7);x.fill();x.beginPath();x.moveTo(X-s*.44,Y-s*.44);x.lineTo(X+s*.44,Y+s*.50);x.moveTo(X+s*.44,Y-s*.44);x.lineTo(X-s*.44,Y+s*.50);x.stroke();x.fillRect(X-s*.40,Y+s*.60,s*.80,s*.09)};
+function petaca(cl_){const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r,w}=PTC,G=vaso3(estadio(a,r),h,.0009),K=COARSE?9:13,W=Math.round(G.per*K),H=Math.round(h*1000*K);
+ // camisa: plateada, con una franja de grafito y los datos; vuelta entera, empezando por el centro de la espalda
+ const dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#a3a6a7';x.fillRect(0,0,W,H);
+  // cepillado muy fino de la camisa, de arriba abajo
+  let q=7;const rn=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<W;i+=2){const v=rn();x.fillStyle=v>.5?'rgba(255,255,255,'+(.10*(v-.5)).toFixed(3)+')':'rgba(20,24,28,'+(.12*(.5-v)).toFixed(3)+')';x.fillRect(i,0,2,H)}
+  x.setTransform(K,0,0,K,W/2,0);const y=h*1000,p=G.per;x.textBaseline='alphabetic';
+  // costura de la camisa, en la espalda
+  for(const u of[-1,1]){x.fillStyle='rgba(30,33,36,.38)';x.fillRect(u*p/2-.12,0,.24,y);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(u*p/2+.14,0,.12,y)}
+  // franja
+  x.fillStyle='#24282d';x.fillRect(-p/2,18.4,p,20.6);x.fillStyle='#a02a2c';x.fillRect(-p/2,39.6,p,1.5);x.fillStyle='rgba(235,236,234,.85)';x.fillRect(-p/2,17.5,p,.45);
+  x.fillStyle='#eceae2';tx(x,'4,5 V',0,34.0,14.6,'center',800);
+  x.fillStyle='#1f2327';tx(x,'ALCALINA',-19.6,47.4,4.6,'left',800);tx(x,'3LR12',19.6,47.4,4.6,'right',700);tx(x,'62 × 22 × 67 mm',-19.6,51.4,2.0,'left',500);tx(x,'tres elementos de 1,5 V',19.6,51.4,2.0,'right',500);
+  // en los extremos, el signo de la lengüeta que sale por ahí
+  for(const u of[-1,1]){x.fillStyle='#eceae2';tx(x,u>0?'+':'−',u*36.8,33.2,12.5,'center',700);x.fillStyle='#1f2327';tx(x,u>0?'lengüeta corta':'lengüeta larga',u*36.8,46.0,2.1,'center',600)}
+  // espalda: avisos, contenedor tachado, código de barras y caducidad estampada
+  const s=p/2;x.fillStyle='#d9d8d1';['No recargar.','No arrojar al fuego.','No cortocircuitar.','Respetar la polaridad.'].forEach((t,i)=>tx(x,t,-s+3.2,23.4+3.5*i,2.25,'left',500));conte(x,-s+20.4,48.6,6.2,'rgba(28,30,33,.85)');
+  x.fillStyle='#e9e8e2';x.fillRect(s-26.4,20.8,22.6,15.4);x.fillStyle='#1b1d20';let c=s-24.6;while(c<s-6.2){const k=.22+.22*Math.floor(rn()*3);x.fillRect(c,22.0,k,10.2);c+=k+.25+.25*Math.floor(rn()*2)}tx(x,'4 006381 333931'.replace(/\d/g,()=>Math.floor(rn()*10)),s-15.1,35.2,2.2,'center',500);
+  x.fillStyle='rgba(28,30,33,.82)';{const T='CAD. 03-2030';let u=-s+3.4;x.font='600 3.0px ui-monospace,Menlo,Consolas,monospace';x.textAlign='left';for(const k of T){x.fillText(k,u,47.0+.18*rn());u+=2.0}}x.setTransform(1,0,0,1,0,0)};
+ const t=canvasTex(W,H,dib);t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=8;FONTS.push(()=>{dib(t.image.getContext('2d'));t.needsUpdate=true});
+ B.add(G,mat('#ffffff',.40,.62,{map:t,grain:.000010,gs:.02,cloud:.30,scr:.55,id:'pilv'}));
+ // tapa negra que abraza el vaso, con un reborde fino, y el fondo, también negro
+ {const e=(k,y)=>estadio(a,r+.45-k).map(p=>[mm(p[0]),y,mm(p[1])]);B.add(loft([e(.45,h-.0085),e(.10,h-.0084),e(0,h-.0080),e(0,h-.0040),e(0,h),e(0,ht-.0013),e(.14,ht-.0006),e(.45,ht-.00015),e(.9,ht),e(1.7,ht),e(1.95,ht-.0002),e(2.15,ht-.0006),e(4,ht-.0006),e(7,ht-.0006),e(r+.45,ht-.0006)]),PIM.tap)}
+ // signos en relieve y lengüetas de latón estañado, que salen de sus ranuras
+ const yb=ht-.0006,T={};rotulo(B,.0560,.0170,14,(x,A,C)=>{x.fillStyle='rgba(206,206,198,.62)';tx(x,'+',A/2+14.6,C/2+1.8,5.0,'center',700);tx(x,'−',A/2-14.6,C/2+1.8,5.0,'center',700)},'pis',MX(0,yb+.00012,0,-Math.PI/2));
+ for(const s of[1,-1]){const [x0,an,cu,l]=PTC.tab[s],q=T[s]=tira(x0,yb,an,cu,l,w,.00045);B.add(q.g,PIM.len).add(rbox(.0021,.0010,w+.0016,.0003,.01),M.blk2,MX(x0,yb-.0003,0))}
+ O.cl={};for(const [k,[s,q,d,c]] of Object.entries(cl_))O.cl[k]=pinzaCo(B,T[s].at(q),V3(...d),T[s].nor(q),c);B.done();return O}
 /* ----- pila de 9 V ----- */
 const P9={w:26.5,d:17.5,h:.0455};
 function pila9(cl){const O=apa('pil9'),B=O.B=new Cuerpo(O.g),{w,d,h}=P9,G=vaso3(cuadro(w,d,2.2),h,.0007),K=12,W=Math.round(G.per*K),H=Math.round(h*1000*K),dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#2b2d30';x.fillRect(0,0,W,H);x.fillStyle='#2a6f86';x.fillRect(0,0,W,H*.27);x.fillStyle='#b9bdbe';x.fillRect(0,H*.27,W,.5*K);x.setTransform(K,0,0,K,W/2,0);x.fillStyle='#e8e7df';tx(x,'9 V',0,28.6,12.5,'center',800);tx(x,'ALCALINA',0,34.4,2.9,'center',700);tx(x,'6LR61',0,38.4,2.7,'center',600);tx(x,'+',6.4,8.6,6.0,'center',700);tx(x,'−',-6.4,8.6,6.0,'center',700);x.fillStyle='#a9aeb0';for(const u of[-1,1])['No recargar.','No arrojar al fuego.'].forEach((t,i)=>tx(x,t,u*(w/2+d/2),24+2.6*i,1.55,'center',500));x.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,dib);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{dib(t.image.getContext('2d'));t.needsUpdate=true});

@@ -4,6 +4,8 @@
 // Ventana estrecha con la guía al lado (tableta tumbada, media pantalla): si los botones y el panel no caben en la misma fila, los botones quedan en una y el panel baja un renglón (clase «ang»; amp_css.html). Si ni así caben los botones, van en dos filas y el panel, debajo («ang2»)
 const ANG=()=>{let a=false,c=false;if(!PM()){let w=16;for(const q of document.querySelectorAll('.ctls .ctl>*'))if(q.offsetParent)w+=q.offsetWidth+6;a=w+mcBox.offsetWidth+14>box.clientWidth;c=w>box.clientWidth}document.body.classList.toggle('ang',a);document.body.classList.toggle('ang2',c)};
 {const f=fitV0;fitV0=()=>{ANG();return f()}}
+// una fila de botones que pasa del centro reserva toda su franja, también el centro justo: por esa rendija el encuadre metía la pieza más alta y dejaba el montaje a un lado (como en cua_ven.js)
+deskZones=(f=>br=>{const Z=f(br);for(const z of Z)if(z.ex<=.0301)z.ex=1e-6;return Z})(deskZones);
 const ventanitas=(P,o={})=>{const L=[].concat(P),uno=!Array.isArray(P),T=['vfi','vfd','viz','vde','vsi','vsd','vbe'],pon=K=>L.forEach((p,i)=>{for(const c of T)p.el.classList.toggle(c,c===K[i])}),hue=(a,b,m)=>a.right+m>b.left&&a.left-m<b.right&&a.bottom+m>b.top&&a.top-m<b.bottom,
  cabe=()=>{const b=box.getBoundingClientRect(),A=L.map(p=>p.el.getBoundingClientRect()).filter(a=>a.width),Q=[...document.querySelectorAll('.ctls .ctl>*')].filter(q=>q.offsetParent).map(q=>q.getBoundingClientRect());if(!PM())Q.push(mcBox.getBoundingClientRect());return A.every((a,i)=>a.top>=b.top+4&&a.right<=b.right-4&&a.left>=b.left&&a.bottom<=b.bottom&&!Q.some(q=>hue(a,q,6))&&!A.some((c,j)=>j>i&&hue(a,c,6)))},
  lis=d=>uno?[d]:d,prod=X=>X.reduce((A,l)=>A.flatMap(a=>l.map(k=>[...a,k])),[[]]);

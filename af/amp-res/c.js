@@ -18,14 +18,17 @@ function setBat(k){if(k===S.bat)return;S.bat=k;pilas();cablesP();const p=PIL[k].
 function setU(k,u){u=cl(u,0,1);if(u===S.u[k])return;SON.cursor(RHO[k].g.position,(u-S.u[k])*RHO[k].rec,2.2);S.u[k]=u;RHO[k].set(u);mide();sig()}
 function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
-function pilas(){PIL.forEach((p,i)=>{p.g.visible=i===S.bat})}
+// la que no se usa ni se ve ni se puede pinchar
+const CAPA=new Map();function pilas(){PIL.forEach((p,i)=>{const on=i===S.bat;p.g.visible=on;p.g.traverse(q=>{if(!q.isMesh)return;if(!CAPA.has(q))CAPA.set(q,q.layers.mask);q.layers.mask=on?CAPA.get(q):0})})}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{vm:[-.262,-.120,.10],pil:[-.236,.085,.10],ra:[-.078,.105,.04],rb:[.070,.135,-.03],am:[.236,-.045,-.12]},T:{vm:[-.122,-.325,.06],pil:[-.140,.004,.10],ra:[-.014,.005,.03],rb:[.108,.012,-.03],am:[.098,.345,-.06]}};
 let LK='';
 const K=k=>({C1:()=>[PIL[S.bat].sal(PIL[S.bat].cl.cp),RA.sal(RA.cl.c)],C2:()=>[RA.sal(RA.cl.e),RB.sal(RB.cl.c)],C3:()=>[RB.sal(RB.cl.e),AM.sal(AM.cl['10A'])],C4:()=>[AM.sal(AM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.cn)],V1:()=>[VM.sal(VM.cl.V),PIL[S.bat].sal(PIL[S.bat].cl.vp)],V2:()=>[VM.sal(VM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.vn)]})[k]();
-const VIA={S:{C1:{v:[[-.150,.205],[-.095,.220]]},C2:{v:[[-.045,.212],[.005,.222]]},C3:{v:[[.104,.238],[.160,.205],[.182,.080]]},C4:{v:[[.262,.060],[.236,.190],[.120,.282],[-.080,.292],[-.215,.225]]}},T:{C1:{v:[[-.070,.108],[-.018,.112]]},C2:{v:[[.018,.110],[.062,.118]]},C3:{v:[[.098,.108],[.042,.150],[.028,.260],[.036,.372]]},C4:{v:[[.104,.404],[.040,.418],[-.050,.372],[-.128,.240],[-.158,.110]]},V1:{v:[[-.088,-.262],[-.110,-.150]]},V2:{v:[[-.120,-.255],[-.140,-.150]]}}};
-function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.v,v)}
+// los dos del voltímetro, que está al lado de la pila: bajan casi hasta la mesa y suben a la pinza en un arco; u: hacia qué lado se abren
+const arcoV=u=>(a,b)=>{const q=(t,y,x)=>[a.p.x+(b.p.x-a.p.x)*t+u*x,y,a.p.z+(b.p.z-a.p.z)*t];return {v:[q(.30,.010,.007),q(.66,.006+b.p.y*.36,.010)],k2:.018}};
+const VIA={S:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.150,.205],[-.095,.220]]},C2:{v:[[-.045,.212],[.005,.222]]},C3:{v:[[.104,.238],[.160,.205],[.182,.080]]},C4:{v:[[.262,.060],[.236,.190],[.120,.282],[-.080,.292],[-.215,.225]]}},T:{C1:{v:[[-.070,.108],[-.018,.112]]},C2:{v:[[.018,.110],[.062,.118]]},C3:{v:[[.098,.108],[.042,.150],[.028,.260],[.036,.372]]},C4:{v:[[.104,.404],[.040,.418],[-.050,.372],[-.128,.240],[-.158,.110]]},V1:{v:[[-.088,-.262],[-.110,-.150]]},V2:{v:[[-.120,-.255],[-.140,-.150]]}}};
+function cable(k){const [a,b]=K(k),w=VIA[LK][k]||{},v=typeof w==='function'?w(a,b):w;HZ.set(k,a,b,v.v,v)}
 function cablesP(){for(const k of['C1','C4','V1','V2'])cable(k);COR.pon()}
 const RTP={vm:[0,.030],am:[0,.030]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['vm',VM],['pil',PT],['pil',P9V],['ra',RA],['rb',RB],['am',AM]])o.sit(...L[k]);pilas();for(const k of['C2','C3'])cable(k);cablesP();

@@ -1,6 +1,6 @@
 {
  "amp-res": {
-  "file": "app-amp-resistencia-interna.html",
+  "file": "_amp-res.html",
   "h4": "Resistencia interna de una pila",
   "name": "amp-resistencia-interna",
   "lab": "ampliacion",
@@ -15,9 +15,9 @@
   "js": "window.__frz=true;",
   "wait": 500,
   "crop": [
-   60,
-   250,
-   2720
+   40,
+   170,
+   2780
   ]
  },
  "amp-con": {
@@ -105,7 +105,7 @@
   ]
  },
  "amp-ind": {
-  "file": "_amp-ind.html",
+  "file": "app-amp-induccion.html",
   "h4": "Inducción electromagnética",
   "name": "amp-induccion",
   "lab": "ampliacion",
