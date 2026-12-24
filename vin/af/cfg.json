@@ -322,12 +322,12 @@
   "view": [
    -0.1,
    0.3,
-   1.02,
-   0.005,
-   0.112,
+   1.14,
+   0.1,
+   0.105,
    -0.09
   ],
-  "js": "__app.setL(.5);__app.pulsa();for(let i=0;i<70;i++)__app.paso(.02);__app.pulsa();__app.paso(.05);__app.D.A=.006;__app.wSync();window.__frz=true;",
+  "js": "__app.setL(.5);__app.pulsa();for(let i=0;i<110;i++)__app.paso(.02);__app.D.A=.006;__app.wSync();window.__frz=true;",
   "wait": 400,
   "crop": [
    30,
@@ -495,9 +495,9 @@
   "view": [
    0.02,
    0.3,
-   1.06,
-   0.015,
-   0.125,
+   1.2,
+   -0.008,
+   0.122,
    0.0
   ],
   "js": "__app.setPart(1);__app.S().v=1;__app.applyState();__app.D.e=0;__app.D.f=4.2;__app.D.ct=1.91;__app.wSync();__app.LUZ.todo();window.__frz=true;",
