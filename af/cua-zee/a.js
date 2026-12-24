@@ -1,6 +1,6 @@
 /* ================= el banco y lo que lleva encima ================= */
 const BAN=new THREE.Group();SC.add(BAN);const BAB=new Body(BAN);bancoZ(BAB);for(const x of[XL1,XFP,XL2,XPO,XL3,XCA])jinZ(BAB,x);BAB.done();
-const IMA=imanZ(SC,XIM),LAM=lamparaZ(SC,XIM),LE1=lenteZ(SC,XL1,50),FAB=fabryZ(SC,XFP),LE2=lenteZ(SC,XL2,300),LE3=lenteZ(SC,XL3,50),CAZ=camaraZ(SC,XCA);LAM.B.done;
+const IMA=imanZ(SC,XIM),LAM=lamparaZ(SC,XIM),LE1=lenteZ(SC,XL1,50),FAB=fabryZ(SC,XFP),LE2=lenteZ(SC,XL2,300),LE3=lenteZ(SC,XL3,50),CAZ=camaraZ(SC,XCA);
 /* ================= el polarizador: en su corredera o tumbado en la mesa ================= */
 const POB=polarZ(SC),POM=polarZ(SC);POB.g.position.set(XPO,ZYA,0);POM.g.applyMatrix4(mul(MX(POT[0],.0064,POT[1],0,POT[2]),MX(0,0,0,0,0,Math.PI/2)));
 /* ================= la fuente, el ordenador y los cables ================= */
