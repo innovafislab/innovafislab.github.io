@@ -53,7 +53,7 @@ FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setR
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(PSU.g,0,.08,-.1),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.05,-.12),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
 SON.trafo('red',()=>PSO.fue(),.020);SON.capa('ven',{r:'r',f:[['lowpass',1100],['peaking',240,1.2,7],['peaking',520,1.6,5]],par:[[166,.05],[332,.028],[498,.012]],fl:.9,g:.017,p:()=>PSO.ord()});
-SON.capa('hus',{r:'roz',vk:.7,f:[['highpass',280],['peaking',600,1.2,6],['lowpass',2800]],g:.5,t:.4,p:()=>PSO.vol()});SON.capa('pal',{r:'roz',f:[['highpass',900],['lowpass',6000]],g:.34,t:.3,p:()=>PSO.pol()});
+SON.capa('hus',{r:'roz',vel:1,f:[['highpass',280],['peaking',600,1.2,6],['lowpass',2800]],g:.17,t:.5,p:()=>PSO.vol()});SON.capa('pal',{r:'roz',vel:1,f:[['highpass',900],['lowpass',6000]],g:.30,t:.5,p:()=>PSO.pol()});
 SON.cada(dt=>{SON.pon('red',1,1,.12);SON.pon('ven',1,1,.3);D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.8)),.8+.5*Math.min(1,D.v/.6),.035);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.8)),.85+.4*Math.min(1,D.va/30),.03)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
 function sPol(on){const a=V3(XPO,ZYA-.07,0),b=V3(LY().pot[0],0,LY().pot[1]),va=t=>{SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.12,a:.02,s:.10,d:.07,p:a,t});SON.metal(a,.42,1.05,t+.17)},to=t=>{for(let i=0;i<3;i++)SON.roce({f:[['bandpass',3300,.9],['highpass',1500]],v:.06,a:.008,d:.045,p:a,t:t+i*.095})},me=t=>SON.madera(b,.75,.82,t);if(on){me(0);va(.16);to(.42)}else{to(0);va(.24);me(.52)}}

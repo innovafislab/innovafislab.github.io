@@ -52,8 +52,8 @@ const CAP1=document.createElement('figcaption'),CAP2=document.createElement('fig
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba un poco; los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato rozan al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
-SON.aro=(p,e)=>{SON.roce({f:[['bandpass',e?2600:2200,.8]],v:e?.10:.08,a:.02,s:.03,d:.05,p});SON.toca('sel',e?.42:.26,p,{i:0,k:e?.86:.74,t:e?.07:0})}; // un filtro que entra en su tubo (e: 1) o sale de él
-SON.trafo('red',()=>PSO.fue());SON.capa('reo',{r:'zip',vel:1,f:[['highpass',700],['lowpass',7500]],g:.42,p:()=>PSO.reo(),t:.3}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
+SON.aro=(p,e)=>SON.mete(p,e?.8:.5,e?.95:1.12); // un filtro que entra en su tubo (e: 1) o sale de él
+SON.trafo('red',()=>PSO.fue());SON.capa('reo',{r:'zip',vel:1,f:[['highpass',900],['lowpass',7500]],g:.40,p:()=>PSO.reo(),t:.5}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
 {let u=S.rh,v=0;SON.cada(dt=>{SON.pon('red',S.on?.42:0,1,.06);const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?.25+.75*v:0,.70+.65*v,.03)})}
 /* ================= mandos ================= */
 const sig=()=>{mide(.02);pant();mcSync();invalidate()};

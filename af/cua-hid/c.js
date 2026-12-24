@@ -29,7 +29,7 @@ function wSync(){FAT.D.set(Math.max(0,D.kv).toFixed(1).padStart(4,'0'));for(let 
 function layout(){sitio();monta(S.k);SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FAT.g,0,.08,-.1),man:()=>PSO.w(FAT.k.g),tub:()=>V3(0,YT,ZT)};
-SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',f:[['highpass',800],['lowpass',7000]],g:.5,t:.3,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
+SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vel:1,f:[['highpass',900],['lowpass',7000]],g:.24,t:.5,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
 SON.cada(dt=>{SON.pon('red',.55+.45*Math.min(1,D.kv/6),1,.12);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 // cambio de tubo: uno sale de sus brazos y se deja en la mesa; el otro se coge y entra
 function sTubo(){const p=PSO.tub(),m=V3(MES[0],0,MES[1]);SON.metal(p,.34,1.15);SON.cristal(p,.26,.92,.05);SON.madera(m,.45,1.1,.34);SON.cristal(m,.30,1,.35);SON.cristal(m,.22,1.08,.56);SON.metal(p,.36,1,.86);SON.metal(p,.26,1.2,.95)}

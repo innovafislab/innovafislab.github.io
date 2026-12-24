@@ -35,7 +35,7 @@ function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)ha
 function layout(){calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.05,-.1),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
-SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vk:1.25,f:[['highpass',1500],['lowpass',9000]],g:.36,t:.3,p:()=>PSO.amp()}); // la corredera del calibre
+SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vel:1,f:[['highpass',1500],['lowpass',9000]],g:.32,t:.5,p:()=>PSO.amp()}); // la corredera del calibre
 SON.cada(dt=>{SON.pon('red',.6+.4*Math.min(1,D.kv/4),1,.12);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};

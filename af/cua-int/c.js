@@ -33,8 +33,8 @@ function wSync(){PIL[0].g.visible=!S.on;PIL[1].g.visible=!!S.on;PAN.g.position.x
 /* ================= lo que se oye ================= */
 // la fuente del láser apenas zumba; la base de hierro roza la mesa al arrastrarla; las placas de vidrio, la de aluminio y la montura de la lente suenan cada una a lo suyo al ponerlas y al dejarlas
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),las:()=>PSO.w(LAS),por:()=>PSO.w(POR),len:()=>PSO.w(PLE),pan:()=>PSO.w(PAN.g,0,.05,0),mes:k=>V3(MES[k][0],0,MES[k][1])};
-SON.trafo('red',()=>PSO.las(),.010);SON.capa('arr',{r:'roz',vk:.75,f:[['highpass',260],['peaking',430,1.5,8],['peaking',950,1.5,6],['lowpass',3400]],g:.9,t:.5,p:()=>PSO.pan()});
-SON.cada(dt=>{SON.pon('red',S.on?1:0,1,.10);D.v*=Math.exp(-dt/.07);SON.pon('arr',Math.min(1,Math.pow(D.v/60,.8)),.85+.35*Math.min(1,D.v/90),.035)});
+SON.trafo('red',()=>PSO.las(),.010);SON.capa('arr',{r:'roz',vel:1,f:[['highpass',260],['peaking',430,1.5,8],['peaking',950,1.5,6],['lowpass',3400]],g:.27,t:.5,p:()=>PSO.pan()});
+SON.cada(dt=>{SON.pon('red',S.on?1:0,1,.10);D.v*=Math.exp(-dt/.07);SON.pon('arr',Math.min(1,Math.pow(D.v/60,.8)),.75+.5*Math.min(1,D.v/90),.035)});
 const sPla=(k,p,t,mesa)=>{SON.roce({f:[['bandpass',k===1?3400:2800,.8],['highpass',900]],v:.08,a:.02,s:.03,d:.06,p,t});SON[k===1?'metal':'cristal'](p,mesa?.30:.20,k===1?1.35:1.25,t+.07);if(mesa)SON.madera(p,.28,1.5,t+.07)},
  sMor=t=>SON.toca('boton',.40,PSO.por(),{i:1,k:.9,t}),sLen=(p,t)=>{SON.roce({f:[['bandpass',1700,.8]],v:.10,a:.01,s:.03,d:.05,p,t});SON.toca('sel',.42,p,{i:0,k:.8,t:t+.05})};
 function sCambio(a,b){sMor(0);sPla(a,PSO.por(),.05,0);sPla(a,PSO.mes(a),.20,1);sPla(b,PSO.por(),.36,0);sMor(.47);if((a===1)!==(b===1))sLen(b===1?PSO.len():V3(LEM[0],0,LEM[1]),.60)}

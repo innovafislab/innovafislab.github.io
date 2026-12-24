@@ -19,7 +19,7 @@ const SON=(()=>{const K='ifl:son',rn=Math.random;let c=null,M=null,on=true,A=[],
  bucle=(t,k,T=0)=>{const b=c.createBufferSource(),q=MUEB[t];b.buffer=q?G[t][0].b:ruido(t);b.loop=true;if(q){b.loopStart=q[0];b.loopEnd=q[1]}if(k)b.playbackRate.value=k;b.start(T,q?q[0]+rn()*(q[1]-q[0]):rn()*2.5);return b},
  // las grabaciones, una vez abierto el audio; o: dónde empieza de verdad cada una
  carga=()=>{for(const n in MUE)G[n]=MUE[n].map(s=>{const q={},b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);try{const r=c.decodeAudioData(u.buffer,a=>{const d=a.getChannelData(0);let m=0,i=0;for(const v of d)m=Math.max(m,Math.abs(v));while(i<d.length&&Math.abs(d[i])<.03*m)i++;q.b=a;q.o=Math.max(0,i/a.sampleRate-.0008)},()=>{});if(r&&r.catch)r.catch(()=>{})}catch(e){}return q})},
- abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.9;const q=c.createDynamicsCompressor();q.threshold.value=-14;q.ratio.value=4;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);if(c.createConvolver){const r=c.createConvolver(),w=c.createGain();r.buffer=sala();w.gain.value=.30;M.connect(w);w.connect(r);r.connect(q)}carga();for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
+ abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.9;const q=c.createDynamicsCompressor();q.threshold.value=-14;q.ratio.value=4;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);if(c.createConvolver){const r=c.createConvolver(),w=c.createGain();r.buffer=sala();w.gain.value=.10;M.connect(w);w.connect(r);r.connect(filt([['lowpass',4000]],q)[0])}carga();for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
  vale=()=>on&&c&&c.state!=='closed'&&!document.hidden;
  const O={get on(){return on},get c(){return c},abre,vale,alAbrir(f){A.push(f);if(c)f()},cada(f){T_.push(f)},
   tic(){const t=performance.now();if(t-tt<45)return;const dt=Math.min(.5,(t-tt)/1000);tt=t;if(vale())for(const f of T_)f(dt)},
@@ -35,18 +35,19 @@ const SON=(()=>{const K='ifl:son',rn=Math.random;let c=null,M=null,on=true,A=[],
   roce(o){const r=o.r||'roz';if(!vale()||!hay(r))return;const T=c.currentTime+(o.t||0),g=sal(o.p,1),h=c.createGain(),[e]=filt(o.f,h),b=bucle(r,o.k,T),v=o.v,a=o.a??.02,d=o.d;h.connect(g);b.connect(e);h.gain.setValueAtTime(0,T);h.gain.linearRampToValueAtTime(v,T+a);if(o.s)h.gain.setValueAtTime(v*(.8+.4*rn()),T+a+o.s);h.gain.exponentialRampToValueAtTime(v*.0008+1e-6,T+a+(o.s||0)+d);b.stop(T+a+(o.s||0)+d+.05)},
   // ----- mandos e instrumentos -----
   boton(p,v=1){this.toca('boton',.50*v,p,{i:0});this.toca('boton',.30*v,p,{i:1,t:.085+.03*rn()})},
-  interruptor(p,v=1){this.toca('inter',.85*v,p)},
+  interruptor(p,v=1){this.toca('inter',.62*v,p)},
   // un paso de un selector giratorio
   selector(p,v=1){this.toca('sel',.50*v,p)},
   tecla(p,v=1){this.toca('tecla',.35*v,p)},
   rele(p,v=1,t=0){this.toca('rele',.45*v,p,{t,lp:2600})},
   metal(p,v=1,k=1,t=0){this.toca('metal',.5*v,p,{k,t})},
   cristal(p,v=1,k=1,t=0){this.toca('vidrio',.5*v,p,{k,t})},
+  mete(p,v=1,k=1,t=0){this.toca('mete',.5*v,p,{k,t})},
   madera(p,v=1,k=1,t=0){this.toca('madera',.8*v,p,{k,t})},
   // un golpe en el tablero y, detrás, lo que tintinea encima
-  mesa(v=1){this.toca('mesa',2.0*v,null);this.toca('madera',1.0*v,null,{k:.70});for(let i=0;i<3;i++)this.toca(['metal','vidrio','sel'][i],(.03+.05*rn())*v,null,{t:.018+.05*i+.04*rn(),k:1.1+.5*rn()})},
+  mesa(v=1){this.toca('mesa',1.5*v,null);this.toca('madera',1.0*v,null,{k:.70});for(let i=0;i<3;i++)this.toca(['metal','vidrio','sel'][i],(.010+.020*rn())*v,null,{t:.018+.05*i+.04*rn(),k:1.1+.5*rn()})},
   // el transformador de una fuente. F: cómo lo deja oír su caja
-  trafo(id,p,g=.017,F=[['peaking',400,1.2,5],['lowpass',2400,.5]]){this.capa(id,{r:'red',f:F,g:Math.min(g,.021)*2.4,p})},
+  trafo(id,p,g=.017,F=[['lowshelf',260,.7,5],['lowpass',1700,.5]]){this.capa(id,{r:'red',f:F,g:Math.min(g,.021)*2.4,p})},
   pasa(){on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}if(on)abre();else if(c)c.suspend().catch(()=>{});ui();return on}};
  const ui=()=>{const b=$('#sndBtn');if(!b)return;b.classList.toggle('mudo',!on);b.setAttribute('aria-pressed',on);b.title=on?'Quitar el sonido':'Activar el sonido';b.setAttribute('aria-label',b.title)};O.ui=ui;
  for(const e of['pointerdown','keydown','touchend'])addEventListener(e,abre,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(!c)return;if(document.hidden)c.suspend().catch(()=>{});else if(on)c.resume().catch(()=>{})});
