@@ -32,5 +32,7 @@ require('./base.js')({p:'_mec-gir.html',w:1280,h:720},async({p,ev,S,P,w,drag,ok}
  // sonido y reinicio
  await p.click('#sndBtn');await w(100);const m1=await ev(()=>localStorage.getItem('ifl:mudo'));await p.click('#sndBtn');await w(100);ok('el altavoz calla y vuelve',m1==='1'&&await ev(()=>localStorage.getItem('ifl:mudo'))!=='1',m1);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(900);s=await S();d=await D();ok('reinicio',s.p===0&&s.h===.6&&d.e===0&&d.y===.6,s);ok('con la vista de la parte I',nz(await ev(()=>__app.camState().az),-.20)<.01,await ev(()=>__app.camState().az));
+ // al salir en la parte II y volver, la misma vista y los recuadros en el mismo sitio
+ await p.locator('#ptabs .tab').nth(1).click();await w(900);{const f=()=>ev(()=>{const c=__app.camState(),q=document.querySelector('#pinL').getBoundingClientRect(),m=document.querySelector('.mctl').getBoundingClientRect();return [c.dist*1000,c.TG.x*1000,c.TG.z*1000,q.left,q.top,m.height].map(Math.round)}),a=await f();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);await w(1500);const b=await f(),s1=await S();ok('al volver en la parte II, la misma vista',s1.p===1&&a.every((v,i)=>Math.abs(v-b[i])<4),[a,b])}
  const I0=await ev(()=>__app.HP.I),X=[];for(const c of['AB12','AB12']){await p.goto('http://localhost:8790/_mec-gir.html?c='+c);await p.waitForFunction(()=>window.__app);X.push(await ev(()=>__app.HP.I))}ok('el código cambia el giróscopo y se repite',X[0]!==I0&&X[0]===X[1],[I0,X]);
 });
