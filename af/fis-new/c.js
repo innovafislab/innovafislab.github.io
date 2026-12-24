@@ -43,7 +43,7 @@ function setG(v){v=cl(v,GMIN,GMAX);if(v===S.g||!libre())return;S.g=v;sig()}
 function soltar(){if(!libre()||D.g!==S.g&&Math.abs(D.g-S.g)>.5)return;D.g=S.g;D.L=lanza(S.g-G0);D.f=1;D.t=0;D.x3=D.x4=0;D.hf=0;USO.ev('soltar');sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p||!libre())return;S.p=i;USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,g:S.g,d:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});PUE._x=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});PUE._x=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -52,7 +52,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closest('input,button,textarea,a')||WIN)return;e.preventDefault();soltar()});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.15,.46],T:[.92,.52],P:[.12,.44]};
+const VW={S:[-.80,.37],T:[-1.05,.42],P:[-.66,.36]};
 function layout(){box.classList.toggle('alto',TALL);wSync()}
 const cerca=(x,y,z,d,a,e)=>()=>[MO.localToWorld(V3(mm(x),mm(y),mm(z))),d,a,e];
 const KEYS={pue:{grab(h){if(!libre())return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const x0=p.x,g0=S.g;return {move(){const q=planePt(n,h.point);if(q)setG(g0+(q.x-x0)*100)}}},dbl:()=>[PUE.localToWorld(V3(0,.118,-.072)),.36,-.42,.42]},car:{tap:soltar,dbl:()=>[CAR.localToWorld(V3(.065,.030,0)),.46,-.30,.48]},dis:{tap:soltar,dbl:()=>[DIS.g.getWorldPosition(V3()).add(V3(0,-.012,0)),.38,-.46,.30]},cro:{dbl:()=>[TMG.localToWorld(V3(0,.066,.060)),.44,TMG.rotation.y,.30]},pol:{dbl:cerca(1512,112,0,.34,.62,.36)},mas:{dbl:()=>[MAS.localToWorld(V3(0,.05,0)),.34,.30,.14]},reg:{dbl:()=>[MO.localToWorld(V3(mm(10*D.g),mm(NEW.yr),-.040)),.30,0,.85]},cal:{tap(){if(S.p&&libre())MED.show()},dbl:false}};
@@ -60,7 +60,7 @@ tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g])g.userData.noFit=true;
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,TALL?-.26:PM()?-.30:YSU,z);return o};
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);return o};
 
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.userData.noFis=true;q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q},plano=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:lin(c),toneMapped:false,depthTest:false,transparent:true},o));

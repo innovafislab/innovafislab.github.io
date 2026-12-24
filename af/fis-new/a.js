@@ -4,7 +4,7 @@ const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKw
 paredF();mesaSuave();
 /* ================= el mueble llega hasta el suelo ================= */
 // Zócalo oscuro, metido hacia dentro, y la sombra que deja alrededor. En las demás prácticas no se ve
-const YSU=-.900;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>o.userData.noFit=true);
+const YSU=-.800;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>o.userData.noFit=true);
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:new THREE.Vector2(w/2-.075,d/2-.075)}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform vec2 h;void main(){vec2 q=abs(p)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.),a=.62*exp(-max(d,0.)*13.)+.20*exp(-max(d,0.)*3.2);a*=1.-smoothstep(.55,.85,max(q.x,q.y));gl_FragColor=vec4(.02,.022,.026,a);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(w+1.7,d+1.7),m);q.rotation.x=-Math.PI/2;q.position.set(cx,YSU+.0008,cz);q.raycast=()=>{};q.userData.noFit=true;q.renderOrder=-1;SC.add(q);RF.hide.push(q)}
 /* ================= el carril ================= */
 // MO: todo el montaje; su origen, el cero de la regla del carril, en la mesa. En él, x son milímetros de la regla
@@ -24,10 +24,10 @@ const enB=(x,y,z)=>{const v=V3(mm(x),mm(y),mm(z)).applyMatrix4(DIS.g.matrix);ret
 SOP.add(conTapas(new THREE.TubeGeometry(CDI,130,.0021,12,false)),MF.esp);
 const EMB=(()=>{const p=CDI.getPointAt(1),t=CDI.getTangentAt(1),q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),t);return emboloP(SOP,MO,new THREE.Matrix4().compose(p,q,V3(1,1,1)))})();SOP.done();
 /* ================= la puerta fotoeléctrica ================= */
-// PUE se corre a lo largo del carril; su origen, el haz. CLP: sus tres clavijas, con el cable hacia la izquierda
-const PUE=new THREE.Group();MO.add(PUE);const PB=new Body(PUE);puertaN(PB);const CLP=[0,1,2].map(i=>mul(encPH(i),MX(0,0,0,0,0,Math.PI/2)));[M.red,M.blu,M.yel].forEach((c,i)=>clavA(PB,CLP[i],c));PB.done();
+// PUE se corre a lo largo del carril; su origen, el haz. CLP: sus tres clavijas, giradas por el peso del cable, que sale hacia abajo y hacia la izquierda
+const PUE=new THREE.Group();MO.add(PUE);const PB=new Body(PUE);puertaN(PB);const CLP=[0,1,2].map(i=>mul(encPH(i),MX(0,0,0,0,0,.80)));[M.red,M.blu,M.yel].forEach((c,i)=>clavA(PB,CLP[i],c));PB.done();
 /* ================= el portapesas ================= */
-// Al principio, su cara de abajo queda 80 cm por encima del suelo
+// Al principio, su cara de abajo queda 80 cm por encima del suelo, a la altura del tablero
 const YP0=YSU+.800,MAS=new THREE.Group();MO.add(MAS);const MB=new Body(MAS);portaN(MB);MB.done();
 /* ================= el cronómetro ================= */
 // Sobre una banqueta de madera, para que se vea entero por encima del carril
@@ -38,9 +38,9 @@ const CLT={Ia:[M.blu,-.95],Ib:[M.red,-.60],'1r':[M.red,-.58],'1b':[M.blu,-.55],'
 const A3=v=>[v.x,v.y,v.z],RCB=.0018,sal=(M_,m,l=0)=>{const q=mul(M_,m),p=V3(...CLE).applyMatrix4(q),d=V3(0,-1,0).transformDirection(q);return {p,d,e:s=>A3(p.clone().addScaledVector(d,s))}};
 // Los del disparador, a «Inicio»: el azul baja por delante del carrito y pasa por debajo del carril; el rojo, por detrás
 {MO.updateMatrixWorld(true);TMG.updateMatrixWorld(true);const B=new Body(SC),D=DIS.g.matrixWorld,W=(x,y,z)=>[X0M+mm(x),mm(y),mm(z)],a=sal(D,mul(DIS.enc(1),MX(0,0,0,0,0,.12))),b=sal(TMG.matrixWorld,clt('Ia')),c=sal(D,mul(DIS.enc(-1),MX(0,0,0,0,0,.10))),d=sal(TMG.matrixWorld,clt('Ib'));
- const lin_=(z,f)=>Array.from({length:9},(_,i)=>{const x=300+i*82;return W(x,RCB*1000,z+2.2*Math.sin(x*.011+f))});
- cableAt(B,[a.e(-.003),a.e(.006),a.e(.018),W(56,146,57),W(66,104,69),W(82,56,82),W(98,26,95),W(110,14.6,88),W(116,13.7,66),W(118,13.7,16),W(119,13.8,-42),W(121,14.4,-76),W(126,8.5,-97),W(136,RCB*1000,-126),W(160,RCB*1000,-182),W(206,RCB*1000,-219),W(256,RCB*1000,-230),...lin_(-231,0),W(966,RCB*1000,-229),W(1010,RCB*1000+12,-222),b.e(.066),b.e(.022),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
- cableAt(B,[c.e(-.003),c.e(.006),c.e(.016),W(-33,118,-57),W(-37,62,-88),W(-24,18,-130),W(14,RCB*1000,-174),W(86,RCB*1000,-210),W(170,RCB*1000,-230),...lin_(-238,.5),W(980,RCB*1000,-238),W(1020,RCB*1000+7,-234),d.e(.066),d.e(.020),d.e(.004),d.e(-.003)],M.red,RCB,{paso:.005});
+ const lin_=(z,f)=>Array.from({length:7},(_,i)=>{const x=300+i*82;return W(x,RCB*1000,z+2.2*Math.sin(x*.011+f))});
+ cableAt(B,[a.e(-.003),a.e(.006),a.e(.018),W(56,146,57),W(66,104,69),W(82,56,82),W(98,26,95),W(110,14.6,88),W(116,13.7,66),W(118,13.7,16),W(119,13.8,-42),W(121,14.4,-76),W(126,8.5,-97),W(136,RCB*1000,-126),W(160,RCB*1000,-182),W(206,RCB*1000,-219),W(256,RCB*1000,-230),...lin_(-231,0),W(862,RCB*1000,-230),b.e(.092),b.e(.024),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
+ cableAt(B,[c.e(-.003),c.e(.006),c.e(.016),W(-33,118,-57),W(-37,62,-88),W(-24,18,-130),W(14,RCB*1000,-174),W(86,RCB*1000,-210),W(170,RCB*1000,-230),...lin_(-238,.5),W(884,RCB*1000,-239),d.e(.088),d.e(.022),d.e(.004),d.e(-.003)],M.red,RCB,{paso:.005});
  // el de la red, por detrás
  const m=mul(TMG.matrixWorld,CRN.red),z=SCN.tbl.z0,q=V3(0,0,.06).applyMatrix4(m);cableRed(B,m,[[q.x+.012,z+.040],[q.x+.020,z]]);B.done()}
 // para los accesorios sueltos se dan aparte las clavijas del disparador
@@ -49,11 +49,11 @@ const A3=v=>[v.x,v.y,v.z],RCB=.0018,sal=(M_,m,l=0)=>{const q=mul(M_,m),p=V3(...C
 const LPU=[['1r',M.red],['1b',M.blu],['3a',M.yel]].map(([k,c])=>({k,c:new CabV(c,RCB,170,8)})),LCP=[],larg=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l};
 const herm=(a,u,b,v,n,o)=>{for(let i=1;i<=n;i++){const t=i/n,q=t*t,c=q*t,A=2*c-3*q+1,B=c-2*q+t,C=3*q-2*c,E=c-q;o.push([0,1,2].map(k=>{const x=A*a[k]+B*u[k]+C*b[k]+E*v[k];return k===1?Math.max(RCB,x):x}))}return o};
 // i: cuál; xv: hasta dónde llega la vuelta (m)
-function rutaP(i,xv){const s=sal(PUE.matrixWorld,CLP[i]),t=sal(TMG.matrixWorld,clt(LPU[i].k)),R=.030+.0065*(2-i),zc=-.156,zb=zc+R,za=zc-R,p=[s.e(-.003),s.e(.004)],o=s.e(.012),xb=o[0]-.086-.013*(2-i),w=(x,f)=>.0022*Math.sin(23*x+f+i*.4);p.push(o);
- herm(o,[-.104-.022*(2-i),-.010,.002],[xb,RCB,zb],[-.120-.010*(2-i),0,.004],20,p);const n=Math.max(3,Math.round((xb-xv)/.03));for(let j=1;j<=n;j++){const x=xb+(xv-xb)*j/n;p.push([x,RCB,zb+w(x,0)*Math.sin(Math.PI*j/n)])}
+function rutaP(i,xv){const s=sal(PUE.matrixWorld,CLP[i]),t=sal(TMG.matrixWorld,clt(LPU[i].k)),R=.030+.0065*(2-i),zc=-.156,zb=zc+R,za=zc-R,p=[s.e(-.003),s.e(.004)],o=s.e(.012),xb=o[0]-.098-.015*(2-i),w=(x,f)=>.0022*Math.sin(23*x+f+i*.4);p.push(o);
+ herm(o,[s.d.x*.150,s.d.y*(.150+.02*(2-i)),.002],[xb,RCB,zb],[-.150-.012*(2-i),0,.004],20,p);const n=Math.max(3,Math.round((xb-xv)/.03));for(let j=1;j<=n;j++){const x=xb+(xv-xb)*j/n;p.push([x,RCB,zb+w(x,0)*Math.sin(Math.PI*j/n)])}
  for(let j=1;j<=14;j++){const a=j/14*Math.PI;p.push([xv-R*Math.sin(a),RCB,zc+R*Math.cos(a)])}
- const e=t.e(.0055),xa=e[0]-.092-.010*(2-i),m=Math.max(3,Math.round((xa-xv)/.03));for(let j=1;j<=m;j++){const x=xv+(xa-xv)*j/m;p.push([x,RCB,za+w(x,1.7)*Math.sin(Math.PI*j/m)])}
- herm([xa,RCB,za],[.125,0,0],e,[-.150*t.d.x,-.150*t.d.y,-.150*t.d.z],22,p);p.push(t.e(-.003));return p}
+ const e=t.e(.0055),xa=e[0]-.108-.010*(2-i),m=Math.max(3,Math.round((xa-xv)/.03));for(let j=1;j<=m;j++){const x=xv+(xa-xv)*j/m;p.push([x,RCB,za+w(x,1.7)*Math.sin(Math.PI*j/m)])}
+ herm([xa,RCB,za],[.150,0,0],e,[-.165*t.d.x,-.165*t.d.y,-.165*t.d.z],22,p);p.push(t.e(-.003));return p}
 // con la puerta en 37 cm, las tres vueltas llegan a XVU y quedan una dentro de otra; de ahí sale lo que mide cada cable
 const XVU=-.537;function cables(){PUE.updateMatrixWorld(true);LPU.forEach((L,i)=>{if(!LCP[i]){const x=PUE.position.x;PUE.position.x=.370;PUE.updateMatrixWorld(true);LCP[i]=larg(rutaP(i,XVU));PUE.position.x=x;PUE.updateMatrixWorld(true)}let a=PUE.position.x+X0M-1.0,b=PUE.position.x+X0M-.10;for(let k=0;k<13;k++){const m=(a+b)/2;if(larg(rutaP(i,m))>LCP[i])a=m;else b=m}L.x=b;L.c.pon(rutaP(i,b),{s:.004})})}
 /* ================= el hilo ================= */
