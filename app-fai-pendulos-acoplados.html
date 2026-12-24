@@ -491,9 +491,10 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
     x0=Math.max(x0,-.08);x1=Math.min(x1,la+.08);z0=Math.max(z0,-.08);z1=Math.min(z1,lb+.08);if(x1>x0&&z1>z0){uSi.value=1;RT_.value.set(x0/la,z0/lb,(x1-x0)/la,(z1-z0)/lb);const n=P.k==='t'?NT:Math.round(NT*.62),kk=P.k+'o'+st,n2=st?n:Math.round(n*.42);if(!LM[kk]){LM[kk]=hf(n,n,THREE.LinearFilter);LM[kk+'2']=hf(n2,n2,THREE.LinearFilter)}uO_.value=LM[kk].texture;uO2.value=LM[kk+'2'].texture;plano(P);const w=[0,0,0,0];for(const e of J){const c=e.d.dot(P.N);if(c>.001&&e.d.y>P.ym){for(let i=0;i<3;i++)w[i]+=e.c[i]*c;w[3]+=e.o*c}}uW_.value.set(...w.map(v=>Math.max(v,1e-5)));pinta(sO,LM[kk]);pinta(sO2,LM[kk+'2']);rc=[x0/la,z0/lb,x1/la,z1/lb]}}
    const T=LM[P.k+st],c=P.k+st,u=st===''&&!B.entera&&REC[c]?rc?une4(rc,REC[c]):REC[c]:null;if(u){const X=v=>Math.max(0,Math.min(1,v)),a=Math.floor(X(u[0])*T.width),b=Math.floor(X(u[1])*T.height);T.scissor.set(a,b,Math.ceil(X(u[2])*T.width)-a,Math.ceil(X(u[3])*T.height)-b);T.scissorTest=true}pinta(sC,T);T.scissorTest=false;T.scissor.set(0,0,T.width,T.height);REC[c]=rc||[0,0,0,0]}if(st==='')B.entera=false}
  const copia=(a,b,k)=>{uE_.value=a.texture;Q.uK.value=k;pinta(sV,b)};
+ // b.vib: lo que un cuerpo puede subir y bajar (m) sin que se rehaga su luz: una vibración de un par de milímetros no la cambia
  // Los móviles se reparten en dos: los que se están moviendo (A), que se recalculan en cada fotograma, y los demás, cuya luz se calcula solo cuando cambia el reparto
  let A=new Set(),tA=0;const activo=b=>b.vis&&!b.fuera;
- function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>2e-6){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
+ function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>(i===13&&b.vib||2e-6)){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
  const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1};
  // B.viejo: hay puntos que miran hacia el otro lado con la luz sin poner al día; si nada se mueve pero la cámara sí, se ponen
  const cP=V3();
@@ -876,7 +877,7 @@ function stopwatch(m,k=[[-4,36],[-11,44],[-15,56],[-10,68],[3,73],[15,65],[15,52
  O.d=dispMesh(B.g,.0372,.0133,dispMat(CHR.t),mul(m,MX(0,.01692,-.0042,-Math.PI/2)));for(const c of B.casters)c.userData.k='chr';q.userData.k=O.d.userData.k='chr';CHR.set(chrTxt(0));return O}
 
 /* ================= la mesa del laboratorio ================= */
-// Tablero laminado azul con canto de goma, como los de los laboratorios de la URJC, sobre un mueble blanco. SCN.edge = {z, t}: canto de delante en z y grosor t, si ahí se sujetan mordazas; SCN.hole: hueco [x0, x1, z0, z1] de un fregadero.
+// Tablero laminado azul con canto de goma, como los de los laboratorios de la URJC, sobre un mueble blanco. SCN.edge = {z, t, x}: canto de delante en z y grosor t, si se sujetan mordazas al tablero; x, el canto derecho, si van en ese; SCN.hole: hueco [x0, x1, z0, z1] de un fregadero.
 const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,cx=(TBL.x0+TBL.x1)/2,cz=(TBL.z0+TBL.z1)/2,t=E?E.t:.030,g4=v=>v.toFixed(4),V2=(a,b)=>'vec2('+g4(a)+','+g4(b)+')';SC.add(G);
  // el dibujo del laminado se calcula una vez, en una imagen de todo el tablero (r: tono; g: roces; b: rugosidad); de cerca se le suma el moteado
  const LAM='vec4 a=texture2D(tN,p*1.3+.21),b=texture2D(tN,p*4.7+.37),e=texture2D(tN,vec2(p.x*.61+p.y*.22,p.y*.57-p.x*.2)+.6);float q=b.b*.55+e.b*.45;vec3 l=vec3(1.+(a.g-.5)*.045+(e.g-.5)*.035+(b.r-.5)*.04,q,(a.g-.5)*.26+(e.g-.5)*.16+q*.12);',tLa=CORTO?(()=>{const w=COARSE?1024:2048,rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false}),m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D tN;void main(){vec2 p='+V2(TBL.x0,TBL.z0)+'+u*'+V2(W,D)+';'+LAM+'gl_FragColor=vec4(l.r*.5,l.g,l.b+.5,1.);}'}),z=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m),o=R3.getRenderTarget();q.frustumCulled=false;z.add(q);R3.setRenderTarget(rt);R3.render(z,new THREE.Camera());R3.setRenderTarget(o);m.dispose();q.geometry.dispose();return rt.texture})():null;
@@ -889,7 +890,7 @@ const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.
  const st=E?.075:.034,B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);
  if(E)for(const s of[-1,1])B.add(rbox(W-.056,.0018,st-.016,.0003,.06),mb,MX(0,-t+.0012,s*(D/2-.028-(st-.016)/2))).add(rbox(st-.016,.0018,D-.056,.0003,.06),mb,MX(s*(W/2-.028-(st-.016)/2),-t+.0012,0)); // la cara de abajo del tablero, hasta detrás de las paredes del mueble
  for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
- if(E){const S=new Body(SC);S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
+ if(E){const S=new Body(SC);E.x===undefined?S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104)):S.add(rbox(.62,E.t-.001,D-.001,.002,.2),M.gom,MX(E.x-.3104,-E.t/2-.0009,cz));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
  G.traverse(q=>{q.userData.noFit=true;q.renderOrder=q===m?800:810});return G})(); // la mesa, después de los aparatos: solo se pinta lo que no tapan
 // Rejilla de ranuras en una chapa plana. w: largo de las ranuras (a lo largo de x); n: cuántas (una tras otra a lo largo de y); p: de una a la siguiente; mt: el material de la chapa; m: dónde va, mirando a +z, una décima por delante de la cara. Cada ranura ocupa el 43 % del paso y enseña el canto de la chapa del lado de allá. Lo que tapa cada punto de la pantalla se calcula entero: de lejos se funden en un gris. Hechas con listones, en movimiento hacían aguas y al pararse cambiaban de aspecto
 const REJAS=new Map();function rejilla(B,w,n,p,mt,m){const L=w*1.06,g=new THREE.PlaneGeometry(L,n*p,Math.max(1,Math.round(L/.018)),Math.max(1,Math.round(n*p/.018))),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(u.getX(i)*2-1)*1.06,u.getY(i)*n-.5);
@@ -1217,6 +1218,14 @@ const AFI=(()=>{const A={k:-1,n:COARSE?10:16,t:0,f:0,on:HQ};if(!HQ){A.pega=()=>{
   // desplazamiento dentro del píxel
   const i=A.k++,e=CAM.projectionMatrix.elements;P0.copy(CAM.projectionMatrix);e[8]+=((i*.7548777+.5)%1-.5)*1.7/W;e[9]+=((i*.5698403+.5)%1-.5)*1.7/H;
   mA.uniforms.a.value=drawView(CAM,null,1,64,true);CAM.projectionMatrix.copy(P0);mA.uniforms.k.value=1/A.n;en(R,mA);return true};
+ // Una vibración con todo lo demás quieto: unas pocas imágenes afinadas, cada una con lo que vibra en otro sitio (vibra(u), de la práctica; u, de 0 a 1), que después se van alternando. Mientras se preparan, core.js sigue dibujando la escena; una vez hechas, no cuestan casi nada. viva(ahora) devuelve true cuando ya se alternan; vk<0: hay que empezar de nuevo; tv: el reloj de lo que se dibuja, parado mientras se hace cada una
+ const VN=COARSE?3:4,VI=[],mM=mk('gl_FragColor=mix(vec4(foto(texture2D(a,u).rgb,u),1.),texture2D(b,u),k);',{},FOTO);Object.assign(mM.uniforms,uFO);A.vk=-1;A.vok=false;let vi=0,vt=0,vp=0,vj=0,vf=0;
+ A.viva=now=>{if(A.vk<0){A.vk=vi=0;vt=now;return false}if(now-vt<170)return false;mide();
+  if(vi<VN){if(!VI[vi]||VI[vi].width!==W||VI[vi].height!==H){if(VI[vi])VI[vi].dispose();VI[vi]=rt(THREE.UnsignedByteType)}
+   if(!A.vk){const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.setRenderTarget(R);R3.setClearColor(0,0);R3.clear(true,false,false);R3.setRenderTarget(null);R3.setClearColor(cc,ca)}
+   vibra((vi+(A.vk*.618+.5)%1)/VN);A.tv=vt+vi*430;camSet();CAM.updateMatrixWorld();const i=A.vk++,e=CAM.projectionMatrix.elements;P0.copy(CAM.projectionMatrix);e[8]+=((i*.7548777+.5)%1-.5)*1.7/W;e[9]+=((i*.5698403+.5)%1-.5)*1.7/H;mA.uniforms.a.value=drawView(CAM,null,1,64,true);CAM.projectionMatrix.copy(P0);mA.uniforms.k.value=1/A.n;en(R,mA);A.tv=undefined;
+   if(A.vk>=A.n){mP.uniforms.a.value=mP.uniforms.b.value=R.texture;mP.uniforms.k.value=1;en(VI[vi++],mP);A.vk=0;if(vi>=VN){vf=0;mG.uniforms.a.value=drawView(CAM,null);en(B,mG)}}return false}
+  if(now-vp>=38){vp=now;let j=Math.floor(Math.random()*(VN-1));if(j>=vj)j++;vj=j;vf=Math.min(1,vf+.2);mM.uniforms.a.value=B.texture;mM.uniforms.b.value=VI[j].texture;mM.uniforms.k.value=vf;quad(mM);insDraw()}return true};
  return A})();
 /* ================= sombra y luz concentrada por el vidrio y el agua ================= */
 // Un vaso con agua no da una sombra lisa: hace de lente. Aquí se lanzan los rayos de las ventanas del laboratorio a través del cilindro (vidrio fino, agua hasta la altura del nivel) y se cuenta cuántos llegan a cada punto de la mesa. Solo cuenta la ventana principal; la zona calculada (semilado S) se corre hacia donde cae la sombra. o: x, z, eje; ri, ro, radios; h, alto del vidrio; y0: altura de su base
@@ -1682,6 +1691,9 @@ const LNG=(()=>{const D={'Vista inicial':'Initial view','Volver a la configuraci
 /* ================= partes de la práctica, en la cabecera ================= */
 // L: [[rótulo, rótulo corto para el móvil]…]; cur(): la parte en marcha (0…); go(i). En la guía, .p1 y .p2 son los trozos de cada parte
 function partes(L,cur,go){const n=document.createElement('div');n.className='tabs';n.id='ptabs';n.setAttribute('role','tablist');L.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span class="pl">'+t[0]+'</span><span class="pc">'+(t[1]||t[0])+'</span>';b.onclick=()=>go(i);n.appendChild(b);MC.push(()=>{const on=cur()===i;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);const p=()=>{const k=String(cur()+1);if(document.body.dataset.part!==k)document.body.dataset.part=k};p();MC.push(p);return n}
+/* ----- la luz, la primera vez ----- */
+// Mientras se calcula por primera vez, lo sumado hasta ahora solo está a la vista dentro de BAKE.step. Si algo ya se mueve (un péndulo), BAKE.mueve, que se llama al dibujar, tomaba el otro mapa, aún vacío, y la escena salía negra hasta el final: en un equipo lento, en el que la imagen aparece antes de que acabe la cuenta, se veía. Hasta entonces, lo que se mueve no rehace la luz
+{const m=BAKE.mueve,s=BAKE.step;let en=false;BAKE.mueve=()=>{if(BAKE.done||en)m()};BAKE.step=t=>{en=true;try{return s(t)}finally{en=false}}}
 /* ================= material de soporte y péndulos de FAI ================= */
 // Copiado de las fotos del montaje de péndulos acoplados (30 de octubre de 2026), medidas con una regla de la propia foto, y de las hojas del fabricante para lo que no se ve en ellas. Sin marcas. Usa mec_piezas.js (Mm, placaR, redon, hoyo). Medidas en milímetros donde se dice; el resto, en metros
 // Metal torneado: los surcos alargan los reflejos hacia el eje, que es el y del cuerpo. ani: cuánto; k: lo finos que son. Vale también en los recuadros
@@ -1999,18 +2011,19 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
   u.uA.value=Math.min(1,t/.12)*(1-Math.pow(Math.max(0,(t-1.2)/.7),1.5))*(.74+.26*Math.cos(2*Math.PI*t/.62));return true};return H})();
 
 /* ================= bucle ================= */
-// La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma
+// La escena se vuelve a dibujar cuando cambia algo; mientras paso(dt) devuelva true (algo se mueve solo), en cada fotograma. Si devuelve 'v', lo único que se mueve es una vibración muy pequeña (una membrana, un vástago): se dibuja unas treinta veces por segundo, sin rehacer los recuadros, y, si la práctica tiene vibra(u), con la cámara quieta se pasa a unas pocas imágenes ya hechas (AFI.viva)
 // VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
-let LT=0,RUN=false,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
+let LT=0,RUN=false,VIV=false,TV=0,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
 function loop(now){frame=0;if(document.hidden||ESPERA_)return;
- const v0=VRS,sep=now-LT,dt=RUN?cl(sep/1000,0,1):0,an=window.__frz||AFI.w&&!dirty||!RUN&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now));AFI.w=false;if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f)dirty=true}
+ const v0=VRS,cb=dirty,sep=now-LT,dt=RUN||VIV?cl(sep/1000,0,1):0,ps=window.__frz||AFI.w&&!dirty||!RUN&&!VIV&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now)),an=!!ps&&ps!=='v';AFI.w=false;VIV=ps==='v';if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f||VIV&&(cb||!AFI.vok)&&now-TV>=30)dirty=true}if(dirty)TV=now;
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
- const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=!!an;
+ const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=an;
  if(dirty&&!BAKE.nuevo){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}
- if(AFI.on&&!AFI.ok&&!WIN&&!an&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
- if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();
+ if(AFI.on&&!AFI.ok&&!WIN&&!an&&!VIV&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false){if(AFI.k<0)AFI.reset(now);else AFI.step(now);if(!AFI.ok&&!frame){AFI.w=true;frame=requestAnimationFrame(loop)}}
+ if(HQ)AFI.vok=VIV&&!cb&&!WIN&&!lit&&!hl&&!fly&&!mode&&!BAKE.nuevo&&window.__draw!==false&&typeof vibra==='function'?AFI.viva(now):(AFI.vk=-1,false);
+ if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();else if(VIV&&!frame)frame=requestAnimationFrame(loop);
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=false}else invalidate()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=VIV=false}else invalidate()});
 /* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó ================= */
 const SESK='ifl:ses:'+location.pathname;
 function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB}))}catch(e){}}
