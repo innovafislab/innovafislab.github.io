@@ -509,7 +509,7 @@
   "corner": "TL"
  },
  "cua-ste": {
-  "file": "_cua-ste.html",
+  "file": "app-cua-stefan-boltzmann.html",
   "h4": "Ley de Stefan-Boltzmann",
   "name": "cua-stefan-boltzmann",
   "lab": "cuantica",
