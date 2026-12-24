@@ -1157,15 +1157,15 @@
   "name": "met-conveccion",
   "lab": "meteo",
   "view": [
-   -0.16,
-   0.24,
-   1.34,
-   0.0,
+   -0.1,
+   0.26,
+   1.42,
+   -0.015,
    0.262,
-   -0.02
+   0.0
   ],
-  "js": "window.__frz=true;__app.setP(6);__app.avanza(7200);__app.S().t=2712;document.querySelector('#augBtn').click();for(let i=0;i<60;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
-  "wait": 2600,
+  "js": "window.__frz=true;__app.setP(4.5);__app.avanza(7200);__app.S().t=2712;__app.lee();__app.paso(.02);",
+  "wait": 1500,
   "crop": [
    90,
    190,
