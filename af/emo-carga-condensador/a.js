@@ -5,7 +5,7 @@ const SRC=fuente12({k:'src',cl:{p:['r',-142],n:['b',-72]},enc:{m:['n','b',-66]}}
 const CRB=cajaN('cr',{pon(B){const y=CN6.h,a=-Math.PI/2;resE(B,MX(-.0250,y,-CN6.zo,0,a));resE(B,MX(.0250,y,-CN6.zo,0,a));resE(B,MX(CN6.cx[2]+CN6.xi,y,0));resE(B,MX(.0250,y,CN6.zo,0,a))}}),SITR=[[1,-1,-1,0],[2,-1,-1,0],[2,1,1,1],[1,-1,1,1]];
 const CCB=cajaN('cc',{pon(B){capE(B,MX(-.0250,CN6.h,CN6.zi,0,-Math.PI/2))}}),BOT=caja32('bot',{gir:1}),CRO=cronometro('cro'),MET=polimetro({k:'a1',col:'ve',pos:'DCA20µ',cl:{mA:['r',-168],COM:['b',-12]}});
 // clavijas sueltas. QLC y QLI: común del conmutador y entrada de las resistencias, siempre en su sitio. Las que cambian: QLT, la que elige las resistencias; QLP y QLN, las del condensador que se usa
-const suelta=(k,c)=>{const O=apa(k);O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);O.B.done();O.cab=()=>O.sal(O.e);return O},QLC=suelta('sw','r'),QLI=suelta('cr','r'),QLT=suelta('plt','r'),QLP=suelta('plp','b'),QLN=suelta('pln','b');
+const suelta=(k,c)=>{const O=apa(k);O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);espiga(O.B,MX());O.B.done();O.cab=()=>O.sal(O.e);return O},QLC=suelta('sw','r'),QLI=suelta('cr','r'),QLT=suelta('plt','r'),QLP=suelta('plp','b'),QLN=suelta('pln','b');
 // los dos puentes blancos que ponen en paralelo los condensadores de 32 µF
 const PUS=[0,1].map(()=>{const O=apa('pu');O.B=new Cuerpo(O.g);puente(O.B,new THREE.Matrix4());O.B.done();return O});
 /* ================= los cables ================= */

@@ -202,5 +202,28 @@
   ],
   "corner": "TR",
   "eq": "R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">1</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan> R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> Z<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">3</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan> Z<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">4</tspan></tspan>"
+ },
+ "equipo-basico": {
+  "file": "app-emo-equipo-basico.html",
+  "h4": "Manejo del equipo básico",
+  "name": "emo-equipo-basico",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.26,
+   0.34,
+   0.8,
+   0.012,
+   0.098,
+   -0.02
+  ],
+  "js": "",
+  "wait": 600,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "corner": "TR",
+  "eq": "V<tspan dy=\"3.9\" font-size=\"10.1\">ef</tspan><tspan dy=\"-3.9\"> </tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> V<tspan dy=\"3.9\" font-size=\"10.1\">pp</tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan><tspan font-family=\"KaTeX_Main\">2</tspan><tspan font-family=\"KaTeX_Main\">√</tspan><tspan font-family=\"KaTeX_Main\">2</tspan>"
  }
 }

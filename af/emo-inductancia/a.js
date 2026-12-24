@@ -3,7 +3,7 @@
 const OSC=osciloscopio2({k:'osc',trazo:(x,X,Y,s,u)=>senal(x,X,Y,s,u),cl:{s:['b',-104],m:['b',-76]}}),GEN=generador({k:'gen',cl:{s:['r',-108],m:['r',-72]}}),EXC=excitadora('exc',{cl:{i:['r',122],d:['r',64]}});
 const CAJ=cajaC('caj',{cl:{oa:[2,-1,-1,'b',108],ob:[2,-1,1,'b',128],ba:[2,1,-1,'y',18],bb:[2,1,1,'y',-18]},cond:[[2,-1,'1 nF',1],[2,1,'470 pF',0,1]]}),SOS=SOL.map((q,i)=>solenoide('so'+i,i));
 // las dos clavijas amarillas que se cambian de un solenoide a otro: cada una en su grupo, con la salida del cable hacia +x
-const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),'y',0);O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});
+const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),'y',0);espiga(O.B,MX());O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});
 /* ================= los cables ================= */
 // R1 y R2, del generador a la bobina de excitación; Y1 e Y2, del solenoide a la caja (1, el nudo de atrás); B1 y B2, de la caja al osciloscopio; M1 y M2, los de la red
 const HZ=haz(SC,{R1:['r'],R2:['r'],Y1:['y'],Y2:['y'],B1:['b'],B2:['b']}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['R1','R2','Y1','Y2']);

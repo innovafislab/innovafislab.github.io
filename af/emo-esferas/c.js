@@ -20,7 +20,7 @@ const Vsal=()=>{const v=(S.Qa/(CCA*LAB.kC)+LAB.of+S.ze/1000)*LAB.gA*Math.pow(10,
 // el amplificador tarda en llegar al valor nuevo lo que diga su constante de tiempo: va de y0 al valor actual desde el instante tY
 const TCS=[0,.1,.3,1,3],Vya=()=>{const v=Vsal();return v+(D.y0-v)*Math.exp(-(performance.now()-D.tY)/(1000*TCS[S.tc]+40))},desdeY=()=>{D.y0=Vya();D.tY=performance.now()},quieta=()=>{D.tY=D.tV=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{if(mide())invalidate();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();zumba();sigue();invalidate()};
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();zumba();sigue();invalidate()};
 let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
 SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SAT.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
 const perV=()=>SAT.V.pon(S.part?S.w/500:S.v); // el mando grande recorre 10 kV entre las tomas de los extremos y 5 kV entre las de abajo
@@ -113,7 +113,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L
  for(const k of['m1','m2']){const [x,z,a]=L[k],p=hacia(MX(x,0,z,0,a),0,0,k==='m1'?.058:.070);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=a;RT[k].updateMatrixWorld(true)}}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){corre();const p=podP(MV1.pos),no=p.fn==='OHM'||p.fn==='CAP',a=MV1.lee(no?null:p.fn==='DCV'?Vya()+gauss()*3e-4*Math.pow(10,S.ga*.5):0),q=podP(MV2.pos),V=Vhv()*1000,b=MV2.lee(q.fn==='OHM'||q.fn==='CAP'?null:q.fn==='DCV'&&S.part&&!D.rel?V*(1+gauss()*3e-4):0),c=SAT.lee(S.on?Math.abs(V)/1000/LAB.gV:null);if(a||b||c)refresca();return a||b||c}
-setInterval(()=>{if(!document.hidden&&mide())invalidate()},650);
+setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
 function applyState(){D.v=S.part;D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';toca();D.con='';S.ul='mide'}perV();SAT.selec(S.part,S.on);AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();zumba();invalidate()}
 function paso(dt){let mv=relevo(dt);if(viaje(dt))mv=true;if(apagaC())mv=true;if(AUGON||AUG.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve ================= */

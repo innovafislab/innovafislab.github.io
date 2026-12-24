@@ -54,7 +54,7 @@ function llega(){if(MOV.some(q=>q.u<1))return;if(S.c===2){const a=Ck(1),b=Ck(2);
 const haciaA=(W,x,z)=>{const v=V3(x,0,z).transformDirection(new THREE.Matrix4().copy(W).invert());return MX(0,0,0,0,0,Math.atan2(-v.z,v.x))},Z4=MX(0,0,.0004);
 const PM_={t:traslada(QLT,()=>{const [c,s,f,e]=SITR[S.n-1],d=LAY[LK].dt[S.n-1];return mul(CRB.W,cn6(c,s,f,e),Z4,haciaA(CRB.W,...d))},{cab:'R3',h:.050}),
  p:traslada(QLP,()=>S.c?mul(BOT.W,b32(1,-1,1),Z4,haciaA(BOT.W,...LAY[LK].dp[1])):mul(CCB.W,cn6(1,1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dp[0])),{cab:'B1',h:.060,T:1.45,por(){const L=LAY[LK].por.map(q=>V3(...q));return S.c?L:L.reverse()}}),
- n:traslada(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.080,T:1.3})};
+ n:traslada(QLN,()=>S.c?mul(BOT.W,b32(1,1,1),Z4,haciaA(BOT.W,...LAY[LK].dn[1])):mul(CCB.W,cn6(0,-1,1,0),Z4,haciaA(CCB.W,...LAY[LK].dn[0])),{cab:'B2',h:.092,T:1.3})};
 // puentes: puestos, uno en las hembrillas de dentro de cada lado; quitados, tumbados en la mesa junto a la caja
 PM_.b=PUS.map((O,i)=>traslada(O,()=>{if(S.c===2)return mul(BOT.W,MX(0,B32.h+.0005,(i?-1:1)*B32.z));const [x,z,a]=LAY[LK].pu[i];return mul(MX(x,PUE.w/2+.0002,z,0,a),MX(0,0,0,Math.PI/2))},{ej:1,ci:0,h:.034,T:1.05}));
 /* ================= disposición y cables ================= */

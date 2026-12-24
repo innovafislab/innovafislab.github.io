@@ -21,7 +21,7 @@ const Bent=()=>D.rel?0:S.M[D.k][0]/SGF; // campo en el entrehierro, donde está 
 // lo que marca el teslámetro tarda un poco en llegar al valor nuevo: va de b0 al valor actual desde el instante t0
 const Bya=()=>{const b=Bent();return b+(D.b0-b)*Math.exp(-(performance.now()-D.t0)/170)},desde=()=>{D.b0=Bya();D.t0=performance.now()},quieta=()=>{D.t0=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{if(mide())invalidate();if(++n<6)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{desde();actua();mcSync();zumba();sigue();invalidate()};
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<6)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{desde();actua();mcSync();zumba();sigue();invalidate()};
 let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
 SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRB.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
 function setI(v){v=cl(v,0,2);if(v===S.i)return;S.i=v;SRB.A.pon(v);girM(SRB.g.position);sig()}
@@ -42,7 +42,7 @@ CPS.forEach((O,i)=>{const q={O,u:1,A:new THREE.Matrix4(),pon(){pon(O,bor12(i))},
    v: 0, el núcleo k está puesto; 1, espera en el sitio E de la mesa, con las bobinas levantadas y la sonda apartada. Primero se va el yugo, luego la sonda, suben las bobinas y sale la U por delante */
 function coloca(k,v,E=LAY[LK].es){const N=NUH[k],H=N.H,yp=HI.b0+H,Q=LAY[LK],a0=PIE.g.rotation.y,L=(m,p)=>p.applyMatrix4(m),TIL=Math.atan2(HI.d+.0002,HI.W/2+HI.ex-(Q.ph?.0126:.0044));
  // la U
- {const s1=sst(.44,.58,v),s2=sst(.54,.90,v),s3=sst(.86,.97,v),A=L(PIE.W,V3(0,HI.b0,0)),B=V3(E[0],.0004,E[1]),M=L(PIE.W,V3(.010,0,.175)),C=new THREE.CatmullRomCurve3([V3(A.x,0,A.z),V3(M.x,0,M.z),V3(B.x,0,B.z)],false,'centripetal'),p=C.getPointAt(s2),y=HI.b0+.030*s1;p.y=s2<=0?y:lerp(HI.b0+.030,.030,sst(0,.4,s2))+Q.al*sst(.30,.55,s2)*(1-sst(.72,1,s2))-(.030-.0004)*s3;pon(N.U,mul(MX(p.x,p.y,p.z),MX(0,0,0,0,lerp(a0,E[2],sst(.1,.9,s2)))))}
+ {const s1=sst(.44,.58,v),s2=sst(.54,.90,v),s3=sst(.86,.97,v),A=L(PIE.W,V3(0,HI.b0,0)),B=V3(E[0],.0004,E[1]),M=L(PIE.W,V3(Q.mx||.010,0,.175)),C=new THREE.CatmullRomCurve3([V3(A.x,0,A.z),V3(M.x,0,M.z),V3(B.x,0,B.z)],false,'centripetal'),p=C.getPointAt(s2),y=HI.b0+.030*s1;p.y=s2<=0?y:lerp(HI.b0+.030,.030,sst(0,.4,s2))+Q.al*sst(.30,.55,s2)*(1-sst(.72,1,s2))-(.030-.0004)*s3;pon(N.U,mul(MX(p.x,p.y,p.z),MX(0,0,0,0,lerp(a0,E[2],sst(.1,.9,s2)))))}
  // el yugo
  {const s1=sst(0,.12,v),s2=sst(.12,.42,v),s4=sst(.92,1,v),A=L(PIE.W,V3(0,yp+.0504,0)),B=V3(E[0],H+.060+Q.al,E[1]),p=A.clone().lerp(B,s2);p.y+=.050*Math.sin(Math.PI*s2);if(v<=0)pon(N.Y,mul(PIE.W,MX(-HI.W/2,yp+.0004,0),MX(0,0,0,0,0,TIL),MX(HI.W/2,0,0)));else{const t=TIL*(1-s1),q=mul(PIE.W,MX(-HI.W/2,yp+.0004,0),MX(0,0,0,0,0,t),MX(HI.W/2,0,0));q.decompose(PA,QA,VS);if(s2<=0){PA.y+=.050*s1;MB.compose(PA,QA,ES);pon(N.Y,MB)}else{p.y-=s4*(.0592+Q.al);pon(N.Y,mul(MX(p.x,p.y,p.z),MX(0,0,0,0,lerp(a0,E[2],s2))))}}}
  COB.g.position.set(PIE.g.position.x,.158*sst(.24,.46,v),PIE.g.position.z);COB.g.rotation.y=a0;COB.g.updateMatrixWorld(true);COB.W.copy(COB.g.matrixWorld);
@@ -57,7 +57,7 @@ function relevo(dt){const R=D.rel;if(!R)return false;const a=R.u;R.u=Math.min(2,
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; nu: núcleo; es: dónde espera el otro núcleo; et: donde se deja un momento el que sale; al: cuánto se levanta al llevarlo; ph: giro de la sonda con su soporte; gp: cuánto se aparta la sonda (rad). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{nu:[.088,.112,-.16],srb:[-.172,-.060,.06],te:[.036,-.200,0],mb:[-.215,.200,.06],es:[.236,.282,-.34],et:[-.045,.300,-.10],al:0,ph:0,gp:.95},
- T:{nu:[0,-.044,-.10],srb:[-.102,-.372,0],te:[.126,-.410,0],mb:[-.100,.212,.10],es:[.105,.146,-.20],et:[.105,.246,-.20],al:.135,ph:.74,gp:-2.1}};
+ T:{nu:[0,-.044,-.10],srb:[-.102,-.372,0],te:[.126,-.410,0],mb:[-.100,.212,.10],es:[.105,.146,-.20],et:[.105,.246,-.20],al:.135,mx:.052,ph:.74,gp:-2.1}};
 D.k=0;let LK='';const K=k=>({A1:()=>[CPS[0].cab(),MIB.sal(MIB.cl['10A'])],A2:()=>[MIB.sal(MIB.cl.COM),COB.sal(COB.cl.i2)],P1:()=>[COB.sal(COB.cl.i0),COB.sal(COB.cl.d0)],A3:()=>[COB.sal(COB.cl.d2),CPS[1].cab()]})[k]();
 const enB=(x,z,y)=>{const p=hacia(PIE.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,y,p.z]};
 // mientras las bobinas están levantadas, los cables suben con ellas
@@ -76,7 +76,7 @@ const VW={S:[-.12,.44],T:[.0,.56],P:[.0,.50]};
 function applyState(){D.k=S.part;D.rel=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();zumba();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){const p=podP(MIB.pos),I=D.I,a=MIB.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*LAB.gA*(1+gauss()*.0004):0);SRB.lim(S.on&&S.v/RCB>S.i+1e-9);const b=TES.lee(Bya()*LAB.gT+gauss()*3e-5);if(a||b)refresca();return a||b}
-setInterval(()=>{if(!document.hidden&&mide())invalidate()},650);
+setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
 function paso(dt){let mv=relevo(dt);for(const q of MOV)if(q.paso(dt))mv=true;if(AUGON||FLU.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve: corriente por los cables y campo dentro del núcleo ================= */
 // líneas de campo: recorren la U y el yugo. Con la clavija roja en el +, la corriente entra por el borne de arriba de la bobina de la izquierda y da vueltas como la línea blanca: el campo sube por esa rama. La letra, junto al entrehierro
