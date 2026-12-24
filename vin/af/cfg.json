@@ -1066,7 +1066,7 @@
   ]
  },
  "fai-pen": {
-  "file": "_fai-pen.html",
+  "file": "app-fai-pendulo-simple.html",
   "lab": "fai",
   "h4": "Péndulo simple",
   "name": "fai-pendulo-simple",
