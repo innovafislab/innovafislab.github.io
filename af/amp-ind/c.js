@@ -105,7 +105,7 @@ DESK.more=()=>[RT.amm,RT.vol].flatMap(q=>{q.updateMatrixWorld();return [-.047,.0
 /* ================= vistas ================= */
 const VW={S:[0,.52],T:[0,.64],P:[0,.50]};
 function applyState(){const e=E();mandosG();GEN.led(e.on);BMU.set(e.b);BMU.ya();POL.forEach((o,i)=>{o.set(e.m[i].d);o.enc(e.m[i].on)});quieta();fusible();zumba();if(AUGON)augSync();mide();invalidate()}
-function paso(dt){let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
+function paso(dt){lecturas();let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
 /* ================= lo que no se ve: corrientes y campo B ================= */
 // Son alternas y se dibujan a cámara lenta. s = sen φ da el signo de la corriente de la primaria y de su campo; en la bobina de inducción la corriente va con −dB/dt, un cuarto de período detrás. Lo que se desplaza (los destellos, el dibujo de las espiras) es la carga: la integral de la corriente
 const COR=corrientes(HZ,['P1','P2','P3']),COS=corrientes(HS,['S1','S2']);HZ.on=()=>{if(AUGON)COR.pon()};HS.on=()=>{if(AUGON)COS.pon()};
@@ -151,7 +151,9 @@ const HLG={gr:[GEN.R.B,GEN.M.B],ga:[GEN.A.B]};
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Las pantallas de los tres polímetros, de cerca',{cls:'lect fix lcds'}),PINF=document.createElement('div');
 {const L=BMU.L2.dom();L.classList.add('bu');L.style.boxShadow='0 0 0 3px #2b2926,0 0 0 4px rgba(20,30,45,.28),0 3px 9px rgba(20,30,45,.18)';const a=fig('Intensidad <i>I</i><sub>ef</sub>',AMM.L.dom());PINF.className='fund';PINF.innerHTML='FUSIBLE<br>FUNDIDO';PINF.hidden=true;a.append(PINF);PIN.el.append(fig('Frecuencia <i>f</i>',L),a,fig('Tensión <i>V</i><sub>ef</sub>',VOL.L.dom()))}for(const f of PIN.el.children)PINS.push({el:f});PIN.zone=false; // cada pantalla reserva solo su esquina
 ventanitas(PIN,{port:['vsi','vfi','vfd','viz'],movil:['vsi'],tumb:['vsi','viz']});
-{const b=document.createElement('button');b.type='button';b.className='fbtn';b.id='fuseBtn';b.hidden=true;b.textContent='Cambiar fusible';b.onclick=cambiaF;box.parentNode.appendChild(b)}
+{const b=document.createElement('button');b.type='button';b.className='fbtn';b.id='fuseBtn';b.hidden=true;b.textContent='Cambiar fusible';b.onclick=cambiaF;PIN.el.appendChild(b)} // debajo de las lecturas
+// en el móvil en vertical, con la vista encima de un aparato, las lecturas ampliadas se quitan de en medio: ese aparato ya se lee
+let LEJ=true;const lecturas=()=>{const l=!(TALL&&PM()&&zb&&TG.distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&dist<zb.d*1.7);if(l!==LEJ){LEJ=l;PIN.el.classList.toggle('fuera',!l)}};
 /* ================= panel ================= */
 partes([['I','intensidad'],['II','frecuencia']],()=>S.part,setPart);
 mcSl(()=>({l:()=>'<span class="lg">Frecuencia </span><i>f</i>',n:'Frecuencia del generador',a:0,b:20000,s:50,f:10,g:()=>fG(),w:v=>setF(Math.max(1,v)),hl:'gr'}));
