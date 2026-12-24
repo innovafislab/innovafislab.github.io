@@ -5,7 +5,7 @@ const CS={
  cor:mat('#0e0d0d',.95,0,{id:'cor'}), // hueco de los cortes y agujeros de la espuma
  blo:mat('#26221f',.44,0,{grain:.000030,gs:.014,cloud:.25,scr:.40,wear:.40,wcol:'#6a625a',id:'blq'}), // bloque de las hembrillas
  var:mat('#a98f68',.33,.86,{cloud:.35,scr:.35,dust:.04,id:'var'}), // varillas de latón, algo oxidadas
- oro:mat('#b98f4c',.36,.80,{grain:.00002,gs:.010,cloud:.22,scr:.30,wear:.3,wcol:'#d6c39a',dust:.03,id:'oro'}), // resistencia de caja de aluminio dorado
+ hil:mat('#8a8279',.42,.70,{cloud:.34,scr:.10,dust:0,id:'hil',frag:'diffuseColor.rgb*=mix(vec3(1.),vec3(.86,.74,.64),smoothstep(.40,.75,texture2D(tN,vec2(vOP.x*40.,.3)).g)*.6);'}), // hilo de la resistencia, de nicrom, algo tostado
  bal:mat('#aeb1b8',.40,.38,{grain:.000016,gs:.006,cloud:.16,scr:.22,wear:.25,wcol:'#d3d5d8',id:'bal'}),bab:mat('#a2a5ac',.36,.38,{grain:.000010,gs:.006,cloud:.12,scr:.18,id:'bab'}),
  pla:mat('#b4b1a8',.27,.92,{cloud:.14,scr:.35,brush:2,dust:.035,id:'plt',frag:'{vec4 a=tz(6.,.3),b=tz(31.,.7);float r=length(vOP.xz-vec2(.004,-.013)),an=smoothstep(.0030,.0004,abs(r-.0330-.004*(a.r-.5)))*smoothstep(.35,.70,b.g);roughnessFactor*=.90+.30*a.g+.55*an;diffuseColor.rgb*=1.+.07*an-.05*a.r;}'}), // plato de acero, con el cerco de algún vaso
  lbd:mat('#17191b',.30,0,{scr:.2,id:'lbd'})};
@@ -33,19 +33,19 @@ const FIE=new Body(GK);{const nT=132,T0=SPK+.60,T1=SPK+2*Math.PI-.56,e=.0030,P=[
 
 /* ----- la tapa y todo lo que lleva: se levanta para echar el hielo ----- */
 const GL=new THREE.Group();GK.add(GL);const TAP=new Body(GL),TAR=new Body(GL),YL1=YTP+.0180; // TAP: la tapa; TAR: lo que lleva sujeto; YL1: cara de arriba de la tapa
-const BKX=-.0030,BKZ=-.0130,BKA=.14,HEX=.0095,THX=-.0185,THZ=.0125,AGX=.0165,AGZ=.0130; // bloque de las hembrillas (x, z, giro), media separación entre ellas, agujero del termómetro y del agitador
+const BKX=-.0030,BKZ=-.0130,BKA=.14,HEX=.0095,THX=-.0185,THZ=.0125,AGX=.0165,AGZ=.0130,YHI=.0180; // bloque de las hembrillas (x, z, giro), media separación entre ellas, agujero del termómetro y del agitador, y altura del eje de la espiral
 {const a=(r,y0,y1,f=.0012)=>lathe([[0,y0],[r,y0],[r,y1],[0,y1]],f,84,{cell:.006});
  TAP.add(a(.0450,YTP+.0002,YL1),CS.esp).add(a(.0348,YTP-.0120,YTP+.0006),CS.esp);
  // corte de la espuma, de cuando se metió la resistencia; agujeros del termómetro y del agitador
  TAP.add(rbox(.0007,.0181,.0232,.0002,.006),CS.cor,MX(.0333*Math.sin(2.5),YTP+.00915,.0333*Math.cos(2.5),0,2.5));for(const [x,z] of[[THX,THZ],[AGX,AGZ]])TAP.add(ring(.0040,.0054,YL1-.0012,YL1+.00025,.0006,30),CS.esp,MX(x,0,z)).add(lathe([[.0044,YL1-.0002],[0,YL1-.0002]],.0001,24),CS.cor,MX(x,0,z));
  TAR.push(MX(BKX,0,BKZ,0,BKA));TAR.add(rbox(.0480,.0128,.0165,.0010,.006,2),CS.blo,MX(0,YL1+.0065,0));for(const s of[-1,1]){const m=MX(s*HEX,YL1+.0129,0);TAR.add(ring(.0021,.0036,-.0010,.0024,.0004,26),M.bra,m).add(lathe([[.0022,.0004],[0,.0004]],.0001,14),M.blk2,m);
-  // varilla y, en su extremo, el tornillo que sujeta la patilla de la resistencia
-  TAR.add(cyl(.0030,YL1-.0905,YL1+.0010,.0006,24,{cell:.012}),CS.var,MX(s*HEX,0,0)).add(cyl(.0024,YL1-.0965,YL1-.0890,.0005,6),M.nik,MX(s*HEX,0,0)).add(cyl(.0032,YL1-.0945,YL1-.0925,.0005,6),M.nik,MX(s*HEX,0,0));
-  TAR.add(tube([[s*HEX,YL1-.0935,.0005],[s*(HEX-.0020),YL1-.0905,.0030],[s*.0030,YL1-.0885,.0028],[s*.0014,YL1-.0905,.0010],[s*.0012,YL1-.0935,0]],.0006,30,8),M.nik)}
+  // varilla y, en su extremo, la tuerca y el tornillo que aprietan una punta del hilo
+  TAR.add(cyl(.0030,YHI+.0104,YL1+.0010,.0006,24,{cell:.012}),CS.var,MX(s*HEX,0,0)).add(cyl(.0031,YHI+.0082,YHI+.0104,.0004,6),M.nik,MX(s*HEX,0,0,0,.4)).add(cyl(.0016,YHI+.0060,YHI+.0086,.0003,14),M.nik,MX(s*HEX,0,0)).add(cyl(.0029,YHI+.0048,YHI+.0068,.0005,22),M.nik,MX(s*HEX,0,0));
+  tornC(TAR,MX(s*HEX,YHI+.0050,0,Math.PI,s),.0022,'ran',M.nik,.4)}
  TAR.pop()}
-// resistencia de potencia, en su caja de aluminio con aletas, colgada de las varillas por sus patillas
-const YRS=.0262;{const m=MX(BKX,YRS,BKZ,0,BKA);TAR.push(m);TAR.add(rbox(.0140,.0290,.0085,.0010,.006,2),CS.oro);for(const s of[-1,1])for(let i=0;i<3;i++)TAR.add(rbox(.0136-.0004*i,.0288,.0014,.0004,.008),CS.oro,MX(0,0,s*(.0048+.0018*i)));for(const s of[-1,1])TAR.add(rbox(.0040,.0290,.0165,.0008,.008),CS.oro,MX(s*.0080,0,0));
- for(const s of[-1,1])TAR.add(cyl(.0032,.0132,.0158,.0005,20),M.blk2,MX(s*.0012,0,0));TAR.pop()}
+// la resistencia: un hilo de nicrom enrollado en espiral, tendido entre las puntas de las dos varillas y cerca del fondo, para que el agua la cubra siempre
+{const n=25,r=.0043,l=.0172,p=[],o=(s,a)=>[s*HEX+.0021*Math.cos(a),YHI+.0077,.0021*Math.sin(a)];TAR.push(MX(BKX,0,BKZ,0,BKA));for(let i=0;i<=5;i++)p.push(o(-1,2.2-i*.62));p.push([-HEX+.0016,YHI+.0066,-.0012]);for(let i=0;i<=n*14;i++){const a=i/14*2*Math.PI,u=i/(n*14);p.push([-l/2+l*u,YHI-.0009*Math.sin(Math.PI*u)+r*Math.cos(a),r*Math.sin(a)])}p.push([HEX-.0016,YHI+.0066,.0012]);for(let i=5;i>=0;i--)p.push(o(1,Math.PI+2.2-i*.62));
+ TAR.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>V3(...q)),false,'centripetal'),470,.00023,6,false),CS.hil);TAR.pop()}
 // clavijas azules de los dos cables
 const CLT=[[-1,158],[1,146]].map(([s,a])=>clav(TAR,mul(MX(BKX,YL1+.0152,BKZ,0,BKA),MX(s*HEX,0,0,-Math.PI/2)),'b',a));TAP.done();TAR.done();
 // termómetro
@@ -70,7 +70,7 @@ const HGE=(()=>{ // la forma: un icosaedro partido y deformado, distinto en cada
  // se dejan caer uno a uno: cada trozo se queda en el sitio más bajo de los que prueba. R(y): radio libre a esa altura; obs: lo que cuelga dentro, [x, z, radio, altura a la que empieza]
  const pila=(R,y0,ord,obs)=>{const L=[];for(const i of ord){const r=HIE.r[i]*.86,[ea,eb,ec]=X[i];let b=null;for(let t=0;t<160;t++){const a=rn()*6.2832,h=Math.sqrt(rn())*(R(y0)-ea),x=h*Math.cos(a),z=h*Math.sin(a);let y=y0+eb;for(const p of L){const d2=(p[0]-x)**2+(p[2]-z)**2,s=(p[3]+r)*.93;if(d2<s*s)y=Math.max(y,p[1]+Math.sqrt(s*s-d2))}
    if(obs.some(o=>y+ec>o[3]&&Math.hypot(x-o[0],z-o[1])<o[2]+ea*.92))continue;if(!b||y<b[1])b=[x,y,z,r]}L.push(b||[0,-1,0,r]);L[i+'_']=L[L.length-1]}return HIE.r.map((_,i)=>L[i+'_']).map(p=>V3(p[0],p[1],p[2]))};
- const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=pila(y=>.0313,.0032,o1,[]);HIE.B=pila(y=>KR-.0012,KF+.0006,o2,[[BKX-.0035,BKZ,.0090,.0105],[BKX+.0035,BKZ,.0090,.0105],[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]])}
+ const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=pila(y=>.0313,.0032,o1,[]);HIE.B=pila(y=>KR-.0012,KF+.0006,o2,[...[-1,0,1].map(k=>[BKX+k*.0065*Math.cos(BKA),BKZ-k*.0065*Math.sin(BKA),.0046,YHI-.0050]),...[-1,1].map(k=>[BKX+k*HEX*Math.cos(BKA),BKZ-k*HEX*Math.sin(BKA),.0032,YHI+.0046]),[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]])}
 const HIM=(()=>{const n=NH*HGE.F.length,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(n),1));g.setAttribute('aL',new THREE.BufferAttribute(new Float32Array(n*3),3));
  // hielo: por cada cara se ve la sala doblada por la refracción y, dentro, zonas blancas de burbujas; la superficie mojada refleja la ventana
  const m=wetMat({transparent:false,depthWrite:true,side:THREE.FrontSide,uniforms:{tN:{value:NOISE},uMo:{value:1},uE0:{value:V3(...(BAKE.E0||[.9,.95,1]))}},vertexShader:'attribute float aO;attribute vec3 aL;varying vec3 vW,vN,vL;varying float vO;void main(){vL=aL;vO=aO;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}',

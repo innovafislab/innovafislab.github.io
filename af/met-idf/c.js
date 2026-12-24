@@ -69,7 +69,7 @@ function applyState(){BOM.T.pon(S.T);BOM.D.pon(S.d);BOM.R.pon(S.on);BOM.luz(S.on
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.q>.98&&x.q<1.02))return;LAB={q:+x.q};S=Object.assign(nuevo(),{T:Math.round(f('T',0,5,3)),d:Math.round(f('d',5,60,30)),f:Math.round(f('f',0,2,0)),s:f('s',0,3600,0),m:f('m',0,3.999,1),l:s.l<0?-1:1,n:Math.round(f('n',0,1000,0)),k:f('k',.93,1.07,1),vel:[0,1,10,60].includes(s.vel)?s.vel:1,on:s.on===0?0:1});if(S.s>S.d*60)S.s=S.d*60}
 const enT=(x,y,z)=>V3(x,y,z).applyMatrix4(TOR.matrixWorld),enC=(x,y,z)=>hacia(mul(BOM.W,BOM.F),x,y,z),yC=()=>BOM.g.rotation.y,yT=()=>TOR.rotation.y;
-const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0),.58,yC(),.14]},plu:{dbl:()=>[enT(0,.300,0),AUGON?.46:.58,yT()+.10,.24]},cab:{dbl:()=>[enT(0,.530,0),.42,yT()+.2,.12]},vas:{dbl:()=>[enT(0,.090,0),.46,yT()-.1,.18]},bot:{tap:marcha,dbl:vMan,des:1},red:{tap:()=>setOn(!S.on),dbl:vMan,des:1},
+const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0),.58,yC(),.14]},plu:{dbl:()=>AUGON?[enT(0,.268,0),.44,yT()+.08,.40]:[enT(0,.300,0),.58,yT()+.10,.24]},cab:{dbl:()=>[enT(0,.530,0),.42,yT()+.2,.12]},vas:{dbl:()=>[enT(0,.090,0),.46,yT()-.1,.18]},bot:{tap:marcha,dbl:vMan,des:1},red:{tap:()=>setOn(!S.on),dbl:vMan,des:1},
  // la lámina, de frente; en apaisado, algo a la derecha de los botones y por debajo del panel
  lam:{dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LAM.k,ap=a>1,d=Math.max(.40*k/2/t/(ap?.86:1),.53*k/2/(t*a)),c=LAM.cen();if(ap)c.y+=.030*k;return [c,d,0,0]}}};
 mandoK('mT',BOM.T,{get:()=>S.T,set:setT,p:1,r:1},vMan);mandoK('mD',BOM.D,{get:()=>S.d,set:setD,p:1,r:5},vMan);
