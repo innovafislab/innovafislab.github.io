@@ -41,7 +41,7 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  B.add(teja(ri-.00042,ri-.00018,-T-.0830,-T-.01125,-1.75,1.75,34,10),o.lam||MF.lam);rotuloC(B,ri-.00012,-T-.0475,0,.0105,.0340,24,(x,w,h)=>{x.fillStyle='#15171a';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 6.2px '+FONT;x.fillText(o.n+' N',w/2,9.5);x.font='600 2.15px '+FONT;x.fillText((o.dv||'0,02')+' N',w/2,14.6)},'dt'+o.n);
  B.done();
  // tubo: pared gruesa, con los dos cantos pulidos
- glassCyl(g,ri,R,-E,-T,{n:48,edge:false,m:{a:.030,e:.78,p:3.0,col:'#8fa09d'}});for(const y of[-E,-T])wetMesh(g,ring(ri,R,y-.0003,y+.0003,.0002,48),glassMat({a:.34,e:.75,p:1.6,col:'#a9b7b4',side:THREE.DoubleSide}),4);
+ const vt=Object.assign({a:.030,e:.78,p:3.0,k:1,col:'#8fa09d',ce:.75,cc:'#a9b7b4'},o.vt);glassCyl(g,ri,R,-E,-T,{n:48,edge:false,m:{a:vt.a,e:vt.e,p:vt.p,k:vt.k,col:vt.col}});for(const y of[-E,-T])wetMesh(g,ring(ri,R,y-.0003,y+.0003,.0002,48),glassMat({a:.34,e:vt.ce,p:1.6,col:vt.cc,side:THREE.DoubleSide}),4);
  // varilla con el disco indicador (se lee en su canto), lazo del muelle y gancho
  S.add(lathe([[0,z0-.0018],[.0017,z0-.0016],[.0047,z0-.00018],[.0047,z0+.00018],[.0017,z0+.0016],[0,z0+.0018]],.00012,44),MF.ind).add(cyl(.00105,yb-.0322,z0+.0106,.0003,18,{cell:.03}),MF.ala).add(new THREE.TorusGeometry(.0010,.00055,8,18),MF.ala,MX(0,z0+.0112,0));
  // lazos de los dos extremos del muelle: la última espira se mete hacia el eje y se dobla en un aro

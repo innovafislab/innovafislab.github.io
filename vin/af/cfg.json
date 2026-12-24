@@ -1129,5 +1129,26 @@
    235,
    2720
   ]
+ },
+ "fis-pla": {
+  "file": "app-fis-plano-inclinado.html",
+  "h4": "Plano inclinado",
+  "name": "fis-plano-inclinado",
+  "lab": "fisica",
+  "view": [
+   -0.34,
+   0.3,
+   1.02,
+   -0.025,
+   0.158,
+   -0.02
+  ],
+  "js": "__app.setAl(27);__app.setN(2);__app.applyState();for(let i=0;i<60;i++)__app.paso(.02);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   44,
+   150,
+   2764
+  ]
  }
 }
