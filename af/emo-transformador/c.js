@@ -18,8 +18,8 @@ function solve(){const N1=TAPV[S.n[0]],N2=TAPV[S.n[1]],E=S.trip||SRC.sinRed?0:FT
 let NOW={I1:0,I2:0,V1:0,V2:0,B:0},tT=0;
 function mide(){NOW=solve();const r=NOW,p=POL.map(o=>podP(o.pos)),am=(i,I)=>p[i].fn==='OHM'||p[i].fn==='CAP'?null:p[i].id==='ACA10'?I*LAB.g[i]:0;let ch=A1.lee(am(0,r.I1));ch=A2.lee(am(2,r.I2))||ch;ch=VM.lee(p[1].fn==='OHM'||p[1].fn==='CAP'?null:p[1].fn==='ACV'?(S.sw?r.V2:r.V1)*LAB.g[1]:0)||ch;const k=r.I1/3,k2=r.I2/3;for(const n of['P1','P2','P3','P4'])COR.set(n,k);COR.set('G1',-k2);COR.set('G2',-k2);zumba();if(ch)refresca();return ch}
 // el núcleo zumba al doble de la frecuencia de la red, tanto más cuanto más se imana
-SON.capa('nuc',{b:'nucleo',g:.10,p:()=>NUC.g.position});
-function zumba(){SON.pon('nuc',Math.min(1,Math.pow(NOW.B/.75,1.3)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
+SON.capa('nuc',{b:'nucleo',g:.03,p:()=>NUC.g.position});
+function zumba(){SON.pon('nuc',Math.min(1,Math.pow(NOW.B/.75,.9)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
 // la red fluctúa un poco; si por la fuente pasan más de 5 A, el disyuntor salta al cabo de un momento
 setInterval(()=>{if(document.hidden)return;RED=cl(RED+(Math.random()-.5)*.0012,.997,1.003);mide();if(NOW.I1>5.5){if(++tT>1){tT=0;S.trip=1;SRC.salta(1);SON.salto(SRC.g.position);mide();sig()}}else tT=0},1100);
 /* ================= mover cosas ================= */
