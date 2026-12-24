@@ -11,4 +11,6 @@
 /* la primera vez, la imagen tarda unos segundos en estar lista: mientras, se dice (como en af/motor) */
 .sim3:not(.lista)::before{content:'Preparando el montaje…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%;font:600 15px/1.4 Inter,system-ui,sans-serif;color:var(--slate);opacity:0;animation:espera .9s ease-in-out .5s infinite alternate;pointer-events:none}@keyframes espera{from{opacity:.25}to{opacity:.9}}
 .sim3:has(>[role=alert])::before{content:none!important}
-html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}</style>
+html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
+/* la copia oculta de cada ecuación (la que leen los lectores de pantalla) se queda dentro de la guía: si no, alarga la página y sale una segunda barra */
+.side{position:relative}.side .eq,.side .katex{position:relative}</style>
