@@ -79,8 +79,8 @@ function luxometro(k){const O=apa(k),B=new Body(O.g),L=lxLCD(),F=MX(0,0,0,-Math.
  O.paso=dt=>{let q=false;for(const t of Object.values(O.T)){const y=t.t>0?-.0010:0;t.t=Math.max(0,t.t-dt);if(t.g.position.y!==y){t.g.position.y=y;q=true}}return q||Object.values(O.T).some(t=>t.t>0)};
  let t0=0,ul=null,vl=0;O.lee=E=>{vl=E;const n=performance.now();if(!O.on)return L.set('off');if(O.ret&&ul)return L.set(ul+'|r');if(n-t0<420&&L.s&&L.s!=='off'&&!O.ya)return false;O.ya=false;t0=n;ul=lxTxt(E,O.u)+'|'+O.u;return L.set(ul+'|')};O.val=()=>vl;
  // sensor. O.S.g: tumbado, con el difusor hacia arriba (y); el cable sale por −x
- {const g=new THREE.Group();SC.add(g);const q=new Body(g),S=O.S={g,B:q};q.add(extR(redon([[-41,-27.5],[41,-27.5],[41,27.5],[-41,27.5]],[7,7,7,7],5),.0205,.0030,3),LXM.sen,F);q.add(rbox(.0800,.0010,.0530,.0004,.012),LXM.hun,MX(0,.0078,0));
-  q.add(ring(.0178,.0222,.0190,.0232,.0010,64),LXM.sen,MX(.0125,0,0)).add(lathe([[.0180,.0226],[.0150,.0212],[.0104,.0207],[0,.0207]],.0004,56),LXM.hun,MX(.0125,0,0)).add(lathe([[0,.0206],[.0094,.0206],[.0092,.0220],[.0076,.0246],[.0044,.0266],[0,.0274]],.0014,48),LXM.dif,MX(.0125,0,0));
+ {const g=new THREE.Group();SC.add(g);const q=new Body(g),S=O.S={g,B:q};q.add(extR(redon([[-41,-27.5],[41,-27.5],[41,27.5],[-41,27.5]],[7,7,7,7],5),.0205,.0030,3),LXM.sen,F);q.add(extR(redon([[-41.07,-27.57],[41.07,-27.57],[41.07,27.57],[-41.07,27.57]],[7,7,7,7],5),.0007,.0001,1),LXM.hun,mul(MX(0,.0076,0),F));
+  q.add(ring(.0178,.0222,.0190,.0232,.0010,64),LXM.sen,MX(.0125,0,0)).add(lathe([[.0180,.0226],[.0150,.0212],[.0104,.0207],[0,.0207]],.0004,56),LXM.hun,MX(.0125,0,0)).add(new THREE.SphereGeometry(.0099,48,16,0,Math.PI*2,0,1.2514).translate(0,.0175,0),LXM.dif,MX(.0125,0,0));
   for(let i=0;i<5;i++)q.add(rbox(.0012,.0006,.0200,.0002,.01),LXM.hun,MX(-.0240-.0032*i,.0206,0));q.add(lathe([[0,0],[.0044,0],[.0040,.0060],[.0026,.0130],[0,.0130]],.0006,24),LXM.sen,mul(MX(-.0405,.0100,0),MX(0,0,0,0,0,Math.PI/2)));q.done();S.sal={p:V3(-.0530,.0100,0),d:V3(-1,0,0),c:'k'};S.dom=V3(.0125,.0268,0)}
  return O}
 // llave de una tecla: se hunde un momento

@@ -1086,5 +1086,27 @@
    2792
   ],
   "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan>"
+ },
+ "met-sol": {
+  "file": "_met-sol.html",
+  "h4": "Irradiación solar",
+  "name": "met-irradiacion-solar",
+  "lab": "meteo",
+  "view": [
+   0.38,
+   0.33,
+   1.27,
+   -0.15,
+   0.14,
+   -0.25
+  ],
+  "js": "window.__frz=true;__app.setA(58);__app.setD(.56);document.querySelector('#augBtn').click();for(let i=0;i<40;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
+  "wait": 2600,
+  "crop": [
+   70,
+   190,
+   2640
+  ],
+  "corner": "TR"
  }
 }
