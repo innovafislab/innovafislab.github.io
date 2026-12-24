@@ -49,4 +49,4 @@ function rutaC(e,d,R){const [X,Z]=CEN_,g=.0044,F=4.20*Math.PI,m=66,T=ADP.A.dcd,G
 // el conector cuelga de las dos clavijas, por debajo de la puerta
 function cables(y){PUE.updateMatrixWorld(true);const q=PUE.localToWorld(V3(XH+.079,-.012-CLR-.026,ZP+.0596)),d=V3(.10,-1,.16).normalize(),c=[q.x,q.y,q.z],e=[c[0]+d.x*(CNL-.004),c[1]+d.y*(CNL-.004),c[2]+d.z*(CNL-.004)];let a=.022,b=.150;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(rutaC(e,d,m))<LCA)a=m;else b=m}RUTA=rutaC(e,d,a);ALI.pon(mul(PUE.matrixWorld,MP_),c,d,[]);cables.R=a}
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUE,CU2,WR,DIS.p,EMB.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+movil(PUE,CU2,WR,DIS.p,EMB.g,CAL,...ALI.todo.map(o=>o.isObject3D?o:o.g));
