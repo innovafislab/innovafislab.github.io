@@ -456,8 +456,9 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>(i===13&&b.vib||2e-6)){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
  const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1};
  // B.viejo: hay puntos que miran hacia el otro lado con la luz sin poner al día; si nada se mueve pero la cámara sí, se ponen
- const cP=V3();
- B.mueve=()=>{if(!LM.v||!Z)return;const t=performance.now(),M=mirar(t),gira=B.viejo&&cP.distanceToSquared(CAM.position)>1e-9;if(!M.length&&!B.sucio&&!gira)return;const nuevo=B.sucio||M.some(b=>!A.has(b)||!activo(b))||t-tA>1500&&[...A].some(b=>t-b.tm>1500);B.sucio=false;
+ // Hasta que la luz se ha calculado una vez, lo sumado solo está a la vista dentro de B.step (en): si algo ya se mueve al abrir y la imagen aparece antes de acabar la cuenta (un equipo lento, boot.js), rehacer la luz desde fuera tomaría el mapa vacío y la escena saldría negra
+ const cP=V3();let en=false;
+ B.mueve=()=>{if(!LM.v||!Z||!B.done&&!en)return;const t=performance.now(),M=mirar(t),gira=B.viejo&&cP.distanceToSquared(CAM.position)>1e-9;if(!M.length&&!B.sucio&&!gira)return;const nuevo=B.sucio||M.some(b=>!A.has(b)||!activo(b))||t-tA>1500&&[...A].some(b=>t-b.tm>1500);B.sucio=false;
   const old=R3.getRenderTarget(),au=R3.autoClear,cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);
   Q.uCam.value.copy(CAM.position);cP.copy(CAM.position);Q.uTo.value=nuevo||!M.length?1:0;B.viejo=!Q.uTo.value;if(nuevo){B.entera=true;tA=t;A=new Set(BODIES.filter(b=>b.mov&&activo(b)&&t-(b.tm??-1e9)<1500));const O=BODIES.filter(b=>b.mov&&activo(b)&&!A.has(b));for(const f of Fs)f.on=false;const Zs=Fs.filter(f=>f.z);
    copia(LM.e,LM.s,B.uk);aplica(O,LM.e,LM.s,'e','s',B.uk,[],q=>fijo(q,Zs));copia(LM.s,LM.v,1);
@@ -476,7 +477,7 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  // un paso por fotograma: unas cuantas direcciones. La primera vez se va viendo según se calcula: lo sumado hasta ahora, llevado a escala
  B.step=now=>{if(!LM.v)return false;if(!B.busy||B.re){if(!B.want)return false;const ca=R3.getClearAlpha(),cc=R3.getClearColor(new THREE.Color()),old=R3.getRenderTarget();R3.setClearColor(0,0);begin();R3.setRenderTarget(old);R3.setClearColor(cc,ca)}
   const au=R3.autoClear,old=R3.getRenderTarget(),n=B.nuevo?COARSE?20:50:Math.ceil(B.per*(B.done?1:2));R3.autoClear=false;for(let i=0;i<n&&B.k<D.length;i++)pass(D[B.k++]);R3.setRenderTarget(old);R3.autoClear=au;const fin=B.k>=D.length,sw=()=>{for(const k of['e','te','pe']){const n=k==='e'?'e2':k[0]+'2';[LM[k],LM[n]]=[LM[n],LM[k]]}};
-  if(fin){B.busy=B.nuevo=false;B.done++;sw();B.uk=1;B.sucio=true}else if(!B.done){sw();B.uk=D.length/B.k;if(B.k<=n){B.sucio=true;B.mueve()}else{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);copia(LM.e,LM.v,B.uk);uSi.value=0;for(const P of PLA){uT_.value=LM[P.k+'e'].texture;pinta(sC,LM[P.k])}R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)}sw()}return true};
+  if(fin){B.busy=B.nuevo=false;B.done++;sw();B.uk=1;B.sucio=true}else if(!B.done){sw();B.uk=D.length/B.k;if(B.k<=n){B.sucio=true;en=true;B.mueve();en=false}else{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.autoClear=false;R3.setClearColor(0,0);copia(LM.e,LM.v,B.uk);uSi.value=0;for(const P of PLA){uT_.value=LM[P.k+'e'].texture;pinta(sC,LM[P.k])}R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)}sw()}return true};
  return B})();
 // declara móviles los cuerpos que cuelgan de esos grupos
 const movil=(...G)=>{for(const b of BODIES)for(let o=b.g;o;o=o.parent)if(G.includes(o)){b.mov=true;break}};
@@ -1820,8 +1821,9 @@ const calAqui=o=>{const n=o.P.length,C={on:false,u:Array(n).fill(0),P:o.P},QR=18
  C.ir=i=>{if(i===im())return;S.m=i;if(C.on){ini();if(o.ir)o.ir(i);ve();ME.va()}sig()};
  C.sl=()=>{const P=cur();return P.sl||{l:()=>'Abertura',n:'Abertura del calibre',a:P.a,b:P.b,s:.05,f:.05,g:()=>S.q,w:C.set}};
  // lo que se arrastra a lo largo de la regla: la parte móvil del calibre, o la regla entera
- const tira=(I,g,w)=>({tap(){if(!C.on)C.show()},dbl:()=>usa(I)?[...cur().v()]:false,grab(h){if(!usa(I)||!C.dentro())return null;const e=I.g.matrixWorld.elements,nz=V3(e[8],e[9],e[10]).normalize(),x=V3(e[0],e[1],e[2]).normalize(),p0=planePt(nz,h.point),q0=g();if(!p0)return null;return {move(){const p=planePt(nz,h.point);if(p)w(q0+p.sub(p0).dot(x)*1000)}}}});
- C.keys=HCAL?{cal:{tap(){if(!C.on)C.show()},dbl:()=>usa(CI)?[...cur().v()]:false},csl:tira(CI,()=>S.q,v=>C.set(v))}:{};for(const q of o.P)if(q.rg)C.keys[q.rg.k]=Object.assign(tira(q.rg,()=>q.sl.g(),v=>q.sl.w(v)),{tap(){if(!C.on){S.m=o.P.indexOf(q);C.show()}}});
+ // tocar un aparato que está en la mesa abre lo que se mide con él
+ const abre=I=>{if(C.on)return;if(ins(cur())!==I)S.m=o.P.findIndex(q=>ins(q)===I);C.show()},tira=(I,g,w)=>({tap(){abre(I)},dbl:()=>usa(I)?[...cur().v()]:false,grab(h){if(!usa(I)||!C.dentro())return null;const e=I.g.matrixWorld.elements,nz=V3(e[8],e[9],e[10]).normalize(),x=V3(e[0],e[1],e[2]).normalize(),p0=planePt(nz,h.point),q0=g();if(!p0)return null;return {move(){const p=planePt(nz,h.point);if(p)w(q0+p.sub(p0).dot(x)*1000)}}}});
+ C.keys=HCAL?{cal:{tap(){abre(CI)},dbl:()=>usa(CI)?[...cur().v()]:false},csl:tira(CI,()=>S.q,v=>C.set(v))}:{};for(const q of o.P)if(q.rg)C.keys[q.rg.k]=tira(q.rg,()=>q.sl.g(),v=>q.sl.w(v));
  // los recuadros: el nonio, del cero a la última raya, con las cifras de la regla; y los dos extremos de lo que se mide con una regla
  const rz=(l,c='')=>{const d=document.createElement('div');d.className='rz '+c;d.setAttribute('role','img');d.setAttribute('aria-label',l);return d},fig=(t,e)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(e);return g};
  const eje=(g,i)=>{const e=g.matrixWorld.elements;return V3(e[4*i],e[4*i+1],e[4*i+2]).normalize()},sinAug=f=>{const v=typeof AG!=='undefined'&&AG.visible;if(v)AG.visible=false;f();if(v)AG.visible=true};
@@ -2110,7 +2112,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate(true)},{passive:false});
-box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
@@ -2314,7 +2316,7 @@ function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.6&&x.
 
 /* ================= la longitud de la cuerda, con la cinta métrica ================= */
 // Se mira desde arriba: el vástago, por un lado, y el eje de la polea, por el otro. Mientras se mide, el generador está apagado, para que la cuerda no se mueva; al cerrar vuelve a encenderse, si lo estaba
-const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE,k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>CTA.e>=ESA-1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.035,YC,-.055),Math.max(1.0,.86/KV()),0,1.20]:[V3(.005,YC,.02),.76/KV(),0,1.36],
+const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE,k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>CTA.e>=ESA-1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.035,YC,.000),Math.max(.86,.86/KV()),0,1.20]:[V3(.005,YC,.02),.76/KV(),0,1.36],
  sl:{l:()=>'Cinta',n:'Posición de la cinta métrica',a:-30,b:60,s:.5,f:.5,g:()=>S.rx,w:setR},ex:[['Vástago (cm)',()=>D.x],['Eje de la polea (cm)',()=>XP]].map(([t,x])=>({t,c:()=>V3(x(),YC,.0095),ancho:.030,near:.0550,far:.1350}))}]});
 function setR(v){v=cl(v,-30,60);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 
