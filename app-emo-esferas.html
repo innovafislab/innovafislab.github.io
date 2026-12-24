@@ -159,7 +159,9 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:32px;font-size:13.5px!important}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.segs{max-width:420px;margin:0 auto 2px!important}.mctl .msl span{min-width:6em!important}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:30px;font-size:12.5px!important}html body:not(#_) .mctl .msl span{line-height:1.5}}
-#cv{opacity:0;transition:opacity .3s}#cv.ya{opacity:1}
+#cv{opacity:0;transition:opacity .3s;border-radius:inherit}#cv.ya{opacity:1}
+/* el texto oculto de las ecuaciones de la guía (para lectores de pantalla) no debe alargar la página: saldría una segunda barra de desplazamiento */
+.side .eq,.side .katex{position:relative}
 /* recuadros sobre la escena */
 .pin{position:absolute;z-index:1;left:10px;bottom:10px;padding:0;margin:0;border:0;background:none;font:600 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink)}
 .pin.on,.pin.fix{display:flex}#pinL .rz{max-width:none!important;max-height:none!important}.card.meas .pin{visibility:hidden}
@@ -278,8 +280,8 @@ const SCN={tbl:{x0:-1.30,x1:1.40,z0:HONDA?-.74:-.50,z1:.60},ty:.12,piv:()=>{cons
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
 const R3=new THREE.WebGLRenderer(GL2?{canvas:cv,context:GL2}:{canvas:cv,antialias:true,powerPreference:'high-performance'});
-// Tono: los colores se ven con su color (curva neutra: solo se comprimen las luces más vivas, y sin que se vuelvan grises), con algo de contraste. La misma función para los materiales y para el vidrio y los líquidos (wet.js)
-const TONO=`vec3 tonoN(vec3 c){c*=${(SCN.expo||1).toFixed(3)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float d=.28,q=1.-d*d/(p+d-.72);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return mix(c,c*c*(3.-2.*c),.22);}`;
+// Tono: los colores se ven con su color (curva neutra: solo se comprimen las luces más vivas, y sin que se vuelvan grises), con algo de contraste. Los rojos y los naranjas más vivos se apagan un poco: el plástico y la goma de verdad nunca son un color puro. La misma función para los materiales y para el vidrio y los líquidos (wet.js)
+const ROJO=`vec3 rojo(vec3 e){float v=max(e.r,1e-4),x=smoothstep(.70,.88,1.-min(e.g,e.b)/v)*smoothstep(.22,.50,1.-max(e.g,e.b)/v);return mix(e,vec3(dot(e,vec3(.2126,.7152,.0722))),.22*x);}\n`,TONO=ROJO+`vec3 tonoN(vec3 c){c*=${(SCN.expo||1).toFixed(3)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float d=.28,q=1.-d*d/(p+d-.72);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return pow(rojo(pow(mix(c,c*c*(3.-2.*c),.22),vec3(.4545))),vec3(2.2));}`;
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\(\s*vec3 color\s*\)\s*\{[^}]*\}/,TONO+'\nvec3 CustomToneMapping(vec3 color){return tonoN(color*toneMappingExposure);}');
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.CustomToneMapping;R3.toneMappingExposure=.88;R3.physicallyCorrectLights=true;R3.sortObjects=true;
 const GLX=R3.getContext(),HQ=R3.capabilities.isWebGL2&&!!(GLX.getExtension('EXT_color_buffer_float')||GLX.getExtension('EXT_color_buffer_half_float')); // luz calculada en la tarjeta gráfica; sin ella, el montaje se ve sin sombras
@@ -338,7 +340,7 @@ function cubMake(t){if(!cubDe(EC,256,7,'#define ENVMAP_TYPE_CUBE_UV\nuniform sam
 let CEQ=false;envMake();
 const CUBO=HQ&&!EC.no,CORTO=CUBO,RADI=CUBO?'uniform samplerCube tEC;vec3 radi(vec3 v,vec3 n,float r){vec3 d=reflect(-v,n);d=inverseTransformDirection(normalize(mix(d,n,r*r)),viewMatrix);return textureLod(tEC,d,clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}vec3 getLightProbeIndirectRadiance(const in vec3 v,const in vec3 n,const in float r,const in int m){return radi(v,n,r);}':'#include <envmap_physical_pars_fragment>\nvec3 radi(vec3 v,vec3 n,float r){return getLightProbeIndirectRadiance(v,n,r,maxMipLevel);}';
 // de luz a tono de pantalla, ya codificado: la curva de TONO y la de la pantalla, juntas (se aparta de ellas menos de un nivel de 255)
-const TONS=`vec3 tonS(vec3 c){c*=${((SCN.expo||1)*.88).toFixed(4)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float q=1.-.0784/(p-.44);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return c*(c*89.376+11.580)/(c*(c*50.427+49.175)+1.);}\n`;
+const TONS=ROJO.replace('rojo','rojS')+`vec3 tonS(vec3 c){c*=${((SCN.expo||1)*.88).toFixed(4)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float q=1.-.0784/(p-.44);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return rojS(c*(c*89.376+11.580)/(c*(c*50.427+49.175)+1.));}\n`;
 // Fondo: la sala. La pared de azulejo que hay detrás de la mesa se dibuja con su dibujo, sus brillos y la sombra del montaje (tPA); lo demás sale de la vista de la sala, algo desenfocada y corregida según dónde esté la cámara. Vista desde detrás, la pared no estorba
 const uPA={tPA:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array([...EPV,1].map(v=>THREE.DataUtils.toHalfFloat(v))),1,1,THREE.RGBAFormat,THREE.HalfFloatType);t.needsUpdate=true;return t})()},tEC:EC,uRoom:{value:1}}; // hasta que está calculada, la pared despejada
 const FON=(()=>{const v3=a=>'vec3('+a.map(v=>v.toFixed(4)).join(',')+')',v2=(a,b)=>'vec2('+a.toFixed(4)+','+b.toFixed(4)+')',R=ROOM,W=[R.p[1]-R.p[0],R.p[3]-R.p[2]],m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:Object.assign({},uEN,uPA),vertexShader:'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=vec4(p.xy,p.w*.99999,p.w);}',
@@ -623,14 +625,31 @@ function crease(g,ang=38){g=g.index?g.toNonIndexed():g;const p=g.attributes.posi
  // las esquinas que coinciden en sitio y en normal son un solo vértice: menos puntos que iluminar y que dibujar
  const K=new Map(),I=new Uint32Array(n),P=[],Q=[],U=[],uv=g.attributes.uv;let pid=0,m=0;for(const L of H.values()){pid++;for(const i of L){const k=((pid*101+Math.round(N[3*i]*50)+50)*101+Math.round(N[3*i+1]*50)+50)*101+Math.round(N[3*i+2]*50)+50;let q=K.get(k);if(q===undefined){q=m++;K.set(k,q);P.push(p.getX(i),p.getY(i),p.getZ(i));Q.push(N[3*i],N[3*i+1],N[3*i+2]);U.push(uv?uv.getX(i):0,uv?uv.getY(i):0)}I[i]=q}}
  return geo(P,Q,I,U)}
-// chapa recortada: contorno en milímetros, grosor en metros, cantos con bisel b; h: agujeros
-// Las caras planas de una pieza recortada con el canto matado se trocean en triángulos por su contorno ya encogido: troceadas por el de fuera, como hace la biblioteca, algún triángulo muy fino queda del revés y deja una rendija por la que se ve lo de detrás
-{const E=THREE.ExtrudeGeometry,U=THREE.ShapeUtils,T=U.triangulateShape;let q=0;const V=(p,a,b)=>{const px=p.x-a.x,py=p.y-a.y,nx=b.x-p.x,ny=b.y-p.y,pl=Math.hypot(px,py)||1,nl=Math.hypot(nx,ny)||1,c=px*ny-py*nx;if(Math.abs(c)<1e-14)return [-py/pl,px/pl];const ax=a.x-py/pl,ay=a.y+px/pl,f=((b.x-ny/nl-ax)*ny-(b.y+nx/nl-ay)*nx)/c,x=ax+px*f-p.x,y=ay+py*f-p.y,l=x*x+y*y,k=l>2?Math.sqrt(2/l):1;return [x*k,y*k]},
-  enc=r=>r.map((p,i)=>{const v=V(p,r[(i+r.length-1)%r.length],r[(i+1)%r.length]);return new THREE.Vector2(p.x+v[0]*q,p.y+v[1]*q)});
+/* ================= piezas recortadas ================= */
+// Sustituye a ExtrudeGeometry de la biblioteca, con las mismas opciones. Al matar el canto, el contorno se encoge (o crece) de verdad: el tramo que llega a medir cero desaparece y los de al lado se cortan entre sí, así que una esquina con un redondeo más cerrado que el canto no se cruza consigo misma. La cara plana se trocea por ese contorno. Si el canto no cabe (una pared más fina que él), se hace más pequeño en toda la pieza; el grosor y la silueta no cambian
+THREE.ExtrudeGeometry=(()=>{const U=THREE.ShapeUtils,T=U.triangulateShape,
  // los puntos repetidos (a menos de 2 µm) sobran: entre ellos no hay canto que encoger
- const li=r=>{const o=[];for(const p of r)if(!o.length||p.distanceTo(o[o.length-1])>2e-6)o.push(p);while(o.length>3&&o[0].distanceTo(o[o.length-1])<2e-6)o.pop();return o},lim=(s,k)=>{const e=s.extractPoints(k),n=new THREE.Shape(li(e.shape));n.holes=e.holes.map(h=>new THREE.Path(li(h)));return n};
- U.triangulateShape=(c,h)=>q?T.call(U,enc(c),h.map(enc)):T.call(U,c,h);
- THREE.ExtrudeGeometry=class extends E{constructor(s,o={}){q=o.bevelEnabled===false?0:o.bevelOffset||0;const k=o.curveSegments||12;try{super(Array.isArray(s)?s.map(v=>lim(v,k)):lim(s,k),o)}finally{q=0}}}}
+ li=r=>{const o=[];for(const p of r)if(!o.length||p.distanceTo(o[o.length-1])>2e-6)o.push(p);while(o.length>3&&o[0].distanceTo(o[o.length-1])<2e-6)o.pop();return o},
+ sup=r=>r.reduce((s,a,i)=>{const b=r[(i+1)%r.length];return s+a.x*b.y-b.x*a.y},0)/2,
+ // cuánto se mueve la esquina entre dos tramos de direcciones a y b cuando el contorno se desplaza una unidad hacia su izquierda
+ esq=(a,b)=>{const c=a[0]*b[1]-a[1]*b[0];if(Math.abs(c)<1e-7)return [-a[1],a[0]];const t=(a[0]*b[0]+a[1]*b[1]-1)/c,k=Math.sqrt(Math.min(1,2/(1+t*t)));return [(a[0]*t-a[1])*k,(a[1]*t+a[0])*k]},
+ // contorno r desplazado s: {A: esquinas que quedan, I: a cuál ha ido a parar cada punto de r}; null si no queda nada
+ mueve=(r,s)=>{let A=r.map((p,i)=>{const b=r[(i+1)%r.length],l=Math.hypot(b.x-p.x,b.y-p.y)||1;return {x:p.x,y:p.y,d:[(b.x-p.x)/l,(b.y-p.y)/l],m:[i]}}),q=Math.abs(s);const g=Math.sign(s);
+  while(q>0){const k=A.length;if(k<3)return null;const W=A.map((p,i)=>esq(A[(i+k-1)%k].d,p.d));let t=q,j=-1;for(let i=0;i<k;i++){const a=A[i],b=A[(i+1)%k],w=W[i],v=W[(i+1)%k],e=g*((v[0]-w[0])*a.d[0]+(v[1]-w[1])*a.d[1]);if(e<-1e-9){const u=Math.max(0,((b.x-a.x)*a.d[0]+(b.y-a.y)*a.d[1])/-e);if(u<t){t=u;j=i}}}
+   A.forEach((p,i)=>{p.x+=g*t*W[i][0];p.y+=g*t*W[i][1]});q-=t;if(j<0)break;const a=A[j],b=A[(j+1)%k];a.x=(a.x+b.x)/2;a.y=(a.y+b.y)/2;a.d=b.d;a.m.push(...b.m);A.splice((j+1)%k,1)}
+  if(A.length<3)return null;const I=[];A.forEach((p,i)=>{for(const m of p.m)I[m]=i});return {A,I}};
+ return class extends THREE.BufferGeometry{constructor(S=new THREE.Shape(),o={}){super();this.type='ExtrudeGeometry';this.parameters={shapes:S,options:o};const P=[],UV=[],cs=o.curveSegments||12,ns=o.steps||1,h=o.depth??100,bv=o.bevelEnabled!==false,bT=bv?o.bevelThickness??6:0,bS=bv?o.bevelSize??bT-2:0,bO=bv?o.bevelOffset||0:0,nb=bv?o.bevelSegments??3:0;
+  const tri=(L,u)=>{for(const p of L)P.push(...p);UV.push(...u)};
+  for(const s of Array.isArray(S)?S:[S]){const e=s.extractPoints(cs);let c=li(e.shape),H=e.holes.map(li);if(!U.isClockWise(c)){c=c.slice().reverse();H=H.map(q=>U.isClockWise(q)?q.slice().reverse():q)}const R=[c,...H],i0=P.length/3;let N=null,F=null;
+   for(const f of bv?[1,.75,.55,.4,.25,.12,0]:[1]){const z=[],w=bS+bO; // niveles: [altura, desplazamiento del contorno]
+    for(let b=0;b<nb&&f;b++){const a=b/nb*Math.PI/2;z.push([-bT+bT*f*(1-Math.cos(a)),w-bS*f*(1-Math.sin(a))])}const za=bT*(1-f);for(let k=0;k<=ns;k++)z.push([-za+(h+2*za)*k/ns,w]);for(let b=nb-1;b>=0&&f;b--)z.push([h-z[b][0],z[b][1]]);
+    const M=new Map(),L=z.map(q=>{if(!M.has(q[1]))M.set(q[1],R.map(r=>mueve(r,q[1])));return {z:q[0],r:M.get(q[1])}});if(L.some(l=>l.r.some(r=>!r))){if(f)continue}
+    const C=L[0].r.map(r=>r.A.map(p=>new THREE.Vector2(p.x,p.y))),Q=C.flat(),G=T.call(U,C[0],C.slice(1)),A=C.reduce((s,r)=>s+sup(r),0),a=G.reduce((s,[i,j,k])=>s+Math.abs((Q[j].x-Q[i].x)*(Q[k].y-Q[i].y)-(Q[j].y-Q[i].y)*(Q[k].x-Q[i].x))/2,0);
+    N=L;F=G.map(t=>t.map(i=>Q[i]));if(Math.abs(a-Math.abs(A))<1e-3*Math.abs(A)&&A<0)break}
+   const zs=[N[0].z,N[N.length-1].z];for(const t of F)tri([2,1,0].map(i=>[t[i].x,t[i].y,zs[0]]),[2,1,0].flatMap(i=>[t[i].x,t[i].y]));for(const t of F)tri(t.map(p=>[p.x,p.y,zs[1]]),t.flatMap(p=>[p.x,p.y]));const i1=P.length/3;this.addGroup(i0,i1-i0,0);
+   R.forEach((r,n)=>{for(let j=r.length-1;j>=0;j--){const k=(j+r.length-1)%r.length;for(let l=1;l<N.length;l++){const A=N[l-1],B=N[l],p=(q,i)=>{const o=q.r[n],v=o.A[o.I[i]];return [v.x,v.y,q.z]},a=p(A,j),b=p(A,k),c=p(B,k),d=p(B,j),x=Math.abs(r[j].y-r[k].y)<Math.abs(r[j].x-r[k].x)?0:1,u=q=>[q[x],1-q[2]];if(A.r[n].I[j]!==A.r[n].I[k])tri([a,b,d],[a,b,d].flatMap(u));if(B.r[n].I[j]!==B.r[n].I[k])tri([b,c,d],[b,c,d].flatMap(u))}}});this.addGroup(i1,P.length/3-i1,1)}
+  this.setAttribute('position',new THREE.Float32BufferAttribute(P,3));this.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));this.computeVertexNormals()}}})();
+// chapa recortada: contorno en milímetros, grosor en metros, cantos con bisel b; h: agujeros
 function sheet(pts,t,b=.0003,h=[]){const s=new THREE.Shape(pts.map(q=>new THREE.Vector2(mm(q[0]),mm(q[1]))));for(const q of h)s.holes.push(q);return crease(new THREE.ExtrudeGeometry(s,{depth:t-2*b,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:1,curveSegments:16}).translate(0,0,b))}
 const MX=(x=0,y=0,z=0,rx=0,ry=0,rz=0,o='YXZ')=>new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,o)),V3(1,1,1));
 const KN=(n,d)=>t=>1-d*Math.pow(Math.abs(Math.sin(t*n/2)),.6)*1; // estriado de n dientes
@@ -845,7 +864,9 @@ const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.
  const tab=(()=>{const X=HO?[TBL.x0,HO[0],HO[1],TBL.x1]:[TBL.x0,TBL.x1],Z=HO?[TBL.z0,HO[2],HO[3],TBL.z1]:[TBL.z0,TBL.z1],n=X.length,P=[],N=[],I=[];for(const z of Z)for(const x of X){P.push(x,0,z);N.push(0,1,0)}for(let j=0;j<Z.length-1;j++)for(let i=0;i<n-1;i++){if(HO&&i===1&&j===1)continue;const a=j*n+i,b=a+1,c=a+n,d=c+1;I.push(a,c,b,b,c,d)}return geo(P,N,I)})(),m=new THREE.Mesh(tab,top);G.add(m);
  // el canto de goma; el que queda al otro lado de la mesa no asoma por encima del tablero
  const gm=mat('#3a3d40',.52,0,{nocast:true,id:'canto',vert:'if(!isOrthographic){vec2 h=position.xz-'+V2(cx,cz)+';if(dot(sign(h)*step('+V2(W/2-.004,D/2-.004)+',abs(h)),(cameraPosition-position).xz)<0.)transformed.y-=.003;}',frag:'{vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*9.);diffuseColor.rgb=mix(vec3('+lin(MESA.col).toArray().map(g4).join(',')+'),diffuseColor.rgb*(.94+.12*a.g),smoothstep(.0009,.0017,-vOP.y));roughnessFactor*=.85+.4*a.r;}'}),mb=mat('#dcdedd',.50,0,{nocast:true,id:'mueble',frag:'{float y=vOP.y+'+g4(t)+',x=vOP.x;vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3);diffuseColor.rgb*=.95+.08*a.g;if(y>-.42)diffuseColor.rgb*=(1.-.62*exp(y*13.))*(1.-.70*exp(y*90.));float c=abs(fract((x-('+g4(cx)+'))/.46+.5)-.5)*.46;diffuseColor.rgb*=1.-.75*max(1.-smoothstep(.0009,.0020,.23-c),1.-smoothstep(.0009,.0020,abs(y+.165)));}'});
- const B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);const st=E?.075:.034;for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
+ const st=E?.075:.034,B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);
+ if(E)for(const s of[-1,1])B.add(rbox(W-.056,.0018,st-.016,.0003,.06),mb,MX(0,-t+.0012,s*(D/2-.028-(st-.016)/2))).add(rbox(st-.016,.0018,D-.056,.0003,.06),mb,MX(s*(W/2-.028-(st-.016)/2),-t+.0012,0)); // la cara de abajo del tablero, hasta detrás de las paredes del mueble
+ for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
  if(E){const S=new Body(SC);S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
  G.traverse(q=>{q.userData.noFit=true;q.renderOrder=q===m?800:810});return G})(); // la mesa, después de los aparatos: solo se pinta lo que no tapan
 const bgSync=()=>{};SC.background=new THREE.Color(dk()?'#0f141a':'#e4e5e2');
@@ -1032,12 +1053,15 @@ float srf(vec3 p,vec3 d,float tm,float sg){float a=0.,b=tm;${o.sl?`float h=${o.s
 vec3 srn(vec2 q){const float e=.0005;return normalize(vec3(hs(q-vec2(e,0.))-hs(q+vec2(e,0.)),2.*e,hs(q-vec2(0.,e))-hs(q+vec2(0.,e))));}
 void main(){MS=1.-smoothstep(.00022,.00060,length(fwidth(vL))*.7);vec3 rw=uOr>.5?uVd:normalize(vW-uCm),d=normalize(mat3(uIM)*rw),p=vL,n;float f0=p.y-hs(${o.cyl?'p.xz*(p.y>uB.y+1e-5?uB.x/max(length(p.xz),1e-5):1.)':'p.xz'}),T=0.,ed=0.,zf=gl_FragCoord.z;vec3 R=vec3(0.);float F=0.;
  ${o.cyl?'vec3 wn=abs(p.y-uB.y)<1e-5?vec3(0.,-1.,0.):vec3(p.x/uB.x,0.,p.z/uB.x);':'vec3 wn;{vec3 g=vec3(abs(abs(p.x)-uB.x),abs(p.y-uB.y),abs(abs(p.z)-uB.z));wn=g.y<min(g.x,g.z)?vec3(0.,-1.,0.):g.x<g.z?vec3(sign(p.x),0.,0.):vec3(0.,0.,sign(p.z));}'}
- if(f0<0.){ed=1.-smoothstep(0.,1.4,-f0/max(fwidth(f0),1e-6));d=refract(d,wn,.7502);}
- else{float tm=xit(p+d*1e-5,d,n),t=srf(p,d,tm,1.);if(t<0.)discard;${o.ob?'{float s=obH(p,d);if(s>0.&&s<t)discard;}':o.seg?'if(obM(p,d,t)>0.)discard;':''}p+=d*t;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
- vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false,fon=false;${ec?'vec4 EB=vec4(0.);float pE=length(fwidth(vL))*700.;':''}for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.10){tm=t;n=m;}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':o.seg?'float so=obM(p1,d,tm);if(so>0.){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;fon=true;}':''}else{vec3 g=refract(d,-n,1.333);${ec?'vec4 z=abs(n.y)<.5?escB(q+d*('+(ec.R-o.B[0]).toFixed(5)+'/max(dot(d,n),.3)),pE):vec4(0.);if(z.a>.5||dot(g,g)>.01)EB=z;if(z.a>.5&&dot(g,g)<.01)g=d;':''}if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else d=reflect(d,-n);}}}
+ // orilla: donde el agua solo ocupa una parte del punto de la imagen, solo tapa esa parte. f0 y fE: alturas sobre el agua a las que el rayo entra en el recipiente y sale de él
+ float w0=max(fwidth(f0),1e-6),tE=xit(p+d*1e-5,d,n),fE=p.y+d.y*tE-hs(p.xz+d.xz*tE),a0=.5-f0/w0,aE=.5-fE/max(fwidth(fE),1e-6),al=clamp(max(a0,aE),0.,1.),t0=0.;bool ag=f0<0.;
+ if(!ag){t0=srf(p,d,tE,1.);if(t0>=0.){if(fE>0.)al=1.;}else{if(al<=0.)discard;if(a0>=aE)ag=true;else t0=tE;}}
+ if(ag){ed=1.-smoothstep(0.,1.4,abs(f0)/w0);d=refract(d,wn,.7502);}
+ else{${o.ob?'{float s=obH(p,d);if(s>0.&&s<t0)discard;}':o.seg?'if(obM(p,d,t0)>0.)discard;':''}ed=1.-smoothstep(0.,1.,f0/w0);p+=d*t0;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
+ vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false,fon=false;${ec?'vec4 EB=vec4(0.);float pE=length(fwidth(vL))*700.*(!ag&&abs(n.y)<.99?12.:1.);':''}for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.03){tm=t;n=m;${ec?'if(abs(m.y)<.99)pE*=12.;':''}}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':o.seg?'float so=obM(p1,d,tm);if(so>0.){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;fon=true;}':''}else{vec3 g=refract(d,-n,1.333);${ec?'vec4 z=abs(n.y)<.5?escB(q+d*('+(ec.R-o.B[0]).toFixed(5)+'/max(dot(d,n),.3)),pE):vec4(0.);if(z.a>.5||dot(g,g)>.01)EB=z;if(z.a>.5&&dot(g,g)<.01)g=d;':''}if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else d=reflect(d,-n);}}}
  vec3 pw=(uMM*vec4(q,1.)).xyz,dw=normalize(mat3(uMM)*d);if(!hit){wR=(uVP*vec4(pw,1.)).w;dR=dw;${CORTO?'if(fon){':'if(false){'}wR-=.02;cF=tm(${o.cf?g5(o.cf.map((v,i)=>v*E0V[i]*.29)):'uBn'});}}vec3 b=hit?${o.seg?'bgH(pw)':'bgAt(pw,dw,0.)'}:${o.obW||o.seg?'bgO':'bgAt'}(pw,dw,fon?0.:${(o.L||.30).toFixed(3)});wR=-1.;cF=vec3(-1.);if(Fx>.02&&!hit&&!fon){vec3 z=q+rf*1e-5,m;float t=xit(z,rf,m);z+=rf*t;b=mix(b,bgAt((uMM*vec4(z,1.)).xyz,normalize(mat3(uMM)*rf),m.y<-.5?0.:.3)*exp(-uSg*t),Fx);}${ec?'b=mix(b,dec(EB.rgb),EB.a);':''}vec3 A=exp(-uSg*T);vec3 c=b*A+dec(uSc.rgb)*(1.-exp(-T*uSc.w));
  c=c*(1.-F)+tm(R*F);c=mix(c,c*.45,ed*${(o.ed??.8).toFixed(2)});${o.frag||''}
- gl_FragColor=vec4(enc(c),1.);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
+ gl_FragColor=vec4(enc(c),al);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
  m.extensions.fragDepth=true;m.userData.sync=q=>{u.uMM.value.copy(q.matrixWorld);u.uIM.value.copy(q.matrixWorld).invert()};return m}
 const liquidMesh=(par,g,m)=>{const q=wetMesh(par,g,m,1);q.onBeforeRender=()=>m.userData.sync(q);return q};
 // Salas: donde se dibuja cada vista antes de llevarla al lienzo. 'g', la escena entera; 'r0', 'r1'…, los recuadros
@@ -1046,7 +1070,7 @@ const copiaTex=(w,h)=>{const T=new THREE.DataTexture(null,w,h,THREE.RGBFormat);T
 // ss: los recuadros pequeños se dibujan al doble y se reducen al llevarlos al lienzo, para que las rayas y los números finos salgan enteros
 // dibuja una vista completa: lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk). q: null, toda la escena; {x, y, w, h}, un recuadro (px de la página) en la sala q.sala. Devuelve la imagen; sin salas la deja directamente en el lienzo
 const _db=new THREE.Vector2();
-function drawView(cam,q,mk=1,wk=64,seg=false,ss=1){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:ss*Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:ss*Math.floor(q.h*pr));
+function drawView(cam,q,mk=1,wk=64,seg=false,ss=1,sy=ss){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:ss*Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:sy*Math.floor(q.h*pr));
  if(pal){if(!seg){BAKE.mueve();reflejo()}LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
  const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
@@ -1328,9 +1352,9 @@ const ME={
  bla:mat('#ebeae4',.46,0,{grain:.000012,gs:.020,cloud:.2,scr:.12}),                                // cajas de conexiones, blancas
  neg:mat('#191a1c',.52,0,{grain:.000024,gs:.022,cloud:.2,scr:.22,id:'neg',after:GRIS}),                                // mandos y pomos negros
  rj:mat('#b71d20',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),az:mat('#1d5fb0',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
- am:mat('#e6b714',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#24272a',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8d4d',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
+ am:mat('#e2d32c',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ng:mat('#24272a',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),ve:mat('#2f8d4d',.42,0,{grain:.000012,gs:.02,cloud:.2,scr:.15}),
  // cables de silicona: mate, con un brillo suave y desigual
- crj:mat('#b31c20',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b59a6',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#dcac12',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#222528',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2a8247',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
+ crj:mat('#b31c20',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b59a6',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#dccb34',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#222528',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2a8247',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
 const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve],s:[M.gry,mat('#8f9598',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})],n:[M.pla,M.cab]}; // s: el cable gris de una sonda; n: el negro de la red
 const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).transformDirection(m);
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada, como las de las fotos: el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
@@ -1400,7 +1424,7 @@ function tapaR(B,c,x,z0,z1,F,l,b,h,hu,AB=ABI){const r=.0022,t=.0026,q=.0110,xi=x
  // ranuras ciegas
  if(AB===ABI)for(const i of CIE){const f=(a,e)=>B.add(rbox(RWD,.0004,e-a,.0002,.012,1),M.blk2,MX(i*RPS,.00002,-(a+e)/2)).add(rbox(RWD-.0009,.0006,e-a-.0009,.0002,.012,1),c,MX(i*RPS,.00004,-(a+e)/2));if(F)f(...F);f(zr,z1-.0024)}return B}
 /* La caja de las fotos: marco del frente, cuerpo algo más estrecho con la tapa ranurada (la fila de atrás dobla por la espalda), el asa plegada en su hueco, costados crema con estrías y un pie negro.
-   o.asas: costados que lleva; o.mt: otro color; o.nota: false, sin la etiqueta de inventario */
+   o.asas: costados que lleva; o.mt: otro color; o.ab: qué ranuras lleva la tapa, si no son las de siempre; o.nota: false, sin la etiqueta de inventario */
 const CJ={m:.0070,z:.0225,y0:.265,y1:.700},RAN=Array.from({length:15},(_,i)=>i-7),ABI=RAN.filter((_,i)=>i%4!==3),CIE=RAN.filter((_,i)=>i%4===3);
 const G_COS=(()=>{const c=new Map();return (H,D)=>{const k=H+'|'+D;if(c.has(k))return c.get(k);const y0=H*CJ.y0,y1=H*CJ.y1,z0=.0250,z1=D+.0012,s=new THREE.Shape(),f=new THREE.Shape(),q=.0140,zf=.0560;s.moveTo(z0,y0);s.lineTo(z1,y0);s.lineTo(z1,y1);s.lineTo(z0+q*1.2,y1);s.lineTo(z0,y1-q);s.closePath();f.moveTo(z0,y0);f.lineTo(zf,y0);f.lineTo(zf,y1);f.lineTo(z0+q*1.2,y1);f.lineTo(z0,y1-q);f.closePath();
  const n=8,p=(y1-y0)/n,r={b:plancha(s,.0054,.0005,.030,1),f:plancha(f,.0014,.0005,.024,1),l:rbox(z1-zf+.0010,p-.0030,.0020,.0008,.036,1),n,p,y0,zf,z1};c.set(k,r);return r}})();
@@ -1410,7 +1434,7 @@ function cajaAZ(B,W,H,D,o={}){const c=o.mt||ME.azm,zf=.0024,bw=W-2*CJ.m,yt=H-.00
  // cuerpo macizo hasta donde empiezan las ranuras; encima, hueco y oscuro
  B.add(rbox(bw,H*.700,D-CJ.z-.0030,.0030,.018,2),c,MX(0,H*.350+.0004,-(D+CJ.z-.0030)/2)).add(rbox(bw-.0050,.0010,D-CJ.z-.0050,.0003,.03,1),M.blk2,MX(0,H-.0230,-(D+CJ.z)/2)).add(rbox(bw-.0050,H*.290,.0010,.0002,.03,1),M.blk2,MX(0,yt-.0030-H*.150,-CJ.z-.0010));
  // tapa con sus dos filas de ranuras y el hueco del asa
- const A=bw/2-.0115,A1=A-.0180,Ya=D*.392,Yb=D*.628,Yd=D*.462;B.push(MX(0,yt,0));tapaR(B,c,bw/2,CJ.z,D,[D*.172,D*.318],.0310,.0260,H*.300,{z:[Ya,Yb],r:[[-A1,A1,Ya,Yd],[-bw/2+.0110,-A,Ya,Yb],[A,bw/2-.0110,Ya,Yb]]});
+ const A=bw/2-.0115,A1=A-.0180,Ya=D*.392,Yb=D*.628,Yd=D*.462;B.push(MX(0,yt,0));tapaR(B,c,bw/2,CJ.z,D,[D*.172,D*.318],.0310,.0260,H*.300,{z:[Ya,Yb],r:[[-A1,A1,Ya,Yd],[-bw/2+.0110,-A,Ya,Yb],[A,bw/2-.0110,Ya,Yb]]},o.ab);
  for(const x of[-1,1])for(const y of[D*.200,D-.0200])B.add(ring(.0098,.0104,-.0005,.00028,.0002,40),c,MX(x*(bw/2-.0215),0,-y));
  // asa: dos brazos con su bisagra y la barra; delante, el hueco para los dedos. Paredes del hueco
  B.add(rbox(2*A+.0040,.0012,Yb-Ya+.0040,.0003,.014,1),c,MX(0,-.0118,-(Ya+Yb)/2)).add(rbox(2*A1,.0114,.0010,.0001,.014,1),c,MX(0,-.0058,-Yd+.0005)).add(rbox(2*A,.0114,.0010,.0001,.014,1),c,MX(0,-.0058,-Yb-.0005));
@@ -1520,9 +1544,9 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  // espalda: tapa con tornillos, pata y placa
  const zb=-D0;B.add(rbox(.0560,.1500,.0016,.0007,.02),poCue,MX(0,.0930,zb-.0002));for(const s of[-1,1])for(const y of[.0260,.1590])tornC(B,mul(MX(s*.0210,y,zb-.0008),MX(0,0,0,-Math.PI/2)),.0022,'cruz',M.nik,s+y*20);
  placaC(B,.0420,.0260,['Polímetro digital','Fusibles: F 0,2 A y 10 A','Pila 9 V · CAT II 1000 V'],'po',mul(MX(0,.0520,zb-.0011),MX(0,0,0,0,Math.PI)));
- // pata: de la bisagra a la mesa
- {const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
-  for(const s of[-1,1])B.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));B.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F)}
+ // pata: de la bisagra a la mesa. o.tumb: va aparte, porque a veces el polímetro se deja tumbado en la mesa, con la pata plegada
+ {let q=B;if(o.tumb){O.pa=new THREE.Group();O.g.add(O.pa);q=new Cuerpo(O.pa)}const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
+  for(const s of[-1,1])q.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));q.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F);if(o.tumb)q.done()}
  B.pop();B.done();O.P=B.g.children.find(q=>q.material===pm);
  // selector
  const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,MX(PO.cx,PO.cy,-.0003)));g0.add(g);const S=new Cuerpo(g),rk=PO.rk;S.add(lathe([[0,0],[rk,0],[rk,.0016],[rk-.0010,.0030],[0,.0030]],.0007,64),poBas,AZ).add(lathe([[0,.0028],[rk-.0022,.0028],[rk-.0030,.0056],[0,.0056]],.0008,64),Q.sel,AZ);
@@ -1532,7 +1556,9 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  let t0=0,ul='',pd=0,vl=null;O.set=id=>{O.pos=id;const p=podP(id);g.rotation.z=-p.an*DEG;t0=0;O.lee(vl)};O.lee=v=>{vl=v;const p=podP(O.pos),s=O.off?'off':polL(v,p);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now(),q=s.split('|').slice(3).join();const ms=O.ms||330;if(q===ul&&now-t0<ms){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl))refresca()},ms+5-(now-t0));return false}ul=q;t0=now;clearTimeout(pd);pd=0;return L.set(s)};
  // dónde cae un punto del frente, respecto del selector: ángulo (grados, 0 arriba) y distancia
  O.ang=p=>{const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x-PO.cx,q.y-PO.cy)/DEG,Math.hypot(q.x-PO.cx,q.y-PO.cy)]};
- O.vista=(k=1)=>{const e=Math.asin(O.n.y),d=(TALL?PO.H*1.10:PO.H*1.12)/(2*Math.tan(CAM.fov*DEG/2))*k,dw=PO.W*1.12/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(O.M,0,PO.H/2,0),Math.max(d,dw),Math.atan2(O.n.x,O.n.z),e]};
+ // O.tumba(v): tumbado (true) o apoyado en su pata; vale desde la siguiente vez que se coloca
+ if(o.tumb){const si=O.sit,g1=O.g,q=Math.PI/2-th;let fl=false;g1.rotation.order='YXZ';O.tumba=v=>{fl=!!v;O.pa.visible=!fl};O.sit=(x,z,a=0,y=0)=>{g1.rotation.x=fl?-q:0;const s=fl?y0*Math.sin(q):0;return si(x+s*Math.sin(a),z+s*Math.cos(a),a,fl?y+D0+.0022-y0*Math.cos(q):y)}}
+ O.vista=(k=1)=>{const e=Math.min(1.30,Math.asin(Math.min(1,O.n.y))),d=(TALL?PO.H*1.10:PO.H*1.12)/(2*Math.tan(CAM.fov*DEG/2))*k,dw=PO.W*1.12/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(O.M,0,PO.H/2,0),Math.max(d,dw),O.n.y>.99?O.g.rotation.y:Math.atan2(O.n.x,O.n.z),e]};
  if(o.x!==undefined)O.sit(o.x,o.z,o.a||0);return O}
 // alcance más cercano a un ángulo, y mandos: arrastrar, rueda, tocar un número, doble clic
 const podA=a=>POD.reduce((b,p)=>{const d=Math.abs(((a-p.an)%360+540)%360-180);return d<b[0]?[d,p]:b},[1e9,null])[1];
@@ -1561,8 +1587,9 @@ const G_TOM=lathe([[.0021,-.0004],[.0021,.0042],[.0031,.0042],[.0032,.0002],[.00
 // puente negro que une la hembrilla del centro con la de una toma; el eje y va del centro a la toma
 const puenteAC=(B,m)=>{const s=new THREE.Shape(),q=[[-5.2,4.6],[-5.2,18.6],[-1.4,23.6],[20.4,23.6],[24.2,18.6],[24.2,4.6],[14.2,4.6],[14.2,9.2]];q.forEach((a,i)=>s[i?'lineTo':'moveTo'](mm(a[0]),mm(a[1])));s.quadraticCurveTo(mm(14.2),mm(13.8),mm(9.5),mm(13.8));s.quadraticCurveTo(mm(4.8),mm(13.8),mm(4.8),mm(9.2));s.lineTo(mm(4.8),mm(4.6));s.closePath();const b=.0008,w=.0088;
  B.add(crease(new THREE.ExtrudeGeometry(s,{depth:w-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2,curveSegments:6}).translate(0,0,b-w/2),36),ME.neg,mul(m,new THREE.Matrix4().makeBasis(V3(0,1,0),V3(0,0,1),V3(1,0,0))));for(const y of[0,.019])B.add(cyl(.0020,-.0030,.0052,.0002,16),M.nik,mul(m,MX(0,y,0),AZ))};
-// o: k, clave; cl: clavijas puestas en p, n (continua), a, b (alterna); ac: el puente se puede cambiar de toma y el disyuntor salta; toma: dónde está el puente si no
-function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D,{n:1});espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente universal','230 V ∼  50/60 Hz','Fusible  T 2 A','0 … 18 V ⎓ · 2 … 15 V ∼ · 5 A'],'fue');tomaRed(O,B,F,D,-.0600,RYE);
+// o: k, clave; cl: clavijas puestas en p, n (continua), a, b (alterna); ac: el puente se puede cambiar de toma y el disyuntor salta; toma: dónde está el puente si no; llana: sin inclinar, sobre cuatro tacos, para ponerla encima de otra caja
+const patasA=(B,W,D,h=.0030)=>{for(const x of[-1,1])for(const z of[.0340,D-.0300])B.add(cyl(.0072,.0001,h+.0008,.0008,22),M.gom,MX(x*(W/2-.0300),0,-z))};
+function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=o.llana?MX(0,.0030,0):cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z);B.push(F);cajaAZ(B,W,H,D,{n:1});espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente universal','230 V ∼  50/60 Hz','Fusible  T 2 A','0 … 18 V ⎓ · 2 … 15 V ∼ · 5 A'],'fue');tomaRed(O,B,F,D,-.0600,RYE);
  hemb(B,Q(...FF.p),'r');hemb(B,Q(...FF.n),'b');hemb(B,Q(...FF.a),'k');hemb(B,Q(...FF.b),'k');
  // tierra: aros amarillo y verde
  {const m=mul(Q(...FF.t),AZ);B.add(lathe([[.0062,0],[.0070,0],[.0070,.0020],[.0062,.0028]],.0004,34,{cl:true}),SKC.y,m).add(ring(.0050,.0064,0,.0030,.0004,34),SKC.g,m).add(ring(.0021,.0052,0,.0022,.0004,30),SKC.y,m).add(ring(.0020,.0025,-.0006,.0026,.0002,14),M.nik,m).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,m)}
@@ -1581,7 +1608,7 @@ function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=ca
   tx(x,'0 … 18 V ⎓',X(-50.5),Y(56.6),3.8);tx(x,'0 … 5 A',X(-50.5),Y(52.0),3.8);tx(x,'+',X(-39.6),Y(44.2),5.0);tx(x,'−',X(-39.6),Y(25.8),5.0);
   FTO.forEach((v,i)=>{const a=ftA(i)*DEG,r=27.0;tx(x,String(v),X(cx+r*Math.sin(a)*(i===3?1:1)),Y(cy+(i===3?26.4:r*Math.cos(a))-1.3),3.8)});tx(x,'2 … 15 V ∼',X(50.2),Y(57.0),3.8);tx(x,'máx. 5 A',X(50.2),Y(52.6),3.8);tx(x,'AC',X(50.5),Y(35.0),3.6);tx(x,'Encendida',X(cx),Y(cy+35.6),3.8);
   const [u,v]=[X(k(FF.t[0])),Y(18.0)];x.lineWidth=.45;x.beginPath();x.moveTo(u,v-1.8);x.lineTo(u,v);x.moveTo(u-2.6,v);x.lineTo(u+2.6,v);x.moveTo(u-1.7,v+1);x.lineTo(u+1.7,v+1);x.moveTo(u-.8,v+2);x.lineTo(u+.8,v+2);x.stroke()},'fue');
- B.pop();pieAZ(B,F,W,.10,D);B.done();
+ B.pop();if(o.llana)patasA(B,W,D);else pieAZ(B,F,W,.10,D);B.done();
  O.V=mandoG(O,F,...FF.V,{v1:18,rd:.0235});O.A=mandoG(O,F,...FF.A,{a1:95,v1:5,rd:.0235});O.led=piloto(O,mul(F,Q(ac[0],ac[1]+.0311)),PIV,PIVo,.0019);O.lim=piloto(O,mul(F,Q(FF.A[0],FF.A[1]+.0240)),PIR,PIRo,.0017);O.led(1);O.lim(0);
  O.cen=()=>hacia(O.W,0,.11,0);return O}
 /* ================= caja azul pequeña, con el asa levantada ================= */
@@ -1732,13 +1759,41 @@ const coaxP=(B,m)=>{B.add(lathe([[0,.0036],[.0070,.0036],[.0074,.0046],[.0074,.0
 // adaptador recto de coaxial a dos hembrillas de 4 mm, a 19 mm una de otra (según el eje y de m): cuerpo negro y dos cañones con su aro, rojo y negro. Devuelve la matriz de su cara de fuera, en el centro
 const adaP=(B,m)=>{B.add(lathe([[0,.0036],[.0070,.0036],[.0074,.0046],[.0074,.0112],[.0066,.0122],[.0066,.0150],[0,.0150]],.0005,48,{mod:KN(18,.05),r0:.0070}),M.nik,mul(m,AZ)).add(lathe([[0,.0146],[.0072,.0146],[.0078,.0158],[.0078,.0200],[.0070,.0214],[0,.0214]],.0008,34),ME.neg,mul(m,AZ)).add(rbox(.0124,.0314,.0110,.0044,.006,4),ME.neg,mul(m,MX(0,0,.0244)));
  for(const s of[-1,1]){const q=mul(m,MX(0,s*.0095,0),AZ);B.add(lathe([[0,.0270],[.0061,.0270],[.0061,.0370],[.0056,.0378],[.0056,.0390],[.0061,.0398],[.0061,.0520],[.0022,.0520]],.0006,30),ME.neg,q).add(lathe([[.0022,.0514],[.0060,.0514],[.0060,.0540],[.0052,.0548],[.0022,.0548]],.0004,30,{cl:true}),s<0?SKC.r:SKC.k,q)}return mul(m,MX(0,0,.0548))};
-/* ================= capacidad de esferas metálicas: fuente de alta tensión, amplificador de medida, esferas y hemisferios ================= */
+/* ================= amplificador de medida ================= */
+// De las fotos del laboratorio. Caja azul pequeña. A la izquierda, el botón blanco que descarga la entrada; mandos: electrómetro o deriva baja, cero, amplificación y constante de tiempo; salida, a las clavijas del polímetro. Usa emo_apa.js, emo_fue.js, emo_pq.js y emo_bnc.js
+// o.cl: clavijas puestas en la entrada (ia, ib) y en la salida (oa, ob). o.te: en la entrada coaxial, la te, el condensador en su cápsula y el cable de medida (usa emo_rc.js). Sitios en milímetros del panel
+const AM={bo:[20,63.5],mo:[48,63.5],ze:[83.5,63.5],ga:[118.8,63.5],tc:[157.8,63.5],in:[19.4,19.8],ia:[48.5,19.8],ib:[68,19.8],oa:[139.4,19.8],ob:[158,19.8],l:[[19.8,31],[58,31]]};
+const amAma=mat('#e3d9b0',.40,0,{grain:.000010,gs:.02,cloud:.2,id:'amm'});
+function amplificador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),F=O.F=MX(0,CPQ.h0,0),Q=(q,z=0)=>pqX(q[0],q[1],z),k=.84;B.push(F);cajaPQ(B,{a:o.a||0});espaldaPQ(O,B,F,['Amplificador de medida','230 V ∼  50/60 Hz','Fusible  T 0,1 A','salida ± 10 V'],'am'+o.k);
+ bncAt(B,Q(AM.in));hemb(B,Q(AM.ia),'y');hemb(B,Q(AM.oa),'y');for(const q of[AM.ib,AM.ob]){B.add(G_HB,M.wht,mul(Q(q),AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(Q(q),AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(Q(q),AZ))}
+ // entrada: te, adaptador con el condensador y cable de medida
+ if(o.te){const m=Q(AM.in),a=teM(m,-1);teB(B,m);O.cx=coaxP(B,teM(m,1));O.cab=()=>O.sal(enM(F,O.cx));
+  // el condensador, de 10 nF, en su cápsula transparente, con las dos patas metidas en el adaptador
+  B.push(mul(adaP(B,a),MX(0,0,0,Math.PI/2)));capsula(B,.0262,.0372,.0300,(x,W,H)=>{x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/2);x.lineWidth=1.3;const L=H/2;x.beginPath();x.moveTo(-L+2,0);x.lineTo(-1.6,0);x.moveTo(1.6,0);x.lineTo(L-2,0);x.moveTo(-1.6,-5);x.lineTo(-1.6,5);x.moveTo(1.6,-5);x.lineTo(1.6,5);x.stroke();tx(x,'10 nF',0,-7,4.6,'center',700);tx(x,'250 V',0,11,3.6,'center',600);x.restore()},'amc',{blanca:1});
+  B.add(rbox(.0062,.0125,.0132,.0014,.006,2),amAma,MX(0,.0170,0));for(const s of[-1,1])B.add(tube([[0,.0070,s*CN6.zi],[0,.0092,s*.0088],[0,.0100,s*.0042],[0,.0124,s*.0036]],.00035,16,6),M.nik);B.pop()}
+ O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(AM[j],.0016),c,a));
+ frentePQ(B,(x,X,Y)=>{const pt=(q,a,r)=>[X(q[0]+r*Math.sin(a*DEG)),Y(q[1]+r*Math.cos(a*DEG))],ra=(q,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(q,a,r0));x.lineTo(...pt(q,a,r1));x.stroke()},ar=(q,r,a,b)=>{x.beginPath();x.arc(X(q[0]),Y(q[1]),r,(a-90)*DEG,(b-90)*DEG);x.stroke()},T=(t,u,v,h,al='center',w=600)=>tx(x,t,X(u),Y(v),h,al,w),R=(a,b,c,d,r=1.4)=>{x.beginPath();if(x.roundRect)x.roundRect(X(a),Y(d),c-a,d-b,r);else x.rect(X(a),Y(d),c-a,d-b);x.fill()};
+  x.fillStyle='#96cccf';for(const j of['mo','ze','ga','tc']){x.beginPath();x.arc(X(AM[j][0]),Y(AM[j][1]),10,0,7);x.fill()}R(10,4.6,77,34.6);R(129,4.6,168.6,35.4);R(AM.mo[0]-2.6,30,AM.mo[0]+2.6,63,.2);R(AM.ze[0]-2.6,41.4,AM.tc[0]+2.6,46.2,1.2);R(AM.ze[0]-2.6,44,AM.ze[0]+2.6,63,.2);R(AM.tc[0]-2.6,44,AM.tc[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,AM.ga[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,131,31.6,.8);
+  x.fillStyle=x.strokeStyle='#23262b';x.lineWidth=.42;x.lineCap='butt';T('Amplificador de medida',10.6,115.6,5.8,'left',700);
+  T('Electrómetro',30.6,91.4,4.3);T('Deriva baja',61.6,91.4,4.3);{const e=(t,p,u,v)=>{T(t,u,v,3.9,'left');const w=x.measureText(t).width;x.font='600 2.5px '+FONT;x.fillText(p,X(u)+w+.2,Y(v)-1.7);const z=x.measureText(p).width;x.font='600 3.9px '+FONT;x.fillText(' Ω',X(u)+w+z-.2,Y(v))};e('Ri ≥ 10','13',22.6,82.6);e('Ri = 10','4',53.2,82.6)}
+  x.beginPath();x.moveTo(X(44),Y(79.4));x.lineTo(X(44.8),Y(77.4));x.lineTo(X(51.2),Y(77.4));x.lineTo(X(52),Y(79.4));x.stroke();
+  // cero de la entrada
+  T('0',14.6,46.2,3.6);x.lineWidth=.5;x.beginPath();x.arc(X(20),Y(45.0),3.5,0,7);x.moveTo(X(18),Y(47));x.lineTo(X(22),Y(43));x.moveTo(X(14),Y(45));x.lineTo(X(16.5),Y(45));x.moveTo(X(23.5),Y(45));x.lineTo(X(26),Y(45));x.stroke();x.lineWidth=.42;
+  T('0',AM.ze[0],79.4,4.2);for(const s of[-1,1]){x.beginPath();x.arc(X(AM.ze[0]),Y(AM.ze[1]),14,(-90+s*10)*DEG,(-90+s*34)*DEG,s<0);x.stroke();const [u,v]=pt(AM.ze,s*40,14);x.beginPath();x.moveTo(u,v);const [a,b]=pt(AM.ze,s*31,15.2),[c,d]=pt(AM.ze,s*31,12.8);x.lineTo(a,b);x.lineTo(c,d);x.closePath();x.fill()}
+  T('Amplificación',AM.ga[0],91.6,4.6);ar(AM.ga,13.4,-75,75);for(let i=0;i<6;i++){const a=-75+30*i;ra(AM.ga,a,13.4,15.2);const p=pt(AM.ga,a,19.4);tx10(x,i,p[0],p[1]+1.5,4.1)}
+  T('Constante de tiempo',AM.tc[0]-1.4,91.6,3.9);ar(AM.tc,13.4,-60,60);['0','0,1','0,3','1','3'].forEach((t,i)=>{const a=-60+30*i;ra(AM.tc,a,13.4,15.2);const p=pt(AM.tc,a,18.6);tx(x,t,p[0]+(i?0:1.2),p[1]+(i?1.4:.5),4.0)});T('s',174.4,61.6,4.0);
+  T('Entrada',38.6,30.6,4.3,'center',700);T('máx. ± 10 V',38.6,25.8,3.7);T('Salida',148.8,30.6,4.3,'center',700);T('0 … ± 10 V',148.8,25.8,3.7)},'am');
+ B.pop();B.done();const LE=AM.l.map(q=>piloto(O,mul(F,Q(q)),PIV,PIVo,.0012));
+ const G=(q,p)=>mandoG(O,F,Q(q).elements[12],Q(q).elements[13],Object.assign({k,rd:.0205},p));O.M=G(AM.mo,{a0:-14,a1:14,v0:0,v1:1,rd:.0190});O.Z=G(AM.ze,{a0:-135,a1:135,v0:-20,v1:20,rd:.0180});O.A=G(AM.ga,{a0:-75,a1:75,v0:0,v1:5,rd:.0215});O.T=G(AM.tc,{a0:-60,a1:60,v0:0,v1:4,rd:.0210});O.modo=v=>{O.M.pon(v);LE[0](!v);LE[1](v)};O.modo(0); // 0, electrómetro; 1, deriva baja
+ // botón blanco
+ {const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(AM.bo)));g0.add(g);const P=O.P=new Cuerpo(g,{quieto:true});P.add(lathe([[0,-.0040],[.0064,-.0040],[.0064,.0096],[.0052,.0112],[0,.0114]],.0010,40),M.wht,AZ);P.done();O.pulsa=u=>{g.position.z=-.0050*u}}
+ O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1),t=2*Math.tan(CAM.fov*DEG/2),d=.170/t,w=.250/(t*CAM.aspect);return [hacia(m,-.012,.0700-(TALL?0:.030),0),Math.max(d*(TALL?1:1.22),w),Math.atan2(n.x,n.z),.20]};O.cen=()=>hacia(O.W,0,.08,-.03);return O}
+/* ================= capacidad de esferas metálicas: fuente de alta tensión, esferas y hemisferios ================= */
 // De las fotos del laboratorio, con las medidas del catálogo (m). Usa emo_apa.js, emo_fue.js, emo_caj.js, emo_pq.js, emo_sop.js, emo_rc.js y emo_bnc.js
 /* ----- colores de los cables: el verde de la alta tensión y el amarillo y verde de la toma de tierra ----- */
 const efVe=mat('#1b9a3c',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15,id:'efv'}),efCv=mat('#189339',.50,0,{grain:.000010,gs:.02,cloud:.28,dust:.03,id:'efcv'}),
  efTi=mat('#dccb34',.50,0,{uv:true,dust:.03,id:'efti',frag:'{float a=fract(vUU.y*2.+.18),w=fwidth(vUU.y*2.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.230,.055),smoothstep(.62-w,.62+w,a)*(1.-smoothstep(1.-2.*w,1.,a)));}'});
-const efAm=mat('#e2d32c',.40,0,{grain:.000012,gs:.02,cloud:.2,scr:.15,id:'efam'}),efCa=mat('#dccb34',.50,0,{grain:.000010,gs:.02,cloud:.28,dust:.03,id:'efca'});
-CLC.g=[efVe,efCv];CLC.y=[efAm,efCa];CLC.t=[efAm,efTi];
+CLC.g=[efVe,efCv];CLC.t=[ME.am,efTi];
 // las dos barras verdes de las clavijas de tierra, en sus caras planas
 const barrasT=(B,m)=>{for(const q of[0,Math.PI])rotulo(B,.0084,.0160,40,(x,W,H)=>{x.fillStyle='#17602b';for(const v of[4.4,9.4]){x.beginPath();x.moveTo(1.2,v+2.6);x.lineTo(7.2,v-.6);x.lineTo(7.2,v+1.8);x.lineTo(1.2,v+5);x.closePath();x.fill()}},'barT',mul(m,MX(.0003,0,.0190),MX(0,0,0,Math.PI/2,0,0),MX(0,0,0,0,q),MX(0,0,.00485)))};
 /* ================= fuente de alta tensión, de 0 a 10 kV ================= */
@@ -1783,34 +1838,6 @@ function fuenteAT(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,kn,sw,ti,hx,h
  O.lee=v=>L.set(v===null?'off':(s=>s.slice(0,2)+s.slice(2))(String(Math.round(Math.abs(v)*10)).padStart(3,'0').slice(-3)));
  L.dom=()=>{const e=Disp.prototype.dom.call(L);e.style.boxShadow='0 0 0 3px #7cc3c4,0 0 0 4px rgba(20,30,45,.28),0 3px 9px rgba(20,30,45,.18)';return e};
  O.cen=()=>hacia(O.W,0,.11,0);O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1);return [hacia(m,0,.082,0),TALL?.62:.48,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]};return O}
-/* ================= amplificador de medida ================= */
-// Caja azul pequeña. A la izquierda, el botón blanco que descarga la entrada; mandos: electrómetro o deriva baja, cero, amplificación y constante de tiempo. Entrada coaxial, con la te, el condensador en su cápsula y el cable de medida; salida, a las clavijas del polímetro. Sitios en milímetros del panel
-const AM={bo:[20,63.5],mo:[48,63.5],ze:[83.5,63.5],ga:[118.8,63.5],tc:[157.8,63.5],in:[19.4,19.8],ia:[48.5,19.8],ib:[68,19.8],oa:[139.4,19.8],ob:[158,19.8],l:[[19.8,31],[58,31]]};
-const amAma=mat('#e3d9b0',.40,0,{grain:.000010,gs:.02,cloud:.2,id:'amm'});
-function amplificador(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),F=O.F=MX(0,CPQ.h0,0),Q=(q,z=0)=>pqX(q[0],q[1],z),k=.84;B.push(F);cajaPQ(B,{a:o.a||0});espaldaPQ(O,B,F,['Amplificador de medida','230 V ∼  50/60 Hz','Fusible  T 0,1 A','salida ± 10 V'],'am'+o.k);
- bncAt(B,Q(AM.in));hemb(B,Q(AM.ia),'y');hemb(B,Q(AM.oa),'y');for(const q of[AM.ib,AM.ob]){B.add(G_HB,M.wht,mul(Q(q),AZ)).add(ring(.0020,.0026,-.0006,.0021,.0002,14),M.nik,mul(Q(q),AZ)).add(lathe([[.0021,.0004],[0,.0004]],.0001,16),M.blk2,mul(Q(q),AZ))}
- // entrada: te, adaptador con el condensador y cable de medida
- {const m=Q(AM.in),a=teM(m,-1);teB(B,m);O.cx=coaxP(B,teM(m,1));O.cab=()=>O.sal(enM(F,O.cx));
-  // el condensador, de 10 nF, en su cápsula transparente, con las dos patas metidas en el adaptador
-  B.push(mul(adaP(B,a),MX(0,0,0,Math.PI/2)));capsula(B,.0262,.0372,.0300,(x,W,H)=>{x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/2);x.lineWidth=1.3;const L=H/2;x.beginPath();x.moveTo(-L+2,0);x.lineTo(-1.6,0);x.moveTo(1.6,0);x.lineTo(L-2,0);x.moveTo(-1.6,-5);x.lineTo(-1.6,5);x.moveTo(1.6,-5);x.lineTo(1.6,5);x.stroke();tx(x,'10 nF',0,-7,4.6,'center',700);tx(x,'250 V',0,11,3.6,'center',600);x.restore()},'amc',{blanca:1});
-  B.add(rbox(.0062,.0125,.0132,.0014,.006,2),amAma,MX(0,.0170,0));for(const s of[-1,1])B.add(tube([[0,.0070,s*CN6.zi],[0,.0092,s*.0088],[0,.0100,s*.0042],[0,.0124,s*.0036]],.00035,16,6),M.nik);B.pop()}
- O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(AM[j],.0016),c,a));
- frentePQ(B,(x,X,Y)=>{const pt=(q,a,r)=>[X(q[0]+r*Math.sin(a*DEG)),Y(q[1]+r*Math.cos(a*DEG))],ra=(q,a,r0,r1)=>{x.beginPath();x.moveTo(...pt(q,a,r0));x.lineTo(...pt(q,a,r1));x.stroke()},ar=(q,r,a,b)=>{x.beginPath();x.arc(X(q[0]),Y(q[1]),r,(a-90)*DEG,(b-90)*DEG);x.stroke()},T=(t,u,v,h,al='center',w=600)=>tx(x,t,X(u),Y(v),h,al,w),R=(a,b,c,d,r=1.4)=>{x.beginPath();if(x.roundRect)x.roundRect(X(a),Y(d),c-a,d-b,r);else x.rect(X(a),Y(d),c-a,d-b);x.fill()};
-  x.fillStyle='#96cccf';for(const j of['mo','ze','ga','tc']){x.beginPath();x.arc(X(AM[j][0]),Y(AM[j][1]),10,0,7);x.fill()}R(10,4.6,77,34.6);R(129,4.6,168.6,35.4);R(AM.mo[0]-2.6,30,AM.mo[0]+2.6,63,.2);R(AM.ze[0]-2.6,41.4,AM.tc[0]+2.6,46.2,1.2);R(AM.ze[0]-2.6,44,AM.ze[0]+2.6,63,.2);R(AM.tc[0]-2.6,44,AM.tc[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,AM.ga[0]+2.6,63,.2);R(AM.ga[0]-2.6,27,131,31.6,.8);
-  x.fillStyle=x.strokeStyle='#23262b';x.lineWidth=.42;x.lineCap='butt';T('Amplificador de medida',10.6,115.6,5.8,'left',700);
-  T('Electrómetro',30.6,91.4,4.3);T('Deriva baja',61.6,91.4,4.3);{const e=(t,p,u,v)=>{T(t,u,v,3.9,'left');const w=x.measureText(t).width;x.font='600 2.5px '+FONT;x.fillText(p,X(u)+w+.2,Y(v)-1.7);const z=x.measureText(p).width;x.font='600 3.9px '+FONT;x.fillText(' Ω',X(u)+w+z-.2,Y(v))};e('Ri ≥ 10','13',22.6,82.6);e('Ri = 10','4',53.2,82.6)}
-  x.beginPath();x.moveTo(X(44),Y(79.4));x.lineTo(X(44.8),Y(77.4));x.lineTo(X(51.2),Y(77.4));x.lineTo(X(52),Y(79.4));x.stroke();
-  // cero de la entrada
-  T('0',14.6,46.2,3.6);x.lineWidth=.5;x.beginPath();x.arc(X(20),Y(45.0),3.5,0,7);x.moveTo(X(18),Y(47));x.lineTo(X(22),Y(43));x.moveTo(X(14),Y(45));x.lineTo(X(16.5),Y(45));x.moveTo(X(23.5),Y(45));x.lineTo(X(26),Y(45));x.stroke();x.lineWidth=.42;
-  T('0',AM.ze[0],79.4,4.2);for(const s of[-1,1]){x.beginPath();x.arc(X(AM.ze[0]),Y(AM.ze[1]),14,(-90+s*10)*DEG,(-90+s*34)*DEG,s<0);x.stroke();const [u,v]=pt(AM.ze,s*40,14);x.beginPath();x.moveTo(u,v);const [a,b]=pt(AM.ze,s*31,15.2),[c,d]=pt(AM.ze,s*31,12.8);x.lineTo(a,b);x.lineTo(c,d);x.closePath();x.fill()}
-  T('Amplificación',AM.ga[0],91.6,4.6);ar(AM.ga,13.4,-75,75);for(let i=0;i<6;i++){const a=-75+30*i;ra(AM.ga,a,13.4,15.2);const p=pt(AM.ga,a,19.4);tx10(x,i,p[0],p[1]+1.5,4.1)}
-  T('Constante de tiempo',AM.tc[0]-1.4,91.6,3.9);ar(AM.tc,13.4,-60,60);['0','0,1','0,3','1','3'].forEach((t,i)=>{const a=-60+30*i;ra(AM.tc,a,13.4,15.2);const p=pt(AM.tc,a,18.6);tx(x,t,p[0]+(i?0:1.2),p[1]+(i?1.4:.5),4.0)});T('s',174.4,61.6,4.0);
-  T('Entrada',38.6,30.6,4.3,'center',700);T('máx. ± 10 V',38.6,25.8,3.7);T('Salida',148.8,30.6,4.3,'center',700);T('0 … ± 10 V',148.8,25.8,3.7)},'am');
- for(const q of AM.l)B.add(cyl(.0012,-.0002,.0008,.0004,14),q===AM.l[0]?PIV:PIVo,mul(Q(q),AZ));B.pop();B.done();
- const G=(q,p)=>mandoG(O,F,Q(q).elements[12],Q(q).elements[13],Object.assign({k,rd:.0205},p));O.M=G(AM.mo,{a0:-14,a1:14,v0:0,v1:1,rd:.0190});O.Z=G(AM.ze,{a0:-135,a1:135,v0:-20,v1:20,rd:.0180});O.A=G(AM.ga,{a0:-75,a1:75,v0:0,v1:5,rd:.0215});O.T=G(AM.tc,{a0:-60,a1:60,v0:0,v1:4,rd:.0210});
- // botón blanco
- {const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(AM.bo)));g0.add(g);const P=O.P=new Cuerpo(g,{quieto:true});P.add(lathe([[0,-.0040],[.0064,-.0040],[.0064,.0096],[.0052,.0112],[0,.0114]],.0010,40),M.wht,AZ);P.done();O.pulsa=u=>{g.position.z=-.0050*u}}
- O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1),t=2*Math.tan(CAM.fov*DEG/2),d=.170/t,w=.250/(t*CAM.aspect);return [hacia(m,-.012,.0700-(TALL?0:.030),0),Math.max(d*(TALL?1:1.22),w),Math.atan2(n.x,n.z),.20]};O.cen=()=>hacia(O.W,0,.08,-.03);return O}
 /* ================= caja azul con las dos resistencias de protección, de 10 MΩ, en serie ================= */
 const CJR={w:.1240,d:.0820,h:.0350,z:-.0205,x:[-.0475,-.0285,-.0095,.0095,.0285,.0475]};
 const cjrM=i=>cajaH(CJR.x[i],CJR.z,CJR.h);
@@ -1926,7 +1953,7 @@ const flecha=(par,col,r=.0016)=>{const m=new THREE.MeshBasicMaterial({color:lin(
 function partes(L,cur,go){const n=document.createElement('div');n.className='tabs';n.id='ptabs';n.setAttribute('role','tablist');L.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span class="pl">Parte </span>'+t[0]+'<span class="pr">: '+t[1]+'</span>';b.onclick=()=>go(i);n.appendChild(b);MC.push(()=>{const on=cur()===i;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);const p=()=>{const k=String(cur()+1);if(document.body.dataset.part!==k)document.body.dataset.part=k};p();MC.push(p);return n}
 /* ================= el montaje de la ficha ================= */
 // La fuente de alta tensión, con su polo negativo unido a tierra, da la tensión a través de dos resistencias de 10 MΩ. Tres clavijas se llevan en la mano: la verde, a la alta tensión; la amarilla y verde, a tierra; la negra, a la entrada del amplificador, que tiene un condensador de 10 nF en paralelo
-const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',cl:{oa:['r',-104],ob:['r',-76]}});
+const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',te:1,cl:{oa:['r',-104],ob:['r',-76]}});
 const MV1=polimetro({k:'mv1',col:'az',pos:'DCV20',cl:{V:['r',-56],COM:['r',-124]}}),MV2=polimetro({k:'mv2',col:'na',pos:'DCV1000',cl:{V:['r',-56],COM:['b',-124]}});
 const CJA=cajaR10('cja',{i:[0,'g',200],d:[5,'y',48]}),ESM=[0,1].map(i=>esferaM('es'+i,i)),CAV=cavendish('cav');
 // clavijas sueltas: pg, la verde; py, la de tierra; pn, la negra; ph, la amarilla de la alta tensión; pr y pb, las del polímetro naranja; pf, la del papel de aluminio
@@ -2042,11 +2069,11 @@ function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return 
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
  // o.e: hay una escala a la vista; [eje ('x' o 'y'), dónde está su origen, división (m), cuánto se puede acercar como mucho]. Se ajustan un poco el tamaño y el centro para que cada división mida un número entero de puntos de la pantalla: así todas las rayas se ven iguales
- const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&!RUN&&pr<1.9&&W_*H_<1.2e5?2:1; // con todo quieto, los recuadros se dibujan al doble y se reducen
+ const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&pr<1.9&&W_*H_<1.2e5?2:1,sy=ss<2&&o.sy&&HQ&&pr<1.9?2:ss; // los recuadros se dibujan al doble y se reducen, se mueva algo o no: así no cambia su aspecto al pararse. o.sy: una vista más grande, solo el doble de alta (para que la línea del agua no salga a escalones)
  if(o.e){const [k,g,st=.001,mz=1.2]=o.e,A=k==='x'?dir.clone().cross(up).normalize():up,n=W_*st/sx;let N=Math.ceil(n-.35);if(N>n*mz)N--;if(N>=2&&(!(zr&&zr.z>1)||Math.abs(N/n-1)<.03)){sx=W_*st/N;const t=((g.isVector3?g.dot(A):g)-cen.dot(A))/st*N+(k==='x'?W_:H_)/2;cen=cen.clone().addScaledVector(A,(t-Math.floor(t)-.5)*st/N)}}
  const hw=sx/2,hh=hw*q.h/q.w,a=o.near??.4,b=o.far??.4;OCAM.left=-hw;OCAM.right=hw;OCAM.top=hh;OCAM.bottom=-hh;OCAM.near=.001;OCAM.far=a+b;OCAM.up.copy(up);OCAM.position.copy(cen).addScaledVector(dir,-a);OCAM.lookAt(cen.clone().add(dir.clone().multiplyScalar(b||.1)));OCAM.updateProjectionMatrix();OCAM.updateMatrixWorld();
  const bg=SC.background,cb=WET.u.uCB.value.clone(),vy=box.clientHeight-q.y-q.h,fv=FON.visible;SC.background=null;R3.setClearColor(o.bg||CLARO,1);WET.u.uCB.value.copy(o.bg||CLARO);LODV.o=sx/(q.w*pr*ss);LODV.k=1.6;if(o.bg)FON.visible=false;q.sala='r'+INS.L.length;
- if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
+ if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss,sy),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
  else{R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;drawView(OCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
  FON.visible=fv;SC.background=bg;WET.u.uCB.value.copy(cb)}
 // recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
@@ -2250,7 +2277,7 @@ const Vsal=()=>{const v=(S.Qa/(CCA*LAB.kC)+LAB.of+S.ze/1000)*LAB.gA*Math.pow(10,
 // el amplificador tarda en llegar al valor nuevo lo que diga su constante de tiempo: va de y0 al valor actual desde el instante tY
 const TCS=[0,.1,.3,1,3],Vya=()=>{const v=Vsal();return v+(D.y0-v)*Math.exp(-(performance.now()-D.tY)/(1000*TCS[S.tc]+40))},desdeY=()=>{D.y0=Vya();D.tY=performance.now()},quieta=()=>{D.tY=D.tV=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{if(mide())invalidate();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();zumba();sigue();invalidate()};
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();zumba();sigue();invalidate()};
 let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
 SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SAT.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
 const perV=()=>SAT.V.pon(S.part?S.w/500:S.v); // el mando grande recorre 10 kV entre las tomas de los extremos y 5 kV entre las de abajo
@@ -2343,8 +2370,8 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L
  for(const k of['m1','m2']){const [x,z,a]=L[k],p=hacia(MX(x,0,z,0,a),0,0,k==='m1'?.058:.070);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=a;RT[k].updateMatrixWorld(true)}}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){corre();const p=podP(MV1.pos),no=p.fn==='OHM'||p.fn==='CAP',a=MV1.lee(no?null:p.fn==='DCV'?Vya()+gauss()*3e-4*Math.pow(10,S.ga*.5):0),q=podP(MV2.pos),V=Vhv()*1000,b=MV2.lee(q.fn==='OHM'||q.fn==='CAP'?null:q.fn==='DCV'&&S.part&&!D.rel?V*(1+gauss()*3e-4):0),c=SAT.lee(S.on?Math.abs(V)/1000/LAB.gV:null);if(a||b||c)refresca();return a||b||c}
-setInterval(()=>{if(!document.hidden&&mide())invalidate()},650);
-function applyState(){D.v=S.part;D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';toca();D.con='';S.ul='mide'}perV();SAT.selec(S.part,S.on);AMP.M.pon(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();zumba();invalidate()}
+setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
+function applyState(){D.v=S.part;D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';toca();D.con='';S.ul='mide'}perV();SAT.selec(S.part,S.on);AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();zumba();invalidate()}
 function paso(dt){let mv=relevo(dt);if(viaje(dt))mv=true;if(apagaC())mv=true;if(AUGON||AUG.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve ================= */
 // la carga de cada conductor y su campo, con los valores de ahora; durante un contacto, la carga que pasa por el cable
