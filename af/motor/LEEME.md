@@ -114,6 +114,24 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Lo que la capa naranja dibuja delante de un tablero opaco no se ve desde detrás (`nf`, en `af/dar/c.js`).
 - Mirando a plomo una superficie de agua no hay nada que refractar: en una ventana de medida desde arriba, un disco (`SUP` en `af/vac`).
 
+## Medir sobre el propio aparato (`medc.js`, `cinta.js`)
+
+El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad». El calibre, la regla o la cinta salen de la mesa, van hasta la pieza y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer. Al cerrar, todo vuelve a su sitio.
+
+- `const CM=calAqui({...})`, con `cal.js` (si hay calibre) y `medc.js` en `mods`. Las opciones están explicadas al principio de `medc.js`. Hay que llamar a `CM.paso(dt)` en `paso`, a `CM.sync()` al aplicar el estado, y poner `...CM.keys` en `KEYS` y `CM.on?CM.sl():{…}` en `mcSl`.
+- Ejemplos: con el calibre, una pieza que se saca a la mesa (`af/arq`, `af/ten`), una boca por dentro (`af/vac`, `af/dar`) o una pieza que no se mueve (`af/ond`); con una regla, `af/dar` y `af/vis`; con la cinta métrica, `af/mod`.
+- Si para medir hay que parar o desmontar algo, que se vea por qué: el depósito se vacía por su llave antes de sacar el tubo y se vuelve a llenar al acabar (`saca` en `af/vis`, `para` en `af/dar`, `vacia` en `af/vac`). Se hace deprisa, con la práctica congelada: `D.as` y `D.y` son lo que se ve; `S` no cambia.
+- `listo(i)`: cuándo puede salir la pieza. `ok()`: cuándo se puede leer.
+- `medirAqui`, en `core.js`, es solo la parte de la cámara, el botón «Cerrar» y el paso atrás, para medir con otra cosa.
+- `cinta(par,{L})`: cinta métrica de bolsillo. `ext(e)` saca `e` metros; las rayas no se deforman.
+
+## Vidrio macizo, agua que tiembla y plástico lechoso
+
+- `aguaTubo(…,{n:1.5,bo:radio del agujero})`: tubo capilar de vidrio grueso. Se ve lo de detrás invertido y ampliado, como en una varilla. `af/vis`.
+- `glassMat`: `vl`, el color del velo tal como se ve (sin él toma el de la mesa, y un plástico blanco salía azul); `rg`, reflejo borroso; `ab`, lo que se ve por dentro. El vaso de `af/arq` es de polipropileno.
+- `liquidMat`: `tx`, lo más que cuenta el recorrido para el color. En un depósito ancho visto desde arriba, el agua se ponía verde.
+- `paso` puede devolver `'v'`: lo único que se mueve es una vibración pequeña. Entonces se preparan unas cuantas imágenes con `vibra(u)` y se alternan, sin volver a dibujar la escena. Con `vibra.cic`, en segundos, van en orden y fundidas: el rizado del agua de `af/den`.
+
 ## Escalas y ventanas de medida
 
 - `escala`: con `xr` en lugar de `xn`, el número acaba siempre a la izquierda de su raya, tenga una cifra o tres. Con `xn` hay que comprobar que la raya larga no lo tacha.
@@ -144,6 +162,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 
 ## Pruebas
 
+- `bash af/t/sintaxis.sh [práctica…]`: monta las prácticas (todas, si no se dice cuáles) y comprueba que ningún nombre del motor choca con uno suyo. Pasarla antes de subir un cambio del motor.
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
 - `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.
 - `node af/t/<práctica>_beh.js`: se comporta como debe.
