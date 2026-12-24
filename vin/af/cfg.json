@@ -1108,5 +1108,26 @@
    2640
   ],
   "corner": "TR"
+ },
+ "cua-dif": {
+  "file": "_cua-dif.html",
+  "h4": "Difracción de electrones",
+  "name": "cua-difraccion-electrones",
+  "lab": "cuantica",
+  "view": [
+   0.07,
+   0.3,
+   0.725,
+   0.037,
+   0.122,
+   0.0
+  ],
+  "js": "__app.setAug(true);__app.S().lz=.85;for(let i=0;i<60;i++)__app.paso(.03,0);window.__frz=true;",
+  "wait": 700,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
