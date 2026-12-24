@@ -3,18 +3,18 @@
 const GR=9.80,LAB={c:COD.c||''},SESV=1,AMX=60,K2=2/DT.s,K5=5/DT.s,masa=n=>{let m=HP.mc;for(let i=0;i<n;i++)m+=HP.w[i];return m},rad=a=>(a+HP.da)*DEG,XT=.1147; // XT: tope de la varilla del dinamómetro, algo más allá del final de la escala
 // p: parte (0, fuerza paralela al plano; 1, perpendicular); al: ángulo del deslizador (grados); n: pesas en el carro
 const initState=()=>({p:0,al:20,n:0});let S=initState();
-// al: ángulo al que está el plano; x, v: alargamiento del muelle de 2 N y su rapidez; x5: el del de 5 N; a[i]: por dónde va la pesa i (0, en la mesa; 1, en el carro); t5: por dónde va el dinamómetro de 5 N (0, en la mesa; 1, enganchado)
-const D={al:20,x:0,v:0,x5:0,a:[0,0,0,0],t5:0,c2:0,c5:0,u:0};
-const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),mAct=()=>{let m=HP.mc;for(let i=0;i<NP;i++)if(D.a[i]>=1)m+=HP.w[i];return m},F2=(m,a)=>m*GR*Math.sin(a),N5=(m,a)=>m*GR*Math.cos(a),quieto=()=>D.al===S.al&&D.v===0&&D.a.every((v,i)=>v===(i<S.n?1:0))&&D.t5===(S.p?1:0);
+// al: ángulo al que está el plano; x, v: alargamiento del muelle de 2 N y su rapidez; x5: el del de 5 N; a[i]: por dónde va la pesa i (0, en la mesa; 1, en el carro); t5: por dónde va el dinamómetro de 5 N (0, en la mesa; 1, enganchado); g: a qué alargamiento lo lleva quien arrastra el carro (nulo: nadie)
+const D={al:20,x:0,v:0,x5:0,a:[0,0,0,0],t5:0,c2:0,c5:0,u:0,g:null};
+const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),mAct=()=>{let m=HP.mc;for(let i=0;i<NP;i++)if(D.a[i]>=1)m+=HP.w[i];return m},F2=(m,a)=>m*GR*Math.sin(a),N5=(m,a)=>m*GR*Math.cos(a),quieto=()=>D.al===S.al&&D.v===0&&D.g===null&&D.a.every((v,i)=>v===(i<S.n?1:0))&&D.t5===(S.p?1:0);
 function paso(dt){if(dt<=0)return true;let mv=false;
  if(D.al!==S.al){const d=S.al-D.al,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.02,Math.min(85*dt,Math.abs(d)*(1-Math.exp(-15*dt)))));D.al=Math.abs(d)<=.02?S.al:D.al+q;mv=true}
  // las pesas van y vienen de una en una, con algo de solape
  for(let i=0;i<NP;i++){const on=i<S.n,v=D.a[i],so=.60;if(on&&v<1&&(i===0||D.a[i-1]>=(v>0?0:1-so))){const w=Math.min(1,v+dt/.62);D.a[i]=i>0&&w>=1&&D.a[i-1]<1?.9999:w;mv=true}else if(!on&&v>0&&(i===NP-1||D.a[i+1]<=(v<1?1:so))){D.a[i]=Math.max(0,v-dt/.62);mv=true}}
  {const g=S.p?1:0;if(D.t5!==g){D.t5=g?Math.min(1,D.t5+dt/.95):Math.max(0,D.t5-dt/.85);mv=true}}
- // el carro cuelga del muelle de 2 N: al cambiar la carga o el ángulo, oscila un poco y se para
+ // el carro cuelga del muelle de 2 N: al cambiar la carga o el ángulo, o al soltarlo después de llevarlo a otro sitio, oscila un poco y se para
  {const m=mAct(),a=rad(D.al),F=F2(m,a),me=m*1.05,c=2*.20*Math.sqrt(K2*me),n=Math.max(1,Math.ceil(dt/.003)),h=dt/n;let x=D.x,v=D.v;const xe=Math.max(0,Math.min(XT,F/K2));
-  for(let i=0;i<n;i++){v+=(F-K2*x-c*v)/me*h;x+=v*h;if(x<0){x=0;v=0}if(x>XT){x=XT;v=v>0?-.15*v:v;if(Math.abs(v)<.02)v=0}}
-  if(Math.abs(v)<2.5e-4&&Math.abs(x-xe)<6e-6||F>K2*XT&&x>=XT-1e-6&&v===0){x=xe;v=0}if(x!==D.x||v!==D.v)mv=true;D.x=x;D.v=v;
+  if(D.g!==null){x+=(D.g-x)*(1-Math.exp(-28*dt));if(Math.abs(x-D.g)<2e-6)x=D.g;v=(x-D.x)/dt}else for(let i=0;i<n;i++){v+=(F-K2*x-c*v)/me*h;x+=v*h;if(x<0){x=0;v=0}if(x>XT){x=XT;v=v>0?-.15*v:v;if(Math.abs(v)<.02)v=0}}
+  if(D.g===null&&(Math.abs(v)<2.5e-4&&Math.abs(x-xe)<6e-6||F>K2*XT&&x>=XT-1e-6&&v===0)){x=xe;v=0}if(x!==D.x||v!==D.v)mv=true;D.x=x;D.v=v;
   const N=N5(m,a)/K5;if(D.x5!==N){D.x5=Math.abs(N-D.x5)<4e-6?N:D.x5+(N-D.x5)*(1-Math.exp(-11*dt));mv=true}}
  // los recuadros siguen al indicador con suavidad
  for(const [k,q] of[['c2',D.x],['c5',v5()]])if(D[k]!==q){D[k]=Math.abs(q-D[k])<8e-6?q:D[k]+(q-D[k])*Math.min(1,dt*9);mv=true}
@@ -37,15 +37,16 @@ function wSync(){const a=rad(D.al),c=Math.cos(a),s=Math.sin(a);PLA.rotation.z=a;
  // el dinamómetro de 5 N
  {const t=D.t5,o=CAR.g.localToWorld(VT.set(0,VC-mm(PLI.vl)+DT.g+D.x5,0)).clone(),q=QP.clone().multiply(Q5);if(t<=0){D5G.position.copy(REP.p);D5G.quaternion.copy(REP.q);D5.set(0)}else if(t>=1){D5G.position.copy(o);D5G.quaternion.copy(q);D5.set(D.x5)}
   else{const up=V3(0,1,0).applyQuaternion(q),e=o.clone().addScaledVector(up,-D.x5+.012*(1-sst2(.80,.94,t))),u=cl(t/.82,0,1);D5G.quaternion.copy(REP.q).slerp(q,sst2(.05,.85,u));D5G.position.copy(REP.p).lerp(e,sst2(0,1,u)).add(V3(0,.09*Math.sin(Math.PI*sst2(0,1,u))*(1-u),.05*Math.sin(Math.PI*u)));const k=v5();D5G.position.addScaledVector(up,k);D5.set(k)}
-  const f=sst2(.10,.55,t);LAZ.visible=f>.02;HL5.m.visible=f>.02;HC.opacity=f;if(HL5.m.visible)HL5.pon(V3(0,.0138,0),V3(0,.0138+4*Math.max(.02,f),0))}
+  // en el móvil el montaje está más girado: con el plano casi tumbado, la mano se vuelve un poco hacia quien mira para no dar en la varilla
+  antebrazo(TALL?8+28*sst2(9,21,D.al):36);MAN.pon(PMA,1,sst2(.22,.60,t))}
  if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setAl(v){v=cl(v,0,AMX);if(v===S.al)return;S.al=v;sig()}
 function setN(v){v=Math.round(cl(v,0,NP));if(v===S.n)return;S.n=v;USO.ev('pesas');sig()}
 function setP(i){if(i===S.p)return;S.p=i;USO.ev('parte-'+(i+1));sig()}
-// un empujoncito al carro, para ver que está en su sitio de equilibrio
-function empuja(){D.v+=D.x>.02?-.10:.10;USO.ev('empuja');sig()}
-function applyState(){D.al=S.al;D.a=D.a.map((_,i)=>i<S.n?1:0);D.t5=S.p?1:0;D.x=D.c2=Math.max(0,Math.min(XT,F2(masa(S.n),rad(S.al))/K2));D.v=0;D.x5=N5(masa(S.n),rad(S.al))/K5;D.c5=v5();wSync();invalidate()}
+// quien arrastra el carro lo lleva por el plano; al soltarlo, vuelve a su equilibrio
+function suelta(){if(D.g===null)return;D.g=null;D.v=cl(D.v,-.4,.4);USO.ev('carro');sig()}
+function applyState(){D.g=null;D.al=S.al;D.a=D.a.map((_,i)=>i<S.n?1:0);D.t5=S.p?1:0;D.x=D.c2=Math.max(0,Math.min(XT,F2(masa(S.n),rad(S.al))/K2));D.v=0;D.x5=N5(masa(S.n),rad(S.al))/K5;D.c5=v5();wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)),al:f('al',0,AMX,20),n:Math.round(f('n',0,NP,0))}}
 
@@ -55,7 +56,7 @@ const VW={S:[-.30,.27],T:[-.30,.34],P:[-.26,.22]};
 function layout(){const t=TALL,b=t?-.62:.05;MO.rotation.y=b;MO.position.set(t?-.270:-.330,0,t?-.235:-.045);MO.updateMatrixWorld(true);const w=(x,z)=>{const q=MO.localToWorld(V3(mm(x),0,mm(z)));return [q.x,q.z]};
  Q5.setFromAxisAngle(V3(0,1,0),V0().az-b);coloca(t?[[...w(190,112),.3],[...w(226,126),-.5],[...w(262,110),.9],[...w(298,124),-.2]]:[[...w(138,128),.3],[...w(176,142),-.5],[...w(214,126),.9],[...w(252,140),-.2]],t?[...w(330,190),b+.10]:[...w(455,150),b+.05]);wSync()}
 const KEYS={pla:{grab(h){const o=PLA.getWorldPosition(V3()),n=V3(0,0,1).applyQuaternion(MO.getWorldQuaternion(new THREE.Quaternion())),p=planePt(n,h.point);if(!p)return null;const an=q=>{const v=MO.worldToLocal(q.clone());return Math.atan2(v.y-mm(PLI.h),v.x)/DEG},a0=an(p),l0=S.al;return {move(){const q=planePt(n,h.point);if(q)setAl(l0+an(q)-a0)}}},dbl:()=>[PLA.localToWorld(V3(.10,.02,.03)),.42,-.12,.20]},
- car:{tap:empuja,dbl:()=>[CAR.g.localToWorld(V3(.01,.02,0)),.34,-.40,.45]},d2:{dbl:()=>[PLA.localToWorld(V3(mm(PLI.ud)-DT.z-D.x*.6,.034,0)),.34,-.15,.42]},d5:{tap(){setP(1)},dbl:()=>[D5G.localToWorld(V3(0,-DT.z-D.x5*.5*D.t5,0)),.34,-.22,.20]},tra:{dbl:()=>[MO.localToWorld(V3(.045,.070,.035)),.26,-.08,.10]}};
+ car:{grab(h){const n=EZ.clone().applyQuaternion(PLA.getWorldQuaternion(new THREE.Quaternion())),p=planePt(n,h.point);if(!p)return null;const u=q=>PLA.worldToLocal(q.clone()).x,u0=u(p),x0=D.x;return {move(){const q=planePt(n,h.point);if(q){D.g=cl(x0-(u(q)-u0),0,XT);invalidate()}},end:suelta}},dbl:()=>[CAR.g.localToWorld(V3(.01,.02,0)),.34,-.40,.45]},d2:{dbl:()=>[PLA.localToWorld(V3(mm(PLI.ud)-DT.z-D.x*.6,.034,0)),.34,-.15,.42]},d5:{tap(){setP(1)},dbl:()=>[D5G.localToWorld(V3(0,-DT.z-D.x5*.5*D.t5,0)),.34,-.22,.20]},tra:{dbl:()=>[MO.localToWorld(V3(.045,.070,.035)),.26,-.08,.10]}};
 for(let i=0;i<NP;i++){tag(PES_[i].B,'w'+i);KEYS['w'+i]={tap(){setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PES_[i].g.position.clone(),.24,-.2,.42]}}
 tag(PB,'pla');tag(PZ,'pla');tag(MB,'pla');tag(CAR.B,'car');for(const q of CAR.R)tag(q.B,'car');for(const [d,k,g] of[[D2,'d2',D2G],[D5,'d5',D5G]]){tag(d.B,k);tag(d.S,k);const q=new THREE.Mesh(new THREE.CylinderGeometry(DT.R+.001,DT.R+.001,DT.L,16,1).translate(0,-DT.T0-DT.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true};g.add(q)}
 tag(BAS,'tra');
@@ -63,20 +64,23 @@ const HLG={pla:[PB],car:[CAR.B,...CAR.R.map(q=>q.B)]};
 // el encuadre es el mismo con cualquier ángulo y en las dos partes: cuenta con el plano levantado hasta donde llega y con el dinamómetro de 5 N enganchado
 for(const g of[PLA,VAR,D5G])g.userData.noFit=true;
 DESK.more=()=>{const o=[],q=(a,u,v,z)=>{const c=Math.cos(a),s=Math.sin(a);o.push(MO.localToWorld(V3(u*c-v*s,mm(PLI.h)+u*s+v*c,z||0)))};for(const g of[0,15,30,45,AMX]){const a=g*DEG;q(a,mm(PLI.u1),.020,.032);q(a,mm(PLI.u1),-.009,-.032);q(a,mm(PLI.ud)+.004,mm(PLI.vd))}
- for(const g of TALL?[0,10,20,34]:[0,15,30,45,AMX]){const a=g*DEG,t=DT.g+N5(masa(2),a)/K5+.006;for(const k of[.35,.6,.8,1])q(a,UC0-F2(masa(2),a)/K2,VC+t*k)}return o};
+ for(const [g,k] of TALL?[[0,.93],[10,.93],[20,.93],[34,.93]]:[[0,.91],[15,.91],[30,.91],[45,.86],[AMX,.76]]){const a=g*DEG,t=DT.g+N5(masa(2),a)/K5;for(const e of[.4,.7,1])q(a,UC0-F2(masa(2),a)/K2,VC+t*k*e)}return o};
+// el panel, siempre arriba a la derecha, y el transportador, abajo a la izquierda: en la segunda parte, el dinamómetro de 5 N sube hacia la izquierda
+pisa=(f=>()=>mcBox.classList.contains('bt')||f())(pisa);cabeCol=()=>false;
 
-/* ================= el transportador y la escala del dinamómetro, a la izquierda ================= */
+/* ================= el transportador y las escalas de los dinamómetros, a la izquierda ================= */
+// Cada escala, en el sentido en que está su dinamómetro: la del rojo, casi tumbado, a lo ancho, arriba; la del azul, casi de pie, a lo alto, encima del transportador
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const FCL=new THREE.Color('#e9ebea'); // el fondo de los recuadros, claro también en el modo oscuro: es la pared del laboratorio
-const RZ1=rz('El transportador, junto al índice rojo','r1'),RZ2=rz('La escala del dinamómetro, junto al indicador rojo','r2'),FUE=document.createElement('span');FUE.className='fue';FUE.textContent='fuera de escala';RZ2.appendChild(FUE);
-const PIN=mkPin('pinL','','El transportador y la escala del dinamómetro, de cerca',{cls:'lect fix',draw(br){const av=AG.visible;AG.visible=false;const qm=MO.getWorldQuaternion(new THREE.Quaternion());
- // el transportador, de frente: el centro del recuadro va con la punta del índice
- {const a=rad(D.al),R=.0790,n=V3(0,0,-1).applyQuaternion(qm);drawOrtho(rectIn(RZ1,br,2),MO.localToWorld(V3(R*Math.cos(a)+.004,mm(PLI.h)+R*Math.sin(a),.0354)),n,V3(0,1,0),.0470,{near:.06,far:.05,bg:FCL})}
- // la escala, con el cero arriba, vista de frente
- {PZG.visible=false;const g=S.p?D5G:D2G,x=S.p?D.c5:D.c2,q=g.getWorldQuaternion(new THREE.Quaternion()),up=V3(0,1,0).applyQuaternion(q),n=V3(0,0,-1).applyQuaternion(q),z=g.localToWorld(V3(0,-DT.z,0));if(!S.p||D.t5>=.94)drawOrtho(rectIn(RZ2,br,2),z.clone().addScaledVector(up,-x),n,up,.0196,{near:.0102,far:.0089,bg:FCL,e:['y',z]});else drawOrtho(rectIn(RZ2,br,2),z.clone().addScaledVector(up,-x),n,up,.0196,{near:.0102,far:.0089,bg:FCL})}
- PZG.visible=true;AG.visible=av}});
-const FG2=fig('Dinamómetro de 2 N',RZ2,'f2');PIN.el.append(fig('Transportador (°)',RZ1,'f1'),FG2);
-MC.push(()=>{const c=FG2.querySelector('figcaption'),t=S.p?'Dinamómetro de 5 N':'Dinamómetro de 2 N';if(c._t!==t){c._t=t;c.textContent=t;invalidate()}});
+const FCL=new THREE.Color('#e9ebea'); // el fondo de los recuadros, claro también en el modo oscuro
+const RZ1=rz('El transportador, junto al índice rojo','r1'),RZ2=rz('La escala del dinamómetro de 2 N, junto al indicador rojo','r2'),RZ3=rz('La escala del dinamómetro de 5 N, junto al indicador rojo','r3'),FUE=document.createElement('span');FUE.className='fue';FUE.textContent='fuera de escala';RZ2.appendChild(FUE);
+const sinAG=f=>br=>{const av=AG.visible;AG.visible=PZG.visible=false;f(br);PZG.visible=true;AG.visible=av};
+// el transportador, de frente: el centro del recuadro va con la punta del índice
+const PIN=mkPin('pinL','','El transportador, de cerca',{cls:'lect fix',draw:sinAG(br=>{const a=rad(D.al),R=.0790,n=V3(0,0,-1).applyQuaternion(MO.getWorldQuaternion(new THREE.Quaternion()));drawOrtho(rectIn(RZ1,br,2),MO.localToWorld(V3(R*Math.cos(a)+.004,mm(PLI.h)+R*Math.sin(a),.0354)),n,V3(0,1,0),.0470,{near:.06,far:.05,bg:FCL})})});PIN.el.append(fig('Transportador (°)',RZ1,'f1'));
+// una escala: g, el dinamómetro; x, por dónde va el indicador; w, lo que se ve a lo ancho del tubo (m); tu: a lo ancho del recuadro, con el cero a la derecha
+const esca=(r,br,g,x,w,tu,fijo)=>{const b=rectIn(r,br,2),q=g.getWorldQuaternion(new THREE.Quaternion()),Y=V3(0,1,0).applyQuaternion(q),X=V3(-1,0,0).applyQuaternion(q),n=V3(0,0,-1).applyQuaternion(q),z=g.localToWorld(V3(0,-DT.z,0));drawOrtho(b,z.clone().addScaledVector(Y,-x),n,tu?X:Y,tu?w*b.w/Math.max(1,b.h):w,Object.assign({near:.0102,far:.0089,bg:FCL},fijo?{e:[tu?'x':'y',z]}:{}))};
+const PIT=mkPin('pinT','','La escala del dinamómetro de 2 N, de cerca',{cls:'lect fix',zone:false,draw:sinAG(br=>esca(RZ2,br,D2G,D.c2,.0196,true,true))}),PIV=mkPin('pinV','','La escala del dinamómetro de 5 N, de cerca',{cls:'lect fix',zone:false,draw:sinAG(br=>esca(RZ3,br,D5G,D.c5,.0196,false,D.t5>=.94))});
+PIT.el.append(fig('Dinamómetro de 2 N',RZ2,'f2'));PIV.el.append(fig('Dinamómetro de 5 N',RZ3,'f3'));
+MC.push(()=>{const p=S.p;if(PIT._p===p)return;PIT._p=p;PIT.el.style.display=p?'none':'';PIV.el.style.display=p?'':'none';invalidate()});
 {const f=()=>{const o=!S.p&&F2(masa(S.n),rad(S.al))>2;if(FUE._o!==o){FUE._o=o;FUE.classList.toggle('on',o)}};MC.push(f);f()}
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
@@ -98,5 +102,5 @@ mcSl(()=>({l:()=>'Pesas de 50 g',n:'Pesas de 50 g',a:0,b:NP,s:1,f:1,g:()=>S.n,w:
 const FMA=document.createElement('div');FMA.className='mdat md1';FMA.innerHTML='<span>Masa <i>m</i> (dato)</span><b></b>';mcRow().appendChild(FMA);{const b=FMA.querySelector('b');MC.push(()=>{const t=fm(masa(S.n))+' ± 0,1 g';if(b._t!==t)b.textContent=b._t=t})}
 partes([['Parte I: fuerza tangencial','Tangencial'],['Parte II: fuerza normal','Normal']],()=>S.p,setP);
 limpio();
-const API={HP,D,masa,mAct,F2,N5,rad,setAl,setN,setP,empuja,wSync,applyState,quieto,enP,MO,BAS,PLA,PB,VAR,VB,MUP,MB,PZ,PZG,CAR,PES_,D2,D5,D2G,D5G,REP,SPE,LAZ,HL5,GR,K2,K5,XT,PLI,CRR,BAN,DT,UC0,VC,FUE,AG,A_P,A_F,A_N};
-LNG.mas({'Montaje en 3D: un plano inclinado de aluminio, articulado con su base y sujeto por una varilla vertical. Sobre sus repisas rueda un carro azul de ruedas rojas, retenido por un dinamómetro paralelo al plano; un transportador blanco, con un índice rojo, marca el ángulo. En la mesa hay cuatro pesas de 50 g y un dinamómetro de 5 N, que en la segunda parte tira del carro perpendicularmente al plano':'3D setup: an aluminium inclined plane, hinged to its base and held by a vertical rod. A blue cart with red wheels rolls on its ledges, held back by a spring scale parallel to the plane; a white protractor with a red pointer shows the angle. On the table there are four 50 g weights and a 5 N spring scale, which in the second part pulls the cart perpendicular to the plane','El transportador y la escala del dinamómetro, de cerca':'The protractor and the scale of the spring scale, close up','El transportador, junto al índice rojo':'The protractor, at the red pointer','La escala del dinamómetro, junto al indicador rojo':'The scale of the spring scale, at the red pointer','Ángulo α':'Angle α','Bajar: Ángulo α':'Down: Angle α','Subir: Ángulo α':'Up: Angle α','Bajar: Pesas de 50 g':'Down: 50 g weights','Subir: Pesas de 50 g':'Up: 50 g weights','Plano inclinado':'Inclined plane','Parte I: fuerza tangencial':'Part I: tangential force','Parte II: fuerza normal':'Part II: normal force','Tangencial':'Tangential','Normal':'Normal','Ángulo':'Angle','Pesas de 50 g':'50 g weights','Masa':'Mass','(dato)':'(data)','Transportador (°)':'Protractor (°)','Dinamómetro de 2 N':'2 N spring scale','Dinamómetro de 5 N':'5 N spring scale','fuera de escala':'off the scale'});LNG.ini();USO.ini('plano-inclinado');
+const API={HP,D,masa,mAct,F2,N5,rad,setAl,setN,setP,suelta,wSync,applyState,quieto,enP,MO,BAS,PLA,PB,VAR,VB,MUP,MB,PZ,PZG,CAR,PES_,D2,D5,D2G,D5G,REP,SPE,MAN,GR,K2,K5,XT,PLI,CRR,BAN,DT,UC0,VC,FUE,AG,A_P,A_F,A_N};
+LNG.mas({'Montaje en 3D: un plano inclinado de aluminio, articulado con su base y sujeto por una varilla vertical. Sobre sus repisas rueda un carro azul de ruedas rojas, retenido por un dinamómetro paralelo al plano; un transportador blanco, con un índice rojo, marca el ángulo. En la mesa hay cuatro pesas de 50 g y un dinamómetro de 5 N, que en la segunda parte sostiene una mano y tira del carro perpendicularmente al plano':'3D setup: an aluminium inclined plane, hinged to its base and held by a vertical rod. A blue cart with red wheels rolls on its ledges, held back by a spring scale parallel to the plane; a white protractor with a red pointer shows the angle. On the table there are four 50 g weights and a 5 N spring scale, which in the second part is held by a hand and pulls the cart perpendicular to the plane','El transportador, de cerca':'The protractor, close up','La escala del dinamómetro de 2 N, de cerca':'The 2 N spring scale, close up','La escala del dinamómetro de 5 N, de cerca':'The 5 N spring scale, close up','El transportador, junto al índice rojo':'The protractor, at the red pointer','La escala del dinamómetro de 2 N, junto al indicador rojo':'The scale of the 2 N spring scale, at the red pointer','La escala del dinamómetro de 5 N, junto al indicador rojo':'The scale of the 5 N spring scale, at the red pointer','Ángulo α':'Angle α','Bajar: Ángulo α':'Down: Angle α','Subir: Ángulo α':'Up: Angle α','Bajar: Pesas de 50 g':'Down: 50 g weights','Subir: Pesas de 50 g':'Up: 50 g weights','Plano inclinado':'Inclined plane','Parte I: fuerza tangencial':'Part I: tangential force','Parte II: fuerza normal':'Part II: normal force','Tangencial':'Tangential','Normal':'Normal','Ángulo':'Angle','Pesas de 50 g':'50 g weights','Masa':'Mass','(dato)':'(data)','Transportador (°)':'Protractor (°)','Dinamómetro de 2 N':'2 N spring scale','Dinamómetro de 5 N':'5 N spring scale','fuera de escala':'off the scale'});LNG.ini();USO.ini('plano-inclinado');

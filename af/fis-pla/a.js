@@ -21,10 +21,11 @@ const D2G=new THREE.Group();PLA.add(D2G);D2G.position.set(mm(PLI.ud),mm(PLI.vd),
 const VTD={a:.022,e:.40,p:2.4,k:.75,col:'#a59c90',ce:.45,cc:'#b4aea4'}; // el tubo, sin tinte: aquí no está sobre la mesa azul, sino sobre el aluminio
 const D2=dinaT(D2G,{vt:VTD,n:2,m:10,ga:0,e:{p:[.1,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5,k:2,dec:true}});
 const D5G=new THREE.Group();SC.add(D5G);const D5=dinaT(D5G,{vt:VTD,n:5,m:5,dv:'0,05',lam:MF.lzz,ga:Math.PI/2,e:{p:[.05,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5}});
-/* ================= el cordel del que se tira del de 5 N ================= */
-// En el laboratorio, ese dinamómetro se sujeta con la mano; aquí tira de él un cordel atado a su gancho, que sube y se sale de la imagen
-const LAZ=new THREE.Group();D5G.add(LAZ);const LB=new Body(LAZ);{const p=[];for(let i=0;i<30;i++){const t=i/30*2*Math.PI;p.push(V3(.0036*Math.sin(t),.0058-.0064*Math.cos(t),0))}LB.add(cordon(p,.00062,90,8,true),MF.cdl).add(nudoG(.0017,.00062),MF.cdl,MX(0,.0128,0,Math.PI/2));}LB.done();
-const HC=hiloM({r:.0007,c:'#cdc6b6',ro:.85}),HL5=hiloL(D5G,HC,.0007);HL5.m.userData.noFis=HL5.m.userData.noFit=true;
+/* ================= la mano que sostiene el de 5 N ================= */
+// Como en el laboratorio: el tubo, cogido por arriba entre el pulgar y los dos primeros dedos, y el antebrazo hacia la derecha y hacia quien mira. Va con el dinamómetro. Postura, de af/mano_fis (tubo.py)
+const MAN=mano(D5G,{"c":[-0.00207,-0.06408,0.11689],"u":[-0.5552,0.1458,0.8189],"ce":{"f1-1":[-27.7,-8.2,36.1],"f1-2":[-4.6,0.0,0.0],"f1-3":[12.3,0.0,0.0],"f2-1":[26.0,8.3,0.0],"f2-2":[26.2,0.0,0.0],"f2-3":[10.7,0.0,0.0],"f3-1":[29.6,-3.6,0.0],"f3-2":[36.7,0.0,0.0],"f3-3":[21.3,0.0,0.0],"f4-1":[52.0,-2.0,0.0],"f4-2":[54.0,0.0,0.0],"f4-3":[30.0,0.0,0.0],"f5-1":[56.0,-6.0,0.0],"f5-2":[52.0,0.0,0.0],"f5-3":[30.0,0.0,0.0],"w":[-10.0,-8.0,0.0]},"ab":{"f1-1":[-27.7,-8.2,36.1],"f1-2":[-4.6,0.0,0.0],"f1-3":[12.3,0.0,0.0],"f2-1":[26.0,8.3,0.0],"f2-2":[26.2,0.0,0.0],"f2-3":[10.7,0.0,0.0],"f3-1":[29.6,-3.6,0.0],"f3-2":[36.7,0.0,0.0],"f3-3":[21.3,0.0,0.0],"f4-1":[52.0,-2.0,0.0],"f4-2":[54.0,0.0,0.0],"f4-3":[30.0,0.0,0.0],"f5-1":[56.0,-6.0,0.0],"f5-2":[52.0,0.0,0.0],"f5-3":[30.0,0.0,0.0],"w":[-10.0,-8.0,0.0]},"e":[0.4756,0.5262,0.7049]}),PMA=V3(0,-DT.T0-.0270,0);
+// hacia dónde va el antebrazo: a, grados desde quien mira hacia su derecha
+let MANa=null;const antebrazo=a=>{if(a===MANa)return;MANa=a;a*=DEG;MAN.ejes(V3(0,1,0),V3(Math.sin(a),0,Math.cos(a)))};antebrazo(36);
 /* ================= dónde espera cada cosa ================= */
 // REP: dinamómetro de 5 N, tumbado en la mesa con la escala hacia arriba; SPE: las pesas
 const REP={p:V3(),q:new THREE.Quaternion()},SPE=Array.from({length:NP},()=>({p:V3(),a:0}));

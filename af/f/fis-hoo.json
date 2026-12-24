@@ -87,6 +87,11 @@
    "tuboH",
    "tuboH",
    "piezas del mismo tubo"
+  ],
+  [
+   "mano",
+   "(portaP|from@a)",
+   "las yemas, en el canto de las pesas"
   ]
  ],
  "vistas": [
@@ -193,6 +198,10 @@
   [
    "portaP",
    "portapesas en el aire o de pie en la mesa durante el cambio"
+  ],
+  [
+   "mano",
+   "la mano del alumno"
   ]
  ]
 }

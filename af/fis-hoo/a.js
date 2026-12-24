@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('hooke',2075528252,'Q9SCID3g1VZf2/DhiE95+4VfszH2HNSzOxFjD1zq38/i2rtvQuU/iLhGH4BinTxd0H+NehOrzbACBbLZNAt5ynWZHio08fGT4Wmn0MAvi5/TY/ViqtnMfdg6jzB/NAlykXO01ghRoi0v5SyaGOkVIdO82OYmr2g79LLrAo+dfGcAm2g+9hDkQtj2NrfiplJWr3LIYVBQ1l83WQWJ6bUghfaCyj7yRG+w');
-sala({k:.90});mesaSuave();
+sala({az:-14,k:.88});mesaSuave();
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
 // Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
 const HA=.5320,YRT=.5960,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();
@@ -23,5 +23,8 @@ function pilas(S4){for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const j=NP-1-i,c=S4
 function coloca(t){if(t){tumba(0,.012,.205,.05);tumba(1,.020,.245,-.03);pilas([[.082,.090],[.118,.104],[.150,.076],[.158,.128]]);SPO.set(.070,.0002,.135);CRG.position.set(-.105,0,.128);CRG.rotation.y=.10}
  else{tumba(0,.262,-.105,.03);tumba(1,.270,-.058,-.05);pilas([[.112,.052],[.148,.064],[.132,.010],[.172,.018]]);SPO.set(.085,.0002,.085);CRG.position.set(.252,0,.058);CRG.rotation.y=-.12}}
 coloca(false);
+/* ================= la mano que baja las pesas y las suelta ================= */
+// Las coge por abajo, con el pulgar y el índice, y llega desde arriba y por la derecha: con todas las pesas, el portapesas queda a pocos centímetros de la mesa. Postura, de af/mano_fis (pes4.py)
+const MAN=mano(SC,{"c":[-0.00273,-0.05097,0.12754],"u":[-0.2896,0.3953,0.8717],"ce":{"f1-1":[-31.4,-6.7,24.7],"f1-2":[-3.7,0.0,0.0],"f1-3":[9.8,0.0,0.0],"f2-1":[24.1,-12.5,0.0],"f2-2":[27.2,0.0,0.0],"f2-3":[9.7,0.0,0.0],"f3-1":[57.4,-1.7,0.0],"f3-2":[57.4,0.0,0.0],"f3-3":[30.0,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"ab":{"f1-1":[-32.5,-1.1,29.9],"f1-2":[-4.3,0.0,0.0],"f1-3":[12.3,0.0,0.0],"f2-1":[13.1,-11.0,0.0],"f2-2":[29.1,0.0,0.0],"f2-3":[17.3,0.0,0.0],"f3-1":[60.1,0.1,0.0],"f3-2":[53.1,0.0,0.0],"f3-3":[29.3,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"e":[0.4839,0.8342,-0.2645]}).ejes(V3(0,1,0),V3(.80,0,.60));
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(POS,CRG,...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));
+movil(MAN.g,POS,CRG,...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));

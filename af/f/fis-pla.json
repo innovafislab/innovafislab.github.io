@@ -1,1 +1,153 @@
-{"estados": [["inicio (20°)", "0"], ["cero grados", "__app.setAl(0);__app.applyState();0"], ["sesenta, dos pesas", "__app.setAl(60);__app.setN(2);__app.applyState();0"], ["parte II, cuatro pesas, 30°", "__app.setAl(30);__app.setN(4);__app.setP(1);__app.applyState();0"], ["parte II, 5°", "__app.setAl(5);__app.setN(1);__app.setP(1);__app.applyState();0"], ["pesa de camino", "__app.setP(0);__app.setN(4);for(let i=0;i<48;i++)__app.paso(.01);0"], ["dinamómetro de camino", "__app.setN(1);__app.applyState();__app.setP(1);for(let i=0;i<40;i++)__app.paso(.01);0"]], "vistas": [["carro", -0.45, 0.45, 0.42, -0.07, 0.17, -0.01], ["ganchos", -0.35, 0.35, 0.2, 0.0, 0.225, -0.02], ["transportador", -0.28, 0.15, 0.36, -0.29, 0.075, 0.0], ["pinzas", -0.4, 0.45, 0.36, 0.17, 0.27, -0.05], ["final", 0.9, 0.35, 0.42, 0.28, 0.2, -0.05], ["detrás bisagra", 3.3, 0.35, 0.42, -0.28, 0.06, -0.08], ["detrás varilla", 2.75, 0.3, 0.45, -0.07, 0.12, -0.08], ["mesa", -0.25, 0.42, 0.42, 0.02, 0.02, 0.1]], "vertical": 1, "ok": [["cuerpo@a", "munonP", "la varilla pasa por el agujero del muñón"], ["baseP", "planoP", "el pasador de la bisagra atraviesa las paredes del plano"], ["baseP", "munonP", "el muñón está atornillado a la pared"], ["planoP", "munonP", "el muñón está atornillado a la pared"], ["pinzaP", "planoP", "la columnita de la pinza, atornillada a la meseta"]], "sujeto": [["from@a1[0-9]", "pesa en el aire, de camino entre la mesa y el carro"], ["dinaT", "dinamómetro en el aire, de camino entre la mesa y el carro"], ["cuerpo@a", "el lazo del cordel, que sujeta la mano"]]}
+{
+ "estados": [
+  [
+   "inicio (20°)",
+   "0"
+  ],
+  [
+   "cero grados",
+   "__app.setAl(0);__app.applyState();0"
+  ],
+  [
+   "sesenta, dos pesas",
+   "__app.setAl(60);__app.setN(2);__app.applyState();0"
+  ],
+  [
+   "parte II, cuatro pesas, 30°",
+   "__app.setAl(30);__app.setN(4);__app.setP(1);__app.applyState();0"
+  ],
+  [
+   "parte II, 5°",
+   "__app.setAl(5);__app.setN(1);__app.setP(1);__app.applyState();0"
+  ],
+  [
+   "pesa de camino",
+   "__app.setP(0);__app.setN(4);for(let i=0;i<48;i++)__app.paso(.01);0"
+  ],
+  [
+   "dinamómetro de camino",
+   "__app.setN(1);__app.applyState();__app.setP(1);for(let i=0;i<40;i++)__app.paso(.01);0"
+  ]
+ ],
+ "vistas": [
+  [
+   "carro",
+   -0.45,
+   0.45,
+   0.42,
+   -0.07,
+   0.17,
+   -0.01
+  ],
+  [
+   "ganchos",
+   -0.35,
+   0.35,
+   0.2,
+   0.0,
+   0.225,
+   -0.02
+  ],
+  [
+   "transportador",
+   -0.28,
+   0.15,
+   0.36,
+   -0.29,
+   0.075,
+   0.0
+  ],
+  [
+   "pinzas",
+   -0.4,
+   0.45,
+   0.36,
+   0.17,
+   0.27,
+   -0.05
+  ],
+  [
+   "final",
+   0.9,
+   0.35,
+   0.42,
+   0.28,
+   0.2,
+   -0.05
+  ],
+  [
+   "detrás bisagra",
+   3.3,
+   0.35,
+   0.42,
+   -0.28,
+   0.06,
+   -0.08
+  ],
+  [
+   "detrás varilla",
+   2.75,
+   0.3,
+   0.45,
+   -0.07,
+   0.12,
+   -0.08
+  ],
+  [
+   "mesa",
+   -0.25,
+   0.42,
+   0.42,
+   0.02,
+   0.02,
+   0.1
+  ]
+ ],
+ "vertical": 1,
+ "ok": [
+  [
+   "cuerpo@a",
+   "munonP",
+   "la varilla pasa por el agujero del muñón"
+  ],
+  [
+   "baseP",
+   "planoP",
+   "el pasador de la bisagra atraviesa las paredes del plano"
+  ],
+  [
+   "baseP",
+   "munonP",
+   "el muñón está atornillado a la pared"
+  ],
+  [
+   "planoP",
+   "munonP",
+   "el muñón está atornillado a la pared"
+  ],
+  [
+   "pinzaP",
+   "planoP",
+   "la columnita de la pinza, atornillada a la meseta"
+  ],
+  [
+   "mano",
+   "dinaT",
+   "los dedos, en el tubo"
+  ]
+ ],
+ "sujeto": [
+  [
+   "from@a1[0-9]",
+   "pesa en el aire, de camino entre la mesa y el carro"
+  ],
+  [
+   "dinaT",
+   "dinamómetro en el aire, de camino entre la mesa y el carro"
+  ],
+  [
+   "mano",
+   "la mano del alumno"
+  ]
+ ]
+}

@@ -2,10 +2,12 @@
 // El muelle cumple la ley de Hooke, mg = kx; suelto, oscila con ω² = k/(m + m0), porque también se mueve parte de su propia masa (m0)
 const GR=9.80,LAB={c:COD.c||''},SESV=1,kM=k=>k?HP.kb:HP.kr,m0=k=>k?HP.m0b:HP.m0r,masa=(k,n)=>{let m=HP.mp;for(let i=0;i<n;i++)m+=(k?2:1)*HP.w[i];return m},alarga=(k,n)=>masa(k,n)*GR/kM(k),amp=(k,n)=>Math.min(.012,.75*alarga(k,n)),hPila=(k,n)=>POR.h+n*HPE[k];
 // amp: lo que se baja la masa antes de soltarla, 12 mm; con poco peso, menos (tres cuartos de lo que alarga el muelle), para que al subir el muelle siga estirado: en reposo sus espiras ya se tocan. El periodo no depende de ella
-// p: parte (0, alargamiento; 1, periodo); k: muelle (0, rojo; 1, azul); n: pesas; r: 0, en reposo; 1, bajando la masa; 2, oscilando; pa: parado
+// p: parte (0, alargamiento; 1, periodo); k: muelle (0, rojo; 1, azul); n: pesas; r: 0, en reposo; 1, la mano la coge y la baja; 2, oscilando; pa: parado
 const initState=()=>({p:0,k:0,n:3,r:0,pa:0});let S=initState();
-// k: el tubo que cuelga; x: alargamiento; y: lo que se aparta del equilibrio al oscilar; tr: cambio de tubo en marcha (0…1); a[i]: por dónde va la pesa i (0, en la mesa; 1, en el portapesas); ct: cronómetro (s) y on: si corre; cnt: oscilaciones; lo: bajada de la mano; cx: centro del recuadro de la escala
-const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:[0,0,0,0,0,0,0,0],ct:0,on:false,cnt:0,lo:0,cx:0,t:0,bo:0};
+// k: el tubo que cuelga; x: alargamiento; y: lo que se aparta del equilibrio al oscilar; tr: cambio de tubo en marcha (0…1); a[i]: por dónde va la pesa i (0, en la mesa; 1, en el portapesas); ct: cronómetro (s) y on: si corre; cnt: oscilaciones; lo: bajada de la mano; fi: lo que lleva abajo antes de soltar; st: la mano la para (0…1), desde y0 y con v0; cx: centro del recuadro de la escala
+const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:[0,0,0,0,0,0,0,0],ct:0,on:false,cnt:0,lo:0,fi:0,st:0,y0:0,v0:0,cx:0,t:0,bo:0};
+// la mano: coge por abajo lo que cuelga, a la altura de la base del portapesas
+const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,HA-HT.g-D.x-POR.L+.0045,0),V3(.44,.84,.33));
 const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),quieto=()=>!D.tr&&D.k===S.k,pesOk=()=>D.a.every((v,i)=>v===(i<S.n?1:0));
 function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(D.bo>0){D.bo=Math.max(0,D.bo-dt/.16);mv=true}
  if(S.pa){wSync();return mv}
@@ -15,11 +17,13 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(D.bo>0){D.bo=Math
  if(!D.tr&&D.k!==S.k&&D.a.every(v=>v===0)){D.tr=1e-6;D.ok=D.k}
  if(D.tr){D.tr+=dt/2.1;mv=true;if(D.tr>=.5&&D.k===D.ok)D.k=1-D.ok;if(D.tr>=1){D.tr=0;D.x=0;D.v=0;mcSync()}}
  else{const n=Math.max(1,Math.ceil(dt/.0025)),h=dt/n,m=masa(D.k,enP()),K=kM(D.k),xe=m*GR/K,me=m+m0(D.k),om2=K/me;
-  if(S.r===1){D.lo=Math.min(1,D.lo+dt/.38);D.x=xe+amp(D.k,enP())*ease(D.lo);D.v=0;mv=true;if(D.lo>=1){S.r=2;D.y=amp(D.k,enP());D.v=0;D.cnt=0;D.ct=0;D.on=true;D.bo=1}}
+  if(D.st){const u=D.st=Math.min(1,D.st+dt/.30),c=1-u;D.x=xe+D.y0*c*c*(1+2*u)+D.v0*.30*u*c*c;D.v=0;mv=true;if(u>=1){D.st=0;if(S.r!==1)GMA.suelta()}}
+  else if(S.r===1&&GMA.cogida){if(!D.lo)D.y0=D.x;D.lo=Math.min(1,D.lo+dt/.34);if(D.lo>=1)D.fi+=dt;D.x=D.y0+(xe+amp(D.k,enP())-D.y0)*ease(D.lo);D.v=0;mv=true;if(D.fi>=.08){S.r=2;D.y=amp(D.k,enP());D.v=0;D.cnt=0;D.ct=0;D.on=true;D.bo=1;GMA.suelta()}}
   else if(S.r===2){// de un extremo a otro sin perder amplitud; cuenta una oscilación cada vez que vuelve al punto más bajo
    for(let i=0;i<n;i++){const vn=D.v-om2*D.y*h,yn=D.y+vn*h;if(D.v>0&&vn<=0)D.cnt++;D.v=vn;D.y=yn}D.x=xe+D.y;if(D.on)D.ct+=dt;mv=true}
-  else{const z=D.fr?.55:.13,c=2*z*Math.sqrt(K*me);for(let i=0;i<n;i++){D.v+=(m*GR-K*D.x-c*D.v)/me*h;D.x+=D.v*h;if(D.x<0){D.x=0;D.v=0}}if(Math.abs(D.v)<3e-4&&Math.abs(D.x-xe)<4e-6){D.x=xe;D.v=0;D.fr=0}else mv=true}
+  else{if(S.r===1){D.fr=1;mv=true;if(pesOk())GMA.coge()}const z=D.fr?.55:.13,c=2*z*Math.sqrt(K*me);for(let i=0;i<n;i++){D.v+=(m*GR-K*D.x-c*D.v)/me*h;D.x+=D.v*h;if(D.x<0){D.x=0;D.v=0}}if(Math.abs(D.v)<3e-4&&Math.abs(D.x-xe)<4e-6){D.x=xe;D.v=0;D.fr=0}else mv=true}
   const cx=S.r?xe:D.x;if(Math.abs(cx-D.cx)>1e-6){D.cx+=(cx-D.cx)*(S.r?1:Math.min(1,dt*9));if(Math.abs(cx-D.cx)<2e-5)D.cx=cx;mv=true}}
+ if(GMA.paso(dt))mv=true;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const arco=(a,b,t,al)=>{const s=ease(t);return a.clone().lerp(b,s).add(V3(0,al*Math.sin(Math.PI*s),0))},Q0=new THREE.Quaternion(),EJY=V3(0,1,0),sst2=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)},C0=V3(0,HA,0);
@@ -31,20 +35,20 @@ function wSync(){const s=D.tr,xx=s?0:D.x;
  {const C=V3(0,HA-HT.g-xx-POR.L,0),t=s?s<.5?cl(s/.22,0,1):1-cl((s-.80)/.20,0,1):0;POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.03))}
  for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const g=PEW[k][i].g,v=k===D.k&&!s?D.a[i]:0,q=SPE[k][i];if(v<=0){g.position.copy(q.p);g.rotation.y=q.a;continue}const c=POS.position.clone();c.y+=POR.h+i*(HPE[k]+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i];continue}
   const e=V3(Math.cos(GIR[i]),0,-Math.sin(GIR[i])),up=.0060,c1=c.clone().addScaledVector(e,-.036);c1.y+=up;if(v<.60){const w=v/.60;g.position.copy(arco(q.p,c1,w,.045));g.rotation.y=q.a+(GIR[i]-q.a)*ease(w)}else{g.rotation.y=GIR[i];const w=(v-.60)/.40,a=ease(cl(w/.68,0,1)),b=cl((w-.68)/.32,0,1);g.position.copy(c1).addScaledVector(e,.036*a);g.position.y=c1.y-up*b*b}}
- CHR.set(chrTxt(D.ct));if(AUGON)augStep()}
+ GMA.pon();CHR.set(chrTxt(D.ct));if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
-// deja de oscilar: se sujeta la masa, que se queda quieta en su sitio, y el cronómetro vuelve a cero
-function para(){if(S.r){S.r=0;D.fr=1}S.pa=0;D.y=0;D.cnt=0;D.ct=0;D.on=false}
+// deja de oscilar y el cronómetro vuelve a cero. h: la para la mano; si no, al cambiar las pesas o el muelle, se queda quieta sola
+function para(h){if(S.r===2){if(h){D.st=1e-6;D.y0=D.y;D.v0=D.v;GMA.coge(true)}else D.fr=1}else if(S.r===1){D.fr=1;GMA.suelta()}if(!h&&D.st){D.st=0;D.fr=1;GMA.suelta()}S.r=0;S.pa=0;D.y=0;D.lo=D.fi=0;D.cnt=0;D.ct=0;D.on=false}
 function setN(v){v=Math.round(cl(v,0,NP));if(v===S.n)return;para();S.n=v;sig()}
 function setK(k){if(k===S.k)return;para();S.k=k;sig()}
 function setP(i){if(i===S.p)return;para();S.p=i;USO.ev('parte-'+(i+1));sig()}
-function soltar(){if(S.r){para()}else{S.pa=0;S.r=1;D.lo=0;USO.ev('soltar')}sig()}
+function soltar(){if(S.r)para(true);else{S.pa=0;S.r=1;D.lo=D.fi=0;USO.ev('soltar')}sig()}
 function pausa(){if(S.r!==2)return;S.pa=S.pa?0:1;sig()}
 // el cronómetro se para y sigue al tocarlo, o con la barra espaciadora
 function crono(){if(!S.p||S.r!==2)return;S.pa=0;D.on=!D.on;D.bo=1;sig()}
 addEventListener('keydown',e=>{if(e.code!=='Space'||!S.p||e.target.closest&&e.target.closest('input,select,textarea,.gate.on'))return;e.preventDefault();if(e.target.blur)e.target.blur();if(!e.repeat)crono()});
 // lleva todo a su sitio de una vez
-function applyState(){D.tr=0;D.k=S.k;S.r=0;S.pa=0;D.a=D.a.map((_,i)=>i<S.n?1:0);D.x=D.cx=alarga(S.k,S.n);D.v=D.y=0;D.cnt=0;D.ct=0;D.on=false;wSync();invalidate()}
+function applyState(){D.tr=0;D.k=S.k;S.r=0;S.pa=0;D.a=D.a.map((_,i)=>i<S.n?1:0);D.x=D.cx=alarga(S.k,S.n);D.v=D.y=D.lo=D.fi=D.st=0;D.fr=0;D.cnt=0;D.ct=0;D.on=false;GMA.fuera();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)),k:Math.round(f('k',0,1,0)),n:Math.round(f('n',0,NP,3)),r:0,pa:0}}
 
@@ -84,5 +88,5 @@ const FMA=document.createElement('div');FMA.className='mdat';FMA.innerHTML='<spa
 MC.push(()=>{const p=S.p;if(FAC._p===p)return;FAC._p=p;FAC.children[0].style.display=FAC.children[1].style.display=p?'':'none';deskLayout()});
 partes([['Parte I: alargamiento','Alargamiento'],['Parte II: periodo','Periodo']],()=>S.p,setP);
 limpio();
-const API={HP,D,kM,m0,masa,alarga,setN,setK,setP,soltar,pausa,crono,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR};
+const API={HP,D,MAN,GMA,kM,m0,masa,alarga,setN,setK,setP,soltar,pausa,crono,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR};
 LNG.mas({'Pesas':'Weights','Muelle':'Spring','Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; un disco rojo marca lo que se alarga el muelle, y de su gancho cuelga un portapesas con pesas. En la mesa, el otro tubo, el resto de las pesas y un cronómetro amarillo':'3D setup: from the clamp of a stand with a black base hangs a transparent tube with a spring inside and a scale in centimetres; a red disc shows how much the spring stretches, and from its hook hangs a weight hanger with weights. On the table, the other tube, the rest of the weights and a yellow stopwatch','La escala del tubo, junto al disco rojo':'The scale of the tube, at the red disc','La escala y el cronómetro, de cerca':'The scale and the stopwatch, close up','Bajar: Pesas':'Down: Weights','Subir: Pesas':'Up: Weights','Ley de Hooke':'Hooke’s law','Parte I: alargamiento':'Part I: extension','Parte II: periodo':'Part II: period','Alargamiento':'Extension','Periodo':'Period','Muelle rojo':'Red spring','Muelle azul':'Blue spring','Pesas de 10 g':'10 g weights','Pesas de 20 g':'20 g weights','Bajar y soltar':'Pull and release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','Masa':'Mass','(dato)':'(data)','(cm)':'(cm)','Oscilaciones':'Oscillations'});LNG.ini();USO.ini('hooke');

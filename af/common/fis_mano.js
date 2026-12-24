@@ -50,10 +50,10 @@ IR.rgb=sqrt(IR.rgb*IR.rgb+vec3(3.4,2.4,1.9));IR.a=mix(clamp(IR.a,0.,1.),1.,.62);
 MF.tela=mat('#cfcdc8',.92,0,{uv:1,transparent:true,id:'tela',uniforms:{uMa},head:'uniform float uMa;\n',frag:`{float s=vUU.y,w=clamp((.00035/gW-.5)/1.5,0.,1.);vec4 m=tz(7.,.3);diffuseColor.rgb*=.97+.05*m.g;
 if(w>0.){vec2 q=vec2(vUU.x*300.,s*1900.);float t=sin((q.x+q.y)*3.1416),z=sin(q.y*3.1416*.5);diffuseColor.rgb*=1.+w*(.045*t+.02*z);}
 {float a=abs(s-.0465)*1000.,d=step(.35,fract(vUU.x*95.)),v=max(.35,gW*700.);diffuseColor.rgb*=1.-.22*d*(1.-smoothstep(v*.6,v*1.6,a))*min(1.,.5/v);}
-diffuseColor.a=uMa*(1.-smoothstep(.085,.185,s));}`});
+diffuseColor.a=uMa*(1.-smoothstep(.150,.250,s));}`});
 // el puño: a, b y e, ejes de la muñeca (ancho, grueso y hacia el codo). Dobladillo de 2 cm cosido y, detrás, arrugas que se cruzan
 const G_PUNO=(()=>{const e=V3(...MANO_D.e),f=k=>V3(...MANO_D.b.find(q=>q.n===k).h),a=f('f2-1').sub(f('f5-1'));a.addScaledVector(e,-a.dot(e)).normalize();const b=e.clone().cross(a).normalize(),n=84,S=[],P=[],I=[],U=[];
- for(let i=0;i<=5;i++)S.push([.050-.0045*i,1]);for(const s of[.0268,.0262])S.push([s,s<.0265?.5:.95]);for(let i=0;i<=46;i++)S.push([.0266+.170*Math.pow(i/46,1.12),0]);
+ for(let i=0;i<=5;i++)S.push([.050-.0045*i,1]);for(const s of[.0268,.0262])S.push([s,s<.0265?.5:.95]);for(let i=0;i<=58;i++)S.push([.0266+.238*Math.pow(i/58,1.10),0]);
  const pl=(x,p)=>Math.pow(1-Math.abs(Math.sin(x)),p),r=(t,s,d)=>{const k=sst(.030,.215,s),c=sst(.043,.062,s),A=.0400+.017*k,B=.0345+.019*k,x=Math.cos(t),y=Math.sin(t),z=s*95;
   let h=.0009*Math.sin(3*t+.7)+.0006*Math.sin(5*t+2.1);h+=c*(.0042*pl(t*1.0+z*.55+.6+.35*Math.sin(2*t),1.6)+.0034*pl(-t*1.5+z*.42+1.9,1.8)+.0028*pl(t*2+z*.8+.4*Math.sin(3*t+1),2.2)-.0028);h+=.0011*(1-c)*sst(.0275,.0305,s)-.0010*sst(.0462,.0476,s)*(1-sst(.052,.060,s));
   const q=1/Math.sqrt(x*x/(A*A)+y*y/(B*B))+h-d*.0013;return [x*q,y*q-.0015]};
@@ -61,11 +61,11 @@ const G_PUNO=(()=>{const e=V3(...MANO_D.e),f=k=>V3(...MANO_D.b.find(q=>q.n===k).
  const m=n+1;for(let i=0;i<S.length-1;i++)for(let j=0;j<n;j++){const u=i*m+j,v=u+1,w=u+m,x=w+1;I.push(u,v,w,v,x,w)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();const N=g.attributes.normal.array;for(let i=0;i<S.length;i++)for(let k=0;k<3;k++){const u=3*i*m+k,v=3*(i*m+n)+k,z=(N[u]+N[v])/2;N[u]=N[v]=z}
  const o=geo(P,[...N],I,U);o.userData.rj=[[0,S.length,m,1]];return o})();
-// q: una postura (posturas.py). ejes(x, y): hacia dónde apuntan la línea que va del pulgar al índice y el antebrazo, de la muñeca al codo; pon(p, k, v): el centro de la pieza, cuánto están cerrados los dedos (0 a 1) y cuánto se ve la mano
+// q: una postura (posturas.py). ejes(x, y): hacia dónde apuntan la línea que va del pulgar al índice (o, si la postura lo da, e, el eje de la pieza) y el antebrazo, de la muñeca al codo; pon(p, k, v): el centro de la pieza, cuánto están cerrados los dedos (0 a 1) y cuánto se ve la mano
 function mano(par,q){const g=new THREE.Group();(par||SC).add(g);g.visible=false;g.userData.noFit=g.userData.noFis=true;const M=geoMano,B=new Body(g);M.pon(q.ce);const G=geo(M.P,M.N,M.I,M.U);G.userData.lo=[M.Ib,M.Ib,M.Ib,M.Ib];B.add(G,MF.piel).add(G_PUNO,MF.tela).done();const me=B.casters[0];me.geometry.setAttribute('aF',new THREE.BufferAttribute(M.F,4));const z0=new THREE.MeshBasicMaterial({colorWrite:false,transparent:true,polygonOffset:true,polygonOffsetFactor:.6,polygonOffsetUnits:2});
  // antes, solo su profundidad: así, a medio aparecer, no se ven unos dedos a través de otros
  for(const e of B.casters){const z=new THREE.Mesh(e.geometry,z0);z.renderOrder=3;z.onBeforeRender=e.onBeforeRender;z.raycast=e.raycast=()=>{};z.matrixAutoUpdate=true;e.renderOrder=4;g.add(z)}
- const H=[...new Set([...Object.keys(q.ce),...Object.keys(q.ab)])],O=[0,0,0],c=V3(...q.c),base=(a,b)=>{const x=a.clone().normalize(),z=x.clone().cross(b).normalize();return new THREE.Matrix4().makeBasis(x,z.clone().cross(x),z)},R0=base(V3(...q.u),V3(...MANO_D.e)).transpose(),o=V3();let kk=1;
+ const H=[...new Set([...Object.keys(q.ce),...Object.keys(q.ab)])],O=[0,0,0],c=V3(...q.c),base=(a,b)=>{const x=a.clone().normalize(),z=x.clone().cross(b).normalize();return new THREE.Matrix4().makeBasis(x,z.clone().cross(x),z)},R0=base(V3(...(q.e||q.u)),V3(...MANO_D.e)).transpose(),o=V3();let kk=1;
  const dedos=k=>{if(Math.abs(k-kk)<1e-4)return;kk=k;const p={};for(const h of H){const a=q.ab[h]||O,b=q.ce[h]||O;p[h]=a.map((v,i)=>v+(b[i]-v)*k)}M.pon(p);const A=me.geometry.attributes;A.position.array.set(M.P);A.normal.array.set(M.N);A.position.needsUpdate=A.normal.needsUpdate=true;B.L.N.set(M.N,3*me.userData.v0);B.L.box=null;B.deforma(me);if(B.D)B.D.r.geometry.attributes.normal.needsUpdate=true};
  return {g,B,q,dedos,ejes(a,b){g.quaternion.setFromRotationMatrix(base(a,b).multiply(R0));o.copy(c).applyQuaternion(g.quaternion);return this},pon(p,k,v){const s=v>.004;g.visible=s;if(!s)return;uMa.value=v>.996?1:v;dedos(k);g.position.copy(p).sub(o)}}}
 /* ----- lo que hace la mano ----- */

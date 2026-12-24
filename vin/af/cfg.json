@@ -748,14 +748,14 @@
   "name": "fis-hooke",
   "lab": "fisica",
   "view": [
-   -0.22,
-   0.25,
-   1.0,
-   0.095,
-   0.212,
-   0.01
+   -0.26,
+   0.2,
+   0.86,
+   0.075,
+   0.235,
+   0.02
   ],
-  "js": "__app.setN(6);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.setN(5);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
@@ -833,14 +833,14 @@
   "name": "fis-pendulo-simple",
   "lab": "fisica",
   "view": [
-   -0.58,
-   0.27,
-   0.8,
-   -0.035,
+   -0.62,
+   0.22,
+   0.62,
+   -0.02,
    0.185,
-   -0.02
+   0.03
   ],
-  "js": "__app.soltar();for(let i=0;i<4000&&!(__app.D.T.length>1&&__app.D.th>.105);i++)__app.paso(.005);window.__frz=true;",
+  "js": "__app.soltar();for(let i=0;i<4000&&!(__app.D.u>=1);i++)__app.paso(.005);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
@@ -1136,14 +1136,14 @@
   "name": "fis-plano-inclinado",
   "lab": "fisica",
   "view": [
-   -0.34,
-   0.3,
-   1.02,
-   -0.025,
-   0.158,
-   -0.02
+   -0.36,
+   0.27,
+   0.66,
+   -0.045,
+   0.115,
+   0.0
   ],
-  "js": "__app.setAl(27);__app.setN(2);__app.applyState();for(let i=0;i<60;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.setN(3);__app.setAl(27);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
