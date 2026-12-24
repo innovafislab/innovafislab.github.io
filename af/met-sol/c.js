@@ -1,0 +1,101 @@
+//@@FILE ../common/emo_fin.js
+/* ================= estado ================= */
+// Lo que cambia de un montaje a otro y se conserva durante la sesión: lo que responde la célula (K), la luz de la sala que recibe (b), la intensidad del foco (I, cd), la luz de la sala en el fotómetro (s, lx) y lo que se desvía el fotómetro (c)
+const u1=k=>1+(rnd()-.5)*k;function newLab(){return {K:u1(.12),b:.021*u1(.4),I:1480*u1(.12),s:58*u1(.4),c:u1(.05)}}
+let LAB=newLab();const SESV=1;
+// a: ángulo entre la luz y la superficie de la célula (grados); d: de la bombilla a la célula (m); on: foco encendido; f: sensor del fotómetro junto a la célula; u: su unidad; lx: encendido; ret: lectura retenida; pos: alcance del polímetro
+const initState=()=>({a:60,d:.75,on:1,f:0,u:'lx',lx:1,ret:0,pos:'DCV2'});let S=initState();
+/* ================= física ================= */
+// Marco de la regla: u, desde su cero hacia donde alumbra el foco; y, altura; v, hacia quien mira. La bombilla es un disco de radio RBO que alumbra menos hacia los lados. Las células quedan a CEL.z de la varilla: el cero de la regla está ese poco por delante de la bombilla, y así la marca del disco da la distancia de una a otras
+const DMIN=.30,DMAX=1,UF=-CEL.z,RBO=.045,D={V:0,E:0,n:0};
+const luzP=(u,y,v,n)=>{const a=u-UF,b=y-HC,q=a*a+b*b+v*v,r=Math.sqrt(q),c=-(n[0]*a+n[1]*b+n[2]*v)/r,k=a/r;return c<=0||k<=.25?[0,0]:[(.34*k*k+.66*k**5)/(q+RBO*RBO)*(1+RBO*RBO),c]}; // 1: a un metro y de frente
+// la lámina transparente refleja más cuanto más rasante llega la luz
+const FR=c=>{const n=1.49,s=Math.sqrt(1-c*c)/n,q=Math.sqrt(1-s*s);return 1-(((c-n*q)/(c+n*q))**2+((q-n*c)/(q+n*c))**2)/2},FR0=FR(1);
+// Tensión de una célula sin nada conectado, con I de corriente generada por la luz: a poca luz se la lleva la fuga (RSH) y la tensión es proporcional; con mucha, el diodo, y crece cada vez menos
+const RSH=.060,IDS=2.1e-5,VTH=.0385,celdaV=I=>{let v=Math.min(I*RSH,.30+VTH*Math.log(1+I));for(let i=0;i<14;i++){const x=IDS*Math.exp(v/VTH),e=(v/RSH+x-IDS-I)/(1/RSH+x/VTH);v-=cl(e,-.05,.05);if(Math.abs(e)<1e-9)break}return v};
+// cuatro células en serie, cada una con la luz que le llega
+function voltios(a,d,k){const t=a*DEG,ex=Math.cos(t),ez=Math.sin(t),n=[-ez,0,ex],z=CEL.z;let V=0;for(let i=0;i<4;i++){let E=0;for(let j=-1;j<2;j++)for(const w of[-.0134,.0134]){const x=-.0396+.0264*i+j*.0083,[g,c]=luzP(d+x*ex+z*n[0],HC+w,x*ez+z*n[2],n);if(g)E+=g*c*FR(c)/FR0}V+=celdaV(E/6*k*LAB.K+LAB.b)}return V}
+/* ================= disposición ================= */
+// o: el cero de la regla en la mesa [x, z]; g: hacia dónde alumbra el foco (giro alrededor de y); p: polímetro; l: fotómetro; r: su sensor en la mesa [x, z, giro]; s: interruptor; n: por dónde sale el cable de la red
+const LAY={S:{o:[-.42,-.36],g:0,p:[.435,-.030,-.06],l:[.060,-.070,.10],r:[.205,-.110,.30],s:[-.520,-.105,.10],n:-.470,tp:[.435,.045,-.06],tl:[.073,.062,.10],
+  vl:(a,e)=>[[a.x-.010,.045,a.z+.004],[a.x-.012,a.z+.050],[-.738,-.215],[-.705,-.135],[e.x-.050,e.z-.010]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[-.405,-.150],[-.418,-.215],[-.448,-.300],[-.462,-.420],[-.468,-.530]]},
+ T:{o:[-.20,.30],g:Math.PI/3,p:[.30,.40,-.06],l:[.12,.44,.06],r:[.18,.26,.2],s:[-.10,.52,.22],n:-.60,tp:[.30,.50,-.06],tl:[.12,.60,.06],vl:(a,e)=>[[a.x,.040,a.z+.02],[(a.x+e.x)/2,(a.z+e.z)/2]],vn:(p,d)=>[[p.x+d.x*.03,p.z+.02],[-.30,p.z+.05],[-.58,p.z],[-.60,0]]}};
+let LK='S',UX=[1,0],VX=[0,1];
+const B2W=(u,v)=>{const o=LAY[LK].o;return [o[0]+u*UX[0]+v*VX[0],o[1]+u*UX[1]+v*VX[1]]},W2B=(x,z)=>{const o=LAY[LK].o,a=x-o[0],b=z-o[1];return [a*UX[0]+b*UX[1],a*VX[0]+b*VX[1]]};
+// rectángulos que tapan la luz del foco: la placa, su canto y el sensor
+const _r=new THREE.Matrix4(),RECT=()=>{const o=[],m=CELU.g.matrixWorld,q=LXO.S.g.matrixWorld,y=CEL.y0+CEL.H/2,Y=V3(0,1,0),f=(m,p,a,b,w,h)=>o.push([V3(...p).applyMatrix4(m),rumbo(m,...a),rumbo(m,...b),w,h]);f(m,[0,y,.0065],[1,0,0],[0,1,0],CEL.W/2,CEL.H/2);f(m,[0,y,.0065],[0,0,1],[0,1,0],.0027,CEL.H/2);f(q,[0,.0110,0],[1,0,0],[0,0,1],.0410,.0275);f(q,[0,.0110,0],[1,0,0],[0,1,0],.0410,.0108);return o};
+// sensor del fotómetro. u: 0, en la mesa; 1, de pie delante del pie de la célula, mirando al foco
+const _qa=new THREE.Quaternion(),_qb=new THREE.Quaternion(),_mm=new THREE.Matrix4();let UF_=0;
+function sensor(u){UF_=u;const L=LAY[LK],[x,z]=B2W(S.d-BAR.R-.0008,0),e=sst(0,1,u),g=LXO.S.g;_mm.makeBasis(V3(-VX[0],0,-VX[1]),V3(-UX[0],0,-UX[1]),V3(0,1,0));_qb.setFromRotationMatrix(_mm);_qa.setFromEuler(new THREE.Euler(0,L.r[2],0));
+ g.position.set(L.r[0]+(x-L.r[0])*e,.0002+(DIS.t+.0276-.0002)*e+.105*Math.sin(Math.PI*e),L.r[1]+(z-L.r[1])*e);g.quaternion.copy(_qa).slerp(_qb,sst(.08,.86,u));g.updateMatrixWorld(true)}
+/* ================= cables que siguen a la célula y al sensor ================= */
+// Cada uno sale de su clavija, cae a la mesa, rodea el disco si hace falta y va hasta el aparato. A, Z: salidas {p, d}; r: radio del cable; R: a qué distancia rodea el eje del disco; f, g: tramo en el que baja a la mesa por cada extremo (m); w: puntos de paso en la mesa
+const _h=d=>{const l=Math.hypot(d.x,d.z)||1;return [d.x/l,d.z/l]},NPC=66;
+function traza(A,Z,r,R,f,g,w=[]){const c=[CAR.position.x,CAR.position.z],h=_h(A.d),k=_h(Z.d),p=[A.p.x,A.p.z],z=[Z.p.x,Z.p.z],q=[p[0]-c[0],p[1]-c[1]],L2=[z[0]+k[0]*g,z[1]+k[1]*g],Q=[p,[p[0]+h[0]*.012,p[1]+h[1]*.012]],fi=P=>Math.atan2((P[0]-c[0])*VX[0]+(P[1]-c[1])*VX[1],-(P[0]-c[0])*UX[0]-(P[1]-c[1])*UX[1]);
+ const b=q[0]*h[0]+q[1]*h[1],n2=q[0]*q[0]+q[1]*q[1],L1=n2<R*R?(t=>[p[0]+h[0]*t,p[1]+h[1]*t])(-b+Math.sqrt(b*b-n2+R*R)):[p[0]+h[0]*f,p[1]+h[1]*f],X=w.length?w[0]:L2,D=Math.hypot(X[0]-c[0],X[1]-c[1]);Q.push(L1);
+ if(D>R){let a=fi(L1),t=fi(X),e=Math.acos(R/D),m=0;while(t-a>Math.PI)t-=2*Math.PI;while(t-a<-Math.PI)t+=2*Math.PI;if(a<t-e)m=t-e-a;else if(a>t+e)m=t+e-a;const n=Math.ceil(Math.abs(m)/.30);for(let i=1;i<=n;i++){const s=a+m*i/n;Q.push([c[0]+R*(-UX[0]*Math.cos(s)+VX[0]*Math.sin(s)),c[1]+R*(-UX[1]*Math.cos(s)+VX[1]*Math.sin(s))])}}
+ Q.push(...w,L2,[z[0]+k[0]*.010,z[1]+k[1]*.010],z);
+ // a pasos iguales, y suavizado
+ const rep=(Q,n)=>{const s=[0];for(let i=1;i<Q.length;i++)s.push(s[i-1]+Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]));const o=[];let j=1;for(let i=0;i<n;i++){const t=s[s.length-1]*i/(n-1);while(j<Q.length-1&&s[j]<t)j++;const u=(t-s[j-1])/Math.max(s[j]-s[j-1],1e-9);o.push([Q[j-1][0]+(Q[j][0]-Q[j-1][0])*u,Q[j-1][1]+(Q[j][1]-Q[j-1][1])*u])}return [o,s[s.length-1]]};
+ let [P,L]=rep(Q,NPC);for(let it=0;it<26;it++){const o=P.map(a=>a.slice());for(let i=2;i<NPC-2;i++)for(let j=0;j<2;j++)o[i][j]=P[i][j]*.5+(P[i-1][j]+P[i+1][j])*.25;P=o}[P,L]=rep(P,NPC);
+ // altura: baja con la pendiente con la que sale de la clavija; en la mesa, apoyado en lo que tiene debajo
+ const pe=d=>d.y/Math.max(Math.hypot(d.x,d.z),.25),baja=(y0,m,s,f,b)=>{if(s>=f)return b;const t=s/f,u=1-t;return Math.max(b,(1+2*t)*u*u*y0+t*u*u*f*m+t*t*(3-2*t)*b)},H=[];
+ for(let i=0;i<NPC;i++){const s=L*i/(NPC-1),e=Math.hypot(P[i][0]-c[0],P[i][1]-c[1]),b=r+.0002+DIS.t*(1-sst(DIS.R-.002,DIS.R+.010,e));H.push(Math.max(baja(A.p.y,pe(A.d),s,f,b),baja(Z.p.y,pe(Z.d),L-s,g,b)))}
+ return {P,H,r,A,Z}}
+// donde un cable cruza a otro, pasa por encima
+function cruza(j,i){const a=j.P,b=i.P,n=NPC-1,X=[];for(let s=1;s<n-1;s++)for(let t=1;t<n-1;t++){const p=a[s],q=a[s+1],u=b[t],v=b[t+1],dx=q[0]-p[0],dz=q[1]-p[1],ex=v[0]-u[0],ez=v[1]-u[1],w=dx*ez-dz*ex;if(Math.abs(w)<1e-12)continue;const k=((u[0]-p[0])*ez-(u[1]-p[1])*ex)/w,l=((u[0]-p[0])*dz-(u[1]-p[1])*dx)/w;if(k<0||k>=1||l<0||l>=1)continue;const y=i.H[t]+(i.H[t+1]-i.H[t])*l+i.r+j.r+.0004,o=j.H[s]+(j.H[s+1]-j.H[s])*k;if(o<y&&o>y-2*(i.r+j.r)-.002)X.push([s+k,y-o])}
+ for(const [s,e] of X){const p=a[Math.floor(s)],q=a[Math.floor(s)+1],l=Math.hypot(q[0]-p[0],q[1]-p[1])||.01;for(let m=0;m<NPC;m++){const d=(m-s)*l/.021;if(Math.abs(d)<1)j.H[m]+=e*1.06*(1-d*d)**2}}}
+const curva=t=>{const v=t.P.map((p,i)=>V3(p[0],t.H[i],p[1])),e=(E,q)=>E.p.clone().addScaledVector(E.d,q);return new THREE.CatmullRomCurve3([e(t.A,-.004),t.A.p.clone(),e(t.A,.006),...v.slice(1,-1).filter(p=>p.distanceTo(t.A.p)>.012&&p.distanceTo(t.Z.p)>.012),e(t.Z,.006),t.Z.p.clone(),e(t.Z,-.004)],false,'centripetal')};
+const enW=(m,e)=>({p:e.p.clone().applyMatrix4(m),d:e.d.clone().transformDirection(m)});
+function cables(){const m=CELU.g.matrixWorld,L=LAY[LK],[k,r]=CELU.J.map(e=>enW(m,e)),a=traza(k,POL.sal(POL.cl.COM),CABR,.150,.100,.055,L.wk?L.wk():[]),b=traza(r,POL.sal(POL.cl.V),CABR,.132,.100,.050,L.wr?L.wr():[]),s=traza(enW(LXO.S.g.matrixWorld,LXO.S.sal),LXO.sal(LXO.sal0),.0019,.116,UF_>.02?.060:.030,.030,L.ws?L.ws():[]);cruza(b,a);cruza(s,a);cruza(s,b);CBV.pon('k',curva(a));CBV.pon('r',curva(b));CBS.pon('s',curva(s))}
+/* ================= montaje ================= */
+function pon(){const [x,z]=B2W(S.d,0);CAR.position.set(x,0,z);CELU.g.rotation.y=-S.a*DEG;CAR.updateMatrixWorld(true);if(!AN)sensor(S.f);else sensor(UF_);cables();LUZF.toca()}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK],g=L.g;UX=[Math.cos(g),-Math.sin(g)];VX=[Math.sin(g),Math.cos(g)];let p=B2W(UF+.0330-.1950,FCO.XR);FCO.G.position.set(p[0],0,p[1]);FCO.R.rotation.y=g+Math.PI/2;FCO.G.updateMatrixWorld(true);
+ p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2]}
+ const m=FCO.H.matrixWorld,a=FCO.sal.p.clone().applyMatrix4(m),d=FCO.sal.d.clone().transformDirection(m),i=SWI.sal(-1);HL_.set('L',{p:a,d,c:'n'},i,L.vl(a.clone().addScaledVector(d,.026),i.p.clone().addScaledVector(i.d,.040)),{});const s=SWI.sal(1);HR.set('N',...redA(s,L.n,L.vn(s.p,s.d)));
+ const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const d of[DMIN,DMAX])for(const [u,y,v] of[[-.103,0,0],[.103,0,0],[0,0,.103],[-.056,.245,0],[.056,.245,0],[0,.245,.056],[0,.245,-.056]]){const q=B2W(d+u,v);DESK.extra.push(V3(q[0],y,q[1]))}pon()}
+/* ================= lo que hace el alumno ================= */
+const sig=()=>{mcSync();invalidate()};
+function setA(a){a=cl(a,0,90);if(a===S.a)return;S.a=a;pon();sig()}
+function setD(d){d=cl(d,DMIN,DMAX);if(d===S.d)return;S.d=d;pon();sig()}
+function foco_(){S.on=S.on?0:1;SWI.pon(!!S.on);sig()}
+let AN=null;function fotom(){if(AN)return;S.f=S.f?0:1;AN={t:0,a:UF_,b:S.f};sig()}
+function tecla(id){lxPulsa(LXO,id);if(id==='on')S.lx=1;else if(id==='off'){S.lx=0;S.ret=0}else if(!S.lx){sig();return}else if(id==='ret')S.ret=S.ret?0:1;else S.u=id;lxEst();sig()}
+const lxEst=()=>{LXO.on=!!S.lx;LXO.u=S.u;LXO.ret=!!S.ret;LXO.ya=true;LXO.lee(LXO.val())};
+const setPol=id=>{if(id===S.pos)return;S.pos=id;POL.set(id);sig()};
+/* ================= el tiempo ================= */
+// La luz del foco sube y baja un poco con la tensión de la red
+let KL=0,FL=0,fl2=0;const gau=()=>{let s=0;for(let i=0;i<6;i++)s+=Math.random();return (s-3)*1.414};
+function paso(dt){dt=Math.min(dt,.1);let mv=false;
+ {const m=S.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true}
+ if(AN){AN.t+=dt;const u=cl(AN.t/1.05,0,1);sensor(AN.a+(AN.b-AN.a)*u);cables();LUZF.toca();if(u>=1){AN=null;sensor(S.f);mcSync()}mv=true}
+ FL+=-FL*dt/1.1+gau()*Math.sqrt(2*dt/1.1);const k=KL*(1+.0042*FL);
+ if(LXO.paso(dt))mv=true;if(lee(k))refresca();return mv?true:2}
+function lee(k){D.V=voltios(S.a,S.d,k);const m=LXO.S.g.matrixWorld,p=LXO.S.dom.clone().applyMatrix4(m),n=rumbo(m,0,1,0),[u,v]=W2B(p.x,p.z),[g,c]=luzP(u,p.y,v,[n.x*UX[0]+n.z*UX[1],n.y,n.x*VX[0]+n.z*VX[1]]);D.E=(LAB.I*g*c*k+LAB.s)*LAB.c;const a=POL.lee(D.V+.00035*gau()),b=LXO.lee(D.E);return a||b}
+/* ================= vistas y piezas que se manejan ================= */
+const VW={S:[0,.52],T:[0,.66],P:[0,.46]};
+function applyState(){AN=null;KL=S.on?1:0;LUZF.luz(KL);SWI.pon(!!S.on);POL.set(S.pos);lxEst();pon();lee(KL);mcSync()}
+function reinicio(){S=initState();applyState()}
+function sesLoad(s,x,f){if(!(Math.abs(x.K-1)<.07&&x.b>.012&&x.b<.03&&x.I>1300&&x.I<1650&&x.s>40&&x.s<80&&Math.abs(x.c-1)<.03))return;LAB={K:+x.K,b:+x.b,I:+x.I,s:+x.s,c:+x.c};S={a:f('a',0,90,60),d:f('d',DMIN,DMAX,.75),on:s.on?1:0,f:s.f?1:0,u:s.u==='fc'?'fc':'lx',lx:s.lx?1:0,ret:0,pos:podP(s.pos)?s.pos:'DCV2'}}
+const cenW=(o,y)=>o.getWorldPosition(V3()).add(V3(0,y,0));
+const KEYS={cel:{grab(h){const n=V3(0,1,0),c=CAR.position,q=h.point.clone(),lej=Math.hypot(q.x-c.x,q.z-c.z)>.018,an=p=>Math.atan2(-(p.z-c.z),p.x-c.x);let a0=an(q),a=S.a,x0=null;return {move(e){if(lej){const p=planePt(n,q);if(!p)return;const b=an(p);let d=b-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;a0=b;a=cl(a-d/DEG,-8,98)}else{if(x0!==null)a=cl(a+(e.clientX-x0)*.45,-8,98);x0=e.clientX}setA(a)}}},dbl:()=>[cenW(CAR,.17),.62,.10,.30]},
+ dis:{grab(h){const n=V3(0,1,0),q=h.point.clone(),p0=planePt(n,q),d0=S.d;return p0?{move(){const p=planePt(n,q);if(p)setD(d0+(p.x-p0.x)*UX[0]+(p.z-p0.z)*UX[1])}}:null},dbl:()=>[cenW(CAR,.01),.46,0,.95]},
+ reg:{dbl:()=>{const [x,z]=B2W(S.d,-DIS.R-.012);return [V3(x,.005,z),.26,0,1.0]}},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.78,.55,.28]},swi:{tap:foco_,dbl:()=>[cenW(SWI.g,.01),.30,SWI.g.rotation.y,.80]},sen:{tap:fotom,dbl:()=>[cenW(LXO.S.g,.01),.34,0,.55]},lux:{dbl:()=>[cenW(LXO.g,.02),.46,LXO.g.rotation.y,.95]}};
+tag(CELU.B,'cel');tag(DSC.B,'dis');DSC.q.userData.k='dis';DSC.q.userData.pick=true;tag(RGB_,'reg');for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');tag(LXO.S.B,'sen');tag(LXO.B,'lux');for(const [id,t] of Object.entries(LXO.T)){tag(t.B,'t'+id);KEYS['t'+id]={tap:()=>tecla(id),dbl:KEYS.lux.dbl}}polK(POL,setPol);
+const HLG={cel:[CELU.B],dis:[DSC.B,CELU.B]};
+/* ================= lo que se lee, de cerca ================= */
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
+const RZA=rz('El disco graduado, visto desde arriba, con el canto de la célula','ra'),RZD=rz('La regla, junto a la marca del disco','rd');
+let VEZ=0;const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br),z=el._rz||{z:1,x:0,y:0},n=[q.x,q.y,q.w,q.h,z.z,z.x,z.y,S.a,S.d,UF_.toFixed(3),KL.toFixed(2),BAKE.done,TALL,R3.getPixelRatio(),VEZ].join();if(HQ&&r&&n===k&&INS.L.length===r.i){INS.L.push(r);AFI.pega(r);return}const j=INS.L.length;f(q);r=INS.L[j];if(r)r.i=j;k=n}};
+const arr=()=>V3(-VX[0],0,-VX[1]),ABA=V3(0,-1,0);
+const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z),ABA,arr(),.118,{near:.150,far:.125,bg:CLARO})}),dD=quieto(RZD,q=>{const [x,z]=B2W(S.d,-DIS.R-.0060);drawOrtho(q,V3(x,.010,z),ABA,arr(),.062,{near:.010,far:.012,bg:CLARO})});
+const PIN=mkPin('pinL','','El polímetro, el ángulo, la distancia y el fotómetro, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});
+PIN.el.append(fig('Tensión',POL.L.dom()),fig('Ángulo',RZA),fig('Distancia',RZD),fig('Fotómetro',LXO.L.dom()));
+function augSync(on){sig()}
+/* ================= panel ================= */
+mcSl(()=>({l:()=>'<i>α</i>',n:'Ángulo entre la luz y la célula',a:0,b:90,s:.5,f:1,g:()=>S.a,w:setA,hl:'cel'}));
+mcSl(()=>({l:()=>'<i>d</i>',n:'Distancia de la bombilla a la célula',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'dis'}));
+const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>'};
+mcActs([{h:()=>IC.on+'<span>Foco</span>',on:foco_,act:()=>!!S.on},{h:()=>'<span>Fotómetro</span>',on:fotom,act:()=>!!S.f,off:()=>!!AN}]);
+polB([['Polímetro',POL]]);mcTabs([['lx','lx'],['fc','fc']],()=>S.u,tecla,'Unidad del fotómetro');
+const API={reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW};
