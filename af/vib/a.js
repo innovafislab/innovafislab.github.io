@@ -98,4 +98,4 @@ movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
 // Solo se ve mientras lo pulsa. SDE: su sombra en el tablero, muy suave
 const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(-.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
 // la mesa, sin manchas de sombra, y la luz de un día claro, como en las demás prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela();
+mesaLisa();revela();reflejoLigero();
