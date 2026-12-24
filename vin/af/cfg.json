@@ -110,12 +110,12 @@
   "name": "amp-induccion",
   "lab": "ampliacion",
   "view": [
-   0.0,
-   0.5,
-   1.58,
+   -0.06,
+   0.42,
+   1.42,
    -0.01,
-   0.055,
-   0.055
+   0.05,
+   -0.04
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
   "wait": 800,
