@@ -380,7 +380,7 @@
   ]
  },
  "tfe-joule": {
-  "file": "app-tfe-joule-thomson.html",
+  "file": "_tfe-joule.html",
   "h4": "Expansión de Joule-Thomson",
   "name": "tfe-joule-thomson",
   "lab": "termo",
@@ -509,7 +509,7 @@
   "corner": "TL"
  },
  "cua-ste": {
-  "file": "app-cua-stefan-boltzmann.html",
+  "file": "_cua-ste.html",
   "h4": "Ley de Stefan-Boltzmann",
   "name": "cua-stefan-boltzmann",
   "lab": "cuantica",

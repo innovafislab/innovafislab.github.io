@@ -1,5 +1,5 @@
 /* ================= el sitio de cada cosa ================= */
-// En el centro, el banco con la termopila y la bombilla, levantado sobre una peana para que se vea entero; a su izquierda, el amplificador, y a su derecha, la fuente. Delante, los tres polímetros y la caja de conexiones. En el móvil de pie, el banco va a lo largo, a la izquierda
+// En el centro, el banco con la termopila y la bombilla, levantado sobre una tarima para que se vea entero; a su izquierda, el amplificador, y a su derecha, la fuente. Delante, los tres polímetros y la caja de conexiones. En el móvil de pie, el banco va a lo largo, a la izquierda
 // La misma app sirve a dos laboratorios: con ?lab=termo, la flecha vuelve a Termodinámica
 const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase();if(LABQ==='termo'){document.body.dataset.lab=LABQ;const b=document.querySelector('header a.back');if(b){b.href='laboratorios.html#termo';b.setAttribute('aria-label','Volver al Laboratorio de Termodinámica')}
  const f=window.open;window.open=(u,...a)=>f.call(window,typeof u==='string'?u.replace(encodeURIComponent('Física Cuántica'),encodeURIComponent('Termodinámica')):u,...a)}
@@ -12,8 +12,8 @@ const FUE=transIN(SC),AMP=ampliIN(SC),M1=polim('SALIDA','sa'),M2=polim('CORRIENT
 /* ================= el banco, con la termopila y la bombilla ================= */
 // En el grupo BAN, x va a lo largo del banco: la termopila, en la división 10, mira a la bombilla, en la 40
 const BAN=new THREE.Group();SC.add(BAN);const XT=-.200,XL=.100,YAX=.262,AXP=MX(0,0,0,0,0,-Math.PI/2); // AXP lleva el eje y a +x
-// peana: una balda de melamina blanca con el canto de aglomerado, sobre tres listones; solo en apaisado
-const PEG=new THREE.Group();SC.add(PEG);const PEB=new Body(PEG);{const W=.640,D=.244,t=.0160,ag=mat('#c0a070',.88,0,{grain:.000060,gs:.006,cloud:.5,scr:.2,id:'pea'}),me=mat('#e4e3db',.38,0,{grain:.000008,gs:.02,cloud:.16,scr:.30,wear:.12,wcol:'#c9c6ba',id:'pem'});PEB.add(rbox(W,t-.0016,D,.0006,.016),ag,MX(0,PEA-t/2-.0002,0)).add(rbox(W+.0002,.0014,D+.0002,.0004,.016),me,MX(0,PEA-.0008,0)).add(rbox(W+.0002,.0010,D+.0002,.0004,.016),me,MX(0,PEA-t+.0004,0));for(const x of[-W/2+.030,0,W/2-.030])PEB.add(rbox(.0180,PEA-t-.0002,D-.020,.0010,.016),me,MX(x,(PEA-t)/2,0));PEB.done()}
+// tarima: un bloque macizo de la misma madera que la mesa, con la veta a lo largo; en los costados, a lo ancho. Solo en apaisado
+const PEG=new THREE.Group();SC.add(PEG);const PEB=new Body(PEG);PEB.add(rbox(.640,PEA,.244,.0030,.010,3),mat(MESA.col,.58,0,{envMapIntensity:.62,id:'tar',head:CUMAD,frag:`{vec3 w=abs(normalize(vON));vec2 p=w.y>=max(w.x,w.z)?vOP.xz*vec2(1.,1.5)+vec2(.37,.61):w.z>=w.x?vOP.xy*vec2(1.,2.6)+vec2(1.13,.27):vOP.zy*vec2(1.,2.6)+vec2(2.41,.83);vec4 q=cuMad(p,dFdx(p),dFdy(p));diffuseColor.rgb*=q.rgb;roughnessFactor=clamp(roughnessFactor+q.a,.3,.85);}`}),MX(0,PEA/2,0));PEB.done();
 const BAB=new Body(BAN);bancoIN(BAB,.600);const YCO=jineteIN(BAB,XT);jineteIN(BAB,XL);BAB.done();
 const TAL=mat('#c2c6c9',.26,.92,{cloud:.28,scr:.40,id:'tal'}),TUB=mat('#2a2627',.60,.02,{grain:.000024,gs:.022,cloud:.25,scr:.22,wear:.30,wcol:'#6a6460',id:'tubt'}),BAQ=mat('#17171a',.34,.02,{grain:.000010,gs:.02,cloud:.25,scr:.22,wear:.25,wcol:'#5c5e63',id:'baq'});
 // termopila de Moll: cuerpo de metal pulido con su cono, que lleva la radiación a las soldaduras ennegrecidas del fondo; el tubo negro, largo, solo deja llegar lo que viene de frente. Detrás, en la tapa, sus dos bornes
