@@ -69,7 +69,7 @@ const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVe
 const TI3={S:{V1:[.95,.01,.92],V2:[.85,.01,.85]},T:{V1:[.95,.01,.80],V2:[.85,.01,.85]}},TIR={S:{S1:[.55,0,.42],S2:[.50,0,.42],V1:[.40,.05,.45],V2:[.40,.05,.45]},T:{S1:[.55,0,.42],S2:[.50,0,.42],V1:[.40,.05,.45],V2:[.40,.05,.45]}};
 function cable(k){const e=KK(k),V=k[0]==='V',q=V?MOV[k==='V1'?0:1].u:0,t=V?(S.part===2?sst(0,1,q):1-sst(0,1,q)):0,[f,s,g]=TIR[LK][k].map((v,i)=>t?v+(TI3[LK][k][i]-v)*t:v);(V?HV:HZ).set(k,...e,curva2(...e,f,s,g),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BAS.sit(...L.ba);OSC.sit(...L.ba);MUL.sit(...L.mu);for(const q of MOV){q.u=1;q.pon()}cable('S1');cable('S2');
- {const s=OSC.red(),t=BAS.red();HR.set('M1',...redA(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redA(t,t.p.x-.030,[[t.p.x-.012,t.p.z-.060]]))}
+ {const s=OSC.red(),t=BAS.red();HR.set('M1',...redC(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redC(t,t.p.x-.030,[[t.p.x-.012,t.p.z-.060]]))}
  const p=hacia(MUL.W,0,0,.0260);RT.mul.position.set(p.x,.0003,p.z);RT.mul.rotation.y=MUL.g.rotation.y;RT.mul.updateMatrixWorld(true);rotulos()}
 /* ================= vistas ================= */
 const VW={S:[-.06,.36],T:[-.03,.40],P:[-.03,.38]};

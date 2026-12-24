@@ -86,7 +86,7 @@ function amarilloT(so){const c=hacia(new THREE.Matrix4().copy(MTX).invert().mult
  HY.set('Y1',CAJ.sal(CAJ.cl.cu),CUR.cab(),viaM(P),{k:.006,s:.010});HTO.c.Y1=HY.c.Y1}
 function ponCur(){pon(CUR,mul(PTH.W,PTH.en(S.x)));amarillo();const y=PH.yw,z=PH.zw,x=S.x/1000-.5,f=(a,b)=>{const c=new THREE.CatmullRomCurve3([0,.33,.66,1].map(u=>hacia(PTH.W,a+(b-a)*u,y,z)));c.L=c.getLength();return c};if(AUGON||!HHI.c.i){HHI.c={i:f(-.5,x-.001),d:f(x+.001,.5)};COH.pon();COR.pon()}}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];MAZ=L.m[2];MTX=MX(L.m[0],0,L.m[1],0,MAZ);GEN.sit(...L.gen);enMon(PTH,...L.pue);enMon(CAJ,...L.caj);enMon(AUR,...L.caj);BOB.forEach((o,i)=>enMon(o,...L.bo[i],-Math.PI/2));ponCur();coloca();for(const k of['G1','G2','P1','P2'])cable(k);
- {const s=GEN.red();HR.set('M1',...redA(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
+ {const s=GEN.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
  RT.ref.position.set(L.rt[0],.0003,L.rt[1]);RT.ref.updateMatrixWorld(true);rotulos()}
 /* ================= vistas ================= */
 const VW={S:[0,.60],T:[0,.68],P:[0,.62]};

@@ -1,0 +1,7 @@
+// node cabe.js <app>… (desde af/t): ¿cabe la cabecera a cualquier ancho? Cambia el tamaño de la ventana sin volver a cargar y mide lo que sobresale
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking']});
+for(const a of process.argv.slice(2)){const p=await b.newPage({viewport:{width:1440,height:620}});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.addInitScript(()=>{window.__draw=false});await p.goto('http://localhost:8790/_'+a+'.html');await p.waitForFunction(()=>window.__app,null,{timeout:90000});const o=[];
+ for(const w of[1920,1536,1440,1366,1280,1200,1150,1093,1060,1024,1001,1000,960,900,860,822]){await p.setViewportSize({width:w,height:620});await p.waitForTimeout(140);const r=await p.evaluate(()=>{const d=document.documentElement,h=document.querySelector('header'),R=[...h.children].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());let m=1e9;for(let i=1;i<R.length;i++)if(R[i].width>0)m=Math.min(m,R[i].left-R[i-1].right);return[Math.max(d.scrollWidth-innerWidth,Math.round(R[R.length-1].right-innerWidth)),h.offsetHeight,Math.round(document.querySelector('h1').getBoundingClientRect().height)]});if(r[0]>0||r[2]>40)o.push(w+': '+r.join('/'))}
+ console.log(a,o.length?o.join('  '):'cabe a todos los anchos');await p.close()}
+await b.close()})();

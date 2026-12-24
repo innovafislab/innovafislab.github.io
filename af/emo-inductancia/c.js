@@ -14,7 +14,7 @@ const Lc=i=>FIS[i].L0*LAB.kL[i]+.35e-6,Ct=()=>CN*LAB.kC+CI,fG=()=>S.gr*GMU[S.gm]
 // oscilador que forma el solenoide i: frecuencia propia, amortiguamiento (la resistencia del hilo sube con la frecuencia; la bobina de excitación, que está al lado, también absorbe energía) y seudofrecuencia
 function osci(i){const L=Lc(i),w0=1/Math.sqrt(L*Ct()),de=66.1e-6/Math.sqrt(w0/(2*Math.PI)/1e6*1)*1,r=FIS[i].rc*(1+.55*SOL[i].w/de)*1.7,g=r/(2*L)+1/(2*1e6*Ct());return {L,w0,g,w:Math.sqrt(w0*w0-g*g)}}
 // Tensión en los condensadores, t segundos después de que el generador pase a positivo. Con la onda cuadrada, cada cambio de signo es un golpe tras el que el circuito oscila libremente alrededor del nuevo valor: base, la parte lenta; env, la envolvente de la oscilación; v, el valor
-function onda(){const o=osci(cu),f=fG(),H=.5/f,E=S.on&&cu>=0&&pl===1?FIS[cu].M*S.ga/L1:0,tau=L1/R1,W=2*Math.PI*f;
+function onda(){const o=osci(cu>=0?cu:S.c),f=fG(),H=.5/f,E=S.on&&cu>=0&&pl===1?FIS[cu].M*S.ga/L1:0,tau=L1/R1,W=2*Math.PI*f;
  if(S.gs===2){const c=Math.cos(o.w*H),s=Math.sin(o.w*H),e=Math.exp(-o.g*H),dr=1+e*c,di=e*s,d2=dr*dr+di*di,wr=-2*E,wi=2*E*o.g/o.w,zr=(wr*dr+wi*di)/d2,zi=(wi*dr-wr*di)/d2,E0=E*(1+Math.tanh(H/(2*tau)));
   return {E,H,o,v(t,q){t=((t%(2*H))+2*H)%(2*H);const n=t>=H,r=n?t-H:t,k=Math.exp(-o.g*r),b=E0*Math.exp(-r/tau),x=k*(zr*Math.cos(o.w*r)-zi*Math.sin(o.w*r)),sg=n?-1:1;if(q){q.b=sg*b;q.e=k*Math.hypot(zr,zi)}return sg*(b+x)}}}
  // senoidal y triangular: suma de armónicos, cada uno con la respuesta del circuito a su frecuencia
@@ -74,7 +74,7 @@ const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVe
 const VIA={S:{R1:()=>[[.128,-.150],[.082,-.112],[.050,-.062],[.054,-.006],[.086,.024,.018],[.117,.108,.048]],R2:()=>[[.186,-.150],[.212,-.100],[.226,-.048],[.224,.040,.002],[.211,.114,.038]],Y1:e=>curva2(...e,.50,.012,.55),Y2:e=>curva2(...e,.50,.012,.55),B1:e=>curva2(...e,.34,.006,.45),B2:e=>curva2(...e,.34,.006,.45)},T:{R1:()=>[[.180,-.152],[.142,-.110],[.114,-.066],[.116,-.020,.003],[.138,.014,.030],[.163,.112,.032]],R2:()=>[[.236,-.152],[.262,-.108],[.274,-.058],[.270,.044,-.010],[.254,.114,.024]],Y1:e=>curva2(...e,.50,.012,.55),Y2:e=>curva2(...e,.50,.012,.55),B1:e=>curva2(...e,.34,.006,.45),B2:e=>curva2(...e,.34,.006,.45)}};
 function cable(k){const e=K(k);HZ.set(k,...e,VIA[LK][k](e),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OSC],['gen',GEN],['caj',CAJ],['exc',EXC]])o.sit(...L[k]);SOL.forEach((_,i)=>pose(i,us[i]));clavijas();for(const k of['R1','R2','B1','B2'])cable(k);
- {const s=OSC.red(),t=GEN.red();HR.set('M1',...redA(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]));HR.set('M2',...redA(t,t.p.x+.020,[[t.p.x+.008,t.p.z-.090]]))}COR.pon();
+ {const s=OSC.red(),t=GEN.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]));HR.set('M2',...redC(t,t.p.x+.020,[[t.p.x+.008,t.p.z-.090]]))}COR.pon();
  {const p=TALL?hacia(EXC.W,-EXB.L/2-.1720,0,-.1120):hacia(EXC.W,-EXB.L/2-.0950,0,.0640);RT.so.position.set(p.x,.0003,p.z);RT.so.rotation.y=EXC.g.rotation.y;const q=hacia(CAJ.W,0,0,CX6.d/2+.0230);RT.caj.position.set(q.x,.0003,q.z);RT.caj.rotation.y=CAJ.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[-.04,.50],T:[.02,.62],P:[-.02,.56]};

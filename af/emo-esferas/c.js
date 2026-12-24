@@ -108,7 +108,7 @@ function apagaC(){if(!CHI.visible)return false;if(performance.now()-D.ch>90)CHI.
 /* ================= vistas ================= */
 let EXT=[];DESK.more=()=>{const L=EXT.slice();for(const [q,w] of[[RT.m1,.125],[RT.m2,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0125));return L};const VW={S:[-.06,.36],T:[.0,.56],P:[.0,.50]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L.amp);MV1.sit(...L.m1);CJA.sit(...L.cja);CAV.gira(L.gt,L.gc);if(D.mv){D.con='';D.mv=null;D.cola=''}if(D.rel){D.v=S.part;D.rel=0;SAT.selec(S.part,S.on)}coloca();for(const k of[...MOVILES,'J','R1','R2','N'])cable(k);
- {const s=SAT.red(),a=AMP.red();HR.set('M1',...redA(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redA(a,a.p.x-.030,[[a.p.x-.012,a.p.z-.060]]))}COR.pon();CON.pon();
+ {const s=SAT.red(),a=AMP.red();HR.set('M1',...redC(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redC(a,a.p.x-.030,[[a.p.x-.012,a.p.z-.060]]))}COR.pon();CON.pon();
  {const v=D.v;EXT=[];for(const q of[1-v,v]){D.v=q;coloca();for(const k of MOVILES)cable(k);if(q!==v)EXT=deskCorners(SC,[])}}
  for(const k of['m1','m2']){const [x,z,a]=L[k],p=hacia(MX(x,0,z,0,a),0,0,k==='m1'?.058:.070);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=a;RT[k].updateMatrixWorld(true)}}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};

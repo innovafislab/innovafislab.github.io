@@ -17,7 +17,7 @@ const CM={w:.1040,h:.0360,d:.1600,zb:-.0680,zf:.0660,zk:.0060,i1:-.0400,i2:-.008
  cajaRz(B,w,h,d,(x,X,Y)=>{const m=v=>v*1000,L=P=>{x.beginPath();P.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(m(p[0])),Y(-m(p[1]))));x.stroke()};x.lineWidth=4.4;x.lineJoin='miter';for(const [c,a,b] of[['ca','i1','i2'],['cb','i3','i4']]){L([[CM[a],zb],[CM[a],zt],[CM[c]-.0075,zt]]);L([[CM[b],zb],[CM[b],zt],[CM[c]+.0075,zt]]);L([[CM[c],zk],[CM[c],zf]])}
   x.lineWidth=.55;L([[CM.ca,zt+.0040],[CM.cb,zt+.0040]]);L([[CM.ca,zt+.0052],[CM.cb,zt+.0052]]);
   for(const [k,t] of[['i1','V₁'],['i2','V₂'],['i3','V₁'],['i4','V₂']])tx(x,t,X(m(CM[k])),Y(-m(zt)-13.6),6.0,'center',700);tx(x,'250 V ∼  5 A',X(0),Y(74.4),2.9,'center',600);tx(x,'VOLTÍMETRO',X(0),Y(-76.4),4.2,'center',700)},'sw');
- SWB.cl={};for(const [k,c,a] of[['i1','y',118],['i2','y',72],['i3','k',108],['i4','k',66],['ca','y',-62],['cb','k',-50]]){const m=cajaH(CM[k],k[0]==='i'?zb:zf,h);hemb(B,m,'k');SWB.cl[k]=clav(B,mul(m,MX(0,0,.0016)),c,a)}
+ SWB.cl={};for(const [k,c,a] of[['i1','y',84],['i2','y',62],['i3','k',88],['i4','k',60],['ca','y',-62],['cb','k',-50]]){const m=cajaH(CM[k],k[0]==='i'?zb:zf,h);hemb(B,m,'k');SWB.cl[k]=clav(B,mul(m,MX(0,0,.0016)),c,a)}
  B.done();
  const P=SWB.P=[];for(const k of['ca','cb']){const g=new THREE.Group();SWB.g.add(g);g.position.set(CM[k],h,zk);const C=new Cuerpo(g);pomoA(C);C.done();C.gr=g;P.push(C)}
  SWB.gira=v=>{for(const C of P)C.gr.rotation.y=-v*.62}}

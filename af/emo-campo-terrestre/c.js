@@ -66,7 +66,7 @@ const VIA={S:{P1:()=>[[-.215,.185],[-.110,.285],[-.010,.318]],P2:()=>[[.110,.300
  T:{P1:()=>[[-.150,.180],[-.140,.300],[-.085,.335]],P2:()=>[[.024,.320],[.026,.210],[.010,.095],[-.030,.020],[-.048,-.090],[.020,-.200],[.140,-.262],enB(.219,.060),enB(.205,-.012)],PU:PUV,P3:()=>[enB(-.215,.030),[-.255,.060]],S:()=>{const p=[.305,-.430];return [cae(.35,p,.050),p,[.262,.0118,-.262],[.225,.0030,-.182],[.110,-.177],[-.012,-.150],[-.012,-.020],[.012,.082]]}}};
 function cable(k){const [a,b]=K(k),v=VIA[LK][k];(k==='S'?HS:HZ).set(k,a,b,v&&v(),{})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['hel',HEL],['src',SRC],['a1',A1],['tes',TES]])o.sit(...L[k]);HI.copy(HEL.W).invert();QH.setFromRotationMatrix(HI);coloca.p=null;coloca();for(const k of['P1','P2','PU','P3'])cable(k);
- {const s=SRC.red(),t=TES.red();HR.set('R1',...redA(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.202,-.240],[.262,-.262],[.345,-.302],[.420,-.450],[.421,-.860]]):redA(t,.610,[[.455,-.180],[.590,-.250]])))}COR.pon();COD.pon();
+ {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.202,-.240],[.262,-.262],[.345,-.302],[.420,-.450],[.421,-.860]]):redA(t,.610,[[.455,-.180],[.590,-.250]])))}COR.pon();COD.pon();
  for(const [k,o,d] of[['a1',A1,.028],['tes',TES,.052]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas ================= */
 const VW={S:[-.14,.50],T:[-.02,.62],P:[-.12,.56]};

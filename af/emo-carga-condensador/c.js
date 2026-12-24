@@ -69,7 +69,7 @@ const VIA={S:{B3:()=>[[-.140,-.036],[-.128,-.012]],B1:e=>S.c?[[.190,.090],[.202,
 const vias=(k,e)=>{const v=VIA[LK][k];return v?v(e):curva2(...e,.45,.006,.45)};
 function cable(k){const e=K(k);HZ.set(k,...e,vias(k,e),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];PM_.n.h=TALL?.060:.080;for(const [k,o] of[['src',SRC],['sw',SWB],['cr',CRB],['cc',CCB],['bot',BOT],['met',MET],['cro',CRO]])o.sit(...L[k]);pon(QLC,mul(SWB.W,cajaH(...CO2.sit.c,CO2.h),Z4,haciaA(SWB.W,...L.di[0])));pon(QLI,mul(CRB.W,cn6(0,-1,-1,0),Z4,haciaA(CRB.W,...L.di[1])));for(const q of MOV)q.pon();for(const k of['R1','R2','B3'])cable(k);
- {const s=SRC.red();HR.set('M1',...redA(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
+ {const s=SRC.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
  {const p=hacia(MET.W,0,0,.0230);RT.met.position.set(p.x,.0003,p.z);RT.met.rotation.y=MET.g.rotation.y;const q=hacia(CRB.W,L.rc,0,CN6.d/2+(L.rz||.0210));RT.rc.position.set(q.x,.0003,q.z);RT.rc.rotation.y=CRB.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[.02,.52],T:[.02,.64],P:[.02,.56]};
