@@ -7,7 +7,7 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
  fitV0=()=>{const v=V0(),pm=PM(),md=pm+'|'+TALL,C=pm?(TALL?o.movil||['vfi']:o.tumb||['vfi','viz']):o.port||L;let b=null,bp=0,bk=C[0],a=null;const igual=(p,k)=>ya&&ya.md===md&&ya.p===p&&ya.k===k,solo=ya&&ya.md===md&&!E.offsetWidth; // con la ventana de medida abierta las ventanitas no están: se deja todo como estaba
   const sit=p=>{mcBox.classList.toggle('bt',p>0);mcBox.classList.toggle('bi',p===2);if(o.con)mcBox.style.width=p===2?'236px':'';const h=mcBox.offsetHeight;E.style.bottom=p===2&&!o.con?h+18+'px':'';if(o.con){FO=FO||E.querySelector(o.con);FO.style.marginBottom=FO.style.marginRight='';if(p===2){FO.style.marginBottom=h+8+'px';FO.style.marginRight=Math.max(0,mcBox.offsetWidth-FO.offsetWidth)+'px'}}};
   for(const p of pm?[0]:[0,1,2]){sit(p);for(const k of p===2?C.filter(k=>k===(o.con?'vfi':'viz')):C){if(solo&&!igual(p,k))continue;pon(k);if(!cabe())continue;const r=fitDesk(v);if(!r)continue;const q=(r.dist+r.tg.x*Math.cos(v.el)*Math.sin(v.az)+r.tg.y*Math.sin(v.el)+r.tg.z*Math.cos(v.el)*Math.cos(v.az))*(p===1?.985:1)*(k===C[0]?.985:1);r.q=q;if(igual(p,k))a=r;if(!b||q<b.q-1e-4){b=r;bp=p;bk=k}}}
-  if(a&&a!==b&&a.q<b.q*1.12){b=a;bp=ya.p;bk=ya.k}if(b)ya={md,p:bp,k:bk};
+  if(a&&a!==b&&a.q<b.q*1.12){b=a;bp=ya.p;bk=ya.k}if(b&&E.offsetWidth)ya={md,p:bp,k:bk};
   sit(+bp);pon(bk);ul=bk;return b||fitDesk(v)||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}};
  return {get k(){return ul}}}
 // una fila de botones o de ventanitas que pasa del centro reserva toda su franja, también el centro justo: por esa rendija el encuadre metía la pieza más alta y dejaba el montaje a un lado
