@@ -37,4 +37,12 @@ const AFI=(()=>{const A={k:-1,n:COARSE?10:16,t:0,f:0,on:HQ};if(!HQ){A.pega=()=>{
   // desplazamiento dentro del píxel
   const i=A.k++,e=CAM.projectionMatrix.elements;P0.copy(CAM.projectionMatrix);e[8]+=((i*.7548777+.5)%1-.5)*1.7/W;e[9]+=((i*.5698403+.5)%1-.5)*1.7/H;
   mA.uniforms.a.value=drawView(CAM,null,1,64,true);CAM.projectionMatrix.copy(P0);mA.uniforms.k.value=1/A.n;en(R,mA);return true};
+ // Una vibración con todo lo demás quieto: unas pocas imágenes afinadas, cada una con lo que vibra en otro sitio (vibra(u), de la práctica; u, de 0 a 1), que después se van alternando. Mientras se preparan, core.js sigue dibujando la escena; una vez hechas, no cuestan casi nada. viva(ahora) devuelve true cuando ya se alternan; vk<0: hay que empezar de nuevo; tv: el reloj de lo que se dibuja, parado mientras se hace cada una
+ const VN=COARSE?3:4,VI=[],mM=mk('gl_FragColor=mix(vec4(foto(texture2D(a,u).rgb,u),1.),texture2D(b,u),k);',{},FOTO);Object.assign(mM.uniforms,uFO);A.vk=-1;A.vok=false;let vi=0,vt=0,vp=0,vj=0,vf=0;
+ A.viva=now=>{if(A.vk<0){A.vk=vi=0;vt=now;return false}if(now-vt<170)return false;mide();
+  if(vi<VN){if(!VI[vi]||VI[vi].width!==W||VI[vi].height!==H){if(VI[vi])VI[vi].dispose();VI[vi]=rt(THREE.UnsignedByteType)}
+   if(!A.vk){const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.setRenderTarget(R);R3.setClearColor(0,0);R3.clear(true,false,false);R3.setRenderTarget(null);R3.setClearColor(cc,ca)}
+   vibra((vi+(A.vk*.618+.5)%1)/VN);A.tv=vt+vi*430;camSet();CAM.updateMatrixWorld();const i=A.vk++,e=CAM.projectionMatrix.elements;P0.copy(CAM.projectionMatrix);e[8]+=((i*.7548777+.5)%1-.5)*1.7/W;e[9]+=((i*.5698403+.5)%1-.5)*1.7/H;mA.uniforms.a.value=drawView(CAM,null,1,64,true);CAM.projectionMatrix.copy(P0);mA.uniforms.k.value=1/A.n;en(R,mA);A.tv=undefined;
+   if(A.vk>=A.n){mP.uniforms.a.value=mP.uniforms.b.value=R.texture;mP.uniforms.k.value=1;en(VI[vi++],mP);A.vk=0;if(vi>=VN){vf=0;mG.uniforms.a.value=drawView(CAM,null);en(B,mG)}}return false}
+  if(now-vp>=38){vp=now;let j=Math.floor(Math.random()*(VN-1));if(j>=vj)j++;vj=j;vf=Math.min(1,vf+.2);mM.uniforms.a.value=B.texture;mM.uniforms.b.value=VI[j].texture;mM.uniforms.k.value=vf;quad(mM);insDraw()}return true};
  return A})();

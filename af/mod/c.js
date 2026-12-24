@@ -26,8 +26,10 @@ function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);
  if(REP.t){REP.t-=dt;if(REP.t<=0){REP.t=.075;pulsa(REP.i)}mv=true}
  D.t+=dt;if(AUGON&&(S.on||m>4e-5)){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv||(!AUGON&&!WIN&&vib()>3e-5?'v':false)} // 'v': lo único que se mueve es la vibración
 function wSync(){const x0=D.x;VIB.position.x=x0;cables(x0);
- if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A,GAR,null,SG,D.C);EJE.position.y=WIN||window.__frz?0:vast(MO,Math.random()*2*Math.PI)*(S.on?1:0);COL.pon(0,0,0)}
+ if(AUGON&&!WIN)lenta();else{CU.env(x0,XP,0,D.A,GAR,null,SG,D.C);if(WIN||window.__frz||!S.on)EJE.position.y=0;else vibra(Math.random());COL.pon(0,0,0)}
  uMb.value=EJE.position.y;GN.pon(S.f.toFixed(1).replace('.',',')+'|'+S.dg+'|'+S.wv+'|'+S.on);GN.ampl(S.a);GN.enc(S.on);for(let i=0;i<4;i++)GN.pul(i,REP.i===i&&REP.on||D['b'+i]&&performance.now()-D['b'+i]<160)}
+// el vástago, en un punto de su recorrido: u, de 0 (abajo) a 1 (arriba)
+function vibra(u){uMb.value=EJE.position.y=MO.length?vast(MO,-MO[0].fa+Math.PI*(u-.5)):0}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
 function setA(v){v=cl(Math.round(v),0,100);if(v===S.a)return;S.a=v;reA();sig()}

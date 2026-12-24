@@ -58,4 +58,4 @@ function cables(x){for(const {q,F} of CBS){if(q.userData.x===x)continue;q.userDa
 /* ================= para medir la longitud: la regla ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,700,28,{H:6,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.rotation.x=-Math.PI/2;RGG.position.set(-.35,1.6,0);for(const q of RGL.casters)q.userData.noFit=true;
 // lo que se mueve: su sombra se calcula en cada fotograma. Los cables, que cambian poco, cuentan como fijos cuando están quietos (c.js)
-movil(VIB,KNG,GN.sg,...BTB.map(b=>b.g));
+EJB.vib=.008;movil(VIB,KNG,GN.sg,...BTB.map(b=>b.g));
