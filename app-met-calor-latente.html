@@ -1949,6 +1949,91 @@ function fuenteDC(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,y0}=FD,F=O.F=
  O.V=mandoG(O,F,...FD.V,{v1:12,rd:.0225});O.A=mandoG(O,F,...FD.A,{v1:2,rd:.0225});O.led=piloto(O,mul(F,Q(FD.led)),PIV,PIVo,.0021);O.lim=piloto(O,mul(F,Q(FD.lim)),PIR,PIRo,.0021);O.sw=teclaR(O,mul(F,sr));
  // encendida o apagada: la tecla de detrás, el piloto verde y el del límite de corriente
  O.enc=v=>{O.on=!!v;O.led(O.on);O.sw.pon(O.on);if(!O.on)O.lim(0)};O.enc(true);O.lim(0);{const z=O.zl=new THREE.Mesh(new THREE.PlaneGeometry(.0300,.0200),new THREE.MeshBasicMaterial({visible:false}));z.applyMatrix4(mul(F,MX(FD.led[0],FD.led[1]-.0040,.0010)));z.userData={pick:true,noFit:true,noFis:true};O.g.add(z)}O.cen=()=>hacia(O.W,0,.070,0);return O}
+/* ================= hielo picado ================= */
+// Cada trozo es un poliedro convexo de caras casi planas y cantos redondeados, distinto de los demás. La luz se sigue por dentro de él: entra, rebota en sus caras, atraviesa burbujas y grietas, que la devuelven blanca, y sale a los trozos de al lado o a lo que hay detrás del vaso. Entre los trozos hay esquirlas.
+// Lo que define cada trozo (caras, grietas, sitio, giro, tamaño) va en una textura de números; moverlos o fundirlos no rehace ninguna malla.
+// o: n, cuántos trozos; m, cuántas esquirlas; v, el volumen de todos juntos (m³); sem, la semilla
+function hieloPicado(o){const NP=10,NV=8,TW=16+NV,N=o.n,M=o.m,T=N+M,PO=8,CAP=1.42;
+ const azar=s=>()=>{s=(s*48271)%2147483647;return s/2147483647},rn=azar(o.sem||77123),D=new Float32Array(TW*T*4),tx=new THREE.DataTexture(D,TW,T,THREE.RGBAFormat,THREE.FloatType);tx.minFilter=tx.magFilter=THREE.NearestFilter;tx.generateMipmaps=false;
+ const pon=(j,i,a,b,c,d)=>{const k=4*(i*TW+j);D[k]=a;D[k+1]=b;D[k+2]=c;D[k+3]=d};
+ // direcciones de una esfera partida k veces
+ const esfera=k=>{const g=new THREE.IcosahedronGeometry(1,0),p=g.attributes.position,V=[],key=new Map(),id=v=>{const q=v.toArray().map(x=>x.toFixed(5)).join();if(!key.has(q)){key.set(q,V.length);V.push(v)}return key.get(q)};let F=[];for(let i=0;i<p.count;i++)F.push(id(V3(p.getX(i),p.getY(i),p.getZ(i)).normalize()));
+  for(let s=0;s<k;s++){const f=[],me=(a,b)=>id(V[a].clone().add(V[b]).normalize());for(let i=0;i<F.length;i+=3){const [a,b,c]=[F[i],F[i+1],F[i+2]],d=me(a,b),e=me(b,c),h=me(c,a);f.push(a,d,h,d,b,e,h,e,c,d,e,h)}F=f}return {V,F}};
+ const E1=esfera(1),E2=esfera(2);
+ // hasta dónde llega el trozo en la dirección d: la menor de las distancias a sus caras, con los cantos redondeados
+ const radio=(P,d,R)=>{let s=Math.pow(1/R,2*PO);for(const [n,h] of P)s+=Math.pow(Math.max(n.dot(d)/h,0),2*PO);return Math.pow(s,-1/(2*PO))};
+ const FO=[];for(let i=0;i<T;i++){const P=[],f0=rn()*6.283,e=i<N?1:1.35,S=V3(1+.55*(rn()-.5)*e,.70+.42*rn(),1+.55*(rn()-.5)*e);for(let j=0;j<NP;j++){const z=1-2*(j+.5)/NP+(rn()-.5)*.20,a=f0+j*2.39996+(rn()-.5)*.9,q=Math.sqrt(Math.max(0,1-z*z)),n=V3(q*Math.cos(a),z,q*Math.sin(a)).normalize(),h=.60+.34*rn()*rn()+(rn()<.18?-.10:.04);n.divide(S);const l=n.length();P.push([n.divideScalar(l),h/l])}
+  let v=0;for(const d of E2.V)v+=Math.pow(radio(P,d,9),3);const k=Math.pow(v/E2.V.length,-1/3);for(const q of P)q[1]*=k;P.forEach(([n,h],j)=>pon(j,i,n.x,n.y,n.z,h));
+  for(let j=0;j<2;j++){const n=V3(rn()-.5,rn()-.5,rn()-.5).normalize();pon(NP+j,i,n.x,n.y,n.z,(rn()-.5)*.9)}FO.push(P)}
+ // tamaños: muchos pequeños y pocos grandes; las esquirlas, de 1 a 2,5 mm
+ const r=[];for(let i=0;i<N;i++)r.push(.0036+.0042*Math.pow(rn(),1.4));{const v=r.reduce((s,q)=>s+4/3*Math.PI*q*q*q,0),k=Math.cbrt(o.v/v);for(let i=0;i<N;i++)r[i]*=k}for(let i=0;i<M;i++)r.push(.0011+.0016*rn()*rn());
+ const giro=()=>new THREE.Quaternion().setFromEuler(new THREE.Euler(rn()*6.283,rn()*6.283,rn()*6.283)),q=r.map(giro);
+ // lo que ocupa el trozo i ya girado: hacia los lados, hacia abajo y hacia arriba
+ const ocupa=i=>{let a=0,b=0,c=0;for(const d of E2.V){const p=d.clone().multiplyScalar(radio(FO[i],d,CAP)*r[i]).applyQuaternion(q[i]);a=Math.max(a,Math.hypot(p.x,p.z));b=Math.max(b,-p.y);c=Math.max(c,p.y)}return [a,b,c]};
+ const semi=r.map(()=>rn());
+ const U={tPz:{value:tx},tN:{value:NOISE},uE0:{value:V3(...(BAKE.E0||[.9,.95,1]))},uMo:{value:[new THREE.Vector4(0,0,.03,.06),new THREE.Vector4(0,0,.03,.06)]},uMy:{value:new THREE.Vector2()},uFl:{value:new THREE.Vector4(0,.6,0,0)},uAg:{value:-9}}; // uMo: los dos montones, x y z de su eje, radio y altura de arriba; uMy, la de abajo; uFl: hacia dónde mira la abertura del fieltro del segundo, su semiancho, si lo hay y lo abierta que está la tapa; uAg: altura del agua
+ const COM=`uniform sampler2D tPz;const int NP=${NP};
+vec4 pz(float j,float i){return texture2D(tPz,(vec2(j,i)+.5)/vec2(${TW}.,${T}.));}
+vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+`;
+ const VS=COM+`attribute vec3 aD;attribute float aI;uniform vec4 uMo[2];varying vec3 vL,vW;varying vec4 vA;varying vec2 vB;
+void main(){float i=aI;vec4 C=pz(12.,i),Q=pz(13.,i),O=pz(14.,i),X=pz(15.,i);if(C.w<1e-5){vL=vW=vec3(0.);vA=vec4(0.);vB=vec2(0.);gl_Position=vec4(9.,9.,9.,1.);return;}
+ float R=mix(${CAP.toFixed(2)},.98,X.x),s=pow(1./R,16.);for(int j=0;j<NP;j++){vec4 p=pz(float(j),i);float t=max(dot(p.xyz,aD)/p.w,0.);t*=t;t*=t;t*=t;s+=t*t;}
+ vL=aD*pow(s,-.0625);vec3 w=C.xyz+rot(Q,vL)*C.w;
+ // lo que toca la pared del vaso se aplasta contra ella
+ vec4 m=O.z>.5?uMo[1]:uMo[0];vec2 e=w.xz-m.xy;float l=length(e),g=m.z-.00025;float k=O.w>.5?smoothstep(g-.0011,g-.0001,l):0.;if(O.w>.5&&l>g)w.xz=m.xy+e*g/l;
+ // tapado por los de al lado
+ float a=1.;for(int j=0;j<${NV};j++){vec4 n=pz(16.+float(j),i);if(n.w<1e-5)continue;float d=distance(n.xyz,w)/n.w,f=clamp((1.55-d)/.75,0.,1.);a*=1.-.40*f*f*(n.y>w.y?1.15:.65);}
+ vA=vec4(i,a*mix(O.x,O.y,clamp((w.y-C.y)/C.w*.5+.5,0.,1.)),O.z,O.w);vB=vec2(k,C.w);vW=w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
+ const FS=WETG+COM+`varying vec3 vL,vW;varying vec4 vA;varying vec2 vB;uniform sampler2D tN;uniform vec3 uE0;uniform vec4 uMo[2],uFl;uniform vec2 uMy;uniform float uAg;
+vec4 P[NP];float RC=1.;
+// F(x): 1 en la superficie del trozo. Devuelve la normal y deja F en f
+vec3 nor(vec3 x,out float f){float a=dot(x,x)/(RC*RC),b=a*a,c=b*b;f=c*c;vec3 g=x*(c*b*a/(RC*RC));for(int j=0;j<NP;j++){float t=max(dot(P[j].xyz,x)/P[j].w,0.),t2=t*t,t4=t2*t2,t8=t4*t4;f+=t8*t8;g+=P[j].xyz*(t8*t4*t2*t/P[j].w);}f=pow(f,.0625);return normalize(g);}
+// lo que recorre por dentro desde x en la dirección d
+float sal(vec3 x,vec3 d){float t=1e3;for(int j=0;j<NP;j++){float a=dot(P[j].xyz,d);if(a>1e-4)t=min(t,(P[j].w-dot(P[j].xyz,x))/a);}float b=dot(x,d),c=dot(x,x)-RC*RC;return max(min(t,-b+sqrt(max(b*b-c,0.))),0.);}
+vec3 irot(vec4 q,vec3 v){return rot(vec4(-q.xyz,q.w),v);}
+bool cal(){return vA.z>.5&&uFl.z>.5;}
+// la luz que llega dentro del montón, devuelta por el hielo: en el vaso, por todas partes; en el calorímetro, por la abertura del fieltro
+vec3 blanco(vec3 p){vec4 m=vA.z>.5?uMo[1]:uMo[0];float y0=vA.z>.5?uMy.y:uMy.x,h=clamp((p.y-y0)/max(m.w-y0,.004),0.,1.);vec3 c=uE0*vec3(.232,.246,.256);
+ if(cal()){vec2 s=vec2(sin(uFl.x),cos(uFl.x));float f=m.z-dot(p.xz-m.xy,s);return c*(.10+.80*exp(-max(f,0.)/.026))*(.80+.20*h);}
+ return c*(.40+.34*h);}
+// lo que hay fuera del montón
+vec3 fuera(vec3 p,vec3 d,float l){if(cal()){vec4 m=uMo[1];vec2 q=p.xz-m.xy;float a=dot(d.xz,d.xz)+1e-6,b=dot(q,d.xz),R=m.z+.003,t=(-b+sqrt(max(b*b-a*(dot(q,q)-R*R),0.)))/a;vec3 h=p+d*t;float an=atan(h.x-m.x,h.z-m.y)-uFl.x;an=abs(mod(an+3.14159,6.28318)-3.14159);
+  float bo=smoothstep(.104,.112,h.y),w=max(max(.70*smoothstep(uFl.y+.05,uFl.y-.05,an)*(1.-bo),bo*uFl.w),step(.114,p.y));vec3 f=uE0*vec3(.011,.016,.012)*(.4+.6*smoothstep(3.1,.6,an));return w<.004?f:mix(f,salaE(h,d,l),w);}
+ return salaE(p,d,l);}
+// lo que se ve al salir de un trozo: otros trozos, cada vez más blancos cuanto más montón queda por cruzar, y, si queda poco, lo de fuera
+vec3 sigue(vec3 p,vec3 d,float l,float ru){if(vA.w<.5)return fuera(p,d,l);vec4 m=vA.z>.5?uMo[1]:uMo[0];float y0=vA.z>.5?uMy.y:uMy.x;vec2 q=p.xz-m.xy;float a=dot(d.xz,d.xz)+1e-6,b=dot(q,d.xz),t=(-b+sqrt(max(b*b-a*(dot(q,q)-m.z*m.z),0.)))/a;if(d.y>1e-4)t=min(t,max(m.w-p.y,0.)/d.y);else if(d.y<-1e-4)t=min(t,max(p.y-y0,0.)/-d.y);
+ float k=1.-exp(-max(t-.0012,0.)*95.);vec3 u=p*41.+d*.7;vec4 n1=texture2D(tN,u.xy+u.z*.73),n2=texture2D(tN,u.zy*.61+u.x*.37);vec3 d2=normalize(d+(vec3(n1.g,n2.g,n1.r)-.5)*vec3(1.5,1.3,1.5)*k);
+ vec3 s=blanco(p+d*min(t,.006))*(.16+1.45*smoothstep(.26,.76,n1.g*.55+n2.g*.45)+.35*smoothstep(.62,.80,n2.r));return mix(fuera(p+d*t,d2,l+k*1.3),s,k*.80);}
+float grie(vec4 k,vec3 p,vec3 d,float t,float i){float a=dot(k.xyz,d);if(abs(a)<1e-3)return 0.;float s=(k.w-dot(k.xyz,p))/a;if(s<.02||s>t)return 0.;vec3 x=p+d*s;vec4 n=texture2D(tN,x.xy*.31+x.z*.23+i*.171),b=texture2D(tN,x.zy*1.3+i*.37);return smoothstep(.46,.66,n.g)*(.45+.75*b.r)*smoothstep(1.05,.75,length(x));}
+void main(){float i=floor(vA.x+.5);for(int j=0;j<NP;j++)P[j]=pz(float(j),i);vec4 K1=pz(10.,i),K2=pz(11.,i),C=pz(12.,i),Q=pz(13.,i),X=pz(15.,i);RC=mix(${CAP.toFixed(2)},.98,X.x);float r=C.w,f;
+ vec3 V=uOr>.5?-uVd:normalize(uCm-vW),x=vL,n=nor(x,f);x/=f;n=nor(x,f);float sub=smoothstep(-.0003,.0003,uAg-vW.y)*step(.5,vA.z);
+ // la superficie mojada ondula un poco
+ vec4 a=texture2D(tN,x.xy*.36*vB.y/.006+x.z*.21+i*.137),b=texture2D(tN,x.zy*1.05*vB.y/.006+x.x*.4+i*.291);n=normalize(n+(vec3(a.g,b.g,a.r)-.5)*.20+(vec3(b.r,a.r,b.g)-.5)*.10);
+ vec3 N=rot(Q,n);if(vB.x>0.){vec4 m=vA.z>.5?uMo[1]:uMo[0];N=normalize(mix(N,normalize(vec3(vW.x-m.x,0.,vW.z-m.y)),vB.x*.9));}
+ float c=clamp(dot(N,V),0.,1.);if(dot(N,V)<.02)N=normalize(N+V*(.02-dot(N,V)));
+ float F=fres(c,.019)*(1.-.93*sub)*(1.-.80*vB.x),nI=mix(1.31,1.012,sub);
+ vec3 d=irot(Q,refract(-V,N,1./nI)),p=x*.999,ac=vec3(0.),Tr=vec3(1.);
+ for(int s=0;s<4;s++){float t=sal(p,d);vec3 m=p+d*t*.5;
+  // burbujas y zonas lechosas, más hacia el centro
+  float nu=texture2D(tN,m.xy*.23+m.z*.19+i*.217).g*.6+texture2D(tN,m.zy*.52+m.x*.31+i*.113).g*.4,bu=texture2D(tN,m.xy*3.1+m.zz*1.7+i*.31).r,ce=exp(-dot(m,m)*1.5),q=X.z*smoothstep(.40,.72,nu)*(.30+.90*ce)*(.70+.6*bu);
+  float ta=1.-exp(-t*r*q*430.);if(s==0){float g=max(grie(K1,p,d,t,i),grie(K2,p,d,t,i+3.7));ta=1.-(1.-ta)*(1.-.62*g);}
+  vec3 pw=C.xyz+rot(Q,m)*r;ac+=Tr*ta*blanco(pw)*1.22;Tr*=(1.-ta)*exp(-t*r*vec3(5.2,1.6,.7));p+=d*t;
+  float e;vec3 o=nor(p,e);float cc=dot(d,o),k=1.-nI*nI*(1.-cc*cc);if(k<0.&&s<3){d=reflect(d,o);p*=.998;continue;}
+  Tr*=1.-fres(clamp(cc,0.,1.),.019)*(1.-sub);if(k>0.)d=normalize(nI*d+(sqrt(k)-nI*cc)*o);break;}
+ vec3 pw=C.xyz+rot(Q,p)*r,dw=rot(Q,d),L=ac+Tr*sigue(pw,dw,.5,0.);L*=mix(1.,vA.y,.92);
+ // reflejo de la sala en la cara mojada
+ vec3 R=reflect(-V,N);float oc=mix(.35,1.,vA.y);vec3 es=vA.w>.5&&cal()?fuera(vW,R,.2):salaE(vW,R,.2);
+ vec3 h=L*(1.-F)+sua(es)*F*2.5*oc;if(!(dot(h,h)<1e6))h=blanco(vW);gl_FragColor=vec4(enc(tm(h)),1.);}`;
+ const mat=wetMat({transparent:false,depthWrite:true,side:THREE.FrontSide,uniforms:U,vertexShader:VS,fragmentShader:FS});
+ const mesh=(E,a,b)=>{const g=new THREE.InstancedBufferGeometry(),n=b-a,v=new Float32Array(E.V.length*3),I=new Float32Array(n);E.V.forEach((d,i)=>v.set([d.x,d.y,d.z],3*i));for(let i=0;i<n;i++)I[i]=a+i;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(E.V.length*3),3));g.setAttribute('aD',new THREE.BufferAttribute(v,3));g.setAttribute('aI',new THREE.InstancedBufferAttribute(I,1));g.setIndex(E.F);g.instanceCount=n;
+  const q=new THREE.Mesh(g,mat);q.frustumCulled=false;q.raycast=()=>{};q.userData.noFis=q.userData.noFit=true;SC.add(q);return q};
+ const ms=[mesh(E2,0,N),mesh(E1,N,T)];
+ // pone el trozo i: sitio, tamaño (0…1), giro, lo tapado que está abajo y arriba, en qué montón (0 o 1) y si está posado en él
+ const pone=(i,p,z,g,a0,a1,mo,pil)=>{if(!p||z<.02){pon(12,i,0,-9,0,0);return}const e=g||q[i];pon(12,i,p.x,p.y,p.z,r[i]*z);pon(13,i,e.x,e.y,e.z,e.w);pon(14,i,a0,a1,mo,pil?1:0);pon(15,i,1-z,semi[i],i<N?.25+1.15*semi[i]*semi[i]:.9,0)};
+ // con todos puestos, busca los que tapan a cada uno
+ const acaba=pil=>{for(let i=0;i<T;i++){const k=4*(i*TW+12),R=D[k+3],L=[];if(pil&&R>0)for(let j=0;j<N;j++){if(j===i)continue;const h=4*(j*TW+12),S=D[h+3];if(!S)continue;const d=Math.hypot(D[h]-D[k],D[h+1]-D[k+1],D[h+2]-D[k+2])-R-S*1.55;if(d<0)L.push([d,h])}L.sort((a,b)=>a[0]-b[0]);for(let j=0;j<NV;j++){const s=L[j];s?pon(16+j,i,D[s[1]],D[s[1]+1],D[s[1]+2],D[s[1]+3]):pon(16+j,i,0,0,0,0)}}tx.needsUpdate=true};
+ return {n:N,m:M,r,q,semi,ocupa,radio:(i,d)=>radio(FO[i],d,CAP)*r[i],rn,U,ms,pone,acaba}}
 /* ================= calor latente y calor específico: materiales ================= */
 const CS={
  fie:mat('#2d3a30',.97,0,{dust:0,id:'fie',frag:'{vec4 a=tz(96.,.13),b=tz(210.,.41),e=tz(17.,.6);float q=.42*a.r+.42*b.g+.16*e.b;diffuseColor.rgb*=.22+1.56*q;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.060,.078,.060),smoothstep(.62,.90,b.b)*.40);diffuseColor.rgb*=1.-.42*smoothstep(.62,.90,a.g);normal=incl(normal,grd(190.,.2).yz*.00045+grd(84.,.3).yz*.00065);float c=1.-abs(dot(normalize(vViewPosition),normal));diffuseColor.rgb+=vec3(.026,.032,.026)*c*c;}'}), // fieltro verde oscuro
@@ -1963,7 +2048,7 @@ const CS={
 
 /* ================= el calorímetro ================= */
 // Dos vasos de vidrio, uno dentro de otro, con fieltro entre ellos: el de fuera, de 600 mL; el de dentro, de 400 mL. El fieltro no cierra la vuelta: por delante, a través de los dos vidrios, se ve el hielo. Origen: el centro de su base, en la mesa
-const KR=.0371,KRO=.0393,KY=.0066,KF=KY+.0024,KH=.1080,YTP=.1150,GK=new THREE.Group();SC.add(GK); // KR y KRO, radios del vaso de vidrio; KF, su fondo por dentro; YTP, lo que apoya en su borde
+const CRI_=.0322,KR=.0371,KRO=.0393,KY=.0066,KF=KY+.0024,KH=.1080,YTP=.1150,GK=new THREE.Group();SC.add(GK); // KR y KRO, radios del vaso de vidrio; KF, su fondo por dentro; YTP, lo que apoya en su borde
 const SPK=.26,KR2=.0462,KO2=.0486,KH2=.1085; // hacia dónde miran los picos; radios y alto del vaso de fuera
 const VF=vasoV(GK,{ri:KR2,ro:KO2,h:KH2,sp:SPK,n:-2,nf:9});{const B=new Body(GK),R=KO2+.00015;
  esmalte(B,R,.0250,.0860,12,(x,w,h)=>{x.fillStyle='rgba(238,241,239,.93)';for(const [t,v] of[['500',5],['400',4],['300',3],['200',2],['100',1]]){const y=h-v*15.0;x.fillRect(2.5,y-.3,11,.6);x.fillRect(2.5,y+7.2,6.5,.5);TXT(x,t,15,y+1.9,5.2,'left',600)}TXT(x,'mL',15,8.4,4.8,'left',600)},'kv',MX(0,.0480,0,0,SPK-1.02),12);
@@ -2006,36 +2091,28 @@ const GA=new THREE.Group();GL.add(GA);GA.position.set(AGX,YL1,AGZ);{const c=new 
  const z=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.0800,10,1).translate(.004,.040,.002),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'agi',pick:true,noFit:true,noFis:true};GA.add(z)}
 
 /* ================= el hielo picado ================= */
-// Trozos irregulares: cada uno tiene su sitio en el vaso de la balanza (A) y en el calorímetro (B), y su tamaño según lo que le queda por fundir. Se dibujan como un solo cuerpo cuya forma se rehace
-const NH=92,HIE={n:NH,r:[],q:[],A:[],B:[],f:[]};
-const HGE=(()=>{ // la forma: un icosaedro partido y deformado, distinto en cada trozo, con las caras casi planas
- const ic=new THREE.IcosahedronGeometry(1,1),p=ic.attributes.position,key=new Map(),V=[],F=[];for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(3)).join();if(!key.has(k)){key.set(k,V.length);V.push(V3(p.getX(i),p.getY(i),p.getZ(i)).normalize())}F.push(key.get(k))}
- const rn=(s=>()=>{s=(s*48271)%2147483647;return s/2147483647})(77123),nv=V.length,S=[];for(let i=0;i<NH;i++){const pl=[];for(let j=0;j<7;j++)pl.push([V3(rn()-.5,rn()-.5,rn()-.5).normalize(),.62+.34*rn()]);const sx=.82+.4*rn(),sy=.74+.3*rn(),o=[];for(const v of V){let d=1.12;for(const [n,h] of pl){const c=v.dot(n);if(c>.05)d=Math.min(d,h/c)}o.push(V3(v.x*d*sx,v.y*d*sy,v.z*d))}S.push(o)}
- return {nv,F,S}})();
-{const rn=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(20261223);
- for(let i=0;i<NH;i++){HIE.r.push(.0046+.0036*Math.pow(rn(),.8));HIE.q.push(new THREE.Quaternion().setFromEuler(new THREE.Euler(rn()*6.28,rn()*6.28,rn()*6.28)));HIE.f.push(.55+.45*rn())}
- // volumen: 100 g de hielo ocupan 109 cm³ de sólido
- const V=HIE.r.reduce((s,r)=>s+4/3*Math.PI*r*r*r,0),k=Math.cbrt(109e-6*.80/V);HIE.r=HIE.r.map(r=>r*k);
+// Cada trozo tiene su sitio en el vaso de la balanza (A) y en el calorímetro (B), y su tamaño según lo que le queda por fundir; las esquirlas van pegadas a un trozo. Cómo son y cómo se ven está en tfe_hielo.js. 100 g de hielo ocupan 109 cm³ de sólido
+const NH=132,NF=120,HLO=hieloPicado({n:NH,m:NF,v:109e-6,sem:77123}),HIE={n:NH,r:HLO.r.slice(0,NH),q:HLO.q,A:[],B:[],f:[],e:[]};
+{const rn=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(20261223),rm=Math.min(...HIE.r),rM=Math.max(...HIE.r);
+ for(let i=0;i<NH;i++)HIE.f.push(.55+.45*cl(.72*(HIE.r[i]-rm)/(rM-rm)+.40*rn(),0,1));
  // lo que ocupa de verdad cada trozo, ya girado: hacia los lados, hacia abajo y hacia arriba
- const X=HIE.r.map((r,i)=>{let a=0,b=0,c=0;for(const v of HGE.S[i]){const p=v.clone().applyQuaternion(HIE.q[i]).multiplyScalar(r*1.10*1.03);a=Math.max(a,Math.hypot(p.x,p.z));b=Math.max(b,-p.y);c=Math.max(c,p.y)}return [a,b,c]});HIE.X=X;
+ const X=HIE.r.map((r,i)=>HLO.ocupa(i));HIE.X=X;
  // se dejan caer uno a uno: cada trozo se queda en el sitio más bajo de los que prueba. R(y): radio libre a esa altura; obs: lo que cuelga dentro, [x, z, radio, altura a la que empieza]
- const pila=(R,y0,ord,obs)=>{const L=[];for(const i of ord){const r=HIE.r[i]*.86,[ea,eb,ec]=X[i];let b=null;for(let t=0;t<160;t++){const a=rn()*6.2832,h=Math.sqrt(rn())*(R(y0)-ea),x=h*Math.cos(a),z=h*Math.sin(a);let y=y0+eb;for(const p of L){const d2=(p[0]-x)**2+(p[2]-z)**2,s=(p[3]+r)*.93;if(d2<s*s)y=Math.max(y,p[1]+Math.sqrt(s*s-d2))}
+ const pila=(R,y0,ord,obs)=>{const L=[];for(const i of ord){const r=HIE.r[i]*.97,[ea,eb,ec]=X[i];let b=null;for(let t=0;t<160;t++){const a=rn()*6.2832,h=Math.sqrt(rn())*(R(y0)-ea+.0011),x=h*Math.cos(a),z=h*Math.sin(a);let y=y0+eb;for(const p of L){const d2=(p[0]-x)**2+(p[2]-z)**2,s=(p[3]+r)*.93;if(d2<s*s)y=Math.max(y,p[1]+Math.sqrt(s*s-d2))}
    if(obs.some(o=>y+ec>o[3]&&Math.hypot(x-o[0],z-o[1])<o[2]+ea*.92))continue;if(!b||y<b[1])b=[x,y,z,r]}L.push(b||[0,-1,0,r]);L[i+'_']=L[L.length-1]}return HIE.r.map((_,i)=>L[i+'_']).map(p=>V3(p[0],p[1],p[2]))};
- const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=pila(y=>.0313,.0032,o1,[]);HIE.B=pila(y=>KR-.0012,KF+.0006,o2,[...[-1,0,1].map(k=>[BKX+k*.0065*Math.cos(BKA),BKZ-k*.0065*Math.sin(BKA),.0046,YHI-.0050]),...[-1,1].map(k=>[BKX+k*HEX*Math.cos(BKA),BKZ-k*HEX*Math.sin(BKA),.0032,YHI+.0046]),[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]])}
-const HIM=(()=>{const n=NH*HGE.F.length,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(n),1));g.setAttribute('aL',new THREE.BufferAttribute(new Float32Array(n*3),3));
- // hielo: por cada cara se ve la sala doblada por la refracción y, dentro, zonas blancas de burbujas; la superficie mojada refleja la ventana
- const m=wetMat({transparent:false,depthWrite:true,side:THREE.FrontSide,uniforms:{tN:{value:NOISE},uMo:{value:1},uE0:{value:V3(...(BAKE.E0||[.9,.95,1]))}},vertexShader:'attribute float aO;attribute vec3 aL;varying vec3 vW,vN,vL;varying float vO;void main(){vL=aL;vO=aO;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:WETG+`varying vec3 vW,vN,vL;varying float vO;uniform sampler2D tN;uniform float uMo;uniform vec3 uE0;void main(){vec3 V=uOr>.5?-uVd:normalize(uCm-vW),N=normalize(vN);vec4 a=texture2D(tN,vL.xy*23.+vL.z*11.),b=texture2D(tN,vL.zy*7.+vL.x*5.);N=normalize(N+(vec3(a.r,a.g,b.r)-.5)*.17);float c=clamp(dot(N,V),0.,1.),F=fres(c,.022);
-  vec3 g=refract(-V,N,.763),h=normalize(g-N*.30+(vec3(b.g,a.b,a.r)-.5)*.30),R=reflect(-V,N);
-  // s: lo que devuelve su interior, lleno de burbujas y grietas; t: la sala, a través de lo que está limpio
-  vec3 s=uE0*(.215+.085*N.y-.050*N.x+.020*N.z)*vec3(.845,.885,.905),t=salaE(vW,h,2.4)*vec3(.94,.99,1.);
-  float w=clamp(.22+.78*smoothstep(.34,.68,b.r*.7+a.b*.3)+.30*(1.-c),0.,1.);t=mix(t,s,.30);vec3 q=mix(t*.96,s,w)*(.90+.20*a.g);q=q*(1.-F)*vO+sua(salaE(vW,R,1.4))*F*3.2*uMo*mix(.40,1.,vO);gl_FragColor=vec4(enc(tm(q)),1.);}`});
- const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.userData.noFis=true;q.userData.noFit=true;SC.add(q);return q})();
-// P(i): sitio del trozo i; z(i): su tamaño (0…1); ao(i, y): lo tapado que está; G(i): giro; pil: están amontonados, y cada uno tapa a los que tiene al lado
-const HV=V3(),HQ_=new THREE.Quaternion();function hieloG(P,z,ao,G,pil){const g=HIM.geometry,CC=[],A=g.attributes.position.array,B=g.attributes.normal.array,O=g.attributes.aO.array,L=g.attributes.aL.array,{F,S,nv}=HGE,W=new Array(nv);let k=0;if(pil)for(let i=0;i<NH;i++){const c=z(i),p=P(i);CC.push(c<.02||!p?null:[p.x,p.y,p.z,HIE.r[i]*c])}const OV=new Float32Array(nv);for(let i=0;i<NH;i++){const c=z(i),r=HIE.r[i]*c*1.10,p=P(i),q=HIE.q[i];if(c<.02||!p){for(let j=0;j<F.length;j++){A[3*k]=A[3*k+2]=0;A[3*k+1]=-9;k++}continue}HQ_.copy(q);const e=G&&G(i);if(e)HQ_.premultiply(e);for(let j=0;j<nv;j++)W[j]=HV.copy(S[i][j]).multiplyScalar(r).applyQuaternion(HQ_).add(p).clone();
-  OV.fill(1);if(pil){const N=[];for(let j=0;j<NH;j++)if(j!==i&&CC[j]&&Math.hypot(CC[j][0]-p.x,CC[j][1]-p.y,CC[j][2]-p.z)<r+CC[j][3]*1.7)N.push(CC[j]);for(let j=0;j<nv;j++){const v=W[j];let o=1;for(const n of N){const d=Math.hypot(n[0]-v.x,n[1]-v.y,n[2]-v.z)/n[3],e=cl((1.62-d)/.80,0,1);o*=1-.38*e*e*(n[1]>v.y?1.15:.70)}OV[j]=o}}
-  for(let j=0;j<F.length;j+=3){const a=W[F[j]],b=W[F[j+1]],d=W[F[j+2]],ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,vx=d.x-a.x,vy=d.y-a.y,vz=d.z-a.z;let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;[a,b,d].forEach((v,t)=>{const ex=(v.x-p.x)/r,ey=(v.y-p.y)/r,ez=(v.z-p.z)/r;let mx=nx*.62+ex*.38,my=ny*.62+ey*.38,mz=nz*.62+ez*.38;const m=Math.hypot(mx,my,mz)||1;A[3*k]=v.x;A[3*k+1]=v.y;A[3*k+2]=v.z;B[3*k]=mx/m;B[3*k+1]=my/m;B[3*k+2]=mz/m;O[k]=ao(i,v.y)*OV[F[j+t]]*(.78+.22*(my/m*.5+.5));const s=S[i][F[j+t]];L[3*k]=s.x*HIE.r[i]+i*.013;L[3*k+1]=s.y*HIE.r[i];L[3*k+2]=s.z*HIE.r[i]-i*.007;k++})}}
- for(const n of['position','normal','aO','aL'])g.attributes[n].needsUpdate=true}
+ // después se asientan: cada uno baja lo que le dejan los demás, la pared, el fondo y lo que cuelga
+ const asienta=(P,R,y0,obs)=>{const n=P.length,r=HIE.r;for(let k=0;k<420;k++){const g=k<330?.00042:.00008;for(let i=0;i<n;i++)P[i].y-=g;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,m=(r[i]+r[j])*.95,d2=dx*dx+dy*dy+dz*dz;if(d2>=m*m||d2<1e-12)continue;const d=Math.sqrt(d2),wi=r[j]**3/(r[i]**3+r[j]**3),q=(m-d)/d*.6;a.x-=dx*q*wi;a.y-=dy*q*wi;a.z-=dz*q*wi;b.x+=dx*q*(1-wi);b.y+=dy*q*(1-wi);b.z+=dz*q*(1-wi)}
+  for(let i=0;i<n;i++){const p=P[i],[ea,eb,ec]=X[i];if(p.y+ec>0)for(const o of obs){if(p.y+ec<=o[3])continue;const x=p.x-o[0],z=p.z-o[1],d=Math.hypot(x,z)||1e-6,m=o[2]+ea*.90;if(d<m){p.x=o[0]+x/d*m;p.z=o[1]+z/d*m}}const l=Math.hypot(p.x,p.z),L=R-ea+.0011;if(l>L){p.x*=L/l;p.z*=L/l}if(p.y<y0+eb)p.y=y0+eb}}return P};
+ const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=asienta(pila(y=>CRI_,.0032,o1,[]),CRI_,.0032,[]);const CUE=[...[-1,0,1].map(k=>[BKX+k*.0065*Math.cos(BKA),BKZ-k*.0065*Math.sin(BKA),.0046,YHI-.0050]),...[-1,1].map(k=>[BKX+k*HEX*Math.cos(BKA),BKZ-k*HEX*Math.sin(BKA),.0032,YHI+.0046]),[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]];HIE.B=asienta(pila(y=>KR,KF+.0006,o2,CUE),KR,KF+.0006,CUE);
+ // esquirlas: cada una, en el hueco más ancho de los que prueba junto a su trozo, en un vaso y en el otro
+ const hueco=(P,j,rf,R,y0)=>{const c=P[j];let b=null;for(let t=0;t<30;t++){const d=V3(rn()-.5,rn()-.4,rn()-.5).normalize(),q=c.clone().addScaledVector(d.clone(),HLO.radio(j,d.clone().applyQuaternion(HLO.q[j].clone().invert()))+rf*.35);if(Math.hypot(q.x,q.z)>R-rf*.8||q.y<y0+rf*.8)continue;let m=1;for(let k=0;k<NH;k++)if(k!==j)m=Math.min(m,q.distanceTo(P[k])/HIE.r[k]);if(!b||m>b.m)b={m,o:q.sub(c)}}return b?b.o:V3(0,HIE.r[j],0)};
+ for(let i=0;i<NF;i++){const j=Math.floor(rn()*NH),rf=HLO.r[NH+i];HIE.e.push({j,a:hueco(HIE.A,j,rf,CRI_,.0032),b:hueco(HIE.B,j,rf,KR,KF)})}}
+// P(i): sitio del trozo i; z(i): su tamaño (0…1); ao(i, y): lo tapado que está; G(i): giro; pil(i): 1, posado en su montón; .75, en un vaso que se mueve; 0, por el aire; lug(i): de 0, en el vaso, a 1, en el calorímetro; tf: avance de la fusión
+const HQ_=new THREE.Quaternion(),HO_=V3();function hieloG(P,z,ao,G,pil,lug,tf=0){const g=G||(()=>null),zf=Math.cbrt(Math.max(0,1-tf/.30));for(let i=0;i<NH;i++){const c=z(i),p=P(i),r=HIE.r[i]*c,e=g(i);if(c<.02||!p){HLO.pone(i,null);continue}HQ_.copy(HIE.q[i]);if(e)HQ_.premultiply(e);HLO.pone(i,p,c,HQ_,ao(i,p.y-r),ao(i,p.y+r),lug(i)>.5?1:0,pil(i))}
+ for(let k=0;k<NF;k++){const e=HIE.e[k],p=P(e.j),c=z(e.j),u=lug(e.j),q=g(e.j);if(c<.02||!p||zf<.05){HLO.pone(NH+k,null);continue}HO_.copy(e.a).lerp(e.b,u).multiplyScalar(Math.max(.3,c));HQ_.copy(HLO.q[NH+k]);if(q){HO_.applyQuaternion(q);HQ_.premultiply(q)}HO_.add(p);HLO.pone(NH+k,HO_,zf,HQ_,ao(e.j,HO_.y),ao(e.j,HO_.y),u>.5?1:0,pil(e.j))}
+ HLO.acaba(true)}
+// los dos montones: el del vaso, donde esté, y el del calorímetro, con la abertura del fieltro; ya, altura del agua; ab, lo abierta que está la tapa
+function hieloM(hA,hB,ya,ab,c){const u=HLO.U,a=c||GC.position,b=GK.position;u.uMo.value[0].set(a.x,a.z,CRI_,a.y+hA);u.uMy.value.set(a.y+.0030,KF);u.uMo.value[1].set(b.x,b.z,KR,KF+hB);u.uFl.value.set(SPK+.02+GK.rotation.y,.58,AUGON?0:1,ab);u.uAg.value=ya>.0006?KF+ya:-9}
 
 /* ================= la balanza y el vaso del hielo ================= */
 // Balanza de bolsillo, 127 × 106 × 19 mm, con el plato de acero. Origen: el centro, en la mesa; +z, hacia las teclas. Lo que enseña: «cifras|unidad»; vacío, apagada
@@ -2049,7 +2126,7 @@ const GB=new THREE.Group(),BLT=[];SC.add(GB);const BLZ=new Body(GB),YPL=.0206,ZP
  BLZ.done()}
 const BAP=dispMesh(GB,.0318,.01136,dispMat(BAD.t),MX(0,.01735,.0527,-Math.PI/2));BAP.userData.noFit=true;
 // vaso de vidrio de 250 mL con el hielo; origen: el centro de su base
-const GC=new THREE.Group();SC.add(GC);const MVA=94.3,CRI=.0322,CRO_=.0343,CHV=.0900,CSP=-1.9,CUB=vasoV(GC,{ri:CRI,ro:CRO_,h:CHV,sp:CSP,n:1,es:{p:[25,50,50],l:[4,7.5,7.5],n:50,n0:.5,m:200,H:4.4,x0:3,xr:-5.7,g:.26,ink:'.94,.96,.96',op:.92}}),CUZ=zonaV(GC,'cub',CRO_+.002,0,CHV+.002); // MVA: lo que pesa vacío (g)
+const GC=new THREE.Group();SC.add(GC);const MVA=94.3,CRI=CRI_,CRO_=.0343,CHV=.0900,CSP=-1.9,CUB=vasoV(GC,{ri:CRI,ro:CRO_,h:CHV,sp:CSP,n:1,es:{p:[25,50,50],l:[4,7.5,7.5],n:50,n0:.5,m:200,H:4.4,x0:3,xr:-5.7,g:.26,ink:'.94,.96,.96',op:.92}}),CUZ=zonaV(GC,'cub',CRO_+.002,0,CHV+.002); // MVA: lo que pesa vacío (g)
 // el hielo se dibuja aparte y no da sombra: la da esta pieza, que no se ve
 const HSO=new Body(GC);HSO.add(lathe([[0,.0060],[.0240,.0060],[.0262,.0120],[.0262,.0380],[.0190,.0500],[0,.0520]],.0020,24),M.wht);HSO.done();HSO.g.traverse(q=>{if(q.isMesh){q.layers.set(1);q.raycast=()=>{};q.userData.noFit=q.userData.noFis=true}});
 
@@ -2497,14 +2574,14 @@ const CO1=corrientes(HZ,['V1','V2']),CO2=corrientes(HM,['R','B1','B2']);
 /* ================= el hielo, donde esté ================= */
 const e0=HIE.f.map((_,i)=>.36+.64*Math.pow((HIE.f[i]-.55)/.45,.8)),R3S=HIE.r.reduce((s,r)=>s+r*r*r,0),TAB=(()=>{const o=[];for(let k=0;k<=80;k++){const t=k/80;o.push(HIE.r.reduce((s,r,i)=>s+r*r*r*Math.max(0,1-t/e0[i]),0)/R3S)}return o})();
 const resto=q=>{if(q>=1)return 0;if(q<=0)return 1;let k=0;while(k<80&&TAB[k+1]>q)k++;return (k+(TAB[k]-q)/Math.max(1e-9,TAB[k]-TAB[k+1]))/80}; // avance de la fusión con el que queda la fracción q de hielo
-const H0=Math.max(...HIE.B.map((p,i)=>p.y+HIE.r[i]*.8))-KF,AV=Math.PI*KR*KR,YA={h:0,q:1};
+const H0=Math.max(...HIE.B.map((p,i)=>p.y+HIE.r[i]*.8))-KF,HA0=Math.max(...HIE.A.map((p,i)=>p.y+HIE.r[i]*.9)),AV=Math.PI*KR*KR,YA={h:0,q:1};
 const VIS={q:-1,k:''};function pinta(fz){const f=S.f,an=AN&&AN.k==='hielo'?AN:null;
- if(f===0&&!an){const m=GC.matrixWorld,k='0|'+GC.position.x.toFixed(4)+GC.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;GC.updateMatrixWorld(true);const P=HIE.A.map(p=>p.clone().applyMatrix4(m)),y0=GC.position.y,T=Math.cbrt(S.m/100);hieloG(i=>P[i],()=>T,(i,y)=>cl(.72+7*(y-y0-.004),.72,1),null,true);YA.h=0;return true}
+ if(f===0&&!an){const m=GC.matrixWorld,k='0|'+GC.position.x.toFixed(4)+GC.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;GC.updateMatrixWorld(true);const P=HIE.A.map(p=>p.clone().applyMatrix4(m)),y0=GC.position.y,T=Math.cbrt(S.m/100);hieloM(HA0*T,.01,0,0);hieloG(i=>P[i],()=>T,(i,y)=>cl(.80+5*(y-y0-.004),.80,1),()=>GC.quaternion,()=>1,()=>0);YA.h=0;return true}
  if(an){return true}
  const q=S.i/(S.m/1000),k='1|'+Math.round(q*260)+'|'+(AUGON?1:0)+GK.position.x.toFixed(4)+GK.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;
  // agua: primero llena los huecos entre los trozos, que se apoyan en el fondo; cuando hay bastante, el hielo flota
  const hf=S.m*1e-6/AV+.0006,hw=Math.min((1-q)*S.m*1e-6/(.45*AV),hf),Hp=H0*q,fl=Math.max(0,hw-.92*Hp),t=resto(q),a=GK.position,T=Math.cbrt(S.m/100);YA.h=hw;YA.q=q;
- const lz=AUGON?1:.62;hieloG(i=>{const z=Math.cbrt(Math.max(0,1-t/e0[i]));if(!z)return null;const p=HIE.B[i],s=1+.10*(1-q),y=fl+Math.max(HIE.r[i]*.8*z,(p.y-KF)*q);return V3(a.x+p.x*Math.min(s,1.0),KF+y,a.z+p.z*Math.min(s,1.0))},i=>T*Math.cbrt(Math.max(0,1-t/e0[i])),(i,y)=>lz*cl(.74+6*(y-KF),.74,1),null,true);
+ hieloM(.01,Math.max(.004,fl+Hp),hw,0);hieloG(i=>{const z=Math.cbrt(Math.max(0,1-t/e0[i]));if(!z)return null;const p=HIE.B[i],s=1+.10*(1-q),y=fl+Math.max(HIE.r[i]*.8*z,(p.y-KF)*q);return V3(a.x+p.x*Math.min(s,1.0),KF+y,a.z+p.z*Math.min(s,1.0))},i=>T*Math.cbrt(Math.max(0,1-t/e0[i])),(i,y)=>cl(.80+5*(y-KF),.80,1),null,()=>1,()=>1,t);
  VK.W.u.uHl.value=VK.e+hw;VK.W.visible=hw>.0006;return true}
 /* ================= animaciones: echar el hielo, conectar y agitar ================= */
 // Lo que se mueve en ellas solo cuenta como móvil mientras lo hace: quieto, su sombra se calcula con todo el detalle, como la de lo demás. La animación espera a que la luz de lo fijo se rehaga sin esas piezas (dos décimas de segundo), y así ninguna deja atrás su sombra
@@ -2522,8 +2599,10 @@ function animaHielo(o,dt){o.t+=dt;const t=o.t,up=sst(0,.55,t)*(1-sst(3.05,3.55,t
  balanza(t<.16?MVA+S.m:t<3.32?0:MVA);
  const M=GC.matrixWorld,Ri=GC.quaternion.clone().invert(),dl=o.d.clone().negate().applyQuaternion(Ri),T=Math.cbrt(S.m/100),a=GK.position,lipL=dl.clone().multiplyScalar(CRI*1.02).add(V3(0,CHV-.0005,0)),sd=V3(-dl.z,0,dl.x),P=[],G=[];
  for(let i=0;i<NH;i++){const e=o.L[i],B=HIE.B[i];if(t<e.t0){const s=sst(e.t0-.42,e.t0,t),q=HIE.A[i].clone().lerp(lipL.clone().addScaledVector(sd,e.w),s*s);P.push(q.applyMatrix4(M));G.push(GC.quaternion)}
-  else{if(!e.p){e.p=lipL.clone().addScaledVector(sd,e.w).applyMatrix4(M);e.q=GC.quaternion.clone();e.f=Math.sqrt(2*Math.max(.02,e.p.y-B.y)/GRV)}const s=Math.min(1,(t-e.t0)/e.f),b=V3(a.x+B.x,B.y,a.z+B.z);P.push(V3(e.p.x+(b.x-e.p.x)*s,e.p.y+(b.y-e.p.y)*s*s,e.p.z+(b.z-e.p.z)*s));G.push(e.q.clone().slerp(QI.identity(),s).multiply(new THREE.Quaternion().slerp(e.s,Math.sin(Math.PI*s))));if(s>=1&&!e.c){e.c=true;o.cae=(o.cae||0)+1}}}
- hieloG(i=>P[i],()=>T,(i,y)=>t<o.L[i].t0+.2?1:cl(.74+6*(y-KF),.74,1)*(1-.38*sst(2.9,3.5,t)),i=>G[i],true);
+  else{if(!e.p){e.p=lipL.clone().addScaledVector(sd,e.w).applyMatrix4(M);e.q=GC.quaternion.clone();e.f=Math.sqrt(2*Math.max(.02,e.p.y-B.y)/GRV)}const s=Math.min(1,(t-e.t0)/e.f);e.s1=s;const b=V3(a.x+B.x,B.y,a.z+B.z);P.push(V3(e.p.x+(b.x-e.p.x)*s,e.p.y+(b.y-e.p.y)*s*s,e.p.z+(b.z-e.p.z)*s));G.push(e.q.clone().slerp(QI.identity(),s).multiply(new THREE.Quaternion().slerp(e.s,Math.sin(Math.PI*s))));if(s>=1&&!e.c){e.c=true;o.cae=(o.cae||0)+1}}}
+ // los trozos que siguen en el vaso, los que van por el aire y los que ya han caído
+ const cA=V3();let nA=0,hA=-9,hB=.004;for(let i=0;i<NH;i++){if(t<o.L[i].t0){cA.add(P[i]);nA++;hA=Math.max(hA,P[i].y)}else if(o.L[i].c)hB=Math.max(hB,P[i].y+HIE.r[i]*.8-KF)}if(nA)cA.multiplyScalar(1/nA);else cA.copy(GC.position);cA.y-=.030;hieloM(Math.max(.02,hA-cA.y+.006),hB,0,cl(up*1.4,0,1),cA);
+ hieloG(i=>P[i],()=>T,(i,y)=>t<o.L[i].t0+.2?1:cl(.80+5*(y-KF),.80,1),i=>G[i],i=>t<o.L[i].t0?(th<.02?1:.75):o.L[i].c?1:0,i=>o.L[i].s1||0);
  if(t>=TPA.dur){GC.position.copy(o.p0);GC.rotation.set(0,o.r0,0);tapa(0,0);AN=null;S.f=1;S.Tc=LAB.Ta;S.Th=LAB.Ta;S.Tw=0;S.g=0;S.d=0;VIS.k='';balanza(MVA);mide();sueltas(false);sig()}return true}
 // la tapa sube y se aparta hacia atrás, con todo lo que lleva y con sus cables
 let TK='';function tapa(u,b){const k=u.toFixed(4)+b.toFixed(4);if(k===TK)return;TK=k;GL.position.set(-.088*b,.128*u,-.050*b);GL.updateMatrixWorld(true);cable('B1');cable('B2')}
@@ -2614,13 +2693,13 @@ const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><p
 mcActs([{go:true,h:()=>IGO[S.f]+'<span>'+['Echar el hielo','Conectar','Nuevo hielo'][S.f]+'</span>',on:()=>[echar,conectar,empezar][S.f](),off:()=>!!AN},{h:()=>'<span>Agitar</span>',on:agita,off:()=>!!AN||S.f===0}]);
 mcActs([{h:()=>IPO+'<span>Fuente</span>',on:()=>setOn(!S.on),act:()=>!!S.on},...[['V',PV],['I',PA]].map(([t,o])=>({h:()=>{const p=o.p();return '<span><i>'+t+'</i>&ensp;<small>'+p.sy+' '+p.lab+'</small></span>'},on(){if(WIN)WIN.hide();zoomTo(o.k,...o.vista())}}))]).classList.add('apa');
 S=initState();
-const API={reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HIM,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
+const API={reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
 /* ================= los sonidos de la práctica ================= */
-// El transformador de la fuente zumba muy bajo, algo más cuando da corriente. El hielo choca con el vidrio al caer y cruje mientras se funde; el agitador tintinea en el vaso; y suenan la clavija, los mandos, el vaso al dejarlo en la balanza, la tapa y el cronómetro
+// La fuente y los polímetros encendidos no hacen ruido. El hielo choca con el vidrio al caer y cruje un poco recién echado; el agitador tintinea en el vaso; y suenan la clavija, los mandos, el vaso al dejarlo en la balanza, la tapa y el cronómetro
 const pFu=()=>SRC.cen(),pCa=()=>GK.position.clone().add(V3(0,.05,0)),pBa=()=>GB.position,pCr=()=>GR.position,R_=Math.random;
-const sFu=SON.zumba(pFu,[1,.62,.34,.30,.12,.10,.05],{fc:700,s:.12}),sMv=SON.roce(pFu,{u:9,g:.05,f:2600}),sMa=SON.roce(pFu,{u:1.5,g:.05,f:2600});let nC=0,tA=0;
+const sMv=SON.roce(pFu,{u:9,g:.05,f:2600}),sMa=SON.roce(pFu,{u:1.5,g:.05,f:2600});let nC=0,tA=0;
 const vidri=(v,r,fc,t=0)=>SON.golpe('cristal',{v,r,fc,t,pos:pCa});
-function sonar(dt){sFu.set(100,S.on?.0036+.0020*Math.min(1,D.I/1.8):0);if(cam('on',S.on))SON.golpe('rele',{v:.26,r:.8,pos:pFu});sMv.pon(S.U,dt);sMa.pon(S.A,dt);
+function sonar(dt){if(cam('on',S.on))SON.golpe('rele',{v:.26,r:.8,pos:pFu});sMv.pon(S.U,dt);sMa.pon(S.A,dt);
  // echar el hielo
  const a=AN&&AN.k==='hielo'?AN:null,t=a?a.t:0,pasa=x=>t>=x&&tA<x;if(a){if(pasa(.03))SON.golpe('goma',{v:.06,r:1.7,pos:pCa});if(pasa(.12))SON.golpe('plastico',{v:.08,r:.8,pos:pBa});
   const c=a.cae||0,n=Math.min(5,c-nC);for(let i=0;i<n;i++){const k=Math.min(1,(nC+i)/45),q=i*.009+R_()*.006;if(R_()>k*.75)vidri((.05+.10*R_())*(1-.6*k),1.05+.55*R_(),5600-2600*k,q);else vidri((.03+.05*R_())*(1-.5*k),1.5+.5*R_(),3000,q)}nC=c;tA=t;
@@ -2631,8 +2710,8 @@ function sonar(dt){sFu.set(100,S.on?.0036+.0020*Math.min(1,D.I/1.8):0);if(cam('o
  const r=cam('run',S.run);if(r&&!(f&&S.f===0))SON.crono(pCr);
  // agitador: toca el vidrio dos veces por vuelta; con hielo, más apagado
  const g=cam('ag',Math.floor(AGI.f/Math.PI));if(g&&AGI.a>.3){vidri((.055+.060*R_())*AGI.a,1.22+.22*R_(),S.i>.02?3000:6500);if(S.i<S.m*.0008&&R_()<.45)SON.gota({r:.0017,v:.05,p:.8,fc:2600,pos:pCa})}
- // el hielo cruje, sobre todo recién echado, que está más frío
- if(S.f>0&&S.i>.004&&S.vel>0&&!a&&R_()<dt*(S.Ti<-.4?1.1:.13))vidri(.028+.055*R_()*R_(),1.9+1.5*R_(),4600);
+ // el hielo cruje un poco recién echado, mientras está más frío que el agua; después, nada
+ if(S.f>0&&S.i>.004&&S.vel>0&&!a&&S.Ti<-.4&&R_()<dt*.8)vidri(.014+.030*R_()*R_(),1.9+1.5*R_(),4600);
  if(cam('d1',S.d1))SON.golpe('salto',{v:.30,pos:()=>PA.g.position});if(cam('d2',S.d2))SON.golpe('salto',{v:.30,pos:()=>PV.g.position})}
 /* ================= el sonido, desde que se abre la práctica ================= */
 // El navegador no deja sonar una página hasta que se toca algo en ella, salvo si se llega desde otra de la misma web en la que ya se ha pulsado. Por eso se intenta al abrir. Si no deja, el altavoz sale tachado, que es la verdad, y el primer toque en cualquier sitio lo pone en marcha; también si ese toque es en el propio altavoz: antes lo encendía y lo apagaba a la vez, y había que pulsarlo dos veces
