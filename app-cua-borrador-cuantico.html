@@ -772,8 +772,8 @@ function fitV0(){const v=V0();let best=null,bp=false;
  mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
-let CAL=1; // parte de los puntos que se dibujan: la elige mide()
-function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)))*CAL);if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
+let PTS=1; // parte de los puntos que se dibujan: la elige mide()
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)))*PTS);if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), la vista de partida se vuelve a calcular; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
 // Una disposición para pantallas apaisadas (W) y otra para el móvil en vertical (T): si la ventana pasa de una forma a la otra, el montaje se recoloca
 let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;applyLayout(TALL?'T':'W')}}if(!touched&&CAM.aspect)camReset()}).observe(box);
@@ -902,7 +902,7 @@ async function mide(){const e=GLX.getExtension('EXT_disjoint_timer_query_webgl2'
   T.sort((x,y)=>x-y);return T.length?T[T.length>>2]:1e9};
  // la tarjeta empieza despacio: antes de quitar puntos se mide varias veces y vale la mejor
  let t=1e9;for(let i=0;i<5&&t>lim;i++){if(i)await pausa(i<3?500:1200);t=Math.min(t,await ronda(i?14:9))}
- if(t<1e9&&t>lim){CAL=Math.max(.62,Math.sqrt((e?11.8:16)/t));size()}invalidate()}
+ if(t<1e9&&t>lim){PTS=Math.max(.62,Math.sqrt((e?11.8:16)/t));size()}invalidate()}
 
 /* ================= el campo eléctrico de la luz (vista añadida: en el laboratorio no se ve) ================= */
 // En cada tramo del haz, la curva que dibuja la punta del campo eléctrico: una hélice donde la luz es circular y una onda plana donde un polarizador la ha dejado vibrando en una sola dirección. Lo que ha ido por un camino va en naranja y lo del otro, en azul: tras el segundo divisor,
