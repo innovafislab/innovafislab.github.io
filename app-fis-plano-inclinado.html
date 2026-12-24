@@ -1119,6 +1119,13 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= caras de las piezas recortadas, con el canto mayor que el redondeo ================= */
+// El motor trocea las caras planas de una pieza recortada (ExtrudeGeometry con el canto matado) por su contorno ya encogido. Si en alguna esquina el redondeo es más cerrado que lo que se encoge, ese contorno se cruza consigo mismo y la cara sale mal: en la mordaza de una nuez, un triángulo tapaba el hueco de la varilla. Aquí se comprueba el resultado: si los triángulos no suman la superficie de la cara, se trocea por el contorno de fuera. Va el primero de los mods
+{const U=THREE.ShapeUtils,T=U.triangulateShape,A=r=>{let s=0;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];s+=a.x*b.y-b.x*a.y}return Math.abs(s/2)};
+ U.triangulateShape=(c,h)=>{const F=T(c,h),P=c.concat(...h),S=A(c)-h.reduce((s,r)=>s+A(r),0),s=F.reduce((q,[i,j,k])=>q+Math.abs((P[j].x-P[i].x)*(P[k].y-P[i].y)-(P[j].y-P[i].y)*(P[k].x-P[i].x))/2,0);if(Math.abs(s-S)<=.02*S+1e-9)return F;
+  if(window.__caras)__caras.push([c.length,h.length,s*1e6,S*1e6]);
+  // una pieza sin canto pone a cero lo que se encoge (motor/eng.js): la segunda vez se usa el contorno de fuera
+  new THREE.ExtrudeGeometry(new THREE.Shape([[0,0],[1,0],[0,1]].map(q=>new THREE.Vector2(...q))),{depth:1,bevelEnabled:false,steps:1});return T(c,h)}}
 
 /* ================= chorros de agua ================= */
 // Vena líquida: sale de uP0 con velocidad uV0, radio uR, y cae; se afina al ganar velocidad y, lejos de la boca, se ondula. uLt: tiempo de vuelo (s); uTt: reloj; uOnd: cuánto se ondula
