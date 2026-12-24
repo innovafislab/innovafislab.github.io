@@ -1110,7 +1110,7 @@
   "corner": "TR"
  },
  "cua-dif": {
-  "file": "_cua-dif.html",
+  "file": "app-cua-difraccion-electrones.html",
   "h4": "Difracción de electrones",
   "name": "cua-difraccion-electrones",
   "lab": "cuantica",
