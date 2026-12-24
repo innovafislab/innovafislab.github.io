@@ -19,6 +19,8 @@ require('./base.js')({p:'_met-inv.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  q=await ev(()=>__app.FC.T.g.localToWorld(new THREE.Vector3(.016,.024,0)).toArray());await toca(...q);await w(200);await fin();ok('tocar el tapón lo pone',(await S()).f===2);
  q=await ev(()=>__app.SWI.g.localToWorld(new THREE.Vector3(.01,.018,.004)).toArray());await toca(...q);await w(500);ok('tocar el interruptor enciende',(await S()).f===3);await toca(...q);await w(200);await fin();ok('y apaga',(await S()).f===4);
  q=await ev(()=>__app.GR.position.toArray());await toca(q[0],.018,q[2]);await w(200);ok('tocar el cronómetro lo para',!(await S()).run);
+ // el interruptor funciona también fuera de su momento: apartado, el foco luce sin calentar los frascos
+ {await ev(()=>{const S=__app.S();S.vel=1;S.T=[__app.LABF().T0+9,__app.LABF().T0+9]});const q=await ev(()=>__app.SWI.g.localToWorld(new THREE.Vector3(.01,.018,.004)).toArray());await toca(...q);await w(500);const a=(await S()).T[0];await ev(()=>{for(let i=0;i<200;i++)__app.fisica(.25)});const b=await S();ok('apartado, el foco se enciende y no calienta',b.on===1&&b.f===4&&b.T[0]<a-.3,[b.on,b.f,a,b.T[0]]);await toca(...q);await w(300);ok('y se vuelve a apagar',(await S()).on===0)}
  // la sesión se conserva
  await ev(()=>{__app.S().vel=0});s=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);await w(400);r=await S();ok('al volver a entrar, como estaba',r.f===4&&Math.abs(r.T[0]-s.T[0])<1e-9&&Math.abs(r.fr-s.fr)<1e-9&&r.vel===0&&(await ev(()=>__app.UA()))===1,[r.f,r.T,s.T]);
  // radiación y CO₂

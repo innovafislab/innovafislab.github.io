@@ -16,6 +16,7 @@ function sonar(dt){const a=AN&&!AN.esp?AN:null,t=a?a.t:0;if(!a||a.k!==kA||t<tA){
  sPo.set(a&&a.k==='prep'&&t>2.14&&t<2.62?.018:0,5200);sVi.set(a&&a.k==='prep'&&t>TPR.v0+.12&&t<TPR.v1+.06?{Q:11,v:1.9,L:.19,a:.015,k:1.7}:{Q:0});
  sTr.pon(sst(0,.72,UA),dt);sFr.pon(sst(.45,1,UA),dt);tA=a?t:-1;
  // interruptor y cronómetro
- const o=cam('on',S.on);if(o)SON.golpe('salto',{v:.42,r:1.02,pos:pIn});const r=cam('run',S.run);if(r&&!(S.f===0))SON.crono(pCr);else if(o&&!S.on)SON.crono(pCr);
+ const o=cam('on',S.on);if(o)SON.golpe('salto',{v:.42,r:1.02,pos:pIn});const r=cam('run',S.run);if(r&&!(S.f===0))SON.crono(pCr);else if(o&&!S.on&&S.f===4&&S.t<.4)SON.crono(pCr);
  // la chapa, que se dilata y se contrae
  const c=S.f===3?Math.exp(-S.t/420):S.f===4?Math.exp(-S.t/260):0;if(S.vel&&c>.02&&R_()<dt*.42*c)SON.golpe('metal',{v:.022+.055*R_()*R_(),r:1.7+1.2*R_(),fc:7500,pos:pFc})}
+//@@FILE ../common/met_voz.js
