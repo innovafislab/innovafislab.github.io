@@ -28,13 +28,22 @@ let ADA_=ADPS[0];function coloca(t){ADA_=ADPS[t?1:0];ADPS.forEach(o=>{const v=o=
 // El cable siempre mide lo mismo: lo que sobra está recogido en la mesa, en dos vueltas; al subir la puerta se estrechan. Sale por dentro y pasa por encima de ellas hacia el adaptador
 let RUTA=null;ALI.c.pon=()=>CabV.prototype.pon.call(ALI.c,RUTA,{recto:true});
 const RCA=.0021,herm=(a,u,b,v,n,o)=>{for(let i=1;i<=n;i++){const t=i/n,q=t*t,c=q*t,A=2*c-3*q+1,B=c-2*q+t,C=3*q-2*c,E=c-q;o.push([0,1,2].map(k=>{const x=A*a[k]+B*u[k]+C*b[k]+E*v[k];return k===1?Math.max(RCA,x):x}))}return o},larg=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l};
-// e, d: dónde acaba el conector y hacia dónde apunta; r: radio de las vueltas
-function rutaC(e,d,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.272,g=.0044,F=(iz?4.5:4.22)*Math.PI,m=66,D=A.dcd,G=A.dc,p=[e],
+// El cable no dobla nunca de golpe: al llegar a la mesa lo hace con un radio RDO, y el conector se inclina lo justo para que quepa esa curva. Con la puerta alta cuelga derecho y el cable baja con una curva más abierta. incl(cy): lo que se inclina, con el extremo de arriba a la altura cy; reparte(p, n): n puntos igual de separados a lo largo de p
+const RDO=.030,CNP=CNL-.004,incl=cy=>{const f=a=>cy-CNP*Math.sin(a)-RCA-RDO*(1-Math.cos(a));let a=0,b=Math.PI/2;if(f(b)>=0)return b;for(let i=0;i<30;i++){const m=(a+b)/2;if(f(m)>0)a=m;else b=m}return a},
+ reparte=(p,n)=>{const S=[0];for(let i=1;i<p.length;i++)S.push(S[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));const T=S[S.length-1],o=[];let k=1;for(let i=0;i<n;i++){const t=T*i/(n-1);while(k<p.length-1&&S[k]<t)k++;const w=(t-S[k-1])/Math.max(1e-9,S[k]-S[k-1]);o.push(p[k-1].map((v,q)=>v+(p[k][q]-v)*w))}return o};
+// e, d: dónde acaba el conector y hacia dónde apunta; h: esa dirección, en planta; r: radio de las vueltas
+function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.272,g=.0044,F=(iz?4.5:4.22)*Math.PI,m=66,D=A.dcd,G=A.dc,
   // en cada ángulo, la posición y hacia dónde va: a la izquierda se entra por la derecha, hacia el fondo; a la derecha, por delante, hacia la derecha
-  at=a=>{const q=r-g*a/(2*Math.PI),c=Math.cos(a),n=Math.sin(a);return iz?[X+q*c,Z-q*n,-n,-c]:[X+q*n,Z+q*c,c,-n]},u=at(0),v=Math.hypot(e[0]-u[0],e[2]-u[1])+e[1],k=.9*v+.03;
- herm(e,[d.x*k,d.y*k,d.z*k],[u[0],RCA,u[1]],[u[2]*k*.8,0,u[3]*k*.8],16,p);for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],RCA+.0044*sst(F-.75,F,a),q[1]])}
- const o=p[p.length-1],f=at(F),w=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*w,.004,f[3]*w],D,n.map(x=>x/l*w*.8),12,p);p.push(G);return p}
-function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,co=Math.min(1,Math.max(0,cy-.0026)/CNL),si=Math.sqrt(1-co*co),u=s<0?V3(-.42,0,-.91):V3(.30,0,-.954),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*(CNL-.004),c[1]+d.y*(CNL-.004),c[2]+d.z*(CNL-.004)],LC=s<0?1.32:1.56;
- let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(rutaC(e,d,m))<LC)a=m;else b=m}RUTA=rutaC(e,d,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+  at=a=>{const q=r-g*a/(2*Math.PI),c=Math.cos(a),n=Math.sin(a);return iz?[X+q*c,Z-q*n,-n,-c]:[X+q*n,Z+q*c,c,-n]},u=at(0),v=Math.hypot(e[0]-u[0],e[2]-u[1])+e[1],k=.9*v+.03,
+  y0=e[1]-RCA,fi=Math.asin(Math.min(1,-d.y)),R=Math.min(.060,y0/Math.max(1e-6,1-Math.cos(fi))),l0=Math.max(0,y0-R*(1-Math.cos(fi)))/Math.max(.05,Math.sin(fi)),lo=[e],hi=[e];
+ // con la puerta baja: recto, un arco hasta quedar tendido y, ya por la mesa, a las vueltas
+ if(l0>.001)lo.push([e[0]+d.x*l0,e[1]+d.y*l0,e[2]+d.z*l0]);{const b=lo[lo.length-1];for(let i=1;i<=12;i++){const t=fi*i/12,x=R*(Math.sin(fi)-Math.sin(fi-t));lo.push([b[0]+h.x*x,Math.max(RCA,b[1]-R*(Math.cos(fi-t)-Math.cos(fi))),b[2]+h.z*x])}const q=lo[lo.length-1],w=.95*Math.hypot(q[0]-u[0],q[2]-u[1]);q[1]=RCA;herm(q,[h.x*w,0,h.z*w],[u[0],RCA,u[1]],[u[2]*w*1.35,0,u[3]*w*1.35],20,lo)}
+ // con la puerta alta: de una vez, en el aire
+ herm(e,[d.x*k,d.y*k,d.z*k],[u[0],RCA,u[1]],[u[2]*k*.8,0,u[3]*k*.8],32,hi);
+ const w=sst(.045,.150,y0),a=reparte(lo,40),b=reparte(hi,40),p=a.map((q,i)=>q.map((v,j)=>v+(b[i][j]-v)*w));
+ for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],RCA+.0044*sst(F-.75,F,a),q[1]])}
+ const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
+function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
+ let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,...ALI.todo.map(o=>o.isObject3D?o:o.g));
