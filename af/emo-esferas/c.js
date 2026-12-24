@@ -9,7 +9,7 @@ const D={v:0,V0:0,tV:-1e9,y0:0,tY:-1e9,tl:0,rel:0,con:'',fk:1,bo:0,mv:null,cola:
 /* ================= física ================= */
 // CES: capacidad de cada conductor respecto de lo que lo rodea, en pF (esfera de 1 cm, esfera de 6 cm y los dos hemisferios juntos); CME: la parte que comparte con la alta tensión: el cable que ha quedado en la mesa o, en la parte II, la esfera interior. CCA: el condensador del amplificador (nF); TAF: lo que tarda en perderse la carga por los soportes (s)
 const CES=[1.18,7.07,11.6],CME=[.016,.10,3.29],CCA=10,TAF=900,CS=k=>CES[k]*LAB.c[k],CM=k=>CME[k]*(k===2?LAB.c[2]:1);
-const Vpon=()=>D.rel||!S.on?0:S.part?S.w*LAB.gW/1000:S.v*LAB.gV; // tensión que da la fuente (kV)
+const Vpon=()=>D.rel||!S.on||D.se!==null?0:S.part?S.w*LAB.gW/1000:S.v*LAB.gV; // tensión que da la fuente (kV)
 const Vhv=()=>{const v=Vpon();return v+(D.V0-v)*Math.exp(-(performance.now()-D.tV)/190)},desdeV=()=>{D.V0=Vhv();D.tV=performance.now()}; // los condensadores de la fuente tardan un poco en vaciarse
 const quien=()=>S.part?2:S.sel;
 // lo que hay en contacto. D.con: clavija que toca ahora la esfera (g, la de alta tensión; y, la de tierra; n, la del amplificador); D.fk: lo que ese contacto se aparta del ideal, distinto cada vez: la mano y el cable no quedan nunca en el mismo sitio; D.bo: botón blanco apretado. Cargas en nC, tensiones en kV
@@ -20,13 +20,15 @@ const Vsal=()=>{const v=(S.Qa/(CCA*LAB.kC)+LAB.of+S.ze/1000)*LAB.gA*Math.pow(10,
 // el amplificador tarda en llegar al valor nuevo lo que diga su constante de tiempo: va de y0 al valor actual desde el instante tY
 const TCS=[0,.1,.3,1,3],Vya=()=>{const v=Vsal();return v+(D.y0-v)*Math.exp(-(performance.now()-D.tY)/(1000*TCS[S.tc]+40))},desdeY=()=>{D.y0=Vya();D.tY=performance.now()},quieta=()=>{D.tY=D.tV=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();zumba();sigue();invalidate()};
-let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
-SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SAT.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<8)tS=setTimeout(f,150)};tS=setTimeout(f,50)},sig=()=>{mcSync();sigue();invalidate()};
 const perV=()=>SAT.V.pon(S.part?S.w/500:S.v); // el mando grande recorre 10 kV entre las tomas de los extremos y 5 kV entre las de abajo
-function setV(v){v=Math.round(cl(v,0,10)*10)/10;if(v===S.v||S.part)return;corre();desdeV();S.v=v;perV();girM(SAT.g.position);sig()}
-function setW(v){v=Math.round(cl(v,0,1000)/2)*2;if(v===S.w||!S.part)return;corre();desdeV();S.w=v;perV();girM(SAT.g.position);sig()}
-function setOn(v){v=v?1:0;if(v===S.on)return;corre();desdeV();S.on=v;SAT.selec(S.part,S.on);SON.boton(SAT.g.position,1.1);sig()}
+function setV(v){v=Math.round(cl(v,0,10)*10)/10;if(v===S.v||S.part)return;corre();desdeV();S.v=v;perV();sig()}
+function setW(v){v=Math.round(cl(v,0,1000)/2)*2;if(v===S.w||!S.part)return;corre();desdeV();S.w=v;perV();sig()}
+// su interruptor está detrás. mu: ya ha sonado
+function setOn(v,mu){v=v?1:0;if(v===S.on)return;corre();desdeV();S.on=v;luces();vivPon(SAT.B,'red',v);if(!mu)SON.bascula(SAT.g.position);sig()}SAT.B.enc=v=>setOn(v,1);
+// selector de las tomas: 0, las dos de arriba; 1, las de los extremos; 2, las dos de abajo. Si no está en las de los cables, a ellos no les llega tensión (D.se)
+const seP=()=>S.part?2:1,luces=()=>SAT.luces(D.se??seP(),S.on);
+function setSe(i){i=cl(Math.round(i),0,2);if(i===(D.se??seP()))return;corre();desdeV();D.se=i===seP()?null:i;luces();SON.muesca(SAT.g.position,1);sig()}
 function setSel(k){if(k===S.sel||S.part||D.mv||D.rel)return;S.sel=k;S.ul=Math.abs(S.Q[k])>.02?'carga':'mide';SON.tecla(ESM[k].g.position,.8);sig()}
 function setD1(id){if(id===S.d1)return;S.d1=id;MV1.set(id);SON.muesca(MV1.g.position,1,.8);sig()}
 function setD2(id){if(id===S.d2)return;S.d2=id;MV2.set(id);SON.muesca(MV2.g.position,1,.8);sig()}
@@ -35,7 +37,7 @@ const amg=(k,v,K)=>{if(v===S[k])return;corre();desdeY();S[k]=v;K.pon(v);reparte(
 function setMo(v){v=Math.round(cl(v,0,1));if(v!==S.mo){amg('mo',v,AMP.M);SON.muesca(AMP.g.position,.9,1.1)}}
 function setGa(v){v=Math.round(cl(v,0,5));if(v!==S.ga){amg('ga',v,AMP.A);SON.muesca(AMP.g.position,.9,1.1)}}
 function setTc(v){v=Math.round(cl(v,0,4));if(v!==S.tc){amg('tc',v,AMP.T);SON.muesca(AMP.g.position,.9,1.1)}}
-function setZe(v){v=Math.round(cl(v,-20,20)*10)/10;if(v!==S.ze){amg('ze',v,AMP.Z);girM(AMP.g.position,.8)}}
+function setZe(v){v=Math.round(cl(v,-20,20)*10)/10;if(v!==S.ze){amg('ze',v,AMP.Z);}}
 // el botón blanco descarga el condensador de la entrada
 let tB=0;function boton(){corre();desdeY();D.bo=1;AMP.pulsa(1);reparte();SON.boton(AMP.g.position,.8);clearTimeout(tB);tB=setTimeout(()=>{corre();D.bo=0;AMP.pulsa(0);sig()},260);sig()}
 /* ----- posturas de las piezas ----- */
@@ -70,7 +72,7 @@ const REP={V1:[[.060,.018],[.104,.004],[.146,.014],[.146,.046]],V2:[[.000,.056],
 const VIA={S:{H:()=>[[.404,-.028],[.384,.018],[.360,.012,.066],[.338,.038,.118]],J:()=>[[.367,-.062],[.352,-.066]],R1:()=>[[-.244,-.165],[-.250,-.060],[-.264,.090],[-.258,.233],[-.213,.268],[-.167,.262]],R2:()=>[[-.219,-.169],[-.238,-.060],[-.252,.088],[-.246,.223],[-.213,.255]],
   G:{r:[[.162,.020,.199],[.136,.200],[.122,.222],[.146,.250],[.146,.282],[.112,.282]],t:[[[.166,.018,.196],[.152,.0030,.186],[.160,.0095,.166],[.178,.030,.130],[.188,.080,.088],[.190,.128,.058]],[[.162,.020,.199],[.134,.0024,.196],[.116,.0085,.170],[.102,.045,.130],[.092,.105,.095],[.083,.160,.070]]],c:[[.168,.022,.192],[.152,.0085,.166],[.140,.055,.115],[.126,.135,.072],[.100,.225,.036],[.066,.295,.004]],h:.02},
   Y:{r:[[.428,-.012],[.396,.040],[.352,.112],[.290,.158],[.200,.148],[.126,.136],[.093,.140]],t:[[[.428,-.012],[.396,.040],[.340,.095],[.265,.010,.130],[.205,.055,.108],[.170,.112,.078]],[[.428,-.012],[.396,.040],[.345,.115],[.250,.012,.158],[.150,.062,.150],[.070,.138,.118]],[[.428,-.012],[.396,.040],[.345,.115],[.235,.030,.140],[.155,.085,.128],[.095,.130,.100]]],h:.02},
-  N:{r:[[-.284,-.172],[-.288,-.060],[-.318,.040],[-.376,.090],[-.408,.140],[-.384,.190]],t:[[[-.284,-.172],[-.280,-.085],[-.262,.0040,-.040],[-.218,.014,.006],[-.150,.058,.040],[-.070,.066,.062],[.030,.108,.066]],[[-.284,-.172],[-.280,-.085],[-.266,.0034,-.046],[-.240,.0090,-.012],[-.196,.024,.018],[-.150,.080,.040],[-.120,.150,.058]],[[-.284,-.172],[-.280,-.085],[-.266,.0034,-.046],[-.240,.0090,-.012],[-.204,.036,.014],[-.158,.070,.032],[-.100,.130,.045]]],m:[[-.284,-.171],[-.280,-.080],[-.268,.0034,-.030],[-.262,.010,.010],[-.264,.040,.038],[-.268,.086,.054],[-.272,.128,.064]],h:0},
+  N:{r:[[-.284,-.172],[-.288,-.060],[-.318,.040],[-.376,.090],[-.408,.140],[-.384,.190]],t:[[[-.284,-.172],[-.280,-.085],[-.264,.0085,-.040],[-.218,.014,.006],[-.150,.058,.040],[-.070,.066,.062],[.030,.108,.066]],[[-.284,-.172],[-.280,-.085],[-.266,.0080,-.046],[-.240,.0090,-.012],[-.196,.024,.018],[-.150,.080,.040],[-.120,.150,.058]],[[-.284,-.172],[-.280,-.085],[-.266,.0080,-.046],[-.240,.0090,-.012],[-.204,.036,.014],[-.158,.070,.032],[-.100,.130,.045]]],m:[[-.284,-.171],[-.280,-.080],[-.268,.0070,-.030],[-.262,.010,.010],[-.264,.040,.038],[-.268,.086,.054],[-.272,.128,.064]],h:0},
   F:[[.150,.052],[.235,.056],[.314,.008]],V1:[[.436,.284],[.472,.282],[.496,.224],[.494,.070],[.458,-.034]],V2:[[.396,.296],[.446,.314],[.500,.286],[.516,.214],[.510,.055],[.462,-.056]]},
  T:{H:()=>[[.244,-.335],[.268,-.200],[.264,-.060],[.226,.028],[.156,.052],[.104,.034,.084]],J:()=>[[.170,-.365],[.155,-.368]],R1:()=>[[-.105,-.372],[-.190,-.330],[-.244,-.220],[-.246,-.020],[-.270,.120],[-.272,.226],[-.232,.264],[-.190,.264]],R2:()=>[[-.078,-.360],[-.180,-.305],[-.231,-.205],[-.233,-.030],[-.256,.110],[-.258,.216],[-.232,.248]],
   G:{r:[[-.080,.020,.110],[-.110,.116],[-.132,.142],[-.130,.180],[-.112,.214],[-.090,.238]],t:[[[-.086,.030,.104],[-.084,.016,.074],[-.030,.030,.046],[.040,.056,.028],[.108,.092,.008],[.146,.134,-.010]],[[-.078,.020,.106],[-.098,.0022,.090],[-.094,.014,.062],[-.060,.055,.036],[-.024,.115,.018],[.004,.170,.006]]],c:[[-.072,.026,.104],[-.096,.0022,.070],[-.104,.060,.010],[-.100,.150,-.045],[-.074,.235,-.075],[-.020,.310,-.085]],h:[.13,.02]},
@@ -92,10 +94,10 @@ const MOVILES=['H','G','Y','F','V1','V2'];
 function relevo(dt){if(!D.rel)return false;const a=D.v,d=D.rel;D.v=cl(a+d*dt/4.2,0,1);coloca();for(const k of MOVILES)cable(k);
  const pasa=(t,f)=>{if((a<t)!==(D.v<t))f()};pasa(.03,()=>SON.saca(ESM[1].g.position,.5));pasa(.68,()=>SON.apoya(CAV.g.position,.9));pasa(.78,()=>SON.apoya(MV2.g.position,.6));pasa(.12,()=>SON.saca(PZ.ph.g.position,1));pasa(.31,()=>SON.enchufa(PZ.ph.g.position,1));for(const [t,o] of[[.94,PZ.pr],[.98,PZ.pb],[.89,PZ.pf],[.95,PZ.pg]])pasa(t,()=>SON.enchufa(o.g.position,.9));pasa(.35,()=>SON.apoya(ESM[1].g.position,.5));
  if(d>0?D.v>=1:D.v<=0){D.rel=0;corre();desdeV();fin()}return true}
-function fin(){SAT.selec(S.part,S.on);perV();COR.pon();CON.pon();sig()}
+function fin(){luces();perV();COR.pon();CON.pon();sig()}
 // los hemisferios, enteros o transparentes
 function abre(v){if(CAV.ab===v)return;CAV.ab=v;CAV.abre(v)}
-function setPart(p){if(p===S.part||D.rel||D.mv)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;SAT.selec(p,S.on);SON.muesca(SAT.g.position,1);sig()}
+function setPart(p){if(p===S.part||D.rel||D.mv)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;D.se=null;luces();SON.muesca(SAT.g.position,1);sig()}
 /* ----- las tres clavijas que se llevan a la esfera ----- */
 const HAC={tierra:['py','y','Y'],carga:['pg','g','G'],mide:['pn','n','N']};
 function haz1(q){if(D.rel)return;if(D.mv){D.cola=q;mcSync();return}if(q==='carga'&&S.part)return;D.mv={q,p:HAC[q][0],c:HAC[q][1],k:HAC[q][2],t:0,s:0,B:null};SON.saca(PZ[HAC[q][0]].g.position,.35);sig()}
@@ -109,14 +111,14 @@ function chispa(V){if(V<1.5)return;const m=D.mv,p=hacia(PZ[m.p].W,0,0,-ESPL),c=c
 function apagaC(){if(!CHI.visible)return false;if(performance.now()-D.ch>90)CHI.visible=false;return true}
 /* ================= vistas ================= */
 let EXT=[];DESK.more=()=>{const L=EXT.slice();for(const [q,w] of[[RT.m1,.125],[RT.m2,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0125));return L};const VW={S:[-.03,.50],T:[.0,.60],P:[-.03,.50]};
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L.amp);MV1.sit(...L.m1);CJA.sit(...L.cja);CAV.gira(L.gt,L.gc);if(D.mv){D.con='';D.mv=null;D.cola=''}if(D.rel){D.v=S.part;D.rel=0;SAT.selec(S.part,S.on)}coloca();for(const k of[...MOVILES,'J','R1','R2','N'])cable(k);
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L.amp);MV1.sit(...L.m1);CJA.sit(...L.cja);CAV.gira(L.gt,L.gc);if(D.mv){D.con='';D.mv=null;D.cola=''}if(D.rel){D.v=S.part;D.rel=0;luces()}coloca();for(const k of[...MOVILES,'J','R1','R2','N'])cable(k);
  {const s=SAT.red(),a=AMP.red();HR.set('M1',...redC(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redC(a,a.p.x-.030,[[a.p.x-.012,a.p.z-.060]]))}COR.pon();CON.pon();
  {const v=D.v;EXT=[];for(const q of[1-v,v]){D.v=q;coloca();for(const k of MOVILES)cable(k);if(q!==v)EXT=deskCorners(SC,[])}}
  for(const k of['m1','m2']){const [x,z,a]=L[k],p=hacia(MX(x,0,z,0,a),0,0,k==='m1'?.058:.070);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=a;RT[k].updateMatrixWorld(true)}}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){corre();const p=podP(MV1.pos),no=p.fn==='OHM'||p.fn==='CAP',a=MV1.lee(no?null:p.fn==='DCV'?Vya()+gauss()*3e-4*Math.pow(10,S.ga*.5):0),q=podP(MV2.pos),V=Vhv()*1000,b=MV2.lee(q.fn==='OHM'||q.fn==='CAP'?null:q.fn==='DCV'&&S.part&&!D.rel?V*(1+gauss()*3e-4):0),c=SAT.lee(S.on?Math.abs(V)/1000/LAB.gV:null);if(a||b||c)refresca();return a||b||c}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
-function applyState(){D.v=S.part;D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';reparte();D.con='';S.ul='mide'}perV();SAT.selec(S.part,S.on);AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();zumba();invalidate()}
+function applyState(){D.v=S.part;D.se=null;vivPon(SAT.B,'red',S.on,1);D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';reparte();D.con='';S.ul='mide'}perV();luces();AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();invalidate()}
 function paso(dt){let mv=relevo(dt);if(viaje(dt))mv=true;if(apagaC())mv=true;if(AUGON||AUG.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve ================= */
 // la carga de cada conductor y su campo, con los valores de ahora; durante un contacto, la carga que pasa por el cable
@@ -129,9 +131,10 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(['gV','gW','gA','kC'].every(k=>n(x[k],.99,1.01))&&Array.isArray(x.c)&&x.c.length===3&&x.c.every(v=>n(v,.98,1.02))&&n(x.of,-.005,.005)&&n(x.dr,-1e-4,1e-4)))return;LAB={gV:x.gV,gW:x.gW,gA:x.gA,kC:x.kC,c:x.c.slice(),of:x.of,dr:x.dr};
  const r=(k,a,b,d)=>Math.round(f(k,a,b,d)),ok=Array.isArray(s.Q)&&s.Q.length===3&&s.Q.every(q=>n(q,-150,150))&&n(s.Qa,-3000,3000);S={part:r('part',0,1,0),sel:r('sel',0,1,1),v:Math.round(f('v',0,10,1)*10)/10,w:Math.round(f('w',0,1000,100)/2)*2,on:r('on',0,1,1),Q:ok?s.Q.slice():[0,0,0],Qa:ok?s.Qa:0,ul:['n','mide','tierra','carga'].includes(s.ul)?s.ul:'n',mo:r('mo',0,1,0),ze:f('ze',-20,20,0),ga:r('ga',0,5,0),tc:r('tc',0,4,1),d1:podP(s.d1)?s.d1:'DCV20',d2:podP(s.d2)?s.d2:'DCV1000',ini:ok?(s.ini?1:0):1}}
 /* ================= piezas que se manejan ================= */
-const KEYS={sat:{dbl:()=>ladea(SAT.vista(),TALL?.18:0)},ssw:{tap(){setOn(!S.on)},dbl:()=>KEYS.sat.dbl()},amp:{dbl:()=>AMP.vista()},abo:{tap:boton,dbl:()=>AMP.vista()},cja:{dbl:()=>[CJA.cen(),.34,CJA.g.rotation.y+.1,.62]},cav:{dbl:()=>[CAV.cen(),.46,.25,.26]},pg:{tap(){haz1('carga')},dbl:()=>[V3().setFromMatrixPosition(PZ.pg.g.matrixWorld),.34,.10,.52]},py:{tap(){haz1('tierra')},dbl:()=>[V3().setFromMatrixPosition(PZ.py.g.matrixWorld),.34,.10,.52]},pn:{tap(){haz1('mide')},dbl:()=>[V3().setFromMatrixPosition(PZ.pn.g.matrixWorld),.34,.10,.52]}};
+const KEYS={sat:{dbl:()=>ladea(SAT.vista(),TALL?.18:0)},amp:{dbl:()=>AMP.vista()},abo:{tap:boton,dbl:()=>AMP.vista()},cja:{dbl:()=>[CJA.cen(),.34,CJA.g.rotation.y+.1,.62]},cav:{dbl:()=>[CAV.cen(),.46,.25,.26]},pg:{tap(){haz1('carga')},dbl:()=>[V3().setFromMatrixPosition(PZ.pg.g.matrixWorld),.34,.10,.52]},py:{tap(){haz1('tierra')},dbl:()=>[V3().setFromMatrixPosition(PZ.py.g.matrixWorld),.34,.10,.52]},pn:{tap(){haz1('mide')},dbl:()=>[V3().setFromMatrixPosition(PZ.pn.g.matrixWorld),.34,.10,.52]}};
 [0,1].forEach(k=>{KEYS['es'+k]={tap(){setSel(k)},dbl:()=>[ESM[k].cen(),k?.46:.30,.1,.22]};tag(ESM[k].B,'es'+k)});
-tag(SAT.B,'sat');tag(SAT.S.B,'ssw');tag(AMP.B,'amp');tag(AMP.P,'abo');tag(CJA.B,'cja');for(const b of[CAV.B,CAV.T,CAV.H])tag(b,'cav');tag(PZ.pg.B,'pg');tag(PZ.py.B,'py');tag(PZ.pn.B,'pn');polK(MV1,setD1);polK(MV2,setD2);
+tag(SAT.B,'sat');tag(AMP.B,'amp');tag(AMP.P,'abo');tag(CJA.B,'cja');for(const b of[CAV.B,CAV.T,CAV.H])tag(b,'cav');tag(PZ.pg.B,'pg');tag(PZ.py.B,'py');tag(PZ.pn.B,'pn');polK(MV1,setD1);polK(MV2,setD2);
+mandoK('ssw',SAT.S,{get:()=>D.se??seP(),set:setSe,p:1,r:1,mx:1},KEYS.sat.dbl);
 mandoK('bV',SAT.V,{get:()=>S.part?S.w/500:S.v,set:v=>S.part?setW(v*500):setV(v),p:.1,r:1},KEYS.sat.dbl);
 for(const [k,m,g,s,p] of[['aM',AMP.M,()=>S.mo,setMo,1],['aZ',AMP.Z,()=>S.ze,setZe,.2],['aA',AMP.A,()=>S.ga,setGa,1],['aT',AMP.T,()=>S.tc,setTc,1]])mandoK(k,m,{get:g,set:s,p,r:1},KEYS.amp.dbl);
 const HLG={V:[SAT.V.B]};

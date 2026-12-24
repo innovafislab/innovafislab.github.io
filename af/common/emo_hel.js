@@ -7,24 +7,25 @@ const deforma=(g,f)=>{for(const q of[g,g.lo])if(q){const p=q.attributes.position
 const afila=(g,h,kx,kz)=>{const X=(kx-1)/h,Z=(kz-1)/h;return deforma(g,(x,y,z,a,b,c)=>{const u=y+h/2,s=1+X*u,t=1+Z*u,p=a/s,q=c/t;return [x*s,y,z*t,p,b-x*X*p-z*Z*q,q]})},curva=(g,R)=>deforma(g,(x,y,z,a,b,c)=>[x,y-x*x/(2*R),z,a+b*x/R,b,c]);
 // Haz de hilos esmaltados, uno al lado de otro. uv.x: número de hilo a lo ancho del haz; uv.y: metros a lo largo. El hilo vecino está hacia el producto del rumbo del hilo por la normal, así que vale para todas las caras del haz
 // Dos esmaltes, como los del laboratorio: cobre anaranjado, y granate oscuro. El segundo color es el que toman los reflejos débiles, y el tercero, el de los más vivos; después, lo que brillan las luces de la sala y lo metálico que es
-const HESM={cobre:['#ae4c23','.80,.36,.16','1.,.82,.44',15,.50],granate:['#742a25','.46,.17,.14','1.,.66,.54',7,.20]};
-const hiloHz=q=>mat(HESM[q][0],.30,HESM[q][4],{id:'hl'+q,uv:true,dust:.03,head:`uniform mat4 modelMatrix;float heF=0.,heH=0.;vec3 heA,heN;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(${HESM[q][1]}),vec3(${HESM[q][2]}),smoothstep(1.6,7.,q));}
+const HESM={cobre:['#b8592a','.90,.42,.20','1.,1.80,.90',.58,.56],granate:['#742a25','.52,.18,.14','1.,.74,.46',.60,.24]};
+const hiloHz=q=>mat(HESM[q][0],.32,HESM[q][4],{id:'hl'+q,uv:true,dust:.03,head:`uniform mat4 modelMatrix;float heF=0.,heH=0.;vec3 heA,heN;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(${HESM[q][1]}),vec3(${HESM[q][2]}),smoothstep(1.2,6.5,q));}
 float heR(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(fract(sin(i*12.9898)*43758.5453),fract(sin((i+1.)*12.9898)*43758.5453),f)-.5;}`,frag:`
 vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
-float hu=vUU.x+(texture2D(tN,vec2(vUU.y*.16,vUU.x*.011)).g-.5)*2.0,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.12,.32,hp);
+float hu=vUU.x+(texture2D(tN,vec2(vUU.y*.16,vUU.x*.011)).g-.5)*1.6,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.16,.42,hp);
 float ht=clamp((fract(hu)*2.-1.)*(1.+.10*step(.80,hr)),-.96,.96),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
-{float s=texture2D(tN,vec2(vUU.y*7.+hr,hr)).r;diffuseColor.rgb*=mix(vec3(.96),mix(vec3(.62,.50,.46),vec3(1.34,1.34,1.20),hr)*(.90+.20*s),1.-smoothstep(.12,.36,hp));roughnessFactor*=mix(1.05,.80+.45*hr,1.-hf);}
-// de lejos, donde ya no se distingue cada hilo, quedan las rayas de los que asoman más
-float hv=1.+hf*(1.05*heR(hu*.47)*(1.-smoothstep(.26,.62,hp*.47))+.95*heR(hu*.21+7.)*(1.-smoothstep(.26,.62,hp*.21))+.55*heR(hu*.083+3.)*(1.-smoothstep(.26,.62,hp*.083)));hv=max(hv,.15);diffuseColor.rgb*=hv;
-float hs=mix(.14+.86*smoothstep(.10,.90,hc),.70,hf);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.45)),diffuseColor.rgb,mix(hc,.80,hf));diffuseColor.rgb*=mix(1.,1.18,hf);IR*=vec4(vec3(hs),hs*mix(.62,.85,hf));heA=hA;heN=hN;heH=hf;heF=mix(smoothstep(.25,1.,hc)*(.55+.90*hr),.80*hv*hv,hf);`,
- rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*.42,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W*1.2,hf);}`,
- // las luces de la sala (la ventana y dos tubos del techo) salen como franjas atravesadas en el haz, donde el hilo va de través al reflejo. El color, al final: también lo que refleja de la mesa sale teñido por el esmalte
- after:`{vec3 T=normalize(cross(heA,heN)),V=geometry.viewDir;float s=0.;
-#define FRH(l,w,k) {vec3 H=normalize(normalize((viewMatrix*vec4(l,0.)).xyz)+V);float a=dot(H,T);vec3 P=normalize(H-T*a);s+=k*exp(-a*a/(w*w))*smoothstep(.02,.70,dot(P,heN))*mix(2.4*pow(max(dot(normal,P),0.),30.),1.,heH);}
-FRH(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.120,1.)FRH(vec3(-.18,.93,.32),.060,1.4)FRH(vec3(.52,.80,-.10),.070,1.1)
-radiance+=s*heF*${HESM[q][3].toFixed(1)}*(.25+.75*clamp(IR.a,0.,1.));}radiance=cobr(radiance);`});
+// cada hilo, con su brillo, y entre uno y otro la sombra; de lejos se siguen viendo las rayas
+float hq=abs(fract(hu)*2.-1.),hg=texture2D(tN,vec2(vUU.y*5.+hr,hr)).r,hn=1.-smoothstep(.50,1.05,hp),hw=(.62+.66*hr)*(1.-.80*smoothstep(max(.10,.72-hp*1.2),1.,hq));
+diffuseColor.rgb*=mix(.80,hw*(.88+.24*hg),hn);heF=mix(1.,(.30+1.45*hr)*(1.-.75*smoothstep(max(.10,.72-hp*1.2),1.,hq)),hn);
+{float v=1.+(.70*heR(hu*.47)*(1.-smoothstep(.34,.80,hp*.47))+.45*heR(hu*.23+7.)*(1.-smoothstep(.34,.80,hp*.23))+.25*heR(hu*.09+3.))*mix(.30,1.,hf);diffuseColor.rgb*=max(v,.22);heF*=max(v,.15);}
+float hs=mix(.16+.84*smoothstep(.10,.90,hc),.74,hf);IR*=vec4(vec3(hs),hs*mix(.62,.85,hf));heA=hA;heN=hN;heH=hf;heF*=mix(smoothstep(.25,1.,hc),.95,hf)*(.70+.60*hg);`,
+ rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*.42,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`,
+ // lo que refleja de las paredes y de la mesa, apagado; y las luces de la sala (la ventana y dos tubos del techo), que salen como destellos atravesados en el haz, donde el hilo va de través al reflejo. El color, al final: los reflejos débiles salen teñidos por el esmalte, y los más vivos, dorados
+ after:`{vec3 T=normalize(cross(heA,heN)),V=geometry.viewDir;float s=0.;{float L=max(radiance.r,max(radiance.g,radiance.b));radiance*=.26+.44*smoothstep(.25,1.6,L);}
+#define FRH(l,w,k) {vec3 H=normalize(normalize((viewMatrix*vec4(l,0.)).xyz)+V);float a=dot(H,T);vec3 P=normalize(H-T*a);a*=a/(w*w);s+=k*(exp(-a)+.13*exp(-a*.15))*smoothstep(.02,.70,dot(P,heN))*mix(2.4*pow(max(dot(normal,P),0.),30.),1.,heH);}
+FRH(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.115,13.)FRH(vec3(-.18,.93,.32),.075,14.)FRH(vec3(.52,.80,-.10),.080,11.)
+radiance+=s*heF*${HESM[q][3].toFixed(2)}*(.25+.75*clamp(IR.a,0.,1.));}radiance=cobr(radiance);`});
 // el haz: anillo de sección rectangular de cantos redondos, alrededor del eje x. La costura del dibujo queda abajo, dentro del zócalo
-const G_HAZ=(()=>{const f=(n,k,lo)=>{const {R,w,t}=HC,r=.0050,S=[],a=w/2-r,b=t/2-r;let s=0;const pon=(x,y,nx,ny)=>{if(S.length){const q=S[S.length-1];s+=Math.hypot(x-q[0],y-q[1])}S.push([x,y,nx,ny,s])};
+const G_HAZ=(()=>{const f=(n,k,lo)=>{const {R,w,t}=HC,r=.0017,S=[],a=w/2-r,b=t/2-r;let s=0;const pon=(x,y,nx,ny)=>{if(S.length){const q=S[S.length-1];s+=Math.hypot(x-q[0],y-q[1])}S.push([x,y,nx,ny,s])};
  pon(0,-t/2,0,-1);const C=[[a,-b,-90],[a,b,0],[-a,b,90],[-a,-b,180]];C.forEach(([x,y,g],j)=>{for(let i=0;i<=k;i++){const u=(g+90*i/k)*DEG;pon(x+r*Math.cos(u),y+r*Math.sin(u),Math.cos(u),Math.sin(u))}if(!lo&&j<3){const [X,Y]=[C[j+1][0],C[j+1][1]],u=(g+90)*DEG;pon((x+X)/2+r*Math.cos(u),(y+Y)/2+r*Math.sin(u),Math.cos(u),Math.sin(u))}});pon(0,-t/2,0,-1);
  const P=[],N=[],U=[],I=[],m=S.length,h=Math.round(s/.0017);for(let i=0;i<=n;i++){const q=i/n*2*Math.PI,c=-Math.cos(q),d=Math.sin(q);for(const [x,y,nx,ny,l] of S){P.push(x,(R+y)*c,(R+y)*d);N.push(nx,ny*c,ny*d);U.push(l/s*h,q*R)}}for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const p=i*m+j,q=p+m;I.push(p,q,p+1,p+1,q,q+1)}return geo(P,N,I,U)},g=f(132,4,false);g.lo=f(72,2,true);return g})();
 const heZoc=mat('#1d1d1e',.46,0,{grain:.000046,gs:.020,cloud:.26,scr:.30,id:'hez',after:GRIS}),heCin=mat('#aeb3b5',.46,.45,{grain:.000020,gs:.018,cloud:.22,scr:.20,id:'hec'});

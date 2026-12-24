@@ -5,13 +5,13 @@ const G_MP1=lathe([[0,.0002],[.0081,.0002],[.0080,.0016],[.0070,.0136],[0,.0136]
 // O: aparato; F: matriz de su frente; (x, y): sitio en el frente; o: a0, a1, ángulos de los extremos (grados, 0 arriba); v0, v1, sus valores; k, tamaño; rd, hasta dónde llega su escala (m); dib(B, e), si el mando es de otra forma
 function mandoG(O,F,x,y,o={}){const g0=new THREE.Group(),g=new THREE.Group(),m=mul(F,MX(x,y,0)),I=new THREE.Matrix4(),e=new THREE.Matrix4().makeScale(o.k||1,o.k||1,1);O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});if(o.dib)o.dib(B,e);else B.add(G_MP1,ME.neg,mul(e,AZ)).add(G_MP2,MTA,mul(e,AZ)).add(rbox(.0008,.0050,.0004,.0001,.01),M.blk2,mul(e,MX(0,.0036,.0153))).add(rbox(.0009,.0008,.0118,.0002,.01),M.wht,mul(e,MX(0,.00762,.0076,.084)));B.done();
  const K=Object.assign({a0:-135,a1:135,v0:0,v1:1,rd:.021},o,{B,g,O});K.an=v=>K.a0+(K.a1-K.a0)*(v-K.v0)/(K.v1-K.v0);K.va=a=>K.v0+(K.v1-K.v0)*(a-K.a0)/(K.a1-K.a0);K.pon=v=>{g.rotation.z=-K.an(v)*DEG};K.N=()=>rumbo(mul(O.W,F),0,0,1);K.ang=p=>{I.copy(mul(O.W,m));if(I.invert)I.invert();else I.getInverse(I.clone());const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]};
- const d=new THREE.Mesh(new THREE.CircleGeometry(K.rd,36),new THREE.MeshBasicMaterial({visible:false}));d.position.z=.0040;d.userData={pick:true,noFit:true};g0.add(d);K.d=d;return K}
+ const d=new THREE.Mesh(new THREE.CircleGeometry(K.rd,36),new THREE.MeshBasicMaterial({visible:false}));d.position.z=.0040;d.userData={pick:true,noFit:true};g0.add(d);K.d=d;if(typeof MANDOS==='object')MANDOS.push(K);return K}
 // manejarlo: arrastrar alrededor, la rueda (cada muesca, un paso; seguidas, cada vez más) o tocar en su escala. c: get, set, p: paso de la rueda, r: redondeo al tocar
 function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.min(K.v0,K.v1),Math.max(K.v0,K.v1));KEYS[k]={wheel(q,h,e){c.set(lim(c.get()+q*c.p*ruedaGan(e,q,1.22,c.mx||24)))},
  grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],s=K.an(c.get());const A=Math.min(K.a0,K.a1),B=Math.max(K.a0,K.a1);return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,A,B);c.set(K.va(s))}}},
  tap(h){const [a,d]=K.ang(h.point);if(d>.0095&&a>K.a0-12&&a<K.a1+12)c.set(lim(Math.round(K.va(cl(a,K.a0,K.a1))/c.r)*c.r))},dbl}}
-// piloto: dos piezas, encendido y apagado, y se ve una de las dos
-const piloto=(O,m,on,off,r=.0021)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(cyl(r,-.0004,.0014,.0006,18),mt,mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
+// piloto: dos piezas, encendido y apagado, y se ve una de las dos; gm: su forma, si no es redondo
+const piloto=(O,m,on,off,r=.0021,gm=null)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(gm||cyl(r,-.0004,.0014,.0006,18),mt,gm?m:mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
 const PIR=mat('#e2331f',.22,0,{id:'pir',frag:'totalEmissiveRadiance+=vec3(.95,.06,.02);'}),PIV=mat('#3fbf55',.22,0,{id:'piv',frag:'totalEmissiveRadiance+=vec3(.04,.58,.10);'}),PIRo=mat('#4c1210',.24,0,{id:'piro'}),PIVo=mat('#16351c',.24,0,{id:'pivo'});
 const FF={W:.2250,H:.1680,D:.2000,V:[-.0760,.0845],A:[-.0255,.0845],p:[-.0505,.0460],n:[-.0505,.0275],t:[-.0002,.0270],ac:[.0510,.0975],a:[.0505,.0455],b:[.0505,.0273],dis:[.0500,.0690],r:.0190};
 const FTO=[2,4,6,8,10,12,15],ftA=i=>-135+45*i; // tomas de alterna (V) y su sitio en el corro (grados, 0 arriba)
@@ -30,9 +30,9 @@ function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=o.
  // disyuntor: tuerca niquelada y botón negro
  B.add(lathe([[.0046,0],[.0070,0],[.0070,.0022],[.0062,.0040],[.0046,.0044]],.0005,40,{cl:true}),M.nik,mul(Q(...FF.dis),AZ));const BOT=lathe([[0,-.0040],[.0045,-.0040],[.0045,.0056],[.0036,.0068],[0,.0070]],.0008,30);
  if(o.ac){const g0=new THREE.Group(),g=new THREE.Group(),d0=new THREE.Group(),d=new THREE.Group();O.g.add(g0,d0);g0.applyMatrix4(mul(F,Q(...ac)));g0.add(g);d0.applyMatrix4(mul(F,Q(...FF.dis)));d0.add(d);O.sel=g;O.S=new Cuerpo(g);puenteAC(O.S,MX(0,0,0));O.S.done();O.T=new Cuerpo(d);O.T.add(BOT,ME.neg,AZ);O.T.done();
-  // a: ángulo del puente (grados); z: lo que está sacado de sus hembrillas; sal: disyuntor fuera
-  O.puente=(a,z)=>{g.rotation.z=-a*DEG;g.position.z=z||0};O.salta=v=>{d.position.z=v?.0036:0};O.N=()=>rumbo(mul(O.W,F),0,0,1);O.ang=pt=>{const m=mul(O.W,F,Q(...ac)),I=new THREE.Matrix4();if(I.invert)I.copy(m).invert();else I.getInverse(m);const q=pt.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]}}
- else{puenteAC(B,mul(Q(...ac),MX(0,0,0,0,0,-ftA(o.toma??0)*DEG)));B.add(BOT,ME.neg,mul(Q(...FF.dis),AZ))}
+  // a: ángulo del puente (grados); z: lo que está sacado de sus hembrillas; sal: disyuntor fuera; aprieta y suelta: el botón del disyuntor, cuando no ha saltado
+  O.puente=(a,z)=>{g.rotation.z=-a*DEG;g.position.z=z||0};O.salta=v=>{d.position.z=v?.0036:0};let ap=0;O.aprieta=()=>{ap=.16;d.position.z=-.0012;invalidate()};O.suelta=dt=>{if(ap<=0)return false;ap-=dt;if(ap<=0)d.position.z=0;return true};O.N=()=>rumbo(mul(O.W,F),0,0,1);O.ang=pt=>{const m=mul(O.W,F,Q(...ac)),I=new THREE.Matrix4();if(I.invert)I.copy(m).invert();else I.getInverse(m);const q=pt.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]}}
+ else{const a=ftA(o.toma??0);vivaE(B,{n:'puente',t:'gir',m:Q(...ac),r:.0225,z:.0140,x0:a,a0:-135,a1:135,paso:45,sale:.0110},()=>puenteAC(B,mul(Q(...ac),MX(0,0,0,0,0,-a*DEG))));vivaE(B,{n:'dis',t:'tec',m:Q(...FF.dis),r:.0045,z:.0070,c:.0022},()=>B.add(BOT,ME.neg,mul(Q(...FF.dis),AZ)))}
  O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...FF[j],.0016),c,a));
  frenteAZ(B,W,H,(x,X,Y)=>{const k=q=>q*1000,arc=(u,v,r,a,b)=>{x.beginPath();x.arc(X(u),Y(v),r,(a-90)*DEG,(b-90)*DEG);x.stroke()};tx(x,'Fuente de alimentación universal',X(-93.5),Y(149.4),5.2,'left',600);x.lineWidth=.42;const [vx,vy]=FF.V.map(k),[ax,ay]=FF.A.map(k),[cx,cy]=ac.map(k);
   arc(vx,vy,13.6,-135,135);dialR(x,X(vx),Y(vy),18,13.6,16.4,-135,135);for(const v of[0,5,10,15]){const a=(-135+15*v)*DEG,r=v?19.4:19.8;tx(x,String(v),X(vx+r*Math.sin(a)),Y(vy+r*Math.cos(a)-1.4),3.8)}tx(x,'V',X(vx),Y(vy+29.0),4.2);
@@ -42,4 +42,6 @@ function fuente(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,ac}=FF,F=O.F=o.
   const [u,v]=[X(k(FF.t[0])),Y(18.0)];x.lineWidth=.45;x.beginPath();x.moveTo(u,v-1.8);x.lineTo(u,v);x.moveTo(u-2.6,v);x.lineTo(u+2.6,v);x.moveTo(u-1.7,v+1);x.lineTo(u+1.7,v+1);x.moveTo(u-.8,v+2);x.lineTo(u+.8,v+2);x.stroke()},'fue');
  B.pop();if(o.llana)patasA(B,W,D);else pieAZ(B,F,W,.10,D);B.done();
  O.V=mandoG(O,F,...FF.V,{v1:18,rd:.0235});O.A=mandoG(O,F,...FF.A,{a1:95,v1:5,rd:.0235});O.led=piloto(O,mul(F,Q(ac[0],ac[1]+.0311)),PIV,PIVo,.0019);O.lim=piloto(O,mul(F,Q(FF.A[0],FF.A[1]+.0240)),PIR,PIRo,.0017);O.led(1);O.lim(0);
+ // el interruptor de la red, detrás: O.sinRed, apagado; O.alRed, lo que hace la práctica
+ B.enc=v=>{O.sinRed=!v;O.led(v);if(O.alRed)O.alRed(v)};
  O.cen=()=>hacia(O.W,0,.11,0);return O}

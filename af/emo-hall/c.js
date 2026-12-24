@@ -8,26 +8,25 @@ const D={Ib:3.5,b0:0,t0:-1e9,u0:0,tu:-1e9};
 /* ================= física ================= */
 const RPL=.074,RCO=1.75; // la placa, el amperímetro y sus cables; las dos bobinas y los suyos (ohmios)
 const KB=.0720,BR=.0015,EZ=25e-6,KP=1.2e-6,KT=5e-10,TCS=[.05,.1,.3,1,3]; // KB: campo por amperio en el entrehierro (T/A); BR: campo remanente (T); EZ: grueso de la hoja (m); KP: lo que añade el potenciómetro (V por amperio y vuelta completa); KT: tensión térmica (V/A²)
-const Ip=()=>Math.min(S.i,S.v/RPL),Ibf=()=>S.on?Math.min(S.b,S.w/RCO):0;
+const Ip=()=>SRP.sinRed?0:Math.min(S.i,S.v/RPL),Ibf=()=>S.on?Math.min(S.b,S.w/RCO):0;
 // la corriente de las bobinas ha cambiado: el hierro va detrás, con un poco de histéresis
 function actua(){const I=Ibf(),d=I-D.Ib;if(!d)return;const s=Math.sign(d);S.x=s+(S.x-s)*Math.exp(-Math.abs(d)/.8);D.Ib=I}
 const Bent=()=>KB*D.Ib-BR*S.x,Bya=()=>{const b=Bent();return b+(D.b0-b)*Math.exp(-(performance.now()-D.t0)/190)};
 // tensión entre los dos contactos de los bordes: la de Hall, la que queda por no estar uno justo enfrente del otro y la térmica
 const Uh=B=>{const I=Ip();return LAB.RH*B*I/EZ+KP*I*(S.p-LAB.p0)+KT*I*(I-10)},GA=()=>Math.pow(10,S.ga);
-const Usal=()=>cl(S.mo?GA()*Uh(Bent())+S.ze*1e-3:.004,-10.6,10.6),Uya=()=>{const u=Usal();return u+(D.u0-u)*Math.exp(-(performance.now()-D.tu)/1000/Math.max(.19,TCS[S.tc]))};
+const Usal=()=>AMP.sinRed?0:cl(S.mo?GA()*Uh(Bent())+S.ze*1e-3:.004,-10.6,10.6),Uya=()=>{const u=Usal();return u+(D.u0-u)*Math.exp(-(performance.now()-D.tu)/1000/Math.max(.19,TCS[S.tc]))};
 const desde=()=>{D.b0=Bya();D.u0=Uya();D.t0=D.tu=performance.now()},quieta=()=>{D.t0=D.tu=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<9)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{actua();mcSync();zumba();sigue();invalidate()};
-let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
-SON.capa('srp',{osc:[[100,1],[200,.40],[300,.14]],g:.0060,p:()=>SRP.g.position});SON.capa('srb',{osc:[[100,1],[200,.35],[300,.12]],g:.0045,p:()=>SRB.g.position});const zumba=()=>{SON.pon('srp',.55+.45*Ip()/10);SON.pon('srb',S.on?.6+.4*D.Ib/5:0)};SON.alAbrir(()=>setTimeout(zumba,120));
-function setI(v){v=cl(v,0,10);if(v===S.i)return;desde();S.i=v;SRP.A.pon(v);girM(SRP.g.position);sig()}
-function setV(v){v=cl(v,0,30);if(v===S.v)return;desde();S.v=v;SRP.V.pon(v);girM(SRP.g.position);sig()}
-function setB(v){v=cl(v,0,5);if(v===S.b)return;desde();S.b=v;SRB.A.pon(v);girM(SRB.g.position);sig()}
-function setW(v){v=cl(v,0,18);if(v===S.w)return;desde();S.w=v;SRB.V.pon(v);girM(SRB.g.position);sig()}
-function setOn(v){v=v?1:0;if(v===S.on)return;desde();S.on=v;SRB.led(v);SON.boton(SRB.g.position,1.1);if(v)SON.golpe([[118,.10,.06],[236,.05,.04]],.8,IMA.g.position,.03);sig()}
-function setP(v){v=cl(v,-1,1);if(v===S.p)return;desde();S.p=v;PLA.P.pon(v);girM(IMA.g.position,.8,2300);sig()}
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<9)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{actua();mcSync();sigue();invalidate()};
+function setI(v){v=cl(v,0,10);if(v===S.i)return;desde();S.i=v;SRP.A.pon(v);sig()}
+function setV(v){v=cl(v,0,30);if(v===S.v)return;desde();S.v=v;SRP.V.pon(v);sig()}
+function setB(v){v=cl(v,0,5);if(v===S.b)return;desde();S.b=v;SRB.A.pon(v);sig()}
+function setW(v){v=cl(v,0,18);if(v===S.w)return;desde();S.w=v;SRB.V.pon(v);sig()}
+// el interruptor de la fuente de las bobinas está detrás. mu: ya ha sonado
+function setOn(v,mu){v=v?1:0;if(v===S.on)return;desde();S.on=v;SRB.led(v);vivPon(SRB.B,'red',v);if(!mu)SON.bascula(SRB.g.position);sig()}SRB.B.enc=v=>setOn(v,1);SRP.alRed=()=>{desde();sig()};AMP.alRed=()=>{desde();sig()};
+function setP(v){v=cl(v,-1,1);if(v===S.p)return;desde();S.p=v;PLA.P.pon(v);sig()}
 function setMo(v){v=v?1:0;if(v===S.mo)return;desde();S.mo=v;AMP.modo(v);SON.muesca(AMP.g.position,1);sig()}
-function setZe(v){v=cl(v,-20,20);if(v===S.ze)return;desde();S.ze=v;AMP.Z.pon(v);girM(AMP.g.position,.8,1900);sig()}
+function setZe(v){v=cl(v,-20,20);if(v===S.ze)return;desde();S.ze=v;AMP.Z.pon(v);sig()}
 function setGa(v){v=cl(Math.round(v),0,5);if(v===S.ga)return;desde();S.ga=v;AMP.A.pon(v);SON.muesca(AMP.g.position,1);sig()}
 function setTc(v){v=cl(Math.round(v),0,4);if(v===S.tc)return;desde();S.tc=v;AMP.T.pon(v);SON.muesca(AMP.g.position,1);sig()}
 function setDi(id){if(id===S.di)return;S.di=id;MIP.set(id);SON.muesca(MIP.g.position,1,.8);sig()}
@@ -61,13 +60,13 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const o of[IMA,COB,SOP])o.
 /* ================= vistas ================= */
 const VW={S:[.02,.52],T:[.0,.62],P:[.0,.52]};
 function pMed(){if(S.p===null)S.p=LAB.p0+(Math.sin(LAB.f*7)<0?-1:1)*(.026+.022*(LAB.f/6))}
-function applyState(){pMed();D.Ib=Ibf();SRP.V.pon(S.v);SRP.A.pon(S.i);SRB.V.pon(S.w);SRB.A.pon(S.b);SRB.led(S.on);PLA.P.pon(S.p);AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);MIP.set(S.di);MUV.set(S.du);quieta();TES.ya();mide();SRP.ya();zumba();invalidate()}
+function applyState(){pMed();D.Ib=Ibf();SRP.V.pon(S.v);SRP.A.pon(S.i);SRB.V.pon(S.w);SRB.A.pon(S.b);SRB.led(S.on);vivPon(SRB.B,'red',S.on,1);PLA.P.pon(S.p);AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);MIP.set(S.di);MUV.set(S.du);quieta();TES.ya();mide();SRP.ya();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 // lo que se cuela en la entrada del amplificador: ruido, menor cuanto más lento responde, y una deriva lenta
 const deriva=()=>{const t=performance.now()/1000;return 1.6e-8*Math.sin(t/37+LAB.f)+1.4e-8*Math.sin(t/83+2.1*LAB.f)},ruido=()=>gauss()*1.7e-8*Math.sqrt(.3/Math.max(.1,TCS[S.tc]));
-function mide(){const I=Ip(),lp=S.v/RPL>S.i+1e-9,p=podP(MIP.pos),q=podP(MUV.pos),no=f=>f==='OHM'||f==='CAP',e=S.mo?1:5;
- const a=MIP.lee(no(p.fn)?null:p.id==='DCA10'?I*LAB.gI*(1+gauss()*.0003):0),b=MUV.lee(no(q.fn)?null:q.fn==='DCV'?(Uya()+GA()*e*(ruido()+deriva()))*LAB.gU:0),c=TES.lee(Bya()*LAB.gT+gauss()*3e-5);
- SRP.lim(lp);SRP.lvo(!lp);SRB.lim(S.on&&S.w/RCO>S.b+1e-9);if(SRP.marca(I,I*RPL+(lp?0:Math.max(0,S.v-I*RPL))))invalidate();if(a||b||c)refresca();return a||b||c}
+function mide(){const I=Ip(),lp=!SRP.sinRed&&S.v/RPL>S.i+1e-9,p=podP(MIP.pos),q=podP(MUV.pos),no=f=>f==='OHM'||f==='CAP',e=S.mo?1:5;
+ const a=MIP.lee(no(p.fn)?null:p.id==='DCA10'?I*LAB.gI*(1+gauss()*.0003):0),b=MUV.lee(no(q.fn)?null:q.fn==='DCV'?(Uya()+(AMP.sinRed?0:GA()*e*(ruido()+deriva())))*LAB.gU:0),c=TES.lee(Bya()*LAB.gT+gauss()*3e-5);
+ SRP.lim(lp);SRP.lvo(!lp&&!SRP.sinRed);SRB.lim(S.on&&S.w/RCO>S.b+1e-9);if(SRP.marca(I,SRP.sinRed?0:I*RPL+(lp?0:Math.max(0,S.v-I*RPL))))invalidate();if(a||b||c)refresca();return a||b||c}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
 function paso(dt){let mv=SRP.paso(dt);if(AUGON||FLU.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve ================= */

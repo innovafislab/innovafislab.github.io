@@ -5,7 +5,8 @@ function cronometro(k,q){const O=apa(k),B=O.B=new Cuerpo(O.g),F=MX(0,0,0,-Math.P
  B.add(ext(CR_OUT,.0160,.0044,4),M.pla,mul(MX(0,.0002,0),F));
  // cara: marco negro de ocho lados, con los rótulos y la pantalla
  const P8=[[-17,26],[17,26],[23.5,19],[23.5,-9],[16,-16],[-16,-16],[-23.5,-9],[-23.5,19]];B.add(ext(P8,.0016,.0004,1),M.blk2,mul(MX(0,.0152,0),F));
- B.add(rbox(.0190,.0100,.0070,.0026,.006,3),M.pla,MX(0,.0084,-.0392)).add(rbox(.0230,.0012,.0024,.0005,.006),M.blk2,MX(0,.0158,-.0315)).add(rbox(.0150,.0070,.0050,.0016,.006),M.pla,MX(0,.0052,.0335));
+ {const m=MX(0,.0084,-.0392,0,Math.PI);vivaE(B,{n:'modo',t:'tec',m,w:.0190,h:.0100,z:-.0006,cj:.0076,c:.0014,vol:.6},()=>B.add(rbox(.0190,.0100,.0070,.0026,.006,3),M.pla,m))}
+ B.add(rbox(.0230,.0012,.0024,.0005,.006),M.blk2,MX(0,.0158,-.0315)).add(rbox(.0150,.0070,.0050,.0016,.006),M.pla,MX(0,.0052,.0335));
  B.add(new THREE.TubeGeometry(new Path3(cor.map(([x,z],i)=>{const e=Math.min(i,cor.length-1-i);return [mm(x),e===0?.0052:e===1?.0030:.0014,mm(z)]})),90,.0013,8,false),M.gom);B.done();
  // los dos botones de arriba, cada uno en su grupo: al pulsarlos se hunden
  O.bt=[-1,1].map(s=>{const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(MX(0,.0082,0,0,-s*.83),MX(0,0,0,-Math.PI/2)));g0.add(g);const b=new Cuerpo(g,{quieto:true});b.add(cyl(.0058,.0310,.0424,.0012,26),M.pla);b.done();return {g,B:b,t:0}});

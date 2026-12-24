@@ -25,7 +25,7 @@ function fuente20(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,w,h}=F2,F=O.F
   tx(x,'0 … 30 V ⎓',X(k(F2.p[0])),Y(69.4),5.0);tx(x,'0 … 20 A',X(k(F2.p[0])),Y(61.8),5.0);tx(x,'+',X(k(F2.p[0])+12.6),Y(46.8),6.0);tx(x,'−',X(k(F2.n[0])+12.6),Y(28.4),6.0)},'f20',COARSE?5:7);
  B.pop();patasA(B,W,D,F2.y);B.done();
  O.V=mandoG(O,F,...F2.V,{v1:30,k:1.12,rd:.0215});O.A=mandoG(O,F,...F2.A,{v1:20,k:1.12,rd:.0215});
- O.led=piloto(O,mul(F,Q(F2.pi)),PIV,PIVo,.0024);O.lvo=piloto(O,mul(F,Q(F2.lV)),PIV,PIVo,.0019);O.lim=piloto(O,mul(F,Q(F2.lA)),PIR,PIRo,.0019);O.led(1);O.lvo(0);O.lim(0);
+ O.led=piloto(O,mul(F,Q(F2.pi)),PIV,PIVo,.0024);O.lvo=piloto(O,mul(F,Q(F2.lV)),PIV,PIVo,.0019);O.lim=piloto(O,mul(F,Q(F2.lA)),PIR,PIRo,.0019);O.led(1);O.lvo(0);O.lim(0);B.enc=v=>{O.sinRed=!v;O.led(v);if(O.alRed)O.alRed(v)};
  // agujas: I, V, lo que tienen que marcar; paso(dt): se acercan en unas décimas. Devuelve true mientras se mueven
  O.ag=[0,0];O.meta=[0,0];O.gira=()=>{O.gA.rotation.z=-f2AN(O.ag[0]/20);O.gV.rotation.z=-f2AN(O.ag[1]/30)};O.marca=(I,V)=>{const a=cl(I,0,20.8),b=cl(V,0,31);if(Math.abs(a-O.meta[0])<1e-5&&Math.abs(b-O.meta[1])<1e-5)return false;O.meta=[a,b];return true};
  O.paso=dt=>{let m=false;const k=1-Math.exp(-dt/.11);[20,30].forEach((f,i)=>{const d=O.meta[i]-O.ag[i];if(!d)return;O.ag[i]=Math.abs(d)<f*4e-4?O.meta[i]:O.ag[i]+d*k;m=true});if(m)O.gira();return m};O.ya=()=>{O.ag=O.meta.slice();O.gira()};O.gira();

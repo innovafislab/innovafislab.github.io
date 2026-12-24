@@ -21,22 +21,21 @@ const ARM=[[[1,1]],[[1,.811],[3,.090],[5,.032]],[[1,1.273],[3,.424],[5,.255],[7,
 function nivel(x=S.x){const f=fG();let s=0;for(const [n,a] of ARM[S.gs]){const [p,q,k]=vAur(2*Math.PI*f*n,x),v=a*Math.hypot(p,q)*k*oido(f*n);s+=v*v}return 20*Math.log10(Math.max(1e-9,Math.sqrt(s)*S.ga/4/(UMB*D.um)))}
 /* ----- el tono de los auriculares. Entre el más fuerte y el más débil hay 26 dB: así, el momento en que deja de oírse se nota también con el altavoz de un portátil ----- */
 ['tos','tot','toc'].forEach((n,i)=>SON.capa(n,{osc:ARM[i],g:.12}));
-const NB=12,oir=()=>{const L=D.L=nivel();if(L>20&&D.ju){D.ju=false;D.um=1+(Math.random()-.5)*.24}else if(L<8)D.ju=true; // lo mínimo que se oye cambia un poco de una vez a otra
+const NB=12,oir=()=>{const L=D.L=GEN.sinRed?-99:nivel();if(L>20&&D.ju){D.ju=false;D.um=1+(Math.random()-.5)*.24}else if(L<8)D.ju=true; // lo mínimo que se oye cambia un poco de una vez a otra
  const v=L<=0?0:Math.pow(10,-26*(1-Math.min(1,L/58))/20),f=fG();['tos','tot','toc'].forEach((n,i)=>SON.pon(n,S.gs===i?v:0,f,.025));
  const n=L<=0?0:Math.min(NB,1+Math.floor(L/5));if(n!==D.n){D.n=n;BARR.forEach((b,i)=>b.classList.toggle('on',i<n));EAR.setAttribute('aria-label',n?'Se oye el tono, nivel '+n+' de '+NB:'No se oye nada')}};
 // el navegador tarda un momento en poner en marcha el sonido: hasta entonces, el nivel no se puede fijar
 const resuena=()=>{mcSync();for(const t of[0,70,250,700])setTimeout(oir,t)};SON.alAbrir(resuena);{const b=$('#sndBtn');if(b)b.addEventListener('click',resuena)}
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();oir();invalidate()};
-let gT=0;const girM=(p,v=1)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',1500+500*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
+const sig=()=>{mcSync();oir();invalidate()};GEN.alRed=()=>sig();
 const ent=(v,n)=>cl(Math.round(v),0,n);
-function setX(v){v=cl(v,20,980);if(Math.abs(v-S.x)<1e-4)return;if(Math.abs(v-S.x)>.6)girM(CUR.g.position,.55);S.x=v;ponCur();sig()}
+function setX(v){v=cl(v,20,980);if(Math.abs(v-S.x)<1e-4)return;SON.desliza(CUR.g.position,Math.abs(v-S.x)/1000);S.x=v;ponCur();sig()}
 // el cursor va solo, deslizándose, hasta un punto de la escala
 function vaX(v){D.xo=cl(v,20,980);invalidate()}
 function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(GEN.g.position);sig()}
-function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);girM(GEN.g.position);sig()}
+function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);sig()}
 function setGs(v){v=ent(v,2);if(v===S.gs)return;S.gs=v;GEN.S.pon(v);SON.muesca(GEN.g.position);sig()}
-function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);girM(GEN.g.position);sig()}
+function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);sig()}
 function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();rotulos();sig()}
 // otra desconocida: en las dos primeras partes, la cápsula de la caja vuelve a la mesa y entra la nueva; en la tercera, las dos clavijas pasan a la otra bobina
 function setU(i){const p=S.part,a=S.u[p];if(i===a)return;S.u[p]=i;if(p<2){const L=p?MCO:MRE;for(let j=1;j<4;j++)if(j!==i+1&&L[j].en!==0)L[j].va(0);L[i+1].va(1,.62)}else for(const q of MBO)q.va();sig()}

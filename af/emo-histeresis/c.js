@@ -14,18 +14,16 @@ const hAn=(c,b)=>{const u=Math.abs(b);return Math.sign(b)*(c.a*u+c.b*Math.pow(u,
 function imana(k,A0,A1){const c=HNU[k],M=S.M[k],Hc=c.Hc*LAB.kH[k],n=Math.max(1,Math.ceil(Math.abs(A1-A0)/8)),g=DEN/(SGF*MU0);let [b,x]=M;for(let j=1;j<=n;j++){const NI=A0+(A1-A0)*j/n,s=Math.sign(A1-A0),b1=b,x1=x,xi=u=>s+(x1-s)*Math.exp(-Math.abs(u-b1)/c.b0),f=u=>c.l*(hAn(c,u)+Hc*xi(u)/(1+Math.pow(Math.abs(u)/1.75,6)))+u*g-NI;
   // f crece con u: se busca el cero a partir de b, hacia el lado al que va la corriente
   let p=b1,q=b1+s*.02;if(f(p)*s>=0)continue;let w=0;while(f(q)*s<0&&w++<60){p=q;q+=s*.02*(1+w*.3)}for(let i=0;i<26;i++){const m=(p+q)/2;if(f(m)*s<0)p=m;else q=m}b=(p+q)/2;x=xi(b)}M[0]=b;M[1]=x}
-const Ifu=()=>S.on?Math.min(S.i,S.v/RCB):0,listo=()=>!D.rel&&MOV.every(q=>q.u>=1),Ib=()=>listo()?(S.inv?-1:1)*Ifu():0;
+const con=()=>S.on&&!SRB.sinRed,Ifu=()=>con()?Math.min(S.i,S.v/RCB):0,listo=()=>!D.rel&&MOV.every(q=>q.u>=1),Ib=()=>listo()?(S.inv?-1:1)*Ifu():0;
 // la corriente ha cambiado: el núcleo sigue su camino. Al soltar los cables pasa antes por cero
 function actua(){const I=Ib();if(I===D.I)return;const k=D.k;if(I*D.I<0){imana(k,NES*D.I,0);D.I=0}imana(k,NES*D.I,NES*I);D.I=I}
 const Bent=()=>D.rel?0:S.M[D.k][0]/SGF; // campo en el entrehierro, donde está la sonda
 // lo que marca el teslámetro tarda un poco en llegar al valor nuevo: va de b0 al valor actual desde el instante t0
 const Bya=()=>{const b=Bent();return b+(D.b0-b)*Math.exp(-(performance.now()-D.t0)/170)},desde=()=>{D.b0=Bya();D.t0=performance.now()},quieta=()=>{D.t0=-1e9};
 /* ================= mover cosas ================= */
-let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<6)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{desde();actua();mcSync();zumba();sigue();invalidate()};
-let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
-SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRB.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
-function setI(v){v=cl(v,0,2);if(v===S.i)return;S.i=v;SRB.A.pon(v);girM(SRB.g.position);sig()}
-function setV(v){v=cl(v,0,12);if(v===S.v)return;S.v=v;SRB.V.pon(v);girM(SRB.g.position);sig()}
+let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<6)tS=setTimeout(f,170)};tS=setTimeout(f,60)},sig=()=>{desde();actua();mcSync();sigue();invalidate()};SRB.alRed=()=>sig();
+function setI(v){v=cl(v,0,2);if(v===S.i)return;S.i=v;SRB.A.pon(v);sig()}
+function setV(v){v=cl(v,0,12);if(v===S.v)return;S.v=v;SRB.V.pon(v);sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRB.pon(v);SON.boton(SRB.g.position,1.1);sig()}
 function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.muesca(MIB.g.position,1,.8);sig()}
 // invertir la conexión: la clavija roja y la azul cambian de borne
@@ -73,9 +71,9 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];PIE.sit(...L.nu);{const p=haci
  for(const [k,o,d] of[['mb',MIB,.0250],['te',TES,TF.D/2+.0260]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[0,.56],T:[.0,.62],P:[.0,.56]};
-function applyState(){D.k=S.part;D.rel=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();zumba();invalidate()}
+function applyState(){D.k=S.part;D.rel=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
-function mide(){const p=podP(MIB.pos),I=D.I,a=MIB.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*LAB.gA*(1+gauss()*.0004):0);SRB.lim(S.on&&S.v/RCB>S.i+1e-9);const b=TES.lee(Bya()*LAB.gT+gauss()*3e-5);if(a||b)refresca();return a||b}
+function mide(){const p=podP(MIB.pos),I=D.I,a=MIB.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*LAB.gA*(1+gauss()*.0004):0);SRB.lim(con()&&S.v/RCB>S.i+1e-9);const b=TES.lee(Bya()*LAB.gT+gauss()*3e-5);if(a||b)refresca();return a||b}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
 function paso(dt){let mv=relevo(dt);for(const q of MOV)if(q.paso(dt))mv=true;if(AUGON||FLU.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve: corriente por los cables y campo dentro del núcleo ================= */

@@ -30,8 +30,8 @@ function solenoide(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,ch,e,mg,hz,sk,sy
  O.j=s=>MX(s*sk,H+sh,-sy,-Math.PI/2);return O}
 /* ----- bobina de excitación, de 1200 espiras: carcasa gris con el devanado a la vista, dos hembrillas arriba y hueco cuadrado de 31 mm. Marco propio: x, su eje; y = 0, la mesa ----- */
 const EXB={L:.0680,zc:.0335,y0:.0500,y1:.0650,y2:.0800,zt:.0170,yh:.0325,b:.0044,sx:.0205,hm:.0276,rm:.0125},exGri=mat('#7f8b88',.50,0,{grain:.000034,gs:.024,cloud:.22,scr:.28,id:'exg'});
-// el devanado, bajo una lámina barnizada: solo se adivinan las espiras
-const exHil=mat('#b9683d',.36,.30,{id:'exh',uv:true,cloud:.22,scr:.10,dust:.02,frag:`{float hp=fwidth(vUU.x),k=1.-smoothstep(.20,.55,hp),h=texture2D(tN,vec2(vUU.y*.5,vUU.x*.0097)).r,g=texture2D(tN,vec2(vUU.y*.22,vUU.x*.0031)).g;diffuseColor.rgb*=.82+.20*h+.18*g;float t=fract(vUU.x)*2.-1.;normal=bumpN(normal,-vViewPosition,(1.-t*t)*.00006*k);diffuseColor.rgb*=1.-.22*k*smoothstep(.6,1.,abs(t));}`});
+// el devanado, de muchas capas: las caras quedan algo abombadas
+const exHil=cobreS('e',.95,'#3a1c0c',{eje:[1,0,0],irr:.12,tan:.40,var:.45,raya:0,ro:.30,met:.38,col:'#d07038',env:2.0,t0:'1.,.92,.80',hf:[.14,.40]}),G_DEX=(l=>{const g=devSup(EXB.hm,3.1,l,.00062,14);g.lo=devSup(EXB.hm,3.1,l,.00062,7);return g})(EXB.L-2*EXB.b+.0012);
 // o.cl: {i: [color, salida], d: …}: clavijas puestas en la hembrilla de la izquierda y en la de la derecha
 function excitadora(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,zc,y0,y1,y2,zt,yh,b,sx,hm,rm}=EXB,w2=L/2,q=.0155,A=(g,x)=>g.rotateY(Math.PI/2).translate(x,0,0); // del plano (z, y) al de la bobina
  // placas de los lados, con patas y el hueco cuadrado
@@ -39,8 +39,7 @@ function excitadora(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,zc,y0,y1,y2,
   // en la cara de fuera, la raya negra que indica el sentido del devanado
   B.add(new THREE.TorusGeometry(.0245,.00042,5,40,4.6).rotateY(Math.PI/2),M.blk2,mul(MX(s*(w2-.0006+.0001),yh,0),MX(0,0,0,-Math.PI/2-2.3)))}
  for(const [y,z,h,d] of[[yh+q+.0008,0,.0016,2*q+.0032],[yh-q-.0008,0,.0016,2*q+.0032],[yh,q+.0008,2*q,.0016],[yh,-q-.0008,2*q,.0016]])B.add(rbox(L-.0040,h,d,.0003,.02),exGri,MX(0,y,z));
- // devanado
- {const l=L-2*b+.0012,g=devCua(hm,rm,l,.00062,9);g.lo=devCua(hm,rm,l,.00062,4);B.add(g,exHil,MX(0,yh,0))}
+ B.add(G_DEX,exHil,MX(0,yh,0));
  // tapa: faldón con ranuras y hombros en rampa
  {const c=new THREE.Shape(),P=[[-zc,y0],[zc,y0],[zc,y1],[zt,y2],[-zt,y2],[-zc,y1]],n=P.length,f=[.0004,.0004,.0022,.0024,.0024,.0022];P.forEach((p,i)=>{const a=P[(i+n-1)%n],d=P[(i+1)%n],t=u=>{const l=Math.hypot(u[0]-p[0],u[1]-p[1]);return [p[0]+(u[0]-p[0])*f[i]/l,p[1]+(u[1]-p[1])*f[i]/l]},X=t(a),Y=t(d);i?c.lineTo(...X):c.moveTo(...X);c.quadraticCurveTo(...p,...Y)});c.closePath();const v=.0010;B.add(A(crease(new THREE.ExtrudeGeometry(c,{depth:L-2*v,steps:5,bevelEnabled:true,bevelThickness:v,bevelSize:v,bevelOffset:-v,bevelSegments:2,curveSegments:4}).translate(0,0,v),34),-w2),exGri)}
  for(const s of[-1,1]){for(let i=0;i<7;i++)B.add(rbox(.0030,.0092,.0012,.0005,.006),M.blk2,MX((i-3)*.0078,(y0+y1)/2-.0004,s*(zc-.0003)));for(const e of[-1,1])B.add(rbox(.0008,.0100,.0050,.0003,.006),exGri,MX(e*(w2-.0002),(y0+y1)/2,s*(zc-.0060)))}

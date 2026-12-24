@@ -21,5 +21,5 @@ function fuente12(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=F12,F=O.F=ca
  O.V=mandoG(O,F,...F12.V,{v1:12,k:1.22,rd:.0245});O.A=mandoG(O,F,...F12.A,{v1:2,k:1.22,rd:.0245});O.led=piloto(O,mul(F,Q(F12.sw[0],F12.sw[1]+.0212)),PIV,PIVo);O.lim=piloto(O,mul(F,Q(F12.A[0],F12.A[1]+.0285)),PIR,PIRo,.0019);
  // el botón del interruptor se queda dentro cuando está encendida
  const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(...F12.sw)));g0.add(g);const S=O.S=new Cuerpo(g,{quieto:true});S.add(lathe([[0,-.0020],[.0052,-.0020],[.0052,.0064],[.0044,.0074],[0,.0076]],.0008,30),ME.neg,AZ).add(rbox(.0008,.0034,.0004,.0001,.01),M.wht,Q(0,0,.0076));S.done();
- O.pon=v=>{g.position.z=v?-.0024:0;O.led(v)};O.pon(1);O.lim(0);O.cen=()=>hacia(O.W,0,.11,0);
+ let on=1;O.pon=v=>{on=v;g.position.z=v?-.0024:0;O.led(v&&!O.sinRed)};O.pon(1);O.lim(0);B.enc=v=>{O.sinRed=!v;O.led(on&&v);if(O.alRed)O.alRed(v)};O.cen=()=>hacia(O.W,0,.11,0);
  O.vista=()=>{const n=rumbo(mul(O.W,F),0,0,1);return [hacia(mul(O.W,F),0,.082,0),TALL?.62:.46,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]};return O}

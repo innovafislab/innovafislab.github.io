@@ -29,6 +29,7 @@ function teslametro(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,dis,son,nu}
  O.R=mandoG(O,F,...TE.rng,{a0:-52,a1:52,v1:2,rd:.024});O.Z=mandoG(O,F,...TE.zer,{a0:-1e4,a1:1e4,v0:-1e4,v1:1e4,rd:.020});
  // el valor se refresca unas tres veces por segundo
  let t0=0,pd=0,vl=null,rl=0;O.lee=(v,r)=>{vl=v;rl=r;const s=O.off?'off':teL(v,r);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now();if(now-t0<330){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl,rl))refresca()},335-(now-t0));return false}t0=now;clearTimeout(pd);pd=0;return L.set(s)};O.ya=()=>{t0=0};
+ B.enc=v=>{O.off=!v;t0=0;O.lee(vl,rl);refresca()};
  O.vista=()=>{const n=rumbo(mul(O.W,F),0,0,1),d=.196/(2*Math.tan(CAM.fov*DEG/2)),w=.250/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(mul(O.W,F),0,.0840,0),Math.max(d,w),Math.atan2(n.x,n.z),Math.max(.16,Math.asin(n.y)+.10)]};O.cen=()=>hacia(O.W,0,.11,0);return O}
 /* ----- sonda axial, en su soporte: tablero cuadrado azul, varilla galvanizada, nuez y pinza. Marco propio: el sensor está sobre el origen, a y de la mesa; la sonda sale hacia +x ----- */
 const SOX={l:.3000,m:.0960,h:.3150,zr:-.0720,L:.1800,g:.0200};

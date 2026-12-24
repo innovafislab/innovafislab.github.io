@@ -22,9 +22,8 @@ function mide(){let r=solve();if(S.jk&&r.I>.21&&S.fus){S.fus=0;SON.salto(A1.g.po
  const p=podP(S.d),am=p.fn==='OHM'||p.fn==='CAP'?null:p.fn==='DCA'&&(p.id==='DCA10')===!S.jk?I0*LAB.gA*(1+gauss()*.0004):0;let ch=A1.lee(am);
  // teslámetro: la componente del campo a lo largo de la sonda, más el desajuste del cero
  const q=PSO,b=cBob(q[0],HC.y,q[1]),v=S.ac?0:b[0]*I0*1e3*LAB.gT+LAB.off+S.z*ZST+gauss()*.0030;ch=TES.lee(v,S.tr)||ch;
- const k=I0/1.1;for(const n of['P1','P2','PU','P3'])COR.set(n,k);CDE.forEach(n=>COD.set(n,k));zumba();if(ch)refresca();return ch}
+ const k=I0/1.1;for(const n of['P1','P2','PU','P3'])COR.set(n,k);CDE.forEach(n=>COD.set(n,k));if(ch)refresca();return ch}
 const ZST=.0012; // militeslas por grado del mando de cero, que da varias vueltas
-SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRC.g.position});function zumba(){SON.pon('src',S.on?1:0)}SON.alAbrir(()=>setTimeout(zumba,120));
 setInterval(()=>{if(!document.hidden)mide()},650);
 /* ----- la aguja: un péndulo de torsión, con su inercia, algo de amortiguamiento y el rozamiento del eje. psi: su ángulo desde el cero del lado del vástago ----- */
 const NW0=2*Math.PI/1.5,NGM=1.9,NFR=.0062;let psi=0,om=0;const E1=V3(),E2=V3(),BT=V3(),QH=new THREE.Quaternion();
@@ -33,16 +32,16 @@ function reposa(){const [a,b]=campoAg();psi=Math.atan2(b,a);om=0;MAG.aguja(psi)}
 function oscila(dt){const [a,b]=campoAg(),eq=Math.atan2(b,a),kB=Math.hypot(a,b)/LAB.be,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;let mv=false;for(let i=0;i<n;i++){const d=Math.atan2(Math.sin(psi-eq),Math.cos(psi-eq));if(Math.abs(om)<.02&&Math.abs(Math.sin(d))*kB<NFR){om=0;continue}om+=(-NW0*NW0*kB*Math.sin(d)-NGM*om)*h;psi+=om*h;mv=true}if(mv)MAG.aguja(psi);return mv}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
-let gT=0;const girM=(p,v=1)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',1500+500*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
+let gT=0;
 // los cuatro mandos de la fuente: q, cuál (0, tensión; 1, tensión fina; 2, corriente; 3, corriente fina)
-const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setF(q,v){v=cl(v,0,MF[q][1]);if(v===AJ()[q])return;AJ()[q]=v;SRC[MF[q][0]].pon(v);girM(SRC.g.position,.8);mide();sig()}
+const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setF(q,v){v=cl(v,0,MF[q][1]);if(v===AJ()[q])return;AJ()[q]=v;SRC[MF[q][0]].pon(v);mide();sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRC.pon(v);SON.boton(SRC.g.position,1.1);TES.ya();mide();sig()}
 function setDial(id){if(S.d===id)return;S.d=id;A1.set(id);SON.muesca(A1.g.position,.7,1.4);mide();sig()}
 function setJk(v){v=v?1:0;if(v===S.jk)return;S.jk=v;A1.jm.position.x=v?A1.jx:0;cable('P1');COR.pon();SON.saca(A1.g.position);setTimeout(()=>SON.enchufa(A1.g.position,.9),130);if(v&&S.d==='DCA10')setDial('DCA200m');else if(!v&&S.d!=='DCA10')setDial('DCA10');mide();sig()}
 function fusible(){if(S.fus)return;S.fus=1;SON.enchufa(A1.g.position);mide();sig()}
 function setTr(v){v=cl(Math.round(v),0,2);if(v===S.tr)return;S.tr=v;TES.R.pon(v);TES.ya();SON.muesca(TES.g.position,.8,1.2);mide();sig()}
 function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.g.position,.7);mide();sig()}
-function setZ(a){a=cl(a,-120,120);if(a===S.z)return;S.z=a;TES.Z.pon(a);TES.ya();girM(TES.g.position);mide();sig()}
+function setZ(a){a=cl(a,-120,120);if(a===S.z)return;S.z=a;TES.Z.pon(a);TES.ya();mide();sig()}
 function setPhi(a){a=cl(a,-30,30);if(a===S.phi)return;S.phi=a;coloca();const t=performance.now();if(t-gT>60){gT=t;SON.roce({f:[['bandpass',620+200*Math.random(),1.6]],v:.05,a:.008,d:.05,p:MAG.g.position})}sig()}
 /* ----- el relevo de la sonda y la brújula: de 0 (la sonda en el centro) a 1 (la brújula en el centro). La sonda se retira a lo largo del eje, con su soporte; después la brújula, levantada con la mano, pasa por encima del travesaño y se posa ----- */
 const SALI=.150,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0;
@@ -96,7 +95,7 @@ polK(A1,setDial);tag(HEL.B,'hel');tag(SOA.B,'soa');tag(SRC.B,'src');tag(TES.B,'t
 MF.forEach(([k,m],q)=>mandoK('sr'+k,SRC[k],{get:()=>AJ()[q],set:v=>setF(q,v),p:m/900,r:m/36},KEYS.src.dbl));tag(SRC.S,'srs');KEYS.srs={tap(){setOn(!S.on)},dbl:KEYS.src.dbl};mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1,mx:1},KEYS.tes.dbl);mandoK('teZ',TES.Z,{get:()=>S.z,set:setZ,p:1,r:1},KEYS.tes.dbl);KEYS.teZ.tap=undefined;tag(TES.T,'teS');KEYS.teS={tap(){setAc(!S.ac)},dbl:KEYS.tes.dbl};
 // tocar el borne libre lleva allí la clavija
 for(const [j,v] of[['10A',0],['mA',1]]){const k='bj'+v,m=new THREE.Mesh(new THREE.CircleGeometry(.0085,24),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(mul(A1.F,MX(PO.J[j],PO.ys,.0030)));m.userData={pick:true,k,noFit:true};A1.g.add(m);KEYS[k]={tap(){setJk(v)},dbl:KEYS.a1.dbl}}
-// la brújula se girM arrastrando su pie, en las partes II y III
+// la brújula se gira arrastrando su pie, en las partes II y III
 for(const b of[MAG.B,MAG.C,MAG.A])tag(b,'mag');KEYS.mag.grab=h=>{if(!S.part||ex!==1)return null;const n=V3(0,1,0),c=MAG.cen(),an=p=>Math.atan2(p.x-c.x,p.z-c.z),p=planePt(n,h.point);if(!p)return null;let a=an(p);return {move(){const q=planePt(n,h.point);if(!q)return;const b=an(q);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));a=b;setPhi(S.phi-d/DEG)}}};
 const HLG={u:[SRC.V.B],f:[SRC.Vf.B],l:[SRC.A.B],z:[TES.Z.B],mag:[MAG.B]};
 /* ================= lecturas: el amperímetro y, según la parte, el teslámetro o el círculo de la brújula visto de frente ================= */

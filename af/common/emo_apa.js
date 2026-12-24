@@ -14,6 +14,8 @@ const ME={
  // cables de silicona: mate, con un brillo suave y desigual
  crj:mat('#b31c20',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),caz:mat('#1b59a6',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cam:mat('#dccb34',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cng:mat('#222528',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03}),cve:mat('#2a8247',.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})};
 const CLC={r:[ME.rj,ME.crj],b:[ME.az,ME.caz],y:[ME.am,ME.cam],k:[ME.ng,ME.cng],g:[ME.ve,ME.cve],s:[M.gry,mat('#8f9598',.50,0,{grain:.000010,gs:.02,cloud:.30,dust:.03})],n:[M.pla,M.cab]}; // s: el cable gris de una sonda; n: el negro de la red
+// pieza viva del cuerpo B (emo_m2.js); donde no las hay, se dibuja sin más
+const vivaE=(B,o,f)=>{B.viva?B.viva(o,f):f();return B};
 const hacia=(m,x,y,z)=>V3(x,y,z).applyMatrix4(m),rumbo=(m,x,y,z)=>V3(x,y,z).transformDirection(m);
 /* ----- clavija de 4 mm, apilable, con la salida del cable acodada, como las de las fotos: el eje z de m sale de la hembrilla; a, hacia dónde sale el cable en el plano del panel (grados: 0 a la derecha, 90 arriba) -----
    Devuelve la salida del cable {p, d} y m: la hembrilla de su espalda, donde se enchufa otra */
@@ -110,7 +112,7 @@ const RYE=.0700;function espaldaAZ(B,W,H,D,xr,yr,L,id){const bw=W-2*CJ.m,y0=H*CJ
  for(const i of ABI)B.add(rbox(.0044,.0200,.0012,.0005,.02,1),M.blk2,MX(i*.0092,y0*.46,-.0004));
  // interruptor basculante y, encima de la toma, el cajetín del fusible
  const u=xr;B.add(rbox(.0300,.0420,.0030,.0020,.012,2),M.pla,MX(u,yr+.0085,.0002)).add(rbox(.0230,.0092,.0040,.0008,.012,2),M.pla,MX(u,yr+.0225,.0006)).add(rbox(.0100,.0012,.0010,.0003,.01,1),M.blk2,MX(u,yr+.0225,.0026));
- {const v=y1-.0098;B.add(rbox(.0220,.0142,.0026,.0008,.012,2),M.pla,MX(u,v,.0002)).add(rbox(.0190,.0112,.0050,.0010,.012,2),MP.cas,MX(u,v,.0004,0,.10));rotulo(B,.0170,.0080,12,(x,a,h)=>{x.fillStyle=x.strokeStyle='#e8e9e6';x.lineWidth=.55;x.beginPath();x.arc(4,h/2,1.6,0,7);x.stroke();x.fillRect(12.6,h/2-1.7,.7,3.4)},'ior',mul(MX(u,v,.0004,0,.10),MX(0,0,.00262)))}
+ {const v=y1-.0098;B.add(rbox(.0220,.0142,.0026,.0008,.012,2),M.pla,MX(u,v,.0002));vivaE(B,{n:'red',t:'bas',m:MX(u,v,.0004),w:.0190,h:.0112,z:.0040,eje:'y',a:[-.10,.10],x0:1,f:x=>B.enc&&B.enc(x)},()=>{B.add(rbox(.0190,.0112,.0050,.0010,.012,2),MP.cas,MX(u,v,.0004,0,.10));rotulo(B,.0170,.0080,12,(x,a,h)=>{x.fillStyle=x.strokeStyle='#e8e9e6';x.lineWidth=.55;x.beginPath();x.arc(4,h/2,1.6,0,7);x.stroke();x.fillRect(12.6,h/2-1.7,.7,3.4)},'ior',mul(MX(u,v,.0004,0,.10),MX(0,0,.00262)))})}
  placaC(B,.0640,.0350,L,'esp'+id,MX(u+.0580,(y0+y1)/2-.0040,-.0006));B.pop()}
 // pie negro que inclina la caja hacia atrás; P: matriz de la caja; t: su inclinación
 const pieAZ=(B,P,W,t,D=.2)=>{const s=new THREE.Shape(),w=W*.90/2;s.moveTo(-w,0);s.lineTo(-w+.030,0);s.lineTo(-w+.036,.0060);s.lineTo(w-.036,.0060);s.lineTo(w-.030,0);s.lineTo(w,0);s.lineTo(w-.0040,.0275);s.lineTo(-w+.0040,.0275);s.closePath();const b=.0014;B.add(crease(new THREE.ExtrudeGeometry(s,{depth:.026-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2}).translate(0,0,b-.013),34),MP.cas,mul(P,MX(0,-.0002,-.032,t),MX(0,-(.0290-.0002*Math.cos(t)-.032*Math.sin(t)),0)));const y=.0290-(D-.030)*Math.sin(t);for(const q of[-1,1])B.add(cyl(.0090,0,y+.0030,.0012,24),M.gom,mul(P,MX(q*(W/2-.030),0,-D+.030,t),MX(0,-y,0)))};

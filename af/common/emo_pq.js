@@ -29,8 +29,8 @@ function cajaPQ(B,o={}){const c=ME.azm,{W,H,D,m,ix,ib,it,zm}=CPQ,zf=.0026,bw=W-2
  return B}
 // espalda: chapa crema con la toma de red, el interruptor y la placa. L: renglones de la placa
 const CPY=.0600;function espaldaPQ(O,B,F,L,id){const {W,H,D,m}=CPQ,bw=W-2*m,xr=-.0480;B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(bw-.0120,.0660,.0024,.0008,.014,2),ME.ala,MX(0,.0665,.0004));
- B.add(rbox(.0300,.0330,.0030,.0020,.012,2),M.pla,MX(-xr,CPY+.0040,.0016)).add(rbox(.0220,.0142,.0026,.0008,.012,2),M.pla,MX(-xr,CPY+.0300,.0016)).add(rbox(.0190,.0112,.0050,.0010,.012,2),MP.cas,MX(-xr,CPY+.0300,.0018,0,.10));
- rotulo(B,.0170,.0080,12,(x,a,h)=>{x.fillStyle=x.strokeStyle='#e8e9e6';x.lineWidth=.55;x.beginPath();x.arc(4,h/2,1.6,0,7);x.stroke();x.fillRect(12.6,h/2-1.7,.7,3.4)},'iop',mul(MX(-xr,CPY+.0300,.0018,0,.10),MX(0,0,.00262)));
+ B.add(rbox(.0300,.0330,.0030,.0020,.012,2),M.pla,MX(-xr,CPY+.0040,.0016)).add(rbox(.0220,.0142,.0026,.0008,.012,2),M.pla,MX(-xr,CPY+.0300,.0016));const viv=(o,f)=>B.viva?B.viva(o,f):f();viv({n:'red',t:'bas',m:MX(-xr,CPY+.0300,.0018),w:.0190,h:.0112,z:.0040,eje:'y',a:[-.10,.10],x0:1,f:x=>B.enc&&B.enc(x)},()=>{B.add(rbox(.0190,.0112,.0050,.0010,.012,2),MP.cas,MX(-xr,CPY+.0300,.0018,0,.10));
+ rotulo(B,.0170,.0080,12,(x,a,h)=>{x.fillStyle=x.strokeStyle='#e8e9e6';x.lineWidth=.55;x.beginPath();x.arc(4,h/2,1.6,0,7);x.stroke();x.fillRect(12.6,h/2-1.7,.7,3.4)},'iop',mul(MX(-xr,CPY+.0300,.0018,0,.10),MX(0,0,.00262)))});
  placaC(B,.0640,.0350,L,'esp'+id,MX(-xr-.0580,.0680,.00172));B.pop();
  const q=mul(MX(xr,CPY,-D-.0022),MX(0,0,0,0,Math.PI));cableRed(B,q);O.red=()=>O.sal(enM(F,{p:hacia(q,0,0,.0400),d:rumbo(q,0,0,1),m:q,c:'n'}))}
 // lo impreso en el panel: X(v), Y(v), de milímetros del panel a los del dibujo; TQ, el turquesa con el que se unen los mandos

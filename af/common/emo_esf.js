@@ -43,8 +43,8 @@ function fuenteAT(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,kn,sw,ti,hx,h
  O.V=mandoG(O,F,atX(kn[0]),atY(kn[1]),{a0:-150,a1:150,v1:10,rd:.0330,dib(b){b.add(lathe([[0,.0004],[.0176,.0004],[.0176,.0020],[.0166,.0032],[.0160,.0200],[0,.0200]],.0007,96,{mod:KN(36,.018),r0:.0164}),atNeg,AZ).add(lathe([[0,.0196],[.0162,.0196],[.0164,.0206],[.0164,.0222],[.0154,.0232],[0,.0234]],.0006,64),M.wht,AZ).add(cyl(.0150,.0228,.02372,.0002,48),atTap,AZ).add(rbox(.0009,.0140,.0004,.0001,.01,1),M.blk2,MX(0,.0074,.0237))}});
  O.S=mandoG(O,F,atX(sw[0]),atY(sw[1]),{a0:-26,a1:26,v0:0,v1:2,rd:.0180,k:.95});
  O.led=hy.map(y=>piloto(O,mul(F,Q(lx,y)),PIV,PIVo,.0014));
- // p: 0, las dos tomas de los extremos (0 a 10 kV); 1, las dos de abajo (0 a 5 kV)
- O.selec=(p,on)=>{O.S.pon(p?2:1);O.led[0](on&&!p);O.led[1](on&&p);O.led[2](on)};
+ // el selector, en i (0, las dos tomas de arriba; 1, las de los extremos, de 0 a 10 kV; 2, las dos de abajo), y los pilotos de las que tienen tensión
+ O.luces=(i,on)=>{O.S.pon(i);O.led[0](on&&i<2);O.led[1](on&&i!==1);O.led[2](on&&i>0)};
  O.lee=v=>L.set(v===null?'off':(s=>s.slice(0,2)+s.slice(2))(String(Math.round(Math.abs(v)*10)).padStart(3,'0').slice(-3)));
  L.dom=()=>{const e=Disp.prototype.dom.call(L);e.style.boxShadow='0 0 0 3px #7cc3c4,0 0 0 4px rgba(20,30,45,.28),0 3px 9px rgba(20,30,45,.18)';return e};
  O.cen=()=>hacia(O.W,0,.11,0);O.vista=()=>{const m=mul(O.W,F),n=rumbo(m,0,0,1);return [hacia(m,0,.082,0),TALL?.62:.48,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]};return O}

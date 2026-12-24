@@ -12,24 +12,25 @@ const MU0=4e-7*Math.PI,OM=2*Math.PI*50,ACORE=9e-4,LCORE=.36,DEL=.20;
 const mur=B=>(900+4100*Math.pow(B/.9,2)*Math.exp(1-Math.pow(B/.9,3)))/(1+Math.pow(B/1.75,10)); // permeabilidad relativa de la chapa según la inducción máxima
 const cad=(a,b)=>[a[0]+b[0],a[1]+b[1]],cmu=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cdi=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},cab=a=>Math.hypot(a[0],a[1]);
 let RED=1; // la tensión de la red no es del todo constante
-function solve(){const N1=TAPV[S.n[0]],N2=TAPV[S.n[1]],E=S.trip?0:FTO[S.tap]*1.04*RED,RE1=.25+.05+10*S.rh+.01+.05,Zs=[RE1+.2*N1/140+.02,OM*N1*N1/LAB.d],ce=S.part===1,RL=.01+.07,Z2=ce?[.2*N2/140+.02+RL,OM*N2*N2/LAB.d]:null;
+function solve(){const N1=TAPV[S.n[0]],N2=TAPV[S.n[1]],E=S.trip||SRC.sinRed?0:FTO[S.tap]*1.04*RED,RE1=.25+.05+10*S.rh+.01+.05,Zs=[RE1+.2*N1/140+.02,OM*N1*N1/LAB.d],ce=S.part===1,RL=.01+.07,Z2=ce?[.2*N2/140+.02+RL,OM*N2*N2/LAB.d]:null;
  let B=.3,F=[0,0],T=[1,0];for(let i=0;i<60;i++){const Rc=LCORE/(MU0*mur(B)*ACORE)+LAB.j;T=[Rc*Math.cos(DEL),Rc*Math.sin(DEL)];if(Z2)T=cad(T,cdi([0,OM*N2*N2],Z2));F=cdi([E,0],cad(cmu(T,[Zs[0]/N1,Zs[1]/N1]),[0,OM*N1]));const b=Math.SQRT2*cab(F)/ACORE;if(Math.abs(b-B)<1e-7){B=b;break}B+=.5*(b-B)}
  const I1=cmu(F,[T[0]/N1,T[1]/N1]),V1=cad([E,0],cmu(I1,[-RE1,0])),e2=OM*N2*cab(F),I2=Z2?e2/cab(Z2):0;return {I1:cab(I1),I2,V1:cab(V1),V2:Z2?I2*RL:e2,B}}
 let NOW={I1:0,I2:0,V1:0,V2:0,B:0},tT=0;
 function mide(){NOW=solve();const r=NOW,p=POL.map(o=>podP(o.pos)),am=(i,I)=>p[i].fn==='OHM'||p[i].fn==='CAP'?null:p[i].id==='ACA10'?I*LAB.g[i]:0;let ch=A1.lee(am(0,r.I1));ch=A2.lee(am(2,r.I2))||ch;ch=VM.lee(p[1].fn==='OHM'||p[1].fn==='CAP'?null:p[1].fn==='ACV'?(S.sw?r.V2:r.V1)*LAB.g[1]:0)||ch;const k=r.I1/3,k2=r.I2/3;for(const n of['P1','P2','P3','P4'])COR.set(n,k);COR.set('G1',-k2);COR.set('G2',-k2);zumba();if(ch)refresca();return ch}
-// el núcleo zumba al doble de la frecuencia de la red, tanto más cuanto más se imana; la fuente, siempre un poco
-SON.capa('nuc',{osc:[[100,1],[200,.52],[300,.30],[400,.20],[500,.10],[600,.09],[800,.04]],g:.030,p:()=>NUC.g.position});SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRC.g.position});
-function zumba(){SON.pon('nuc',Math.min(1.6,Math.pow(NOW.B/.75,2)),1,.05);SON.pon('src',1)}SON.alAbrir(()=>setTimeout(zumba,120));
+// el núcleo zumba al doble de la frecuencia de la red, tanto más cuanto más se imana
+SON.capa('nuc',{osc:[[100,1],[200,.52],[300,.30],[400,.20],[500,.10],[600,.09],[800,.04]],g:.030,p:()=>NUC.g.position});
+function zumba(){SON.pon('nuc',Math.min(1.6,Math.pow(NOW.B/.75,2)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
 // la red fluctúa un poco; si por la fuente pasan más de 5 A, el disyuntor salta al cabo de un momento
 setInterval(()=>{if(document.hidden)return;RED=cl(RED+(Math.random()-.5)*.0012,.997,1.003);mide();if(NOW.I1>5.5){if(++tT>1){tT=0;S.trip=1;SRC.salta(1);SON.salto(SRC.g.position);mide();sig()}}else tT=0},1100);
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();invalidate()};
+const sig=()=>{mcSync();invalidate()};SRC.alRed=()=>{tT=0;mide();sig()};
 function setTap(i){i=cl(Math.round(i),0,6);if(i===S.tap)return;S.tap=i;SON.saca(SRC.g.position);mide();sig()}
 function setRh(u){u=cl(u,0,1);if(u===S.rh)return;SON.cursor(RHE.g.position,(u-S.rh)*.27);S.rh=u;RHE.set(u);mide();sig()}
 function setN(s,i){i=cl(Math.round(i),1,7);if(i===S.n[s])return;S.n[s]=i;CLB[s].pon(i);cablesB(s);SON.saca(NUC.g.position);SON.enchufa(NUC.g.position,.9);mide();sig()}
 function setSw(v){if(v===S.sw)return;S.sw=v;SON.palanca(SWB.g.position);mide();sig()}
 function setDial(i,id){if(S.d[i]===id)return;S.d[i]=id;POL[i].set(id);SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
-function rearma(){if(!S.trip)return;S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.2);mide();sig()}
+// si no ha saltado, el botón solo se hunde un poco
+function rearma(){if(!S.trip){SRC.aprieta();SON.boton(SRC.g.position,.6);return}S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.2);mide();sig()}
 function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;secu();COR.pon();if(a!==b)for(const q of[A2,NUC])b?SON.enchufa(q.g.position):SON.saca(q.g.position);mide();sig()}
 // en la parte II el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
 function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb.visible=on;if(on){cable('G1');cable('G2')}else{const p=hacia(NUC.W,0,.0001,0);HZ.quita('G1',p);HZ.quita('G2',p)}}
@@ -41,7 +42,8 @@ let LK='';
 const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl.e),A1.sal(A1.cl['10A'])],P3:()=>[A1.sal(A1.cl.COM),CLB[0].sal('ta')],P4:()=>[CLB[0].sal('ba'),SRC.sal(SRC.cl.b)],Y1:()=>[CLB[0].sal('tb'),SWB.sal(SWB.cl.i1)],K1:()=>[CLB[0].sal('bb'),SWB.sal(SWB.cl.i3)],Y2:()=>[CLB[1].sal('ta'),SWB.sal(SWB.cl.i2)],K2:()=>[CLB[1].sal('ba'),SWB.sal(SWB.cl.i4)],YV:()=>[SWB.sal(SWB.cl.ca),VM.sal(VM.cl.V)],KV:()=>[SWB.sal(SWB.cl.cb),VM.sal(VM.cl.COM)],G1:()=>[CLB[1].sal('tb'),A2.sal(A2.cl['10A'])],G2:()=>[CLB[1].sal('bb'),A2.sal(A2.cl.COM)]})[k]();
 const VIA={S:{},T:{}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
 // los cuatro que van de las bobinas al conmutador son cortos: se curvan en el aire
-function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,/^[YK][12]$/.test(k)?arcoC(a,b,.62,.004,.62):v.v,v)}
+const ARC={Y1:[.62,.004,.62],K1:[.62,.004,.62],Y2:[.62,.004,.62],K2:[.84,.004,.84]};
+function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,ARC[k]?arcoC(a,b,...ARC[k]):v.v,v)}
 function cablesB(s){for(const k of s?['Y2','K2','G1','G2']:['P3','Y1','P4','K1'])if(k[0]!=='G'||S.part===1)cable(k);COR.pon()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redC(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
  for(const [k,o] of[['a1',A1],['a2',A2],['vm',VM]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
@@ -49,7 +51,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC]
 const VW={S:[0,.58],T:[-.02,.60],P:[0,.58]};
 function applyState(){PU.a=ftA(S.tap);PU.z=0;SRC.puente(PU.a,0);SRC.salta(S.trip);RHE.set(S.rh);CLB.forEach((c,i)=>c.pon(S.n[i]));PX=S.sw?1:-1;SWB.gira(PX);POL.forEach((o,i)=>o.set(S.d[i]));if(LK){cablesB(0);cablesB(1);secu();COR.pon()}mide();invalidate()}
 let PX=-1,FA=0;const PU={a:0,z:0};
-function paso(dt){let mv=false;const X=S.sw?1:-1;if(PX!==X){const d=X-PX,q=dt*14;PX=Math.abs(d)<=q?X:PX+Math.sign(d)*q;SWB.gira(PX);mv=true}
+function paso(dt){let mv=SRC.suelta(dt);const X=S.sw?1:-1;if(PX!==X){const d=X-PX,q=dt*14;PX=Math.abs(d)<=q?X:PX+Math.sign(d)*q;SWB.gira(PX);mv=true}
  // el puente de la fuente sale de sus hembrillas, gira hasta la toma elegida y vuelve a entrar
  {const A=ftA(S.tap),d=A-PU.a;if(d||PU.z){if(Math.abs(d)>.01){if(PU.z<.0100)PU.z=Math.min(.0100,PU.z+dt*.09);else{const q=dt*620;PU.a=Math.abs(d)<=q?A:PU.a+Math.sign(d)*q}}else{PU.a=A;PU.z=Math.max(0,PU.z-dt*.09);if(!PU.z)SON.enchufa(SRC.g.position,.8)}SRC.puente(PU.a,PU.z);mv=true}}
  const on=AUGON&&NOW.I1>1e-3;if(on){FA+=dt*2*Math.PI*.55;const s=Math.sin(FA);COR.anda(true,dt,Math.cos(FA-.5));FLU.visible=true;const k=Math.min(1,Math.sqrt(NOW.B/.5));for(const l of LFL){l.m.opacity=(.08+.85*k)*Math.abs(s);l.sen(s)}FLB.material.opacity=.25+.75*Math.abs(s);mv=true}else if(FLU.visible){FLU.visible=false;COR.anda(false,0,0);mv=true}return mv}

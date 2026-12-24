@@ -24,31 +24,29 @@ function onda(){const o=osci(cu>=0?cu:S.c),f=fG(),H=.5/f,E=S.on&&cu>=0&&pl===1?F
 function disparo(q){if(!q.E)return 0;const lv=S.gs===2?1.15*q.E:0,n=S.gs===2?Math.min(4000,Math.ceil(q.H/(.02/q.o.w*2*Math.PI))):4000,h=(S.gs===2?Math.min(q.H,3*2*Math.PI/q.o.w):2*q.H)/n;let a=q.v(0);for(let i=1;i<=n;i++){const b=q.v(i*h);if(a<lv&&b>=lv)return (i-(b-lv)/(b-a||1))*h;a=b}return 0}
 /* ----- lo que se ve en la pantalla ----- */
 // s lleva escrito todo lo que cambia el dibujo; la señal se calcula aquí mismo
-function senal(x,X,Y,s,u){const q=onda(),t0=disparo(q),td=OTD[S.td]*LAB.gT,vd=OVD[S.vd]/LAB.gV,SW=10.6,n=1300,P=[],B=[],z={},yy=v=>Y(cl(v/vd+S.py,-4.6,4.6)),wd=2*Math.PI/q.o.w/td; // wd: cuadros que ocupa un periodo
+// OSC.ent, x10, pend: su palanca de entrada (1, MASA: llega 0 V), la tecla × 10 y la de la pendiente del disparo
+function senal(x,X,Y,s,u){const q=onda();if(OSC.ent===1){q.E=0;q.v=(t,z)=>{if(z)z.b=z.e=0;return 0}}const t0=disparo(q)+(OSC.pend?q.H:0),td=OTD[S.td]*LAB.gT*(OSC.x10?.1:1),vd=OVD[S.vd]/LAB.gV,SW=10.6,n=1300,P=[],B=[],z={},yy=v=>Y(cl(v/vd+S.py,-4.6,4.6)),wd=2*Math.PI/q.o.w/td; // wd: cuadros que ocupa un periodo
  if(wd>.055||!q.E||S.gs!==2)for(let i=0;i<=n;i++){const d=i/n*SW,a=d+S.px;if(a<-.1||a>10.1){P.push(null);continue}P.push([X(a),yy(q.v(t0+d*td))])}
  else{// no se distinguen las oscilaciones: una banda entre las dos envolventes, que se apaga hasta quedar en una línea
   const m=700;for(let i=0;i<m;i++){const d=(i+.5)/m*SW,a=d+S.px;if(a<-.1||a>10.1){P.push(null);continue}q.v(t0+d*td,z);if(z.e/vd>.03){B.push([X(a)-u*SW/m*.55,yy(z.b+z.e),yy(z.b-z.e),Math.min(1,.55+.4*z.e/(2*q.E)),u*SW/m*1.1]);P.push(null)}else P.push([X(a),yy(z.b)])}}
  oxTrazo(x,P,u,B)}
 const oscSync=()=>{const k=[S.on,cu,pl===1,S.td,S.vd,S.px.toFixed(3),S.py.toFixed(3),S.gm,S.gr.toFixed(3),S.gs,S.ga.toFixed(2)].join('|');if(OSC.D.set(k))invalidate();const t=otTxt(S.td)+'/div   '+ovTxt(S.vd)+'/div';if(CAPO._t!==t){CAPO._t=t;CAPO.innerHTML='<b>'+otTxt(S.td)+'</b>/div <i></i><b>'+ovTxt(S.vd)+'</b>/div'}};
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();oscSync();zumba();invalidate()};
-let gT=0;const girM=(p,v=1)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',1500+500*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
+const sig=()=>{mcSync();oscSync();invalidate()};
 const ent=(v,n)=>cl(Math.round(v),0,n);
 function setTd(v){v=ent(v,19);if(v===S.td)return;S.td=v;OSC.T.pon(v);SON.muesca(OSC.g.position,.8,1.1);sig()}
 function setVd(v){v=ent(v,9);if(v===S.vd)return;S.vd=v;OSC.V.pon(v);SON.muesca(OSC.g.position,.8,1.3);sig()}
-function setPx(v){v=cl(v,-5,5);if(v===S.px)return;S.px=v;OSC.X.pon(v);girM(OSC.g.position,.7);sig()}
-function setPy(v){v=cl(v,-4,4);if(v===S.py)return;S.py=v;OSC.Y.pon(v);girM(OSC.g.position,.7);sig()}
+function setPx(v){v=cl(v,-5,5);if(v===S.px)return;S.px=v;OSC.X.pon(v);sig()}
+function setPy(v){v=cl(v,-4,4);if(v===S.py)return;S.py=v;OSC.Y.pon(v);sig()}
 function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(GEN.g.position);sig()}
-function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);girM(GEN.g.position);sig()}
+function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);sig()}
 function setGs(v){v=ent(v,2);if(v===S.gs)return;S.gs=v;GEN.S.pon(v);SON.muesca(GEN.g.position);sig()}
-function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);girM(GEN.g.position);sig()}
-function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;GEN.led(v);SON.palanca(GEN.g.position);sig()}
+function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);sig()}
+// su interruptor está detrás. mu: ya ha sonado
+function setOn(v,mu){v=v?1:0;if(v===S.on)return;S.on=v;GEN.led(v);vivPon(GEN.B,'red',v);if(!mu)SON.bascula(GEN.g.position);sig()}GEN.B.enc=v=>setOn(v,1);
 function setC(i){if(i===S.c)return;S.c=i;if(!PAR[S.part].includes(i)){const p=PAR.findIndex(q=>q.includes(i));if(p>=0)S.part=p}rotulos();sig()}
 function setPart(p){if(p===S.part)return;S.part=p;if(!PAR[p].includes(S.c)){S.c=PAR[p][0];rotulos()}sig()}
 const rotulos=()=>{const q=SOL[S.c];RT.so.pon(q.n+' ESPIRAS','Ø '+Math.round(q.d*1000)+' mm,  l = '+Math.round(q.l*1000)+' mm')};
-// la bobina de excitación zumba con la frecuencia del generador; con la onda cuadrada se oyen también sus armónicos
-SON.capa('exs',{osc:[[1,1]],g:.030,p:()=>EXC.g.position});SON.capa('exc',{osc:[[1,1],[3,.33],[5,.20],[7,.14],[9,.11]],g:.022,p:()=>EXC.g.position});
-function zumba(){const f=fG(),v=S.on*Math.sqrt(S.ga/10)*cl((f-30)/90,0,1)*cl((14e3-f)/4e3,0,1);SON.pon('exs',S.gs===2?0:v,f);SON.pon('exc',S.gs===2?v:0,f)}SON.alAbrir(()=>setTimeout(zumba,120));
 /* ----- el relevo de los solenoides: primero salen las clavijas; después, el que estaba vuelve a su sitio y el nuevo ocupa el suyo, llevados por encima de los demás; al final se enchufan las clavijas ----- */
 let cu=S.c,pl=1;const us=SOL.map((_,i)=>+(i===cu)),QY=V3(0,1,0),Q0=new THREE.Quaternion(),Q1=new THREE.Quaternion(),MB=new THREE.Matrix4(),VC=V3(),V1=V3(),TIE=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)); // de pie → tumbado, con las hembrillas hacia −x
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -78,7 +76,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OSC]
  {const p=TALL?hacia(EXC.W,-EXB.L/2-.1720,0,-.1120):hacia(EXC.W,-EXB.L/2-.0950,0,.0640);RT.so.position.set(p.x,.0003,p.z);RT.so.rotation.y=EXC.g.rotation.y;const q=hacia(CAJ.W,0,0,CX6.d/2+.0230);RT.caj.position.set(q.x,.0003,q.z);RT.caj.rotation.y=CAJ.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[-.04,.50],T:[.02,.62],P:[-.02,.56]};
-function applyState(){OSC.T.pon(S.td);OSC.V.pon(S.vd);OSC.X.pon(S.px);OSC.Y.pon(S.py);GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(S.on);cu=S.c;pl=1;us.fill(0);us[cu]=1;if(LK){SOL.forEach((_,i)=>pose(i,us[i]));clavijas();COR.pon()}rotulos();oscSync();zumba();invalidate()}
+function applyState(){OSC.T.pon(S.td);OSC.V.pon(S.vd);OSC.X.pon(S.px);OSC.Y.pon(S.py);GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(S.on);vivPon(GEN.B,'red',S.on,1);cu=S.c;pl=1;us.fill(0);us[cu]=1;if(LK){SOL.forEach((_,i)=>pose(i,us[i]));clavijas();COR.pon()}rotulos();oscSync();invalidate()}
 /* ----- a cámara lenta: el generador cambia de signo cada 3 s; tras cada cambio, la corriente del solenoide y los condensadores oscila y se amortigua ----- */
 let fa=0;function paso(dt){let mv=relevo(dt);if(AUGON){if(!AUG.visible)campos();fa=(fa+dt)%6;const h=fa%3,sg=fa<3?1:-1,on=S.on&&S.ga>0?Math.sqrt(S.ga/10):0,i1=sg*(h/1.5-1)*on,i2=pl===1&&cu>=0?sg*Math.exp(-h/.85)*Math.sin(2*Math.PI*h/.60)*on:0;COR.set('R1',i1);COR.set('R2',-i1);COR.set('Y1',i2*1.3);COR.set('Y2',-i2*1.3);COR.anda(true,dt);AUG.lin(i1,i2);mv=true}else if(AUG.visible){AUG.visible=false;COR.anda(false,0);mv=true}return mv}
 /* ----- líneas de los dos campos (se calculan la primera vez que se piden; las del solenoide, una vez por solenoide) ----- */

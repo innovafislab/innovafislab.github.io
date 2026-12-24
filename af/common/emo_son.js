@@ -34,6 +34,7 @@ const SON=(()=>{const K='ifl:mudo';let c=null,M=null,on=true,A=[];try{on=localSt
   muesca(p,v=1,k=1){this.roce({f:[['bandpass',2100*k,1.6]],v:.17*v,a:.0006,d:.011,p});this.golpe([[310*k,.075,.030],[870*k,.050,.020],[1930*k,.026,.012]],v,p);this.roce({f:[['bandpass',3000*k,1.8]],v:.07*v,a:.0006,d:.008,p,t:.022});this.golpe([[420*k,.030,.018]],v,p,.022)},
   // conmutador de palanca: dos golpes secos, el de la leva y el del contacto
   palanca(p,v=1){this.roce({f:[['bandpass',1700,1.1]],v:.24*v,a:.0006,d:.016,p});this.golpe([[240,.11,.045],[690,.07,.028],[1540,.035,.016]],v,p);this.golpe([[330,.06,.03],[980,.035,.018]],v,p,.030)},
+  bascula(p,v=1){this.palanca(p,v)},desliza(){},
   // clavija que entra en su hembrilla: roce del metal y tope; al salir, solo el roce y un chasquido
   enchufa(p,v=1){this.roce({f:[['bandpass',3400,1.3],['highpass',1200]],v:.10*v,a:.012,s:.018,d:.030,p});this.golpe([[1240,.030,.030],[2650,.022,.022],[380,.060,.035]],v,p,.046);this.roce({f:[['bandpass',2300,1.2]],v:.13*v,a:.0006,d:.012,p,t:.046})},
   saca(p,v=1){this.roce({f:[['bandpass',2900,1.2],['highpass',1000]],v:.11*v,a:.006,s:.014,d:.020,p});this.golpe([[1650,.020,.018],[520,.030,.022]],v,p,.022)},

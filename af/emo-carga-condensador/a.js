@@ -1,6 +1,6 @@
 /* ================= el montaje de la ficha ================= */
 // En serie: fuente, conmutador, resistencias, polímetro y condensador. Con el conmutador en a, la fuente carga el condensador; en b, se descarga por las mismas resistencias. Rojo, de la fuente al polímetro; azul, del polímetro de vuelta a la fuente
-const SRC=fuente12({k:'src',cl:{p:['r',-142],n:['b',-72]},enc:{m:['n','b',-66]}}),SWB=conmu('sw',{cl:{a:['a','r',74],b:['b','b',38]}});
+const SRC=fuente12({k:'src',cl:{p:['r',-142],n:['b',-72]},enc:{m:['n','b',-66]}}),SWB=conmu('sw',{cl:{a:['a','r',74],b:['b','b',72]}});
 // las cuatro resistencias van en cadena; la clavija roja móvil sale del nudo que sigue a la primera, a la segunda, a la tercera o a la cuarta
 const CRB=cajaN('cr',{pon(B){const y=CN6.h,a=-Math.PI/2;resE(B,MX(-.0250,y,-CN6.zo,0,a));resE(B,MX(.0250,y,-CN6.zo,0,a));resE(B,MX(CN6.cx[2]+CN6.xi,y,0));resE(B,MX(.0250,y,CN6.zo,0,a))}}),SITR=[[1,-1,-1,0],[2,-1,-1,0],[2,1,1,1],[1,-1,1,1]];
 const CCB=cajaN('cc',{pon(B){capE(B,MX(-.0250,CN6.h,CN6.zi,0,-Math.PI/2))}}),BOT=caja32('bot',{gir:1}),CRO=cronometro('cro'),MET=polimetro({k:'a1',col:'ve',pos:'DCA20µ',cl:{mA:['r',-168],COM:['b',-12]}});

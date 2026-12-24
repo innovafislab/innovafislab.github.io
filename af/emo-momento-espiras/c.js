@@ -9,7 +9,7 @@ const initState=()=>({part:0,e:0,a:90,T:0,z:0,dz:0,on:1,vb:12,lb:2,oe:1,ge:[9,0,
 const D={f:0,w:0,a:90,q:0,Tq:null,tl:9,on:1};
 /* ================= física ================= */
 const RCB=4.31,CHB=MU0*HC.n*Math.pow(.8,1.5)/HC.R; // bobinas en serie con sus cables, en ohmios; campo en el centro por cada amperio
-const Ib=()=>S.on?Math.min(S.lb,S.vb/RCB):0,ie=()=>{const V=S.oe?S.ge[0]+S.ge[1]:0,L=S.oe?S.ge[2]+S.ge[3]:0,ce=cu===S.e&&us[S.e]===1,I=ce?V/REC:0;return I>L?{I:L,V:L*REC,lim:1}:{I,V,lim:0}},Ie=()=>ie().I,area=i=>Math.PI*ESP[i].d*ESP[i].d/4;
+const con=()=>S.on&&!SRB.sinRed,Ib=()=>con()?Math.min(S.lb,S.vb/RCB):0,ie=()=>{const V=S.oe?S.ge[0]+S.ge[1]:0,L=S.oe?S.ge[2]+S.ge[3]:0,ce=cu===S.e&&us[S.e]===1,I=ce?V/REC:0;return I>L?{I:L,V:L*REC,lim:1}:{I,V,lim:0}},Ie=()=>ie().I,area=i=>Math.PI*ESP[i].d*ESP[i].d/4;
 // par que el campo hace sobre la espira cuando su normal forma el ángulo x (rad) con el eje de las bobinas; tira de ella hacia ángulos menores
 const parM=x=>cu<0?0:CHB*LAB.kc*Ib()*Ie()*ESP[cu].n*area(cu)*Math.sin(x);
 const TMX=3.1e-3*TB.br,TMI=-.15e-3*TB.br; // hasta dónde se puede girar el índice: la escala del canto, de 0 a 3 mN
@@ -19,14 +19,12 @@ const eqT=f=>(S.T*LAB.kt+S.z+S.dz-parM(D.a*DEG+f))/TBK-f;
 function barra(dt){const n=Math.max(1,Math.ceil(dt/.005)),h=dt/n;let mv=false;for(let i=0;i<n;i++){const e=eqT(D.f);if(Math.abs(D.w)<.0008&&(Math.abs(e)<.0003||Math.abs(D.f)>=TB.fm&&e*D.f>0)){D.w=0;continue}D.w+=(W0*W0*e-2*ZET*W0*D.w)*h;D.f+=D.w*h;mv=true;if(Math.abs(D.f)>TB.fm){D.f=Math.sign(D.f)*TB.fm;if(D.w*D.f>0){if(Math.abs(D.w)>.12)SON.golpe([[1850,.030,.05],[3900,.016,.03],[620,.03,.03]],Math.min(1,Math.abs(D.w)),BAL.g.position);D.w*=-.12}}}if(mv){BAL.gira(D.f);cuelga();hilos()}return mv}
 const quieta=()=>{for(let i=0;i<4000;i++)if(!barra(.02))break};
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();D.tl=9;zumba();invalidate()};
-let gT=0;const girM=(p,v=1,f=1500)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',f+f/3*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
-SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRB.g.position});const zumba=()=>SON.pon('src',(S.on+S.oe)*.65);SON.alAbrir(()=>setTimeout(zumba,120));
-function setT(v,k){v=cl(v,TMI,TMX);if(v===S.T)return;if(!k)D.Tq=null;S.T=v;BAL.lee(v);girM(BAL.g.position,1.1,900);sig()}
-function setZ(v){v=cl(v,-1e-4,1e-4);if(v===S.z)return;S.z=v;BAL.cero(v/1e-4*3.2);girM(BAL.g.position,.9,1100);sig()}
-function setVb(v){v=cl(v,0,12);if(v===S.vb)return;S.vb=v;SRB.V.pon(v);girM(SRB.g.position);sig()}
-function setLb(v){v=cl(v,0,2);if(v===S.lb)return;S.lb=v;SRB.A.pon(v);girM(SRB.g.position);sig()}
-const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setGe(q,v){v=cl(v,0,MF[q][1]);if(v===S.ge[q])return;S.ge[q]=v;SRE[MF[q][0]].pon(v);girM(SRE.g.position,.8);sig()}
+const sig=()=>{mcSync();D.tl=9;invalidate()};SRB.alRed=()=>sig();
+function setT(v,k){v=cl(v,TMI,TMX);if(v===S.T)return;if(!k)D.Tq=null;S.T=v;BAL.lee(v);sig()}
+function setZ(v){v=cl(v,-1e-4,1e-4);if(v===S.z)return;S.z=v;BAL.cero(v/1e-4*3.2);sig()}
+function setVb(v){v=cl(v,0,12);if(v===S.vb)return;S.vb=v;SRB.V.pon(v);sig()}
+function setLb(v){v=cl(v,0,2);if(v===S.lb)return;S.lb=v;SRB.A.pon(v);sig()}
+const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setGe(q,v){v=cl(v,0,MF[q][1]);if(v===S.ge[q])return;S.ge[q]=v;SRE[MF[q][0]].pon(v);sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRB.pon(v);SON.boton(SRB.g.position,1.1);sig()}
 function setOe(v){v=v?1:0;if(v===S.oe)return;S.oe=v;SRE.pon(v);SON.boton(SRE.g.position,1.1);sig()}
 function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.muesca(MIB.g.position,1,.8);sig()}
@@ -71,9 +69,9 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];HEL.sit(...L.hel);BAL.sit(L.he
  for(const [k,o] of[['mb',MIB],['me',MIE]]){const p=hacia(o.W,0,0,.0250);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[.0,.40],T:[.0,.54],P:[.0,.40]};
-function applyState(){D.a=S.a;D.on=1;cu=S.e;us.fill(0);us[cu]=1;if(S.ini){S.ini=0;S.T=parM(S.a*DEG)/LAB.kt}D.f=0;D.w=0;D.Tq=null;BAL.lee(S.T);BAL.cero(S.z/1e-4*3.2);BAL.orienta(S.a*DEG);SRB.V.pon(S.vb);SRB.A.pon(S.lb);SRB.pon(S.on);MF.forEach(([k],i)=>SRE[k].pon(S.ge[i]));SRE.pon(S.oe);MIB.set(S.db);MIE.set(S.de);if(LK){ESP.forEach((_,i)=>pose(i,us[i]));quieta();BAL.gira(D.f);cuelga();hilos()}mide();SRE.ya();zumba();invalidate()}
+function applyState(){D.a=S.a;D.on=1;cu=S.e;us.fill(0);us[cu]=1;if(S.ini){S.ini=0;S.T=parM(S.a*DEG)/LAB.kt}D.f=0;D.w=0;D.Tq=null;BAL.lee(S.T);BAL.cero(S.z/1e-4*3.2);BAL.orienta(S.a*DEG);SRB.V.pon(S.vb);SRB.A.pon(S.lb);SRB.pon(S.on);MF.forEach(([k],i)=>SRE[k].pon(S.ge[i]));SRE.pon(S.oe);MIB.set(S.db);MIE.set(S.de);if(LK){ESP.forEach((_,i)=>pose(i,us[i]));quieta();BAL.gira(D.f);cuelga();hilos()}mide();SRE.ya();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
-function mide(){const am=(o,I,g)=>{const p=podP(o.pos);return o.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*g*(1+gauss()*.0004):0)},a=am(MIB,Ib(),LAB.gB),b=am(MIE,Ie(),LAB.gE);SRB.lim(S.on&&S.vb/RCB>S.lb+1e-9);const g=ie();SRE.cv(S.oe&&!g.lim);SRE.cc(S.oe&&g.lim);const c=SRE.marca(g.I,g.V);if(a||b)refresca();if(c)invalidate();return a||b||c}
+function mide(){const am=(o,I,g)=>{const p=podP(o.pos);return o.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*g*(1+gauss()*.0004):0)},a=am(MIB,Ib(),LAB.gB),b=am(MIE,Ie(),LAB.gE);SRB.lim(con()&&S.vb/RCB>S.lb+1e-9);const g=ie();SRE.cv(S.oe&&!g.lim);SRE.cc(S.oe&&g.lim);const c=SRE.marca(g.I,g.V);if(a||b)refresca();if(c)invalidate();return a||b||c}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
 function paso(dt){let mv=relevo(dt);if(D.a!==S.a){const e=S.a-D.a,p=dt*110;D.a=Math.abs(e)<=p?S.a:D.a+Math.sign(e)*p;BAL.orienta(D.a*DEG);cuelga();mv=true}
  if(D.Tq!==null){const e=D.Tq-S.T,p=dt*2.6e-4;setT(Math.abs(e)<=p?D.Tq:S.T+Math.sign(e)*p,1);if(S.T===D.Tq)D.Tq=null;mv=true}

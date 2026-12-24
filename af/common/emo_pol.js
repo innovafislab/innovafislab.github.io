@@ -41,7 +41,7 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  B.add(crease(new THREE.ExtrudeGeometry((()=>{const s=rrS(new THREE.Shape(),-.0370,.1330,.0370,.1722,.0040);s.holes.push(rrS(new THREE.Path(),-.0336,.1364,.0336,.1688,.0020));return s})(),{depth:.0008,bevelEnabled:true,bevelThickness:.0006,bevelSize:.0006,bevelOffset:-.0006,bevelSegments:2,curveSegments:6}),40),poMar,MX(0,0,-.0004));
  const pm=mat('#ffffff',.30,0,{map:L.t,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1,nocast:true,dust:.03,id:'polcd'});B.add(new THREE.PlaneGeometry(.0676,.0328),pm,MX(0,.1526,.0001));
  // interruptor y tornillo; hembrillas
- B.add(rbox(.0110,.0062,.0026,.0010,.006,2),mat('#e2452c',.42,0,{cloud:.2,id:'popw'}),MX(-.0320,.1298,.0006));
+ vivaE(B,{n:'on',t:'tec',m:MX(-.0320,.1298,.0006),w:.0110,h:.0062,z:.0014,c:.0009,fija:1,x0:1,f:x=>O.apaga(!x)},()=>B.add(rbox(.0110,.0062,.0026,.0010,.006,2),mat('#e2452c',.42,0,{cloud:.2,id:'popw'}),MX(-.0320,.1298,.0006)));
  for(const [j,x] of Object.entries(PO.J)){const m=MX(x,PO.ys,-.0002);B.add(ring(.0040,.0080,-.0004,.0012,.0005,34),j==='COM'?M.pla:SKC.r,mul(m,AZ)).add(ring(.0021,.0041,-.0010,.0008,.0003,24),M.pla,mul(m,AZ)).add(lathe([[.0022,.0003],[0,.0003]],.0001,16),M.blk2,mul(m,AZ))}
  // clavijas puestas en sus bornes: o.cl = {borne: [color, hacia dónde sale el cable]}
  // o.quita: van aparte, en O.cb, porque a veces no están
@@ -60,6 +60,8 @@ Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.
  S.done();O.S=S;O.gs=g;O.J=j=>mul(F,MX(PO.J[j],PO.ys,.0008));
  // el valor se refresca unas tres veces por segundo, como en un polímetro de verdad (O.ms, si el tiempo del montaje va más deprisa)
  let t0=0,ul='',pd=0,vl=null;O.set=id=>{O.pos=id;const p=podP(id);g.rotation.z=-p.an*DEG;t0=0;O.lee(vl)};O.lee=v=>{vl=v;const p=podP(O.pos),s=O.off?'off':polL(v,p);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now(),q=s.split('|').slice(3).join();const ms=O.ms||330;if(q===ul&&now-t0<ms){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl))refresca()},ms+5-(now-t0));return false}ul=q;t0=now;clearTimeout(pd);pd=0;return L.set(s)};
+ // con su tecla roja se apaga la pantalla
+ O.apaga=v=>{O.off=!!v;t0=0;O.lee(vl);refresca()};
  // dónde cae un punto del frente, respecto del selector: ángulo (grados, 0 arriba) y distancia
  O.ang=p=>{const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x-PO.cx,q.y-PO.cy)/DEG,Math.hypot(q.x-PO.cx,q.y-PO.cy)]};
  // O.tumba(v): tumbado (true) o apoyado en su pata; vale desde la siguiente vez que se coloca

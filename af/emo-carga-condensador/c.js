@@ -10,15 +10,13 @@ const D={sw:0,V:10,I:0,tl:9,tr:9,ch:true,pend:0,av:0};
 /* ================= física ================= */
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 const RA=1e4,CNOM=[4.7e-6,32e-6,32e-6],Ck=i=>CNOM[i]*LAB.kC[i]; // RA: resistencia del polímetro en microamperios
-const Rs=()=>{let r=RA;for(let i=0;i<S.n;i++)r+=1e6*LAB.kR[i];return r},Cs=()=>S.c===2?Ck(1)+Ck(2):Ck(S.c),fem=()=>S.on&&S.A>.004?S.V*LAB.gV:0,uC=()=>S.u[S.c?1:0];
+const Rs=()=>{let r=RA;for(let i=0;i<S.n;i++)r+=1e6*LAB.kR[i];return r},Cs=()=>S.c===2?Ck(1)+Ck(2):Ck(S.c),con=()=>S.on&&!SRC.sinRed,fem=()=>con()&&S.A>.004?S.V*LAB.gV:0,uC=()=>S.u[S.c?1:0];
 // el circuito está abierto mientras se cambia de sitio una clavija o el conmutador pasa de un contacto a otro
 const cerr=()=>D.sw===S.sw&&!MOV.some(q=>q.ci&&q.u<1);
 // carga o descarga durante dt segundos: solución exacta mientras no cambia nada
 function fisica(dt){if(!cerr()){D.I=0;return}const E=S.sw?0:fem(),R=Rs(),u=uC(),v=E+(u-E)*Math.exp(-dt/(R*Cs()));if(S.c){S.u[1]=v;if(S.c===2)S.u[2]=v}else S.u[0]=v;D.I=(E-v)/R}
-SON.capa('src',{osc:[[100,1],[200,.35],[300,.12]],g:.0055,p:()=>SRC.g.position});const zumba=()=>SON.pon('src',S.on);SON.alAbrir(()=>setTimeout(zumba,120));
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();zumba();D.ch=true;D.tl=9;invalidate()},PCR=()=>CRO.g.position;SON.pitido=(p,v)=>SON.golpe([[4096,.055,.10],[8192,.010,.07]],v,p);
-let gT=0;const girM=(p,v=1)=>{const t=performance.now();if(t-gT<45)return;gT=t;SON.roce({f:[['bandpass',1500+500*Math.random(),2.4]],v:.030*v,a:.004,d:.026,p})};
+const sig=()=>{mcSync();D.ch=true;D.tl=9;invalidate()},PCR=()=>CRO.g.position;SON.pitido=(p,v)=>SON.golpe([[4096,.055,.10],[8192,.010,.07]],v,p);
 // el conmutador cambia de contacto y, a la vez, el cronómetro arranca desde cero. Si una clavija está en el aire, se espera a que entre
 function conmuta(){if(MOV.some(q=>q.u<1)){D.pend=1;return}S.sw=S.sw?0:1;S.t=0;S.run=1;S.pa=null;if(S.vel===0)S.vel=1;SON.palanca(SWB.g.position);setTimeout(()=>SON.pitido(PCR(),1),30);sig()}
 // antes de cambiar un elemento: conmutador en b y cronómetro a cero, listo para la siguiente carga
@@ -27,9 +25,10 @@ function setN(n){n=cl(Math.round(n),1,4);if(n===S.n)return;prepara();S.n=n;PM_.t
 function setC(c){c=cl(Math.round(c),0,2);if(c===S.c)return;const a=S.c;prepara();S.c=c;
  if(!a!==!c){S.u=[0,0,0];PM_.p.va();PM_.n.va()} // el que se quita se guarda descargado
  if((a===2)!==(c===2))for(const q of PM_.b)q.va();rotulos();sig()}
-function setV(v,k){v=cl(Math.round(v*20)/20,0,12);if(v===S.V)return;S.V=v;if(!k)D.V=v;SRC.V.pon(D.V);girM(SRC.g.position);sig()}
-function setA(v){v=cl(v,0,2);if(v===S.A)return;S.A=v;SRC.A.pon(v);SRC.lim(S.on&&v<=.004);girM(SRC.g.position);sig()}
-function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRC.pon(v);SRC.lim(v&&S.A<=.004);SON.boton(SRC.g.position);sig()}
+function setV(v,k){v=cl(Math.round(v*20)/20,0,12);if(v===S.V)return;S.V=v;if(!k)D.V=v;SRC.V.pon(D.V);sig()}
+function setA(v){v=cl(v,0,2);if(v===S.A)return;S.A=v;SRC.A.pon(v);SRC.lim(con()&&v<=.004);sig()}
+function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRC.pon(v);SRC.lim(con()&&S.A<=.004);SON.boton(SRC.g.position);sig()}
+SRC.alRed=()=>{SRC.lim(con()&&S.A<=.004);sig()};
 function setDial(id){if(id===S.d)return;S.d=id;MET.set(id);SON.muesca(MET.g.position,1,.8);sig()}
 function setVel(v){S.vel=v;MET.ms=v>1?110:330;SON.tecla(null,.25);sig()}
 function cronoD(){S.run=S.run?0:1;S.pa=null;CRO.pulsa(1);SON.pitido(PCR(),1);sig()}
@@ -59,13 +58,13 @@ const PM_={t:traslada(QLT,()=>{const [c,s,f,e]=SITR[S.n-1],d=LAY[LK].dt[S.n-1];r
 PM_.b=PUS.map((O,i)=>traslada(O,()=>{if(S.c===2)return mul(BOT.W,MX(0,B32.h+.0005,(i?-1:1)*B32.z));const [x,z,a]=LAY[LK].pu[i];return mul(MX(x,PUE.w/2+.0002,z,0,a),MX(0,0,0,Math.PI/2))},{ej:1,ci:0,h:.034,T:1.05}));
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; pu: el de los puentes quitados; por: por dónde pasa la clavija que va de un condensador a otro; dt, dp, dn: hacia dónde sale el cable de cada clavija móvil, según dónde esté. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{src:[-.268,-.155,.12],sw:[-.230,.085,.04],cr:[-.052,.105,0],cc:[-.030,-.100,0],bot:[.150,-.155,-1.0],met:[.298,.045,-.14],cro:[.132,.200,-.10],pu:[[.226,.186,.5],[.266,.210,-.45]],rc:-.062,por:[[.070,.100,-.070],[.110,.130,-.075],[.180,.122,-.092]],di:[[.8,.6],[-1,.35]],dt:[[1,.12],[1,.3],[1,0],[1,0]],dp:[[1,.35],[.55,.83]],dn:[[-1,.45],[-.95,.3]]},
- T:{src:[-.088,-.320,.08],sw:[-.150,-.135,0],cr:[-.100,.055,0],cc:[.024,-.150,0],bot:[.146,-.325,-1.0],met:[.158,.110,-.05],cro:[.024,.104,.06],pu:[[.034,-.036,.5],[.078,-.018,-.5]],rc:0,rz:.040,por:[[.110,.120,-.180],[.180,.125,-.230],[.222,.115,-.290]],di:[[-.6,.8],[-.75,-.66]],dt:[[1,.1],[1,.3],[.5,-.86],[1,0]],dp:[[1,.35],[.55,.83]],dn:[[-.6,-.8],[-.95,.3]]}};
+const LAY={S:{src:[-.268,-.155,.12],sw:[-.230,.085,.04],cr:[-.052,.105,0],cc:[-.030,-.100,0],bot:[.150,-.155,-1.0],met:[.298,.045,-.14],cro:[.132,.200,-.10],pu:[[.226,.186,.5],[.266,.210,-.45]],rc:-.062,por:[[.070,.100,-.070],[.110,.130,-.075],[.180,.122,-.092]],di:[[.8,.6],[-1,.35]],dt:[[.15,.99],[.2,.98],[1,0],[.55,.84]],dp:[[1,.35],[.55,.83]],dn:[[-1,.45],[-.95,.3]]},
+ T:{src:[-.088,-.320,.08],sw:[-.150,-.135,0],cr:[-.100,.055,0],cc:[.024,-.150,0],bot:[.146,-.325,-1.0],met:[.158,.110,-.05],cro:[.038,.150,.06],pu:[[.034,-.036,.5],[.078,-.018,-.5]],rc:0,rz:.040,por:[[.110,.120,-.180],[.180,.125,-.230],[.222,.115,-.290]],di:[[-.6,.8],[-.75,-.66]],dt:[[.15,.99],[.2,.98],[1,0],[.55,.84]],dp:[[1,.35],[.55,.83]],dn:[[-.6,-.8],[-.95,.3]]}};
 let LK='';const K=k=>({R1:()=>[SRC.sal(SRC.cl.p),SWB.sal(SWB.cl.a)],R2:()=>[QLC.cab(),QLI.cab()],R3:()=>[QLT.cab(),MET.sal(MET.cl.mA)],B1:()=>[MET.sal(MET.cl.COM),QLP.cab()],B2:()=>[QLN.cab(),SRC.sal(SRC.cl.m)],B3:()=>[SRC.sal(SRC.cl.n),SWB.sal(SWB.cl.b)]})[k]();
 // cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa. f, g: cuánto tira cada extremo (respecto a la distancia); s: lo que además cede por su peso (m)
 const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVector(a.d,k),D=b.p.clone().addScaledVector(b.d,k),l=A.distanceTo(D),B=A.clone().addScaledVector(a.d,l*f),C=D.clone().addScaledVector(b.d,l*g),L=[],m=CABR+.0004;for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,q=[u*u*u,3*u*u*t,3*u*t*t,t*t*t],e=c=>A[c]*q[0]+B[c]*q[1]+C[c]*q[2]+D[c]*q[3],y=e('y')-s*4*t*u;L.push([e('x'),y>m+.02?y:m+.02*Math.exp((y-m)/.02-1),e('z')])}return L};
-const VIA={S:{B3:e=>curva2(...e,.45,.004,.45),R3:()=>[...[[[-.030,.066,.104],[.002,.0755,.108],[.030,.066,.112],[.062,.028,.120],[.100,.131]],[[.004,.0752,.103],[.024,.072,.108],[.052,.040,.116],[.086,.008,.127]],[[.046,.052,.146],[.074,.014,.142],[.106,.138]],[[-.034,.0752,.147],[-.004,.0750,.146],[.034,.052,.145],[.068,.018,.142],[.104,.138]]][S.n-1],[.180,.138],[.244,.140]],B1:e=>S.c?[[.268,.134],[.226,.104],[.196,.040],[.196,-.030]]:[[.262,.128],[.222,.092],[.160,.034],[.098,-.020],[.066,.0260,-.052]],B2:e=>S.c?[[.090,-.040],[.030,-.030],[-.080,-.030]]:curva2(...e,.45,.006,.45)},
- T:{B3:e=>curva2(...e,.62,.004,.70),B1:e=>S.c?[[.196,.146],[.224,.130],[.234,.060],[.224,-.100],[.216,-.230]]:[[.196,.146],[.224,.130],[.234,.050],[.214,-.060],[.150,.0070,-.120],[.098,.0560,-.136]],B2:e=>S.c?[[.090,-.222],[.040,-.226]]:curva2(...e,.45,.006,.45),R3:()=>[...[[[-.078,.066,.054],[-.046,.0755,.058],[-.018,.066,.056],[.014,.026,.046],[.054,.030]],[[-.044,.0752,.053],[-.024,.072,.056],[.004,.038,.050],[.034,.008,.038],[.062,.032]],[[-.012,.056,.074],[.004,.036,.056],[.030,.010,.042],[.060,.030]],[[-.082,.0752,.097],[-.052,.0750,.094],[-.014,.052,.078],[.020,.016,.046],[.056,.030]]][S.n-1],[.092,.052],[.100,.110],[.112,.148]]}};
+const VIA={S:{B3:e=>curva2(...e,.45,.004,.45),R3:()=>[...[[[-.056,.060,.118],[-.053,.058,.142],[-.044,.054,.163],[-.014,.044,.172],[.022,.030,.168],[.060,.010,.152],[.100,.139]],[[-.004,.0600,.118],[-.002,.0580,.140],[.006,.052,.160],[.030,.034,.166],[.062,.012,.152],[.100,.139]],[[.046,.052,.146],[.074,.014,.142],[.106,.138]],[[-.046,.0600,.163],[-.020,.0560,.170],[.014,.044,.168],[.044,.026,.158],[.076,.008,.146],[.108,.138]]][S.n-1],[.180,.138],[.244,.140]],B1:e=>S.c?[[.268,.134],[.226,.104],[.196,.040],[.196,-.030]]:[[.262,.128],[.222,.092],[.160,.034],[.098,-.020],[.066,.0260,-.052]],B2:e=>S.c?[[.090,-.040],[.030,-.030],[-.080,-.030]]:curva2(...e,.45,.006,.45)},
+ T:{B3:e=>curva2(...e,.62,.004,.70),B1:e=>S.c?[[.196,.146],[.224,.130],[.234,.060],[.224,-.100],[.216,-.230]]:[[.196,.146],[.224,.130],[.234,.050],[.214,-.060],[.150,.0070,-.120],[.098,.0560,-.136]],B2:e=>S.c?[[.090,-.222],[.040,-.226]]:curva2(...e,.45,.006,.45),R3:()=>[...[[[-.104,.060,.068],[-.101,.058,.092],[-.092,.054,.113],[-.062,.044,.122],[-.028,.034,.116],[.008,.016,.096]],[[-.052,.060,.068],[-.050,.058,.090],[-.042,.052,.110],[-.018,.036,.113],[.012,.014,.095]],[[-.004,.050,.094],[.020,.016,.088]],[[-.094,.060,.113],[-.068,.056,.120],[-.034,.042,.114],[.006,.018,.096]]][S.n-1],[.046,.0050,.084],[.078,.092],[.098,.120],[.112,.148]]}};
 const vias=(k,e)=>{const v=VIA[LK][k];return v?v(e):curva2(...e,.45,.006,.45)};
 function cable(k){const e=K(k);HZ.set(k,...e,vias(k,e),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];PM_.n.h=TALL?.060:.080;for(const [k,o] of[['src',SRC],['sw',SWB],['cr',CRB],['cc',CCB],['bot',BOT],['met',MET],['cro',CRO]])o.sit(...L[k]);pon(QLC,mul(SWB.W,cajaH(...CO2.sit.c,CO2.h),Z4,haciaA(SWB.W,...L.di[0])));pon(QLI,mul(CRB.W,cn6(0,-1,-1,0),Z4,haciaA(CRB.W,...L.di[1])));for(const q of MOV)q.pon();for(const k of['R1','R2','B3'])cable(k);
@@ -73,7 +72,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];PM_.n.h=TALL?.060:.080;for(con
  {const p=hacia(MET.W,0,0,.0230);RT.met.position.set(p.x,.0003,p.z);RT.met.rotation.y=MET.g.rotation.y;const q=hacia(CRB.W,L.rc,0,CN6.d/2+(L.rz||.0210));RT.rc.position.set(q.x,.0003,q.z);RT.rc.rotation.y=CRB.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[.02,.58],T:[.02,.64],P:[.02,.58]};
-function applyState(){D.V=S.V;D.sw=S.sw;D.pend=0;SRC.V.pon(S.V);SRC.A.pon(S.A);SRC.pon(S.on);SRC.lim(S.on&&S.A<=.004);SWB.pon(S.sw);MET.set(S.d);MET.ms=S.vel>1?110:330;for(const q of MOV)q.u=1;if(LK){for(const q of MOV)q.pon();COR.pon()}rotulos();fisica(0);D.ch=true;D.tl=9;pantallas(0);invalidate()}
+function applyState(){D.V=S.V;D.sw=S.sw;D.pend=0;SRC.V.pon(S.V);SRC.A.pon(S.A);SRC.pon(S.on);SRC.lim(con()&&S.A<=.004);SWB.pon(S.sw);MET.set(S.d);MET.ms=S.vel>1?110:330;for(const q of MOV)q.u=1;if(LK){for(const q of MOV)q.pon();COR.pon()}rotulos();fisica(0);D.ch=true;D.tl=9;pantallas(0);invalidate()}
 /* ----- las dos pantallas: el cronómetro cambia sin parar; la escena solo se vuelve a dibujar unas nueve veces por segundo ----- */
 function pantallas(dt){D.tl+=dt;if(D.tl>=.030){D.tl=0;if(CRO.set(S.pa??S.t))D.ch=true}const p=podP(S.d),I=p.fn==='OHM'||p.fn==='CAP'?null:p.fn==='DCA'&&p.id!=='DCA10'?D.I*LAB.gA+(S.vel&&D.I?gauss()*1.5e-9:0):0;if(MET.lee(I))D.ch=true}
 function paso(dt){let mv=false;for(const q of MOV)if(q.paso(dt))mv=true;if(CRO.paso(dt))mv=true;
