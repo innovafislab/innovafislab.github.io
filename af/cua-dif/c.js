@@ -8,18 +8,18 @@ const initState=()=>({kv:KV0,x:-35,y:34,s:70,lz:1});let S=initState();
 // Longitud de onda de de Broglie del electrón acelerado con U voltios, en picómetros (con la pequeña corrección relativista)
 const lamPm=U=>1226.43/Math.sqrt(U*(1+.97848e-6*U)),
 // planos del grafito que dan anillo (pm) y luz relativa de cada uno: los dos intensos y dos débiles, más abiertos (el segundo orden de 213 pm y otro de 80,5 pm)
- DHK=[213,123,106.5,80.5],AHK=[1,.80,.10,.045],
+ DHK=[213,123,106.5,80.5],AHK=[1,.86,.08,.045],
 // Bragg: 2·d·sen θ = λ; el haz difractado sale desviado 2θ, en un cono alrededor del haz directo
  coneOf=(U,d)=>{const s=lamPm(U)/(2*d);return s<1?2*Math.asin(s):9},
 // diámetro (mm) con que el cono de semiángulo a corta la pantalla, que es un trozo de esfera
  ringD=a=>{const R=TD.Ri*1000,b=LAB.L-R,t=b*Math.cos(a)+Math.sqrt(R*R-b*b*Math.sin(a)**2);return 2*t*Math.sin(a)},
-// luz de la pantalla: nada por debajo de 1,2 kV y cada vez más con la tensión
+// luz de la pantalla: nada por debajo de 1,2 kV y cada vez más con la tensión. Al ojo le llega comprimida (exponente .42), y así los anillos se distinguen igual de bien con todas las tensiones de la tabla
  lumOf=v=>v<=1.2?0:Math.pow((v-1.2)/(KV0-1.2),1.5);
 // D.kv: tensión que da la fuente en este momento; D.lz: luz del laboratorio; D.t: reloj de los electrones dibujados
 const D={kv:KV0,lz:1,t:0,dv:0};
-function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumOf(D.kv),A=l*(1+.55*(1-D.lz)),G=EDU.uG.value.set(0,0,TD.Ri-mm(LAB.L)),P=V3(mm(LAB.ox),mm(LAB.oy),0);P.z=Math.sqrt(TD.Ri**2-P.x**2-P.y**2);EDU.uU.value.copy(P).sub(G).normalize();
- EDU.uAl.value.set(...DHK.map(d=>coneOf(U,d)));EDU.uAm.value.set(...AHK.map(a=>a*1.70*A));EDU.uSp.value.set(.0098*Math.pow(KV0/Math.max(1,D.kv),.22),46*A,.62*A);EDU.uSd.value=LAB.sd;
- EDU.uCo.value=1-.86*Math.min(1,l*1.4);EDU.uCa.value=1.8*uL.uRoom.value;const q=(2.0+1.4*(1-D.lz))*A/uL.uRoom.value;FOCO.luz(.06*q,q,.24*q)}
+function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumOf(D.kv),A=Math.pow(l,.42)*(1-.16*(1-D.lz)),G=EDU.uG.value.set(0,0,TD.Ri-mm(LAB.L)),P=V3(mm(LAB.ox),mm(LAB.oy),0);P.z=Math.sqrt(TD.Ri**2-P.x**2-P.y**2);EDU.uU.value.copy(P).sub(G).normalize();
+ EDU.uAl.value.set(...DHK.map(d=>coneOf(U,d)));EDU.uAm.value.set(...AHK.map(a=>a*.95*A));EDU.uSp.value.set(.0078*Math.sqrt(KV0/Math.max(1,D.kv)),30*A,.42*A);EDU.uSd.value=LAB.sd;
+ EDU.uCo.value=1-.86*Math.min(1,l*2.2);EDU.uCa.value=1.8*uL.uRoom.value;const q=(2.0+4.3*(1-D.lz))*A/uL.uRoom.value;FOCO.luz(.06*q,q,.24*q)}
 /* ================= el calibre ================= */
 // Apoyado en la ampolla: la cara de atrás toca el vidrio en lo que pasa más cerca del eje, que es una de las patas (13 y 12 mm de ancho) o la regla
 const calZ=()=>{const a=S.x,b=S.x+S.s,r=Math.min(a<0?-a:Math.max(0,a-13),b>0?b:Math.max(0,-b-12),S.y);return Math.sqrt(TD.R**2-mm(r)**2)+.0002};
@@ -35,7 +35,7 @@ function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)ha
 function layout(){calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.05,-.1),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
-SON.trafo('red',()=>PSO.fue(),.018);SON.capa('at',{r:'r',f:[['highpass',5200],['lowpass',9500]],g:.022,t:.2,p:()=>PSO.fue()});SON.capa('roz',{r:'r',f:[['bandpass',3100,1.3],['highpass',1200]],g:.30,t:.05,p:()=>PSO.amp()});
+SON.trafo('red',()=>PSO.fue(),.025);SON.capa('at',{r:'r',f:[['highpass',5200],['lowpass',9500]],g:.028,t:.2,p:()=>PSO.fue()});SON.capa('roz',{r:'r',f:[['bandpass',3100,1.3],['highpass',1200]],g:.30,t:.05,p:()=>PSO.amp()});
 // al cambiar la alta tensión, el vidrio se carga y crepita
 SON.cada(dt=>{SON.pon('red',.6+.4*Math.min(1,D.kv/4),1,.12);SON.pon('at',Math.max(0,(D.kv-1)/4),.9+.05*D.kv,.10);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03);if(D.dv>.02&&Math.random()<Math.min(.8,D.dv*3))SON.crujido(PSO.amp(),Math.min(.9,.25+D.dv));D.dv*=Math.exp(-dt/.25)});
 /* ================= mandos ================= */
@@ -61,10 +61,10 @@ const HLG={};
 const EJT={x:V3(),y:V3(),z:V3(),m:V3(),c:V3()};function ejesT(){TUG.updateWorldMatrix(true,false);const e=TUG.matrixWorld.elements;EJT.x.set(e[0],e[1],e[2]).normalize();EJT.y.set(e[4],e[5],e[6]).normalize();EJT.z.set(e[8],e[9],e[10]).normalize();EJT.m.copy(EJT.z).negate();EJT.c.set(e[12],e[13],e[14])}
 const enT=(x,y,z)=>EJT.c.clone().addScaledVector(EJT.x,mm(x)).addScaledVector(EJT.y,mm(y)).addScaledVector(EJT.z,mm(z));let AGG=null;
 // con el laboratorio a oscuras, la luz que queda basta para ver el calibre; y el vidrio de delante refleja menos, que es como se mira
-function frente(u,f){const ag=AGG&&AGG.visible,k=TUB.V.uniforms.uVa.value.w;if(ag)AGG.visible=false;TUB.V.uniforms.uVa.value.w=k*.35;CALU.uFr.value=1;ejesT();SALA.con(u,f);CALU.uFr.value=0;TUB.V.uniforms.uVa.value.w=k;if(ag)AGG.visible=true}
+function frente(u,f){const ag=AGG&&AGG.visible,k=TUB.V.uniforms.uVa.value.w;if(ag)AGG.visible=false;TUB.V.uniforms.uVa.value.w=k*.17;CALU.uFr.value=1;ejesT();SALA.con(u,f);CALU.uFr.value=0;TUB.V.uniforms.uVa.value.w=k;if(ag)AGG.visible=true}
 const FNP=new THREE.Color(),vPan=(q,cx,cy,sx)=>frente(.30,()=>drawOrtho(q,enT(cx,cy,TD.R*1000),EJT.m,EJT.y,mm(sx),{near:.020,far:1.60,bg:FNP.setRGB(...[.76,.75,.73].map(v=>v*(.05+.95*D.lz)))}));
 // el nonio, de cerca; e: el elemento, que se puede ampliar
-const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:.20,bg:FNP}))};
+const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:1.60,bg:FNP}))};
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La pantalla del tubo, vista de frente, con los anillos de difracción','r1'),PIN=mkPin('pinL','','La pantalla del tubo, de frente',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vPan(q,0,0,Math.max(118,118*q.w/Math.max(1,q.h)))}}),VEN=ventanitas(PIN);
 PIN.el.append(fig('La pantalla, de frente',RZ1));
@@ -88,9 +88,11 @@ function hazCrea(){AGG=new THREE.Group();TUG.add(AGG);const V=`uniform vec3 uG,u
  HZ.C=[mk([.30,1,.62],26),mk([.42,.88,1],34)];
  // haces rectos: dos tubos finos con sus electrones en fila
  const W='varying float t;void main(){t=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',X='uniform float uT,uN,uO;varying float t;void main(){float s=fract(t*uN-uT*4.),o=smoothstep(.30,.16,abs(s-.5));gl_FragColor=vec4(mix(vec3(.55,1.,.80),vec3(1.),o),(.34+.62*o)*uO);}';
- HZ.B=[0,1].map(i=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.0008,.0008,1,10,1,true).translate(0,.5,0).rotateX(Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uT:{value:0},uN:{value:i?18:7},uO:{value:1}},vertexShader:W,fragmentShader:X}));m.renderOrder=112;m.userData.noFit=true;m.raycast=()=>{};AGG.add(m);return m})}
+ HZ.B=[0,1].map(i=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.0008,.0008,1,10,1,true).translate(0,.5,0).rotateX(Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uT:{value:0},uN:{value:i?18:7},uO:{value:1}},vertexShader:W,fragmentShader:X}));m.renderOrder=112;m.userData.noFit=true;m.raycast=()=>{};AGG.add(m);return m});
+ // lo que queda detrás de la pantalla o del brazo se ve a través, más tenue
+ HZ.X=[...HZ.C,...HZ.B].map(m=>{const u=m.material.uniforms,k=m.material.clone();k.uniforms=Object.assign({},u,{uO:{value:0}});k.depthFunc=THREE.GreaterDepth;const x=new THREE.Mesh(m.geometry,k);x.frustumCulled=false;x.renderOrder=m.renderOrder+3;x.userData.noFit=true;x.raycast=()=>{};m.add(x);return ()=>k.uniforms.uO.value=u.uO.value*.42})}
 function haz(){if(!AGG)return;const l=lumOf(D.kv);AGG.visible=AUGON&&l>0;if(!AGG.visible)return;const G=EDU.uG.value,U=EDU.uU.value,o=Math.min(1,.35+.65*l);HZ.C.forEach((m,i)=>{const u=m.material.uniforms;u.uAn.value=i?EDU.uAl.value.y:EDU.uAl.value.x;u.uO.value=o*(i?.8:1);u.uT.value=D.t});
- const Z=V3(0,0,1),h=G.dot(U),T=-h+Math.sqrt(h*h-G.lengthSq()+(TD.Ri-.0004)**2),P=V3(0,0,-.1090);[[P,G.clone().sub(P)],[G,U.clone().multiplyScalar(T)]].forEach(([p,v],i)=>{const m=HZ.B[i],L=v.length();m.position.copy(p);m.quaternion.setFromUnitVectors(Z,v.divideScalar(L));m.scale.set(1,1,L);m.material.uniforms.uT.value=D.t;m.material.uniforms.uO.value=o})}
+ const Z=V3(0,0,1),h=G.dot(U),T=-h+Math.sqrt(h*h-G.lengthSq()+(TD.Ri-.0004)**2),P=V3(0,0,-.1090);[[P,G.clone().sub(P)],[G,U.clone().multiplyScalar(T)]].forEach(([p,v],i)=>{const m=HZ.B[i],L=v.length();m.position.copy(p);m.quaternion.setFromUnitVectors(Z,v.divideScalar(L));m.scale.set(1,1,L);m.material.uniforms.uT.value=D.t;m.material.uniforms.uO.value=o});for(const f of HZ.X)f()}
 function augSync(on){if(on&&!AGG)hazCrea();if(!AGG)return;AGG.visible=on;if(on)haz()}
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:KVM,s:.01,f:.01,g:()=>S.kv,w:setKv}));

@@ -66,9 +66,9 @@ const EDU={uG:{value:V3(0,0,-.0662)},uU:{value:V3(0,0,1)},uAl:{value:new THREE.V
 float edA(float a,float b,float w){float t=(a-b)/w;return exp(-.5*t*t);}
 vec3 edL(vec3 p){vec3 v=normalize(p-uG),c=cross(uU,v);float s=length(c),a=atan(s,dot(v,uU)),z=s>1e-5?atan(c.x,c.y):0.;
  float m=1.+.09*sin(z*5.+uSd)+.06*sin(z*11.+2.3*uSd)+.04*sin(z*23.+.7*uSd);
- float I=m*(uAm.x*edA(a,uAl.x,uSp.x)+uAm.y*edA(a,uAl.y,uSp.x*1.12)+uAm.z*edA(a,uAl.z,uSp.x*1.3)+uAm.w*edA(a,uAl.w,uSp.x*1.4));
- float S=uSp.y*(edA(a,0.,.0088)+.045*exp(-a/.024)),g=uSp.z*(.50+.50*exp(-a/.17));
- return (I+g)*vec3(.040,1.,.17)+S*vec3(.42,1.,.72);}
+ float I=m*(uAm.x*edA(a,uAl.x,uSp.x)+uAm.y*edA(a,uAl.y,uSp.x*1.08)+uAm.z*edA(a,uAl.z,uSp.x*1.1)+uAm.w*edA(a,uAl.w,uSp.x*1.2));
+ float S=uSp.y*(edA(a,0.,.0088)+.035*exp(-a/.020)),g=uSp.z*(.50+.50*exp(-a/.17));
+ return (I+g)*vec3(.030,1.,.215)+S*vec3(.42,1.,.72);}
 `;
 /* ----- tubo de difracción: ampolla de 130 mm con la pantalla en la cara de delante, cuello con el cañón de electrones y, a la entrada de la ampolla, la lámina de grafito ----- */
 // Se construye en el marco ESM: z, a lo largo del eje, desde el centro de la ampolla
@@ -106,8 +106,9 @@ const EB={W:.240,H:.090,D:.220,t:.0857,y:.0200,z:-.0055,K:[-65,46],D7:[-1,60.5],
 function fuenteEB(par,id='eb'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=EB,w=W*500,h=H*1000,O={g,B,M:ebM,sk:k=>ebX(...EB.S[k])};B.push(ebM);
  // marco, frente hundido y caja: dos medias carcasas con la junta a media altura
  B.add(cuExt(cuRR(-w,0,w,h,2.6,3),.0130,.0012,2,[cuRR(-w+9.5,9.8,w-9.5,h-10.4,1,2).reverse()],.030),CU.gfu,MX(0,0,-.0130)).add(rbox(W-.0176,H-.0188,.0030,.0004,.0125),CU.pfr,MX(0,mm(9.8+h-10.4)/2,EB.z-.0015));
- for(const s of[-1,1])B.add(cuTaco(.0098,.00035,.0132),M.blk2,MX(s*(W/2-.0047),H/2,-.0065));
- for(const [a,b] of[[.0012,H/2-.0003],[H/2+.0003,H-.0012]])B.add(rbox(W-.0036,b-a,D-.0130,.0022,.024),CU.gfu,MX(0,(a+b)/2,-(D+.0130)/2));B.add(rbox(W-.0060,.0040,D-.0170,.0004,.05),M.blk2,MX(0,H/2,-(D+.0130)/2));
+ B.add(rbox(W-.0036,H-.0024,D-.0130,.0022,.024),CU.gfu,MX(0,H/2,-(D+.0130)/2));
+ // la junta de las dos medias carcasas es un hilo de medio milímetro: va dibujada, porque una ranura tan fina, de lejos, sale a puntos
+ {const j=(w,m,i)=>cuRot(B,w,.0050,10,(x,a,h)=>{x.fillStyle='#1d1e20';x.fillRect(0,h/2-.3,a,.6)},'ebj'+i+id,m),y=H/2;for(const s of[-1,1]){j(.0092,MX(s*(W/2-.0051),y,.00012),'f'+s);j(.0122,MX(s*(W/2+.00012),y,-.0066,0,s*Math.PI/2),'l'+s);j(D-.0170,MX(s*((W-.0036)/2+.00012),y,-(D+.0130)/2,0,s*Math.PI/2),'c'+s)}}
  // cantoneras: abrazan las cuatro aristas largas, junto al frente y junto a la espalda
  {const e=[[w-25,h-1.6],[w-24,h+.4],[w-20,h+1.3],[w-3,h+1.3],[w+.9,h-.4],[w+1.9,h-4],[w+1.9,h-20],[w+1,h-25],[w-2,h-27],[w-2,h-1.6]].reverse(),G=cuExt(e,.0270,.0007,1,[],.014,28);for(const z of[-.0410,-D+.0070])for(const s of[1,-1])for(const v of[0,1])B.add(G,CU.azf,s>0?(v?mul(MX(0,H,z+.0270),MX(0,0,0,Math.PI)):MX(0,0,z)):(v?mul(MX(0,H,z),MX(0,0,0,0,0,Math.PI)):mul(MX(0,0,z+.0270),MX(0,0,0,0,Math.PI))))}
  // patas de delante, abiertas, con su eje, cortadas para que asienten en la mesa; y tacos de goma detrás
