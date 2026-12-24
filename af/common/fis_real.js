@@ -1,30 +1,9 @@
-/* ================= superficies limpias, pared de losetas, luz clara y flechas (prácticas del Laboratorio de Física) ================= */
+/* ================= superficies limpias y flechas (prácticas del Laboratorio de Física) ================= */
 // limpio(): los defectos de una superficie de verdad, con mesura. Con manchas de brillo, rayas y polvo, una pieza negra a contraluz parecía nevada o llena de grasa, y el aluminio, mármol. Aquí quedan el grano y un resto casi imperceptible. Se llama al final del montaje, antes de dibujar nada
 const limpio=()=>{for(const m of MATS){const o=m.userData.o||{},u=m.userData.u;if(!u||o.plane||/^(canto|mueble)$/.test(o.id||''))continue;const g=u.uGr.value,c=m.color,L=.2126*c.r+.7152*c.g+.0722*c.b,me=m.metalness>.5;
  g.z=Math.min(g.z,me?.03:.05);g.w=Math.min(g.w,.045);u.uDs.value=Math.min(u.uDs.value,L<.06?.010:.022);if(o.wear)o.wear=me?0:Math.min(o.wear,.06)}
- // las varillas son de acero inoxidable satinado: algo más oscuras que un cromado
- if(MP.cro){MP.cro.color.copy(lin('#b9babb'));MP.cro.roughness=.17}luzClara()};
-/* ----- pared de losetas ----- */
-// La de detrás de la mesa: azulejo esmaltado de 20 cm, de color, con la junta clara, y la mesa arrimada a ella (el motor deja 11 cm: hu, lo que queda, para que bajen los cables). Cada loseta tiene su tono y está puesta con su pequeña inclinación, así que la ventana brilla distinto en cada una. col: color; jun: el de la junta. Lo metálico refleja la pared del mismo color
-const losetas=(col,o={})=>{const m=FON.material,S=m.fragmentShader,i=S.indexOf('vec3 azulejo(vec3 P'),j=S.indexOf('#endif',i);if(i<0||j<0)return;const v3=a=>'vec3('+a.map(v=>v.toFixed(4)).join(',')+')',f4=v=>v.toFixed(4),R=ROOM,W=[R.p[1]-R.p[0],R.p[3]-R.p[2]],A=lin(col).toArray(),J=lin(o.jun||'#e9ece8').toArray(),zp=TBL.z0-(o.hu??.016),q=.045,a=(q/W[0]).toFixed(5),b=(q/W[1]).toFixed(5),t=(s,z)=>`textureLod(tPA,max(u+vec2(${s}${a},${z}${b}),0.),0.).rgb`;
- m.fragmentShader=S.slice(0,i).replace('const vec3 A='+v3(R.a),'const vec3 A='+v3([R.a[0],R.a[1],zp]))+`
-vec3 azulejo(vec3 P,vec3 d,float t){vec2 g=(P.xy+vec2(${f4(o.dx??.047)},${f4(o.dy??0)}))*5.,c=floor(g),f=g-c,e=min(f,1.-f)*.2,w=max(fwidth(P.xy),vec2(1e-5))+.0007*t;vec3 h=fract(vec3(dot(c,vec2(.7548777,.5698403)),dot(c,vec2(.3819660,.8191725)),dot(c,vec2(.6180340,.2451223)))*vec3(1.,1.7,2.3)+c.x*c.y*.137);
- vec2 jj=clamp((vec2(.0013)-e)/w+.5,0.,1.)*min(vec2(1.),vec2(.0026)/w+.15),u=(P.xy-vec2(${f4(R.p[0])},${f4(R.p[2])}))*vec2(${f4(1/W[0])},${f4(1/W[1])});float k=max(jj.x,jj.y);
- vec3 E=${v3(EPV)};if(u.x>0.&&u.x<1.&&u.y<1.){vec2 b=min(vec2(1.),min(u,1.-u)*vec2(8.3333,10.));E=mix(E,(${t('','')}+${t('-','')}+${t('','-')}+${t('-','-')})*.25,clamp(b.x*(P.y<0.?1.:b.y),0.,1.)*.62);}
- E*=1.03-.055*P.x;if(P.y>0.)E+=(vec3(dot(uBn,vec3(.33)))*.55+uBn*.45)*(1.5708-1.5708*P.y*inversesqrt(P.y*P.y+.55));else{vec2 q=clamp(vec2(P.x-(${f4(TBL.x0)}),${f4(TBL.x1)}-P.x)*6.25+.625,0.,1.);E*=1.-q.x*q.y*(1.-smoothstep(-.20,.015,P.y))*.75;}
- E=E*.80+${v3(E0V.map(v=>v*.30))};E*=1.-.22*exp(-max(P.y,0.)*42.);
- vec2 r=clamp(1.-e*210.,0.,1.);vec3 n=vec3((h.xy-.5)*.018+sign(f-.5)*r*r*.34*clamp(.003/max(w.x,w.y),0.,1.),1.);float di=(n.x*-.55+n.y*.62)*(1.-k);
- vec3 al=mix(${v3(A)}*(.955+.09*h.z)*mix(vec3(1.),vec3(1.012,1.,.985),h.x),${v3(J)}*.86,k),L=E*al*.31831*(1.+di*.9),Q=reflect(d,normalize(n));float F=1.-clamp(-d.z,0.,1.);F*=F*F*F*F;F=.04+.90*F;L=L*(1.-F)+textureLod(tEC,Q,2.2).rgb*(F*(1.-.8*k));return L;}
-`+S.slice(j).replace(/if\(isOrthographic\)c=vec3\([^)]*\);/,'if(isOrthographic)c='+v3(A.map((v,k)=>v*EPV[k]/Math.PI*1.10))+';');m.needsUpdate=true;
- // en los reflejos, la misma pared (el panorama trae la de azulejo blanco) y una sala con más de una fuente de luz: lo que en ella queda en penumbra se aclara, para que el metal y el plástico negro no salgan sombríos
- const F=h=>{const s=h&0x8000?-1:1,e=h>>10&31,f=h&1023;return s*(e?Math.pow(2,e-25)*(1024+f):f*Math.pow(2,-24))},H=THREE.DataUtils.toHalfFloat;let im=ENT.image;const lz=o.lz??.16,ag=.2126*A[0]+.7152*A[1]+.0722*A[2],AR=A.map(v=>v+(ag-v)*.6),tinta=v=>{if(!v||v.width<64)return v;const {data:D,width:w,height:h}=v,c=R.c;for(let y=0;y<h;y++){const f=(y+.5)/h*Math.PI,sy=Math.cos(f),r=Math.sin(f);for(let x=0;x<w;x++){const e=4*(y*w+x),q=((x+.5)/w-.5)*2*Math.PI,dz=r*Math.cos(q);if(dz<=-.02){const T=(R.a[2]-c[2])/dz,X=c[0]+r*Math.sin(q)*T,Y=c[1]+sy*T;if(X>R.a[0]&&X<R.b[0]&&Y>R.a[1]&&Y<R.b[1])for(let k=0;k<3;k++)D[e+k]=H(F(D[e+k])*AR[k]/R.alb[k])}
-   if(lz){const l=[0,1,2].map(k=>F(D[e+k])),g=Math.max(l[0],l[1],l[2]),p=lz*Math.max(0,1-g/.9)*(sy>-.25?1:.45);for(let k=0;k<3;k++)D[e+k]=H(l[k]*(1+p)+p)}}}return v};
- Object.defineProperty(ENT,'image',{configurable:true,get(){return im},set(v){im=tinta(v)}})};
-const paredF=()=>losetas('#92aca6');
-/* ----- luz clara ----- */
-// La luz del motor viene casi toda de la ventana de la izquierda: lo que mira a la derecha recibe la novena parte. Un laboratorio tiene además los fluorescentes del techo y la ventana del otro lado. Aquí se reparte: cede un poco la de la ventana y se suma otra, suave, que llega de todas partes y algo más por la derecha y por delante; entre la cara más clara y la más oscura queda el doble, y las sombras se aclaran. Se llama desde limpio()
-const LUZC={k:.76,b:1.78,x:1.30,y:.22,z:.05,s:.40};
-const luzClara=()=>{const L=LUZC,f=v=>v.toFixed(3);for(const m of MATS){const o=m.userData.o;if(!o||o.luzc)continue;o.luzc=1;o.frag=(o.frag||'')+`{vec3 wn=alMundo(normal);float a=clamp(IR.a,0.,1.);IR.rgb=IR.rgb*${f(L.k)}+vec3(1.,1.005,.985)*max(0.,${f(L.b)}+${f(L.x)}*wn.x+${f(L.y)}*wn.y+${f(L.z)}*wn.z)*mix(${f(L.s)},1.,a);IR.a=mix(a,1.,.35);}`}};
+ // las varillas son de acero inoxidable satinado, algo más oscuro y cálido que un cromado, como en las fotos
+ if(MP.cro){MP.cro.color.copy(lin('#a6a29b'));MP.cro.roughness=.135}};
 /* ----- flechas ----- */
 // Las fuerzas y las velocidades: una flecha fina, torneada de una pieza, con luz propia y sombreado suave, que nace desvanecida y gana color hacia la punta. Cada magnitud tiene su color, el mismo en todas las prácticas
 const TINTE={peso:'#d3344a',hilo:'#f2a01e',normal:'#27a567',empuje:'#12a4c4',comp:'#ee8794',vel:'#7a5be0',rozamiento:'#8a6d52'};

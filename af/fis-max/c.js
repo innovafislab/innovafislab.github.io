@@ -29,7 +29,7 @@ function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*
  W.position.y=y;WR.rotation.x=D.rot;WH.rotation.x=lado>0?2*Math.PI*ne:-Math.PI-2*Math.PI*ne;for(const v of VUE)v.pon(ne,lado);
  P2.set(-xb,y+ZT*Math.sin(a),ZT*Math.cos(a));HL1.pon(P1.set(-.0450,TOP-.0061,ZB),P2);HI1.userData.u.uLg.value=P1.distanceTo(P2);P2.x=xb;HL2.pon(P1.set(.0450,TOP-TNS,ZB),P2);HI2.userData.u.uLg.value=P1.distanceTo(P2);
  VUE.ne=ne;VUE.z=ZT*Math.cos(a);
- const yp=YS-D.s;if(PUE._y!==yp||PUE._t!==TALL){PUE._y=yp;PUE._t=TALL;PUE.position.y=yp;CU2.position.y=yp}
+ const yp=YS-D.s;if(PUE._y!==yp||PUE._t!==TALL){PUE._y=yp;PUE._t=TALL;PUE.position.y=yp;CU2.position.y=yp;MO.updateMatrixWorld(true);ALI.pon(mul(PUE.matrixWorld,MP_))}
  LED.set(D.dt.toFixed(3));CHR.set(chrTxt(D.tc));haz();if(AUGON)augStep()}
 const sig=()=>{mcSync();wSync();invalidate()};
 // la rueda vuelve arriba y el hilo se enrolla otra vez; el cronómetro y el contador se ponen a cero
@@ -47,13 +47,13 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.21,.24],T:[-.21,.24],P:[-.21,.20]};
-// el cronómetro y el calibre: a la izquierda; en el móvil en vertical, delante
-function layout(){const t=TALL;CRG.position.set(t?-.140:-.300,0,t?.245:.185);CRG.rotation.y=t?.10:.42;CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?.10:.16;CAL_T.position.set(t?.02:-.455,.0004,t?.262:.030);box.classList.toggle('alto',t);PUE._y=null;wSync()}
+// el cronómetro, a la derecha, algo más cerca en el móvil en vertical, y el calibre, por detrás
+function layout(){const t=TALL;CRG.position.set(t?.330:.500,0,t?.085:.070);CRG.rotation.y=2.55;CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.16;CAL_T.position.set(.30,.0004,-.36);box.classList.toggle('alto',t);PUE._y=null;wSync()}
 const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0-(q.y-y0))}}},dbl:()=>[PUE.localToWorld(V3(.090,.010,-.002)),.46,-.25,.50]},rue:{tap:soltar,dbl:()=>[W.getWorldPosition(V3()),.36,-.18,.20]},sop:{dbl:()=>[MO.localToWorld(V3(XM,TOP-.01,ZB)),.44,-.21,.10]},chr:{dbl:()=>[CRG.position.clone().add(V3(0,.010,0)),.24,0,1.0]},cal:{tap(){MED.show()},dbl:false}};
 tag(PB,'pue');tag(CUB,'pue');tag(RUB,'rue');tag(BAR,'sop');
 const HLG={pue:[PB,CUB],rue:[RUB]};
 // el encuadre es el mismo con cualquier distancia: cuenta con la puerta en los dos extremos
-for(const g of[PUE,CU2,W,CAL_T])g.userData.noFit=true;
+for(const g of[PUE,CU2,W,CAL_T,CRG])g.userData.noFit=true;
 DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(x,y,z)));for(const s of[-.087,.083])for(const x of[.044,.152])q(x,YS-SMIN,s),q(x,YS-SMAX,s);q(-.0755,YS,0);q(.0755,YS,0);for(const z of[-.066,.066])q(0,YS,z);return o};
 
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa

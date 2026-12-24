@@ -13,7 +13,7 @@
   ],
   [
    "medio, apartado",
-   "__app.setL(.5);for(let i=0;i<600;i++)__app.paso(.01);__app.soltar();for(let i=0;i<78;i++)__app.paso(.01)",
+   "__app.setL(.5);for(let i=0;i<600;i++)__app.paso(.01);__app.soltar();for(let i=0;i<100;i++)__app.paso(.01)",
    0
   ],
   [
@@ -23,7 +23,7 @@
   ],
   [
    "largo, apartado",
-   "__app.setL(.8);for(let i=0;i<600;i++)__app.paso(.01);__app.soltar();for(let i=0;i<78;i++)__app.paso(.01)",
+   "__app.setL(.8);for(let i=0;i<600;i++)__app.paso(.01);__app.soltar();for(let i=0;i<100;i++)__app.paso(.01)",
    0
   ]
  ],
@@ -52,6 +52,11 @@
    "bolaP",
    "hiloL",
    "el hilo llega al nudo de la anilla"
+  ],
+  [
+   "mano",
+   "(bolaP|cuerpo|puertaF)",
+   "los dedos, en la esfera, entre los brazos de la puerta"
   ]
  ],
  "vistas": [
@@ -141,6 +146,10 @@
   [
    "Alim",
    "el conector cuelga de sus dos hilos"
+  ],
+  [
+   "mano",
+   "la mano del alumno"
   ]
  ]
 }

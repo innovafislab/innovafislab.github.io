@@ -17,7 +17,7 @@ require('./base.js')({p:'_fis-pla.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let
  // sesión, visualizar y reinicio
  await desl(0,33.5);await desl(1,3);await paso(4);const b=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();D=await dd();ok('sesión: la misma parte, el mismo ángulo y las mismas pesas',s.al===b.al&&s.p===1&&s.n===3&&D.q,[b,s]);
  await p.click('#augBtn');await w(200);ok('con el botón naranja se ven las fuerzas',await ev(()=>__app.AG&&__app.AG.visible));
- {const f=await ev(()=>{const A=__app,L=o=>o.a.scale.y+o.b.scale.y,a=[A.A_P,A.A_F,A.A_N].map(L),r=A.rad(A.D.al);return [a[1]/a[0]-Math.sin(r),a[2]/a[0]-Math.cos(r)]});ok('las flechas guardan la proporción: F = P sen α, N = P cos α',f.every(v=>Math.abs(v)<1e-6),f)}
+ {const f=await ev(()=>{const A=__app,L=o=>o.children[0].scale.y+o.children[1].scale.y,a=[A.A_P,A.A_F,A.A_N].map(L),r=A.rad(A.D.al);return [a[1]/a[0]-Math.sin(r),a[2]/a[0]-Math.cos(r)]});ok('las flechas guardan la proporción: F = P sen α, N = P cos α',f.every(v=>Math.abs(v)<1e-6),f)}
  await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio: la misma parte, a 20° y sin pesas',s.al===20&&s.p===1&&s.n===0&&!(await ev(()=>__app.AG.visible)),s);await paso(2);
  await w(1500);q=await ev(()=>__app.scrP(__app.MO.localToWorld(new THREE.Vector3(.40,.0252,0))));await rueda('la base',q,['al','n']);q=await ev(()=>{__app.PLA.updateMatrixWorld(true);return __app.scrP(__app.PLA.localToWorld(new THREE.Vector3(.40,.0165,0)))});await rueda('el plano',q,['al','n']);
  await ev(()=>{window.__draw=true;__app.inv()});await p.waitForFunction(()=>document.querySelector('#pinL .r2')._rz);await ev(()=>{window.__draw=false});

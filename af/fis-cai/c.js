@@ -54,11 +54,9 @@ PIN.el.append(fig('Regla (cm)',RZ1,'f1'),fig('Contador (s)',TMP.dom(),'f2'));
 /* ================= la bola y sus fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // La bola sujeta queda dentro de la plataforma: aquí se ve a través de ella. Negro, su peso; naranja, la fuerza del electroimán, que desaparece al soltarla; azul, su velocidad, que crece al caer
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q},AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;MO.add(AG);RF.hide.push(AG);
-const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),m=c=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),bl=m('#ffffff');return c=>{const mt=m(c),g=new THREE.Group(),a=capa(g,sh,mt,12),b=capa(g,hd,mt,12),e=capa(g,sh,bl,11),f=capa(g,hd,bl,11);AG.add(g);return {g,a,b,e,f}}})();
-const setArr=(o,p,d,q,hm)=>{const l=d.length();o.g.visible=l>.004;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(q,l-h,q);o.b.position.y=l-h;o.b.scale.set(q*3,h,q*3);const w=.0008;o.e.scale.set(q+w,l-h,q+w);o.f.position.y=l-h-w;o.f.scale.set(q*3+w*1.6,h+w*3.4,q*3+w*1.6)};
-const A_P=mkA('#1c2733'),A_M=mkA('#f0781c'),A_V=mkA('#2a66b8'),FAN=capa(AG,new THREE.SphereGeometry(RBO,40,26),new THREE.MeshStandardMaterial({color:lin('#cfd2d5'),roughness:.25,metalness:.85,transparent:true,opacity:.86,depthTest:false}),10);
-function augStep(){const p=BOL.position,k=.062,su=D.f===0,q=.0019;setArr(A_P,p,V3(0,-k,0),q,.016);setArr(A_M,p,V3(0,su?k:0,0),q,.016);
- const v=D.f===1?(D.nb===0?GR*Math.sqrt(2*Math.max(0,D.s-D.y)/GR):-D.w):0;setArr(A_V,V3(p.x-.020,p.y,p.z),V3(0,-v*.036,0),q,.016);FAN.position.copy(p);FAN.visible=D.y>D.s-.045}
+const A_P=flecha(AG,'peso'),A_M=flecha(AG,'hilo'),A_V=flecha(AG,'vel'),FAN=capa(AG,new THREE.SphereGeometry(RBO,40,26),new THREE.MeshStandardMaterial({color:lin('#cfd2d5'),roughness:.25,metalness:.85,transparent:true,opacity:.86,depthTest:false}),10);
+function augStep(){const p=BOL.position,k=.062,su=D.f===0,q=.0019;A_P.pon(p,V3(0,-k,0),q);A_M.pon(p,V3(0,su?k:0,0),q);
+ const v=D.f===1?(D.nb===0?GR*Math.sqrt(2*Math.max(0,D.s-D.y)/GR):-D.w):0;A_V.pon(V3(p.x-.020,p.y,p.z),V3(0,-v*.036,0),q);FAN.position.copy(p);FAN.visible=D.y>D.s-.045}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('pendulo',1539806946,'XqCB8myVG7fkDtKwngNrNQgX9B4k7GJKfx9c5ht0aMz6J0GJkFDESQ==');
-paredF();mesaSuave();
+sala({k:.90});mesaSuave();
 /* ================= soporte: trípode azul marino, varilla de 12 mm, nuez gris y portaplacas ================= */
 // El hilo sale de las placas en (0, PY, 0) y la esfera oscila según z. El haz de la puerta va según x. RX, RZ: la varilla, a la derecha y algo por detrás, para que las dos varillas horizontales queden encima una de otra
 const PY=.9750,RS=.0125,RX=.1130,RZ=-NLZ,YRT=PY+HPL+.0560,SOP=new Body(SC);tripodeP(SOP,RX,RZ,-150*DEG);varilla(SOP,RX,RZ,.0200,YRT,.0060);
@@ -46,5 +46,8 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
  const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
 function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+/* ================= la mano que la suelta ================= */
+// Coge la esfera por los lados, con el pulgar a la izquierda, desde el lado del alumno
+const MAN=mano(SC,{"c":[-0.00177,-0.04228,0.11442],"u":[-0.3982,0.7503,0.5277],"ce":{"f1-1":[-33.3,4.7,36.3],"f1-2":[-5.6,0.0,0.0],"f1-3":[15.4,0.0,0.0],"f2-1":[42.6,-5.9,0.0],"f2-2":[30.1,0.0,0.0],"f2-3":[5.3,0.0,0.0],"f3-1":[43.0,9.8,0.0],"f3-2":[34.6,0.0,0.0],"f3-3":[16.7,0.0,0.0],"f4-1":[52.0,-2.0,0.0],"f4-2":[58.0,0.0,0.0],"f4-3":[30.0,0.0,0.0],"f5-1":[56.0,-6.0,0.0],"f5-2":[58.0,0.0,0.0],"f5-3":[30.0,0.0,0.0],"w":[-20.0,-15.0,0.0]},"ab":{"f1-1":[-33.1,11.6,34.8],"f1-2":[-6.0,0.0,0.0],"f1-3":[11.4,0.0,0.0],"f2-1":[32.3,6.7,0.0],"f2-2":[30.2,0.0,0.0],"f2-3":[10.7,0.0,0.0],"f3-1":[33.4,-11.0,0.0],"f3-2":[35.1,0.0,0.0],"f3-3":[17.6,0.0,0.0],"f4-1":[52.0,-2.0,0.0],"f4-2":[58.0,0.0,0.0],"f4-3":[30.0,0.0,0.0],"f5-1":[56.0,-6.0,0.0],"f5-2":[58.0,0.0,0.0],"f5-3":[30.0,0.0,0.0],"w":[-20.0,-15.0,0.0]}}).ejes(V3(.906,0,-.423),V3(.18,.365,.91));
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUE,BOL,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));

@@ -69,12 +69,10 @@ MC.push(()=>{const p=S.p;if(PIN._p===p)return;PIN._p=p;F2.style.display=F3.style
 {const f=()=>{const t=String(D.cnt);if(CNT_._t!==t)CNT_.textContent=CNT_._t=t},w=CHR.set.bind(CHR);CHR.set=s=>{f();return w(s)};f()}
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
-// Negra, el peso de lo que cuelga; naranja, la fuerza del muelle, kx. En equilibrio son iguales; al oscilar, la del muelle cambia y el peso no
+// Roja, el peso de lo que cuelga; naranja, la fuerza del muelle, kx. En equilibrio son iguales; al oscilar, la del muelle cambia y el peso no
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);
-const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0);return c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}}})();
-const A_W=mkA('#1c2733'),A_T=mkA('#f0781c');
-const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0015;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3)};
-function augStep(){if(D.tr){A_W.g.visible=A_T.g.visible=false;return}const k=.075,q=V3(Math.cos(az),0,-Math.sin(az)),n=enP(),c=POS.position.clone().add(V3(0,hPila(D.k,n)/2,0)),P=masa(D.k,n)*GR;setArr(A_W,c.clone().addScaledVector(q,-.0060),V3(0,-P*k,0),.0015,.013);setArr(A_T,c.clone().addScaledVector(q,.0060),V3(0,D.x*kM(D.k)*k,0),.0015,.013)}
+const A_W=flecha(AG,'peso'),A_T=flecha(AG,'hilo');
+function augStep(){if(D.tr){A_W.visible=A_T.visible=false;return}const k=.075,q=V3(Math.cos(az),0,-Math.sin(az)),n=enP(),c=POS.position.clone().add(V3(0,hPila(D.k,n)/2,0)),P=masa(D.k,n)*GR;A_W.pon(c.clone().addScaledVector(q,-.0060),V3(0,-P*k,0),.0015);A_T.pon(c.clone().addScaledVector(q,.0060),V3(0,D.x*kM(D.k)*k,0),.0015)}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

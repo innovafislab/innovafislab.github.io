@@ -80,16 +80,15 @@ MC.push(()=>{const c=FG2.querySelector('figcaption'),t=S.p?'Dinamómetro de 5 N'
 {const f=()=>{const o=!S.p&&F2(masa(S.n),rad(S.al))>2;if(FUE._o!==o){FUE._o=o;FUE.classList.toggle('on',o)}};MC.push(f);f()}
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
-// Negra, el peso P; naranjas, sus dos partes: F, paralela al plano, y N, perpendicular. Salen del carro, como en la figura de la ficha
+// Roja, el peso P; sus dos partes: naranja, F, paralela al plano, y verde, N, perpendicular. Salen del carro, como en la figura de la ficha
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);RF.hide.push(AG);
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q};
-const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),m=c=>new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),bl=m('#ffffff');return c=>{const mt=m(c),g=new THREE.Group(),a=capa(g,sh,mt,12),b=capa(g,hd,mt,12),e=capa(g,sh,bl,11),f=capa(g,hd,bl,11);AG.add(g);return {g,a,b,e,f}}})();
 // Las letras tienen siempre el mismo tamaño en la pantalla; x, y: a qué lado de la punta de la flecha quedan
 const LTS=[],letra=(t,col,x,y)=>{const c=canvasTex(128,128,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle=col;x.strokeStyle='rgba(255,255,255,.94)';x.lineWidth=13;x.lineJoin='round';x.textAlign='center';x.textBaseline='alphabetic';x.font='italic 700 92px "KaTeX_Math",Georgia,serif';x.strokeText(t,W/2,94);x.fillText(t,W/2,94)}),s=new THREE.Sprite(new THREE.SpriteMaterial({map:c,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,sizeAttenuation:false}));s.center.set(x,y);s.renderOrder=13;s.raycast=()=>{};AG.add(s);LTS.push(s);return s};
-const A_P=mkA('#1c2733'),A_F=mkA('#f0781c'),A_N=mkA('#f0781c'),L_P=letra('P','#1c2733',.98,.42),L_F=letra('F','#d2600c',.72,-.02),L_N=letra('N','#d2600c',.02,.42);
-const setArr=(o,l_,p,d,q,hm)=>{const l=d.length(),v=l>.004;o.g.visible=l_.visible=v;if(!v)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(q,l-h,q);o.b.position.y=l-h;o.b.scale.set(q*3,h,q*3);const w=.0009;o.e.scale.set(q+w,l-h,q+w);o.f.position.y=l-h-w;o.f.scale.set(q*3+w*1.6,h+w*3.4,q*3+w*1.6);l_.position.copy(p).add(d)};
-function augStep(){const k=.044,r=TALL?.0024:.0018,h=TALL?.020:.016,a=rad(D.al),P=mAct()*GR,q=MO.getWorldQuaternion(new THREE.Quaternion()),t=V3(-Math.cos(a),-Math.sin(a),0).applyQuaternion(q),n=V3(Math.sin(a),-Math.cos(a),0).applyQuaternion(q),o=CAR.g.localToWorld(V3(0,.0175,0)),l=(PM()?34:40)/Math.max(200,box.clientHeight)*2*Math.tan(CAM.fov*Math.PI/360);for(const s of LTS)s.scale.set(l,l,1);
- setArr(A_P,L_P,o,V3(0,-P*k,0),r,h);setArr(A_F,L_F,o,t.clone().multiplyScalar(P*Math.sin(a)*k),r,h);setArr(A_N,L_N,o,n.clone().multiplyScalar(P*Math.cos(a)*k),r,h)}
+const A_P=flecha(AG,'peso'),A_F=flecha(AG,'hilo'),A_N=flecha(AG,'normal'),L_P=letra('P',TINTE.peso,.98,.42),L_F=letra('F','#d98a10',.72,-.02),L_N=letra('N',TINTE.normal,.02,.42),conL=(o,l,p,d,q)=>{o.pon(p,d,q);l.visible=o.visible&&d.length()>.004;l.position.copy(p).add(d)};
+
+function augStep(){const k=.044,r=TALL?.0024:.0018,a=rad(D.al),P=mAct()*GR,q=MO.getWorldQuaternion(new THREE.Quaternion()),t=V3(-Math.cos(a),-Math.sin(a),0).applyQuaternion(q),n=V3(Math.sin(a),-Math.cos(a),0).applyQuaternion(q),o=CAR.g.localToWorld(V3(0,.0175,0)),l=(PM()?34:40)/Math.max(200,box.clientHeight)*2*Math.tan(CAM.fov*Math.PI/360);for(const s of LTS)s.scale.set(l,l,1);
+ conL(A_P,L_P,o,V3(0,-P*k,0),r);conL(A_F,L_F,o,t.clone().multiplyScalar(P*Math.sin(a)*k),r);conL(A_N,L_N,o,n.clone().multiplyScalar(P*Math.cos(a)*k),r)}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

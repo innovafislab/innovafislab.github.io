@@ -39,7 +39,7 @@
    "piezas del calibre: la corredera abraza la regla"
   ],
   [
-   "cuerpo@a11",
+   "cuerpo@a1\\d",
    "tensorM",
    "varilla roscada en el taladro de la barra"
   ],
@@ -57,6 +57,16 @@
    "hiloL",
    "vueltasM",
    "el hilo sale de su última vuelta"
+  ],
+  [
+   "aliP",
+   "MESA",
+   "los cables que cambian de forma se comprueban con mec_cab.js"
+  ],
+  [
+   "aliP",
+   "(puertaF|cableAt|aliP)",
+   "cada hilo entra en su clavija y en su conector"
   ]
  ],
  "vistas": [
@@ -97,5 +107,10 @@
    -0.08
   ]
  ],
- "sujeto": []
+ "sujeto": [
+  [
+   "aliP",
+   "el conector cuelga de sus dos hilos"
+  ]
+ ]
 }
