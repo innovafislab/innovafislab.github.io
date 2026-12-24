@@ -25,7 +25,7 @@ function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg)
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // una disposición para pantallas apaisadas y otra para el móvil en vertical: si la ventana pasa de una forma a la otra, el montaje se recoloca y la vista de partida se vuelve a calcular
-let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;relayout()}}if(!touched&&CAM.aspect){camReset();if(ESM)ESM.va()}}).observe(box);
+let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;relayout()}}if(!touched&&CAM.aspect){camReset();if(MDAQ)MDAQ.va()}}).observe(box);
 // en pantallas estrechas, abajo a la derecha el panel de mandos taparía las ventanas de lectura: ahí no vale
 function pisa(){const a=mcBox.getBoundingClientRect();return PINS.some(p=>{if(!p.el.offsetParent)return false;const b=p.el.getBoundingClientRect();return b.right+6>a.left&&b.left<a.right&&b.bottom>a.top&&b.top<a.bottom})}
 function relayout(){layout();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=null;if(BAKE.done){BAKE.request();BAKE.nuevo=false}invalidate()}
@@ -116,13 +116,13 @@ function ventana(o){const card=$('.left .card'),e=document.createElement('div'),
  W.hide=()=>{if(WIN!==W)return;WIN=null;W.on=false;e.classList.remove('on');card.classList.remove('meas');if(o.close)o.close();mcSync();invalidate()};
  e.querySelector('.x').onclick=W.hide;new ResizeObserver(()=>{if(W.on){room();if(o.resize)o.resize();invalidate()}}).observe(e);return W}
 // Medir en la propia escena, sin ventana: la cámara va al sitio en que se mide y, al cerrar, vuelve a donde estaba. o: vista(): [punto, distancia, giro, altura]; open(), close(). Se cierra con su botón, con «atrás», con Escape o con «Vista inicial»
-let ESM=null;function medirAqui(o){const e=document.createElement('div'),W={on:false,el:e};let a=null;e.className='calov esc';e.innerHTML='<button class="x" type="button">Cerrar</button>';$('.left .card').appendChild(e);
+let MDAQ=null;function medirAqui(o){const e=document.createElement('div'),W={on:false,el:e};let a=null;e.className='calov esc';e.innerHTML='<button class="x" type="button">Cerrar</button>';$('.left .card').appendChild(e);
  W.va=()=>{const v=o.vista();zb=null;FOC=null;flyTo(...v)};
- W.show=()=>{if(W.on)return;if(WIN)WIN.hide();if(ESM)ESM.hide();a=fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el,touched]:[TG.clone(),dist,az,el,touched];ESM=W;W.on=true;e.classList.add('on');{const c=$('.left .card .pin.fix.col');e.style.left=c&&c.offsetParent?c.offsetLeft+c.offsetWidth+8+'px':''}if(o.open)o.open(); // «Cerrar», al lado de los recuadros si están en columna
+ W.show=()=>{if(W.on)return;if(WIN)WIN.hide();if(MDAQ)MDAQ.hide();a=fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el,touched]:[TG.clone(),dist,az,el,touched];MDAQ=W;W.on=true;e.classList.add('on');{const c=$('.left .card .pin.fix.col');e.style.left=c&&c.offsetParent?c.offsetLeft+c.offsetWidth+8+'px':''}if(o.open)o.open(); // «Cerrar», al lado de los recuadros si están en columna
   W.va();mcSync();invalidate()};
- W.hide=q=>{if(!W.on)return;ESM=null;W.on=false;e.classList.remove('on');if(o.close)o.close();if(q!==false){zb=null;FOC=null;flyTo(a[0],a[1],a[2],a[3]);touched=a[4]}mcSync();invalidate()};
+ W.hide=q=>{if(!W.on)return;MDAQ=null;W.on=false;e.classList.remove('on');if(o.close)o.close();if(q!==false){zb=null;FOC=null;flyTo(a[0],a[1],a[2],a[3]);touched=a[4]}mcSync();invalidate()};
  e.querySelector('.x').onclick=()=>W.hide();return W}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide();else if(ESM)ESM.hide()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide();else if(MDAQ)MDAQ.hide()}});
 
 /* ================= interacción ================= */
 // KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques
@@ -209,10 +209,10 @@ function mcSl(C){const l=document.createElement('div'),s=document.createElement(
 // fila de botones: [{h(): contenido, on(): acción, go: principal, act(): pulsado, off(): apagado}]
 function mcActs(L){const row=mcRow('acts');for(const o of L){const b=document.createElement('button'),d=document.createElement('div');b.type='button';b.className='mmbtn'+(o.go?' go':'');d.className='msel';d.appendChild(b);row.appendChild(d);b.onclick=o.on;MC.push(()=>{const t=o.h();if(b._t!==t){b._t=t;b.innerHTML=t}if(o.act){const a=!!o.act();if(b._a!==a){b._a=a;b.classList.toggle('act',a)}}if(o.off){const f=!!o.off();if(b.disabled!==f)b.disabled=f}});o.el=b}return row}
 $('#gbtn').onclick=()=>{if(PM()){document.documentElement.style.setProperty('--gtop',$('header').getBoundingClientRect().bottom+'px');document.body.classList.toggle('guide');return}const h=document.body.classList.toggle('noside');$('#gbtn').innerHTML='<span>'+(h?'Mostrar':'Ocultar')+' </span>guía'};
-$('#vwBtn').onclick=()=>{if(WIN)WIN.hide();if(ESM)ESM.hide(false);const v=fitV0();zb=null;FOC=null;D0=v.dist;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#vwBtn').onclick=()=>{if(WIN)WIN.hide();if(MDAQ)MDAQ.hide(false);const v=fitV0();zb=null;FOC=null;D0=v.dist;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
-$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;if(WIN)WIN.hide();if(ESM)ESM.hide(false);reinicio();setAug(false);$('#vwBtn').onclick()};
+$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;if(WIN)WIN.hide();if(MDAQ)MDAQ.hide(false);reinicio();setAug(false);$('#vwBtn').onclick()};
 /* ================= lo que no se ve en el laboratorio (botón naranja) ================= */
 let AUGON=false;function setAug(on){AUGON=!!on;const b=$('#augBtn');if(b){b.classList.toggle('on',AUGON);b.setAttribute('aria-pressed',AUGON)}augSync(AUGON);mcSync();invalidate()}
 if($('#augBtn'))$('#augBtn').onclick=()=>setAug(!AUGON);
