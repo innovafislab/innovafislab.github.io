@@ -1,0 +1,15 @@
+/* ================= el montaje de la foto de la ficha ================= */
+// (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,aro( ,sondaH( ,teslametro( ,fuente12( ,polimetro( )
+// La misma página sirve a dos laboratorios (…?lab=electromagnetismo): cambian la guía y los puntos marcados en la rejilla
+const EMO=new URLSearchParams(location.search).get('lab')==='electromagnetismo';
+const BOB=aro('bob',{cl:{1:['k',-90],2:['r',-90]}}),SNO=sondaH('son'),REG=reglaC('reg'),TES=teslametro({k:'tes'}),FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}}),AMM=polimetro({k:'amm',mod:'na',pos:'DCA10',cl:{'10A':['k',-112],COM:['b',-62]}});
+// puntos en los que la ficha pide las dos componentes, [z, ρ] en cm: en Ampliación, uno cada 5 cm; en Electromagnetismo, los de su tabla con ρ positiva (los de ρ negativa salen por simetría)
+const FPTS=[];if(EMO){for(const z of[0,10,20])for(const r of[10,20])if(z||r<20)FPTS.push([z,r])}else for(let z=0;z<=RJ.z;z+=5)for(let r=5;r<=RJ.r;r+=5)if(!(r===20&&z===0))FPTS.push([z,r]);
+const CUA=rejilla(FPTS,EMO?10:5);
+/* ================= los cables ================= */
+// P, del + de la fuente a la bobina; M, de la bobina al borne de 10 A del amperímetro; N, de su COM al − de la fuente. S, el de la sonda, hasta el teslámetro; R1 y R2, los de la red
+const HZ=haz(SC,{P:['r',150],M:['k',130],N:['b',130]}),HS=haz(SC,{S:['h',170]},{r:.0026,mov:true}),HR=haz(SC,{R1:['n',110],R2:['n',110]},{r:.0032});
+/* ================= rótulos en la mesa ================= */
+const RT={tes:mesaT(0,0,0,'CAMPO A LO LARGO DEL EJE','B_z, en militeslas',.190,1900),amm:mesaT(0,0,0,'INTENSIDAD','I, en amperios',.150)};
+/* ================= lo que se mueve ================= */
+mueven(SNO.g,REG.g);

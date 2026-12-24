@@ -63,20 +63,20 @@
   ]
  },
  "amp-cmg": {
-  "file": "app-amp-campo-magnetico.html",
+  "file": "_amp-cmg.html",
   "h4": "Campo magnético",
   "name": "amp-campo-magnetico",
   "lab": "ampliacion",
   "view": [
-   0,
-   0.45,
-   0.95,
-   0,
-   0.05,
-   0
+   -0.3,
+   0.43,
+   1.37,
+   -0.005,
+   0.15,
+   0.03
   ],
-  "js": "window.__frz=true;",
-  "wait": 500,
+  "js": "window.__frz=true;__app.LAB().g=[1,1];__app.setCe(-(.018+__app.LAB().off));__app.AMM.ms=-1;__app.TES.ya();__app.mide();",
+  "wait": 800,
   "crop": [
    60,
    250,
