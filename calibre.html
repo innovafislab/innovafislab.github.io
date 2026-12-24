@@ -317,7 +317,7 @@ html.dk #cal .papel{fill:#e6eaee}
     var w = ZW * E.k, h = ZH * E.k;
     svg.setAttribute("viewBox", mob ? "50 2 372 " + (E.iy + h) : "0 0 800 258");
     gen.setAttribute("transform", "translate(" + E.X + " " + E.Y + ") scale(" + E.K + ")");
-    set(rot, { x: E.ix, y: E.iy - 6, "font-size": mob ? 14 : 11 }); set(det, { x: E.ix, y: E.iy, width: w, height: h }); [marco, $("cDetR")].forEach(function (n) { set(n, { x: E.ix, y: E.iy, width: w, height: h }); }); svg.style.overflow = mob ? "hidden" : "visible";
+    set(rot, { x: mob ? E.ix : E.ix + w, "text-anchor": mob ? "start" : "end", y: E.iy - 6, "font-size": mob ? 14 : 11 }); set(det, { x: E.ix, y: E.iy, width: w, height: h }); [marco, $("cDetR")].forEach(function (n) { set(n, { x: E.ix, y: E.iy, width: w, height: h }); }); svg.style.overflow = mob ? "hidden" : "visible";
   }
   encuadre();
   if (MQ.addEventListener) MQ.addEventListener("change", function () { encuadre(); if (pos !== null) draw(pos, split(tgt)); });
