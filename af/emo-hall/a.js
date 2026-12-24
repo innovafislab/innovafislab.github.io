@@ -4,10 +4,10 @@ const IMA=imanH('ima'),COB=bobinasH('cob',{d2:[1,2,'y',-90],d0:[1,0,'y',-90],i0:
 // la fuente grande da la corriente de la placa; la que está encima, la de las bobinas
 const SRP=fuente20({k:'srp',cl:{p:['r',-150],n:['b',-90]}}),SRB=fuente({k:'srb',llana:1,cl:{p:['y',-125],n:['k',-150]}});
 const AMP=amplificador({k:'amp',cl:{ia:['r',180],ib:['b',-162],oa:['r',-14],ob:['b',0]}}),TES=teslaF('tes');
-const MIP=polimetro({k:'mi',tumb:1,col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM:['r',-56]}}),MUV=polimetro({k:'mu',tumb:1,col:'az',pos:'DCV2',cl:{V:['r',-56],COM:['b',-124]}});
+const MIP=polimetro({k:'mi',tumb:1,col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM:['r',-56]}}),MUV=polimetro({k:'mu',tumb:1,col:'az',pos:'DCV2',cl:{V:['r',-56],COM:['b',-92]}});
 /* ================= los cables ================= */
 // P1, de la fuente grande al amperímetro; P2, del amperímetro a la placa; P3, de la placa a la fuente. C1, C2 y C3, el circuito de las bobinas, en serie. H1 y H2, de los bordes de la hoja al amplificador; U1 y U2, del amplificador al polímetro
-const HZ=haz(SC,{P1:['r'],P2:['r'],P3:['b',150],C1:['y',150],C2:['y',130],C3:['k'],H1:['r',110],H2:['b',110],U1:['r',110],U2:['b',110]}),HR=haz(SC,{M1:['n',110],M2:['n',110],M3:['n',110],M4:['n',110]},{r:.0032}),HS=haz(SC,{S1:['n',180]},{r:.0024});
+const HZ=haz(SC,{P1:['r',190],P2:['r',170],P3:['b',150],C1:['y',150],C2:['y',130],C3:['k'],H1:['r',110],H2:['b',110],U1:['r',190],U2:['b',190]}),HR=haz(SC,{M1:['n',110],M2:['n',110],M3:['n',110],M4:['n',110]},{r:.0032}),HS=haz(SC,{S1:['n',180]},{r:.0024});
 const CIP=['P1','P2','P3'],CIB=['C1','C2','C3'],COR=corrientes(HZ,[...CIP,...CIB]);
 /* ================= rótulos en la mesa ================= */
 const RT={mi:mesaT(0,0,0,'CORRIENTE','I, por la placa',.115),mu:mesaT(0,0,0,'TENSIÓN','a la salida del amplificador',.130)};

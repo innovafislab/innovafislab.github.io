@@ -21,7 +21,7 @@ L={
  'capsula':[-23,90,[[DA,0,.110,0,1,1]],[[DA,.143,.255,0,1,1]],[[DA,.273,.390,0,1,1]]],                   # una pieza pequeña en la mesa
  'hierro':[-17,50,[[I+'impactPlank_medium_004.mp3',0,.26,0,1,.90],['k/opengameart/hammer-2.mp3',0,.16,.001,.55,1]],[[I+'impactPlank_medium_003.mp3',0,.26,0,1,.90],['k/opengameart/hammer-2.mp3',0,.16,.001,.50,.94]]], # el hierro de un núcleo en la mesa
  'yugo':[-17,140,[[I+'impactPlate_light_000.mp3',0,.20,0,1,1],[I+'impactPlate_light_001.mp3',0,.20,.019,.6,1]],[[I+'impactPlate_light_001.mp3',0,.20,0,1,.96],[I+'impactPlate_light_000.mp3',0,.20,.023,.6,1.03]]], # hierro contra hierro
- 'tope':[-25,300,[[I+'impactMetal_light_000.mp3',0,.20,0,1,1]],[[I+'impactMetal_light_001.mp3',0,.20,0,1,1]],[[I+'impactMetal_light_002.mp3',0,.20,0,1,1]]], # una varilla fina que da en su tope
+ 'tope':[-25,300,[[R+'beltHandle1.mp3',.099,.210,0,1,.85]],[['k/opengameart/hammer-5.mp3',0,.200,0,1,1]],[['k/opengameart/dishes-2.mp3',.048,.170,0,1,.90]]], # una pieza fina de metal que da en otra
 }
 def sonor(x):
     # ponderación K: +4 dB por encima de 1,7 kHz y sin lo que baja de 38 Hz

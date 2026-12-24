@@ -140,12 +140,12 @@
   "name": "emo-esferas",
   "lab": "electromagnetismo",
   "view": [
-   -0.1,
-   0.31,
-   1.04,
-   0.092,
-   0.118,
-   0.03
+   -0.05,
+   0.4,
+   1.17,
+   0.04,
+   0.1,
+   0.0
   ],
   "js": "__app.setV(5);__app.quieta();__app.haz1('tierra');__app.salta();__app.haz1('carga');__app.salta();__app.setOn(1);",
   "wait": 600,
