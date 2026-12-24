@@ -1,1 +1,1 @@
-const SCN={tbl:{x0:-1.25,x1:1.25,z0:-.44,z1:.56},ty:.10,tres:1400,piv:()=>[TOR.position.x,TOR.position.z,.10,.62]};
+const SCN={tbl:{x0:-1.25,x1:1.25,z0:-.36,z1:.62},ty:.10,tres:1400,expo:1.08,piv:()=>[TOR.position.x,TOR.position.z,.10,.62]};
