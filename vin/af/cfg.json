@@ -1174,7 +1174,7 @@
   "corner": "TL"
  },
  "met-idf": {
-  "file": "_met-idf.html",
+  "file": "app-met-curvas-idf.html",
   "h4": "Curvas IDF",
   "name": "met-curvas-idf",
   "lab": "meteo",
