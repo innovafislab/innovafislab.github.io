@@ -1,7 +1,8 @@
 /* ================= recuadro en perspectiva ================= */
 // Como drawOrtho (motor/core.js), pero con una cámara de verdad: una segunda vista, de cerca, de una parte del montaje. ojo, tg: dónde está la cámara y a dónde mira; fov: su ángulo, en vertical (grados). Se amplía igual que los demás recuadros. o.antes, o.luego: lo que se enseña solo en esa vista
 const PCAM=new THREE.PerspectiveCamera(20,1,.03,8);
-function drawPers(q,ojo,tg,fov,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}
+function drawPers(q,ojo,tg,fov,o={}){if(typeof RECU!=='undefined'&&RECU.on&&q.el){const d=tg.clone().sub(ojo),l=d.length();RECU.pon(q.el,tg,d.divideScalar(l),2*l*Math.tan(fov*Math.PI/360)*q.w/q.h,{rep:o.rep??.93,near:.05})}
+ if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}
  const zr=q.el&&q.el._rz,z=zr?zr.z:1,pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&!RUN&&pr<1.9&&W_*H_<2.4e5?2:1,bg=SC.background,vy=box.clientHeight-q.y-q.h,rk=uFT.uRk.value,la=LODV.a,lk=LODV.k;
  PCAM.fov=fov;PCAM.aspect=q.w/q.h;PCAM.position.copy(ojo);PCAM.lookAt(tg);if(z>1)PCAM.setViewOffset(q.w*z,q.h*z,q.w*z*(.5+zr.x)-q.w/2,q.h*z*(.5+zr.y)-q.h/2,q.w,q.h);else PCAM.clearViewOffset();PCAM.updateProjectionMatrix();PCAM.updateMatrixWorld();
  // el reflejo del tablero está hecho para la vista grande: aquí no vale
