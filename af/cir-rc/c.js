@@ -26,21 +26,21 @@ function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
 const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object',KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia()}),{MO,MG,DE,pintaG}=BAN;
 /* ================= cambiar R y C de sitio ================= */
 // Se sacan los dos de sus agujeros, se cruzan en el aire y se vuelven a meter: nada más se toca
-const CAM_B={on:false,t:0,u:0},XR=[(xN(0)+xN(1))/2,(xN(1)+xN(2))/2],ZH=PI.z('h');
-function pone(u){const s=ease(cl((u-.30)/.40,0,1)),al=u<.30?ease(u/.30):u>.70?ease((1-u)/.30):1,x=XR[0]+(XR[1]-XR[0])*s;GR.position.set(x,.030*al,ZH);GC.position.set(XR[0]+XR[1]-x,.046*al,ZH);GR.updateMatrixWorld(true);GC.updateMatrixWorld(true)}
+const CAM_B={on:false,t:0,u:0},XR=[(xN(0)+xN(1))/2,(xN(1)+xN(2))/2],ZH=PI.z('h'),ZG=PI.z('g');
+function pone(u){const s=ease(cl((u-.30)/.40,0,1)),al=u<.30?ease(u/.30):u>.70?ease((1-u)/.30):1,x=XR[0]+(XR[1]-XR[0])*s;GR.position.set(x,.030*al,ZH);GC.position.set(XR[0]+XR[1]-x,.046*al,ZG);GR.updateMatrixWorld(true);GC.updateMatrixWorld(true)}
 function setP(p){if(p===S.p)return;S.p=p;if(!CAM_B.on){CAM_B.on=true;CAM_B.u=p?0:1}saca();cambia();mcSync();invalidate()}
 const saca=()=>{if(HS_){SON.golpe('plastico',{v:.10,r:1.5,pos:PLA.g.position});SON.golpe('plastico',{v:.08,r:1.8,t:.05,pos:PLA.g.position})}},mete=()=>{if(HS_){SON.golpe('plastico',{v:.14,r:1.2,pos:PLA.g.position});SON.golpe('plastico',{v:.11,r:1.4,t:.045,pos:PLA.g.position})}};
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.010,.150,.75]},T:{osc:[.055,-.190,0],gen:[-.107,.118,.05],pla:[.100,.106,0],bif:[-.004,.172,.85]}};let LK='';
 // por dónde pasan en la mesa los cables que, si no, rozarían algo. Los de masa, en las medidas de la placa: el del canal 1 pasa por debajo de la otra sonda y el del canal 2 lo rodea por fuera
-const VIA={S:{G:{v:[[-.128,-.004],[-.070,.034],[-.036,.090]]},R:{v:[[.046,.197],[.072,.211]]},K:{v:[[.040,.208],[.078,.231],[.112,.226]]}},T:{}},VM={M0:[[-.0035,.0030,-.089],[.004,-.084],[.030,-.081],[.053,-.062]],M1:[[.045,-.098],[.080,-.086],[.101,-.052],[.094,.0115,-.020]]};
+const VIA={S:{},T:{}},VM={M0:[[-.0035,.0030,-.089],[.004,-.086],[.024,-.087],[.040,-.079],[.043,-.062]],M1:[[.045,-.101],[.076,-.099],[.098,-.084],[.101,-.062],[.086,.0060,-.046]]},CO={h:.090,s:.024};
 const sal=(O,k)=>O.sal(EXI[k]);
-function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||{})};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));for(const i of[0,1]){s(HS,'S'+i,sal(OS,'o'+i),sal(PLA,'s'+i));HM.set('M'+i,sal(PLA,'m'+i),sal(PLA,'n'+(1-i)),VM['M'+i].map(q=>{const p=hacia(PLA.W,q[0],q.length>2?q[1]:.0011,q[q.length-1]);return [p.x,p.y,p.z]}),{k:i?.010:.003,k2:.010})}s(HP,'R',sal(BIF,'br'),sal(PLA,'r'));s(HP,'K',sal(BIF,'bk'),sal(PLA,'k'));
+function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||CO)};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));for(const i of[0,1]){s(HS,'S'+i,sal(OS,'o'+i),sal(PLA,'s'+i));HM.set('M'+i,sal(PLA,'m'+i),sal(PLA,'n'+(1-i)),VM['M'+i].map(q=>{const p=hacia(PLA.W,q[0],q.length>2?q[1]:.0011,q[q.length-1]);return [p.x,p.y,p.z]}),{k:i?.010:.003,k2:.010})}s(HP,'R',sal(BIF,'br'),sal(PLA,'r'));s(HP,'K',sal(BIF,'bk'),sal(PLA,'k'));
  {const a=OS.red();HR.set('O',...redA(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redA(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}
  COP.pon();caminos()}
 // el camino de la corriente por los componentes y por dentro de la placa
-function caminos(){const w=(x,y,z)=>V3(x,y,z).applyMatrix4(PLA.W),y=PI.H,z=ZH,a=xN(0),b=xN(1),c=xN(2),lin3=P=>{const q=piCod(P.map(p=>w(...p).toArray()),.0011);q.L=q.getLength();return q};const m=(a+b)/2,n=(b+c)/2,hR=y+.0044,hC=y+.0034,R=(u,v,k)=>S.p===k?[[u,y,z],[u,hR,z],[v,hR,z]]:[[u,y,z],[u,hC,z],[v,hC+.0012,z]];HC.c={L1:lin3(R(a,m-.0028*1,0)),L2:lin3(R(b,m+.0028,0).reverse()),L3:lin3(R(b,n-.0028,1)),L4:lin3(R(c,n+.0028,1).reverse())};CORC.pon();for(const k in CORC.L){const e=CORC.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*7}}
+function caminos(){const w=(x,y,z)=>V3(x,y,z).applyMatrix4(PLA.W),y=PI.H,a=xN(0),b=xN(1),c=xN(2),lin3=P=>{const q=piCod(P.map(p=>w(...p).toArray()),.0011);q.L=q.getLength();return q};const m=(a+b)/2,n=(b+c)/2,hR=y+.0044,hC=y+.0034,R=(u,v,k)=>S.p===k?[[u,y,ZH],[u,hR,ZH],[v,hR,ZH]]:[[u,y,ZG],[u,hC,ZG],[v,hC+.0012,ZG]];HC.c={L1:lin3(R(a,m-.0028*1,0)),L2:lin3(R(b,m+.0028,0).reverse()),L3:lin3(R(b,n-.0028,1)),L4:lin3(R(c,n+.0028,1).reverse())};CORC.pon();for(const k in CORC.L){const e=CORC.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*7}}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['pla',PLA],['bif',BIF]])o.sit(...L[k]);pone(S.p);cables()}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};

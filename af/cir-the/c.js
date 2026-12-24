@@ -43,7 +43,7 @@ function funcion(){const f=que();if(podP(S.pos).fn!==f)gira(S.d[f])}
 // sin pasar por VM.set, que enseñaría un instante la lectura anterior en el alcance nuevo
 const sel=id=>{VM.pos=id;VM.gs.rotation.z=-podP(id).an*DEG};
 function gira(id){if(S.pos===id)return;S.pos=id;const f=podP(id).fn;if(S.d[f])S.d[f]=id;sel(id);gol('salto',.22,1.15,VM.g.position)}
-const cambio=()=>{funcion();lleva(true);mide();sig()};
+const cambio=()=>{funcion();rotM();lleva(true);mide();sig()};
 function setPart(p){if(p===S.part)return;S.part=p;cambio()}
 function setM(m){if(m===S.m&&!S.part)return;S.part=0;S.m=m;cambio()}
 function setQ(q){if(q===S.q&&S.part)return;S.part=1;S.q=q;cambio()}
@@ -55,13 +55,17 @@ function setR(i,j){j=cl(Math.round(j),0,RDV.length-1);if(j===S.r[i])return;S.r[i
 function salta(dt){let mv=false;SLT.forEach((u,i)=>{if(!u)return;mv=true;const k='r'+i,a=u;let b=Math.min(1,u+dt/.55);if(a<.5&&b>=.5){RES.pinta(i,RDV[S.r[i]])}if(VL.L.has(k)){if(b>=.5)RES.pinta(i,RDV[S.r[i]]);b=b>=1?0:b;SLT[i]=b;return}const P=sitios()[k][1]();P.p.y+=.034*Math.sin(Math.PI*b);if(b>=1){SLT[i]=0;if(RES.v[i]!==RDV[S.r[i]])SLT[i]=1e-6;else gol(AH[k]==='h'?'dedo':'plastico',.11,1.4,PLA.g.position)}else SLT[i]=b;RR[i].pon(P)});return mv}
 /* ================= cables ================= */
 const EX={R:()=>[SRC.sal(SRC.cl.p),PZ.r],B:()=>[SRC.sal(SRC.cl.n),PZ.b],Y:()=>[CLA.sal(),PZ.y],K:()=>[VM.sal(VM.cl.COM),PZ.k]};
-function cable(k){if(!LK)return;const [a,z]=EX[k]();(k==='R'||k==='B'?HF:HM).set(k,a,z.sal(),z.cur.v)}
+const CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
+function cable(k){if(!LK)return;const [a,z]=EX[k]();(k==='R'||k==='B'?HF:HM).set(k,a,z.sal(),z.cur.v,CO)}
+// rótulos en la mesa, delante del polímetro: lo que mide en cada caso
+const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(mesaT(0,0,0,['RESISTENCIA','TENSIÓN','CORRIENTE'][i],'',[.095,.105,.100][i]),{f})),RTP={S:[.012,.016],T:[0,.026]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
 // el camino de la corriente por las patillas de cada resistencia
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redA(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redA(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
+ for(const r of RT){const p=hacia(VM.W,RTP[LK][0],0,RTP[LK][1]);r.position.set(p.x,.0003,p.z);r.rotation.y=VM.g.rotation.y}}
 /* ================= vistas ================= */
 const VW={S:[-.02,.56],T:[0,.62],P:[-.02,.56]};
-function applyState(){SLT.fill(0);SRC.V.pon(S.v);sel(S.pos);S.r.forEach((j,i)=>RES.pinta(i,RDV[j]));CLA.pon(S.part===1&&S.q===1?1:0);if(LK){lleva(false);cable('Y');caminos()}mide();invalidate()}
+function applyState(){rotM();SLT.fill(0);SRC.V.pon(S.v);sel(S.pos);S.r.forEach((j,i)=>RES.pinta(i,RDV[j]));CLA.pon(S.part===1&&S.q===1?1:0);if(LK){lleva(false);cable('Y');caminos()}mide();invalidate()}
 function paso(dt){let mv=VL.anda(dt);if(salta(dt))mv=true;const z=S.part===1&&S.q===1?1:0;
  if(CLA.u!==z){const d=z-CLA.u,q=dt/.95;if(CLA.u===0||CLA.u===1)gol('plastico',.12,1.5,VM.g.position);CLA.pon(Math.abs(d)<=q?z:CLA.u+Math.sign(d)*q);cable('Y');if(CLA.u===z){gol('plastico',.20,1.0,VM.g.position);gol('metal',.05,1.3,VM.g.position)}mv=true}
  if(mv){caminos();mide()}
