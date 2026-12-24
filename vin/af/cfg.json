@@ -1217,7 +1217,7 @@
   ]
  },
  "met-ear": {
-  "file": "_met-ear.html",
+  "file": "app-met-earth.html",
   "h4": "Observación con Earth y perfil vertical de temperatura",
   "name": "met-earth",
   "lab": "meteo",
