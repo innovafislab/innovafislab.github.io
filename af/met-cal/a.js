@@ -11,16 +11,17 @@ const CS={
  lbd:mat('#17191b',.30,0,{scr:.2,id:'lbd'})};
 
 /* ================= el calorímetro ================= */
-// Dos vasos, uno dentro de otro, con fieltro entre ellos: el de fuera, de plástico translúcido; el de dentro, de vidrio, de 400 mL. Origen: el centro de su base, en la mesa
-const KR=.0371,KRO=.0393,KY=.0068,KF=KY+.0022,KH=.1080,YTP=.1150,GK=new THREE.Group();SC.add(GK); // KR y KRO, radios del vaso de vidrio; KF, su fondo por dentro; YTP, lo que apoya en su borde
-const SPK=.62; // hacia dónde miran los picos
-const PPV=vasoPP(GK,{rb:.0470,rt:.0525,h:.1080,sp:SPK,op:.965,id:'k',velo:`float a=atan(vOP.x,vOP.z)-${SPK.toFixed(3)};a=abs(atan(sin(a),cos(a)));vec4 n=tz(5.,.3);float y=vOP.y,f=smoothstep(.24,.66,a)*smoothstep(.016,.060,y)*(1.-.30*smoothstep(.095,.108,y));diffuseColor.rgb*=mix(vec3(1.),vec3(.760,.815,.790),f*(.62+.42*smoothstep(.04,.10,y)+.30*(n.r-.5)));
- // por abajo recoge la luz: el canto del fondo se ve más claro, y encima, el fondo del vaso de dentro
- float b=smoothstep(.0085,.0060,y);diffuseColor.rgb*=mix(vec3(.925,.955,.985),vec3(1.02,1.03,1.04),b);diffuseColor.rgb*=1.-.085*exp(-pow((y-.0092)/.0011,2.));diffuseColor.rgb*=1.-.050*smoothstep(.030,.0095,y)*(1.-b);diffuseColor.rgb*=.965+.07*n.g;`,esc:[(x,w,h)=>{x.fillStyle='rgba(120,130,140,.55)';for(const [t,y] of[['600',6],['500',22],['400',38],['300',54],['200',70]]){x.fillRect(4,y,9,.7);TXT(x,t,16,y+1.8,4.8,'left',600);if(y<62)x.fillRect(4,y+8,5,.6)}TXT(x,'mL',4,84,4.4,'left',600)},.034,.086,.058,-.55]});
-const VK=vasoV(GK,{ri:KR,ro:KRO,h:KH,sp:SPK,es:{p:[25,50,100],l:[4,6,9],n:100,n0:.5,m:300,H:4.6,x0:17,xn:5,g:.30,ink:'.93,.95,.95',op:.85}});VK.g.position.y=KY;
-// fieltro: una tira que abraza el vaso de vidrio y se dobla por arriba, por encima del borde del de plástico; sus dos esquinas asoman delante
-const FIE=new Body(GK);{const nT=132,T0=SPK+.46,T1=SPK+2*Math.PI-.40,e=.0030,P=[],N=[],U=[],I=[],sec=t=>{ // sección a un ángulo t: puntos [r, y] del lado de dentro, de abajo arriba
-  const u=(t-T0)/(T1-T0),w=.5+.5*Math.sin(5*t+.7),v=.5+.5*Math.sin(8.3*t+2.1),k=Math.exp(-Math.pow(Math.min(u,1-u)/.10,2)),R=.0540+.0070*w+.0150*k,Y=.1150-.0030*v*(1-k)-.0095*k,b=.0400+.0004*v;return [[b,.0330],[b,.0500],[b+.0003,.0700],[b+.0004,.0880],[b+.0006,.1000],[b+.0012,.1080],[b+.0036,.1124],[b+.0084,.1147],[.0545,.1158-.0010*k],[(.0545+R)/2+.0010,(.1158+Y)/2+.0012],[R,Y]]};
+// Dos vasos de vidrio, uno dentro de otro, con fieltro entre ellos: el de fuera, de 600 mL; el de dentro, de 400 mL. El fieltro no cierra la vuelta: por delante, a través de los dos vidrios, se ve el hielo. Origen: el centro de su base, en la mesa
+const KR=.0371,KRO=.0393,KY=.0066,KF=KY+.0024,KH=.1080,YTP=.1150,GK=new THREE.Group();SC.add(GK); // KR y KRO, radios del vaso de vidrio; KF, su fondo por dentro; YTP, lo que apoya en su borde
+const SPK=.26,KR2=.0462,KO2=.0486,KH2=.1085; // hacia dónde miran los picos; radios y alto del vaso de fuera
+const VF=vasoV(GK,{ri:KR2,ro:KO2,h:KH2,sp:SPK,n:-2,nf:9});{const B=new Body(GK),R=KO2+.00015;
+ esmalte(B,R,.0250,.0860,12,(x,w,h)=>{x.fillStyle='rgba(238,241,239,.93)';for(const [t,v] of[['500',5],['400',4],['300',3],['200',2],['100',1]]){const y=h-v*15.0;x.fillRect(2.5,y-.3,11,.6);x.fillRect(2.5,y+7.2,6.5,.5);TXT(x,t,15,y+1.9,5.2,'left',600)}TXT(x,'mL',15,8.4,4.8,'left',600)},'kv',MX(0,.0480,0,0,SPK-1.02),12);
+ esmalte(B,R,.0300,.0200,16,(x,w,h)=>{x.fillStyle='rgba(236,238,235,.95)';x.beginPath();x.roundRect(.4,.4,w-.8,h-.8,1.4);x.fill()},'kr',MX(0,.0560,0,0,SPK+1.18),12);
+ esmalte(B,R,.0300,.0080,14,(x,w,h)=>{x.fillStyle='rgba(238,241,239,.93)';TXT(x,'600 mL',w/2,6.2,5.6,'center',700)},'kt',MX(0,.0745,0,0,SPK+1.18),12);B.done();B.g.traverse(q=>{if(q.isMesh)q.layers.set(6)})}
+const VK=vasoV(GK,{ri:KR,ro:KRO,h:KH,sp:SPK,n:1,es:{p:[25,50,100],l:[3,5,8],n:100,n0:.5,m:300,H:4.2,x0:9,xr:-.2,g:.24,ink:'.93,.95,.95',op:.80}});VK.g.position.y=KY;
+// fieltro: una tira que abraza el vaso de vidrio y se dobla por arriba, por encima del borde del de fuera; sus dos esquinas asoman delante
+const FIE=new Body(GK);{const nT=132,T0=SPK+.60,T1=SPK+2*Math.PI-.56,e=.0030,P=[],N=[],U=[],I=[],sec=t=>{ // sección a un ángulo t: puntos [r, y] del lado de dentro, de abajo arriba
+  const u=(t-T0)/(T1-T0),w=.5+.5*Math.sin(5*t+.7),v=.5+.5*Math.sin(8.3*t+2.1),k=Math.exp(-Math.pow(Math.min(u,1-u)/.10,2)),R=.0540+.0070*w+.0150*k,Y=.1150-.0030*v*(1-k)-.0095*k,b=.0400+.0004*v;return [[b,.0074],[b,.0260],[b+.0002,.0500],[b+.0003,.0720],[b+.0004,.0880],[b+.0006,.1000],[b+.0012,.1080],[b+.0036,.1124],[b+.0084,.1147],[.0545,.1158-.0010*k],[(.0545+R)/2+.0010,(.1158+Y)/2+.0012],[R,Y]]};
  const m=sec(T0).length,cur=t=>{const c=new THREE.CatmullRomCurve3(sec(t).map(q=>V3(q[0],q[1],0)),false,'centripetal'),o=[];for(let j=0;j<=30;j++){const p=c.getPoint(j/30),d=c.getTangent(j/30);o.push([p.x,p.y,d.y,-d.x])}return o};
  // contorno cerrado de la sección: cara de dentro, canto de arriba, cara de fuera y canto de abajo
  const ring_=t=>{const c=cur(t),n=c.length,o=[];for(let j=0;j<n;j++){const [x,y,a,b]=c[j];o.push([x,y,-a,-b])}const [x1,y1,a1,b1]=c[n-1];for(let k=1;k<4;k++){const f=k/4*Math.PI,ca=Math.cos(f),sa=Math.sin(f);o.push([x1+a1*e/2*(1-ca)-b1*e/2*sa,y1+b1*e/2*(1-ca)+a1*e/2*sa,-a1*ca-b1*sa,-b1*ca+a1*sa])}for(let j=n-1;j>=0;j--){const [x,y,a,b]=c[j];o.push([x+a*e,y+b*e,a,b])}o.push([c[0][0]+e/2,c[0][1]-.0004,0,-1]);o.push(o[0]);return o};
@@ -28,7 +29,7 @@ const FIE=new Body(GK);{const nT=132,T0=SPK+.46,T1=SPK+2*Math.PI-.40,e=.0030,P=[
  for(let i=0;i<nT;i++)for(let j=0;j<K-1;j++){const a=i*K+j,b=a+K;I.push(a,a+1,b,b,a+1,b+1)}
  // cantos verticales de los dos extremos
  for(const [i,s] of[[0,-1],[nT,1]]){const o=P.length/3,t=T0+(T1-T0)*i/nT,q=ring_(t),tx=Math.cos(t)*s,tz=-Math.sin(t)*s;q.forEach(([r,y])=>{P.push(r*Math.sin(t),y,r*Math.cos(t));N.push(tx,0,tz);U.push(0,0)});const n=31,M=q.length;for(let j=0;j<n-1;j++){const a=o+j,b=o+j+1,c=o+(2*n+2-j),d=o+(2*n+1-j);if(s<0)I.push(a,c,b,b,c,d);else I.push(a,b,c,b,d,c)}}
- const g=geo(P,N,I,U);g.computeVertexNormals();FIE.add(g,CS.fie);FIE.done()}
+ const g=geo(P,N,I,U);g.computeVertexNormals();FIE.add(g,CS.fie).add(lathe([[0,.0026],[.0440,.0026],[.0448,.0034],[.0446,.0060],[.0436,.0066],[0,.0066]],.0006,64,{cell:.007}),CS.fie);FIE.done()}
 
 /* ----- la tapa y todo lo que lleva: se levanta para echar el hielo ----- */
 const GL=new THREE.Group();GK.add(GL);const TAP=new Body(GL),TAR=new Body(GL),YL1=YTP+.0180; // TAP: la tapa; TAR: lo que lleva sujeto; YL1: cara de arriba de la tapa
@@ -48,7 +49,7 @@ const YRS=.0262;{const m=MX(BKX,YRS,BKZ,0,BKA);TAR.push(m);TAR.add(rbox(.0140,.0
 // clavijas azules de los dos cables
 const CLT=[[-1,158],[1,146]].map(([s,a])=>clav(TAR,mul(MX(BKX,YL1+.0152,BKZ,0,BKA),MX(s*HEX,0,0,-Math.PI/2)),'b',a));TAP.done();TAR.done();
 // termómetro
-const TMY=.1310,TER=termoA(GL,{y0:TMY,u:1.40});TER.g.position.set(THX+.0036,.0128,THZ+.0031);TER.g.rotation.set(-.026,.10,.030);
+const TMY=.1310,TER=termoV(GL,{y0:TMY,u:1.40});TER.g.position.set(THX+.0036,.0128,THZ+.0031);TER.g.rotation.set(-.026,.10,.030);
 /* ----- agitador de vidrio, con el extremo de arriba doblado ----- */
 const GA=new THREE.Group();GL.add(GA);GA.position.set(AGX,YL1,AGZ);{const c=new THREE.CatmullRomCurve3([[.0012,-.1160,0],[.0010,-.0800,0],[0,-.0200,0],[-.0006,.0300,0],[-.0010,.0560,.0002],[-.0008,.0660,.0008],[.0030,.0730,.0026],[.0110,.0760,.0058],[.0210,.0765,.0092],[.0245,.0800,.0108]].map(p=>V3(...p)),false,'centripetal'),g=new THREE.TubeGeometry(c,90,.0030,20,false),m=vNeu({a:.05,e:.92,p:1.5,k:1.25,col:'#a8b2b1'},.45);wetMesh(GA,g,vNeu({a:.04,e:.62,p:1.6,k:.8,col:'#b4bdbb',side:THREE.BackSide},.45),2);wetMesh(GA,g,m,4);for(const t of[0,1]){const q=wetMesh(GA,new THREE.SphereGeometry(.0030,20,14),m,4);q.position.copy(c.getPointAt(t))}
  const z=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.0800,10,1).translate(.004,.040,.002),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'agi',pick:true,noFit:true,noFis:true};GA.add(z)}
@@ -69,7 +70,7 @@ const HGE=(()=>{ // la forma: un icosaedro partido y deformado, distinto en cada
  // se dejan caer uno a uno: cada trozo se queda en el sitio más bajo de los que prueba. R(y): radio libre a esa altura; obs: lo que cuelga dentro, [x, z, radio, altura a la que empieza]
  const pila=(R,y0,ord,obs)=>{const L=[];for(const i of ord){const r=HIE.r[i]*.86,[ea,eb,ec]=X[i];let b=null;for(let t=0;t<160;t++){const a=rn()*6.2832,h=Math.sqrt(rn())*(R(y0)-ea),x=h*Math.cos(a),z=h*Math.sin(a);let y=y0+eb;for(const p of L){const d2=(p[0]-x)**2+(p[2]-z)**2,s=(p[3]+r)*.93;if(d2<s*s)y=Math.max(y,p[1]+Math.sqrt(s*s-d2))}
    if(obs.some(o=>y+ec>o[3]&&Math.hypot(x-o[0],z-o[1])<o[2]+ea*.92))continue;if(!b||y<b[1])b=[x,y,z,r]}L.push(b||[0,-1,0,r]);L[i+'_']=L[L.length-1]}return HIE.r.map((_,i)=>L[i+'_']).map(p=>V3(p[0],p[1],p[2]))};
- const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=pila(y=>.0279,.0026,o1,[]);HIE.B=pila(y=>KR-.0012,KF+.0006,o2,[[BKX-.0035,BKZ,.0090,.0105],[BKX+.0035,BKZ,.0090,.0105],[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]])}
+ const o1=[...Array(NH).keys()],o2=o1.slice().sort((a,b)=>HIE.f[a]-HIE.f[b]);HIE.A=pila(y=>.0313,.0032,o1,[]);HIE.B=pila(y=>KR-.0012,KF+.0006,o2,[[BKX-.0035,BKZ,.0090,.0105],[BKX+.0035,BKZ,.0090,.0105],[THX+.0030,THZ+.0026,.0045,.0110],[AGX,AGZ,.0055,.0150]])}
 const HIM=(()=>{const n=NH*HGE.F.length,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('aO',new THREE.BufferAttribute(new Float32Array(n),1));g.setAttribute('aL',new THREE.BufferAttribute(new Float32Array(n*3),3));
  // hielo: por cada cara se ve la sala doblada por la refracción y, dentro, zonas blancas de burbujas; la superficie mojada refleja la ventana
  const m=wetMat({transparent:false,depthWrite:true,side:THREE.FrontSide,uniforms:{tN:{value:NOISE},uMo:{value:1},uE0:{value:V3(...(BAKE.E0||[.9,.95,1]))}},vertexShader:'attribute float aO;attribute vec3 aL;varying vec3 vW,vN,vL;varying float vO;void main(){vL=aL;vO=aO;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*w;}',
@@ -86,22 +87,24 @@ const HV=V3(),HQ_=new THREE.Quaternion();function hieloG(P,z,ao,G,pil){const g=H
  for(const n of['position','normal','aO','aL'])g.attributes[n].needsUpdate=true}
 
 /* ================= la balanza y el vaso del hielo ================= */
-// Balanza de bolsillo, 127 × 106 × 19 mm, con el plato de acero. Origen: el centro, en la mesa; +z, hacia las teclas
-const BAD=new Disp(560,200,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8a9572');g.addColorStop(1,'#97a27d');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.35;seg7Text(x,452-seg7W(s)*k,38,s,k,lcdInk,lcdOff);x.fillStyle=lcdInk;x.textBaseline='alphabetic';x.textAlign='left';x.font='700 62px '+FONT;x.fillText('g',474,160)});
-const GB=new THREE.Group();SC.add(GB);const BLZ=new Body(GB),YPL=.0206,ZPL=-.0110;{const cj=(w,d,r)=>redon([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]],r,6),F=MX(0,0,0,-Math.PI/2);
+// Balanza de bolsillo, 127 × 106 × 19 mm, con el plato de acero. Origen: el centro, en la mesa; +z, hacia las teclas. Lo que enseña: «cifras|unidad»; vacío, apagada
+const BAD=new Disp(560,200,(x,w,h,t)=>{const [s,U]=t.split('|'),g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8a9572');g.addColorStop(1,'#97a27d');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.35;if(!U)return;seg7Text(x,452-seg7W(s)*k,38,s,k,lcdInk,lcdOff);x.fillStyle=lcdInk;x.textBaseline='alphabetic';x.textAlign='left';x.font='700 '+(U==='g'?62:46)+'px '+FONT;x.fillText(U,U==='g'?474:462,160)});
+const GB=new THREE.Group(),BLT=[];SC.add(GB);const BLZ=new Body(GB),YPL=.0206,ZPL=-.0110;{const cj=(w,d,r)=>redon([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]],r,6),F=MX(0,0,0,-Math.PI/2);
  for(const x of[-1,1])for(const z of[-1,1])BLZ.add(cyl(.0050,.0001,.0022,.0006,18),M.gom,MX(x*.043,0,z*.053));
  BLZ.add(extR(cj(106,127,9),.0150,.0030,4),CS.bal,mul(MX(0,.0018,0),F)).add(rbox(.0920,.0040,.0920,.0010,.012),M.pla,MX(0,.0180,ZPL)).add(extR(cj(100,100,6.5),.0016,.0006,3),CS.pla,mul(MX(0,YPL-.0016,ZPL),F));
  // hueco de la pantalla y teclas
- BLZ.add(extR(cj(37,14.6,2.2),.0008,.0003,2),CS.lbd,mul(MX(0,.0164,.0527),F));for(const [x,z,t] of[[-.0415,.0525,0],[-.0285,.0520,1],[.0285,.0520,2],[.0415,.0525,3]]){BLZ.add(ring(.0043,.0051,.0160,.01695,.0002,34),CS.lbd,MX(x,0,z)).add(lathe([[0,.0160],[.0044,.0160],[.0044,.0174],[.0038,.0179],[0,.0179]],.0005,34),CS.bab,MX(x,0,z));
-  rotulo(BLZ,.0080,.0080,30,(c,w,h)=>{c.strokeStyle=c.fillStyle='rgba(70,72,80,.85)';c.lineWidth=.5;if(t===0){c.beginPath();c.arc(4,4.2,1.7,-.95,4.09);c.stroke();c.beginPath();c.moveTo(4,1.8);c.lineTo(4,4);c.stroke()}else TXT(c,['','M','PCS','T'][t],4,t===2?4.9:5.3,t===2?2.5:3.7,'center',600)},'blt'+t,MX(x,.01796,z,-Math.PI/2))}
+ BLZ.add(extR(cj(37,14.6,2.2),.0008,.0003,2),CS.lbd,mul(MX(0,.0164,.0527),F));for(const [x,z,t] of[[-.0415,.0525,0],[-.0285,.0520,1],[.0285,.0520,2],[.0415,.0525,3]]){BLZ.add(ring(.0043,.0051,.0160,.01695,.0002,34),CS.lbd,MX(x,0,z));const g=new THREE.Group();GB.add(g);const b=new Body(g);b.add(lathe([[0,.0160],[.0044,.0160],[.0044,.0174],[.0038,.0179],[0,.0179]],.0005,34),CS.bab,MX(x,0,z));
+  rotulo(b,.0080,.0080,30,(c,w,h)=>{c.strokeStyle=c.fillStyle='rgba(70,72,80,.85)';c.lineWidth=.5;if(t===0){c.beginPath();c.arc(4,4.2,1.7,-.95,4.09);c.stroke();c.beginPath();c.moveTo(4,1.8);c.lineTo(4,4);c.stroke()}else TXT(c,['','M','PCS','T'][t],4,t===2?4.9:5.3,t===2?2.5:3.7,'center',600)},'blt'+t,MX(x,.01796,z,-Math.PI/2));b.done();const zo=new THREE.Mesh(new THREE.CylinderGeometry(.0062,.0062,.006,16).translate(x,.0200,z),new THREE.MeshBasicMaterial({visible:false}));zo.userData={pick:true,k:'blt'+t,noFit:true,noFis:true};GB.add(zo);BLT.push({g,B:b})}
  BLZ.done()}
 const BAP=dispMesh(GB,.0318,.01136,dispMat(BAD.t),MX(0,.01735,.0527,-Math.PI/2));BAP.userData.noFit=true;
-// vaso de plástico con el hielo; origen: el centro de su base
-const GC=new THREE.Group();SC.add(GC);const CUB=vasoPP(GC,{rb:.0300,rt:.0355,h:.0800,e:.0013,sp:-1.9,op:.62,id:'c',esc:[(x,w,h)=>{x.fillStyle='rgba(120,130,140,.55)';for(const [t,y] of[['200',6],['150',20],['100',34],['50',48]]){x.fillRect(3,y,7,.6);TXT(x,t,12,y+1.5,4.0,'left',600)}},.026,.054,.044,-.3]});
+// vaso de vidrio de 250 mL con el hielo; origen: el centro de su base
+const GC=new THREE.Group();SC.add(GC);const MVA=94.3,CRI=.0322,CRO_=.0343,CHV=.0900,CSP=-1.9,CUB=vasoV(GC,{ri:CRI,ro:CRO_,h:CHV,sp:CSP,n:1,es:{p:[25,50,50],l:[4,7.5,7.5],n:50,n0:.5,m:200,H:4.4,x0:3,xr:-5.7,g:.26,ink:'.94,.96,.96',op:.92}}),CUZ=zonaV(GC,'cub',CRO_+.002,0,CHV+.002); // MVA: lo que pesa vacío (g)
+// el hielo se dibuja aparte y no da sombra: la da esta pieza, que no se ve
+const HSO=new Body(GC);HSO.add(lathe([[0,.0060],[.0240,.0060],[.0262,.0120],[.0262,.0380],[.0190,.0500],[0,.0520]],.0020,24),M.wht);HSO.done();HSO.g.traverse(q=>{if(q.isMesh){q.layers.set(1);q.raycast=()=>{};q.userData.noFit=q.userData.noFis=true}});
 
 /* ================= fuente, polímetros y cronómetro ================= */
 const SRC=fuenteDC({k:'src',cl:{p:[['r',-84]],n:[['b',-97],['b',-64]]}});
-const PA=polimetro({k:'pa',col:'na',pos:'DCA10',cl:{'10A':['r',-120],COM:['b',-62]}}),PV=polimetro({k:'pv',col:'na',pos:'DCV20',cl:{COM:['b',-124],V:['r',-116]}});
+const PA=polimetro({k:'pa',col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM:['b',-56]}}),PV=polimetro({k:'pv',col:'na',pos:'DCV20',cl:{COM:['b',-70],V:['r',-52]}});
 const GR=new THREE.Group();SC.add(GR);const CRO=cronoA(GR,MX(0,0,0));
 // clavija suelta: la que cierra el circuito, en el borne + de la fuente
 const GP=new THREE.Group();SC.add(GP);const CVS=new Body(GP),CVE=clav(CVS,MX(0,0,0),'r',-112);CVS.add(cyl(.0019,-.0190,.0006,.0006,18,{cell:.004}),M.nik,AZ).add(lathe([[.0019,-.0165],[.0023,-.0120],[.0023,-.0070],[.0019,-.0025]],.0004,18),M.bra,AZ);CVS.done();
@@ -110,4 +113,4 @@ const GP=new THREE.Group();SC.add(GP);const CVS=new Body(GP),CVE=clav(CVS,MX(0,0
 const HZ=haz(SC,{V1:['r',110],V2:['b',110]}),HM=haz(SC,{R:['r',110],B1:['b',120],B2:['b',130]},{mov:true}),HR=haz(SC,{N:['n',90]},{r:.0032});
 const RT={pa:mesaT(0,0,0,'CORRIENTE','I, en amperios',.100),pv:mesaT(0,0,0,'TENSIÓN','V, en voltios',.100)};
 /* ================= lo que se mueve ================= */
-movil(...CRO.bt.map(b=>b.g));mueven();const MOV=[TAP,TAR,TER.B,CUB,CVS,HM.B]; // MOV: lo que cambia de sitio en las animaciones
+movil(...CRO.bt.map(b=>b.g),...BLT.map(b=>b.g));mueven();const MOV=[TAP,TAR,TER.B,CVS,HM.B]; // MOV: lo que cambia de sitio en las animaciones

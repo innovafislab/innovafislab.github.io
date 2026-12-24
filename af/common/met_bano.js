@@ -56,7 +56,7 @@ const LEDS=PIL.map(([x,y])=>{const q=new THREE.Mesh(new THREE.SphereGeometry(.00
 // Trípode, varilla, nuez y pinza como los del coeficiente adiabático. La pinza sujeta un tapón de goma con dos agujeros: por uno pasa el termómetro de vidrio; por el otro, la sonda del digital
 const TPG=mat('#8c2a2c',.66,0,{grain:.000040,gs:.006,cloud:.25,scr:.35,dust:.16,wear:.45,wcol:'#b86a6a',id:'tpr',frag:'{vec4 a=tz(24.,.1),b=tz(61.,.5);diffuseColor.rgb*=.80+.34*a.r;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.26,.25),smoothstep(.80,.92,b.r)*.35);}'}),TPN=mat('#0d0a0a',.95,0,{id:'tpn'});
 const TAB=new Body(SC);function taponDos(){const H=HTA;TAB.push(MX(XT,YTA,ZT));TAB.add(lathe([[0,0],[.0154,0],[.0161,.0008],[.0166,H/2],[.0171,H-.0009],[.0164,H],[0,H]],.0006,72,{cell:.007}),TPG);for(const [s,r] of[[-1,.0035],[1,.0020]])for(const [y,k] of[[H,1],[0,-1]])TAB.add(ring(r,r+.0011,y-.0010,y+.00030,.0005,30),TPG,MX(s*DT,0,0));TAB.pop();TAB.done()}taponDos();
-const TVI=termoA(SC,{y0:.1310,u:1.40,op:.5});TVI.g.position.set(XT-DT,YT,ZT);TVI.g.rotation.y=-.30; // la escala mira hacia quien lee
+const TVI=termoV(SC,{y0:.1310,u:1.40,op:.5});TVI.g.position.set(XT-DT,YT,ZT);TVI.g.rotation.y=-.30; // la escala mira hacia quien lee
 // soporte: XS, ZS, su varilla; el brazo va de ella al tapón
 const XS=.1240,ZS=-.1250,SOP=new Body(SC);function soporte(){const x=XS-XT,z=ZS-ZT,d=Math.hypot(x,z),D=.024,f=Math.atan2(z,x),t=f+Math.asin(D/d),y=YTA+HTA/2;tripode(SOP,XS,ZS,0);rodV(SOP,XS,ZS,.0300,.2500,.0050,MP.cro);pinzaX(SOP,MX(XT,y,ZT,0,-t),.0163,Math.sqrt(d*d-D*D)+.0300);nuezG(SOP,XS,y,ZS,-t,D);SOP.done()}soporte();
 
