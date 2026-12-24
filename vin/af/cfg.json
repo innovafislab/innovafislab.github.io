@@ -84,7 +84,7 @@
   ]
  },
  "amp-esp": {
-  "file": "_amp-esp.html",
+  "file": "app-amp-carga-especifica.html",
   "h4": "Carga específica del electrón",
   "name": "amp-carga-especifica",
   "lab": "ampliacion",
