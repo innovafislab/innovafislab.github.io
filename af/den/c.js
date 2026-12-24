@@ -40,9 +40,9 @@ function layout(){}
 // las pesas se arrastran a lo largo de su regla. La mayor, al soltarla, cae en la muesca más cercana
 const corre=i=>({grab(h){const nz=V3(0,0,1),p0=planePt(nz,h.point);if(!p0)return null;const a0=D.a,b0=D.b;return {move(){const p=planePt(nz,h.point);if(!p)return;const d=-(p.x-p0.x)/LSC;DRG=i;if(i){D.b=cl(b0+d*.2,0,.2);S.B=Math.round(D.b*1e4)/1e4}else{D.a=cl(a0+d*20,0,20);S.A=Math.round(D.a)}sig()},end(){DRG=-1;invalidate()}}},dbl:()=>[enBra(i?xv(S.B,.2):xv(S.A/10,2),.008),.15,0,.10]});
 const yT=T=>TER.g.localToWorld(V3(0,TER.y(T),0)).y; // altura a la que queda la raya de T
-const vT=()=>[TER.g.localToWorld(V3(0,TER.y(S.T),0)),.16,-.1,.06];
-const KEYS={dep:{},tkn:{grab(h,e){const x0=e.clientX,y0=e.clientY,p0=S.P;return {move(q){setP(p0+((q.clientX-x0)-(q.clientY-y0))*.25)}}},dbl:()=>[V3(TMX,PNY,TMF),.30,-.1,.10]},ter:{dbl:vT},bra:{dbl:()=>[V3(PX+.060,PY+.006,0),.30,0,.10]},bal:{dbl:()=>[V3(PX+.070,PY-.060,0),.50,-.15,.18]},flo:{dbl:()=>[V3(TX,.075,0),.26,-.25,.12]},j0:corre(0),j1:corre(1)};
-for(let i=0;i<2;i++)tag(JI[i].B,'j'+i);tag(TMO,'tkn');tag(TKB,'tkn');tag(BRB,'bra');tag(BAL,'bal');tag(FLO.B,'flo');tag(TER.B,'ter');tag(TEB.B,'ter');
+const vT=(q,k)=>()=>[q.g.localToWorld(V3(0,q.y(S[k]),0)),.20,-.3,.25];
+const KEYS={dep:{},tkn:{grab(h,e){const x0=e.clientX,y0=e.clientY,p0=S.P;return {move(q){setP(p0+((q.clientX-x0)-(q.clientY-y0))*.25)}}},dbl:()=>[V3(TMX,PNY,TMF),.30,-.1,.10]},ter:{dbl:vT(TER,'T')},teb:{dbl:vT(TEB,'Tb')},bra:{dbl:()=>[V3(PX+.060,PY+.006,0),.30,0,.10]},bal:{dbl:()=>[V3(PX+.070,PY-.060,0),.50,-.15,.18]},flo:{dbl:()=>[V3(TX,.075,0),.26,-.25,.12]},j0:corre(0),j1:corre(1)};
+for(let i=0;i<2;i++)tag(JI[i].B,'j'+i);tag(TMO,'tkn');tag(TKB,'tkn');tag(BRB,'bra');tag(BAL,'bal');tag(FLO.B,'flo');tag(TER.B,'ter');tag(TEB.B,'teb');
 const HLG={tkn:[TKB],j0:[JI[0].B],j1:[JI[1].B]};
 
 /* ================= las dos reglas, el fiel y el termómetro, de cerca ================= */

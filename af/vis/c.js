@@ -40,7 +40,7 @@ function sesLoad(s,x,f){if(!(x.D>1.3&&x.D<1.5&&x.l>415&&x.l<425&&x.mu>9e-4&&x.mu
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.22,.24],T:[-.42,.26],P:[-.20,.20]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vlv:{tap:vaciar,dbl:()=>[V3(VX-.02,VY-.01,-.01),.34,-.55,.38]},prb:{tap:recoger,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},chr:{dbl:()=>[V3(XE-.128,.015,.108),.26,.05,.95]},tub:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
+const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.g;return {move(q){setG(g0+((q.clientX-x0)-(q.clientY-y0))/160)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vlv:{tap:vaciar,des:1,dbl:()=>[V3(VX-.02,VY-.01,-.01),.34,-.55,.38]},prb:{tap:recoger,des:1,dbl:()=>[V3(XE,.09,D.z),.34,-.10,.16]},chr:{dbl:()=>[V3(XE-.128,.015,.108),.26,.05,.95]},tub:{tap(){MED.show()},dbl:false},dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
 tag(MND,'gri');tag(VLV,'vlv');tag(PAB,'vlv');tag(PR.B,'prb');tag(DEP,'dep');
 {const c=new THREE.Mesh(new THREE.BoxGeometry(.040,.150,.040).translate(0,.075,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'prb',noFit:true};PRG.add(c);const d=new THREE.Mesh(new THREE.BoxGeometry(TL-.03,.016,.016).translate(TL/2,0,0),c.material);d.userData={pick:true,k:'tub',noFit:true};TUB.add(d)}
 const HLG={gri:[MND],vlv:[PAB],prb:[PR.B]};

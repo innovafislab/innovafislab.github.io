@@ -38,7 +38,7 @@ function layout(){}
 const onKnob=()=>{const g=KNB[0].g,n=V3(0,0,1).transformDirection(g.matrixWorld),o=g.getWorldPosition(V3()),p=planePt(n,o);if(!p)return null;g.worldToLocal(p);return Math.atan2(p.x,p.y)/DEG};
 const kKey={grab(){const a=onKnob();if(a===null)return null;let off=S.v-(a+140)/280*VMX;if(Math.abs(off)>1.2)off=0;let last=a;return {move(){const b=onKnob();if(b===null)return;let d=b-last;if(d>180)d-=360;if(d<-180)d+=360;last=b;setV(S.v+d/280*VMX)}}},
  dbl:()=>[KNB[0].g.getWorldPosition(V3()),.30,-.20,.22]};
-const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},dbl:()=>[V3(-.094,.015,-.111),.24,-.06,.95]},bar:{dbl:()=>[V3(BX+.045,.250,BZ+.014),.46,.12,.16]}};
+const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},des:1,dbl:()=>[V3(-.094,.015,-.111),.24,-.06,.95]},bar:{dbl:()=>[V3(BX+.045,.250,BZ+.014),.46,.12,.16]}};
 tag(BAR,'bar');G4.traverse(q=>{if(q.isMesh){q.userData.k='bar';q.userData.pick=q.material.map===CNT.t}});
 const HLG={kv:[KNB[0].B],chr:[STW.B],bar:[BAR]};
 
