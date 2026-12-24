@@ -39,6 +39,10 @@ float hs=mix(.03+.97*smoothstep(.22,.92,hc),.72,hf);hs=mix(.10,hs,hv);diffuseCol
 #define FRP(l,w,k) {vec3 H=normalize((viewMatrix*vec4(l,0.)).xyz+V);float a=dot(H,T)/w,b=dot(H,cuA)/.95,c=max(dot(H,cuN),.04);s+=k*exp(-(a*a+b*b)/(c*c))*step(.04,dot(H,cuN));}
 FRP(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.110,3.2)FRP(vec3(-.180,.930,.320),.052,5.0)FRP(vec3(.520,.800,-.100),.056,3.4)
 radiance+=vec3(1.,1.22,1.42)*s*cuF*(.25+.75*clamp(IR.a,0.,1.));}`})})();
+// La luz calculada se suma dirección a dirección: al pie de un cilindro alto y delgado, sobre su brida, salían rayos claros y oscuros. En las bobinas que están de pie en la mesa, la de la brida de abajo y la del casquillo salen de una fórmula: el cilindro tapa ½ del cielo junto a él y asin(a/r)/π a una distancia r de su eje
+soGri.userData.o.frag+='if(vWP.y<.040){vec3 w=alMundo(normal);if(w.y>.9&&vWP.y<.012){float r=length(vOP.xz),k=1.-asin(min(1.,.0165/max(r,.0165)))*.3183;IR=mix(IR,vec4('+E0T+'*k*.97,k),.85);}else if(abs(w.y)<.4){float q=.50+.24*dot(w.xz,vec2('+(l=>[-VENT[0]/l,-VENT[1]/l].map(v=>v.toFixed(3)).join(','))(Math.hypot(...VENT)||1)+'));IR=mix(IR,vec4('+E0T+'*q,q),.70);}}';
+// por dentro del tubo largo la luz entra por las bocas y se apaga hacia el centro
+const prTub=mat('#4b4d52',.60,0,{grain:.000020,gs:.02,cloud:.1,scr:.1,id:'prt',frag:'{float u=max(0.,'+(PR.L/2+.0135).toFixed(4)+'-abs(vOP.x))/'+PR.Ri.toFixed(4)+',q=.085+.60*exp(-u*.62);IR=vec4('+E0T+'*q,q);roughnessFactor=.7;}'});
 const prAlu=mat('#b9bab4',.42,.30,{grain:.000014,gs:.02,cloud:.24,scr:.34,dust:.03,id:'pra'}),prCob=mat('#7f2118',.22,.80,{id:'prc'}),prGri=mat('#918e85',.48,0,{grain:.000030,gs:.024,cloud:.22,scr:.28,dust:.03,id:'prg'});
 // o.cl: {i: [color, salida], d: …}: clavijas puestas en el borne de cada extremo
 function primaria(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,R,Ri,yc,xi,h,y0,w,th,sy,sz,d0,d1,yk}=PR,mt=prGri,G=G_CAP(),X90=MX(0,0,0,0,0,-Math.PI/2),eje=mul(MX(0,yc,0),X90); // eje: lleva el de un torneado (y) al de la bobina (x)
@@ -54,11 +58,11 @@ function primaria(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,R,Ri,yc,xi,h,y
   {const a=hacia(q,0,.0010,-th-.0070);B.add(tube([[-.0142,yc-R*.90,s*0+R*.40],[-.0060,yc-R*1.02,R*.50],[.0040,yc-R*1.12,R*.56],[a.x-.0030,a.y+.0090,a.z+.0010],[a.x,a.y+.0016,a.z]],.00090,30,8),prCob)}
   const c=(o.cl||{})[s<0?'i':'d'];if(c)O.cl[s<0?'i':'d']=enM(m,clav(B,mul(q,MX(0,0,.0016)),c[0],c[1]));B.pop()}
  // tubo: el hueco se ve por las bocas; encima, el devanado
- B.add(ring(Ri-.0001,.0372,-L/2-.0135,L/2+.0135,.0004,64,{cell:.018}),soCar,eje);
+ B.add(ring(Ri-.0001,.0372,-L/2-.0135,L/2+.0135,.0004,64,{cell:.018}),prTub,eje);
  {const f=(n,k)=>devanado(R,-L/2,L/2,1/PR.n1,{n,k}),g=f(96,Math.round(L/.0065));g.lo=f(48,Math.round(L/.013));B.add(g.applyMatrix4(X90),prHil,MX(0,yc,0))}
  // carril: pletina con una ranura a lo largo, y su etiqueta
  const yr=yc+R+.0125;B.add(rbox(2*xi+.004,.0082,.0110,.0008,.012),prAlu,MX(0,yr,0));for(const z of[-1,1])B.add(rbox(2*xi-.002,.0009,.0004,.0001,.05,1),M.blk2,MX(0,yr-.0024,z*.0054));
- const le=.1260,xe=.1950;B.add(rbox(le,.0066,.0006,.0002,.02,1),M.wht,MX(xe,yr+.0006,.0056));rotulo(B,le-.0010,.0062,24,(x,W,H)=>{x.fillStyle='#1b1d1f';x.textBaseline='alphabetic';tx(x,'485 espiras/m    L = 750 mm    Ø 75 mm    máx. 8 A',W/2,4.35,3.45,'center',700)},'pre',MX(xe,yr+.0006,.00602));
+ const le=.1260,xe=.1950;for(const q of[1,-1]){B.push(MX(0,0,0,0,q<0?Math.PI:0));B.add(rbox(le,.0066,.0006,.0002,.02,1),M.wht,MX(xe,yr+.0006,.0056));rotulo(B,le-.0010,.0062,24,(x,W,H)=>{x.fillStyle='#1b1d1f';x.textBaseline='alphabetic';tx(x,'485 espiras/m    L = 750 mm    Ø 75 mm    máx. 8 A',W/2,4.35,3.45,'center',700)},'pre',MX(xe,yr+.0006,.00602));B.pop()}
  // cursores: bloque de plástico que corre por el carril, con su hembrilla y un prisionero
  for(const s of[-1,1]){B.push(MX(s*(xi-.0330),yr+.0030,0));B.add(rbox(.0500,.0330,.0290,.0024,.010,3),mt).add(rbox(.0503,.0003,.0293,.0001,.03,1),M.blk2,MX(0,-.0060,0));for(const z of[1,-1]){const q=MX(0,.0074,z*.0145,0,z<0?Math.PI:0);B.add(lathe([[.0046,0],[.0046,.0008],[.0040,.0013],[.0022,.0012],[.0021,-.0040]],.0003,28),M.nik,mul(q,AZ)).add(cyl(.0021,-.0050,-.0036,.0001,16),M.blk2,mul(q,AZ)).add(cyl(.0019,-.0008,.0003,.0002,16),M.blk2,mul(q,MX(0,-.0170,0),AZ))}B.pop()}
  B.done();O.cen=()=>hacia(O.W,0,yc,0);

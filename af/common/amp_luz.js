@@ -7,6 +7,8 @@ const E0T='vec3('+E0V.map(v=>v.toFixed(3)).join(',')+')',LUZR='IR.rgb+=(1.-clamp
  for(const q of MATS){const o=q.userData.o;if(!o||o.lz)continue;limpia(q.userData.u);if(!o.plane)o.frag=LUZR+(o.frag||'');o.lz=1}}
 // La mesa: laminado liso, con el moteado apenas marcado, y con las sombras más claras y sin manchas de brillo
 {const q=MATS.find(m=>m.userData.o.id==='mesa'),o=q.userData.o,t='diffuseColor.rgb*=l.r;diffuseColor.rgb=mix(';if(!o.frag.includes(t))throw Error('mesa');
- o.frag='IR=mix(IR,vec4('+E0T+',1.),.17);'+o.frag.replace(t,'l=vec3(1.+(l.r-1.)*.42,l.g*.16,l.b*.26);'+t)}
+ o.frag='IR=mix(IR,vec4('+E0T+',1.),.17);'+o.frag.replace(t,'l=vec3(1.+(l.r-1.)*.42,l.g*.16,l.b*.26);'+t);
+ // el reflejo de los aparatos y de la pared, tenue: mirando a ras de mesa parecían manchas
+ o.after=(o.after||'')+'{vec3 m=textureLod(tEC,alMundo(normal),6.).rgb*(envMapIntensity*so*uRoom);radiance=mix(m,radiance,.42)*mix(.50,1.,smoothstep(.04,.50,nv));}'}
 // La pared: la sombra del montaje, más suave
 {const m=FON.material,t='E=mix(E,textureLod(tPA,max(u,0.),0.).rgb,';if(!m.fragmentShader.includes(t))throw Error('pared');m.fragmentShader=m.fragmentShader.replace(t,t+'.62*')}

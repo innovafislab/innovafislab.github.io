@@ -3,7 +3,7 @@
 // Circuito de la primaria (rojo y azul): el generador, el amperímetro y la bobina de campo. En la salida del generador, el polímetro de sobremesa mide la frecuencia. La bobina de inducción (amarillo y negro) va dentro de la de campo, y el voltímetro mide la tensión que aparece en ella
 // Las siete bobinas de inducción, en el orden de siempre: espiras, diámetro y longitud del devanado, grueso del hilo y corriente máxima
 SOL.splice(0,7,{n:300,d:.041,l:.160,w:.00050,i:'1,2 A'},{n:200,d:.041,l:.105,w:.00050,i:'1,2 A'},{n:100,d:.041,l:.053,w:.00050,i:'1,2 A'},{n:300,d:.033,l:.160,w:.00050,i:'1,2 A'},{n:300,d:.026,l:.160,w:.00050,i:'1,2 A'},{n:150,d:.026,l:.160,w:.00100,i:'4 A'},{n:75,d:.026,l:.160,w:.00100,i:'4 A'});
-const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-58],COM:['b',-40]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-50],m:['b',-24]}}),PRI=primaria('pri',{cl:{i:['r',-40],d:['b',215]}});
+const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-58],COM:['b',-40]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-50],m:['b',-24]}}),PRI=primaria('pri',{cl:{i:['r',-90],d:['b',-90]}});
 const AMM=polimetro({k:'amm',col:'am',pos:'ACA200m',cl:{mA:['r',-112],COM:['r',-62]}}),VOL=polimetro({k:'vol',col:'az',pos:'ACV2',cl:{V:['y',-122],COM:['k',-136]}});
 const SEC=SOL.map((_,i)=>solenoide('so'+i,i));
 // las clavijas del polímetro de sobremesa, enchufadas en la espalda de las del circuito

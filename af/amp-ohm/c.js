@@ -151,7 +151,7 @@ function mueve(e){const D=ARR;if(!D)return;const F=S.F;if(!D.mv){if(Math.hypot(e
   if(D.t==='cl'){const a=F.e[D.k][D.e];D.n={};const M=pilas(F,[D.k,D.e]);for(const q in M)D.n[q]=M[q].length;if(esB(a)){SON.saca(BOR[a].p,.8);if(M[a])arma(true)}else SON.tecla(VE.cl[D.k][D.e].p,.35);D.P={p:VE.cl[D.k][D.e].p.clone(),q:VE.cl[D.k][D.e].q.clone()}}
   else{const q=F.pz[D.i];D.h=q.at?q.at[1]===q.at[3]:q.h;if(q.at){SON.saca(VE.pz[D.i].p,.9);SON.saca(VE.pz[D.i].p,.6)}else SON.tecla(VE.pz[D.i].p,.5);D.P=VE.pz[D.i]}mide();augSync()}
  const x=e.clientX,y=e.clientY-(D.tc?D.t==='cl'?68:46:0);marca(0);marca(1);
- if(D.t==='cl'){const T=llenos(F,[D.k,D.e]),ot=F.e[D.k][1-D.e],lim=D.tc?34:26;let b=null,bd=lim;camSet();CAM.updateMatrixWorld();for(const at of BORL){if(T.has(at)||at===ot)continue;const s=enSc(BOR[at].p.clone().addScaledVector(BOR[at].n,(D.n[at]||0)*CLH+.005)),d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;b=at}}
+ if(D.t==='cl'){const T=llenos(F,[D.k,D.e]),ot=F.e[D.k][1-D.e],lim=D.tc?34:26;let b=null,bd=lim;camSet();CAM.updateMatrixWorld();for(const at of BORL){if(T.has(at)||at===ot)continue;const n=D.n[at]||0,u=enSc(BOR[at].p.clone().addScaledVector(BOR[at].n,.005)),v=n?enSc(BOR[at].p.clone().addScaledVector(BOR[at].n,n*CLH+.005)):u,ex=v[0]-u[0],ey=v[1]-u[1],t=n?cl(((x-u[0])*ex+(y-u[1])*ey)/(ex*ex+ey*ey||1),0,1):0,d=Math.hypot(u[0]+ex*t-x,u[1]+ey*t-y);if(d<bd){bd=d;b=at}} // si ya hay clavijas, vale acercarse a cualquier altura de la pila
   if(b!==D.sn){D.sn=b;if(b)SON.tecla(BOR[b].p,.45)}const o=sale(VE.cl[D.k][1-D.e]).p;if(b){marca(0,b);const O=ocupa(F,pilas(F,[D.k,D.e])),l=D.n[b]||0;for(const k of VE.V)[0,1].forEach(e=>{const P=VE.cl[k][e];if(P&&P.at&&!(k===D.k&&e===D.e))O.s.push([P.at,...salS(P)])});const P=clPose(b,l,rumboC(b,l,o,O));P.p.addScaledVector(BOR[b].n,.0085);D.Q=P}
   else{const p=enP(x,y,HMAN)||V3(0,HMAN,.2),L=SCN.tbl;p.x=cl(p.x,L.x0+.03,L.x1-.03);p.z=cl(p.z,L.z0+.03,L.z1-.03);D.dj=[p.x,p.z];D.Q=pose(mul(MX(p.x,HMAN,p.z,0,-Math.atan2(o.z-p.z,o.x-p.x))))}}
  else{const p=enP(x,y,PLM.h+.030)||V3(0,PLM.h,.1),L=SCN.tbl,w=PLA.W,q=p.clone().sub(PLA.g.position),s=dosB(q.x,q.z,D.h,D.i);if(JSON.stringify(s)!==JSON.stringify(D.sn)){D.sn=s;if(s)SON.tecla(p,.45)}
@@ -251,6 +251,7 @@ tag(PLA.B,'pla');tag(FU.B,'fu');tag(FU.SW,'fus');PZ.forEach((p,i)=>{tag(p.B,'pz'
 {const e=new THREE.Mesh(new THREE.PlaneGeometry(.0280,.0200),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(mul(FU.F,MX(0,0,-F12.D,0,Math.PI),MX(FU.SW.sit[0],FU.SW.sit[1],.0060)));e.userData={pick:true,k:'fus',noFit:true,noFis:true};FU.g.add(e)}
 [['fv',FU.V,0,.05,1],['fa',FU.A,1,.01,.25]].forEach(([k,V,i,p,r])=>mandoK(k,V,{get:()=>S.u[i],set:v=>setU(i,v),p,r},()=>FU.vista()));
 POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));
+vivosK(FU);
 const HLG={fv:[FU.V.B]};
 // Las tres pestañas tienen el mismo encuadre: cuenta lo que hay en la mesa al abrir «Móntalo tú mismo»; las piezas y los cables que se mueven no lo cambian
 {const f=(w,h,d,g,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial());q.layers.set(7);q.position.set(x,y,z);q.userData.noFis=true;q.raycast=()=>{};g.add(q);return q};for(const g of[...PZ.map(p=>p.g),...CK.flatMap(k=>[...CB[k].D.map(d=>d.g),CB[k].H.B.g])])g.userData.noFit=true;

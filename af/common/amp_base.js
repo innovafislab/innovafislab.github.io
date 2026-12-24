@@ -64,3 +64,5 @@ const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI))
 const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240]];return [A,{p:V3(x,-.3000,z-.0240),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
+/* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
+const botonG=(O,m,f,o={})=>{const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});f(B);B.done();const q=Object.assign({g,B,d:.0012,r:.0075,z:.0080},o),e=q.e=new THREE.Mesh(new THREE.CircleGeometry(q.r,22),new THREE.MeshBasicMaterial({visible:false}));e.position.z=q.z;e.userData={pick:true,noFit:true,noFis:true};g0.add(e);(O.bot=O.bot||[]).push(q);return q};

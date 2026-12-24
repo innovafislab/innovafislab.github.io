@@ -2,7 +2,7 @@
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: g, calibración del amperímetro, del voltímetro y del campo de las bobinas
 const newLab=()=>({g:[1+(rnd()-.5)*.008,1+(rnd()-.5)*.006,1+(rnd()-.5)*.016]});let LAB=newLab();const SESV=2;
 // L: fuente de las bobinas, con sus mandos de 0…18 V y 0…5 A; R: fuente del tubo, con los de 0…12, 0…50 y 0…300 V; m: polímetros de las bobinas y de la tensión de aceleración
-const initState=()=>({L:{on:true,u:[18,1]},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}]});let S=initState(),heat=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
+const initState=()=>({L:{on:true,u:[18,1],t:0},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}]});let S=initState(),heat=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
 const POL=[DA,DV];
 /* ================= física ================= */
 const MU0=4e-7*Math.PI,NESP=154,RBOB=.2,KB=Math.pow(.8,1.5)*MU0*NESP/RBOB,EM=1.75882e11,RCOIL=4.3; // T/A; C/kg; resistencia de las dos bobinas en serie
@@ -56,16 +56,17 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['bob',BOB]
  for(const [k,o] of[['da',DA],['dv',DV]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[0,.42],T:[0,.60],P:[0,.40]};
-function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
+function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
 // el cátodo tarda un par de segundos en calentarse y en enfriarse; con la vista añadida, avanza la corriente
 function paso(dt){const h=S.R.on?1:0;let r=false;if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
 const COR=corrientes(HZ,['c1','c2','c3','c4']),CBO=campoBob(BOB);HZ.on=()=>{if(AUGON)COR.pon()};
 function augSync(){const k=AUGON?solve().I/2.5:0,v=k>.008;if(AUGON)COR.pon();for(const n of['c1','c2','c3','c4'])COR.set(n,k);if(!v)COR.anda(false,0);CBO.ver(v);if(v)CBO.pon(k);invalidate()}
 function reinicio(){S=initState();heat=1;applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A])},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}})}}
+function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A]),t:cl(Math.round(+(s.L||{}).t||0),0,6)},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}})}}
 const KEYS={bob:{dbl:()=>[BOB.cen(),.62,BOB.g.rotation.y+.42,.26]},tub:{dbl:()=>TUB.vista()},fl:{dbl:()=>FL.vista()},fls:{tap:()=>enchufa('L'),dbl:()=>FL.detras(),des:1},fr:{dbl:()=>FR.vista()},frs:{tap:()=>enchufa('R'),dbl:()=>FR.detras(),des:1}};
 tag(BOB.B,'bob');tag(TUB.B,'tub');tag(FL.B,'fl');tag(FL.SW,'fls');tag(FR.B,'fr');tag(FR.SW,'frs');
 {const pk=(g,m,r,k)=>{const e=new THREE.Mesh(new THREE.PlaneGeometry(...r),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(m);e.userData={pick:true,k,noFit:true,noFis:true};g.add(e)};for(const [F,D,k] of[[FL,FF.D,'fls'],[FR,FT.D,'frs']])pk(F.g,mul(F.F,MX(0,0,-D,0,Math.PI),MX(F.SW.sit[0],F.SW.sit[1],.0060)),[.0280,.0200],k)}
+mandoK('lt',FL.T,{get:()=>S.L.t,set:v=>{v=Math.round(v);if(v===S.L.t)return;S.L.t=v;FL.T.pon(v);SON.enchufa(FL.cen(),.6);sig()},p:1,r:1},()=>FL.vista());vivosK(FL,FR);
 [['lv',FL.V,0,.1,1],['la',FL.A,1,.01,.25]].forEach(([k,V,i,p,r])=>mandoK(k,V,{get:()=>S.L.u[i],set:v=>setL(i,v),p,r},()=>FL.vista()));
 ['r1','r2','r3'].forEach((k,i)=>mandoK(k,FR.V[i],{get:()=>S.R.u[i],set:v=>setR(i,v),p:[.05,.2,.25][i],r:[1,1,10][i]},()=>FR.vista()));
 POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));

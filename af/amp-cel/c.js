@@ -68,6 +68,7 @@ tag(BNC.B,'ban');for(const q of BNC.B.casters)if(Object.values(EMM).includes(q.m
 {const pk=(g,m,r,k)=>{const e=new THREE.Mesh(typeof r==='number'?new THREE.CircleGeometry(r,28):new THREE.PlaneGeometry(...r),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(m);e.userData={pick:true,k,noFit:true,noFis:true};g.add(e)};pk(BNC.g,mul(CMP.F,MX(...EM.btn,.0040)),.0090,'fe');pk(FTE.g,mul(FTE.F,MX(0,0,-FT.D,0,Math.PI),MX(FTE.SW.sit[0],FTE.SW.sit[1],.0060)),[.0280,.0200],'fas')}
 ['v1','v2','v3'].forEach((k,i)=>mandoK(k,FTE.V[i],{get:()=>S.u[i],set:v=>setU(i,v),p:[.1,.1,.5][i],r:[1,1,10][i]},()=>FTE.vista()));mandoK('fz',CMP.Z,{get:()=>S.zero,set:setZero,p:1},()=>CMP.vista());
 POL.forEach((o,i)=>polK(o,id=>setDial(i,id),()=>enciende(i)));
+vivosK(FTE);
 const HLG={mov:[MB],v3:[FTE.V[2].B],fz:[CMP.Z.B]};
 /* ================= lecturas: la regla, con el ojo en el plano de la placa móvil, y las dos pantallas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La regla del banco bajo la placa móvil: su cara interior marca la separación');

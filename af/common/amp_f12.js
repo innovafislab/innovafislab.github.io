@@ -7,8 +7,8 @@ function fuente12(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=F12,F=O.F=ca
  B.push(F);cajaAZ(B,W,H,D,{n:2});espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente regulada','230 V ∼  50/60 Hz','Fusible  T 0,63 A','0 … 12 V ⎓ · 0 … 2 A'],'f12',SW);tomaRed(O,B,F,D,-.0600,RYE);SW.done();s0.applyMatrix4(mul(F,MX(0,0,-D,0,Math.PI),MX(...SW.sit)));
  hemb(B,Q(...F12.p),'r');hemb(B,Q(...F12.n),'b');for(const q of F12.ac)hemb(B,Q(...q),'k');
  // protección de la salida de alterna: corona moleteada, escalón y botón
- {const m=mul(Q(...F12.dis),AZ);B.add(lathe([[.0060,0],[.0090,0],[.0090,.0026],[.0082,.0034],[.0066,.0036]],.0005,84,{mod:KN(46,.026),r0:.0085}),ME.neg,m).add(lathe([[.0044,.0030],[.0067,.0030],[.0065,.0056],[.0058,.0064],[.0044,.0066]],.0005,44),ME.neg,m).add(lathe([[0,.0040],[.0046,.0040],[.0044,.0104],[.0036,.0116],[0,.0118]],.0008,34),ME.neg,m);
-  rotulo(B,.0056,.0040,26,(x,w,h)=>{x.fillStyle='#e9e9e4';x.textBaseline='alphabetic';tx(x,'6,3',w/2,h/2+1.0,2.9,'center',700)},'f12d',mul(Q(...F12.dis),MX(0,0,.01186)))}
+ {const m=mul(Q(...F12.dis),AZ);B.add(lathe([[.0060,0],[.0090,0],[.0090,.0026],[.0082,.0034],[.0066,.0036]],.0005,84,{mod:KN(46,.026),r0:.0085}),ME.neg,m).add(lathe([[.0044,.0030],[.0067,.0030],[.0065,.0056],[.0058,.0064],[.0044,.0066]],.0005,44),ME.neg,m);
+  botonG(O,mul(F,Q(...F12.dis)),b=>{b.add(lathe([[0,.0036],[.0042,.0036],[.0041,.0104],[.0034,.0116],[0,.0118]],.0008,34),ME.neg,AZ);rotulo(b,.0056,.0040,26,(x,w,h)=>{x.fillStyle='#e9e9e4';x.textBaseline='alphabetic';tx(x,'6,3',w/2,h/2+1.0,2.9,'center',700)},'f12d',MX(0,0,.01186))},{d:.0022,r:.0085,z:.0125,son:1})}
  O.cl={};for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(B,Q(...F12[j],.0016),c,a));
  frenteAZ(B,W,H,(x,X,Y)=>{const k=q=>q*1000,[vx,vy]=F12.V.map(k),[ax,ay]=F12.A.map(k),ti=x.fillStyle,az=F12C,caja=(x0,y0,x1,y1,r)=>{x.beginPath();const a=X(x0),b=Y(y1),w=x1-x0,h=y1-y0;x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fill()};
   // lo que va en azul: las dos salidas, las coronas de los mandos y el camino de estos a la salida de continua

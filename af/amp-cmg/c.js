@@ -24,8 +24,8 @@ function mide(){const I=corr(),p=AMM.p();let ch=AMM.lee(p.id==='DCA10'?baila(I*L
 setInterval(()=>{if(!document.hidden)mide()},650);
 /* ================= lo que suena ================= */
 // el zumbido de los transformadores, y el pie de la sonda al deslizarse por la mesa
-SON.capa('fu',{osc:[[100,.60],[200,.34],[300,.18],[400,.08],[600,.03]],g:.018,p:()=>FU.cen()});SON.capa('te',{osc:[[100,.56],[200,.36],[300,.10]],g:.006,p:()=>TES.cen()});SON.capa('pi',{r:'m',f:[['bandpass',520,.8],['lowpass',1900]],g:.20,p:()=>SNO.pie()});
-function zumba(){SON.pon('fu',S.on?.60+.45*Math.min(1,corr()/2):0,1,.05);SON.pon('te',1,1,.05)}SON.alAbrir(()=>setTimeout(zumba,120));
+SON.capa('fu',{osc:[[100,.60],[200,.34],[300,.18],[400,.08],[600,.03]],g:.018,p:()=>FU.cen()});SON.capa('pi',{r:'m',f:[['bandpass',520,.8],['lowpass',1900]],g:.20,p:()=>SNO.pie()});
+function zumba(){SON.pon('fu',S.on?.60+.45*Math.min(1,corr()/2):0,1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
 /* ================= la sonda: dónde está y cómo se mueve ================= */
 const PSTEP=.5,LAY={S:{bob:[.120,.120],tes:[-.312,-.200,.16],fu:[.452,-.165,-.32],amm:[.352,.232,-.20],reg:[-.345,.290,.012],rt:.056,rf:.60,rm:-.34,atr:(a,b)=>{const x=Math.max(-.176,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.056,.060],[a.x-.044,a.z-.056],[(a.x+x)/2-.02,a.z-.024],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.150),-.150],[-.205,-.082],[-.290,-.068],[-.352,-.078],[-.371,-.150,.058]]}},T:{bob:[.205,.020],tes:[-.225,-.300,.10],fu:[-.225,.555,.10],amm:[.186,.530,-.06],reg:[-.200,.668,0],rt:.056,rf:-.474,vf:[[-.330,.312],[-.440,.262],[-.476,.140],[-.478,-.100],[-.476,-.420]],rm:-.34,atr:(a,b)=>{const x=Math.max(-.080,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.050,.060],[a.x-.044,a.z-.050],[(a.x+x)/2-.02,a.z-.020],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.050),-.250],[-.100,-.182],[-.190,-.168],[-.255,-.178],[-.274,-.250,.058]]}}};let LK='';
 const SV={z:0,r:0,th:Math.PI,v:0,m:0},thO=()=>S.ori?Math.PI/2:Math.PI,cl2=(z,r)=>[cl(z,0,RJ.z),cl(r,0,RJ.r)],aSc=(z,r)=>{const c=LAY[LK].bob;return [c[0]-z/100,c[1]-r/100]},deSc=p=>{const c=LAY[LK].bob;return [(c[0]-p.x)*100,(c[1]-p.z)*100]};
@@ -110,6 +110,7 @@ tag(BOB.B,'bob');tag(SNO.B,'son');tag(FU.B,'fu');tag(FU.SW,'fus');tag(TES.B,'tes
 [['fv',FU.V,0,.05,1],['fa',FU.A,1,.01,.25]].forEach(([k,V,i,p,r])=>mandoK(k,V,{get:()=>S.u[i],set:v=>setU(i,v),p,r},()=>FU.vista()));
 mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1},()=>TES.vista());mandoK('teZ',TES.Z,{get:()=>S.ce/ZST,set:v=>setCe(v*ZST),p:4,r:1},()=>TES.vista());
 polK(AMM,setDial,enciende);
+vivosK(FU);
 const HLG={fa:[FU.A.B],ce:[TES.Z.B],so:[SNO.B]};
 /* ================= lecturas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
