@@ -52,8 +52,8 @@ DIA.done();
 const RUE=new THREE.Group();RUE.position.set(CX,CY,ZDF);SC.add(RUE);const RUB=new Body(RUE);RUB.add(lathe([[0,.0006],[.0180,.0006],[.0187,.0016],[.0180,.0190],[.0165,.0208],[0,.0212]],.0014,72),M.wht,AZ);{const s=new THREE.Shape();s.moveTo(-.0034,.014);s.lineTo(.0034,.014);s.lineTo(.00050,.0520);s.lineTo(-.00050,.0520);s.closePath();RUB.add(crease(new THREE.ExtrudeGeometry(s,{depth:.0012,bevelEnabled:false})),M.blk2,MX(0,0,.0016))}RUB.done();
 // el brazo: una varilla fina que gira muy poco alrededor del eje de la esfera
 const BRZ=new THREE.Group();BRZ.position.set(CX,CY,0);SC.add(BRZ);const BRB=new Body(BRZ);BRB.add(lathe([[0,0],[.0009,0],[.0009,CX-.060],[.00055,CX-.040],[.00050,CX-.0060],[.0014,CX-.0040],[.0014,CX-.0012],[.00045,CX+.0010],[0,CX+.0030]],.0002,16,{cell:.02}),M.ano,MX(0,0,0,0,0,Math.PI/2)).add(cyl(.0030,-.0080,.0080,.0005,20),M.nik,AZ).add(new THREE.TorusGeometry(.0012,.0003,8,18),M.nik,MX(-CX,-.0012,0));BRB.done();
-/* ================= el anillo y los hilos ================= */
-const RAN=.009825,HAN=.0050,ANL=new THREE.Group();SC.add(ANL);const ANB=new Body(ANL);ANB.add(lathe([[RAN+.00028,.0010],[RAN+.00028,HAN],[RAN-.00028,HAN],[RAN-.00028,.0010],[RAN,0]],.00006,96,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}));ANB.done();
+/* ================= el anillo y los hilos (RAN: radio exterior, el del filo de abajo) ================= */
+const RAN=.009825,HAN=.0050,ANL=new THREE.Group();SC.add(ANL);const ANB=new Body(ANL);ANB.add(lathe([[RAN,.0003],[RAN,HAN],[RAN-.00050,HAN],[RAN-.00050,.0014],[RAN-.00010,0]],.00006,96,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}));ANB.done();
 const HMT=new THREE.MeshStandardMaterial({color:lin('#d7d2c4'),roughness:.6}),hilo=()=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(.00020,.00020,1,6,1).translate(0,.5,0),HMT);q.userData.noFit=true;SC.add(q);return q},HLS=[hilo(),hilo(),hilo(),hilo()],YNU=.030;
 const pon=(q,a,b)=>{const d=b.clone().sub(a),l=d.length();q.position.copy(a);q.scale.set(1,l,1);q.quaternion.setFromUnitVectors(V3(0,1,0),d.divideScalar(l))};
 
@@ -85,7 +85,5 @@ const TUG=new Body(SC),gor=mat('#a4482a',.66,0,{grain:.000020,gs:.006,cloud:.25,
 JER.updateMatrixWorld(true);const JP=x=>{const v=V3(x,0,0).applyMatrix4(JER.matrixWorld);return [v.x,v.y,v.z]};cableAt(TUG,[JP(.0042),JP(.0110),JP(.0155),JP(.0178),[JX+.0248,JY+.0026,JZ+.0010],[JX+.0304,JY+.0098,JZ-.0010],[JX+.0318,JY+.0240,JZ-.0052],[JX+.0230,.0680,JZ-.0200],[JX-.004,.130,.060],[JX-.006,.200,.030],[-.090,.246,.010],[-.060,.262,-.004],[XTU-.008,.250,ZTU-.001],[XTU,.228,ZTU],[XTU,YTU-.010,ZTU]],gor,.0036,{hueca:.86,paso:.0030,lados:14});TUG.done();
 {const f=glassMat({a:.05,e:.9,p:2.2}),b=glassMat({a:.03,e:.6,p:2.4,side:THREE.BackSide}),g=lathe([[.0018,YF+.004],[.0030,YF+.004],[.0030,YTU],[.0018,YTU]],.0002,24,{cl:true,cell:.03});g.translate(XTU,0,ZTU);wetMesh(SC,g,b,0);wetMesh(SC,g,f,3)}
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.06;CAL_T.position.set(.030,.0004,.150);
-/* ================= para la ventana de medida: el anillo, suelto, de frente ================= */
-const AN2=new THREE.Group();SC.add(AN2);AN2.position.set(0,2.2,0);const ANC=new Body(AN2);ANC.add(lathe([[RAN+.00028,.0010],[RAN+.00028,HAN],[RAN-.00028,HAN],[RAN-.00028,.0010],[RAN,0]],.00006,120,{cl:true}),mat('#c4c8cc',.26,.92,{cloud:.3,scr:.3,id:'ani'}),AZ);ANC.done();AN2.traverse(q=>{q.userData.noFit=q.userData.noFis=true;q.layers.set(3)}); // en la capa 3: solo se ve en la ventana de medida, y no da sombra en la mesa
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(RUE,BRZ,ANL,EMB,PKN,MGN,TEC[0].G,TEC[1].G,CAL);

@@ -117,8 +117,10 @@ function ventana(o){const card=$('.left .card'),e=document.createElement('div'),
  e.querySelector('.x').onclick=W.hide;new ResizeObserver(()=>{if(W.on){room();if(o.resize)o.resize();invalidate()}}).observe(e);return W}
 // Medir en la propia escena, sin ventana: la cámara va al sitio en que se mide y, al cerrar, vuelve a donde estaba. o: vista(): [punto, distancia, giro, altura]; open(), close(). Se cierra con su botón, con «atrás», con Escape o con «Vista inicial»
 let MDAQ=null;function medirAqui(o){const e=document.createElement('div'),W={on:false,el:e};let a=null;e.className='calov esc';e.innerHTML='<button class="x" type="button">Cerrar</button>';$('.left .card').appendChild(e);
- W.va=()=>{const v=o.vista();zb=null;FOC=null;flyTo(...v)};
- W.show=()=>{if(W.on)return;if(WIN)WIN.hide();if(MDAQ)MDAQ.hide();a=fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el,touched]:[TG.clone(),dist,az,el,touched];MDAQ=W;W.on=true;e.classList.add('on');{const c=$('.left .card .pin.fix.col');e.style.left=c&&c.offsetParent?c.offsetLeft+c.offsetWidth+8+'px':''}if(o.open)o.open(); // «Cerrar», al lado de los recuadros si están en columna
+ // «Cerrar», al lado de los recuadros si están en columna; si no cabe, debajo
+ const sit=()=>{const c=[...document.querySelectorAll('.left .card .pin.fix.col')].find(q=>q.offsetParent),x=c?c.offsetLeft+c.offsetWidth+8:0,b=c&&x+e.offsetWidth+6>$('.left .card').clientWidth;e.style.left=c?(b?c.offsetLeft:x)+'px':'';e.style.top=b?c.offsetTop+c.offsetHeight+9+'px':''};
+ W.va=()=>{const v=o.vista();sit();zb=null;FOC=null;flyTo(...v)};
+ W.show=()=>{if(W.on)return;if(WIN)WIN.hide();if(MDAQ)MDAQ.hide();a=fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el,touched]:[TG.clone(),dist,az,el,touched];MDAQ=W;W.on=true;e.classList.add('on');if(o.open)o.open();
   W.va();mcSync();invalidate()};
  W.hide=q=>{if(!W.on)return;MDAQ=null;W.on=false;e.classList.remove('on');if(o.close)o.close();if(q!==false){zb=null;FOC=null;flyTo(a[0],a[1],a[2],a[3]);touched=a[4]}mcSync();invalidate()};
  e.querySelector('.x').onclick=()=>W.hide();return W}

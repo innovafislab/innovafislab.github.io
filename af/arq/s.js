@@ -11,4 +11,4 @@ function sonar(dt){const r=rad(D.e),dn=D.z-r-D.y,moj=!D.tr&&dn<0,su=!D.tr&&D.z+r
  const to=!D.tr&&D.x>=XMX-1e-6;if(cam('tope',to)&&to)SON.golpe('metal',{v:.12,r:.8,pos:pBr});
  // cambio de esfera o de dinamómetro: se descuelga, se deja en su sitio y se cuelga la otra
  const s=D.tr,ca=D.oe!==D.te,cd=D.od!==D.td,k=s<=0?0:s<.72?1:2;if(cam('tr',k)){if(k===1)SON.golpe('metal',{v:.13,r:1.2,pos:pBr});else if(k===2){if(ca)SON.golpe('madera',{v:.22+.07*D.oe,r:1.15-.06*D.oe,pos:()=>WH[D.oe]});if(cd){SON.golpe('mesa',{v:.20,r:1.7,pos:pMe});SON.golpe('plastico',{v:.16,r:.8,pos:pMe})}}else SON.golpe('metal',{v:.15,r:1.05,pos:pBr})}
- sCa.pon(MED.on?S.q:0,dt);{const o=MED.on&&S.q<=LAB.D[S.m]+1e-6;if(cam('cal',o)&&o)SON.golpe('metal',{v:.10,r:1.25,pos:pMe})}}
+ sCa.pon(CM.dentro()?S.q:0,dt);{const o=CM.dentro()&&S.q<=LAB.D[S.m]+1e-6;if(cam('cal',o)&&o)SON.golpe('metal',{v:.10,r:1.25,pos:pMe})}}
