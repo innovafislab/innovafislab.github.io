@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  69.59,
+  42.61,
+  13.7
+ ],
+ "html": "<text x=\"20\" y=\"80\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">τ <tspan class=\"eqs\">=</tspan> RC</text>",
+ "blk": "electromagnetismo"
+}

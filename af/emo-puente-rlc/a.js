@@ -1,6 +1,6 @@
 /* ================= el montaje de la ficha ================= */
 // El generador alimenta a la vez el hilo del puente y, en serie, la impedancia desconocida y la conocida, enchufadas en la caja de conexiones. Los auriculares van del punto en que se unen las dos al cursor del hilo
-const GEN=generador({k:'gen',cl:{s:['r',-66],m:['b',-50]}}),PTH=puenteHilo('pue',{cl:{i:['r',90],d:['b',90]}}),CUR=cursorP('cur');
+const GEN=generador({k:'gen',cl:{s:['r',-66],m:['b',-50]}}),PTH=puenteHilo('pue',{cl:{i:['r',40],d:['b',140]}}),CUR=cursorP('cur');
 // nudos de la caja: a, el de la izquierda; b, el de la derecha; en el centro, detrás, el punto de unión de las dos impedancias, y delante, el del cursor
 const CAJ=cajaN('caj',{cl:{ga:[0,-1,-1,1,'r',135],pa:[0,-1,-1,0,'r',198],gb:[2,1,-1,1,'b',128],pb:[2,1,-1,0,'b',-42],ha:[1,1,-1,0,'k',4],hb:[1,1,1,0,'k',14],cu:[1,1,1,1,'y',-150]}});
 /* ----- auriculares, con su cable y su adaptador: todo en el marco de la caja ----- */
