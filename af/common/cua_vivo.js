@@ -5,13 +5,26 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
  paso(dt){if(this.t>4)return false;this.t+=dt;const y=this.y(13,16,.0011);TG.y+=y-this.dy;this.dy=y;if(this.t>4){TG.y-=this.dy;this.dy=0}return true}};
 {let q=null;box.addEventListener('pointerdown',e=>{q=PTR.size>1||e.button?null:[e.clientX,e.clientY,e.timeStamp]});
  box.addEventListener('pointerup',e=>{if(!q||Math.hypot(e.clientX-q[0],e.clientY-q[1])>4||e.timeStamp-q[2]>350||WIN)return;q=null;if(pick(e))return;const r=ray.ray;if(r.direction.y>-1e-3)return;const t=-r.origin.y/r.direction.y,x=r.origin.x+r.direction.x*t,z=r.origin.z+r.direction.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)GOL.da()})}
-/* ================= de cerca, en una ventana estrecha ================= */
-// En el móvil de pie, la vista de cerca de un aparato ancho lo dejaría cortado por los lados: se aleja lo justo para que quepa entero
-zoomTo=(f=>function(key,tg,d,a,e){const as=box.clientWidth/Math.max(1,box.clientHeight),F=1.25/as,g=KEYS[key]&&KEYS[key].dbl;
- if(F>1&&g&&!(KEYS[key].tal&&KEYS[key].tal())){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
+/* ================= de cerca, entero y sin nada delante ================= */
+// La vista de cerca de un aparato (doble clic) lo deja entero en lo que queda libre entre los recuadros, el panel y los botones: en una ventana estrecha se aleja lo justo para que quepa a lo ancho, y si algo lo taparía, la imagen se corre y, si hace falta, se aleja un poco más. Las vistas que solo enseñan un detalle, más cerca que todo eso, se quedan como están
+// Q: las esquinas de sus piezas; tg, d: adónde se mira y desde qué distancia; n, r, u: hacia la cámara, a la derecha y arriba; T: tangente de medio ángulo de visión; W, H: la ventana. Devuelve [tg, d]
+function despeja(Q,tg,d,n,r,u,T,W,H){const c=V3(),as=W/H,cor=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0,
+ rec=(t,D)=>{const o={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};for(const q of Q){c.copy(q).sub(t);const z=D-c.dot(n);if(z<.03)return null;const x=W/2*(1+c.dot(r)/(z*T*as)),y=H/2*(1-c.dot(u)/(z*T));o.x0=Math.min(o.x0,x);o.x1=Math.max(o.x1,x);o.y0=Math.min(o.y0,y);o.y1=Math.max(o.y1,y)}return o},R=Q.length?rec(tg,d):null;
+ if(!R||R.x1-R.x0>1.06*W||R.y1-R.y0>1.06*H)return [tg,d];
+ // lo que estorba: los recuadros que se quedan (los que repiten lo que ya se lee en el aparato se retiran solos), el panel y las dos tandas de botones
+ const b=box.getBoundingClientRect(),O=[],pos=tg.clone().addScaledVector(n,d),m=8;for(const q of[...document.querySelectorAll('.pin figure,.ctls .ctl'),mcBox]){const g=q.getBoundingClientRect();if(!q.offsetParent||!g.width||typeof LECT!=='undefined'&&LECT.some(s=>s.g===q&&seLee(s,pos,n,r,u,T)))continue;const o={x0:g.left-b.left-m,x1:g.right-b.left+m,y0:g.top-b.top-m,y1:g.bottom-b.top+m};if(o.x1>m&&o.x0<W-m&&o.y1>m&&o.y0<H-m)O.push(o)}
+ // si no se sale y apenas se tapa, se queda donde está
+ const ta=O.reduce((a,o)=>a+(cor(R,o)?(Math.min(R.x1,o.x1-m)-Math.max(R.x0,o.x0+m))*(Math.min(R.y1,o.y1-m)-Math.max(R.y0,o.y0+m)):0),0)/((R.x1-R.x0)*(R.y1-R.y0));if(ta<.02&&Math.max(-R.x0,R.x1-W,-R.y0,R.y1-H)<.02*H)return [tg,d];
+ let F=[{x0:m,x1:W-m,y0:m,y1:H-m}];for(const o of O)F=F.flatMap(f=>cor(f,o)?[{...f,x1:o.x0},{...f,x0:o.x1},{...f,y1:o.y0},{...f,y0:o.y1}].filter(f=>f.x1-f.x0>90&&f.y1-f.y0>70):[f]);
+ const va=(f,R)=>{const k=(a,b,A,B)=>b-a>B-A?(A+B-a-b)/2:a<A?A-a:b>B?B-b:0;return [k(R.x0,R.x1,f.x0,f.x1),k(R.y0,R.y1,f.y0,f.y1)]},es=(f,R)=>Math.min(1,(f.x1-f.x0)/(R.x1-R.x0),(f.y1-f.y0)/(R.y1-R.y0));
+ let B=null,bs=0;for(const f of F){const [x,y]=va(f,R),s=es(f,R)-.25*Math.hypot(x/W,y/H);if(!B||s>bs){B=f;bs=s}}if(!B||es(B,R)<.5)return [tg,d];
+ const t=tg.clone();let D=d;for(let i=0;i<6;i++){let q=rec(t,D);if(!q)return [tg,d];const s=es(B,q);if(s<.998){D/=s;q=rec(t,D)}const [x,y]=va(B,q);t.addScaledVector(r,-x*2*T*as*D/W).addScaledVector(u,y*2*T*D/H)}return [t,D]}
+zoomTo=(f=>function(key,tg,d,a,e){const K=KEYS[key],g=K&&K.dbl;
+ if(g&&!(K.tal&&K.tal())){const W=box.clientWidth,H=Math.max(1,box.clientHeight),as=W/H,F=1.25/as,A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),u=n.clone().cross(r),T=Math.tan(CAM.fov*Math.PI/360),c=V3(),Q=[],ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
   // sus piezas; si no tiene (la imagen del monitor), la zona que recoge los toques
-  const L=PICK.filter(m=>{const k=m.userData.k;return k&&KEYS[k]&&KEYS[k].dbl===g&&ve(m)}),R=L.filter(m=>!m.userData.pick);for(const m of R.length?R:L){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){c.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/t+c.dot(n))}}
-  d=Math.min(d*F,D)}
+  const L=PICK.filter(m=>{const k=m.userData.k;return k&&KEYS[k]&&KEYS[k].dbl===g&&ve(m)}),R=L.filter(m=>!m.userData.pick);for(const m of R.length?R:L){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++)Q.push(V3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld))}
+  if(F>1){let D=d;for(const q of Q){c.copy(q).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/(T*as*.92)+c.dot(n))}d=Math.min(d*F,D)}
+  [tg,d]=despeja(Q,tg,d,n,r,u,T,W,H)}
  // otra pieza del mismo aparato (un mando suyo) o su botón del panel: llevarían a la vista en la que ya se está, así que es el segundo doble clic y se vuelve a la de antes
  if(zb&&key!==zb.key&&zb.tg.distanceTo(tg)<.01&&Math.abs(zb.d-d)<.15*d)key=zb.key;return f(key,tg,d,a,e)})(zoomTo);
 /* ================= acercarse a lo que se señala ================= */

@@ -34,9 +34,9 @@ function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz
 function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)haz()}
 function layout(){calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
-const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.05,-.1),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
-SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vel:1,f:[['highpass',1500],['lowpass',9000]],g:.32,t:.5,p:()=>PSO.amp()}); // la corredera del calibre
-SON.cada(dt=>{SON.pon('red',.6+.4*Math.min(1,D.kv/4),1,.12);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
+const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
+SON.capa('roz',{r:'roz',vel:1,f:[['highpass',1500],['lowpass',9000]],g:.32,t:.5,p:()=>PSO.amp()}); // la corredera del calibre
+SON.cada(dt=>{D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
 function setKv(v){v=cl(Math.round(v*100)/100,0,KVM);if(v===S.kv)return;S.kv=v;sig()}
@@ -66,7 +66,7 @@ const FNP=new THREE.Color(),vPan=(q,cx,cy,sx)=>frente(.30,()=>drawOrtho(q,enT(cx
 const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:1.60,bg:FNP}))};
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La pantalla del tubo, vista de frente, con los anillos de difracción','r1'),PIN=mkPin('pinL','','La pantalla del tubo, de frente',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vPan(q,0,0,Math.max(118,118*q.w/Math.max(1,q.h)))}}),VEN=ventanitas(PIN);
-PIN.el.append(fig('La pantalla, de frente',RZ1));
+PIN.el.append(fig('La pantalla, de frente',RZ1));sobra(RZ1,()=>[enT(0,0,TD.R*1000),EJT.m.clone().negate(),mm(Math.max(118,118*RZ1.clientWidth/Math.max(1,RZ1.clientHeight)))]);
 /* ================= ventana de medida: los anillos y el calibre ================= */
 function lado(){const a=mcBox.getBoundingClientRect(),b=$('.left .card').getBoundingClientRect();MED.el.classList.toggle('pl',!PM()&&a.left+a.right<b.left+b.right)}
 const VO={w:150,h:112,cx:0,cy:11,lim:[-78,78,-66,80],z0:1,zm:14,

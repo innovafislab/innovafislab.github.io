@@ -23,7 +23,7 @@ const loU=()=>S.uo?S.um:0,hiU=()=>S.uo?Math.max(S.um,S.ux):0,UEf=()=>S.uo?S.pe*S
 function fis(dt){const q=(v,o,t)=>{const n=v+(o-v)*(1-Math.exp(-dt/t));return Math.abs(o-n)<.02?o:n};
  D.tb=S.oh?q(D.tb,S.ts,16):q(D.tb,23,90);D.fc=q(D.fc,S.uo?S.uf:0,2.6);
  // el regulador: mientras falta calor, el calentador sigue encendido; ya en su temperatura, da un golpe de calor de vez en cuando
- D.cy=(D.cy+dt)%8.6;const h=S.oh&&(D.tb<S.ts-1.5||D.tb<S.ts+1.5&&D.cy<2.3)?1:0;if(h!==D.hot){D.hot=h;SON.rele(PSO.est(),.75)}
+ D.cy=(D.cy+dt)%8.6;const h=S.oh&&(D.tb<S.ts-1.5||D.tb<S.ts+1.5&&D.cy<2.3)?1:0;D.hot=h;
  D.UA=S.man?loU():(loU()+hiU())/2;D.I=fhI(D.UA,D.tb,D.fc,UEf());const a=(S.man?loU():hiU())-UB();D.des=D.fc>3.2&&a>0?1-Math.exp(-a/1.6):0}
 // la traza. En X-Y: en rampa, la curva entera entre la tensión mínima y la máxima; en manual, un punto. En la descarga, la corriente salta de un valor a otro
 // Al canal 1 llega la décima parte de la tensión de aceleración y al 2, la salida del amplificador; la rampa se repite TRA veces por segundo. Con el tiempo en el eje horizontal, la imagen solo se queda quieta si hay disparo: si no, corre (en AUTO) o no hay traza (en NORM)
@@ -63,7 +63,6 @@ function wSync(){UNI.D.set(lcdU());EST.D.set(lcdE());M1.pon(S.d,!!S.on,D.s);EST.
 /* ================= lo que se oye ================= */
 // zumba el transformador del aparato de control, y el relé del termostato enciende y apaga la estufa. La descarga del tubo no se oye
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),uni:()=>PSO.w(UNI.g,0,.07,0),est:()=>PSO.w(EST.g,0,.05,0),tub:()=>PSO.w(EST.g,0,.21,0),osc:()=>PSO.w(OSC.g,.06,.13,0),m:()=>PSO.w(M1.G,0,.08,0)};
-SON.trafo('red',()=>PSO.uni());SON.cada(()=>SON.pon('red',S.uo?.6:0));
 /* ================= mandos ================= */
 const sig=()=>{mcSync();invalidate()};
 function setU(k,v){v=cl(v,0,UMX[k]);v=k==='gn'?Math.round(v*200)/200:Math.round(v*10)/10;if(v===S[k])return;S[k]=v;D.tm=Math.min(D.tm,.12);sig()}
@@ -111,7 +110,7 @@ const fig=(c,el,k)=>{const g=document.createElement('figure');if(k)g.className=k
 OCC.className='oc';OCC.setAttribute('role','img');OCC.setAttribute('aria-label','Pantalla del osciloscopio en modo X-Y, de cerca: retícula de 10 por 8 divisiones con la curva de la corriente del colector frente a la tensión de aceleración');
 // debajo, la sensibilidad de cada canal, con sus signos
 const CAPV=(()=>{const c=cap('');c.className='vd';for(const [t,e,i] of[['X',EX,0],['Y',EY,1]]){const s=document.createElement('span'),b=(q,d)=>{const o=document.createElement('button');o.type='button';o.textContent=q;o.setAttribute('aria-label',(d>0?'Más':'Menos')+' voltios por división en el canal '+(i+1)+', '+t);o.onclick=()=>setV(i,(i?S.ys:S.xs)-d);return o},n=document.createElement('i');n.textContent=t;s.append(n,b('−',-1),e,b('+',1));c.append(s)}return c})(),CAPM=cap('');
-const PIN=mkPin('pinL','','La pantalla del osciloscopio, la del polímetro, la del aparato de control y la de la estufa, de cerca',{cls:'lect fix',draw:()=>pintaO()}),FGO=fig(CAPV,OCC,'fo'),FGM=fig(CAPM,M1.D.dom(),'fm'),FGU=fig(cap('Control (V)'),UNI.D.dom(),'fu'),FGE=fig(cap('Estufa (°C)'),EST.D.dom(),'fe');const FCO=document.createElement('div');FCO.className='co';FCO.append(FGM,FGU,FGE);PIN.el.append(FGO,FCO);
+const PIN=mkPin('pinL','','La pantalla del osciloscopio, la del polímetro, la del aparato de control y la de la estufa, de cerca',{cls:'lect fix',draw:()=>pintaO()}),FGO=fig(CAPV,OCC,'fo'),FGM=fig(CAPM,M1.D.dom(),'fm'),FGU=fig(cap('Control (V)'),UNI.D.dom(),'fu'),FGE=fig(cap('Estufa (°C)'),EST.D.dom(),'fe');const FCO=document.createElement('div');FCO.className='co';FCO.append(FGM,FGU,FGE);PIN.el.append(FGO,FCO);for(const [g,o] of[[FGM,M1],[FGU,UNI],[FGE,EST]])sobra(g.querySelector('canvas'),o.P);
 const VEN=ventanitas(PIN,{movil:['vfi','viz']});detalle(OCC,PIN.el);let OSk='';
 // al hacerse grande, su tamaño manda sobre el de la hoja de estilo
 new MutationObserver(()=>{if(FGO.classList.contains('gra'))for(const k of['width','height'])OCC.style.setProperty(k,OCC.style[k],'important');invalidate()}).observe(FGO,{attributes:true,attributeFilter:['class']});

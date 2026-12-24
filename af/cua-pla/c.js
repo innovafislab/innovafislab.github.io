@@ -53,8 +53,8 @@ const CAP1=document.createElement('figcaption'),CAP2=document.createElement('fig
 // el transformador de la fuente zumba un poco; los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato rozan al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
 SON.aro=(p,e)=>SON.mete(p,e?.8:.5,e?.95:1.12); // un filtro que entra en su tubo (e: 1) o sale de él
-SON.trafo('red',()=>PSO.fue());SON.capa('reo',{r:'zip',vel:1,f:[['highpass',900],['lowpass',7500]],g:.40,p:()=>PSO.reo(),t:.5}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
-{let u=S.rh,v=0;SON.cada(dt=>{SON.pon('red',S.on?.42:0,1,.06);const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?.25+.75*v:0,.70+.65*v,.03)})}
+SON.capa('reo',{r:'zip',vel:1,f:[['highpass',900],['lowpass',7500]],g:.40,p:()=>PSO.reo(),t:.5}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
+{let u=S.rh,v=0;SON.cada(dt=>{const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?.25+.75*v:0,.70+.65*v,.03)})}
 /* ================= mandos ================= */
 const sig=()=>{mide(.02);pant();mcSync();invalidate()};
 function setN(k,v,a,b){v=cl(v,a,b);if(v===S[k])return;S[k]=v;sig()}
@@ -88,7 +88,7 @@ for(const [o,k] of[[FUE.btn,'fbt'],[AMP.btn,'abt']]){const m=new THREE.Mesh(new 
 const HLG={reo:[RHE.C],ze:[AMP.k.zero.B],shu:[SHB]};
 
 /* ================= las dos lecturas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas de los dos polímetros, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAP1,M1.D.dom()),fig(CAP2,M2.D.dom()));
+const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas de los dos polímetros, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAP1,M1.D.dom()),fig(CAP2,M2.D.dom()));PIN.el.querySelectorAll('canvas').forEach((c,i)=>sobra(c,[M1,M2][i].P));
 
 /* ================= luz y electrones (vista añadida: en el laboratorio no se ve) ================= */
 // El haz de la lámpara, blanco hasta el filtro y, después, del color que este deja pasar, hasta el cátodo. Dentro de la célula, el cátodo (placa) y el ánodo (aro), y los electrones que la luz arranca: salen con más o menos energía y la tensión de frenado los va parando; los que no llegan al aro vuelven al cátodo.

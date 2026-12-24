@@ -58,10 +58,9 @@ function layout(){const l=LY();for(const [g,q] of[[PSU.g,l.psu],[ORD.g,l.mon],[O
 /* ================= la luz de la lámpara ================= */
 FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setRGB(.86,1,1);LAM.res.pon([.075,.150,.185],.050);drawView=(f=>function(cam,...a){if(cam===CAM)LAM.res.mira();return f(cam,...a)})(drawView);
 /* ================= lo que se oye ================= */
-const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(PSU.g,0,.08,-.1),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.25,0),pcb:()=>PSO.w(ORD.bot.pcb.g),mob:()=>PSO.w(ORD.bot.mob.g),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
-SON.trafo('red',()=>PSO.fue(),.020);
+const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.25,0),pcb:()=>PSO.w(ORD.bot.pcb.g),mob:()=>PSO.w(ORD.bot.mob.g),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
 SON.capa('hus',{r:'roz',vel:1,f:[['highpass',280],['peaking',600,1.2,6],['lowpass',2800]],g:.17,t:.5,p:()=>PSO.vol()});SON.capa('pal',{r:'roz',vel:1,f:[['highpass',900],['lowpass',6000]],g:.30,t:.5,p:()=>PSO.pol()});
-SON.cada(dt=>{SON.pon('red',1,1,.12);D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.8)),.8+.5*Math.min(1,D.v/.6),.035);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.8)),.85+.4*Math.min(1,D.va/30),.03)});
+SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.8)),.8+.5*Math.min(1,D.v/.6),.035);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.8)),.85+.4*Math.min(1,D.va/30),.03)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
 function sPol(on){const a=V3(XPO,ZYA-.07,0),b=V3(LY().pot[0],0,LY().pot[1]),va=t=>{SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.12,a:.02,s:.10,d:.07,p:a,t});SON.metal(a,.42,1.05,t+.17)},to=t=>{for(let i=0;i<3;i++)SON.roce({f:[['bandpass',3300,.9],['highpass',1500]],v:.06,a:.008,d:.045,p:a,t:t+i*.095})},me=t=>SON.madera(b,.75,.82,t);if(on){me(0);va(.16);to(.42)}else{to(0);va(.24);me(.52)}}
 /* ================= mandos ================= */
@@ -91,7 +90,7 @@ const EST=.80,ED=V3(Math.cos(EST),-Math.sin(EST),0),EU=V3(Math.sin(EST),Math.cos
 const vEsc=(q,e={})=>{const z=e._z||1,w=Math.max(34,17.4*q.w/Math.max(1,q.h)),h=w*q.h/Math.max(1,q.w),u=uL.uRoom.value;uL.uRoom.value=u*1.9;drawOrtho(q,V3(XIM-mm(23.2),IMA.F.elements[13],mm(D.x+8)).addScaledVector(EU,mm(.25-(e._py||0)*h)).add(V3(0,0,mm((e._px||0)*w))),ED,EU,mm(w/z),{near:.050,far:.075,bg:FES});uL.uRoom.value=u};
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};let AGG=null;
 const sinHaz=f=>{const v=AGG&&AGG.visible;if(v)AGG.visible=false;f();if(v)AGG.visible=true};
-const RZ1=rz('Escala del imán con su nonio, en milímetros','r1'),PIN=mkPin('pinL','','La escala del imán, de cerca',{cls:'lect fix',draw(br){sinHaz(()=>vEsc(rectIn(RZ1,br)))}}),VEN=ventanitas(PIN);PIN.el.append(fig('Posición del imán (mm)',RZ1));
+const RZ1=rz('Escala del imán con su nonio, en milímetros','r1'),PIN=mkPin('pinL','','La escala del imán, de cerca',{cls:'lect fix',draw(br){sinHaz(()=>vEsc(rectIn(RZ1,br)))}}),VEN=ventanitas(PIN);PIN.el.append(fig('Posición del imán (mm)',RZ1));sobra(RZ1,()=>[V3(XIM-mm(23.2),IMA.F.elements[13],mm(D.x+8)),ED.clone().negate(),mm(Math.max(34,17.4*RZ1.clientWidth/Math.max(1,RZ1.clientHeight)))]);
 /* ================= ventana de medida: la imagen de la cámara, con un círculo ajustable ================= */
 // Como en el programa de la cámara: sobre la imagen se ajusta un círculo a cada anillo y se lee su radio, en milímetros del plano donde la segunda lente forma los anillos
 const QCAM=new THREE.OrthographicCamera(-1,1,1,-1,0,1),QS=new THREE.Scene(),QM=RING.mat(false,{depthTest:false,depthWrite:false});{const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),QM);q.frustumCulled=false;QS.add(q)}

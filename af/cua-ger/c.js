@@ -42,7 +42,6 @@ function setM(i){if(i===S.md)return;S.md=i;SON.selector(PSO.pol());sig()}
 /* ================= lo que se oye ================= */
 // el transformador de la fuente zumba, más cuando alimenta el calefactor; el módulo chasca al calentarse y al enfriarse; y cada pulsador, interruptor o selector tiene su golpe
 const PSO={w:(g,z=0)=>V3(0,0,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE).setY(.07),mod:()=>PSO.w(MOD),pd:()=>PSO.w(PDB.g.parent),ph:()=>PSO.w(PHB.g.parent),pol:()=>PSO.w(POL.P)};
-SON.trafo('red',()=>PSO.fue());SON.cada(()=>SON.pon('red',S.on?(S.h?.8:.42):0,1,.10));
 function applyState(){electr();pant();D.A={};giros(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('Ta',15,25)&&n('N',1e13,3e13)&&n('Rc',.4,1.1)&&n('g',.9,1.1)&&n('ki',.95,1.05)&&n('km',.99,1.01)&&n('dT',-1,1)&&n('of',-1e-3,1e-3)&&n('dh',190,230)&&n('tau',150,210)))return;LAB={};for(const k of['Ta','N','Rc','g','ki','km','dT','of','dh','tau'])LAB[k]=+x[k];
@@ -68,7 +67,7 @@ for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FBM,'fbt',FU
 const HLG={ip:[KNI.B],pol:[POL.KB]};
 
 /* ================= las dos pantallas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas del módulo y del polímetro, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAPM,MDD.dom()),fig(CAPP,POL.D.dom()));
+const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas del módulo y del polímetro, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAPM,MDD.dom()),fig(CAPP,POL.D.dom()));{const [a,b]=PIN.el.querySelectorAll('canvas');sobra(a,MDP);sobra(b,POL.P)}
 
 /* ================= portadores y corriente (vista añadida: en el laboratorio no se ve) ================= */
 // En el cristal, los portadores: electrones (puntos claros), que van hacia el extremo positivo, y huecos (aros anaranjados), hacia el negativo. Cuanto más caliente, más hay; como la corriente es la misma, avanzan más despacio. Por las pistas solo van electrones. Detrás, el calor del meandro; y por los cables negros, la corriente alterna de la fuente, que va y viene

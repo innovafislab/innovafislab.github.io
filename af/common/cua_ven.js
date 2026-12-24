@@ -12,6 +12,15 @@ function ventanitas(P,o={}){const E=P.el,L=['vfi','viz','vde'],pon=k=>{for(const
  return {get k(){return ul}}}
 // una fila de botones o de ventanitas que pasa del centro reserva toda su franja, también el centro justo: por esa rendija el encuadre metía la pieza más alta y dejaba el montaje a un lado
 deskZones=(f=>br=>{const Z=f(br);for(const z of Z)if(z.ex<=.0301)z.ex=1e-6;return Z})(deskZones);
+// Al acercarse, cuando una lectura se ve en el aparato casi tan grande como en su recuadro y de frente, el recuadro se retira y deja ver lo que tapaba; al alejarse, vuelve (misma idea que en tfe_vivo.js). Si se ha ampliado a propósito (.gra), se queda
+// sobra(el, f): el, lo que enseña el recuadro; f, la pantalla del aparato (una malla plana) o una función que da [punto del aparato, hacia dónde mira, lo que se ve a lo ancho en el recuadro (m)]
+const LECT=[],sobra=(el,f)=>LECT.push({el,f,g:el.closest('figure'),on:false});
+// ¿se lee ya en el aparato, mirando desde pos? n, r, u: hacia la cámara, a la derecha y arriba; T: tangente de medio ángulo de visión
+function seLee(s,pos,n,r,u,T){const a=s.el.clientWidth;if(!a||s.g.classList.contains('gra'))return false;const m=s.f.isMesh&&s.f.matrixWorld,[c,q,w]=m?[V3().setFromMatrixPosition(m),V3(0,0,1).transformDirection(m),s.f.geometry.parameters.width]:s.f(),v=c.clone().sub(pos),z=-v.dot(n);if(z<.01)return false;
+ return -v.normalize().dot(q)>.70&&Math.abs(c.clone().sub(pos).dot(r))<.94*z*T*box.clientWidth/box.clientHeight&&Math.abs(c.sub(pos).dot(u))<.94*z*T&&box.clientHeight/(2*T*z)*w/a>(s.on?.68:.80)}
+{const st=document.createElement('style');st.textContent='.pin.lect figure{transition:opacity .16s,visibility .16s}.pin.lect figure.sob{opacity:0;visibility:hidden!important;pointer-events:none}';document.head.append(st);
+ insDraw=(f=>function(){if(!WIN&&LECT.length){const M=CAM.matrixWorld,r=V3().setFromMatrixColumn(M,0),u=V3().setFromMatrixColumn(M,1),n=V3().setFromMatrixColumn(M,2),T=Math.tan(CAM.fov*Math.PI/360);
+  for(const s of LECT){const v=seLee(s,CAM.position,n,r,u,T);if(v!==s.on){s.on=v;s.g.classList.toggle('sob',v)}const h=s.g.parentNode.querySelector('figure.gra');s.el._off=v||!!h&&h!==s.g}}f()})(insDraw)}
 // Las pantallas copiadas en las ventanitas se dibujan de nuevo con un punto por cada punto del monitor: la copia reducida del lienzo del aparato salía a escalones
 {const RO=typeof ResizeObserver==='undefined'?null:new ResizeObserver(E=>{for(const e of E){const d=e.target,b=e.devicePixelContentBoxSize&&e.devicePixelContentBoxSize[0];d._pt=b?[b.inlineSize,b.blockSize]:null;d._dis.copia(d)}});
  Disp.prototype.dom=function(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;d.style.aspectRatio=d.width+'/'+d.height;if(cls)d.className=cls;d._dis=this;this.D.push(d);this.copia(d);if(RO)try{RO.observe(d,{box:'device-pixel-content-box'})}catch(e){RO.observe(d)}return d};

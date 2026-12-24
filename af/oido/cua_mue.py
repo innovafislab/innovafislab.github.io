@@ -2,7 +2,7 @@
 Todas son de dominio público (CC0) y ninguna está en el repositorio:
  - k/ : npm pack game-sound-effects, carpeta package/public/sounds (Kenney, www.kenney.nl; OpenGameArt; y clips CC0 de FSD50K en freesound/)
  - s/ : github.com/space-wizards/space-station-14, carpeta Resources/Audio, solo archivos que su attributions.yml marca CC0-1.0: buzz_loop (Duasun, freesound 712127), pen_click (dslrguide, 321484), utilityknifeopen (FilmOrbit, 554299), id_insert (Dakamakat, 717370), card_drag (Tao7891, para ese juego)
-Recorta el trozo que se pide, filtra, iguala el volumen y lo guarda en MP3. Los bucles (roz, zip, red) llevan un poco de más por los dos lados: suenan de MUEB[n][0] a MUEB[n][1] segundos"""
+Recorta el trozo que se pide, filtra, iguala el volumen y lo guarda en MP3. Los bucles (roz, zip) llevan un poco de más por los dos lados: suenan de MUEB[n][0] a MUEB[n][1] segundos"""
 import sys,subprocess,base64,json,os,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt
 SR=44100;D={'k':sys.argv[1],'s':sys.argv[2]};SAL=sys.argv[3] if len(sys.argv)>3 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../common/cua_mue.js')
@@ -25,7 +25,6 @@ B={
  'roz':[[CA,.085,.445,.045,0],[LA,.885,1.115,.05,0],[CB,.095,.335,.035,0],[NA,.42,1.17,.06,0],[LA,.885,1.115,.05,1],[CA,.085,.445,.045,1]],   # una pieza que se desliza
  'zip':[[CB,.095,.335,.035,0],[CB,.095,.335,.035,1]],     # algo que rasca sobre un hilo arrollado
 }
-RED=['s/Machines/buzz_loop.ogg',.12,2.12,70,6000]         # el transformador de una fuente, a 50 Hz: un número entero de periodos
 def lee(f):
     r=subprocess.run(['ffmpeg','-v','error','-i',os.path.join(D[f[0]],f[2:]),'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True);return np.frombuffer(r.stdout,np.float32).astype(float)
 def pasa(x,lo,hi):
@@ -52,6 +51,5 @@ for n,V in B.items():
     h=int(.06*SR);u=np.sqrt(np.linspace(0,1,h));y=P[0]
     for r in P[1:]:y=np.concatenate([y[:-h],y[-h:]*u[::-1]+r[:h]*u,r[h:]])
     z=y[h:].copy();z[-h:]=y[-h:]*u[::-1]+y[:h]*u;guarda(n,z)
-f,a,b,lo,hi=RED;x=pasa(lee(f),lo,hi);i=int(a*SR);w=int(.06*SR);T=min(range(int((b-a)*SR)-500,int((b-a)*SR)+500),key=lambda T:((x[i:i+w]-x[i+T:i+T+w])**2).sum());h=int(.05*SR);y=x[i:i+T].copy();u=np.linspace(0,1,h);y[:h]=y[:h]*u+x[i+T:i+T+h]*(1-u);guarda('red',y)
 open(SAL,'w',encoding='utf8').write('// Grabaciones de dominio público (Kenney, OpenGameArt y freesound, CC0), preparadas con af/oido/cua_mue.py; MUEB: de qué segundo a qué segundo se repite cada bucle\nconst MUE='+json.dumps(O,separators=(',',':'))+',MUEB='+json.dumps(BU,separators=(',',':'))+';\n')
 print('total',tot//1024,'kB',file=sys.stderr)

@@ -74,7 +74,7 @@ tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fbt');tag(AMP.btn.B,'abt');tag(
 const HLG={kf:[FUE.k.B]};
 
 /* ================= las tres lecturas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas de los tres polímetros, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(...[M1,M2,M3].map((m,i)=>fig(CAP[i],m.D.dom())));
+const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas de los tres polímetros, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(...[M1,M2,M3].map((m,i)=>fig(CAP[i],m.D.dom())));PIN.el.querySelectorAll('canvas').forEach((c,i)=>sobra(c,[M1,M2,M3][i].P));
 
 /* ================= radiación y corriente (vista añadida: en el laboratorio no se ve) ================= */
 // El filamento radia hacia todos los lados: unos rayos quietos, que se notan más cuanto más radia. De todos, solo los que entran por el tubo negro y llegan hasta el cono de la termopila la calientan: es el haz que se dibuja entero.

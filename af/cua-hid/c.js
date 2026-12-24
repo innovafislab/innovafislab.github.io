@@ -29,9 +29,9 @@ function monta(k){for(let i=0;i<2;i++){TUB[i].g.visible=i===k;TUS[i].g.visible=i
 function wSync(){FAT.D.set(Math.max(0,D.kv*(S.sp===2?1:.5)).toFixed(1).padStart(4,'0'));FAT.par(S.sp);for(let i=0;i<2;i++){CUR[i].g.position.x=mm(S.c[i]-LAB.xt);CUR[i].luz((S.c[i]-CMN[i][0])/(CMN[i][1]-CMN[i][0]))}luces();if(AUGON)rayos()}
 function layout(){sitio();monta(S.k);SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
-const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FAT.g,0,.08,-.1),man:()=>PSO.w(FAT.k.g),tub:()=>V3(0,YT,ZT)};
-SON.trafo('red',()=>PSO.fue(),.016);SON.capa('roz',{r:'roz',vel:1,f:[['highpass',900],['lowpass',7000]],g:.24,t:.5,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
-SON.cada(dt=>{SON.pon('red',.55+.45*Math.min(1,D.kv/6),1,.12);D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
+const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FAT.k.g),tub:()=>V3(0,YT,ZT)};
+SON.capa('roz',{r:'roz',vel:1,f:[['highpass',900],['lowpass',7000]],g:.24,t:.5,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
+SON.cada(dt=>{D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 // cambio de tubo: uno sale de sus brazos y se deja en la mesa; el otro se coge y entra
 function sTubo(){const p=PSO.tub(),m=V3(MES[0],0,MES[1]);SON.metal(p,.34,1.15);SON.cristal(p,.26,.92,.05);SON.madera(m,.45,1.1,.34);SON.cristal(m,.30,1,.35);SON.cristal(m,.22,1.08,.56);SON.metal(p,.36,1,.86);SON.metal(p,.26,1.2,.95)}
 /* ================= mandos ================= */
@@ -103,7 +103,7 @@ const vDis=q=>{const h=32;SALA.con(.62,()=>drawOrtho(q,V3(RMX,.0060,ZS+mm(LAB.D)
 // la regla del tubo, de frente, junto al cursor i. e: el elemento, que se puede ampliar
  vCur=(q,i,e={})=>{const z=e._z||1,h=30,w=h*q.w/Math.max(1,q.h);SALA.con(.62,()=>drawOrtho(q,V3(mm(S.c[i]-LAB.xt+(e._px||0)*w),YR+mm(13.6-(e._py||0)*h),ZS),FRE,ARR,mm(w/z),{near:.018,far:.02}))};
 const RZ1=rz('Lo que se ve mirando el tubo por la red: la regla y, sobre ella, las rayas de colores','r1'),RZ2=rz('La regla de madera, en centímetros, donde la corta el disco de la red','r2'),PIN=mkPin('pinL','','Lo que se ve por la red y la distancia a la que está',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vRed(q,0,0,Math.max(556,372*q.w/Math.max(1,q.h)));vDis(rectIn(RZ2,br))}}),VEN=ventanitas(PIN);
-PIN.el.append(fig('Por la red',RZ1),fig('Distancia <i>d</i>, en la regla',RZ2));
+PIN.el.append(fig('Por la red',RZ1),fig('Distancia <i>d</i>, en la regla',RZ2));sobra(RZ1,()=>[V3(0,YT,ZS+mm(LAB.D)),V3(0,0,1),.011]);sobra(RZ2,()=>[V3(RMX,.0060,ZS+mm(LAB.D)),ARR,mm(32*RZ2.clientWidth/Math.max(1,RZ2.clientHeight))]);
 /* ================= ventana de medida: mirar por la red ================= */
 // las reglas de abajo quedan al lado del panel de mandos, esté a la derecha o a la izquierda
 function lado(){const a=mcBox.getBoundingClientRect(),b=$('.left .card').getBoundingClientRect();MED.el.classList.toggle('pl',!PM()&&a.left+a.right<b.left+b.right)}
