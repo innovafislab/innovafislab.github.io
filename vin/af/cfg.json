@@ -1236,5 +1236,26 @@
    2560
   ],
   "corner": "TL"
+ },
+ "cua-zee": {
+  "file": "app-cua-zeeman.html",
+  "h4": "Efecto Zeeman normal",
+  "name": "cua-zeeman",
+  "lab": "cuantica",
+  "view": [
+   0.8,
+   0.33,
+   1.54,
+   0.138,
+   0.196,
+   -0.02
+  ],
+  "js": "__app.setX(41.5);for(let i=0;i<120;i++)__app.paso(.03,0);__app.setAug(true);window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
