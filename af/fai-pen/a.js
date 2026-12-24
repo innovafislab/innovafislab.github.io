@@ -38,7 +38,7 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
   at=a=>{const q=r-g*a/(2*Math.PI),c=Math.cos(a),n=Math.sin(a);return iz?[X+q*c,Z-q*n,-n,-c]:[X+q*n,Z+q*c,c,-n]},u=at(0),v=Math.hypot(e[0]-u[0],e[2]-u[1])+e[1],k=.9*v+.03,
   y0=e[1]-RCA,fi=Math.asin(Math.min(1,-d.y)),R=Math.min(.060,y0/Math.max(1e-6,1-Math.cos(fi))),l0=Math.max(0,y0-R*(1-Math.cos(fi)))/Math.max(.05,Math.sin(fi)),lo=[e],hi=[e];
  // con la puerta baja: recto, un arco hasta quedar tendido y, ya por la mesa, a las vueltas
- if(l0>.001)lo.push([e[0]+d.x*l0,e[1]+d.y*l0,e[2]+d.z*l0]);{const b=lo[lo.length-1];for(let i=1;i<=12;i++){const t=fi*i/12,x=R*(Math.sin(fi)-Math.sin(fi-t));lo.push([b[0]+h.x*x,Math.max(RCA,b[1]-R*(Math.cos(fi-t)-Math.cos(fi))),b[2]+h.z*x])}const q=lo[lo.length-1],w=.95*Math.hypot(q[0]-u[0],q[2]-u[1]);q[1]=RCA;herm(q,[h.x*w,0,h.z*w],[u[0],RCA,u[1]],[u[2]*w,0,u[3]*w],20,lo)}
+ if(l0>.001)lo.push([e[0]+d.x*l0,e[1]+d.y*l0,e[2]+d.z*l0]);{const b=lo[lo.length-1];for(let i=1;i<=12;i++){const t=fi*i/12,x=R*(Math.sin(fi)-Math.sin(fi-t));lo.push([b[0]+h.x*x,Math.max(RCA,b[1]-R*(Math.cos(fi-t)-Math.cos(fi))),b[2]+h.z*x])}const q=lo[lo.length-1],w=.95*Math.hypot(q[0]-u[0],q[2]-u[1]);q[1]=RCA;herm(q,[h.x*w,0,h.z*w],[u[0],RCA,u[1]],[u[2]*w*1.35,0,u[3]*w*1.35],20,lo)}
  // con la puerta alta: de una vez, en el aire
  herm(e,[d.x*k,d.y*k,d.z*k],[u[0],RCA,u[1]],[u[2]*k*.8,0,u[3]*k*.8],32,hi);
  const w=sst(.045,.150,y0),a=reparte(lo,40),b=reparte(hi,40),p=a.map((q,i)=>q.map((v,j)=>v+(b[i][j]-v)*w));

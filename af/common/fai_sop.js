@@ -48,7 +48,12 @@ function nuezGan(B,m,gi=.4){B.push(m);B.add(G_NGA[0],SPF.mar).add(G_NGA[1],SPF.m
 const HIR=.00045,uHp={value:900},HILM=mat('#776d61',.86,0,{id:'sfh',uv:true,cloud:0,scr:0,dust:.02,uniforms:{uHp},vhead:'uniform float uHp;',
  vert:`{vec4 q=modelViewMatrix*vec4(transformed,1.);float w=(isOrthographic?1.:-q.z)*2./(projectionMatrix[1][1]*uHp);transformed+=objectNormal*max(0.,.43*w-${HIR.toFixed(5)});}`,
  frag:'{float s=vUU.x/.00150+vUU.y*3.,t=abs(fract(s)*2.-1.),k=1.-smoothstep(.22,.75,max(fwidth(vUU.x)/.00150,min(fwidth(vUU.y),.05)*3.));vec4 n=texture2D(tN,vec2(vUU.x*31.,vUU.y*.7));diffuseColor.rgb*=(.88+.24*n.g)*(1.-.34*k*smoothstep(.40,1.,t));normal=bumpN(normal,-vViewPosition,(1.-t*t)*.00006*k);}'});
-const hiloF=(p,n=60,cerr=false,r=HIR)=>{const cu=new THREE.CatmullRomCurve3(p.map(q=>q.isVector3?q:V3(...q)),cerr,'centripetal'),g=new THREE.TubeGeometry(cu,n,r,8,cerr),u=g.attributes.uv,L=cu.getLength();for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*L);return g};
+const hiloF=(p,n=60,cerr=false,r=HIR)=>{const cu=new THREE.CatmullRomCurve3(p.map(q=>q.isVector3?q:V3(...q)),cerr,'centripetal'),g=new THREE.TubeGeometry(cu,n,r,8,cerr),u=g.attributes.uv,L=cu.getLength();for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*L);if(cerr)return g;
+ // los cabos van cortados: un disquito cierra cada punta
+ const P=[...g.attributes.position.array],N=[...g.attributes.normal.array],Q=[...u.array],I=[...g.index.array],m=g.attributes.position.count,T=new THREE.Vector3(),C=new THREE.Vector3();
+ for(const e of [0,1]){cu.getTangentAt(e,T);if(!e)T.negate();cu.getPointAt(e,C);const b=P.length/3,k0=e?m-9:0;P.push(C.x,C.y,C.z);N.push(T.x,T.y,T.z);Q.push(e*L,0);for(let k=0;k<9;k++){const k3=3*(k0+k);P.push(P[k3],P[k3+1],P[k3+2]);N.push(T.x,T.y,T.z);Q.push(e*L,k/8)}
+  const v=i=>new THREE.Vector3(P[3*i],P[3*i+1],P[3*i+2]),d=v(b+1).sub(C).cross(v(b+2).sub(C)).dot(T)>0;for(let k=1;k<9;k++)d?I.push(b,b+k,b+k+1):I.push(b,b+k+1,b+k)}
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(Q,2));o.setIndex(I);return o};
 // nudo apretado, de unos 2s de ancho
 const nudoF=(s=.0010)=>{const p=[];for(let i=0;i<36;i++){const t=i/36*2*Math.PI;p.push(V3(s*(Math.sin(t)+2*Math.sin(2*t))*.36,s*(Math.cos(t)-2*Math.cos(2*t))*.36,-s*Math.sin(3*t)*.42))}return hiloF(p,80,true)};
 // tramo recto de largo L, que cuelga del origen

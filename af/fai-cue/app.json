@@ -3,6 +3,7 @@
  "title": "Modos normales de una cuerda tensa",
  "file": "app-fai-modos-cuerda.html",
  "mods": [
+  "fai_geo.js",
   "jet.js",
   "vas.js",
   "phy.js",

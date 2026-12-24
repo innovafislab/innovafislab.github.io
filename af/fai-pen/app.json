@@ -5,6 +5,7 @@
  "lab": "fai",
  "labn": "Física Aplicada a la Ingeniería",
  "mods": [
+  "fai_geo.js",
   "phy.js",
   "mec_piezas.js",
   "fai_cod.js",
