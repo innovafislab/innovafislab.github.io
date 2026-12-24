@@ -18,7 +18,7 @@ function fuenteGW(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,y:y0}=GW,F=O.
  B.add(rbox(2*w-.0010,.0016,D-.0120,.0004,.03,1),gwCre,MX(0,.0014,-(D+.0110)/2)).add(plancha(rrS(new THREE.Shape(),-W/2,0,W/2,H,r+.0004),.0120,.0013,.030),gwCre,MX(0,0,-.0120)).add(panG(W-.0036,H-.0036,.011),gwCre,MX(0,H/2,.00012)).add(rbox(W+.0003,.0004,.0004,.0001,.02,1),M.blk2,MX(0,.0715,.0001));
  for(const s of[-1,1]){B.add(rbox(.0003,H-.014,.0005,.0001,.02,1),M.blk2,MX(s*(W/2-.0001),H/2-.003,-.0121));for(const [y,z] of[[.0160,-.0230],[.0160,-D+.0140],[H-.0230,-D+.0140]])tornC(B,mul(MX(s*w,y,z),MX(0,0,0,0,0,-s*Math.PI/2)),.0030,'cruz',M.nik,.4+z*50)}
  // radiador
- B.add(rbox(W-.0040,H-.0120,.0050,.0008,.014,1),gwRad,MX(0,H/2-.0010,-D-.0022));for(let i=0;i<9;i++)B.add(rbox(.0024,H-.0160,.0280,.0007,.016,1),gwRad,MX(-.0590+i*.0105,H/2-.0010,-D-.0185));
+ B.add(rbox(W-.0008,H-.0110,.0050,.0008,.014,1),gwRad,MX(0,H/2-.0010,-D-.0022));for(let i=0;i<9;i++)B.add(rbox(.0024,H-.0160,.0280,.0007,.016,1),gwRad,MX(-.0590+i*.0105,H/2-.0010,-D-.0185));
  {const m=mul(MX(.0440,.0330,-D-.0046),MX(0,0,0,0,Math.PI));B.add(lathe([[0,0],[.0078,0],[.0078,.0030],[.0060,.0042],[.0058,.0130],[.0046,.0142],[0,.0142]],.0006,28),M.pla,mul(m,AZ));O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0130),d:rumbo(m,0,0,1),m,c:'n'}));placaC(B,.0300,.0420,['Fuente','230 V ∼','50/60 Hz','T 2,5 A'],'gw',mul(m,MX(.0010,.0560,.00025)))}
  for(const x of[-1,1])for(const z of[.0260,D-.0260])B.add(cyl(.0068,-y0+.0001,.0012,.0010,22),M.gom,MX(x*(W/2-.0170),0,-z));
  // asa: cinta negra algo levantada entre dos topes cromados, cada uno con su tornillo

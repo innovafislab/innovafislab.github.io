@@ -2,6 +2,8 @@
 #pinL.lcds canvas{height:58px!important}
 .mctl .mmbtn small{font-weight:500;font-size:.88em;opacity:.8}
 @media (max-width:820px),(max-height:520px){.tab .pl,.tab .pc{display:none}#pinL.lcds canvas{height:42px!important}}
+/* móvil muy estrecho: solo dice su nombre la parte en la que se está */
+@media (max-width:384px) and (orientation:portrait){.tab:not(.on) .pr{display:none}header .tabs .tab{min-width:44px}}
 @media (max-width:379px){#pinL.lcds canvas{height:36px!important}}
 @media (min-width:1500px) and (min-height:800px){#pinL.lcds canvas{height:74px!important}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.segs:has(.seg:nth-child(4)) .seg{flex:1 1 auto!important;padding:0 6px!important}html body:not(#_) .mctl .mrow.acts .mmbtn{padding-left:5px!important;padding-right:5px!important;letter-spacing:-.01em}.tab .pr{display:none}html body:not(#_) header #ptabs{flex-direction:row!important}html body:not(#_) header #ptabs .tab{width:auto!important;flex:1 1 0!important}.mctl .mmbtn small{display:none}
