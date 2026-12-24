@@ -1,9 +1,10 @@
 /* ================= termómetro de vidrio del laboratorio ================= */
+//@@FILE met_tinta.js
 // Varilla maciza de vidrio con la tira de esmalte amarillo por detrás, como los de las fotos. No es un palo pintado: en cada punto se sigue el rayo dentro del vidrio (n = 1,5) hasta lo que hay en él, el capilar, el esmalte o la sala que se ve al otro lado. Por eso el esmalte se ve ampliado de frente y estrecho de lado, la columna engorda, los cantos y la punta son transparentes y el depósito parece llenar todo el bulbo.
 // Origen: el extremo del bulbo; eje y, hacia arriba; la escala mira a +z. o.y0: altura de la raya de 0 °C (m); o.u: milímetros por grado; o.op: .5 si se mete en un agua con piezas declaradas (wet.js, seg). De −10 a 110 °C, de grado en grado
 function termoV(par,o={}){const g=new THREE.Group();par.add(g);const r=.0035,u=o.u||1.40,y0=o.y0||.1300,L=y0+110*u/1000+.0160,f=v=>v.toFixed(4),uT={uTy:{value:20*u},uTi:{value:new THREE.Matrix3()}},xo=o.op?{opacity:o.op}:{},
  mt=mat('#e6a81c',.055,0,{...xo,uniforms:Object.assign({},uD,uT),id:'tmv'+f(y0)+f(u),dust:.012,cloud:.10,
- head:GLSL_NUM+`uniform float uTy;uniform mat3 uTi;const float IREF=${(E0V[1]*.62).toFixed(4)};
+ head:GLSL_NUM+TINTA+`uniform float uTy;uniform mat3 uTi;const float IREF=${(E0V[1]*.62).toFixed(4)};
 // lo que se ve desde p hacia d, borroso: la mesa, si el rayo cae en ella; si no, la sala
 vec3 tras(vec3 p,vec3 d){vec3 c=textureLod(tEC,d,2.).rgb*envMapIntensity;if(d.y<-.004&&p.y>0.){vec2 q=(p.xz+d.xz*(p.y/-d.y)-uTq.xy)*uTq.zw,e=smoothstep(vec2(-.02),vec2(.05),min(q,1.-q));c=mix(c,textureLod(tTA,clamp(q,0.,1.),0.).rgb*${'vec3('+MESA.alb.map(v=>(v*.3183).toFixed(5)).join(',')+')'},e.x*e.y*smoothstep(.0,.30,-d.y));}return c;}`,
  // el vidrio refleja la ventana en una línea viva; la pared, mucho menos
@@ -23,9 +24,9 @@ vec3 tras(vec3 p,vec3 d){vec3 c=textureLod(tEC,d,2.).rgb*envMapIntensity;if(d.y<
  float ve=1.-atr;c=mix(c,mix(hue,rojo,li),cc*ve);float op=max(e,cc*mix(.35,1.,li))*ve;
  // el dorso del esmalte es más pálido
  c=mix(c,esm*vec3(.86,.90,1.25)+.03,atr);op=max(op,atr);
- // la escala, impresa en el vidrio, por delante. De lejos las rayas se funden en un tono algo más oscuro
- if(abs(a)<1.5&&atr<.5){float s=a*3.5,iy=step(-10.06,v)*step(v,110.06),T=0.,q=clamp((${f(u)}/px-1.3)/1.2,0.,1.);T=max(T,mix(.15,tick(y,${f(u)},.095,px),q)*step(.55,s)*step(s,3.0));T=max(T,tick(y,${f(5*u)},.105,px)*step(.40,s)*step(s,3.9));T=max(T,tick(y,${f(10*u)},.12,px)*step(-1.0,s)*step(s,4.9));T*=iy;
-  float K=floor(v/10.+.5),H=K>9.5?1.95:2.60,z=step(-1.5,K)*step(K,11.5)*num(vec2((s+2.35)/H,(y-${f(10*u)}*K)/H+.42),abs(K*10.))*clamp((H/px-1.6)/2.6,0.,1.);if(K<-.5&&K>-1.5)z=max(z,box(abs(y+${f(10*u)}+.2),.15,px)*step(-4.9,s)*step(s,-4.30));
+ // la escala, impresa en el vidrio, por delante. De lejos las rayas y las cifras se funden en un tono algo más oscuro, sin desaparecer
+ vec2 qs=vec2(a*3.5,y),ax_=dFdx(qs),ay_=dFdy(qs);if(abs(a)<1.5&&atr<.5){float s=a*3.5,iy=step(-10.06,v)*step(v,110.06),T=0.,ws=clamp(length(vec2(ax_.x,ay_.x)),1e-4,2.),wy=max(length(vec2(ax_.y,ay_.y)),1e-4);T=max(T,rayT(y,${f(u)},.095,wy)*bor(s-.55,ws)*bor(3.0-s,ws));T=max(T,rayT(y,${f(5*u)},.105,wy)*bor(s-.40,ws)*bor(3.9-s,ws));T=max(T,rayT(y,${f(10*u)},.12,wy)*bor(s+1.0,ws)*bor(4.9-s,ws));T=tinta(T)*iy;
+  float K=floor(v/10.+.5),H=K>9.5?1.95:2.60,z=step(-1.5,K)*step(K,11.5)*cifT(vec2((s+2.35)/H,(y-${f(10*u)}*K)/H+.42),abs(K*10.),ax_/H,ay_/H);if(K<-.5&&K>-1.5)z=max(z,box(abs(y+${f(10*u)}+.2),.15,px)*step(-4.9,s)*step(s,-4.30));
   {vec2 G=vec2(s-.10,y-${f(110*u+2.6)}),w=vec2(G.x+.95,G.y+1.05)/3.9;z=max(z,glyph(w,10.)*step(0.,w.x)*step(w.x,ADV)*step(0.,w.y)*step(w.y,1.));z=max(z,box(length(G-vec2(-.95,1.45))-.36,.11,px));} // °C
   T=max(T,z)*.94;c=mix(c,vec3(.090,.032,.012),T);op=max(op,T);}
  // cantos: ahí el vidrio enseña lo que hay a un lado, más oscuro

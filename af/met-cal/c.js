@@ -3,16 +3,16 @@
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: la resistencia (Ω), la temperatura de la sala (°C), la capacidad calorífica del vaso y de lo que lleva dentro (J/K), sus pérdidas (W/K) y la calibración de los dos polímetros
 const u1=k=>1+(rnd()-.5)*k;function newLab(){return {R:6.8*u1(.05),Ta:22.3+(rnd()-.5)*1.4,C:9*u1(.2),G:.017*u1(.2),kv:u1(.005),ki:u1(.007)}}
 let LAB=newLab();const SESV=1,M0=()=>Math.round((96+10*rnd())*10)/10;
-// f: 0, el hielo está en la balanza; 1, en el calorímetro, con la resistencia sin conectar; 2, conectada. m: masa de hielo (g); U, A: mandos de la fuente (V, A); on: fuente encendida; e1, e2: polímetros encendidos; bo, bu, bt: balanza encendida, en qué unidad y cuánto se ha descontado (g); i: hielo que queda (kg); Ti, Tw, Tc, Th: temperaturas del hielo, del agua, del vaso y del termómetro (°C); g: lo revuelta que está la mezcla (0…1); d: lo que se aparta el agua junto al bulbo si no se agita; t: cronómetro (s)
+// f: 0, el hielo está en la balanza; 1, en el calorímetro, con la resistencia sin conectar; 2, conectada; z: 1 si después se ha sacado la clavija. m: masa de hielo (g); U, A: mandos de la fuente (V, A); on: fuente encendida; e1, e2: polímetros encendidos; bo, bu, bt: balanza encendida, en qué unidad y cuánto se ha descontado (g); i: hielo que queda (kg); Ti, Tw, Tc, Th: temperaturas del hielo, del agua, del vaso y del termómetro (°C); g: lo revuelta que está la mezcla (0…1); d: lo que se aparta el agua junto al bulbo si no se agita; t: cronómetro (s)
 const hielo0=(m,T)=>({m,i:m/1000,Ti:T,Tw:0,Tc:LAB.Ta,Th:LAB.Ta,g:0,d:0}),THI=()=>-1-1.6*rnd();
-const nuevo=()=>Object.assign({f:0,U:12,A:2,on:1,vel:1,run:false,t:0,d1:'DCA10',d2:'DCV20',e1:1,e2:1,bo:1,bu:0,bt:MVA},hielo0(M0(),THI()));
+const nuevo=()=>Object.assign({f:0,z:0,U:12,A:2,on:1,vel:1,run:false,t:0,d1:'DCA10',d2:'DCV20',e1:1,e2:1,bo:1,bu:0,bt:MVA},hielo0(M0(),THI()));
 // al abrir, una porción de hielo lleva cuatro minutos fundiéndose
 const initState=()=>{const s=Object.assign(nuevo(),{f:2,run:true});S=s;s.Tc=s.Th=6;for(let k=0;k<960;k++){s.g=(k%240)<90?1:.2;fisica(.25)}s.t=240;s.g=.6;return s};
 /* ================= física ================= */
 // La resistencia calienta el agua; el agua cede calor al hielo, tanto mejor cuanto más hielo queda y más se agita, y el hielo se funde a 0 °C. El vaso, la resistencia y el termómetro se calientan con el agua, y por la tapa y el fieltro entra algo de calor de la sala
 const LF=334400,CI=2100,CW=4186,D={I:0,V:0,n:0};let S=null;
 let AB=false;const abre=()=>{AB=true;mide()}; // AB: la clavija ya ha salido del borne
-const circ=()=>{const s=S;if(!s)return;const R=LAB.R,c=s.f===2&&!AB,U=s.on?s.U:0,I=c?Math.min(U/R,s.A):0;D.I=I;D.V=c?I*R:U;D.cc=c&&U/R>s.A+1e-6};
+const circ=()=>{const s=S;if(!s)return;const R=LAB.R,c=s.f===2&&!s.z&&!AB,U=s.on?s.U:0,I=c?Math.min(U/R,s.A):0;D.I=I;D.V=c?I*R:U;D.cc=c&&U/R>s.A+1e-6};
 function fisica(h){const s=S,L=LAB,M=s.m/1000;circ();const P=D.I*D.V,s0=s.g;s.g+=((AGI.t>0?1:0)-s.g)*(1-Math.exp(-h/(AGI.t>0?2.5:30)));
  if(s.f===0){s.Tc+=(L.Ta-s.Tc)*h/400;s.Th+=(L.Ta-s.Th)*h/9;return}
  let mw=M-s.i;const fw=s.i>0?mw/(mw+.006):1,Tm=s.Tw*fw+s.Ti*(1-fw),qv=2.4*(s.Tc-Tm);s.Tc+=(-qv+L.G*(L.Ta-s.Tc))*h/L.C;let Pi=(P+qv)*(1-fw),Pw=(P+qv)*fw;
@@ -27,6 +27,8 @@ function mide(){circ();const a=podP(S.d1),v=podP(S.d2);let c=PA.lee(a.id==='DCA1
 // la balanza: lo que hay en el plato menos lo descontado, en gramos, onzas o quilates; contando piezas, las que hay si la primera vez eran 25
 const BUN=[['g',1,1],['oz',1/28.3495,3],['ct',5,1]];let BPZ=0;
 function balanza(W){if(W===undefined)W=S.f===0?MVA+S.m:MVA;BAD.W=W;if(!S.bo)return BAD.set('');if(BPZ>0)return BAD.set(String(Math.max(0,Math.round((W-S.bt)/BPZ)))+'|pzs');const [u,k,d]=BUN[S.bu];let v=(W-S.bt)*k,t=v.toFixed(d);if(!+t)t=(0).toFixed(d);return BAD.set(t.replace('.',',')+'|'+u)}
+// un dedo que aprieta el vaso contra el plato: la balanza marca de más mientras dura
+let EMP=0,EMK=-1;const TEM=.85,empuja=()=>{if(!EMP){EMP=TEM;sig()}},apreton=dt=>{if(!EMP)return false;EMP=Math.max(0,EMP-dt);const x=1-EMP/TEM,k=Math.floor(x*7);if(k===EMK)return false;EMK=EMP?k:-1;const w=S.f===0?MVA+S.m:MVA;return balanza(w+(EMP?46*Math.pow(Math.sin(Math.PI*Math.min(1,(k+.5)/6)),2):0))};
 setInterval(()=>{if(document.hidden||!S)return;RED=cl(RED*.7+(Math.random()-.5)*1.1,-1,1);mide()},900);
 const CO1=corrientes(HZ,['V1','V2']),CO2=corrientes(HM,['R','B1','B2']);
 /* ================= el hielo, donde esté ================= */
@@ -66,19 +68,21 @@ let TK='';function tapa(u,b){const k=u.toFixed(4)+b.toFixed(4);if(k===TK)return;
 const PLI={a:new THREE.Matrix4(),b:new THREE.Matrix4(),pa:V3(),pb:V3(),qa:new THREE.Quaternion(),qb:new THREE.Quaternion(),e:V3(1,1,1),u:1};
 function clavija(u){PLI.u=u;const s=sst(0,.62,u),v=sst(.62,1,u),z=rumbo(PLI.b,0,0,1),p=PLI.pa.clone().lerp(PLI.pb.clone().addScaledVector(z,.030),s);p.y+=.045*Math.sin(Math.PI*s)*(1-s*.5);p.addScaledVector(z,-.030*v);GP.position.copy(p);GP.quaternion.copy(PLI.qa).slerp(PLI.qb,s);GP.updateMatrixWorld(true);cable('R')}
 function conectar(){if(S.f!==1||AN)return;AN={k:'clav',t:0,esp:true};sueltas(true);sig()}
+// con el experimento en marcha, la clavija se puede sacar y volver a meter: el tiempo sigue corriendo
+function enchufa(){if(S.f!==2||AN)return;AN={k:S.z?'mete':'saca',t:0,esp:true};sueltas(true);sig()}
 // otra porción: se saca la clavija y todo queda como al principio de la medida
 const otra=()=>{const {U,A,d1,d2,on,e1,e2,vel}=S;S=Object.assign(nuevo(),{U,A,d1,d2,on,e1,e2,vel});AGI.t=0;applyState()};
-function empezar(){if(AN)return;if(S.f!==2){otra();return}S.run=false;AN={k:'quita',t:0,esp:true};sueltas(true);sig()}
+function empezar(){if(AN)return;if(S.f!==2||S.z){otra();return}S.run=false;AN={k:'quita',t:0,esp:true};sueltas(true);sig()}
 function agita(){if(AN||S.f===0)return;AGI.t=3.4;sig()}
-function anima(dt){let mv=false;if(AN){if(!lista(AN,dt))mv=true;else if(AN.k==='hielo')mv=animaHielo(AN,dt);else{AN.t+=dt;const u=Math.min(1,AN.t/.62),q=AN.k==='quita';clavija(q?1-u:u);mv=true;if(q&&D.I)abre();if(u===1){AN=null;if(q)otra();else{S.f=2;S.t=0;S.run=true;D.n++;mide();sueltas(false);sig()}}}}
+function anima(dt){let mv=false;if(AN){if(!lista(AN,dt))mv=true;else if(AN.k==='hielo')mv=animaHielo(AN,dt);else{AN.t+=dt;const u=Math.min(1,AN.t/.62),k=AN.k,q=k==='quita'||k==='saca';clavija(q?1-u:u);mv=true;if(q&&D.I)abre();if(u===1){AN=null;if(k==='quita')otra();else if(k!=='clav'){S.z=k==='saca'?1:0;AB=false;mide();sueltas(false);sig()}else{S.f=2;S.t=0;S.run=true;D.n++;mide();sueltas(false);sig()}}}}
  if(AGI.t>0||AGI.a>.002){AGI.t=Math.max(0,AGI.t-dt);AGI.a+=((AGI.t>0?1:0)-AGI.a)*Math.min(1,dt*7);AGI.f+=dt*2*Math.PI*1.55;const c=Math.cos(AGI.f),s=Math.sin(AGI.f);if(AGI.a<=.002&&!AGI.t){AGI.a=0;AGI.f=0}GA.position.set(AGX+.0010*s*AGI.a,YL1+.0100*(1-c)*AGI.a,AGZ);GA.rotation.set(.035*s*AGI.a,.5*s*AGI.a,.030*c*AGI.a);mv=true}
  return mv}
 /* ================= el tiempo ================= */
 const HF=.25;let ac=0,TD=99;
 function paso(dt){dt=Math.min(dt,.1);let mv=anima(dt),viv=false;
  if(S.vel&&S.f>0&&!(AN&&AN.k==='hielo')||S.f===0&&!AN&&S.vel){ac+=dt*S.vel;let n=0;while(ac>=HF&&n<60){fisica(HF);ac-=HF;n++}if(n>=60)ac=0;viv=true;if(S.run)S.t+=dt*S.vel}
- if(Math.abs(S.Th-TD)>.018){TD=S.Th;TER.set(TD);mv=true}if(!AN&&S.f>0&&pinta())mv=true;if(CRO.paso(dt))mv=true;if(CRO.set(S.t))refresca();if(calorStep(dt))mv=true;
- if(S.f===0&&!S.run&&Math.abs(S.Th-LAB.Ta)<.01)viv=false;return mv?true:viv?2:false}
+ if(Math.abs(S.Th-TD)>.018){TD=S.Th;TER.set(TD);mv=true}if(!AN&&S.f>0&&pinta())mv=true;if(CRO.paso(dt))mv=true;if(CRO.set(S.t))refresca();if(apreton(dt))refresca();if(calorStep(dt))mv=true;
+ if(S.f===0&&!S.run&&Math.abs(S.Th-LAB.Ta)<.01)viv=false;return mv?true:viv||EMP?2:false}
 /* ================= mandos ================= */
 const sig=()=>{mcSync();invalidate()};
 function setU(v){v=cl(Math.round(v*20)/20,0,12);if(v===S.U)return;S.U=v;SRC.V.pon(v);mide();sig()}
@@ -101,16 +105,16 @@ let LK='S';function cable(n){const l=c=>({p:c.p.clone().applyMatrix4(GL.matrixWo
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.pa);PV.sit(...L.pv);GK.position.set(L.k[0],0,L.k[1]);GK.updateMatrixWorld(true);GB.position.set(L.b[0],0,L.b[1]);GB.rotation.y=L.b[2];GB.updateMatrixWorld(true);if(!(AN&&AN.k==='hielo')){const p=V3(0,YPL,ZPL).applyMatrix4(GB.matrixWorld);GC.position.copy(p);GC.rotation.set(0,L.b[2]+.3,0)}GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];
  // clavija: enchufada en la espalda de la del voltímetro, y tumbada en la mesa
  PLI.b.copy(mul(SRC.W,SRC.cl.p[0].m));PLI.pb.setFromMatrixPosition(PLI.b);PLI.qb.setFromRotationMatrix(PLI.b);{const z=V3(Math.sin(L.c[2]),0,Math.cos(L.c[2])),y=V3(0,1,0),x=V3().crossVectors(y,z),m=new THREE.Matrix4().makeBasis(x,y,z).multiply(MX(0,0,0,0,0,112*DEG));PLI.pa.set(L.c[0],.0049,L.c[1]);PLI.qa.setFromRotationMatrix(m)}
- clavija(S.f===2?1:0);for(const n of['V1','V2','B1','B2'])cable(n);{const s=SRC.red();HR.set('N',...redA(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.060]]))}
+ clavija(S.f===2&&!S.z?1:0);for(const n of['V1','V2','B1','B2'])cable(n);{const s=SRC.red();HR.set('N',...redA(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.060]]))}
  for(const [o,k] of[[PA,'pa'],[PV,'pv']]){const p=hacia(o.W,0,0,.036);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}VIS.k='';if(!AN)pinta(true)}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.03,.50],T:[-.04,.59],P:[-.03,.40]};
-function applyState(){AB=false;SRC.V.pon(S.U);SRC.A.pon(S.A);PA.set(S.d1);PV.set(S.d2);PA.enc(S.e1);PV.enc(S.e2);SRC.enc(S.on);BPZ=0;AN=null;HSO.g.visible=S.f===0;TK='';tapa(0,0);if(S.f===2||S.f<2)clavija(S.f===2?1:0);balanza();VK.W.visible=false;VIS.k='';SC.updateMatrixWorld(true);if(GK.position.x||GK.position.z)pinta(true);TD=S.Th;TER.set(TD);CRO.par=null;CRO.hora=false;CRO.set(S.t);AGI.t=AGI.a=0;GA.position.set(AGX,YL1,AGZ);GA.rotation.set(0,0,0);mide();mcSync();sueltas(false)}
+function applyState(){AB=false;SRC.V.pon(S.U);SRC.A.pon(S.A);PA.set(S.d1);PV.set(S.d2);PA.enc(S.e1);PV.enc(S.e2);SRC.enc(S.on);BPZ=0;AN=null;HSO.g.visible=S.f===0;TK='';tapa(0,0);clavija(S.f===2&&!S.z?1:0);balanza();VK.W.visible=false;VIS.k='';SC.updateMatrixWorld(true);if(GK.position.x||GK.position.z)pinta(true);TD=S.Th;TER.set(TD);CRO.par=null;CRO.hora=false;CRO.set(S.t);AGI.t=AGI.a=0;GA.position.set(AGX,YL1,AGZ);GA.rotation.set(0,0,0);mide();mcSync();sueltas(false)}
 function reinicio(){S=null;S=initState();applyState()}
-function sesLoad(s,x,f){if(!(x.R>6&&x.R<7.5&&x.Ta>20&&x.Ta<25&&x.C>7&&x.C<11&&x.G>.01&&x.G<.03&&Math.abs(x.kv-1)<.01&&Math.abs(x.ki-1)<.01))return;LAB={R:+x.R,Ta:+x.Ta,C:+x.C,G:+x.G,kv:+x.kv,ki:+x.ki};const n=nuevo();S=Object.assign(n,{f:Math.round(f('f',0,2,2)),U:f('U',0,12,12),A:f('A',0,2,2),vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),m:f('m',90,110,100),i:f('i',0,.11,.1),Ti:f('Ti',-12,0,0),Tw:f('Tw',0,99,0),Tc:f('Tc',-5,99,20),Th:f('Th',-10,99,20),g:0,d:0,d1:podP(s.d1)?s.d1:'DCA10',d2:podP(s.d2)?s.d2:'DCV20',on:f('on',0,1,1),e1:f('e1',0,1,1),e2:f('e2',0,1,1),bo:f('bo',0,1,1),bu:Math.round(f('bu',0,2,0)),bt:f('bt',0,300,MVA)});S.i=Math.min(S.i,S.m/1000)}
+function sesLoad(s,x,f){if(!(x.R>6&&x.R<7.5&&x.Ta>20&&x.Ta<25&&x.C>7&&x.C<11&&x.G>.01&&x.G<.03&&Math.abs(x.kv-1)<.01&&Math.abs(x.ki-1)<.01))return;LAB={R:+x.R,Ta:+x.Ta,C:+x.C,G:+x.G,kv:+x.kv,ki:+x.ki};const n=nuevo();S=Object.assign(n,{f:Math.round(f('f',0,2,2)),z:Math.round(f('z',0,1,0)),U:f('U',0,12,12),A:f('A',0,2,2),vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),m:f('m',90,110,100),i:f('i',0,.11,.1),Ti:f('Ti',-12,0,0),Tw:f('Tw',0,99,0),Tc:f('Tc',-5,99,20),Th:f('Th',-10,99,20),g:0,d:0,d1:podP(s.d1)?s.d1:'DCA10',d2:podP(s.d2)?s.d2:'DCV20',on:f('on',0,1,1),e1:f('e1',0,1,1),e2:f('e2',0,1,1),bo:f('bo',0,1,1),bu:Math.round(f('bu',0,2,0)),bt:f('bt',0,300,MVA)});S.i=Math.min(S.i,S.m/1000)}
 const cen=(g,y)=>()=>g.position.clone().add(V3(0,y,0));
 const vCr=()=>[GR.position.clone().add(V3(0,.015,0)),.28,GR.rotation.y,.95],vBa=()=>[GB.position.clone().add(V3(0,.02,.01)),.42,GB.rotation.y,.85];
-const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},agi:{tap(){agita()},dbl:false},bal:{dbl:vBa},cub:{tap(){echar()},dbl:()=>[GC.position.clone().add(V3(0,.05,0)),.34,.1,.75],des:1},src:{dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24]},red:{tap(){setOn(!S.on)},dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24],des:1},clp:{tap(){conectar()},dbl:false},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:vCr,des:1}};
+const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},agi:{tap(){agita()},dbl:false},bal:{dbl:vBa},cub:{tap(){S.f?empuja():echar()},dbl:()=>[GC.position.clone().add(V3(0,.05,0)),.34,.1,.75],des:1},src:{dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24]},red:{tap(){setOn(!S.on)},dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24],des:1},clp:{tap(){S.f===2?enchufa():conectar()},dbl:false},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:vCr,des:1}};
 tag(FIE,'cal');tag(TAP,'cal');tag(TAR,'cal');tag(TER.B,'cal');zonaV(GK,'cal',KO2+.001,0,KH2);tag(BLZ,'bal');tag(SRC.B,'src');tag(CVS,'clp');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(SRC.sw.B,'red');SRC.sw.z.userData.k=SRC.zl.userData.k='red';
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},vCr);
 // teclas de la balanza: encendido, unidades, piezas y tara

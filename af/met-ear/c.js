@@ -156,8 +156,9 @@ document.querySelectorAll('[data-ve]').forEach(a=>a.addEventListener('click',e=>
 {const q=new URLSearchParams(location.search).get('lab'),b=document.querySelector('header a.back'),L={agua:0};if(b&&q&&L.hasOwnProperty(q))document.body.dataset.lab=q}
 if(!HQ){const m=document.createElement('p');m.className='sinGL';m.textContent='Este navegador no puede dibujar el globo: hace falta WebGL 2.';box.appendChild(m)}
 sesIni(sesLoad);applyState();size();
-if(HQ){pideDatos(['superficie']);fetch(DIR+'costas.bin').then(r=>r.arrayBuffer()).then(b=>{TIE.costas(new Int16Array(b));invalidate()}).catch(()=>{});
- const ya=()=>{ESP=false;invalidate();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('ya')))};(function arranca(n){const ya_=S.capa==='sat'?FOTO.suelo===2&&hay('w',HT):campoCapa()&&FOTO.suelo===2;if((ya_||n>200)&&TIE.listos())ya();else{if(S.capa==='sat')pideNubes();setTimeout(()=>arranca(n+1),50)}})(0)}
+// los datos y las costas no hacen falta para la imagen de satélite: se piden en cuanto se ve el globo
+if(HQ){let R0=false;const resto=()=>{if(R0)return;R0=true;pideDatos(['superficie']);fetch(DIR+'costas.bin').then(r=>r.arrayBuffer()).then(b=>{TIE.costas(new Int16Array(b));invalidate()}).catch(()=>{R0=false})};if(S.capa!=='sat')resto();
+ const ya=()=>{setTimeout(resto,200);ESP=false;invalidate();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('ya')))};(function arranca(n){const ya_=S.capa==='sat'?FOTO.suelo===2&&hay('w',HT):campoCapa()&&FOTO.suelo===2;if((ya_||n>200)&&TIE.listos())ya();else{if(S.capa==='sat')pideNubes();setTimeout(()=>arranca(n+1),50)}})(0)}
 window.__env=1;window.__app={S:()=>S,LABF:()=>LAB,V,CM,TIE,VI,SO,DAT,LISTO,CAPAS,NIV,vale,viento,suelo,setCapa,setNiv,setHora,setPunto,setAug,captura,camara,aPant,aTierra,lola,dirG,inv:invalidate,medida,LEC,camState:()=>({...V}),reini:reinicio,ve,pasaDia,pasaHora,FOTO,REC,VE,HT:()=>HT,PL:()=>PL,FU:()=>FU,usa:()=>usa,quieta,hay,cuadro,OYE:()=>OYE,NF:()=>NF,paso:dt=>vientoPaso(dt),
  // vista para las capturas de la tarjeta: longitud, latitud, distancia, inclinación, hacia dónde queda el norte
  view:(lon,lat,d,inc=0,az=0)=>{fly=null;Object.assign(V,{lon,lat,d,inc,az});touched=true;invalidate()},BAKE:{done:1,busy:false,want:false,per:1},uL:{},R3:{getContext:()=>GL}};
