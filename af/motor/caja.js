@@ -20,7 +20,7 @@ function cajaAZ(B,W,H,D,o={}){const c=o.mt||ME.azm,zf=.0024,bw=W-2*CJ.m,yt=H-.00
  // asa: dos brazos con su bisagra y la barra; delante, el hueco para los dedos. Paredes del hueco
  B.add(rbox(2*A+.0040,.0012,Yb-Ya+.0040,.0003,.020,1),c,MX(0,-.0118,-(Ya+Yb)/2)).add(rbox(2*A1,.0114,.0010,.0001,.020,1),c,MX(0,-.0058,-Yd+.0005)).add(rbox(2*A,.0114,.0010,.0001,.020,1),c,MX(0,-.0058,-Yb-.0005));
  for(const q of[-1,1]){const x=q*(A+A1)/2;B.add(rbox(.0010,.0114,Yb-Ya,.0001,.020,1),c,MX(q*(A+.0005),-.0058,-(Ya+Yb)/2)).add(rbox(.0010,.0114,Yd-Ya,.0001,.020,1),c,MX(q*(A1-.0005),-.0058,-(Ya+Yd)/2)).add(rbox(A-A1,.0114,.0010,.0001,.020,1),c,MX(x,-.0058,-Ya+.0005));
-  B.add(rbox(A-A1-.0016,.0070,Yb-Ya-.0086,.0009,.020,1),c,MX(x,-.0037,-(Yb+Ya+.0072)/2)).add(cyl(.0016,-.0091,.0091,.0002,12),M.nik,MX(x,-.0042,-Ya-.0040,0,0,Math.PI/2))}
+  B.add(rbox(A-A1-.0016,.0070,Yb-Ya-.0025,.0009,.020,1),c,MX(x,-.0037,-(Yb+Ya+.0011)/2)).add(cyl(.0016,-.0091,.0091,.0002,12),M.nik,MX(x,-.0042,-Ya-.0040,0,0,Math.PI/2))}
  B.add(rbox(2*A1+.0020,.0066,.0150,.0012,.020,1),c,MX(0,-.0036,-Yb+.0083));B.pop();
  // costados crema
  const y0=H*CJ.y0,y1=H*CJ.y1,z0=.0250,z1=D+.0012,q=.0140,zx=.0560,p=(y1-y0)/8,S=placaCos(z0,z1,y0,y1,q),R=estrias(z1-zx,8,p,p-.0030,.0022,5);

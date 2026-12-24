@@ -45,7 +45,7 @@ function reinicio(){S=initState();applyState();D.qt=.1;mcSync()}
 function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.6&&x.w<.8))return;LAB={mu:+x.mu,p:+x.p,w:+x.w};const e=(k,a,b,d)=>Math.round(f(k,a,b,d));S={x:f('x',XV1,XV2,-.282),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:e('a',0,100,70),dg:e('dg',-1,4,0),du:e('du',0,4,0),on:e('on',0,1,1),wv:e('wv',0,3,0),rx:f('rx',-60,60),W:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.13,.27],T:[.16,.36],P:[.12,.24]};
+const VW={S:[.13,.27],T:[-.80,.46],P:[.12,.24]};
 function layout(){}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás
 const cerG=()=>Math.cos(az)<-.15?[V3(GX-.012,.045,GZ-.06),.30,Math.PI+.12,.20]:[V3(GX,.046,GZ+.05),.30,0,.12];
@@ -55,11 +55,7 @@ for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(){REP.i=i;REP.on=true;REP.t=S.on?.45:
 DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.024,.024])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));return p}; // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones
 const HLG={amp:[KNB],vib:[VBO],dsp:[],sw:[GN.sb]};
 
-/* ================= la cuerda de cerca y el generador ================= */
-const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('Un trozo de la cuerda, cerca de la polea, visto de frente'),PIN=mkPin('pinL','','La frecuencia del generador y un trozo de la cuerda, de cerca',{cls:'lect fix',draw(br){drawOrtho(rectIn(RZ1,br),V3(XP-.127,YC,0),FZ,UPY,.112,{near:.0160,far:.0160})}});
-PIN.el.append(fig('Cuerda',RZ1),fig('Generador',GN.Dc.dom()));
-
+const UPY=V3(0,1,0),FZ=V3(0,0,-1);
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
 // La cuerda en cada instante, muy frenada. Su amplitud va cambiando poco a poco, como en el modo normal. Cuando se abre bastante, cada punto recorre una elipse estrecha: el movimiento hacia los lados va un cuarto de vuelta por detrás
 function lenta(){const L=XP-D.x,g=MT>1e-7?D.mx/MT:0,yv=S.on?vast(MO,D.ph):0,q=MO.length?MO.reduce((a,b)=>b.g>a.g?b:a):null;forma(MO,D.ph,D.Y);for(let i=0;i<=N0;i++)D.Y[i]*=g;

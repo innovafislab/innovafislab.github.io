@@ -60,7 +60,7 @@ MQ.tof=mat('#c6c8c9',.27,.90,Object.assign({cloud:.22,scr:.30,dust:.05,id:'mqf',
 const PF={x:85,y0:-95,y1:12,g:34,yb:-59,d:12.5};
 // lo que marca: segundos con tres decimales; s: el texto
 const ledDisp=(n=4)=>new Disp(560,212,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a0705');g.addColorStop(1,'#1c0403');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.55,W=seg7W(s)*k,X=w-W-30,Y=(h-52*k)/2;x.shadowColor='rgba(255,50,20,.55)';x.shadowBlur=0;seg7Text(x,X,Y,s.replace(/[0-9]/g,'8').replace(/\./g,'.'),k,'rgba(255,70,40,.10)','rgba(0,0,0,0)');x.shadowBlur=16;seg7Text(x,X,Y,s,k,'#ff4422','rgba(0,0,0,0)');x.shadowBlur=0;x.globalAlpha=.55;seg7Text(x,X,Y,s,k,'#ff8a5c','rgba(0,0,0,0)');x.globalAlpha=1});
-// D: pantalla (ledDisp); modo: 0 cuenta, 1 un impulso, 2 dos impulsos. per: el modelo de cuatro posiciones; la última (modo 3) mide la oscilación completa de un péndulo, del primer corte del haz al tercero. bot: cuerpo aparte para el pulsador, si se mueve
+// D: pantalla (ledDisp); modo: 0 cuenta, 1 un impulso, 2 dos impulsos. per: el modelo de cuatro posiciones; la última (modo 3) mide la oscilación completa de un péndulo, del primer corte del haz al tercero. bot, sel: cuerpos aparte para el pulsador y para la tecla del conmutador, si se mueven
 function puertaF(B,D,o={}){const X=PF.x,g=PF.g,G=placaR(redon([[-X,PF.y0,3],[X,PF.y0,3],[X,PF.y1,3],[g,PF.y1,2],[g,PF.yb,2.6],[-g,PF.yb,2.6],[-g,PF.y1,2],[-X,PF.y1,3]]),.0250,.0011,[],3,.013).translate(0,0,-.0125);B.add(G,MQ.neg);
  // la caja son dos mitades: la junta se ve en todo el contorno
  for(const [a,b,c,d] of[[-X,PF.y0+3,-X,PF.y1-3],[X,PF.y0+3,X,PF.y1-3]])B.add(rbox(.0002,mm(d-b),.0004,.00005,.03,1),M.blk2,Mm(a,(b+d)/2,-4.6));B.add(rbox(mm(2*X-6),.0002,.0004,.00005,.03,1),M.blk2,Mm(0,PF.y0,-4.6));for(const s of[-1,1])B.add(rbox(mm(X-g-6),.0002,.0004,.00005,.03,1),M.blk2,Mm(s*(X+g)/2,PF.y1,-4.6));
@@ -72,7 +72,7 @@ function puertaF(B,D,o={}){const X=PF.x,g=PF.g,G=placaR(redon([[-X,PF.y0,3],[X,P
  // pulsador de puesta a cero
  B.add(ring(.0052,.0066,-.0002,.0006,.0002,34),M.blk2,mul(F(-41.4,-71.5),AZ));(o.bot||B).add(lathe([[0,0],[.0051,0],[.0051,.0042],[0,.0048]],.0009,34),MQ.bot,mul(F(-41.4,-71.5),AZ));
  // conmutador deslizante
- const cx=36,cy=-70.5,md=o.modo??1,np=o.per?4:3,xq=i=>cx+(i-(np-1)/2)*4.6;B.add(rbox(o.per?.0214:.0168,.0056,.0008,.0003,.01),M.blk2,F(cx,cy,.0)).add(rbox(.0062,.0046,.0034,.0008,.01),M.pla,F(xq(md),cy,1.5));for(let i=-1;i<2;i++)B.add(rbox(.0005,.0040,.0004,.0001,.01,1),M.blk2,F(xq(md)+i*1.5,cy,3.25));
+ const cx=36,cy=-70.5,md=o.modo??1,np=o.per?4:3,xq=i=>cx+(i-(np-1)/2)*4.6;B.add(rbox(o.per?.0214:.0168,.0056,.0008,.0003,.01),M.blk2,F(cx,cy,.0));{const Q=o.sel||B;Q.add(rbox(.0062,.0046,.0034,.0008,.01),M.pla,F(xq(md),cy,1.5));for(let i=-1;i<2;i++)Q.add(rbox(.0005,.0040,.0004,.0001,.01,1),M.blk2,F(xq(md)+i*1.5,cy,3.25))}
  // tornillos ranurados y taladros roscados
  for(const [x,y,a] of[[-59.6,-4,.5],[-58,-86,2.3],[63,-4.5,1.2],[64,-86,-.6]])tornM(B,mul(F(x,y,-.3),AZ),.0033,'ran',M.nik,a);
  for(const [x,y] of[[3,-85.6],[75,-85.4]])B.add(ring(.0020,.0029,-.0002,.0002,.0001,24),MQ.neg,mul(F(x,y),AZ)).add(cyl(.0021,-.0004,.0001,.00005,20),M.blk2,mul(F(x,y),AZ));

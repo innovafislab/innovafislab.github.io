@@ -174,7 +174,7 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
 // VQ: versión de la mesa con la que todo se quedó quieto; mientras no cambie, girar o acercar la vista no pone nada en marcha
 let LT=0,RUN=false,VIV=false,TV=0,VQ=-1,ESPERA_=true; // ESPERA_: aún no se puede dibujar (pre.js)
 function loop(now){frame=0;if(document.hidden||ESPERA_)return;
- const v0=VRS,cb=dirty,sep=now-LT,dt=RUN||VIV?cl(sep/1000,0,1):0,ps=window.__frz||AFI.w&&!dirty||!RUN&&!VIV&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now)),an=!!ps&&ps!=='v';AFI.w=false;VIV=ps==='v';if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f||VIV&&(cb||!AFI.vok)&&now-TV>=30)dirty=true}if(dirty)TV=now;
+ const v0=VRS,cb=dirty,sep=now-LT,dt=RUN||VIV?cl(sep/1000,1e-4,1):0,ps=window.__frz||AFI.w&&!dirty||!RUN&&!VIV&&VRS===VQ?false:(RELOJ+=dt,paso(dt,now)),an=!!ps&&ps!=='v';AFI.w=false;VIV=ps==='v';if(an){dirty=true;VRS++}else{VQ=v0;if(INS.f||VIV&&(cb||!AFI.vok)&&now-TV>=30)dirty=true}if(dirty)TV=now;
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl){dirty=true;VRS++}const lit=BAKE.step(now);if(lit){dirty=true;VRS++;if(sep<400&&!BAKE.nuevo)BAKE.per=sep>38?Math.max(3,BAKE.per*.75):sep<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now;RUN=an;
  if(dirty&&!BAKE.nuevo){dirty=false;if(window.__draw!==false){camSet();CAM.updateMatrixWorld();R3.setClearColor(WIN?PAG:SC.background,1);if(WIN)R3.clear();else AFI.vista();insDraw()}AFI.ok=false;AFI.k=-1}

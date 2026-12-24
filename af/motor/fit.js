@@ -27,8 +27,8 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  const need=(u,w)=>{let d=Math.max(0,R-u*kx,L+u*kx,T-w*kt,D+w*kb);for(const f of F){const x=u*f.x,y=w*f.y;for(const p of f.P){const s=p[0]-x,t=p[1]-y,v=s<t?s:t;if(v>d)d=v}}return d};
  let bu=(a0+a1)/2,bw=(b0+b1)/2,bd=need(bu,bw),su=(a1-a0)/2,sw=(b1-b0)/2;
  for(let pass=0;pass<4;pass++){const cu=bu,cw=bw,N=pass?5:30;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,d=need(u,w);if(d<bd-1e-6){bd=d;bu=u;bw=w}}su*=pass?.35:.08;sw*=pass?.35:.08}
- // con esa distancia, el montaje se centra en el hueco que queda libre
+ // con esa distancia, el montaje se centra en el hueco que queda libre (con SCN.cen, en todo él, aunque sea mucho más alto que el montaje)
  const dT=bd*1.002,mid=(f,c,s)=>{const st=s/60;let lo=c,hi=c;while(lo-st>c-s&&f(lo-st)<=dT)lo-=st;while(hi+st<c+s&&f(hi+st)<=dT)hi+=st;return (lo+hi)/2};
- bw=mid(w=>need(bu,w),bw,(b1-b0)/2);bu=mid(u=>need(u,bw),bu,(a1-a0)/2);let d=Math.min(dT,need(bu,bw));
+ bw=mid(w=>need(bu,w),bw,SCN.cen?Math.max((b1-b0)/2,bd*K):(b1-b0)/2);bu=mid(u=>need(u,bw),bu,(a1-a0)/2);let d=Math.min(dT,need(bu,bw));
  const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?((SCN.ty??.10)-c.y)/se:0;const m=d;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null; // m: lo lejos que queda la cámara del montaje; dist, del punto alrededor del que se mueve la vista
  if(DESK.ready)DESK.memo.set(key,{dist:d,m,alto:(b1-b0)/(a1-a0),tg:c.clone()});return {az:v.az,el:v.el,dist:d,m,alto:(b1-b0)/(a1-a0),tg:c}}

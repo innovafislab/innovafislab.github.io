@@ -119,8 +119,9 @@ for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;MPU.add(cyl(.0012,-.0643,-.0638,.000
 const RHZ=.0985,BDX=-.9440,BDZ=-.3300,BA=Math.atan2(BDZ,-BDX),HP=[BDX*RHZ,BDZ*RHZ],BX=BDX*(RHZ+.077),BZ=BDZ*(RHZ+.077),HB=[FLY-.034,FLY+.034];
 // ¿Está la banderita en medio del haz cuando la celda ha girado phi? Se pasa el haz al sistema de la celda y se mira si cae dentro de la tira
 const corta=phi=>{const c=Math.cos(phi),n=Math.sin(phi),x=HP[0]*c-HP[1]*n,z=HP[0]*n+HP[1]*c;return x>FX1&&x<FX0&&Math.abs(z)<FW2};
-const CNT=ledDisp(),BAR=new Body(SC),PFM=mul(MX(HP[0],FLY,HP[1],0,BA),MX(0,0,0,0,0,-Math.PI/2)),BCL={};{tonelG(BAR,BX,BZ,2.55);varilla(BAR,BX,BZ,.0420,FLY-.0838);
- BAR.push(PFM);puertaF(BAR,CNT,{k:'bar',modo:0,per:true});for(const [k,h,c,a] of[['p',PFS.mas,'r',-82],['n',PFS.men,'b',-112]])BCL[k]=sale(PFM,clav(BAR,mul(pfSock(h),MX(0,0,.0016)),c,a));BAR.pop()}BAR.done();
+const CNT=ledDisp(),BAR=new Body(SC),PFM=mul(MX(HP[0],FLY,HP[1],0,BA),MX(0,0,0,0,0,-Math.PI/2)),BCL={},BRG=new THREE.Group(),BRB=new THREE.Group(),BRS=new THREE.Group();SC.add(BRG);BRG.applyMatrix4(PFM);BRG.add(BRB,BRS);const PFB=new Body(BRB),PFK=new Body(BRS); // PFB, PFK: el pulsador de «Retorno a cero» y la tecla del conmutador, que se mueven
+{tonelG(BAR,BX,BZ,2.55);varilla(BAR,BX,BZ,.0420,FLY-.0838);
+ BAR.push(PFM);puertaF(BAR,CNT,{k:'bar',modo:0,per:true,bot:PFB,sel:PFK});for(const [k,h,c,a] of[['p',PFS.mas,'r',-82],['n',PFS.men,'b',-112]])BCL[k]=sale(PFM,clav(BAR,mul(pfSock(h),MX(0,0,.0016)),c,a));BAR.pop()}BAR.done();PFB.done();PFK.done();
 
 /* ================= fuente de alimentación, cables y cronómetro ================= */
 const PSX=.262,PSZ=-.300,PSR=-.20,FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}});FU.sit(PSX,PSZ,PSR);
@@ -138,4 +139,4 @@ const CAB=new Body(SC);{const T=V3(0,0,1).transformDirection(MOM),ap=(e,l)=>{con
 CAB.done();
 const CHM=MX(-.052,0,-.158,0,.24),STW=cronoM(CHM,[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(ROT,MPR,FU.V.g);
+movil(ROT,MPR,FU.V.g,FU.A.g,FU.SW.g,FU.bot[0].g,BRB,BRS);

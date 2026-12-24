@@ -1,4 +1,4 @@
-require('./base.js')({p:'_rot.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;
+require('./base.js')({p:'_rot.html'},async({p,ev,S,P,w,drag,ok,rueda,toca,mira,donde})=>{let s;
  const kn=()=>ev(()=>{const g=__app.KEYS&&null;const o=__app.HL&&0;const v=__app.KN().getWorldPosition(new THREE.Vector3());const q=a=>{const u=new THREE.Vector3(.008*Math.sin(a),.008*Math.cos(a),.010);return __app.scrP(__app.KN().localToWorld(u))};return {c:__app.scrP(v),a:[q(0),q(Math.PI/2),q(-Math.PI/2)]}});
  await ev(()=>{const v=__app.KN().getWorldPosition(new THREE.Vector3());__app.view(-.2,.25,.35,v.x,v.y,v.z)});await w(300);let k=await kn();s=await S();const v0=s.v;
  await rueda('el mando V',k.a[0],'v');s=await S();
@@ -10,6 +10,11 @@ require('./base.js')({p:'_rot.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;
  await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await w(1200);await p.mouse.up();s=await S();ok('+ mantenido: sigue subiendo',s.v>7.08&&s.v<7.3,s.v);
  // cronómetro
  await p.click('.mmbtn.go');await w(1500);s=await S();ok('en marcha tras el primer paso',s.st===2&&s.t>.2,[s.st,s.t,s.n]);await w(1500);await p.click('.mmbtn.go');s=await S();await w(500);const s2=await S();ok('parado: tiempo y vueltas fijos',s.st===3&&s.t===s2.t&&s.n===s2.n,[s.t,s.n]);
+ // la fuente: tope de corriente, protección e interruptor
+ await mira('__app.FU.vista()');await ev(()=>__app.setV(8));{const q=await donde('ka');await ev(()=>__app.setI(.22));await w(2500);const l=await ev(()=>[__app.vef(),__app.D.w]);ok('tope de corriente: la tensión baja sola',Math.abs(l[0]-3.64)<.05&&l[1]>7&&l[1]<9.5,l);ok('el mando A se puede coger',!!q,q);await ev(()=>__app.setI(2))}
+ await toca('prt');await mira('__app.FU.detras()');await toca('sw');s=await S();ok('el interruptor la apaga',s.on===0,s.on);await w(4500);ok('y la celda se para',await ev(()=>__app.D.w)<.05,await ev(()=>__app.D.w));await p.click('.mmbtn.go');await w(300);s=await S();ok('«Encender la fuente»',s.on===1,s.on);await ev(()=>__app.setV(6));await w(3000);
+ // la barrera: conmutador y puesta a cero
+ {const T0=await ev(()=>2*Math.PI/__app.D.w),R=[];await mira('(()=>{const d=__app.KEYS.bar.dbl();d[1]=.30;return d})()');for(let i=1;i<4;i++){await toca('bco');await w(2600);R.push((await S()).pv)}ok('mide: el paso de la tira, una vuelta y dos',R[0]>.005&&R[0]<.09&&Math.abs(R[1]/T0-1)<.05&&Math.abs(R[2]/T0-2)<.08,[T0,R]);await toca('bre');s=await S();ok('retorno a cero',s.pv===-1||s.pv>0&&s.pv!==R[2],s.pv);await toca('bco');s=await S();ok('y vuelve a contar',s.pm===0,s.pm);await p.click('#vwBtn');await w(1300)}
  // ventana de medida
  await p.locator('.mmbtn',{hasText:'Medir c'}).click();await w(200);ok('se abre la ventana',await ev(()=>__app.FR.on&&__app.S().md==='c'));await p.locator('.mmbtn',{hasText:'Medir 2a'}).click();await w(200);ok('pasa a medir 2a',await ev(()=>__app.FR.on&&__app.S().md==='a'));
  const R=await ev(()=>{const r=document.querySelector('.frn .zi').getBoundingClientRect(),q=__app.V.px(0,166);const g=__app.V.geo();return {x:r.left+q[0],y:r.top+q[1],k:g.k}});await drag([R.x,R.y],[R.x+10*R.k,R.y]);s=await S();ok('regla arrastrada 10 mm',Math.abs(s.rx-10)<.6,s.rx);
