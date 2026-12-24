@@ -1279,5 +1279,26 @@
    2560
   ],
   "corner": "TR"
+ },
+ "fis-new": {
+  "file": "simulador-newton.html",
+  "h4": "Leyes de Newton",
+  "name": "fis-newton",
+  "lab": "fisica",
+  "view": [
+   -0.7,
+   0.37,
+   1.0,
+   -0.315,
+   0.095,
+   -0.1
+  ],
+  "js": "__app.setG(60);__app.applyState();__app.COT.visible=false;__app.CAL_T.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.27;i++)__app.paso(.004);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   44,
+   150,
+   2764
+  ]
  }
 }
