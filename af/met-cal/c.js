@@ -34,14 +34,14 @@ const CO1=corrientes(HZ,['V1','V2']),CO2=corrientes(HM,['R','B1','B2']);
 /* ================= el hielo, donde esté ================= */
 const e0=HIE.f.map((_,i)=>.36+.64*Math.pow((HIE.f[i]-.55)/.45,.8)),R3S=HIE.r.reduce((s,r)=>s+r*r*r,0),TAB=(()=>{const o=[];for(let k=0;k<=80;k++){const t=k/80;o.push(HIE.r.reduce((s,r,i)=>s+r*r*r*Math.max(0,1-t/e0[i]),0)/R3S)}return o})();
 const resto=q=>{if(q>=1)return 0;if(q<=0)return 1;let k=0;while(k<80&&TAB[k+1]>q)k++;return (k+(TAB[k]-q)/Math.max(1e-9,TAB[k]-TAB[k+1]))/80}; // avance de la fusión con el que queda la fracción q de hielo
-const H0=Math.max(...HIE.B.map((p,i)=>p.y+HIE.r[i]*.8))-KF,AV=Math.PI*KR*KR,YA={h:0,q:1};
+const H0=Math.max(...HIE.B.map((p,i)=>p.y+HIE.r[i]*.8))-KF,HA0=Math.max(...HIE.A.map((p,i)=>p.y+HIE.r[i]*.9)),AV=Math.PI*KR*KR,YA={h:0,q:1};
 const VIS={q:-1,k:''};function pinta(fz){const f=S.f,an=AN&&AN.k==='hielo'?AN:null;
- if(f===0&&!an){const m=GC.matrixWorld,k='0|'+GC.position.x.toFixed(4)+GC.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;GC.updateMatrixWorld(true);const P=HIE.A.map(p=>p.clone().applyMatrix4(m)),y0=GC.position.y,T=Math.cbrt(S.m/100);hieloG(i=>P[i],()=>T,(i,y)=>cl(.72+7*(y-y0-.004),.72,1),null,true);YA.h=0;return true}
+ if(f===0&&!an){const m=GC.matrixWorld,k='0|'+GC.position.x.toFixed(4)+GC.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;GC.updateMatrixWorld(true);const P=HIE.A.map(p=>p.clone().applyMatrix4(m)),y0=GC.position.y,T=Math.cbrt(S.m/100);hieloM(HA0*T,.01,0,0);hieloG(i=>P[i],()=>T,(i,y)=>cl(.80+5*(y-y0-.004),.80,1),()=>GC.quaternion,()=>1,()=>0);YA.h=0;return true}
  if(an){return true}
  const q=S.i/(S.m/1000),k='1|'+Math.round(q*260)+'|'+(AUGON?1:0)+GK.position.x.toFixed(4)+GK.position.z.toFixed(4);if(!fz&&VIS.k===k)return false;VIS.k=k;
  // agua: primero llena los huecos entre los trozos, que se apoyan en el fondo; cuando hay bastante, el hielo flota
  const hf=S.m*1e-6/AV+.0006,hw=Math.min((1-q)*S.m*1e-6/(.45*AV),hf),Hp=H0*q,fl=Math.max(0,hw-.92*Hp),t=resto(q),a=GK.position,T=Math.cbrt(S.m/100);YA.h=hw;YA.q=q;
- const lz=AUGON?1:.62;hieloG(i=>{const z=Math.cbrt(Math.max(0,1-t/e0[i]));if(!z)return null;const p=HIE.B[i],s=1+.10*(1-q),y=fl+Math.max(HIE.r[i]*.8*z,(p.y-KF)*q);return V3(a.x+p.x*Math.min(s,1.0),KF+y,a.z+p.z*Math.min(s,1.0))},i=>T*Math.cbrt(Math.max(0,1-t/e0[i])),(i,y)=>lz*cl(.74+6*(y-KF),.74,1),null,true);
+ hieloM(.01,Math.max(.004,fl+Hp),hw,0);hieloG(i=>{const z=Math.cbrt(Math.max(0,1-t/e0[i]));if(!z)return null;const p=HIE.B[i],s=1+.10*(1-q),y=fl+Math.max(HIE.r[i]*.8*z,(p.y-KF)*q);return V3(a.x+p.x*Math.min(s,1.0),KF+y,a.z+p.z*Math.min(s,1.0))},i=>T*Math.cbrt(Math.max(0,1-t/e0[i])),(i,y)=>cl(.80+5*(y-KF),.80,1),null,()=>1,()=>1,t);
  VK.W.u.uHl.value=VK.e+hw;VK.W.visible=hw>.0006;return true}
 /* ================= animaciones: echar el hielo, conectar y agitar ================= */
 // Lo que se mueve en ellas solo cuenta como móvil mientras lo hace: quieto, su sombra se calcula con todo el detalle, como la de lo demás. La animación espera a que la luz de lo fijo se rehaga sin esas piezas (dos décimas de segundo), y así ninguna deja atrás su sombra
@@ -59,8 +59,10 @@ function animaHielo(o,dt){o.t+=dt;const t=o.t,up=sst(0,.55,t)*(1-sst(3.05,3.55,t
  balanza(t<.16?MVA+S.m:t<3.32?0:MVA);
  const M=GC.matrixWorld,Ri=GC.quaternion.clone().invert(),dl=o.d.clone().negate().applyQuaternion(Ri),T=Math.cbrt(S.m/100),a=GK.position,lipL=dl.clone().multiplyScalar(CRI*1.02).add(V3(0,CHV-.0005,0)),sd=V3(-dl.z,0,dl.x),P=[],G=[];
  for(let i=0;i<NH;i++){const e=o.L[i],B=HIE.B[i];if(t<e.t0){const s=sst(e.t0-.42,e.t0,t),q=HIE.A[i].clone().lerp(lipL.clone().addScaledVector(sd,e.w),s*s);P.push(q.applyMatrix4(M));G.push(GC.quaternion)}
-  else{if(!e.p){e.p=lipL.clone().addScaledVector(sd,e.w).applyMatrix4(M);e.q=GC.quaternion.clone();e.f=Math.sqrt(2*Math.max(.02,e.p.y-B.y)/GRV)}const s=Math.min(1,(t-e.t0)/e.f),b=V3(a.x+B.x,B.y,a.z+B.z);P.push(V3(e.p.x+(b.x-e.p.x)*s,e.p.y+(b.y-e.p.y)*s*s,e.p.z+(b.z-e.p.z)*s));G.push(e.q.clone().slerp(QI.identity(),s).multiply(new THREE.Quaternion().slerp(e.s,Math.sin(Math.PI*s))));if(s>=1&&!e.c){e.c=true;o.cae=(o.cae||0)+1}}}
- hieloG(i=>P[i],()=>T,(i,y)=>t<o.L[i].t0+.2?1:cl(.74+6*(y-KF),.74,1)*(1-.38*sst(2.9,3.5,t)),i=>G[i],true);
+  else{if(!e.p){e.p=lipL.clone().addScaledVector(sd,e.w).applyMatrix4(M);e.q=GC.quaternion.clone();e.f=Math.sqrt(2*Math.max(.02,e.p.y-B.y)/GRV)}const s=Math.min(1,(t-e.t0)/e.f);e.s1=s;const b=V3(a.x+B.x,B.y,a.z+B.z);P.push(V3(e.p.x+(b.x-e.p.x)*s,e.p.y+(b.y-e.p.y)*s*s,e.p.z+(b.z-e.p.z)*s));G.push(e.q.clone().slerp(QI.identity(),s).multiply(new THREE.Quaternion().slerp(e.s,Math.sin(Math.PI*s))));if(s>=1&&!e.c){e.c=true;o.cae=(o.cae||0)+1}}}
+ // los trozos que siguen en el vaso, los que van por el aire y los que ya han caído
+ const cA=V3();let nA=0,hA=-9,hB=.004;for(let i=0;i<NH;i++){if(t<o.L[i].t0){cA.add(P[i]);nA++;hA=Math.max(hA,P[i].y)}else if(o.L[i].c)hB=Math.max(hB,P[i].y+HIE.r[i]*.8-KF)}if(nA)cA.multiplyScalar(1/nA);else cA.copy(GC.position);cA.y-=.030;hieloM(Math.max(.02,hA-cA.y+.006),hB,0,cl(up*1.4,0,1),cA);
+ hieloG(i=>P[i],()=>T,(i,y)=>t<o.L[i].t0+.2?1:cl(.80+5*(y-KF),.80,1),i=>G[i],i=>t<o.L[i].t0?(th<.02?1:.75):o.L[i].c?1:0,i=>o.L[i].s1||0);
  if(t>=TPA.dur){GC.position.copy(o.p0);GC.rotation.set(0,o.r0,0);tapa(0,0);AN=null;S.f=1;S.Tc=LAB.Ta;S.Th=LAB.Ta;S.Tw=0;S.g=0;S.d=0;VIS.k='';balanza(MVA);mide();sueltas(false);sig()}return true}
 // la tapa sube y se aparta hacia atrás, con todo lo que lleva y con sus cables
 let TK='';function tapa(u,b){const k=u.toFixed(4)+b.toFixed(4);if(k===TK)return;TK=k;GL.position.set(-.088*b,.128*u,-.050*b);GL.updateMatrixWorld(true);cable('B1');cable('B2')}
@@ -151,4 +153,4 @@ const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><p
 mcActs([{go:true,h:()=>IGO[S.f]+'<span>'+['Echar el hielo','Conectar','Nuevo hielo'][S.f]+'</span>',on:()=>[echar,conectar,empezar][S.f](),off:()=>!!AN},{h:()=>'<span>Agitar</span>',on:agita,off:()=>!!AN||S.f===0}]);
 mcActs([{h:()=>IPO+'<span>Fuente</span>',on:()=>setOn(!S.on),act:()=>!!S.on},...[['V',PV],['I',PA]].map(([t,o])=>({h:()=>{const p=o.p();return '<span><i>'+t+'</i>&ensp;<small>'+p.sy+' '+p.lab+'</small></span>'},on(){if(WIN)WIN.hide();zoomTo(o.k,...o.vista())}}))]).classList.add('apa');
 S=initState();
-const API={reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HIM,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
+const API={reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};

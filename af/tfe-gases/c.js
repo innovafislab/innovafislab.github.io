@@ -40,7 +40,7 @@ function teclas(dt){let m=false;for(let i=0;i<3;i++){D.bq[i]=Math.max(0,D.bq[i]-
  if(D.pq>0){D.pq=Math.max(0,D.pq-dt*2.6);D.po=1-D.pq;if(!D.pq)D.po=0;m=true}
  for(const [k,q,v] of[['k',S.ll,2.6],['b',D.on,16],['kv',S.v,34],['ka',S.a,12],['ks',S.se,14]])if(hacia(D,k,q,v,dt))m=true;if(VOL.paso(S.vv,dt))m=true;if(AMP.paso(S.va,dt))m=true;return m}
 let uM=0,uT=0; // cómo estaba el aceite la última vez que se dibujó, y cuándo se dio el último paso
-function paso(dt){if(dt<=0)return true;if(D.on&&dt>.25)dt=.25;avanza(dt);cronometra(dt);const t=teclas(dt),g=GOL.paso(dt);pieza();uM=D.m;uT=performance.now();const p=pantallas(dt);suena(dt);const a=aireStep(dt);
+function paso(dt){if(dt<=0)return true;if(D.on&&dt>.25)dt=.25;avanza(dt);cronometra(dt);const t=teclas(dt),g=GOL.paso(dt);pieza();uM=D.m;uT=performance.now();const p=pantallas(dt);const a=aireStep(dt);
  return !!(t||g||p||a||GOL.t<2.2||D.on||S.cro||D.ev.length||D.I>2e-4||D.q>1e-3||Math.abs(D.mv)>1.2e-3||D.th>.03)}
 // con todo quieto, el aire sigue enfriándose muy despacio: se cuenta sin dibujar, y solo se vuelve a dibujar cuando el aceite se ha movido una décima de milímetro o cambia una cifra
 setInterval(()=>{const n=performance.now(),q=(n-uT)/1000;if(RUN||document.hidden||window.__frz||WIN||q<.25)return;uT=n;avanza(Math.min(q,1));if(pantallas(Math.min(q,1))||S.hora||Math.abs(D.m-uM)*HPA>1.2e-4){uM=D.m;pieza();VRS++;invalidate()}},300);
@@ -49,7 +49,7 @@ const sig=()=>{mcSync();invalidate()};
 const enG=(g,x,y,z)=>V3(x,y,z).applyMatrix4(g.matrixWorld),PPU=()=>enG(GP,PK.p[0],PK.H,PK.p[1]),PLL=()=>enG(GB,0,YK,0),PFU=()=>enG(GF,FUN.kx[0],FUN.y0+FUN.ky,.012),PCR=()=>enG(GR,.02,.030,0),PES=()=>enG(GE,0,.02,0),PBO=()=>enG(GB,0,.2,0);
 function teclaC(i,v=.9){D.bq[i]=.13;SON.toca('pulsa',{v:.20*v,k:1.55,p:PCR()});SON.toca('suelta',{v:.12*v,k:1.6,t:.11,p:PCR()})}
 function calienta(on){on=on?1:0;if(on===D.on)return;D.on=on;D.ev=on?[[D.ck+mano(),1]]:[...D.ev,[Math.max(D.ck+mano(),D.ev.length?D.ev[D.ev.length-1][0]+.01:0),0]];D.tt=Math.min(D.tt,.05);SON.toca(on?'pulsa':'suelta',{v:on?.50:.40,p:PPU()});sig()}
-function llave(a){S.ll=a===undefined?1-S.ll:a?1:0;SON.grifo(PLL());if(S.ll&&Math.abs(D.dp)>8)SON.aire(PLL(),Math.abs(D.dp)/100);sig()}
+function llave(a){S.ll=a===undefined?1-S.ll:a?1:0;SON.grifo(PLL());sig()}
 let tuV=7.5;const roceM=p=>SON.roce({f:[['bandpass',1400,2.2]],v:.012,a:.005,d:.022,p});
 function setV(v){v=Math.round(cl(v,0,VMX)*10)/10;if(v===S.v)return;S.v=v;if(Math.abs(v-tuV)>=.25){tuV=v;roceM(PFU())}sig()}
 function setA(a){a=Math.round(cl(a,0,AMX)*20)/20;if(a===S.a)return;S.a=a;roceM(PFU());sig()}
@@ -101,10 +101,6 @@ function augSync(on){if(on)AIR.o.visible=AIR.h.visible=true;invalidate()}
 {const t0=SON.tecla.bind(SON);SON.tecla=(p,v=1)=>{SON.toca('tecla',{v:.34*v,p,k:.96+.08*Math.random()})||t0(p,v)}}
 // el macho esmerilado al girar en su vaso y, al final, el tope: la botella lo repite un poco
 SON.grifo=p=>{if(!SON.toca('esmeril',{v:.42,p}))return;SON.toca('vidrio',{v:.10,k:1.5,t:.37,p,dur:.22,s:.12});SON.toca('vidrio',{v:.035,k:.62,t:.385,p})};
-SON.aire=(p,v)=>SON.roce({r:'b',f:[['bandpass',2600,.6],['highpass',700]],v:Math.min(.20,.11*v),a:.02,d:.36,p,t:.20});
-// el transformador de la fuente, que zumba algo más cuando da corriente
-SON.capa('zum',{osc:[[100,1],[200,.55],[300,.40],[400,.16],[600,.08]],g:.0105,p:()=>enG(GF,0,.07,-.12)});
-let sT=9;function suena(dt){sT+=dt;if(sT<.09)return;sT=0;SON.pon('zum',.75+.5*Math.min(1,D.I*S.v/2)*D.on)}
 
 /* ================= piezas que se manejan ================= */
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}

@@ -1,5 +1,5 @@
 /* ================= los sonidos del experimento (prácticas de Termodinámica) ================= */
-// Los golpes, las teclas, los roces y las llaves son grabaciones, las de cada práctica (grab.js, que hace af/t/tfe_graba.py): SON.toca. El gas y los roces de fondo son ruido filtrado. El navegador solo deja sonar después del primer toque del usuario.
+// Los golpes, las teclas, los roces y las llaves son grabaciones, las de cada práctica (grab.js, que hace af/t/tfe_graba.py): SON.toca. El gas y los roces de fondo son ruido filtrado. Solo suena lo que en el laboratorio se oye, y tan bajo como allí: una fuente, un medidor o un osciloscopio encendidos no hacen ruido. El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g}): un sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe, SON.roce, SON.boton…: sonidos sueltos. p: punto de la escena del que sale (para el estéreo)
 const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localStorage.getItem(K)!=='0'}catch(e){}const N={},C={},Q={},G={},CUR=Float32Array.from({length:17},(_,i)=>Math.sin(i/16*Math.PI/2)),v3=V3(),
  // ruidos: b, blanco; r, rosa; m, marrón (grave)
@@ -8,13 +8,13 @@ const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localSto
  pan=p=>{if(!p||!c.createStereoPanner)return 0;v3.copy(p).project(CAM);return v3.z>1?0:cl(v3.x*.65,-.7,.7)},
  sal=(p,v)=>{const g=c.createGain();g.gain.value=v;if(c.createStereoPanner){const s=c.createStereoPanner();s.pan.value=pan(p);g.connect(s);s.connect(M)}else g.connect(M);return g},
  filt=(f,d)=>{let a=d;const L=[];for(const [t,q,Qf,G] of[...f].reverse()){const b=c.createBiquadFilter();b.type=t;b.frequency.value=q;b.Q.value=Qf??.7;if(G!==undefined)b.gain.value=G;b.connect(a);a=b;L.unshift(b)}return [a,L]},
- abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.9;const q=c.createDynamicsCompressor();q.threshold.value=-16;q.ratio.value=5;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
+ abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.6;const q=c.createDynamicsCompressor();q.threshold.value=-16;q.ratio.value=5;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
  vale=()=>on&&c&&c.state==='running';
  const O={get on(){return on},get mudo(){return !on},get c(){return c},abre,vale,tic(){}, // mudo y tic: lo que espera el motor común
   alAbrir(f){A.push(f);if(c)f()},
   capa(id,o){Q[id]=o},
   // nivel v (0 a 1 o más) y multiplicador del tono k; t: lo que tarda en llegar
-  pon(id,v,k=1,t=.08){if(typeof id==='boolean'){if(id===on)O.pasa();return}if(!vale())return;let q=C[id];const o=Q[id];if(!q){if(v<=1e-4)return;const g=c.createGain();g.gain.value=0;const s=c.createStereoPanner?c.createStereoPanner():null;if(s){g.connect(s);s.connect(M)}else g.connect(M);if(o.osc){for(const [f,a] of o.osc){const x=c.createOscillator(),y=c.createGain();x.frequency.value=f;x.type=o.onda||'sine';y.gain.value=a;x.connect(y);y.connect(g);x.start()}q=C[id]={g,s,L:[]}}else{const [e,L]=filt(o.f,g),b=c.createBufferSource();b.buffer=ruido(o.r||'b');b.loop=true;b.connect(e);b.start(0,Math.random()*2);q=C[id]={g,s,L}}}
+  pon(id,v,k=1,t=.08){if(typeof id==='boolean'){if(id===on)O.pasa();return}if(!vale())return;let q=C[id];const o=Q[id];if(!q){if(v<=1e-4)return;const g=c.createGain();g.gain.value=0;const s=c.createStereoPanner?c.createStereoPanner():null;if(s){g.connect(s);s.connect(M)}else g.connect(M);const [e,L]=filt(o.f,g),b=c.createBufferSource();b.buffer=ruido(o.r||'b');b.loop=true;b.connect(e);b.start(0,Math.random()*2);q=C[id]={g,s,L}}
    const T=c.currentTime,w=o.t?1+o.t*(Math.random()-.5):1;q.g.gain.setTargetAtTime(Math.max(0,v)*o.g*w,T,t);if(q.L.length&&k!==q.k){q.k=k;q.L.forEach((b,i)=>b.frequency.setTargetAtTime(Math.min(o.f[i][1]*k,c.sampleRate*.45),T,t))}if(q.s&&o.p)q.s.pan.setTargetAtTime(pan(typeof o.p==='function'?o.p():o.p),T,.1)},
   // un sonido que se compone aquí y se repite, como el de un motor: bucle(id, {hace(frecuencia de muestreo) → muestras, g, p}); marcha(id, nivel, velocidad)
   bucle(id,o){Q[id]=o},

@@ -27,7 +27,7 @@ const ang=u=>-(-135+270*u)*DEG,hacia=(o,k,q,v,dt)=>{const d=q-o[k];if(Math.abs(d
 function mandos(dt){let m=false;for(const [k,q,v] of[['kv',S.vc,34],['kf',S.vf,1.8],['ki',S.il,8],['po',S.on,9]])if(hacia(D,k,q,v,dt))m=true;for(let i=0;i<3;i++){D.bq[i]=Math.max(0,D.bq[i]-dt);if(hacia(D.bt,i,D.bq[i]>0?1:0,22,dt)||D.bq[i]>0)m=true}if(POL.paso(S.vt,dt))m=true;return m}
 function wSync(){const z=GOL.y(23,9,.012);MV.gira(0,ang(D.ki/IMX)+z);MV.gira(1,ang(D.kf+.5)-z);MV.gira(2,ang(D.kv/VMX)+z);MV.gira(3,0,-.0032*D.po);for(let i=0;i<3;i++)MV.gira(4+i,0,-.0014*D.bt[i])}
 let uT=0;
-function paso(dt){if(dt<=0)return true;avanza(dt);D.ph+=dt;const mv=mandos(dt),g=GOL.paso(dt);wSync();uT=performance.now();const p=pantallas(dt);suena(dt);const a=calorStep(dt);return !!(mv||g||p||a||GOL.t<.6||S.cro&&S.vel>0&&S.pa===null&&!S.hora)}
+function paso(dt){if(dt<=0)return true;avanza(dt);D.ph+=dt;const mv=mandos(dt),g=GOL.paso(dt);wSync();uT=performance.now();const p=pantallas(dt);const a=calorStep(dt);return !!(mv||g||p||a||GOL.t<.6||S.cro&&S.vel>0&&S.pa===null&&!S.hora)}
 // con el cronómetro parado, la temperatura sigue su curso: se cuenta sin dibujar, y se vuelve a dibujar cuando cambia una cifra
 setInterval(()=>{const n=performance.now(),q=(n-uT)/1000;if(RUN||document.hidden||window.__frz||WIN||q<.25)return;uT=n;avanza(Math.min(q,1));if(pantallas(Math.min(q,1))){VRS++;invalidate()}},300);
 const sig=()=>{mcSync();invalidate()};
@@ -90,9 +90,6 @@ function augSync(on){if(on)CAL_.o.visible=CAL_.h.visible=true;invalidate()}
 // las teclas de los aparatos, con su grabación
 {const t0=SON.tecla.bind(SON);SON.tecla=(p,v=1)=>{SON.toca('tecla',{v:.34*v,p,k:.96+.08*Math.random()})||t0(p,v)}}
 SON.pitido=(p,v)=>SON.golpe([[4096,.055,.10],[8192,.010,.07]],v,p);
-// el transformador de la fuente, que zumba algo más cuanta más corriente da
-SON.capa('zum',{osc:[[100,1],[200,.55],[300,.40],[400,.16],[600,.08]],g:.0105,p:()=>enG(GF,0,.07,-.12)});
-let sT=9;function suena(dt){sT+=dt;if(sT<.09)return;sT=0;SON.pon('zum',S.on?.75+.5*Math.min(1,D.I*D.V/25):0)}
 
 /* ================= piezas que se manejan ================= */
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}

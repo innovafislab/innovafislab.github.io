@@ -127,18 +127,17 @@ function aireStep(dt){const on=AUGON&&!WIN,A=AIR.uA,a0=A.value;A.value=cl(a0+(on
 function augSync(on){if(on){AIR.o.visible=AIR.h.visible=true;if(!S.len){lenta(true);S.la=true}}else if(S.la)lenta(false);invalidate()}
 
 /* ================= lo que se oye ================= */
-// El motor: el aire que se comprime y se expande, y los toques de las bielas en cada vuelta. Va a la velocidad del motor
-SON.bucle('mot',{g:.30,p:()=>enG(AX,AY,ZC),hace(sr){const V=16,L=Math.round(sr*60/945),N=L*V,d=new Float32Array(N),R=Math.random;let b=0,b2=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){const u=(i%L)/L,w=R()*2-1;b+=.14*(w-b);b2+=.018*(b-b2);if(k)d[i]=(b-b2)*(.22+.78*Math.pow(Math.abs(Math.sin(DPI*u)),1.4))*.34}
+// El motor: el aire que se comprime y se expande, y los toques de las bielas en cada vuelta. Va a la velocidad del motor y se oye bajo, como a un metro. A cámara lenta no suena, y el osciloscopio y el medidor, nunca
+SON.bucle('mot',{g:.17,p:()=>enG(AX,AY,ZC),hace(sr){const V=16,L=Math.round(sr*60/945),N=L*V,d=new Float32Array(N),R=Math.random;let b=0,b2=0;for(let k=0;k<2;k++)for(let i=0;i<N;i++){const u=(i%L)/L,w=R()*2-1;b+=.14*(w-b);b2+=.018*(b-b2);if(k)d[i]=(b-b2)*(.22+.78*Math.pow(Math.abs(Math.sin(DPI*u)),1.4))*.34}
  const g=(k,t,f,a,td)=>{const i0=Math.round((k+t+(R()-.5)*.008)*L),n=Math.round(td*7*sr);for(let j=0;j<n;j++)d[(i0+j+N)%N]+=a*Math.exp(-j/sr/td)*Math.sin(DPI*f*j/sr)*Math.min(1,j/(sr*.0007))};
  for(let k=0;k<V;k++){const a=.82+.36*R(),c=.7+.6*R();g(k,.02,94+5*R(),.30*a,.017);g(k,.02,188,.11*a,.011);g(k,.52,76,.15*a,.015);g(k,.09,1320+160*R(),.055*c,.0024);g(k,.09,2850,.028*c,.0015);g(k,.59,1040+140*R(),.044*c,.0026);g(k,.59,2260,.020*c,.0015)}return d}});
-SON.capa('sop',{r:'r',f:[['lowpass',560],['highpass',90]],g:.16,p:()=>enG(AX,AY,ZC)});SON.capa('lla',{r:'r',f:[['bandpass',230,.5],['lowpass',900]],g:.030,p:()=>enG(XBQ,YME,ZC)});SON.capa('roz',{r:'b',f:[['bandpass',2500,1.2],['highpass',1100]],g:.110,p:()=>enG(AX,AY,ZC+ZB)});SON.capa('ven',{r:'r',f:[['bandpass',430,.8]],g:.0052,p:()=>OS.cen()});
-SON.empuja=p=>{SON.roce({r:'r',f:[['bandpass',420,.7]],v:.34,a:.05,d:.30,p});SON.goma(p,.5)};
-SON.prende=p=>{for(const t of[0,.05])SON.roce({f:[['bandpass',4200,1.4]],v:.10,a:.001,d:.022,p,t});SON.roce({r:'r',f:[['lowpass',620]],v:.42,a:.035,d:.26,p,t:.10})};
-SON.apaga=p=>{SON.metal(p,.42,1.25);SON.roce({r:'r',f:[['bandpass',760,.6]],v:.26,a:.006,d:.17,p})};
+SON.capa('roz',{r:'b',f:[['bandpass',2500,1.2],['highpass',1100]],g:.045,p:()=>enG(AX,AY,ZC+ZB)});
+SON.empuja=p=>SON.goma(p,.4);
+SON.prende=p=>{for(const t of[0,.05])SON.roce({f:[['bandpass',4200,1.4]],v:.07,a:.001,d:.022,p,t});SON.roce({r:'r',f:[['lowpass',620]],v:.16,a:.035,d:.22,p,t:.10})};
+SON.apaga=p=>{SON.metal(p,.30,1.25);SON.roce({r:'r',f:[['bandpass',760,.6]],v:.10,a:.006,d:.14,p})};
 SON.rosca=p=>{SON.roce({f:[['bandpass',3500,3]],v:.075,a:.001,d:.012,p});SON.golpe([[1850,.010,.022],[2900,.006,.014]],1,p)};
 SON.pita=p=>SON.golpe([[2740,.060,.14],[5480,.008,.09]],1,p,.03);SON.pinza=p=>{SON.goma(p,.9);SON.metal(p,.30,1.4)};
-let sT=9,sCi=0;function suena(dt){const f=1-D.sl,v=cl(D.w/99,0,1.15);if(D.sl>.5&&D.w>.5){const c=Math.floor(D.tv/Math.PI);if(c!==sCi){sCi=c;const p=enG(AX,AY,ZC),z=c%2?.62:1;SON.golpe([[88,.20*z,.15],[176,.08*z,.10],[263,.03*z,.07]],1,p);SON.roce({f:[['bandpass',1150,1.6]],v:.10*z,a:.002,d:.030,p,t:.05})}}
- sT+=dt;if(sT<.07)return;sT=0;SON.marcha('mot',f*f*Math.pow(v,.8),Math.max(.05,D.w/98.96),.06);SON.pon('sop',D.sl>.5&&D.w>.5?Math.pow(Math.abs(Math.sin(D.tv)),1.3):0,1,.05);SON.pon('lla',D.ll*(.75+.5*rnd()),1,.10);SON.pon('roz',f*v*cl(D.Mb/.008,0,2.2)*(.7+.3*Math.sin(D.vt*31)),.9+.2*v,.03);SON.pon('ven',1)}
+let sT=9;function suena(dt){const f=1-D.sl,v=cl(D.w/99,0,1.15);sT+=dt;if(sT<.07)return;sT=0;SON.marcha('mot',f*f*Math.pow(v,.8),Math.max(.05,D.w/98.96),.06);SON.pon('roz',f*v*cl(D.Mb/.008,0,2.2)*(.7+.3*Math.sin(D.vt*31)),.9+.2*v,.03)}
 
 /* ================= piezas que se manejan ================= */
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}

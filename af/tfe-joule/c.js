@@ -82,12 +82,12 @@ function augSync(on){if(on)GAS.o.visible=true;invalidate()}
 
 /* ================= lo que se oye ================= */
 //@@FILE grab.js
-// El gas silba al cruzar el disco y salir por la boca del tubo, más cuanto más pasa; en el manorreductor se oye más grave. El medidor zumba muy bajo, como cualquier aparato con transformador
+// El gas silba muy bajo al cruzar el disco y salir por la boca del tubo, más cuanto más pasa; en el manorreductor se oye más grave, sobre todo al mover su tornillo
 const enB=(i,m)=>V3().setFromMatrixPosition(GC.matrixWorld.clone().multiply(mul(BOT[i].v,m))),PVO=i=>enB(i,MX(0,.042,0)),PLL=i=>enB(i,MX(.185,0,0)),PRE_=i=>enB(i,MX(.125,-.10,0)),PME=()=>V3(0,.10,0).applyMatrix4(GT.matrixWorld),PBO=()=>V3(XOL,YT+.02,0).applyMatrix4(GA.matrixWorld);
 SON.valvula=p=>SON.toca('valv',{v:.34,p})||SON.volante(p,.62,1);SON.tubo=(p,k)=>SON.toca('goma',{v:.42,k,p})||SON.goma(p,1);
 {const m0=SON.muesca.bind(SON);SON.muesca=(p,v=1)=>{const t=performance.now();if(t-(SON.tn||0)<24)return;SON.tn=t;SON.toca('muesca',{v:.20*v,p,k:.95+.1*Math.random()})||m0(p,v)}}
-SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.056,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.10,t:.22,p:()=>PRE_(D.gc)});SON.capa('zum',{osc:[[100,1],[200,.35],[300,.22],[400,.06]],g:.0024,p:PME});
-let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D.te;SON.pon('gas',Math.pow(G,.85),.72+.34*Math.sqrt(G));SON.pon('red',Math.min(1.4,.55*G+e*.9),1+.5*e);SON.pon('zum',1)}
+SON.capa('gas',{r:'b',f:[['highpass',1900,.6],['peaking',5200,.8,7],['lowpass',9500,.5]],g:.014,t:.16,p:PBO});SON.capa('red',{r:'r',f:[['bandpass',760,.9]],g:.05,t:.22,p:()=>PRE_(D.gc)});
+let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D.te;SON.pon('gas',Math.pow(G,.85),.72+.34*Math.sqrt(G));SON.pon('red',Math.min(1.2,.10*G+e*.9),1+.5*e)}
 GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.toca('mesa',{v:.55*k})||SON.mesa(k)});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
