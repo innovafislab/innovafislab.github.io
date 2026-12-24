@@ -198,7 +198,9 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 /* en el móvil en vertical, los recuadros de lectura van en la pared, a la derecha */
 @media (max-width:820px) and (orientation:portrait){.sim3.alto #pinL{left:auto;right:7px;top:50px;bottom:auto;flex-direction:column;align-items:flex-end;gap:7px}.sim3.alto #pinL figure{align-items:flex-end}}
 /* en el móvil apaisado, los mandos van en una columna estrecha */
-@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 100%!important}.mctl .mdat{flex:1 1 100%;margin-top:2px}html body:not(#_) .mctl .mrow.segs.s4{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.segs.s4 .seg{flex:1 1 46%!important;box-shadow:inset 0 0 0 .5px var(--fk-bd)!important}}</style>
+@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 100%!important}.mctl .mdat{flex:1 1 100%;margin-top:2px}html body:not(#_) .mctl .mrow.segs.s4{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.segs.s4 .seg{flex:1 1 46%!important;box-shadow:inset 0 0 0 .5px var(--fk-bd)!important}}
+/* algún navegador pinta en negro las esquinas redondeadas del lienzo; y las ecuaciones de la guía sacaban otra barra de desplazamiento */
+#cv{border-radius:inherit}.side{position:relative}.side .eq{position:relative}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-start}#pinL .rz{width:172px;height:190px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}
 #pinL .f2 canvas{height:63px!important}
 #pinL .lst{box-sizing:border-box;width:172px;padding:5px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 3px 10px rgba(20,30,45,.16);font:500 15px/21px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}#pinL .lst div{display:flex;justify-content:space-between;align-items:baseline;height:21px}#pinL .lst b{font-weight:700}#pinL .lst sub{font-size:.72em;line-height:0}
@@ -1132,6 +1134,35 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= cantos matados en esquinas muy cerradas ================= */
+// Al matar el canto de una pieza recortada, ExtrudeGeometry encoge su contorno. Donde una esquina está menos redondeada que lo que se encoge, el contorno encogido se cruza consigo mismo: hace un lazo, y la cara plana sale con triángulos de más, de menos o del revés, que dejan rendijas. Aquí los puntos de cada lazo se juntan en el sitio donde se cortan los dos lados de la esquina, la cara se trocea con ese contorno ya limpio y los vértices se llevan allí. Va el primero de los mods
+{const E=THREE.ExtrudeGeometry,U=THREE.ShapeUtils,T0=U.triangulateShape,T=(c,h)=>T0.call(U,c,h),V2=THREE.Vector2;let O=null;
+ // hacia dónde se mueve un punto del contorno al encogerlo: la misma cuenta que hace la biblioteca
+ const V=(p,a,b)=>{const px=p.x-a.x,py=p.y-a.y,nx=b.x-p.x,ny=b.y-p.y,pl=Math.hypot(px,py)||1,nl=Math.hypot(nx,ny)||1,c=px*ny-py*nx;if(Math.abs(c)<=Number.EPSILON){const e=Math.abs(px)>Number.EPSILON?(px>0)===(nx>0)&&Math.abs(nx)>Number.EPSILON:(px<0)===(nx<0)&&Math.sign(py)===Math.sign(ny);return e?[-py/pl,px/pl]:[px/pl*Math.SQRT2,py/pl*Math.SQRT2]}const ax=a.x-py/pl,ay=a.y+px/pl,f=((b.x-ny/nl-ax)*ny-(b.y+nx/nl-ay)*nx)/c,x=ax+px*f-p.x,y=ay+py*f-p.y,l=x*x+y*y,k=l>2?Math.sqrt(2/l):1;return [x*k,y*k]},
+  mov=r=>r.map((p,i)=>V(p,r[(i+r.length-1)%r.length],r[(i+1)%r.length])),enc=(r,m,q)=>r.map((p,i)=>[p.x+m[i][0]*q,p.y+m[i][1]*q]),
+  // contorno encogido sin lazos: los lados que se han dado la vuelta desaparecen, y sus puntos van a donde se cortan los lados de antes y de después. null si no hay ninguno
+  limpia=(r,P,q)=>{const n=r.length,g=Array.from({length:n},(_,i)=>i),Q=P.map(p=>p.slice()),dir=i=>{const a=r[i],b=r[(i+1)%n];return [b.x-a.x,b.y-a.y]};let hay=false;
+   // L: grupos de puntos ya juntos, en orden; cada uno, con sus índices
+   let L=g.map(i=>({v:[i],p:Q[i]}));
+   for(let w=0;w<n&&L.length>3;w++){let k=-1;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length],d=dir(a.v[a.v.length-1]);if((b.p[0]-a.p[0])*d[0]+(b.p[1]-a.p[1])*d[1]<-1e-12){k=i;break}}if(k<0)break;hay=true;
+    const m=L.length,A=L[(k+m-1)%m],a=L[k],b=L[(k+1)%m],B=L[(k+2)%m],d=dir(A.v[A.v.length-1]),e=dir(b.v[b.v.length-1]),c=d[0]*e[1]-d[1]*e[0];
+    // las rectas de los dos lados que quedan; si son casi paralelas, el punto medio
+    let X=[(a.p[0]+b.p[0])/2,(a.p[1]+b.p[1])/2];if(Math.abs(c)>1e-3*Math.hypot(...d)*Math.hypot(...e)){const t=((b.p[0]-a.p[0])*e[1]-(b.p[1]-a.p[1])*e[0])/c,Y=[a.p[0]+d[0]*t,a.p[1]+d[1]*t];if(Math.hypot(Y[0]-X[0],Y[1]-X[1])<3*Math.abs(q)+1e-9)X=Y}
+    const N={v:a.v.concat(b.v),p:X};if(k===m-1){L.pop();L[0]=N}else L.splice(k,2,N)}
+   if(!hay)return null;for(const o of L)for(const i of o.v)Q[i]=o.p;return {Q,L}};
+ const A=r=>{let v=0;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];v+=a.x*b.y-b.x*a.y}return Math.abs(v/2)};
+ // primero, por el contorno encogido y limpio; si aun así los triángulos no suman la superficie de la cara (un agujero que al agrandarse se sale del borde), por el de fuera
+ U.triangulateShape=(c,h)=>{if(!O||!O.q)return T(c,h);const o=O,R=[c,...h],M=R.map(mov),l=R.map((r,i)=>limpia(r,enc(r,M[i],o.q),o.q)),I=[];let n=0;
+  const K=R.map((r,i)=>{const g=l[i]?l[i].L.map(u=>[u.p,u.v[0]]):enc(r,M[i],o.q).map((p,j)=>[p,j]),b=n;n+=r.length;return g.map(([p,j])=>{I.push(b+j);return new V2(p[0],p[1])})}),P=K.flat();
+  O=null;new E(new THREE.Shape([[0,0],[1,0],[0,1]].map(q=>new V2(...q))),{depth:1,bevelEnabled:false,steps:1});O=o; // una pieza sin canto pone a cero lo que encoge el motor, que aquí ya va hecho
+  if(l.some(Boolean))o.R.push([R,M]);const F=T(K[0],K.slice(1)),S=A(K[0])-K.slice(1).reduce((v,q)=>v+A(q),0),s=F.reduce((v,[i,j,k])=>v+Math.abs((P[j].x-P[i].x)*(P[k].y-P[i].y)-(P[j].y-P[i].y)*(P[k].x-P[i].x))/2,0);
+  if(Math.abs(s-S)>.01*S+1e-9){if(window.__caras)__caras.push(['por fuera',c.length,h.length,s*1e6,S*1e6]);return T(c,h)}
+  return F.map(f=>f.map(i=>I[i]))};
+ THREE.ExtrudeGeometry=class extends E{constructor(s,o={}){const q=o.bevelEnabled===false?0:o.bevelOffset||0,W=O={q,R:[]};let e=null;try{super(s,o)}catch(x){e=x}finally{O=null}if(e)throw e;if(!W.R.length)return;
+  const p=this.attributes.position,B=o.bevelThickness,S=o.bevelSize,n=o.bevelSegments===undefined?3:o.bevelSegments,D=o.depth===undefined?100:o.depth,tol=2e-7;
+  for(const [R,M] of W.R)for(let b=0;b<n;b++){const t=b/n*Math.PI/2,z=B*Math.cos(t),bs=S*Math.sin(t)+q,X=[];R.forEach((r,i)=>{const P=enc(r,M[i],bs),l=limpia(r,P,bs);if(l)P.forEach((a,j)=>{const c=l.Q[j];if(Math.hypot(a[0]-c[0],a[1]-c[1])>1e-9)X.push([a[0],a[1],c[0],c[1]])})});if(!X.length)continue;
+   for(let i=0;i<p.count;i++){const pz=p.getZ(i);if(Math.abs(pz+z)>1e-7&&Math.abs(pz-D-z)>1e-7)continue;const x=p.getX(i),y=p.getY(i);for(const a of X)if(Math.abs(a[0]-x)<tol&&Math.abs(a[1]-y)<tol){p.setXY(i,a[2],a[3]);break}}}
+  p.needsUpdate=true;this.computeVertexNormals();if(window.__caras)__caras.push(W.R.map(([R])=>R.map(r=>r.length)))}}}
 /* ================= aparatos reales del laboratorio ================= */
 // Copiados de las fotos de las fichas, de una foto del laboratorio y de las de los fabricantes, sin sus marcas y con los rótulos en español. Fuentes: REFERENCIAS.md
 const MP={
@@ -1590,7 +1621,7 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  B.add(teja(ri-.00042,ri-.00018,-T-.0830,-T-.01125,-1.75,1.75,34,10),o.lam||MF.lam);rotuloC(B,ri-.00012,-T-.0475,0,.0105,.0340,24,(x,w,h)=>{x.fillStyle='#15171a';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 6.2px '+FONT;x.fillText(o.n+' N',w/2,9.5);x.font='600 2.15px '+FONT;x.fillText((o.dv||'0,02')+' N',w/2,14.6)},'dt'+o.n);
  B.done();
  // tubo: pared gruesa, con los dos cantos pulidos
- glassCyl(g,ri,R,-E,-T,{n:48,edge:false,m:{a:.030,e:.78,p:3.0,col:'#8fa09d'}});for(const y of[-E,-T])wetMesh(g,ring(ri,R,y-.0003,y+.0003,.0002,48),glassMat({a:.34,e:.75,p:1.6,col:'#a9b7b4',side:THREE.DoubleSide}),4);
+ const vt=Object.assign({a:.030,e:.78,p:3.0,k:1,col:'#8fa09d',ce:.75,cc:'#a9b7b4'},o.vt);glassCyl(g,ri,R,-E,-T,{n:48,edge:false,m:{a:vt.a,e:vt.e,p:vt.p,k:vt.k,col:vt.col}});for(const y of[-E,-T])wetMesh(g,ring(ri,R,y-.0003,y+.0003,.0002,48),glassMat({a:.34,e:vt.ce,p:1.6,col:vt.cc,side:THREE.DoubleSide}),4);
  // varilla con el disco indicador (se lee en su canto), lazo del muelle y gancho
  S.add(lathe([[0,z0-.0018],[.0017,z0-.0016],[.0047,z0-.00018],[.0047,z0+.00018],[.0017,z0+.0016],[0,z0+.0018]],.00012,44),MF.ind).add(cyl(.00105,yb-.0322,z0+.0106,.0003,18,{cell:.03}),MF.ala).add(new THREE.TorusGeometry(.0010,.00055,8,18),MF.ala,MX(0,z0+.0112,0));
  // lazos de los dos extremos del muelle: la última espira se mete hacia el eje y se dobla en un aro
@@ -1614,6 +1645,13 @@ function drawPers(q,ojo,tg,fov,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.len
 /* ================= sombra del montaje en la pared ================= */
 // La pared queda detrás de la mesa, lejos de lo que le da sombra: con la luz de las ventanas, ahí la sombra es casi un cambio de tono. Se toma en cuatro puntos separados, a q metros, y con k de su fuerza; sin esto, lo que se mueve dejaba manchas con forma, sobre todo en el móvil
 const paredSuave=(k=.5,q=.055)=>{const m=FON.material,a=(q/(ROOM.p[1]-ROOM.p[0])).toFixed(5),b=(q/(ROOM.p[3]-ROOM.p[2])).toFixed(5),t='textureLod(tPA,max(u,0.),0.).rgb',p=(s,z)=>`textureLod(tPA,max(u+vec2(${s}${a},${z}${b}),0.),0.).rgb`;if(m.fragmentShader.includes(t))m.fragmentShader=m.fragmentShader.replace(t,`mix(E,(${p('','')}+${p('-','')}+${p('','-')}+${p('-','-')})*.25,${k.toFixed(3)})`)};
+/* ================= sombra en la mesa de las piezas largas que se mueven ================= */
+// La sombra de lo que se mueve se toma de unas pocas direcciones de la ventana y del techo. La de una pieza larga y levantada (un plano inclinado) dejaba así en la mesa un abanico de rayas: cada dirección daba la suya, con el borde poco difuminado. Aquí el borde de cada una se difumina todo lo que le toca por la altura a la que está la pieza, y las rayas se funden. a: muestras de las direcciones que más cuentan; b: de las demás; m: difuminado mayor, en metros
+const mesaSuave=(a=30,b=22,m=.17)=>{const P=BAKE.programas();let k=0;for(const [q,n]of[[P[6],a],[P[7],b]]){const M=q&&q[0],f=M&&M.fragmentShader;if(!f)continue;const i=f.indexOf('float oc('),j=f.indexOf('// ',i),c='dot(o,o)-t*t<e.w*e.w';if(i<0||j<0||!f.includes(c))continue;
+ M.fragmentShader=(f.slice(0,i)+`float oc(highp sampler2D z,vec3 s,float is,float rg,int j,vec3 n,float c){vec2 tl=vec2(mod(float(j),NC),floor(float(j)/NC)),g=vec2(dot(uXj[j],n),dot(uYj[j],n))/c;g*=min(1.,4./max(length(g),.001));s.z-=.0006/rg;
+ float S=0.,k=0.,t=uOj[j].y,A=0.,R=clamp(t*.40,.010,${m.toFixed(3)});for(int i=0;i<14;i++){vec2 o=i==0?vec2(0.):vd(i,14.,float(j))*R;float zz=s.z+dot(g,o)/rg,d=textureLod(z,(tl+clamp(s.xy+o*is,.002,.998))/NC,0.).r;if(d<min(zz,.9999)){float w=1./(.0004+dot(o,o));S+=(zz-d)*w;k+=w;}}if(k<=0.)return 1.;
+ float r=clamp(S/k*rg*t,.0010,${m.toFixed(3)});for(int i=0;i<${n};i++){vec2 o=vd(i,${n}.,float(j)*1.7)*r;A+=step(min(s.z+dot(g,o)/rg,.9999),textureLod(z,(tl+clamp(s.xy+o*is,.002,.998))/NC,0.).r);}return A/${n}.;}
+`+f.slice(j)).replace(c,`dot(o,o)-t*t<(e.w+${m.toFixed(3)})*(e.w+${m.toFixed(3)})`);M.needsUpdate=true;k++}return k===2};
 /* ================= péndulo simple: nuez gris, portaplacas y esfera de acero ================= */
 // De las fotos del 21 de febrero de 2023 (01_Fisica/Pendulo_simple). Medidas en milímetros, tomando como patrón la varilla de 10 mm del portaplacas. Sin marcas
 MF.nug=mat('#b0b1ad',.40,.04,{grain:.000010,gs:.016,cloud:.22,scr:.28,wear:.42,wcol:'#87888a',dust:.05,id:'nug',frag:'{float w=clamp((.0016/gW-.7)/1.6,0.,1.);vec4 b=tz(4.1,.2),d=tz(23.,.1);if(w>0.){vec3 a=grd(13.,0.);normal=incl(normal,a.yz*(.00006*w));}diffuseColor.rgb*=.93+.10*b.g+.03*(d.g-.5);roughnessFactor=clamp(roughnessFactor+(b.g-.5)*.16,.2,.9);float q=smoothstep(.80,.96,d.r*.75+b.g*.35);diffuseColor.rgb*=1.-.26*q*w;}'}); // fundición pintada de gris claro
@@ -1699,7 +1737,7 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
   at=a=>{const q=r-g*a/(2*Math.PI),c=Math.cos(a),n=Math.sin(a);return iz?[X+q*c,Z-q*n,-n,-c]:[X+q*n,Z+q*c,c,-n]},u=at(0),v=Math.hypot(e[0]-u[0],e[2]-u[1])+e[1],k=.9*v+.03,
   y0=e[1]-RCA,fi=Math.asin(Math.min(1,-d.y)),R=Math.min(.060,y0/Math.max(1e-6,1-Math.cos(fi))),l0=Math.max(0,y0-R*(1-Math.cos(fi)))/Math.max(.05,Math.sin(fi)),lo=[e],hi=[e];
  // con la puerta baja: recto, un arco hasta quedar tendido y, ya por la mesa, a las vueltas
- if(l0>.001)lo.push([e[0]+d.x*l0,e[1]+d.y*l0,e[2]+d.z*l0]);{const b=lo[lo.length-1];for(let i=1;i<=12;i++){const t=fi*i/12,x=R*(Math.sin(fi)-Math.sin(fi-t));lo.push([b[0]+h.x*x,Math.max(RCA,b[1]-R*(Math.cos(fi-t)-Math.cos(fi))),b[2]+h.z*x])}const q=lo[lo.length-1],w=.95*Math.hypot(q[0]-u[0],q[2]-u[1]);q[1]=RCA;herm(q,[h.x*w,0,h.z*w],[u[0],RCA,u[1]],[u[2]*w,0,u[3]*w],20,lo)}
+ if(l0>.001)lo.push([e[0]+d.x*l0,e[1]+d.y*l0,e[2]+d.z*l0]);{const b=lo[lo.length-1];for(let i=1;i<=12;i++){const t=fi*i/12,x=R*(Math.sin(fi)-Math.sin(fi-t));lo.push([b[0]+h.x*x,Math.max(RCA,b[1]-R*(Math.cos(fi-t)-Math.cos(fi))),b[2]+h.z*x])}const q=lo[lo.length-1],w=.95*Math.hypot(q[0]-u[0],q[2]-u[1]);q[1]=RCA;herm(q,[h.x*w,0,h.z*w],[u[0],RCA,u[1]],[u[2]*w*1.35,0,u[3]*w*1.35],20,lo)}
  // con la puerta alta: de una vez, en el aire
  herm(e,[d.x*k,d.y*k,d.z*k],[u[0],RCA,u[1]],[u[2]*k*.8,0,u[3]*k*.8],32,hi);
  const w=sst(.045,.150,y0),a=reparte(lo,40),b=reparte(hi,40),p=a.map((q,i)=>q.map((v,j)=>v+(b[i][j]-v)*w));
