@@ -21,7 +21,10 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vg=0;const h=Math.min(dt,.
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const Q1=V3(),Q2=V3(),fmT=t=>(Math.floor(Math.min(t,9.999)*1000+1e-9)/1000).toFixed(3);
-function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EMB.o||(EMB.o=EMB.g.position.clone())).addScaledVector(EMB.d||(EMB.d=V3(0,1,0).applyQuaternion(EMB.g.quaternion)),-.0080*(D.f===1||D.f===2?1:0));
+// lo que se refleja en la cara de arriba del carril: el carrito, la puerta y el tope
+const refl=(i,x,y,z,a,b,c,k)=>{uCJ.uCc.value[i].set(x,y,z);uCJ.uCh.value[i].set(a,b,c);if(k)uCJ.uCk.value[i].set(...k.map((v,j)=>v*E0V[j]*.286))};
+refl(0,0,mm(NEW.yc+22.5),0,mm(NEW.Lc/2),.0225,.0523,[.20,.23,.29]);refl(1,0,.150,-.092,.0125,.075,.034,[.012,.012,.013]);refl(2,X0M+1.488,.116,0,.022,.020,.030,[.35,.35,.34]);
+function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CAR.position.x+mm(NEW.Lc/2);uCJ.uCc.value[1].x=X0M+PUE.position.x;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EMB.o||(EMB.o=EMB.g.position.clone())).addScaledVector(EMB.d||(EMB.d=V3(0,1,0).applyQuaternion(EMB.g.quaternion)),-.0080*(D.f===1||D.f===2?1:0));
  const x=mm(10*D.g);if(PUE._x!==x){PUE._x=x;PUE.position.x=x;cables();COT._k=''}
  {const k=S.p+(D.f?'c':'r');if(COT._k!==k){COT._k=k;cota()}}
  hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=!CM.on;haz();if(AUGON)augStep()}

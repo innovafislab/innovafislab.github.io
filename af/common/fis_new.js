@@ -1,12 +1,23 @@
 /* ================= leyes de Newton: carril de aluminio con su carrito, disparador de cable, puerta de horquilla, polea, tope, portapesas y cronómetro de cuatro ventanas ================= */
 // Del montaje del 25 de septiembre de 2024 (01_Fisica/Leyes_de_Newton); el cronómetro, de las fotos del 12 de marzo de 2025 (20_Instrumentos). Las medidas salen de ellas, con la cámara ajustada a la regla del carril en cuatro fotos. Sin marcas y con los rótulos en español. Medidas en mm
-MF.anc=mat('#dededb',.33,.95,{uv:true,grain:.000003,gs:.010,cloud:.02,dust:.006,id:'anc',frag:'{IR.a=mix(IR.a,1.,.65);diffuseColor.rgb*=1.-.55*vUU.x;if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*(.50+.45*clamp(vON.y,0.,1.));diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}}'}); // aluminio anodizado claro del carril y del carrito, satinado y liso; uv.x: lo hundido que queda, que recibe menos luz. IR.a: el reflejo no se apaga del todo en las ranuras, y no salen manchas en lo que se mueve. En los recuadros y en la ventana del calibre, con luz pareja
-MF.tac=mat('#424a80',.52,0,{grain:.000020,gs:.020,cloud:.10,scr:.32,wear:.34,wcol:'#7580b8',dust:.045,id:'tac'});            // plástico azul violeta de las tapas
+// aluminio anodizado del carril y del carrito. Lo que hace que un perfil extruido parezca metal, tomado de las fotos: la cara de arriba, casi blanca; los costados, que solo ven la mesa, mucho más oscuros y azulados; las ranuras, más aún; una línea de luz en el filo de cada nervio; y la veta de la matriz, que alarga los reflejos de través. uv.x: lo hundido que queda, que recibe menos luz. En los recuadros y en la ventana del calibre, con luz pareja
+// uCJ: lo que se refleja en la cara de arriba del carril, en cajas [centro y mitad de cada lado, color]: el carrito, la puerta y el tope. Solo lo lleva el carril (MF.anr)
+const uCJ={uCc:{value:Array.from({length:3},()=>new THREE.Vector3(0,-9,0))},uCh:{value:Array.from({length:3},()=>new THREE.Vector3(.01,.01,.01))},uCk:{value:Array.from({length:3},()=>new THREE.Vector3())}};
+const ANOD=(id,ref)=>mat('#e2e2e1',.30,.95,{uv:true,grain:.0000025,gs:.009,cloud:.015,dust:.004,id,uniforms:ref?uCJ:undefined,head:ref?'uniform vec3 uCc[3],uCh[3],uCk[3];':'',
+ frag:`float vF=clamp((.00075/gW-.45)/1.4,0.,1.),vL=vF>0.?textureLod(tN,vec2(vOP.x*.21+.3,(vON.y>.6?vOP.z:vOP.y)*61.),gL+5.93).a-.5:0.,vM=textureLod(tN,vec2(vOP.x*.07+.1,(vOP.z+vOP.y)*13.),gL+3.70).g-.5;
+IR.a=mix(IR.a,1.,.65);diffuseColor.rgb*=(1.-.62*vUU.x)*(1.+.075*vL*vF+.045*vM);
+if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*(.50+.45*clamp(vON.y,0.,1.));diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}`,
+ rad:`if(!isOrthographic){vec3 eX=normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz),bN=cross(eX,normal);float t=.24+vL*vF*.06;radiance=radiance*.44+(radi(V,normalize(normal+bN*t),.26)+radi(V,normalize(normal-bN*t),.26))*.28;`+(ref?`
+if(vON.y>.6&&vWP.y>.0950){vec3 o=vWP,d=Rv;for(int i=0;i<3;i++){vec3 q=(uCc[i]-o)/(d+mix(vec3(-1e-4),vec3(1e-4),step(vec3(0.),d))),e=uCh[i]/max(abs(d),vec3(1e-4)),t0=q-e,t1=q+e;float a=max(max(t0.x,t0.z),0.),b=min(t1.x,t1.z),l=.022+.30*a,y=o.y+d.y*a-uCc[i].y,k=smoothstep(-l,l,(b-a)*length(d.xz)-.5*l)*(1.-smoothstep(uCh[i].y-l,uCh[i].y+l*1.4,y))*exp(-a*4.5);radiance=mix(radiance,uCk[i],k*.42);}}`:'')+`}`,
+ after:`if(!isOrthographic){float ny=vON.y,ar=exp(-pow((ny-.74)/.19,2.))*(1.-.7*vUU.x);radiance*=mix(vec3(.435,.470,.515),vec3(1.42,1.375,1.345),smoothstep(.12,.86,ny));radiance+=vec3(1.,.985,.955)*(ar*1.15*uRoom);}`});
+MF.anc=ANOD('anc');MF.anr=ANOD('anr',true);
+MF.tac=mat('#424a78',.52,0,{grain:.000020,gs:.020,cloud:.10,scr:.32,wear:.34,wcol:'#7580b8',dust:.045,id:'tac'});            // plástico azul violeta de las tapas
 MF.hor=mat('#1b1c1e',.42,.02,{grain:.000024,gs:.016,cloud:.22,scr:.36,wear:.26,wcol:'#5c5d60',dust:.055,id:'hor'});         // plástico negro de la puerta y de la polea
 MF.pib=mat('#20232d',.46,.04,{grain:.000060,gs:.012,cloud:.22,scr:.30,wear:.42,wcol:'#6c7080',dust:.07,id:'pib'});          // acero pintado de azul muy oscuro: barra de los pies y placa del soporte
 MF.pom=mat('#1a1a1c',.40,0,{grain:.000018,gs:.016,cloud:.20,scr:.24,wear:.20,wcol:'#4c4c4e',dust:.05,id:'pom'});            // pomos
 MF.blq=mat('#b4b1a9',.40,.80,{grain:.000010,gs:.010,cloud:.20,scr:.46,dust:.03,id:'blq'});                                     // aluminio satinado del disparador
-MF.tua=mat('#c4c4c1',.33,.86,{brush:1,cloud:.18,scr:.34,dust:.02,id:'tua'});                                                   // tubo de aluminio de los parachoques
+MF.tua=mat('#dededb',.24,.94,{brush:1,cloud:.12,scr:.30,dust:.015,id:'tua',rad:`radiance=mix(radiance,vec3(${E0V.map(v=>(v*.262).toFixed(3))}),.82*smoothstep(.12,-.42,Rv.y));`}); // tubo de aluminio de los parachoques: por debajo refleja el carril, casi blanco
+MF.crk=mat('#a07d5c',.82,0,{dust:.015,id:'crk',frag:'{float w=clamp((.0008/gW-.4)/1.4,0.,1.);vec4 a=tz(150.,0.),b=tz(46.,.4),c=tz(17.,.2);float m=smoothstep(.61,.70,b.r*.62+a.g*.38);diffuseColor.rgb*=mix(1.,.80+.40*a.r,w)*(.86+.28*c.g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.048,.026),m*.80*mix(.45,1.,w));}'}); // corcho de tapón, con sus poros
 MF.ton=mat('#c9c7bf',.45,0,{grain:.000018,gs:.022,cloud:.18,scr:.30,wear:.22,wcol:'#e2e0d9',dust:.04,id:'ton'});            // plástico gris claro del tope
 MF.pes=mat('#201f1e',.36,.18,{grain:.000016,gs:.016,cloud:.26,scr:.34,wear:.36,wcol:'#6b6257',dust:.03,id:'pes'});           // pesas ranuradas, negras
 MF.vga=mat('#d2d1cb',.30,.88,{cloud:.30,scr:.40,dust:.02,id:'vga'});                                                          // varilla de aluminio del portapesas y del carrito
@@ -36,7 +47,7 @@ function tapaN(B,m,s,sin){B.push(m).add(G_CAPN,MF.tac);const xf=s>0?mm(NEW.e):0,
  if(!sin)B.add(ring(.0021,.0040,-.0004,.0008,.0003,30),M.nik,F(27,0)).add(cyl(.0022,-.0003,.0002,.0001,20),M.blk2,F(27,0));B.pop();return B}
 /* ----- parachoques: clavija de 4 mm, tubo de aluminio y corcho. +y, hacia fuera ----- */
 const TBO=50;
-function parachN(B,m){B.push(m).add(lathe([[0,-.0002],[.0020,-.0002],[.0020,.0012],[.0030,.0016],[.0030,.0086],[0,.0086]],.0002,28),M.nik).add(lathe([[0,.0084],[.0056,.0084],[.0056,.0314],[0,.0314]],.0005,44,{fs:3,cell:.005}),MF.tua).add(lathe([[0,.0312],[.0050,.0312],[.0044,mm(TBO)],[0,mm(TBO)]],.0007,36,{fs:3,cell:.004}),CORCHO);B.pop();return B}
+function parachN(B,m){B.push(m).add(lathe([[0,-.0002],[.0020,-.0002],[.0020,.0012],[.0030,.0016],[.0030,.0086],[0,.0086]],.0002,28),M.nik).add(lathe([[0,.0084],[.0056,.0084],[.0056,.0314],[0,.0314]],.0005,44,{fs:3,cell:.005}),MF.tua).add(lathe([[0,.0312],[.0050,.0312],[.0044,mm(TBO)],[0,mm(TBO)]],.0007,36,{fs:3,cell:.004}),MF.crk);B.pop();return B}
 
 /* ----- la regla del carril: rayas de milímetro por detrás, de medio centímetro por delante y las cifras, cada centímetro, en medio ----- */
 MF.rgn=mat('#d6d4cd',.40,.18,{envMapIntensity:.85,grain:.000003,gs:.012,cloud:.12,scr:.30,dust:.03,id:'rgn',uniforms:uD,head:GLSL_NUM+'\n#define UREC 1.38\n',frag:`{vec2 p=vOP.xz*1000.+vec2(0.,46.9),dx=dFdx(p),dy=dFdy(p);float px=max(length(vec2(dx.x,dy.x)),1e-4),pz=max(length(vec2(dx.y,dy.y)),1e-4);if(vON.y>.7){float e=p.y,s=step(-.3,p.x)*step(p.x,1500.3),d=clamp((1./px-1.25)/1.2,0.,1.),f=.36*px;
@@ -53,7 +64,7 @@ const pomoN=(B,x,z)=>B.add(lathe([[0,.0001],[.0062,.0001],[.0062,.0034],[0,.0034
 const PIN_X=46,PIE_X=1262;
 function piesN(B){const h=NEW.H;B.add(rbox(.0230,.0330,.2400,.0016,.011,2),MF.pib,Mm(PIN_X,h-16.6,0));for(const s of[-1,1]){pomoN(B,PIN_X,s*107);tornC(B,MX(mm(PIN_X),mm(h-16.6),s*.1201,s*Math.PI/2),.0030,'cruz',M.nik,s)}
  B.add(lathe([[0,.0290],[.0066,.0290],[.0075,.0340],[.0150,.0440],[.0166,.0480],[.0166,mm(h-.05)],[0,mm(h-.05)]],.0010,48,{fs:3,cell:.006}),MF.pib,Mm(PIE_X,0,0));pomoN(B,PIE_X,0);B.add(cyl(.0052,.0235,.0300,.0004,20),MF.pib,Mm(PIE_X,0,0));return B}
-function carrilN(B){const {H,L0,e}=NEW;B.add(hundeN(perfilX(SEC_(1),pasosX(0,1500,12),{cell:.0040,fs:2})),MF.anc,Mm(0,H,0));tapaN(B,Mm(L0,H,0),-1);tapaN(B,Mm(1500,H,0),1);return piesN(B)}
+function carrilN(B){const {H,L0,e}=NEW;B.add(hundeN(perfilX(SEC_(1),pasosX(0,1500,12),{cell:.0040,fs:2})),MF.anr,Mm(0,H,0));tapaN(B,Mm(L0,H,0),-1);tapaN(B,Mm(1500,H,0),1);return piesN(B)}
 
 /* ----- carrito: el mismo perfil con sus dos tapas, la varilla de las pesas, el parachoques, las cuatro ruedas y la pantalla. Origen: su extremo de la izquierda, a la altura de su cara de abajo ----- */
 // ds: anchura de la pantalla (mm), la que da el código del montaje
@@ -141,10 +152,20 @@ function bloqueN(par){const g=new THREE.Group(),p=new THREE.Group();par.add(g);g
  P.add(lathe([[0,-mm(h/2+pin)],[.0014,-mm(h/2+pin)],[.0025,-mm(h/2+pin)+.0022],[.0025,-mm(h/2)-.0050],[0,-mm(h/2)-.0050]],.0003,26),M.ste);P.done();
  return {g,p,B,P,enc:s=>mul(Mm(s*w/2,2,0,0,s*Math.PI/2),Mm(0,0,1.6)),cab:Mm(xc,h/2+18.4,0),var:[xv,h/2]}}
 
-/* ----- banqueta de madera para levantar un aparato: tablero y dos costados. Origen: el centro de su planta, en la mesa; w, d, h: ancho, fondo y altura ----- */
-MF.mad=mat('#c0a07a',.56,0,{grain:.000010,gs:.012,cloud:.05,scr:.04,dust:.015,id:'mad',wood:{ax:'x',s:.62,k:.62,o:[.090,-.120],f:210}});
-MF.mac=mat('#b89871',.60,0,{grain:.000010,gs:.012,cloud:.05,scr:.04,dust:.012,id:'mac',wood:{ax:'z',s:.62,k:.55,o:[.110,-.080],f:210}});
-function banquetaN(B,w,d,h){const t=.0140;B.add(rbox(w,t,d,.0014,.012,2),MF.mad,MX(0,h-t/2,0));for(const s of[-1,1])B.add(rbox(t,h-t-.0012,d-.016,.0012,.010,2),MF.mac,MX(s*(w/2-.020),(h-t+.0008)/2,0));return B}
+/* ----- canaleta de enchufes de la mesa: sobre ella está el cronómetro, como en la foto del 25 de septiembre de 2024 ----- */
+// Caja de PVC gris claro con su tapa a presión, a lo largo de toda la mesa. Origen: el centro de su planta, en la mesa; x, a lo largo; +z, hacia quien mira. CANA: altura y distancia a la cara de delante
+const CANA={h:112,z:78};
+MF.can=mat('#a7a8a5',.42,0,{grain:.000012,gs:.016,cloud:.05,scr:.06,dust:.02,id:'can',frag:'{float w=max(fwidth(vWP.x),1e-5),d=min(abs(vWP.x-.610),abs(vWP.x+.985)),k=clamp((.00035-d)/w+.5,0.,1.)*min(1.,.0009/w+.2)*step(.0850,vWP.y);diffuseColor.rgb*=1.-.55*k;}'}); // con la junta entre dos tramos de tapa
+MF.enl=mat('#cfcecb',.34,0,{grain:.000008,gs:.02,cloud:.05,scr:.08,dust:.02,id:'enl'});
+function canalN(B,m,x0,x1){const d=[[78,0,.6],[78,83,.8],[75.5,84,.3],[75.5,86,.3],[80.5,87,1],[80.5,101,8],[71,112,8],[42,112,.4],[41.6,111.4,.1],[40.4,111.4,.1],[40,112,.4]],S=[...d,...d.slice().reverse().map(p=>[-p[0],p[1],p[2]])];B.push(m).add(perfilX(S,pasosX(x0,x1,40),{cell:.012,fs:4}),MF.can);
+ for(const [x,s] of[[x0,-1],[x1,1]])B.add(placaR(redon([[-81.5,0,1],[81.5,0,1],[81.5,101,9],[71.5,113,9],[-71.5,113,9],[-81.5,101,9]],1,5),.0026,.0008,[],2,.02),MF.can,MX(mm(x)+(s<0?-.0026:0),0,0,0,Math.PI/2));B.pop();return B}
+// doble enchufe. Origen: el centro de su marco, en la cara de la canaleta; +z, hacia fuera. ENX: del centro a cada toma; ENZ: la cara de la placa
+const ENX=.0235,ENZ=.0125;
+function enchufeN(B,m){B.push(m).add(placaR(redon([[-67.5,-40],[67.5,-40],[67.5,40],[-67.5,40]],4,4),.0085,.0012,[hoyo(-23.5,0,20.6,40),hoyo(23.5,0,20.6,40)],3,.02),MF.can).add(placaR(redon([[-48.5,-24],[48.5,-24],[48.5,24],[-48.5,24]],7,5),ENZ,.0010,[hoyo(-23.5,0,20,56),hoyo(23.5,0,20,56)],3,.012),MF.enl);
+ for(const s of[-1,1]){const X=(x,y,z)=>mul(MX(s*ENX+x,y,z),AZ);B.add(lathe([[.0201,ENZ-.0006],[.0197,.0006],[0,.0006]],.0006,56,{cell:.005}),MF.enl,X(0,0,0));for(const u of[-1,1])B.add(cyl(.0026,.0005,.0009,.0001,22),M.blk2,X(u*.0095,0,0)).add(rbox(.0046,.0015,.0098,.0005,.006,2),M.nik,MX(s*ENX,u*.0192,.0056));tornC(B,X(0,0,.0007),.0027,'cruz',M.nik,s*.5)}B.pop();return B}
+// clavija de red acodada, metida en una toma. Origen: el centro de la toma, en la cara de la placa; el cable sale hacia +y. CLR_: por dónde
+const CLR_=[0,.0400,.0118];
+function clavRedN(B,m){B.push(m).add(lathe([[0,-.0110],[.0186,-.0110],[.0186,.0006],[.0197,.0024],[.0197,.0130],[.0150,.0200],[0,.0200]],.0022,56,{fs:4,cell:.006}),M.pla,AZ).add(lathe([[0,.0080],[.0082,.0080],[.0076,.0200],[.0050,.0225],[.0046,mm(CLR_[1]*1000)],[0,mm(CLR_[1]*1000)]],.0010,32,{fs:3,cell:.004}),M.pla,MX(0,0,CLR_[2]));B.pop();return B}
 
 /* ================= cronómetro de cuatro ventanas ================= */
 // Origen: el centro de su planta, en la mesa; +z, hacia el frente. PA: panel de 190 × 106; u, desde su izquierda; v, desde arriba (mm). VTN: las cuatro ventanas; las dos de la derecha son las que miden: el tiempo hasta el corte del haz y lo que dura

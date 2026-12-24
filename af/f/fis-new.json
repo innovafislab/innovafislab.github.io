@@ -119,7 +119,7 @@
    "clavija en su hembrilla"
   ],
   [
-   "cuerpo@a61",
+   "cuerpo@a6\\d",
    "ruedaN",
    "el hilo, en la garganta de la polea"
   ],
@@ -130,8 +130,18 @@
   ],
   [
    "cronoN",
-   "banquetaN",
-   "el cronómetro, sobre la banqueta"
+   "canalN",
+   "el cronómetro, sobre la canaleta de enchufes"
+  ],
+  [
+   "cableAt",
+   "clavRedN",
+   "cable en su clavija"
+  ],
+  [
+   "clavRedN",
+   "enchufeN",
+   "clavija metida en el enchufe: la tocan las lengüetas de tierra"
   ]
  ],
  "vistas": [
@@ -196,7 +206,7 @@
    "el mueble llega al suelo de la sala, que no es una pieza"
   ],
   [
-   "clavA@a36",
+   "clavA@a3\\d",
    "las clavijas de los cables que cambian de forma"
   ],
   [
