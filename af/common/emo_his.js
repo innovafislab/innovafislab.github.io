@@ -30,15 +30,16 @@ const G_BRH=(()=>{const {x0,x1,w}=HB,R=.0200,q=.0164,s=new THREE.Shape();s.moveT
 const G_CJH=(()=>{const {x1,x2,x3,wb,wc}=HB,s=new THREE.Shape();[[x1,-wb],[x2,-wb],[x3,-wc],[x3,wc],[x2,wb],[x1,wb]].forEach((q,i)=>s[i?'lineTo':'moveTo'](...q));s.closePath();return plancha(s,HI.ch+.0008,.0009,.011,2).rotateX(-Math.PI/2)})();
 const devH=p=>{const L=HI.ch-.0078,g=devSup(.0290,2.8,L,p,14);g.lo=devSup(.0290,2.8,L,p,7);return g};
 // tipos de bobina: espiras, características y paso del hilo
-const BOH={600:['2 A    2,5 Ω    9 mH',devH(.00106)],300:['4 A    0,8 Ω    2 mH',devH(.00150)]};
-function bobH(B,s,n=600){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=Math.atan2(x3-x2,wb-wc);B.push(MX(s*ex,yc,0,0,s<0?Math.PI:0));
+const BOH={600:['2 A    2,5 Ω    9 mH',devH(.00106)],300:['4 A    0,8 Ω    2 mH',devH(.00150)],1200:['1 A    12 Ω    35 mH',devH(.00076)]};
+// t: [texto, texto] de los chaflanes, si no son las espiras y las características
+function bobH(B,s,n=600,t){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=Math.atan2(x3-x2,wb-wc);B.push(MX(s*ex,yc,0,0,s<0?Math.PI:0));
  B.add(G_BRH,hiAzu).add(G_BRH,hiAzu,MX(0,ch-.0040,0)).add(G_CJH,hiAzu,MX(0,-.0004,0)).add(BOH[n][1],hiCob,MX(0,ch/2,0,0,0,Math.PI/2));
  // tubo cuadrado por el que pasa la rama, y el fondo oscuro de la caja, con las puntas del hilo
  for(const [x,z,w,d] of[[q+.0006,0,.0012,2*q+.0024],[-q-.0006,0,.0012,2*q+.0024],[0,q+.0006,2*q,.0012],[0,-q-.0006,2*q,.0012]])B.add(rbox(w,ch-.0020,d,.0002,.016,1),hiAzu,MX(x,ch/2,z));
  B.add(rbox(.0006,ch-.0084,2*wb-.0060,.0002,.012,1),M.blk2,MX(x1-.0002,ch/2,0));for(const [y,z] of[[.0100,.0180],[ch-.0120,-.0160]])B.add(tube([[.0288,y,z*.6],[.0340,y+.0010,z*.8],[.0400,y+.0004,z],[x1,y,z]],.00055,16,6),hiCob);
  // rejillas de los costados de la caja, que siguen un poco por el chaflán; muescas de arriba; características, en el chaflán
  for(const v of[-1,1]){for(let i=0;i<8;i++){const y=.0116+i*.0061;B.add(rbox(.0104,.0020,.0008,.0003,.01,1),M.blk2,MX(x2-.0058,y,v*(wb-.0003))).add(rbox(.0008,.0020,.0040,.0003,.01,1),M.blk2,mul(MX(x2,y,v*wb),MX(0,0,0,0,-v*ac),MX(-.0003,0,-v*.0018)))}B.add(rbox(.0096,.0006,.0016,.0002,.01,1),M.blk2,MX(x2-.0070,ch+.0003,v*(wb-.0090),0,v*.10))}
- for(const v of[-1,1])rotulo(B,.0120,.0560,14,(x,X,Y)=>{x.fillStyle='#e9ebf2';x.save();x.translate(X/2,Y/2);x.rotate(-Math.PI/2);tx(x,n+' espiras',0,-.6,5.0,'center',700);tx(x,BOH[n][0],0,3.9,3.0,'center',600);x.restore()},'hiR2',mul(MX((x2+x3)/2+.00012*Math.cos(ac),ch/2,v*((wb+wc)/2+.00012*Math.sin(ac))),MX(0,0,0,0,v>0?Math.PI/2-ac:Math.PI/2+ac)));
+ for(const v of[-1,1])rotulo(B,.0120,.0560,14,(x,X,Y)=>{x.fillStyle='#e9ebf2';x.save();x.translate(X/2,Y/2);x.rotate(-Math.PI/2);const [a,b]=t||[n+' espiras',BOH[n][0]];tx(x,a,0,b?-.6:1.6,5.0,'center',700);if(b)tx(x,b,0,3.9,3.0,'center',600);x.restore()},'hiR2',mul(MX((x2+x3)/2+.00012*Math.cos(ac),ch/2,v*((wb+wc)/2+.00012*Math.sin(ac))),MX(0,0,0,0,v>0?Math.PI/2-ac:Math.PI/2+ac)));
  // sentido del devanado, en blanco, sobre la brida de arriba
  rotulo(B,x1-HB.x0,2*HB.w,12,(x)=>{const p=(u,v)=>[(u-HB.x0*1000),v+HB.w*1000],P=[[44.6,5],[37,4,36,-6,31,-13],[24,-23,8,-28,-2,-28],[-20,-28,-29,-14,-29,0],[-29,16,-18,27.6,-2,28],[8,28.2,14,27.6,20,26]];x.strokeStyle='#eef0f3';x.lineWidth=3.5;x.lineCap='butt';x.beginPath();P.forEach((c,i)=>i?x.bezierCurveTo(...p(c[0],c[1]),...p(c[2],c[3]),...p(c[4],c[5])):x.moveTo(...p(c[0],c[1])));x.stroke()},'hiR3',MX((x1+HB.x0)/2,ch+.00012,0,-Math.PI/2));
  // tres bornes en su resalte; el del centro es una toma que aquí no se usa

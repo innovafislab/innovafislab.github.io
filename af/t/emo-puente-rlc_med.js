@@ -1,0 +1,6 @@
+(async()=>{const A=__app,w=t=>new Promise(r=>setTimeout(r,t)),R={},L=A.LAB(),lee=()=>Math.round(A.S().x*2)/2,barras=()=>document.querySelectorAll('.oye i.on').length;
+ // como un alumno, mirando las barras: se acerca deprisa y, cerca del equilibrio, de medio en medio milímetro. Con bobinas, busca dos posiciones con el mismo nivel, lo más juntas que pueda
+ const mide=()=>{let b=99,x0=0;for(let x=30;x<=970;x+=12){A.setX(x);const n=barras();if(n<b){b=n;x0=x}}let x1=null,x2=null,m=99;for(let x=x0-40;x<=x0+40;x+=.5){A.setX(x);m=Math.min(m,barras())}for(let x=x0-40;x<=x0+40;x+=.5){A.setX(x);const n=barras();if(n<=m){if(x1===null)x1=lee();x2=lee()}}return [x1,x2,(x1+x2)/2,Math.max(.5,(x2-x1)/2),m]};
+ const V=[[470,1500,2200],[470,2200,4700],[2,9,35]],K=[1000,1000,15],k=['kR','kC','kL'],dK=[.01,.01,.2/15];
+ for(const p of[0,1,2]){A.setPart(p);A.salta();R['parte'+(p+1)]=[];for(const i of[0,1,2]){if(i||p===0&&A.S().u[p]!==0){A.setU(i);A.salta()}await w(30);const m=mide(),x=m[2],e=m[3],v=p===1?K[p]*(1000-x)/x:K[p]*x/(1000-x),er=v*Math.hypot(dK[p],1000*e/(x*(1000-x))),t=V[p][i]*L[k[p]][i];R['parte'+(p+1)].push(`x1 ${m[0]/10} x2 ${m[1]/10} x ${x/10} ± ${e/10} barras ${m[4]} → ${v.toPrecision(4)} ± ${er.toPrecision(2)}; real ${t.toPrecision(4)}; ${((v-t)/er).toFixed(2)} errores`)}}
+ R.lab=L;return R})()
