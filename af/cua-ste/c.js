@@ -10,7 +10,7 @@ let S=initState();
 // La termopila recibe una parte fija de lo que radia el filamento y da una tensión proporcional, de milivoltios, que el amplificador multiplica. El voltímetro mide en la caja de conexiones: ve también la pequeña resistencia del cable de la lámpara.
 const ALF=4.82e-3,BET=6.76e-7,NRAD=4.183,KCON=.00344,CTH=.085,RSRC=.10,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3]; // pérdidas por conducción (W/K), capacidad calorífica (J/K) y resistencia interna de la fuente
 const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd()),TAK=()=>LAB.ta+273.15,rfil=T=>{const t=T-273.15;return LAB.r0*(1+ALF*t+BET*t*t)},prad=T=>LAB.cr*(Math.pow(T,NRAD)-Math.pow(TAK(),NRAD));
-const D={T:293,vt:0,vo:null,dr:0,out:0,I:0,V:0,E:0,tm:0,ov:0,s:['','',''],A:{},pb:0,pf:0,L:-1,dT:0};
+const D={T:293,vt:0,vo:null,dr:0,out:0,I:0,V:0,E:0,tm:0,ov:0,s:['','',''],A:{},pb:0,pf:0,f0:0,f1:0,L:-1,dT:0};
 function fis(dt){const p2=S.p===1,k=S.tr?0:S.k[S.p],E=p2?k:Math.max(0,1.01*k-1.72),Rs=RSRC+LAB.rc+(p2?.012:LAB.r1+1.1),T0=D.T; // fuerza electromotriz (eficaz en alterna, media en continua) y resistencia en serie con el filamento: fuente, cable, amperímetro y, en la primera parte, los 100 Ω
  {let t=0;while(t<dt-1e-9){const h=Math.min(.01,dt-t),I=E/(rfil(D.T)+Rs);D.T=Math.max(TAK(),D.T+h*(I*I*rfil(D.T)-prad(D.T)-KCON*(D.T-TAK()))/CTH);t+=h}}D.dT=(D.T-T0)/Math.max(dt,1e-3);
  const R=rfil(D.T);D.E=E;D.I=E/(R+Rs);D.V=D.I*(R+LAB.rc);
@@ -25,7 +25,7 @@ function luzL(f){const T=D.T*1.42,L=cuBrillo(T,2100),d=Math.sqrt(L);if(!f&&Math.
 drawView=(f=>function(cam,...a){if(cam===CAM)RES.mira();return f(cam,...a)})(drawView);
 // en cada fotograma: lo que se está moviendo. Las lecturas se renuevan unas tres veces por segundo, como en los aparatos
 function paso(dt){let mv=false;if(dt>0){fis(dt);D.tm-=dt;tRel=performance.now();if(D.tm<=0){D.tm=.36;if(lee())mv=true}}
- if(luzL())mv=true;for(const k of['pf','pb'])if(D[k]>0){D[k]=Math.max(0,D[k]-dt/.16);mv=true}
+ if(luzL())mv=true;for(const k of['pf','pb','f0','f1'])if(D[k]>0){D[k]=Math.max(0,D[k]-dt/.16);mv=true}
  if(giros(dt))mv=true;if(GOL.paso(dt)){mv=true;LAM.rotation.x=GOL.y(9.2,2.6,.011);LAM.rotation.z=GOL.y(8.1,2.8,.007,.6);TER.rotation.x=GOL.y(6.3,2.9,.007)}if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // con todo quieto solo cambian las cifras: se redibuja nada más ese trozo
@@ -34,9 +34,9 @@ let tRel=performance.now();setInterval(()=>{const t=performance.now(),dt=Math.mi
 const ANG=()=>({kf:FUE.ang(S.k[S.p]),mode:-AAN.mode(S.mo)*DEG,zero:-S.ze/ZR*135*DEG,gain:-AAN.gain(S.ga)*DEG,tau:-AAN.tau(S.ta)*DEG}),KG={kf:FUE.k.g,mode:AMP.k.mode.g,zero:AMP.k.zero.g,gain:AMP.k.gain.g,tau:AMP.k.tau.g};
 function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D.A[k]??a[k]);if(Math.abs(d)>1e-4){D.A[k]=a[k]-d*Math.exp(-dt*26);mv=true}else D.A[k]=a[k];KG[k].rotation.z=D.A[k]}return mv}
 // deja a la vista lo que hay en la parte p
-const monta=p=>{for(const q of[0,1])for(const g of PZ[q])g.visible=q===p;for(const k of['S','T']){const on=(k==='T')===TALL;CBS[k].c.visible=on;CBS[k].p.forEach((g,q)=>g.visible=on&&q===p);PLK[k].visible=on}};
-function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(BAN,l.ban);LAM.rotation.y=LAR();p(CAJ,l.caj);[[M1,l.m1],[M2,l.m2],[M3,l.m3]].forEach(([m,q],i)=>{m.at(...q);const a=q[2],[u,r]=l.rot?l.rot[i]:[0,0];ROT[i].visible=!!l.rot;ROT[i].position.set(q[0]+Math.sin(a)*r+u,0,q[1]+Math.cos(a)*r);ROT[i].rotation.y=a});monta(S.p);SC.updateMatrixWorld(true);luzL(true);wSync()}
-function wSync(){FUE.pon(!S.tr,S.tr);FUE.btn.g.position.z-=.0016*D.pf;AMP.btn.g.position.z=-.0024*D.pb;[M1,M2,M3].forEach((m,i)=>{m.pon(S.d[S.p][i],!!S.on[i],D.s[i])});
+const monta=p=>{for(const q of[0,1])for(const g of PZ[q])g.visible=q===p;for(const k of['S','T']){const on=(k==='T')===TALL;CBS[k].c.visible=on;CBS[k].p.forEach((g,q)=>g.visible=on&&q===p);for(const g of PLK[k])g.visible=on}};
+function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(BAN,l.ban);BAN.position.y=TALL?0:PEA;p(PEG,l.ban);PEG.visible=!TALL;LAM.rotation.y=LAR();p(CAJ,l.caj);[[M1,l.m1],[M2,l.m2],[M3,l.m3]].forEach(([m,q],i)=>{m.at(...q);const a=q[2],[u,r]=l.rot?l.rot[i]:[0,0];ROT[i].visible=!!l.rot;ROT[i].position.set(q[0]+Math.sin(a)*r+u,0,q[1]+Math.cos(a)*r);ROT[i].rotation.y=a});monta(S.p);SC.updateMatrixWorld(true);luzL(true);wSync()}
+function wSync(){FUE.pon(!S.tr,S.tr);FUE.btn.g.position.z-=.0016*D.pf;FUE.fij.forEach((b,i)=>b.g.position.z=-.0016*D['f'+i]);AMP.btn.g.position.z=-.0024*D.pb;[M1,M2,M3].forEach((m,i)=>{m.pon(S.d[S.p][i],!!S.on[i],D.s[i])});
  S.d[S.p].forEach((q,i)=>{const t=['Salida','<i>I</i>','<i>V</i>'][i]+' ('+PDI[q].un+')';if(CAP[i]._t!==t)CAP[i].innerHTML=CAP[i]._t=t})}
 const CAP=[0,1,2].map(()=>document.createElement('figcaption'));
 /* ================= lo que se oye ================= */
@@ -52,6 +52,7 @@ function setC(k,v,n){v=((Math.round(v)%n)+n)%n;if(v===S[k])return;S[k]=v;if(k===
 function setM(i,v){if(v===S.d[S.p][i])return;S.d[S.p][i]=v;SON.selector(PSO.m(i));sig()}
 function pOn(i){S.on[i]=S.on[i]?0:1;SON.boton(PSO.m(i),.8);sig()}
 function rearma(){D.pf=1;if(S.tr){S.tr=0;S.k[1]=Math.min(S.k[1],6);SON.interruptor(PSO.fue())}else SON.boton(PSO.fue(),.5);sig()} // al rearmar, el mando vuelve como mucho a 6 V, para que no salte otra vez
+const fijo=i=>()=>{D['f'+i]=1;SON.boton(PSO.fue(),.5);sig()}; // los de las salidas fijas: sin carga, solo ceden
 function descarga(){D.pb=1;SON.boton(PSO.amp());sig()}
 // Cambiar de parte es cambiar el montaje: la fuente pasa de continua a alterna (o al revés), se quita o se pone la resistencia de 100 Ω y el amperímetro cambia de borne. Mientras tanto, la bombilla se enfría
 function setP(p){if(p===S.p)return;S.p=p;S.tr=0;D.ov=0;D.vo=null;D.T=TAK();D.vt=0;for(const [g,t,s] of[[PSO.fue(),0,1],[PSO.fue(),.13,0],[PSO.caj(),.27,p],[PSO.m(1),.42,0]])SON.clavija(g,t,s);LUCES.a();fis(.02);D.tm=0;sig()}
@@ -61,15 +62,15 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('r0',.15,.18)&&
  LAB={};for(const k of['r0','rc','ta','cr','ka','r1','g1','g2','g3','of'])LAB[k]=+x[k];S={p:s.p?1:0,k:o.k.map((d,i)=>f(L(s.k,[])[i],0,FUE.max,d)),tr:0,mo:s.mo?1:0,ze:f(s.ze,-ZR,ZR,0),ga:e(s.ga,5,3),ta:e(s.ta,4,3),on:o.on.map((d,i)=>L(s.on,o.on)[i]?1:0),d:o.d.map((q,i)=>q.map((d,j)=>e(L(L(s.d,[])[i],[])[j],PDI.length-1,d)))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.06,.60],T:[.10,.60],P:[.06,.46]};
+const VW={S:[.03,.56],T:[.10,.60],P:[.06,.46]};
 // t: giro y altura en el móvil de pie, donde los polímetros quedan delante
 const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],enB=(x,y,d,a,e)=>()=>[PSO.w(BAN,x,y,0),d,(TALL?.0:BAN.rotation.y)+a,e];
-const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16,[.18,.62])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20,[.32,.80])},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},abt:{tap:descarga,dbl:false}};
+const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16,[.18,.62])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20,[.32,.80])},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},fi0:{tap:fijo(0),dbl:false},fi1:{tap:fijo(1),dbl:false},abt:{tap:descarga,dbl:false}};
 mando('kf',FUE.k,'fue',()=>ANG().kf,a=>setK(Math.round(FUE.val(a)*20)/20),(q,e)=>setK(S.k[S.p]+q*(e?ruedaGan(e,q,1.5,60):1)*.01),.0420,.0195,166);
 mando('kmo',AMP.k.mode,'amp',()=>ANG().mode,a=>setC('mo',a>0?1:0,2),pasoR(q=>setC('mo',q>0?1:0,2)));mando('kze',AMP.k.zero,'amp',()=>ANG().zero,a=>setN('ze',a/135*ZR,-ZR,ZR),(q,e)=>setN('ze',S.ze+q*(e?ruedaGan(e,q,1.35,30):1)*.001,-ZR,ZR));
 mando('kga',AMP.k.gain,'amp',()=>ANG().gain,a=>setC('ga',cercaDe(a,6,AAN.gain),6),pasoR(q=>setC('ga',cl(S.ga+q,0,5),6)));mando('kta',AMP.k.tau,'amp',()=>ANG().tau,a=>setC('ta',cercaDe(a,5,AAN.tau),5),pasoR(q=>setC('ta',cl(S.ta+q,0,4),5)));
 [M1,M2,M3].forEach((m,i)=>pMando(m,'p'+i,()=>S.d[S.p][i],v=>setM(i,v),()=>pOn(i)));
-tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fbt');tag(AMP.btn.B,'abt');tag(BAB,'ban');tag(TEB,'ter');tag(LAB_,'lam');tag(CJB,'caj');tag(REG.B,'caj');tocable(FUE.btn.g.parent,'fbt',.0080);tocable(AMP.btn.g.parent,'abt');
+tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fbt');tag(AMP.btn.B,'abt');tag(BAB,'ban');tag(TEB,'ter');tag(LAB_,'lam');tag(CJB,'caj');tag(REG.B,'caj');tocable(FUE.btn.g.parent,'fbt',.0080);FUE.fij.forEach((b,i)=>{tag(b.B,'fi'+i);tocable(b.g.parent,'fi'+i,.0080)});tag(PEB,'ban');tocable(AMP.btn.g.parent,'abt');
 {const m=new THREE.Mesh(new THREE.SphereGeometry(RBU,16,12),new THREE.MeshBasicMaterial({visible:false}));m.position.y=YBU;m.userData={pick:true,k:'lam',noFit:true};LAM.add(m)}
 const HLG={kf:[FUE.k.B]};
 
