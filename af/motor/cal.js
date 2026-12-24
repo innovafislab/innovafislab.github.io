@@ -4,11 +4,11 @@
 // El cero de la regla está en la cara de la pata fija y el del nonio, en la de la pata móvil: la lectura es la abertura.
 const CALR={x0:-13,x1:172,h:15,sw:40,vh:8,g:1.7}; // regla, corredera (ancho y alto de su parte del nonio) y lo que sobresale la corredera a la izquierda de su pata (mm)
 const CALU={uRoom:{value:1},uFr:{value:0},uSl:{value:0}}; // uFr: 1 en las vistas de frente de la ventana de medida; uSl: abertura (mm)
-// De frente, sin perspectiva, el acero se ilumina como en un banco con la luz arriba a la izquierda: brillo satinado que cambia a lo largo de la pieza, cantos claros arriba y oscuros abajo, veta fina, y las rayas grabadas en negro.
+// Cromado satinado: gris claro casi igual desde cualquier lado, sin llegar a espejo. De frente, sin perspectiva, el acero se ilumina como en un banco con la luz arriba a la izquierda: brillo satinado que cambia a lo largo de la pieza, cantos claros arriba y oscuros abajo, veta fina, y las rayas grabadas en negro.
 const STH=k=>'uniform float uFr,uSl;float gI=0.,gS=0.;vec3 acero(vec3 n,vec3 o,vec2 v){float b=texture2D(tN,vec2(o.x*7.,o.y*52.)).a,c=texture2D(tN,o.xy*9.).g,l=dot(n,normalize(vec3(-.42,.70,.72)))/.66;float g=.84+.26*exp(-pow((v.x+.010+v.y*.35)/.022,2.))+.12*exp(-pow((v.x-.036+v.y*.35)/.010,2.));return vec3(.520,.545,.572)*'+k+'*g*(.95+.10*b)*(.97+.06*c)*clamp(l,.18,1.42);}\n';
 const STE='if(uFr>.5){vec3 c=acero(normal,vOP,-vViewPosition.xy)*(1.-gS);gl_FragColor.rgb=mix(c,vec3(.012,.013,.015),gI)*uRoom;}';
 const NUMH=GLSL_NUM;
-const mSt=(k,frag,id)=>mat(k>.95?'#c9cdd0':'#b4b8bb',.32,.88,{scr:.2,cloud:.25,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:frag||'',end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
+const mSt=(k,frag,id)=>mat(k>.95?'#c9cdd0':'#b4b8bb',.44,.70,{scr:.2,cloud:.25,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:frag||'',end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
 // regla: milímetros, medios centímetros y centímetros numerados; sombra de la corredera sobre ella
 const BEAM='{vec2 p=vOP.xy*1000.,fw=fwidth(p);float px=max(max(fw.x,fw.y),.0001);if(vON.z>.7&&p.y>-.01){float in1=step(-.2,p.x)*step(p.x,150.2),f1=clamp((1./px-1.5)/1.5,0.,1.),f5=clamp((5./px-1.5)/1.5,0.,1.),hw=max(.058,.52*px);'+
  'float t=tick(p.x,1.,hw,px)*step(p.y,2.2)*f1;t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0)*f5);t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k)*clamp((HS/px-3.)/3.,0.,1.),un=cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6))*clamp((2.6/px-3.)/3.,0.,1.);gI=max(t,max(nk,un));'+

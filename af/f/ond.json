@@ -7,6 +7,21 @@
    0
   ],
   [
+   "la regla, de camino",
+   "__app.CM.show();for(let i=0;i<30;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "midiendo b",
+   "for(let i=0;i<500;i++)__app.paso(.01);__app.CM.set(0)",
+   0
+  ],
+  [
+   "de vuelta",
+   "__app.CM.hide();for(let i=0;i<500;i++)__app.paso(.01)",
+   400
+  ],
+  [
    "golpe",
    "__app.golpea('S');{let n=0;while(__app.D.seg.some(s=>s.hit)&&n++<900)__app.paso(.004)}",
    0
@@ -34,6 +49,11 @@
   [
    "pesa abajo",
    "__app.setW(0)",
+   0
+  ],
+  [
+   "midiendo b en un grande",
+   "__app.CM.show();for(let i=0;i<500;i++)__app.paso(.01);__app.CM.set(0)",
    0
   ]
  ],
@@ -77,6 +97,11 @@
    "cuerpo@h\\d+",
    "cuerpo@h\\d+",
    "piezas del calibre"
+  ],
+  [
+   "cuerpo@a1[89]",
+   "cuerpo@h\\d+",
+   "la barra, tocando las dos patas del calibre"
   ]
  ],
  "sujeto": [
@@ -87,6 +112,14 @@
   [
    "cuerpo@a68",
    "el portátil: la batería y el teclado pesan más que la tapa"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "el calibre, en la mano"
+  ],
+  [
+   "cuerpo@a4[23]",
+   "la regla, en la mano, al cambiarla de lado"
   ]
  ],
  "vistas": [
