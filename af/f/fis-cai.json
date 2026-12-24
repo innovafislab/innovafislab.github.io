@@ -1,0 +1,106 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "plataforma abajo",
+   "__app.setS(.10);for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "plataforma arriba",
+   "__app.setS(.80);for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cae la bola",
+   "__app.setS(.40);for(let i=0;i<300;i++)__app.paso(.01);__app.soltar();for(let i=0;i<20;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "en la plataforma de contacto",
+   "for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "vuelve arriba",
+   "__app.soltar();for(let i=0;i<30;i++)__app.paso(.01)",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "CabV",
+   "MESA",
+   "los cables que cambian de forma se comprueban aparte, en fis-cai_beh.js"
+  ],
+  [
+   "cronC",
+   "cuerpo@",
+   "clavija de la alimentación en su conector"
+  ],
+  [
+   "abraC",
+   "platC",
+   "la abrazadera va atornillada a la plataforma"
+  ],
+  [
+   "baseC",
+   "platC",
+   "la plataforma de abajo se apoya en la base"
+  ],
+  [
+   "bornN",
+   "platC",
+   "hembrilla en su taladro"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   -0.2,
+   0.3,
+   1.2,
+   -0.05,
+   0.5,
+   0
+  ],
+  [
+   "plataforma",
+   -0.4,
+   0.3,
+   0.35,
+   -0.03,
+   0.55,
+   0.0
+  ],
+  [
+   "base",
+   -0.2,
+   0.6,
+   0.6,
+   -0.04,
+   0.03,
+   0.0
+  ],
+  [
+   "cronometro",
+   0.2,
+   0.5,
+   0.5,
+   -0.28,
+   0.05,
+   0.05
+  ]
+ ],
+ "sujeto": [
+  [
+   "cuerpo@a16",
+   "la bola, mientras cae"
+  ]
+ ]
+}

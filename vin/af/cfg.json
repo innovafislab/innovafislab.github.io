@@ -1194,5 +1194,26 @@
    2560
   ],
   "corner": "TR"
+ },
+ "fis-cai": {
+  "file": "_fis-cai.html",
+  "h4": "Caída libre",
+  "name": "fis-caida-libre",
+  "lab": "fisica",
+  "view": [
+   -0.3,
+   0.24,
+   0.85,
+   -0.105,
+   0.119,
+   0.0
+  ],
+  "js": "__app.setS(.22);__app.applyState();__app.soltar();for(let i=0;i<4000&&__app.D.t<.135;i++)__app.paso(.001);window.__frz=true;",
+  "wait": 600,
+  "crop": [
+   44,
+   150,
+   2764
+  ]
  }
 }

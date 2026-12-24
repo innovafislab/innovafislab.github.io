@@ -1,6 +1,5 @@
-/* ================= plano inclinado: perfiles de aluminio, transportador, carro, pesas de botón, pinzas y muñones de la varilla ================= */
+/* ================= plano inclinado: transportador, carro, pesas de botón, pinzas y muñones de la varilla (los perfiles de aluminio, en fis_alu.js) ================= */
 // De la foto del 24 de noviembre de 2021 (01_Fisica/Plano_inclinado). Las medidas salen de la propia foto: con la cámara ajustada a los perfiles y al transportador, y el dinamómetro de 2 N como patrón. Sin marcas
-MF.anz=mat('#bfbfbd',.37,.82,{grain:.000004,gs:.010,cloud:.07,scr:.26,dust:.012,id:'anz',frag:'{float b=texture2D(tN,vec2(vOP.x*2.3+.1,vOP.y*47.+vOP.z*39.)).a;diffuseColor.rgb*=.965+.07*b;roughnessFactor*=.90+.20*b;}'}); // aluminio anodizado, satinado, con una veta muy fina a lo largo
 MF.azc=mat('#1a3270',.44,0,{grain:.000016,gs:.020,cloud:.20,scr:.36,wear:.50,wcol:'#566d9f',dust:.035,id:'azc'});      // plástico azul del carro, mecanizado
 MF.roc=mat('#9e1d22',.36,0,{grain:.000008,gs:.020,cloud:.16,scr:.28,wear:.25,wcol:'#bd6163',dust:.025,id:'roc'});      // plástico rojo de las ruedas
 MF.roi=mat('#a81d22',.42,0,{grain:.000010,gs:.022,cloud:.14,scr:.22,dust:.02,id:'roi'});                               // plástico rojo del índice
@@ -12,16 +11,6 @@ MF.lzz=mat('#1b56a4',.36,0,{grain:.000006,gs:.02,cloud:.15,id:'lzz'});          
    R: radio del transportador; xv, yv, uv, vv, zv, rv, Lv: muñón de la varilla en la base y en el plano, su plano, su radio y lo que sobresale del muñón de abajo; ud, vd: el gancho de arriba y el eje del dinamómetro; up: las dos pinzas */
 const PLI={h:34.5,hb:24.9,zb:33.35,x0:-7.4,x1:662,zp:31.35,vb:-9.3,vl:12.3,zm:26.6,vm:16.9,u0:-9.3,u1:657.5,R:88.7,xv:273,yv:14,uv:275,vv:1.5,zv:-43.4,rv:5,Lv:415,ud:726.3,vd:32.3,up:[534,630]};
 
-/* ----- perfil extruido: sección cerrada S, [z, y, radio de la esquina] en mm, en sentido contrario a las agujas (z a la derecha, y arriba), a lo largo de x por las estaciones X ----- */
-// fy(x, y, z): altura de cada punto en cada estación, para los extremos recortados; devuelve [y, nx, ny] o nada
-function perfilX(S,X,o={}){const R=prof(S.map(p=>p[2]===undefined?[mm(p[0]),mm(p[1])]:[mm(p[0]),mm(p[1]),mm(p[2])]),o.f??.00025,true,o.cell||.012,o.fs||2),m=R.length,P=[],N=[],I=[],U=[];
- for(const x of X)for(const q of R){const c=o.fy&&o.fy(x,q[1]*1000,q[0]*1000);P.push(mm(x),c?mm(c[0]):q[1],q[0]);if(c&&c[1]!==undefined&&q[3]<-.5)N.push(c[1],c[2],0);else N.push(0,q[3],q[2]);U.push(0,0)}
- for(let i=0;i<X.length-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1;I.push(a,c,b,b,c,d)}
- // los dos extremos, planos
- for(const e of[0,X.length-1]){const s=e?1:-1,x=X[e],K=[],T=[];for(let j=0;j<m-1;j++){const q=R[j],r=R[(j+m-2)%(m-1)];if(Math.hypot(q[0]-r[0],q[1]-r[1])>1e-6){const c=o.fy&&o.fy(x,q[1]*1000,q[0]*1000);K.push(new THREE.Vector2(q[0],c?mm(c[0]):q[1]))}}
-  const b0=P.length/3;for(const k of K){P.push(mm(x),k.y,k.x);N.push(s,0,0);U.push(0,0)}for(const t of THREE.ShapeUtils.triangulateShape(K,[]))T.push(...(s>0?[t[0],t[2],t[1]]:t));for(const t of T)I.push(b0+t)}
- return geo(P,N,I,U)}
-const pasosX=(a,b,d)=>{const n=Math.max(1,Math.round((b-a)/d));return Array.from({length:n+1},(_,i)=>a+(b-a)*i/n)};
 
 /* ----- la base: canal boca abajo, dos pies de chapa, bisagra y transportador ----- */
 const G_BAS=()=>{const {hb,zb,x0,x1}=PLI,e=2;return perfilX([[zb,3.3],[zb,hb,.7],[-zb,hb,.7],[-zb,3.3],[-zb+e,3.3],[-zb+e,hb-e],[zb-e,hb-e],[zb-e,3.3]],pasosX(x0,x1,13),{cell:.013,fs:3})},

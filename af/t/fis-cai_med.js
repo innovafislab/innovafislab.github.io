@@ -1,0 +1,5 @@
+// Caída libre (Física), medida como un alumno: quince distancias, de 10 a 80 cm, leídas en la regla al medio milímetro; tres tiempos en cada una; g sale de la pendiente de s frente al cuadrado del tiempo medio
+(()=>{const A=__app,D=A.D;let T=0;const st=t=>{T+=t;for(let i=0;i<t/.02;i++)A.paso(.02)},med=v=>v.reduce((a,b)=>a+b)/v.length,tab=[],X=[],Y=[];
+for(let i=0;i<15;i++){A.setS(.10+.05*i);st(1.2);const s=Math.round((A.PUP.position.y-.040)*2000)/2000,t=[];for(let k=0;k<3;k++){A.soltar();while(!D.med)st(.02);st(.8);t.push(+A.TMP.s);A.soltar();st(1)}X.push(med(t)**2);Y.push(s);tab.push([s,...t])}
+const n=X.length,mx=med(X),my=med(Y);let s=0,sx=0,sy=0;X.forEach((x,i)=>{s+=(x-mx)*(Y[i]-my);sx+=(x-mx)**2;sy+=(Y[i]-my)**2});const a=s/sx,b=my-a*mx;let r2=0;X.forEach((x,i)=>r2+=(Y[i]-a*x-b)**2);const q=Math.sqrt(r2/(n-2));
+return {tab,g:+(2*a).toFixed(3),eg:+(2*q/Math.sqrt(sx)).toFixed(3),b:+b.toFixed(5),eb:+(q*Math.sqrt(1/n+mx*mx/sx)).toFixed(5),r:+(s/Math.sqrt(sx*sy)).toFixed(7),min:+(T/60).toFixed(1)}})()
