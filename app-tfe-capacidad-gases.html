@@ -1542,7 +1542,7 @@ const sobra=(()=>{const L=[],p=V3(),d=V3(),st=document.createElement('style'),di
  insDraw=function(){if(!WIN){let c=false;for(const s of L)c=mira(s)||c;if(c)VRS++}dibuja()};
  return (el,f)=>{L.push({el,f,g:el.closest('figure'),on:false})}})();
 /* ================= los sonidos del experimento (prácticas de Termodinámica) ================= */
-// Todo se genera aquí, sin archivos: ruido filtrado para el gas y los roces, y golpes hechos con los modos propios de cada material. El navegador solo deja sonar después del primer toque del usuario.
+// Los golpes, las teclas, los roces y las llaves son grabaciones, las de cada práctica (grab.js, que hace af/t/tfe_graba.py): SON.toca. El gas y los roces de fondo son ruido filtrado. Solo suena lo que en el laboratorio se oye, y tan bajo como allí: una fuente, un medidor o un osciloscopio encendidos no hacen ruido. El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g}): un sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe, SON.roce, SON.boton…: sonidos sueltos. p: punto de la escena del que sale (para el estéreo)
 const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localStorage.getItem(K)!=='0'}catch(e){}const N={},C={},Q={},G={},CUR=Float32Array.from({length:17},(_,i)=>Math.sin(i/16*Math.PI/2)),v3=V3(),
  // ruidos: b, blanco; r, rosa; m, marrón (grave)
@@ -1551,13 +1551,13 @@ const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localSto
  pan=p=>{if(!p||!c.createStereoPanner)return 0;v3.copy(p).project(CAM);return v3.z>1?0:cl(v3.x*.65,-.7,.7)},
  sal=(p,v)=>{const g=c.createGain();g.gain.value=v;if(c.createStereoPanner){const s=c.createStereoPanner();s.pan.value=pan(p);g.connect(s);s.connect(M)}else g.connect(M);return g},
  filt=(f,d)=>{let a=d;const L=[];for(const [t,q,Qf,G] of[...f].reverse()){const b=c.createBiquadFilter();b.type=t;b.frequency.value=q;b.Q.value=Qf??.7;if(G!==undefined)b.gain.value=G;b.connect(a);a=b;L.unshift(b)}return [a,L]},
- abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.9;const q=c.createDynamicsCompressor();q.threshold.value=-16;q.ratio.value=5;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
+ abre=()=>{if(!on||document.hidden)return;if(!c){const X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{c=new X({latencyHint:'interactive'})}catch(e){return}M=c.createGain();M.gain.value=.6;const q=c.createDynamicsCompressor();q.threshold.value=-16;q.ratio.value=5;q.attack.value=.004;q.release.value=.16;M.connect(q);q.connect(c.destination);for(const f of A)f()}if(c.state==='suspended')c.resume().catch(()=>{})},
  vale=()=>on&&c&&c.state==='running';
  const O={get on(){return on},get mudo(){return !on},get c(){return c},abre,vale,tic(){}, // mudo y tic: lo que espera el motor común
   alAbrir(f){A.push(f);if(c)f()},
   capa(id,o){Q[id]=o},
   // nivel v (0 a 1 o más) y multiplicador del tono k; t: lo que tarda en llegar
-  pon(id,v,k=1,t=.08){if(typeof id==='boolean'){if(id===on)O.pasa();return}if(!vale())return;let q=C[id];const o=Q[id];if(!q){if(v<=1e-4)return;const g=c.createGain();g.gain.value=0;const s=c.createStereoPanner?c.createStereoPanner():null;if(s){g.connect(s);s.connect(M)}else g.connect(M);if(o.osc){for(const [f,a] of o.osc){const x=c.createOscillator(),y=c.createGain();x.frequency.value=f;x.type=o.onda||'sine';y.gain.value=a;x.connect(y);y.connect(g);x.start()}q=C[id]={g,s,L:[]}}else{const [e,L]=filt(o.f,g),b=c.createBufferSource();b.buffer=ruido(o.r||'b');b.loop=true;b.connect(e);b.start(0,Math.random()*2);q=C[id]={g,s,L}}}
+  pon(id,v,k=1,t=.08){if(typeof id==='boolean'){if(id===on)O.pasa();return}if(!vale())return;let q=C[id];const o=Q[id];if(!q){if(v<=1e-4)return;const g=c.createGain();g.gain.value=0;const s=c.createStereoPanner?c.createStereoPanner():null;if(s){g.connect(s);s.connect(M)}else g.connect(M);const [e,L]=filt(o.f,g),b=c.createBufferSource();b.buffer=ruido(o.r||'b');b.loop=true;b.connect(e);b.start(0,Math.random()*2);q=C[id]={g,s,L}}
    const T=c.currentTime,w=o.t?1+o.t*(Math.random()-.5):1;q.g.gain.setTargetAtTime(Math.max(0,v)*o.g*w,T,t);if(q.L.length&&k!==q.k){q.k=k;q.L.forEach((b,i)=>b.frequency.setTargetAtTime(Math.min(o.f[i][1]*k,c.sampleRate*.45),T,t))}if(q.s&&o.p)q.s.pan.setTargetAtTime(pan(typeof o.p==='function'?o.p():o.p),T,.1)},
   // un sonido que se compone aquí y se repite, como el de un motor: bucle(id, {hace(frecuencia de muestreo) → muestras, g, p}); marcha(id, nivel, velocidad)
   bucle(id,o){Q[id]=o},
@@ -2097,7 +2097,7 @@ const ALC=.62,GRI=new THREE.Group();GR.add(GRI);const CRO=cronoA(GRI,null,MV,4);
  correa(B,[[-7,36.4],[-8.4,40.5],[-20,44],[-34,42],[-46,33],[-52,20],[-51,6],[-58,2],[-64,9],[-65,22],[-59,37],[-44,49.5],[-26,54],[-10,52.5],[2,47],[7.6,40.5],[6.6,36.4]]);B.done()}enchufeM(1);
 // [x, z, giro] de cada cosa, en apaisado (S) y en vertical (T). b: botella; k: giro de la llave de tres vías; ho: el brazo por el que sale la manguera; m: manómetro; mt: giro de su trípode; t: fuente; e: estación, encima de la fuente; i: pulsador; a, v: amperímetro y voltímetro; r: cronómetro
 // en apaisado, todo en fila, para que nada tape a nada: amperímetro, manómetro, voltímetro, botella y fuente; delante, solo lo que es bajo
-const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.165,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.548,-.020,.05],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[-.122,-.250,.33],k:.76,ho:1,m:[.106,-.372,0],mt:0,t:[.116,-.022,0],e:[0,-.0230],i:[.062,.160,0],a:[-.280,.200,.05],v:[-.170,.200,0],r:[.196,.150,-.06]}};
+const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.080,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.556,-.006,.38],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[-.122,-.250,.33],k:.76,ho:1,m:[.106,-.372,0],mt:0,t:[.116,-.022,0],e:[0,-.0230],i:[.062,.160,0],a:[-.280,.200,.30],v:[-.170,.200,0],r:[.196,.150,-.06]}};
 const MLA=(L,k)=>MX(L[k][0],k==='b'?YTA:0,L[k][1],0,L[k][2]);
 /* ================= cables y manguera, en cada disposición ================= */
 // las doce clavijas, dos por cable, cada una girada hacia donde va su cable. En cada electrodo, la del voltímetro va pegada a él, y encima, la del circuito: así ningún cable cruza a otro en la mesa
@@ -2105,15 +2105,15 @@ const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,.55,-.5,0,0,-h,2.
 // por dónde pasa cada cable: puntos [x, z] en la mesa o [x, altura, z]
 const WCA={S:[
   [[.226,.0300,.012],[.196,.0060,.034],[.160,.0060,.056]],
-  [[.020,.0040,.094],[-.040,.104],[-.160,.106],[-.320,.092],[-.460,.074],[-.540,.0030,.060],[-.566,.0100,.044]],
-  [[-.524,.0260,.062],[-.498,.0130,.098],[-.450,.0040,.122],[-.340,.132],[-.160,.142],[-.030,.150],[.028,.0060,.150],[.062,.0300,.146]],
+  [[.020,.0040,.094],[-.040,.104],[-.160,.106],[-.320,.092],[-.440,.080],[-.5225,.0030,.0671],[-.5523,.0100,.0604]],
+  [[-.5067,.0260,.0638],[-.4705,.0130,.0894],[-.420,.0040,.120],[-.340,.132],[-.160,.142],[-.030,.150],[.028,.0060,.150],[.062,.0300,.146]],
   [[.236,.0480,.100],[.250,.0220,.066],[.252,.0050,.040],[.250,.016]],
   [[.092,.0050,.028],[.066,.006],[.020,.000],[-.030,.012],[-.082,.0030,.034],[-.106,.0060,.040]],
   [[.020,.0050,.052],[-.020,.058],[-.070,.068],[-.110,.0030,.070],[-.1310,.0060,.052]]],
  T:[
   [[.046,.0400,.016],[.030,.0400,.016]],
-  [[-.084,.0040,.060],[-.130,.076],[-.210,.080],[-.290,.082],[-.336,.112],[-.346,.170],[-.344,.226],[-.326,.0040,.266],[-.304,.0130,.262]],
-  [[-.266,.0260,.272],[-.236,.0130,.300],[-.186,.0040,.312],[-.100,.310],[-.030,.0060,.272],[-.010,.0300,.215]],
+  [[-.084,.0040,.060],[-.130,.076],[-.210,.080],[-.290,.082],[-.336,.112],[-.346,.170],[-.338,.240],[-.3082,.0040,.2753],[-.2879,.0130,.2660]],
+  [[-.2486,.0260,.2663],[-.2126,.0130,.2860],[-.168,.0040,.306],[-.100,.310],[-.030,.0060,.272],[-.010,.0300,.215]],
   [[.116,.0500,.112],[.114,.0260,.088],[.102,.0050,.064],[.080,.034]],
   [[.004,.0050,.026],[-.006,.080],[-.026,.156],[-.062,.0040,.222],[-.094,.0075,.250],[-.122,.0110,.266]],
   [[-.066,.0050,.050],[-.060,.110],[-.074,.186],[-.102,.244],[-.134,.0040,.270]]]};
@@ -2425,7 +2425,7 @@ function teclas(dt){let m=false;for(let i=0;i<3;i++){D.bq[i]=Math.max(0,D.bq[i]-
  if(D.pq>0){D.pq=Math.max(0,D.pq-dt*2.6);D.po=1-D.pq;if(!D.pq)D.po=0;m=true}
  for(const [k,q,v] of[['k',S.ll,2.6],['b',D.on,16],['kv',S.v,34],['ka',S.a,12],['ks',S.se,14]])if(hacia(D,k,q,v,dt))m=true;if(VOL.paso(S.vv,dt))m=true;if(AMP.paso(S.va,dt))m=true;return m}
 let uM=0,uT=0; // cómo estaba el aceite la última vez que se dibujó, y cuándo se dio el último paso
-function paso(dt){if(dt<=0)return true;if(D.on&&dt>.25)dt=.25;avanza(dt);cronometra(dt);const t=teclas(dt),g=GOL.paso(dt);pieza();uM=D.m;uT=performance.now();const p=pantallas(dt);suena(dt);const a=aireStep(dt);
+function paso(dt){if(dt<=0)return true;if(D.on&&dt>.25)dt=.25;avanza(dt);cronometra(dt);const t=teclas(dt),g=GOL.paso(dt);pieza();uM=D.m;uT=performance.now();const p=pantallas(dt);const a=aireStep(dt);
  return !!(t||g||p||a||GOL.t<2.2||D.on||S.cro||D.ev.length||D.I>2e-4||D.q>1e-3||Math.abs(D.mv)>1.2e-3||D.th>.03)}
 // con todo quieto, el aire sigue enfriándose muy despacio: se cuenta sin dibujar, y solo se vuelve a dibujar cuando el aceite se ha movido una décima de milímetro o cambia una cifra
 setInterval(()=>{const n=performance.now(),q=(n-uT)/1000;if(RUN||document.hidden||window.__frz||WIN||q<.25)return;uT=n;avanza(Math.min(q,1));if(pantallas(Math.min(q,1))||S.hora||Math.abs(D.m-uM)*HPA>1.2e-4){uM=D.m;pieza();VRS++;invalidate()}},300);
@@ -2434,7 +2434,7 @@ const sig=()=>{mcSync();invalidate()};
 const enG=(g,x,y,z)=>V3(x,y,z).applyMatrix4(g.matrixWorld),PPU=()=>enG(GP,PK.p[0],PK.H,PK.p[1]),PLL=()=>enG(GB,0,YK,0),PFU=()=>enG(GF,FUN.kx[0],FUN.y0+FUN.ky,.012),PCR=()=>enG(GR,.02,.030,0),PES=()=>enG(GE,0,.02,0),PBO=()=>enG(GB,0,.2,0);
 function teclaC(i,v=.9){D.bq[i]=.13;SON.toca('pulsa',{v:.20*v,k:1.55,p:PCR()});SON.toca('suelta',{v:.12*v,k:1.6,t:.11,p:PCR()})}
 function calienta(on){on=on?1:0;if(on===D.on)return;D.on=on;D.ev=on?[[D.ck+mano(),1]]:[...D.ev,[Math.max(D.ck+mano(),D.ev.length?D.ev[D.ev.length-1][0]+.01:0),0]];D.tt=Math.min(D.tt,.05);SON.toca(on?'pulsa':'suelta',{v:on?.50:.40,p:PPU()});sig()}
-function llave(a){S.ll=a===undefined?1-S.ll:a?1:0;SON.grifo(PLL());if(S.ll&&Math.abs(D.dp)>8)SON.aire(PLL(),Math.abs(D.dp)/100);sig()}
+function llave(a){S.ll=a===undefined?1-S.ll:a?1:0;SON.grifo(PLL());sig()}
 let tuV=7.5;const roceM=p=>SON.roce({f:[['bandpass',1400,2.2]],v:.012,a:.005,d:.022,p});
 function setV(v){v=Math.round(cl(v,0,VMX)*10)/10;if(v===S.v)return;S.v=v;if(Math.abs(v-tuV)>=.25){tuV=v;roceM(PFU())}sig()}
 function setA(a){a=Math.round(cl(a,0,AMX)*20)/20;if(a===S.a)return;S.a=a;roceM(PFU());sig()}
@@ -2487,10 +2487,6 @@ SON.graba({"tecla":"//tAxAAABvRhSVQRgAF/mO83EpAAhQCAABFveRABmMAFkBf4iIiC3iIVOAYv
 {const t0=SON.tecla.bind(SON);SON.tecla=(p,v=1)=>{SON.toca('tecla',{v:.34*v,p,k:.96+.08*Math.random()})||t0(p,v)}}
 // el macho esmerilado al girar en su vaso y, al final, el tope: la botella lo repite un poco
 SON.grifo=p=>{if(!SON.toca('esmeril',{v:.42,p}))return;SON.toca('vidrio',{v:.10,k:1.5,t:.37,p,dur:.22,s:.12});SON.toca('vidrio',{v:.035,k:.62,t:.385,p})};
-SON.aire=(p,v)=>SON.roce({r:'b',f:[['bandpass',2600,.6],['highpass',700]],v:Math.min(.20,.11*v),a:.02,d:.36,p,t:.20});
-// el transformador de la fuente, que zumba algo más cuando da corriente
-SON.capa('zum',{osc:[[100,1],[200,.55],[300,.40],[400,.16],[600,.08]],g:.0105,p:()=>enG(GF,0,.07,-.12)});
-let sT=9;function suena(dt){sT+=dt;if(sT<.09)return;sT=0;SON.pon('zum',.75+.5*Math.min(1,D.I*S.v/2)*D.on)}
 
 /* ================= piezas que se manejan ================= */
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}
