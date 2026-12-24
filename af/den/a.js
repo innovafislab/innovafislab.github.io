@@ -100,11 +100,11 @@ const BRA=new THREE.Group();BRA.position.set(PX,PY,0);SC.add(BRA);const BRB=new 
 // xv(v, m): sitio de una pesa que marca v en una escala de fondo m
 const xv=(v,m)=>XS0-LSC*v/m;
 {const r=n=>'('+(+n).toFixed(4)+')',sc=(id,y0,up)=>mat('#cdd0d2',.36,.70,{brush:2,cloud:.2,scr:.3,id,uniforms:uD,head:GLSL_NUM+'float coma(vec2 q,float v,float n){float W=(n+1.)*ADV+.22,x=q.x+W*.5,px=max(fwidth(q.x),1e-4),e=pow(10.,n),I;vec2 dx=dFdx(q),dy=dFdy(q);if(x<ADV)I=glyph(vec2(x,q.y),floor(v/e+.01),dx,dy);else{float i=floor((x-ADV-.22)/ADV);I=i<0.||i>=n?0.:glyph(vec2(x-ADV-.22-i*ADV,q.y),mod(floor(v/pow(10.,n-1.-i)+.01),10.),dx,dy);}vec2 c=vec2(x-ADV-.09,q.y);float p=clamp((.085-length(c-vec2(0.,.235)))/px+.5,0.,1.),t=clamp((.045-abs(c.x+.02-(c.y-.235)*.35))/px+.5,0.,1.)*step(.045,c.y)*step(c.y,.235);return max(I,max(p,t));}',
-  frag:`if(vON.z>.7){vec2 p=vOP.xy*1000.-vec2(0.,${r(y0)});float px=max(max(fwidth(p.x),fwidth(p.y)),1e-4),u=${r(XS0*1000)}-p.x,I=0.,in1=step(-.3,u)*step(u,${r(LSC*1000)}+.3);`+(up?
+  frag:`if(vON.z>.7){vec2 p=vOP.xy*1000.-vec2(0.,${r(y0)});vec2 fw=max(fwidth(p),vec2(1e-4));float px=fw.x,u=${r(XS0*1000)}-p.x,I=0.,in1=step(-.3,u)*step(u,${r(LSC*1000)}+.3);`+(up?
   // escala de arriba: 0 a 0,2, con una raya cada 0,001 (1,025 mm) y un número cada 0,02
-  `float P=${r(LSC*5)},t=tick(u,P,.075,px)*step(p.y,-1.55)*clamp((P/px-1.4)/1.4,0.,1.);t=max(t,tick(u,P*5.,.09,px)*step(p.y,-1.05)*clamp((P*5./px-1.4)/1.4,0.,1.));t=max(t,tick(u,P*10.,.12,px)*step(p.y,-.55));I=t*in1;float k=floor(u/(P*20.)+.5),h=2.35;I=max(I,step(-.5,k)*step(k,10.5)*coma(vec2(p.x-${r(XS0*1000)}+k*P*20.,p.y+.35)/h,k*200.,4.)*clamp((h/px-3.)/3.,0.,1.));`:
+  `float P=${r(LSC*5)},t=tick(u,P,.075,px)*step(p.y,-1.55);t=max(t,tick(u,P*5.,.09,px)*step(p.y,-1.05));t=max(t,tick(u,P*10.,.12,px)*step(p.y,-.55));I=t*in1;float k=floor(u/(P*20.)+.5),h=2.35;I=max(I,step(-.5,k)*step(k,10.5)*coma(vec2(p.x-${r(XS0*1000)}+k*P*20.,p.y+.35)/h,k*200.,4.)*ver(h,fw));`:
   // escala de abajo: 0 a 2, con una raya en cada muesca (0,1; 10,25 mm) y un número cada dos
-  `float P=${r(LSC*50)};I=tick(u,P,.14,px)*step(1.9,p.y)*in1;float k=floor(u/(P*2.)+.5),h=3.6;I=max(I,step(-.5,k)*step(k,10.5)*coma(vec2(p.x-${r(XS0*1000)}+k*P*2.,p.y+2.6)/h,k*20.,2.)*clamp((h/px-3.)/3.,0.,1.));`)+
+  `float P=${r(LSC*50)};I=tick(u,P,.14,px)*step(1.9,p.y)*in1;float k=floor(u/(P*2.)+.5),h=3.6;I=max(I,step(-.5,k)*step(k,10.5)*coma(vec2(p.x-${r(XS0*1000)}+k*P*2.,p.y+2.6)/h,k*20.,2.)*ver(h,fw));`)+
   'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),I);metalnessFactor*=1.-I;}'}),ac=mat('#cdd0d2',.36,.70,{brush:2,cloud:.2,scr:.3,id:'bra'});
  // regla de abajo, con las 21 muescas en su canto de arriba
  BRB.add(rbox(.2670,.0092,.0030,.0004,.0055),sc('bra0',0,false),MX(.0715,.0016,0));{const x=[-.0620];for(let k=20;k>=0;k--){const q=xv(k/10,2);x.push(q-.0013,q+.0013)}x.push(.2050);for(let i=0;i<x.length;i+=2)BRB.add(rbox(x[i+1]-x[i],.0024,.0030,.0004,.006),ac,MX((x[i]+x[i+1])/2,.0070,0))}
@@ -124,3 +124,5 @@ const JI=[(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g),r=.0011,
 JI.forEach((o,i)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h+.006,.0190).translate(0,-o.h/2+.001,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'j'+i,noFit:true};o.g.add(c)}); // la caja invisible facilita cogerlas
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(TKN,BRA,FLO,...JI.map(j=>j.g));
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

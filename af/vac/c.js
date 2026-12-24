@@ -16,10 +16,12 @@ function flow(h){const A=Math.PI*(LAB.D/2000)**2;D.q=!S.p&&D.tp<.35?qO(S.y):0;S.
 function vacia(dt){const v=CM.on&&S.m===1;if(!v&&!D.as)return false;if(!D.as){D.as=1;D.y=S.y;D.ta=D.tp;D.ga=D.gr}const a=Math.max(.02,S.y-YMN)/1.5,ir=(k,x,r)=>{D[k]+=cl(x-D[k],-dt/r,dt/r)};
  if(v){ir('ta',0,.25);ir('ga',0,.2);if(D.ta<.35)D.y=Math.max(YMN,D.y-a*dt);D.q=D.ta<.35&&D.y>YMN+1e-6?Math.max(12,qO(D.y)):0}
  else{D.q=0;const ll=D.y<S.y-1e-6;ir('ta',ll?1:D.tp,.25);if(D.ta>=1&&ll)D.y=Math.min(S.y,D.y+a*dt);ir('ga',ll&&D.ta>=1?1:D.gr,.2);if(!ll&&Math.abs(D.ta-D.tp)<1e-6&&Math.abs(D.ga-D.gr)<1e-6)D.as=0}return true}
-function paso(dt){if(dt<=0)return true;const mv=CM.paso(dt)|vacia(dt);if(D.as){D.t+=dt;wSync(dt);return !CM.dentro()||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004}const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync(dt);
- const run=S.st===1||S.g||D.gr>0||D.tp!==a||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004;return run||!!mv}
+function paso(dt){if(dt<=0)return true;const cr=CR.paso(dt),mv=CM.paso(dt)|vacia(dt);if(D.as){D.t+=dt;wSync(dt);return cr||!CM.dentro()||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004}const n=Math.max(1,Math.ceil(dt/.02)),h=dt/n;for(let i=0;i<n;i++){flow(h);if(S.st===1)S.t+=h}D.t+=dt;const a=S.p?1:0;D.tp+=cl(a-D.tp,-dt/.28,dt/.28);D.gr+=cl((S.g?1:0)-D.gr,-dt/.35,dt/.35);wSync(dt);
+ const run=S.st===1||S.g||D.gr>0||D.tp!==a||D.q>0||JO.q>0||POOL.u.uIm.value.z>.004;return run||cr||!!mv}
+// el cronómetro: con PARCIAL/A CERO, parado, vuelve a cero
+const CR=cronoP(STW,{pos:V3(-.205,.015,.150),run:()=>S.st===1,marcha:()=>crono(),cero(){S.st=0;S.t=0}});
 // coloca el agua, los chorros, el tapón y el mando según el estado
-function wSync(dt=0){const t=D.t%1000,as=D.as,y=as?D.y:S.y,gr=as?D.ga:D.gr;LQU.uHl.value=YO+y;CAU.upd(YO+y);LQU.uRp.value.set(.0011*gr,t*26,0,0);CHR.set(chrTxt(S.t));
+function wSync(dt=0){const t=D.t%1000,as=D.as,y=as?D.y:S.y,gr=as?D.ga:D.gr;LQU.uHl.value=YO+y;CAU.upd(YO+y);LQU.uRp.value.set(.0011*gr,t*26,0,0);CHR.set(CR.txt);
  const e=ease(as?D.ta:D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);if(LQM.uniforms.uQa)LQM.uniforms.uQa.value[2].w=e<1?0:.0082;MAN.rotation.y=-gr*2.6;
  {const v=vO(Math.max(y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
  JI.visible=gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*gr}
@@ -27,7 +29,7 @@ function wSync(dt=0){const t=D.t%1000,as=D.as,y=as?D.y:S.y,gr=as?D.ga:D.gr;LQU.u
 const sig=()=>{mcSync();invalidate()};
 function grifo(){if(D.as||CM.on)return;S.g=S.g?0:S.y<YMX-.002?1:0;sig()}
 function tapon(){if(D.as||CM.on)return;S.p=S.p?0:1;sig()}
-function crono(){if(S.st===1)S.st=2;else{S.st=1;S.t=0}sig()}
+function crono(){CR.libre();if(S.st===1)S.st=2;else{S.st=1;S.t=0}sig()}
 function applyState(){D.tp=S.p;D.gr=S.g;D.q=0;JO.fin();D.as=0;CM.sync();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48))return;LAB={D:+x.D,d:+x.d,al:+x.al};S={y:f('y',YMN,YMX,YAB),g:0,p:s.p?1:0,t:f('t',0,1e5),st:s.st?2:0,m:s.m===1?1:0,q:f('q',.5,LAB.D,96)};if(!S.st)S.t=0}
@@ -42,7 +44,7 @@ const medir=i=>CM.ir(i);
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.30,.40],T:[-.62,.42],P:[-.26,.34]};
 function layout(){}
-const KEYS={gri:{tap:grifo,des:1,dbl:()=>[V3(GX,.25,GZ+.02),.36,-.2,.35]},tpn:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},tub:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},chr:{tap:crono,des:1,dbl:()=>[V3(-.205,.015,.150),.26,.05,.95]},...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
+const KEYS={gri:{tap:grifo,des:1,dbl:()=>[V3(GX,.25,GZ+.02),.36,-.2,.35]},tpn:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},tub:{tap:tapon,des:1,dbl:()=>[V3(XS,YO,0),.30,-.15,.30]},...CR.keys(()=>[V3(-.205,.015,.150),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YO+S.y,.03),.34,-.12,.16]}};
 tag(GRI,'gri');tag(MAN,'gri');tag(TAP,'tpn');tag(TUB,'tub');tag(DEP,'dep');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[MND],tpn:[TPN],chr:[STW.B]};
 
@@ -50,6 +52,7 @@ const HLG={gri:[MND],tpn:[TPN],chr:[STW.B]};
 // Recuadro: el depósito visto de frente a la altura del agua, para saber cuándo pasa por una marca
 const UPY=V3(0,1,0),PIN=mkPin('pinL','<figure class="niv"><div class="rz" role="img" aria-label="El nivel del agua visto de frente y de cerca, junto a la escala"></div><figcaption>Nivel del agua</figcaption></figure>','El nivel del agua y el cronómetro, de cerca',{cls:'lect fix',draw(br){const q=rectIn(PZ,br,0);drawOrtho(q,V3(TX+.010,YO+cl(D.as?D.y:S.y,.004,.38),0),V3(0,0,-1),UPY,.050,{near:.09,far:.09,e:['y',YO]})}}),PZ=PIN.el.querySelector('.rz');
 {const g=document.createElement('figure');g.innerHTML='<figcaption>Cronómetro</figcaption>';g.prepend(CHR.dom());PIN.el.append(g)}
+RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 
 /* ================= la presión del agua (vista añadida: en el laboratorio no se ve) ================= */

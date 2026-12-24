@@ -124,11 +124,11 @@ const CNT=ledDisp(),BAR=new Body(SC),PFM=mul(MX(HP[0],FLY,HP[1],0,BA),MX(0,0,0,0
  BAR.push(PFM);puertaF(BAR,CNT,{k:'bar',modo:0,per:true,bot:PFB,sel:PFK});for(const [k,h,c,a] of[['p',PFS.mas,'r',-82],['n',PFS.men,'b',-112]])BCL[k]=sale(PFM,clav(BAR,mul(pfSock(h),MX(0,0,.0016)),c,a));BAR.pop()}BAR.done();PFB.done();PFK.done();
 
 /* ================= fuente de alimentación, cables y cronómetro ================= */
-const PSX=.262,PSZ=-.300,PSR=-.20,FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}});FU.sit(PSX,PSZ,PSR);
+const PSX=.395,PSZ=-.400,PSR=-.22,FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}});FU.sit(PSX,PSZ,PSR);
 const CAB=new Body(SC);{const T=V3(0,0,1).transformDirection(MOM),ap=(e,l)=>{const q=e.p.clone().addScaledVector(e.d,l);return [q.x,q.y,q.z]};
  // del motor a la fuente: bajan de las clavijas, pasan uno a cada lado de la mordaza y siguen por la mesa
- cabo(CAB,MCL.n,FU.sal(FU.cl.n),[[XM+.018,.0190,.074],[XM+.027,.0140,.022],[XM+.029,.0066,-.030],[XM+.027,.0021,-.092],[XM+.022,.0021,-.160],[XM+.018,.0021,-.222]],{k:.014,k2:.022});
- cabo(CAB,MCL.p,FU.sal(FU.cl.p),[[XM-.018,.0190,.074],[XM-.028,.0140,.022],[XM-.030,.0066,-.030],[XM-.028,.0021,-.092],[XM-.018,.0021,-.160],[XM-.008,.0021,-.222]],{k:.014,k2:.022});
+ cabo(CAB,MCL.n,FU.sal(FU.cl.n),[[XM+.018,.0190,.074],[XM+.027,.0140,.022],[XM+.029,.0066,-.030],[XM+.028,.0021,-.092],[XM+.050,.0021,-.166],[XM+.094,.0021,-.236],[XM+.134,.0021,-.296]],{k:.014,k2:.022});
+ cabo(CAB,MCL.p,FU.sal(FU.cl.p),[[XM-.018,.0190,.074],[XM-.028,.0140,.022],[XM-.030,.0066,-.030],[XM-.027,.0021,-.092],[XM-.010,.0021,-.168],[XM+.036,.0021,-.244],[XM+.086,.0021,-.304]],{k:.014,k2:.022});
  cabo(CAB,...redA(FU.red(),PSX+.150,[[PSX+.118,-.600]]));
  // la barrera tiene su propia alimentación, de 5 V: dos hilos negros cortos, un manguito, el cable y el adaptador, enchufado a la red
  const c=[-.2360,.2080,-.1290],d=V3(-.10,-1,-.16).normalize(),n=BCL.p.p.clone().sub(BCL.n.p);n.addScaledVector(d,-n.dot(d)).normalize();const V=(l,e)=>[c[0]+d.x*l+n.x*e,c[1]+d.y*l+n.y*e,c[2]+d.z*l+n.z*e];
@@ -140,8 +140,10 @@ CAB.done();
 const CHM=MX(-.052,0,-.158,0,.24),STW=cronoM(CHM,[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 /* ================= la regla ================= */
 // De acero, de 20 cm, con las divisiones en un canto. Está en la mesa; para medir la anchura de la celda, ya parada, se apoya encima de ella, con las divisiones sobre los bordes de dentro. YTA: cara de arriba de la celda; ahí se ven, en los extremos, las juntas de las paredes con la tapa
-const RLN=200,YTA=YT+.007,RGL=new Body(SC);RGL.add(rbox((RLN+10)/1000,.024,.0010,.0003,.02,1),mat('#cfd3d6',.40,.55,{cloud:.2,scr:.3,id:'rgl',uniforms:uD,head:GLSL_NUM,frag:'{vec2 p=vec2(vOP.x*1000.+'+(RLN/2).toFixed(1)+',12.+vOP.y*1000.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4);if(vON.z>.7){float in1=step(-.2,p.x)*step(p.x,'+RLN+'.2),t=0.,y=p.y;t=max(t,tick(p.x,1.,.075,px)*step(y,4.6)*clamp((1./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,5.,.085,px)*step(y,6.4)*clamp((5./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,10.,.11,px)*step(y,8.2));t*=in1;float k=floor(p.x/10.+.5);const float HS=5.2;float nk=step(-.5,k)*step(k,20.5)*num(vec2((p.x-10.*k)/HS,(y-9.4)/HS),k)*clamp((HS/px-3.)/3.,0.,1.);float un=cm(vec2((p.x-3.2)/2.9,(y-10.4)/2.9))*clamp((2.9/px-3.)/3.,0.,1.);float I=max(t,max(nk,un));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),I);metalnessFactor*=1.-I;}}'}));RGL.done();
+const RLN=200,YTA=YT+.007,RGL=new Body(SC);RGL.add(rbox((RLN+10)/1000,.024,.0010,.0003,.02,1),mat('#cfd3d6',.40,.55,{cloud:.2,scr:.3,id:'rgl',uniforms:uD,head:GLSL_NUM,frag:'{vec2 p=vec2(vOP.x*1000.+'+(RLN/2).toFixed(1)+',12.+vOP.y*1000.),fw=max(fwidth(p),vec2(1e-4));if(vON.z>.7){float px=fw.x,in1=step(-.2,p.x)*step(p.x,'+RLN+'.2),t=0.,y=p.y;t=max(t,tick(p.x,1.,.075,px)*step(y,4.6));t=max(t,tick(p.x,5.,.085,px)*step(y,6.4));t=max(t,tick(p.x,10.,.11,px)*step(y,8.2));t*=in1;float k=floor(p.x/10.+.5);const float HS=5.2;float nk=step(-.5,k)*step(k,20.5)*num(vec2((p.x-10.*k)/HS,(y-9.4)/HS),k,dFdx(p)/HS,dFdy(p)/HS)*ver(HS,fw);float un=cm(vec2((p.x-3.2)/2.9,(y-10.4)/2.9))*ver(2.9,fw);float I=max(t,max(nk,un));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),I);metalnessFactor*=1.-I;}}'}));RGL.done();
 const reglaEn=(q,x=0,y=0)=>{const g=RGL.g;if(q){g.position.set(x,YTA+.0006+y,-.008);g.rotation.set(-Math.PI/2,0,0)}else{g.position.set(-.045,.0008,-.238);g.rotation.set(-Math.PI/2,0,.12)}};reglaEn(0);
 for(const s of[-1,1]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.0003,2*(HD+WF)-.0008).rotateX(-Math.PI/2).translate(s*A0,YTA+.0001,0),new THREE.MeshBasicMaterial({color:lin('#6d8986'),toneMapped:false}));q.userData.noFit=true;ROT.add(q)}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPR,FU.V.g,FU.A.g,FU.SW.g,FU.bot[0].g,BRB,BRS,RGL.g);
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

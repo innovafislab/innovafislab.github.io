@@ -41,3 +41,5 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,
 const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN,TAP,CAL);
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

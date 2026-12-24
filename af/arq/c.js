@@ -56,6 +56,7 @@ const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B];for(let i=0;i<3;
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),PIN=mkPin('pinL','','El dinamómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});AG.visible=AUGON}});
 PIN.el.append(fig('Dinamómetro (N)',RZ1));
+RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas sobre la esfera (vista añadida: en el laboratorio no se ve) ================= */
 // Negra, el peso; azul, el empuje; naranja, la fuerza que hace el dinamómetro, que es lo que marca. La escala es la misma para las tres y se adapta al dinamómetro que se usa

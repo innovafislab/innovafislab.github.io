@@ -4,7 +4,7 @@ const tag=(o,k)=>{const f=q=>{if(q.isMesh)q.userData.k=k};if(o.traverse)o.traver
 // Un lienzo por pantalla: se usa como textura en el aparato y, si hace falta, se copia tal cual en los recuadros de lectura
 class Disp{constructor(w,h,draw){this.c=document.createElement('canvas');this.c.width=w;this.c.height=h;this.x=this.c.getContext('2d');this.f=draw;this.t=new THREE.CanvasTexture(this.c);this.t.encoding=THREE.sRGBEncoding;this.t.anisotropy=ANI;this.t.minFilter=THREE.LinearMipMapLinearFilter;this.D=[];this.s=null}
  set(s){if(s===this.s)return false;this.s=s;this.x.clearRect(0,0,this.c.width,this.c.height);this.f(this.x,this.c.width,this.c.height,s);this.t.needsUpdate=true;for(const d of this.D)d.getContext('2d').drawImage(this.c,0,0);return true}
- dom(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;if(cls)d.className=cls;d.getContext('2d').drawImage(this.c,0,0);this.D.push(d);return d}}
+ dom(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;if(cls)d.className=cls;d.getContext('2d').drawImage(this.c,0,0);this.D.push(d);d._dsp=this;return d}}
 // texto de siete segmentos, con el punto o los dos puntos entre cifras; k: tamaño; devuelve el ancho
 function seg7Text(x,X,Y,str,k,on,off){x.save();x.translate(X,Y);x.scale(k,k);let u=6;const T=[];for(const c of str){if(c==='.'||c===','){T.push(['.',u-4]);u+=6;continue}if(c===':'){T.push([':',u-2]);u+=11;continue}T.push([c,u]);u+=38}
  for(const [c,p] of T){if(c==='.'){x.fillStyle=on;x.beginPath();x.arc(p-2.2,52,3.5,0,7);x.fill()}else if(c===':'){x.fillStyle=on;x.beginPath();x.arc(p+1.6,16,3.4,0,7);x.arc(p-.8,38,3.4,0,7);x.fill()}else seg7(x,p,0,c,on,off)}x.restore();return u*k}

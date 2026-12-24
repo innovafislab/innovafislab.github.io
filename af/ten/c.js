@@ -64,6 +64,7 @@ const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('f
 const RZ1=rz('La aguja de la rueda sobre la escala, en milinewtons'),RZ2=rz('La punta del brazo delante de la zona blanca'),RZ3=rz('El anillo y la película de agua, vistos de frente'),RZ4=rz('El extremo de la columna del termómetro, sobre su escala'),PIN=mkPin('pinL','','La rueda, el brazo, el anillo y el termómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;const a=S.F*GRA;
  drawOrtho(rectIn(RZ1,br),V3(CX+.0465*Math.sin(a),CY+.0465*Math.cos(a),ZDI+.008),FZ,UPY,.038,{near:.03,far:.012});drawOrtho(rectIn(RZ2,br),V3(XMA-.0005,CY,0),FZ,UPY,.0290,{near:.012,far:.014});drawOrtho(rectIn(RZ3,br),V3(0,ZA-.0005,0),FZ,UPY,.034,{near:.046,far:.046});drawOrtho(rectIn(RZ4,br),V3(XTE,YTE+TER.y(S.T),ZTE),FZ,UPY,.0150,{near:.03,far:.012,bg:CLARO,e:['y',YTE+TER.y(0),.00095]});AG.visible=AUGON}});
 PIN.el.append(fig('Rueda (mN)',RZ1),fig('Brazo',RZ2),fig('Anillo',RZ3),fig('Termómetro (°C)',RZ4));
+RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ve) ================= */
 // Azules, la tensión superficial, que tira del anillo hacia abajo a lo largo de las dos caras de la película; naranja, la fuerza que hace el dinamómetro por el hilo. El peso del anillo ya está compensado

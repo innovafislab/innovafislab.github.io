@@ -1,0 +1,11 @@
+// node af/t/repite.js _vis [ancho alto dpr táctil]: con cada doble clic (las vistas de cerca de KEYS), qué recuadros se retiran porque su lectura ya se ve en el aparato (RECU, en core.js). Deja una imagen de cada vista en /tmp/rep/
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');
+(async()=>{const [app,W=1280,H=640,D=1,T='0']=process.argv.slice(2);fs.mkdirSync('/tmp/rep',{recursive:true});const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking']});
+const c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:+D,hasTouch:T==='1',isMobile:T==='1'}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());
+await p.addInitScript(()=>{window.__draw=false});await p.goto('http://localhost:8790/'+app+'.html');await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0&&!__app.BAKE.busy,null,{timeout:120000});await p.waitForTimeout(400);
+const est=async n=>{await p.evaluate(()=>{window.__frz=true;window.__draw=true;__app.inv()});await p.waitForTimeout(1500);const r=await p.evaluate(()=>[...document.querySelectorAll('.pin.lect:not(#pinE) figure')].filter(f=>f.offsetParent).map(f=>(f.classList.contains('sob')?'−':'+')+f.querySelector('figcaption').textContent).join('  '));await p.screenshot({path:'/tmp/rep/'+n+'.png'});await p.evaluate(()=>{window.__draw=false;window.__frz=false});return r};
+console.log('inicial'.padEnd(12),await est('00_inicial'));
+const K=await p.evaluate(()=>Object.keys(__app.KEYS).filter(k=>__app.KEYS[k].dbl)),ya=new Set();let i=1;
+for(const k of K){const v=await p.evaluate(k=>{const f=__app.KEYS[k].dbl;let v;try{v=typeof f==='function'?f():f}catch(e){return null}if(!v)return null;const q=v[0].isVector3?v[0]:new THREE.Vector3(...v[0]),c=__app.camState();return [v[2]??c.az,v[3]??c.el,v[1],q.x,q.y,q.z]},k);if(!v)continue;const s=v.map(x=>x.toFixed(2)).join();if(ya.has(s))continue;ya.add(s);
+ await p.evaluate(v=>__app.view(...v),v);console.log(k.padEnd(12),await est(String(i++).padStart(2,'0')+'_'+k))}
+await b.close()})();

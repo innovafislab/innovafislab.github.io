@@ -30,23 +30,25 @@ const DEG=Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ================= cifras y escalas dibujadas en la propia superficie (nítidas a cualquier distancia) ================= */
 // Cifras y letras de las escalas: una tira con 0…9, «c» y «m», en varios tamaños (mipmaps), para que se lean enteras también cuando miden pocos píxeles
-const DIG=(()=>{const K=2,c=document.createElement('canvas');c.width=768*K;c.height=96*K;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
+const DIG=(()=>{const K=2,c=document.createElement('canvas');c.width=768*K;c.height=96*K;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.anisotropy=Math.min(16,R3.capabilities.getMaxAnisotropy());
  t.draw=()=>{x.setTransform(K,0,0,K,0,0);x.fillStyle='#000';x.fillRect(0,0,768,96);x.fillStyle='#fff';x.textBaseline='alphabetic';x.font='600 84px '+FONT;x.textAlign='center';for(let i=0;i<10;i++)x.fillText(String(i),64*i+32,79);x.font='600 68px '+FONT;x.textAlign='right';x.fillText('c',64*11-3,72);x.textAlign='left';x.translate(64*11+2,72);x.scale(.86,1);x.fillText('m',0,0);t.needsUpdate=true};t.draw();return t})();
 const GLSL_NUM=`uniform sampler2D tD;const float ADV=.6667;
 #if __VERSION__ >= 300
-#define TND(u,l) textureLod(tD,u,l).r
+#define TND(u,a,b) textureGrad(tD,u,a,b).r
 #else
-#define TND(u,l) texture2D(tD,u).r
+#define TND(u,a,b) texture2D(tD,u).r
 #endif
 float box(float d,float hw,float px){return clamp((hw-d)/px+.5,0.,1.)-clamp((-hw-d)/px+.5,0.,1.);}
-float tick(float c,float P,float hw,float px){return box(abs(fract(c/P+.5)-.5)*P,hw,px);}
-float gl1(vec2 p,float g,float l){vec2 c=clamp(p,vec2(.005),vec2(ADV-.005,.995)),o=step(vec2(0.),p)*step(p,vec2(ADV,1.));return o.x*o.y*TND(vec2((g+c.x/ADV)/12.,c.y),l);}
-// cifra g en su casilla: x, de 0 a ADV; y, de 0 a 1. dx, dy: lo que cambia q de un píxel al siguiente. Cuatro lecturas por píxel; el trazo se refuerza, porque la tinta se mezcla en luz y no en tono
-float glyph(vec2 q,float g,vec2 dx,vec2 dy){float l=log2(max(96.*max(length(dx),length(dy)),1.));dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,l)+gl1(q+dx-dy,g,l)+gl1(q-dx+dy,g,l)+gl1(q+dx+dy,g,l))*.25;return s*(1.75-.75*s);}
+// Visto de lado, un píxel abarca mucho más de la escala en una dirección que en la otra: cada cosa se mide en la suya. tick(c, P, hw, px): rayas cada P, de ancho 2·hw; px, lo que mide un píxel a través de ellas. Las que ya no caben en un píxel quedan en el gris que les toca, como en una fotografía. ver(H, w): cuánto se ve una cifra de alto H si un píxel mide w; con que quepa en una de las dos direcciones, se dibuja
+float tick(float c,float P,float hw,float px){return mix(2.*hw/P,box(abs(fract(c/P+.5)-.5)*P,hw,px),clamp((P/px-1.2)/1.3,0.,1.));}
+float ver(float H,vec2 w){return clamp((H/max(min(w.x,w.y),1e-5)-2.2)/2.,0.,1.);}
+float gl1(vec2 p,float g,vec2 a,vec2 b){vec2 c=clamp(p,vec2(.015,.005),vec2(ADV-.015,.995)),o=step(vec2(0.),p)*step(p,vec2(ADV,1.)),k=vec2(.125,1.);return o.x*o.y*TND(vec2((g+c.x/ADV)/12.,c.y),a*k,b*k);}
+// cifra g en su casilla: x, de 0 a ADV; y, de 0 a 1. dx, dy: lo que cambia q de un píxel al siguiente. Cuatro lecturas por píxel, cada una con el filtro de la tarjeta en las dos direcciones; el trazo se refuerza, porque la tinta se mezcla en luz y no en tono
+float glyph(vec2 q,float g,vec2 dx,vec2 dy){vec2 a=dx*.5,b=dy*.5;dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,a,b)+gl1(q+dx-dy,g,a,b)+gl1(q-dx+dy,g,a,b)+gl1(q+dx+dy,g,a,b))*.25;return s*(1.75-.75*s);}
 // una cifra suelta: donde q salta de una cifra a otra, lo que cambia de un punto a otro no vale para elegir el nivel
 float glyph(vec2 q,float g){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return glyph(q,g,dx,dy);}
 // un número centrado en q = 0. dx, dy: lo que cambia q de un píxel al siguiente; hay que darlas si q salta de un número a otro a mitad de una cifra
-float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||q.y<-.15||q.y>1.15)return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
+float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||abs(q.y-.5)>.5+max(.15,.5*max(abs(dx.y),abs(dy.y))))return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
 float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return num(q,k,dx,dy);}
 float cm(vec2 q){vec2 dx=dFdx(q),dy=dFdy(q);return q.y<-.15||q.y>1.15?0.:glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy);}`;
 const uD={tD:{value:DIG}};

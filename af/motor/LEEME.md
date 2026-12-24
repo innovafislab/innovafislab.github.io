@@ -74,17 +74,21 @@ En una pieza estrecha la superficie gira mucho dentro de un solo píxel, y si se
 
 Si en el recuadro hay una escala, `drawOrtho(..., {e:['y', origen, división, tope]})`: el eje ('x' o 'y'), la altura del cero (m), lo que mide una división (m; 1 mm si no se dice) y cuánto se puede acercar como mucho. Con eso cada división mide un número entero de píxeles y todas las rayas se ven iguales; sin eso, unas salen oscuras y otras casi no se ven.
 
+Con `RECU.on=true` (una línea, detrás de los recuadros), cada recuadro de lectura se retira solo cuando lo que enseña ya se ve en el propio aparato casi igual de grande, de frente, sin un panel encima ni una pieza delante; al alejarse o ponerse de lado, vuelve. Los de `drawOrtho` no necesitan nada más (`rep`, en sus opciones: cuánto de frente hay que estar; 0,94 si no se dice). El de una pantalla busca en la escena la malla que lleva la misma `Disp`; si no la hay, `RECU.disp(lienzo, malla plana)`. `node af/t/repite.js _<práctica>` dice cuáles se retiran en cada vista de cerca.
+
+En un móvil estrecho, si la fila de recuadros no cabe, se encoge (`columna(false)`).
+
 ## Una práctica en dos laboratorios
 
 Con `?lab=mecanica` en el enlace, la flecha de la cabecera vuelve a ese laboratorio. Ya está en `boot.js`, para todas.
 
 ## Sonido (`son.js` y `s.js`)
 
-Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran el sonido y su botón. No hay grabaciones: todo se calcula. `sonar` se llama 25 veces por segundo, mira el estado y pone los sonidos.
+Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran el sonido y su botón. Solo suena lo que en el laboratorio hace ruido: girar un mando, deslizar una regla o tener encendida una fuente, no. Lo continuo (agua, motores, cuerdas, diapasones) se calcula; los golpes y las teclas pueden ser grabaciones: con `//@@FILE mue.js` en `s.js`, `SON.golpe` usa las de `MUE` cuando tienen ese nombre. `common/flu_mue.py` escribe ese archivo con las que la práctica pide, y no más (boton, bascula, muesca, dial, rele, tope, vidrio, madera, capsula; todas CC0). `sonar` se llama 25 veces por segundo, mira el estado y pone los sonidos.
 
 - `SON.agua(sitio,{metal,fc})`: agua que cae. `set({Q,v,L,a,k})`: caudal en mL/s, velocidad, columna de aire del recipiente (el tono sube al llenarse) y radio de la boca.
 - `SON.motor(sitio,{n,R,lo,hi,am})`: algo que gira o vibra. `set(vueltas por segundo, golpeteo, siseo)`.
-- `SON.soplo`, `SON.zumba`, `SON.tonos`, `SON.roce`: aire, zumbido de red, tonos puros, piezas que se deslizan (`pon(valor,dt)`).
+- `SON.soplo`, `SON.zumba`, `SON.tonos`: aire, zumbido de armónicos, tonos puros. `SON.roce` (una pieza que se desliza) sigue ahí por las prácticas que lo usan, pero no convence: mejor no ponerlo.
 - `SON.golpe(cuál,{v,r,pos,t})`: metal, cristal, madera, mesa, goma, plastico, clic, salto, rele, corcho, pitido, dedo. `SON.gota`, `SON.crono`.
 - `cam(clave,valor)`: avisa cuando algo cambia.
 
@@ -134,6 +138,8 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 
 ## Escalas y ventanas de medida
 
+- Una escala dibujada en el material se mide en cada dirección por separado: mirada de lado, un píxel abarca mucho más a lo largo que a lo ancho, y tomando el lado mayor desaparecían rayas y números. En el programa de la pieza, con `fw=max(fwidth(p),vec2(1e-4))`: `tick(p.x, paso, semiancho, fw.x)`, con el tamaño del píxel a través de las rayas (`fw.y` si van en y); `num(q,k,dFdx(p)/H,dFdy(p)/H)*ver(H,fw)`, con las derivadas de `p` y no las de `q`, y `ver` para que la cifra se apague solo cuando ya no cabe ni a lo ancho ni a lo alto. Las rayas que no caben en un píxel quedan en el gris que les toca; ya no hay que apagarlas.
+
 - `escala`: con `xr` en lugar de `xn`, el número acaba siempre a la izquierda de su raya, tenga una cifra o tres. Con `xn` hay que comprobar que la raya larga no lo tacha.
 - `num(q,k,dx,dy)`: si la casilla cambia a mitad de una cifra (el nonio), hay que darle `dx` y `dy`; si no, sale una raya clara partiendo la cifra.
 - Una pieza que solo se enseña en una ventana de medida se aparca en y = 2,2, **en la capa 3** (`q.layers.set(3)`), y la ventana se dibuja con `mk:9`. En la capa 0 se ve flotando en cuanto se aleja la vista, y en la 1 deja una mancha en la mesa.
@@ -154,7 +160,14 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 - Un cable que va de una pieza que se mueve a otra que no: calcular su trazado entero para varias posiciones y pasar de una a otra (`cables` en `af/mod`). Estirar sus vértices en una sola dirección acaba en un pellizco.
 - Lo que depende de algo que se puede cambiar a mitad (la tensión de un hilo que vibra) se calcula en cada paso, no al empezar.
 
+## El cronómetro del laboratorio (`cro.js`)
+
+`cronoP(cronoM(…), {pos, run, marcha, cero})`: el amarillo, con los tres pulsadores vivos. MARCHA/PARO hace lo que mande la práctica; PARCIAL/A CERO congela y suelta la cifra o, parado, la pone a cero; MODO, la hora. En `mods`, `"cro.js", {"en": ["mec_viv.js", "mec_piezas.js"], "da": "cronoM,TEC,HORA"}`; en `paso`, `CR.paso(dt)`; en la pantalla, `CHR.set(CR.txt)`; en `KEYS`, `...CR.keys(vista)`. Al empezar una medida desde el panel, `CR.libre()`. Se prueba con `node af/t/cro.js _<práctica>`.
+
 ## Manejo
+
+- Al alejar la vista, la cámara no pasa de 1,4 veces la distancia de la vista inicial (`LEJ`), y desde ahí la vista vuelve a centrarse en el montaje: ya no se pierde como una maqueta en medio de la sala.
+- El aviso de volver a empezar tapa también el panel de mandos.
 
 - `KEYS[k].des:1`: el doble clic en la pieza solo acerca la vista. Sus dos toques se deshacen y se recorre el tiempo que ha pasado, así que una medida en marcha sigue igual. Hace falta en todo lo que con un toque empieza o para algo (cronómetro, vaso, probeta, grifo). `S` y `D` solo pueden llevar números, textos y listas.
 - Un clic coge lo primero que se ve: no cuentan las piezas con `visible=false`, propias o de su grupo, ni lo que queda detrás de la mesa (`toca`, en `core.js`). Una zona invisible para coger mejor algo pequeño va con `visible:false` en el **material**, no en la pieza. Los recipientes llevan `zonaV(grupo, clave, radio, y0, y1, x, z)` (`vas.js`): el doble clic en el vidrio acerca la vista, pero si dentro hay algo que se pueda tocar, gana lo de dentro.
@@ -162,6 +175,7 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 
 ## Pruebas
 
+- Encuadre: de las piezas grandes, además de vértices salteados, cuentan los que más sobresalen en 60 direcciones (`DIRF`, en `fit.js`); antes, el canto de un disco se podía meter bajo el panel.
 - `bash af/t/sintaxis.sh [práctica…]`: monta las prácticas (todas, si no se dice cuáles) y comprueba que ningún nombre del motor choca con uno suyo. Pasarla antes de subir un cambio del motor.
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
 - `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.

@@ -47,3 +47,5 @@ const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.
 const ZRG=-.2005,XT0=.070,RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=x=>MX(XT0+x/1000,.0007,ZRG,-Math.PI/2);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN,PAL,PRG,RGG,TUB);
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

@@ -10,8 +10,10 @@ const DESK={pts:null,src:null,memo:new Map(),extra:[],more:null,ready:false,res:
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
-// En columna, si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!c||!e.offsetParent)continue;
+// Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+  // en fila, si no caben a lo ancho (en un móvil estrecho), también
+  if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
   for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}}
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
@@ -21,7 +23,7 @@ let DISP=null;function fitV0(){const v=V0(),R=[];
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
  columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
-function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);FOC=null}
+function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // una disposición para pantallas apaisadas y otra para el móvil en vertical: si la ventana pasa de una forma a la otra, el montaje se recoloca y la vista de partida se vuelve a calcular
@@ -32,6 +34,11 @@ function relayout(){layout();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=n
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=cl(TG.x,-1.8,1.8);TG.y=cl(TG.y,-1,1.6);TG.z=cl(TG.z,-1.6,1.4);invalidate(true)}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
+// Acercar o alejar, con el punto (x, y) de la pantalla quieto. Al alejar, la cámara no pasa de LEJ veces la distancia de la vista inicial, para que el montaje no quede perdido en medio de la sala, y desde ahí la vista vuelve poco a poco a centrarse en él. TG0: el centro de la vista inicial
+const TG0=V3(),LEJ=1.4;
+function zoomA(x,y,nd){const f=nd/dist;if(f>1&&D0){const r=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,CAM);
+  const o=ray.ray.origin,d=ray.ray.direction,t=dist/Math.max(.2,d.dot(CAM.getWorldDirection(V3()))),B=o.clone().addScaledVector(d,t).sub(TG0),b=-t*d.dot(B),q=b*b-t*t*(B.lengthSq()-Math.pow(LEJ*D0,2));nd=Math.max(dist,Math.min(nd,q>0?dist*(Math.sqrt(q)-b)/(t*t):dist))}
+ nd=cl(nd,.05,7);zAt(x,y,nd/dist);dist=nd;if(f>1&&D0){camSet();TG.lerp(TG0,1-Math.pow(f,-1.6*sst(.8,1.3,CAM.position.distanceTo(TG0)/D0)))}}
 // Giro con el ratón o el dedo: el punto alrededor del que se gira no se mueve de su sitio en la pantalla. Es el eje del aparato principal (SCN.piv: [x, z, y de abajo, y de arriba]), a la altura que se está mirando; si se ha acercado la vista a otra pieza, esa pieza
 // Al acercar la vista a una pieza (rueda, dos dedos o doble clic) se recuerda cuál es, y se gira alrededor de ella; al alejarse o volver a la vista inicial se olvida. Se mira también un poco alrededor del puntero, por si pasa por un agujero o junto a una pieza fina. A una pieza pequeña se la rodea por su eje; a una grande, por el punto señalado
 let FOC=null,D0=0;const FB=new THREE.Box3();
@@ -51,10 +58,10 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
-function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
+function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
  // o.e: hay una escala a la vista; [eje ('x' o 'y'), dónde está su origen, división (m), cuánto se puede acercar como mucho]. Se ajustan un poco el tamaño y el centro para que cada división mida un número entero de puntos de la pantalla: así todas las rayas se ven iguales
  const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&pr<1.9&&W_*H_<1.2e5?2:1,sy=ss<2&&o.sy&&HQ&&pr<1.9?2:ss; // los recuadros se dibujan al doble y se reducen, se mueva algo o no: así no cambia su aspecto al pararse. o.sy: una vista más grande, solo el doble de alta (para que la línea del agua no salga a escalones)
  if(o.e){const [k,g,st=.001,mz=1.2]=o.e,A=k==='x'?dir.clone().cross(up).normalize():up,n=W_*st/sx;let N=Math.ceil(n-.35);if(N>n*mz)N--;if(N>=2&&(!(zr&&zr.z>1)||Math.abs(N/n-1)<.03)){sx=W_*st/N;const t=((g.isVector3?g.dot(A):g)-cen.dot(A))/st*N+(k==='x'?W_:H_)/2;cen=cen.clone().addScaledVector(A,(t-Math.floor(t)-.5)*st/N)}}
@@ -69,7 +76,18 @@ let WIN=null; // ventana de medida abierta
 // Los recuadros solo se vuelven a dibujar si ha cambiado algo en la mesa; si solo se mueve la vista, se llevan otra vez al lienzo como estaban
 // Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno; al pararse se rehacen todos, ya con el dibujo fino (INS.f: falta hacerlo)
 const INS={v:-1,L:[],P:[],n:0,f:false};
-function insDraw(){if(HQ&&!WIN&&INS.v===VRS&&!(INS.f&&!RUN)){for(const r of INS.L)AFI.pega(r);return}INS.P=RUN&&!WIN&&INS.v>=0?INS.L:[];INS.L=[];INS.f=false;INS.n++;INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
+// Los recuadros que repiten lo que ya se lee en el aparato. Con RECU.on=true (lo pide cada práctica), uno de lectura se retira cuando lo que enseña se ve en el propio aparato casi igual de grande, de frente y sin nada delante, y deja ver lo que tapaba; al alejarse o ponerse de lado, vuelve. Si se ha ampliado a propósito, se queda. De los que dibuja drawOrtho ya se sabe qué punto enseñan, desde dónde y cuánto abarcan; la malla que lleva cada pantalla se busca sola; si no, RECU.disp(su lienzo, la malla plana del aparato)
+const RECU=(()=>{const L=[],p=V3(),d=V3(),w=V3(),q=V3(),R={on:false,L,k:0},de=el=>{if(el._rep===undefined){const g=el.closest('.pin.lect figure');el._rep=g&&!el.closest('#pinE')?{el,g,on:false,t:0}:null;if(el._rep)L.push(el._rep)}return el._rep};
+ R.pon=(el,c,n,a,o)=>{const s=de(el);if(s)Object.assign(s,{c,n:n.clone().negate(),a,fr:o.rep??.94,e:(o.near??.02)+.008})};
+ R.disp=(el,m,fr=.74)=>{const s=de(el);if(s)Object.assign(s,{m,fr,e:.006})};
+ // la vista principal: ¿se ve ahí el punto, a la escala del recuadro, sin un panel encima ni una pieza delante?
+ const ve=(s,br)=>{const an=s.el.clientWidth;if(s.m){const g=s.m.geometry;if(!g.boundingBox)g.computeBoundingBox();s.c=q.setFromMatrixPosition(s.m.matrixWorld);s.n=w.set(0,0,1).transformDirection(s.m.matrixWorld).clone();s.a=(g.boundingBox.max.x-g.boundingBox.min.x)*s.m.matrixWorld.getMaxScaleOnAxis()}
+  if(!an||!s.c||s.g.classList.contains('gra'))return false;const l=p.copy(s.c).sub(CAM.position).length(),z=p.dot(CAM.getWorldDirection(d));if(z<.01||-p.dot(s.n)/l<s.fr-(s.on?.02:0)||box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*z)*s.a/an<(s.on?.68:.80))return false;
+  w.copy(s.c).project(CAM);if(Math.abs(w.x)>.94||Math.abs(w.y)>.94)return false;const e=document.elementFromPoint(br.left+(w.x+1)/2*br.width,br.top+(1-w.y)/2*br.height);if(e&&e!==cv&&e!==box&&!s.g.contains(e))return false;
+  const n=performance.now();if(n-s.t>150){s.t=n;ray.set(CAM.position,p.divideScalar(l));ray.near=0;ray.far=Math.max(.01,l-s.e);const h=toca();ray.far=Infinity;s.li=!h||!!h.object.userData.vid}else R.k="";return s.li};
+ R.mira=()=>{const k=[az,el,dist,TG.x,TG.y,TG.z,VRS,box.clientWidth,box.clientHeight].join();if(k===R.k)return false;R.k=k;if(!R.ini){R.ini=true;for(const c of box.querySelectorAll('.pin.lect figure canvas'))if(c._dsp&&!c._rep)SC.traverse(o=>{if(!c._rep&&o.isMesh&&o.material.map===c._dsp.t)R.disp(c,o)})}let m=false;const br=box.getBoundingClientRect();
+  for(const s of L){const v=ve(s,br);if(v===s.on)continue;s.on=v;const h=s.g.parentNode.querySelector('figure.gra');s.g.classList.toggle('sob',v);s.el._off=v||!!h&&h!==s.g;m=true}return m};return R})();
+function insDraw(){if(RECU.on&&!WIN&&RECU.mira())INS.v=-1;if(HQ&&!WIN&&INS.v===VRS&&!(INS.f&&!RUN)){for(const r of INS.L)AFI.pega(r);return}INS.P=RUN&&!WIN&&INS.v>=0?INS.L:[];INS.L=[];INS.f=false;INS.n++;INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
  for(const p of PINS)if(p.draw&&p.el.offsetParent){if(!p.zr){p.zr=true;for(const e of p.el.querySelectorAll('.rz'))detalle(e,p.el)}p.draw(br)}
  if(RUN)INS.f=true}
 // Los recuadros de detalle también se amplían: rueda o dos dedos, en el punto donde están (el segundo dedo puede caer fuera del recuadro); arrastrando se desplaza lo ampliado, y con doble clic o doble toque el recuadro entero se hace grande y vuelve
@@ -80,7 +98,7 @@ function detalle(el,pin){const Z=el._rz={z:1,x:0,y:0},P=new Map(),fg=el.closest(
  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!P.size){mv=0;dn=[e.clientX,e.clientY]}abre(e)});
  addEventListener('pointerdown',e=>{if(P.size===1&&!P.has(e.pointerId)&&e.pointerType==='touch'){e.stopPropagation();e.preventDefault();abre(e)}},true);
  addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;e.stopPropagation();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>=2){const [d,x,y]=dos();if(d0>0)zp(x,y,cl(Z.z*d/d0,1,10));d0=d;ap();return}if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)mv=9;if(Z.z>1){Z.x-=(e.clientX-o[0])/el.clientWidth/Z.z;Z.y-=(e.clientY-o[1])/el.clientHeight/Z.z;ap()}},true);
- const gran=()=>{const on=!fg.classList.contains('gra');for(const f of pin.querySelectorAll('figure')){f.style.visibility=on&&f!==fg?'hidden':'';for(const q of f.querySelectorAll('.rz'))q._off=on&&f!==fg}if(on){const w=el.offsetWidth,h=el.offsetHeight,k=Math.min((box.clientWidth-26)/w,(box.clientHeight*.64)/h,3.2);fg.style.cssText+=';position:absolute;left:0;'+(pin.classList.contains('col')?'top':'bottom')+':0;z-index:4';el.style.setProperty('width',Math.round(w*k)+'px','important');el.style.setProperty('height',Math.round(h*k)+'px','important')}else{fg.style.position=fg.style.left=fg.style.top=fg.style.bottom=fg.style.zIndex='';el.style.width=el.style.height='';if(pin.classList.contains('col'))columna(true);Z.z=1;Z.x=Z.y=0}fg.classList.toggle('gra',on);ap()};
+ const gran=()=>{const on=!fg.classList.contains('gra');for(const f of pin.querySelectorAll('figure')){f.style.visibility=on&&f!==fg?'hidden':'';for(const q of f.querySelectorAll('.rz'))q._off=on&&f!==fg||f.classList.contains('sob')}if(on){const w=el.offsetWidth,h=el.offsetHeight,k=Math.min((box.clientWidth-26)/w,(box.clientHeight*.64)/h,3.2);fg.style.cssText+=';position:absolute;left:0;'+(pin.classList.contains('col')?'top':'bottom')+':0;z-index:4';el.style.setProperty('width',Math.round(w*k)+'px','important');el.style.setProperty('height',Math.round(h*k)+'px','important')}else{fg.style.position=fg.style.left=fg.style.top=fg.style.bottom=fg.style.zIndex='';el.style.width=el.style.height='';if(pin.classList.contains('col'))columna(true);Z.z=1;Z.x=Z.y=0}fg.classList.toggle('gra',on);ap()};
  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);d0=0;if(e.type==='pointerup'&&!P.size&&mv<5){const t=e.timeStamp;if(t-t0<380){t0=0;gran()}else t0=t}};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);el.addEventListener('dblclick',e=>e.stopPropagation())}
 // Imagen ampliable: v.cx, v.cy (centro) y v.z (aumento) en las unidades de o; rueda o dos dedos amplían donde está el puntero; al arrastrar el fondo se desplaza. o.hit(m, tol, dedo): qué hay en ese punto; devuelve {move(m), cur, tap()} o nada
 function visor(el,o){const v={z:1,cx:o.cx,cy:o.cy},ZM=o.zm||16,P=new Map();let dr=null,d0=0,m0=null;el.style.touchAction='none';
@@ -147,7 +165,7 @@ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.se
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';if(mode==='pan'){const p=h?h.point:enMesa_(e.clientX,e.clientY);if(p)ancla(p)}box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
  if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
- if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=cl(dist*pd0/d1,.05,7);zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
+ if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){zoomA(m1[0],m1[1],dist*pd0/d1)}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
  if(!down){hover(e);return}
  if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)down.moved=true;
  if(mode==='obj'){setRay(e);down.d.move(e);return}
@@ -163,7 +181,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
- if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate(true)},{passive:false});
+ if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();zoomA(e.clientX,e.clientY,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)));touched=true;invalidate(true)},{passive:false});
 box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 

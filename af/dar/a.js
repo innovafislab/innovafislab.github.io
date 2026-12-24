@@ -25,11 +25,11 @@ const NEC={h:[],c:0,m:-1,r:new THREE.Mesh(new THREE.TorusGeometry(.0046,.0004,6,
 
 /* ================= el tablero con las escalas ================= */
 // Detrás de los tubos: una raya cada centímetro y, junto al primer tubo y al último, una escala en milímetros. El cero, en el eje de la tubería
-const TBA=new Body(SC),BH=.4785;{const r=n=>'('+n.toFixed(4)+')',pv=mat('#f1f1ec',.55,0,{grain:.00001,gs:.03,cloud:.15,id:'tbd',uniforms:uD,head:GLSL_NUM,frag:`if(vON.z>.7){vec2 p=vOP.xy*1000.,fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),I=0.,iy=step(-.3,p.y)*step(p.y,430.3);
+const TBA=new Body(SC),BH=.4785;{const r=n=>'('+n.toFixed(4)+')',pv=mat('#f1f1ec',.55,0,{grain:.00001,gs:.03,cloud:.15,id:'tbd',uniforms:uD,head:GLSL_NUM,frag:`if(vON.z>.7){vec2 p=vOP.xy*1000.,fw=max(fwidth(p),vec2(1e-4));float px=fw.y,I=0.,iy=step(-.3,p.y)*step(p.y,430.3);
  float g=tick(p.y,10.,.10,px)*.30;g=max(g,tick(p.y,50.,.16,px)*.55);I=g*iy*step(abs(p.x-${r(BX*1000)}),246.);
- for(int e=0;e<2;e++){float x=e==0?${r(X1*1000)}-5.0-p.x:p.x-${r(X6*1000)}-5.0,t=0.;t=max(t,tick(p.y,1.,.085,px)*step(x,3.4)*clamp((1./px-1.4)/1.4,0.,1.));t=max(t,tick(p.y,5.,.10,px)*step(x,5.0)*clamp((5./px-1.4)/1.4,0.,1.));t=max(t,tick(p.y,10.,.13,px)*step(x,7.0));I=max(I,t*step(0.,x)*iy);
-  float k=floor(p.y/10.+.5);const float H=5.4;float n=step(-.5,k)*step(k,43.5)*num(vec2((x-12.6)*(e==0?-1.:1.)/H,(p.y-10.*k)/H+.5),k)*clamp((H/px-3.5)/3.,0.,1.);I=mix(I,0.,step(abs(x-12.6),H*.75)*step(abs(p.y-10.*k),H*.6)*iy);I=max(I,n);}
- float kc=floor((p.x-${r(X1*1000)})/${r(DX*1000)}+.5);I=max(I,step(-.5,kc)*step(kc,5.5)*num(vec2((p.x-${r(X1*1000)}-kc*${r(DX*1000)})/9.,(p.y+27.)/9.),kc+1.));
+ for(int e=0;e<2;e++){float x=e==0?${r(X1*1000)}-5.0-p.x:p.x-${r(X6*1000)}-5.0,t=0.;t=max(t,tick(p.y,1.,.085,px)*step(x,3.4));t=max(t,tick(p.y,5.,.10,px)*step(x,5.0));t=max(t,tick(p.y,10.,.13,px)*step(x,7.0));I=max(I,t*step(0.,x)*iy);
+  float k=floor(p.y/10.+.5);const float H=5.4;float n=step(-.5,k)*step(k,43.5)*num(vec2((x-12.6)*(e==0?-1.:1.)/H,(p.y-10.*k)/H+.5),k,dFdx(p)/H,dFdy(p)/H)*ver(H,fw);I=mix(I,0.,step(abs(x-12.6),H*.75)*step(abs(p.y-10.*k),H*.6)*iy);I=max(I,n);}
+ float kc=floor((p.x-${r(X1*1000)})/${r(DX*1000)}+.5);I=max(I,step(-.5,kc)*step(kc,5.5)*num(vec2((p.x-${r(X1*1000)}-kc*${r(DX*1000)})/9.,(p.y+27.)/9.),kc+1.,dFdx(p)/9.,dFdy(p)/9.));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.035,.045),I);}`});
  TBA.g.position.set(0,YA,BZ);TBA.add(rbox(BW,BH,.0050,.0012,.03,2),pv,MX(BX,BH/2-.0345,-.0025));
  // el tablero va encajado en la ranura de dos pies
@@ -56,3 +56,5 @@ const JO=jet(SC,{r:.0045,n:90,ond:.6}),VAP=boca(SC,V3(XC-.0606,YS+.0006+.1466,0)
 const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=MX(-.343,.0263,.0592,-.10);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,VAS,CAL,RGG);
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

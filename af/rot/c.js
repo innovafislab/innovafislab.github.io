@@ -17,18 +17,20 @@ function liqSync(){const k=D.u/(2*G),v=D.w/30,sl=D.du*.000012;LQU.uPk.value=k;LQ
 const cMed=()=>cl((LAB.y0-.0007+cOf(D.u))*1000,-97,0);
 function steady(){D.w=wT();D.u=D.w*D.w;D.du=0;D.cv=cMed();D.cs=false;liqSync()}
 const vt=()=>S.pm?Math.min(9.999,S.pv>=0?S.pv:D.pk?D.t-D.pt:0).toFixed(3):String(S.n%10000).padStart(4,'0');
-function paso(dt){if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return D.w>.02||vef()>LAB.v0||AUGON}
+// el cronómetro: MARCHA/PARO cuenta las vueltas, como el botón; con PARCIAL/A CERO, parado, vuelve a cero
+const CR=cronoP(STW,{pos:V3(-.052,.015,-.158),run:()=>S.st===2,marcha:()=>crono(),cero(){S.st=0;S.t=0}});
+function paso(dt){const cr=CR.paso(dt);if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return cr||D.w>.02||vef()>LAB.v0||AUGON}
  const n=Math.max(1,Math.ceil(dt/.01)),h=dt/n;for(let i=0;i<n;i++){D.dr+=(-D.dr/6)*h+.0011*Math.sqrt(h)*(rnd()+rnd()+rnd()-1.5)*2;D.w+=(wT()*(1+D.dr)-D.w)*h/.75;if(D.w<.05&&vef()<=LAB.v0)D.w=0;
   const w0=7.5;D.du+=(w0*w0*(D.w*D.w-D.u)-2*.42*w0*D.du)*h;D.u=Math.max(0,D.u+D.du*h);D.t+=h;if(S.st===2)S.t+=h;const p0=D.phi;D.phi+=D.w*h;
   // la barrera solo cuenta cuando la banderita, al girar, llega al haz: se mira a lo largo del giro, a trozos más estrechos que la banderita
   const m=Math.max(1,Math.ceil((D.phi-p0)/.02));for(let j=1;j<=m;j++){const q=p0+(D.phi-p0)*j/m,c=corta(q);if(c&&!D.cut){const f=D.w>0?(D.phi-q)/D.w:0;if(S.st===1){S.st=2;S.t=f;S.n=0;mcSync()}else if(S.st!==3||S.pm)S.n++;if(S.pm&&S.pv<0){D.pk++;if(D.pk===1)D.pt=D.t-f;else if(D.pk===S.pm&&S.pm>1)S.pv=D.t-f-D.pt}}else if(!c&&D.cut&&S.pm===1&&S.pv<0&&D.pk===1)S.pv=D.t-(D.phi-q)/Math.max(D.w,1e-3)-D.pt;D.cut=c;if(c)D.vis=true}}
  if(D.phi>400*Math.PI){D.phi-=400*Math.PI}
- CNT.set(vt());CHR.set(chrTxt(S.t));
+ CNT.set(vt());CHR.set(CR.txt);
  if(enC()){ // como en una foto: la celda acaba la vuelta, se queda de frente y solo se ve temblar el agua; si cambia la tensión, sube o baja
   let mv=false;if(D.ps){const v=D.w0*Math.sqrt(Math.min(1,Math.abs(D.ps)/D.p0))+2,q=Math.sign(D.ps)*Math.min(Math.abs(D.ps),v*dt);D.ps-=q;beltSync(q);mv=true}ROT.rotation.y=-D.ps;
-  const e=Math.abs(cMed()-D.cv);if(e>.15)D.cs=true;else if(e<.015)D.cs=false;if(D.cs){D.cv=cMed();mv=true}if(mv||AUGON){liqSync();if(AUGON)augStep()}const c=vt()+CHR.s;if(c!==D.vc){D.vc=c;if(seVe(PCN)||seVe(PCH))mv=true}return mv||(!AUGON&&D.w>1?'v':false)} // las cifras de la barrera y del cronómetro cambian: si se ven, hay que volver a dibujar
+  const e=Math.abs(cMed()-D.cv);if(e>.15)D.cs=true;else if(e<.015)D.cs=false;if(D.cs){D.cv=cMed();mv=true}if(mv||AUGON){liqSync();if(AUGON)augStep()}const c=vt()+CHR.s;if(c!==D.vc){D.vc=c;if(seVe(PCN)||seVe(PCH))mv=true}return cr||mv||(!AUGON&&D.w>1?'v':false)} // las cifras de la barrera y del cronómetro cambian: si se ven, hay que volver a dibujar
  if(D.par){if(D.w<.5){D.w=0;const e=Math.atan2(Math.sin(D.phi),Math.cos(D.phi));if(Math.abs(e)>.002)D.phi-=e*(1-Math.exp(-dt/.09));else{D.phi=0;if(D.rg<1){if(D.rg<0)D.rg=0;D.rg=Math.min(1,D.rg+dt/.22);reglaEn(1,S.rx/1000,.028*(1-D.rg*D.rg))}}}else D.w*=Math.exp(-dt/.24)}
- ROT.rotation.y=D.phi;beltSync();liqSync();if(AUGON)augStep();return D.w>0||vef()>LAB.v0||Math.abs(D.du)>1e-3||D.u>1e-3||AUGON||D.par&&D.rg<1}
+ ROT.rotation.y=D.phi;beltSync();liqSync();if(AUGON)augStep();return cr||D.w>0||vef()>LAB.v0||Math.abs(D.du)>1e-3||D.u>1e-3||AUGON||D.par&&D.rg<1}
 // lo que tiembla el agua mientras la celda gira, en una de las imágenes que se alternan (core.js)
 function vibra(q){const v=D.w/30,f=2*Math.PI*q;liqSync();LQU.uPc.value+=.00010*v*(Math.sin(f)-Math.sin(D.t*31))+.00007*v*(Math.sin(2*f+1)-Math.sin(D.t*47+1));LQU.uRz.value.z=3*f}
 // la correa corre con la celda: arrastra su soldadura y la polea del motor, y los tramos rectos tiemblan un poco. uW: lo que avanza la soldadura mientras se abre el obturador, para que se vea como en una foto
@@ -41,19 +43,19 @@ function knobSync(){FU.V.pon(S.v);FU.A.pon(S.im);FU.pon(S.on&&!D.par?1:0);FU.lim
 function cero(){S.n=0;S.pv=-1;D.pk=0;CNT.set(vt())}
 function pulsa(g,d){g.position.z=-d;invalidate();setTimeout(()=>{g.position.z=0;invalidate()},150);D.pu=(D.pu||0)+1}
 // «Empezar» pone la barrera a cero y deja el cronómetro listo: arranca con el siguiente paso de la banderita
-function crono(){if(S.st!==1&&S.st!==2&&S.pm){S.pm=0;knobSync()}if(S.st===1||S.st===2){if(S.st===1){S.st=0;S.t=0}else S.st=3}else{if(D.w<.5){S.st=0;S.t=0;cero();CHR.set(chrTxt(0));mcSync();invalidate();return}S.st=1;S.t=0;cero();CHR.set(chrTxt(0))}mcSync();invalidate()}
-function applyState(){knobSync();CNT.set(vt());CHR.set(chrTxt(S.t));steady();invalidate()}
+function crono(){CR.libre();if(S.st!==1&&S.st!==2&&S.pm){S.pm=0;knobSync()}if(S.st===1||S.st===2){if(S.st===1){S.st=0;S.t=0}else S.st=3}else{if(D.w<.5){S.st=0;S.t=0;cero();CHR.set(CR.txt);mcSync();invalidate();return}S.st=1;S.t=0;cero();CHR.set(CR.txt)}mcSync();invalidate()}
+function applyState(){knobSync();CNT.set(vt());CHR.set(CR.txt);steady();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.k>2&&x.k<4&&x.a>.06&&x.a<.08))return;LAB={k:+x.k,v0:cl(+x.v0||1,.5,1.5),a:+x.a,y0:cl(+x.y0||0,-.001,.001)};S={v:f('v',0,VMX,6.2),on:Math.round(f('on',0,1,1)),im:f('im',0,2,2),pm:Math.round(f('pm',0,3,0)),pv:-1,t:f('t',0,1e5),n:Math.round(f('n',0,1e6)),st:s.st===3?3:0,rx:f('rx',-40,40),md:s.md==='a'?'a':'c'};if(S.st===0){S.t=0;S.n=0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.34,.30],T:[-.50,.30],P:[-.34,.24]};
+const VW={S:[-.25,.30],T:[-.50,.30],P:[-.25,.24]};
 function layout(){}
 // el mando de la tensión: se gira arrastrándolo, o se lleva a un punto de su escala tocando en él
 const kMan=(K,k,mx,pon,st)=>({grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],v=S[k];return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0];let d=b-a;if(d>180)d-=360;if(d<-180)d+=360;a=b;v=cl(v+d/(K.a1-K.a0)*mx,0,mx);pon(v)}}},
  tap(h){const [a,d]=K.ang(h.point);if(d>.0100&&a>K.a0-12&&a<K.a1+12)pon(Math.round(K.va(cl(a,K.a0,K.a1))*st)/st)},des:1,dbl:()=>{const n=K.N();return [K.g.getWorldPosition(V3()),.30,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]}});
 tag(FU.V.B,'kv');FU.V.d.userData.k='kv';tag(FU.A.B,'ka');FU.A.d.userData.k='ka';FU.bot[0].e.userData.k='prt';tag(FU.bot[0].B,'prt');tag(FU.SW,'sw');tag(PFB,'bre');tag(PFK,'bco');
-const KEYS={kv:kMan(FU.V,'v',VMX,setV,5),ka:kMan(FU.A,'im',2,setI,10),prt:{tap(){pulsa(FU.bot[0].g,FU.bot[0].d)},dbl:false},sw:{tap(){if(D.par){ME.hide();red(1)}else red(S.on?0:1)},dbl:false},bre:{tap(){pulsa(BRB,.0024);cero()},dbl:false},bco:{tap(){S.pm=(S.pm+1)%4;cero();knobSync();D.pu=(D.pu||0)+1;mcSync();invalidate()},dbl:false},cel:{tap(){if(!ME.on)medir('c')},dbl:false},reg:{grab(h){if(D.rg<1)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const o=S.rx-p.x*1000;return {move(){const q=planePt(n,h.point);if(q)setR(q.x*1000+o)}}},tap(){if(!ME.on)medir('a')},dbl:()=>D.rg<1?[V3(-.045,0,-.238),.26,0,.95]:[V3(S.rx/1000,YTA,-.004),.16,0,.95]},chr:{tap(){crono()},des:1,dbl:()=>[V3(-.052,.012,-.158),.155,-.06,.95]},bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
+const KEYS={kv:kMan(FU.V,'v',VMX,setV,5),ka:kMan(FU.A,'im',2,setI,10),prt:{tap(){pulsa(FU.bot[0].g,FU.bot[0].d)},dbl:false},sw:{tap(){if(D.par){ME.hide();red(1)}else red(S.on?0:1)},dbl:false},bre:{tap(){pulsa(BRB,.0024);cero()},dbl:false},bco:{tap(){S.pm=(S.pm+1)%4;cero();knobSync();D.pu=(D.pu||0)+1;mcSync();invalidate()},dbl:false},cel:{tap(){if(!ME.on)medir('c')},dbl:false},reg:{grab(h){if(D.rg<1)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const o=S.rx-p.x*1000;return {move(){const q=planePt(n,h.point);if(q)setR(q.x*1000+o)}}},tap(){if(!ME.on)medir('a')},dbl:()=>D.rg<1?[V3(-.045,0,-.238),.26,0,.95]:[V3(S.rx/1000,YTA,-.004),.16,0,.95]},...CR.keys(()=>[V3(-.052,.012,-.158),.155,-.06,.95]),bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
  fu:{dbl:()=>Math.cos(az-PSR)<-.15?FU.detras():FU.vista()},mot:{dbl:()=>[V3(XM-.004,YM-.012,-.004),.34,-.62,.34]},coj:{dbl:()=>[V3(0,YB-.080,0),.34,-.30,.36]}};
 tag(MOT,'mot');tag(MPU,'mot');tag(COJ,'coj');tag(PUL,'coj');tag(CEL,'coj');for(const q of FU.B.casters)q.userData.k='fu';
 tag(BAR,'bar');tag(RGL,'reg');
@@ -71,6 +73,7 @@ function setR(v){v=cl(v,-40,40);if(v===S.rx)return;S.rx=v;if(D.rg>=1)reglaEn(1,v
 function medir(k){if(ME.on&&S.md===k){ME.hide();return}if(ME.on){const a=S.md;ME.hide();S.md=a}S.md=k;ME.show()}
 const cBa=()=>{for(const e of document.querySelectorAll('.cba')){const t=S.pm?'Barrera: tiempo (s)':'Barrera: vueltas';if(e.textContent!==t)e.textContent=t}}; // lo que marca la barrera, según su conmutador
 {const f=(t,d)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(d.dom());return g};const fb=()=>{const g=f('Barrera: vueltas',CNT);g.querySelector('figcaption').className='cba';return g}; const P=mkPin('pinL','','Barrera de luz y cronómetro, de cerca',{cls:'lect fix'});P.el.append(fb(),f('Cronómetro',CHR));MC.push(cBa)}
+RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // La superficie completa que barre el agua al girar, un paraboloide, y en tres puntos de ella el peso (azul), la fuerza centrífuga (naranja) y la fuerza R del resto del líquido (verde), que las equilibra y es perpendicular a la superficie.

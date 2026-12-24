@@ -17,12 +17,14 @@ const hcol=i=>{const D1=LAB.D/1000,Re=D.u*D1/NU,k=D.u*D.u/(2*G);const y=D.as?D.y
 const HCR=.0560;
 function para(dt){const v=CM.on&&S.m===0;if(!v&&!D.as)return false;if(!D.as){D.as=1;D.y=S.y;D.ga=D.gr;D.vc=0}const a=Math.max(.02,S.y-HS)/1.5*dt,ob=v?HS:D.vc>0?Math.max(S.y,HCR):S.y;D.ga+=cl((v?0:D.y<ob-1e-6?QMX:D.gr)-D.ga,-dt*900,dt*900);if(D.y>ob?!v||D.ga<20:D.ga>60)D.y+=cl(ob-D.y,-a,a);
  D.vc=v?D.y<=HS+1e-6?Math.min(1,D.vc+dt/.22):D.vc:D.y>=HCR-1e-6?Math.max(0,D.vc-dt/.18):D.vc;D.u=D.vc>0?0:vel(D.y);D.z+=cl((S.st===1?VZ1:VZ0)-D.z,-dt*.55,dt*.55);if(!v&&!D.vc&&Math.abs(D.y-S.y)<1e-6&&Math.abs(D.ga-D.gr)<1)D.as=0;D.t+=dt;wSync(dt);return true}
-function paso(dt){if(dt<=0)return true;CM.paso(dt);if(para(dt))return !(CM.dentro()&&D.vc>=1&&D.z===VZ0);const n=Math.max(1,Math.ceil(dt/.03)),h=dt/n;
+// el cronómetro: MARCHA/PARO recoge el agua, como el botón; con PARCIAL/A CERO, parado, vuelve a cero
+const CR=cronoP(STW,{pos:V3(.060,.015,.120),run:()=>S.st===1,marcha:()=>recoger(),cero(){S.t=0}});
+function paso(dt){if(dt<=0)return true;const cr=CR.paso(dt);CM.paso(dt);if(para(dt))return cr||!(CM.dentro()&&D.vc>=1&&D.z===VZ0);const n=Math.max(1,Math.ceil(dt/.03)),h=dt/n;
  for(let i=0;i<n;i++){D.u=vel(S.y);const Q=QD(D.u);const gq=cl(Q+(S.h-S.y)*A2*1e6/.45,0,QMX);D.gr+=cl(gq-D.gr,-h*420,h*420);S.y=cl(S.y+(D.gr-Q)*1e-6/A2*h,0,HMX+.002);
   if(S.st===1){S.t+=h;if(D.d0>0)D.d0-=h;else{D.in=true;S.V=Math.min(VMX,S.V+Q*h)}}else if(D.in){D.d1-=h;if(D.d1<=0)D.in=false;else S.V=Math.min(VMX,S.V+Q*h)}
   D.z+=cl((S.st===1?VZ1:VZ0)-D.z,-h*.55,h*.55)}
  D.t+=dt;wSync(dt);return true}
-function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);const y=D.as?D.y:S.y,gr=D.as?D.ga:D.gr;LIQ.u.uHl.value=YA+y;CAU.upd(YA+y);NEC.pon(D.vc,y);LIQ.u.uRp.value.set(.0012*Math.min(1,gr/50),t*26,HX-TX,HZ);CHR.set(chrTxt(S.t));VA.set(S.V);
+function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);const y=D.as?D.y:S.y,gr=D.as?D.ga:D.gr;LIQ.u.uHl.value=YA+y;CAU.upd(YA+y);NEC.pon(D.vc,y);LIQ.u.uRp.value.set(.0012*Math.min(1,gr/50),t*26,HX-TX,HZ);CHR.set(CR.txt);VA.set(S.V);
  if(VAS.position.z!==D.z)VAS.position.set(XC,YS+.0006,D.z);GR.M.rotation.y=-gr/QMX*6.5;
  // las columnas tiemblan un poco: el agua va en régimen turbulento
  const Re=D.u*LAB.D/1000/NU,kc=sst(2050,2500,Re)*(1-sst(3500,4200,Re)),ds=.0011*kc*(Math.sin(t*2.3)*Math.sin(t*.71+1)+.6*Math.sin(t*3.9+2)); // entre los dos regímenes, el flujo no es estacionario y las columnas oscilan más
@@ -37,7 +39,7 @@ const sig=()=>{mcSync();invalidate()};
 // el grifo se regula solo: se abre o se cierra hasta que el nivel llega a la altura elegida, y entonces lo mantiene
 function setH(v){v=cl(Math.round(v*1000)/1000,HMN,HMX);if(v===S.h)return;S.h=v;sig()}
 // «Recoger agua»: el vaso, vacío, pasa bajo la salida y el cronómetro se pone en marcha a la vez, con el pequeño desfase de hacerlo a mano
-function recoger(){if((D.as||CM.on)&&S.st!==1)return;if(S.st===1){S.st=2;D.d1=.06+.14*rnd()}else{S.st=1;S.t=0;S.V=0;D.in=false;D.d0=.06+.14*rnd()}sig()}
+function recoger(){if((D.as||CM.on)&&S.st!==1)return;CR.libre();if(S.st===1){S.st=2;D.d1=.06+.14*rnd()}else{S.st=1;S.t=0;S.V=0;D.in=false;D.d0=.06+.14*rnd()}sig()}
 function applyState(){D.u=vel(S.y);D.gr=QD(D.u);D.z=S.st===1?VZ1:VZ0;VAS.position.z=9;VAP.fin();D.as=D.vc=0;RGG.scale.x=400/LAB.L;CM.sync();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>6.8&&x.D<7.2&&x.L>396&&x.L<404&&Math.abs(x.e)<.03))return;LAB={D:+x.D,L:+x.L,e:+x.e};S={y:f('h',HMN,HMX,H00),h:f('h',HMN,HMX,H00),V:f('V',0,VMX),t:f('t',0,1e5),st:s.st?2:0,rx:f('rx',-40,40,-20),q:f('q',.5,LAB.D,4.2),m:s.m===1?1:0};if(!S.st)S.t=S.V=0}
@@ -54,7 +56,7 @@ const medir=i=>CM.ir(i);
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.12,.26],T:[-.30,.30],P:[-.12,.22]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},chr:{tap:recoger,des:1,dbl:()=>[V3(.060,.015,.120),.26,.05,.95]},...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>[V3(BX,YA+.16,0),.62,0,.06]}};
+const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX,.26,GZ+.02),.36,-.2,.35]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},...CR.keys(()=>[V3(.060,.015,.120),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>{const c=PIN.el.classList.contains('col'),w=c?.60:.50;return [V3(BX-(c?.075*w:0),YA+.16,0),w/KV(),0,.06]}}};
 tag(GR.K,'gri');tag(DEP,'dep');tag(RGL,'reg');tag(TBA,'tba');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[GR.K],vas:[VA.g.children.find(q=>q.isMesh)]};HLG.vas=[];
 
@@ -64,6 +66,7 @@ const RZ1=rz('El agua del primer tubo, junto a su escala'),RZ2=rz('El agua del �
  drawOrtho(rectIn(RZ1,br),V3(X1-.0085,YA+Math.max(.012,hcol(0)),0),FZ,UPY,.033,o);drawOrtho(rectIn(RZ2,br),V3(X6+.0085,YA+Math.max(.012,hcol(5)),0),FZ,UPY,.033,o);
  TBA.g.visible=false;drawOrtho(rectIn(RZ3,br),V3(VAS.position.x,VAS.position.y+VA.y(cl(S.V,130,1010)),VAS.position.z),FZ,UPY,.066,{near:.060,far:.055,e:['y',VAS.position.y+VA.y(0),VA.u*.020]});TBA.g.visible=true;AG.visible=AUGON}});
 PIN.el.append(fig('<i>h</i><sub>1</sub> (cm)',RZ1),fig('<i>h</i><sub>2</sub> (cm)',RZ2),fig('Vaso (mL)',RZ3),fig('Cronómetro',CHR.dom()));
+RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= en qué se va la energía del agua (vista añadida: en el laboratorio no se ve) ================= */
 // Línea naranja: une lo que subiría el agua en cada punto de la tubería (la presión). Línea azul: esa altura más u²/2g, la energía total por unidad de peso. Lo que baja la azul entre dos puntos es la pérdida de carga. Los puntos del agua se mueven con su velocidad

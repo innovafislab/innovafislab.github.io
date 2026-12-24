@@ -60,3 +60,5 @@ function cables(x){for(const {q,F} of CBS){if(q.userData.x===x)continue;q.userDa
 const CTA=cinta(SC,{L:.80}),RGG=CTA.g,ZRG=.0108,X00=-.340,ESA=.725,RRE=mul(MX(.105,CIN.b+.0002,-.115,0,.28),MX(0,0,0,-Math.PI/2)),RME=x=>MX(X00+x/1000,YC-.0004,ZRG,-Math.PI/2);
 // lo que se mueve: su sombra se calcula en cada fotograma. Los cables, que cambian poco, cuentan como fijos cuando están quietos (c.js)
 EJB.vib=.008;movil(VIB,KNG,GN.sg,RGG,...BTB.map(b=>b.g));
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

@@ -43,3 +43,5 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(-.150
 const QT=new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),-.0087).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0)))).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),.62)),Q1=new THREE.Quaternion(),DT=[0,1,2].map(i=>V3(.410,.0080,.030+i*.0300));
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ARM,CAL,...ESF.map(e=>e.g),...DIN.map(d=>d.g));
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela({g:[1.030,1.020,1.004]});reflejoLigero();alcance();

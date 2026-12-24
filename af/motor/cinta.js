@@ -7,9 +7,9 @@ function cinta(par,o={}){const L=o.L||.90,{W,s,b}=CIN,g=new THREE.Group(),gT=new
  {const nx=Math.round(L/.009),ny=8,t=.00022,P=[],N=[],I=[];for(const [d,k] of[[0,1],[-t,-1]]){const o=P.length/3;for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const v=j/ny*2-1,z=-s*(1-v*v),q=-s*2*v/(W/2)*-1,n=Math.hypot(q,1);P.push(i/nx*L,-W*j/ny,z+d);N.push(0,k*q/n*1,k/n)}for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=o+i*(ny+1)+j,c=a+ny+1;k>0?I.push(a,a+1,c,a+1,c+1,c):I.push(a,c,a+1,a+1,c,c+1)}}
   // los dos cantos
   for(const [y,k] of[[0,1],[-W,-1]]){const o=P.length/3;for(let i=0;i<=nx;i++)for(const z of[0,-t]){P.push(i/nx*L,y,z);N.push(0,k,0)}for(let i=0;i<nx;i++){const a=o+2*i;k>0?I.push(a,a+2,a+1,a+1,a+2,a+3):I.push(a,a+1,a+2,a+1,a+3,a+2)}}
-  T.add(geo(P,N,I),mat('#e2b420',.36,0,{cloud:.12,scr:.25,id:'cin'+L,uniforms:Object.assign({},uD,{uE}),head:GLSL_NUM+'uniform float uE;',frag:`if(vON.z>.5){vec2 p=vec2(vOP.x*uE*1000.,-vOP.y*1000.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),q=${(W*1000).toFixed(1)}-p.y,k1=clamp((1./px-1.4)/1.2,0.,1.),k5=clamp((5./px-1.4)/1.2,0.,1.),in1=step(-.1,p.x);
- float t=max(tick(p.x,1.,.082,px)*(step(p.y,3.1)+step(q,2.0))*k1,max(tick(p.x,5.,.095,px)*(step(p.y,4.5)+step(q,2.9))*k5,tick(p.x,10.,.115,px)*(step(p.y,5.9)+step(q,3.4))));
- float k=floor(p.x/10.+.5),d=step(mod(k+.5,10.),1.),n=step(.5,k)*num(vec2((p.x-10.*k)/4.6,(9.3-p.y)/4.6),k)*clamp((4.6/px-3.)/3.,0.,1.);
+  T.add(geo(P,N,I),mat('#e2b420',.36,0,{cloud:.12,scr:.25,id:'cin'+L,uniforms:Object.assign({},uD,{uE}),head:GLSL_NUM+'uniform float uE;',frag:`if(vON.z>.5){vec2 p=vec2(vOP.x*uE*1000.,-vOP.y*1000.),fw=max(fwidth(p),vec2(1e-4));float px=fw.x,q=${(W*1000).toFixed(1)}-p.y,in1=step(-.1,p.x);
+ float t=max(tick(p.x,1.,.082,px)*(step(p.y,3.1)+step(q,2.0)),max(tick(p.x,5.,.095,px)*(step(p.y,4.5)+step(q,2.9)),tick(p.x,10.,.115,px)*(step(p.y,5.9)+step(q,3.4))));
+ float k=floor(p.x/10.+.5),d=step(mod(k+.5,10.),1.),n=step(.5,k)*num(vec2((p.x-10.*k)/4.6,(9.3-p.y)/4.6),k,dFdx(p)*vec2(1.,-1.)/4.6,dFdy(p)*vec2(1.,-1.)/4.6)*ver(4.6,fw);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016),max(t,n*(1.-d))*in1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.020,.012),n*d*in1);}`})).done()}
  // el gancho del extremo, con sus dos remaches: su cara de dentro es el cero
  H.add(rbox(.0125,.0118,.0008,.0003,.01),M.nik,MX(.0056,-W/2,-s+.0006)).add(rbox(.0009,.0126,.0092,.0003,.01),M.nik,MX(-.00045,-W/2,.0004));for(const y of[-.0028,.0028])H.add(lathe([[0,.0009],[.0015,.0009],[.0015,.0013],[.0009,.0018],[0,.0018]],.0003,16),M.bra,mul(MX(.0082,-W/2+y,-s),AZ));H.done();
