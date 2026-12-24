@@ -1133,6 +1133,12 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
  paso(dt){if(this.t>4)return false;this.t+=dt;const y=this.y(13,16,.0011);TG.y+=y-this.dy;this.dy=y;if(this.t>4){TG.y-=this.dy;this.dy=0}return true}};
 {let q=null;box.addEventListener('pointerdown',e=>{q=PTR.size>1||e.button?null:[e.clientX,e.clientY,e.timeStamp]});
  box.addEventListener('pointerup',e=>{if(!q||Math.hypot(e.clientX-q[0],e.clientY-q[1])>4||e.timeStamp-q[2]>350||WIN)return;q=null;if(pick(e))return;const r=ray.ray;if(r.direction.y>-1e-3)return;const t=-r.origin.y/r.direction.y,x=r.origin.x+r.direction.x*t,z=r.origin.z+r.direction.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)GOL.da()})}
+/* ================= de cerca, en una ventana estrecha ================= */
+// En el móvil de pie, la vista de cerca de un aparato ancho lo dejaría cortado por los lados: se aleja lo justo para que quepa entero
+zoomTo=(f=>function(key,tg,d,a,e){const as=box.clientWidth/Math.max(1,box.clientHeight),F=1.25/as,g=KEYS[key]&&KEYS[key].dbl;
+ if(F>1&&g){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
+  for(const m of PICK){const k=m.userData.k;if(!k||!KEYS[k]||KEYS[k].dbl!==g||m.userData.pick||!ve(m))continue;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){c.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/t+c.dot(n))}}
+  d=Math.min(d*F,D)}return f(key,tg,d,a,e)})(zoomTo);
 /* ================= los sonidos del experimento (prácticas de Cuántica) ================= */
 // Todo se genera aquí, sin archivos: ruido filtrado para los roces y golpes hechos con los modos propios de cada material (mismas piezas de partida que tfe_son.js). El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g} u {osc, g}): sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe y SON.roce: sonidos sueltos. SON.cada(f): f(dt) unas dieciséis veces por segundo, para lo que suena sin parar. p: punto de la escena del que sale (estéreo y distancia)
@@ -2042,7 +2048,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('eps',.1,.9)&&n
 const VW={S:[.76,.39],T:[1.16,.46],P:[.76,.37]};
 // solo cuentan las piezas que se ven: el polarizador está dibujado en dos sitios
 pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};for(const h of ray.intersectObjects(PICK,false))if(ve(h.object))return h;return null};
-const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.95,.20]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.45,.26]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>[PSO.w(PSU.g,0,.09,0),.52,PSA,.14]},ord:{dbl:()=>[PSO.w(ORD.g,0,.29,-.06),.72,ORA,.10]},
+const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.80,.28]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.12,.30]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>[PSO.w(PSU.g,0,.09,0),.52,PSA,.14]},ord:{dbl:()=>[PSO.w(ORD.g,0,.29,-.06),.72,ORA,.10]},
  mon:{tap(){MED.show()},dbl:false},pom:{tap(){setPol(1)},dbl:false}};
 // el volante da todas las vueltas que haga falta: dos milímetros de escala por vuelta; en el sentido de las agujas del reloj, las piezas polares se separan
 {const W=finoR(n=>setX(S.x+n*.05),5,1.25,4),n=V3(0,0,1),an=(p,c)=>Math.atan2(p.x-c.x,p.y-c.y);KEYS.vol={wheel(q,h,e){W(q,e)},dbl:()=>[V3(XIM,.170,.09),.46,.42,.34],grab(){const c=V3(XIM,IMA.F.elements[13]+mm(IZ.ys),mm(127)),p=planePt(n,c);if(!p)return null;let a=an(p,c),x=S.x;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.004)return;const b=an(q,c);let d=b-a;d-=2*Math.PI*Math.round(d/2/Math.PI);a=b;x=cl(x+d/Math.PI,LX[0]-.2,LX[1]+.2);setX(x)}}}}}

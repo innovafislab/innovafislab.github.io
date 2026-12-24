@@ -962,7 +962,7 @@ CUM.luzMesa=()=>{};{let q=null;BANCO.traverse(o=>{if(o.isMesh&&o.renderOrder===-
   const f=m.onBeforeCompile;m.onBeforeCompile=s=>{f(s);const F=foco();s.uniforms.tMz={value:rt.texture};if(F)Object.assign(s.uniforms,FOCO.u);s.vertexShader='varying vec3 vWP;void main(){vec4 w=modelMatrix*vec4(position,1.);vWP=w.xyz;gl_Position=projectionMatrix*(viewMatrix*w);}';
    s.fragmentShader='uniform vec3 diffuse;uniform float uRoom,uNm;uniform samplerCube tEC;uniform sampler2D tMz,tN,tTA;varying vec3 vWP;'+(F?'uniform sampler2D tTF;uniform vec3 uFc,uFp;':'')+'\n'+CUMAD+'void main(){vec2 p=vWP.xz,a=dFdx(p),b=dFdy(p),u=(p-'+T0+')/'+T1+';float px=abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),k=smoothstep(.00105,.00070,px),r=.43;vec4 q=texture2D(tMz,u);vec3 c=q.rgb*q.rgb*'+g(K)+';float ao=q.a;'+
     'if(k>0.){vec4 w=cuMad(p,a,b);c=mix(c,w.rgb*diffuse*textureLod(tTA,u,0.).rgb*(uNm*.3183099),k);r=clamp(r+w.a*k,.26,.8);}'+(F?'vec2 fo=vec2(0.);if(uFc.x>0.){fo=texture2D(tTF,u).rg;c*=1.+uFc*fo.x/vec3('+E.map(g).join(',')+');}':'')+
-    OJO+'float nv=clamp(V.y,0.,1.);vec3 R=vec3(-V.x,V.y,-V.z),C=textureLod(tEC,mix(R,vec3(0.,1.,0.),r*r),7.43+2.*log2(r)).rgb;'+SO+(F?'if(uFc.x>0.){vec3 L=uFp-vWP;float q=dot(L,L),z=r*r,l=.5/(z*z+.006);C+=uFc*(fo.y*.00159*l/q)*exp2(1.44*l*(dot(R,L)*inversesqrt(q)-1.));}':'')+AB+
+    OJO+'float nv=clamp(V.y,0.,1.);vec3 R=vec3(-V.x,V.y,-V.z),C=textureLod(tEC,mix(R,vec3(0.,1.,0.),r*r),7.43+2.*log2(r)).rgb;C/=1.+max(C.g,.6)*.55;'+SO+(F?'if(uFc.x>0.){vec3 L=uFp-vWP;float q=dot(L,L),z=r*r,l=.5/(z*z+.006);C+=uFc*(fo.y*.00159*l/q)*exp2(1.44*l*(dot(R,L)*inversesqrt(q)-1.));}':'')+AB+
     'float S=.04*AB.x+AB.y;c=c*(1.-S)+C*(so*S*(1.+.04*(1./(AB.x+AB.y)-1.)));gl_FragColor=vec4(cuT(c*uRoom),1.);}'};
   m.customProgramCacheKey=()=>'cuMesa'+foco()}}}
 // 4. El fondo se pinta el último y solo donde se ve. La fotografía se guarda ya como sale en la pantalla, en las seis caras de un cubo: una lectura por punto. El color se toma más borroso que el claroscuro, que en la fotografía viene con manchas
@@ -1042,7 +1042,7 @@ drawView=(f=>function(cam,q,...a){CUM.luzMesa();cuNivel(cam,q);return f(cam,q,..
 for(const b of BODIES.slice())if(b.g.parent===BANCO){const K=b.g.children.filter(q=>q.isMesh).map(q=>q.material),t=SCN.edge?SCN.edge.t:.030,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,st=SCN.edge?.075:.034,gm=K.find(m=>m.userData.o.id==='canto'),mb=K.find(m=>m.userData.o.id==='mueble');if(!gm||!mb)continue;
  // canto de la misma madera, algo más oscuro, con las capas del tablero
  gm.color.copy(lin(MESA.col));gm.userData.o.frag='{vec4 a=texture2D(tN,vec2((vOP.x+vOP.z)*2.2,vOP.y*38.)),b=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*9.);diffuseColor.rgb*=vec3(.86,.80,.72)*(.84+.20*a.r+.10*b.g);roughnessFactor=.48;}';BANCO.remove(b.g);BODIES.splice(BODIES.indexOf(b),1);
- const B=new Body(BANCO);B.push(MX((TBL.x0+TBL.x1)/2,0,(TBL.z0+TBL.z1)/2));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.09),gm);for(const s of[-1,1])B.add(new THREE.BoxGeometry(W-2*st,.62,.012,8,4,1).translate(0,-t-.31,s*(D/2-st)),mb).add(new THREE.BoxGeometry(.012,.62,D-2*st,1,4,6).translate(s*(W/2-st),-t-.31,0),mb);B.pop();B.done();B.g.traverse(q=>{q.userData.noFit=true;if(q.isMesh)q.renderOrder=60})} // se dibuja después del tablero, que lo tapa casi entero
+ const B=new Body(BANCO);B.push(MX((TBL.x0+TBL.x1)/2,0,(TBL.z0+TBL.z1)/2));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.09),gm);B.add(new THREE.BoxGeometry(W-2*st+.012,.62,D-2*st+.012,8,4,6).translate(0,-t-.3102,0),mb);B.pop();B.done();B.g.traverse(q=>{q.userData.noFit=true;if(q.isMesh)q.renderOrder=60})} // se dibuja después del tablero, que lo tapa casi entero
 /* ================= el montaje, vivo: un golpe en la mesa ================= */
 // Un toque en el tablero lo hace temblar: cada cosa que cuelga o está en voladizo lo nota con su propia frecuencia. GOL.y(f, z, a): desplazamiento (m) o giro (rad) de algo que oscila a f hercios, con amortiguamiento z y amplitud a
 const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*Math.sin(2*Math.PI*f*this.t+p)},
@@ -1050,6 +1050,12 @@ const GOL={t:9,k:0,y(f,z,a,p=0){return this.t>4?0:a*this.k*Math.exp(-z*this.t)*M
  paso(dt){if(this.t>4)return false;this.t+=dt;const y=this.y(13,16,.0011);TG.y+=y-this.dy;this.dy=y;if(this.t>4){TG.y-=this.dy;this.dy=0}return true}};
 {let q=null;box.addEventListener('pointerdown',e=>{q=PTR.size>1||e.button?null:[e.clientX,e.clientY,e.timeStamp]});
  box.addEventListener('pointerup',e=>{if(!q||Math.hypot(e.clientX-q[0],e.clientY-q[1])>4||e.timeStamp-q[2]>350||WIN)return;q=null;if(pick(e))return;const r=ray.ray;if(r.direction.y>-1e-3)return;const t=-r.origin.y/r.direction.y,x=r.origin.x+r.direction.x*t,z=r.origin.z+r.direction.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)GOL.da()})}
+/* ================= de cerca, en una ventana estrecha ================= */
+// En el móvil de pie, la vista de cerca de un aparato ancho lo dejaría cortado por los lados: se aleja lo justo para que quepa entero
+zoomTo=(f=>function(key,tg,d,a,e){const as=box.clientWidth/Math.max(1,box.clientHeight),F=1.25/as,g=KEYS[key]&&KEYS[key].dbl;
+ if(F>1&&g){const A=a??az,E=e??el,ce=Math.cos(E),n=V3(Math.sin(A)*ce,Math.sin(E),Math.cos(A)*ce),r=V3(Math.cos(A),0,-Math.sin(A)),t=Math.tan(CAM.fov*Math.PI/360)*as*.92,c=V3(),ve=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};let D=d;
+  for(const m of PICK){const k=m.userData.k;if(!k||!KEYS[k]||KEYS[k].dbl!==g||m.userData.pick||!ve(m))continue;if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;for(let i=0;i<8;i++){c.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).sub(tg);D=Math.max(D,Math.abs(c.dot(r))/t+c.dot(n))}}
+  d=Math.min(d*F,D)}return f(key,tg,d,a,e)})(zoomTo);
 /* ================= los sonidos del experimento (prácticas de Cuántica) ================= */
 // Todo se genera aquí, sin archivos: ruido filtrado para los roces y golpes hechos con los modos propios de cada material (mismas piezas de partida que tfe_son.js). El navegador solo deja sonar después del primer toque del usuario.
 // SON.capa(id, {r, f, g} u {osc, g}): sonido continuo; SON.pon(id, nivel, tono) lo sube o lo baja. SON.golpe y SON.roce: sonidos sueltos. SON.cada(f): f(dt) unas dieciséis veces por segundo, para lo que suena sin parar. p: punto de la escena del que sale (estéreo y distancia)
@@ -1776,8 +1782,8 @@ const KEYS={mod:{dbl:()=>MCE()},pla:{dbl:()=>{const l=LY();return [V3(l.mod[0],l
 function mando(k,o,g,s,w){const c=V3(),n=V3(),x=V3(),y=V3(),pr=()=>{const m=o.g.parent.matrixWorld;n.set(0,0,1).transformDirection(m);c.setFromMatrixPosition(m).addScaledVector(n,o.h);x.set(1,0,0).transformDirection(m);y.set(0,1,0).transformDirection(m)},an=p=>{const v=p.clone().sub(c);return Math.atan2(v.dot(x),v.dot(y))};
  KEYS[k]={wheel(q,h,e){w(q,e)},grab(){pr();const p=planePt(n,c);if(!p)return null;let a=an(p),u=g();return {move(){pr();const q=planePt(n,c);if(!q)return;const b=an(q);let d=b-a;d-=2*Math.PI*Math.round(d/(2*Math.PI));a=b;u=cl(u+d/(135*DEG),-1.15,1.15);s(cl(u,-1,1))}}}};tag(o.B,k);
  const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.016,20).rotateX(Math.PI/2).translate(0,0,.008),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};o.g.parent.add(m)}
-mando('kip',KNI,()=>uDe(S.ip),u=>setI(Math.round(iDe(u)*10)/10),(q,e)=>setI(S.ip+q*(e?ruedaGan(e,q,1.35,30):1)*.1));KEYS.kip.dbl=()=>MCE();
-mando('kuc',KNU,()=>S.uc,u=>setP('uc',u,-1,1),q=>setP('uc',S.uc+q*.05,-1,1));KEYS.kuc.dbl=()=>MCE();
+mando('kip',KNI,()=>uDe(S.ip),u=>setI(Math.round(iDe(u)*10)/10),(q,e)=>setI(S.ip+q*(e?ruedaGan(e,q,1.35,30):1)*.1));KEYS.kip.dbl=KEYS.mod.dbl;
+mando('kuc',KNU,()=>S.uc,u=>setP('uc',u,-1,1),q=>setP('uc',S.uc+q*.05,-1,1));KEYS.kuc.dbl=KEYS.mod.dbl;
 mando('kfv',FMD[0],()=>S.pv/6-1,u=>setP('pv',(u+1)*6,0,12),q=>setP('pv',S.pv+q*.25,0,12));KEYS.kfv.dbl=KEYS.fue.dbl;
 mando('kfa',FMD[1],()=>S.pa-1,u=>setP('pa',u+1,0,2),q=>setP('pa',S.pa+q*.05,0,2));KEYS.kfa.dbl=KEYS.fue.dbl;
 pMando(POL,'pol',()=>S.md,setM,pOn);
