@@ -6,7 +6,7 @@ Cada página lleva solo las que usa. Las del laboratorio son las de Electromagne
 import sys,re,json,os,subprocess,base64
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ)
 # qué grabaciones usa cada función de amp_son.js
-USA={'boton':'boton','tecla':'boton','muesca':'muesca dial','dial':'dial','palanca':'bascula','bascula':'bascula','conmuta':'palanca','enchufa':'enchufa','saca':'saca','apoya':'apoya','madera':'capsula','capsula':'capsula','metal':'tope','pinza':'tope','golpea':'tope posa','jinete':'raspa','cursor':'raspa vueltas','plancha':'plancha','posa':'posa','salto':'salto','cambia':'enchufa saca'}
+USA={'boton':'boton','tecla':'boton','muesca':'muesca dial','dial':'dial','palanca':'bascula','bascula':'bascula','conmuta':'palanca','enchufa':'enchufa','saca':'saca','apoya':'apoya','madera':'capsula','capsula':'capsula','metal':'tope','pinza':'tope','golpea':'tope posa','jinete':'raspa','desliza':'plancha','cursor':'raspa vueltas','plancha':'plancha','posa':'posa','salto':'salto','cambia':'enchufa saca'}
 def lee(f):
     s=open(f,encoding='utf8').read();i=s.index('=',s.index('const '))+1;d,e=json.JSONDecoder().raw_decode(s[i:]);return d,s[i+e:]
 def haz(P):

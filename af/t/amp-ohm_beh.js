@@ -1,5 +1,7 @@
 // amp-ohm_beh.js: el montaje a mano con el ratón y con el dedo, las dos partes ya montadas, la fuente, los polímetros, el fusible, deshacer, la vista de corrientes y la sesión hacen lo que deben
 const T0=process.env.DEDO,F=async({p,ev,S,w,ok})=>{let s;
+ // sin dibujar, la cámara solo se pone al día con scrP: enSc, siempre después de ella
+ const cam=()=>ev(()=>{const A=__app,f=A.enSc;if(!f._c){A.enSc=q=>{A.scrP(new THREE.Vector3());return f(q)};A.enSc._c=1}});await cam();{const f=p.reload.bind(p);p.reload=async o=>{const r=await f(o);await p.waitForFunction(()=>window.__app);await cam();return r}}
  const lee=()=>ev(()=>{__app.M1.ms=__app.M2.ms=-1;__app.mide();const n=l=>{if(l==='off')return null;if(l==='fus')return 0;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return [n(__app.M1.L.s),n(__app.M2.L.s)]}),
   bor=(at,l=0)=>ev(([a,l])=>{const B=__app.BOR[a];return __app.enSc(B.p.clone().addScaledVector(B.n,l*.03+.005))},[at,l]),cl=(k,e)=>ev(([k,e])=>{const P=__app.VE.cl[k][e];return __app.enSc(new THREE.Vector3(0,.018,0).applyQuaternion(P.q).add(P.p))},[k,e]),
   pz=i=>ev(i=>{const P=__app.VE.pz[i];return __app.enSc(new THREE.Vector3(0,.018,0).applyQuaternion(P.q).add(P.p))},i),

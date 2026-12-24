@@ -18,7 +18,7 @@ const fG=()=>{const e=E();return e.gr*GMU[e.gm]},Rsh={'2m':100,'20m':10,'200m':1
 // el cable del amperímetro está en el borne de mA: en el alcance de 10 A, o fuera de los de corriente, el circuito queda abierto
 function solve(){const e=E(),p=podP('az',e.m[0].d),A=/^(AC|DC)A$/.test(p.fn)&&p.lab in Rsh,f=fG(),w=2*Math.PI*f;let I=0,V=0;const ci=CA.en;const M=ci<0?0:MU0*PR.n1*SOL[ci].n*Math.PI*(SOL[ci].d*COB[ci][1]/2)**2*Math.abs(acopla(ci,CA.x))*CA.k;
  if(e.on&&A&&e.m[0].fu){const R=RG+RC+Rsh[p.lab];for(const [k,a] of ARM[e.gw]){const i=e.u*a/Math.SQRT2/Math.hypot(R,k*w*LAB.L);I+=i*i;V+=(k*w*M*i)**2}I=Math.sqrt(I);V=Math.sqrt(V)}
- if(I>.2&&e.m[0].fu){e.m[0].fu=false;SON.tecla(AMM.g.position,1.6);fusible();I=V=0} // más de 200 mA: se funde el fusible del amperímetro
+ if(I>.2&&e.m[0].fu){e.m[0].fu=false;fusible();I=V=0} // más de 200 mA: se funde el fusible del amperímetro
  return {I,V,f,R2:ci<0?Infinity:COB[ci][2]}}
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 // la última cifra baila un poco, como en un polímetro de verdad
@@ -28,9 +28,6 @@ function mide(){NOW=solve();const e=E(),a=AMM.p(),b=VOL.p(),f=NOW.f,rf=f<6e3?1:f
  ch=VOL.lee(b.fn==='ACV'?baila(Math.hypot(NOW.V,LAB.vn)*LAB.g[1],b):b.fn==='OHM'?(NOW.V>.002||!isFinite(NOW.R2)?null:{ohm:baila(NOW.R2+.12,b)}):0)||ch;
  ch=BMU.lee(e.on&&e.u>.004?Math.max(0,f+gauss()*.12*rf):0)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(!document.hidden)mide()},650);
-/* ================= lo que suena ================= */
-SON.capa('ro',{r:'r',f:[['bandpass',900,.7],['lowpass',2600]],g:.085,p:()=>PRI.eje(-.42)}); // ro: la bobina que roza por dentro del tubo
-const zumba=()=>{}; // el generador y los polímetros no hacen ruido
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()},ent=(v,n)=>cl(Math.round(v),0,n);
 const mandosG=()=>{const e=E();GEN.M.pon(e.gm);GEN.R.pon(e.gr);GEN.S.pon(e.gw);GEN.A.pon(e.u)},tras=()=>{mide();if(AUGON)augSync();sig()};
@@ -42,7 +39,7 @@ function setU(v){v=cl(v,0,10);const e=E();if(v===e.u)return;SON.gira(GEN.cen(),(
 function setF(f){f=cl(f,1,2e4);const e=E();let m=e.gm;while(m>0&&f<GMU[m]*(1-1e-9))m--;while(m<5&&f>GMU[m]*10*(1+1e-9))m++;const r=cl(f/GMU[m],1,10);if(m===e.gm&&Math.abs(r-e.gr)<1e-12)return;if(m!==e.gm)SON.muesca(GEN.cen());else SON.gira(GEN.cen(),(r-e.gr)/9);e.gm=m;e.gr=r;mandosG();tras()}
 function setNc(v){const e=E();v=cl(v,-5,5);if(v===e.nc)return;SON.gira(GEN.cen(),(v-e.nc)/10);e.nc=v;GEN.N.pon(v);sig()} // nivel de continua: con corriente alterna no cambia nada
 function enchufaB(){const e=E();e.bo=!e.bo;BMU.pon(e.bo);SON.palanca(BMU.cen(),.8);refresca();sig()}
-function enchufa(){const e=E();e.on=!e.on;GEN.pon(e.on);SON.palanca(GEN.cen(),.8);zumba();tras()}
+function enchufa(){const e=E();e.on=!e.on;GEN.pon(e.on);SON.palanca(GEN.cen(),.8);tras()}
 function setDial(i,id){const m=E().m[i];if(m.d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;m.d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);tras()}
 function setB(v){const e=E();v=cl(v,0,8);if(v===e.b)return;e.b=v;BMU.set(v);BMU.ya();SON.muesca(BMU.cen(),.8,1.2);mide();sig()}
 function enciende(i){const m=E().m[i];m.on=!m.on;POL[i].enc(m.on);SON.boton(POL[i].g.position,.8);mide();sig()}
@@ -65,21 +62,21 @@ const QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),GIR=[-
 function clavijas(){const i=CA.c>=0?CA.c:E().c,D=mul(CA.c>=0&&CA.us[i]>=1?SEC[i].g.matrixWorld:dentro(i,0));for(const [q,p] of PLG.entries()){const m1=mul(D,SEC[i].j(p.s),MX(0,0,.0004,0,0,GIR[q]*DEG)),r=PRI.g.rotation.y,l=LAY[LK].plg,t=hacia(PRI.W,l[0],.0052,l[1]+p.s*.016),m0=mul(MX(t.x,t.y,t.z,0,r),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)));
   const k1=sst(0,.70,CA.pl),k2=sst(.62,1,CA.pl);m0.decompose(PA,QA,VC);m1.decompose(PB,QB,VC);const n=rumbo(m1,0,0,1);PB.addScaledVector(n,.030*(1-k2));PA.lerp(PB,k1);PA.y+=.040*Math.sin(Math.PI*k1)*(1-k2);QA.slerp(QB,k1);MB.compose(PA,QA,ES);pon(p,MB)}cable('S1');cable('S2')}
 const TI={sa:1.05,cl:.50,ca:1.65,tu:.23}; // tu: por dónde va la que vuelve a la mesa cuando se levanta la otra
-function relevo(dt){const e=E(),ob=e.c;if(CA.c===ob&&CA.me===1&&CA.pl===1){if(CA.ro){CA.ro=0;SON.pon('ro',0,1,.05)}return false}const p0=PRI.eje(-BOCA),pe=()=>{CA.x=CA.c<0?0:ejeX(CA.c,CA.me);CA.k=CA.c<0?0:1};let ro=0;
+function relevo(dt){const e=E(),ob=e.c;if(CA.c===ob&&CA.me===1&&CA.pl===1)return false;const p0=PRI.eje(-BOCA),pe=()=>{CA.x=CA.c<0?0:ejeX(CA.c,CA.me);CA.k=CA.c<0?0:1},corre=()=>{const a=CA.x;pe();SON.desliza(p0,CA.x-a)}; // corre: la bobina roza por dentro del tubo
  if(CA.c>=0&&CA.c!==ob){
-  if(CA.me>0){const a=CA.me;CA.me=Math.max(0,a-dt/TI.sa*(.35+1.3*Math.sin(Math.PI*cl(a,.08,.92))));ro=1;pose(CA.c,1,CA.me);clavijas();pe();if(CA.me===0)SON.tecla(p0,.6)}
+  if(CA.me>0){const a=CA.me;CA.me=Math.max(0,a-dt/TI.sa*(.35+1.3*Math.sin(Math.PI*cl(a,.08,.92))));pose(CA.c,1,CA.me);clavijas();corre()}
   else if(CA.pl>0){if(CA.pl===1){SON.saca(p0);SON.saca(p0,.8)}CA.en=-1;CA.pl=Math.max(0,CA.pl-dt/TI.cl);if(CA.pl===0){SON.apoya(PLG[0].g.position,.35);clavijas();CA.v=CA.c;CA.c=-1}else clavijas();rotulo2()}}
  else if(CA.c<0){let li=true;for(let i=0;i<7;i++)if(i!==ob&&CA.us[i]>0){li=false;CA.us[i]=Math.max(0,CA.us[i]-dt/TI.ca);pose(i,CA.us[i]);if(CA.us[i]===0)SON.apoya(SEC[i].g.position,.6)}
   const ot=Math.max(...CA.us.map((u,i)=>i===ob?0:u));if(ot<TI.tu&&CA.us[ob]<1){CA.us[ob]=Math.min(1,CA.us[ob]+dt/TI.ca);pose(ob,CA.us[ob])}
   if(li&&CA.us[ob]===1){CA.c=ob;CA.me=0;CA.pl=0}clavijas()}
  else if(CA.pl<1){const a=CA.pl;CA.pl=Math.min(1,a+dt/(TI.cl*1.2));clavijas();if(a<.93&&CA.pl>=.93){SON.enchufa(p0);setTimeout(()=>SON.enchufa(p0,.8),70)}if(CA.pl===1){CA.en=ob;rotulo2();pe()}}
- else{const a=CA.me;CA.me=Math.min(1,a+dt/TI.sa*(.35+1.3*Math.sin(Math.PI*cl(a,.08,.92))));ro=1;pose(ob,1,CA.me);clavijas();pe();if(CA.me===1){SON.tecla(p0,.5);if(AUGON)augSync();mcSync()}}
- CA.ro=ro;SON.pon('ro',ro*.8,1,.06);if(performance.now()-CA.t>240||!CA.t){CA.t=performance.now();mide()}return true}
+ else{const a=CA.me;CA.me=Math.min(1,a+dt/TI.sa*(.35+1.3*Math.sin(Math.PI*cl(a,.08,.92))));pose(ob,1,CA.me);clavijas();corre();if(CA.me===1){SON.apoya(p0,.35);if(AUGON)augSync();mcSync()}}
+ if(performance.now()-CA.t>240||!CA.t){CA.t=performance.now();mide()}return true}
 // de golpe: la bobina que toca, dentro, y las demás en su sitio
 function quieta(){const c=E().c;Object.assign(CA,{c,en:c,me:1,pl:1,x:0,k:1});CA.us.fill(0);CA.us[c]=1;if(LK){SEC.forEach((_,i)=>pose(i,CA.us[i],1));clavijas()}rotulo2()}
 function rotulo2(){const c=CA.en;RT.sec.pon(c<0?'SECUNDARIA: NINGUNA':'SECUNDARIA: '+SOL[c].n+' ESPIRAS, Ø '+Math.round(SOL[c].d*1000)+' mm','toca otra bobina para cambiarla')}
 function cambia(i){const e=E();if(i===e.c||CA.pl<1&&CA.c<0&&CA.us[i]>0)return;e.c=i;if(AUGON)augSync();sig()}
-function setPart(p){if(p===S.part)return;S.part=p;applyState();SON.tecla(null,.5);sig()}
+function setPart(p){if(p===S.part)return;S.part=p;applyState();sig()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; gen: [x, z] en la tapa del de sobremesa; sit: el de cada bobina de inducción, de pie; plg: dónde quedan las clavijas sueltas, en el marco de la primaria
 const enP=(x,z)=>{const L=LAY[LK||'S'].pri,c=Math.cos(L[2]),s=Math.sin(L[2]);return [L[0]+x*c+z*s,L[1]-x*s+z*c]};
@@ -110,7 +107,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['pri',PRI]
 DESK.more=()=>[RT.amm,RT.vol].flatMap(q=>{q.updateMatrixWorld();return [-.047,.047].map(x=>V3(x,0,.0165).applyMatrix4(q.matrixWorld))});
 /* ================= vistas ================= */
 const VW={S:[0,.56],T:[0,.64],P:[0,.50]};
-function applyState(){const e=E();mandosG();GEN.N.pon(e.nc);GEN.pon(e.on);BMU.set(e.b);BMU.pon(e.bo);BMU.ya();POL.forEach((o,i)=>{o.set(e.m[i].d);o.enc(e.m[i].on)});quieta();fusible();zumba();if(AUGON)augSync();mide();invalidate()}
+function applyState(){const e=E();mandosG();GEN.N.pon(e.nc);GEN.pon(e.on);BMU.set(e.b);BMU.pon(e.bo);BMU.ya();POL.forEach((o,i)=>{o.set(e.m[i].d);o.enc(e.m[i].on)});quieta();fusible();if(AUGON)augSync();mide();invalidate()}
 function paso(dt){let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
 /* ================= lo que no se ve: corrientes y campo B ================= */
 // Son alternas y se dibujan a cámara lenta. s = sen φ da el signo de la corriente de la primaria y de su campo; en la bobina de inducción la corriente va con −dB/dt, un cuarto de período detrás. Lo que se desplaza (los destellos, el dibujo de las espiras) es la carga: la integral de la corriente
