@@ -1000,5 +1000,26 @@
    142,
    2560
   ]
+ },
+ "cua-hid": {
+  "file": "_cua-hid.html",
+  "h4": "Series espectrales del hidrógeno",
+  "name": "cua-hidrogeno",
+  "lab": "cuantica",
+  "view": [
+   0.4,
+   0.27,
+   1.22,
+   0.135,
+   0.262,
+   -0.1
+  ],
+  "js": "__app.setTubo(1);for(let i=0;i<200;i++)__app.paso(.03,0);__app.setC(0,__app.LAB().xt-__app.posR(486.13));__app.setC(1,__app.LAB().xt+__app.posR(486.13));__app.setAug(true);window.__frz=true;",
+  "wait": 700,
+  "crop": [
+   60,
+   235,
+   2720
+  ]
  }
 }
