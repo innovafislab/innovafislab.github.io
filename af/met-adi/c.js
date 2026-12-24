@@ -1,60 +1,73 @@
 /* ================= estado y física ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: la presión del día (Pa), el diámetro del cilindro (mm), su masa (kg), el volumen del matraz (m³) y la sección del orificio (m²)
 function newLab(){return {p0:Math.round(93200+1600*rnd()),d:11.90+(rnd()-.5)*.056,m:4.59e-3+(rnd()-.5)*8e-6,V:1.14e-3*(1+(rnd()-.5)*.006),av:.35e-6*(1+(rnd()-.5)*.10)}}
-let LAB=newLab();const SESV=2;
+let LAB=newLab();const SESV=3;
 // al abrir: la bomba en marcha, la válvula algo cerrada y el cilindro oscilando; el contador cuenta y el cronómetro está a cero
-const initState=()=>({u:.45,n:0,run:false,t:0,q:22}); // válvula (0…1); cuentas; cronómetro en marcha y tiempo (s); abertura del calibre (mm)
+const initState=()=>({u:.45,b:1,n:0,mo:0,tb:0,run:false,t:0,q:22}); // válvula y regulador de la bomba (0…1); cuentas; conmutador de la barrera (0, cuenta; 1 a 3, cronometra) y tiempo que ha medido (s); cronómetro en marcha y tiempo (s); abertura del calibre (mm)
 let S=initState();
 // El cilindro cierra por arriba el gas del matraz. Con el orificio tapado, el aire que entra sube la presión y lo empuja; cuando su borde inferior destapa el orificio, el aire escapa, la presión baja y el cilindro vuelve a caer.
 // Se integran a la vez el movimiento del cilindro (peso, presión y rozamiento viscoso en la holgura) y la presión del gas, que se comprime y se expande sin intercambiar calor. y: altura de su borde de abajo sobre el orificio
 const GAM=1.402,RHO=1.12,MU=1.8e-5,GR=9.81,HV=1.2e-3,LCI=.030,DTU=.012,CDO=.65,QMAX=3.4e-6,YHZ=YB-YV,YLOW=-.0640,YTOP=.0560,HSIM=5e-4;
-const OS={y:YLOW,v:0,p:0,t:0,q:0,blk:false,qn:1,tn:0,acc:0,Qv:0};let PH=null;
+const OS={y:YLOW,v:0,p:0,t:0,q:0,blk:false,qn:1,tn:0,acc:0,Qv:0,bq:1,te:0,t1:0,np:0},D=OS;let PH=null; // D: el nombre con el que el motor guarda lo que se mueve, para deshacer los toques de un doble clic
 function phys(){const d=LAB.d*1e-3,A=Math.PI*d*d/4,gap=(DTU-d)/2;PH={m:LAB.m,A,V:LAB.V,p0:LAB.p0,av:LAB.av,c:3*MU*Math.PI*d*LCI/gap,kl:Math.PI*d*gap*gap*gap/(12*MU*LCI)};PH.peq=PH.p0+PH.m*GR/A}
-const flow=u=>QMAX*Math.pow(cl(u,0,1),1.3); // caudal que deja pasar la válvula (m³/s)
+const flow=u=>QMAX*Math.pow(cl(u,0,1),1.3)*OS.bq; // caudal que deja pasar la válvula (m³/s), con lo que empuja la bomba
+// la barrera también cronometra: 1, lo que dura un corte del haz; 2, de un corte al siguiente; 3, de un corte al segundo después de él. Mide una vez y se queda quieta hasta que se pulsa «Cero». ev: 1, el cilindro corta el haz; 0, lo deja libre
+function tempo(ev){const O=OS;if(!S.mo||O.te===2)return;if(ev&&!O.te){O.te=1;O.t1=O.t;O.np=1;return}if(O.te===1&&(S.mo===1?!ev:ev&&++O.np>S.mo-1)){O.te=2;S.tb=O.t-O.t1}}
 function deriv(y,v,p,q,o){const P=PH,dp=p-P.p0,op=cl((y+HV/2)/HV,0,1),Qv=dp>0?CDO*P.av*op*Math.sqrt(2*dp/RHO):0;o[0]=v;o[1]=(P.A*dp-P.m*GR-P.c*v)/P.m;o[2]=GAM*p/(P.V+P.A*y)*(q-P.kl*dp-Qv-P.A*v);return Qv}
 const K1=[0,0,0],K2=[0,0,0],K3=[0,0,0],K4=[0,0,0];
-function simStep(h){const O=OS;O.tn-=h;if(O.tn<=0){O.tn=.0125;O.qn=1+.03*(rnd()+rnd()+rnd()-1.5)}const q=flow(S.u)*O.qn; // el caudal de la bomba no es del todo regular
+function simStep(h){const O=OS;O.tn-=h;O.bq+=(S.b-O.bq)*Math.min(1,h/.7);if(O.tn<=0){O.tn=.0125;O.qn=1+.03*(rnd()+rnd()+rnd()-1.5)}const q=flow(S.u)*O.qn; // el caudal de la bomba no es del todo regular
  deriv(O.y,O.v,O.p,q,K1);deriv(O.y+.5*h*K1[0],O.v+.5*h*K1[1],O.p+.5*h*K1[2],q,K2);deriv(O.y+.5*h*K2[0],O.v+.5*h*K2[1],O.p+.5*h*K2[2],q,K3);O.Qv=deriv(O.y+h*K3[0],O.v+h*K3[1],O.p+h*K3[2],q,K4);
  O.y+=h*(K1[0]+2*K2[0]+2*K3[0]+K4[0])/6;O.v+=h*(K1[1]+2*K2[1]+2*K3[1]+K4[1])/6;O.p+=h*(K1[2]+2*K2[2]+2*K3[2]+K4[2])/6;O.t+=h;O.q=q;
  if(O.y<YLOW){if(O.v<-.02)O.toc=-O.v;O.y=YLOW;if(O.v<0)O.v=0}if(O.y>YTOP){O.y=YTOP;if(O.v>0)O.v=0}
  // el haz cruza el tubo a la altura YHZ: queda cortado mientras el cilindro pasa por delante
- const b=O.y<=YHZ&&O.y+LCI>=YHZ;if(b&&!O.blk){S.n=(S.n+1)%10000;O.pas=1}O.blk=b;if(S.run)S.t+=h}
+ const b=O.y<=YHZ&&O.y+LCI>=YHZ;if(b&&!O.blk){if(!S.mo)S.n=(S.n+1)%10000;O.pas=1}if(b!==O.blk)tempo(b?1:0);O.blk=b;if(S.run)S.t+=h}
 // al abrir, o al volver a la configuración inicial, el cilindro ya está oscilando: se deja correr hasta que la amplitud se estabiliza, sin contar esas oscilaciones
-function simSettle(){phys();const r=S.run,n=S.n;S.run=false;Object.assign(OS,{y:-.004,v:0,p:PH.peq,acc:0,blk:false});for(let i=0;i<70000;i++)simStep(HSIM);S.n=n;S.run=r;OS.t=0;OS.toc=0}
-const vt=n=>String(n%10000).padStart(4,'0');
+function simSettle(){phys();const r=S.run,n=S.n,m=S.mo;S.run=false;S.mo=0;Object.assign(OS,{y:-.004,v:0,p:PH.peq,acc:0,blk:false,bq:S.b,te:S.tb>0?2:0});for(let i=0;i<70000;i++)simStep(HSIM);S.n=n;S.mo=m;S.run=r;OS.t=0;OS.toc=0}
+const vt=n=>String(n%10000).padStart(4,'0'),vs=t=>t<9.9995?t.toFixed(3):t.toFixed(2),visor_=()=>S.mo?vs(OS.te===1?OS.t-OS.t1:S.tb):vt(S.n); // lo que enseña la barrera
+// la aguja del barómetro tiembla si se le da un golpecito al cristal, como se hace antes de leerlo
+const BGO={t:9};const aguja=()=>{AGU.rotation.z=-baroAng(LAB.p0)+(BGO.t<2.2?.050*Math.exp(-BGO.t/.34)*Math.sin(BGO.t*27):0)};
 function paso(dt){if(dt<=0)return true;OS.acc+=Math.min(dt,.12);let n=0;while(OS.acc>=HSIM&&n<400){simStep(HSIM);OS.acc-=HSIM;n++}if(n>=400)OS.acc=0;
- CIL.position.y=YV+OS.y;CNT.set(vt(S.n));CRO.set(S.t);CRO.paso(dt);if(AUGON)augStep(dt);return true}
-const sig=()=>{mcSync();invalidate()};
+ CIL.position.y=YV+OS.y;mandos();CNT.set(visor_());CRO.set(S.t);CRO.paso(dt);if(BGO.t<2.3){BGO.t+=dt;aguja()}if(AUGON)augStep(dt);return true}
+const sig=()=>{mandos();mcSync();invalidate()};
 const GIR=2.5*2*Math.PI; // el tornillo da dos vueltas y media de cerrado a abierto
-function setU(u){u=cl(u,0,1);if(u===S.u)return;S.u=u;KV.rotation.z=u*GIR;sig()}
+function setU(u){u=cl(u,0,1);if(u===S.u)return;S.u=u;sig()}
+// el regulador de la bomba: tres cuartos de vuelta, de nada a todo. Un toque la apaga o la deja como estaba
+const GBO=1.5*Math.PI;let BAN=1;
+function setB(b){b=cl(b,0,1);if(b<.02)b=0;if(b===S.b)return;S.b=b;sig()}
+const bomba=()=>{if(S.b>0){BAN=S.b;setB(0)}else setB(BAN>.05?BAN:1)};
+// barrera: «Cero» y conmutador
+const MOY=[.0060,.0020,-.0020,-.0060],mandos=()=>{KV.rotation.z=S.u*GIR;KBO.rotation.y=-S.b*GBO;GCT.modo.g.position.y=MOY[S.mo]}; // cada mando, donde dice el estado
+function cero(){S.n=0;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;GCT.cero.g.position.z=-.0016;setTimeout(()=>{GCT.cero.g.position.z=0;invalidate()},150);sig()}
+function setMo(m){m=(m+4)%4;if(m===S.mo)return;S.mo=m;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;sig()}
 // «Empezar» pone a cero el contador y el cronómetro y lo arranca; el mismo botón lo para
-function crono(){CRO.pulsa(1);if(S.run)S.run=false;else{S.n=0;S.t=0;S.run=true;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ}sig()}
-function applyState(){CI.g.scale.set(LAB.d/11.9,1,LAB.d/11.9);KV.rotation.z=S.u*GIR;AGU.rotation.z=-baroAng(LAB.p0);simSettle();CIL.position.y=YV+OS.y;CNT.set(vt(S.n));CRO.set(S.t);calUb();mcSync();invalidate()}
+function crono(){CRO.pulsa(1);if(S.run)S.run=false;else{CRO.par=null;CRO.hora=false;setMo(0);cero();S.t=0;S.run=true}sig()}
+function applyState(){CI.g.scale.set(LAB.d/11.9,1,LAB.d/11.9);mandos();BGO.t=9;aguja();simSettle();CIL.position.y=YV+OS.y;CNT.set(visor_());CRO.par=null;CRO.hora=false;CRO.set(S.t);calUb();mcSync();invalidate()}
 function reinicio(){S=initState();applyState()}
-function sesLoad(s,x,f){if(!(x.p0>9e4&&x.p0<1e5&&x.d>11.8&&x.d<11.98&&x.m>.0045&&x.m<.0047&&x.V>1.1e-3&&x.V<1.2e-3&&x.av>3e-7&&x.av<4e-7))return;LAB={p0:+x.p0,d:+x.d,m:+x.m,V:+x.V,av:+x.av};S={u:f('u',0,1,.45),n:Math.round(f('n',0,9999)),run:false,t:f('t',0,5999),q:f('q',LAB.d,40,22)}}
+function sesLoad(s,x,f){if(!(x.p0>9e4&&x.p0<1e5&&x.d>11.8&&x.d<11.98&&x.m>.0045&&x.m<.0047&&x.V>1.1e-3&&x.V<1.2e-3&&x.av>3e-7&&x.av<4e-7))return;LAB={p0:+x.p0,d:+x.d,m:+x.m,V:+x.V,av:+x.av};S={u:f('u',0,1,.45),b:f('b',0,1,1),n:Math.round(f('n',0,9999)),mo:Math.round(f('mo',0,3,0)),tb:f('tb',0,999,0),run:false,t:f('t',0,5999),q:f('q',LAB.d,40,22)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.10,.42],T:[.02,.58],P:[-.10,.36]};
+const VW={S:[-.05,.34],T:[.02,.50],P:[-.05,.32]};
 const LK=()=>TALL?'T':'S';
-function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);for(const j in CAB)CAB[j].B.g.visible=j===k}
+function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);for(const j in CAB)CAB[j].B.g.visible=j===k}
+// la cara de la barrera se lee desde el otro lado del tubo, por encima
+const vBar=()=>[V3(0,YB,-.040).applyMatrix4(GO.matrixWorld),.40,Math.PI+GO.rotation.y-.10,.92],vCr=()=>[GCR.position.clone().add(V3(0,.015,0)),.28,LAY[LK()].c[2],.95];
 // el tornillo de la válvula: se gira arrastrándolo en círculo
 const onVal=()=>{const n=V3(0,0,1).transformDirection(KV.parent.matrixWorld),o=KV.getWorldPosition(V3()),p=planePt(n,o);if(!p)return null;KV.parent.worldToLocal(p);p.sub(KV.position);return Math.atan2(p.y,p.x)};
 const KEYS={val:{grab(){const a=onVal();if(a===null)return null;let l=a;return {move(){const b=onVal();if(b===null)return;let d=b-l;d=Math.atan2(Math.sin(d),Math.cos(d));l=b;setU(S.u+d/GIR)},end(){}}},dbl:()=>[KV.getWorldPosition(V3()),.24,.25,.42]},
- tub:{dbl:()=>[V3(0,YV+.004,0),.34,-.10,.36]},bar:{dbl:()=>[V3(0,YB,.050),.42,-.06,.80]},baro:{dbl:()=>[BAH.getWorldPosition(V3()),.36,0,.04]},cro:{tap(){crono()},dbl:()=>[GCR.position.clone().add(V3(0,.015,0)),.28,LAY[LK()].c[2],.95]},cal:{tap(){MED.show()},dbl:false},bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
-tag(CI,'tub');tag(BAR,'bar');tag(KV.B,'val');tag(BOT,'bot');tag(LLA.B,'bot');tag(BRO,'baro');tag(AGB,'baro');tag(CRO.B,'cro');tag(CRO.L,'cro');for(const b of CRO.bt)tag(b.B,'cro');
+ // el regulador: arrastrándolo en círculo, o con un toque
+ bom:{grab(){const n=V3(0,1,0).transformDirection(KBO.g0.matrixWorld),o=KBO.g0.getWorldPosition(V3()),an=()=>{const p=planePt(n,o);if(!p)return null;KBO.g0.worldToLocal(p);return Math.atan2(p.x,p.z)};let l=an(),v=S.b;if(l===null)return null;return {move(){const b=an();if(b===null)return;const d=Math.atan2(Math.sin(b-l),Math.cos(b-l));l=b;v=cl(v-d/GBO,0,1);setB(v)},end(){}}},tap(){bomba()},dbl:()=>[GP.position.clone().add(V3(0,.04,0)),.40,.05,.55],des:1},
+ cero:{tap(){cero()},dbl:()=>vBar(),des:1},modo:{tap(){setMo(S.mo+1)},dbl:()=>vBar(),des:1},
+ tub:{dbl:()=>[V3(0,YV+.004,0).applyMatrix4(GO.matrixWorld),.34,-.10,.30]},fra:{dbl:()=>[V3(0,.085,0).applyMatrix4(GO.matrixWorld),.50,-.05,.28]},bar:{dbl:()=>vBar()},baro:{tap(){BGO.t=0;if(typeof SON==='object')SON.golpe('cristal',{v:.05,r:.62,fc:1800,pos:BAH.getWorldPosition(V3())});invalidate()},dbl:()=>[BAH.getWorldPosition(V3()),.46,0,.04],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:()=>vCr(),des:1},cal:{tap(){MED.show()},dbl:false},bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
+tag(CI,'tub');tag(BAR,'bar');tag(KV.B,'val');tag(BOT,'bot');tag(LLA.B,'bot');tag(BRO,'baro');tag(AGB,'baro');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(BOM,'bom');tag(KBO.B,'bom');for(const k of['cero','modo']){tag(GCT[k].B,k);GCT[k].z.userData.k=k}zonaV(GB,'bot',RBO+.001,0,.200);zonaV(GO,'fra',RM,0,.125);
+cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},()=>vCr());for(const b of[...CRO.bt.map(q=>q.B),GCT.cero.B,GCT.modo.B])b.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 {const z=(par,g,k,m)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)};z(GO,new THREE.CylinderGeometry(.0090,.0090,.135,14,1),'tub',MX(0,YV+.012,0));z(GB,new THREE.CylinderGeometry(.0110,.0110,.0260,14,1),'val',ladoZ(0,YBO,.1360))} // zonas algo mayores que la pieza, para cogerla con facilidad
 const HLG={val:[KV.B],cro:[CRO.B]};
 
 /* ================= lo que se lee, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-// un recuadro que no cambia solo se dibuja una vez: mientras siga igual, se vuelve a pegar su imagen
-let VEZ=0; // cambia al abrir la ventana del calibre, que usa las mismas salas de dibujo
-const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br),z=el._rz||{z:1,x:0,y:0},n=[q.x,q.y,q.w,q.h,z.z,z.x,z.y,LAB.p0,BAKE.done,TALL,R3.getPixelRatio(),VEZ].join();if(HQ&&r&&n===k&&INS.L.length===r.i){INS.L.push(r);AFI.pega(r);return}const i=INS.L.length;f(q);r=INS.L[i];if(r)r.i=i;k=n}};
-const RZ1=rz('El tubo de precisión, con el cilindro, el orificio y los cuatro anillos','r1'),RZ2=rz('La esfera del barómetro, junto a la aguja','r2');
-// el trozo de la esfera que hay alrededor de la punta de la aguja
-const dBar=quieto(RZ2,q=>{const a=baroAng(LAB.p0),c=V3(.0415*Math.sin(a),.0415*Math.cos(a),.004).applyMatrix4(BAH.matrixWorld);drawOrtho(q,c,FZ,UPY,.0420,{near:.03,far:.03,bg:CLARO})});
-const PIN=mkPin('pinL','','El tubo, el contador, el cronómetro y el barómetro, de cerca',{cls:'lect fix',draw(br){const v=AG.visible;AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,YV+.0040,0),FZ.clone().transformDirection(GO.matrixWorld),UPY,.0560,{near:.0440,far:.05});dBar(br);AG.visible=v}});
-PIN.el.append(fig('El tubo',RZ1),fig('Contador',CNT.dom()),fig('Cronómetro',CHR.dom()),fig('Barómetro (hPa)',RZ2));
+// el tubo y el barómetro se leen en la propia escena: aquí, solo lo que en ella queda del revés o pequeño
+const PIN=mkPin('pinL','','El contador de la barrera de luz y el cronómetro, de cerca',{cls:'lect fix'});
+PIN.el.append(fig('Contador',CNT.dom()),fig('Cronómetro',CHR.dom()));
 
 /* ================= ventana de medida: el diámetro del cilindro, con el calibre ================= */
 const CAL_d=new THREE.Group(),YJ=29;SC.add(CAL_d);const CI2=new THREE.Group();SC.add(CI2);CI2.position.set(0,2.2,0);{const q=new Body(CI2);q.add(lathe([[0,-.0150],[.00595,-.0150],[.00595,.0150],[0,.0150]],.0004,44,{cell:.006}),GS.cil);q.done();for(const e of q.casters)e.userData.noFit=true}
@@ -62,7 +75,7 @@ function calUb(){const on=typeof MED!=='undefined'&&MED.on,par=on?CAL_d:CAL_T;if
 function setQ(v){v=cl(v,LAB.d,40);if(v===S.q)return;S.q=v;calUb();sig()}
 const mv=(q,cx,cy,sx)=>drawOrtho(q,V3(mm(cx),2.2+mm(cy),0),FZ,UPY,mm(sx),{near:.05,far:.06});
 var MED=ventana({title:'El diámetro del cilindro, con el calibre',cls:'cw',html:'<div class="zg"><div class="zi" role="img" aria-label="El calibre, con el cilindro entre sus patas"><div class="mk"></div></div><div class="zc"><figure class="nz"><figcaption>Detalle del nonio</figcaption><div class="vnz" role="img" aria-label="Detalle del nonio del calibre: la parte recuadrada en rojo, ampliada"></div></figure></div></div>',
- open(){VEZ++;S.q=22;calUb();V.home();sig()},close(){calUb()},resize(){V.clamp()},
+ open(){S.q=22;calUb();V.home();sig()},close(){calUb()},resize(){V.clamp()},
  draw(br){const v=AG.visible;AG.visible=false;CALU.uFr.value=1;SC.updateMatrixWorld(true);const g=V.geo(),vz=$('.cw .vnz'),r=nzRect(vz.clientWidth||1,vz.clientHeight||1,S.q),X=-LAB.d/2+r.x,Y=YJ+r.y;mv(rectIn($('.cw .zi'),br),V.cx,V.cy,g.sx);const q=rectIn(vz,br),z=vz._z||1;mv(q,X+(vz._px||0)*r.sx,Y-(vz._py||0)*r.sy,r.sx/z);const [a,b]=V.px(X-r.sx/2,Y+r.sy/2);$('.cw .mk').style.cssText='left:'+a.toFixed(1)+'px;top:'+b.toFixed(1)+'px;width:'+(r.sx*g.k).toFixed(1)+'px;height:'+(r.sy*g.k).toFixed(1)+'px';CALU.uFr.value=0;AG.visible=v}});
 const V=visor($('.cw .zi'),{w:92,h:86,cx:16,cy:17,lim:[-50,190,-60,90],zm:14,hit(m,tol,t){const u=m[0]+LAB.d/2,v=m[1]-YJ,s=S.q,b=(a,c,d,e)=>u>a-tol&&u<c+tol&&v>d-tol&&v<e+tol;if(b(s-1.7,s+40,-8,20)||b(s,s+13,-40,-8)||b(s-6,s,19,34)||t&&b(s-2,s+40,-45,34)){const o=s-m[0];return {cur:'ew-resize',move(q){setQ(q[0]+o)}}}return null}});
 zoomable($('.cw .vnz'),invalidate);
@@ -85,4 +98,6 @@ function augSync(on){AG.visible=on;if(on)augStep(0)}
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:11,b:40,s:.05,f:.05,g:()=>S.q,w:setQ}:{l:()=>'Válvula',n:'Válvula de la botella',a:0,b:1,s:.001,f:.005,g:()=>S.u,w:setU,hl:'val'});
 mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',on:crono,off:()=>MED.on},{h:()=>MED.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>d</i></span>',on:()=>MED.on?MED.hide():MED.show()}]);
-const API={OS,PH:()=>PH,setU,setQ,crono,MED,V,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU};
+const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
+mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0,off:()=>MED.on},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();zoomTo('bar',...vBar())},off:()=>MED.on}]);
+const API={OS,PH:()=>PH,setU,setQ,crono,MED,V,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};

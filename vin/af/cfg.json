@@ -620,21 +620,21 @@
   "name": "met-coef-adiabatico",
   "lab": "meteo",
   "view": [
-   -0.1,
-   0.32,
-   1.19,
-   0.012,
-   0.164,
+   -0.05,
+   0.3,
+   1.1,
+   -0.012,
+   0.19,
    0.0
   ],
-  "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);",
+  "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);__app.GCR.visible=false;",
   "wait": 900,
   "crop": [
    110,
    142,
    2560
   ],
-  "corner": "TL"
+  "corner": "TR"
  },
  "cir-rc": {
   "file": "app-cir-rc.html",
