@@ -39,7 +39,7 @@ function layout(){}
 const angV=p=>FU.V.ang(p),kKey={grab(h){const n=FU.V.N(),p=planePt(n,h.point);if(!p)return null;let a=angV(p)[0],v=S.v;return {move(){const q=planePt(n,h.point);if(!q)return;const b=angV(q)[0];let d=b-a;if(d>180)d-=360;if(d<-180)d+=360;a=b;v=cl(v+d/(FU.V.a1-FU.V.a0)*VMX,0,VMX);setV(v)}}},
  tap(h){const [a,d]=angV(h.point);if(d>.0100&&a>FU.V.a0-12&&a<FU.V.a1+12)setV(Math.round(FU.V.va(cl(a,FU.V.a0,FU.V.a1))*5)/5)},des:1,dbl:()=>{const n=FU.V.N();return [FU.V.g.getWorldPosition(V3()),.30,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]}};
 tag(FU.V.B,'kv');FU.V.d.userData.k='kv';
-const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},des:1,dbl:()=>[V3(-.052,.012,-.158),.26,-.06,.95]},bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
+const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},des:1,dbl:()=>[V3(-.052,.012,-.158),.155,-.06,.95]},bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
  fu:{dbl:()=>FU.vista()},mot:{dbl:()=>[V3(XM-.004,YM-.012,-.004),.34,-.62,.34]},coj:{dbl:()=>[V3(0,YB-.080,0),.34,-.30,.36]}};
 tag(MOT,'mot');tag(MPU,'mot');tag(COJ,'coj');tag(PUL,'coj');tag(CEL,'coj');for(const q of FU.B.casters)q.userData.k='fu';
 tag(BAR,'bar');
@@ -55,7 +55,7 @@ const FR=ventana({title:'La celda, de frente',cls:'frn',html:'<div class="zg"><d
  open(){ROT.updateMatrixWorld(true);V.clamp();cpt()},close(){rgl(false)},resize(){V.clamp()},
  draw(br){const r0=ROT.rotation.y;ROT.rotation.y=0;rgl(S.md==='a');RGL.g.position.set(mm(S.rx)+.0,YR-.012,HD+WF+.0012);SC.updateMatrixWorld(true);const g=V.geo(),mk=FR.el.querySelectorAll('.mk');front(rectIn($('.frn .zi'),br),V.cx,V.cy,g.sx);
   const one=(el,m,cx,cy,sx)=>{const q=rectIn(el,br);const z=el._z||1;if(q.w>20){front(q,cx+(el._px||0)*sx,cy-(el._py||0)*sx*q.h/q.w,sx/z,S.md==='c')}const [x0,y0]=V.px(cx-sx/2,cy+sx*q.h/q.w/2);m.style.cssText=q.w>20?'left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sx*q.h/q.w*g.k).toFixed(1)+'px':'display:none'};
-  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],0,D.cv,34);mk[1].style.display='none'}else{const y=(YR-YL)*1000-4.6;one(v1,mk[0],-a,y,16);one(v2,mk[1],a,y,16)}
+  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],0,D.cv,34);mk[1].style.display='none'}else{const q=rectIn(v1,br),r=q.h/Math.max(q.w,1)||1,s=cl(17/r,14,26),y=(YR-YL)*1000+1.7-s*r/2;one(v1,mk[0],-a,y,s);one(v2,mk[1],a,y,s)} // caben los números de la regla enteros
   ROT.rotation.y=r0;rgl(false);SC.updateMatrixWorld(true)}});
 const V=visor($('.frn .zi'),{w:176,h:330,cx:0,cy:46,lim:[-112,112,-130,214],zm:14,hit(m,tol,t){if(S.md!=='a')return null;const y=(YR-YL)*1000,x=S.rx;if(m[0]>x-105-tol&&m[0]<x+105+tol&&m[1]<y+tol&&m[1]>y-24-tol*(t?3:1)){const o=x-m[0];return {cur:'ew-resize',move(q){setR(q[0]+o)}}}return null}});
 for(const k of['.v1','.v2'])zoomable($('.frn '+k),invalidate);
@@ -67,6 +67,8 @@ function medir(k){S.md=k;cpt();if(!FR.on)FR.show();else{mcSync();invalidate()}V.
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // La superficie completa que barre el agua al girar, un paraboloide, y en tres puntos de ella el peso (azul), la fuerza centrífuga (naranja) y la fuerza R del resto del líquido (verde), que las equilibra y es perpendicular a la superficie.
+// el encuadre de partida cuenta con todo lo que barre la celda al girar: así no depende de cómo la pille
+ROT.userData.noFit=true;for(const [r,y] of[[.0790,YC],[.0790,YT+.0070],[-FX1,FLY-FW2],[-FX1,FLY+FW2]])for(let i=0;i<24;i++)DESK.extra.push(V3(r*Math.cos(i*Math.PI/12),y,r*Math.sin(i*Math.PI/12)));
 const AG=new THREE.Group();AG.visible=false;AG.traverse(q=>q.userData.noFit=true);AG.userData.noFit=true;SC.add(AG);const ARR=[];let AGP=null;
 {const n=24,m=72,P=[],I=[];for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const t=j/m*2*Math.PI,r=i/n;P.push(r*Math.cos(t),0,r*Math.sin(t))}for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*(m+1)+j,b=a+1,c=a+m+1;I.push(a,b,c,b,c+1,c)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(new Float32Array(P.length).fill(0).map((v,i)=>i%3===1?1:0),3));g.setIndex(I);
  const mt=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{uA:{value:A0},uC:LQU.uPc,uK:LQU.uPk},vertexShader:'uniform float uA,uC,uK;varying float vR;varying vec3 vN,vV;void main(){vec3 p=position*uA;vR=length(position.xz);p.y=uC+uK*dot(p.xz,p.xz);vN=normalMatrix*normalize(vec3(-2.*uK*p.x,1.,-2.*uK*p.z));vec4 q=modelViewMatrix*vec4(p,1.);vV=q.xyz;gl_Position=projectionMatrix*q;}',
