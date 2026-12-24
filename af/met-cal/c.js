@@ -45,7 +45,10 @@ const VIS={q:-1,k:''};function pinta(fz){const f=S.f,an=AN&&AN.k==='hielo'?AN:nu
  VK.W.u.uHl.value=VK.e+hw;VK.W.visible=hw>.0006;return true}
 /* ================= animaciones: echar el hielo, conectar y agitar ================= */
 // Lo que se mueve en ellas solo cuenta como móvil mientras lo hace: quieto, su sombra se calcula con todo el detalle, como la de lo demás. La animación espera a que la luz de lo fijo se rehaga sin esas piezas (dos décimas de segundo), y así ninguna deja atrás su sombra
-let AN=null;const AGI={t:0,f:0,a:0},sueltas=on=>{for(const b of MOV){b.mov=on;if(!on)b.w=null}if(HQ&&on)BAKE.re=BAKE.want=true;else if(HQ)BAKE.request();invalidate()},lista=(o,dt)=>{if(!o.esp)return true;o.w=(o.w||0)+dt;if((BAKE.busy||BAKE.want)&&o.w<1.5)return false;o.esp=false;return true};
+let AN=null;
+// un doble clic solo acerca la vista: al deshacer sus dos toques, el motor devuelve S y D a como estaban, y con D.an se quita la animación que hubiera empezado el primero
+Object.defineProperty(D,'an',{enumerable:true,get:()=>AN?AN.k:'',set:v=>{if(AN&&v!==AN.k)applyState()}});
+const AGI={t:0,f:0,a:0},sueltas=on=>{for(const b of MOV){b.mov=on;if(!on)b.w=null}if(HQ&&on)BAKE.re=BAKE.want=true;else if(HQ)BAKE.request();invalidate()},lista=(o,dt)=>{if(!o.esp)return true;o.w=(o.w||0)+dt;if((BAKE.busy||BAKE.want)&&o.w<1.5)return false;o.esp=false;return true};
 const TPA={dur:3.7},GRV=9.81;
 function echar(){if(S.f!==0||AN)return;const o={k:'hielo',t:0,p0:GC.position.clone(),r0:GC.rotation.y,done:0,L:[]};
  // el vaso se acerca al calorímetro por el lado en que está la balanza
@@ -120,7 +123,7 @@ const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},ag
 tag(FIE,'cal');tag(TAP,'cal');tag(TAR,'cal');tag(TER.B,'cal');zonaV(GK,'cal',KO2+.001,0,KH2);tag(BLZ,'bal');tag(SRC.B,'src');tag(CVS,'clp');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(SRC.sw.B,'red');SRC.sw.z.userData.k=SRC.zl.userData.k='red';
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},vCr);
 // teclas de la balanza: encendido, unidades, piezas y tara
-BLT.forEach((q,i)=>{tag(q.B,'blt'+i);KEYS['blt'+i]={tap(){q.g.position.y=-.0010;setTimeout(()=>{q.g.position.y=0;invalidate()},130);if(typeof SON==='object')SON.golpe('clic',{v:.16,r:1.3,pos:GB.position});if(AN&&AN.k==='hielo')return;const W=BAD.W;if(i===0){S.bo=S.bo?0:1;S.bt=0;BPZ=0}else if(S.bo){if(i===1){BPZ=0;S.bu=(S.bu+1)%3}else if(i===2)BPZ=BPZ?0:(W-S.bt)/25>.02?(W-S.bt)/25:0;else S.bt=W}balanza();sig()},dbl:vBa,des:1}});
+BLT.forEach((q,i)=>{tag(q.B,'blt'+i);KEYS['blt'+i]={tap(){q.g.position.y=-.0010;setTimeout(()=>{q.g.position.y=0;invalidate()},130);if(typeof SON==='object')SON.golpe('boton',{v:.18,r:1.12,pos:GB.position});if(AN&&AN.k==='hielo')return;const W=BAD.W;if(i===0){S.bo=S.bo?0:1;S.bt=0;BPZ=0}else if(S.bo){if(i===1){BPZ=0;S.bu=(S.bu+1)%3}else if(i===2)BPZ=BPZ?0:(W-S.bt)/25>.02?(W-S.bt)/25:0;else S.bt=W}balanza();sig()},dbl:vBa,des:1}});
 mandoK('mv',SRC.V,{get:()=>S.U,set:setU,p:.2,r:.5},()=>KEYS.src.dbl());mandoK('ma',SRC.A,{get:()=>S.A,set:setA,p:.05,r:.1},()=>KEYS.src.dbl());polK(PA,id=>setDial(0,id),()=>setEnc(0));polK(PV,id=>setDial(1,id),()=>setEnc(1));
 for(const b of[...BLT.map(q=>q.B),...CRO.bt.map(q=>q.B),...[PA,PV].flatMap(o=>Object.values(o.T).map(t=>t.B))])b.mov=false; // ceden un milímetro al pulsarlas: no hace falta rehacer su luz
 const HLG={mv:[SRC.V.B]};
@@ -132,7 +135,7 @@ let VEZ=0;const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br
 // la lupa abarca TR grados y solo se desplaza cuando el extremo de la columna se acerca a uno de sus bordes
 let TCW=9;const dTer=quieto(RZ1,q=>{const TR=q.h<170?19:26,m=TER.g.matrixWorld,at=y=>V3(0,y,0).applyMatrix4(m),up=V3(0,1,0).transformDirection(m),dir=V3(0,0,-1).transformDirection(m);TCW=cl(TCW,TD-.34*TR,TD+.34*TR);drawOrtho(q,at(TER.y(TCW)),dir,up,.0014*TR*q.w/q.h,{near:.0050,far:.0042,bg:CLARO,e:['y',at(TER.y(0)),.0014,1.1]})});
 const PIN=mkPin('pinL','','El termómetro, el cronómetro y la balanza, de cerca',{cls:'lect fix',draw(br){dTer(br)}});
-PIN.el.append(fig('Termómetro (°C)',RZ1),col(fig('Cronómetro',CHR.dom()),fig('Balanza',BAD.dom())));
+{const c=CHR.dom();PIN.el.append(fig('Termómetro (°C)',RZ1),col(fig('Cronómetro',c),fig('Balanza',BAD.dom())));RECU.on=true;RECU.disp(c,CRO.pl)} // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 /* ================= interior, corriente y calor (vista añadida) ================= */
 // El fieltro y la espuma se vuelven casi transparentes; por los cables, la corriente; de la resistencia sale el calor, que se apaga al llegar al hielo
 const CAL_=(()=>{const n=90,g=new THREE.BufferGeometry(),P=new Float32Array(3*n),A=new Float32Array(n),Z=new Float32Array(n),L=[];for(let i=0;i<n;i++)L.push({u:rnd(),v:.7+.6*rnd(),a:6.2832*rnd(),b:rnd(),c:rnd()});g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('aA',new THREE.BufferAttribute(A,1));g.setAttribute('aZ',new THREE.BufferAttribute(Z,1));
