@@ -42,4 +42,4 @@ function alim(){const m=mul(CRG.matrixWorld,CRN.ali),a=V3(0,0,.024).applyMatrix4
 // Por dónde va cada cable. HIL: los dos hilos, de la base al cronómetro; CIL: centro de las vueltas del coaxial, ángulo de entrada, lo que giran (rad) y puntos de paso hasta el cronómetro [x, z, sentido]; ALX: por dónde sale de la mesa la alimentación
 const HIL=[[[-.0760,.0830,.0530],[-.1000,.0560,.0820],[-.1130,.0220,.1120],[-.1220,.0010,.1420],[-.1410,-.0010,.1660],[-.1660,.0040,.1770],[-.1870,.0230,.1680]],[[-.0720,.0880,-.0010],[-.1010,.0760,.0130],[-.1220,.0440,.0360],[-.1300,.0130,.0660],[-.1335,-.0010,.0930],[-.1390,-.0010,.1190],[-.1510,.0080,.1380],[-.1660,.0290,.1455]]],CIL={c:[.112,-.205],a:1.10,F:4.85*Math.PI,v:[]},ALX=-.320;
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUP,BOL,CRN.T.mar.g,CRN.T.cer.g,LIM.B.g);
+movil(PUP,BOL,...TEC.L.map(q=>q.g),LIM.B.g);

@@ -3,17 +3,16 @@
 const GR=9.80,SMIN=.10,SMAX=.80,LAB={c:COD.c||''},SESV=1,LENTO=.1,Y0=mm(CAI.yz),gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 // s: distancia del deslizador (m); r: 1, suelta; l: cámara lenta
 const initState=()=>({s:.50,r:0,l:0});let S=initState();
-// f: 0, sujeta por el electroimán; 1, suelta; 2, vuelve arriba. s: por dónde va la plataforma (sigue al deslizador); y: altura de la parte baja de la bola sobre el sensor; t: tiempo desde que se suelta; tf: lo que va a marcar el cronómetro; tt: lo que marca; med: ya se ha parado; nb: −1, ya ha dado en la plataforma, donde se queda; vi: con qué velocidad; km, kc: teclas de marcha y de puesta a cero, y lo que les queda pulsadas
-const D={f:0,s:.50,y:.50,t:0,tf:0,tt:0,med:0,nb:0,vi:0,u:0,y0:0,vs:0,km:0,kc:0,tm:0,tc:0};
-const quieto=()=>D.f===0&&D.s===S.s&&D.km===0&&D.kc===0;
-function cae(h){D.t+=h;if(!D.med){if(D.t>=D.tf){D.tt=D.tf;D.med=1}else D.tt=D.t}
+// f: 0, sujeta por el electroimán; 1, suelta; 2, vuelve arriba. s: por dónde va la plataforma (sigue al deslizador); y: altura de la parte baja de la bola sobre el sensor; t: tiempo desde que se suelta; tf: lo que va a marcar el cronómetro; tt: lo que marca; med: ya se ha parado; nb: −1, ya ha dado en la plataforma, donde se queda; vi: con qué velocidad; mm: los últimos tiempos, que guarda el cronómetro; mi: cuál de ellos enseña (−1, ninguno); fu: el piloto de la función
+const D={f:0,s:.50,y:.50,t:0,tf:0,tt:0,med:0,nb:0,vi:0,u:0,y0:0,vs:0,mm:[],mi:-1,fu:0};
+const quieto=()=>D.f===0&&D.s===S.s;
+function cae(h){D.t+=h;if(!D.med){if(D.t>=D.tf){D.tt=D.tf;D.med=1;D.mm=[...D.mm.slice(-9),D.tf]}else D.tt=D.t}
  // la tapa de la plataforma cede y la amortigua: la bola no rebota
  if(D.nb===0){D.y=Math.max(0,D.s-.5*GR*D.t*D.t);if(D.y<=0){D.vi=Math.sqrt(2*GR*D.s);D.nb=-1}}}
 const TVU=.62; // lo que se tarda en volver a colocar la bola (s)
 function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  if(D.s!==S.s){const d=S.s-D.s,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.0006,Math.min(1.4*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.s=Math.abs(d)<=.0006?S.s:D.s+q;D.vs=q/dt;mv=true}
- // las teclas del cronómetro bajan y suben
- for(const [k,q] of[['km','tm'],['kc','tc']]){if(D[q]>0)D[q]=Math.max(0,D[q]-dt);const g=D[q]>0?1:0;if(D[k]!==g){D[k]=g?Math.min(1,D[k]+dt/.045):Math.max(0,D[k]-dt/.09);mv=true}else if(g)mv=true}
+ if(TEC.paso(dt))mv=true;
  if(D.f===2){D.u=Math.min(1,D.u+dt/TVU);D.y=D.y0+(D.s-D.y0)*ease(D.u);if(D.u>=1){D.f=0;D.y=D.s}mv=true}
  // sujeta: va con la plataforma; al soltarla, espera a que esté en su sitio
  else if(D.f===0){D.y=D.s;if(S.r&&D.s===S.s){D.f=1;D.t=D.tt=D.nb=D.med=0;mv=true}}
@@ -21,15 +20,20 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 function wSync(){const y=Y0+D.s;if(PUP._y!==y){PUP._y=y;PUP.position.y=y;coax()}
- BOL.position.set(mm(CAI.xe),Y0+D.y+RBO,0);for(const [q,k] of[[CRN.T.mar,D.km],[CRN.T.cer,D.kc]])q.g.position.copy(q.p).addScaledVector(q.n,-.0016*k);
- TMP.set((Math.floor(D.tt*1e4)/1e4).toFixed(4));if(AUGON)augStep()}
+ BOL.position.set(mm(CAI.xe),Y0+D.y+RBO,0);CRN.PIL.pon(D.fu);
+ TMP.set((Math.floor((D.mi<0?D.tt:D.mm[D.mi])*1e4)/1e4).toFixed(4));if(AUGON)augStep()}
 const sig=()=>{mcSync();wSync();invalidate()};
 // la bola vuelve al electroimán y el cronómetro, a cero
-function sube(){if(D.f===1){D.f=2;D.u=0;D.y0=D.y}if(S.r)D.tc=.12;S.r=0;D.tt=D.med=0}
+function sube(){if(D.f===1){D.f=2;D.u=0;D.y0=D.y}if(S.r)TEC.toca(CRN.T.cer);S.r=0;D.tt=D.med=0;D.mi=-1}
 function setS(v){v=cl(v,SMIN,SMAX);if(v===S.s)return;if(S.r||D.f===1)sube();S.s=v;sig()}
-function soltar(){if(S.r)sube();else{S.r=1;D.tt=0;D.tm=.12;D.tf=Math.sqrt(2*Math.max(.001,S.s+HP.ds)/GR)+HP.t0+gauss(.0002);USO.ev('soltar')}sig()}
+function soltar(){if(S.r)sube();else{S.r=1;D.tt=0;D.mi=-1;D.fu=0;TEC.toca(CRN.T.mar);D.tf=Math.sqrt(2*Math.max(.001,S.s+HP.ds)/GR)+HP.t0+gauss(.0002);USO.ev('soltar')}sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
-function applyState(){Object.assign(D,{f:0,s:S.s,y:S.s,t:0,tf:0,tt:0,med:0,nb:0,u:0,km:0,kc:0,tm:0,tc:0});S.r=0;PUP._y=null;wSync();invalidate()}
+// las demás teclas del cronómetro: «Paro» para la cuenta; «Cero» la borra; las dos azules enseñan los últimos tiempos, que guarda en su memoria, y las negras cambian la función, que vuelve sola a la de esta práctica al soltar la bola
+function paro(){TEC.toca(CRN.T.par);if(D.f===1&&!D.med){D.med=1;D.tf=D.tt=D.t}sig()}
+function cero(){if(S.r)sube();else{TEC.toca(CRN.T.cer);D.tt=0;D.mi=-1}sig()}
+function memo(d){TEC.toca(d<0?CRN.T.mea:CRN.T.meb);const n=D.mm.length;if(n&&(D.f!==1||D.med))D.mi=D.mi<0?n-1:cl(D.mi+d,0,n-1);sig()}
+function func(d){TEC.toca(d<0?CRN.T.fua:CRN.T.fub);D.fu=(D.fu+d+4)%4;sig()}
+function applyState(){Object.assign(D,{f:0,s:S.s,y:S.s,t:0,tf:0,tt:0,med:0,nb:0,u:0,mi:-1,fu:0});S.r=0;PUP._y=null;wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={s:f('s',SMIN,SMAX,.50),r:0,l:Math.round(f('l',0,1,0))}}
 
@@ -38,8 +42,8 @@ const VW={S:[-.24,.23],T:[-.26,.25],P:[-.24,.19]};
 // el cronómetro, a la izquierda del aparato
 CRG.position.set(-.280,0,.045);CRG.rotation.y=.16;CRG.updateMatrixWorld(true);hilos();alim();
 function layout(){box.classList.toggle('alto',TALL);wSync()}
-const KEYS={pup:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0+q.y-y0)}}},dbl:()=>[PUP.localToWorld(V3(-.018,.012,.004)),.34,-.22,.16]},bol:{tap:soltar,dbl:()=>[BOL.getWorldPosition(V3()),.26,-.25,.30]},mar:{tap(){if(!S.r)soltar()},dbl:false},cer:{tap(){if(S.r)soltar()},dbl:false},cro:{dbl:()=>[CRG.localToWorld(V3(0,.052,.030)),.44,CRG.rotation.y-.10,.42]},sen:{dbl:()=>[MO.localToWorld(V3(-.030,.046,0)),.32,-.30,.42]},reg:{dbl:()=>[MO.localToWorld(V3(0,Y0+D.s-.030,.016)),.34,-.02,.05]}};
-tag(PB,'pup');tag(AB,'pup');tag(BB,'bol');tag(CRN.B,'cro');tag(CRN.T.mar.B,'mar');tag(CRN.T.cer.B,'cer');CRN.D.userData.k='cro';tag(SEN,'sen');tag(BAS,'reg');
+const KEYS={pup:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0+q.y-y0)}}},dbl:()=>[PUP.localToWorld(V3(-.018,.012,.004)),.34,-.22,.16]},bol:{tap:soltar,des:1,dbl:()=>[BOL.getWorldPosition(V3()),.26,-.25,.30]},cro:{dbl:()=>[CRG.localToWorld(V3(0,.052,.030)),.44,CRG.rotation.y-.10,.42]},sen:{dbl:()=>[MO.localToWorld(V3(-.030,.046,0)),.32,-.30,.42]},reg:{dbl:()=>[MO.localToWorld(V3(0,Y0+D.s-.030,.016)),.34,-.02,.05]}};
+tag(PB,'pup');tag(AB,'pup');tag(BB,'bol');tag(CRN.B,'cro');for(const [k,f] of[['mar',()=>{if(!S.r)soltar();else TEC.toca(CRN.T.mar)}],['par',paro],['cer',cero],['mea',()=>memo(-1)],['meb',()=>memo(1)],['fua',()=>func(-1)],['fub',()=>func(1)]]){tag(CRN.T[k].B,k);teclaV(k,f,'cro')}CRN.D.userData.k='cro';tag(SEN,'sen');tag(BAS,'reg');
 const HLG={pup:[PB,AB]};
 // el encuadre es el mismo con cualquier distancia: lo decide la columna, que no se mueve
 for(const g of[PUP,BOL,LIM.B.g,LAL.B.g])g.userData.noFit=true;
@@ -63,5 +67,5 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 mcSl(()=>({l:()=>'<span>Distancia</span> <i>s</i>',n:'Distancia s',a:SMIN,b:SMAX,s:.0005,f:.001,g:()=>S.s,w:setS,hl:'pup'}));
 const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a colocar</span>':'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar},{h:()=>'<span>Cámara lenta</span> ×0,1',on:lenta,act:()=>S.l}]);FAC.children[1].classList.add('len');
 limpio();
-const API={MF,MQ,lin,HP,D,CAI,GR,SMIN,SMAX,MO,BAS,SEN,PUP,PB,ABZ,AB,BOL,BB,CRG,CRN,LRO,LNE,LAL,LIM,setS,soltar,lenta,sube,wSync,applyState,quieto,cae,coax,hilos,alim,rutaI,HIL,CIL,ALX,CLS,BOR,CRC_,AG,A_P,A_M,A_V,TMP,PIN,larg};
+const API={MF,MQ,lin,HP,D,CAI,GR,SMIN,SMAX,MO,BAS,SEN,PUP,PB,ABZ,AB,BOL,BB,CRG,CRN,LRO,LNE,LAL,LIM,setS,soltar,paro,cero,memo,func,TEC,lenta,sube,wSync,applyState,quieto,cae,coax,hilos,alim,rutaI,HIL,CIL,ALX,CLS,BOR,CRC_,AG,A_P,A_M,A_V,TMP,PIN,larg};
 LNG.mas({'Montaje en 3D: una columna vertical de aluminio con una regla de un metro, de pie sobre una base negra de chapa. Por ella corre una plataforma azul con un electroimán, que sujeta por debajo una bola de acero; abajo, otra plataforma igual, con la tapa verde, detecta la llegada de la bola. A la izquierda, un cronómetro digital de mesa con cifras rojas, unido por cables a las dos plataformas':'3D setup: a vertical aluminium column with a one-metre ruler stands on a black sheet-metal base. Along it slides a blue platform with an electromagnet, which holds a steel ball from below; at the bottom, a similar platform with a green lid detects the arrival of the ball. On the left, a digital bench timer with red digits, joined by cables to the two platforms','Distancia s':'Distance s','Bajar: Distancia s':'Down: Distance s','Subir: Distancia s':'Up: Distance s','La regla, de cerca, y el contador':'The ruler, close up, and the timer','La regla, con una raya roja en el borde de abajo de la plataforma del electroimán, que es donde se lee':'The ruler, with a red line at the lower edge of the electromagnet’s platform, which is where it is read','Caída libre':'Free fall','bola y fuerzas':'ball and forces','Distancia':'Distance','Soltar':'Release','Volver a colocar':'Reset','Cámara lenta':'Slow motion','Regla:':'Ruler:','Contador (s)':'Counter (s)'});LNG.ini();USO.ini('caida-libre');

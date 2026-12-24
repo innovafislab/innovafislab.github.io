@@ -1,8 +1,9 @@
 /* ================= los sonidos de la práctica ================= */
-// Solo lo que se oye: el pestillo, que salta al disparar; las pesas, que dan en el suelo, y el carrito, que llega al tope, corcho contra corcho. El carrito rueda sin ruido y el cronómetro no pita
+// Solo lo que se oye: el pestillo, que salta al disparar; las pesas, que dan en el suelo, y el carrito, que llega al tope, corcho contra corcho. El carrito rueda sin ruido y el cronómetro no pita: solo se oye, muy flojo, el clic de sus pulsadores
 //@@FILE m.js
 //@@FILE fis_son.js
 muestras(MUESTRAS);
+clicT=()=>SON.golpe('tecla',{v:.06,pos:TMG.getWorldPosition(V3())});
 const pDi=()=>DIS.g.getWorldPosition(V3()),pPe=()=>MAS.getWorldPosition(V3()),pTo=()=>MO.localToWorld(V3(mm(TPN.x-TBO),mm(NEW.yc+22),0));
 function sonar(){
  if(cam('pasa',D.pn>.5)&&D.pn>.5)SON.golpe('pestillo',{v:.10,r:.95,pos:pDi()});

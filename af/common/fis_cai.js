@@ -85,7 +85,7 @@ function cajaB(B,m){B.push(m).add(losaC([[-14,0],[-1.2,0,2.4],[3.2,31.5,.4]],27,
 const CRC={W:188,e:9,D:140,za:66,ya:23.5,zb:19.5,y1:97.5,zt:-61},PNL=(()=>{const {za,ya,zb,y1}=CRC,l=Math.hypot(za-zb,y1-ya),a=Math.atan2(za-zb,y1-ya);return {l,a,m:MX(0,mm((ya+y1)/2),mm((za+zb)/2),-a)}})();
 // punto del panel: u, desde la izquierda; v, desde arriba (mm); z sale del panel
 const enP_=(u,v,z=0)=>mul(PNL.m,MX(mm(u-84),mm(43-v),mm(z)));
-const TEC=[[47,'v'],[62,'r'],[77,'a'],[92,'z'],[107.5,'z']],VTE=67.2,HEM=[[131.3,53,'v'],[150,53,'n'],[131.3,73.4,'r'],[150,73.4,'n']],VIS={u:77.2,v:22.7,w:73.6,h:28.7,p:7};
+const TCL=[[47,'v'],[62,'r'],[77,'a'],[92,'z'],[107.5,'z']],VTE=67.2,HEM=[[131.3,53,'v'],[150,53,'n'],[131.3,73.4,'r'],[150,73.4,'n']],VIS={u:77.2,v:22.7,w:73.6,h:28.7,p:7};
 // seis cifras rojas; las que no se encienden se ven muy apagadas
 const TMP=new Disp(720,212,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a0705');g.addColorStop(1,'#1c0403');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.72,t='8'.repeat(Math.max(0,6-s.replace(/\D/g,'').length)),A=seg7W(t)*k-6*k,W=seg7W(t+s)*k,X=(w-W)/2,Y=(h-52*k)/2;x.shadowColor='rgba(255,50,20,.55)';x.shadowBlur=0;seg7Text(x,X,Y,t+s.replace(/[0-9]/g,'8'),k,'rgba(255,70,40,.10)','rgba(0,0,0,0)');x.shadowBlur=16;seg7Text(x,X+A,Y,s,k,'#ff4422','rgba(0,0,0,0)');x.shadowBlur=0;x.globalAlpha=.55;seg7Text(x,X+A,Y,s,k,'#ff8a5c','rgba(0,0,0,0)');x.globalAlpha=1});
 // serigrafía del panel
@@ -97,8 +97,8 @@ function serigC(x){const N='#17181a',C='#dcd9d1',T=(t,u,v,f,o={})=>{x.save();x.t
  for(const [v,s] of[[22,1],[36.6,-1]]){x.strokeStyle=N;x.lineWidth=.5;x.beginPath();const q=(a,b)=>[12.7+a,v-s*b];for(const [i,p] of[[-1,-3.2],[-1,.4],[-2.1,.4],[0,3.2],[2.1,.4],[1,.4],[1,-3.2]].entries())x[i?'lineTo':'moveTo'](...q(...p));x.closePath();x.stroke()}
  caja(9.5,51.4,21,32.6,6.2,'A DISTANCIA',2.9,.95);T('CERO',20,60.7,2.8);T('BORRA MEM.',20,64.3,2.0);x.strokeStyle=N;x.lineWidth=.35;x.beginPath();x.moveTo(17.2,75);x.lineTo(13,75);x.lineTo(13,80.6);x.moveTo(11.4,80.6);x.lineTo(14.6,80.6);x.moveTo(12,81.5);x.lineTo(14,81.5);x.moveTo(12.6,82.4);x.lineTo(13.4,82.4);x.stroke();
  T('Resolución: 0,0001 s',77.2,5.2,2.3,{w:600});T('CRONÓMETRO',71,46.2,6.6,{w:800,k:.92});T('DIGITAL',103.4,46.9,3.9,{w:600});
- for(const [i,t] of['MARCHA','PARO','CERO'].entries())T(t,TEC[i][0],57.9,2.7,{k:.95});T('MEM',99.7,57.9,2.7);for(const [u,s] of[[92.4,-1],[107,1]]){x.fillStyle=N;x.beginPath();x.moveTo(u+s*1.5,57.8);x.lineTo(u-s*1.2,56.4);x.lineTo(u-s*1.2,59.2);x.closePath();x.fill()}
- for(const [i,t] of['BORRAR','VACIAR','TOTAL','MEDIA'].entries()){const u=TEC[i+1][0];x.fillStyle=N;R(u-5.2,75.0,10.4,3.0,1.4);x.fill();T(t,u,76.6,2.05,{c:C})}T('Mantener pulsada para usar la memoria',84.6,80.9,2.0,{w:600});
+ for(const [i,t] of['MARCHA','PARO','CERO'].entries())T(t,TCL[i][0],57.9,2.7,{k:.95});T('MEM',99.7,57.9,2.7);for(const [u,s] of[[92.4,-1],[107,1]]){x.fillStyle=N;x.beginPath();x.moveTo(u+s*1.5,57.8);x.lineTo(u-s*1.2,56.4);x.lineTo(u-s*1.2,59.2);x.closePath();x.fill()}
+ for(const [i,t] of['BORRAR','VACIAR','TOTAL','MEDIA'].entries()){const u=TCL[i+1][0];x.fillStyle=N;R(u-5.2,75.0,10.4,3.0,1.4);x.fill();T(t,u,76.6,2.05,{c:C})}T('Mantener pulsada para usar la memoria',84.6,80.9,2.0,{w:600});
  caja(121.8,7.4,37.4,75.4,6.4,'TIEMPO',3.7,1);for(const [i,t] of['MARCHA / PARO','PUERTA ÓPTICA','PERIODO','PÉNDULO'].entries())T(t,131.0,17.4+4.35*i,2.45,{a:'left',w:600,k:.94});
  T('MODO AUTOMÁTICO',140.4,37.0,2.35,{w:700,k:.95});T('conecta el circuito y pulsa',140.4,40.5,2.05,{w:500,k:.95});T('PARO y después CERO',140.4,43.4,2.05,{w:500,k:.95});T('MARCHA',140.6,61.2,2.8,{w:800});T('PARO',140.6,65.9,2.8,{w:800})}
 // costado: contorno con el canto de delante saliente y su ventana triangular; el eje x de la pieza es el del grueso
@@ -114,17 +114,18 @@ function cronC(par){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,
  // ventana de las cifras: marco negro hundido
  {const Q=(x,y,z,a,b,c)=>B.add(rbox(mm(a),mm(b),mm(c),.0003,.012,1),M.pla,mul(PNL.m,MX(mm(X+x),mm(Y+y),mm(z))));for(const s of[-1,1])Q(0,s*(vh/2-.6),-p/2+.2,vw,1.2,p),Q(s*(vw/2-.6),0,-p/2+.2,1.2,vh-2.4,p);B.add(rbox(mm(vw-2),mm(vh-2),.0008,.0002,.02,1),M.blk2,mul(PNL.m,MX(mm(X),mm(Y),-mm(p)+.0006)))}
  const D=dispMesh(g,.0660,.0660*212/720,dispMat(TMP.t),mul(PNL.m,MX(mm(X),mm(Y),-mm(p)+.0011)));D.userData.noFis=true;
- // teclas: las de marcha y puesta a cero se mueven
- const T={},tecla=(b,q,a,c,mt,z=.0026)=>b.add(rbox(a,c,.0062,.0011,.005,3),mt,mul(q,MX(0,0,z-.0008)));for(const [i,[tu,c]] of TEC.entries()){const q=enP_(tu,VTE);B.add(rbox(.0114,.0134,.0006,.0004,.01,1),M.blk2,mul(q,MX(0,0,.0001)));if(i===0||i===2){const G=new THREE.Group();g.add(G);G.applyMatrix4(q);const b=new Body(G);tecla(b,new THREE.Matrix4(),.0105,.0125,MF.crt[c]);b.done();T[i?'cer':'mar']={g:G,B:b,p:G.position.clone(),n:V3(0,0,1).applyQuaternion(G.quaternion)}}else tecla(B,q,.0105,.0125,MF.crt[c])}
- for(const tv of[22,36.8]){const q=enP_(22.4,tv);B.add(rbox(.0139,.0129,.0006,.0004,.01,1),M.blk2,mul(q,MX(0,0,.0001)));tecla(B,q,.0130,.0120,MF.crt.n,.0020)}
+ // teclas: todas se hunden. T: marcha, paro, cero, memoria hacia atrás y hacia delante, y función hacia arriba y hacia abajo
+ const T={},tecla=(b,q,a,c,mt,z=.0026)=>b.add(rbox(a,c,.0062,.0011,.005,3),mt,mul(q,MX(0,0,z-.0008)));const viva=(k,q,a,c,mt,z)=>{const o=T[k]=TEC.nueva(g,V3(0,0,-1).transformDirection(PNL.m),.0016);tecla(o.B,q,a,c,mt,z);o.B.done();o.c=V3().applyMatrix4(q)};for(const [i,[tu,c]] of TCL.entries()){const q=enP_(tu,VTE);B.add(rbox(.0114,.0134,.0006,.0004,.01,1),M.blk2,mul(q,MX(0,0,.0001)));viva(['mar','par','cer','mea','meb'][i],q,.0105,.0125,MF.crt[c])}
+ for(const [i,tv] of[22,36.8].entries()){const q=enP_(22.4,tv);B.add(rbox(.0139,.0129,.0006,.0004,.01,1),M.blk2,mul(q,MX(0,0,.0001)));viva(i?'fub':'fua',q,.0130,.0120,MF.crt.n,.0020)}
  // hembrillas de colores
  const G_HM=lathe([[.0047,-.0004],[.0047,.0022],[.0040,.0036],[.0027,.0036],[.0023,.0030],[.0023,.0002]],.0006,36,{fs:2}),hm=(q,c)=>B.add(G_HM,MF.crt[c],mul(q,AZ)).add(cyl(.0024,-.0002,.0004,.0001,18),M.blk2,mul(q,AZ)).add(ring(.0014,.0021,.0003,.0010,.0001,20),M.nik,mul(q,AZ));for(const [hu,hv,c] of HEM)hm(enP_(hu,hv),c);hm(enP_(21.7,74.6),'a');
- // pilotos de la función: encendido, el primero
- {const G=lathe([[.0011,0],[.0011,.0004],[.0006,.0010],[0,.0011]],.0003,16),q=new THREE.Mesh(G,MF.pio);q.applyMatrix4(mul(enP_(127.9,17.4),AZ));q.userData.noFis=true;g.add(q);for(let i=1;i<4;i++)B.add(G,MF.pif,mul(enP_(127.9,17.4+4.35*i),AZ))}
+ // pilotos de la función: PIL.pon(i) enciende el de la función i
+ let PIL=null;
+ {const G=lathe([[.0011,0],[.0011,.0004],[.0006,.0010],[0,.0011]],.0003,16),q=new THREE.Mesh(G,MF.pio),at=(i,z)=>mul(enP_(127.9,17.4+4.35*i,z),AZ);q.matrixAutoUpdate=false;q.userData.noFis=true;g.add(q);for(let i=0;i<4;i++)B.add(G,MF.pif,at(i));PIL={q,pon(i){if(q._i===i)return;q._i=i;q.matrix.copy(at(i,.12));q.matrixWorldNeedsUpdate=true}};PIL.pon(0)}
  // trasera: chapa con las salidas, el conector del electroimán, la alimentación y su rótulo
  const Zt=(x,y,z=0)=>MX(mm(x),mm(y),mm(zt-z),0,Math.PI);B.add(rbox(mm(2*w-3),.0880,.0014,.0004,.014,1),MF.cha,Zt(0,50,.5));for(const sx of[-1,1])for(const y of[11,89])tornC(B,mul(Zt(sx*(w-6),y,1.2),AZ),.0027,'cruz',M.nik,y);
  for(const [i,c] of['n','a','r','r'].entries())hm(Zt(44-i*17,58,1.2),c);B.add(ring(.0046,.0062,0,.0014,.0003,6),M.nik,mul(Zt(-44,58,1.2),AZ)).add(cyl(.0046,0,.0010,.0002,24),MF.crt.r,mul(Zt(-44,58,1.2),AZ)).add(ring(.0031,.0056,0,.0022,.0004,28),M.pla,mul(Zt(-44,26,1.2),AZ)).add(cyl(.0032,0,.0004,.0001,18),M.blk2,mul(Zt(-44,26,1.2),AZ));
  rotulo(B,.1500,.0800,COARSE?6:9,(x,a,b)=>{x.fillStyle='#d9d7d0';x.textAlign='center';x.textBaseline='middle';const t=(s,u,v,f,k=600)=>{x.font=k+' '+f+'px '+FONT;x.fillText(s,75-u,90-v)};t('Salidas para lámparas (V~)',18.5,71,3.6,700);for(const [i,s] of['0','2','6','12'].entries())t(s,44-i*17,48,3.8,700);t('Electroimán',-44,71,3.6,700);t('Alimentación 12 V~',-44,38,3.4);t('Cronómetro digital',26,26,3.8,700);t('hasta 99,9999 s, de 0,1 en 0,1 ms',26,19.5,3.1,500)},'crt',Zt(0,50,1.35));
  B.done();
- const G=q=>g.localToWorld(q);return {g,B,D,T,pan:enP_,rca:mul(Zt(-44,58,2.4),AZ),ali:Zt(-44,26,3)}}
+ const G=q=>g.localToWorld(q);return {g,B,D,T,PIL,pan:enP_,rca:mul(Zt(-44,58,2.4),AZ),ali:Zt(-44,26,3)}}
 MF.pio=new THREE.MeshBasicMaterial({color:lin('#ff3b22'),toneMapped:false});MF.pif=mat('#5a1512',.25,0,{id:'pif'});

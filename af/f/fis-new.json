@@ -35,6 +35,26 @@
    "hilo fuera de la polea",
    "for(let i=0;i<900;i++)__app.paso(.01);{const R=Math.random;let n=0;Math.random=()=>n++?R():.01;__app.soltar();Math.random=R;n=0;while(n++<20000&&__app.D.d<.95)__app.paso(.004)}",
    0
+  ],
+  [
+   "calibre: sale de la mesa",
+   "__app.applyState();__app.setP(1);__app.CM.show();{let n=0;while(n++<3000&&__app.CM.s<.35)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, de camino",
+   "{let n=0;while(n++<3000&&__app.CM.s<.62)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, llegando",
+   "{let n=0;while(n++<3000&&__app.CM.s<.86)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, cerrado sobre la pieza",
+   "{let n=0;while(n++<3000&&!__app.CM.dentro())__app.paso(.01)}",
+   0
   ]
  ],
  "ok": [
@@ -178,6 +198,10 @@
   [
    "clavA@a36",
    "las clavijas de los cables que cambian de forma"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "el calibre, en la mano de quien mide"
   ]
  ]
 }

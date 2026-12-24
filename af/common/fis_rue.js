@@ -1,13 +1,13 @@
 /* ================= rueda de Maxwell: rueda, hilo, base en A, regla con cursores y nuez en paralelo ================= */
 // De las fotos del 21 de febrero de 2023 y de diciembre de 2020 (01_Fisica/Rueda_de_Maxwell); la planta de la base, medida sobre la foto con la regla de un metro como patrón. Sin marcas. La rueda es la de la versión anterior: las mismas medidas, brazos, cubo y taladro
-MF.nar=mat('#e0551f',.20,.03,{envMapIntensity:.85,grain:.000007,gs:.020,cloud:.16,scr:.26,wear:.30,wcol:'#c9b9a6',dust:.02,id:'nar',frag:`{float w=clamp((.0011/gW-.6)/1.5,0.,1.);vec4 b=tz(5.3,.31);if(w>0.){vec3 a=grd(19.,.2);normal=incl(normal,a.yz*(.000045*w));}diffuseColor.rgb*=.955+.075*b.g;
+MF.nar=mat('#c1563c',.20,.03,{envMapIntensity:.85,grain:.000007,gs:.020,cloud:.16,scr:.26,wear:.30,wcol:'#c9b9a6',dust:.02,id:'nar',frag:`{float w=clamp((.0011/gW-.6)/1.5,0.,1.);vec4 b=tz(5.3,.31);if(w>0.){vec3 a=grd(19.,.2);normal=incl(normal,a.yz*(.000045*w));}diffuseColor.rgb*=.955+.075*b.g;
  // el taladro de la llanta: por dentro, oscuro
  float d=length(vec2(vOP.y,vOP.x-.0020)),k=step(vOP.z,-.0600)*(1.-smoothstep(.00150,.00190,d));diffuseColor.rgb*=1.-.90*k;IR*=1.-.75*k;}`}); // fundición esmaltada en naranja
 MF.top=mat('#ad2428',.20,0,{envMapIntensity:.85,grain:.000004,gs:.03,cloud:.12,scr:.34,dust:.02,id:'top'});       // plástico rojo brillante de los topes
 MF.bnv=mat('#2b2a37',.47,.03,{grain:.000095,gs:.0120,cloud:.22,scr:.26,wear:.36,wcol:'#6c6e7d',dust:.055,id:'bnv'}); // esmalte azul marino, de grano fino, de la base en A
 MF.goc=mat('#7d7a75',.62,0,{grain:.000020,gs:.018,cloud:.26,scr:.22,dust:.07,id:'goc'});       // goma clara de los pies
 MF.plc=mat('#8f8c86',.46,0,{grain:.000016,gs:.020,cloud:.22,scr:.30,wear:.25,wcol:'#d8d5cd',dust:.05,id:'plc'});    // plástico gris claro de las palomillas
-MF.cur=mat('#bd4029',.40,0,{envMapIntensity:.8,grain:.000008,gs:.022,cloud:.14,scr:.30,dust:.02,id:'cur'});       // plástico rojo anaranjado de los cursores
+MF.cur=mat('#b95444',.40,0,{envMapIntensity:.8,grain:.000008,gs:.022,cloud:.14,scr:.30,dust:.02,id:'cur'});       // plástico rojo anaranjado de los cursores
 MF.caj=mat('#c9c8c3',.42,.05,{grain:.000009,gs:.020,cloud:.20,scr:.36,wear:.40,wcol:'#8f9092',dust:.04,id:'caj'});       // caja de aluminio lacada en gris muy claro del sujetador
 MF.cte=mat('#c3c7ca',.45,0,{brush:2,cloud:.25,scr:.3,id:'cte',frag:'IR=vec4(2.35,2.40,2.46,1.);'}); // cara del corte del eje
 MF.hir=mat('#77716a',.70,0,{cloud:.12,scr:.2,dust:0,id:'hir'}); // los nudos y lazos de ese hilo

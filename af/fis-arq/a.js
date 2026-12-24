@@ -6,8 +6,7 @@ const SALA=sala({az:6,k:.87});mesaSuave();
 // R0, radio nominal (m): cada una se escala a su diámetro. Llevan un taladro de lado a lado por el que pasa el cordón, con un nudo por debajo
 const PW=.246,PD=.176; // lados del paño en el que descansa lo que no se está usando
 MF.niq=mat('#d2ccc2',.21,.94,refPano(Object.assign({},MF.niq.userData.o,{id:'niqp'}),PW,PD,'vON.y>.7?.92+.22*(texture2D(tN,vec2(length(vOP.xz)*95.,.31)).a-.5):(.56+.80*smoothstep(.25,.75,texture2D(tN,vec2(atan(vOP.z,vOP.x)*.42,.37)).g))*(.90+.24*texture2D(tN,vec2(vOP.y*70.,.83)).a)'));
-// uVe: en la ventana del calibre, donde el aparato se ve de frente, una claridad suave que entra por arriba a la izquierda, como la de la ventana del laboratorio
-const uVe={value:0},pano2=o=>{o=refPano(o,PW,PD);o.uniforms=Object.assign({uVe},o.uniforms);o.head+='uniform float uVe;';o.after+='if(uVe>0.){vec3 Rq=inverseTransformDirection(reflect(-geometry.viewDir,geometry.normal),viewMatrix);radiance+=vec3(.90,.95,1.)*uVe*smoothstep(-.55,.95,dot(Rq,vec3(-.48,.66,.58)));}';return o};
+const pano2=o=>refPano(o,PW,PD);
 const R0=.0125,NE=4,ESN=['Aluminio','Hierro','Latón','Plomo'],ESF=[],RAG=.00115,ESM=(()=>{
  // acabado de cada esfera. Ninguna es un espejo: torneado (surcos finos en paralelos), roces en todas direcciones, huellas y, según el metal, óxido
  const F=(t,r0,r1,o)=>'{vec3 n=normalize(vOP),q=abs(n);float lo=atan(n.z,n.x)*.15915,la=asin(clamp(n.y,-1.,1.));vec4 a=tz(33.,0.),b=tz(78.,.3),c=tz(210.,.6);float hu=smoothstep(.52,.74,a.g)*(.86+.14*sin((n.x*41.+n.y*63.+a.g*16.)*3.));float su=texture2D(tN,vec2(la*'+t+',lo*.5+.2)).a,ro=max(b.b,c.b*.7);'+

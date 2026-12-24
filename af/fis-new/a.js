@@ -63,4 +63,4 @@ const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD
 /* ================= el calibre, en la mesa ================= */
 CAL_T.position.set(X0M+.560,.0004,.205);CAL_T.rotation.set(-Math.PI/2,0,.10);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,CAL,HLZ.B.g,...LPU.map(o=>o.c.B.g));
+movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,...LPU.map(o=>o.c.B.g));

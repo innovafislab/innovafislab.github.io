@@ -19,7 +19,7 @@ const PEN=new THREE.Group();PEN.position.set(0,PY,0);SC.add(PEN);const BOL=new T
 const HIM=hiloM({c:'#4a4c4e',ro:.6,r:.00026}),HI=hiloL(PEN,HIM,.00026);
 /* ================= la puerta fotoeléctrica, su varilla y su nuez ================= */
 // Se corre por la varilla del soporte con la esfera. LED: lo que marca su contador; el conmutador está en la cuarta posición, la de la oscilación completa
-const PUE=new THREE.Group();SC.add(PUE);const LED=ledDisp(),PB=new Body(PUE);puertaF(PB,LED,{k:'pue',per:true,modo:3});clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);
+const PUE=new THREE.Group();SC.add(PUE);const LED=ledDisp(),PB=new Body(PUE),PVG=puertaV(PUE,PB,LED,new THREE.Matrix4(),{k:'pue',per:true});PVG.modo(3);clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);
 const YV=-.0770;PB.add(lathe([[0,.0838],[.0050,.0838],[.0050,.1840],[0,.1840]],.0009,30,{cell:.03}),MP.cro,MX(0,YV,0,0,0,-Math.PI/2)).add(ring(.0051,.0072,.0849,.0855,.0002,34),M.blk2,MX(0,YV,0,0,0,-Math.PI/2));
 nuezP(PB,MX(RX,YV-NZB,RZ,0,-Math.PI/2),MQ.nav,{a:.9,b:.55});PB.done();
 /* ================= la alimentación: los dos hilos, el conector y el cable hasta el adaptador ================= */

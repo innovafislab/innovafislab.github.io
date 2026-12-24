@@ -3,16 +3,22 @@
 const GR=HP.g,TH0=.12,LMIN=.2,LMAX=.8,LAB={c:COD.c||''},SESV=1,gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 // l: lo que marca el deslizador (m); la longitud del péndulo es l + HP.dL. r: 0, en reposo; 1, en marcha; pa: parado
 const initState=()=>({l:LMAX,r:0,pa:0});let S=initState();
-// l: por dónde va la puerta (sigue al deslizador); f: 0, colgada en reposo; 1, la mano la aparta; 2, oscila; 3, la mano la para; th, w: ángulo y velocidad; t: tiempo desde que se suelta; lc: última pasada; T: los cinco primeros periodos; v: lo que marca el contador (s)
-const D={l:LMAX,f:0,th:0,w:0,u:0,a0:0,w0:0,h:0,t:0,lc:null,T:[],v:0,vl:0};
+// l: por dónde va la puerta (sigue al deslizador); f: 0, colgada en reposo; 1, la mano la aparta; 2, oscila; 3, la mano la para; th, w: ángulo y velocidad; t: tiempo desde que se suelta; lc: última pasada; T: los cinco primeros periodos; v: lo que marca el contador (s); co: la esfera corta el haz
+const D={l:LMAX,f:0,th:0,w:0,u:0,a0:0,w0:0,h:0,t:0,lc:null,T:[],v:0,vl:0,co:false};
+// Los mandos de la puerta. En la cuarta posición del conmutador, la de esta práctica, mide oscilaciones completas; en las otras tres cuenta cortes o mide otros tiempos. «Retorno a cero» borra la lectura y la memoria. Al soltar otra vez, vuelve sola a la de la práctica
+const GA=contador('pf',3);
+function aCero(){TEC.toca(PVG.t);SNM.tecla();GA.cero();D.T=[];D.v=0;D.lc=null;sig()}
+function modoP(){SNM.tecla();GA.modo((GA.e.m+1)%PVG.n);D.T=[];D.v=0;D.lc=null;sig()}
 const largo=()=>D.l+HP.dL,corta=()=>Math.abs(largo()*Math.sin(D.th))<RS,quieto=()=>D.f===0&&D.l===S.l;
 function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=dt/n,f=a=>-GR/L*Math.sin(a);
  for(let i=0;i<n;i++){const k1=D.w,l1=f(D.th),k2=D.w+h/2*l1,l2=f(D.th+h/2*k1),k3=D.w+h/2*l2,l3=f(D.th+h/2*k2),k4=D.w+h*l3,l4=f(D.th+h*k3),b=D.th+h/6*(k1+2*k2+2*k3+k4);D.w+=h/6*(l1+2*l2+2*l3+l4);D.t+=h;
-  if(D.th<0&&b>=0){const tc=D.t-h*b/(b-D.th);if(D.lc!==null){const T=Math.round((tc-D.lc+gauss(.0008))*1000)/1000;D.v=T;if(D.T.length<5)D.T=[...D.T,T]}D.lc=tc}D.th=b}}
+  if(!GA.bien){const c=Math.abs(L*Math.sin(b))<RS;if(c!==D.co){D.co=c;c?GA.corta():GA.abre()}GA.paso(h)}
+  else if(D.th<0&&b>=0){const tc=D.t-h*b/(b-D.th);if(D.lc!==null){const T=Math.round((tc-D.lc+gauss(.0008))*1000)/1000;D.v=T;if(D.T.length<5)D.T=[...D.T,T]}D.lc=tc}D.th=b}}
 /* ----- la mano, que aparta la esfera, la suelta y, si oscila, la para ----- */
 const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,PY-largo()*Math.cos(D.th),largo()*Math.sin(D.th)),V3(.18,.42,.90));
 function paso(dt){if(dt<=0)return true;let mv=false;D.vl=0;
  if(D.l!==S.l){const d=S.l-D.l,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.0006,Math.min(1.6*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.l=Math.abs(d)<=.0006?S.l:D.l+q;D.vl=q/dt;mv=true}
+ if(TEC.paso(dt))mv=true;
  if(S.pa){wSync();return mv}
  if(D.f===1){mv=true;if(D.l===S.l){GMA.coge();if(GMA.cogida)D.u=Math.min(1,D.u+dt/.62);D.th=D.a0+(TH0-D.a0)*ease(D.u);if(D.u>=1){D.h+=dt;if(D.h>=.14){D.f=2;D.th=TH0;D.w=0;D.t=0;D.lc=null;GMA.suelta()}}}}
  else if(D.f===2){oscila(dt);mv=true}
@@ -21,21 +27,22 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vl=0;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const O_=V3(0,0,0),P_=V3();
-function wSync(){const L=largo(),y=PY-L;HILOS.pon();if(PUE._y!==y||PUE._t!==TALL){PUE._y=y;PUE._t=TALL;PUE.position.y=y;cables(y);SOB.pon(LMAX+HP.dL-L);uPu.value.set(0,y,0);BOL.position.y=-L;HI.pon(O_,P_.set(0,ENG-L,0))}PEN.rotation.x=-D.th;GMA.pon();LED.set(D.v.toFixed(3));lista();haz();if(AUGON)augStep()}
+function wSync(){const L=largo(),y=PY-L;HILOS.pon();if(PUE._y!==y||PUE._t!==TALL){PUE._y=y;PUE._t=TALL;PUE.position.y=y;cables(y);SOB.pon(LMAX+HP.dL-L);uPu.value.set(0,y,0);BOL.position.y=-L;HI.pon(O_,P_.set(0,ENG-L,0))}PEN.rotation.x=-D.th;GMA.pon();PVG.modo(GA.e.m);LED.set(GA.bien?D.v.toFixed(3):GA.txt);lista();haz();if(AUGON)augStep()}
 const sig=()=>{mcSync();wSync();invalidate()};
 // deja de oscilar: la mano sujeta la esfera y la lleva a su sitio; el contador y su memoria se borran
 function para(){if(D.f){D.w0=D.f===2?D.w:0;D.a0=D.th;D.f=3;D.u=0;GMA.coge(true)}S.r=0;S.pa=0;D.T=[];D.v=0;D.lc=null;D.h=0}
 function setL(v){v=cl(v,LMIN,LMAX);if(v===S.l)return;para();S.l=v;sig()}
-function soltar(){if(S.r)para();else{S.pa=0;S.r=1;D.f=1;D.u=0;D.h=0;D.a0=D.th;USO.ev('soltar')}sig()}
+function soltar(){if(S.r)para();else{GA.nuevo();S.pa=0;S.r=1;D.f=1;D.u=0;D.h=0;D.a0=D.th;USO.ev('soltar')}sig()}
 function pausa(){if(!S.r)return;S.pa=S.pa?0:1;sig()}
-function applyState(){D.l=S.l;S.r=0;S.pa=0;D.f=0;GMA.fuera();D.th=D.w=D.v=0;D.T=[];D.lc=null;PUE._y=null;wSync();invalidate()}
+function applyState(){D.l=S.l;S.r=0;S.pa=0;D.f=0;GMA.fuera();D.th=D.w=D.v=0;D.T=[];D.lc=null;GA.nuevo();PUE._y=null;wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={l:f('l',LMIN,LMAX,LMAX),r:0,pa:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.66,.35],T:[-.60,.30],P:[-.62,.30]};
 function layout(){const t=TALL;coloca(t);box.classList.toggle('alto',t);PUE._y=null;wSync()}
-const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},bol:{tap:soltar,dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
+const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},bol:{tap:soltar,des:1,dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
+for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(.021,12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
 const HLG={pue:[PB],bol:[BB]};
@@ -71,5 +78,5 @@ mcSl(()=>({l:()=>'<span>Longitud</span> <i>l</i>',n:'Longitud l',a:LMIN,b:LMAX,s
 const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a empezar</span>':'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar},{h:()=>S.pa?IC:IP,on:pausa,off:()=>!S.r}]);FAC.children[1].classList.add('ico');
 const FMA=document.createElement('div');FMA.className='mdat';FMA.innerHTML='<span><span>Longitud</span> <i>l</i> <span>(dato)</span></span><b></b>';FAC.appendChild(FMA);{const b=FMA.querySelector('b');MC.push(()=>{const t=datL();if(b._t!==t)b.textContent=b._t=t})}
 limpio();
-const API={HP,D,GR,TH0,RS,PY,LMIN,LMAX,largo,corta,quieto,setL,soltar,pausa,para,wSync,applyState,PUE,PEN,BOL,PB,BB,SOP,SOB,MAN,ALI,ADPS,LED,HAZ,cables,datL};
+const API={GA,TEC,PVG,aCero,modoP,HP,D,GR,TH0,RS,PY,LMIN,LMAX,largo,corta,quieto,setL,soltar,pausa,para,wSync,applyState,PUE,PEN,BOL,PB,BB,SOP,SOB,MAN,ALI,ADPS,LED,HAZ,cables,datL};
 LNG.mas({'Montaje en 3D: de un portaplacas sujeto a un soporte alto cuelga de un hilo una esfera de acero; la esfera oscila entre los brazos de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas, sujeta a la misma varilla y enchufada a su adaptador':'3D setup: from a plate holder on a tall stand a steel sphere hangs by a thread; the sphere swings between the arms of a black U-shaped light gate with a counter with red digits, clamped to the same rod and plugged into its adapter','La puerta fotoeléctrica de cerca, con la esfera entre sus brazos y el haz en rojo':'The light gate close up, with the sphere between its arms and the beam in red','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca':'The light gate, its counter and the periods it stores, close up','Longitud l':'Length l','Bajar: Longitud l':'Down: Length l','Subir: Longitud l':'Up: Length l','Péndulo simple':'Simple pendulum','haz y fuerzas':'beam and forces','Longitud':'Length','(dato)':'(data)','Soltar':'Release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','La puerta, de cerca':'The gate, close up','Contador (s)':'Counter (s)','Periodos':'Periods'});LNG.ini();USO.ini('pendulo');

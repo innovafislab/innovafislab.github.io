@@ -30,21 +30,46 @@
    "sin pesas",
    "__app.setN(0);for(let i=0;i<2200;i++)__app.paso(.01);__app.sumerge();for(let i=0;i<900;i++)__app.paso(.01)",
    0
+  ],
+  [
+   "calibre: la esfera se descuelga",
+   "__app.S().p=0;__app.S().n=2;__app.applyState();__app.CM.show();{let n=0;while(n++<3000&&__app.D.de<.5)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, de camino",
+   "{let n=0;while(n++<3000&&__app.CM.s<.62)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, llegando",
+   "{let n=0;while(n++<3000&&__app.CM.s<.86)__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, cerrado sobre la pieza",
+   "{let n=0;while(n++<3000&&!__app.CM.dentro())__app.paso(.01)}",
+   0
+  ],
+  [
+   "calibre, en la última esfera",
+   "__app.esfera(3);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
   ]
  ],
  "ok": [
   [
-   "cuerpo@a20",
-   "cuerpo@a(33|39)",
+   "cuerpo@a19",
+   "cuerpo@a(32|38)",
    "el cordón entra por el taladro de la esfera"
   ],
   [
-   "cuerpo@a20",
-   "cuerpo@a23",
+   "cuerpo@a19",
+   "cuerpo@a22",
    "nudo que asoma por debajo del taladro"
   ],
   [
-   "cuerpo@a33",
+   "cuerpo@a32",
    "dinaT",
    "el cordón pasa por el gancho"
   ],
@@ -59,7 +84,7 @@
    "la varilla del portapesas pasa por la ranura de la pesa"
   ],
   [
-   "(cuerpo@a(20|23|33)|dinaT)",
+   "(cuerpo@a(19|22|32)|dinaT)",
    "vaso@",
    "esfera, cordón y gancho dentro del vaso"
   ],
@@ -79,12 +104,12 @@
    "varilla en el agujero de su base"
   ],
   [
-   "cuerpo@a27",
+   "cuerpo@a26",
    "nuezC",
    "brazo dentro de su casquillo"
   ],
   [
-   "cuerpo@a27",
+   "cuerpo@a26",
    "dinaT",
    "el gancho se apoya en la V del brazo"
   ],
@@ -189,8 +214,12 @@
  ],
  "sujeto": [
   [
-   "cuerpo@a(20|23|33)",
+   "cuerpo@a(19|22|32)",
    "esfera en el aire, de camino entre el gancho y el paño"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "el calibre, en la mano de quien mide"
   ]
  ]
 }
