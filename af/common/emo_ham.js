@@ -42,7 +42,7 @@ function asaH(B,F,[y,z],w2,La,t){const r=.0042,q=.0200,X=w2+.0088,U=[0,Math.sin(
 function osciloscopioH(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,sx,sy,sw,sh,zs,zp}=HS,w2=W/2,F=O.F=MX(0,o.y||0,0),Q=hsP,k3=COARSE?8:11;B.push(F);
  // caja, espalda y patas
  B.add(rbox(W-.0056,H-.0050,D-.0190,.0050,.0145,3),hmCaj,MX(0,H/2,-(D-.0190)/2-.0190)).add(rbox(W-.0300,H-.0260,.0020,.0008,.02),hmCaj,MX(0,H/2,-D-.0004));placaC(B,.0620,.0360,['Osciloscopio 30 MHz','230 V ∼  50/60 Hz','Fusible  T 0,5 A','2 canales · 1 MΩ, 20 pF'],'hso',mul(MX(-.0520,H*.56,-D-.0015),MX(0,0,0,0,Math.PI)));for(let i=0;i<8;i++)B.add(rbox(.0700,.0026,.0010,.0004,.03),hmHue,MX(.0660,H*.76-i*.0062,-D-.0012));tomaRed(O,B,F,D+.0010,.0860,.0360);
- for(const s of[-1,1])for(const z of[-.0420,-D+.0480])B.add(rbox(.0260,.0086,.0200,.0022,.008,3),hmMar,MX(s*(w2-.0300),-.0021,z));
+ for(const s of[-1,1])for(const z of[-.0420,-D+.0480])B.add(rbox(.0260,.0096,.0200,.0022,.008,3),hmMar,MX(s*(w2-.0300),-.0016,z));
  // frente: marco con cuatro huecos y, en ellos, el tubo, la tira de abajo y los dos paneles
  const PT=[142.4,9.4,282.2,63.2],PB=[144.8,67.8,282.2,121.2],PS=[7,113.8,139.4,121.4];B.add(frenteH(W,H,.0075,[[5.2,10.6,134.6,110.9,.0060],[...PS,.0020],[...PT,.0042],[...PB,.0042]],.0210,.0010),hmMar);
  for(const [a,b,c,d] of[PT,PB,PS])B.add(panG((c-a)/1000+.0010,(d-b)/1000+.0010,.010),hmPan,Q((a+c)/2,(b+d)/2)).add(rbox((c-a)/1000+.0016,(d-b)/1000+.0016,.0040,.0006,.014,1),hmPan,Q((a+c)/2,(b+d)/2,zp-.0021));
@@ -103,7 +103,7 @@ const fuL=(v,ma)=>ma?String(Math.min(999,Math.round(v))).padStart(3,' ')+'|-1':v
 const HBL=.0162,G_BOR=lathe([[.0021,.0002],[.0060,.0002],[.0060,.0022],[.0053,.0032],[.0053,HBL-.0012],[.0045,HBL],[.0021,HBL]],.0004,52,{mod:KN(22,.035),r0:.0046}),borH=(B,m,c)=>B.add(G_BOR,SKC[c],mul(m,AZ)).add(ring(.0020,.0026,.0060,HBL+.0002,.0002,16),M.nik,mul(m,AZ)).add(cyl(.0021,HBL-.0030,HBL-.0020,.0001,14),M.blk2,mul(m,AZ));
 function bastidorH(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,y:y0,g:G,f:E,w:mw,h:mh}=HB,w2=W/2,F=O.F=MX(0,y0,0),k3=COARSE?9:12,q=(m,p,z)=>hbP(m,p[0],p[1],z);B.push(F);
  B.add(rbox(W-.0056,H-.0050,D-.0190,.0050,.0145,3),hmCaj,MX(0,H/2,-(D-.0190)/2-.0190)).add(rbox(W-.0300,H-.0200,.0020,.0008,.02),hmCaj,MX(0,H/2,-D-.0004));placaC(B,.0560,.0330,['Bastidor de dos módulos','230 V ∼  50/60 Hz','Fusible  T 1,25 A','Potencia  110 W'],'hba',mul(MX(-.0420,H*.52,-D-.0015),MX(0,0,0,0,Math.PI)));tomaRed(O,B,F,D+.0010,.0860,.0300);
- for(const s of[-1,1])for(const z of[-.0420,-D+.0480])B.add(rbox(.0260,.0086,.0200,.0022,.008,3),hmMar,MX(s*(w2-.0300),-.0036,z));
+ for(const s of[-1,1])for(const z of[-.0420,-D+.0480])B.add(rbox(.0260,.0110,.0200,.0022,.008,3),hmMar,MX(s*(w2-.0300),-.0024,z));
  B.add(frenteH(W,H,.0050,[[2.3,3.1,137.9,71.9,.0030],[147.1,3.1,282.7,71.9,.0030]],.0210,.0010),hmMar);
  for(const m of[G,E]){const c=q(m,[mw/2,mh/2]);B.add(panG(mw/1000+.0002,mh/1000+.0002,.010),hmPan,c).add(rbox(mw/1000+.0008,mh/1000+.0008,.0040,.0008,.014,1),hmPan,mul(c,MX(0,0,-.0021)))}
  // interruptor general, en el poste del centro, y lo que lleva encima
