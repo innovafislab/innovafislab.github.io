@@ -1,0 +1,9 @@
+// amp_cel_mov.js: Campo eléctrico, la placa móvil de un tope al otro: su cable no pasa por dentro de nada (las piezas, como nubes de cajas orientadas de cada malla) ni se dobla más de lo debido
+(()=>{const A=__app,V=(x,y,z)=>new THREE.Vector3(x,y,z),out={};let n=0;const W=A.DV.W.clone(),I=W.clone();I.invert?I.invert():I.getInverse(W);
+ // polímetro ΔV: caja del cuerpo y pata; polímetro E; fuente; pies del banco
+ const caja=(k,g,c,h)=>({k,g,c:V(...c),h}),L=[];const box=(k,o)=>{o.updateMatrixWorld(true);const m=o.matrixWorld.clone(),i=m.clone();i.invert?i.invert():i.getInverse(m);const b=new THREE.Box3();o.traverse(q=>{if(q.isMesh&&q.geometry&&q.material.visible!==false&&!(q.userData&&q.userData.pick)){const p=q.geometry.attributes.position,mm=new THREE.Matrix4().multiplyMatrices(i,q.matrixWorld),v=V();for(let j=0;j<p.count;j+=3){v.fromBufferAttribute(p,j).applyMatrix4(mm);b.expandByPoint(v)}}});L.push({k,m,i,b})};
+ box('fuente',A.FTE.g);box('polímetro E',A.DE.g);
+ for(const d0 of [0])for(let d=.02;d<=.2201;d+=.002){A.setD(+d.toFixed(4));A.SC.updateMatrixWorld(true);const c=A.HC.c.C;n++;let k=0;const e=1/300,a=V(),b=V(),t=V();for(let i=1;i<300;i++){c.getPointAt(i/300,t);const u=c.getTangentAt(Math.max(0,i/300-e)),w=c.getTangentAt(Math.min(1,i/300+e)),ang=u.angleTo(w);k=Math.max(k,ang/(2*e*c.getLength()));for(const q of L){a.copy(t).applyMatrix4(q.i);if(a.x>q.b.min.x&&a.x<q.b.max.x&&a.y>q.b.min.y&&a.y<q.b.max.y&&a.z>q.b.min.z&&a.z<q.b.max.z){const o=out[q.k]=out[q.k]||{n:0,d:[]};o.n++;if(o.d.length<4)o.d.push(+d.toFixed(3))}}
+   a.copy(t).applyMatrix4(I);if(i>12&&Math.abs(a.x)<.030&&a.z>-.158&&a.z<.02&&a.y<.16&&a.y>-.01){const o=out['pata']=out['pata']||{n:0,d:[]};o.n++;if(!o.d.includes(+d.toFixed(3))&&o.d.length<8)o.d.push(+d.toFixed(3))}
+   if(t.y<.0014){const o=out['mesa']=out['mesa']||{n:0,y:1};o.n++;o.y=Math.min(o.y,t.y)}}out.rmin=Math.min(out.rmin||9,1/k)}
+ A.setD(.1);return {TALL:A.TALL(),n,out}})()

@@ -17,9 +17,9 @@ setInterval(()=>{if(!document.hidden)mide()},650);
 /* ================= la rueda de aspas y lo que suena ================= */
 let WV=1,WA=0; // velocidad (1, la de trabajo) y ángulo
 const PMO=()=>CMP.cen();
-// el motorcillo de las aspas: un ronroneo grave, con el paso de las seis aspas y el soplo del aire; y la fuente, con el zumbido de su transformador
-SON.capa('mot',{osc:[[47,.22],[94,.50],[141,.18],[282,.42],[376,.16],[564,.13],[846,.05]],onda:'sine',g:.036,p:PMO});SON.capa('air',{r:'r',f:[['bandpass',820,.6],['lowpass',2300]],g:.070,p:PMO});SON.capa('red',{osc:[[100,.60],[200,.34],[300,.16],[400,.07]],g:.016,p:()=>FTE.cen()});
-function zumba(){const w=WV;SON.pon('mot',w>.02?w*w:0,.35+.65*w,.10);SON.pon('air',w>.02?w*w:0,.5+.5*w,.10);SON.pon('red',S.on?1:0,1,.05)}
+// el motorcillo de las aspas: un ronroneo grave, con el paso de las seis aspas y el soplo del aire. Es lo único que suena solo
+SON.capa('mot',{osc:[[47,.22],[94,.50],[141,.18],[282,.42],[376,.16],[564,.13],[846,.05]],onda:'sine',g:.0135,p:PMO});SON.capa('air',{r:'r',f:[['bandpass',820,.6],['lowpass',2300]],g:.026,p:PMO});
+function zumba(){const w=WV;SON.pon('mot',w>.02?w*w:0,.35+.65*w,.10);SON.pon('air',w>.02?w*w:0,.5+.5*w,.10)}
 function rueda(dt){const o=solve().fm?1:0;if(WV===o)return false;WV=o?Math.min(1,WV+dt/.9):Math.max(0,WV-dt/1.6);WA+=dt*34*WV;CMP.gira(WA);CMP.vel(WV);zumba();return true}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
@@ -41,17 +41,21 @@ const K=k=>({A:()=>[FTE.sal(FTE.cl.p3),DV.sal(DV.cl.V)],B:()=>[FTE.sal(FTE.cl.n3
 const enA=(o,x,z,y)=>{const p=hacia(o.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,p.y,p.z]};
 // sitio de la clavija de la placa móvil, a lo largo del banco
 const QP_=()=>XI-S.d-.037;
-const VIA={S:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.110,.066),[-.020,.226],enA(DE,-.010,.026),enA(DV,.072,.030)]},B:{f:()=>[enA(FTE,-.030,.052),enA(FTE,-.114,.056),[-.020,.216],enA(DE,-.010,.016),enA(DV,.064,.018)]},C:{f:()=>[enA(DV,.082,.052,.085),enA(DV,.074,-.022,.010),enA(DV,.066,-.080),enB(QP_()-.004,.205),enB(QP_(),.128,.070),enB(QP_(),.058,.170)]},
-  G:{f:()=>[enA(DV,.058,.004,.028),enA(DV,.084,-.055),enA(DV,.082,-.125),[-.172,-.036],[-.115,-.058],enB(.110,.178),enB(.130,.136,.050)]},
+// el cable de la placa móvil (C): con la placa lejos, rodea por detrás la pata del polímetro
+const sue=u=>{u=cl(u,0,1);return u*u*(3-2*u)},rodea=()=>sue((S.d-.11)/.06);
+const VIA={S:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.110,.066),[-.020,.226],enA(DE,-.010,.026),enA(DV,.072,.030)]},B:{f:()=>[enA(FTE,-.030,.052),enA(FTE,-.114,.056),[-.020,.216],enA(DE,-.010,.016),enA(DV,.064,.018)]},C:{f:()=>[enA(DV,.082,.056,.100),enA(DV,.080,.004,.052),enA(DV,.076,-.046,.014),enA(DV,.068,-.100-.070*rodea()),enB(QP_()-.004,.205),enB(QP_(),.128,.070),enB(QP_(),.058,.170)]},
+  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.070,.014,.038),enA(DV,.094,-.022,.010),enA(DV,.102,-.075),enA(DV,.110,-.124),[-.160,-.042],[-.115,-.058],enB(.110,.178),enB(.130,.136,.050)]},
   E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enB(.272,.122),enB(.270,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.095),enB(.261,.130),enB(.258,.090,.050),enB(.254,.052,.135)]},
-  F1:{f:()=>[enB(.250,.004,.200),enB(.246,.044,.135),enB(.243,.088,.050),enB(.246,.138),enA(DE,.092,-.070),enA(DE,.074,.010)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.232,.094,.045),enB(.234,.146),enA(DE,.084,-.070),enA(DE,.066,.012)]}},
+  F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.252,.138),enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.232,.094,.045),enB(.234,.146),enA(DE,.084,-.070),enA(DE,.066,.012)]}},
  T:{A:{f:()=>[enA(FTE,-.018,.050),enA(FTE,-.062,.085),enA(DV,.082,-.040),enA(DV,.076,.010)]},B:{f:()=>[enA(FTE,-.022,.040),enA(FTE,-.075,.072),enA(DV,.072,-.050),enA(DV,.066,.004)]},C:{f:()=>[enA(DV,.080,.050,.085),enA(DV,.070,-.030,.012),enA(DV,.066,-.105),enA(DV,.034,-.196),enA(FTE,-.172,-.060),enB(QP_()-.004,.200),enB(QP_(),.128,.070),enB(QP_(),.058,.170)]},
-  G:{f:()=>[enA(DV,.056,.006,.028),enA(DV,.080,-.060),enA(DV,.076,-.120),enA(DV,.046,-.200),enA(FTE,-.158,-.060),enA(FTE,-.150,-.150),enB(.080,.190),enB(.126,.140,.050)]},
+  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.068,.012,.036),enA(DV,.084,-.040),enA(DV,.076,-.120),enA(DV,.046,-.200),enA(FTE,-.158,-.060),enA(FTE,-.150,-.150),enB(.080,.190),enB(.126,.140,.050)]},
   E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.150),enA(FTE,-.100,-.226),enA(FTE,.040,-.232),enB(.276,.150),enB(.290,.092,.075),enB(.282,.052,.160)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.152),enA(FTE,-.106,-.235),enA(FTE,.040,-.241),enB(.268,.140),enB(.278,.092,.065),enB(.270,.054,.145)]},
   F1:{f:()=>[enB(.300,.020,.190),enB(.322,.066,.100),enB(.330,.140),enA(FTE,.150,.020),enA(DE,.078,-.060),enA(DE,.070,.012)]},F2:{f:()=>[enB(.290,.026,.180),enB(.311,.074,.085),enB(.318,.150),enA(FTE,.140,.024),enA(DE,.069,-.056),enA(DE,.061,.012)]}}};
-function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,v)}
-const RTP={dv:[0,.034],de:[0,.058]};
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const k of['A','B','C','G','E1','E2','F1','F2'])cable(k);HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
+// los que no se mueven: donde dos se cruzan, el de después pasa por encima, y el de la placa, por encima de todos
+const QUI=['E1','E2','A','B','F1','F2','G'].map(k=>[HZ,k]);
+function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,{sobre:k==='C'?QUI:QUI.slice(0,QUI.findIndex(q=>q[1]===k))})}
+const RTP={dv:[0,.022],de:[.006,.058]};
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const [,k] of QUI)cable(k);cable('C');HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
  for(const [k,o] of[['dv',DV],['de',DE]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[.04,.46],T:[.04,.60],P:[.04,.42]};

@@ -3,7 +3,7 @@
 // Condensador de dos placas en el banco: la de la derecha, a tierra, va atornillada al medidor de campo y no se mueve; la de la izquierda, la que tiene tensión, va en un jinete que corre por los carriles, con su vástago por detrás del poste, como en el laboratorio
 const XI=.060; // cara interior de la placa fija, en el banco: ahí está el cero de la regla
 const BNC=banco({k:'ban',regla:false}),MG=new THREE.Group();BNC.g.add(MG);const MB=new Cuerpo(MG);cintaI(BNC.B,XI,30);
-const CMP=campimetro(BNC,XI+EM.hx,{cl:{pp:['y',-125],pn:['k',-125],op:['r',-55],on:['b',-55],t:['b',-75,.70]}});
+const CMP=campimetro(BNC,XI+EM.hx,{cl:{pp:['y',-125],pn:['k',-125],op:['r',-32],on:['b',-66],t:['b',-75,.70]}});
 const cM=portaplaca(MG,MB,0,1,'r',90,{nz:BOM.na,a:[.55,.30],atras:1,fi:1.15,mt:ALU(-BO.da,'balm')});MB.done();BNC.B.done();
 // fuente: la primera salida alimenta el medidor de campo; la tercera da la tensión entre las placas
 const FTE=fuente3({k:'fa',cl:{p1:['y',-150],n1:['k',-120],p3:['r',-150],n3:['b',-120]}});
