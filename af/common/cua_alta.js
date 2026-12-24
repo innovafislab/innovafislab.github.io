@@ -32,23 +32,20 @@ function brazoIN(B,xe){const EX=MX(0,0,0,0,0,-Math.PI/2),w=10; // EX: lo que gir
  B.push(MX(0,AIC[0],0,0,Math.PI/4));B.add(G_AIC,M.nik);B.pop();B.add(lathe([[0,.0980],[.0060,.0980],[.0060,.1000],[0,.1000]],.0003,28),M.nik);
  B.push(MX(0,.1512,0));B.add(G_AIS,CU.por);B.pop();B.add(cyl(.0060,.2325,xe,.0006,30),M.nik);B.pop();return B}
 /* ----- fuente de alta tensión de 0 a 10 kV de continua: la misma caja grande que las demás ----- */
-// Posiciones en mm desde el centro del borde de abajo del frente, medidas en la foto. Los tres bornes van dentro de casquillos aislantes: entre los de fuera, de 0 a 10 kV; entre cada uno y el del centro, de 0 a 5
-const AT={W:.230,H:.168,D:.236,Y:.0120,K:[-56,63.5],S:[68,[100.5,65.5,30]],D7:[-55.75,129.75]},atM=MX(0,AT.Y,0),atX=(x,y,z=0)=>mul(atM,MX(mm(x),mm(y),CUZ+z)),ATA=v=>-150+30*v;
+// Posiciones en mm desde el centro del borde de abajo del frente, medidas en la foto. Los tres bornes van dentro de casquillos aislantes: entre los de fuera, de 0 a 10 kV; entre cada uno y el del centro, de 0 a 5. P: el conmutador de la pantalla
+const AT={W:.230,H:.168,D:.236,Y:.0120,K:[-56,63.5],P:[34,130],S:[68,[100.5,65.5,30]],D7:[-55.75,129.75]},atM=MX(0,AT.Y,0),atX=(x,y,z=0)=>mul(atM,MX(mm(x),mm(y),CUZ+z)),ATA=v=>-150+30*v;
 const G_ATC=lathe([[.0074,.0002],[.0122,.0002],[.0122,.0192],[.0108,.0210],[.0074,.0210]],.0010,44,{cl:true,cell:.008});
 function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=AT,O={g,B,M:atM,sk:i=>atX(AT.S[0],AT.S[1][i])};B.push(atM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,-.066,.042,['Fuente de alta tensión','230 V ~  50/60 Hz','Fusible  T 0,5 A','0…10 kV ⎓  2 mA'],'e'+id);
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-AT.Y+.0002],[.0095,-AT.Y+.0002],[.0110,-AT.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  for(const y of AT.S[1]){const m=mul(MX(mm(AT.S[0]),mm(y),CUZ),AZ);B.add(G_ATC,CU.neg,m).add(discoIN(.0076,.0030,24),M.blk2,m)}
  {const m=mul(MX(-.0005,.0295,CUZ),AZ);B.add(ring(.0044,.0070,-.0004,.0014,.0004,34),M.yel,m).add(ring(.0021,.0036,-.0004,.0006,.0002,22),M.gre,m).add(cyl(.0046,-.0006,.00012,.0001,24),M.blk2,m)}
- // conmutador pequeño, fijo en su posición del medio, y pilotos verdes: el suyo y el del borne de arriba, encendidos
- for(const a of[-36,0,36])ledAt(B,MX(.034+.014*Math.sin(a*DEG),.130+.014*Math.cos(a*DEG),CUZ),a?CU.lvo:CU.lve,.0013);AT.S[1].forEach((y,i)=>ledAt(B,MX(.0332,mm(y),CUZ),i?CU.lvo:CU.lve,.0014));
- {B.push(MX(.0340,.1300,CUZ));B.add(lathe([[0,.0005],[.0076,.0005],[.0072,.0100],[0,.0100]],.0006,40,{mod:KN(10,.05),r0:.0066,cell:.02}),CU.neg,AZ).add(cyl(.0068,.0098,.0128,.0008,34),CU.tap,AZ).add(rbox(.0011,.0050,.0004,.0001,.01),M.blk2,MX(0,.0034,.0128));B.pop()}
  // ventana de la pantalla: una placa negra de esquinas redondas y, encima, su cristal
  {const [x,y]=AT.D7;B.add(cuExt(cuRR(-38.6,-16.2,38.6,16.2,2.2,4),.0010,.0003,2,[],.03),CU.neg,MX(mm(x),mm(y),CUZ-.0002))}
  cuRot(B,.216,.154,8,(x,w,h)=>{const T='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=T;cuT(x,s,X(a),Y(b),z,al,q)},L=(p,g=.55)=>{x.lineWidth=g;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(X(a),Y(b)):x.moveTo(X(a),Y(b)));x.stroke()},dot=(a,b,r=1.25)=>{x.fillStyle=T;x.beginPath();x.arc(X(a),Y(b),r,0,7);x.fill()};x.strokeStyle=T;x.lineJoin='miter';
   t('Fuente de alta tensión   0…10 kV ⎓',-95,150.6,5.2,'left',600);t('kV',1.5,121,24,'center',500);
   // rayo y triángulo de aviso
   x.fillStyle=T;x.beginPath();[[3.6,10.6],[-3.6,-1.2],[-.5,-1.2],[-1.6,-7.4],[-3.2,-6.8],[-.6,-11.2],[2.6,-7.6],[.9,-7.6],[3.2,1.4],[-.2,1.4],[5.4,10.6]].forEach(([a,b],i)=>i?x.lineTo(X(67+a),Y(130+b)):x.moveTo(X(67+a),Y(130+b)));x.closePath();x.fill();
-  x.lineWidth=1;x.lineJoin='round';x.beginPath();x.moveTo(X(-84.5),Y(38));x.lineTo(X(-73),Y(18.6));x.lineTo(X(-96),Y(18.6));x.closePath();x.stroke();x.lineJoin='miter';L([[-84.5,32],[-84.5,25.4]],1.3);dot(-84.5,22.2,.95);
+  x.lineWidth=1;x.lineJoin='round';x.beginPath();x.moveTo(X(-84.5),Y(38));x.lineTo(X(-73),Y(18.6));x.lineTo(X(-96),Y(18.6));x.closePath();x.stroke();x.lineJoin='miter';L([[-84.5,32],[-84.5,25.4]],1.3);dot(-84.5,22.2,.95);for(const a of[-36,0,36])dot(AT.P[0]+14*Math.sin(a*DEG),AT.P[1]+14*Math.cos(a*DEG),.95);
   // arco del mando, cada vez más grueso
   {const [cx,cy]=AT.K,n=40;x.fillStyle=T;x.beginPath();for(let i=0;i<=n;i++){const a=(-52+103*i/n-90)*DEG;x.lineTo(X(cx)+30.6*Math.cos(a),Y(cy)+30.6*Math.sin(a))}for(let i=n;i>=0;i--){const a=(-52+103*i/n-90)*DEG,r=30.5-5*Math.pow(i/n,1.15);x.lineTo(X(cx)+r*Math.cos(a),Y(cy)+r*Math.sin(a))}x.closePath();x.fill()}
   // salidas
@@ -63,7 +60,10 @@ function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Bo
   const t=canvasTex(96,64,(x,w,h)=>{const I=x.createImageData(w,h),q=.142,E=(u,d)=>d*q/((d*d+u*u+q*q)**2),m=E(0,q/Math.sqrt(3));for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=((i+.5)/w-.5)*.60,d=(j+.5)/h*.34,b=E(u,d)/m*Math.max(0,1-(u/.30)**4)*Math.max(0,1-(d/.34)**4),k=4*(j*w+i);I.data[k]=I.data[k+1]=I.data[k+2]=255*b;I.data[k+3]=255}x.putImageData(I,0,0)}),m=new THREE.MeshBasicMaterial({map:t,color:0,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),c=new THREE.Mesh(new THREE.PlaneGeometry(.60,.34),m);c.applyMatrix4(MX(mm(AT.D7[0]),.0006,.170,-Math.PI/2));c.renderOrder=60;c.userData.noFit=c.userData.noFis=true;c.raycast=()=>{};c.visible=false;g.add(c);O.charco=v=>{m.color.setRGB(.135*v,.008*v,.014*v);c.visible=v>.02}}
  // mando grande
  {const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(atX(...AT.K));g.add(o);o.add(q);const b=new Body(q);b.add(lathe([[0,.0005],[.0185,.0005],[.0188,.0012],[.0180,.0140],[0,.0140]],.0006,84,{mod:KN(28,.022),r0:.0172,cell:.02}),CU.neg,AZ).add(lathe([[0,.0136],[.0172,.0136],[.0170,.0168],[.0156,.0180],[0,.0184]],.0008,60),CU.tap,AZ).add(rbox(.0011,.0130,.0004,.0001,.01),M.blk2,MX(0,.0084,.01835));b.done();O.k={g:q,B:b,h:.0184}}
- O.ang=v=>-ATA(v)*DEG;O.val=a=>(a+150)/30;return O}
+ // conmutador pequeño: elige entre qué dos bornes mide la pantalla, y se encienden los pilotos de esos dos. Posiciones: 0, el del centro y el de abajo; 1, el de arriba y el del centro; 2, los dos de fuera (en la foto está en esta)
+ {const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(atX(...AT.P));g.add(o);o.add(q);const b=new Body(q);b.add(lathe([[0,.0005],[.0076,.0005],[.0072,.0100],[0,.0100]],.0006,40,{mod:KN(10,.05),r0:.0066,cell:.02}),CU.neg,AZ).add(cyl(.0068,.0098,.0128,.0008,34),CU.tap,AZ).add(rbox(.0011,.0050,.0004,.0001,.01),M.blk2,MX(0,.0034,.0128)).done();O.s={g:q,B:b,h:.0128}}
+ {const L=AT.S[1].map(y=>[CU.lvo,CU.lve].map(c=>{const b=new Body(g);ledAt(b,atX(33.2,y),c,.0014);return b.done()}));O.par=p=>L.forEach((l,i)=>l.forEach((b,e)=>{b.g.visible=(i!==[0,2,1][p])===(e===1)}));O.par(2)}
+ O.ang=v=>-ATA(v)*DEG;O.val=a=>(a+150)/30;O.sa=i=>36*(i-1);return O}
 // clavija recta de alta tensión metida en su casquillo; m: el borne, con el eje z hacia fuera. Devuelve la salida del cable
 const G_CHV=(()=>{const p=[[0,.0040],[.0064,.0040],[.0066,.0060],[.0066,.0256],[.0060,.0266],[.0051,.0270]];for(let i=0;i<5;i++){const y=.0276+.0026*i,r=.0051-.00036*i;p.push([r,y],[r,y+.0013],[r-.0007,y+.0017],[r-.0007,y+.0024])}p.push([.0030,.0408],[.0024,.0425],[0,.0425]);return lathe(p,.0003,34)})(),
  clavHV=(B,m)=>{B.add(G_CHV,M.red,mul(m,AZ));return {p:V3(0,0,.0424).applyMatrix4(m),d:V3(0,0,1).transformDirection(m),c:'r'}};

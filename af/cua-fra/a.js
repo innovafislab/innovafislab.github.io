@@ -1,6 +1,6 @@
 /* ================= el sitio de cada cosa ================= */
 // Los mismos aparatos de las fotos de la ficha y del fabricante, uno al lado de otro, para que ninguno tape a otro: la estufa con el tubo, el polímetro, el aparato de control y el osciloscopio. En el móvil de pie, donde esa fila quedaría diminuta, en dos: delante van los más bajos. [x, z, giro]
-const LAY={S:{est:[-.372,-.150,.17],m1:[-.206,-.110,.08],uni:[-.020,-.120,.0],osc:[.292,-.180,-.13],rot:[.004,.214]},T:{est:[-.170,-.250,.16],osc:[.112,-.240,-.05],m1:[-.212,.165,.10],uni:[.074,.180,-.04],rot:[0,.112]}},LY=()=>LAY[TALL?'T':'S'];
+const LAY={S:{est:[-.275,-.186,.30],m1:[-.098,-.030,.0],uni:[.030,-.384,-.08],osc:[.277,.270,-.06],rot:[.004,.170]},T:{est:[-.170,-.250,.16],osc:[.112,-.240,-.05],m1:[-.212,.165,.10],uni:[.074,.180,-.04],rot:[0,.112]}},LY=()=>LAY[TALL?'T':'S'];
 const enM=q=>MX(q[0],0,q[1],0,q[2]);
 CLM.g=[M.gre,M.gre];CLM.h=[CU.neg,M.cgr]; // clavijas y cables verdes; coaxial gris
 /* ================= aparato de control ================= */
@@ -38,7 +38,7 @@ function controlIN(par,id='un'){const g=new THREE.Group();par.add(g);const B=new
   x.lineWidth=.5;L([68.5,49.6],[68.5,24.9],[98.2,37.1],[68.5,49.6]);x.fillStyle=c;x.beginPath();x.moveTo(X(77),Y(25.4));x.lineTo(X(76.3),Y(27.4));x.lineTo(X(77.7),Y(27.4));x.closePath();x.fill();
   x.lineWidth=.4;L([15.8,19.2],[21,19.2]);L([32.4,19.2],[36,19.2]);R(21,14.6,32.4,24,.2);x.beginPath();x.moveTo(X(37.2),Y(19.2));x.lineTo(X(34.8),Y(18.5));x.lineTo(X(34.8),Y(19.9));x.closePath();x.fill();t('1',26.7,19.9,2.9,'center',500);x.lineWidth=.3;L([24.6,19.3],[28.8,19.3]);t('10',26.7,16.5,2.9,'center',500);
   t('F',-84.4,41.4,4.2);t('K',-84.4,29.2,4.2);t('G',-41,8.4,4.2);t('A',9.7,8.4,4.2);t('E',43.4,47.2,4.2);t('V',65,40.6,4.2);t('U_X_ = U_A_ / 10',43.5,8.8,2.6);t('⊥',60.2,8.8,3.6);t('U_Y_ ∝ I_s_',77,8.8,2.6)},id,MX(0,H/2,UNZ+.0002),.0125);
- B.pop();B.push(unM);espaldaIN(B,W,H,D,-.060,.034,['Aparato de control','230 V ~  50/60 Hz','Fusible  T 1 A','60 VA'],'e'+id,M.las);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(.0130,.0190,.0030,.0008,.01),CU.neg,MX(.0010,.0300,.0014)).add(rbox(.0096,.0150,.0030,.0010,.01),CU.neg,MX(.0010,.0300,.0024,.10));B.pop();
+ B.pop();B.push(unM);espaldaIN(B,W,H,D,-.060,.034,['Aparato de control','230 V ~  50/60 Hz','Fusible  T 1 A','60 VA'],'e'+id,M.las);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(.0130,.0190,.0030,.0008,.01),CU.neg,MX(.0010,.0300,.0014));B.pop();
  // chapas pulidas de los extremos del asa
  for(const s of[-1,1])B.add(rbox(.0290,.0098,.0250,.0014,.008,2),M.ste,MX(s*.0610,H+.0047,-.0800)).add(rbox(.0030,.0070,.0216,.0008,.01),M.blk2,MX(s*.0462,H+.0052,-.0800));
  B.pop();B.done();
@@ -47,6 +47,8 @@ function controlIN(par,id='un'){const g=new THREE.Group();par.add(g);const B=new
  // pantalla de cristal líquido: el modo y las cinco tensiones
  O.D=new Disp(1024,498,(x,w,h,s)=>{const [on,ug,um,ux,md,ue,uf]=s.split('|');lcdF(x,w,h,+on);if(!+on)return;x.fillStyle=x.strokeStyle='#f3f6ff';const T=(t,X,Y,al='left')=>cuT(x,t,X,Y,68,al,600);T('Modo: '+md,28,96);x.lineWidth=7;x.lineJoin=x.lineCap='round';x.beginPath();if(md==='rampa'){x.moveTo(34,208);x.lineTo(92,150);x.lineTo(92,208);x.lineTo(114,208);x.lineTo(172,150);x.lineTo(172,208);x.lineTo(194,208)}else{x.moveTo(34,179);x.lineTo(194,179)}x.stroke();T('U_e_ = '+ue+' V',524,210);T('U_mín_ = '+um+' V',28,326);T('U_máx_ = '+ux+' V',524,326);T('U_F_ = '+uf+' V',28,442);T('U_G_ = '+ug+' V',524,442)});
  O.P=dispMesh(g,.0558,.0264,dispMat(O.D.t),unX(-57.2,100.5,.0014));O.P.userData.noFit=true;
+ // interruptor general, en la espalda: O.red.pon(encendido)
+ {const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(mul(unM,MX(0,0,-D,0,Math.PI),MX(.0010,.0300,.0026)));g.add(o);o.add(q);const b=new Body(q);b.add(rbox(.0096,.0150,.0028,.0008,.01),CU.neg,MX(0,0,.0014));rotulo(b,.0080,.0134,16,(x,a,h)=>{x.strokeStyle='#eceeec';x.lineWidth=.8;x.beginPath();x.moveTo(a/2,h/2-5);x.lineTo(a/2,h/2-1.6);x.stroke();x.beginPath();x.arc(a/2,h/2+3.4,1.8,0,7);x.stroke()},id+'r',MX(0,0,.00292));b.done();O.red={g:q,B:b,pon(e){q.rotation.x=e?-.14:.14}};O.red.pon(1)}
  O.k={};for(const k in UKN)O.k[k]=mandoCR(g,unX(...UKN[k]),k!=='uf');{const b=new Body(g);O.bt={};for(const k in UBT){O.bt[k]=pulsaUN(g,b,unX(...UBT[k]))}b.done();O.Bb=b}
  O.ang=(k,v)=>-(v/UMX[k]*270-135)*DEG;return O}
 // fondo azul de una pantalla
@@ -54,8 +56,8 @@ const lcdF=(x,w,h,on)=>{const g=x.createLinearGradient(0,0,w*.3,h);g.addColorSto
 /* ================= estufa, con el tubo de mercurio ================= */
 // Cuerpo de chapa blanca de 180 × 165 mm y 335 mm de alto, con dos ventanas (a la izquierda y detrás), separado de su base por cuatro aisladores de porcelana. Delante, la placa que lleva el tubo por dentro y, por fuera, su esquema y sus cuatro bornes, también en porcelana. En la base, el interruptor, el piloto del calentador, la pantalla y los pulsadores de la temperatura
 const HO={W:.180,D:.165,F:.0080,B:.0520,G:.0190,H:.2560},HB=HO.F+HO.B+HO.G,HT=HB+HO.H,HZ=.0036,HSK={E:[0,32],A:[41,118.5],F:[-21,185],K:[20.5,185]},CEH=.0244,hoX=(x,y,z=0)=>MX(mm(x),HT-.0030-mm(y),HZ+z), // (x, y): milímetros desde el centro del borde de arriba de la placa, hacia abajo
- HBT={mas:[58.8,34.5],men:[58.8,17.7]},HTX={x:0,z:-.0780,y0:.1420,y1:.2900,r:.0135,yk:.2030,yg:.2130,ye:.2200}; // el tubo: eje, extremos, radio y alturas del cátodo, la rejilla y el colector
-const CHB=mat('#e6edf4',.36,.03,{grain:.000030,gs:.030,cloud:.20,scr:.28,wear:.25,wcol:'#b9bcbc',id:'chb'}),PLA=mat('#c3c6c9',.40,.42,{cloud:.25,scr:.30,brush:0,id:'pla'}),AIS=mat('#58463a',.84,0,{grain:.000060,gs:.020,cloud:.4,id:'ais'}),POR=mat('#f6f7f5',.16,0,{cloud:.12,id:'por'}),PORS=mat('#f6f7f5',.20,0,{id:'pors',frag:'totalEmissiveRadiance+=vec3(.20,.21,.22);'}),RES_=mat('#4a4441',.55,.30,{cloud:.3,id:'resi'});
+ HBT={mas:[58.8,34.5],men:[58.8,17.7]},HTX={x:0,z:-.0730,y0:.1510,y1:.2610,r:.0153,yk:.2128,yg:.2213,ye:.2237}; // el tubo: eje, extremos de la ampolla, radio y alturas del cátodo, la rejilla y el colector
+const CHB=mat('#e6edf4',.36,.03,{grain:.000030,gs:.030,cloud:.20,scr:.28,wear:.25,wcol:'#b9bcbc',id:'chb'}),PLA=mat('#c3c6c9',.40,.42,{cloud:.25,scr:.30,brush:0,id:'pla'}),POR=mat('#f6f7f5',.16,0,{cloud:.12,id:'por'}),PORS=mat('#f6f7f5',.20,0,{id:'pors',frag:'totalEmissiveRadiance+=vec3(.20,.21,.22);'});
 // aislador de porcelana con su hembrilla del color mt (o, sin ella, para el conector coaxial)
 const cerIN=(B,m,mt)=>{B.add(lathe([[.0104,.0002],[.0106,.0020],[.0128,.0050],[.0130,.0092],[.0125,.0102],[.0128,.0112],[.0126,.0146],[.0112,.0178],[.0092,.0194],...(mt?[[.0060,.0196],[.0060,.0180]]:[[.0074,.0212],[0,.0212]])],.0008,38,{cell:.012}),POR,mul(m,AZ));if(mt)B.add(lathe([[.0061,.0186],[.0061,CEH-.0014],[.0055,CEH],[.0040,CEH],[.0040,.0190]],.0004,32),mt,mul(m,AZ)).add(lathe([[.0036,.0190],[.0036,CEH-.0014],[.0022,CEH-.0014],[.0022,.0190]],.0002,20),M.nik,mul(m,AZ)).add(discoIN(.0045,.0192,18),M.blk2,mul(m,AZ))};
 const pomoNI=(B,m)=>B.add(lathe([[0,0],[.0072,0],[.0079,.0007],[.0079,.0060],[.0070,.0071],[0,.0075]],.0006,40),M.nik,mul(m,AZ));
@@ -65,13 +67,13 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
  for(const s of[-1,1])for(const z of[-.030,-D+.030])tornC(B,MX(s*(W/2-.0010),yb+.018,z,0,0,-s*Math.PI/2),.0028,'cruz',M.nik,z*50);
  // pantalla térmica y aisladores entre la base y el cuerpo
  B.add(rbox(W-.004,.0014,D-.006,.0005,.026),CHB,MX(0,yb+Hb+.0096,-D/2));for(const s of[-1,1])for(const z of[-.026,-D+.028])B.add(lathe([[0,0],[.0115,0],[.0123,.0022],[.0123,.0068],[.0115,.0088],[0,.0088]],.0008,36),PORS,MX(s*.0620,yb+Hb,z)).add(lathe([[0,0],[.0115,0],[.0123,.0022],[.0123,.0064],[.0115,.0086],[0,.0086]],.0008,36),PORS,MX(s*.0620,yb+Hb+.0104,z));
- // cuerpo: paredes, techo y suelo de chapa; la de la izquierda y la de detrás, con ventana. Por dentro, el aislante: solo la cara que se ve desde las ventanas y el grueso de cada hueco
+ // cuerpo: paredes, techo y suelo de chapa; la de la izquierda y la de detrás, con ventana. Por dentro, otra chapa, parda del calor: solo la cara que se ve desde las ventanas y el grueso de cada hueco
  const t=.0016,q=.0125,wy=138,win=(u=29,v=55)=>[cuRR(-u,wy-v,u,wy+v,1.2,2).reverse()];B.push(MX(0,HB,0));
- const plana=(x0,y0,x1,y1,h)=>{const s=new THREE.Shape([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>new THREE.Vector2(mm(p[0]),mm(p[1]))));if(h)s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(mm(p[0]),mm(p[1])))));const g=new THREE.ShapeGeometry(s),p=g.attributes.position.array,I=g.index.array,V=[],T=[];for(let i=0;i<p.length;i+=3)V.push([p[i],p[i+1]]);for(let i=0;i<I.length;i+=3)T.push([I[i],I[i+1],I[i+2]]);const P=cuMalla(V,T,.034).flatMap(q=>q.flatMap(i=>[V[i][0],V[i][1],0])),o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));return crease(o,20)},
+ const plana=(x0,y0,x1,y1,h)=>{const s=new THREE.Shape([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>new THREE.Vector2(mm(p[0]),mm(p[1]))));if(h)s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(mm(p[0]),mm(p[1])))));const g=new THREE.ShapeGeometry(s),p=g.attributes.position.array,I=g.index.array,V=[],T=[];for(let i=0;i<p.length;i+=3)V.push([p[i],p[i+1]]);for(let i=0;i<I.length;i+=3)T.push([I[i],I[i+1],I[i+2]]);const P=cuMalla(V,T,.034).flatMap(q=>q.flatMap(i=>[V[i][0],V[i][1],0])),o=new THREE.BufferGeometry(),Q=[];for(let i=0;i<P.length;i+=3)Q.push((P[i]*1000-x0)/(x1-x0),(P[i+1]*1000-y0)/(y1-y0));o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(Q,2));return crease(o,20)},
   // m: marco con el eje z hacia fuera y el origen en la chapa; a: medio ancho
-  pared=(m,a,w_,c)=>{B.add(cuExt(cuRR(-w_,0,w_,h,1.4,2),t,.0005,1,c?win():[],.034),CHB,mul(m,MX(0,0,-t)));B.add(plana(-a,5,a,h-5,c?cuRR(-29,wy-55,29,wy+55,1.2,2).reverse():null),AIS,mul(m,MX(0,0,-q),MX(0,0,0,0,Math.PI)));if(c)for(const [x,y,l,r] of[[-29,wy,110,0],[29,wy,110,Math.PI],[0,wy-55,58,Math.PI/2],[0,wy+55,58,-Math.PI/2]])B.add(new THREE.PlaneGeometry(q-t,mm(l),1,4).rotateY(Math.PI/2),AIS,mul(m,MX(mm(x),mm(y),-(q+t)/2),MX(0,0,0,0,0,r)))};
+  pared=(m,a,w_,c)=>{B.add(cuExt(cuRR(-w_,0,w_,h,1.4,2),t,.0005,1,c?win():[],.034),CHB,mul(m,MX(0,0,-t)));B.add(plana(-a,5,a,h-5,c?cuRR(-29,wy-55,29,wy+55,1.2,2).reverse():null),CHQ,mul(m,MX(0,0,-q),MX(0,0,0,0,Math.PI)));if(c)for(const [x,y,l,r] of[[-29,wy,110,0],[29,wy,110,Math.PI],[0,wy-55,58,Math.PI/2],[0,wy+55,58,-Math.PI/2]])B.add(new THREE.PlaneGeometry(q-t,mm(l),1,4).rotateY(Math.PI/2),CHG,mul(m,MX(mm(x),mm(y),-(q+t)/2),MX(0,0,0,0,0,r)))};
  pared(MX(-W/2,0,-D/2,0,-Math.PI/2),D*500-12,D*500,true);pared(MX(W/2,0,-D/2,0,Math.PI/2),D*500-12,D*500,false);pared(MX(0,0,-D-.0004,0,Math.PI),w-12,w-1.6,true);
- for(const [y,r] of[[H-.0125,Math.PI/2],[.0125,-Math.PI/2]])B.add(plana(-w+12,-D*500+12,w-12,D*500-3,null),AIS,mul(MX(0,y,-D/2),MX(0,0,0,r)));
+ for(const [y,r] of[[H-.0125,Math.PI/2],[.0125,-Math.PI/2]])B.add(plana(-w+12,-D*500+12,w-12,D*500-3,null),CHQ,mul(MX(0,y,-D/2),MX(0,0,0,r)));
  B.add(rbox(W-.0032,t,D-.0010,.0005,.030),CHB,MX(0,H-t/2,-D/2)).add(rbox(W-.0032,t,D-.0010,.0005,.05),CHB,MX(0,t/2,-D/2));
  // las esquinas, soldadas: por las juntas de las chapas no se ve el hueco
  for(const s of[-1,1])B.add(cuTaco(.0022,H-.0004,.0022),CHB,MX(s*(W/2-.00125),H/2,-.00125)).add(cuTaco(.0022,.0022,D-.0004),CHB,MX(s*(W/2-.00125),H-.00125,-D/2)).add(cuTaco(.0022,H-.0004,.0022),CHB,MX(s*(W/2-.00125),H/2,-D+.00085));
@@ -98,14 +100,8 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
  // espalda: tornillos de la ventana, toma de red, fusible y placa
  for(const x of[-37,37])for(const y of[wy-72,wy+72]){tornC(B,mul(MX(mm(x),HB+mm(y),-D-.0004),MX(0,0,0,-Math.PI/2)),.0024,'cruz',M.nik,x+y);tornC(B,MX(-W/2,HB+mm(y),-D/2+mm(x),0,0,Math.PI/2),.0024,'cruz',M.nik,x*2+y)}
  B.push(MX(0,F,-D+.002,0,Math.PI));placaC(B,.0440,.0260,['Estufa','230 V ~','800 W'],'esp'+id,MX(-.0420,.0270,.0004));B.add(lathe([[0,0],[.0076,0],[.0076,.0034],[.0066,.0044],[.0066,.0090],[0,.0096]],.0006,28),M.pla,mul(MX(-.0050,.0260,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-.0050,.0260,.0096,0,0,.4));B.pop();
- // resistencia tubular, en el suelo del horno
- {const p=[],z=[-.040,-.062,-.084,-.106,-.128];z.forEach((v,i)=>{const s=i%2?-1:1;p.push([-s*.046,HB+.0250,v],[0,HB+.0250,v],[s*.046,HB+.0250,v])});B.add(tube([[-.046,HB+.0130,-.030],[-.050,HB+.0220,-.034],...p],.0036,150,8),RES_)}
- // el tubo: base de vidrio, electrodos en planos paralelos y sus hilos, sujeto por dos abrazaderas a la placa
- {const {x,z,y0,y1,r,yk,yg,ye}=HTX;B.push(MX(x,0,z));for(const y of[y0+.020,y1-.018]){B.add(ring(r+.0002,r+.0014,y-.0050,y+.0050,.0003,30),M.nik).add(rbox(.0080,.0090,-z-r+.0012,.0004,.02),M.nik,MX(0,y,(-z+r+.0016)/2))}
-  B.add(cyl(.0062,yk-.0036,yk-.0008,.0003,26),M.nik).add(cyl(.0115,yk-.0052,yk-.0040,.0003,30),POR).add(ring(.0094,.0112,yg-.0008,yg+.0008,.0002,34),M.nik).add(cyl(.0094,yg-.0001,yg+.0001,.00005,30),mat('#b9bcc0',.35,.8,{id:'rej',transparent:true,opacity:.45,depthWrite:false,nocast:true})).add(cyl(.0092,ye-.0005,ye+.0005,.0002,30),M.nik);
-  for(const [a,u,v] of[[.4,y0+.012,yg],[2.5,y0+.012,yg],[4.6,y0+.012,yk-.0040]])B.add(cyl(.0006,u,v,.0001,8),M.nik,MX(.0104*Math.cos(a),0,.0104*Math.sin(a)));B.add(cyl(.0005,ye,y1+.004,.0001,8),M.nik).add(cyl(.0005,y0-.004,yk-.0050,.0001,8),M.nik,MX(.0030,0,0)).add(cyl(.0005,y0-.004,yk-.0050,.0001,8),M.nik,MX(-.0030,0,0));
-  for(const [u,v,k] of[[.004,.002,1.5],[-.005,-.003,1.1],[.001,-.007,.8]])B.add(new THREE.SphereGeometry(.0011*k,12,8).scale(1,.72,1),M.ste,MX(u,y0+.0002+.0008*k,v));B.pop();
-  const hi=(k,a)=>{const p=V3(0,0,-.0020).applyMatrix4(hoX(...HSK[k]));B.add(tube([[p.x,p.y,p.z],[p.x*.94,p.y,p.z-.0110],...a],.0006,28,5),M.nik)};hi('E',[[0,y1+.006,z*.6],[0,y1+.003,z]]);hi('F',[[-.012,.150,z*.7],[-.0030,y0-.003,z]]);hi('K',[[.012,.150,z*.7],[.0030,y0-.003,z]]);hi('A',[[.030,yg,z*.8],[.0110,yg,z]])}
+ // la resistencia, el tubo y la espalda de la placa (common/cua_tfh.js)
+ const T=O.T=new THREE.Group();T.position.set(HTX.x,0,HTX.z);g.add(T);tfhDentro(B);tfhTubo(B,T,O);
  // frente de la base
  B.push(MX(0,F,-.002));B.add(rbox(.0170,.0215,.0020,.0008,.01),CU.neg,MX(-.0695,.0215,.0006)).add(rbox(.0620,.0170,.0014,.0006,.02),CU.neg,MX(.0102,.0258,.0004)).add(ring(.0022,.0034,-.0002,.0006,.0002,22),CU.neg,mul(MX(-.0380,.0350,.0002),AZ)).add(cyl(.0011,-.0004,.0003,.0001,14),M.blk2,mul(MX(-.0380,.0178,.0001),AZ));
  cuRot(B,.1740,.0480,9,(x,a,b)=>{const T=(s,u,v,z,al='center',q=600)=>{x.fillStyle='#1f2226';cuT(x,s,a/2+u,b-(v-2),z,al,q)};T('Estufa',-56,43,4.6,'left',600);T('Temperatura',10.2,37.6,3.4);T('Calienta',-38,25.8,3.4);T('Ajuste',-38,9.6,3.4);T('+',71.5,32.2,7,'center',700);T('−',71.5,15.4,7,'center',700)},id+'b',MX(0,.0260,.0002),.014);
@@ -114,13 +110,8 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
  const tv=e=>mat(e?'#2fb27c':'#1d5f45',.30,0,{id:'tec'+e,frag:e?'totalEmissiveRadiance+=vec3(.05,.42,.24);':undefined});{const o=new THREE.Group();o.position.set(-.0695,F+.0215,-.0010);g.add(o);O.sw=o;O.swB=[0,1].map(e=>{const b=new Body(o);b.add(rbox(.0116,.0164,.0050,.0012,.006),tv(e),MX(0,0,.0010));rotulo(b,.0100,.0150,16,(x,a,h)=>{x.strokeStyle='#eafff4';x.lineWidth=.8;x.beginPath();x.moveTo(a/2,h/2-5.4);x.lineTo(a/2,h/2-1.8);x.stroke();x.beginPath();x.arc(a/2,h/2+3.6,1.9,0,7);x.stroke()},id+'i',MX(0,0,.0036));return b.done()})}
  O.led=[LEDO,LEDR].map(c=>{const b=new Body(g);ledAt(b,MX(-.0380,F+.0350,-.0018),c,.0022);return b.done()});
  O.D=new Disp(800,208,(x,w,h,s)=>{const [on,a,b]=s.split('|');lcdF(x,w,h,+on);if(!+on)return;x.fillStyle='#eef3ff';for(const [t,v,y] of[['Actual',a,88],['Ajuste',b,184]]){cuT(x,t,34,y,78,'left',600);cuT(x,v+' °C',w-34,y,78,'right',600)}});O.P=dispMesh(g,.0600,.0156,dispMat(O.D.t),MX(.0102,F+.0258,-.0006));O.P.userData.noFit=true;
- // vidrio de las dos ventanas y del tubo, cátodo incandescente y resplandor de la descarga
+ // vidrio de las dos ventanas
  const vw=(m,o)=>vidMesh(g,new THREE.PlaneGeometry(.0580,.1100,3,5).applyMatrix4(m),cuVid({a:.03,e:.35,p:3,side:THREE.DoubleSide}),o);vw(MX(-W/2+.0010,HB+mm(wy),-D/2,0,-Math.PI/2),114);vw(MX(0,HB+mm(wy),-D+.0010,0,Math.PI),114);
- const T=O.T=new THREE.Group();T.position.set(HTX.x,0,HTX.z);g.add(T);{const {y0,y1,r}=HTX,v=lathe([[.0020,y0-.001],[.0070,y0+.0002],[r-.0010,y0+.0030],[r,y0+.0070],[r,y1-.0090],[r-.0025,y1-.0035],[.0060,y1-.0006],[.0018,y1+.0002],[.0014,y1+.0050]],.0010,34,{cell:.02});vidMesh(T,v,cuVid({side:THREE.BackSide,a:.02,e:.40,p:2.8,glow:O.uG={value:V3()}}),108);vidMesh(T,v,cuVid({a:.02,e:.45,p:3,glow:O.uG}),112);
-  O.cat=new THREE.Mesh(cyl(.0046,HTX.yk-.0009,HTX.yk+.0006,.0003,24),new THREE.MeshBasicMaterial({color:0x553322,toneMapped:false}));O.cat.userData.noFit=true;O.cat.raycast=()=>{};T.add(O.cat);
-  // descarga: una nube entre el cátodo y la rejilla
-  const m=O.des=new THREE.Mesh(new THREE.CylinderGeometry(.0088,.0088,.0090,28,1,true).translate(0,(HTX.yk+HTX.yg)/2+.0002,0),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending,uniforms:{uC:{value:new THREE.Color()}},vertexShader:'varying vec3 vN,vP;varying float vY;void main(){vY=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);vP=p.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 uC;varying vec3 vN,vP;varying float vY;void main(){float f=abs(dot(normalize(vN),normalize(-vP)));gl_FragColor=vec4(uC*f*f*(.75+.25*vY),1.);}'}));m.renderOrder=109;m.userData.noFit=true;m.raycast=()=>{};m.visible=false;T.add(m)}
- O.res=cuResplandor(T,0,HTX.yk+.004,0,.02);
  O.pon=(on,hot)=>{O.swB[0].g.visible=!on;O.swB[1].g.visible=!!on;O.sw.rotation.x=on?-.16:.16;O.led[0].g.visible=!hot;O.led[1].g.visible=!!hot};O.pon(1,0);return O}
 /* ================= los aparatos, en su sitio ================= */
 const UNI=controlIN(SC),EST=estufaIN(SC),OSC=osciIN(SC),M1=polim('TENSIÓN U_A_','ua');
@@ -135,17 +126,17 @@ const CLV={},CBC={S:{},T:{}},CBS={};CLM.n=[M.red,mat('#c9582a',.44,0,{id:'cna'})
  const co=(B,m,c)=>{bncPlug(B,m);return {p:V3(0,0,BNCL-.001).applyMatrix4(m),d:V3(0,0,1).transformDirection(m),c}};CLV.uE=co(U,unX(...USK.E,.0002),'k');CLV.eE=co(E,hoX(...HSK.E,.0210),'k');
  const a1=adapBN(O,OSC.sk(0)),a2=adapBN(O,OSC.sk(1));CLV.oX=P(O,a1.r,'g',-80);CLV.oN=P(O,a1.k,'k',-90);CLV.oY=P(O,a2.r,'n',-96);
  CLV.V=P(G,M1.jack('V'),'r',-72);CLV.C=P(G,M1.jack('COM'),'k',-104);for(const b of[U,E,O,G])b.done()}
-function cables(k){const l=LAY[k],X={U:enM(l.uni),E:enM(l.est),O:enM(l.osc),G:enM(l.m1)},K=(m,c)=>enMar(X[m],CLV[c]),H=[],B=new Body(SC),C=CBC[k],T=(n,a,z,v,o)=>{C[n]=cuTub(B,cuCab(a,z,v,o,H),CLM[a.c][1])},V=L=>L.map(q=>q.length===2?[q[0],q[1]+l.uni[1]]:[q[0],q[1],q[2]+l.uni[1]]);
- if(k==='S'){ // las distancias al borde, desde el frente del aparato de control
-  T('N',K('U','uN'),K('O','oN'),V([[.078,.092],[.160,.114],[.244,.108],[.286,.030,.076]]));
-  T('X',K('U','uX'),K('O','oX'),V([[.056,.112],[.150,.136],[.262,.126],[.306,.030,.072]]));
-  T('Y',K('U','uY'),K('O','oY'),V([[.098,.066],[.180,.074],[.300,.056],[.402,.052],[.424,.030,.042]]));
-  T('m2',K('U','mK'),K('G','C'),V([[-.112,.078],[-.150,.094],[-.186,.084]]));
-  T('m1',K('U','mA'),K('G','V'),V([[-.046,.092],[-.110,.108],[-.158,.088]]));
-  T('K',K('U','uK'),K('E','eK'),V([[-.118,.108],[-.190,.126],[-.290,.116],[-.340,.030,.078]]));
-  T('F',K('U','uF'),K('E','eF'),V([[-.126,.120],[-.200,.142],[-.310,.134],[-.378,.030,.088]]));
-  T('A',K('U','uA'),K('E','eA'),V([[-.040,.130],[-.130,.162],[-.250,.156],[-.306,.034,.106],[-.316,.110,.072]]));
-  T('E',K('U','uE'),K('E','eE'),V([[.018,.030,.110],[-.010,.156],[-.110,.184],[-.270,.184],[-.396,.156],[-.456,.030,.090],[-.462,.140,.046],[-.414,.250,.042]]),{r:.0028,s:.030});
+function cables(k){const l=LAY[k],X={U:enM(l.uni),E:enM(l.est),O:enM(l.osc),G:enM(l.m1)},K=(m,c)=>enMar(X[m],CLV[c]),H=[],B=new Body(SC),C=CBC[k],T=(n,a,z,v,o)=>{C[n]=cuTub(B,cuCab(a,z,v,o,H),CLM[a.c][1])};
+ if(k==='S'){ // los tres del osciloscopio, por delante de él y luego hacia atrás, a su izquierda; los del tubo y los del polímetro, por el hueco que queda detrás de este
+  T('N',K('U','uN'),K('O','oN'),[[.082,-.250],[.062,-.100],[.049,.070],[.046,.214],[.082,.350],[.168,.398],[.254,.036,.400]]);
+  T('X',K('U','uX'),K('O','oX'),[[.060,-.250],[.040,-.100],[.028,.070],[.027,.226],[.064,.372],[.166,.420],[.274,.036,.417]]);
+  T('Y',K('U','uY'),K('O','oY'),[[.106,-.250],[.084,-.106],[.070,.060],[.065,.202],[.098,.328],[.180,.376],[.330,.380],[.400,.034,.400]]);
+  T('m2',K('U','mK'),K('G','C'),[[-.070,-.250],[-.130,-.196],[-.160,-.110],[-.162,.010],[-.140,.070],[-.106,.080]]);
+  T('m1',K('U','mA'),K('G','V'),[[-.012,-.230],[-.022,-.130],[-.024,-.010],[-.034,.064]]);
+  T('K',K('U','uK'),K('E','eK'),[[-.098,-.282],[-.140,-.216],[-.168,-.136],[-.200,-.078],[-.238,.026,-.070]]);
+  T('F',K('U','uF'),K('E','eF'),[[-.108,-.304],[-.158,-.236],[-.186,-.160],[-.226,-.104],[-.268,.026,-.084]]);
+  T('A',K('U','uA'),K('E','eA'),[[.000,-.270],[-.060,-.226],[-.130,-.160],[-.160,-.100],[-.186,.034,-.084],[-.196,.110,-.096]]);
+  T('E',K('U','uE'),K('E','eE'),[[.058,.030,-.270],[.006,-.214],[-.070,-.190],[-.124,.004,-.178],[-.156,.060,-.156],[-.164,.150,-.126],[-.182,.244,-.088],[-.214,.290,-.074]],{r:.0028,s:.030});
  }else{
  T('N',K('U','uN'),K('O','oN'),[[.178,.240],[.204,.200],[.209,.120],[.206,.030],[.180,-.022],[.138,-.050],[.118,.030,-.098]]);
   T('X',K('U','uX'),K('O','oX'),[[.150,.262],[.196,.250],[.221,.200],[.224,.110],[.220,.010],[.194,-.040],[.158,-.066],[.136,.030,-.104]]);
@@ -156,6 +147,6 @@ function cables(k){const l=LAY[k],X={U:enM(l.uni),E:enM(l.est),O:enM(l.osc),G:en
   T('m1',K('U','mA'),K('G','V'),[[.040,.262],[-.030,.274],[-.100,.264],[-.150,.236]]);T('m2',K('U','mK'),K('G','C'),[[-.030,.240],[-.080,.238],[-.140,.228],[-.190,.220]]);
  }
  // cables de red, por detrás
- const at=(m,a,b,d,v)=>cableRed(B,mul(m,MX(a,b,d,0,Math.PI)),v),zr=k==='S'?-.694:-.692;at(X.U,-.060,UN.Y+.034,-UN.D,k==='S'?[[-.080,-.380],[-.070,-.540],[-.074,zr]]:[[.006,-.070],[-.040,-.170],[-.056,-.300],[-.060,zr]]);at(X.E,-.046,HO.F+.026,-HO.D+.002,k==='S'?[[-.390,-.420],[-.380,-.560],[-.384,zr]]:[[-.205,-.480],[-.212,zr]]);cableRed(B,mul(X.O,OCM,MX(-.100,.030,-OC.D-.0012,0,Math.PI)),k==='S'?[[.246,-.650],[.244,-.694]]:[[.030,-.664],[.026,-.694]]);
+ const at=(m,a,b,d,v)=>cableRed(B,mul(m,MX(a,b,d,0,Math.PI)),v),zr=k==='S'?-.694:-.692;at(X.U,-.060,UN.Y+.034,-UN.D,k==='S'?[[.020,-.610],[.016,zr]]:[[.006,-.070],[-.040,-.170],[-.056,-.300],[-.060,zr]]);at(X.E,-.046,HO.F+.026,-HO.D+.002,k==='S'?[[-.374,-.480],[-.366,-.600],[-.370,zr]]:[[-.205,-.480],[-.212,zr]]);cableRed(B,mul(X.O,OCM,MX(-.100,.030,-OC.D-.0012,0,Math.PI)),k==='S'?[[.350,-.260],[.360,-.440],[.352,-.600],[.354,-.694]]:[[.030,-.664],[.026,-.694]]);
  B.done();sinTocar(B);B.g.visible=false;CBS[k]=B}
 for(const k of['S','T'])cables(k);
