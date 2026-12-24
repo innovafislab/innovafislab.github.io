@@ -142,6 +142,6 @@ const CAB=new Body(SC);{cableRed(CAB,mul(PSM,MX(.0600,.0500,-PSD,0,Math.PI)),[[.
  const CBT=new Body(SC);cableAt(CBT,[[J[0]+.003,J[1],J[2]+.004],[J[0]+.003,J[1],J[2]-.030],[-.290,.0026,-.420],[-.300,.0026,-.560],[-.296,.0030,-.690],[-.296,.0010,-.7300],[-.296,-.030,-.7365],[-.296,-.200,-.7380],[-.296,-.640,-.7380]],M.cab,.0024);CBT.done();for(const q of CBT.casters)q.userData.noFit=true;
  CAB.add(cyl(.0034,-.007,.007,.0010,16),M.pla,MX(J[0]+.003,.0036,J[2],Math.PI/2))}
 CAB.done();
-const CHM=MX(-.060,0,-.105,0,.22),STW=stopwatch(CHM);
+const CHM=MX(-.090,0,-.116,0,.18),STW=stopwatch(CHM);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPG,...KNB.map(k=>k.r));

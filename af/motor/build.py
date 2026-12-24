@@ -11,7 +11,7 @@ def scan(txt):
     for ln in txt.rstrip('\n').split('\n'):
         m = re.match(r'^//@@FILE (\S+)\s*$', ln)
         if m:
-            f = D/m.group(1); f = f if f.exists() else C/m.group(1); out += scan(f.read_text(encoding='utf8'))
+            f = next(q for q in (D/m.group(1), C/m.group(1), C.parent/'common'/m.group(1)) if q.exists()); out += scan(f.read_text(encoding='utf8'))
         else: out.append(ln)
     return out
 F = lambda p: scan(p.read_text(encoding='utf8'))
