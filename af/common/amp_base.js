@@ -65,4 +65,6 @@ const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
 /* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
+// piezas que ceden al pulsarlas y vuelven solas. g: grupo de la tecla, con su recorrido según z; d: cuánto; fija: se queda dentro mientras fija sea verdad
+const PULS=new Map(),pulsa=(g,d=.0012,fija)=>{if(g._z0===undefined)g._z0=g.position.z;clearTimeout(PULS.get(g));g.position.z=g._z0-d;invalidate();PULS.set(g,setTimeout(()=>{g.position.z=g._z0-(fija?d*.55:0);invalidate()},130))};
 const botonG=(O,m,f,o={})=>{const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});f(B);B.done();const q=Object.assign({g,B,d:.0012,r:.0075,z:.0080},o),e=q.e=new THREE.Mesh(new THREE.CircleGeometry(q.r,22),new THREE.MeshBasicMaterial({visible:false}));e.position.z=q.z;e.userData={pick:true,noFit:true,noFis:true};g0.add(e);(O.bot=O.bot||[]).push(q);return q};

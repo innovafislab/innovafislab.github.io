@@ -23,7 +23,7 @@ function zumba(){const w=WV;SON.pon('mot',w>.02?w*w:0,.35+.65*w,.10);SON.pon('ai
 function rueda(dt){const o=solve().fm?1:0;if(WV===o)return false;WV=o?Math.min(1,WV+dt/.9):Math.max(0,WV-dt/1.6);WA+=dt*34*WV;CMP.gira(WA);CMP.vel(WV);zumba();return true}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
-const ponPlaca=()=>{MG.position.x=XI-S.d-BO.HOLD;MG.updateMatrixWorld(true);if(AUGON)augSync()};
+const ponPlaca=()=>{MG.position.x=XI-S.d-BO.HOLD;MG.updateMatrixWorld(true);refPlacas(BNC.W,XI-S.d,XI);if(AUGON)augSync()};
 function setD(d){d=cl(d,DMIN,DMAX);if(d===S.d)return;SON.jinete(MG.getWorldPosition(V3()),d-S.d);S.d=d;ponPlaca();cable('C');mide();sig()}
 function setU(i,v){v=cl(v,0,FTE.V[i].v1);if(v===S.u[i])return;SON.gira(FTE.cen(),(v-S.u[i])/FTE.V[i].v1);S.u[i]=v;FTE.V[i].pon(v);if(AUGON)augSync();mide();sig()}
 function setZero(z){z=cl(z,-330,330);if(z===S.zero)return;SON.gira(PMO(),(z-S.zero)/660);S.zero=z;CMP.Z.pon(z);mide();sig()}

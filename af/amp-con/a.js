@@ -3,7 +3,7 @@
 // Dos placas enfrentadas en el banco: la de la derecha no se mueve de su sitio y la de la izquierda va en un jinete que corre por los carriles. El polímetro de sobremesa mide la capacidad entre ellas
 const XI=.160; // cara interior de la placa fija, en el banco (frente a la marca de 46 cm)
 const BNC=banco({k:'ban'}),MG=new THREE.Group();BNC.g.add(MG);const MB=new Cuerpo(MG);
-const cF=portaplaca(BNC.g,BNC.B,XI+BO.HOLD,-1,'b',150),cM=portaplaca(MG,MB,0,1,'b',30,{a:[-.6,.5]});MB.done();BNC.B.done();
+const cF=portaplaca(BNC.g,BNC.B,XI+BO.HOLD,-1,'b',-62),cM=portaplaca(MG,MB,0,1,'b',62,{a:[-.6,.5]});MB.done();BNC.B.done();
 const MM=bancoMM({k:'mm',cl:{V:['b',-52],COM:['b',-94]}});
 /* ================= las planchas ================= */
 // Siete planchas blancas del mismo lado que las placas. Grosor de cada una (m), medido con el calibre: nominalmente iguales, con su variación real. En su marco, el grosor va en x
@@ -20,4 +20,4 @@ const CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,BO.dz);const
 const RT=mesaT(0,0,0,'CAPACIDAD','C_m, en nanofaradios');
 SOM.grupo(RGG);SOM.grupo(CAL,.0026);
 /* ================= lo que se mueve ================= */
-mueven(MG,...PLA.map(p=>p.g),MM.gp);
+mueven(MG,...PLA.map(p=>p.g),MM.gp,RGG,CMV);
