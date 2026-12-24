@@ -1,0 +1,14 @@
+// Curvas IDF, medida como un alumno: diez duraciones de 5 a 60 min con cada periodo de retorno, esperando a que la lluvia se pare sola; I = 60·P/t y ajuste de ln I frente a ln(t + 10) (P=_met-idf.html node met-idf_med.js)
+require('./base.js')({p:'_met-idf.html',w:1100,h:700},async T=>{const {ev,ok}=T;await ev(()=>{__app.S().vel=0});
+ const R=await ev(()=>{const A=__app,num=t=>+t.replace(',','.'),fit=(X,Y)=>{const n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let a=0,b=0,c=0;X.forEach((x,i)=>{a+=(x-mx)*(Y[i]-my);b+=(x-mx)**2;c+=(Y[i]-my)**2});const m=a/b,k=my-m*mx,r=Y.map((y,i)=>y-m*X[i]-k),s=Math.sqrt(r.reduce((a,b)=>a+b*b,0)/(n-2));return {m,k,R2:a*a/b/c,s,em:s/Math.sqrt(b),ek:s*Math.sqrt(1/n+mx*mx/b),r}},O=[],TT=[5,10,15,20,25,30,35,40,50,60];
+  const lee=()=>{A.lee();const q=A.BOM.L.s.split('|');return {t:q[2].split(':').reduce((a,b)=>a*60+ +b,0)/60,P:num(q[3]),T:+q[0],d:+q[1]}};
+  for(let g=0;g<12;g++){A.reini();A.S().vel=0;const k=g%6,o={k,g,Q:[]};A.setT(k);for(const d of TT){A.setD(d);A.marcha();A.S().vel=0;A.avanza(d*60+5);o.Q.push(Object.assign(lee(),{f:A.S().f}))}const X=o.Q.map(q=>Math.log(q.t+10)),Y=o.Q.map(q=>Math.log(60*q.P/q.t));Object.assign(o,fit(X,Y));o.a=Math.exp(o.k===undefined?0:fit(X,Y).k);const F=fit(X,Y);o.a=Math.exp(F.k);o.ea=o.a*F.ek;o.c=-F.m;o.ec=F.em;o.R2=F.R2;o.s=F.s;o.r=F.r;o.T=k;o.I30=o.a/Math.pow(40,o.c);O.push(o)}return O});
+ const V=[[1466,.902],[1370,.816],[1563,.793],[1831,.778],[2335,.798],[2357,.774]],TR=[1,2,5,15,50,100],f=(x,n)=>x.toFixed(n);let sc=0,sa=0;
+ for(const o of R){const [a,c]=V[o.T],I=a/Math.pow(40,c);sc+=((o.c-c)/o.ec)**2;sa+=(Math.log(o.a/a)/(o.ea/o.a))**2;console.log('T',TR[o.T],'años | P',o.Q.map(q=>f(q.P,1)).join(' '),'| a',f(o.a,0),'±',f(o.ea,0),'('+a+')','c',f(o.c,3),'±',f(o.ec,3),'('+c+')','R²',f(o.R2,5),'| I(30)',f(o.I30,1),'('+f(I,1)+') mm/h | residuos',o.r.map(x=>f(x,3)).join(' '))}
+ ok('todos los episodios se paran solos en su duración',R.every(o=>o.Q.every(q=>q.f===2&&Math.abs(q.t-q.d)<1e-9)));
+ ok('R² > 0,995',R.every(o=>o.R2>.995),R.map(o=>+f(o.R2,4)));
+ ok('c, a menos de 3 errores del de la curva',R.every(o=>Math.abs(o.c-V[o.T][1])<3*o.ec),R.map(o=>+f((o.c-V[o.T][1])/o.ec,2)));
+ ok('a, a menos de 3 errores del de la curva',R.every(o=>Math.abs(Math.log(o.a/V[o.T][0]))<3*o.ea/o.a),R.map(o=>+f(Math.log(o.a/V[o.T][0])/(o.ea/o.a),2)));
+ ok('la dispersión es la que da el ajuste (χ²/n entre 0,3 y 2,5)',sc/12>.3&&sc/12<2.5,[sc/12,sa/12]);
+ ok('la intensidad a 30 min sale a menos del 2,5 % de la de la lámina',R.every(o=>Math.abs(o.I30/(V[o.T][0]/Math.pow(40,V[o.T][1]))-1)<.025),R.map(o=>+f((o.I30/(V[o.T][0]/Math.pow(40,V[o.T][1]))-1)*100,1)));
+ ok('más lluvia cuanto más dura el episodio, y menos intensidad',R.every(o=>o.Q.every((q,i)=>!i||q.P>o.Q[i-1].P&&q.P/q.t<o.Q[i-1].P/o.Q[i-1].t)))});

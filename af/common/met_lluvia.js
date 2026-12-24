@@ -84,7 +84,7 @@ function bombaL(k){const O=apa(k),B=O.B=new Cuerpo(O.g),{W,H,D}=BO,F=O.F=cajaM(0
   x.lineWidth=.42;arc(px,py,14,-125,125);dialR(x,X(px),Y(py),5,14,17,-125,125);TRE.forEach((v,i)=>{const a=(-125+50*i)*DEG;tx(x,String(v),X(px+(i>2?20.8:20)*Math.sin(a)+(i===5?1:0)),Y(py+20*Math.cos(a)-1.4),4.0)});
   arc(vx,vy,14,-135,135);dialR(x,X(vx),Y(vy),12,14,16.8,-135,135,2);for(let v=0;v<=60;v+=10){const a=(-135+4.5*v)*DEG;tx(x,String(v),X(vx+20*Math.sin(a)),Y(vy+20*Math.cos(a)-1.4),4.0)}
   tx(x,'Retorno (años)',X(-104),Y(62.4),4.3,'center',700);tx(x,'Duración (min)',X(-28),Y(62.4),4.3,'center',700);tx(x,'Empezar',X(bx),Y(by-20.4),4.3,'center',700);tx(x,'Parar',X(bx),Y(by-25.4),4.3,'center',700);
-  tx(x,'Simulador de lluvia',X(-120.5),Y(134.0),5.0,'left',700);tx(x,'Pluviómetro',X(BO.plu[0]),Y(BO.plu[1]+13.6),4.3,'center',700);tx(x,'Bomba peristáltica',X(BO.c[0]),Y(133.4),4.4,'center',700)},'llu');
+  tx(x,'Simulador de lluvia',X(-120.5),Y(134.0),5.0,'left',700);tx(x,'Pluviómetro',X(BO.plu[0]-.9),Y(BO.plu[1]+13.4),3.7,'center',700);tx(x,'Bomba peristáltica',X(BO.c[0]),Y(133.4),4.4,'center',700)},'llu');
  B.pop();pieAZ(B,F,W,.10,D);B.done();
  O.T=mandoG(O,F,BO.T[0]/1000,BO.T[1]/1000,{v0:0,v1:5,a0:-125,a1:125,rd:.0225});O.D=mandoG(O,F,BO.t[0]/1000,BO.t[1]/1000,{v1:60,rd:.0225});
  {const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(BO.B)));g0.add(g);const K=O.K=new Cuerpo(g);K.add(lathe([[0,.0002],[.0088,.0002],[.0088,.0062],[.0078,.0074],[0,.0076]],.0010,44),M.gre,AZ);K.done();let t=0;O.pulsa=()=>{t=.18};O.paso=dt=>{const z=t>0?-.0030:0;t=Math.max(0,t-dt);if(g.position.z!==z){g.position.z=z;return true}return t>0};O.led=piloto(O,mul(F,Q([-66,57.4])),PIV,PIVo,.0019)}
