@@ -7,6 +7,6 @@
  const H=[],T2=[],tab=[];for(let i=0;i<8;i++){const h=+(.24+.08*i).toFixed(3),t=[];A.setH(h);hasta(()=>D.y===h);for(let k=0;k<3;k++){A.soltar();hasta(()=>D.e===1);hasta(()=>D.e===2&&D.w===0);t.push(S.t)}H.push(h);T2.push(t.reduce((a,b)=>a+b*b,0)/3);tab.push([h,...t])}
  {const q=recta(H,T2),I=(q.a*m*g*r*r-2*m*r*r)/2,e=q.e*m*g*r*r/2;out.I={tab,a:+q.a.toFixed(3),b:+q.b.toFixed(3),r:+q.r.toFixed(6),I:+I.toFixed(6),err:+e.toFixed(6),real:+HP.I.toFixed(6),dif:((I/HP.I-1)*100).toFixed(2)+' %'}}
  // parte II: ocho medidas sin volver a tirar de la cuerda
- A.setPart(1);hasta(()=>D.e===0&&S.tr>0);const X=[],Y=[],tb=[];for(let i=0;i<8;i++){if(i){A.medir();hasta(()=>S.tr>0)}const a=S.tr;A.colgar();if(!hasta(()=>D.e===5)||!hasta(()=>D.e===0&&S.tp>0)){out.fallo=i;break}A.medir();hasta(()=>S.tr>0);const b=S.tr;X.push(S.tp);Y.push(2/(a+b));tb.push([a,b,S.tp])}
+ A.setPart(1);hasta(()=>D.e===0&&S.tr>0);const X=[],Y=[],tb=[];for(let i=0;i<8;i++){if(i){A.medir();hasta(()=>S.tr>0)}const a=S.tr;A.colgar();if(!hasta(()=>D.e===5)||!hasta(()=>D.vt===1&&S.tp>0)){out.fallo=i;break}A.colgar();hasta(()=>D.e===0);A.medir();hasta(()=>S.tr>0);const b=S.tr;X.push(S.tp);Y.push(2/(a+b));tb.push([a,b,S.tp])}
  {const q=recta(X,Y),I=m*g*rs/(4*Math.PI**2*q.a),e=I*q.e/q.a;out.II={tb,a:+q.a.toFixed(4),b:+q.b.toFixed(3),r:+q.r.toFixed(6),I:+I.toFixed(6),err:+e.toFixed(6),real:+HP.I.toFixed(6),dif:((I/HP.I-1)*100).toFixed(2)+' %'}}
  return out})()

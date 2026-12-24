@@ -134,13 +134,13 @@
  ],
  "ok": [
   [
-   "cuerpo@a50",
-   "cuerpo@a61",
+   "cuerpo@a49",
+   "cuerpo@a60",
    "el pasador del pivote en el casquillo del eje"
   ],
   [
-   "cuerpo@a59",
-   "cuerpo@a(62|64|67|68)$",
+   "cuerpo@a58",
+   "cuerpo@a(61|63|66|68)$",
    "el eje en el contrapeso, en el aro del puntero, en el rodamiento y en el tambor"
   ],
   [
@@ -149,13 +149,13 @@
    "piezas del calibre"
   ],
   [
-   "cuerpo@a120",
-   "palaG@a120",
+   "cuerpo@a116",
+   "palaG@a116",
    "palomilla de la base de la regla en su tornillo"
   ],
   [
-   "cuerpo@a53",
-   "tornM@a54",
+   "cuerpo@a52",
+   "tornM@a53",
    "tornillos en su placa"
   ],
   [
@@ -170,31 +170,31 @@
   ],
   [
    "MESA#4",
-   "cuerpo@a117",
+   "cuerpo@a113",
    "el zócalo, bajo el mueble"
   ],
   [
-   "cuerpo@a50",
-   "varilla@a36",
+   "cuerpo@a49",
+   "varilla@a35",
    "la varilla en el bloque de la cabeza"
   ],
   [
-   "cuerpo@a61",
-   "cuerpo@a67",
+   "cuerpo@a60",
+   "cuerpo@a66",
    "el aro negro contra el rodamiento"
   ],
   [
-   "cuerpo@a67",
+   "cuerpo@a66",
    "cuerpo@a(68|73)$",
    "el tambor y las cintas, pegados al disco"
   ],
   [
-   "cuerpo@a34",
-   "varilla@a46",
+   "cuerpo@a33",
+   "varilla@a45",
    "la segunda varilla, en el fondo de su soporte"
   ],
   [
-   "puertaF",
+   "puerta[FV]",
    "varilla",
    "la varilla en la puerta"
   ],
@@ -215,7 +215,7 @@
   ],
   [
    "MESA",
-   "cuerpo@a113",
+   "cuerpo@a112",
    "la cara de abajo del tablero, sobre el mueble"
   ]
  ],
@@ -233,7 +233,7 @@
    "la pesa, en la mano"
   ],
   [
-   "Alim@a132#4$",
+   "Alim@a128#4$",
    "el conector cuelga de sus dos hilos"
   ]
  ]

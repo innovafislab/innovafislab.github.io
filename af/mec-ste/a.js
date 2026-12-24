@@ -9,14 +9,14 @@ const pol=(r,a,y=0)=>V3(AX+r*Math.cos(a),y,-r*Math.sin(a));
 const ROT=new THREE.Group();SC.add(ROT);ROT.position.set(AX,0,0);const DIS=new THREE.Group();ROT.add(DIS);DIS.position.y=YD;
 const XH=[-4,-3,-2,-1,0,1,2,3,4].map(i=>Math.sign(i)*AH[Math.abs(i)]),RHO=.0030;
 // uPo: altura de la tuerca sobre el disco (m); el hueco oscuro que deja a su alrededor es lo que tapa un círculo a esa altura
-const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),head:'uniform float uPo;'+GLSL_NUM,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
-{vec2 p=vOP.xz*1000.;float r=length(p),px=max(length(fwidth(p))*.71,1e-4),R=${(RD*1000).toFixed(3)},d=atan(p.y,p.x)*57.29578,k=.01745329*max(r,1.),e1=clamp((R-.8-r)/px+.5,0.,1.);
- float f5=clamp((5.*k/px-1.6)/1.4,0.,1.),t=tick(d*k,5.*k,.30,px)*clamp((r-(R-10.6))/px+.5,0.,1.)*f5;
- float az=abs(p.y),ax=abs(p.x),m=box(az,1.05,px)*clamp((ax-(R-9.5))/px+.5,0.,1.);m=max(m,box(ax,1.25,px)*clamp((az-(p.y<0.?R-47.:R-13.))/px+.5,0.,1.));t=max(t,m)*e1;
+const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),after:'radiance*=.80;',head:'uniform float uPo;'+GLSL_NUM+TIN,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
+{vec2 p=vOP.xz*1000.,ax=dFdx(p),ay=dFdy(p);float r=length(p),R=${(RD*1000).toFixed(3)},d=atan(p.y,p.x)*57.29578,k=.01745329*max(r,1.);vec2 er=p/max(r,1.),et=vec2(-er.y,er.x);float pr=max(length(vec2(dot(er,ax),dot(er,ay))),1e-4),pt=max(length(vec2(dot(et,ax),dot(et,ay))),1e-4),wx=max(length(vec2(ax.x,ay.x)),1e-4),wy=max(length(vec2(ax.y,ay.y)),1e-4),e1=bor(R-.8-r,pr);
+ float t=rayT(d*k,5.*k,.34,pt)*bor(r-(R-10.6),pr);t=min(1.,t*(1.5-.5*t));
+ float az=abs(p.y),axx=abs(p.x),m=box(az,1.05,wy)*bor(axx-(R-9.5),wx);m=max(m,box(axx,1.25,wx)*bor(az-(p.y<0.?R-47.:R-13.),wy));t=max(t,m)*e1;
  vec4 u1=texture2D(tN,vOP.xz*2.3),u2=texture2D(tN,vOP.xz*9.1+.3),u3=texture2D(tN,vOP.xz*37.);
  // cercos que deja la tuerca alrededor de los agujeros donde se atornilla
  float h=clamp(floor(p.x/30.+.5),0.,4.),c=length(p-vec2(30.*h,0.)),w=smoothstep(14.8,13.6,c)*smoothstep(7.5,13.2,c)*(.35+.9*u2.g);
- diffuseColor.rgb*=.968+.05*u1.g-.055*w;roughnessFactor=clamp(roughnessFactor*(.88+.26*u1.g)+u2.b*.12+u1.b*.08-.09*w,.08,1.);
+ diffuseColor.rgb*=.985+.022*u1.g-.030*w;roughnessFactor=clamp(roughnessFactor*(.95+.10*u1.g)-.05*w,.08,1.);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016,.017,.020)*(1.+.5*u3.r),t);roughnessFactor=mix(roughnessFactor,.45,t);}`}),DB=new Body(DIS);
 {const n=170,R=RD-.0007;
  DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'dsc'});
@@ -56,13 +56,13 @@ EJE.add(cyl(.0018,.0080,.0096,.0003,16),M.nik,MX(0,YD-TD-.0050,0,Math.PI/2)).add
 const POM=new THREE.Group();ROT.add(POM);POM.position.y=YD;const PMB=new Body(POM);{const ni=MQ.niq=mat('#d8d3c7',.17,.95,Object.assign({cloud:.30,scr:.40,dust:.05,id:'niq',frag:SURCO(60,1)},TORNA(.16)));
  PMB.add(lathe([[.0030,.0001],[.0136,.0001],[.0142,.0008],[.0142,.0026],[.0136,.0032],[.0050,.0034],[.0046,.0038],[.0046,.0128],[.0052,.0133],[.0086,.0134],[.0092,.0140],[.0092,.0172],[.0086,.0178],[.0040,.0180],[.0034,.0174],[.0030,.0150],[0,.0150]],.0003,132,{cell:.006,mod:t=>1-.022*Math.pow(Math.abs(Math.sin(t*33)),.6),r0:.0088}),ni);PMB.add(cyl(.0029,.0080,.0151,.0002,18),M.blk2)}PMB.done();
 /* ================= la puerta fotoeléctrica, su base y sus cables ================= */
-const PTA=new THREE.Group();SC.add(PTA);PTA.position.set(BX(0),YH,0);const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2),BOT=new THREE.Group();PTA.add(BOT);const BOB=new Body(BOT);
-BOB.push(MPF);PFB.push(MPF);puertaF(PFB,LED,{k:'pf',per:true,modo:3,bot:BOB});clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();BOB.pop();BOB.done();
+const PTA=new THREE.Group();SC.add(PTA);PTA.position.set(BX(0),YH,0);const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2),PV=puertaV(PTA,PFB,LED,MPF,{k:'pf',per:true});PV.modo(3);
+PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();
 varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,-.9);PFB.pop();PFB.done();
 // la alimentación sigue a la puerta: los dos hilos cortos, el conector que cuelga por detrás y el cable negro hasta el adaptador
 const ADP=new Body(SC),MAD=MX(-.378,0,-.215,0,.86),AD=adapta(ADP,MAD),ALI=new Alim(130);ADP.g.userData.noFit=true;cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.010,.0032,AD.acd[2]-.032],[AD.acd[0]-.004,.0030,(AD.acd[2]+SCN.tbl.z0)/2-.014],[AD.acd[0]+.004,.0010,SCN.tbl.z0-.0020],[AD.acd[0]+.004,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]+.004,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]+.004,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();
 function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),d=AD.dcd;ALI.pon(M0,[x-.085,.1560,-.0810],V3(-.30,-1,-.12),[[x-.128,.0200,-.106],[x-.156,.0021,-.116],[x*.40+d[0]*.60-.066,.0021,-.140],d,AD.dc])}
 /* ================= la regla, en la mesa ================= */
-const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,200,25,.0010,{col:'#c3c6c8',ro:.30,me:.86}),MRG=mul(MX(-.1260,.0002,.1090,0,.045),MX(0,0,0,-Math.PI/2));RGG.applyMatrix4(MRG);
+const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,200,25,.0010,{H:5.0,col:'#c3c6c8',ro:.30,me:.86}),MRG=mul(MX(-.1260,.0002,.1090,0,.045),MX(0,0,0,-Math.PI/2));RGG.applyMatrix4(MRG);
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[DIS,PTA,...ALI.todo,RGG,POM,EJE])LUZ.movil(o);LUZ.pared();
+for(const o of[DIS,PTA,...ALI.todo,RGG,POM,EJE])LUZ.movil(o);LUZ.pared();mesaLisa();revela();

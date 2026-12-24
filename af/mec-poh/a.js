@@ -15,7 +15,14 @@ const MH={ivo:mat('#d3d0c5',.42,.02,{grain:.000030,gs:.018,cloud:.20,scr:.28,dus
  caj:mat('#c9c2b6',.46,0,{grain:.000045,gs:.016,cloud:.18,scr:.28,dust:.05,id:'phj',frag:`{vec3 n=abs(normalize(vON)),p=vOP*1000.;bool a=vON.y>.7&&p.x<200.&&p.y>-72.,b=vON.x<-.7;if(a||b){float q=(p.z+30.)/9.5,k=floor(q+.5);if(k>-.5&&k<4.5){float d=(q-k)*9.5,xe=198.-abs(d)*abs(d)*.9,h=1.55,w=max(fwidth(p.z),.02),m=smoothstep(h+w,h-w,abs(d))*(a?smoothstep(xe+.4,xe-.4,p.x):1.),e=smoothstep(h-1.0,h-.1,abs(d))*m;normal=normalize(normal+mat3(viewMatrix)*vec3(0.,0.,-sign(d)*.75*e));diffuseColor.rgb*=1.-.42*m;IR.rgb*=1.-.40*m;}}}`}),
  tap:mat('#8d99a3',.36,.55,{cloud:.20,scr:.45,dust:.04,id:'pht'}),mue:null};
 // el aro: pintura negra con la escala grabada; la escala se dibuja en el sombreador para que se lea con cualquier aumento
-MH.aro=mat('#19191b',.56,.03,{grain:.00003,gs:.014,cloud:.22,scr:.26,dust:.05,id:'phr',uniforms:uD,head:GLSL_NUM,frag:`if(vON.z>.7){vec2 p=(vOP.xy)*1000.;float r=length(p),px=max(length(fwidth(p))*.71,1e-4),d=atan(p.x,p.y)*57.29578,k=.01745329*r,u=d/7.2,I=0.;
+// uWf: coseno y seno de un ángulo: en el recuadro que gira con la flecha, las cifras se enderezan lo mismo para que se lean derechas
+const uWf={value:new THREE.Vector2(1,0)},ARO_T=typeof TIN!=='undefined';
+MH.aro=mat('#19191b',.56,.03,{grain:.00003,gs:.014,cloud:.22,scr:.26,dust:.05,id:'phr',uniforms:Object.assign({uWf},uD),head:'uniform vec2 uWf;'+GLSL_NUM+(ARO_T?TIN:''),frag:ARO_T?`if(vON.z>.7){vec2 p=vOP.xy*1000.,ax=dFdx(p),ay=dFdy(p);float r=length(p),d=atan(p.x,p.y)*57.29578,k=.01745329*r,u=d/7.2,I=0.;
+ if(r<129.&&abs(u)<20.6){vec2 er=p/max(r,1.),et=vec2(er.y,-er.x);float pr=max(length(vec2(dot(er,ax),dot(er,ay))),1e-4),pt=max(length(vec2(dot(et,ax),dot(et,ay))),1e-4),m=step(abs(u),20.05);
+  I=m*rayT(d*k,1.44*k,.19,pt)*bor(r-111.7,pr)*bor(115.4-r,pr);I=max(I,m*rayT(d*k,7.2*k,.26,pt)*bor(r-111.7,pr)*bor(118.4-r,pr));I=min(1.,I*(1.5-.5*I));
+  float n=floor(abs(u)+.5),a=sign(u)*n*.1256637,s=sin(a),c=cos(a);mat2 w=isOrthographic?mat2(uWf.x,uWf.y,-uWf.y,uWf.x):mat2(1.,0.,0.,1.);vec2 v=abs(w*vec2(s,c)),q=w*(p-(119.0+v.x*(n>9.5?3.6:1.9)+v.y*2.7)*vec2(s,c));
+  I=max(I,m*cifT(vec2(q.x/5.2,q.y/5.2+.5),n,w*ax/5.2,w*ay/5.2));}
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.82,.80),I);roughnessFactor=mix(roughnessFactor,.50,I);}`:`if(vON.z>.7){vec2 p=(vOP.xy)*1000.;float r=length(p),px=max(length(fwidth(p))*.71,1e-4),d=atan(p.x,p.y)*57.29578,k=.01745329*r,u=d/7.2,I=0.;
  if(r<127.5&&abs(u)<20.6){float m=step(abs(u),20.05),f=clamp((1.44*k/px-1.6)/1.4,0.,1.);I=m*tick(d*k,1.44*k,.17,px)*clamp((r-111.7)/px+.5,0.,1.)*clamp((115.4-r)/px+.5,0.,1.)*f;I=max(I,m*tick(d*k,7.2*k,.20,px)*clamp((r-111.7)/px+.5,0.,1.)*clamp((118.4-r)/px+.5,0.,1.));
  float n=floor(abs(u)+.5),a=sign(u)*n*.1256637,s=sin(a),c=cos(a),rc=119.0+abs(s)*(n>9.5?3.2:1.6)+abs(c)*2.4;vec2 q=p-rc*vec2(s,c);I=max(I,num(vec2(q.x/4.6,q.y/4.6+.5),n)*clamp((4.6/px-2.6)/2.6,0.,1.));}
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.78,.76),I);roughnessFactor=mix(roughnessFactor,.50,I);}`});
