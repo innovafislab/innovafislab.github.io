@@ -19,7 +19,7 @@ const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Ob
  diffuseColor.rgb*=.985+.022*u1.g-.030*w;roughnessFactor=clamp(roughnessFactor*(.95+.10*u1.g)-.05*w,.08,1.);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016,.017,.020)*(1.+.5*u3.r),t);roughnessFactor=mix(roughnessFactor,.45,t);}`}),DB=new Body(DIS);
 {const n=170,R=RD-.0007;
- DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'dsc'});
+ DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'dsc',frag:'if(vON.y<-.7){float r=length(vWP.xz-vec2('+AX.toFixed(4)+',0.));IR=mix(IR,vec4('+MLU.e0+'*vec3(.31,.33,.36)*(1.-.34*exp(-r/.030)),.5),.86);}'});
  DB.add(tapaR(R,n,.015,XH.map(x=>[x,RHO+.0004])).rotateX(Math.PI/2).translate(0,-TD,0),pl).add(lathe([[RD-.0016,-TD],[RD,-TD],[RD,-.00001],[RD-.0016,-.00001]],.0007,n,{cell:.003,fs:2}),pl);
  for(const x of XH)DB.add(lathe([[RHO+.0004,0],[RHO,-.0004],[RHO,-TD+.0004],[RHO+.0004,-TD]],.0001,32),pl,MX(x,0,0))}DB.done();
 // la lengüeta que corta el haz: tira de cartulina blanca pegada con cinta adhesiva en la línea de los agujeros
@@ -40,15 +40,15 @@ EST.push(MX(AX,0,0,0,ASO));{const bz=(y0,y1,r,t)=>EST.add(lathe([[0,y0],[r,y0],[
  EST.add(rbox(.0022,.0300,.0150,.0006,.008),M.pla,MX(.0389,YM,.0010));for(const s of[-1,1])tornM(EST,mul(MX(.0379,YM+s*.0118,.0010),MX(0,0,0,0,0,Math.PI/2)),.0025,'ran',M.nik,.5+s);
  EST.add(cyl(.0062,.0,.0100,.0006,28),MQ.nav,MX(-.0085,YS+HB*.5,.0100,Math.PI/2)).add(cyl(.0030,.0080,.0150,.0004,18,{cell:.001}),M.nik,MX(-.0085,YS+HB*.5,.0100,Math.PI/2))}EST.pop();EST.done();
 // el muelle: una cinta de acero pavonado de 18 mm de ancho; se abre y se cierra con el giro (uFi), con su largo siempre igual
-const MUE=(()=>{const g=new THREE.Group();SC.add(g);g.position.set(AX,YM,0);g.rotation.y=ASO;const B=new Body(g),uFi={value:0},ri=.0074,ro=.0352,W0=6.35*2*Math.PI,H=.0180,e=.00026,N=300,mt=mat('#474c57',.27,.42,{cloud:.35,scr:.45,dust:.05,uv:true,id:'mue',uniforms:{uFi},vhead:'uniform float uFi;',
+const MUE=(()=>{const g=new THREE.Group();SC.add(g);g.position.set(AX,YM,0);g.rotation.y=ASO;const B=new Body(g),uFi={value:0},ri=.0074,ro=.0352,W0=6.35*2*Math.PI,H=.0180,e=.00026,N=300,mt=mat('#5b616b',.32,.55,{cloud:.05,scr:.10,dust:.02,uv:true,id:'mue',uniforms:{uFi},vhead:'uniform float uFi;',
   vert:`{float W=${W0.toFixed(4)}+uFi,s=uv.x,q=${(ro-ri).toFixed(5)}/(${(W0*(ri+ro)/2).toFixed(6)}/W-${ri.toFixed(5)})-1.,a=${(.10).toFixed(3)}-(1.-s)*W,r=${ri.toFixed(5)}+${(ro-ri).toFixed(5)}*pow(max(s,1e-5),q);vec3 n=vec3(cos(a),0.,-sin(a));transformed=n*(r+(uv.y-.5)*${(2*e).toFixed(6)})+vec3(0.,position.y,0.);if(abs(normal.y)<.5)vNormal=normalize(normalMatrix*(uv.y>.5?n:-n));}`,
-  frag:'{vec4 a=texture2D(tN,vec2(vUU.x*7.,vOP.y*30.));diffuseColor.rgb*=.78+.45*a.g;roughnessFactor*=.8+.4*a.r;if(abs(vON.y)>.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.31,.33),.55);roughnessFactor=.34;}}'});
+  frag:'{float a=texture2D(tN,vec2(vUU.x*5.,vOP.y*63.)).a;diffuseColor.rgb*=.96+.08*a;roughnessFactor*=.94+.12*a;if(abs(vON.y)>.5){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.31,.33),.55);roughnessFactor=.34;}}'});
  const P=[],Q=[],I=[],U=[],pt=s=>{const a=.10-(1-s)*W0,r=ri+(ro-ri)*s;return [Math.cos(a),-Math.sin(a),r]};
  for(const sd of[1,0]){const o=P.length/3;for(let i=0;i<=N;i++){const [c,z,r]=pt(i/N),k=r+(sd-.5)*2*e;for(const y of[-H/2,0,H/2]){P.push(c*k,y,z*k);const u=sd?1:-1;Q.push(c*u,0,z*u);U.push(i/N,sd)}}for(let i=0;i<N;i++)for(let j=0;j<2;j++){const a=o+3*i+j,b=a+1,c=a+3,d=c+1;if(sd)I.push(a,b,c,b,d,c);else I.push(a,c,b,b,c,d)}}
  for(const y of[H/2,-H/2]){const o=P.length/3;for(let i=0;i<=N;i++){const [c,z,r]=pt(i/N);for(const sd of[0,1]){const k=r+(sd-.5)*2*e;P.push(c*k,y,z*k);Q.push(0,Math.sign(y),0);U.push(i/N,sd)}}for(let i=0;i<N;i++){const a=o+2*i;if(y>0)I.push(a,a+2,a+1,a+1,a+2,a+3);else I.push(a,a+1,a+2,a+1,a+3,a+2)}}
  B.add(geo(P,Q,I,U),mt);
- // último tramo, ya fuera de la espiral, hasta la pletina
- const [c,z,r]=pt(1),x0=c*r,z0=z*r;B.add(rbox(.0040,H,.0006,.0002,.01,1),mt,MX(x0+.0006,0,z0-.0002));B.done();sinLod(B);return {g,B,uFi}})();
+ // último tramo, ya fuera de la espiral, hasta la pletina. Con su propio material: el de la cinta enrolla en la espiral todo lo que lo lleva
+ const [c,z,r]=pt(1),x0=c*r,z0=z*r;B.add(rbox(.0040,H,.0006,.0002,.01,1),mat('#5b616b',.32,.55,{cloud:.05,scr:.10,dust:.02,id:'mup'}),MX(x0+.0006,0,z0-.0002));B.done();sinLod(B);return {g,B,uFi}})();
 /* ----- lo que gira con el disco: el eje, el casquillo y la espiga ----- */
 const EJE=new Body(ROT);EJE.add(cyl(.0040,YS+.0100,YD-TD-.0085,.0003,30,{cell:.012}),MP.cro).add(lathe([[0,YM-.0095],[.0072,YM-.0095],[.0072,YM+.0095],[0,YM+.0095]],.0006,30),M.nik).add(lathe([[0,YD-TD-.0100],[.0070,YD-TD-.0100],[.0088,YD-TD-.0086],[.0088,YD-TD-.00005],[0,YD-TD-.00005]],.0006,40,{cell:.006}),MP.cro).add(cyl(.0026,YD-TD-.001,YD+.0065,.0004,20),M.nik);
 EJE.add(cyl(.0018,.0080,.0096,.0003,16),M.nik,MX(0,YD-TD-.0050,0,Math.PI/2)).add(rbox(.0024,.0005,.0010,.0001,.01,1),M.blk2,MX(0,YD-TD-.0050,.0096));EJE.done();

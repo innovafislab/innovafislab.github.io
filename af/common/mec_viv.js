@@ -20,3 +20,6 @@ const cronoV=(O,k,auto)=>{const n=()=>({a:0,run:0,v:0,p:-1,h:0});D[k]=n();const 
  toca(i){SNM.abre();SNM.tecla();if(O.t)TEC.toca(O.t[i]);const c=D[k];if(i===2){c.h=c.h?0:1}else if(!c.h){const v=C.v,r=C.run;if(i===0){c.a=1;c.v=v;c.run=r?0:1;c.p=-1}else if(r)c.p=c.p<0?v:-1;else{c.a=1;c.run=0;c.v=0;c.p=-1}}sig()},
  paso(dt){const c=D[k];let m=false;if(c.a&&c.run){c.v+=dt;m=true}if(c.h&&HORA.tic())m=true;return m},
  get txt(){const c=D[k];if(c.h)return HORA.txt;return chrTxt(c.p>=0?c.p:C.v)}};return C};
+/* ----- la luz, la primera vez ----- */
+// Como en fai_cod.js: hasta que la luz está calculada por primera vez, lo que ya se mueve al abrir no la rehace. Si no, en un equipo lento la escena salía a oscuras hasta el final de la cuenta
+{const m=BAKE.mueve,s=BAKE.step;let en=false;BAKE.mueve=()=>{if(BAKE.done||en)m()};BAKE.step=t=>{en=true;try{return s(t)}finally{en=false}}}
