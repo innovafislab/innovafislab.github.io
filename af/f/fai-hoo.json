@@ -37,6 +37,16 @@
    0
   ],
   [
+   "azul vacio, arriba",
+   "__app.soltar();for(let i=0;i<120;i++)__app.paso(.01);for(let i=0;i<900&&!(Math.abs(__app.D.v)<.004&&__app.D.y<0);i++)__app.paso(.001);__app.S().pa=1",
+   0
+  ],
+  [
+   "azul vacio, quieto",
+   "__app.S().pa=0;__app.para();for(let i=0;i<900;i++)__app.paso(.01)",
+   0
+  ],
+  [
    "cambio 1",
    "__app.setK(0);for(let i=0;i<2000&&!(__app.D.tr>.17);i++)__app.paso(.01)",
    0
