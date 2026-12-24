@@ -112,7 +112,7 @@
   "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> m B <tspan font-family=\"KaTeX_Main\">sen</tspan> α"
  },
  "histeresis": {
-  "file": "_emo-histeresis.html",
+  "file": "app-emo-histeresis.html",
   "h4": "Pérdidas por histéresis",
   "name": "emo-histeresis",
   "lab": "electromagnetismo",
