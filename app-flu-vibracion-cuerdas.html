@@ -876,6 +876,11 @@ const MGS=[];function mangT(par,p,r,ri,o={}){const G=new THREE.Group();par.add(G
 const WET={vs:[],n:0,tex:null,w:0,h:0,u:{tBg:{value:null},uBR:{value:new THREE.Vector4(0,0,1,1)},uVP:{value:new THREE.Matrix4()},uOr:{value:0},uVd:{value:V3()},uCm:{value:V3()},uCB:{value:new THREE.Color('#ffffff')},tEn:uEN.tEn,uBn:uEN.uBn,tBk:uEN.tBk,tSk:uEN.tSk,tBc:uEN.tBc,uFb:uEN.uFb,uTb:{value:new THREE.Vector4(TBL.x0,TBL.z0,TBL.x1,TBL.z1)},uDz:uL.uDz}};
 // El vidrio y el agua se calculan en una luz que es el cuadrado del tono de la pantalla: pasar de una a otro es una raíz o un producto
 const tonJ=c=>{c=c.map(v=>v*(SCN.expo||1)*.88);const x=Math.min(...c),o=x<.08?x-6.25*x*x:.04;c=c.map(v=>v-o);const p=Math.max(...c);if(p>.72){const q=1-.0784/(p-.44),k=1-1/(.12*(p-q)+1);c=c.map(v=>v*q/p*(1-k)+q*k)}return c.map(v=>{v=Math.max(v,0);return v*(v*89.376+11.58)/(v*(v*50.427+49.175)+1)})},g5=a=>'vec3('+a.map(v=>v.toFixed(5)).join(',')+')';
+// Hueco del fregadero (SCN.hole; SCN.hon, su profundidad): lo que se ve a través de un recipiente que está dentro son sus paredes y su fondo
+const HUEG=SCN.hon?(()=>{const [a,b,c,d]=SCN.hole,e=.0064,v=(x,y,z)=>'vec3('+[x,y,z].map(q=>q.toFixed(4)).join(',')+')';return `#define HUE
+// distancia a la que un rayo que sale de dentro del hueco da en él; -1, si se va por arriba. n: a qué eje es perpendicular esa cara
+float hue(vec3 p,vec3 d,out vec3 n){const vec3 A=${v(a+e,-SCN.hon,c+e)},B=${v(b-e,0,d-e)};n=vec3(0.);if(p.y>=0.||any(lessThan(p,A-.01))||any(greaterThan(p,B+.01)))return -1.;vec3 r=1./(d+vec3(lessThan(abs(d),vec3(1e-6)))*1e-6),t=max((A-p)*r,(B-p)*r);float m=min(t.x,min(t.y,t.z));if(m==t.y){n.y=1.;return d.y<0.?m:-1.;}if(m==t.x)n.x=1.;else n.z=1.;return m;}
+`})():'';
 const WETG=CORTO?`#define TX0(s,u) textureLod(s,u,0.)
 #define TXL(s,u,l) textureLod(s,u,l)
 uniform samplerCube tSk,tBc;uniform vec3 uBn;uniform sampler2D tBg;uniform mat4 uVP;uniform float uOr;uniform vec3 uVd,uCm,uCB;
@@ -903,7 +908,7 @@ uniform vec4 uAp;
 float apo(vec3 p,vec3 d){if(d.y>-1e-4)return 1e3;float t=(p.y-uAp.z)/-d.y;vec2 q=p.xz+d.xz*t-uAp.xy;return t>0.&&dot(q,q)<uAp.w*uAp.w?t:1e3;}
 #endif
 // si el punto q del plano del tablero cae en él; hasta dónde llega el rayo, si L es lejos
-bool msa(vec2 q){return q.x>uTb.x&&q.x<uTb.z&&q.y>uTb.y&&q.y<uTb.w;}
+${HUEG}bool msa(vec2 q){return q.x>uTb.x&&q.x<uTb.z&&q.y>uTb.y&&q.y<uTb.w;}
 float lej(vec3 p,vec3 d,float L){if(L>.24&&uOr<.5)L=1.6;if(d.y<-1e-4&&p.y>0.){float t=p.y/-d.y;if(t<L&&msa(p.xz+d.xz*t))L=t;}
 #ifdef APO
  L=min(L,apo(p,d));
@@ -945,7 +950,13 @@ vec3 alre(vec3 x,vec3 a1,vec3 a2,float w,vec3 f,int k){vec4 s=vec4(0.);for(int i
 #endif
 // la menor de las distancias que hay en el punto u de la imagen y a su lado
 float cerc(vec2 u,float a){vec2 g=2./vec2(textureSize(tBg,0));return min(a,min(min(textureLod(tBg,u+vec2(g.x,0.),0.).a,textureLod(tBg,u-vec2(g.x,0.),0.).a),min(textureLod(tBg,u+vec2(0.,g.y),0.).a,textureLod(tBg,u-vec2(0.,g.y),0.).a)));}
-vec3 bgAt(vec3 p,vec3 d,float L){bool s=L>0.,lj=L>.24&&HZ,fo=false,me=false,tb=false,ap=false;if(L>.24&&uOr<.5)L=1.6;
+vec3 bgAt(vec3 p,vec3 d,float L){bool s=L>0.,lj=L>.24&&HZ,fo=false,me=false,tb=false,ap=false,fr=false;if(L>.24&&uOr<.5)L=1.6;
+#ifdef HUE
+ vec3 nh;if(s&&uOr<.5){float t=hue(p,d,nh);if(t>0.&&t<L){L=t;me=fr=true;}}
+#define FDO(d,m) (fr?vec3(.20,.20,.195):fdo(d,m))
+#else
+#define FDO(d,m) fdo(d,m)
+#endif
 #ifdef TAB
  if(s){float t=(uTa.x-p.z)/(abs(d.z)<1e-5?1e-5:d.z);vec2 h=p.xy+d.xy*t;if(t>0.&&t<L&&h.x>uTa.y&&h.x<uTa.z&&h.y>uTy.x&&h.y<uTy.y){L=t;tb=true;}}
 #endif
@@ -960,15 +971,19 @@ vec3 bgAt(vec3 p,vec3 d,float L){bool s=L>0.,lj=L>.24&&HZ,fo=false,me=false,tb=f
  if(ba){k=1.;u=clamp(u,.003,.997);}
  if(k>=1.){
 #ifdef TAB
-  if(s&&!tb&&tapT(x))return fdo(d,me);
+  if(s&&!tb&&tapT(x))return FDO(d,me);
 #endif
   vec4 t=textureLod(tBg,u,0.);if(HZ&&!ap){float w=ba?c.w-.02:wR>0.?wR:s&&(me||L>1.)?(uVP*vec4(p,1.)).w:tb?c.w-.03:-1.;if(w>0.){float a=cerc(u,t.a);w=opa(w-.003);if(a<w
 #ifdef CIL
    ||s&&a<.99&&enC(uCm+(x-uCm)*((uDz.x+a/uDz.y)/c.w))
 #endif
-   ){vec3 f=ba?cF:s?fdo(d,me):fdo(dR,p.y<.004&&msa(p.xz));
+   ){vec3 f=ba?cF:s?FDO(d,me):fdo(dR,p.y<.004&&msa(p.xz));
 #ifdef REL
-    if(ba||s){bool m=ba||me;vec3 e1=m||tb?vec3(ba?.028:.055,0.,0.):normalize(vec3(-d.z,1e-5,d.x))*.17,e2=m?e1.zyx:tb?e1.yxz:cross(e1,d);f=alre(x,e1,e2,w,f,ba?1:me?0:tb?2:3);}
+    if(ba||s){bool m=ba||me;vec3 e1=m||tb?vec3(ba?.028:.055,0.,0.):normalize(vec3(-d.z,1e-5,d.x))*.17,e2=m?e1.zyx:tb?e1.yxz:cross(e1,d);
+#ifdef HUE
+     if(fr&&!ba){e1=nh.x>.5?vec3(0.,.055,0.):vec3(.055,0.,0.);e2=nh.z>.5?vec3(0.,.055,0.):vec3(0.,0.,.055);}
+#endif
+     f=alre(x,e1,e2,w,f,ba?1:me?0:tb?2:3);}
 #endif
     return f;}}}
   return dec(t.rgb);}
@@ -1023,7 +1038,7 @@ const edgeMat=(o={})=>glassMat({solid:true,col:o.col||'#a9c4bd'});
 // o.obW: cómo es ese objeto, para no verlo dos veces (true, esfera uOb; 'cil', cilindros verticales uOc[nOb]: x, z, radio y altura de su extremo de arriba; con obL, uOl[nOb] es la altura del de abajo)
 // o.seg: lo que hay dentro son piezas rectas (varillas, un serpentín, un termómetro apoyado), en las coordenadas del recipiente: [x0, y0, z0, x1, y1, z1, radio, radio de dentro, 1 si es opaca], de un extremo al otro del eje. Las verticales, sueltas; las inclinadas, en listas de las que quedan cerca unas de otras: si el rayo no pasa por allí, no se miran. Las opacas llevan un material propio con opacity: .5 (sin transparent): no cambia cómo se ven, pero deja una marca en la imagen y así se sabe en qué puntos están, y donde la pieza real no llega (entre dos espiras) el rayo sigue
 // o.tab: un tablero que hay al lado del recipiente y se aleja de la cámara, {pl: [z, x0, x1, 0], py: [y0, y1]}: a través del agua solo se ve si el rayo da en él, no porque en la imagen quede cerca
-// o.apo: [x, z, y, radio], la cara de arriba de la base sobre la que está (un plato, un zócalo); o.cf: el color de esa base, si no es la mesa
+// o.apo: [x, z, y, radio], la cara de arriba de la base sobre la que está (un plato, un zócalo); o.cf: el color de esa base, si no es la mesa (o.cfv: el cuadrado de su tono en la pantalla)
 // o.pz: lo que devuelve piezas(…): las piezas redondas que atraviesan su pared (un tapón, un tubo). A través del agua se ven donde les toca, no como si estuvieran lejos
 // o.esc: lo que devuelve escala(…).tras: la cinta o las rayas pegadas al recipiente, vistas a través del líquido
 // o.dif: el fondo no hace de espejo: se ve la mesa a través de él
@@ -1079,7 +1094,7 @@ void main(){MS=1.-smoothstep(.00022,.00060,length(fwidth(vL))*.7);vec3 rw=uOr>.5
  if(ag){ed=1.-smoothstep(0.,1.4,abs(f0)/w0);d=refract(d,wn,.7502);}
  else{${o.ob?'{float s=obH(p,d);if(s>0.&&s<t0)discard;}':o.seg?'if(obM(p,d,t0)>0.)discard;':''}ed=1.-smoothstep(0.,1.,f0/w0);p+=d*t0;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
  vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false,fon=false;${ec?'vec4 EB=vec4(0.);float pE=length(fwidth(vL))*700.*(!ag&&abs(n.y)<.99?12.:1.);':''}for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.03){tm=t;n=m;${ec?'if(abs(m.y)<.99)pE*=12.;':''}}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':o.seg?'float so=obM(p1,d,tm);if(so>0.){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;fon=true;}':''}else{vec3 g=refract(d,-n,1.333);${ec?'vec4 z=abs(n.y)<.5?escB(q+d*('+(ec.R-o.B[0]).toFixed(5)+'/max(dot(d,n),.3)),pE):vec4(0.);if(z.a>.5||dot(g,g)>.01)EB=z;if(z.a>.5&&dot(g,g)<.01)g=d;':''}if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else{d=reflect(d,-n);rB=true;}}}}
- vec3 pw=(uMM*vec4(q,1.)).xyz,dw=normalize(mat3(uMM)*d);if(!hit){wR=(uVP*vec4(pw,1.)).w;dR=dw;${CORTO?'if(fon){':'if(false){'}wR-=.02;cF=tm(${o.cf?g5(o.cf.map((v,i)=>v*E0V[i]*.29)):'uBn'});}}vec3 po=pw,dp=dw;float Lp=hit||fon?0.:${(o.L||.30).toFixed(3)};${o.obW||o.seg?`if(hit)${o.seg?'po=ptH(pw)':'Lp=0.'};else{po=ptO(pw,dw,Lp);dp=vec3(0.,1.,0.);Lp=0.;}`:''}vec3 b=bgAt(po,dp,Lp);wR=-1.;cF=vec3(-1.);rB=true;if(Fx>.02&&!hit&&!fon){vec3 z=q+rf*1e-5,m;float t=xit(z,rf,m);z+=rf*t;b=mix(b,${CORTO?'bgR':'bgAt'}((uMM*vec4(z,1.)).xyz,normalize(mat3(uMM)*rf),m.y<-.5?0.:.3)*exp(-uSg*t),Fx);}${ec?'b=mix(b,dec(EB.rgb),EB.a);':''}vec3 A=exp(-uSg*T);vec3 c=b*A+dec(uSc.rgb)*(1.-exp(-T*uSc.w));
+ vec3 pw=(uMM*vec4(q,1.)).xyz,dw=normalize(mat3(uMM)*d);if(!hit){wR=(uVP*vec4(pw,1.)).w;dR=dw;${CORTO?'if(fon){':'if(false){'}wR-=.02;cF=${o.cfv?g5(o.cfv):`tm(${o.cf?g5(o.cf.map((v,i)=>v*E0V[i]*.29)):'uBn'})`};}}vec3 po=pw,dp=dw;float Lp=hit||fon?0.:${(o.L||.30).toFixed(3)};${o.obW||o.seg?`if(hit)${o.seg?'po=ptH(pw)':'Lp=0.'};else{po=ptO(pw,dw,Lp);dp=vec3(0.,1.,0.);Lp=0.;}`:''}vec3 b=bgAt(po,dp,Lp);wR=-1.;cF=vec3(-1.);rB=true;if(Fx>.02&&!hit&&!fon){vec3 z=q+rf*1e-5,m;float t=xit(z,rf,m);z+=rf*t;b=mix(b,${CORTO?'bgR':'bgAt'}((uMM*vec4(z,1.)).xyz,normalize(mat3(uMM)*rf),m.y<-.5?0.:.3)*exp(-uSg*t),Fx);}${ec?'b=mix(b,dec(EB.rgb),EB.a);':''}vec3 A=exp(-uSg*T);vec3 c=b*A+dec(uSc.rgb)*(1.-exp(-T*uSc.w));
  c=c*(1.-F)+tm(R*F);c=mix(c,c*.45,ed*${(o.ed??.8).toFixed(2)});${o.frag||''}
  gl_FragColor=vec4(enc(c),al);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
  m.extensions.fragDepth=true;m.userData.sync=q=>{u.uMM.value.copy(q.matrixWorld);u.uIM.value.copy(q.matrixWorld).invert()};return m}
@@ -1216,8 +1231,8 @@ function escala(o){const f=v=>(+v).toFixed(4),K=`${o.off?'abs(':''}k*${(+(o.n*(o
  // o.agua: el recipiente lleva líquido; tras: lo mismo, para dibujarlo en el material del líquido (liquidMat, o.esc)
  if(o.agua)G.tras={R:o.R,num:!o.w,g:(o.w?'':GLSL_NUM)+`vec4 escB(vec3 q,float px){float f=atan(q.x,q.z);if(abs(f)>${f(an)})return vec4(0.);float s=f*${f(o.R*1000)},y=(q.y-(${f(o.y0)}))*1000.;${cod((q,k)=>`num(${q},${k},vec2(px/H,0.),vec2(0.,px/H))`,true)}return vec4(c,a);}\n`};
  return G}
-// Cilindro de líquido listo para usar: radio R, fondo y0, techo y1; devuelve {m: malla, u: uniformes (uHl: altura de la superficie, m; uRp: rizado)}
-function aguaCil(par,R,y0,y1,o={}){const u=Object.assign({uHl:{value:y0},uRp:{value:new THREE.Vector4()},uMh:{value:o.mh||.0011}},o.u||{}),mt=liquidMat(Object.assign({cyl:true,B:[R,y0,0,y1],col:'#d8e6e9',per:.12,sc:[.53,.625,.665,.20],steps:10,sl:'(abs(uRp.x)+uMh+2e-5)',uniforms:u,ob:o.ob,obW:!!o.ob,head:'uniform float uHl,uMh;uniform vec4 uRp;'+(o.head||''),h:'float hs(vec2 q){float r=length(q-uRp.zw);return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*uMh*exp((length(q)-uB.x)/.0016);}'},o.mat||{}));
+// Cilindro de líquido listo para usar: radio R, fondo y0, techo y1; devuelve {m: malla, u: uniformes (uHl: altura de la superficie, m; uRp: rizado)}. Cerca del borde, el rizado y el menisco se achican: por encima del techo no hay agua que dibujar
+function aguaCil(par,R,y0,y1,o={}){const u=Object.assign({uHl:{value:y0},uRp:{value:new THREE.Vector4()},uMh:{value:o.mh||.0011}},o.u||{}),mt=liquidMat(Object.assign({cyl:true,B:[R,y0,0,y1],col:'#d8e6e9',per:.12,sc:[.53,.625,.665,.20],steps:10,sl:'(abs(uRp.x)+uMh+2e-5)',uniforms:u,ob:o.ob,obW:!!o.ob,head:'uniform float uHl,uMh;uniform vec4 uRp;'+(o.head||''),h:'float hs(vec2 q){float r=length(q-uRp.zw),k=max(uB.w-uHl,0.)*.6;return uHl+clamp(uRp.x,-k,k)*sin(r*230.-uRp.y)*exp(-r*18.)+MS*min(uMh,k)*exp((length(q)-uB.x)/.0016);}'},o.mat||{}));
  const g=new THREE.CylinderGeometry(R,R,y1-y0,o.seg||64,1).translate(0,(y0+y1)/2,0),m=liquidMesh(par,g,mt);m.u=u;return m}
 const conEsc=(o,E)=>{o.mat=Object.assign({esc:E.tras},o.mat||{});return o}; // las rayas del recipiente, vistas a través del líquido
 // Objeto sumergido para aguaCil: una esfera (uOb: centro y radio, m) con un cilindro corto encima, de radio a y alto b (el ojal)
