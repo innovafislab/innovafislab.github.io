@@ -19,7 +19,7 @@ li+li{margin-top:.7em}
 <a href="../../../app-met-earth.html">Volver a Observación con Earth</a>
 <h1>Fuentes del globo meteorológico</h1>
 <p>El laboratorio reproduce un caso de estudio del <strong>29 de octubre de 2024</strong>.
-Las lecturas se calculan sobre un análisis meteorológico fijo. Las imágenes de satélite se muestran por separado para poder contrastarlas con el análisis.</p>
+Lo que se lee al tocar el globo sale siempre de un análisis meteorológico, el de las 12:00 UTC. Las imágenes de satélite son otra capa, para comparar.</p>
 <h2>NOAA / NCEP · Global Forecast System</h2>
 <p>Se utiliza el análisis de las 12 UTC en la malla de 0,25° del
 <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">GFS</a>.
@@ -32,10 +32,8 @@ identifica nivel, variable y tipo de campo. Se han usado los mensajes de anális
 Para expresar la tasa instantánea en mm/h se multiplica el valor en kg/(m² s) por 3600.</li>
 <li><strong>Perfiles.</strong> TMP y HGT en 1000, 850, 700, 500 y 250 hPa. Se excluyen los niveles cuya presión supera la presión del suelo o cuya altura geopotencial es inferior a la del terreno del modelo.</li>
 <li><strong>Altura.</strong> UGRD, VGRD y RH en los mismos cinco niveles. Se interpolan las dos componentes del viento antes de obtener su módulo y procedencia.</li>
-<li><strong>Vista de la Tierra.</strong> El globo representa por separado las coberturas de nubes bajas, medias y altas (LCDC, MCDC, HCDC) del análisis global a 0,25°. Cada capa se guarda con diez grados de opacidad. Así se conservan las zonas despejadas sin mezclar alturas. En la vista ampliada se suavizan los bordes con un filtro B-spline cúbico. La iluminación y las sombras son ilustrativas. La capa «Nubosidad» y las lecturas en porcentaje proceden de la cobertura total TCDC del modelo. Las tres coberturas parciales pueden solaparse y no deben sumarse.</li>
-<li><strong>Descarga por niveles.</strong> Al cambiar de presión se solicitan únicamente las variables que faltan para ese nivel. Un cambio de magnitud a la misma presión reutiliza las lecturas. Si el servidor no admite descargas parciales, el navegador puede leer el archivo completo.</li>
 </ul>
-<p>Para las variables de medida, el recorte regional ocupa de 22° O a 19° E y de 23° N a 55° N. El resto del planeta se submuestrea a 1° conservando uno de cada cuatro nodos en cada dirección. La interpolación es bilineal. Se mezclan las mallas en el grado exterior del recorte para evitar un salto al cambiar de resolución.</p>
+<p>Para las variables de medida, el recorte regional ocupa de 22° O a 19° E y de 23° N a 55° N. El resto del planeta se submuestrea a 1° conservando uno de cada cuatro nodos en cada dirección. La interpolación es bilineal. En el borde del recorte se pasa de una malla a la otra a lo largo de un grado. Para dibujar los mapas, los campos se suavizan con una B-spline cúbica; las lecturas no.</p>
 <p>Las magnitudes se almacenan con pasos de 0,1 °C, 0,1 hPa, 1 m geopotencial, 0,25 m/s por componente, 1 % de humedad o nubosidad, 0,1 mm de agua precipitable y 0,1 mm/h de precipitación. El paso de almacenamiento es distinto de la incertidumbre meteorológica. La codificación por diferencias espaciales es reversible una vez aplicada esa cuantización. Las lecturas proceden de las matrices numéricas y no del color de una fotografía.</p>
 <h2>Meteosat-12 · FCI</h2>
 <p>La secuencia consta de 24 imágenes de
@@ -44,31 +42,30 @@ del 29 de octubre, una por hora desde las 00 hasta las 23 UTC. Proceden del inst
 <a href="https://wmo.int/media/news/europes-most-advanced-weather-satellite-now-fully-operational">entrada en servicio operativo</a>
 se anunció en diciembre de 2024.</p>
 <p>La hora es la etiqueta nominal del archivo. Cada barrido completo del disco dura unos diez minutos y la observación de puntos diferentes no es simultánea. El compuesto diurno aproxima el color natural. En la escena nocturna se combinan canales infrarrojos con un fondo de luces urbanas. Esas luces sirven como referencia geográfica y no indican el estado del alumbrado esa noche.</p>
-<p>El comparador sitúa el GFS y Meteosat en una misma proyección para las 12 UTC. A la izquierda se representa la fracción de nubes en tres capas del modelo. A la derecha se ve la imagen del satélite. La diferencia de resolución, la iluminación, la perspectiva de las nubes altas y su espesor óptico impiden interpretar una diferencia de brillo como un error en el porcentaje de nubes. Las imágenes no proporcionan temperaturas del perfil ni acumulados de lluvia.</p>
+<p>Las imágenes no dan temperaturas ni lluvia: solo sirven para ver las nubes.</p>
 <p>Los datos proceden del <a href="https://view.eumetsat.int/productviewer/productDetails/mtg_fd%3Argb_geocolour?v=default">servicio EUMETView</a>.
 El recorte WMS <code>mtg_fd:rgb_geocolour</code> se pidió en EPSG:4326 de 14° O a 9° E y de 32° N a 47° N, con 1472 × 960 píxeles. La hora se indica en <code>TIME</code>. Puedes consultar la
 <a href="https://view.eumetsat.int/geoserver/ows?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;SRS=EPSG:4326&amp;TRANSPARENT=false&amp;FORMAT=image/png&amp;STYLES=&amp;BBOX=-14,32,9,47&amp;WIDTH=1472&amp;HEIGHT=960&amp;TIME=2024-10-29T12:00:00.000Z&amp;LAYERS=mtg_fd:rgb_geocolour">imagen original de las 12 UTC</a>.
-Cada recorte se ha convertido a WebP y se reproyecta al dibujar el globo. No se generan imágenes entre horas.</p>
+Cada recorte se ha convertido a WebP y se coloca sobre el globo al dibujarlo, con los bordes difuminados y el color ajustado al del resto. No se generan imágenes entre horas.</p>
 <p lang="en">Contains modified EUMETSAT Meteosat data 2024 · GeoColour RGB ·
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
 <a href="https://www-cdn.eumetsat.int/files/2026-02/44253%20-%20Basic%20Documents.pdf">EUMETSAT Data Policy</a>, articles 4–6.</p>
-<h2>Imágenes y costas</h2>
+<h2>Imágenes de la NASA y costas</h2>
+<p>Las imágenes proceden de <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA EOSDIS, Global Imagery Browse Services (GIBS)</a>, y se pueden ver en <a href="https://worldview.earthdata.nasa.gov/?t=2024-10-29">NASA Worldview</a>. Todas se pidieron en EPSG:4326 y se convirtieron a WebP.</p>
 <ul>
-<li>Relieve de octubre de 2004 de
-<a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">Blue Marble Next Generation, NASA Earth Observatory</a>.
-Imagen de Reto Stöckli, NASA / GSFC. Se ha reducido la resolución y se ha convertido a WebP. Al ampliar la Península se carga un recorte de la misma imagen, disponible con <a href="https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography/october/world.topo.200410.3x21600x10800.jpg">21600 × 10800 píxeles</a>, para representar el relieve de la malla regional con mayor detalle. La iluminación del globo representa la posición aproximada del Sol a las 12 UTC del caso.</li>
-<li>Agradecemos a <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA EOSDIS, Global Imagery Browse Services (GIBS)</a> y
-<a href="https://worldview.earthdata.nasa.gov/?v=-14,32,9,47&amp;t=2024-10-29">NASA Worldview</a>
-las imágenes de reflectancia corregida en color natural. Las capas <code>MODIS_Terra_CorrectedReflectance_TrueColor</code> y
-<code>MODIS_Aqua_CorrectedReflectance_TrueColor</code> cubren de 14° O a 9° E y de 32° N a 47° N. Fuera de ese rectángulo se atenúa el relieve de fondo. La capa <code>VIIRS_NOAA20_CorrectedReflectance_TrueColor</code> tiene cobertura mundial con lagunas polares señaladas en gris. Las tres se obtuvieron en EPSG:4326 eligiendo el día 2024-10-29 y se convirtieron a WebP. Son mosaicos de pasadas orbitales a distintas horas locales. Las cifras del panel de lectura corresponden siempre al GFS.</li>
-<li>Costas simplificadas de <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-coastline/">Natural Earth a escala 1:50 millones</a>, de dominio público. El modelo puede representar una línea de costa diferente en función del tamaño de celda.</li>
+<li><strong>La Tierra de día.</strong> Mosaico en color natural del 29 de octubre de 2024, <code>VIIRS_NOAA20_CorrectedReflectance_TrueColor</code>, a 16 puntos por grado (32 cerca de Europa). Está hecho con las pasadas de un satélite que cruza el ecuador hacia las 13:25, hora solar de cada lugar, y por eso no es una imagen de las 12 UTC. En los trópicos, el reflejo del sol en el mar deja franjas grises: ahí se ha usado la imagen del otro satélite, <code>VIIRS_SNPP_CorrectedReflectance_TrueColor</code>, que pasa unos 50 minutos antes o después y tiene las franjas en otro sitio.</li>
+<li><strong>El casquete polar norte.</strong> A finales de octubre no le da el sol y la imagen en color no lo cubre. Sus nubes se han dibujado a partir de la temperatura de brillo de MODIS, <code>MODIS_Terra_Brightness_Temp_Band31_Day</code>, con lo más frío en blanco.</li>
+<li><strong>Las luces de las ciudades.</strong> Black Marble de 2016, <code>VIIRS_Black_Marble</code>. No indican el alumbrado de esa noche.</li>
+<li><strong>El relieve de los mapas de datos.</strong> Blue Marble Next Generation de octubre de 2004, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory</a>, imagen de Reto Stöckli.</li>
+<li><strong>Costas</strong> simplificadas de <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-coastline/">Natural Earth a escala 1:50 millones</a>, de dominio público. El modelo puede situar la costa en otro sitio, según el tamaño de su celda.</li>
 </ul>
+<p>La luz del globo es la del Sol en su posición de ese día y de la hora elegida, y el halo azul se calcula con la dispersión de la luz en una atmósfera de 8 km de altura característica.</p>
 <h2>Contexto y comparación</h2>
 <p>Para conocer la evolución de la dana y los registros de precipitación, consulta el
 <a href="https://repositorio.aemet.es/bitstream/20.500.11765/16360/1/informe_episodio_dana_29_oct_2024_.pdf">informe de AEMET</a>.
 Un único análisis del GFS no reproduce la evolución horaria completa ni los máximos observados por los pluviómetros.</p>
 <p>La ficha también propone consultar <a href="https://earth.nullschool.net/">Earth</a> de Cameron Beccario.
-El globo de este laboratorio se ha programado de forma independiente. La opción de entrada manual conserva la fecha y las lecturas aportadas por cada grupo.</p>
+El globo de este laboratorio se ha programado de forma independiente.</p>
 </article>
 </body>
 </html>
