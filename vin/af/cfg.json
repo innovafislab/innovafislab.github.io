@@ -105,20 +105,20 @@
   ]
  },
  "amp-ind": {
-  "file": "app-amp-induccion.html",
+  "file": "_amp-ind.html",
   "h4": "Inducción electromagnética",
   "name": "amp-induccion",
   "lab": "ampliacion",
   "view": [
-   0,
-   0.45,
-   0.95,
-   0,
-   0.05,
-   0
+   -0.02,
+   0.48,
+   1.3,
+   0.0,
+   0.085,
+   0.0
   ],
-  "js": "window.__frz=true;",
-  "wait": 500,
+  "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
+  "wait": 800,
   "crop": [
    60,
    250,

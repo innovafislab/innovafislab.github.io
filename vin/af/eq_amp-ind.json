@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  20,
+  67.4,
+  86.03,
+  16.44
+ ],
+ "html": "<text class=\"m a\" style=\"font-size:14px\" data-eq=\"1\" x=\"20\" y=\"80\">ε <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">−</tspan>N dΦ<tspan font-family=\"KaTeX_Main\">/</tspan>dt</text>",
+ "blk": "ampliacion"
+}
