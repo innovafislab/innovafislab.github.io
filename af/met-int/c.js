@@ -75,4 +75,6 @@ mcSl(()=>({l:()=>'Termostato',n:'Temperatura del termostato',a:PMI,b:PMA,s:.5,f:
 mcTabs([[0,'Pausa'],[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso del tiempo').classList.add('vel');
 const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
 mcActs([{h:()=>IPO+'<span>Encendido</span>',on:encT,act:()=>!!S.on},{h:()=>'<span>Cambiar el agua</span>',on:cambia,off:()=>D.c>0}]);
+// en la mesa solo se refleja el termómetro digital: el resto está detrás de la cuba o dentro de ella, y sin el vidrio y el agua por medio su reflejo salía como una mancha de bordes raros
+RF.hide.push(...SC.children.filter(o=>o!==GDI&&!o.isLight&&!RF.hide.includes(o)));
 const API={encT,setLim,teclaD,dig,DTK,MANDOS:{TKN,TKL,TKI},LABF:()=>LAB,nuevoLab(){LAB=newLab();S=initState();applyState()},TKN,D,fisica,marca,setP,setVel,cambia,TVI,TMD,AGU,LAY,CAB,GDI,CIR,wSync,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);dig();D.tv=S.Tv;TVI.set(marca(S.Tv));wSync();invalidate()}};

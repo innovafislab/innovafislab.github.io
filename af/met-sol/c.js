@@ -117,5 +117,5 @@ mcSl(()=>({l:()=>'Ángulo <i>α</i>',n:'Ángulo entre la luz y la célula',a:0,b
 mcSl(()=>({l:()=>'Distancia <i>d</i>',n:'Distancia de la bombilla a la célula',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'dis'}));
 const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>'};
 mcActs([{h:()=>IC.on+'<span>Foco</span>',on:foco_,act:()=>!!S.on},{h:()=>'<span>Fotómetro</span>',on:fotom,act:()=>!!S.f,off:()=>!!AN}]);
-polB([['Polímetro',POL]],{h:()=>'<span title="Unidad del fotómetro">Unidad <small>'+S.u+'</small></span>',on(){tecla(S.u==='lx'?'fc':'lx')},off:()=>!S.lx});
+polB([['Polímetro',POL,'<i>V</i>']],{h:()=>'<span title="Unidad del fotómetro">Unidad <small>'+S.u+'</small></span>',on(){tecla(S.u==='lx'?'fc':'lx')},off:()=>!S.lx});
 const API={reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};

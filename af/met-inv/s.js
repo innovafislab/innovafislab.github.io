@@ -10,6 +10,9 @@ function sonar(dt){const a=AN&&!AN.esp?AN:null,t=a?a.t:0;if(!a||a.k!==kA||t<tA){
  if(a){if(a.k==='prep'){if(en(.02)){gom(.11,1.9);SON.golpe('corcho',{v:.10,r:.72,pos:pTa})}if(en(.10))vid(.05,1.25,4200);if(en(1.42))mesa_();
    if(en(1.30)){SON.golpe('metal',{v:.035,r:1.55,pos:pPl});vid(.03,1.5,5200,pPl)}if(en(3.42)){SON.golpe('metal',{v:.075,r:1.35,pos:pPl});vid(.05,1.45,5200,pPl,.006);vid(.02,1.6,5200,pPl,.09)}if(en(2.99))SON.golpe('plastico',{v:.05,r:.95,pos:()=>PRO.g.position});if(en(6.02)){SON.golpe('plastico',{v:.13,r:.92,pos:()=>PRO.g.position});vid(.025,2.1,6000,()=>PRO.g.position)}
    for(let i=0;i<3;i++)if(t>2.30&&t<2.75&&R_()<.35)SON.golpe('dedo',{v:.03+.03*R_(),r:2.4+R_(),fc:7000,pos:pCo})}
+  if(a.k==='gira'){const p=()=>FRS[a.i].T.g.getWorldPosition(V3());if(en(.04))SON.golpe('goma',{v:.05,r:1.5,pos:p});if(en(.46)){SON.golpe('goma',{v:.06,r:1.3,pos:p});vid(.018,1.7,3600,p,.01)}if(en(.88))SON.golpe('goma',{v:.07,r:1.7,pos:p})}
+  if(a.k==='cuch'){if(en(.03)){SON.golpe('metal',{v:.035,r:1.55,pos:pPl});vid(.025,1.5,5200,pPl)}if(en(1.08)){SON.golpe('metal',{v:.070,r:1.35,pos:pPl});vid(.045,1.45,5200,pPl,.006);vid(.02,1.6,5200,pPl,.09)}}
+  if(a.k==='prob'){if(en(.03))SON.golpe('plastico',{v:.05,r:.95,pos:()=>PRO.g.position});if(en(1.20)){SON.golpe('plastico',{v:.12,r:.92,pos:()=>PRO.g.position});vid(.022,2.1,6000,()=>PRO.g.position)}}
   if(a.k==='tapa'){if(en(.03)){gom(.06,1.3);vid(.03,1.7,3600,pTa)}if(en(1.14)){gom(.20,1.55);gom(.09,2.2);vid(.06,1.1,3000)}}
   if(a.k==='salta'){if(en(.09)){SON.golpe('corcho',{v:.42,r:.62,pos:pTa});vid(.06,1.0,3000);SON.golpe('salpica',{v:.10,r:.8,pos:pTa})}if(en(1.42))mesa_()}
   if(a.k==='apaga'||a.k==='junta'){const e=a.k==='apaga'?2.15:1.45;if(en(e)){vid(.055,1.0,3400,pCo);vid(.05,1.06,3400,()=>FA.g.position,.05)}if(en(a.k==='apaga'?1.60:1.35)){SON.golpe('mesa',{v:.16,r:.9,pos:pFc});SON.golpe('metal',{v:.03,r:.8,fc:2400,pos:pFc,t:.01})}}}

@@ -54,7 +54,15 @@ function animaPrep(o,dt){o.t+=dt;const t=o.t;tapon(sst(0,1.45,t)<1?cl(t/1.45,0,1
  if(t>TPR.v0+.16&&!o.r){o.r=true;S.q=1;o.tr=t}if(o.r&&t<TPR.v1+.2)S.q=1;REA=o.r?t-o.tr:0;
  if(t>=TPR.fin){PRO.set(0);VIN.pon(0,0);CHO.visible=false;POL.q.visible=false;PRO.g.position.copy(SIT.pp);PRO.g.quaternion.copy(SIT.pq);CUC.g.position.copy(SIT.cp);CUC.g.quaternion.copy(SIT.cq);CUC.K.visible=false;tapon(1);S.f=1;acaba()}return true}
 let REA=99,FAS=0; // REA: segundos desde que el vinagre llega al bicarbonato
+// coger una pieza y dejarla como estaba, cuando no toca hacer nada con ella: girar un tapón en su boca, levantar la cucharilla o la probeta. El experimento sigue mientras tanto
+const TOQ={gira:.95,cuch:1.15,prob:1.25};function juega(k,i=0){if(AN)return;if(k==='gira'){AN={k,t:0,toca:true,i};sig()}else empieza(k,{toca:true,i})}
+function pasoToca(o){const u=Math.min(1,o.t/TOQ[o.k]),a=Math.sin(Math.PI*u);if(o.k==='gira'){const g=FRS[o.i].T.g;if(!o.q)o.q=g.quaternion.clone();g.quaternion.copy(o.q).multiply(QX.setFromAxisAngle(V3(0,1,0),.62*Math.sin(2*Math.PI*u)*a));g.updateMatrixWorld(true);if(u===1){g.quaternion.copy(o.q);g.updateMatrixWorld(true);AN=null;sig()}return}
+ if(o.k==='cuch'){CUC.g.position.copy(SIT.cp);CUC.g.position.y+=.026*a*a;CUC.g.quaternion.copy(SIT.cq).slerp(SIT.cl,a).multiply(QX.setFromAxisAngle(V3(1,0,0),.30*Math.sin(3*Math.PI*u)*a))}
+ else{PRO.g.position.copy(SIT.pp);PRO.g.position.y+=.030*sst(0,.34,u)*(1-sst(.62,1,u));PRO.g.quaternion.copy(QX.setFromAxisAngle(V3(0,1,0),.9*Math.sin(2*Math.PI*u)*a)).multiply(SIT.pq)}
+ if(u===1)acaba()}
+const libre=()=>{if(AN&&AN.toca){AN.t=9;pasoToca(AN)}return !AN};
 function anima(dt){if(!AN)return false;const o=AN;if(!lista(o,dt))return true;if(o.k==='prep')return animaPrep(o,dt);o.t+=dt;const t=o.t;
+ if(o.toca){pasoToca(o);return true}
  if(o.k==='tapa'){tapon(1-cl(t/1.25,0,1));if(t>=1.25){if(S.q>.12)Object.assign(o,{k:'salta',t:0});else{S.f=2;REA=99;acaba()}}}
  // la reacción sigue: el gas empuja el tapón y lo hace saltar
  else if(o.k==='salta'){if(t<.45){const y=t<.10?0:.055*Math.sin(Math.PI*.5*(t-.10)/.35);FC.T.g.position.y=YTP+y;FC.T.g.updateMatrixWorld(true);TFU=y>0?1:0}else tapon(.34*Math.sqrt(.055/.176)+(1-.34*Math.sqrt(.055/.176))*cl((t-.45)/1.0,0,1));if(t>=1.45){tapon(1);acaba()}}
@@ -63,23 +71,23 @@ function anima(dt){if(!AN)return false;const o=AN;if(!lista(o,dt))return true;if
  return true}
 /* ================= lo que hace el alumno ================= */
 const sig=()=>{mcSync();invalidate()};
-function preparar(){if(AN||S.f!==0)return;S.fr=.145+.075*rnd();empieza('prep')}
-function tapar(){if(AN||S.f!==1)return;empieza('tapa')}
-function encender(){if(AN||S.f!==2)return;S.on=1;S.f=3;S.t=0;S.run=true;S.av=0;SWI.pon(true);sig()}
-function apagar(){if(AN||S.f!==3)return;S.on=0;S.f=4;S.t=0;S.run=true;S.av=0;SWI.pon(false);empieza('apaga')}
-function otra(){if(AN)return;const {vel}=S;S=Object.assign(nuevo(),{vel:vel||1});SWI.pon(false);POS.pon(0);ESP.pon(0,0,0);const u=UA;estado();if(u>0){aparta(u);empieza('junta')}else sig()}
+function preparar(){if(!libre()||S.f!==0)return;S.fr=.145+.075*rnd();empieza('prep')}
+function tapar(){if(!libre()||S.f!==1)return;empieza('tapa')}
+function encender(){if(!libre()||S.f!==2)return;S.on=1;S.f=3;S.t=0;S.run=true;S.av=0;SWI.pon(true);sig()}
+function apagar(){if(!libre()||S.f!==3)return;S.on=0;S.f=4;S.t=0;S.run=true;S.av=0;SWI.pon(false);empieza('apaga')}
+function otra(){if(!libre())return;const {vel}=S;S=Object.assign(nuevo(),{vel:vel||1});SWI.pon(false);POS.pon(0);ESP.pon(0,0,0);const u=UA;estado();if(u>0){aparta(u);empieza('junta')}else sig()}
 // el interruptor del foco funciona siempre; en su momento, además, arranca el cronómetro
-function conmuta(){if(AN)return;if(S.f===2&&!S.on)return encender();if(S.f===3)return apagar();S.on=S.on?0:1;SWI.pon(!!S.on);sig()}
+function conmuta(){if(!libre())return;if(S.f===2&&!S.on)return encender();if(S.f===3)return apagar();S.on=S.on?0:1;SWI.pon(!!S.on);sig()}
 const ACC=()=>S.f===3&&S.de?otra:[preparar,tapar,encender,apagar,otra][S.f];
 function setVel(v){S.av=0;if(v===S.vel){sig();return}S.vel=v;sig()}
 // avanza deprisa hasta el siguiente múltiplo de 30 s del cronómetro y se detiene ahí
-function mas30(){if(AN||S.f===0||S.f===2)return;if(S.av>0)S.av+=30;else S.av=S.run?(Math.floor(S.t/30+1e-6)+1)*30-S.t:30;sig()}
+function mas30(){if(!libre()||S.f===0||S.f===2)return;if(S.av>0)S.av+=30;else S.av=S.run?(Math.floor(S.t/30+1e-6)+1)*30-S.t:30;sig()}
 /* ================= el tiempo ================= */
 const HF=.25;let ac=0,TD=[99,99],KL=0;
-function paso(dt){dt=Math.min(dt,.1);let mv=anima(dt),viv=false;const s=S;
+function paso(dt){dt=Math.min(dt,.1);let mv=anima(dt),viv=false;const s=S,an=AN&&!AN.toca;
  const avan=k=>{ac+=k;let n=0;while(ac>=HF&&n<80){fisica(HF);ac-=HF;n++}if(n>=80)ac=0;if(s.run)s.t+=k};
- if(!AN&&s.av>0){const k=Math.min(s.av,Math.max(s.av*dt*5,dt*22));avan(k);s.av-=k;viv=true;if(s.av<1e-6){s.av=0;if(s.run){s.t=Math.round(s.t);s.vel=0}mcSync()}}
- else{const v=AN?(AN.esp?0:s.f===4||s.f===1?Math.min(1,s.vel||1):0):s.vel;if(v&&(s.f===1||s.f>2||AN||s.on||s.T[0]-LAB.T0>.03)){avan(dt*v);viv=true}else if(s.run&&s.vel){s.t+=dt*s.vel;viv=true}}
+ if(!an&&s.av>0){const k=Math.min(s.av,Math.max(s.av*dt*5,dt*22));avan(k);s.av-=k;viv=true;if(s.av<1e-6){s.av=0;if(s.run){s.t=Math.round(s.t);s.vel=0}mcSync()}}
+ else{const v=an?(AN.esp?0:s.f===4||s.f===1?Math.min(1,s.vel||1):0):s.vel;if(v&&(s.f===1||s.f>2||an||s.on||s.T[0]-LAB.T0>.03)){avan(dt*v);viv=true}else if(s.run&&s.vel){s.t+=dt*s.vel;viv=true}}
  // la bombilla se enciende y se apaga en unas décimas de segundo
  {const m=s.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true}
  // reacción: la espuma sube, burbujea y se deshace
@@ -97,7 +105,7 @@ function applyState(){estado();KL=S.on?1:0;LUZF.luz(KL)}
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.T0>20&&x.T0<25&&x.C>400&&x.C<460&&x.G>.5&&x.G<.95&&x.P>9&&x.P<19&&Math.abs(x.d-1)<.02))return;LAB={T0:+x.T0,C:+x.C,G:+x.G,P:+x.P,d:+x.d};const F=Math.round(f('f',0,4,3)),v=(a,i)=>{const q=a&&+a[i];return isFinite(q)&&q>15&&q<60?q:LAB.T0};S=Object.assign(nuevo(),{f:F,on:F===3||s.on?1:0,vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),T:[v(s.T,0),v(s.T,1)],h:[v(s.h,0),v(s.h,1)],q:F===1?f('q',0,1,0):0,fr:f('fr',.05,.25,.18),gv:f('gv',.95,1.05,1),av:0,de:!!s.de&&F===3})}
 const cen=(g,y)=>g.position.clone().add(V3(0,y,0)),veT=i=>()=>{const t=FRS[i].T.ter;return [V3(0,t.y(30),0).applyMatrix4(t.g.matrixWorld),.24,.02,.14]};
-const KEYS={fra:{dbl:()=>[cen(FA.g,.12),.62,-.02,.26]},frc:{dbl:()=>[cen(FC.g,.12),.62,.05,.26]},tta:{dbl:veT(0)},ttc:{tap(){if(S.f===1)tapar();else preparar()},dbl:veT(1)},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.72,.35,.28]},swi:{tap(){conmuta()},dbl:()=>[cen(SWI.g,.01),.30,SWI.g.rotation.y,.80]},cuc:{tap(){preparar()},dbl:()=>[cen(PET.g,.01),.32,.1,.62]},pro:{tap(){preparar()},dbl:()=>[cen(PRO.g,.07),.34,.1,.20]},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;S.av=0;sig()},dbl:()=>[cen(GR,.015),.28,GR.rotation.y,.95],des:1}};
+const KEYS={fra:{dbl:()=>[cen(FA.g,.12),.62,-.02,.26]},frc:{dbl:()=>[cen(FC.g,.12),.62,.05,.26]},tta:{tap(){juega('gira',0)},dbl:veT(0)},ttc:{tap(){if(S.f===1)tapar();else if(S.f)juega('gira',1);else preparar()},dbl:veT(1)},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.72,.35,.28]},swi:{tap(){conmuta()},dbl:()=>[cen(SWI.g,.01),.30,SWI.g.rotation.y,.80]},cuc:{tap(){S.f?juega('cuch'):preparar()},dbl:()=>[cen(PET.g,.01),.32,.1,.62]},pro:{tap(){S.f?juega('prob'):preparar()},dbl:()=>[cen(PRO.g,.07),.34,.1,.20]},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;S.av=0;sig()},dbl:()=>[cen(GR,.015),.28,GR.rotation.y,.95],des:1}};
 tag(FA.f.B,'fra');tag(FC.f.B,'frc');for(const [f,k] of[[FA,'tta'],[FC,'ttc']]){tag(f.T.B,k);tag(f.T.ter.B,k)}for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');for(const b of[PET.B,CUC.B,CUC.Q])tag(b,'cuc');tag(PRO.B,'pro');tag(CRO.B,'cro');tag(CRO.L,'cro');cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run;S.av=0},cero(){S.t=0;S.av=0}},KEYS.cro.dbl);for(const b of CRO.bt)b.B.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 // el vidrio no es una pieza opaca: para tocar un frasco hay un cilindro que no se ve
 for(const [f,k] of[[FA,'fra'],[FC,'frc']]){const z=new THREE.Mesh(new THREE.CylinderGeometry(FRA.R,FRA.R,.160,20,1).translate(0,.080,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k,pick:true,noFit:true,noFis:true};f.g.add(z)}
@@ -142,6 +150,6 @@ function augSync(on){sig()}
 /* ================= panel ================= */
 const IC={ga:'<svg width="14" height="13" viewBox="0 0 14 13" aria-hidden="true"><circle cx="4" cy="8.800" r="2.600" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="9.600" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="4.800" cy="2.200" r="1.100" fill="currentColor"/><circle cx="10.800" cy="10.800" r="1.100" fill="currentColor"/></svg>',ta:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M3 1.300 H10 L8.900 6.500 H4.100 Z" fill="currentColor"/><path d="M4.300 8 V12 M8.700 8 V12" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>',nu:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M10.900 6.500 A4.400 4.400 0 1 1 9.300 3.100 M9.600 .900 V3.500 H7" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'},RO=[['ga','Preparar el CO₂'],['ta','Tapar'],['on','Encender el foco'],['on','Apagar y separar'],['nu','Nuevo experimento']];
 mcTabs([[0,'Pausa'],[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso del tiempo').classList.add('vel');
-mcActs([{go:true,h:()=>{const [i,t]=RO[S.f===3&&S.de?4:S.f];return IC[i]+'<span>'+t+'</span>'},on:()=>ACC()(),off:()=>!!AN},{h:()=>'<span title="Avanza hasta la siguiente lectura">+30 s</span>',on:mas30,off:()=>!!AN||S.f===0||S.f===2}]);
+mcActs([{go:true,h:()=>{const [i,t]=RO[S.f===3&&S.de?4:S.f];return IC[i]+'<span>'+t+'</span>'},on:()=>ACC()(),off:()=>!!AN&&!AN.toca},{h:()=>'<span title="Avanza hasta la siguiente lectura">+30 s</span>',on:mas30,off:()=>!!AN&&!AN.toca||S.f===0||S.f===2}]);
 S=initState();
 const API={CRO,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,preparar,tapar,encender,apagar,otra,mas30,setVel,AN:()=>AN,KL:()=>KL,FA,FC,FCO,SWI,LUZF,RES,PET,CUC,PRO,ESP,POS,VIN,CHO,HL_,HR,GR,aparta,tapon,tumba,cable,paso,estado,par_,UA:()=>UA,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};
