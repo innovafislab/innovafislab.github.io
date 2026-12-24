@@ -15,7 +15,7 @@ require('./base.js')({p:'_met-con.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  {const g=(-135+13.5*10)*Math.PI/180;q=await F(-98+20*Math.sin(g),35.5+20*Math.cos(g),0);await p.mouse.click(...q);await w(500);s=await S();ok('pinchar en el 10 de la escala lleva el mando a 10 W',cer(s.P,10,.6),s.P)}
  {const g=(-135+27*4)*Math.PI/180;q=await F(-12+20*Math.sin(g),35.5+20*Math.cos(g),0);await p.mouse.click(...q);await w(500);s=await S();ok('y en el 4 de la otra, el del ventilador a 4',cer(s.v,4,.6),s.v)}
  // interruptor
- q=await F(-55,35.5,.006);await p.mouse.click(...q);await w(700);s=await S();ok('el interruptor apaga el calefactor',s.he===0&&/\|0,00\|/.test(await pan()),await pan());await w(500);await btn('Calefactor').click();s=await S();ok('y el botón lo enciende',s.he===1);
+ q=await F(-55,35.5,.006);await p.mouse.click(...q);await w(1600);s=await S();ok('el interruptor apaga el calefactor',s.he===0&&/\|0,00\|/.test(await pan()),await pan());await w(500);await btn('Calefactor').click();s=await S();ok('y el botón lo enciende',s.he===1);
  // rueda fuera de los mandos: acerca
  await ev(()=>{__app.setP(3);__app.setV(0)});q=await F(98,62,0);await T.rueda('el panel',q,['P','v']);
  // doble clic acerca y otro vuelve

@@ -7,7 +7,7 @@ const GS={
  pum:mat('#3b4e6a',.48,0,{grain:.000070,gs:.011,cloud:.22,scr:.30,wear:.35,wcol:'#8397b0',dust:.08,id:'bmb'}), // bomba
  dis:mat('#a19d6c',.30,0,{cloud:.25,scr:.35,id:'bmd'}),
  ros:mat('#a02f2a',.40,0,{grain:.000016,gs:.012,cloud:.18,scr:.2,id:'trs'}), // tapa roscada del matraz
- cil:mat('#cf4229',.40,0,{grain:.000010,gs:.010,cloud:.18,scr:.35,id:'cil'}), // cilindro
+ cil:mat('#b02a1c',.44,0,{grain:.000012,gs:.008,cloud:.24,scr:.55,dust:.06,id:'cil'}), // cilindro, del rojo de las fotos
  bul:mat('#ddd6cc',.26,0,{grain:.000010,gs:.02,cloud:.20,scr:.12,dust:.04,id:'blb',frag:'{float c=abs(dot(normalize(vViewPosition),normalize(vNormal)));diffuseColor.rgb*=mix(.86,1.03,c);}'}), // tubo secador, de plástico lechoso
  clr:mat('#a03a34',.42,0,{grain:.00001,gs:.02,cloud:.15,id:'clr'}),cla:mat('#2c5f92',.42,0,{grain:.00001,gs:.02,cloud:.15,id:'cla'}),
  vel:mat('#1d1f23',.40,0,{grain:.000030,gs:.016,cloud:.25,scr:.25,id:'vlv'}), // llave de plástico negro
@@ -142,8 +142,7 @@ const BRO=new Body(BAH);{const R=BAE.R,H=BRO;H.add(lathe([[0,-.0325],[R*.90,-.03
  float r1=73.0,m5=1.-step(.5,mod(floor(v+.5),5.)),m10=1.-step(.5,mod(floor(v+.5),10.)),L=mix(mix(5.8,8.8,m5),12.2,m10);t=rayT(x,mu,mix(mix(.27,.38,m5),.62,m10),px)*bor(r-r1+L,px)*bor(r1-r,px);t=tinta(t)*on;t=max(t,tinta(min(1.,.52/px)*box(abs(r-r1),max(.26,px*.5),px))*step(-.05,v)*step(v,100.05));
  float k=floor(v/10.+.5),aa=(k*10./100.*300.-150.)/57.29578,h=11.6;vec2 c=vec2(sin(aa),cos(aa))*85.4;float n=step(-.5,k)*step(k,10.5)*num4(vec2((p.x-c.x)/h,(p.y-c.y)/h+.5),900.+10.*k);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.019,.022),max(t,n));}`}),AZ);
- rotulo(H,.0800,.0600,16,(x,w,h)=>{x.fillStyle='#17191c';TXT(x,'hPa',w/2,44.5,12.5,'center',700);x.fillStyle='#454b51';TXT(x,'BARÓMETRO',w/2,11,6.4,'center',700);TXT(x,'ANEROIDE',w/2,19.2,5.4,'center',600)},'ba',MX(0,-.0600,.00006)); // las unidades, donde no llega el contrapeso de la aguja
- H.done()}
+ rotulo(H,.0800,.0600,16,(x,w,h)=>{x.fillStyle='#17191c';TXT(x,'hPa',w/2,44.5,12.5,'center',700);x.fillStyle='#454b51';TXT(x,'BARÓMETRO',w/2,11,6.4,'center',700);TXT(x,'ANEROIDE',w/2,19.2,5.4,'center',600)},'ba',MX(0,-.0600,.00006));/* las unidades, donde no llega el contrapeso de la aguja */H.done()}
 // aguja, negra y con contrapeso, y cristal
 const AGU=new THREE.Group();BAH.add(AGU);AGU.position.z=.0018;const AGB=new Body(AGU);AGB.add(sheet([[-1.9,-24],[1.9,-24],[1.25,28],[.34,72.0],[-.34,72.0],[-1.25,28]],.0006,.0001),M.pla).add(cyl(.0062,-.0001,.0007,.0002,30),M.pla,ladoZ(0,-.0215,0)).add(cyl(.0048,-.0006,.0026,.0007,30),GS.lat,AZ);AGB.done();
 wetMesh(BAH,new THREE.CircleGeometry(BAE.R*.985,84).translate(0,0,.0050),glassMat({a:.004,e:.08,p:3,k:.40}),4);
@@ -178,4 +177,4 @@ for(const k of['S','T']){const L=LAY[k],W=VIA[k],B=new Body(SC),O=CAB[k]={B,g:[]
  cableAt(B,[[J[0],J[1]+.0040,J[2]],...W[4].slice(1)],M.cab,.0026);
  cableAt(B,[PT(p,.0730,.0190,-.0120),PT(p,.0860,.0170,-.0120),PT(p,.1050,.0040,-.0150),...W[5]],M.cab,.0026);B.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(CIL,KV,KBO);
+movil(CIL,KV,KBO,CAL);

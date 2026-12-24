@@ -9,7 +9,7 @@ const nuevo=()=>({f:0,vel:1,run:false,t:0,on:0,T:[LAB.T0,LAB.T0],h:[LAB.T0,LAB.T
 const initState=()=>{const s=Object.assign(nuevo(),{f:3,on:1,run:true,de:true});S=s;for(let k=0;k<1440;k++)fisica(.25);s.t=360;return s};
 /* ================= física ================= */
 // Cada frasco absorbe una parte de la radiación del foco y pierde calor hacia la sala en proporción a lo que la supera: por convección, por conducción y por la radiación infrarroja que emite. Con CO₂ la pérdida es algo menor, y ese frasco lleva además unos 10 mL de líquido que también se calientan. El termómetro va con retraso, y mientras luce el foco su bulbo recibe luz directa y marca algo más que el gas
-const CLQ=18,TAUT=50,DLZ=1.25,TAUQ=9,D={k:[0,0],p:[0,0]};let S=null;
+const CLQ=18,TAUT=50,DLZ=1.25,TAUQ=9,D={k:[0,0],p:[0,0],an:''};let S=null; // D.an: la animación en marcha; al deshacer los dos toques de un doble clic, dice si hay que quitarla
 const par_=i=>{const L=LAB,c=i&&S.f>=2?S.fr:0;return {C:L.C*(i?L.d:1)+(i&&S.f>=1?CLQ:0),G:L.G*S.gv*(1-.55*c),P:luce()?L.P*(1+.15*c):0}},luce=()=>S.on&&S.f!==4; // apartado, el foco alumbra a otro lado
 function fisica(h){const s=S,L=LAB;for(const i of[0,1]){const e=par_(i),x=s.T[i]-L.T0;s.T[i]+=(e.P-e.G*x)*h/e.C;D.p[i]=e.G*x;const fu=i&&(s.f===1||TFU>.5);s.h[i]+=((fu?L.T0:s.T[i]+(luce()?DLZ:0))-s.h[i])*(1-Math.exp(-h/TAUT))}
  if(s.q>0&&s.f<2){s.q*=Math.exp(-h/TAUQ);if(s.q<.002)s.q=0}else if(s.f===1&&s.q===0)s.fr*=Math.exp(-h/2600)} // abierto, el CO₂ se va escapando
@@ -36,7 +36,7 @@ function tapon(u){TFU=u;const g=FC.T.g,s=sst(0,.34,u),w=sst(.26,.94,u),up=.176;g
 /* ================= animaciones ================= */
 // Lo que se mueve en ellas solo cuenta como móvil mientras lo hace: quieto, su sombra se calcula con todo el detalle, como la de lo demás
 let AN=null;const sueltas=on=>{for(const b of MOV){b.mov=on;if(!on)b.w=null}if(HQ&&on)BAKE.re=BAKE.want=true;else if(HQ)BAKE.request();invalidate()},lista=(o,dt)=>{if(!o.esp)return true;o.w=(o.w||0)+dt;if((BAKE.busy||BAKE.want)&&o.w<1.5)return false;o.esp=false;return true};
-const empieza=(k,o={})=>{AN=Object.assign({k,t:0,esp:true},o);sueltas(true);sig()},acaba=()=>{AN=null;sueltas(false);sig()};
+const empieza=(k,o={})=>{AN=Object.assign({k,t:0,esp:true},o);D.an=AN.toca?'':k;sueltas(true);sig()},acaba=()=>{AN=null;D.an='';sueltas(false);sig()};
 const bocaF=y=>V3(FC.g.position.x,FRA.H+y,FC.g.position.z),TPR={v0:4.05,v1:5.00,fin:6.15},QX=new THREE.Quaternion(),QY=new THREE.Quaternion();
 // cucharilla y probeta: su sitio en la mesa
 const SIT={};function sitios(){const L=LAY[LK],ug=L.u;PET.g.position.set(L.p[0],0,L.p[1]);SIT.cp=V3(L.p[0]-.004,.0152,L.p[1]+.002);SIT.cq=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-ug,-.121,'YXZ'));SIT.cl=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-ug,0)); // el cuenco, en el polvo; el mango, apoyado en el borde de la placa. cl: en la mano, nivelada
@@ -63,7 +63,7 @@ function pasoToca(o){const u=Math.min(1,o.t/TOQ[o.k]),a=Math.sin(Math.PI*u);if(o
 const libre=()=>{if(AN&&AN.toca){AN.t=9;pasoToca(AN)}return !AN};
 function anima(dt){if(!AN)return false;const o=AN;if(!lista(o,dt))return true;if(o.k==='prep')return animaPrep(o,dt);o.t+=dt;const t=o.t;
  if(o.toca){pasoToca(o);return true}
- if(o.k==='tapa'){tapon(1-cl(t/1.25,0,1));if(t>=1.25){if(S.q>.12)Object.assign(o,{k:'salta',t:0});else{S.f=2;REA=99;acaba()}}}
+ if(o.k==='tapa'){tapon(1-cl(t/1.25,0,1));if(t>=1.25){if(S.q>.12){Object.assign(o,{k:'salta',t:0});D.an='salta'}else{S.f=2;REA=99;acaba()}}}
  // la reacción sigue: el gas empuja el tapón y lo hace saltar
  else if(o.k==='salta'){if(t<.45){const y=t<.10?0:.055*Math.sin(Math.PI*.5*(t-.10)/.35);FC.T.g.position.y=YTP+y;FC.T.g.updateMatrixWorld(true);TFU=y>0?1:0}else tapon(.34*Math.sqrt(.055/.176)+(1-.34*Math.sqrt(.055/.176))*cl((t-.45)/1.0,0,1));if(t>=1.45){tapon(1);acaba()}}
  else if(o.k==='apaga'){aparta(cl((t-.30)/1.9,0,1));if(t>=2.2){aparta(1);acaba()}}
@@ -100,13 +100,13 @@ const redS=s=>{const L=LAY[LK];return redA(s,L.n,L.vn(s.p,s.d))};
 const pieza=()=>{CUC.K.visible=S.f===0;CUC.K.scale.set(1,1,1);PRO.set(S.f===0?10:0)};
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.02,.40],T:[.0,.44],P:[-.02,.34]};
-function estado(){AN=null;TFU=S.f===1?1:0;pieza();tapon(TFU);aparta(S.f===4?1:0);SWI.pon(!!S.on);CRO.par=null;CRO.hora=false;VIN.pon(0,0);CHO.visible=false;POL.q.visible=false;REA=99;POS.pon(S.f>=1?1:0);ESP.pon(0,0,0);for(const i of[0,1]){TD[i]=S.h[i];FRS[i].T.ter.set(TD[i])}CRO.set(S.t);mcSync();sueltas(false)}
+function estado(){AN=null;D.an='';TFU=S.f===1?1:0;pieza();tapon(TFU);aparta(S.f===4?1:0);SWI.pon(!!S.on);CRO.par=null;CRO.hora=false;VIN.pon(0,0);CHO.visible=false;POL.q.visible=false;REA=99;POS.pon(S.f>=1?1:0);ESP.pon(0,0,0);for(const i of[0,1]){TD[i]=S.h[i];FRS[i].T.ter.set(TD[i])}CRO.set(S.t);mcSync();sueltas(false)}
 function applyState(){estado();KL=S.on?1:0;LUZF.luz(KL)}
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.T0>20&&x.T0<25&&x.C>400&&x.C<460&&x.G>.5&&x.G<.95&&x.P>9&&x.P<19&&Math.abs(x.d-1)<.02))return;LAB={T0:+x.T0,C:+x.C,G:+x.G,P:+x.P,d:+x.d};const F=Math.round(f('f',0,4,3)),v=(a,i)=>{const q=a&&+a[i];return isFinite(q)&&q>15&&q<60?q:LAB.T0};S=Object.assign(nuevo(),{f:F,on:F===3||s.on?1:0,vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),T:[v(s.T,0),v(s.T,1)],h:[v(s.h,0),v(s.h,1)],q:F===1?f('q',0,1,0):0,fr:f('fr',.05,.25,.18),gv:f('gv',.95,1.05,1),av:0,de:!!s.de&&F===3})}
 const cen=(g,y)=>g.position.clone().add(V3(0,y,0)),veT=i=>()=>{const t=FRS[i].T.ter;return [V3(0,t.y(30),0).applyMatrix4(t.g.matrixWorld),.24,.02,.14]};
-const KEYS={fra:{dbl:()=>[cen(FA.g,.12),.62,-.02,.26]},frc:{dbl:()=>[cen(FC.g,.12),.62,.05,.26]},tta:{tap(){juega('gira',0)},dbl:veT(0)},ttc:{tap(){if(S.f===1)tapar();else if(S.f)juega('gira',1);else preparar()},dbl:veT(1)},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.72,.35,.28]},swi:{tap(){conmuta()},dbl:()=>[cen(SWI.g,.01),.30,SWI.g.rotation.y,.80]},cuc:{tap(){S.f?juega('cuch'):preparar()},dbl:()=>[cen(PET.g,.01),.32,.1,.62]},pro:{tap(){S.f?juega('prob'):preparar()},dbl:()=>[cen(PRO.g,.07),.34,.1,.20]},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;S.av=0;sig()},dbl:()=>[cen(GR,.015),.28,GR.rotation.y,.95],des:1}};
-tag(FA.f.B,'fra');tag(FC.f.B,'frc');for(const [f,k] of[[FA,'tta'],[FC,'ttc']]){tag(f.T.B,k);tag(f.T.ter.B,k)}for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');for(const b of[PET.B,CUC.B,CUC.Q])tag(b,'cuc');tag(PRO.B,'pro');tag(CRO.B,'cro');tag(CRO.L,'cro');cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run;S.av=0},cero(){S.t=0;S.av=0}},KEYS.cro.dbl);for(const b of CRO.bt)b.B.mov=false; // ceden un milímetro: no hace falta rehacer su luz
+const KEYS={fra:{dbl:()=>[cen(FA.g,.12),.62,-.02,.26]},frc:{dbl:()=>[cen(FC.g,.12),.62,.05,.26]},tta:{tap(){juega('gira',0)},dbl:veT(0)},ttc:{tap(){if(S.f===1)tapar();else if(S.f)juega('gira',1);else preparar()},dbl:veT(1),des:1},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.72,.35,.28]},swi:{tap(){conmuta()},dbl:()=>[cen(SWI.g,.01),.30,SWI.g.rotation.y,.80],des:1},cuc:{tap(){S.f?juega('cuch'):preparar()},dbl:()=>[cen(PET.g,.01),.32,.1,.62],des:1},pro:{tap(){S.f?juega('prob'):preparar()},dbl:()=>[cen(PRO.g,.07),.34,.1,.20],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;S.av=0;sig()},dbl:()=>[cen(GR,.015),.28,GR.rotation.y,.95],des:1}};
+MC.push(()=>{if((AN&&!AN.toca?AN.k:'')!==D.an)estado()});tag(FA.f.B,'fra');tag(FC.f.B,'frc');for(const [f,k] of[[FA,'tta'],[FC,'ttc']]){tag(f.T.B,k);tag(f.T.ter.B,k)}for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');for(const b of[PET.B,CUC.B,CUC.Q])tag(b,'cuc');tag(PRO.B,'pro');tag(CRO.B,'cro');tag(CRO.L,'cro');cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run;S.av=0},cero(){S.t=0;S.av=0}},KEYS.cro.dbl);for(const b of CRO.bt)b.B.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 // el vidrio no es una pieza opaca: para tocar un frasco hay un cilindro que no se ve
 for(const [f,k] of[[FA,'fra'],[FC,'frc']]){const z=new THREE.Mesh(new THREE.CylinderGeometry(FRA.R,FRA.R,.160,20,1).translate(0,.080,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k,pick:true,noFit:true,noFis:true};f.g.add(z)}
 const HLG={};
@@ -118,7 +118,7 @@ let VEZ=0;const quieto=(el,i,f)=>{let k='',r=null;return br=>{const q=rectIn(el,
 // las dos lupas abarcan los mismos grados, para comparar de un vistazo; solo se desplazan cuando un extremo se acerca a uno de sus bordes, y no bajan hasta el tapón
 let TCW=30;const dTer=[0,1].map(i=>quieto(RZ[i],i,q=>{const TR=q.h<170?19:26,t=FRS[i].T.ter,m=t.g.matrixWorld,at=y=>V3(0,y,0).applyMatrix4(m),up=V3(0,1,0).transformDirection(m),dir=V3(0,0,-1).transformDirection(m);drawOrtho(q,at(t.y(TCW)),dir,up,.0014*TR*q.w/q.h,{near:.0050,far:.0042,bg:CLARO,e:['y',at(t.y(0)),.0014,1.1]})}));
 const PIN=mkPin('pinL','','Los dos termómetros y el cronómetro, de cerca',{cls:'lect fix',draw(br){const a=Math.min(...TD),b=Math.max(...TD),g=RZ[0].offsetHeight<170?19:26,h=g*.36;if(b>TCW+h)TCW=b-h+3;if(a<TCW-h)TCW=a+h-3;TCW=Math.max(TCW,16.6+g/2);for(const d of dTer)d(br)}});
-PIN.el.append(fig('Aire (°C)',RZ[0]),fig('Aire y CO₂ (°C)',RZ[1]),fig('Cronómetro',CHR.dom()));
+{const c=CHR.dom();PIN.el.append(fig('Aire (°C)',RZ[0]),fig('Aire y CO₂ (°C)',RZ[1]),fig('Cronómetro',c));RECU.on=true;RECU.disp(c,CRO.pl)} // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 /* ================= radiación y CO₂ (vista añadida) ================= */
 // Ondas: tramos cortos que avanzan. Las amarillas salen del foco y casi todas atraviesan los frascos; las rojas son la radiación infrarroja que cada frasco emite hacia fuera, más cuanto más caliente está. Moléculas: las del aire, en los dos frascos, y las de CO₂, en la proporción que hay de verdad; de vez en cuando una de CO₂ absorbe infrarrojo del vidrio y lo vuelve a emitir hacia cualquier lado
 const NW=64,NMO=30,OND=(()=>{const g=new THREE.BufferGeometry(),A={};for(const [k,n] of[['position',3],['aD',3],['aQ',2],['aP',4]])g.setAttribute(k,A[k]=new THREE.BufferAttribute(new Float32Array(NW*4*n),n));const I=[];for(let i=0;i<NW;i++){[[-1,-1],[1,-1],[1,1],[-1,1]].forEach((q,j)=>A.aQ.array.set(q,(i*4+j)*2));I.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)}g.setIndex(I);
@@ -132,7 +132,7 @@ const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_v3=V3(),COLM={n:[.20,.3
 const nCO=()=>S.f===1||S.f===2||S.f>2?Math.max(0,Math.min(8,Math.round(NMO*S.fr/(1-S.fr)*(1-S.q)))):0; // cuántas de CO₂ por cada NMO de aire
 function lanza(o){const e=OND.L.find(e=>!(e.a>0));if(e)Object.assign(e,{t:0,a:1,k:1,cx:null},o)}
 const vaz=()=>{const y=Math.random()*2-1,f=Math.random()*6.2832,c=Math.sqrt(1-y*y);return V3(c*Math.cos(f),y,c*Math.sin(f))};
-function radStep(dt){const on=AUGON&&!WIN&&!!S,U=OND.m.uniforms;U.uA.value=cl(U.uA.value+(on?dt*3.5:-dt*5),0,1);const v=U.uA.value>0;OND.q.visible=MOL.q.visible=v;if(!v)return false;if(on&&!S.vel&&!S.av&&U.uA.value===1&&MOL.k===VISM())return false;const h=S.vel||S.av?Math.min(dt,.05):0,R=Math.random;
+function radStep(dt){const on=AUGON&&!WIN&&!!S,U=OND.m.uniforms;U.uA.value=cl(U.uA.value+(on?dt*3.5:-dt*5),0,1);const v=on||U.uA.value>0;OND.q.visible=MOL.q.visible=v;if(!v)return false;if(on&&!S.vel&&!S.av&&U.uA.value===1&&MOL.k===VISM())return false;const h=S.vel||S.av?Math.min(dt,.05):0,R=Math.random;
  // del foco a cada frasco: salen de la bombilla, repartidas, y van a un punto del frasco
  if(KL>.3&&UA<.5){const [p,d]=LUZF.at();for(const i of[0,1]){OND.f[i]+=h*4.6*KL;if(OND.f[i]>1){OND.f[i]-=1+.4*(R()-.5);const c=FRS[i].g.position,z=V3(c.x,.030+.130*R(),c.z),s=V3(d.z,0,-d.x),a=p.clone().addScaledVector(s,(R()-.5)*.075).add(V3(0,(R()-.5)*.070,0)).addScaledVector(d,.012),w=z.clone().addScaledVector(s,(R()-.5)*.070).sub(a).normalize(),o=a.clone().sub(V3(c.x,0,c.z)),A=w.x*w.x+w.z*w.z,B=o.x*w.x+o.z*w.z,C=o.x*o.x+o.z*o.z-FRA.R*FRA.R,q=B*B-A*C,s0=q>0?(-B-Math.sqrt(q))/A:.2,s1=q>0?(-B+Math.sqrt(q))/A:.3,abs=R()<.22;lanza({p:a,d:w,v:.17,l:abs?s0+.006:s1+.060,L:.026,A:.0021,z:0,s0,s1})}}}
  // de cada frasco hacia fuera, más cuanto más caliente

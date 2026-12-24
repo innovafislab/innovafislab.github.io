@@ -100,7 +100,7 @@ let VEZ=0;const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br
 const arr=()=>V3(-VX[0],0,-VX[1]),ABA=V3(0,-1,0);
 const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z),ABA,arr(),.118,{near:.150,far:.125,bg:CLARO,wk:0})}),dD=quieto(RZD,q=>{const [x,z]=B2W(S.d,-DIS.R-.0108),o=B2W(0,0);drawOrtho(q,V3(x,.010,z),ABA,arr(),.062,{near:.010,far:.012,bg:CLARO,wk:0,e:['x',V3(o[0],0,o[1])]})});
 // el polímetro y el fotómetro se leen en la propia escena
-const PIN=mkPin('pinL','','El ángulo y la distancia, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});PIN.el.append(fig('Ángulo',RZA),fig('Distancia',RZD));
+const PIN=mkPin('pinL','','El ángulo y la distancia, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});PIN.el.append(fig('Ángulo',RZA),fig('Distancia',RZD));RECU.on=true;
 /* ================= la luz (vista añadida) ================= */
 // Rayos que salen de la bombilla, todos separados lo mismo (PRA grados). Los que dan en las células van en naranja y acaban en ellas; los demás, tenues, se pierden. Al inclinar la célula o alejarla le llegan menos
 const PRA=1.3,NRH=10,NRV=5,RAY=(()=>{const n=(2*NRH+1)*(2*NRV+1),g=new THREE.BufferGeometry(),A={};for(const [k,m] of[['position',3],['aD',3],['aQ',2],['aP',2]])g.setAttribute(k,A[k]=new THREE.BufferAttribute(new Float32Array(n*4*m),m));const I=[],L=[];for(let i=0;i<n;i++){[[0,-1],[1,-1],[1,1],[0,1]].forEach((q,j)=>A.aQ.array.set(q,(4*i+j)*2));I.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)}g.setIndex(I);for(let a=-NRH;a<=NRH;a++)for(let b=-NRV;b<=NRV;b++){const x=Math.tan(a*PRA*DEG),y=Math.tan(b*PRA*DEG),l=Math.hypot(1,x,y);L.push([1/l,y/l,x/l])}
@@ -110,7 +110,7 @@ const PRA=1.3,NRH=10,NRV=5,RAY=(()=>{const n=(2*NRH+1)*(2*NRV+1),g=new THREE.Buf
  q=augN(new THREE.Mesh(g,m));q.frustumCulled=false;q.renderOrder=16;q.visible=false;q.layers.set(6);SC.add(q);return {q,m,A,L,n:0}})();
 function rayos(){const t=S.a*DEG,n=[-Math.sin(t),Math.cos(t)],e=[Math.cos(t),Math.sin(t)],z=CEL.z,c=[S.d+z*n[0],z*n[1]],A=RAY.A;let k=0;RAY.n=0;for(const [a,b,h] of RAY.L){const w=a*n[0]+h*n[1];let l=1.30,p=0;const s=((c[0]-UF)*n[0]+c[1]*n[1])/w;if(w<-1e-6&&s>0){const u=UF+a*s-c[0],v=h*s-c[1],x=u*e[0]+v*e[1],y=HC+b*s;if(Math.abs(x)<CEL.W/2&&Math.abs(y-DIS.t-CEL.y0-CEL.H/2)<CEL.H/2){l=s;p=Math.abs(x)<CEL.a&&Math.abs(y-HC)<(CEL.b1-CEL.b0)/2?1:0}}if(b<0)l=Math.min(l,(HC-.004)/-b);RAY.n+=p;
   const f=.050,[X0,Z0]=B2W(UF+a*f,h*f),[X1,Z1]=B2W(UF+a*l,h*l);for(let j=0;j<4;j++){A.position.setXYZ(k+j,X0,HC+b*f,Z0);A.aD.setXYZ(k+j,X1-X0,b*(l-f),Z1-Z0);A.aP.setXY(k+j,p,p?.90:.34)}k+=4}for(const i of['position','aD','aP'])A[i].needsUpdate=true}
-function rayStep(dt){const on=AUGON&&S.on,U=RAY.m.uniforms,a=cl(U.uA.value+(on?dt*3.5:-dt*5),0,1);U.uH.value=box.clientHeight*1;if(a===U.uA.value)return false;U.uA.value=a;RAY.q.visible=a>0;return true}
+function rayStep(dt){const on=AUGON&&S.on,U=RAY.m.uniforms,a=cl(U.uA.value+(on?dt*3.5:-dt*5),0,1);U.uH.value=box.clientHeight*1;if(on&&!dt&&a<1)return true;if(a===U.uA.value)return false;U.uA.value=a;RAY.q.visible=a>0;return true}
 function augSync(on){if(on)rayos();sig()}
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'Ángulo <i>α</i>',n:'Ángulo entre la luz y la célula',a:0,b:90,s:.5,f:1,g:()=>S.a,w:setA,hl:'cel'}));
