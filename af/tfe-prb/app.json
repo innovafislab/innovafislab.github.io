@@ -1,0 +1,23 @@
+{
+ "title": "Capacidad calorífica de los metales",
+ "file": "_prb.html",
+ "lab": "termo",
+ "labn": "Termodinámica y Física Estadística",
+ "mods": [
+  "jet.js",
+  "vas.js",
+  "phy.js",
+  "tfe_m2.js",
+  "tfe_met.js",
+  "tfe_vivo.js",
+  "tfe_son.js",
+  "tfe_piezas.js",
+  "tfe_aparatos.js",
+  "tfe_uni.js"
+ ],
+ "aug": "Visualizar|el calor",
+ "augsvg": "<svg width=\"20\" height=\"16\" viewBox=\"0 0 20 16\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\"><path d=\"M4 14 C1.500 11.500 6.500 9.500 4 6.500 C2.600 4.700 3 3.200 4 2\"/><path d=\"M10 14 C7.500 11.500 12.500 9.500 10 6.500 C8.600 4.700 9 3.200 10 2\"/><path d=\"M16 14 C13.500 11.500 18.500 9.500 16 6.500 C14.600 4.700 15 3.200 16 2\"/></g></svg>",
+ "aria": "Montaje en 3D: una fuente de alimentación con dos pantallas, de corriente y de tensión, conectada con un cable rojo y otro azul al calefactor que lleva en la tapa un cilindro de metal, un transistor con su resistencia; en el agujero del cilindro, un termopar conectado a un polímetro azul que enseña la temperatura; al lado, el otro cilindro, y delante, un cronómetro amarillo",
+ "btns": "<button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Quitar el sonido\" title=\"Quitar el sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>",
+ "motor": 2
+}
