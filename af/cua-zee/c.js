@@ -20,16 +20,18 @@ const pesos=()=>{if(!S.pol)return [2,1,1];const T=.84,c=Math.cos(D.ang*DEG)**2;r
 /* ================= la imagen de la cámara: los anillos ================= */
 // Perfil de un anillo a lo largo del orden de interferencia: función de Airy de la lámina ensanchada por una gaussiana. Se guarda en una tabla de un periodo
 // FW, FH: encuadre de la cámara en el plano donde la segunda lente forma los anillos (mm). El sensor tiene 3584 × 2748 píxeles de 1,67 µm y los mira a través de la tercera lente, de 50 mm, con un objetivo de 12 mm: lo que cabe es 50/12 veces mayor
-const RING=(()=>{const N=2048,sg=PHY.fw/2.3548,K=80,a=[];for(let k=1;k<=K;k++)a.push(Math.pow(PHY.R,k)*Math.exp(-2*Math.PI*Math.PI*sg*sg*k*k));const L=p=>{let s=1;for(let k=1;k<=K;k++)s+=2*a[k-1]*Math.cos(2*Math.PI*k*p);return s},L0=L(0),d=new Uint8Array(N*4);for(let i=0;i<N;i++){const v=cl(Math.round(L(i/N)/L0*65535),0,65535);d[4*i]=v>>8;d[4*i+1]=v&255;d[4*i+3]=255}
- const tex=new THREE.DataTexture(d,N,1,THREE.RGBAFormat);tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.wrapS=THREE.RepeatWrapping;tex.generateMipmaps=false;tex.needsUpdate=true;
+// El dibujo de un orden completo va calculado de antemano en una tabla. Cada fila es la misma curva vista con puntos el doble de anchos que en la anterior (en órdenes, de 1/4096 a 1), así que en la pantalla basta con una lectura por raya: fina de cerca y sin dientes de lejos
+const RING=(()=>{const N=2048,M=13,sg=PHY.fw/2.3548,K=80,a=[],d=new Uint16Array(N*M*4),e=Math.PI;for(let k=1;k<=K;k++)a.push(2*Math.pow(PHY.R,k)*Math.exp(-2*e*e*sg*sg*k*k));
+ const L0=a.reduce((s,v)=>s+v,1),hf=v=>{const n=Math.max(-14,Math.floor(Math.log2(v)));return (n+15<<10)+Math.round((v/2**n-1)*1024)};
+ for(let j=0;j<M;j++){const q=2**(j-12),b=a.map((v,k)=>v*Math.sin(e*q*(k+1))/(e*q*(k+1)));for(let i=0;i<=N/2;i++){const c=2*Math.cos(2*e*i/N);let u=0,w=0;for(let k=K-1;k>=0;k--){const t=b[k]+c*u-w;w=u;u=t}const h=hf(Math.max(1e-4,(1+u*c/2-w)/L0));for(const x of[i,(N-i)%N])d[4*(j*N+x)]=h}}
+ const tex=new THREE.DataTexture(d,N,M,THREE.RGBAFormat,THREE.HalfFloatType);tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.wrapS=THREE.RepeatWrapping;tex.wrapT=THREE.ClampToEdgeWrapping;tex.generateMipmaps=false;tex.needsUpdate=true;
  const FW=24.94,FH=19.12,U={tL:{value:tex},uEps:{value:.5},uS:{value:0},uW:{value:V3(2,1,1)},uC:{value:new THREE.Vector2()},uT:{value:0},uGain:{value:.74}},f1=(v,n=2)=>v.toFixed(n);
  // aire: la imagen que se forma en el aire, para la capa naranja: sin grano y transparente
  const frag=aire=>`uniform sampler2D tL;uniform float uEps,uS,uT,uGain,uN,uO;uniform vec3 uW;uniform vec2 uC,uOrg,uSpan;varying vec2 vU;
-float prof(float p){p=fract(p)*${N}.;float i=floor(p),f=p-i;vec4 a=texture2D(tL,vec2((i+.5)/${N}.,.5)),b=texture2D(tL,vec2((mod(i+1.,${N}.)+.5)/${N}.,.5));return mix(a.r*65280.+a.g*255.,b.r*65280.+b.g*255.,f)/65535.;}
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){vec2 p=uOrg+vU*uSpan;if(abs(p.x)>${f1(FW/2)}||abs(p.y)>${f1(FH/2)}){${aire?'discard;':'gl_FragColor=vec4(.045,.05,.058,1.);return;'}}
- vec2 d=p-uC;float r2=dot(d,d),u=r2/(r2+${f1(PHY.f*PHY.f,1)}),x=u/${f1(PHY.n*PHY.n,6)},w=${f1(PHY.n0,3)}*x/(1.+sqrt(1.-x)),ph=uEps-w,r=sqrt(r2);
- float I=0.,q=fwidth(w)*.25;for(int k=0;k<4;k++){float h=ph+(float(k)-1.5)*q;I+=uW.x*prof(h)+uW.y*prof(h+uS)+uW.z*prof(h-uS);}I*=.25;
+ vec2 d=p-uC;float r2=dot(d,d),u=r2/(r2+${f1(PHY.f*PHY.f,1)}),x=u/${f1(PHY.n*PHY.n,6)},w=${f1(PHY.n0,3)}*x/(1.+sqrt(1.-x)),ph=uEps-w+${f1(.5/N,8)},r=sqrt(r2);
+ float q=(clamp(log2(max(length(vec2(dFdx(w),dFdy(w))),1e-6))+12.,0.,12.)+.5)/${M}.,I=dot(uW,vec3(texture2D(tL,vec2(ph,q)).r,texture2D(tL,vec2(ph+uS,q)).r,texture2D(tL,vec2(ph-uS,q)).r));
  float env=(1.-smoothstep(12.6,14.4,r))*(1.-.0016*r2),s=uGain*(I+.016)*env;vec2 px=floor((p+vec2(${f1(FW/2)},${f1(FH/2)}))*${f1(1792/FW,4)});float n=hash(px+uT*vec2(17.13,31.71))+hash(px.yx+uT*vec2(7.7,3.1))-1.;
  s=max(0.,s+uN*n*(.012+.05*sqrt(s)));float R=1.-exp(-2.5*s),G=.9*pow(max(0.,R-.82)/.18,1.6);${aire?'gl_FragColor=vec4(1.,.16+.5*G,.1+.4*G,R*uO);':'gl_FragColor=vec4(R,G*.7+.02*R,G*.6+.03*R,1.);'}}`;
  const mat=(aire,o={})=>new THREE.ShaderMaterial(Object.assign({toneMapped:false,uniforms:Object.assign({uOrg:{value:new THREE.Vector2(-FW/2,-FH/2)},uSpan:{value:new THREE.Vector2(FW,FH)},uN:{value:aire?0:1},uO:{value:.9}},U),vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:frag(aire)},o));
