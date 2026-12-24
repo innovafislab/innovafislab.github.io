@@ -66,7 +66,8 @@ function cajaAZ(B,W,H,D,o={}){const c=o.mt||ME.azm,zf=.0024,bw=W-2*CJ.m,yt=H-.00
  if(o.nota!==false)rotulo(B,.0400,.0200,12,(x,a,h)=>{x.fillStyle='#d9dad6';x.beginPath();x.roundRect?x.roundRect(.2,.2,a-.4,h-.4,1.4):x.rect(.2,.2,a-.4,h-.4);x.fill();x.fillStyle='#33373b';x.textBaseline='alphabetic';x.textAlign='center';x.font='700 3.5px '+FONT;x.fillText('Laboratorio de Física',a/2,5.2);let u=6.2;for(let i=0;i<44&&u<a-6.4;i++){const g=.22+.22*((i*7919)%5)/2;if(i%2===0)x.fillRect(u,7.2,g,6.6);u+=g+.12}x.font='600 3.1px '+FONT;x.fillText('00081'+(10+(Math.round((W*7+(o.n||0))*1e4)%89)),a/2,17.6)},'inv'+(o.n||0),MX(bw/2+.00012,H*.838,-D*.44,0,Math.PI/2));
  return B}
 // espalda: chapa crema con la toma de red, su interruptor y la placa; abajo, otra fila de ranuras. (xr, yr): sitio de la toma, visto desde delante; sw: cuerpo aparte para la tecla del interruptor (su sitio queda en sw.sit)
-const RYE=.0700;function espaldaAZ(B,W,H,D,xr,yr,L,id,sw){const bw=W-2*CJ.m,y0=H*CJ.y0,y1=H*CJ.y1,n=8,p=(y1-y0)/n;B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(bw-.0300,y1-y0-.0006,.0030,.0004,.012,1),ME.ala,MX(0,(y0+y1)/2,-.0022)).add(rbox(bw,y0-.0004,.0060,.0012,.014,2),ME.azm,MX(0,y0/2+.0002,-.0030));
+// espaldaAZ.sw: lo mismo, para un aparato de otro módulo que no lo pide
+const RYE=.0700;function espaldaAZ(B,W,H,D,xr,yr,L,id,sw=espaldaAZ.sw){const bw=W-2*CJ.m,y0=H*CJ.y0,y1=H*CJ.y1,n=8,p=(y1-y0)/n;B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(bw-.0300,y1-y0-.0006,.0030,.0004,.012,1),ME.ala,MX(0,(y0+y1)/2,-.0022)).add(rbox(bw,y0-.0004,.0060,.0012,.014,2),ME.azm,MX(0,y0/2+.0002,-.0030));
  for(const s of[-1,1]){B.add(rbox(.0158,y1-y0-.0002,.0040,.0006,.012,1),ME.ala,MX(s*(bw/2-.0072),(y0+y1)/2,-.0022));for(let i=0;i<n;i++)B.add(rbox(.0156,p-.0030,.0024,.0008,.016,1),ME.ala,MX(s*(bw/2-.0071),y0+(i+.5)*p,.0002))}
  for(const i of ABI)B.add(rbox(.0044,.0200,.0012,.0005,.02,1),M.blk2,MX(i*.0092,y0*.46,-.0004));
  // interruptor basculante y, encima de la toma, el cajetín del fusible
@@ -78,9 +79,9 @@ const pieAZ=(B,P,W,t,D=.2)=>{const s=new THREE.Shape(),w=W*.90/2;s.moveTo(-w,0);
 // sitio de una caja: x, z del borde de abajo del frente; a: hacia dónde mira; t: inclinación (rad, positiva hacia atrás)
 const cajaM=(x,z,a=0,t=.10)=>mul(MX(x,.0290,z,0,a),MX(0,0,0,-t));
 // frente de una caja azul: dibujo sobre el panel; X(v), Y(v): de milímetros de la caja a los del dibujo
-const frenteAZ=(B,W,H,f,id,k=7)=>{const w=W-2*PIX-.002,h=H-PIB-PIT-.002;return rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle=x.strokeStyle='#22262b';x.textBaseline='alphabetic';f(x,v=>a/2+v,v=>b-(v-(PIB+.001)*1000))},id,MX(0,(H+PIB-PIT)/2,.00012))};
+const frenteAZ=(B,W,H,f,id,k=7)=>{const w=W-2*PIX-.002,h=H-PIB-PIT-.002;return rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle=x.strokeStyle='#14171a';x.textBaseline='alphabetic';f(x,v=>a/2+v,v=>b-(v-(PIB+.001)*1000))},id,MX(0,(H+PIB-PIT)/2,.00012))};
 /* ----- mando de aparato: cuerpo negro con estrías anchas, algo cónico, tapa gris claro con una raya negra y otra blanca que baja por el costado. Gira con su grupo ----- */
-const G_MP1=lathe([[0,.0002],[.0081,.0002],[.0080,.0016],[.0070,.0136],[0,.0136]],.0005,72,{mod:KN(12,.055),r0:.0074}),MTA=mat('#b9bab6',.48,0,{grain:.000020,gs:.022,cloud:.2,scr:.24,id:'mta'}),G_MP2=lathe([[0,.0130],[.0067,.0130],[.0067,.0146],[.0061,.0153],[0,.0154]],.0004,44);
+const G_MP1=lathe([[0,.0002],[.0081,.0002],[.0080,.0016],[.0070,.0136],[0,.0136]],.0005,72,{mod:KN(12,.055),r0:.0074}),MTA=mat('#a6a49c',.48,0,{grain:.000020,gs:.022,cloud:.2,scr:.24,id:'mta'}),G_MP2=lathe([[0,.0130],[.0067,.0130],[.0067,.0146],[.0061,.0153],[0,.0154]],.0004,44);
 // O: aparato; F: matriz de su frente; (x, y): sitio en el frente; o: a0, a1, ángulos de los extremos (grados, 0 arriba); v0, v1, sus valores; k, tamaño; rd, hasta dónde llega su escala (m); dib(B, e), si el mando es de otra forma
 function mandoG(O,F,x,y,o={}){const g0=new THREE.Group(),g=new THREE.Group(),m=mul(F,MX(x,y,0)),I=new THREE.Matrix4(),e=new THREE.Matrix4().makeScale(o.k||1,o.k||1,1);O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});if(o.dib)o.dib(B,e);else B.add(G_MP1,ME.neg,mul(e,AZ)).add(G_MP2,MTA,mul(e,AZ)).add(rbox(.0008,.0050,.0004,.0001,.01),M.blk2,mul(e,MX(0,.0036,.0153))).add(rbox(.0009,.0008,.0118,.0002,.01),M.wht,mul(e,MX(0,.00762,.0076,.084)));B.done();
  const K=Object.assign({a0:-135,a1:135,v0:0,v1:1,rd:.021},o,{B,g,O});K.an=v=>K.a0+(K.a1-K.a0)*(v-K.v0)/(K.v1-K.v0);K.va=a=>K.v0+(K.v1-K.v0)*(a-K.a0)/(K.a1-K.a0);K.pon=v=>{g.rotation.z=-K.an(v)*DEG};K.N=()=>rumbo(mul(O.W,F),0,0,1);K.ang=p=>{I.copy(mul(O.W,m));if(I.invert)I.invert();else I.getInverse(I.clone());const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]};
@@ -90,8 +91,11 @@ function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.mi
  grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],s=K.an(c.get());const A=Math.min(K.a0,K.a1),B=Math.max(K.a0,K.a1);return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,A,B);c.set(K.va(s))}}},dbl};
  if(c.r)D.des=1,D.tap=h=>{const [a,d]=K.ang(h.point);if(d>.0095&&a>K.a0-12&&a<K.a1+12)c.set(lim(Math.round(K.va(cl(a,K.a0,K.a1))/c.r)*c.r))};KEYS[k]=D}
 // piloto: dos piezas, encendido y apagado, y se ve una de las dos
-const piloto=(O,m,on,off,r=.0021)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(cyl(r,-.0004,.0014,.0006,18),mt,mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
-const PIR=mat('#e2331f',.22,0,{id:'pir',frag:'totalEmissiveRadiance+=vec3(.95,.06,.02);'}),PIV=mat('#3fbf55',.22,0,{id:'piv',frag:'totalEmissiveRadiance+=vec3(.04,.58,.10);'}),PIRo=mat('#4c1210',.24,0,{id:'piro'}),PIVo=mat('#16351c',.24,0,{id:'pivo'});
+// su capuchón: una cúpula de radio r
+const domoL=r=>lathe([[r,-.0004],[r,.0005],...[11,22,33,44,55,66,78].map(a=>[r*Math.cos(a*DEG),.0005+r*.82*Math.sin(a*DEG)]),[0,.0005+r*.82]],.00005,22);
+const piloto=(O,m,on,off,r=.0021)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(domoL(r),mt,mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
+// encendido, un capuchón translúcido con la luz dentro: el centro, casi blanco, y el borde, del color del plástico
+const pilL=(id,c,e,n)=>mat(c,.20,0,{id,frag:'{float f=pow(clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.2);totalEmissiveRadiance+=mix(vec3('+e+'),vec3('+n+'),f*f);}'}),PIR=pilL('pir','#a3160c','.34,.010,.004','1.6,.30,.12'),PIV=pilL('piv','#1f7a30','.020,.200,.030','.62,1.75,.40'),PIRo=mat('#5a1512',.20,0,{id:'piro'}),PIVo=mat('#1c4224',.20,0,{id:'pivo'});
 /* ================= fuente triple ================= */
 // La de las fotos: tres salidas de continua regulables (0…12 V, 0…50 V y 0…300 V), cada una con su mando y su piloto de corriente máxima; además, una fija de 300 V, otra de alterna de 6,3 V, la toma de tierra y un disyuntor. El interruptor de red está detrás. Medidas del frente (m), sacadas de la foto de frente
 // El primer mando llega más allá de su última cifra, como el de verdad: FT.v1 es la tensión con el mando a tope
@@ -125,4 +129,4 @@ function fuente3(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,X,ym,yl,yp,yn,
  O.vista=()=>{const n=rumbo(mul(O.W,F),0,0,1);return [hacia(mul(O.W,F),0,.084,0),TALL?.62:.44,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]};
  O.detras=()=>{const n=rumbo(mul(O.W,F),0,0,-1);return [hacia(mul(O.W,F),.0300,.090,-D),.34,Math.atan2(n.x,n.z),.20]};return O}
 // piloto que aquí nunca se enciende
-const B_led=(O,m)=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(cyl(.0017,-.0004,.0014,.0006,18),PIRo,mul(m,AZ));B.done()};
+const B_led=(O,m)=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(domoL(.0017),PIRo,mul(m,AZ));B.done()};

@@ -1,7 +1,7 @@
 /* ================= fuente regulada de 0 a 12 V y de 0 a 2 A ================= */
 // La de la foto del 30 de octubre de 2026, medida sobre ella: arriba, los mandos de la tensión y de la intensidad máxima, con sus coronas azules, que bajan hasta la salida de continua; abajo a la izquierda, la salida fija de alterna, que aquí no se usa, y encima su protección. El interruptor de red está detrás, como en las demás fuentes. Usa amp_py.js
 const F12={W:.2250,H:.1680,D:.2000,V:[.0151,.1011],A:[.0739,.1011],p:[.0329,.0346],n:[.0552,.0346],ac:[[-.0824,.0336],[-.0598,.0336],[-.0371,.0336]],led:[-.0821,.1319],lim:[.0741,.1319],dis:[-.0822,.1003]};
-const F12C='#acd9e6';
+const F12C='#9dcdd9';
 // o: k, clave; cl: clavijas que van siempre puestas en p y n. O.hem(j): la hembrilla p o n, para enchufar en ella
 function fuente12(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D}=F12,F=O.F=cajaM(0,0,0,.10),Q=(x,y,z=0)=>MX(x,y,z),s0=new THREE.Group(),sg=new THREE.Group(),SW=new Cuerpo(sg);O.g.add(s0);s0.add(sg);
  B.push(F);cajaAZ(B,W,H,D,{n:2});espaldaAZ(B,W,H,D,-.0600,RYE,['Fuente regulada','230 V ∼  50/60 Hz','Fusible  T 0,63 A','0 … 12 V ⎓ · 0 … 2 A'],'f12',SW);tomaRed(O,B,F,D,-.0600,RYE);SW.done();s0.applyMatrix4(mul(F,MX(0,0,-D,0,Math.PI),MX(...SW.sit)));

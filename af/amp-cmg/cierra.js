@@ -2,7 +2,9 @@
 // app-amp-campo-magnetico.html es, a la vez, esta práctica y la plantilla de la que build.py saca la cabecera, el diálogo y la cola de todas las demás: toma sus líneas 1–144, 187–193 y 1244–1304 y exige que tenga 1304.
 // Aquí se deja la página nueva con ese mismo reparto: las tres zonas, idénticas; lo que va entre ellas, juntando líneas. Al juntar no cambia nada más: los comentarios de línea pasan a ser de bloque y se escriben los puntos y coma que ponía el salto. Se comprueba que el programa, leído otra vez, es el mismo.
 const fs=require('fs'),acorn=require('internal/deps/acorn/acorn/dist/acorn'),[,,E,P,O]=process.argv,lee=f=>fs.readFileSync(f,'utf8').replace(/\n+$/,'').split('\n'),mal=t=>{console.error('CIERRA: '+t);process.exit(1)};
-const N=1304,A=lee(E),B=lee(P);if(B.length!==N)mal('la plantilla tiene '+B.length+' líneas');
+// build.py cambia al montar unas líneas de la cola (el paso atrás del historial). La plantilla ha de seguir llevando las de antes, que son las que build.py busca: aquí se deshace el cambio, y lo que arregla va en atras.js, con la práctica
+const HS=[["else if(c<h)history.go(c-h)};","else if(c<h){vu=1;setTimeout(function(){if(vu){vu=0;sync()}},900);history.go(c-h)}};"],["var sync=function(){var c=n(),h=d();","var vu=0,sync=function(){if(vu)return;var c=n(),h=d();"],["addEventListener('popstate',function(e){var h=d()","addEventListener('popstate',function(e){if(vu){vu=0;e.stopImmediatePropagation();sync();return}var h=d()"]];
+const N=1304,A=lee(E).map(l=>HS.reduce((t,[a,b])=>t.includes(b)?t.replace(b,a):t,l)),B=lee(P);if(B.length!==N)mal('la plantilla tiene '+B.length+' líneas');
 const TI=/^<title>.*<\/title>$/;for(let i=0;i<144;i++)if(A[i]!==B[i]&&!(TI.test(A[i])&&TI.test(B[i])))mal('la cabecera no coincide en la línea '+(i+1));
 const d=A.indexOf(B[186]),c0=A.length-61;if(d<0)mal('no encuentro el diálogo');for(let i=0;i<7;i++)if(A[d+i]!==B[186+i])mal('línea '+(187+i));for(let i=0;i<61;i++)if(A[c0+i]!==B[1243+i])mal('la cola no coincide en la línea '+(1244+i));
 // junta las líneas de L hasta que quedan n, empezando por las más cortas; no[i]: tras la línea i no se puede juntar

@@ -1,8 +1,8 @@
 /* ================= estado ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: g, calibración del amperímetro y de la sonda; off, desajuste del cero del teslámetro al abrir (mT)
 const newLab=()=>({g:[1+(rnd()-.5)*.008,1+(rnd()-.5)*.010],off:(rnd()<.5?-1:1)*(.06+.09*rnd())});let LAB=newLab();const SESV=2;
-// ori: 0, sonda a lo largo del eje; 1, atravesada; p: dónde está su punta (cm); on, u: fuente, con sus mandos de 0…12 V y 0…2 A; am, d: amperímetro; tr, ac, ce: alcance del teslámetro, campo alterno y mando de cero (mT)
-const initState=()=>({ori:0,p:{z:0,r:0},on:true,u:[12,1.94],am:true,d:'DCA10',tr:0,ac:0,ce:0});let S=initState(); // al abrir, todo encendido: 2 A por la bobina y la punta de la sonda en su centro
+// ori: 0, sonda a lo largo del eje; 1, atravesada; p: dónde está su punta (cm); on, u: fuente, con sus mandos de 0…12 V y 0…2 A; am, d: amperímetro; te, tr, ac, ce: teslámetro encendido, su alcance, campo alterno y mando de cero (mT)
+const initState=()=>({ori:0,p:{z:0,r:0},on:true,u:[12,1.94],am:true,d:'DCA10',te:true,tr:0,ac:0,ce:0});let S=initState(); // al abrir, todo encendido: 2 A por la bobina y la punta de la sonda en su centro
 /* ================= física ================= */
 const MU0=4e-7*Math.PI,RC=.20,NESP=100,RCOIL=2.1,RSER=.08,KI=1.03; // radio medio y vueltas de la bobina; su resistencia y la del resto del circuito; KI: lo que da de más el mando de corriente de la fuente
 const BE=[.018,.013]; // campo de la Tierra a lo largo de z y de ρ, en mT
@@ -23,11 +23,10 @@ const baila=(v,p)=>{const r=Math.pow(10,-p.dec)/p.sc;return Math.abs(v)>2*r?v+ga
 function mide(){const I=corr(),p=AMM.p();let ch=AMM.lee(p.id==='DCA10'?baila(I*LAB.g[0],p):p.fn==='OHM'?null:0);ch=TES.lee(tesla()+gauss()*.33*[.01,.1,1][S.tr],S.tr)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(!document.hidden)mide()},650);
 /* ================= lo que suena ================= */
-// el zumbido de los transformadores, y el pie de la sonda al deslizarse por la mesa
-SON.capa('fu',{osc:[[100,.60],[200,.34],[300,.18],[400,.08],[600,.03]],g:.018,p:()=>FU.cen()});SON.capa('pi',{r:'m',f:[['bandpass',520,.8],['lowpass',1900]],g:.20,p:()=>SNO.pie()});
-function zumba(){SON.pon('fu',S.on?.60+.45*Math.min(1,corr()/2):0,1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
+// el pie de la sonda al deslizarse por la mesa
+SON.capa('pi',{r:'m',f:[['bandpass',520,.8],['lowpass',1900]],g:.20,p:()=>SNO.pie()});
 /* ================= la sonda: dónde está y cómo se mueve ================= */
-const PSTEP=.5,LAY={S:{bob:[.120,.120],tes:[-.312,-.200,.16],fu:[.452,-.165,-.32],amm:[.352,.232,-.20],reg:[-.345,.290,.012],rt:.056,rf:.60,rm:-.34,atr:(a,b)=>{const x=Math.max(-.176,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.056,.060],[a.x-.044,a.z-.056],[(a.x+x)/2-.02,a.z-.024],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.150),-.150],[-.205,-.082],[-.290,-.068],[-.352,-.078],[-.371,-.150,.058]]}},T:{bob:[.205,.020],tes:[-.225,-.300,.10],fu:[-.225,.555,.10],amm:[.186,.530,-.06],reg:[-.200,.668,0],rt:.056,rf:-.474,vf:[[-.330,.312],[-.440,.262],[-.476,.140],[-.478,-.100],[-.476,-.420]],rm:-.34,atr:(a,b)=>{const x=Math.max(-.080,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.050,.060],[a.x-.044,a.z-.050],[(a.x+x)/2-.02,a.z-.020],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.050),-.250],[-.100,-.182],[-.190,-.168],[-.255,-.178],[-.274,-.250,.058]]}}};let LK='';
+const PSTEP=.5,LAY={S:{bob:[.120,.120],tes:[-.312,-.200,.16],fu:[.505,-.172,-.36],amm:[.352,.232,-.20],reg:[-.345,.290,.012],rt:.056,rf:.60,rm:-.34,atr:(a,b)=>{const x=Math.max(-.176,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.056,.060],[a.x-.044,a.z-.056],[(a.x+x)/2-.02,a.z-.024],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.150),-.150],[-.205,-.082],[-.290,-.068],[-.352,-.078],[-.371,-.150,.058]]}},T:{bob:[.205,.020],tes:[-.225,-.300,.10],fu:[-.225,.555,.10],amm:[.186,.530,-.06],reg:[-.200,.668,0],rt:.056,rf:-.474,vf:[[-.330,.312],[-.440,.262],[-.476,.140],[-.478,-.100],[-.476,-.420]],rm:-.34,atr:(a,b)=>{const x=Math.max(-.080,b.x-.062);return [[a.x,a.z-.014,a.y],[a.x-.002,a.z-.036,.170],[a.x-.014,a.z-.050,.060],[a.x-.044,a.z-.050],[(a.x+x)/2-.02,a.z-.020],[x+.004,a.z+.040],[x,b.z+.004],[Math.min(x,-.050),-.250],[-.100,-.182],[-.190,-.168],[-.255,-.178],[-.274,-.250,.058]]}}};let LK='';
 const SV={z:0,r:0,th:Math.PI,v:0,m:0},thO=()=>S.ori?Math.PI/2:Math.PI,cl2=(z,r)=>[cl(z,0,RJ.z),cl(r,0,RJ.r)],aSc=(z,r)=>{const c=LAY[LK].bob;return [c[0]-z/100,c[1]-r/100]},deSc=p=>{const c=LAY[LK].bob;return [(c[0]-p.x)*100,(c[1]-p.z)*100]};
 // Al girar la sonda, su pie describe un arco alrededor de la punta. ¿Queda libre el teslámetro? (z, r, en cm)
 function giraLibre(z,r){const [x0,z0]=aSc(z,r),M=TES.g.matrixWorld.clone().invert(),{xp,zp,r:rb}=SNH,v=V3();for(let i=0;i<=16;i++){const t=Math.PI*(1-i/32),c=Math.cos(t),s=Math.sin(t);v.set(x0+xp*c+zp*s,0,z0-xp*s+zp*c).applyMatrix4(M);const dx=Math.max(0,Math.abs(v.x)-TE.W/2-.014),dz=Math.max(0,v.z-.050,-v.z-TE.D-.050);if(Math.hypot(dx,dz)<rb+.004)return false}return true}
@@ -53,10 +52,11 @@ function marca(){const [x,z]=aSc(SV.z,SV.r),[xl]=aSc(RJ.z+.7,0),[,zf]=aSc(0,-RJ.
 /* ================= mandos ================= */
 const sig=()=>{mcSync();invalidate()};
 const luces=()=>FU.lim(S.on&&S.u[1]*KI<S.u[0]/(RCOIL+RSER)-1e-6);
-function setU(i,v){const K=[FU.V,FU.A][i];v=cl(v,0,K.v1);if(v===S.u[i])return;SON.gira(FU.cen(),(v-S.u[i])/K.v1);S.u[i]=v;K.pon(v);luces();zumba();mide();if(AUGON)augSync();sig()}
-function enchufa(){S.on=!S.on;FU.pon(S.on);SON.palanca(FU.cen(),.8);luces();zumba();TES.ya();mide();if(AUGON)augSync();sig()}
+function setU(i,v){const K=[FU.V,FU.A][i];v=cl(v,0,K.v1);if(v===S.u[i])return;SON.gira(FU.cen(),(v-S.u[i])/K.v1);S.u[i]=v;K.pon(v);luces();mide();if(AUGON)augSync();sig()}
+function enchufa(){S.on=!S.on;FU.pon(S.on);SON.palanca(FU.cen(),.8);luces();TES.ya();mide();if(AUGON)augSync();sig()}
+function enchufaT(){S.te=!S.te;TES.pon(S.te);SON.palanca(TES.cen(),.8);TES.ya();mide();sig()}
 function setTr(v){v=cl(Math.round(v),0,2);if(v===S.tr)return;S.tr=v;TES.R.pon(v);TES.ya();SON.muesca(TES.cen(),.8,1.2);mide();sig()}
-function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.cen(),.7);mide();sig()}
+function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.cen(),.5);mide();sig()}
 const ZST=.0012; // mT por grado del mando de cero, que da varias vueltas
 function setCe(v){v=cl(v,-1.5,1.5);if(v===S.ce)return;SON.gira(TES.cen(),(v-S.ce)/.7);S.ce=v;TES.Z.pon(v/ZST);mide();sig()}
 function setDial(id){if(S.d===id)return;const dc=AMM.p().i===podP('na',id).i;S.d=id;AMM.set(id);if(dc)SON.tecla(AMM.g.position,1.2);else SON.muesca(AMM.g.position,.7,1.4);mide();sig()}
@@ -81,7 +81,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];BOB.sit(...L.bob,0);TES.sit(..
  DESK.extra=[];for(const [z,q,t] of[[20,0,0],[20,24,0],[0,24,0],[20,24,1],[0,24,1]]){const [x0,z0]=aSc(z,q),P=t?[[0,CMG.y+.012,-.420],[-SNH.r-.048,.0002,-SNH.xp],[-.048,SNH.h,-SNH.xp]]:[[-.420,CMG.y+.012,0],[-.470,.0040,0],[-SNH.xp,.0002,-SNH.zp+SNH.r],[-SNH.xp,SNH.h,-SNH.zp]];for(const [a,b,c] of P)DESK.extra.push(V3(x0+a,b,z0+c))}}
 /* ================= vistas ================= */
 const VW={S:[-.30,.60],T:[-.10,.64],P:[-.10,.52]};
-function applyState(){[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);luces();TES.R.pon(S.tr);TES.Z.pon(S.ce/ZST);TES.sw(S.ac);TES.ya();AMM.set(S.d);AMM.enc(S.am);Object.assign(SV,{z:S.p.z,r:S.p.r,th:thO(),v:0,m:0});GI=null;SON.pon('pi',0,1,.05);rotT();if(LK)ponSonda();gh=ghT;BOB.vela(gh);zumba();if(AUGON)augSync();mide();invalidate()}
+function applyState(){[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);luces();TES.pon(S.te);TES.R.pon(S.tr);TES.Z.pon(S.ce/ZST);TES.sw(S.ac);TES.ya();AMM.set(S.d);AMM.enc(S.am);Object.assign(SV,{z:S.p.z,r:S.p.r,th:thO(),v:0,m:0});GI=null;SON.pon('pi',0,1,.05);rotT();if(LK)ponSonda();gh=ghT;BOB.vela(gh);if(AUGON)augSync();mide();invalidate()}
 let quieto=false; // para las pruebas: solo avanza con pasa()
 function paso(dt,si){if(quieto&&si!=="pasa")return false;let r=mueveSonda(dt);if(mueveRegla(dt))r=true;if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}if(gh!==ghT){const e=ghT-gh;gh=Math.abs(e)<.01?ghT:gh+e*(1-Math.exp(-dt/.12));BOB.vela(gh);r=true}return r}
 /* ================= lo que no se ve: corriente y campo B ================= */
@@ -101,12 +101,12 @@ function mide2R(v){v=!!v;if(v===MR.on)return;MR.on=v;MR.G.visible=v;document.bod
 const MRB=document.createElement('div');MRB.className='calov r2b';MRB.innerHTML='<div class="ch"><h3>Diámetro 2<i>R</i> de la bobina, con la regla</h3><button class="x" type="button">Cerrar</button></div>';$('.left .card').appendChild(MRB);MRB.querySelector('.x').onclick=()=>mide2R(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')mide2R(false)});
 function reinicio(){mide2R(false);S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(Array.isArray(x.g)&&x.g.length===2&&x.g.every(v=>n(v,.99,1.01))&&n(Math.abs(x.off),.05,.16)))return;LAB={g:x.g.slice(),off:x.off};const i=initState(),p=s.p||{},u=s.u||[],q=(v,a,b,d)=>n(v,a,b)?v:d,m=(v,b)=>Math.round(q(v,0,b,0)/PSTEP)*PSTEP;
- S={ori:s.ori===1?1:0,p:{z:m(p.z,RJ.z),r:m(p.r,RJ.r)},on:s.on!==false,u:[q(u[0],0,12,i.u[0]),q(u[1],0,2,i.u[1])],am:s.am!==false,d:podP('na',s.d)?s.d:i.d,tr:Math.round(q(s.tr,0,2,0)),ac:s.ac?1:0,ce:q(s.ce,-1.5,1.5,0)}}
+ S={ori:s.ori===1?1:0,p:{z:m(p.z,RJ.z),r:m(p.r,RJ.r)},on:s.on!==false,u:[q(u[0],0,12,i.u[0]),q(u[1],0,2,i.u[1])],am:s.am!==false,d:podP('na',s.d)?s.d:i.d,te:s.te!==false,tr:Math.round(q(s.tr,0,2,0)),ac:s.ac?1:0,ce:q(s.ce,-1.5,1.5,0)}}
 /* ================= piezas que se manejan ================= */
 const aRej=()=>{const p=planePt(V3(0,1,0),V3());if(!p)return;const [z,r]=deSc(p);if(z>-.6&&z<RJ.z+.6&&r>-.6&&r<RJ.r+.6)setP(z,r,true)}; // un toque en la rejilla lleva la punta a ese punto
-const KEYS={bob:{des:1,tap:aRej,dbl:()=>[BOB.cen(),.62,-.50,.30]},rej:{des:1,tap:aRej,dbl:()=>{const [x,z]=aSc(11,7);return [V3(x,0,z),.70,0,1.40]}},fu:{dbl:()=>FU.vista()},fus:{des:1,tap:enchufa,dbl:()=>FU.vista()},tes:{dbl:()=>TES.vista()},teS:{des:1,tap(){setAc(!S.ac)},dbl:()=>TES.vista()},
+const KEYS={bob:{des:1,tap:aRej,dbl:()=>[BOB.cen(),.62,-.50,.30]},rej:{des:1,tap:aRej,dbl:()=>{const [x,z]=aSc(11,7);return [V3(x,0,z),.70,0,1.40]}},fu:{dbl:()=>FU.vista()},fus:{des:1,tap:enchufa,dbl:()=>FU.detras()},tew:{des:1,tap:enchufaT,dbl:()=>TES.detras()},tes:{dbl:()=>TES.vista()},teS:{des:1,tap(){setAc(!S.ac)},dbl:()=>TES.vista()},
  son:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const [z0,r0]=deSc(p),a=S.p.z-z0,b=S.p.r-r0;agarra=true;return {move(){const q=planePt(n,h.point);if(q){const [z,r]=deSc(q);setP(z+a,r+b)}},end(){agarra=false;setP(S.p.z,S.p.r,true)}}},dbl:()=>{const [x,z]=aSc(SV.z,SV.r);return [V3(x-.10,CMG.y*.7,z),.62,az,Math.max(el,.55)]}}};
-tag(BOB.B,'bob');tag(SNO.B,'son');tag(FU.B,'fu');tag(FU.SW,'fus');tag(TES.B,'tes');tag(TES.T,'teS');tag(REG.B,'reg');KEYS.reg={tap(){mide2R(true)},dbl:false};
+tag(BOB.B,'bob');tag(SNO.B,'son');tag(FU.B,'fu');tag(FU.SW,'fus');tag(TES.B,'tes');tag(TES.T,'teS');tag(TES.SW,'tew');tag(REG.B,'reg');KEYS.reg={tap(){mide2R(true)},dbl:false};
 [['fv',FU.V,0,.05,1],['fa',FU.A,1,.01,.25]].forEach(([k,V,i,p,r])=>mandoK(k,V,{get:()=>S.u[i],set:v=>setU(i,v),p,r},()=>FU.vista()));
 mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1},()=>TES.vista());mandoK('teZ',TES.Z,{get:()=>S.ce/ZST,set:v=>setCe(v*ZST),p:4,r:1},()=>TES.vista());
 polK(AMM,setDial,enciende);
@@ -127,4 +127,5 @@ mcSl(()=>({l:()=>'<i>ρ</i> = '+cmT(S.p.r),n:'Posición ρ de la sonda',a:0,b:RJ
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.01,g:()=>S.u[1],w:v=>setU(1,v),hl:'fa'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del teslámetro',a:-.5,b:.5,s:.002,f:.01,g:()=>S.ce,w:setCe,hl:'ce'}));
 mcActs([{h:()=>'<span>Girar la sonda</span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span>Medir 2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span>'+(S.on?'Apagar':'Encender')+'<span class="lg"> fuente</span></span>',on:enchufa}]);
-const API={MR,mide2R,ponRegla,mueveRegla,CBO,COR,PRE,SV,K,BOB,SNO,REG,TES,FU,AMM,CUA,HZ,HS,HR,RT,LAY,VIA,MK,coilB,corr,tesla,mide,setP,setOri,setU,enchufa,setTr,setAc,setCe,setDial,enciende,layout,cable,giro,giraLibre,ponSonda,pasa(t,h=.016){quieto=true;for(let q=0;q<t-1e-9;q+=h)paso(h,"pasa");invalidate()},sigue(){quieto=false;invalidate()}};
+//@@FILE atras.js
+const API={MR,mide2R,ponRegla,mueveRegla,CBO,COR,PRE,SV,K,BOB,SNO,REG,TES,FU,AMM,CUA,HZ,HS,HR,RT,LAY,VIA,MK,coilB,corr,tesla,mide,setP,setOri,setU,enchufa,setTr,setAc,setCe,setDial,enciende,enchufaT,layout,cable,giro,giraLibre,ponSonda,pasa(t,h=.016){quieto=true;for(let q=0;q<t-1e-9;q+=h)paso(h,"pasa");invalidate()},sigue(){quieto=false;invalidate()}};

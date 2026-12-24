@@ -4,20 +4,35 @@
    Marco propio: x, el eje (la cara de los bornes mira a +x; la sonda llega por −x); y, arriba; z, delante. El centro del aro, a CMG.y de la mesa.
    Los bloques de los lados quedan algo por debajo del centro: su cara de arriba, a CMG.w de él, así que una regla apoyada en ellos lleva su canto graduado justo por el diámetro */
 const CMG={R:HC.R,y:HC.y,hb:.0470,w:.0260};CMG.yb=CMG.y-CMG.w-CMG.hb/2;CMG.zb=Math.sqrt(CMG.R*CMG.R-(CMG.y-CMG.yb)**2);
+// el plástico negro del zócalo y de los bloques: grano fino y parejo, sin zonas más brillantes que otras, que mirando casi de canto parecían manchas de grasa
+const cmN=mat('#1d1d1e',.50,0,{grain:.000046,gs:.020,cloud:.05,scr:.05,dust:.01,id:'cmn',after:GRIS});
 // los pomos de los tacos, de plástico gris
 const cmP=mat('#807f7b',.48,.04,{grain:.000024,gs:.018,cloud:.22,scr:.30,id:'cmp'});
-// el haz de hilos de emo_hel.js, con cada hilo a la vista desde algo más lejos, como en la foto
-const hiloN=q=>{const m=hiloHz(q),f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=function(s,r){f.call(this,s,r);for(const [a,b] of[['smoothstep(.12,.32,hp)','smoothstep(.27,.50,hp)'],['smoothstep(.12,.36,hp)','smoothstep(.27,.52,hp)']]){if(!s.fragmentShader.includes(a))console.error('hiloN: '+a);s.fragmentShader=s.fragmentShader.replace(a,b)}};m.customProgramCacheKey=function(){return k.call(this)+'n'};return m};
+// El devanado, como en las fotos: hilos iguales, uno al lado de otro, esmaltados en granate. Cada luz de la sala (la ventana y dos tubos del techo) sale como un destello que cruza todo el haz, allí donde el hilo queda de través al reflejo; entre uno y otro, el rojo oscuro del esmalte. uv.x: número de hilo; uv.y: metros a lo largo
+// Mientras algo se mueve, los hilos vistos de lejos se funden antes, para que no hagan aguas; en la foto fina (FINO) se ven todos
+const hiloC=()=>{const W=.955;return mat('#8a2415',.20,.86,{id:'hlc',uv:true,dust:.010,uniforms:{uFi:FINO},head:'uniform float uFi;uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;',frag:`
+vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
+float hu=vUU.x+(texture2D(tN,vec2(vUU.y*.42,vUU.x*.013)).g-.5)*.16,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(mix(.22,.40,uFi),mix(.46,.86,uFi),hp);
+float hq=(fract(hu)*2.-1.)/${W.toFixed(3)},ht=clamp(hq,-.985,.985),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);float hg=texture2D(tN,vec2(vUU.y*.9,vUU.x*.021)).g;
+{float s=texture2D(tN,vec2(vUU.y*9.+hr,hr)).r;diffuseColor.rgb*=mix(1.,.90+.16*hr+.06*(s-.5),1.-smoothstep(.12,.40,hp))*(.94+.12*hg);roughnessFactor*=mix(1.02,.90+.20*hr,1.-hf);}
+// entre hilo e hilo, la sombra
+float hin=1.-smoothstep(1.-min(.9,hp*1.3),1.+hp*1.3,abs(hq)),hv=mix(hin,.94,hf);diffuseColor.rgb=mix(vec3(.010,.0025,.002),diffuseColor.rgb,hv);diffuseColor.rgb*=mix(vec3(1.),vec3(1.25,1.7,1.9),hf);totalEmissiveRadiance+=hf*(.25+clamp(IR.a,0.,1.))*vec3(.0060,.0040,.0030);metalnessFactor*=hv;roughnessFactor=mix(.6,roughnessFactor,hv);
+float hs=mix(.03+.97*smoothstep(.22,.92,hc),.72,hf);hs=mix(.10,hs,hv);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.15)),diffuseColor.rgb,mix(hc,.7,hf));IR*=vec4(vec3(hs),hs);cuF=hv*mix(.55+.45*smoothstep(.2,1.,hc),.86,hf)*(.88+.24*mix(hr,hg,hf));cuA=hA;cuN=hN;`,
+ rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`,
+ after:`{float L=max(radiance.r,max(radiance.g,radiance.b));radiance*=vec3(1.12,.60,.52)*mix(.80,1.10,smoothstep(.35,2.6,L));vec3 T=normalize(cross(cuA,cuN)),V=geometry.viewDir;float s=0.;
+#define FRC(l,w,k) {vec3 H=normalize((viewMatrix*vec4(l,0.)).xyz+V);float a=dot(H,T)/w,b=dot(H,cuA)/.95,c=max(dot(H,cuN),.04);s+=k*(exp(-(a*a+b*b)/(c*c))+.10*exp(-(a*a*.16+b*b)/(c*c)))*step(.04,dot(H,cuN));}
+FRC(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.120,3.6)FRC(vec3(-.180,.930,.320),.070,5.0)FRC(vec3(.520,.800,-.100),.075,3.8)
+{float q=smoothstep(.9,5.2,s);radiance+=mix(vec3(1.10,1.15,.95),vec3(1.05,3.6,2.7),q)*s*cuF*(.25+.75*clamp(IR.a,0.,1.));}}`})};
 const G_PMG=lathe([[0,0],[.0076,0],[.0076,.0066],[.0066,.0078],[0,.0080]],.0007,44,{mod:KN(24,.045),r0:.0072});
 // o.cl: clavijas puestas en los bornes: {1: [color, salida], 2: …}
-function aro(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,y,hb,yb,zb}=CMG,{hx,y0:ty,li}=TIE,hl=hiloN('granate'),prof=v=>hx-(v-ty)*li+.00005,inc=Math.atan(li);
- B.add(G_HAZ,hl,MX(0,y,0));B.add(G_TIE,heZoc).add(rbox(.1120,.0060,.1620,.0011,.013,2),heZoc,MX(0,.0036,0));for(const u of[-1,1])B.add(rbox(.0030,.0034,.1620,.0008,.02,1),heZoc,MX(u*.0545,.0078,0)).add(rbox(.1070,.0034,.0030,.0008,.02,1),heZoc,MX(0,.0078,u*.0795));
+function aro(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,y,hb,yb,zb}=CMG,{hx,y0:ty,li}=TIE,hl=hiloC(),prof=v=>hx-(v-ty)*li+.00005,inc=Math.atan(li);
+ B.add(G_HAZ,hl,MX(0,y,0));B.add(G_TIE,cmN).add(rbox(.1120,.0060,.1620,.0011,.013,2),cmN,MX(0,.0036,0));for(const u of[-1,1])B.add(rbox(.0030,.0034,.1620,.0008,.02,1),cmN,MX(u*.0545,.0078,0)).add(rbox(.1070,.0034,.0030,.0008,.02,1),cmN,MX(0,.0078,u*.0795));
  // taco del pie, con su pomo: ahí se une a otra bobina, que aquí no se pone
- {const v=.0540,X=-(prof(v)+.0040);B.add(rbox(.0240,.0170,.0270,.0016,.01,2),heZoc,MX(X,v,.0170)).add(G_PMG,cmP,mul(MX(X-.0020,v,.0304),AZ))}
+ {const v=.0540,X=-(prof(v)+.0040);B.add(rbox(.0240,.0170,.0270,.0016,.01,2),cmN,MX(X,v,.0170)).add(G_PMG,cmP,mul(MX(X-.0020,v,.0304),AZ))}
  // bloques: el de arriba, curvado con el aro; los de los lados, derechos, con su brazo y su pomo
- B.add(curva(rbox(.0620,.0430,.0430,.0036,.012,3),R*1.15),heZoc,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(0,1,0),V3(1,0,0)).setPosition(0,y+R,0));
+ B.add(curva(rbox(.0620,.0430,.0430,.0036,.012,3),R*1.15),cmN,new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(0,1,0),V3(1,0,0)).setPosition(0,y+R,0));
  const CAR=(()=>{const s=new THREE.Shape();[[0,0],[.0300,0],[.0285,-.0030],[.0040,-.0215],[0,-.0215]].forEach((q,i)=>s[i?'lineTo':'moveTo'](...q));s.closePath();return plancha(s,.0150,.0010,.012)})();
- for(const s of[-1,1]){const z=s*zb;B.add(rbox(.0430,hb,.0440,.0038,.011,3),heZoc,MX(0,yb,z)).add(rbox(.0340,.0150,.0190,.0016,.012,2),heZoc,MX(-.0360,yb+.0045,z)).add(CAR,heZoc,mul(MX(-.0205,yb-.0025,z),new THREE.Matrix4().makeScale(-1,1,1),MX(0,0,-.0075))).add(G_PMG,cmP,mul(MX(-.0420,yb+.0030,z+s*.0094),s>0?AZ:mul(MX(0,0,0,0,Math.PI),AZ)))}
+ for(const s of[-1,1]){const z=s*zb;B.add(rbox(.0430,hb,.0440,.0038,.011,3),cmN,MX(0,yb,z)).add(rbox(.0340,.0150,.0190,.0016,.012,2),cmN,MX(-.0360,yb+.0045,z)).add(CAR,cmN,mul(MX(-.0205,yb-.0025,z),new THREE.Matrix4().makeScale(-1,1,1),MX(0,0,-.0075))).add(G_PMG,cmP,mul(MX(-.0420,yb+.0030,z+s*.0094),s>0?AZ:mul(MX(0,0,0,0,Math.PI),AZ)))}
  // bornes, con su número, en la cara de fuera
  const F=v=>mul(MX(prof(v),v,0,0,Math.PI/2),MX(0,0,0,-inc)),b=HC.yb,zq=.0110;O.cl={};for(const n of[1,2]){const m=mul(F(b),MX((n===1?-1:1)*zq,0,.0001));hemb(B,m,'k');const c=(o.cl||{})[n];if(c)O.cl[n]=clav(B,mul(m,MX(0,0,.0017)),c[0],c[1]);
   rotulo(B,.0090,.0090,16,(x,W,H)=>{x.fillStyle='#e4e2da';x.fillRect(0,0,W,H);x.fillStyle='#23262a';tx(x,String(n),W/2,H/2+2.5,6.8,'center',700)},'cmb'+n,mul(F(b),MX((n===1?-1:1)*(zq+.0130),0,.00025)))}
