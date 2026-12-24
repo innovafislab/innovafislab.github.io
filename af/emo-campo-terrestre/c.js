@@ -18,7 +18,7 @@ const RIN={DCA200m:1,DCA20m:10,'DCA200µ':1e3,'DCA20µ':1e4};
 function solve(){const [u,f,a,b]=AJ();if(!S.on)return {I:0,V:0,lim:0};let r=.01;if(S.jk){r=RIN[S.d];if(!r||!S.fus)return {I:0,V:u+f,lim:0}}const R=RCO+RLD+r,i=(u+f)/R,l=a+b,m=i>l+1e-9;return {I:m?l:i,V:m?l*R:u+f,lim:m&&u+f>.05}}
 const gauss=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
 let I0=0;const HI=new THREE.Matrix4(),loc=p=>p.clone().applyMatrix4(HI);
-function mide(){let r=solve();if(S.jk&&r.I>.21&&S.fus){S.fus=0;SON.salto(A1.g.position,.35);r=solve();sig()}I0=r.I;SRC.cv(S.on&&!r.lim);SRC.cc(S.on&&r.lim);if(SRC.marca(r.I,r.V))invalidate();
+function mide(){let r=solve();if(S.jk&&r.I>.21&&S.fus){S.fus=0;SON.tope(A1.g.position,.6);r=solve();sig()}I0=r.I;SRC.cv(S.on&&!r.lim);SRC.cc(S.on&&r.lim);if(SRC.marca(r.I,r.V))invalidate();
  const p=podP(S.d),am=p.fn==='OHM'||p.fn==='CAP'?null:p.fn==='DCA'&&(p.id==='DCA10')===!S.jk?I0*LAB.gA*(1+gauss()*.0004):0;let ch=A1.lee(am);
  // teslámetro: la componente del campo a lo largo de la sonda, más el desajuste del cero
  const q=PSO,b=cBob(q[0],HC.y,q[1]),v=S.ac?0:b[0]*I0*1e3*LAB.gT+LAB.off+S.z*ZST+gauss()*.0030;ch=TES.lee(v,S.tr)||ch;
@@ -32,17 +32,16 @@ function reposa(){const [a,b]=campoAg();psi=Math.atan2(b,a);om=0;MAG.aguja(psi)}
 function oscila(dt){const [a,b]=campoAg(),eq=Math.atan2(b,a),kB=Math.hypot(a,b)/LAB.be,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;let mv=false;for(let i=0;i<n;i++){const d=Math.atan2(Math.sin(psi-eq),Math.cos(psi-eq));if(Math.abs(om)<.02&&Math.abs(Math.sin(d))*kB<NFR){om=0;continue}om+=(-NW0*NW0*kB*Math.sin(d)-NGM*om)*h;psi+=om*h;mv=true}if(mv)MAG.aguja(psi);return mv}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
-let gT=0;
 // los cuatro mandos de la fuente: q, cuál (0, tensión; 1, tensión fina; 2, corriente; 3, corriente fina)
 const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setF(q,v){v=cl(v,0,MF[q][1]);if(v===AJ()[q])return;AJ()[q]=v;SRC[MF[q][0]].pon(v);mide();sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRC.pon(v);SON.boton(SRC.g.position,1.1);TES.ya();mide();sig()}
-function setDial(id){if(S.d===id)return;S.d=id;A1.set(id);SON.muesca(A1.g.position,.7,1.4);mide();sig()}
-function setJk(v){v=v?1:0;if(v===S.jk)return;S.jk=v;A1.jm.position.x=v?A1.jx:0;cable('P1');COR.pon();SON.saca(A1.g.position);setTimeout(()=>SON.enchufa(A1.g.position,.9),130);if(v&&S.d==='DCA10')setDial('DCA200m');else if(!v&&S.d!=='DCA10')setDial('DCA10');mide();sig()}
+function setDial(id){if(S.d===id)return;S.d=id;A1.set(id);SON.dial(A1.g.position);mide();sig()}
+function setJk(v){v=v?1:0;if(v===S.jk)return;S.jk=v;A1.jm.position.x=v?A1.jx:0;cable('P1');COR.pon();SON.cambia(A1.g.position);if(v&&S.d==='DCA10')setDial('DCA200m');else if(!v&&S.d!=='DCA10')setDial('DCA10');mide();sig()}
 function fusible(){if(S.fus)return;S.fus=1;SON.enchufa(A1.g.position);mide();sig()}
-function setTr(v){v=cl(Math.round(v),0,2);if(v===S.tr)return;S.tr=v;TES.R.pon(v);TES.ya();SON.muesca(TES.g.position,.8,1.2);mide();sig()}
-function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.palanca(TES.g.position,.7);mide();sig()}
+function setTr(v){v=cl(Math.round(v),0,2);if(v===S.tr)return;S.tr=v;TES.R.pon(v);TES.ya();SON.muesca(TES.g.position,.9);mide();sig()}
+function setAc(v){S.ac=v?1:0;TES.sw(S.ac);TES.ya();SON.bascula(TES.g.position,.6);mide();sig()}
 function setZ(a){a=cl(a,-120,120);if(a===S.z)return;S.z=a;TES.Z.pon(a);TES.ya();mide();sig()}
-function setPhi(a){a=cl(a,-30,30);if(a===S.phi)return;S.phi=a;coloca();const t=performance.now();if(t-gT>60){gT=t;SON.roce({f:[['bandpass',620+200*Math.random(),1.6]],v:.05,a:.008,d:.05,p:MAG.g.position})}sig()}
+function setPhi(a){a=cl(a,-30,30);if(a===S.phi)return;S.phi=a;coloca();sig()}
 /* ----- el relevo de la sonda y la brújula: de 0 (la sonda en el centro) a 1 (la brújula en el centro). La sonda se retira a lo largo del eje, con su soporte; después la brújula, levantada con la mano, pasa por encima del travesaño y se posa ----- */
 const SALI=.150,ZPA=-.3050,PSO=[0,0];let ex=0,tau=0,rolX=0;
 function coloca(){const u=ex,x=SALI*sst(0,.40,u),li=.2900*sst(.34,.52,u)*(1-sst(.76,.94,u)),zm=ZPA*(1-sst(.48,.78,u)),a=HEL.g.rotation.y,f=S.phi*DEG*sst(.85,.94,u),[mx,mz]=LAY[LK].ma,k=1-sst(.30,.50,u),q=hacia(HEL.W,mx*k-BR.pz*Math.sin(f),0,zm+mz*k-BR.pz*(1-Math.cos(f)));
@@ -50,7 +49,7 @@ function coloca(){const u=ex,x=SALI*sst(0,.40,u),li=.2900*sst(.34,.52,u)*(1-sst(
  MAG.sit(q.x,q.z,a-f,li);MAG.incl(tau)}
 function setPart(p){if(p===S.part)return;const a=S.part;S.part=p;MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));
  // antes de tocar el montaje, la fuente se apaga; en la parte I vuelve a hacer falta encendida
- if(p&&S.on){S.on=0;SRC.pon(0);SON.boton(SRC.g.position,1.1)}if((a===0)!==(p===0))SON.metal(SOA.g.position,.35);TES.ya();rotT();mide();sig()}
+ if(p&&S.on){S.on=0;SRC.pon(0);SON.boton(SRC.g.position,1.1)}TES.ya();rotT();mide();sig()}
 // el rótulo del teslámetro solo vale mientras la sonda está en el centro
 const rotT=()=>{RT.tes.visible=!S.part};
 /* ================= disposición y cables ================= */
@@ -73,7 +72,7 @@ function applyState(){MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));SRC.pon(S.on);A1.
 function paso(dt){let mv=false;const X=S.part?1:0,T=S.part===2?1:0;if(ex!==X){const a=ex,d=dt/3.0;ex=Math.abs(X-ex)<=d?X:ex+Math.sign(X-ex)*d;coloca();mv=true;
   // al apoyarse, cada cosa suena donde toca la mesa
   const cr=(q)=>(a<q&&ex>=q)||(a>q&&ex<=q);if(cr(X?.93:.35))SON.apoya(MAG.g.position,1);if(cr(X?.38:.02))SON.apoya(SOA.g.position,.8)}
- const t1=T*Math.PI/2;if(tau!==t1&&(T===0||ex===1)){const d=dt*1.9;tau=Math.abs(t1-tau)<=d?t1:tau+Math.sign(t1-tau)*d;rolX=tau/(Math.PI/2);coloca();if(tau===t1)SON.muesca(MAG.g.position,.5,1.1);mv=true}
+ const t1=T*Math.PI/2;if(tau!==t1&&(T===0||ex===1)){const d=dt*1.9;tau=Math.abs(t1-tau)<=d?t1:tau+Math.sign(t1-tau)*d;rolX=tau/(Math.PI/2);coloca();if(tau===t1)SON.tope(MAG.g.position,.5);mv=true}
  if(oscila(dt))mv=true;if(SRC.paso(dt))mv=true;
  if(AUGON){if(!AUG.visible)campos();const k=Math.min(1,Math.sqrt(I0/1.1));for(const l of LFB)l.m.opacity=.75*k;LFB.letra.material.opacity=k;if(I0>1e-3){COR.anda(true,dt);COD.anda(true,dt);mv=true}else{COR.anda(false,0);COD.anda(false,0)}}else if(AUG.visible){AUG.visible=false;COR.anda(false,0);COD.anda(false,0);mv=true}return mv}
 /* ----- corriente por los devanados y líneas de los dos campos (se calculan la primera vez que se piden) ----- */

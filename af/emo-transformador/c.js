@@ -18,19 +18,19 @@ function solve(){const N1=TAPV[S.n[0]],N2=TAPV[S.n[1]],E=S.trip||SRC.sinRed?0:FT
 let NOW={I1:0,I2:0,V1:0,V2:0,B:0},tT=0;
 function mide(){NOW=solve();const r=NOW,p=POL.map(o=>podP(o.pos)),am=(i,I)=>p[i].fn==='OHM'||p[i].fn==='CAP'?null:p[i].id==='ACA10'?I*LAB.g[i]:0;let ch=A1.lee(am(0,r.I1));ch=A2.lee(am(2,r.I2))||ch;ch=VM.lee(p[1].fn==='OHM'||p[1].fn==='CAP'?null:p[1].fn==='ACV'?(S.sw?r.V2:r.V1)*LAB.g[1]:0)||ch;const k=r.I1/3,k2=r.I2/3;for(const n of['P1','P2','P3','P4'])COR.set(n,k);COR.set('G1',-k2);COR.set('G2',-k2);zumba();if(ch)refresca();return ch}
 // el núcleo zumba al doble de la frecuencia de la red, tanto más cuanto más se imana
-SON.capa('nuc',{osc:[[100,1],[200,.52],[300,.30],[400,.20],[500,.10],[600,.09],[800,.04]],g:.030,p:()=>NUC.g.position});
-function zumba(){SON.pon('nuc',Math.min(1.6,Math.pow(NOW.B/.75,2)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
+SON.capa('nuc',{b:'nucleo',g:.22,p:()=>NUC.g.position});
+function zumba(){SON.pon('nuc',Math.min(1,Math.pow(NOW.B/.75,1.3)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
 // la red fluctúa un poco; si por la fuente pasan más de 5 A, el disyuntor salta al cabo de un momento
 setInterval(()=>{if(document.hidden)return;RED=cl(RED+(Math.random()-.5)*.0012,.997,1.003);mide();if(NOW.I1>5.5){if(++tT>1){tT=0;S.trip=1;SRC.salta(1);SON.salto(SRC.g.position);mide();sig()}}else tT=0},1100);
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};SRC.alRed=()=>{tT=0;mide();sig()};
 function setTap(i){i=cl(Math.round(i),0,6);if(i===S.tap)return;S.tap=i;SON.saca(SRC.g.position);mide();sig()}
 function setRh(u){u=cl(u,0,1);if(u===S.rh)return;SON.cursor(RHE.g.position,(u-S.rh)*.27);S.rh=u;RHE.set(u);mide();sig()}
-function setN(s,i){i=cl(Math.round(i),1,7);if(i===S.n[s])return;S.n[s]=i;CLB[s].pon(i);cablesB(s);SON.saca(NUC.g.position);SON.enchufa(NUC.g.position,.9);mide();sig()}
+function setN(s,i){i=cl(Math.round(i),1,7);if(i===S.n[s])return;S.n[s]=i;CLB[s].pon(i);cablesB(s);SON.cambia(NUC.g.position);mide();sig()}
 function setSw(v){if(v===S.sw)return;S.sw=v;SON.palanca(SWB.g.position);mide();sig()}
-function setDial(i,id){if(S.d[i]===id)return;S.d[i]=id;POL[i].set(id);SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
+function setDial(i,id){if(S.d[i]===id)return;S.d[i]=id;POL[i].set(id);SON.dial(POL[i].g.position);mide();sig()}
 // si no ha saltado, el botón solo se hunde un poco
-function rearma(){if(!S.trip){SRC.aprieta();SON.boton(SRC.g.position,.6);return}S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.2);mide();sig()}
+function rearma(){if(!S.trip){SRC.aprieta();SON.boton(SRC.g.position,.6);return}S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.1);mide();sig()}
 function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;secu();COR.pon();if(a!==b)for(const q of[A2,NUC])b?SON.enchufa(q.g.position):SON.saca(q.g.position);mide();sig()}
 // en la parte II el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
 function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb.visible=on;if(on){cable('G1');cable('G2')}else{const p=hacia(NUC.W,0,.0001,0);HZ.quita('G1',p);HZ.quita('G2',p)}}

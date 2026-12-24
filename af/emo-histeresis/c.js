@@ -25,11 +25,11 @@ let tS=0;const sigue=()=>{clearTimeout(tS);let n=0;const f=()=>{mide();if(++n<6)
 function setI(v){v=cl(v,0,2);if(v===S.i)return;S.i=v;SRB.A.pon(v);sig()}
 function setV(v){v=cl(v,0,12);if(v===S.v)return;S.v=v;SRB.V.pon(v);sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRB.pon(v);SON.boton(SRB.g.position,1.1);sig()}
-function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.muesca(MIB.g.position,1,.8);sig()}
+function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.dial(MIB.g.position);sig()}
 // invertir la conexión: la clavija roja y la azul cambian de borne
 function invierte(){if(!listo())return;S.inv=S.inv?0:1;for(const q of MOV)q.va();sig()}
 // cambiar de núcleo: antes, la corriente a cero
-function setPart(p){if(p===S.part||D.rel)return;desde();S.part=p;if(S.i){S.i=0;SRB.A.pon(0)}actua();D.rel={a:D.k,b:p,u:0};SON.saca(PIE.g.position,.7);sig()}
+function setPart(p){if(p===S.part||D.rel)return;desde();S.part=p;if(S.i){S.i=0;SRB.A.pon(0)}actua();D.rel={a:D.k,b:p,u:0};sig()}
 /* ----- piezas en movimiento ----- */
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4(),UP=V3(0,1,0);
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -48,10 +48,10 @@ function coloca(k,v,E=LAY[LK].es){const N=NUH[k],H=N.H,yp=HI.b0+H,Q=LAY[LK],a0=P
 // el núcleo k, con su yugo encima, de pie en la mesa: P, [x, z, giro]; h, lo que está levantado
 function espera(k,P,h=0){const N=NUH[k];pon(N.U,mul(MX(P[0],.0004+h,P[1]),MX(0,0,0,0,P[2])));pon(N.Y,mul(MX(P[0],N.H+.0008+h,P[1]),MX(0,0,0,0,P[2])))}
 const lerp=(a,b,t)=>a+(b-a)*t;
-function relevo(dt){const R=D.rel;if(!R)return false;const a=R.u;R.u=Math.min(2,a+dt/2.0);const u=R.u,g=PIE.g.position;if(u<1)coloca(R.a,u,LAY[LK].et);else{const L=LAY[LK],t=sst(.46,.90,u-1);espera(R.a,L.et.map((q,i)=>lerp(q,L.es[i],t)),.012*Math.min(1,4*t,4*(1-t)));if(a<1)SON.golpe([[1650,.050,.10],[2850,.030,.08],[720,.04,.05]],.9,NUH[R.a].U.g.position);coloca(R.b,2-u)}
- for(const [t,f] of[[.90,()=>SON.golpe([[1500,.040,.09],[2600,.025,.07]],.8,NUH[R.a].U.g.position)],[1.52,()=>SON.golpe([[900,.030,.05],[1700,.018,.04]],.7,g)],[1.76,()=>SON.golpe([[700,.020,.04]],.6,g)],[1.90,()=>SON.golpe([[1500,.040,.09],[2600,.025,.07]],.6,NUH[R.a].U.g.position)]])if(a<t&&u>=t)f();
+function relevo(dt){const R=D.rel;if(!R)return false;const a=R.u;R.u=Math.min(2,a+dt/2.0);const u=R.u,g=PIE.g.position;if(u<1)coloca(R.a,u,LAY[LK].et);else{const L=LAY[LK],t=sst(.46,.90,u-1);espera(R.a,L.et.map((q,i)=>lerp(q,L.es[i],t)),.012*Math.min(1,4*t,4*(1-t)));if(a<1)SON.hierro(NUH[R.a].U.g.position);coloca(R.b,2-u)}
+ for(const [t,f] of[[.90,()=>SON.hierro(NUH[R.a].U.g.position,.8)],[1.52,()=>SON.hierro(g,.6)],[1.76,()=>SON.capsula(g,.6)],[1.90,()=>SON.hierro(NUH[R.a].U.g.position,.6)]])if(a<t&&u>=t)f();
  for(const k of['A2','P1','A3'])cable(k);cableS();
- if(u>=2){espera(R.a,LAY[LK].es);desde();D.k=R.b;D.rel=null;SON.golpe([[1850,.060,.12],[3100,.035,.09],[820,.05,.06]],1,g);D.I=0;COR.pon();if(BAKE.done)BAKE.request(520);sig()}return true}
+ if(u>=2){espera(R.a,LAY[LK].es);desde();D.k=R.b;D.rel=null;SON.yugo(g);D.I=0;COR.pon();if(BAKE.done)BAKE.request(520);sig()}return true}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; nu: núcleo; es: dónde espera el otro núcleo; et: donde se deja un momento el que sale; al: cuánto se levanta al llevarlo; ph: giro de la sonda con su soporte; gp: cuánto se aparta la sonda (rad). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{nu:[.000,.105,-.14],srb:[-.300,-.195,.13],te:[.352,-.205,-.24],mb:[-.285,.215,.09],es:[.268,.250,-.32],et:[.085,.335,-.10],al:0,ph:0,gp:.95},

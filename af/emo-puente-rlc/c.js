@@ -29,7 +29,7 @@ const resuena=()=>{mcSync();for(const t of[0,70,250,700])setTimeout(oir,t)};SON.
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();oir();invalidate()};GEN.alRed=()=>sig();
 const ent=(v,n)=>cl(Math.round(v),0,n);
-function setX(v){v=cl(v,20,980);if(Math.abs(v-S.x)<1e-4)return;SON.desliza(CUR.g.position,Math.abs(v-S.x)/1000);S.x=v;ponCur();sig()}
+function setX(v){v=cl(v,20,980);if(Math.abs(v-S.x)<1e-4)return;S.x=v;ponCur();sig()}
 // el cursor va solo, deslizándose, hasta un punto de la escala
 function vaX(v){D.xo=cl(v,20,980);invalidate()}
 function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(GEN.g.position);sig()}
@@ -48,7 +48,7 @@ function traslada(O,m,o){const q=Object.assign({O,m,u:1,w:0,A:new THREE.Matrix4(
  q.pon=()=>{pon(O,m());if(q.cab)cable(q.cab)};
  q.sale=(t=0)=>{q.A.copy(O.W);q.C=null;q.u=0;q.w=t};
  q.paso=dt=>{if(q.u>=1)return false;if(q.w>0){q.w-=dt;return true}if(q.u===0)SON.saca(O.g.position.clone());const a=q.u;q.u=Math.min(1,a+dt/q.T);const B=m(),u=q.u,k1=sst(0,.26,u),k2=sst(.16,.80,u),k3=1-sst(.70,1,u);eje(q.A,n);eje(B,w);q.A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);PA.addScaledVector(n,q.h);PB.addScaledVector(w,q.h);if(!q.C){const l=PA.distanceTo(PB);q.C=new THREE.CatmullRomCurve3([PA.clone(),PA.clone().lerp(PB,.5).add(V3(0,l*.14,0)),PB.clone()],false,'centripetal')}q.C.getPointAt(k2,PA);PA.addScaledVector(n,q.h*(k1-1)).addScaledVector(w,q.h*(k3-1));QA.slerp(QB,k2);MB.compose(PA,QA,ES);pon(O,MB);if(q.cab)cable(q.cab);
-  if(a<.93&&u>=.93){if(q.en===0)SON.tecla(O.g.position.clone(),1.4);else SON.enchufa(O.g.position.clone())}if(u>=1){q.pon();llega()}return true};return q}
+  if(a<.93&&u>=.93){if(q.en===0)SON.capsula(O.g.position.clone(),.8);else SON.enchufa(O.g.position.clone())}if(u>=1){q.pon();llega()}return true};return q}
 function llega(){if(MOV.some(q=>q.u<1))return;COR.pon();mcSync()}
 const Z4=MX(0,0,.0004);
 // cápsulas: en la caja, la conocida entre el nudo del centro y el de la derecha, y la desconocida entre el de la izquierda y el del centro; las demás, tumbadas en la mesa

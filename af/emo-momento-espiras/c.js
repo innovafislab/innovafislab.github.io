@@ -16,7 +16,7 @@ const TMX=3.1e-3*TB.br,TMI=-.15e-3*TB.br; // hasta dónde se puede girar el índ
 // la barra: un péndulo de torsión con algo de amortiguamiento y dos topes. f: giro desde su señal; w: velocidad
 const W0=2*Math.PI/2.1,ZET=.30;
 const eqT=f=>(S.T*LAB.kt+S.z+S.dz-parM(D.a*DEG+f))/TBK-f;
-function barra(dt){const n=Math.max(1,Math.ceil(dt/.005)),h=dt/n;let mv=false;for(let i=0;i<n;i++){const e=eqT(D.f);if(Math.abs(D.w)<.0008&&(Math.abs(e)<.0003||Math.abs(D.f)>=TB.fm&&e*D.f>0)){D.w=0;continue}D.w+=(W0*W0*e-2*ZET*W0*D.w)*h;D.f+=D.w*h;mv=true;if(Math.abs(D.f)>TB.fm){D.f=Math.sign(D.f)*TB.fm;if(D.w*D.f>0){if(Math.abs(D.w)>.12)SON.golpe([[1850,.030,.05],[3900,.016,.03],[620,.03,.03]],Math.min(1,Math.abs(D.w)),BAL.g.position);D.w*=-.12}}}if(mv){BAL.gira(D.f);cuelga();hilos()}return mv}
+function barra(dt){const n=Math.max(1,Math.ceil(dt/.005)),h=dt/n;let mv=false;for(let i=0;i<n;i++){const e=eqT(D.f);if(Math.abs(D.w)<.0008&&(Math.abs(e)<.0003||Math.abs(D.f)>=TB.fm&&e*D.f>0)){D.w=0;continue}D.w+=(W0*W0*e-2*ZET*W0*D.w)*h;D.f+=D.w*h;mv=true;if(Math.abs(D.f)>TB.fm){D.f=Math.sign(D.f)*TB.fm;if(D.w*D.f>0){if(Math.abs(D.w)>.12)SON.tope(BAL.g.position,Math.min(1,Math.abs(D.w)));D.w*=-.12}}}if(mv){BAL.gira(D.f);cuelga();hilos()}return mv}
 const quieta=()=>{for(let i=0;i<4000;i++)if(!barra(.02))break};
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();D.tl=9;invalidate()};SRB.alRed=()=>sig();
@@ -27,11 +27,11 @@ function setLb(v){v=cl(v,0,2);if(v===S.lb)return;S.lb=v;SRB.A.pon(v);sig()}
 const MF=[['V',18],['Vf',1],['A',5],['Af',.3]];function setGe(q,v){v=cl(v,0,MF[q][1]);if(v===S.ge[q])return;S.ge[q]=v;SRE[MF[q][0]].pon(v);sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRB.pon(v);SON.boton(SRB.g.position,1.1);sig()}
 function setOe(v){v=v?1:0;if(v===S.oe)return;S.oe=v;SRE.pon(v);SON.boton(SRE.g.position,1.1);sig()}
-function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.muesca(MIB.g.position,1,.8);sig()}
-function setDe(id){if(id===S.de)return;S.de=id;MIE.set(id);SON.muesca(MIE.g.position,1,.8);sig()}
+function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.dial(MIB.g.position);sig()}
+function setDe(id){if(id===S.de)return;S.de=id;MIE.set(id);SON.dial(MIE.g.position);sig()}
 // los hilos de la espira no quedan igual después de tocarla: el cero se mueve un poco
 const desaj=()=>{S.dz=(Math.random()<.5?-1:1)*(6+13*Math.random())*1e-6};
-function setAn(a){a=cl(Math.round(a/15)*15,0,90);if(a===S.a)return;S.a=a;desaj();SON.muesca(BAL.g.position,.55,1.5);sig()}
+function setAn(a){a=cl(Math.round(a/15)*15,0,90);if(a===S.a)return;S.a=a;desaj();SON.muesca(BAL.g.position,.45);sig()}
 function setE(i){if(i===S.e)return;S.e=i;desaj();sig()}
 function setPart(p){if(p===S.part)return;S.part=p;if(!PAR[p].includes(S.e))setE(PAR[p][0]);if(p>1)setAn(90);sig()}
 // el índice vuelve solo al cero de la escala
@@ -44,7 +44,7 @@ function cuelga(){if(cu>=0)pon(ESQ[cu],enH())}
 function pose(i,u){const o=ESQ[i];if(u>=1){pon(o,enH());return}const A=o.pie(...LAY[LK].es[i]),B=enH();if(u<=0){pon(o,A);return}
  const c=o.c,k1=sst(0,.18,u),k2=sst(.10,.86,u),k3=sst(.84,1,u);A.decompose(PA,QA,VS);B.decompose(PB,QB,VS);const a=V3(0,-c,0).applyQuaternion(QA).add(PA),b=V3(0,-c,0).applyQuaternion(QB).add(PB).addScaledVector(UP,-.034),t=LK==='T'?.092:0,C=new THREE.CatmullRomCurve3([a.clone().addScaledVector(UP,.050+t*.4),a.clone().lerp(hacia(HEL.W,-.250,HC.y-.030,.02),.55).addScaledVector(UP,.030+t),hacia(HEL.W,-.215,HC.y-.030,.01),hacia(HEL.W,-.080,b.y,0),b],false,'centripetal'),p=C.getPointAt(k2);p.addScaledVector(UP,.050*(k1-1)+.034*k3);QA.slerp(QB,sst(.10,.62,u));p.add(V3(0,c,0).applyQuaternion(QA));MB.compose(p,QA,ES);pon(o,MB)}
 function relevo(dt){if(cu===S.e&&us[cu]===1)return false;const p0=BAL.g.position;let mv=false;
- for(let i=0;i<ESP.length;i++)if(i!==S.e&&us[i]>0){const a=us[i];if(a===1){SON.saca(p0,.7);cu=-1;sig()}us[i]=Math.max(0,a-dt/1.45);pose(i,us[i]);if(us[i]===0){SON.golpe([[2100,.020,.05],[3300,.012,.04],[900,.02,.03]],.8,ESQ[i].g.position);if(BAKE.done)BAKE.request(520)}mv=true}
+ for(let i=0;i<ESP.length;i++)if(i!==S.e&&us[i]>0){const a=us[i];if(a===1){SON.saca(p0,.7);cu=-1;sig()}us[i]=Math.max(0,a-dt/1.45);pose(i,us[i]);if(us[i]===0){SON.capsula(ESQ[i].g.position,.8);if(BAKE.done)BAKE.request(520)}mv=true}
  if(!mv&&us[S.e]<1){const a=us[S.e];us[S.e]=Math.min(1,a+dt/1.45);pose(S.e,us[S.e]);if(a<.95&&us[S.e]>=.95)SON.enchufa(p0,.7);if(us[S.e]===1){cu=S.e;if(BAKE.done)BAKE.request(520);sig()}mv=true}return mv}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; hel: bobinas y, con ellas, la balanza; es: espiras que esperan, [x, z, hacia dónde apuntan las patas]. S: pantalla apaisada; T: móvil en vertical, en profundidad

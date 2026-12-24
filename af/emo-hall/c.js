@@ -29,8 +29,8 @@ function setMo(v){v=v?1:0;if(v===S.mo)return;desde();S.mo=v;AMP.modo(v);SON.mues
 function setZe(v){v=cl(v,-20,20);if(v===S.ze)return;desde();S.ze=v;AMP.Z.pon(v);sig()}
 function setGa(v){v=cl(Math.round(v),0,5);if(v===S.ga)return;desde();S.ga=v;AMP.A.pon(v);SON.muesca(AMP.g.position,1);sig()}
 function setTc(v){v=cl(Math.round(v),0,4);if(v===S.tc)return;desde();S.tc=v;AMP.T.pon(v);SON.muesca(AMP.g.position,1);sig()}
-function setDi(id){if(id===S.di)return;S.di=id;MIP.set(id);SON.muesca(MIP.g.position,1,.8);sig()}
-function setDu(id){if(id===S.du)return;S.du=id;MUV.set(id);SON.muesca(MUV.g.position,1,.8);sig()}
+function setDi(id){if(id===S.di)return;S.di=id;MIP.set(id);SON.dial(MIP.g.position);sig()}
+function setDu(id){if(id===S.du)return;S.du=id;MUV.set(id);SON.dial(MUV.g.position);sig()}
 let tBo=0;const boton=()=>{AMP.pulsa(1);SON.boton(AMP.g.position,.9);clearTimeout(tBo);tBo=setTimeout(()=>{AMP.pulsa(0);invalidate()},160);invalidate()};
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro, altura]; nu: el electroimán, con la placa y el soporte

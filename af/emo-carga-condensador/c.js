@@ -16,7 +16,7 @@ const cerr=()=>D.sw===S.sw&&!MOV.some(q=>q.ci&&q.u<1);
 // carga o descarga durante dt segundos: solución exacta mientras no cambia nada
 function fisica(dt){if(!cerr()){D.I=0;return}const E=S.sw?0:fem(),R=Rs(),u=uC(),v=E+(u-E)*Math.exp(-dt/(R*Cs()));if(S.c){S.u[1]=v;if(S.c===2)S.u[2]=v}else S.u[0]=v;D.I=(E-v)/R}
 /* ================= mover cosas ================= */
-const sig=()=>{mcSync();D.ch=true;D.tl=9;invalidate()},PCR=()=>CRO.g.position;SON.pitido=(p,v)=>SON.golpe([[4096,.055,.10],[8192,.010,.07]],v,p);
+const sig=()=>{mcSync();D.ch=true;D.tl=9;invalidate()},PCR=()=>CRO.g.position;
 // el conmutador cambia de contacto y, a la vez, el cronómetro arranca desde cero. Si una clavija está en el aire, se espera a que entre
 function conmuta(){if(MOV.some(q=>q.u<1)){D.pend=1;return}S.sw=S.sw?0:1;S.t=0;S.run=1;S.pa=null;if(S.vel===0)S.vel=1;SON.palanca(SWB.g.position);setTimeout(()=>SON.pitido(PCR(),1),30);sig()}
 // antes de cambiar un elemento: conmutador en b y cronómetro a cero, listo para la siguiente carga
@@ -29,10 +29,10 @@ function setV(v,k){v=cl(Math.round(v*20)/20,0,12);if(v===S.V)return;S.V=v;if(!k)
 function setA(v){v=cl(v,0,2);if(v===S.A)return;S.A=v;SRC.A.pon(v);SRC.lim(con()&&v<=.004);sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;SRC.pon(v);SRC.lim(con()&&S.A<=.004);SON.boton(SRC.g.position);sig()}
 SRC.alRed=()=>{SRC.lim(con()&&S.A<=.004);sig()};
-function setDial(id){if(id===S.d)return;S.d=id;MET.set(id);SON.muesca(MET.g.position,1,.8);sig()}
-function setVel(v){S.vel=v;MET.ms=v>1?110:330;SON.tecla(null,.25);sig()}
-function cronoD(){S.run=S.run?0:1;S.pa=null;CRO.pulsa(1);SON.pitido(PCR(),1);sig()}
-function cronoI(){if(S.pa!==null)S.pa=null;else if(S.run)S.pa=S.t;else S.t=0;CRO.pulsa(0);SON.pitido(PCR(),.8);sig()}
+function setDial(id){if(id===S.d)return;S.d=id;MET.set(id);SON.dial(MET.g.position);sig()}
+function setVel(v){S.vel=v;MET.ms=v>1?110:330;sig()}
+function cronoD(){S.run=S.run?0:1;S.pa=null;CRO.pulsa(1);SON.boton(PCR(),.6);SON.pitido(PCR(),1);sig()}
+function cronoI(){if(S.pa!==null)S.pa=null;else if(S.run)S.pa=S.t;else S.t=0;CRO.pulsa(0);SON.boton(PCR(),.6);SON.pitido(PCR(),1);sig()}
 function setPart(p){if(p===S.part)return;S.part=p;const q=PAR[p];prepara();setC(q.c);setN(q.n);setV(q.V,1);if(!S.on)setOn(1);sig()}
 const NUM=['una resistencia','dos resistencias','tres resistencias','cuatro resistencias'],rotulos=()=>RT.rc.pon('R = '+S.n+' MΩ,  C = '+NOC[S.c]+' µF',NUM[S.n-1]+' de 1 MΩ'+(S.n>1?' en serie':''));
 /* ----- clavijas y puentes que cambian de sitio: salen de donde están, van por el aire y entran en el nuevo ----- */

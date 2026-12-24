@@ -34,8 +34,8 @@ const oscSync=()=>{const k=[S.on,cu,pl===1,S.td,S.vd,S.px.toFixed(3),S.py.toFixe
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();oscSync();invalidate()};
 const ent=(v,n)=>cl(Math.round(v),0,n);
-function setTd(v){v=ent(v,19);if(v===S.td)return;S.td=v;OSC.T.pon(v);SON.muesca(OSC.g.position,.8,1.1);sig()}
-function setVd(v){v=ent(v,9);if(v===S.vd)return;S.vd=v;OSC.V.pon(v);SON.muesca(OSC.g.position,.8,1.3);sig()}
+function setTd(v){v=ent(v,19);if(v===S.td)return;S.td=v;OSC.T.pon(v);SON.muesca(OSC.g.position);sig()}
+function setVd(v){v=ent(v,9);if(v===S.vd)return;S.vd=v;OSC.V.pon(v);SON.muesca(OSC.g.position);sig()}
 function setPx(v){v=cl(v,-5,5);if(v===S.px)return;S.px=v;OSC.X.pon(v);sig()}
 function setPy(v){v=cl(v,-4,4);if(v===S.py)return;S.py=v;OSC.Y.pon(v);sig()}
 function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(GEN.g.position);sig()}
@@ -57,11 +57,11 @@ function clavijas(){const i=cu>=0?cu:S.c,o=SOS[i],D=lying(i);for(const p of PLG)
   const k1=sst(0,.66,pl),k2=sst(.60,1,pl);m0.decompose(PA,QA,VC);m1.decompose(PB,QB,VC);const n=rumbo(m1,0,0,1);PB.addScaledVector(n,.030*(1-k2));PA.lerp(PB,k1);PA.y+=.030*Math.sin(Math.PI*k1)*(1-k2);QA.slerp(QB,k1);MB.compose(PA,QA,ES);pon(p,MB)}cable('Y1');cable('Y2')}
 const lying=i=>{const o=SOS[i];return mul(EXC.W,MX(-EXB.L/2-.0006,SO.ch,0),TIE)};
 function relevo(dt){if(cu===S.c&&pl===1&&us[cu]===1)return false;const p0=EXC.g.position;
- if(cu!==S.c&&pl>0){if(pl===1){SON.saca(p0);SON.saca(p0,.8)}const a=pl;pl=Math.max(0,pl-dt/.55);if(a===1)oscSync();if(a>.12&&pl<=.12)SON.tecla(p0,1.2);clavijas();if(pl===0)cu=-1;return true}
+ if(cu!==S.c&&pl>0){if(pl===1){SON.saca(p0);SON.saca(p0,.8,.11)}const a=pl;pl=Math.max(0,pl-dt/.55);if(a===1)oscSync();if(a>.12&&pl<=.12)SON.capsula(p0,.5);clavijas();if(pl===0)cu=-1;return true}
  if(cu===-1){let li=true;for(let i=0;i<7;i++)if(i!==S.c&&us[i]>0){li=false;const a=us[i];us[i]=Math.max(0,a-dt/1.25);pose(i,us[i]);if(us[i]===0)SON.apoya(SOS[i].g.position,.9)}
   const ot=Math.max(...us.map((u,i)=>i===S.c?0:u));if(ot<.18&&us[S.c]<1){const a=us[S.c];us[S.c]=Math.min(1,a+dt/1.25);pose(S.c,us[S.c]);if(us[S.c]===1)SON.apoya(p0,.8)}
   if(li&&us[S.c]===1)cu=S.c;clavijas();return true}
- if(cu===S.c){const a=pl;pl=Math.min(1,pl+dt/.65);clavijas();if(a<.93&&pl>=.93){SON.enchufa(p0);setTimeout(()=>SON.enchufa(p0,.8),70)}if(pl===1){COR.pon();oscSync();mcSync()}return true}return false}
+ if(cu===S.c){const a=pl;pl=Math.min(1,pl+dt/.65);clavijas();if(a<.93&&pl>=.93){SON.enchufa(p0);SON.enchufa(p0,.8,.11)}if(pl===1){COR.pon();oscSync();mcSync()}return true}return false}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; sit: el de cada solenoide cuando está de pie. S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{osc:[-.215,-.175,.16],gen:[.105,-.215,-.02],caj:[-.262,.110,.06],exc:[.172,.095,.05],sit:[[.300,-.235,-.1],[.385,-.250,-.2],[.465,-.225,-.35],[.335,-.140,-.1],[.415,-.140,-.3],[.295,-.050,-.1],[.375,-.045,-.3]]},

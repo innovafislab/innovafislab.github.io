@@ -29,9 +29,9 @@ function setOn(v,mu){v=v?1:0;if(v===S.on)return;corre();desdeV();S.on=v;luces();
 // selector de las tomas: 0, las dos de arriba; 1, las de los extremos; 2, las dos de abajo. Si no está en las de los cables, a ellos no les llega tensión (D.se)
 const seP=()=>S.part?2:1,luces=()=>SAT.luces(D.se??seP(),S.on);
 function setSe(i){i=cl(Math.round(i),0,2);if(i===(D.se??seP()))return;corre();desdeV();D.se=i===seP()?null:i;luces();SON.muesca(SAT.g.position,1);sig()}
-function setSel(k){if(k===S.sel||S.part||D.mv||D.rel)return;S.sel=k;S.ul=Math.abs(S.Q[k])>.02?'carga':'mide';SON.tecla(ESM[k].g.position,.8);sig()}
-function setD1(id){if(id===S.d1)return;S.d1=id;MV1.set(id);SON.muesca(MV1.g.position,1,.8);sig()}
-function setD2(id){if(id===S.d2)return;S.d2=id;MV2.set(id);SON.muesca(MV2.g.position,1,.8);sig()}
+function setSel(k){if(k===S.sel||S.part||D.mv||D.rel)return;S.sel=k;S.ul=Math.abs(S.Q[k])>.02?'carga':'mide';sig()}
+function setD1(id){if(id===S.d1)return;S.d1=id;MV1.set(id);SON.dial(MV1.g.position);sig()}
+function setD2(id){if(id===S.d2)return;S.d2=id;MV2.set(id);SON.dial(MV2.g.position);sig()}
 // mandos del amplificador
 const amg=(k,v,K)=>{if(v===S[k])return;corre();desdeY();S[k]=v;K.pon(v);reparte();sig()};
 function setMo(v){v=Math.round(cl(v,0,1));if(v!==S.mo){amg('mo',v,AMP.M);SON.muesca(AMP.g.position,.9,1.1)}}
@@ -100,14 +100,14 @@ function abre(v){if(CAV.ab===v)return;CAV.ab=v;CAV.abre(v)}
 function setPart(p){if(p===S.part||D.rel||D.mv)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;D.se=null;luces();SON.muesca(SAT.g.position,1);sig()}
 /* ----- las tres clavijas que se llevan a la esfera ----- */
 const HAC={tierra:['py','y','Y'],carga:['pg','g','G'],mide:['pn','n','N']};
-function haz1(q){if(D.rel)return;if(D.mv){D.cola=q;mcSync();return}if(q==='carga'&&S.part)return;D.mv={q,p:HAC[q][0],c:HAC[q][1],k:HAC[q][2],t:0,s:0,B:null};SON.saca(PZ[HAC[q][0]].g.position,.35);sig()}
+function haz1(q){if(D.rel)return;if(D.mv){D.cola=q;mcSync();return}if(q==='carga'&&S.part)return;D.mv={q,p:HAC[q][0],c:HAC[q][1],k:HAC[q][2],t:0,s:0,B:null};sig()}
 const TA=.80,TT=.42;
 function viaje(dt){const m=D.mv;if(!m)return false;const a=m.t;m.t+=dt;const t=m.t,s=t<TA?t/TA:t<TA+TT?1:1-(t-TA-TT)/TA;m.s=cl(s,0,1);const P=POS[m.p],k=quien();PZ[m.p].pon(entre(P.r(),P.t(k),m.s,m.p==='pn'?{m:LAY[LK].vn}:{}));cable(m.k);
- if(a<TA&&t>=TA){corre();const V=Math.abs(Vhv());desdeY();D.con=m.c;D.fk=1+cl(gauss(),-2.5,2.5)*.0055;if(m.c==='n'){const q=quien();S.Q[q]=S.Q[q]*D.fk}if(m.c==='g')chispa(V);reparte();S.ul=m.q;SON.tecla(PZ[m.p].g.position,.7);if(m.q==='tierra')boton();sig()}
+ if(a<TA&&t>=TA){corre();const V=Math.abs(Vhv());desdeY();D.con=m.c;D.fk=1+cl(gauss(),-2.5,2.5)*.0055;if(m.c==='n'){const q=quien();S.Q[q]=S.Q[q]*D.fk}if(m.c==='g')chispa(V);reparte();S.ul=m.q;SON.tope(PZ[m.p].g.position,.6);if(m.q==='tierra')boton();sig()}
  if(a<TA+TT&&t>=TA+TT){corre();D.con='';sig()}
- if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.tecla(PZ[m.p].g.position,.5);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}if(BAKE.done)BAKE.request(520);sig()}return true}
+ if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.capsula(PZ[m.p].g.position,.6);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}if(BAKE.done)BAKE.request(520);sig()}return true}
 // una chispa pequeña salta entre la punta y la esfera justo antes de tocarse, si hay tensión de sobra
-function chispa(V){if(V<1.5)return;const m=D.mv,p=hacia(PZ[m.p].W,0,0,-ESPL),c=cen(quien());CHI.position.copy(p.lerp(c,.002/p.distanceTo(c)));CHI.scale.setScalar(.004+.0013*V);D.ch=performance.now();CHI.visible=true;SON.roce({f:[['highpass',3200]],v:.05+.020*V,a:.0004,d:.010+.0012*V,p:CHI.position});SON.golpe([[2900,.02+.004*V,.010],[1450,.012,.014]],1,CHI.position)}
+function chispa(V){if(V<1.5)return;const m=D.mv,p=hacia(PZ[m.p].W,0,0,-ESPL),c=cen(quien());CHI.position.copy(p.lerp(c,.002/p.distanceTo(c)));CHI.scale.setScalar(.004+.0013*V);D.ch=performance.now();CHI.visible=true;SON.chispa(CHI.position,cl(.15+.085*V,0,1))}
 function apagaC(){if(!CHI.visible)return false;if(performance.now()-D.ch>90)CHI.visible=false;return true}
 /* ================= vistas ================= */
 let EXT=[];DESK.more=()=>{const L=EXT.slice();for(const [q,w] of[[RT.m1,.125],[RT.m2,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0125));return L};const VW={S:[-.03,.50],T:[.0,.60],P:[-.03,.50]};

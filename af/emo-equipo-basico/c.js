@@ -44,18 +44,18 @@ const ent=(v,n)=>cl(Math.round(v),0,n),pB=()=>BAS.g.position,pO=()=>OSC.g.positi
 // mandos continuos y conmutadores: [aparato y mando, límites]
 const MND={fx:[()=>BAS.f,.095,1.1,pB],am:[()=>BAS.a,0,1,pB],of:[()=>BAS.o,-5,5,pB],px:[()=>OSC.X,-5,5,pO],py:[()=>OSC.Y,-4,4,pO],le:[()=>OSC.L,-1,1,pO],in:[()=>OSC.I,0,10,pO],fo:[()=>OSC.E,0,10,pO],ft:[()=>OSC.AT,1,2.5,pO],fv:[()=>OSC.AV,1,2.5,pO],ca:[()=>BAS.ca,0,20,pB],fa:[()=>BAS.fa,-.5,.5,pB],cb:[()=>BAS.cb,0,20,pB],fb:[()=>BAS.fb,-.5,.5,pB]};
 const suelta1=k=>{if(D.v)delete D.v.a[k]};
-function setM(k,v){const [K,a,b,p]=MND[k];v=cl(v,a,b);if(k==='ft'||k==='fv'){if(v<1.03)v=1;if(v===1&&S[k]>1)SON.muesca(p(),.7,1.3)}if(v===S[k])return;suelta1(k);S[k]=v;K().pon(v);sig()}
-function setTd(v){v=ent(v,19);if(v===S.td)return;suelta1('td');S.td=v;OSC.T.pon(v);SON.muesca(pO(),.8,1.1);sig()}
-function setVd(v){v=ent(v,11);if(v===S.vd)return;suelta1('vd');S.vd=v;OSC.V.pon(v);SON.muesca(pO(),.8,1.3);sig()}
+function setM(k,v){const [K,a,b,p]=MND[k];v=cl(v,a,b);if(k==='ft'||k==='fv'){if(v<1.03)v=1;if(v===1&&S[k]>1)SON.muesca(p(),.6)}if(v===S[k])return;suelta1(k);S[k]=v;K().pon(v);sig()}
+function setTd(v){v=ent(v,19);if(v===S.td)return;suelta1('td');S.td=v;OSC.T.pon(v);SON.muesca(pO());sig()}
+function setVd(v){v=ent(v,11);if(v===S.vd)return;suelta1('vd');S.vd=v;OSC.V.pon(v);SON.muesca(pO());sig()}
 // teclas: las que se quedan metidas y las que vuelven solas
 const TEC={a1:()=>BAS.at[0],a2:()=>BAS.at[1],on:()=>BAS.on,nt:()=>OSC.N,ma:()=>BAS.ma[0],mb:()=>BAS.ma[1],ou:()=>BAS.ou};
 function setB(k,v=!S[k]){v=v?1:0;if(v===S[k])return;S[k]=v;TEC[k]().pon(v);SON.boton(k==='nt'?pO():pB(),.9);sig()}
 const TB0={};function pulsa(k,K){K.pon(1);SON.boton(pB(),.9);clearTimeout(TB0[k]);TB0[k]=setTimeout(()=>{K.pon(0);invalidate()},150);invalidate()}
 function setRg(d){const v=cl(S.rg+d,0,7);pulsa(d>0?'up':'dn',d>0?BAS.up:BAS.dn);if(v===S.rg)return;S.rg=v;sig()}
 function setFu(v=(S.fu+1)%3){pulsa('fu',BAS.fu);S.fu=v;BAS.forma(v);sig()}
-function setDm(id){if(id===MUL.pos)return;S.dm=id;MUL.set(id);SON.muesca(MUL.g.position,.8);sig()}
+function setDm(id){if(id===MUL.pos)return;S.dm=id;MUL.set(id);SON.dial(MUL.g.position);sig()}
 // al cambiar de parte, los aparatos quedan como se dejaron en ella: los mandos giran hasta su sitio, y las clavijas del polímetro pasan del generador a la fuente o al revés
-function setPart(p){if(p===S.part)return;const a={},v=(S.part===2)!==(p===2);for(const k of PK){S.q[S.part][k]=S[k];if(k in MND||k==='td'||k==='vd')a[k]=S[k]}S.part=p;for(const k of PK)S[k]=S.q[p][k];D.v={a,t:0};BAS.at[0].pon(S.a1);BAS.at[1].pon(S.a2);if(MUL.pos!==S.dm){MUL.set(S.dm);SON.muesca(MUL.g.position,.8)}rotulos();if(v)MOV.forEach((q,i)=>q.sale(i*.14));SON.muesca(pO(),.7);sig()}
+function setPart(p){if(p===S.part)return;const a={},v=(S.part===2)!==(p===2);for(const k of PK){S.q[S.part][k]=S[k];if(k in MND||k==='td'||k==='vd')a[k]=S[k]}S.part=p;for(const k of PK)S[k]=S.q[p][k];D.v={a,t:0};BAS.at[0].pon(S.a1);BAS.at[1].pon(S.a2);if(MUL.pos!==S.dm){MUL.set(S.dm);SON.dial(MUL.g.position)}rotulos();if(v)MOV.forEach((q,i)=>q.sale(i*.14));SON.muesca(pO(),.7);sig()}
 const rotulos=()=>RT.mul.pon(...S.part===2?['TENSIÓN CONTINUA','fuente B']:['TENSIÓN EFICAZ','salida del generador']);
 /* ----- clavijas que cambian de sitio: salen de donde están, van por el aire y entran en el nuevo ----- */
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4();
