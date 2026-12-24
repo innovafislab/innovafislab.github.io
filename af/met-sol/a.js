@@ -7,7 +7,7 @@ const RES=LUZF.halo=HALO(LUZF.at);
 const RGL=new THREE.Group();SC.add(RGL);const RGB_=reglaUM(RGL),CAR=new THREE.Group();SC.add(CAR);const DSC=discoG(CAR),CELU=celulaS(CAR);CELU.g.position.y=DIS.t;
 /* ----- polímetro y fotómetro ----- */
 const POL=polimetro({k:'pol',col:'am',pos:'DCV2'}),LXO=luxometro('lux');
-const CBV=haz(SC,{r:['r',96],k:['k',96]},{mov:true}),CBS=haz(SC,{s:['k',84]},{r:.0019,mov:true});
+const TAPA=[{y:DIS.t,R:DIS.R,c:()=>[CAR.position.x,CAR.position.z]}],CBV=sombraH(haz(SC,{r:['r',150],k:['k',150]},{mov:true}),CABR,TAPA),CBS=sombraH(haz(SC,{s:['k',120]},{r:.0019,mov:true}),.0019,TAPA);
 // clavijas del polímetro: los cables salen por la derecha (S) o, en vertical, por la izquierda (T), por donde queda la célula
 const PCL=Object.fromEntries([['S',-8,-58],['T',-124,-172]].map(([k,v,c])=>{const g=new THREE.Group();POL.g.add(g);const B=new Cuerpo(g),f=(j,q,a)=>clav(B,mul(POL.F,MX(PO.J[j],PO.ys,.0008)),q,a),o={g,B,V:f('V','r',v),COM:f('COM','k',c)};B.done();return [k,o]}));
 const RT={pol:mesaT(0,0,0,'TENSIÓN','de la célula',.118),lux:mesaT(0,0,0,'FOTÓMETRO','lux o pies-candela',.118)};
