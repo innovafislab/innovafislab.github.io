@@ -1,0 +1,125 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "puerta arriba",
+   "__app.setS(.10);for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "puerta abajo",
+   "__app.setS(.55);for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "cae, cruza el haz",
+   "__app.setS(.40);for(let i=0;i<300;i++)__app.paso(.01);__app.soltar();{let n=0;while(n++<20000&&!__app.D.med)__app.paso(.005)}",
+   0
+  ],
+  [
+   "abajo, media vuelta",
+   "{let n=0;while(n++<20000&&__app.D.ta<1.2)__app.paso(.002)}",
+   0
+  ],
+  [
+   "sube",
+   "{let n=0;while(n++<20000&&!(__app.D.nb===1&&__app.D.d<.35))__app.paso(.004)}",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "Alim",
+   "MESA",
+   "los cables que cambian de forma se comprueban con mec_cab.js"
+  ],
+  [
+   "adapta",
+   "cableAt",
+   "cable en su clavija"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "cuerpo@h\\d+",
+   "piezas del calibre: la corredera abraza la regla"
+  ],
+  [
+   "cuerpo@a11",
+   "tensorM",
+   "varilla roscada en el taladro de la barra"
+  ],
+  [
+   "hiloL",
+   "(tensorM|lazoM)",
+   "el hilo llega a su nudo"
+  ],
+  [
+   "cuerpo@a24",
+   "(emboloP|disparador)",
+   "cable de disparo dentro de sus conteras"
+  ],
+  [
+   "puertaF",
+   "varilla",
+   "varilla roscada en la puerta"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   -0.2,
+   0.3,
+   1.2,
+   -0.05,
+   0.5,
+   0
+  ],
+  [
+   "barra",
+   -0.5,
+   0.25,
+   0.4,
+   -0.09,
+   0.98,
+   0.03
+  ],
+  [
+   "sujetador",
+   0.3,
+   0.3,
+   0.4,
+   0.0,
+   0.86,
+   -0.04
+  ],
+  [
+   "puerta",
+   -0.3,
+   0.4,
+   0.5,
+   -0.06,
+   0.48,
+   0.1
+  ],
+  [
+   "base",
+   -0.2,
+   0.6,
+   0.6,
+   -0.04,
+   0.03,
+   0.0
+  ]
+ ],
+ "sujeto": [
+  [
+   "Alim",
+   "el conector cuelga de sus dos hilos"
+  ]
+ ]
+}

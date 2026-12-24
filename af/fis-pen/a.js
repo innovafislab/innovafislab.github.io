@@ -29,12 +29,12 @@ let ADA_=ADPS[0];function coloca(t){ADA_=ADPS[t?1:0];ADPS.forEach(o=>{const v=o=
 let RUTA=null;ALI.c.pon=()=>CabV.prototype.pon.call(ALI.c,RUTA,{recto:true});
 const RCA=.0021,herm=(a,u,b,v,n,o)=>{for(let i=1;i<=n;i++){const t=i/n,q=t*t,c=q*t,A=2*c-3*q+1,B=c-2*q+t,C=3*q-2*c,E=c-q;o.push([0,1,2].map(k=>{const x=A*a[k]+B*u[k]+C*b[k]+E*v[k];return k===1?Math.max(RCA,x):x}))}return o},larg=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l};
 // e, d: dónde acaba el conector y hacia dónde apunta; r: radio de las vueltas
-function ruta(e,d,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.272,g=.0044,F=(iz?4.5:4.22)*Math.PI,m=66,D=A.dcd,G=A.dc,p=[e],
+function rutaC(e,d,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.272,g=.0044,F=(iz?4.5:4.22)*Math.PI,m=66,D=A.dcd,G=A.dc,p=[e],
   // en cada ángulo, la posición y hacia dónde va: a la izquierda se entra por la derecha, hacia el fondo; a la derecha, por delante, hacia la derecha
   at=a=>{const q=r-g*a/(2*Math.PI),c=Math.cos(a),n=Math.sin(a);return iz?[X+q*c,Z-q*n,-n,-c]:[X+q*n,Z+q*c,c,-n]},u=at(0),v=Math.hypot(e[0]-u[0],e[2]-u[1])+e[1],k=.9*v+.03;
  herm(e,[d.x*k,d.y*k,d.z*k],[u[0],RCA,u[1]],[u[2]*k*.8,0,u[3]*k*.8],16,p);for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],RCA+.0044*sst(F-.75,F,a),q[1]])}
  const o=p[p.length-1],f=at(F),w=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*w,.004,f[3]*w],D,n.map(x=>x/l*w*.8),12,p);p.push(G);return p}
 function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,co=Math.min(1,Math.max(0,cy-.0026)/CNL),si=Math.sqrt(1-co*co),u=s<0?V3(-.42,0,-.91):V3(.30,0,-.954),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*(CNL-.004),c[1]+d.y*(CNL-.004),c[2]+d.z*(CNL-.004)],LC=s<0?1.32:1.56;
- let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(ruta(e,d,m))<LC)a=m;else b=m}RUTA=ruta(e,d,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+ let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(rutaC(e,d,m))<LC)a=m;else b=m}RUTA=rutaC(e,d,a);ALI.pon(PUE.matrixWorld,c,d,[])}
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,...ALI.todo.map(o=>o.isObject3D?o:o.g));

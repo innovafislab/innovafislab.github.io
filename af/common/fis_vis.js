@@ -9,3 +9,6 @@ function drawPers(q,ojo,tg,fov,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.len
  if(HQ){const r={t:drawView(PCAM,q,o.mk??1,o.wk??64,false,ss),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
  else{R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;drawView(PCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
  if(o.luego)o.luego();uFT.uRk.value=rk;LODV.a=la;LODV.k=lk;SC.background=bg}
+/* ================= sombra del montaje en la pared ================= */
+// La pared queda detrás de la mesa, lejos de lo que le da sombra: con la luz de las ventanas, ahí la sombra es casi un cambio de tono. Se toma en cuatro puntos separados, a q metros, y con k de su fuerza; sin esto, lo que se mueve dejaba manchas con forma, sobre todo en el móvil
+const paredSuave=(k=.5,q=.055)=>{const m=FON.material,a=(q/(ROOM.p[1]-ROOM.p[0])).toFixed(5),b=(q/(ROOM.p[3]-ROOM.p[2])).toFixed(5),t='textureLod(tPA,max(u,0.),0.).rgb',p=(s,z)=>`textureLod(tPA,max(u+vec2(${s}${a},${z}${b}),0.),0.).rgb`;if(m.fragmentShader.includes(t))m.fragmentShader=m.fragmentShader.replace(t,`mix(E,(${p('','')}+${p('-','')}+${p('','-')}+${p('-','-')})*.25,${k.toFixed(3)})`)};

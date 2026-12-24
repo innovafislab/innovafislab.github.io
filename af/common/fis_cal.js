@@ -1,0 +1,3 @@
+/* ================= el calibre: cifras del nonio sin rayas ================= */
+// Justo en el centro de cada cifra del nonio cambia la cifra que se dibuja; ahí, lo que varía de un punto al siguiente no vale para elegir el nivel de la textura y salía una raya fina que las partía. Se arregla en los materiales del calibre, sin tocar cal.js
+CAL.traverse(o=>{if(!o.isMesh||o.material._cif)return;const m=o.material,f=m.onBeforeCompile;m._cif=true;m.onBeforeCompile=(s,r)=>{f.call(m,s,r);s.fragmentShader=s.fragmentShader.replace('float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);','float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);')}});

@@ -1,0 +1,123 @@
+/* ================= rueda de Maxwell: rueda, hilo, base en A, regla con cursores y nuez en paralelo ================= */
+// De las fotos del 21 de febrero de 2023 y de diciembre de 2020 (01_Fisica/Rueda_de_Maxwell); la planta de la base, medida sobre la foto con la regla de un metro como patrón. Sin marcas. La rueda es la de la versión anterior: las mismas medidas, brazos, cubo y taladro
+MF.nar=mat('#e8560f',.20,.03,{envMapIntensity:.85,grain:.000007,gs:.020,cloud:.16,scr:.26,wear:.30,wcol:'#c9b9a6',dust:.02,id:'nar',frag:`{float w=clamp((.0011/gW-.6)/1.5,0.,1.);vec4 b=tz(5.3,.31);if(w>0.){vec3 a=grd(19.,.2);normal=incl(normal,a.yz*(.000045*w));}diffuseColor.rgb*=.955+.075*b.g;
+ // el taladro de la llanta: por dentro, oscuro
+ float d=length(vec2(vOP.y,vOP.x-.0020)),k=step(vOP.z,-.0600)*(1.-smoothstep(.00150,.00190,d));diffuseColor.rgb*=1.-.90*k;IR*=1.-.75*k;}`}); // fundición esmaltada en naranja
+MF.top=mat('#ad2428',.20,0,{envMapIntensity:.85,grain:.000004,gs:.03,cloud:.12,scr:.34,dust:.02,id:'top'});       // plástico rojo brillante de los topes
+MF.bnv=mat('#2b2a37',.47,.03,{grain:.000095,gs:.0120,cloud:.22,scr:.26,wear:.36,wcol:'#6c6e7d',dust:.055,id:'bnv'}); // esmalte azul marino, de grano fino, de la base en A
+MF.goc=mat('#918d87',.62,0,{grain:.000020,gs:.018,cloud:.26,scr:.22,dust:.07,id:'goc'});       // goma clara de los pies
+MF.plc=mat('#a5a29b',.46,0,{grain:.000016,gs:.020,cloud:.22,scr:.30,wear:.25,wcol:'#d8d5cd',dust:.05,id:'plc'});    // plástico gris claro de las palomillas
+MF.cur=mat('#bd4029',.40,0,{envMapIntensity:.8,grain:.000008,gs:.022,cloud:.14,scr:.30,dust:.02,id:'cur'});       // plástico rojo anaranjado de los cursores
+MF.caj=mat('#c9c8c3',.42,.05,{grain:.000009,gs:.020,cloud:.20,scr:.36,wear:.40,wcol:'#8f9092',dust:.04,id:'caj'});       // caja de aluminio lacada en gris muy claro del sujetador
+MF.cte=mat('#c3c7ca',.45,0,{brush:2,cloud:.25,scr:.3,id:'cte',frag:'IR=vec4(2.35,2.40,2.46,1.);'}); // cara del corte del eje
+MF.hir=mat('#77716a',.70,0,{cloud:.12,scr:.2,dust:0,id:'hir'}); // los nudos y lazos de ese hilo
+MF.zic=mat('#b9bab6',.30,.86,{cloud:.35,scr:.40,dust:.04,id:'zic'});                            // tornillería cincada
+
+/* ----- la rueda ----- */
+// Eje según x; origen, su centro. Con la rueda sin girar, el taladro de la llanta mira hacia atrás (−z), a 2 mm del plano medio. Medidas en mm
+const RUE={R:66,ri:51,w:15.8,tx:69.5,tl:11.8,tr:9.6,hx:2,hr:1.8,hp:3.2};
+const G_LLA=(()=>{const {R,ri,w,hx,hr,hp}=RUE,h=.29,st=Array.from({length:19},(_,i)=>hx+(i-9)*h),
+  S=[[R-1.1,-w],[R-.56,-w+.13],[R-.16,-w+.49],[R,-w+1.08],[R,-7],...st.map(a=>[R,a]),[R,9],[R,w-1.08],[R-.16,w-.49],[R-.56,w-.13],[R-1.1,w],[58.6,w],[ri+1.65,w],[ri+.85,w-.15],[ri+.28,w-.65],[ri,w-1.55],[ri,5],[ri,-5],[ri,-w+1.55],[ri+.28,-w+.65],[ri+.85,-w+.15],[ri+1.65,-w],[58.6,-w]],m=S.length;
+  // normales del perfil, con más peso para el lado más largo: las caras planas quedan planas
+  const NS=S.map((p,j)=>{let a=0,b=0;for(const [u,v] of[[S[(j+m-1)%m],p],[p,S[(j+1)%m]]]){const dr=v[0]-u[0],dx=v[1]-u[1];a+=dx*Math.hypot(dr,dx)**.5;b-=dr*Math.hypot(dr,dx)**.5}const l=Math.hypot(a,b);return [a/l,b/l]});
+  const A=Array.from({length:120},(_,i)=>i/120*2*Math.PI);for(let i=-9;i<=9;i++)A.push(Math.PI+i*h/R);A.sort((a,b)=>a-b);const an=A.filter((a,i)=>!i||a-A[i-1]>1e-5),n=an.length,P=[],N=[],I=[],U=[];
+  for(const a of an)for(let j=0;j<m;j++){let [rr,x]=S[j],[nr,nx]=NS[j],nt=0;if(rr===R){let u=R*(a-Math.PI),v=x-hx,d=Math.hypot(u,v),f=cl((d-hr+.31)/.48,0,1),b=f*f*(3-2*f);rr-=hp*(1-b);if(d>0&&f>0&&f<1){const s=hp*6*f*(1-f)/(.48*d);nt=-s*u;nx=-s*v;nr=1}}
+   const l=Math.hypot(nr,nx,nt)||1,s=Math.sin(a),c=Math.cos(a);P.push(mm(x),mm(rr*s),mm(rr*c));N.push(nx/l,(nr*s+nt*c)/l,(nr*c-nt*s)/l);U.push(0,0)}
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m,c=((i+1)%n)*m+j,d=((i+1)%n)*m+(j+1)%m;I.push(a,b,c,b,d,c)}
+  return geo(P,N,I,U)})(),
+ // seis brazos: el disco con seis ventanas; cada lado es tangente al brazo, al cubo y a la cara interior de la llanta
+ G_BRA=(()=>{const W=new THREE.Shape(),hs=Math.PI/6,ha=3.65,r0=13.5,r1=51.8,f0=3.2,f1=2.7;W.absarc(0,0,53,0,Math.PI*2,false);const fil=(R,f)=>{const o=ha+f;return {R,b:hs-Math.asin(o/R),l:Math.sqrt(R*R-o*o)}},a=fil(r0+f0,f0),e=fil(r1-f1,f1),po=(R,t)=>[R*Math.cos(t),R*Math.sin(t)];
+  for(let k=0;k<6;k++){const b=(k+.5)*Math.PI/3,H=new THREE.Path(),tg=(j,s)=>{const d=b+s*hs,n=d-s*Math.PI/2;return [j.l*Math.cos(d)+ha*Math.cos(n),j.l*Math.sin(d)+ha*Math.sin(n)]},ar=(j,s,f,u,v)=>H.absarc(...po(j.R,b+s*j.b),f,b+u,b+v,true);H.moveTo(...po(r0,b+a.b));ar(a,1,f0,a.b+Math.PI,hs+Math.PI/2);H.lineTo(...tg(e,1));ar(e,1,f1,hs+Math.PI/2,e.b);H.absarc(0,0,r1,b+e.b,b-e.b,true);ar(e,-1,f1,-e.b,-hs-Math.PI/2);H.lineTo(...tg(a,-1));ar(a,-1,f0,-hs-Math.PI/2,-a.b-Math.PI);H.absarc(0,0,r0,b-a.b,b+a.b,false);H.closePath();W.holes.push(H)}
+  const q=new THREE.Path();q.absarc(0,0,6,0,-Math.PI*2,true);W.holes.push(q);const g=new THREE.ExtrudeGeometry(W,{depth:7.6,bevelEnabled:true,bevelThickness:.8,bevelSize:.7,bevelSegments:3,curveSegments:10}).translate(0,0,-3.8).scale(.001,.001,.001);
+  // la llanta tapa el borde de fuera y el cubo, el de dentro
+  return junta(parte(crease(g,38),.013)).applyMatrix4(MX(0,0,0,0,Math.PI/2))})(),
+ // cubo de fundición, con el paso suave a los brazos; o: radio de su taladro (mm)
+ G_CUB=o=>{const f=[[15.4,3.7],[14.4,4.0],[13.1,4.55],[12.05,5.55],[11.45,6.85],[11.25,8.3],[11.25,9.1],[11.05,9.85],[10.4,10.4],[9.45,10.8],[8.95,11.28],[8.7,12.0],[8.7,16.7],[8.55,17.4],[8.05,17.9],[7.35,18.05]],L=[[o,-17.6],...f.slice().reverse().map(([r,a])=>[r,-a]),...f,[o,17.6],[o,-17.6]],g=new THREE.LatheGeometry(L.map(([r,a])=>new THREE.Vector2(mm(r),mm(a))),64);g.applyMatrix4(MX(0,0,0,0,0,-Math.PI/2));return junta(crease(g,34))};
+// W: el cuerpo que gira. r: radio del eje (m); g0: giro de los brazos respecto al taladro
+function ruedaM(par,r){const B=new Body(par),X=MX(0,0,0,0,0,-Math.PI/2);B.add(G_LLA,MF.nar).add(G_BRA,MF.nar,MX(0,0,0,-.5)).add(G_CUB(r*1000+.02),MF.nar);
+ B.add(cyl(r,-.0660,.0660,.0004,30,{cell:.006}),MP.cro,X);
+ B.add(lathe([[0,.0570],[r-.00004,.0570],[r-.00004,.0585],[0,.0585]],.00004,40),MF.cte,X); // la cara del corte con el que se mide el eje: queda dentro de él y fuera de esa ventana no se ve
+ for(const s of[-1,1])B.add(lathe([[0,-mm(RUE.tl/2)],[mm(RUE.tr),-mm(RUE.tl/2)],[mm(RUE.tr),mm(RUE.tl/2)],[0,mm(RUE.tl/2)]],.0006,48,{fs:3,cell:.006}),MF.top,mul(Mm(s*RUE.tx,0,0),X));
+ return B.done()}
+
+/* ----- el hilo: cordón fino retorcido, de 0,58 mm ----- */
+// Como hiloM (de lejos nunca mide menos de un píxel), con los cabos retorcidos a la vista de cerca. uLg: metros que mide el tramo; vuelta: el que va enrollado, más oscuro entre vuelta y vuelta
+const HRR=.00029,HPS=.00060; // radio del hilo y distancia entre dos vueltas del eje
+function hiloT(o={}){const r=HRR,u={uPxH:{value:.001},uLg:{value:1}},m=new THREE.MeshStandardMaterial({color:lin(o.c||'#7b756c'),roughness:.68,metalness:.04,envMapIntensity:.92,transparent:!o.vuelta});m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
+  s.vertexShader='uniform float uPxH,uLg;varying float vAl;varying vec2 vTw;\n'+s.vertexShader.replace('#include <project_vertex>','vTw=vec2(uv.x,uv.y*uLg);vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);vAl=1.;'+(o.vuelta?'':'{float R='+r.toFixed(6)+',q=projectionMatrix[3][3]>.5?R:max(R,uPxH*-mvPosition.z);vAl=min(1.,R/q*1.15);mvPosition.xyz+=normalize(normalMatrix*normal)*(q-R);}')+'gl_Position=projectionMatrix*mvPosition;');
+  s.fragmentShader='varying float vAl;varying vec2 vTw;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','{float px=max(fwidth(vTw.y),1e-7),w=clamp((.00042/px-.8)/1.4,0.,1.),q=fract(vTw.x*3.-vTw.y/.00200)*2.-1.,h=sqrt(max(0.,1.-q*q*.94));diffuseColor.rgb*=mix(1.,.40+.82*h,w);'+(o.vuelta?'float a=.5+.5*cos(6.28318*vTw.x);diffuseColor.rgb*=.26+.74*a*a;':'')+'}').replace('#include <dithering_fragment>','gl_FragColor.a*=vAl;')};m.userData.u=u;m.onBeforeRender=()=>{};HILOS.push(u);return m}
+// las vueltas del eje: una hélice de verdad que empieza en un punto fijo del eje, del lado de la rueda, y crece hacia fuera. lado: −1 o 1; x0: dónde empieza (m); n: vueltas que caben. pon(v, s): vueltas que hay enrolladas y hacia qué lado (1 o −1). Origen de los ángulos: hacia +z
+function vueltasM(par,r,lado,x0,n,mt){const q=18,k=5,m=Math.ceil(n*q)+1,R=r+HRR,P=new Float32Array(3*m*(k+1)),N=new Float32Array(3*m*(k+1)),U=new Float32Array(2*m*(k+1)),I=[],J=[],K=[],t=HPS/(2*Math.PI),l=Math.hypot(t,R);
+ for(let i=0;i<m;i++){const a=i/q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),x=lado*(x0+t*a),T=[lado*t/l,R*c/l,-R*s/l],n0=[0,s,c],b=[T[1]*n0[2]-T[2]*n0[1],T[2]*n0[0]-T[0]*n0[2],T[0]*n0[1]-T[1]*n0[0]];for(let j=0;j<=k;j++){const f=j/k*2*Math.PI,C=Math.cos(f),D=Math.sin(f),o=i*(k+1)+j;for(let e=0;e<3;e++){const w=C*n0[e]+D*b[e];N[3*o+e]=w;P[3*o+e]=[x,R*s,R*c][e]+HRR*w}U[2*o]=j/k;U[2*o+1]=a*l}}
+ for(let i=0;i<m-1;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+1,c=a+k+1,d=c+1;lado>0?I.push(a,b,c,b,d,c):I.push(a,c,b,b,c,d)}
+ // de lejos: la mitad de anillos y tres lados; de muy lejos, un manguito liso con un anillo por vuelta (el lado de fuera del hilo)
+ for(let i=0;i+2<m;i+=2)for(const [j0,j1] of[[0,1],[1,k-1],[k-1,k]]){const a=i*(k+1)+j0,b=i*(k+1)+j1,c=(i+2)*(k+1)+j0,d=(i+2)*(k+1)+j1;lado>0?J.push(a,b,c,b,d,c):J.push(a,c,b,b,c,d)}
+ for(let i=0;i+q<m;i+=3){const a=i*(k+1),b=(i+3)*(k+1),c=(i+q)*(k+1),d=Math.min(i+q+3,m-1)*(k+1);lado>0?K.push(a,b,c,b,d,c):K.push(a,c,b,b,c,d)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array([...I,...J,...K]),1));g.computeBoundingSphere();
+ const L=[[0,I.length,6*k*q],[I.length,J.length,9*q],[I.length+J.length,K.length,2*q]],me=new THREE.Mesh(g,mt),w=V3();let v=n;par.add(me);
+ // cuántas vueltas se dibujan y con cuánto detalle, según lo que mide un píxel en cada vista
+ me.onBeforeRender=(R_,s,cam)=>{let p=LODV.o;if(!cam.isOrthographicCamera)p=w.setFromMatrixPosition(me.matrixWorld).distanceTo(cam.position)*LODV.a;const e=L[p<.00022?0:p<.00042?1:2];let c=Math.round(v*e[2]/3)*3;if(e===L[2])c=Math.round((v-1)*e[2]/6)*6;g.setDrawRange(e[0],Math.max(0,Math.min(e[1],c)))};
+ return {m:me,pon(x,s=1){v=Math.max(0,x);me.visible=v>.02;me.scale.y=s}}}
+
+/* ----- base en A con seis agujeros, tres pies de goma y sus palomillas ----- */
+// Medida en la foto. Origen: el punto medio entre las dos varillas de delante, en la mesa; z, hacia delante. BA: distancia entre las dos varillas de delante, de ahí a la de atrás, los agujeros intermedios (uno en cada pata y otro en el travesaño) y la altura de la cara de arriba
+const BA={l:.1390,f:.2450,mx:.0760,mz:.1140,tz:.0530,h:.0500};
+const G_BA=(()=>{const L=139,F=245,u=[L/Math.hypot(L,F),F/Math.hypot(L,F)],w=17,R=19.3,Q=[],at=(cx,cz,r,a)=>[cx+r*Math.cos(a),cz+r*Math.sin(a)],a0=Math.atan2(u[0],-u[1]);
+ // mitad derecha, de delante hacia fuera y hacia atrás: el travesaño, la pata por dentro, la punta redonda, la pata por fuera y el vértice
+ for(const p of[[0,-35.6],[10.5,-36.7],[21,-39.8],[31.5,-44.2],[42,-49.6],[52,-55.6],[61,-60.6],[69,-63.6],[76.5,-64.5],[83.5,-62.6],[89.5,-58.0],[94.5,-51]])Q.push(p);
+ const dn=(t,s)=>[t*L+s*w*-u[1],-F+t*F+s*w*u[0]];for(const t of[.86,.93])Q.push(dn(t,1));
+ for(let i=0;i<=14;i++){const f=i/14,a=a0-Math.PI*f,r=w+(R-w)*Math.min(1,5*Math.min(f,1-f));Q.push(at(L,0,r,a))}for(const t of[.90,.75,.55,.35,.15])Q.push(dn(t,-1));
+ for(let i=0;i<=6;i++){const a=a0-Math.PI-(i/6)*(a0-Math.PI+Math.PI/2);Q.push(at(0,-F,w+1,a))}
+ const T=Q.concat(Q.slice(1,-1).reverse().map(p=>[-p[0],p[1]])),V=[[0,-70.5],[9,-71.1],[18,-73.2],[27,-77.6],[34.5,-83.6],[41,-91.8],[45.6,-101.5],[48.2,-112],[48.4,-121],[46.2,-129.6],[41,-139.4],[32,-155],[22,-172.4],[17,-181],[12.4,-187.2],[6.4,-190.8],[0,-191.8]],H=V.concat(V.slice(1,-1).reverse().map(p=>[-p[0],p[1]]));
+ // los agujeros, de cinco lados, con el pico del lado contrario a su tornillo: ahí se encaja la varilla. (x, z): por dónde va su eje; (a, b): hacia dónde está el tornillo
+ const pen=(x,z,a,b)=>hueco(redon([[-7.6,-6.4],[7.6,-6.4],[7.6,1.9],[0,7.9],[-7.6,1.9]],1.1,2).map(([p,q])=>[x-b*p-a*q,-(z+a*p-b*q)]).reverse());
+ return placaR(T.map(p=>[p[0],-p[1]]).reverse(),.0248,.0021,[hueco(H.map(p=>[p[0],-p[1]])),...AG_BA.map(q=>pen(...q))],3,.014,30).applyMatrix4(MX(0,BA.h-.0248,0,-Math.PI/2))});
+// agujeros: x, z (mm) y hacia dónde queda su tornillo
+const AG_BA=[[-139,0,-1,0],[139,0,1,0],[0,-245,0,-1],[-76,-114,-.8697,-.4934],[76,-114,.8697,-.4934],[0,-53,0,1]],
+ G_PIA=lathe([[0,.0003],[.0170,.0003],[.0190,.0020],[.0212,.0066],[.0215,.0090],[.0211,.0112],[.0203,.0121],[.0207,.0131],[.0196,.0190],[.0184,.0252],[0,.0252]],.0009,56,{cell:.007}),
+ G_PLA=placaR(redon([[-11,0],[11,0],[9.2,19.5],[-9.2,19.5]],2.0,4),.0058,.0011,[],3,.010).translate(0,0,-.0029);
+// palomilla: el eje y de m sale de la pieza; origen, en su cara; L: cuánto asoma el tornillo
+const palaA=(B,m,a=0,L=.0085)=>B.add(cyl(.0032,-.0030,L+.0010,.0004,18,{cell:.006}),MF.zic,m).add(lathe([[0,L],[.0056,L],[.0056,L+.0052],[.0046,L+.0080],[0,L+.0080]],.0008,26),MF.plc,m).add(G_PLA,MF.plc,mul(m,MX(0,L+.0046,0,0,a)));
+let G_BA_=null;
+function baseA(B,m,gi=[.35,1.25,.1,.9,-.7,.12]){B.push(m);B.add(G_BA_||(G_BA_=G_BA()),MF.bnv);AG_BA.forEach(([x,z,a,b],i)=>{const ry=Math.atan2(a,b),h=BA.h-.0118;
+  // el tornillo: en las puntas y en el vértice sale del canto; en los agujeros de en medio, el canto está más cerca
+  const d=i<3?.0193:i<5?.0170:.0177,X=mul(MX(mm(x)+a*d,i===5?.0335:h,mm(z)+b*d,0,ry),AZ);palaA(B,X,gi[i],i<3?.0085:.0070);
+  if(i<3)B.add(G_PIA,MF.goc,Mm(x,0,z)).add(cyl(.0062,.0240,.0256,.0003,20),MF.zic,Mm(x,0,z));else B.add(cyl(.0118,.0125,.0252,.0010,30,{cell:.008}),MF.bnv,Mm(x,0,z)); // debajo de los de en medio, el tubo en el que entra la varilla
+  B.add(cyl(.0100,.0254,.0260,.0002,24),M.blk2,Mm(x,0,z))});B.pop();return B}
+
+/* ----- regla blanca de 1 m, de 30 mm de ancho, con la graduación en el canto de la derecha y las cifras tumbadas ----- */
+// Origen: el cero, en el centro de la cara de delante, que mira a +z; y, hacia arriba. Milímetros, medios centímetros, decenas (10…90) y centenas
+const RGA={w:30,t:8};
+// va en un cuerpo suyo, porque la graduación se dibuja según dónde está cada punto en él
+function reglaA(par,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);par.add(g);const B=new Body(g);B.add(rbox(mm(RGA.w),1.0005,mm(RGA.t),.0006,.013,2),mat('#efece5',.36,0,{cloud:.14,scr:.34,dust:.02,id:'rga',uniforms:uD,head:GLSL_NUM,frag:`{vec2 p=vec2(15.-vOP.x*1000.,vOP.y*1000.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4);if(vON.z>.7){float e=p.x,s=p.y,t=tick(s,1.,.16,px)*step(e,5.3)*clamp((1./px-1.2)/1.3,0.,1.);t=max(t,.32*step(e,5.3)*(1.-clamp((1./px-1.2)/1.3,0.,1.)));t=max(t,tick(s,5.,.19,px)*step(e,7.6)*clamp((5./px-1.3)/1.2,0.,1.));t=max(t,tick(s,10.,.24,px)*step(e,12.0)*clamp((10./px-1.3)/1.2,0.,1.));t=max(t,tick(s,100.,.30,px)*step(e,19.6));t*=step(.15,e)*step(-.2,s)*step(s,1000.2);
+ float k=floor(s/10.+.5),c=mod(k,10.),n=0.;const float HA=3.5,HB=5.0;if(c>.5){n=step(.5,k)*num(vec2((s-10.*k)/HA,(e-13.6)/HA),c*10.)*clamp((HA/px-2.6)/2.6,0.,1.);}float K=floor(s/100.+.5);n=max(n,step(.5,K)*step(K,9.5)*num(vec2((s-100.*K)/HB,(e-21.4)/HB),K*100.)*clamp((HB/px-2.6)/2.6,0.,1.));// de lejos las cifras no se leen, pero se ven como manchitas grises
+ {float a=1.-clamp((HA/px-2.6)/2.6,0.,1.),b=1.-clamp((HB/px-2.6)/2.6,0.,1.);if(c>.5&&k>.5&&a>0.)n=max(n,.34*a*box(abs(s-10.*k),2.2,px)*box(abs(e-13.6-HA*.5),HA*.5,px));if(K>.5&&K<9.5&&b>0.)n=max(n,.38*b*box(abs(s-100.*K),4.9,px)*box(abs(e-21.4-HB*.5),HB*.5,px));}
+ float I=max(t,n);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.030,.031,.034),I);}
+ // el canto de la izquierda, pintado de oscuro, sin las aristas; visto tan de perfil que no llega a un píxel, no se pinta: saldría a trozos
+ else if(vON.x<-.93){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.030,.024,.022),clamp(dot(normalize(vViewPosition),normalize(normalMatrix*vec3(-1.,0.,0.)))*10.-1.,0.,1.));}}`}),MX(0,.5000,-mm(RGA.t/2)));return B.done()}
+// su sujeción: una mordaza de acero, con un tornillo moleteado, cuyo vástago entra en un agujero de la base. yb: la cara de arriba de la base, respecto al cero de la regla; dx, dz: del centro de la regla al agujero
+function pieRegla(B,m,yb,dx,dz){B.push(m);const w=mm(RGA.w),t=mm(RGA.t),z0=-t/2;B.add(rbox(.0330,.0150,.0024,.0005,.012,2),MF.zic,MX(0,.0055,.0014)).add(rbox(.0330,.0150,.0040,.0005,.012,2),MF.zic,MX(0,.0055,-t-.0021)).add(rbox(.0330,.0040,t+.0064,.0005,.012,2),MF.zic,MX(0,-.0022,-t/2-.0004));
+ // tornillo moleteado, por delante, y el pequeño de latón
+ B.add(cyl(.0026,.0012,.0070,.0003,16),MF.zic,mul(MX(.0040,.0040,.0010),AZ)).add(lathe([[0,.0046],[.0092,.0046],[.0098,.0052],[.0098,.0092],[.0092,.0100],[0,.0100]],.0004,84,{mod:KN(44,.035),r0:.0090}),MF.zic,mul(MX(.0040,.0040,.0010),AZ));
+ // el vástago
+ B.add(cyl(.0058,yb-.0225,-.0036,.0006,26,{cell:.012}),MF.zic,MX(dx,0,dz)).add(rbox(Math.abs(dx)+.0180,.0036,Math.abs(dz+t/2)+.0140,.0008,.012,2),MF.zic,MX(dx/2,-.0052,(dz-t/2)/2));B.pop();return B}
+
+/* ----- cursor de la regla: la aguja, con su ventana, y la funda que abraza la regla ----- */
+// Origen: el centro de la cara de delante de la regla, a la altura que señala, que es su borde recto; la punta queda en −x. inv: puesto al revés, con la aguja por debajo
+const CUR={x:-103,h:50},G_CUR=(()=>{const g=placaR(redon([[-103,0,.35],[17.2,0,1.2],[17.2,50,1.2],[-20.5,50,2.5]],1,3),.0014,.0003,[hoyo(-35,21.5,7.7,40)],2,.012);return g})();
+function cursorA(B,m,inv){B.push(inv?mul(m,MX(0,0,-mm(RGA.t),Math.PI)):m);const t=mm(RGA.t),h=mm(CUR.h);B.add(G_CUR,MF.cur,MX(0,0,.0003));
+ for(const x of[-.0164,.0164])B.add(rbox(.0014,h,t+.0020,.0004,.012,2),MF.cur,MX(x,h/2,-t/2+.0002));B.add(rbox(.0342,h,.0013,.0004,.012,2),MF.cur,MX(0,h/2,-t-.0010));B.pop();return B}
+
+/* ----- tensor del hilo: varilla roscada que cruza la barra de lado a lado, con una mariposa encima y un ojo abajo; sirve para nivelar el eje de la rueda ----- */
+// Origen: el centro de la barra. TNS: de ahí a donde se ata el hilo
+const TNS=.0245;
+function tensorM(B,m){B.push(m);B.add(rosca(.0016,.0020,-.0190,.0225,.0007,{n:22,q:5}),MF.zic).add(cyl(.0016,-.0200,.0230,.0004,16,{cell:.02}),MF.zic);
+ B.add(lathe([[.0021,.0062],[.0052,.0062],[.0052,.0074],[.0044,.0110],[.0021,.0110]],.0005,30,{cl:true}),MF.zin);for(const s of[0,Math.PI])B.add(G_ALA,MF.zin,mul(MX(0,.0062,0,0,s+.35),new THREE.Matrix4().makeScale(.74,.74,.74)));
+ const p=[];for(let i=0;i<=26;i++){const a=(-.10+1.20*i/26)*2*Math.PI;p.push([.0017*Math.sin(a),-.0222+.0019*Math.cos(a),0])}B.add(tube(p,.00055,40,8),MF.zic,MX(0,0,0,0,.6)).add(nudoG(.00072,.00027),MF.hir,MX(0,-TNS-.0004,0));B.pop();return B}
+/* ----- atado del hilo a la barra: dos vueltas y el nudo por debajo. Origen: el centro de la barra (radio rb), que es x ----- */
+function lazoM(B,m,rb,mt){B.push(m);const p=[],R=rb+.00030;for(let i=0;i<=64;i++){const a=-Math.PI/2+i/64*4*Math.PI;p.push([-.0004+.0010*i/64,R*Math.sin(a),R*Math.cos(a)])}B.add(tube(p,.00030,150,6),mt).add(nudoG(.00075,.00028),mt,MX(0,-R-.0006,0));B.pop();return B}
+
+/* ----- nuez gris con las dos varillas en paralelo ----- */
+// La misma pieza de nuezL, con la mordaza de atrás girada un cuarto de vuelta: su lomo queda a un lado de la varilla y no delante. a, b: por dónde pasan las dos varillas (x, z), a NLP una de la otra; y: altura; o: giro de las palancas, como en nuezL
+const NLP=Math.hypot(NLZ,.0050),G_NLQ=G_NL.map((g,i)=>i>3?g.clone().applyMatrix4(mul(Mm(0,-5,0),MX(0,0,0,0,0,Math.PI/2),Mm(0,5,0))):g);
+function nuezLP(B,a,b,y,o={}){const f=Math.atan2(b[0]-a[0],b[1]-a[1])-Math.atan2(-.0050,NLZ);B.push(mul(MX(a[0],y,a[1],0,f),MX(-.0050,0,0),MX(0,0,0,0,0,Math.PI/2)));for(const g of G_NLQ)B.add(g,MF.nug);tornL(B,mul(Mm(0,-5.05,NLZ*1000),MX(0,0,0,Math.PI)),.0402,o.a??.5,o.b??.35);tornL(B,mul(Mm(0,-5,-6.05),MX(0,0,0,-Math.PI/2)),.0370,o.c??.3,o.d??-1.0);B.pop();return B}
