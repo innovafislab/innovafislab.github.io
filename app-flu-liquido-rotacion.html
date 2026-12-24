@@ -159,7 +159,9 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:32px;font-size:13.5px!important}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.segs{max-width:420px;margin:0 auto 2px!important}.mctl .msl span{min-width:6em!important}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.segs .seg{height:30px;font-size:12.5px!important}html body:not(#_) .mctl .msl span{line-height:1.5}}
-#cv{opacity:0;transition:opacity .3s}#cv.ya{opacity:1}
+#cv{opacity:0;transition:opacity .3s;border-radius:inherit}#cv.ya{opacity:1}
+/* el texto oculto de las ecuaciones de la guía (para lectores de pantalla) no debe alargar la página: saldría una segunda barra de desplazamiento */
+.side .eq,.side .katex{position:relative}
 /* recuadros sobre la escena */
 .pin{position:absolute;z-index:1;left:10px;bottom:10px;padding:0;margin:0;border:0;background:none;font:600 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink)}
 .pin.on,.pin.fix{display:flex}#pinL .rz{max-width:none!important;max-height:none!important}.card.meas .pin{visibility:hidden}
@@ -237,8 +239,8 @@ const SCN={tbl:{x0:-.56,x1:.66,z0:-.72,z1:ZF},edge:{z:ZF,t:TH},ty:.18,piv:[0,0,.
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
 const R3=new THREE.WebGLRenderer(GL2?{canvas:cv,context:GL2}:{canvas:cv,antialias:true,powerPreference:'high-performance'});
-// Tono: los colores se ven con su color (curva neutra: solo se comprimen las luces más vivas, y sin que se vuelvan grises), con algo de contraste. La misma función para los materiales y para el vidrio y los líquidos (wet.js)
-const TONO=`vec3 tonoN(vec3 c){c*=${(SCN.expo||1).toFixed(3)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float d=.28,q=1.-d*d/(p+d-.72);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return mix(c,c*c*(3.-2.*c),.22);}`;
+// Tono: los colores se ven con su color (curva neutra: solo se comprimen las luces más vivas, y sin que se vuelvan grises), con algo de contraste. Los rojos y los naranjas más vivos se apagan un poco: el plástico y la goma de verdad nunca son un color puro. La misma función para los materiales y para el vidrio y los líquidos (wet.js)
+const ROJO=`vec3 rojo(vec3 e){float v=max(e.r,1e-4),x=smoothstep(.70,.88,1.-min(e.g,e.b)/v)*smoothstep(.22,.50,1.-max(e.g,e.b)/v);return mix(e,vec3(dot(e,vec3(.2126,.7152,.0722))),.22*x);}\n`,TONO=ROJO+`vec3 tonoN(vec3 c){c*=${(SCN.expo||1).toFixed(3)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float d=.28,q=1.-d*d/(p+d-.72);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return pow(rojo(pow(mix(c,c*c*(3.-2.*c),.22),vec3(.4545))),vec3(2.2));}`;
 THREE.ShaderChunk.tonemapping_pars_fragment=THREE.ShaderChunk.tonemapping_pars_fragment.replace(/vec3 CustomToneMapping\(\s*vec3 color\s*\)\s*\{[^}]*\}/,TONO+'\nvec3 CustomToneMapping(vec3 color){return tonoN(color*toneMappingExposure);}');
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.CustomToneMapping;R3.toneMappingExposure=.88;R3.physicallyCorrectLights=true;R3.sortObjects=true;
 const GLX=R3.getContext(),HQ=R3.capabilities.isWebGL2&&!!(GLX.getExtension('EXT_color_buffer_float')||GLX.getExtension('EXT_color_buffer_half_float')); // luz calculada en la tarjeta gráfica; sin ella, el montaje se ve sin sombras
@@ -297,7 +299,7 @@ function cubMake(t){if(!cubDe(EC,256,7,'#define ENVMAP_TYPE_CUBE_UV\nuniform sam
 let CEQ=false;envMake();
 const CUBO=HQ&&!EC.no,CORTO=CUBO,RADI=CUBO?'uniform samplerCube tEC;vec3 radi(vec3 v,vec3 n,float r){vec3 d=reflect(-v,n);d=inverseTransformDirection(normalize(mix(d,n,r*r)),viewMatrix);return textureLod(tEC,d,clamp(7.43+2.*log2(max(r,.01)),0.,6.)).rgb*envMapIntensity;}vec3 getLightProbeIndirectRadiance(const in vec3 v,const in vec3 n,const in float r,const in int m){return radi(v,n,r);}':'#include <envmap_physical_pars_fragment>\nvec3 radi(vec3 v,vec3 n,float r){return getLightProbeIndirectRadiance(v,n,r,maxMipLevel);}';
 // de luz a tono de pantalla, ya codificado: la curva de TONO y la de la pantalla, juntas (se aparta de ellas menos de un nivel de 255)
-const TONS=`vec3 tonS(vec3 c){c*=${((SCN.expo||1)*.88).toFixed(4)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float q=1.-.0784/(p-.44);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return c*(c*89.376+11.580)/(c*(c*50.427+49.175)+1.);}\n`;
+const TONS=ROJO.replace('rojo','rojS')+`vec3 tonS(vec3 c){c*=${((SCN.expo||1)*.88).toFixed(4)};float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p>.72){float q=1.-.0784/(p-.44);c*=q/p;c=mix(c,vec3(q),1.-1./(.12*(p-q)+1.));}c=max(c,0.);return rojS(c*(c*89.376+11.580)/(c*(c*50.427+49.175)+1.));}\n`;
 // Fondo: la sala. La pared de azulejo que hay detrás de la mesa se dibuja con su dibujo, sus brillos y la sombra del montaje (tPA); lo demás sale de la vista de la sala, algo desenfocada y corregida según dónde esté la cámara. Vista desde detrás, la pared no estorba
 const uPA={tPA:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array([...EPV,1].map(v=>THREE.DataUtils.toHalfFloat(v))),1,1,THREE.RGBAFormat,THREE.HalfFloatType);t.needsUpdate=true;return t})()},tEC:EC,uRoom:{value:1}}; // hasta que está calculada, la pared despejada
 const FON=(()=>{const v3=a=>'vec3('+a.map(v=>v.toFixed(4)).join(',')+')',v2=(a,b)=>'vec2('+a.toFixed(4)+','+b.toFixed(4)+')',R=ROOM,W=[R.p[1]-R.p[0],R.p[3]-R.p[2]],m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:Object.assign({},uEN,uPA),vertexShader:'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=vec4(p.xy,p.w*.99999,p.w);}',
@@ -582,14 +584,31 @@ function crease(g,ang=38){g=g.index?g.toNonIndexed():g;const p=g.attributes.posi
  // las esquinas que coinciden en sitio y en normal son un solo vértice: menos puntos que iluminar y que dibujar
  const K=new Map(),I=new Uint32Array(n),P=[],Q=[],U=[],uv=g.attributes.uv;let pid=0,m=0;for(const L of H.values()){pid++;for(const i of L){const k=((pid*101+Math.round(N[3*i]*50)+50)*101+Math.round(N[3*i+1]*50)+50)*101+Math.round(N[3*i+2]*50)+50;let q=K.get(k);if(q===undefined){q=m++;K.set(k,q);P.push(p.getX(i),p.getY(i),p.getZ(i));Q.push(N[3*i],N[3*i+1],N[3*i+2]);U.push(uv?uv.getX(i):0,uv?uv.getY(i):0)}I[i]=q}}
  return geo(P,Q,I,U)}
-// chapa recortada: contorno en milímetros, grosor en metros, cantos con bisel b; h: agujeros
-// Las caras planas de una pieza recortada con el canto matado se trocean en triángulos por su contorno ya encogido: troceadas por el de fuera, como hace la biblioteca, algún triángulo muy fino queda del revés y deja una rendija por la que se ve lo de detrás
-{const E=THREE.ExtrudeGeometry,U=THREE.ShapeUtils,T=U.triangulateShape;let q=0;const V=(p,a,b)=>{const px=p.x-a.x,py=p.y-a.y,nx=b.x-p.x,ny=b.y-p.y,pl=Math.hypot(px,py)||1,nl=Math.hypot(nx,ny)||1,c=px*ny-py*nx;if(Math.abs(c)<1e-14)return [-py/pl,px/pl];const ax=a.x-py/pl,ay=a.y+px/pl,f=((b.x-ny/nl-ax)*ny-(b.y+nx/nl-ay)*nx)/c,x=ax+px*f-p.x,y=ay+py*f-p.y,l=x*x+y*y,k=l>2?Math.sqrt(2/l):1;return [x*k,y*k]},
-  enc=r=>r.map((p,i)=>{const v=V(p,r[(i+r.length-1)%r.length],r[(i+1)%r.length]);return new THREE.Vector2(p.x+v[0]*q,p.y+v[1]*q)});
+/* ================= piezas recortadas ================= */
+// Sustituye a ExtrudeGeometry de la biblioteca, con las mismas opciones. Al matar el canto, el contorno se encoge (o crece) de verdad: el tramo que llega a medir cero desaparece y los de al lado se cortan entre sí, así que una esquina con un redondeo más cerrado que el canto no se cruza consigo misma. La cara plana se trocea por ese contorno. Si el canto no cabe (una pared más fina que él), se hace más pequeño en toda la pieza; el grosor y la silueta no cambian
+THREE.ExtrudeGeometry=(()=>{const U=THREE.ShapeUtils,T=U.triangulateShape,
  // los puntos repetidos (a menos de 2 µm) sobran: entre ellos no hay canto que encoger
- const li=r=>{const o=[];for(const p of r)if(!o.length||p.distanceTo(o[o.length-1])>2e-6)o.push(p);while(o.length>3&&o[0].distanceTo(o[o.length-1])<2e-6)o.pop();return o},lim=(s,k)=>{const e=s.extractPoints(k),n=new THREE.Shape(li(e.shape));n.holes=e.holes.map(h=>new THREE.Path(li(h)));return n};
- U.triangulateShape=(c,h)=>q?T.call(U,enc(c),h.map(enc)):T.call(U,c,h);
- THREE.ExtrudeGeometry=class extends E{constructor(s,o={}){q=o.bevelEnabled===false?0:o.bevelOffset||0;const k=o.curveSegments||12;try{super(Array.isArray(s)?s.map(v=>lim(v,k)):lim(s,k),o)}finally{q=0}}}}
+ li=r=>{const o=[];for(const p of r)if(!o.length||p.distanceTo(o[o.length-1])>2e-6)o.push(p);while(o.length>3&&o[0].distanceTo(o[o.length-1])<2e-6)o.pop();return o},
+ sup=r=>r.reduce((s,a,i)=>{const b=r[(i+1)%r.length];return s+a.x*b.y-b.x*a.y},0)/2,
+ // cuánto se mueve la esquina entre dos tramos de direcciones a y b cuando el contorno se desplaza una unidad hacia su izquierda
+ esq=(a,b)=>{const c=a[0]*b[1]-a[1]*b[0];if(Math.abs(c)<1e-7)return [-a[1],a[0]];const t=(a[0]*b[0]+a[1]*b[1]-1)/c,k=Math.sqrt(Math.min(1,2/(1+t*t)));return [(a[0]*t-a[1])*k,(a[1]*t+a[0])*k]},
+ // contorno r desplazado s: {A: esquinas que quedan, I: a cuál ha ido a parar cada punto de r}; null si no queda nada
+ mueve=(r,s)=>{let A=r.map((p,i)=>{const b=r[(i+1)%r.length],l=Math.hypot(b.x-p.x,b.y-p.y)||1;return {x:p.x,y:p.y,d:[(b.x-p.x)/l,(b.y-p.y)/l],m:[i]}}),q=Math.abs(s);const g=Math.sign(s);
+  while(q>0){const k=A.length;if(k<3)return null;const W=A.map((p,i)=>esq(A[(i+k-1)%k].d,p.d));let t=q,j=-1;for(let i=0;i<k;i++){const a=A[i],b=A[(i+1)%k],w=W[i],v=W[(i+1)%k],e=g*((v[0]-w[0])*a.d[0]+(v[1]-w[1])*a.d[1]);if(e<-1e-9){const u=Math.max(0,((b.x-a.x)*a.d[0]+(b.y-a.y)*a.d[1])/-e);if(u<t){t=u;j=i}}}
+   A.forEach((p,i)=>{p.x+=g*t*W[i][0];p.y+=g*t*W[i][1]});q-=t;if(j<0)break;const a=A[j],b=A[(j+1)%k];a.x=(a.x+b.x)/2;a.y=(a.y+b.y)/2;a.d=b.d;a.m.push(...b.m);A.splice((j+1)%k,1)}
+  if(A.length<3)return null;const I=[];A.forEach((p,i)=>{for(const m of p.m)I[m]=i});return {A,I}};
+ return class extends THREE.BufferGeometry{constructor(S=new THREE.Shape(),o={}){super();this.type='ExtrudeGeometry';this.parameters={shapes:S,options:o};const P=[],UV=[],cs=o.curveSegments||12,ns=o.steps||1,h=o.depth??100,bv=o.bevelEnabled!==false,bT=bv?o.bevelThickness??6:0,bS=bv?o.bevelSize??bT-2:0,bO=bv?o.bevelOffset||0:0,nb=bv?o.bevelSegments??3:0;
+  const tri=(L,u)=>{for(const p of L)P.push(...p);UV.push(...u)};
+  for(const s of Array.isArray(S)?S:[S]){const e=s.extractPoints(cs);let c=li(e.shape),H=e.holes.map(li);if(!U.isClockWise(c)){c=c.slice().reverse();H=H.map(q=>U.isClockWise(q)?q.slice().reverse():q)}const R=[c,...H],i0=P.length/3;let N=null,F=null;
+   for(const f of bv?[1,.75,.55,.4,.25,.12,0]:[1]){const z=[],w=bS+bO; // niveles: [altura, desplazamiento del contorno]
+    for(let b=0;b<nb&&f;b++){const a=b/nb*Math.PI/2;z.push([-bT+bT*f*(1-Math.cos(a)),w-bS*f*(1-Math.sin(a))])}const za=bT*(1-f);for(let k=0;k<=ns;k++)z.push([-za+(h+2*za)*k/ns,w]);for(let b=nb-1;b>=0&&f;b--)z.push([h-z[b][0],z[b][1]]);
+    const M=new Map(),L=z.map(q=>{if(!M.has(q[1]))M.set(q[1],R.map(r=>mueve(r,q[1])));return {z:q[0],r:M.get(q[1])}});if(L.some(l=>l.r.some(r=>!r))){if(f)continue}
+    const C=L[0].r.map(r=>r.A.map(p=>new THREE.Vector2(p.x,p.y))),Q=C.flat(),G=T.call(U,C[0],C.slice(1)),A=C.reduce((s,r)=>s+sup(r),0),a=G.reduce((s,[i,j,k])=>s+Math.abs((Q[j].x-Q[i].x)*(Q[k].y-Q[i].y)-(Q[j].y-Q[i].y)*(Q[k].x-Q[i].x))/2,0);
+    N=L;F=G.map(t=>t.map(i=>Q[i]));if(Math.abs(a-Math.abs(A))<1e-3*Math.abs(A)&&A<0)break}
+   const zs=[N[0].z,N[N.length-1].z];for(const t of F)tri([2,1,0].map(i=>[t[i].x,t[i].y,zs[0]]),[2,1,0].flatMap(i=>[t[i].x,t[i].y]));for(const t of F)tri(t.map(p=>[p.x,p.y,zs[1]]),t.flatMap(p=>[p.x,p.y]));const i1=P.length/3;this.addGroup(i0,i1-i0,0);
+   R.forEach((r,n)=>{for(let j=r.length-1;j>=0;j--){const k=(j+r.length-1)%r.length;for(let l=1;l<N.length;l++){const A=N[l-1],B=N[l],p=(q,i)=>{const o=q.r[n],v=o.A[o.I[i]];return [v.x,v.y,q.z]},a=p(A,j),b=p(A,k),c=p(B,k),d=p(B,j),x=Math.abs(r[j].y-r[k].y)<Math.abs(r[j].x-r[k].x)?0:1,u=q=>[q[x],1-q[2]];if(A.r[n].I[j]!==A.r[n].I[k])tri([a,b,d],[a,b,d].flatMap(u));if(B.r[n].I[j]!==B.r[n].I[k])tri([b,c,d],[b,c,d].flatMap(u))}}});this.addGroup(i1,P.length/3-i1,1)}
+  this.setAttribute('position',new THREE.Float32BufferAttribute(P,3));this.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));this.computeVertexNormals()}}})();
+// chapa recortada: contorno en milímetros, grosor en metros, cantos con bisel b; h: agujeros
 function sheet(pts,t,b=.0003,h=[]){const s=new THREE.Shape(pts.map(q=>new THREE.Vector2(mm(q[0]),mm(q[1]))));for(const q of h)s.holes.push(q);return crease(new THREE.ExtrudeGeometry(s,{depth:t-2*b,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:1,curveSegments:16}).translate(0,0,b))}
 const MX=(x=0,y=0,z=0,rx=0,ry=0,rz=0,o='YXZ')=>new THREE.Matrix4().compose(V3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,o)),V3(1,1,1));
 const KN=(n,d)=>t=>1-d*Math.pow(Math.abs(Math.sin(t*n/2)),.6)*1; // estriado de n dientes
@@ -804,7 +823,9 @@ const BANCO=(()=>{const G=new THREE.Group(),E=SCN.edge,HO=SCN.hole,W=TBL.x1-TBL.
  const tab=(()=>{const X=HO?[TBL.x0,HO[0],HO[1],TBL.x1]:[TBL.x0,TBL.x1],Z=HO?[TBL.z0,HO[2],HO[3],TBL.z1]:[TBL.z0,TBL.z1],n=X.length,P=[],N=[],I=[];for(const z of Z)for(const x of X){P.push(x,0,z);N.push(0,1,0)}for(let j=0;j<Z.length-1;j++)for(let i=0;i<n-1;i++){if(HO&&i===1&&j===1)continue;const a=j*n+i,b=a+1,c=a+n,d=c+1;I.push(a,c,b,b,c,d)}return geo(P,N,I)})(),m=new THREE.Mesh(tab,top);G.add(m);
  // el canto de goma; el que queda al otro lado de la mesa no asoma por encima del tablero
  const gm=mat('#3a3d40',.52,0,{nocast:true,id:'canto',vert:'if(!isOrthographic){vec2 h=position.xz-'+V2(cx,cz)+';if(dot(sign(h)*step('+V2(W/2-.004,D/2-.004)+',abs(h)),(cameraPosition-position).xz)<0.)transformed.y-=.003;}',frag:'{vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*9.);diffuseColor.rgb=mix(vec3('+lin(MESA.col).toArray().map(g4).join(',')+'),diffuseColor.rgb*(.94+.12*a.g),smoothstep(.0009,.0017,-vOP.y));roughnessFactor*=.85+.4*a.r;}'}),mb=mat('#dcdedd',.50,0,{nocast:true,id:'mueble',frag:'{float y=vOP.y+'+g4(t)+',x=vOP.x;vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3);diffuseColor.rgb*=.95+.08*a.g;if(y>-.42)diffuseColor.rgb*=(1.-.62*exp(y*13.))*(1.-.70*exp(y*90.));float c=abs(fract((x-('+g4(cx)+'))/.46+.5)-.5)*.46;diffuseColor.rgb*=1.-.75*max(1.-smoothstep(.0009,.0020,.23-c),1.-smoothstep(.0009,.0020,abs(y+.165)));}'});
- const B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);const st=E?.075:.034;for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
+ const st=E?.075:.034,B=new Body(G);B.push(MX(cx,0,cz));B.add(frameSweep([[-.0012,0],[.0004,0],[.0022,-.0016],[.0022,-t+.0016],[.0004,-t],[-.030,-t],[-.030,-t+.002],[-.0012,-t+.002]],W/2,D/2,.006,.0007,.045),gm);
+ if(E)for(const s of[-1,1])B.add(rbox(W-.056,.0018,st-.016,.0003,.06),mb,MX(0,-t+.0012,s*(D/2-.028-(st-.016)/2))).add(rbox(st-.016,.0018,D-.056,.0003,.06),mb,MX(s*(W/2-.028-(st-.016)/2),-t+.0012,0)); // la cara de abajo del tablero, hasta detrás de las paredes del mueble
+ for(const s of[-1,1])B.add(rbox(W-2*st,.62,.012,.002,s>0?.075:.15),mb,MX(0,-t-.31,s*(D/2-st))).add(rbox(.012,.62,D-2*st,.002,.12),mb,MX(s*(W/2-st),-t-.31,0));B.pop();B.done();
  if(E){const S=new Body(SC);S.add(rbox(1.1,E.t-.001,.42,.002,.2),M.gom,MX(0,-E.t/2-.0009,E.z-.2104));S.done();S.tapa=true;for(const q of S.casters){q.layers.set(1);q.userData.noFit=true}} // el tablero da sombra a lo que hay debajo
  G.traverse(q=>{q.userData.noFit=true;q.renderOrder=q===m?800:810});return G})(); // la mesa, después de los aparatos: solo se pinta lo que no tapan
 const bgSync=()=>{};SC.background=new THREE.Color(dk()?'#0f141a':'#e4e5e2');
@@ -991,12 +1012,15 @@ float srf(vec3 p,vec3 d,float tm,float sg){float a=0.,b=tm;${o.sl?`float h=${o.s
 vec3 srn(vec2 q){const float e=.0005;return normalize(vec3(hs(q-vec2(e,0.))-hs(q+vec2(e,0.)),2.*e,hs(q-vec2(0.,e))-hs(q+vec2(0.,e))));}
 void main(){MS=1.-smoothstep(.00022,.00060,length(fwidth(vL))*.7);vec3 rw=uOr>.5?uVd:normalize(vW-uCm),d=normalize(mat3(uIM)*rw),p=vL,n;float f0=p.y-hs(${o.cyl?'p.xz*(p.y>uB.y+1e-5?uB.x/max(length(p.xz),1e-5):1.)':'p.xz'}),T=0.,ed=0.,zf=gl_FragCoord.z;vec3 R=vec3(0.);float F=0.;
  ${o.cyl?'vec3 wn=abs(p.y-uB.y)<1e-5?vec3(0.,-1.,0.):vec3(p.x/uB.x,0.,p.z/uB.x);':'vec3 wn;{vec3 g=vec3(abs(abs(p.x)-uB.x),abs(p.y-uB.y),abs(abs(p.z)-uB.z));wn=g.y<min(g.x,g.z)?vec3(0.,-1.,0.):g.x<g.z?vec3(sign(p.x),0.,0.):vec3(0.,0.,sign(p.z));}'}
- if(f0<0.){ed=1.-smoothstep(0.,1.4,-f0/max(fwidth(f0),1e-6));d=refract(d,wn,.7502);}
- else{float tm=xit(p+d*1e-5,d,n),t=srf(p,d,tm,1.);if(t<0.)discard;${o.ob?'{float s=obH(p,d);if(s>0.&&s<t)discard;}':o.seg?'if(obM(p,d,t)>0.)discard;':''}p+=d*t;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
- vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false,fon=false;${ec?'vec4 EB=vec4(0.);float pE=length(fwidth(vL))*700.;':''}for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.10){tm=t;n=m;}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':o.seg?'float so=obM(p1,d,tm);if(so>0.){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;fon=true;}':''}else{vec3 g=refract(d,-n,1.333);${ec?'vec4 z=abs(n.y)<.5?escB(q+d*('+(ec.R-o.B[0]).toFixed(5)+'/max(dot(d,n),.3)),pE):vec4(0.);if(z.a>.5||dot(g,g)>.01)EB=z;if(z.a>.5&&dot(g,g)<.01)g=d;':''}if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else d=reflect(d,-n);}}}
+ // orilla: donde el agua solo ocupa una parte del punto de la imagen, solo tapa esa parte. f0 y fE: alturas sobre el agua a las que el rayo entra en el recipiente y sale de él
+ float w0=max(fwidth(f0),1e-6),tE=xit(p+d*1e-5,d,n),fE=p.y+d.y*tE-hs(p.xz+d.xz*tE),a0=.5-f0/w0,aE=.5-fE/max(fwidth(fE),1e-6),al=clamp(max(a0,aE),0.,1.),t0=0.;bool ag=f0<0.;
+ if(!ag){t0=srf(p,d,tE,1.);if(t0>=0.){if(fE>0.)al=1.;}else{if(al<=0.)discard;if(a0>=aE)ag=true;else t0=tE;}}
+ if(ag){ed=1.-smoothstep(0.,1.4,abs(f0)/w0);d=refract(d,wn,.7502);}
+ else{${o.ob?'{float s=obH(p,d);if(s>0.&&s<t0)discard;}':o.seg?'if(obM(p,d,t0)>0.)discard;':''}ed=1.-smoothstep(0.,1.,f0/w0);p+=d*t0;{vec4 cp=uVP*(uMM*vec4(p,1.));zf=clamp(cp.z/cp.w*.5+.5,0.,1.);}n=srn(p.xz);if(dot(n,d)>0.)n=-n;F=fres(-dot(n,d),.021);R=skyE(mat3(uMM)*reflect(d,n));d=refract(d,n,.7502);}
+ vec3 q=p,rf=vec3(0.);float Fx=0.;bool out1=false,hit=false,fon=false;${ec?'vec4 EB=vec4(0.);float pE=length(fwidth(vL))*700.*(!ag&&abs(n.y)<.99?12.:1.);':''}for(int k=0;k<4;k++){if(!out1){vec3 p1=q+d*2e-5;float tm=xit(p1,d,n),t=srf(p1,d,tm,-1.);if(t>=0.){vec3 m=srn((p1+d*t).xz);if(dot(m,d)<0.)m=-m;if(dot(m,d)>.03){tm=t;n=m;${ec?'if(abs(m.y)<.99)pE*=12.;':''}}}${o.ob?'float so=obH(p1,d);if(so>0.&&so<tm){tm=so;hit=true;}':o.seg?'float so=obM(p1,d,tm);if(so>0.){tm=so;hit=true;}':''}T+=tm;q=p1+d*tm;if(hit)out1=true;${o.dif?'else if(n.y<-.5&&q.y<uB.y+2e-4){out1=true;fon=true;}':''}else{vec3 g=refract(d,-n,1.333);${ec?'vec4 z=abs(n.y)<.5?escB(q+d*('+(ec.R-o.B[0]).toFixed(5)+'/max(dot(d,n),.3)),pE):vec4(0.);if(z.a>.5||dot(g,g)>.01)EB=z;if(z.a>.5&&dot(g,g)<.01)g=d;':''}if(dot(g,g)>.01){float ci=abs(dot(d,n)),ct=abs(dot(g,n)),r1=(1.333*ci-ct)/(1.333*ci+ct),r2=(ci-1.333*ct)/(ci+1.333*ct);Fx=.5*(r1*r1+r2*r2);rf=reflect(d,-n);d=g;out1=true;}else d=reflect(d,-n);}}}
  vec3 pw=(uMM*vec4(q,1.)).xyz,dw=normalize(mat3(uMM)*d);if(!hit){wR=(uVP*vec4(pw,1.)).w;dR=dw;${CORTO?'if(fon){':'if(false){'}wR-=.02;cF=tm(${o.cf?g5(o.cf.map((v,i)=>v*E0V[i]*.29)):'uBn'});}}vec3 b=hit?${o.seg?'bgH(pw)':'bgAt(pw,dw,0.)'}:${o.obW||o.seg?'bgO':'bgAt'}(pw,dw,fon?0.:${(o.L||.30).toFixed(3)});wR=-1.;cF=vec3(-1.);if(Fx>.02&&!hit&&!fon){vec3 z=q+rf*1e-5,m;float t=xit(z,rf,m);z+=rf*t;b=mix(b,bgAt((uMM*vec4(z,1.)).xyz,normalize(mat3(uMM)*rf),m.y<-.5?0.:.3)*exp(-uSg*t),Fx);}${ec?'b=mix(b,dec(EB.rgb),EB.a);':''}vec3 A=exp(-uSg*T);vec3 c=b*A+dec(uSc.rgb)*(1.-exp(-T*uSc.w));
  c=c*(1.-F)+tm(R*F);c=mix(c,c*.45,ed*${(o.ed??.8).toFixed(2)});${o.frag||''}
- gl_FragColor=vec4(enc(c),1.);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
+ gl_FragColor=vec4(enc(c),al);gl_FragDepthEXT=zf;}`}); // la profundidad es la de la superficie: lo que está por encima del agua la tapa
  m.extensions.fragDepth=true;m.userData.sync=q=>{u.uMM.value.copy(q.matrixWorld);u.uIM.value.copy(q.matrixWorld).invert()};return m}
 const liquidMesh=(par,g,m)=>{const q=wetMesh(par,g,m,1);q.onBeforeRender=()=>m.userData.sync(q);return q};
 // Salas: donde se dibuja cada vista antes de llevarla al lienzo. 'g', la escena entera; 'r0', 'r1'…, los recuadros
@@ -1005,7 +1029,7 @@ const copiaTex=(w,h)=>{const T=new THREE.DataTexture(null,w,h,THREE.RGBFormat);T
 // ss: los recuadros pequeños se dibujan al doble y se reducen al llevarlos al lienzo, para que las rayas y los números finos salgan enteros
 // dibuja una vista completa: lo opaco (capas de mk) y, encima, vidrio y líquidos (capas de wk). q: null, toda la escena; {x, y, w, h}, un recuadro (px de la página) en la sala q.sala. Devuelve la imagen; sin salas la deja directamente en el lienzo
 const _db=new THREE.Vector2();
-function drawView(cam,q,mk=1,wk=64,seg=false,ss=1){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:ss*Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:ss*Math.floor(q.h*pr));
+function drawView(cam,q,mk=1,wk=64,seg=false,ss=1,sy=ss){const H=box.clientHeight,pr=R3.getPixelRatio(),pal=!q,L0=cam.layers.mask;R3.getDrawingBufferSize(_db);const w=Math.max(16,pal?_db.x:ss*Math.floor(q.w*pr)),h=Math.max(16,pal?_db.y:sy*Math.floor(q.h*pr));
  if(pal){if(!seg){BAKE.mueve();reflejo()}LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
  const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
@@ -1214,7 +1238,7 @@ const PUL=new Body(ROT);{const m=mat('#eceae4',.42,0,{grain:.00001,gs:.02,cloud:
  PUL.add(lathe([[0,.0547],[.0300,.0547],[.0300,.0561],[.0272,.0575],[.0272,.0605],[.0300,.0619],[.0300,.0665],[0,.0665]],.0004,64),m)}PUL.done();
 // cartulina blanca de 1 cm de ancho, en horizontal, doblada y pegada con cinta al canto de la celda: pasa entre los dos brazos de la barrera y corta su haz, que es vertical
 const FLY=.2270,FX0=-(A0+WL),FX1=-.1200,FW2=.0050;const FLG=new Body(ROT);FLG.add(rbox(FX0-FX1,.0005,2*FW2,.0002,.006,1),M.wht,MX((FX0+FX1)/2-.0002,FLY,0)).add(rbox(.0004,.0150,2*FW2,.00015,.006,1),M.wht,MX(FX0-.0003,FLY-.0073,0)).add(rbox(.0003,.0110,.0170,.0001,.006,1),mat('#b79a6a',.38,0,{grain:.00001,gs:.02,cloud:.3,id:'cinta'}),MX(FX0-.0006,FLY-.0090,0));FLG.done();
-for(const b of[CEL,PUL,FLG])for(const q of b.casters)q.layers.enable(3);
+for(const b of[CEL,PUL])for(const q of b.casters)q.layers.enable(3); // la cartulina, vista de canto, en esa ventana sería una raya suelta
 
 /* ================= lámina graduada, pegada por detrás al líquido ================= */
 // En milímetros, desde el centro de la línea horizontal: la línea, tres parábolas (1,0, 1,5 y 2,0 veces la misma velocidad angular) y, en el eje, la escala del punto más bajo, con una raya por milímetro y su número cada centímetro.
@@ -1342,7 +1366,7 @@ const CAB=new Body(SC);{cableRed(CAB,mul(PSM,MX(.0600,.0500,-PSD,0,Math.PI)),[[.
  const CBT=new Body(SC);cableAt(CBT,[[J[0]+.003,J[1],J[2]+.004],[J[0]+.003,J[1],J[2]-.030],[-.290,.0026,-.420],[-.300,.0026,-.560],[-.296,.0030,-.690],[-.296,.0010,-.7300],[-.296,-.030,-.7365],[-.296,-.200,-.7380],[-.296,-.640,-.7380]],M.cab,.0024);CBT.done();for(const q of CBT.casters)q.userData.noFit=true;
  CAB.add(cyl(.0034,-.007,.007,.0010,16),M.pla,MX(J[0]+.003,.0036,J[2],Math.PI/2))}
 CAB.done();
-const CHM=MX(-.060,0,-.105,0,.22),STW=stopwatch(CHM);
+const CHM=MX(-.090,0,-.116,0,.18),STW=stopwatch(CHM);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPG,...KNB.map(k=>k.r));
 
@@ -1433,11 +1457,11 @@ function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return 
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
  // o.e: hay una escala a la vista; [eje ('x' o 'y'), dónde está su origen, división (m), cuánto se puede acercar como mucho]. Se ajustan un poco el tamaño y el centro para que cada división mida un número entero de puntos de la pantalla: así todas las rayas se ven iguales
- const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&!RUN&&pr<1.9&&W_*H_<1.2e5?2:1; // con todo quieto, los recuadros se dibujan al doble y se reducen
+ const pr=R3.getPixelRatio(),W_=Math.floor(q.w*pr),H_=Math.floor(q.h*pr),ss=HQ&&pr<1.9&&W_*H_<1.2e5?2:1,sy=ss<2&&o.sy&&HQ&&pr<1.9?2:ss; // los recuadros se dibujan al doble y se reducen, se mueva algo o no: así no cambia su aspecto al pararse. o.sy: una vista más grande, solo el doble de alta (para que la línea del agua no salga a escalones)
  if(o.e){const [k,g,st=.001,mz=1.2]=o.e,A=k==='x'?dir.clone().cross(up).normalize():up,n=W_*st/sx;let N=Math.ceil(n-.35);if(N>n*mz)N--;if(N>=2&&(!(zr&&zr.z>1)||Math.abs(N/n-1)<.03)){sx=W_*st/N;const t=((g.isVector3?g.dot(A):g)-cen.dot(A))/st*N+(k==='x'?W_:H_)/2;cen=cen.clone().addScaledVector(A,(t-Math.floor(t)-.5)*st/N)}}
  const hw=sx/2,hh=hw*q.h/q.w,a=o.near??.4,b=o.far??.4;OCAM.left=-hw;OCAM.right=hw;OCAM.top=hh;OCAM.bottom=-hh;OCAM.near=.001;OCAM.far=a+b;OCAM.up.copy(up);OCAM.position.copy(cen).addScaledVector(dir,-a);OCAM.lookAt(cen.clone().add(dir.clone().multiplyScalar(b||.1)));OCAM.updateProjectionMatrix();OCAM.updateMatrixWorld();
  const bg=SC.background,cb=WET.u.uCB.value.clone(),vy=box.clientHeight-q.y-q.h,fv=FON.visible;SC.background=null;R3.setClearColor(o.bg||CLARO,1);WET.u.uCB.value.copy(o.bg||CLARO);LODV.o=sx/(q.w*pr*ss);LODV.k=1.6;if(o.bg)FON.visible=false;q.sala='r'+INS.L.length;
- if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
+ if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss,sy),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
  else{R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;drawView(OCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
  FON.visible=fv;SC.background=bg;WET.u.uCB.value.copy(cb)}
 // recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
@@ -1690,10 +1714,12 @@ let LAB=newLab();const SESV=1;
 const initState=()=>({v:6.2,t:0,n:0,st:0,rx:-.0,md:'c'}); // tensión (V); cronómetro (s) y vueltas; 0 a cero, 1 a la espera de la cartulina, 2 en marcha, 3 parado; posición de la regla (mm); qué se mide de frente
 let S=initState();
 const wT=v=>Math.max(0,LAB.k*(v-LAB.v0));
-const D={df:.0167,phi:0,w:0,u:0,du:0,dr:0,t:0,cut:false,vis:false}; // cut: la cartulina está ahora en el haz; vis: lo ha estado en este fotograma; ángulo, velocidad angular, ω² con el que está el líquido y su ritmo de cambio, deriva del motor, reloj, vueltas de la barrera
+const D={df:.0167,phi:0,w:0,u:0,du:0,dr:0,t:0,cut:false,vis:false,cv:0,cs:false}; // cut: la cartulina está ahora en el haz; vis: lo ha estado en este fotograma; ángulo, velocidad angular, ω² con el que está el líquido y su ritmo de cambio, deriva del motor, reloj, vueltas de la barrera
 const cOf=u=>-u*LAB.a*LAB.a/(6*G);
 function liqSync(){const k=D.u/(2*G),v=D.w/30,sl=D.du*.000012;LQU.uPk.value=k;LQU.uPc.value=YL-.0007+LAB.y0+cOf(D.u)+.00010*v*Math.sin(D.t*31)+.00007*v*Math.sin(D.t*47+1);LQU.uRz.value.set(.00014*v,190,D.t*23,0)}
-function steady(){D.w=wT(S.v);D.u=D.w*D.w;D.du=0;liqSync()}
+// D.cv: altura (mm) a la que mira el detalle del punto más bajo. Se queda quieta mientras el agua no se aparte de ella más de 1,5 mm: tiembla el agua, no la escala
+const cMed=()=>cl((LAB.y0-.0007+cOf(D.u))*1000,-108,0);function sigue(dt){const e=cMed()-D.cv;if(Math.abs(e)>1.5)D.cs=true;else if(Math.abs(e)<.12)D.cs=false;if(D.cs)D.cv+=e*(1-Math.exp(-dt/.12))}
+function steady(){D.w=wT(S.v);D.u=D.w*D.w;D.du=0;D.cv=cMed();D.cs=false;liqSync()}
 const vt=n=>String(n%10000).padStart(4,'0');
 function paso(dt){if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return D.w>.02||S.v>LAB.v0||AUGON}
  const n=Math.max(1,Math.ceil(dt/.01)),h=dt/n;for(let i=0;i<n;i++){D.dr+=(-D.dr/6)*h+.0011*Math.sqrt(h)*(rnd()+rnd()+rnd()-1.5)*2;D.w+=(wT(S.v)*(1+D.dr)-D.w)*h/.75;if(D.w<.05&&S.v<=LAB.v0)D.w=0;
@@ -1701,7 +1727,7 @@ function paso(dt){if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return D.w
   // la barrera solo cuenta cuando la cartulina, al girar, llega al haz: se mira a lo largo del giro, a trozos más estrechos que la cartulina
   const m=Math.max(1,Math.ceil((D.phi-p0)/.02));for(let j=1;j<=m;j++){const q=p0+(D.phi-p0)*j/m,c=corta(q);if(c&&!D.cut){const f=D.w>0?(D.phi-q)/D.w:0;if(S.st===1){S.st=2;S.t=f;S.n=0;mcSync()}else if(S.st!==3)S.n++}D.cut=c;if(c)D.vis=true}}
  if(D.phi>400*Math.PI){D.phi-=400*Math.PI}
- ROT.rotation.y=D.phi;beltSync();CNT.set(vt(S.n));CHR.set(chrTxt(S.t));liqSync();if(AUGON)augStep();return D.w>0||S.v>LAB.v0||Math.abs(D.du)>1e-3||AUGON}
+ ROT.rotation.y=D.phi;beltSync();CNT.set(vt(S.n));CHR.set(chrTxt(S.t));liqSync();sigue(dt);if(AUGON)augStep();return D.w>0||S.v>LAB.v0||Math.abs(D.du)>1e-3||AUGON||D.cs}
 // la correa corre con la celda: arrastra su dibujo, el empalme y la polea del motor, y los tramos rectos tiemblan un poco. Cuando entre dos fotogramas avanza más de un tercio de su dibujo, el cabo azul se funde en un trazo, para que no parezca girar al revés
 function beltSync(){const u=BLT.mt.userData.cd,t=D.t,a=D.w/30;MPG.rotation.z=(-D.phi*BLT.m)%(2*Math.PI);u.uS.value=-(D.phi*BLT.k%BLT.L);{const v=D.w*BLT.k,q=sst(.34,.50,v*D.df/BLT.P);u.uW.value=v*.007*(1-q)+BLT.P*q}u.uVb.value.set(.0011*a*(.55+.45*Math.sin(t*1.3)*Math.sin(t*.37+1)),t*71%6.2832,t*83%6.2832,t*59%6.2832)}
 function setV(v){v=cl(Math.round(v*100)/100,0,VMX);if(v===S.v)return;S.v=v;knobSync();mcSync();invalidate()}
@@ -1718,7 +1744,7 @@ function layout(){}
 const onKnob=()=>{const g=KNB[0].g,n=V3(0,0,1).transformDirection(g.matrixWorld),o=g.getWorldPosition(V3()),p=planePt(n,o);if(!p)return null;g.worldToLocal(p);return Math.atan2(p.x,p.y)/DEG};
 const kKey={grab(){const a=onKnob();if(a===null)return null;let off=S.v-(a+140)/280*VMX;if(Math.abs(off)>1.2)off=0;let last=a;return {move(){const b=onKnob();if(b===null)return;let d=b-last;if(d>180)d-=360;if(d<-180)d+=360;last=b;setV(S.v+d/280*VMX)}}},
  dbl:()=>[KNB[0].g.getWorldPosition(V3()),.30,-.20,.22]};
-const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},dbl:()=>[V3(-.060,.015,-.100),.24,.10,.95]},bar:{dbl:()=>[V3(BX+.045,.250,BZ+.014),.46,.12,.16]}};
+const KEYS={kv:kKey,cel:{tap(){FR.show()},dbl:false},chr:{tap(){crono()},dbl:()=>[V3(-.094,.015,-.111),.24,-.06,.95]},bar:{dbl:()=>[V3(BX+.045,.250,BZ+.014),.46,.12,.16]}};
 tag(BAR,'bar');G4.traverse(q=>{if(q.isMesh){q.userData.k='bar';q.userData.pick=q.material.map===CNT.t}});
 const HLG={kv:[KNB[0].B],chr:[STW.B],bar:[BAR]};
 
@@ -1727,12 +1753,12 @@ const HLG={kv:[KNB[0].B],chr:[STW.B],bar:[BAR]};
 const RLN=200,RGL=new Body(SC);RGL.add(rbox((RLN+10)/1000,.024,.0010,.0003,.02,1),mat('#cfd3d6',.40,.55,{cloud:.2,scr:.3,id:'rgl',uniforms:uD,head:GLSL_NUM,frag:'{vec2 p=vec2(vOP.x*1000.+'+(RLN/2).toFixed(1)+',12.-vOP.y*1000.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4);if(vON.z>.7){float in1=step(-.2,p.x)*step(p.x,'+RLN+'.2),t=0.,y=p.y;t=max(t,tick(p.x,1.,.075,px)*step(y,4.6)*clamp((1./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,5.,.085,px)*step(y,6.4)*clamp((5./px-1.4)/1.2,0.,1.));t=max(t,tick(p.x,10.,.11,px)*step(y,8.2));t*=in1;float k=floor(p.x/10.+.5);const float HS=5.2;float nk=step(-.5,k)*step(k,20.5)*num(vec2((p.x-10.*k)/HS,(14.6-y)/HS),k)*clamp((HS/px-3.)/3.,0.,1.);float un=cm(vec2((p.x-3.2)/2.9,(13.4-y)/2.9))*clamp((2.9/px-3.)/3.,0.,1.);float I=max(t,max(nk,un));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02),I);metalnessFactor*=1.-I;}}'}));RGL.done();
 for(const q of RGL.casters){q.layers.mask=0;q.userData.noFit=true}const rgl=v=>{for(const q of RGL.casters)q.layers.mask=v?8:0};RGL.g.position.set(0,.41,.0132);
 const FW=V3(0,0,-1),UP=V3(0,1,0),YR=.446; // altura a la que se apoya la regla (canto de arriba)
-const front=(q,cx,cy,sx)=>drawOrtho(q,V3(cx/1000,YL+cy/1000,0),FW,UP,sx/1000,{near:.2,far:.2,mk:8,wk:128});
+const front=(q,cx,cy,sx,sy)=>drawOrtho(q,V3(cx/1000,YL+cy/1000,0),FW,UP,sx/1000,{near:.2,far:.2,mk:8,wk:128,sy});
 const FR=ventana({title:'La celda, de frente',cls:'frn',html:'<div class="zg"><div class="zi" role="img" aria-label="La celda vista de frente, con la lámina graduada y el agua"><div class="mk"></div><div class="mk m2"></div></div><div class="zc"><figure class="nz"><figcaption class="cp"></figcaption><div class="vv"><div class="vnz v1"></div><div class="vnz v2"></div></div></figure><div class="lect ld"></div></div></div>',
  open(){ROT.updateMatrixWorld(true);V.clamp();cpt()},close(){rgl(false)},resize(){V.clamp()},
  draw(br){const r0=ROT.rotation.y;ROT.rotation.y=0;rgl(S.md==='a');RGL.g.position.set(mm(S.rx)+.0,YR-.012,HD+WF+.0012);SC.updateMatrixWorld(true);const g=V.geo(),mk=FR.el.querySelectorAll('.mk');front(rectIn($('.frn .zi'),br),V.cx,V.cy,g.sx);
-  const one=(el,m,cx,cy,sx)=>{const q=rectIn(el,br);const z=el._z||1;if(q.w>20){front(q,cx+(el._px||0)*sx,cy-(el._py||0)*sx*q.h/q.w,sx/z)}const [x0,y0]=V.px(cx-sx/2,cy+sx*q.h/q.w/2);m.style.cssText=q.w>20?'left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sx*q.h/q.w*g.k).toFixed(1)+'px':'display:none'};
-  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],3.5,cl((LQU.uPc.value-YL)*1000,-108,0),26);mk[1].style.display='none'}else{const y=(YR-YL)*1000-4.6;one(v1,mk[0],-a,y,16);one(v2,mk[1],a,y,16)}
+  const one=(el,m,cx,cy,sx)=>{const q=rectIn(el,br);const z=el._z||1;if(q.w>20){front(q,cx+(el._px||0)*sx,cy-(el._py||0)*sx*q.h/q.w,sx/z,S.md==='c')}const [x0,y0]=V.px(cx-sx/2,cy+sx*q.h/q.w/2);m.style.cssText=q.w>20?'left:'+x0.toFixed(1)+'px;top:'+y0.toFixed(1)+'px;width:'+(sx*g.k).toFixed(1)+'px;height:'+(sx*q.h/q.w*g.k).toFixed(1)+'px':'display:none'};
+  const v1=$('.frn .v1'),v2=$('.frn .v2'),a=LAB.a*1000;if(S.md==='c'){one(v1,mk[0],3.5,D.cv,26);mk[1].style.display='none'}else{const y=(YR-YL)*1000-4.6;one(v1,mk[0],-a,y,16);one(v2,mk[1],a,y,16)}
   ROT.rotation.y=r0;rgl(false);SC.updateMatrixWorld(true)}});
 const V=visor($('.frn .zi'),{w:176,h:362,cx:0,cy:36,lim:[-112,112,-150,222],zm:14,hit(m,tol,t){if(S.md!=='a')return null;const y=(YR-YL)*1000,x=S.rx;if(m[0]>x-105-tol&&m[0]<x+105+tol&&m[1]<y+tol&&m[1]>y-24-tol*(t?3:1)){const o=x-m[0];return {cur:'ew-resize',move(q){setR(q[0]+o)}}}return null}});
 for(const k of['.v1','.v2'])zoomable($('.frn '+k),invalidate);
@@ -1764,7 +1790,7 @@ mcActs([{go:true,h:()=>S.st===1||S.st===2?IS+'<span>Parar</span>':IP+'<span>Cont
 const API={LQU,BLT,setV,KN:()=>KNB[0].g,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,V,setR,LQU,steady,cOf,ROT};
 /* ================= los sonidos de la práctica ================= */
 // Motor de corriente continua: el tono es el de sus escobillas, proporcional al giro; debajo, la vibración del eje. La correa hace un chasquido cada vez que su empalme pasa por una polea. La celda, plana, bate el aire dos veces por vuelta
-const pMo=V3(XM,YM,.03),pCe=V3(0,.30,0),pFu=V3(PSX,.08,PSZ),pCr=V3(-.060,.015,-.100),sMo=SON.motor(pMo),sRo=SON.soplo(V3(0,.05,0),{f:240,q:.7}),sAi=SON.soplo(pCe,{f:480,q:.55,s:.012}),sTr=SON.zumba(pFu,[.5,1,.35,.5,.12,.2],{fc:900}),sKn=SON.roce(pFu,{u:22,g:.05,f:2600});
+const pMo=V3(XM,YM,.03),pCe=V3(0,.30,0),pFu=V3(PSX,.08,PSZ),pCr=V3(-.090,.015,-.111),sMo=SON.motor(pMo),sRo=SON.soplo(V3(0,.05,0),{f:240,q:.7}),sAi=SON.soplo(pCe,{f:480,q:.55,s:.012}),sTr=SON.zumba(pFu,[.5,1,.35,.5,.12,.2],{fc:900}),sKn=SON.roce(pFu,{u:22,g:.05,f:2600});
 let bE=0;
 function sonar(dt){const w=D.w,u=w/30,m=sst(.3,3,w);
  {const k=m*(.0022+.0085*u);sMo.set(2.4*w,k,k*(.75+.5*u))}
