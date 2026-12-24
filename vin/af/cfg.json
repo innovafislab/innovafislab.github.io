@@ -153,12 +153,12 @@
   "view": [
    -0.36,
    0.27,
-   0.92,
+   0.96,
    0.045,
-   0.215,
+   0.225,
    -0.05
   ],
-  "js": "window.__frz=true;__app.setV(8.6);__app.steady();__app.ROT.rotation.y=-.2937;",
+  "js": "window.__frz=true;__app.setV(8.6);__app.steady();__app.ROT.rotation.y=-.60;",
   "wait": 300,
   "crop": [
    30,

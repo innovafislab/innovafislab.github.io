@@ -34,7 +34,10 @@ import os
 # solo para la comprobación física (carpeta f): apunta las piezas; nunca en la app que se publica
 PHX = [] if not os.environ.get('PHX') else ['const PHSKIP='+json.dumps(re.findall(r'(?:function |const |,)([A-Za-z_]\w*)(?:=\([^)]*\)=>|=\w+=>|\()', '\n'.join(F(D/'a.js'))))+';']+F(C.parent/'f'/'phx.js')
 if PHX: assert len(sys.argv) > 2 and '_f_' in sys.argv[2]
-js = F(D/'scn.js')+F(C/'eng.js')+PHX+F(C/'lib_a.js')+F(C/'lib_b.js')+F(C/'fino.js')+F(C/'wet.js')+F(C/'foto.js')+F(C/'cau.js')+sum([F(C/m if (C/m).exists() else C.parent/'common'/m) for m in cfg.get('mods',[])],[])+F(D/'a.js')+F(C/'core.js')+(F(C/'son.js') if SN else [])+F(D/'c.js')+(F(D/'s.js') if SN else [])+F(C/'boot.js')
+# Módulos. Un texto es un archivo de esta carpeta o de common. {"en": [archivos], "da": "a,b"} los mete en un ámbito propio del que solo salen esos nombres: así se usa un aparato de otro bloque aunque sus funciones se llamen como las de aquí
+FM = lambda m: F(C/m if (C/m).exists() else C.parent/'common'/m)
+mod = lambda m: FM(m) if isinstance(m, str) else ['const {'+m['da']+'}=(()=>{']+sum([FM(q) for q in m['en']], [])+['return {'+m['da']+'}})();']
+js = F(D/'scn.js')+F(C/'eng.js')+PHX+F(C/'lib_a.js')+F(C/'lib_b.js')+F(C/'fino.js')+F(C/'wet.js')+F(C/'foto.js')+F(C/'cau.js')+sum([mod(m) for m in cfg.get('mods',[])],[])+F(D/'a.js')+F(C/'core.js')+(F(C/'son.js') if SN else [])+F(D/'c.js')+(F(D/'s.js') if SN else [])+F(C/'boot.js')
 txt = '\n'.join(head+body+L(187, 193)+js+tail)
 dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
 dst.write_text(txt, encoding='utf8'); print(dst, dst.stat().st_size, 'bytes')
