@@ -48,4 +48,4 @@ const CAB=SIT.map(({g:[gx,gz,ga],v:va},t)=>{const B=new Body(SC),R=new Body(SC),
   else{cableRed(R,m);const x=TBL.x0,z=.190,y=.0034;cableAt(R,[q(0,.0380),q(-.0006,.0460),[-.0775,.0125,.1285],[-.098,y,.125],[-.140,y,.132],[-.220,y,.158],[-.380,y,.184],[x+.020,y,z],[x-.0040,.0024,z],[x-.0136,-.0110,z],[x-.0152,-.0600,z],[x-.0155,-.3200,z],[x-.0155,-.6480,z]],M.cab,.0032)}}R.g.userData.noFit=true;R.done();return [B,R]});
 function coloca(t){const {g,v}=SIT[+t];GNG.position.set(g[0],0,g[1]);GNG.rotation.y=g[2];VIB.rotation.y=v;CAB.forEach((c,i)=>{for(const B of c){const e=i===+t;B.g.visible=e;B.g.position.y=e?0:-9;B.g.updateMatrixWorld(true)}})}coloca(TALL);
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(EJE,KNG,...BTB.map(b=>b.g));
+EJB.vib=.008;movil(EJE,KNG,...BTB.map(b=>b.g));

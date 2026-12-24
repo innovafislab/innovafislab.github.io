@@ -3,7 +3,7 @@
 const G=9.81,FMN=10,FMX=100,VEL=Math.sqrt(HP.M*G/HP.mu),F1=VEL/(2*HP.L),WR=F1/40; // VEL: velocidad de las ondas (m/s); F1: frecuencia del primer modo (Hz)
 const LAB={c:COD.c||''},SESV=1;
 // f: frecuencia (Hz); a: amplitud del generador (%); dg: cifra que cambian sus botones. Al abrir, la cuerda vibra cerca del segundo modo
-const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),C:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0,tv:0,yv:0};
+const initState=()=>({f:Math.round((2*F1+.4)*10)/10,a:70,dg:0});let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),Y:new Float32Array(N0+1),C:new Float32Array(N0+1),t:0,ph:0,x:X0,mx:0};
 const arm=n=>n*F1;
 // lo que se mueve el vástago del vibrador (m), menos cuanto más deprisa va
 const VAS=f=>S.a/100*.00135/Math.sqrt(1+(f/95)**2);
@@ -12,10 +12,11 @@ function amp(f){const L=HP.L,k=2*Math.PI*f/VEL,d=WR/(2*f),a0=VAS(f),q=Math.sinh(
 let AT=amp(S.f);const reA=()=>{AT=amp(S.f)};
 function paso(dt){if(dt<=0)return true;let mv=false;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i];if(Math.abs(d)>df)df=Math.abs(d);D.A[i]+=d*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else{D.A.set(AT);m=0;for(const v of AT)if(v>m)m=v}D.mx=m;
  D.t+=dt;if(AUGON){D.ph+=dt*2*Math.PI*.42;mv=true}
- // a su velocidad, el vástago y la membrana solo se ven temblar: unas treinta veces por segundo, en un punto cualquiera de su recorrido. 'v': lo único que se mueve es eso (core.js)
- const v=!AUGON&&VAS(S.f)>3e-5;D.tv+=dt;if(!v)D.yv=0;else if(D.tv>=.028){D.tv=0;D.yv=VAS(S.f)*Math.sin(Math.random()*2*Math.PI)}
- wSync();return mv||(v?'v':false)}
-function wSync(){if(AUGON)lenta();else{const y=EJE.position.y=window.__frz?0:D.yv;for(let i=0;i<14;i++)D.C[i]=y*(1-i/14)**2;CU.env(X0,XP,0,D.A,GAR,null,null,D.C);COL.pon(0,0,0)}MBV.value=EJE.position.y;
+ // 'v': lo único que se mueve es la vibración del vástago y de la membrana, que solo se ven temblar (core.js)
+ const v=!AUGON&&VAS(S.f)>3e-5;if(mv||!v||!AFI.vok)wSync();return mv||(v?'v':false)}
+// el vástago, la membrana y el principio de la cuerda, en un punto de su recorrido: u, de 0 (abajo) a 1 (arriba)
+function vibra(u){const y=MBV.value=EJE.position.y=VAS(S.f)*Math.sin(Math.PI*(u-.5));for(let i=0;i<14;i++)D.C[i]=y*(1-i/14)**2;CU.env(X0,XP,0,D.A,GAR,null,null,D.C)}
+function wSync(){if(AUGON){lenta();MBV.value=EJE.position.y}else{vibra(window.__frz?.5:Math.random());COL.pon(0,0,0)}
  {const t=S.f.toFixed(1)+'|'+S.dg;DSG.set(t);DSP.set(t)}KNG.rotation.z=(140-280*S.a/100)*Math.PI/180;BTB.forEach((b,i)=>b.g.position.z=D['b'+i]&&performance.now()-D['b'+i]<160?-.0022:0)}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(Math.round(v*10)/10,FMN,FMX);if(v===S.f)return;S.f=v;reA();sig()}
