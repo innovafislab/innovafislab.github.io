@@ -19,7 +19,7 @@ li+li{margin-top:.7em}
 <a href="../../../app-met-earth.html">Volver a Observación con Earth</a>
 <h1>Fuentes del globo meteorológico</h1>
 <p>El laboratorio reproduce un caso de estudio del <strong>29 de octubre de 2024</strong>.
-Lo que se lee al tocar el globo sale siempre de un análisis meteorológico, el de las 12:00 UTC. Las imágenes de satélite son otra capa, para comparar.</p>
+Lo que se lee al tocar el globo sale siempre de un análisis meteorológico, el de las 12:00 UTC. Las imágenes de satélite son otra capa, para comparar, y cubren todo el día.</p>
 <h2>NOAA / NCEP · Global Forecast System</h2>
 <p>Se utiliza el análisis de las 12 UTC en la malla de 0,25° del
 <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">GFS</a>.
@@ -35,31 +35,26 @@ Para expresar la tasa instantánea en mm/h se multiplica el valor en kg/(m² s) 
 </ul>
 <p>Para las variables de medida, el recorte regional ocupa de 22° O a 19° E y de 23° N a 55° N. El resto del planeta se submuestrea a 1° conservando uno de cada cuatro nodos en cada dirección. La interpolación es bilineal. En el borde del recorte se pasa de una malla a la otra a lo largo de un grado. Para dibujar los mapas, los campos se suavizan con una B-spline cúbica; las lecturas no.</p>
 <p>Las magnitudes se almacenan con pasos de 0,1 °C, 0,1 hPa, 1 m geopotencial, 0,25 m/s por componente, 1 % de humedad o nubosidad, 0,1 mm de agua precipitable y 0,1 mm/h de precipitación. El paso de almacenamiento es distinto de la incertidumbre meteorológica. La codificación por diferencias espaciales es reversible una vez aplicada esa cuantización. Las lecturas proceden de las matrices numéricas y no del color de una fotografía.</p>
-<h2>Meteosat-12 · FCI</h2>
-<p>La secuencia consta de 24 imágenes de
-<a href="https://user.eumetsat.int/catalogue/EO%3AEUM%3ADAT%3A0913">GeoColour RGB</a>
-del 29 de octubre, una por hora desde las 00 hasta las 23 UTC. Proceden del instrumento Flexible Combined Imager del satélite MTG-I1, posteriormente llamado Meteosat-12. En esa fecha aún estaba en pruebas. La
-<a href="https://wmo.int/media/news/europes-most-advanced-weather-satellite-now-fully-operational">entrada en servicio operativo</a>
-se anunció en diciembre de 2024.</p>
-<p>La hora es la etiqueta nominal del archivo. Cada barrido completo del disco dura unos diez minutos y la observación de puntos diferentes no es simultánea. El compuesto diurno aproxima el color natural. En la escena nocturna se combinan canales infrarrojos con un fondo de luces urbanas. Esas luces sirven como referencia geográfica y no indican el estado del alumbrado esa noche.</p>
+<h2>Las nubes, a lo largo del día</h2>
+<p>La imagen de satélite se dibuja en dos capas. Debajo va un mapa del suelo sin nubes. Encima, las nubes, que se han separado del suelo en las imágenes de los satélites y guardado como una opacidad, de 0 (cielo despejado) a 1 (nube gruesa). La luz es la del Sol en su posición de ese día y de la hora elegida, y el halo azul se calcula con la dispersión de la luz en una atmósfera de 8 km de altura característica. Así, el día, la noche y las nubes se mueven a la vez en todo el globo.</p>
+<p>Todas las imágenes se pidieron al <a href="https://view.eumetsat.int/">servicio EUMETView</a> en EPSG:4326, con la hora en <code>TIME</code>, desde las 00 UTC del 29 de octubre hasta las 00 UTC del 30:</p>
+<ul>
+<li><strong>Europa, África y el Atlántico.</strong> <a href="https://user.eumetsat.int/catalogue/EO%3AEUM%3ADAT%3A0913">GeoColour RGB</a> (<code>mtg_fd:rgb_geocolour</code>) del instrumento Flexible Combined Imager del satélite MTG-I1, después llamado Meteosat-12, que ese día aún estaba en pruebas (<a href="https://wmo.int/media/news/europes-most-advanced-weather-satellite-now-fully-operational">entró en servicio</a> en diciembre de 2024). La península ibérica, de 14° O a 9° E y de 32° N a 47° N, con 64 puntos por grado y una imagen cada hora. Europa, de 30° O a 30° E y de 28° N a 62° N, con 24 puntos por grado, y el disco completo, con 8, cada tres horas.</li>
+<li><strong>El resto del planeta.</strong> Imagen térmica a 10,8 µm del anillo de satélites geoestacionarios (<code>mumi:worldcloudmap_ir108</code>: Meteosat, GOES de la NOAA e Himawari de la JMA), cada tres horas. Para el tifón Kong-rey, de 107° E a 147° E y de 4° N a 34° N, con 30 puntos por grado.</li>
+</ul>
+<p>De día, la opacidad sale de comparar cada punto con el color que tendría allí el suelo despejado, y se descuentan el reflejo del sol en el mar y la bruma del borde del disco. De noche, Meteosat ve las nubes por el calor que emiten: su brillo se ha pasado a opacidad comparando las mismas zonas de noche y, tres horas después, de día. Las luces de las ciudades se han quitado de las nubes y se dibujan aparte. En la franja en que amanece o anochece, donde la imagen original es peor, el detalle es el de esa hora, y el nivel medio, el de las horas vecinas.</p>
+<p>La imagen térmica distingue bien las nubes altas, que están frías, pero casi no ve las bajas, que están a la temperatura del mar. Por eso, fuera del disco de Meteosat, las nubes bajas son las del mosaico en color del satélite NOAA-20 (<code>VIIRS_NOAA20_CorrectedReflectance_TrueColor</code>, <a href="https://worldview.earthdata.nasa.gov/?t=2024-10-29">NASA Worldview</a>), que las fotografió ese día hacia la una y media de la tarde de cada lugar. A las demás horas se han llevado con el viento a 850 hPa del análisis del GFS: su posición es aproximada. Las regiones polares, a más de 70° de latitud, son también de ese mosaico y no se mueven.</p>
+<p>Entre dos imágenes seguidas, cada nube se lleva de su sitio en la primera al que tiene en la segunda. Ese movimiento se ha calculado comparando las dos imágenes (flujo óptico). Entre horas, por tanto, lo que se ve es una interpolación, y solo las horas citadas son imágenes de satélite. Cada barrido dura unos diez minutos, así que puntos distintos no se observan en el mismo instante.</p>
 <p>Las imágenes no dan temperaturas ni lluvia: solo sirven para ver las nubes.</p>
-<p>Los datos proceden del <a href="https://view.eumetsat.int/productviewer/productDetails/mtg_fd%3Argb_geocolour?v=default">servicio EUMETView</a>.
-El recorte WMS <code>mtg_fd:rgb_geocolour</code> se pidió en EPSG:4326 de 14° O a 9° E y de 32° N a 47° N, con 1472 × 960 píxeles. La hora se indica en <code>TIME</code>. Puedes consultar la
-<a href="https://view.eumetsat.int/geoserver/ows?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;SRS=EPSG:4326&amp;TRANSPARENT=false&amp;FORMAT=image/png&amp;STYLES=&amp;BBOX=-14,32,9,47&amp;WIDTH=1472&amp;HEIGHT=960&amp;TIME=2024-10-29T12:00:00.000Z&amp;LAYERS=mtg_fd:rgb_geocolour">imagen original de las 12 UTC</a>.
-Cada recorte se ha convertido a WebP y se coloca sobre el globo al dibujarlo, con los bordes difuminados y el color ajustado al del resto. No se generan imágenes entre horas.</p>
-<p lang="en">Contains modified EUMETSAT Meteosat data 2024 · GeoColour RGB ·
+<p lang="en">Contains modified EUMETSAT Meteosat data 2024 · GeoColour RGB and IR 10.8 µm World Cloud Map ·
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
 <a href="https://www-cdn.eumetsat.int/files/2026-02/44253%20-%20Basic%20Documents.pdf">EUMETSAT Data Policy</a>, articles 4–6.</p>
-<h2>Imágenes de la NASA y costas</h2>
-<p>Las imágenes proceden de <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA EOSDIS, Global Imagery Browse Services (GIBS)</a>, y se pueden ver en <a href="https://worldview.earthdata.nasa.gov/?t=2024-10-29">NASA Worldview</a>. Todas se pidieron en EPSG:4326 y se convirtieron a WebP.</p>
+<h2>El suelo, las luces y las costas</h2>
 <ul>
-<li><strong>La Tierra de día.</strong> Mosaico en color natural del 29 de octubre de 2024, <code>VIIRS_NOAA20_CorrectedReflectance_TrueColor</code>, a 16 puntos por grado (32 cerca de Europa). Está hecho con las pasadas de un satélite que cruza el ecuador hacia las 13:25, hora solar de cada lugar, y por eso no es una imagen de las 12 UTC. En los trópicos, el reflejo del sol en el mar deja franjas grises: ahí se ha usado la imagen del otro satélite, <code>VIIRS_SNPP_CorrectedReflectance_TrueColor</code>, que pasa unos 50 minutos antes o después y tiene las franjas en otro sitio.</li>
-<li><strong>El casquete polar norte.</strong> A finales de octubre no le da el sol y la imagen en color no lo cubre. Sus nubes se han dibujado a partir de la temperatura de brillo de MODIS, <code>MODIS_Terra_Brightness_Temp_Band31_Day</code>, con lo más frío en blanco.</li>
-<li><strong>Las luces de las ciudades.</strong> Black Marble de 2016, <code>VIIRS_Black_Marble</code>. No indican el alumbrado de esa noche.</li>
-<li><strong>El relieve de los mapas de datos.</strong> Blue Marble Next Generation de octubre de 2004, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory</a>, imagen de Reto Stöckli.</li>
-<li><strong>Costas</strong> simplificadas de <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-coastline/">Natural Earth a escala 1:50 millones</a>, de dominio público. El modelo puede situar la costa en otro sitio, según el tamaño de su celda.</li>
+<li><strong>El suelo sin nubes.</strong> Blue Marble Next Generation, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory</a>, imagen de Reto Stöckli, con los colores del mes de octubre. Se pidió a <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA GIBS</a> con 12 puntos por grado, 24 en Europa y unos 60 en la península. La nieve es la de ese mapa, no la de ese día.</li>
+<li><strong>Las luces de las ciudades.</strong> Black Marble de 2016, <code>VIIRS_Black_Marble</code>, de NASA GIBS, y, en Europa, las que lleva de fondo el GeoColour. No indican el alumbrado de esa noche.</li>
+<li><strong>Costas</strong> simplificadas de <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">Natural Earth a escala 1:10 millones</a>, de dominio público. El modelo puede situar la costa en otro sitio, según el tamaño de su celda.</li>
 </ul>
-<p>La luz del globo es la del Sol en su posición de ese día y de la hora elegida, y el halo azul se calcula con la dispersión de la luz en una atmósfera de 8 km de altura característica.</p>
 <h2>Contexto y comparación</h2>
 <p>Para conocer la evolución de la dana y los registros de precipitación, consulta el
 <a href="https://repositorio.aemet.es/bitstream/20.500.11765/16360/1/informe_episodio_dana_29_oct_2024_.pdf">informe de AEMET</a>.
