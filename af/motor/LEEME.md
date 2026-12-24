@@ -134,6 +134,12 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Un cable que va de una pieza que se mueve a otra que no: calcular su trazado entero para varias posiciones y pasar de una a otra (`cables` en `af/mod`). Estirar sus vértices en una sola dirección acaba en un pellizco.
 - Lo que depende de algo que se puede cambiar a mitad (la tensión de un hilo que vibra) se calcula en cada paso, no al empezar.
 
+## Manejo
+
+- `KEYS[k].des:1`: el doble clic en la pieza solo acerca la vista. Sus dos toques se deshacen y se recorre el tiempo que ha pasado, así que una medida en marcha sigue igual. Hace falta en todo lo que con un toque empieza o para algo (cronómetro, vaso, probeta, grifo). `S` y `D` solo pueden llevar números, textos y listas.
+- Un clic coge lo primero que se ve: no cuentan las piezas con `visible=false`, propias o de su grupo, ni lo que queda detrás de la mesa (`toca`, en `core.js`). Una zona invisible para coger mejor algo pequeño va con `visible:false` en el **material**, no en la pieza.
+- La disposición de los recuadros (fila o columna) y del panel se elige al abrir y ya no cambia, salvo que otra deje el montaje un 12 % más grande (`DISP`).
+
 ## Pruebas
 
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
@@ -154,3 +160,4 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - `node af/t/barras.js <práctica…>`: barras de desplazamiento de más, en siete tamaños de ventana.
 - El primer plano de un aparato (doble clic) no puede poner la cámara dentro del recorrido de algo que gira: en `af/rot`, el del cronómetro quedaba dentro de la celda.
 - `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.
+- `node af/t/cerca.js /tmp/ce _<práctica>` y `python3 af/t/hoja.py`: doble clic en cada aparato desde la vista inicial y una imagen de cada primer plano. `oculta.js`: clics que tocan algo que no se ve. `doble.js`: un doble clic a mitad de medida no la cambia (la lista de piezas va en el propio archivo).
