@@ -1,1 +1,190 @@
-{"vertical": 1, "estados": [["inicial", null, 0], ["juntas", "__app.setL(.15);__app.setT(40);for(let i=0;i<200;i++)__app.paso(.02)", 100], ["izq", "__app.setX(1,.062);__app.setX(0,-.30);__app.setT(5);for(let i=0;i<200;i++)__app.paso(.02)", 100], ["cobre", "__app.hilo(1);__app.setX(1,.305);__app.setX(0,-.305);for(let i=0;i<100;i++)__app.paso(.02)", 100]], "ok": [["distrib@a", "tableClamp@a5", "vástago del distribuidor sujeto en la mordaza"], ["cuerpo@a(25|10|9)", "cuerpo@a(25|26|9)", "eje y tornillo sin fin en los agujeros de su horquilla, y engranados"], ["cuerpo@a25", "cuerpo@a28", "sedal enrollado en su eje"], ["cuerpo@a28", "dinamo", "sedal atado al gancho"], ["dinamo", "tb@a19", "hilo atado al dinamómetro"], ["cuerpo@a(7|20)", "tb@a19", "hilo atado al gancho"], ["cuerpo@a4[34]", "wetMesh@a4[45]", "bombilla roscada en su portalámparas"], ["cuerpo@a19", "dinamo", "lazada del hilo en el gancho"], ["cuerpo@a19", "tb@a19", "lazada del hilo"], ["cuerpo@a29", "(dinamo|cuerpo@a28)", "lazada del sedal"], ["cuerpo@a30", "dinamo", "lazada del sedal en el gancho"], ["cuerpo@a45", "wetMesh@a46", "bombilla roscada en su portalámparas"], ["cuerpo@a29", "cuerpo@a30", "lazada del sedal"], ["cuerpo@a25", "cuerpo@a29", "sedal enrollado en su eje"], ["cableRed", "espaldaPH", "toma de red encastrada en la tapa"]], "vistas": [["x", 0, 0.4, 0.9, 0, 0.1, 0], ["car", -0.2, 0.42, 0.17, -0.21, 0.02, -0.12], ["cun", -0.5, 0.4, 0.16, -0.3, 0.025, 0], ["osc", -0.1, 0.15, 0.3, -0.14, 0.12, -0.22], ["amp", 0.1, 0.2, 0.26, 0.13, 0.11, -0.2], ["cen", -0.45, 0.3, 0.24, 0.0, 0.05, 0.02], ["ten", -0.5, 0.5, 0.22, 0.68, 0.05, 0.02], ["din", -0.1, 0.6, 0.22, 0.45, 0.04, 0], ["reg", 0, 0.6, 0.14, 0.1, 0.0, 0.02]]}
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "juntas",
+   "__app.setL(.15);__app.setT(40);for(let i=0;i<200;i++)__app.paso(.02)",
+   100
+  ],
+  [
+   "izq",
+   "__app.setX(1,.062);__app.setX(0,-.30);__app.setT(5);for(let i=0;i<200;i++)__app.paso(.02)",
+   100
+  ],
+  [
+   "cobre",
+   "__app.hilo(1);__app.setX(1,.305);__app.setX(0,-.305);for(let i=0;i<100;i++)__app.paso(.02)",
+   100
+  ]
+ ],
+ "ok": [
+  [
+   "distrib@a",
+   "tableClamp@a5",
+   "vástago del distribuidor sujeto en la mordaza"
+  ],
+  [
+   "cuerpo@a(27|10|9)",
+   "cuerpo@a(27|28|9)",
+   "eje y tornillo sin fin en los agujeros de su horquilla, y engranados"
+  ],
+  [
+   "cuerpo@a27",
+   "cuerpo@a30",
+   "sedal enrollado en su eje"
+  ],
+  [
+   "cuerpo@a30",
+   "dinamo",
+   "sedal atado al gancho"
+  ],
+  [
+   "dinamo",
+   "tb@a19",
+   "hilo atado al dinamómetro"
+  ],
+  [
+   "cuerpo@a(7|20)",
+   "tb@a19",
+   "hilo atado al gancho"
+  ],
+  [
+   "cuerpo@a4[34]",
+   "wetMesh@a4[45]",
+   "bombilla roscada en su portalámparas"
+  ],
+  [
+   "cuerpo@a19",
+   "dinamo",
+   "lazada del hilo en el gancho"
+  ],
+  [
+   "cuerpo@a19",
+   "tb@a19",
+   "lazada del hilo"
+  ],
+  [
+   "cuerpo@a31",
+   "(dinamo|cuerpo@a30)",
+   "lazada del sedal"
+  ],
+  [
+   "cuerpo@a32",
+   "dinamo",
+   "lazada del sedal en el gancho"
+  ],
+  [
+   "cuerpo@a47",
+   "wetMesh@a48",
+   "bombilla roscada en su portalámparas"
+  ],
+  [
+   "cuerpo@a31",
+   "cuerpo@a32",
+   "lazada del sedal"
+  ],
+  [
+   "cuerpo@a27",
+   "cuerpo@a31",
+   "sedal enrollado en su eje"
+  ],
+  [
+   "cableRed",
+   "espaldaPH",
+   "toma de red encastrada en la tapa"
+  ],
+  [
+   "(cabo|cableAt)",
+   "(ampliV|contadorV|plugAt|osciloscopioV)",
+   "cable en su clavija, en su conector o en la toma de la red"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   0,
+   0.4,
+   0.9,
+   0,
+   0.1,
+   0
+  ],
+  [
+   "car",
+   -0.2,
+   0.42,
+   0.17,
+   -0.21,
+   0.02,
+   -0.12
+  ],
+  [
+   "cun",
+   -0.5,
+   0.4,
+   0.16,
+   -0.3,
+   0.025,
+   0
+  ],
+  [
+   "osc",
+   -0.1,
+   0.15,
+   0.3,
+   -0.14,
+   0.12,
+   -0.22
+  ],
+  [
+   "amp",
+   0.1,
+   0.2,
+   0.26,
+   0.13,
+   0.11,
+   -0.2
+  ],
+  [
+   "cen",
+   -0.45,
+   0.3,
+   0.24,
+   0.0,
+   0.05,
+   0.02
+  ],
+  [
+   "ten",
+   -0.5,
+   0.5,
+   0.22,
+   0.68,
+   0.05,
+   0.02
+  ],
+  [
+   "din",
+   -0.1,
+   0.6,
+   0.22,
+   0.45,
+   0.04,
+   0
+  ],
+  [
+   "reg",
+   0,
+   0.6,
+   0.14,
+   0.1,
+   0.0,
+   0.02
+  ]
+ ]
+}

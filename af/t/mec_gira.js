@@ -1,0 +1,10 @@
+// Gira con el ratón cada mando (KEYS con grab que cuelga de un grupo propio): acerca la vista como el doble clic, agarra el mando y da un cuarto de vuelta alrededor de su centro. Dice qué cambia en S.
+// node mec_gira.js _vib.html aam aav o_int [clave…]
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const [pg,...K]=process.argv.slice(2);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog']});
+ const p=await b.newPage({viewport:{width:1280,height:760}});await p.addInitScript(()=>{window.__draw=false});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());let bad=0;p.on('pageerror',e=>{bad++;console.log('PAGEERR',e.message)});
+ await p.goto('http://localhost:8790/'+pg,{waitUntil:'load'});await p.waitForFunction(()=>window.__app,null,{timeout:15000});await p.waitForTimeout(1500);
+ for(const k of K){const c=await p.evaluate(k=>{const A=__app,q=A.KEYS[k],d=typeof q.dbl==='function'?q.dbl():q.dbl;if(d){const t=d[0];A.view(d[2]??0,d[3]??.5,d[1]*.5,t.x??t[0],t.y??t[1],t.z??t[2])}A.SC.updateMatrixWorld(true);const M=[];A.SC.traverse(o=>{if(o.isMesh&&o.userData.k===k&&o.geometry.index)M.push(o)});if(!M.length)return null;const v=new THREE.Vector3();M[0].getWorldPosition(v);const t=v.clone();if(d)A.view(d[2]??0,d[3]??.5,.16,t.x,t.y,t.z);return A.scrP(v)},k);
+  if(!c){bad++;console.log('--',k);continue}const E=()=>p.evaluate(()=>JSON.stringify(__app.S())),a=await E(),r=+(process.env.R||9);await p.mouse.move(c[0]+r,c[1]);await p.mouse.down();for(let i=1;i<=9;i++){const t=i*10*Math.PI/180;await p.mouse.move(c[0]+r*Math.cos(t),c[1]+r*Math.sin(t));await p.waitForTimeout(20)}await p.mouse.up();const z=await E();
+  const f=(x,y,n,o=[])=>{if(x&&y&&typeof x==='object'){for(const q in y)f(x[q],y[q],n+'.'+q,o)}else if(x!==y)o.push(n+': '+x+' → '+y);return o},d=f(JSON.parse(a),JSON.parse(z),'S');if(!d.length)bad++;console.log(d.length?'ok  ':'NADA',k,d.join(' | '))}
+ console.log(bad?bad+' SIN RESPONDER':'TODO RESPONDE');await b.close()})();

@@ -16,10 +16,12 @@ const G_CUN=sheet([[-45,.2],[45,.2],[45,2.6],[1.8,44.5],[1.0,45.0],[-1.0,45.0],[
 const CUN=[0,1].map(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);B.add(G_CUN,CUNM);B.done();return {g,B}});
 /* ================= el hilo ================= */
 // Vibra de arriba abajo: la luz va en horizontal, así que su sombra sube y baja sobre la rendija
-const RHI=.00048,CHI=['#b3ac9e','#d98452'],INC=0,HI=[0,1].map(i=>cuerda(SC,{n:160,r:RHI,col:CHI[i],me:.92,ro:.22})),HS=HI.map((c,i)=>{c.G.position.y=YC;c.G.rotation.x=INC;const m=new THREE.MeshStandardMaterial({color:lin(CHI[i]),roughness:.22,metalness:.92,envMapIntensity:1}),G=new THREE.Group();G.position.y=YC;SC.add(G);const a=c.tb(m),b=c.tb(m);G.add(a,b);const z=new THREE.Mesh(new THREE.TorusGeometry(.0018,RHI,8,24).rotateX(Math.PI/2),m);z.position.set(XF-.0020,YE-YC,0);G.add(z);a.G=G;return [a,b]}); // cada hilo, con su lazada en el dinamómetro
+const RHI=.00048,CHI=['#b3ac9e','#d98452'],INC=0,HI=[0,1].map(i=>cuerda(SC,{n:160,r:RHI,col:CHI[i],me:.92,ro:.22})),HS=HI.map((c,i)=>{c.G.position.y=YC;c.G.rotation.x=INC;const m=new THREE.MeshStandardMaterial({color:lin(CHI[i]),roughness:.22,metalness:.92,envMapIntensity:1}),G=new THREE.Group();G.position.y=YC;SC.add(G);const a=c.tb(m),b=c.tb(m);G.add(a,b);const z=new THREE.Mesh(new THREE.TorusGeometry(.0018,RHI,8,24).rotateX(Math.PI/2),m);z.position.set(XF-.0020,YE-YC,0);G.add(z);a.G=G;return [a,b,z]}); // cada hilo, con su lazada en el dinamómetro
 {const L=new Body(SC);L.add(new THREE.TorusGeometry(.0056,RHI,8,30),mat('#b3ac9e',.22,.92,{id:'laz'}),MX(XG,YE,0));L.done()} // lazada en el gancho
 /* ================= el dinamómetro de 100 N, tumbado ================= */
 const DYT=new THREE.Group();SC.add(DYT);DYT.rotation.x=-.40;const DYN=dinamo(DYT,{n:100,c:'#df7d1c',m:100,gt:-Math.PI/2,e:{p:[1,5,10],n:10,n0:-.5}});DYN.g.rotation.z=-Math.PI/2;
+// las cifras de la escala, derechas con el dinamómetro tumbado, como el rótulo «100 N»
+for(const q of DYN.E.children){const f=q.material.fragmentShader,g=f.replace(/num\(vec2\(\(s-\(.*?\)\)\/H,-\(y-10\.0000\*k\)\/H\+\.5\),/,'num(vec2(-(y-10.*k)/H,-(s+2.15)/H+.5),');if(g===f)throw Error('escala');q.material.fragmentShader=g;q.material.needsUpdate=true}
 /* ================= el tensor: eje con el sedal, rueda y palomilla ================= */
 const EJE=new THREE.Group(),PAL=new THREE.Group();SC.add(EJE,PAL);EJE.position.set(XT-.0060,YE,0);PAL.position.set(XT-.0135,YE,.0150);const EJB=new Body(EJE),PAB=new Body(PAL);
 EJB.add(cyl(.0024,-.0135,.0165,.0004,20),M.nik,AZ).add(lathe([[0,-.0040],[.0034,-.0040],[.0034,.0040],[0,.0040]],.0004,24,{cell:.0009,mod:null}),mat('#dfe4e6',.35,0,{id:'sed'}),AZ).add(lathe([[0,.0125],[.0058,.0125],[.0058,.0162],[0,.0162]],.0002,162,{mod:t=>{const u=Math.abs(((t*18/(2*Math.PI))%1)-.5)*2;return 1-.17*Math.max(0,Math.min(1,(u-.36)/.34))},r0:.0050}),M.bra,AZ).add(cyl(.0034,.0160,.0170,.0003,24),M.bra,AZ);tornC(EJB,mul(MX(0,0,.0169),AZ),.0021,'ran',M.nik,.4);EJB.done();
@@ -49,11 +51,15 @@ const BUL=new THREE.Mesh(new THREE.SphereGeometry(.0026,20,14),new THREE.MeshBas
 const MAN=new THREE.Mesh(new THREE.CircleGeometry(.0098,44),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vP;uniform float uA;void main(){float r=length(vP),a=.60*(1.-smoothstep(5.0,9.8,r)),s=1.-clamp((.75+uA-abs(vP.y))/.5,0.,1.)*mix(.85,.30,clamp(uA/2.,0.,1.));gl_FragColor=vec4(vec3(1.,.93,.70)*s,a);}'}));MAN.rotation.y=Math.PI;MAN.position.set(0,YC,ZR-.0009);MAN.userData.noFit=true;SC.add(MAN);
 /* ================= los carretes de hilo ================= */
 // Cada uno: alas de plástico moldeado con su muesca, tubo hueco, el hilo enrollado espira a espira (la última capa, a medio gastar), el cabo que sale por la muesca y la etiqueta de papel pegada en el ala
+// deLejos: de lejos, las espiras de una en una ya no caben en un píxel y el carrete parecía un cilindro liso. En uno de verdad se siguen viendo rayas: grupos de espiras algo más juntas o más separadas. Aquí se dibujan esos grupos, de 2 a 11 espiras, y a cada distancia salen los que miden de tres a siete píxeles
+const deLejos=h=>{const o=h.userData.o;o.frag+=`
+float hLj=1.;for(int i=0;i<4;i++){float L=i==0?1.6:i==1?3.05:i==2?5.7:10.7,n=L/max(hp,1e-4),w=smoothstep(1.9,3.,n)*(1.-smoothstep(4.6,8.4,n)),v=vUU.x/L+(texture2D(tN,vec2(vUU.y*1.9+float(i)*.31,.17+float(i)*.23)).g-.5)*.5,c=floor(v),t=abs(fract(v)-.5)*2.,q=fract(sin(c*(17.13+float(i)))*9173.7);hLj*=1.-w*(.46*smoothstep(.40,1.,t)*(.55+.45*q)-.12*(q-.3));}
+diffuseColor.rgb*=hLj;IR.rgb*=.5+.5*hLj;`;o.after=(o.after||'')+'radiance*=hLj;';return h};
 const CAR=new Body(SC);{const pl=mat('#e6e3da',.42,0,{grain:.000030,gs:.018,cloud:.3,scr:.35,wear:.3,wcol:'#f6f4ee',dust:.10,id:'crt'});
  const carrete=(x,z,gi,o)=>{const Ra=.0190,Rh=.0166,y0=.0026,y1=.0352,p=o.p,m=MX(x,0,z,0,gi),yc=y0+(y1-y0)*o.q,a0=.55,mu=t=>{const d=Math.abs(((t-a0+3*Math.PI)%(2*Math.PI))-Math.PI);return 1-.105*Math.max(0,1-d/.085)},R2=Rh-p*.87;
   for(const [a,b,c] of[[.0001,.0026,1],[.0352,.0378,0]])CAR.add(lathe(c?[[.0058,a],[Ra,a],[Ra,b],[.0058,b]]:[[.0058,a],[Ra,a],[Ra,b],[Ra-.0011,b],[Ra-.0014,b-.0004],[.0078,b-.0004],[.0074,b+.0003],[.0058,b+.0003]],.0003,96,{cl:true,mod:mu,r0:.0172,cell:.0045}),pl,m);
   CAR.add(lathe([[.0058,y0-.0004],[.0058,y1+.0004]],.0001,40,{cell:.004,cl:false}).scale(1,1,1),o.den,m).add(cyl(.0100,y0-.0002,y1+.0002,.0002,36),pl,m);
-  const h=hiloMat(o.id,o.c,o.ro,.92,{irr:o.irr}),r=p*.5;CAR.add(devanado(R2,y0,y1,p,{sg:-1,n:80,k:12}),h,m).add(devanado(Rh,y0,yc,p,{sg:1,esc:true,bar:.00010,n:80,k:10}),h,m);
+  const h=deLejos(hiloMat(o.id,o.c,o.ro+.06,.58,{irr:o.irr})),r=p*.5;CAR.add(devanado(R2,y0,y1,p,{sg:-1,n:80,k:12}),h,m).add(devanado(Rh,y0,yc,p,{sg:1,esc:true,bar:.00010,n:80,k:10}),h,m);
   // el cabo: deja la última espira, cruza la capa de abajo, sube, dobla en la muesca y queda suelto, con el recuerdo de la curva del carrete
   const P=[],q=(a,R,y)=>P.push([R*Math.cos(a),y,R*Math.sin(a)]);for(let i=0;i<=10;i++){const t=i/10;q(a0-2.1+2.0*t,Rh-r*.5+(t>.85?(t-.85)*.004:0),yc-p*.4+(y1-.0006-yc)*Math.pow(t,1.5))}q(a0-.02,Rh+.0012,y1+.0006);q(a0+.02,Rh+.0019,y1+.0026);q(a0+.10,Rh+.0040,y1+.0052);for(let i=1;i<=6;i++){const t=i/6;q(a0+.10+o.lb*t,Rh+.0040+.0060*t+o.la*t*t,y1+.0052+o.lh*Math.sin(t*2.4))}
   CAR.add(hebra(P,r,110,9),h,m);
@@ -65,50 +71,31 @@ const CAR=new Body(SC);{const pl=mat('#e6e3da',.42,0,{grain:.000030,gs:.018,clou
  carrete(-.183,-.112,-.5,{id:'u',c:'#e08a58',ro:.17,p:.00050,q:.58,irr:.8,den,et:'#a8441f',gr:-.75,lb:1.05,la:.0060,lh:.0030,t:['HILO DE COBRE','Ø 0,50 mm','50 m · 0,09 Ω/m']})}CAR.done();
 
 /* ================= amplificador y contador ================= */
-const CW=.225,CHH=.168,CD=.200,CT=-.10,AMX=.150,COX=AMX+CW+.0006,AMZ=-.225,PMA=mul(MX(AMX,.030,AMZ),MX(0,0,0,CT)),PMC=mul(MX(COX,.030,AMZ),MX(0,0,0,CT)),PX=(x,y,z=.0017)=>MX(x,y,z);
-const DIAL=(x,cx,cy,n,r0,r1,a0,a1)=>{for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*DEG,s=Math.sin(a),c=-Math.cos(a);x.beginPath();x.moveTo(cx+r0*s,cy+r0*c);x.lineTo(cx+r1*s,cy+r1*c);x.stroke()}},TXp=(x,t,X,Y,h,al='center',w=600)=>{x.font=w+' '+h+'px '+FONT;x.textAlign=al;x.fillText(t,X,Y)};
-const AMP=new Body(SC);{AMP.push(PMA);cajaPH(AMP,CW,CHH,CD,[-1]);espaldaPH(AMP,CW,CHH,CD,-.0600,.0560,['Amplificador de BF','230 V ~  50/60 Hz','Fusible  T 0,2 A','20 VA'],'a');mandoPH(AMP,mul(PX(-.0704,.0850),MX(0,0,0,0,0,-20*DEG)));botonPH(AMP,PX(-.0300,.0850),.0056);ledAt(AMP,PX(.0560,.1200),LEDV);mandoPH(AMP,PX(.0560,.0850));
- bncAt(AMP,PX(-.0704,.0470));bncAt(AMP,PX(-.0704,.0265));for(const [x,y,c] of[[.0170,.0470,M.yel],[.0590,.0470,M.red],[.0170,.0265,M.ano],[.0590,.0265,M.ano]])sockAt(AMP,PX(x,y),c);bncAt(AMP,PX(.0380,.0470));bncAt(AMP,PX(.0800,.0470));bncPlug(AMP,PX(-.0704,.0470));
- // en la salida, una te: un cable va al osciloscopio y el otro, al contador
- bncT(AMP,PX(.0380,.0470));for(const s of[-1,1])bncPlug(AMP,PX(.0380+s*BTX,.0470,.0017+BTZ).multiply(MX(0,0,0,0,s*Math.PI/2)));
- rotulo(AMP,.205,.144,6,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-12);x.fillStyle=x.strokeStyle='#23272c';x.lineWidth=.45;TXp(x,'Amplificador de baja frecuencia',X(-96),Y(145),6,'left',700);TXp(x,'Amplificación',X(-70.4),Y(107),4);DIAL(x,X(-70.4),Y(85),3,11,13.5,-60,60);['10⁰','10¹','10²','10³'].forEach((t,i)=>{const a=(-60+40*i)*DEG;TXp(x,t,X(-70.4)+17.6*Math.sin(a),Y(85)-17*Math.cos(a)+1.4,3.8)});TXp(x,'AC',X(-35),Y(101),4);TXp(x,'DC',X(-25),Y(101),4);
-  x.beginPath();for(const [q,u] of[[-35,4.2],[-25,1.9]]){x.moveTo(X(q-4),Y(94.6));x.lineTo(X(q-2),Y(94.6));x.lineTo(X(q-2),Y(94.6+u));x.lineTo(X(q+2),Y(94.6+u));x.lineTo(X(q+2),Y(94.6));x.lineTo(X(q+4),Y(94.6))}x.stroke();TXp(x,'Encendido',X(56),Y(125.4),3.8);TXp(x,'Amplitud',X(56),Y(107),4);
-  x.lineWidth=1.6;x.beginPath();x.arc(X(56),Y(85),12.4,(-90-52)*DEG,(-90+52)*DEG);x.stroke();x.lineWidth=.45;TXp(x,'cal.',X(72),Y(73),3.6);TXp(x,'Entrada',X(-70.4),Y(58.5),4);TXp(x,'Señal',X(27.5),Y(58.5),4);TXp(x,'Valor eficaz',X(69.5),Y(58.5),4);for(const q of[17,59]){const y=19.6;x.beginPath();x.moveTo(X(q),Y(y+1.6));x.lineTo(X(q),Y(y));x.moveTo(X(q-2.6),Y(y));x.lineTo(X(q+2.6),Y(y));x.moveTo(X(q-1.6),Y(y-1.1));x.lineTo(X(q+1.6),Y(y-1.1));x.moveTo(X(q-.7),Y(y-2.2));x.lineTo(X(q+.7),Y(y-2.2));x.stroke()}},'am',MX(0,.084,.0019));AMP.pop();pataPH(AMP,PMA,CW,CT)}AMP.done();
-const CON=new Body(SC),DSC=new Disp(520,190,(x,w,h,s)=>{x.fillStyle='#1a0504';x.fillRect(0,0,w,h);const k=2.75,W=seg7W(s)*k;seg7Text(x,(w-W)/2+4,(h-52*k)/2,s,k,'#ff4a24','rgba(255,70,40,.09)')});
-{CON.push(PMC);cajaPH(CON,CW,CHH,CD,[1]);espaldaPH(CON,CW,CHH,CD,.0500,.0560,['Contador digital','230 V ~  50/60 Hz','Fusible  T 0,5 A','30 VA'],'c');CON.add(rbox(.0920,.0330,.0016,.0006,.012),M.pla,PX(-.0460,.1260));for(const [x,y] of[[-.0860,.0850],[-.0660,.0850],[-.0460,.0850],[.0090,.0835],[.0290,.0835],[.0490,.0835],[.0860,.0830]])botonPH(CON,PX(x,y),.0052);
- for(let i=0;i<6;i++)ledAt(CON,PX(.0100,.1380-i*.0056),i===3?LEDR:LEDO,.0012);for(let i=0;i<4;i++)ledAt(CON,PX(.0310,.1268-i*.0056),i===2?LEDR:LEDO,.0012);for(let i=0;i<6;i++)ledAt(CON,PX(.0520,.1380-i*.0056),LEDO,.0012);for(const x of[-.0860,.0290,.0860])ledAt(CON,PX(x,.0940),LEDO,.0012);
- for(let i=0;i<4;i++)CON.add(rbox(.0130,.0017,.0008,.0003,.01),M.pla,PX(.0880,.1370-i*.0040,.0019));
- // entradas: un conector coaxial y, a su derecha, dos hembrillas en vertical; en ellas va el adaptador del cable
- bncAt(CON,PX(-.0905,.0450));sockAt(CON,PX(-.0640,.0450),M.red);sockAt(CON,PX(-.0640,.0260),M.ano);adapBNC(CON,PX(-.0640,.0355,.0036));bncPlug(CON,PX(-.0640,.0355,.0036+ADZ));
- for(const [x,k] of[[.0370,0],[.0560,0],[.0790,1]])for(const [y,c] of[[.0450,M.red],[.0260,M.blu]]){sockAt(CON,PX(x,y),c);if(k)plugAt(CON,PX(x,y),c)}
- rotulo(CON,.205,.144,6,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-12);x.fillStyle=x.strokeStyle='#23272c';TXp(x,'Contador digital de cuatro cifras',X(-96),Y(148.4),5.4,'left',700);TXp(x,'kHz',X(13.4),Y(119.9),3.8,'left');TXp(x,'Entrada',X(-77),Y(57),4);TXp(x,'6 V',X(79),Y(54.5),4)},'co',MX(0,.084,.0019));CON.pop();pataPH(CON,PMC,CW,CT)}CON.done();
-const DCM=dispMesh(SC,.0860,.0314,dispMat(DSC.t),mul(PMC,PX(-.0460,.1260,.0027)));
+// Los de la foto del laboratorio (mec_acu.js): caja azul marino y frente blanco. AMP.F, CON.F: marco de su frente. La señal sale del amplificador dos veces: por el conector coaxial, al osciloscopio, y por las dos hembrillas, al contador; de los 5 V del contador sale la corriente de la lámpara
+const AMX=.142,COX=.412,AMZ=-.222,AMP=ampliV({k:'amp',bin:1,bnc:1,cl:{y:['y','r',-90],k:['k1','b',-90]}}).sit(AMX,AMZ),CON=contadorV({k:'con',cl:{p:['p','r',-90],n:['n','b',-90],a:['v1','r',-90],b:['v2','b',-90]}}).sit(COX,AMZ),DSC=CON.D,DCM=CON.P;
 
 /* ================= el osciloscopio ================= */
-// Enseña la señal amplificada de la fotocélula. s: amplitud de la vibración (m), parte del tercer modo, frecuencia (Hz), mandos de tiempo y de voltios, forma de los modos 1 y 3 en la rendija y, a cámara lenta, la fase
-const VFO=(A,p,a,b,f)=>3*Math.tanh(A*(a*Math.cos(f)-p*b*Math.cos(3*f))/.005); // tensión a la salida del amplificador (V): crece con lo que se mueve la sombra y se satura cuando sale de la rendija
-const OSC=osciloscopio(-.190,-.225,(x,X,Y,s)=>{const [A,p,f,td,vd,a,b,ph]=s.split('|').map(Number),T=10*TDV[td],N=f*T,g=VDV[vd],P=[],F0=-Math.PI/2,lento=ph>=0,V=q=>cl(VFO(A,p,a,b,q)/g,-6,6);let band=0;
- if(A>0&&N>90)band=Math.max(...Array.from({length:60},(_,i)=>V(i/30*Math.PI)));else{const n=A>0?Math.round(cl(N*28,260,1500)):1;for(let i=0;i<=n;i++)P.push([X(10*i/n),Y(V(F0+2*Math.PI*N*i/n))])}
- x.lineJoin=x.lineCap='round';if(band){const q=x.createLinearGradient(0,Y(band),0,Y(-band));q.addColorStop(0,'rgba(120,255,180,.75)');q.addColorStop(.12,'rgba(110,250,170,.34)');q.addColorStop(.88,'rgba(110,250,170,.34)');q.addColorStop(1,'rgba(120,255,180,.75)');x.fillStyle=q;x.fillRect(X(0),Y(band),X(10)-X(0),Y(-band)-Y(band));return}
- for(const [w,c] of[[13,.10],[7,.22],[3.2,1]]){x.strokeStyle='rgba(124,255,178,'+c*(lento?.45:1)+')';x.lineWidth=w;x.beginPath();P.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()}
- // a cámara lenta se ve el punto que dibuja la señal, a la vez que se mueve el hilo
- if(lento&&A>0){const W=2*Math.PI*N,q=(ph-F0)%(2*Math.PI*Math.ceil(N+.02));if(q<=W){const h=X(10*q/W),v=Y(V(F0+q));for(const [r,c] of[[17,.16],[10,.35],[5.5,1]]){x.fillStyle='rgba(200,255,222,'+c+')';x.beginPath();x.arc(h,v,r,0,7);x.fill()}}}});
+// Analógico, como el de la foto de la ficha de Mecánica Clásica; aquí, con todos sus mandos vivos (mec_osc.js). Enseña la señal amplificada de la fotocélula
+const OSC=osciloscopioV(-.190,-.225,trazaV);
 /* ================= cables ================= */
-{const CAB=new Body(SC),w=(m,p)=>{const v=V3(...p).applyMatrix4(m);return [v.x,v.y,v.z]},A=(x,y,z)=>w(PMA,[x,y,z]),C=(x,y,z)=>w(PMC,[x,y,z]),R=.0024,zc=ZD+DIZ+ADZ+BNCL,zk=.0053+ADZ+BNCL;
- // de la fotocélula, por delante y por encima del hilo, a la entrada del amplificador; de su salida al contador, colgando entre los dos
- cableAt(CAB,[[0,YC,zc-.002],[0,YC-.0010,zc+.010],[.0170,YC-.0030,zc+.026],[.0480,YC+.0040,zc+.012],[.0740,.0720,.0800],[.0860,.0960,.0200],[.0860,.1000,-.0500],[.0820,.0930,-.1150],A(-.0704,.0480,.0600),A(-.0704,.0470,.0500),A(-.0704,.0470,.0380)],M.cab,R);
- {const z=.0017+BTZ,a=BTX+BNCL,K=(x,y,v)=>w(OSC.M,[x,y,v]),[bx,by]=OBN[0],zb=BNCL-.0030;
-  cableAt(CAB,[A(.0380+a-.0020,.0470,z),A(.0380+a+.0050,.0469,z+.0002),A(.0380+a+.0170,.0400,z+.0080),A(.1150,.0140,.0540),C(-.0960,-.0080,.0780),C(-.0745,.0020,.0920),C(-.0650,.0270,zk+.0140),C(-.0640,.0355,zk+.0040),C(-.0640,.0355,zk-.0020)],M.cab,R);
-  cableAt(CAB,[A(.0380-a+.0020,.0470,z),A(.0380-a-.0060,.0469,z+.0002),A(.0380-a-.0210,.0390,z+.0090),A(-.0520,.0120,.0480),[.0800,.0060,-.1560],[.0420,.0026,-.1640],[.0020,.0026,-.1580],[-.0400,.0026,-.1390],[-.0820,.0050,-.1290],[-.1180,.0260,-.1270],[-.1500,.0640,-.1360],K(bx+.0060,by-.0060,zb+.0340),K(bx,by-.0006,zb+.0100),K(bx,by,zb)],M.cab,R)}
- // de los 6 V del contador a la lámpara
- const x=DIL+.0004+PLUGL;cableAt(CAB,[[x-.002,YH,ZL],[x+.012,YH-.0010,ZL],[x+.050,YH-.0220,ZL-.0060],[.190,.0220,-.0800],[.270,.0050,-.1020],[.360,.0030,-.1120],[.430,.0030,-.1180],C(.0790,-.0060,.0980),C(.0790,.0290,.0700),C(.0790,.0450,.0500),C(.0790,.0450,.0360)],M.red,.0018);
- cableAt(CAB,[[-x+.002,YH,ZL],[-x-.012,YH-.0010,ZL],[-x-.027,YH-.0200,ZL-.0020],[-x-.024,.0260,ZL-.0060],[-x+.006,.0040,ZL-.0070],[-.020,.0024,-.0570],[.040,.0024,-.0520],[.110,.0024,-.0640],[.200,.0024,-.0960],[.300,.0024,-.1180],[.410,.0024,-.1290],C(.0690,-.0130,.0860),C(.0770,.0120,.0660),C(.0790,.0260,.0500),C(.0790,.0260,.0360)],M.blu,.0018);
+{const CAB=new Body(SC),w=(m,p)=>{const v=V3(...p).applyMatrix4(m);return [v.x,v.y,v.z]},R=.0024,zc=ZD+DIZ+ADZ+BNCL,rec=(e,l)=>{const v=e.p.clone().addScaledVector(e.d,l);return [v.x,v.y,v.z]};
+ // de la fotocélula, por delante y por encima del hilo, a la entrada del amplificador
+ {const e=AMP.sal(AMP.bin);cableAt(CAB,[[0,YC,zc-.002],[0,YC-.0010,zc+.010],[.0170,YC-.0030,zc+.026],[.0480,YC+.0040,zc+.012],[.0700,.0700,.0800],[.0790,.0940,.0200],[.0790,.0990,-.0500],[.0780,.0930,-.1150],rec(e,.022),rec(e,.010),rec(e,-.002)],M.cab,R)}
+ // de su salida, al contador, tendidos en la mesa entre los dos
+ cabo(CAB,AMP.sal(AMP.cl.y),CON.sal(CON.cl.p),[[.1830,-.1490],[.2500,-.1330],[.3240,-.1430]]);cabo(CAB,AMP.sal(AMP.cl.k),CON.sal(CON.cl.n),[[.1790,-.1560],[.2470,-.1400],[.3240,-.1520]]);
+ // y por el coaxial, al osciloscopio
+ {const e=AMP.sal(AMP.bnc),K=(x,y,v)=>w(OSC.M,[x,y,v]),[bx,by]=OBN[0],zb=BNCL-.0030;cableAt(CAB,[rec(e,-.002),rec(e,.008),[AMX+.0540,.0560,-.1520],[AMX+.0420,.0130,-.1240],[.1300,.0026,-.1130],[.0800,.0026,-.1290],[.0420,.0026,-.1500],[.0020,.0026,-.1540],[-.0400,.0026,-.1390],[-.0820,.0050,-.1290],[-.1180,.0260,-.1270],[-.1500,.0640,-.1360],K(bx+.0060,by-.0060,zb+.0340),K(bx,by-.0006,zb+.0100),K(bx,by,zb)],M.cab,R)}
+ // de los 5 V del contador a la lámpara
+ {const x=DIL+.0004+PLUGL,E=s=>({p:V3(s*(x-.002),YH,ZL),d:V3(s,0,0),c:s>0?'r':'b'});cabo(CAB,E(1),CON.sal(CON.cl.a),[[.1300,-.0860],[.2300,-.0960],[.3500,-.1010],[.4600,-.1160]]);
+ cabo(CAB,E(-1),CON.sal(CON.cl.b),[[-.0720,.0300,ZL-.0030],[-.0560,-.0600],[-.0100,-.0560],[.0500,-.0560],[.1300,-.0760],[.2300,-.0860],[.3500,-.0910],[.4600,-.1050]])}
  // los tres aparatos, enchufados a la red
- cableRed(CAB,mul(PMA,MX(-.0600,.0560,-CD,0,Math.PI)),[[AMX-.060,-.4860],[AMX-.060,-.5200]]);cableRed(CAB,mul(PMC,MX(.0500,.0560,-CD,0,Math.PI)),[[COX+.050,-.4860],[COX+.050,-.5200]]);
+ cabo(CAB,...redA(AMP.red(),AMX-.060),{mt:M.cab});cabo(CAB,...redA(CON.red(),COX-.060),{mt:M.cab});
  {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480);cableAt(CAB,[e,f,[f[0],f[1]-.0150,f[2]-.0130],[f[0],f[1]-.0500,f[2]-.0170],[f[0],f[1]-.1400,f[2]-.0180],[f[0],-.3200,f[2]-.0180],[f[0],-.6480,f[2]-.0180]],M.cab,.0032,{libre:1})}
 CAB.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(...CUN.map(c=>c.g),DYN.g,EJE,PAL,OSC.T.g,OSC.V.g);
+movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
 /* ================= el dedo que pulsa el hilo ================= */
 // Solo se ve mientras lo pulsa. SDE: su sombra en el tablero, muy suave
 const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(-.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las demás prácticas de Mecánica (mec_m2.js)
+mesaLisa();revela();
