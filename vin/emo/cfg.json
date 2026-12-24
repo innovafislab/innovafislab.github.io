@@ -179,5 +179,28 @@
   ],
   "corner": "TR",
   "eq": "U<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan>B I <tspan font-family=\"KaTeX_Main\">/</tspan> d"
+ },
+ "rlc": {
+  "file": "app-emo-puente-rlc.html",
+  "h4": "Puente de medida RLC",
+  "name": "emo-puente-rlc",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.42,
+   0.41,
+   0.9,
+   0.05,
+   0.04,
+   -0.012
+  ],
+  "js": "__app.setX(390);__app.RT.ref.visible=false",
+  "wait": 600,
+  "crop": [
+   30,
+   137,
+   2792
+  ],
+  "corner": "TR",
+  "eq": "R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">1</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan> R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> Z<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">3</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan font-family=\"KaTeX_Main\">/</tspan> Z<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">4</tspan></tspan>"
  }
 }
