@@ -46,12 +46,9 @@ function bobH(B,s){const {ch,ex,yc}=HI,{x1,x2,x3,wb,wc,yb,xb,xc}=HB,q=.0155,ac=M
 const borH=(s,j)=>mul(MX(s*HI.ex,HI.yc,0,0,s<0?Math.PI:0),MX(HB.xc,HB.yb[j],0,0,Math.PI/2));
 function bobinasH(k,cl){const O=apa(k),B=O.B=new Cuerpo(O.g);bobH(B,-1);bobH(B,1);O.cl={};for(const [j,[s,t,c,a]] of Object.entries(cl)){const m=borH(s,t);B.add(lathe([[0,-.0062],[.0043,-.0062],[.0043,.0010],[0,.0010]],.0004,20),hiCol,mul(m,AZ));O.cl[j]=clav(B,m,c,a)}B.done();return O}
 /* ----- sonda Hall plana, con su pinza, en el soporte de tres patas. O.g: lo fijo (base y varilla), con la varilla en el origen; O.b: lo que gira alrededor de la varilla. La punta de la sonda queda a (−L, y, z1) de la varilla; y: cara de abajo de la lámina ----- */
-const SOH={L:.1180,z1:.1540,dn:.0240,h:.2360,r:.1250,w:.0170,y0:.0165,t:.0300,lh:.0800};
-const G_TRI=(()=>{const {r,w}=SOH,P=[],R=r*1000,W=w*1000,c=11,q=W/Math.sin(Math.PI/3);for(let i=0;i<3;i++){const a=i*(2*Math.PI)/3,C=Math.cos(a),S=Math.sin(a),p=(u,v,k)=>P.push([u*C-v*S,u*S+v*C,k]);p(R-c,-W,3);p(R,-W+c,3);p(R,W-c,3);p(R-c,W,3);P.push([q*Math.cos(a+Math.PI/3),q*Math.sin(a+Math.PI/3),6])}const b=.0055;return fina(crease(new THREE.ExtrudeGeometry(poliR(P),{depth:SOH.t-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2,curveSegments:4}).translate(0,0,b),30),.016).rotateX(-Math.PI/2)})();
-const G_PTR=lathe([[0,.0003],[.0190,.0003],[.0212,.0020],[.0216,.0060],[.0216,.0130],[.0200,.0165],[0,.0165]],.0010,56,{cell:.008});
-function sondaH(k,y,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,z1,dn,h,r,y0,t,lh}=SOH,ta=o.tri||0;
- B.push(MX(0,0,0,0,ta));B.add(G_TRI,hiBas,MX(0,y0,0));for(let i=0;i<3;i++){const a=i*(2*Math.PI)/3;B.add(G_PTR,hiGom,MX((r-.0230)*Math.cos(a),0,-(r-.0230)*Math.sin(a)))}palaE(B,mul(MX(0,y0+t*.55,0),MX(0,0,0,0,Math.PI/3),MX(SOH.w/Math.sin(Math.PI/3)-.0030,0,0,0,0,-Math.PI/2)),.0120);B.pop();
- rodQ(B,0,0,y0+.0060,h,toGal);B.done();
+const SOH={L:.1180,z1:.1540,dn:.0240,h:.2360,lh:.0800};
+function sondaH(k,y,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,z1,dn,h,lh}=SOH;triE(B,MX(0,0,0,0,o.tri||0),hiBas,hiGom);
+ rodQ(B,0,0,TRI.y0+.0060,h,toGal);B.done();
  const g=new THREE.Group();O.g.add(g);O.b=g;const N=O.N=new Cuerpo(g),yh=y+.0010,zt=z1,zf=z1-lh,zc=dn; // zf: donde acaba la lámina y empieza el mango; zc: por donde lo coge la pinza
  // lámina, con el sensor cerca de la punta
  N.add(rbox(.0080,HI.d,lh+.0040,.0004,.010,1),hiBla,MX(-L,yh,zt-(lh+.0040)/2)).add(rbox(.0026,.0001,.0020,.00004,.01,1),M.blk2,MX(-L,yh+HI.d/2,zt-.0040));

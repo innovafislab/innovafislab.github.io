@@ -1,0 +1,29 @@
+/* ================= el montaje de la ficha ================= */
+// La fuente de alta tensión, con su polo negativo unido a tierra, da la tensión a través de dos resistencias de 10 MΩ. Tres clavijas se llevan en la mano: la verde, a la alta tensión; la amarilla y verde, a tierra; la negra, a la entrada del amplificador, que tiene un condensador de 10 nF en paralelo
+const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',cl:{oa:['r',-104],ob:['r',-76]}});
+const MV1=polimetro({k:'mv1',col:'az',pos:'DCV20',cl:{V:['r',-56],COM:['r',-124]}}),MV2=polimetro({k:'mv2',col:'na',pos:'DCV1000',cl:{V:['r',-56],COM:['b',-124]}});
+const CJA=cajaR10('cja',{i:[0,'g',200],d:[5,'y',48]}),ESM=[0,1].map(i=>esferaM('es'+i,i)),CAV=cavendish('cav');
+// clavijas sueltas: pg, la verde; py, la de tierra; pn, la negra; ph, la amarilla de la alta tensión; pr y pb, las del polímetro naranja; pf, la del papel de aluminio
+const PZ={};for(const [k,c] of[['pg','g'],['py','t'],['pn','k'],['ph','y'],['pr','r'],['pb','b'],['pf','t']])PZ[k]=puntaS(k,c,0);
+/* ================= los cables ================= */
+// H, de la fuente a las resistencias; G, de las resistencias a la clavija verde; J, el puente entre el polo negativo y la tierra; Y, el cable de tierra; F, del papel de aluminio a la tierra; R1 y R2, del amplificador al polímetro azul; V1 y V2, del polímetro naranja a la fuente; N, el coaxial
+const HZ=haz(SC,{H:['y',130],G:['g',170],J:['r',90],Y:['t',190],R1:['r',110],R2:['r',110]}),HP=haz(SC,{F:['t',190],V1:['r',120],V2:['b',120]}),HN=haz(SC,{N:['n',210]},{r:.0026}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['G','Y']),CON=corrientes(HN,['N'],{r:.0026});
+/* ================= rótulos en la mesa ================= */
+const RT={m1:mesaT(0,0,0,'TENSIÓN V₁','a la salida del amplificador',.125),m2:mesaT(0,0,0,'TENSIÓN V₂','de la esfera interior',.115)};
+/* ================= lo que no se ve: la carga y el campo eléctrico ================= */
+// n sitios bien repartidos en una esfera de radio 1, ordenados para que los primeros, sean cuantos sean, también lo estén
+const repar=n=>{const P=[];for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996+.4;P.push(V3(r*Math.cos(a),y,r*Math.sin(a)))}const o=[P.splice(Math.floor(n*.42),1)[0]];while(P.length){let b=0,d=-1;P.forEach((p,i)=>{let m=9;for(const q of o)m=Math.min(m,q.distanceTo(p));if(m>d){d=m;b=i}});o.push(P.splice(b,1)[0])}return o};
+// líneas de campo que salen (s = 1) de una esfera o llegan a ella (s = −1), una por cada signo de la carga. P: direcciones; r0, r1: de qué radio a qué radio; k: grueso; fin: true, se desvanecen hacia fuera. n(v): cuántas se ven
+const COL_E='#c2410c';function radiales(par,P,r0,r1,s,k=1,fin=true){const g=new THREE.BufferGeometry(),A=[],X=[],T=[],I=[],q=new THREE.Quaternion(),v=V3(),r=.00080*k,h=.0078*k,e=.0025*k,pc=r0+(r1-r0)*.56,N=6;
+ P.forEach((d,i)=>{q.setFromUnitVectors(V3(0,1,0),d);const b=A.length/3,pon=(x,y,z,t)=>{v.set(x,y,z).applyQuaternion(q);A.push(v.x,v.y,v.z);X.push(i);T.push(t)};for(const [y,t] of[[r0,0],[(r0+r1)/2,.5],[r1,1]])for(let j=0;j<N;j++){const a=j/N*2*Math.PI;pon(r*Math.cos(a),y,r*Math.sin(a),t)}for(let m=0;m<2;m++)for(let j=0;j<N;j++){const a=b+m*N+j,c=b+m*N+(j+1)%N;I.push(a,a+N,c,c,a+N,c+N)}
+  const w=A.length/3,M=10;for(let j=0;j<M;j++){const a=j/M*2*Math.PI;pon(e*Math.cos(a),pc-s*h/2,e*Math.sin(a),.5)}pon(0,pc+s*h/2,0,.5);pon(0,pc-s*h/2,0,.5);for(let j=0;j<M;j++){const a=w+j,c=w+(j+1)%M;I.push(a,w+M,c,a,c,w+M+1)}});
+ const B=(a,n)=>new THREE.BufferAttribute(new Float32Array(a),n);g.setAttribute('position',B(A,3));g.setAttribute('ix',B(X,1));g.setAttribute('t',B(T,1));g.setIndex(I);const c=lin(COL_E),m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,uniforms:{uN:{value:0},uF:{value:fin?1:0},uC:{value:c}},vertexShader:'attribute float ix,t;uniform float uN;varying float vA,vT;void main(){vA=clamp(uN-ix,0.,1.);vT=t;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float uF;uniform vec3 uC;varying float vA,vT;void main(){float a=vA*.92*(1.-uF*smoothstep(.55,1.,vT));if(a<.01)discard;gl_FragColor=vec4(pow(uC,vec3(.4545)),a);}'}),o=augN(new THREE.Mesh(g,m));o.frustumCulled=false;o.renderOrder=13;par.add(o);return {q:o,n(v){m.uniforms.uN.value=v;o.visible=v>.01}}}
+// AUE[k]: signos y líneas de cada esfera; AUI: de la esfera interior y de los hemisferios. En la parte I, cada signo es 1 nC; en la II, 0,15 nC
+const AUG=new THREE.Group();SC.add(AUG);AUG.visible=false;
+const AUE=ESM.map((o,k)=>{const g=new THREE.Group();AUG.add(g);const P=repar(k?72:13),r=o.r;return {g,q:[1,-1].map(s=>cargas(g,P.map(p=>[p.x*(r+.0012),p.y*(r+.0012),p.z*(r+.0012)]),s,k?.0098:.0066)),l:[1,-1].map(s=>radiales(g,P,r+.0045,r+(k?.080:.062),s,k?1.35:1.1))}});
+const AUI=(()=>{const g=new THREE.Group();AUG.add(g);const P=repar(24),m=(r,s,h)=>cargas(g,P.map(p=>[p.x*r,p.y*r,p.z*r]),s,h),{r1,R}=HM;return {g,i:m(r1+.0010,1,.0068),d:m(R-.0036,-1,.0074),li:radiales(g,P,r1+.0035,R-.0065,1,1,false),q:[1,-1].map(s=>m(R+.0014,s,.0086)),l:[1,-1].map(s=>radiales(g,P,R+.0050,R+.075,s,1.3))}})();
+const LTE=letra(AUG,'E',[0,0,0],.034,COL_E);
+// la chispa que salta entre la punta y la esfera
+const CHI=(()=>{const t=canvasTex(64,64,(x,W,H)=>{const g=x.createRadialGradient(32,32,1,32,32,31);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(222,214,255,.95)');g.addColorStop(.45,'rgba(140,130,255,.35)');g.addColorStop(1,'rgba(110,100,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}),q=augN(new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false})));q.renderOrder=15;q.visible=false;SC.add(q);return q})();
+/* ================= lo que se mueve ================= */
+mueven(...ESM.map(o=>o.g),CAV.g,MV2.g,...Object.values(PZ).map(o=>o.g),HZ.B.g,HP.B.g,HN.B.g);

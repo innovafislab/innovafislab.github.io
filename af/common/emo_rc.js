@@ -29,20 +29,20 @@ function cajaN(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{w,d,h,cx,xi,zi,zo}=
  B.done();O.cen=()=>hacia(O.W,0,.045,0);return O}
 /* ----- elementos en cápsula transparente, con dos patas a 19 mm, según z ----- */
 const crTra=mat('#dfe7e4',.10,0,{transparent:true,opacity:1,depthWrite:false,nocast:true,id:'crt',order:4,frag:'{vec3 V=isOrthographic?vec3(0.,0.,1.):normalize(vViewPosition);float f=1.-abs(dot(normal,V));diffuseColor.a=.09+.58*f*f*f+.05*texture2D(tN,vOP.xy*9.+vOP.z*7.).g;}'}),
- crBor=mat('#eef4f2',.16,0,{transparent:true,opacity:.38,depthWrite:false,nocast:true,id:'crbo',order:5}),crRes=mat('#cfae7f',.36,0,{grain:.000010,gs:.012,cloud:.25,id:'crr'}),crMar=mat('#5b2f18',.40,0,{id:'crm'}),crVer=mat('#2f7a3d',.40,0,{id:'crv'}),crOro=mat('#b58b3c',.34,.45,{id:'cro'}),crAma=mat('#d9bf52',.36,0,{grain:.000012,gs:.014,cloud:.35,id:'cra'});
-// caja, tapa y patas; f(x, W, H): lo que va impreso en la tapa, en blanco sobre negro (milímetros)
-function capsula(B,w,l,h,f,id){const g=.0013,y0=.0006;for(const s of[-1,1]){B.add(rbox(g,h-.0016,l,.0003,.02),crTra,MX(s*(w-g)/2,y0+(h-.0016)/2,0)).add(rbox(w-2*g,h-.0016,g,.0003,.02),crTra,MX(0,y0+(h-.0016)/2,s*(l-g)/2));
+ crBor=mat('#eef4f2',.16,0,{transparent:true,opacity:.38,depthWrite:false,nocast:true,id:'crbo',order:5}),crRes=mat('#cfae7f',.36,0,{grain:.000010,gs:.012,cloud:.25,id:'crr'}),crMar=mat('#5b2f18',.40,0,{id:'crm'}),crVer=mat('#2f7a3d',.40,0,{id:'crv'}),crAzu=mat('#2b4f9c',.40,0,{id:'crz'}),crOro=mat('#b58b3c',.34,.45,{id:'cro'}),crAma=mat('#d9bf52',.36,0,{grain:.000012,gs:.014,cloud:.35,id:'cra'});
+// caja, tapa y patas; f(x, W, H): lo que va impreso en la tapa, en blanco sobre negro (milímetros). o.blanca: al revés, en negro sobre blanco
+function capsula(B,w,l,h,f,id,o={}){const g=.0013,y0=.0006;for(const s of[-1,1]){B.add(rbox(g,h-.0016,l,.0003,.02),crTra,MX(s*(w-g)/2,y0+(h-.0016)/2,0)).add(rbox(w-2*g,h-.0016,g,.0003,.02),crTra,MX(0,y0+(h-.0016)/2,s*(l-g)/2));
   // pata: clavija de 4 mm que atraviesa el fondo, con su collar, su terminal y su tuerca
   B.add(cyl(.0019,-.0140,.0030,.0005,16),M.nik,MX(0,0,s*CN6.zi)).add(cyl(.0034,.0020,.0032,.0002,22),M.nik,MX(0,0,s*CN6.zi)).add(hexG(.0055,.0024),M.bra,MX(0,.0032,s*CN6.zi)).add(cyl(.0015,.0050,.0076,.0003,14),M.nik,MX(0,0,s*CN6.zi))}
  B.add(rbox(w-2*g,.0014,l-2*g,.0002,.02),crTra,MX(0,y0+.0010,0));
  // cantos del plástico: ahí se ve blanquecino
  for(const s of[-1,1]){for(const q of[-1,1])B.add(rbox(g,h-.0018,g,.0004,.03),crBor,MX(s*(w-g)/2,y0+(h-.0016)/2,q*(l-g)/2));B.add(rbox(g,.0009,l-2*g,.0003,.03),crBor,MX(s*(w-g)/2,y0+.0005,0)).add(rbox(w-2*g,.0009,g,.0003,.03),crBor,MX(0,y0+.0005,s*(l-g)/2))}
- B.add(rbox(w,.0016,l,.0005,.01),ME.neg,MX(0,h-.0002,0));
- rotulo(B,w-.0012,l-.0012,16,(x,W,H)=>{x.fillStyle=x.strokeStyle='#f1f1ec';f(x,W,H)},id,MX(0,h+.00064,0,-Math.PI/2));return B}
+ B.add(rbox(w,.0016,l,.0005,.01),o.blanca?M.wht:ME.neg,MX(0,h-.0002,0));
+ rotulo(B,w-.0012,l-.0012,16,(x,W,H)=>{x.fillStyle=x.strokeStyle=o.blanca?'#1d2024':'#f1f1ec';f(x,W,H)},id,MX(0,h+.00064,0,-Math.PI/2));return B}
 // resistencia de 1 MΩ: marrón, negro, verde y oro
-function resE(B,m,t='1 MΩ',id='1M'){const h=.0325;B.push(m);capsula(B,.0186,.0342,h,(x,W,H)=>{const c=W/2,d=H/2,a=5.4,b=9.6;x.lineWidth=1.5;x.strokeRect(c-a,d-b,2*a,2*b);x.beginPath();x.moveTo(c,1.2);x.lineTo(c,d-b);x.moveTo(c,d+b);x.lineTo(c,H-1.2);x.stroke();x.save();x.translate(c,d);x.rotate(-Math.PI/2);x.textBaseline='alphabetic';tx(x,t,0,-.5,4.6,'center',700);tx(x,'1 W',0,4.4,3.9,'center',700);x.restore()},'re'+id);
+function resE(B,m,t='1 MΩ',id='1M',o={}){const h=.0325;B.push(m);capsula(B,.0186,.0342,h,(x,W,H)=>{const c=W/2,d=H/2,a=5.4,b=9.6;x.lineWidth=1.5;x.strokeRect(c-a,d-b,2*a,2*b);x.beginPath();x.moveTo(c,1.2);x.lineTo(c,d-b);x.moveTo(c,d+b);x.lineTo(c,H-1.2);x.stroke();x.save();x.translate(c,d);x.rotate(-Math.PI/2);x.textBaseline='alphabetic';tx(x,t,0,-.5,4.6,'center',700);tx(x,'1 W',0,4.4,3.9,'center',700);x.restore()},'re'+id,o);
  const y=.0172,R=.0025,L=.0058;B.push(MX(0,y,0,Math.PI/2));B.add(lathe([[0,-L],[R*.80,-L],[R*1.12,-L+.0014],[R*1.12,-L+.0028],[R,-L+.0038],[R,L-.0038],[R*1.12,L-.0028],[R*1.12,L-.0014],[R*.80,L],[0,L]],.0007,22),crRes);
- for(const [z,mt,r] of[[L-.0021,crMar,R*1.12],[.0014,ME.neg,R],[-.0007,crVer,R],[-L+.0021,crOro,R*1.12]])B.add(cyl(r+.00007,z-.00055,z+.00055,.00005,22),mt);B.pop();
+ for(const [z,mt,r] of[[L-.0021,crMar,R*1.12],[.0014,ME.neg,R],[-.0007,t[1]==='0'?crAzu:crVer,R],[-L+.0021,crOro,R*1.12]])B.add(cyl(r+.00007,z-.00055,z+.00055,.00005,22),mt);B.pop();
  for(const s of[-1,1])B.add(tube([[0,.0070,s*CN6.zi],[0,.0125,s*(CN6.zi+.0009)],[0,.0164,s*(CN6.zi-.0002)],[0,y,s*(L+.0014)],[0,y,s*(L-.0010)]],.00036,20,6),M.nik);B.pop();return B}
 // condensador de película en su cápsula grande. t: capacidad; v: tensión máxima
 function capE(B,m,t='4,7 µF',v='250 V',id='c47'){const w=.0400,l=.0460,h=.0460;B.push(m);capsula(B,w,l,h,(x,W,H)=>{x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/2);const L=H/2,a=8.2;x.lineWidth=1.8;x.beginPath();x.moveTo(-L+1.4,0);x.lineTo(-2.0,0);x.moveTo(2.0,0);x.lineTo(L-1.4,0);x.stroke();x.lineWidth=2.2;x.beginPath();x.moveTo(-2.0,-a);x.lineTo(-2.0,a);x.moveTo(2.0,-a);x.lineTo(2.0,a);x.stroke();x.textBaseline='alphabetic';tx(x,t,-(L+3.4)/2,-4.2,5.6,'center',700);tx(x,v,(L+3.4)/2,-4.2,5.0,'center',700);x.restore()},id);
