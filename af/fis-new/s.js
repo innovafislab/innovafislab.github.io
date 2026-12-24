@@ -1,0 +1,12 @@
+/* ================= los sonidos de la práctica ================= */
+// El pasador salta y el carrito rueda por el carril, con más ruido cuanto más deprisa va; la polea ronronea; las pesas dan en el suelo; el cronómetro pita al ponerse en marcha y al cortar el haz; el carrito llega al tope, corcho contra corcho; al volver, el pasador entra otra vez en su agujero. La puerta roza el carril al correrla y el calibre toca la pantalla
+const pCa=()=>CAR.localToWorld(V3(.065,.006,0)),pDi=()=>DIS.g.getWorldPosition(V3()),pPo=()=>RUE.g.getWorldPosition(V3()),pPe=()=>MAS.getWorldPosition(V3()),pPu=()=>PUE.localToWorld(V3(0,mm(NEW.yl),-.02)),pTo=()=>MO.localToWorld(V3(mm(TPN.x-TBO),mm(NEW.yc+22),0)),pTi=()=>TMG.localToWorld(V3(0,.07,.06)),
+ sRo=SON.roce(pCa,{u:1.0,g:.056,f:560,q:.8}),sRu=SON.roce(pCa,{u:1.3,g:.016,f:2500,q:1.2}),sPo=SON.motor(pPo,{n:6,R:[[620,8,.6],[1500,9,.35],[3300,9,.12]],lo:300,hi:4200,am:.12}),sPu=SON.roce(pPu,{u:.45,g:.050,f:1500,q:1.0}),sCa=SON.roce(V3(0,.1,.1),{u:60,g:.05,f:2400});let dS=0;
+function sonar(dt){const v=dt>0?Math.min(2.2,Math.abs(D.d-dS)/dt):0,hi=D.hf?0:v;dS=D.d;sRo.pon(D.d,dt);sRu.pon(D.d,dt);{const w=hi/(2*Math.PI*RGA_),a=Math.min(1,hi/1.4);sPo.set(Math.max(.01,w),w>.15?.0002+.0007*a:0,.0007*a)}
+ if(cam('pasa',D.pn>.5)){if(D.pn>.5){SON.golpe('dedo',{v:.10,r:1.35,pos:pDi()});SON.golpe('clic',{v:.15,r:.9,pos:pDi(),t:.018})}else{SON.golpe('clic',{v:.12,r:1.1,pos:pDi()});SON.golpe('metal',{v:.05,r:1.5,pos:pDi(),t:.012})}}
+ const c=D.f!==1?0:D.t<=D.L.tau?1:D.t<D.L.tl?2:D.t<D.L.tr?3:4;if(cam('haz',c)&&(c===2||c===3))SON.golpe('pitido',{v:.045,r:1,pos:pTi()});
+ // las pesas llegan al suelo: un golpe, y la vibración de las que van sueltas en el portapesas
+ {const o=D.f===1&&D.d>=PM_.Ds;if(cam('suelo',o)&&o){const p=pPe();SON.golpe('metal',{v:.12,r:.72,pos:p});SON.golpe('mesa',{v:.14,r:.62,pos:p});SON.golpe('metal',{v:.055,r:.94,pos:p,t:.055});SON.golpe('metal',{v:.03,r:1.06,pos:p,t:.095})}}
+ if(cam('fuera',D.hf)&&D.hf)SON.golpe('plastico',{v:.13,r:.9,pos:pPo()});
+ {const o=D.f===1&&D.d>=PM_.Dt;if(cam('tope',o)&&o){const q=Math.min(1,D.L.vf/1.2),p=pTo();SON.golpe('madera',{v:.15*q,r:.62,pos:p});SON.golpe('goma',{v:.12*q,r:1.15,pos:p});SON.golpe('metal',{v:.05*q,r:.85,pos:pCa(),t:.006})}}
+ sPu.pon(D.g/100,dt);sCa.pon(MED.on?D.q:0,MED.on&&CQ>0&&CQ<1?dt:0);{const o=MED.on&&CQ>=1;if(cam('cal',o)&&o)SON.golpe('metal',{v:.09,r:1.35,pos:V3(0,.1,.1)})}}

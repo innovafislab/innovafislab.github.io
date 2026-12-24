@@ -1,0 +1,173 @@
+{
+ "vertical": 1,
+ "estados": [
+  [
+   "inicial",
+   null,
+   0
+  ],
+  [
+   "puerta en 90",
+   "__app.setG(90);for(let i=0;i<300;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "corre, a mitad",
+   "__app.setG(70);for(let i=0;i<300;i++)__app.paso(.01);__app.soltar();{let n=0;while(n++<20000&&__app.D.d<.40)__app.paso(.004)}",
+   0
+  ],
+  [
+   "pantalla en el haz",
+   "{let n=0;while(n++<20000&&__app.D.d<.50)__app.paso(.004)}",
+   0
+  ],
+  [
+   "pesas en el suelo",
+   "{let n=0;while(n++<20000&&__app.D.d<.96)__app.paso(.004)}",
+   0
+  ],
+  [
+   "en el tope",
+   "{let n=0;while(n++<20000&&__app.D.f<2)__app.paso(.004)}",
+   0
+  ],
+  [
+   "hilo fuera de la polea",
+   "for(let i=0;i<900;i++)__app.paso(.01);{const R=Math.random;let n=0;Math.random=()=>n++?R():.01;__app.soltar();Math.random=R;n=0;while(n++<20000&&__app.D.d<.95)__app.paso(.004)}",
+   0
+  ]
+ ],
+ "ok": [
+  [
+   "CabV",
+   "MESA",
+   "los cables que cambian de forma se comprueban aparte, con priv/choca.js"
+  ],
+  [
+   "cajaPN",
+   "carrilN",
+   "el espárrago de la horquilla de la polea entra en la tapa del carril"
+  ],
+  [
+   "bloqueN",
+   "carritoN",
+   "el pasador del disparador, en su agujero de la tapa"
+  ],
+  [
+   "cuerpo@a24",
+   "(emboloP|bloqueN)",
+   "cable de disparo dentro de sus conteras"
+  ],
+  [
+   "cuerpo@h\\d+",
+   "cuerpo@h\\d+",
+   "piezas del calibre: la corredera abraza la regla"
+  ],
+  [
+   "hiloL",
+   "(portaN|lazoN)",
+   "el hilo llega a su nudo"
+  ],
+  [
+   "carritoN",
+   "lazoN",
+   "el nudo aprieta la varilla"
+  ],
+  [
+   "cajaPN",
+   "ruedaN",
+   "el eje, en sus soportes"
+  ],
+  [
+   "carritoN",
+   "topeN",
+   "corcho contra corcho"
+  ],
+  [
+   "cableAt",
+   "clavA",
+   "cable en su clavija"
+  ],
+  [
+   "cableRed",
+   "cronoN",
+   "clavija de la alimentación en su conector"
+  ],
+  [
+   "bloqueN",
+   "clavA",
+   "clavija en su hembrilla"
+  ],
+  [
+   "cuerpo@a60",
+   "ruedaN",
+   "el hilo, en la garganta de la polea"
+  ]
+ ],
+ "vistas": [
+  [
+   "x",
+   -0.2,
+   0.35,
+   1.5,
+   -0.05,
+   0.1,
+   0
+  ],
+  [
+   "disparador",
+   -0.5,
+   0.25,
+   0.45,
+   -0.6,
+   0.18,
+   0
+  ],
+  [
+   "puerta",
+   -0.4,
+   0.35,
+   0.5,
+   -0.25,
+   0.1,
+   -0.05
+  ],
+  [
+   "polea",
+   0.6,
+   0.3,
+   0.45,
+   0.7,
+   0.08,
+   0
+  ],
+  [
+   "crono",
+   -0.1,
+   0.35,
+   0.5,
+   0.39,
+   0.06,
+   -0.28
+  ],
+  [
+   "suelo",
+   0.3,
+   0.25,
+   0.6,
+   0.75,
+   -0.75,
+   0
+  ]
+ ],
+ "sujeto": [
+  [
+   "cuerpo@a[78]",
+   "el mueble llega al suelo de la sala, que no es una pieza"
+  ],
+  [
+   "clavA@a35",
+   "las clavijas de los cables que cambian de forma"
+  ]
+ ]
+}

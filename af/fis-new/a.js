@@ -1,0 +1,65 @@
+/* ================= parámetros del montaje ================= */
+// Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
+const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKwPECkounVCOJUQQ0vbbDJpeb99l/t2AvQH1Y81kwir/tqccig+WYRFnU9ByambZpGoLROw/Sh+jKqWQZKp/eugJbukZTokf5Qhx5LBqwUr5aYA==');
+paredSuave();
+/* ================= el mueble llega hasta el suelo ================= */
+// Zócalo oscuro, metido hacia dentro, y la sombra que deja alrededor. En las demás prácticas no se ve
+const YSU=-.900;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>o.userData.noFit=true);
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:new THREE.Vector2(w/2-.075,d/2-.075)}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform vec2 h;void main(){vec2 q=abs(p)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.),a=.62*exp(-max(d,0.)*13.)+.20*exp(-max(d,0.)*3.2);a*=1.-smoothstep(.55,.85,max(q.x,q.y));gl_FragColor=vec4(.02,.022,.026,a);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(w+1.7,d+1.7),m);q.rotation.x=-Math.PI/2;q.position.set(cx,YSU+.0008,cz);q.raycast=()=>{};q.userData.noFit=true;q.renderOrder=-1;SC.add(q);RF.hide.push(q)}
+/* ================= el carril ================= */
+// MO: todo el montaje; su origen, el cero de la regla del carril, en la mesa. En él, x son milímetros de la regla
+const X0M=-.755,MO=new THREE.Group();MO.position.x=X0M;SC.add(MO);
+const RAI=new Body(MO);carrilN(RAI);topeN(RAI);RAI.done();const REG=new Body(MO);REG.add(G_RGN(),MF.rgn).done();
+const UPO=new Body(MO);cajaPN(UPO);UPO.done();const RUE=ruedaN(MO);RUE.g.position.set(mm(PLN.xe),mm(PLN.ye),0);
+/* ================= el carrito ================= */
+// En reposo, el centro de su pantalla queda en la marca de 20,0 cm
+const XC=200-NEW.xf,DSP=HP.ds*1000,CAR=new THREE.Group();MO.add(CAR);CAR.position.set(mm(XC),mm(NEW.yc),0);const CB=new Body(CAR);carritoN(CB,DSP);CB.done();
+/* ================= el disparador y su soporte ================= */
+// El pasador entra en el agujero de la tapa de la izquierda. El bloque va girado para que la varilla gruesa quepa detrás del carril: PSI, su giro; VF y VG, las dos varillas (x, z)
+const PSI=70*DEG,XB=XC+7,YB=mm(NEW.yc+45+22.2+BLN.h/2),cP=Math.cos(PSI),sP=Math.sin(PSI),VF=[mm(XB+BLN.xv*cP),mm(BLN.xv*sP)],VG=[mm(143.2),mm(-60.2)],YN=.2720;
+const DIS=bloqueN(MO);DIS.g.position.set(mm(XB),YB,0);DIS.g.rotation.y=-PSI;DIS.g.updateMatrixWorld(true);
+const SOP=new Body(MO);soporteN(SOP,VG[0]*1000,VG[1]*1000,318);SOP.add(lathe([[0,YB+mm(BLN.h/2)-.0002],[.0050,YB+mm(BLN.h/2)-.0002],[.0050,.3400],[0,.3400]],.0009,30,{cell:.02}),MP.cro,MX(VF[0],0,VF[1]));nuezN(SOP,VF,VG,YN,.35,1.0);
+// el cable de disparo sube, se dobla y cuelga por la izquierda, con su émbolo al alcance de la mano
+const enB=(x,y,z)=>{const v=V3(mm(x),mm(y),mm(z)).applyMatrix4(DIS.g.matrix);return v},CDI=(()=>{const p=enB(BLN.xc,BLN.h/2+17.5,0),q=[p,p.clone().add(V3(0,.012,.0004))];for(const [x,y,z] of[[1,34,7],[-9,62,17],[-34,84,28],[-66,80,36],[-86,52,40],[-92,22,41]])q.push(p.clone().add(V3(mm(x),mm(y),mm(z))));return new THREE.CatmullRomCurve3(q,false,'centripetal')})();
+SOP.add(conTapas(new THREE.TubeGeometry(CDI,130,.0021,12,false)),MF.esp);
+const EMB=(()=>{const p=CDI.getPointAt(1),t=CDI.getTangentAt(1),q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),t);return emboloP(SOP,MO,new THREE.Matrix4().compose(p,q,V3(1,1,1)))})();SOP.done();
+/* ================= la puerta fotoeléctrica ================= */
+// PUE se corre a lo largo del carril; su origen, el haz. CLP: sus tres clavijas, con el cable hacia la izquierda
+const PUE=new THREE.Group();MO.add(PUE);const PB=new Body(PUE);puertaN(PB);const CLP=[0,1,2].map(i=>mul(encPH(i),MX(0,0,0,0,0,Math.PI/2)));[M.red,M.blu,M.yel].forEach((c,i)=>clavA(PB,CLP[i],c));PB.done();
+/* ================= el portapesas ================= */
+// Al principio, su cara de abajo queda 80 cm por encima del suelo
+const YP0=YSU+.800,MAS=new THREE.Group();MO.add(MAS);const MB=new Body(MAS);portaN(MB);MB.done();
+/* ================= el cronómetro ================= */
+const TMG=new THREE.Group();SC.add(TMG);TMG.position.set(X0M+1.150,0,-.300);TMG.rotation.y=-.12;TMG.updateMatrixWorld(true);const CRN=cronoN(TMG);
+// CLT: dónde va cada clavija y cuánto se gira para que su cable no tropiece con la de abajo
+const CLT={Ia:[M.blu,-.95],Ib:[M.red,-.60],'1r':[M.red,-.58],'1b':[M.blu,-.55],'3a':[M.yel,-.40]},CTB=new Body(TMG),clt=k=>mul(enPN(HTN[k][0],HTN[k][1],1.6),MX(0,0,0,0,0,CLT[k][1]));for(const k in CLT)clavA(CTB,clt(k),CLT[k][0]);CTB.done();
+/* ================= los cables ================= */
+const A3=v=>[v.x,v.y,v.z],RCB=.0018,sal=(M_,m,l=0)=>{const q=mul(M_,m),p=V3(...CLE).applyMatrix4(q),d=V3(0,-1,0).transformDirection(q);return {p,d,e:s=>A3(p.clone().addScaledVector(d,s))}};
+// Los del disparador, a «Inicio»: el azul baja por delante del carrito y pasa por debajo del carril; el rojo, por detrás
+{MO.updateMatrixWorld(true);TMG.updateMatrixWorld(true);const B=new Body(SC),D=DIS.g.matrixWorld,W=(x,y,z)=>[X0M+mm(x),mm(y),mm(z)],a=sal(D,mul(DIS.enc(1),MX(0,0,0,0,0,.12))),b=sal(TMG.matrixWorld,clt('Ia')),c=sal(D,mul(DIS.enc(-1),MX(0,0,0,0,0,.10))),d=sal(TMG.matrixWorld,clt('Ib'));
+ const lin_=(z,f)=>Array.from({length:9},(_,i)=>{const x=300+i*82;return W(x,RCB*1000,z+2.2*Math.sin(x*.011+f))});
+ cableAt(B,[a.e(-.003),a.e(.006),a.e(.018),W(165,120,68),W(167,64,80),W(173,18,88),W(188,RCB*1000,78),W(206,RCB*1000,38),W(222,RCB*1000,-34),W(236,RCB*1000,-120),W(258,RCB*1000,-196),...lin_(-231,0),W(1004,RCB*1000,-226),b.e(.050),b.e(.014),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
+ cableAt(B,[c.e(-.003),c.e(.006),c.e(.016),W(117,118,-78),W(114,66,-98),W(121,20,-128),W(150,RCB*1000,-176),W(204,RCB*1000,-216),W(250,RCB*1000,-232),...lin_(-238,.5),W(1000,RCB*1000,-236),d.e(.022),d.e(.008),d.e(-.003)],M.red,RCB,{paso:.005});
+ // el de la red, por detrás
+ const m=mul(TMG.matrixWorld,CRN.red),z=SCN.tbl.z0,q=V3(0,0,.06).applyMatrix4(m);cableRed(B,m,[[q.x+.012,z+.040],[q.x+.020,z]]);B.done()}
+// para los accesorios sueltos se dan aparte las clavijas del disparador
+{const B=new Body(DIS.g);clavA(B,mul(DIS.enc(1),MX(0,0,0,0,0,.12)),M.blu);clavA(B,mul(DIS.enc(-1),MX(0,0,0,0,0,.10)),M.red);B.done();DIS.C=B}
+/* Los tres de la puerta no cambian de longitud: van juntos por la mesa hacia la izquierda, dan media vuelta y vuelven al cronómetro. Al correr la puerta, la vuelta avanza la mitad */
+const LPU=[['1r',M.red],['1b',M.blu],['3a',M.yel]].map(([k,c])=>({k,c:new CabV(c,RCB,170,8)})),LCP=[],larg=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l};
+const herm=(a,u,b,v,n,o)=>{for(let i=1;i<=n;i++){const t=i/n,q=t*t,c=q*t,A=2*c-3*q+1,B=c-2*q+t,C=3*q-2*c,E=c-q;o.push([0,1,2].map(k=>{const x=A*a[k]+B*u[k]+C*b[k]+E*v[k];return k===1?Math.max(RCB,x):x}))}return o};
+// i: cuál; xv: hasta dónde llega la vuelta (m)
+function rutaP(i,xv){const s=sal(PUE.matrixWorld,CLP[i]),t=sal(TMG.matrixWorld,clt(LPU[i].k)),R=.030+.0065*(2-i),zc=-.156,zb=zc+R,za=zc-R,p=[s.e(-.003),s.e(.004)],o=s.e(.012),xb=o[0]-.105-.022*(2-i),w=(x,f)=>.0022*Math.sin(23*x+f+i*.4);p.push(o);
+ herm(o,[-.120-.034*(2-i),-.010,.002],[xb,RCB,zb],[-.120-.010*(2-i),0,.004],20,p);const n=Math.max(3,Math.round((xb-xv)/.03));for(let j=1;j<=n;j++){const x=xb+(xv-xb)*j/n;p.push([x,RCB,zb+w(x,0)*Math.sin(Math.PI*j/n)])}
+ for(let j=1;j<=14;j++){const a=j/14*Math.PI;p.push([xv-R*Math.sin(a),RCB,zc+R*Math.cos(a)])}
+ const e=t.e(.0055),xa=e[0]-.058-.007*(2-i),m=Math.max(3,Math.round((xa-xv)/.03));for(let j=1;j<=m;j++){const x=xv+(xa-xv)*j/m;p.push([x,RCB,za+w(x,1.7)*Math.sin(Math.PI*j/m)])}
+ herm([xa,RCB,za],[.075,0,0],e,[-.046*t.d.x,-.046*t.d.y,-.046*t.d.z],14,p);p.push(t.e(-.003));return p}
+// con la puerta en 50 cm, las tres vueltas llegan a XVU y quedan una dentro de otra; de ahí sale lo que mide cada cable
+const XVU=-.450;function cables(){PUE.updateMatrixWorld(true);LPU.forEach((L,i)=>{if(!LCP[i]){const x=PUE.position.x;PUE.position.x=.500;PUE.updateMatrixWorld(true);LCP[i]=larg(rutaP(i,XVU));PUE.position.x=x;PUE.updateMatrixWorld(true)}let a=PUE.position.x+X0M-1.0,b=PUE.position.x+X0M-.10;for(let k=0;k<13;k++){const m=(a+b)/2;if(larg(rutaP(i,m))>LCP[i])a=m;else b=m}L.x=b;L.c.pon(rutaP(i,b),{s:.004})})}
+/* ================= el hilo ================= */
+// Va del pie de la varilla del carrito a la garganta de la polea y, de ahí, al gancho del portapesas. Cerca de la polea se apoya en el canto de la tapa del carrito (HL5: de ahí a la polea)
+const HMT=hiloN(),HL1=hiloL(MO,HMT,HRN),HL2=hiloL(MO,HMT,HRN),HL3=hiloL(MO,HMT,HRN),HL4=hiloL(MO,HMT,HRN),HL5=hiloL(MO,HMT,HRN),RGA_=mm(PLN.r)+HRN,HAR=(()=>{const B=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:15},(_,i)=>{const a=i/14*92*DEG;return V3(RGA_*Math.cos(a),RGA_*Math.sin(a),0)})),24,HRN,8,false),HMT);B.position.copy(RUE.g.position);MO.add(B);return B})(),HLZ=new CabV(HMT,HRN,110,6);
+const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD.done();
+/* ================= el calibre, en la mesa ================= */
+CAL_T.position.set(X0M+.600,.0004,.205);CAL_T.rotation.set(-Math.PI/2,0,.10);
+// lo que se mueve: su luz y su sombra se calculan en cada fotograma
+movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,CAL,HLZ.B.g,...LPU.map(o=>o.c.B.g));
