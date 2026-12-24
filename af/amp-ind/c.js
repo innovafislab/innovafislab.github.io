@@ -108,7 +108,7 @@ function applyState(){const e=E();mandosG();GEN.led(e.on);BMU.set(e.b);BMU.ya();
 function paso(dt){lecturas();let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
 /* ================= lo que no se ve: corrientes y campo B ================= */
 // Son alternas y se dibujan a cámara lenta. s = sen φ da el signo de la corriente de la primaria y de su campo; en la bobina de inducción la corriente va con −dB/dt, un cuarto de período detrás. Lo que se desplaza (los destellos, el dibujo de las espiras) es la carga: la integral de la corriente
-const COR=corrientes(HZ,['P1','P2','P3']),COS=corrientes(HS,['S1','S2']);HZ.on=()=>{if(AUGON)COR.pon()};HS.on=()=>{if(AUGON)COS.pon()};
+const COR=corrientes(HZ,['P1','P2','P3']),COS=corrientes(HS,['S1','S2'],{col:'#fbe3fa'});HZ.on=()=>{if(AUGON)COR.pon()};HS.on=()=>{if(AUGON)COS.pon()};
 const AUX=(()=>{let ok=false,ph=0,mP,mS,mB,mG,tP,tS,H,G,fan;const LW=PR.L,VS=[],SI=[],Q=new THREE.Matrix4(),q0=new THREE.Quaternion(),e0=V3(),HD=[];
  const uno=(g,m,o,par)=>{const q=augN(new THREE.Mesh(g,m));q.renderOrder=o;q.frustumCulled=false;par.add(q);return q};
  // espiras: una línea fina que da una vuelta por baldosa, con zonas más luminosas; al girarla, la corriente recorre el devanado
@@ -119,11 +119,11 @@ const AUX=(()=>{let ok=false,ph=0,mP,mS,mB,mG,tP,tS,H,G,fan;const LW=PR.L,VS=[],
  const NL=40,SG=24,Bf=(r,z)=>{let br=0,bz=0;for(let k=0;k<NL;k++){const z0=-LW/2+(k+.5)*LW/NL;for(let i=0;i<SG;i++){const f=(i+.5)/SG*2*Math.PI,c=Math.cos(f),dx=r-R1*c,dy=R1*Math.sin(f),dz=z-z0,r3=Math.pow(dx*dx+dy*dy+dz*dz,1.5);br+=R1*c*dz/r3;bz+=(R1*R1-R1*r*c)/r3}}return [br,bz]};
  const traza=r0=>{const P=[[r0,0]];let r=r0,z=0;for(let i=0;i<220;i++){const h=.008,[a,b]=Bf(r,z),m=Math.hypot(a,b)||1,[c,d]=Bf(r+a/m*h/2,z+b/m*h/2),n=Math.hypot(c,d)||1;r=Math.max(0,r+c/n*h);z+=d/n*h;if(z>LW/2+.150||r>.105)break;P.push([r,z])}return [...P.slice(1).reverse().map(([a,b])=>[a,-b]),...P]};
  function haz_(){ok=true;G=new THREE.Group();G.position.set(0,PR.yc,0);G.rotation.z=-Math.PI/2;PRI.g.add(G); // en G, el eje de la bobina es y
-  tP=hel(.075);tP.repeat.set(1,LW*.985/.0125);mP=new THREE.MeshBasicMaterial({map:tP,color:lin('#ffe08a'),transparent:true,depthWrite:false,toneMapped:false});uno(new THREE.CylinderGeometry(PR.R+.0013,PR.R+.0013,LW*.985,72,1,true),mP,8,G);
+  tP=hel(.075);tP.repeat.set(1,LW*.985/.0125);mP=new THREE.MeshBasicMaterial({map:tP,color:lin('#fff3cf'),transparent:true,depthWrite:false,toneMapped:false});uno(new THREE.CylinderGeometry(PR.R+.0013,PR.R+.0013,LW*.985,72,1,true),mP,8,G);
   mB=new THREE.MeshBasicMaterial({color:lin(LB_COL),transparent:true,depthWrite:false,toneMapped:false});mG=mB.clone();mG.depthTest=false;
   const po=[],ix=[],suelo=PR.yc-.006;for(const [r0,A] of[[0,[0]],[.011,[0,90,180,270]],[.023,[45,135,225,315]]]){const L=traza(r0);for(const g of A){const f=g*DEG,P=L.map(([r,z])=>V3(r*Math.cos(f),z,r*Math.sin(f))).filter(p=>p.x<suelo),cv=new THREE.CatmullRomCurve3(P),T=new THREE.TubeGeometry(cv,150,.0016,7,false),n=po.length/3;po.push(...T.attributes.position.array);for(const i of T.index.array)ix.push(i+n);for(const u of r0?[.06,.30,.5,.70,.94]:[.12,.31,.5,.69,.88])HD.push([cv.getPointAt(u),cv.getTangentAt(u)])}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(po),3));g.setIndex(ix);uno(g,mG,7,G);uno(g,mB,9,G);H=augN(new THREE.InstancedMesh(new THREE.ConeGeometry(.0056,.0180,14),mB,HD.length));H.renderOrder=9;H.frustumCulled=false;G.add(H);
-  letra(PRI.g,'B',[0,0,0],.040,'#0a5fb0');letra(PRI.g,'I',[.050,PR.yc+.096,0],.040,'#b87400');VS.push(...PRI.g.children.slice(-2));
+  letra(PRI.g,'B',[0,0,0],.040);letra(PRI.g,'I',[.050,PR.yc+.096,0],.040,'#c98a00');VS.push(...PRI.g.children.slice(-2));
   // la bobina de inducción que está dentro: su silueta y su corriente
   tS=hel(.13);mS=new THREE.MeshBasicMaterial({map:tS,color:lin('#e070dc'),transparent:true,depthTest:false,depthWrite:false,toneMapped:false});const mv=vidrio([.97,.86,.99],.72);
   SEC.forEach((o,i)=>{const {d,l}=SOL[i],r=d/2,h=o.H,e=SO.e,y0=(h-l)/2,q=uno(new THREE.LatheGeometry([[SO.R,0],[SO.R,e],[r,e],[r,h-e],[SO.R,h-e],[SO.R,h]].map(p=>new THREE.Vector2(...p)),48),mv,7.2,o.g),c=new THREE.CylinderGeometry(r+.0012,r+.0012,l,48,1,true),uv=c.attributes.uv;c.translate(0,y0+l/2,0);for(let j=0;j<uv.count;j++)uv.setY(j,uv.getY(j)*l/.0085);SI.push([q,uno(c,mS,9.5,o.g)])});

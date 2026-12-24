@@ -201,7 +201,7 @@ setInterval(()=>{const k=[az,el,dist,TG.x,TG.y,TG.z,box.clientWidth,box.clientHe
 /* ================= corriente y potencial (vista añadida) ================= */
 const HC={c:{}},COR=corrientes(HC,CK),AUX=new THREE.Group();AUX.visible=false;SC.add(AUX);
 // Dentro de la placa la corriente sigue las líneas negras de cada isla y atraviesa las piezas: tubitos finos con los mismos destellos. Uno por tramo, con la intensidad que lleva
-const FLS=[],FLV='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',FLF='uniform float uF,uL,uA,uO;varying vec2 vU;void main(){float p=fract((uO+vU.x*uL-uF)/.046),a=pow(max(0.,sin(3.14159*p)),2.6);gl_FragColor=vec4(mix(vec3(1.,.62,.12),vec3(1.,.97,.80),uA),a*(.45+.55*uA));}';
+const FLS=[],FLV='varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',FLF='uniform float uF,uL,uA,uO;varying vec2 vU;'+PUL+'void main(){gl_FragColor=vec4(1.,1.,1.,.95*pul((uO+vU.x*uL-uF)/'+PPER.toFixed(3)+'));}';
 const PLB=(i,j)=>V3(plaX(i),PLM.h+.0011,plaZ(j)).applyMatrix4(PLA.W);
 function tramo(P,r,I,o0){const c=new THREE.CurvePath();let L=0;for(let i=1;i<P.length;i++){const d=P[i].distanceTo(P[i-1]);if(d<1e-5)continue;c.add(new THREE.LineCurve3(P[i-1],P[i]));L+=d}if(!c.curves.length)return o0;const k=Math.min(1,Math.sqrt(Math.abs(I)/.06)),m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uF:{value:0},uL:{value:L},uA:{value:.30+.55*k},uO:{value:o0}},vertexShader:FLV,fragmentShader:FLF}),q=augN(new THREE.Mesh(new THREE.TubeGeometry(c,Math.max(6,Math.round(L/.0025)),r,8,false),m));q.renderOrder=7;AUX.add(q);FLS.push({q,m,k});return o0+L}
 // por una isla, de un borne a otro: primero por la fila del de salida y luego por la columna del de llegada
@@ -239,7 +239,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['fu',FU],[
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[0,.60],T:[0,.74],P:[0,.54]};
 function applyState(){SOL=null;[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});if(LK)arma(false);esquema();fusibles();cabecera();mide();if(AUGON)augSync();invalidate()}
-function paso(dt){let r=anda(dt);if(lleva(dt))r=true;if(r)contacto();if(AUGON){if(r)COR.pon();if(COR.anda(true,dt))r=true;for(const f of FLS){f.m.uniforms.uF.value=(f.m.uniforms.uF.value+.085*f.k*dt)%.046;r=true}}return r}
+function paso(dt){let r=anda(dt);if(lleva(dt))r=true;if(r)contacto();if(AUGON){if(r)COR.pon();if(COR.anda(true,dt))r=true;for(const f of FLS){f.m.uniforms.uF.value=(f.m.uniforms.uF.value+vPul(f.k*f.k)*dt)%PPER;r=true}}return r}
 function reinicio(){S=initState();SOL=null;HIST.length=0;applyState();mcSync()}
 function irA(p){if(p===S.part||ARR)return;S.part=p;SOL=null;arma(false);SON.enchufa(PLA.cen(),.7);esquema();fusibles();cabecera();mide();if(AUGON)augSync();BAKE.request();sig()}
 // dentro de una parte, cambia dónde está enchufado el polímetro: se ven moverse los cables
