@@ -26,6 +26,9 @@ const SON=(()=>{const K='ifl:son';let c=null,M=null,on=true,A=[];try{on=localSto
   // ----- los de siempre en el laboratorio -----
   boton(p,v=1){v*=2;this.roce({f:[['bandpass',2600,1.2]],v:.20*v,a:.0008,d:.014,p});this.golpe([[430,.05,.03],[1180,.035,.016],[210,.05,.035]],v,p);this.roce({f:[['bandpass',3300,1.4]],v:.10*v,a:.0008,d:.011,p,t:.085});this.golpe([[520,.022,.02],[1420,.018,.012]],v,p,.085)},
   tecla(p,v=1){v*=2.2;this.roce({f:[['bandpass',3100,2]],v:.09*v,a:.0006,d:.009,p});this.golpe([[2350,.012,.012],[900,.012,.014]],v,p)},
+  // muesca de una rueda de aparato, y el relé que cambia de escala
+  muesca(p,v=1){const t=performance.now();if(t-(this.tm||0)<24)return;this.tm=t;this.roce({f:[['bandpass',4300,2.6]],v:.10*v,a:.0005,d:.006,p});this.golpe([[3100,.012,.007],[1400,.010,.010]],v,p)},
+  rele(p,v=1){this.muesca(p,v);this.roce({f:[['bandpass',2300,1.6]],v:.22*v,a:.0005,d:.009,p,t:.012});this.golpe([[940,.030,.020],[2100,.018,.012]],v,p,.012)},
   metal(p,v=1,k=1){this.roce({f:[['highpass',2200]],v:.10*v,a:.0005,d:.012,p});this.golpe([[612,.10,.16],[1490,.075,.24],[2710,.05,.20],[4180,.030,.13],[5630,.016,.08],[205,.07,.05]],v,p,0,k)},
   cristal(p,v=1,k=1){v*=1.8;this.golpe([[2480,.050,.22],[4120,.032,.16],[6350,.018,.10],[930,.020,.03]],v,p,0,k)},
   madera(p,v=1,k=1){this.roce({r:'m',f:[['lowpass',420]],v:.55*v,a:.0012,d:.07,p});this.golpe([[96,.22,.13],[171,.15,.09],[287,.08,.06],[455,.04,.035]],v,p,0,k)},

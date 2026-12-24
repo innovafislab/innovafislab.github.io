@@ -3,7 +3,8 @@
 
 /* ----- tablero de haya alistonado y barnizado ----- */
 // El dibujo de la madera se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. SCN.haya: {l: ancho del listón (m), f: anillos}
-{let q=null;BANCO.traverse(o=>{if(o.isMesh&&o.material.userData.o&&o.material.userData.o.plane==='t')q=o});const H=SCN.haya||{},n=v=>v.toFixed(5),W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,w=Math.min(R3.capabilities.maxTextureSize,COARSE?1536:2560),L=n(H.l||.046);
+{let q=null;BANCO.traverse(o=>{const d=o.isMesh&&o.material.userData.o;if(!d)return;if(d.plane==='t')q=o;if(d.id==='canto'){o.material.color.copy(lin('#a97c48'));o.material.roughness=.42;d.frag=d.frag.replace('diffuseColor.rgb*(.94+.12*a.g)','diffuseColor.rgb*(.80+.40*texture2D(tN,vec2((vOP.x+vOP.z)*2.1,vOP.y*60.)).r)')}}); // el canto, también de madera
+ const H=SCN.haya||{},n=v=>v.toFixed(5),W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,w=Math.min(R3.capabilities.maxTextureSize,COARSE?1536:2560),L=n(H.l||.046);
  const rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false,anisotropy:ANI}),
  pm=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vU;uniform sampler2D tN;void main(){vec2 q=vec2(${n(TBL.x0)}+vU.x*${n(W)},${n(TBL.z0)}+vU.y*${n(D)});
  float li=floor(q.y/${L}),fy=fract(q.y/${L}),h1=fract(sin(li*91.7+3.1)*43758.5453),lg=.34+.30*fract(h1*7.31),u=q.x/lg+h1*9.7,pi=floor(u),fu=fract(u),h=fract(sin(li*17.13+pi*57.31)*24634.63),h2=fract(h*37.7);
@@ -14,7 +15,7 @@
  c.frag=`{vec2 p=vWP.xz;vec4 a=texture2D(tHy,(p-vec2(${n(TBL.x0)},${n(TBL.z0)}))/vec2(${n(W)},${n(D)}));float fw=max(fwidth(p.x)+fwidth(p.y),1e-6),k2=clamp(.0007/fw-.35,0.,1.);vec3 c=a.rgb*a.rgb;if(k2>0.){vec4 b=texture2D(tN,vec2(p.x*5.3,p.y*97.)),d=texture2D(tN,vec2(p.x*13.,p.y*57.));c*=1.+k2*(.20*(b.r-.5)-.20*step(.63,d.r));}diffuseColor.rgb=c;roughnessFactor=clamp(.32+.22*(a.a-.4),.2,.7);}`}
 /* ----- el fondo y los reflejos: un laboratorio de verdad ----- */
 // Fotografía esférica de un laboratorio de máquinas eléctricas (Poly Haven, CC0). SCN.sala: az, el, hacia dónde se mira de fondo; luz, la del fondo; bor, lo desenfocado (radianes); ref, la de los reflejos. Sin SCN.sala quedan la pared de azulejo y la sala del motor
-if(SCN.sala&&HQ){const S=Object.assign({az:-.15,el:.085,luz:1.25,bor:.024,ref:1},SCN.sala),K=40,MX_=62.42724609375,im=new Image(),f4=v=>v.toFixed(4),HF=THREE.DataUtils.toHalfFloat;let F=null,pide=false;
+if(SCN.sala&&HQ){const S=Object.assign({az:-.15,el:.085,luz:2.1,bor:.030,ref:1},SCN.sala),K=40,MX_=62.42724609375,im=new Image(),f4=v=>v.toFixed(4),HF=THREE.DataUtils.toHalfFloat;let F=null,pide=false;
  // la fotografía, con su luz a la misma escala que la que ilumina la mesa
  const lee=()=>{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);const p=x.getImageData(0,0,w,h).data,V=new Float32Array(256),l=Math.log1p(K*MX_);for(let i=0;i<256;i++)V[i]=(Math.exp(i/255*l)-1)/K;
   let e=0;for(let j=0;j<h/2;j++){const t=(j+.5)/h*Math.PI,k=Math.sin(t)*Math.cos(t)*Math.PI/h*2*Math.PI/w;for(let i=0;i<w;i++){const q=4*(j*w+i);e+=k*(.2126*V[p[q]]+.7152*V[p[q+1]]+.0722*V[p[q+2]])}}
