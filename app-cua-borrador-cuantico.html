@@ -772,7 +772,8 @@ function fitV0(){const v=V0();let best=null,bp=false;
  mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
-function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
+let CAL=1; // parte de los puntos que se dibujan: la elige mide()
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)))*CAL);if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
 // Si la ventana cambia de forma (el móvil se gira, se oculta la guía, se estrecha la ventana), la vista de partida se vuelve a calcular; con la vista ya movida a mano, solo al pasar de apaisada a vertical o al revés
 // Una disposición para pantallas apaisadas (W) y otra para el móvil en vertical (T): si la ventana pasa de una forma a la otra, el montaje se recoloca
 let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clientHeight>50){const t=TALL0();if(t!==TALL){TALL=t;touched=false;fly=null;zb=null;applyLayout(TALL?'T':'W')}}if(!touched&&CAM.aspect)camReset()}).observe(box);
@@ -894,6 +895,14 @@ function loop(now){frame=0;if(document.hidden)return;
  if(lit||hl||AUG.on&&AUG.run&&!MEAS.on&&!fly)invalidate();
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0}else invalidate()});
+// La resolución se elige una sola vez, al abrir, midiendo lo que tarda la tarjeta en un fotograma con la vista en marcha: si no llega a sesenta por segundo, se dibujan algunos puntos menos. Desde ahí es siempre la misma, se mueva o no la imagen
+async function mide(){const e=GLX.getExtension('EXT_disjoint_timer_query_webgl2'),b=new Uint8Array(4),pausa=q=>new Promise(r=>setTimeout(r,q)),libre=()=>!(document.hidden||down||fly||MEAS.on||BAKE.busy),lim=e?13:19;
+ const ronda=async n=>{const T=[],Q=[];for(let i=0;i<n;i++){while(!libre())await pausa(200);const q=e&&GLX.createQuery(),t=performance.now();if(q)GLX.beginQuery(e.TIME_ELAPSED_EXT,q);camSet();CAM.updateMatrixWorld();drawMirrors(CAM.position,false);R3.render(SC,CAM);insDraw();if(q){GLX.endQuery(e.TIME_ELAPSED_EXT);GLX.flush();Q.push(q);await pausa(8)}else{GLX.readPixels(0,0,1,1,GLX.RGBA,GLX.UNSIGNED_BYTE,b);T.push(performance.now()-t)}}
+  for(const q of Q){for(let k=0;k<60&&!GLX.getQueryParameter(q,GLX.QUERY_RESULT_AVAILABLE);k++)await pausa(15);if(GLX.getQueryParameter(q,GLX.QUERY_RESULT_AVAILABLE)&&!GLX.getParameter(e.GPU_DISJOINT_EXT))T.push(GLX.getQueryParameter(q,GLX.QUERY_RESULT)/1e6);GLX.deleteQuery(q)}
+  T.sort((x,y)=>x-y);return T.length?T[T.length>>2]:1e9};
+ // la tarjeta empieza despacio: antes de quitar puntos se mide varias veces y vale la mejor
+ let t=1e9;for(let i=0;i<5&&t>lim;i++){if(i)await pausa(i<3?500:1200);t=Math.min(t,await ronda(i?14:9))}
+ if(t<1e9&&t>lim){CAL=Math.max(.62,Math.sqrt((e?11.8:16)/t));size()}invalidate()}
 
 /* ================= el campo eléctrico de la luz (vista añadida: en el laboratorio no se ve) ================= */
 // En cada tramo del haz, la curva que dibuja la punta del campo eléctrico: una hélice donde la luz es circular y una onda plana donde un polarizador la ha dejado vibrando en una sola dirección. Lo que ha ido por un camino va en naranja y lo del otro, en azul: tras el segundo divisor,
@@ -993,7 +1002,7 @@ function selPart(k){if(SEL===k)return;SEL=k;PIN.rl.classList.toggle('on',k==='sc
 {const row=mcRow(),go=document.createElement('button'),l=document.createElement('div');row.classList.add('acts');go.type='button';go.className='mmbtn go';l.className='msel';l.appendChild(go);row.appendChild(l);
  const I0='<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true"><circle cx="7.5" cy="6.5" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7.5" cy="6.5" r="2.7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="7.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>Medir anillos</span>',I1='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1.5 3 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ver el montaje</span>';
  go.onclick=()=>MEAS.on?MEAS.hide():MEAS.show();MC.push(()=>{if(go._m!==MEAS.on){go._m=MEAS.on;go.innerHTML=MEAS.on?I1:I0}})}
-TALL=TALL0();applyLayout();size();applyState();camReset();deskReady();sesIni();BAKE.init();
+TALL=TALL0();applyLayout();size();applyState();camReset();deskReady();sesIni();BAKE.init();if(!navigator.webdriver)(async()=>{while(HQ&&!BAKE.done)await new Promise(r=>setTimeout(r,250));await mide()})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{DIG.draw();invalidate()});
 window.__bc={HL,IDX,VW,R3,SC,CAM,BAKE,BODIES,POL,MI,BS1,BS2,LENS,QWP,LAS,G1,G2,SC1,SC2,CAL,RUL,SCREW,MEAS,AUG,PIN,DESK,U1,U2,setAug,setDark,S:()=>S,LAB:()=>LAB,ringR,kap,ZS1,setPol,setD,setM4,setCal,selPart,SEL:()=>SEL,TALL:()=>TALL,NV:()=>NV,MIRR,uL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate()},flyTo,V0,HQ,
  foc:()=>FOC,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]},setLab:o=>{Object.assign(LAB,o);physSync();invalidate()}};
