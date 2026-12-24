@@ -42,7 +42,11 @@ def manivela(Tv=.6,seed=5,gb=1.,gr=1.05,gc=.85):
 # las que comparten varias prácticas: una tecla blanda, la muesca de una rueda y un golpe de nudillos en la mesa
 TECLA={'tecla':(lambda:suelto(B+'Keyboard - Key 1.wav',0,.085,150,9000),56),'muesca':(lambda:suelto(B+'Model D - Switch 7.wav',.094,.10,120,10000),56)}
 MESA={'mesa':(lambda:suma((suelto(T+'Big Thump.wav',.462,.50,45,2600,k=1.18),0),(suelto(T+'Good Thunk.wav',0,.26,60,3500,k=.95,g=.4),.003)),56)}
-RECETAS={'tfe-gases':{**TECLA,**MESA,
+CIRC={'pulsa':(lambda:suelto(B+'Button - Push 1.wav',.010,.110,90,10000),64),'suelta':(lambda:suelto(B+'Button - Push 1.wav',.118,.13,90,10000),56)}
+RECETAS={'tfe-metales':{**TECLA,**MESA,**CIRC,
+ # una clavija que entra en su hembrilla: un roce corto y el tope
+ 'clavija':(lambda:suma((suelto(C+'Plastic Fidgeting 2.wav',0,.20,300,9000,g=.35),0),(suelto(B+'Button - Push 1.wav',.010,.10,120,9000,k=.8,g=.9),.10)),56)},
+ 'tfe-gases':{**TECLA,**MESA,
  # el pulsador del circuito, al apretarlo y al soltarlo
  'pulsa':(lambda:suelto(B+'Button - Push 1.wav',.010,.110,90,10000),64),'suelta':(lambda:suelto(B+'Button - Push 1.wav',.118,.13,90,10000),56),
  # el macho esmerilado de la llave, que gira en su vaso, y el vidrio de la botella, grande y con aire dentro
@@ -58,6 +62,7 @@ RECETAS={'tfe-gases':{**TECLA,**MESA,
  'pesa1':(lambda:suelto(T+'Good Thunk.wav',0,.34,60,5000,k=1.05),56),
  'gancho':(lambda:suelto(T+'Metal Hinge 2.wav',.02,.52,300,11000),64),
  'muelle':(lambda:suelto(R+'metal_spring_02.ogg',0,.42,200,9000),64)}}
+RECETAS['tfe-metales'].update({k:RECETAS['tfe-mec'][k] for k in('laton','alum')})
 def mp3(x,kb):
     p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a',f'{kb}k','-map_metadata','-1','-id3v2_version','0','-f','mp3','-'],input=(x*.89).astype(np.float32).tobytes(),capture_output=True);return p.stdout
 if __name__=='__main__':

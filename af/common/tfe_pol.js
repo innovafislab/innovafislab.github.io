@@ -76,7 +76,7 @@ function polN(par,D_){PNI=PNI||PNT();const I=PNI,m0=PNM||(PNM={gom:mat('#cf6a2b'
  const F1=mete(F,.00022),yb=x=>.1119+.0034*(x/.036)**2,K=mete(F,.0011).filter(p=>p[1]>yb(p[0])+.0004),k0=K.findIndex((p,i)=>i>0&&p[1]<K[i-1][1]-.02),V=(()=>{const o=K.slice().sort((a,b)=>Math.atan2(a[1]-.142,a[0])-Math.atan2(b[1]-.142,b[0])),i=o.findIndex(p=>p[0]>0),r=o.filter(p=>p[1]>yb(p[0]));const A=r.slice().sort((a,b)=>{const t=p=>{let g=Math.atan2(p[1]-.142,p[0]);return g<-Math.PI/2?g+2*Math.PI:g};return t(a)-t(b)}),x0=A[A.length-1][0],x1=A[0][0],B_=[];for(let j=1;j<16;j++){const x=x0+(x1-x0)*j/16;B_.push([x,yb(x)+.0003])}return A.concat(B_)})();
  B.add(plancha(F1,0,.0050),m0.neg).add(funda([anillo(V,-.0004),anillo(V,.0006),anillo(mete(V,.00012),.0009),anillo(mete(V,.00034),.0010)],70),m0.bri).add(plancha(mete(V,.00033),.0010,.012),m0.bri);
  // pantalla
- O.D=D_;B.add(new THREE.PlaneGeometry(.0644,.0330,8,4),mat('#ffffff',.12,0,{map:D_.t,nocast:true,dust:0,cloud:0,id:'pnl'}),MX(0,.1478,.00108));
+ O.D=D_;B.add(new THREE.PlaneGeometry(.0644,.0330,8,4),mat('#ffffff',.12,0,{map:D_.t,nocast:true,dust:0,cloud:0,id:'pnl',after:'radiance*=.30;'}),MX(0,.1478,.00108));
  // cráter de la rueda y bornes
  B.add(lathe([[.0269,-.0010],[.0272,.0004],[.0281,.0013],[.0296,.0010],[.0312,.0002],[.0314,-.0010]],.0003,96,{cell:.003}),m0.neg,mul(MX(0,.0713,0),AZ));for(const q of O.jx)borneP(B,mm(q[0]),mm(q[1]),m0.neg,m0.neg);
  // espalda: tapa de la pila, tornillos y pata
@@ -118,7 +118,7 @@ function polB(par,D_){PBI=PBI||PBT();const I=PBI,m0=PBM||(PBM={gom:mat('#1c4f86'
  B.add(funda(L,60),m0.gom).add(plancha(mete(S,.0090),-D+.0001,.03,[],true),m0.esp);
  // frente con la ventana rehundida, de paredes inclinadas, y la pantalla en el fondo
  const w0=rrec(0,157.6,74.6,43.6,2.6),w1=rrec(0,156.6,71.4,37.8,1.2);B.add(plancha(mete(F,.0002),0,.0050,[w0.slice().reverse()]),m0.cre).add(funda([anillo(w0,0),anillo(w0.map((p,i)=>[p[0]+(w1[i][0]-p[0])*.12,p[1]+(w1[i][1]-p[1])*.12]),-.0004),anillo(w1,-.0032),anillo(w1,-.0040)],40),m0.cre);
- O.D=D_;B.add(new THREE.PlaneGeometry(.0714,.0378,8,4),mat('#ffffff',.12,0,{map:D_.t,nocast:true,dust:0,cloud:0,id:'pnl'}),MX(0,.1566,-.0033));
+ O.D=D_;B.add(new THREE.PlaneGeometry(.0714,.0378,8,4),mat('#ffffff',.12,0,{map:D_.t,nocast:true,dust:0,cloud:0,id:'pnl',after:'radiance*=.30;'}),MX(0,.1566,-.0033));
  for(const q of O.jx)borneP(B,mm(q[0]),mm(q[1]),m0.cre,m0.cre,.0064);
  B.add(rbox(.0620,.0760,.0014,.0007,.012,2),m0.esp,MX(0,.0620,-D-.0002));for(const [x,y] of[[-.024,.0320],[.024,.0320],[-.030,.170],[.030,.170]])tornC(B,mul(MX(x,y,-D-(y<.1?.0009:.0001)),MX(0,0,0,0,Math.PI),AZ),.0024,'cruz',M.nik,x*40+y*9);pata(B,T,.1320,D,.0500,m0.pat);
  rotulo(B,.050,.026,10,(x,w,h)=>{x.fillStyle='#3a3527';TXT(x,'ATENCIÓN',w/2,5,3.4,'center',700);['Desconecta las puntas antes','de abrir la tapa.','Pila 9 V 6F22'].forEach((t,i)=>TXT(x,t,w/2,10.8+4.4*i,2.8,'center',600))},'pb'+0,MX(0,.0620,-D-.00105,0,Math.PI));

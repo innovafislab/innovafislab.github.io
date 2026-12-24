@@ -14,19 +14,29 @@
  ],
  "ok": [
   [
-   "(cuerpo|clavL|plugAt)@a(33|35)(#.*)?",
-   "cuerpo@a45(#.*)?",
+   "(cuerpo|clavL)@a(35|38)(#.*)?",
+   "cuerpo@a52(#.*)?",
    "cada cable, en su clavija"
   ],
   [
-   "enchufeM@a36(#.*)?",
-   "redM@a50(#.*)?",
+   "cuerpo@a(30|39)(#.*)?",
+   "cableAt@a56(#.*)?",
+   "el cable del termopar, en su mango y en su conector"
+  ],
+  [
+   "enchufeM@a41(#.*)?",
+   "redM@a57(#.*)?",
    "clavija en la toma"
   ],
   [
-   "fuenteB@a10(#.*)?",
-   "redM@a50(#.*)?",
+   "fuenteB@a11(#.*)?",
+   "redM@a57(#.*)?",
    "toma de red encastrada en la tapa"
+  ],
+  [
+   "correa@.*",
+   "cronoA@.*",
+   "el cordón, metido por la anilla del cronómetro"
   ]
  ]
 }

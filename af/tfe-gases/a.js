@@ -113,7 +113,7 @@ function estacion(par){const W=.1300,H=.0800,D=.0200,T=mul(MX(0,.0001+(D-.0060)*
  rotulo(B,W-.014,.0080,12,(x,w,h)=>{x.fillStyle='#33393e';x.textBaseline='alphabetic';['MODO','MÁX / MÍN','UNIDAD','LUZ'].forEach((t,i)=>TXT(x,t,w/2-39+26*i,5.6,2.6,'center',600))},'em',MX(0,.0180,.00022));
  B.add(rbox(.0560,.0380,.0010,.0004,.01),M.pla,MX(0,.0440,-D-.0002));for(const s of[-1,1])tornC(B,mul(MX(s*.0500,.0640,-D),MX(0,0,0,0,Math.PI),AZ),.0022,'cruz',M.nik,s);
  const a=V3(0,.0500,-D).applyMatrix4(T),b=V3(0,.0014,a.z-.0240),v=b.clone().sub(a),L=v.length();v.normalize();B.add(rbox(.0400,L,.0026,.0010,.012),GS.est,T.clone().invert().multiply(new THREE.Matrix4().makeBasis(V3(1,0,0),v.clone().negate(),V3().crossVectors(V3(1,0,0),v.clone().negate())).setPosition(a.clone().add(b).multiplyScalar(.5))));
- B.add(new THREE.PlaneGeometry(.1100,.0478,8,4),mat('#ffffff',.12,0,{map:EMD.t,nocast:true,dust:0,cloud:0,id:'pnl'}),MX(0,.0470,.00155));B.done();return O}
+ B.add(new THREE.PlaneGeometry(.1100,.0478,8,4),mat('#ffffff',.12,0,{map:EMD.t,nocast:true,dust:0,cloud:0,id:'pnl',after:'radiance*=.30;'}),MX(0,.0470,.00155));B.done();return O}
 
 /* ================= pulsador, en su caja azul ================= */
 // Una hembrilla a cada lado; el botón blanco, delante, cierra el contacto mientras se aprieta

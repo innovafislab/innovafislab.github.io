@@ -71,3 +71,9 @@ function cronoA(par,k=CORD,mv=null,i=0){const B=new Body(par),O={B},F=MX(0,0,0,-
  rotulo(B,.0600,.0640,14,(x,w,h)=>{const T=(t,X,Y,s,a=0)=>{x.save();x.translate(w/2+X,h/2-Y);x.rotate(a);x.fillStyle='#2a2519';x.font='700 '+s+'px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(t,0,0);x.restore()};T('PARCIAL/A CERO',-19.6,21.6,1.95,-.886);T('MODO',0,27.6,2.4);T('MARCHA/PARO',19.6,21.6,2.1,.886);T('RESISTENTE AL AGUA',0,-14.6,2.1)},'crr',mul(MX(0,.01735,0),F));
  if(k)correa(B,k);
  B.done();O.d=dispMesh(par,.0345,.01232,dispMat(CHR.t),MX(0,.01792,-.0072,-Math.PI/2));O.d.userData.noFit=true;CHR.set(chrTxt(0));return O}
+/* ----- el mismo cronómetro, recostado en un taco de madera, con la pantalla hacia quien mide y el cordón en la mesa. al: lo que se levanta (radianes) ----- */
+const cronoT=(par,mv,i,al=.62)=>{const g=new THREE.Group();par.add(g);const O=cronoA(g,null,mv,i),B=new Body(par),h=.0220;
+ // apoya el canto de abajo (z = 35 mm) en la mesa; el de arriba del taco lo sujeta por detrás
+ g.rotation.x=al;g.position.set(0,.0350*Math.sin(al)+.0003,.0350-.0350*Math.cos(al));const zt=.0350-h/Math.tan(al)-.0006,agl=mat('#c89f6a',.90,0,Object.assign({},CORCHO.userData.o,{id:'agl'})),mel=mat('#dfe6d2',.36,0,{grain:.000008,gs:.02,cloud:.16,scr:.30,dust:.05,id:'mel'});
+ B.add(rbox(.0900,h-.0018,.0560,.0007,.010),agl,MX(.004,(h-.0018)/2+.0001,zt-.0280)).add(rbox(.0902,.0016,.0562,.0004,.012),mel,MX(.004,h-.0008,zt-.0280));
+ correa(B,[[-7,36.4],[-8.4,40.5],[-20,44],[-34,42],[-46,33],[-52,20],[-51,6],[-58,2],[-64,9],[-65,22],[-59,37],[-44,49.5],[-26,54],[-10,52.5],[2,47],[7.6,40.5],[6.6,36.4]]);B.done();O.GR=g;return O};
