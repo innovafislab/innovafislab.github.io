@@ -58,7 +58,9 @@ const UPY=V3(0,1,0),cPla=()=>[V3(XE,YAX-.002,0),.23,-1.30,.16];
 const KEYS={ban:{dbl:()=>[V3(XB,.16,0),.86,-.55,.34]},las:{dbl:()=>[V3(XLA+.004,YAX-.022,.02),.46,-.10,.16]},llv:{tap(){setOn(!S.on)},dbl:false},len:{dbl:()=>[V3(XLE,YAX,0),.34,1.05,.22]},por:{dbl:cPla},lem:{dbl:()=>[V3(LEM[0],.012,LEM[1]),.20,-1.0,.60]},cin:{dbl:()=>[V3(XE+.10,.01,TAP.z),.30,-.05,.80]},
  // la pantalla se acerca o se aleja arrastrándola a lo largo de la cinta; con un toque se ve de frente
  scr:{grab(h){const c=h.point.clone(),p=planePt(UPY,c);if(!p)return null;const o=S.a-(p.x-XE)*1000;return {move(){const q=planePt(UPY,c);if(q)setA(Math.round((o+(q.x-XE)*1000)*2)/2)}}},tap(){unToque(()=>MED.show())},dbl:()=>[V3(XE+mm(S.a)-.004,YAX-.004,0),.27,-1.30,.13]}};
-for(let k=0;k<4;k++){KEYS['m'+k]={tap(){setK(k)},dbl:false};tag(PLT_[k].B,'m'+k);tag(PLH[k].B,'por')}
+for(let k=0;k<4;k++){KEYS['m'+k]={tap(){unToque(()=>setK(k))},dbl:()=>[V3(MES[k][0],.002,MES[k][1]),.19,-.55,.80]};tag(PLT_[k].B,'m'+k);tag(PLH[k].B,'por');
+ // tumbadas en la mesa se ven muy finas: una zona algo más ancha recoge los toques
+ const m=new THREE.Mesh(new THREE.BoxGeometry(.012,.064,.064).translate(-.005,0,0),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'m'+k,noFit:true};PLT_[k].g.add(m)}
 tag(BAB,'ban');tag(LSB,'las');for(const b of PIL)tag(b,'las');tag(LLB,'llv');tag(LEB,'len');tag(LEH.B,'len');tag(LET.B,'lem');tag(POB,'por');tag(TPB,'cin');tag(PAN.B,'scr');
 {const m=new THREE.Mesh(new THREE.BoxGeometry(.034,.030,.030),new THREE.MeshBasicMaterial({visible:false}));m.position.x=-.020;m.userData={pick:true,k:'llv',noFit:true};LLA.add(m)}
 const HLG={scr:[PAN.B]};

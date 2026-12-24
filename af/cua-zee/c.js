@@ -68,7 +68,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('eps',.1,.9)&&n
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.76,.39],T:[1.16,.46],P:[.76,.37]};
 const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.80,.28]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.12,.30]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>[PSO.w(PSU.g,0,.09,0),.52,PSA,.14]},ord:{dbl:()=>[PSO.w(ORD.g,0,.29,-.06),.72,ORA,.10]},
- mon:{tap(){unToque(()=>MED.show())},dbl:()=>[PSO.w(ORD.g,0,.285,-.06),.74,ORA,.22]},pom:{tap(){setPol(1)},dbl:false}};
+ mon:{tap(){unToque(()=>MED.show())},dbl:()=>[PSO.w(ORD.g,0,.285,-.06),.74,ORA,.22]},pom:{tap(){unToque(()=>setPol(1))},dbl:()=>[V3(POT[0],.012,POT[1]),.36,.30,.85]}};
 // el volante da todas las vueltas que haga falta: dos milímetros de escala por vuelta; en el sentido de las agujas del reloj, las piezas polares se separan
 {const W=finoR(n=>setX(S.x+n*.05),5,1.25,4),n=V3(0,0,1),an=(p,c)=>Math.atan2(p.x-c.x,p.y-c.y);KEYS.vol={wheel(q,h,e){W(q,e)},dbl:()=>[V3(XIM,.170,.09),.46,.42,.34],grab(){const c=V3(XIM,IMA.F.elements[13]+mm(IZ.ys),mm(127)),p=planePt(n,c);if(!p)return null;let a=an(p,c),x=S.x;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.004)return;const b=an(q,c);let d=b-a;d-=2*Math.PI*Math.round(d/2/Math.PI);a=b;x=cl(x+d/Math.PI,LX[0]-.2,LX[1]+.2);setX(x)}}}}}
 // la palanca del polarizador se arrastra alrededor de su eje; un toque en un número de la escala la lleva hasta él
