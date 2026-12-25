@@ -7,7 +7,7 @@
   "phy.js",
   "cua_motor.js",
   "cua_foco.js",
-  "tfe_cua.js",
+  "tfe_mad.js",
   "tfe_panel.js",
   "cua_luces.js",
   "cua_vivo.js",
