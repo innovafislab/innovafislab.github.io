@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -2508,10 +2509,10 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
  return AYU={rehazAro:()=>{SC.updateMatrixWorld();camSet();CAM.updateMatrixWorld();cam=null;sigue()},pon:enciende,va:id=>va(I[id]?id:clave(id)),que,coloca,rehaz:()=>{if(on){for(const k in I)I[k].M=I[k].TR=I[k].tam=null;TOD=null;rehaz();cam=null;sigue()}},get on(){return on},get act(){return act},get pos(){return pos},get sil(){return MK},I,AP,L,mallas,de,seve,mesa,tapa,box,bt}}
 /* ================= la ayuda: los aparatos que comparten las prácticas de Ampliación de Física ================= */
 // Con tfe_ayu.js, que es quien la dibuja y explica el formato (tfe_ayu.md). Aquí, los sitios de lo que sale en varias prácticas: el polímetro de mano (amp_pol.js), las tres fuentes (amp_f12.js, amp_py.js y amp_fun.js) y los cables. Los textos los pone cada práctica.
-// Lo que pidió el profesor el 25 de diciembre de 2026, a las 14:31: cada explicación dice qué papel tiene eso en la práctica, qué se mide o se cambia con ello y para qué; cómo está hecho, al final y solo si ayuda. Lo que es obvio (el cable de red, las ranuras, una luz de encendido) no se explica: al señalarlo sale el aparato entero. Lo que no se usa, junto y en una frase.
+// Lo que pidió el profesor el 25 de diciembre de 2026, a las 14:31: cada explicación dice qué papel tiene eso en la práctica, qué se mide o se cambia con ello y para qué; cómo está hecho, al final y solo si ayuda. Lo que es obvio (el cable de red, las ranuras, una luz de encendido, un soporte) no se explica: al señalarlo sale el aparato entero. Tono universitario, y que cada texto se entienda por sí solo. Los cables, por circuitos, y los bornes de un polímetro, juntos: cómo se conecta.
 const NOU='En esta práctica no se usa.',NOUS='En esta práctica no se usan.';
 // Un número no se separa de su unidad al partir la línea: aquí, las que no mira tfe_ayu.js
-const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0'):Array.isArray(t)?t.map(ayN):t;
+const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0').replace(/Ø (?=\d)/g,'Ø\u00a0'):Array.isArray(t)?t.map(ayN):t;
 // junta lo de varios aparatos: {AP, L}
 const ayU=(...Q)=>{const R={AP:Object.assign({},...Q.map(q=>q.AP)),L:Object.assign({},...Q.map(q=>q.L)),ini:['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en la práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en la práctica.']};for(const G of[R.AP,R.L])for(const k in G)G[k]=Object.assign({},G[k],{d:ayN(G[k].d)});return R};
 // las partes de un aparato a las que la práctica ha puesto texto (o[j], un texto, una lista con i, o un objeto para cambiar también el título); las demás no salen
@@ -2523,28 +2524,30 @@ const ayJ=(G,L)=>({AP:G.AP,L:Object.assign({},G.L,L)});
 const ayMa=(B,...ids)=>B.g.children.filter(q=>q.isMesh&&ids.includes((q.material.userData.o||{}).id));
 // las mallas propias de un cuerpo, sin lo que cuelga de él (otro aparato, las líneas del botón naranja) y, si se quiere, sin las de unos materiales
 const ayTo=(B,...no)=>B.g.children.filter(q=>q.isMesh&&!q.userData.pick&&!no.includes((q.material.userData.o||{}).id));
-/* ----- polímetro de mano. o: {n, d, i} el aparato; lcd, sel; J: {borne: texto}, los que se usan; no: qué se dice de los demás; F: {función: texto}, los sectores de la escala que hacen falta en la práctica ----- */
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, una resistencia, una clavija): arrastrándolo se mueve desde el principio, pero un toque no gira la pieza ni lleva el mando a un número hasta el segundo. Es lo de motor/ayt.js, con una cosa más: d.nada(), si lo que se coge lo define, es soltarlo sin que haya pasado nada
+{const f=ayuda;ayuda=o=>{const R=f(o);let antes=null;box.addEventListener('pointerdown',()=>{antes=AYU.act},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d,x=down.x,y=down.y;let m=false;down.k=null;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(!m&&d.nada)d.nada();else if(d.end)d.end()}}});return R}}
+/* ----- polímetro de mano. o: {n, d, i} el aparato; lcd, la pantalla; sel, el selector; con: [[bornes que se usan], cómo se conecta]; J: {borne: texto}, si hay que explicarlos uno a uno; F: {función: texto}, los sectores de la escala que hacen falta ----- */
 function ayPol(k,O,o){const F=O.F,q=PO,cl=O.cl||{},J=o.J||{},P=()=>O.CB?[O.B,O.CB]:[O.B],BZ=j=>zCil('z',-.0012,cl[j]?.0325:.0028,.0091,q.J[j],q.ys,O.g,F),
- TB={'10A':'Borne de 10 A',mA:'Borne de miliamperios',COM:'Borne común',V:'Borne de tensiones'},lib=Object.keys(TB).filter(j=>!J[j]),DS=(r,a,b)=>zCil('z',a,b,r,0,q.cy,O.g,F),
- L={lcd:{p:[O.P],t:'Pantalla'},sel:{sol:true,z:DS(.0352,-.0002,.0006),s:DS(.0352,-.0020,.0160),t:'Selector'},ret:{p:[O.T.h.B],t:'Retener',d:'Deja quieta la lectura, para apuntarla con calma si la última cifra baila. Otro toque la suelta.'},
-  no:{p:P,z:lib.map(BZ),t:lib.length>1?'Bornes libres':'Borne libre',d:lib.length>1?NOUS:NOU}};
+ TB={'10A':'Borne de 10 A',mA:'Borne de mA',COM:'Borne COM',V:'Borne V·Ω'},DS=(r,a,b)=>zCil('z',a,b,r,0,q.cy,O.g,F),
+ L={lcd:{p:[O.P],t:'Pantalla'},sel:{sol:true,z:DS(.0352,-.0002,.0006),s:DS(.0352,-.0020,.0160),t:'Selector'}};if(o.con)L.con={p:P,z:o.con[0].map(BZ),t:'Conexión',d:o.con[1]};
  for(const j in J)L['b'+j]={p:P,z:BZ(j),t:TB[j],d:J[j]};
  // los sectores de la escala: cada función, con sus alcances. Un arco plano, pegado al frente
  if(o.F){const T={DCV:'Tensión continua',ACV:'Tensión alterna',ACA:'Intensidad alterna',DCA:'Intensidad continua',CAP:'Capacidad',OHM:'Resistencia'},FP=mul(F,MX(0,0,.0005),new THREE.Matrix4().makeScale(1,1,.05)),g={},R=.0262,e=POD.st*.42;
   for(const p of POD)(g[p.fn]=g[p.fn]||[]).push(p);for(const f in o.F){const A=g[f],a=A[0].an-e,b=A[A.length-1].an+e,n=Math.max(2,Math.ceil((b-a)/8)),C=[];for(let i=0;i<=n;i++){const u=(a+(b-a)*i/n)*DEG;C.push([R*Math.sin(u),q.cy+R*Math.cos(u),0])}L['s'+f]={sol:true,n:.6,z:zHilo(C,.0086,O.g,FP),s:A.map(p=>zCaja(-.0046,.0046,.0176,.0350,-.0020,.0012,O.g,mul(F,MX(0,q.cy,0,0,0,-p.an*DEG)))),t:T[f],d:o.F[f]}}}
- return ayJ(ayG(k,[O.g],o),ayP(k,L,{lcd:o.lcd,sel:o.sel,no:o.no}))}
+ return ayJ(ayG(k,[O.g],o),ayP(k,L,{lcd:o.lcd,sel:o.sel}))}
 /* ----- fuente de 0 a 12 V y de 0 a 2 A (fuente12). Sus mandos, en KEYS, son fv y fa ----- */
-function ayF12(k,O,o){const cl=O.cl||{},C=(p,r,a,b)=>zCil('z',a,b,r,p[0],p[1],O.g,O.F),b=j=>C(F12[j],.0100,-.0004,cl[j]?.0340:.0032);
- return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:['fv'],t:'Mando de la tensión'},ma:{p:['fa'],t:'Mando de la intensidad'},lim:{p:[O.g],z:C(F12.lim,.0034,-.0006,.0050),t:'Luz roja'},bp:{p:[O.g],z:b('p'),t:'Borne positivo'},bn:{p:[O.g],z:b('n'),t:'Borne negativo'},
+function ayF12(k,O,o){const C=(p,r,a,b)=>zCil('z',a,b,r,p[0],p[1],O.g,O.F);
+ return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:['fv'],t:'Mando de la tensión'},ma:{p:['fa'],t:'Mando de la intensidad'},lim:{p:[O.g],z:C(F12.lim,.0034,-.0006,.0050),t:'Piloto rojo'},
   no:{p:[O.g],z:[zCaja(-.0976,-.0208,.0205,.0650,-.0010,.0040,O.g,O.F),C(F12.dis,.0102,-.0004,.0200)],t:'Salida de alterna',d:NOU}},o))}
 /* ----- fuente triple (fuente3): 0…12 V, 0…50 V y 0…300 V. o.m: claves de sus tres mandos (KEYS); m1…m3, los mandos; j1…j3, sus salidas; j5, la de 6,3 V; ti, la tierra. Lo que no lleva texto se junta en «salidas libres» ----- */
 function ayF3(k,O,o){const {X,ym,yp,yn,x4,x5,xt}=FT,Z=(...q)=>zCaja(...q,O.g,O.F),n=['0 a 12 V','0 a 50 V','0 a 300 V'],L={},no=[];
  for(const i of[0,1,2]){const c=O.cl['p'+(i+1)]||O.cl['n'+(i+1)],a='m'+(i+1),j='j'+(i+1);L[a]={p:[o.m[i]],t:'Mando de '+n[i]};L[j]={p:[O.g],z:Z(X[i]-.0100,X[i]+.0100,yn-.0100,yp+.0100,-.0004,c?i===2&&O.cl.vr?.1000:.0350:.0034),t:'Salida de '+n[i]};if(!o[a]&&!o[j])no.push(Z(X[i]-.0165,X[i]+.0165,yn-.0100,ym+.0165,-.0004,.0300))}
  const z4=Z(x4-.0100,x4+.0100,yn-.0100,yp+.0100,-.0004,.0034),z5=Z(x5-.0100,x5+.0110,yn-.0100,yp+.0100,-.0004,O.cl.h1?.0350:.0034),zt=zCil('z',-.0004,O.cl.te?.1000:.0034,.0098,xt,yn,O.g,O.F);no.push(z4);if(!o.j5)no.push(z5);if(!o.ti)no.push(zt);
- return ayJ(ayG(k,[O.g],o),ayP(k,Object.assign(L,{j5:{p:[O.g],z:z5,t:'Salida de 6,3 V'},ti:{p:[O.g],z:zt,t:'Borne de tierra'},no:{p:[O.g],z:no,t:'Salidas libres',d:NOUS}}),o))}
+ return ayJ(ayG(k,[O.g],o),ayP(k,Object.assign(L,{j5:{p:[O.g],z:z5,t:'Salida de 6,3 V'},ti:{p:[O.g],z:zt,t:'Toma de tierra'},no:{p:[O.g],z:no,t:'Salidas libres',d:NOUS}}),o))}
 /* ----- fuente universal (fuente): 0…18 V y 0…5 A. o.m: claves de los mandos de la tensión y de la intensidad ----- */
-function ayFu(k,O,o){const {A,p,n,t,ac,a,b,dis}=FF,Z=(...q)=>zCaja(...q,O.g,O.F),C=(q,r,u,v)=>zCil('z',u,v,r,q[0],q[1],O.g,O.F),bo=(j,q)=>C(q,.0094,-.0004,O.cl[j]?.0340:.0034);
- return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:[o.m[0]],t:'Mando de la tensión'},ma:{p:[o.m[1]],t:'Mando de la intensidad'},lim:{p:[O.g],z:C([A[0],A[1]+.0240],.0032,-.0004,.0040),t:'Luz roja'},bp:{p:[O.g],z:bo('p',p),t:'Borne positivo'},bn:{p:[O.g],z:bo('n',n),t:'Borne negativo'},
+function ayFu(k,O,o){const {A,t,ac,a,b,dis}=FF,Z=(...q)=>zCaja(...q,O.g,O.F),C=(q,r,u,v)=>zCil('z',u,v,r,q[0],q[1],O.g,O.F),bo=(j,q)=>C(q,.0094,-.0004,O.cl[j]?.0340:.0034);
+ return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:[o.m[0]],t:'Mando de la tensión'},ma:{p:[o.m[1]],t:'Mando de la intensidad'},lim:{p:[O.g],z:C([A[0],A[1]+.0240],.0032,-.0004,.0040),t:'Piloto rojo'},
   no:{p:[O.g],z:[bo('t',t),C(ac,.0235,-.0004,.0300),Z(a[0]-.0098,a[0]+.0098,b[1]-.0098,a[1]+.0098,-.0004,.0034),C(dis,.0082,-.0004,.0100)],t:'Salidas libres',d:NOUS}},o))}
 /* ----- cables: H, su haz; n, uno o varios. o: {t, d} ----- */
 const ayCa=(H,n,o)=>{const N=[].concat(n);return Object.assign({a:'cab',p:[H.B],tr:()=>N.filter(k=>H.c[k]).map(k=>H.c[k].getPointAt(.5).toArray()),si:()=>N.some(k=>H.c[k])},o)};
@@ -2621,8 +2624,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2630,10 +2634,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
@@ -3023,53 +3028,39 @@ mcSl(()=>({l:()=>'<span class="lg">Frecuencia </span><i>f</i>',n:'Frecuencia del
 mcSl(()=>({l:()=>'<span class="lg">Amplitud </span><i>U</i>',n:'Amplitud del generador',a:0,b:10,s:.01,f:.01,g:()=>E().u,w:setU,hl:'ga'}));
 polB([['Amperímetro',AMM,'Amper.'],['Voltímetro',VOL,'Volt.']]);
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
-{const f='<i>f</i>',Ie='<i>I</i><sub>ef</sub>',Ve='<i>V</i><sub>ef</sub>',n1='<i>n</i><sub>1</sub>',N2='<i>N</i><sub>2</sub>',A2='<i>A</i><sub>2</sub>',pa=()=>S.part, // parte: 0, se cambia la intensidad; 1, la frecuencia
- G=(p,r,a,b)=>{const m=pqX(p[0],p[1]).elements;return zCil('z',a,b,r,m[12],m[13],GEN.g,GEN.F)},gz=(x0,x1,y0,y1,z0,z1)=>{const a=pqX(x0,y0).elements,b=pqX(x1,y1).elements;return zCaja(a[12],b[12],a[13],b[13],z0,z1,GEN.g,GEN.F)},
- bo=j=>zCil('z',-.0010,BMU.cl[j]?.0325:.0030,.0088,BU.X(BU.J[j][0]),BU.Y(BU.vj),BMU.g,BMU.F),
+{const f='<i>f</i>',Ie='<i>I</i><sub>ef</sub>',Ve='<i>V</i><sub>ef</sub>',n1='<i>n</i><sub>1</sub>',N2='<i>N</i><sub>2</sub>',A2='<i>A</i><sub>2</sub>',pa=()=>S.part, // parte: 0, se varía la intensidad; 1, la frecuencia
+ gz=(x0,x1,y0,y1,z0,z1)=>{const a=pqX(x0,y0).elements,b=pqX(x1,y1).elements;return zCaja(a[12],b[12],a[13],b[13],z0,z1,GEN.g,GEN.F)},
  // las líneas del campo cuelgan de la primaria y no se crean hasta que se enseñan
  lin=()=>{const g=PRI.g.children.find(q=>q.isGroup&&q!==PRI.B.g&&Math.abs(q.position.y-PR.yc)<1e-6);return g?g.children[2]:null},
  // las bobinas de inducción que están fuera: para qué sirve cada una
- TO=' Tócala para meterla en la primaria.',NE='Para ver cómo influye el número de espiras '+N2+': tiene el mismo diámetro que la de 300 y menos espiras.'+TO,SC2='Para ver cómo influye la sección '+A2+': tiene 300 espiras, como la más ancha, pero es más estrecha.'+TO,ES3='También sirve para ver cómo influye '+N2+': tiene el mismo diámetro que la más estrecha de las de 300, pero menos espiras.'+TO,
- NOTA=['La que se usa para medir cómo depende la tensión de la intensidad y de la frecuencia.'+TO,NE,NE,SC2,SC2,ES3,ES3],
+ TO=' Al tocarla se introduce en la primaria.',NE=D=>'Permite estudiar cómo depende '+Ve+' del número de espiras '+N2+', al compararla con la de 300 espiras y Ø '+D+' mm, que tiene la misma sección.'+TO,SC2='Permite estudiar cómo depende '+Ve+' de la sección '+A2+', al compararla con la de 300 espiras y Ø 41 mm, que tiene el mismo número de espiras.'+TO,
+ NOTA=['Es la que se usa para medir '+Ve+' en función de la intensidad y de la frecuencia.'+TO,NE(41),NE(41),SC2,SC2,NE(26),NE(26)],
  SE={};SEC.forEach((o,i)=>{SE['se'+i]={a:'sec',p:[o.B],t:SOL[i].n+' espiras, Ø '+Math.round(SOL[i].d*1000)+' mm',i:()=>CA.us[i]?1:0,
-  d:[NOTA[i],'En ella aparece la tensión '+Ve+' que se mide. Ningún cable la une a la primaria: solo la atraviesa su campo, que al cambiar induce la tensión. Depende de sus espiras, '+N2+', y de su sección, '+A2+'.']}});
-ayuda(ayU({AP:{pri:{n:'Bobina primaria'},sec:{n:'Bobinas secundarias'},cab:{n:'Cables'},
- gen:{n:'Generador',p:[GEN.g],d:'Da la corriente alterna de la primaria. Tiene que ser alterna, porque solo un campo que cambia induce tensión en la secundaria. Con él se eligen la intensidad y la frecuencia.'},
- bmu:{n:'Polímetro de sobremesa',p:[BMU.g],d:'Mide la frecuencia '+f+' de la corriente, que entra en la fórmula. Se lee aquí y no en los mandos del generador, porque su escala es solo aproximada.'}},
+  d:[NOTA[i],'En ella se induce la tensión '+Ve+' que se mide. No está conectada a la primaria: solo la atraviesa el campo que esta crea. La tensión es proporcional a su número de espiras '+N2+' y a su sección '+A2+'.']}});
+ayuda(ayU({AP:{pri:{n:'Bobina primaria'},sec:{n:'Bobina secundaria'},cab:{n:'Cables'},
+ gen:{n:'Generador',p:[GEN.g],d:'Alimenta la primaria con una corriente alterna. Tiene que ser alterna porque, según la ley de Faraday, solo un flujo magnético variable induce tensión en la secundaria. Con él se fijan la intensidad y la frecuencia.'},
+ bmu:{n:'Polímetro de sobremesa',p:[BMU.g],d:'Mide la frecuencia '+f+' de la corriente, que interviene en la ley de Faraday. La escala de los mandos del generador solo da un valor aproximado.'}},
 L:Object.assign(SE,{
- /* generador */
- gm:{a:'gen',p:['gM'],i:pa,t:'Frecuencia: potencia de diez',d:['En esta parte la frecuencia no cambia: 10 kHz. Este mando pone la potencia de diez y el de al lado, el número por el que se multiplica.','Con este mando y el de al lado se cambia la frecuencia: este pone la potencia de diez y el otro, el número por el que se multiplica.']},
- gr:{a:'gen',p:['gR'],i:pa,t:'Frecuencia: número',d:['En esta parte la frecuencia no cambia: 10 kHz. El número de este mando, de 1 a 10, multiplica a la potencia de diez del de al lado.','Con él se pasa de una frecuencia a la siguiente. Su número, de 1 a 10, multiplica a la potencia de diez del mando de al lado.']},
- gs:{a:'gen',p:['gS'],t:'Forma de la onda',d:'Se deja en la senoidal, porque la fórmula de la práctica solo vale para ella.'},
- ga:{a:'gen',p:['gA'],i:pa,t:'Amplitud',d:['Con él se cambia la intensidad de la primaria: súbelo hasta que el amperímetro marque 5 mA, 10 mA… hasta 50 mA.','Al cambiar la frecuencia cambia también la intensidad, que en esta parte debe quedarse fija. Con este mando se vuelve a poner en su valor.']},
- gn:{a:'gen',p:['gN'],t:'Nivel de continua',d:'En esta práctica no influye: suma una corriente que no cambia, y esa no induce nada.'},
- go:{a:'gen',p:[GEN.g],z:gz(130.5,166.5,11.5,30,-.0006,.0720),t:'Salida',d:'De aquí sale la corriente hacia la primaria, y aquí vuelve. Encima van los cables del polímetro de sobremesa, que mide su frecuencia.'},
- gb:{a:'gen',p:[GEN.g],z:G(GF.bn,.0092,-.0006,.0200),t:'Otra salida',d:NOU},
- /* polímetro de sobremesa */
- bl:{a:'bmu',p:[BMU.B],mat:[BMU.pm],t:'Pantalla',d:'Aquí se lee la frecuencia '+f+', en kilohercios. Su error es una unidad de la última cifra.'},
- bs:{a:'bmu',p:[BMU.S],t:'Selector',d:'Está en Hz, para medir la frecuencia. El alcance lo busca él solo.'},
- bt:{a:'bmu',p:[0,1,2,3,4,5,6].map(i=>'bmub'+i),t:'Teclas',d:'En esta práctica no hacen falta: el polímetro ya está midiendo la frecuencia.'},
- bu:{a:'bmu',p:[BMU.B],z:['Hz','COM'].map(bo),t:'Bornes que se usan',d:'Aquí llega la tensión del generador, para medir su frecuencia.'},
- bn:{a:'bmu',p:[BMU.B],z:['A10','mA','V'].map(bo),t:'Bornes libres',d:'En esta práctica no se usan: de la intensidad y de la tensión se encargan los otros dos polímetros.'},
+ /* generador y polímetro de sobremesa */
+ gf:{a:'gen',p:['gM','gR'],i:pa,t:'Mandos de la frecuencia',d:['El de la izquierda fija la potencia de diez y el de la derecha, el número por el que se multiplica. En esta parte la frecuencia '+f+' se mantiene en 10 kHz.','El de la izquierda fija la potencia de diez y el de la derecha, el número por el que se multiplica. En esta parte se varía la frecuencia '+f+' y se mantiene la intensidad.']},
+ gs:{a:'gen',p:['gS'],t:'Forma de la onda',d:'Se mantiene en la senoidal: la expresión de '+Ve+' que se usa en la práctica es la de una corriente senoidal.'},
+ ga:{a:'gen',p:['gA'],i:pa,t:'Amplitud',d:['Regula la tensión de salida y, con ella, la intensidad de la primaria. En esta parte se ajusta para que '+Ie+' vaya de 0 a 50 mA, de 5 en 5.','Regula la tensión de salida y, con ella, la intensidad de la primaria. Al variar la frecuencia cambia '+Ie+', y con este mando se devuelve a su valor.']},
+ gn:{a:'gen',p:['gN'],t:'Nivel de continua',d:'Añade a la señal una tensión continua, que no influye en las medidas: un campo constante no induce tensión.'},
+ go:{a:'gen',p:[GEN.g],z:gz(130.5,166.5,11.5,30,-.0006,.0720),t:'Salida',d:'Alimenta la primaria a través del amperímetro. En paralelo se conecta el polímetro de sobremesa, que mide la frecuencia.'},
+ bl:{a:'bmu',p:[BMU.B],mat:[BMU.pm],t:'Pantalla',d:'Lectura de la frecuencia '+f+', en kilohercios. Su error es una unidad de la última cifra.'},
  /* primaria */
- pr:{a:'pri',gen:true,p:ayTo(PRI.B),t:'Bobina primaria',d:'Crea el campo magnético que atraviesa la secundaria. Su corriente cambia sin parar, su campo también, y ese cambio es lo que induce la tensión que se mide.'},
- pe:{a:'pri',p:[PRI.B],z:([x,y,z])=>{const s=z>0?1:-1,h=y-PR.yc-PR.R;return Math.abs(x-s*.1950)<.0640&&h>.0085&&h<.0170&&s*z>.0046?zCaja(s*.1950-.0640,s*.1950+.0640,PR.yc+PR.R+.0085,PR.yc+PR.R+.0170,s*.0046,s*.0066):null},t:'Etiqueta',d:'De aquí se toma '+n1+', las espiras por metro de la primaria, que entra en la fórmula. Su diámetro no hace falta: el campo de dentro no depende de él.'},
- pc:{a:'pri',p:[PRI.B],z:[-1,1].map(s=>zCaja(s*(PR.xi-.0330)-.0260,s*(PR.xi-.0330)+.0260,PR.yc+PR.R-.0030,PR.yc+PR.R+.0330,-.0165,.0165)),t:'Cursores',d:'En esta práctica no se usan: la corriente recorre la bobina entera.'},
- pb:{a:'pri',p:[PRI.B],z:['i','d'].map(j=>zHilo([[0,0,-.0040],[0,0,.0320]],.0100,PRI.g,PRI['j'+j])),t:'Bornes de la primaria',d:'Por aquí entra y sale la corriente que crea el campo, la misma que mide el amperímetro.'},
- cb:{a:'pri',si:()=>AUGON&&!!lin(),p:()=>lin(),s:[zCil('x',PR.xi+PR.d1,PR.L/2+.1500,.0700,PR.yc,0,PRI.g),zCil('x',-PR.L/2-.1500,-PR.xi-PR.d1,.0700,PR.yc,0,PRI.g)],t:'Campo magnético <i>B</i>',d:'Es lo que une las dos bobinas: lo crea la primaria y atraviesa la secundaria. Cambia de sentido a la vez que la corriente, y ese cambio induce la tensión que se mide.'},
- /* secundaria y cables */
- cl:{a:'sec',p:PLG.map(p=>p.B),t:'Clavijas de la secundaria',d:'Llevan al voltímetro la tensión inducida. Al cambiar de bobina, pasan a la nueva.'},
- c1:ayCa(HZ,'P1',{t:'Cable al amperímetro',d:'Lleva la corriente del generador al amperímetro, para medirla antes de que llegue a la primaria.'}),
- c2:ayCa(HZ,'P2',{t:'Cable a la primaria',d:'Lleva a la primaria la corriente que ya ha pasado por el amperímetro.'}),
- c3:ayCa(HZ,'P3',{t:'Cable de vuelta',d:'Devuelve la corriente al generador y cierra el circuito de la primaria.'}),
- cf:ayCa(HZ,['F1','F2'],{t:'Cables de la frecuencia',d:'Llevan la tensión del generador al polímetro de sobremesa, para medir su frecuencia.'}),
- cs:ayCa(HS,['S1','S2'],{t:'Cables de la secundaria',d:'Llevan al voltímetro la tensión inducida. Son un circuito aparte: ningún cable une la secundaria con la primaria.'})})},
- ayPol('amm',AMM,{n:'Amperímetro',i:pa,d:['Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte es lo que se va cambiando, de 0 a 50 mA.','Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte tiene que marcar siempre lo mismo.'],
-  lcd:'Aquí se lee '+Ie+', en miliamperios. Su error es una unidad de la última cifra del alcance elegido.',sel:'Está en A~, corriente alterna, en el alcance de 200 mA. Con uno más pequeño se ven más cifras, si la lectura cabe.',
-  J:{mA:'Por aquí entra la corriente de la primaria. No pases de 200 mA: lo protege un fusible, que se funde.',COM:'Por aquí sale la corriente hacia la primaria.'},no:NOUS}),
- ayPol('vol',VOL,{n:'Voltímetro',d:'Mide la tensión eficaz '+Ve+' que se induce en la secundaria: es el resultado de cada medida.',
-  lcd:'Aquí se lee '+Ve+', en voltios. Su error es una unidad de la última cifra del alcance elegido.',sel:'Está en V~, tensión alterna, porque la que se induce cambia de signo sin parar, como el campo. Elige el alcance más pequeño en el que quepa.',
-  J:{V:'Va a uno de los bornes de la secundaria.',COM:'Va al otro borne de la secundaria.'},no:'En esta práctica no se usan: son para medir intensidades.'})))}
+ pr:{a:'pri',gen:true,p:ayTo(PRI.B),t:'Bobina primaria',d:'Crea el campo magnético, <i>B</i> = <i>μ</i><sub>0</sub>'+n1+'<i>I</i>, que atraviesa la secundaria. Como la corriente es alterna, el campo varía con el tiempo, y esa variación induce la tensión que se mide.'},
+ pe:{a:'pri',p:[PRI.B],z:([x,y,z])=>{const s=z>0?1:-1,h=y-PR.yc-PR.R;return Math.abs(x-s*.1950)<.0640&&h>.0085&&h<.0170&&s*z>.0046?zCaja(s*.1950-.0640,s*.1950+.0640,PR.yc+PR.R+.0085,PR.yc+PR.R+.0170,s*.0046,s*.0066):null},t:'Etiqueta',d:'Da el número de espiras por metro, '+n1+', que interviene en la expresión del campo. El diámetro de la primaria no interviene: el campo en su interior no depende de él.'},
+ pc:{a:'pri',p:[PRI.B],z:[-1,1].map(s=>zCaja(s*(PR.xi-.0330)-.0260,s*(PR.xi-.0330)+.0260,PR.yc+PR.R-.0030,PR.yc+PR.R+.0330,-.0165,.0165)),t:'Cursores',d:'Permiten usar solo una parte de la bobina. En esta práctica no se usan: la corriente la recorre entera.'},
+ cb:{a:'pri',si:()=>AUGON&&!!lin(),p:()=>lin(),s:[zCil('x',PR.xi+PR.d1,PR.L/2+.1500,.0700,PR.yc,0,PRI.g),zCil('x',-PR.L/2-.1500,-PR.xi-PR.d1,.0700,PR.yc,0,PRI.g)],t:'Campo magnético <i>B</i>',d:'Es lo que acopla las dos bobinas. Lo crea la primaria, y su flujo a través de la secundaria, que varía con la corriente, induce en ella la tensión '+Ve+'.'},
+ /* cables, por circuitos */
+ c1:ayCa(HZ,['P1','P2','P3'],{t:'Circuito de la primaria',d:'Generador, amperímetro y primaria, en serie: el amperímetro mide la misma intensidad que crea el campo.'}),
+ cf:ayCa(HZ,['F1','F2'],{t:'Medida de la frecuencia',d:'Estos cables conectan el polímetro de sobremesa en paralelo con la salida del generador.'}),
+ cs:ayCa(HS,['S1','S2'],{p:[HS.B,...PLG.map(p=>p.B)],t:'Circuito de la secundaria',d:'Lo forman la secundaria y el voltímetro. No tiene conexión eléctrica con la primaria: el acoplamiento es magnético.'})})},
+ ayPol('amm',AMM,{n:'Amperímetro',i:pa,d:['Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte es la variable: de 0 a 50 mA.','Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte debe mantenerse constante.'],
+  lcd:'Lectura de '+Ie+', en miliamperios. Su error es una unidad de la última cifra, así que conviene el alcance más pequeño en el que quepa la medida.',sel:'Debe estar en A∼, corriente alterna: el valor que da es el eficaz.',con:[['mA','COM'],'En serie con la primaria: la corriente entra por mA y sale por COM. No se deben superar 200 mA, porque se funde el fusible.']}),
+ ayPol('vol',VOL,{n:'Voltímetro',d:'Mide la tensión eficaz '+Ve+' inducida en la secundaria, la magnitud que se estudia en función de la intensidad y de la frecuencia.',
+  lcd:'Lectura de '+Ve+', en voltios. Su error es una unidad de la última cifra, así que conviene el alcance más pequeño en el que quepa la medida.',sel:'Debe estar en V∼, tensión alterna: el valor que da es el eficaz.',con:[['V','COM'],'A los dos bornes de la secundaria. Como la resistencia del voltímetro es muy alta, apenas circula corriente y se mide toda la tensión inducida.']})))}
 const API={AYU,TI,SOM,pasa(t,h=.02){for(let q=0;q<t-1e-9;q+=h)relevo(h);invalidate()},K,PRI,BMU,GEN,AMM,VOL,SEC,PLG,HZ,HS,HR,CA,COB,SOL,LAY,VIA,E,solve,mide,setGm,setGr,setGw,setU,setF,setDial,setB,enciende,enchufa,cambia,cambiaF,setPart,quieta,pose,clavijas,cable,layout,relevo,COR,COS,AUX,fG,NOW:()=>NOW,enP};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({gA:0});SEC.forEach((o,i)=>dclPon({['so'+i]:()=>CA.us[i]>0}));
