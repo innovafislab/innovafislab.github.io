@@ -70,7 +70,7 @@ const MT=()=>S.part?S.X||montado(cfgKey()):S.F,FE=()=>S.part?S.X||(S.X=JSON.pars
 // ck: cables sin usar (x y z del primero, separación entre columnas y entre filas, columnas, cuánto más corto es el lazo); pk: piezas sin usar (lo mismo); cs: los cables sin usar, a la izquierda de la placa y no delante; rt: rótulo de un polímetro; rc, rp, ri: los demás rótulos
 const LAY={S:{fu:[.004,-.215,0],pla:[0,.060,0],m1:[-.178,.124,.05],m2:[.178,.124,-.05],ho:[-.3000,-.278,.03],ck:[-.4000,.050,.0420,.130,4,-.010],cs:1,pk:[.2960,-.036,.0670,.0860,2],rt:.030,rx:.008,rc:[-.3360,.176],rp:[.3290,.126],ri:[.3000,-.200]},
  W:{fu:[0,-.164,0],pla:[0,.050,0],m1:[-.174,.112,.05],m2:[.174,.112,-.05],ho:[-.3080,-.264,.04],ck:[-.4040,.026,.0440,.130,4,-.010],cs:1,pk:[.2960,-.050,.0720,.0820,2],rt:.030,rx:.012,rc:[-.3380,.148],rp:[.3320,.104],ri:[.330,-.200]},
- T:{fu:[-.1200,-.232,0],pla:[0,.040,0],m1:[-.150,.120,.05],m2:[.150,.120,-.05],ho:[.1290,-.264,-.03],he:.80,ck:[-.1870,.224,.0415,.100,4,-.012],pk:[.0030,.217,.0605,.0780,4],rt:.018,rx:.014,re:.84,rc:null,rp:null,ri:[.1300,-.395]}};
+ T:{fu:[-.1200,-.232,0],pla:[0,.040,0],m1:[-.172,.120,.05],m2:[.172,.120,-.05],ho:[.1290,-.264,-.03],he:.80,ck:[-.1910,.224,.0415,.100,4,-.012],pk:[-.0030,.217,.0640,.0780,4],rt:.018,rx:0,re:.84,rc:null,rp:null,ri:[.1300,-.395]}};
 const ROT=()=>!!LAY[LK].rc&&!PM(); // los rótulos con lo que hay que hacer, solo donde se leen
 let LK='';const BOR={},BORL=[]; // matriz de cada borne (el eje z sale de él), su inversa y su punto
 const TX90=MX(0,0,0,Math.PI/2),pose=m=>{const p=V3(),q=new THREE.Quaternion();m.decompose(p,q,V3());return {p,q}};
