@@ -94,4 +94,5 @@ const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"
 mcActs([{h:()=>IC.on+'<span>Calefactor</span>',on:calef,act:()=>!!S.he},{h:()=>IC.ti+'<span>Tiempo a 0</span>',on:cero}]);
 S=initState();
 new ResizeObserver(()=>{if(box.clientWidth>50&&cualL()!==LK&&typeof BAKE!=='undefined'&&BAKE.done){relayout();if(!touched)camReset()}}).observe(box);
-const API={LM,MT,TU,CO,AIR,setOn,cero,vMan,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,setP,setV,calef,setVel,paso,lee,TUN,CON,TOR,HTC,HCA,HAN,HFA,HRE,VW,ruido,FX:()=>({FT,FP,FV,FN,WF,AG}),avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};
+//@@FILE ayu.js
+const API={AYU,LM,MT,TU,CO,AIR,setOn,cero,vMan,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,setP,setV,calef,setVel,paso,lee,TUN,CON,TOR,HTC,HCA,HAN,HFA,HRE,VW,ruido,FX:()=>({FT,FP,FV,FN,WF,AG}),avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};

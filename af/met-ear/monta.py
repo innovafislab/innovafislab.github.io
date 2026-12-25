@@ -27,6 +27,8 @@ body = '\n'.join([incluye(R(M/'css.html'), M), R(D/'css.html'),
 core = incluye(R(M/'core.js'), M); i = core.index('/* ================= sesión:'); comun = core[i:]
 js = incluye(R(D/'c.js'), D)
 js = cambia(js, '//@@COMUN sesion y mandos', comun+'\n'+incluye(R(M/'son.js'), M)+'\n'+incluye(R(D/'s.js'), D))
+# la ayuda (ayu.js) lleva los estilos y el dibujo del botón de la de las demás prácticas, para que sean siempre los mismos
+ay = R(D.parent/'common'/'tfe_ayu.js'); js = cambia(js, '/*@@AYUCSS*/', re.search(r'ST\.textContent=`(.*?)`', ay, re.S).group(1)); js = cambia(js, '/*@@AYUSVG*/', re.search(r"bt\.innerHTML='(<svg.*?</svg>)", ay).group(1))
 boot = R(M/'boot.js'); k = boot.index("if(typeof SON==='object')"); js = cambia(js, '//@@COMUN arranque del sonido', boot[k:].split('\n')[0])
 pre = '\n'.join(L(187, 193))+"\nconst cl=(v,a,b)=>Math.max(a,Math.min(b,v)),V3=(x,y,z)=>new THREE.Vector3(x,y,z),CAM=new THREE.PerspectiveCamera(30,1,.02,12);"
 txt = '\n'.join([head, body, pre, cambia(R(D/'tierra.js'), '/*@@DIAS*/', R(D/'imagen'/'dias.json')), R(D/'globo.js'), cambia(incluye(R(D/'vivo.js'), D), '/*@@REDES*/', R(D/'imagen'/'redes.json')), js, tail])

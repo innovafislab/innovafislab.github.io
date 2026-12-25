@@ -4,7 +4,7 @@ const TOR=new THREE.Group();SC.add(TOR);const PLU=pluviometro(TOR),VAS=vasoLL(TO
 /* ----- agua que cae, hilo del embudo y agua de la cazoleta ----- */
 const GOT=gotasLL(TOR),HIL=hiloLL(PLU.P.g.parent),ABA=aguaBal(PLU.b.parent);ABA.position.y=LU.py;
 /* ----- bomba, y lámina en la pared ----- */
-const BOM=bombaL('bom'),GLA=new THREE.Group();SC.add(GLA);const LAM=laminaIDF(GLA);
+const BOM=bombaL('bom'),GLA=new THREE.Group();SC.add(GLA);const LAM=laminaIDF(GLA);cuelga(GLA);
 /* ----- tubos de silicona y cables ----- */
 const HTU=tubosL(SC,{i:['w',150],o:['w',240]},{di:{i:-1}}),HPL=haz(SC,{p:['s',190]},{r:.0019}),HRE=haz(SC,{N:['n',170]},{r:.0032});
 // dos bridas sujetan a la varilla el tubo que sube

@@ -98,6 +98,7 @@ mcSl(()=>CM.on?CM.sl():{l:()=>'Válvula',n:'Válvula de la botella',a:0,b:1,s:.0
 mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',on:crono,off:()=>CM.on&&!S.run},{h:()=>CM.on?IB+'<span class="lg">Ver el montaje</span><span class="sm">Montaje</span>':'<span>Medir <i>d</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
 mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);zoomTo('bar',...vBar())}}]);
-const API={OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
+//@@FILE ayu.js
+const API={AYU,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({val:0,baro:1,cro:1});
+dclPon({val:0,baro:1,cro:1,bom:h=>h.object.parent===BOM.g});

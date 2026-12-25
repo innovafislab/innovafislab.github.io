@@ -1,0 +1,45 @@
+/* ================= la ayuda: qué es cada cosa, qué hace y qué pasa dentro ================= */
+// Sitios, en milímetros, en los ejes de cada aparato: los de a.js y met_fuente.js
+/* ----- el calorímetro ----- */
+{const HV=()=>S.f>0&&!(AN&&AN.k==='hielo');
+ ayApa('cal','Calorímetro',[FIE,TAP,TAR],'Un recipiente que deja pasar muy poco calor: dos vasos de vidrio, uno dentro de otro, con fieltro entre ellos y una tapa de espuma. Así, casi todo el calor de la resistencia se queda en el hielo y el agua.');
+ ayPar('fie','cal','Fieltro','Entre sus fibras hay aire que no se puede mover, y el aire quieto conduce muy mal el calor. Abriga al hielo igual que un jersey a una persona: no da frío ni calor, solo impide que pase.',{p:[FIE],z:ayZ(-90,90,97,125,-90,90)});
+ ayPar('tap','cal','Tapa de espuma','Está llena de burbujas de aire, que dejan pasar muy poco calor. También evita que el aire de la sala, que está a más de 20 °C, toque el hielo.',{p:[TAP]});
+ ayPar('vde','cal','Vaso de dentro','Aquí se echa el hielo. Es de vidrio fino y descansa en el fieltro, sin tocar el vaso de fuera: si se tocaran, el calor de la sala entraría por ese vidrio.',{sol:true,z:zCil('y',.0066,.1146,.0396,0,0,GK)});
+ ayPar('hie','cal',['Hielo y agua','Agua del hielo'],['Está picado para que lo rodee el agua y se funda por muchos sitios a la vez. Flota porque el agua, al congelarse, ocupa un 9 % más: por eso también revienta una botella llena en el congelador.','Es todo el hielo, ya fundido, y pesa lo mismo que en la balanza. Desde ahora, el calor de la resistencia se emplea en calentarla.'],{sol:true,z:zCil('y',.0090,.0480,.0371,0,0,GK),i:()=>S.i>0?0:1,si:HV});
+ const m=MX(BKX,0,BKZ,0,BKA);
+ ayPar('blo','cal','Bornes de la resistencia','Aquí se enchufan los dos cables azules. El bloque es de un plástico que no conduce: la corriente solo puede ir de un borne al otro bajando por una varilla, atravesando la resistencia y subiendo por la otra.',{p:[TAR],z:ayZ(-30,30,132.8,185,-20,20,undefined,m)});
+ ayPar('var','cal','Varillas de latón','Llevan la corriente hasta la resistencia y casi no se calientan. Son tan gruesas, comparadas con su hilo, que su resistencia es miles de veces menor.',{p:[TAR],z:[-9.5,9.5].map(x=>ayZ(x-3.6,x+3.6,21.8,132.8,-3.6,3.6,undefined,m)),n:1});
+ ayPar('res','cal','Resistencia','Un hilo fino de nicrom, una aleación de níquel y cromo que conduce mal. Los electrones, al pasar, chocan con sus átomos y les dan energía: eso es el calor. Va desnudo porque el agua conduce muchísimo peor que él.',{p:[TAR],mat:CS.hil,n:1});
+ ayPar('agi','cal','Agitador','Mezcla el agua y el hielo para que todo esté a la misma temperatura. Si no, el agua se queda en capas, y el termómetro solo mide la suya. Es de vidrio, que conduce mal el calor: así la mano no calienta la mezcla.',{p:[GA],n:1})}
+ayTer('ter',TER,{e:85,dep:'Está cerca del fondo: sin agitar, no marca la temperatura de toda la mezcla.'});
+/* ----- la balanza y el vaso del hielo ----- */
+ayApa('bal','Balanza',[GB],'Dentro lleva una pieza de metal que se dobla un poco con el peso. Unas tiras pegadas a ella cambian de resistencia al estirarse, y el aparato convierte ese cambio en gramos.');
+ayPar('bal_pla','bal','Plato','Pesa todo lo que se apoya en él. Un dedo que empuja el vaso también cuenta: hay que soltarlo antes de leer.',{p:[BLZ],z:ayZ(-51,51,18.2,21,-62,40)});
+ayPar('bal_pan','bal','Pantalla de la balanza','Da lo que hay en el plato menos lo que se descontó al ponerla a cero. Aprecia una décima de gramo.',{p:[BLZ,BAP],z:ayZ(-19,19,16.2,18,45,60.5)});
+{const t=(i,n,d,v)=>ayPar('blt'+i,'bal',n,d,{p:'blt'+i,v});t(0,'Encendido','Enciende y apaga la balanza. Al volver a encenderla ya no recuerda la tara: pesa el vaso con lo que lleve dentro.',aySN(()=>S.bo));t(1,'Unidades','Cambia de gramos a onzas y a quilates, la unidad con la que se pesan los diamantes: un quilate son 0,2 g.',()=>['gramos','onzas','quilates'][S.bu]);t(2,'Contar piezas','Para contar piezas iguales, como tornillos: se ponen 25, se pulsa, y desde entonces dice cuántas hay en el plato. Aquí no se usa.');t(3,'Tara','Pone la pantalla a cero con lo que haya encima. Se hizo con el vaso vacío: por eso la balanza da solo el hielo.')}
+ayPar('cub','bal',['Hielo picado','Vaso vacío'],['Se echa escurrido: el agua que llevara pegada ya estaría fundida, y no gastaría calor en fundirse. Al tocarlo, se vuelca en el calorímetro.','Llevaba el hielo. Pesa unos 94 g, pero la balanza no los cuenta, porque se puso a cero con él encima.'],{sol:true,z:zCil('y',0,.0910,.0355,0,0,GC),i:()=>S.f===0?0:1});
+/* ----- la fuente ----- */
+{const z=(...b)=>ayZ(...b,undefined,SRC.F),p=[SRC.g];ayApa('src','Fuente de alimentación',p,'Convierte la tensión alterna del enchufe en una continua, que se puede elegir de 0 a 12 V. De aquí sale la energía que funde el hielo.');
+ ayPar('mv','src','Mando de la tensión','Fija la tensión que da la fuente. Con el doble de tensión pasa el doble de corriente, y cada segundo sale cuatro veces más calor.',{p:'mv',v:()=>S.U.toFixed(1).replace('.',',')+' V'});
+ ayPar('ma','src','Límite de corriente','Es la mayor corriente que la fuente deja salir, para proteger lo que tiene conectado. Si el circuito pide más, se enciende el piloto rojo y la fuente baja su tensión.',{p:'ma',v:()=>S.A.toFixed(2).replace('.',',')+' A'});
+ ayPar('src_p','src','Borne positivo','De aquí salen dos cables rojos. Uno lleva la corriente a la resistencia; el otro solo sirve para medir la tensión. Los electrones van al revés: entran en la fuente por este borne.',{p,z:z(18.6,37.3,14,48,-1,40)});
+ ayPar('src_n','src','Borne negativo','Por aquí vuelve a la fuente toda la corriente que salió por el borne rojo. En la resistencia no se queda ni un electrón: lo que se queda es la energía que llevaban.',{p,z:z(37.5,58,14,48,-1,60)});
+ ayPar('src_ac','src','Salida de alterna','Da 6 o 12 V de tensión alterna, que cambia de signo cien veces por segundo, como la del enchufe. En esta práctica no se usa.',{p,z:z(-82.6,-17.7,19.3,54.7,-1,16)});
+ ayPar('src_on','src','Piloto de encendido','En verde, la fuente está encendida. Su interruptor está detrás; también responde al tocar aquí.',{p,z:z(-81,-58,98.5,114,-1,4),v:aySN(()=>S.on)});
+ ayPar('src_li','src','Piloto del límite','Se enciende en rojo cuando el circuito pide más corriente de la que deja pasar el mando «A». Mientras luce, la fuente da menos tensión de la que marca el mando «V».',{p,z:z(58,68,103.5,114.5,-1,4),v:()=>D.cc?'encendido':'apagado'});
+ ayPar('src_fu','src','Fusible','Dentro hay un hilo fino que se funde y corta el paso si la salida de alterna da más de 5 A. Es más barato cambiar un fusible que una fuente.',{p,z:z(-79,-61,74.5,92.5,-1,16)});
+ ayPar('red','src','Interruptor de la red','Enciende y apaga la fuente entera. A su lado está el fusible de la entrada.',{p:[SRC.sw.B],v:aySN(()=>S.on)});
+ ayPar('cre','src','Cable de red','Trae los 230 V del enchufe. En la salida nunca hay más de 12 V, y por eso se pueden tocar los bornes sin peligro.',{p:[HR.B]})}
+/* ----- los polímetros y el cronómetro ----- */
+ayPol(PV,{n:'Polímetro de la tensión',d:'Mide <i>V</i>, la tensión entre los dos bornes de la fuente. Está en paralelo: toca dos puntos del circuito sin cortarlo, y por él casi no pasa corriente.'});
+ayPol(PA,{n:'Polímetro de la corriente',d:'Mide <i>I</i>. Está en serie: el circuito pasa por dentro de él, y toda la corriente de la resistencia lo atraviesa. Aunque se apague, la corriente sigue pasando.',b:{'10A':'Por aquí entra la corriente. Dentro atraviesa una resistencia de unas centésimas de ohmio, y el aparato mide la pequeña tensión que cae en ella. Es tan pequeña que el circuito casi no la nota.',COM:'Por aquí sale la corriente hacia la resistencia: la misma que entró por el otro borne.',V:'Para medir tensiones y resistencias. Aquí queda libre: este polímetro está puesto para medir corriente.'}});
+ayCro(CRO,'Cuenta el tiempo de la práctica desde que se conecta la clavija. Con ×10 y ×30 corre más deprisa, como todo lo demás: marca siempre el tiempo que habría pasado en el laboratorio.');
+/* ----- el circuito ----- */
+AYA.cir={n:'Circuito'};
+{const c=(H,n)=>()=>H.c[n].getPoint(.5).toArray();
+ ayPar('clp','cir','Clavija roja','Cierra el circuito. Fuera de la fuente, la corriente no tiene por dónde salir y se detiene en todas partes a la vez, también en la resistencia.',{p:'clp',v:()=>S.f===2&&!S.z?'conectada':'suelta'});
+ ayPar('cR','cir','Cable de la corriente','Lleva la corriente de la fuente al polímetro que la mide, y de ahí sigue a la resistencia. Con el botón naranja se ve hacia dónde va.',{p:[HM.B],tr:c(HM,'R')});
+ ayPar('cB','cir','Cables azules','Por ellos pasa la misma corriente que por el rojo. En un circuito en serie, la corriente no se gasta: lo que se queda en la resistencia es energía.',{p:[HM.B],tr:()=>[c(HM,'B1')(),c(HM,'B2')()]});
+ ayPar('cV','cir','Cables del voltímetro','Solo llevan la tensión hasta el polímetro. Por ellos pasa una millonésima de amperio: si se quitaran, el circuito seguiría igual.',{p:[HZ.B],tr:()=>[c(HZ,'V1')(),c(HZ,'V2')()]})}
+ayuda({AP:AYA,L:AYL});

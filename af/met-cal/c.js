@@ -156,6 +156,7 @@ const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><p
 mcActs([{go:true,h:()=>IGO[S.f]+'<span>'+['Echar el hielo','Conectar','Nuevo hielo'][S.f]+'</span>',on:()=>[echar,conectar,empezar][S.f](),off:()=>!!AN},{h:()=>'<span>Agitar</span>',on:agita,off:()=>!!AN||S.f===0}]);
 mcActs([{h:()=>IPO+'<span>Fuente</span>',on:()=>setOn(!S.on),act:()=>!!S.on},...[['V',PV],['I',PA]].map(([t,o])=>({h:()=>{const p=o.p();return '<span><i>'+t+'</i>&ensp;<small>'+p.sy+' '+p.lab+'</small></span>'},on(){if(WIN)WIN.hide();zoomTo(o.k,...o.vista())}}))]).classList.add('apa');
 S=initState();
-const API={reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
+//@@FILE ayu.js
+const API={AYU,reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({cub:1,cro:1});

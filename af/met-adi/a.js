@@ -133,7 +133,7 @@ const TSL=.1060,GT=new THREE.Group();SC.add(GT);const TSE=new Body(GT);{const P=
 
 /* ================= barómetro aneroide, colgado en la pared ================= */
 // Caja redonda de latón con su cristal, de 21 cm: se lee desde la vista de partida, sin acercarse. Escala de 900 a 1000 hPa, con una división por hectopascal: se dibuja en la propia superficie, nítida a cualquier distancia. Origen: el centro de la esfera, en la pared
-const GBA=new THREE.Group();SC.add(GBA);const BAE={R:.1000,p0:900,p1:1000,arc:300,z:.0330},BAH=new THREE.Group();GBA.add(BAH);BAH.position.z=BAE.z;
+const GBA=new THREE.Group();SC.add(GBA);cuelga(GBA);const BAE={R:.1000,p0:900,p1:1000,arc:300,z:.0330},BAH=new THREE.Group();GBA.add(BAH);BAH.position.z=BAE.z;
 const NUM4='float num4(vec2 q,float k){float nd=k<999.5?3.:4.,x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:(p<2.5?100.:1000.)),dg=mod(floor(k/dv+.001),10.);return step(0.,i)*step(i,nd-.5)*glyph(vec2(x-i*ADV,q.y),dg);}\n';
 const BRO=new Body(BAH);{const R=BAE.R,H=BRO;H.add(lathe([[0,-.0325],[R*.90,-.0325],[R*1.00,-.0290],[R*1.045,-.0200],[R*1.045,.0010],[R*1.02,.0030],[R*.99,.0030],[R*.99,-.0010],[0,-.0010]],.0016,120,{cell:.02}),GS.lat,AZ).add(ring(R*.975,R*1.060,.0026,.0085,.0021,132),GS.lat,AZ);
  // anilla de la que cuelga, y su escarpia
