@@ -75,7 +75,7 @@ function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(o
 const vPla=()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72];KEYS.pla={dbl:vPla};KEYS.cr={tap(){setP(S.p===1?0:1)},dbl:vPla};KEYS.cl={tap(){setP(S.p===2?0:2)},dbl:vPla};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};
 tag(PLA.B,'pla');tag(ZON.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');tag(CR.B,'cr');tag(CL_.B,'cl');tag(BIF.B,'bif');polK(PM_,setDial);HLG.cr=[CR.B];HLG.cl=[CL_.B];
 /* ================= lectura: la pantalla del osciloscopio, ampliada, y encima, la del polímetro mientras mide ================= */
-PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: el canal 1, la tensión del generador; el canal 2, la de la resistencia'});
+PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},an:.60,lab:'Pantalla del osciloscopio: el canal 1, la tensión del generador; el canal 2, la de la resistencia'});
 const LCD=document.createElement('figure');LCD.className='lpo';LCD.append(PM_.L.dom());PAN_O.pin.el.append(repite(LCD,PM_.L));MC.push(()=>{LCD.hidden=!S.p;PAN_O.pin.el.classList.toggle('conpo',!!S.p)});LCD.onclick=()=>zoomTo('pol',...PM_.vista());
 /* ================= panel ================= */
 mcTabs([[0,'Circuito'],[1,'Medir <i>R</i>'],[2,'Medir <i>L</i>']],()=>S.p,setP,'Dónde están los componentes').classList.add('vcr');
