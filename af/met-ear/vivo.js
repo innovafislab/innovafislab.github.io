@@ -31,13 +31,15 @@ const VIVO=(()=>{const EUM='https://view.eumetsat.int/geoserver/',AWS='https://n
  /* ----- las imágenes ----- */
  const wms=(c,[o,n,w,h],W,H,t)=>otra(()=>baja(EUM+'wms?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:4326&format=image/jpeg&layers='+c+'&bbox='+[n-h,o,n,o+w].join()+'&width='+W+'&height='+H+'&time='+iso(t),'blob').then(b=>{if(!/image/.test(b.type))throw Error('imagen '+c);return createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'})}));
  /* De la imagen a la opacidad de las nubes: dos redes pequeñas (32 y 16 neuronas) que han aprendido de los cinco días guardados, en los que se separó con calma lo que es nube de lo que es suelo, mar, reflejo del sol o ciudades (imagen/red/). La A mira el GeoColour de Meteosat; la B, la imagen térmica y la de color natural del anillo de geoestacionarios, que cubren el resto del planeta. Ven, de cada punto, su color, el del suelo despejado, la altura del sol y cómo es lo que lo rodea, a uno y a cuatro grados */
- const PESO=/*@@REDES*/,pesos=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer)};
+ const PESO=/*@@REDES*/,pesos=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const v=new Float32Array(u.buffer),o=new Float32Array(v.length),pon=(i,j)=>o.set(v.subarray(4*j,4*j+4),4*i);
+  // en el orden en que los lee el bucle de REDE: con cada cuatro neuronas de la primera capa, lo que cada una da a la segunda
+  for(let i=0;i<8;i++){for(let q=0;q<25;q++)pon(i*41+q,i*25+q);for(let j=0;j<4;j++)for(let c=0;c<4;c++)pon(i*41+25+4*j+c,201+j*33+4*i+c)}for(let j=0;j<4;j++){pon(328+j,200+j*33);pon(332+j,333+j)}pon(336,332);return o};
  const LUM='float Y(vec3 c){return dot(c,vec3(.30,.59,.11));}\n',PRG={},pr=(n,f)=>PRG[n]||(PRG[n]=TIE.prog(CAB+f));
  const FA=()=>pr('a','uniform sampler2D tI;out vec4 o;'+LUM+'void main(){vec3 c=texelFetch(tI,ivec2(gl_FragCoord.xy),0).rgb;o=vec4(c,sqrt(Y(c)));}'),
   FB=()=>pr('b','uniform sampler2D tI,tN;uniform float uN;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy);o=vec4(uN>.5?texelFetch(tN,p,0).rgb:vec3(0.),texelFetch(tI,p,0).g);}'),
   FC=()=>pr('c','uniform sampler2D tB;out vec4 o;'+LUM+'void main(){vec4 c=texelFetch(tB,ivec2(gl_FragCoord.xy),0);o=vec4(sqrt(c.a),sqrt(Y(c.rgb)),0.,1.);}');
- // la red, escrita entera, sin bucles ni índices variables: así la prepara deprisa cualquier tarjeta
- const REDE=(()=>{let p=0,s='float red(vec4 x0,vec4 x1,vec4 x2,vec4 x3,vec4 x4,vec4 x5){';const w=()=>'uW['+p+++']',capa=(n,m,e,o)=>{for(let i=0;i<n;i++){s+='vec4 '+o+i+'=ac('+w();for(let j=0;j<m;j++)for(const c of'xyzw')s+='+'+w()+'*'+e+j+'.'+c;s+=');'}};capa(8,6,'x','h');capa(4,8,'h','k');s+='return clamp('+w()+'.x';for(let i=0;i<4;i++)s+='+dot('+w()+',k'+i+')';return s+',0.,1.);}'})();
+ // La red, en un bucle corto que va leyendo los pesos. Escrita entera daba lo mismo, pero el controlador de una gráfica Intel tardaba 27 s en prepararla, y así, 1,4 (portátil del profesor, 25 dic 2026). uNh vale 8, y va como variable para que el compilador no desenrolle el bucle
+ const REDE=(()=>{let q=1,s='uniform int uNh;float red(vec4 x0,vec4 x1,vec4 x2,vec4 x3,vec4 x4,vec4 x5){vec4 k0=uW[328],k1=uW[329],k2=uW[330],k3=uW[331];for(int i=0;i<uNh;i++){int p=i*41;vec4 h=uW[p]';for(let j=0;j<6;j++)for(const c of'xyzw')s+='+uW[p+'+q+++']*x'+j+'.'+c;s+=';h=ac(h);';for(let j=0;j<4;j++)s+='k'+j+'+='+[...'xyzw'].map(c=>'uW[p+'+q+++']*h.'+c).join('+')+';';return s+'}return clamp(uW[336].x+dot(uW[332],ac(k0))+dot(uW[333],ac(k1))+dot(uW[334],ac(k2))+dot(uW[335],ac(k3)),0.,1.);}'})();
  const COMUN=`layout(std140) uniform Pesos{vec4 uW[337];};uniform vec4 uRec,uRi,uRs;uniform vec3 uS;uniform vec2 uTam;out vec4 o;const float PI=3.14159265,RA=PI/180.;
 float ss(float x,float a,float b){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
 vec4 ac(vec4 a){return max(a,.02*a);}
@@ -66,7 +68,7 @@ vec2 en(vec2 l,vec4 r){return vec2(l.x-r.x,r.y-l.y)/r.zw;}
  // la tarjeta hace una imagen cada vez, a franjas, entre fotograma y fotograma
  let tu=Promise.resolve();const turno=f=>{const p=tu.then(f);tu=p.catch(()=>{});return p};
  const MUN=[-180,90,360,180],DIS=[-76,62,152,124],TER=[-180,75,360,150];let WA=null,WB=null;
- async function pasa(P,k,TT,W,R,h,q,nf){const S=sol(h);for(let i=0;i<nf;i++){TIE.pasa(P,k,TT,(u,g)=>{g.bindBufferBase(g.UNIFORM_BUFFER,0,W);g.uniform4f(u('uRec'),...R.r);g.uniform4f(u('uRi'),...R.i);g.uniform4f(u('uRs'),...R.s);g.uniform3f(u('uS'),...S);g.uniform2f(u('uTam'),...R.t);g.uniform1f(u(P===PRG.A?'uD':'uN'),q)},i/nf,(i+1)/nf,R.sobre);if(!window.__ya)await respiro()}}
+ async function pasa(P,k,TT,W,R,h,q,nf){const S=sol(h);for(let i=0;i<nf;i++){TIE.pasa(P,k,TT,(u,g)=>{g.bindBufferBase(g.UNIFORM_BUFFER,0,W);g.uniform4f(u('uRec'),...R.r);g.uniform4f(u('uRi'),...R.i);g.uniform4f(u('uRs'),...R.s);g.uniform3f(u('uS'),...S);g.uniform2f(u('uTam'),...R.t);g.uniform1f(u(P===PRG.A?'uD':'uN'),q);g.uniform1i(u('uNh'),8)},i/nf,(i+1)/nf,R.sobre);if(!window.__ya)await respiro()}}
  const preA=(b,W,H)=>{TIE.imagen('v/g',b,false,false);TIE.hoja('v/a',W,H,4,false);TIE.pasa(FA(),'v/a',[['tI','v/g']],()=>{});TIE.mip('v/a')};
  // el planeta a la hora h: la red B en todo y, encima, la A dentro del disco de Meteosat
  const mundo=(n,h,Ge,Ir,Na)=>turno(async()=>{WA=WA||TIE.pesos(pesos(PESO.A));WB=WB||TIE.pesos(pesos(PESO.B));await compila(RA(),RB(),FA(),FB(),FC());TIE.hoja('v/o',2880,1440,1,true);const t=[2880,1440];TIE.pasa(FA(),'v/o',[['tI','nada']],()=>{});
