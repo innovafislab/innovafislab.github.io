@@ -58,18 +58,20 @@ function osciDig(o){const O=apa(o.k),B=O.B=new Pieza(O.g),{W,H,t,h0,z0,L:LC}=DO,
  ciX(B,cr,undefined,ciC([[50.5,0,1,2.3],[W,0,8,2.3],[W,H,7,2.3],[0,H,7,2.3],[0,18,.4,.15],[42,18,1.6,.7]]),{r:.0023,z1:-z0,n:5,s:.0046,H:[{C:EM,r:.0007,z1:-.0007},{C:PL,r:.0004,z1:-.0012},...DO.ch.map(([x,y])=>({C:ciO(x,y,11.2,48),r:.0004,z1:-.0006})),{C:US,r:.0002,z1:-.0090,mt:M.nik}]});
  // esquina del interruptor: una faceta que se mete hacia abajo
  const FA=new THREE.Matrix4().set(1,0,0,0,0,1,0,0,0,.2,1,-.0036,0,0,0,1);ciX(B,cr,FA,ciC([[0,0,7,2.3],[52,0,.1,0],[52,18,.1,0],[0,18,.4,2.3]]),{r:.0023,z1:-z0,n:5,s:.0042});
- ciK(B,cr,mul(MX(X(24.8),X(13.3),-.00094),MX(0,0,0,-.1974)),ciPas(0,0,17.2,8.8,8),.0013,.0008,.0004);{const m=mul(MX(X(24.8),X(13.3),-.00094),MX(0,0,0,-.1974)),z=.00134;B.add(ciArc(.00150,.00185,2.2,2.2+4.98,z,20),cdPl,m).add(rbox(.00036,.0019,.00006,.00002,.01,1),cdPl,mul(m,MX(0,.0015,z)))}
+ // el interruptor: está dentro, encendido, y al tocarlo sale
+ {const m=mul(MX(X(24.8),X(13.3),-.00094),MX(0,0,0,-.1974)),z=.00134;ciTec(B,cr,'on',m,ciPas(0,0,17.2,8.8,8),17.2,8.8,.0013,{c:.0014,r:.0008,fija:1,x0:1,mas(){B.add(ciArc(.00150,.00185,2.2,2.2+4.98,z,20),cdPl,m).add(rbox(.00036,.0019,.00006,.00002,.01,1),cdPl,mul(m,MX(0,.0015,z)))}})}
  for(const [a,b] of[[42.5,75],[227.5,259]])B.add(plancha(ciS([[a,0,1.6],[b,0,1.6],[b+3.6,10,.2],[a-3.6,10,.2]]),.0150,.0009,.016),cr,mul(MX(.1505,0,0),MX(0,0,0,t),MX(-.1505,-h0,-.0128))); // las patas plegables, abiertas: planas sobre la mesa
  // embocadura de la pantalla, cristal y teclas de menú
  B.add(ciT(EM,ciE(LC[0]-.2,LC[1]-.2,LC[2]+.2,LC[3]+.2,1.2),-.0006,-.0047),cr);const lc=[(LC[0]+LC[2])/2000,(LC[1]+LC[3])/2000,(LC[2]-LC[0])/1000,(LC[3]-LC[1])/1000];O.lc=lc;
- for(const y of DO.sk){ciK(B,cdTe,MX(X(190.4),X(y),0),ciR(-5.6,-3.4,5.6,3.4,.9,.02,3),.0019,.0007,.0005);B.add(rbox(.0062,.00026,.0001,.00002,.02,1),cdSer,MX(X(174.1),X(y),-.00262,0,-Math.atan2(.0041,.0050)))}
+ DO.sk.forEach((y,i)=>{ciTec(B,cdTe,'s'+i,MX(X(190.4),X(y),0),ciR(-5.6,-3.4,5.6,3.4,.9,.02,3),11.2,6.8,.0019,{c:.0010,ra:.0005});B.add(rbox(.0062,.00026,.0001,.00002,.02,1),cdSer,MX(X(174.1),X(y),-.00262,0,-Math.atan2(.0041,.0050)))});
  // panel de mandos, un poco hundido
  B.add(panG(.0950,.1390,.0031),cdPl,MX(.2506,.0708,DO.zp));
  // conectores en su taza, y ranura de la memoria
  for(const [x,y] of DO.ch){B.add(lathe([[.0112,-.0004],[.0084,-.0062],[0,-.0062]],.0006,48,{cell:.004}),cr,mul(MX(X(x),X(y),0),AZ)).add(lathe([[.0111,-.0002],[.0112,.0005],[.0118,.0006],[.0121,-.0001]],.0002,52),cr,mul(MX(X(x),X(y),0),AZ));ciBNC(B,MX(X(x),X(y),-.0062))}
  B.add(rbox(.0134,.0060,.0010,.0002,.01,1),M.blk2,MX(X(71.3),X(14.6),-.0086)).add(rbox(.0116,.0018,.0076,.0002,.01,1),M.pla,MX(X(71.3),X(15.7),-.0050));
  // teclas del panel
- for(const [k,x,y,w,h,f] of DO.B){const C=f===1?ciPas(0,0,w,h,6):f===2?ciC([[-w/2,-h/2,.6],[w/2,-h/2,h/2-.05],[w/2,h/2,h/2-.05],[-w/2,h/2,.6]],.02,5):ciR(-w/2,-h/2,w/2,h/2,.7,.02,3);ciK(B,k==='run'?cdRu:k==='c0'?cdAm:k==='c1'?cdCi:k==='cop'?cdAz:cdTe,MX(X(x),X(y),DO.zp),C,.0026,.0007,.0004)}
+ const TC=ciTex(95,138,COARSE?11:14,cdImp),CAL=ciCal(TC,'cdA');
+ for(const [k,x,y,w,h,f] of DO.B)ciTec(B,k==='run'?cdRu:k==='c0'?cdAm:k==='c1'?cdCi:k==='cop'?cdAz:cdTe,k,MX(X(x),X(y),DO.zp),f===1?ciPas(0,0,w,h,6):f===2?ciC([[-w/2,-h/2,.6],[w/2,-h/2,h/2-.05],[w/2,h/2,h/2-.05],[-w/2,h/2,.6]],.02,5):ciR(-w/2,-h/2,w/2,h/2,.7,.02,3),w,h,.0026,{c:.0013,mas(){B.add(ciQ([[x-w/2-203,y-h/2-2,x+w/2-203,y+h/2-2,DO.zp+.00266]],95,138,.203,.002),CAL)}}); // cada una, con su rótulo encima
  // patillas para ajustar las sondas
  for(const [y,a] of[[16.2,0],[8.6,.25]])B.add(rbox(.0030,.0062,.0010,.0003,.01,1),M.nik,MX(X(293.8),X(y),.0022,.35,0,a)).add(ring(.0010,.0021,-.0004,.0004,.0002,14),M.nik,mul(MX(X(294.6),X(y-2.6),.0036,0,.5),AZ)).add(rbox(.0036,.0070,.0004,.0001,.01,1),M.blk2,MX(X(293.6),X(y),.0001));
  B.pop();
@@ -91,14 +93,15 @@ function osciDig(o){const O=apa(o.k),B=O.B=new Pieza(O.g),{W,H,t,h0,z0,L:LC}=DO,
   const q=mul(MX(-wb/2-.0010,.0350,-.0440),MX(0,0,0,0,-Math.PI/2));B.add(rbox(.0290,.0235,.0022,.0008,.02,1),M.blk2,q);ciEnch(B,q);O.red=()=>O.sal(enM(F,{p:hacia(q,0,0,.0560),d:rumbo(q,0,0,1),m:q,c:'s'}))}
  B.pop();
  if(o.mas)o.mas(B,O);
- // calcomanías: el panel, con los rótulos de las teclas a la altura de cada una, y el resto del frente
- {const T=ciTex(95,138,COARSE?11:14,cdImp),q=DO.B.map(([k,x,y,w,h])=>[x-w/2-203,y-h/2-2,x+w/2-203,y+h/2-2,DO.zp+.00266]);B.add(ciQ([[0,0,95,138,DO.zp+.00006],...q],95,138,.203,.002),ciCal(T,'cdA'),F0);const T2=ciTex(200,143,COARSE?6:9,cdIm2),z=.00006;B.add(ciQ([[11,134.4,106,141.8,z],[91,4,126,27.6,z],[183,3,200,27.6,z],[11.5,20.6,33,29,z],[50,11.6,61,17.6,z],...DO.sk.map(y=>[177,y-1,185,y+1,z])],200,143,0,0),ciCal(T2,'cdB'),F0)}
+ // calcomanías: el panel y el resto del frente
+ {B.add(ciQ([[0,0,95,138,DO.zp+.00006]],95,138,.203,.002),CAL,F0);const T2=ciTex(200,143,COARSE?6:9,cdIm2),z=.00006;B.add(ciQ([[11,134.4,106,141.8,z],[91,4,126,27.6,z],[183,3,200,27.6,z],[11.5,20.6,33,29,z],[50,11.6,61,17.6,z],...DO.sk.map(y=>[177,y-1,185,y+1,z])],200,143,0,0),ciCal(T2,'cdB'),F0)}
  // la pantalla
  O.D=new Disp(COARSE?1200:1600,COARSE?720:960,o.trazo);O.mp=mat('#ffffff',.13,0,{map:O.D.t,envMapIntensity:.62,nocast:true,dust:.012,id:'cdL',frag:'totalEmissiveRadiance+=diffuseColor.rgb*1.16;diffuseColor.rgb*=.10;'});B.add(panG(lc[2],lc[3],.03),O.mp,mul(F0,MX(lc[0],lc[1],-.0046)));B.done();
  // las ruedas
- const R=O.R=new Ruedas(O.g);O.marcha=v=>PALE.pon(cdRu,v?'#58d018':'#c8261a',v?[.16,.52,.02]:[.62,.04,.02]);O.ki={};for(const [k,x,y] of DO.K)O.ki[k]=R.pone(mul(F0,MX(X(x),X(y),DO.zp)),[[CIRU.g,cdKn,12],...CIRU.a.map(a=>[a,cdAr,0])]);R.done();O.ka={};O.gira=(k,a)=>{O.ka[k]=a;return R.gira(O.ki[k],a)};DO.K.forEach(([k],i)=>O.gira(k,(i*1.7+.3)%6.28));
- // qué hay en un punto del frente (en la escena): rueda, tecla de menú o tecla
- const inv=new THREE.Matrix4();O.en=(p,g=1.5)=>{inv.copy(mul(O.W,F0)).invert();const q=p.clone().applyMatrix4(inv),x=q.x*1000,y=q.y*1000;if(q.z<-.010)return null;for(const [k,a,b] of DO.K)if(Math.hypot(x-a,y-b)<7.6+g)return ['k',k,a,b];for(const [k,a,b,w,h] of DO.B)if(Math.abs(x-a)<w/2+g&&Math.abs(y-b)<h/2+g)return ['b',k,a,b];for(let i=0;i<5;i++)if(Math.abs(x-190.4)<5.6+g&&Math.abs(y-DO.sk[i])<3.4+g)return ['s',i];if(x>LC[0]&&x<LC[2]&&y>LC[1]&&y<LC[3])return ['p',(x-LC[0])/(LC[2]-LC[0]),(y-LC[1])/(LC[3]-LC[1])];return null};
+ const R=O.R=new Ruedas(O.g);O.luces=(on,run)=>{const k=on+'|'+run;if(k===O._lu)return;O._lu=k;PALE.pon(cdRu,!on?'#8d8a80':run?'#58d018':'#c8261a',!on?null:run?[.16,.52,.02]:[.62,.04,.02]);PALE.pon(cdAm,null,on?[.060,.046,.004]:null);PALE.pon(cdCi,null,on?[.004,.034,.050]:null)}; // la tecla de marcha: verde, midiendo; roja, parado. Apagado, sin luz
+ O.ki={};for(const [k,x,y] of DO.K)O.ki[k]=R.pone(mul(F0,MX(X(x),X(y),DO.zp)),[[CIRU.g,cdKn,12],...CIRU.a.map(a=>[a,cdAr,0])]);R.done();O.ka={};O.gira=(k,a)=>{O.ka[k]=a;return R.gira(O.ki[k],a)};DO.K.forEach(([k],i)=>O.gira(k,(i*1.7+.3)%6.28));
+ // qué hay en un punto del frente (en la escena): una rueda o la pantalla
+ const inv=new THREE.Matrix4();O.en=(p,g=1.5)=>{inv.copy(mul(O.W,F0)).invert();const q=p.clone().applyMatrix4(inv),x=q.x*1000,y=q.y*1000;if(q.z<-.010)return null;for(const [k,a,b] of DO.K)if(Math.hypot(x-a,y-b)<7.6+g)return ['k',k,a,b];if(x>LC[0]&&x<LC[2]&&y>LC[1]&&y<LC[3])return ['p',(x-LC[0])/(LC[2]-LC[0]),(y-LC[1])/(LC[3]-LC[1])];return null};
  O.pt=(x,y,z=0)=>hacia(mul(O.W,F0),X(x),X(y),z);O.nor=()=>rumbo(mul(O.W,F),0,0,1);O.ch=i=>mul(O.W,F0,MX(X(DO.ch[i][0]),X(DO.ch[i][1]),-.0062));
  // de frente: la pantalla sola (p) o el aparato entero
  O.vista=p=>{const n=O.nor(),c=p?O.pt(92.5,79):O.pt(150.5,74),T=2*Math.tan(CAM.fov*DEG/2),d=Math.max((p?.112:.168)/T,(p?.178:.322)/(T*CAM.aspect));return [c,d*1.05,Math.atan2(n.x,n.z),Math.asin(n.y)+.02]};O.cen=()=>O.pt(150.5,70,-.03);return O}

@@ -91,9 +91,11 @@ const osCic=(q,k,n)=>()=>{q[k]=(q[k]+1)%n},osMe=o=>({cur:()=>{const u=o.cu;retur
  util:()=>[['Idioma',()=>'Español'],['Sonido',()=>'Sí'],null,null,null]})[o.mn](),osMc=(o,i)=>{const c=o.c[i];return [['Acoplo',()=>['CC','CA','Tierra'][c.ac],osCic(c,'ac',3)],['Invertir',()=>c.inv?'Sí':'No',osCic(c,'inv',2)],['Sonda',()=>'×1'],null,null]};
 /* ----- lo que se toca: ruedas y teclas. H: {o(): el estado, E(): las señales, al(qué, dato): avisa para el sonido, cam(): ha cambiado algo} ----- */
 function osMandos(O,H){const D=15*DEG,o=()=>H.o(),r2=(v,p)=>Math.round(v/p)*p,gi=(k,n)=>O.gira(k,(O.ka[k]||0)+n*D),J={msg:null};let tm=0;
+ // el interruptor. Con el aparato apagado (O.off), las ruedas giran y las teclas se hunden, pero no hacen nada
+ J.on=v=>{O.off=!v;J.msg=null;if(v)H.al('rele');H.cam()};
  J.men=(t,ms=1400)=>{J.msg=t;clearTimeout(tm);tm=setTimeout(()=>{J.msg=null;H.cam()},ms);H.cam()};
  // n: muescas; positivas, a la derecha. Las escalas bajan al girar a la derecha: menos voltios o menos tiempo por cuadro
- J.rueda=(k,n)=>{const q=o();if(!n)return;const g=Math.abs(n)>3?Math.sign(n)*Math.pow(Math.abs(n),1.35):n;let si=true;if(k==='v0'||k==='v1'){const c=q.c[+k[1]],v=cl(c.v-Math.sign(n)*Math.round(Math.abs(n)),0,9);si=v!==c.v;if(si){H.al((c.v>4)!==(v>4)?'rele':'muesca',k);J.nivel(+k[1],()=>{c.v=v})}}
+ J.rueda=(k,n)=>{const q=o();if(!n)return;if(O.off){gi(k,n);return}const g=Math.abs(n)>3?Math.sign(n)*Math.pow(Math.abs(n),1.35):n;let si=true;if(k==='v0'||k==='v1'){const c=q.c[+k[1]],v=cl(c.v-Math.sign(n)*Math.round(Math.abs(n)),0,9);si=v!==c.v;if(si){H.al((c.v>4)!==(v>4)?'rele':'muesca',k);J.nivel(+k[1],()=>{c.v=v})}}
   else if(k==='hs'){const v=cl(q.t-Math.round(n),H.t0??0,H.t1??OST.length-1);si=v!==q.t;if(si){q.t=v;H.al('muesca',k)}}
   else if(k==='hp'){q.x=r2(cl(q.x+g*.04,-7.6,7.6),.02);H.al('muesca',k)}else if(k==='y0'||k==='y1'){const i=+k[1];J.nivel(i,()=>{q.c[i].p=r2(cl(q.c[i].p+g*.04,-4,4),.04)});H.al('muesca',k)}
   else if(k==='tl'){const c=q.c[q.tr.s],v=OSV[c.v];q.tr.l=r2(cl(q.tr.l+g*.04*v,(-5-c.p)*v,(5-c.p)*v),v/50);H.al('muesca',k)}
@@ -101,9 +103,9 @@ function osMandos(O,H){const D=15*DEG,o=()=>H.o(),r2=(v,p)=>Math.round(v/p)*p,gi
   if(si)gi(k,n);H.cam()};
  // al cambiar la escala o el cero del canal del disparo, el nivel se queda en los mismos voltios, dentro de la pantalla
  J.nivel=(i,f)=>{f();const q=o();if(q.tr.s===i){const c=q.c[i],v=OSV[c.v];q.tr.l=cl(q.tr.l,(-5-c.p)*v,(5-c.p)*v)}};
- J.pulsa=k=>{const q=o();H.al('tecla',k);if(k==='run')q.run=q.run?0:1;else if(k==='auto'){osAuto(q,H.E());H.al('rele',k);J.men('Ajuste automático',900)}else if(k==='c0'||k==='c1'){const c=q.c[+k[1]];if(q.mn===k){if(q.c[1-k[1]].on||q.ma){c.on=c.on?0:1;if(!c.on)q.mn=null}else q.mn=null}else{c.on=1;q.mn=k}}
+ J.pulsa=k=>{if(O.off)return;const q=o();if(k==='run')q.run=q.run?0:1;else if(k==='auto'){osAuto(q,H.E());H.al('rele',k);J.men('Ajuste automático',900)}else if(k==='c0'||k==='c1'){const c=q.c[+k[1]];if(q.mn===k){if(q.c[1-k[1]].on||q.ma){c.on=c.on?0:1;if(!c.on)q.mn=null}else q.mn=null}else{c.on=1;q.mn=k}}
   else if(k==='cur'){if(q.mn==='cur'){q.mn=null}else{if(!q.cu.on)q.cu.on=1;q.mn='cur'}}else if(k==='for')J.men(q.run?'Disparo forzado':'Parado',700);else if(k==='cop')J.men('No hay memoria USB');else if(k==='hor'){q.x=0}else{if(k==='mat'&&!q.ma)q.ma=2;q.mn=q.mn===k?null:k}H.cam()};
- J.menu=i=>{const q=o();if(!q.mn)return;const M=osMe(q)[i];H.al('tecla','s'+i);if(M&&M[2]){const a=q.mn;M[2]();if(a==='c0'||a==='c1')H.al('rele',a)}H.cam()};
+ J.menu=i=>{const q=o();if(O.off||!q.mn)return;const M=osMe(q)[i];if(M&&M[2]){const a=q.mn;M[2]();if(a==='c0'||a==='c1')H.al('rele',a)}H.cam()};
  // pulsar una rueda: pone a cero lo que mueve
- J.cero=k=>{const q=o();H.al('tecla',k);if(k==='hp')q.x=0;else if(k==='y0'||k==='y1')J.nivel(+k[1],()=>{q.c[+k[1]].p=0});else if(k==='tl'){let a=1e9,b=-1e9;const E=H.E();for(let j=0;j<400;j++){const v=E.v(q.tr.s,E.per?j/400*E.per:0);a=Math.min(a,v);b=Math.max(b,v)}q.tr.l=(a+b)/2}else if(k==='m')q.mn=null;H.cam()};
+ J.cero=k=>{if(O.off)return;const q=o();H.al('tecla',k);if(k==='hp')q.x=0;else if(k==='y0'||k==='y1')J.nivel(+k[1],()=>{q.c[+k[1]].p=0});else if(k==='tl'){let a=1e9,b=-1e9;const E=H.E();for(let j=0;j<400;j++){const v=E.v(q.tr.s,E.per?j/400*E.per:0);a=Math.min(a,v);b=Math.max(b,v)}q.tr.l=(a+b)/2}else if(k==='m')q.mn=null;H.cam()};
  return J}

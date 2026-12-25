@@ -14,22 +14,21 @@ function regimen(g,tau){const T=1/g.f,A=g.a/2,o=g.o,P=2*Math.PI;if(!g.on)return 
  const s=4*A/T,K=2*s*tau/(1+Math.exp(-T/2/tau));return {T,vg:u=>gdOnda(g,u),vc:u=>{let q=u+.25;q-=Math.floor(q);const t=(q<.5?q:q-.5)*T;return o+(q<.5?1:-1)*(-A+s*(t-tau)+K*Math.exp(-t/tau))}}}
 const tauR=()=>(LAB.r+RGE)*LAB.c;
 let SIG=null; // lo que llega ahora al osciloscopio; si está parado, se queda con lo último
-const senal=()=>{SIG=Object.assign(regimen(S.g,tauR()),{p:S.p,ab:CAM_B.on,on:S.g.on});OSE.per=SIG.on?SIG.T:0};
+const senal=()=>{{const g=gdSale(GE,S.g);SIG=Object.assign(regimen(g,tauR()),{p:S.p,ab:CAM_B.on,on:g.on})}OSE.per=SIG.on?SIG.T:0};
 const iu=(q,u)=>q.ab?0:(q.vg(u)-q.vc(u))/(LAB.r+RGE);
 const OSE={per:.02,n:.016,v(i,t){const q=SIG;let u=t/q.T;u-=Math.floor(u);const c=iu(q,u),v=i?(q.ab?0:q.p?c*LAB.r:q.vc(u)):q.vg(u)-c*RGE;return v*LAB.g[i]+LAB.z[i]*OSV[S.o.c[i].v]}};
 /* ================= el osciloscopio y el generador ================= */
 let TR=null,tA=0;
-const pinta=()=>{if(!TR)return;TR.pt=AUGON&&S.o.run?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg});if(PAN_O)PAN_O.pinta();OS.marcha(S.o.run)};
+const pinta=()=>{if(!TR)return;TR.pt=AUGON&&osAnda()?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg,off:OS.off});if(PAN_O)PAN_O.pinta();OS.luces(!OS.off,S.o.run)};
 let PAN_O=null; // el recuadro con la pantalla ampliada
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
-const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object',KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia()}),{MO,MG,DE,pintaG}=BAN;
+const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia()}),{MO,MG,DE,pintaG}=BAN;
 /* ================= cambiar R y C de sitio ================= */
 // Se sacan los dos de sus agujeros, se cruzan en el aire y se vuelven a meter: nada más se toca
 const CAM_B={on:false,t:0,u:0},XR=[(xN(0)+xN(1))/2,(xN(1)+xN(2))/2],ZH=PI.z('h'),ZG=PI.z('g');
 function pone(u){const s=ease(cl((u-.30)/.40,0,1)),al=u<.30?ease(u/.30):u>.70?ease((1-u)/.30):1,x=XR[0]+(XR[1]-XR[0])*s;GR.position.set(x,.030*al,ZH);GC.position.set(XR[0]+XR[1]-x,.046*al,ZG);GR.updateMatrixWorld(true);GC.updateMatrixWorld(true)}
-function setP(p){if(p===S.p)return;S.p=p;if(!CAM_B.on){CAM_B.on=true;CAM_B.u=p?0:1}saca();cambia();mcSync();invalidate()}
-const saca=()=>{if(HS_){SON.golpe('plastico',{v:.10,r:1.5,pos:PLA.g.position});SON.golpe('plastico',{v:.08,r:1.8,t:.05,pos:PLA.g.position})}},mete=()=>{if(HS_){SON.golpe('plastico',{v:.14,r:1.2,pos:PLA.g.position});SON.golpe('plastico',{v:.11,r:1.4,t:.045,pos:PLA.g.position})}};
+function setP(p){if(p===S.p)return;S.p=p;if(!CAM_B.on){CAM_B.on=true;CAM_B.u=p?0:1}cambia();mcSync();invalidate()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.010,.150,.75]},T:{osc:[.055,-.190,0],gen:[-.107,.118,.05],pla:[.100,.106,0],bif:[-.004,.172,.85]}};let LK='';
@@ -48,9 +47,9 @@ function applyState(){CAM_B.on=false;CAM_B.u=S.p;pone(S.p);if(LK)caminos();pinta
 // a cámara lenta, una vuelta de la señal dura 6 s
 const TL=6;let fL=0;const ptx=()=>osPt(S.o,TR,OSE.per,fL*SIG.T);
 const VIS={q:null};
-function paso(dt){let mv=false;PAN_O.ver();if(CAM_B.on){const z=S.p?1:0,d=z-CAM_B.u,q=dt/1.5;CAM_B.u=Math.abs(d)<=q?z:CAM_B.u+Math.sign(d)*q;pone(CAM_B.u);if(CAM_B.u===z){CAM_B.on=false;mete();caminos();cambia()}mv=true}
- tA+=dt;if(AUGON&&SIG&&SIG.on&&!CAM_B.on){fL=(fL+dt/TL)%1;const c=iu(SIG,fL),k=c/2e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);carga(SIG.vc(fL));if(tA>.05){tA=0;S.o.run?adq():pinta()}mv=true}else{if(VIS.q){COP.anda(false,0);CORC.anda(false,0);carga(0);VIS.q=null;mv=true}if(tA>.19&&S.o.run){tA=0;adq();refresca()}}
- return mv?true:S.o.run?2:false}
+function paso(dt){let mv=false;PAN_O.ver();if(CAM_B.on){const z=S.p?1:0,d=z-CAM_B.u,q=dt/1.5;CAM_B.u=Math.abs(d)<=q?z:CAM_B.u+Math.sign(d)*q;pone(CAM_B.u);if(CAM_B.u===z){CAM_B.on=false;caminos();cambia()}mv=true}
+ tA+=dt;if(AUGON&&SIG&&SIG.on&&!CAM_B.on){fL=(fL+dt/TL)%1;const c=iu(SIG,fL),k=c/2e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);carga(SIG.vc(fL));if(tA>.05){tA=0;osAnda()?adq():pinta()}mv=true}else{if(VIS.q){COP.anda(false,0);CORC.anda(false,0);carga(0);VIS.q=null;mv=true}if(tA>.19&&osAnda()){tA=0;adq();refresca()}}
+ return mv?true:osAnda()?2:false}
 // las cargas de las armaduras, + en la que está a mayor potencial: de cerca, cinco signos en cada lado; de lejos, uno solo más grande
 const QG=new THREE.Group();GC.add(QG);const QD=[-1,1].map(s=>[[4.6,7.0],[4.6,10.0],[4.6,13.0],[7.6,8.5],[7.6,11.5]].map(([x,y])=>[s*x/1000,PI.H+y/1000,0])),QS=[-1,1].map((s,i)=>[1,-1].map(q=>[cargas(QG,QD[i],q,.0027),cargas(QG,[[s*.0088,PI.H+.0150,0]],q,.006)]));
 for(const l of QS)for(const p of l)p[1].q.material.depthTest=false;
@@ -69,4 +68,4 @@ mcTabs([[0,'Medir <i>V</i><sub>C</sub>'],[1,'Medir <i>V</i><sub>R</sub>']],()=>S
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Cursores']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;mcSync()},'Mandos').classList.add('tbs');
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.e(1),DE.p(1)],[DE.t,DE.x],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs(BAN.act);
-const API={mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};
+const API={HN,HR,mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};

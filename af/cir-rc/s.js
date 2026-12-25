@@ -1,3 +1,7 @@
-/* ================= los sonidos de la práctica ================= */
-// El osciloscopio y el generador no hacen ruido por sí solos: suena lo que se toca. Cada muesca de una rueda, un tic; al pasar de mV a V o cambiar el acoplo, el relé de la entrada; las teclas de goma; el pitido del generador; y las patillas al salir de la placa y volver a entrar
+/* ================= lo que se toca y los sonidos ================= */
+// Todas las teclas, ruedas e interruptores de los aparatos responden. Un osciloscopio o un generador encendidos no hacen ruido: suena, muy bajo, lo que se toca. Las teclas; el salto de cada escala; el relé de la entrada, al pasar de mV a V o cambiar el acoplo; el mando del generador
+//@@FILE mue.js
+//@@FILE ../common/cir_son.js
+//@@FILE ../common/emo_viv.js
+//@@FILE ../common/cir_viv.js
 function sonar(){}

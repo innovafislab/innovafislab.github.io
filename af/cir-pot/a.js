@@ -7,7 +7,7 @@ const AM=polimetro({k:'am',col:'na',pos:'DCA20m',cl:{mA:['y',-112],COM:['y',-75]
 const PLA=rdPlaca('pla'),RES=new Resis(6),RR=[0,1,2,3,4,5].map(i=>rdResis(RES,i));[1000,2200,1500,3300,4700,6800].forEach((r,i)=>RES.pinta(i,r));
 const PZ={r:rdPinza('r'),b:rdPinza('b'),y:rdPinza('y'),k:rdPinza('k')};
 /* ----- caja de décadas: la carga ----- */
-const CAJ=cajaDecadas('caj');
+const CAJ=cajaNum('caj');
 // en cada borne, una clavija y otra enchufada encima, la del voltímetro. Las del borne rojo se sacan juntas
 {const B=EX.B=new Cuerpo(CAJ.g);EX.kn=clav(B,CAJ.bn.n,'k',-160);EX.gn=clav(B,EX.kn.m,'g',62);B.done()}
 const TOR=(()=>{const B=new Cuerpo(null,{mov:true}),g=B.g,a=clav(B,MX(),'y',150),b=clav(B,a.m,'g',58);B.done();const s=e=>()=>({p:e.p.clone().applyMatrix4(g.matrixWorld),d:e.d.clone().transformDirection(g.matrixWorld),c:e.c});return {B,g,cur:{p:V3(),q:new THREE.Quaternion(),s:0},pon(P){this.cur=P;g.position.copy(P.p);g.quaternion.copy(P.q);g.updateMatrixWorld(true);cable('Y2');cable('G1')},y:s(a),g_:s(b)}})();

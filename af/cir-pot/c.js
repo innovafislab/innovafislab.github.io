@@ -8,7 +8,9 @@ const lisR=v=>{const o=Array(28).fill(0),d=String(v).padStart(4,'0');for(let i=0
 // m: 0, circuito abierto (la clavija roja, fuera de la caja); 1, cortocircuito (la caja, a cero); 2, con carga. r: los 28 interruptores de la carga; v: mando de la fuente (V); pos: selector de cada polímetro
 const initState=()=>({m:2,r:lisR(500),v:10,pos:['DCA20m','DCV20']});let S=initState();
 /* ================= física ================= */
-const RNO=[1000,2200,1500,3300,4700,6800],RSH=1,RVM=1e7,VF0=()=>S.v*LAB.k,Rr=()=>RNO.map((r,i)=>r*(1+LAB.d[i]));
+const RNO=[1000,2200,1500,3300,4700,6800],RSH=1,RVM=1e7,Rr=()=>RNO.map((r,i)=>r*(1+LAB.d[i]));
+// La fuente: con su interruptor de detrás apagado no da nada. ILI: el límite de su mando de corriente (A); a cero, tampoco, y se enciende su piloto rojo. Los circuitos de esta práctica piden unos miliamperios: en cuanto se sube un poco, no limita
+let ILI=1;const VF0=()=>SRC.sinRed||ILI<.004?0:S.v*LAB.k,fueL=()=>{SRC.lim(!SRC.sinRed&&ILI<.004&&S.v>0);mide();invalidate()};VIVO['src.mando']=v=>{ILI=v;fueL()};SRC.alRed=fueL;
 const valN=r=>r.reduce((s,v,i)=>s+(v?(CAJ.J[i][0]+1)*DEC[CAJ.J[i][1]]:0),0),puesta=()=>S.m===1?CERO:S.r,CERO=Array(28).fill(0); // lo que marca la caja; los interruptores que están puestos
 const valR=()=>.3+CAJ.on.reduce((s,v,i)=>s+(v?(CAJ.J[i][0]+1)*DEC[CAJ.J[i][1]]*(1+LAB.c[i]):0),0); // lo que vale de verdad, con sus 0,3 Ω internos
 let NOW={},RUI=[1,1];const PM_=[AM,VM],quieto=()=>!VL.n;
@@ -26,17 +28,16 @@ const VIA={S:{B:[[-.225,.036],[-.200,.072]]},T:{R:[[-.088,.0090,-.078]]}};
 const RT={am:mesaT(0,0,0,'CORRIENTE','',.120),vm:mesaT(0,0,0,'TENSIÓN','',.120)},RTP=[0,.022];
 const VL=rdVu();let FU=null; // FU: si las dos clavijas están fuera de la caja
 const enT=f=>{const L=LAY[LK];return f?rdPo(mul(ciEje([L.cf[0],.0063,L.cf[1]],[Math.sin(L.cf[2]),0,Math.cos(L.cf[2])]),MX(0,0,0,0,0,L.cf[3]))):rdPo(mul(CAJ.W,CAJ.bn.r))};
-const HS=typeof SON==='object',gol=(k,v,r,p,t)=>{if(HS)SON.golpe(k,{v,r,pos:p,t:t||0})};
-function lleva(vuela){const f=S.m===0;if(!vuela){VL.L.clear();FU=f;TOR.pon(enT(f));return}if(f===FU)return;FU=f;const p=()=>CAJ.g.position;VL.va('t',TOR,enT(f),{T:.95,h:.030,ea:f?V3(0,.030,0):V3(0,.012,0),eb:f?V3(0,.012,0):V3(0,.030,0),ini(){gol('plastico',.12,1.5,p)},fin(){gol('plastico',f?.10:.20,f?1.3:1.0,p);if(!f)gol('metal',.05,1.3,p)}})}
+function lleva(vuela){const f=S.m===0;if(!vuela){VL.L.clear();FU=f;TOR.pon(enT(f));return}if(f===FU)return;FU=f;const p=()=>CAJ.g.position;VL.va('t',TOR,enT(f),{T:.95,h:.030,ea:f?V3(0,.030,0):V3(0,.012,0),eb:f?V3(0,.012,0):V3(0,.030,0),ini(){if(f)SON.saca(p)},fin(){if(!f)SON.enchufa(p)}})}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
 function setM(m){if(m===S.m)return;S.m=m;CAJ.pon(puesta());lleva(true);mide();sig()}
 function setR(v){v=cl(Math.round(v),0,9999);const n=lisR(v);if(S.m!==1&&valN(S.r)===v)return;S.r=n;if(S.m===1)S.m=2;CAJ.pon(S.r);mide();sig()}
 function pasa(i){const r=puesta().slice();r[i]=r[i]?0:1;S.r=r;if(S.m===1)S.m=2;CAJ.pon(r);mide();sig()}
-function setV(v){v=cl(Math.round(v*10)/10,0,18);if(v===S.v)return;S.v=v;SRC.V.pon(v);mide();sig()}
+function setV(v){v=cl(Math.round(v*10)/10,0,18);if(v===S.v)return;S.v=v;SRC.V.pon(v);fueL();sig()}
 // sin pasar por set, que enseñaría un instante la lectura anterior en el alcance nuevo
 const sel=(i,id)=>{const o=PM_[i];o.pos=id;o.gs.rotation.z=-podP(id).an*DEG};
-function setDial(i,id){if(S.pos[i]===id)return;S.pos[i]=id;sel(i,id);gol('salto',.22,1.15,PM_[i].g.position);mide();sig()}
+function setDial(i,id){if(S.pos[i]===id)return;S.pos[i]=id;sel(i,id);SON.dial(PM_[i].g.position);mide();sig()}
 /* ================= cables ================= */
 const EB=k=>()=>CAJ.sal(EX[k]),CB={R:[HF,()=>SRC.sal(SRC.cl.p),()=>PZ.r.sal()],B:[HF,()=>SRC.sal(SRC.cl.n),()=>PZ.b.sal()],Y1:[HM,()=>PZ.y.sal(),()=>AM.sal(AM.cl.mA)],Y2:[HM,()=>AM.sal(AM.cl.COM),()=>TOR.y()],K:[HM,EB('kn'),()=>PZ.k.sal()],G1:[HM,()=>TOR.g_(),()=>VM.sal(VM.cl.V)],G2:[HM,EB('gn'),()=>VM.sal(VM.cl.COM)]};
 const CO={h:.095,s:.026}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
@@ -59,15 +60,15 @@ let AN=false;
 function paso(dt){let mv=VL.anda(dt);if(mv){COM_.pon();mide()}if(CAJ.anda(dt))mv=true;
  if(AUGON){NUD.ver(box.clientHeight/(2*dist*Math.tan(CAM.fov*DEG/2)));{const n=NOW,Pm=n.Vt*n.Vt/(4*n.Rt);PTC.pon(S.m>0&&quieto()?n.I*n.I:0,Pm)}const a=COR.anda(true,dt),b=COF.anda(true,dt),c=COM_.anda(quieto(),dt);if(a||b||c)mv=true}else if(AN){COR.anda(false,0);COF.anda(false,0);COM_.anda(false,0);mv=true}AN=AUGON;return mv}
 function augSync(){NUD.visible=PTC.q.visible=AUGON;invalidate()}
-function reinicio(){S=initState();applyState();mcSync()}
+function reinicio(){ILI=1;S=initState();applyState();fueL();mcSync()}
 function sesLoad(s,x,f){const v=(a,n,m)=>Array.isArray(a)&&a.length===n&&a.every(q=>Math.abs(q)<=m);if(!(v(x.d,6,.05)&&v(x.c,28,.011)&&Math.abs(x.k-1)<.04))return;LAB={d:x.d.map(Number),c:x.c.map(Number),k:+x.k};const D=initState();S=D;S.m=Math.round(f('m',0,2,2));S.v=Math.round(f('v',0,18,10)*10)/10;if(Array.isArray(s.r)&&s.r.length===28)S.r=s.r.map(q=>q?1:0);S.pos=D.pos.map((d,i)=>Array.isArray(s.pos)&&podP(s.pos[i])?s.pos[i]:d)}
 /* ================= piezas que se manejan ================= */
-// la caja, vista casi desde arriba: así los interruptores levantados no tapan el valor que tienen escrito encima
-const vCaja=()=>{const v=CAJ.vista();v[0]=hacia(CAJ.W,0,.030,.007);v[1]*=.97;v[3]=1.30;return v};
+// la caja, de cerca, con las dos clavijas dentro del cuadro
+const vCaja=()=>{const v=CAJ.vista();v[0]=hacia(CAJ.W,0,.030,.004);v[1]*=.99;v[3]=1.08;return v};
 const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},caj:{tap(h){const i=CAJ.cual(h.point);if(i>=0)pasa(i)},dbl:()=>vCaja()},tor:{tap(){setM(S.m===0?2:0)},dbl:()=>vCaja()}},HLG={sv:[SRC.V.B],re:[CAJ.S]};
 PM_.forEach((o,i)=>polK(o,id=>setDial(i,id)));tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}mandoK('sv',SRC.V,{get:()=>S.v,set:setV,p:.1,r:.5},KEYS.src.dbl);tag(PLA.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');for(const r of RR)tag(r.B,'pla');tag(CAJ.B,'caj');tag(CAJ.S,'caj');tag(EX.B,'caj');tag(TOR.B,'tor');
 /* ================= lecturas ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});PIN.el.append(fig('<i>I</i>',AM.L.dom()),fig('<i>V</i><sub>AB</sub>',VM.L.dom()));ventanitas(PIN,{movil:['vfi','vfd']});
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});PIN.el.append(repite(fig('<i>I</i>',AM.L.dom()),AM.L),repite(fig('<i>V</i><sub>AB</sub>',VM.L.dom()),VM.L));ventanitas(PIN,{movil:['vfi','vfd']});
 /* ================= panel ================= */
 mcTabs([[0,'Abierto'],[1,'Corto'],[2,'Carga']],()=>S.m,setM,'Qué hay entre A y B');
 const kO=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,v>9999?' ':'')+' Ω',esc=(v,n)=>Math.pow(10,Math.max(0,Math.floor(Math.log10(Math.max(1,v))+1e-9)+1-n)); // esc: una unidad de la cifra n de v
@@ -75,4 +76,4 @@ const kO=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,v>9999?' ':'')+' Ω',esc=(
 mcSl(()=>({l:()=>'<i>R</i><sub>e</sub> <span class="ll">= </span><b>'+kO(valN(puesta()))+'</b>',n:'Resistencia de la caja de décadas',a:1,b:4,s:.002,f:.002,g:()=>cl(Math.log10(Math.max(1,valN(puesta()))),1,4),w(u){const c=valN(puesta()),d=u-this.g();let v;if(Math.abs(Math.abs(d)-.002)<1e-7)v=c+Math.sign(d)*esc(c,3);else{v=Math.pow(10,u);const e=esc(v,2);v=Math.round(v/e)*e}setR(v)},hl:'re'}));
 mcSl(()=>({l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'}));
 polB([['<i>I</i>',AM],['<i>V</i><sub>AB</sub>',VM]],{h:()=>'<span>Caja</span>',on(){zoomTo('caj',...vCaja())}});
-const API={SRC,AM,VM,PLA,CAJ,RR,PZ,TOR,EX,NUD,PTC,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setM,setR,setV,setDial,pasa,mide,NOW:()=>NOW,valN,valR,lisR,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||CAJ.S&&CAJ.anda(0),lcd:()=>[AM.L.s,VM.L.s],nuevo(){LAB=newLab();applyState()}};
+const API={HN,SRC,AM,VM,PLA,CAJ,RR,PZ,TOR,EX,NUD,PTC,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setM,setR,setV,setDial,pasa,mide,NOW:()=>NOW,valN,valR,lisR,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||CAJ.S&&CAJ.anda(0),lcd:()=>[AM.L.s,VM.L.s],nuevo(){LAB=newLab();applyState()}};

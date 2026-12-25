@@ -15,18 +15,17 @@ function regimen(g,tau){const T=1/g.f,A=g.a/2,o=g.o,P=2*Math.PI;if(!g.on)return 
 const tauL=()=>LAB.l/RT_();
 const VL=rdVu(),fuera=k=>S.p===k||VL.L.has(k); // un componente está fuera del circuito mientras no vuelve a sus agujeros
 let SIG=null; // lo que llega ahora al osciloscopio; si está parado, se queda con lo último
-const senal=()=>{SIG=Object.assign(regimen(S.g,tauL()),{r:fuera(1),l:fuera(2),on:S.g.on});OSE.per=SIG.on?SIG.T:0};
+const senal=()=>{{const g=gdSale(GE,S.g);SIG=Object.assign(regimen(g,tauL()),{r:fuera(1),l:fuera(2),on:g.on})}OSE.per=SIG.on?SIG.T:0};
 const iu=(q,u)=>q.r||q.l?0:q.vc(u)/RT_();
 // sin la resistencia no pasa corriente, y al canal 2 le llega por la bobina la misma tensión que al 1; sin la bobina, la resistencia lo deja a cero
 const OSE={per:2e-5,n:.016,v(i,t){const q=SIG;let u=t/q.T;u-=Math.floor(u);const c=iu(q,u),v=i?(q.l?0:q.r?q.vg(u):c*LAB.r):q.vg(u)-c*RGE;return v*LAB.g[i]+LAB.z[i]*OSV[S.o.c[i].v]}};
 /* ================= el osciloscopio y el generador ================= */
 let TR=null,tA=0;
-const pinta=()=>{if(!TR)return;TR.pt=AUGON&&S.o.run?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg});if(PAN_O)PAN_O.pinta();OS.marcha(S.o.run)};
+const pinta=()=>{if(!TR)return;TR.pt=AUGON&&osAnda()?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg,off:OS.off});if(PAN_O)PAN_O.pinta();OS.luces(!OS.off,S.o.run)};
 let PAN_O=null; // el recuadro con la pantalla ampliada
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
-const cambia=()=>{adq();refresca();mcSync()},HS_=typeof SON==='object',KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),f0:1000,f1:2e5,t0:osT(1e-6),t1:osT(1e-3)}),{MO,MG,DE,pintaG}=BAN;
-const gol=(k,v,r,p,t)=>{if(HS_)SON.golpe(k,{v,r,pos:p,t:t||0})};
+const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),f0:1000,f1:2e5,t0:osT(1e-6),t1:osT(1e-3)}),{MO,MG,DE,pintaG}=BAN;
 /* ================= el polímetro ================= */
 let RUI=1;
 // en ohmios, la resistencia del hilo; en henrios, el coeficiente de autoinducción. Con las pinzas al aire o con lo que no puede medir, se sale de escala
@@ -36,12 +35,12 @@ setInterval(()=>{if(document.hidden)return;RUI=1+(Math.random()-.5)*3e-4;mide()}
 // sin pasar por set, que enseñaría un instante la lectura anterior en el alcance nuevo
 const sel=id=>{PM_.pos=id;PM_.gs.rotation.z=-podP(id).an*DEG},cual=()=>S.p===2?1:0;
 const rotM=()=>RT.forEach((r,i)=>{r.visible=S.p===i+1});
-function setDial(id){if(PM_.pos===id)return;S.pos[cual()]=id;sel(id);gol('salto',.22,1.15,PM_.g.position);mide();mcSync();invalidate()}
+function setDial(id){if(PM_.pos===id)return;S.pos[cual()]=id;sel(id);SON.dial(PM_.g.position);mide();mcSync();invalidate()}
 /* ================= llevar R o L al polímetro ================= */
 const XC=[(xN(1)+xN(2))/2,(xN(0)+xN(1))/2],ZC=[PI.z('h'),PI.z('g')]; // sitio de R y de L en el circuito
 const enS=(k,z)=>z?rdPo(MX(ZON.x,0,ZON.zc)):rdPo(MX(XC[k-1],0,ZC[k-1]));
-function lleva(vuela){for(const [k,z] of[[1,CR],[2,CL_]]){const b=enS(k,S.p===k);if(!vuela){VL.L.delete(k);z.pon(b);continue}if(z.fu===(S.p===k))continue;const h=k===1?.026:.044,p=()=>PLA.g.position;VL.va(k,z,b,{T:1.35,h,ea:V3(0,.016,0),eb:V3(0,.016,0),ini(){gol('plastico',.10,1.6,p)},fin(){gol('plastico',.14,1.25,p);gol('plastico',.10,1.45,p,.045);caminos();mide();cambia()}})}CR.fu=S.p===1;CL_.fu=S.p===2}
-function setP(p){if(p===S.p)return;S.p=p;const id=S.pos[cual()];if(p&&id!==PM_.pos){sel(id);gol('salto',.22,1.15,PM_.g.position)}lleva(true);rotM();mide();cambia();invalidate()}
+function lleva(vuela){for(const [k,z] of[[1,CR],[2,CL_]]){const b=enS(k,S.p===k);if(!vuela){VL.L.delete(k);z.pon(b);continue}if(z.fu===(S.p===k))continue;VL.va(k,z,b,{T:1.35,h:k===1?.026:.044,ea:V3(0,.016,0),eb:V3(0,.016,0),fin(){caminos();mide();cambia()}})}CR.fu=S.p===1;CL_.fu=S.p===2}
+function setP(p){if(p===S.p)return;S.p=p;const id=S.pos[cual()];if(p&&id!==PM_.pos){sel(id);SON.dial(PM_.g.position)}lleva(true);rotM();mide();cambia();invalidate()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. zo: el rincón del polímetro en la placa (columna, fila de los hilos y fila del componente); a: hacia dónde sale el cable de sus dos pinzas. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{osc:[.150,-.135,0],gen:[-.205,-.105,.06],pla:[.150,.165,0],bif:[.010,.165,.75],pol:[-.048,.030,.05],zo:[9,'j','g'],a:[[-2.25,.38],[-2.62,.36]]},T:{osc:[.055,-.190,0],gen:[-.107,.118,.05],pla:[.100,.106,0],bif:[-.004,.172,.85],pol:[.128,.545,-.05],zo:[52,'f','h'],a:[[.95,.40],[1.25,.36]]}};let LK='';
@@ -65,8 +64,8 @@ const TL=6;let fL=0,VIS=false;const ptx=()=>osPt(S.o,TR,OSE.per,fL*SIG.T);
 // al acercarse al polímetro, los recuadros de la izquierda lo taparían y no hacen falta: se quitan, y al alejarse, vuelven
 let cerc=false;const verP=()=>{const H=box.clientHeight,[a,b]=[0,PO.H].map(y=>hacia(PM_.M,0,y,0).project(CAM)),q=a.z<1&&Math.abs(a.x+b.x)<1.7&&Math.abs(a.y-b.y)/2>(cerc?.56:.64);if(q!==cerc){cerc=q;PAN_O.pin.el.classList.toggle('fuera',q)}};
 function paso(dt){let mv=false;PAN_O.ver();verP();if(VL.anda(dt))mv=true;
- tA+=dt;if(AUGON&&SIG&&SIG.on){fL=(fL+dt/TL)%1;const k=iu(SIG,fL)/1e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);CAB.pon(cl(k,-1,1),Math.atan2(CAM.position.x-CL_.g.matrixWorld.elements[12],CAM.position.z-CL_.g.matrixWorld.elements[14])-PLA.g.rotation.y);VIS=true;if(tA>.05){tA=0;S.o.run?adq():pinta()}mv=true}else{if(VIS){COP.anda(false,0);CORC.anda(false,0);CAB.no();VIS=false;mv=true}if(tA>.19&&S.o.run){tA=0;adq();refresca()}}
- return mv?true:S.o.run?2:false}
+ tA+=dt;if(AUGON&&SIG&&SIG.on){fL=(fL+dt/TL)%1;const k=iu(SIG,fL)/1e-3;COP.set('R',k);COP.set('K',-k);for(const n in HC.c)CORC.set(n,k);COP.anda(true,dt);CORC.anda(true,dt);CAB.pon(cl(k,-1,1),Math.atan2(CAM.position.x-CL_.g.matrixWorld.elements[12],CAM.position.z-CL_.g.matrixWorld.elements[14])-PLA.g.rotation.y);VIS=true;if(tA>.05){tA=0;osAnda()?adq():pinta()}mv=true}else{if(VIS){COP.anda(false,0);CORC.anda(false,0);CAB.no();VIS=false;mv=true}if(tA>.19&&osAnda()){tA=0;adq();refresca()}}
+ return mv?true:osAnda()?2:false}
 function augSync(){tA=1;if(!AUGON){TR&&(TR.pt=null);pinta()}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,970,1030)&&ok(x.l,.0094,.0106)&&ok(x.d,28,34)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,l:x.l,d:x.d,g:x.g.map(Number),z:x.z.map(Number)};const D=initState();S=initState();S.p=Math.round(f('p',0,2,0));S.tb=Math.round(f('tb',0,6,4));S.pos=D.pos.map((d,i)=>Array.isArray(s.pos)&&podP(s.pos[i])?s.pos[i]:d);S.g=ogG(s.g,S.g);S.o=ogO(s.o,S.o,osT(1e-6),osT(1e-3))}
@@ -75,12 +74,12 @@ const vPla=()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72];KEYS.pla={d
 tag(PLA.B,'pla');tag(ZON.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');tag(CR.B,'cr');tag(CL_.B,'cl');tag(BIF.B,'bif');polK(PM_,setDial);HLG.cr=[CR.B];HLG.cl=[CL_.B];
 /* ================= lectura: la pantalla del osciloscopio, ampliada, y encima, la del polímetro mientras mide ================= */
 PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: el canal 1, la tensión del generador; el canal 2, la de la resistencia'});
-const LCD=document.createElement('figure');LCD.className='lpo';LCD.append(PM_.L.dom());PAN_O.pin.el.append(LCD);MC.push(()=>{LCD.hidden=!S.p;PAN_O.pin.el.classList.toggle('conpo',!!S.p)});LCD.onclick=()=>zoomTo('pol',...PM_.vista());
+const LCD=document.createElement('figure');LCD.className='lpo';LCD.append(PM_.L.dom());PAN_O.pin.el.append(repite(LCD,PM_.L));MC.push(()=>{LCD.hidden=!S.p;PAN_O.pin.el.classList.toggle('conpo',!!S.p)});LCD.onclick=()=>zoomTo('pol',...PM_.vista());
 /* ================= panel ================= */
 mcTabs([[0,'Circuito'],[1,'Medir <i>R</i>'],[2,'Medir <i>L</i>']],()=>S.p,setP,'Dónde están los componentes').classList.add('vcr');
 // los cursores, según lo que se mide: Δt, los de tiempo; ΔV₁ y ΔV₂, los de tensión, en la escala de cada canal
 const curs=k=>{const u=S.o.cu;u.on=1;u.t=k===4?0:1;if(k>4)u.s=k-5};
-const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Δ<i>t</i>'],[5,'Δ<i>V</i><sub>1</sub>'],[6,'Δ<i>V</i><sub>2</sub>']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;if(k>3){curs(k);BAN.suena('tecla');cambia()}mcSync()},'Mandos').classList.add('tbs');
+const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Δ<i>t</i>'],[5,'Δ<i>V</i><sub>1</sub>'],[6,'Δ<i>V</i><sub>2</sub>']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;if(k>3&&!OS.off){curs(k);tecla(OS.B,'cur',1);cambia()}mcSync()},'Mandos').classList.add('tbs');
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.e(1),DE.p(1)],[DE.t,DE.x],[DE.c(0),DE.c(1)],[DE.c(0),DE.c(1)],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
-mcActs([{h:()=>'<span>Auto<span class="lg">ajuste</span></span>',on:()=>MO.pulsa('auto')},{go:true,h:()=>'<span>'+(S.o.run?'Parar':'Seguir')+'</span>',on:()=>MO.pulsa('run')},{h:()=>'<span><span class="lg">Polímetro</span><span class="sm">Polím.</span></span>',on(){if(WIN)WIN.hide();zoomTo('pol',...PM_.vista())}}]).lastChild.classList.add('bpo');
-const API={mov:()=>VL.n>0,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;applyState()},OS,GE,PLA,BIF,PM_,ZON,PZ,CR,CL_,CAB,VL,HG,HS,HP,HM,HO,EXI,LAY,VIA,CO,layout,cables,setP,setDial,mide,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,SIG:()=>SIG,tauL,RT_,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT,lcd:()=>PM_.L.s};
+mcActs([{h:()=>'<span>Auto<span class="lg">ajuste</span></span>',on:()=>tecla(OS.B,'auto')},{go:true,h:()=>'<span>'+(S.o.run?'Parar':'Seguir')+'</span>',on:()=>tecla(OS.B,'run')},{h:()=>'<span><span class="lg">Polímetro</span><span class="sm">Polím.</span></span>',on(){if(WIN)WIN.hide();zoomTo('pol',...PM_.vista())}}]).lastChild.classList.add('bpo');
+const API={HN,HR,mov:()=>VL.n>0,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;applyState()},OS,GE,PLA,BIF,PM_,ZON,PZ,CR,CL_,CAB,VL,HG,HS,HP,HM,HO,EXI,LAY,VIA,CO,layout,cables,setP,setDial,mide,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,SIG:()=>SIG,tauL,RT_,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT,lcd:()=>PM_.L.s};
