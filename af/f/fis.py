@@ -93,7 +93,7 @@ for st in sorted(os.listdir(f'{D}/out/{A}')):
             if V: print('   sujeto por:',nm[:4],w)
             continue
         key=('F',tuple(nm))
-        if key in seen: continue
+        if key in seen or 'de camino' in n: continue # un estado «… de camino»: la pieza se está moviendo de un sitio a otro
         seen[key]=1;bad+=1
         print(f'   FLOTA  {", ".join(nm[:6])}{"…" if len(nm)>6 else ""}: {len(L)} piezas, x {b[0][0]*1000:.0f}…{b[1][0]*1000:.0f}, y {b[0][1]*1000:.1f}…{b[1][1]*1000:.1f}, z {b[0][2]*1000:.0f}…{b[1][2]*1000:.0f} [{P[L[0]]["mt"]}·{P[L[0]]["loc"]}]')
 print('PENDIENTES',bad)

@@ -1,7 +1,9 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:-20,k:.90});
 /* ================= el depósito, en alto ================= */
 // Medidas (m): TX, eje; RI y RO, radios; YJ, bandeja del elevador; YF, fondo; YO, eje del tubo fino, que es el origen de alturas; YT, borde
 const TX=-.270,RI=.070,RO=.074,YJ=.124,YF=YJ+.030,YO=YF+.022,YT=YO+.448,TL=.420,XE=TX+RI+TL; // TL: longitud del tubo fino; XE: su boca
+M.bra.color.copy(lin('#cfb069'));M.bra.roughness=.22; // latón, menos amarillo
 const DEP=new Body(SC);labJack(DEP,TX,0,YJ,.170,-.0);DEP.add(lathe([[0,.0003],[.086,.0003],[.088,.0020],[.088,.0150],[.0855,.0175],[.0800,.0175],[.0800,.0300],[.0748,.0300],[.0694,.0300],[.0400,.0300],[0,.0300]],.0010,80),M.wht,MX(TX,YJ,0));DEP.done();
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,YF+.0001,YT);
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:43,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:4});LG.add(ESC);
@@ -29,7 +31,7 @@ const PAB=new Body(PAL);PAB.add(rbox(.0460,.0050,.0100,.0020,.01),M.red,MX(.0170
 const BAN=new Body(SC),BX=XE+.035,BZ=.030;{const m=INOX(),W=.190,D=.170,H=.030;BAN.push(MX(BX,0,BZ));BAN.add(rbox(W-.0112,.0030,D-.0112,.001,.012),m,MX(0,.0018,0));BAN.add(frameSweep([[-.0030,.0010],[.0012,H-.003],[.0050,H-.002],[.0050,H],[0,H],[-.0016,H-.001],[-.0055,.0010]],W/2,D/2,.012,.0006),m);BAN.pop()}BAN.done();
 // la lámina de agua sigue el contorno de la bandeja a esa altura, con sus esquinas redondeadas
 const PBN=pool(SC,(()=>{const s=new THREE.Shape(),a=.0906,b=.0806,r=.0076;[[a-r,b-r],[r-a,b-r],[r-a,r-b],[a-r,r-b]].forEach(([x,y],i)=>s.absarc(x,y,r,i*Math.PI/2,(i+1)*Math.PI/2));return new THREE.ShapeGeometry(s,6)})().rotateX(-Math.PI/2).translate(BX,.0072,BZ),{dep:.30,hue:[BX-.0935,BX+.0935,BZ-.0835,BZ+.0835,.030]});PBN.userData.noFit=true;
-const PRG=new THREE.Group();SC.add(PRG);const PR=probeta(PRG,{ri:.0095,ro:.0107,rb:.0270,h:.150,vol:25,mar:.0012,agua:{mat:{col:'#c9dfe4',per:.060,sc:[.49,.615,.665,1.2]}},es:{p:[.5,1,5],l:[3.4,5.6,8.6],n:5,H:3.6,x0:-1,xn:-5.2,n0:.5}});
+const PRG=new THREE.Group();SC.add(PRG);const PR=probeta(PRG,{mb:mat('#2b5c9a',.40,0,{grain:.00001,gs:.02,id:'pbz'}),ri:.0095,ro:.0107,rb:.0270,h:.150,vol:25,mar:.0012,agua:{mat:{col:'#c9dfe4',per:.060,sc:[.49,.615,.665,1.2]}},es:{p:[.5,1,5],l:[3.4,5.6,8.6],n:5,H:3.6,x0:-1,xn:-5.2,n0:.5}});
 const PZ0=.074,PZ1=0; // la probeta, a un lado de la bandeja o bajo la boca del tubo
 const CAU=caustica({x:TX,z:0,ri:RI,ro:RO,h:YT-YF,y0:YF,n:150});CAU.upd(YO+.30,true);
 const STW=cronoM(MX(XE-.128,0,.108,0,-.12),[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
@@ -40,5 +42,5 @@ const PB=V3(XE+.0004,YO-.0016,0),GOT=gotas(SC,PB),JO=jet(SC,{r:.00070,n:90,ond:.
 const ZRG=-.2005,XT0=.070,RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'}),RRE=x=>MX(XT0+x/1000,.0007,ZRG,-Math.PI/2);SC.add(RGG);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,PAL,PRG,RGG,TUB);
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpio();reflejoLigero();alcance();

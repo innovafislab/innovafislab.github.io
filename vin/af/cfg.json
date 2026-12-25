@@ -196,11 +196,11 @@
   "name": "flu-viscosidad-agua",
   "view": [
    -0.3,
-   0.27,
-   0.92,
-   0.005,
-   0.15,
-   0
+   0.3,
+   1.02,
+   0.035,
+   0.25,
+   -0.02
   ],
   "js": "__app.S().y=.26;__app.recoger();for(let i=0;i<440;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,

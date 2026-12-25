@@ -1,7 +1,8 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:-8,k:.90});
 /* ================= el agitador magnético con calefacción ================= */
 // Medidas (m): YPL, cara de arriba de la placa; el vaso, en el origen. Frente: mando de temperatura, los dos interruptores verdes y mando del agitador, como en el real
-const YPL=.0960,PLA=new Body(SC),blu2=mat('#2b468a',.40,.05,{cloud:.10,scr:.30,wear:.60,wcol:'#9aa2ad',id:'azp',frag:'{float w=clamp((.0010/gW-.6)/1.6,0.,1.);if(w>0.){vec3 a=grd(58.,0.);float t=clamp(a.x*2.-.5,0.,1.);normal=incl(normal,a.yz*(t*(1.-t)*.00072*w));diffuseColor.rgb*=1.+(a.x-.5)*.10*w;}}'}),PKN=new THREE.Group(),PZF=.0950,PXT=-.0480,PYT=.0400,PMT=300;
+const YPL=.0960,PLA=new Body(SC),blu2=mat('#2e4473',.42,.05,{cloud:.10,scr:.30,wear:.60,wcol:'#9aa2ad',id:'azp',frag:'{float w=clamp((.0010/gW-.6)/1.6,0.,1.);if(w>0.){vec3 a=grd(58.,0.);float t=clamp(a.x*2.-.5,0.,1.);normal=incl(normal,a.yz*(t*(1.-t)*.00072*w));diffuseColor.rgb*=1.+(a.x-.5)*.10*w;}}'}),PKN=new THREE.Group(),PZF=.0950,PXT=-.0480,PYT=.0400,PMT=300;
 const TEC=[-.0130,.0110].map(x=>tecla(SC,MX(x,PYT,PZF+.0042),.0112,.0225)),MGN=new THREE.Group(); // interruptores de la calefacción y del agitador, y mando del agitador
 {PLA.add(rbox(.160,.0580,.250,.0060,.012,3),blu2,MX(0,.0410,-.030));for(const x of[-.064,.064])for(const z of[-.140,.080])PLA.add(cyl(.0095,.0002,.0130,.0010,22),M.gom,MX(x,0,z));
  PLA.add(rbox(.1500,.0500,.0030,.0010,.012),mat('#c3c6c9',.38,.35,{grain:.00001,gs:.02,cloud:.2,scr:.2,id:'frp'}),MX(0,PYT,PZF+.0002));
@@ -11,7 +12,7 @@ const TEC=[-.0130,.0110].map(x=>tecla(SC,MX(x,PYT,PZF+.0042),.0112,.0225)),MGN=n
  rotulo(PLA,.150,.050,9,(x,w,h)=>{const X=v=>w/2+v*1000,Y=h/2;x.strokeStyle='#15171a';x.lineWidth=.5;x.strokeRect(1.2,1.2,w-2.4,h-2.4);x.fillStyle='#15171a';x.textAlign='center';x.textBaseline='middle';const cx=X(PXT);for(let i=0;i<=6;i++){const a=(-135+i*45)*DEG,s=Math.sin(a),c=-Math.cos(a);x.beginPath();x.moveTo(cx+14*s,Y+14*c);x.lineTo(cx+15.7*s,Y+15.7*c);x.stroke();x.font='600 3.300px '+FONT;x.fillText(String(i*50),cx+19.4*s,Y+18.6*c)}x.font='600 3.300px '+FONT;x.fillText('°C',cx+10.5,Y+19.5);x.fillText('Calor',cx-1,Y+21.7);x.fillText('Agitador',X(.048),Y+20);for(const q of[-.013,.011]){x.fillText('I',X(q),Y-16.5);x.fillText('0',X(q),Y+17)}},'pf',MX(0,PYT,PZF+.0019));
  // la varilla de apoyo, roscada en la trasera
  rodV(PLA,.0450,-.1480,.0500,.330,.0050,MP.cro);PLA.add(cyl(.0085,.0690,.0760,.0008,26),M.nik,MX(.0450,0,-.1480));PLA.push(MX(0,0,-.1550,0,Math.PI));placaC(PLA,.0520,.0310,['Agitador con calefacción','230 V ~  50 Hz   550 W','T 4 A'],'plc',MX(-.0360,.0410,.0004));for(const x of[-.0710,.0710])for(const y of[.0190,.0630])tornC(PLA,mul(MX(x,y,0),AZ),.0024,'cruz',M.nik,x*50+y*70);PLA.pop();for(const s of[-1,1])for(const z of[-.130,.070])tornC(PLA,mul(MX(s*.0799,.0230,z),MX(0,0,0,0,0,-s*Math.PI/2)),.0026,'cruz',M.nik,z*30)}PLA.done();
-{const B=new Body(SC);cableRed(B,MX(-.0450,.0420,-.1550,0,Math.PI),[[-.0460,-.2560],[-.0540,-.3300],[-.0620,-.4200]]);B.done()} // la placa, enchufada a la red
+{const B=new Body(SC);cableRed(B,MX(-.0450,.0420,-.1550,0,Math.PI),[[-.0460,-.2560],[-.0540,-.3300],[-.0700,-.5200],[-.0760,TBL.z0]]);B.done()} // la placa, enchufada a la red
 MGN.position.set(.0480,PYT,PZF+.0018);SC.add(MGN);const MGB=new Body(MGN);MGB.add(lathe([[0,.0002],[.0125,.0002],[.0128,.0012],[.0120,.0130],[.0108,.0142],[0,.0142]],.0010,64,{mod:KN(26,.03),r0:.0118}),mat('#d6d8d9',.30,.6,{cloud:.2,id:'mag'}),AZ).add(rbox(.0012,.0080,.0008,.0002,.01),M.blk2,MX(0,.0056,.0142));MGB.done();
 PKN.position.set(PXT,PYT,PZF+.0018);SC.add(PKN);const PKB=new Body(PKN);PKB.add(lathe([[0,.0002],[.0125,.0002],[.0128,.0012],[.0118,.0130],[.0104,.0145],[0,.0145]],.0010,64,{mod:KN(26,.04),r0:.0115}),M.pla,AZ).add(rbox(.0014,.0100,.0008,.0002,.01),M.wht,MX(0,.0060,.0146));PKB.done();
 const LED=new THREE.Mesh(new THREE.CircleGeometry(.0018,20),new THREE.MeshBasicMaterial({color:lin('#3a1512'),toneMapped:false}));LED.position.set(-.0270,PYT+.0150,PZF+.0022);SC.add(LED);LED.userData.noFit=true;
@@ -81,11 +82,11 @@ const JEB=new Body(JER);JEB.add(lathe([[.0018,0],[.0018,-.0118],[.0028,-.0118],[
 JEB.done();
 const EMB=new THREE.Group();JER.add(EMB);const EMK=new Body(EMB);EMK.add(lathe([[0,0],[JR-.0004,0],[JR-.0001,.0010],[JR-.0008,.0030],[JR-.0001,.0050],[JR-.0008,.0070],[0,.0070]],.0004,40),M.gom,MX(0,0,0,0,0,Math.PI/2));for(const a of[0,Math.PI/2])EMK.add(rbox(JL+.004,.0200,.0016,.0005,.01),M.wht,MX(-.0070-(JL+.004)/2,0,0,a));EMK.add(lathe([[0,JL+.0100],[.0150,JL+.0100],[.0158,JL+.0110],[.0158,JL+.0130],[0,JL+.0135]],.0006,40),M.wht,MX(0,0,0,0,0,Math.PI/2));EMK.done();
 // tubo de goma: de la boquilla al tubo de vidrio, que entra en el agua
-const TUG=new Body(SC),gor=mat('#a4482a',.66,0,{grain:.000020,gs:.006,cloud:.25,dust:.14,scr:.25,id:'gor'});
+const TUG=new Body(SC),gor=mat('#8c4631',.66,0,{grain:.000020,gs:.006,cloud:.25,dust:.14,scr:.25,id:'gor'});
 JER.updateMatrixWorld(true);const JP=x=>{const v=V3(x,0,0).applyMatrix4(JER.matrixWorld);return [v.x,v.y,v.z]};cableAt(TUG,[JP(.0042),JP(.0110),JP(.0155),JP(.0178),[JX+.0248,JY+.0026,JZ+.0010],[JX+.0304,JY+.0098,JZ-.0010],[JX+.0318,JY+.0240,JZ-.0052],[JX+.0230,.0680,JZ-.0200],[JX-.004,.130,.060],[JX-.006,.200,.030],[-.090,.246,.010],[-.060,.262,-.004],[XTU-.008,.250,ZTU-.001],[XTU,.228,ZTU],[XTU,YTU-.010,ZTU]],gor,.0036,{hueca:.86,paso:.0030,lados:14});TUG.done();
 {const f=glassMat({a:.05,e:.9,p:2.2}),b=glassMat({a:.03,e:.6,p:2.4,side:THREE.BackSide}),g=lathe([[.0018,YF+.004],[.0030,YF+.004],[.0030,YTU],[.0018,YTU]],.0002,24,{cl:true,cell:.03});g.translate(XTU,0,ZTU);wetMesh(SC,g,b,0);wetMesh(SC,g,f,3)}
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.06;CAL_T.position.set(.030,.0004,.150);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(RUE,BRZ,ANL,EMB,PKN,MGN,TEC[0].G,TEC[1].G,CAL);
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpio();reflejoLigero();alcance();

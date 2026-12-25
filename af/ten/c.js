@@ -45,7 +45,7 @@ function sesLoad(s,x,f){if(!(x.D>19.5&&x.D<19.8&&x.T0>=18&&x.T0<=25&&x.a>.97&&x.
 const XMR=.004,ZMR=.166,CM=calAqui({esp:.95,P:[{q0:32,a:12,b:45,sal:V3(0,.026,0),lo:()=>LAB.D,m:()=>MX(XMR-LAB.D/2000,.0004,ZMR-.025,-Math.PI/2),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XMR+.004,.004,ZMR-.017),Math.max(.176,.145/K),-.05,1.02]:[V3(XMR+.018,.004,ZMR-.020),.098/K,-.06,1.02]}}]});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.10,.20],T:[.02,.24],P:[.10,.17]};
+const VW={S:[.12,.34],T:[.10,.40],P:[.12,.30]};
 function layout(){}
 // la rueda se gira arrastrando alrededor de su centro; un toque en la escala lleva la aguja a esa raya
 const angD=()=>{const p=planePt(V3(0,0,1),V3(CX,CY,ZDF));return p?Math.atan2(p.x-CX,p.y-CY):0};
