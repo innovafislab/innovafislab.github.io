@@ -1,3 +1,5 @@
+/* ================= el laboratorio, detrás ================= */
+salaH({az:3,k:.90});
 /* ================= los diapasones ================= */
 // Cada uno en su grupo: y = 0 es el fondo del arco que une las dos barras; las barras llegan hasta y = L. b: grosor de la barra en la dirección en que vibra (x); a: su otro lado; g: hueco entre las barras.
 // Las barras se doblan en el propio material: uVb.x, desplazamiento de los extremos (m); uVb.y, L. Las dos van en sentidos opuestos
@@ -20,20 +22,20 @@ const DG=[0,1].map(i=>horquilla(GG,{L:LAl,b:.0080,a:.0120,g:.0160,rs:.0040,ls:.0
 /* ================= soporte y base de los pequeños ================= */
 const YS=.0680,YR=.0470,YB=.0440,XR=.146,ZR=-.062,DXR=.0270,WR=[];for(let i=0;i<NS;i++)WR.push(V3(XR+(i-3)*DXR,YR,ZR)); // YS, YR: altura del fondo del arco en el soporte y en la base
 const SOP=new Body(GP);barrelBase(SOP,0,0,Math.PI*.80,YB,.0340);SOP.add(ring(.0026,.0064,.0280,.0450,.0005,30),M.nik);SOP.done();
-const mMad=(h,id)=>mat(h,.46,0,{grain:.00002,gs:.05,scr:.25,cloud:.25,id:'md'+id,wood:{ax:'lti'.includes(id)?'z':'x',k:id==='t'?1.35:1.8,s:1.15}}),MA0=mMad('#c99a63','b');
+const mMad=(h,id)=>mat(h,.46,0,{grain:.00002,gs:.05,scr:.25,cloud:.25,id:'md'+id,wood:{ax:'lti'.includes(id)?'z':'x',k:id==='t'?1.1:id==='l'?.8:1.3,s:1.15}}),MA0=mMad('#c2a078','b');
 const GBA=new THREE.Group();GP.add(GBA);const BAS=new Body(GBA);BAS.add(rbox(.2000,.0310,.0420,.0030,.010),MA0,MX(XR,.0165,ZR));for(const p of WR)BAS.add(ring(.0028,.0048,.0316,.0326,.0003,24),M.bra,MX(p.x,0,p.z)).add(cyl(.0029,.0316,.0322,.0001,18),M.blk2,MX(p.x,0,p.z));
 for(const s of[-1,1])for(const z of[-1,1])BAS.add(cyl(.0060,.0001,.0015,.0004,18),M.gom,MX(XR+s*.086,0,ZR+z*.014));
 BAS.add(new THREE.PlaneGeometry(.1980,.0160),mat('#ffffff',.6,0,{map:canvasTex(1980,160,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#2a1a0c';x.textAlign='center';x.textBaseline='middle';x.font='700 118px '+FONT;for(let i=0;i<NS;i++)x.fillText(String(i+1),w/2+(i-3)*270,h/2+8)}),transparent:true,depthWrite:false,nocast:true,id:'nb',order:3}),MX(XR,.0165,ZR+.02112));BAS.done();
 /* ================= las dos cajas de resonancia ================= */
 // Tablero de arriba claro y lados rojizos; un extremo abierto, hacia +z de la caja, y el otro cerrado. Van enfrentadas por la boca, como en la foto de la ficha: la A mira a +x y la B, a −x
-const CW=.0880,CH=.0540,CL=.1800,CT=.0050,CY=.0050,XB=.2350,YG=CY+CH+.0480,mTop=mMad('#dfc596','t'),mLad=mMad('#a8474a','l'),mInt=mMad('#c9a878','i'),CAJ=[0,1].map(i=>{const g=new THREE.Group();GG.add(g);const B=new Body(g),y0=CY,y1=CY+CH;
+const CW=.0880,CH=.0540,CL=.1800,CT=.0050,CY=.0050,XB=.2350,YG=CY+CH+.0480,mTop=mMad('#dccaa6','t'),mLad=mMad('#8f5049','l'),mInt=mMad('#c4ad88','i'),CAJ=[0,1].map(i=>{const g=new THREE.Group();GG.add(g);const B=new Body(g),y0=CY,y1=CY+CH;
  B.add(rbox(CW,CT,CL,.0010,.012),mTop,MX(0,y1-CT/2,0)).add(rbox(CW,CT,CL,.0010,.012),mInt,MX(0,y0+CT/2,0));for(const s of[-1,1])B.add(rbox(CT,CH-2*CT+.0006,CL-.0006,.0006,.012),mLad,MX(s*(CW/2-CT/2-.0002),(y0+y1)/2,0));B.add(rbox(CW-2*CT+.0004,CH-2*CT+.0004,CT,.0006,.012),mInt,MX(0,(y0+y1)/2,-CL/2+CT/2+.0004));
  for(const s of[-1,1])B.add(rbox(.0008,CH-2*CT-.0002,CL-.0060,.0002,.02),mInt,MX(s*(CW/2-CT-.0006),(y0+y1)/2,.0012));
  for(const s of[-1,1])for(const z of[-1,1])B.add(cyl(.0065,.0001,CY+.0004,.0008,18),M.gom,MX(s*(CW/2-.012),0,z*(CL/2-.014)));
  // taco torneado donde entra el pie
- B.add(lathe([[0,y1-.0004],[.0158,y1-.0004],[.0164,y1+.0034],[.0140,y1+.0062],[.0128,y1+.0120],[.0112,y1+.0180],[.0100,y1+.0215],[.0062,y1+.0235],[.0045,y1+.0235],[.0045,y1+.0225],[0,y1+.0225]],.0012,44),mMad('#b8763a','c'));
+ B.add(lathe([[0,y1-.0004],[.0158,y1-.0004],[.0164,y1+.0034],[.0140,y1+.0062],[.0128,y1+.0120],[.0112,y1+.0180],[.0100,y1+.0215],[.0062,y1+.0235],[.0045,y1+.0235],[.0045,y1+.0225],[0,y1+.0225]],.0012,44),mMad('#a97f55','c'));
  // tapón redondo de madera, enrasado con el tablero
- B.add(cyl(.0095,y1-.0010,y1+.0002,.0001,40),mMad('#c9a468','q'),MX(0,0,.0560));
+ B.add(cyl(.0095,y1-.0010,y1+.0002,.0001,40),mMad('#c4a87c','q'),MX(0,0,.0560));
  B.done();const r=new THREE.Mesh(new THREE.PlaneGeometry(.0260,.0260).rotateX(-Math.PI/2),mat('#ffffff',.6,0,{map:canvasTex(260,260,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#4a2a12';x.textAlign='center';x.textBaseline='middle';x.font='700 210px '+FONT;x.fillText('AB'[i],w/2,h/2+10)}),transparent:true,depthWrite:false,nocast:true,id:'ab'+i,order:3}));r.renderOrder=3;r.userData.noFit=true;r.position.set(i?.0270:-.0270,y1+.0004,-.0680);g.add(r);return {g,B,r}});
 /* ================= la pesa, en una barra del diapasón B ================= */
 const PES=new THREE.Group();GG.add(PES);const PEB=new Body(PES),XPB=-(.0080+.0040);{const w=.0080,h=.0120;for(const s of[-1,1])PEB.add(rbox(.0030,h,.0180,.0007,.006),M.ano,MX(s*(w/2+.0016),0,0));for(const s of[-1,1])PEB.add(rbox(w+.0062,h,.0030,.0007,.006),M.ano,MX(0,0,s*.0076));PEB.add(cyl(.0018,-.0100,-.0040,.0002,14),M.nik,mul(MX(0,0,0,0,0,-Math.PI/2))).add(lathe([[0,-.0165],[.0046,-.0165],[.0050,-.0158],[.0050,-.0108],[.0046,-.0100],[0,-.0100]],.0005,44,{mod:KN(18,.06),r0:.0042}),M.nik,mul(MX(0,0,0,0,0,-Math.PI/2)))}PEB.done();
@@ -57,10 +59,10 @@ rotulo(ITF,'INTERFAZ USB',.0400,.0064,MX(-.0020,.02375,0,0,Math.PI/2),'#2c5f93',
 /* ================= el mazo de goma ================= */
 // Origen, en el centro de la cabeza; el mango sale hacia −x; el eje de la cabeza es z
 const MAZ=new THREE.Group();SC.add(MAZ);const MAB=new Body(MAZ),HMZ=.0065,LMZ=.200;MAB.add(lathe([[0,-HMZ],[.0118,-HMZ],[.0132,-HMZ+.0018],[.0132,HMZ-.0018],[.0118,HMZ],[0,HMZ]],.0014,44),M.gom,AZ).add(cyl(.0044,-HMZ-.0002,HMZ+.0002,.0004,20),M.nik,AZ).add(cyl(.0017,-.1160,-.0040,.0003,14),M.ste,mul(MX(0,0,0,0,0,-Math.PI/2)));
-MAB.add(lathe([[0,-LMZ],[.0070,-LMZ],[.0098,-LMZ+.0060],[.0104,-LMZ+.0220],[.0080,-LMZ+.0560],[.0060,-LMZ+.0800],[.0050,-LMZ+.0880],[0,-LMZ+.0880]],.0020,36),mMad('#d9b06c','m'),mul(MX(0,0,0,0,0,-Math.PI/2)));MAB.done();
+MAB.add(lathe([[0,-LMZ],[.0070,-LMZ],[.0098,-LMZ+.0060],[.0104,-LMZ+.0220],[.0080,-LMZ+.0560],[.0060,-LMZ+.0800],[.0050,-LMZ+.0880],[0,-LMZ+.0880]],.0020,36),mMad('#d0b487','m'),mul(MX(0,0,0,0,0,-Math.PI/2)));MAB.done();
 /* ================= el ordenador portátil ================= */
 // motor/pc.js. PCX, PCM: el dibujo de la pantalla y su textura; PSC: su lámina
-const PC=portatil(SC),LPT=PC.g,LPB=PC.B,PCW=PC.W,PCD=PC.D,PW=1280,PH=800,PCC=PC.c,PCX=PC.x,PCM=PC.t,PSC=PC.P;
+const PC=portatil(SC),LPT=PC.g,LPB=PC.B,PCW=PC.W,PCD=PC.D,PW=1280,PH=800,PCC=PC.c,PCX=PC.x,PCM=PC.t,PSC=PC.P;RF.hide.push(PSC); // la mesa, satinada, no refleja la pantalla: salía una mancha azul
 /* ================= dónde va cada cosa, y los cables ================= */
 // LAY: una fila para la pantalla apaisada y otra para la vertical; en cada una, los diapasones pequeños y los grandes. g: grupo de los diapasones; r: cuánto está girado; d: ángulo de la línea que une las dos cajas, respecto a los diapasones; b: desplazamiento de la base de los pequeños; m: sensor, en la mesa y hacia dónde mira; i: interfaz y hacia dónde le sale el cable USB; pc: portátil; k: lado del portátil en el que se enchufa, y dónde
 const LAY=[[{g:[-.215,0],b:[-.010,-.068],m:[-.129,.039,-.91,-.41],i:[-.030,.010,-.05,-1],pc:[.205,-.070,-.30],k:[-1,.060]},
@@ -80,5 +82,5 @@ const AIR=[0,1].map(i=>{const g=new THREE.Group();g.visible=false;g.userData.noF
 CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAZ,PES,CAL,...DP.map(d=>d.G));
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpiaF();reflejoLigero();alcance();

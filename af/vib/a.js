@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-sala({az:4,k:.90});
+salaH({az:4,k:.90});
 /* ================= el montaje, junto al canto de la mesa ================= */
 // Los soportes y la zona de la luz, como en la foto del laboratorio (sujeta.js y lampara.js); el hilo va del gancho de la izquierda al dinamómetro, que tira de él desde el clavijero de la derecha.
 // Medidas (m): YC, altura del hilo sobre las cuñas; YE, la de sus extremos; XG, gancho; XF, final del hilo; XT, eje del clavijero + 6 mm; el cero de la escena está en la rendija. ZV: plano de las varillas de las mordazas; XVI, XM, XVD: sitio de cada mordaza
@@ -113,4 +113,4 @@ movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
 const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
 DEDO.H.scale.x*=-1;DEDO.mt.color=lin('#c8967c');
 // la mesa, sin manchas de sombra; en su reflejo, solo lo que se nota (mec_m2.js)
-mesaLisa();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();

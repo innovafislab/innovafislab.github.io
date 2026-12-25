@@ -53,7 +53,7 @@ const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(
 function setR(v){v=cl(v,-30,60);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.16,.20],T:[1.2,.56],P:[.34,.18]};
+const VW={S:[.16,.32],T:[1.2,.56],P:[.30,.30]};
 function layout(){coloca(TALL);CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];

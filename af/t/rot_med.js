@@ -1,5 +1,5 @@
 (()=>{const A=__app,g=9.8,out=[];const lin=(x,y)=>{const n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2}const m=sxy/sxx,b=my-m*mx;let s=0;for(let i=0;i<n;i++)s+=(y[i]-m*x[i]-b)**2;return {m,b,r:sxy/Math.sqrt(sxx*syy),em:Math.sqrt(s/(n-2)/sxx)}};
-const X=[],Y=[],V=[];let T=0;for(let k=1;k<=9;k++){const c=-k/100;let lo=1,hi=12;for(let i=0;i<30;i++){const v=(lo+hi)/2;A.S().v=v;A.steady();const y=A.LQU.uPc.value-.252;if(y>c)lo=v;else hi=v}A.setV(Math.round(lo*100)/100);A.steady();for(let i=0;i<400;i++)A.paso(.01);
+A.S().v=0;A.steady();const R0=A.LQU.uPc.value-A.LAB().y0;const X=[],Y=[],V=[];let T=0;for(let k=1;k<=9;k++){const c=-k/100;let lo=1,hi=12;for(let i=0;i<30;i++){const v=(lo+hi)/2;A.S().v=v;A.steady();const y=A.LQU.uPc.value-R0;if(y>c)lo=v;else hi=v}A.setV(Math.round(lo*100)/100);A.steady();for(let i=0;i<400;i++)A.paso(.01);
  const ts=[];for(let j=0;j<3;j++){A.crono();let q=0;while(A.S().n<100&&q++<2e4)A.paso(.01);let re=.12+.1*Math.random();for(let i=0;i<re/.01;i++)A.paso(.01);A.crono();ts.push(A.S().t);T+=A.S().t}
  const t=ts.reduce((a,b)=>a+b)/3,w=2*Math.PI*100/t;X.push(w*w);Y.push(c);V.push([k,A.S().v,...ts.map(v=>+v.toFixed(2)),+w.toFixed(2)])}
-const f=lin(X,Y),a=A.LAB().a;return {V,m:f.m,n:f.b,r:f.r,g:-a*a/(6*f.m),eg:a*a/6/f.m/f.m*f.em,a,T}})()
+const f=lin(X,Y),a=A.LAB().a;return {R0,V,m:f.m,n:f.b,r:f.r,g:-a*a/(6*f.m),eg:a*a/6/f.m/f.m*f.em,a,T}})()

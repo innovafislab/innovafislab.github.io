@@ -1,3 +1,6 @@
+/* ================= el laboratorio, detrás ================= */
+salaH({az:3,k:.90,jx:-.62});
+//@@FILE gen_n.js
 /* ================= el montaje, como en las fotos del 21 de abril de 2023 ================= */
 // Los aparatos son los de la práctica de Física Aplicada a la Ingeniería (common/fai_vib.js). Aquí, además, el vibrador se desplaza por la mesa hasta dejar 0,600 m de cuerda, la longitud se mide con la cinta métrica y el generador tiene todos sus mandos
 // La cuerda va según x, a la altura YC. XP: donde se apoya en la polea; AY: altura del eje de la polea; RCU, RGA: radio de la cuerda y de la circunferencia que describe su centro en la garganta; XE: el extremo de la mesa, con su canto de goma, contra el que se apoya la mordaza; ZH: el plano del portaplacas y de la mordaza, algo por delante del de la cuerda
@@ -15,7 +18,7 @@ const VMO=new THREE.Group(),VIB=new THREE.Group(),VAG=new THREE.Group();SC.add(V
 const PSO=new Body(SC),YHB=AY+mm(PLN.b-5.8);portaN(PSO,MX(XRO,YHB,ZH),2*PLN.g+.1,-38-YHB*1000);mordN(PSO,XE,ZH,SCN.edge.t*1000);PSO.done();
 const PLG=new THREE.Group();PLG.position.set(XP,AY,0);SC.add(PLG);const POL=poleaN(PLG);
 /* ================= la cuerda ================= */
-const CU=cuerda(SC,{n:240,r:RCU,col:'#1f1f22',env:'#2b2c31',em:0,ro:.78,op:2.1,vel:.045});CU.G.position.y=YC;
+const CU=cuerda(SC,{n:240,r:RCU,col:'#1f1f22',env:'#1d1e22',em:0,ro:.78,op:3.4,vel:.045});CU.G.position.y=YC;
 // Altura de la garganta de la polea a una distancia u de su punto más alto, contada desde la cuerda en reposo: por debajo no puede pasar
 const GAR=u=>u<RGA?Math.sqrt(RGA*RGA-u*u)-RGA:-1;
 /* ================= el portapesas de 10 g con una pesa de 10 g: los 20 g de la ficha ================= */
@@ -56,9 +59,9 @@ const CBK=[-.330,-.3075,-.285,-.2625,-.240],CAB=SIT.map(({g:[gx,gz,ga],v:va},t)=
   const linea=x0=>{const v=mul(MX(x0,0,0,0,va),bv),d=x0+.312;return [q(g,CLR-.003),q(g,CLR+.010,-.002),...(t?[L(.055+k*.020,.150+k*.006,.0170),L(.072+k*.022,.161+k*.009,.0044),L(.100+k*.025,.144+k*.008,.0024),L(.113+k*.026,.096,.0024),L(.109+k*.026,.020,.0024),L(.100+k*.026,-.060,.0024),...(k?[[-.006+.45*d,.0024,-.016],[-.066+.70*d,.0024,-.044],[-.126+d,.0024,-.057]]:[[-.012+.10*d,.0024,.066],[-.080+.60*d,.0024,.084],[-.140+d,.0024,.087]])]:
    [[X-.012,.0170,z+.026+k*.007],[X-.040,.0044,z+.031+k*.011],[gx-.044,.0024,z+.031+k*.012],...(k?[[-.170+.25*d,.0024,.306],[-.268+.60*d,.0024,.276],[-.336+d,.0024,.214]]:[[-.118+.10*d,.0024,.262],[-.158+.45*d,.0024,.206],[-.190+.75*d,.0024,.146]])]),q(v,CLR+.044,-.0440),q(v,CLR+.022,-.0190),q(v,CLR+.008,-.0030),q(v,CLR-.003)]},
    F=CBK.map(x0=>{const c=new THREE.TubeGeometry(relaja(new PathM(linea(x0),.0020),.0019,{}),112,.0019,9,false);if(x0===CBK[0])B.add(c,mt);return {p:c.attributes.position.array,n:c.attributes.normal.array}});return {mt,F}});B.done();C.done();for(const h of H)h.q=B.casters.find(m=>m.material===h.mt);
- {const m=mul(mg,MX(-.040,.0320,-.0650,0,Math.PI)),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.046,.000],[gx-.070,-.060],[gx-.062,-.200],[gx-.080,-.360]]);
+ {const m=mul(mg,MX(-.040,.0320,-.0650,0,Math.PI)),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.046,.000],[gx-.070,-.060],[gx-.062,-.200],[gx-.074,-.460],[gx-.080,TBL.z0]]);
   // en vertical sale por el extremo izquierdo de la mesa
-  else{cableRed(R,m);const x=TBL.x0,z=.190,y=.0034;cableAt(R,[q(0,.0380),q(-.0006,.0460),[-.0775,.0125,.1285],[-.098,y,.125],[-.140,y,.132],[-.220,y,.158],[-.380,y,.184],[x+.020,y,z],[x-.0040,.0024,z],[x-.0136,-.0110,z],[x-.0152,-.0600,z],[x-.0155,-.3200,z],[x-.0155,-.6480,z]],M.cab,.0032)}}R.g.userData.noFit=true;R.done();return {B,C,R,H}});
+  else{cableRed(R,m);const x=TBL.x0,z=.190,y=.0034;cableAt(R,[q(0,.0380),q(-.0006,.0460),[-.0775,.0125,.1285],[-.098,y,.125],[-.140,y,.132],[-.220,y,.158],[-.380,y,.184],...porBorde(z,x,.0032).map(([u,h,w])=>[w,h,u])],M.cab,.0032)}}R.g.userData.noFit=true;R.done();return {B,C,R,H}});
 // x: dónde está el vibrador
 function cables(x){const u=cl((x-CBK[0])/(CBK[4]-CBK[0]),0,1)*4,i=Math.min(3,Math.floor(u)),t=u-i;for(const {B,H} of CAB)for(const {q,F} of H){if(q.userData.x===x)continue;q.userData.x=x;const a=F[i],b=F[i+1],P=q.geometry.attributes.position,N=q.geometry.attributes.normal;for(let j=0;j<P.array.length;j++){P.array[j]=a.p[j]+(b.p[j]-a.p[j])*t;N.array[j]=a.n[j]+(b.n[j]-a.n[j])*t}P.needsUpdate=N.needsUpdate=true;B.deforma(q)}}
 function coloca(t){const {g,v}=SIT[+t];GNG.position.set(g[0],0,g[1]);GNG.rotation.y=g[2];VIB.rotation.y=v;CAB.forEach(({B,C,R},i)=>{const e=i===+t;for(const b of[B,C,R]){b.g.visible=e;b.g.position.y=e?0:-9;b.g.updateMatrixWorld(true)}})}coloca(TALL);
@@ -69,3 +72,5 @@ const CTA=cinta(SC,{L:.80}),RGG=CTA.g,ZRG=.0108,X00=-.340,ESA=.725,RRE=[[.112,-.
 CTA.g.traverse(q=>{if(q.isMesh)RF.hide.push(q)});
 // lo que se mueve: su sombra se calcula en cada fotograma. El vibrador, sus cables y la cinta se mueven poco: cuentan como fijos mientras están quietos, que da una sombra más limpia (SUEL; c.js)
 const SUEL=[VIB,RGG,...CAB.map(c=>c.B.g)];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));
+// la mesa, sin manchas de sombra
+mesaLisa();limpiaF();reflejoLigero();alcance();

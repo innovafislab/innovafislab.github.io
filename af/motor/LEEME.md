@@ -22,7 +22,26 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 - `node af/t/luz2.js` compara la luz al vuelo con la calculada entera.
 - Si al cambiar de parte salen a la mesa piezas que aún no tienen luz (los dos diapasones grandes), se verían negras un momento. `BAKE.request()` lo detecta (`BAKE.nuevo`) y `core.js` deja la imagen anterior hasta que la luz está: de 50 a 200 ms en el portátil. Las prácticas con su propio bucle tienen que mirarlo ellas.
 
-## La sala (`env.js`, `eng.js`)
+## El laboratorio detrás, y luz de fotografía (`salah.js`)
+
+Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobre la mesa de `fis_sala.js` (Laboratorio de Física), con el laboratorio desenfocado al fondo y el acabado de `fis_vis.js`. Así se pasa una práctica del motor 2 a este aspecto:
+
+1. `env.js` de la práctica, con una sola línea: `//@@FILE fis_env.js`.
+2. `scn.js`: el tablero (`tbl`) va de x −1,05 a 1,1 o 1,25 y de z −0,80 o −0,90 hasta unos 5 cm por delante del montaje; `tres:1180, mesa:{alb:[.170,.242,.330],col:'#7489a0'}, fov:40, peli:{ex:1.02}`.
+3. `mods`: fuera `mec_luz.js`; `fis_real.js`, `fis_fondo.js`, `fis_sala.js` y `salah.js` antes de `fis_vis.js`, y `mec_m2.js` después.
+4. `a.js` empieza con `salaH({az:…,k:.90})` y acaba con `mesaLisa();limpiaF();reflejoLigero();alcance();`.
+5. Los cables que caían por detrás de la mesa antigua acaban en `...porBorde(x,TBL.z0,radio)`.
+
+- `salaH`: como `sala`, pero vuelve a abrir el hueco del fregadero (`SCN.hole`) y dibuja la orilla del tablero antes que lo demás que es transparente. Con `sala` a secas, lo impreso en un vidrio que quede delante de la orilla de atrás sale cortado por una franja.
+- `limpiaF`: roces y polvo con mesura y varillas de acero claro. Como `limpio()`, pero vale también sin `phy.js`.
+- `az` gira el laboratorio. El aparato rojo del fondo se ve a −1,3° − `az`: hay que dejarlo donde no quede detrás de una pieza ni se refracte en un depósito.
+- `jx`: por dónde pasa la junta del tablero.
+- Los latones, azules y rojos que iban bien con la sala antigua salen aquí demasiado vivos: hay que rebajarlos.
+- `node af/t/med.js <práctica>` y `corre.sh` no cambian. Al añadir líneas a `a.js`, `python3 af/f/corre_lineas.py <práctica> <n> [desde]` (desde `af/f`) corre los números de las dos listas, y `python3 fis.py <práctica>` las vuelve a comprobar sin repetir las capturas.
+
+## La sala del motor (`env.js`, `eng.js`)
+
+Es la que sale si la práctica no trae la suya.
 
 - Mesa azul de laminado, pared de azulejo blanco a 11 cm de la mesa y luz de ventana. El panorama es propio: se calcula con `af/sala/sala.c` y `mkenv.py`.
 - La curva de tono no tiñe: lo blanco queda blanco. Los rojos y los naranjas muy vivos se apagan un poco solos (`rojo`, en `eng.js`), porque al profesor le parecían irreales («término medio»: ni gris ni saturado). Un material que ya tenía un rojo apagado casi no cambia. `SCN.mesa:{alb,col}` cambia el color de la mesa.
@@ -113,6 +132,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 - Una lámina de agua sigue el contorno de su recipiente, también en las esquinas: un rectángulo en una bandeja de esquinas redondeadas asoma por fuera (`PBN` en `af/vis`).
 - El líquido guarda su profundidad un milímetro más atrás que la cara de dentro del recipiente, que está en el mismo sitio. Si no, unas caras del vidrio la tapaban y otras no, y el agua salía con rayas verticales.
 - Un chorro mira más cerca cuanto más cerca está de su boca: si no, el tubo del que sale aparecía pintado en el agua.
+- La vena de un chorro no es un cilindro: su sección oscila al caer con las frecuencias de la tensión superficial, y esos relieves están quietos en el aire (`jet.js`, `uOnd`). Si las ondas viajan con el agua o crecen con el tiempo, acaba en picos.
 - La orilla del agua va suavizada en el propio programa (`al`, en `liquidMat`): donde el agua solo ocupa una parte del punto, solo tapa esa parte. Así no hay escalones tampoco mientras algo se mueve.
 - En una ventana de medida, la vista no sigue a lo que tiembla: se queda quieta mientras el agua no se aparte más de 1,5 mm (`sigue`, en `af/rot`). Si no, tiemblan la escala y los números en lugar del agua.
 - En una ventana de medida no debe colarse nada de lo que está en marcha: chorros, gotas, flechas de la capa naranja. Se ocultan al dibujarla y se devuelven después (`W`, en `af/vac/c.js`).
@@ -169,10 +189,14 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 
 | Archivo | Qué es | Práctica de ejemplo |
 |---|---|---|
-| `gen.js` | generador de funciones digital, con sus cuatro botones, su mando y sus bornes | `af/mod` |
+| `gen.js` | generador de funciones digital, con sus cuatro botones, su mando y sus bornes. El de `af/mod` es otro (`af/mod/gen_n.js`), el de Física Aplicada a la Ingeniería | `af/fai-cue` |
 | `acu.js` | amplificador de baja frecuencia y contador digital | `af/vib` |
 | `caja.js` | caja azul de sobremesa, con la quinta parte de triángulos | `af/vib` |
-| `polea.js` | polea con su pinza | `af/mod` |
+| `polea.js` | polea con su pinza (la de `af/mod` es la de `fai_vib.js`) | |
+| `sujeta.js` | nuez gris, pinza universal, mordaza de mesa y base de tonel, con la rosca de sus tornillos | `af/vib` |
+| `lampara.js` | lámpara, distribuidor de metacrilato en cruz y fotocélula | `af/vib` |
+| `pc.js` | ordenador portátil, con su pantalla en un lienzo | `af/ond` |
+| `pano.js` | paño blanco tendido en la mesa | `af/arq` |
 | `mano.js`, `mano_d.js` | la mano que pulsa una cuerda | `af/vib` |
 | `cro.js` | cronómetro amarillo | `af/vac` |
 | `cal.js`, `cinta.js` | calibre, y cinta métrica | `af/vac`, `af/mod` |
@@ -194,7 +218,7 @@ Cada archivo explica al principio cómo se usa.
 - Encuadre: de las piezas grandes, además de vértices salteados, cuentan los que más sobresalen en 60 direcciones (`DIRF`, en `fit.js`); antes, el canto de un disco se podía meter bajo el panel.
 - `bash af/t/sintaxis.sh [práctica…]`: monta las prácticas (todas, si no se dice cuáles) y comprueba que ningún nombre del motor choca con uno suyo. Pasarla antes de subir un cambio del motor.
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
-- `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js`: si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar.
+- `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js` (contando dentro lo que entra con `//@@FILE`): si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar; `corre_lineas.py` las corre.
 - `node af/t/<práctica>_beh.js`: se comporta como debe.
 - `NOSON=1` monta la página sin sonido. En las pruebas, `window.__draw=false` no dibuja y `__frz` congela la física.
 - `node af/t/tra.js <página> "A.diap(5)" /tmp/x az el dist x y z t0 dt n`: fotogramas de un movimiento. `vista.js`, lo mismo con un estado y varios puntos de vista; `hoja.py /tmp/x 3 640` los junta.

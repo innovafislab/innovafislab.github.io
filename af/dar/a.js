@@ -78,4 +78,4 @@ const RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:1.15,col:'#f4f3ee'})
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,VAS,CAL,RGG);
 // la mesa, sin manchas de sombra; en su reflejo, solo lo que se nota (mec_m2.js)
-mesaLisa();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();
