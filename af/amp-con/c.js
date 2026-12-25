@@ -99,18 +99,20 @@ const pegado=()=>p2(CMV.position,calM(0).elements)<.05&&CMV.position.y<HCA-.012|
 /* ================= disposición y cables ================= */
 // sitio de cada cosa: [x, z, giro]; bor: dónde va la pila para medir el grosor, [x, lo que se levanta al ir]; lad: para medir el lado, si en el suyo no hay sitio; con: hacia dónde sale la pila, para no tropezar; arc: lo que se separan las planchas de las placas al subir (m). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{ban:[-.125,-.170,-.34],mm:[.300,.140,-.10],pil:[-.205,.150,-.08],bor:[-.225,.012],cal:[.036,.312,1.36],reg:[-.040,.374,1.49],red:[.480,[]],rot:[-.012,.026]},
- T:{ban:[-.030,-.365,-.40],mm:[.180,.228,-.06],pil:[-.177,.135,-.05],bor:[-.190,.032],cal:[.050,.404,.06],reg:[-.306,.340,.03],red:[.370,[]],rot:[-.012,.026]}};
+ T:{ban:[-.035,-.405,-.36],mm:[.194,.258,-.03],pil:[-.190,.165,-.02],bor:[-.200,.032],cal:[.078,.452,.0],reg:[-.322,.392,0],red:[.370,[]],rot:[-.012,.026]}};
 let LK='';
 // por dónde pasan los cables. El de la placa móvil cae junto a ella, delante del banco, y sus puntos se corren con la placa; en el móvil, por detrás de la pila: así no cuelga por encima de ella ni en el camino de las planchas
 const enB=(x,z)=>{const p=hacia(BNC.W,x,0,z);return [p.x,p.z]},enP=(x,z)=>{const p=hacia(MM.W,x,0,z);return [p.x,p.z]};
 const VIA={S:{V:{f(){const a=MG.position.x+.030,x=t=>a+.055+(.205-a-.055)*t;return [enB(a,.132),enB(x(.40),.139),enB(x(.74),.133),enB(.205,.139),enP(-.186,.010),enP(-.166,.100),enP(-.104,.147),enP(.010,.155)]}},G:{f:()=>[[.075,.045],enP(-.168,.020),enP(-.150,.094),enP(-.094,.132),enP(.024,.140)]}},
- T:{V:{f(){const p=enB(MG.position.x+.034,.192),q=(t,b)=>[p[0]+(-.036-p[0])*t-.8*b,p[1]+(-.066-p[1])*t+.6*b],b=.08*Math.hypot(p[0]+.036,p[1]+.066);return [p,q(.34,b),q(.70,.8*b),[-.036,-.066],[-.013,.010],enP(-.187,.020),enP(-.169,.098),enP(-.108,.137),enP(.010,.143)]}},
-  G:{f:()=>[enB(.232,.095),[.122,-.126],[.080,-.112],[.030,-.098],[.007,-.040],enP(-.176,.020),enP(-.154,.090),enP(-.098,.126),enP(.024,.131)]}}};
+ T:{V:{f(){const p=enB(MG.position.x+.034,.192),q=(t,b)=>[p[0]+(-.030-p[0])*t-.8*b,p[1]+(-.072-p[1])*t+.6*b],b=.08*Math.hypot(p[0]+.030,p[1]+.072);return [p,q(.34,b),q(.70,.8*b),[-.030,-.072],[-.006,.030],enP(-.187,.020),enP(-.169,.098),enP(-.108,.137),enP(.010,.143)]}},
+  G:{f:()=>[enB(.232,.095),[.150,-.160],[.104,-.142],[.050,-.116],[.018,-.040],enP(-.176,.020),enP(-.154,.090),enP(-.098,.126),enP(.024,.131)]}}};
 function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);(k==='V'?HV:HZ).set(k,a,b,v.f?v.f():v.v,v)}
+// en vertical, un poco de aire a los lados
+DESK.more=()=>LK==='T'?[V3(-.358,0,.31),V3(.380,0,.345)]:[];
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);ponPila();ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0004,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');
  cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const r=(x,z,e)=>{const p=hacia(MM.W,x,0,z);return [p.x,p.z,MM.g.rotation.y,e]};rotula(RT,(LK==='S'&&ANCHA()&&!PM()?[r(.235,-.030,1.35),r(.030,.197,1.2)]:[]).concat([r(...L.rot,1)]))}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={get S(){return [.04,ANCHA()?.38:.44]},T:[.04,.60],P:[.04,.40]};
+const VW={get S(){return [.04,ANCHA()?.38:.44]},T:[0,.60],P:[0,.40]};
 function applyState(){MM.enc(S.bm.on);if(!CM.on)Object.assign(PLF,{k:0,a:0,e:1});CM.sync();enSitio();if(LK)cable('V');mide();invalidate()}
 function paso(dt){const a=midiendo(dt),b=mueve(dt);return a||b}
 // cargas y campo: la carga crece con la capacidad, porque el polímetro mide siempre con la misma tensión
