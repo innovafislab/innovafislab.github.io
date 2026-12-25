@@ -68,6 +68,8 @@ const HLG={pue:[PB]};
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g])g.userData.noFit=true;
 DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);return o};
 
+// La vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
+zoomA=(z=>(x,y,nd)=>{const d=D0,t=TG0.clone(),v=nd>dist&&D0?fitDesk({az,el}):null;if(v){D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg)}z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.userData.noFis=true;q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q},plano=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:lin(c),toneMapped:false,depthTest:false,transparent:true},o));
 /* ================= la cota de s y, en la segunda parte, la de la pantalla ================= */

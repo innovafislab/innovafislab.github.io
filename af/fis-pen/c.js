@@ -15,7 +15,7 @@ function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=d
   if(!GA.bien){const c=Math.abs(L*Math.sin(b))<RS;if(c!==D.co){D.co=c;c?GA.corta():GA.abre()}GA.paso(h)}
   else if(D.th<0&&b>=0){const tc=D.t-h*b/(b-D.th);if(D.lc!==null){const T=Math.round((tc-D.lc+gauss(.0008))*1000)/1000;D.v=T;if(D.T.length<5)D.T=[...D.T,T]}D.lc=tc}D.th=b}}
 /* ----- la mano, que aparta la esfera, la suelta y, si oscila, la para ----- */
-const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,PY-largo()*Math.cos(D.th),largo()*Math.sin(D.th)),V3(.18,.42,.90));
+const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,PY-largo()*Math.cos(D.th),largo()*Math.sin(D.th)),V3(0,0,1));
 function paso(dt){if(dt<=0)return true;let mv=false;D.vl=0;
  if(D.l!==S.l){const d=S.l-D.l,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.0006,Math.min(1.6*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.l=Math.abs(d)<=.0006?S.l:D.l+q;D.vl=q/dt;mv=true}
  if(TEC.paso(dt))mv=true;
