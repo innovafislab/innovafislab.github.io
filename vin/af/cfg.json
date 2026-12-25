@@ -253,7 +253,8 @@
    137,
    2792
   ],
-  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> w <tspan font-family=\"KaTeX_Main\">−</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan>g V"
+  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> w <tspan font-family=\"KaTeX_Main\">−</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan>g V",
+  "corner": "TR"
  },
  "ten": {
   "file": "app-flu-tension-superficial.html",
@@ -274,7 +275,8 @@
    137,
    2792
   ],
-  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">4</tspan>π R σ"
+  "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">4</tspan>π R σ",
+  "corner": "TL"
  },
  "den": {
   "file": "app-flu-densidad-temperatura.html",
@@ -295,7 +297,8 @@
    137,
    2792
   ],
-  "eq": "ρ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">[1 −</tspan> α<tspan font-family=\"KaTeX_Main\">(</tspan>T <tspan font-family=\"KaTeX_Main\">−</tspan> T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">)]</tspan>"
+  "eq": "ρ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">[1 −</tspan> α<tspan font-family=\"KaTeX_Main\">(</tspan>T <tspan font-family=\"KaTeX_Main\">−</tspan> T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">)]</tspan>",
+  "corner": "TR"
  },
  "mod": {
   "file": "app-flu-modos-normales.html",
@@ -316,7 +319,8 @@
    137,
    2792
   ],
-  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>"
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>",
+  "corner": "TR"
  },
  "vib": {
   "file": "app-flu-vibracion-cuerdas.html",
@@ -359,7 +363,8 @@
    137,
    2792
   ],
-  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">b</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">|</tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">1</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">− </tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">|</tspan>"
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">b</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">|</tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">1</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">− </tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">|</tspan>",
+  "corner": "TR"
  },
  "cua-ger": {
   "file": "app-cua-banda-germanio.html",
