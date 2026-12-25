@@ -42,6 +42,11 @@ const AYT={
   'Sujetan la polea al borde de la mesa. Si se movieran, cambiaría la longitud que vibra y con ella todas las frecuencias.',
   'Clamp and holder',
   'They hold the pulley on the edge of the table. If they moved, the vibrating length would change and all the frequencies with it.'],
+ tor:['ten',
+  'Tornillo de la mordaza',
+  'Aprieta la mordaza contra el tablero, por debajo. Si queda flojo, la polea cede un poco con el tirón de la cuerda y la longitud cambia.',
+  'Screw of the clamp',
+  'It presses the clamp against the table top, from below. If it is loose, the pulley gives way a little under the pull of the string and the length changes.'],
  pes:['ten',
   'Portapesas y pesa',
   '20 g entre los dos. Su peso es la tensión de la cuerda: <i>T</i> = <i>M</i><i>g</i>. Con más masa las ondas irían más deprisa y todos los modos subirían de frecuencia, como al tensar una cuerda de guitarra.',
@@ -117,7 +122,8 @@ const AYT={
  for(let i=0;i<10;i++){L['vie'+i]=ayP('vie',{n:1,sol:true,si:()=>MD().v.length>i,z:zEsf(0,0,0,1,SC,()=>{const q=MD().v,[x,a]=q[i]||[0,1e-4];return T1.makeScale(.40*(XP-X0)/Math.max(1,q.length),a+.0015,.3*a+.002).setPosition(x,YC,0)})});
   L['nod'+i]=ayP('nod',{n:2,sol:true,si:()=>MD().n.length>i,z:zEsf(0,0,0,.0065,SC,()=>T1.makeTranslation(MD().n[i]||0,YC,0))})}
  L.var=ayP('var',{p:[EJB]});L.bov=ayP('bov',{p:[VBO],z:VBN.bor.map(m=>zCil('z',-.004,.012,.008,0,0,VIB,m))});
- L.pol=ayP('pol',{p:[POL]});L.mor=ayP('mor',{p:[PSO]});L.pes=ayP('pes',{p:[PEB]});
+ L.pol=ayP('pol',{p:[POL]});// de la mordaza, lo que se ve por encima y por fuera del tablero; debajo, el mango de su tornillo
+ L.mor=ayP('mor',{p:[PSO],z:[zCaja(-1,1,0,1,-1,1,SC),zCaja(XE,1,-1,0,-1,1,SC)]});L.tor=ayP('tor',{sol:true,z:zCaja(XE-.037,XE-.002,-.129,-.103,-.006,.014,SC)});L.pes=ayP('pes',{p:[PEB]});
  L.dsp=ayP('dsp',{p:['dsp']});['sub','baj','cif','ond'].forEach((k,i)=>L[k]=ayP(k,{p:['b'+i]}));L.amp=ayP('amp',{p:[KNB]});L.bog=ayP('bog',{p:[GEN],z:GN.out.map(([x,y,z])=>zCil('z',z-.006,z+.014,.009,x,y,GNG))});L.isw=ayP('isw',{p:[GN.sb]});
  L.cro=cb('cro',[VM.roj,VM.caR]);L.caz=cb('caz',[VM.mar,VM.caA]);L.red=ayP('red',{p:CAB.map(c=>c[1])});
  ayuda({AP,L,ini:AYINI});ayE(['cue'],true)}
