@@ -13,11 +13,14 @@
   "fai_sop.js",
   "fai_mal.js",
   "fai_vib.js",
-  "fai_cod.js"
- , "fai_lej.js", "tfe_ayu.js" ],
+  "canal.js",
+  "fai_cod.js",
+  "fai_lej.js",
+  "tfe_ayu.js"
+ ],
  "aug": "Cámara|lenta",
  "augsvg": "<svg width=\"22\" height=\"14\" viewBox=\"0 0 22 14\" aria-hidden=\"true\"><path d=\"M1.500 7 C4.500 -.500 8 -.500 11 7 S17.500 14.500 20.500 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.600\" stroke-linecap=\"round\"/><path d=\"M1.500 7 C4.500 14.500 8 14.500 11 7 S17.500 -.500 20.500 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.100\" stroke-linecap=\"round\" stroke-dasharray=\"2 2.200\"/></svg>",
- "aria": "Montaje en 3D: una cuerda elástica horizontal, unida por un extremo a un vibrador mecánico y tensada en el otro por una pesa que cuelga de una polea; delante, el generador de funciones, con la frecuencia en cifras rojas; la cuerda vibra y dibuja los husos de la onda estacionaria",
+ "aria": "Montaje en 3D: una cuerda elástica horizontal, unida por un extremo a un vibrador mecánico y tensada en el otro por una pesa que cuelga de una polea; la cuerda vibra y dibuja los husos de la onda estacionaria; detrás, sobre la canaleta de enchufes de la mesa, el generador de funciones, con la frecuencia en cifras rojas",
  "lab": "fai",
  "labn": "Física Aplicada a la Ingeniería"
 }

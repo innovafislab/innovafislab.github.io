@@ -43,14 +43,19 @@
    "la banda que barre la cuerda y el trozo que sigue por la polea: es la misma cuerda"
   ],
   [
-   "cableRed",
+   "clavR",
+   "genD",
+   "clavijas metidas en sus bornes"
+  ],
+  [
+   "enchufado",
    "genD",
    "toma de la red en la espalda del generador"
   ],
   [
-   "clavR",
-   "genD",
-   "clavijas metidas en sus bornes"
+   "enchufado",
+   "enchufe",
+   "la clavija, metida en el enchufe de la canaleta"
   ]
  ],
  "sujeto": [],

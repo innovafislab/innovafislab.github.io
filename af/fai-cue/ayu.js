@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué es cada cosa y qué hace ================= */
 // La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-const AYA={cue:['Cuerda','String'],vib:['Vibrador','Vibrator'],ten:['Tensión de la cuerda','Tension of the string'],gen:['Generador de funciones','Function generator'],cab:['Cables','Wires']};
+const AYA={cue:['Cuerda','String'],vib:['Vibrador','Vibrator'],ten:['Tensión de la cuerda','Tension of the string'],gen:['Generador de funciones','Function generator'],cab:['Cables','Wires'],can:['Canaleta de enchufes','Socket trunking']};
 const AYT={
  cue:['cue',
   'Cuerda',
@@ -97,6 +97,11 @@ const AYT={
   'Enciende y apaga el generador. Al apagarlo, la cuerda se para enseguida: pierde energía todo el tiempo, con el aire y en los apoyos, y ya nadie se la repone.',
   'Power switch',
   'It turns the generator on and off. When it is turned off, the string stops at once: it loses energy all the time, to the air and at its ends, and nothing makes up for it any more.'],
+ can:['can',
+  'Canaleta de enchufes',
+  'Recorre la mesa por detrás y lleva por dentro los hilos de la red hasta los enchufes. Encima se ponen los aparatos en los que no se mide, y así la mesa queda libre para la cuerda.',
+  'Socket trunking',
+  'It runs along the back of the table and takes the mains wires inside it to the sockets. The instruments that are not measured on go on top of it, and so the table is left clear for the string.'],
  cro:['cab',
   'Cable rojo',
   'Lleva la corriente del generador al vibrador. Como es alterna, va y viene muchas veces por segundo.',
@@ -117,13 +122,13 @@ const AYT={
 {const L={},T1=new THREE.Matrix4(),
  // los nodos y los vientres que hay ahora, de lo que se abre la cuerda en cada punto: v, [x, cuánto]; n, x. Si apenas se abre, ninguno
  MD=(()=>{let k0='',R={v:[],n:[]};return()=>{const A=D.A,M=D.mx,k=(M*1e5|0)+' '+(A[N0>>2]*1e5|0);if(k!==k0){k0=k;R={v:[],n:[]};if(M>.0025)for(let i=3;i<N0-2;i++){const x=X0+(XP-X0)*i/N0;if(A[i]>=A[i-1]&&A[i]>A[i+1]&&A[i]>.6*M)R.v.push([x,A[i]]);if(A[i]<=A[i-1]&&A[i]<A[i+1]&&A[i]<.3*M&&R.v.length)R.n.push(x)}while(R.n.length&&R.n.length>=R.v.length)R.n.pop()}return R}})(),
- cb=(k,M)=>ayP(k,{p:CAB.map(c=>c[0]),mat:M}),
- AP={cue:ayA('cue',{p:[CU.G]}),vib:ayA('vib',{p:[VBO]}),gen:ayA('gen',{p:[GNG]}),ten:ayA('ten'),cab:ayA('cab')};
+ cb=(k,M)=>ayP(k,{p:[CAB[0]],mat:M}),
+ AP={cue:ayA('cue',{p:[CU.G]}),vib:ayA('vib',{p:[VBO]}),gen:ayA('gen',{p:[GNG]}),can:ayA('can',{p:[CNB]}),ten:ayA('ten'),cab:ayA('cab')};
  for(let i=0;i<10;i++){L['vie'+i]=ayP('vie',{n:1,sol:true,si:()=>MD().v.length>i,z:zEsf(0,0,0,1,SC,()=>{const q=MD().v,[x,a]=q[i]||[0,1e-4];return T1.makeScale(.40*(XP-X0)/Math.max(1,q.length),a+.0015,.3*a+.002).setPosition(x,YC,0)})});
   L['nod'+i]=ayP('nod',{n:2,sol:true,si:()=>MD().n.length>i,z:zEsf(0,0,0,.0065,SC,()=>T1.makeTranslation(MD().n[i]||0,YC,0))})}
  L.var=ayP('var',{p:[EJB]});L.bov=ayP('bov',{p:[VBO],z:VBN.bor.map(m=>zCil('z',-.004,.012,.008,0,0,VIB,m))});
  L.pol=ayP('pol',{p:[POL]});// de la mordaza, lo que se ve por encima y por fuera del tablero; debajo, el mango de su tornillo
  L.mor=ayP('mor',{p:[PSO],z:[zCaja(-1,1,0,1,-1,1,SC),zCaja(XE,1,-1,0,-1,1,SC)]});L.tor=ayP('tor',{sol:true,z:zCaja(XE-.037,XE-.002,-.129,-.103,-.006,.014,SC)});L.pes=ayP('pes',{p:[PEB]});
  L.dsp=ayP('dsp',{p:['dsp']});['sub','baj','cif','ond'].forEach((k,i)=>L[k]=ayP(k,{p:['b'+i]}));L.amp=ayP('amp',{p:[KNB]});L.bog=ayP('bog',{p:[GEN],z:GN.out.map(([x,y,z])=>zCil('z',z-.006,z+.014,.009,x,y,GNG))});L.isw=ayP('isw',{p:[GN.sb]});
- L.cro=cb('cro',[VM.roj,VM.caR]);L.caz=cb('caz',[VM.mar,VM.caA]);L.red=ayP('red',{p:CAB.map(c=>c[1])});
+ L.cro=cb('cro',[VM.roj,VM.caR]);L.caz=cb('caz',[VM.mar,VM.caA]);L.red=ayP('red',{p:[CAB[1]]});
  ayuda({AP,L,ini:AYINI});ayE(['cue'],true)}
