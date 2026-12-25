@@ -62,11 +62,11 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.09,.35],T:[-.05,.35],P:[-.09,.33]};
 function layout(){CRG.position.set(.168,0,.166);CRG.rotation.y=-.30;PES[1].s.set(-.018,.0001,.158);PES[1].sa=1.1;PES[2].s.set(.020,.0001,.166);PES[2].sa=-.5;PES[0].s.set(-.05,.0001,.16);RNU[0].position.x=-.058;RNU[1].position.x=.052;for(const q of RNU)q.position.z=.084;if(D.Me)wSync()}
-const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.215,.05,1.0]}};
+const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,dcl:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.215,.05,1.0]}};
 for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,YS-.660,0),.36,-.10,.30]};KEYS[n]={dbl:()=>[V3(NU[i].g.position.x,NU[i].g.position.y,0),.26,-.10,.12]};tag(ORO[i].B,k);tag(NU[i].B,n);tag(HA[i].B,n);tag(HB[i].B,n);tag(HV[i].B,n)}
 // cada base lleva su varilla y su nuez: arriba, la nuez; abajo, la base
 for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}
-tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={tap(){if(!j)return;const on=PUE().includes(j);setM(S.M+(on?-1:1)*p.m)},dbl:()=>D.pi.includes(j)?KEYS.por.dbl():[p.g.position.clone(),.24,-.1,.55]}});
+tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={dcl:()=>!j,tap(){if(!j)return;const on=PUE().includes(j);setM(S.M+(on?-1:1)*p.m)},dbl:()=>D.pi.includes(j)?KEYS.por.dbl():[p.g.position.clone(),.24,-.1,.55]}});
 CR.teclas();
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
