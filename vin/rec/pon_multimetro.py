@@ -11,6 +11,8 @@ for q,y in(('TP',124),('TN',228),('T1',368),('T2',452)):cam(q+': { x: 158, y: %d
 cam('plug: { x: 650, y: 548, jack: null }, probe: { x: 688, y: 640, pad: null }','plug: { x: 694, y: 84, jack: null }, probe: { x: 778, y: 252, pad: null }')
 cam('plug: { x: 744, y: 548, jack: null }, probe: { x: 782, y: 640, pad: null }','plug: { x: 694, y: 332, jack: null }, probe: { x: 778, y: 500, pad: null }')
 cam('park = { red: [650, 548], black: [744, 548] }','park = { red: [694, 84], black: [694, 332] }')
+# el borne de abajo de R4 también se puede tocar con la punta
+if 'N2: {' not in s:cam('N: { x: 240, y: 468, n: "N", l: "N" },','N: { x: 240, y: 468, n: "N", l: "N" }, N2: { x: 590, y: 468, n: "N", l: "N", d: -26 },')
 d=s.index('<defs>',s.index('<svg id="mm"'));e=s.index('</defs>',d)
 s=s[:d]+'''<defs>
         <linearGradient id="gVid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
