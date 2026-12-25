@@ -97,9 +97,9 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
   B.push(MX(.0440,HT,-.0600));B.add(cuTaco(.0240,.0004,.0022),M.blk2,MX(-.0030,-.0001,0)).add(rbox(.0012,.0150,.0110,.0004,.01),M.nik,MX(.0036,.0075,0)).add(rbox(.0012,.0150,.0110,.0004,.01),M.nik,MX(-.0036,.0075,0)).add(rbox(.0084,.0012,.0110,.0004,.01),M.nik,MX(0,.0150,0)).add(cyl(.0015,.0150,.0215,.0003,14),M.nik).add(cyl(.0034,.0212,.0236,.0006,20),M.nik).add(cuTaco(.0011,.0008,.0052),M.blk2,MX(0,.0236,0,0,.5));B.pop();
   const av=(k,m)=>cuRot(B,.0840,.0330,7,(x,a,b)=>{const c='#3c4046';x.strokeStyle=c;x.lineWidth=.55;x.lineJoin='round';for(const [u,f] of[[60,0],[74,1]]){x.beginPath();x.moveTo(u,6);x.lineTo(u+6.4,17.4);x.lineTo(u-6.4,17.4);x.closePath();x.stroke();if(f)for(const d of[-1.9,0,1.9]){x.beginPath();x.moveTo(u+d,16);x.bezierCurveTo(u-1+d,14.4,u+1+d,13,u+d,11.4);x.stroke()}else{x.fillStyle=c;cuT(x,'!',u,16,6,'center',700)}}x.fillStyle=c;cuT(x,'Alta temperatura',3,13.6,5.2,'left',600);cuT(x,'No tocar',3,21,5.2,'left',600)},id+k,m);
   av('t',MX(-.0640,HT+.0002,-.0800,-Math.PI/2,Math.PI/2));av('t',MX(W/2+.0002,HB+.1560,-.0480,0,Math.PI/2).multiply(MX(0,0,0,0,0,Math.PI/2)))}
- // espalda: tornillos de la ventana, toma de red, fusible y placa
+ // espalda: tornillos de la ventana, toma de red y placa
  for(const x of[-37,37])for(const y of[wy-72,wy+72]){tornC(B,mul(MX(mm(x),HB+mm(y),-D-.0004),MX(0,0,0,-Math.PI/2)),.0024,'cruz',M.nik,x+y);tornC(B,MX(-W/2,HB+mm(y),-D/2+mm(x),0,0,Math.PI/2),.0024,'cruz',M.nik,x*2+y)}
- B.push(MX(0,F,-D+.002,0,Math.PI));placaC(B,.0440,.0260,['Estufa','230 V ~','800 W'],'esp'+id,MX(-.0420,.0270,.0004));B.add(lathe([[0,0],[.0076,0],[.0076,.0034],[.0066,.0044],[.0066,.0090],[0,.0096]],.0006,28),M.pla,mul(MX(-.0050,.0260,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-.0050,.0260,.0096,0,0,.4));B.pop();
+ B.push(MX(0,F,-D+.002,0,Math.PI));placaC(B,.0440,.0260,['Estufa','230 V ~','800 W'],'esp'+id,MX(-.0420,.0270,.0004));B.pop();
  // la resistencia, el tubo y la espalda de la placa (common/cua_tfh.js)
  const T=O.T=new THREE.Group();T.position.set(HTX.x,0,HTX.z);g.add(T);tfhDentro(B);tfhTubo(B,T,O);
  // frente de la base
