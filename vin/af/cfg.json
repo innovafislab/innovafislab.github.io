@@ -239,14 +239,14 @@
   "h4": "Densidad por el principio de Arquímedes",
   "name": "flu-arquimedes",
   "view": [
-   -0.22,
-   0.24,
+   -0.2,
+   0.3,
    0.6,
-   0.085,
-   0.105,
+   0.115,
+   0.092,
    0
   ],
-  "js": "__app.dinam(2);__app.esfera(3);for(let i=0;i<200;i++)__app.paso(.05);__app.setH(.345);for(let i=0;i<200;i++)__app.paso(.05);window.__frz=true;",
+  "js": "__app.dinam(1);__app.esfera(2);for(let i=0;i<200;i++)__app.paso(.05);__app.setH(.449);for(let i=0;i<300;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
   "crop": [
    30,

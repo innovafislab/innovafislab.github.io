@@ -1,12 +1,12 @@
 
 /* ================= estado y física ================= */
-const G=9.8,ROW=998.2,ROS=[1400,2705,7850,8500,11340],LRE=LT0+LGA+LHI+YOJ,HTOP=VH+.012+R0+LRE+.102,HLOW=.0022+R0+.007+LRE+.003,XMX=.102,ZF=.0024+R0; // LRE: de donde cuelga el dinamómetro al centro de la esfera, sin carga; XMX: tope del indicador; ZF: altura del centro con la esfera apoyada en el fondo
+const G=9.8,ROW=998.2,ROS=[2700,7870,8450,8960,11340],LRE=GAN+HCW,HTOP=VH+.012+R0+LRE+.102,HLOW=.0022+R0+.007+LRE+.003,XMX=.102,ZF=.0024+R0; // LRE: de donde cuelga el dinamómetro al centro de la esfera, sin carga; XMX: tope del indicador; ZF: altura del centro con la esfera apoyada en el fondo
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: diámetro (mm) y densidad de cada esfera y calibración de cada dinamómetro
-function newLab(){return {D:ROS.map(()=>42+(rnd()-.5)*.36),r:ROS.map((r,i)=>r*(1+(rnd()-.5)*(i===0?.03:.012))),k:DIN.map(()=>1+(rnd()-.5)*.010)}}
-let LAB=newLab();const SESV=1;
-// al abrir: la esfera de aluminio, colgada del dinamómetro de 2 N, fuera del agua
-const H00=HTOP-.030,initState=()=>({e:1,d:1,h:H00,m:1,q:30}); // esfera y dinamómetro elegidos, altura del brazo (m), esfera que se mide y abertura del calibre (mm)
-let S=initState();const D={e:1,d:1,h:H00,x:0,v:0,z:0,y:VA0,t:0,tr:0,oe:1,od:1,rip:0,F:0,E:0,busy:false};
+function newLab(){return {D:ROS.map(()=>35+(rnd()-.5)*.34),r:ROS.map(r=>r*(1+(rnd()-.5)*.012)),k:DIN.map(()=>1+(rnd()-.5)*.010)}}
+let LAB=newLab();const SESV=2;
+// al abrir: la esfera de aluminio, colgada del dinamómetro de 1 N, fuera del agua
+const H00=HTOP-.030,initState=()=>({e:0,d:0,h:H00,m:0,q:45}); // esfera y dinamómetro elegidos, altura del brazo (m), esfera que se mide y abertura del calibre (mm)
+let S=initState();const D={e:0,d:0,h:H00,x:0,v:0,z:0,y:VA0,t:0,tr:0,oe:0,od:0,rip:0,F:0,E:0,busy:false};
 const rad=i=>LAB.D[i]/2000,vol=i=>4/3*Math.PI*rad(i)**3,pes=i=>LAB.r[i]*vol(i)*G,casq=(z,y,r)=>{const d=cl(y-z+r,0,2*r);return Math.PI*d*d*(3*r-d)/3};
 // nivel del agua y volumen sumergido con el centro de la esfera a la altura z
 function nivel(z,r){let y=VA0,v=0;for(let k=0;k<6;k++){v=casq(z,y,r);y=VA0+v/VAC}return [y,v]}
@@ -19,14 +19,17 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.0025)),h
   if(D.x>XMX){D.x=XMX;D.v=Math.min(0,D.v)*-.2}if(D.x<0){D.x=0;D.v=0}const zf=ZF-R0+r;if(D.h-LRE-D.x<zf){D.x=Math.max(0,D.h-LRE-zf);D.v=0}D.y=y;D.E=E}
  D.z=D.h-LRE-D.x;D.F=Kd*D.x;const moj=!sue&&D.z-r<D.y&&D.z+r>D.y-.004;D.rip+=((moj?Math.min(1,Math.abs(D.z-z0)/Math.max(dt,.004)/.05):0)-D.rip)*Math.min(1,dt*(moj?8:2.2));
  D.t+=dt;if(Math.abs(D.v)>2e-5||D.rip>.015)mv=true;if(CM.paso(dt))mv=true;wSync();return mv}
+// GYE: hacia dónde queda el taladro de la esfera colgada: el cordón pasa por encima del alambre del gancho, así que va atravesado a él
+const GYE=GYA-Math.PI/2;VA.W.u.uHi.value.set(Math.cos(GYE),-Math.sin(GYE));
 // de la mesa al gancho o del gancho a la mesa: por un arco, sin atravesar nada
 const arco=(a,b,t,al)=>{const s=ease(t);return a.clone().lerp(b,s).add(V3(0,al*Math.sin(Math.PI*s),0))};
 // un dinamómetro se descuelga hacia arriba, hasta librar la punta del gancho del brazo, y se tumba por el camino; para colgarlo, al revés
 const descuelga=(A,B,u)=>ruta([A,V3(A.x,A.y+.013,A.z),V3(A.x+.012,A.y+.017,A.z+.024),A.clone().lerp(B,.5).add(V3(0,.05,.10)),V3(B.x,B.y+.045,B.z+.010),B],ease(u)),tumba=(q,u)=>q.copy(Q1).slerp(QT,ease(cl((ease(u)-.10)/.70,0,1)));
 function wSync(){const t=D.t%1000,hz=D.h;ARM.position.y=hz;const s=D.tr,cam=s>0&&D.oe!==D.te,cad=s>0&&D.od!==D.td,on=!(cam||cad);
  for(let i=0;i<3;i++){const q=DIN[i],hang=s>0?(i===D.od&&i===D.td):i===D.d;q.set(hang?D.x:0);if(hang){q.g.position.set(0,hz,0);q.g.quaternion.copy(Q1)}else if(s>0&&(i===D.od||i===D.td)){const sale=i===D.od,u=sale?cl(s/.72,0,1):cl((s-.28)/.72,0,1),A=V3(0,hz,0);const w=sale?u:1-u;q.g.position.copy(descuelga(A,DT[i],w));tumba(q.g.quaternion,w)}else{q.g.position.copy(DT[i]);q.g.quaternion.copy(QT)}}
- const C=V3(0,hz-LRE-D.x,0);for(let i=0;i<NE;i++){const g=ESF[i].g;g.rotation.x=0;if(s>0){if(i===D.oe&&i===D.te){const u=s<.5?cl(s/.5,0,1):cl((1-s)/.5,0,1);g.position.copy(cad?arco(C,V3(.075,hz-LRE,.05),u,0):C)}else if(i===D.oe){g.position.copy(arco(C,WH[i],cl(s/.72,0,1),.06))}else if(i===D.te)g.position.copy(arco(WH[i],C,cl((s-.28)/.72,0,1),.06));else g.position.copy(WH[i])}else g.position.copy(i===D.e?C:WH[i]);const u=CM.u[i];if(u>0){g.position.copy(arco(g.position,V3(XME,rad(i),ZME),u,.05));g.rotation.x=-1.05*ease(cl((u-.2)/.6,0,1))}}
- HIL.visible=s===0&&!CM.u[D.e];HIL.position.set(0,hz-D.x,0);
+ // cada esfera: dónde está, hacia dónde queda el taladro (g.rotation.y) y cómo cae su cordón (k: 0, estirado; 1, suelto). Por el aire va colgada de él
+ const C=V3(0,hz-LRE-D.x,0);for(let i=0;i<NE;i++){const g=ESF[i].g,W=WH[i];W.y=PAN.y+rad(i);let w=0;if(s>0){if(i===D.oe&&i===D.te){const u=s<.5?cl(s/.5,0,1):cl((1-s)/.5,0,1);g.position.copy(cad?arco(C,V3(.075,hz-LRE,.05),u,0):C)}else if(i===D.oe)g.position.copy(arco(C,W,w=cl(s/.72,0,1),.06));else if(i===D.te)g.position.copy(arco(C,W,w=1-cl((s-.28)/.72,0,1),.06));else{g.position.copy(W);w=1}}else{w=i===D.e?0:1;g.position.copy(w?W:C)}
+  let k=ease(cl((w-.62)/.38,0,1)),y=GYE+(WY[i]-GYE)*ease(w);const u=CM.u[i];if(u>0){g.position.copy(arco(g.position,V3(XME,rad(i),ZME),u,.05));k=Math.max(k*(1-ease(cl(u/.30,0,1))),ease(cl((u-.66)/.34,0,1)));y+=(YME-y)*ease(u)}g.rotation.y=y;CUE[i].set(k)}
  VA.W.u.uHl.value=D.y;VA.W.visible=true;CAU.upd(D.y);{const q=ESF[D.e].g.position,i=s>0||CM.u[D.e]>0?-1:D.e;VA.W.u.uOb.value.set(q.x,i<0?9:q.y,q.z,rad(D.e))}VA.W.u.uRp.value.set(.0011*D.rip,t*30,0,0);if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setH(v){v=cl(v,HLOW,HTOP);if(v===S.h)return;S.h=v;sig()}
@@ -34,11 +37,11 @@ function esfera(i){if(CM.on){CM.ir(i);return}if(i===S.e)return;S.e=i;sig()}
 function dinam(i){if(i===S.d)return;S.d=i;sig()}
 function applyState(){D.tr=0;D.e=S.e;D.d=S.d;D.h=S.h;D.v=0;const K=DIN[D.d].n/.1*LAB.k[D.d];D.x=.02;for(let i=0;i<400;i++){const r=rad(D.e),z=D.h-LRE-D.x,[y,v]=nivel(z,r);let x=cl((pes(D.e)-ROW*v*G)/K,0,XMX);const zf=ZF-R0+r;if(D.h-LRE-x<zf)x=Math.max(0,D.h-LRE-zf);D.x+=(x-D.x)*.2;D.y=y;D.E=ROW*v*G}D.z=D.h-LRE-D.x;D.F=K*D.x;D.rip=0;for(let i=0;i<NE;i++)ESF[i].B.g.scale.setScalar(LAB.D[i]/2000/R0);CM.sync();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.every(v=>v>p&&v<q);if(!(ok(x.D,NE,41,43)&&ok(x.r,NE,1000,13000)&&ok(x.k,3,.9,1.1)))return;LAB={D:x.D,r:x.r,k:x.k};const e=Math.round(f('e',0,4,1)),d=Math.round(f('d',0,2,1)),m=Math.round(f('m',0,4,1));S={e,d,h:f('h',HLOW,HTOP,H00),m,q:f('q',LAB.D[m],70)}}
+function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.every(v=>v>p&&v<q);if(!(ok(x.D,NE,34,36)&&ok(x.r,NE,1000,13000)&&ok(x.k,3,.9,1.1)))return;LAB={D:x.D,r:x.r,k:x.k};const e=Math.round(f('e',0,4,1)),d=Math.round(f('d',0,2,1)),m=Math.round(f('m',0,4,1));S={e,d,h:f('h',HLOW,HTOP,H00),m,q:f('q',LAB.D[m],70)}}
 
 /* ================= el diámetro de cada esfera, con el calibre ================= */
-// La esfera se deja en la mesa, delante del vaso, con el ojal hacia atrás; la regla del calibre se apoya encima de ella y las patas bajan por los lados
-const XME=.012,ZME=.165,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:52,a:36,b:70,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>MX(XME-rad(i),2*rad(i),ZME-.0015),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+.003,.044,ZME),Math.max(.215,.175/K),-.10,.20]:[V3(XME+.018,.040,ZME),.128/K,-.10,.20]}}))});
+// La esfera se deja en la mesa, delante del vaso, con el taladro de delante atrás, para medirla donde no hay agujero. El calibre va inclinado (TCA), con la cara hacia arriba: la regla toca la esfera por detrás y las patas bajan por los lados sin llegar a la mesa
+const XME=.012,ZME=.165,YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>mul(MX(XME,rad(i),ZME,-TCA),MX(-rad(i),rad(i),-.0015)),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+.006,.026,ZME-.004),Math.max(.205,.170/K),-.08,.62]:[V3(XME+.018,.024,ZME-.004),.124/K,-.08,.62]}}))});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.16,.24],T:[-.22,.26],P:[-.14,.20]};
@@ -46,11 +49,11 @@ function layout(){}
 // lo que cuelga se sube y se baja arrastrándolo
 const subir=h=>{if(D.tr||D.e!==S.e||D.d!==S.d)return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.h-p.y;return {move(){const q=planePt(n,h.point);if(q)setH(q.y+o)},end(){}}};
 const KEYS={arm:{grab:subir,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
-for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);KEYS['e'+i]={grab:h=>D.e===i?subir(h):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z,0),.30,-.12,.16]:false}}
+for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:h=>D.e===i?subir(h):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
 for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:h=>D.d===i?subir(h):null,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
 for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||[V3(.24,.03,.02),.36,.0,.62]}}
 tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
-const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];
+const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B,CUE[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];
 
 /* ================= la escala, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -75,4 +78,4 @@ R1.classList.add('s5');
 mcSl(()=>CM.on?CM.sl():{l:()=>'Altura',n:'Altura del dinamómetro',a:0,b:100,s:.5,f:.5,g:()=>(S.h-HLOW)/(HTOP-HLOW)*100,w:v=>setH(HLOW+v/100*(HTOP-HLOW)),hl:'arm'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir diámetros</span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R0b._o===o)return;R0b._o=o;R0b.style.display=o?'none':''});
-const API={VAC,rad,D,CM,CMV,WHB:i=>WH[i].toArray(),LAB:()=>LAB,setH,esfera,dinam,pes,vol,nivel,DIN,ESF,wSync,HTOP,HLOW,LRE,applyState};
+const API={VAC,rad,D,CM,CMV,WHB:i=>WH[i].toArray(),LAB:()=>LAB,setH,esfera,dinam,pes,vol,nivel,DIN,ESF,CUE,wSync,HTOP,HLOW,LRE,applyState};

@@ -100,7 +100,7 @@ function dinamo(par,o){const g=new THREE.Group(),sl=new THREE.Group(),mu=new THR
  const V=glassCyl(g,.0068,R,-E+.0004,-T-.0010,{n:44,edge:false,m:{a:.03,e:.55}});
  // indicador rojo de canto vivo, varilla blanca y gancho
  S.add(lathe([[0,-DR.z-.0022],[.0024,-DR.z-.0022],[.0062,-DR.z-.0002],[.0062,-DR.z+.0002],[.0024,-DR.z+.0022],[0,-DR.z+.0022]],.0001,40),M.red).add(cyl(.0014,-E-.0095,-DR.z,.0003,16,{cell:.03}),M.wht);
- {const y=-E-.0085,p=[[0,y+.0010,0],[0,y-.0030,0],[.0020,y-.0050,0],[.0042,y-.0085,0],[.0030,y-.0122,0],[0,y-.0135,0],[-.0032,y-.0120,0],[-.0044,y-.0088,0]];S.add(tube(p,.0009,54,10),MP.cro)}S.done();
+ {const y=-E-.0085,p=[[0,y+.0010,0],[0,y-.0030,0],[.0020,y-.0050,0],[.0042,y-.0085,0],[.0030,y-.0122,0],[0,y-.0135,0],[-.0032,y-.0120,0],[-.0044,y-.0088,0]];S.add(tube(p,.0009,54,10),MP.cro,MX(0,0,0,0,o.gb||0))}S.done();
  const Z=escala(Object.assign({R:R+.00012,y0:-DR.z,dn:true,u:100/o.m,m:o.m,l:[1.9,2.7,3.6],x0:3.9,xr:-.25,w:0,g:.095,H:3.4,an:1.5,op:.98,ink:'.04,.05,.06'},o.e));g.add(Z);
  mu.position.y=-T-.0640;const H=muelle(mu);
  const O={g,sl,mu,B,S,MB:H.q,E:Z,V,set(x){sl.position.y=-x;H.set(DR.z-T-.0640-.0020+x)}};O.set(0);return O}
