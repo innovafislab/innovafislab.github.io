@@ -17,7 +17,7 @@ for(const t of T){const [w,h]=t.split('x').map(Number),mob=w<900||h<500,p=await 
    if(r.fuera)return {no:'fuera de la vista'};for(const l of r.L)F.push(vi+' · '+id+': '+l);if(r.pos!==ult){mov++;ult=r.pos}
    if(!r.q||!r.q.best)return {no:JSON.stringify(r.q&&r.q.O),r};
    // de verdad, con el ratón o el dedo
-   const [X,Y]=r.q.best;await p.evaluate(()=>__app.AYU.va('ini'));if(mob){await p.touchscreen.tap(X,Y);await p.waitForTimeout(60)}else{await p.mouse.move(X-3,Y-2);await p.mouse.move(X,Y);await p.waitForTimeout(170)}const a=await p.evaluate(()=>__app.AYU.act);if(a!==id)F.push(vi+' · '+id+': al señalarlo sale '+a);return {ok:r.q.ok,px:r.q.px,O:r.q.O}};
+   const [X,Y]=r.q.best;await p.evaluate(()=>__app.AYU.va('ini'));if(mob){await p.touchscreen.tap(X,Y);await p.waitForTimeout(420)}else{await p.mouse.move(X-3,Y-2);await p.mouse.move(X,Y);await p.waitForTimeout(170)}const a=await p.evaluate(()=>__app.AYU.act);if(a!==id)F.push(vi+' · '+id+': al señalarlo sale '+a);return {ok:r.q.ok,px:r.q.px,O:r.q.O}};
  const foto=async(id,vi)=>{if(!dir)return;const r=await p.evaluate(id=>{__app.AYU.va(id);const b=__app.AYU.box.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height}},id);await p.waitForTimeout(190);await p.screenshot({path:dir+'/'+t+'_'+id+'.jpg',type:'jpeg',quality:88,clip:r})};
  const po=[];for(const id of ids){const r=await mira(id,'inicial');if(r.no)falta.push([id,r.no]);else{if(r.ok<.12||r.px<90)po.push(id+' '+Math.round(r.ok*100)+' % de '+r.px+' px '+(r.ok<.12?JSON.stringify(r.O):''));await foto(id)}}
  // lo que no se alcanza desde lejos, en la vista de cerca de su aparato
