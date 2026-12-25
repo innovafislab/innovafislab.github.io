@@ -99,7 +99,7 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
   av('t',MX(-.0640,HT+.0002,-.0800,-Math.PI/2,Math.PI/2));av('t',MX(W/2+.0002,HB+.1560,-.0480,0,Math.PI/2).multiply(MX(0,0,0,0,0,Math.PI/2)))}
  // espalda: tornillos de la ventana, toma de red y placa
  for(const x of[-37,37])for(const y of[wy-72,wy+72]){tornC(B,mul(MX(mm(x),HB+mm(y),-D-.0004),MX(0,0,0,-Math.PI/2)),.0024,'cruz',M.nik,x+y);tornC(B,MX(-W/2,HB+mm(y),-D/2+mm(x),0,0,Math.PI/2),.0024,'cruz',M.nik,x*2+y)}
- B.push(MX(0,F,-D+.002,0,Math.PI));placaC(B,.0440,.0260,['Estufa','230 V ~','800 W'],'esp'+id,MX(-.0420,.0270,.0004));B.pop();
+ B.push(MX(0,F,-D+.002,0,Math.PI));placaIN(B,.0440,.0260,['Estufa','230 V ~','800 W'],'esp'+id,MX(-.0420,.0270,.0004));B.pop();
  // la resistencia, el tubo y la espalda de la placa (common/cua_tfh.js)
  const T=O.T=new THREE.Group();T.position.set(HTX.x,0,HTX.z);g.add(T);tfhDentro(B);tfhTubo(B,T,O);
  // frente de la base

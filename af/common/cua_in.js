@@ -103,7 +103,7 @@ function reostatoIN(par,o={}){const g=new THREE.Group();par.add(g);const chap=ma
  const Zc=z=>mul(MX(0,by,z),MX(0,0,0,-Math.PI/2)),l0=.0300,l1=L-.0300;B.add(lathe([[RE.rt-.0060,l0-.0100],[RE.rt-.0012,l0-.0100],[RE.rt-.0012,l1+.0100],[RE.rt-.0060,l1+.0100]],.0010,26,{cl:true,cell:.08}),cer,Zc(0)).add(devanado(RE.rt,l0,l1,(l1-l0)/150,{n:36,k:18}),hiloMat('reo','#4d3a33',.40,.55,{ax:[0,0,1],irr:.35}),Zc(0));
  for(const y of[l0-.0050,l1-.0010])B.add(ring(RE.rt-.0014,RE.rt+.0022,y,y+.0060,.0006,40),M.bra,Zc(0));for(const s of[0,1])B.add(rbox(.0300,.0560,.0030,.0008,.012),fre,MX(0,.0480,s?-L+.0220:-.0220));
  B.add(rbox(.0090,.0090,L-.0140,.0006,.06),M.bra,MX(0,H-.0215,-L/2));for(const s of[-1,1])for(const z of[-.0240,-L+.0240])B.add(cyl(.0075,.0001,.0060,.0010,22),M.gom,MX(s*.0340,0,z));
- placaC(B,.0480,.0300,['Reóstato  330 Ω','máx. 1 A','600 V⎓/∼'],'reop',mul(MX(0,.1200,-L+.0058),MX(0,0,0,0,Math.PI)));B.done();O.B=B;
+ placaIN(B,.0480,.0300,['Reóstato  330 Ω','máx. 1 A','600 V⎓/∼'],'reop',mul(MX(0,.1200,-L+.0058),MX(0,0,0,0,Math.PI)));B.done();O.B=B;
  // (La de verdad sigue dando sombra: solo sale de la capa que ve la cámara.) De lejos, cada ranura mide un píxel o dos y la rejilla saldría a puntos: entonces se ve la funda lisa, con las ranuras pintadas en la proporción justa de cada píxel, y tanto más estrechas cuanto más de lado se miran (lo demás del hueco es el canto de la chapa, en sombra)
  {const v=q=>q.toFixed(5),pa=(L-RE.a-RE.b)/RE.n,lis=mat('#a4a399',.46,.05,{nocast:true,id:'rel',cu:`{float x=abs(oP.x),y=oP.y,z=(-${v(RE.a)}-oP.z)/${v(pa)},f=max(fwidth(z),1e-4),e=max(fwidth(y),1e-5);
 #define FIL(a,b) (clamp((y-(b))/e+.5,0.,1.)-clamp((y-(a))/e+.5,0.,1.))

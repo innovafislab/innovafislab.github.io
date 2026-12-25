@@ -2,31 +2,31 @@
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: qué milímetro de la regla queda tras el tubo, a qué distancia está la red (mm) y cuántas líneas por milímetro tiene de verdad, dentro de su tolerancia
 function newLab(){return {xt:326+rnd()*8,D:496.5+rnd()*7,gk:600*(1+(rnd()-.5)*.005)}}
 let LAB=newLab();const SESV=1,KV0=5,KVM=10;
-// k: tubo que está en el soporte (0, mercurio; 1, hidrógeno); kv: tensión pedida con el mando; sp: entre qué dos bornes mide la pantalla de la fuente (2, los de fuera, donde está el tubo; 0 y 1, entre el del centro y uno de ellos, la mitad); c: dónde señala cada cursor (mm de la regla); lz: luz del laboratorio encendida
-const initState=()=>({k:0,kv:KV0,sp:2,c:[88,572],lz:1});let S=initState();
+// k: tubo que está en el soporte (0, mercurio; 1, hidrógeno); kv: tensión pedida con el mando; sp: entre qué dos bornes mide la pantalla de la fuente (2, los de fuera, donde está el tubo; 0 y 1, entre el del centro y uno de ellos, la mitad); c: dónde señala cada cursor (mm de la regla); lz: luz del laboratorio encendida; on: interruptor de la fuente, que está detrás
+const initState=()=>({k:0,kv:KV0,sp:2,c:[88,572],lz:1,on:1});let S=initState();
 /* ================= física ================= */
 // Longitudes de onda (nm) y luz relativa de las rayas que se ven. El amarillo del mercurio son dos rayas muy juntas, que se ven como una en 578,0
 const RAY=[[[690.7,.05],[623.4,.035],[579.07,.55],[576.96,.55],[546.07,1],[491.60,.07],[435.83,.85],[407.78,.06],[404.66,.20]],[[656.28,1],[486.13,.62],[434.05,.36],[410.17,.12]]],
  BRI=[[.56,.80,1],[1,.42,.62]]; // color con el que luce cada tubo
-// D.kv: tensión que da la fuente en este momento; D.i: luz del tubo; D.cam: cambio de tubo en marcha (la fuente baja a cero, se cambia y vuelve a subir)
-const D={kv:KV0,i:1,lz:1,cam:0,t:0,v:0};
+// D.m: tensión a la que está el mando; D.kv: la que da la fuente en este momento, cero si está apagada; D.i: luz del tubo; D.cam: cambio de tubo en marcha (el mando baja a cero, se cambia y vuelve a subir)
+const D={m:KV0,kv:KV0,i:1,lz:1,cam:0,t:0,v:0};
 const luce=v=>v<1.75?0:Math.min(1.12,Math.pow((v-1.2)/(KV0-1.2),.75)); // el tubo se enciende a partir de 1,75 kV y luce más cuanta más tensión
 // posición en la regla, contada desde el tubo (mm), de la raya de longitud de onda l (nm) en el primer orden
 const posR=l=>{const s=l*1e-6*LAB.gk;return LAB.D*s/Math.sqrt(1-s*s)};
 function sitio(){RGL.position.x=-mm(LAB.xt);RED.position.z=ZS+mm(LAB.D)-PDX}
-function luces(){const i=D.i,c=BRI[S.k],q=(m,a)=>m.color.setRGB(...c.map(v=>Math.min(1,v*a)));LUM.cap.color.setRGB(...c.map(v=>i>0?Math.min(1,.55+.45*v)*Math.min(1,.35+.65*i):.03));q(LUM.amp,.16*i*(.5+.5*(1-D.lz)));q(LUM.hal,.80*i);q(LUM.ha2,.34*i*(1-.75*D.lz));LUZ.visible=i>0;{const g=i*(.34-.26*D.lz);uGLR.value.set(c[0]*g,c[1]*g,c[2]*g,LAB.xt)}rayaU(1.25-.10*D.lz);FAT.charco(1-D.lz)}
+function luces(){const i=D.i,c=BRI[S.k],q=(m,a)=>m.color.setRGB(...c.map(v=>Math.min(1,v*a)));LUM.cap.color.setRGB(...c.map(v=>i>0?Math.min(1,.55+.45*v)*Math.min(1,.35+.65*i):.03));q(LUM.amp,.16*i*(.5+.5*(1-D.lz)));q(LUM.hal,.80*i);q(LUM.ha2,.34*i*(1-.75*D.lz));LUZ.visible=i>0;{const g=i*(.34-.26*D.lz);uGLR.value.set(c[0]*g,c[1]*g,c[2]*g,LAB.xt)}rayaU(1.25-.10*D.lz);FAT.charco(S.on?1-D.lz:0)}
 // en cada fotograma: lo que se está moviendo
 function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;SALA(D.lz);mv=true}
   // cambio de tubo: 1, baja la tensión; 2, se quita uno y se pone el otro; 0, vuelve a subir
-  if(D.cam===1&&D.kv<.05){D.cam=2;D.t=0;S.k=1-S.k;monta(S.k);LUCES.a();sTubo()}else if(D.cam===2&&(D.t+=dt)>.55)D.cam=0;
-  const m=D.cam?0:S.kv,d=m-D.kv;if(Math.abs(d)>1e-4){const p=dt*(D.cam||d>0&&D.v?16:60);D.kv=Math.abs(d)<=p?m:D.kv+Math.sign(d)*p;D.v=D.kv<S.kv-.01&&D.v;mv=true}if(D.cam)mv=true;
+  if(D.cam===1&&D.m<.05){D.cam=2;D.t=0;S.k=1-S.k;monta(S.k);LUCES.a();sTubo()}else if(D.cam===2&&(D.t+=dt)>.55)D.cam=0;
+  const m=D.cam?0:S.kv,d=m-D.m;if(Math.abs(d)>1e-4){const p=dt*(D.cam||d>0&&D.v?16:60);D.m=Math.abs(d)<=p?m:D.m+Math.sign(d)*p;D.v=D.m<S.kv-.01&&D.v;mv=true}if(D.cam)mv=true;D.kv=S.on?D.m:0;
   const i=luce(D.kv);if(i!==D.i){D.i=i;mv=true}}
- {const a=FAT.ang(D.cam||D.v?D.kv:S.kv),d=a-FAT.k.g.rotation.z;if(Math.abs(d)>1e-3){FAT.k.g.rotation.z=dt>0?a-d*Math.exp(-dt*22):FAT.k.g.rotation.z;mv=true}}
+ {const a=FAT.ang(D.cam||D.v?D.m:S.kv),d=a-FAT.k.g.rotation.z;if(Math.abs(d)>1e-3){FAT.k.g.rotation.z=dt>0?a-d*Math.exp(-dt*22):FAT.k.g.rotation.z;mv=true}}
  {const a=-FAT.sa(S.sp)*DEG,d=a-FAT.s.g.rotation.z;if(Math.abs(d)>1e-3){FAT.s.g.rotation.z=dt>0?a-d*Math.exp(-dt*26):FAT.s.g.rotation.z;mv=true}}
  if(GOL.paso(dt)){mv=true;const t=GOL.y(6.1,1.6,.0050),r=GOL.y(9.3,2.6,.0035);for(const g of[FUN,TUB[0].g,TUB[1].g,LUZ])g.rotation.z=t*.6;RED.rotation.z=r;for(const [i,c] of CUR.entries())c.g.rotation.x=GOL.y(4.4+.3*i,1.2,.05)}
  if(mv)wSync();return mv}
 function monta(k){for(let i=0;i<2;i++){TUB[i].g.visible=i===k;TUS[i].g.visible=i!==k}}
-function wSync(){FAT.D.set(Math.max(0,D.kv*(S.sp===2?1:.5)).toFixed(1).padStart(4,'0'));FAT.par(S.sp);for(let i=0;i<2;i++){CUR[i].g.position.x=mm(S.c[i]-LAB.xt);CUR[i].luz((S.c[i]-CMN[i][0])/(CMN[i][1]-CMN[i][0]))}luces();if(AUGON)rayos()}
+function wSync(){FAT.red.pon(S.on);FAT.D.set(S.on?Math.max(0,D.kv*(S.sp===2?1:.5)).toFixed(1).padStart(4,'0'):'off');FAT.par(S.on?S.sp:-1);for(let i=0;i<2;i++){CUR[i].g.position.x=mm(S.c[i]-LAB.xt);CUR[i].luz((S.c[i]-CMN[i][0])/(CMN[i][1]-CMN[i][0]))}luces();if(AUGON)rayos()}
 function layout(){sitio();monta(S.k);SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FAT.k.g),tub:()=>V3(0,YT,ZT)};
@@ -38,20 +38,21 @@ function sTubo(){const p=PSO.tub(),m=V3(MES[0],0,MES[1]);SON.metal(p,.34,1.15);S
 const sig=()=>{wSync();mcSync();invalidate()};
 function setKv(v){v=cl(Math.round(v*10)/10,0,KVM);if(v===S.kv)return;S.kv=v;sig()}
 function setSp(i){i=cl(Math.round(i),0,2);if(i===S.sp)return;S.sp=i;SON.selector(PSO.w(FAT.s.g),.9);sig()}
+function red_(){S.on=S.on?0:1;SON.interruptor(PSO.w(FAT.g,0,.06,-.20));D.kv=S.on?D.m:0;D.i=luce(D.kv);sig()} // el interruptor de la fuente está detrás
 function setC(i,v){v=cl(v,...CMN[i]);if(v===S.c[i])return;D.r=(D.r||0)+Math.min(60,Math.abs(v-S.c[i])*3);D.ci=i;S.c[i]=v;sig()}
 function setTubo(k){if(D.cam||k===S.k)return;D.cam=1;D.v=1;sig()}
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
-function applyState(){D.cam=0;D.v=0;D.kv=S.kv;D.i=luce(D.kv);D.lz=S.lz;FAT.k.g.rotation.z=FAT.ang(S.kv);FAT.s.g.rotation.z=-FAT.sa(S.sp)*DEG;sitio();SALA(D.lz);monta(S.k);wSync();invalidate()}
+function applyState(){D.cam=0;D.v=0;D.m=S.kv;D.kv=S.on?S.kv:0;D.i=luce(D.kv);D.lz=S.lz;FAT.k.g.rotation.z=FAT.ang(S.kv);FAT.s.g.rotation.z=-FAT.sa(S.sp)*DEG;sitio();SALA(D.lz);monta(S.k);wSync();invalidate()}
 function reinicio(){const k=S.k;S=initState();if(k!==S.k)LUCES.a();applyState();mcSync()}
-function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('xt',326,334)&&n('D',496,504)&&n('gk',595,605))||!Array.isArray(s.c))return;LAB={xt:+x.xt,D:+x.D,gk:+x.gk};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={k:s.k?1:0,kv:f(s.kv,0,KVM,KV0),sp:[0,1].includes(s.sp)?s.sp:2,c:s.c.slice(0,2).map((v,i)=>f(v,...CMN[i],initState().c[i])),lz:s.lz?1:0}}
+function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('xt',326,334)&&n('D',496,504)&&n('gk',595,605))||!Array.isArray(s.c))return;LAB={xt:+x.xt,D:+x.D,gk:+x.gk};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={k:s.k?1:0,kv:f(s.kv,0,KVM,KV0),sp:[0,1].includes(s.sp)?s.sp:2,c:s.c.slice(0,2).map((v,i)=>f(v,...CMN[i],initState().c[i])),lz:s.lz?1:0,on:s.on===0?0:1}}
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.42,.30],T:[.30,.42],P:[.42,.28]};
 const UPZ=V3(0,0,1),fueV=()=>{const p=PSO.w(FAT.g,0,.095,0);return [p,.42,FAT.g.rotation.y,.16]};
-const KEYS={fue:{dbl:fueV},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){unToque(()=>MED.show())},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){unToque(()=>MED.show())},tal:()=>box.clientWidth>1.1*box.clientHeight,dbl:()=>KEYS.red.tal()?[V3(0,YT,ZS+.477),.058,0,0]:[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(.02,YR,ZS),.46,.30,.12]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
+const KEYS={fue:{dbl:fueV},frd:{tap:red_,dbl:false},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){unToque(()=>MED.show())},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){unToque(()=>MED.show())},tal:()=>box.clientWidth>1.1*box.clientHeight,dbl:()=>KEYS.red.tal()?[V3(0,YT,ZS+.477),.058,0,0]:[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(.02,YR,ZS),.46,.30,.12]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
 for(const i of[0,1])KEYS['cu'+i]={grab(h){const c=h.point.clone(),p=planePt(UPZ,c);if(!p)return null;const o=S.c[i]-p.x*1000;return {move(){const q=planePt(UPZ,c);if(q)setC(i,Math.round((o+q.x*1000)*2)/2)}}},dbl:()=>[V3(mm(S.c[i]-LAB.xt),YR,ZS),.22,0,.06]};
 mando('kv',FAT.k,'fue',()=>FAT.ang(S.kv),a=>setKv(FAT.val(a)),.0260,.0190,150);
 mando('sp',FAT.s,'fue',()=>-FAT.sa(S.sp)*DEG,a=>setSp(cercaDe(a,3,FAT.sa)),.0165,.0090,60);
-tag(FAT.B,'fue');tag(SOB,'sop');tag(FNB,'tub');for(const i of[0,1]){tag(TUB[i].B,'tub');tag(TUS[i].B,'mes');tag(CUR[i].B,'cu'+i)}tag(REB,'red');// el tubo de la mesa se toca en cualquier punto, vidrio incluido
+tag(FAT.B,'fue');basculaK(FAT.red,'frd');tag(SOB,'sop');tag(FNB,'tub');for(const i of[0,1]){tag(TUB[i].B,'tub');tag(TUS[i].B,'mes');tag(CUR[i].B,'cu'+i)}tag(REB,'red');// el tubo de la mesa se toca en cualquier punto, vidrio incluido
  for(const t of TUS){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0150,.0150,TE.y1-TE.y0+.020,12).translate(0,(TE.y1+TE.y0)/2,0),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'mes',noFit:true};t.g.add(m)}
 tag(RGB_,'reg');tag(MAB,'mad');
 // la red también se toca, y al acercarse con la rueda se llega hasta ella: a unos 4 cm, donde se pone el ojo
@@ -131,6 +132,6 @@ const IO='<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><pa
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IO+'<span>Mirar por la red</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IL+'<span>'+(S.lz?'Apagar la luz':'Encender la luz')+'</span>',on:()=>setLz(!S.lz)}]);
 SALA.engancha();
 //@@FILE ayu.js
-const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
+const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,red_,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({tub:1,red:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;

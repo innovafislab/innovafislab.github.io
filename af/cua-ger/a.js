@@ -56,7 +56,7 @@ const MOB=new Body(MOD);{const a=[[-80,-52.5],[-34.5,-52.5],[-34.5,18.5],[34.5,1
   t('Módulo de efecto Hall',2.9,101.4,3.9,'left',700)},'mo',MX(0,0,MD/2+.00012));
  // rótulos de detrás
  cuRot(MOB,MW,MH,10,(x,w,h)=>{const W='#e9ebe8',t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=W;cuT(x,s,w-a,b,z,al,q)};t('12 V ∼',130.5,25.4,4.6);t('máx. 35 VA',130.5,30,3.2);t('Calefacción',MHB[0],38.4,3.8);t('encender / apagar',MHB[0],55.4,3);t('Datos',137,90,3.4)},'mt',MX(0,0,-MD/2-.00012,0,Math.PI));
- placaC(MOB,.0460,.0190,['Módulo Hall','12 V ~  35 VA'],'mp',mul(MX(-.0300,.0355,-MD/2-.0004),MX(0,0,0,0,Math.PI)))}MOB.done();
+ placaIN(MOB,.0460,.0190,['Módulo Hall','12 V ~  35 VA'],'mp',mul(MX(-.0300,.0355,-MD/2-.0004),MX(0,0,0,0,Math.PI)))}MOB.done();
 // pilotos: rojo, calefacción (delante y detrás); verdes, lo que enseña la pantalla. Apagado [0] y encendido [1]
 const MLD=[[F2(31.9,21),B2(143,46)],[F2(32,29.3)],[F2(32,37.4)]].map((L,i)=>[LEDO,i?LEDV:LEDR].map((c,j)=>{const b=new Body(MOD);for(const q of L)ledAt(b,q,j?c:i?CU.lvo:LEDO,.0015);b.done();return b}));
 const MDD=new Disp(420,216,(x,w,h,s)=>{x.fillStyle='#2c0409';x.fillRect(0,0,w,h);const k=2.9,on=s!=='off',v=on?s.padStart(3,' '):'   ';for(let i=0;i<3;i++){x.save();x.translate(66+i*112,34);x.scale(k,k);seg7(x,0,0,on?v[i]:' ','#ff3b30','rgba(255,70,60,.07)');x.restore()}});

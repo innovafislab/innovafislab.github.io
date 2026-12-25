@@ -24,7 +24,7 @@ const LAS=new THREE.Group();SC.add(LAS);LAS.position.set(XLA,YAX,0);const LSB=ne
    x.strokeStyle=y;x.lineWidth=.55;x.strokeRect(.6,38,w-1.2,24);x.fillStyle=y;x.fillRect(2.4,39.8,w-4.8,20.4);x.fillStyle=k;cuT(x,'RADIACIÓN LÁSER',w/2,44.6,3.2,'center',700);cuT(x,'NO MIRAR EL HAZ',w/2,48.9,3.2,'center',700);cuT(x,'PRODUCTO LÁSER DE CLASE 2',w/2,53.4,2.45,'center',600);cuT(x,'P < 1 mW',w/2,57.8,2.9,'center',600)},
   da=(x,w,h)=>{x.fillStyle='#e6e5dc';cuT(x,'Láser de helio-neón',0,4.6,4.4,'left',700);cuT(x,'λ = 632,8 nm',0,11.6,5.6,'left',700);cuT(x,'230 V ∼  50/60 Hz  35 VA',0,17,3,'left',500)};
  for(const s of[-1,1]){const f=(a,y)=>MX(a,y,s*.02312,0,s>0?0:Math.PI);cuRot(B,.0420,.0640,10,av,'lav',f(-.0665,-.0200),.014);cuRot(B,.0640,.0190,12,da,'lda',f(.0440,-.0480),.014)}
- B.push(MX(-.1062,-.0200,0,0,-Math.PI/2));placaC(B,.0380,.0200,['Láser He-Ne','N.º 2207'],'las',MX(0,0,0));B.pop();B.done()}
+ B.done()}
 CU.pil=mat('#a01018',.24,0,{id:'pil',frag:'totalEmissiveRadiance+=vec3(.62,.012,.020);'});const PIL=[LEDO,CU.pil].map(m=>{const b=new Body(LAS);b.add(lathe([[0,.0215],[.0050,.0215],[.0050,.0280],[.0040,.0305],[0,.0312]],.0010,30),m);return b.done()});
 // llave: gira con su grupo; en marcha, un cuarto de vuelta
 const LLA=new THREE.Group();LAS.add(LLA);LLA.position.set(-.1078,0,0);const LLB=new Body(LLA);LLB.add(rbox(.0110,.0070,.0020,.0003,.01),M.nik,MX(-.0045,0,0)).add(cuExt([[-34,-7],[-31,-10],[-13,-10],[-10,-6],[-10,6],[-13,10],[-31,10],[-34,7]],.0046,.0009,1,[cuCir(2.6,20,-29,0).reverse()],.02),mat('#3e4a6e',.42,0,{grain:.00001,gs:.02,cloud:.2,id:'llv'}),MX(0,0,-.0023));LLB.done();
