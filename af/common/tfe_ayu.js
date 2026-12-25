@@ -69,7 +69,7 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
      for(const k of ZZ){if(k.K){const fa=k.F[a],fb=k.F[b],fc=k.F[c];if(fa&fb&fc)continue;if(!(fa|fb|fc)){T.push(mete(a),mete(b),mete(c));break}const w=corta([lo(k.M,a),lo(k.M,b),lo(k.M,c)],k.K);if(!w)continue;const n=P.length/3,m=k.N.elements;for(const u of w)P.push(m[0]*u[0]+m[4]*u[1]+m[8]*u[2]+m[12],m[1]*u[0]+m[5]*u[1]+m[9]*u[2]+m[13],m[2]*u[0]+m[6]*u[1]+m[10]*u[2]+m[14]);for(let u=1;u<w.length-1;u++)T.push(n,n+u,n+u+1)}
       else{const u=lo(k.M,a),v=lo(k.M,b),w=lo(k.M,c);if(seg(k.z,[(u[0]+v[0]+w[0])/3,(u[1]+v[1]+w[1])/3,(u[2]+v[2]+w[2])/3])<=k.z.r){T.push(mete(a),mete(b),mete(c));break}}}}
     if(T.length)R.push({q:e,m:()=>e.matrixWorld,P,T})}
-   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;return R.map(f=>bajo(ralo(f,.9*c,2.7*c)))},
+   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;const k=R.reduce((a,f)=>a+f.T.length,0)>75000?4.2:2.7;return R.map(f=>bajo(ralo(f,.9*c,k*c)))},
   // lado de la casilla, en puntos, según lo que mide la pieza en la ventana
   celda=l=>l<130?1:l<300?1.5:l<560?2:3,
   // Para el contorno sobran detalles más finos que la cuadrícula: los vértices que caen en la misma casilla, de h metros, se quedan en uno; de los triángulos que caben en un círculo de dos o tres casillas, u metros, bastan sus vértices (D), y los demás se guardan (T), sin repetir
