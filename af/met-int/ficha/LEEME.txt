@@ -1,0 +1,7 @@
+La ficha de «Contraste de un termómetro» se escribe desde aquí, para que el Word y la página con la que se ve en la web digan siempre lo mismo.
+
+1. El texto, las tablas y las ecuaciones están en ficha.py (de «x=r('x')» a «s=open»). python3 ficha.py escribe contraste-termometro.docx; se copia a fichas/ en la web.
+2. python3 ver.py lee ese mismo contenido y escribe fichas/ver/contraste-termometro.html y su imagen.
+3. La figura: node fig.js (con la práctica montada en _met-int.html y el servidor local) y python3 figura.py.
+
+Para comprobarla hay que verla en PDF con las ecuaciones: el LibreOffice de estos entornos no trae el módulo que las dibuja, no avisa y las páginas salen más cortas de lo que son en Word. Se añade así: apt-get update; apt-get download libreoffice-math; dpkg-deb -x el .deb a una carpeta, y copiar program/libsmlo.so y program/libsmdlo.so a /usr/lib/libreoffice/program y share/.registry/math.xcd a /usr/lib/libreoffice/share/registry.

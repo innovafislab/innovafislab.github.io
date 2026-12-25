@@ -1,4 +1,4 @@
-// Introducción a la experimentación: se comporta como debe (P=_met-int.html node met-int_beh.js)
+// Contraste de un termómetro: se comporta como debe (P=_met-int.html node met-int_beh.js)
 require('./base.js')({p:'_met-int.html',w:1500,h:900},async T=>{const {p,ev,ok,w,P}=T,S=T.S,btn=t=>p.locator('.mmbtn',{hasText:t}).first(),seg=t=>p.locator('.seg',{hasText:t}).first(),cer=(a,b,e)=>Math.abs(a-b)<=e,dig=()=>ev(()=>+__app.TMD.s.split('|')[0]),L=()=>ev(()=>__app.LABF()),D=()=>ev(()=>({u:__app.D.u,h:__app.D.h,c:__app.D.c,lz:__app.D.lz}));
  const des=a=>{const m=a.reduce((x,y)=>x+y,0)/a.length;return [m,Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))]};let s=await S(),lab=await L(),a,b,q,d;
  ok('al abrir: mando a 25, ×1, el agua ya a esa temperatura',s.P===25&&s.vel===1&&cer(s.T,25+lab.k,.4),s);ok('el digital marca con dos decimales, cerca de la del agua',/^\d\d\.\d\d$/.test(await ev(()=>__app.TMD.s.split('|')[0]))&&cer(await dig(),s.T,.4),await ev(()=>__app.TMD.s.split('|')[0]));
