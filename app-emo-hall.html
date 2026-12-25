@@ -2842,7 +2842,7 @@ ayFue(AP,L,SRB,{ap:{n:'Fuente de las bobinas',d:'Da la corriente de las dos bobi
  ac:{t:'Salida de alterna',d:'En la práctica no se usa: el campo tiene que ser constante mientras se mide.'}});
 /* ----- amplificador ----- */
 ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Entre los bordes de la hoja solo hay unos microvoltios, demasiado poco para un polímetro. El amplificador multiplica esa tensión por 10<sup>5</sup>, y por eso '+UH+' = '+U+'/10<sup>5</sup>.'},
- ent:{t:'Entrada',d:'Aquí llegan los dos bordes de la hoja: el de arriba, por el cable rojo, y el de abajo, por el azul. Si '+U+' sale positiva, el de arriba está a mayor potencial. De ahí sale el signo de las cargas que se mueven.'},
+ ent:{t:'Entrada',d:'Aquí llegan los cables de los dos bordes de la hoja: rojo el de arriba y azul el de abajo. Si '+U+' sale positiva, el borde de arriba está a mayor potencial, y de ahí se deduce el signo de las cargas que se mueven.'},
  ga:{t:'Amplificación',v:()=>'× 10<sup>'+S.ga+'</sup>',d:'Es el número por el que multiplica la tensión. Va en 10<sup>5</sup>, el máximo, y tiene que quedarse ahí en todas las medidas.'},
  mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en deriva baja, para que el cero no se mueva mientras se mide: con tensiones tan pequeñas, el más leve cambio se nota.'},
  ze:{t:'Cero',d:'Lleva a cero la salida cuando en la entrada no hay tensión. En la práctica no hace falta tocarlo: la tensión que sobra se quita con el potenciómetro de la placa.'},

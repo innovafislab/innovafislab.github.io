@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -2005,6 +2006,12 @@ function ayGen(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=j=>GF[j][0]-CPQ.
 // Fuente regulada O, de 0 a 12 V (emo_f12.js). q: {ap; V y A, sus mandos; bo, los bornes de la continua; ac, las tomas de alterna; sw, el interruptor}
 function ayF12(AP,L,O,q,K={V:'vV',A:'vA'}){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},p?{p:[k,p]}:{},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
  pon('V',ayO(e,F12.V[0]*1e3,F12.V[1]*1e3,24.5,22),K.V);pon('A',ayO(e,F12.A[0]*1e3,F12.A[1]*1e3,24.5,22),K.A);pon('bo',['p','n'].map(j=>ayR(e,F12[j][0]*1e3,F12[j][1]*1e3,17,17,70)));pon('ac',ayR(e,-58,37.5,46,38,6));pon('sw',ayO(e,F12.sw[0]*1e3,F12.sw[1]*1e3,10,14))}
+// Amplificador de medida O (emo_amp.js); los sitios, en milímetros del panel. q: {ap; bo, el botón blanco; mo, ze, ga y tc, sus mandos; sal, la salida; ent, la entrada}
+function ayAmp(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=v=>v-CPQ.w*500,y=v=>v+CPQ.ib*1e3,P=(j,r)=>ayO(e,x(AM[j][0]),y(AM[j][1]),r,22),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k},p?{p:[k,p]}:{},q[j],{z:Z})};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
+ pon('bo',P('bo',9),'abo');pon('mo',P('mo',18),'aM');pon('ze',P('ze',17),'aZ');pon('ga',P('ga',22),'aA');pon('tc',P('tc',20),'aT');pon('sal',ayR(e,x((AM.oa[0]+AM.ob[0])/2),y(AM.oa[1]),38,18,40));if(q.ent)pon('ent',q.ent.z?q.ent.z(e,x,y):ayR(e,x((AM.ia[0]+AM.ib[0])/2),y(AM.ia[1]),40,18,40))}
+// La ayuda, con los textos tal como tienen que quedar: una fórmula, o un número y su unidad, no se parten al final de un renglón
+function ayPon(o){const U='kV|V|mA|µA|A|mT|mN|cm|mm|µm|nF|pF|µF|mH|kΩ|MΩ|Ω|kHz|Hz|s|%',R=new RegExp('(\\d) (?=(?:'+U+')(?![a-zñáéíóúA-Z]))','g'),f=t=>typeof t==='string'?t.replace(/ ([=≃+]) /g,'\u00a0$1\u00a0').replace(R,'$1\u00a0').replace(/<\/sub> (?=<i>)/g,'</sub>\u00a0'):Array.isArray(t)?t.map(f):t;
+ for(const G of[o.AP,o.L])for(const k in G)if(G[k].d)G[k].d=f(G[k].d);if(o.ini)o.ini=f(o.ini);ayuda(o)}
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -2255,8 +2262,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2264,10 +2272,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
@@ -2673,7 +2682,7 @@ AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'R1','R2','R3'),{a:'cab',t:'Cables rojos',d:'Llevan la corriente de la fuente al conmutador, de ahí a las resistencias y de estas al polímetro. Todo está en serie, así que '+I+' es la misma en todo el circuito.'});
 L.c2=Object.assign(ayCa(HZ,'B1','B2'),{a:'cab',t:'Cables azules del condensador',d:'Unen el condensador con el polímetro y con el borne negativo de la fuente. Por ellos pasa la corriente tanto en la carga como en la descarga.'});
 L.c3=Object.assign(ayCa(HZ,'B3'),{a:'cab',t:'Cable azul de la descarga',d:'Solo lleva corriente en la descarga, con el conmutador en <strong>b</strong>. Cierra el circuito sin pasar por la fuente, y así el condensador se vacía por las resistencias.'});
-ayuda({AP,L,ini:ayIni('La fuente carga el condensador a través de las resistencias, y el polímetro mide la corriente, que va disminuyendo. Después, con el conmutador en <strong>b</strong>, el condensador se descarga por el mismo camino.')})}
+ayPon({AP,L,ini:ayIni('La fuente carga el condensador a través de las resistencias, y el polímetro mide la corriente, que va disminuyendo. Después, con el conmutador en <strong>b</strong>, el condensador se descarga por el mismo camino.')})}
 const API={AYU,SRC,SWB,QSP,QS2,QS3,QSA,QSB,CRB,CCB,BOT,CRO,MET,QLT,QLP,QLN,PUS,HZ,HR,COR,D,MOV,PM_,Rs,Cs,fem,uC,cerr,fisica,conmuta,setN,setC,setV,setA,setOn,setDial,setVel,setPart,cronoD,cronoI,cable,VIA,LAY,layout,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon()}D.sw=S.sw;D.V=S.V;SWB.pon(S.sw);SRC.V.pon(S.V);llega();fisica(0);D.ch=true;pantallas(0);invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
 /* ================= todas las teclas, palancas y mandos responden ================= */
 // También los que en la práctica no hacen falta, y los interruptores de detrás. Las piezas vivas (Cuerpo.viva, emo_m2.js) no gastan nada mientras están quietas: al moverse, cambian de sitio sus vértices dentro de la malla de su aparato. Va después de c.js, porque necesita KEYS
