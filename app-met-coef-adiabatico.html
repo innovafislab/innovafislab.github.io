@@ -806,11 +806,12 @@ function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;
 // cable: puntos por los que pasa, con curvas suaves
 // un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
 class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+// SCN.fuera(p, r): si la práctica tiene otro obstáculo (una canaleta), saca de él el punto p del eje de un cable de radio r
 // Un cable no puede doblarse en ángulo: el trazado se relaja, con los extremos quietos, hasta que ninguna curva es más cerrada de lo que permite su grosor (o.s: cuánto, en metros)
 function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.round(L/.0030))),h=SCN.hole,q=c.getSpacedPoints(n),m=q.length,w=q.map((_,i)=>{const d=Math.min(i,m-1-i)*L/n;return sst(.004,.030,d)}),K=Math.round(2*Math.pow((o.s??(.0045+r*2.6))/(L/n),2)),e=r+.0003,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012;
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
- for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
+ for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
  return new THREE.CatmullRomCurve3(q)}
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
@@ -1819,21 +1820,15 @@ const AYA={},AYL={},ayN=d=>Array.isArray(d)?d.map(ayN):d.replace(/(\d) (?=\d{3}(
  ayApa=(id,n,p,d,o)=>{AYA[id]=Object.assign({n,p,d:ayN(d)},o)},ayPar=(id,a,t,d,o)=>{AYL[id]=Object.assign({a,t,d:ayN(d)},o)},
  ayZ=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(x0/1000,x1/1000,y0/1000,y1/1000,z0/1000,z1/1000,en,m), // una caja, en milímetros
  aySN=f=>()=>f()?'SÍ':'NO';
-/* ----- termómetro de vidrio (termoV). id: su clave; TV: el termómetro. o: n, su nombre; d, qué mide aquí y para qué; dep, qué toca su depósito; e, hasta dónde llega la parte que explica la escala (mm sobre el cero): por encima sale el texto del termómetro. Pasa por delante del vidrio o del agua en que está metido ----- */
-function ayTer(id,TV,o={}){const c=(a,b)=>ayZ(-6,6,a,b,-6,6),y0=TV.y(0)*1000,p=[TV.B];AYA[id]={n:o.n||'Termómetro',p,pr:1,d:ayN(o.d||'Mide la temperatura.')};
- if(o.dep)ayPar(id+'_dep',id,'Depósito',o.dep,{z:c(-1,15),n:1});
- ayPar(id+'_esc',id,'Escala','Tiene una raya por grado. Se lee con el ojo a la altura de la columna: desde más arriba o más abajo sale otro valor.',{z:c(y0-15,y0+(o.e||180)),n:1})}
-/* ----- polímetro (met_pol.js). o: n, qué polímetro es; d, qué mide aquí y para qué; s: en qué posición tiene que estar y por qué; b: {borne: texto}, los que se usan; p, piezas a mayores (clavijas que van aparte) ----- */
-function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),z=(...b)=>ayZ(...b,O.g,F),q=PO,b=o.b||{},NO_='En esta práctica no se usa.';ayApa(k,o.n,M,o.d);
+/* ----- termómetro de vidrio (termoV): una sola explicación. id: su clave; TV: el termómetro. o: n, su nombre; d, qué mide aquí y para qué. Pasa por delante del vidrio o del agua en que está metido ----- */
+function ayTer(id,TV,o={}){AYA[id]={n:o.n||'Termómetro',p:[TV.B],pr:1,d:ayN(o.d||o.dep||'Mide la temperatura.')}}
+/* ----- polímetro (met_pol.js). o: n, qué polímetro es; d, qué mide aquí y para qué; s: en qué posición tiene que estar y por qué; t: para qué sirven aquí sus teclas; b: {borne: texto}, solo si en la práctica importa cuál es; p, piezas a mayores (clavijas que van aparte) ----- */
+function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,o.n,M,o.d);
  ayPar(k+'_sel',k,'Selector',o.s||'Elige qué mide el polímetro y hasta qué valor.',{p:k+'s',v:()=>{const p=O.p();return p.sy+' '+p.lab}});
- ayPar(k+'_h',k,'Retener','Deja fija la lectura para anotarla con calma. Hasta que se pulsa otra vez, el número no cambia, aunque cambie lo que se mide.',{p:k+'h',v:aySN(()=>O.ret)});
- const bo=(j,n,d)=>{const x=q.J[j]*1000;ayPar(k+'_b'+j,k,n,b[j]||d,{p:M,z:z(x-8.9,x+8.9,8,34,-2,40)})};
- bo('V','Borne V·Ω','Aquí llega uno de los dos cables. La tensión se mide entre este borne y COM.');bo('COM','Borne COM','Aquí llega el otro cable. Si se cambian los dos entre sí, sale el mismo número con signo menos.');
- bo('10A','Borne de 10 A',NO_);bo('mA','Borne de miliamperios',NO_)}
-/* ----- cronómetro (cronoA). d: qué se cronometra y para qué; m: cuándo se pone en marcha y se para ----- */
-function ayCro(C,d,m){ayApa('cro','Cronómetro',[C.B,...C.bt.map(b=>b.B)],d);const t=(i,n,x)=>ayPar('cro_'+i,'cro',n,x,{p:'crb'+i});
- t(1,'Marcha y paro',m||'Pone en marcha la cuenta y la para.');
- t(0,'Parcial y puesta a cero','En marcha, deja fijo el número para anotarlo, y la cuenta sigue por dentro. Parado, vuelve a cero.');t(2,'Hora','En esta práctica no se usa. Pasa del cronómetro a la hora del día.')}
+ ayPar(k+'_tec',k,'Teclas',o.t||'La única que puede hacer falta es «Retener», que deja fija la lectura para anotarla con calma.',{p:[k+'p',k+'h',k+'l']});
+ for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
+/* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
+function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,...C.bt.map(b=>b.B)],d)}
 /* ----- foco e interruptor (met_foco.js). C: los cuerpos de sus cables; o: d, qué hace aquí; on(), si luce ----- */
 function ayFoc(F,W,C,o){ayApa('foc','Foco',[F.B,F.Q,F.P],o.d);const c=(a,b,r)=>zCil('z',a,b,r,0,0,F.B);
  ayPar('foc_bom','foc','Bombilla','Dentro hay un hilo de wolframio que la corriente pone a unos 2500 °C. Menos de una décima parte de lo que emite es luz visible; casi todo es radiación infrarroja, que no se ve, pero calienta.',{p:[F.B],mat:[FOM.bom,FOM.esp]});
@@ -2120,7 +2115,7 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off||el.closest('.tapado'))return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
@@ -2521,16 +2516,11 @@ AYA.osc={n:'Oscilador'};
  ayPar('mat','osc','Matraz','Guarda el aire cuyo coeficiente adiabático, <i>γ</i>, se mide. Ese aire hace de muelle: cuando el cilindro baja, lo comprime, y el aire lo empuja hacia arriba; cuando sube, el aire se expande y el peso lo hace caer. Cuanto mayor es <i>γ</i>, más deprisa oscila.',{sol:true,z:[zEsf(0,YC,0,RM+.0008,GO),zCil('y',.112,.143,.0180,0,0,GO)]});
  ayPar('gas','osc','Aire del matraz','En rojo, cuando el cilindro lo comprime y se calienta; en azul, cuando se expande y se enfría. Ocurre casi tres veces por segundo, y no le da tiempo a intercambiar calor con el vidrio: es un proceso adiabático.',{sol:true,z:zEsf(0,YC,0,RM-.004,GO),si:()=>AUGON});
  ayPar('tub','osc','Tubo de precisión','Por él sube y baja el cilindro, que cierra el aire del matraz como un émbolo. Encajan tan bien que solo queda una rendija finísima: el aire que escapa por ella separa el cilindro del vidrio, y casi no hay rozamiento.',{sol:true,z:zCil('y',.212,.356,.0092,0,0,GO)});
- ayPar('cil','osc','Cilindro','Es lo que oscila sobre el aire del matraz. El tiempo que tarda en subir y bajar es el periodo <i>T</i>, del que sale <i>γ</i>. En la fórmula entran también su masa, 4,59 g, y su radio, que se obtiene con el calibre.',{p:[CI],n:1});
+ ayPar('cil','osc','Cilindro','Es lo que oscila sobre el aire del matraz. El tiempo que tarda en subir y bajar es el periodo, <i>T</i>, del que sale el coeficiente adiabático. En la fórmula entran también su masa, 4,59 g, y su radio, que se obtiene con el calibre.',{p:[CI],n:1});
  ayPar('ori','osc','Orificio','Mantiene la oscilación. Con el cilindro por debajo, el aire que llega no puede salir: la presión sube y lo empuja. Cuando pasa por encima, el aire escapa por aquí, la presión baja y el cilindro cae. Sin él, se pararía enseguida.',{sol:true,n:1,z:ayZ(-2,9,yv-4,yv+13,2,11,GO)});
- ayPar('ani','osc','Anillos negros','Sirven para ajustar la oscilación antes de medir: el borde del cilindro tiene que subir por encima del orificio lo mismo que baja por debajo. Por eso hay dos a cada lado, a las mismas distancias.',{sol:true,n:1,z:RNG.map(y=>zCil('y',YV+y-.0012,YV+y+.0012,.0086,0,0,GO))});
- ayPar('esm','osc','Unión esmerilada','Une el tubo con el matraz sin dejar salir el aire. Si hubiera una fuga, la presión no llegaría a empujar bien el cilindro.',{sol:true,z:zCil('y',.143,.212,.0200,0,0,GO)});
- {const q=t=>slAt(t).toArray();ayPar('ent','osc','Entrada del aire','Por aquí llega el aire de la bomba, que repone el que sale por el orificio y por la rendija. Así el cilindro no deja de oscilar en toda la medida.',{sol:true,n:1,z:[zHilo([q(.004),q(.118)],.0055,GO),zHilo([q(.118),q(.172)],.0135,GO)]})}
- ayApa('sop','Soporte',[OSB],'Sujeta el matraz con el tubo bien vertical. Si se inclinara, el cilindro rozaría con el vidrio, y la oscilación ya no dependería solo del aire.',{mat:OSB.g.children.map(q=>q.material).filter(m=>!m.transparent&&![GS.esm,GS.ani,GS.ros,M.gom].includes(m))})}
+ ayPar('ani','osc','Anillos negros','Sirven para ajustar la oscilación antes de medir: el borde del cilindro tiene que subir por encima del orificio lo mismo que baja por debajo. Por eso hay dos a cada lado, a las mismas distancias.',{sol:true,n:1,z:RNG.map(y=>zCil('y',YV+y-.0012,YV+y+.0012,.0086,0,0,GO))});}
 /* ----- la barrera de luz ----- */
-{const z=(...b)=>ayZ(...b,GO);ayApa('bar','Barrera de luz',[BAR,GCT],'Cuenta las oscilaciones del cilindro sin tocarlo: suma una cada vez que corta su rayo de luz. Así se sabe cuándo van 300 y hay que parar el cronómetro.');
- ayPar('haz','bar','Rayo infrarrojo','El cilindro lo corta una vez en cada oscilación, y así se cuentan. Es luz infrarroja, que no se ve.',{sol:true,z:zHilo([[-.0346,YB,0],[.0346,YB,0]],.0014,GO)});
- ayPar('cnt','bar','Contador','Da el número de oscilaciones. Al llegar a 300 se para el cronómetro. Si el cilindro oscila poco, no llega a cortar el rayo, y deja de contar.',{p:[BAR,GCT],z:z(36,77,264.5,269,-28,-11)});
+{const z=(...b)=>ayZ(...b,GO);ayApa('bar','Barrera de luz',[BAR,GCT],'Cuenta las oscilaciones del cilindro sin tocarlo: suma una cada vez que corta su rayo de luz. Cuando el contador llega a 300, se para el cronómetro. Si el cilindro oscila poco, no llega a cortar el rayo, y deja de contar.');
  ayPar('cero','bar','Cero','Pone la cuenta a cero, para empezar otra tanda de 300 oscilaciones.',{p:'cero'});
  ayPar('modo','bar','Conmutador','En esta práctica se usa para contar. En las otras posiciones mide tiempos: lo que dura un corte del rayo, o lo que pasa entre dos o tres cortes.',{p:'modo',v:()=>['contar','un corte','dos cortes','tres cortes'][S.mo]})}
 /* ----- el aire: bomba, tubo secador, botella y gomas ----- */
@@ -2538,22 +2528,12 @@ ayApa('bom','Bomba de aire',[BOM,KBO],'Da el aire que mantiene oscilando el cili
 ayPar('reg','bom','Regulador','Regula el aire que da la bomba. La oscilación se ajusta mejor con la válvula de la botella. Con un toque, la bomba se apaga o se enciende.',{p:[KBO],v:()=>Math.round(S.b*100)+' %'});
 ayApa('sec','Tubo secador',[TSE],'Quita la humedad y el polvo del aire antes de que llegue al tubo de precisión. Una gota o una mota frenaría el cilindro y cambiaría su periodo. Dentro lleva algodón.');
 AYA.bot={n:'Botella'};
-ayPar('bo_','bot','Botella','Suaviza el aire de la bomba, que llega a golpes. De ella sale un chorro casi continuo: así, el ritmo de la oscilación lo marca el aire del matraz, y no la bomba.',{sol:true,z:[[0,.116,.0625],[.116,.142,.0535],[.142,.166,.0400],[.166,.216,.0230]].map(q=>zCil('y',...q,0,0,GB))});
-ayPar('tpb','bot','Tapón y tubo','Por este tubo entra en la botella el aire que viene del tubo secador. El tapón la cierra, para que solo salga por la válvula.',{p:[BOT,ELG],z:ayZ(-110,110,194,290,-110,110,GB)});
+ayPar('bo_','bot','Botella','Suaviza el aire de la bomba, que llega a golpes. De ella sale un caudal casi constante: así, el ritmo de la oscilación lo marca el aire del matraz, y no la bomba.',{sol:true,z:[[0,.116,.0625],[.116,.142,.0535],[.142,.166,.0400],[.166,.216,.0230]].map(q=>zCil('y',...q,0,0,GB))});
 ayPar('val','bot','Válvula','Con ella se ajusta la oscilación, hasta que el cilindro suba por encima del orificio lo mismo que baja por debajo. Con poco aire, el cilindro se hunde; con demasiado, sube más de lo que baja.',{p:[KV.B,LLA.B,BOT],z:[ayZ(-40,40,-12,45,93,150,GB)],v:()=>Math.round(S.u*100)+' %'});
-AYA.gom={n:'Paso del aire'};
-ayPar('go_','gom','Gomas','Llevan el aire de la bomba al tubo secador, de ahí a la botella y de ella al matraz. Con el botón naranja se ve por dónde va.',{p:()=>CAB[LK()].B,mat:GS.gom});
 /* ----- el barómetro, el cronómetro y el calibre ----- */
-ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que hace falta para calcular <i>γ</i>. Sobre el aire del matraz actúan ella y el peso del cilindro.');
-ayPar('ba_e','baro','Escala','Tiene una raya por hectopascal. Madrid está a más de 600 m de altura, y por eso marca bastante menos que los 1013 hPa del nivel del mar.',{p:[BRO],z:zCil('z',-.002,.003,.076,0,0,BAH)});
-ayPar('ba_a','baro','Aguja','Antes de leer <i>p</i><sub>0</sub>, dale un golpecito al cristal, tocándolo: la aguja puede haberse quedado un poco pegada.',{p:[AGB]});
-ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.','Pone en marcha la cuenta y la para: con el contador a cero y cuando llega a 300. Es lo que hacen «Empezar» y «Parar».');
-ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. Hay que hacerlo con cuidado: en la fórmula de <i>γ</i>, el radio está elevado a la cuarta potencia, y un error pequeño en él cuenta cuatro veces.');
-ayPar('ca_p','cal','Patas','Se cierran sobre el cilindro hasta que las dos lo tocan, sin apretar. Si el cilindro queda torcido entre ellas, el diámetro sale mayor.',{p:[CAL],z:[ayZ(-14,.5,-41,0,-1,4,CAL),ayZ(-1,17.5,-41,-8.2,-1,4,CSL)]});
-ayPar('ca_n','cal','Nonio','Aquí se leen las fracciones de milímetro del diámetro. La raya que coincide con otra de la regla dice cuántas veces 0,05 mm hay que sumar.',{p:[CAL],z:ayZ(-2,35.5,-8.2,.6,-1,5,CSL),n:1});
-ayPar('ca_r','cal','Regla','Aquí se leen los milímetros enteros del diámetro, justo antes del cero del nonio.',{p:[CAL],z:ayZ(42,173,-.4,15.4,-1,3.4,CAL)});
-ayPar('ca_i','cal','Patas de arriba','En esta práctica no se usan. Sirven para medir huecos por dentro.',{p:[CAL],z:[ayZ(-.5,6.5,19.6,34,-1,3,CAL),ayZ(-6.5,.5,19.6,34,1,4,CSL)]});
-ayPar('ca_v','cal','Vástago','En esta práctica no se usa. Sirve para medir la profundidad de un agujero.',{p:[CSL],z:ayZ(40.5,173,5.5,9.5,-1,2,CSL)});
+ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula del coeficiente adiabático: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal, tocándolo, para que la aguja se asiente.');
+ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
+ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. Hay que hacerlo con cuidado: en la fórmula del coeficiente adiabático, el radio está elevado a la cuarta potencia, y un error pequeño en él cuenta cuatro veces. Tócalo para medir.');
 ayuda({AP:AYA,L:AYL});
 const API={AYU,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
