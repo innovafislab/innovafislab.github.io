@@ -31,8 +31,8 @@ function pone(u){const s=ease(cl((u-.30)/.40,0,1)),al=u<.30?ease(u/.30):u>.70?ea
 function setP(p){if(p===S.p)return;S.p=p;if(!CAM_B.on){CAM_B.on=true;CAM_B.u=p?0:1}cambia();mcSync();invalidate()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
-const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.010,.150,.75]},W:{osc:[.160,-.125,-.05],gen:[-.200,-.085,.08],pla:[.116,.108,0],bif:[-.034,.112,.75]},
- T:{osc:[.094,-.150,-.02],gen:[-.158,-.006,.07],pla:[.092,.104,0],bif:[-.050,.128,.85]}};let LK='';
+const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.010,.150,.75]},W:{osc:[.130,-.150,-.04],gen:[-.200,-.085,.08],pla:[.130,.118,-.03],bif:[-.034,.112,.75]},
+ T:{osc:[.094,-.160,-.02],gen:[-.158,-.006,.07],pla:[.105,.112,0],bif:[-.050,.128,.85]}};let LK='';
 // por dónde pasan en la mesa los cables que, si no, rozarían algo. Los de masa, en las medidas de la placa: el del canal 1 pasa por debajo de la otra sonda y el del canal 2 lo rodea por fuera
 const VIA={W:{},S:{},T:{}},VM={M0:[[-.0035,.0030,-.089],[.004,-.086],[.024,-.087],[.040,-.079],[.043,-.062]],M1:[[.045,-.101],[.076,-.099],[.098,-.084],[.101,-.062],[.086,.0060,-.046]]},CO={h:.090,s:.024};
 const sal=(O,k)=>O.sal(EXI[k]);

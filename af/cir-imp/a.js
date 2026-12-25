@@ -27,8 +27,8 @@ const CR=suelto(B=>RES.pone(B,0,MX(),SEP,PI.H+.0036,PI.H-.004)),CL_=suelto(B=>pi
 /* ----- la bifurcación del cable del generador, en la mesa ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
 /* ================= los cables ================= */
-CLC.og=[COCV.g,mat('#256f3d',.54,0,{grain:.000010,gs:.02,cloud:.28,scr:.16,dust:.03,id:'cxg'})];
-const HG=haz(SC,{G:['k',110]},{r:.0023,k:10}),HS=haz(SC,{S0:['k',90],S1:['k',90]},{r:.0018}),HP=haz(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=haz(SC,{M0:['k',80],M1:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',170]},{r:.0032}),HN=haz(SC,{N:['n',170]},{r:.0017}),HO=haz(SC,{a:['og',80],b:['og',80]},{r:.0016});
+CLC.og=[COCV.g,sinAz(mat('#256f3d',.54,0,{grain:.000010,gs:.02,cloud:.28,scr:.16,dust:.03,id:'cxg'}))];
+const HG=hazC(SC,{G:['k',110]},{r:.0023,k:10}),HS=hazC(SC,{S0:['k',90],S1:['k',90]},{r:.0018}),HP=hazC(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=hazC(SC,{M0:['k',80],M1:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',170]},{r:.0032}),HN=haz(SC,{N:['n',170]},{r:.0017}),HO=hazC(SC,{a:['og',80],b:['og',80]},{r:.0016});
 /* ================= la corriente (vista añadida) ================= */
 const COP=corrientes(HP,['R','K'],{r:.0014}),HC={c:{}},CORC=corrientes(HC,['L1','L2','L3','L4'],{r:PIHR});for(const k in CORC.L){const m=CORC.L[k].m;m.fragmentShader=m.fragmentShader.replace('vec4(1.,.97,.80,a*uA)','vec4(1.,.60,.06,min(1.,a*uA*1.3))');m.uniforms.uE.value=.00030} // en las patillas, de metal claro, el destello va en naranja
 /* ================= el campo magnético de la bobina (vista añadida) ================= */

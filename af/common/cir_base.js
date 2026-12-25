@@ -2,11 +2,26 @@
 // Osciloscopio digital, generador de señales, caja de décadas y placa de inserción, copiados de las fotos del laboratorio del 30 de octubre de 2026, sin marcas y con los rótulos en español. Usan phy.js, emo_m2.js y emo_apa.js
 /* ----- paleta: todas las piezas lisas de un aparato (plásticos, gomas y metales de un solo color) se dibujan de una vez, con el color de cada una en una tabla. Se piden con sus materiales de siempre; em: luz propia ----- */
 const PALE=(()=>{const N=64,d=new Uint8Array(N*3*4),t=new THREE.DataTexture(d,N,3,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;const I=new Map(),q=v=>Math.round(255*Math.pow(cl(v,0,1),1/2.2)),m=mat('#ffffff',.5,0,{uv:true,grain:.000016,gs:.023,cloud:.20,scr:.18,id:'pale',uniforms:{tPa:{value:t}},head:'uniform sampler2D tPa;\n',
- frag:`{float u=(floor(vUU.x)+.5)/${N}.;vec4 a=texture2D(tPa,vec2(u,.1667)),b=texture2D(tPa,vec2(u,.5)),e=texture2D(tPa,vec2(u,.8333));diffuseColor.rgb*=pow(a.rgb,vec3(2.2));roughnessFactor*=b.r*2.;metalnessFactor=b.g;totalEmissiveRadiance+=pow(e.rgb,vec3(2.2))*2.;}`});
+ frag:`{float u=(floor(vUU.x)+.5)/${N}.;vec4 a=texture2D(tPa,vec2(u,.1667)),b=texture2D(tPa,vec2(u,.5)),e=texture2D(tPa,vec2(u,.8333));diffuseColor.rgb*=pow(a.rgb,vec3(2.2));roughnessFactor*=b.r*2.;metalnessFactor=b.g;totalEmissiveRadiance+=pow(e.rgb,vec3(2.2))*2.;}`,after:'{vec3 c=diffuseColor.rgb;float g=dot(radiance,vec3(.2126,.7152,.0722)),k=(1.-smoothstep(.02,.10,max(c.r,max(c.g,c.b))))*(1.-metalnessFactor);radiance=mix(radiance,vec3(g),.75*k)*(1.-.2*k);}'});
  const pon=(i,c,r,me,em)=>{[q(c.r),q(c.g),q(c.b),255].forEach((v,j)=>d[4*i+j]=v);d[4*(N+i)]=Math.round(255*r);d[4*(N+i)+1]=Math.round(255*me);d[4*(N+i)+3]=255;[0,1,2].forEach(j=>d[4*(2*N+i)+j]=q((em?em[j]:0)/2));d[4*(2*N+i)+3]=255;t.needsUpdate=true};
  return {m,I,apta:k=>{const o=k.userData.o;return !!o&&!o.transparent&&!o.map&&!o.uv&&(!o.frag||!!o.em)&&!o.plane&&!o.nocast},de(k){let i=I.get(k);if(i===undefined){i=I.size;if(i>=N)console.warn('paleta llena');I.set(k,i);pon(i,k.color,k.roughness,k.metalness,k.userData.o.em)}return i},
   // cambia el color y la luz de una pieza (un piloto que se enciende)
   pon(k,hex,em){pon(this.de(k),hex?lin(hex):k.color,k.roughness,k.metalness,em)}}})();
+// lo que reflejan los plásticos de color y los negros, casi sin color: con el azul de la mesa tal cual, las clavijas rojas salían moradas por detrás y las negras, azules. Se pone antes de dibujarlos
+const sinAz=m=>{const o=m.userData.o;if(o&&!o.after)o.after='{float g=dot(radiance,vec3(.2126,.7152,.0722));radiance=mix(radiance,vec3(g),.75)*.80;}';return m};
+for(const L of[...Object.values(CLC),Object.values(SKC)])L.forEach(sinAz);
+/* ----- cables: cada extremo sale en la dirección de su enchufe y se va curvando poco a poco hasta unirse con lo tendido; sin esto, torcía nada más salir y de cerca se le veía una esquina ----- */
+// tramo de P a Q que empieza en la dirección a y acaba en la b, con los tirones (k, j) que dejan más abierta su curva más cerrada
+const cabHe=(P,a,Q,b,n)=>{const l=P.distanceTo(Q),K=[.7,1,1.3,1.6,1.9,2.3],X=['x','y','z'].map(c=>[P[c],Q[c],a[c]*l,b[c]*l]),f=(u,k,j)=>{const v=1-u,A=v*v*(1+2*u),B=u*u*(3-2*u),C=u*v*v*k,D=-u*u*v*j;return X.map(q=>A*q[0]+B*q[1]+C*q[2]+D*q[3])};let m=1e12,kk=1,jj=1;
+ for(const k of K)for(const j of K){let g=0,p=f(0,k,j),q=f(1/12,k,j),x=(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2;for(let i=2;i<=12&&g<m;i++){const r=f(i/12,k,j),y=(r[0]-q[0])**2+(r[1]-q[1])**2+(r[2]-q[2])**2,z=(r[0]-2*q[0]+p[0])**2+(r[1]-2*q[1]+p[1])**2+(r[2]-2*q[2]+p[2])**2;g=Math.max(g,z/(x*y));p=q;q=r;x=y}if(g<m){m=g;kk=k;jj=j}}
+ const R=[];for(let i=0;i<=n;i++)R.push(V3(...f(i/n,kk,jj)));return R};
+// c: lo tendido entre las salidas A y Z; v: si pasa por algún punto fijado. Uno corto y libre va en el aire, de una sola curva
+const cabEx=(c,A,Z,r,v)=>{const L=c.getLength(),D=Math.min(.050,(L-.008)*.44),m=r+.0002,at=s=>c.getPointAt(cl(s/L,0,1)),ta=s=>c.getTangentAt(cl(s/L,0,1)),q=E=>E.p.clone().addScaledVector(E.d,-.004),
+ so=o=>{for(const p of o)if(p.y<m&&p.x>TBL.x0&&p.x<TBL.x1&&p.z>TBL.z0)p.y=m;return o},n=Math.max(5,Math.round(D/.0040)),s0=.004+D,s1=L-.004-D,N=Math.max(2,Math.round((s1-s0)/.0045)),M=[];for(let i=0;i<=N;i++)M.push(at(s0+(s1-s0)*i/N));
+ let P=[A.p.clone(),...so(cabHe(A.p,A.d,M[0],ta(s0),n)).slice(1,-1),...M,...so(cabHe(Z.p,Z.d,M[N],ta(s1).negate(),n)).slice(1,-1).reverse(),Z.p.clone()];
+ const w=v?1:sst(.110,.150,L);if(w<1){const K=P.length-1,U=cabHe(A.p,A.d,Z.p,Z.d.clone().negate(),K),y=Math.min(...U.map(p=>p.y)),k=Math.max(w,sst(0,.006,m-y)),C=new THREE.CatmullRomCurve3(P);so(U);if(k<1)P=U.map((p,i)=>i&&i<K?p.lerp(C.getPointAt(i/K),k):p)}
+ const k=new THREE.CatmullRomCurve3([q(A),...P,q(Z)]);k.arcLengthDivisions=400;return k};
+const hazC=(par,D,o={})=>{const H=haz(par,D,o),f=H.set,g=H.pon,r=o.r||CABR;let E=null;H.set=(n,A,Z,v,q)=>{E=[A,Z,!!v];f(n,A,Z,v,q);E=null};H.pon=(n,c)=>g(n,E?cabEx(c,E[0],E[1],r,E[2]):c);return H};
 // lo que hace en cada práctica una pieza viva (emo_viv.js): VIVO['clave.nombre']=x=>…
 const VIVO={};
 class Pieza extends Cuerpo{add(g,mt,m){if(!PALE.apta(mt))return super.add(g,mt,m);const i=PALE.de(mt);aligera(g);g=g.clone();const u=g.attributes.uv,n=g.attributes.position.count;if(u)for(let j=0;j<n;j++)u.setXY(j,i+.5,.5);else g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(2*n).fill(i+.5),2));return super.add(g,PALE.m,m)}}

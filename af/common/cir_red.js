@@ -36,7 +36,7 @@ const rdMu=(W,n,a,e,h=.0056)=>{const p=rdA(RDN[n]);return rdPo(mul(W,ciEje([p.x,
 /* ----- cable corto forrado, con las puntas peladas, para unir dos agujeros. El eje x va de una punta a otra ----- */
 const rdPu=(B,m,s,mt,h=.0056,L=.0040)=>{B.push(m);piHilo(B,[[-s,.0011,0],[-s-.0002,h*.62,.0001],[-s*.72,h*1.02,-.0002],[0,h,.0003],[s*.70,h*.96,0],[s+.0002,h*.58,-.0001],[s,.0011,0]],.00066,mt,.0040);for(const k of[-1,1])piHilo(B,[[k*s,-L,0],[k*s,.0014,0]],PIHR);B.pop();return B};
 // los cables de las pinzas, algo más apagados que los de clavija
-{const m=(c,id)=>mat(c,.54,0,{grain:.000010,gs:.02,cloud:.28,scr:.16,dust:.03,id});CLC.oa=[COCV.b,m('#17498a','cxa')];CLC.oy=[COCV.y,m('#c79a16','cxy')]}
+{const m=(c,id)=>sinAz(mat(c,.54,0,{grain:.000010,gs:.02,cloud:.28,scr:.16,dust:.03,id}));CLC.oa=[COCV.b,m('#17498a','cxa')];CLC.oy=[COCV.y,m('#c79a16','cxy')]}
 /* ================= la placa, con sus hilos cortos y el puente de A ================= */
 function rdPlaca(k){const P=placaIns({k,mas(B){const y=PI.H;[['r',-.0004,-.0004],['v',.0005,.0002],['a',.0005,-.0004],['b',-.0004,.0005],['k',.0004,.0005]].forEach(([n,dx,dz])=>{const p=rdA(RDN[n]);piHilo(B,[[p.x,y-.004,p.z],[p.x,y+.0066,p.z],[p.x+dx,y+.0095,p.z+dz]],PIHR,piHi,.002)});
   const a=rdA('48h'),b=rdA('54h');rdPu(B,MX((a.x+b.x)/2,y,a.z),(b.x-a.x)/2,COCV.y)}});return P}

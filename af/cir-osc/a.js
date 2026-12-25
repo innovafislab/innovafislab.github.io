@@ -11,5 +11,5 @@ const SUE=apa('sue');{const B=SUE.B=new Pieza(SUE.g),eje=(a,y)=>{const c=Math.sq
 /* ----- la bifurcación del cable del generador ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
 /* ================= los cables ================= */
-const HG=haz(SC,{G:['k',110]},{r:.0023,k:10}),HS=haz(SC,{S0:['k',90]},{r:.0018}),HP=haz(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=haz(SC,{M0:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',170]},{r:.0032}),HN=haz(SC,{N:['n',170]},{r:.0017});
+const HG=hazC(SC,{G:['k',110]},{r:.0023,k:10}),HS=hazC(SC,{S0:['k',90]},{r:.0018}),HP=hazC(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=hazC(SC,{M0:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',170]},{r:.0032}),HN=haz(SC,{N:['n',170]},{r:.0017});
 mueven();

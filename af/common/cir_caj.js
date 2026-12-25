@@ -1,7 +1,7 @@
 /* ================= la caja de décadas, con los valores debajo de cada interruptor ================= */
 // Es la de fai_caj.js: aquí solo cambia lo impreso en su panel. En la del laboratorio los valores van encima de cada interruptor, y la palanca los tapa en cuanto se mira la caja desde delante. El profesor los quiere debajo y grandes, para leerlos desde la vista de partida (25 dic 2026)
 // Las cifras van estiradas a lo largo del panel, como las que se pintan en una calzada: así, vistas desde delante, tienen su forma. Medidas en mm, desde la esquina del panel en la que están los bornes
-const cajaNum=(()=>{const ink='#1c1613',T=(c,t,x,y,s,al='center',p=600)=>{c.fillStyle=ink;tF(c,t,x,y,s,al,p)};
+sinAz(FPL.m);const cajaNum=(()=>{const ink='#1c1613',T=(c,t,x,y,s,al='center',p=600)=>{c.fillStyle=ink;tF(c,t,x,y,s,al,p)};
  const pinta=c=>{c.translate(-.5,-.5);c.strokeStyle=ink;c.lineJoin='round';
   // esquema: la resistencia entre los bornes negro y rojo, y la tierra
   c.lineWidth=.34;c.beginPath();c.moveTo(CD.bo[0]+5.2,3.4);c.lineTo(51,3.4);[[52,1.9],[53.6,4.9],[55.2,1.9],[56.8,4.9],[57.6,3.4]].forEach(p=>c.lineTo(...p));c.lineTo(CD.bo[2]-5.2,3.4);c.stroke();c.beginPath();c.moveTo(56.8,11.6);c.lineTo(56.8,14.4);for(const [a,y] of[[2.1,14.4],[1.35,15.4],[.6,16.4]]){c.moveTo(56.8-a,y);c.lineTo(56.8+a,y)}c.stroke();
