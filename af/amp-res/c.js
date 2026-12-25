@@ -21,20 +21,24 @@ function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i]
 // la que no se usa ni se ve ni se puede pinchar
 const CAPA=new Map();function pilas(){PIL.forEach((p,i)=>{const on=i===S.bat;p.g.visible=on;p.g.traverse(q=>{if(!q.isMesh)return;if(!CAPA.has(q))CAPA.set(q,q.layers.mask);q.layers.mask=on?CAPA.get(q):0})})}
 /* ================= disposición y cables ================= */
-// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: la misma, en una ventana ancha y baja; T: móvil en vertical, todo en una fila, más junto, para llenar el ancho
-const LAY={S:{vm:[-.262,-.120,.10],pil:[-.236,.085,.10],ra:[-.078,.105,.04],rb:[.070,.135,-.03],am:[.236,-.045,-.12]},W:{vm:[-.360,-.060,.10],pil:[-.305,.118,.10],ra:[-.110,.110,.04],rb:[.062,.135,-.03],am:[.300,.010,-.12]},T:{vm:[-.190,-.140,.05],pil:[-.172,.062,.10],ra:[-.059,.045,.02],rb:[.055,.060,-.02],am:[.172,-.020,-.05]}};
+// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: la misma, en una ventana ancha y baja; T: móvil en vertical: la pila, en el centro; a su izquierda, el voltímetro y sus dos cables; a su derecha, el amperímetro; detrás, los dos reóstatos. La pila va girada media vuelta, con las pinzas del voltímetro hacia delante
+const LAY={S:{vm:[-.262,-.120,.10],pil:[-.236,.085,.10],ra:[-.078,.105,.04],rb:[.070,.135,-.03],am:[.236,-.045,-.12]},W:{vm:[-.360,-.060,.10],pil:[-.305,.118,.10],ra:[-.110,.110,.04],rb:[.062,.135,-.03],am:[.300,.010,-.12]},T:{vm:[-.205,.285,.03],pil:[0,.165,Math.PI],ra:[-.135,-.045,0],rb:[.135,-.045,0],am:[.205,.285,-.03]}};
 let LK='';
 const K=k=>({C1:()=>[PIL[S.bat].sal(PIL[S.bat].cl.cp),RA.sal(RA.cl.c)],C2:()=>[RA.sal(RA.cl.e),RB.sal(RB.cl.c)],C3:()=>[RB.sal(RB.cl.e),AM.sal(AM.cl['10A'])],C4:()=>[AM.sal(AM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.cn)],V1:()=>[VM.sal(VM.cl.V),PIL[S.bat].sal(PIL[S.bat].cl.vp)],V2:()=>[VM.sal(VM.cl.COM),PIL[S.bat].sal(PIL[S.bat].cl.vn)]})[k]();
 // los dos del voltímetro, que está al lado de la pila: bajan casi hasta la mesa y suben a la pinza en un arco; u: hacia qué lado se abren
 const arcoV=u=>(a,b)=>{const q=(t,y,x)=>[a.p.x+(b.p.x-a.p.x)*t+u*x,y,a.p.z+(b.p.z-a.p.z)*t];return {v:[q(.30,.010,.007),q(.66,.006+b.p.y*.36,.010)],k2:.018}};
-const VIA={S:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.150,.205],[-.095,.220]]},C2:{v:[[-.045,.212],[.005,.222]]},C3:{v:[[.104,.238],[.160,.205],[.182,.080]]},C4:{v:[[.262,.060],[.236,.190],[.120,.282],[-.080,.292],[-.215,.225]]}},W:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.200,.226],[-.132,.232]]},C2:{v:[[-.077,.217],[-.012,.226]]},C3:{v:[[.096,.236],[.168,.222],[.232,.135]]},C4:{v:[[.330,.112],[.306,.205],[.200,.274],[.020,.296],[-.170,.292],[-.296,.240]]}},T:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.118,.138],[-.078,.148]]},C2:{v:[[-.032,.142],[.006,.150]]},C3:{v:[[.086,.156],[.120,.140],[.134,.064]]},C4:{v:[[.196,.066],[.182,.150],[.100,.208],[-.050,.214],[-.150,.168]]}}};
+const VIA={S:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.150,.205],[-.095,.220]]},C2:{v:[[-.045,.212],[.005,.222]]},C3:{v:[[.104,.238],[.160,.205],[.182,.080]]},C4:{v:[[.262,.060],[.236,.190],[.120,.282],[-.080,.292],[-.215,.225]]}},W:{V1:arcoV(1),V2:arcoV(-1),C1:{v:[[-.200,.226],[-.132,.232]]},C2:{v:[[-.077,.217],[-.012,.226]]},C3:{v:[[.096,.236],[.168,.222],[.232,.135]]},C4:{v:[[.330,.112],[.306,.205],[.200,.274],[.020,.296],[-.170,.292],[-.296,.240]]}},T:{V1:{v:[[-.166,.012,.328],[-.143,.350],[-.103,.350],[-.064,.325],[-.040,.014,.282],[-.031,.048,.240]]},V2:{v:[[-.204,.012,.330],[-.196,.362],[-.160,.386],[-.100,.390],[-.040,.372],[.002,.330],[.016,.018,.280],[.021,.056,.240]]},
+  C1:a=>{const {x,y}=a.p;return {v:[[x-.021,y*.86,.103],[x*.69-.0515,y*.30+.022,.073],[x*.27-.0800,.038,.043],[-.098,.050,.013]]}},C2:{v:[[-.112,.013],[-.068,.038],[.000,.049],[.066,.040],[.106,.022,.012]]},C3:{v:[[.154,.004],[.149,.050],[.139,.110],[.135,.200],[.137,.285],[.144,.318],[.158,.334]]},
+  C4:{v:[[.222,.012,.328],[.214,.354],[.186,.367],[.148,.362],[.119,.335],[.109,.280],[.105,.210],[.099,.135],[.088,.020,.100],[.067,.060,.093]]}}};
 function cable(k){const [a,b]=K(k),w=VIA[LK][k]||{},v=typeof w==='function'?w(a,b):w;HZ.set(k,a,b,v.v,v)}
 function cablesP(){for(const k of['C1','C4','V1','V2'])cable(k);COR.pon()}
-const RTP={S:{vm:[0,.030],am:[0,.030]},W:{vm:[.107,-.016],am:[-.105,-.006]},T:{vm:[.002,.030],am:[.009,.032]}}; // rótulos: delante de cada polímetro; en W, al lado, donde no los tapan los cables
-function layout(){LK=disp();const L=LAY[LK];for(const [k,o] of[['vm',VM],['pil',PT],['pil',P9V],['ra',RA],['rb',RB],['am',AM]])o.sit(...L[k]);pilas();for(const k of['C2','C3'])cable(k);cablesP();
- for(const [k,o] of[['vm',VM],['am',AM]]){const [x,z]=(RTP[LK]||RTP.S)[k],p=hacia(o.W,x,0,z);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(LK==='W'?1.18:LK==='T'?.90:1)}}
+const RTP={S:{vm:[0,.030],am:[0,.030]},W:{vm:[.107,-.016],am:[-.105,-.006]},T:{vm:[0,.132],am:[0,.132]}}; // rótulos: delante de cada polímetro; en W, al lado, y en T, más abajo, donde no los tapan los cables
+function layout(){LK=disp();const L=LAY[LK];for(const [k,o] of[['vm',VM],['pil',PT],['pil',P9V],['ra',RA],['rb',RB],['am',AM]])o.sit(...L[k]);for(const p of PIL)p.vuelta(LK==='T');pilas();for(const k of['C2','C3'])cable(k);cablesP();
+ for(const [k,o] of[['vm',VM],['am',AM]]){const [x,z]=(RTP[LK]||RTP.S)[k],p=hacia(o.W,x,0,z);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(LK==='W'?1.18:1)}}
+// en vertical, los rótulos cuentan para el encuadre
+DESK.more=()=>LK==='T'?[RT.vm,RT.am].flatMap(q=>{q.updateMatrixWorld();return [-.058,.058].map(x=>V3(x,0,.0180).applyMatrix4(q.matrixWorld))}):[];
 /* ================= vistas y piezas que se manejan ================= */
-const VW={get S(){return [.02,LK==='W'?.54:.60]},T:[.02,.76],P:[.02,.52]};
+const VW={get S(){return [.02,LK==='W'?.54:.60]},T:[0,.74],P:[0,.52]};
 function applyState(){RHO.forEach((r,i)=>r.set(S.u[i]));POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});pilas();if(LK)cablesP();mide();invalidate()}
 function paso(dt){if(!AUGON||NOW.I<1e-4)return COR.anda(false,0);return COR.anda(true,dt)}
 function augSync(){COR.anda(AUGON,0);invalidate()}

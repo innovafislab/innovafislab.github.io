@@ -27,7 +27,8 @@ function tira(x0,y0,an,cu,l,w,t){const T=[],d=.0002;let x=x0,y=y0-.0030;for(let 
  return {g:crease(loft(L),30),at:q=>V3(en(q)[0],en(q)[1],0),nor:q=>V3(-Math.sin(en(q)[2]),Math.cos(en(q)[2]),0)}}
 // símbolo del contenedor tachado, en milímetros
 const conte=(x,X,Y,s,c)=>{x.strokeStyle=c;x.fillStyle=c;x.lineWidth=s*.07;x.strokeRect(X-s*.24,Y-s*.18,s*.48,s*.52);x.fillRect(X-s*.32,Y-s*.32,s*.64,s*.09);x.beginPath();x.arc(X+s*.16,Y+s*.42,s*.085,0,7);x.fill();x.beginPath();x.moveTo(X-s*.44,Y-s*.44);x.lineTo(X+s*.44,Y+s*.50);x.moveTo(X+s*.44,Y-s*.44);x.lineTo(X-s*.44,Y+s*.50);x.stroke();x.fillRect(X-s*.40,Y+s*.60,s*.80,s*.09)};
-function petaca(cl_){const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r,w}=PTC,G=vaso3(estadio(a,r),h,.0009),K=COARSE?9:13,W=Math.round(G.per*K),H=Math.round(h*1000*K);
+// O.vuelta(true): la cara con la tensión se dibuja en el otro lado, el que se ve con la pila girada media vuelta; los signos de los extremos no cambian
+function petaca(cl_){let vu=false;const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r,w}=PTC,G=vaso3(estadio(a,r),h,.0009),K=COARSE?9:13,W=Math.round(G.per*K),H=Math.round(h*1000*K);
  // camisa: plateada, con una franja de grafito y los datos; vuelta entera, empezando por el centro de la espalda
  const dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#a3a6a7';x.fillRect(0,0,W,H);
   // cepillado muy fino de la camisa, de arriba abajo
@@ -37,15 +38,15 @@ function petaca(cl_){const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r,w}=PTC,G
   for(const u of[-1,1]){x.fillStyle='rgba(30,33,36,.38)';x.fillRect(u*p/2-.12,0,.24,y);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(u*p/2+.14,0,.12,y)}
   // franja
   x.fillStyle='#24282d';x.fillRect(-p/2,18.4,p,20.6);x.fillStyle='#a02a2c';x.fillRect(-p/2,39.6,p,1.5);x.fillStyle='rgba(235,236,234,.85)';x.fillRect(-p/2,17.5,p,.45);
-  x.fillStyle='#eceae2';tx(x,'4,5 V',0,34.0,14.6,'center',800);
-  x.fillStyle='#1f2327';tx(x,'ALCALINA',-19.6,47.4,4.6,'left',800);tx(x,'3LR12',19.6,47.4,4.6,'right',700);tx(x,'62 × 22 × 67 mm',-19.6,51.4,2.0,'left',500);tx(x,'tres elementos de 1,5 V',19.6,51.4,2.0,'right',500);
+  for(const u of vu?[-p/2,p/2]:[0]){x.fillStyle='#eceae2';tx(x,'4,5 V',u,34.0,14.6,'center',800);
+   x.fillStyle='#1f2327';tx(x,'ALCALINA',u-19.6,47.4,4.6,'left',800);tx(x,'3LR12',u+19.6,47.4,4.6,'right',700);tx(x,'62 × 22 × 67 mm',u-19.6,51.4,2.0,'left',500);tx(x,'tres elementos de 1,5 V',u+19.6,51.4,2.0,'right',500)}
   // en los extremos, el signo de la lengüeta que sale por ahí
   for(const u of[-1,1]){x.fillStyle='#eceae2';tx(x,u>0?'+':'−',u*36.8,33.2,12.5,'center',700);x.fillStyle='#1f2327';tx(x,u>0?'lengüeta corta':'lengüeta larga',u*36.8,46.0,2.1,'center',600)}
   // espalda: avisos, contenedor tachado, código de barras y caducidad estampada
-  const s=p/2;x.fillStyle='#d9d8d1';['No recargar.','No arrojar al fuego.','No cortocircuitar.','Respetar la polaridad.'].forEach((t,i)=>tx(x,t,-s+3.2,23.4+3.5*i,2.25,'left',500));conte(x,-s+20.4,48.6,6.2,'rgba(28,30,33,.85)');
-  x.fillStyle='#e9e8e2';x.fillRect(s-26.4,20.8,22.6,15.4);x.fillStyle='#1b1d20';let c=s-24.6;while(c<s-6.2){const k=.22+.22*Math.floor(rn()*3);x.fillRect(c,22.0,k,10.2);c+=k+.25+.25*Math.floor(rn()*2)}tx(x,'4 006381 333931'.replace(/\d/g,()=>Math.floor(rn()*10)),s-15.1,35.2,2.2,'center',500);
-  x.fillStyle='rgba(28,30,33,.82)';{const T='CAD. 03-2030';let u=-s+3.4;x.font='600 3.0px ui-monospace,Menlo,Consolas,monospace';x.textAlign='left';for(const k of T){x.fillText(k,u,47.0+.18*rn());u+=2.0}}x.setTransform(1,0,0,1,0,0)};
- const t=canvasTex(W,H,dib);t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=8;FONTS.push(()=>{dib(t.image.getContext('2d'));t.needsUpdate=true});
+  const s=p/2;x.save();x.translate(vu?s:0,0);x.fillStyle='#d9d8d1';['No recargar.','No arrojar al fuego.','No cortocircuitar.','Respetar la polaridad.'].forEach((t,i)=>tx(x,t,-s+3.2,23.4+3.5*i,2.25,'left',500));conte(x,-s+20.4,48.6,6.2,'rgba(28,30,33,.85)');x.restore();x.save();x.translate(vu?-s:0,0);
+  x.fillStyle='#e9e8e2';x.fillRect(s-26.4,20.8,22.6,15.4);x.fillStyle='#1b1d20';let c=s-24.6;while(c<s-6.2){const k=.22+.22*Math.floor(rn()*3);x.fillRect(c,22.0,k,10.2);c+=k+.25+.25*Math.floor(rn()*2)}tx(x,'4 006381 333931'.replace(/\d/g,()=>Math.floor(rn()*10)),s-15.1,35.2,2.2,'center',500);x.restore();x.save();x.translate(vu?s:0,0);
+  x.fillStyle='rgba(28,30,33,.82)';{const T='CAD. 03-2030';let u=-s+3.4;x.font='600 3.0px ui-monospace,Menlo,Consolas,monospace';x.textAlign='left';for(const k of T){x.fillText(k,u,47.0+.18*rn());u+=2.0}}x.restore();x.setTransform(1,0,0,1,0,0)};
+ const t=canvasTex(W,H,dib),re=()=>{dib(t.image.getContext('2d'));t.needsUpdate=true};t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=8;FONTS.push(re);O.vuelta=v=>{if(v!==vu){vu=v;re()}};
  B.add(G,mat('#ffffff',.40,.62,{map:t,grain:.000010,gs:.02,cloud:.30,scr:.55,id:'pilv'}));
  // tapa negra que abraza el vaso, con un reborde fino, y el fondo, también negro
  {const e=(k,y)=>estadio(a,r+.45-k).map(p=>[mm(p[0]),y,mm(p[1])]);B.add(loft([e(.45,h-.0085),e(.10,h-.0084),e(0,h-.0080),e(0,h-.0040),e(0,h),e(0,ht-.0013),e(.14,ht-.0006),e(.45,ht-.00015),e(.9,ht),e(1.7,ht),e(1.95,ht-.0002),e(2.15,ht-.0006),e(4,ht-.0006),e(7,ht-.0006),e(r+.45,ht-.0006)]),PIM.tap)}
@@ -55,7 +56,7 @@ function petaca(cl_){const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht,a,r,w}=PTC,G
  O.cl={};for(const [k,[s,q,d,c]] of Object.entries(cl_))O.cl[k]=pinzaCo(B,T[s].at(q),V3(...d),T[s].nor(q),c);B.done();return O}
 /* ----- pila de 9 V ----- */
 const P9={w:26.5,d:17.5,h:.0455};
-function pila9(cl){const O=apa('pil9'),B=O.B=new Cuerpo(O.g),{w,d,h}=P9,G=vaso3(cuadro(w,d,2.2),h,.0007),K=12,W=Math.round(G.per*K),H=Math.round(h*1000*K),dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#2b2d30';x.fillRect(0,0,W,H);x.fillStyle='#2a6f86';x.fillRect(0,0,W,H*.27);x.fillStyle='#b9bdbe';x.fillRect(0,H*.27,W,.5*K);x.setTransform(K,0,0,K,W/2,0);x.fillStyle='#e8e7df';tx(x,'9 V',0,28.6,12.5,'center',800);tx(x,'ALCALINA',0,34.4,2.9,'center',700);tx(x,'6LR61',0,38.4,2.7,'center',600);tx(x,'+',6.4,8.6,6.0,'center',700);tx(x,'−',-6.4,8.6,6.0,'center',700);x.fillStyle='#a9aeb0';for(const u of[-1,1])['No recargar.','No arrojar al fuego.'].forEach((t,i)=>tx(x,t,u*(w/2+d/2),24+2.6*i,1.55,'center',500));x.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,dib);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{dib(t.image.getContext('2d'));t.needsUpdate=true});
+function pila9(cl){let vu=false;const O=apa('pil9'),B=O.B=new Cuerpo(O.g),{w,d,h}=P9,G=vaso3(cuadro(w,d,2.2),h,.0007),K=12,W=Math.round(G.per*K),H=Math.round(h*1000*K),dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#2b2d30';x.fillRect(0,0,W,H);x.fillStyle='#2a6f86';x.fillRect(0,0,W,H*.27);x.fillStyle='#b9bdbe';x.fillRect(0,H*.27,W,.5*K);x.setTransform(K,0,0,K,W/2,0);x.fillStyle='#e8e7df';for(const u of vu?[-G.per/2,G.per/2]:[0]){tx(x,'9 V',u,28.6,12.5,'center',800);tx(x,'ALCALINA',u,34.4,2.9,'center',700);tx(x,'6LR61',u,38.4,2.7,'center',600);tx(x,'+',u+(vu?-6.4:6.4),8.6,6.0,'center',700);tx(x,'−',u-(vu?-6.4:6.4),8.6,6.0,'center',700)}x.fillStyle='#a9aeb0';for(const u of[-1,1])['No recargar.','No arrojar al fuego.'].forEach((t,i)=>tx(x,t,u*(w/2+d/2),24+2.6*i,1.55,'center',500));x.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,dib),re=()=>{dib(t.image.getContext('2d'));t.needsUpdate=true};t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(re);O.vuelta=v=>{if(v!==vu){vu=v;re()}};
  B.add(G,mat('#ffffff',.36,.20,{map:t,grain:.000010,gs:.02,cloud:.25,scr:.45,id:'pil9'})).add(rbox(.0238,.0012,.0148,.0005,.006),PIM.tap,MX(0,h+.0003,0));
  // corchetes: el macho es el positivo y la hembra, de seis pétalos, el negativo
  const y=h+.0008;B.add(lathe([[.0036,0],[.0036,.0004],[.0026,.0010],[.0025,.0018],[.0029,.0026],[.0029,.0032],[.0022,.0037],[0,.0037]],.0004,30),PIM.qui,MX(.00635,y,0)).add(lathe([[.0050,0],[.0050,.0004],[.0043,.0009],[.0045,.0024],[.0041,.0034],[.0033,.0034],[.0030,.0026],[.0030,.0004],[0,.0004]],.0004,48,{mod:t=>1-.05*Math.pow(Math.abs(Math.cos(t*3)),.5),r0:.0031}),PIM.qui,MX(-.00635,y,0));
