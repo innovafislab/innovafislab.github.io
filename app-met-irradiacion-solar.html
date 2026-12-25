@@ -2184,6 +2184,9 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
 // Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
 {const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
+// Al encender la ayuda, el recuadro va al rincón menos lleno, y a veces ahí hay un aparato pequeño o uno transparente. ayLibre({p: piezas}) o ayLibre({sol: true, z: sitios}), antes de ayuda(): lo que tiene que quedar a la vista desde el principio. Se señala un instante, sin que se note, y el recuadro busca otro sitio, aunque sea encima de las ventanitas de lectura. En el móvil no hace falta: allí va siempre al mismo
+let AYLB=false;const ayLibre=o=>{AYL.lib_=Object.assign({a:'',t:'',d:'',si:()=>AYLB},o)};
+{const f=ayuda;ayuda=o=>{const R=f(o);if(o.L&&o.L.lib_){const g=AYU.bt.onclick;AYU.bt.onclick=()=>{g();if(AYU.on&&!PM()){AYLB=true;AYU.va('lib_');AYLB=false;AYU.va('ini')}}}return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 /* ================= irradiación solar: el montaje ================= */
@@ -2779,6 +2782,7 @@ ayPar('ray','foc','Rayos de luz','Salen todos con la misma separación, y los qu
  ayPar('lx_p','lux','Pantalla','Aquí se lee <i>E</i>, con su unidad. El error es el escalón de la última cifra: en lux, 1 hasta 2000 y 10 a partir de ahí; en pies-candela, 0,1 hasta 186 y 1 a partir de ahí.',{z:z(-28.5,28.5,28.8,33,-65,-16)});
  ayPar('sen','lux','Sensor de luz','Con «Fotómetro» se pone delante de la célula, de pie y mirando al foco, para medir la luz que le llega a ella. Solo cuenta la que ve el ojo, no la infrarroja.',{p:[LXO.S.B]});
  ayPar('lte','lux','Teclas','«lx» y «fc» eligen la unidad, <i>E</i><sub>lux</sub> o <i>E</i><sub>sc</sub> en la ficha: anota las dos sin mover la célula. «Ret.» deja fijo el número: suéltalo antes de pasar a otra distancia.',{p:['tret','tlx','tfc'],v:()=>S.ret?'retenido':S.u==='fc'?'fc':'lx'})}
+ayLibre({p:[FCO.B,FCO.Q,FCO.P,CELU.B,DSC.B,DSC.q,POL.g,LXO.B,...Object.values(LXO.T).map(t=>t.B)]});
 ayuda({R:{'Ángulo':'dis','Distancia':'reg'},AP:AYA,L:AYL});
 const API={AYU,reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
