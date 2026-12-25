@@ -44,9 +44,9 @@ const AYT={
   'The slot lets you put it on and take it off without unhooking anything. The larger <i>M</i> is, the harder the thread pulls and the faster the pendulums oscillate in antiphase. In phase, however, <i>M</i> makes no difference.'],
  chr:['cro',
   'Cronómetro',
-  'Se mide de una vez el tiempo de diez oscilaciones. El aparato da centésimas de segundo, pero el dedo se retrasa una o dos décimas al pararlo: repartido entre diez, ese retraso pesa diez veces menos en el periodo.',
+  'Mide de una vez diez oscilaciones. Da centésimas de segundo, pero el dedo se retrasa una o dos décimas al pararlo: repartido entre diez, ese retraso pesa diez veces menos en el periodo.',
   'Stopwatch',
-  'The time of ten oscillations is measured in one go. The instrument gives hundredths of a second, but the finger is one or two tenths late when stopping it: shared among ten, that delay counts ten times less in the period.'],
+  'It times ten oscillations in one go. It gives hundredths of a second, but the finger is one or two tenths late when stopping it: shared among ten, that delay counts ten times less in the period.'],
  cr0:['cro',
   'Marcha y paro',
   'Pone en marcha el cronómetro y lo para. También se hace con la barra espaciadora.',
@@ -92,7 +92,7 @@ const AYT={
 {const L={},AP={so0:ayA('sop',{p:[SOI]}),so1:ayA('sop',{p:[SOD]}),man:ayA('man',{p:MANS.map(m=>m.g)}),pen:ayA('pen'),aco:ayA('aco'),fue:ayA('fue')},vF=()=>AG.visible;
  for(const i of[0,1]){const x=i?.160:-.160;L['gan'+i]=ayP('gan',{a:'so'+i,p:[i?SOD:SOI],z:zCaja(x-.075,x+.075,YC-.035,YC+.035,ZV-.025,ZV+.045,SC)});
   L['hil'+i]=ayP('hil',{sol:true,z:[ayH(LA,HA[i].g),ayH(LB,HB[i].g)]});L['nud'+i]=ayP('nud',{p:[NU[i].B],n:1});L['pes'+i]=ayP('pes',{p:[ORO[i].B]});
-  L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:vF});L['equ'+i]=ayP('equ',{p:[EQL[i]],si:vF})}
+  L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:vF});L['equ'+i]=ayP('equ',{sol:true,z:zHilo([[0,-.075,0],[0,.075,0]],.0008,EQL[i]),si:vF})}
  L.uve=ayP('uve',{sol:true,z:HV.map(h=>ayH(LV,h.g))});L.por=ayP('por',{p:[POR.B]});PES.forEach((q,j)=>L['ran'+j]=ayP('ran',{p:[q.B],v:()=>q.m+' g'}));
  L.lon=ayP('lon',{p:[COT.g],si:vF});ayCro(AP,L,CRO);
- ayuda({AP,L,ini:AYINI});ayE(['man','lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i,'equ'+i])])}
+ ayuda({AP,L,ini:AYINI});ayE(['man','lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i])])}

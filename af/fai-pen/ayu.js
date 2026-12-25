@@ -86,7 +86,7 @@ const AYT={
   'Amplitud θ<sub>0</sub> y separación <i>x</i>',
   'θ<sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. No se mide directamente: se mide la separación <i>x</i>, en horizontal, y el ángulo sale del triángulo que forma con el hilo.',
   'Amplitude θ<sub>0</sub> and displacement <i>x</i>',
-  'θ<sub>0</sub> is the angle between the thread and the vertical when the ball is released. It is not measured directly: the horizontal displacement <i>x</i> is measured, and the angle comes from the triangle it makes with the thread.'],
+  'θ<sub>0</sub> is the angle of the thread with the vertical when the ball is released. It is not measured directly: the horizontal displacement <i>x</i> is, and the angle comes from the triangle it forms with the thread.'],
  fpe:['fue',
   'Peso',
   'En rojo. Apunta siempre hacia abajo y no cambia. Su parte a lo largo del recorrido es la que lleva la esfera hacia el centro.',
