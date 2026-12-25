@@ -1,0 +1,3 @@
+# pub.sh app página "mensaje": monta, comprueba la consola (si no sale «bien», no publica), sube la web y la rama taller
+cd /home/claude/w; F=$(cat ~/.firma); python3 af/common/build.py $1 || exit 1; R=$(node af/t/consola.js $2 2>&1 | grep -v "agent\|google\|llowed\|README\|same thing"); echo "$R" | head -4 | cut -c1-300; echo "$R" | grep -q "^$2 bien" || { echo "NO SE PUBLICA: $2"; exit 1; }
+cd webrepo && git add $2.html img/vinetas laboratorios.html && git commit -q -m "$3" -m "$F" && git pull -q --rebase --autostash && git push -q && git log --oneline -1; cd ../taller && git add -A && git commit -q -m "$3" -m "$F"; git fetch -q origin taller && git rebase --autostash FETCH_HEAD 2>&1 | tail -1; git push -q origin HEAD:taller; git log --oneline -1
