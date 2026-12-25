@@ -47,7 +47,7 @@ AYU=ayuda([
  ['fA',aB(51.5,76,27,67.5,-1.5,2.5),'Aviso de peligro','Avisa de la alta tensión de los bornes de al lado.','Por eso se usan clavijas de seguridad: el metal va cubierto de plástico y no se puede tocar.'],
  ['fI',aB(-42,-22,28,56,-226,-212),'Interruptor','Enciende y apaga la fuente. Está detrás, junto a la entrada de la red.','Antes de encenderla y antes de apagarla, el mando se pone a cero. Así el tubo nunca recibe de golpe toda la tensión.'],
  ['fU',aB(-15,3,32,52,-226,-212),'Fusible','Si la fuente toma demasiada corriente, un hilo se funde y la desconecta de la red.','La placa de al lado dice cuál lleva: T 1 A. La T quiere decir que es lento: aguanta el tirón del encendido sin fundirse.'],
- ['fR',aB(-88,-50,26,60,-275,-212),'Entrada de la red','Por aquí entran los 230 V de la red. Dentro, un transformador los baja para el filamento, y otro circuito los sube hasta 5 kV y los convierte en continua.','']]},
+ ['fR',ayTom(-69,42,-214.5),'Entrada de la red','Por aquí entran los 230 V de la red. Dentro, un transformador los baja para el filamento, y otro circuito los sube hasta 5 kV y los convierte en continua.','El tercer contacto de la clavija, el de tierra, une la caja con la tierra del edificio.']]},
 {a:'Cables',L:[
  ['cR',aT(CBV.ro),'Cable del ánodo','Lleva al ánodo la alta tensión del polo positivo.','Por él vuelven a la fuente los electrones que han llegado a la pantalla. Son muy pocos: la corriente es de una o dos décimas de miliamperio.'],
  ['cA',aT(CBV.az),'Cable del cátodo','Une el polo negativo con el cátodo: por él van los electrones de la fuente al tubo.','Es la ida del circuito, y el cable rojo es la vuelta. Entre los dos, dentro del tubo, los electrones cruzan el vacío sin ningún cable.'],

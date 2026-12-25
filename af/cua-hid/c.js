@@ -130,6 +130,7 @@ const IO='<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><pa
  IL='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M4.500 9.600c0-1.300-1.900-2.200-1.900-4.700a3.900 3.900 0 0 1 7.800 0c0 2.500-1.900 3.400-1.900 4.700z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/><path d="M4.700 11.400h3.600M5.300 13h2.400" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>';
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IO+'<span>Mirar por la red</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IL+'<span>'+(S.lz?'Apagar la luz':'Encender la luz')+'</span>',on:()=>setLz(!S.lz)}]);
 SALA.engancha();
-const API={fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
+//@@FILE ayu.js
+const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({tub:1,red:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;

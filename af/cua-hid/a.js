@@ -30,8 +30,8 @@ REB.push(MX(0,0,PDV));tuboIN(REB,MX(0,0,0),.0470,.2060,1.1);tonelIN(REB,MX(0,0,0
 const RMX=-.0530,MAD=new THREE.Group();SC.add(MAD);MAD.position.set(RMX,0,ZS);const MAB=new Body(MAD);MAB.add(rbox(mm(RM.W),mm(RM.T),.6000,.0008,.024),mat('#bb9866',.55,0,{cloud:.2,scr:.25,id:'mal'}),MX(0,mm(RM.T/2)+.0002,.3000)).add(caraRG(.6000,mm(RM.W),.0005,.0006),CU.mad(600),mul(MX(0,mm(RM.T)+.0003,.3000),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0))));MAB.done();
 /* ================= la fuente de alta tensión y sus cables ================= */
 const FAT=altaIN(SC);FAT.g.position.set(.520,0,-.030);FAT.g.rotation.y=-.20;FAT.g.updateMatrixWorld(true);
-const CBL=new Body(SC);{const F=FAT.g.matrixWorld.clone(),H=[],B=new Body(FAT.g),s=[0,2].map(i=>enMar(F,clavHV(B,FAT.sk(i))));B.done();
+const CBV={},CBL=new Body(SC);{const F=FAT.g.matrixWorld.clone(),H=[],B=new Body(FAT.g),s=[0,2].map(i=>enMar(F,clavHV(B,FAT.sk(i))));B.done();
  const a=clavA(CBL,MX(.1436,YU+.0082,ZT,-Math.PI/2),'r'),b=clavA(CBL,MX(.1436,YL-.0082,ZT,Math.PI/2),'r'),r={r:.0022};
- cuTub(CBL,cuCab(b,s[1],[[.190,.040,ZT+.040],[.236,ZT+.100],[.330,.010],[.452,.128],[.560,.150],[.606,.060,.105]],r,H),M.red);
- cuTub(CBL,cuCab(a,s[0],[[.200,YU+.058,ZT+.012],[.268,YU+.066,ZT+.028],[.336,YU+.030,ZT+.044],[.372,YU-.070,ZT+.054],[.384,.240,ZT+.062],[.388,.110,ZT+.078],[.394,.024,ZT+.106],[.424,-.030],[.500,.088],[.580,.105],[.612,.075,.085]],r,H),M.red);
+ CBV.b=cuTub(CBL,cuCab(b,s[1],[[.190,.040,ZT+.040],[.236,ZT+.100],[.330,.010],[.452,.128],[.560,.150],[.606,.060,.105]],r,H),M.red);
+ CBV.a=cuTub(CBL,cuCab(a,s[0],[[.200,YU+.058,ZT+.012],[.268,YU+.066,ZT+.028],[.336,YU+.030,ZT+.044],[.372,YU-.070,ZT+.054],[.384,.240,ZT+.062],[.388,.110,ZT+.078],[.394,.024,ZT+.106],[.424,-.030],[.500,.088],[.580,.105],[.612,.075,.085]],r,H),M.red);
  {const m=mul(F,atM,MX(-.066,.042,-AT.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(CBL,m,[[p.x+.01,-.420],[p.x+.02,-.490]])}CBL.done();sinTocar(CBL)}

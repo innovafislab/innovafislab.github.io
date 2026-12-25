@@ -42,7 +42,7 @@ bombIN(LAB_);LAB_.done();
 const uGL={value:V3()},FILM=new THREE.MeshBasicMaterial({color:0x3a3a3c,toneMapped:false});
 function filaIN(){const p=[],n=11,l=.0104,r=.00095;for(let i=0;i<=n*8;i++){const t=i/8*2*Math.PI;p.push(V3(r*Math.cos(t),FIY+r*Math.sin(t),-l/2+l*i/(n*8)))}const f=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),n*8,.00030,5,false),FILM);f.userData.noFit=true;f.raycast=()=>{};LAM.add(f)}filaIN();
 { // vidrio: cuello, cono y esfera; primero se ve la pared de atrás y luego la de delante
- const q=[[.0070,YH+.0496],[.0082,YH+.0515],[.0106,YB]],a0=70*DEG;for(let i=0;i<=13;i++){const a=a0+(Math.PI-a0)*i/13;q.push([Math.max(0,RBU*Math.sin(a)),YBU-RBU*Math.cos(a)])}const g=lathe(q,.0010,38,{cell:.02});vidMesh(LAM,g,cuVid({side:THREE.BackSide,a:.015,e:.42,p:3.2,glow:uGL}),108);vidMesh(LAM,g,cuVid({a:.010,e:.50,p:3.4,glow:uGL}),112);
+ const q=[[.0070,YH+.0496],[.0082,YH+.0515],[.0106,YB]],a0=70*DEG;for(let i=0;i<=13;i++){const a=a0+(Math.PI-a0)*i/13;q.push([Math.max(0,RBU*Math.sin(a)),YBU-RBU*Math.cos(a)])}const g=lathe(q,.0010,38,{cell:.02});LAM.userData.vi=vidMesh(LAM,g,cuVid({side:THREE.BackSide,a:.015,e:.42,p:3.2,glow:uGL}),108);vidMesh(LAM,g,cuVid({a:.010,e:.50,p:3.4,glow:uGL}),112);
  vidMesh(LAM,lathe([[.0056,YH+.0500],[.0042,YH+.0545],[.0030,YH+.0600],[.0012,YH+.0622],[0,YH+.0624]],.0008,20),cuVid({a:.10,e:.55,p:2.2,glow:uGL}),109)}
 const RES=cuResplandor(LAM,0,FIY,0);FOCO.at=()=>V3(0,FIY,0).applyMatrix4(LAM.matrixWorld);
 /* ================= la caja de conexiones ================= */
