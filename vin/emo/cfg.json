@@ -193,7 +193,7 @@
    0.05,
    0.056
   ],
-  "js": "__app.setX(390);",
+  "js": "__app.setX(390);__app.HOJA.tam(1);__app.HOJA.sit(.08,.41,-.45);",
   "wait": 600,
   "crop": [
    30,
