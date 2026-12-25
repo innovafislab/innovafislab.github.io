@@ -1125,7 +1125,7 @@ function unToque(f){clearTimeout(TOQ.t);TOQ.f=f;TOQ.k=TOQ.n;TOQ.t=setTimeout(TOQ
 // si entretanto se toca otra cosa o se gira la rueda, no se espera más
 addEventListener('pointerdown',e=>{const u=TOQ.L[TOQ.L.length-1];if(TOQ.t&&!(u&&Math.hypot(e.clientX-u[0],e.clientY-u[1])<=u[2]))TOQ.ya()},true);addEventListener('wheel',()=>{if(TOQ.t)TOQ.ya()},{capture:true,passive:true});
 box.addEventListener('pointerup',e=>{TOQ.n++;TOQ.L.push([e.clientX,e.clientY,e.pointerType==='touch'?22:9]);if(TOQ.L.length>2)TOQ.L.shift()},true);
-box.addEventListener('dblclick',e=>{const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||q.k<TOQ.n-1)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);
+box.addEventListener('dblclick',e=>{if(DCL.some(d=>!d[0])){TOQ.L=[];TOQ.c=null;return}const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||q.k<TOQ.n-1)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);
 /* ================= lo que se cambia se pone en marcha ================= */
 // El bucle da dt=0 en el primer fotograma después de estar todo quieto, y lo que solo avanza con dt>0 (la luz del laboratorio, el imán, el cambio de tubo) no arrancaba nunca. Cada cambio pasa por mcSync: pide que haya al menos un paso de verdad
 let PASOP=false;mcSync=(f=>()=>{PASOP=true;f()})(mcSync);
@@ -1333,7 +1333,7 @@ CU.roj=mat('#9c2f28',.42,0,{grain:.00001,gs:.02,id:'roj'});CU.azo=mat('#1d2c4f',
 const pCerca=a=>{let b=0,d=1e9;PDI.forEach((p,i)=>{const e=Math.abs(((a-p.an)%360+540)%360-180);if(e<d){d=e;b=i}});return b};
 // lo que se puede hacer con el selector y con el pulsador de encendido de un polímetro O; g(): posición; s(i): la cambia; on(): enciende o apaga; k: su clave
 function pMando(O,k,g,s,on){KEYS[k+'s']={grab(h){const w=O.n.clone().multiplyScalar(h.object===O.R?0:.0105),c=O.c.clone().add(w),pt=()=>{const p=planePt(O.n,c);return p&&p.sub(w)},p=pt();if(!p)return null;let a=O.ang(p)[0],u=PDI[g()].an,mv=false;return {move(){const q=pt();if(!q)return;const b=O.ang(q)[0];let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>1)mv=true;a=b;u+=d;s(pCerca(u))},end(){if(!mv){const [b,r]=O.ang(p);if(r>mm(PKR*PU))unToque(()=>s(pCerca(b)))}}}},dbl:()=>O.cerca()};
- KEYS[k]={tap(h){if(!h)return;const p=h.point.clone().applyMatrix4(O.M.clone().invert()),u=p.x*1000/PU+125,v=470-p.y*1000/PU;if(Math.abs(u-54)<34&&Math.abs(v-150)<14)on()},dbl:()=>O.cerca()};tag(O.B,k);tag(O.KB,k+'s');O.P.userData.k=k;O.P.userData.pick=true;O.R.userData.k=k+'s'}
+ const enT=h=>{const p=h.point.clone().applyMatrix4(O.M.clone().invert()),u=p.x*1000/PU+125,v=470-p.y*1000/PU;return Math.abs(u-54)<34&&Math.abs(v-150)<14};KEYS[k]={dcl:h=>!enT(h),tap(h){if(h&&enT(h))on()},dbl:()=>O.cerca()};tag(O.B,k);tag(O.KB,k+'s');O.P.userData.k=k;O.P.userData.pick=true;O.R.userData.k=k+'s'}
 /* ================= piezas que se mueven sin volver a calcular la luz (prácticas de Cuántica) ================= */
 // La luz de cada punto se calcula una sola vez, al abrir, y las piezas que se mueven ya traen calculada la de los dos sitios entre los que van: al moverse pasa de una a otra, fotograma a fotograma. Su sombra en la mesa es un dibujo aparte, que va con ellas. Así nada llega tarde y mover algo no cuesta nada.
 // f(B, mt): añade las piezas al cuerpo B; mt(material) da el mismo material con la luz de los dos sitios. Devuelve {g: grupo que se mueve, B, casa y otro: los dos sitios (grupos quietos), luz(u): 0, la del primero; 1, la del segundo}
@@ -1655,7 +1655,7 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
  const DIR=Array.from({length:150},(_,i)=>{const y=1-2*(i+.5)/150,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a)]}),
   suyo=z=>{const R=[];if(z.b)for(let i=0;i<8;i++)R.push(V3(z.b[i&1],z.b[2+(i>>1&1)],z.b[4+(i>>2&1)]));else if(z.z)for(const w of z.z)for(let i=0;i<28;i++)R.push(V3(z.c[0]+z.r*Math.cos(i*Math.PI/14),z.c[1]+z.r*Math.sin(i*Math.PI/14),w));else for(const d of DIR)R.push(V3(z.e[0]+z.r*d[0],z.e[1]+z.r*d[1],z.e[2]+z.r*d[2]));return R},
   cuerpos=z=>z.de&&[].concat(typeof z.de==='function'?z.de():z.de).flatMap(b=>b.casters||(b.B&&b.B.casters)||[b]),
-  pf=z=>{if(z.Q)return z.Q;if(!AYM)AYM=PICK.filter(q=>!q.userData.pick);let n=0;const B=new Float64Array(150).fill(-1e9),W=new Array(150),I=inv(z).clone(),T=new THREE.Matrix4();const SU=cuerpos(z);if(!z.con)for(const q of SU||AYM){if(!ve(q)||q.userData.paso)continue;T.multiplyMatrices(I,q.matrixWorld);const e=T.elements,g=q.geometry,A=g.attributes.position.array;if(!g.boundingSphere)g.computeBoundingSphere();{const c=g.boundingSphere.center,k=g.boundingSphere.radius*1000+2,x=(e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12])*1000,y=(e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13])*1000,w=(e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14])*1000;if(!den(z,x,y,w,k))continue}
+  pf=z=>{if(z.Q)return z.Q;if(!AYM)AYM=PICK.filter(q=>!q.userData.pick);let n=0;const B=new Float64Array(150).fill(-1e9),W=new Array(150),I=inv(z).clone(),T=new THREE.Matrix4();const SU=cuerpos(z);if(!z.con)for(const q of SU||AYM){if(!ve(q)||!q.layers.mask||q.userData.paso)continue;T.multiplyMatrices(I,q.matrixWorld);const e=T.elements,g=q.geometry,A=g.attributes.position.array;if(!g.boundingSphere)g.computeBoundingSphere();{const c=g.boundingSphere.center,k=g.boundingSphere.radius*1000+2,x=(e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12])*1000,y=(e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13])*1000,w=(e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14])*1000;if(!den(z,x,y,w,k))continue}
     for(let i=0;i<A.length;i+=3){const x=(e[0]*A[i]+e[4]*A[i+1]+e[8]*A[i+2]+e[12])*1000,y=(e[1]*A[i]+e[5]*A[i+1]+e[9]*A[i+2]+e[13])*1000,w=(e[2]*A[i]+e[6]*A[i+1]+e[10]*A[i+2]+e[14])*1000;if(!den(z,x,y,w,.3))continue;n++;for(let j=0;j<150;j++){const d=DIR[j],s=x*d[0]+y*d[1]+w*d[2];if(s>B[j]){B[j]=s;W[j]=[x,y,w]}}}}
    const R=n>7?[...new Set(W.map(p=>p.map(q=>q.toFixed(2)).join()))].map(s=>V3(...s.split(',').map(Number))):suyo(z);return z.Q=R.map(p=>p.multiplyScalar(.001))},
   cie=P=>{P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const f=Q=>{const R=[];for(const p of Q){while(R.length>1&&(R[R.length-1][0]-R[R.length-2][0])*(p[1]-R[R.length-2][1])-(R[R.length-1][1]-R[R.length-2][1])*(p[0]-R[R.length-2][0])<=0)R.pop();R.push(p)}R.pop();return R};return f(P).concat(f(P.reverse()))},
@@ -1663,7 +1663,7 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
   // contorno cerrado del sitio, con 5 puntos de aire; lo muy pequeño lleva más, para que se vea
   aro=z=>{const m=M_(z),P=[],Q=z.o?z.o():pf(z);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of Q){const w=px(q.clone().applyMatrix4(m));if(w[2]>1||!isFinite(w[0]))return null;P.push(w);x0=Math.min(x0,w[0]);x1=Math.max(x1,w[0]);y0=Math.min(y0,w[1]);y1=Math.max(y1,w[1])}const g=Math.max(5,11-Math.min(x1-x0,y1-y0)/2),R=[];for(const p of cie(P))for(const c of CIR)R.push([p[0]+g*c[0],p[1]+g*c[1]]);return cie(R)},
   // el contorno de un aparato entero, o de una pieza que lo pida (sil): su silueta, con sus entrantes (sila, de fai_sil.js). Mientras se gira la vista va pegado a la pieza, y se rehace de vez en cuando. Lo demás se rodea con la forma más sencilla que lo encierra
-  cont=z=>{const mv=!!(fly||mode),t=performance.now();if(CO&&CO.z===z&&(CO.s.vale(mv?7:2.5)||mv&&t-CO.t<140))return CO.s;let g=z.g||z.G.g;if(typeof g==='function')g=g();const s=sila({mallas:()=>cuerpos(z).filter(q=>{if(!ve(q)||q.userData.paso)return false;if(q.userData.lod)q.geometry.userData.lod=q.userData.lod;return true}),ref:g&&g.isObject3D?g:SC},5);CO=s.n?{z,s,t}:null;return CO&&s},
+  cont=z=>{const mv=!!(fly||mode),t=performance.now();if(CO&&CO.z===z&&(CO.s.vale(mv?7:2.5)||mv&&t-CO.t<140))return CO.s;let g=z.g||z.G.g;if(typeof g==='function')g=g();const s=sila({mallas:()=>cuerpos(z).filter(q=>{if(!ve(q)||!q.layers.mask||q.userData.paso)return false;if(q.userData.lod)q.geometry.userData.lod=q.userData.lod;return true}),ref:g&&g.isObject3D?g:SC},5);CO=s.n?{z,s,t}:null;return CO&&s},
   linea=z=>{const P=[];for(const q of z.P){const w=px(q);if(w[2]<1)P.push(w)}return P},tr=P=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
  /* ----- dónde va el recuadro ----- */
  // Donde menos tape: se prueban las esquinas, los costados y el centro de arriba y de abajo, más ancho o más estrecho; nunca encima de lo que se explica, ni del panel, ni de los botones. Mientras valga, no se mueve de ahí
@@ -1737,7 +1737,7 @@ const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo','Hace la media de la señal durante ese tiempo. Cuanto más larga, menos tiemblan las cifras.','A cambio, la lectura tarda más en llegar a su sitio: después de cada cambio hay que esperar un poco.',{k:q.k&&q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
  [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Puesta a cero de la entrada','Une un instante la entrada con la masa, y descarga lo que se haya acumulado en ella.','Solo hace falta en el modo electrómetro, en el que la carga no tiene por dónde irse.'],
  [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial','Es la del modo electrómetro. Su cable lleva alrededor una malla que lo protege de los ruidos eléctricos.','En esta práctica no se usa.'],
- [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.',''],
+ [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.','Tiene que estar en verde el de la entrada que se ha conectado. Si no, la salida no se entera de lo que llega.'],
  [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op],
  ...ayAtras(id,130,-52,44,'T 50 mA','Dentro, un transformador y unos diodos los convierten en las tensiones de continua que usan los circuitos.')]});
 // fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: contexto de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos y del botón
@@ -1989,7 +1989,7 @@ function ventana(o){const card=$('.left .card'),e=document.createElement('div'),
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; wheel(q, h, e): muescas de la rueda; dbl: [punto, distancia, giro, altura] de la vista de cerca
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; wheel(q, h, e): muescas de la rueda; dbl: [punto, distancia, giro, altura] de la vista de cerca; dcl: ver «el doble clic», más abajo
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
@@ -2002,7 +2002,7 @@ const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0
 box.addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
  if(PTR.size>=2){if(down&&down.d&&down.d.end)down.d.end();mode='pinch';touched=true;pd0=pdist();pm0=pmid();foco(...pm0);return}
- down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;
+ down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;dclToma(k,h,e);
  if(left&&K&&K.grab){const d=K.grab(h,e);if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
@@ -2022,7 +2022,17 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(e),q=-cl((e.deltaMode===1?e.deltaY*33:e.deltaY)/100,-1,1),K=h&&KEYS[h.object.userData.k];
  if(K&&K.wheel){K.wheel(q,h,e);return}
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
-box.addEventListener('dblclick',e=>{const h=pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+// El doble clic acerca la vista donde no hay nada que pulsar. Encima de una tecla, un botón, un mando o cualquier pieza que responda a un toque, dos pulsaciones seguidas son dos pulsaciones y la vista no se mueve (Rubén, 25 dic 2026, para todas las prácticas). Cuenta dónde cayó cada una de las dos: la primera puede haberse llevado la pieza
+// KEYS[k].dcl, para lo que no sigue esa regla: 1, o h=>… que lo diga, si ahí el doble clic sí acerca (la caja de un cronómetro, que responde a un toque pero no es un botón); 0, un mando que solo se arrastra, sin toque: tampoco acerca
+// Con el dedo, lo que en la imagen mide menos de 30 puntos no se puede pulsar a propósito: si la vista no está ya de cerca, dos toques la acercan
+const DCL=[],dclSi=(k,h)=>{const K=k&&KEYS[k];return !K||(K.dcl===undefined?!K.tap:!!(typeof K.dcl==='function'?K.dcl(h):K.dcl))},
+ dclCerca=()=>!!zb&&(fly?fly.b.tg:TG).distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&(fly?fly.b.dist:dist)<zb.d*1.7,
+ dclMide=k=>{let m=0;const p=V3();for(const q of PICK){if(q.userData.k!==k)continue;const g=q.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,X=[],Y=[];for(let i=0;i<8;i++){p.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(q.matrixWorld).project(CAM);X.push(p.x);Y.push(p.y)}m=Math.max(m,Math.min((Math.max(...X)-Math.min(...X))*box.clientWidth,(Math.max(...Y)-Math.min(...Y))*box.clientHeight)/2)}return m},
+ dclToma=(k,h,e)=>{DCL.push([dclSi(k,h)||e.pointerType==='touch'&&!dclCerca()&&dclMide(k)<30,e.clientX,e.clientY]);if(DCL.length>2)DCL.shift()};
+// dclPon({k: dcl…}): para varias piezas a la vez
+const dclPon=o=>{for(const k in o)if(KEYS[k])KEYS[k].dcl=o[k]};
+box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30))return;
+ const h=pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
@@ -2229,6 +2239,8 @@ ayPol(POL,'pol',{md:()=>S.md,tag:'pol',d:'Mide la tensión <i>V</i> entre los do
 ...['S','T'].map(k=>ayCab(CBS[k].g,[['c1'+k,CBV[k][0],...ali],['c2'+k,CBV[k][1],...ali],['c3'+k,CBV[k][2],...vr],['c4'+k,CBV[k][3],...va],['c5'+k,CRED[k==='S'?0:1],...ayRED]]))
 ],{pan:{'Corriente en la muestra':'kip','Selector del polímetro':'polS','Ver mA':'mdd','Ver °C':'mdd','Calentar la placa':'cal','Dejar de calentar':'cal'}})}
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;
 
 /* ================= arranque ================= */
 TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();invalidate();
