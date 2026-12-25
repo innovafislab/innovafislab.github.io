@@ -49,7 +49,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.k>2&&x.k<4&&x.a>.06&&x.a<.08))return;LAB={k:+x.k,v0:cl(+x.v0||1,.5,1.5),a:+x.a,y0:cl(+x.y0||0,-.001,.001)};S={v:f('v',0,VMX,6.2),on:Math.round(f('on',0,1,1)),im:f('im',0,2,2),pm:Math.round(f('pm',0,3,0)),pv:-1,t:f('t',0,1e5),n:Math.round(f('n',0,1e6)),st:s.st===3?3:0,rx:f('rx',-40,40),md:s.md==='a'?'a':'c'};if(S.st===0){S.t=0;S.n=0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.30,.40],T:[-.44,.46],P:[-.30,.36]};
+const VW={S:[-.30,.40],T:[-.44,.21],P:[-.30,.24]};
 function layout(){}
 // el mando de la tensión: se gira arrastrándolo, o se lleva a un punto de su escala tocando en él
 const kMan=(K,k,mx,pon,st)=>({grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],v=S[k];return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0];let d=b-a;if(d>180)d-=360;if(d<-180)d+=360;a=b;v=cl(v+d/(K.a1-K.a0)*mx,0,mx);pon(v)}}},

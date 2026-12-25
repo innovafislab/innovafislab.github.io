@@ -60,18 +60,23 @@ tag(RUB,'rue');tag(DIA,'dia');tag(JEB,'jer');tag(EMK,'jer');tag(PLA,'pla');tag(P
 const HLG={rue:[RUB],jer:[EMK],kpl:[PKB]};
 
 /* ================= la rueda, la aguja y el anillo, de cerca ================= */
+const ROT_MN=DIA.g.children.find(q=>q.isMesh&&q.material.userData.o&&q.material.userData.o.id==='dmn'),RZR=.0465,RZA=.050; // el rótulo «mN» de la esfera; centro del recuadro sobre la aguja y lo que abarca
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La aguja de la rueda sobre la escala, en milinewtons'),RZ2=rz('La punta del brazo delante de la zona blanca'),RZ3=rz('El anillo y la película de agua, vistos de frente'),RZ4=rz('El extremo de la columna del termómetro, sobre su escala'),PIN=mkPin('pinL','','La rueda, el brazo, el anillo y el termómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;const a=S.F*GRA;
- drawOrtho(rectIn(RZ1,br),V3(CX+.0465*Math.sin(a),CY+.0465*Math.cos(a),ZDI+.008),FZ,UPY,.038,{near:.03,far:.012});drawOrtho(rectIn(RZ2,br),V3(XMA-.0005,CY,0),FZ,UPY,.0290,{near:.012,far:.014});drawOrtho(rectIn(RZ3,br),V3(0,ZA-.0005,0),FZ,UPY,.034,{near:.046,far:.046});drawOrtho(rectIn(RZ4,br),V3(XTE,YTE+TER.y(S.T),ZTE),FZ,UPY,.0150,{near:.03,far:.012,bg:CLARO,e:['y',YTE+TER.y(0),.00095]});AG.visible=AUGON}});
+const RZ1=rz('La aguja de la rueda sobre la escala, en milinewtons'),RZ2=rz('La punta del brazo delante de la zona blanca'),RZ3=rz('El anillo y la película de agua, vistos de frente'),RZ4=rz('El extremo de la columna del termómetro, sobre su escala'),PIN=mkPin('pinL','','La rueda, el brazo, el anillo y el termómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;const a=S.F*GRA,u=V3(Math.sin(a),Math.cos(a),0);
+ // el recuadro de la rueda gira con la aguja: la aguja queda quieta en él y lo que pasa por debajo es la escala, con los números derechos
+ uGI.value=a;ROT_MN.visible=false;drawOrtho(rectIn(RZ1,br),V3(CX+RZR*u.x,CY+RZR*u.y,ZDI+.008),FZ,u,RZA,{near:.03,far:.012});uGI.value=0;ROT_MN.visible=true;
+ drawOrtho(rectIn(RZ2,br),V3(XMA-.0005,CY,0),FZ,UPY,.0290,{near:.012,far:.014});drawOrtho(rectIn(RZ3,br),V3(0,ZA-.0005,0),FZ,UPY,.034,{near:.046,far:.046});drawOrtho(rectIn(RZ4,br),V3(XTE,YTE+TER.y(S.T),ZTE),FZ,UPY,.0150,{near:.03,far:.012,bg:CLARO,e:['y',YTE+TER.y(0),.00095]});AG.visible=AUGON}});
 PIN.el.append(fig('Rueda (mN)',RZ1),fig('Brazo',RZ2),fig('Anillo',RZ3),fig('Termómetro (°C)',RZ4));
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
-/* ================= las fuerzas (vista añadida: en el laboratorio no se ve) ================= */
-// Azules, la tensión superficial, que tira del anillo hacia abajo a lo largo de las dos caras de la película; naranja, la fuerza que hace el dinamómetro por el hilo. El peso del anillo ya está compensado
-const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);const ARR=[];
-{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0),mk=(c,op)=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true,opacity:op}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}};for(let i=0;i<8;i++)ARR.push(Object.assign(mk('#1f6fd0',1),{i}));ARR.push(Object.assign(mk('#f0781c',1),{i:-1}))}
+/* ================= las fuerzas sobre el anillo (vista añadida: en el laboratorio no se ve) ================= */
+// Negra, el peso; naranja, la fuerza del hilo, que siempre lo aguanta; azules, mientras hay película, la tensión superficial, que tira del anillo hacia abajo a lo largo de su perímetro. El hilo hace entonces la suma de las dos; la rueda marca solo la segunda, porque el peso está compensado.
+// PAN: peso del anillo (mN), con sus medidas (0,5 mm de pared y 5 mm de alto) y la densidad del aluminio. Las azules van a mayor escala, para que se vean: son ocho para toda la fuerza
+const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);const PAN=2*Math.PI*(LAB.D/2-.25)*.5*HAN*1000*2.70e-3*9.8;
+const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0);return c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}}})();
+const A_W=mkA(dk()?'#e8edf2':'#1c2733'),A_S=[...Array(8)].map(()=>mkA('#1f6fd0')),A_T=mkA('#f0781c');
 const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0008;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3)};
-function augStep(){const k=.0052,za=ZA+D.y;AG.children.forEach(q=>{q.visible=!CM.u[0]});if(CM.u[0])return;for(const o of ARR){if(o.i<0){setArr(o,V3(0,za+HAN+YNU*.4,0),V3(0,S.w?D.Fs*k:0,0),.0010,.0080);continue}const a=o.i/8*2*Math.PI+.2;setArr(o,V3(RAN*Math.cos(a),za,RAN*Math.sin(a)),V3(0,-D.Fs*k*.42,0),.00055,.0045)}}
+function augStep(){if(CM.u[0]){for(const o of[A_W,A_T,...A_S])o.g.visible=false;return}const k=.0044,za=ZA+D.y;setArr(A_W,V3(0,za+HAN/2,0),V3(0,-PAN*k,0),.0013,.0085);setArr(A_T,V3(0,za+HAN+YNU*.4,0),V3(0,(PAN+D.Fs)*k,0),.0013,.0085);A_S.forEach((o,i)=>{const a=i/8*2*Math.PI+.2;setArr(o,V3(RAN*Math.cos(a),za,RAN*Math.sin(a)),V3(0,-D.Fs*k*.42,0),.00062,.0046)})}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

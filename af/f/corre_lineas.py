@@ -12,7 +12,8 @@ P=re.compile(r'(?<=@)a(?:\((%s(?:\|%s)*)\)|(\d*\[[\d-]+\]|\d+)(?![(\\\d]))'%(T,T
 for q in json.load(open(a+'.json'))['ok']+json.load(open(a+'.json')).get('sujeto',[]):
     for x in q[:-1]:
         if re.search(r'@a(\d+\(|\([^)]*\\d|\d+\\d)',x): print('a mano:',x)
-f=lambda s:P.sub(lambda m:pon([k for t in (m[1] or m[2]).split('|') for k in abre(t)]),s)
+g=lambda s:re.sub(r'(?<=@)\((a\d+(?:\|a\d+)*)\)',lambda m:'('+'|'.join('a%d'%v(t[1:]) for t in m[1].split('|'))+')',s) # también @(a136|a138)
+f=lambda s:g(P.sub(lambda m:pon([k for t in (m[1] or m[2]).split('|') for k in abre(t)]),s))
 p=a+'.json';j=json.load(open(p));j['ok']=[[f(x),f(y),*r] for x,y,*r in j['ok']]
 if 'sujeto' in j: j['sujeto']=[[f(x),*r] for x,*r in j['sujeto']]
 open(p,'w').write(json.dumps(j,ensure_ascii=False))
