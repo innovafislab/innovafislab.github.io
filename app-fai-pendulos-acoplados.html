@@ -2156,6 +2156,25 @@ function portaF(B){B.add(G_PP[0],SPF.pla);for(const g of G_PP.slice(1))B.add(g,S
 const gruF=g=>g/1000/7900/(Math.PI*PP.R*PP.R-PP.w*(PP.R+PP.w*.2)),G_PR={};
 function pesaRan(B,g){const h=gruF(g);if(!G_PR[g]){const r=PP.R*1000,k=PP.w*500,a=Math.asin(k/r),p=[],n=84;for(let i=0;i<=n;i++){const t=a+(2*Math.PI-2*a)*i/n;p.push([r*Math.cos(t),r*Math.sin(t)])}for(let i=0;i<=10;i++){const t=-Math.PI/2-Math.PI*i/10;p.push([k*Math.cos(t),k*Math.sin(t)])}G_PR[g]=placaR(p,h,.00055,[],2,.0055,30).rotateX(-Math.PI/2)}
  B.add(G_PR[g],SPF.pla).add(rbox(.0099,h-.0005,mm(PP.w*1000-.04),.0001,.02,1),SPF.osc,Mm(6.72,h*500,0));rotulo(B,.0086,.0046,44,(x,w,H)=>{x.fillStyle='#4a453d';x.textAlign='center';x.textBaseline='middle';x.font='700 3.1px '+FONT;x.fillText(g+' g',w/2,H/2+.15)},'pr'+g,MX(-PP.R*.54,h+.00004,0,-Math.PI/2,Math.PI/2));return B}
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -2873,104 +2892,73 @@ const API={CR,TEC,GMA,MANS,D,HP,S:()=>S,xde,W1,W2,soltar,setM,pausa,crono,acero,
 LNG.mas({'Péndulos acoplados: modos normales y batidos':'Coupled pendulums: normal modes and beats','Péndulos acoplados':'Coupled pendulums',': modos normales y batidos':': normal modes and beats','Longitud':'Length','En fase':'In phase','En oposición':'Antiphase','Solo el 1':'Only 1','Masa':'Mass','Masa del centro, en gramos':'Mass at the centre, in grams','Cómo se sueltan los péndulos':'How the pendulums are released','Péndulo 1':'Pendulum 1','Péndulo 2':'Pendulum 2','La pesa del péndulo 1, de cerca':'The weight of pendulum 1, close up','La pesa del péndulo 2, de cerca':'The weight of pendulum 2, close up','Las dos pesas, de cerca, y el cronómetro':'The two weights, close up, and the stopwatch','Montaje en 3D: dos soportes grises de tres pies con varillas de acero; de los ganchos de arriba cuelgan dos péndulos iguales, cada uno con un hilo y una pesa de latón; otro hilo une los dos péndulos en forma de V y de su centro cuelga un portapesas con pesas de ranura; delante, en la mesa, un cronómetro amarillo':'3D setup: two grey three-legged stands with steel rods; two equal pendulums hang from the hooks at the top, each with a thread and a brass weight; another thread joins the two pendulums in the shape of a V, and a hanger with slotted weights hangs from its centre; in front, on the table, a yellow stopwatch'});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({chr:1,w0:1});
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-const AYA={sop:['Soportes','Stands'],pen:['Péndulos','Pendulums'],aco:['Acoplamiento','Coupling'],cro:['Cronómetro','Stopwatch'],man:['Manos','Hands'],fue:['Fuerzas','Forces']};
-const AYT={
- sop:['sop',
-  'Soporte',
-  'Mantiene quieto el punto del que cuelga un péndulo. Si se moviera, los péndulos se influirían también a través de los soportes, y no solo por el hilo que los une.',
-  'Stand',
-  'It keeps the point from which a pendulum hangs still. If it moved, the pendulums would also affect each other through the stands, and not only through the thread that joins them.'],
- gan:['sop',
-  'Gancho',
-  'Desde aquí se mide la longitud <i>L</i> del péndulo, hasta el centro de la pesa dorada. De ella depende la frecuencia del modo en fase.',
-  'Hook',
-  'The length <i>L</i> of the pendulum is measured from here to the centre of the golden weight. The frequency of the in-phase mode depends on it.'],
- hil:['pen',
-  'Hilo del péndulo',
-  'De su longitud depende la frecuencia del péndulo. Cuando está apartado, el hilo sostiene casi todo el peso; la parte que no sostiene es la que lo devuelve a su sitio.',
-  'Thread of the pendulum',
-  'The frequency of the pendulum depends on its length. When the pendulum is pulled aside, the thread holds almost all the weight; the part it does not hold is what brings it back.'],
- pes:['pen',
-  'Pesa del péndulo',
-  'Es la masa que oscila, de 50 g. Las dos son iguales y cuelgan de hilos iguales: por eso, al soltar solo una, la energía pasa entera de un péndulo al otro y vuelve. Son los batidos.',
-  'Weight of the pendulum',
-  'It is the mass that oscillates, 50 g. Both are the same and hang from equal threads: that is why, when only one is released, all the energy goes from one pendulum to the other and back. Those are the beats.'],
+/* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
+// La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
+const AYA={pen:['Péndulos','Pendulums'],aco:['Acoplamiento','Coupling'],fue:['Fuerzas','Forces']};
+const AYX={
+ pen:['',
+  'Péndulos 1 y 2',
+  ['Son iguales, con pesas de 50 g. Al separarlos hacia el mismo lado oscilan juntos: es el modo en fase, y su frecuencia angular <i>ω</i><sub>1</sub> es prácticamente la de un péndulo libre de longitud <i>L</i>.',
+   'Son iguales, con pesas de 50 g. Al separarlos hacia lados opuestos oscilan en el modo en oposición. El hilo que los une añade una fuerza recuperadora, y la frecuencia angular <i>ω</i><sub>2</sub> es mayor que <i>ω</i><sub>1</sub>.',
+   'Son iguales, con pesas de 50 g. Al separar solo el 1 se excitan los dos modos a la vez. Como sus frecuencias son distintas, la oscilación pasa de un péndulo al otro y vuelve: son los batidos.'],
+  'Pendulums 1 and 2',
+  ['They are identical, with 50 g weights. Displaced to the same side, they oscillate together: this is the in-phase mode, and its angular frequency <i>ω</i><sub>1</sub> is practically that of a free pendulum of length <i>L</i>.',
+   'They are identical, with 50 g weights. Displaced to opposite sides, they oscillate in the out-of-phase mode. The string that joins them adds a restoring force, and the angular frequency <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>.',
+   'They are identical, with 50 g weights. Displacing only number 1 excites both modes at once. As their frequencies are different, the oscillation passes from one pendulum to the other and back: these are the beats.']],
+ gan:['pen',
+  'Punto de suspensión',
+  'Desde él se mide la longitud <i>L</i> del péndulo, hasta el centro de la pesa. De <i>L</i> depende la frecuencia del modo en fase, <i>ω</i><sub>1</sub> ≃ √(<i>g</i>/<i>L</i>).',
+  'Point of suspension',
+  'The length <i>L</i> of the pendulum is measured from it to the centre of the weight. The frequency of the in-phase mode depends on <i>L</i>, <i>ω</i><sub>1</sub> ≃ √(<i>g</i>/<i>L</i>).'],
+ uve:['aco',
+  'Hilo de acoplamiento',
+  'Forma una V. En el modo en fase no se deforma, y no influye. En oposición la V se abre y se cierra: la masa <i>M</i> sube y baja, y aparece una fuerza entre los dos péndulos que aumenta la frecuencia.',
+  'Coupling string',
+  'It forms a V. In the in-phase mode it keeps its shape and has no influence. In the out-of-phase mode the V opens and closes: the mass <i>M</i> goes up and down, and a force between the pendulums raises the frequency.'],
  nud:['aco',
   'Nudo',
-  'Por aquí le llega a cada péndulo el tirón del otro. Cuanto más abajo se ata, con más ventaja tira, como en una palanca, y mayor es el acoplamiento. Los dos nudos van a la misma altura.',
+  'Punto en el que el hilo de acoplamiento se ata al péndulo, a la misma altura en los dos. De esa altura depende la constante <i>c</i> de la ecuación <i>ω</i><sub>2</sub><sup>2</sup> = <i>ω</i><sub>1</sub><sup>2</sup> + <i>cM</i>. No hay que tocarlo.',
   'Knot',
-  'This is where the pull of the other pendulum reaches each one. The lower it is tied, the more leverage it has, and the stronger the coupling. Both knots are at the same height.'],
- uve:['aco',
-  'Hilo que une los péndulos',
-  'Es el acoplamiento: hace de muelle entre los dos. Cuando se separan, la pesa del centro sube y tira de ellos hacia dentro. Cuando se mueven juntos, la uve no cambia y es como si no estuviera.',
-  'Thread joining the pendulums',
-  'It is the coupling: it acts as a spring between the two. When they move apart, the weight in the middle rises and pulls them inwards. When they move together, the V does not change, as if it were not there.'],
- por:['aco',
-  'Portapesas',
-  'Con sus pesas tensa el hilo que une los péndulos. Él mismo es de 10 g, que también cuentan en la masa <i>M</i> que se anota.',
-  'Weight holder',
-  'With its weights it tightens the thread that joins the pendulums. Its own 10 g also count in the mass <i>M</i> that is written down.'],
- ran:['aco',
-  'Pesa de ranura',
-  'Con estas pesas se cambia el acoplamiento. Cuanto mayor es <i>M</i>, más tira el hilo y más deprisa oscilan los péndulos en oposición. En fase, en cambio, <i>M</i> no se nota.',
-  'Slotted weight',
-  'These weights change the coupling. The larger <i>M</i> is, the harder the thread pulls and the faster the pendulums oscillate in antiphase. In phase, however, <i>M</i> makes no difference.'],
- chr:['cro',
+  'Point where the coupling string is tied to the pendulum, at the same height in both. The constant <i>c</i> of the equation <i>ω</i><sub>2</sub><sup>2</sup> = <i>ω</i><sub>1</sub><sup>2</sup> + <i>cM</i> depends on that height. It must not be touched.'],
+ mas:['aco',
+  'Masa <i>M</i>',
+  'Tensa el hilo de acoplamiento: cuanto mayor es, más fuerte es el acoplamiento. Es la del portapesas, 10 g, más la de sus pesas. En la parte B se mide <i>ω</i><sub>2</sub> con cuatro valores, de 30 a 60 g.',
+  'Mass <i>M</i>',
+  'It tightens the coupling string: the larger it is, the stronger the coupling. It is that of the hanger, 10 g, plus that of its weights. In part B, <i>ω</i><sub>2</sub> is measured with four values, from 30 to 60 g.'],
+ cro:['',
   'Cronómetro',
-  'Mide lo que tardan diez oscilaciones en cada modo, y de ahí salen el periodo y la frecuencia. En los batidos mide <i>T</i><sub>b</sub>, el tiempo entre dos paradas seguidas del péndulo 1.',
+  ['Mide el tiempo <i>t</i><sub>10</sub> de diez oscilaciones, con el que se calcula la frecuencia del modo. Se toman diez, y no una, para que influya menos el error de pararlo a mano. Se pone en marcha al soltar los péndulos.',
+   'Mide el tiempo <i>t</i><sub>10</sub> de diez oscilaciones, con el que se calcula la frecuencia del modo. Se toman diez, y no una, para que influya menos el error de pararlo a mano. Se pone en marcha al soltar los péndulos.',
+   'Mide el periodo de batido <i>T</i><sub>b</sub>, el tiempo entre dos paradas seguidas del péndulo 1. En este caso se pone en marcha y se para a mano, tocándolo o con la barra espaciadora.'],
   'Stopwatch',
-  'It times ten oscillations in each mode, which give the period and the frequency. In the beats it measures <i>T</i><sub>b</sub>, the time between two successive stops of pendulum 1.'],
- crp:['cro',
-  'Pantalla del cronómetro',
-  'Aquí se lee <i>t</i><sub>10</sub>, en minutos, segundos y centésimas. Se mide tres veces, porque al parar el cronómetro a mano no sale dos veces lo mismo.',
-  'Display of the stopwatch',
-  '<i>t</i><sub>10</sub> is read here, in minutes, seconds and hundredths. It is measured three times, because stopping the stopwatch by hand never gives the same value twice.'],
- cr0:['cro',
-  'Marcha y paro',
-  'Se pulsa al acabar la décima oscilación: se ha puesto en marcha solo al soltar los péndulos. En los batidos se pulsa dos veces, en dos paradas seguidas del péndulo 1.',
-  'Start and stop',
-  'Press it when the tenth oscillation ends: it started by itself when the pendulums were released. For the beats, press it twice, at two successive stops of pendulum 1.'],
- cr1:['cro',
-  'Parcial y puesta a cero',
-  'Con el cronómetro parado, lo pone a cero para la medida siguiente. En marcha congela el tiempo en la pantalla, y en esta práctica no hace falta.',
-  'Lap and reset',
-  'With the stopwatch stopped, it sets it to zero for the next measurement. While running it freezes the time on the screen, which is not needed in this experiment.'],
- cr2:['cro',
-  'Modo',
-  'Cambia de cronómetro a reloj. En esta práctica no se usa.',
-  'Mode',
-  'It switches from stopwatch to clock. It is not used in this experiment.'],
- pso:['fue',
-  'Fuerza del peso',
-  'La parte del peso que devuelve cada péndulo al centro. Es mayor cuanto más se aparta, y se anula al pasar por su sitio, que es donde va más deprisa.',
-  'Force of the weight',
-  'The part of the weight that brings each pendulum back to the centre. It grows as the pendulum moves aside, and vanishes at its rest position, which is where it goes fastest.'],
- fhi:['fue',
-  'Fuerza del otro péndulo',
-  'La que le llega a cada péndulo por el hilo. En fase no aparece. En oposición ayuda a los dos a volver, y por eso van más deprisa. Está dibujada cuatro veces mayor que la del peso.',
-  'Force of the other pendulum',
-  'The one that reaches each pendulum through the thread. In phase it does not appear. In antiphase it helps both to come back, and that is why they go faster. It is drawn four times larger than that of the weight.'],
- equ:['fue',
-  'Posición de reposo',
-  'Marca dónde se queda la pesa cuando nada la aparta, y desde aquí se miden las separaciones. Los péndulos no cuelgan del todo rectos, porque el hilo que los une tira un poco de ellos.',
-  'Rest position',
-  'It marks where the weight stays when nothing pulls it aside, and displacements are measured from here. The pendulums do not hang quite straight, because the thread that joins them pulls on them a little.'],
- man:['man',
-  'Manos',
-  'Apartan las pesas y las sueltan a la vez. De cómo se suelten depende lo que se ve: hacia el mismo lado, el modo en fase; hacia lados contrarios, el modo en oposición; solo una, los batidos.',
-  'Hands',
-  'They pull the weights aside and release them at the same time. What you see depends on how: to the same side, the in-phase mode; to opposite sides, the antiphase mode; only one, the beats.'],
+  ['It measures the time <i>t</i><sub>10</sub> of ten oscillations, which gives the frequency of the mode. Ten are taken, and not one, to reduce the effect of stopping it by hand. It starts when the pendulums are released.',
+   'It measures the time <i>t</i><sub>10</sub> of ten oscillations, which gives the frequency of the mode. Ten are taken, and not one, to reduce the effect of stopping it by hand. It starts when the pendulums are released.',
+   'It measures the beat period <i>T</i><sub>b</sub>, the time between two consecutive stops of pendulum 1. In this case it is started and stopped by hand, by tapping it or with the space bar.']],
  lon:['pen',
   'Longitud <i>L</i>',
-  'Va del gancho al centro de la pesa. De ella depende casi todo el ritmo del péndulo: cuatro veces más largo, tarda el doble en cada oscilación.',
+  'Distancia del punto de suspensión al centro de la pesa, medida con la cinta métrica. De ella depende la frecuencia del modo en fase.',
   'Length <i>L</i>',
-  'It goes from the hook to the centre of the weight. It sets almost all the rhythm of the pendulum: four times longer, it takes twice as long for each oscillation.']};
+  'Distance from the point of suspension to the centre of the weight, measured with the tape measure. The frequency of the in-phase mode depends on it.'],
+ pso:['fue',
+  'Fuerza recuperadora del peso',
+  'Es la componente del peso que devuelve cada péndulo a su posición de equilibrio, proporcional a la separación. En el modo en fase es la única que interviene en la oscilación.',
+  'Restoring force of the weight',
+  'It is the component of the weight that returns each pendulum to its equilibrium position, proportional to the displacement. In the in-phase mode it is the only one involved in the oscillation.'],
+ fhi:['fue',
+  'Fuerza de acoplamiento',
+  'Es la que ejerce cada péndulo sobre el otro a través del hilo. En el modo en fase es nula. En oposición se suma a la del peso, y por eso <i>ω</i><sub>2</sub> es mayor que <i>ω</i><sub>1</sub>. Está dibujada cuatro veces mayor.',
+  'Coupling force',
+  'It is the one each pendulum exerts on the other through the string. It is zero in the in-phase mode. In the out-of-phase mode it adds to that of the weight, so <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>. It is drawn four times larger.'],
+ equ:['fue',
+  'Posición de equilibrio',
+  'Desde ella se miden las separaciones. En equilibrio los péndulos no quedan verticales, porque el hilo de acoplamiento tira de los dos hacia dentro.',
+  'Equilibrium position',
+  'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling string pulls both of them inwards.']};
 /* ================= la ayuda de las prácticas de FAI: de la lista de textos a lo que pide tfe_ayu.js ================= */
-// AYA: los nombres de los aparatos, en los dos idiomas. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, v…, como en tfe_ayu.md
-const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayP=(k,o={})=>{const [a,t,d,te,de]=AYT[k];return Object.assign({a,t:ayD(t,te),d:ayD(d,de)},o)},
+// AYA: los nombres de los aparatos, en los dos idiomas. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; el nombre y el texto pueden ser listas, y entonces i(), en o, dice cuál toca
+// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, i, v…, como en tfe_ayu.md
+// Delante de tfe_ayu.js va motor/ayt.js, de Acústica y Fluidos: i() en los aparatos enteros, el primer toque que solo explica también en lo que se arrastra, y los recuadros de lectura (R)
+const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYX[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayT=(t,te)=>Array.isArray(t)?t.map((x,i)=>ayD(x,te[i])):ayD(t,te),ayP=(k,o={})=>{const [a,t,d,te,de]=AYX[k];return Object.assign({a:a||null,t:ayT(t,te),d:ayD(d,de)},o)},
  // una pieza viva (emo_viv.js), por el nombre de su aparato y el suyo: sus trozos dentro de la malla, por uno de los vértices de cada uno
  ayV=(k,a,n,o)=>{const v=PVIV.find(q=>q.k===a&&q.n===n);return ayP(k,Object.assign({p:[v.B],tr:v.P.map(q=>{const A=q.me.geometry.attributes.position.array,i=3*q.a;return [A[i],A[i+1],A[i+2]]})},o))},
  // un trozo de una malla que junta muchos, por su primer vértice i
@@ -2979,25 +2967,27 @@ const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assig
  ayC=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(...[x0,x1,y0,y1,z0,z1].map(v=>v/1000),en,m),
  // un hilo recto, de su origen hacia abajo, en los ejes de g
  ayH=(L,g)=>zHilo([[0,0,0],[0,-L,0]],.0007,g),
- // el cronómetro, con sus tres pulsadores: AP y L, donde se apuntan
- ayCro=(AP,L,O)=>{AP.cro=ayA('cro',{n:ayD(AYT.chr[1],AYT.chr[3]),d:ayD(AYT.chr[2],AYT.chr[4]),p:[O.B,...O.t.map(q=>q.g)]});L.crp=ayP('crp',{p:[O.d]});O.t.forEach((q,i)=>L['cr'+i]=ayP('cr'+i,{p:[q.g,'cr'+i]}))},
- AYINI={es:['Pon el ratón sobre un aparato, o sobre cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
-  en:['Point at a piece of equipment, or at any of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or any of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
+ // el cronómetro, entero: caja, pantalla y pulsadores. Lleva una sola explicación
+ ayCro=(O,o)=>ayA('cro',Object.assign({p:[O.B,O.d,...O.t.map(q=>q.g)]},o)),
+ AYINI={es:['Pon el ratón sobre un aparato, o sobre una de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o una de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
+  en:['Point at a piece of equipment, or at one of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or one of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
 // el aro pasa por debajo de los recuadros de lectura
 {const e=document.createElement('style');e.textContent='svg.ayr{z-index:0}';document.head.append(e)}
-// Lo que se dibuja encima de todo (una flecha, una cota, la mano) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
+// Lo que se dibuja encima de todo (una flecha, una cota) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
 const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].concat(q.p))(e.g||e).traverse(m=>{if(!m.isMesh||!m.geometry.attributes.position||m.material.colorWrite===false||R.includes(m))return;R.push(m);
    m.raycast=(r,l)=>{if(r.layers.mask!==-1)return;if(vi)m.geometry.boundingSphere=m.geometry.boundingBox=null;const n=l.length;THREE.Mesh.prototype.raycast.call(m,r,l);if(m.material.depthTest===false)for(let i=n;i<l.length;i++)l[i].distance*=.01}});
   const S=new Set(R);Object.defineProperty(q,'M',{get:()=>R,set(){}});Object.defineProperty(q,'Q',{get:()=>S,set(){}})}
  if(vi){const f=insDraw;let t=0;insDraw=(...a)=>{const r=f(...a);if(AYU.on&&K.includes(AYU.act)&&performance.now()-t>40){t=performance.now();AYU.rehaz()}return r}}};
-/* ----- dónde está cada cosa. En metros ----- */
-{const L={},AP={so0:ayA('sop',{p:[SOI]}),so1:ayA('sop',{p:[SOD]}),man:ayA('man',{p:MANS.map(m=>m.g),si:()=>MANS.some(m=>m.sev())}),pen:ayA('pen'),aco:ayA('aco'),fue:ayA('fue')},vF=()=>AG.visible;
- for(const i of[0,1]){const x=i?.160:-.160;L['gan'+i]=ayP('gan',{a:'so'+i,p:[i?SOD:SOI],z:zCaja(x-.075,x+.075,YC-.035,YC+.035,ZV-.025,ZV+.045,SC)});
-  L['hil'+i]=ayP('hil',{sol:true,z:[ayH(LA,HA[i].g),ayH(LB,HB[i].g)]});L['nud'+i]=ayP('nud',{p:[NU[i].B],n:1});L['pes'+i]=ayP('pes',{p:[ORO[i].B]});
-  L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:vF});L['equ'+i]=ayP('equ',{sol:true,z:zHilo([[0,-.075,0],[0,.075,0]],.0008,EQL[i]),si:vF})}
- L.uve=ayP('uve',{sol:true,z:HV.map(h=>ayH(LV,h.g))});L.por=ayP('por',{p:[POR.B]});PES.forEach((q,j)=>L['ran'+j]=ayP('ran',{p:[q.B],v:()=>q.m+' g'}));
- L.lon=ayP('lon',{p:[COT.g],si:vF});ayCro(AP,L,CRO);
- ayuda({AP,L,ini:AYINI});ayE(['man','lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i])])}
+/* ----- dónde está cada cosa. En metros. S.m: cómo se sueltan ----- */
+{const L={},vF=()=>AG.visible,mo=()=>S.m-1,
+ // una pesa: su disco y su varilla, desde el gancho
+ PZ=g=>[zCil('y',-PO5.c-PO5.h/2,-PO5.c+PO5.h/2,PO5.R,0,0,g),zCil('y',-PO5.c+PO5.h/2,0,.0030,0,0,g)],
+ // los dos péndulos: sus hilos y sus pesas, cada uno en su marco
+ AP={pen:ayA('pen',{sol:true,i:mo,z:[0,1].flatMap(i=>[ayH(LA,HA[i].g),ayH(LB,HB[i].g),...PZ(ORO[i].g)])}),aco:ayA('aco'),cro:ayCro(CRO,{i:mo}),fue:ayA('fue')};
+ for(const i of[0,1]){const x=i?.160:-.160,g=(i?1:-1)*DG/2;L['gan'+i]=ayP('gan',{p:[i?SOD:SOI],z:zCaja(g-.030,g+.030,YS-.012,YS+.022,-.030,.020,SC),s:zCaja(x-.075,x+.075,YC-.035,YC+.035,ZV-.025,ZV+.045,SC)});L['nud'+i]=ayP('nud',{n:2,sol:true,z:zEsf(0,0,0,.0065,NU[i].g)});
+  L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:()=>vF()&&S.m>1});L['equ'+i]=ayP('equ',{sol:true,z:zHilo([[0,-.075,0],[0,.075,0]],.0008,EQL[i]),si:vF})}
+ L.uve=ayP('uve',{sol:true,z:HV.map(h=>ayH(LV,h.g))});L.mas=ayP('mas',{p:[POR.B,...PES.map(q=>q.B)],v:()=>S.M+' g'});L.lon=ayP('lon',{p:[COT.g],si:vF});
+ ayuda({R:{Péndulo:'pen',Pendulum:'pen',Cronómetro:'cro',Stopwatch:'cro'},AP,L,ini:AYINI});ayE(['lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i])])}
 API.AYU=AYU;
 /* ================= los sonidos de la práctica ================= */
 // Solo lo que se oye, con golpes grabados, los mismos que en la ley de Hooke: el toque de una pesa de ranura al caer sobre la de abajo o al dejarla en la mesa. Los pulsadores del cronómetro hacen un clic muy flojo. Los péndulos, los hilos y las manos no hacen ruido
