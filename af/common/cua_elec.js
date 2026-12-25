@@ -83,7 +83,7 @@ vec3 esp(vec3 P,vec3 D){vec3 N=-normalize(P),R=reflect(D,N),Q=P-2.*dot(P,R)*R;re
 void main(){vec3 D=normalize(vP-vC),N=-normalize(vP);float c=clamp(-dot(N,D),0.,1.),F=.043+.957*pow(1.-c,5.),r=length(vP.xy),z=atan(vP.y,vP.x),e=.0272+.0016*sin(z*2.+1.)+.0009*sin(z*5.)+.0004*sin(z*13.),m=vP.z<0.?smoothstep(e,e-.0050,r):0.;
  vec3 W=isOrthographic?-vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(vW-cameraPosition),rw=LEC(reflect(W,normalize(-vN)),.6)*uVa.w;
  F*=mix(.12,1.,smoothstep(.02,.55,c));vec3 g=esp(vP,D)*mix(F,.55,m)+esp(vP+D*.0042,D)*F*.55*(1.-m);float q=pow(1.-c,uVa.z)*uVa.y,a=clamp(q+uVa.x,0.,1.);
- vec3 l=mix(rw*F,rw*vec3(.50,.50,.48),m);a=mix(a,.88,m);gl_FragColor=vec4(cuT(vec3(.40,.44,.45)*uVa.w)*a*(1.-m)+(m>0.?cuT(l+g)*m:vec3(0.))+(cuT(l+g+.10)-cuT(vec3(.10)))*(1.-m),a);}`});
+ vec3 l=mix(rw*F,rw*vec3(.50,.50,.48),m);a=mix(a,.88,m);gl_FragColor=cuVe(cuT(vec3(.20,.23,.235)*uVa.w)*a*(1.-m)+(m>0.?cuT(l+g)*m:vec3(0.)),(cuT(l+g+.10)-cuT(vec3(.10)))*(1.-m),a);}`});
 function tuboED(par){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B};
  // la pantalla, en la cara de dentro del vidrio: no da sombra a su propia luz
  {const b=new Body(g);b.add(new THREE.SphereGeometry(TD.Ri,84,34,0,2*Math.PI,0,Math.asin(.0500/TD.Ri)).rotateX(Math.PI/2),CU.fos);b.done();cuSuelto(b);O.F=b}
@@ -98,7 +98,7 @@ function tuboED(par){const g=new THREE.Group();par.add(g);const B=new Body(g),O=
  B.done();{const q=new THREE.Mesh(new THREE.SphereGeometry(.0026,16,10),CU.hot);q.position.z=-.1126;q.userData.noFit=true;q.raycast=()=>{};g.add(q);O.hot=q}
  // vidrio: por detrás, la pared vista por dentro; por delante, la de fuera con los reflejos del laboratorio
  {const P=[[.0005,TD.R]],t1=Math.PI-Math.asin(.0262/TD.R),n=46;for(let i=1;i<=n;i++){const t=t1*i/n;P.push([TD.R*Math.sin(t),TD.R*Math.cos(t)])}const a=[.0262,TD.R*Math.cos(t1)];for(let i=1;i<=6;i++){const t=i/6,u=1-t;P.push([u*u*a[0]+2*u*t*.0192+t*t*TD.rn,u*u*a[1]+2*u*t*-.0632+t*t*-.0720])}P.push([TD.rn,-.1000],[TD.rn,-.1460],[.0172,TD.s0],[.0005,TD.s0]);const G=new THREE.LatheGeometry(P.reverse().map(q=>new THREE.Vector2(...q)),96).rotateX(Math.PI/2);
-  O.V=cuVid({a:.008,e:.50,p:3.6,k:.50});O.V.fragmentShader=O.V.fragmentShader.replace('*uVt*.62;','*.0;b=vec3(.30,.34,.35)*uVa.w*2.;r*=mix(.10,1.,smoothstep(.02,.55,c));');O.W=cuBulbo();O.v0=vidMesh(g,G,O.W,108);O.v1=vidMesh(g,G,O.V,113)}
+  O.V=cuVid({a:.008,e:.50,p:3.6,k:.50});O.V.fragmentShader=O.V.fragmentShader.replace('*uVt*.17;','*.0;b=vec3(.13,.155,.16)*uVa.w*2.;r*=mix(.10,1.,smoothstep(.02,.55,c));');O.W=cuBulbo();O.v0=vidMesh(g,G,O.W,108);O.v1=vidMesh(g,G,O.V,113)}
  return O}
 /* ----- fuente de alta tensión de 0 a 5 kV: caja gris clara con cantoneras azules, apoyada delante en dos patas abatibles ----- */
 // (x, y), en mm desde el centro del borde de abajo del frente, medidos en la foto. t: lo que se inclina hacia atrás

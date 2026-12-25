@@ -16,8 +16,8 @@ function luzPap(){const a=S.a,c=centre(),t=GOL.y(17,2.3,.55);uP.uA.value=a;uP.uM
 // la luz del laboratorio: al apagarla quedan solo las rendijas de las persianas
 const VID=[],LZ0=.15;SC.traverse(o=>{if(o.isMesh&&o.material&&o.material.uniforms&&o.material.uniforms.uVa&&!VID.includes(o.material)){const m=o.material;m._w=m.uniforms.uVa.value.w;m._t=m.uniforms.uVt.value.clone();VID.push(m)}});const uFo={value:1};
 function luzSala(){const q=D.lz,e=LZ0+(1-LZ0)*q*q*(3-2*q);uL.uRoom.value=e;uFo.value=.13+.87*q;for(const m of VID){m.uniforms.uVa.value.w=m._w*e;m.uniforms.uVt.value.copy(m._t).multiplyScalar(e)}
- const m=FON.material;if(m.uniforms&&m.uniforms.tFc&&!m.uniforms.uFo){m.uniforms.uFo=uFo;m.fragmentShader=m.fragmentShader.replace('void main(){','uniform float uFo;void main(){').replace('vD).rgb,1.)','vD).rgb*uFo,1.)');m.needsUpdate=true}}
-drawView=(f=>function(...a){if(FON.material.uniforms&&!FON.material.uniforms.uFo)luzSala();return f(...a)})(drawView);
+ const m=FON.material;if(m.uniforms&&m.uniforms.tFc)m.uniforms.uFo=uFo}
+drawView=(f=>function(...a){const u=FON.material.uniforms;if(u&&u.tFc&&u.uFo!==uFo)luzSala();return f(...a)})(drawView);
 // en cada fotograma: lo que se está moviendo
 function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;luzSala();mv=true}
   // el tubo del láser tarda un poco en encenderse y al principio parpadea

@@ -24,7 +24,7 @@ vec3 den(vec3 p,vec3 d,float l){float w=0.;if(d.x<0.){float t=(${(-HO.W/2+.006).
 void main(){vec3 V=normalize(vE-vL),N=normalize(vN);if(dot(N,V)<0.)N=-N;float c=clamp(dot(N,V),0.,1.),F=.043+.957*pow(1.-c,5.);F=2.*F/(1.+F);vec3 r=den(vL,reflect(-V,N),1.)*F*uVa.w,b=den(vL,normalize(-V*.50+N*.9),3.)*vec3(.80,.86,.84)*.75;
  float q=pow(1.-c,uVa.z)*uVa.y,a=clamp(q+uVa.x*(1.-q),0.,1.),lu=exp(-pow((vL.y-${HTX.yk.toFixed(4)})/.013,2.));vec3 o=cuT(b)*a,G=uVg*lu;
  if(uDe>0.){float u=atan(vN.x,vN.z)*.16,n=texture2D(tN,vec2(u,vL.y*3.1)).r,g=smoothstep(.166,.186,vL.y)*(1.-smoothstep(.205,.226+.010*n,vL.y))*(.35+.65*smoothstep(.25,.75,texture2D(tN,vec2(u*.7+.3,vL.y*1.3)).g)),s=uDe*g*(.55+.45*(1.-c));o=mix(o,cuT(vec3(.150,.146,.142)+G*.5),s*(1.-a));a=1.-(1.-a)*(1.-s);}
- gl_FragColor=vec4(o+cuT(r+G*(1.+1.5*q)+.55)-cuT(vec3(.55)),a);}`});
+ gl_FragColor=cuVe(o,cuT(r+G*(1.+1.5*q)+.55)-cuT(vec3(.55)),a);}`});
 // malla de la rejilla: hilos cruzados cada 0,55 mm; de lejos, un velo
 const tfhRej=glow=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,uniforms:{uVg:glow},vertexShader:'varying vec2 q;void main(){q=position.xz/.00055;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform vec3 uVg;'+CUTG+'float h(float x,float w){float d=.5-abs(fract(x)-.5);return mix(clamp((.115-d)/max(w,1e-4)+.5,0.,1.),.23,smoothstep(.35,.9,w));}void main(){vec2 w=fwidth(q);float a=1.-(1.-h(q.x,w.x))*(1.-h(q.y,w.y));gl_FragColor=vec4(cuT(vec3(.36,.34,.31)+uVg*2.2),a*.95);}'});
 // chapas y resistencia de la estufa por dentro. B: cuerpo de la estufa, en su sistema
