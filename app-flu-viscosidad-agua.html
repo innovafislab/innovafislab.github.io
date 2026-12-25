@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -236,7 +237,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p><i>t</i> se lee en el cronómetro, que aprecia 0,01&nbsp;s, pero poner y quitar la probeta justo a la vez que el cronómetro no sale perfecto: cuenta con una o dos décimas.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. El altavoz quita o pone el sonido. El mando verde del grifo también se gira arrastrándolo. El botón naranja enseña, muy ampliado, un trozo del tubo por dentro: cada flecha es la velocidad de una capa de agua, máxima en el centro y nula en la pared.</p>
-<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué es y qué hace.</p>
+<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en la práctica. En el móvil, el primer toque la explica y el segundo la usa.</p>
 <p class="note">Gemelo de la práctica: el caudal sigue la ley de Hagen-Poiseuille, con la pequeña corrección por la energía cinética del agua que tiene un tubo real; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -1566,7 +1567,7 @@ const tablero=o=>{let T=null;BANCO.traverse(q=>{if(q.isMesh&&q.material.userData
  if(!CORTO)return;
  const pl=(x0,x1,z0,z1)=>new THREE.PlaneGeometry(x1-x0,z1-z0).rotateX(-Math.PI/2).translate((x0+x1)/2,0,(z0+z1)/2),uZ={value:1},B=mat('#'+m.color.clone().convertLinearToSRGB().getHexString(),m.roughness,0,Object.assign({},O,{id:'orilla',transparent:true,depthWrite:false,uniforms:Object.assign({uZf:uZ},O.uniforms),head:O.head+'uniform float uZf;',
   frag:O.frag+`if(!isOrthographic){vec4 l=vec4(vWP.x-(${f(X0)}),${f(X1)}-vWP.x,vWP.z-(${f(Z0)}),${f(Z1)}-vWP.z);vec2 h=cameraPosition.xz-vWP.xz;if(h.x<0.)l.x=9.;if(h.x>0.)l.y=9.;if(h.y<0.)l.z=9.;if(h.y>0.)l.w=9.;float e=min(min(l.x,l.y),min(l.z,l.w)),r=max(${DESF.toFixed(4)}*max(vViewPosition.z-uZf,0.),.6*gW);diffuseColor.a=smoothstep(0.,2.*r,e);}`})),g=(L=>{const P=[],N=[],I=[];for(const q of L){const n=P.length/3;P.push(...q.attributes.position.array);N.push(...q.attributes.normal.array);for(const i of q.index.array)I.push(i+n)}return geo(P,N,I)})([pl(X0,X1,Z0,Z0+a),pl(X0,X0+a,Z0+a,Z1),pl(X1-a,X1,Z0+a,Z1)]),q=new THREE.Mesh(g,B);
- T.geometry.dispose();T.geometry=pl(X0+a,X1-a,Z0+a,Z1);q.renderOrder=1010;q.userData.noFit=true;q.onBeforeRender=()=>{uZ.value=CAM.position.distanceTo(TG)};T.parent.add(q)};
+ T.geometry.dispose();T.geometry=pl(X0+a,X1-a,Z0+a,Z1);q.renderOrder=-10;q.userData.noFit=true;q.onBeforeRender=()=>{uZ.value=CAM.position.distanceTo(TG)};SC.add(q);RF.hide.push(q)}; // antes que lo demás que es transparente: si no, borraba lo impreso en un tubo o en un vidrio que tuviera delante
 /* ================= la sala de Física (fis_sala.js), en las prácticas de este bloque ================= */
 // sala() cambia el tablero por un rectángulo entero; aquí se le vuelve a abrir el hueco (SCN.hole). Mismas opciones que sala()
 // La imagen del fondo llega hasta 34° por debajo del horizonte. Más abajo, donde se mira en las vistas desde arriba, va el suelo: su última fila, muy difuminada a lo ancho (tSu, fila 0) y, a los pies de la cámara, su color medio (fila 1). Si solo se alargara esa última fila, saldrían rayas que van todas al mismo punto
@@ -1935,8 +1936,11 @@ return {cronoM,TEC,HORA}})();
 // huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
 const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
  huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
-// Un aparato entero también puede tener varios textos (i), y el aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
-{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));return AYU}}
+// Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas. Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ let antes=null;box.addEventListener('pointerdown',()=>{antes=AYU.act},true);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -2209,8 +2213,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2218,10 +2223,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
