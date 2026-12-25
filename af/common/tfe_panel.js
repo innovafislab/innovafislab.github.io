@@ -13,7 +13,7 @@
   'vec3 pinta(vec3 D,float r,float m,vec3 n,vec3 E,float ao){vec3 v=normalize(vP-cameraPosition),F0=mix(vec3(.04),D,m);float nv=clamp(-dot(n,v),0.,1.);vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 k=vec2(-1.04,1.04)*a+q.zw;vec3 S=F0*k.x+k.y;return E*D*((1.-m)*.3183099)*(1.-S)'+(CUBO?'+textureLod(tEC,mix(reflect(v,n),n,r*r),clamp(7.43+2.*log2(r),0.,6.)).rgb*S*ao':'')+';}\n',
  mz=main=>new THREE.ShaderMaterial({toneMapped:false,uniforms:uni,vertexShader:'varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:CAB+main}),
  // paneles: junta de 2,2 mm cada an metros, con el canto redondeado; junto al perfil y a las tomas, su sombra
- pa=mz(`void main(){vec3 A=${f3(lin('#dbd8cf').toArray().map(v=>v*.31831))},E=luzP(vP);if(isOrthographic){gl_FragColor=vec4(ton(E*A*uRoom),1.);return;}
+ pa=mz(`void main(){vec3 A=${f3(lin(BLANCO.pared).toArray().map(v=>v*.31831))},E=luzP(vP);if(isOrthographic){gl_FragColor=vec4(ton(E*A*uRoom),1.);return;}
 float x=abs(fract((vP.x-(${f(P.x)}))*${f(1/P.an)}+.5)-.5)*${f(P.an)},d=vP.y-(${f(P.y)}),k=0.,b=abs(d)-.0090;A*=.978+.044*texture2D(tN,vP.xy*.9).g;
 if(b<.03)k=exp(-max(b,0.)*(d<0.?143.:286.))*(d<0.?.45:.30);
 ${P.t.map(t=>'{vec2 c=max(abs(vP.xy-vec2('+f(t[0])+','+f(t[1]-.003)+'))-vec2(.0800,.0390),0.);if(max(c.x,c.y)<.025)k=max(k,exp(-length(c)*182.)*.42);}').join('')}
@@ -33,6 +33,12 @@ gl_FragColor=vec4(ton(pinta(D,r,m,n,E*k,ao)*uRoom),1.);}`),
  T=[];for(const [x,y] of P.t)for(const s of[-1,1]){const m=MX(x+s*.0405,y,z);T.push([rbox(.0800,.0800,.0085,.0024,.02,3),mul(m,MX(0,0,.0042))],[ring(.0200,.0232,0,.0026,.0006,48),mul(m,MX(0,0,.0084,Math.PI/2))],[cyl(.0201,-.0040,.0004,.0001,40),mul(m,MX(0,0,.0084,Math.PI/2))])}
  const G=new THREE.Group(),pon=(g,m,o,sale)=>{const q=new THREE.Mesh(g,m);q.renderOrder=FON.renderOrder-o;q.raycast=()=>{};q.matrixAutoUpdate=false;q.onBeforeRender=(r,s,c)=>g.setDrawRange(0,sale(c)?Infinity:0);G.add(q)},ve=c=>!c.isOrthographicCamera&&c.position.z>z;
  pon(new THREE.PlaneGeometry(x1-x0,y1-y0).translate((x0+x1)/2,(y0+y1)/2,z),pa,1,c=>!c.isOrthographicCamera||FON.visible);pon(une([[rbox(x1-x0,.0180,.0100,.0010,.5),MX((x0+x1)/2,P.y,z+.0040)]]),pe,2,ve);if(T.length)pon(une(T),to,2,ve);
+ // lo demás de la sala, que solo se ve al girar la vista: menos claro, como la pared, para que tampoco deslumbre
+ uEN.uFb.value=.80;
+ // el mueble que hay debajo de la mesa, del color de los paneles
+ BANCO.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(!o)return;if(o.id==='mueble')m.color.copy(lin(BLANCO.pared));
+  // y el moteado del tablero, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
+  if(M2&&o.id==='mesa'){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
  // sobre fondo blanco, el vidrio se distingue por los bordes: vi, cuánto conservan de su claridad (1, como estaban)
  if(M2&&P.vi)glassMat=(f=>(o={})=>f(o.vl?o:Object.assign({},o,{col:new THREE.Color(o.col||'#b9cfc9').multiplyScalar(P.vi)})))(glassMat);
  G.traverse(q=>{q.userData.noFit=q.userData.noFis=true});SC.add(G);if(typeof RF!=='undefined'&&RF.hide)RF.hide.push(G)}

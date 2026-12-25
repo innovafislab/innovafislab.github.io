@@ -1,0 +1,4 @@
+/* ================= el blanco de la mesa y de la pared del laboratorio de Termodinámica ================= */
+// Un blanco hueso, cálido y algo más oscuro que el de los aparatos: con un blanco puro llenando media pantalla, la práctica deslumbraba. Las ocho App 1 lo toman de aquí; para aclararlo u oscurecerlo se cambia solo este archivo y se vuelven a montar
+// Primero el color del tablero y después el de los paneles. Cada motor tiene su luz y su película, así que los que se escriben no son los mismos para que en pantalla se vean iguales: la mesa, #e3ded1, y la pared, #e0d9cb. alb: la luz que el tablero devuelve a lo que tiene encima
+const BLANCO=(([mesa,pared])=>({mesa:{col:mesa,alb:[1,3,5].map(i=>+(.79*Math.pow((parseInt(mesa.slice(i,i+2),16)/255+.055)/1.055,2.4)).toFixed(4))},pared}))(typeof CULUZ==='undefined'?['#d0c9c0','#b6afa4']:['#d3c7b8','#b4a897']);

@@ -5,7 +5,7 @@
  "lab": "termo",
  "labn": "Termodinámica y Física Estadística",
  "mods": [
-  "tfe_ayu.js",
+  "ayt.js", "tfe_ayu.js",
   "jet.js",
   "vas.js",
   "phy.js",
