@@ -49,7 +49,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 
 - Arrastrar gira; rueda o dos dedos acercan hacia el punto donde está el puntero o los dedos; dos dedos o botón derecho desplazan. Al girar con zoom, se gira alrededor del objeto que se mira.
 - Doble clic en un aparato lo acerca; otro doble clic vuelve a la vista anterior.
-- La rueda del ratón hace zoom siempre, también encima de un mando. Rubén lo pidió para todo Acústica y Fluidos el 23 de diciembre de 2026 por la tarde («quieres hacer zoom sobre algo y en vez de hacer zoom estás moviendo el dial»). En los bloques publicados antes con la rueda en los mandos, no se cambia hasta que lo pida.
+- La rueda del ratón hace zoom siempre, también encima de un mando. Rubén lo pidió para todo Acústica y Fluidos el 23 de diciembre de 2026 por la tarde («quieres hacer zoom sobre algo y en vez de hacer zoom estás moviendo el dial»). El 25 de diciembre lo pidió para todas las prácticas y todos los aparatos: «el scroll del ratón nunca debe mover los diales de los aparatos o multímetros». Los diales solo se mueven pinchando y arrastrando, con el ratón o con el dedo. En los bloques publicados antes con la rueda en los mandos, se quita.
 - Un dial se mueve con su deslizador, arrastrándolo o tocando un número de su escala.
 - Tocar un cable por cualquier punto coge uno de sus extremos.
 
