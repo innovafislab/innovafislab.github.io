@@ -1,5 +1,5 @@
 /* ================= la ayuda: qué es cada cosa ================= */
-ayuda({AP:{
+ayuda({R:{Altura:'dec',Probeta:'prb',Cronómetro:'cro'},AP:{
  dep:{n:'Depósito',sol:true,z:[zCil('y',YJ,YF,.088,TX,0,SC),zCil('y',YF,YT,RO,TX,0,SC)],d:'Proporciona la presión que empuja el agua por el tubo fino. Esa presión depende de la altura <i>h</i> del nivel, que se cambia de una medida a otra para ver cómo varía el caudal.'},
  tuf:{n:'Tubo fino',sol:true,z:zHilo([[0,0,0],[TL,0,0]],.0036,TUB),d:'Es donde se mide el efecto de la viscosidad. Como es muy estrecho, el rozamiento interno del agua la frena mucho. Su longitud <i>l</i> y su radio <i>r</i> intervienen en la ley de Hagen-Poiseuille. Tócalo para medir <i>l</i>.'},
  prb:{n:'Probeta',sol:true,z:[zCil('y',0,.0100,.0270,0,0,PRG),zCil('y',.0100,.1500,.0110,0,0,PRG)],d:'Recoge el agua que sale del tubo fino para medir el caudal, <i>Q</i> = <i>V</i>/<i>t</i>. El volumen <i>V</i> se lee en el punto más bajo de la superficie del agua, con una raya cada 0,5 mL.'},

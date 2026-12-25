@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const di=()=>DIN[D.d],dg=()=>di().g;
-ayuda({AP:{
+ayuda({R:{Dinamómetro:'des'},AP:{
  din:{n:'Dinamómetro',p:()=>[dg()],d:'Mide la fuerza con la que sostiene la esfera: el peso <i>w</i> cuando está en el aire y el peso aparente <i>F</i> cuando está dentro del agua. La diferencia es el empuje, del que se obtiene la densidad del agua.'},
  esf:{n:'Esferas'},
  bra:{n:'Brazo',p:[AR],d:'Sirve para sumergir la esfera. Al leer <i>F</i>, el agua tiene que cubrirla del todo, y la esfera no debe tocar el fondo, porque el vaso sostendría parte del peso. Arrástralo, o usa «Altura».'},

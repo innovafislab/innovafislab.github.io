@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const cu=Array.from({length:19},(_,i)=>CUR.getPointAt(i/18).toArray());
-ayuda({AP:{
+ayuda({R:{h1:'re1',h2:'re1',Vaso:'vas',Cronómetro:'cro'},AP:{
  dep:{n:'Depósito',sol:true,z:[zCil('y',0,YF,.0566,TX,0,SC),zCil('y',YF,YT,RO,TX,0,SC)],d:'Proporciona la presión que mueve el agua por la tubería. La altura <i>H</i> del nivel determina la velocidad del agua, y se cambia para medir el factor de fricción <i>f</i> a distintas velocidades.'},
  tue:{n:'Tubería',sol:true,z:zHilo([[X0,YA,0],[XE,YA,0]],.0060,SC),d:'Es el tramo en el que se estudia el rozamiento. Como es horizontal y de sección constante, la velocidad del agua no cambia, y la energía que se pierde por rozamiento aparece como una bajada de presión.'},
  vas:{n:'Vaso',sol:true,z:zCil('y',.0700,.1450,.0525,0,0,VAS),d:'Recoge el agua que sale durante un tiempo <i>t</i> para medir el caudal, <i>Q</i> = <i>V</i>/<i>t</i>. Con el caudal se calcula la velocidad <i>u</i> del agua en la tubería. Tócalo para empezar a recoger agua.'},

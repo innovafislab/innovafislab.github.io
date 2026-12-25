@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const gr=()=>!!S.t,pe=()=>!S.t,PXY=(x0,y0,x1,y1)=>{const f=(x,y)=>[(x/PW-.5)*.2840,(.5-y/PH)*.1775],[a,b]=f(x0,y0),[c,d]=f(x1,y1);return zCaja(a,c,d,b,-.002,.002,PSC)};
-ayuda({AP:{
+ayuda({R:{Arco:'reg',Extremo:'reg'},AP:{
  dia:{n:'Diapasones'},
  caj:{n:'Caja de resonancia',p:()=>CAJ.map(c=>c.B),si:gr,d:'Refuerza el sonido del diapasón para que el sensor lo registre bien. El aire de su interior entra en resonancia, porque la caja mide aproximadamente una cuarta parte de la longitud de onda.'},
  mic:{n:'Sensor de sonido',p:[MIB],d:'Recoge el sonido de los diapasones y lo convierte en una señal eléctrica, de la que el ordenador obtiene la frecuencia.'},

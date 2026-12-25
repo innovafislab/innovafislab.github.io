@@ -254,6 +254,7 @@ El módulo es de Termodinámica y se usa tal cual; `ayt.js` va justo antes en `m
 - Un aparato entero (los de `AP`) también puede tener varios textos, con `i`, como sus partes. El módulo solo lo hace en las partes: sin esto, la cuerda de cobre salía descrita como la de constantán.
 - `AYT.huso(n, r, en, f)`: la zona que barre un hilo que vibra, para que el aro rodee el huso entero y no una posición (`mod/ayu.js` y `vib/ayu.js`).
 - Al pulsar el botón naranja, el aro se rehace.
+- `ayuda({R:{Fiel:'fie',…},AP:…})`: al señalar un recuadro de lectura (por el principio de su rótulo), el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve. El texto evita tapar ese recuadro si hay otro sitio.
 - Con el dedo, el primer toque en lo que se arrastra (un mando, la rueda de un dinamómetro) solo lo explica; arrastrarlo sí lo mueve. Lo que actúa nada más tocarlo (un botón de mantener pulsado) empieza su `grab` con `if(AYT.primero(e))return null`.
 
 Comprobar siempre la ayuda también con el botón naranja puesto (`node ayuda.js <práctica> … --naranja`, en `tfe-banco`) y con cada opción elegida (el otro líquido, el otro hilo, los otros dinamómetros).

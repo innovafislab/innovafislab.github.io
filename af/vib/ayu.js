@@ -5,7 +5,7 @@
  osG=(k,t,d)=>({a:'osc',p:[OSC.G[k].b],t,d}),osS=(k,t,d)=>({a:'osc',p:[OSC.S[k].b],z:zCaja(-.0062,.0062,-.0045,.0045,-.006,.006,OSC.S[k].g0),t,d}),
  dH=(a,b)=>'Es lo que se estudia: de la frecuencia con la que vibra se obtiene la densidad del metal. Ahora es de '+a+', de '+b+' mm de diámetro. Vibra el trozo que queda entre las cuñas. Tócalo para pulsarlo.';
 hP();
-ayuda({AP:{
+ayuda({R:{Cuña:'reg',Hilo:'fot',Tensión:'din',Contador:'pan'},AP:{
  hil:{n:'Hilo',sol:true,si:hP,z:[zHilo(PH,.0018,SC),...hu.z],i:()=>{hP();return AUGON?2:S.h},d:[dH('constantán','0,40'),dH('cobre','0,50'),'Modo fundamental a cámara lenta. Todos los puntos del hilo oscilan a la vez, con amplitud máxima en el centro y nula en las cuñas. Su frecuencia real es la que mide el contador.']},
  cun:{n:'Cuñas',p:[CUN[0].B,CUN[1].B],d:'Sirven para cambiar la longitud <i>l</i> del trozo de hilo que vibra sin cambiar la tensión. Su posición se lee en la regla, en la arista donde se apoya el hilo. Arrástralas.'},
  reg:{n:'Regla',p:[RGG,LIS],d:'Da la posición de cada cuña. La diferencia entre las dos lecturas es <i>l</i>, la longitud del hilo que vibra.'},

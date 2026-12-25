@@ -1,5 +1,5 @@
 /* ================= la ayuda: qué es cada cosa ================= */
-ayuda({AP:{
+ayuda({R:{'Regla de arriba':'rea','Regla de abajo':'reb',Fiel:'fie','T (':'ter'},AP:{
  bal:{n:'Balanza de Mohr',p:[BAL,BRB,JI[0].B,JI[1].B],d:'Mide la densidad del líquido a cada temperatura. El líquido empuja el flotador hacia arriba, y las pesas se mueven por el brazo hasta que este vuelve a quedar horizontal. Su posición da entonces la densidad.'},
  tub:{n:'Tubo con el líquido',sol:true,z:zCil('y',TY0,TH1,TRO,TX,0,SC),i:()=>D.lq,d:['Contiene el líquido cuya densidad se mide, ahora glicerol. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.','Contiene el líquido cuya densidad se mide, ahora agua. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.']},
  cub:{n:'Cuba',sol:true,z:zCaja(BCX-BHX-BT,BCX+BHX+BT,.001,BH,BCZ-BHZ-BT,BCZ+BHZ+BT,SC),d:'Es el baño de agua que calienta el tubo. Rodea el líquido que se estudia, para que cambie de temperatura poco a poco y por igual.'},

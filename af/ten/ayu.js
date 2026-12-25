@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const hP=()=>S.w&&D.s>.0004&&!CM.u[0];
-ayuda({AP:{
+ayuda({R:{Rueda:'esf',Brazo:'bra',Anillo:'ani',Termómetro:'ter'},AP:{
  din:{n:'Dinamómetro de torsión',p:[DIA,RUB,BRB,MAR],d:'Mide la fuerza <i>F</i> con la que el agua tira del anillo, de unos pocos milinewtons. Al girar la rueda, el brazo tira del anillo hacia arriba hasta igualar esa fuerza, y la aguja indica su valor.'},
  ani:{n:'Anillo',p:[ANB],d:'Al salir del agua arrastra una película de agua, que tira de él hacia abajo. La fuerza en el momento en que esa película se rompe es la que permite calcular la tensión superficial.'},
  jer:{n:'Jeringuilla',p:[JER,EMK],d:'Sirve para bajar poco a poco el nivel del agua, de modo que el anillo vaya saliendo de ella sin moverlo. Si se empuja, el agua vuelve al vaso para repetir la medida. Arrastra el émbolo, o usa «Jeringuilla».'},

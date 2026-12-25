@@ -4,7 +4,7 @@
  dCel='Contiene el agua que gira. Al girar, la superficie del agua toma la forma de una parábola, y de lo que desciende su punto más bajo, <i>c</i>, se obtiene <i>g</i>. Es muy estrecha para que la curva se vea de perfil. Tócala para medir <i>c</i>.',
  dBan='Corta el haz de la barrera de luz en cada vuelta, y así la barrera puede contar las vueltas de la celda.',
  para=k=>{const C=20*k*k,P=[];for(let i=0;i<=28;i++){const x=(i/14-1)*A0,y=.100+C/1000*(3*x*x/(A0*A0)-1);if(y<.290)P.push([x,YB+y,-HD])}return zHilo(P,.0016,ROT)},fl=j=>()=>ARR.filter((o,i)=>i%3===j).map(o=>o.g);
-ayuda({AP:{
+ayuda({R:{Barrera:'bar',Cronómetro:'cro'},AP:{
  cel:{n:'Celda',sol:true,z:zCil('y',YC,YT+.007,A0+WL,0,0,SC),si:gir,d:dCel},
  ce2:{n:'Celda',p:[ROT],si:quie,d:dCel},
  mot:{n:'Motor',p:[MOT,MPU],d:'Hace girar la celda por medio de la correa. Su velocidad depende de la tensión que recibe de la fuente, y al cambiarla se consigue que el agua descienda más o menos en el centro.'},

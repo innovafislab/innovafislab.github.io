@@ -1,5 +1,5 @@
 /* ================= la ayuda: qué es cada cosa ================= */
-ayuda({AP:{
+ayuda({R:{Nivel:'dec',Cronómetro:'cro'},AP:{
  dep:{n:'Depósito',sol:true,z:[zCil('y',0,.0245,.082,TX,0,SC),zCil('y',.0245,YT,RO,TX,0,SC)],d:'Contiene el agua que se vacía por el tubo de salida. Se mide cuánto tarda el nivel en bajar desde distintas alturas <i>H</i>, y de esos tiempos se obtiene el coeficiente de descarga <i>α</i>.'},
  gri:{n:'Mando del grifo',p:[GR.K],d:'Sirve para llenar el depósito por encima de la altura <i>H</i> antes de cada medida. Durante el vaciado tiene que estar cerrado: si entra agua, el nivel tarda más en bajar.'},
  cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo que tarda el nivel del agua en bajar de <i>H</i> a <i>h</i>. Hay que pulsarlo justo cuando el agua pasa por cada marca, y por eso cada medida se repite tres veces.'},
