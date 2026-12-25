@@ -246,7 +246,11 @@ const $=s=>document.querySelector(s);
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa blanca de canto negro y pared de paneles, como en el laboratorio de Termodinámica ================= */
-const SCN={tbl:{x0:-.95,x1:.95,z0:-.34,z1:.50},ty:.17,piv:[0,0,.04,.35],mesa:{alb:[.70,.70,.68],col:'#f2f2ee'},panel:{vi:.68,x:-.06,y:.040,d:.0004,t:[[-.46,.150]],tv:[]}};
+/* ================= el blanco de la mesa y de la pared del laboratorio de Termodinámica ================= */
+// Un blanco hueso, cálido y algo más oscuro que el de los aparatos: con un blanco puro llenando media pantalla, la práctica deslumbraba. Las ocho App 1 lo toman de aquí; para aclararlo u oscurecerlo se cambia solo este archivo y se vuelven a montar
+// Primero el color del tablero y después el de los paneles. Cada motor tiene su luz y su película, así que los que se escriben no son los mismos para que en pantalla se vean iguales: la mesa, #e3ded1, y la pared, #e0d9cb. alb: la luz que el tablero devuelve a lo que tiene encima
+const BLANCO=(([mesa,pared])=>({mesa:{col:mesa,alb:[1,3,5].map(i=>+(.79*Math.pow((parseInt(mesa.slice(i,i+2),16)/255+.055)/1.055,2.4)).toFixed(4))},pared}))(typeof CULUZ==='undefined'?['#d0c9c0','#b6afa4']:['#d3c7b8','#b4a897']);
+const SCN={tbl:{x0:-.95,x1:.95,z0:-.34,z1:.50},ty:.17,piv:[0,0,.04,.35],mesa:BLANCO.mesa,panel:{vi:.68,x:-.06,y:.040,d:.0004,t:[[-.46,.150]],tv:[]}};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
@@ -1233,6 +1237,25 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -1657,7 +1680,7 @@ const baseCh=(B,x,z,w,d)=>{const c=mat('#3d4752',.42,.15,{grain:.00006,gs:.020,c
   'vec3 pinta(vec3 D,float r,float m,vec3 n,vec3 E,float ao){vec3 v=normalize(vP-cameraPosition),F0=mix(vec3(.04),D,m);float nv=clamp(-dot(n,v),0.,1.);vec4 q=r*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;vec2 k=vec2(-1.04,1.04)*a+q.zw;vec3 S=F0*k.x+k.y;return E*D*((1.-m)*.3183099)*(1.-S)'+(CUBO?'+textureLod(tEC,mix(reflect(v,n),n,r*r),clamp(7.43+2.*log2(r),0.,6.)).rgb*S*ao':'')+';}\n',
  mz=main=>new THREE.ShaderMaterial({toneMapped:false,uniforms:uni,vertexShader:'varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:CAB+main}),
  // paneles: junta de 2,2 mm cada an metros, con el canto redondeado; junto al perfil y a las tomas, su sombra
- pa=mz(`void main(){vec3 A=${f3(lin('#dbd8cf').toArray().map(v=>v*.31831))},E=luzP(vP);if(isOrthographic){gl_FragColor=vec4(ton(E*A*uRoom),1.);return;}
+ pa=mz(`void main(){vec3 A=${f3(lin(BLANCO.pared).toArray().map(v=>v*.31831))},E=luzP(vP);if(isOrthographic){gl_FragColor=vec4(ton(E*A*uRoom),1.);return;}
 float x=abs(fract((vP.x-(${f(P.x)}))*${f(1/P.an)}+.5)-.5)*${f(P.an)},d=vP.y-(${f(P.y)}),k=0.,b=abs(d)-.0090;A*=.978+.044*texture2D(tN,vP.xy*.9).g;
 if(b<.03)k=exp(-max(b,0.)*(d<0.?143.:286.))*(d<0.?.45:.30);
 ${P.t.map(t=>'{vec2 c=max(abs(vP.xy-vec2('+f(t[0])+','+f(t[1]-.003)+'))-vec2(.0800,.0390),0.);if(max(c.x,c.y)<.025)k=max(k,exp(-length(c)*182.)*.42);}').join('')}
@@ -1677,6 +1700,12 @@ gl_FragColor=vec4(ton(pinta(D,r,m,n,E*k,ao)*uRoom),1.);}`),
  T=[];for(const [x,y] of P.t)for(const s of[-1,1]){const m=MX(x+s*.0405,y,z);T.push([rbox(.0800,.0800,.0085,.0024,.02,3),mul(m,MX(0,0,.0042))],[ring(.0200,.0232,0,.0026,.0006,48),mul(m,MX(0,0,.0084,Math.PI/2))],[cyl(.0201,-.0040,.0004,.0001,40),mul(m,MX(0,0,.0084,Math.PI/2))])}
  const G=new THREE.Group(),pon=(g,m,o,sale)=>{const q=new THREE.Mesh(g,m);q.renderOrder=FON.renderOrder-o;q.raycast=()=>{};q.matrixAutoUpdate=false;q.onBeforeRender=(r,s,c)=>g.setDrawRange(0,sale(c)?Infinity:0);G.add(q)},ve=c=>!c.isOrthographicCamera&&c.position.z>z;
  pon(new THREE.PlaneGeometry(x1-x0,y1-y0).translate((x0+x1)/2,(y0+y1)/2,z),pa,1,c=>!c.isOrthographicCamera||FON.visible);pon(une([[rbox(x1-x0,.0180,.0100,.0010,.5),MX((x0+x1)/2,P.y,z+.0040)]]),pe,2,ve);if(T.length)pon(une(T),to,2,ve);
+ // lo demás de la sala, que solo se ve al girar la vista: menos claro, como la pared, para que tampoco deslumbre
+ uEN.uFb.value=.80;
+ // el mueble que hay debajo de la mesa, del color de los paneles
+ BANCO.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(!o)return;if(o.id==='mueble')m.color.copy(lin(BLANCO.pared));
+  // y el moteado del tablero, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
+  if(M2&&o.id==='mesa'){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
  // sobre fondo blanco, el vidrio se distingue por los bordes: vi, cuánto conservan de su claridad (1, como estaban)
  if(M2&&P.vi)glassMat=(f=>(o={})=>f(o.vl?o:Object.assign({},o,{col:new THREE.Color(o.col||'#b9cfc9').multiplyScalar(P.vi)})))(glassMat);
  G.traverse(q=>{q.userData.noFit=q.userData.noFis=true});SC.add(G);if(typeof RF!=='undefined'&&RF.hide)RF.hide.push(G)}
@@ -1854,6 +1883,7 @@ float cifT(vec2 q,float k,vec2 a,vec2 b){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+
  a*=.5;b*=.5;float s=(cif1(u-a*.5-b*.5,g,a,b)+cif1(u+a*.5-b*.5,g,a,b)+cif1(u-a*.5+b*.5,g,a,b)+cif1(u+a*.5+b*.5,g,a,b))*.25;return s*(2.1-1.1*s);}
 `;
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
+// Un aparato de medida, una sola explicación o casi: sus teclas y sus bornes van juntos, y no hay textos de soportes ni de cables (el profesor, 25 dic 2026)
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro. Lo que se ve a simple vista (un interruptor, un piloto, el cable de la red) no lleva texto: sale el de su aparato
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya
@@ -1870,6 +1900,11 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
  for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
 /* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
+// Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
+{const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
+// Al encender la ayuda, el recuadro va al rincón menos lleno, y a veces ahí hay un aparato pequeño o uno transparente. ayLibre({p: piezas}) o ayLibre({sol: true, z: sitios}), antes de ayuda(): lo que tiene que quedar a la vista desde el principio. Se señala un instante, sin que se note, y el recuadro busca otro sitio, aunque sea encima de las ventanitas de lectura. En el móvil no hace falta: allí va siempre al mismo
+let AYLB=false;const ayLibre=o=>{AYL.lib_=Object.assign({a:'',t:'',d:'',si:()=>AYLB},o)};
+{const f=ayuda;ayuda=o=>{const R=f(o);if(o.L&&o.L.lib_){const g=AYU.bt.onclick;AYU.bt.onclick=()=>{g();if(AYU.on&&!PM()){AYLB=true;AYU.va('lib_');AYLB=false;AYU.va('ini')}}}return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 // La práctica es la de met-adi; aquí solo cambian la mesa y la pared. Es siempre la del laboratorio de Termodinámica
@@ -2549,14 +2584,14 @@ mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Ba
 /* ----- el oscilador ----- */
 AYA.osc={n:'Oscilador'};
 {const z=(...b)=>ayZ(...b,GO),yv=YV*1000;
- ayPar('mat','osc','Matraz','Guarda el aire cuyo coeficiente adiabático, <i>γ</i>, se mide. Ese aire hace de muelle: cuando el cilindro baja, lo comprime, y el aire lo empuja hacia arriba; cuando sube, el aire se expande y el peso lo hace caer. Cuanto mayor es <i>γ</i>, más deprisa oscila.',{sol:true,z:[zEsf(0,YC,0,RM+.0008,GO),zCil('y',.112,.143,.0180,0,0,GO)]});
- ayPar('gas','osc','Aire del matraz','En rojo, cuando el cilindro lo comprime y se calienta; en azul, cuando se expande y se enfría. Ocurre casi tres veces por segundo, y no le da tiempo a intercambiar calor con el vidrio: es un proceso adiabático.',{sol:true,z:zEsf(0,YC,0,RM-.004,GO),si:()=>AUGON});
- ayPar('tub','osc','Tubo de precisión','Por él sube y baja el cilindro, que cierra el aire del matraz como un émbolo. Encajan tan bien que solo queda una rendija finísima: el aire que escapa por ella separa el cilindro del vidrio, y casi no hay rozamiento.',{sol:true,z:zCil('y',.212,.356,.0092,0,0,GO)});
- ayPar('cil','osc','Cilindro','Es lo que oscila sobre el aire del matraz. El tiempo que tarda en subir y bajar es el periodo, <i>T</i>, del que sale el coeficiente adiabático. En la fórmula entran también su masa, 4,59 g, y su radio, que se obtiene con el calibre.',{p:[CI],n:1});
- ayPar('ori','osc','Orificio','Mantiene la oscilación. Con el cilindro por debajo, el aire que llega no puede salir: la presión sube y lo empuja. Cuando pasa por encima, el aire escapa por aquí, la presión baja y el cilindro cae. Sin él, se pararía enseguida.',{sol:true,n:1,z:ayZ(-2,9,yv-4,yv+13,2,11,GO)});
- ayPar('ani','osc','Anillos negros','Sirven para ajustar la oscilación antes de medir: el borde del cilindro tiene que subir por encima del orificio lo mismo que baja por debajo. Por eso hay dos a cada lado, a las mismas distancias.',{sol:true,n:1,z:RNG.map(y=>zCil('y',YV+y-.0012,YV+y+.0012,.0086,0,0,GO))});}
+ ayPar('mat','osc','Matraz','Contiene el aire cuyo coeficiente adiabático, <i>γ</i>, se mide. Ese aire hace de muelle del cilindro: se comprime cuando baja y se expande cuando sube. Cuanto mayor es <i>γ</i>, más deprisa oscila.',{sol:true,z:[zEsf(0,YC,0,RM+.0008,GO),zCil('y',.112,.143,.0180,0,0,GO)]});
+ ayPar('gas','osc','Aire del matraz','En rojo, cuando el cilindro lo comprime y se calienta; en azul, cuando se expande y se enfría. Es tan rápido que casi no intercambia calor con el vidrio: es un proceso adiabático.',{sol:true,z:zEsf(0,YC,0,RM-.004,GO),si:()=>AUGON});
+ ayPar('tub','osc','Tubo de precisión','Por él sube y baja el cilindro, que cierra el matraz como un émbolo. Entre los dos queda una rendija finísima: el aire que escapa por ella los separa, y casi no hay rozamiento.',{sol:true,z:zCil('y',.212,.356,.0092,0,0,GO)});
+ ayPar('cil','osc','Cilindro','Oscila sobre el aire del matraz, y de su periodo, <i>T</i>, sale el coeficiente adiabático. En la fórmula entran también su masa, 4,59 g, y su radio, que se obtiene con el calibre.',{p:[CI],n:1});
+ ayPar('ori','osc','Orificio','Mantiene la oscilación. Con el cilindro por debajo, el aire que llega no puede salir, y lo empuja. Cuando pasa por encima, el aire escapa por aquí, la presión baja y el cilindro cae.',{sol:true,n:1,z:ayZ(-2,9,yv-4,yv+13,2,11,GO)});
+ ayPar('ani','osc','Anillos negros','Sirven para ajustar la oscilación antes de medir: el borde del cilindro tiene que subir por encima del orificio lo mismo que baja por debajo.',{sol:true,n:1,z:RNG.map(y=>zCil('y',YV+y-.0012,YV+y+.0012,.0086,0,0,GO))});}
 /* ----- la barrera de luz ----- */
-{const z=(...b)=>ayZ(...b,GO);ayApa('bar','Barrera de luz',[BAR,GCT],'Cuenta las oscilaciones del cilindro sin tocarlo: suma una cada vez que corta su rayo de luz. Cuando el contador llega a 300, se para el cronómetro. Si el cilindro oscila poco, no llega a cortar el rayo, y deja de contar.');
+{const z=(...b)=>ayZ(...b,GO);ayApa('bar','Barrera de luz',[BAR,GCT],'Cuenta las oscilaciones sin tocar el cilindro: suma una cada vez que corta su rayo de luz. Al llegar a 300 se para el cronómetro. Si el cilindro oscila poco, no corta el rayo, y deja de contar.');
  ayPar('cero','bar','Cero','Pone la cuenta a cero, para empezar otra tanda de 300 oscilaciones.',{p:'cero'});
  ayPar('modo','bar','Conmutador','En esta práctica se usa para contar. En las otras posiciones mide tiempos: lo que dura un corte del rayo, o lo que pasa entre dos o tres cortes.',{p:'modo',v:()=>['contar','un corte','dos cortes','tres cortes'][S.mo]})}
 /* ----- el aire: bomba, tubo secador, botella y gomas ----- */
@@ -2565,12 +2600,15 @@ ayPar('reg','bom','Regulador','Regula el aire que da la bomba. La oscilación se
 ayApa('sec','Tubo secador',[TSE],'Quita la humedad y el polvo del aire antes de que llegue al tubo de precisión. Una gota o una mota frenaría el cilindro y cambiaría su periodo. Dentro lleva algodón.');
 AYA.bot={n:'Botella'};
 ayPar('bo_','bot','Botella','Suaviza el aire de la bomba, que llega a golpes. De ella sale un caudal casi constante: así, el ritmo de la oscilación lo marca el aire del matraz, y no la bomba.',{sol:true,z:[[0,.116,.0625],[.116,.142,.0535],[.142,.166,.0400],[.166,.216,.0230]].map(q=>zCil('y',...q,0,0,GB))});
-ayPar('val','bot','Válvula','Con ella se ajusta la oscilación, hasta que el cilindro suba por encima del orificio lo mismo que baja por debajo. Con poco aire, el cilindro se hunde; con demasiado, sube más de lo que baja.',{p:[KV.B,LLA.B,BOT],z:[ayZ(-40,40,-12,45,93,150,GB)],v:()=>Math.round(S.u*100)+' %'});
+ayPar('val','bot','Válvula','Con ella se ajusta la oscilación: el cilindro tiene que subir por encima del orificio lo mismo que baja por debajo. Con poco aire se hunde; con demasiado, sube más de lo que baja.',{p:[KV.B,LLA.B,BOT],z:[ayZ(-40,40,-12,45,93,150,GB)],v:()=>Math.round(S.u*100)+' %'});
 /* ----- el barómetro, el cronómetro y el calibre ----- */
-ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula del coeficiente adiabático: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal, tocándolo, para que la aguja se asiente.');
+ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal para que la aguja se asiente.');
 ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
-ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. Hay que hacerlo con cuidado: en la fórmula del coeficiente adiabático, el radio está elevado a la cuarta potencia, y un error pequeño en él cuenta cuatro veces. Tócalo para medir.');
-ayuda({AP:AYA,L:AYL});
+ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fórmula, el radio está elevado a la cuarta potencia: su error relativo cuenta cuatro veces, y hay que medirlo con cuidado. Tócalo para medir.');
+// el oscilador, la barrera y la botella, a la vista desde el principio
+{const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});
+ ayLibre({sol:true,z:[zEsf(0,YC,0,RM,GO),zCil('y',.112,.356,.0180,0,0,GO),zCil('y',0,.216,.0625,0,0,GB),zCaja(b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z,g)]})}
+ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});
 const API={AYU,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({val:0,baro:1,cro:1,bom:h=>h.object.parent===BOM.g});
