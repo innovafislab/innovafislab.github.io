@@ -8,10 +8,10 @@ require('./base.js')({p:'_vib.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let s;c
  await sl(0,30);await w(700);ok('tensión 30',(await S()).T===30);const q=await P(.7405,.0688,.0150);await rueda('la palomilla del tensor',q,'T');
  const h=await P(-.050,.0455,0);await p.mouse.click(...h);await w(700);d=await dd();ok('tocar el hilo lo pulsa',d.A>.003,d.A);await p.locator('.seg',{hasText:'Cobre'}).click();await w(200);ok('cobre',(await S()).h===1&&(await dd()).A===0);
  // osciloscopio
- await ev(()=>{__app.view(0,.24,.42,-.285,.135,-.288)});await w(500);await rueda('TIEMPO/DIV',await P(-.164,.1322,-.2901),['td','vd']);
- await p.mouse.click(...await P(-.1797,.1419,-.3089));await w(300);ok('tocar el 1 de la escala: 1 ms',(await S()).td===5,(await S()).td);
- {const c=await P(-.164,.1322,-.2901),r=14;await drag([c[0]-r,c[1]],[c[0],c[1]-r]);ok('arrastrar el mando un cuarto de vuelta',Math.abs((await S()).td-9.5)<=1.5,(await S()).td)}
- await rueda('VOLTIOS/DIV',await P(-.2694,.1240,-.2910),['td','vd']);
+ await ev(()=>{__app.view(0,.24,.42,-.302,.247,-.275)});await w(500);await rueda('TIEMPO/DIV',await P(-.181,.2442,-.2771),['td','vd']);
+ await p.mouse.click(...await P(-.1967,.2539,-.2959));await w(300);ok('tocar el 1 de la escala: 1 ms',(await S()).td===5,(await S()).td);
+ {const c=await P(-.181,.2442,-.2771),r=14;await drag([c[0]-r,c[1]],[c[0],c[1]-r]);ok('arrastrar el mando un cuarto de vuelta',Math.abs((await S()).td-9.5)<=1.5,(await S()).td)}
+ await rueda('VOLTIOS/DIV',await P(-.2864,.2360,-.2780),['td','vd']);
  // lo que se elige en los aparatos se nota: contador, amplificador y osciloscopio
  {const T=()=>ev(()=>__app.DSC.s),K=(k)=>ev(k=>{__app.KEYS[k].tap();__app.wSync()},k);await K('cb4');ok('contador: de frecuencia a impulsos',(await S()).c.fn===3&&(await S()).c.un===4,await T());await K('cb4');await w(900);const a=+(await T());await w(600);const b=+(await T());ok('crono: cuenta segundos',b-a>.3&&b-a<1.2,[a,b]);await K('cb1');await w(200);const c=await T();await w(500);ok('paro: la lectura se queda',c===await T(),c);await K('cb2');ok('cero',+(await T())===0,await T());await K('cb4');await K('cb0');await go();await w(2400);s=await S();ok('tiempo: el periodo, en milisegundos',Math.abs(+(await T())-1000/(await dd()).f)<.15,[await T(),1000/(await dd()).f]);await K('cb4');await go();await w(2400);ok('otra vez en frecuencia',(await S()).c.fn===2&&Math.abs(+(await T())*1000-(await dd()).f)<2.5,await T());
   await K('csw');await w(150);ok('contador apagado: ni cifras ni lámpara',(await T()).trim()===''&&!(await ev(()=>__app.BOM_.F.visible)));await K('csw');await K('asw');await go();await w(300);ok('amplificador apagado: sin señal',JSON.parse(await ev(()=>__app.OSC.D.s))[0]===0);await K('asw');await K('o_on');await w(100);ok('osciloscopio apagado',JSON.parse(await ev(()=>__app.OSC.D.s))[10].on===0);await K('o_on')}

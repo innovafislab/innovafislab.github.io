@@ -137,7 +137,7 @@ const CAB=new Body(SC);{const T=V3(0,0,1).transformDirection(MOM),ap=(e,l)=>{con
  CAB.add(lathe([[0,-.0010],[.0026,-.0010],[.0028,.0004],[.0027,.0280],[.0022,.0300],[0,.0300]],.0004,20),ME_N,new THREE.Matrix4().compose(V3(...c),new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d),V3(1,1,1)));
  // el adaptador no cuenta para encuadrar: en el móvil quitaba sitio a la celda
  const AB=new Body(SC),AD=adapta(AB,MX(-.330,0,-.395,0,.55)),z0=SCN.tbl.z0;cableAt(AB,[V(.026,0),V(.044,0),[-.2520,.0800,-.1560],[-.2580,.0200,-.1840],[-.2760,.0021,-.2280],[-.2960,.0021,-.2900],AD.dcd,AD.dc],ME_N,.0019,{s:.014});
- const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],...porBorde(AD.acd[0]-.014,z0,.0029)],ME_N,.0029);AB.done();RD.done();for(const q of[...AB.casters,...RD.casters])q.userData.noFit=true;CAB.AD=[AB,RD]}
+ const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],...porBorde(AD.acd[0]-.014,z0,.0029)],ME_N,.0029);AB.done();RD.done();for(const q of[...AB.casters,...RD.casters])q.userData.noFit=true}
 CAB.done();
 const CHM=MX(-.052,0,-.158,0,.24),STW=cronoM(CHM,[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 /* ================= la regla ================= */

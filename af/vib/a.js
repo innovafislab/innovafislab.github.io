@@ -30,7 +30,7 @@ const MAN=new THREE.Mesh(new THREE.CircleGeometry(.0098,44),new THREE.ShaderMate
 /* ================= la regla de un metro ================= */
 // Como la de la foto: un listón negro con la cara de arriba blanca. Está apoyada en la mesa, justo delante de las cuñas
 const RG0=-.350,RGH=.0085,RGZ=.0112,RGW=.0250,RGG=new THREE.Group();SC.add(RGG);const RGL=regla(RGG,1000,25,{H:6.0,big:1.1,col:'#e9e7df'});RGG.rotation.x=-Math.PI/2;RGG.position.set(RG0,RGH-.0005,RGZ);
-{const L=new Body(SC);L.add(rbox(1.0120,RGH-.0011,RGW+.0004,.0008,.03,1),mat('#1b1b1c',.50,0,{grain:.000030,gs:.03,cloud:.3,scr:.35,wear:.55,wcol:'#7c7a76',id:'lis'}),MX(RG0+.5,(RGH-.0011)/2+.00008,RGZ+RGW/2));L.done()}
+const LIS=new Body(SC);LIS.add(rbox(1.0120,RGH-.0011,RGW+.0004,.0008,.03,1),mat('#1b1b1c',.50,0,{grain:.000030,gs:.03,cloud:.3,scr:.35,wear:.55,wcol:'#7c7a76',id:'lis'}),MX(RG0+.5,(RGH-.0011)/2+.00008,RGZ+RGW/2));LIS.done();
 /* ================= las dos cuñas ================= */
 // Pie de letrero de plástico gris, triangular: el hilo se apoya en la arista de arriba, que marca el extremo de la parte que vibra
 const G_CUN=sheet([[-45,.2],[45,.2],[45,2.6],[1.8,44.5],[1.0,45.0],[-1.0,45.0],[-1.8,44.5],[-45,2.6]],.0200,.0005,[-1,1].map(q=>{const c=new THREE.Path();c.absarc(q*.0340,.0062,.0023,0,2*Math.PI,true);return c})).translate(0,0,-.0100),CUNM=mat('#7f8a8a',.52,0,{grain:.000040,gs:.026,cloud:.25,scr:.30,wear:.45,wcol:'#c3caca',id:'cun'});
@@ -111,7 +111,7 @@ const OXX=-.302,OXZ=-.275,OSC=osciloscopioV(OXX,OXZ,trazaV,YA);
  cabo(CAB,ELA[0],CON.sal(CON.cl.a),[[.0560,.0960,ZX-.0060],[.1000,.0860,ZX-.0380],[.1420,.1060,ZX-.0820],[.1720,YR1,-.2100],[.2250,YR1,-.2070],[.2860,YR1,-.2090]]);
  cabo(CAB,ELA[1],CON.sal(CON.cl.b),[[.0300,.1010,ZX-.0220],[.0800,.0900,ZX-.0500],[.1260,.1080,ZX-.0900],[.1600,YR1,-.2180],[.2250,YR1,-.2150],[.2860,YR1,-.2180]]);
  // los tres aparatos, enchufados detrás
- {const c=V3(0,0,ZCN),toma=A=>mul(A.W,A.F,MX(.0600,RYE,-ACD-.0006,0,Math.PI));enchufado(CAB,mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),c,XEN[0],{z:ZHC,s:-1});enchufado(CAB,toma(AMP),c,XEN[1],{z:ZHC,s:-1,ya:1});enchufado(CAB,toma(CON),c,XEN[1],{z:ZHC,s:1,ya:1})}
+ {const c=V3(0,0,ZCN),toma=A=>mul(A.W,A.F,MX(.0600,RYE,-ACD-.0006,0,Math.PI));[[mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),0,{s:-1}],[toma(AMP),1,{s:-1,ya:1}],[toma(CON),1,{s:1,ya:1}]].forEach(([m,i,o])=>enchufado(CAB,m,c,XEN[i],Object.assign({z:ZHC},o)))}
 CAB.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
