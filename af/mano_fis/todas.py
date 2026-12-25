@@ -16,10 +16,13 @@ def foto(k,V,o,a,b,piezas,mira,vistas,L=520,ns=16,R=.075):
 def abre(pz,o,n0,con,opc,mas):
     n1={k:(o['p'].get(k[0],[0,0,0])[k[1]],0 if k[0]=='w' else v[1]*.8) if v[1]>0 else v for k,v in n0.items()};c2={f:dict(q,mas=mas) for f,q in con.items()};return solve(pz,n1,c2,dict(opc,c=o['c'],e=o['e'],semillas=1,wnat=opc.get('wnat',.3)*.6,delta=0.))
 VI={}
-def rueda(r,o,pz,n,C,op):
-    # al rodar con el tope (s de -1 a 1, giro positivo alrededor de e), las dos yemas pasan por él: el sitio que toca va de la articulación a la punta, 5,5 mm a cada lado del centro
-    a=.0055;d1,d2=a/LON[1]*1000,a/LON[2]*1000;n1={k:(o['p'].get(k[0],[0,0,0])[k[1]],v[1]) if v[1]>0 else v for k,v in n.items()}
-    for q,s in(('ga',-1),('gb',1)):r[q]=solve(pz,n1,C(.60+s*d1,.60+s*d2),dict(op,c=o['c'],e=o['e'],semillas=1));informe(r[q],pz)
+def rueda(r,o,pz,n,C,op,a=.0068,gi=14):
+    # al enrollar (s de -1 a 1, giro positivo alrededor de e), el pulgar baja y el índice sube, o al revés: el tope rueda entre las dos yemas. El sitio por el que tocan apenas gira (gi grados a cada lado); en cada dedo va de la articulación a la punta, a metros a cada lado del centro
+    d1,d2=a/LON[1]*1000,a/LON[2]*1000;n1={k:(o['p'].get(k[0],[0,0,0])[k[1]],v[1]*1.7) if v[1]>0 else v for k,v in n.items()};G0=M.fk(o['p'])
+    def di(f):y=yema(f,.60);x=piel(G0,y['p'][None],y['w'][None])[0]-o['c'];return N(x-(x@o['e'])*o['e'])
+    v0={f:di(f) for f in(1,2)};CC=lambda a,b:{1:dict(t=a,per=.5,wn=3),2:dict(t=b,per=1.5,wn=6)}
+    for q,s in(('ga',-1),('gb',1)):
+        ob={f:rot(o['e'],gi*s)@v0[f] for f in v0};r[q]=solve(pz,n1,CC(.65+s*d1,.63+s*d2),dict(op,c=o['c'],e=o['e'],semillas=1,op=[(1,2,-1.,20.)],wn=6,wnat=.08,mas=[lambda G,c,e,rr,Ee:sum(120*np.sum((rr[f]['v']-ob[f])**2) for f in ob)]));informe(r[q],pz)
     return r
 def maxwell(solo=False):
     pz=Pieza(.0096,.0059);n=nat(th=(8,24,-14,15,15),ix=(45,0,48,20),co=(55,0,58,28),an=(62,-1,62,32),me=(64,-3,56,28));zona=lambda S,c,e:2e5*np.sum(np.clip(-.013-(S-c)@e,0,None)**2)

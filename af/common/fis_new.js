@@ -52,9 +52,10 @@ function parachN(B,m){B.push(m).add(lathe([[0,-.0002],[.0020,-.0002],[.0020,.001
 /* ----- la regla del carril: rayas de milímetro por detrás, de medio centímetro por delante y las cifras, cada centímetro, en medio ----- */
 MF.rgn=mat('#d6d4cd',.40,.18,{envMapIntensity:.85,grain:.000003,gs:.012,cloud:.12,scr:.30,dust:.03,id:'rgn',uniforms:uD,head:GLSL_NUM+'\n#define UREC 1.38\n',frag:`{vec2 p=vOP.xz*1000.+vec2(0.,46.9),dx=dFdx(p),dy=dFdy(p),fw=max(abs(dx)+abs(dy),vec2(1e-4));if(vON.y>.7){float e=p.y,s=step(-.3,p.x)*step(p.x,1500.3);
  #define TR(a,b) (clamp((b-e)/fw.y+.5,0.,1.)*clamp((e-(a))/fw.y+.5,0.,1.))
- float t=tick(p.x,1.,.095,fw.x)*TR(.05,2.5);t=max(t,tick(p.x,5.,.115,fw.x)*TR(.05,3.3));t=max(t,tick(p.x,10.,.140,fw.x)*TR(.05,4.0));t=max(t,tick(p.x,5.,.110,fw.x)*TR(8.95,10.6));t=max(t,tick(p.x,10.,.140,fw.x)*TR(8.30,10.6));t*=s;
+ float u=fw.x,le=isOrthographic?0.:smoothstep(.45,1.1,u),t=tick(p.x,1.,.095,u)*TR(.05,2.5)*(1.+.35*le);t=max(t,tick(p.x,5.,max(.115,.30*u*le),u)*TR(.05,3.3));t=max(t,tick(p.x,10.,max(.140,.62*u*le),u)*TR(.05,4.0));t=max(t,tick(p.x,5.,max(.110,.30*u*le),u)*TR(8.95,10.6));t=max(t,tick(p.x,10.,max(.140,.62*u*le),u)*TR(8.30,10.6));t*=s; // le: de lejos, más tinta, para que no se quede en blanco
+
  float k=clamp(floor(p.x/10.+.5),1.,149.),g=step(mod(k,10.),.5),H=mix(k>99.5?2.55:3.0,k>99.5?3.0:4.0,g),n=0.;vec2 q=vec2(p.x-10.*k,6.15+H*.5-e)/H,ax=vec2(dx.x,-dx.y)/H,ay=vec2(dy.x,-dy.y)/H,bo=vec2(.018+.030*g,0.);
- n=max(num(q+bo,k,ax,ay),num(q-bo,k,ax,ay));float w=ver(H,fw);n=max(n*w,.30*step(.5,k)*(1.-w)*box(abs(p.x-10.*k),k<9.5?.9:1.9,fw.x)*TR(6.15-H*.5,6.15+H*.5)); // de lejos, una manchita gris
+ n=max(num(q+bo,k,ax,ay),num(q-bo,k,ax,ay));float w=ver(H,fw);n=max(clamp(n*(1.+.7*le),0.,1.)*w,mix(.30,.62,le)*step(.5,k)*(1.-w)*box(abs(p.x-10.*k),k<9.5?.9:1.9,fw.x)*TR(6.15-H*.5,6.15+H*.5)); // de lejos, una manchita gris
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.030,.030,.032),max(t,n));}if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*UREC;diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}}`}); // en el recuadro no se oscurece al pasar el carrito por encima
 const G_RGN=()=>{const Z=[-46.9,-46.3,-44.8,-41.6,-38.4,-36.9,-36.3],X=pasosX(0,1500,10),P=[],N=[],U=[],I=[];for(const x of X)for(const z of Z){P.push(mm(x),mm(NEW.yr+.02),mm(z));N.push(0,1,0);U.push(0,0)}const m=Z.length;for(let i=0;i<X.length-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1;I.push(a,b,c,b,d,c)}return geo(P,N,I,U)};
 

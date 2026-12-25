@@ -7,24 +7,32 @@ function lanza(sc){const L={s:sc/100};L.fail=Math.random()<.045;L.a=AC0*(1+.002*
 const enT=(L,d)=>d<=PM_.Ds?L.tau+Math.sqrt(2*Math.max(d,0)/L.a):L.tf+(d-PM_.Ds)/L.vf,enD=(L,t)=>t<=L.tau?0:t<L.tf?.5*L.a*(t-L.tau)**2:t<L.tb?PM_.Ds+L.vf*(t-L.tf):PM_.Dt;
 // p: parte (0, espacio; 1, velocidad); g: marca de la regla en la que está la puerta (cm); l: cámara lenta
 const initState=()=>({p:0,g:GMIN,l:0});let S=initState();
-// f: 0, el carrito, sujeto; 1, corre; 2, ha llegado al tope; 3, vuelve. g: por dónde va la puerta (sigue al deslizador); d: lo que ha avanzado el carrito (m); t: tiempo desde que se suelta; L: el lanzamiento; pn: pasador (1, retirado); w: lo que queda de espera; x3, x4: lo que marcan las dos ventanas; hf: el hilo se ha salido de la polea; gi: giro de la polea; del cronómetro: on, encendido; mo, modo; fi y fp, sus dos conmutadores; nu: se ha borrado o cambiado a mitad de la medida
-const D={f:0,g:GMIN,d:0,v:0,t:0,L:null,pn:0,w:0,u:0,d0:0,x3:0,x4:0,hf:0,gi:0,vg:0,on:1,mo:2,fi:0,fp:1,nu:0};
-const libre=()=>D.f===0,quieto=()=>D.f===0&&D.g===S.g&&D.pn===0,TVU=.9;
+// f: 0, el carrito, sujeto; 4, la mano izquierda va a apretar el émbolo; 1, corre; 2, ha llegado al tope; 3, la derecha lo trae de vuelta; 5, el pasador baja a su agujero. mi y me: las manos izquierda y derecha; de cada una, qué hace (0, no está; 1, llega y coge; 2, suelta y se va), cuánto se ve, cuánto cierra los dedos y a qué distancia está (m). g: por dónde va la puerta (sigue al deslizador); d: lo que ha avanzado el carrito (m); t: tiempo desde que se suelta; L: el lanzamiento; pn: pasador (1, retirado), que sube lo que entra el émbolo; w: lo que queda de espera; x3, x4: lo que marcan las dos ventanas; hf: el hilo se ha salido de la polea; gi: giro de la polea; del cronómetro: on, encendido; mo, modo; fi y fp, sus dos conmutadores; nu: se ha borrado o cambiado a mitad de la medida
+const D={f:0,g:GMIN,d:0,v:0,t:0,L:null,pn:0,w:0,u:0,d0:0,x3:0,x4:0,hf:0,gi:0,vg:0,on:1,mo:2,fi:0,fp:1,nu:0,mi:[0,0,0,0],me:[0,0,0,0]};
+const libre=()=>D.f===0,quieto=()=>D.f===0&&D.g===S.g&&D.pn===0&&!D.mi[0]&&!D.me[0],TVU=1.25;
+// MQF: desde dónde llegan; KE0: lo que ha cerrado la izquierda cuando el pulgar llega al botón
+const MQF=.042,KE0=.403,ha=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d),mueve=(m,dt)=>{if(!m[0])return false;
+ if(m[0]===1){if(m[1]<.02){m[2]=0;m[3]=MQF}m[1]=ha(m[1],1,dt/.14);m[3]=Math.max(0,m[3]-(.05+12*m[3])*dt);if(m[3]<.008)m[2]=ha(m[2],1,dt/.20)}
+ else{m[2]=ha(m[2],0,dt/.14);if(m[2]<.20)m[3]+=(.06+5*m[3])*dt;if(m[3]>.010)m[1]=ha(m[1],0,dt/.20);if(m[1]<=0)m.fill(0)}
+ return true};
 function paso(dt){if(dt<=0)return true;let mv=false;D.vg=0;const h=Math.min(dt,.05),d0=D.d;
  if(D.g!==S.g){const d=S.g-D.g,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.06,Math.min(150*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.g=Math.abs(d)<=.06?S.g:D.g+q;D.vg=q/dt;mv=true}
- {const go=D.f===1||D.f===2?1:D.f===3&&D.u<.96?1:0;if(D.pn!==go){D.pn=go?Math.min(1,D.pn+dt/.05):Math.max(0,D.pn-dt/.09);mv=true}}
- if(D.f===1){D.t+=h*(S.l?LENTO:1);const L=D.L;D.d=enD(L,D.t);if(!D.nu){D.x3=D.t<L.tl?D.t:L.c1;D.x4=D.t>=L.tr?L.c2:D.t>=L.tl?D.t-L.tl:0}if(L.fail&&D.t>L.tau+.15)D.hf=1;if(D.t>=L.tb+.12){D.f=2;D.w=1}mv=true}
- else if(D.f===2){D.w-=dt;if(D.w<=0){D.f=3;D.u=0;D.d0=D.d}mv=true}
- else if(D.f===3){D.u=Math.min(1,D.u+dt/TVU);D.d=D.d0*(1+Math.cos(Math.PI*D.u))/2;if(D.u>=1){D.f=0;D.d=0;D.hf=0;D.L=null;mcSync()}mv=true}
+ if(mueve(D.mi,dt))mv=true;if(mueve(D.me,dt))mv=true;D.pn=cl((D.mi[2]-KE0)/(1-KE0),0,1);
+ // el émbolo ha entrado del todo: el pasador está arriba y el carrito, libre
+ if(D.f===4){mv=true;if(D.pn>=1){D.f=1;D.t=0}}
+ if(D.f===1){D.t+=h*(S.l?LENTO:1);const L=D.L;D.d=enD(L,D.t);if(!D.nu){D.x3=D.t<L.tl?D.t:L.c1;D.x4=D.t>=L.tr?L.c2:D.t>=L.tl?D.t-L.tl:0}if(L.fail&&D.t>L.tau+.15)D.hf=1;if(D.d>.030&&D.mi[0]===1)D.mi[0]=2;if(D.t>=L.tb+.12){D.f=2;D.w=.65}mv=true}
+ else if(D.f===2){D.w-=dt;if(D.w<.30)D.me[0]=1;if(D.w<=0&&D.me[2]>=1){D.f=3;D.u=0;D.d0=D.d}mv=true}
+ else if(D.f===3){if(D.u>.60)D.mi[0]=1;const u=Math.min(1,D.u+dt/TVU),d=D.d0*(1+Math.cos(Math.PI*u))/2;if(d>.012||D.pn>=1){D.u=u;D.d=d}if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=2}mv=true}
+ else if(D.f===5){mv=true;if(D.pn<=0){D.f=0;D.L=null;D.me[0]=2;mcSync()}}
  D.v=(D.d-d0)/dt;if(TEC.paso(dt))mv=true;
  if(CM.paso(dt))mv=true;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
-const Q1=V3(),Q2=V3(),fmT=t=>(Math.floor(Math.min(t,9.999)*1000+1e-9)/1000).toFixed(3);
+const PMA=V3(),Q1=V3(),Q2=V3(),fmT=t=>(Math.floor(Math.min(t,9.999)*1000+1e-9)/1000).toFixed(3);
 // lo que se refleja en la cara de arriba del carril: el carrito, la puerta y el tope
 const refl=(i,x,y,z,a,b,c,k)=>{uCJ.uCc.value[i].set(x,y,z);uCJ.uCh.value[i].set(a,b,c);if(k)uCJ.uCk.value[i].set(...k.map((v,j)=>v*E0V[j]*.286))};
 refl(0,0,mm(NEW.yc+22.5),0,mm(NEW.Lc/2),.0225,.0523,[.20,.23,.29]);refl(1,0,.150,-.092,.0125,.075,.034,[.012,.012,.013]);refl(2,X0M+1.488,.116,0,.022,.020,.030,[.35,.35,.34]);
-function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CAR.position.x+mm(NEW.Lc/2);uCJ.uCc.value[1].x=X0M+PUE.position.x;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EMB.o||(EMB.o=EMB.g.position.clone())).addScaledVector(EMB.d||(EMB.d=V3(0,1,0).applyQuaternion(EMB.g.quaternion)),-.0080*(D.f===1||D.f===2?1:0));
+function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CAR.position.x+mm(NEW.Lc/2);uCJ.uCc.value[1].x=X0M+PUE.position.x;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EM0).addScaledVector(EMY,-.0080*D.pn);MIZ.pon(PMA.copy(EM0).addScaledVector(EMZ,D.mi[3]),D.mi[2],D.mi[1]);MDE.pon(PMA.set(.018+.35*D.me[3],.14*D.me[3],.93*D.me[3]),D.me[2],D.me[1]);
  const x=mm(10*D.g);if(PUE._x!==x){PUE._x=x;PUE.position.x=x;cables();COT._k=''}
  {const k=S.p+(D.f?'c':'r');if(COT._k!==k){COT._k=k;cota()}}
  hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=!CM.on;haz();if(AUGON)augStep()}
@@ -42,13 +50,13 @@ const SMB=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:fa
 const sombra=()=>{const m=MAS.position,h=Math.max(0,m.y-YSU);SMB.position.x=m.x;SMB.position.z=m.z;SMB.visible=h<.12;SMB.material.uniforms.k.value=.60*Math.exp(-h*26);SMB.material.uniforms.r.value=.004+h*.5};
 const sig=()=>{mcSync();wSync();invalidate()};
 function setG(v){v=cl(v,GMIN,GMAX);if(v===S.g||!libre())return;S.g=v;sig()}
-function soltar(){if(CM.on||!libre()||D.g!==S.g&&Math.abs(D.g-S.g)>.5)return;D.g=S.g;D.L=lanza(S.g-G0);D.f=1;D.t=0;D.x3=D.x4=0;D.hf=0;crono0();USO.ev('soltar');sig()}
+function soltar(){if(CM.on||!libre()||D.g!==S.g&&Math.abs(D.g-S.g)>.5)return;D.g=S.g;D.L=lanza(S.g-G0);D.f=4;D.mi[0]=1;D.t=0;D.x3=D.x4=0;D.hf=0;crono0();USO.ev('soltar');sig()}
 // Los mandos del cronómetro: al soltar el carrito, todos vuelven solos a como los pide la práctica
 function crono0(){D.on=1;D.mo=2;D.fi=0;D.fp=1;D.nu=0}
 function mandoC(k){if(CRN.T[k].d)TEC.toca(CRN.T[k]);SNM.tecla();if(k==='red')D.on=D.on?0:1;else if(k==='fli')D.fi=D.fi?0:1;else if(k==='flp')D.fp=D.fp?0:1;else if(k==='mod'&&D.on)D.mo=(D.mo+1)%8;if(k==='red'||k==='cer'||k==='mod'){D.x3=D.x4=0;D.nu=1}sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p||!libre())return;if(CM.on)CM.hide();S.p=i;USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});crono0();PUE._x=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});D.mi.fill(0);D.me.fill(0);crono0();PUE._x=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -95,7 +103,7 @@ function haz(){const l=corta()?mm(NEW.yf-.6)-YHZ:mm(UBO.g-1.4);HZ[0].scale.set(.
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;MO.add(AG);RF.hide.push(AG,HAZ);
 const A_P=flecha(AG,'peso'),A_T=flecha(AG,'hilo'),A_C=flecha(AG,'hilo'),A_V=flecha(AG,'vel');
 // el hilo tira mientras el portapesas no está en el suelo
-const tira=()=>D.f===0?1:D.f===1&&D.d<PM_.Ds?1-(D.t>D.L.tau?D.L.a:0)/GR:0;
+const tira=()=>D.f===0||D.f>3?1:D.f===1&&D.d<PM_.Ds?1-(D.t>D.L.tau?D.L.a:0)/GR:0;
 function augStep(){const k=.150,q=.0030,T=tira(),m=MAS.position,c=CAR.position;A_P.pon(V3(m.x,m.y+.003,m.z),V3(0,-k,0),q);A_T.pon(V3(m.x,m.y+mm(HPN),m.z),V3(0,k*T,0),q);A_C.pon(V3(c.x+mm(NEW.xf),mm(NEW.yh),0),V3(k*T,0,0),q);A_V.pon(V3(c.x+mm(NEW.xf),mm(NEW.yh)+.092,0),V3(D.f===1?D.v/(S.l?LENTO:1)*.22:0,0,0),q)}
 function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
 // aviso de que el hilo se ha salido de la polea: la rueda se ve en ámbar, como antes
@@ -126,5 +134,5 @@ const FDA=mcRow('datn');for(const [t,v] of[['<i>m</i><sub>1</sub>: <span>pesas</
 {const f=()=>{const h=parteH();if(h>=0)setP(h)};f();addEventListener('hashchange',f)}cota();
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira; el de la regla no (rep: 2), porque solo él lleva la raya roja que dice dónde se lee
-const API={TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
+const API={MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
 LNG.mas({'Montaje en 3D: un carril de aluminio de metro y medio con una regla, por el que rueda un carrito. Un hilo lo une, por encima de una polea, a un portapesas que cuelga fuera de la mesa. Un disparador de cable sujeta el carrito; una pantalla negra que lleva detrás corta el haz de una puerta fotoeléctrica en forma de horquilla, que se corre a lo largo del carril. Un cronómetro digital de cuatro ventanas, con cifras rojas, mide el tiempo hasta el corte y lo que dura':'3D setup: an aluminium track a metre and a half long with a ruler, along which a cart rolls. A thread joins it, over a pulley, to a weight hanger that hangs off the table. A cable release holds the cart; a black flag at its back cuts the beam of a fork-type light gate, which slides along the track. A digital timer with four windows and red digits measures the time until the beam is cut and how long it lasts','Leyes de Newton':'Newton’s laws','haz y fuerzas':'beam and forces','Parte I: espacio y tiempo':'Part I: distance and time','Parte II: velocidad y tiempo':'Part II: velocity and time','Espacio':'Distance','Velocidad':'Velocity','Puerta':'Gate','Soltar':'Release','0,2×':'0.2×','Medir Δ':'Measure Δ','Volver':'Back','pesas':'weights','portapesas':'hanger','carrito':'cart','Regla en la puerta (cm)':'Ruler at the gate (cm)','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Posición de la puerta':'Position of the gate','Bajar: Posición de la puerta':'Down: Position of the gate','Subir: Posición de la puerta':'Up: Position of the gate','La regla en la puerta y las dos lecturas del cronómetro':'The ruler at the gate and the two timer readings','La regla del carril, a la altura de la puerta':'The track ruler, at the gate','Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the cart moves at one fifth of the speed and the timer still measures the real time'});LNG.ini();USO.ini('newton');

@@ -57,7 +57,7 @@ def seccion(V,F,o,e,a,b,t,n=48):
     return R
 def marcoN(e,Ee):X=N(e);Z=N(np.cross(X,Ee));return np.stack([X,np.cross(Z,X),Z],1)
 def caso(k,r,pieza,sale):
-    ce=r['ce'];B=marcoN(ce['e'],ce['Ee']);c=ce['c'];o={};inf=[]
+    ce=r['ce'];B=ce['R'] if 'R' in ce else marcoN(ce['e'],ce['Ee']);c=ce['c'];o={};inf=[]                # con R, la mano va en los ejes de la propia pieza
     if 'az' in r:o['az']=round(float(np.radians(r['az'])),4)                # acimut del antebrazo, desde la perpendicular a la línea que va del pulgar a los otros dedos
     dn=lambda X:pieza(X)                      # distancia a la pieza, ya en su sistema (x, su eje)
     P={}
@@ -120,7 +120,10 @@ def cilx(R,a,b):
     return d
 CASOS=dict(maxwell=(cilx(.0096,-.0059,.0059),('fis_mano2_max.js','MANO_MAX','el tope de la rueda de Maxwell')),pendulo=(lambda X:np.linalg.norm(X,axis=1)-.0125,('fis_mano2_pen.js','MANO_PEN','la bola del péndulo')),
  pesas=(cilx(.0120,-.0060,.0600),('fis_mano2_hoo.js','MANO_HOO','las pesas de Hooke')),tubo=(cilx(.0088,-.120,.027),('fis_mano2_pla.js','MANO_PLA','el tubo del dinamómetro de 5 N')))
+def newton():
+    import newton as n;return dict(carro=(n.sd_car,('fis_mano2_car.js','MANO_CAR','el carrito de Newton')),disparo=(n.sd_emb(1),('fis_mano2_dis.js','MANO_DIS','el émbolo del cable de disparo')))
 if __name__=='__main__':
+    if {'carro','disparo'}&set(sys.argv[1:]):CASOS.update(newton())
     O=pickle.load(open('posturas.pkl','rb'));a=sys.argv[1:] or ['base',*CASOS]
     if 'base' in a:base()
     for k in a:

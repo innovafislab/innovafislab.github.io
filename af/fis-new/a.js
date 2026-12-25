@@ -19,10 +19,15 @@ const XF0=70,XC=XF0-NEW.xf,DSP=HP.ds*1000,CAR=new THREE.Group();MO.add(CAR);CAR.
 const PSI=45*DEG,XB=XC+7,YB=mm(NEW.yc+45+22.2+BLN.h/2),cP=Math.cos(PSI),sP=Math.sin(PSI),VF=[mm(XB+BLN.xv*cP),mm(BLN.xv*sP)],VG=[mm(-44.5),mm(-4)],YN=.2720;
 const DIS=bloqueN(MO);DIS.g.position.set(mm(XB),YB,0);DIS.g.rotation.y=-PSI;DIS.g.updateMatrixWorld(true);
 const SOP=new Body(MO);soporteN(SOP,VG[0]*1000,VG[1]*1000,318,-1,4);SOP.add(lathe([[0,YB+mm(BLN.h/2)-.0002],[.0050,YB+mm(BLN.h/2)-.0002],[.0050,.3400],[0,.3400]],.0009,30,{cell:.02}),MP.cro,MX(VF[0],0,VF[1]));nuezN(SOP,VF,VG,YN,.35,1.0);
-// el cable de disparo sube, se dobla y cuelga por la izquierda, con su émbolo al alcance de la mano
-const enB=(x,y,z)=>{const v=V3(mm(x),mm(y),mm(z)).applyMatrix4(DIS.g.matrix);return v},CDI=(()=>{const p=enB(BLN.xc,BLN.h/2+17.5,0),q=[p,p.clone().add(V3(0,.012,.0004))];for(const [x,y,z] of[[1,34,7],[-9,62,17],[-34,84,28],[-66,80,36],[-86,52,40],[-92,22,41]])q.push(p.clone().add(V3(mm(x),mm(y),mm(z))));return new THREE.CatmullRomCurve3(q,false,'centripetal')})();
-SOP.add(conTapas(new THREE.TubeGeometry(CDI,130,.0021,12,false)),MF.esp);
+// el cable de disparo sube, se dobla y cuelga por la izquierda; su émbolo queda bajo, para que la mano que lo aprieta no tape ni el pasador ni el carrito
+const enB=(x,y,z)=>{const v=V3(mm(x),mm(y),mm(z)).applyMatrix4(DIS.g.matrix);return v},CDI=(()=>{const p=enB(BLN.xc,BLN.h/2+17.5,0),q=[p,p.clone().add(V3(0,.012,.0004))];for(const [x,y,z] of[[1,34,6],[-8,62,14],[-32,85,24],[-63,84,34],[-86,59,42],[-95,20,48],[-98,-26,52],[-99,-66,54]])q.push(p.clone().add(V3(mm(x),mm(y),mm(z))));return new THREE.CatmullRomCurve3(q,false,'centripetal')})();
+SOP.add(conTapas(new THREE.TubeGeometry(CDI,170,.0021,12,false)),MF.esp);
 const EMB=(()=>{const p=CDI.getPointAt(1),t=CDI.getTangentAt(1),q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),t);return emboloP(SOP,MO,new THREE.Matrix4().compose(p,q,V3(1,1,1)))})();SOP.done();
+/* ================= las manos ================= */
+// La izquierda aprieta el émbolo del cable de disparo, que sube el pasador: el índice y el corazón, sobre la brida, con el cable entre ellos, y el pulgar, por debajo, en el botón. La derecha coge el carrito por el borde de delante y lo lleva hasta su sitio. EM0 y EMZ: dónde está el émbolo y por dónde llega la mano a él
+const MIZ=mano(MO,MANO_DIS,1),MDE=mano(CAR,MANO_CAR),EM0=EMB.g.position.clone(),EMY=V3(0,1,0).applyQuaternion(EMB.g.quaternion),EMZ=V3(),
+ // el émbolo es redondo: la mano puede venir por donde se quiera. a: por dónde viene el antebrazo, desde quien mira hacia la izquierda
+ vieneIZ=a=>{const b=V3(-Math.sin(a),0,Math.cos(a));b.addScaledVector(EMY,-b.dot(EMY)).normalize();const c=EMY.clone().cross(b),e=MANO_DIS.e,t=Math.atan2(e[0],e[2]);EMZ.copy(b).multiplyScalar(Math.cos(t)).addScaledVector(c,Math.sin(t));MIZ.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(EMY.clone().cross(EMZ),EMY,EMZ))};vieneIZ(1.60);
 /* ================= la puerta fotoeléctrica ================= */
 // PUE se corre a lo largo del carril; su origen, el haz. CLP: sus tres clavijas, giradas por el peso del cable, que sale hacia abajo y hacia la izquierda
 const PUE=new THREE.Group();MO.add(PUE);const PB=new Body(PUE);puertaN(PB);const CLP=[0,1,2].map(i=>mul(encPH(i),MX(0,0,0,0,0,.80)));[M.red,M.blu,M.yel].forEach((c,i)=>clavA(PB,CLP[i],c));PB.done();
@@ -38,10 +43,10 @@ BQT.add(TMG);TMG.position.set(0,mm(CANA.h),0);BQT.updateMatrixWorld(true);const 
 const CLT={Ia:[M.blu,-.95],Ib:[M.red,-.60],'1r':[M.red,-.58],'1b':[M.blu,-.55],'3a':[M.yel,-.40]},CTB=new Body(TMG),clt=k=>mul(enPN(HTN[k][0],HTN[k][1],1.6),MX(0,0,0,0,0,CLT[k][1]));for(const k in CLT)clavA(CTB,clt(k),CLT[k][0]);CTB.done();
 /* ================= los cables ================= */
 const A3=v=>[v.x,v.y,v.z],RCB=.0018,sal=(M_,m,l=0)=>{const q=mul(M_,m),p=V3(...CLE).applyMatrix4(q),d=V3(0,-1,0).transformDirection(q);return {p,d,e:s=>A3(p.clone().addScaledVector(d,s))}};
-// Los del disparador, a «Inicio»: el azul baja por delante del carrito y pasa por debajo del carril; el rojo, por detrás
+// Los del disparador, a «Inicio»: el azul baja por delante, junto al extremo del carril, donde no estorba a la mano que trae el carrito, y pasa por debajo; el rojo, por detrás
 {MO.updateMatrixWorld(true);TMG.updateMatrixWorld(true);const B=new Body(SC),D=DIS.g.matrixWorld,W=(x,y,z)=>[X0M+mm(x),mm(y),mm(z)],a=sal(D,mul(DIS.enc(1),MX(0,0,0,0,0,.12))),b=sal(TMG.matrixWorld,clt('Ia')),c=sal(D,mul(DIS.enc(-1),MX(0,0,0,0,0,.10))),d=sal(TMG.matrixWorld,clt('Ib'));
  const lin_=(z,f)=>Array.from({length:7},(_,i)=>{const x=300+i*82;return W(x,RCB*1000,z+2.2*Math.sin(x*.011+f))});
- cableAt(B,[a.e(-.003),a.e(.006),a.e(.018),W(56,146,57),W(66,104,69),W(82,56,82),W(98,26,95),W(110,14.6,88),W(116,13.7,66),W(118,13.7,16),W(119,13.8,-42),W(121,14.4,-76),W(126,8.5,-97),W(136,RCB*1000,-126),W(160,RCB*1000,-182),W(206,RCB*1000,-219),W(256,RCB*1000,-230),...lin_(-231,0),W(862,RCB*1000,-230),b.e(.092),b.e(.024),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
+ cableAt(B,[a.e(-.003),a.e(.005),W(52.6,165,42.5),W(45,159,50),W(33,151.5,59),W(20.5,134,70),W(10,107,81.5),W(4.5,76,91),W(2,50,95.5),W(0,30.5,92),W(-3,18.6,81),W(-7.5,13.9,63),W(-12,13.7,36),W(-14,13.7,4),W(-13,13.7,-34),W(-8,14.2,-70),W(2,9.6,-97),W(20,3.2,-120),W(50,RCB*1000,-146),W(88,RCB*1000,-174),W(132,RCB*1000,-198),W(196,RCB*1000,-221),W(256,RCB*1000,-230),...lin_(-231,0),W(862,RCB*1000,-230),b.e(.092),b.e(.024),b.e(.004),b.e(-.003)],M.blu,RCB,{paso:.005});
  cableAt(B,[c.e(-.003),c.e(.006),c.e(.016),W(-33,118,-57),W(-37,62,-88),W(-24,18,-130),W(14,RCB*1000,-174),W(86,RCB*1000,-210),W(170,RCB*1000,-230),...lin_(-238,.5),W(884,RCB*1000,-239),d.e(.088),d.e(.022),d.e(.004),d.e(-.003)],M.red,RCB,{paso:.005});
  // el de la red pasa por encima de la canaleta y baja al enchufe
  const m=mul(TMG.matrixWorld,CRN.red),q=(a,b)=>A3(V3(0,b,a).applyMatrix4(m)),h=mm(CANA.h)+.0034,E=MX(XEN+ENX,.0425,ZCN+mm(CANA.z)+ENZ),x=q(.046,0)[0],e=XEN+ENX,ze=ZCN+mm(CANA.z)+ENZ+CLR_[2];cableRed(B,m);clavRedN(B,E);
@@ -67,4 +72,4 @@ const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD
 /* ================= el calibre, en la mesa ================= */
 CAL_T.position.set(X0M+.560,.0004,.205);CAL_T.rotation.set(-Math.PI/2,0,.10);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,...LPU.map(o=>o.c.B.g));
+movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,...LPU.map(o=>o.c.B.g));
