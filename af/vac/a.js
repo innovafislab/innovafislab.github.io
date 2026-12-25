@@ -34,4 +34,4 @@ const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.004
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,TAP,CAL);
 // la mesa, sin manchas de sombra
-mesaLisa();limpio();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();

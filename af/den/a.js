@@ -126,4 +126,4 @@ JI.forEach((o,i)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h+.006,.01
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(TKN,BRA,FLO,...JI.map(j=>j.g));
 // la mesa, sin manchas de sombra
-mesaLisa();limpio();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();

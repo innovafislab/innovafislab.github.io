@@ -43,4 +43,4 @@ const ZRG=-.2005,XT0=.070,RGG=new THREE.Group(),RGL=regla(RGG,500,26,{H:5.2,big:
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,PAL,PRG,RGG,TUB);
 // la mesa, sin manchas de sombra
-mesaLisa();limpio();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();

@@ -44,7 +44,7 @@ function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.ev
 const XME=.012,ZME=.165,YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>mul(MX(XME,rad(i),ZME,-TCA),MX(-rad(i),rad(i),-.0015)),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+.006,.026,ZME-.004),Math.max(.205,.170/K),-.08,.62]:[V3(XME+.018,.024,ZME-.004),.124/K,-.08,.62]}}))});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.16,.24],T:[-.22,.26],P:[-.14,.20]};
+const VW={S:[-.18,.36],T:[-.24,.42],P:[-.16,.32]};
 function layout(){}
 // lo que cuelga se sube y se baja arrastrándolo
 const subir=h=>{if(D.tr||D.e!==S.e||D.d!==S.d)return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.h-p.y;return {move(){const q=planePt(n,h.point);if(q)setH(q.y+o)},end(){}}};

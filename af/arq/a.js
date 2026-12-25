@@ -1,4 +1,5 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:3,k:.90});
 /* ================= las cinco esferas ================= */
 // Las del laboratorio (foto del 27 de febrero de 2024): macizas, de metal, con un taladro de lado a lado. R0, radio nominal (m); RAG, el del taladro, que va a lo largo de x. ESF[i]: {g: grupo con el origen en el centro, B}
 const R0=.0175,RAG=.0014,NE=5,ESN=['Aluminio','Hierro','Latón','Cobre','Plomo'],PW=.292,PD=.104,ESF=[],ESM=(()=>{
@@ -8,8 +9,8 @@ const R0=.0175,RAG=.0014,NE=5,ESN=['Aluminio','Hierro','Latón','Cobre','Plomo']
 
  return [mat('#cfd1d2',.4,.96,p({id:'e1',frag:F('16.','.24','.34',{su:'.0000060',on:'.00003',x:'diffuseColor.rgb*=.86+.16*a.g-.10*hu;'})})),
   mat('#a3a5a7',.3,.98,p({id:'e2',frag:F('7.','.15','.36',{on:'.00004',x:'float ox=smoothstep(.62,.92,a.g*.7+b.g*.35);diffuseColor.rgb*=(.86+.16*b.g-.12*hu)*mix(vec3(1.),vec3(.74,.62,.52),ox*.6);roughnessFactor=min(1.,roughnessFactor+.12*ox);'})})),
-  mat('#c79f4e',.3,.97,p({id:'e3',frag:F('13.','.20','.36',{su:'.0000050',on:'.00004',x:'float ox=smoothstep(.42,.80,a.g*.7+b.g*.35);diffuseColor.rgb*=mix(vec3(1.02,1.,.96),vec3(.66,.56,.44),ox*.75);roughnessFactor=min(1.,roughnessFactor+.16*ox);'})})),
-  mat('#c98560',.3,.97,p({id:'e5',frag:F('11.','.19','.36',{su:'.0000045',on:'.00004',x:'float ox=smoothstep(.40,.80,a.g*.65+b.g*.42);diffuseColor.rgb*=mix(vec3(1.02,.99,.97),vec3(.62,.46,.40),ox*.85);roughnessFactor=min(1.,roughnessFactor+.18*ox);'})})),
+  mat('#c2a263',.3,.97,p({id:'e3',frag:F('13.','.20','.36',{su:'.0000050',on:'.00004',x:'float ox=smoothstep(.42,.80,a.g*.7+b.g*.35);diffuseColor.rgb*=mix(vec3(1.02,1.,.96),vec3(.66,.56,.44),ox*.75);roughnessFactor=min(1.,roughnessFactor+.16*ox);'})})),
+  mat('#c48a69',.3,.97,p({id:'e5',frag:F('11.','.19','.36',{su:'.0000045',on:'.00004',x:'float ox=smoothstep(.40,.80,a.g*.65+b.g*.42);diffuseColor.rgb*=mix(vec3(1.02,.99,.97),vec3(.62,.46,.40),ox*.85);roughnessFactor=min(1.,roughnessFactor+.18*ox);'})})),
   mat('#777b80',.6,.75,p({id:'e4',frag:F('5.','.44','.34',{su:'.0000020',on:'.00024',x:'float ox=smoothstep(.35,.75,a.g*.6+b.g*.5);diffuseColor.rgb*=mix(vec3(1.),vec3(.58,.60,.64),ox);metalnessFactor*=1.-.55*ox;roughnessFactor=min(1.,roughnessFactor+.22*ox);'})}))]})();
 for(let i=0;i<NE;i++){const g=new THREE.Group();SC.add(g);const B=new Body(g),y=Math.sqrt(R0*R0-RAG*RAG);B.add(new THREE.SphereGeometry(R0,64,36),ESM[i]);for(const s of[-1,1])B.push(MX(0,0,0,0,0,s*Math.PI/2)).add(cyl(RAG,y-.0012,y+.00008,.00005,22),M.blk2).add(ring(RAG,RAG+.00034,y-.0002,y+.00014,.00012,28),ESM[i]).pop();B.done();ESF.push({g,B})}
 /* ================= el cordón de cada esfera ================= */
@@ -43,7 +44,7 @@ const BX=.256,BZ=-.062,DXE=.0545,WH=[0,1,2,3,4].map(i=>V3(BX+(i-2)*DXE+[.001,-.0
 
 /* ================= los tres dinamómetros ================= */
 // Los del laboratorio: cada alcance, con su color. LT0: del punto del que cuelga al cero de la escala; LGA: del cero a la punta del gancho, sin carga
-const DIN=[{n:1,k:1,c:'#e2ac12'},{n:2,k:2,c:'#d42a26'},{n:5,k:5,c:'#2a5cb8'}],LT0=DR.z,LGA=DR.g-DR.z,GAN=.2530,GYA=.60; // GAN: de donde cuelga el dinamómetro al centro del alambre de su gancho, en lo más bajo; GYA: hacia dónde mira ese gancho
+const DIN=[{n:1,k:1,c:'#d9ab26'},{n:2,k:2,c:'#bb342c'},{n:5,k:5,c:'#2d5599'}],LT0=DR.z,LGA=DR.g-DR.z,GAN=.2530,GYA=.60; // GAN: de donde cuelga el dinamómetro al centro del alambre de su gancho, en lo más bajo; GYA: hacia dónde mira ese gancho
 for(const d of DIN)Object.assign(d,dinamo(SC,{n:d.n,c:d.c,m:10,gt:-Math.PI/2,ga:Math.atan2(-.0620,.1150)+Math.PI/2,gb:GYA,e:{p:[.1,.5,1],n:1,n0:-.5,k:d.k,dec:true}}));
 /* ================= el soporte ================= */
 // Trípode azul de fundición, varilla cromada y nuez con gancho: de su V cuelga el dinamómetro
@@ -66,5 +67,5 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(-.150
 const QT=new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),-.0087).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0)))).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),.62)),Q1=new THREE.Quaternion(),DT=[0,1,2].map(i=>V3(.410,.0080,.030+i*.0300));
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ARM,CAL,...ESF.map(e=>e.g),...DIN.map(d=>d.g));
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpiaF();reflejoLigero();alcance();

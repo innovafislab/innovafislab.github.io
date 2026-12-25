@@ -147,4 +147,4 @@ for(const s of[-1,1]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.0003,2*(HD
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPR,FU.V.g,FU.A.g,FU.SW.g,FU.bot[0].g,BRB,BRS,RGL.g);
 // la mesa, sin manchas de sombra
-mesaLisa();limpio();MP.cro.color.copy(lin('#bcc0c3'));reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();

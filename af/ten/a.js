@@ -89,4 +89,4 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.06;CAL_T.position.set(.030,
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(RUE,BRZ,ANL,EMB,PKN,MGN,TEC[0].G,TEC[1].G,CAL);
 // la mesa, sin manchas de sombra
-mesaLisa();limpio();reflejoLigero();alcance();
+mesaLisa();limpiaF();reflejoLigero();alcance();
