@@ -5,12 +5,12 @@
   "name": "amp-resistencia-interna",
   "lab": "ampliacion",
   "view": [
-   -0.1,
-   0.46,
-   0.93,
-   -0.005,
-   0.045,
-   0.01
+   0,
+   0.5,
+   1.158,
+   -0.028,
+   0.05,
+   -0.018
   ],
   "js": "window.__frz=true;",
   "wait": 500,
@@ -18,7 +18,8 @@
    40,
    170,
    2780
-  ]
+  ],
+  "corner": "TC"
  },
  "amp-con": {
   "file": "app-amp-condensador.html",
@@ -26,12 +27,12 @@
   "name": "amp-condensador",
   "lab": "ampliacion",
   "view": [
-   0.2,
-   0.36,
-   1.24,
-   0.035,
-   0.19,
-   -0.01
+   0.12,
+   0.4,
+   1.719,
+   -0.075,
+   0.05,
+   -0.215
   ],
   "js": "window.__frz=true;__app.S().n=3;__app.enSitio();__app.cable('V');__app.mide();",
   "wait": 700,
@@ -39,7 +40,8 @@
    60,
    250,
    2720
-  ]
+  ],
+  "corner": "TL"
  },
  "amp-cel": {
   "file": "app-amp-campo-electrico.html",
@@ -48,11 +50,11 @@
   "lab": "ampliacion",
   "view": [
    0.02,
-   0.4,
-   1.29,
-   -0.055,
-   0.18,
-   -0.05
+   0.42,
+   1.768,
+   -0.079,
+   0.05,
+   -0.385
   ],
   "js": "window.__frz=true;",
   "wait": 700,
@@ -60,7 +62,8 @@
    60,
    250,
    2720
-  ]
+  ],
+  "corner": "TL"
  },
  "amp-cmg": {
   "file": "app-amp-campo-magnetico.html",
@@ -69,11 +72,11 @@
   "lab": "ampliacion",
   "view": [
    -0.3,
-   0.43,
-   1.37,
-   -0.005,
-   0.15,
-   0.03
+   0.46,
+   1.731,
+   0.073,
+   0.05,
+   -0.151
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1];__app.setCe(-(.018+__app.LAB().off));__app.AMM.ms=-1;__app.TES.ya();__app.mide();",
   "wait": 800,
@@ -81,7 +84,8 @@
    60,
    250,
    2720
-  ]
+  ],
+  "corner": "TL"
  },
  "amp-esp": {
   "file": "app-amp-carga-especifica.html",
@@ -91,10 +95,10 @@
   "view": [
    0,
    0.38,
-   1.52,
-   0.015,
-   0.155,
-   -0.06
+   1.745,
+   0.028,
+   0.05,
+   -0.235
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1,1];__app.setL(1,1.1);__app.DA.ms=-1;__app.mide();",
   "wait": 700,
@@ -102,7 +106,8 @@
    60,
    250,
    2720
-  ]
+  ],
+  "corner": "TL"
  },
  "amp-ind": {
   "file": "app-amp-induccion.html",
@@ -110,12 +115,12 @@
   "name": "amp-induccion",
   "lab": "ampliacion",
   "view": [
-   -0.06,
-   0.42,
-   1.42,
-   -0.01,
+   0,
+   0.46,
+   1.639,
+   0.046,
    0.05,
-   -0.04
+   0.015
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
   "wait": 800,
@@ -123,7 +128,8 @@
    100,
    165,
    2600
-  ]
+  ],
+  "corner": "TR"
  },
  "amp-ohm": {
   "file": "app-amp-ley-ohm-3d.html",
@@ -133,10 +139,10 @@
   "view": [
    0,
    0.8,
-   0.98,
-   -0.055,
-   0.03,
-   -0.075
+   1.346,
+   -0.003,
+   0.05,
+   0.029
   ],
   "js": "window.__frz=true;__app.irA(1);__app.LAB().g=[1,1];__app.M1.ms=__app.M2.ms=-1;__app.mide();",
   "wait": 900,
@@ -144,7 +150,8 @@
    250,
    140,
    2350
-  ]
+  ],
+  "corner": "TR"
  },
  "rot": {
   "file": "app-flu-liquido-rotacion.html",
@@ -153,7 +160,7 @@
   "view": [
    -0.34,
    0.27,
-   1.0,
+   1,
    0.055,
    0.196,
    -0.05
@@ -198,7 +205,7 @@
    -0.28,
    0.3,
    1.27,
-   0.0,
+   0,
    0.262,
    -0.03
   ],
@@ -307,8 +314,8 @@
   "view": [
    0.28,
    0.32,
-   1.0,
-   0.0,
+   1,
+   0,
    0.035,
    0.03
   ],
@@ -1220,7 +1227,7 @@
   "view": [
    -0.3,
    0.2,
-   2.0,
+   2,
    -0.06,
    0.502,
    0
