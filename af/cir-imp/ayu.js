@@ -25,10 +25,10 @@ ayGen(GE,()=>S.g,'Da la corriente alterna del circuito, con una tensión senoida
  'ch1 c0':'De aquí sale la señal. Dentro hay una resistencia de 50 Ω que no forma parte de '+Z+': la tensión que se pierde en ella ya no cuenta en la que mide el canal 1.'});
 /* ----- el polímetro ----- */
 ayPol('pol',PM_,{n:'Polímetro',i:pp,t:['Medida de '+R+' y '+L,'Óhmetro','Medidor de bobinas'],d:['Mide cada componente solo, fuera del circuito: '+R+' y '+L+'. Con esos dos valores y la frecuencia se calcula '+Z+', para compararla con la que sale del osciloscopio. Ahora no hay nada entre sus pinzas.','Mide el valor real de '+R+'. Hace falta dos veces: para pasar de la tensión '+VR+' a la corriente y para calcular '+Z+'. El marcado puede fallar un 5 %.','Mide el valor real de '+L+', con el que se calcula '+Z+'. El marcado puede fallar un 10 %. Con el selector en Ω mide la resistencia de su hilo.']},{
- lcd:'Aquí se leen '+R+' y '+L+'. El error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',
- sel:'Elige lo que se mide: Ω para la resistencia y mH para la bobina. En cada una, el alcance más pequeño en el que quepa la medida es el que da más cifras.',
+ lcd:(q=>({i:()=>S.p?q.i():2,d:[...q.d,'Aquí se leen '+R+' y '+L+'. Ahora solo tiene un 1 a la izquierda, porque no hay nada entre las dos pinzas.']}))(ayLcd(PM_,'Aquí se leen '+R+' y '+L+'.',AYNO)),
+ sel:'Elige lo que se mide: Ω para la resistencia y L para la bobina. En cada una, el alcance más pequeño en el que quepa la medida es el que da más cifras.',
  sOHM:['Ω, resistencias','Para '+R+'. También mide la resistencia del hilo de la bobina, unos 30 Ω, que la fórmula de '+Z+' no cuenta porque casi no la cambia.'],
- sIND:['mH, bobinas','Para '+L+', la autoinducción de la bobina. Es el dato que, multiplicado por ω, da la parte imaginaria de '+Z+'.'],
+ sIND:['L, autoinducción','Para '+L+' de la bobina. Es el dato que, multiplicado por ω, da la parte imaginaria de '+Z+'.'],
  'bV bC':['Bornes de las dos pinzas','El componente que se mide queda entre los dos. El polímetro lo mide con su propia corriente: por eso hay que sacarlo antes del circuito.']});
 /* ----- la placa ----- */
 ayPla(PLA,{t:'Placa con el circuito',i:pp,d:['Aquí están en serie la bobina y la resistencia. El generador ve las dos juntas como una sola impedancia, '+Z+', que es lo que se quiere medir.','El circuito está abierto: la resistencia se está midiendo sola, entre las dos pinzas verdes del polímetro.','El circuito está abierto: la bobina se está midiendo sola, entre las dos pinzas verdes del polímetro.']},{e:{c:[NUD[0]],h:'f'},u:{c:[NUD[1]],h:'f'},m:{c:[NUD[2]],h:'f'}},{

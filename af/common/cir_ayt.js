@@ -19,6 +19,8 @@ function ayFue(O,A,T){AYP.src=Object.assign({gr:1,n:'Fuente de alimentación',t:
   p:{b:ayC(m(FF.p[0]),m(FF.p[1])+4,17,20,30),t:'Salida de tensión continua'},n:{b:ayC(m(FF.n[0]),m(FF.n[1])-4,17,18,30)},ac:{b:[ayC(cx,cy,48,44,16),ayC(m(FF.a[0]),(m(FF.a[1])+m(FF.b[1]))/2,14,34,4)],t:'Salida de tensión alterna'}},T)}
 /* ----- un polímetro. a: su clave ----- */
 const ayEr=O=>{const s=O.L.s;if(!s||s==='off')return '';const [,c,dp,,un]=s.split('|'),n=+dp<0?0:3-dp;return c.trim()==='1'&&+dp<0&&c[0]==='1'?'':'± '+Math.pow(10,-n).toFixed(n).replace('.',',')+' '+un}; // el error de la lectura: una unidad de su última cifra
+// lo que se dice de su pantalla: con una lectura, d y el error; si solo queda el 1 de la izquierda, f
+const ayLcd=(O,d,f)=>({i:()=>ayEr(O)||!O.L.s||O.L.s==='off'?0:1,d:[d+' Su error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',f]}),AYNO='En la pantalla solo queda un 1 a la izquierda: la medida no cabe en este alcance, y hay que girar el selector a uno mayor.';
 function ayPol(a,O,A,T){AYP[a]=Object.assign({gr:1,m:()=>O.M,B:()=>[O.g]},ayTx(A));const J=PO.J,ys=PO.ys*1000,bo=(j,t)=>({b:ayC(J[j]*1000,ys,17,17,O.cl[j]?30:3),t}),L={
   lcd:{b:ayC(0,152.6,74,39.2,1),v:()=>ayEr(O),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
   b10:bo('10A','Borne de 10 A'),bmA:bo('mA','Borne mA'),bC:bo('COM','Borne COM'),bV:bo('V','Borne de tensiones y resistencias')};

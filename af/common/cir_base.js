@@ -77,3 +77,5 @@ const redS=(A,x,v)=>{const r=redA(A,x,v),z=r[1].p.z;r[2].push([x+.0012,-.2200,z-
 // T: móvil en vertical. W, en las prácticas que la tengan: ventana ancha y baja, la que deja el navegador en un portátil; más ancha y menos honda que S, para que el montaje salga más grande. Va por la forma de la ventana, no del hueco de la escena: al ocultar la guía nada cambia de sitio
 let CDS='';const ciAncha=()=>innerWidth>1.9*innerHeight,ciDis=()=>CDS=TALL?'T':LAY.W&&ciAncha()?'W':'S';
 addEventListener('resize',()=>{if(CDS&&!TALL&&CDS!=='T'&&LAY.W&&(CDS==='W')!==ciAncha()){touched=false;fly=null;zb=null;relayout()}});
+// En este bloque, el recuadro con la pantalla ampliada se quita solo al acercarse a lo que taparía (cir_ban.js): las vistas de cerca (emo_ven.js, despeja) no tienen que apartarse de él
+soloLejos.on=true;

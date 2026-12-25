@@ -62,7 +62,7 @@ const EX={R:()=>[SRC.sal(SRC.cl.p),PZ.r],B:()=>[SRC.sal(SRC.cl.n),PZ.b],Y:()=>[C
 const CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
 function cable(k){if(!LK)return;const [a,z]=EX[k](),w=k==='Y'&&CLA.s&&VIA[LK].Yi;let v=z.cur.v;if(w&&v)v=v.map((p,i)=>p.map((x,j)=>x+(w[i][j]-x)*CLA.s));(k==='R'||k==='B'?HF:HM).set(k,a,z.sal(),v,CO)}
 // rótulos en la mesa, delante del polímetro: lo que mide en cada caso
-const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(mesaT(0,0,0,['RESISTENCIA','TENSIÓN','CORRIENTE'][i],'',[.095,.105,.100][i]),{f})),RTP={S:[.012,.016],W:[.012,.016],T:[0,.050]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
+const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(mesaT(0,0,0,['RESISTENCIA','TENSIÓN','CORRIENTE'][i],'',[.095,.105,.100][i]),{f})),RTP={S:[-.014,.004],W:[-.014,.004],T:[0,.050]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
 // el camino de la corriente por las patillas de cada resistencia
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
 function layout(){LK=ciDis();const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}

@@ -9,14 +9,14 @@ ayFue(SRC,'Alimenta el circuito que va a entregar la potencia. Se pone una vez, 
  ac:'No se usa en esta práctica: el circuito necesita una tensión que no cambie con el tiempo, y la de aquí es alterna.'});
 /* ----- los dos polímetros ----- */
 ayPol('am',AM,{n:'Polímetro naranja',t:'Amperímetro',i:est,d:['Ahora marca cero: con «Abierto» la caja está desconectada y no pasa corriente. Se usa en los otros dos pasos, para medir '+IC+' y la corriente de cada '+RE+'.','Mide '+IC+', la corriente de cortocircuito: con la caja a 0 Ω, A y B quedan unidos. Con ella y con '+VT+' se obtiene la resistencia de Thévenin, '+RT+'.','Mide '+I+', la corriente que recibe la caja. Multiplicada por la tensión '+VAB+' da la potencia, '+PS+'. Va en serie: toda la corriente de la caja pasa antes por él.']},{
- lcd:'Aquí se lee la corriente de cada fila de la tabla. Su error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',
+ lcd:ayLcd(AM,'Aquí se lee '+I+' en cada fila de la tabla y, en «Corto», '+IC+'.',AYNO),
  sel:'Para '+I+' tiene que estar en A⎓. Al dar a '+RE+' valores de 0,1 a 10 veces '+RT+', la corriente cambia mucho: hay que ir eligiendo el alcance más pequeño en el que quepa, que da más cifras.',
  bmA:'Por aquí entra la corriente que viene del punto A. El amperímetro añade al circuito solo 1 Ω, así que la corriente casi no cambia por medirla.',
  bC:'Por aquí sale hacia la caja la misma corriente que ha entrado por mA.',
  bV:'No se usa en este polímetro. Con el cable aquí sería un voltímetro, de 10 MΩ, en serie con la caja, y casi no pasaría corriente.',
  b10:'No se usa en esta práctica: es para corrientes de amperios, y las de este circuito son de miliamperios.'});
 ayPol('vm',VM,{n:'Polímetro azul',t:'Voltímetro',i:est,d:['Mide '+VT+': sin nada conectado entre A y B no pasa corriente, y la tensión que hay entre los dos puntos es la de Thévenin.','Marca casi cero: con la caja a 0 Ω no queda tensión entre A y B. Por eso en «Corto» la caja no recibe potencia, aunque la corriente sea la mayor posible.','Mide '+VAB+', la tensión en la caja. Multiplicada por la corriente '+I+' da la potencia que recibe, '+PS+'. Va en paralelo, de un borne de la caja al otro.']},{
- lcd:'Aquí se leen '+VT+', con «Abierto», y '+VAB+' en cada fila de la tabla. Su error es una unidad de la última cifra: arriba, a la derecha, el del alcance de ahora.',
+ lcd:ayLcd(VM,'Aquí se lee '+VAB+' en cada fila de la tabla y, en «Abierto», '+VT+'.',AYNO),
  sel:'Para '+VAB+' tiene que estar en V⎓. La tensión sube con '+RE+', así que hay que ir pasando a un alcance mayor: si no cabe, en la pantalla queda solo un 1.',
  'bV bC':['Bornes de la tensión','Van a los dos bornes de la caja. Por dentro, entre los dos, hay 10 MΩ: por el polímetro se desvía tan poca corriente que la de la caja no cambia.'],
  bmA:'No se usa en este polímetro. Con el cable aquí sería un amperímetro, de 1 Ω, entre los dos bornes de la caja, y la dejaría en cortocircuito.'});
@@ -36,7 +36,7 @@ ayPla(PLA,['Placa con el circuito','Aquí está el circuito que entrega la poten
  pue:'Une dos columnas para que las dos sean el punto A, porque a él llegan cuatro resistencias y la pinza amarilla.',
  col:'Sus cinco agujeros están unidos por dentro. Así se hacen los puntos del circuito: lo que va a un mismo punto se enchufa en la misma columna.',
  ran:'A un lado y a otro, los agujeros no están unidos. '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+' la cruzan para llegar a la fila del punto B.'});
-['Lleva la corriente de la entrada al punto central.','Va del punto central a B: por ella vuelve a la fuente parte de la corriente sin pasar por la caja.','Une el punto central con A.','Une directamente la entrada con A.','Va de A a B, como la caja: entre las dos se reparten la corriente.','Va de A a B, como la caja: entre las dos se reparten la corriente.'].forEach((d,i)=>aySue('r'+(i+1),()=>[RR[i].B],{t:'Resistencia '+Rn(i+1),v:()=>ayOh(RNO[i])+' ± 5 %',d:d+' Entre las seis y la fuente deciden '+VT+' y '+RT+', que es lo único que nota la caja. '+ayTa(RNO[i])}));
+['Lleva la corriente de la entrada al punto central.','Va del punto central a B: por ella vuelve a la fuente parte de la corriente sin pasar por la caja.','Une el punto central con A.','Une directamente la entrada con A.','Va de A a B, como la caja: entre las dos se reparten la corriente.','Va de A a B, como la caja: entre las dos se reparten la corriente.'].forEach((d,i)=>aySue('r'+(i+1),()=>[RR[i].B],{t:'Resistencia '+Rn(i+1),v:()=>ayOh(RNO[i])+' ± 5 %',d:d+' Las seis, junto con la fuente, deciden '+VT+' y '+RT+', que es lo único que nota la caja. '+ayTa(RNO[i])}));
 /* ----- los cables, cada uno con su pinza ----- */
 const cab=(id,H,k,p,T,o=1)=>{const q=o?ayAu(T,AYCOR):T;ayCab(id,H,k,q);if(p)aySue('p'+p,()=>[PZ[p].B],q)};
 cab('wr',HF,'R','r',['De la fuente al circuito','Lleva a la entrada toda la corriente que da la fuente. A la caja solo llega una parte, la que mide el amperímetro; el resto vuelve por '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+'.']);
