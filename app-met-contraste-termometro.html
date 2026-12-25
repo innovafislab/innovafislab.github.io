@@ -1233,6 +1233,25 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -1892,6 +1911,7 @@ const DTL=dispMesh(GDI,.0520,.0232,dispMat(TMD.t),mul(MX(0,.0107,0,TMI-Math.PI/2
 const LVS=.1600,SON_=new THREE.Group();SC.add(SON_);SON_.position.set(XT+DT,YT,ZT);const SOB=new Body(SON_);function sondaT(){SOB.add(lathe([[0,0],[.0012,0],[.0020,.0012],[.0020,LVS+.004],[0,LVS+.004]],.0004,24,{cell:.02}),ACS).add(lathe([[0,LVS],[.0034,LVS],[.0052,LVS+.0060],[.0056,LVS+.0200],[.0050,LVS+.0560],[.0056,LVS+.0720],[.0046,LVS+.0780],[.0030,LVS+.0790],[.0026,LVS+.0920],[0,LVS+.0920]],.0010,34),M.pla);for(let i=0;i<5;i++)SOB.add(ring(.0040,.0058,LVS+.0260+i*.0055,LVS+.0284+i*.0055,.0005,30),M.pla);SOB.done()}sondaT();
 const SOC=V3(XT+DT,YT+LVS+.0905,ZT); // por dónde sale su cable, hacia arriba
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
+// Un aparato de medida, una sola explicación o casi: sus teclas y sus bornes van juntos, y no hay textos de soportes ni de cables (el profesor, 25 dic 2026)
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro. Lo que se ve a simple vista (un interruptor, un piloto, el cable de la red) no lleva texto: sale el de su aparato
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya
@@ -1908,6 +1928,8 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
  for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
 /* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
+// Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
+{const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 /* ================= disposición ================= */
@@ -2399,13 +2421,8 @@ ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos term
 /* ----- el termómetro digital ----- */
 {const T=MX(0,.0107,0,TMI-Math.PI/2),z=(...b)=>ayZ(...b,DTE,T);
  ayApa('dig','Termómetro digital',[DTE,DTL,...Object.values(DTK).map(q=>q.B)],'Da <i>T</i>, la referencia: aprecia mucho más que el de vidrio y está recién calibrado. Si el de vidrio se aparta de él siempre hacia el mismo lado, ese es su error sistemático.');
- ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. Las últimas cifras bailan porque el agua no está siempre igual de caliente: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
- const t=(q,n,d,v)=>ayPar('d'+q,'dig',n,d,{p:'d'+q,v});
- t('enc','Encendido','En la práctica se deja encendido. Al apagarlo se borran la máxima y la mínima.',aySN(()=>S.dg));
- t('mm','Máxima y mínima','Enseña la temperatura más alta y la más baja desde que se encendió. En la parte 1 dice entre qué valores ha variado el agua mientras tomabas las cinco lecturas.',()=>['','máxima','mínima'][S.dm]);
- t('ret','Retener','Deja fijo el número para anotarlo. Lee a la vez el termómetro de vidrio: las dos lecturas tienen que ser del mismo instante. Con otra pulsación vuelve a medir.',aySN(()=>S.dr!==''));
- t('cer','Cero','En la práctica no se usa. Toma como cero la temperatura de ese momento y enseña solo lo que cambia desde entonces: el número que se ve ya no es <i>T</i>.',aySN(()=>S.dz!==''));
- t('cal','Calibrar','En la práctica no se usa. El aparato ya se ha calibrado con una temperatura conocida, y por eso sirve de referencia.')}
+ ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. Las últimas cifras fluctúan porque el agua no está siempre igual de caliente: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
+ ayPar('dte','dig','Teclas','«Retener» deja fijo el número, para leer los dos termómetros en el mismo instante. «Mín/Máx» da los valores extremos desde que se encendió. «Cero» y «Calib.» cambian lo que se lee: en la práctica no se usan.',{p:Object.keys(DTK).map(k=>'d'+k),v:()=>!S.dg?'apagado':S.dr!==''?'retenido':S.dm?['','máxima','mínima'][S.dm]:S.dz!==''?'cero':''})}
 /* ----- la cuba ----- */
 {const x=BCX*1000,z=BCZ*1000,a=BHX*1000,b=BHZ*1000,t=BT*1000;
  ayPar('cub','','Cuba con agua','Los dos termómetros tienen que medir la misma temperatura: por eso están en la misma agua. Son unos cinco litros, que cambian de temperatura despacio y dan tiempo a leer los dos.',{sol:true,n:-3,z:ayZ(x-a-t,x+a+t,0,150,z-b-t,z+b+t)});
@@ -2420,10 +2437,9 @@ ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos term
  ayPar('int','tmo','Interruptor','En la práctica se deja encendido. Apagado, el agua ni se calienta ni se remueve: deja de estar igual de caliente en todas partes, y la comparación ya no vale.',{p:'tki',v:aySN(()=>S.on)});
  const c=(x,z,r)=>zCil('y',.040,.1805,r,x/1000,z/1000);
  ayPar('cal','tmo','Calentadores','Dan el calor para pasar de un punto del contraste al siguiente. Con sus 1000 W, estos cinco litros tardan unos dos minutos en subir 5 °C.',{p:[TMO],z:[c(-59,-188,.0037),c(-57,-203,.0037),c(-30,-186,.0037)]});
- ayPar('sen','tmo','Sensores del termostato','Con ellos sabe el aparato si el agua ha llegado a la temperatura del mando, y enciende o apaga los calentadores. Son menos exactos que el termómetro digital: por eso el mando solo orienta.',{p:[TMO],z:[c(-27,-200,.0027),c(-39,-178,.0027)]});
  ayPar('bom','tmo','Bomba','Remueve el agua para que esté igual de caliente en todas partes. Si no lo estuviera, esa diferencia parecería un error del termómetro de vidrio.',{p:[TMO],z:[c(-44,-194,.0088),zCil('y',.023,.0438,.0268,-.044,-.194),ayZ(-22,20.2,29.4,62.8,-194,-176.8)]});
  ayPar('ser','tmo','Serpentín','En esta práctica no se usa. Por él se hace pasar agua fría cuando la cuba tiene que estar por debajo de la temperatura de la sala.',{p:[TMO],z:[zCil('y',.0505,.0912,.0436,-.044,-.194),ayZ(-106,-80,49.5,166,-210,-178),ayZ(-133,-97.4,165.2,185,-211,-177)]})}
-ayuda({AP:AYA,L:AYL});
+ayuda({R:{'Termómetro de vidrio':'ter_esc'},AP:AYA,L:AYL});
 // al encenderla, el recuadro busca sitio sin contar la cuba, que es transparente, y se pondría encima: se señala un instante, para que la deje libre desde el principio
 {const f=AYU.bt.onclick;AYU.bt.onclick=()=>{f();if(AYU.on&&!PM()){AYU.va('cub');AYU.va('ini')}}}
 const API={AYU,encT,setLim,teclaD,dig,DTK,MANDOS:{TKN,TKL,TKI},LABF:()=>LAB,nuevoLab(){LAB=newLab();S=initState();applyState()},TKN,D,fisica,marca,setP,setVel,cambia,TVI,TMD,AGU,LAY,CAB,GDI,CIR,wSync,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);dig();D.tv=S.Tv;TVI.set(marca(S.Tv));wSync();invalidate()}};
