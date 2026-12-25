@@ -52,10 +52,10 @@
   "view": [
    -0.05,
    0.47,
-   1.15,
-   0.034,
-   0.055,
-   -0.052
+   1.03,
+   0.016,
+   0.05,
+   0.008
   ],
   "js": "",
   "wait": 600,
@@ -74,10 +74,10 @@
   "view": [
    -0.16,
    0.38,
-   1.131,
-   0.013,
+   1.076,
+   -0.023,
    0.05,
-   -0.105
+   -0.138
   ],
   "js": "window.__frz=true;__app.setC(1);__app.salta();(s=>{s.sw=0;s.run=1;s.t=42.58;s.vel=1;__app.salta();s.u=[0,2.83,0];__app.fisica(0);__app.paso(.02);__app.paso(.2)})(__app.S());0",
   "wait": 500,
@@ -211,10 +211,10 @@
   "view": [
    -0.26,
    0.34,
-   0.8,
-   0.012,
-   0.098,
-   -0.02
+   0.865,
+   0.064,
+   0.05,
+   -0.149
   ],
   "js": "",
   "wait": 600,
@@ -294,5 +294,25 @@
   ],
   "corner": "BL",
   "eq": "τ <tspan class=\"eqs\">=</tspan> RC"
+ },
+ "intro": {
+  "file": "_emo-cuaderno.html",
+  "h4": "Introducción a la experimentación",
+  "name": "emo-introduccion",
+  "lab": "electromagnetismo",
+  "view": [
+   -0.13,
+   1.06,
+   0.592,
+   -0.006,
+   0,
+   0.031
+  ],
+  "js": "",
+  "crop": [
+   32,
+   160,
+   2780
+  ]
  }
 }

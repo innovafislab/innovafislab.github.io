@@ -16,10 +16,7 @@ function solve(){const N1=TAPV[S.n[0]],N2=TAPV[S.n[1]],E=S.trip||SRC.sinRed?0:FT
  let B=.3,F=[0,0],T=[1,0];for(let i=0;i<60;i++){const Rc=LCORE/(MU0*mur(B)*ACORE)+LAB.j;T=[Rc*Math.cos(DEL),Rc*Math.sin(DEL)];if(Z2)T=cad(T,cdi([0,OM*N2*N2],Z2));F=cdi([E,0],cad(cmu(T,[Zs[0]/N1,Zs[1]/N1]),[0,OM*N1]));const b=Math.SQRT2*cab(F)/ACORE;if(Math.abs(b-B)<1e-7){B=b;break}B+=.5*(b-B)}
  const I1=cmu(F,[T[0]/N1,T[1]/N1]),V1=cad([E,0],cmu(I1,[-RE1,0])),e2=OM*N2*cab(F),I2=Z2?e2/cab(Z2):0;return {I1:cab(I1),I2,V1:cab(V1),V2:Z2?I2*RL:e2,B}}
 let NOW={I1:0,I2:0,V1:0,V2:0,B:0},tT=0;
-function mide(){NOW=solve();const r=NOW,p=POL.map(o=>podP(o.pos)),am=(i,I)=>p[i].fn==='OHM'||p[i].fn==='CAP'?null:p[i].id==='ACA10'?I*LAB.g[i]:0;let ch=A1.lee(am(0,r.I1));ch=A2.lee(am(2,r.I2))||ch;ch=VM.lee(p[1].fn==='OHM'||p[1].fn==='CAP'?null:p[1].fn==='ACV'?(S.sw?r.V2:r.V1)*LAB.g[1]:0)||ch;const k=r.I1/3,k2=r.I2/3;for(const n of['P1','P2','P3','P4'])COR.set(n,k);COR.set('G1',-k2);COR.set('G2',-k2);zumba();if(ch)refresca();return ch}
-// el núcleo zumba al doble de la frecuencia de la red, tanto más cuanto más se imana
-SON.capa('nuc',{b:'nucleo',g:.03,p:()=>NUC.g.position});
-function zumba(){SON.pon('nuc',Math.min(1,Math.pow(NOW.B/.75,.9)),1,.05);}SON.alAbrir(()=>setTimeout(zumba,120));
+function mide(){NOW=solve();const r=NOW,p=POL.map(o=>podP(o.pos)),am=(i,I)=>p[i].fn==='OHM'||p[i].fn==='CAP'?null:p[i].id==='ACA10'?I*LAB.g[i]:0;let ch=A1.lee(am(0,r.I1));ch=A2.lee(am(2,r.I2))||ch;ch=VM.lee(p[1].fn==='OHM'||p[1].fn==='CAP'?null:p[1].fn==='ACV'?(S.sw?r.V2:r.V1)*LAB.g[1]:0)||ch;const k=r.I1/3,k2=r.I2/3;for(const n of['P1','P2','P3','P4'])COR.set(n,k);COR.set('G1',-k2);COR.set('G2',-k2);if(ch)refresca();return ch}
 // la red fluctúa un poco; si por la fuente pasan más de 5 A, el disyuntor salta al cabo de un momento
 setInterval(()=>{if(document.hidden)return;RED=cl(RED+(Math.random()-.5)*.0012,.997,1.003);mide();if(NOW.I1>5.5){if(++tT>1){tT=0;S.trip=1;SRC.salta(1);SON.salto(SRC.g.position);mide();sig()}}else tT=0},1100);
 /* ================= mover cosas ================= */
@@ -71,7 +68,7 @@ for(const s of[0,1]){const k='bo'+s;for(const b of CLB[s].B)tag(b,k);const m=new
 const HLG={rhe:[RHE.C],sel:[SRC.S],n0:CLB[0].B.slice(0,1),n1:CLB[1].B.slice(0,1)};
 /* ================= lecturas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});
-const FG=[fig('<i>I</i><sub>1</sub>',A1.L.dom()),fig('Voltímetro',VM.L.dom()),fig('<i>I</i><sub>2</sub>',A2.L.dom())];PIN.el.append(...FG);MC.push(()=>{const v=S.part===1?'':'hidden';if(FG[2].style.visibility!==v)FG[2].style.visibility=v;const t=S.sw?'<i>V</i><sub>2</sub>':'<i>V</i><sub>1</sub>';if(FG[1]._t!==t){FG[1]._t=t;FG[1].lastChild.innerHTML=t}});
+const FG=[repite(fig('<i>I</i><sub>1</sub>',A1.L.dom()),A1.L),repite(fig('Voltímetro',VM.L.dom()),VM.L),repite(fig('<i>I</i><sub>2</sub>',A2.L.dom()),A2.L)];PIN.el.append(...FG);MC.push(()=>{const v=S.part===1?'':'hidden';if(FG[2].style.visibility!==v)FG[2].style.visibility=v;const t=S.sw?'<i>V</i><sub>2</sub>':'<i>V</i><sub>1</sub>';if(FG[1]._t!==t){FG[1]._t=t;FG[1].lastChild.innerHTML=t}});
 ventanitas(PIN,{movil:['vfi']});
 /* ================= panel ================= */
 partes([['I','tensiones'],['II','corrientes'],['III','espiras']],()=>S.part,setPart);

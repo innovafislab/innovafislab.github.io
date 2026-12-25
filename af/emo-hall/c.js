@@ -86,7 +86,7 @@ mandoK('po',PLA.P,{get:()=>S.p,set:setP,p:.002,r:.1},KEYS.pla.dbl);
 const HLG={I:[SRP.A.B],B:[SRB.A.B],P:[PLA.P.B]};
 /* ================= lectura ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
-const PIN=mkPin('pinL','','Lo que marcan los tres aparatos de medida',{cls:'lect fix lcds'});PIN.el.append(fig('Placa, <i>I</i>',MIP.L.dom()),fig('Campo <i>B</i> (mT)',TES.L.dom()),fig('Amplificador, <i>U</i>',MUV.L.dom()));
+const PIN=mkPin('pinL','','Lo que marcan los tres aparatos de medida',{cls:'lect fix lcds'});PIN.el.append(repite(fig('Placa, <i>I</i>',MIP.L.dom()),MIP.L),repite(fig('Campo <i>B</i> (mT)',TES.L.dom()),TES.L),repite(fig('Amplificador, <i>U</i>',MUV.L.dom()),MUV.L));
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 DESK.more=()=>{const L=[];for(const [q,w] of[[RT.mi,.115],[RT.mu,.130]])if(q.visible)for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));return L};
 /* ================= panel ================= */

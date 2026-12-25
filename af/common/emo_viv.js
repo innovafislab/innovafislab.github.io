@@ -36,4 +36,4 @@ const PVIV=[];let vivPaso,vivDes,vivIni,vivPon;{const T=new THREE.Matrix4(),L=ne
  vivDes=d=>{while(HIS.length&&HIS[HIS.length-1][0]>=d.r-1e-9){const [,v,x]=HIS.pop();v.t0=0;lleva(v,x,0)}};
  vivIni=()=>{HIS.length=0;for(const v of PVIV)if(v.o!==v.x0||v.x!==v.x0){v.t0=0;v.x=v.x0;lleva(v,v.x0,0);pinta(v)}for(const m of MANDOS)if(m.libre)m.libre()}}
 {const f=paso;paso=dt=>{const a=f(dt);return vivPaso(dt)||a}}{const f=reinicio;reinicio=()=>{vivIni();f()}}
-Object.assign(API,{PVIV,MANDOS,vivPon,THREE,camSet,cv,dedo:(x,y)=>pick({clientX:x,clientY:y}),pasoV:dt=>paso(dt),reini:()=>reinicio()});
+Object.assign(API,{REPS,alto,PVIV,MANDOS,vivPon,THREE,camSet,cv,dedo:(x,y)=>pick({clientX:x,clientY:y}),pasoV:dt=>paso(dt),reini:()=>reinicio()});

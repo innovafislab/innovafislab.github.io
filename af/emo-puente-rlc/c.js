@@ -20,7 +20,7 @@ const ARM=[[[1,1]],[[1,.811],[3,.090],[5,.032]],[[1,1.273],[3,.424],[5,.255],[7,
 // lo fuerte que se oye, en dB sobre lo mínimo que se oye
 function nivel(x=S.x){const f=fG();let s=0;for(const [n,a] of ARM[S.gs]){const [p,q,k]=vAur(2*Math.PI*f*n,x),v=a*Math.hypot(p,q)*k*oido(f*n);s+=v*v}return 20*Math.log10(Math.max(1e-9,Math.sqrt(s)*S.ga/4/(UMB*D.um)))}
 /* ----- el tono de los auriculares. Entre el más fuerte y el más débil hay 26 dB: así, el momento en que deja de oírse se nota también con el altavoz de un portátil ----- */
-['tos','tot','toc'].forEach((n,i)=>SON.capa(n,{osc:ARM[i],g:.12}));
+['tos','tot','toc'].forEach((n,i)=>SON.capa(n,{osc:ARM[i],g:.065}));
 const NB=12,oir=()=>{const L=D.L=GEN.sinRed?-99:nivel();if(L>20&&D.ju){D.ju=false;D.um=1+(Math.random()-.5)*.24}else if(L<8)D.ju=true; // lo mínimo que se oye cambia un poco de una vez a otra
  const v=L<=0?0:Math.pow(10,-26*(1-Math.min(1,L/58))/20),f=fG();['tos','tot','toc'].forEach((n,i)=>SON.pon(n,S.gs===i?v:0,f,.025));
  const n=L<=0?0:Math.min(NB,1+Math.floor(L/5));if(n!==D.n){D.n=n;BARR.forEach((b,i)=>b.classList.toggle('on',i<n));EAR.setAttribute('aria-label',n?'Se oye el tono, nivel '+n+' de '+NB:'No se oye nada')}};
@@ -39,7 +39,7 @@ function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);sig()}
 function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();rotulos();sig()}
 // otra desconocida: en las dos primeras partes, la cápsula de la caja vuelve a la mesa y entra la nueva; en la tercera, las dos clavijas pasan a la otra bobina
 function setU(i){const p=S.part,a=S.u[p];if(i===a)return;S.u[p]=i;if(p<2){const L=p?MCO:MRE;for(let j=1;j<4;j++)if(j!==i+1&&L[j].en!==0)L[j].va(0);L[i+1].va(1,.62)}else for(const q of MBO)q.va();sig()}
-const rotulos=()=>RT.ref.pon(['R = 1 kΩ','C = 1 nF','L = 15 mH'][S.part],S.part<2?(LK==='T'?'la conocida, la de delante en la caja':'la conocida, a la derecha en la caja'):LK==='T'?'la conocida, la bobina de delante':'la conocida, la bobina de la derecha');
+const rotulos=()=>RT.ref.pon(['R = 1 kΩ','C = 1 nF','L = 15 mH'][S.part],S.part<2?'la conocida, a la derecha en la caja':'la conocida, la bobina de la derecha');
 /* ----- piezas que cambian de sitio: salen de donde están, van por el aire y entran en el nuevo ----- */
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4();
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -59,15 +59,17 @@ const SKA=[[0,1],[1,-1],[1,1],[2,-1]],AKC=[104,94,86,76],AKB=[[10,46],[16,58],[2
 function coloca(){const p=S.part;MRE.forEach((q,j)=>{q.en=+(p===0&&(j===0||j===S.u[0]+1));q.u=1;q.pon()});MCO.forEach((q,j)=>{q.en=+(p===1&&(j===0||j===S.u[1]+1));q.u=1;q.pon()});const v=p===2;for(const O of [...KCA,...KBO])O.g.visible=v;
  KCA.forEach((O,j)=>pon(O,mul(CAJ.W,cn6(SKA[j][0],SKA[j][1],-1,1),Z4,MX(0,0,0,0,0,AKC[j]*DEG))));KBO.forEach((O,j)=>pon(O,borne(j)));for(const k of['K1','K2','K3','K4'])if(v)cable(k);else{HK.quita(k,hacia(CAJ.W,0,.015,0));HTO.c[k]=null}COR.pon()}
 /* ================= disposición y cables ================= */
-// Todo menos el generador va en un marco común, el del montaje: x, a lo largo del puente; z, hacia delante. En el móvil en vertical, ese marco gira un cuarto de vuelta y el puente queda en profundidad, con el cero al fondo
+// Todo menos el generador va en un marco común, el del montaje: x, a lo largo del puente; z, hacia delante. En el móvil en vertical ese marco va girado y el puente queda en diagonal, con el cero delante, a la izquierda
 // m: marco [x, z, giro]; gen: el generador, en la mesa; bo: bobinas (la primera, la conocida); re, co: cápsulas que esperan, en la mesa. S: pantalla apaisada; T: móvil en vertical
 const LAY={S:{m:[0,0,0],gen:[-.366,-.232,.10],pue:[0,.150],caj:[.0155,-.035],bo:[[.094,-.262],[-.206,-.262],[-.123,-.262],[-.040,-.262]],re:[[.150,-.080,.05],[.191,-.079,-.04],[.232,-.081,.03],[.273,-.080,-.05]],co:[[.143,-.142,-.05],[.184,-.141,.04],[.225,-.142,-.03],[.265,-.141,.04]],rt:[.205,.232]},
- T:{m:[.020,.010,-Math.PI/2],gen:[.226,-.420,-.12],pue:[0,.150],caj:[.0155,-.035],bo:[[.094,-.262],[-.206,-.262],[-.123,-.262],[-.040,-.262]],re:[[.062,.160,.05],[.103,.162,-.04],[.144,.160,.03],[.185,.161,-.05]],co:[[.233,.160,-.05],[.275,.161,.04],[.233,.213,.03],[.275,.212,-.04]],rt:[.150,.500]}};
+ T:{m:[0,0,.97],gen:[-.285,-.345,.24],pue:[0,.150],caj:[.0155,-.035],rt:[.190,.360]}};
+// en vertical, lo que no se dice está en el mismo sitio del marco que en apaisado; las cápsulas de la fila de detrás, un poco más a la derecha, para que pasen los cables del generador
+{const {S:a,T:b}=LAY,c=Math.cos(b.m[2]),s=Math.sin(b.m[2]);b.bo=a.bo;for(const k of['re','co'])b[k]=a[k].map(([x,z,g])=>{if(k==='co')x+=.012;return [b.m[0]+x*c+z*s,b.m[1]-x*s+z*c,g+b.m[2]]})}
 let LK='',MTX=new THREE.Matrix4(),MAZ=0;const enMon=(O,x,z,a=0)=>{const p=hacia(MTX,x,0,z);O.sit(p.x,p.z,a+MAZ)},viaM=L=>L.map(q=>{const p=hacia(MTX,q[0],q.length===3?q[1]:0,q[q.length-1]);return q.length===3?[p.x,p.y,p.z]:[p.x,p.z]});
 const KK=k=>({G1:()=>[GEN.sal(GEN.cl.s),CAJ.sal(CAJ.cl.ga)],G2:()=>[GEN.sal(GEN.cl.m),CAJ.sal(CAJ.cl.gb)],P1:()=>[CAJ.sal(CAJ.cl.pa),PTH.sal(PTH.cl.i)],P2:()=>[CAJ.sal(CAJ.cl.pb),PTH.sal(PTH.cl.d)],K1:()=>[KCA[0].cab(),KBO[0].cab()],K2:()=>[KCA[1].cab(),KBO[1].cab()],K3:()=>[KCA[2].cab(),KBO[2].cab()],K4:()=>[KCA[3].cab(),KBO[3].cab()]})[k]();
 // cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa. f, g: cuánto tira cada extremo (respecto a la distancia); s: lo que además cede por su peso (m)
 const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVector(a.d,k),D_=b.p.clone().addScaledVector(b.d,k),l=A.distanceTo(D_),B=A.clone().addScaledVector(a.d,l*f),C=D_.clone().addScaledVector(b.d,l*g),L=[],m=CABR+.0004;for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,q=[u*u*u,3*u*u*t,3*u*t*t,t*t*t],e=c=>A[c]*q[0]+B[c]*q[1]+C[c]*q[2]+D_[c]*q[3],y=e('y')-s*4*t*u;L.push([e('x'),y>m+.02?y:m+.02*Math.exp((y-m)/.02-1),e('z')])}return L};
-const VIA={S:{G1:[[-.282,-.140],[-.236,-.112],[-.170,-.102],[-.108,-.101]],G2:[[-.262,-.158],[-.206,-.130],[-.120,-.120],[-.020,-.121],[.026,-.120],[.054,.0120,-.110]]},T:{G1:[[-.282,-.140],[-.236,-.112],[-.170,-.102],[-.108,-.101]],G2:[[-.262,-.158],[-.206,-.130],[-.120,-.120],[-.020,-.121],[.026,-.120],[.054,.0120,-.110]]},
+const VIA={S:{G1:[[-.282,-.140],[-.236,-.112],[-.170,-.102],[-.108,-.101]],G2:[[-.262,-.158],[-.206,-.130],[-.120,-.120],[-.020,-.121],[.026,-.120],[.054,.0120,-.110]]},T:{G1:[[.164,-.318],[.157,-.258],[.1405,-.197],[.110,-.166],[.050,-.157],[-.022,-.148],[-.084,-.130],[-.116,.0070,-.102]],G2:[[.180,-.306],[.171,-.250],[.153,-.194],[.124,-.156],[.092,.0060,-.134]]},
  P1:[[-.104,-.026],[-.160,-.003],[-.230,.004],[-.310,.008],[-.376,.0030,.022],[-.430,.0150,.052],[-.470,.0440,.092],[-.503,.0640,.126]],P2:[[.128,.006],[.176,.030],[.250,.036],[.316,.038],[.380,.0030,.046],[.432,.0150,.064],[.471,.0440,.095],[.503,.0640,.126]]};
 function cable(k){const e=KK(k),H=k[0]==='K'?HK:HZ;H.set(k,...e,k[0]==='K'?curva2(...e,...(f=>[f,.004,f])(k[1]<3?FKK[k[1]-1][S.u[2]]:.62)):viaM(k[0]==='P'?VIA[k]:VIA[LK][k]),{k:.014});HTO.c[k]=H.c[k]}
 /* ----- el cable amarillo, de la caja al cursor: mide siempre lo mismo. Lo que sobra queda en la mesa, en una vuelta hacia la izquierda que se abre o se cierra al mover el cursor ----- */
@@ -88,7 +90,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];MAZ=L.m[2];MTX=MX(L.m[0],0,L.m
  {const s=GEN.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
  RT.ref.position.set(L.rt[0],.0003,L.rt[1]);RT.ref.updateMatrixWorld(true);rotulos()}
 /* ================= vistas ================= */
-const VW={S:[0,.60],T:[0,.68],P:[0,.62]};
+const VW={S:[0,.60],T:[0,.62],P:[0,.62]};
 function applyState(){GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(1);D.xo=null;for(const q of MOV)q.u=1;if(LK){ponCur();coloca()}rotulos();oir();invalidate()}
 let fa=0;function paso(dt){let mv=false;for(const q of MOV)if(q.paso(dt))mv=true;const ab=+MOV.some(q=>q.u<1);if(ab!==D.ab){D.ab=ab;oir()}
  if(D.xo!==null){const e=D.xo-S.x,p=dt*900;if(Math.abs(e)<=p){setX(D.xo);D.xo=null}else setX(S.x+Math.sign(e)*p);mv=true}
@@ -99,12 +101,12 @@ function augSync(){ponCur();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,t=(v,k)=>Array.isArray(v)&&v.length===3&&v.every(q=>n(q,1-k,1+k));if(!(x.v===1&&t(x.k0,.02)&&t(x.kR,.05)&&t(x.kC,.05)&&t(x.kL,.05)&&n(x.gF,.95,1.05)))return;LAB={v:1,k0:x.k0.slice(),kR:x.kR.slice(),kC:x.kC.slice(),kL:x.kL.slice(),gF:x.gF};const o=initState(),r=(k,a,b)=>Math.round(f(k,a,b,o[k]));S={part:r('part',0,2),u:Array.isArray(s.u)&&s.u.length===3&&s.u.every(v=>[0,1,2].includes(v))?s.u.slice():[0,0,0],x:f('x',20,980,500),gm:r('gm',0,5),gr:f('gr',1,10,2),gs:r('gs',0,2),ga:f('ga',0,10,4)}}
 /* ================= piezas que se manejan ================= */
-const xEn=p=>p.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert()).x*1000+500,verCur=()=>[hacia(CUR.W,0,.012,.004),.26,PTH.g.rotation.y+(TALL?Math.PI/2:0),.95];
+const xEn=p=>p.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert()).x*1000+500,verCur=()=>[hacia(CUR.W,0,.012,.004),.26,PTH.g.rotation.y,.95];
 const KEYS={gen:{dbl:()=>GEN.vista()},cur:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const d=S.x-xEn(p);D.xo=null;return {move(){const q=planePt(n,h.point);if(q)setX(xEn(q)+d)}}},dbl:verCur},pue:{tap(h){const q=h.point.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert());if(q.y>PH.ys-.001&&Math.abs(q.x)<.5)vaX(q.x*1000+500)},dbl:h=>verCur()},
- caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y+(TALL?Math.PI/2:0),.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y+(TALL?Math.PI/2:0),.62]}};
+ caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y,.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y,.62]}};
 tag(GEN.B,'gen');tag(PTH.B,'pue');tag(CUR.B,'cur');tag(CUR.Q,'cur');tag(CAJ.B,'caj');tag(AUR.B,'aur');for(const o of [...KCA,...KBO])tag(o.B,'caj');
 // tocar una cápsula o una bobina de las que esperan la pone en el circuito
-[[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(TALL?Math.PI/2:!i&&p===0?-.18:0),p===2&&TALL?1.05:!i&&p===0?.80:.62]}}));
+[[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(!i&&p===0?-.18:0),!i&&p===0?.80:.62]}}));
 mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR',GEN.R,{get:()=>S.gr,set:setGr,p:.05,r:1},KEYS.gen.dbl);mandoK('gS',GEN.S,{get:()=>S.gs,set:setGs,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gA',GEN.A,{get:()=>S.ga,set:setGa,p:.1,r:1},KEYS.gen.dbl);
 const HLG={x:[CUR.B,CUR.Q]};
 /* ================= lectura: la escala en el cursor, desde arriba, y lo que se oye ================= */
@@ -117,7 +119,7 @@ const FGO=fig('Lo que se oye',EAR);PIN.el.append(FGR,FGO);
 // al ampliar la escala, lo que se oye no se esconde: se queda encima
 const grande=()=>{const on=FGR.classList.contains('gra'),s=FGO.style;s.visibility='';if(on){const c=PIN.el.classList.contains('col'),h=box.clientHeight-(PM()?46:52)-FGO.offsetHeight-FGR.lastChild.offsetHeight-30,r=RZ.offsetHeight/RZ.offsetWidth;if(RZ.offsetHeight>h){RZ.style.setProperty('height',Math.round(h)+'px','important');RZ.style.setProperty('width',Math.round(h/r)+'px','important')}const y=Math.round(FGR.offsetHeight+8)+'px';s.position='absolute';s.left='0';s.zIndex=5;s[c?'top':'bottom']=y}else s.position=s.left=s.zIndex=s.top=s.bottom='';mcSync();invalidate()};
 new MutationObserver(grande).observe(FGR,{attributes:true,attributeFilter:['class']});
-ventanitas(PIN,{port:['vfi','vsi','vsd','viz'],movil:['vsi','vfi','vsd'],tumb:['vfi','vsi','vsd']});
+ventanitas(PIN,{port:['vfi','vsi','vsd','viz'],movil:['vde','vfi'],tumb:['vfi','vsi','vsd']});
 // el encuadre cuenta con todos los sitios de las cápsulas y con el puente entero
 DESK.more=()=>{const L=[];for(const t of['re','co'])for(const q of LAY[LK][t])for(const s of[-1,1])L.push(V3(q[0]+s*.018,.018,q[1]+.034));for(const x of[-1,1])for(const z of[-1,1])L.push(hacia(PTH.W,x*PH.L/2,PH.h,z*PH.D/2));return L};
 /* ================= panel ================= */

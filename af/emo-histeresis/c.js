@@ -91,7 +91,7 @@ mandoK('bV',SRB.V,{get:()=>S.v,set:setV,p:.05,r:1},KEYS.srb.dbl);mandoK('bA',SRB
 const HLG={I:[SRB.A.B]};
 /* ================= lectura: el amperímetro y el teslámetro ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
-const PIN=mkPin('pinL','','Lo que marcan el amperímetro y el teslámetro',{cls:'lect fix lcds'});PIN.el.append(fig('Corriente <i>I</i>',MIB.L.dom()),fig('Campo <i>B</i> (mT)',TES.L.dom()));
+const PIN=mkPin('pinL','','Lo que marcan el amperímetro y el teslámetro',{cls:'lect fix lcds'});PIN.el.append(repite(fig('Corriente <i>I</i>',MIB.L.dom()),MIB.L),repite(fig('Campo <i>B</i> (mT)',TES.L.dom()),TES.L));
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 DESK.more=()=>{const L=[];for(const [q,w] of[[RT.mb,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));return L};
 /* ================= panel ================= */

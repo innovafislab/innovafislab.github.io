@@ -35,11 +35,13 @@ PHX = [] if not os.environ.get('PHX') else ['const PHSKIP='+json.dumps(re.findal
 if PHX: assert len(sys.argv) > 2 and '_f_' in sys.argv[2]
 X = lambda n: M2/n if (M2/n).exists() else C/n
 js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(C/'emo_viv.js')+F(C/'emo_des.js')+F(M2/'boot.js')
+# en el móvil en vertical, la disposición vertical aunque el recuadro quede algo más ancho que alto (pantallas pequeñas con muchos mandos)
+js = cambia(js, 'const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0)', "const TALL0=()=>box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0)")
 # de las grabaciones, solo las de los sonidos que usa la práctica
-S_ = '\n'.join(x for x in js if not x.startswith('const MUE=')); U = set(re.findall(r'SON\.(\w+)\(', S_)); U |= {'saca', 'enchufa'} if 'cambia' in U else set(); U |= {'raspa', 'vueltas'} if 'cursor' in U else set(); U |= {'nucleo'} if "b:'nucleo'" in S_ else set()
+S_ = '\n'.join(x for x in js if not x.startswith('const MUE=')); U = set(re.findall(r'SON\.(\w+)\(', S_)); U |= {'saca', 'enchufa'} if 'cambia' in U else set(); U |= {'raspa', 'vueltas'} if 'cursor' in U else set()
 def suyas(x):
-    m = re.match(r'const MUE=(\{.*\}),(MUEB=.*)$', x)
-    return x if not m else 'const MUE='+json.dumps({k: v for k, v in json.loads(m.group(1)).items() if k in U}, separators=(',', ':'))+','+m.group(2)
+    m = re.match(r'const MUE=(\{.*\});$', x)
+    return x if not m else 'const MUE='+json.dumps({k: v for k, v in json.loads(m.group(1)).items() if k in U}, separators=(',', ':'))+';'
 js = [suyas(x) for x in js]
 txt = '\n'.join(head+body+L(187, 193)+js+tail); dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
 dst.write_text(txt, encoding='utf8'); print(dst, dst.stat().st_size, 'bytes')

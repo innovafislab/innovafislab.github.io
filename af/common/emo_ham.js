@@ -63,7 +63,7 @@ function osciloscopioH(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,sx,sy,sw
  B.add(rbox(.0042,.0166,.0010,.0004,.008,1),hmHue,Q(215,39.4));{const L=[32.7,36.1,39.5,42.9,46.3];vivaE(B,{n:'acop',t:'pal',m:Q(215,L[0],zp+.0030),w:.0046,h:.0030,z:.0035,pos:L.map(v=>[0,-(v-L[0])/1000]),x0:0},()=>B.add(rbox(.0046,.0029,.0070,.0008,.005,3),hmMan,Q(215,L[0],zp+.0030)))}
  // pilotos, conectores y agujeros
  B.add(ring(.0022,.0028,-.0002,.0005,.0002,22),hmHue,mul(Q(...HS.tr),AZ));O.tr=piloto(O,mul(F,Q(...HS.tr)),PIV,PIVo,.0020);for(const q of HS.ch)bncAt(B,Q(...q));bncAt(B,Q(...HS.ext));for(const x of[48.1,56.0,85.9,100.7])agujH(B,Q(x,117.2));
- if(o.cl){oxAda(B,Q(...HS.ch[0]));O.cl={};for(const [j,[c,a]] of Object.entries(o.cl))O.cl[j]=enM(F,clav(B,mul(oxA(Q(...HS.ch[0]),j==='s'?-1:1),MX(0,0,.0004)),c,a))}
+ if(o.cl){const e=adaP(B,mul(Q(...HS.ch[0]),MX(0,0,0,0,0,-Math.PI/2)));O.cl={};for(const [j,[c,a]] of Object.entries(o.cl))O.cl[j]=enM(F,clav(B,mul(e,MX(0,j==='s'?-.0095:.0095,.0004,0,0,Math.PI/2)),c,a))}
  // lo impreso: arriba, a la derecha
  const im=([a,b,c,d],id,f)=>rotulo(B,(c-a)/1000,(d-b)/1000,k3,(x,w,h)=>{const X=v=>v-a,Y=v=>v-b,T=(s,u,v,z=2.35,al='center',g=700)=>tx(x,s,X(u),Y(v),z,al,g),L=(...q)=>{x.beginPath();q.forEach((p,i)=>x[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));x.stroke()},C=(u,v,w1,h1,r=.9)=>{x.beginPath();x.roundRect?x.roundRect(X(u),Y(v),w1,h1,r):x.rect(X(u),Y(v),w1,h1);x.fill()},te=(u,v,q)=>x.fillRect(X(u-1.05),Y(v-(q?1.5:.75)),2.1,q?1.5:.75);x.textBaseline='alphabetic';x.lineCap='butt';x.lineJoin='miter';x.fillStyle=x.strokeStyle='#2c2b29';f(x,{X,Y,T,L,C,te})},id,Q((a+c)/2,(b+d)/2,zp+.00014));
  const GR='#a5a39c',NE='#2c2b29',CR='#d3cfc5';

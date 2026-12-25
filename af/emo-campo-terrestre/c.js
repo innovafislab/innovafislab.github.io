@@ -54,20 +54,19 @@ function setPart(p){if(p===S.part)return;const a=S.part;S.part=p;MF.forEach(([k]
 const rotT=()=>{RT.tes.visible=!S.part};
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{hel:[-.045,-.100,.26],src:[-.325,.055,.22],a1:[.150,.215,-.08],tes:[.380,.110,-.26],ma:[-.135,-.128]},T:{hel:[.030,-.400,.95],src:[-.175,.040,.10],a1:[-.046,.240,.02],tes:[.124,.040,-.05],ma:[0,0]}};
+const LAY={S:{hel:[-.045,-.100,.26],src:[-.325,.055,.22],a1:[.150,.215,-.08],tes:[.380,.110,-.26],ma:[-.135,-.128]},T:{hel:[-.100,-.215,.62],src:[-.300,.215,.12],a1:[-.162,.210,.03],tes:[.247,-.105,-.06],ma:[-.020,-.070]}};
 let LK='';const K=k=>({P1:()=>[SRC.sal(SRC.cl.p),A1.sj()],P2:()=>[A1.sal(A1.cl.COM),HEL.j('d2')],PU:()=>[HEL.j('d1'),HEL.j('i1')],P3:()=>[HEL.j('i2'),SRC.sal(SRC.cl.n)],S:()=>[SOA.cab(),TES.son()]})[k]();
 const enB=(x,z)=>{const p=hacia(HEL.W,x,0,z);return [p.x,p.z]},enT=(x,z)=>{const p=hacia(TES.W,x,0,z);return [p.x,p.z]};
 // por dónde pasa cada cable en la mesa
-const cae=(k,p,l)=>{const c=SOA.cab(),x=c.p.x+c.d.x*l,z=c.p.z+c.d.z*l;return [x+(p[0]-x)*k,z+(p[1]-z)*k]}; // donde toca la mesa el cable de la sonda, de camino a p
 const PUV=()=>[enB(.184,.040),enB(.158,.118),enB(0,.128),enB(-.165,.112)];
 const VIA={S:{P1:()=>[[-.240,.180],[-.145,.265],[-.025,.300],[.074,.284]],P2:()=>[[.184,.258],[.216,.236],[.226,.160],[.216,.070],[.196,-.015],enB(.208,.058),enB(.203,-.012)],PU:PUV,P3:()=>[[-.222,.040],[-.236,.095],[-.265,.137],[-.302,.138]],S:()=>{const u=sst(.02,.17,PSO[0]),c=SOA.cab().p,m=(p,q)=>p.map((v,i)=>v+(q[i]-v)*u);return [m([c.x+.022,c.z+.046],[c.x-.004,c.z+.062]),m([.340,-.172],[.404,-.178]),m([.308,-.160],[.326,-.168]),[.288,-.090],[.262,.010],enT(-.112,.058)]}},
- T:{P1:()=>[[-.150,.180],[-.140,.300],[-.085,.335]],P2:()=>[[.024,.320],[.026,.210],[.010,.095],[-.030,.020],[-.048,-.090],[.020,-.200],[.140,-.262],enB(.219,.060),enB(.205,-.012)],PU:PUV,P3:()=>[enB(-.215,.030),[-.255,.060]],S:()=>{const p=[.305,-.430];return [cae(.35,p,.050),p,[.262,.0118,-.262],[.225,.0030,-.182],[.110,-.177],[-.012,-.150],[-.012,-.020],[.012,.082]]}}};
+ T:{P1:()=>[[-.250,.316],[-.222,.326],[-.196,.300]],P2:()=>[[-.126,.268],[-.096,.254],[-.074,.200],[-.046,.140],[.012,.082],[.072,.006],[.092,-.080],[.094,-.180],enB(.200,.058),enB(.203,-.012)],PU:PUV,P3:()=>[enB(-.222,.030),[-.250,.010],[-.226,.080],[-.224,.200],[-.236,.280],[-.268,.306]],S:()=>{const u=sst(.02,.17,PSO[0]),c=SOA.cab().p,m=(p,q)=>p.map((v,i)=>v+(q[i]-v)*u);return [[c.x+.036,c.z+.022],m([.282,-.404],[.386,-.456]),m([.246,-.384],[.322,-.398]),[.200,-.366],[.142,-.334],[.121,-.290],[.120,-.200],[.122,-.110],enT(-.112,.058)]}}};
 function cable(k){const [a,b]=K(k),v=VIA[LK][k];(k==='S'?HS:HZ).set(k,a,b,v&&v(),{})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['hel',HEL],['src',SRC],['a1',A1],['tes',TES]])o.sit(...L[k]);HI.copy(HEL.W).invert();QH.setFromRotationMatrix(HI);coloca.p=null;coloca();for(const k of['P1','P2','PU','P3'])cable(k);
- {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.199,-.262],[.238,-.312],[.330,-.352],[.408,-.470],[.421,-.860]]):redA(t,.600,[[.522,.030,-.132],[.553,.0034,-.146],[.585,-.182],[.598,-.262]])))}COR.pon();COD.pon();
+ {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.345,-.372],[.398,-.392],[.420,-.450],[.424,-.600],[.420,-.860]]):redA(t,.600,[[.522,.030,-.132],[.553,.0034,-.146],[.585,-.182],[.598,-.262]])))}COR.pon();COD.pon();
  for(const [k,o,d] of[['a1',A1,.028],['tes',TES,.052]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas ================= */
-const VW={S:[-.06,.52],T:[-.02,.62],P:[-.06,.52]};
+const VW={S:[-.06,.52],T:[-.02,.60],P:[-.06,.52]};
 function applyState(){MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));SRC.pon(S.on);A1.set(S.d);A1.jm.position.x=S.jk?A1.jx:0;TES.R.pon(S.tr);TES.Z.pon(S.z);TES.sw(S.ac);TES.ya();ex=S.part?1:0;tau=S.part===2?Math.PI/2:0;rolX=S.part===2?1:0;if(LK){coloca.p=null;coloca();cable('P1');COR.pon()}mide();SRC.ya();reposa();rotT();invalidate()}
 function paso(dt){let mv=false;const X=S.part?1:0,T=S.part===2?1:0;if(ex!==X){const a=ex,d=dt/3.0;ex=Math.abs(X-ex)<=d?X:ex+Math.sign(X-ex)*d;coloca();mv=true;
   // al apoyarse, cada cosa suena donde toca la mesa
@@ -89,7 +88,7 @@ function augSync(){invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(n(x.gA,.99,1.01)&&n(x.gT,.99,1.01)&&n(x.gK,.98,1.02)&&n(x.off,-.07,.07)&&n(x.be,2.4e-5,2.7e-5)&&n(x.di,54,58)&&n(x.ph,-15,15)))return;LAB={gA:x.gA,gT:x.gT,gK:x.gK,off:x.off,be:x.be,di:x.di,ph:x.ph};const o=initState(),r=(k,a,b,d)=>Math.round(f(k,a,b,d));S={part:r('part',0,2,0),on:r('on',0,1,1),aj:o.aj.map((q,i)=>{const w=Array.isArray(s.aj)&&s.aj[i];return Array.isArray(w)&&w.length===4&&MF.every((m,i)=>n(w[i],0,m[1]))?w.slice():q}),d:podP(s.d)?s.d:o.d,jk:r('jk',0,1,0),fus:r('fus',0,1,1),tr:r('tr',0,2,0),ac:r('ac',0,1,0),z:f('z',-120,120,0),phi:f('phi',-30,30,LAB.ph)}}
 /* ================= piezas que se manejan ================= */
-const KEYS={hel:{dbl:()=>[HEL.cen(),.80,HEL.g.rotation.y-.55,.42]},mag:{dbl:()=>[MAG.cen(),.42,S.part===2?HEL.g.rotation.y-1.20:HEL.g.rotation.y-.25,S.part===2?.20:.75]},soa:{dbl:()=>[hacia(SOA.W,.22,HC.y-.05,-.03),.74,HEL.g.rotation.y-(TALL?0:.36),TALL?.36:.54]},src:{dbl:()=>SRC.vista()},tes:{dbl:()=>TES.vista()}};
+const KEYS={hel:{dbl:()=>[HEL.cen(),.80,HEL.g.rotation.y-.55,.42]},mag:{dbl:()=>[MAG.cen(),.42,S.part===2?HEL.g.rotation.y-1.20:HEL.g.rotation.y-.25,S.part===2?.20:.75]},soa:{dbl:()=>[hacia(SOA.W,.22,HC.y-.05,-.03),.74,HEL.g.rotation.y-(TALL?.62:.36),TALL?.70:.54]},src:{dbl:()=>SRC.vista()},tes:{dbl:()=>TES.vista()}};
 polK(A1,setDial);tag(HEL.B,'hel');tag(SOA.B,'soa');tag(SRC.B,'src');tag(TES.B,'tes');tag(A1.JB,'jk');KEYS.jk={tap(){setJk(S.jk?0:1)},dbl:KEYS.a1.dbl};
 MF.forEach(([k,m],q)=>mandoK('sr'+k,SRC[k],{get:()=>AJ()[q],set:v=>setF(q,v),p:m/900,r:m/36},KEYS.src.dbl));tag(SRC.S,'srs');KEYS.srs={tap(){setOn(!S.on)},dbl:KEYS.src.dbl};mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1,mx:1},KEYS.tes.dbl);mandoK('teZ',TES.Z,{get:()=>S.z,set:setZ,p:1,r:1},KEYS.tes.dbl);KEYS.teZ.tap=undefined;tag(TES.T,'teS');KEYS.teS={tap(){setAc(!S.ac)},dbl:KEYS.tes.dbl};
 // tocar el borne libre lleva allí la clavija
@@ -102,9 +101,9 @@ const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcap
 const OB={near:.0095,far:.0095,bg:new THREE.Color(dk()?'#a9afb4':'#dfe1e0')},UP=V3(),DI=V3(),RI=V3();
 const PIN=mkPin('pinL','','Lecturas de los aparatos',{cls:'lect fix lcds'}),PIC=mkPin('pinC','','El círculo graduado de la brújula, de frente',{cls:'lect fix',draw(br){if(!S.part)return;DI.set(0,-1,0).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));UP.set(0,0,-1).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));if(rolX>0){RI.copy(DI).cross(UP);const a=rolX*Math.PI/2;UP.multiplyScalar(Math.cos(a)).addScaledVector(RI,Math.sin(a)).normalize()}const v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),MAG.cen(),DI,UP,.1310,OB);AUG.visible=v}});
 // en el móvil, el círculo ocupa el sitio del teslámetro, que en las partes II y III no se usa; en el portátil caben los dos
-const FT=fig('Teslámetro, en mT',TES.L.dom('led')),FR=fig('Círculo de la brújula',RZ);let JU=null;PIN.el.append(fig('Amperímetro',A1.L.dom()));PIC.el.append(FR);
+const FT=repite(fig('Teslámetro, en mT',TES.L.dom('led')),TES.L),FR=fig('Círculo de la brújula',RZ);let JU=null;PIN.el.append(repite(fig('Amperímetro',A1.L.dom()),A1.L));PIC.el.append(FR);
 const cualV=()=>{const a=!S.part;PIC.el.classList.toggle('no',a&&!JU);FR.style.visibility=a?'hidden':'';FT.style.visibility=JU&&!a?'hidden':''};MC.push(cualV);
-ventanitas([PIN,PIC],{port:[['vfi','viz'],['vsi','vsd','vfd']],movil:[['vfi'],['vfd','vsi','vsd']],tumb:[['vfi','viz'],['vfd','vsi','vsd']]});
+ventanitas([PIN,PIC],{port:[['vfi','viz'],['vsi','vsd','vfd']],movil:[['vfd'],['vfd']],tumb:[['vfi','viz'],['vfd','vsi','vsd']]});
 fitV0=(f=>()=>{const m=PM();if(JU!==m){JU=m;(m?PIC:PIN).el.append(FT);PIC.el.classList.toggle('dos',m);cualV()}return f()})(fitV0);
 // el encuadre vale para las tres partes: cuenta también con la sonda retirada y la brújula en el centro
 DESK.more=()=>{const L=[],y=HC.y;for(const x of[0,SALI]){for(const d of[0,.10,.20,.30,.42])L.push(hacia(HEL.W,x+d,y+.02,0));for(const v of[.05,.18,SOX.h])L.push(hacia(HEL.W,x+SOX.l+.021,v,SOX.zr))}for(const v of[.05,.29])L.push(hacia(HEL.W,0,v,ZPA-BR.pz));return L};

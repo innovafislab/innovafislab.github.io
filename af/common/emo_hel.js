@@ -7,7 +7,7 @@ const deforma=(g,f)=>{for(const q of[g,g.lo])if(q){const p=q.attributes.position
 const afila=(g,h,kx,kz)=>{const X=(kx-1)/h,Z=(kz-1)/h;return deforma(g,(x,y,z,a,b,c)=>{const u=y+h/2,s=1+X*u,t=1+Z*u,p=a/s,q=c/t;return [x*s,y,z*t,p,b-x*X*p-z*Z*q,q]})},curva=(g,R)=>deforma(g,(x,y,z,a,b,c)=>[x,y-x*x/(2*R),z,a+b*x/R,b,c]);
 // Haz de hilos esmaltados, uno al lado de otro. uv.x: número de hilo a lo ancho del haz; uv.y: metros a lo largo. El hilo vecino está hacia el producto del rumbo del hilo por la normal, así que vale para todas las caras del haz
 // Dos esmaltes, como los del laboratorio: cobre anaranjado, y granate oscuro. El segundo color es el que toman los reflejos débiles, y el tercero, el de los más vivos; después, lo que brillan las luces de la sala y lo metálico que es
-const HESM={cobre:['#b8592a','.90,.42,.20','1.,1.80,.90',.58,.56],granate:['#742a25','.52,.18,.14','1.,.74,.46',.60,.24]};
+const HESM={cobre:['#9d5a38','.94,.62,.44','1.,1.24,1.12',.24,.30],granate:['#6e2b26','.52,.20,.16','1.,.70,.56',.36,.20]};
 const hiloHz=q=>mat(HESM[q][0],.32,HESM[q][4],{id:'hl'+q,uv:true,dust:.03,head:`uniform mat4 modelMatrix;float heF=0.,heH=0.;vec3 heA,heN;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(${HESM[q][1]}),vec3(${HESM[q][2]}),smoothstep(1.2,6.5,q));}
 float heR(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(fract(sin(i*12.9898)*43758.5453),fract(sin((i+1.)*12.9898)*43758.5453),f)-.5;}`,frag:`
 vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
@@ -22,7 +22,7 @@ float hs=mix(.16+.84*smoothstep(.10,.90,hc),.74,hf);IR*=vec4(vec3(hs),hs*mix(.62
  // lo que refleja de las paredes y de la mesa, apagado; y las luces de la sala (la ventana y dos tubos del techo), que salen como destellos atravesados en el haz, donde el hilo va de través al reflejo. El color, al final: los reflejos débiles salen teñidos por el esmalte, y los más vivos, dorados
  after:`{vec3 T=normalize(cross(heA,heN)),V=geometry.viewDir;float s=0.;{float L=max(radiance.r,max(radiance.g,radiance.b));radiance*=.26+.44*smoothstep(.25,1.6,L);}
 #define FRH(l,w,k) {vec3 H=normalize(normalize((viewMatrix*vec4(l,0.)).xyz)+V);float a=dot(H,T);vec3 P=normalize(H-T*a);a*=a/(w*w);s+=k*(exp(-a)+.13*exp(-a*.15))*smoothstep(.02,.70,dot(P,heN))*mix(2.4*pow(max(dot(normal,P),0.),30.),1.,heH);}
-FRH(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.115,13.)FRH(vec3(-.18,.93,.32),.075,14.)FRH(vec3(.52,.80,-.10),.080,11.)
+FRH(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.170,13.)FRH(vec3(-.18,.93,.32),.130,14.)FRH(vec3(.52,.80,-.10),.130,11.)
 radiance+=s*heF*${HESM[q][3].toFixed(2)}*(.25+.75*clamp(IR.a,0.,1.));}radiance=cobr(radiance);`});
 // el haz: anillo de sección rectangular de cantos redondos, alrededor del eje x. La costura del dibujo queda abajo, dentro del zócalo
 const G_HAZ=(()=>{const f=(n,k,lo)=>{const {R,w,t}=HC,r=.0017,S=[],a=w/2-r,b=t/2-r;let s=0;const pon=(x,y,nx,ny)=>{if(S.length){const q=S[S.length-1];s+=Math.hypot(x-q[0],y-q[1])}S.push([x,y,nx,ny,s])};

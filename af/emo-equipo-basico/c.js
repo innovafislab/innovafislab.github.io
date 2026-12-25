@@ -34,7 +34,7 @@ function senal(x,X,Y,s,u){const p0=fase();if(p0===null||S.in<.4)return;const q=k
  oxTrazo(x,P,u,B,{C:[120,250,196],N:[222,255,236],k,w:wd})}
 // lo que vale un cuadro, con ×10 y ×5 tenidos en cuenta; >, fuera de CAL
 const uni=(v,L)=>{const [k,u]=L.find(q=>v>=q[0]*.0999)||L[L.length-1];return String(+(v/k).toPrecision(2)).replace('.',',')+' '+u},capT=()=>[(S.ft>1.0001?'&gt; ':'')+uni(HTD[S.td]*(OSC.x10?.1:1),[[1,'s'],[1e-3,'ms'],[1e-6,'µs'],[1e-9,'ns']]),(S.fv>1.0001?'&gt; ':'')+uni(HVD[S.vd]/(OSC.y5?5:1),[[1,'V'],[1e-3,'mV']])];
-const oscSync=()=>{const f=v=>+v.toFixed(3);if(OSC.D.set([fG(),aO(),oO(),S.fu,S.td,S.vd,S.px,S.py,S.le,S.nt,S.in,S.fo,S.ft,S.fv].map(f).join('|')))invalidate();OSC.tr(!OSC.off&&fase()!==null);BAS.D.set(BAS.off?'off':geL(fG()));BAS.P.set(BAS.off?'off':fuL(S.ma?0:vF(0)*LAB.gF,S.ma)+'|'+fuL(S.mb?0:vF(1)*LAB.gF,S.mb)+'|'+S.ou);const c=capT(),t=c.join();if(CAPO._t!==t){CAPO._t=t;CAPO.innerHTML='<b>'+c[0]+'</b>/div <i></i><b>'+c[1]+'</b>/div'}};
+const oscSync=()=>{const f=v=>+v.toFixed(3);if(OSC.D.set([fG(),aO(),oO(),S.fu,S.td,S.vd,S.px,S.py,S.le,S.nt,S.in,S.fo,S.ft,S.fv].map(f).join('|')))invalidate();OSC.tr(!OSC.off&&fase()!==null);BAS.D.set(BAS.off?'off':geL(fG()));BAS.P.set(BAS.off?'off':fuL(S.ma?0:vF(0)*LAB.gF,S.ma)+'|'+fuL(S.mb?0:vF(1)*LAB.gF,S.mb)+'|'+S.ou);};
 BAS.alRed=()=>{BAS.forma(S.fu);sig()};OSC.alRed=()=>sig();
 function mide(){const r=MUL.lee(vMul(podP(MUL.pos).fn));if(r)refresca();return r}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambia la pantalla: se rehace su trozo de imagen, no la escena
@@ -97,9 +97,10 @@ function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(x.
  S=o;S.part=Math.round(f('part',0,2,0));S.q=PAR().map((q,i)=>{const de=Array.isArray(s.q)?s.q[i]:null,r={};for(const k of PK)r[k]=lee(de,k,q[k]);return r});for(const k in LI)S[k]=lee(s,k,PK.includes(k)?S.q[S.part][k]:o[k]);S.dm=lee(s,'dm',S.q[S.part].dm)}
 /* ================= piezas que se manejan ================= */
 const vG=()=>BAS.vg(),vF_=()=>BAS.vf(),vO=()=>OSC.vista();
-const KEYS={osc:{dbl:vO},bas:{dbl:vG},gen:{dbl:vG},fue:{dbl:vF_}};tag(OSC.B,'osc');tag(BAS.B,'bas');
+const vP=()=>deFrente(OSC.pan(),HS.sw,HS.sh),KEYS={osc:{dbl:vO},pan:{dbl:vP},bas:{dbl:vG},gen:{dbl:vG},fue:{dbl:vF_}};tag(OSC.B,'osc');tag(BAS.B,'bas');
 // el frente del bastidor, en dos mitades: doble clic en cada una acerca a su módulo
 for(const [k,m] of[['gen',HB.g],['fue',HB.f]]){const q=new THREE.Mesh(new THREE.PlaneGeometry(HB.w/1000,HB.h/1000),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(BAS.F,hbP(m,HB.w/2,HB.h/2,.0004)));q.userData={pick:true,noFit:true,k};BAS.g.add(q)}
+{const p=OSC.pan(),q=new THREE.Mesh(new THREE.PlaneGeometry(HS.sw,HS.sh),new THREE.MeshBasicMaterial({visible:false})),r=p.u.clone().cross(p.n);q.applyMatrix4(new THREE.Matrix4().copy(OSC.W).invert().multiply(new THREE.Matrix4().makeBasis(r,p.u,p.n).setPosition(p.c.clone().addScaledVector(p.n,.0012))));q.userData={pick:true,noFit:true,k:'pan'};OSC.g.add(q)}
 VCL.forEach(o=>tag(o.B,'mul'));polK(MUL,setDm);
 const mK=(k,id,p,r,v)=>mandoK(k,MND[id][0](),{get:()=>S[id],set:w=>setM(id,w),p,r},v);
 mandoK('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,r:1,mx:1},vO);mandoK('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,r:1,mx:1},vO);mK('oX','px',.05,.5,vO);mK('oY','py',.05,.5,vO);mK('oL','le',.02,.1,vO);mK('oI','in',.2,.5,vO);mK('oE','fo',.2,.5,vO);mK('oTf','ft',.02,.05,vO);mK('oVf','fv',.02,.05,vO);
@@ -108,21 +109,21 @@ const tK=(k,K,on,dbl)=>{tag(K.B,k);K.d.userData.k=k;KEYS[k]={tap:on,dbl}};
 for(const [k,j] of[['a1','a1'],['a2','a2'],['on','on']])tK('t'+k,TEC[j](),()=>setB(j),vG);for(const j of['ma','mb','ou'])tK('t'+j,TEC[j](),()=>setB(j),vF_);tK('tnt',OSC.N,()=>setB('nt'),vO);tK('tdn',BAS.dn,()=>setRg(-1),vG);tK('tup',BAS.up,()=>setRg(1),vG);tK('tfu',BAS.fu,()=>setFu(),vG);
 const HLG={fx:[BAS.f.B],am:[BAS.a.B],td:[OSC.T.B,OSC.AT.B],vd:[OSC.V.B,OSC.AV.B],px:[OSC.X.B],py:[OSC.Y.B],ca:[BAS.ca.B],fa:[BAS.fa.B],cb:[BAS.cb.B],fb:[BAS.fb.B]};
 /* ================= lecturas: la pantalla del osciloscopio, de frente, y las de los otros aparatos ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La pantalla del osciloscopio, vista de frente');const FGO=fig('',RZ),CAPO=FGO.lastChild;
-const PIN=mkPin('pinO','','La pantalla del osciloscopio',{cls:'lect fix',draw(br){const p=OSC.pan(),v=TUB.visible;TUB.visible=false;drawOrtho(rectIn(RZ,br,2),p.c,p.n.clone().negate(),p.u,HS.sw-.0006,{near:.0035,far:.0060,bg:new THREE.Color('#22302e')});TUB.visible=v}});PIN.el.append(FGO);new MutationObserver(()=>mcSync()).observe(FGO,{attributes:true,attributeFilter:['class']});
-const PIC=mkPin('pinL','','Lo que marcan los otros aparatos',{cls:'lect fix lcds'}),FGG=fig('Generador',BAS.D.dom()),FGF=fig('Fuente <i>A</i> y fuente <i>B</i>',BAS.P.dom()),FGM=fig('Polímetro',MUL.L.dom());PIC.el.append(FGG,FGF,FGM);// en la parte de la fuente no se usa el osciloscopio: su recuadro no se enseña
-const vent=f=>{PIN.el.style.display=f?'none':'';FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La pantalla del osciloscopio, vista de frente');const FGO=repite(fig('Pantalla',RZ),()=>{const p=OSC.pan();return {c:p.c,u:p.u,v:p.u.clone().cross(p.n),h:HS.sw/10.4}},0,[9,12]);
+const PIN=mkPin('pinO','','La pantalla del osciloscopio',{cls:'lect fix',draw(br){const p=OSC.pan(),v=TUB.visible;TUB.visible=false;drawOrtho(rectIn(RZ,br,2),p.c,p.n.clone().negate(),p.u,HS.sw-.0006,{near:.0035,far:.0060,bg:new THREE.Color('#22302e')});TUB.visible=v}});PIN.el.append(FGO);
+const PIC=mkPin('pinL','','Lo que marcan los otros aparatos',{cls:'lect fix lcds'}),FGG=repite(fig('Generador',BAS.D.dom()),BAS.D),FGF=repite(fig('Fuente <i>A</i> y fuente <i>B</i>',BAS.P.dom()),BAS.P),FGM=repite(fig('Polímetro',MUL.L.dom()),MUL.L);PIC.el.append(FGG,FGF,FGM);// en la parte de la fuente no se usa el osciloscopio: su recuadro no se enseña
+const vent=f=>{FGO.style.visibility=f?'hidden':'';FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
 ventanitas([PIN,PIC],{port:[['vfi'],['vsi','vfd','viz']],movil:[['vfi'],['vsd','vfd','vde']],tumb:[['vfi','vsi'],['vsi','vfd','vde']]});{const f0=fitV0;fitV0=()=>{const p=S.part===2;if(p)vent(false);const r=f0();if(p)vent(true);return r}} // el encuadre, el mismo en las tres partes
 /* ================= panel ================= */
 partes([['I','frecuencia'],['II','tensión'],['III','fuente']],()=>S.part,setPart);
 // cuatro deslizadores, distintos en cada parte
-const sl=(l,n,k,a,b,s,f)=>({l:()=>l,n,a,b,s,f,g:()=>S[k],w:k==='td'?setTd:k==='vd'?setVd:v=>setM(k,v),hl:k}),pq=(a,b,g='')=>a+(g?'<span class="gq">'+g+'</span>':'')+'<span class="pq">'+b+'</span>',
- SLS=[[sl(pq('Frec','uencia','.'),'Rueda de la frecuencia del generador','fx',.095,1.1,.005,.001),sl(pq('Tiempo','/div'),'Base de tiempos del osciloscopio','td',0,19,1,1),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],
- [sl('Amplitud','Amplitud del generador','am',0,1,.005,.01),sl(pq('Voltios','/div'),'Sensibilidad del canal I','vd',0,11,1,1),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],
+const porD=i=>capT()[i].replace(' ','&nbsp;')+'<small>/div</small>',sl=(l,n,k,a,b,s,f)=>({l:()=>l,n,a,b,s,f,g:()=>S[k],w:k==='td'?setTd:k==='vd'?setVd:v=>setM(k,v),hl:k}),pq=(a,b,g='')=>a+(g?'<span class="gq">'+g+'</span>':'')+'<span class="pq">'+b+'</span>',
+ SLS=[[sl(pq('Frec','uencia','.'),'Rueda de la frecuencia del generador','fx',.095,1.1,.005,.001),Object.assign(sl('','Base de tiempos del osciloscopio','td',0,19,1,1),{l:()=>porD(0)}),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],
+ [sl('Amplitud','Amplitud del generador','am',0,1,.005,.01),Object.assign(sl('','Sensibilidad del canal I','vd',0,11,1,1),{l:()=>porD(1)}),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],
  [sl('<i>A</i> grueso','Fuente A, ajuste grueso','ca',0,20,.05,.1),sl('<i>A</i> fino','Fuente A, ajuste fino','fa',-.5,.5,.005,.01),sl('<i>B</i> grueso','Fuente B, ajuste grueso','cb',0,20,.05,.1),sl('<i>B</i> fino','Fuente B, ajuste fino','fb',-.5,.5,.005,.01)]];
 for(let i=0;i<4;i++)mcSl(()=>SLS[S.part][i]);
-const dos=(a,b)=>'<span class="two">'+a+'<br>'+b+'</span>',polT=()=>{const p=podP(MUL.pos);return '<span>V <small>'+p.sy+' '+p.lab+'</small></span>'},verP=()=>{if(WIN)WIN.hide();zoomTo('mul',...MUL.vista())},amp=()=>{agranda(RZ,PIN);mcSync()};
-mcActs([{go:true,h:()=>S.part===2?dos(S.ou?'Apagar':'Encender','salidas'):FGO.classList.contains('gra')?dos('Reducir','pantalla'):dos('Ampliar','pantalla'),on(){S.part===2?setB('ou'):amp()}},
+const dos=(a,b)=>'<span class="two">'+a+'<br>'+b+'</span>',polT=()=>{const p=podP(MUL.pos);return '<span>V <small>'+p.sy+' '+p.lab+'</small></span>'},verP=()=>{if(WIN)WIN.hide();zoomTo('mul',...MUL.vista())},amp=()=>{if(WIN)WIN.hide();zoomTo('pan',...vP());mcSync()};
+mcActs([{go:true,h:()=>S.part===2?dos(S.ou?'Apagar':'Encender','salidas'):zb&&zb.key==='pan'?dos('Volver al','montaje'):dos('Ampliar','pantalla'),on(){S.part===2?setB('ou'):amp()}},
  {h:()=>S.part===0?'<span><i>f</i> ÷ 10</span>':S.part===1?'−20 dB':dos('Fuente A','en '+(S.ma?'V':'mA')),on(){S.part===0?setRg(-1):setB(S.part===1?'a1':'ma')},act:()=>S.part===1&&S.a1},
  {h:()=>S.part===0?'<span><i>f</i> × 10</span>':S.part===1?'−20 dB':dos('Fuente B','en '+(S.mb?'V':'mA')),on(){S.part===0?setRg(1):setB(S.part===1?'a2':'mb')},act:()=>S.part===1&&S.a2},
  {h:polT,on:verP}]);

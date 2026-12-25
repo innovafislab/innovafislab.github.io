@@ -39,7 +39,7 @@ function setGa(v){v=Math.round(cl(v,0,5));if(v!==S.ga){amg('ga',v,AMP.A);SON.mue
 function setTc(v){v=Math.round(cl(v,0,4));if(v!==S.tc){amg('tc',v,AMP.T);SON.muesca(AMP.g.position,.9,1.1)}}
 function setZe(v){v=Math.round(cl(v,-20,20)*10)/10;if(v!==S.ze){amg('ze',v,AMP.Z);}}
 // el botón blanco descarga el condensador de la entrada
-let tB=0;function boton(){corre();desdeY();D.bo=1;AMP.pulsa(1);reparte();SON.boton(AMP.g.position,.8);clearTimeout(tB);tB=setTimeout(()=>{corre();D.bo=0;AMP.pulsa(0);sig()},260);sig()}
+let tB=0;function boton(mu){corre();desdeY();D.bo=1;AMP.pulsa(1);reparte();if(mu!==1)SON.boton(AMP.g.position,.8);clearTimeout(tB);tB=setTimeout(()=>{corre();D.bo=0;AMP.pulsa(0);sig()},260);sig()}
 /* ----- posturas de las piezas ----- */
 const lerp=(a,b,t)=>a+(b-a)*t,QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1);
 const tumba=(x,z,a,g)=>MX(x,.0049,z,0,a,g?Math.PI:0); // clavija echada en la mesa; a: hacia dónde queda el cable (0, hacia delante); g: vuelta del otro lado
@@ -103,9 +103,9 @@ const HAC={tierra:['py','y','Y'],carga:['pg','g','G'],mide:['pn','n','N']};
 function haz1(q){if(D.rel)return;if(D.mv){D.cola=q;mcSync();return}if(q==='carga'&&S.part)return;D.mv={q,p:HAC[q][0],c:HAC[q][1],k:HAC[q][2],t:0,s:0,B:null};sig()}
 const TA=.80,TT=.42;
 function viaje(dt){const m=D.mv;if(!m)return false;const a=m.t;m.t+=dt;const t=m.t,s=t<TA?t/TA:t<TA+TT?1:1-(t-TA-TT)/TA;m.s=cl(s,0,1);const P=POS[m.p],k=quien();PZ[m.p].pon(entre(P.r(),P.t(k),m.s,m.p==='pn'?{m:LAY[LK].vn}:{}));cable(m.k);
- if(a<TA&&t>=TA){corre();const V=Math.abs(Vhv());desdeY();D.con=m.c;D.fk=1+cl(gauss(),-2.5,2.5)*.0055;if(m.c==='n'){const q=quien();S.Q[q]=S.Q[q]*D.fk}if(m.c==='g')chispa(V);reparte();S.ul=m.q;SON.tope(PZ[m.p].g.position,.6);if(m.q==='tierra')boton();sig()}
+ if(a<TA&&t>=TA){corre();const V=Math.abs(Vhv());desdeY();D.con=m.c;D.fk=1+cl(gauss(),-2.5,2.5)*.0055;if(m.c==='n'){const q=quien();S.Q[q]=S.Q[q]*D.fk}if(m.c==='g')chispa(V);reparte();S.ul=m.q;if(m.q==='tierra')boton(1);sig()}
  if(a<TA+TT&&t>=TA+TT){corre();D.con='';sig()}
- if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.capsula(PZ[m.p].g.position,.6);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}if(BAKE.done)BAKE.request(520);sig()}return true}
+ if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.capsula(PZ[m.p].g.position,.4);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}if(BAKE.done)BAKE.request(520);sig()}return true}
 // una chispa pequeña salta entre la punta y la esfera justo antes de tocarse, si hay tensión de sobra
 function chispa(V){if(V<1.5)return;const m=D.mv,p=hacia(PZ[m.p].W,0,0,-ESPL),c=cen(quien());CHI.position.copy(p.lerp(c,.002/p.distanceTo(c)));CHI.scale.setScalar(.004+.0013*V);D.ch=performance.now();CHI.visible=true;SON.chispa(CHI.position,cl(.15+.085*V,0,1))}
 function apagaC(){if(!CHI.visible)return false;if(performance.now()-D.ch>90)CHI.visible=false;return true}
@@ -142,7 +142,7 @@ const HLG={V:[SAT.V.B]};
 RF.hide.push(ESM[1].B.casters.find(q=>q.material===efAc),CAV.H.casters.find(q=>q.material===efMa));
 /* ================= lectura ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
-const PIN=mkPin('pinL','','Lo que marcan el amplificador y la tensión de la fuente',{cls:'lect fix lcds'}),F2=fig('Fuente, <i>V</i><sub>2</sub> (kV)',SAT.L.dom()),F3=fig('Fuente, <i>V</i><sub>2</sub>',MV2.L.dom());PIN.el.append(fig('Amplificador, <i>V</i><sub>1</sub>',MV1.L.dom()),F2,F3);
+const PIN=mkPin('pinL','','Lo que marcan el amplificador y la tensión de la fuente',{cls:'lect fix lcds'}),F2=repite(fig('Fuente, <i>V</i><sub>2</sub> (kV)',SAT.L.dom()),SAT.L),F3=repite(fig('Fuente, <i>V</i><sub>2</sub>',MV2.L.dom()),MV2.L);PIN.el.append(repite(fig('Amplificador, <i>V</i><sub>1</sub>',MV1.L.dom()),MV1.L),F2,F3);
 // en la parte II, la tensión se lee en el polímetro naranja
 MC.push(()=>{const p=S.part;if(F2._p===p)return;F2._p=p;F2.style.display=p?'none':'';F3.style.display=p?'':'none'});
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});

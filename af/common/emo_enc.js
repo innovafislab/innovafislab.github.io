@@ -1,0 +1,19 @@
+/* ================= el encuadre en el móvil en vertical ================= */
+// El motor (fit.js) reserva, para cada fila de botones o de recuadros que pasa del centro, toda su franja, de lado a lado: en una pantalla estrecha se pierde mucho sitio. Aquí cada botón y cada recuadro reserva solo su hueco (hasta el borde de arriba o de abajo que tenga más cerca), y el montaje puede bajar por al lado. Se queda la vista más cercana en la que ningún punto del montaje cae en un hueco reservado ni fuera del cuadro, centrada en lo que sobra
+{const f0=fitDesk,ME=new Map();let P0=null;fitDesk=v=>{const a=f0(v);if(!a||!TALL||!PM()||!DESK.pts)return a;const br=box.getBoundingClientRect(),W=br.width,H=br.height,m=7,R=[];
+ const mete=e=>{const q=e.getBoundingClientRect();if(!q.width||!q.height)return;const l=q.left-br.left,r=q.right-br.left,t=q.top-br.top,b=q.bottom-br.top,ar=(t+b)/2<H/2;R.push([(l-m)/W*2-1,(r+m)/W*2-1,ar?1-(b+m)/H*2:-9,ar?9:1-(t-m)/H*2])};
+ for(const e of document.querySelectorAll('.ctls .ctl>*:not([hidden])'))if(e.offsetParent)mete(e);for(const p of PINS)if(p.zone!==false&&p.el.offsetParent)for(const f of p.el.querySelectorAll('figure'))mete(f);
+ const PA=DESK.pts.concat(DESK.extra,DESK.more?DESK.more():[]),key=[W,H,v.az,v.el,PA.length].concat(R.map(r=>r.map(q=>q.toFixed(3)).join(':'))).join('|');if(P0!==DESK.pts){P0=DESK.pts;ME.clear()}const g0=ME.get(key);if(g0)return Object.assign({},g0,{tg:g0.tg.clone()});
+ const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),ky=1/Math.tan(CAM.fov*Math.PI/360),kx=ky/CAM.aspect,C=new Map();
+ // de los puntos que caen casi en el mismo sitio basta el más cercano a la cámara
+ for(const p of PA){const x=p.x*ca-p.z*sa,y=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(x*140)*4096+Math.round(y*140),q=C.get(k);if(!q||g>q[2])C.set(k,[x,y,g])}
+ const Q=[...C.values()],n=Q.length,X=new Float64Array(n),Y=new Float64Array(n),G=new Float64Array(n);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;Q.forEach((q,i)=>{X[i]=q[0];Y[i]=q[1];G[i]=q[2];x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
+ const mx=1-2*7/W,mt=1-2*7/H,z=R.length;
+ // cuánto se sale o se mete donde no debe el punto que peor queda, mirando a (u, w) desde la distancia d; en cuanto pasa de tope, basta (y ese punto pasa delante, porque suele ser el que falla también en las demás)
+ const mal=(u,w,d,tope)=>{let s=0;for(let i=0;i<n;i++){const f=d-G[i];if(f<.15)return 9;const x=(X[i]-u)*kx/f,y=(Y[i]-w)*ky/f;let e=Math.max(Math.abs(x)-mx,Math.abs(y)-mt,0);for(let j=0;j<z;j++){const r=R[j];if(x>r[0]&&x<r[1]&&y>r[2]&&y<r[3])e=Math.max(e,Math.min(x-r[0],r[1]-x,y-r[2],r[3]-y))}if(e>s){s=e;if(s>tope){const h=i>>2;if(h!==i)for(const V of[X,Y,G]){const t=V[i];V[i]=V[h];V[h]=t}return s}}}return s},EPS=.004;
+ const cabe=(d,u0,w0)=>{let b=[u0,w0,mal(u0,w0,d,9)];if(b[2]<=EPS)return b;let su=(x1-x0)*.5,sw=(y1-y0)*.5;for(let k=0;k<4;k++){const [cu,cw]=b,N=k?4:9;for(let i=-N;i<=N;i++)for(let j=-N;j<=N;j++){const u=cu+su*i/N,w=cw+sw*j/N,e=mal(u,w,d,b[2]);if(e<b[2])b=[u,w,e]}if(b[2]<=EPS)return b;su*=.30;sw*=.30}return null};
+ let gm=1e9;for(let i=0;i<n;i++)gm=Math.min(gm,G[i]);let hi=a.m,lo=Math.min(hi*.9,gm+Math.max((x1-x0)/2*kx/mx,(y1-y0)/2*ky/mt)),mejor=null,u=(x0+x1)/2,w=(y0+y1)/2;for(let k=0;k<12&&hi-lo>.004*hi;k++){const d=k?(lo+hi)/2:hi,q=cabe(d,u,w);if(q){hi=d;mejor=q;u=q[0];w=q[1]}else if(!k)break;else lo=d}
+ if(!mejor||hi>a.m*.995){ME.set(key,Object.assign({},a,{tg:a.tg.clone()}));return a}
+ const d0=hi*1.002,med=(f,c,s)=>{const t=s/40;let l=c,h=c;while(l-t>c-s&&f(l-t)<=EPS)l-=t;while(h+t<c+s&&f(h+t)<=EPS)h+=t;return (l+h)/2};
+ w=med(q=>mal(u,q,d0,EPS),w,(y1-y0)/2);u=med(q=>mal(q,w,d0,EPS),u,(x1-x0)/2);
+ const c=V3(u*ca-w*se*sa,w*ce,-u*sa-w*se*ca),s=se>.15?((SCN.ty??.10)-c.y)/se:0,o={az:v.az,el:v.el,dist:d0-s,m:d0,alto:a.alto,tg:c.addScaledVector(V3(ce*sa,se,ce*ca),s)};ME.set(key,Object.assign({},o,{tg:o.tg.clone()}));return o}}
