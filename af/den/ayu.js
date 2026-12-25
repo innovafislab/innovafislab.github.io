@@ -1,1 +1,28 @@
-/* la ayuda: por escribir */
+/* ================= la ayuda: qué es cada cosa ================= */
+ayuda({AP:{
+ bal:{n:'Balanza de Mohr',p:[BAL,BRB,JI[0].B,JI[1].B],d:'Mide la densidad de un líquido por lo que empuja. El flotador es siempre el mismo: cuanto más denso es el líquido, más lo levanta y más hay que correr las pesas para compensarlo.'},
+ tub:{n:'Tubo con el líquido',sol:true,z:zCil('y',TY0,TH1,TRO,TX,0,SC),i:()=>D.lq,d:['Tiene glicerol, un líquido transparente, más denso que el agua y mucho más espeso. Se usa en jabones y en jarabes. Como es tan espeso, el brazo se mueve despacio y se para enseguida.','Tiene agua. Al calentarla se dilata cada vez más por cada grado: por eso su densidad no baja en línea recta, como la del glicerol.']},
+ cub:{n:'Cuba',sol:true,z:zCaja(BCX-BHX-BT,BCX+BHX+BT,.001,BH,BCZ-BHZ-BT,BCZ+BHZ+BT,SC),d:'Un baño de agua que rodea el tubo. El agua cambia de temperatura poco a poco y por igual en todas partes: así el líquido que se mide está todo a la misma.'},
+ tmo:{n:'Termostato',p:[TMO,TKB,LKB,TEC.B],d:'Calienta el agua de la cuba y la mantiene a la temperatura elegida. Mide sin parar: si falta calor, enciende sus calentadores; si sobra, los apaga.'}},
+L:{
+ flo:{a:'bal',p:[FLO],n:1,t:'Flotador',d:'De vidrio, con perdigones de plomo dentro para que se hunda. Su peso ya está compensado en la balanza, así que lo único que la mueve es el empuje del líquido.'},
+ hil:{a:'bal',p:[HIL],t:'Hilo',d:'Muy fino, para que el líquido no lo empuje también a él.'},
+ bra:{a:'bal',p:[BRB],t:'Brazo',d:'Un balancín: de un extremo cuelga el flotador, y las pesas corren a lo largo. Al mover una pesa cambia su palanca y no su peso, como cuando te acercas al centro en un balancín del parque.'},
+ reb:{a:'bal',p:[BRB],z:zCaja(-.0620,.2050,-.0032,.0086,-.002,.002,BRA),t:'Regla de abajo',d:'De 0 a 2 g/cm³, con una muesca cada 0,1. La pesa mayor cae siempre dentro de una muesca, y por eso en ella no hay que estimar nada.'},
+ rea:{a:'bal',p:[BRB],z:zCaja(-.0625,.1820,YF-.0032,YF+.0032,-.002,.002,BRA),t:'Regla de arriba',d:'De 0 a 0,2 g/cm³, con una raya cada 0,001. Se lee en el alambre de la pesa menor, y aquí sí se aprecia media división.'},
+ j0:{a:'bal',p:[JI[0].B],n:1,t:'Pesa mayor',d:'Una horquilla de alambre grueso. Cuanto más cerca del flotador se pone, más densidad marca. Primero se busca su muesca y después se afina con la otra.'},
+ j1:{a:'bal',p:[JI[1].B],n:1,t:'Pesa menor',d:'Pesa diez veces menos que la mayor, y por eso afina diez veces más. Lo que marca se suma a lo de la otra.'},
+ cuc:{a:'bal',p:[BRB,BAL],z:zCaja(-.0050,.0050,-.0066,.0014,-.0140,.0140,()=>BRA),n:1,t:'Cuchilla',d:'El borde afilado de acero sobre el que se apoya el brazo. Si girara en un eje normal, el rozamiento lo pararía antes de llegar a su sitio.'},
+ fie:{a:'bal',p:[BRB,BAL],z:[zCaja(.1800,.1994,YF-.0034,YF+.0034,-.002,.002,BRA),zCaja(PX+XF-.0004,PX+XF+.0110,PY+YF-.0024,PY+YF+.0024,-.0024,.0024,SC)],n:1,t:'Fiel',d:'Dos puntas enfrentadas: la del brazo, que se mueve, y la roja, que está fija. Cuando quedan a la misma altura, el brazo está horizontal y ya se puede leer.'},
+ tar:{a:'bal',p:[BRB],z:zCaja(-.0385,-.0245,-.0255,-.0115,.0012,.0100,BRA),t:'Tornillo de tarar',d:'Se ajusta antes de empezar, con el flotador en el aire y las pesas en 0, hasta que las dos puntas quedan enfrentadas. Así el peso del flotador no entra en la cuenta.'},
+ niv:{a:'bal',p:[BAL],z:zCil('y',0,.0420,.0100,.2170,.0080,SC),t:'Tornillo de nivelar',d:'Sube o baja este pie hasta que la balanza queda derecha.'},
+ ter:{a:'tub',p:[TER.g],t:'Termómetro del tubo',d:'Es el que se apunta: marca la temperatura del líquido que se mide, con una raya cada 0,5 °C.'},
+ teb:{a:'cub',p:[TEB.g],t:'Termómetro de la cuba',d:'Marca la temperatura del agua de fuera. Cuando los dos termómetros dicen lo mismo, el líquido ya se ha calentado del todo.'},
+ bom:{a:'cub',sol:true,z:zCil('y',.0225,.0960,RSE+.0040,TMX,TMZ,SC),t:'Calentadores, bomba y serpentín',d:'Lo que hay bajo el agua. Unas resistencias la calientan y una bomba la mueve sin parar. Por el tubo enrollado se puede hacer pasar agua fría del grifo, para enfriar la cuba.'},
+ tkn:{a:'tmo',p:[TKB],t:'Mando de la temperatura',d:'Elige la temperatura de la cuba. El termostato calienta, pero no enfría: por eso se empieza por la más baja y se va subiendo.'},
+ lkn:{a:'tmo',p:[LKB],t:'Límite de seguridad',d:'Corta la calefacción si el agua llega a esa temperatura, aunque falle todo lo demás. La cuba es de plástico: déjalo en 60 °C.'},
+ son:{a:'tmo',p:[TEC.B],t:'Interruptor',d:'Enciende y apaga el termostato entero, también la bomba.'},
+ pil:{a:'tmo',p:()=>LEDS,t:'Pilotos',d:'El naranja se enciende cuando está calentando. El rojo, cuando ha saltado el límite de seguridad.'},
+ fem:{a:'bal',p:[ARR[0].g],si:()=>AUGON,n:1,t:'El empuje',d:'Lo que el líquido empuja al flotador hacia arriba: el peso del líquido que cabría en su sitio. Si se calienta, ese líquido pesa menos y el empuje baja.'},
+ fp0:{a:'bal',p:[ARR[1].g],si:()=>AUGON,n:1,t:'El peso de la pesa mayor',d:'No cambia nunca. Lo que cambia es la distancia al apoyo: cuanto más lejos, más fuerte gira el brazo.'},
+ fp1:{a:'bal',p:[ARR[2].g],si:()=>AUGON,n:1,t:'El peso de la pesa menor',d:'Diez veces menor que el de la otra pesa. En el mismo sitio, compensa diez veces menos.'}}});
