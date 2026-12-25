@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """flu_mue.py [práctica…]: las grabaciones que lleva cada práctica de Acústica y Fluidos → af/<práctica>/mue.js. Se vuelve a pasar si cambia lo que suena en su s.js.
-Son de dominio público (CC0: Kenney, OpenGameArt y freesound) y salen de las que ya prepararon Electromagnetismo (emo_mue.js, con emo-banco/mue.py) y Cuántica (cua_mue.js, con oido/cua_mue.py). Cada página lleva solo las que usa. Las propias (gotas sueltas y un tapón que sale) están en common/flu_gra.js, que se rehace con
+Son de dominio público (CC0: Kenney, OpenGameArt y freesound) y salen de las que ya prepararon Electromagnetismo (emo_mue.js, con emo-banco/mue.py), Ampliación (amp_mue.js, con amp_mue.py) y Cuántica (cua_mue.js, con oido/cua_mue.py). Cada página lleva solo las que usa. Las propias (gotas sueltas y un tapón que sale) están en common/flu_gra.js, que se rehace con
  python3 flu_mue.py haz <carpeta>: la de github.com/zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt, CC0), con skippy-fish-water-sound-collection y fantasy-sound-effects-tinysized-sfx
 MUE = {nombre: [ganancia, [mp3 en base64, …]]}; la ganancia las deja con la sonoridad de la pieza calculada a la que sustituyen (motor/son.js), y así la fuerza v de SON.golpe significa lo mismo en todas"""
 import sys,re,json,os,subprocess,base64,numpy as np
 from scipy.signal import butter,sosfilt,lfilter
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ);SR=44100
 # nombre: [archivo, pieza, sonoridad que debe tener (dB, ponderación K, los 60 ms más fuertes)]
-P={'boton':['emo_mue.js','boton',-23],'bascula':['emo_mue.js','bascula',-22],'muesca':['emo_mue.js','muesca',-24],'dial':['emo_mue.js','dial',-24],'rele':['cua_mue.js','rele',-24],
- 'gota':['flu_gra.js','gota',-22],'corcho':['flu_gra.js','corcho',-17],'tope':['emo_mue.js','tope',-18],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
-def lee(f):t=open(os.path.join(AQ,f),encoding='utf8').read();return json.JSONDecoder().raw_decode(t[t.index('MUE=')+4:])[0]
+# Las teclas, los selectores, los interruptores, el relé y los topes son los «toques blandos» de Ampliación (amp_mue.py blando: sin agudos por encima de 1 o 2 kHz). Con los de Electromagnetismo, de 4 a 9 kHz, el profesor dijo que sonaban metálicos, «como de bolígrafo»
+P={'boton':['amp_mue.js','boton',-25.5],'bascula':['amp_mue.js','bascula',-26.5],'muesca':['amp_mue.js','muesca',-28],'dial':['amp_mue.js','dial',-26.5],'rele':['amp_mue.js','palanca',-26],
+ 'gota':['flu_gra.js','gota',-22],'corcho':['flu_gra.js','corcho',-17],'tope':['amp_mue.js','tope',-22],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
+def lee(f):t=open(os.path.join(AQ,f),encoding='utf8').read();return json.JSONDecoder().raw_decode(t[re.search(r'const MU[AE]=',t).end():])[0]
 def dec(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','1','-ar',str(SR),'-f','f32le','-'],input=base64.b64decode(b),capture_output=True).stdout,np.float32).astype(float)
 def sonor(x):
     G=10**(4/20);Q=.7072;w=np.tan(np.pi*1681/SR);B=G**.4996;a0=1+w/Q+w*w;y=lfilter([(G+B*w/Q+w*w)/a0,2*(w*w-G)/a0,(G-B*w/Q+w*w)/a0],[1,2*(w*w-1)/a0,(1-w/Q+w*w)/a0],sosfilt(butter(2,38,'hp',fs=SR,output='sos'),np.pad(x,(0,4000))));n=int(.06*SR);return 10*np.log10(np.convolve(y**2,np.ones(n)/n,'same').max()+1e-12)
