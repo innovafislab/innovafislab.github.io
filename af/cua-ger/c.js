@@ -28,9 +28,9 @@ function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D
 function layout(){const l=LY();FUE.position.set(l.fue[0],0,l.fue[1]);FUE.rotation.y=l.fue[2];SOP.position.set(l.sop[0],0,l.sop[1]);NUZ.position.y=WOB.position.y=l.yc;POL.at(...l.pol);const [x,z,a]=l.pol;MESA_R.position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);MESA_R.rotation.y=a;CBS.S.g.visible=!TALL;CBS.T.g.visible=TALL;wSync()}
 function wSync(){const w=GOL.t<4;WOB.rotation.set(w?GOL.y(11,5,.010,.4):0,w?GOL.y(17,7,.004):0,w?GOL.y(8,3.2,.0085):0);
  MDD.set(D.sD||'off');const o=S.on;[o&&S.h,o&&!S.t,o&&S.t].forEach((v,i)=>{MLD[i][0].g.visible=!v;MLD[i][1].g.visible=!!v});FLD[0].g.visible=!o;FLD[1].g.visible=!!o;POL.pon(S.md,!!S.mo,D.sM);
- PDB.g.position.z=(S.t?0:-.0046)-.0014*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.rotation.x=o?-.15:.15;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t;const p=PDI[S.md],q='Polímetro ('+p.un+')';if(CAPP.textContent!==q)CAPP.textContent=q}
+ PDB.g.position.z=(S.t?0:-.0046)-.0014*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.rotation.x=o?-.15:.15;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t}
 
-const CAPM=document.createElement('figcaption'),CAPP=document.createElement('figcaption');
+const CAPM=document.createElement('figcaption');
 const sig=()=>{electr();pant();mcSync();invalidate()};
 function setI(v){v=cl(Math.round(v*100)/100,-IPM,IPM);if(v===S.ip)return;S.ip=v;sig()}
 function setP(k,v,a,b){v=cl(v,a,b);if(v===S[k])return;S[k]=v;sig()}
@@ -66,8 +66,9 @@ tag(MOB,'mod');MDP.userData={k:'mod',pick:true,noFit:true};tag(PLM,'mod');tag(PL
 for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FBM,'fbt',FUE]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(q);m.userData={pick:true,k,noFit:true};p.add(m)}
 const HLG={ip:[KNI.B],pol:[POL.KB]};
 
-/* ================= las dos pantallas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas del módulo y del polímetro, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAPM,MDD.dom()),fig(CAPP,POL.D.dom()));{const [a,b]=PIN.el.querySelectorAll('canvas');sobra(a,MDP);sobra(b,POL.P)}
+/* ================= la pantalla del módulo, de cerca ================= */
+// Las cifras del polímetro se leen en él también en el móvil; las del módulo son pequeñas
+const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','La pantalla del módulo, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAPM,MDD.dom()));sobra(PIN.el.querySelector('canvas'),MDP);
 
 /* ================= portadores y corriente (vista añadida: en el laboratorio no se ve) ================= */
 // En el cristal, los portadores: electrones (puntos claros), que van hacia el extremo positivo, y huecos (aros anaranjados), hacia el negativo. Cuanto más caliente, más hay; como la corriente es la misma, avanzan más despacio. Por las pistas solo van electrones. Detrás, el calor del meandro; y por los cables negros, la corriente alterna de la fuente, que va y viene

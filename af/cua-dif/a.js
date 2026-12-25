@@ -15,5 +15,5 @@ const CBL=new Body(SC);{const F=FUE.g.matrixWorld.clone(),T=HOL.matrixWorld.clon
  {const q=mul(F,FUE.red),p=V3(0,0,.05).applyMatrix4(q);cableRed(CBL,q,[[p.x+.02,-.300],[p.x+.03,-.360]])}CBL.done();sinTocar(CBL)}
 /* ================= el calibre ================= */
 // En reposo, tumbado en la mesa; en la ventana de medida, apoyado en la ampolla, delante de la pantalla
-CAL_T.position.set(CAX,.0002,CAZ);CAL_T.rotation.set(-Math.PI/2,0,-.10);const CAL_D=new THREE.Group();TUG.add(CAL_D);
-FOCO.rs=.038;FOCO.at=()=>V3(0,0,.0480).applyMatrix4(TUG.matrixWorld);
+const CAL_D=new THREE.Group();TUG.add(CAL_D);
+FOCO.rs=.038;FOCO.br=.15;FOCO.at=()=>V3(0,0,.0480).applyMatrix4(TUG.matrixWorld);

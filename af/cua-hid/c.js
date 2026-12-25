@@ -30,7 +30,7 @@ function wSync(){FAT.D.set(Math.max(0,D.kv*(S.sp===2?1:.5)).toFixed(1).padStart(
 function layout(){sitio();monta(S.k);SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FAT.k.g),tub:()=>V3(0,YT,ZT)};
-SON.capa('roz',{r:'roz',vel:1,f:[['highpass',900],['lowpass',7000]],g:.24,t:.5,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
+SON.capa('roz',{f:[['lowpass',1700]],g:.030,p:()=>PSO.w(CUR[D.ci||0].g)}); // el cursor de plástico, por el canto de la regla
 SON.cada(dt=>{D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 // cambio de tubo: uno sale de sus brazos y se deja en la mesa; el otro se coge y entra
 function sTubo(){const p=PSO.tub(),m=V3(MES[0],0,MES[1]);SON.metal(p,.34,1.15);SON.cristal(p,.26,.92,.05);SON.madera(m,.45,1.1,.34);SON.cristal(m,.30,1,.35);SON.cristal(m,.22,1.08,.56);SON.metal(p,.36,1,.86);SON.metal(p,.26,1.2,.95)}
@@ -45,7 +45,7 @@ function applyState(){D.cam=0;D.v=0;D.kv=S.kv;D.i=luce(D.kv);D.lz=S.lz;FAT.k.g.r
 function reinicio(){const k=S.k;S=initState();if(k!==S.k)LUCES.a();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('xt',326,334)&&n('D',496,504)&&n('gk',595,605))||!Array.isArray(s.c))return;LAB={xt:+x.xt,D:+x.D,gk:+x.gk};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={k:s.k?1:0,kv:f(s.kv,0,KVM,KV0),sp:[0,1].includes(s.sp)?s.sp:2,c:s.c.slice(0,2).map((v,i)=>f(v,...CMN[i],initState().c[i])),lz:s.lz?1:0}}
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.42,.30],T:[.62,.34],P:[.42,.28]};
+const VW={S:[.42,.30],T:[.30,.42],P:[.42,.28]};
 const UPZ=V3(0,0,1),fueV=()=>{const p=PSO.w(FAT.g,0,.095,0);return [p,.42,FAT.g.rotation.y,.16]};
 const KEYS={fue:{dbl:fueV},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){unToque(()=>MED.show())},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){unToque(()=>MED.show())},tal:()=>box.clientWidth>1.1*box.clientHeight,dbl:()=>KEYS.red.tal()?[V3(0,YT,ZS+.477),.058,0,0]:[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(.02,YR,ZS),.46,.30,.12]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
 for(const i of[0,1])KEYS['cu'+i]={grab(h){const c=h.point.clone(),p=planePt(UPZ,c);if(!p)return null;const o=S.c[i]-p.x*1000;return {move(){const q=planePt(UPZ,c);if(q)setC(i,Math.round((o+q.x*1000)*2)/2)}}},dbl:()=>[V3(mm(S.c[i]-LAB.xt),YR,ZS),.22,0,.06]};
@@ -102,7 +102,7 @@ const DWN=V3(0,-1,0),DER=V3(1,0,0),FRE=V3(0,0,-1),ARR=V3(0,1,0),fig=(t,el,c)=>{c
 const vDis=q=>{const h=32;SALA.con(.62,()=>drawOrtho(q,V3(RMX,.0060,ZS+mm(LAB.D)),DWN,DER,mm(h*q.w/Math.max(1,q.h)),{near:.374,far:.02}))},
 // la regla del tubo, de frente, junto al cursor i. e: el elemento, que se puede ampliar
  vCur=(q,i,e={})=>{const z=e._z||1,h=30,w=h*q.w/Math.max(1,q.h);SALA.con(.62,()=>drawOrtho(q,V3(mm(S.c[i]-LAB.xt+(e._px||0)*w),YR+mm(13.6-(e._py||0)*h),ZS),FRE,ARR,mm(w/z),{near:.018,far:.02}))};
-const RZ1=rz('Lo que se ve mirando el tubo por la red: la regla y, sobre ella, las rayas de colores','r1'),RZ2=rz('La regla de madera, en centímetros, donde la corta el disco de la red','r2'),PIN=mkPin('pinL','','Lo que se ve por la red y la distancia a la que está',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vRed(q,0,0,Math.max(556,372*q.w/Math.max(1,q.h)));vDis(rectIn(RZ2,br))}}),VEN=ventanitas(PIN);
+const RZ1=rz('Lo que se ve mirando el tubo por la red: la regla y, sobre ella, las rayas de colores','r1'),RZ2=rz('La regla de madera, en centímetros, donde la corta el disco de la red','r2'),PIN=mkPin('pinL','','Lo que se ve por la red y la distancia a la que está',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vRed(q,0,0,Math.max(556,372*q.w/Math.max(1,q.h)));vDis(rectIn(RZ2,br))}}),VEN=ventanitas(PIN,{tumb:['viz','vfi']});
 PIN.el.append(fig('Por la red',RZ1),fig('Distancia <i>d</i>, en la regla',RZ2));sobra(RZ1,()=>[V3(0,YT,ZS+mm(LAB.D)),V3(0,0,1),.011]);sobra(RZ2,()=>[V3(RMX,.0060,ZS+mm(LAB.D)),ARR,mm(32*RZ2.clientWidth/Math.max(1,RZ2.clientHeight))]);
 /* ================= ventana de medida: mirar por la red ================= */
 // las reglas de abajo quedan al lado del panel de mandos, esté a la derecha o a la izquierda

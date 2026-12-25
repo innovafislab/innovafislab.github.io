@@ -34,10 +34,10 @@ function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz
  if(GOL.paso(dt)){mv=true;TUB.g.rotation.x=GOL.y(11,7,.0040);TUB.g.rotation.y=GOL.y(8.3,6,.0030)}
  if(mv)wSync();return mv}
 function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)haz()}
-function layout(){calUb();SC.updateMatrixWorld(true);wSync()}
+function layout(){const [x,z,g]=CAQ();CAL_T.position.set(x,.0002,z);CAL_T.rotation.set(-Math.PI/2,0,g);calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
-SON.capa('roz',{r:'roz',vel:1,f:[['highpass',1500],['lowpass',9000]],g:.32,t:.5,p:()=>PSO.amp()}); // la corredera del calibre
+SON.capa('roz',{f:[['lowpass',1900]],g:.030,p:()=>PSO.amp()}); // la corredera del calibre
 SON.cada(dt=>{D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D.r/40,.8)),.8+.5*Math.min(1,D.r/70),.03)});
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
@@ -50,7 +50,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n
 /* ================= vistas de partida y piezas que se manejan ================= */
 // el contorno de la base entra entero en el encuadre: la ventanita no pisa su borde
 {const P=[[-23.6,-115.7],[23.6,-115.7],[95,-78],[95,-17.6],[29,17],[-29,17],[-95,-17.6],[-95,-78]];P.forEach((a,i)=>{const b=P[(i+1)%8];for(let k=0;k<5;k++)for(const y of[8,33])DESK.extra.push(V3(mm(a[0]+(b[0]-a[0])*k/5),mm(y),-mm(a[1]+(b[1]-a[1])*k/5)).applyMatrix4(HOL.matrixWorld))})}
-const VW={S:[.06,.36],T:[-.70,.39],P:[.06,.33]};
+const VW={S:[.06,.36],T:[-.62,.42],P:[.06,.33]};
 const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
 mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),.0230,.0140,150);
 tag(FUE.B,'fue');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
@@ -66,9 +66,8 @@ function frente(u,f){const ag=AGG&&AGG.visible,k=TUB.V.uniforms.uVa.value.w;if(a
 const FNP=new THREE.Color(),vPan=(q,cx,cy,sx)=>frente(.30,()=>drawOrtho(q,enT(cx,cy,TD.R*1000),EJT.m,EJT.y,mm(sx),{near:.020,far:1.60,bg:FNP.setRGB(...[.76,.75,.73].map(v=>v*(.05+.95*D.lz)))}));
 // el nonio, de cerca; e: el elemento, que se puede ampliar
 const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:1.60,bg:FNP}))};
-const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La pantalla del tubo, vista de frente, con los anillos de difracción','r1'),PIN=mkPin('pinL','','La pantalla del tubo, de frente',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br);vPan(q,0,0,Math.max(118,118*q.w/Math.max(1,q.h)))}}),VEN=ventanitas(PIN);
-PIN.el.append(fig('La pantalla, de frente',RZ1));sobra(RZ1,()=>[enT(0,0,TD.R*1000),EJT.m.clone().negate(),mm(Math.max(118,118*RZ1.clientWidth/Math.max(1,RZ1.clientHeight)))]);
+// los anillos se ven en la propia pantalla del tubo, también en el móvil: no hay ventanitas, y solo se busca sitio para el panel
+ventanitas({el:document.createElement('div')});
 /* ================= ventana de medida: los anillos y el calibre ================= */
 function lado(){const a=mcBox.getBoundingClientRect(),b=$('.left .card').getBoundingClientRect();MED.el.classList.toggle('pl',!PM()&&a.left+a.right<b.left+b.right)}
 const VO={w:150,h:112,cx:0,cy:11,lim:[-78,78,-66,80],z0:1,zm:14,
@@ -77,7 +76,7 @@ const VO={w:150,h:112,cx:0,cy:11,lim:[-78,78,-66,80],z0:1,zm:14,
   if(d(s,s+12,-40-b,0)||d(s-2,s+41,-9,21)||d(s-6,s,15,33))return {cur:'ew-resize',move:(o=>p=>setCal(S.x,S.y,p[0]+o))(s-m[0])};
   if(d(-13,0,-40-b,33)||d(-13,Math.max(172,s+60),0,15))return {cur:'move',move:((a,c)=>p=>setCal(p[0]+a,p[1]+c,S.s))(S.x-m[0],S.y-m[1])};return null}};
 var MED=ventana({title:'La pantalla, de frente',cls:'pw',html:'<div class="zg"><div class="zi" role="img" aria-label="La pantalla del tubo vista de frente, con los anillos de difracción y el calibre apoyado en la ampolla"></div><div class="tiras"><figure class="nz"><figcaption>Nonio del calibre</figcaption><div class="vnz t0" role="img" aria-label="La regla y el nonio del calibre, de cerca"></div></figure></div></div>',
- open(){calUb();lado();VL.home();SON.metal(PSO.amp(),.20,1.3);SON.cristal(PSO.amp(),.22,.9,.02)},close(){calUb();SON.metal(V3(CAX,0,CAZ),.5);SON.madera(V3(CAX,0,CAZ),.35)},resize(){lado();VL.clamp()},
+ open(){calUb();lado();VL.home();SON.metal(PSO.amp(),.20,1.3);SON.cristal(PSO.amp(),.22,.9,.02)},close(){calUb();const [x,z]=CAQ();SON.metal(V3(x,0,z),.5);SON.madera(V3(x,0,z),.35)},resize(){lado();VL.clamp()},
  draw(br){const g=VL.geo();vPan(rectIn($('.pw .zi'),br),VL.cx,VL.cy,g.sx);const e=$('.pw .t0');vNon(rectIn(e,br),e)}});
 const VL=visor($('.pw .zi'),VO);zoomable($('.pw .t0'),invalidate);
 /* ================= el camino de los electrones (vista añadida) ================= */

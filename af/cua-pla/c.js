@@ -46,14 +46,12 @@ function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.
  OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
 function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.mo);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
- const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});
- const a=PDI[S.d1],b=PDI[S.d2],t='Salida ('+a.un+')',u='Tensión <i>U</i> ('+b.un+')';if(CAP1._t!==t)CAP1.innerHTML=CAP1._t=t;if(CAP2._t!==u)CAP2.innerHTML=CAP2._t=u}
-const CAP1=document.createElement('figcaption'),CAP2=document.createElement('figcaption');
+ const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});}
 /* ================= lo que se oye ================= */
-// el transformador de la fuente zumba un poco; los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato rozan al moverse
+// los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato apenas se oyen al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
 SON.aro=(p,e)=>SON.mete(p,e?.8:.5,e?.95:1.12); // un filtro que entra en su tubo (e: 1) o sale de él
-SON.capa('reo',{r:'zip',vel:1,f:[['highpass',900],['lowpass',7500]],g:.40,p:()=>PSO.reo(),t:.5}); // la escobilla rasca las vueltas del hilo: a más velocidad, más agudo
+SON.capa('reo',{f:[['highpass',350],['lowpass',2300]],g:.032,p:()=>PSO.reo()}); // la escobilla, por las vueltas del hilo: a más velocidad, más agudo
 {let u=S.rh,v=0;SON.cada(dt=>{const w=Math.abs(S.rh-u)*.29/Math.max(dt,.02);u=S.rh;v+=(Math.min(1,w*5)-v)*.5;SON.pon('reo',v>.01?.25+.75*v:0,.70+.65*v,.03)})}
 /* ================= mandos ================= */
 const sig=()=>{mide(.02);pant();mcSync();invalidate()};
@@ -63,8 +61,8 @@ function setM(k,i){if(i===S[k])return;S[k]=i;SON.selector(PSO[k==='d1'?'m1':'m2'
 function pOn(k){S[k]=S[k]?0:1;SON.boton(PSO[k](),.8);sig()}
 function red_(){D.pf=1;S.on=S.on?0:1;SON.interruptor(PSO.fue());sig()}
 function descarga(){D.pb=1;D.vn=0;D.vo=null;SON.boton(PSO.amp());sig()} // une un instante la entrada con masa: en «electrómetro» descarga la célula
-function setFil(i){if(i===S.fi)return;S.fi=i;SON.roce({f:[['bandpass',1500,.8]],v:.06,a:.02,d:.06,p:PSO.fil(i)});sig()}
-function tapa(){S.sh=S.sh?0:1;const p=PSO.cel();SON.roce({f:[['bandpass',3000,.8],['highpass',900]],v:.13,a:.02,s:.07,d:.04,p});SON.toca('sel',.34,p,{i:1,k:1.12,t:.14});sig()}
+function setFil(i){if(i===S.fi)return;S.fi=i;SON.roce({f:1000,v:.014,a:.02,d:.06,p:PSO.fil(i)});sig()}
+function tapa(){S.sh=S.sh?0:1;const p=PSO.cel();SON.roce({f:1400,v:.024,a:.02,s:.07,d:.04,p});SON.toca('sel',.34,p,{i:1,k:1.12,t:.14});sig()}
 function applyState(){tablas();D.vn=0;D.vo=null;mide(.4);pant();D.A={};D.shu=null;for(const f of FIL)f.u=-1;FIL.forEach((f,i)=>{f.u=f.a=i===S.fi?1:0});giros(0);filtros(0);corre(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('W',1.7,1.86)&&n('eta',3e-4,1.4e-3)&&n('lum',.8,1.2)&&n('g1',.99,1.01)&&n('g2',.99,1.01)&&n('of',-.08,.08)))return;LAB={};for(const k of['W','eta','lum','g1','g2','of'])LAB[k]=+x[k];const e=(k,b,d)=>Math.round(f(k,0,b,d));
@@ -87,8 +85,8 @@ tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fbt');tag(AMP.btn.B,'abt');tag(
 for(const [o,k] of[[FUE.btn,'fbt'],[AMP.btn,'abt']]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};o.g.parent.add(m)}
 const HLG={reo:[RHE.C],ze:[AMP.k.zero.B],shu:[SHB]};
 
-/* ================= las dos lecturas, de cerca ================= */
-const fig=(c,el)=>{const g=document.createElement('figure');g.append(el,c);return g},PIN=mkPin('pinL','','Las pantallas de los dos polímetros, de cerca',{cls:'lect fix'}),VEN=ventanitas(PIN);PIN.el.append(fig(CAP1,M1.D.dom()),fig(CAP2,M2.D.dom()));PIN.el.querySelectorAll('canvas').forEach((c,i)=>sobra(c,[M1,M2][i].P));
+// las cifras se leen en los propios polímetros, también en el móvil: no hay ventanitas, y solo se busca sitio para el panel
+ventanitas({el:document.createElement('div')});
 
 /* ================= luz y electrones (vista añadida: en el laboratorio no se ve) ================= */
 // El haz de la lámpara, blanco hasta el filtro y, después, del color que este deja pasar, hasta el cátodo. Dentro de la célula, el cátodo (placa) y el ánodo (aro), y los electrones que la luz arranca: salen con más o menos energía y la tensión de frenado los va parando; los que no llegan al aro vuelven al cátodo.

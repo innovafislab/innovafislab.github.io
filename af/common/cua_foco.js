@@ -1,7 +1,7 @@
 /* ================= una lámpara que alumbra el montaje (prácticas de Cuántica) ================= */
 // Lo que llega a cada punto desde una lámpara pequeña, con las sombras que dan las demás piezas. Se calcula de una vez, con seis vistas desde la lámpara, cuando cambia el montaje; encenderla o darle más tensión es cambiar un número, así que no cuesta nada.
-// FOCO.at: función que da el sitio de la lámpara; FOCO.rs: su radio (m), que hace las sombras más o menos suaves; SCN.fn0: distancia a partir de la cual una pieza le da sombra (m); SCN.fr0: tamaño de la lámpara (m), para que lo que casi la toca no se queme; FOCO.luz(r, g, b): luz que da a 10 cm (0: apagada). La mesa clara, a la luz de la ventana, recibe unas 9 unidades
-const FOCO=(()=>{const F={n:-1,at:null,rs:.005,u:{tVF:{value:null},tTF:{value:null},uFc:{value:V3()},uFp:{value:V3()}},luz(r,g,b){F.u.uFc.value.set(r,g,b)},calc(){},pinta(){}};if(!HQ)return F;
+// FOCO.at: función que da el sitio de la lámpara; FOCO.rs: su radio (m), que hace las sombras más o menos suaves; FOCO.br: cuánto se refleja en lo pulido, si la luz que da va exagerada respecto de lo que ella brilla; SCN.fn0: distancia a partir de la cual una pieza le da sombra (m); SCN.fr0: tamaño de la lámpara (m), para que lo que casi la toca no se queme; FOCO.luz(r, g, b): luz que da a 10 cm (0: apagada). La mesa clara, a la luz de la ventana, recibe unas 9 unidades
+const FOCO=(()=>{const F={n:-1,at:null,rs:.005,br:1,u:{tVF:{value:null},tTF:{value:null},uFc:{value:V3()},uFp:{value:V3()}},luz(r,g,b){F.u.uFc.value.set(r,g,b)},calc(){},pinta(){}};if(!HQ)return F;
  const SZ=1024,N0=SCN.fn0||.012,N1=2.6,TH=1.07237,dt=new THREE.WebGLRenderTarget(SZ,SZ,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,stencilBuffer:false,generateMipmaps:false});dt.depthTexture=new THREE.DepthTexture(SZ,SZ,THREE.UnsignedIntType);dt.depthTexture.minFilter=dt.depthTexture.magFilter=THREE.NearestFilter;
  const C=new THREE.PerspectiveCamera(94,1,N0,N1);C.layers.set(1);const zM=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}),PC=new THREE.Camera(),C0=new THREE.Camera();PC.layers.set(2);
  const hf=(w,h,f)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:f,magFilter:f,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),
@@ -30,8 +30,8 @@ vec2 foc(vec3 p,vec3 n){vec3 L=uP-p;float d2=dot(L,L),d=sqrt(d2),c=dot(n,L)/d;if
   f=c(f,'#include <common>','#include <common>\nvarying float vFv;uniform sampler2D tTF;uniform vec3 uFc,uFp;');
   f=c(f,'{vec3 oN=normalize(vON);','float cuFv=vFv;'+(pl==='t'?'if(uFc.x>0.){vec2 f=texture2D(tTF,'+LU+').rg;IR.rgb+=uFc*f.x;cuFv=f.y;}':'')+'{vec3 oN=normalize(vON);');
   if(!pl)f=c(f,'vec3 tb=textureLod(tTA,q,0.).rgb*uNm;','vec3 tb=textureLod(tTA,q,0.).rgb*uNm+uFc*textureLod(tTF,q,0.).r;',1);
-  // su brillo en lo pulido: la mancha alrededor de la dirección reflejada, más ancha cuanto más mate. Con la luz del laboratorio apagada ya no hay ventanas que reflejar: lo pulido se oscurece más que lo mate
-  f=c(f,'radiance*=so*uRoom;','{vec3 Lw=uFp-vWP;float q=dot(Lw,Lw),r=material.specularRoughness*material.specularRoughness,l=.5/(r*r+.006);radiance+=uFc*(cuFv*.00159*l/q)*exp2(1.44*l*(dot(cuR,Lw)*inversesqrt(q)-1.));}radiance*=so*uRoom*mix(.72,1.,smoothstep(.15,.85,uRoom));');
+  // su brillo en lo pulido: la mancha alrededor de la dirección reflejada, más ancha cuanto más mate y cuanto más grande y cerca está la lámpara (así nada refleja más luz de la que tiene delante). Con la luz del laboratorio apagada ya no hay ventanas que reflejar: lo pulido se oscurece más que lo mate
+  f=c(f,'radiance*=so*uRoom;','{vec3 Lw=uFp-vWP;float q=dot(Lw,Lw),r=material.specularRoughness*material.specularRoughness,l=.5/(r*r+.006);l/=1.+l*'+(F.rs*F.rs/2).toFixed(8)+'/q;radiance+=uFc*(cuFv*'+(.00159*F.br).toFixed(6)+'*l/q)*exp2(1.44*l*(dot(cuR,Lw)*inversesqrt(q)-1.));}radiance*=so*uRoom*mix(.72,1.,smoothstep(.15,.85,uRoom));');
   s.vertexShader=v;s.fragmentShader=f};
  {const f=BAKE.step;BAKE.step=now=>{const r=f(now);if(F.at&&BAKE.done&&!BAKE.busy&&F.n!==BAKE.done){F.n=BAKE.done;F.calc()}return r}}
  return F})();

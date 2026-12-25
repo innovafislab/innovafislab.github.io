@@ -31,12 +31,12 @@ function monta(k){for(let i=0;i<4;i++){PLH[i].g.visible=i===k;PLT_[i].g.visible=
 function layout(){monta(kPl());PAN.g.position.x=XE+mm(S.a);SC.updateMatrixWorld(true);wSync()}
 function wSync(){PIL[0].g.visible=!S.on;PIL[1].g.visible=!!S.on;PAN.g.position.x=XE+mm(S.a);PAN.luz((S.a-AMN)/(AMX-AMN));luzPap();if(AUGON)haces()}
 /* ================= lo que se oye ================= */
-// la fuente del láser apenas zumba; la base de hierro roza la mesa al arrastrarla; las placas de vidrio, la de aluminio y la montura de la lente suenan cada una a lo suyo al ponerlas y al dejarlas
+// la base de hierro se desliza por la mesa al arrastrarla; las placas de vidrio, la de aluminio y la montura de la lente suenan cada una a lo suyo al ponerlas y al dejarlas
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),las:()=>PSO.w(LAS),por:()=>PSO.w(POR),len:()=>PSO.w(PLE),pan:()=>PSO.w(PAN.g,0,.05,0),mes:k=>V3(MES[k][0],0,MES[k][1])};
-SON.capa('arr',{r:'roz',vel:1,f:[['highpass',260],['peaking',430,1.5,8],['peaking',950,1.5,6],['lowpass',3400]],g:.27,t:.5,p:()=>PSO.pan()});
+SON.capa('arr',{f:[['lowpass',900]],g:.045,p:()=>PSO.pan()});
 SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('arr',Math.min(1,Math.pow(D.v/60,.8)),.75+.5*Math.min(1,D.v/90),.035)});
-const sPla=(k,p,t,mesa)=>{SON.roce({f:[['bandpass',k===1?3400:2800,.8],['highpass',900]],v:.08,a:.02,s:.03,d:.06,p,t});SON[k===1?'metal':'cristal'](p,mesa?.30:.20,k===1?1.35:1.25,t+.07);if(mesa)SON.madera(p,.28,1.5,t+.07)},
- sMor=t=>SON.toca('boton',.40,PSO.por(),{i:1,k:.9,t}),sLen=(p,t)=>{SON.roce({f:[['bandpass',1700,.8]],v:.10,a:.01,s:.03,d:.05,p,t});SON.toca('sel',.42,p,{i:0,k:.8,t:t+.05})};
+const sPla=(k,p,t,mesa)=>{SON.roce({v:.018,a:.02,s:.03,d:.06,p,t});SON[k===1?'metal':'cristal'](p,mesa?.30:.20,k===1?1.35:1.25,t+.07);if(mesa)SON.madera(p,.28,1.5,t+.07)},
+ sMor=t=>SON.toca('sel',.34,PSO.por(),{k:.85,t}),sLen=(p,t)=>{SON.roce({f:1000,v:.02,a:.01,s:.03,d:.05,p,t});SON.toca('sel',.42,p,{i:0,k:.8,t:t+.05})};
 function sCambio(a,b){sMor(0);sPla(a,PSO.por(),.05,0);sPla(a,PSO.mes(a),.20,1);sPla(b,PSO.por(),.36,0);sMor(.47);if((a===1)!==(b===1))sLen(b===1?PSO.len():V3(LEM[0],0,LEM[1]),.60)}
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
@@ -44,7 +44,7 @@ function setA(a){a=cl(a,AMN,AMX);if(a===S.a)return;D.v+=Math.min(60,Math.abs(a-S
 // pone la placa k en el portadiafragmas y deja en la mesa la que había; la lente solo hace falta con la abertura
 function setK(k){const a=kPl();if(k===a)return;if(k>1){S.p=2;S.g=k-2}else S.p=k;sCambio(a,k);if(k===0)PLH[0].g.position.z=-mm(PZ[S.i]);LUCES.a();sig()}
 const setP=p=>{if(p!==S.p)setK(p===2?2+S.g:p)};
-function setPar(i){if(i===S.i)return;S.i=i;SON.roce({f:[['bandpass',2700,.8],['highpass',1000]],v:.09,a:.02,s:.09,d:.08,p:PSO.por()});sig()}
+function setPar(i){if(i===S.i)return;S.i=i;SON.roce({v:.018,a:.02,s:.09,d:.08,p:PSO.por()});sig()}
 function setOn(v){v=v?1:0;if(v===S.on)return;S.on=v;D.ti=0;SON.interruptor(PSO.las(),.55);sig()}
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
 function applyState(){D.I=S.on?1:0;D.ti=9;D.lz=S.lz;LLA.rotation.x=S.on?Math.PI/2:0;PLH[0].g.position.z=-mm(PZ[S.i]);luzSala();monta(kPl());wSync();invalidate()}
@@ -53,7 +53,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('cx',-7,7)&&n('
  LAB={};for(const k of['cx','cy','al','be','dia','sd'])LAB[k]=+x[k];S={p:e(s.p,2,0),a:isFinite(+s.a)?cl(+s.a,AMN,AMX):1000,i:e(s.i,3,1),g:e(s.g,1,0),on:s.on?1:0,lz:s.lz?1:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-1.18,.42],T:[-1.30,.50],P:[-1.10,.37]};
+const VW={S:[-1.18,.42],T:[-1.30,.50],P:[-.92,.30]};
 const UPY=V3(0,1,0),cPla=()=>[V3(XE,YAX-.002,0),.23,-1.30,.16];
 const KEYS={ban:{dbl:()=>[V3(XB,.16,0),.86,-.55,.34]},las:{dbl:()=>[V3(XLA+.004,YAX-.022,.02),.46,-.10,.16]},llv:{tap(){setOn(!S.on)},dbl:false},len:{dbl:()=>[V3(XLE,YAX,0),.34,1.05,.22]},por:{dbl:cPla},lem:{dbl:()=>[V3(LEM[0],.012,LEM[1]),.20,-1.0,.60]},cin:{dbl:()=>[V3(XE+.10,.01,TAP.z),.30,-.05,.80]},
  // la pantalla se acerca o se aleja arrastrándola a lo largo de la cinta; con un toque se ve de frente
@@ -73,7 +73,7 @@ const vPap=(q,x,y,sx)=>drawOrtho(q,V3(XE+mm(S.a),YAX+mm(y),mm(x)),FXP,UPY,mm(sx)
 // la cinta, desde arriba: caben la hoja y un poco de mesa. Con la luz apagada se alumbra algo, para poder leerla. e: el elemento, si se puede ampliar
 const vCin=(q,e={})=>{const u=uL.uRoom.value,z=e._z||1,h=22,w=h*q.w/Math.max(1,q.h);uL.uRoom.value=Math.max(u,.62);drawOrtho(q,V3(XE+mm(S.a+(e._px||0)*w),.001,TAP.z+mm((e._py||0)*h)),DWN,ATR,mm(w/z),{near:.48,far:.02});uL.uRoom.value=u};
 const sinHaz=f=>{const v=AGG&&AGG.visible;if(v)AGG.visible=false;f();if(v)AGG.visible=true};let AGG=null;
-const RZ1=rz('La figura de luz en el papel milimetrado, vista de frente','r1'),RZ2=rz('La cinta métrica, en centímetros, donde la corta la pantalla','r2'),PIN=mkPin('pinL','','La figura en la pantalla y la cinta métrica, de cerca',{cls:'lect fix',draw(br){sinHaz(()=>{const c=centre(),q=rectIn(RZ1,br);vPap(q,c[0],c[1],Math.max(56,40*q.w/Math.max(1,q.h)));vCin(rectIn(RZ2,br))})}}),VEN=ventanitas(PIN);
+const RZ1=rz('La figura de luz en el papel milimetrado, vista de frente','r1'),RZ2=rz('La cinta métrica, en centímetros, donde la corta la pantalla','r2'),PIN=mkPin('pinL','','La figura en la pantalla y la cinta métrica, de cerca',{cls:'lect fix',draw(br){sinHaz(()=>{const c=centre(),q=rectIn(RZ1,br);vPap(q,c[0],c[1],Math.max(56,40*q.w/Math.max(1,q.h)));vCin(rectIn(RZ2,br))})}}),VEN=ventanitas(PIN,{movil:['vis'],tumb:['viz','vis','vfi']});
 PIN.el.append(fig('Figura en la pantalla',RZ1),fig('Distancia <i>a</i>, en la cinta',RZ2));{const an=e=>e.clientWidth/Math.max(1,e.clientHeight);sobra(RZ1,()=>{const c=centre();return [V3(XE+mm(S.a),YAX+mm(c[1]),mm(c[0])),FXP.clone().negate(),mm(Math.max(56,40*an(RZ1)))]});sobra(RZ2,()=>[V3(XE+mm(S.a),.001,TAP.z),UPY,mm(22*an(RZ2))])}
 
 /* ================= ventana de medida: la pantalla, de frente ================= */

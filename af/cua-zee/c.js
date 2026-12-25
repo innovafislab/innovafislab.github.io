@@ -79,10 +79,10 @@ FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setR
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.25,0),pcb:()=>PSO.w(ORD.bot.pcb.g),mob:()=>PSO.w(ORD.bot.mob.g),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
 // el husillo del imán y el aro del polarizador van engrasados: apenas un soplo
-SON.capa('hus',{r:'seda',vel:1,f:[['lowpass',1500]],g:.025,p:()=>PSO.vol()});SON.capa('pal',{r:'seda',vel:1,f:[['lowpass',2200]],g:.028,p:()=>PSO.pol()});
+SON.capa('hus',{f:[['lowpass',1500]],g:.025,p:()=>PSO.vol()});SON.capa('pal',{f:[['lowpass',2200]],g:.028,p:()=>PSO.pol()});
 SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.7)),.85+.35*Math.min(1,D.v/.6),.09);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.7)),.9+.3*Math.min(1,D.va/30),.08)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
-const sVas=(s=.16,k=1)=>SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.10*k,a:.03,s,d:.09,p:V3(XPO,ZYA-.07,0)}),sTope=(k=1)=>SON.metal(V3(XPO,ZYA-.07,0),.36*k,1.05),sMesa=(k=1)=>SON.madera(V3(LY().pot[0],0,LY().pot[1]),.62*k,.82);
+const sVas=(s=.16,k=1)=>SON.roce({f:1400,v:.022*k,a:.03,s,d:.09,p:V3(XPO,ZYA-.07,0)}),sTope=(k=1)=>SON.metal(V3(XPO,ZYA-.07,0),.36*k,1.05),sMesa=(k=1)=>SON.madera(V3(LY().pot[0],0,LY().pot[1]),.62*k,.82);
 function sPol(on){if(on){sMesa(.5);sVas();setTimeout(sTope,170)}else{sVas();setTimeout(sMesa,300)}}
 // con la mano, cada cosa suena cuando pasa: pasa(t) dice si el movimiento acaba de llegar a ese instante
 const oyePol=on=>{const T=POL.T;return pasa=>{if(on){if(pasa(T.c0+.05))sMesa(.42);if(pasa(T.d0+.10))sVas(.22,.9);if(pasa(T.d-.07))sTope()}else{if(pasa(T.d-.10))sVas(.22,.9);if(pasa(T.c0+.02))sMesa(1)}}};
