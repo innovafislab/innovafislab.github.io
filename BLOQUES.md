@@ -31,6 +31,10 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 ## En marcha
 
+**Modos normales de Acústica y Fluidos (25 dic 2026).** El profesor prefiere el montaje de FAI (la cuerda negra), así que `af/mod` lo usa ahora tal cual: `common/fai_vib.js`, `fai_sop.js` y `fai_mal.js`. Aquí, además, el vibrador se mueve por la mesa, hay cinta métrica, las cuatro teclas del generador funcionan y detrás hay un interruptor. Quien cambie esos tres módulos, que pase también `af/t/mod_beh.js`.
+
+**Toques blandos en Acústica y Fluidos (25 dic 2026).** Los clics de teclas, interruptores y topes le suenan metálicos, «como de bolígrafo». `common/flu_mue.py` coge ahora los de `common/amp_mue.js`, los que hizo Ampliación. Vale la pena hacer lo mismo en los demás bloques.
+
 **Recursos y hielo (24 dic 2026, noche): hecho por Termodinámica y publicado.** Lo pidió el profesor. `calibre.html` y `multimetro.html` llevan los aparatos realistas, vistos de frente y sin giro, con imágenes hechas con Blender; el resto de la página (tareas, cálculo, avisos) es el de antes. Las viñetas de las dos tarjetas de «Recursos» son `img/vinetas/rec-instrumentos*` y `rec-errores*`. Cómo se hacen y se cambian, en `vin/rec/LEEME.md`. El hielo de calor latente es `af/common/tfe_hielo.js` (`hieloPicado`), lo usa `af/met-cal`, que vuelve a Meteorología. Dos cosas vistas de paso, para quien las lleva: entre unos 565 y 825 píxeles de ancho (tableta en vertical), «Colaboración» se monta sobre «ES | EN» en la cabecera de todas las páginas (puesto 1); y en `laboratorios.html` la fórmula de la tarjeta de Meteorología se sale por la derecha de su viñeta, aunque en `index.html` está bien (Meteorología).
 
 **Las fuentes no suenan (24 dic 2026, 20:29), para todos.** El profesor, después de abrir varias prácticas: «siguen haciendo ruidos raros, sobre todo las fuentes por defecto… eso no es normal, no hace un ruido tan grande». Fuera el zumbido continuo de fuentes, medidores y osciloscopios, en todas las prácticas: al abrir una, no se oye nada que no se oyera en el laboratorio.
