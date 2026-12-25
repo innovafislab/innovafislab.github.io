@@ -16,17 +16,17 @@ ayAp(AP,L,'cav',{n:'Condensador esférico',p:[CAV.g],i:p,d:['Es de la parte II. 
 L.pap={a:'cav',p:[CAV.g],z:zCil('y',HM.yc+HM.R-.0060,HM.yc+HM.R+.0650,.0110,0,0,()=>({matrixWorld:CAV.WT})),t:'Papel de aluminio',d:'Está unido a tierra y rodea el hilo que lleva la tensión a la esfera interior. Así la esfera exterior solo nota la carga de la interior, y no la del hilo.'};
 L.tub={a:'cav',p:[CAV.g],z:zCil('y',HM.yc+HM.R+.0650,HM.yt+.0200,.0110,0,0,()=>({matrixWorld:CAV.WT})),t:'Tubo con el hilo de cobre',d:'El hilo sostiene la esfera interior y le lleva la tensión '+V2+'. El tubo lo aísla de la esfera exterior, por la que pasa sin tocarla.'};
 /* ----- protección y clavijas que se llevan en la mano ----- */
-AP.cja={n:'Resistencias de protección',p:[CJA.g],d:'Son dos, de 10 MΩ, entre la fuente y la clavija verde. Hacen que, si se toca la alta tensión, la corriente sea pequeña. Para cargar la esfera no estorban, porque la carga es muy pequeña.'};
+AP.cja={n:'Resistencias de protección',p:[CJA.g],d:'Son dos, de 10 MΩ, entre la fuente y la clavija verde. Hacen que, si se toca la alta tensión, la corriente sea pequeña. No retrasan la carga de la esfera, que con tan poca capacidad se carga casi al instante.'};
 AP.cla={n:'Clavijas que tocan la esfera'};
 L.pg={a:'cla',p:[PZ.pg.g],i:p,t:'Clavija verde',d:['Lleva la alta tensión. Toca un momento la esfera, que queda a la tensión '+V2+', y se retira: la carga '+Q+' se queda en ella. Es lo que hace «Cargar esfera».','Lleva la tensión '+V2+' a la esfera interior. En esta parte se queda enganchada al hilo de cobre.']};
 L.py={a:'cla',p:[PZ.py.g],i:p,t:'Clavija amarilla y verde',d:['Está unida a tierra. Toca la esfera antes de cada medida para quitarle la carga que le quede, y que todas empiecen desde cero.','Está unida a tierra. Al tocar la esfera exterior, deja que tome de la tierra la carga que atrae la interior; al retirarla, esa carga ya no se puede ir. Es la que se mide.']};
 L.pn={a:'cla',p:[PZ.pn.g],t:'Clavija negra',d:'Recoge la carga. Al tocar la esfera, casi toda pasa al condensador del amplificador, que tiene una capacidad mucho mayor. Es lo que hace «Medir carga».'};
 /* ----- amplificador ----- */
-ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Sirve para medir una carga tan pequeña. La que trae la clavija negra queda en su condensador, a una tensión '+V1+', y el amplificador da esa tensión a su salida sin dejar que la carga se escape.'},
+ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Permite medir la carga de la esfera, que es muy pequeña. La que trae la clavija negra queda en su condensador, a una tensión '+V1+', y el amplificador da esa tensión a su salida sin dejar que la carga se escape.'},
  ent:{z:(e,x,y)=>ayR(e,x(-45),y(19.8),36,42,40,5),t:'Condensador de la entrada',d:'Tiene una capacidad conocida, '+Ca+' = 10 nF, mucho mayor que la de la esfera. Recibe casi toda la carga, y por la tensión a la que queda, '+V1+', se sabe cuánta es: '+Q+' ≃ '+Ca+' '+V1+'.'},
  bo:{t:'Botón blanco',d:'Vacía el condensador de la entrada. Se aprieta antes de cada medida, para que '+V1+' empiece en cero. Al pulsar «Poner a tierra» ya se hace a la vez.'},
  mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en electrómetro: la entrada casi no deja pasar corriente, y la carga se queda en el condensador mientras se lee. En la otra posición se iría en un instante.'},
- ze:{t:'Cero',d:'Se corrige con él si, después de apretar el botón blanco, el polímetro azul no marca cero.'},
+ ze:{t:'Cero',d:'Con él se corrige la lectura si, después de apretar el botón blanco, el polímetro azul no marca cero.'},
  ga:{t:'Amplificación',v:()=>'× 10<sup>'+S.ga+'</sup>',d:'Va en 10<sup>0</sup>, es decir, en 1: a la salida hay la misma tensión que en el condensador, y '+V1+' se lee tal cual.'},
  tc:{t:'Constante de tiempo',d:'Suaviza la lectura: cuanto mayor es, menos tiembla la última cifra y más tarda en llegar a su valor. En la práctica no hace falta tocarla.'}});
 /* ----- polímetros ----- */
