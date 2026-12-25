@@ -49,8 +49,8 @@ const VW={S:[.42,.30],T:[.62,.34],P:[.42,.28]};
 const UPZ=V3(0,0,1),fueV=()=>{const p=PSO.w(FAT.g,0,.095,0);return [p,.42,FAT.g.rotation.y,.16]};
 const KEYS={fue:{dbl:fueV},sop:{dbl:()=>[V3(.14,YT,ZT),.72,.25,.16]},tub:{tap(){unToque(()=>MED.show())},dbl:()=>[V3(0,YT,ZT),.42,.20,.10]},red:{tap(){unToque(()=>MED.show())},tal:()=>box.clientWidth>1.1*box.clientHeight,dbl:()=>KEYS.red.tal()?[V3(0,YT,ZS+.477),.058,0,0]:[V3(0,YT-.02,ZS+.5),.36,.40,.16]},reg:{dbl:()=>[V3(.02,YR,ZS),.46,.30,.12]},mad:{dbl:()=>[V3(RMX,0,ZS+.44),.34,.05,.95]},mes:{tap(){setTubo(1-S.k)},dbl:false}};
 for(const i of[0,1])KEYS['cu'+i]={grab(h){const c=h.point.clone(),p=planePt(UPZ,c);if(!p)return null;const o=S.c[i]-p.x*1000;return {move(){const q=planePt(UPZ,c);if(q)setC(i,Math.round((o+q.x*1000)*2)/2)}}},dbl:()=>[V3(mm(S.c[i]-LAB.xt),YR,ZS),.22,0,.06]};
-mando('kv',FAT.k,'fue',()=>FAT.ang(S.kv),a=>setKv(FAT.val(a)),finoR(n=>setKv(S.kv+n*.1),3),.0260,.0190,150);
-mando('sp',FAT.s,'fue',()=>-FAT.sa(S.sp)*DEG,a=>setSp(cercaDe(a,3,FAT.sa)),pasoR(q=>setSp(S.sp+q)),.0165,.0090,60);
+mando('kv',FAT.k,'fue',()=>FAT.ang(S.kv),a=>setKv(FAT.val(a)),.0260,.0190,150);
+mando('sp',FAT.s,'fue',()=>-FAT.sa(S.sp)*DEG,a=>setSp(cercaDe(a,3,FAT.sa)),.0165,.0090,60);
 tag(FAT.B,'fue');tag(SOB,'sop');tag(FNB,'tub');for(const i of[0,1]){tag(TUB[i].B,'tub');tag(TUS[i].B,'mes');tag(CUR[i].B,'cu'+i)}tag(REB,'red');// el tubo de la mesa se toca en cualquier punto, vidrio incluido
  for(const t of TUS){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0150,.0150,TE.y1-TE.y0+.020,12).translate(0,(TE.y1+TE.y0)/2,0),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'mes',noFit:true};t.g.add(m)}
 tag(RGB_,'reg');tag(MAB,'mad');

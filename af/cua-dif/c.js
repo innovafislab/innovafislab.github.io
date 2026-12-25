@@ -25,7 +25,9 @@ function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumOf(D.kv),A=Math.
 const calZ=()=>{const a=S.x,b=S.x+S.s,r=Math.min(a<0?-a:Math.max(0,a-13),b>0?b:Math.max(0,-b-12),S.y);return Math.sqrt(TD.R**2-mm(r)**2)+.0002};
 function calUb(){const on=MED.on,p=on?CAL_D:CAL_T;if(CAL.parent!==p)p.add(CAL);CAL_D.position.set(mm(S.x),mm(S.y),calZ());calSet(on?S.s:18)}
 /* ================= en cada fotograma: lo que se está moviendo ================= */
-function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;SALA(D.lz);mv=true}
+// la luz del laboratorio, también para el calibre, que lleva la suya
+function luzS(){SALA(D.lz);CALU.uRoom.value=Math.min(1,2*uL.uRoom.value)}
+function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;luzS();mv=true}
   const d=S.kv-D.kv;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.003?S.kv:D.kv+d*(1-Math.exp(-dt/.045));D.kv=n;mv=true}
   if(AUGON&&lumOf(D.kv)>0){D.t=(D.t+dt*.55*Math.sqrt(D.kv/KV0))%1;mv=true}}
  {const a=FUE.ang(S.kv),d=a-FUE.k.g.rotation.z;if(Math.abs(d)>1e-3){FUE.k.g.rotation.z=dt>0?a-d*Math.exp(-dt*22):FUE.k.g.rotation.z;mv=true}}
@@ -42,7 +44,7 @@ const sig=()=>{wSync();mcSync();invalidate()};
 function setKv(v){v=cl(Math.round(v*100)/100,0,KVM);if(v===S.kv)return;S.kv=v;sig()}
 function setCal(x,y,s){x=cl(x,...CXR);y=cl(y,...CYR);s=cl(Math.round(s*100)/100,...CSR);D.r=(D.r||0)+Math.min(50,Math.abs(s-S.s)*5+Math.abs(x-S.x)*2);Object.assign(S,{x,y,s});calUb();mcSync();invalidate()}
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
-function applyState(){D.kv=S.kv;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(S.kv);SALA(D.lz);calUb();wSync();invalidate()}
+function applyState(){D.kv=S.kv;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(S.kv);luzS();calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n('ox',-3,3)&&n('oy',-3,3)&&n('gk',.99,1.01)))return;LAB={L:+x.L,ox:+x.ox,oy:+x.oy,gk:+x.gk,sd:+x.sd||0};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d,i=initState();S={kv:f(s.kv,0,KVM,KV0),x:f(s.x,...CXR,i.x),y:f(s.y,...CYR,i.y),s:f(s.s,...CSR,i.s),lz:s.lz?1:0}}
 /* ================= vistas de partida y piezas que se manejan ================= */
@@ -50,7 +52,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n
 {const P=[[-23.6,-115.7],[23.6,-115.7],[95,-78],[95,-17.6],[29,17],[-29,17],[-95,-17.6],[-95,-78]];P.forEach((a,i)=>{const b=P[(i+1)%8];for(let k=0;k<5;k++)for(const y of[8,33])DESK.extra.push(V3(mm(a[0]+(b[0]-a[0])*k/5),mm(y),-mm(a[1]+(b[1]-a[1])*k/5)).applyMatrix4(HOL.matrixWorld))})}
 const VW={S:[.06,.36],T:[-.70,.39],P:[.06,.33]};
 const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
-mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),finoR(n=>setKv(S.kv+n*.01),5,1.25,6),.0230,.0140,150);
+mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),.0230,.0140,150);
 tag(FUE.B,'fue');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
 // el tubo se toca en cualquier punto de la ampolla, vidrio incluido
 {const m=new THREE.Mesh(new THREE.SphereGeometry(TD.R,24,16),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'hol',noFit:true};TUG.add(m)}
@@ -60,7 +62,7 @@ const HLG={};
 const EJT={x:V3(),y:V3(),z:V3(),m:V3(),c:V3()};function ejesT(){TUG.updateWorldMatrix(true,false);const e=TUG.matrixWorld.elements;EJT.x.set(e[0],e[1],e[2]).normalize();EJT.y.set(e[4],e[5],e[6]).normalize();EJT.z.set(e[8],e[9],e[10]).normalize();EJT.m.copy(EJT.z).negate();EJT.c.set(e[12],e[13],e[14])}
 const enT=(x,y,z)=>EJT.c.clone().addScaledVector(EJT.x,mm(x)).addScaledVector(EJT.y,mm(y)).addScaledVector(EJT.z,mm(z));let AGG=null;
 // con el laboratorio a oscuras, la luz que queda basta para ver el calibre; y el vidrio de delante refleja menos, que es como se mira
-function frente(u,f){const ag=AGG&&AGG.visible,k=TUB.V.uniforms.uVa.value.w;if(ag)AGG.visible=false;TUB.V.uniforms.uVa.value.w=k*.17;CALU.uFr.value=1;ejesT();SALA.con(u,f);CALU.uFr.value=0;TUB.V.uniforms.uVa.value.w=k;if(ag)AGG.visible=true}
+function frente(u,f){const ag=AGG&&AGG.visible,k=TUB.V.uniforms.uVa.value.w;if(ag)AGG.visible=false;TUB.V.uniforms.uVa.value.w=k*.17;CALU.uFr.value=1;const c=CALU.uRoom.value;CALU.uRoom.value=Math.max(c,u+.15);ejesT();SALA.con(u,f);CALU.uRoom.value=c;CALU.uFr.value=0;TUB.V.uniforms.uVa.value.w=k;if(ag)AGG.visible=true}
 const FNP=new THREE.Color(),vPan=(q,cx,cy,sx)=>frente(.30,()=>drawOrtho(q,enT(cx,cy,TD.R*1000),EJT.m,EJT.y,mm(sx),{near:.020,far:1.60,bg:FNP.setRGB(...[.76,.75,.73].map(v=>v*(.05+.95*D.lz)))}));
 // el nonio, de cerca; e: el elemento, que se puede ampliar
 const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:1.60,bg:FNP}))};

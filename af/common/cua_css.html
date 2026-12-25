@@ -5,6 +5,8 @@
 .pin.lect{pointer-events:none}.pin.lect figure{pointer-events:auto}
 /* ventanitas de lectura: abajo en fila, o a la izquierda o a la derecha en columna */
 .pin.lect.viz,.pin.lect.vde{flex-direction:column;align-items:flex-start!important;gap:7px}.pin.lect.vde{left:auto;right:10px;align-items:flex-end!important}.pin.lect.vde figcaption{margin-left:auto!important}.pin.lect.vde figure.gra{left:auto!important;right:0}
+.pin.lect.vds{flex-direction:column;align-items:flex-end!important;gap:7px;left:auto;right:10px;top:10px;bottom:auto}.pin.lect.vds figcaption{margin-left:auto!important}.pin.lect.vds figure.gra{left:auto!important;right:0;bottom:auto!important;top:0}
+@media (max-width:820px) and (orientation:portrait){.pin.lect.vds{flex-direction:row;align-items:flex-start!important;gap:6px;right:8px;top:49px}}
 @media (min-width:821px) and (min-height:521px){.mctl.bi{left:10px;right:auto}}
 /* nada de la escena ni de sus cuadros se selecciona como texto, tampoco con un doble clic */
 .left{user-select:none;-webkit-user-select:none}.left input:not([type=range]){user-select:text;-webkit-user-select:text}

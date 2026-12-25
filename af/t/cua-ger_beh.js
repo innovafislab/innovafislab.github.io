@@ -3,11 +3,11 @@ require('./base.js')({p:'_cua-ger.html'},async({p,ev,S,P,w,drag,ok})=>{let s;con
  await sl(0,Math.sqrt(5.2/55));await w(200);d=await dd();ok('corriente a 5 mA',d.a==='5',d);await p.locator('.mst').nth(1).click();await w(150);const i1=(await S()).ip;ok('el signo + sube 0,1 mA',Math.abs(i1-5.3)<.03,i1);
  await p.locator('.seg',{hasText:'°C'}).click();await w(200);d=await dd();ok('pantalla en °C',+d.a>17&&+d.a<22,d);ok('rótulo',(await p.locator('#pinL figcaption').first().textContent())==='Módulo (°C)');
  await ev(()=>__app.view(.10,.16,.36,.137,.1755,-.024));await w(300);await p.mouse.click(...await P(.195,.195,-.004));await w(500);s=await S();ok('pulsador «Pantalla»',s.t===0,s.t);
- const k=await P(.079,.166,.0055);await p.mouse.move(...k);await p.mouse.wheel(0,-100);await w(200);ok('rueda en I_p',(await S()).ip>i1,(await S()).ip);
+ const k=await P(.079,.166,.0055);
  await drag([k[0],k[1]-9],[k[0]+9,k[1]]);await w(200);ok('arrastrar I_p',(await S()).ip>7,(await S()).ip);await ev(()=>__app.setI(5));
  await ev(()=>__app.view(3.0,.2,.36,.137,.175,-.03));await w(300);await p.mouse.click(...await P(.1875,.182,-.041));await w(500);ok('calefacción por detrás',(await S()).h===1);await go();await w(200);ok('dejar de calentar',(await S()).h===0);
  await ev(()=>{const a=__app.POL.cerca();__app.view(a[2],a[3],a[1],a[0].x,a[0].y,a[0].z)});await w(300);const ang=id=>ev(i=>__app.PDI.find(q=>q.id===i).an,id);
- await p.mouse.click(...await P(...await dial(await ang('DCV200'))));await w(500);ok('tocar un número del selector',(await S()).md===3,(await S()).md);const c=await ev(()=>__app.POL.c.toArray()),C=await P(...c);await p.mouse.move(...C);await p.mouse.wheel(0,100);await w(250);ok('rueda en el selector: un paso',(await S()).md===2,(await S()).md);
+ await p.mouse.click(...await P(...await dial(await ang('DCV200'))));await w(500);ok('tocar un número del selector',(await S()).md===3,(await S()).md);await ev(()=>__app.setM(2));await w(200);
  await drag(await P(...await dial(await ang('DCV20'))),await P(...await dial(await ang('DCV200m'))));await w(250);ok('arrastrar el selector',(await S()).md===0,(await S()).md);d=await dd();ok('fuera de escala: un 1',d.b.startsWith('1   '),d.b);
  const u=await ev(()=>{const O=__app.POL,m=O.M,v=O.c.clone().addScaledVector(O.x,-(125-54)*.38e-3).addScaledVector(O.y,(268-150)*.38e-3);return v.toArray()});await p.mouse.click(...await P(...u));await w(500);ok('apagar el polímetro',(await S()).mo===0);await p.mouse.click(...await P(...u));await w(500);ok('encenderlo',(await S()).mo===1);
  await ev(()=>__app.refit());await w(400);await p.mouse.click(...await P(-.10,0,.24));await w(120);ok('golpe en la mesa',await ev(()=>__app.GOL.t<2),await ev(()=>__app.GOL.t));

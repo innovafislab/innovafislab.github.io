@@ -104,9 +104,9 @@ function tuboED(par){const g=new THREE.Group();par.add(g);const B=new Body(g),O=
 // (x, y), en mm desde el centro del borde de abajo del frente, medidos en la foto. t: lo que se inclina hacia atrás
 const EB={W:.240,H:.090,D:.220,t:.0857,y:.0200,z:-.0055,K:[-65,46],D7:[-1,60.5],S:{f1:[-11,30],f2:[9,30],t:[35.5,30],n:[85,30],p:[85,60.5]}},ebM=MX(0,EB.y,0,-EB.t),ebX=(x,y,z=0)=>mul(ebM,MX(mm(x),mm(y),EB.z+z)),EBA=v=>-150+56*v;
 function fuenteEB(par,id='eb'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=EB,w=W*500,h=H*1000,O={g,B,M:ebM,sk:k=>ebX(...EB.S[k])};B.push(ebM);
- // marco, frente hundido y caja: dos medias carcasas con la junta a media altura
- B.add(cuExt(cuRR(-w,0,w,h,2.6,3),.0130,.0012,2,[cuRR(-w+9.5,9.8,w-9.5,h-10.4,1,2).reverse()],.030),CU.gfu,MX(0,0,-.0130)).add(rbox(W-.0176,H-.0188,.0030,.0004,.0125),CU.pfr,MX(0,mm(9.8+h-10.4)/2,EB.z-.0015));
- B.add(rbox(W-.0036,H-.0024,D-.0130,.0022,.024),CU.gfu,MX(0,H/2,-(D+.0130)/2));
+ // marco, frente hundido y caja: dos medias carcasas con la junta a media altura. El frente va en cuadros de 3 mm: con la luz del laboratorio apagada, la del tubo llega de lado y las sombras de las clavijas y del mando son largas y finas
+ B.add(cuExt(cuRR(-w,0,w,h,2.6,3),.0130,.0012,2,[cuRR(-w+9.5,9.8,w-9.5,h-10.4,1,2).reverse()],.0070),CU.gfu,MX(0,0,-.0130)).add(rbox(W-.0176,H-.0188,.0030,.0004,.0030),CU.pfr,MX(0,mm(9.8+h-10.4)/2,EB.z-.0015));
+ B.add(rbox(W-.0036,H-.0024,D-.0130,.0022,.0095),CU.gfu,MX(0,H/2,-(D+.0130)/2));
  // la junta de las dos medias carcasas es un hilo de medio milímetro: va dibujada, porque una ranura tan fina, de lejos, sale a puntos
  {const j=(w,m,i)=>cuRot(B,w,.0050,10,(x,a,h)=>{x.fillStyle='#1d1e20';x.fillRect(0,h/2-.3,a,.6)},'ebj'+i+id,m),y=H/2;for(const s of[-1,1]){j(.0092,MX(s*(W/2-.0051),y,.00012),'f'+s);j(.0122,MX(s*(W/2+.00012),y,-.0066,0,s*Math.PI/2),'l'+s);j(D-.0170,MX(s*((W-.0036)/2+.00012),y,-(D+.0130)/2,0,s*Math.PI/2),'c'+s)}}
  // cantoneras: abrazan las cuatro aristas largas, junto al frente y junto a la espalda

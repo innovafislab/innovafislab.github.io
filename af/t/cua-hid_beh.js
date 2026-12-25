@@ -13,12 +13,12 @@ require('./base.js')({p:'_cua-hid.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  // mando de la tensión: arrastre, número y rueda
  await ev(()=>{const g=__app.FAT.k.g.getWorldPosition(new THREE.Vector3());__app.view(__app.FAT.g.rotation.y,.1,.35,g.x,g.y,g.z)});await w(300);{const c=await ev(()=>{const g=__app.FAT.k.g.getWorldPosition(new THREE.Vector3());return [g.x,g.y,g.z]}),q=await P(...c);
   const pt=async(a,r)=>ev(([a,r])=>{const k=__app.FAT.k.g.parent;k.updateWorldMatrix(true,false);const v=new THREE.Vector3(r*Math.sin(a),r*Math.cos(a),.012).applyMatrix4(k.matrixWorld);return __app.scrP(v)},[a,r]);const v0=(await S()).kv;await p.mouse.move(...await pt(0,.014));await p.mouse.down();for(let i=1;i<=10;i++)await p.mouse.move(...await pt(.9*i/10,.014));await p.mouse.up();await w(150);const v1=(await S()).kv;ok('arrastrar el mando sube la tensión',v1>v0+.8,[v0,v1]);
-  await p.mouse.move(...q);await p.mouse.wheel(0,100);await w(300);const v2=(await S()).kv;ok('la rueda del ratón también lo gira',Math.abs(v2-v1)>.25&&Math.abs(v2-v1)<1.2,[v1,v2]);
+
   await p.mouse.click(...await pt(((-150+30*3))*Math.PI/180,.0245));await w(500);await sim(.4);ok('tocar un punto de la escala lleva allí el mando',Math.abs((await S()).kv-3)<.35,(await S()).kv);await sl(0,5);await sim(.6);
   // el conmutador de la pantalla: entre los bornes de fuera, la tensión entera; con el del centro, la mitad
   await ev(()=>{const g=__app.FAT.s.g.getWorldPosition(new THREE.Vector3());__app.view(__app.FAT.g.rotation.y,.1,.35,g.x,g.y,g.z)});await w(300);
   const ps=(a,r)=>ev(([a,r])=>{const k=__app.FAT.s.g.parent;k.updateWorldMatrix(true,false);return __app.scrP(new THREE.Vector3(r*Math.sin(a*Math.PI/180),r*Math.cos(a*Math.PI/180),.010).applyMatrix4(k.matrixWorld))},[a,r]),y=()=>ev(()=>__app.FAT.D.s);ok('la pantalla, entre los bornes de fuera',(await S()).sp===2&&await y()==='05.0',await y());
-  await p.mouse.move(...await ps(0,.002));await p.mouse.wheel(0,100);await w(300);await sim(.2);ok('la rueda en el conmutador: entre dos bornes seguidos, la mitad',(await S()).sp!==2&&await y()==='02.5',[(await S()).sp,await y()]);
+  await ev(()=>__app.setSp(__app.S().sp-1));await sim(.2);ok('el conmutador, entre dos bornes seguidos: la mitad',(await S()).sp!==2&&await y()==='02.5',[(await S()).sp,await y()]);
   for(const [i,a] of[[0,-36],[1,0],[2,36]]){await p.mouse.click(...await ps(a,.0125));await w(450);await sim(.2);ok('tocar el punto '+(i+1),(await S()).sp===i&&await y()===(i===2?'05.0':'02.5'),[(await S()).sp,await y()])}}
  // la luz del laboratorio
  await gb('Apagar la luz').click();d=await sim(1);ok('apagar la luz',(await S()).lz===0&&d.r<.2&&await gb('Encender la luz').isVisible(),d.r);await gb('Encender la luz').click();d=await sim(1);ok('encenderla',(await S()).lz===1&&d.r>.99,d.r);

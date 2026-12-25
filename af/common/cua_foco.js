@@ -10,7 +10,7 @@ const FOCO=(()=>{const F={n:-1,at:null,rs:.005,u:{tVF:{value:null},tTF:{value:nu
  G=`uniform sampler2D tZ;uniform mat4 uM;uniform vec3 uP;uniform float uRs;float lz(vec2 u){float d=texture2D(tZ,clamp(u,.0005,.9995)).r;return ${(N0*N1).toFixed(5)}/(${N1.toFixed(3)}-d*${(N1-N0).toFixed(4)});}
 vec2 dsc(int i,float n){float a=float(i)*2.39996;return sqrt((float(i)+.5)/n)*vec2(cos(a),sin(a));}
 vec2 foc(vec3 p,vec3 n){vec3 L=uP-p;float d2=dot(L,L),d=sqrt(d2),c=dot(n,L)/d;if(c<=.0)return vec2(0.);vec4 s=uM*vec4(p+n*.0016,1.);if(s.w<=0.||max(abs(s.x),abs(s.y))*${TH.toFixed(5)}>s.w)return vec2(0.);vec2 u=s.xy/s.w*.5+.5;float z=s.w,b=.0012+.010*z*z*(1.-c),S=0.,k=0.;
- for(int i=0;i<7;i++){float q=lz(u+dsc(i,7.)*uRs/z*.9);if(q<z-b){S+=q;k+=1.;}}float v=1.;if(k>.5){float r=clamp(uRs*(z-S/k)/(S/k)/(2.*z),.0010,max(.03,uRs*6.));v=0.;for(int i=0;i<32;i++)v+=step(z-b,lz(u+dsc(i,32.)*r));v/=32.;}
+ for(int i=0;i<16;i++){float q=lz(u+dsc(i,16.)*uRs/z*.9);if(q<z-b){S+=q;k+=1.;}}float v=1.;if(k>.5){float r=clamp(uRs*(z-S/k)/(S/k)/(2.*z),.0010,max(.03,uRs*6.));v=0.;for(int i=0;i<56;i++)v+=step(z-b,lz(u+dsc(i,56.)*r));v/=56.;}
  return vec2(c/(d2+${((SCN.fr0||0)**2).toFixed(7)})*.01*v,v);}
 `,add={blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,depthTest:false,depthWrite:false,transparent:true,toneMapped:false},
  pM=new THREE.ShaderMaterial(Object.assign({uniforms:U,vertexShader:'attribute float vid;uniform vec2 uVT;varying vec2 vC;'+G+'void main(){vec4 w=modelMatrix*vec4(position,1.);vC=foc(w.xyz,normalize(mat3(modelMatrix)*normal));float i=mod(vid,uVT.x),j=floor(vid/uVT.x);gl_Position=vec4((vec2(i,j)+.5)/uVT*2.-1.,0.,1.);gl_PointSize=1.;}',fragmentShader:'varying vec2 vC;void main(){gl_FragColor=vec4(vC,0.,1.);}'},add)),
@@ -30,8 +30,8 @@ vec2 foc(vec3 p,vec3 n){vec3 L=uP-p;float d2=dot(L,L),d=sqrt(d2),c=dot(n,L)/d;if
   f=c(f,'#include <common>','#include <common>\nvarying float vFv;uniform sampler2D tTF;uniform vec3 uFc,uFp;');
   f=c(f,'{vec3 oN=normalize(vON);','float cuFv=vFv;'+(pl==='t'?'if(uFc.x>0.){vec2 f=texture2D(tTF,'+LU+').rg;IR.rgb+=uFc*f.x;cuFv=f.y;}':'')+'{vec3 oN=normalize(vON);');
   if(!pl)f=c(f,'vec3 tb=textureLod(tTA,q,0.).rgb*uNm;','vec3 tb=textureLod(tTA,q,0.).rgb*uNm+uFc*textureLod(tTF,q,0.).r;',1);
-  // su brillo en lo pulido: la mancha alrededor de la dirección reflejada, más ancha cuanto más mate
-  f=c(f,'radiance*=so*uRoom;','{vec3 Lw=uFp-vWP;float q=dot(Lw,Lw),r=material.specularRoughness*material.specularRoughness,l=.5/(r*r+.006);radiance+=uFc*(cuFv*.00159*l/q)*exp2(1.44*l*(dot(cuR,Lw)*inversesqrt(q)-1.));}radiance*=so*uRoom;');
+  // su brillo en lo pulido: la mancha alrededor de la dirección reflejada, más ancha cuanto más mate. Con la luz del laboratorio apagada ya no hay ventanas que reflejar: lo pulido se oscurece más que lo mate
+  f=c(f,'radiance*=so*uRoom;','{vec3 Lw=uFp-vWP;float q=dot(Lw,Lw),r=material.specularRoughness*material.specularRoughness,l=.5/(r*r+.006);radiance+=uFc*(cuFv*.00159*l/q)*exp2(1.44*l*(dot(cuR,Lw)*inversesqrt(q)-1.));}radiance*=so*uRoom*mix(.72,1.,smoothstep(.15,.85,uRoom));');
   s.vertexShader=v;s.fragmentShader=f};
  {const f=BAKE.step;BAKE.step=now=>{const r=f(now);if(F.at&&BAKE.done&&!BAKE.busy&&F.n!==BAKE.done){F.n=BAKE.done;F.calc()}return r}}
  return F})();
