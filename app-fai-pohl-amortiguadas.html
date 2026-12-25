@@ -212,7 +212,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-height:520px) and (orientation:landscape){.mctl .segs .lab{padding:0 5px 0 6px;font-size:12px}html body:not(#_) .mctl .mrow.segs .seg{font-size:11.5px!important}html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 100%!important}html body:not(#_) .mctl .mrow.acts .mmbtn{font-size:12.5px!important}}</style>
 <style>/* «Parar en los máximos»: un interruptor, como en Mecánica */
 html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 100%;width:100%;height:24px;padding:0 7px!important;font:600 12px/1 Inter,system-ui,sans-serif!important;border:1px solid var(--fk-bd)!important;border-radius:7px!important;color:var(--fk-ink)!important;background:linear-gradient(var(--fk-b1),var(--fk-b2))!important;box-shadow:var(--fk-sh)!important;cursor:pointer;white-space:nowrap}html body:not(#_) .mctl .mrow.pmx .mmbtn:hover{background:var(--fk-bh)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn.act{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;color:var(--fk-pi)!important;border-color:var(--fk-p2)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn:disabled{opacity:.42;cursor:default}
-@media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.pmx .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px!important}}@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.pmx .mmbtn{font-size:12.5px!important}}
+@media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.pmx .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px!important}}@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.pmx .mmbtn{font-size:12.5px!important}}@media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.pmx{margin-bottom:4px!important}}
 /* móvil tumbado con las barras del navegador a la vista: los renglones más juntos, para que quepan todos los mandos */
 @media (max-height:350px) and (orientation:landscape){html body:not(#_) .mctl .mrow{margin-bottom:3px!important;gap:4px!important}html body:not(#_) .mctl .msl{row-gap:0!important;min-height:35px!important}html body:not(#_) .mctl .msl span{line-height:14px!important}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:3px!important}html body:not(#_) .mctl .mrow.acts .mmbtn{height:30px!important}html body:not(#_) .mctl .mrow.segs .seg{height:26px!important}html body:not(#_) .mctl .mrow.pmx .mmbtn{height:26px!important}}</style>
 <header><a class="back" href="laboratorios.html#fai" aria-label="Volver al Laboratorio de Física Aplicada a la Ingeniería">←</a><h1>Péndulo de Pohl: oscilaciones amortiguadas</h1>
@@ -1984,6 +1984,25 @@ cj*=1.-.55*exp(-max(y-.046,0.)*26.);diffuseColor.rgb=mix(cj,vec3(.46,.47,.48)*(1
 /* ================= alejarse hasta ver el montaje entero ================= */
 // El motor deja alejar la vista 1,4 veces la distancia inicial y la centra donde la vista inicial, que está pensada para su ángulo. Desde otro lado, un montaje ancho puede necesitar más y tener el centro en otro sitio: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro. Es lo mismo que en leyes de Newton (Física)
 zoomA=((z,k,v)=>(x,y,nd)=>{if(!(D0&&nd>dist&&nd>.95*D0))return z(x,y,nd);const q=[az.toFixed(2),el.toFixed(2),box.clientWidth,box.clientHeight].join();if(q!==k){k=q;v=fitDesk({az,el})}if(!v)return z(x,y,nd);const d=D0,t=TG0.clone();D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg);z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -2750,224 +2769,125 @@ const API={TEC,setU,setI,setG,enciende,CR,tiende,AB,SB,LUZ,D,HP,W0,GAM,IFR,S:()=
 LNG.mas({'Péndulo de Pohl: oscilaciones amortiguadas':'Pohl’s pendulum: damped oscillations','Péndulo de Pohl':'Pohl’s pendulum',': oscilaciones amortiguadas':': damped oscillations','Parte A: periodo propio':'Part A: natural period','Parte B: con freno':'Part B: with the brake','Parte A':'Part A','Parte B':'Part B','Freno':'Brake','Tensión del freno':'Voltage of the brake','Desviación':'Deflection','Desviación de la rueda, en divisiones':'Deflection of the wheel, in divisions','Parar en los máximos':'Stop at the maxima','Velocidad de la imagen':'Speed of the image','Flecha':'Pointer','La punta de la flecha blanca, sobre la escala del aro':'The tip of the white pointer, on the scale of the ring','La flecha blanca sobre la escala y el cronómetro, de cerca':'The white pointer on the scale and the stopwatch, close up','Montaje en 3D: un péndulo de torsión con una rueda de cobre que oscila dentro de un aro negro con escala, unida a un muelle espiral; abajo, un freno magnético entre cuyos polos pasa el borde de la rueda; a la izquierda, la fuente de alimentación, el rectificador y el amperímetro que alimentan el freno, y delante, el cronómetro. El motor, a la derecha, no se usa':'3D setup: a torsion pendulum with a copper wheel that oscillates inside a black ring with a scale, attached to a spiral spring; below, a magnetic brake with the rim of the wheel passing between its poles; on the left, the power supply, the rectifier and the ammeter that feed the brake, and in front, the stopwatch. The motor, on the right, is not used'});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({chr:1,fue:h=>henS(h)<0});
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-const AYA={pen:['Péndulo de Pohl','Pohl’s pendulum'],fre:['Freno','Brake'],mot:['Motor','Motor'],fue:['Fuente de alimentación','Power supply'],rec:['Rectificador','Rectifier'],amp:['Amperímetro','Ammeter'],cro:['Cronómetro','Stopwatch'],cab:['Cables del freno','Wires of the brake']};
-const AYT={
- pen:['pen',
+/* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
+// La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
+const AYA={pen:['Péndulo de Pohl','Pohl’s pendulum'],fue:['Fuente de alimentación','Power supply'],fre:['Freno electromagnético','Electromagnetic brake']};
+const AYX={
+ pen:['',
   'Péndulo de Pohl',
-  'Es el oscilador que se estudia: una rueda unida a un muelle. Se aparta, se suelta y se mide cuánto tarda cada oscilación y cómo se va apagando, sin freno y con él.',
+  ['Es el oscilador que se estudia: una rueda unida a un muelle espiral. En esta parte oscila sin freno, y se mide su periodo propio <i>T</i><sub>0</sub>.',
+   'Es el oscilador que se estudia: una rueda unida a un muelle espiral. En esta parte actúa el freno, y de cómo disminuyen los máximos sucesivos se obtienen <i>δ</i>, <i>γ</i> y <i>Q</i>.'],
   'Pohl’s pendulum',
-  'It is the oscillator being studied: a wheel joined to a spring. It is pulled aside and released, and you measure how long each oscillation takes and how it dies out, without the brake and with it.'],
+  ['It is the oscillator under study: a wheel attached to a spiral spring. In this part it oscillates without the brake, and its natural period <i>T</i><sub>0</sub> is measured.',
+   'It is the oscillator under study: a wheel attached to a spiral spring. In this part the brake acts, and <i>δ</i>, <i>γ</i> and <i>Q</i> are obtained from how the successive maxima decrease.']],
  rue:['pen',
   'Rueda de cobre',
-  'Es lo que oscila, girando a un lado y a otro. La mueve un muelle, no su peso. Es de cobre para que el freno actúe sobre ella: conduce muy bien la corriente, y el imán no la atrae.',
+  ['Es la parte que oscila. Se desvía 15 divisiones, arrastrándola o con «Desviación», se suelta y se mide el tiempo de veinte oscilaciones.',
+   'Es la parte que oscila. El cobre es buen conductor: al moverse entre los polos del electroimán se inducen en él corrientes que frenan la rueda sin contacto.'],
   'Copper wheel',
-  'It is what oscillates, turning both ways. A spring moves it, not its weight. It is made of copper so that the brake acts on it: copper conducts very well, and the magnet does not attract it.'],
- fle:['pen',
-  'Flecha blanca',
-  'Señala en la escala la posición <i>x</i> de la rueda. Interesan los puntos en los que se para un instante y vuelve: son los máximos que se apuntan en la tabla.',
-  'White arrow',
-  'It shows the position <i>x</i> of the wheel on the scale. What matters is where it stops for an instant and turns back: those are the maxima written in the table.'],
- fne:['pen',
-  'Flecha negra',
-  'Señala el equilibrio, el punto alrededor del que oscila la rueda y desde el que se mide <i>x</i>. Está unida a la barra negra: si el motor moviera la barra, el equilibrio se movería con ella.',
-  'Black arrow',
-  'It points to the equilibrium, the point around which the wheel oscillates and from which <i>x</i> is measured. It is joined to the black bar: if the motor moved the bar, the equilibrium would move with it.'],
- aro:['pen',
-  'Escala',
-  'En ella se leen los máximos, en divisiones. No hace falta saber a cuántos grados equivale cada una: para ver cómo se apaga la oscilación basta la proporción entre un máximo y el siguiente.',
-  'Scale',
-  'The maxima are read on it, in divisions. There is no need to know how many degrees each one is worth: to see how the oscillation dies out, the ratio between one maximum and the next is enough.'],
+  ['It is the part that oscillates. It is deflected 15 divisions, by dragging it or with “Deflection”, it is released, and the time of twenty oscillations is measured.',
+   'It is the part that oscillates. Copper is a good conductor: when it moves between the poles of the electromagnet, currents are induced in it that brake the wheel without contact.']],
  mue:['pen',
   'Muelle espiral',
-  'Es lo que hace oscilar la rueda: cuanto más se aparta del cero, con más fuerza la devuelve. Por dentro está unido a la rueda y por fuera, a la barra negra, que está quieta.',
+  'Ejerce sobre la rueda un momento proporcional a su desviación, que la devuelve hacia el cero. Junto con el momento de inercia de la rueda, determina la frecuencia propia <i>ω</i><sub>0</sub>.',
   'Spiral spring',
-  'It is what makes the wheel oscillate: the further it is from zero, the harder it brings it back. Its inner end is joined to the wheel and its outer end, to the black bar, which is still.'],
- bar:['pen',
-  'Barra negra',
-  'Mantiene quieto el extremo de fuera del muelle, y así la rueda oscila libre. El motor podría moverla a un lado y a otro para forzar la oscilación, pero en esta práctica no se usa.',
-  'Black bar',
-  'It keeps the outer end of the spring still, so the wheel oscillates freely. The motor could move it from side to side to force the oscillation, but it is not used in this experiment.'],
- eje:['pen',
-  'Eje de la rueda',
-  'Con el freno apagado, el poco rozamiento de este eje y el del aire son los que acaban parando la rueda. Por eso, aun sin freno, cada máximo es algo menor que el anterior.',
-  'Axle of the wheel',
-  'With the brake off, the little friction in this axle and that of the air are what end up stopping the wheel. That is why, even without the brake, each maximum is slightly smaller than the one before.'],
- top:['pen',
-  'Tope',
-  'Evita que la rueda se aparte demasiado y fuerce el muelle.',
-  'Stop',
-  'It prevents the wheel from being moved too far and straining the spring.'],
- fre:['fre',
+  'It exerts on the wheel a torque proportional to its deflection, which returns it towards zero. Together with the moment of inertia of the wheel, it determines the natural frequency <i>ω</i><sub>0</sub>.'],
+ fle:['pen',
+  'Flecha blanca',
+  ['Indica la posición <i>x</i> de la rueda en la escala. En esta parte sirve para contar las oscilaciones: se completa una cada vez que vuelve a su máximo de la derecha.',
+   'Indica la posición <i>x</i> de la rueda en la escala. Se leen sus máximos sucesivos a la derecha, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, separados un periodo.'],
+  'White pointer',
+  ['It indicates the position <i>x</i> of the wheel on the scale. In this part it is used to count the oscillations: one is completed each time it returns to its maximum on the right.',
+   'It indicates the position <i>x</i> of the wheel on the scale. Its successive maxima on the right, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, one period apart, are read.']],
+ aro:['pen',
+  'Escala',
+  ['Da la posición <i>x</i> de la rueda, en divisiones. En esta parte solo sirve para elegir la desviación inicial, porque lo que se mide es el tiempo.',
+   'Da los máximos <i>x<sub>n</sub></i>, en divisiones. Cada raya pequeña vale 0,2, que es el error de la lectura. El recuadro muestra ampliada la zona de la flecha blanca.'],
+  'Scale',
+  ['It gives the position <i>x</i> of the wheel, in divisions. In this part it is only used to choose the initial deflection, because what is measured is the time.',
+   'It gives the maxima <i>x<sub>n</sub></i>, in divisions. Each small mark is 0.2, which is the error of the reading. The window shows the area of the white pointer enlarged.']],
+ fne:['pen',
+  'Flecha negra',
+  'Indica la posición de equilibrio de la rueda, el cero de la escala. Solo se desplaza si el motor mueve el extremo exterior del muelle, y en esta práctica está parado.',
+  'Black pointer',
+  'It indicates the equilibrium position of the wheel, the zero of the scale. It only shifts if the motor moves the outer end of the spring, and in this experiment the motor is stopped.'],
+ fre:['',
   'Freno electromagnético',
-  'Da el amortiguamiento que se mide, y se regula con la corriente. Sus dos bobinas crean un campo magnético; la rueda lo atraviesa al girar y se frena sin que nada la toque, como en algunos trenes.',
+  ['En esta parte no actúa, porque no recibe corriente. El pequeño amortiguamiento que queda se debe al rozamiento del eje y del aire.',
+   'Amortigua la oscilación. Es un electroimán: cuanto mayor es la corriente que recibe, más intenso es su campo y mayor es el ritmo de amortiguamiento <i>γ</i>.'],
   'Electromagnetic brake',
-  'It provides the damping that is measured, and it is set with the current. Its two coils create a magnetic field; the wheel turns through it and slows down without being touched, as in some trains.'],
- hue:['fre',
-  'Hueco entre las bobinas',
-  'Aquí es donde se frena la rueda. Al pasar su borde por el campo, aparecen en el cobre corrientes en remolino: frenan más cuanto más deprisa va, y nada si está quieta. La energía acaba calentando el cobre.',
-  'Gap between the coils',
-  'This is where the wheel is slowed down. As its edge goes through the field, swirling currents appear in the copper: they brake more the faster it goes, and not at all when it is still. The energy ends up as heat.'],
- bfr:['fre',
-  'Bornes del freno',
-  'Por aquí entra y sale la corriente que frena la rueda. No debe pasar de 1 A, porque las bobinas se calentarían demasiado.',
-  'Terminals of the brake',
-  'The current that slows the wheel down goes in and out here. It must not go over 1 A, because the coils would get too hot.'],
- mot:['mot',
+  ['It does not act in this part, because it receives no current. The small damping that remains is due to friction in the axle and in the air.',
+   'It damps the oscillation. It is an electromagnet: the larger the current it receives, the stronger its field and the larger the damping rate <i>γ</i>.']],
+ mot:['',
   'Motor',
-  'En esta práctica no se usa: la rueda se aparta una vez, se suelta y se mira cómo se apaga sola. Con él se estudia la resonancia, empujando la rueda con el ritmo que se quiera.',
+  'En esta práctica no se usa. Sirve para forzar la oscilación de la rueda, moviendo el extremo exterior del muelle, y estudiar la resonancia.',
   'Motor',
-  'It is not used in this experiment: the wheel is pulled aside once, released, and you watch how it dies out by itself. It is used to study resonance, driving the wheel at any chosen rhythm.'],
- bie:['mot',
-  'Biela y disco',
-  'Sirven para ajustar el cero: antes de empezar, el disco se gira a mano hasta que la flecha en reposo señala el 0. Con el motor en marcha moverían la barra negra, pero en esta práctica no se usa.',
-  'Rod and disc',
-  'They are used to set the zero: before starting, the disc is turned by hand until the arrow at rest points to 0. With the motor running they would move the black bar, but it is not used in this experiment.'],
- fue:['fue',
+  'It is not used in this experiment. It serves to force the oscillation of the wheel, by moving the outer end of the spring, and to study resonance.'],
+ fue:['',
   'Fuente de alimentación',
-  'Da la corriente del freno. Al cambiar su tensión cambia el amortiguamiento: en la práctica se comparan tres, con 4, 6 y 8 V.',
+  ['Alimenta el freno. En esta parte no se usa: el puente negro está en la mesa y el freno no recibe corriente.',
+   'Alimenta el freno con una tensión alterna de 4, 6 u 8 V, que después pasa por el rectificador. Cuanto mayor es la tensión, mayor es el amortiguamiento.'],
   'Power supply',
-  'It gives the current of the brake. Changing its voltage changes the damping: three are compared in the experiment, with 4, 6 and 8 V.'],
+  ['It powers the brake. It is not used in this part: the black bridge is on the table and the brake receives no current.',
+   'It powers the brake with an AC voltage of 4, 6 or 8 V, which then goes through the rectifier. The higher the voltage, the larger the damping.']],
  sel:['fue',
   'Selector de tensión',
-  'Con él se elige cuánto actúa el freno. Cada hembrilla da una tensión, de 2 a 15 V, y el puente negro une una de ellas con el centro. Con más tensión pasa más corriente y la rueda se para antes.',
+  ['Permite elegir la tensión del freno. En esta parte no se usa: sin el puente negro, el freno no recibe corriente.',
+   'Permite elegir la tensión del freno, <i>V</i><sub>B</sub>: el puente negro se enchufa en 4, 6 u 8 V. Con cada una se leen los máximos sucesivos, para comparar los tres amortiguamientos.'],
   'Voltage selector',
-  'It chooses how strongly the brake acts. Each socket gives a voltage, from 2 to 15 V, and the black plug joins one of them to the centre. With more voltage, more current flows and the wheel stops sooner.'],
+  ['It allows the voltage of the brake to be chosen. It is not used in this part: without the black bridge, the brake receives no current.',
+   'It allows the voltage of the brake, <i>V</i><sub>B</sub>, to be chosen: the black bridge is plugged into 4, 6 or 8 V. The successive maxima are read with each one, to compare the three dampings.']],
  pue:['fue',
   'Puente',
-  'Enchufado en la fuente, cierra el circuito del freno con la tensión elegida. En la mesa, el circuito está abierto: no pasa corriente y no hay freno.',
-  'Jumper plug',
-  'Plugged into the supply, it closes the circuit of the brake at the chosen voltage. On the table, the circuit is open: no current flows and there is no braking.'],
- alt:['fue',
-  'Salida de alterna',
-  'De aquí sale la corriente del freno, camino del rectificador. Todavía es alterna, como la del enchufe: cambia de sentido cien veces por segundo.',
-  'AC output',
-  'The current of the brake comes out here, on its way to the rectifier. It is still alternating, like that of the mains: it reverses a hundred times a second.'],
- cco:['fue',
-  'Salida de continua y sus mandos',
-  'En esta práctica no se usa. La tensión del freno se elige con el puente negro.',
-  'DC output and its knobs',
-  'It is not used in this experiment. The voltage of the brake is chosen with the black plug.'],
- fsw:['fue',
-  'Interruptor',
-  'Con la fuente apagada, el freno se queda sin corriente y deja de actuar al momento.',
-  'Power switch',
-  'With the supply off, the brake has no current and stops acting at once.'],
- rec:['rec',
+  'Se enchufa en el selector de la fuente y da al freno la tensión de ese borne. Con «0 V» se deja en la mesa, y el freno no recibe corriente.',
+  'Bridge',
+  'It is plugged into the selector of the supply and gives the brake the voltage of that socket. With “0 V” it is left on the table, and the brake receives no current.'],
+ rec:['',
   'Rectificador',
-  'Convierte la corriente alterna de la fuente en continua, que es la que necesita el freno. Con alterna, el campo cambiaría sin parar y calentaría el cobre aunque la rueda estuviera quieta.',
+  ['Convierte en continua la corriente alterna que alimenta el freno. En esta parte no interviene, porque el freno no recibe corriente.',
+   'Convierte en continua la corriente alterna de la fuente, para alimentar el freno. Contiene cuatro diodos, los del esquema de su tapa.'],
   'Rectifier',
-  'It turns the alternating current of the supply into direct current, which is what the brake needs. With alternating current, the field would change all the time and heat the copper even with the wheel still.'],
- dio:['rec',
-  'Puente de diodos',
-  'Es el dibujo de lo que hay dentro: cuatro diodos. Cada uno solo deja pasar la corriente hacia donde apunta su triángulo, y por eso al freno le llega siempre en el mismo sentido.',
-  'Diode bridge',
-  'It is a drawing of what is inside: four diodes. Each one only lets current through the way its triangle points, and that is why it always reaches the brake in the same direction.'],
- rca:['rec',
-  'Entrada de alterna',
-  'Aquí llega la corriente alterna de la fuente. No hay positivo ni negativo, así que da igual qué cable amarillo va en cada borne.',
-  'AC input',
-  'The alternating current of the supply arrives here. There is no positive or negative, so it does not matter which yellow wire goes in each terminal.'],
- rma:['rec',
-  'Salida +',
-  'Por aquí sale la corriente hacia el freno. Sube y baja cien veces por segundo, pero ya no cambia de sentido.',
-  '+ output',
-  'The current leaves through here towards the brake. It goes up and down a hundred times a second, but it no longer changes direction.'],
- rme:['rec',
-  'Salida −',
-  'Por aquí vuelve la corriente después de pasar por el freno y por el amperímetro, y el circuito se cierra.',
-  '− output',
-  'The current comes back through here after going through the brake and the ammeter, and the circuit is closed.'],
- amp:['amp',
+  ['It turns the alternating current that powers the brake into direct current. It plays no role in this part, because the brake receives no current.',
+   'It turns the alternating current of the supply into direct current, to power the brake. It contains four diodes, those of the diagram on its lid.']],
+ amp:['',
   'Amperímetro',
-  'Mide la corriente del freno, que no debe pasar de 1 A. Está en serie: toda la que pasa por las bobinas pasa también por él. Con el doble de corriente, el freno se hace casi cuatro veces mayor.',
+  ['Mide la corriente que recibe el freno. En esta parte tiene que marcar cero.',
+   'Mide la corriente que recibe el freno, de la que depende el amortiguamiento. No debe pasar de 1 A, para no dañar las bobinas. Se lee en la escala superior, en la que cada división pequeña vale 0,02 A.'],
   'Ammeter',
-  'It measures the current of the brake, which must not go over 1 A. It is in series: all the current of the coils also goes through it. With twice the current, the braking is almost four times stronger.'],
- esf:['amp',
-  'Escala del amperímetro',
-  'Aquí se lee la corriente del freno. Con el borne de 1 A se usa la escala de arriba, y cada raya pequeña vale 0,02 A.',
-  'Scale of the ammeter',
-  'The current of the brake is read here. With the 1 A terminal the upper scale is used, and each small mark is 0.02 A.'],
- b1a:['amp',
-  'Borne de 1 A',
-  'Por aquí entra la corriente que viene del freno. Se usa este porque no pasa de 1 A y la aguja se mueve más que con el de 5 A: así se lee mejor.',
-  '1 A terminal',
-  'The current that comes from the brake goes in here. This one is used because the current is below 1 A and the needle moves more than with the 5 A one: it is easier to read.'],
- b5a:['amp',
-  'Borne de 5 A',
-  'Es para corrientes mayores. En esta práctica no se usa.',
-  '5 A terminal',
-  'It is for larger currents. It is not used in this experiment.'],
- bne:['amp',
-  'Borne negativo',
-  'Por aquí sale la corriente hacia el rectificador. Si se cambiaran los dos cables, la aguja intentaría ir hacia el otro lado.',
-  'Negative terminal',
-  'The current leaves through here towards the rectifier. If the two wires were swapped, the needle would try to go the other way.'],
- cea:['amp',
-  'Tornillo del cero',
-  'Antes de medir, con el freno apagado, la aguja tiene que señalar el cero. Si no lo hace, se corrige girando este tornillo.',
-  'Zero screw',
-  'Before measuring, with the brake off, the needle has to point to zero. If it does not, it is corrected by turning this screw.'],
- ama:['cab',
-  'Cables amarillos',
-  'Llevan al rectificador la corriente alterna que da la fuente.',
-  'Yellow wires',
-  'They take the alternating current of the supply to the rectifier.'],
- roj:['cab',
-  'Cable rojo',
-  'Lleva al freno la corriente, ya continua. Es el camino de ida.',
-  'Red wire',
-  'It takes the current, now direct, to the brake. It is the way there.'],
- azu:['cab',
-  'Cables azules',
-  'Son el camino de vuelta: del freno al amperímetro, que mide la corriente, y de él al rectificador. Sin este regreso, la corriente no circularía.',
-  'Blue wires',
-  'They are the way back: from the brake to the ammeter, which measures the current, and from it to the rectifier. Without this return, no current would flow.'],
- chr:['cro',
+  ['It measures the current the brake receives. In this part it must read zero.',
+   'It measures the current the brake receives, on which the damping depends. It must not exceed 1 A, so as not to damage the coils. It is read on the upper scale, where each small division is 0.02 A.']],
+ cro:['',
   'Cronómetro',
-  'Mide lo que tardan veinte oscilaciones de la rueda con el freno apagado. Dividido entre veinte da el periodo propio <i>T</i><sub>0</sub>, y el retraso del dedo al pararlo pesa veinte veces menos.',
+  ['Mide el tiempo <i>t</i><sub>20</sub> de veinte oscilaciones, con el que se calcula <i>T</i><sub>0</sub>. Se toman veinte, y no una, para que influya menos el error de pararlo a mano. Se pone en marcha al soltar la rueda.',
+   'En esta parte no se usa: se leen las posiciones de los máximos, no el tiempo.'],
   'Stopwatch',
-  'It times twenty oscillations of the wheel with the brake off. Divided by twenty, that gives the natural period <i>T</i><sub>0</sub>, and the delay of the finger when stopping it counts twenty times less.'],
- crp:['cro',
-  'Pantalla del cronómetro',
-  'Aquí se lee <i>t</i><sub>20</sub>, en minutos, segundos y centésimas. Se mide cinco veces, porque al parar el cronómetro a mano no sale dos veces lo mismo.',
-  'Display of the stopwatch',
-  '<i>t</i><sub>20</sub> is read here, in minutes, seconds and hundredths. It is measured five times, because stopping the stopwatch by hand never gives the same value twice.'],
- cr0:['cro',
-  'Marcha y paro',
-  'Se pulsa cuando la flecha llega por vigésima vez a su máximo de la derecha. Al soltar la rueda, el cronómetro se pone en marcha solo. También vale la barra espaciadora.',
-  'Start and stop',
-  'Press it when the arrow reaches its maximum on the right for the twentieth time. When the wheel is released, the stopwatch starts by itself. The space bar works too.'],
- cr1:['cro',
-  'Parcial y puesta a cero',
-  'Con el cronómetro parado, lo pone a cero para la medida siguiente. En marcha congela el tiempo en la pantalla, y en esta práctica no hace falta.',
-  'Lap and reset',
-  'With the stopwatch stopped, it sets it to zero for the next measurement. While running it freezes the time on the screen, which is not needed in this experiment.'],
- cr2:['cro',
-  'Modo',
-  'Cambia de cronómetro a reloj. En esta práctica no se usa.',
-  'Mode',
-  'It switches from stopwatch to clock. It is not used in this experiment.'],
+  ['It measures the time <i>t</i><sub>20</sub> of twenty oscillations, from which <i>T</i><sub>0</sub> is calculated. Twenty are taken, and not one, to reduce the effect of stopping it by hand. It starts when the wheel is released.',
+   'It is not used in this part: the positions of the maxima are read, not the time.']],
  fmu:['pen',
   'Momento del muelle',
-  'Es lo que hace oscilar la rueda, en verde. Siempre apunta hacia el cero de la escala y crece con lo que se aparta la flecha. En el cero se anula, pero la rueda sigue por su inercia.',
+  'Es proporcional a la desviación de la rueda y la devuelve hacia el cero de la escala, donde se anula.',
   'Torque of the spring',
-  'It is what makes the wheel oscillate, in green. It always points towards the zero of the scale and grows as the arrow moves away. At zero it vanishes, but the wheel goes on because of its inertia.'],
+  'It is proportional to the deflection of the wheel and returns it towards the zero of the scale, where it vanishes.'],
  vel:['pen',
   'Velocidad de la rueda',
-  'En violeta. Es máxima al pasar por el cero y nula en los extremos. De ella depende el freno: cuanto más deprisa va la rueda, más la frena.',
+  'Es máxima cuando la rueda pasa por el cero y nula en los extremos de la oscilación. El momento del freno es proporcional a ella.',
   'Speed of the wheel',
-  'In violet. It is greatest at zero and vanishes at the ends. The brake depends on it: the faster the wheel goes, the more it slows it down.'],
+  'It is largest when the wheel passes through zero and zero at the ends of the oscillation. The torque of the brake is proportional to it.'],
+ mfr:['fre',
+  'Momento del freno',
+  'Es proporcional a la velocidad de la rueda y de sentido contrario: el término <i>γẋ</i> de la ecuación. Se anula en los extremos, donde la rueda se detiene un instante. Está dibujado a otra escala.',
+  'Torque of the brake',
+  'It is proportional to the speed of the wheel and in the opposite direction: the term <i>γẋ</i> of the equation. It vanishes at the ends, where the wheel stops for an instant. It is drawn to another scale.'],
  cor:['fre',
-  'Corrientes en el cobre',
-  'Son las que frenan la rueda. En amarillo, los remolinos que aparecen en el cobre al moverse; en naranja, el momento con que frenan. Se invierten cada vez que la rueda cambia de sentido.',
-  'Currents in the copper',
-  'They are what slows the wheel down. In yellow, the swirls that appear in the copper as it moves; in orange, the torque with which they brake. They reverse every time the wheel changes direction.']};
+  'Corrientes de Foucault',
+  'Se inducen en el cobre mientras se mueve entre los polos del electroimán. El campo magnético ejerce sobre ellas una fuerza opuesta al movimiento, y su energía se disipa como calor en la rueda.',
+  'Eddy currents',
+  'They are induced in the copper while it moves between the poles of the electromagnet. The magnetic field exerts on them a force opposite to the motion, and their energy is dissipated as heat in the wheel.']};
 /* ================= la ayuda de las prácticas de FAI: de la lista de textos a lo que pide tfe_ayu.js ================= */
-// AYA: los nombres de los aparatos, en los dos idiomas. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, v…, como en tfe_ayu.md
-const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayP=(k,o={})=>{const [a,t,d,te,de]=AYT[k];return Object.assign({a,t:ayD(t,te),d:ayD(d,de)},o)},
+// AYA: los nombres de los aparatos, en los dos idiomas. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; el nombre y el texto pueden ser listas, y entonces i(), en o, dice cuál toca
+// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, i, v…, como en tfe_ayu.md
+// Delante de tfe_ayu.js va motor/ayt.js, de Acústica y Fluidos: i() en los aparatos enteros, el primer toque que solo explica también en lo que se arrastra, y los recuadros de lectura (R)
+const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYX[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayT=(t,te)=>Array.isArray(t)?t.map((x,i)=>ayD(x,te[i])):ayD(t,te),ayP=(k,o={})=>{const [a,t,d,te,de]=AYX[k];return Object.assign({a:a||null,t:ayT(t,te),d:ayD(d,de)},o)},
  // una pieza viva (emo_viv.js), por el nombre de su aparato y el suyo: sus trozos dentro de la malla, por uno de los vértices de cada uno
  ayV=(k,a,n,o)=>{const v=PVIV.find(q=>q.k===a&&q.n===n);return ayP(k,Object.assign({p:[v.B],tr:v.P.map(q=>{const A=q.me.geometry.attributes.position.array,i=3*q.a;return [A[i],A[i+1],A[i+2]]})},o))},
  // un trozo de una malla que junta muchos, por su primer vértice i
@@ -2976,37 +2896,26 @@ const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assig
  ayC=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(...[x0,x1,y0,y1,z0,z1].map(v=>v/1000),en,m),
  // un hilo recto, de su origen hacia abajo, en los ejes de g
  ayH=(L,g)=>zHilo([[0,0,0],[0,-L,0]],.0007,g),
- // el cronómetro, con sus tres pulsadores: AP y L, donde se apuntan
- ayCro=(AP,L,O)=>{AP.cro=ayA('cro',{n:ayD(AYT.chr[1],AYT.chr[3]),d:ayD(AYT.chr[2],AYT.chr[4]),p:[O.B,...O.t.map(q=>q.g)]});L.crp=ayP('crp',{p:[O.d]});O.t.forEach((q,i)=>L['cr'+i]=ayP('cr'+i,{p:[q.g,'cr'+i]}))},
- AYINI={es:['Pon el ratón sobre un aparato, o sobre cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
-  en:['Point at a piece of equipment, or at any of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or any of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
+ // el cronómetro, entero: caja, pantalla y pulsadores. Lleva una sola explicación
+ ayCro=(O,o)=>ayA('cro',Object.assign({p:[O.B,O.d,...O.t.map(q=>q.g)]},o)),
+ AYINI={es:['Pon el ratón sobre un aparato, o sobre una de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o una de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
+  en:['Point at a piece of equipment, or at one of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or one of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
 // el aro pasa por debajo de los recuadros de lectura
 {const e=document.createElement('style');e.textContent='svg.ayr{z-index:0}';document.head.append(e)}
-// Lo que se dibuja encima de todo (una flecha, una cota, la mano) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
+// Lo que se dibuja encima de todo (una flecha, una cota) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
 const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].concat(q.p))(e.g||e).traverse(m=>{if(!m.isMesh||!m.geometry.attributes.position||m.material.colorWrite===false||R.includes(m))return;R.push(m);
    m.raycast=(r,l)=>{if(r.layers.mask!==-1)return;if(vi)m.geometry.boundingSphere=m.geometry.boundingBox=null;const n=l.length;THREE.Mesh.prototype.raycast.call(m,r,l);if(m.material.depthTest===false)for(let i=n;i<l.length;i++)l[i].distance*=.01}});
   const S=new Set(R);Object.defineProperty(q,'M',{get:()=>R,set(){}});Object.defineProperty(q,'Q',{get:()=>S,set(){}})}
  if(vi){const f=insDraw;let t=0;insDraw=(...a)=>{const r=f(...a);if(AYU.on&&K.includes(AYU.act)&&performance.now()-t>40){t=performance.now();AYU.rehaz()}return r}}};
-/* ----- dónde está cada cosa: los sitios, en milímetros, desde el eje de la rueda (EJ) o en el frente de la fuente (FU) ----- */
-{const L={},P=(...b)=>ayC(...b,EJ),X=FU.x,Y=FU.y,[cx,cy]=FU.c,F=(a,b,c,d)=>zCaja(X(a),X(b),Y(c),Y(d),-.002,.014,FUE.g,FUE.F),R=(x,y,r)=>zCil('z',-.002,.014,r/1000,X(x),Y(y),FUE.g,FUE.F),cb=(...k)=>k.flatMap(c=>[CAB[c].c.B,CAB[c].A,CAB[c].Z]),vF=()=>AG.visible,
- AP={pen:ayA('pen',{p:[SB,AB,RB,LB,MUE.B]}),cab:ayA('cab'),fre:ayA('fre',{p:[SB],z:P(-24.2,24.2,-127.9,-62,-62,48)}),mot:ayA('mot',{p:[PB,DCB,'mh','mg'],z:P(158,337,-127.9,-20,-62,62)}),fue:ayA('fue',{p:[FUE.B]}),rec:ayA('rec',{p:[REC.B]}),amp:ayA('amp',{p:[AMP.B]})};
- /* el péndulo */
- L.rue=ayP('rue',{p:[RB]});L.fle=ayP('fle',{p:[RB],z:ayC(-7,7,68,111,0,4,ROT)});L.aro=ayP('aro',{p:[AB]});L.mue=ayP('mue',{p:[MUE.B]});L.bar=ayP('bar',{p:[LB]});L.fne=ayP('fne',{p:[LB],z:P(-7,7,42.9,64,2.5,6)});L.eje=ayP('eje',{p:[SB,RB,LB],z:zCil('z',-.009,.0605,.0148,0,0,EJ)});
- L.top=ayP('top',{p:[SB],z:[P(58,86,-100.5,-70,-4,6),P(-86,-58,-100.5,-70,-4,6)]});
- /* el freno: del hueco se señala el borde de la rueda, justo donde entra */
- L.hue=ayP('hue',{sol:true,z:P(-27,27,-106,-66,-3.2,3.2)});L.bfr=ayP('bfr',{p:[SB],z:P(-26,26,-127.9,-88,-76,-55)});
- /* el motor */
- L.bie=ayP('bie',{p:[DCB,BIB]});
- /* la fuente y los demás aparatos */
- L.sel=ayP('sel',{p:[FUE.B],z:R(cx,cy,31)});L.pue=ayP('pue',{p:[FUE.PB]});L.alt=ayP('alt',{p:[FUE.B],z:F(cx-9.5,cx+9.5,9.5,56.5)});L.cco=ayP('cco',{p:[FUE.B,FUE.kv.b,FUE.ka.b],z:[F(40.5,70.5,9.5,56.5),R(31.5,79.4,12),R(83.8,79.4,12),R(83.8,108.8,5)]});L.fsw=ayP('fsw',{p:[FUE.SWB]});
- // rectificador: el dibujo de la tapa y, en los lados cortos, los bornes
- const re=(x0,x1,z0,z1)=>zCaja(x0,x1,RE.H-.003,RE.H+.004,z0,z1,REC.g);L.dio=ayP('dio',{p:[REC.B],z:re(-.029,.029,-.029,.0215)});L.rca=ayP('rca',{p:[REC.B],z:re(-.042,.042,-.0575,-.0405)});L.rma=ayP('rma',{p:[REC.B],z:re(.003,.042,.0405,.0575)});L.rme=ayP('rme',{p:[REC.B],z:re(-.042,-.003,.0405,.0575)});
- // amperímetro: la esfera, en los ejes de su tapa, y los bornes, detrás
- const C=mul(MX(0,(AM.h1+AM.h2)/2,0,Math.atan2(AM.h2-AM.h1,AM.D)),MX(0,0,0,-Math.PI/2));L.esf=ayP('esf',{p:[AMP.B,AMP.N],z:zCaja(-.0445,.0445,-.0045,.0585,-.002,.009,AMP.g,C)});L.cea=ayP('cea',{p:[AMP.B],z:zCil('z',.006,.0095,.0042,0,.0035,AMP.g,C)});['a','b','c'].forEach((k,i)=>{const n=['b1a','b5a','bne'][i];L[n]=ayP(n,{p:[AMP.B],z:zCil('z',-.002,.014,.0078,0,0,AMP.g,AMP.s[k])})});
- L.ama=ayP('ama',{p:cb('a1','a2')});L.roj=ayP('roj',{p:cb('br')});L.azu=ayP('azu',{p:cb('bb','ab')});ayCro(AP,L,CRO);
+/* ----- dónde está cada cosa: los sitios, en milímetros, desde el eje de la rueda (EJ) o en el frente de la fuente (FU). S.p: la parte, 0 (A) o 1 (B) ----- */
+{const L={},P=(...b)=>ayC(...b,EJ),X=FU.x,Y=FU.y,[cx,cy]=FU.c,vF=()=>AG.visible,i=()=>S.p,
+ AP={pen:ayA('pen',{p:[SB,AB,RB,LB,MUE.B],i}),fre:ayA('fre',{p:[SB],z:P(-24.2,24.2,-127.9,-62,-62,48),i}),mot:ayA('mot',{p:[PB,DCB,'mh','mg'],z:P(158,337,-127.9,-20,-62,62)}),fue:ayA('fue',{p:[FUE.B,FUE.kv.b,FUE.ka.b,FUE.SWB],i}),rec:ayA('rec',{p:[REC.B],i}),amp:ayA('amp',{p:[AMP.B,AMP.N],i}),cro:ayCro(CRO,{i})};
+ L.rue=ayP('rue',{p:[RB],i});L.fle=ayP('fle',{p:[RB],z:ayC(-7,7,68,111,0,4,ROT),i});L.aro=ayP('aro',{p:[AB],i});L.mue=ayP('mue',{p:[MUE.B]});L.fne=ayP('fne',{p:[LB],z:P(-7,7,42.9,64,2.5,6)});
+ L.bie=ayP('mot',{p:[DCB,BIB]});
+ L.sel=ayP('sel',{p:[FUE.B],z:zCil('z',-.002,.014,.031,X(cx),Y(cy),FUE.g,FUE.F),i});L.pue=ayP('pue',{p:[FUE.PB]});
  /* con el botón naranja */
- L.fmu=ayP('fmu',{p:[F_M.m],si:vF});L.vel=ayP('vel',{p:[F_W.m],si:vF});L.cor=ayP('cor',{p:[F_E.m,F_B.m],si:vF});
- ayuda({AP,L,ini:AYINI});ayE(['fmu','vel','cor'],true)}
+ L.fmu=ayP('fmu',{p:[F_M.m],si:vF});L.vel=ayP('vel',{p:[F_W.m],si:vF});L.cor=ayP('cor',{p:[F_E.m],si:()=>vF()&&D.V>0});L.mfr=ayP('mfr',{p:[F_B.m],si:()=>vF()&&D.V>0});
+ ayuda({R:{Flecha:'aro',Pointer:'aro',Cronómetro:'cro',Stopwatch:'cro'},AP,L,ini:AYINI});ayE(['fmu','vel','cor','mfr'],true)}
 API.AYU=AYU;
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
