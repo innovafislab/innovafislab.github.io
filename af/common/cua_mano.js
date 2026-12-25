@@ -77,7 +77,7 @@ const MANO=(()=>{const M={lista:false,G:null,cab:null,carga:async()=>false,ve(){
    // el tejido, de cerca; y el dobladillo, con su pespunte
    'vec2 u=vU*2.2e3,fw=fwidth(u);float cl=clamp(1.2-max(fw.x,fw.y)*.9,0.,1.);vec2 z=fract(vec2(u.x+u.y,u.x-u.y*.35))-.5,s=z*.55*cl;float al2=1.-.10*cl*(abs(z.x)+abs(z.y));'+
    'float hb=vU.y,pe=abs(hb-.0205);float dp=smoothstep(.0011,.0003,pe),pu=step(.28,fract(vU.x/.0030))*smoothstep(.00045,.00022,pe);s.y+=(hb>.0205?1.:-1.)*dp*.38;'+
-   'vec3 M=rel(N,vWP,vU,s);vec3 A=vec3(.80,.815,.825)*al2*(1.+.05*pu);E*=clamp(irr(M)/irr(N),vec3(.5),vec3(1.5));E+=lam(vWP,M,.15)*ao;float nv=dot(M,V),fz=pow(1.-clamp(abs(nv),0.,1.),3.);vec3 c=max(E,vec3(.01))*A*.3183099*(1.+.16*fz)+ref(M,V,nv,.86,.03,ao)*.6;oC=vec4(cuT(c*uRoom),al*uAl);}',{side:fd?THREE.FrontSide:THREE.DoubleSide,transparent:!!fd,depthWrite:!fd});
+   'vec3 M=rel(N,vWP,vU,s);vec3 A=vec3(.62,.633,.643)*al2*(1.+.05*pu)*mix(.62,1.,smoothstep(.50,.98,ao));E*=clamp(irr(M)/irr(N),vec3(.5),vec3(1.5));E+=lam(vWP,M,.15)*ao;float nv=dot(M,V),fz=pow(1.-clamp(abs(nv),0.,1.),3.);vec3 c=max(E,vec3(.01))*A*.3183099*(1.+.16*fz)+ref(M,V,nv,.86,.03,ao)*.6;oC=vec4(cuT(c*uRoom),al*uAl);}',{side:fd?THREE.FrontSide:THREE.DoubleSide,transparent:!!fd,depthWrite:!fd});
  /* ----- los huesos ----- */
  const mr=(a,t)=>new THREE.Matrix4().makeRotationAxis(V3(...a),t*DEG),X1=V3(1,0,0);let AX,HB,PAR,ID;const LOC=(i,a)=>{const [ax,D,d]=AX[i],h=HB[i],R=mr(D,a[1]).multiply(mr(ax,a[0])).multiply(mr(d,a[2]||0)),p=h.clone().applyMatrix4(R);return R.setPosition(h.x-p.x,h.y-p.y,h.z-p.z)},ID4=new THREE.Matrix4(),Z0=[0,0,0];
  // los 13 ángulos: índice (doblar, separar, 2, 3), pulgar (doblar, separar, girar, 2, 3) y corazón (doblar, separar, 2, 3); el anular y el meñique siguen al corazón
