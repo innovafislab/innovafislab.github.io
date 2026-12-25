@@ -20,8 +20,8 @@ function mide(){const R=Rr(),E=VF0(),on=S.m>0&&quieto(),Re=valR(),RL=on?1/(1/Re+
 setInterval(()=>{if(document.hidden)return;RUI=[0,0].map(()=>1+(Math.random()-.5)*3e-4);mide()},1100);
 /* ================= dónde va cada pieza ================= */
 // sitio de cada aparato: [x, z, giro]. gi: hacia dónde miran las dos clavijas verdes de la caja; gb, la negra y la amarilla (si no se dice, −160 y 150). rt: cuánto queda el rótulo por delante del polímetro (si no se dice, RTP). cf: dónde descansan las dos clavijas del borne rojo cuando se sacan [x, z, giro, cuánto ruedan]; d: hacia dónde sale el cable de cada pinza y cuánto sube. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
-const LAY={S:{src:[-.165,-.030,.06],pla:[-.122,.122,0],am:[.035,-.018,.03],vm:[.170,-.020,-.04],caj:[.100,.150,0],gi:[62,58],cf:[.176,.140,3.06,-.45],d:{r:[-2.30,.32],b:[-2.15,.30],y:[2.05,.32],k:[1.30,.26]}},
- W:{src:[-.235,-.045,.07],pla:[-.092,.114,0],am:[-.064,-.025,.04],vm:[.034,-.028,-.01],caj:[.153,.064,-.09],gi:[110,150],cf:[.064,.086,3.2,-.45],d:{r:[-2.20,.32],b:[-2.05,.30],y:[2.75,.34],k:[1.30,.26]}},
+const LAY={S:{src:[-.170,-.050,.06],pla:[-.090,.130,0],am:[.030,-.050,.03],vm:[.150,-.055,-.03],caj:[.165,.160,-.09],gi:[95,80],cf:[.070,.095,3.2,-.45],d:{r:[-2.30,.32],b:[-2.15,.30],y:[2.05,.32],k:[1.30,.26]}},
+ W:{src:[-.240,-.050,.07],pla:[-.096,.116,0],am:[-.052,-.045,.04],vm:[.062,-.050,-.03],caj:[.150,.090,-.09],gi:[110,150],cf:[.030,.082,3.3,-.45],d:{r:[-2.20,.32],b:[-2.05,.30],y:[2.75,.34],k:[1.30,.26]}},
  // en vertical, la placa y la caja van solas en el centro, con un polímetro a cada lado y la fuente detrás
  T:{src:[-.002,-.16,0],pla:[-.004,.05,0],caj:[0,.285,0],am:[.138,.245,-.08],vm:[-.138,.245,.08],rt:.052,gi:[235,175],gb:[20,-12],cf:[.028,.166,2.2,.35],d:{r:[-3.0,.32],b:[-2.75,.32],y:[1.5,.30],k:[-.35,.26]}}};let LK='';
 // por dónde pasa en la mesa un cable que, si no, rozaría algo. [x, z] o [x, y, z]
@@ -30,7 +30,7 @@ const VIA={W:{},S:{B:[[-.225,.036],[-.200,.072]]},T:{Y1:[[.092,.15],[.090,.25]],
 const RT={am:mesaT(0,0,0,'CORRIENTE','',.120),vm:mesaT(0,0,0,'TENSIÓN','',.120)},RTP=[0,.022];
 const VL=rdVu();let FU=null; // FU: si las dos clavijas están fuera de la caja
 const GB=[-160,150],enT=f=>{const L=LAY[LK];return f?rdPo(mul(ciEje([L.cf[0],.0063,L.cf[1]],[Math.sin(L.cf[2]),0,Math.cos(L.cf[2])]),MX(0,0,0,0,0,L.cf[3]))):rdPo(mul(CAJ.W,CAJ.bn.r,MX(0,0,0,0,0,((L.gb||GB)[1]-150)*DEG)))};
-function lleva(vuela){const f=S.m===0;if(!vuela){VL.L.clear();FU=f;TOR.pon(enT(f));return}if(f===FU)return;FU=f;const p=()=>CAJ.g.position;VL.va('t',TOR,enT(f),{T:.95,h:.030,ea:f?V3(0,.030,0):V3(0,.012,0),eb:f?V3(0,.012,0):V3(0,.030,0),ini(){if(f)SON.saca(p)},fin(){if(!f)SON.enchufa(p)}})}
+function lleva(vuela){const f=S.m===0;if(!vuela){VL.L.clear();FU=f;TOR.pon(enT(f));return}if(f===FU)return;FU=f;const p=()=>CAJ.g.position;VL.va('t',TOR,enT(f),{T:1.05,h:.030,ea:f?V3(0,.030,0):V3(0,.012,0),eb:f?V3(0,.012,0):V3(0,.030,0),l:LK==='T'?null:V3(0,0,.050),g:f?[.6,1]:[0,.4],ini(){if(f)SON.saca(p)},fin(){if(!f)SON.enchufa(p)}})}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
 function setM(m){if(m===S.m)return;S.m=m;CAJ.pon(puesta());lleva(true);mide();sig()}

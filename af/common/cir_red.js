@@ -12,11 +12,11 @@ const rdTh=R=>1/(1/R[3]+1/R[4]+1/R[5]+1/(R[2]+R[0]*R[1]/(R[0]+R[1]))); // resist
 /* ================= piezas que se cambian de sitio ================= */
 // Postura de una pieza: p, dónde; q, girada cómo; s, media separación de las patillas (en las resistencias); v, por dónde pasa en la mesa su cable (en las pinzas)
 const rdPo=(m,s=0)=>{const p=V3(),q=new THREE.Quaternion();m.decompose(p,q,V3());return {p,q,s}};
-// Vuelos: la pieza sale por donde entró, cruza por el aire y entra en su sitio nuevo. o: d, espera; T, lo que dura; h, altura; ea, eb: por dónde sale y por dónde entra; ini, fin: lo que pasa al salir y al llegar
+// Vuelos: la pieza sale por donde entró, cruza por el aire y entra en su sitio nuevo. o: d, espera; T, lo que dura; h, altura; ea, eb: por dónde sale y por dónde entra; l: cuánto se aparta hacia un lado a medio camino, y g: entre qué partes de él se gira, para no atravesar otra pieza; ini, fin: lo que pasa al salir y al llegar
 const rdVu=()=>{const L=new Map(),e=t=>t*t*(3-2*t),mez=(a,b,w)=>a&&b&&a.length===b.length?a.map((p,i)=>p.map((x,j)=>x+(b[i][j]-x)*w)):w<.5?a:b;return {L,get n(){return L.size},
- va(k,z,b,o={}){const a=z.cur,q=L.get(k);L.set(k,{z,a:{p:a.p.clone(),q:a.q.clone(),s:a.s,v:a.v},b,t:-(o.d||0),T:o.T||.75,h:o.h??.030,ea:q&&q.i?V3():o.ea||V3(0,.014,0),eb:o.eb||V3(0,.014,0),ini:q&&q.i?null:o.ini,fin:o.fin,i:0})},
+ va(k,z,b,o={}){const a=z.cur,q=L.get(k);L.set(k,{z,a:{p:a.p.clone(),q:a.q.clone(),s:a.s,v:a.v},b,t:-(o.d||0),T:o.T||.75,h:o.h??.030,ea:q&&q.i?V3():o.ea||V3(0,.014,0),eb:o.eb||V3(0,.014,0),l:o.l,g:o.g,ini:q&&q.i?null:o.ini,fin:o.fin,i:0})},
  anda(dt){if(!L.size)return false;for(const [k,v] of [...L]){v.t+=dt;if(v.t<0)continue;if(!v.i){v.i=1;if(v.ini)v.ini()}const u=Math.min(1,v.t/v.T),{a,b,ea,eb}=v,P={p:V3(),q:a.q.clone(),s:a.s,v:mez(a.v,b.v,e(u))};
-  if(u<.22)P.p.copy(a.p).addScaledVector(ea,e(u/.22));else if(u<.76){const w=e((u-.22)/.54);P.p.copy(a.p).add(ea).lerp(b.p.clone().add(eb),w);P.p.y+=v.h*Math.sin(Math.PI*w);P.q.slerp(b.q,w);P.s=a.s+(b.s-a.s)*w}else{P.p.copy(b.p).addScaledVector(eb,1-e((u-.76)/.24));P.q.copy(b.q);P.s=b.s}
+  if(u<.22)P.p.copy(a.p).addScaledVector(ea,e(u/.22));else if(u<.76){const w=e((u-.22)/.54);P.p.copy(a.p).add(ea).lerp(b.p.clone().add(eb),w);P.p.y+=v.h*Math.sin(Math.PI*w);if(v.l)P.p.addScaledVector(v.l,Math.sin(Math.PI*w));P.q.slerp(b.q,v.g?cl((w-v.g[0])/(v.g[1]-v.g[0]),0,1):w);P.s=a.s+(b.s-a.s)*w}else{P.p.copy(b.p).addScaledVector(eb,1-e((u-.76)/.24));P.q.copy(b.q);P.s=b.s}
   v.z.pon(u<1?P:b);if(u>=1){L.delete(k);if(v.fin)v.fin()}}return true},
  ya(){for(const [k,v] of [...L]){v.z.pon(v.b);L.delete(k)}}}};
 /* ----- resistencia suelta. El eje x va a lo largo del cuerpo; las patillas bajan a ±s, y se abren o se cierran según dónde se ponga ----- */
