@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -2439,10 +2440,10 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
  return AYU={rehazAro:()=>{SC.updateMatrixWorld();camSet();CAM.updateMatrixWorld();cam=null;sigue()},pon:enciende,va:id=>va(I[id]?id:clave(id)),que,coloca,rehaz:()=>{if(on){for(const k in I)I[k].M=I[k].TR=I[k].tam=null;TOD=null;rehaz();cam=null;sigue()}},get on(){return on},get act(){return act},get pos(){return pos},get sil(){return MK},I,AP,L,mallas,de,seve,mesa,tapa,box,bt}}
 /* ================= la ayuda: los aparatos que comparten las prácticas de Ampliación de Física ================= */
 // Con tfe_ayu.js, que es quien la dibuja y explica el formato (tfe_ayu.md). Aquí, los sitios de lo que sale en varias prácticas: el polímetro de mano (amp_pol.js), las tres fuentes (amp_f12.js, amp_py.js y amp_fun.js) y los cables. Los textos los pone cada práctica.
-// Lo que pidió el profesor el 25 de diciembre de 2026, a las 14:31: cada explicación dice qué papel tiene eso en la práctica, qué se mide o se cambia con ello y para qué; cómo está hecho, al final y solo si ayuda. Lo que es obvio (el cable de red, las ranuras, una luz de encendido) no se explica: al señalarlo sale el aparato entero. Lo que no se usa, junto y en una frase.
+// Lo que pidió el profesor el 25 de diciembre de 2026, a las 14:31: cada explicación dice qué papel tiene eso en la práctica, qué se mide o se cambia con ello y para qué; cómo está hecho, al final y solo si ayuda. Lo que es obvio (el cable de red, las ranuras, una luz de encendido, un soporte) no se explica: al señalarlo sale el aparato entero. Tono universitario, y que cada texto se entienda por sí solo. Los cables, por circuitos, y los bornes de un polímetro, juntos: cómo se conecta.
 const NOU='En esta práctica no se usa.',NOUS='En esta práctica no se usan.';
 // Un número no se separa de su unidad al partir la línea: aquí, las que no mira tfe_ayu.js
-const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0'):Array.isArray(t)?t.map(ayN):t;
+const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0').replace(/Ø (?=\d)/g,'Ø\u00a0'):Array.isArray(t)?t.map(ayN):t;
 // junta lo de varios aparatos: {AP, L}
 const ayU=(...Q)=>{const R={AP:Object.assign({},...Q.map(q=>q.AP)),L:Object.assign({},...Q.map(q=>q.L)),ini:['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en la práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en la práctica.']};for(const G of[R.AP,R.L])for(const k in G)G[k]=Object.assign({},G[k],{d:ayN(G[k].d)});return R};
 // las partes de un aparato a las que la práctica ha puesto texto (o[j], un texto, una lista con i, o un objeto para cambiar también el título); las demás no salen
@@ -2454,28 +2455,30 @@ const ayJ=(G,L)=>({AP:G.AP,L:Object.assign({},G.L,L)});
 const ayMa=(B,...ids)=>B.g.children.filter(q=>q.isMesh&&ids.includes((q.material.userData.o||{}).id));
 // las mallas propias de un cuerpo, sin lo que cuelga de él (otro aparato, las líneas del botón naranja) y, si se quiere, sin las de unos materiales
 const ayTo=(B,...no)=>B.g.children.filter(q=>q.isMesh&&!q.userData.pick&&!no.includes((q.material.userData.o||{}).id));
-/* ----- polímetro de mano. o: {n, d, i} el aparato; lcd, sel; J: {borne: texto}, los que se usan; no: qué se dice de los demás; F: {función: texto}, los sectores de la escala que hacen falta en la práctica ----- */
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, una resistencia, una clavija): arrastrándolo se mueve desde el principio, pero un toque no gira la pieza ni lleva el mando a un número hasta el segundo. Es lo de motor/ayt.js, con una cosa más: d.nada(), si lo que se coge lo define, es soltarlo sin que haya pasado nada
+{const f=ayuda;ayuda=o=>{const R=f(o);let antes=null;box.addEventListener('pointerdown',()=>{antes=AYU.act},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d,x=down.x,y=down.y;let m=false;down.k=null;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(!m&&d.nada)d.nada();else if(d.end)d.end()}}});return R}}
+/* ----- polímetro de mano. o: {n, d, i} el aparato; lcd, la pantalla; sel, el selector; con: [[bornes que se usan], cómo se conecta]; J: {borne: texto}, si hay que explicarlos uno a uno; F: {función: texto}, los sectores de la escala que hacen falta ----- */
 function ayPol(k,O,o){const F=O.F,q=PO,cl=O.cl||{},J=o.J||{},P=()=>O.CB?[O.B,O.CB]:[O.B],BZ=j=>zCil('z',-.0012,cl[j]?.0325:.0028,.0091,q.J[j],q.ys,O.g,F),
- TB={'10A':'Borne de 10 A',mA:'Borne de miliamperios',COM:'Borne común',V:'Borne de tensiones'},lib=Object.keys(TB).filter(j=>!J[j]),DS=(r,a,b)=>zCil('z',a,b,r,0,q.cy,O.g,F),
- L={lcd:{p:[O.P],t:'Pantalla'},sel:{sol:true,z:DS(.0352,-.0002,.0006),s:DS(.0352,-.0020,.0160),t:'Selector'},ret:{p:[O.T.h.B],t:'Retener',d:'Deja quieta la lectura, para apuntarla con calma si la última cifra baila. Otro toque la suelta.'},
-  no:{p:P,z:lib.map(BZ),t:lib.length>1?'Bornes libres':'Borne libre',d:lib.length>1?NOUS:NOU}};
+ TB={'10A':'Borne de 10 A',mA:'Borne de mA',COM:'Borne COM',V:'Borne V·Ω'},DS=(r,a,b)=>zCil('z',a,b,r,0,q.cy,O.g,F),
+ L={lcd:{p:[O.P],t:'Pantalla'},sel:{sol:true,z:DS(.0352,-.0002,.0006),s:DS(.0352,-.0020,.0160),t:'Selector'}};if(o.con)L.con={p:P,z:o.con[0].map(BZ),t:'Conexión',d:o.con[1]};
  for(const j in J)L['b'+j]={p:P,z:BZ(j),t:TB[j],d:J[j]};
  // los sectores de la escala: cada función, con sus alcances. Un arco plano, pegado al frente
  if(o.F){const T={DCV:'Tensión continua',ACV:'Tensión alterna',ACA:'Intensidad alterna',DCA:'Intensidad continua',CAP:'Capacidad',OHM:'Resistencia'},FP=mul(F,MX(0,0,.0005),new THREE.Matrix4().makeScale(1,1,.05)),g={},R=.0262,e=POD.st*.42;
   for(const p of POD)(g[p.fn]=g[p.fn]||[]).push(p);for(const f in o.F){const A=g[f],a=A[0].an-e,b=A[A.length-1].an+e,n=Math.max(2,Math.ceil((b-a)/8)),C=[];for(let i=0;i<=n;i++){const u=(a+(b-a)*i/n)*DEG;C.push([R*Math.sin(u),q.cy+R*Math.cos(u),0])}L['s'+f]={sol:true,n:.6,z:zHilo(C,.0086,O.g,FP),s:A.map(p=>zCaja(-.0046,.0046,.0176,.0350,-.0020,.0012,O.g,mul(F,MX(0,q.cy,0,0,0,-p.an*DEG)))),t:T[f],d:o.F[f]}}}
- return ayJ(ayG(k,[O.g],o),ayP(k,L,{lcd:o.lcd,sel:o.sel,no:o.no}))}
+ return ayJ(ayG(k,[O.g],o),ayP(k,L,{lcd:o.lcd,sel:o.sel}))}
 /* ----- fuente de 0 a 12 V y de 0 a 2 A (fuente12). Sus mandos, en KEYS, son fv y fa ----- */
-function ayF12(k,O,o){const cl=O.cl||{},C=(p,r,a,b)=>zCil('z',a,b,r,p[0],p[1],O.g,O.F),b=j=>C(F12[j],.0100,-.0004,cl[j]?.0340:.0032);
- return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:['fv'],t:'Mando de la tensión'},ma:{p:['fa'],t:'Mando de la intensidad'},lim:{p:[O.g],z:C(F12.lim,.0034,-.0006,.0050),t:'Luz roja'},bp:{p:[O.g],z:b('p'),t:'Borne positivo'},bn:{p:[O.g],z:b('n'),t:'Borne negativo'},
+function ayF12(k,O,o){const C=(p,r,a,b)=>zCil('z',a,b,r,p[0],p[1],O.g,O.F);
+ return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:['fv'],t:'Mando de la tensión'},ma:{p:['fa'],t:'Mando de la intensidad'},lim:{p:[O.g],z:C(F12.lim,.0034,-.0006,.0050),t:'Piloto rojo'},
   no:{p:[O.g],z:[zCaja(-.0976,-.0208,.0205,.0650,-.0010,.0040,O.g,O.F),C(F12.dis,.0102,-.0004,.0200)],t:'Salida de alterna',d:NOU}},o))}
 /* ----- fuente triple (fuente3): 0…12 V, 0…50 V y 0…300 V. o.m: claves de sus tres mandos (KEYS); m1…m3, los mandos; j1…j3, sus salidas; j5, la de 6,3 V; ti, la tierra. Lo que no lleva texto se junta en «salidas libres» ----- */
 function ayF3(k,O,o){const {X,ym,yp,yn,x4,x5,xt}=FT,Z=(...q)=>zCaja(...q,O.g,O.F),n=['0 a 12 V','0 a 50 V','0 a 300 V'],L={},no=[];
  for(const i of[0,1,2]){const c=O.cl['p'+(i+1)]||O.cl['n'+(i+1)],a='m'+(i+1),j='j'+(i+1);L[a]={p:[o.m[i]],t:'Mando de '+n[i]};L[j]={p:[O.g],z:Z(X[i]-.0100,X[i]+.0100,yn-.0100,yp+.0100,-.0004,c?i===2&&O.cl.vr?.1000:.0350:.0034),t:'Salida de '+n[i]};if(!o[a]&&!o[j])no.push(Z(X[i]-.0165,X[i]+.0165,yn-.0100,ym+.0165,-.0004,.0300))}
  const z4=Z(x4-.0100,x4+.0100,yn-.0100,yp+.0100,-.0004,.0034),z5=Z(x5-.0100,x5+.0110,yn-.0100,yp+.0100,-.0004,O.cl.h1?.0350:.0034),zt=zCil('z',-.0004,O.cl.te?.1000:.0034,.0098,xt,yn,O.g,O.F);no.push(z4);if(!o.j5)no.push(z5);if(!o.ti)no.push(zt);
- return ayJ(ayG(k,[O.g],o),ayP(k,Object.assign(L,{j5:{p:[O.g],z:z5,t:'Salida de 6,3 V'},ti:{p:[O.g],z:zt,t:'Borne de tierra'},no:{p:[O.g],z:no,t:'Salidas libres',d:NOUS}}),o))}
+ return ayJ(ayG(k,[O.g],o),ayP(k,Object.assign(L,{j5:{p:[O.g],z:z5,t:'Salida de 6,3 V'},ti:{p:[O.g],z:zt,t:'Toma de tierra'},no:{p:[O.g],z:no,t:'Salidas libres',d:NOUS}}),o))}
 /* ----- fuente universal (fuente): 0…18 V y 0…5 A. o.m: claves de los mandos de la tensión y de la intensidad ----- */
-function ayFu(k,O,o){const {A,p,n,t,ac,a,b,dis}=FF,Z=(...q)=>zCaja(...q,O.g,O.F),C=(q,r,u,v)=>zCil('z',u,v,r,q[0],q[1],O.g,O.F),bo=(j,q)=>C(q,.0094,-.0004,O.cl[j]?.0340:.0034);
- return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:[o.m[0]],t:'Mando de la tensión'},ma:{p:[o.m[1]],t:'Mando de la intensidad'},lim:{p:[O.g],z:C([A[0],A[1]+.0240],.0032,-.0004,.0040),t:'Luz roja'},bp:{p:[O.g],z:bo('p',p),t:'Borne positivo'},bn:{p:[O.g],z:bo('n',n),t:'Borne negativo'},
+function ayFu(k,O,o){const {A,t,ac,a,b,dis}=FF,Z=(...q)=>zCaja(...q,O.g,O.F),C=(q,r,u,v)=>zCil('z',u,v,r,q[0],q[1],O.g,O.F),bo=(j,q)=>C(q,.0094,-.0004,O.cl[j]?.0340:.0034);
+ return ayJ(ayG(k,[O.g],o),ayP(k,{mv:{p:[o.m[0]],t:'Mando de la tensión'},ma:{p:[o.m[1]],t:'Mando de la intensidad'},lim:{p:[O.g],z:C([A[0],A[1]+.0240],.0032,-.0004,.0040),t:'Piloto rojo'},
   no:{p:[O.g],z:[bo('t',t),C(ac,.0235,-.0004,.0300),Z(a[0]-.0098,a[0]+.0098,b[1]-.0098,a[1]+.0098,-.0004,.0034),C(dis,.0082,-.0004,.0100)],t:'Salidas libres',d:NOUS}},o))}
 /* ----- cables: H, su haz; n, uno o varios. o: {t, d} ----- */
 const ayCa=(H,n,o)=>{const N=[].concat(n);return Object.assign({a:'cab',p:[H.B],tr:()=>N.filter(k=>H.c[k]).map(k=>H.c[k].getPointAt(.5).toArray()),si:()=>N.some(k=>H.c[k])},o)};
@@ -2551,8 +2554,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2560,10 +2564,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
@@ -2881,41 +2886,37 @@ polB([['Polím. Δ<i>V</i>',DV,'Δ<i>V</i>'],['Polím. <i>E</i>',DE,'<i>E</i>']]
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const DV_='Δ<i>V</i>',d_='<i>d</i>',E_='<i>E</i>',pa=()=>S.p,X0=XI+EM.hx,y=BO.yc,F=(x0,x1,y0,y1,z0,z1)=>zCaja(x0,x1,y0,y1,z0,z1,BNC.g,CMP.F),bp=(...J)=>J.map(j=>zCil('z',-.0004,CMP.cl[j]?.0340:.0034,.0092,EM.J[j][0],EM.J[j][1],BNC.g,CMP.F));
 ayuda(ayU({AP:{pla:{n:'Condensador de placas'},res:{n:'Resistencia de 10 MΩ'},cab:{n:'Cables'},
- cam:{n:'Medidor de campo',p:[BNC.g],z:zCaja(X0+EM.x0+.0040,X0+EM.x0+EM.L+.0360,y-.0420,y+.0420,-.0440,.0440,BNC.g),d:'Mide el campo '+E_+' que hay entre las placas. No lo enseña: da una tensión de 0 a 10 V, proporcional al campo, que se lee en el polímetro verde.'},
- ban:{n:'Banco',p:[BNC.B],z:zCaja(-.3020,.3020,-.0010,BO.r+.0008,-.1300,.1300),d:'Mantiene las dos placas paralelas al mover una de ellas. Si no lo fueran, el campo no sería igual en todo el hueco.'}},
+ cam:{n:'Medidor de campo',p:[BNC.g],z:zCaja(X0+EM.x0+.0040,X0+EM.x0+EM.L+.0360,y-.0420,y+.0420,-.0440,.0440,BNC.g),d:'Mide el campo '+E_+' entre las placas a través del orificio de la placa fija. Da una tensión de salida de 0 a 10 V, proporcional al campo, que se lee en el polímetro verde.'},
+ ban:{n:'Banco',p:[BNC.B],z:zCaja(-.3020,.3020,-.0010,BO.r+.0008,-.1300,.1300),d:'Mantiene paralelas las dos placas al variar la separación, que es la condición para que el campo entre ellas sea uniforme.'}},
 L:{
  /* placas */
- pm:{a:'pla',p:[MB],i:()=>AUGON?2:S.p,t:'Placa móvil',d:['Una de las dos placas que crean el campo. La fuente la pone a la tensión '+DV_+', que en esta parte se va cambiando para ver cómo crece el campo.','Una de las dos placas que crean el campo. En esta parte se arrastra para cambiar la separación '+d_+', de 5 a 15 cm, y ver cómo disminuye el campo.',
-  'Los + son las cargas que la fuente ha dejado en la placa. Ellas y las de la otra crean el campo: son más cuanto mayor es '+DV_+' o más cerca están las placas.']},
- pf:{a:'pla',p:ayMa(BNC.B,'balf'),i:()=>AUGON?1:0,t:'Placa fija',d:['La otra placa. Está unida a tierra, a 0 V, así que la tensión entre las dos es '+DV_+'. Por el agujero del centro llega el campo al medidor.','Tiene tantas cargas como la otra placa, pero de signo contrario. Entre unas y otras se forma el campo.']},
- va:{a:'pla',p:[MG],z:zCil('x',-.1260,BO.HOLD-BO.TP-.0006,.0100,y,-BO.da,MG),t:'Vástago aislante',d:'Sujeta la placa sin que pierda su tensión, porque es de un plástico que no conduce.'},
+ pm:{a:'pla',p:[MB],i:()=>AUGON?2:S.p,t:'Placa móvil',d:['Con la placa fija forma el condensador que crea el campo. Está a la tensión '+DV_+', que en esta parte se varía con la separación '+d_+' fija.','Con la placa fija forma el condensador que crea el campo. En esta parte se desplaza para variar la separación '+d_+', de 5 a 15 cm, con la tensión '+DV_+' fija.',
+  'Los signos + representan la carga que le da la fuente. Es proporcional al campo: aumenta al subir '+DV_+' y al reducir '+d_+'.']},
+ pf:{a:'pla',p:ayMa(BNC.B,'balf'),i:()=>AUGON?1:0,t:'Placa fija',d:['Con la placa móvil forma el condensador que crea el campo. Está conectada a tierra, a 0 V. Su orificio central deja llegar el campo al medidor.','Tiene la misma carga que la placa móvil, de signo contrario.']},
+ va:{a:'pla',p:[MG],z:zCil('x',-.1260,BO.HOLD-BO.TP-.0006,.0100,y,-BO.da,MG),t:'Vástago aislante',d:'Sujeta la placa móvil sin conectarla eléctricamente al banco, para que se mantenga a la tensión '+DV_+'.'},
  hu:{a:'pla',sol:true,z:zCaja(-.5,.5,-.1380,.1380,-.1380,.1380,BNC.g,()=>mul(MX(XI-S.d/2,y,-DZP/2),new THREE.Matrix4().makeScale(Math.max(.002,S.d-.0080),1,1))),i:()=>AUGON?1:0,t:'Campo eléctrico <i>E</i>',
-  d:['Aquí está el campo que se mide. Se quiere comprobar que es el mismo en todo el hueco y que vale '+DV_+'/'+d_+'. No se ve: el botón naranja lo dibuja.','Sus líneas van de la placa con tensión a la que está a 0 V. Van paralelas y repartidas por igual, porque el campo es el mismo en todo el hueco, menos junto a los bordes.']},
+  d:['Es la magnitud que se mide. Según la teoría, entre las placas es uniforme y vale '+DV_+'/'+d_+', y la práctica lo comprueba. El botón naranja dibuja sus líneas.','Las líneas van de la placa móvil, a la tensión '+DV_+', a la fija, a 0 V. Son paralelas y equidistantes porque el campo es uniforme, salvo cerca de los bordes.']},
  /* medidor de campo */
- ru:{a:'cam',p:[BNC.g],z:zCil('x',X0+EM.x0-.0142,X0+EM.x0+.0004,.0282,y,0,BNC.g),t:'Rueda de aspas',d:'Es la parte del medidor que nota el campo, que le llega por el agujero de la placa fija. Tiene que estar girando: si se para, el medidor no mide.'},
- es:{a:'cam',p:[BNC.g],z:[zCil('z',-.0010,.0120,.0062,EM.btn[0],EM.btn[1],BNC.g,CMP.F),F(-.0060,.0004,.0082,.0284,-.0004,.0040)],t:'Escala',d:'Elige a qué campo corresponden los 10 V de salida: 1, 10 o 100 kV/m. Usa la más baja en la que la salida no llegue a 10 V, porque da más cifras. La luz verde dice cuál está puesta.'},
- ce:{a:'cam',p:['fz'],t:'Cero',d:'Quita lo que marca el medidor cuando no hay campo, que si no se suma a todas las medidas. Con '+DV_+' = 0 y la escala de 1 kV/m, gírala hasta leer 0,00 V. Repítelo al mover la placa.'},
- al:{a:'cam',p:[BNC.g],z:bp('pp','pn'),t:'Alimentación',d:'Da al medidor la corriente que necesita para funcionar. Viene de la salida de 0 a 12 V de la fuente.'},
- sa:{a:'cam',p:[BNC.g],z:bp('op','on'),t:'Salida',d:'De aquí sale la tensión que lee el polímetro verde, de 0 a 10 V. Si llega a 10 V el medidor está saturado y la lectura no vale: hay que pasar a la escala siguiente.'},
- pc:{a:'cam',p:[BNC.g],z:F(.0145,.0285,-.0265,.0060,.0002,.0075),t:'Conector',d:NOU},
- ti:{a:'cam',p:[BNC.B],z:zHilo([[0,0,-.0340],[0,0,.0010]],.0100,BNC.g,CMP.cl.t.m),t:'Conexión a tierra',d:'Pone a 0 V el medidor y, con él, la placa fija, que va atornillada a él.'},
- re:{a:'ban',p:BNC.B.g.children.filter(q=>q.isMesh&&/^cin/.test((q.material.userData.o||{}).id||'')),t:'Regla',d:'Aquí se lee la separación '+d_+', justo debajo de la cara interna de la placa móvil: el cero está en la de la placa fija. Su error es media división, 0,5 mm.'},
+ ru:{a:'cam',p:[BNC.g],z:zCil('x',X0+EM.x0-.0142,X0+EM.x0+.0004,.0282,y,0,BNC.g),t:'Rueda de aspas',d:'Es el elemento sensible del medidor. Al girar, cubre y descubre periódicamente el paso del campo, y de esa variación se obtiene la señal. Si se detiene, el medidor no da ninguna lectura válida.'},
+ es:{a:'cam',p:[BNC.g],z:[zCil('z',-.0010,.0120,.0062,EM.btn[0],EM.btn[1],BNC.g,CMP.F),F(-.0060,.0004,.0082,.0284,-.0004,.0040)],t:'Escala',d:'Fija el campo que corresponde a una salida de 10 V: 1, 10 o 100 kV/m. Se elige la más baja que no llegue a saturarse, porque da más cifras. El piloto verde indica cuál está activa.'},
+ ce:{a:'cam',p:['fz'],t:'Ajuste de cero',d:'Compensa la señal que da el medidor sin campo, que si no se suma a todas las medidas. Se ajusta con '+DV_+' = 0, en la escala de 1 kV/m, hasta leer 0,00 V, y se repite al mover la placa.'},
+ al:{a:'cam',p:[BNC.g],z:bp('pp','pn'),t:'Alimentación',d:'Entrada de corriente para el funcionamiento del medidor, desde la salida de 0 a 12 V de la fuente.'},
+ sa:{a:'cam',p:[BNC.g],z:bp('op','on'),t:'Salida',d:'Da la tensión proporcional al campo que lee el polímetro verde. Si llega a 10 V, el medidor está saturado y la lectura no es válida: hay que pasar a la escala siguiente.'},
+ re:{a:'ban',p:BNC.B.g.children.filter(q=>q.isMesh&&/^cin/.test((q.material.userData.o||{}).id||'')),t:'Regla',d:'Da la separación '+d_+'. El cero coincide con la cara interior de la placa fija, y se lee justo debajo de la cara interior de la placa móvil. Su error es media división, 0,5 mm.'},
  /* resistencia y cables */
- rt:{a:'res',gen:true,p:[RB],z:zHilo([[0,0,.0010],[0,0,RTL-.0005]],.0105,DV.g,DV.cl.V.m),t:'Resistencia de 10 MΩ',d:'Es una protección: si alguien toca la placa, por él solo pasan unas centésimas de miliamperio. No cambia '+DV_+', porque hacia la placa no circula corriente.'},
- cA:ayCa(HZ,['A','B'],{t:'Cables de la tensión Δ<i>V</i>',d:'Llevan la tensión de la fuente al polímetro azul. De sus bornes sigue, por otros dos cables, hasta las placas.'}),
- cC:ayCa(HC,'C',{t:'Cable de la placa móvil',d:'Lleva la tensión '+DV_+' a la placa móvil, a través de la resistencia de 10 MΩ.'}),
- cG:ayCa(HZ,'G',{t:'Cable de tierra',d:'Une el − de la fuente con el medidor y la placa fija, para que estén a 0 V.'}),
- cE:ayCa(HZ,['E1','E2'],{t:'Cables de alimentación',d:'Llevan al medidor de campo la corriente con la que funciona. No tienen que ver con la tensión de las placas.'}),
- cF:ayCa(HZ,['F1','F2'],{t:'Cables de la salida',d:'Llevan al polímetro verde la tensión que da el medidor de campo.'})}},
- ayF3('fa',FTE,{n:'Fuente',m:['v1','v2','v3'],d:'Pone la tensión '+DV_+' entre las placas, con su salida de 0 a 300 V, y hace funcionar el medidor de campo, con la de 0 a 12 V.',
-  m1:'Hace funcionar el medidor de campo. Déjalo a tope: si lo bajas, sus aspas se paran y deja de medir.',m3:{i:pa,d:['Con él se cambia '+DV_+', de 0 a 150 V. El valor que se anota es el del polímetro azul, no el de su escala.','En esta parte se deja fijo: '+DV_+' = 150 V, leídos en el polímetro azul.']},
-  j1:'De aquí salen los cables que hacen funcionar el medidor de campo.',j3:'De aquí sale la tensión '+DV_+': el + va a la placa móvil y el −, a la placa fija.'}),
- ayPol('dv',DV,{n:'Polímetro de Δ<em>V</em>',d:'Mide la tensión '+DV_+' entre las placas, una de las dos cosas de las que depende el campo. Va antes de la resistencia de 10 MΩ: detrás de ella marcaría solo la mitad.',
-  lcd:'Aquí se lee '+DV_+', en voltios. Su error es una unidad de la última cifra.',sel:'Está en 200 V⎓: tensión continua y el alcance más pequeño en el que caben los 150 V.',
-  J:{V:'Va al + de la salida de 0 a 300 V. Encima se enchufa la resistencia de 10 MΩ, de la que sale el cable de la placa móvil.',COM:'Va al − de la salida de 0 a 300 V. Encima se enchufa el cable que sigue hasta la placa fija.'},no:'En esta práctica no se usan: son para medir intensidades.'}),
- ayPol('de',DE,{n:'Polímetro de la salida <em>E</em>',d:'Mide la tensión que da el medidor de campo. Con la escala se convierte en campo: en la de 10 kV/m, por ejemplo, 7 V son 7 kV/m.',
-  lcd:'Aquí se lee la salida del medidor, en voltios. Dividida entre 10 V y multiplicada por la escala, da el campo '+E_+'. Su error es una unidad de la última cifra.',sel:'Está en 20 V⎓, el alcance en el que caben los 10 V que puede dar el medidor.',
-  J:{V:'Va al + de la salida del medidor de campo.',COM:'Va al otro borne de la salida del medidor.'},no:'En esta práctica no se usan: son para medir intensidades.'})))}
+ rt:{a:'res',gen:true,p:[RB],z:zHilo([[0,0,.0010],[0,0,RTL-.0005]],.0105,DV.g,DV.cl.V.m),t:'Resistencia de 10 MΩ',d:'Es una protección: limita a unas centésimas de miliamperio la corriente que pasaría por quien tocara la placa. No altera '+DV_+', porque con la placa ya cargada no circula corriente por ella.'},
+ cA:ayCa(HZ,['A','B'],{t:'Tensión entre las placas',d:'Estos cables llevan la tensión '+DV_+' de la fuente a los bornes del polímetro azul, y desde ellos continúa hacia las placas.'}),
+ cC:ayCa(HC,'C',{t:'Conexión de la placa móvil',d:'Lleva la tensión '+DV_+' a la placa móvil, a través de la resistencia de 10 MΩ.'}),
+ cG:ayCa(HZ,'G',{t:'Conexión a tierra',d:'Conecta a tierra el medidor de campo y la placa fija, que está atornillada a él.'}),
+ cE:ayCa(HZ,['E1','E2'],{t:'Alimentación del medidor',d:'Estos cables alimentan el medidor de campo desde la salida de 0 a 12 V de la fuente. No intervienen en la medida.'}),
+ cF:ayCa(HZ,['F1','F2'],{t:'Señal del medidor',d:'Estos cables llevan al polímetro verde la tensión de salida del medidor, proporcional al campo.'})}},
+ ayF3('fa',FTE,{n:'Fuente',m:['v1','v2','v3'],d:'Proporciona la tensión '+DV_+' entre las placas, con la salida de 0 a 300 V, y alimenta el medidor de campo, con la de 0 a 12 V.',
+  m1:'Alimenta el medidor de campo. Se mantiene al máximo: si se baja, las aspas del medidor se paran y deja de medir.',m3:{i:pa,d:['Ajusta '+DV_+', que en esta parte se varía de 0 a 150 V. El valor que se anota es el del polímetro azul.','Ajusta '+DV_+', que en esta parte se mantiene en 150 V.']},
+  j3:'Da la tensión '+DV_+': el borne + va a la placa móvil, y el −, a tierra con la placa fija.'}),
+ ayPol('dv',DV,{n:'Polímetro de Δ<em>V</em>',d:'Mide la tensión '+DV_+' entre las placas. Se conecta antes de la resistencia de 10 MΩ: si se conectara detrás, la resistencia del propio polímetro, también de 10 MΩ, reduciría la tensión a la mitad.',
+  lcd:'Lectura de '+DV_+', en voltios. Su error es una unidad de la última cifra.',sel:'Debe estar en 200 V⎓, tensión continua: es el alcance más pequeño en el que caben 150 V.',con:[['V','COM'],'En paralelo con la salida de 0 a 300 V. Encima de la clavija de V·Ω se enchufa la resistencia de 10 MΩ de la placa móvil, y encima de la de COM, el cable de tierra.']}),
+ ayPol('de',DE,{n:'Polímetro de la salida <em>E</em>',d:'Mide la tensión de salida del medidor de campo, que se convierte en campo con la escala: en la de 10 kV/m, una lectura de 7 V corresponde a 7 kV/m.',
+  lcd:'Lectura de la salida del medidor, en voltios. El campo '+E_+' es esa lectura, dividida entre 10 V y multiplicada por la escala. Su error es una unidad de la última cifra.',sel:'Debe estar en 20 V⎓, el alcance en el que caben los 10 V que puede dar el medidor.'})))}
 const API={AYU,BNC,CMP,FTE,DV,DE,MG,HZ,HC,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({fz:0});
