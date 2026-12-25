@@ -1309,13 +1309,15 @@ function basculaIN(par,B,m,F){B.add(rbox(.0220,.0156,.0034,.0014,.006),CU.neg,mu
  rotulo(b,.0150,.0090,16,(x,w,h)=>{x.strokeStyle='#eef0ee';x.lineWidth=.8;x.beginPath();x.moveTo(3.2,h/2-1.9);x.lineTo(3.2,h/2+1.9);x.stroke();x.beginPath();x.arc(w-3.7,h/2,1.8,0,7);x.stroke()},'bas',MX(0,0,.0030));b.done();return {g,B:b,o,pon:on=>{g.rotation.y=on?-.15:.15}}}
 // lo que se toca del interruptor: k, su clave en KEYS
 const basculaK=(R,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.0230,.0170,.0080).translate(0,0,.0030),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};R.o.add(m);tag(R.B,k)};
+// placa de características, como placaC (phy.js), pero solo con sus renglones: nada de símbolos que no se hayan visto en el aparato
+const placaIN=(B,w0,h0,L,id,m)=>rotulo(B,w0,h0,12,(x,w,h)=>{x.fillStyle='#b9bcbd';x.beginPath();x.roundRect?x.roundRect(.2,.2,w-.4,h-.4,1.2):x.rect(.2,.2,w-.4,h-.4);x.fill();x.fillStyle=x.strokeStyle='#23272b';x.lineWidth=.18;x.strokeRect(1.4,1.4,w-2.8,h-2.8);x.textBaseline='alphabetic';x.textAlign='left';L.forEach((t,i)=>{x.font=(i?'500 2.9px ':'700 3.7px ')+FONT;x.fillText(t,3.6,7+i*5.1)})},id,m);
 function espaldaIN(B,W,H,D,q,L,id,o={}){const R=MX(0,0,-D,0,Math.PI),x=-q[0],y=q[1],n=Math.floor((W-.050)/.0082),l=H*.16,S=Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.8,l*1000]);let I=null;B.push(R);B.add(rbox(W*.877,H*.52,.0018,.0008,.024),CU.tra,MX(0,H*.483,.0004));for(const v of[H-.0050-l/2,.0050+l/2])rejIN(B,n*.0082,l+.002,S,'e'+Math.round(H*1000),MX(0,v,.0003));
  B.add(G_IEC,CU.neg,MX(x,y,.0006));for(const s of[-1,1])tornC(B,mul(MX(x+s*.0212,y,.0032),AZ),.0019,'cruz',M.nik,s+x*40);
  if(o.fus)B.add(rbox(.0310,.0112,.0026,.0012,.012),CU.neg,MX(x,y+o.fus*.0162,.0019)).add(rbox(.0264,.0072,.0020,.0006,.012),M.pla,MX(x,y+o.fus*.0165,.0036)).add(cuTaco(.0070,.0013,.0008),M.blk2,MX(x,y+o.fus*.0186,.0045));
- if(o.par)I=basculaIN(o.par,B,MX(x,y+RIS,.0013),mul(o.F,R,MX(x,y+RIS,.0013)));placaC(B,.0620,.0360,L,'esp'+id,MX(-.0180,y-.0040,.0014));B.pop();return I}
+ if(o.par)I=basculaIN(o.par,B,MX(x,y+RIS,.0013),mul(o.F,R,MX(x,y+RIS,.0013)));placaIN(B,.0620,.0360,L,'esp'+id,MX(-.0180,y-.0040,.0014));B.pop();return I}
 // la espalda gris de los aparatos que no son índigo: chapa atornillada, con su rejilla y su placa. xr, yr: la toma de red, vista desde delante
 function espaldaCH(B,W,H,D,xr,yr,L,id,mt){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
- rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
+ rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));placaIN(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
 // cuatro patas de goma; y: altura del borde de abajo del frente
 const patasIN=(B,W,D,y)=>{for(const s of[-1,1])for(const z of[-.0200,-D+.0200])B.add(lathe([[0,-y+.0002],[.0082,-y+.0002],[.0094,-y+.0018],[.0094,.0010],[0,.0010]],.0010,28),M.gom,MX(s*(W/2-.0230),0,z))};
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
@@ -1370,7 +1372,7 @@ function polim(role,id,o={}){const ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Gr
  rotulo(B,.0400,.0090,14,(x,w,h)=>{x.fillStyle='#cfd4cf';x.beginPath();x.roundRect?x.roundRect(.2,.2,w-.4,h-.4,1):x.rect(0,0,w,h);x.fill();x.fillStyle='#22272b';cuT(x,role,w/2,6.4,5.4,'center',700)},'polr'+id,PMX(176,150,.0004));
  for(const [j,,u] of PJK)sockIN(B,PMX(u,PJY,.0002),j==='COM'?CU.neg:CU.roj);
  // espalda: tapa de la pila con su tornillo, placa y apoyo abatible
- B.push(MX(0,0,0,0,Math.PI));B.add(cuExt(cuRR(-31,24,31,126,4,3),.0014,.0005,1,[],.035),CU.neg,MX(0,0,0));for(const [x,y] of[[-29,.012],[29,.012],[-29,.166],[29,.166]])tornC(B,mul(MX(mm(x),y,-.0002),AZ),.0024,'cruz',M.nik,x+y*90);tornC(B,mul(MX(0,.0300,.0013),AZ),.0026,'ran',M.nik,.6);placaC(B,.0460,.0250,['Polímetro digital','Pila de 9 V','Fusibles 0,2 y 10 A'],'pol',MX(0,.108,.0016));B.pop();B.pop();
+ B.push(MX(0,0,0,0,Math.PI));B.add(cuExt(cuRR(-31,24,31,126,4,3),.0014,.0005,1,[],.035),CU.neg,MX(0,0,0));for(const [x,y] of[[-29,.012],[29,.012],[-29,.166],[29,.166]])tornC(B,mul(MX(mm(x),y,-.0002),AZ),.0024,'cruz',M.nik,x+y*90);tornC(B,mul(MX(0,.0300,.0013),AZ),.0026,'ran',M.nik,.6);B.pop();B.pop();
  // apoyo: chapa de plástico con ventana, de la bisagra de la espalda a la mesa
  {const yh=.128,a=V3(0,yh,-.0010).applyMatrix4(T),q=V3(0,0,1),b=a.clone().addScaledVector(q,-.052).setY(.0024),d=a.clone().sub(b),l=d.length(),X=V3(1,0,0),Y=d.normalize(),Z=X.clone().cross(Y),R=new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(b);B.add(cuExt(cuRR(-26,-1.6,26,l*1000,3,3),.0032,.0008,1,[cuRR(-17,9,17,l*1000-14,3,3).reverse()],.045),CU.neg,mul(R,MX(0,0,-.0016)))}
  B.done();
@@ -1809,7 +1811,7 @@ const LAS=new THREE.Group();SC.add(LAS);LAS.position.set(XLA,YAX,0);const LSB=ne
    x.strokeStyle=y;x.lineWidth=.55;x.strokeRect(.6,38,w-1.2,24);x.fillStyle=y;x.fillRect(2.4,39.8,w-4.8,20.4);x.fillStyle=k;cuT(x,'RADIACIÓN LÁSER',w/2,44.6,3.2,'center',700);cuT(x,'NO MIRAR EL HAZ',w/2,48.9,3.2,'center',700);cuT(x,'PRODUCTO LÁSER DE CLASE 2',w/2,53.4,2.45,'center',600);cuT(x,'P < 1 mW',w/2,57.8,2.9,'center',600)},
   da=(x,w,h)=>{x.fillStyle='#e6e5dc';cuT(x,'Láser de helio-neón',0,4.6,4.4,'left',700);cuT(x,'λ = 632,8 nm',0,11.6,5.6,'left',700);cuT(x,'230 V ∼  50/60 Hz  35 VA',0,17,3,'left',500)};
  for(const s of[-1,1]){const f=(a,y)=>MX(a,y,s*.02312,0,s>0?0:Math.PI);cuRot(B,.0420,.0640,10,av,'lav',f(-.0665,-.0200),.014);cuRot(B,.0640,.0190,12,da,'lda',f(.0440,-.0480),.014)}
- B.push(MX(-.1062,-.0200,0,0,-Math.PI/2));placaC(B,.0380,.0200,['Láser He-Ne','N.º 2207'],'las',MX(0,0,0));B.pop();B.done()}
+ B.done()}
 CU.pil=mat('#a01018',.24,0,{id:'pil',frag:'totalEmissiveRadiance+=vec3(.62,.012,.020);'});const PIL=[LEDO,CU.pil].map(m=>{const b=new Body(LAS);b.add(lathe([[0,.0215],[.0050,.0215],[.0050,.0280],[.0040,.0305],[0,.0312]],.0010,30),m);return b.done()});
 // llave: gira con su grupo; en marcha, un cuarto de vuelta
 const LLA=new THREE.Group();LAS.add(LLA);LLA.position.set(-.1078,0,0);const LLB=new Body(LLA);LLB.add(rbox(.0110,.0070,.0020,.0003,.01),M.nik,MX(-.0045,0,0)).add(cuExt([[-34,-7],[-31,-10],[-13,-10],[-10,-6],[-10,6],[-13,10],[-31,10],[-34,7]],.0046,.0009,1,[cuCir(2.6,20,-29,0).reverse()],.02),mat('#3e4a6e',.42,0,{grain:.00001,gs:.02,cloud:.2,id:'llv'}),MX(0,0,-.0023));LLB.done();
