@@ -395,7 +395,7 @@
   ]
  },
  "tfe-joule": {
-  "file": "app-tfe-joule-thomson-2.html",
+  "file": "app-tfe-joule-thomson.html",
   "h4": "Expansión de Joule-Thomson",
   "name": "tfe-joule-thomson",
   "lab": "termo",
@@ -459,7 +459,7 @@
   "corner": "TR"
  },
  "tfe-metales": {
-  "file": "app-tfe-capacidad-metales-2.html",
+  "file": "app-tfe-capacidad-metales.html",
   "h4": "Capacidad calorífica de los metales",
   "name": "tfe-capacidad-metales",
   "lab": "termo",
@@ -545,7 +545,7 @@
   ]
  },
  "tfe-mec": {
-  "file": "app-tfe-equivalente-mecanico-2.html",
+  "file": "app-tfe-equivalente-mecanico.html",
   "h4": "Equivalente mecánico del calor",
   "name": "tfe-equivalente-mecanico",
   "lab": "termo",
@@ -587,7 +587,7 @@
   ]
  },
  "tfe-gases": {
-  "file": "app-tfe-capacidad-gases-2.html",
+  "file": "app-tfe-capacidad-gases.html",
   "h4": "Capacidad calorífica de los gases",
   "name": "tfe-capacidad-gases",
   "lab": "termo",
@@ -608,7 +608,7 @@
   ]
  },
  "tfe-stirling": {
-  "file": "app-tfe-motor-stirling-2.html",
+  "file": "app-tfe-motor-stirling.html",
   "h4": "Motor de Stirling",
   "name": "tfe-motor-stirling",
   "lab": "termo",
@@ -1344,6 +1344,71 @@
    32,
    160,
    2780
+  ]
+ },
+ "tfe-latente": {
+  "file": "app-tfe-calor-latente.html",
+  "h4": "Calor latente y calor específico",
+  "name": "tfe-calor-latente",
+  "lab": "termo",
+  "view": [
+   -0.02,
+   0.28,
+   1.0679,
+   0.0039,
+   0.097,
+   0.0191
+  ],
+  "js": "window.__frz=true;__app.S().f=1;__app.empezar();",
+  "wait": 900,
+  "crop": [
+   90,
+   190,
+   2560
+  ],
+  "corner": "TL"
+ },
+ "tfe-adiabatico": {
+  "file": "app-tfe-coeficiente-adiabatico.html",
+  "h4": "Coeficiente adiabático de los gases",
+  "name": "tfe-coeficiente-adiabatico",
+  "lab": "termo",
+  "view": [
+   -0.05,
+   0.26,
+   1.2573,
+   -0.0436,
+   0.1954,
+   -0.003
+  ],
+  "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);__app.GCR.visible=false;{const k=__app.LAY.S.k;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
+  "wait": 900,
+  "crop": [
+   90,
+   190,
+   2560
+  ],
+  "corner": "TR"
+ },
+ "tfe-stefan": {
+  "file": "app-tfe-stefan-boltzmann.html",
+  "h4": "Ley de Stefan-Boltzmann",
+  "name": "tfe-stefan-boltzmann",
+  "lab": "termo",
+  "view": [
+   0.05,
+   0.36,
+   1.4883,
+   0.0134,
+   0.091,
+   -0.0728
+  ],
+  "js": "__app.setP(1);__app.setK(6);for(let i=0;i<80;i++)__app.fis(.1);__app.lee();__app.luzL(true);__app.wSync();window.__frz=true;",
+  "wait": 900,
+  "crop": [
+   60,
+   235,
+   2720
   ]
  }
 }

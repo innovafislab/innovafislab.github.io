@@ -8,7 +8,6 @@
   "vas.js",
   "phy.js",
   "tfe_m2.js",
-  "tfe_panel.js",
   "tfe_met.js",
   "tfe_vivo.js",
   "tfe_son.js",
@@ -19,7 +18,7 @@
    "en": [
     "emo_m2.js",
     "emo_apa.js",
-    "cir_base.js",
+    "tfe_lejos.js", "cir_base.js",
     "cir_sen.js",
     "cir_osc.js"
    ],

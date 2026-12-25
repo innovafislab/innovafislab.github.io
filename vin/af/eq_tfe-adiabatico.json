@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  100,
+  123.66,
+  109.02,
+  18.35
+ ],
+ "html": "<text x=\"100\" y=\"138\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">γ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">4</tspan>mV<tspan dx=\"1.2\" font-family=\"KaTeX_Main\">/(</tspan>T<tspan dy=\"-5.3\" dx=\"1.9\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"5.3\" dx=\"1.6\">p</tspan><tspan dx=\"1.2\">r</tspan><tspan dy=\"-5.3\" dx=\".6\" font-size=\"10.1\" font-family=\"KaTeX_Main\">4</tspan><tspan dy=\"5.3\" dx=\".4\" font-family=\"KaTeX_Main\">)</tspan></text>",
+ "blk": "meteo"
+}
