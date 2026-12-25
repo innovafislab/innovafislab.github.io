@@ -39,15 +39,15 @@ function lleva(vuela){const o=sitios();if(!vuela)VL.L.clear();let n=0;const sale
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()},que=()=>S.part?['DCV','DCA','OHM'][S.q]:S.m<6?'OHM':'DCV';
 // el selector va a la función que hace falta, en el último alcance que se usó en ella
-function funcion(){const f=que();if(podP(S.pos).fn!==f)gira(S.d[f])}
+function funcion(){const f=que();if(podP(S.pos).fn!==f)alcance(S.d[f])}
 // sin pasar por VM.set, que enseñaría un instante la lectura anterior en el alcance nuevo
 const sel=id=>{VM.pos=id;VM.gs.rotation.z=-podP(id).an*DEG};
-function gira(id){if(S.pos===id)return;S.pos=id;const f=podP(id).fn;if(S.d[f])S.d[f]=id;sel(id);gol('salto',.22,1.15,VM.g.position)}
+function alcance(id){if(S.pos===id)return;S.pos=id;const f=podP(id).fn;if(S.d[f])S.d[f]=id;sel(id);gol('salto',.22,1.15,VM.g.position)}
 const cambio=()=>{funcion();rotM();lleva(true);mide();sig()};
 function setPart(p){if(p===S.part)return;S.part=p;cambio()}
 function setM(m){if(m===S.m&&!S.part)return;S.part=0;S.m=m;cambio()}
 function setQ(q){if(q===S.q&&S.part)return;S.part=1;S.q=q;cambio()}
-function setDial(id){if(S.pos===id)return;gira(id);mide();sig()}
+function setDial(id){if(S.pos===id)return;alcance(id);mide();sig()}
 function setV(v){v=cl(Math.round(v*10)/10,0,18);if(v===S.v)return;S.v=v;SRC.V.pon(v);mide();sig()}
 // cambiar una resistencia por otra: se levanta de su sitio y vuelve otra a él
 const SLT=RR.map(()=>0);
