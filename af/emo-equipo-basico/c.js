@@ -113,7 +113,7 @@ for(const [k,m] of[['gen',HB.g],['fue',HB.f]]){const q=new THREE.Mesh(new THREE.
 VCL.forEach(o=>tag(o.B,'mul'));polK(MUL,setDm);KEYS.mul.dbl=KEYS.muls.dbl=vM;
 const mK=(k,id,p,r,v)=>mandoK(k,MND[id][0](),{get:()=>S[id],set:w=>setM(id,w),p,r},v);
 mandoK('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,r:1,mx:1},vO);mandoK('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,r:1,mx:1},vO);mK('oX','px',.05,.5,vO);mK('oY','py',.05,.5,vO);mK('oL','le',.02,.1,vO);mK('oI','in',.2,.5,vO);mK('oE','fo',.2,.5,vO);mK('oTf','ft',.02,.05,vO);mK('oVf','fv',.02,.05,vO);
-mK('gF','fx',.005,.005,vG);delete KEYS.gF.tap;mK('gO','of',.1,.5,vG);mK('gA','am',.01,.05,vG);mK('fA','ca',.2,.5,vF_);mK('fa','fa',.02,.05,vF_);mK('fB','cb',.2,.5,vF_);mK('fb','fb',.02,.05,vF_);
+mK('gF','fx',.005,.005,vG);delete KEYS.gF.tap;KEYS.gF.dcl=0;mK('gO','of',.1,.5,vG);mK('gA','am',.01,.05,vG);mK('fA','ca',.2,.5,vF_);mK('fa','fa',.02,.05,vF_);mK('fB','cb',.2,.5,vF_);mK('fb','fb',.02,.05,vF_);
 const tK=(k,K,on,dbl)=>{tag(K.B,k);K.d.userData.k=k;KEYS[k]={tap:on,dbl}};
 for(const [k,j] of[['a1','a1'],['a2','a2'],['on','on']])tK('t'+k,TEC[j](),()=>setB(j),vG);for(const j of['ma','mb','ou'])tK('t'+j,TEC[j](),()=>setB(j),vF_);tK('tnt',OSC.N,()=>setB('nt'),vO);tK('tdn',BAS.dn,()=>setRg(-1),vG);tK('tup',BAS.up,()=>setRg(1),vG);tK('tfu',BAS.fu,()=>setFu(),vG);
 const HLG={fx:[BAS.f.B],am:[BAS.a.B],td:[OSC.T.B,OSC.AT.B],vd:[OSC.V.B,OSC.AV.B],px:[OSC.X.B],py:[OSC.Y.B],ca:[BAS.ca.B],fa:[BAS.fa.B],cb:[BAS.cb.B],fb:[BAS.fb.B]};

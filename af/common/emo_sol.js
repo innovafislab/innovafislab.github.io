@@ -6,7 +6,7 @@ const SO={R:.0345,ch:.0300,e:.0026,mg:.0125,hz:.0105,sk:.0095,sy:.0225,sh:.0115}
 const SOL=[{n:300,d:.0400,l:.1600,w:.00050,i:'1,2 A'},{n:300,d:.0320,l:.1600,w:.00050,i:'1,2 A'},{n:300,d:.0260,l:.1600,w:.00050,i:'1,2 A'},{n:200,d:.0400,l:.1050,w:.00050,i:'1,2 A'},{n:100,d:.0400,l:.0530,w:.00050,i:'1,2 A'},{n:150,d:.0260,l:.1600,w:.00100,i:'4 A'},{n:75,d:.0260,l:.1600,w:.00100,i:'4 A'}];
 const soH=i=>SOL[i].l+2*(SO.e+SO.mg); // alto total, sin las hembrillas
 const soGri=mat('#a29f97',.48,0,{grain:.000030,gs:.024,cloud:.22,scr:.28,id:'sog'}),soCar=mat('#47474a',.50,0,{grain:.000020,gs:.02,cloud:.2,scr:.2,id:'soc'}),soHil=mat('#c8691e',.30,.80,{id:'soh'});
-const CUS={a:cobreS('a',.97,'#2c150a'),g:cobreS('g',.94,'#1e1512',{irr:.12,col:'#ab653f',ro:.25}),s:cobreS('s',.469,'#3a3634',{irr:.16,col:'#ab653f',ro:.25})};
+const CUS={a:cobreS('a',.97,'#2c150a'),g:cobreS('g',.94,'#1e1512',{irr:.12,ro:.25}),s:cobreS('s',.469,'#1d1816',{irr:.16,col:'#a2431f',ro:.25,kr:2.6,kf:12.,lej:2.})};
 // contorno de una brida: círculo con un canto plano
 const soCon=(()=>{const P=[],R=SO.R*1000,a=Math.acos(SO.ch/SO.R),n=72;for(let i=0;i<=n;i++){const t=-Math.PI/2+a+(2*Math.PI-2*a)*i/n;P.push([R*Math.cos(t),R*Math.sin(t)])}return P})();
 // la brida: malla en polares, del agujero al canto; e, su grueso
@@ -31,7 +31,7 @@ function solenoide(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,ch,e,mg,hz,sk,sy
 /* ----- bobina de excitación, de 1200 espiras: carcasa gris con el devanado a la vista, dos hembrillas arriba y hueco cuadrado de 31 mm. Marco propio: x, su eje; y = 0, la mesa ----- */
 const EXB={L:.0680,zc:.0335,y0:.0500,y1:.0650,y2:.0800,zt:.0170,yh:.0325,b:.0044,sx:.0205,hm:.0276,rm:.0125},exGri=mat('#7f8b88',.50,0,{grain:.000034,gs:.024,cloud:.22,scr:.28,id:'exg'});
 // el devanado, de muchas capas: las caras quedan algo abombadas
-const exHil=cobreS('e',.95,'#3a1c0c',{eje:[1,0,0],irr:.12,tan:.40,var:.45,raya:0,ro:.33,met:.34,col:'#b86c3f',env:1.7,t0:'1.,.89,.76',hf:[.14,.40]}),G_DEX=(l=>{const g=devSup(EXB.hm,3.1,l,.00062,14);g.lo=devSup(EXB.hm,3.1,l,.00062,7);return g})(EXB.L-2*EXB.b+.0012);
+const exHil=cobreS('e',.95,'#3a1c0c',{eje:[1,0,0],irr:.12,tan:.22,raya:0,ro:.34,met:.60,col:'#a8583a',kr:2.35,kf:5.,luz:[[KEYL,.30,0,.40,.10],[[-.18,.93,.32],.050,.10,.60,.05],[[.52,.80,-.10],.09,0,.55,.06]]}),G_DEX=(l=>{const g=devSup(EXB.hm,3.1,l,.00062,14);g.lo=devSup(EXB.hm,3.1,l,.00062,7);return g})(EXB.L-2*EXB.b+.0012);
 // o.cl: {i: [color, salida], d: …}: clavijas puestas en la hembrilla de la izquierda y en la de la derecha
 function excitadora(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{L,zc,y0,y1,y2,zt,yh,b,sx,hm,rm}=EXB,w2=L/2,q=.0155,A=(g,x)=>g.rotateY(Math.PI/2).translate(x,0,0); // del plano (z, y) al de la bobina
  // placas de los lados, con patas y el hueco cuadrado
