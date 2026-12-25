@@ -1,0 +1,65 @@
+/* ================= ordenador portátil ================= */
+// portatil(par): portátil de 13 pulgadas, de 300 × 206 mm, abierto y sin marca. Origen: el centro de su base, en la mesa; el teclado mira hacia +z. Va detrás de fai_mal.js (triN, contN, trozosN, caraN), los dos en un ámbito propio: {"en":["fai_mal.js","pc.js"],"da":"portatil"}
+// Devuelve {g: su grupo; B: su cuerpo; W, D: ancho y fondo; yt: a qué altura están sus tomas; c, x, t: el lienzo de la pantalla, de 1280 × 800 puntos, su contexto y su textura; P: la lámina de la pantalla; sit(): se llama cada vez que cambia de sitio}
+function portatil(par,o={}){const W=300,D=206,YT=14.5,AT=o.at??.26,G=new THREE.Group();par.add(G);const B=new Body(G),O={g:G,B,W:W/1000,D:D/1000,yt:.0084};
+ /* ----- la pantalla ----- */
+ const c=O.c=document.createElement('canvas');c.width=1280;c.height=800;O.x=c.getContext('2d');const t=O.t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;
+ const LW=.1420,LH=.08875,TAPA=mul(MX(0,mm(YT-2),-mm(D/2)+.0060),MX(0,0,0,-AT)),LCD=mul(TAPA,MX(0,.1080,.0012)),uPM={value:new THREE.Matrix4()},uP={uPM,tPan:{value:t}};
+ // La pantalla alumbra lo que tiene delante: se refleja, tanto más borrosa cuanto más lejos y más mate es la pieza, en el aluminio y en las teclas, con la franja oscura de su marco, y les da luz. En coordenadas suyas (uPM): x e y, a lo ancho y a lo alto; z, hacia fuera
+ const PRF=`{vec3 Pp=(uPM*vec4(vWP,1.)).xyz,Rp=mat3(uPM)*Rv;if(Pp.z>.0002){float dp=Pp.z*1.035;IR.rgb+=textureLod(tPan,vec2(.5),9.).rgb*(1.9*(1.-(dp+.046)/length(vec2(dp+.046,.174)))*smoothstep(.24,.08,abs(Pp.x)));
+ if(Rp.z<-.002){float tp=Pp.z/-Rp.z;vec2 q=Pp.xy+Rp.xy*tp,bl=vec2(r*tp*1.15+.0006),m=smoothstep(vec2(.150,.1030)+bl,vec2(.150,.1030)-bl,abs(q+vec2(0.,.002))),e=smoothstep(vec2(${LW},${LH})+bl,vec2(${LW},${LH})-bl,abs(q));radiance=mix(radiance,vec3(.012),m.x*m.y);
+ float k=e.x*e.y;if(k>.002){vec3 cp=textureLod(tPan,q/vec2(${2*LW},${2*LH})+.5,clamp(log2(r*tp*5200.),0.,8.)).rgb;radiance=mix(radiance,cp*cp*1.35,k);}}}}`,HPM='uniform mat4 uPM;uniform sampler2D tPan;\n',luz=q=>Object.assign({uniforms:uP,head:HPM,rad:PRF},q);
+ const alu=mat('#b9bcc0',.34,.74,luz({grain:.000010,gs:.006,cloud:.05,scr:.12,dust:.010,id:'pcg',frag:'{float h=clamp((.0010/gW-.5)/1.2,0.,1.);if(h>0.){vec3 g=grd(210.,0.);diffuseColor.rgb*=1.+(g.x-.5)*.16*h;normal=incl(normal,g.yz*(.000012*h));}}'})), // aluminio granallado
+  bis=mat('#d5d8db',.17,.92,{scr:.10,dust:0,id:'pcb'}), // el canto fresado y pulido
+  tec=mat('#17181a',.50,0,luz({uv:true,grain:.000014,gs:.010,cloud:.08,scr:.05,dust:.035,id:'tcl',frag:'if(vON.y>.9){vec2 q=vUU-.5;float d=dot(q,q),o=(1.-smoothstep(.02,.24,d))*(.4+.9*texture2D(tN,vOP.xz*7.).g);roughnessFactor=clamp(roughnessFactor-.17*o,.24,1.);}'})),
+  hon=mat('#1b1c1e',.66,.05,{grain:.00001,gs:.02,dust:.16,id:'cub'}),neg=mat('#08090a',.07,0,{cloud:.5,scr:.25,dust:0,id:'cri'}),gom=mat('#141516',.62,0,{grain:.00001,gs:.02,dust:.03,id:'pgo'});
+ // contorno de esquinas redondas, a izquierdas; L: en qué trozos se parten sus lados
+ const RR=(w,d,r,n=6,L=11,x0=0,y0=0)=>{const p=[];for(const [a,b,g] of[[1,-1,-90],[1,1,0],[-1,1,90],[-1,-1,180]])for(let i=0;i<=n;i++){const u=(g+90*i/n)*DEG;p.push([x0+a*(w/2-r)+r*Math.cos(u),y0+b*(d/2-r)+r*Math.sin(u)])}return L?trozosN(p,L):p},
+  casco=(C,N,T=triN())=>{const L=N.map(([e,z])=>contN(C,e).map(p=>[p[0],p[1],z]));for(let i=1;i<L.length;i++)T.banda(L[i-1],L[i]);return T},
+  uv0=g=>{if(!g.attributes.uv)g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));return g},ECH=MX(0,0,0,-Math.PI/2),pon=(T,m,M,an=40)=>B.add(uv0(T.geo(an)),m,M);
+ /* ----- la base: la tapa de abajo, una rendija y la carcasa, con los huecos del teclado y del panel táctil ----- */
+ {const C=RR(W,D,10),KB=RR(275.2,104,1.6,3,10,0,24.6),TP=RR(106,57.8,2.4,4,10,0,-65.7);let T=casco(C,[[8,2.0],[4,2.05],[1.5,2.7],[.35,3.8],[0,4.4],[.22,4.7]]);caraN(T,contN(C,8),[],2.0,-1,16);pon(T,alu,ECH);pon(casco(C,[[.9,4.5],[.9,5.2]]),hon,ECH);
+  T=casco(C,[[.22,4.95],[0,5.25],[0,13.45],[.05,13.6]]);const V=contN(C,1.0);caraN(T,V,[KB,TP],YT,1,9);
+  // paredes de los dos huecos: vistas desde dentro
+  const pared=(Q,h)=>{const a=Q.map(p=>[p[0],p[1],YT]),b=Q.map(p=>[p[0],p[1],YT-h]);T.banda(a,b)};pared(KB,2.1);pared(TP,.6);pon(T,alu,ECH);
+  pon(casco(C,[[.05,13.6],[1.0,YT]]),bis,ECH);T=triN();caraN(T,KB,[],YT-2.1,1,12);caraN(T,TP,[],YT-.6,1,14);pon(T,hon,ECH);
+  // panel táctil de vidrio esmerilado, con su canto brillante
+  const E=contN(TP,.35);pon(casco(E,[[0,YT-.6],[0,YT-.32],[.25,YT-.12]]),bis,ECH);T=triN();caraN(T,contN(E,.25),[],YT-.12,1,12);pon(T,mat('#a9adb2',.25,.50,luz({cloud:.06,scr:.08,dust:.02,id:'tap'})),ECH)}
+ /* ----- el teclado, español. [fondo de la fila, su centro, [[ancho, principal, arriba, AltGr]…]] ----- */
+ {const U=.01862,KG=.0026,LT=[],K=[[.0095,-.0692,[[1,'Esc'],...Array.from({length:12},(_,i)=>[1,'F'+(i+1)]),[1.5,'Supr']]],
+  [.0152,-.0543,[[1,'º','ª','\\'],[1,'1','!','|'],[1,'2','"','@'],[1,'3','·','#'],[1,'4','$','~'],[1,'5','%','€'],[1,'6','&','¬'],[1,'7','/'],[1,'8','('],[1,'9',')'],[1,'0','='],[1,"'",'?'],[1,'¡','¿'],[1.5,'⟵']]],
+  [.0152,-.0365,[[1.5,'Tab'],...'QWERTYUIOP'.split('').map(c=>[1,c,'',c==='E'?'€':'']),[1,'`','^','['],[1,'+','*',']'],[1,'Intro']]],
+  [.0152,-.0187,[[1.75,'Bloq Mayús'],...'ASDFGHJKLÑ'.split('').map(c=>[1,c]),[1,'´','¨','{'],[1,'Ç','','}'],[.75,'']]],
+  [.0152,-.0009,[[1.25,'Mayús'],[1,'<','>'],...'ZXCVBNM'.split('').map(c=>[1,c]),[1,',',';'],[1,'.',':'],[1,'-','_'],[2.25,'Mayús']]],
+  [.0152,.0169,[[1.25,'Ctrl'],[1,'Fn'],[1,'Inicio'],[1.25,'Alt'],[5,''],[1,'AltGr'],[1,'Ctrl'],[1,'◂'],[1,'▴▾'],[1,'▸']]]],Z={},
+  // una tecla: cantos algo inclinados y la cara de arriba, un poco hundida
+  tecla=(x,z,w,d)=>{const k=w.toFixed(5)+'|'+d.toFixed(5);if(!Z[k]){const a=w*1000,b=d*1000,m=Math.min(a,b),C=RR(a,b,Math.min(1.5,m*.3),3,0),N=[[0,0],[.10,1.70],[.22,2.02],[.52,2.20],[.52+m*.20,2.09]],T=casco(C,N),q=contN(C,N[4][0]);q.forEach((p,i)=>{const n=q[(i+1)%q.length];T.t([p[0],p[1],N[4][1]],[n[0],n[1],N[4][1]],[0,0,2.05])});const g=T.geo(50),P=g.attributes.position,u=new Float32Array(P.count*2);for(let i=0;i<P.count;i++){u[2*i]=P.getX(i)/w+.5;u[2*i+1]=P.getY(i)/d+.5}g.setAttribute('uv',new THREE.BufferAttribute(u,2));Z[k]=g}B.add(Z[k],tec,mul(MX(x,mm(YT-2.02),z),ECH))};
+  for(const [d,z,R] of K){let x=-7.25*U;for(const [w,...q] of R){const kw=w*U-KG,cx=x+w*U/2;if(q[0]==='▴▾')for(const s of[-1,1])tecla(cx,z+s*(d/4),kw,d/2-.0007);else tecla(cx,z,kw,d);LT.push([cx,z,kw,d,w,q]);x+=w*U}}
+  tecla(6.875*U,(-.0365-.0187)/2,.75*U-KG,.0044); // la tecla Intro ocupa dos filas
+  const Z0=-.0750,Wl=.272,H=.1010,k=8,tl=canvasTex(Wl*1000*k,H*1000*k,x=>{x.clearRect(0,0,Wl*1000*k,H*1000*k);x.setTransform(k,0,0,k,Wl*500*k,-Z0*1000*k);x.fillStyle='#f0f3f5';for(const [cx,z,kw,d,w,q] of LT){const X=cx*1000,Y=z*1000,a=kw*500,b=d*500,T=(s,px,py,f,al='left',g=500)=>{x.font=g+' '+f+'px '+FONT;x.textAlign=al;x.textBaseline='middle';x.fillText(s,px,py)};const [m,u,v]=q;
+    if(m==='▴▾'){T('▴',X,Y-b/2,3.2,'center');T('▾',X,Y+b/2,3.2,'center')}else if(m.length>1&&m!=='⟵')T(m,d<.012?X:X-a+1.8,d<.012?Y:Y+(m==='Intro'?-b+3.3:b-3.3),d<.012?2.7:2.6,d<.012?'center':'left');else if(m==='◂'||m==='▸'||m==='⟵')T(m,X,Y,m==='⟵'?4.8:3.2,'center');else if(/[A-ZÑÇ]/.test(m))T(m,X-a+2.7,Y-b+4.3,4.9);else if(m){T(m,X-a+2.8,Y+b-3.7,4.1);if(u)T(u,X-a+2.8,Y-b+3.8,3.8)}if(v)T(v,X+a-2.6,Y+b-3.7,3.5,'right')}x.setTransform(1,0,0,1,0,0)});tl.minFilter=THREE.LinearMipMapLinearFilter;
+  B.add(new THREE.PlaneGeometry(Wl,H).rotateX(-Math.PI/2),mat('#ffffff',.55,0,{map:tl,transparent:true,depthWrite:false,nocast:true,id:'leg',order:3}),MX(0,mm(YT+.24),Z0+H/2));
+  for(const x of[-3.5,-.5])B.add(rbox(.0036,.00016,.0005,.00007,.03,1),tec,MX(x*U,mm(YT+.20),-.0187+.0053))} // resaltes de la F y la J
+ // rejilla del altavoz, botón de encendido y etiqueta de inventario
+ B.add(new THREE.PlaneGeometry(.2050,.0070,40,2).rotateX(-Math.PI/2),mat('#b9bcc0',.34,.74,luz({id:'alt',nocast:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,frag:'{vec2 u=vOP.xz*1000./1.25;u.x+=.5*mod(floor(u.y),2.);vec2 p=fract(u)-.5;float px=max(fwidth(vOP.x),fwidth(vOP.z))*800.,d=1.-smoothstep(.24-px*.5,.24+px*.5,length(p));d=mix(d,.18,smoothstep(.5,1.1,px));diffuseColor.rgb*=1.-.93*d;metalnessFactor*=1.-d;roughnessFactor=mix(roughnessFactor,.9,d);}'})),MX(-.0200,mm(YT+.04),-.0852)).add(rbox(.0170,.0006,.0062,.0002,.02,1),alu,MX(.1230,mm(YT+.1),-.0852)).add(rbox(.0032,.0002,.0007,.00005,.02,1),mat('#e9f4ec',.3,0,{id:'tst0',frag:'totalEmissiveRadiance+=vec3(.55,.80,.62);'}),MX(.1230,mm(YT+.36),-.0852));
+ {const te=canvasTex(560,264,(x,w,h)=>{x.fillStyle='#f3f2ec';x.fillRect(0,0,w,h);x.fillStyle='#1d2124';x.textAlign='center';x.font='700 40px '+FONT;x.fillText('LABORATORIO DE FÍSICA',w/2,54,w-50);let X=52,s=7;while(X<w-60){s=(s*1103+377)%1009;const a=3+s%3*3;x.fillRect(X,82,a,104);X+=a+3+(s>>3)%3*3}x.font='600 44px '+FONT;x.fillText('N.º 0347',w/2,238)});B.add(rbox(.0350,.00012,.0165,.00005,.03,1),mat('#f3f2ec',.42,0,{id:'pgt'}),MX(.1080,mm(YT+.06),.0850,0,.03)).add(new THREE.PlaneGeometry(.0350,.0165).rotateX(-Math.PI/2),mat('#ffffff',.42,0,{map:te,nocast:true,cloud:.2,scr:.3,id:'inv',polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),MX(.1080,mm(YT+.16),.0850,0,.03))}
+ for(const s of[-1,1])for(const z of[-1,1])B.add(cyl(.0060,.0001,.0024,.0004,16),M.gom,MX(s*.128,0,z*.083));
+ /* ----- los costados: tomas, rejilla de ventilación, muesca para abrir y testigos ----- */
+ B.add(rbox(.0560,.0030,.0016,.0007,.02),hon,MX(0,mm(YT-1.2),mm(D/2)-.0006));for(const [i,q] of[[1,'#dff3e4'],[2,'#e9e9e4']])B.add(cyl(.0007,-.0004,.0002,.0001,12),mat(q,.3,0,{id:'tst'+i,frag:i>1?'':'totalEmissiveRadiance+=vec3(.30,.75,.38);'}),MX(-.1180+(i-1)*.0050,mm(YT-5),mm(D/2),Math.PI/2));
+ const px=mm(W/2),usb=(s,z)=>{B.add(rbox(.0008,.0062,.0145,.0003,.02),M.nik,MX(s*(px-.0002),.0084,z)).add(rbox(.0008,.0050,.0131,.0002,.02),M.blk2,MX(s*px,.0084,z)).add(rbox(.0008,.0017,.0112,.0002,.02),mat('#e6e8e8',.5,0,{id:'len'}),MX(s*(px+.0001),.0094,z))};usb(-1,.0600);usb(1,.0200);usb(-1,.0390);usb(1,-.0020);
+ for(const [s,z] of[[-1,.0190],[1,-.0250]])B.add(rbox(.0008,.0033,.0092,.0004,.02),M.nik,MX(s*(px-.0002),.0084,z)).add(rbox(.0008,.0024,.0083,.0004,.02),M.blk2,MX(s*px,.0084,z));
+ B.add(ring(.0018,.0031,-.0006,.0003,.0002,26),M.blk2,MX(px,.0084,.0420,0,0,-Math.PI/2)).add(cyl(.0018,-.0006,.0001,.0001,18),M.blk2,MX(px,.0084,.0420,0,0,-Math.PI/2));for(let i=0;i<14;i++)B.add(rbox(.0008,.0060,.0018,.0003,.02),M.blk2,MX(-px+.0001,.0084,-.0850+i*.0040));
+ /* ----- la tapa: carcasa de aluminio, junta de goma, cristal negro de lado a lado, cámara y micrófonos, y las bisagras ----- */
+ {const C=RR(W,206,10,6,12,0,106),C2=contN(C,2.4);let T=casco(C,[[1.8,-5.9],[.75,-5.62],[.18,-5.0],[0,-4.2],[0,-.55]]);caraN(T,contN(C,1.8),[],-5.9,-1,15);pon(T,alu,TAPA);pon(casco(C,[[0,-.55],[.55,0],[1.3,0]]),bis,TAPA);pon(casco(C,[[1.25,-.05],[1.25,1.15],[1.5,1.45],[2.1,1.45],[2.4,1.15],[2.4,.9]]),gom,TAPA);T=triN();caraN(T,C2,[],1.0,1,18);pon(T,neg,TAPA);
+  B.push(TAPA);B.add(cyl(.0024,.0008,.0011,.0001,28),mat('#1a1c20',.2,.3,{id:'cam'}),mul(MX(0,.2020,0),AZ)).add(cyl(.0013,.0009,.0013,.0003,22),mat('#0a0c18',.03,0,{id:'cal'}),mul(MX(0,.2020,0),AZ)).add(cyl(.0005,.0008,.0011,.0001,10),mat('#d8dcd8',.3,0,{id:'cae'}),mul(MX(.0060,.2020,0),AZ));for(const x of[-.0140,.0140])B.add(cyl(.0004,.0008,.0011,.0001,8),M.blk2,mul(MX(x,.2020,0),AZ));
+  for(const s of[-1,1])B.add(cyl(.0047,-.0230,.0230,.0008,26,{cell:.006}),alu,MX(s*.0980,.0024,-.0020,0,0,Math.PI/2));B.add(cyl(.0040,-.0740,.0740,.0006,18),hon,MX(0,.0024,-.0020,0,0,Math.PI/2));B.pop()}
+ B.done();
+ // De lejos, la imagen; muy de cerca se distinguen los puntos, cada uno con sus tres tiras de color. De lado pierde algo de brillo
+ const mL=new THREE.ShaderMaterial({toneMapped:false,uniforms:{tPan:{value:t}},extensions:{derivatives:true,shaderTextureLOD:true},vertexShader:'varying vec2 u;varying vec3 vN,vP;void main(){u=uv;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vP=-p.xyz;gl_Position=projectionMatrix*p;}',
+  fragmentShader:`varying vec2 u;varying vec3 vN,vP;uniform sampler2D tPan;void main(){const vec2 n=vec2(1280.,800.);vec2 p=u*n,w=max(fwidth(p),vec2(1e-5));vec3 c=texture2D(tPan,u).rgb;float k=smoothstep(.34,.12,max(w.x,w.y));
+ if(k>0.){vec2 q=fract(p);vec3 d=texture2D(tPan,(floor(p)+.5)/n,-8.).rgb;float g=w.x*3.;vec3 m=1.-smoothstep(vec3(.44-g*.5),vec3(.44+g*.5),abs(q.x*3.-vec3(.5,1.5,2.5)));float y=1.-smoothstep(.455-w.y*.5,.455+w.y*.5,abs(q.y-.5));c=mix(c,sqrt(min(d*d*(.20+m*1.75)*(.25+.75*y),1.)),k);}
+ gl_FragColor=vec4(c*mix(.80,1.,smoothstep(.08,.75,abs(dot(normalize(vN),normalize(vP))))),1.);}`});
+ O.P=dispMesh(G,2*LW,2*LH,mL,LCD);
+ // el cristal refleja la sala
+ {const q=wetMesh(G,new THREE.PlaneGeometry(.2930,.1990).applyMatrix4(mul(TAPA,MX(0,.1060,.0016))),glassMat({a:0,e:.45,p:4.2,k:.15}),3);q.raycast=()=>{};q.userData.noFis=true}
+ O.sit=()=>{G.updateMatrixWorld(true);uPM.value.copy(G.matrixWorld).multiply(LCD).invert()};O.sit();return O}

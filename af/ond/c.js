@@ -4,7 +4,7 @@ const ROA=7800,ROL=2780,F0=440,FSM=8192,NSM=16384,DLT=.0003,KF=(b,E,ro)=>1.85*1.
 function newLab(){const E=193e9*(1+(rnd()-.5)*.03),b=BS*(1+(rnd()-.5)*.010),EL=73e9*(1+(rnd()-.5)*.02),bl=.0080*(1+(rnd()-.5)*.008),fa=F0+(rnd()-.5)*.8;
  return {E,b,EL,bl,L:FS.map(f=>Math.sqrt(KF(b,E,ROA)/(f*(1+(rnd()-.5)*.006)))-DLT),La:Math.sqrt(KF(bl,EL,ROL)/fa)-DLT,fa,db:(rnd()-.5)*.5,mu:.217*(1+(rnd()-.5)*.08),n:Math.floor(rnd()*1e6)}}
 let LAB=newLab();const SESV=1;
-const initState=()=>({t:0,i:2,w:.45,q:12}); // 0, los siete pequeños; 1, los dos grandes. Diapasón que está en el soporte; altura de la pesa (en longitudes de barra); abertura del calibre (mm)
+const initState=()=>({t:1,i:2,w:.45,q:12}); // 0, los siete pequeños; 1, los dos grandes. Diapasón que está en el soporte; altura de la pesa (en longitudes de barra); abertura del calibre (mm)
 let S=initState();
 const flex=u=>u*u*(6-4*u+u*u)/3,fS=i=>KF(LAB.b,LAB.E,ROA)/(LAB.L[i]+DLT)**2,fA=()=>LAB.fa,fB=()=>(LAB.fa+LAB.db)/Math.sqrt(1+LAB.mu*flex(S.w)**2);
 // D.q: dónde va cada diapasón pequeño, de la base (0) al soporte (1); D.mv: 0 si no hay ninguno por el camino; D.gp: se ha pedido un golpe y se espera a que el diapasón esté en su sitio; D.eb y D.es: los que han llegado a la base (el último y cuántos van) y al soporte
@@ -54,9 +54,35 @@ function pintaF(x,X,Y,W,H,fs,big){const v=G.vf,f=marco(x,X,Y,W,H,v,fs,'f (Hz)');
  if(G.sp){const k=H*(big?.66:.80)/Math.max(G.am,.012),i0=Math.max(0,Math.floor(v[0]/DF)-1),i1=Math.min(NF,Math.ceil(v[1]/DF)+1);x.beginPath();for(let i=i0;i<=i1;i++){const px=f(i*DF),py=Y+H-G.sp[i]*k;if(i===i0)x.moveTo(px,py);else x.lineTo(px,py)}x.strokeStyle=CS.l;x.lineWidth=Math.max(1.3,fs*.11);x.lineJoin='round';x.stroke();x.lineTo(f(i1*DF),Y+H);x.lineTo(f(i0*DF),Y+H);x.fillStyle='rgba(31,111,208,.14)';x.fill()}
  if(G.cf!==null&&ok)cursor(x,f(G.cf),X,Y,W,H,fs,'f = '+es(G.cf,1)+' Hz');x.restore();
  if(big){x.textBaseline='top';x.textAlign='right';x.fillStyle=ok&&!(D.viv&&D.tg<GEN)?CS.ink:CS.ax;x.font='700 '+big+'px '+FONT;x.fillText(ok?'Máximo: '+es(G.fm,1)+' Hz':G.sp?'Señal muy débil':D.viv?'':'Golpea el diapasón',X+W-fs*.6,Y+fs*.45)}borde(x,X,Y,W,H,fs)}
-// la pantalla del portátil
-function pantalla(){const x=PCX;x.fillStyle='#eef1f5';x.fillRect(0,0,PW,PH);x.fillStyle='#24384f';x.fillRect(0,0,PW,58);x.fillStyle='#fff';x.font='600 32px '+FONT;x.textAlign='left';x.textBaseline='middle';x.fillText('Analizador de sonido',26,31);{const t=D.rec?'Grabando…':D.viv?'En directo':G.gr?'Grabada':'';if(t){x.textAlign='right';x.fillText(t,PW-26,31);x.fillStyle=D.viv&&!D.rec?'#35d06a':'#ff4a3d';x.beginPath();x.arc(PW-46-x.measureText(t).width,30,11,0,7);x.fill()}}
- pintaT(x,28,82,PW-56,282,35);pintaF(x,28,430,PW-56,300,35,66);PCM.needsUpdate=true}
+// La pantalla del portátil: la ventana del programa, con su menú y sus botones, y debajo la barra del escritorio, con la hora de verdad. Lo que no cambia se dibuja una vez (PF)
+let PF=null;FONTS.push(()=>{PF=null;G.dirty=true});
+function fondoPC(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),R=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()},L=(...p)=>{x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()},T=(t,a,b,f,q='#27313c',g=400,al='left')=>{x.font=g+' '+f+'px '+FONT;x.textAlign=al;x.textBaseline='middle';x.fillStyle=q;x.fillText(t,a,b)},
+  onda=(a,b,k,q)=>{x.strokeStyle=q;x.lineWidth=k*.13;x.lineCap='round';x.beginPath();for(let i=0;i<=40;i++){const u=i/40,y=Math.sin(u*Math.PI*6)*Math.sin(u*Math.PI)*k*.42;x[i?'lineTo':'moveTo'](a+(u-.5)*k,b-y)}x.stroke()};
+ x.lineJoin=x.lineCap='round';x.fillStyle='#fbfcfd';x.fillRect(0,0,PW,PH);
+ // título, con sus tres botones
+ x.fillStyle='#e8edf3';x.fillRect(0,0,PW,34);x.fillStyle='#1f6fd0';R(12,7,20,20,5);x.fill();onda(22,17,15,'#fff');T('Analizador de sonido',42,18,17,'#1c2732',500);x.strokeStyle='#2b3642';x.lineWidth=1.5;L([PW-128,17.5],[PW-114,17.5]);x.strokeRect(PW-81,11.5,12,12);L([PW-34,11],[PW-21,24]);L([PW-21,11],[PW-34,24]);
+ // menú
+ let X=16;for(const t of['Archivo','Edición','Ver','Medida','Análisis','Ayuda']){T(t,X,51,17);X+=x.measureText(t).width+26}
+ // barra de herramientas
+ x.fillStyle='#f1f4f8';x.fillRect(0,68,PW,44);x.strokeStyle='#d5dce4';x.lineWidth=1;L([0,68.5],[PW,68.5]);L([0,111.5],[PW,111.5]);const y=90,q='#44525f';x.strokeStyle=x.fillStyle=q;x.lineWidth=2;
+ x.beginPath();x.moveTo(20,79);x.lineTo(30,79);x.lineTo(36,85);x.lineTo(36,101);x.lineTo(20,101);x.closePath();x.stroke();L([30,79],[30,85],[36,85]);                                   // nuevo
+ x.beginPath();x.moveTo(58,99);x.lineTo(58,81);x.lineTo(66,81);x.lineTo(69,85);x.lineTo(81,85);x.lineTo(81,99);x.closePath();x.fillStyle='#f3c763';x.fill();x.stroke();                       // abrir
+ x.fillStyle='#fff';R(102,79,22,22,3);x.fill();x.stroke();x.strokeRect(107,79,12,7);x.strokeRect(106,91,14,10);                                                                                  // guardar
+ x.strokeStyle='#cdd5dd';x.lineWidth=1.5;L([143,78],[143,102]);x.fillStyle='#e0362c';x.beginPath();x.arc(168,y,9.5,0,7);x.fill();x.fillStyle=q;R(196,81,18,18,2.5);x.fill();x.fillStyle='#2f9e57';x.beginPath();x.moveTo(236,80);x.lineTo(253,y);x.lineTo(236,100);x.closePath();x.fill();x.strokeStyle='#cdd5dd';L([275,78],[275,102]); // grabar, parar y reproducir
+ x.strokeStyle=q;x.lineWidth=2.2;for(const [a,s]of[[300,1],[338,0]]){x.beginPath();x.arc(a,88,8,0,7);x.stroke();L([a+6,94],[a+12,100.5]);L([a-4,88],[a+4,88]);if(s)L([a,84],[a,92])}x.lineWidth=2;L([372,100],[372,80]);L([372,100],[396,100]);onda(384,89,20,'#1f6fd0');x.strokeStyle='#cdd5dd';x.lineWidth=1.5;L([417,78],[417,102]);
+ T('Sensor de sonido',436,y,17);T('8192 muestras/s',606,y,17,'#66727e');
+ // barra del escritorio
+ const B=PH-40,m=B+20;x.fillStyle='#dfe7ef';x.fillRect(0,B,PW,40);x.strokeStyle='#c6d0da';x.lineWidth=1;L([0,B+.5],[PW,B+.5]);x.fillStyle='#2f6db5';for(let i=0;i<9;i++){x.beginPath();x.arc(22+(i%3)*8,m-8+Math.floor(i/3)*8,2.7,0,7);x.fill()}
+ x.fillStyle='#fff';R(58,B+7,238,26,13);x.fill();x.strokeStyle='#bfc9d3';x.stroke();x.strokeStyle='#66727e';x.lineWidth=2;x.beginPath();x.arc(76,m-1.5,5.5,0,7);x.stroke();L([80,m+2.5],[84,m+6.5]);T('Buscar',96,m+.5,15,'#66727e');
+ x.fillStyle='#e9b03c';R(316,B+10,26,20,3);x.fill();x.fillStyle='#f8d27a';R(316,B+14,26,16,3);x.fill();                                                                                       // archivos
+ x.strokeStyle='#2c86c9';x.lineWidth=2.2;x.beginPath();x.arc(379,m,11.5,0,7);x.stroke();x.beginPath();x.ellipse(379,m,5,11.5,0,0,7);x.stroke();L([368,m],[390,m]);                               // navegador
+ x.fillStyle='#ffffff';R(406,B+3,38,33,5);x.fill();x.fillStyle='#1f6fd0';R(413,B+8,23,23,5);x.fill();onda(424.500,m-.5,17,'#fff');x.fillStyle='#1f6fd0';R(415,B+36,20,3,1.5);x.fill();            // el programa, abierto
+ x.strokeStyle='#33404c';x.lineWidth=2.2;for(const r of[4,8.5,13]){x.beginPath();x.arc(1056,m+7,r,-2.3,-.84);x.stroke()}x.fillStyle='#33404c';x.beginPath();x.arc(1056,m+7,1.8,0,7);x.fill();      // red
+ x.beginPath();x.moveTo(1082,m-3.5);x.lineTo(1087,m-3.5);x.lineTo(1093,m-9);x.lineTo(1093,m+9);x.lineTo(1087,m+3.5);x.lineTo(1082,m+3.5);x.closePath();x.fill();for(const r of[5,9]){x.beginPath();x.arc(1094,m,r,-.8,.8);x.stroke()} // sonido
+ x.lineWidth=1.8;R(1120,m-6.5,25,13,3);x.stroke();x.fillRect(1123,m-3.5,17,7);x.fillRect(1146.500,m-2.5,2.5,5);return PF=c} // batería
+function pantalla(){const x=PCX,h=new Date(),d2=v=>String(v).padStart(2,'0');x.drawImage(PF||fondoPC(),0,0);x.textBaseline='middle';x.textAlign='right';x.fillStyle='#27313c';x.font='500 15px '+FONT;x.fillText(h.getHours()+':'+d2(h.getMinutes()),PW-22,PH-28);x.fillText(d2(h.getDate())+'/'+d2(h.getMonth()+1)+'/'+h.getFullYear(),PW-22,PH-11);
+ {const t=D.rec?'Grabando…':D.viv?'En directo':G.gr?'Grabada':'';if(t){x.font='600 26px '+FONT;x.fillStyle='#1c2732';x.fillText(t,PW-24,91);const w=x.measureText(t).width;x.fillStyle=D.viv&&!D.rec?'#22a852':'#e0362c';x.beginPath();x.arc(PW-44-w,90,9,0,7);x.fill()}}
+ pintaT(x,26,122,PW-52,216,35);pintaF(x,26,392,PW-52,318,35,66);PCM.needsUpdate=true}
 
 /* ================= el mazo: de la mesa al diapasón y vuelta ================= */
 const v=TALL=>LAY[TALL?1:0][S.t],PMZ=.60,XMZ=V3(0,Math.sin(PMZ),-Math.cos(PMZ)),YMZ=V3(0,Math.cos(PMZ),Math.sin(PMZ)),QMZ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(XMZ,YMZ,V3(1,0,0))),YAX=V3(0,1,0),QG=new THREE.Quaternion(); // PMZ: el mango viene de delante y de abajo
@@ -107,7 +133,7 @@ const YJ=.027,bmm=()=>(S.t?LAB.bl:LAB.b)*1000,fM=()=>S.t?DG[0]:DP[D.cur],CM=calA
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.20,.30],T:[-.07,.52],P:[-.18,.27]};
-function coloca(){const o=v(TALL);GF.position.set(o.g[0],0,o.g[1]);GF.rotation.y=o.r||0;GBA.position.set(o.b?o.b[0]:0,0,o.b?o.b[1]:0);{const p=PB(o);for(const i of[0,1]){const x=i*p[0],z=i*p[1],a=(o.d||0)+(i?-1:1)*Math.PI/2;for(const g of[CAJ[i].g,AIR[i].g]){g.position.set(x,0,z);g.rotation.y=a}CAJ[i].r.rotation.y=-a;DG[i].G.position.set(x,YG,z)}}MIC.position.set(o.m[0],0,o.m[1]);MIC.rotation.y=GIR(o.m);ITF.position.set(o.i[0],0,o.i[1]);ITF.rotation.y=GIR(o.i);LPT.position.set(o.pc[0],0,o.pc[1]);LPT.rotation.y=o.pc[2];CABS.forEach((r,i)=>r.forEach((b,j)=>b.g.visible=i===(TALL?1:0)&&j===S.t));
+function coloca(){const o=v(TALL);GF.position.set(o.g[0],0,o.g[1]);GF.rotation.y=o.r||0;GBA.position.set(o.b?o.b[0]:0,0,o.b?o.b[1]:0);{const p=PB(o);for(const i of[0,1]){const x=i*p[0],z=i*p[1],a=(o.d||0)+(i?-1:1)*Math.PI/2;for(const g of[CAJ[i].g,AIR[i].g]){g.position.set(x,0,z);g.rotation.y=a}CAJ[i].r.rotation.y=-a;DG[i].G.position.set(x,YG,z)}}MIC.position.set(o.m[0],0,o.m[1]);MIC.rotation.y=GIR(o.m);ITF.position.set(o.i[0],0,o.i[1]);ITF.rotation.y=GIR(o.i);LPT.position.set(o.pc[0],0,o.pc[1]);LPT.rotation.y=o.pc[2];PC.sit();CABS.forEach((r,i)=>r.forEach((b,j)=>b.g.visible=i===(TALL?1:0)&&j===S.t));
  regla();RGG.rotation.y=o.r||0;FN.set(-Math.sin(o.r||0),0,-Math.cos(o.r||0));
  if(!D.seg.length){const r=enMesa();MAZ.position.copy(r.p);MAZ.quaternion.copy(r.q)}CAL_T.position.set(...(TALL?[-.170,.0004,.035]:[.085,.0004,.165]))}
 // la regla, de pie junto al diapasón; al medir el lado b, para que no estorbe, pasa al otro lado, por detrás
