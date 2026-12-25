@@ -73,6 +73,7 @@ function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(o
 // tocar un componente lo lleva al polímetro o lo devuelve al circuito
 const vPla=()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72];KEYS.pla={dbl:vPla};KEYS.cr={tap(){setP(S.p===1?0:1)},dbl:vPla};KEYS.cl={tap(){setP(S.p===2?0:2)},dbl:vPla};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};
 tag(PLA.B,'pla');tag(ZON.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');tag(CR.B,'cr');tag(CL_.B,'cl');tag(BIF.B,'bif');polK(PM_,setDial);HLG.cr=[CR.B];HLG.cl=[CL_.B];
+//@@FILE ayu.js
 /* ================= lectura: la pantalla del osciloscopio, ampliada, y encima, la del polímetro mientras mide ================= */
 PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: el canal 1, la tensión del generador; el canal 2, la de la resistencia'});
 const LCD=document.createElement('figure');LCD.className='lpo';LCD.append(PM_.L.dom());PAN_O.pin.el.append(repite(LCD,PM_.L));MC.push(()=>{LCD.hidden=!S.p;PAN_O.pin.el.classList.toggle('conpo',!!S.p)});LCD.onclick=()=>zoomTo('pol',...PM_.vista());
@@ -83,4 +84,4 @@ const curs=k=>{const u=S.o.cu;u.on=1;u.t=k===4?0:1;if(k>4)u.s=k-5};
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Δ<i>t</i>'],[5,'Δ<i>V</i><sub>1</sub>'],[6,'Δ<i>V</i><sub>2</sub>']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;if(k>3&&!OS.off){curs(k);tecla(OS.B,'cur',1);cambia()}mcSync()},'Mandos').classList.add('tbs');
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.e(1),DE.p(1)],[DE.t,DE.x],[DE.c(0),DE.c(1)],[DE.c(0),DE.c(1)],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs([{h:()=>'<span>Auto<span class="lg">ajuste</span></span>',on:()=>tecla(OS.B,'auto')},{go:true,h:()=>'<span>'+(S.o.run?'Parar':'Seguir')+'</span>',on:()=>tecla(OS.B,'run')},{h:()=>'<span><span class="lg">Polímetro</span><span class="sm">Polím.</span></span>',on(){if(WIN)WIN.hide();zoomTo('pol',...PM_.vista())}}]).lastChild.classList.add('bpo');
-const API={HN,HR,mov:()=>VL.n>0,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;applyState()},OS,GE,PLA,BIF,PM_,ZON,PZ,CR,CL_,CAB,VL,HG,HS,HP,HM,HO,EXI,LAY,VIA,CO,layout,cables,setP,setDial,mide,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,SIG:()=>SIG,tauL,RT_,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT,lcd:()=>PM_.L.s};
+const API={AYU,AYP,AYL,HN,HR,mov:()=>VL.n>0,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;applyState()},OS,GE,PLA,BIF,PM_,ZON,PZ,CR,CL_,CAB,VL,HG,HS,HP,HM,HO,EXI,LAY,VIA,CO,layout,cables,setP,setDial,mide,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,SIG:()=>SIG,tauL,RT_,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT,lcd:()=>PM_.L.s};

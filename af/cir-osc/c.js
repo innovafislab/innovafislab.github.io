@@ -35,6 +35,7 @@ function augSync(){tA=1;if(!AUGON){TR&&(TR.pt=null);pinta()}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!([0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))&&ok(x.a,.98,1.02)))return;LAB={g:x.g.map(Number),z:x.z.map(Number),a:x.a};S=initState();S.tb=Math.round(f('tb',0,4,0));S.g=ogG(s.g,S.g);S.o=ogO(s.o,S.o,osT(1e-6),osT(.05))}
 KEYS.sue={dbl:()=>[hacia(SUE.W,.012,.008,-.020),.30,.10,.70]};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};tag(SUE.B,'sue');tag(BIF.B,'bif');
+//@@FILE ayu.js
 /* ================= lectura: la pantalla, ampliada ================= */
 PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio con la señal del generador en el canal 1'});
 /* ================= panel ================= */
@@ -45,4 +46,4 @@ const CXT=[{lab:'Forma de la onda',L:[[0,'Seno'],[1,ogR('Cuadrada','Cuadr.')],[2
 mcCx(()=>CXT[S.tb]);
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.t,DE.x],[DE.l,null],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs(BAN.act);
-const API={HN,HR,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,SUE,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,grande:()=>PAN_O.grande(),OST,OSV,osT};
+const API={AYU,AYP,AYL,HN,HR,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,SUE,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,grande:()=>PAN_O.grande(),OST,OSV,osT};
