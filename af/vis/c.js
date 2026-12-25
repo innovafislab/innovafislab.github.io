@@ -47,7 +47,7 @@ function sesLoad(s,x,f){if(!(x.D>1.3&&x.D<1.5&&x.l>415&&x.l<425&&x.mu>9e-4&&x.mu
 
 /* ================= la longitud del tubo, con la regla ================= */
 // fue(): el depósito ya se ha vaciado y el tubo puede salir. Hasta entonces la cámara se queda mirando el montaje; después va con el tubo a la regla
-const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,fue=()=>!!D.as&&D.y<=YMN+1e-6,CM=calAqui({esp:1.0,open(){if(S.st===1)recoger()},listo:fue,P:[{rg:{g:RGG,rest:()=>RRE(-20),k:'reg',sal:V3(0,.003,0)},sal:V3(0,.003,0),m:()=>RRE(S.rx),v:()=>!fue()?!touched?[TG.clone(),dist,az,el]:CAM.aspect>1?[V3(-.09,.24,0),Math.max(1.15,.90/KV()),.10,.24]:[V3(-.07,.24,0),.78/KV(),.10,.24]:CAM.aspect>1?[V3(XT0+.21,0,ZRG-.105),Math.max(.62,.52/KV()),0,1.15]:[V3(XT0+.21,0,ZRG+.03),.475/KV(),0,1.46],
+const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,fue=()=>!!D.as&&D.y<=YMN+1e-6,CM=calAqui({esp:1.0,open(){if(S.st===1)recoger()},listo:fue,P:[{rg:{g:RGG,rest:()=>RRE(-20),k:'reg',sal:V3(0,.003,0)},sal:V3(0,.003,0),m:()=>RRE(S.rx),v:()=>!fue()?!touched?[TG.clone(),dist,az,el]:CAM.aspect>1?[V3(-.09,.24,0),Math.max(1.15,.90/KV()),.10,.24]:[V3(-.07,.24,0),.78/KV(),.10,.24]:CAM.aspect>1?[V3(XT0+.21,0,ZRG-.098),Math.max(.62,.52/KV()),0,1.15]:[V3(XT0+.21,0,ZRG+.03),.475/KV(),0,1.46],
  sl:{l:()=>'Regla',n:'Posición de la regla',a:-40,b:20,s:.1,f:.1,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Extremo derecho (cm)':'Extremo izquierdo (cm)',c:()=>V3(XT0+i*mm(LAB.l),.002,ZRG+.0062),ancho:.0225,near:.03,far:.006}))}]});
 function setR(v){v=cl(v,-40,20);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 

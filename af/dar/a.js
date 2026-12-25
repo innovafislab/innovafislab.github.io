@@ -1,6 +1,6 @@
 
 /* ================= el laboratorio, detrás ================= */
-salaH({az:-8,k:.90});
+salaH({az:-45,k:1.05});
 /* ================= el depósito ================= */
 // Medidas (m): TX, eje; RI y RO, radios; YF, fondo; YA, eje de la tubería, que es el origen de alturas; YT, borde
 const TX=-.300,RI=.035,RO=.0385,YA=.062,YF=YA-.024,YT=YA+.462;

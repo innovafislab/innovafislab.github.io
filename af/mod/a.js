@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:3,k:.90,jx:-.62});
+salaH({az:-80,k:1.05,jx:-.62});
 //@@FILE gen_n.js
 /* ================= el montaje, como en las fotos del 21 de abril de 2023 ================= */
 // Los aparatos son los de la práctica de Física Aplicada a la Ingeniería (common/fai_vib.js). Aquí, además, el vibrador se desplaza por la mesa hasta dejar 0,600 m de cuerda, la longitud se mide con la cinta métrica y el generador tiene todos sus mandos
@@ -36,7 +36,7 @@ const PXC=XP,PYC=AY,COL=(()=>{const n=64,k=11,h=new THREE.BufferGeometry(),Q=new
  q.pon=(y1,y0,t)=>{P[0][0]=PXC-.004;P[0][1]=YC+y1;P[1][0]=PXC-.002;P[1][1]=YC+(y0+y1)/2;P[2][0]=PXC;P[2][1]=YC+y0;for(let i=0;i<=44;i++){const a=t+(Math.PI/2-t)*i/44;P[3+i][0]=PXC+RGA*Math.sin(a)+(i?0:1e-6);P[3+i][1]=PYC+RGA*Math.cos(a)}for(let i=1;i<=n-47;i++){P[47+i][0]=PXC+RGA;P[47+i][1]=PYC+(YN-PYC)*i/(n-47)}
   let sl=PXC-.004;const p=h.attributes.position.array,u=h.attributes.normal.array;for(let i=0;i<=n;i++){if(i)sl+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const a=P[Math.max(0,i-1)],b=P[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/l,ny=(b[0]-a[0])/l;for(let j=0;j<k;j++){const f=j/(k-1)*6.28319,c=Math.cos(f),e=Math.sin(f),o=(i*k+j)*3;U[(i*k+j)*2]=sl;U[(i*k+j)*2+1]=j/(k-1);u[o]=nx*c;u[o+1]=ny*c;u[o+2]=e;p[o]=P[i][0]+RCU*nx*c;p[o+1]=P[i][1]+RCU*ny*c;p[o+2]=RCU*e}}h.attributes.position.needsUpdate=h.attributes.normal.needsUpdate=h.attributes.uv.needsUpdate=true};return q})();/* ================= el generador de funciones ================= */
 // Dos colocaciones. En pantallas apaisadas, el generador va delante de la cuerda, de frente. En el móvil en vertical se mira la cuerda desde el lado de la polea, casi a lo largo, y el generador y los bornes del vibrador se vuelven hacia ese lado. SIT: sitio y giro del generador, y giro del vibrador
-const SIT=[{g:[-.020,.150,0],v:0},{g:[.045,.165,.95],v:1.25}];
+const SIT=[{g:[.008,.150,0],v:0},{g:[.045,.165,.95],v:1.25}];
 const GNG=new THREE.Group();SC.add(GNG);const GNN=geneN(GNG,MX()),GEN=GNN.B,DGM=GNN.dis,KNG=GNN.kn,KNB=GNN.KB,BTB=GNN.bt;
 // Lo que marca. s: «texto|cifra|onda|encendido». cifra: la que cambian las teclas, contada desde la derecha (0, las décimas), que brilla más; o −1, el modo normal: sin ceros delante y con el piloto de la forma de onda. onda: 0 senoidal, 1 triangular, 2 diente de sierra, 3 cuadrada
 const DSG=new Disp(1116,240,(x,w,h,s)=>{const [t,dg,wv,on]=s.split('|'),d=+dg,v=String(Math.round(parseFloat(t.replace(',','.'))*10)),C=[...v.padStart(5,'0').slice(-5)],n0=d>=0?0:Math.min(3,5-v.length),k=12.4/52*12,Y=60,NO='rgba(0,0,0,0)',AP='rgba(255,60,50,.055)';x.fillStyle='#100506';x.fillRect(0,0,w,h);
@@ -59,7 +59,7 @@ const CBK=[-.330,-.3075,-.285,-.2625,-.240],CAB=SIT.map(({g:[gx,gz,ga],v:va},t)=
   const linea=x0=>{const v=mul(MX(x0,0,0,0,va),bv),d=x0+.312;return [q(g,CLR-.003),q(g,CLR+.010,-.002),...(t?[L(.055+k*.020,.150+k*.006,.0170),L(.072+k*.022,.161+k*.009,.0044),L(.100+k*.025,.144+k*.008,.0024),L(.113+k*.026,.096,.0024),L(.109+k*.026,.020,.0024),L(.100+k*.026,-.060,.0024),...(k?[[-.006+.45*d,.0024,-.016],[-.066+.70*d,.0024,-.044],[-.126+d,.0024,-.057]]:[[-.012+.10*d,.0024,.066],[-.080+.60*d,.0024,.084],[-.140+d,.0024,.087]])]:
    [[X-.012,.0170,z+.026+k*.007],[X-.040,.0044,z+.031+k*.011],[gx-.044,.0024,z+.031+k*.012],...(k?[[-.170+.25*d,.0024,.306],[-.268+.60*d,.0024,.276],[-.336+d,.0024,.214]]:[[-.118+.10*d,.0024,.262],[-.158+.45*d,.0024,.206],[-.190+.75*d,.0024,.146]])]),q(v,CLR+.044,-.0440),q(v,CLR+.022,-.0190),q(v,CLR+.008,-.0030),q(v,CLR-.003)]},
    F=CBK.map(x0=>{const c=new THREE.TubeGeometry(relaja(new PathM(linea(x0),.0020),.0019,{}),112,.0019,9,false);if(x0===CBK[0])B.add(c,mt);return {p:c.attributes.position.array,n:c.attributes.normal.array}});return {mt,F}});B.done();C.done();for(const h of H)h.q=B.casters.find(m=>m.material===h.mt);
- {const m=mul(mg,MX(-.040,.0320,-.0650,0,Math.PI)),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.046,.000],[gx-.070,-.060],[gx-.062,-.200],[gx-.074,-.460],[gx-.080,TBL.z0]]);
+ {const m=mul(mg,MX(-.040,.0320,-.0650,0,Math.PI)),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.047,-.010],[gx-.085,-.075],[-.170,-.180],[-.238,-.295],[-.280,-.470],[-.290,TBL.z0]]);
   // en vertical sale por el extremo izquierdo de la mesa
   else{cableRed(R,m);const x=TBL.x0,z=.190,y=.0034;cableAt(R,[q(0,.0380),q(-.0006,.0460),[-.0775,.0125,.1285],[-.098,y,.125],[-.140,y,.132],[-.220,y,.158],[-.380,y,.184],...porBorde(z,x,.0032).map(([u,h,w])=>[w,h,u])],M.cab,.0032)}}R.g.userData.noFit=true;R.done();return {B,C,R,H}});
 // x: dónde está el vibrador

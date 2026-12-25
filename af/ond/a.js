@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:3,k:.90});
+salaH({az:-45,k:1.05});
 /* ================= los diapasones ================= */
 // Cada uno en su grupo: y = 0 es el fondo del arco que une las dos barras; las barras llegan hasta y = L. b: grosor de la barra en la dirección en que vibra (x); a: su otro lado; g: hueco entre las barras.
 // Las barras se doblan en el propio material: uVb.x, desplazamiento de los extremos (m); uVb.y, L. Las dos van en sentidos opuestos

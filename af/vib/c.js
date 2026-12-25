@@ -30,7 +30,7 @@ const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Fl
 const WD=1.5,CA={h:0,d:0,r:0,y:YE},XD=()=>XF+DT.g+D.T*.001,AXD=V3(1,0,0),enD=v=>V3(XF,CA.y,0).addScaledVector(AXD,v); // enD(v): el punto del eje del dinamómetro a v metros del gancho
 DYT.rotation.order='ZYX';
 function cadena(){const lD=XD()-XF,l1=XF-S.x2,l3=XT-.0060-XD(),w=WD/D.T;CA.h=(YE+.0036-YC-w*(lD/2+l3))/(l1+lD+l3);CA.d=CA.h+w/2;CA.y=YC+CA.h*l1;CA.r=Math.atan(CA.d);AXD.set(Math.cos(CA.r),Math.sin(CA.r),0);DYT.position.set(XF,CA.y,0);DYT.rotation.z=CA.r}
-let UCO=null; // el rótulo de la ventana del contador, con la unidad elegida en él
+let UCO=null,S_CO=0; // el rótulo de la ventana del contador, con la unidad elegida en él
 const PN1=V3(),PN2=V3(),PN3=V3();
 function wSync(){cadena();const x=D.T*.001;DYN.g.position.x=XD()-XF;DYN.set(x);NUD.rotation.x=CA.r-Math.atan(CA.h);DYT.updateMatrixWorld(true);EJE.rotation.z=-x/.0036;PAL.rotation.y=x/.0036*18+.5;
  PN1.copy(PDE.A).applyMatrix4(NUD.matrixWorld);SED.va(PN2.copy(PAR).applyMatrix4(DYN.g.matrixWorld),PN3.set(XT-.0060,YE+.0036,0));
@@ -82,6 +82,9 @@ const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('f
 const RZ1=rz('La cuña de la izquierda sobre la regla, vista desde arriba'),RZ2=rz('La cuña de la derecha sobre la regla, vista desde arriba'),RZ3=rz('La escala del dinamómetro, junto al indicador rojo','r3 ap'),RZ4=rz('El hilo delante de la rendija de la fotocélula, vistos desde la lámpara'),PIN=mkPin('pinL','','Las dos cuñas, el dinamómetro y el contador, de cerca',{cls:'lect fix',draw(br){const dn=V3(0,-1,0),up=V3(0,0,-1),t=DYT.rotation.x,dD=V3(-Math.sin(CA.r)*Math.sin(t),Math.cos(CA.r)*Math.sin(t),-Math.cos(t)),z0=XD()-XF-DT.z;for(const [el,x] of[[RZ1,S.x1],[RZ2,S.x2]])drawOrtho(rectIn(el,br),V3(x,.030,.0128),dn,up,.0340,{near:.030,far:.032,rep:(v,on)=>v.y<-.40&&Math.abs(v.x)<(on?.13:.11),e:['x',RG0,.001,1.06]});drawOrtho(rectIn(RZ4,br),V3(0,YC,0),V3(0,0,1),UPY,.0300,{near:.0100,far:.0300});drawOrtho(rectIn(RZ3,br),enD(z0-D.T*.001),dD,AXD.clone().cross(dD),.0400,{near:.03,far:.16,e:['x',enD(z0)]})}});
 const FCO=fig('Contador (kHz)',DSC.dom());const FI4=fig('Hilo&nbsp;y rendija',RZ4);FI4.className='f4';PIN.el.append(fig('Cuña&nbsp;izq. (cm)',RZ1),FI4,fig('Cuña&nbsp;der. (cm)',RZ2),fig('Tensión (N)',RZ3),FCO);UCO=FCO.querySelector('figcaption');wSync();
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
+// el contador se lee en su propia pantalla: su recuadro solo sale si ahí, en la vista de partida, las cifras quedan demasiado pequeñas, como en un móvil. Se decide al encuadrar; durante la práctica nada aparece ni desaparece
+{const f0=fitV0,G=DCM.geometry;G.computeBoundingBox();const hc=(G.boundingBox.max.y-G.boundingBox.min.y)*.62,ve=v=>{FCO.style.display=v?'':'none'};fitV0=()=>{ve(false);let r=f0();const d=V3(Math.cos(r.el)*Math.sin(r.az),Math.sin(r.el),Math.cos(r.el)*Math.cos(r.az)),z=r.tg.clone().addScaledVector(d,r.dist).sub(DCM.getWorldPosition(V3())).dot(d);
+ S_CO=hc*Math.cos(r.el)*box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*z);if(S_CO<(PM()?8.5:8)){ve(true);r=f0()}return r}}
 
 /* ================= a cámara lenta (vista añadida) ================= */
 function augSync(on){if(on&&D.A<.002)pulsa();wSync()}

@@ -24,17 +24,18 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 
 ## El laboratorio detrás, y luz de fotografía (`salah.js`)
 
-Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobre la mesa de `fis_sala.js` (Laboratorio de Física), con el laboratorio desenfocado al fondo y el acabado de `fis_vis.js`. Así se pasa una práctica del motor 2 a este aspecto:
+Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobre la mesa de `fis_sala2.js` (Laboratorio de Física), con un laboratorio en 360° al fondo, desenfocado como lo vería una cámara, y el acabado de `fis_vis.js`. Así se pasa una práctica del motor 2 a este aspecto:
 
 1. `env.js` de la práctica, con una sola línea: `//@@FILE fis_env.js`.
 2. `scn.js`: el tablero (`tbl`) va de x −1,05 a 1,1 o 1,25 y de z −0,80 o −0,90 hasta unos 5 cm por delante del montaje; `tres:1180, mesa:{alb:[.170,.242,.330],col:'#7489a0'}, fov:40, peli:{ex:1.02}`.
-3. `mods`: fuera `mec_luz.js`; `fis_real.js`, `fis_fondo.js`, `fis_sala.js` y `salah.js` antes de `fis_vis.js`, y `mec_m2.js` después.
-4. `a.js` empieza con `salaH({az:…,k:.90})` y acaba con `mesaLisa();limpiaF();reflejoLigero();alcance();`.
+3. `mods`: fuera `mec_luz.js`; `fis_real.js`, `fis_fondo2.js`, `fis_sala2.js` y `salah.js` antes de `fis_vis.js`, y `mec_m2.js` después.
+4. `a.js` empieza con `salaH({az:…,k:1.05})` y acaba con `mesaLisa();limpiaF();reflejoLigero();alcance();`.
 5. Los cables que caían por detrás de la mesa antigua acaban en `...porBorde(x,TBL.z0,radio)`.
 
 - `salaH`: como `sala`, pero vuelve a abrir el hueco del fregadero (`SCN.hole`) y dibuja la orilla del tablero antes que lo demás que es transparente. Con `sala` a secas, lo impreso en un vidrio que quede delante de la orilla de atrás sale cortado por una franja.
 - `limpiaF`: roces y polvo con mesura y varillas de acero claro. Como `limpio()`, pero vale también sin `phy.js`.
-- `az` gira el laboratorio. El aparato rojo del fondo se ve a −1,3° − `az`: hay que dejarlo donde no quede detrás de una pieza ni se refracte en un depósito.
+- `az` gira el laboratorio (grados): en la vista de frente, lo que queda detrás es lo que hay en esa dirección. Ventanas, en −110 y −50; pared lisa con la mesa del fondo, en −80 y −70; pizarra, en 20; estantería, en −150; puerta, en 97. `el` lo sube o lo baja. Detrás de una escala impresa en vidrio, pared lisa: mirar también las vistas de medida.
+- `salaH` hace también que el fondo liso de los recuadros sea del color que el agua supone fuera de la imagen, y que lo que se ve a través del agua y del vidrio salga de la misma imagen del laboratorio (`tBc`).
 - `jx`: por dónde pasa la junta del tablero.
 - Los latones, azules y rojos que iban bien con la sala antigua salen aquí demasiado vivos: hay que rebajarlos.
 - `node af/t/med.js <práctica>` y `corre.sh` no cambian. Al añadir líneas a `a.js`, `python3 af/f/corre_lineas.py <práctica> <n> [desde]` (desde `af/f`) corre los números de las dos listas, y `python3 fis.py <práctica>` las vuelve a comprobar sin repetir las capturas.
@@ -92,6 +93,8 @@ En una pieza estrecha la superficie gira mucho dentro de un solo píxel, y si se
 `fitV0` prueba la fila de abajo y la columna de la izquierda y se queda con la que deja el aparato más cerca. No hay que hacer nada.
 
 Si en el recuadro hay una escala, `drawOrtho(..., {e:['y', origen, división, tope]})`: el eje ('x' o 'y'), la altura del cero (m), lo que mide una división (m; 1 mm si no se dice) y cuánto se puede acercar como mucho. Con eso cada división mide un número entero de píxeles y todas las rayas se ven iguales; sin eso, unas salen oscuras y otras casi no se ven.
+
+El recuadro que repite una pantalla que ya se lee en la vista de partida no debe salir: en `af/vib/c.js`, el del contador solo aparece si ahí sus cifras miden menos de 8 puntos de alto (`repite`, en `common/emo_ven.js`, hace lo mismo).
 
 Con `RECU.on=true` (una línea, detrás de los recuadros), cada recuadro de lectura se retira solo cuando lo que enseña ya se ve en el propio aparato casi igual de grande, de frente, sin un panel encima ni una pieza delante; al alejarse o ponerse de lado, vuelve. Los de `drawOrtho` no necesitan nada más (`rep`, en sus opciones: cuánto de frente hay que estar; 0,94 si no se dice). El de una pantalla busca en la escena la malla que lleva la misma `Disp`; si no la hay, `RECU.disp(lienzo, malla plana)`. `node af/t/repite.js _<práctica>` dice cuáles se retiran en cada vista de cerca.
 
@@ -153,6 +156,7 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 ## Vidrio macizo, agua que tiembla y plástico lechoso
 
 - `aguaTubo(…,{n:1.5,bo:radio del agujero})`: tubo capilar de vidrio grueso. Se ve lo de detrás invertido y ampliado, como en una varilla. `af/vis`.
+- `liquidMat`: `rl`, lo borroso que sale el reflejo de la sala en una superficie grande que tiembla (3, en la cuba de `af/den`): sin él, las lámparas se reflejan como manchas blancas de borde duro.
 - `glassMat`: `vl`, el color del velo tal como se ve (sin él toma el de la mesa, y un plástico blanco salía azul); `rg`, reflejo borroso; `ab`, lo que se ve por dentro. El vaso de `af/arq` es de polipropileno.
 - `liquidMat`: `tx`, lo más que cuenta el recorrido para el color. En un depósito ancho visto desde arriba, el agua se ponía verde.
 - `paso` puede devolver `'v'`: lo único que se mueve es una vibración pequeña. Entonces se preparan unas cuantas imágenes con `vibra(u)` y se alternan, sin volver a dibujar la escena. Con `vibra.cic`, en segundos, van en orden y fundidas: el rizado del agua de `af/den`.

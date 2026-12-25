@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:-8,k:.90});
+salaH({az:-150,k:1.05});
 /* ================= la cuba ================= */
 // La colocación es la de la foto de la ficha: la cuba, a lo largo de z; el termostato, sujeto en la pared del fondo, mirando al frente; el tubo con el líquido, en la esquina de delante, y la balanza al lado, con el brazo sobre él
 // Medidas (m): BCX, BCZ, centro; BHX y BHZ, mitades del hueco; BT, pared; BY0, fondo; BH, borde; YB, nivel del agua. TX: eje del tubo con el líquido, en z = 0; TRO y TRI, sus radios; TY0 y TH1, fondo y boca; YL, nivel del líquido
@@ -17,7 +17,7 @@ const CUB=new THREE.Group();CUB.position.set(BCX,0,BCZ);SC.add(CUB);
 // lo que hay dentro del agua: el tubo, el termómetro y, juntos, el serpentín con sus dos extremos, la bomba, su salida y los calentadores
 const SGB=(()=>{const x=TMX-BCX,z=TMZ-BCZ,X=TX-BCX,Z=-BCZ,q=-.0650,a=z-.0120,b=z+.0120,S=[[.0230,.0340,.0040],[.0420,.0340,.0070],[.0525,.0368,.0095],[.0585,.0468,.0118],[.0601,.0622,.0130]];return [[X,TY0,Z,X,9,Z,TRO],[[-BHX+.0220,BY0,-.150-BCZ,-BHX+.0046,BH,-.150-BCZ,.0027]],
  [x,.0505,z,x,.0909,z,RSE+.0034,RSE-.0034,1],[x,.0400,z,x,9,z,.0190,0,1],[x,.0238,z,x,.0438,z,.0266,0,1],[q,.0610,a,q,9,a,.0034,0,1],[q,.0990,b,q,9,b,.0034,0,1],[[q,.0640,a,x-RSE,.0532,a+.0010,.0036,0,1],[x-RSE-.0005,.0878,z+.0030,q,.1000,b,.0036,0,1]],
- S.slice(1).map((p,i)=>[x+S[i][0],S[i][1],z+S[i][2],x+p[0],p[1],z+p[2],.0042,0,1])]})(),AGU=(()=>{const u={uHl:{value:YB},uRp:{value:new THREE.Vector4()}},m=liquidMat({B:[BHX,BY0,BHZ,BH-.004],col:'#dbe7e6',per:.30,sc:[.52,.60,.62,.15],steps:8,sl:'(abs(uRp.x)*1.62+2e-5)',dif:true,L:.12,uniforms:u,seg:SGB,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){return uHl+uRp.x*(sin(q.x*88.+uRp.y)*sin(q.y*71.-uRp.y)+.6*sin((q.x+q.y)*133.-uRp.y*2.));}'}),q=liquidMesh(CUB,new THREE.BoxGeometry(2*BHX,BH-.004-BY0,2*BHZ).translate(0,(BH-.004+BY0)/2,0),m);q.u=u;return q})();
+ S.slice(1).map((p,i)=>[x+S[i][0],S[i][1],z+S[i][2],x+p[0],p[1],z+p[2],.0042,0,1])]})(),AGU=(()=>{const u={uHl:{value:YB},uRp:{value:new THREE.Vector4()}},m=liquidMat({B:[BHX,BY0,BHZ,BH-.004],col:'#dbe7e6',per:.30,sc:[.52,.60,.62,.15],steps:8,sl:'(abs(uRp.x)*1.62+2e-5)',dif:true,L:.12,rl:3,uniforms:u,seg:SGB,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){return uHl+uRp.x*(sin(q.x*88.+uRp.y)*sin(q.y*71.-uRp.y)+.6*sin((q.x+q.y)*133.-uRp.y*2.));}'}),q=liquidMesh(CUB,new THREE.BoxGeometry(2*BHX,BH-.004-BY0,2*BHZ).translate(0,(BH-.004+BY0)/2,0),m);q.u=u;return q})();
 
 /* ================= el termostato de inmersión ================= */
 // Caja clara con el frente negro: dos pilotos, el mando de la temperatura, un selector y el interruptor verde. Una mordaza negra la sujeta a la pared del fondo. Debajo, la bomba, los calentadores y el serpentín, con sus dos boquillas

@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:4,k:.90});
+salaH({az:-110,k:1.05});
 /* ================= el montaje, junto al canto de la mesa ================= */
 // Los soportes y la zona de la luz, como en la foto del laboratorio (sujeta.js y lampara.js); el hilo va del gancho de la izquierda al dinamómetro, que tira de él desde el clavijero de la derecha.
 // Medidas (m): YC, altura del hilo sobre las cuñas; YE, la de sus extremos; XG, gancho; XF, final del hilo; XT, eje del clavijero + 6 mm; el cero de la escena está en la rendija. ZV: plano de las varillas de las mordazas; XVI, XM, XVD: sitio de cada mordaza
