@@ -18,7 +18,7 @@ li+li{margin-top:.7em}
 <article>
 <a href="../../../app-met-earth.html">Volver a Observación con Earth</a>
 <h1>Fuentes del globo meteorológico</h1>
-<p>El globo guarda la atmósfera de cinco días:</p>
+<p>El globo se abre en el día de hoy, con las imágenes y los mapas de las últimas 24 horas. Además, guarda la atmósfera de cinco días:</p>
 <ul>
 <li><strong>29 de octubre de 2024</strong>, la DANA de Valencia. Al este de Filipinas, el supertifón Kong-rey.</li>
 <li><strong>17 de agosto de 2025</strong>, ola de calor en España. En el Atlántico, el huracán Erin.</li>
@@ -27,7 +27,14 @@ li+li{margin-top:.7em}
 <li><strong>12 de agosto de 2026</strong>, eclipse total de Sol.</li>
 </ul>
 <p>Lo que se lee al tocar el globo sale siempre de un modelo meteorológico. Las imágenes de satélite son otra capa, para comparar. Todas las horas son UTC.</p>
-<h2>Los mapas: NOAA / NCEP · Global Forecast System</h2>
+<h2>El día de hoy</h2>
+<p>No está guardado en esta web. Al abrir la página, el navegador lo pide directamente a los dos organismos que publican los datos, que permiten leerlos desde cualquier sitio, y lo prepara en el propio ordenador. Las fuentes son las mismas que las de los días guardados. Esto es lo que cambia:</p>
+<ul>
+<li><strong>Imágenes</strong>, de <a href="https://view.eumetsat.int/">EUMETView</a>. Una cada hora en la península ibérica y una cada tres horas en el resto del planeta, además de la última. Meteosat manda una cada diez minutos, que tarda unos veinte en publicarse, y aquí se toma la de cada hora en punto: la última suele tener menos de una hora y media. Fuera de la zona que ve Meteosat se usan dos imágenes del anillo de satélites geoestacionarios, la térmica (<code>mumi:worldcloudmap_ir108</code>) y, donde es de día, la de color natural (<code>mumi:wideareacoverage_rgb_natural</code>), que llegan cada tres horas.</li>
+<li><strong>Las nubes</strong> se separan del suelo con dos redes neuronales pequeñas, que han aprendido de los cinco días guardados. Dan un resultado parecido, algo menos fino. Sobre suelos muy fríos pueden dejar un velo suave donde no hay nubes.</li>
+<li><strong>Mapas</strong>, de la <a href="https://registry.opendata.aws/noaa-gfs-pds/">colección pública de NOAA en AWS</a>: el GFS en la malla de 0,5°, sin recortar, en todo el planeta. Para cada hora se toma la pasada más reciente que ya esté publicada. El modelo se lanza a las 00, 06, 12 y 18, y sus análisis tardan unas tres horas y media en salir. Por eso los mapas más recientes son predicciones, hechas como mucho nueve horas antes. Al dibujar la presión se suaviza un poco el mapa, no la lectura.</li>
+</ul>
+<h2>Los mapas de los días guardados: NOAA / NCEP · Global Forecast System</h2>
 <p>Hay un mapa cada tres horas, en la malla de 0,25° del <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">GFS</a>. Los de las 00, 06, 12 y 18 son análisis: combinan el modelo con las medidas de estaciones, globos sonda, aviones y satélites. Los de las 03, 09, 15 y 21 son la predicción a tres horas del análisis anterior. Los archivos están en la <a href="https://registry.opendata.aws/noaa-gfs-pds/">colección pública de NOAA en AWS</a>. Por ejemplo, el de las 15:00 del 29 de octubre de 2024 es <code>gfs.20241029/12/atmos/gfs.t12z.pgrb2.0p25.f003</code>.</p>
 <ul>
 <li><strong>Superficie.</strong> TMP y RH a 2 m, UGRD y VGRD a 10 m, PRES, PRMSL, TCDC, PWAT y PRATE. La lluvia es la de ese instante, no la acumulada: para darla en mm/h, el valor en kg/(m² s) se multiplica por 3600.</li>
@@ -37,7 +44,7 @@ li+li{margin-top:.7em}
 <p>La malla completa se conserva cerca de la península ibérica (de 22° O a 19° E y de 23° N a 55° N) y, en los tres primeros días, alrededor del ciclón tropical (40° de ancho por 30° de alto). En el resto del planeta se guarda un valor por grado. En el borde de cada recuadro se pasa de una malla a la otra a lo largo de un grado. La lectura es una interpolación bilineal de los valores. Solo para dibujar los mapas, los campos se suavizan con una B-spline cúbica.</p>
 <p>Los valores se guardan con pasos de 0,1 °C, 0,1 hPa (0,5 hPa la presión del suelo), 0,25 m/s en cada componente del viento, 1 % de humedad o nubosidad, 0,1 mm de agua precipitable y 0,1 mm/h de lluvia. Ese paso no es el error del modelo, que es mayor.</p>
 <p>Al pasar el día, lo que se ve entre dos mapas es una interpolación. Cada borrasca se lleva del sitio que ocupa en un mapa al que ocupa tres horas después. El movimiento se obtiene comparando los dos mapas (flujo óptico) y siguiendo el centro de cada borrasca. Con el día parado solo se pueden elegir horas que tienen mapa.</p>
-<h2>Las nubes, a lo largo del día</h2>
+<h2>Las nubes de los días guardados, a lo largo del día</h2>
 <p>La imagen de satélite se dibuja en dos capas. Debajo va un mapa del suelo sin nubes, con la nieve y el hielo de ese día. Encima, las nubes, que se han separado del suelo en las imágenes de los satélites y guardado como una opacidad, de 0 (cielo despejado) a 1 (nube gruesa). La luz es la del Sol en su posición de ese día y de la hora elegida, y el halo azul se calcula con la dispersión de la luz en una atmósfera de 8 km de altura característica. Así, el día, la noche y las nubes se mueven a la vez en todo el globo.</p>
 <p>Las imágenes, de las 00 de cada día a las 00 del siguiente, se pidieron al <a href="https://view.eumetsat.int/">servicio EUMETView</a>:</p>
 <ul>
@@ -49,14 +56,14 @@ li+li{margin-top:.7em}
 <p>Entre dos imágenes seguidas, cada nube se lleva de su sitio en la primera al que tiene en la segunda. Lo que se ve entre horas es, por tanto, una interpolación. Cada barrido del satélite dura unos diez minutos, así que puntos distintos no se observan en el mismo instante.</p>
 <p>Algunas imágenes faltan en el archivo. El 12 de agosto de 2026, las de Meteosat de las 08:00 a las 10:00 se han interpolado entre las de las 07:50 y las 10:10. El 28 de octubre de 2025, la de las 16:00 de la península es la de las 16:10. Los trozos que faltan en alguna imagen térmica se han sacado de las horas vecinas.</p>
 <p>Las imágenes no dan temperaturas ni lluvia: solo sirven para ver las nubes.</p>
-<p lang="en">Contains modified EUMETSAT Meteosat data 2024, 2025 and 2026 · GeoColour RGB and IR 10.8 µm World Cloud Map ·
+<p lang="en">Contains modified EUMETSAT Meteosat data 2024 to 2026, and of the current day · GeoColour RGB, IR 10.8 µm World Cloud Map and Natural Colour RGB ·
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
 <a href="https://www-cdn.eumetsat.int/files/2026-02/44253%20-%20Basic%20Documents.pdf">EUMETSAT Data Policy</a>, articles 4–6.</p>
 <h2>El eclipse</h2>
 <p>La sombra de la Luna se calcula punto a punto. En cada instante se conocen la posición del Sol y la de la Luna, obtenidas con la biblioteca de efemérides <a href="https://rhodesmill.org/pyephem/">PyEphem</a>, y en cada punto de la Tierra se halla qué parte del disco del Sol queda tapada. La penumbra se ha aclarado un poco, como la ve el ojo. A esas horas, la sombra oscurece también las imágenes del satélite, así que las nubes de las 18:00 y las 19:00 se han sacado de la imagen térmica y de las imágenes de las 17:00 y las 20:00.</p>
 <h2>El suelo, las luces y las costas</h2>
 <ul>
-<li><strong>El suelo sin nubes.</strong> Blue Marble Next Generation, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory</a>, imagen de Reto Stöckli, con los colores del mes de octubre, los mismos para los cinco días. Se pidió a <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA GIBS</a> con 12 puntos por grado, 24 en Europa y unos 60 en la península. La nieve y el hielo del mar son los del análisis del GFS de cada día.</li>
+<li><strong>El suelo sin nubes.</strong> Blue Marble Next Generation, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory</a>, imagen de Reto Stöckli, con los colores del mes de octubre, los mismos para todos los días. Se pidió a <a href="https://www.earthdata.nasa.gov/data/tools/monitoring-near-real-time-data/gibs">NASA GIBS</a> con 12 puntos por grado, 24 en Europa y unos 60 en la península. La nieve y el hielo del mar son los del análisis del GFS de cada día.</li>
 <li><strong>Las luces de las ciudades.</strong> Black Marble de 2016, <code>VIIRS_Black_Marble</code>, de NASA GIBS, y, en Europa, las que lleva de fondo el GeoColour. No indican el alumbrado de cada noche.</li>
 <li><strong>Costas</strong> simplificadas de <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/">Natural Earth a escala 1:10 millones</a>, de dominio público. El modelo puede situar la costa en otro sitio, según el tamaño de su celda.</li>
 </ul>
