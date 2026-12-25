@@ -138,35 +138,35 @@ const ALC=.62,GRI=new THREE.Group();GR.add(GRI);const CRO=cronoA(GRI,null,MV,4);
  correa(B,[[-7,36.4],[-8.4,40.5],[-20,44],[-34,42],[-46,33],[-52,20],[-51,6],[-58,2],[-64,9],[-65,22],[-59,37],[-44,49.5],[-26,54],[-10,52.5],[2,47],[7.6,40.5],[6.6,36.4]]);B.done()}enchufeM(1);
 // [x, z, giro] de cada cosa, en apaisado (S) y en vertical (T). b: botella; k: giro de la llave de tres vías; ho: el brazo por el que sale la manguera; m: manómetro; mt: giro de su trípode; t: fuente; e: estación, encima de la fuente; i: pulsador; a, v: amperímetro y voltímetro; r: cronómetro
 // en apaisado, todo en fila, para que nada tape a nada: amperímetro, manómetro, voltímetro, botella y fuente; delante, solo lo que es bajo
-const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.080,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.556,-.006,.38],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[-.122,-.250,.33],k:.76,ho:1,m:[.106,-.372,0],mt:0,t:[.116,-.022,0],e:[0,-.0230],i:[.062,.160,0],a:[-.280,.200,.30],v:[-.170,.200,0],r:[.196,.150,-.06]}};
+const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.080,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.556,-.006,.38],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[0,-.200,.21],k:.06,ho:-1,m:[-.262,-.245,0],mt:0,t:[.258,-.060,0],e:[0,-.0230],i:[.150,.165,0],a:[-.300,.205,.30],v:[-.185,.205,0],r:[.290,.200,-.06]}};
 const MLA=(L,k)=>MX(L[k][0],k==='b'?YTA:0,L[k][1],0,L[k][2]);
 /* ================= cables y manguera, en cada disposición ================= */
-// las doce clavijas, dos por cable, cada una girada hacia donde va su cable. En cada electrodo, la del voltímetro va pegada a él, y encima, la del circuito: así ningún cable cruza a otro en la mesa
-const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,.55,-.5,0,0,-h,2.4,0,-.2,.25,-.35,0]:[-h,h,-.5,0,0,0,2.85,0,-.2,.25,-.35,0],Q=[mul(F,FUE.J('jp')),sube(bo(1)),sube(bo(-1)),mul(MA,AMP.J(1)),mul(MA,AMP.J(2)),mul(I,PUL.J(-1)),mul(I,PUL.J(1)),mul(F,FUE.J('jn')),bo(1),mul(MV_,VOL.J(3)),bo(-1),mul(MV_,VOL.J(2))];return Q.map((m,i)=>[rol(m,P[i]),'rryyyyaarraa'[i]])};
+// las doce clavijas, dos por cable, cada una girada hacia donde va su cable. En cada electrodo, la del voltímetro va pegada a él, y encima, la del circuito; de pie, en el de la izquierda es al revés: así ningún cable cruza a otro al salir de ellos
+const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,.55,-.5,0,0,-h,2.4,0,-.2,.25,-.35,0]:[-h,.55,-.8,0,0,-.7,2.95,0,-.1,.25,-.3,0],[ci,vo]=S?[sube(bo(-1)),bo(-1)]:[bo(-1),sube(bo(-1))],Q=[mul(F,FUE.J('jp')),sube(bo(1)),ci,mul(MA,AMP.J(1)),mul(MA,AMP.J(2)),mul(I,PUL.J(-1)),mul(I,PUL.J(1)),mul(F,FUE.J('jn')),bo(1),mul(MV_,VOL.J(3)),vo,mul(MV_,VOL.J(2))];return Q.map((m,i)=>[rol(m,P[i]),'rryyyyaarraa'[i]])};
 // por dónde pasa cada cable: puntos [x, z] en la mesa o [x, altura, z]
 const WCA={S:[
-  [[.226,.0300,.012],[.196,.0060,.034],[.160,.0060,.056]],
+  [[.2240,.0300,.010],[.2060,.0080,.044],[.1830,.0030,.070],[.1580,.0045,.0795]],
   [[.020,.0040,.094],[-.040,.104],[-.160,.106],[-.320,.092],[-.440,.080],[-.5225,.0030,.0671],[-.5523,.0100,.0604]],
   [[-.5067,.0260,.0638],[-.4705,.0130,.0894],[-.420,.0040,.120],[-.340,.132],[-.160,.142],[-.030,.150],[.028,.0060,.150],[.062,.0300,.146]],
   [[.236,.0480,.100],[.250,.0220,.066],[.252,.0050,.040],[.250,.016]],
   [[.092,.0050,.028],[.066,.006],[.020,.000],[-.030,.012],[-.082,.0030,.034],[-.106,.0060,.040]],
   [[.020,.0050,.052],[-.020,.058],[-.070,.068],[-.110,.0030,.070],[-.1310,.0060,.052]]],
  T:[
-  [[.046,.0400,.016],[.030,.0400,.016]],
-  [[-.084,.0040,.060],[-.130,.076],[-.210,.080],[-.290,.082],[-.336,.112],[-.346,.170],[-.338,.240],[-.3082,.0040,.2753],[-.2879,.0130,.2660]],
-  [[-.2486,.0260,.2663],[-.2126,.0130,.2860],[-.168,.0040,.306],[-.100,.310],[-.030,.0060,.272],[-.010,.0300,.215]],
-  [[.116,.0500,.112],[.114,.0260,.088],[.102,.0050,.064],[.080,.034]],
-  [[.004,.0050,.026],[-.006,.080],[-.026,.156],[-.062,.0040,.222],[-.094,.0075,.250],[-.122,.0110,.266]],
-  [[-.066,.0050,.050],[-.060,.110],[-.074,.186],[-.102,.244],[-.134,.0040,.270]]]};
+  [[.1720,.0300,-.002],[.1650,.0080,.034],[.1460,.0030,.060],[.1230,.0045,.0695]],
+  [[-.008,.0050,.062],[-.050,.078],[-.120,.090],[-.210,.096],[-.300,.100],[-.356,.122],[-.372,.180],[-.362,.245],[-.3282,.0040,.2803],[-.3079,.0130,.2710]],
+  [[-.2686,.0260,.2713],[-.2326,.0130,.2910],[-.188,.0040,.311],[-.110,.314],[-.030,.296],[.030,.0060,.262],[.072,.0300,.214]],
+  [[.2100,.0400,.110],[.2145,.0170,.080],[.2160,.0050,.054],[.2145,.030]],
+  [[.080,.0050,.050],[.062,.105],[.028,.165],[-.020,.215],[-.068,.0040,.245],[-.109,.0075,.257],[-.137,.0110,.271]],
+  [[.001,.0045,.096],[-.018,.125],[-.050,.169],[-.085,.213],[-.115,.248],[-.149,.0040,.275]]]};
 const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=CAB[k]={B,cu:[]},r=.0017,R=GS.rjo,A=GS.azu,Y=GS.ama,F=MLA(L,'t'),G=MLA(L,'b'),I=MLA(L,'i'),MA=MLA(L,'a'),MV_=MLA(L,'v'),q=(...a)=>a.map(p=>p.length===2?[p[0],r+.0002,p[1]]:p),
   bo=s=>mul(G,BNM(s),MX(0,0,BNL-.0004)),sube=m=>mul(m,MX(0,0,CLH)),J=JCA(S,F,G,I,MA,MV_,bo,sube);
  for(const [m,t] of J.map(e=>[e[0],{r:R,a:A,y:Y}[e[1]]]))clavL(B,m,t);
  const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(l/.0054)),r,7,false),t);if(cor!==undefined)O.cu[cor]=c};
  const W=WCA[k];[[0,1,R,0],[2,3,Y,1],[4,5,Y,2],[6,7,A,3],[8,9,R],[10,11,A]].forEach(([a,b,t,c],n)=>pon([...sL(J[a][0]),...q(...W[n]),...inv(sL(J[b][0]))],t,.018,c));
  // red eléctrica de la fuente
- redM(B,mul(F,MX(.0620,FUN.y0+.0400,-FUN.D,0,Math.PI)),S?[[.2600,-.330],[.1200,-.410],[-.060,-.436]]:[[.1300,-.330],[.020,-.420],[-.110,-.436]]);
+ redM(B,mul(F,MX(.0620,FUN.y0+.0400,-FUN.D,0,Math.PI)),S?[[.2600,-.330],[.1200,-.410],[-.060,-.436]]:[[.206,-.340],[.090,-.420],[-.060,-.436]]);
  // manguera: del brazo de la llave a la boquilla del manómetro
  {const s=L.ho,K=mul(G,MX(0,YK,0,0,L.k-L.b[2])),M=MLA(L,'m'),a=EN(K,s*.0400,0,0),b=EN(K,s*.0560,0,0),c=EN(M,XBU,YPL+MH+.0060,0),n=[c[0]-b[0],c[2]-b[2]];
-  const p=S?[a,b,EN(K,s*.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,s*.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0056,14,false),GS.man);O.ho=h}
+  const p=s<0?[a,b,EN(K,s*.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,s*.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0056,14,false),GS.man);O.ho=h}
  B.done();for(const q of B.casters)q.userData.noRf=true} // los cables, tan finos, no se notan en el reflejo de la mesa
 movil(GKY,PUL.g,GCO,GME,GAS,GPO);

@@ -121,7 +121,7 @@ const SDA=new THREE.Group();SC.add(SDA);SDA.rotation.z=Math.PI/2;const SOB=sonda
 /* ================= la mesa: termómetro, cronómetro y lo que no se usa ================= */
 // sitio de cada cosa: apaisado y vertical. pes: la pesa que no cuelga; pe5: la de 5 kg, si va en otro sitio
 // lo que espera su turno está en abanico, a la izquierda, sin que nada tape a nada: de pie, detrás, los dos cilindros y la pesa; tumbados, delante, el dinamómetro y el calibre
-const LAY={S:{ter:[-.262,-.268,.12],chr:[-.374,-.144,-.12],cil:[[-.362,-.330],[-.440,-.300]],pes:[-.525,-.335],din:[-.640,-.205,.17],cal:[-.612,-.140,.07]},T:{ter:[-.194,-.345,.0],chr:[-.322,-.156,-.24],cil:[[-.258,-.420],[-.388,-.220]],pes:[-.330,-.432],pe5:[-.352,-.440],din:[-.760,-.250,.05],cal:[-.760,-.160,-.03]}};
+const LAY={S:{ter:[-.262,-.268,.12],chr:[-.374,-.144,-.12],cil:[[-.362,-.330],[-.440,-.300]],pes:[-.525,-.335],din:[-.640,-.205,.17],cal:[-.612,-.140,.07]},T:{ter:[-.194,-.345,.0],chr:[-.322,-.156,-.24],cil:[[-.258,-.420],[-.388,-.220]],pes:[-.330,-.432],pe5:[-.352,-.440],din:[-.545,-.150,1.50],cal:[-.475,-.152,1.53]}};
 const TER=termoMano(MX()),TGR=new THREE.Group();SC.add(TGR);TGR.add(TER.B.g,TER.d);
 const CGR=new THREE.Group();SC.add(CGR);const MV=movs(),CRO=cronoA(CGR,null,MV,0);
 // su cordón, recogido a un lado, para que no se salga de la mesa
