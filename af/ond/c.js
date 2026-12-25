@@ -177,4 +177,5 @@ const AB=[{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>b</i></s
 const vis=(e,on)=>{const d=on?'':'none';if(e._d!==d){e._d=d;e.style.display=d}};
 MC.push(()=>{const w=en();vis(RT,!w);vis(R7,!w&&!S.t);vis(SL,w||!!S.t);vis(RA,!CM.on);vis(AC[1].el.parentNode,!!S.t);vis(AB[0].el.parentNode,!PAN.on);vis(AB[1].el.parentNode,!CM.on)});
 FONTS.push(()=>{G.dirty=true;wSync()});
-const API={D,G,CM,CMV,LAB:()=>LAB,bmm,PAN,golpea,graba,directo,pestana,diap,setW,setAug,fS,fA,fB,amp,DP,DG,yF,LF,RGG,GF,MAZ,YS,YG,GBA,PB:()=>PB(v(TALL)),EN:(x,z)=>EN(v(TALL),x,z),toque,muestras,espectro,wSync};
+//@@FILE ayu.js
+const API={AYU,D,G,CM,CMV,LAB:()=>LAB,bmm,PAN,golpea,graba,directo,pestana,diap,setW,setAug,fS,fA,fB,amp,DP,DG,yF,LF,RGG,GF,MAZ,YS,YG,GBA,PB:()=>PB(v(TALL)),EN:(x,z)=>EN(v(TALL),x,z),toque,muestras,espectro,wSync};

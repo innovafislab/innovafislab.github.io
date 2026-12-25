@@ -72,6 +72,7 @@ const R3b=mcTabs([[0,'Depósito, <i>D</i>'],[1,'Tubo, <i>d</i>']],()=>S.m,medir,
 const R4=mcSl(()=>CM.on?CM.sl():null).parentNode;
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>D</i> y <i>d</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R1._o===o)return;R1._o=o;R1.style.display=R2.style.display=o?'none':'';R3b.style.display=R4.style.display=o?'':'none'});
-const API={JO,POOL,D,CM,CMV,YMN,medir,grifo,tapon,crono,vO,LQU,wSync,flow};
+//@@FILE ayu.js
+const API={AYU,JO,POOL,D,CM,CMV,YMN,medir,grifo,tapon,crono,vO,LQU,wSync,flow};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({gri:1,tpn:1,tub:1,chr:1});

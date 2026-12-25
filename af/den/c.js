@@ -68,4 +68,5 @@ mcTabs(LQN.map((n,i)=>[i,n]),()=>S.l,liq,'Líquido');
 mcSl(()=>({l:()=>'Pesa mayor',n:'Pesa mayor, en la regla de abajo: décimas de gramo por centímetro cúbico',a:0,b:20,s:1,f:1,g:()=>S.A,w:setA,hl:'j0'}));
 mcSl(()=>({l:()=>'Pesa menor',n:'Pesa menor, en la regla de arriba: gramos por centímetro cúbico',a:0,b:.2,s:.0002,f:.0002,g:()=>S.B,w:setB,hl:'j1'}));
 mcSl(()=>({l:()=>'Termostato',n:'Temperatura del termostato',a:0,b:TPX,s:1,f:1,g:()=>S.P,w:setP,hl:'tkn'}));
-const API={D,LAB:()=>LAB,LKN,setL,setP,setA,setB,liq,lec,ro,JI,BRA,xv,wSync,PX,PY,TX,YF,AGU,TER,TKN};
+//@@FILE ayu.js
+const API={AYU,D,LAB:()=>LAB,LKN,setL,setP,setA,setB,liq,lec,ro,JI,BRA,xv,wSync,PX,PY,TX,YF,AGU,TER,TKN};

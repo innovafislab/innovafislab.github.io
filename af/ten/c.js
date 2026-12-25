@@ -85,6 +85,7 @@ mcSl(()=>CM.on?CM.sl():{l:()=>'Jeringuilla',n:'Agua sacada con la jeringuilla',a
 const LR=mcSl(()=>CM.on?null:{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'}),LP=mcSl(()=>CM.on?null:{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:v=>{if(!S.h&&v>=20)S.h=1;setP(v)},hl:'kpl'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir 2<i>R</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(LR._o===o)return;LR._o=o;LR.parentNode.style.display=LP.parentNode.style.display=o?'none':''});
-const API={VAC,D,CM,CMV,LAB:()=>LAB,ANL,XMR,ZMR,setV,setF,setP,FM,niv,sigA,wSync,ZA,FIL,AGU,DIA};
+//@@FILE ayu.js
+const API={AYU,VAC,D,CM,CMV,LAB:()=>LAB,ANL,XMR,ZMR,setV,setF,setP,FM,niv,sigA,wSync,ZA,FIL,AGU,DIA};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({rue:0});
