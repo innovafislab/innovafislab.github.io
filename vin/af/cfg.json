@@ -564,7 +564,8 @@
    40,
    170,
    2320
-  ]
+  ],
+  "corner": "TR"
  },
  "cua-fra": {
   "file": "app-cua-franck-hertz.html",
@@ -604,7 +605,7 @@
   "wait": 900,
   "crop": [
    50,
-   125,
+   138,
    2740
   ]
  },
