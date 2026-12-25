@@ -27,3 +27,5 @@ ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 
 /* ----- el cronómetro ----- */
 ayCro(CRO,'Dice cuándo leer los dos termómetros: cada 30 s los primeros 10 minutos y, después, cada minuto. Arranca solo al encender el foco, y vuelve a empezar al apagarlo.');
 ayuda({R:{'Aire y CO₂':'tec_esc','Aire':'tea_esc','Cronómetro':'cro'},AP:AYA,L:AYL});
+// al encenderla, el recuadro busca sitio sin contar los frascos, que son transparentes, y en una ventana baja se pondría encima del que se estudia: se señala un instante, para que lo deje libre desde el principio
+{const f=AYU.bt.onclick;AYU.bt.onclick=()=>{f();if(AYU.on&&!PM()){AYU.va('frc');AYU.va('tec_');AYU.va('ini')}}}

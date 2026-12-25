@@ -22,4 +22,5 @@ ayPar('ray','foc','Rayos de luz','Salen todos con la misma separación, y los qu
  ayPar('lx_p','lux','Pantalla','Aquí se lee <i>E</i>, con su unidad. El error es el escalón de la última cifra: en lux, 1 hasta 2000 y 10 a partir de ahí; en pies-candela, 0,1 hasta 186 y 1 a partir de ahí.',{z:z(-28.5,28.5,28.8,33,-65,-16)});
  ayPar('sen','lux','Sensor de luz','Con «Fotómetro» se pone delante de la célula, de pie y mirando al foco, para medir la luz que le llega a ella. Solo cuenta la que ve el ojo, no la infrarroja.',{p:[LXO.S.B]});
  ayPar('lte','lux','Teclas','«lx» y «fc» eligen la unidad, <i>E</i><sub>lux</sub> o <i>E</i><sub>sc</sub> en la ficha: anota las dos sin mover la célula. «Ret.» deja fijo el número: suéltalo antes de pasar a otra distancia.',{p:['tret','tlx','tfc'],v:()=>S.ret?'retenido':S.u==='fc'?'fc':'lx'})}
+ayLibre({p:[FCO.B,FCO.Q,FCO.P,CELU.B,DSC.B,DSC.q,POL.g,LXO.B,...Object.values(LXO.T).map(t=>t.B)]});
 ayuda({R:{'Ángulo':'dis','Distancia':'reg'},AP:AYA,L:AYL});

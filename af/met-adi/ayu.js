@@ -24,4 +24,7 @@ ayPar('val','bot','Válvula','Con ella se ajusta la oscilación: el cilindro tie
 ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal para que la aguja se asiente.');
 ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
 ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fórmula, el radio está elevado a la cuarta potencia: su error relativo cuenta cuatro veces, y hay que medirlo con cuidado. Tócalo para medir.');
+// el oscilador, la barrera y la botella, a la vista desde el principio
+{const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});
+ ayLibre({sol:true,z:[zEsf(0,YC,0,RM,GO),zCil('y',.112,.356,.0180,0,0,GO),zCil('y',0,.216,.0625,0,0,GB),zCaja(b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z,g)]})}
 ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});
