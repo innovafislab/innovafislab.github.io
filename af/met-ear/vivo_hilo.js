@@ -12,7 +12,9 @@ function grib(B){const D=new DataView(B.buffer,B.byteOffset,B.byteLength),u4=p=>
   if(or===1){X[0]=h[0];for(let i=1;i<n;i++)X[i]+=X[i-1]+mn}else if(or===2){X[0]=h[0];X[1]=h[1];for(let i=2;i<n;i++)X[i]+=2*X[i-1]-X[i-2]+mn}}
  const v=new Float32Array(N);if(bm===null)for(let i=0;i<N;i++)v[i]=(R+X[i]*E)*F;else for(let i=0,k=0;i<N;i++)v[i]=B[bm+(i>>3)]>>(7-(i&7))&1?(R+X[k++]*E)*F:NaN;return {ni,nj,v}}
 // Movimiento de las nubes entre dos imágenes seguidas: se busca, de lo grande a lo pequeño, adónde se ha ido cada trozo. a, b: opacidades (0…255) de w × h puntos; rep: si dan la vuelta al mundo; gw, gh: malla en que se devuelve; sg: cuánto se suaviza, en puntos. Devuelve [hacia la derecha, hacia abajo], en puntos
+// Antes se quita el rastro del suelo, lo que es igual en las dos hasta una décima (fija, en globo.js): está quieto y engañaría a la búsqueda
 function flujo(a,b,w,h,rep,gw,gh,sg){
+ {const n=w*h,c=new Uint8Array(n),d=new Uint8Array(n);for(let i=0;i<n;i++){const m=Math.min(a[i],b[i],28);c[i]=a[i]-m;d[i]=b[i]-m}a=c;b=d}
  const mit=(s,w,h)=>{const W=w>>1,H=h>>1,o=new Uint8Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=2*j*w+2*i;o[j*W+i]=(s[k]+s[k+1]+s[k+w]+s[k+w+1]+2)>>2}return o};
  const N=[[a,b,w,h]];while(N.length<4&&N[N.length-1][2]>=180){const [p,q,x,y]=N[N.length-1];N.push([mit(p,x,y),mit(q,x,y),x>>1,y>>1])}
  const P=4;let U=null,V=null,Q=null,nx=0,ny=0;

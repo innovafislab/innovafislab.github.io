@@ -48,12 +48,18 @@ vec2 en(vec2 l,vec4 r){return vec2(l.x-r.x,r.y-l.y)/r.zw;}
 `;
  const RA=()=>pr('A','uniform sampler2D tI,tSu,tLz;uniform float uD;'+LUM+COMUN+`void main(){PUNTO float ct=n.x,te=acos(clamp(ct,-1.,1.))/RA,D=uD>.5?1.-ss(te,56.,66.):1.;if(D<=0.){o=vec4(0.);return;}
  vec4 c=textureLod(tI,ui,0.);vec3 w=normalize(vec3(6.6107,0.,0.)-n),r=2.*s*n-uS;float gl=exp((dot(r,w)-1.)*12.)*m,k=log2(pi);vec4 a=textureLod(tI,ui,k),d=textureLod(tI,ui,k+2.);float y1=Y(a.rgb),y4=Y(d.rgb),L=textureLod(tLz,vec2((l.x+180.)/360.,(90.-l.y)/180.),0.).r;
- o=vec4(red(c,vec4(b,m),vec4(s,sl),vec4((1.-ct)/.8,gl,L,y1),vec4(sqrt(max(y1-a.a*a.a,0.))*2.,(a.b-a.r)*2.,y4,sqrt(max(y4-d.a*d.a,0.))*2.),vec4(b4,0.,0.,0.)),0.,0.,D);}`),
+ // de noche y al amanecer, las ciudades encendidas parecen nubes: ahí se mira lo más oscuro que hay alrededor, a 15 y a 40 km
+ float lw=(1.-ss(s,sin(5.*RA),sin(16.*RA)))*ss(L,.03,.14);if(lw>0.){vec4 f=c;for(int i=0;i<12;i++){float q=float(i)*.5236;vec2 e=(i%2==0?.14:.36)*vec2(cos(q)/cl,-sin(q))/uRi.zw;vec4 z=textureLod(tI,ui+e,0.);if(z.a<f.a)f=z;}c=mix(c,f,lw);}
+ // de noche, el mar despejado de esta imagen no es negro del todo, y la red lo toma por un velo de nubes: se quita lo que no brilla más que el mar
+ float op=red(c,vec4(b,m),vec4(s,sl),vec4((1.-ct)/.8,gl,L,y1),vec4(sqrt(max(y1-a.a*a.a,0.))*2.,(a.b-a.r)*2.,y4,sqrt(max(y4-d.a*d.a,0.))*2.),vec4(b4,0.,0.,0.));op*=mix(1.,ss(Y(c.rgb),.10,.18),m*(1.-ss(s,sin(-4.*RA),sin(3.*RA))));
+ o=vec4(op,0.,0.,D);}`),
   RB=()=>pr('B','uniform sampler2D tI,tC,tSu;uniform float uN;'+LUM+COMUN+`void main(){PUNTO float la=abs(l.y),fu=1.-ss(la,69.,74.5);if(fu<=0.){o=vec4(0.);return;}
  vec4 c=textureLod(tI,ui,max(0.,log2(.45/cl))),a3=textureLod(tI,ui,3.),a5=textureLod(tI,ui,5.),a7=textureLod(tI,ui,7.);float r3=textureLod(tC,ui,3.).r,r5=textureLod(tC,ui,5.).r;vec4 q4=(l.x-vec4(-106.,-37.5,23.,97.))/6.;q4=exp(-q4*q4);float q=max(max(q4.x,q4.y),max(q4.z,q4.w));
  // la de color natural no vale con el sol muy bajo, ni donde está quemada, ni en las juntas entre satélites
  float hay=uN*(1.-(1.-ss(s,sin(15.*RA),sin(30.*RA)))*q)*ss(s,sin(5.*RA),sin(18.*RA))*(1.-ss(max(min(a3.r,min(a3.g,a3.b)),min(a5.r,min(a5.g,a5.b))),.60,.74)*(1.-ss(s,sin(18.*RA),sin(30.*RA))));
- o=vec4(red(vec4(c.a,c.rgb*hay),vec4(b,m),vec4(s,sl),vec4(hay,a3.a,sqrt(max(a3.a-r3*r3,0.))*3.,a5.a),vec4(sqrt(max(a5.a-r5*r5,0.))*3.,a7.a,Y(a3.rgb)*hay,Y(a5.rgb)*hay),vec4(b4,0.,0.,0.))*fu,0.,0.,1.);}`);
+ // sobre el mar, y solo con la térmica, un velo tan tenue es la duda de la red, que no distingue las nubes bajas del agua: no se dibuja
+ float op=red(vec4(c.a,c.rgb*hay),vec4(b,m),vec4(s,sl),vec4(hay,a3.a,sqrt(max(a3.a-r3*r3,0.))*3.,a5.a),vec4(sqrt(max(a5.a-r5*r5,0.))*3.,a7.a,Y(a3.rgb)*hay,Y(a5.rgb)*hay),vec4(b4,0.,0.,0.));op*=mix(1.,ss(op,.10,.34),m*(1.-hay));
+ o=vec4(op*fu,0.,0.,1.);}`);
  const respiro=()=>new Promise(r=>{let f=false;const s=()=>{if(!f){f=true;r()}};requestAnimationFrame(s);setTimeout(s,70)});
  // los programas se preparan mientras llegan las imágenes, sin parar el globo
  const compila=async(...L)=>{for(const P of L)while(!TIE.lista(P))await respiro()};

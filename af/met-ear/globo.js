@@ -43,10 +43,12 @@ MIRA=`vec2 q=(gl_FragCoord.xy-uC)/uF;vec3 v=normalize(uFw+q.x*uR+q.y*uU);float b
 const FRS=CAB+CAMG+`uniform vec3 uS,uT,uW;uniform vec4 uR1,uR2;uniform vec2 uQ;uniform sampler2D tSu,tS1,tS2,tLz,tL1,tL2,tNi,tA0,tB0,tF0,tA1,tB1,tF1,tA2,tB2,tF2;out vec4 o;
 `+PRE+`const vec2 E0=vec2(360.,180.),SG=vec2(1.,-1.);
 // ampliada, la imagen se lee suavizada (B-spline cúbica, cuatro lecturas), para que no enseñe sus puntos
-// entre dos imágenes, cada nube va de su sitio en la primera al que tiene en la segunda: F, los grados que se mueve; e, el tamaño del recuadro, en grados
 float lee(sampler2D t,vec2 u,vec2 gx,vec2 gy){vec2 n=vec2(textureSize(t,0));float k=max(length(gx*n),length(gy*n)),s=smoothstep(.8,.5,k),c=0.;if(s<1.)c=textureGrad(t,u,gx,gy).r;if(s<=0.)return c;
  vec2 x=u*n-.5,i=floor(x),f=x-i,a=1.-f,w0=a*a*a/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w3=f*f*f/6.,g0=w0+w1,g1=1.-g0,w2=g1-w3,p=(i-.5+w1/g0)/n,q=(i+1.5+w3/g1)/n;return mix(c,(textureLod(t,p,0.).r*g0.x+textureLod(t,vec2(q.x,p.y),0.).r*g1.x)*g0.y+(textureLod(t,vec2(p.x,q.y),0.).r*g0.x+textureLod(t,q,0.).r*g1.x)*g1.y,s);}
-float nube(sampler2D A,sampler2D B,sampler2D F,vec2 u,vec2 e,float t,vec2 gx,vec2 gy){if(t<=0.)return lee(A,u,gx,gy);vec2 f=textureLod(F,u,0.).rg/e;return mix(lee(A,u-f*t,gx,gy),lee(B,u+f*(1.-t),gx,gy),t);}
+// Entre dos imágenes, cada nube va de su sitio en la primera al que tiene en la segunda: F, los grados que se mueve; e, el tamaño del recuadro, en grados. Donde está despejado queda siempre un rastro muy tenue del suelo. Lo que es igual en las dos, hasta una décima (fija), no se mueve: si no, las nubes de al lado arrastraban ese rastro y las costas se deformaban. Lo que sí se mueve pasa por encima de ese velo quieto
+float fija(float a,float b){return min(min(a,b),.11);}
+float sobra(float a,float b){float f=fija(a,b);return (a-f)/(1.-f);}
+float nube(sampler2D A,sampler2D B,sampler2D F,vec2 u,vec2 e,float t,vec2 gx,vec2 gy){float a=lee(A,u,gx,gy);if(t<=0.)return a;vec2 f=textureLod(F,u,0.).rg/e,p=u-f*t,q=u+f*(1.-t);return 1.-(1.-fija(a,lee(B,u,gx,gy)))*(1.-mix(sobra(lee(A,p,gx,gy),lee(B,p,gx,gy)),sobra(lee(B,q,gx,gy),lee(A,q,gx,gy)),t));}
 // un recuadro no pesa nada en su borde y manda del todo un poco más adentro
 float peso(vec2 m,vec2 e,float k){vec2 z=min(m,1.-m)*e;return k*smoothstep(0.,min(e.x,e.y)*.085,min(z.x,z.y));}
 // opacidad de las nubes en un punto; gx y gy, en grados
