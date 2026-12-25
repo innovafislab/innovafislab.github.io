@@ -85,4 +85,5 @@ const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><pa
 mcSl(()=>CM.on?{l:()=>'Vibrador',n:'Posición del vibrador',a:XV1*1000,b:XV2*1000,s:.5,f:.5,g:()=>S.x*1000,w:v=>setX(v/1000)}:{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
 mcSl(()=>CM.on?CM.sl():{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
-const API={D,CM,CTA,X00,ESA,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};
+//@@FILE ayu.js
+const API={AYU,D,CM,CTA,X00,ESA,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};
