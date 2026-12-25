@@ -120,6 +120,8 @@ const FGO=fig('Lo que se oye',EAR);PIN.el.append(FGR,FGO);
 const grande=()=>{const on=FGR.classList.contains('gra'),s=FGO.style;s.visibility='';if(on){const c=PIN.el.classList.contains('col'),h=box.clientHeight-(PM()?46:52)-FGO.offsetHeight-FGR.lastChild.offsetHeight-30,r=RZ.offsetHeight/RZ.offsetWidth;if(RZ.offsetHeight>h){RZ.style.setProperty('height',Math.round(h)+'px','important');RZ.style.setProperty('width',Math.round(h/r)+'px','important')}const y=Math.round(FGR.offsetHeight+8)+'px';s.position='absolute';s.left='0';s.zIndex=5;s[c?'top':'bottom']=y}else s.position=s.left=s.zIndex=s.top=s.bottom='';mcSync();invalidate()};
 new MutationObserver(grande).observe(FGR,{attributes:true,attributeFilter:['class']});
 ventanitas(PIN,{port:['vfi','vsi','vsd','viz'],movil:['vde','vfi'],tumb:['vfi','vsi','vsd']});
+// de cerca, la escala y lo que se oye se quedan solo donde hacen falta, con el cursor y con el generador: en las demás vistas taparían la caja, las piezas o los auriculares
+for(const k of['gen','gM','gR','gS','gA','cur','pue'])if(KEYS[k])KEYS[k].rec=1;soloLejos();
 // el encuadre cuenta con todos los sitios de las cápsulas y con el puente entero
 DESK.more=()=>{const L=[];for(const t of['re','co'])for(const q of LAY[LK][t])for(const s of[-1,1])L.push(V3(q[0]+s*.018,.018,q[1]+.034));for(const x of[-1,1])for(const z of[-1,1])L.push(hacia(PTH.W,x*PH.L/2,PH.h,z*PH.D/2));return L};
 /* ================= panel ================= */

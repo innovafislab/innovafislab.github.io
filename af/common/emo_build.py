@@ -37,6 +37,13 @@ X = lambda n: M2/n if (M2/n).exists() else C/n
 js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(C/'emo_viv.js')+F(C/'emo_des.js')+F(M2/'boot.js')
 # en el móvil en vertical, la disposición vertical aunque el recuadro quede algo más ancho que alto (pantallas pequeñas con muchos mandos)
 js = cambia(js, 'const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0)', "const TALL0=()=>box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0)")
+# la ayuda común (tfe_ayu.js), en el móvil: el recuadro mide lo que el texto que enseña, y no lo que el más largo; de pie, va de lado a lado; y busca sitio cada vez, para no taparse a sí mismo lo que explica
+if 'tfe_ayu.js' in cfg.get('mods', []):
+    js = cambia(js, "const k=[w,innerWidth,innerHeight,lng].join()", "const k=[w,innerWidth,innerHeight,lng,PM()&&act].join()")
+    js = cambia(js, "for(const w of F?[W-2*m]:", "for(const w of F||PM()&&innerHeight>innerWidth?[W-2*m]:")
+    js = cambia(js, "if(fijo&&pos){const f=tapa(pos);", "if(fijo&&pos&&!PM()){const f=tapa(pos);")
+    js = cambia(js, "if(pos&&b.c>coste(pos,", "if(pos&&!PM()&&b.c>coste(pos,")
+    js = cambia(js, "@media (max-width:820px),(max-height:520px){.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}", "@media (max-width:820px),(max-height:520px){.ayu>div:not(.v){display:none}.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}")
 # de las grabaciones, solo las de los sonidos que usa la práctica
 S_ = '\n'.join(x for x in js if not x.startswith('const MUE=')); U = set(re.findall(r'SON\.(\w+)\(', S_)); U |= {'saca', 'enchufa'} if 'cambia' in U else set(); U |= {'raspa', 'vueltas'} if 'cursor' in U else set()
 def suyas(x):
