@@ -261,7 +261,7 @@ main.wrap,.wrap{max-width:1240px!important}
         <li><b>Corriente:</b> el multímetro va en serie. Abre el interruptor S y pon una punta a cada lado. Si no sabes cuánta corriente hay, empieza en <b>10A</b>; la entrada mA admite como máximo 400 mA.</li>
         <li><b>Resistencia y capacidad:</b> con el circuito sin alimentación y, mejor, con el componente aislado.</li>
       </ol>
-      <p class="gnote"><b>En pantalla:</b> arrastra las clavijas y las puntas; pulsa la rueda, los interruptores ON/OFF y los interruptores S. La tensión de cada fuente se ajusta con su mando: botones − y + (mantén pulsado para ir más rápido), arrastrando el mando hacia arriba o abajo, o con la rueda del ratón. Así puedes medir corrientes grandes y pequeñas y practicar el cambio de rango.</p>
+      <p class="gnote"><b>En pantalla:</b> arrastra las clavijas y las puntas; pulsa la rueda, los interruptores ON/OFF y los interruptores S. La tensión de cada fuente se ajusta con su mando: botones − y + (mantén pulsado para ir más rápido) o arrastrando el mando hacia arriba o abajo. Así puedes medir corrientes grandes y pequeñas y practicar el cambio de rango. Para ver algo de cerca, gira la rueda del ratón encima, usa dos dedos o haz doble clic; arrastrando el fondo te mueves.</p>
   </div>
 
 
@@ -283,6 +283,7 @@ main.wrap,.wrap{max-width:1240px!important}
 
 </main>
 
+<script src="lib/zoom.js"></script>
 <script>
 (function () {
   "use strict";
@@ -657,26 +658,42 @@ main.wrap,.wrap{max-width:1240px!important}
   }
 
   /* ================= Interacción ================= */
-  function svgPt(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-  var drag = null;
+  function svgPt(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(ZM.g.getScreenCTM().inverse()); }
+  var TOCA = "[data-drag],[data-pos],[data-jumper],[data-switch],[data-vbtn],[data-vknob],#knob,#holdBtn";
+  // la rueda, el panel táctil o dos dedos acercan el tablero y el multímetro.
+  var ZM = Zoom(svg, {
+    max: 7,
+    toca: function (t) { return !!t.closest(TOCA); },
+    boton: function (t) { return !!t.closest(TOCA) && !t.closest("[data-drag]"); },
+    // llega otro dedo: lo que se estaba arrastrando vuelve a su sitio
+    suelta: function () {
+      if (holdRep) { clearTimeout(holdRep); holdRep = null; } pulsa = null; if (!drag) return; var d = drag; drag = null;
+      if (d.lead) { var o = leads[d.lead][d.kind]; ["x", "y", "jack", "pad"].forEach(function (k) { if (k in d.a) o[k] = d.a[k]; }); drawLeads(); update(true); } else if (d.kind === "knob") { if (st.dial !== d.a) setDial(d.a); } else setV(d.src, d.v0);
+    },
+    zona: function (x, y) { return x > 826 ? [816, 0, 424, 656] : y < 292 ? [16, 8, 806, 284] : y < 500 ? [16, 296, 806, 208] : y < 656 ? [16, 502, 700, 152] : null; }
+  });
+  var drag = null, pulsa = null;
+  // con el ratón, al pulsar; con el dedo, al levantarlo, por si lo que viene es otro dedo para acercar
+  function pulsar(ev, f) { if (ev.pointerType === "touch") pulsa = { f: f, x: ev.clientX, y: ev.clientY }; else f(); }
   svg.addEventListener("pointerdown", function (ev) {
-    var t = ev.target.closest("[data-drag],[data-pos],[data-jumper],[data-switch],[data-vbtn],[data-vknob],#knob,#holdBtn");
-    if (!t) return;
+    var t = ev.target.closest(TOCA);
+    if (!t || ev.button || !ev.isPrimary) return;
     var P = svgPt(ev);
     if (t.dataset.drag) {
       var parts = t.dataset.drag.split(":"), L = leads[parts[0]], obj = L[parts[1]];
-      drag = { kind: parts[1], lead: parts[0], dx: obj.x - P.x, dy: obj.y - P.y, moved: false };
-      if (parts[1] === "plug") obj.jack = null; else obj.pad = null;
+      drag = { kind: parts[1], lead: parts[0], dx: obj.x - P.x, dy: obj.y - P.y, moved: false, a: { x: obj.x, y: obj.y } };
+      if (parts[1] === "plug") { drag.a.jack = obj.jack; obj.jack = null; } else { drag.a.pad = obj.pad; obj.pad = null; }
       svg.setPointerCapture(ev.pointerId); ev.preventDefault(); return;
     }
-    if (t.id === "knob") { drag = { kind: "knob" }; svg.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
+    if (t.id === "knob") { drag = { kind: "knob", a: st.dial }; svg.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
     if (t.dataset.vknob) { var k0 = t.dataset.vknob; drag = { kind: "vknob", src: k0, y0: P.y, v0: k0 === "ac" ? st.vac : st.vdc }; svg.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
-    if (t.dataset.vbtn) { var pr = t.dataset.vbtn.split(":"); nudgeV(pr[0], +pr[1] * 0.1); holdRep = setTimeout(function rep() { nudgeV(pr[0], +pr[1] * 0.1); holdRep = setTimeout(rep, 70); }, 420); ev.preventDefault(); return; }
-    if (t.dataset.pos) { setDial(+t.dataset.pos); return; }
-    if (t.dataset.jumper) { st[t.dataset.jumper] = !st[t.dataset.jumper]; drawDyn(); update(true); return; }
-    if (t.dataset.switch) { st[t.dataset.switch] = !st[t.dataset.switch]; drawDyn(); update(true); return; }
-    if (t.id === "holdBtn") { st.hold = !st.hold; if (!st.hold) lastShown = null; update(true); return; }
+    if (t.dataset.vbtn) { var pr = t.dataset.vbtn.split(":"); pulsar(ev, function () { nudgeV(pr[0], +pr[1] * 0.1); }); holdRep = setTimeout(function rep() { pulsa = null; nudgeV(pr[0], +pr[1] * 0.1); holdRep = setTimeout(rep, 70); }, 420); ev.preventDefault(); return; }
+    if (t.dataset.pos) { pulsar(ev, function () { setDial(+t.dataset.pos); }); return; }
+    var w = t.dataset.jumper || t.dataset.switch;
+    if (w) { pulsar(ev, function () { st[w] = !st[w]; drawDyn(); update(true); }); return; }
+    if (t.id === "holdBtn") { pulsar(ev, function () { st.hold = !st.hold; if (!st.hold) lastShown = null; update(true); }); return; }
   });
+  svg.addEventListener("pointerup", function (ev) { var p = pulsa; pulsa = null; if (p && Math.hypot(ev.clientX - p.x, ev.clientY - p.y) < 14) p.f(); });
   svg.addEventListener("pointermove", function (ev) {
     if (!drag) return;
     var P = svgPt(ev);
@@ -698,10 +715,6 @@ main.wrap,.wrap{max-width:1240px!important}
   }
   function nudgeV(kind, d) { setV(kind, (kind === "ac" ? st.vac : st.vdc) + d); }
   window.addEventListener("pointerup", function () { if (holdRep) { clearTimeout(holdRep); holdRep = null; } });
-  svg.addEventListener("wheel", function (ev) {
-    var t = ev.target.closest && ev.target.closest("[data-vknob],[data-vbtn]"); if (!t) return;
-    var k = t.dataset.vknob || t.dataset.vbtn.split(":")[0]; nudgeV(k, (ev.deltaY < 0 ? 1 : -1) * (ev.shiftKey ? 1 : 0.1)); ev.preventDefault();
-  }, { passive: false });
   function endDrag() {
     if (holdRep) { clearTimeout(holdRep); holdRep = null; }
     if (!drag) return;

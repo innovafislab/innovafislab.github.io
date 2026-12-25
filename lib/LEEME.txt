@@ -2,3 +2,4 @@ Bibliotecas comunes de las simulaciones (una sola copia, enlazada por ruta relat
 three/r128/three.min.js       Three.js r128 (licencia MIT)
 katex/0.16.9/                 KaTeX 0.16.9 (licencia MIT): katex.min.js, katex.min.css, contrib/auto-render.min.js y fuentes woff2
 mano/                         Lo escrito a mano de errores.html: mano.js (letras, fórmulas y dibujos a lápiz) e imágenes del cuaderno (mesa, espiral, lápices y grano del papel)
+zoom.js                       Acercar y mover un dibujo SVG sin que cambie de tamaño en la página: rueda, dos dedos, arrastrar el fondo, doble clic y «Vista inicial» (lo usan calibre.html y multimetro.html)

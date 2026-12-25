@@ -261,6 +261,7 @@ html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runna
     <div class="tot"><h3>Medida</h3><div class="v" id="rTot"></div><p>Parte entera + parte decimal.</p></div>
   </div>
 </main>
+<script src="lib/zoom.js"></script>
 <script>
 (function () {
   "use strict";
@@ -375,10 +376,25 @@ html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runna
   $("slide").addEventListener("input", render);
   $("minus").addEventListener("click", function () { nudge(-AP); });
   $("plus").addEventListener("click", function () { nudge(AP); });
+  // la rueda, el panel táctil o dos dedos acercan el calibre y su detalle; la mesa de debajo se acerca con ellos.
+  var ZM = Zoom(svg, {
+    max: 8,
+    toca: function (t) { return !!t.closest(".corr"); },
+    boton: function () { return false; },
+    suelta: function () { if (ag !== null) { ag = null; corr.classList.remove("cogida"); pone(v0); } },
+    zona: function (x, y) {
+      var w = ZW * E.k, h = ZH * E.k; if (x > E.ix && x < E.ix + w && y > E.iy - 16 && y < E.iy + h) return [E.ix, E.iy, w, h];
+      var X = (x - E.X) / E.K, Y = (y - E.Y) / E.K, r = Y > 12 || X < 2 ? [-17, -4, Math.max(40, pos + 32), 45] : [pos - ZL + D0 - 4, -14, ZW + 8, 25]; return [E.X + r[0] * E.K, E.Y + r[1] * E.K, r[2] * E.K, r[3] * E.K];
+    },
+    cambia: function (e) {
+      var s = Math.max(e.w / 1600, e.h / 755), w = 1600 * s, h = 755 * s;
+      svg.style.backgroundSize = e.z === 1 ? "" : w * e.z + "px " + h * e.z + "px"; svg.style.backgroundPosition = e.z === 1 ? "" : e.z * (e.w - w) / 2 + e.px + "px " + (e.z * (e.h - h) / 2 + e.py) + "px";
+    }
+  });
   // la corredera también se mueve arrastrándola
-  var ag = null;
-  function mm(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return (p.matrixTransform(svg.getScreenCTM().inverse()).x - E.X) / E.K; }
-  corr.addEventListener("pointerdown", function (ev) { ag = mm(ev) - parseFloat($("slide").value); corr.setPointerCapture(ev.pointerId); corr.classList.add("cogida"); ev.preventDefault(); });
+  var ag = null, v0 = 0;
+  function mm(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return (p.matrixTransform(ZM.g.getScreenCTM().inverse()).x - E.X) / E.K; }
+  corr.addEventListener("pointerdown", function (ev) { if (ev.button || !ev.isPrimary) return; v0 = parseFloat($("slide").value); ag = mm(ev) - v0; corr.setPointerCapture(ev.pointerId); corr.classList.add("cogida"); ev.preventDefault(); });
   corr.addEventListener("pointermove", function (ev) { if (ag !== null) pone(mm(ev) - ag); });
   ["pointerup", "pointercancel"].forEach(function (e) { corr.addEventListener(e, function () { ag = null; corr.classList.remove("cogida"); }); });
   render();
