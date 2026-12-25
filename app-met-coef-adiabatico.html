@@ -1854,6 +1854,9 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
 // Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
 {const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
+// Al encender la ayuda, el recuadro va al rincón menos lleno, y a veces ahí hay un aparato pequeño o uno transparente. ayLibre({p: piezas}) o ayLibre({sol: true, z: sitios}), antes de ayuda(): lo que tiene que quedar a la vista desde el principio. Se señala un instante, sin que se note, y el recuadro busca otro sitio, aunque sea encima de las ventanitas de lectura. En el móvil no hace falta: allí va siempre al mismo
+let AYLB=false;const ayLibre=o=>{AYL.lib_=Object.assign({a:'',t:'',d:'',si:()=>AYLB},o)};
+{const f=ayuda;ayuda=o=>{const R=f(o);if(o.L&&o.L.lib_){const g=AYU.bt.onclick;AYU.bt.onclick=()=>{g();if(AYU.on&&!PM()){AYLB=true;AYU.va('lib_');AYLB=false;AYU.va('ini')}}}return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 /* ================= coeficiente adiabático: materiales ================= */
@@ -2552,6 +2555,9 @@ ayPar('val','bot','Válvula','Con ella se ajusta la oscilación: el cilindro tie
 ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal para que la aguja se asiente.');
 ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
 ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fórmula, el radio está elevado a la cuarta potencia: su error relativo cuenta cuatro veces, y hay que medirlo con cuidado. Tócalo para medir.');
+// el oscilador, la barrera y la botella, a la vista desde el principio
+{const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});
+ ayLibre({sol:true,z:[zEsf(0,YC,0,RM,GO),zCil('y',.112,.356,.0180,0,0,GO),zCil('y',0,.216,.0625,0,0,GB),zCaja(b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z,g)]})}
 ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});
 const API={AYU,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
