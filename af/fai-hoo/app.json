@@ -20,8 +20,9 @@
   "fis_vis.js",
   "fis_vas.js",
   "fis_tub.js",
-  "fis_mano_d.js",
-  "fis_mano.js"
+  "fis_mano2_d.js",
+  "fis_mano2.js", "fai_mav.js",
+  "fis_mano2_hoo.js"
  ],
  "aug": "Visualizar|fuerzas",
  "augsvg": "<svg width=\"18\" height=\"17\" viewBox=\"0 0 18 17\" aria-hidden=\"true\"><path d=\"M6 15.800 V9.800 M6 7.200 V1.200 M4 13.800 L6 16 L8 13.800 M4 3.200 L6 1 L8 3.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13.500 1 l2 1.500 l-4 2 l4 2 l-4 2 l4 2 l-4 2 l2 1.500 v2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",

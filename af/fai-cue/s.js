@@ -5,3 +5,4 @@ const pVi=()=>V3(D.x,.09,0),pGe=()=>GVI()[0],armS=(n,g)=>Array.from({length:n},(
  sOn=[[27,m=>m%2?Math.pow(m,-1.25):0],[36,m=>.75*Math.pow(m,-.55)],[37,m=>m%2?Math.pow(m,-.5):0]].map(([n,g])=>SON.zumba(pVi,armS(n,g),{fc:2400,s:.03}));
 function sonar(){const q=AUGON?0:.0085*Math.pow(S.a/100*S.on,.8)*cl(.45+S.f/50,0,1);sVi.set(S.f,q,q*.8);sOn.forEach((v,i)=>v.set(S.f,S.wv===i+1?2.1*q:0));
  for(let i=0;i<4;i++){const b=!!(D['b'+i]&&performance.now()-D['b'+i]<120);if(cam('b'+i,b)&&b)SON.golpe('boton',{v:.26,pos:pGe})}if(cam('sw',S.on))SON.golpe('bascula',{v:.42,pos:pGe})}
+//@@FILE met_voz.js

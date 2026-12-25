@@ -6,8 +6,8 @@ const GR=9.81,AMP=.010,LAB={c:COD.c||''},SESV=1,kM=k=>k?HP.kb:HP.kr,m0=k=>k?HP.m
 const initState=()=>({k:0,n:2,r:2,pa:0});let S=initState();
 // k: el tubo que cuelga; x: alargamiento; y: lo que se aparta del equilibrio al oscilar; tr: cambio de tubo en marcha (0…1); a[i]: por dónde va la pesa i (0, en la mesa; 1, en el portapesas); ct: cronómetro (s) y on: si corre; cnt: oscilaciones; lo: bajada de la mano, desde xl; fi: lo que lleva abajo antes de soltar; st: la mano la para (0…1), desde y0 y con v0
 const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:Array(NP).fill(0),ct:0,on:false,cnt:0,lo:0,xl:0,fi:0,st:0,y0:0,v0:0,t:0};
-// la mano: coge por abajo lo que cuelga, a la altura de la base del portapesas. Llega y se va hacia arriba, con la masa entre los dedos: así no la cruza ninguno. Al soltarla se aparta deprisa (VMN), porque la masa sube y baja en tres décimas
-const PMN=V3(),VMN=2,GMA=guion(MAN,D,()=>PMN.set(0,HA-HT.g-D.x-POR.L+.0045,0),V3(.10,1,.06));
+// la mano: coge por abajo lo que cuelga, a la altura de la base del portapesas. Llega y se va por donde tiene los dedos abiertos: así no la cruza ninguno. Al soltarla se aparta deprisa (VMN), porque la masa sube y baja en tres décimas
+const PMN=V3(),VMN=2,GMA=guion(MAN,D,()=>PMN.set(0,HA-HT.g-D.x-POR.L+.0060,0),V3(.70,.50,.52));
 const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),quieto=()=>!D.tr&&D.k===S.k,pesOk=()=>D.a.every((v,i)=>v===(i<S.n?1:0));
 function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(CR.paso(dt))mv=true;
  if(S.pa){wSync();return mv}
@@ -57,7 +57,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={k:Math.round(f('k',0,1,0)
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.20],T:[-.20,.24],P:[-.16,.16]};
 function layout(){const t=TALL;coloca(t);if(typeof PIN!=='undefined')PIN.zone=t&&innerWidth<=820?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
-const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
+const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.205,0,1.0]}};
 for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
  for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
  // el plástico no se señala: un cilindro invisible hace de tubo
@@ -66,6 +66,8 @@ tag(SOP,'sop');tag(PB,'por');
 CR.teclas();
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
+// dos pesas vecinas dan la misma vista de cerca: el segundo doble clic vuelve a la de antes aunque caiga en la de al lado, que al oscilar es fácil
+zoomTo=(z=>(k,t,d,a,e)=>z(zb&&zb.d===d&&zb.tg.distanceTo(t)<.03?zb.key:k,t,d,a,e))(zoomTo);
 const HLG={t0:[TUB[0].B,TUB[0].S],t1:[TUB[1].B,TUB[1].S],por:[PB],chr:[CRO.B]};
 // el encuadre es el mismo con cualquier muelle y cualquier número de pesas: cuenta con lo más bajo que llega el portapesas
 DESK.more=()=>[V3(RX-.016,YRT+.004,RZ),V3(RX+.016,YRT+.004,RZ),V3(.013,HA-HT.g-XMX-POR.L,0),V3(-.013,HA-HT.g-XMX-POR.L,0)];

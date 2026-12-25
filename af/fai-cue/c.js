@@ -49,8 +49,10 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={f:Math.round(f('f',FMN,FM
 const VW={S:[.16,.20],T:[1.12,.46],P:[.34,.18]};
 function layout(){coloca(TALL)}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás
+// PDG: lo que el recuadro enseña de la pantalla del generador, en su sitio: así se sabe cuándo se lee ya en el aparato
+const PDG=(()=>{const P=GN.P,g=P.geometry;g.computeBoundingBox();const c=g.boundingBox.getCenter(V3()).applyMatrix4(P.matrix),q=new THREE.Mesh(new THREE.PlaneGeometry(.0700,.0154),new THREE.MeshBasicMaterial({visible:false}));q.position.set(c.x+mm(5.2+35-GND.w/2),c.y+mm(GND.h/2-2.2-7.7),c.z+.0002);q.userData.noFit=q.userData.noFis=true;GNG.add(q);return q})();
 const GVI=()=>Math.cos(az-GNG.rotation.y)<-.15?[V3(.008,.045,-.06).applyMatrix4(GNG.matrixWorld),.30,GNG.rotation.y+Math.PI+.12,.20]:[V3(0,.048,.05).applyMatrix4(GNG.matrixWorld),.30,GNG.rotation.y,.12];
-const KEYS={dsp:{dbl:GVI},gen:{dbl:GVI},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},
+const KEYS={dsp:{dbl:()=>[PDG.getWorldPosition(V3()),.185,GNG.rotation.y,.10]},gen:{dbl:GVI},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},
  sw:{tap(){red(S.on?0:1)},dbl:false},
  vib:{dbl:()=>[V3(D.x,.072,0),.36,TALL?1.1:-.1,.25]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]}};
 for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(){REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');tag(GN.sb,'sw');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(VBO,'vib');tag(EJB,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pol');
@@ -60,7 +62,7 @@ DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push
 /* ================= la cuerda de cerca y el generador ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('Un trozo de la cuerda, cerca de la polea, visto de frente'),PIN=mkPin('pinL','','La frecuencia del generador y un trozo de la cuerda, de cerca',{cls:'lect fix',draw(br){drawOrtho(rectIn(RZ1,br),V3(XP-.118,YC,0),FZ,UPY,.112,{near:.028,far:.0300})}});
-PIN.el.append(fig('Cuerda',RZ1),fig('Generador (Hz)',GN.Dc.dom()));
+const DGC=GN.Dc.dom();PIN.el.append(fig('Cuerda',RZ1),fig('Generador (Hz)',DGC));
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
 // La cuerda en cada instante, muy frenada. Su amplitud va cambiando poco a poco, como en el modo normal
@@ -78,6 +80,8 @@ mcSl(()=>({l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S
 /* ----- los datos de este montaje, en la guía y en el panel ----- */
 const TXL=()=>{const t=(HP.L*100).toFixed(2);return (LNG.en()?t+' ± 0.05':t.replace('.',',')+' ± 0,05')+' cm'};{const r=mcRow('dat');r.innerHTML='<span>Longitud</span><b></b>';mcBox.prepend(r);LNG.cambio.push(()=>{r.lastChild.innerHTML='<i>L</i> = '+TXL().replace(/ /g,'\u202f')})}
 LNG.guias.push(()=>{const e=$('#side .datos'),l='<i>L</i>&nbsp;=&nbsp;'+TXL().replace(/ /g,'&nbsp;');if(e)e.innerHTML=LNG.t('La longitud de la cuerda que vibra es '+l+'. Está medida con la cinta métrica, desde el vástago del vibrador hasta el punto de apoyo en la polea, y su error es media división de la cinta. La masa que cuelga es <i>M</i>&nbsp;=&nbsp;20,0&nbsp;±&nbsp;0,1&nbsp;g.','The length of the string that vibrates is '+l+'. It was measured with a tape measure, from the rod of the vibrator to the point where the string rests on the pulley, and its error is half a division of the tape. The hanging mass is <i>M</i>&nbsp;=&nbsp;20.0&nbsp;±&nbsp;0.1&nbsp;g.')});
-RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
+RECU.on=true;RECU.disp(DGC,PDG); // cuando ya se lee en el aparato, su recuadro se retira: en una pantalla grande, desde la vista inicial
+// se lee desde que sus cifras miden 14 píxeles de alto, que es cuando los 70 mm de PDG miden 80; para el motor (RECU), eso es verlo a 0,8 veces el tamaño del recuadro
+PDG.matrixWorld.getMaxScaleOnAxis=()=>Math.max(1,.80*DGC.clientWidth/80);
 const API={GN,red,modos,D,HP,VEL,F1,S:()=>S,setF,setA,boton,arm,wSync,applyState,CU,VIB,EJE,GNG,XP};
 LNG.mas({'Modos normales de una cuerda tensa':'Normal modes of a stretched string','Longitud':'Length','Frecuencia':'Frequency','Frecuencia del generador':'Frequency of the generator','Amplitud':'Amplitude','Amplitud del generador':'Amplitude of the generator','Cuerda':'String','Generador':'Generator','Generador (Hz)':'Generator (Hz)','Un trozo de la cuerda, cerca de la polea, visto de frente':'A piece of the string, near the pulley, seen from the front','La frecuencia del generador y un trozo de la cuerda, de cerca':'The frequency of the generator and a piece of the string, close up','Montaje en 3D: una cuerda elástica horizontal, unida por un extremo a un vibrador mecánico y tensada en el otro por una pesa que cuelga de una polea; delante, el generador de funciones, con la frecuencia en cifras rojas; la cuerda vibra y dibuja los husos de la onda estacionaria':'3D setup: a horizontal elastic string, attached at one end to a mechanical vibrator and stretched at the other by a weight that hangs over a pulley; in front, the function generator, with the frequency in red digits; the string vibrates and draws the loops of the standing wave'});LNG.ini();

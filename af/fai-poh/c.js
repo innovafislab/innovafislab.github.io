@@ -10,7 +10,9 @@ const initState=()=>({p:0,v:0,f:15,r:1,x:0,u:0,i:0,o:1,g:2.6,h:5});let S=initSta
 const D={e:0,f:0,w:0,T:0,to:0,f0:0,Tr:1,V:0,ia:0,iw:0,ct:0,con:false,pa:false,pi:1,pq:1,pu:1,q:[],qt:0,q0:0};
 const sig=()=>{mcSync();invalidate()};
 // el puente, al entrar y salir de sus hembrillas
-const clavija=(d=0,k=1)=>SNM.toma('pestillo',.10*k,{r:.95,en:d});
+// los toques, blandos y sin agudos: una clavija que entra o sale, una tecla y el interruptor de la fuente
+//@@FILE mue.js
+const clavija=(d,k,en=1)=>SNM.toma(en?'entra':'sale',.14*k,{en:d});SNM.tecla=(k=1)=>SNM.toma('boton',.068*k);
 // soltar la rueda desde donde la tiene la mano: arranca el cronómetro
 function suelta(){D.e=1;D.w=0;D.ct=0;D.con=true;CR.libre();sig()}
 function lleva(to,s){D.e=2;D.T=0;D.f0=D.f;D.w=0;D.to=to;D.sal=s;D.pa=false;D.Tr=.22+.035*Math.abs(D.f-to);sig()}
@@ -23,13 +25,13 @@ const CR=cronoF(CRO,{t:()=>D.ct,run:()=>D.con,marcha(){D.con=!D.con},cero(){D.ct
 function setU(v){S.u=cl(v,0,18);sig()}
 function setI(v){S.i=cl(v,0,5);sig()}
 function setG(k,v){S[k]=cl(v,0,10);sig()}
-function enciende(v=!S.o){SNM.abre();SNM.toma('pestillo',.16,{r:.72});S.o=v?1:0;sig()}
+function enciende(v=!S.o){SNM.abre();SNM.toma('bascula',.22);S.o=v?1:0;sig()}
 function setR(i){S.r=i;sig()}
 function setX(){S.x=S.x?0:1;if(!S.x)D.pa=false;sig()}
 /* ----- el puente del selector: se saca, se gira y se enchufa; para 0 V, se deja en la mesa ----- */
 function setV(i){if(!S.o)enciende(1);if(i===S.v)return;SNM.abre();S.v=i;plan();sig()}
 function plan(){const q=[];if(!S.v){if(D.pu<1)q.push(['pq',1,.18],['pu',1,.46])}else if(D.pu>0)q.push(['pi',PSE[S.v],0],['pu',0,.46],['pq',0,.17]);else q.push(['pq',1,.16],['pi',PSE[S.v],.10+.09*Math.abs(PSE[S.v]-D.pi)],['pq',0,.17]);D.q=q;D.qt=0;D.q0=q.length?D[q[0][0]]:0}
-function puente(dt){let mv=false;while(D.q.length&&dt>=0){const [k,to,T]=D.q[0];if(D.qt===0&&T>0){if(k==='pq')to?clavija(0,1.1):clavija(T*.75,.9);if(k==='pu'&&to)SNM.toma('suelo',.06,{r:2.4,en:T*.95})}const s=Math.min(dt,T-D.qt);D.qt+=s;dt-=s;const u=T>0?D.qt/T:1;D[k]=D.q0+(to-D.q0)*ease(u);mv=true;if(u>=1){D.q.shift();D.qt=0;D.q0=D.q.length?D[D.q[0][0]]:0}else break}
+function puente(dt){let mv=false;while(D.q.length&&dt>=0){const [k,to,T]=D.q[0];if(D.qt===0&&T>0){if(k==='pq')to?clavija(0,1,0):clavija(T*.75,1);if(k==='pu'&&to)SNM.toma('suelo',.06,{r:2.4,en:T*.95})}const s=Math.min(dt,T-D.qt);D.qt+=s;dt-=s;const u=T>0?D.qt/T:1;D[k]=D.q0+(to-D.q0)*ease(u);mv=true;if(u>=1){D.q.shift();D.qt=0;D.q0=D.q.length?D[D.q[0][0]]:0}else break}
  const V=S.o&&D.pu===0&&D.pq<.30?FU.V[Math.round(D.pi)]:0;if(V!==D.V){D.V=V;mv=true}return mv}
 /* ----- una parte de la práctica ----- */
 function setPart(i){if(i===S.p)return;SNM.abre();S.p=i;S.o=1;const v=i?1:0;if(S.v!==v){S.v=v;plan()}D.pa=false;D.ct=0;D.con=false;CR.libre();lleva(S.f,true);sig()}
@@ -128,6 +130,7 @@ addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input[type
 /* ================= sonidos y acabado ================= */
 // La rueda, sobre rodamientos, no se oye, y la fuente tampoco: solo suenan las teclas, el interruptor y el puente al enchufarlo
 SNM.vol=1.8;SNM.ini();
+//@@FILE fai_voz.js
 mesaLisa();revela();reflejoLigero();alcance();MQ.haya.color.copy(lin('#d6b48b'));RECU.on=true;
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;

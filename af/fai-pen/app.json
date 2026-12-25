@@ -17,9 +17,10 @@
   "fis_sala.js",
   "fis_apa.js",
   "fis_vis.js",
-  "fis_mano_d.js",
-  "fis_mano.js",
-  "fis_pen.js"
+  "fis_mano2_d.js",
+  "fis_mano2.js", "fai_mav.js",
+  "fis_mano2_pen.js",
+  "fis_pen.js", "fis_gal.js"
  ],
  "aug": "Visualizar|ángulo y fuerzas",
  "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M3.500 1.300 H12.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path d=\"M8 1.300 V12.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.100\" stroke-dasharray=\"2 1.500\"/><path d=\"M8 1.300 L13.700 11.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.200\" stroke-linecap=\"round\"/><path d=\"M8 7.600 A6.300 6.300 0 0 0 11.100 6.800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.200\" stroke-linecap=\"round\"/><circle cx=\"14.300\" cy=\"12.700\" r=\"2.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.400\"/></svg>",

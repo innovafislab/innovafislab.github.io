@@ -6,3 +6,4 @@ function sonar(){const r=cam('r',S.r.join(''));if(r){let n=0;for(let i=0;i<28;i+
  if(cam('td',S.td))SON.golpe('dial',{v:.26,pos:pOs});if(cam('vd',S.vd)){SON.golpe('dial',{v:.26,r:1.06,pos:pOs});SON.golpe('rele',{v:.26,r:.95,pos:pOs,t:.055})}}
 // lo que pide emo_viv.js: una tecla y una muesca de un mando
 Object.assign(SON,{boton(p,f=1){SON.golpe('boton',{v:.24*f,pos:p})},muesca(p,f=1){SON.golpe('dial',{v:.20*f,r:1.1,pos:p})}});
+//@@FILE met_voz.js

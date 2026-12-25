@@ -1,0 +1,3 @@
+/* ================= alejarse hasta ver el montaje entero ================= */
+// El motor deja alejar la vista 1,4 veces la distancia inicial y la centra donde la vista inicial, que está pensada para su ángulo. Desde otro lado, un montaje ancho puede necesitar más y tener el centro en otro sitio: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro. Es lo mismo que en leyes de Newton (Física)
+zoomA=((z,k,v)=>(x,y,nd)=>{if(!(D0&&nd>dist&&nd>.95*D0))return z(x,y,nd);const q=[az.toFixed(2),el.toFixed(2),box.clientWidth,box.clientHeight].join();if(q!==k){k=q;v=fitDesk({az,el})}if(!v)return z(x,y,nd);const d=D0,t=TG0.clone();D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg);z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);

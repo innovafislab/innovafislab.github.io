@@ -9,8 +9,8 @@ const initState=()=>({m:1,M:30,v:1});let S=initState();
 const D={e:0,t:0,x:[0,0],x0:[0,0],v0:[0,0],os:null,vx:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0};
 const PUE=()=>{const q=[0];if(S.M===50||S.M===60)q.push(1);if(S.M===40||S.M===60)q.push(2);return q},puestas=()=>!D.mo&&(q=>q.length===D.pi.length&&q.every(i=>D.pi.includes(i)))(PUE()),mPi=()=>.010+D.pi.reduce((s,i)=>s+PES[i].m/1000,0);
 const sig=()=>{mcSync();invalidate()};
-// Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va hacia arriba, con la varilla de la pesa entre los dedos: así no la cruza ninguno
-const GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.23:-.23,1,.13)));
+// Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va por donde tiene los dedos abiertos: así ninguno cruza la pesa ni su varilla. Se apartan deprisa (VMN): la de un lado tiene detrás la pesa que acaba de soltar
+const VMN=2.2,GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.52:-.52,.50,.70)));
 // Las manos cogen las dos pesas, las llevan a su sitio de salida (o al reposo) y, al llegar, las sueltan a la vez. Si ya se movían, las paran sin tirones
 function lleva(to,s){if(D.e!==2)for(const g of GMA)g.coge(D.e===1);D.e=2;D.T=0;D.to=to;D.es=s}
 const oscila=dt=>{const a=D.x;D.t+=dt;D.x=xde(D.os[0],D.os[1],D.t);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt)};
@@ -22,7 +22,7 @@ function pausa(){D.pa=!D.pa;sig()}
 const CR=cronoF(CRO,{t:()=>D.ct,run:()=>D.con,marcha(){D.pa=false;D.con=!D.con},cero(){D.con=false;D.ct=0}}),crono=()=>CR.toca(0),acero=()=>CR.cero();
 /* ----- las pesas de ranura: se ponen y se quitan de una en una, siempre la de más arriba ----- */
 const TPE=.62;
-function mueve(){if(D.mo||D.e||D.x[0]||D.x[1])return;const q=PUE(),k=D.pi.findIndex(i=>!q.includes(i));if(k>=0){const j=D.pi[D.pi.length-1];D.mo={j,s:-1,t:0};D.pi.pop();return}const j=q.find(i=>!D.pi.includes(i));if(j!==undefined)D.mo={j,s:1,t:0}}
+function mueve(){if(D.mo||D.e||D.x[0]||D.x[1]||D.ma[0]||D.mb[0])return;const q=PUE(),k=D.pi.findIndex(i=>!q.includes(i));if(k>=0){const j=D.pi[D.pi.length-1];D.mo={j,s:-1,t:0};D.pi.pop();return}const j=q.find(i=>!D.pi.includes(i));if(j!==undefined)D.mo={j,s:1,t:0}}
 function pesasT(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(D.mo.j);D.mo=null}}mueve();const m=mPi(),d=m-D.Me;if(Math.abs(d)<2e-7&&!D.pMe){D.Me=m;return !!D.mo}
  // al cargar o descargar, la uve cede y se asienta sin apenas rebote
  const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){D.pMe+=h*(900*(m-D.Me)-42*D.pMe);D.Me+=h*D.pMe}if(Math.abs(m-D.Me)<2e-7&&Math.abs(D.pMe)<2e-6){D.Me=m;D.pMe=0}return true}
@@ -33,7 +33,7 @@ function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pes
    D.T+=dt;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>D.to[i]+(D.x0[i]-D.to[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else{D.e=0;for(const g of GMA)g.suelta()}mcSync()}}}
  else if(D.e===1){oscila(dt);mv=true}
  if(!D.e&&D.es&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true;
- for(const g of GMA)if(g.paso(dt))mv=true}
+ GMA.forEach((g,i)=>{if(g.paso(D[i?'mb':'ma'][0]===2?dt*VMN:dt))mv=true})}
  if(CR.paso(dt))re=true;CHR.set(CR.txt);if(mv)wSync();return mv||re}
 /* ================= todo en su sitio ================= */
 // Dónde quedan los nudos: con las dos pesas a una distancia dada de su sitio, los hilos se colocan de modo que el conjunto queda lo más bajo posible (los nudos no pesan). Ángulos de los hilos de arriba, por el método de Newton, desde los del fotograma anterior
@@ -62,7 +62,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.09,.35],T:[-.05,.35],P:[-.09,.33]};
 function layout(){CRG.position.set(.168,0,.166);CRG.rotation.y=-.30;PES[1].s.set(-.018,.0001,.158);PES[1].sa=1.1;PES[2].s.set(.020,.0001,.166);PES[2].sa=-.5;PES[0].s.set(-.05,.0001,.16);RNU[0].position.x=-.058;RNU[1].position.x=.052;for(const q of RNU)q.position.z=.084;if(D.Me)wSync()}
-const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.26,.05,1.0]}};
+const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.215,.05,1.0]}};
 for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,YS-.660,0),.36,-.10,.30]};KEYS[n]={dbl:()=>[V3(NU[i].g.position.x,NU[i].g.position.y,0),.26,-.10,.12]};tag(ORO[i].B,k);tag(NU[i].B,n);tag(HA[i].B,n);tag(HB[i].B,n);tag(HV[i].B,n)}
 // cada base lleva su varilla y su nuez: arriba, la nuez; abajo, la base
 for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}
@@ -74,7 +74,7 @@ const HLG={m:[POR.B,...PES.map(p=>p.B)]};
 /* ================= lecturas: las dos pesas, de frente y de cerca, y el cronómetro ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZP=[0,1].map(i=>rz('La pesa del péndulo '+(i+1)+', de cerca','rp')),FNP=new THREE.Color('#d5dbdc'),FZ_=V3(0,0,-1),UY_=V3(0,1,0);
-const PIN=mkPin('pinA','','Las dos pesas, de cerca, y el cronómetro',{cls:'lect fix',draw(br){const v=AG.visible,h=uHp.value;AG.visible=false;const X=reposo(D.Me);for(const i of[0,1]){const q=rectIn(RZP[i],br);uHp.value=Math.max(40,q.h*R3.getPixelRatio());drawOrtho(q,V3(i?X:-X,YS-LA*Math.cos(equil(D.Me)[0])-LC+.0100,0),FZ_,UY_,.0760,{near:.05,far:.0165,bg:FNP})}uHp.value=h;AG.visible=v}});
+const PIN=mkPin('pinA','','Las dos pesas, de cerca, y el cronómetro',{cls:'lect fix',draw(br){const v=AG.visible,h=uHp.value;AG.visible=false;const X=reposo(D.Me);for(const i of[0,1]){const q=rectIn(RZP[i],br);uHp.value=Math.max(40,q.h*R3.getPixelRatio());drawOrtho(q,V3(i?X:-X,YS-LA*Math.cos(equil(D.Me)[0])-LC+.0100,0),FZ_,UY_,.0760,{near:.30,far:.10,bg:FNP})}uHp.value=h;AG.visible=v}});
 PIN.el.append(fig('Péndulo 1',RZP[0]),fig('Péndulo 2',RZP[1]),fig('Cronómetro <i>t</i>',CHR.dom()));ventanitas(PIN,{port:['vsi'],movil:['vsd','vsi'],tumb:['vsi']});
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // Roja, en cada pesa: la que la devuelve a su sitio por su propio peso, como si no hubiera otro péndulo. Naranja, en cada nudo: la que le hace el otro péndulo a través del hilo, a otra escala. Las líneas finas marcan el sitio de cada pesa en reposo; la cota, la longitud L
