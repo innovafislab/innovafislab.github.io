@@ -1,3 +1,0 @@
-// saca u y v a 850 y 500 hPa (malla de 1°) de los datos de la página
-const fs=require('fs');const src=fs.readFileSync('/home/claude/taller/af/met-ear/tierra.js','utf8');const f=new Function('cl','fetch','module',src+';module.exports={abre,DAT};');const m={};f((v,a,b)=>Math.max(a,Math.min(b,v)),null,m);
-const b=fs.readFileSync('/home/claude/w/webrepo/lib/meteo/tierra/altura.bin');m.exports.abre('altura',b.buffer.slice(b.byteOffset,b.byteOffset+b.length));for(const k of['u850','v850','u500','v500','u250','v250'])fs.writeFileSync('W/'+k+'.f32',Buffer.from(m.exports.DAT[k][0].buffer));console.log('ok');

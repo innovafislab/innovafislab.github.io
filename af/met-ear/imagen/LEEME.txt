@@ -1,29 +1,40 @@
-De dónde salen las imágenes de lib/meteo/tierra/ y cómo se hacen (diciembre de 2026)
+De dónde salen las imágenes y los mapas de lib/meteo/tierra/ y cómo se hacen (diciembre de 2026)
 
-La imagen de satélite de «Observación con Earth» se dibuja en dos capas: un mapa del suelo sin nubes y, encima, la opacidad de las nubes a cada hora, de 0 a 1. La luz la pone globo.js. Así se mueve todo el globo, no solo la península.
+«Observación con Earth» guarda cinco días. La lista está en dias.json, que es la misma para esta cadena y para la página (monta.py la mete en tierra.js):
+  d, f, n, p   fecha (AAAAMMDD), cómo se escribe, nombre en el selector y al pie de la captura
+  t            esquina suroeste del recuadro especial de 40° x 30° (un ciclón tropical), si lo hay
+  g            hacia dónde gira el globo al elegir el día, si no es España
+  s            sitios a los que llevan los enlaces de la guía: longitud, latitud y distancia
+  dec, eot     declinación del Sol y ecuación del tiempo a las 12 UTC (astro.py)
+  ec           día de eclipse: polinomios de la posición del Sol y de la Luna alrededor de las 18 UTC (astro.py)
 
-Lo que hay que bajar (WMS, EPSG:4326 o CRS:84, JPEG o PNG), con estos nombres, en la carpeta de trabajo:
-  disco-HH.jpg  view.eumetsat.int/geoserver/wms, mtg_fd:rgb_geocolour, -76,-62,76,62, 1216x992, TIME=2024-10-29T HH (00, 03 ... 21) y 24 = 30 de octubre a las 00
-  eum-HH.jpg    lo mismo, -30,28,30,62, 1440x816
-  esp-24.jpg    lo mismo, -14,32,9,47, 1340x874, 30 de octubre a las 00
-  src/mtg-HH.webp  las 24 horas de la península (-14,32,9,47, 1472x960); estuvieron en lib/meteo/tierra/ hasta diciembre de 2026: están en el historial de main
-  irm-HH.jpg    mumi:worldcloudmap_ir108, -180,-75,180,75, 1552x646, cada tres horas
-  tif-HH.jpg    lo mismo, 107,4,147,34, 1200x900
-  bm-{n,s}{0,1,2}.jpg, bme.jpg, bms.jpg   gibs.earthdata.nasa.gov/wms/epsg4326/best, BlueMarble_NextGeneration: el mundo en seis trozos de 120 x 67,5 grados (1440x810), Europa y la península
-  bmar-t.jpg    VIIRS_Black_Marble, 4,107,34,147, 1200x900
-  src/octubre.webp  Blue Marble de octubre (también en el historial de main)
-  mapa.png      mosaico VIIRS del día, 5760x2880: junta.py y saca.py anteriores (historial de esta rama)
+La imagen de satélite se dibuja en dos capas: un mapa del suelo sin nubes, con la nieve y el hielo de ese día, y encima la opacidad de las nubes a cada hora, de 0 a 1. La luz la pone globo.js. Así se mueve todo el globo, no solo la península.
 
-Orden:
-  node viento.js     viento a 850 hPa, sacado de altura.bin
-  python3 suelo.py   suelo sin nubes a tres resoluciones
-  python3 mundo.py   opacidad en el disco de Meteosat, en la imagen térmica y en el mosaico VIIRS
-  python3 junta.py   un mapa del planeta por hora
-  python3 cerca.py   Europa y la península, y las luces de las ciudades
-  python3 tifon.py   el tifón Kong-rey
-  python3 saca.py    los archivos de la página y el movimiento de las nubes entre horas (flujo.bin)
-  node costas.js     costas.bin (npm i world-atlas topojson-client)
+Carpeta de trabajo: TRABAJO (por defecto /home/claude/tmp/dias). Dentro, una carpeta por día, S/ con el suelo común y gfs/ con los campos del modelo. El día va en la variable de entorno DIA.
 
-lib.py: lo común. est.py: abre los discos. flujo.py: flujo óptico y su comprobación (interpolar la hora de en medio y compararla con la de verdad).
+Lo común a todos los días (solo hay que rehacerlo si cambia el suelo):
+  suelo.py           suelo sin nubes a tres resoluciones (Blue Marble de GIBS y la de octubre)
+  saca.py suelo      suelo*.webp y luces-{e,s}.webp
+  costas.js          costas.bin (npm i world-atlas topojson-client)
 
-Para otro día hacen falta las mismas imágenes de ese día (EUMETView guarda desde junio de 2021 la térmica mundial) y el análisis GFS de las 12 UTC (noaa-gfs-bdp-pds.s3.amazonaws.com).
+Para cada día:
+  python3 baja_gfs.py AAAAMMDD                 campos del GFS cada tres horas (AWS; pip install eccodes)
+  python3 baja_dia.py AAAAMMDD[:oeste,sur]     imágenes de EUMETView y mosaicos VIIRS de GIBS
+  python3 baja_viirs.py AAAAMMDD               NOAA-20 y Suomi NPP por separado
+  gcc -O3 -shared -fPIC -o $TRABAJO/rice.so rice.c
+  export DIA=AAAAMMDD
+  python3 viirs.py       mosaico VIIRS sin el reflejo del sol: donde lo tiene un satélite se pone el otro
+  python3 mundo.py       opacidad en el disco de Meteosat, en la imagen térmica y en el mosaico VIIRS
+  python3 junta.py       un mapa del planeta por hora; las nubes bajas, arrastradas por el viento a 850 hPa
+  python3 cerca.py       Europa y la península
+  python3 especial.py    el recuadro especial, si el día lo tiene
+  python3 saca.py        nub-*.webp, nieve.webp, luces-t.webp y flujo.bin (el movimiento de las nubes entre horas)
+  python3 mapas.py       superficie-HH.bin, perfiles-HH.bin, altura-HH.bin y mov.bin (el movimiento de los mapas)
+
+lib.py: lo común, y las peculiaridades de algunos días (HUECO: horas sin imagen; ECLIPSE: horas en que la sombra de la Luna oscurece la imagen). est.py: abre los discos. flujo.py: movimiento entre dos imágenes. flujo_mapas.py: entre dos mapas, siguiendo el centro de cada borrasca.
+
+Dos cosas que costó ver:
+- La opacidad sobre tierra (nublado, en mundo.py) se busca de forma que la nube se vea en la página tan clara como sobre el mar. Si se calcula solo por comparación con el suelo, bajo las nubes asoman los campos y la costa. Usa las mismas curvas que globo.js: si se cambian allí (n0, nu, cn), hay que cambiarlas aquí.
+- mov.bin va de 180° O a 180° E, y los campos del GFS, de 0° a 360°.
+
+EUMETView guarda el GeoColour de Meteosat-12 desde el 23 de septiembre de 2024, y la térmica mundial, desde junio de 2021. El GFS de AWS, desde 2021.
