@@ -6,6 +6,6 @@ const PZ=[['R1',{t:'1',q:'mnmo'}],['R2',{t:'2',q:'rrmo'}],['R3',{t:'3',q:'mvmo'}
 // Cables de cuatro colores, seis de cada uno. En la mesa se ve siempre uno de cada color sin usar; al enchufarlo, aparece otro. D: sus dos clavijas; H: el cable
 const CCOL=['r','b','y','k'],CK=CCOL.flatMap(c=>[0,1,2,3,4,5].map(n=>c+n)),CB={},NPC=96;for(const k of CK)CB[k]={D:[clavS(SC,k[0]),clavS(SC,k[0])],H:haz(SC,{[k]:[k[0],NPC]},{mov:true})};
 /* ================= rótulos en la mesa ================= */
-const RT=[mesaT(0,0,0,'MULTÍMETRO 1','',.132),mesaT(0,0,0,'MULTÍMETRO 2','',.132)],RTC=[mesaT(0,0,0,'CABLES','',.110)],RTP=[mesaT(0,0,0,'RESISTENCIAS Y PUENTES','arrástralos a la placa; un toque los gira',.160)],RTI=mesaT(0,0,0,'© INNOVA-FIS-LAB','Universidad Rey Juan Carlos',.118);RTI.material=RTI.material.clone();RTI.material.opacity=.55;
+const RT=[mesaT(0,0,0,'MULTÍMETRO 1','',.152),mesaT(0,0,0,'MULTÍMETRO 2','',.152)],RTC=[mesaT(0,0,0,'CABLES','',.168)],RTP=[mesaT(0,0,0,'RESISTENCIAS Y PUENTES','arrástralos a la placa; un toque los gira',.160)],RTI=mesaT(0,0,0,'© INNOVA-FIS-LAB','Universidad Rey Juan Carlos',.118);RTI.material=RTI.material.clone();RTI.material.opacity=.55;
 /* ================= lo que se mueve ================= */
 mueven(...PZ.map(p=>p.g),...CK.flatMap(k=>CB[k].D.map(d=>d.g)));

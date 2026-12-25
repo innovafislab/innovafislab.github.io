@@ -5,7 +5,7 @@ require('./base.js')({p:'_amp-esp.html',w:1440,h:860},async({p,ev,S,w,drag,ok,D}
   sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),haz=()=>ev(()=>{const P=__app.TUB.P,v=__app.TUB.H.q.visible;return P&&v?{t:P.end.t,k:P.end.k,dx:P.end.dx,gl:__app.TUB.tr.map(t=>t.u.uGl.value)}:null}),
   mira=f=>ev(f=>{const [t,d,a,e]=eval('__app.'+f);__app.view(a,e,d,t.x,t.y,t.z)},f);
   const kn=(K,a,r=.0140)=>ev(([K,a,r])=>{const A=__app,k=eval('__app.'+K);A.SC.updateMatrixWorld(true);return A.scrP(new THREE.Vector3(r*Math.sin(a*Math.PI/180),r*Math.cos(a*Math.PI/180),.004).applyMatrix4(k.g.parent.matrixWorld))},[K,a,r]);
- let l=await lee(),h=await haz();ok('al abrir: 1,00 A y 100 V, con el haz a la vista',Math.abs(l.i-1)<.02&&Math.abs(l.v-100)<.8&&!!h,[l,h]);
+ let l=await lee(),h=await haz();ok('al abrir: 1,12 A y 100 V, con el haz a la vista',Math.abs(l.i-1.12)<.02&&Math.abs(l.v-100)<.8&&!!h,[l,h]);
  // deslizadores y haz
  await sl(1,150);await w(600);l=await lee();ok('deslizador de la tensión',(await S()).R.u[2]===150&&Math.abs(l.v-150)<1,l);
  for(const [k,R] of[.02,.03,.04,.05].entries()){const I=await ev(R=>{const A=__app;A.setL(1,1);const s=A.solve();return s.I*s.r/R},R);await ev(I=>__app.setL(1,I),I);h=await haz();ok('el haz cae en el travesaño de R = '+R*100+' cm, y solo él brilla',h&&h.t==='rung'&&h.k===k&&Math.abs(h.dx)<1e-5&&h.gl[k]>1&&h.gl.filter(x=>x>0).length===1,[I,h])}
