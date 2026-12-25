@@ -60,7 +60,8 @@ function paso(dt){dt=Math.min(dt,.1);let mv=false,viv=false;const s=S;
  if(agua(dt)){AGT+=dt;if(AGT>.028){AGT=0;mv=true}else viv=true}
  if(AUGON){const q=D.q*1e-6,on=s.f===1;HIL.pon(0,LU.bo,LU.py-.0030+(PS===LU.TH*s.l?Math.sqrt(2*s.m*1e-6/.0386/1.733):0),0,on?Math.sqrt(q/(Math.PI*.75)):0);ABA.pon(s.l,LU.TH,PS===LU.TH*s.l?s.m:0)}else{HIL.visible=ABA.visible=false}
  // la bomba: lo que gira el rotor, el agua que avanza por los tubos
- {const w=s.f===1&&s.vel?Math.min(2.4,D.q/BOR.VR*(FVE[s.vel]||1)):0;if(w){GI+=dt*w*2*Math.PI;BOM.gira(GI);HTU.anda(dt*w*BOR.VR*1e-6/(Math.PI*TUI*TUI));viv=true}SO.w=w}
+ // a cámara rápida no pasa de ocho décimas de vuelta por segundo: más deprisa, los rodillos parecerían girar al revés
+ {const w=s.f===1&&s.vel?Math.min(.8,D.q/BOR.VR*(FVE[s.vel]||1)):0;if(w){GI+=dt*w*2*Math.PI;BOM.gira(GI);HTU.anda(dt*w*BOR.VR*1e-6/(Math.PI*TUI*TUI));viv=true}SO.w=w}
  if(tinta(dt))mv=true;
  if(BOM.paso(dt))mv=true;CT+=dt;if(CT>.12||s.vel>1){CT=0;if(lee())refresca()}return mv?true:viv?2:false}
 const lee=()=>BOM.L.set(S.on?[TRE[S.T],S.d,mmss(S.s),lluvia()].join('|'):'off');
@@ -74,7 +75,7 @@ const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0
  // la lámina, de frente; en apaisado, algo a la derecha de los botones y por debajo del panel
  lam:{dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LAM.k,ap=a>1,d=Math.max(.40*k/2/t/(ap?.86:1),.53*k/2/(t*a)),c=LAM.cen();if(ap)c.y+=.030*k;return [c,d,0,0]}}};
 mandoK('mT',BOM.T,{get:()=>S.T,set:setT,p:1,r:1},vMan);mandoK('mD',BOM.D,{get:()=>S.d,set:setD,p:1,r:5},vMan);
-tag(BOM.B,'bom');for(const q of[BOM.rotor,...BOM.rds])tag(q,'cbz');tag(BOM.K,'bot');tag(BOM.R.B,'red');BOM.R.z.userData.k='red';BOM.R.B.mov=false;for(const b of[PLU.S,PLU.S0,PLU.S1,PLU.A,PLU.E,PLU.P,PLU.N,PLU.K,PLU.B])tag(b,'plu');tag(CAB_.B,'cab');tag(LAM.B,'lam');tag(VAS.K,'vas');
+tag(BOM.B,'bom');for(const q of[BOM.rotor,...BOM.rds,...BOM.jau])tag(q,'cbz');tag(BOM.K,'bot');tag(BOM.R.B,'red');BOM.R.z.userData.k='red';BOM.R.B.mov=false;for(const b of[PLU.S,PLU.S0,PLU.S1,PLU.A,PLU.E,PLU.P,PLU.N,PLU.K,PLU.B])tag(b,'plu');tag(CAB_.B,'cab');tag(LAM.B,'lam');tag(VAS.K,'vas');
 {const z=new THREE.Mesh(new THREE.CylinderGeometry(LU.rv,LU.rv,LU.hv,20,1).translate(0,LU.hv/2,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'vas',pick:true,noFit:true,noFis:true};TOR.add(z)}
 // y para tocar la cabeza de la bomba, una caja que no se ve
 {const z=new THREE.Mesh(new THREE.BoxGeometry(.0880,.1000,.0400).translate(BO.c[0]/1000,BO.c[1]/1000-.0050,.0200),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'cbz',pick:true,noFit:true,noFis:true};z.applyMatrix4(BOM.F);BOM.g.add(z)}
