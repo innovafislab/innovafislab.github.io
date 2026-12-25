@@ -60,13 +60,15 @@ const enMar=(F,e)=>({p:e.p.clone().applyMatrix4(F),d:e.d.clone().transformDirect
 const CABR=.0019;
 function cuCab(A,Z,v,o={},H=[]){const r=o.r||CABR,P=q=>[q.x,q.y,q.z],k=o.k??.014,k2=o.k2??k,f=(E,l)=>P(E.p.clone().addScaledVector(E.d,l)),S=Object.assign({s:.016},o);let w;
  if(v)w=v.map(q=>q.length===2?[q[0],r+.0002,q[1]]:q);else{const a=E=>{const h=V3(E.d.x,0,E.d.z);return h.lengthSq()>1e-4?h.normalize():V3()};w=tendido(A.p.clone().addScaledVector(A.d,k),a(A),Z.p.clone().addScaledVector(Z.d,k2),a(Z),o.q,r+.0002,o.h||.05).slice(1,-1)}
- const c=relaja(new PathM([f(A,-.004),P(A.p),...(v?[f(A,k)]:[]),...w,...(v?[f(Z,k2)]:[]),P(Z.p),f(Z,-.004)],o.libre?0:r+.0001),r,S),q=c.points,n=q.length;
+ const c=relaja(new PathM([f(A,-.004),P(A.p),...(v?[f(A,k)]:[]),...w,...(v?[f(Z,k2)]:[]),P(Z.p),f(Z,-.004)],o.libre?0:r+.0001),r,S),q=cuAbre(o.ext===0?c.points:cuExtr(c.points,A,Z,r,o.ext),r,o.rad),n=q.length;
  // cruces: altura que hace falta en cada punto, y la curva que deja caer el cable a los dos lados
- const D=2*r+.0005,N=new Float64Array(n).fill(-1),s=[0];for(let i=1;i<n;i++)s.push(s[i-1]+q[i].distanceTo(q[i-1]));let hay=false;
- for(const E of H){const p=E.points,m=p.length;for(let i=3;i<n-3;i++){const a=q[i];for(let j=1;j<m;j++){const u=p[j-1],w=p[j];if(Math.abs(u.x-a.x)>.012||Math.abs(u.z-a.z)>.012)continue;const dx=w.x-u.x,dz=w.z-u.z,l=dx*dx+dz*dz||1e-12,t=cl(((a.x-u.x)*dx+(a.z-u.z)*dz)/l,0,1),X=u.x+dx*t-a.x,Z_=u.z+dz*t-a.z,h2=X*X+Z_*Z_;if(h2>=D*D)continue;const y=u.y+(w.y-u.y)*t;if(Math.abs(y-a.y)>=D*1.6)continue;N[i]=Math.max(N[i],y+Math.sqrt(D*D-h2));hay=true}}}
- if(hay){const R=o.R||.055,y0=q.map(p=>p.y),L=Math.min(.012,s[n-1]*.1);const env=i=>{let y=y0[i];for(let j=0;j<n;j++)if(N[j]>0){const d=s[i]-s[j];if(Math.abs(d)<.05)y=Math.max(y,N[j]-d*d/(2*R))}return y},Y=y0.map((v,i)=>s[i]<L||s[n-1]-s[i]<L?v:env(i));for(let k=0;k<6;k++){let a=Y[0];for(let i=1;i<n-1;i++){const b=Y[i];if(s[i]>=L&&s[n-1]-s[i]>=L)Y[i]=Math.max(.5*b+.25*(a+Y[i+1]),N[i],r+.0002);a=b}}for(let i=0;i<n;i++)q[i].y=Y[i]}
- const C=hay?new THREE.CatmullRomCurve3(q):c;C.L=C.getLength();C.r=r;H.push(C);return C}
-const cuTub=(B,c,mt,kr=9)=>{B.add(new THREE.TubeGeometry(c,Math.min(420,Math.max(48,Math.round(c.L/.0044))),c.r,kr,false),mt);return c};
+ const D=2*r+.0005,N=[];
+ for(const E of H){const p=E.points,m=p.length;for(let i=3;i<n-3;i++){const a=q[i];for(let j=1;j<m;j++){const u=p[j-1],w=p[j];if(Math.abs(u.x-a.x)>.012||Math.abs(u.z-a.z)>.012)continue;const dx=w.x-u.x,dz=w.z-u.z,l=dx*dx+dz*dz||1e-12,t=cl(((a.x-u.x)*dx+(a.z-u.z)*dz)/l,0,1),X=u.x+dx*t-a.x,Z_=u.z+dz*t-a.z,h2=X*X+Z_*Z_;if(h2>=D*D)continue;const y=u.y+(w.y-u.y)*t;if(Math.abs(y-a.y)>=D*1.6)continue;N.push([a.x,a.z,y+Math.sqrt(D*D-h2)])}}}
+ // al: hasta dónde puede haber subido al alejarse de cada extremo sin doblarse de golpe; en(p, R): la joroba, de radio R, que lo pasa por encima de los otros
+ if(N.length){const sa=(E,p)=>{const h=Math.hypot(p.x-E.p.x,p.z-E.p.z);return h<.060?E.p.y+h*E.d.y/Math.max(.25,Math.hypot(E.d.x,E.d.z))+h*h/.030:9},en=(p,R)=>{let y=-9;for(const [x,z,h] of N){const d=(p.x-x)**2+(p.z-z)**2;if(d<.0025)y=Math.max(y,h-d/(2*R))}return Math.min(y,sa(A,p),sa(Z,p))},R=o.R||.055;
+  for(let i=2;i<n-2;i++)q[i].y=Math.max(q[i].y,en(q[i],R));for(let k=0;k<6;k++)for(let i=2;i<n-2;i++)q[i].y=Math.max(.5*q[i].y+.25*(q[i-1].y+q[i+1].y),en(q[i],.022));cuAbre(q,r,o.rad,p=>en(p,.022))}
+ const C=new THREE.CatmullRomCurve3(q);C.L=C.getLength();C.r=r;H.push(C);return C}
+const cuTub=(B,c,mt,kr=9)=>{B.add(new THREE.TubeGeometry(cuDens(c),Math.min(420,Math.max(48,Math.round(c.L/.0044))),c.r,kr,false),mt);return c};
 /* ----- reóstato de cursor ----- */
 // Como el del laboratorio, de 330 Ω y 1 A: hilo sobre un tubo de cerámica dentro de una funda de chapa con ranuras arriba y a los costados. z: a lo largo, hacia atrás; el frente, en z = 0
 const RE={W:.0960,H:.1520,L:.4000,g:.0046,t:.0012,n:48,a:.0520,b:.0360,d:.54,yc:.0800,rt:.0265,z0:-.0560,z1:-.3440},REP={w:[.0100,.1235],e:[-.0050,.0270],t:[.0290,.0270],f:[-.0050,.0270]};

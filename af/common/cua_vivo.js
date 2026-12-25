@@ -30,6 +30,13 @@ zoomTo=(f=>function(key,tg,d,a,e){const K=KEYS[key],g=K&&K.dbl;
 /* ================= acercarse a lo que se señala ================= */
 // La rueda y los dos dedos acercan la vista al plano que pasa por TG: si la pieza señalada está más lejos, la cámara se paraba antes de llegar, y si está más cerca, la atravesaba. Al empezar a acercarse, ese plano se lleva a la pieza; la cámara no se mueve, así que no se nota
 foco=(f=>(x,y)=>{FOC=null;f(x,y);if(!FOC)return;camSet();const n=V3().copy(TG).sub(CAM.position).normalize(),d=FOC.clone().sub(CAM.position).dot(n),t=CAM.position.clone().addScaledVector(n,d);if(d<.051||d>7||Math.abs(t.x)>1.39||t.y<-.24||t.y>1.19||t.z<-1.29||t.z>.89)return;TG.copy(t);dist=d})(foco);
+/* ================= alejarse, hasta un límite ================= */
+// Al alejar, la cámara no pasa de LEJ veces la distancia de la vista inicial, y desde ahí la vista vuelve poco a poco a centrarse en el montaje: no se queda como una maqueta en medio de la sala (lo mismo que zoomA, en af/motor/core.js). VTG: el centro de la vista inicial; ALE: [distancia a la que se queda, cuánto se ha alejado]
+const LEJ=1.4,VTG=V3();let ALE=null;
+camReset=(f=>()=>{ALE=null;f();VTG.copy(TG)})(camReset);
+camSet=(g=>()=>{if(ALE){const [d,f]=ALE;ALE=null;dist=d;if(f>1){g();TG.lerp(VTG,1-Math.pow(f,-1.6*sst(.8,1.3,CAM.position.distanceTo(VTG)/D0)))}}g()})(camSet);
+zAt=(g=>(x,y,f)=>{if(!(f>1)||!D0||fly){g(x,y,f);return}camSet();CAM.updateMatrixWorld();const r=box.getBoundingClientRect();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,CAM);
+ const o=ray.ray.origin,d=ray.ray.direction,t=dist/Math.max(.2,d.dot(CAM.getWorldDirection(V3()))),B=o.clone().addScaledVector(d,t).sub(VTG),b=-t*d.dot(B),q=b*b-t*t*(B.lengthSq()-LEJ*LEJ*D0*D0),n=Math.max(dist,Math.min(dist*f,q>0?dist*(Math.sqrt(q)-b)/(t*t):dist)),k=f;f=n/dist;g(x,y,f);ALE=[n,k]})(zAt);
 /* ================= tocar: solo lo que se ve ================= */
 // Lo primero que toca el rayo: ni piezas guardadas (visible=false, ellas o su grupo) ni lo que queda detrás del tablero (misma idea que toca, en af/motor/core.js)
 pick=function(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);const p=ray.ray.origin,d=ray.ray.direction;for(const h of ray.intersectObjects(PICK,false)){let o=h.object;while(o&&o.visible)o=o.parent;if(o)continue;if(h.point.y<-.003&&p.y>0){const t=-p.y/d.y,x=p.x+d.x*t,z=p.z+d.z*t;if(x>TBL.x0&&x<TBL.x1&&z>TBL.z0&&z<TBL.z1)return null}return h}return null};

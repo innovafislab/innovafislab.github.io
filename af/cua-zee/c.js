@@ -66,7 +66,8 @@ function fuera(l){const e=POL.en(l?POL.DUR:0),v=V3(),J=CUMA.F.R.j;CAM.updateMatr
 // el brazo: del codo para arriba, por donde antes se salga de la imagen sin acercarse demasiado a la cámara ni tocar nada. w: la muñeca; e: hacia dónde va el antebrazo
 function hombro(w,e){const c=w.clone().addScaledVector(e,CUMA.CODO),a=V3(0,1,0).cross(e).normalize(),b=V3().crossVectors(e,a),d=V3(),p=V3(),dc=CAM.position.distanceTo(c),tf=Math.tan(CAM.fov*DEG/2);let me=e.clone(),mc=1e9;CAM.updateMatrixWorld();
  for(const t of[0,.35,.7,1.05,1.35])for(let i=0;i<(t?20:1);i++){const f=i/20*2*Math.PI;d.copy(e).multiplyScalar(Math.cos(t)).addScaledVector(a,Math.sin(t)*Math.cos(f)).addScaledVector(b,Math.sin(t)*Math.sin(f));if(d.y<.12)continue;let L=.06,x=0;for(;L<.80;L+=.04){p.copy(c).addScaledVector(d,L);if(p.y<.44&&p.x>-.55&&p.x<.80&&p.z<.13&&p.z>-.65)x+=.5;p.applyMatrix4(CAM.matrixWorldInverse);const z=-p.z;if(z<.12)break;const h=1+.075/(z*tf),ax=Math.abs(p.x)/(z*tf*CAM.aspect),ay=Math.abs(p.y)/(z*tf);if(z<.45*dc)x+=.25;if(ay>h||ax>1+.075/(z*tf*CAM.aspect))break}const k=L+.22*t*t+x;if(k<mc){mc=k;me=d.clone()}}return me}
-function lleva(dt){const m=MOV,T=POL.T,D_=POL.DUR,t0=m.t;m.t=Math.min(D_,m.t+Math.min(dt,.05)*(m.vel||1));const t=m.dir>0?m.t:D_-m.t,e=POL.en(t),pasa=x=>m.dir>0?t0<x&&m.t>=x:t0<D_-x&&m.t>=D_-x;POL.pon(e.o);
+// Si se pide nada más abrir la página, la luz de los tres sitios puede no estar aún: la mano llega, coge el polarizador y no lo mueve hasta que está (unos segundos como mucho); si no, su sombra se quedaría en la mesa
+function lleva(dt){const m=MOV,T=POL.T,D_=POL.DUR,t0=m.t,sale=m.dir>0?T.c0:D_-T.d;m.t=Math.min(D_,m.t+Math.min(dt,.05)*(m.vel||1));if(!m.luz&&t0<sale){if(LZS())m.luz=true;else if(HQ&&m.t>=sale&&(m.esp=(m.esp||0)+dt)<4)m.t=t0}const t=m.dir>0?m.t:D_-m.t,e=POL.en(t),pasa=x=>m.dir>0?t0<x&&m.t>=x:t0<D_-x&&m.t>=D_-x;POL.pon(e.o);
  const M=POL.mano(e),co=POL.EP.clone().lerp(POL.EF,e.codo).normalize(),v=Math.min(m.v0?ss01(t/.22):1,m.v1?ss01((D_-t)/.22):1);if(!m.h0){const q=u=>{const x=POL.en(u),Mx=POL.mano(Object.assign(x,{l:0,s:0}));return V3(...[12,13,14].map(i=>Mx.elements[i])).add(CUMA.F.G.t.clone().applyMatrix4(new THREE.Matrix4().extractRotation(Mx)))};m.h0=hombro(q(T.b),POL.EP);m.h1=hombro(q(T.d),POL.EF);POL.mano(e)}CUMA.pon(M,e.u,co,v,m.h0.clone().lerp(m.h1,e.codo).normalize());{const l=m.luz?(e.luz<1?e.luz:2-e.luz):t>T.c0&&t<T.d?1:0;CUMA.sombra({c:e.o.p,r:.075,n:V3(1,0,0).applyQuaternion(e.o.q),k:l},v)}
  if(m.luz)luzMov(e.luz);if(e.pol!==S.pol){S.pol=e.pol;mcSync()}m.oye(pasa);if(m.t>=D_)acaba();return true}
 const ss01=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
@@ -92,11 +93,11 @@ function setX(x){x=cl(Math.round(x*100)/100,...LX);if(x===S.x)return;S.x=x;mcSyn
 function setAng(a){a=cl(Math.round(a*2)/2,0,AMX);if(a===S.ang)return;S.ang=a;mcSync();invalidate()}
 // los botones del ordenador y del monitor
 function setPc(k,v){v=v?1:0;D.pk[k]=1;SON.boton(PSO[k]());if(k==='pcb'){if(v&&!S.pc)D.ar=0;S.pc=v}else S.mo=v;sig()}
-// el botón, o un toque en el polarizador: lo lleva la mano. Sin ella (tarjetas antiguas, o quien pide menos movimiento) cambia de sitio sin más
-const QUIETO=matchMedia('(prefers-reduced-motion: reduce)');let ESPM=false;function setPol(p,ya){p=p?1:0;if(MOV||p===S.pol)return;
+// el botón, o un toque en el polarizador: lo lleva la mano. Sin ella (tarjetas gráficas antiguas) cambia de sitio sin más. También con las animaciones de Windows quitadas, que es lo normal en muchos portátiles: la mano es parte de la práctica, no un adorno
+let ESPM=false;function setPol(p,ya){p=p?1:0;if(MOV||p===S.pol)return;
  // recién abierta la página, la mano puede no estar aún: se la espera
- if(!ya&&CUMA.on&&!CUMA.lista&&!QUIETO.matches&&!navigator.webdriver){if(!ESPM){ESPM=true;const f=()=>{ESPM=false;setPol(p)};CUMA.prepara().then(f,()=>{CUMA.on=false;f()})}return}
- if(ya||!CUMA.on||!CUMA.lista||QUIETO.matches){S.pol=p;if(!ya)sPol(p);LUCES.a();sig();return}
+ if(!ya&&CUMA.on&&!CUMA.lista&&!navigator.webdriver){if(!ESPM){ESPM=true;const f=()=>{ESPM=false;setPol(p)};CUMA.prepara().then(f,()=>{CUMA.on=false;f()})}return}
+ if(ya||!CUMA.on||!CUMA.lista){S.pol=p;if(!ya)sPol(p);LUCES.a();sig();return}
  camSet();const l0=fuera(0),l1=fuera(1);Object.assign(POL.est,{L0:l0||1.35,L1:l1||1.35});marca('');MOV={t:0,dir:p?1:-1,luz:LZS(),v0:!l0,v1:!l1,oye:oyePol(p)};invalidate()}
 function applyState(){corta();D.ar=S.pc?9:0;D.x=S.x;D.ang=S.ang;D.v=D.va=0;monta(S.pol);wSync();if(typeof MED!=='undefined')cirSync();invalidate()}
 const corta=()=>{if(MOV){MOV=null;if(CUMA.lista)CUMA.pon(POB.g.matrix,0,null,0);marcado=null;LUCES.a()}};
@@ -178,7 +179,7 @@ mcSl(()=>({l:()=>'Imán',n:'Posición de las piezas polares',a:LX[0],b:LX[1],s:.
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',ICI='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
  IPO='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><circle cx="6.500" cy="7.500" r="4.700" fill="none" stroke="currentColor" stroke-width="1.400"/><path d="M6.500 5v5M4.500 5.700v3.600M8.500 5.700v3.600M6.500 2.800V.7" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"/></svg>';
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':ICI+'<span>Medir anillos</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IPO+'<span>'+(S.pol?'Quitar polarizador':'Poner polarizador')+'</span>',on:()=>setPol(!S.pol)}]);
-LUCES.def(()=>[0,1,2],()=>S.pol,monta);
+LUCES.def(()=>[0,1,2],()=>S.pol,monta);LUCES.para=()=>MOV&&!MOV.luz&&MOV.t>=(MOV.dir>0?POL.T.c0:POL.DUR-POL.T.d);
 // la mano se prepara cuando ya está todo a la vista
 {const f=()=>{if(!CUMA.on)return;if(!CUM.ya||!BAKE.done||document.hidden){setTimeout(f,400);return}CUMA.prepara()};if(!navigator.webdriver)setTimeout(f,900)}
 const API={CALW,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,GOL,D,MED,VL,IMA,LAM,FAB,LE1,LE2,LE3,CAZ,POB,POM,PSU,ORD,HZ,RING,PHY,Bcal,fieldB,shiftS,setX,setAng,setPol,POL,CUMA,MOV:()=>MOV,acaba,lleva,setPc,ve,setR,setCen,wSync,monta,LAB:()=>LAB};
