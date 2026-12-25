@@ -1,0 +1,26 @@
+LA MANO QUE HACE LOS CAMBIOS DEL MONTAJE
+
+Qué es. Una mano derecha en 3D, con manga de bata, que aparece al cambiar de parte y hace a la vista los cambios que se harían en el laboratorio (clavijas, resistencia, selectores, mando de la fuente). La estrena la ley de Stefan-Boltzmann (cua-ste). El módulo es común y no toca nada de la práctica que lo usa: af/common/cua_mano.js. Lo que hace la mano en cada práctica se escribe aparte: af/cua-ste/cambio.js es el ejemplo.
+
+De dónde sale. Malla base, objetivos y esqueleto de MakeHuman 1.3.2 (CC0). La piel (relieve, color y aspereza) está pintada aquí punto a punto (pinta.py), sin fotografías. La manga es una simulación de tela de Blender (manga.py).
+
+Lo que va a la web (rama main, img/mano): mano.bin (la jaula de 6733 puntos con sus huesos, la luz de cada postura, la manga y las posturas), piel_c.webp (color) y piel_n.webp (cuatro casillas grises: relieve en x, relieve en y, aspereza). En total, unos 0,85 MB, que se piden cuando la práctica ya está en marcha.
+
+Para rehacerla (carpeta de trabajo /home/claude/w/hand; mh/ es MakeHuman descomprimido; Python con numpy, scipy, opencv y bpy):
+1. base.py       la mano y el antebrazo de la malla de MakeHuman
+2. malla.py      la jaula, con la piel repartida en dorso y palma
+3. alta.py       la superficie fina
+4. mapa.py       posición, normal y dedo de cada punto del mapa de la piel (compilar antes lib.c)
+5. pinta.py      la piel: pliegues, venas, tendones, uñas, poros
+6. posturas.py   las posturas para coger cada cosa (usa pose.py y coge2.py)
+7. manga.py      la manga (deja manga0.npz, que ya está aquí)
+8. exporta.py    lo junta todo en img/mano (compilar antes horno.c, que calcula la luz)
+9. elige2.py S y elige2.py T    cómo coge cada cosa en el montaje apaisado y en el vertical: cómoda, sin atravesar nada y dejando ver lo que hace; ponag.py lleva el resultado a cambio.js
+10. choca.py     comprueba, fotograma a fotograma, que la mano y la manga no se meten en los aparatos
+mira.py, lote.py, junta.py y vermanga.py son para verla con luz de verdad (Cycles) antes de llevarla a la web.
+
+Para usarla en otra práctica:
+- "mods" de app.json: añadir "cua_mano" al final.
+- MANO.carga() cuando la práctica ya esté dibujada. Si no llega, MANO.lista sigue en false y el cambio se hace de golpe, como siempre.
+- En cada fotograma del cambio: MANO.pose, MANO.pon, MANO.luz y MANO.ve (ver la cabecera de cua_mano.js).
+- La mano y su sombra se dibujan después de la imagen normal, así que la práctica no carga más despacio ni cambia nada cuando la mano no está.

@@ -68,15 +68,15 @@ const ROT=[['SALIDA','V_termA_ = 1000 · V_term_','sa'],['CORRIENTE I','por el f
 /* ================= clavijas y cables ================= */
 // Rojo y negro: de la termopila al amplificador. Rojo y azul: del amplificador a su polímetro. Negros: los dos hilos de la lámpara, a la caja. Rojo, de la fuente al amperímetro y de este a la caja; azul, de la caja a la fuente. Rojo y azul: el voltímetro, en la caja.
 // Primera parte: continua, el amperímetro por «mA» y la corriente pasa por la resistencia de 100 Ω. Segunda: alterna, por «10 A» y sin la resistencia: el cable va directo al borne que ella deja libre
-const CLV={},PZ=[[],[]],CBC={S:[{},{}],T:[{},{}]},CBS={},PLK={}; // PZ: lo que solo está en cada parte
+const CLV={},PZ={},CBC={S:[{},{}],T:[{},{}]},CBS={},PLK={}; // PZ: las clavijas que cambian de sitio, en cada parte: {g, par: aparato en el que están, m: su borne, a: hacia dónde sale el cable}
 {const P=(B,m,c,a)=>clavA(B,m,c,a),T=new Body(TER),C=new Body(CAJ);
  CLV.t0=P(T,TEQ[0],'r',-64);CLV.t1=P(T,TEQ[1],'k',-84);
  for(const [k,...a] of[['S',-58,-66,-78,-62],['T',-128,-112,-60,-40]]){const A=new Body(AMP.g);[['in','r'],['gnd','k'],['op','r'],['on','b']].forEach(([j,c],i)=>CLV[j+k]=P(A,AMP.sk(j),c,a[i]));PLK[k]=[A.done().g]}
  CLV.l1=P(C,cjM('MLt'),'k',58);CLV.l2=P(C,cjM('BLt'),'k',90);for(const b of[T,C])b.done();
  for(const [k,M_] of[['1',M1],['2',M2],['3',M3]]){const B=new Body(M_.G);if(k!=='2')CLV['V'+k]=P(B,M_.jack('V'),'r',k==='1'?-104:-76);CLV['C'+k]=P(B,M_.jack('COM'),k==='2'?'r':'b',{1:-100,2:-52,3:-84}[k]);B.done()}
  for(const [k,a,b,c] of[['S',42,184,176],['T',8,-128,-140]]){const B=new Body(CAJ);CLV['vb'+k]=P(B,cjM('BLo'),'b',c);CLV['pb'+k]=P(B,cjM('BLb'),'b',a);CLV['vr'+k]=P(B,cjM('MLo'),'r',b);PLK[k].push(B.done().g)}
- for(const p of[0,1]){const f=new Body(FUE.g),m=new Body(M2.G),c=new Body(CAJ);CLV['ph'+p]=P(f,FUE.sk(p?'a1':'dp'),'r',-128);CLV['pl'+p]=P(f,FUE.sk(p?'a2':'dn'),'b',-88);CLV['I'+p]=P(m,M2.jack(p?'10A':'mA'),'r',-108);CLV['a'+p]=P(c,cjM(p?'MLb':'MRo'),'r',p?-100:-94);for(const b of[f,m,c]){b.done();PZ[p].push(b.g)}}
- PZ[0].push(REG)}
+ // las cuatro que cambian de borne de una parte a la otra, cada una por separado, para que la mano pueda moverlas (cambio.js)
+ for(const p of[0,1])for(const [n,par,m,c,a] of[['ph',FUE.g,FUE.sk(p?'a1':'dp'),'r',-128],['pl',FUE.g,FUE.sk(p?'a2':'dn'),'b',-88],['I',M2.G,M2.jack(p?'10A':'mA'),'r',-108],['a',CAJ,cjM(p?'MLb':'MRo'),'r',p?-100:-94]]){const b=new Body(par);CLV[n+p]=P(b,m,c,a);b.done();(PZ[n]=PZ[n]||[])[p]={g:b.g,par,m,a}}}
 // los dos hilos de la lámpara, a la salida de su manguito (en el grupo LAM): 0, el de la raya blanca
 const LHI=[-1,1].map(s=>({p:LSA.clone().addScaledVector(LSD,.0070).addScaledVector(LSN,s*-.0017),d:LSD.clone(),c:'k'}));
 // n puntos de la curva c, entre las fracciones s0 y s1 de su longitud, corridos d hacia un lado: para tender un hilo pegado a otro
@@ -95,10 +95,10 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),b=mul(MX(0,k==='S'
  // cables de red, por detrás de la mesa
  for(const [q,M_,D,a,b] of[['F',trM,TR.D,-.066,.042],['A',inM,IN.D,-.052,.044]]){const m=mul(X[q],M_,MX(a,b,-D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cableRed(B0,m,[[p.x,-.450],[p.x+.01,-.520]])}
  B0.done();B0.g.visible=false;CBS[k]={c:B0.g,p:[]};
- for(const p of[0,1]){const H=H0.slice(),B=new Body(SC),V=(...a)=>T(B,H,[J[p]],...a);
+ for(const p of[0,1]){const H=H0.slice(),Q={},V=(n,...a)=>{const B=new Body(SC);T(B,H,[J[p]],n,...a);B.done();B.g.visible=false;Q[n]=B.g};
   // el de la fuente al amperímetro rodea a este por la izquierda, para no cruzarse con el que sale de él
   if(k==='S'){V('P1',E('F','ph'+p),E('2','I'+p),[p?[.348,.016,-.084]:[.328,.014,-.092],p?[.312,-.054]:[.305,-.066],[.250,-.040],[.180,-.020],[.100,-.004],[.000,.014],[-.080,.030],[-.128,.064],[-.1465,.120],[-.1480,.180],[-.143,.232],[-.128,.260],p?[-.116,.0045,.268]:[-.104,.0045,.268]]);V('P2',E('F','pl'+p),E('C','pbS'),[p?[.379,.005,-.090]:[.354,.004,-.094],p?[.366,-.058]:[.345,-.062],[.322,-.004],[.292,.046],[.264,.012,.078],[.246,.040,.095],[.229,.063,.107]]);
    V('A1',E('2','C2'),E('C','a'+p),[[-.034,.016,.254],[-.010,.0035,.270],[.040,.285],[.100,.2915],...(p?[[.150,.288],[.178,.0040,.276],[.190,.018,.260],[.1935,.045,.242],[.1935,.066,.218]]:[[.160,.291],[.208,.279],[.234,.012,.261],[.242,.040,.242],[.2430,.065,.220]])])}
   else{V('P1',E('F','ph'+p),E('2','I'+p),[[.060,-.150],[.094,-.080],[.094,.050],[.112,.106]]);V('P2',E('F','pl'+p),E('C','pbT'),[[.092,-.150],[.101,-.080],[.101,.050],[.117,.098],[.156,.108],[.190,.116],[.207,.008,.136],[.209,.028,.160],[.200,.054,.180],[.186,.068,.189]]);V('A1',E('2','C2'),E('C','a'+p),p?[[.190,.112],[.222,.172],[.230,.270],[.208,.318],[.176,.012,.324],[.158,.046,.304],[.148,.066,.282]]:[[.190,.112],[.222,.172],[.234,.256],[.228,.300],[.214,.012,.318],[.202,.048,.302],[.197,.067,.280]])}
-  B.done();B.g.visible=false;CBS[k].p.push(B.g)}}
+  CBS[k].p.push(Q)}}
 cables('S');cables('T');
