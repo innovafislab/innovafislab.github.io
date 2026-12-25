@@ -16,8 +16,8 @@ require('./base.js')({p:'_mod.html'},async T=>{const {p,ev,S,P,w,drag,ok,rueda}=
  const vib=async()=>{const y=[];for(let i=0;i<14;i++){y.push(await ev(()=>[__app.EJE.position.y,__app.MBV.value]));await w(110)}return [0,1].map(k=>(Math.max(...y.map(q=>q[k]))-Math.min(...y.map(q=>q[k])))*1000)};let v=await vib();ok('el vástago y la membrana vibran',v[0]>.8&&v[1]>.8,v);await p.click('#augBtn');await w(300);v=await vib();ok('y a cámara lenta suben y bajan',v[0]>1&&v[1]>1,v);
  const zz=await ev(async()=>{let m=0;for(let i=0;i<40;i++){m=Math.max(m,...__app.D.Z.map(Math.abs));await new Promise(r=>setTimeout(r,60))}return [m*1000,__app.D.mx*1000]});ok('la cuerda se mueve también hacia los lados',zz[0]>.12*zz[1]&&zz[0]<.5*zz[1],zz);await p.click('#augBtn');await w(300);
  // el interruptor, detrás
- await ev(()=>{const g=__app.GNG.position;__app.view(Math.PI-.05,.45,.55,g.x,.05,g.z-.06)});await w(500);await p.mouse.click(...await G(-.0130,.0320,-.0695));await w(300);s=await S();ok('el interruptor lo apaga',s.on===0,s.on);await w(1900);v=await vib();ok('apagado: todo se queda quieto',await mx()<.06&&v[0]<.01,[await mx(),v]);
- await ev(()=>__app.view(0,.25,.6,-.02,.05,.1));await w(400);const f=(await S()).f;await clic(0);await clic(3);s=await S();ok('apagado, los botones no hacen nada',s.f===f&&s.wv===0,[f,s.f,s.wv]);
+ await ev(()=>{const g=__app.GNG.position;__app.view(Math.PI-.05,.45,.55,g.x,g.y+.05,g.z-.06)});await w(500);await p.mouse.click(...await G(-.0130,.0320,-.0695));await w(300);s=await S();ok('el interruptor lo apaga',s.on===0,s.on);await w(1900);v=await vib();ok('apagado: todo se queda quieto',await mx()<.06&&v[0]<.01,[await mx(),v]);
+ await ev(()=>{const g=__app.GNG.position;__app.view(0,.25,.6,g.x,g.y+.05,g.z)});await w(400);const f=(await S()).f;await clic(0);await clic(3);s=await S();ok('apagado, los botones no hacen nada',s.f===f&&s.wv===0,[f,s.f,s.wv]);
  await p.locator('.mctl .mmbtn',{hasText:'Encender'}).click();await w(1800);s=await S();ok('encendido: vuelve a vibrar',s.on===1&&s.dg===-1&&await mx()>1,[s.on,await mx()]);await p.click('#vwBtn');await w(1300);
  await rueda('la pantalla del generador',await G(-.0185,.0648,.0683),['f','a']);await rueda('el mando de la amplitud',await G(.0538,.0604,.0800),['f','a']);
  const q0=await P((await S()).x,.018,.0455);await drag(q0,[q0[0]-25,q0[1]]);s=await S();ok('arrastrar el vibrador',s.x<-.295,s.x);
@@ -29,5 +29,5 @@ require('./base.js')({p:'_mod.html'},async T=>{const {p,ev,S,P,w,drag,ok,rueda}=
  await p.goBack();await w(500);x=await X();ok('atrás: se recoge y el generador vuelve a encenderse',!x.on&&x.g===1&&x.e<await ev(()=>__app.ESA),x);await w(2500);x=await X();ok('la cinta, en la mesa',x.s===1&&x.e<.002&&x.z[1]<.01,x);ok('sin salir de la práctica',await ev(()=>location.pathname.includes('mod')));
  await T.toca('cin');await w(300);ok('tocar la cinta abre la medida',await ev(()=>__app.CM.on));await p.goBack();await w(2500)}
  const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.f===g.f&&s.a===g.a&&s.x===g.x&&s.wv===g.wv,s);
- await p.click('#augBtn');await w(400);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.a===70&&Math.abs(s.x+.282)<1e-9&&s.dg===0&&s.wv===0,s);
+ await p.click('#augBtn');await w(400);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.a===85&&Math.abs(s.x+.282)<1e-9&&s.dg===0&&s.wv===0,s);
 });

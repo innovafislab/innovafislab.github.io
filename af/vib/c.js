@@ -17,13 +17,13 @@ const gan=()=>Math.pow(10,S.a.am-2)*S.a.av,luz=()=>S.c.on,hay=()=>bajo()&&luz()&
 // El dedo aparece ya apoyado en el hilo (GT[0], s), lo baja y lo suelta (GT[1]); después se desvanece (GT[2])
 const GT=[.06,.24,.56];
 function pulsa(){if(D.g>=0&&D.g<GT[1])return;D.g=0;D.gy=0;D.gx=cl(S.x1*.42,-.120,-.045);D.A=0;D.tp=9;sig()}
-function dedo(dt){const t0=D.g,t=D.g+=dt,A=.0095*Math.pow(lon()/.6,.75);if(t0<GT[1]&&t>=GT[1]){D.gy=0;suelta()}else if(t<GT[1])D.gy=A*sst(.03,GT[1]-.02,t);const f=sst(GT[1],GT[1]+.07,t),v=t<GT[1]?sst(-.02,GT[0],t):1-sst(GT[1]+.06,GT[2],t);if(t>=GT[2])D.g=-1;DEDO.G.position.set(D.gx,YC+HIL[S.h].d/2,0);DEDO.pon(D.g<0?0:v,f,t<GT[1]?D.gy:A*(1-1.5*f));SDE.position.set(D.gx-.012,.0007,0);SDE.visible=D.g>=0;SDE.material.uniforms.uA.value=.34*v}
-function suelta(){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.22+rnd()*.12;D.tp=0;D.ph=0;D.fe=1+(rnd()-.5)*.010;D.cy=D.tc=0;sig()}
+function dedo(dt){const t0=D.g,t=D.g+=dt,A=ABRE();if(t0<GT[1]&&t>=GT[1]){D.gy=0;suelta()}else if(t<GT[1])D.gy=A*sst(.03,GT[1]-.02,t);const f=sst(GT[1],GT[1]+.07,t),v=t<GT[1]?sst(-.02,GT[0],t):1-sst(GT[1]+.06,GT[2],t);if(t>=GT[2])D.g=-1;DEDO.G.position.set(D.gx,YC+HIL[S.h].d/2,0);DEDO.pon(D.g<0?0:v,f,t<GT[1]?D.gy:A*(1-1.5*f));SDE.position.set(D.gx-.012,.0007,0);SDE.visible=D.g>=0;SDE.material.uniforms.uA.value=.34*v}
+function suelta(){D.A=ABRE();D.p3=.22+rnd()*.12;D.tp=0;D.ph=0;D.fe=1+(rnd()-.5)*.010;D.cy=D.tc=0;sig()}
 function paso(dt){if(dt<=0)return true;let mv=false;if(D.g>=0){dedo(dt);mv=true}const l=AUGON&&!WIN;const v=l?dt*.012:dt;if(D.A>0&&S.o.on&&(S.o.fue||Math.abs(S.o.niv)>=.96)){D.lu=(D.lu+dt*(7+5*rnd()))%6.2832;mv=true}if(D.A>0){D.A*=Math.exp(-v/TAU());D.p3*=Math.exp(-v/.35);if(D.A<5e-5)D.A=0;mv=true}
  // el contador abre su puerta un segundo y cuenta las vibraciones que pasan (D.cy, en D.tc segundos); mientras la señal sea suficiente, renueva la lectura
  if(D.tp<9){const a=D.tp;D.tp+=dt;const k=Math.floor((D.tp-.15)/1),k0=Math.floor((a-.15)/1);D.cy+=fvib()*(1+.0016*Math.exp(-k))*dt;D.tc+=dt;if(k>k0&&k>=0){const ok=hay()&&(l||D.A*Math.min(gan(),4)>.00035);if(k>=1){if(ok&&!S.c.ho){S.f=Math.round(D.cy/D.tc+(rnd()-.5)*.8);S.pe=1/fvib()*(1+(rnd()-.5)*.0012)}else if(!ok)D.tp=9}D.cy=D.tc=0}mv=true;if(!bajo()&&!S.c.ho)S.f=S.pe=0}
  if(cuenta(dt))mv=true;
- if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=.0095*Math.pow(lon()/.6,.75);D.p3=.2}mv=true}
+ if(l){D.ph+=dt*2*Math.PI*.40;if(D.A<.0012){D.A=ABRE();D.p3=.2}mv=true}
  const dT=S.T-D.T;if(dT){const T0=D.T;D.T+=cl(dT,-dt*30,dt*30);D.A*=Math.pow(T0/D.T,.25);mv=true}D.t+=dt;wSync();return mv}
 const lin1=(a,b,o)=>{for(let i=0;i<=N0;i++)o[i]=a+(b-a)*i/N0;return o},YL=new Float32Array(N0+1);
 // El hilo, el dinamómetro y el sedal cuelgan entre la cuña de la derecha y el tensor, como en el laboratorio: el dinamómetro pesa (WD, en N) y los comba un poco, tanto más cuanto menos tira el hilo. Al mover la cuña cambian las tres inclinaciones. CA: pendiente del hilo (h) y del dinamómetro (d), giro de este (r) y altura de su gancho (y); lD: del gancho a la anilla
@@ -51,8 +51,10 @@ function setOs(k,v){if(S.o[k]===v)return;S.o[k]=v;if(k==='on'||k in OSD_||k==='v
 function setO(k,v){v=cl(v,0,k==='td'?15:9);if(v===S[k])return;S[k]=v;wSync();sig()}
 const sig=()=>{mcSync();invalidate()};
 function setT(v){v=cl(Math.round(v*10)/10,TMN,TMX2);if(v===S.T)return;S.T=v;sig()}
-function setL(v){v=cl(v,LMN,LMX);const c=0;S.x1=c-v/2;S.x2=c+v/2;D.A=Math.min(D.A,.0004);sig()}
-function setX(i,v){if(i)v=cl(v,Math.max(XMN,S.x1+LMN),XMX);else v=cl(v,-XMX,Math.min(-XMN,S.x2-LMN));if(v===(i?S.x2:S.x1))return;if(i)S.x2=v;else S.x1=v;D.A=Math.min(D.A,.0004);sig()}
+// Al correr una cuña, el hilo sigue vibrando y su frecuencia cambia con la longitud. Si se hace despacio, la amplitud no cambia por eso (se conserva la energía dividida por la frecuencia); lo que se pierde es por el roce con la cuña: 1/e cada 40 cm. Un hilo más corto tampoco se abre tanto. ABRE: lo que se abre al pulsarlo (m)
+const ABRE=()=>.0095*Math.pow(lon()/.6,.75),roce=l=>{D.A=Math.min(D.A*Math.exp(-l/.40),ABRE())};
+function setL(v){v=cl(v,LMN,LMX);const l=Math.abs(v-lon());S.x1=-v/2;S.x2=v/2;roce(l);sig()}
+function setX(i,v){if(i)v=cl(v,Math.max(XMN,S.x1+LMN),XMX);else v=cl(v,-XMX,Math.min(-XMN,S.x2-LMN));const x=i?S.x2:S.x1;if(v===x)return;if(i)S.x2=v;else S.x1=v;roce(Math.abs(v-x));sig()}
 function hilo(h){if(h===S.h)return;S.h=h;D.A=0;S.f=0;D.tp=9;sig()}
 function applyState(){D.T=S.T;wSync();invalidate()}
 function reinicio(){S=initState();D.A=0;D.tp=9;applyState();pulsa();mcSync()}

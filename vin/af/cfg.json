@@ -312,12 +312,12 @@
   "h4": "Modos normales de vibración",
   "name": "flu-modos-normales",
   "view": [
-   0.28,
-   0.32,
-   1,
-   0,
-   0.035,
-   0.03
+   0.22,
+   0.46,
+   0.93,
+   -0.075,
+   0.045,
+   -0.03
   ],
   "js": "__app.setX(-.3);__app.setF(__app.arm(3));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
