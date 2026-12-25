@@ -862,11 +862,12 @@ function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;
 // cable: puntos por los que pasa, con curvas suaves
 // un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
 class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+// SCN.fuera(p, r): si la práctica tiene otro obstáculo (una canaleta), saca de él el punto p del eje de un cable de radio r
 // Un cable no puede doblarse en ángulo: el trazado se relaja, con los extremos quietos, hasta que ninguna curva es más cerrada de lo que permite su grosor (o.s: cuánto, en metros)
 function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.round(L/.0030))),h=SCN.hole,q=c.getSpacedPoints(n),m=q.length,w=q.map((_,i)=>{const d=Math.min(i,m-1-i)*L/n;return sst(.004,.030,d)}),K=Math.round(2*Math.pow((o.s??(.0045+r*2.6))/(L/n),2)),e=r+.0003,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012;
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
- for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
+ for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
  return new THREE.CatmullRomCurve3(q)}
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
@@ -1548,7 +1549,7 @@ let AYU=null;function ayuda({AP,L,de,alias=q=>q,ini,abre}){const SV='http://www.
   // su sitio en la vista en la que se está: el que se le ha dejado al encuadrarla
   suyo=()=>PM()?act==='ini'?HUE.r:null:CE()?HUE.Z.get(HUE.fir(zb.tg,zb.d)):HUE.r,libre=r=>!(PT&&PT.some(p=>toca(p,I[act].gen?-1e9:9,r))),
   // fijo: solo se cambia de sitio si tapa lo que se explica
-  coloca=fijo=>{if(!on||!box.clientWidth)return;ver();const R=suyo();if(R&&(R!==HUE.r||libre(R))){pon({r:R,i:-1});cam='';return}const S_=sitios();if(fijo&&pos&&pos.i>=0&&pos.i<9){const q=S_.find(q=>q.i===pos.i&&Math.abs(q.r[2]-pos.r[2])<1);if(q&&libre(q.r)){pon(q);return}}
+  coloca=fijo=>{if(!on||!box.clientWidth)return;ver();const R=suyo();/* en la vista de partida no tapa nada del montaje: ahí se queda siempre */if(R&&(R!==HUE.r||!touched||libre(R))){pon({r:R,i:-1});cam='';return}const S_=sitios();if(fijo&&pos&&pos.i>=0&&pos.i<9){const q=S_.find(q=>q.i===pos.i&&Math.abs(q.r[2]-pos.r[2])<1);if(q&&libre(q.r)){pon(q);return}}
    const C=nube();let b=null;for(const q of S_){const c=coste(q.r,C)+q.p-(pos&&pos.i===q.i&&pos.r[2]===q.r[2]?.25:0);if(!b||c<b.c)b=Object.assign(q,{c})}if(!b){const m=6,h=mide(box.clientWidth-2*m);b={r:[m,box.clientHeight-m-h,box.clientWidth-2*m,h],i:0}}pon(b);cam=''},
   // qué se ve: el bocadillo, su línea de entrada (en el móvil, solo en la vista general) y el aro
   ver=()=>{const m=PM(),b=m&&act==='ini',c=CE();ca.classList.toggle('mo',m);ca.classList.toggle('bre',b);ca.classList.toggle('on',on&&!(b&&c));sv.classList.toggle('on',on&&!b);document.body.classList.toggle('ayuda',on&&m&&!b)},
@@ -2323,7 +2324,7 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off||el.closest('.tapado'))return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
