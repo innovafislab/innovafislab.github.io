@@ -79,3 +79,5 @@ mcSl(()=>({l:()=>'<i>R</i><sub>e</sub> <span class="ll">= </span><b>'+kO(valN(pu
 mcSl(()=>({l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'}));
 polB([['<i>I</i>',AM],['<i>V</i><sub>AB</sub>',VM]],{h:()=>'<span>Caja</span>',on(){zoomTo('caj',...vCaja())}});
 const API={AYU,AYP,AYL,HN,SRC,AM,VM,PLA,CAJ,RR,PZ,TOR,EX,NUD,PTC,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setM,setR,setV,setDial,pasa,mide,NOW:()=>NOW,valN,valR,lisR,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||CAJ.S&&CAJ.anda(0),lcd:()=>[AM.L.s,VM.L.s],nuevo(){LAB=newLab();applyState()}};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({caj:h=>CAJ.cual(h.point)<0});

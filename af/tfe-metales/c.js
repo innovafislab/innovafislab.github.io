@@ -111,3 +111,5 @@ mcTabs([[0,'Pausa'],[1,'×1'],[5,'×5'],[15,'×15']],()=>S.vel,setVel,'Paso del 
 const IGO='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 8 V5 M5.400 1.300 H8.600" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>';
 mcActs([{go:true,h:()=>IGO+'<span>Empezar de cero</span>',on:empieza}]);
 const API={SON,GOL,D,GF,GP,GC,GD,GR,LAY,CAB,CIL,MV,FBD,DTE,POL,CHR,setV,setF,setI,metal,empieza,enciende,cronoD,cronoI,cronoM,setVel,fisica,avanza,wSync,scr,MAS};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({son:1,cic:1});

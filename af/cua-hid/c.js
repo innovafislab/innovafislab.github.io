@@ -131,3 +131,5 @@ const IO='<svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><pa
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IO+'<span>Mirar por la red</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IL+'<span>'+(S.lz?'Apagar la luz':'Encender la luz')+'</span>',on:()=>setLz(!S.lz)}]);
 SALA.engancha();
 const API={fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({tub:1,red:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;

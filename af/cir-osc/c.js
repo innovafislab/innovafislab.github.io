@@ -47,3 +47,5 @@ mcCx(()=>CXT[S.tb]);
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.t,DE.x],[DE.l,null],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs(BAN.act);
 const API={AYU,AYP,AYL,HN,HR,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,SUE,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,grande:()=>PAN_O.grande(),OST,OSV,osT};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({osc:h=>{const q=OS.en(h.point);return !q||q[0]!=='k'},gen:h=>!GE.en(h.point)});

@@ -138,3 +138,5 @@ const ACA={go:true,h:()=>ICA+'<span>Calentar</span><span class="nv">mantén puls
 const ILL='<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true"><path d="M.8 8.500 H14.200 M7.500 5 V1.500 M4.800 1.500 H10.200" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><circle cx="7.500" cy="8.500" r="3.200" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>';
 mcActs([{h:()=>ILL+'<span>'+(S.ll?'Cerrar la llave':'Abrir la llave')+'</span>',on:()=>llave()}]);
 const API={SON,GOL,D,GF,GR,GE,GP,GA,GV,GB,GM,GK,GKY,LAY,CAB,MV,DVO,DAM,VOL,AMP,EST,CHR,EMD,setV,setA,setSe,calienta,llave,cronoD,cronoI,cronoM,teclaE,fisica,pieza,coloca,scr,enM,HPA,AIR,PIN,corr,pot,PPU,PLL};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({bot:1});

@@ -47,7 +47,7 @@ function unToque(f){clearTimeout(TOQ.t);TOQ.f=f;TOQ.k=TOQ.n;TOQ.t=setTimeout(TOQ
 // si entretanto se toca otra cosa o se gira la rueda, no se espera más
 addEventListener('pointerdown',e=>{const u=TOQ.L[TOQ.L.length-1];if(TOQ.t&&!(u&&Math.hypot(e.clientX-u[0],e.clientY-u[1])<=u[2]))TOQ.ya()},true);addEventListener('wheel',()=>{if(TOQ.t)TOQ.ya()},{capture:true,passive:true});
 box.addEventListener('pointerup',e=>{TOQ.n++;TOQ.L.push([e.clientX,e.clientY,e.pointerType==='touch'?22:9]);if(TOQ.L.length>2)TOQ.L.shift()},true);
-box.addEventListener('dblclick',e=>{const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||q.k<TOQ.n-1)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);
+box.addEventListener('dblclick',e=>{if(DCL.some(d=>!d[0])){TOQ.L=[];TOQ.c=null;return}const [a,b]=TOQ.L,q=TOQ.c;TOQ.L=[];if(b&&Math.hypot(a[0]-b[0],a[1]-b[1])>b[2]){e.stopImmediatePropagation();return}clearTimeout(TOQ.t);TOQ.t=0;TOQ.c=null;if(!q||q.k<TOQ.n-1)return;if(q.w&&WIN===q.w)WIN.hide();if(Object.keys(q.c).length){Object.assign(S,q.c);sig()}},true);
 /* ================= lo que se cambia se pone en marcha ================= */
 // El bucle da dt=0 en el primer fotograma después de estar todo quieto, y lo que solo avanza con dt>0 (la luz del laboratorio, el imán, el cambio de tubo) no arrancaba nunca. Cada cambio pasa por mcSync: pide que haya al menos un paso de verdad
 let PASOP=false;mcSync=(f=>()=>{PASOP=true;f()})(mcSync);

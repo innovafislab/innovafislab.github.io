@@ -99,3 +99,5 @@ mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
 const API={fitDesk,SON,CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;

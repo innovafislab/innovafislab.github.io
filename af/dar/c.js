@@ -86,3 +86,5 @@ const R1=mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recog
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>D</i> y <i>L</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R0._o===o)return;R0._o=o;R0.style.display=o?'':'none';R1.style.display=o?'none':''});
 const API={VAP,D,CM,CMV,HS,RGG,X1,X6,setR,setH,medir,recoger,vel,fric,QD,hcol,wSync,VA,VAS};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({vas:1,chr:1});

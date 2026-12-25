@@ -164,3 +164,5 @@ mcActs([{go:true,h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]);
 mcActs([{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa},{h:()=>IC.fue+'<span>'+(S.fu?'Apagar':'Encender')+'</span>',on:mechero}]);
 mcSl(()=>({l:()=>'Freno',n:'Tornillo del freno',a:0,b:1,s:.001,f:.004,g:()=>S.u,w:setU,hl:'tor'})).parentNode.classList.add('sfr');
 const API={SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({tor:0,osc:h=>{const p=h.point.clone().applyMatrix4(mul(OS.W,OS.F0).invert()),q=OS.en(h.point);return !(Math.abs(p.x-.0248)<.0105&&Math.abs(p.y-.0133)<.0065)&&(!q||q[0]==='p')}});

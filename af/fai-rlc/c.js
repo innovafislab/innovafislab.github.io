@@ -169,3 +169,5 @@ LNG.mas({'Circuito RLC: oscilaciones amortiguadas y resistencia crítica':'RLC c
 {const f=deshaz;deshaz=d=>{vivDes(d);f(d);aparatos();pantalla()}}
 //@@FILE ayu.js
 API.AYU=AYU;API.sila=sila;
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({caj:h=>CAJ.cual(h.point)<0,oT:0,oV:0,oY:0,oX:0});

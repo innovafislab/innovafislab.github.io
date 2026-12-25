@@ -115,3 +115,5 @@ mcSl(()=>({l:()=>'Reóstato',n:'Cursor del reóstato',a:0,b:1,s:.0002,f:.0003,g:
 mcSl(()=>({l:()=>'Cero',n:'Cero del amplificador',a:-ZR,b:ZR,s:.0005,f:.001,g:()=>S.ze,w:v=>setN('ze',v,-ZR,ZR),hl:'ze'}));
 mcActs([{go:true,h:()=>'<span>'+(S.sh?'Destapar la célula':'Tapar la célula')+'</span>',on:tapa}]);
 const API={fitDesk,SON,CUM,CUB,CUV,D,M1,M2,PDI,FIL,SHU,RHE,FUE,AMP,OPT,setN,setC,setM,setFil,tapa,red_,mide,pant,cellI,IKT:()=>IKT,wSync,GOL,CBC,lay:LAY};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;FILT.forEach((F,i)=>dclPon({['fil'+i]:()=>S.fi===i}));

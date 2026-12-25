@@ -79,3 +79,5 @@ mcSl(()=>CM.on?CM.sl():{l:()=>'Altura',n:'Altura del dinamómetro',a:0,b:100,s:.
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir diámetros</span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R0b._o===o)return;R0b._o=o;R0b.style.display=o?'none':''});
 const API={VAC,rad,D,CM,CMV,WHB:i=>WH[i].toArray(),LAB:()=>LAB,setH,esfera,dinam,pes,vol,nivel,DIN,ESF,CUE,wSync,HTOP,HLOW,LRE,applyState};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+for(let i=0;i<NE;i++)dclPon({['e'+i]:()=>D.e===i});for(let i=0;i<3;i++)dclPon({['d'+i]:()=>D.d===i});

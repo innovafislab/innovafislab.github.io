@@ -96,3 +96,5 @@ SNM.vol=1.7;SNM.ini();
 const API={GA,PV,TEC,aCero,modoP,LUZ,D,MED,V,HP,AH,RD,setF,setX,agujero,verQ,soltar,medT,lleva,wSync,LED,SNM,ISZ,applyState,DIS,ROT,POM,PTA,RGG,MUE,EST,ALI};
 LNG.guias.push(()=>{for(const e of document.querySelectorAll('.mdat'))e.textContent=Math.round(HP.m*1000)});
 LNG.mas({'Teorema de Steiner':'Steiner’s theorem','ejes':'axes','Centro':'Centre','Borde':'Rim','Agujero':'Hole','Ampliar':'Zoom','Volver':'Back','Medir':'Measure','Soltar':'Release','Medir disco':'Measure disc','Regla':'Ruler','Contador':'Counter','El disco, con la regla':'The disc, with the ruler','El agujero del centro y el borde, ampliados':'The centre hole and the rim, enlarged'});for(let i=1;i<5;i++)LNG.mas({['El agujero del centro y el agujero '+i+', ampliados']:'The centre hole and hole '+i+', enlarged'});for(let i=AMN;i<=AMX;i++)LNG.mas({['Ángulo: '+i+'°']:'Angle: '+i+'°'});LNG.ini();
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({pf:1});

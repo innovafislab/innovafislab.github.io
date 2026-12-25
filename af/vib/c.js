@@ -99,3 +99,5 @@ mcSl(()=>({l:()=>'Cuñas',n:'Separación de las cuñas',a:LMN*1000,b:LMX*1000,s:
 mcActs([{go:true,h:()=>IP+'<span>Pulsar el hilo</span>',on:pulsa}]);
 const API={DSC,CA,BOM_,FOT,LAM,HS,PIZ,PDE,CGI,AMP,CON,DEDO,SDE,GT,dedo,suelta,D,OSC,setO,setT,setL,setX,hilo,pulsa,frec,lon,wSync,HIL,HI};
 setTimeout(()=>{if(D.A===0&&window.__draw!==false)pulsa()},900);
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({pal:0});for(const k in KEYS)if(k.startsWith('o_')&&KEYS[k].grab&&!KEYS[k].tap)KEYS[k].dcl=0;

@@ -131,3 +131,5 @@ MC.push(()=>{const o=MED.on;if(RP._o===o)return;RP._o=o;for(const r of[RP,RVE,RG
 {let n=-1;setInterval(()=>{if((D.run||D.w>0||D.hand)&&vt()!==n){n=vt();mcSync()}},90)}
 //@@FILE ayu.js
 const API={AYU,SON,GOL,D,MED,V,setQ,cilindro,pesa,girar,empieza,cronoD,cronoI,setVel,capa,rad,FG,FDv,coloca,CIL,PES,DG,TOP,LOW,CGR,TGR,TMD,CHR,CAL_T,LY,calor,rueda,avanza,scr:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]},mangoP};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({man:0,pes:1,ter:1});for(let i=0;i<3;i++)dclPon({['c'+i]:()=>S.c===i});for(let i=0;i<2;i++)dclPon({['p'+i]:()=>S.p===i,['d'+i]:()=>PR_[S.p].d===i});

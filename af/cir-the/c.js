@@ -96,3 +96,5 @@ const kO=v=>String(v/1000).replace('.',',')+' kΩ';
 mcSl(()=>!S.part&&S.m<6?{l:()=>RI(S.m)+' = <b>'+kO(RDV[S.r[S.m]])+'</b>',n:'Valor marcado de R'+(S.m+1),a:0,b:RDV.length-1,s:1,f:1,g:()=>S.r[S.m],w:v=>setR(S.m,v),hl:'r'+S.m}:{l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'});
 polB([['Polímetro',VM]],{h:()=>'<span>Placa</span>',on(){zoomTo('pla',...KEYS.pla.dbl())}});
 const API={AYU,AYP,AYL,HN,SRC,VM,PLA,HOJ,NUD,RR,PZ,PUE,CLA,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setPart,setM,setQ,setR,setV,setDial,mide,NOW:()=>NOW,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||SLT.some(u=>u),lcd:()=>VM.L.s,nuevo(){LAB=newLab();applyState()}};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({cla:()=>!(S.part===1&&S.q<2)});RR.forEach((r,i)=>dclPon({['r'+i]:()=>!!S.part||S.m===i}));

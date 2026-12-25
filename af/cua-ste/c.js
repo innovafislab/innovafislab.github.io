@@ -102,3 +102,5 @@ partes([['1','<i>R</i><sub>0</sub>'],['2','radiación']],()=>S.p,setP);LUCES.def
 mcSl(()=>({l:()=>'Fuente',n:'Mando de la fuente',a:0,b:FUE.max,s:.01,f:.01,g:KNB,w:setK,hl:'kf'}));mcMet([['Salida',M1,()=>DIA(0)],['<i>I</i>',M2,()=>DIA(1)],['<i>V</i>',M3,()=>DIA(2)]]);
 {const b=$('#brkBtn');b.onclick=rearma;MC.push(()=>{if(b.hidden!==!S.tr)b.hidden=!S.tr})}
 const API={fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,D,M1,M2,M3,PDI,pdi,FUE,AMP,BAN,TER,LAM,CAJ,RES,setK,setN,setC,setM,setP,rearma,fis,lee,luzL,wSync,GOL,CBC,CLV,lay:LAY,XT,XL,YAX,LAB:()=>LAB,S:()=>S,rfil,MANO,MT:()=>MT,DIAL0,AG};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;
