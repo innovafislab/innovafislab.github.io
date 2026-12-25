@@ -8,8 +8,10 @@ const lados=(r,k)=>Math.ceil(k*Math.sqrt(Math.max(r,1e-5)*1000)); // lados que h
 // Los mandos, agujas y demás piezas que giran o se deslizan cuelgan de un grupo dentro de su aparato: esos son los que se mueven. Se llama al final del montaje
 const mueven=(...G)=>{for(const b of BODIES){let n=0;for(let o=b.g;o&&o!==SC;o=o.parent)n++;if(n>2)b.mov=true}if(G.length)movil(...G)};
 // Copiados de las fotos de las fichas, sin marcas y con los rótulos en español. Usa phy.js (cajas, mandos, espalda) y fino.js (tornillos)
-const PLC=c=>mat(c,.46,0,{grain:.000014,gs:.016,cloud:.22,scr:.18,dust:.03,envMapIntensity:.62});
-const CSI=c=>mat(c,.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03,envMapIntensity:.72});
+// lo que refleja el plástico, casi sin color: con el azul de la mesa tal cual, las caras que miran hacia atrás salían moradas en las clavijas rojas y azules en las negras
+const GRP='{float g=dot(radiance,vec3(.2126,.7152,.0722));radiance=mix(radiance,vec3(g),.75)*.80;}';
+const PLC=c=>mat(c,.46,0,{grain:.000014,gs:.016,cloud:.22,scr:.18,dust:.03,envMapIntensity:.62,after:GRP});
+const CSI=c=>mat(c,.52,0,{grain:.000010,gs:.02,cloud:.30,dust:.03,envMapIntensity:.72,after:GRP});
 const ME={
  gri:mat('#98a3a5',.52,0,{grain:.000036,gs:.024,cloud:.22,scr:.28}),                               // plástico gris de las bobinas
  grv:mat('#5f6d6c',.52,0,{grain:.000040,gs:.024,cloud:.22,scr:.28}),                               // plástico gris verdoso

@@ -60,14 +60,16 @@ const SPOT={R1:[3,2,3,3],R2:[3,5,3,6],R3:[1,5,1,6],R4:[4,5,4,6]},
   p0:[['R3','R4'],{...PAR,r0:['S:p','M0:mA'],r2:['M0:COM','B:0:4'],r3:['B:1:3','B:4:3']}],p3:[['R3','R4'],{...PAR,r0:['S:p','B:4:3'],r1:['M0:mA','B:3:4'],r2:['M0:COM','B:0:4']}],p4:[['R3','R4'],{...PAR,r0:['S:p','B:1:3'],r1:['M0:mA','B:0:4'],r2:['M0:COM','B:3:4'],y0:['M1:V','B:2:3']}]};
 const cfgKey=()=>S.part===1?'s'+S.vm:'p'+[0,3,4][S.am],HECHO={};
 // ese montaje, escrito como uno libre
-function montado(c){if(HECHO[c])return HECHO[c];const F=libre0(),[L,E]=CFG[c];for(const k of L)F.pz[PZ.findIndex(p=>p.k===k)]={at:SPOT[k].slice(),h:SPOT[k][1]===SPOT[k][3]};for(const k in E){F.e[k]=E[k].slice();E[k].forEach((a,e)=>F.q[k+e]=++F.n)}return HECHO[c]=F}
+// en el móvil en vertical la fuente está a la izquierda: el retorno baja por ese lado de las resistencias, y no por el otro
+const MOV={R1:[4,2,4,3],R2:[4,5,4,6],s:['S:n','B:3:8'],p:['S:n','B:0:8']};
+function montado(c){const T=LK==='T',hk=c+(T?'T':'');if(HECHO[hk])return HECHO[hk];const F=libre0(),[L,E0]=CFG[c],E=T?{...E0,b0:MOV[c[0]]}:E0,P=k=>T&&MOV[k]||SPOT[k];for(const k of L)F.pz[PZ.findIndex(p=>p.k===k)]={at:P(k).slice(),h:P(k)[1]===P(k)[3]};for(const k in E){F.e[k]=E[k].slice();E[k].forEach((a,e)=>F.q[k+e]=++F.n)}return HECHO[hk]=F}
 // el montaje que hay en la mesa; y el mismo, para cambiarlo: en las partes I y II se copia la primera vez que se toca
 const MT=()=>S.part?S.X||montado(cfgKey()):S.F,FE=()=>S.part?S.X||(S.X=JSON.parse(JSON.stringify(montado(cfgKey())))):S.F;
 /* ================= disposición ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad. La fuente, detrás; la placa, entre los dos polímetros; y delante de todo, a mano, los cables sin usar y las piezas
 // ck: cables sin usar (x y z del primero, separación entre columnas y entre filas, columnas, cuánto más corto es el lazo); pk: piezas sin usar (lo mismo); cs: los cables sin usar, a la izquierda de la placa y no delante; rt: rótulo de un polímetro; rc, rp, ri: los demás rótulos
 const LAY={S:{fu:[.004,-.215,0],pla:[0,.060,0],m1:[-.178,.124,.05],m2:[.178,.124,-.05],ho:[-.3000,-.278,.03],ck:[-.4000,.050,.0420,.130,4,-.010],cs:1,pk:[.2960,-.036,.0670,.0860,2],rt:.030,rx:.008,rc:[-.3360,.176],rp:[.3290,.126],ri:[.3000,-.200]},
- W:{fu:[0,-.150,0],pla:[0,.050,0],m1:[-.174,.112,.05],m2:[.174,.112,-.05],ho:[-.3080,-.264,.04],ck:[-.4040,.026,.0440,.130,4,-.010],cs:1,pk:[.2960,-.050,.0720,.0820,2],rt:.030,rx:.012,rc:[-.3380,.148],rp:[.3320,.104],ri:[.330,-.200]},
+ W:{fu:[0,-.164,0],pla:[0,.050,0],m1:[-.174,.112,.05],m2:[.174,.112,-.05],ho:[-.3080,-.264,.04],ck:[-.4040,.026,.0440,.130,4,-.010],cs:1,pk:[.2960,-.050,.0720,.0820,2],rt:.030,rx:.012,rc:[-.3380,.148],rp:[.3320,.104],ri:[.330,-.200]},
  T:{fu:[-.1200,-.232,0],pla:[0,.040,0],m1:[-.150,.120,.05],m2:[.150,.120,-.05],ho:[.1290,-.264,-.03],he:.80,ck:[-.1260,.306,.0560,.100,4,-.008],pk:[-.0960,.216,.0640,.0780,4],rt:.018,rx:.014,re:.84,rc:null,rp:null,ri:[.1300,-.395]}};
 const ROT=()=>!!LAY[LK].rc&&!PM(); // los rótulos con lo que hay que hacer, solo donde se leen
 let LK='';const BOR={},BORL=[]; // matriz de cada borne (el eje z sale de él), su inversa y su punto
@@ -77,7 +79,7 @@ function bornes(){BORL.length=0;const f=(at,m)=>{const i=new THREE.Matrix4().cop
 const caja3=(o,x0,x1,z0,z1)=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const x of[x0,x1])for(const z of[z0,z1]){const p=hacia(o.W,x,0,z);a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)}return [a,b,c,d]};
 let OBS=null;function obstaculos(){const m=.0055,W=(o,st,...q)=>{const [x1,x2,z1,z2]=caja3(o,...q);return {x1:x1-m,x2:x2+m,z1:z1-m,z2:z2+m,st}},bx=(o,x0,x1,z0,z1,e)=>{const a=o.g.rotation.y,c=hacia(o.W,(x0+x1)/2,0,(z0+z1)/2);return Object.assign({x:c.x,z:c.z,c:Math.cos(a),s:Math.sin(a),hx:(x1-x0)/2,hz:(z1-z0)/2},e)};
  const P=[],Q=M1.q,F=M1.F,b=hacia(F,0,0,.004),t=hacia(F,0,Q.H,.004); // el frente de un polímetro, de abajo a arriba: su altura crece hacia atrás
- for(const o of POL)P.push(bx(o,-Q.W/2,Q.W/2,t.z-.010,b.z,{tf:z=>{const c=(t.z-.010+b.z)/2,u=cl((b.z-(z+c))/(b.z-t.z),0,1);return b.y+(t.y-b.y)*u},sk:3}));P.push(bx(PLA,-PLM.W/2,PLM.W/2,-PLM.D/2,PLM.D/2,{top:PLM.h}));
+ for(const o of POL)P.push(bx(o,-Q.W/2,Q.W/2,t.z-.010,b.z,{tf:z=>{const c=(t.z-.010+b.z)/2,u=cl((b.z-(z+c))/(b.z-t.z),0,1);return b.y+(t.y-b.y)*u},sk:3}));P.push(bx(PLA,-PLM.W/2-.0015,PLM.W/2+.0015,-PLM.D/2-.0030,PLM.D/2+.0015,{top:PLM.h+.0004,sk:1.5})); // con algo de más, para que un cable que baja de la fuente no roce el canto
  OBS={sc:null,boxes:P,walls:[W(M1,'M0',-Q.W/2,Q.W/2,t.z-.030,b.z),W(M2,'M1',-Q.W/2,Q.W/2,t.z-.030,b.z),W(FU,'S',-F12.W/2,F12.W/2,-F12.D-.006,.004)]};OBS.sc=cueS([P[2]],OBS.walls,[])}
 /* ----- piezas ----- */
 const GIRP=[.05,-.04,-.06,.03,.04,-.07,.02,-.03]; // cada una se deja algo torcida
@@ -118,7 +120,7 @@ function enUso(F){const d=ARR&&ARR.t==='cl'?ARR.k:'',A=CK.filter(k=>F.e[k][0]||F
 const DOB={r:[.0004,.0665],b:[-.0012,.0700],y:[.0010,.0640],k:[-.0006,.0685]};
 function doblado(k){const [x,z]=sitioC(k[0]),[sx,L0]=DOB[k[0]],L=L0+(LAY[LK].ck[5]||0),y=CABR+.0002,A=sale(clSitio(k,0)),B=sale(clSitio(k,1)),f=(q,s)=>[[q.p.x-q.d.x*.003,q.p.y,q.p.z-q.d.z*.003],[q.p.x,q.p.y,q.p.z],[x+s*.0186+sx*.4,.0040,z+.0390]],r=.0184;return cueD([...f(A,-1),...(L>.05?[[x-r-.0006+sx,y,z+.0520]]:[]),[x-r+sx*1.6,y,z+L+.006],[x-r*.72+sx*2,y,z+L+.0190],[x+sx*2.4,y,z+L+.0250],[x+r*.74+sx*2,y,z+L+.0186],[x+r+sx*1.6,y,z+L+.005],...(L>.05?[[x+r+.0004+sx,y,z+.0515]]:[]),...f(B,1).reverse()],NPC)}
 // las piezas de la placa y las que esperan en la mesa, como cosas por encima de las que se pasa; menos la que se lleva en la mano, salvo que con lo pida
-const bultos=(F,L,con)=>{const B=[];F.pz.forEach((q,i)=>{if(!con&&ARR&&ARR.t==='pz'&&ARR.i===i)return;const p=L[i].p,h=q.at?q.at[1]===q.at[3]:q.h;if(q.at)B.push({x:p.x,z:p.z,c:1,s:0,hx:(h?CAJ.l:CAJ.w)/2,hz:(h?CAJ.w:CAJ.l)/2,top:PLM.h+CAJ.h+.0006,sk:2.2});else{const c=Math.cos(GIRP[i]),s=Math.sin(GIRP[i]),m=(CAJ.h-.0190)/2;B.push({x:p.x+s*m,z:p.z+c*m,c,s,hx:(h?CAJ.l:CAJ.w)/2,hz:(CAJ.h+.0190)/2,top:h?CAJ.w:CAJ.l,sk:2.2})}});return B},
+const bultos=(F,L,con)=>{const B=[];F.pz.forEach((q,i)=>{if(!con&&ARR&&ARR.t==='pz'&&ARR.i===i)return;const p=L[i].p,h=q.at?q.at[1]===q.at[3]:q.h;if(q.at)B.push({x:p.x,z:p.z,c:1,s:0,hx:(h?CAJ.l:CAJ.w)/2,hz:(h?CAJ.w:CAJ.l)/2,top:PLM.h+CAJ.h+.0011,sk:2.2});else{const c=Math.cos(GIRP[i]),s=Math.sin(GIRP[i]),m=(CAJ.h-.0190)/2;B.push({x:p.x+s*m,z:p.z+c*m,c,s,hx:(h?CAJ.l:CAJ.w)/2,hz:(CAJ.h+.0190)/2,top:h?CAJ.w:CAJ.l,sk:2.2})}});return B},
  topesC=(k,e,P)=>{const o=sale(P);return [{id:k,e,a:P.p,n:V3(0,1,0).applyQuaternion(P.q),L:CLH},{id:k,e,a:o.p.clone().addScaledVector(o.d,-.004),n:o.d,L:.026,r:.0042}]};
 // Dónde va cada cosa en el montaje F. X.pz: piezas; X.cl[k]: las dos clavijas de cada cable; X.ca[k]: el recorrido del cable
 function plan(F,con){const X={pz:F.pz.map((q,i)=>pzPose(i,q)),cl:{},ca:{},V:enUso(F)},sin=ARR&&ARR.t==='cl'?[ARR.k,ARR.e]:null,M=pilas(F,sin),ocu=ocupa(F,M,con);
