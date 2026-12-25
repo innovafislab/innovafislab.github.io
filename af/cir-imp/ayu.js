@@ -1,36 +1,57 @@
 /* ================= la ayuda de esta práctica ================= */
-// El formato, en common/cir_ayt.js; osciloscopio, generador y sondas, en common/cir_ayo.js
-{const VG=ayV('V','g'),VR=ayV('V','R');
-ayOsc(OS,()=>S.o,{d:'Dibuja dos tensiones a la vez: en amarillo, la del generador, '+VG+'; en azul, la de la resistencia, '+VR+', que sube y baja a la vez que la corriente. La azul va retrasada, y ese retraso es lo que se mide.',
- ch1:'Aquí llega la tensión del generador. La entrada tiene 1 MΩ, mil veces más que la resistencia del circuito: se lleva tan poca corriente que casi no cambia nada.',
- ch2:'Aquí llega la tensión de la resistencia. Dentro del aparato, la masa de los dos canales es la misma: por eso la resistencia tiene que ser el componente que está unido a la masa.'});
-ayGen(GE,()=>S.g,{d:'Da una tensión senoidal: empuja la corriente en un sentido y en el contrario miles de veces por segundo. La bobina se opone a esos cambios, y más cuanto mayor es la frecuencia.'});
-ayBif(BIF);
-ayPol('pol',PM_,{n:'Polímetro',i:()=>S.p,t:['El polímetro','Óhmetro','Medidor de bobinas'],d:['Mide cada componente solo, fuera del circuito: la resistencia, con el selector en Ω, y la bobina, en L. Ahora no tiene nada entre sus pinzas.','Mide la resistencia que hay entre sus dos pinzas: con su propia pila hace pasar una corriente pequeña y conocida, y mide la tensión que aparece.','Hace pasar por la bobina una pequeña corriente alterna, y de la tensión que aparece saca la autoinducción, <i>L</i>. Con el selector en Ω mide la resistencia de su hilo.']});
-ayPla(PLA,{e:{c:[NUD[0]],h:'f',t:'Entrada',d:'Una misma lámina une la pinza roja, una patilla de la bobina y la sonda amarilla: por eso el canal 1 ve la tensión del generador.'},
- u:{c:[NUD[1]],h:'f',t:'Unión de la bobina y la resistencia',d:'Aquí toca la sonda azul. La tensión entre este punto y la masa es la de la resistencia.'},
- m:{c:[NUD[2]],h:'f',t:'Masa',d:'Es el punto de 0 V. Aquí se juntan la pinza negra del generador y las masas de las dos sondas: por dentro de los aparatos ya están unidas, así que tienen que ir al mismo sitio.'}});
+// Primero, qué papel tiene cada cosa en la práctica; cómo es por dentro, al final y solo si ayuda. El formato, en common/cir_ayt.js; osciloscopio, generador y sondas, en common/cir_ayo.js
+{const V=ayV,VG=V('V','g'),VR=V('V','R'),Z=V('Z','eq'),D1='Δ'+V('V',1),D2='Δ'+V('V',2),DT='Δ<i>t</i>',R='<i>R</i>',L='<i>L</i>',pp=()=>S.p; // pp: 0, los dos componentes en el circuito; 1, la resistencia en el polímetro; 2, la bobina
+ayOsc(OS,()=>S.o,{i:()=>S.p?1:0,d:['Compara dos tensiones: en amarillo, la del generador, '+VG+'; en azul, la de la resistencia, '+VR+', que va a la vez que la corriente. De sus alturas sale el módulo de '+Z+', y del retraso de la azul, el argumento.','Ahora no sirve lo que dibuja: falta un componente y el circuito está abierto. Al volver a «Circuito» compara la tensión del generador, '+VG+', con la de la resistencia, '+VR+'.']},{
+ pan:'Aquí se ve lo que hace la bobina: la onda azul, que dice cómo es la corriente, va por detrás de la amarilla. Arriba, a la derecha, está la frecuencia <i>f</i> que hay que anotar.',
+ v0:'Cuántos voltios vale cada cuadro para la onda amarilla, '+VG+'. Conviene que ocupe casi toda la altura sin salirse, porque el error de '+D1+' es esta escala dividida entre 25.',
+ v1:'Cuántos voltios vale cada cuadro para la onda azul, '+VR+'. Es más baja que la amarilla y admite una escala que la agrande más. El error de '+D2+' es esta escala dividida entre 25.',
+ 'y0 y1':['Posiciones verticales','Suben y bajan cada onda. Para medir '+DT+' las dos tienen que estar centradas en el eje: si no, los cruces con él no son los pasos por cero voltios. Al pulsarlas, vuelven al centro.'],
+ hs:'Cuánto tiempo vale cada cuadro. Con poco más de un periodo en la pantalla, '+DT+' ocupa más cuadros y pesa menos su error, que es esta escala dividida entre 50.',
+ 'hp hor':'Corre las dos ondas a la vez hacia los lados. El retraso entre ellas no cambia: solo sirve para ver mejor los dos cruces que se miden.',
+ tl:'Hace que la imagen esté quieta. El dibujo empieza siempre cuando la onda del generador cruza este nivel, y así se ve cuánto tarda en pasar por el mismo punto la de la resistencia.',
+ 'm cur':['Cursores','Miden lo que va a la tabla. Dos líneas horizontales, en las dos crestas de una onda, dan '+D1+' o '+D2+'. Dos verticales, donde cada onda cruza el eje al subir, dan '+DT+'.'],
+ sk:'Cada una cambia la casilla que tiene al lado en la pantalla. En el menú de los cursores, por ejemplo, se elige si miden tiempo o tensión, y en qué canal.',
+ med:'El osciloscopio calcula solo el periodo y las alturas de las ondas. Sirve para comprobar lo que se ha medido con los cursores.',
+ auto:'Elige solo las escalas. Sirve para recuperar las ondas si se pierden; después hay que volver a agrandarlas a mano, para que el error pese menos.',
+ run:'Deja la imagen fija, para colocar los cursores con calma y para la captura de las dos ondas que pide la práctica. En verde vuelve a medir.',
+ adq:'Con el promedio de varias pasadas el trazo sale más fino, y se ve mejor dónde está el centro de la línea al medir '+D1+' y '+D2+'.',
+ 'c0 c1':['Teclas de los canales','Encienden y apagan cada onda, y abren su menú: la 1 es la del generador, y la 2, la de la resistencia.'],
+ ch1:'Aquí llega '+VG+', la tensión del generador. Es la que hay en la bobina y la resistencia juntas: la que se divide entre la corriente para obtener |'+Z+'|.',
+ ch2:'Aquí llega '+VR+'. Dividida entre '+R+' da la corriente, que el osciloscopio no puede medir. Solo mide tensiones respecto a la masa: por eso es la resistencia, y no la bobina, la que está unida a ella.'});
+ayGen(GE,()=>S.g,'Da la corriente alterna del circuito, con una tensión senoidal de 50 kHz. La frecuencia es parte del resultado: la bobina se opone más a la corriente cuanto más deprisa cambia, y con otra frecuencia '+Z+' sería otra.',{
+ pan:'Dice lo que se ha puesto. La práctica pide 50 kHz y 4 Vpp, de pico a pico. Con el circuito conectado la tensión baja un poco, y por eso '+VG+' se mide con el osciloscopio.',
+ 'k fle sk':['Rueda, flechas y teclas','Cambian la frecuencia y la amplitud. Con más frecuencia, la onda azul sale más baja y cambia el desfase. Con más amplitud crecen las dos ondas a la vez, y '+Z+' no cambia.'],
+ onda:'Tiene que ser un seno. La impedancia compara dos ondas senoidales de la misma frecuencia; con una cuadrada, la azul tendría otra forma y no habría un desfase que medir.',
+ 'ch1 c0':'De aquí sale la señal. Dentro hay una resistencia de 50 Ω que no forma parte de '+Z+': la tensión que se pierde en ella ya no cuenta en la que mide el canal 1.'});
+/* ----- el polímetro ----- */
+ayPol('pol',PM_,{n:'Polímetro',i:pp,t:['Medida de '+R+' y '+L,'Óhmetro','Medidor de bobinas'],d:['Mide cada componente solo, fuera del circuito: '+R+' y '+L+'. Con esos dos valores y la frecuencia se calcula '+Z+', para compararla con la que sale del osciloscopio. Ahora no hay nada entre sus pinzas.','Mide el valor real de '+R+'. Hace falta dos veces: para pasar de la tensión '+VR+' a la corriente y para calcular '+Z+'. El marcado puede fallar un 5 %.','Mide el valor real de '+L+', con el que se calcula '+Z+'. El marcado puede fallar un 10 %. Con el selector en Ω mide la resistencia de su hilo.']},{
+ lcd:'Aquí se leen '+R+' y '+L+'. El error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',
+ sel:'Elige lo que se mide: Ω para la resistencia y mH para la bobina. En cada una, el alcance más pequeño en el que quepa la medida es el que da más cifras.',
+ sOHM:['Ω, resistencias','Para '+R+'. También mide la resistencia del hilo de la bobina, unos 30 Ω, que la fórmula de '+Z+' no cuenta porque casi no la cambia.'],
+ sIND:['mH, bobinas','Para '+L+', la autoinducción de la bobina. Es el dato que, multiplicado por ω, da la parte imaginaria de '+Z+'.'],
+ 'bV bC':['Bornes de las dos pinzas','El componente que se mide queda entre los dos. El polímetro lo mide con su propia corriente: por eso hay que sacarlo antes del circuito.']});
+/* ----- la placa ----- */
+ayPla(PLA,{t:'Placa con el circuito',i:pp,d:['Aquí están en serie la bobina y la resistencia. El generador ve las dos juntas como una sola impedancia, '+Z+', que es lo que se quiere medir.','El circuito está abierto: la resistencia se está midiendo sola, entre las dos pinzas verdes del polímetro.','El circuito está abierto: la bobina se está midiendo sola, entre las dos pinzas verdes del polímetro.']},{e:{c:[NUD[0]],h:'f'},u:{c:[NUD[1]],h:'f'},m:{c:[NUD[2]],h:'f'}},{
+ e:['Entrada del circuito','Aquí entra la corriente del generador. La tensión entre este punto y la masa es la de la bobina y la resistencia juntas, '+VG+': la que ve el canal 1.'],
+ u:['Unión de la bobina y la resistencia','Aquí toca la sonda azul. La tensión entre este punto y la masa es la de la resistencia, '+VR+', que va a la vez que la corriente.'],
+ m:['Masa','Son los 0 V: las dos tensiones se miden respecto a este punto. Aquí se juntan la vuelta del generador y las dos pinzas de masa de las sondas.'],
+ col:'Sus cinco agujeros están unidos por dentro: lo que se enchufa en una misma columna es el mismo punto del circuito. Este circuito solo necesita tres.'});
 /* ----- los dos componentes ----- */
-AYP.res={n:'Resistencia de carbón',B:()=>[CR.B],t:'Resistencia',v:()=>'1 kΩ ± 5 %',i:()=>S.p===1?1:0,d:['En ella, la tensión y la corriente suben y bajan a la vez. Por eso sirve para ver la corriente en el osciloscopio, que solo mide tensiones: basta dividir entre <i>R</i>. '+ayTa(1000),'Está fuera del circuito, sola entre las dos pinzas verdes: así el polímetro no mide a la vez nada más. '+ayTa(1000)]};
-AYP.bob={n:'Bobina de ferrita',m:()=>CL_.g.matrixWorld,B:()=>[CL_.B],t:'Bobina',v:()=>'10 mH ± 10 %',i:()=>S.p===2?1:0,d:['Bajo la funda hay cientos de vueltas de hilo de cobre muy fino. La corriente crea en ellas un campo magnético, y cuando cambia, aparece una tensión que se opone al cambio: por eso la corriente va retrasada.','Está fuera del circuito, sola entre las dos pinzas verdes. Con el selector en L se mide su autoinducción, y con el selector en Ω, la resistencia del hilo de cobre, muy largo y muy fino, que lleva bajo la funda.']};
-ayPon('bob',{cod:{b:[-3.9,PI.H*1000+13.2,-3.9,3.9,PI.H*1000+14.4,3.9],mi:2.4,t:'El código 103',d:'Dice cuánto vale: 10 y tres ceros, en microhenrios. Son 10 000 µH, es decir, 10 mH.'},
- pat:{b:[-SEP*1000-1.2,PI.H*1000+.2,-1.6,SEP*1000+1.2,PI.H*1000+2.9,1.6],t:'El hilo de la bobina',d:'Las dos patillas son los extremos de un mismo hilo de varios metros. Es tan fino que también tiene algo de resistencia: se mide con la bobina en el polímetro y el selector en Ω.'}});
-/* ----- sondas y pinzas ----- */
-aySon('s0',PLA,EXI.s0,0,{d:'Lleva al canal 1 la tensión del generador, '+VG+': la que hay entre su gancho y su pinza de masa. El aro amarillo dice de qué canal es.'});
-aySon('s1',PLA,EXI.s1,1,{d:'Lleva al canal 2 la tensión de la resistencia, '+VR+': la que hay entre su gancho y su pinza de masa. El aro azul dice de qué canal es.'});
-for(const i of[0,1])ayPi('n'+i,PLA,EXI['n'+i],.62,'Pinza de masa','Da al osciloscopio el punto de 0 V. Las dos masas van al mismo hilo: están unidas dentro del aparato, y si se pusieran en puntos distintos, los unirían como un cable.','Sonda del canal '+(i+1));
-ayPi('pr',PLA,EXI.r,1,'Pinza roja','Trae la señal del generador. Su tensión cambia de signo miles de veces por segundo, y con ella, el sentido de la corriente.','Cable del generador');
-ayPi('pk',PLA,EXI.k,1,'Pinza negra','Es la masa del generador. Por aquí vuelve la corriente y se cierra el circuito: generador, bobina, resistencia y otra vez al generador.','Cable del generador');
-const RIN='Rincón del polímetro';AYP.zon={n:RIN,B:()=>[ZON.B],t:'Donde se mide cada componente',d:'Dos hilos cortos, en dos columnas que no están unidas a nada más. El componente se enchufa en esas mismas columnas y queda conectado al polímetro, él solo.'};
-for(const k of['a','b'])AYP['p'+k]={n:RIN,B:()=>[PZ[k].B],t:'Pinza del polímetro',d:'Muerde un hilo corto de la placa. Entre las dos pinzas verdes se enchufa el componente que se quiere medir solo, fuera del circuito.'};
-/* ----- los cables ----- */
-const ca=(id,H,k,t,d)=>{AYP[id]={n:'Cable',H:()=>H,c:()=>H.c[k],t,d}};
-ca('wg',HG,'G','Cable del generador','Es coaxial: el hilo que lleva la señal va por dentro, y alrededor hay una malla unida a la masa. La malla lo protege del ruido eléctrico de la sala.');
-for(const i of[0,1])ca('ws'+i,HS,'S'+i,'Cable de la sonda '+(i+1),'Lleva la señal al canal '+(i+1)+'. También es coaxial: la malla que rodea al hilo es la masa, y no deja entrar el ruido eléctrico de la sala.');
-ca('wr',HP,'R','Hilo rojo','Es el hilo central del cable coaxial: el que lleva la señal.');
-ca('wk',HP,'K','Hilo negro','Es la malla del cable coaxial. Por él vuelve la corriente al generador.');
-for(const i of[0,1])ca('wm'+i,HM,'M'+i,'Cable de masa de la sonda '+(i+1),'Une la malla de la sonda con su pinza pequeña. Cuanto más corto es, menos ruido recoge.');
-for(const k of['a','b'])ca('wp'+k,HO,k,'Cable del polímetro','Une el polímetro con una de las dos pinzas verdes.');
-ca('wo',HR,'O','Cable de red','Trae la corriente del enchufe. Su tercer hilo une la masa del osciloscopio a la tierra del edificio.');
-ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');AYP.wo.red=AYP.wn.red=1;
-ayCir(Object.assign({gen:'gen.k',cr:'res',cl:'bob'},...DO.K.map(([k])=>({[k]:'osc.'+k}))))}
+aySue('res',()=>[CR.B],{t:'Resistencia',v:()=>'1 kΩ ± 5 %',i:()=>S.p===1?1:0,d:['Sirve para ver la corriente. En ella, la tensión y la corriente suben y bajan a la vez, y para conocer la corriente basta dividir '+VR+' entre '+R+'. Es también la parte real de '+Z+'. '+ayTa(1000),'Está fuera del circuito para medir su valor real, '+R+'. En la placa, el polímetro mediría a la vez todo lo que está unido a ella. '+ayTa(1000)]});
+AYP.bob=Object.assign({m:()=>CL_.g.matrixWorld,B:()=>[CL_.B]},ayAu({t:'Bobina',v:()=>'10 mH ± 10 %',i:()=>S.p===2?1:0,d:['Es la que retrasa la corriente: cuando esta cambia, aparece en la bobina una tensión que se opone al cambio. Pone la parte imaginaria de '+Z+', '+L+'ω, que crece con la frecuencia.','Está fuera del circuito para medir su valor real, '+L+', y también la resistencia de su hilo, con el selector en Ω.']},'Las líneas son su campo magnético, que cambia con la corriente.'));
+ayPon('bob',{cod:{b:[-3.9,PI.H*1000+13.2,-3.9,3.9,PI.H*1000+14.4,3.9],mi:2.4},pat:{b:[-SEP*1000-1.2,PI.H*1000+.2,-1.6,SEP*1000+1.2,PI.H*1000+2.9,1.6]}},{
+ cod:['El código 103','Dice qué valor de '+L+' hay que esperar al medirla: 10 y tres ceros, en microhenrios, es decir, 10 mH.'],
+ pat:['El hilo de la bobina','Las patillas son los extremos de un hilo de cobre muy largo y muy fino, enrollado bajo la funda. Tiene unos 30 Ω: al lado de los 1000 Ω de la resistencia, casi no cambian '+Z+', y la fórmula no los cuenta.']});
+/* ----- los cables: del generador a las dos pinzas, y de la placa, por las sondas, al osciloscopio ----- */
+const cab=['Cable del generador','Lleva la señal del generador al circuito, por la pinza roja, y trae la corriente de vuelta, por la negra.'],
+ roj=ayAu(['Pinza roja','Por ella llega la corriente a la bobina. Es alterna: a 50 kHz va en un sentido y vuelve en el contrario cincuenta mil veces por segundo.'],AYCOR),
+ neg=ayAu(['Pinza negra','Cierra el circuito: generador, bobina, resistencia y otra vez el generador. La corriente es la misma en los tres, y por eso basta medirla en la resistencia. Es la masa, los 0 V.'],AYCOR),
+ son=[['Sonda del canal 1','Lleva al osciloscopio la tensión del generador, '+VG+', que en la pantalla es la onda amarilla. De ella salen '+D1+' y el instante desde el que se mide el retraso.'],['Sonda del canal 2','Lleva al osciloscopio la tensión de la resistencia, '+VR+', que en la pantalla es la onda azul. De ella salen la corriente y el retraso, '+DT+'.']],
+ mas=['Pinza de masa de la sonda','Da al osciloscopio los 0 V. Las de las dos sondas van al mismo hilo que la pinza negra: dentro de los aparatos las masas están unidas, y en otro punto dejarían un componente en cortocircuito.'],
+ x='Se deja en × 1: así, lo que se lee en la pantalla es la tensión del circuito. En × 10 llegaría diez veces menor, y habría que indicarlo en el menú del canal.',
+ rin=['Pinzas del polímetro','Entre ellas se pone, con «Medir <i>R</i>» o «Medir <i>L</i>», el componente que se mide. Sus dos columnas no están unidas a nada más: así el polímetro mide ese componente y no el circuito entero.'];
+AYP.bif=Object.assign({m:()=>BIF.W,B:()=>[BIF.B]},ayTx(cab));ayCab('wg',HG,'G',cab);
+for(const i of[0,1]){aySon('s'+i,PLA,EXI['s'+i],son[i],{x});ayCab('ws'+i,HS,'S'+i,son[i]);ayPi('n'+i,PLA,EXI['n'+i],.62,mas);ayCab('wm'+i,HM,'M'+i,mas)}
+ayPi('pr',PLA,EXI.r,1,roj);ayCab('wr',HP,'R',roj);ayPi('pk',PLA,EXI.k,1,neg);ayCab('wk',HP,'K',neg);
+aySue('zon',()=>[ZON.B],rin);for(const k of['a','b']){aySue('p'+k,()=>[PZ[k].B],rin);ayCab('wp'+k,HO,k,rin)}
+ayCir(Object.assign({gen:'gen.k',cr:'res',cl:'bob'},...DO.K.map(([k])=>({[k]:'osc.'+(k==='y1'?'y0':k)}))))}

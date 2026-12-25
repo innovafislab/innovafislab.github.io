@@ -17,7 +17,7 @@ const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,c
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],sue:[.116,.140,0],bif:[-.006,.146,.75]},W:{osc:[.165,-.125,-.05],gen:[-.205,-.085,.08],sue:[.045,.085,0],bif:[-.060,.105,.9]},
- T:{osc:[.094,-.150,-.02],gen:[-.158,-.006,.07],sue:[.098,.096,0],bif:[.002,.112,.95]}};let LK='';
+ T:{osc:[.094,-.180,-.02],gen:[-.158,-.030,.07],sue:[.070,.120,0],bif:[-.030,.140,.95]}};let LK='';
 const VIA={W:{},S:{},T:{}},CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
 const sal=(O,k)=>O.sal(EXI[k]);
 function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||CO)};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));s(HS,'S0',sal(OS,'o0'),sal(SUE,'s'));s(HP,'R',sal(BIF,'br'),sal(SUE,'r'));s(HP,'K',sal(BIF,'bk'),sal(SUE,'k'));s(HM,'M0',sal(SUE,'m'),sal(SUE,'n'));

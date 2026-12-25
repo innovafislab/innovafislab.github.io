@@ -1,37 +1,48 @@
 /* ================= la ayuda de esta práctica ================= */
-// El formato, en common/cir_ayt.js
-{const RE=ayV('R','e'),VAB=ayV('V','AB'),Rn=n=>ayV('R',n);
-ayFue(SRC,{d:'Empuja la corriente por el circuito: mantiene una tensión fija entre su borne rojo y su borne azul. Toma la energía del enchufe, donde la tensión es alterna, y la convierte en continua.'});
-ayPol('am',AM,{n:'Polímetro naranja',t:'Amperímetro',d:'Mide la corriente <i>I</i> que entra en la caja. Va en serie: el circuito se corta y se cierra a través de él, y así toda la corriente lo atraviesa. Por dentro es casi un cable, 1 Ω, para no frenarla.',
- b:{mA:'Por aquí entra la corriente que se mide, de hasta 200 mA. Por dentro atraviesa una resistencia muy pequeña, y el polímetro mide la tensión que cae en ella. Lo protege un fusible.',COM:'Por aquí sale la corriente que ha entrado por mA, camino de la caja. Sale la misma que entra: un amperímetro no gasta corriente.',V:'Para medir tensiones y resistencias. En este polímetro queda libre, porque aquí mide la corriente.'}});
-ayPol('vm',VM,{n:'Polímetro azul',t:'Voltímetro',d:'Mide la tensión '+VAB+' entre los dos bornes de la caja. Va en paralelo: los toca sin cortar nada. Por dentro tiene 10 MΩ, tanta resistencia que casi toda la corriente sigue por la caja.',
- b:{mA:'Para medir corrientes. En este polímetro queda libre: con el cable aquí, el polímetro sería casi un cable entre los dos bornes de la caja, y la dejaría en cortocircuito.'}});
-const fue=()=>S.m===0?1:0;
-ayCaj(CAJ,{i:fue,d:['Es la carga, '+RE+': la que recibe la potencia. Dentro hay 28 resistencias en fila, cada una con su interruptor. Cada columna es una década, y con 1, 2, 3 y 4 se forma cualquier cifra: 7 es 3 + 4.','Es la carga, '+RE+'. Ahora está fuera del circuito, y no le llega corriente. Dentro hay 28 resistencias en fila, cada una con su interruptor: con 1, 2, 3 y 4 de cada década se forma cualquier cifra.'],
- bn:'Está unido al punto B. Por aquí sale la corriente que ha atravesado la caja y vuelve a la fuente.',br:['Por aquí entra en la caja la corriente que viene del punto A, después de pasar por el amperímetro.','Por aquí entraba la corriente del punto A. Ahora está libre: el circuito está abierto, y no pasa corriente.'],ir:fue});
-ayPla(PLA,{V:{c:[34],h:'f',t:'Entrada, punto '+ayV('V','0'),d:'Aquí llega la corriente de la fuente. La lámina de dentro une la pinza roja con '+Rn(1)+' y '+Rn(4)+', y la corriente se reparte entre las dos.'},
- M:{c:[41],h:'f',t:'Punto central',d:'Aquí se juntan '+Rn(1)+', '+Rn(2)+' y '+Rn(3)+'. La carga no se acumula en ningún punto: toda la corriente que llega por unas sale por las otras.'},
- A:{c:[48,54],h:'f',t:'Punto A',d:'Las dos medias columnas que une el puente amarillo son un mismo punto. Aquí llegan '+Rn(3)+', '+Rn(4)+', '+Rn(5)+' y '+Rn(6)+', y de aquí sale la corriente hacia la carga.'},
- B:{ti:[1,0],t:'Punto B',d:'Todos los agujeros de esta fila están unidos: es el hilo de abajo del dibujo. Aquí llegan '+Rn(2)+', '+Rn(5)+', '+Rn(6)+' y la vuelta de la carga, y por la pinza azul la corriente regresa a la fuente.'}},{d:'La fuente y las seis resistencias montadas aquí son, para la caja, como una sola fuente con su resistencia interna. Los agujeros llevan debajo láminas de metal: todo lo que toca la misma lámina queda unido.'});
-ayPue('Un cable corto que une dos columnas para que las dos sean el mismo punto, el A. Así '+Rn(5)+' y '+Rn(6)+' caben una al lado de la otra, como en el dibujo.');
-/* ----- las resistencias, las pinzas y las clavijas ----- */
-['Lleva la corriente de la fuente al punto central.','Va del punto central a B: por ella vuelve a la fuente una parte de la corriente, sin pasar por la carga.','Une el punto central con A.','Une directamente la entrada de la fuente con A.','Va de A a B, igual que la carga: se reparten la corriente que llega a A.','Va de A a B, igual que la carga y que '+Rn(5)+': se reparten la corriente que llega a A.'].forEach((d,i)=>{AYP['r'+(i+1)]={n:'Resistencia de carbón',B:()=>[RR[i].B],t:'Resistencia '+Rn(i+1),v:()=>ayOh(RNO[i])+' ± 5 %',d:d+' '+ayTa(RNO[i])}});
-const pz=(k,t,d)=>{AYP['p'+k]={n:'Pinza de cocodrilo',B:()=>[PZ[k].B],t,d}};
-pz('r','Pinza roja','Trae a la placa la corriente que sale del borne positivo de la fuente. Muerde un hilo corto metido en un agujero: es como si tocara toda su columna.');
-pz('b','Pinza azul','Por ella vuelve la corriente a la fuente. Sin este camino de vuelta no pasaría nada: para que haya corriente, el circuito tiene que ser un camino cerrado.');
-pz('y','Pinza amarilla','Saca del punto A la corriente que va a la carga y la lleva primero al amperímetro.');
-pz('k','Pinza negra','Devuelve al punto B la corriente que ha pasado por la caja.');
-Object.assign(AYP,{cy:{n:'Borne rojo de la caja',B:()=>[TOR.B],t:'Clavija amarilla',v:()=>S.m===0?'fuera':'dentro',d:'Mete en la caja la corriente que viene del amperímetro. Con «Abierto» se saca: el circuito queda cortado, no pasa corriente, y el voltímetro mide la tensión que hay entre A y B sin carga.'},
- cg:{n:'Borne rojo de la caja',B:()=>[TOR.G.B],t:'Clavija del voltímetro',d:'Va enchufada en la parte de atrás de la amarilla. Así, el voltímetro mide justo en el borne de la caja, y no cuenta lo que se pierda en los cables.'},
- cn:{n:'Borne negro de la caja',B:()=>[GN.B],t:'Clavija del voltímetro',d:'Es la del borne COM. Va enchufada en la parte de atrás de la negra, justo en el otro borne de la caja.'},
- ck:{n:'Borne negro de la caja',B:()=>[EX.B],t:'Clavija negra',d:'Saca de la caja la corriente que la ha atravesado y la lleva de vuelta al punto B.'}});
-/* ----- los cables ----- */
-const ca=(id,H,k,t,d)=>{AYP[id]={n:'Cable',H:()=>H,c:()=>H.c[k],t,d}};
-ca('wr',HF,'R','De la fuente a la placa','Lleva la corriente al circuito. Dentro, los electrones del cobre avanzan muy despacio, menos de una centésima de milímetro por segundo; pero todos arrancan a la vez, y por eso el efecto es inmediato.');
-ca('wb',HF,'B','De la placa a la fuente','Cierra el circuito. Por él vuelve exactamente la misma corriente que sale por el cable rojo.');
-ca('w1',HM,'Y1','Del punto A al amperímetro','Lleva al amperímetro la corriente que sale del punto A. Como no hay desvíos, es la misma que pasa después por la caja.');
-ca('w2',HM,'Y2','Del amperímetro a la caja','La corriente llega a la caja después de atravesar el amperímetro. La caja tampoco la gasta: si se midiera a la salida, sería la misma.');
-ca('wk',HM,'K','De la caja al punto B','Lleva de vuelta la corriente que ha atravesado la caja.');
-for(const k of['G1','G2'])ca('w'+k,HM,k,'Cable del voltímetro','Casi no lleva corriente, menos de una millonésima de amperio: solo hace llegar al voltímetro la tensión de uno de los bornes de la caja.');
-ca('wn',HN,'N','Cable de red','Trae la energía del enchufe. Toda la que reciben las resistencias, y se pierde en calor, ha entrado por aquí.');AYP.wn.red=1;
+// Primero, qué papel tiene cada cosa en la práctica; cómo es por dentro, al final y solo si ayuda. El formato, en common/cir_ayt.js
+{const V=ayV,RE=V('R','e'),RT=V('R','th'),VT=V('V','th'),VAB=V('V','AB'),IC=V('I','cc'),I='<i>I</i>',PS=V('P','s'),Rn=n=>V('R',n),est=()=>S.m; // est: 0, abierto; 1, corto; 2, carga
+ayFue(SRC,'Alimenta el circuito que va a entregar la potencia. Se pone una vez, entre 5 y 15 V, y no se vuelve a tocar: si cambiara a mitad de la práctica, los puntos de la curva no serían del mismo circuito.',{
+ v:'Con él se elige la tensión al empezar. Con más tensión todas las potencias son mayores, pero el máximo sale para la misma '+RE+'. Su escala solo orienta: lo que se anota es la '+VT+' que mide el voltímetro.',
+ a:'No se toca en esta práctica. La fuente no deja pasar más corriente que la que marca, y aquí pasan unos miliamperios, también en «Corto». A cero, la fuente no da tensión.',
+ la:'Si se enciende, la fuente está frenando la corriente y ya no mantiene su tensión: lo que se mida entonces no vale. Con este circuito solo pasa si el límite está a cero.',
+ 'p n':'Es la que usa el circuito. La corriente sale por el borne rojo, pasa por las resistencias y la caja, y vuelve por el azul. Los electrones, que tienen carga negativa, hacen el camino al revés.',
+ ac:'No se usa en esta práctica: el circuito necesita una tensión que no cambie con el tiempo, y la de aquí es alterna.'});
+/* ----- los dos polímetros ----- */
+ayPol('am',AM,{n:'Polímetro naranja',t:'Amperímetro',i:est,d:['Ahora marca cero: con «Abierto» la caja está desconectada y no pasa corriente. Se usa en los otros dos pasos, para medir '+IC+' y la corriente de cada '+RE+'.','Mide '+IC+', la corriente de cortocircuito: con la caja a 0 Ω, A y B quedan unidos. Con ella y con '+VT+' se obtiene la resistencia de Thévenin, '+RT+'.','Mide '+I+', la corriente que recibe la caja. Multiplicada por la tensión '+VAB+' da la potencia, '+PS+'. Va en serie: toda la corriente de la caja pasa antes por él.']},{
+ lcd:'Aquí se lee la corriente de cada fila de la tabla. Su error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',
+ sel:'Para '+I+' tiene que estar en A⎓. Al dar a '+RE+' valores de 0,1 a 10 veces '+RT+', la corriente cambia mucho: hay que ir eligiendo el alcance más pequeño en el que quepa, que da más cifras.',
+ bmA:'Por aquí entra la corriente que viene del punto A. El amperímetro añade al circuito solo 1 Ω, así que la corriente casi no cambia por medirla.',
+ bC:'Por aquí sale hacia la caja la misma corriente que ha entrado por mA.',
+ bV:'No se usa en este polímetro. Con el cable aquí sería un voltímetro, de 10 MΩ, en serie con la caja, y casi no pasaría corriente.',
+ b10:'No se usa en esta práctica: es para corrientes de amperios, y las de este circuito son de miliamperios.'});
+ayPol('vm',VM,{n:'Polímetro azul',t:'Voltímetro',i:est,d:['Mide '+VT+': sin nada conectado entre A y B no pasa corriente, y la tensión que hay entre los dos puntos es la de Thévenin.','Marca casi cero: con la caja a 0 Ω no queda tensión entre A y B. Por eso en «Corto» la caja no recibe potencia, aunque la corriente sea la mayor posible.','Mide '+VAB+', la tensión en la caja. Multiplicada por la corriente '+I+' da la potencia que recibe, '+PS+'. Va en paralelo, de un borne de la caja al otro.']},{
+ lcd:'Aquí se leen '+VT+', con «Abierto», y '+VAB+' en cada fila de la tabla. Su error es una unidad de la última cifra: arriba, a la derecha, el del alcance de ahora.',
+ sel:'Para '+VAB+' tiene que estar en V⎓. La tensión sube con '+RE+', así que hay que ir pasando a un alcance mayor: si no cabe, en la pantalla queda solo un 1.',
+ 'bV bC':['Bornes de la tensión','Van a los dos bornes de la caja. Por dentro, entre los dos, hay 10 MΩ: por el polímetro se desvía tan poca corriente que la de la caja no cambia.'],
+ bmA:'No se usa en este polímetro. Con el cable aquí sería un amperímetro, de 1 Ω, entre los dos bornes de la caja, y la dejaría en cortocircuito.'});
+/* ----- la caja ----- */
+ayCaj(CAJ,{i:est,d:['Es la carga, '+RE+'. Con «Abierto» está desconectada: así se mide la tensión que da el circuito cuando nadie le pide corriente, '+VT+'.','Con todos los interruptores arriba vale 0 Ω y deja A y B en cortocircuito. Así se mide la corriente '+IC+'.','Es la carga, '+RE+': la resistencia a la que el circuito entrega la potencia. Se le dan 21 valores, de 0,1 a 10 veces '+RT+', para ver con cuál recibe más.']},
+ (n,on)=>/k|M/.test(n)&&parseInt(n)*(n.includes('M')?1000:1)>=10?'Se queda en FUERA. El valor más grande de la tabla, 10 veces '+RT+', no llega a 10 kΩ, así que las tres columnas de la izquierda no hacen falta.':{i:()=>AUGON&&on()&&S.m>0?1:0,d:['Abajo, en DENTRO, suma '+n+' a '+RE+'; arriba, en FUERA, no cuenta. Cada valor de la tabla se forma con varios: 730 Ω son 400 + 300 + 20 + 10.','Abajo, en DENTRO, suma '+n+' a '+RE+'. El brillo es el calor que recibe su resistencia: la parte de la potencia que se lleva.']},{
+ pre:'Dice cuánto puede fallar '+RE+': un 1 % del valor puesto, más unos 0,3 Ω de los contactos, que solo se notan en los valores más pequeños de la tabla.',
+ bt:'No se usa en esta práctica: está unido a la carcasa de la caja, no a sus resistencias.'});
+{const r={t:'Clavijas del borne rojo',i:()=>S.m===0?0:1,d:['Están fuera, y la caja, desconectada del punto A. La verde sigue enchufada en la amarilla: por eso el voltímetro mide la tensión de A, que ahora es '+VT+'.','Unen la caja con el punto A: la amarilla trae la corriente y la verde lleva la tensión al voltímetro. Con «Abierto» salen las dos, para medir '+VT+'.']};aySue('cy',()=>[TOR.B],r);aySue('cg',()=>[TOR.G.B],r);
+ const n=['Clavijas del borne negro','Unen la caja con el punto B: por la negra vuelve la corriente a la placa, y la verde va al voltímetro. Con la verde aquí, el voltímetro mide justo en la caja, sin contar lo que se pierda en los cables.'];aySue('ck',()=>[GK.B],n);aySue('cn',()=>[GN.B],n)}
+/* ----- la placa ----- */
+ayPla(PLA,['Placa con el circuito','Aquí está el circuito que entrega la potencia: la fuente con seis resistencias. Visto desde A y B equivale a una sola fuente, '+VT+', con una resistencia interna, '+RT+'. Por eso, antes de nada, se miden las dos.'],{V:{c:[34],h:'f'},M:{c:[41],h:'f'},A:{c:[48,54],h:'f'},B:{ti:[1,0]}},{
+ V:['Entrada del circuito','Aquí entra la corriente de la fuente y se reparte entre '+Rn(1)+' y '+Rn(4)+'. Los cinco agujeros de una columna están unidos por dentro: todo lo que se enchufa en ella es el mismo punto.'],
+ M:['Punto central','Aquí se juntan '+Rn(1)+', '+Rn(2)+' y '+Rn(3)+'. Es un punto interior del circuito: la caja no está unida a él, solo nota el conjunto, '+VT+' y '+RT+'.'],
+ A:['Punto A','Es uno de los dos puntos entre los que se conecta la caja. De aquí sale, por la pinza amarilla, la corriente '+I+' que va al amperímetro y a la caja.'],
+ B:['Punto B','Es el otro punto entre los que se conecta la caja. A esta fila, unida por dentro, vuelven la corriente de la caja y la de '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+', y de aquí regresan a la fuente.'],
+ pue:'Une dos columnas para que las dos sean el punto A, porque a él llegan cuatro resistencias y la pinza amarilla.',
+ col:'Sus cinco agujeros están unidos por dentro. Así se hacen los puntos del circuito: lo que va a un mismo punto se enchufa en la misma columna.',
+ ran:'A un lado y a otro, los agujeros no están unidos. '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+' la cruzan para llegar a la fila del punto B.'});
+['Lleva la corriente de la entrada al punto central.','Va del punto central a B: por ella vuelve a la fuente parte de la corriente sin pasar por la caja.','Une el punto central con A.','Une directamente la entrada con A.','Va de A a B, como la caja: entre las dos se reparten la corriente.','Va de A a B, como la caja: entre las dos se reparten la corriente.'].forEach((d,i)=>aySue('r'+(i+1),()=>[RR[i].B],{t:'Resistencia '+Rn(i+1),v:()=>ayOh(RNO[i])+' ± 5 %',d:d+' Entre las seis y la fuente deciden '+VT+' y '+RT+', que es lo único que nota la caja. '+ayTa(RNO[i])}));
+/* ----- los cables, cada uno con su pinza ----- */
+const cab=(id,H,k,p,T,o=1)=>{const q=o?ayAu(T,AYCOR):T;ayCab(id,H,k,q);if(p)aySue('p'+p,()=>[PZ[p].B],q)};
+cab('wr',HF,'R','r',['De la fuente al circuito','Lleva a la entrada toda la corriente que da la fuente. A la caja solo llega una parte, la que mide el amperímetro; el resto vuelve por '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+'.']);
+cab('wb',HF,'B','b',['Vuelta a la fuente','Cierra el circuito: por él regresa a la fuente toda la corriente, la de la caja y la de las resistencias. Si se soltara, los dos polímetros marcarían cero.']);
+cab('w1',HM,'Y1','y',['Del punto A al amperímetro','Saca del punto A la corriente de la caja y la lleva primero al amperímetro. Así se mide justo la que recibe la caja.']);
+cab('w2',HM,'Y2','',{t:'Del amperímetro a la caja',i:()=>S.m===0?0:1,d:['Lleva a la caja la corriente que mide el amperímetro. Ahora su clavija está fuera, y no pasa nada.','Lleva a la caja la corriente que acaba de medir el amperímetro.']});
+cab('wk',HM,'K','k',['De la caja al punto B','Por él vuelve al circuito la corriente que ha pasado por la caja. Es la misma que ha entrado: la caja no gasta corriente, lo que recibe es energía.']);
+for(const k of['G1','G2'])cab('w'+k,HM,k,'',['Cables del voltímetro','Llevan al voltímetro la tensión que hay entre los dos bornes de la caja. Por ellos no pasa casi corriente, así que no cambian la que mide el amperímetro.'],0);
 ayCir({sv:'src.v',re:'caj'})}

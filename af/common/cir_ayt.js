@@ -1,54 +1,43 @@
-/* ================= la ayuda: textos y sitios de los aparatos que comparten las prácticas de este bloque ================= */
-// Dos niveles: el aparato entero (qué es y qué pinta en el experimento) y, dentro, cada parte (qué hace, de qué está hecha, qué le pasa a la corriente al llegar ahí). ayCir (cir_ayu.js) los pasa a la ayuda común a todos los bloques, tfe_ayu.js
-// AYP[a], un aparato o una pieza suelta. n, qué es, en pequeño; t, título, y d, texto (o listas, con i(), que dice cuál toca según lo que esté puesto); v(), lo que marca ahora; B(), sus cuerpos; m(), del marco del aparato (en metros) a la escena; gr, si es un aparato grande. Si está dibujada en el cuerpo de otro, z, los cilindros [desde, hasta, radio] que ocupa a lo largo de su eje. Si es un cable, H() y c(), su haz y su curva, y red si cuelga por detrás de la mesa: se rodea solo lo que va por encima
-// AYL[id], una parte. a, su aparato; t, d, i y v, como arriba. Dónde está, en milímetros del marco del aparato: b, una caja [x0, y0, z0, x1, y1, z1], o varias; r, algo redondo [x, y, radio, z0, z1], con el eje hacia fuera; r3, algo redondo de pie [x, y, z, radio, alto]; s, un sector de corona [x, y, radios, ángulos]; o f(p), una función que, con el punto señalado (en metros), dice su zona. mi, a partir de cuántos puntos de la imagen por milímetro se distingue
-const AYP={},AYL={},ayV=(s,n)=>'<i>'+s+'</i>'+(n?'<sub>'+n+'</sub>':''),ayC=(x,y,w,h,z1=3,z0=0)=>[x-w/2,y-h/2,z0,x+w/2,y+h/2,z1],ayR=(x,y,r,z1=3,z0=0)=>[x,y,r,z0,z1];
-const ayPon=(a,L)=>{for(const k in L)AYL[a+'.'+k]=Object.assign({a},L[k])};
-/* ----- la fuente universal. p: d, qué hace en esta práctica ----- */
-function ayFue(O,p){AYP.src={gr:1,n:'Fuente de alimentación',m:()=>mul(O.W,O.F),B:()=>[O.g],t:'Fuente de alimentación',d:p.d};const m=q=>q*1000,D=m(FF.D),[cx,cy]=FF.ac.map(m);
- ayPon('src',{v:{r:ayR(m(FF.V[0]),m(FF.V[1]),17.5,16),t:'Mando de la tensión',d:'Fija la tensión de salida, de 0 a 18 V. Su escala solo orienta: el valor bueno es el que mide el polímetro. Una vez elegida no se toca, porque todas las medidas dependen de ella.'},
-  a:{r:ayR(m(FF.A[0]),m(FF.A[1]),17.5,16),t:'Límite de corriente',d:'Es la mayor corriente que la fuente deja salir, para proteger el circuito. Aquí pasan solo unos miliamperios, así que no llega a actuar. Con el mando a cero, la fuente no da nada.'},
-  la:{r:ayR(m(FF.A[0]),m(FF.A[1])+24,2.6,2),t:'Piloto del límite',d:'Se enciende en rojo cuando el circuito pide más corriente de la que deja pasar el mando de debajo. Entonces la fuente baja su tensión.'},
-  on:{r:ayR(cx,cy+31.1,2.8,2),v:()=>O.sinRed?'NO':'SÍ',t:'Piloto de encendido',d:'En verde, la fuente está conectada a la red. El interruptor está detrás.'},
-  p:{b:ayC(m(FF.p[0]),m(FF.p[1])+4,17,20,30),t:'Borne positivo',d:'De aquí sale la corriente hacia el circuito. Lo que se mueve por los cables son electrones, que tienen carga negativa y van al revés: entran en la fuente por este borne.'},
-  n:{b:ayC(m(FF.n[0]),m(FF.n[1])-4,17,18,30),t:'Borne negativo',d:'Aquí vuelve la corriente y el circuito se cierra. Los electrones no se gastan: salen por este borne tantos como entran por el rojo. Lo que les da la fuente es energía.'},
-  t:{r:ayR(m(FF.t[0]),m(FF.t[1]),7.4,4),t:'Toma de tierra',d:'Está unida a la caja de la fuente y a la tierra del edificio. Es una protección: el circuito no la necesita, y queda libre.'},
-  ac:{b:[ayC(cx,cy,48,44,16),ayC(m(FF.a[0]),(m(FF.a[1])+m(FF.b[1]))/2,14,34,4)],t:'Salida de tensión alterna',d:'Da tensión alterna, de 2 a 15 V según la toma en la que se ponga el puente negro. En esta práctica no se usa: el circuito necesita tensión continua.'},
-  dis:{r:ayR(m(FF.dis[0]),m(FF.dis[1]),7.2,8),t:'Protección de la alterna',d:'Este botón salta y corta la salida de alterna si se le piden más de 5 A. Para volver a usarla hay que apretarlo.'},
-  rej:{b:[-80,m(FF.H)-3,-D+14,80,m(FF.H)+4,-16],t:'Rejillas',d:'Al convertir en continua la tensión alterna del enchufe, una parte de la energía se pierde en calor. Sale por estas ranuras, y por eso no se deben tapar.'},
-  red:{b:[30,44,-D-46,92,96,-D+2],t:'Conexión a la red',d:'Aquí están el interruptor, el cable y el fusible: un hilo fino que se funde y corta el paso si entra demasiada corriente.'}})}
-/* ----- un polímetro. a: su clave; p: n, qué polímetro es; t y d, qué mide en esta práctica (o funciones, si cambia); b: textos propios de sus bornes ----- */
-const ayPL=O=>{const s=O.L.s;if(!s||s==='off')return 'apagado';const [sg,c,dp,,un]=s.split('|');let t='',q=+dp;for(let i=0;i<4;i++){t+=c[i];if(i===q)t+=','}t=t.trim();return c.trim()==='1'&&q<0&&c[0]==='1'?'fuera de alcance':sg+t+' '+un};
-const AYPO={DCV:['Tensión continua','Para la tensión de una pila o de una fuente. El polímetro se conecta en paralelo: toca dos puntos del circuito sin cortar nada.'],ACV:['Tensión alterna','Para una tensión que cambia de signo sin parar, como la del enchufe. Da su valor eficaz: la tensión continua que calentaría lo mismo una resistencia.'],ACA:['Corriente alterna','Da el valor eficaz de una corriente que cambia de sentido sin parar. El cable va entonces en el borne de 10 A.'],DCA:['Corriente continua','El polímetro se conecta en serie: se corta el circuito y se hace pasar la corriente por él, entrando por mA y saliendo por COM.'],CAP:['Capacidad','Para un condensador suelto y descargado. El polímetro lo carga un poco y mira cuánta tensión coge: cuanta menos coge, más capacidad tiene.'],IND:['Autoinducción','Para una bobina suelta. El polímetro hace pasar por ella una pequeña corriente alterna y mide la tensión que aparece.'],OHM:['Resistencia','El polímetro hace pasar una corriente pequeña y conocida con su propia pila, y mide la tensión que aparece. Por eso se mide siempre sin ninguna otra fuente conectada.']};
-function ayPol(a,O,p){AYP[a]={gr:1,n:p.n,m:()=>O.M,B:()=>[O.g],t:p.t,d:p.d,i:p.i,v:()=>ayPL(O)};const J=PO.J,ys=PO.ys*1000,b=p.b||{},bo=(j,t,d)=>({b:ayC(J[j]*1000,ys,17,17,O.cl[j]?30:3),t,d:b[j]||d}),L={
-  lcd:{b:ayC(0,152.6,74,39.2,1),v:()=>ayPL(O),t:'Pantalla',d:'Da el valor y su unidad. El error de la lectura es una unidad de su última cifra. Si solo queda un 1 a la izquierda, la medida no cabe en el alcance elegido.'},
-  on:{b:ayC(-32,129.8,12.5,7.5,2),t:'Encendido',d:'Enciende y apaga el polímetro. Funciona con una pila de 9 V, así que se apaga al terminar.'},
-  sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector',d:'Elige qué se mide y el alcance, que es la mayor lectura que cabe. Conviene el más pequeño en el que quepa la medida, porque es el que da más cifras.'},
-  b10:bo('10A','Borne de 10 A','Para corrientes grandes, de hasta 10 A. Aquí no se usa.'),
-  bmA:bo('mA','Borne de miliamperios','Para corrientes de hasta 200 mA. Por dentro, la corriente atraviesa una resistencia muy pequeña, y el polímetro mide la tensión que cae en ella. Lo protege un fusible.'),
-  bC:bo('COM','Borne común','Se usa en todas las medidas. En las de tensión es la referencia: la pantalla da la del otro borne respecto a este, y si se cambian los dos cables sale la misma lectura con signo menos.'),
-  bV:bo('V','Borne de tensiones y resistencias','Entre este borne y COM, el polímetro tiene 10 MΩ. Al medir una tensión deja pasar tan poca corriente que el circuito casi no lo nota.'),
-  por:{b:[-28,14,-46,28,170,-38],t:'Tapa de la pila y pata',d:'La pata lo deja inclinado para leerlo bien. Detrás de la tapa están la pila y los fusibles que protegen los bornes de corriente.'}};
+/* ================= la ayuda: dónde está cada parte de los aparatos que comparten las prácticas de este bloque ================= */
+// Aquí solo va el sitio de cada parte y su nombre. Lo que se dice de ella lo pone cada práctica en su ayu.js, porque lo que el alumno quiere saber es qué papel tiene en esa práctica: qué se mide con ella, cuándo se usa y qué pasa si se toca. Lo que una práctica no nombra no se explica: al señalarlo sale el aparato entero. ayCir (cir_ayu.js) lo pasa todo a la ayuda común a los bloques, tfe_ayu.js
+// Un texto es una cadena; [título, texto], o {t, d, i, v, si}: d puede ser una lista, con i(), que dice cuál toca según lo que esté puesto; v(), lo que se escribe a la derecha; si(), cuándo se explica. Dos partes con la misma explicación van juntas, separadas por un espacio: 'y0 y1'
+// AYP[a], un aparato o una pieza suelta: B(), sus cuerpos; m(), del marco del aparato (en metros) a la escena; gr, si es un aparato grande; n, qué es, en pequeño, encima del título. Si está dibujada en el cuerpo de otro, z, los cilindros [desde, hasta, radio] que ocupa a lo largo de su eje. Si es un cable, H() y c(), su haz y su curva
+// AYL[id], una parte del aparato a. Dónde está, en milímetros del marco del aparato: b, una caja [x0, y0, z0, x1, y1, z1], o varias; r, algo redondo [x, y, radio, z0, z1], con el eje hacia fuera; r3, algo redondo de pie [x, y, z, radio, alto]; s, un sector de corona [x, y, radios, ángulos]; zs, varias de estas; o f(p), una función que, con el punto señalado (en metros), dice su zona. mi, a partir de cuántos puntos de la imagen por milímetro se distingue
+const AYP={},AYL={},ayV=(s,n)=>'<i>'+s+'</i>'+(n?'<sub>'+n+'</sub>':''),ayC=(x,y,w,h,z1=3,z0=0)=>[x-w/2,y-h/2,z0,x+w/2,y+h/2,z1],ayR=(x,y,r,z1=3,z0=0)=>[x,y,r,z0,z1],ayTx=x=>typeof x==='string'?{d:x}:Array.isArray(x)?{t:x[0],d:x[1]}:x;
+// L, los sitios de las partes de a; T, lo que la práctica dice de ellas
+const ayPon=(a,L,T={})=>{for(const k in T){const n=k.split(' '),q=n.map(j=>L[j]);if(q.some(x=>!x))throw Error('ayuda: no hay '+a+'.'+k);AYL[a+'.'+n[0]]=Object.assign({a},q[0],n[1]?{zs:q}:{},ayTx(T[k]))}};
+// una pieza suelta: sus cuerpos y su texto
+const aySue=(id,B,T)=>{AYP[id]=Object.assign({B},ayTx(T))};
+// un cable: su haz, su nombre en él y su texto
+const ayCab=(id,H,k,T)=>{AYP[id]=Object.assign({H:()=>H,c:()=>H.c[k]},ayTx(T))};
+// con el botón naranja encendido, a cada texto se le añade lo que se ve
+const ayAu=(T,s)=>{const q=Object.assign({},ayTx(T)),D=[].concat(q.d),i=q.i;q.d=[...D,...D.map(t=>t+' '+s)];q.i=()=>(i?i():0)+(AUGON?D.length:0);return q};
+const AYCOR='Los destellos van hacia donde va la corriente, y más deprisa cuanta más pasa.';
+/* ----- la fuente universal ----- */
+function ayFue(O,A,T){AYP.src=Object.assign({gr:1,n:'Fuente de alimentación',t:'Fuente de alimentación',m:()=>mul(O.W,O.F),B:()=>[O.g]},ayTx(A));const m=q=>q*1000,[cx,cy]=FF.ac.map(m);
+ ayPon('src',{v:{r:ayR(m(FF.V[0]),m(FF.V[1]),17.5,16),t:'Mando de la tensión'},a:{r:ayR(m(FF.A[0]),m(FF.A[1]),17.5,16),t:'Límite de corriente'},la:{r:ayR(m(FF.A[0]),m(FF.A[1])+24,2.6,2),t:'Piloto del límite'},
+  p:{b:ayC(m(FF.p[0]),m(FF.p[1])+4,17,20,30),t:'Salida de tensión continua'},n:{b:ayC(m(FF.n[0]),m(FF.n[1])-4,17,18,30)},ac:{b:[ayC(cx,cy,48,44,16),ayC(m(FF.a[0]),(m(FF.a[1])+m(FF.b[1]))/2,14,34,4)],t:'Salida de tensión alterna'}},T)}
+/* ----- un polímetro. a: su clave ----- */
+const ayEr=O=>{const s=O.L.s;if(!s||s==='off')return '';const [,c,dp,,un]=s.split('|'),n=+dp<0?0:3-dp;return c.trim()==='1'&&+dp<0&&c[0]==='1'?'':'± '+Math.pow(10,-n).toFixed(n).replace('.',',')+' '+un}; // el error de la lectura: una unidad de su última cifra
+function ayPol(a,O,A,T){AYP[a]=Object.assign({gr:1,m:()=>O.M,B:()=>[O.g]},ayTx(A));const J=PO.J,ys=PO.ys*1000,bo=(j,t)=>({b:ayC(J[j]*1000,ys,17,17,O.cl[j]?30:3),t}),L={
+  lcd:{b:ayC(0,152.6,74,39.2,1),v:()=>ayEr(O),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
+  b10:bo('10A','Borne de 10 A'),bmA:bo('mA','Borne mA'),bC:bo('COM','Borne COM'),bV:bo('V','Borne de tensiones y resistencias')};
  // los sectores del selector: cada función, con los alcances que tiene
- const g={};for(const q of POD)(g[q.fn]=g[q.fn]||[]).push(q);for(const f in g){const A=g[f],e=POD.st*.52*DEG;L['s'+f]={s:[PO.cx*1000,PO.cy*1000,16.8,35.6,A[0].an*DEG-e,A[A.length-1].an*DEG+e],v:()=>podP(O.pos).fn===f?'elegida':'',t:AYPO[f][0],d:AYPO[f][1]}}
- ayPon(a,L)}
-/* ----- la placa de inserción. nu: puntos del circuito, {id: {c: columnas, h: 'f' (la mitad de detrás) o 'a' (la de delante), t, d}} ----- */
+ const g={};for(const q of POD)(g[q.fn]=g[q.fn]||[]).push(q);for(const f in g){const A=g[f],e=POD.st*.52*DEG;L['s'+f]={s:[PO.cx*1000,PO.cy*1000,16.8,35.6,A[0].an*DEG-e,A[A.length-1].an*DEG+e]}}
+ ayPon(a,L,T)}
+/* ----- la placa de inserción. N: los puntos del circuito, {id: {c: columnas, h: 'f' (la mitad de detrás) o 'a' (la de delante)} o {ti: [lado, fila]}, una tira larga} ----- */
 const ayCol=(c,h)=>{const x=PI.x(c),z=['e','a','j','f'].map(f=>PI.z(f)),[a,b]=h==='a'?[z[0],z[1]]:[z[2],z[3]];return zCaja(x-.00127,x+.00127,PI.H-.0012,PI.H+.0004,a-.00127,b+.00127)},ayTir=(s,i)=>{const z=s*PI.zt[i],x=29.5*PI.p+.00127;return zCaja(-x,x,PI.H-.0012,PI.H+.0006,z-.00127,z+.00127)};
-function ayPla(O,nu={},o={}){AYP.pla={gr:1,n:'Placa de inserción',m:()=>O.W,B:()=>[O.B],b:[-86.4,-1,-33.6,86.4,9.1,33.6],t:'Placa de inserción',d:o.d||'Sirve para montar circuitos sin soldar. Bajo los agujeros hay láminas de metal con muelles que aprietan las patillas: todo lo que toca la misma lámina queda unido, como un solo punto del circuito.'};
+function ayPla(O,A,N,T){AYP.pla=Object.assign({gr:1,n:'Placa de inserción',t:'Placa de inserción',m:()=>O.W,B:()=>[O.B],b:[-86.4,-1,-33.6,86.4,9.1,33.6]},ayTx(A));
  // qué agujeros hay bajo un punto de la placa: {c, columna; h, mitad} o {ti: [lado, fila]}, una tira larga. De lejos no se distinguen, y se habla de la placa entera
  const v=V3(),hu=p=>{const [x,y,z]=p,a=Math.abs(z);if(Math.abs(x)>.0812||y<.0065||a<.0025||AYU.ppmm(v.set(x,y,z).applyMatrix4(O.W))<3)return null;return a>.0194?{ti:[z<0?-1:1,a>.0258?1:0]}:{c:cl(Math.round(x/PI.p+30.5),-1,62),h:z<0?'f':'a'}},
-  es=(q,u)=>q.ti?!!u.ti&&u.ti[0]===q.ti[0]&&u.ti[1]===q.ti[1]:!!u.c&&u.h===q.h&&q.c.includes(u.c),otro=u=>!Object.values(nu).some(q=>es(q,u)),
- L={col:{f:p=>{const u=hu(p);return u&&!u.ti&&otro(u)?ayCol(u.c,u.h):null},t:'Media columna',d:'Los cinco agujeros están unidos por dentro con una lámina de metal. Lo que se enchufa en ellos queda conectado, sin más cables.'},
-  tira:{f:p=>{const u=hu(p);return u&&u.ti&&otro(u)?ayTir(...u.ti):null},t:'Tira larga',d:'Sus agujeros están unidos por dentro a lo largo de la placa. Suele llevar la alimentación a todo el circuito; esta queda libre.'},
-  ran:{b:[-80,1.4,-1.2,80,8.7,1.2],mi:3,t:'Ranura central',d:'Separa las dos mitades de cada columna, que no están unidas. Está pensada para los chips, que se ponen a caballo, con una fila de patillas en cada lado.'}};
- for(const k in nu){const q=nu[k];L[k]={t:q.t,d:q.d,i:q.i,f:p=>{const u=hu(p);return u&&es(q,u)?q.ti?ayTir(...q.ti):q.c.map(c=>ayCol(c,q.h)):null}}}ayPon('pla',L)}
-// el puente que une las dos columnas del punto A
-const ayPue=d=>ayPon('pla',{pue:{b:[PI.x(47.6)*1000,PI.H*1000+.9,PI.z('h')*1000-1.6,PI.x(54.4)*1000,PI.H*1000+7.6,PI.z('h')*1000+1.6],t:'Puente',d}});
-/* ----- resistencias de carbón: sus anillos y su valor ----- */
-const AYCO=['negro','marrón','rojo','naranja','amarillo','verde','azul','violeta','gris','blanco'],ayOh=R=>R>=1000?String(R/1000).replace('.',',')+' kΩ':R+' Ω',
- ayTa=R=>{const [a,b,e]=piBan(R);return 'Anillos '+AYCO[a]+' ('+a+'), '+AYCO[b]+' ('+b+') y '+AYCO[e]+' ('+['sin ceros','un cero','dos ceros','tres ceros','cuatro ceros'][e]+'): '+String(R).replace(/\B(?=(\d{3})+$)/g,R>9999?' ':'')+' Ω. El dorado avisa de que el valor real se puede apartar hasta un 5 %.'};
-/* ----- la caja de décadas. O: la caja; p: qué hace en la práctica (d) y qué llega a sus bornes ----- */
-function ayCaj(O,p){const X=i=>CDu(CD.bo[i]),Z=CDv(CD.vb),y=CD.yp,L={};AYP.caj={gr:1,n:'Caja de décadas',m:()=>O.W,B:()=>[O.B,O.S],t:'Caja de décadas',d:p.d,i:p.i};
- O.J.forEach(([f,c],i)=>{const x=CDu(CD.u[c]),z=CDv(CD.v[f]),r=(f+1)*DEC[c];L['i'+i]={b:[x-4.6,y-.4,z+3.6,x+4.6,y+6,z+16.4],v:()=>O.on[i]?'DENTRO':'FUERA',t:'Interruptor de '+(r>=1e6?r/1e6+' MΩ':r>=1e3?r/1e3+' kΩ':r+' Ω'),d:'Arriba, en FUERA, hace de cable: la corriente se salta su resistencia. Abajo, en DENTRO, ese atajo se abre: la corriente tiene que atravesarla, y su valor se suma al de las demás.'}});
- ayPon('caj',Object.assign(L,{pre:{b:[-46,y-.4,CDv(17.6),46,y+.6,CDv(22.4)],mi:1.6,t:'Precisión de la caja',d:'Cada resistencia de dentro se aparta como mucho un 1 % de su valor. Los contactos de los interruptores y los hilos añaden unos 0,3 Ω, que solo se notan con valores pequeños.'},
-  bt:{r3:[X(1),y,Z,6.4,22],t:'Borne de tierra',d:'Está unido a la tierra de la caja, no a las resistencias. Aquí queda libre.'},bn:{r3:[X(0),y,Z,6.4,20],t:'Borne negro',d:p.bn},br:{r3:[X(2),y,Z,6.4,20],t:'Borne rojo',d:p.br,i:p.ir}}))}
+  es=(q,u)=>q.ti?!!u.ti&&u.ti[0]===q.ti[0]&&u.ti[1]===q.ti[1]:!!u.c&&u.h===q.h&&q.c.includes(u.c),otro=u=>!Object.values(N).some(q=>es(q,u)),
+ L={col:{f:p=>{const u=hu(p);return u&&!u.ti&&otro(u)?ayCol(u.c,u.h):null},t:'Media columna'},ran:{b:[-80,1.4,-1.2,80,8.7,1.2],mi:3,t:'Ranura central'},
+  pue:{b:[PI.x(47.6)*1000,PI.H*1000+.9,PI.z('h')*1000-1.6,PI.x(54.4)*1000,PI.H*1000+7.6,PI.z('h')*1000+1.6],t:'Puente'}}; // el puente que une las dos columnas del punto A
+ for(const k in N){const q=N[k];L[k]={f:p=>{const u=hu(p);return u&&es(q,u)?q.ti?ayTir(...q.ti):q.c.map(c=>ayCol(c,q.h)):null}}}ayPon('pla',L,T)}
+/* ----- resistencias de carbón: lo que dicen sus anillos ----- */
+const AYCO=['negro','marrón','rojo','naranja','amarillo','verde','azul','violeta','gris','blanco'],ayOh=R=>R>=1000?String(R/1000).replace('.',',')+' kΩ':R+' Ω',ayMi=v=>String(v).replace(/\B(?=(\d{3})+$)/g,v>9999?' ':''),
+ ayTa=R=>{const [a,b,e]=piBan(R);return 'Sus anillos, '+AYCO[a]+', '+AYCO[b]+' y '+AYCO[e]+', dicen '+ayMi(R)+' Ω.'};
+/* ----- la caja de décadas. S(r, puesto): lo que se dice de un interruptor de r ohmios ----- */
+function ayCaj(O,A,S,T){const X=i=>CDu(CD.bo[i]),Z=CDv(CD.vb),y=CD.yp,L={},R={};AYP.caj=Object.assign({gr:1,n:'Caja de décadas',t:'Caja de décadas',m:()=>O.W,B:()=>[O.B,O.S]},ayTx(A));
+ O.J.forEach(([f,c],i)=>{const x=CDu(CD.u[c]),z=CDv(CD.v[f]),r=(f+1)*DEC[c],n=r>=1e6?r/1e6+' MΩ':r>=1e3?r/1e3+' kΩ':r+' Ω';L['i'+i]={b:[x-4.6,y-.4,z+3.6,x+4.6,y+6,z+16.4],v:()=>O.on[i]?'DENTRO':'FUERA',t:'Interruptor de '+n};R['i'+i]=S(n,()=>O.on[i])});
+ ayPon('caj',Object.assign(L,{pre:{b:[-46,y-.4,CDv(17.6),46,y+.6,CDv(22.4)],mi:1.6,t:'Precisión de la caja'},bt:{r3:[X(1),y,Z,6.4,22],t:'Borne de tierra'}}),Object.assign(R,T))}

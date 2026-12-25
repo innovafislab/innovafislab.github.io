@@ -1,33 +1,50 @@
 /* ================= la ayuda de esta práctica ================= */
-// El formato, en common/cir_ayt.js; osciloscopio, generador y sondas, en common/cir_ayo.js
-{const VC=ayV('V','C'),VR=ayV('V','R'),pp=()=>S.p;
-ayOsc(OS,()=>S.o,{d:'Dibuja dos tensiones a la vez: en amarillo, la del generador; en azul, la del componente que se mide. Así se ve cuánto tarda el condensador en seguir al generador.',
- ch1:'Aquí llega la tensión del generador. La entrada tiene 1 MΩ, mil veces más que la resistencia del circuito: se lleva tan poca corriente que la carga del condensador casi no lo nota.',
- ch2:'Aquí llega la tensión del componente que está unido a la masa. Dentro del aparato, la masa de los dos canales es la misma: por eso el canal 2 no puede medir el otro componente.'});
-ayGen(GE,()=>S.g,{d:'Su onda cuadrada salta de un valor a otro sin parar. Es como conectar una pila y darle la vuelta una y otra vez: el condensador se carga y se descarga muchas veces por segundo, y se puede ver en la pantalla.',
- ch1:'De aquí sale la señal. Por dentro lleva 50 Ω en serie: justo después de cada salto, cuando pasa más corriente, una parte de la tensión se queda en ellos, y por eso la onda no sube de golpe del todo.'});
-ayBif(BIF);
-ayPla(PLA,{e:{c:[NUD[0]],h:'f',t:'Entrada',i:pp,d:['Una misma lámina une la pinza roja, una patilla de la resistencia y la sonda amarilla: por eso el canal 1 ve la tensión del generador.','Una misma lámina une la pinza roja, una patilla del condensador y la sonda amarilla: por eso el canal 1 ve la tensión del generador.']},
- u:{c:[NUD[1]],h:'f',t:'Unión de los dos componentes',i:pp,d:['Aquí toca la sonda azul. La tensión entre este punto y la masa es la del condensador.','Aquí toca la sonda azul. La tensión entre este punto y la masa es la de la resistencia.']},
- m:{c:[NUD[2]],h:'f',t:'Masa',d:'Es el punto de 0 V. Aquí se juntan la pinza negra del generador y las masas de las dos sondas: por dentro de los aparatos ya están unidas, así que tienen que ir al mismo sitio.'}});
+// Primero, qué papel tiene cada cosa en la práctica; cómo es por dentro, al final y solo si ayuda. El formato, en common/cir_ayt.js; osciloscopio, generador y sondas, en common/cir_ayo.js
+{const V=ayV,VC=V('V','C'),VR=V('V','R'),VI=V('V','i'),VF=V('V','f'),R='<i>R</i>',C='<i>C</i>',T='<i>t</i>',TA='<i>τ</i>',pp=()=>S.p; // pp: 0, se mide el condensador; 1, la resistencia
+ayOsc(OS,()=>S.o,{i:pp,d:['Enseña la carga del condensador, que dura unos milisegundos y no se podría seguir con un polímetro. En amarillo, la tensión del generador; en azul, la del condensador, '+VC+', que es la curva que se mide.','Enseña ahora la tensión de la resistencia, '+VR+', en azul. Es la corriente multiplicada por '+R+': por eso esta curva dice cómo cambia la corriente mientras se carga el condensador.']},{
+ pan:{i:pp,d:['Aquí se hace la medida. En el salto de la onda amarilla empieza una carga: la azul, '+VC+', sube desde '+VI+' hasta '+VF+', deprisa al principio y cada vez más despacio. Lo rápido que sube es lo que dice '+TA+'.','Cada vez que salta la onda amarilla, la azul, '+VR+', da un pico y baja hacia cero: al principio pasa mucha corriente, y cuando el condensador está cargado, ninguna.']},
+ v0:'Cuántos voltios vale cada cuadro para la onda amarilla, la del generador. Aquí esa onda solo hace falta para ver en qué momento empieza cada carga.',
+ y0:'Sube o baja la onda amarilla. Sirve para separarla de la azul y ver bien las dos.',
+ v1:{i:pp,d:['Cuántos voltios vale cada cuadro para la onda azul, la de '+VC+'. Conviene que la subida ocupe casi toda la altura: el error de cada lectura es esta escala dividida entre 25.','Cuántos voltios vale cada cuadro para la onda azul, la de '+VR+'. Sus picos llegan a casi 2 V hacia cada lado, el doble que la de '+VC+', y puede hacer falta otra escala.']},
+ y1:'Sube o baja la onda azul, para que la curva quepa entera con una escala que la agrande más. El 2 azul de la izquierda marca sus cero voltios.',
+ hs:'Cuánto tiempo vale cada cuadro. La carga dura unas cinco veces '+TA+', unos 5 ms, y tiene que verse entera. El error de '+T+' es esta escala dividida entre 50.',
+ 'hp hor':'Corre las dos ondas hacia los lados. Con el comienzo de la carga a la izquierda de la pantalla cabe toda la curva, y los tiempos se cuentan desde ahí.',
+ tl:'Hace que la imagen esté quieta. El osciloscopio empieza a dibujar cuando la onda amarilla cruza este nivel, es decir, en el salto: así cada carga cae justo encima de la anterior.',
+ tme:'Elige con qué salto empieza el dibujo. Con el que sube se ve primero una carga, y con el que baja, una descarga, que también hay que medir.',
+ 'm cur':['Cursores','Leen la curva. En modo seguimiento, cada uno va por la onda azul: el <i>a</i> se pone donde empieza la carga, el <i>b</i> se lleva a cada punto, y debajo salen su tiempo y su tensión.'],
+ sk:'Cada una cambia la casilla que tiene al lado en la pantalla. En el menú de los cursores, por ejemplo, se elige el modo seguimiento y el canal por el que van, que aquí es el 2.',
+ med:'El osciloscopio calcula solo la frecuencia y las alturas de las ondas, y sirve para comprobar que están como pide la práctica. '+TA+' no lo da: hay que sacarlo de la curva.',
+ auto:'Elige solo las escalas. Sirve para volver a empezar si se pierden las ondas; después hay que ajustarlas a mano, para que la curva de carga ocupe la mayor parte de la pantalla.',
+ run:'En rojo, la imagen se queda fija, y los nueve puntos se leen con calma en una misma curva. En verde vuelve a medir.',
+ adq:'Con el promedio se juntan varias cargas seguidas. Como son todas iguales, la curva no cambia y el ruido sí se reduce. Se nota sobre todo al final, donde casi no sube.',
+ 'c0 c1':['Teclas de los canales','Encienden y apagan cada onda, y abren su menú: la 1 es la del generador, y la 2, la del componente que se mide.'],
+ ch1:'Aquí llega la tensión del generador. Hace falta para saber en qué instante salta, que es cuando empieza la carga y se pone '+T+' = 0.',
+ ch2:{i:pp,d:['Aquí llega la tensión del condensador. El osciloscopio solo mide respecto a la masa, que comparte con el generador: por eso este canal solo puede ver el componente que está unido a ella.','Aquí llega la tensión de la resistencia. Para verla ha habido que cambiar de sitio los dos componentes: este canal solo puede ver el que está unido a la masa.']}});
+ayGen(GE,()=>S.g,'Carga y descarga el condensador. Da una onda cuadrada, que salta entre −1 V y 1 V, y en cada salto empieza una carga o una descarga. Se repiten cien veces por segundo, y por eso se pueden ver en la pantalla.',{
+ pan:'Dice lo que se ha puesto. La práctica pide una onda cuadrada de 50 Hz y 2 Vpp, de pico a pico. Entre un salto y el siguiente pasan 10 ms, unas diez veces '+TA+': al condensador le da tiempo a cargarse del todo.',
+ 'k fle sk':['Rueda, flechas y teclas','Cambian la frecuencia y la amplitud, que en esta práctica ya están puestas. Si se sube mucho la frecuencia, la onda salta antes de que termine la carga, y la curva no llega a ser horizontal.'],
+ onda:'Tiene que ser cuadrada: la tensión salta de golpe y después no cambia, como la '+V('V',0)+' de las ecuaciones. Con un seno cambiaría todo el tiempo, y no habría una carga que medir.',
+ 'ch1 c0':'De aquí sale la señal. Dentro hay una resistencia de 50 Ω: justo después del salto, cuando pasa más corriente, se queda con una parte de la tensión, y por eso la onda amarilla no sube del todo de golpe.'});
+/* ----- la placa ----- */
+ayPla(PLA,{t:'Placa con el circuito',i:pp,d:['Aquí están en serie la resistencia y el condensador. La corriente entra por la resistencia, va cargando el condensador y vuelve al generador por la pinza negra.','Son los mismos dos componentes, con el orden cambiado. La corriente es la misma que antes, y ahora la resistencia está unida a la masa, donde el canal 2 puede medirla.']},{e:{c:[NUD[0]],h:'f'},u:{c:[NUD[1]],h:'f'},m:{c:[NUD[2]],h:'f'}},{
+ e:['Entrada del circuito','Aquí entra la corriente del generador. La sonda amarilla toca esta misma columna, que está unida por dentro: así el canal 1 ve cuándo salta la tensión.'],
+ u:{t:'Unión de los dos componentes',i:pp,d:['Aquí toca la sonda azul. La tensión entre este punto y la masa es la del condensador, '+VC+': la que se anota en la tabla.','Aquí toca la sonda azul. La tensión entre este punto y la masa es ahora la de la resistencia, '+VR+'.']},
+ m:['Masa','Son los 0 V: las dos tensiones se miden respecto a este punto. Aquí se juntan la vuelta del generador y las dos pinzas de masa de las sondas.'],
+ col:'Sus cinco agujeros están unidos por dentro: lo que se enchufa en una misma columna es el mismo punto del circuito. Este circuito solo necesita tres.'});
 /* ----- los dos componentes ----- */
-AYP.res={n:'Resistencia de carbón',B:()=>[PZR],t:'Resistencia',v:()=>'1 kΩ ± 5 %',d:'Frena a los electrones: cuanto mayor es, menos corriente pasa y más tarda en cargarse el condensador. Por dentro es una capa fina de carbón sobre un cilindro de cerámica, y se calienta cuando pasa corriente.'};
-AYP.con={n:'Condensador cerámico',m:()=>GC.matrixWorld,B:()=>[PZC],t:'Condensador',v:()=>'1 µF ± 10 %',d:'Dentro hay láminas de metal muy juntas, separadas por un aislante. Los electrones no lo atraviesan: se acumulan en unas láminas y se van de las otras, y entre ellas aparece una tensión, '+VC+'.'};
-ayPon('con',{cod:{b:[-3.2,PI.H*1000+7.4,-.2,3.2,PI.H*1000+11,2],mi:2.4,t:'El código 105',d:'Dice cuánto vale: 10 y cinco ceros, en picofaradios. Son 1 000 000 pF, es decir, 1 µF. La K avisa de que el valor real se puede apartar hasta un 10 %.'},
- pat:{b:[-SEP*1000-1.2,PI.H*1000+.3,-1.6,SEP*1000+1.2,PI.H*1000+5.8,1.6],t:'¿Cómo pasa la corriente?',d:'Por dentro del condensador no pasa ningún electrón, pero por cada uno que entra por una patilla sale otro por la otra. Cuando está cargado del todo no cabe más carga, y la corriente se para.'}});
-/* ----- sondas y pinzas ----- */
-aySon('s0',PLA,EXI.s0,0,{d:'Lleva al canal 1 la tensión del generador: la que hay entre su gancho y su pinza de masa. El aro amarillo dice de qué canal es.'});
-aySon('s1',PLA,EXI.s1,1,{i:pp,d:['del condensador, '+VC,'de la resistencia, '+VR].map(t=>'Lleva al canal 2 la tensión '+t+': la que hay entre su gancho y su pinza de masa. El aro azul dice de qué canal es.')});
-for(const i of[0,1])ayPi('n'+i,PLA,EXI['n'+i],.62,'Pinza de masa','Da al osciloscopio el punto de 0 V. Las dos masas van al mismo hilo: están unidas dentro del aparato, y si se pusieran en puntos distintos, los unirían como un cable.','Sonda del canal '+(i+1));
-ayPi('pr',PLA,EXI.r,1,'Pinza roja','Trae la señal del generador. Su tensión cambia de signo, y con ella, el sentido de la corriente: unas veces carga el condensador y otras lo descarga.','Cable del generador');
-ayPi('pk',PLA,EXI.k,1,'Pinza negra',['resistencia, condensador','condensador, resistencia'].map(t=>'Es la masa del generador. Por aquí vuelve la corriente y se cierra el circuito: generador, '+t+' y otra vez al generador.'),'Cable del generador',pp);
-/* ----- los cables ----- */
-const ca=(id,H,k,t,d)=>{AYP[id]={n:'Cable',H:()=>H,c:()=>H.c[k],t,d}};
-ca('wg',HG,'G','Cable del generador','Es coaxial: el hilo que lleva la señal va por dentro, y alrededor hay una malla unida a la masa. La malla lo protege del ruido eléctrico de la sala.');
-for(const i of[0,1])ca('ws'+i,HS,'S'+i,'Cable de la sonda '+(i+1),'Lleva la señal al canal '+(i+1)+'. También es coaxial: la malla que rodea al hilo es la masa, y no deja entrar el ruido eléctrico de la sala.');
-ca('wr',HP,'R','Hilo rojo','Es el hilo central del cable coaxial: el que lleva la señal.');
-ca('wk',HP,'K','Hilo negro','Es la malla del cable coaxial. Por él vuelve la corriente al generador.');
-for(const i of[0,1])ca('wm'+i,HM,'M'+i,'Cable de masa de la sonda '+(i+1),'Une la malla de la sonda con su pinza pequeña. Cuanto más corto es, menos ruido recoge.');
-ca('wo',HR,'O','Cable de red','Trae la corriente del enchufe. Su tercer hilo une la masa del osciloscopio a la tierra del edificio.');
-ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');AYP.wo.red=AYP.wn.red=1;
+aySue('res',()=>[PZR],{t:'Resistencia',v:()=>'1 kΩ ± 5 %',d:'Decide lo rápido que se carga el condensador: con más resistencia pasa menos corriente y tarda más. Su valor hace falta al final, para comparar '+TA+' con el producto '+R+C+'. '+ayTa(1000)});
+AYP.con=Object.assign({m:()=>GC.matrixWorld,B:()=>[PZC]},ayAu({t:'Condensador',v:()=>'1 µF ± 10 %',d:'Es lo que se carga. La corriente va dejando carga en él, y su tensión, '+VC+', crece con ella. Cuanto más cargado está, menos corriente entra: por eso la curva sube deprisa al principio y despacio al final.'},'Los signos son la carga de cada lado.'));
+ayPon('con',{cod:{b:[-3.2,PI.H*1000+7.4,-.2,3.2,PI.H*1000+11,2],mi:2.4},pat:{b:[-SEP*1000-1.2,PI.H*1000+.3,-1.6,SEP*1000+1.2,PI.H*1000+5.8,1.6]}},{
+ cod:['El código 105','Da el valor de '+C+' con el que se compara '+TA+' al final: 10 y cinco ceros, en picofaradios, es decir, 1 µF. La K avisa de que el valor real puede apartarse un 10 %.'],
+ pat:['¿Pasa corriente por el condensador?','Por dentro no pasa ningún electrón, pero por cada uno que entra por una patilla sale otro por la otra. Cuando está cargado del todo no entra ninguno más: la curva ya es horizontal.']});
+/* ----- los cables: del generador a las dos pinzas, y de la placa, por las sondas, al osciloscopio ----- */
+const cab=['Cable del generador','Lleva la señal del generador al circuito, por la pinza roja, y trae la corriente de vuelta, por la negra.'],
+ roj=ayAu(['Pinza roja','Por ella entra la corriente al circuito. Cuando la tensión del generador salta a positiva, carga el condensador en un sentido; cuando salta a negativa, lo descarga y lo carga al revés.'],AYCOR),
+ neg=ayAu({t:'Pinza negra',i:pp,d:['por la otra patilla del condensador','de la resistencia'].map(t=>'Cierra el circuito: por ella vuelve al generador la corriente que sale '+t+'. Sin este cable no habría carga. Es la masa, los 0 V.')},AYCOR),
+ son=[{t:'Sonda del canal 1',d:'Lleva al osciloscopio la tensión del generador, que en la pantalla es la onda amarilla. Su salto marca '+T+' = 0, el instante desde el que se cuentan todos los tiempos.'},{t:'Sonda del canal 2',i:pp,d:['Lleva al osciloscopio la tensión que se estudia, la del condensador, '+VC+': en la pantalla es la onda azul. Toca el punto en el que se unen los dos componentes.','Lleva al osciloscopio la tensión de la resistencia, '+VR+', que en la pantalla es la onda azul. No se ha movido: lo que ha cambiado es el componente que hay entre este punto y la masa.']}],
+ mas=['Pinza de masa de la sonda','Da al osciloscopio los 0 V. Las de las dos sondas van al mismo hilo que la pinza negra: dentro de los aparatos las masas están unidas, y en otro punto dejarían un componente en cortocircuito.'],
+ x='Se deja en × 1: así, lo que se lee en la pantalla es la tensión del circuito. En × 10 llegaría diez veces menor, y habría que indicarlo en el menú del canal.';
+AYP.bif=Object.assign({m:()=>BIF.W,B:()=>[BIF.B]},ayTx(cab));ayCab('wg',HG,'G',cab);
+for(const i of[0,1]){aySon('s'+i,PLA,EXI['s'+i],son[i],{x});ayCab('ws'+i,HS,'S'+i,son[i]);ayPi('n'+i,PLA,EXI['n'+i],.62,mas);ayCab('wm'+i,HM,'M'+i,mas)}
+ayPi('pr',PLA,EXI.r,1,roj);ayCab('wr',HP,'R',roj);ayPi('pk',PLA,EXI.k,1,neg);ayCab('wk',HP,'K',neg);
 ayCir(Object.assign({gen:'gen.k'},...DO.K.map(([k])=>({[k]:'osc.'+k}))))}
