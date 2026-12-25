@@ -2,6 +2,7 @@
   // Lo que se ve son imágenes hechas con la misma luz (img/recursos/mm-*.webp), a 2 puntos por unidad: el tablero con todo montado; lo que cambia de él (interruptores abiertos y apagados), encima; el multímetro; las 22 posiciones de su rueda; y las clavijas y las puntas. Encima se escribe lo que hay que leer.
   var SW = { J1: "S₁", J3: "S₂" }, DIR = "img/recursos/mm-";
   function foto(f, x, y, w, h, extra) { return '<image href="' + DIR + f + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (extra || "") + "/>"; }
+  function capa(id, f, x, y, w, h) { return '<g id="' + id + '">' + foto(f, x, y, w, h) + "</g>"; }
   function pad(id) {
     var p = PADS[id];
     return p.l ? '<text x="' + (p.x + (p.d || (p.r ? 16 : -15))) + '" y="' + (p.y - 13) + '" text-anchor="middle" font-size="20" ' + MATH + ' fill="' + INK + '">' + p.l + "</text>" : "";
@@ -55,7 +56,7 @@
   }
   function drawBoard() {
     var h = foto("placa", 0, 0, 834, 656);
-    h += foto("s1a", 232, 80, 150, 104, ' id="cJ1"') + foto("s2a", 232, 324, 150, 104, ' id="cJ3"') + foto("dcoff", 40, 218, 64, 34, ' id="cdcOn"') + foto("acoff", 40, 454, 64, 34, ' id="cacOn"');
+    h += capa("cJ1", "s1a", 232, 80, 150, 104) + capa("cJ3", "s2a", 232, 324, 150, 104) + capa("cdcOn", "dcoff", 40, 218, 64, 34) + capa("cacOn", "acoff", 40, 454, 64, 34);
     function title(t, y) { return '<text x="42" y="' + y + '" font-size="14" font-weight="700" letter-spacing=".06em" ' + SANS + ' fill="#6d634b">' + t + "</text>"; }
     h += title("CIRCUITO DE CONTINUA", 38) + title("CIRCUITO DE ALTERNA", 324) + title("COMPONENTES SUELTOS", 528);
     h += lbl(458, 166, "R₁", "10 Ω") + lbl(614, 184, "R₂", "12 Ω") + lbl(458, 404, "R₃", "1 kΩ") + lbl(614, 412, "R₄", "470 Ω");
@@ -75,7 +76,7 @@
   function posXY(i, r) { var a = (-90 + i * STEP) * Math.PI / 180; return [DC.x + r * Math.cos(a), DC.y + r * Math.sin(a)]; }
   function drawMeter() {
     var FT = "#1b2430", FA = "#a84c00";
-    var h = foto("poli", 818, 0, 422, 656) + '<svg id="kn" x="939" y="268" width="184" height="184" viewBox="0 0 184 184">' + foto("rueda", 0, 0, 1104, 736) + "</svg>";
+    var h = foto("poli", 818, 0, 422, 656) + '<svg id="kn" x="939" y="268" width="184" height="184" viewBox="0 0 184 184">' + foto("rueda", 0, 0, 1104, 736, ' data-g="no"') + "</svg>";
     var g = "";
     for (var i = 0; i < 4; i++) {
       var x0 = 928 + i * 51, y0 = 81, sp = segPoly(x0, y0);
@@ -118,7 +119,13 @@
   }
   // la rueda pasa por todas las posiciones que hay por el camino más corto
   var knAt = 0, knT = null;
-  function knPon(i) { knAt = i; $("kn").setAttribute("viewBox", (i % 6) * 184 + " " + Math.floor(i / 6) * 184 + " 184 184"); }
+  function knPon(i) { knAt = i; $("kn").setAttribute("viewBox", (i % 6) * 184 + " " + Math.floor(i / 6) * 184 + " 184 184"); knCerca(); }
+  // de cerca, cada posición de la rueda tiene su imagen grande; se pide al llegar a ella y se pone encima de la otra
+  var knG = {};
+  function knCerca() {
+    var i = st.dial, f = "rueda" + (i < 10 ? "0" : "") + i + "-g", q; if (!ZM || !ZM.cerca() || knG[i]) return; knG[i] = 1;
+    q = new Image(); q.onload = function () { $("kn").insertAdjacentHTML("beforeend", foto(f, (i % 6) * 184, Math.floor(i / 6) * 184, 184, 184)); }; q.src = DIR + f + ".webp";
+  }
   function setKnob() {
     if (knT) clearInterval(knT);
     var d = ((st.dial - knAt) % NPOS + NPOS) % NPOS, s = d > NPOS / 2 ? -1 : 1;
@@ -132,12 +139,12 @@
   var TILT = 16 * Math.PI / 180, CBL = null;
   function probeEnd(pr) { return [pr.x + Math.sin(TILT) * 95, pr.y - Math.cos(TILT) * 95]; }
   function creaCables() {
-    // de abajo arriba: sombra (tres trazos anchos y tenues), borde oscuro, color, parte clara y brillo
-    var h = "", C = { black: { c: "#26292d", o: "#08090a", l: "#5a6068", n: "n" }, red: { c: "#c4271f", o: "#6d120d", l: "#ee6455", n: "r" } };
+    // de abajo arriba: sombra; del borde oscuro al color; y, corridos hacia la luz, los tonos claros y el brillo
+    var h = "", C = { black: { b: ["#08090a", "#111315", "#1b1d20", "#26292d"], l: "#5a6068", n: "n" }, red: { b: ["#6d120d", "#8c1913", "#a92019", "#c4271f"], l: "#ee6455", n: "r" } };
     function tr(col, w, op, dx, dy) { return '<path stroke="' + col + '" stroke-width="' + w + '"' + (op ? ' stroke-opacity="' + op + '"' : "") + (dx || dy ? ' transform="translate(' + dx + " " + dy + ')"' : "") + "/>"; }
     ["black", "red"].forEach(function (k) {
       var c = C[k];
-      h += '<g id="cb' + k + '" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">' + tr("#0b0e12", 17, .055, 6, 8) + tr("#0b0e12", 13, .075, 5.4, 7.2) + tr("#0b0e12", 9, .11, 4.6, 6.2) + tr(c.o, 10) + tr(c.c, 7.8) + tr(c.l, 4.6, .22, -.9, -1) + tr(c.l, 2.8, .42, -1.3, -1.5) + tr("#fff", 1, .45, -1.8, -2.1) + "</g>";
+      h += '<g id="cb' + k + '" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none">' + '<path stroke="#0b0e12" stroke-width="12" stroke-opacity=".23" transform="translate(5.2 7)" filter="url(#fSo)"/>' + tr(c.b[0], 10) + tr(c.b[1], 9.1) + tr(c.b[2], 8.2) + tr(c.b[3], 7.1, 0, -.2, -.2) + tr(c.l, 5.2, .13, -.7, -.8) + tr(c.l, 4, .17, -1, -1.1) + tr(c.l, 2.8, .24, -1.3, -1.4) + tr("#fff", 1.7, .14, -1.6, -1.8) + tr("#fff", 1, .22, -1.7, -1.9) + tr("#fff", .5, .28, -1.75, -1.95) + "</g>";
     });
     ["black", "red"].forEach(function (k) { h += '<g id="cl' + k + '" class="grab" data-drag="' + k + ':plug" role="button" tabindex="0" aria-label="Clavija del cable ' + (k === "red" ? "rojo" : "negro") + '">' + foto("c" + C[k].n, -40, -32, 96, 108, ' pointer-events="none"') + '<rect x="-22" y="-20" width="44" height="74" rx="10" fill="transparent"/></g>'; });
     ["black", "red"].forEach(function (k) { h += '<g id="pu' + k + '" class="grab" data-drag="' + k + ':probe" role="button" tabindex="0" aria-label="Punta del cable ' + (k === "red" ? "rojo" : "negro") + '">' + foto("p" + C[k].n, -40, -126, 120, 176, ' pointer-events="none"') + '<rect x="-15" y="-100" width="30" height="106" rx="10" fill="transparent" transform="rotate(16)"/></g>'; });
@@ -169,4 +176,3 @@
     });
     if (sigue && !cbT) cbT = requestAnimationFrame(function () { cbT = 0; drawLeads(); });
   }
-

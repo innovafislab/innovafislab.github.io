@@ -25,7 +25,7 @@
     '<linearGradient id="gBr" x1="0" y1="0" x2="1" y2=".32"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity=".85"/><stop offset=".62" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".40"/></linearGradient>';
   /* ---- el calibre entero ---- */
   var gen = el(svg, "g", {});
-  var var_ = im(gen, "varilla", 164, 223, -2, 9);
+  var var_ = el(gen, "g", {}); im(var_, "varilla", 164, 223, -2, 9);
   im(gen, "cuerpo", -21, 176, -44, 30);
   var pz = el(gen, "g", { "clip-path": "url(#cPz)" });
   im(pz, "pieza", -3, 56, -37, -9);
@@ -111,10 +111,29 @@
   $("slide").addEventListener("input", render);
   $("minus").addEventListener("click", function () { nudge(-AP); });
   $("plus").addEventListener("click", function () { nudge(AP); });
+  // la rueda, el panel táctil o dos dedos acercan el calibre y su detalle; la mesa de debajo se acerca con ellos
+  var mesa = 0, mesaB = "", ZM = Zoom(svg, {
+    max: 8, grandes: 3.2,
+    toca: function (t) { return !!t.closest(".corr"); },
+    boton: function () { return false; },
+    suelta: function () { if (ag !== null) { ag = null; corr.classList.remove("cogida"); pone(v0); } },
+    zona: function (x, y) {
+      var w = ZW * E.k, h = ZH * E.k; if (x > E.ix && x < E.ix + w && y > E.iy - 16 && y < E.iy + h) return [E.ix, E.iy, w, h];
+      var X = (x - E.X) / E.K, Y = (y - E.Y) / E.K, r = Y > 12 || X < 2 ? [-17, -4, Math.max(40, pos + 32), 45] : [pos - ZL + D0 - 4, -14, ZW + 8, 25]; return [E.X + r[0] * E.K, E.Y + r[1] * E.K, r[2] * E.K, r[3] * E.K];
+    },
+    cambia: function (e) {
+      // de cerca, la mesa lleva encima el grano del laminado, en un trozo que se repite
+      if (e.cerca && !mesa) { mesa = 1; var n = 2, B = ["grano-g", "mesa-g"].map(function (f) { var i = new Image(); i.onload = function () { if (!--n) { mesa = 2; ZM.pinta(); } }; i.src = DIR + f + ".webp"; return "url(" + i.src + ")"; }).join(); mesaB = B; }
+      var s = Math.max(e.w / 1600, e.h / 755), w = 1600 * s, h = 755 * s, g = e.cerca && mesa === 2, b = svg.style;
+      var t = w * e.z + "px " + h * e.z + "px", p = e.z * (e.w - w) / 2 + e.px + "px " + (e.z * (e.h - h) / 2 + e.py) + "px";
+      b.backgroundImage = g ? mesaB : ""; b.backgroundBlendMode = g ? "soft-light,normal" : ""; b.backgroundRepeat = g ? "repeat,no-repeat" : "";
+      b.backgroundSize = e.z === 1 ? "" : g ? 128 * e.z + "px," + t : t; b.backgroundPosition = e.z === 1 ? "" : g ? e.px + "px " + e.py + "px," + p : p;
+    }
+  });
   // la corredera también se mueve arrastrándola
-  var ag = null;
-  function mm(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return (p.matrixTransform(svg.getScreenCTM().inverse()).x - E.X) / E.K; }
-  corr.addEventListener("pointerdown", function (ev) { ag = mm(ev) - parseFloat($("slide").value); corr.setPointerCapture(ev.pointerId); corr.classList.add("cogida"); ev.preventDefault(); });
+  var ag = null, v0 = 0;
+  function mm(ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return (p.matrixTransform(ZM.g.getScreenCTM().inverse()).x - E.X) / E.K; }
+  corr.addEventListener("pointerdown", function (ev) { if (ev.button || !ev.isPrimary) return; v0 = parseFloat($("slide").value); ag = mm(ev) - v0; corr.setPointerCapture(ev.pointerId); corr.classList.add("cogida"); ev.preventDefault(); });
   corr.addEventListener("pointermove", function (ev) { if (ag !== null) pone(mm(ev) - ag); });
   ["pointerup", "pointercancel"].forEach(function (e) { corr.addEventListener(e, function () { ag = null; corr.classList.remove("cogida"); }); });
   render();

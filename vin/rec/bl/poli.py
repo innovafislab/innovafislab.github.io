@@ -3,6 +3,9 @@ import sys;sys.path.insert(0,'/home/claude/w/bl')
 from com import *
 import bmesh
 Q=sys.argv[1:] or ['prueba'];sc=nueva();sc.view_settings.look='None';sc.view_settings.view_transform='Khronos PBR Neutral';O='/home/claude/w/bl/out/'
+# KG=2.5: las imágenes grandes, las que se ven al acercar la página (a bl/outg, con MG muestras)
+import os;KG=float(os.environ.get('KG','1'))
+if KG!=1:O='/home/claude/w/bl/outg/';sc.cycles.adaptive_threshold=.02;os.makedirs(O,exist_ok=True)
 X=lambda x:x/4.;Y=lambda y:-y/4.
 def rec(x,y,w,h,r=0,k=6):return rect(X(x),Y(y+h),X(x+w),Y(y),r/4.,k)
 def vac(n):return enl(bpy.data.objects.new(n,None))
@@ -182,7 +185,7 @@ def ver(*g):
     for o in bpy.data.objects:
         if o.type in('LIGHT','CAMERA') or o.name.startswith('rec'):continue
         o.hide_render=raiz(o) not in g
-def fu(f,x,y,w,h,k=2,mu=64):foto(O+f,X(x),X(x+w),Y(y+h),Y(y),4*k,mu)
+def fu(f,x,y,w,h,k=2,mu=64):foto(O+f,X(x),X(x+w),Y(y+h),Y(y),4*k if KG==1 else 8*KG,mu if KG==1 else int(os.environ.get('MG','20')))
 BASE=(G['tablero'],G['j1c'],G['j3c'],G['dcon'],G['acon'])
 if 'p2' in Q:recoge(0,-100,420,-260,60);luces(150,-80);ver(*BASE,G['poli'],G['mando']);fu('q2.png',20,56,420,230,2,20)
 if 'p3' in Q:recoge(0,-100,420,-260,60);luces(150,-80);ver(*BASE,G['poli'],G['mando']);fu('q3.png',828,0,412,656,1,20)

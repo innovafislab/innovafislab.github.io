@@ -178,7 +178,7 @@ if "prueba" in Q:
     MOV.location.x=PP*S;VAR.location.x=(RX[1]+PP)*S;PIE.hide_render=True;plano(0,-300,420,-300,300,MESA,'mesa');ver(FIJ,MOV,VAR);foto2(O+'p.png',float(KV.get('x0',-20)),float(KV.get('x1',200)),float(KV.get('y0',-44)),float(KV.get('y1',30)),PPM,MU)
 for q in Q:
     if q not in HOJA:continue
-    x0,x1,y0,y1,pp=HOJA[q]
+    x0,x1,y0,y1,pp=HOJA[q];pp*=float(KV.get('esc',1)) # esc=2.5: las imágenes grandes, las que se ven al acercar la página
     if q=='mesa':ver();plano(0,-300,420,-300,300,MESA,'mesa');foto2(O+'mesa.png',x0,x1,y0,y1,pp,MU);continue
     d=q in('corredera','detN');R=fondo(d);ob={'cuerpo':FIJ,'detR':FIJ,'corredera':MOV,'detN':MOV,'varilla':VAR,'pieza':PIE}[q];ver(ob);e=0
     if d:e=60;corre(60)
