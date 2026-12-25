@@ -243,7 +243,7 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p>Aquí <i>s</i> es la distancia que baja el eje hasta la puerta fotoeléctrica; <i>t</i>, el tiempo desde que se suelta; <i>m</i>, la masa de la rueda; <i>r</i>, el radio del eje, la mitad de su diámetro φ; e <i>I<sub>z</sub></i>, el momento de inercia.</p>
 <h2>Qué hacer</h2>
 <p>Primero se mide el radio del eje, que entra en la fórmula. Pulsa «Medir φ» y lee el diámetro del eje en el nonio del calibre: lleva grabada su apreciación.</p>
-<p>Después se cronometra la caída. La distancia <i>s</i> se da como dato con su error. Para cinco distancias, pulsa «Soltar» cinco veces: el cronómetro se pone en marcha al soltar la rueda y se para solo cuando el eje corta el haz de la puerta. Anota cada <i>t</i> y calcula su media. Para repetir, pulsa «Volver a enrollar»: el eje se coge por sus dos topes y se hace girar, de modo que los dos hilos se enrollen a la vez y quede horizontal.<span class="p2"> Lee también Δ<i>t</i> en el contador de la puerta, que se ve de cerca en el recuadro: es el tiempo que tarda el eje en cruzar el haz, y la velocidad es <i>v</i> = φ/Δ<i>t</i>.</span></p>
+<p>Después se cronometra la caída. La distancia <i>s</i> se da como dato con su error. Para cinco distancias, pulsa «Soltar» cinco veces: el cronómetro se pone en marcha al soltar la rueda y se para solo cuando el eje corta el haz de la puerta. Anota cada <i>t</i> y calcula su media. Para repetir, pulsa «Volver a enrollar»: el eje se coge por sus dos topes y se hace girar, de modo que los dos hilos se enrollen a la vez y quede horizontal. No siempre se gira hacia el mismo lado: cada vez que la rueda llega abajo, el hilo pasa a enrollarse por el otro lado del eje, y hay que seguir hacia donde ya venga.<span class="p2"> Lee también Δ<i>t</i> en el contador de la puerta, que se ve de cerca en el recuadro: es el tiempo que tarda el eje en cruzar el haz, y la velocidad es <i>v</i> = φ/Δ<i>t</i>.</span></p>
 <p class="p1">Representa <i>s</i> frente a <i>t̄</i>² y ajusta la recta. Con el ajuste, obtén <i>I<sub>z</sub></i>.</p>
 <p class="p2">Representa <i>v</i> frente a <i>t̄</i> y ajusta la recta. Con el ajuste, obtén <i>I<sub>z</sub></i>.</p>
 <h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
@@ -267,7 +267,7 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p>Here <i>s</i> is the distance the axle descends to the light gate; <i>t</i>, the time since it is released; <i>m</i>, the mass of the wheel; <i>r</i>, the radius of the axle, half its diameter φ; and <i>I<sub>z</sub></i>, the moment of inertia.</p>
 <h2>What to do</h2>
 <p>First the radius of the axle, which enters the formula, is measured. Press “Measure φ” and read the axle diameter on the caliper vernier: its resolution is engraved on it.</p>
-<p>Then the fall is timed. The distance <i>s</i> is given as a datum with its error. For five distances, press “Release” five times: the stopwatch starts when the wheel is released and stops by itself when the axle cuts the light beam of the gate. Write down each <i>t</i> and calculate its mean. To repeat it, press «Wind up again»: the axle is held by its two end caps and turned, so that both threads wind at the same time and it stays horizontal.<span class="p2"> Also read Δ<i>t</i> on the gate counter, seen close up in the inset: it is the time the axle takes to cross the beam, and the speed is <i>v</i> = φ/Δ<i>t</i>.</span></p>
+<p>Then the fall is timed. The distance <i>s</i> is given as a datum with its error. For five distances, press “Release” five times: the stopwatch starts when the wheel is released and stops by itself when the axle cuts the light beam of the gate. Write down each <i>t</i> and calculate its mean. To repeat it, press «Wind up again»: the axle is held by its two end caps and turned, so that both threads wind at the same time and it stays horizontal. It is not always turned the same way: each time the wheel reaches the bottom, the thread starts winding on the other side of the axle, and it must be kept going the way it is already winding.<span class="p2"> Also read Δ<i>t</i> on the gate counter, seen close up in the inset: it is the time the axle takes to cross the beam, and the speed is <i>v</i> = φ/Δ<i>t</i>.</span></p>
 <p class="p1">Plot <i>s</i> against <i>t̄</i>² and fit the straight line. From the fit, obtain <i>I<sub>z</sub></i>.</p>
 <p class="p2">Plot <i>v</i> against <i>t̄</i> and fit the straight line. From the fit, obtain <i>I<sub>z</sub></i>.</p>
 <h2>Worksheet table <small class="rw">(fill in Word)</small></h2>
@@ -2525,16 +2525,18 @@ try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset
 const GR=9.80,ACE=GR/(1+HP.Iz/(HP.m*r*r)),FI=2*r,SMIN=.10,SMAX=.55,LAB={c:COD.c||''},SESV=1,gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 // p: parte (0, tiempo; 1, velocidad); s: distancia del deslizador (m); r: 1, suelta; pa: parada; l: cámara lenta
 const initState=()=>({p:0,s:.40,r:0,pa:0,l:0});let S=initState();
-// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos
-const D={f:0,s:.40,d:0,v:0,t:0,nb:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0},LENTO=.2;
+// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos
+const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0},LENTO=.2;
 // Los mandos de la puerta y del cronómetro. Sin tocarlos, marcan lo que mide la práctica; al tocarlos, la puerta mide lo que pase a partir de entonces, en el modo que tenga su conmutador, y el cronómetro lo lleva quien lo pulsa. Al volver a empezar, todo vuelve a estar como lo pide la práctica
 const GA=contador('pf',1),CR=cronoV(CRO,'cr',()=>[D.tc,!!D.ma]),libres=()=>{GA.nuevo();CR.libre();D.re=0};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();D.re=1;GA.cero();sig()}
 function modoP(){SNM.tecla();D.re=1;GA.modo((GA.e.m+1)%PVG.n);sig()}
 const quieto=()=>D.f===0&&D.s===S.s;
+// por qué lado del eje se enrolla ahora el hilo: 1, por delante; −1, por detrás. Cambia cada vez que la rueda llega abajo, porque sigue girando en el mismo sentido
+const LADO=()=>(D.nb+D.ld)%2?-1:1;
 function cae(dt){const n=10,h=dt/n;if(D.ma)D.tc+=dt;for(let i=0;i<n;i++){
-  if(D.ta>=0){D.t+=h;if(D.ta<D.te){const g=D.nb%2?-1:1,da=Math.min(D.tw*h,D.te-D.ta);D.ta+=da;D.rot-=g*da;D.d=LMAX+r*Math.sin(D.ta);if(D.ta>=D.te&&D.te>=Math.PI){D.ta=-1;D.nb++;D.d=LMAX;D.v=-.9*D.tv}}continue}
-  D.v+=ACE*h;const a=D.d,g=D.nb%2?-1:1;D.d+=D.v*h;D.t+=h;
+  if(D.ta>=0){D.t+=h;if(D.ta<D.te){const g=LADO(),da=Math.min(D.tw*h,D.te-D.ta);D.ta+=da;D.rot-=g*da;D.d=LMAX+r*Math.sin(D.ta);if(D.ta>=D.te&&D.te>=Math.PI){D.ta=-1;D.nb++;D.d=LMAX;D.v=-.9*D.tv}}continue}
+  D.v+=ACE*h;const a=D.d,g=LADO();D.d+=D.v*h;D.t+=h;
   // el eje corta el haz: se para el cronómetro y la puerta mide lo que tarda en cruzarlo
   if(D.pr&&!D.med&&D.d>=S.s){const T=Math.sqrt(2*S.s/ACE);D.med=1;D.dt=Math.round((FI/(ACE*T)+gauss(.0002))*1000)/1000;D.ma=0;D.tc=Math.round(Math.max(0,T+gauss(.012))*100)/100}
   if(D.d>=LMAX&&D.v>0){D.rot-=g*(LMAX-a)/r;D.d=LMAX;D.pr=0;D.ta=0;D.tw=D.v/r;D.tv=D.v;D.te=D.v<.012?Math.PI/2:Math.PI;D.v=0;continue}
@@ -2552,7 +2554,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  if(manos(dt))mv=true;
  // las manos la alcanzan mientras aún se mueve, y la enrollan
  if(D.f===3){cae(dt);mv=true;if(D.mk>=1&&D.mq<=0)enrolla()}
- else if(D.f===2){D.u=Math.min(1,D.u+dt/(TVU[0]+TVU[1]*D.d0/LMAX));D.mt+=dt*3.3;const e=ease(D.u);D.d=D.d0*(1-e);D.rot=-D.d/r+D.r0*(1-e);mv=true;if(D.u>=1){D.f=0;D.d=0;D.rot=0;D.r0=0}}
+ else if(D.f===2){D.u=Math.min(1,D.u+dt/(TVU[0]+TVU[1]*D.d0/LMAX));D.mt+=dt*3.3;const e=ease(D.u);D.d=D.d0*(1-e);D.rot=-LADO()*D.d/r+D.r0*(1-e);mv=true;if(D.u>=1){D.f=0;D.d=0;D.rot=0;D.r0=0;D.a0=-1}}
  // suelta: espera a que la puerta esté en su sitio y a que los dedos se abran
  else if(D.f===0&&S.r&&D.s===S.s){mv=true;if(D.mk<.35||D.mv<.05){D.f=1;D.d=D.v=D.t=D.rot=D.nb=0;D.ta=-1;D.pr=1;D.med=0;D.tc=0;D.ma=1;D.dt=0}}
  if(TEC.paso(dt))mv=true;if(!S.pa&&CR.paso(dt*(S.l&&D.f===1?LENTO:1)))mv=true;
@@ -2561,7 +2563,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const P1=V3(),P2=V3();
-function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*r)),lado=D.nb%2?-1:1,a=D.ta>=0?(lado>0?D.ta:Math.PI-D.ta):lado>0?0:Math.PI,xb=XIN+ne*HPS;HILOS.pon();
+function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*r)),lado=LADO(),a1=lado>0?0:Math.PI,a=D.ta>=0?(lado>0?D.ta:Math.PI-D.ta):D.f===2&&D.a0>=0?a1+(D.a0-a1)*(1-Math.min(1,D.u*9)):a1,xb=XIN+ne*HPS;HILOS.pon();
  W.position.y=y;WR.rotation.x=D.rot;WH.rotation.x=lado>0?2*Math.PI*ne:-Math.PI-2*Math.PI*ne;for(const v of VUE)v.pon(ne,lado);
  P2.set(-xb,y+ZT*Math.sin(a),ZT*Math.cos(a));HL1.pon(P1.set(-.0450,TOP-.0061,ZB),P2);HI1.userData.u.uLg.value=P1.distanceTo(P2);P2.x=xb;HL2.pon(P1.set(.0450,TOP-TNS,ZB),P2);HI2.userData.u.uLg.value=P1.distanceTo(P2);
  VUE.ne=ne;VUE.z=ZT*Math.cos(a);
@@ -2571,17 +2573,17 @@ function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*
 const PM_=V3(),PMX=V3(),PMY=V3(),MAP=[[MIZ,-1,0],[MDE,1,.5]];
 function ponManos(){if(D.mv<=.004){MIZ.pon(PM_,1,0);MDE.pon(PM_,1,0);return}
  const y=W.position.y,e=y-PUE.position.y,u=D.f===2?Math.min(1,D.u*9,(1-D.u)*9):0,g=1-(e>0?sst(.070,.1005,e):sst(.066,.104,-e)),fi=28+22*cl((y-.20)/.66,0,1); // fi: cuánto baja el antebrazo (grados): más, cuanto más arriba está la rueda; el derecho, casi nada justo encima de la puerta
- for(const [M,l,f] of MAP){const h=(D.mt+f)%1,q=h<.62?0:(h-.62)/.38,s=q?1-2*ease(q):-1+2*h/.62,z=l>0?g:0,k=D.mk*(1-.45*u*Math.sin(Math.PI*q))*(1-.75*z),d=D.mq,a=(l>0&&e>0?fi*sst(.090,.230,e):fi)*Math.PI/180,sf=Math.sin(a),cf=Math.cos(a);M.ejes(PMX.set(l,0,0),PMY.set(0,-sf,cf));M.pon(PM_.set(l*(.0695+.25*d+.035*z),y-.75*sf*d,cf*d+.136*z),k,D.mv,u*s)}}
+ for(const [M,l,f] of MAP){const h=(D.mt+f)%1,q=h<.62?0:(h-.62)/.38,s=q?1-2*ease(q):-1+2*h/.62,z=l>0?g:0,k=D.mk*(1-.45*u*Math.sin(Math.PI*q))*(1-.75*z),d=D.mq,a=(l>0&&e>0?fi*sst(.090,.230,e):fi)*Math.PI/180,sf=Math.sin(a),cf=Math.cos(a);M.ejes(PMX.set(l,0,0),PMY.set(0,-sf,cf));M.pon(PM_.set(l*(.0695+.25*d+.035*z),y-.75*sf*d,cf*d+.136*z),k,D.mv,u*s*LADO())}}
 const sig=()=>{mcSync();wSync();invalidate()};
-// las manos vuelven a enrollar el hilo y la rueda sube; el cronómetro y el contador se ponen a cero
-function enrolla(){D.d0=Math.min(D.d,LMAX);D.r0=(()=>{let a=(D.rot+D.d0/r)%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a})();D.nb=0;D.ta=-1;D.f=2;D.u=0;D.v=0;D.med=0;D.mt=0}
+// Las manos vuelven a enrollar el hilo y la rueda sube; el cronómetro y el contador se ponen a cero. No siempre se gira hacia el mismo lado: hay que seguir enrollándolo por donde ya venga, y eso se invierte cada vez que la rueda llega abajo. Si la cogen justo en la media vuelta de abajo, sin hilo enrollado, por el lado que tenga más cerca. a0: por dónde salía el hilo del eje al cogerla
+function enrolla(){D.a0=D.ta>=0?(LADO()>0?D.ta:Math.PI-D.ta):-1;if(D.ta>Math.PI/2)D.nb++;D.ld=(D.nb+D.ld)%2;D.nb=0;D.ta=-1;D.d0=D.d;D.r0=(()=>{let a=(D.rot+LADO()*D.d0/r)%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a})();D.f=2;D.u=0;D.v=0;D.med=0;D.mt=0}
 function sube(){if(D.f===1)D.f=3;S.r=0;S.pa=0;D.ma=0;D.tc=0;D.dt=0;D.med=D.f===3?1:0;libres()}
 function setS(v){v=cl(v,SMIN,SMAX);if(v===S.s)return;sube();S.s=v;sig()}
 function soltar(){if(CM.on)return;if(S.r)sube();else{libres();S.r=1;S.pa=0;USO.ev('soltar')}sig()}
 function pausa(){if(!S.r)return;S.pa=S.pa?0:1;sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p)return;S.p=i;sube();USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,rot:0,ta:-1,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,mv:1,mk:1,mq:0,mt:0});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,mv:1,mk:1,mq:0,mt:0});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -2640,7 +2642,7 @@ partes([['Parte I: tiempo','Tiempo'],['Parte II: velocidad','Velocidad']],()=>S.
 {const f=()=>{const h=parteH();if(h>=0)setP(h)};f();addEventListener('hashchange',f)}
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
-const API={MIZ,MDE,PMA,GA,CR,TEC,PVG,aCero,modoP,VP,MF,MQ,lin,HP,D,W,WR,WH,PUE,CU2,MO,RUB,VUE,CM,GR,ACE,FI,FIL,LMAX,SMIN,SMAX,YS,TOP,r,setS,setP,soltar,pausa,lenta,wSync,applyState,quieto,cae,sube,SOP,BAR,REG,REA,CUB,PB,CRO,CRG,CAL_T,HAZ,datS,LED,CHR};
+const API={LADO,MIZ,MDE,PMA,GA,CR,TEC,PVG,aCero,modoP,VP,MF,MQ,lin,HP,D,W,WR,WH,PUE,CU2,MO,RUB,VUE,CM,GR,ACE,FI,FIL,LMAX,SMIN,SMAX,YS,TOP,r,setS,setP,soltar,pausa,lenta,wSync,applyState,quieto,cae,sube,SOP,BAR,REG,REA,CUB,PB,CRO,CRG,CAL_T,HAZ,datS,LED,CHR};
 LNG.mas({'Montaje en 3D: una rueda de Maxwell naranja, de seis brazos, cuelga de una barra por dos hilos enrollados en su eje. Al soltarla baja desenrollando los hilos y su eje cruza el haz de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas. Una regla de un metro con dos cursores rojos señala la distancia de caída; en la mesa hay un cronómetro amarillo':'3D setup: an orange Maxwell wheel with six spokes hangs from a bar by two threads wound on its axle. When released it descends, unwinding the threads, and its axle crosses the beam of a black U-shaped light gate with a counter with red digits. A one-metre ruler with two red sliders marks the distance of fall; on the table there is a yellow stopwatch','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Distancia s':'Distance s','Bajar: Distancia s':'Down: Distance s','Subir: Distancia s':'Up: Distance s','La puerta de cerca: el eje de la rueda pasa entre sus dos brazos y corta el haz':'The light gate close up: the axle of the wheel passes between its two arms and cuts the beam','La puerta de cerca, el cronómetro y el contador':'The gate close up, the stopwatch and the counter','Rueda de Maxwell':'Maxwell wheel','haz y fuerzas':'beam and forces','Parte I: tiempo':'Part I: time','Parte II: velocidad':'Part II: velocity','Tiempo':'Time','Velocidad':'Velocity','Distancia':'Distance','(dato)':'(data)','Soltar':'Release','Volver a enrollar':'Wind up again','Parar':'Pause','Continuar':'Continue','Medir φ':'Measure φ','0,2×':'0.2×','El eje, al cruzar la puerta':'The axle crossing the gate','Contador Δ':'Counter Δ','Cámara lenta: la rueda va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the wheel moves at one fifth of the speed and the stopwatch still measures the real time'});LNG.ini();USO.ini('rueda-maxwell');
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
