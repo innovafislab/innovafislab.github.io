@@ -1191,7 +1191,7 @@
    0.283,
    -0.06
   ],
-  "js": "window.__frz=true;__app.setT(5);__app.setD(10);__app.marcha();__app.avanza(4);document.querySelector('#augBtn').click();for(let i=0;i<60;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
+  "js": "window.__frz=true;__app.setT(5);__app.setD(10);__app.marcha();__app.avanza(4);__app.TIN.uAz={value:1};document.querySelector('#augBtn').click();for(let i=0;i<60;i++)__app.paso(.03);{const q=setInterval(()=>__app.paso(.03),120);setTimeout(()=>clearInterval(q),1600)}",
   "wait": 2600,
   "crop": [
    90,

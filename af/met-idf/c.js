@@ -92,4 +92,4 @@ const IC={go:'<svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"
 mcActs([{go:true,h:()=>S.f===1?IC.st+'<span>Parar</span>':IC.go+'<span>Empezar</span>',on:marcha},{h:()=>IC.la+'<span>Lámina</span>',on:verLam}]);
 S=initState();
 new ResizeObserver(()=>{if(box.clientWidth>50&&cualL()!==LK&&typeof BAKE!=='undefined'&&BAKE.done){relayout();if(!touched)camReset()}}).observe(box);
-const API={BO,setOn,vMan,LM,LV,LU,GOT,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,setT,setD,marcha,setVel,verLam,paso,lee,inten,caudal,TOR,PLU,VAS,CAB_,BOM,LAM,GLA,HTU,HPL,HRE,HIL,ABA,VW,iIDF,TRE,SO:()=>SO,PS:()=>PS,avanza(t){for(let i=0;i<t/HF&&S.f===1;i++)fisica(HF)}};
+const API={BO,TIN,setOn,vMan,LM,LV,LU,GOT,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,setT,setD,marcha,setVel,verLam,paso,lee,inten,caudal,TOR,PLU,VAS,CAB_,BOM,LAM,GLA,HTU,HPL,HRE,HIL,ABA,VW,iIDF,TRE,SO:()=>SO,PS:()=>PS,avanza(t){for(let i=0;i<t/HF&&S.f===1;i++)fisica(HF)}};
