@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('maxwell',985094330,'Y14Wpgi+jxlt5MMTO/qbh71goCD25Nr3mULZThQx5eWphr0SaLBvtASjxkmEvtIwUx4eDfNixQ6Ir0Bzdni80d4=');
-sala({az:2.8,k:.90});
+pared({k:1.02});
 mesaSuave();
 /* ================= dónde va cada cosa ================= */
 // MO: todo el montaje, algo girado sobre la mesa: la rueda se ve entre las dos varillas, casi de canto, con el eje a lo ancho, sus dos topes y los dos hilos a la vista. En él, la barra y el eje de la rueda van según x, la rueda baja en z = 0 y lo de atrás queda en z < 0

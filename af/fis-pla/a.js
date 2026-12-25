@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('plano',973474476,'0SBqhdXE5yS6p2kyzjprPhOBWYFXNr0kt7f9OkmxSdv894b0WSqss79pVPLYGMikuib+Dts0OKw5j7fe5893IKHWB11D3cpnimLAMIQll7Rxm+txkCfEayl0');
-sala({k:.90});mesaSuave();
+sala({az:-150,k:1.02});mesaSuave();
 /* ================= el plano y su base ================= */
 // MO: todo el montaje; su origen, en la mesa, debajo de la bisagra; +x, hacia el extremo que se levanta. PLA: el plano, que gira en la bisagra
 const MO=new THREE.Group();SC.add(MO);const BAS=new Body(MO);baseP(BAS);BAS.done();

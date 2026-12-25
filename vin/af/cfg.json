@@ -1078,7 +1078,7 @@
    0.53,
    0.1
   ],
-  "js": "__app.CAL_T.visible=false;__app.CRG.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.300;i++)__app.paso(.005);for(let i=0;i<200;i++)__app.manos&&__app.manos(.005);window.__frz=true;",
+  "js": "__app.SC.traverse(q=>{const u=q.material&&q.material.uniforms;if(u&&u.uPw)u.uPw.value=0});__app.CAL_T.visible=false;__app.CRG.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.300;i++)__app.paso(.005);for(let i=0;i<200;i++)__app.manos&&__app.manos(.005);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
@@ -1323,6 +1323,7 @@
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "TL"
  }
 }

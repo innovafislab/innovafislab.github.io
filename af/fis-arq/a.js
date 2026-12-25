@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('arquimedes',151318301,'cy/42AWuIfmKPoJuFIgmz6v0T0E4GlgFF8ufATmHC1/yNzNCRCjQrkdzHBlC9UGLFqko6LEGNvQCoJLcVd3cCgmZTPNOYCS6rEQ49xd4utQBxlttgiF0plMI39+cGKf9x1yN1E2Hh0lRR60RAmD86/hpAto4VueVzIVGGHgyE0/SzAZFS7+yTbCacERhssOxN9WNwSUQ1diqTq+/pvtcFadJdsgmPVSnbglWOkPtPcOTravqfRp3cn04da2Uq20qkKswrrJ/MBj8/RcFaBts653QJlqUyuFmFgUeUDdY0jtrENpQnpAa/eM8z4fgKBR1B9MqFa4=');
-const SALA=sala({az:6,k:.87});mesaSuave();
+const SALA=sala({az:10,k:1.02});mesaSuave();
 /* ================= las cuatro esferas ================= */
 // R0, radio nominal (m): cada una se escala a su diámetro. Llevan un taladro de lado a lado por el que pasa el cordón, con un nudo por debajo
 const PW=.246,PD=.176; // lados del paño en el que descansa lo que no se está usando

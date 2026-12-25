@@ -1,5 +1,5 @@
-/* ================= como fis_sala.js, pero con el laboratorio de fis_fondo2.js, que da la vuelta entera (de prueba, en Caída libre) ================= */
-// En estas prácticas casi todo es de metal y muy alto: detrás del montaje se ve mucha sala, y el metal es lo que refleja. Por eso no valen ni la pared del motor, a un palmo de la mesa, ni su sala casi vacía. Aquí la sala es el laboratorio de Física: fis_env.js, lo que brilla en los metales y la luz; fis_fondo.js, lo que se ve detrás, desenfocado, como lo vería una cámara enfocada en el montaje.
+/* ================= como fis_sala.js, pero con el laboratorio de fis_fondo2.js, que da la vuelta entera ================= */
+// En estas prácticas casi todo es de metal y muy alto: detrás del montaje se ve mucha sala, y el metal es lo que refleja. Por eso no valen ni la pared del motor, a un palmo de la mesa, ni su sala casi vacía. Aquí la sala es el laboratorio de Física: fis_env.js, lo que brilla en los metales y la luz; fis_fondo2.js, lo que se ve detrás, desenfocado, como lo vería una cámara enfocada en el montaje. Con la pared de baldosa detrás de la mesa: fis_pared.js.
 // Este archivo no cambia el motor: retoca los programas de las piezas antes de que se traduzcan.
 const PELI=Object.assign({ex:.90,sat:1.10,con:.20,reb:.55},SCN.peli||{});
 // PEL: de luz a tono de pantalla, ya codificado. Una curva de película: las luces se apagan poco a poco hacia el blanco, los negros se cierran y los colores vivos siguen vivos en la sombra. Los rojos y los naranjas más vivos se apagan un poco, como en el motor: el plástico y la pintura de verdad nunca son un color puro
@@ -18,7 +18,9 @@ for(const m of MATS)peli(m);mat=(f=>function(...a){return peli(f(...a))})(mat);
 const DESF=.0079; // desenfoque de lo que está muy lejos (radianes): el radio del disco con el que se hizo la imagen del fondo
 const sala=(o={})=>{const t=new THREE.Texture(),u={tFo:{value:t},uFz:{value:new THREE.Vector3((o.az||0)/360,o.k??1,(o.el||0)/68)}};t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
  const m=FON.material;Object.assign(m.uniforms,u);m.fragmentShader='varying vec3 vD;uniform sampler2D tFo;uniform vec3 uFz;'+PEL+`
-void main(){vec3 d=normalize(vD);vec2 q=vec2(atan(d.x,-d.z)*.1591549+.5+uFz.x,asin(clamp(d.y,-1.,1.))*.8425850+.5+uFz.z);vec3 c=texture2D(tFo,q).rgb;c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c))*1.6;float l=min(c.r,min(c.g,c.b));c*=1.+3.*smoothstep(1.2,1.6,l);
+// la imagen llega hasta 34° por debajo del horizonte. Más abajo, donde se mira desde arriba, el suelo: su última fila, cada vez más difuminada a lo ancho; si solo se alargara, saldrían rayas que van todas a los pies de la cámara
+vec3 sueF(vec3 c,vec2 q,float y){float a=asin(clamp(-y,-1.,1.));if(a>.50){float e=.04+.46*smoothstep(.50,1.20,a);vec3 s=vec3(0.);for(int i=0;i<16;i++)s+=texture2D(tFo,vec2(q.x+e*(float(i)-7.5)/7.5,.02)).rgb;c=mix(c,s/16.,smoothstep(.50,.62,a));}return c;}
+void main(){vec3 d=normalize(vD);vec2 q=vec2(atan(d.x,-d.z)*.1591549+.5+uFz.x,asin(clamp(d.y,-1.,1.))*.8425850+.5+uFz.z);vec3 c=texture2D(tFo,q).rgb;c=sueF(c,q,d.y);c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c))*1.6;float l=min(c.r,min(c.g,c.b));c*=1.+3.*smoothstep(1.2,1.6,l);
  if(isOrthographic)c=vec3(.62);
  gl_FragColor=vec4(tonS(c*uFz.y),1.);}`;m.needsUpdate=true;
  const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;if(typeof invalidate==='function')invalidate()};im.src=FONDO;tablero(o);return u};
@@ -32,10 +34,10 @@ const tablero=o=>{let T=null;BANCO.traverse(q=>{if(q.isMesh&&q.material.userData
  O.frag+=`{float w=max(fwidth(vWP.x),1e-6),d=abs(vWP.x-(${f(jx)})),k=clamp((.00045-d)/w+.5,0.,1.)*min(1.,.0011/w+.12);diffuseColor.rgb*=1.-.62*k;roughnessFactor=mix(roughnessFactor,.8,k);}`;
  BANCO.traverse(q=>{const c=q.isMesh&&q.material.userData.o;if(c&&c.id==='mueble'&&!c.fis){c.fis=1;const y0=SCN.edge?SCN.edge.t:.030;c.frag=`{float y=-(vOP.y+${f(y0)}),x=vOP.x,w=max(gW,1e-5);vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3);diffuseColor.rgb=vec3(.55,.515,.445)*(.96+.07*a.g);
   // baranda de tubo gris bajo el tablero, y debajo, retranqueados, los cajones
-  float ba=1.-smoothstep(.046-w,.046+w,y);float X=(x-(${f((TBL.x0+TBL.x1)/2)}))/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c),r=(y-.052)/.152,h=fract(r)*.152,j=min(g,min(h,.152-h));if(y<.052)j=1.;
+  float ba=1.-smoothstep(.046-w,.046+w,y);float X=(x-(${f((TBL.x0+TBL.x1)/2)}))/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c),r=(y-.052)/.152,h=fract(r)*.152;vec2 wj=max(fwidth(vec2(x,y)),vec2(1e-5)),jj=clamp((.0013-vec2(g,min(h,.152-h)))/wj+.5,0.,1.)*min(vec2(1.),.0026/wj);float j=1.-max(jj.x,jj.y);if(y<.052)j=1.; // j: 0, en la rendija entre dos frentes (2,6 mm), con su grosor de verdad en cada dirección
   float de=step(.5,abs(vON.z)); // solo por delante y por detrás; los costados son lisos
-  if(de<.5)j=1.;vec3 cj=diffuseColor.rgb*(1.-.72*(1.-smoothstep(.0006,.0006+1.5*w,j)));
-  float tx=de*(1.-smoothstep(.068-w,.068+w,abs(c))),t1=tx*(1.-smoothstep(.0048,.0048+w,abs(h-.046))),t2=tx*smoothstep(.030,.052,h)*(1.-smoothstep(.054,.074,h));if(y>.052){cj*=1.-.45*t2;cj=mix(cj,vec3(.30,.33,.38)*(1.+1.4*smoothstep(.052,.042,h)),t1);}
+  if(de<.5)j=1.;vec3 cj=diffuseColor.rgb*(1.-.78*(1.-j));
+  float t1=de*(1.-smoothstep(.0048,.0048+w,length(vec2(max(abs(c)-.0632,0.),h-.046)))),t2=de*(1.-smoothstep(.050,.078,abs(c)))*smoothstep(.030,.052,h)*(1.-smoothstep(.054,.074,h));if(y>.052){cj*=1.-.45*t2;cj=mix(cj,vec3(.335,.345,.355)*(.62+1.30*smoothstep(.0515,.0425,h)),t1);}
   cj*=1.-.55*exp(-max(y-.046,0.)*26.);
   diffuseColor.rgb=mix(cj,vec3(.40,.41,.42)*(1.+.30*smoothstep(.020,.008,abs(y-.018))),ba);diffuseColor.rgb*=1.-.80*exp(-y*150.);}`}});
  if(!CORTO)return;
