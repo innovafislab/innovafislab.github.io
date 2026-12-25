@@ -1,0 +1,36 @@
+{
+ "title": "Motor de Stirling",
+ "file": "app-tfe-motor-stirling-2.html",
+ "lab": "termo",
+ "labn": "Termodinámica y Física Estadística",
+ "mods": [
+  "jet.js",
+  "vas.js",
+  "phy.js",
+  "tfe_m2.js",
+  "tfe_panel.js",
+  "tfe_met.js",
+  "tfe_vivo.js",
+  "tfe_son.js",
+  "tfe_piezas.js",
+  "tfe_aparatos.js",
+  "tfe_tab.js",
+  {
+   "en": [
+    "emo_m2.js",
+    "emo_apa.js",
+    "cir_base.js",
+    "cir_sen.js",
+    "cir_osc.js"
+   ],
+   "da": "osciDig,DO,osIni,osPasa,osPinta,osMandos,OSV,OST,osT,osU,osVx,osTx,osTe,osEst,osMsg,osMnu,OSC,OSN,cabo,cabC,hacia,rumbo,enM"
+  },
+  "tfe_osc.js",
+  "tfe_ayu.js"
+ ],
+ "aug": "Visualizar|el aire",
+ "augsvg": "<svg width=\"21\" height=\"14\" viewBox=\"0 0 21 14\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"4\" r=\"2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"10\" r=\"2\" fill=\"currentColor\"/><circle cx=\"11.500\" cy=\"3.600\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 10 H19 M16.800 7.600 L19.300 10 L16.800 12.400\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+ "aria": "Montaje en 3D: un motor de Stirling transparente, con su volante de metacrilato, su émbolo de latón y su tubo de vidrio, calentado por un mechero de alcohol; a su izquierda, un medidor con el giro y las dos temperaturas; a su derecha, un osciloscopio digital con el ciclo de presión y volumen. En la parte 2, el motor lleva además un medidor de par, con su escala y un freno Prony",
+ "btns": "<button class=\"fbtn tog\" id=\"lenBtn\" type=\"button\" aria-pressed=\"false\" title=\"Cámara lenta: el motor se ve 60 veces más despacio\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 17 17\" aria-hidden=\"true\"><circle cx=\"8.500\" cy=\"9.600\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\"/><path d=\"M8.500 6.400 V9.800 L10.900 11.200 M6.600 1.500 H10.400 M8.500 1.500 V3.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"two\">Cámara<br>lenta</span></button><button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Quitar el sonido\" title=\"Quitar el sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>",
+ "motor": 2
+}

@@ -1,10 +1,10 @@
 /* ================= la sala de Termodinámica, con el motor 2 ================= */
-// La mesa de haya de siempre y, detrás, el laboratorio desenfocado (SCN.sala) o la pared de azulejo del motor. Aquí va también lo que las piezas del bloque esperan del motor
+// La mesa de haya (SCN.haya) o la azul del motor y, detrás, el laboratorio desenfocado (SCN.sala) o la pared de azulejo del motor. Aquí va también lo que las piezas del bloque esperan del motor
 if(SCN.pared&&Math.abs(TBL.z0-ROOM.a[2]-SCN.pared)>.005)console.error('tfe_pared.js: la pared no está a la distancia que dice SCN.pared');
 
 /* ----- tablero de haya alistonado y barnizado ----- */
 // El dibujo de la madera se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. SCN.haya: {l: ancho del listón (m), f: anillos}
-{let q=null,cn=null;BANCO.traverse(o=>{const d=o.isMesh&&o.material.userData.o;if(!d)return;if(d.plane==='t')q=o;if(d.id==='canto')cn=o}); 
+if(SCN.haya){let q=null,cn=null;BANCO.traverse(o=>{const d=o.isMesh&&o.material.userData.o;if(!d)return;if(d.plane==='t')q=o;if(d.id==='canto')cn=o});
  const H=SCN.haya||{},n=v=>v.toFixed(5),W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,w=Math.min(R3.capabilities.maxTextureSize,COARSE?1536:2560),L=n(H.l||.046);
  const rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false,anisotropy:ANI}),
  pm=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vU;uniform sampler2D tN;void main(){vec2 q=vec2(${n(TBL.x0)}+vU.x*${n(W)},${n(TBL.z0)}+vU.y*${n(D)});

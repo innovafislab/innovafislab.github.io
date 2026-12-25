@@ -395,7 +395,7 @@
   ]
  },
  "tfe-joule": {
-  "file": "app-tfe-joule-thomson.html",
+  "file": "app-tfe-joule-thomson-2.html",
   "h4": "Expansión de Joule-Thomson",
   "name": "tfe-joule-thomson",
   "lab": "termo",
@@ -459,7 +459,7 @@
   "corner": "TR"
  },
  "tfe-metales": {
-  "file": "app-tfe-capacidad-metales.html",
+  "file": "app-tfe-capacidad-metales-2.html",
   "h4": "Capacidad calorífica de los metales",
   "name": "tfe-capacidad-metales",
   "lab": "termo",
@@ -545,7 +545,7 @@
   ]
  },
  "tfe-mec": {
-  "file": "app-tfe-equivalente-mecanico.html",
+  "file": "app-tfe-equivalente-mecanico-2.html",
   "h4": "Equivalente mecánico del calor",
   "name": "tfe-equivalente-mecanico",
   "lab": "termo",
@@ -587,7 +587,7 @@
   ]
  },
  "tfe-gases": {
-  "file": "app-tfe-capacidad-gases.html",
+  "file": "app-tfe-capacidad-gases-2.html",
   "h4": "Capacidad calorífica de los gases",
   "name": "tfe-capacidad-gases",
   "lab": "termo",
@@ -601,14 +601,10 @@
   ],
   "js": "__app.calienta(1);for(let i=0;i<105;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
-  "crop": [
-   50,
-   150,
-   2740
-  ]
+  "crop": [50, 125, 2740]
  },
  "tfe-stirling": {
-  "file": "app-tfe-motor-stirling.html",
+  "file": "app-tfe-motor-stirling-2.html",
   "h4": "Motor de Stirling",
   "name": "tfe-motor-stirling",
   "lab": "termo",
@@ -622,11 +618,7 @@
   ],
   "js": "for(let i=0;i<200;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
-  "crop": [
-   110,
-   142,
-   2560
-  ]
+  "crop": [150, 142, 2560]
  },
  "met-adi": {
   "file": "app-met-coef-adiabatico.html",
