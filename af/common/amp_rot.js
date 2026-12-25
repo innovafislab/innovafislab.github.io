@@ -1,0 +1,12 @@
+/* ================= los rótulos de la mesa, donde se lean ================= */
+// rotula(q, [[x, z, giro, escala]…]): el rótulo q (mesaT) se queda en el primero de esos sitios en el que sus letras se ven enteras en la vista de partida: ni fuera del cuadro ni debajo de un botón, del panel o de un recuadro. Se decide al abrir y al cambiar el tamaño de la ventana, después de encuadrar; durante la práctica nada cambia de sitio. No cuenta lo que lo tape en la escena: los sitios se eligen con eso en cuenta (lo mide t/amp_rotulos.js)
+const ROTS=new Map(),LETR=new WeakMap(),
+ // lo que ocupan las letras en su plano, de 0 a 1
+ letras=q=>{const t=q.material.map,o=LETR.get(q);if(o&&o.v===t.version)return o.b;const c=document.createElement('canvas'),w=c.width=150,h=c.height=33,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(t.image,0,0,w,h);const d=x.getImageData(0,0,w,h).data,b=[1,1,0,0];for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>50){b[0]=Math.min(b[0],i/w);b[1]=Math.min(b[1],j/h);b[2]=Math.max(b[2],(i+1)/w);b[3]=Math.max(b[3],(j+1)/h)}LETR.set(q,{v:t.version,b});return b},
+ sitR=(q,[x,z,a=0,e=1])=>{q.position.set(x,.0003,z);q.rotation.y=a;q.scale.setScalar(e);q.updateMatrixWorld(true)},
+ // qué parte de sus letras se ve con la vista v {az, el, dist, tg}
+ veR=(q,v)=>{const W=box.clientWidth,H=box.clientHeight,o=box.getBoundingClientRect(),K=1/Math.tan(CAM.fov*Math.PI/360),kx=K*H/W,ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),p=V3(),g=q.geometry.parameters,b=letras(q),
+   UI=[...document.querySelectorAll('.ctls .ctl>*')].concat(PM()?[]:[mcBox]).filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()).map(r=>[r.left-o.left-4,r.top-o.top-4,r.right-o.left+4,r.bottom-o.top+4]).concat(ventas());let n=0,s=0;
+  for(let i=0;i<=8;i++)for(let j=0;j<=2;j++){p.set((b[0]+(b[2]-b[0])*i/8-.5)*g.width,0,(b[1]+(b[3]-b[1])*j/2-.5)*g.height).applyMatrix4(q.matrixWorld).sub(v.tg);const f=v.dist-(p.x*ce*sa+p.y*se+p.z*ce*ca),X=((p.x*ca-p.z*sa)*kx/f+1)/2*W,Y=(1-(-p.x*se*sa+p.y*ce-p.z*se*ca)*K/f)/2*H;n++;if(f>.05&&X>6&&X<W-6&&Y>6&&Y<H-6&&!UI.some(r=>X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3]))s++}return s/n};
+let ROTF=false;
+function rotula(q,L){ROTS.set(q,L);sitR(q,L[0]);if(ROTF)return;ROTF=true;const f=fitV0;fitV0=()=>{const v=f();for(const [q,L] of ROTS){let b=-1,k=0;for(let i=0;i<L.length;i++){sitR(q,L[i]);const s=veR(q,v);if(s>b+1e-6){b=s;k=i}if(s>.999)break}sitR(q,L[k])}return v}}

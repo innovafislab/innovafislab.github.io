@@ -108,7 +108,7 @@ const VIA={S:{V:{f(){const a=MG.position.x+.030,x=t=>a+.055+(.205-a-.055)*t;retu
   G:{f:()=>[enB(.232,.095),[.122,-.126],[.080,-.112],[.030,-.098],[.007,-.040],enP(-.176,.020),enP(-.154,.090),enP(-.098,.126),enP(.024,.131)]}}};
 function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);(k==='V'?HV:HZ).set(k,a,b,v.f?v.f():v.v,v)}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);ponPila();ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0004,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');
- cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const an=LK==='S'&&ANCHA()&&!PM(),p=hacia(MM.W,an?.235:L.rot[0],0,an?-.030:L.rot[1]);RT.scale.setScalar(an?1.35:1);RT.position.set(p.x,.0003,p.z);RT.rotation.y=MM.g.rotation.y}
+ cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const r=(x,z,e)=>{const p=hacia(MM.W,x,0,z);return [p.x,p.z,MM.g.rotation.y,e]};rotula(RT,(LK==='S'&&ANCHA()&&!PM()?[r(.235,-.030,1.35),r(.030,.197,1.2)]:[]).concat([r(...L.rot,1)]))}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={get S(){return [.04,ANCHA()?.38:.44]},T:[.04,.60],P:[.04,.40]};
 function applyState(){MM.enc(S.bm.on);if(!CM.on)Object.assign(PLF,{k:0,a:0,e:1});CM.sync();enSitio();if(LK)cable('V');mide();invalidate()}

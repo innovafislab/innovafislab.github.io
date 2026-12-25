@@ -56,9 +56,9 @@ for(const k in VIA.S)if(!VIA.T[k])VIA.T[k]=VIA.S[k];
 // los que no se mueven: donde dos se cruzan, el de después pasa por encima, y el de la placa, por encima de todos
 const QUI=['E1','E2','A','B','F1','F2','G'].map(k=>[HZ,k]);
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,{sobre:k==='C'?QUI:QUI.slice(0,QUI.findIndex(q=>q[1]===k))})}
-const RTP={dv:[0,.022],de:[.006,.058]},RTW={dv:[-.462,0,.052],de:[-.088,0,.270]}; // rótulos; RTW: en una ventana ancha, donde no los cruza ningún cable ni los tapa el recuadro
+const RTP={dv:[0,.022],de:[.006,.058]},RTW={dv:[[-.462,.052,1.3]],de:[[-.088,.270,1.3],[.032,.155,1.1]]}; // rótulos; RTW: en una ventana ancha, donde no los cruza ningún cable ni los tapa el recuadro
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const [,k] of QUI)cable(k);cable('C');HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
- for(const [k,o] of[['dv',DV],['de',DE]]){const an=LK==='S'&&ANCHA(),p=an?V3(...RTW[k]):hacia(o.W,LK==='T'&&k==='de'?-.024:RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(an?1.3:1)}}
+ for(const [k,o] of[['dv',DV],['de',DE]]){const a=o.g.rotation.y,p=hacia(o.W,LK==='T'&&k==='de'?-.024:RTP[k][0],0,RTP[k][1]);rotula(RT[k],(LK==='S'&&ANCHA()?RTW[k].map(([x,z,e])=>[x,z,a,e]):[]).concat([[p.x,p.z,a,1]],LK==='S'&&k==='de'?[[.032,.155,a,1]]:[]))}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[.04,.46],T:[.04,.60],P:[.04,.42]};
 function applyState(){FTE.V.forEach((v,i)=>v.pon(S.u[i]));FTE.pon(S.on);CMP.Z.pon(S.zero);pilotos();WV=solve().fm?1:0;CMP.vel(WV);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});ponPlaca();if(LK)cable('C');if(AUGON)augSync();mide();invalidate()}
