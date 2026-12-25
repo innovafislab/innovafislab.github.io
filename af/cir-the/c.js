@@ -78,7 +78,7 @@ function augSync(){NUD.visible=AUGON;invalidate()}
 function reinicio(){ILI=1;S=initState();applyState();fueL();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.d)&&x.d.length===6&&x.d.every(q=>Array.isArray(q)&&q.length===RDV.length&&q.every(v=>Math.abs(v)<=.05))&&Math.abs(x.k-1)<.04))return;LAB={d:x.d.map(q=>q.map(Number)),k:+x.k};const n=(k,a,b,d)=>Math.round(f(k,a,b,d)),D=initState(),r=Array.isArray(s.r)?s.r:[];S=D;S.part=n('part',0,1,0);S.m=n('m',0,6,0);S.q=n('q',0,2,0);S.v=Math.round(f('v',0,18,10)*10)/10;S.r=D.r.map((d,i)=>{const v=Math.round(+r[i]);return v>=0&&v<RDV.length?v:d});for(const k in D.d)if(s.d&&podP(s.d[k])&&podP(s.d[k]).fn===k)S.d[k]=s.d[k];S.pos=podP(s.pos)?s.pos:S.d[que()]}
 /* ================= piezas que se manejan ================= */
-const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},hoj:{dbl:()=>[hacia(HOJ.W,0,0,0),.270,HOJ.g.rotation.y,1.05]}},HLG={sv:[SRC.V.B]};
+const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},hoj:{dbl:()=>[hacia(HOJ.W,0,0,0),Math.max(.270,.160/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect)),HOJ.g.rotation.y,1.05]}},HLG={sv:[SRC.V.B]};
 polK(VM,setDial);tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}mandoK('sv',SRC.V,{get:()=>S.v,set:setV,p:.1,r:.5},KEYS.src.dbl);tag(PLA.B,'pla');tag(HOJ.B,'hoj');tag(PUE.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');
 RR.forEach((r,i)=>{const k='r'+i;KEYS[k]={tap(){if(!S.part)setM(i)},dbl:()=>[r.g.position.clone(),.105,0,.90]};tag(r.B,k);HLG[k]=[r.B]});
 KEYS.cla={tap(){if(S.part===1&&S.q<2)setQ(S.q?0:1)},dbl:()=>VM.vista()};tag(CLA.B,'cla');

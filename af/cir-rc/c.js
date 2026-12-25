@@ -32,7 +32,7 @@ function setP(p){if(p===S.p)return;S.p=p;if(!CAM_B.on){CAM_B.on=true;CAM_B.u=p?0
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],pla:[.135,.160,0],bif:[-.010,.150,.75]},W:{osc:[.160,-.125,-.05],gen:[-.200,-.085,.08],pla:[.116,.108,0],bif:[-.034,.112,.75]},
- T:{osc:[.055,-.190,0],gen:[-.107,.118,.05],pla:[.100,.106,0],bif:[-.004,.172,.85]}};let LK='';
+ T:{osc:[.094,-.150,-.02],gen:[-.158,-.006,.07],pla:[.092,.104,0],bif:[-.050,.128,.85]}};let LK='';
 // por dónde pasan en la mesa los cables que, si no, rozarían algo. Los de masa, en las medidas de la placa: el del canal 1 pasa por debajo de la otra sonda y el del canal 2 lo rodea por fuera
 const VIA={W:{},S:{},T:{}},VM={M0:[[-.0035,.0030,-.089],[.004,-.086],[.024,-.087],[.040,-.079],[.043,-.062]],M1:[[.045,-.101],[.076,-.099],[.098,-.084],[.101,-.062],[.086,.0060,-.046]]},CO={h:.090,s:.024};
 const sal=(O,k)=>O.sal(EXI[k]);
@@ -43,7 +43,7 @@ function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v
 function caminos(){const w=(x,y,z)=>V3(x,y,z).applyMatrix4(PLA.W),y=PI.H,a=xN(0),b=xN(1),c=xN(2),lin3=P=>{const q=piCod(P.map(p=>w(...p).toArray()),.0011);q.L=q.getLength();return q};const m=(a+b)/2,n=(b+c)/2,hR=y+.0036,hC=y+.0034,R=(u,v,k)=>S.p===k?[[u,y,ZH],[u,hR,ZH],[v,hR,ZH]]:[[u,y,ZG],[u,hC,ZG],[v,hC+.0012,ZG]];HC.c={L1:lin3(R(a,m-.0028*1,0)),L2:lin3(R(b,m+.0028,0).reverse()),L3:lin3(R(b,n-.0028,1)),L4:lin3(R(c,n+.0028,1).reverse())};CORC.pon();for(const k in CORC.L){const e=CORC.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*7}}
 function layout(){LK=ciDis();const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['pla',PLA],['bif',BIF]])o.sit(...L[k]);pone(S.p);cables()}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};
+const VW={S:[-.02,.47],T:[0,.47],P:[-.02,.47]};
 function applyState(){CAM_B.on=false;CAM_B.u=S.p;pone(S.p);if(LK)caminos();pintaG();adq();mcSync();invalidate()}
 // a cámara lenta, una vuelta de la señal dura 6 s
 const TL=6;let fL=0;const ptx=()=>osPt(S.o,TR,OSE.per,fL*SIG.T);

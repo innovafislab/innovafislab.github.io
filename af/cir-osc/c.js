@@ -17,14 +17,14 @@ const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,c
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],sue:[.116,.140,0],bif:[-.006,.146,.75]},W:{osc:[.165,-.125,-.05],gen:[-.205,-.085,.08],sue:[.045,.085,0],bif:[-.060,.105,.9]},
- T:{osc:[.055,-.190,0],gen:[-.107,.090,.05],sue:[.078,.094,0],bif:[-.008,.150,.95]}};let LK='';
+ T:{osc:[.094,-.150,-.02],gen:[-.158,-.006,.07],sue:[.098,.096,0],bif:[.002,.112,.95]}};let LK='';
 const VIA={W:{},S:{},T:{}},CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
 const sal=(O,k)=>O.sal(EXI[k]);
 function cables(){const V=VIA[LK],s=(H,n,A,Z)=>{const q=V[n]||{};H.set(n,A,Z,q.v,q.o||CO)};s(HG,'G',sal(GE,'g'),sal(BIF,'be'));s(HS,'S0',sal(OS,'o0'),sal(SUE,'s'));s(HP,'R',sal(BIF,'br'),sal(SUE,'r'));s(HP,'K',sal(BIF,'bk'),sal(SUE,'k'));s(HM,'M0',sal(SUE,'m'),sal(SUE,'n'));
  {const a=OS.red();HR.set('O',...redS(a,a.p.x-.028,[[a.p.x-.020,a.p.z-.055]]))}{const a=GE.red();HN.set('N',...redS(a,a.p.x+.016,[[a.p.x+.005,a.p.z-.034]]))}}
 function layout(){LK=ciDis();const L=LAY[LK];for(const [k,o] of[['osc',OS],['gen',GE],['sue',SUE],['bif',BIF]])o.sit(...L[k]);cables()}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[-.02,.47],T:[0,.54],P:[-.02,.47]};
+const VW={S:[-.02,.47],T:[0,.47],P:[-.02,.47]};
 function applyState(){pintaG();adq();mcSync();invalidate()}
 // a cámara lenta, una vuelta de la señal dura 6 s: en las pinzas se ve qué signo tiene cada una, y en la pantalla, el punto que se está dibujando
 const QS=[[-.010,.020,.004],[.028,.020,.010]].map(p=>[1,-1].map(q=>cargas(SUE.g,[p],q,.006)));for(const l of QS)for(const q of l)q.q.material.depthTest=false;
