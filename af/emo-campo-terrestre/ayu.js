@@ -28,4 +28,4 @@ L.dis={a:'mag',p:[MAG.B,MAG.C],z:zCil('z',-BR.lb-.0170,-BR.lb+.0215,BR.rd+.0010,
 /* ----- cables ----- */
 AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'P1','P2','P3'),{a:'cab',t:'Circuito de las bobinas',d:'Por aquí pasa la corriente '+I+'. Fuente, amperímetro y bobinas están en serie, uno detrás de otro: por eso la corriente que marca el amperímetro es la misma que recorre las dos bobinas.'});
-ayuda({AP,L,ini:ayIni('Las bobinas crean un campo horizontal. Primero se mide con la sonda Hall; después, ese mismo campo desvía la brújula, y así se compara con el terrestre.')})}
+ayPon({AP,L,ini:ayIni('Las bobinas crean un campo horizontal. Primero se mide con la sonda Hall; después, ese mismo campo desvía la brújula, y así se compara con el terrestre.')})}

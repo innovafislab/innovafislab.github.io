@@ -32,3 +32,6 @@ function ayF12(AP,L,O,q,K={V:'vV',A:'vA'}){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),
 // Amplificador de medida O (emo_amp.js); los sitios, en milímetros del panel. q: {ap; bo, el botón blanco; mo, ze, ga y tc, sus mandos; sal, la salida; ent, la entrada}
 function ayAmp(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=v=>v-CPQ.w*500,y=v=>v+CPQ.ib*1e3,P=(j,r)=>ayO(e,x(AM[j][0]),y(AM[j][1]),r,22),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k},p?{p:[k,p]}:{},q[j],{z:Z})};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
  pon('bo',P('bo',9),'abo');pon('mo',P('mo',18),'aM');pon('ze',P('ze',17),'aZ');pon('ga',P('ga',22),'aA');pon('tc',P('tc',20),'aT');pon('sal',ayR(e,x((AM.oa[0]+AM.ob[0])/2),y(AM.oa[1]),38,18,40));if(q.ent)pon('ent',q.ent.z?q.ent.z(e,x,y):ayR(e,x((AM.ia[0]+AM.ib[0])/2),y(AM.ia[1]),40,18,40))}
+// La ayuda, con los textos tal como tienen que quedar: una fórmula, o un número y su unidad, no se parten al final de un renglón
+function ayPon(o){const U='kV|V|mA|µA|A|mT|mN|cm|mm|µm|nF|pF|µF|mH|kΩ|MΩ|Ω|kHz|Hz|s|%',R=new RegExp('(\\d) (?=(?:'+U+')(?![a-zñáéíóúA-Z]))','g'),f=t=>typeof t==='string'?t.replace(/ ([=≃+]) /g,'\u00a0$1\u00a0').replace(R,'$1\u00a0').replace(/<\/sub> (?=<i>)/g,'</sub>\u00a0'):Array.isArray(t)?t.map(f):t;
+ for(const G of[o.AP,o.L])for(const k in G)if(G[k].d)G[k].d=f(G[k].d);if(o.ini)o.ini=f(o.ini);ayuda(o)}

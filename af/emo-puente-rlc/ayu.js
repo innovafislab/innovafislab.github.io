@@ -22,4 +22,4 @@ AP.cab={n:'Cables'};
 L.cg=Object.assign(ayCa(HZ,'G1','G2'),{a:'cab',t:'Cables del generador',d:'Llevan la tensión a los dos extremos del puente. Desde ahí, la corriente se reparte entre las dos ramas: el hilo y las dos impedancias.'});
 L.ch=Object.assign(ayCa(HZ,'P1','P2'),{a:'cab',t:'Cables del hilo',d:'Unen los extremos del hilo con los de la rama de las impedancias, para que las dos ramas queden en paralelo, con la misma tensión.'});
 L.cy=Object.assign(ayCa(HY,'Y1'),{a:'cab',t:'Cable amarillo',d:'Une el cursor con los auriculares. Es por donde pasa la corriente que se oye; en el equilibrio no pasa ninguna.'});
-ayuda({AP,L,ini:ayIni('El generador alimenta dos ramas: el hilo, que el cursor divide en dos tramos, y dos impedancias, una conocida y otra que se quiere medir. Cuando el tono se apaga, el puente está equilibrado.')})}
+ayPon({AP,L,ini:ayIni('El generador alimenta dos ramas: el hilo, que el cursor divide en dos tramos, y dos impedancias, una conocida y otra que se quiere medir. Cuando el tono se apaga, el puente está equilibrado.')})}

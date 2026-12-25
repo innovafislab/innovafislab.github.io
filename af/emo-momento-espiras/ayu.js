@@ -34,4 +34,4 @@ ayPol(AP,L,MIE,{n:'Amperímetro de la espira',d:'Mide '+I+', la corriente de la 
 AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'B1','B2','B4'),{a:'cab',t:'Circuito de las bobinas',d:'Por aquí pasa '+Ip+': de la fuente al amperímetro naranja, a las dos bobinas, que están en serie, y de vuelta.'});
 L.c2=Object.assign(ayCa(HZ,'E1','E2','E3'),{a:'cab',t:'Circuito de la espira',d:'Por aquí pasa '+I+': de su fuente al distribuidor, a la espira, y de vuelta por el amperímetro azul. No tiene ninguna unión con el circuito de las bobinas: solo los relaciona el campo.'});
-ayuda({AP,L,ini:ayIni('Las bobinas crean un campo magnético, y en su centro cuelga una espira con corriente. El campo tiende a girarla, y el dinamómetro del que cuelga mide ese par.')})}
+ayPon({AP,L,ini:ayIni('Las bobinas crean un campo magnético, y en su centro cuelga una espira con corriente. El campo tiende a girarla, y el dinamómetro del que cuelga mide ese par.')})}
