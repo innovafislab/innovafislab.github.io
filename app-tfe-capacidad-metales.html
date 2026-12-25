@@ -232,7 +232,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p><i>T</i> se lee en el polímetro, que da décimas: su error es 0,1&nbsp;°C.</p>
 <p><i>t</i> se lee en el cronómetro. Aunque dé centésimas, quien manda es el termómetro, que tarda unos dos segundos en subir una décima: ese es el error de cada tiempo.</p>
 <h2>Vista</h2>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice qué es y qué hace. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
+<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca, y otro para volver. Los tres mandos de la fuente giran al arrastrarlos o al tocar una raya de su escala: el que limita la corriente, y el fino y el grueso de la tensión. El botón «ENCENDIDO» la enciende y la apaga. En el cronómetro, el botón de la derecha lo para y lo pone en marcha, y el de la izquierda congela la lectura sin parar la cuenta. También funcionan las teclas y la rueda del polímetro. Para conectar el otro cilindro, basta con tocarlo. «Visualizar el calor» enseña la corriente que circula por los cables y el calor que sale del calefactor y se reparte por el metal. El altavoz quita o pone el sonido.</p>
 <p class="note">Gemelo de la práctica: el cilindro pierde algo de calor hacia el aire y la resistencia del calefactor cambia un poco al calentarse, como en el laboratorio · CC BY-NC-SA 4.0</p>
 </aside></main>
@@ -805,11 +805,12 @@ function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;
 // cable: puntos por los que pasa, con curvas suaves
 // un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
 class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+// SCN.fuera(p, r): si la práctica tiene otro obstáculo (una canaleta), saca de él el punto p del eje de un cable de radio r
 // Un cable no puede doblarse en ángulo: el trazado se relaja, con los extremos quietos, hasta que ninguna curva es más cerrada de lo que permite su grosor (o.s: cuánto, en metros)
 function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.round(L/.0030))),h=SCN.hole,q=c.getSpacedPoints(n),m=q.length,w=q.map((_,i)=>{const d=Math.min(i,m-1-i)*L/n;return sst(.004,.030,d)}),K=Math.round(2*Math.pow((o.s??(.0045+r*2.6))/(L/n),2)),e=r+.0003,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012;
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
- for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
+ for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
  return new THREE.CatmullRomCurve3(q)}
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
@@ -1963,8 +1964,8 @@ const polClaves=(O,o)=>{const N=O.n===7,K=o.k,pide=()=>{o.sig()};tag(O.B,K);KEYS
  // con la tecla de retener apretada un segundo se enciende la luz, como en el de verdad
  if(N){let t0=0,h=0;const k=KEYS[K+'t3'],q=O.te[3];k.grab=()=>{t0=performance.now();q.t=9;pide();return {move(){},end(){q.t=.06;if(performance.now()-t0>650){const s=o.st();s[4]=s[4]?0:1;h=1;SON.tecla(o.p(),.5);pide()}else h=0}}};const tp=k.tap;k.tap=()=>{if(h){h=0;return}tp()}}
  tag(O.kn.B,K+'k');KEYS[K+'k']=mando(K+'k',{par:O.G,m:MX(mm(O.kc[0]),mm(O.kc[1]),.0060),R:O.kR,r:O.kr,a0:O.a0,a1:O.a1,v0:0,v1:O.n-1,sn:1,g:()=>O.gi??o.st()[0],s(v){O.gi=v;const i=Math.round(v),s=o.st();if(i!==s[0]){s[0]=i;s[2]='';s[3]=0;s[6]=0;SON.toca('muesca',{v:.30,p:o.p(),k:.94+.12*Math.random()})||SON.muesca(o.p(),.9);pide()}},vis:[.20,0,.02]});const g=KEYS[K+'k'].grab;KEYS[K+'k'].grab=h=>{O.gi=o.st()[0];return g(h)}};
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué es, qué hace y lo que se preguntaría un alumno. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
 const zCaja=(x0,x1,y0,y1,z0,z1,en,m)=>({f:'caja',q:[Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),Math.min(z0,z1),Math.max(z0,z1)],en,m}),
  zCil=(eje,a,b,r,u=0,v=0,en,m)=>({f:'cil',eje,a:Math.min(a,b),b:Math.max(a,b),r,u,v,en,m}), // eje 'x', 'y' o 'z', de a a b; u, v: su centro en las otras dos coordenadas, en orden
@@ -1972,10 +1973,10 @@ const zCaja=(x0,x1,y0,y1,z0,z1,en,m)=>({f:'caja',q:[Math.min(x0,x1),Math.max(x0,
 // de cada malla de un Body, dónde empieza cada una de las piezas que se le añadieron: para señalar una sola (un cable de un haz, un tornillo)
 {const d=Body.prototype.done;Body.prototype.done=function(){const C=[...this.m].map(([m,L])=>[m,L.map(g=>g.attributes.position.count)]),r=d.call(this);for(const q of this.g.children){const c=q.isMesh&&!q.userData.tz&&C.find(e=>e[0]===q.material);if(c){let a=0;q.userData.tz=[0,...c[1].map(n=>a+=n)]}}return r}}
 let AYU=null;
-function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},SV='http://www.w3.org/2000/svg',tac=matchMedia('(hover:none)').matches,DE={es:['Mostrar|ayuda','Mostrar u ocultar la ayuda','Ayuda',['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás qué es y qué hace.','Toca un aparato, o una de sus piezas, y aquí verás qué es y qué hace.']],en:['Show|help','Show or hide the help','Help',['Point at any piece of equipment, or at one of its parts, and you will see here what it is and what it does.','Tap any piece of equipment, or one of its parts, and you will see here what it is and what it does.']]};
+function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},SV='http://www.w3.org/2000/svg',tac=matchMedia('(hover:none)').matches,DE={es:['Mostrar|ayuda','Mostrar u ocultar la ayuda','Ayuda',['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en esta práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en esta práctica.']],en:['Show|help','Show or hide the help','Help',['Point at any piece of equipment, or at one of its parts, and you will see here what it is for in this experiment.','Tap any piece of equipment, or one of its parts, and you will see here what it is for in this experiment.']]};
  const ALT=new Map();const MU_=[];let on=false,act='ini',lng='es',NO={},FO=null,MK=null,cam=null,pos=null,th=0,tm=0,H0=null,OC=null,TOD=null;
  // la lista de lo que se explica: cada aparato, entero, y sus partes
- const I={ini:{}};for(const a in AP)if(AP[a].d)I[a]={a,gen:true,t:AP[a].n,d:AP[a].d,p:AP[a].p,z:AP[a].z,sol:AP[a].sol,si:AP[a].si,v:AP[a].v};for(const k in L){const q=I[k]=Object.assign({},L[k]);if(!q.p&&!q.sol)q.p=(AP[q.a]||{}).p||SC}for(const a in AP)if(I[a]&&!I[a].p&&!I[a].sol)I[a].p=AP[a].z?SC:Object.values(L).filter(q=>q.a===a&&!q.sol&&q.p).map(q=>q.p);
+ const I={ini:{}};for(const a in AP)if(AP[a].d)I[a]={a,gen:true,t:AP[a].n,d:AP[a].d,p:AP[a].p,z:AP[a].z,sol:AP[a].sol,si:AP[a].si,v:AP[a].v,n:AP[a].pr};for(const k in L){const q=I[k]=Object.assign({},L[k]);if(!q.p&&!q.sol)q.p=(AP[q.a]||{}).p||SC}for(const a in AP)if(I[a]&&!I[a].p&&!I[a].sol)I[a].p=AP[a].z?SC:Object.values(L).filter(q=>q.a===a&&!q.sol&&q.p).map(q=>q.p);
  // z puede ser una función: recibe el punto señalado, en los ejes de la pieza, y devuelve la zona que le toca (una fila de agujeros, una división) o nada
  for(const k in I){const q=I[k];q.id=k;q.zf=typeof q.z==='function'?q.z:null;q.Z=q.z&&!q.zf?[].concat(q.z):[];q.S=q.s?[].concat(q.s):null}
  const idi=()=>document.documentElement.lang==='en'?'en':'es',tx=q=>q&&typeof q==='object'&&!Array.isArray(q)?q[lng]??q.es:q,
@@ -2034,7 +2035,7 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
      for(const k of ZZ){if(k.K){const fa=k.F[a],fb=k.F[b],fc=k.F[c];if(fa&fb&fc)continue;if(!(fa|fb|fc)){T.push(mete(a),mete(b),mete(c));break}const w=corta([lo(k.M,a),lo(k.M,b),lo(k.M,c)],k.K);if(!w)continue;const n=P.length/3,m=k.N.elements;for(const u of w)P.push(m[0]*u[0]+m[4]*u[1]+m[8]*u[2]+m[12],m[1]*u[0]+m[5]*u[1]+m[9]*u[2]+m[13],m[2]*u[0]+m[6]*u[1]+m[10]*u[2]+m[14]);for(let u=1;u<w.length-1;u++)T.push(n,n+u,n+u+1)}
       else{const u=lo(k.M,a),v=lo(k.M,b),w=lo(k.M,c);if(seg(k.z,[(u[0]+v[0]+w[0])/3,(u[1]+v[1]+w[1])/3,(u[2]+v[2]+w[2])/3])<=k.z.r){T.push(mete(a),mete(b),mete(c));break}}}}
     if(T.length)R.push({q:e,m:()=>e.matrixWorld,P,T})}
-   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;return R.map(f=>bajo(ralo(f,.9*c,2.7*c)))},
+   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;const k=R.reduce((a,f)=>a+f.T.length,0)>75000?4.2:2.7;return R.map(f=>bajo(ralo(f,.9*c,k*c)))},
   // lado de la casilla, en puntos, según lo que mide la pieza en la ventana
   celda=l=>l<130?1:l<300?1.5:l<560?2:3,
   // Para el contorno sobran detalles más finos que la cuadrícula: los vértices que caen en la misma casilla, de h metros, se quedan en uno; de los triángulos que caben en un círculo de dos o tres casillas, u metros, bastan sus vértices (D), y los demás se guardan (T), sin repetir
@@ -2294,7 +2295,7 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off||el.closest('.tapado'))return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
@@ -2596,55 +2597,42 @@ mcSl(()=>({l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:VMX,s:.1,f:.1,g:vSet
 mcTabs([[0,'Pausa'],[1,'×1'],[5,'×5'],[15,'×15']],()=>S.vel,setVel,'Paso del tiempo').classList.add('vel');
 const IGO='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 8 V5 M5.400 1.300 H8.600" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>';
 mcActs([{go:true,h:()=>IGO+'<span>Empezar de cero</span>',on:empieza}]);
-/* ================= la ayuda: qué es cada cosa ================= */
-{const cab=()=>CAB[TALL?1:0].B,de=(a,b)=>()=>TALL?b:a,Y0F=FBK.y0,YP=Y0F+.1080,c0=()=>CIL[S.m][0],c1=()=>CIL[1-S.m][1],q=()=>S.m,te=(i,t,d)=>({a:'pol',p:['polt'+i],t,d}),
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+{const Y0F=FBK.y0,YP=Y0F+.1080,c0=()=>CIL[S.m][0],c1=()=>CIL[1-S.m][1],q=()=>S.m,
  // lo que lleva cada cilindro, en el conectado y en el otro. b: el Body que toca
- cal=(a,b)=>({a,p:b,z:zCaja(XCH-.0056,XCH+.0056,CYH+.0002,CYH+.0052,-.0024,.0072,b),t:'Calefactor',d:'Un transistor de potencia, como los de un cargador o un amplificador. Allí su calor estorba, y aquí es lo que se busca. Con 12 V da unos 13 vatios, que pasan a la tapa por su base de metal.'}),
- rsi=(a,b)=>({a,p:b,mat:MT.rsi,t:'Resistencia',d:'Fija cuánta corriente deja pasar el transistor. Sus rayas de colores dicen cuánto vale.'}),
- pri=(a,b)=>({a,p:b,z:zCil('x',CYR-.0014,CYR+.0010,.0034,.0412,0,b,MX(0,0,0,0,.44)),t:'Tornillo de la sonda',d:'Aprieta la varilla contra el metal. Si quedara suelta, el aire de la rendija haría de aislante y la temperatura llegaría con retraso.'}),
- BOR='El rojo va al borne unido a la base del calefactor, y el azul, al de la arandela blanca, que lo aísla del metal. Sin ella, el propio cilindro uniría los dos cables: un cortocircuito.';
+ cal=(a,b)=>({a,p:b,z:zCaja(XCH-.0056,XCH+.0056,CYH+.0002,CYH+.0052,-.0024,.0072,b),t:'Calefactor',d:'Da el calor que recibe el cilindro. La corriente de la fuente se convierte en calor dentro de él, unos 13 W con 12 V, y pasa al metal a través de la tapa. Es un transistor de potencia.'}),
+ rsi=(a,b)=>({a,p:b,mat:MT.rsi,t:'Resistencia',d:'Fija la corriente que pasa por el calefactor y, con ella, el calor que da en cada segundo.'}),
+ pri=(a,b)=>({a,p:b,z:zCil('x',CYR-.0014,CYR+.0010,.0034,.0412,0,b,MX(0,0,0,0,.44)),t:'Tornillo de la sonda',d:'Aprieta la sonda contra el metal para que tome su temperatura. Si quedara suelta, habría aire entre los dos, y la lectura llegaría con retraso.'}),
+ BOR='Por aquí entra y sale la corriente del calefactor. El cable rojo va al borne unido a la lengüeta de metal, y el azul, al de la arandela blanca. No se pueden cambiar entre sí, porque el calefactor es un transistor.';
 ayuda({AP:{
- fue:{n:'Fuente de alimentación',p:[GF],d:'Convierte los 230 V alternos del enchufe en unos pocos voltios de continua. Mantiene fija la tensión que se le pide, y el calefactor toma de ella la corriente que necesita.'},
+ fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo: <i>P</i> = <i>I V</i>.'},
  cic:{n:'Cilindro conectado'},
  cid:{n:'El otro cilindro'},
- pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro. La sonda solo nota la diferencia de temperatura entre su punta y el conector amarillo, así que el polímetro mide también la del conector y se la suma.'},
- cro:{n:'Cronómetro',p:[GR],d:'Mide el tiempo que lleva entrando calor en el cilindro. Con «×5» y «×15» corre más deprisa, igual que todo lo demás del montaje.'},
- cab:{n:'Cables'}},
+ pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro: da la temperatura del centro del cilindro. Cada vez que sube 2 °C se anota el tiempo. Lo que tarda en subirlos depende de la masa del cilindro y de su calor específico.'},
+ cro:{n:'Cronómetro',p:[GR],d:'Mide el tiempo que lleva calentándose el cilindro, y se anota cada vez que la temperatura sube 2 °C. «Empezar de cero» lo pone en marcha a la vez que el calefactor. Con «×5» y «×15» corre más deprisa, como todo lo demás.'}},
 L:{
- ci0:{a:'cic',p:c0,i:q,t:['Aluminio','Cobre'],d:['Una pieza maciza de 226 gramos. La de cobre es del mismo tamaño y pesa más del triple. El aluminio conduce tan bien el calor que se calienta toda casi por igual, aunque el calefactor solo toque la tapa.','Una pieza maciza de 749 gramos. La de aluminio es del mismo tamaño y pesa menos de la tercera parte. De los metales corrientes, es el que mejor conduce el calor. Por eso hay cobre en cazuelas y radiadores.']},
- ci1:{a:'cid',p:c1,i:q,t:['Cobre','Aluminio'],d:['Pesa más del triple que el de aluminio, que es del mismo tamaño. Cuando le llegue el turno, tócalo: los cables y la sonda pasan a él.','Pesa menos de la tercera parte que el de cobre, que es del mismo tamaño. Cuando le llegue el turno, tócalo: los cables y la sonda pasan a él.']},
+ ci0:{a:'cic',p:c0,i:q,t:['Aluminio','Cobre'],d:['Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa 226 g, menos de la tercera parte que el de cobre, que es del mismo tamaño.','Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa 749 g, más del triple que el de aluminio, que es del mismo tamaño.']},
+ ci1:{a:'cid',p:c1,i:q,t:['Cobre','Aluminio'],d:['Es para la otra medida. Tiene el mismo tamaño que el de aluminio, pero pesa más del triple. Tócalo, y los cables y la sonda pasan a él.','Es para la otra medida. Tiene el mismo tamaño que el de cobre, pero pesa menos de la tercera parte. Tócalo, y los cables y la sonda pasan a él.']},
  ca0:cal('cic',c0),ca1:cal('cid',c1),rs0:rsi('cic',c0),rs1:rsi('cid',c1),pr0:pri('cic',c0),pr1:pri('cid',c1),
  bo0:{a:'cic',p:()=>[CLA,c0()],z:HEM.map(([x,z])=>zCaja(x-.0110,x+.0062,CYH+.0006,YHE+.0320,z-.0066,z+.0066,GC)),t:'Bornes del calefactor',d:BOR},
  bo1:{a:'cid',p:c1,z:HEM.map(([x,z])=>zCil('y',CYH+.0003,YHE+.0010,.0070,x,z,c1)),t:'Bornes del calefactor',d:BOR},
- son:{a:'cic',p:[SONB],t:'Sonda',d:'Una varilla de acero que llega hasta el centro de la pieza. En su punta hay un termopar: dos hilos de metales distintos, soldados. Esa unión da una tensión que crece con la temperatura, unas 40 millonésimas de voltio por grado.'},
- agu:{a:'cid',sol:true,z:zCil('y',CYH-.0010,CYH+.0004,.0030,0,0,c1),t:'Agujero para la sonda',d:'Baja más allá de la mitad de la pieza. Así se mide la temperatura de dentro, y no la de la superficie, que está en contacto con el aire.'},
+ son:{a:'cic',p:[SONB],t:'Sonda',d:'Mide la temperatura en el centro del cilindro, que es la que da el polímetro. Al principio apenas cambia, porque el calor tarda unos segundos en llegar desde la tapa. Es un termopar: su tensión crece con la temperatura.'},
+ agu:{a:'cid',sol:true,z:zCil('y',CYH-.0010,CYH+.0004,.0030,0,0,c1),t:'Agujero para la sonda',d:'Aquí entra la sonda cuando se mide este cilindro. Llega hasta el centro, para tomar la temperatura de dentro y no la de la superficie, que está en contacto con el aire.'},
  /* fuente */
- dia:{a:'fue',p:[GF],z:zCaja(-.0655,-.0010,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Corriente',d:'La que pasa por el calefactor. Multiplicada por la tensión da los julios que recibe en cada segundo, es decir, los vatios.'},
- div:{a:'fue',p:[GF],z:zCaja(.0010,.0655,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Tensión',d:'La que hay entre los bornes de la fuente. Los cables son gruesos y cortos, así que al calefactor le llega casi la misma.'},
- luz:{a:'fue',p:[GF],z:[[-.0372,-.0212],[.0222,.0382]].map(([a,b])=>zCaja(a,b,YP-.0180,YP-.0098,.0004,.0030,GF)),t:'Luces CC y CV',d:'Con CV, la fuente mantiene fija la tensión. Con CC, el circuito ha llegado al límite de corriente, y es ella la que queda fija. Son las iniciales en inglés de corriente y tensión constantes.'},
- mi:{a:'fue',p:['mi'],t:'Límite de corriente',d:'Lo más que deja pasar la fuente. Al empezar está en 3 A, el triple de lo que pide el calefactor, y no se nota. Por debajo de 1 A manda él: se enciende la luz CC y la tensión cae.'},
- mf:{a:'fue',p:['mf'],t:'Ajuste fino',d:'Cambia la tensión muy poco a poco, hasta medio voltio arriba o abajo. Sirve para clavar los 12,0 V.'},
- mv:{a:'fue',p:['mv'],t:'Mando de la tensión',d:'Fija los voltios que recibe el calefactor. Con el doble de tensión pasa el doble de corriente, y la potencia es cuatro veces mayor.'},
- int:{a:'fue',p:['int'],t:'Encendido',d:'Enciende y apaga la fuente. Al apagarla, la temperatura aún sube unos segundos, porque el calor que guardaba el calefactor sigue entrando en el metal.'},
- hem:{a:'fue',p:[GF],z:[0,2].map(j=>zCaja(FBK.bx[j]-.0082,FBK.bx[j]+.0082,Y0F+FBK.by-.0400,Y0F+FBK.by+.0084,.0004,.0600,GF)),t:'Bornes − y +',d:'La corriente sale por el rojo, llega al calefactor y vuelve por el azul. El calefactor es un transistor, y no da igual qué cable va a cada lado.'},
- tie:{a:'fue',p:[GF],z:zCil('z',.0004,.0170,.0078,FBK.bx[1],Y0F+FBK.by,GF),t:'Tierra',d:'Está unida a la caja y, por el enchufe, al suelo. Si dentro se soltara un cable, la corriente se iría por ahí y no por quien tocara la caja. En este montaje queda libre.'},
- ran:{a:'fue',p:[GF],z:zCaja(-FBK.W/2+.012,FBK.W/2-.012,Y0F+FBK.H-.0010,Y0F+FBK.H+.0010,-FBK.D+.0200,-.0300,GF),t:'Ranuras',d:'Dejan salir el calor de la propia fuente. Al convertir la corriente del enchufe, una parte de la energía se pierde siempre dentro.'},
+ dia:{a:'fue',p:[GF],z:zCaja(-.0655,-.0010,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Corriente',d:'<i>I</i>, la corriente del calefactor. Multiplicada por la tensión da el calor que recibe el cilindro en cada segundo. Conviene mirarla al principio y al final de la medida, por si ha cambiado.'},
+ div:{a:'fue',p:[GF],z:zCaja(.0010,.0655,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Tensión',d:'<i>V</i>, la tensión que recibe el calefactor: los cables son gruesos y cortos, y en ellos no se pierde casi nada. Multiplicada por la corriente da el calor que recibe el cilindro en cada segundo. Tiene que marcar 12,0 V durante toda la medida.'},
+ luz:{a:'fue',p:[GF],z:[[-.0372,-.0212],[.0222,.0382]].map(([a,b])=>zCaja(a,b,YP-.0180,YP-.0098,.0004,.0030,GF)),t:'Luces CC y CV',d:'Durante la medida tiene que lucir CV: la fuente mantiene fija la tensión. Si luce CC, la corriente ha llegado a su límite, la tensión baja y el cilindro recibe menos calor.'},
+ mi:{a:'fue',p:['mi'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Limita la corriente de la fuente: por debajo de la que necesita el calefactor, cerca de 1 A, la tensión caería.'},
+ mf:{a:'fue',p:['mf'],t:'Ajuste fino',d:'Cambia la tensión muy poco a poco, para dejarla en 12,0 V.'},
+ mv:{a:'fue',p:['mv'],t:'Mando de la tensión',d:'Fija la tensión del calefactor y, con ella, el calor que recibe el cilindro en cada segundo. Tiene que ser la misma durante toda la medida.'},
+ int:{a:'fue',p:['int'],t:'Encendido',d:'Enciende y apaga la fuente, y con ella el calefactor. Al apagarla, la temperatura aún sube unos segundos: sigue llegando al centro el calor que ya había entrado por la tapa.'},
+ tie:{a:'fue',p:[GF],z:zCil('z',.0004,.0170,.0078,FBK.bx[1],Y0F+FBK.by,GF),t:'Tierra',d:'En esta práctica no se usa.'},
  /* polímetro */
- pan:{a:'pol',p:[GP],z:zCaja(-.0335,.0335,.1305,.1650,-.0010,.0030,POL.G),t:'Pantalla',d:'Da décimas de grado. Va unos segundos por detrás del metal: lo que tarda el calor en entrar en la varilla y llegar a la unión de la punta.'},
- tko:{a:'pol',p:[TKB],t:'Conector del termopar',d:'Sus dos patas son de los mismos metales que los hilos de la sonda. Con otros, aparecería una unión de más, que daría su propia tensión. El amarillo es el color de los termopares de tipo K.'},
- polk:{a:'pol',p:['polk'],t:'Rueda',d:'Elige qué se mide. Aquí, la temperatura, °C. En cualquier otra posición, el polímetro deja de leer la sonda.'},
- polt0:te(0,'Rango','Fija la escala a mano, en vez de dejar que la elija él. Con la temperatura solo hay una.'),polt1:te(1,'Hz %','Mide la frecuencia de una corriente alterna. Con la sonda no hace nada.'),polt2:te(2,'Relativo','Toma como cero la temperatura de ese momento y desde ahí cuenta lo que sube. Es como la tara de una balanza.'),polt3:te(3,'Retener','Deja quieta la lectura para apuntarla con calma. Si se mantiene apretada, enciende la luz.'),polt4:te(4,'Encendido','Enciende y apaga el polímetro, que funciona con una pila.'),polt5:te(5,'Seleccionar','Cambia entre continua y alterna. Con la temperatura no hace nada.'),
- /* cronómetro */
- crd:{a:'cro',p:['crd'],t:'Marcha y paro',d:'Para la cuenta y la vuelve a poner en marcha. El calor sigue entrando: solo se para el reloj.'},
- cri:{a:'cro',p:['cri'],t:'Parcial y a cero',d:'Congela la lectura sin parar la cuenta, para apuntarla con calma; otro toque la suelta. Con la cuenta parada, la pone a cero.'},
- crm:{a:'cro',p:['crm'],t:'Modo',d:'Cambia entre el cronómetro y la hora. Mientras se mira la hora, la cuenta sigue.'},
- /* cables */
- cir:{a:'cab',p:cab,tr:de([[-.120,.0017,.040],[-.090,.0017,.062]],[[-.088,.0017,.040],[-.072,.0078,.036]]),t:'Cables del calefactor',d:'Uno lleva la corriente y el otro la devuelve a la fuente. Son gruesos para que apenas se calienten: el calor tiene que salir en el calefactor, y no por el camino.'},
- cte:{a:'cab',p:cab,tr:de([.122,.0030,.074],[.096,.0030,.050]),t:'Cable de la sonda',d:'Lleva dentro los dos hilos del termopar, de metales distintos y sin empalmes, desde la punta de la sonda hasta el conector.'},
- red:{a:'cab',p:cab,tr:de([-.215,.0030,-.300],[-.140,.0030,-.300]),t:'Cable de red',d:'Lleva a la fuente los 230 V alternos del enchufe.'},
+ polk:{a:'pol',p:['polk'],t:'Rueda',d:'Tiene que estar en °C. En cualquier otra posición, el polímetro deja de leer la sonda.'},
+ polt0:{a:'pol',p:[0,1,2,3,4,5].map(i=>'polt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura para anotarla. Las demás no se usan en esta práctica.'},
  /* con «Visualizar el calor» */
- clr:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0010,CYH-.0004,CYR-.0004,0,0,GC),t:'Calor dentro del metal',d:'Entra por donde el calefactor toca la tapa y se reparte por la pieza. En un metal lo llevan sobre todo los electrones libres, los mismos que conducen la corriente. Por eso, el que conduce bien una cosa conduce bien la otra.'},
- cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'El aire que toca la pieza se calienta, sube y se lleva algo de calor. Cuanto más caliente está la pieza, más pierde. Por eso las medidas acaban hacia los 50 °C.'}}})}
+ clr:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0010,CYH-.0004,CYR-.0004,0,0,GC),t:'Calor dentro del metal',d:'Entra por la tapa, donde está el calefactor, y se reparte por el metal tan deprisa que toda la pieza está casi a la misma temperatura. Por eso basta con medirla en el centro.'},
+ cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal: se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'}}})}
 const API={AYU,SON,GOL,D,GF,GP,GC,GD,GR,LAY,CAB,CIL,MV,FBD,DTE,POL,CHR,setV,setF,setI,metal,empieza,enciende,cronoD,cronoI,cronoM,setVel,fisica,avanza,wSync,scr,MAS};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({son:1,cic:1});
