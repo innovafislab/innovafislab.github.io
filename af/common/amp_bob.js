@@ -1,29 +1,14 @@
 /* ================= bobinas de Helmholtz en su bastidor ================= */
-// Las de las fotos del montaje de la carga específica: dos aros de hilo de cobre esmaltado en granate, unidos por dos largueros abajo y un travesaño gris arriba, sobre dos perfiles negros con sus bornes. Medidas sacadas de las fotos (m). Usa amp_base.js y amp_py.js
+// Las de las fotos del montaje de la carga específica: dos aros de hilo de cobre esmaltado en granate, unidos por dos largueros abajo y un travesaño gris arriba, sobre dos perfiles negros con sus bornes. Medidas sacadas de las fotos (m). Usa amp_base.js, amp_py.js y amp_hil.js
 // Marco propio: x, a la derecha; y, arriba, con la mesa en 0; z, el eje de los aros, con el de delante en +e
 // y: altura del eje; Ri, Ro: radios; w: ancho del devanado; n: espiras a lo ancho; c: capas; ar: a qué ángulo, desde abajo, van los largueros; zp: donde acaban
-const HB={y:.1680,Ri:.1435,Ro:.1555,w:.0240,e:.0750,n:16,c:8,ar:30*DEG,zp:.1020};
+const HB={y:.1680,Ri:.1435,Ro:.1555,w:.0240,e:.0750,n:16,c:9,ar:30*DEG,zp:.1020};
 const HBM={gri:mat('#62676b',.50,.08,{grain:.000030,gs:.022,cloud:.24,scr:.26,wear:.26,wcol:'#9a9ea1',id:'hbg',envMapIntensity:.85}), // aluminio pintado de gris
  neg:mat('#1f2021',.46,0,{grain:.000030,gs:.022,cloud:.24,scr:.26,wear:.20,wcol:'#4d4e50',id:'hbn',after:GRIS,envMapIntensity:.85}),     // chapa y plástico negros
  bla:mat('#dedbd0',.42,0,{grain:.000010,gs:.020,cloud:.2,scr:.16,id:'hbb'})};                                                        // pies
-// Hilos esmaltados, uno al lado de otro. uv.x: número de espira a lo ancho; en las dos caras, 100 más el número de capa: ahí las capas pares asoman y las impares quedan hundidas entre ellas. uv.y: metros a lo largo
-const HILO=mat('#5a1f1c',.24,0,{id:'hlb',uv:true,dust:.03,head:'uniform mat4 modelMatrix;vec3 cobr(vec3 r){float q=max(r.r,max(r.g,r.b));return r*mix(vec3(1.55,.74,.70),vec3(2.1,1.35,1.22),smoothstep(.9,5.,q));}',frag:`
-vec3 hN=normal,oT=normalize(cross(vec3(0.,0.,1.),vOP-vec3(0.,${HB.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
-float ca=step(50.,vUU.x),hu=vUU.x+(texture2D(tN,vec2(vUU.y*.9,vUU.x*.011)).g-.5)*.26,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(.25,.58,hp),hd=ca*step(.5,fract(hi*.5+.01));
-float ht=clamp(fract(hu)*2.-1.,-.96,.96),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);
-{float s=texture2D(tN,vec2(vUU.y*7.+hr,hr)).r;diffuseColor.rgb*=mix(vec3(.98),mix(vec3(.80,.73,.70),vec3(1.20,1.18,1.12),hr)*(.90+.20*s),1.-smoothstep(.26,.75,hp));roughnessFactor*=mix(1.05,.86+.32*hr,1.-hf);}
-// en las caras: parte del píxel que ocupan las capas que asoman
-float hw=max(hp*.5,.02),h1=hu*.5-hw*.5,h2=hu*.5+hw*.5,cv=(floor(h2)*.5+min(fract(h2),.5)-floor(h1)*.5-min(fract(h1),.5))/hw,fa=mix(1.,mix(.30,1.14,cv),ca);
-float hs=mix(.14+.86*smoothstep(.10,.90,hc),.70,hf)*fa;diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.42)),diffuseColor.rgb,mix(hc,.80,hf));diffuseColor.rgb*=mix(1.,1.20,hf);IR*=vec4(vec3(hs),hs*mix(.66,.85,hf));`,
- rad:'if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<5;i++){float t=(float(i)-2.)*.42,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W*1.15,hf);}',after:'radiance=cobr(radiance);'});
-// el aro: sus cuatro caras, cada una con sus filas de vértices. Centro en el origen, eje z. La costura queda abajo
-const G_ARO=(()=>{const {Ri,Ro,w,n,c}=HB,h=w/2,NA=156,P=[],N=[],U=[],I=[],rj=[],cara=(L,nr,nz)=>{const o=P.length/3,m=L.length;for(let i=0;i<=NA;i++){const t=i/NA*2*Math.PI,s=Math.sin(t),k=-Math.cos(t);for(const [r,z,u] of L){P.push(r*s,r*k,z);N.push(nr*s,nr*k,nz);U.push(u,t*r)}}
-  // sentido de los triángulos: el que mira hacia la normal
-  const q=j=>V3(P[3*j],P[3*j+1],P[3*j+2]),a=q(o),b=q(o+1).sub(a),e=q(o+m).sub(a),sg=b.cross(e).dot(V3(N[3*o],N[3*o+1],N[3*o+2]))>0?1:-1;rj.push([o,NA+1,m,sg]);
-  for(let i=0;i<NA;i++)for(let j=0;j<m-1;j++){const A=o+i*m+j,B=A+1,C=A+m,D=C+1;if(sg>0)I.push(A,B,C,B,D,C);else I.push(A,C,B,B,C,D)}},
-  lin=(k,f)=>Array.from({length:k+1},(_,i)=>f(i/k));
- cara(lin(5,t=>[Ri,-h+w*t,n*t]),-1,0);cara(lin(5,t=>[Ro,-h+w*t,n*t+.5]),1,0);for(const s of[-1,1])cara(lin(3,t=>[Ri+(Ro-Ri)*t,s*h,100+c*t]),0,s);
- const g=geo(P,N,I,U);g.userData.rj=rj;return g})();
+// El devanado, hilo a hilo (amp_hil.js): en el canto, dieciséis; en las caras asoman cinco capas de las nueve. El aro, alrededor del eje z
+const HBH={R:(HB.Ri+HB.Ro)/2,n:HB.n,c:HB.c,d:HB.w/HB.n,q:.875,NA:108},HILO=hilMat('hlb',{...HBH,ej:'z',ce:[0,HB.y,0],xa:`p.z-(p.z>0.?${HB.e.toFixed(4)}:-${HB.e.toFixed(4)})`}),HIL1=mat('#861a18',.22,.86,{dust:.02,id:'hl1'});
+const G_ARO=(()=>{const h=aroHil(HBH),g=MX(0,0,0,0,-Math.PI/2);for(const k of['g','al']){const rj=h[k].userData.rj;h[k].applyMatrix4(g);h[k].userData.rj=rj}return h})();
 // marco de una pieza puesta en el aro a un ángulo a desde abajo (positivo hacia la derecha): x, a lo largo del aro; y, hacia el centro; un punto del aro está en (0, −r)
 const enAro=a=>mul(MX(0,HB.y,0),MX(0,0,0,0,0,a));
 // larguero o travesaño con las muescas por las que pasan los aros. r0, r1: a qué radios van sus cantos; zl: medio largo; hu: hasta qué radio llega la muesca; t: grueso
@@ -36,7 +21,7 @@ const tiraD=(P,t,w)=>{const n=P.length,L=[],R=[];P.forEach((p,i)=>{const a=P[Mat
 const G_BOS=lathe([[.0064,0],[.0064,.0100],[.0055,.0108],[.0034,.0108],[.0032,.0092],[.0026,.0088],[.0026,.0010]],.0005,30),BOSH=.0108,bornS=(B,m,c)=>B.add(G_BOS,SKC[c],mul(m,AZ)).add(ring(.0020,.0026,.0010,.0100,.0002,14),M.nik,mul(m,AZ)).add(lathe([[.0021,.0014],[0,.0014]],.0001,14),M.blk2,mul(m,AZ));
 // o.cl: clavijas puestas {di, dd, ti, td: [color, hacia dónde sale el cable]}: d, bobina de delante; t, la de detrás; i, borne de la izquierda; d, el de la derecha, vistos los dos desde delante. o.tubo: [altura del eje del tubo, radio]: lleva los dos soportes del tubo
 function bobinas(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{y,Ri,Ro,w,e,ar,zp}=HB;O.cl={};
- for(const s of[-1,1])B.add(G_ARO,HILO,MX(0,y,s*e));
+ for(const s of[-1,1])B.add(G_ARO.g,HILO,MX(0,y,s*e)).add(G_ARO.al,hilAl,MX(0,y,s*e));
  // bridas de plástico que sujetan el devanado, cada 45°; a los lados, en el sitio de las que faltan, van los soportes del tubo
  for(const s of[-1,1])for(const a of[22.5,67.5,112.5,157.5,-22.5,-67.5,-112.5,-157.5]){if(o.tubo&&Math.abs(a)===67.5)continue;const c=s*e;B.push(enAro(a*DEG)).add(rbox(.0118,.0018,w+.0040,.0005,.008,1),HBM.neg,MX(0,-Ro-.0008,c)).add(rbox(.0112,.0016,w+.0036,.0005,.008,1),HBM.neg,MX(0,-Ri+.0007,c)).add(rbox(.0164,.0034,w+.0010,.0013,.008,2),HBM.neg,MX(.0010,-Ro-.0026,c)).add(rbox(.0028,.0016,w-.0030,.0005,.010,1),HBM.neg,MX(.0050,-Ro-.0046,c));
   for(const q of[-1,1])B.add(rbox(.0114,Ro-Ri+.0022,.0018,.0005,.007,1),HBM.neg,MX(0,-(Ri+Ro)/2,c+q*(w/2+.0009)));B.pop()}
@@ -55,12 +40,11 @@ function bobinas(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{y,Ri,Ro,w,e,ar,zp
  // los bornes: el rojo a la izquierda y el azul a la derecha, vistos desde delante, en las dos bobinas
  for(const [n,s] of[['d',1],['t',-1]])for(const [j,u] of[['i',-1],['d',1]]){const m=mul(MX(0,0,0,0,s>0?0:Math.PI),MX(s*u*.0704,.0182,zp+.0020));bornS(B,m,u<0?'r':'b');const c=(o.cl||{})[n+j];if(c)O.cl[n+j]=clav(B,mul(m,MX(0,0,BOSH)),c[0],c[1]);
   // principio y final del hilo, del devanado al borne, por dentro del perfil
-  const a=u*21*DEG,R=Ro+.0010,p=V3(R*Math.sin(a),y-R*Math.cos(a),s*(e+.0060)),q=V3(u*.0704,.0182,s*(zp-.0040));B.add(tube([[p.x-u*.0100,p.y-.0030,p.z-s*.0030],[p.x,p.y-.0004,p.z],[p.x+u*.0060,p.y-.0010,p.z+s*.0070],[q.x-u*.0030,q.y-.0040,q.z-s*.0050],[q.x,q.y,q.z]],.00078,34,7),HILO1).add(cyl(.0022,-.0045,.0002,.0003,6),M.bra,mul(MX(u*.0704,.0182,s*zp),MX(0,0,0,s*Math.PI/2)))}
+  const a=u*21*DEG,R=Ro+.0010,p=V3(R*Math.sin(a),y-R*Math.cos(a),s*(e+.0060)),q=V3(u*.0704,.0182,s*(zp-.0040));B.add(tube([[p.x-u*.0100,p.y-.0030,p.z-s*.0030],[p.x,p.y-.0004,p.z],[p.x+u*.0060,p.y-.0010,p.z+s*.0070],[q.x-u*.0030,q.y-.0040,q.z-s*.0050],[q.x,q.y,q.z]],.00078,34,7),HIL1).add(cyl(.0022,-.0045,.0002,.0003,6),M.bra,mul(MX(u*.0704,.0182,s*zp),MX(0,0,0,s*Math.PI/2)))}
  // etiqueta del perfil de delante
  rotulo(B,.0300,.0105,14,(x,W,H)=>{x.fillStyle='#dcdcd6';x.beginPath();x.roundRect?x.roundRect(.2,.2,W-.4,H-.4,1):x.rect(.2,.2,W-.4,H-.4);x.fill();x.fillStyle='#2a2d31';x.textBaseline='alphabetic';tx(x,'Bobinas de Helmholtz',W/2,4.6,2.7,'center',700);tx(x,'I máx. 5 A',W/2,8.3,2.5,'center',500)},'hbo',MX(-.0060,.0195,zp+.00215));
  if(o.tubo)for(const s of[-1,1])soporteT(B,s,...o.tubo);
  B.done();O.cen=()=>hacia(O.W,0,y,0);O.sa=n=>O.sal(O.cl[n]);return O}
-const HILO1=mat('#5a1f1c',.30,0,{dust:.02,id:'hl1',envMapIntensity:.9});
 // Soporte del tubo, a un lado: un canal negro que va de un aro al otro, sujeto a ellos con dos pletinas, y un fleje niquelado que abraza el cuello. yt: altura del eje del tubo; rt: radio del cuello
 function soporteT(B,s,yt,rt){const {y,Ri,Ro,w,e}=HB,a=s*68.5*DEG,A=enAro(a),r0=.1205,r1=.1424,zl=e+w/2+.0030;
  // marco del soporte: x, a lo largo del aro, hacia arriba (u); y, hacia el centro; el fondo del canal queda abajo
