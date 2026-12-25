@@ -19,7 +19,7 @@ const laminaC=(C,ca,ny=22)=>{const hw=y=>{let m=0;for(let i=0;i<C.length;i++){co
  for(let j=0;j<Y.length-1;j++)for(let i=0;i<m-1;i++){const a=j*m+i,b=a+m;I.push(a,a+1,b,b,a+1,b+1)}return geo(P,N,I,U)};
 const tierraS=(x,X,Y,s=1)=>{x.beginPath();x.moveTo(X,Y-1.4*s);x.lineTo(X,Y);for(const [w,d] of[[1.5,0],[.95,.6],[.4,1.2]]){x.moveTo(X-w*s,Y+d*s);x.lineTo(X+w*s,Y+d*s)}x.stroke()};
 /* ----- colores: [funda, roce de la funda, frente, selector] ----- */
-const POCO={az:['#2b5c9e','#7f9fc8','#dfe9f4','#2a5690'],am:['#dd9f1c','#efcf88','#f8edcf','#c78812'],ve:['#37855a','#8fc0a5','#dfeee2','#2d724c']},POT={DCV:'#1d4f9e',ACV:'#1d4f9e',ACA:'#c2410c',DCA:'#c2410c',CAP:'#6b3fa0',OHM:'#1c7a45'}; // y el de cada función
+const POCO={az:['#2c435c','#6f8296','#e2e5e3','#2f4a66',.72],am:['#dd9f1c','#efcf88','#f8edcf','#c78812'],ve:['#37855a','#8fc0a5','#dfeee2','#2d724c']},POT={DCV:'#1d4f9e',ACV:'#1d4f9e',ACA:'#c2410c',DCA:'#c2410c',CAP:'#6b3fa0',OHM:'#1c7a45'}; // y el de cada función
 /* ----- el dibujo del frente, sobre blanco: el color se lo da su material ----- */
 const poCara=(()=>{const K=12,w=84,h=184,f=(x,W,H)=>{x.setTransform(K,0,0,K,0,0);x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.setTransform(K,0,0,K,w/2*K,(h+3)*K);
   const ti='#22303a',Y=v=>-v,T=(t,a,b,s,al='center',c=ti,q=700)=>{x.fillStyle=c;tx(x,t,a,Y(b),s,al,q)};T('POLÍMETRO DIGITAL',-36.5,177.2,3.6,'left');T('2000 cuentas',36.5,177.3,2.6,'right','#5c6a74',600);
@@ -42,7 +42,7 @@ function polL(v,p){const al=p.fn==='ACV'||p.fn==='ACA'?'AC':p.fn==='DCV'||p.fn==
 /* ----- materiales ----- */
 // la luz del selector, casi la misma en toda su cara: calculada en sus pocos vértices, la sombra de la manilla salía a rayas, como si estuviera sucio
 const LISA='{float q=clamp(alMundo(normal).y*.5+.5,0.,1.);IR=mix(IR,vec4('+E0T+'*mix(.22,.98,q),mix(.45,1.,q)),.80);}';
-const poMt=(()=>{const C={};return k=>C[k]||(C[k]=(c=>({fun:mat(c[0],.58,0,{grain:.000050,gs:.016,cloud:.2,scr:.12,wear:.10,wcol:c[1],id:'pof'}),sel:mat(c[3],.44,0,{grain:.000016,gs:.020,cloud:.2,scr:.10,id:'pos',frag:LISA}),car:mat(c[2],.46,0,{map:poCara,uv:true,grain:.000010,gs:.02,cloud:.15,scr:.10,dust:.02,id:'poca',frag:'{vec2 pj=vUU*vec2(84.,184.)+vec2(-42.,3.);if('+Object.values(PO.J).map(v=>'length(pj-vec2('+(v*1000).toFixed(2)+','+(PO.ys*1000).toFixed(2)+'))<4.6').join('||')+')discard;}'}),dc:c[0]}))(POCO[k]))})(),
+const poMt=(()=>{const C={};return k=>C[k]||(C[k]=(c=>({fun:mat(c[0],c[4]||.58,0,{grain:.000050,gs:.016,cloud:.2,scr:.12,wear:.10,wcol:c[1],id:'pof'}),sel:mat(c[3],.44,0,{grain:.000016,gs:.020,cloud:.2,scr:.10,id:'pos',frag:LISA}),car:mat(c[2],.46,0,{map:poCara,uv:true,grain:.000010,gs:.02,cloud:.15,scr:.10,dust:.02,id:'poca',frag:'{vec2 pj=vUU*vec2(84.,184.)+vec2(-42.,3.);if('+Object.values(PO.J).map(v=>'length(pj-vec2('+(v*1000).toFixed(2)+','+(PO.ys*1000).toFixed(2)+'))<4.6').join('||')+')discard;}'}),dc:c[0]}))(POCO[k]))})(),
  poCue=mat('#4c5359',.50,0,{grain:.000030,gs:.020,cloud:.2,scr:.16,id:'poc'}),poMar=mat('#30373c',.40,0,{grain:.000014,gs:.020,cloud:.2,scr:.10,id:'pom'}),poBas=mat('#f0f1ee',.44,0,{grain:.000012,gs:.020,cloud:.15,scr:.08,id:'pob',frag:LISA}),
  poRj=mat('#b3211f',.36,0,{cloud:.15,id:'porj'}),poNg=mat('#1b1d1f',.40,0,{cloud:.15,id:'pong'}),poHue=mat('#17191a',.62,0,{id:'poga'}),poTec={p:mat('#dc4630',.46,0,{cloud:.15,id:'potp'}),h:mat('#8d969c',.46,0,{cloud:.15,id:'poth'}),l:mat('#e8e2d2',.46,0,{cloud:.15,id:'potl'})};
 /* ----- el aparato ----- */

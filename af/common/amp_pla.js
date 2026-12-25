@@ -1,6 +1,6 @@
-/* ================= placa de montaje, resistencias y puentes en su caja transparente, y clavijas sueltas ================= */
+/* ================= placa de montaje, resistencias en su caja transparente y clavijas sueltas ================= */
 // Medido en las fotos del laboratorio: la placa y la caja de la resistencia, en las del 2 de diciembre de 2021 (cámara resuelta con las hembrillas, que están a 19 mm); las resistencias de esta práctica, con sus patas y su etiqueta escrita a mano, en la del 20 de septiembre de 2024. Usa phy.js, fino.js y amp_base.js
-/* ----- placa: seis islas de nueve hembrillas, en dos columnas y tres filas; las líneas negras unen las nueve de cada isla. La del laboratorio tiene doce, a 19 mm; aquí la placa, las resistencias y los puentes van una vez y media más grandes, para que el circuito se vea bien (KP). Los bornes son los de 4 mm de siempre ----- */
+/* ----- placa: seis islas de nueve hembrillas, en dos columnas y tres filas; las líneas negras unen las nueve de cada isla. La del laboratorio tiene doce, a 19 mm; aquí la placa y las resistencias van una vez y media más grandes, para que el circuito se vea bien (KP). Los bornes son los de 4 mm de siempre ----- */
 const KP=1.5,PLP=.0190*KP,PNI=6,PNJ=9,PLM={W:.1900,D:.2740,H:.0258,y:.0022},plaX=i=>(i-(PNI-1)/2)*PLP,plaZ=j=>(j-(PNJ-1)/2)*PLP;PLM.h=PLM.y+PLM.H; // h: altura de la cara de arriba
 // PLO: sombra de contacto de lo que está puesto en la placa. t: en cada hembrilla, cuánto (0 a 1); p: por pieza, centro (x, z) y semilados; n: cuánto
 const PLO={d:new Uint8Array(PNI*PNJ*4),t:null,p:{value:Array.from({length:8},()=>new THREE.Vector4(9,9,0,0))},n:{value:new Array(8).fill(0)}};PLO.t=new THREE.DataTexture(PLO.d,PNI,PNJ,THREE.RGBAFormat);PLO.t.magFilter=PLO.t.minFilter=THREE.NearestFilter;PLO.t.needsUpdate=true;
@@ -10,12 +10,13 @@ if(vON.y>.5){vec2 q=vOP.xz/${PLP.toFixed(5)}+vec2(${((PNI-1)/2).toFixed(1)},${((
  float s=smoothstep(4.6,2.9,r)*(.16+.55*max(z,0.));diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.54,.45),s);diffuseColor.rgb*=.35+.65*smoothstep(2.80,2.80+px*1.1+.06,r);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.0105,.0098,.0098)*(1.+z2*.8),k*(.98-.10*smoothstep(.2,.5,z2)));roughnessFactor=mix(roughnessFactor,.62,k);
  float o=texture2D(tPl,(n+.5)/vec2(${PNI}.,${PNJ}.)).r;float c=1.-o*(.62*exp(-max(r-4.7,0.)*.55)+.10*smoothstep(9.5,5.,r));for(int i=0;i<8;i++){if(uPn8[i]<.01)continue;vec2 e=abs(vOP.xz-uPq[i].xy)-uPq[i].zw;float t=length(max(e,0.))+min(max(e.x,e.y),0.);t*=1000.;c*=1.-uPn8[i]*(t>0.?.40*exp(-t*.42):.12+.28*exp(t*.7));}diffuseColor.rgb*=c;}`});
 // tubo de níquel, algo hundido en su agujero
+const ranM=mat('#847a68',.80,0,{cloud:.3,id:'ran'}); // la rendija que queda alrededor de una pestaña: sombra entre dos plásticos claros, no una línea negra
 const G_OJ=lathe([[.00284,.00002],[.00282,-.00034],[.00272,-.00040],[.00246,-.00034],[.00222,-.0009],[.00214,-.0018],[.00212,-.0112]],.00008,24,{cell:.0045}),ojM=mat('#b9b3a8',.30,.90,{cloud:.45,scr:.35,dust:.05,id:'ojal'});
 function placaMon(k){const O=apa(k),B=O.B=new Cuerpo(O.g),{W,D,H,y,h}=PLM;B.add(rbox(W,H,D,.0015,.00475),plaMat,MX(0,y+H/2,0)).add(rbox(W-.0005,.0010,D-.0005,.0003,.03),M.blk2,MX(0,h-.0208,0));
  for(let i=0;i<PNI;i++)for(let j=0;j<PNJ;j++)B.add(G_OJ,ojM,MX(plaX(i),h,plaZ(j)));
  // pestañas para unir varias placas: dos delante y dos a la derecha; en los otros dos lados, sus ranuras
- const pes=m=>{B.push(m);B.add(rbox(.0172,.0212,.0030,.0009,.006,2),plaMat,MX(0,.0110,.0006)).add(rbox(.0140,.0040,.0040,.0012,.006,2),plaMat,MX(0,.0030,.0008));for(const s of[-1,1])B.add(rbox(.0009,.0190,.0008,.0002,.03),M.blk2,MX(s*.0092,.0098,-.0001));B.pop()},
-  ran=m=>{B.push(m);for(const s of[-1,1])B.add(rbox(.0009,.0200,.0007,.0002,.03),M.blk2,MX(s*.0094,.0108,-.0001));B.add(rbox(.0196,.0009,.0007,.0002,.03),M.blk2,MX(0,.0209,-.0001));B.pop()};
+ const pes=m=>{B.push(m);B.add(rbox(.0172,.0212,.0030,.0009,.006,2),plaMat,MX(0,.0110,.0006)).add(rbox(.0140,.0040,.0040,.0012,.006,2),plaMat,MX(0,.0030,.0008));for(const s of[-1,1])B.add(rbox(.0007,.0190,.0008,.0002,.03),ranM,MX(s*.0091,.0098,-.0001));B.pop()},
+  ran=m=>{B.push(m);for(const s of[-1,1])B.add(rbox(.0008,.0200,.0007,.0002,.03),ranM,MX(s*.0094,.0108,-.0001));B.add(rbox(.0196,.0008,.0007,.0002,.03),ranM,MX(0,.0209,-.0001));B.pop()};
  for(const s of[-1,1]){pes(MX(s*.0600,y,D/2));pes(MX(W/2,y,s*.0900,0,Math.PI/2));ran(MX(s*.0600,y,-D/2,0,Math.PI));ran(MX(-W/2,y,s*.0900,0,-Math.PI/2))}
  for(const a of[-1,1])for(const b of[-1,1])B.add(cyl(.0062,0,y+.0006,.0005,26),M.gom,MX(a*(W/2-.0160),0,b*(D/2-.0150)));
  rotulo(B,.0480,.0034,26,(x,w,q)=>{x.fillStyle='#191a1b';x.textBaseline='alphabetic';tx(x,'Placa de montaje · 4 mm',w-.6,q-.9,2.8,'right',700)},'plm',MX(plaX(5)-.0200,h+.00007,plaZ(8)+.0112,-Math.PI/2));

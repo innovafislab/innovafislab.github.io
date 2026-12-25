@@ -19,6 +19,8 @@
   pinza(p,f=1){T('tope',p,.75*f,0,1.12);T('tope',p,.45*f,.055,1.3)}, // pinza que muerde un borne
   madera:(p,f=1,k=1)=>T('capsula',p,.9*f,0,.80*k),
   golpea(p,f=1){T('posa',p,.42*f,0,.92);T('tope',p,.40*f,.004,.78)},  // la placa de aluminio, contra las planchas
+  encaja:(p,f=1)=>T('encaja',p,f),                                 // las dos patas de una pieza, en sus tubos
+  papel:(p,f=1)=>T('papel',p,f),                                   // una hoja que se cambia por otra
   plancha:(p,f=1)=>T('plancha',p,f),posa:(p,f=1)=>T('posa',p,.45*f),
   pita(){},gira(){}, // los polímetros de sobremesa pitan al pulsar una tecla, pero oírlo en cada pulsación cansa: basta con el toque de la goma
   // jinete que corre por los carriles, d metros más allá: metal sobre metal. Un roce de acero, más grave, a pellizcos que se pisan; más fuerte y algo más agudo cuanto más deprisa va
