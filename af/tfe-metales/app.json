@@ -15,7 +15,8 @@
   "tfe_piezas.js",
   "tfe_aparatos.js",
   "tfe_uni.js",
-  "tfe_pol.js"
+  "tfe_pol.js",
+  "tfe_ayu.js"
  ],
  "aug": "Visualizar|el calor",
  "augsvg": "<svg width=\"20\" height=\"16\" viewBox=\"0 0 20 16\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\"><path d=\"M4 14 C1.500 11.500 6.500 9.500 4 6.500 C2.600 4.700 3 3.200 4 2\"/><path d=\"M10 14 C7.500 11.500 12.500 9.500 10 6.500 C8.600 4.700 9 3.200 10 2\"/><path d=\"M16 14 C13.500 11.500 18.500 9.500 16 6.500 C14.600 4.700 15 3.200 16 2\"/></g></svg>",
