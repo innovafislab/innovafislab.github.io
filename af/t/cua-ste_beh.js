@@ -6,6 +6,10 @@ require('./base.js')({p:'_cua-ste.html'},async({p,ev,S,P,w,drag,ok})=>{let s;con
  ok('piezas de la parte 2',await ev(()=>{let r=0;__app.CAJ.traverse(o=>{if(o===__app.CAJ)return;if(o.isGroup&&o.visible)r++});return r>0}));await sl(0,6);d=await sim(12);ok('6 V: la bombilla luce y la termopila responde',d.I>3.5&&d.I<5&&d.o>2&&await ev(()=>__app.FOCO.u.uFc.value.x>5&&__app.RES.s.visible),d);
  // disyuntor
  await sl(0,14);d=await sim(9);ok('salta el disyuntor',(await S()).tr===1&&d.I===0,d);await w(200);ok('aparece «Rearmar»',await p.locator('#brkBtn').isVisible());await p.locator('#brkBtn').click();await w(200);s=await S();ok('rearmada, a 6 V como mucho',s.tr===0&&s.k[1]<=6&&!await p.locator('#brkBtn').isVisible(),s.k);
+ // interruptores, detrás de la fuente y del amplificador
+ {const atr=g=>ev(g=>{const q=__app[g].g,v=new THREE.Vector3(0,.08,-.20).applyMatrix4(q.matrixWorld);__app.view(q.rotation.y+Math.PI,.35,.42,v.x,v.y,v.z)},g),rk=g=>ev(g=>new THREE.Vector3(0,0,.004).applyMatrix4(__app[g].red.o.matrixWorld).toArray(),g);
+  await sl(0,4);await sim(9);await atr('FUE');await w(400);let r=await P(...await rk('FUE'));await p.mouse.click(...r);await w(300);d=await sim(3);ok('apagar la fuente por detrás',(await S()).fe===0&&d.I===0,d);await p.mouse.click(...r);await w(300);d=await sim(3);ok('encenderla',(await S()).fe===1&&d.I>1,d);
+  await atr('AMP');await w(400);r=await P(...await rk('AMP'));await p.mouse.click(...r);await w(300);await sim(1);ok('apagar el amplificador',(await S()).ae===0&&await ev(()=>__app.D.out)===0,await ev(()=>__app.D.out));await p.mouse.click(...r);await w(300);await sim(4);ok('encenderlo',(await S()).ae===1&&await ev(()=>__app.D.out)!==0)}
  // mando de la fuente: rueda, número y arrastre
  await frente('FUE');await w(300);let k;await p.mouse.click(...await P(...await K('k',-48,.0390,.002)));await w(500);ok('tocar el 5',Math.abs((await S()).k[1]-5)<.12,(await S()).k[1]);k=await P(...await K('k',-48,.012,.023));await drag(k,await P(...await K('k',0,.012,.023)));ok('arrastrar el mando',(await S()).k[1]>6.6&&(await S()).k[1]<8.4,(await S()).k[1]);await sl(0,4);
  // botones de las salidas fijas: se hunden al tocarlos
