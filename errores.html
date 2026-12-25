@@ -21,7 +21,7 @@ body{margin:0;background:#c8995f;color:var(--imp);font-family:"InterT","Inter",s
 /* debajo asoman las otras hojas */
 .cuaderno::before{content:"";position:absolute;inset:4px -4px -5px 3px;z-index:-1;border-radius:2px 8px 8px 2px;background:#f1eee4;box-shadow:0 0 0 1px rgba(90,60,25,.16),1.5px 2px 0 1px #e8e4d7,3px 4px 0 1px rgba(110,80,40,.35)}
 .reja{position:absolute;inset:0 0 0 var(--izq);border-left:2px solid var(--mar);background:linear-gradient(var(--rej) 1px,transparent 1px) 0 0/100% var(--q),linear-gradient(90deg,var(--rej) 1px,transparent 1px) 0 0/var(--q) 100%;border-radius:0 7px 7px 0}
-.espiral{position:absolute;left:-32px;top:14px;bottom:14px;width:88px;background:url(lib/mano/espiral.webp) 0 0/88px 40px no-repeat space;pointer-events:none;z-index:5}
+.espiral{--m:linear-gradient(#000,#000) 0 0/32px 100% no-repeat,linear-gradient(#0000,#000 11px,#000 calc(100% - 4px),#0000) 32px 0/56px 100% no-repeat;-webkit-mask:var(--m);mask:var(--m);position:absolute;left:-32px;top:14px;bottom:14px;width:88px;background:url(lib/mano/espiral.webp) 0 0/88px 40px no-repeat round;pointer-events:none;z-index:5}
 .grano{position:absolute;inset:0;pointer-events:none;z-index:3;background:url(lib/mano/grano.webp) 0 0/300px;border-radius:inherit}
 .hoja{position:relative;display:grid;grid-template-columns:var(--izq) minmax(0,1fr)}
 .marg{padding:calc(var(--q)*1.5) 26px calc(var(--q)*1.5) 66px}
@@ -130,7 +130,7 @@ h2,h3{margin:0;font-weight:400}
 body{font-size:16px}
 .mesa{background-size:auto 115vh}
 .cuaderno{width:calc(100% - 16px);margin:30px auto 40px;border-radius:3px}
-.espiral{left:6px;right:6px;top:-22px;bottom:auto;width:auto;height:61px;background:url(lib/mano/espiral-m.webp) 0 0/27.7px 61px space no-repeat}
+.espiral{--m:linear-gradient(#000,#000) 0 0/100% 22px no-repeat,linear-gradient(90deg,#0000,#000 9px,#000 calc(100% - 3px),#0000) 0 22px/100% 39px no-repeat;left:6px;right:6px;top:-22px;bottom:auto;width:auto;height:61px;background:url(lib/mano/espiral-m.webp) 0 0/27.7px 61px round no-repeat}
 .marg{padding:18px 16px 14px}
 .tit{padding-top:26px}.tit .cuad{padding:0 12px 0 14px}.tit .marg{padding-top:calc(var(--q)*1.4)}
 .lapices{display:none}
