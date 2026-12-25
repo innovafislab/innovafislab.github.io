@@ -106,7 +106,7 @@ setTd=avisa(setTd,()=>'oT');setVd=avisa(setVd,()=>'oV');setM=avisa(setM,k=>({fx:
 // de cerca, cada aparato entero, sin que el panel ni los botones tapen sus mandos; en el móvil en vertical, del osciloscopio, los mandos (la pantalla tiene su propia vista). F: rectángulo del frente, en milímetros (ayu.js)
 const frente=(a,[x0,y0,x1,y1],z=18)=>{const m=aP[a].m(),P=[];for(const x of[x0,x1])for(const y of[y0,y1])for(const q of[0,z])P.push(V3(x,y,q).applyMatrix4(m));return P},dir=(a,e)=>{const n=rumbo(aP[a].m(),0,0,1);return [Math.atan2(n.x,n.z),e]},
  vO=()=>cerca(frente('osc',TALL&&PM()?[141,7,284,124]:[0,0,285,125]),...dir('osc',.12)),vG=()=>cerca(frente('gen',[-2.6,-3.4,141,71.6]),...dir('gen',.16)),vF_=()=>cerca(frente('fue',[-10,-3.4,137.6,71.6]),...dir('fue',.16)),vM=()=>{const v=MUL.vista();return cerca(frente('mul',[0,0,90,190],14),v[2],v[3])||v};
-const vP=()=>deFrente(OSC.pan(),HS.sw,HS.sh),KEYS={osc:{dbl:vO},pan:{dbl:vP},bas:{dbl:vG},gen:{dbl:vG},fue:{dbl:vF_}};tag(OSC.B,'osc');tag(BAS.B,'bas');
+const vP=()=>deFrente(OSC.pan(),HS.sw,HS.sh),KEYS={osc:{dbl:vO},pan:{dbl:vP,rec:1},bas:{dbl:vG},gen:{dbl:vG},fue:{dbl:vF_}};tag(OSC.B,'osc');tag(BAS.B,'bas');
 // el frente del bastidor, en dos mitades: doble clic en cada una acerca a su módulo
 for(const [k,m] of[['gen',HB.g],['fue',HB.f]]){const q=new THREE.Mesh(new THREE.PlaneGeometry(HB.w/1000,HB.h/1000),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(BAS.F,hbP(m,HB.w/2,HB.h/2,.0004)));q.userData={pick:true,noFit:true,k};BAS.g.add(q)}
 {const p=OSC.pan(),q=new THREE.Mesh(new THREE.PlaneGeometry(HS.sw,HS.sh),new THREE.MeshBasicMaterial({visible:false})),r=p.u.clone().cross(p.n);q.applyMatrix4(new THREE.Matrix4().copy(OSC.W).invert().multiply(new THREE.Matrix4().makeBasis(r,p.u,p.n).setPosition(p.c.clone().addScaledVector(p.n,.0012))));q.userData={pick:true,noFit:true,k:'pan'};OSC.g.add(q)}
@@ -122,6 +122,7 @@ const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcap
 const PIC=mkPin('pinL','','Lo que marcan los otros aparatos',{cls:'lect fix lcds'}),FGG=repite(fig('Generador',BAS.D.dom()),BAS.D),FGF=repite(fig('Fuente <i>A</i> y fuente <i>B</i>',BAS.P.dom()),BAS.P),FGM=repite(fig('Polímetro',MUL.L.dom()),MUL.L);PIC.el.append(FGG,FGF,FGM);// en cada parte, solo los del aparato que se usa
 const vent=f=>{FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
 ventanitas(PIC,{port:['vfi','vsi','vfd','viz'],movil:['vfd','vfi','vsd','vsi'],tumb:['vfi','vsi','vfd','vde']});{const f0=fitV0;fitV0=()=>{const p=S.part===2;if(p)vent(false);const r=f0();if(p)vent(true);return r}} // el encuadre, el mismo en las tres partes
+soloLejos();
 /* ================= panel ================= */
 partes([['I','frecuencia'],['II','tensión'],['III','fuente']],()=>S.part,setPart);
 // cuatro deslizadores, distintos en cada parte
