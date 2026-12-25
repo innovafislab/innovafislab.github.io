@@ -15,5 +15,5 @@
  const corre=(t,n=700)=>{let q=0;for(let i=0;i<n;i++){const r=A.paso(1/60,performance.now()+i*16);pasos++;mira(t+' @'+i);if(!r){if(++q>3)break}else q=0}};
  A.S().d=.36;A.enSitio();mira('inicial');
  for(const n of[1,2,3,4,5,6,7,4,0,7,0]){A.setN(n);corre('planchas → '+n)}
- for(const n of[0,3,7]){A.setN(n);corre('n='+n);for(const k of[0,3,6,8,13,14,5,14]){A.mide_(k);corre('n='+n+', mide '+k)}A.CM.hide();corre('n='+n+', cierra')}
+ for(const n of[0,3,7]){A.setN(n);corre('n='+n);for(const k of[0,3,6,8,13,14,5,14]){A.mide_(k);corre('n='+n+', mide '+k);if(A.CM.u[k]!==1)mal('no llega a medir',1,'n='+n+', mide '+k)}A.CM.hide();corre('n='+n+', cierra');if(A.CM.u.some(u=>u>0)||A.CM.on||A.PLA.some((p,i)=>p.q!==(i<n?1:0)))mal('no vuelve todo a su sitio',1,'n='+n)}
  return {TALL:A.TALL(),pasos,out}})()

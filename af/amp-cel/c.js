@@ -33,8 +33,8 @@ function enchufa(){S.on=!S.on;FTE.pon(S.on);SON.palanca(FTE.cen(),.8);pilotos();
 function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
-// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{ban:[-.100,-.205,-.30],dv:[-.292,.138,.13],de:[-.118,.160,.04],fa:[.232,.150,-.17],red:[.420,[]]},T:{ban:[-.010,-.292,-.52],fa:[.030,.155,-.06],dv:[-.115,.402,.10],de:[.105,.412,-.06],red:[.292,[[.124,.086,-.112],[.166,.034,-.106],[.226,-.098],[.288,-.160],[.300,-.262]]]}};
+// sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, la misma colocación más junta, para llenar el ancho; el recuadro de la regla va entonces arriba a la derecha, donde no hay nada
+const LAY={S:{ban:[-.100,-.205,-.30],dv:[-.292,.138,.13],de:[-.118,.160,.04],fa:[.232,.150,-.17],red:[.420,[]]},T:{ban:[-.090,-.295,-.42],dv:[-.250,.185,.10],de:[-.112,.201,.03],fa:[.145,.215,-.12],red:[.315,[]]}};
 let LK='';
 const enB=(x,z,y)=>{const p=hacia(BNC.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,p.y,p.z]};
 const K=k=>({A:()=>[FTE.sal(FTE.cl.p3),DV.sal(DV.cl.V)],B:()=>[FTE.sal(FTE.cl.n3),DV.sal(DV.cl.COM)],C:()=>[DV.sal(cR),enM(new THREE.Matrix4().copy(MG.matrixWorld),cM)],G:()=>[DV.sal(DV.cl.g),BNC.sal(CMP.cl.t)],E1:()=>[FTE.sal(FTE.cl.p1),BNC.sal(CMP.cl.pp)],E2:()=>[FTE.sal(FTE.cl.n1),BNC.sal(CMP.cl.pn)],F1:()=>[BNC.sal(CMP.cl.op),DE.sal(DE.cl.V)],F2:()=>[BNC.sal(CMP.cl.on),DE.sal(DE.cl.COM)]})[k]();
@@ -47,16 +47,18 @@ const VIA={S:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.110,.066),[-.020,.226],enA
   G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.070,.014,.038),enA(DV,.094,-.022,.010),enA(DV,.102,-.075),enA(DV,.110,-.124),[-.160,-.042],[-.115,-.058],enB(.110,.178),enB(.130,.136,.050)]},
   E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enB(.272,.122),enB(.270,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.095),enB(.261,.130),enB(.258,.090,.050),enB(.254,.052,.135)]},
   F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.252,.138),enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.232,.094,.045),enB(.234,.146),enA(DE,.084,-.070),enA(DE,.066,.012)]}},
- T:{A:{f:()=>[enA(FTE,-.018,.050),enA(FTE,-.062,.085),enA(DV,.082,-.040),enA(DV,.076,.010)]},B:{f:()=>[enA(FTE,-.022,.040),enA(FTE,-.075,.072),enA(DV,.072,-.050),enA(DV,.066,.004)]},C:{f:()=>[enA(DV,.080,.050,.085),enA(DV,.070,-.030,.012),enA(DV,.066,-.105),enA(DV,.034,-.196),enA(FTE,-.172,-.060),enB(QP_()-.004,.200),enB(QP_(),.128,.070),enB(QP_(),.058,.170)]},
-  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.068,.012,.036),enA(DV,.084,-.040),enA(DV,.076,-.120),enA(DV,.046,-.200),enA(FTE,-.158,-.060),enA(FTE,-.150,-.150),enB(.080,.190),enB(.126,.140,.050)]},
-  E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.150),enA(FTE,-.100,-.226),enA(FTE,.040,-.232),enB(.276,.150),enB(.290,.092,.075),enB(.282,.052,.160)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.152),enA(FTE,-.106,-.235),enA(FTE,.040,-.241),enB(.268,.140),enB(.278,.092,.065),enB(.270,.054,.145)]},
-  F1:{f:()=>[enB(.300,.020,.190),enB(.322,.066,.100),enB(.330,.140),enA(FTE,.150,.020),enA(DE,.078,-.060),enA(DE,.070,.012)]},F2:{f:()=>[enB(.290,.026,.180),enB(.311,.074,.085),enB(.318,.150),enA(FTE,.140,.024),enA(DE,.069,-.056),enA(DE,.061,.012)]}}};
+ // en el móvil, lo mismo, más junto: cambian solo los puntos de la mesa
+ T:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.092,.070),[-.018,.285],enA(DE,-.010,.026),enA(DV,.072,.030)]},B:{f:()=>[enA(FTE,-.030,.052),enA(FTE,-.096,.060),[-.018,.275],enA(DE,-.010,.016),enA(DV,.064,.018)]},
+  E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enA(FTE,-.134,-.190),[.0535,-.0245],[.076,-.050],enB(.262,.110),enB(.268,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.100),enA(FTE,-.143,-.195),[.0492,-.0320],[.067,-.057],enB(.250,.118),enB(.258,.090,.050),enB(.254,.052,.135)]},
+  F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.236,.142),[.0441,-.0410],[.004,.040],enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.230,.094,.045),enB(.224,.146),[.0393,-.0492],[-.006,.030],enA(DE,.084,-.070),enA(DE,.066,.012)]},
+  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.066,.014,.038),enA(DV,.082,-.022,.010),enA(DV,.088,-.075),enA(DV,.092,-.124),[-.146,-.010],[-.104,-.056],enB(.110,.178),enB(.130,.136,.050)]}}};
+for(const k in VIA.S)if(!VIA.T[k])VIA.T[k]=VIA.S[k];
 // los que no se mueven: donde dos se cruzan, el de después pasa por encima, y el de la placa, por encima de todos
 const QUI=['E1','E2','A','B','F1','F2','G'].map(k=>[HZ,k]);
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,{sobre:k==='C'?QUI:QUI.slice(0,QUI.findIndex(q=>q[1]===k))})}
 const RTP={dv:[0,.022],de:[.006,.058]},RTW={dv:[-.462,0,.052],de:[-.088,0,.270]}; // rótulos; RTW: en una ventana ancha, donde no los cruza ningún cable ni los tapa el recuadro
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const [,k] of QUI)cable(k);cable('C');HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
- for(const [k,o] of[['dv',DV],['de',DE]]){const an=LK==='S'&&ANCHA(),p=an?V3(...RTW[k]):hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(an?1.3:1)}}
+ for(const [k,o] of[['dv',DV],['de',DE]]){const an=LK==='S'&&ANCHA(),p=an?V3(...RTW[k]):hacia(o.W,LK==='T'&&k==='de'?-.024:RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(an?1.3:1)}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[.04,.46],T:[.04,.60],P:[.04,.42]};
 function applyState(){FTE.V.forEach((v,i)=>v.pon(S.u[i]));FTE.pon(S.on);CMP.Z.pon(S.zero);pilotos();WV=solve().fm?1:0;CMP.vel(WV);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});ponPlaca();if(LK)cable('C');if(AUGON)augSync();mide();invalidate()}
@@ -83,5 +85,5 @@ partes([['I','tensión'],['II','separación']],()=>S.p,i=>{if(S.p===i)return;S.p
 mcSl(()=>({l:()=>'<span class="lg">Tensión </span>Δ<i>V</i>',n:'Tensión entre las placas',a:0,b:300,s:.5,f:.5,g:()=>S.u[2],w:v=>setU(2,v),hl:'v3'}));
 mcSl(()=>({l:()=>'<span class="lg">Separación </span><i>d</i>',n:'Separación de las placas',a:DMIN,b:DMAX,s:.0005,f:.0005,g:()=>S.d,w:setD,hl:'mov'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del medidor de campo',a:-330,b:330,s:1,f:1,g:()=>S.zero,w:setZero,hl:'fz'}));
-mcActs([{h:()=>'<span>Escala <b class="lv">'+RANGES[S.rng]+' kV/m</b></span>',on(){setRng((S.rng+1)%3)}}]);polB([['Polím. Δ<i>V</i>',DV,'Δ<i>V</i>'],['Polím. <i>E</i>',DE,'<i>E</i>']]);
+polB([['Polím. Δ<i>V</i>',DV,'Δ<i>V</i>'],['Polím. <i>E</i>',DE,'<i>E</i>']],{h:()=>'<span>Escala <b class="lv">'+RANGES[S.rng]+' kV/m</b></span>',on(){setRng((S.rng+1)%3)}});
 const API={BNC,CMP,FTE,DV,DE,MG,HZ,HC,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};

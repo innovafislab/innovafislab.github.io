@@ -2,7 +2,7 @@
 require('./base.js')({p:'_amp-cel.html',w:1440,h:process.env.ANCHA?680:860},async({p,ev,S,w,drag,ok,D})=>{let s;
  const lee=()=>ev(()=>{__app.DV.ms=__app.DE.ms=-1;__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {v:n(__app.DV.L.s),e:n(__app.DE.L.s),V:f(__app.DV.L.s),E:f(__app.DE.L.s)}}),
   en=(o,x,y,z)=>ev(([o,x,y,z])=>{const A=__app;A.SC.updateMatrixWorld(true);const m=o==='FM'?A.CMP.W():o==='FF'?A.FTE.W.clone().multiply(A.FTE.F):o==='B'?A.BNC.W:A[o].M;return A.scrP(new THREE.Vector3(x,y,z).applyMatrix4(m))},[o,x,y,z]),
-  sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),esc=()=>p.locator('.mctl .mmbtn').first();
+  sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),esc=()=>p.locator('.mctl .mmbtn',{hasText:'Escala'});
  let l=await lee();ok('al abrir: 150 V, y 1,5 V de salida en la escala de 10 kV/m',Math.abs(l.v-150)<1.2&&Math.abs(l.e-1.47)<.08,l);
  // deslizadores
  await sl(0,90);await w(600);s=await S();l=await lee();ok('deslizador de la tensión',s.u[2]===90&&Math.abs(l.v-90)<.8,l);await sl(1,.05);await w(600);s=await S();l=await lee();const e5=await ev(()=>__app.solve());ok('deslizador de la separación: el campo crece al acercar las placas',s.d===.05&&Math.abs(e5.E-1.8/(1+.12*(.05/.283)**2))<1e-6&&Math.abs(l.e-e5.out)<.03,[l,e5]);
@@ -31,7 +31,7 @@ require('./base.js')({p:'_amp-cel.html',w:1440,h:process.env.ANCHA?680:860},asyn
  await p.click('#vwBtn');await w(900);
  // polímetros
  for(const [M,i] of[['DV',0],['DE',1]])await require('./amp_pol_t.js')({p,ev,w,ok,D},M,()=>ev(i=>__app.S().m[i].d,i),()=>ev(M=>{__app[M].ms=-1;__app.mide()},M),v=>ev(([v])=>__app.setU(2,v?60:150),[v]));
- await p.click('#vwBtn');await w(900);if(!D){const c0=await ev(()=>__app.camState().dist);await p.locator('.mctl .mmbtn').nth(1).click();await w(900);const c1=await ev(()=>__app.camState().dist);await p.locator('.mctl .mmbtn').nth(1).click();await w(900);const c2=await ev(()=>__app.camState().dist);ok('el botón del polímetro acerca y devuelve',c1<c0*.7&&Math.abs(c2-c0)<.02,[c0,c1,c2])}
+ await p.click('#vwBtn');await w(900);if(!D){const c0=await ev(()=>__app.camState().dist);await p.locator('.mctl .mmbtn').nth(0).click();await w(900);const c1=await ev(()=>__app.camState().dist);await p.locator('.mctl .mmbtn').nth(0).click();await w(900);const c2=await ev(()=>__app.camState().dist);ok('el botón del polímetro acerca y devuelve',c1<c0*.7&&Math.abs(c2-c0)<.02,[c0,c1,c2])}
  await ev(()=>__app.setDial(1,'DCV2'));l=await lee();ok('alcance corto: fuera de escala o más cifras',l.e===Infinity||Math.abs(l.e)<2,l);await ev(()=>__app.setDial(1,'DCV20'));
  // naranja
  await p.click('#augBtn');await w(300);const n1=await ev(()=>{__app.setU(2,30);return __app.CEL.k}),n2=await ev(()=>{__app.setU(2,300);return __app.CEL.k});ok('naranja: más líneas cuanto mayor es el campo',n2>n1&&await ev(()=>__app.CEL.q.visible),[n1,n2]);await ev(()=>__app.setU(2,0));ok('sin campo no hay líneas',await ev(()=>!__app.CEL.q.visible));await ev(()=>__app.setU(2,150));await p.click('#augBtn');await w(200);ok('naranja apagado',await ev(()=>!__app.CEL.q.visible));

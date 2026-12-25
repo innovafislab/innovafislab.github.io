@@ -51,6 +51,8 @@ function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.f?v.f():v.v,{
 const RTP={da:[.030,.084],dv:[0,.100]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['bob',BOB],['fl',FL],['fr',FR],['da',DA],['dv',DV]])o.sit(...L[k]);for(const k of CAB)cable(k);HR.set('RL',...redA(FL.red(),L.rl[0],L.rl[1]));HR.set('RR',...redA(FR.red(),L.rr[0],L.rr[1]));
  for(const [k,o] of[['da',DA],['dv',DV]]){const p=hacia(o.W,RTP[k][0],0,RTP[k][1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
+// en el móvil en vertical, los rótulos cuentan para el encuadre: el recuadro del haz no los tapa
+DESK.more=()=>TALL?[RT.da,RT.dv].flatMap(q=>{q.updateMatrixWorld();return [-.080,.080].map(x=>V3(x,0,.026).applyMatrix4(q.matrixWorld))}):[];
 /* ================= vistas y piezas que se manejan ================= */
 const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.38:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.60],P:[0,.40]};
 function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}

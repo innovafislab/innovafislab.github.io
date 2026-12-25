@@ -2,6 +2,9 @@
 <style id="aesp">#pinL.lcds.vfi{align-items:flex-end}#pinL.lcds .rz{width:228px;height:172px;box-sizing:border-box;border:2px solid #fff;border-radius:7px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL.lcds .rz{border-color:#27313c}
 @media (max-width:820px),(max-height:520px){#pinL.lcds .rz{width:148px;height:112px}}
 @media (max-width:379px){#pinL.lcds .rz{width:126px;height:96px}}
+/* móvil en vertical de poca altura: solo la franja de los travesaños, para no tapar el rótulo del amperímetro */
+@media (max-width:820px) and (orientation:portrait) and (max-height:800px){#pinL.lcds .rz{width:160px;height:74px}}
+@media (max-width:379px) and (orientation:portrait) and (max-height:800px){#pinL.lcds .rz{width:140px;height:66px}}
 @media (min-width:1500px) and (min-height:800px){#pinL.lcds .rz{width:284px;height:214px}}
 /* ventana ancha y baja (la de un portátil): solo la franja de los travesaños, para que el montaje salga más grande */
 @media (min-aspect-ratio:19/10){#pinL.lcds .rz{width:216px;height:98px}#pinL.lcds figure{flex-direction:row;align-items:flex-end;gap:5px}#pinL.lcds figcaption{margin:0}}

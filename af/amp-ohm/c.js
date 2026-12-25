@@ -70,7 +70,7 @@ const MT=()=>S.part?S.X||montado(cfgKey()):S.F,FE=()=>S.part?S.X||(S.X=JSON.pars
 // ck: cables sin usar (x y z del primero, separación entre columnas y entre filas, columnas, cuánto más corto es el lazo); pk: piezas sin usar (lo mismo); cs: los cables sin usar, a la izquierda de la placa y no delante; rt: rótulo de un polímetro; rc, rp, ri: los demás rótulos
 const LAY={S:{fu:[.004,-.215,0],pla:[0,.060,0],m1:[-.178,.124,.05],m2:[.178,.124,-.05],ho:[-.3000,-.278,.03],ck:[-.4000,.050,.0420,.130,4,-.010],cs:1,pk:[.2960,-.036,.0670,.0860,2],rt:.030,rx:.008,rc:[-.3360,.176],rp:[.3290,.126],ri:[.3000,-.200]},
  W:{fu:[0,-.164,0],pla:[0,.050,0],m1:[-.174,.112,.05],m2:[.174,.112,-.05],ho:[-.3080,-.264,.04],ck:[-.4040,.026,.0440,.130,4,-.010],cs:1,pk:[.2960,-.050,.0720,.0820,2],rt:.030,rx:.012,rc:[-.3380,.148],rp:[.3320,.104],ri:[.330,-.200]},
- T:{fu:[-.1200,-.232,0],pla:[0,.040,0],m1:[-.150,.120,.05],m2:[.150,.120,-.05],ho:[.1290,-.264,-.03],he:.80,ck:[-.1260,.306,.0560,.100,4,-.008],pk:[-.0960,.216,.0640,.0780,4],rt:.018,rx:.014,re:.84,rc:null,rp:null,ri:[.1300,-.395]}};
+ T:{fu:[-.1200,-.232,0],pla:[0,.040,0],m1:[-.150,.120,.05],m2:[.150,.120,-.05],ho:[.1290,-.264,-.03],he:.80,ck:[-.1870,.224,.0415,.100,4,-.012],pk:[.0030,.217,.0605,.0780,4],rt:.018,rx:.014,re:.84,rc:null,rp:null,ri:[.1300,-.395]}};
 const ROT=()=>!!LAY[LK].rc&&!PM(); // los rótulos con lo que hay que hacer, solo donde se leen
 let LK='';const BOR={},BORL=[]; // matriz de cada borne (el eje z sale de él), su inversa y su punto
 const TX90=MX(0,0,0,Math.PI/2),pose=m=>{const p=V3(),q=new THREE.Quaternion();m.decompose(p,q,V3());return {p,q}};
@@ -292,7 +292,7 @@ function pista(){const L=!S.part||!!S.X,k=L?'':cfgKey();RT[0].pon(...(L?['MULTÍ
 /* ================= disposición ================= */
 function layout(){LK=disp();const L=LAY[LK];HOJA.tam(L.he||1);for(const [k,o] of[['fu',FU],['pla',PLA],['m1',M1],['m2',M2],['ho',HOJA]])o.sit(...L[k]);bornes();obstaculos();cajas();POL.forEach((o,i)=>{const p=hacia(o.W,(i?1:-1)*(L.rx||0),0,L.rt);RT[i].position.set(p.x,.0003,p.z);RT[i].rotation.y=o.g.rotation.y;RT[i].scale.setScalar(L.re||1)});for(const [R,q] of[[RTC,L.rc],[RTP,L.rp]])R.forEach((r,i)=>{if(q)r.position.set(q[0],.0003,q[1]+i*.0082)});RTI.position.set(L.ri[0],.0003,L.ri[1]);arma(false);if(AUGON)augSync()}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={get S(){return [0,LK==='W'?.86:.88]},T:[0,.92],P:[0,.84]}; // bastante desde arriba: la placa y lo que hay en ella se ven de un vistazo, y todavía se lee el frente de la fuente
+const VW={get S(){return [0,LK==='W'?.86:.88]},T:[0,.86],P:[0,.84]}; // bastante desde arriba: la placa y lo que hay en ella se ven de un vistazo, y todavía se lee el frente de la fuente
 function applyState(){SOL=null;[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});if(LK)arma(false);esquema(true);fusibles();cabecera();mide();if(AUGON)augSync();invalidate()}
 function paso(dt){let r=anda(dt);if(lleva(dt))r=true;if(r)contacto();if(HOJA.paso(dt))r=true;if(AUGON){if(r)COR.pon();if(COR.anda(true,dt))r=true;for(const f of FLS){f.m.uniforms.uF.value=(f.m.uniforms.uF.value+vPul(f.k*f.k)*dt)%PPER;r=true}}return r}
 function reinicio(){S=initState();SOL=null;HIST.length=0;applyState();mcSync()}
