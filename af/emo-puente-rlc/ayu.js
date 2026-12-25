@@ -14,7 +14,7 @@ L.ck=Object.assign(ayCa(HK,'K1','K2','K3','K4'),{a:'imp',si:()=>S.part===2,t:'Ca
 AP.aur={n:'Auriculares',p:[AUR.g],d:'Dicen si el puente está equilibrado. Unen el cursor con el punto en que se juntan las dos impedancias: cuando los dos puntos están a la misma tensión, no pasa corriente por ellos y no se oye nada.'};
 /* ----- generador ----- */
 ayGen(AP,L,GEN,{ap:{n:'Generador de funciones',d:'Alimenta el puente con una tensión alterna. Tiene que ser alterna por dos motivos: para que se oiga en los auriculares, y porque una corriente continua no pasa por los condensadores.'},
- fr:{t:'Frecuencia',d:'Los dos mandos fijan el tono que se oye. Se deja en 2 kHz, que se oye muy bien aunque sea débil. Si se cambia, cambia el tono, pero no la posición del equilibrio.'},
+ fr:{t:'Frecuencia',i:()=>S.part===2?1:0,d:['Los dos mandos fijan el tono que se oye. Se deja en 2 kHz, que se oye muy bien aunque sea débil. Si se cambia, cambia el tono, pero no la posición del equilibrio.','Los dos mandos fijan el tono que se oye. Se deja en 2 kHz: con una frecuencia menor, la resistencia del hilo de las bobinas cuenta más frente a su autoinducción, y el mínimo se distingue peor.']},
  on:{t:'Forma de la onda',v:()=>['senoidal','triangular','cuadrada'][S.gs],d:'Va en la senoidal, que suena como un solo tono. Así es más fácil decidir cuándo deja de oírse.'},
  am:{t:'Amplitud',d:'Hace el tono más o menos fuerte, sin mover el equilibrio. Cuanto más fuerte, más estrecho es el intervalo en silencio y mejor se conoce '+x_+'.'}});
 /* ----- cables ----- */

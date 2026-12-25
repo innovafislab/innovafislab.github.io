@@ -7,7 +7,7 @@ L.po={a:'pla',p:['pla','po'],z:zCil('x',-.0160,.0010,.0095,HP.po[0],HP.po[1],PLA
 /* ----- electroimán y sonda ----- */
 AP.ima={n:'Electroimán',p:[IMA.g],d:'Crea el campo '+B+' que atraviesa la hoja. La corriente de las bobinas imana el núcleo de hierro, y el campo queda concentrado en el entrehierro, el hueco de 10 mm en el que está la placa.'};
 L.cob={a:'ima',p:[COB.g],t:'Bobinas del electroimán',d:'Con su corriente se elige el campo '+B+'. Son dos, de 300 espiras y en serie. En la primera serie de medidas su corriente no se cambia; en la segunda se va cambiando.'};
-AP.sop={n:'Sonda Hall',p:[SOP.N],d:'Mide el campo '+B+' justo al lado de la hoja de cinc. También funciona por efecto Hall, pero con un semiconductor, en el que la tensión es mucho mayor que en un metal.'};
+AP.sop={n:'Sonda Hall',p:[SOP.g],d:'Mide el campo '+B+' justo al lado de la hoja de cinc. También funciona por efecto Hall, pero con un semiconductor, en el que la tensión es mucho mayor que en un metal.'};
 AP.te={n:'Teslámetro',p:[TES.g],d:'Da el campo '+B+' que mide la sonda, en militeslas. En la primera serie se anota una vez, porque no cambia; en la segunda, en cada medida.'};
 /* ----- fuentes ----- */
 {const e=ayEn(()=>mul(SRP.W,SRP.F)),P=(j,r)=>ayO(e,F2[j][0]*1e3,F2[j][1]*1e3,r,24),M_=j=>ayR(e,F2[j][0]*1e3,F2[j][1]*1e3,F2.w*1e3+2,F2.h*1e3+2,9);
@@ -25,8 +25,8 @@ ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Entre los bordes de la hoja solo hay uno
  ga:{t:'Amplificación',v:()=>'× 10<sup>'+S.ga+'</sup>',d:'Es el número por el que multiplica la tensión. Va en 10<sup>5</sup>, el máximo, y tiene que quedarse ahí en todas las medidas.'},
  mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en deriva baja, para que el cero no se mueva mientras se mide: con tensiones tan pequeñas, el más leve cambio se nota.'},
  ze:{t:'Cero',d:'Lleva a cero la salida cuando en la entrada no hay tensión. En la práctica no hace falta tocarlo: la tensión que sobra se quita con el potenciómetro de la placa.'},
- tc:{t:'Constante de tiempo',d:'La salida es la media de la tensión durante ese tiempo. Cuanto mayor es, menos tiembla la última cifra, pero más hay que esperar tras cada cambio.'},
- bo:{t:'Botón blanco',d:'En la práctica no se usa. Sirve para descargar la entrada cuando con este aparato se miden cargas.'}});
+ tc:{t:'Constante de tiempo',d:'La salida viene a ser la media de la tensión durante ese tiempo. Cuanto mayor es, menos tiembla la última cifra, pero más hay que esperar tras cada cambio.'},
+ bo:{t:'Botón blanco',d:'En esta práctica no se usa.'}});
 /* ----- polímetros ----- */
 ayPol(AP,L,MIP,{n:'Polímetro naranja',d:'Mide '+I+', la corriente que recorre la hoja. En la primera serie se anota en cada medida; en la segunda sirve para comprobar que sigue en 10 A.'},
  {sel:{d:'Va en A⎓, corriente continua, en el alcance de 10 A. Con más corriente se fundiría su fusible.'}});

@@ -23,7 +23,7 @@ L.py={a:'cla',p:[PZ.py.g],i:p,t:'Clavija amarilla y verde',d:['Está unida a tie
 L.pn={a:'cla',p:[PZ.pn.g],t:'Clavija negra',d:'Recoge la carga. Al tocar la esfera, casi toda pasa al condensador del amplificador, que tiene una capacidad mucho mayor. Es lo que hace «Medir carga».'};
 /* ----- amplificador ----- */
 ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Sirve para medir una carga tan pequeña. La que trae la clavija negra queda en su condensador, a una tensión '+V1+', y el amplificador da esa tensión a su salida sin dejar que la carga se escape.'},
- ent:{z:(e,x,y)=>ayR(e,x(16),y(14),72,64,130),t:'Condensador de la entrada',d:'Tiene una capacidad conocida, '+Ca+' = 10 nF, mucho mayor que la de la esfera. Recibe casi toda la carga, y por la tensión a la que queda, '+V1+', se sabe cuánta es: '+Q+' ≃ '+Ca+' '+V1+'.'},
+ ent:{z:(e,x,y)=>ayR(e,x(-45),y(19.8),36,42,40,5),t:'Condensador de la entrada',d:'Tiene una capacidad conocida, '+Ca+' = 10 nF, mucho mayor que la de la esfera. Recibe casi toda la carga, y por la tensión a la que queda, '+V1+', se sabe cuánta es: '+Q+' ≃ '+Ca+' '+V1+'.'},
  bo:{t:'Botón blanco',d:'Vacía el condensador de la entrada. Se aprieta antes de cada medida, para que '+V1+' empiece en cero. Al pulsar «Poner a tierra» ya se hace a la vez.'},
  mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en electrómetro: la entrada casi no deja pasar corriente, y la carga se queda en el condensador mientras se lee. En la otra posición se iría en un instante.'},
  ze:{t:'Cero',d:'Se corrige con él si, después de apretar el botón blanco, el polímetro azul no marca cero.'},
@@ -38,4 +38,7 @@ AP.cab={n:'Cables'};
 L.ch=Object.assign(ayCa(HZ,'H','G'),{a:'cab',t:'Cables de la alta tensión',d:'Llevan la tensión '+V2+' de la fuente a las resistencias de protección, y de ellas a la clavija verde.'});
 L.ct=Object.assign(ayCa(HZ,'J','Y'),{a:'cab',t:'Cables de tierra',d:'Unen el polo negativo de la fuente y la clavija amarilla y verde con la toma de tierra. La tierra es el cero desde el que se mide '+V2+', y a ella va la carga cuando se descarga la esfera.'});
 L.cn=Object.assign(ayCa(HN,'N'),{a:'cab',t:'Cable de medida',d:'Lleva la carga de la esfera al amplificador. Es coaxial: la malla que lo rodea, unida a tierra, evita que las cargas cercanas cambien la medida.'});
+L.cr=Object.assign(ayCa(HZ,'R1','R2'),{a:'cab',t:'Salida del amplificador',d:'Llevan al polímetro azul la tensión '+V1+', la misma que hay en el condensador de la entrada.'});
+L.cv=Object.assign(ayCa(HP,'V1','V2'),{a:'cab',si:()=>!!S.part,t:'Cables del polímetro naranja',d:'Lo ponen entre la toma del centro de la fuente y tierra. Así mide '+V2+', la tensión a la que está la esfera interior.'});
+L.cf=Object.assign(ayCa(HP,'F'),{a:'cab',si:()=>!!S.part,t:'Tierra del papel de aluminio',d:'Mantiene a cero el papel de aluminio. Si quedara suelto, el papel tomaría parte de la tensión del hilo y cambiaría la carga de la esfera exterior.'});
 ayuda({AP,L,ini:ayIni('Se pone un conductor a una tensión conocida, '+V2+', y se mide la carga que toma, pasándola al condensador del amplificador. Con las dos se obtiene su capacidad.')})}
