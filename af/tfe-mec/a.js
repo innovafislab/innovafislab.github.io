@@ -39,7 +39,7 @@ const HMO=.0905,mordP=(B,m,yt,l=44)=>{const t=3.5,w=.00625,a=yt*1000,b=a-HMO*100
  // tornillo, plato que aprieta el tablero y palanca
  const y0=mm(b)-.0290,y1=-TH-.0066;B.add(cyl(.0030,y0,y1,.0004,20,{cell:.03}),M.nik,MX(0,0,mm(zs))).add(rosca(.0030,.0037,y0+.0110,y1-.0006,.00125,{n:20,q:5}),M.nik,MX(0,0,mm(zs))).add(lathe([[0,y1-.0012],[.0046,y1-.0012],[.0082,-TH-.0030],[.0082,-TH-.0004],[0,-TH-.0004]],.0006,30),M.nik,MX(0,0,mm(zs)));
  B.add(cyl(.0050,y0-.0050,y0+.0060,.0008,24),M.nik,MX(0,0,mm(zs))).add(cyl(.0021,-.0225,.0225,.0010,14),M.nik,MX(0,y0+.0004,mm(zs),0,.7,Math.PI/2));for(const s of[-1,1])B.add(new THREE.SphereGeometry(.0031,16,12),M.nik,mul(MX(0,y0+.0004,mm(zs),0,.7,Math.PI/2),MX(0,s*.0225,0)));B.pop();return B};
-{const B=new Body(SC);mordP(B,MX(-.0184,0,-.0690),.0128,44);mordP(B,MX(.0440,0,-.0680,0,-.655),HB+.0036,46);B.done()}
+const MOR=new Body(SC);{const B=MOR;mordP(B,MX(-.0184,0,-.0690),.0128,44);mordP(B,MX(.0440,0,-.0680,0,-.655),HB+.0036,46);B.done()}
 /* ----- lo que gira: el casquillo de plástico blanco, dos arandelas, la manivela y el cilindro ----- */
 const uGI={uGi:{value:0}},GIRO='mat3 gR(float a){float c=cos(a),s=sin(a);return mat3(c,0.,s,0.,1.,0.,-s,0.,c);}\n'; // el dibujo del metal gira aunque su luz no: el eje de cada pieza torneada es y
 const EJE=new Body(SC);{const po=mat('#f1f1ec',.34,0,{cloud:.12,id:'pom',uniforms:uGI,head:'uniform float uGi;'+GIRO,frag:'{vec3 p=gR(uGi)*vOP;vec4 a=tri(p*21.,normalize(gR(uGi)*vON));diffuseColor.rgb*=.94+.08*a.g-.18*a.b;}'}),ar=mat('#c8c2bd',.42,0,{cloud:.2,scr:.3,dust:.04,id:'ara'});
@@ -93,10 +93,10 @@ const RAN=.0115,ANS=new THREE.Group(),ANI_=new Body(ANS);TOP.add(ANS);{const R=R
  ANI_.add(anilla(R,r),MP.cro);const y=-R;ANI_.add(rbox(WC,.0135,TC*2.2,.0004,.01),CIN,MX(0,y-.0070,0)).add(new THREE.CylinderGeometry(r+.0008,r+.0008,WC,18).rotateZ(Math.PI/2),CIN,MX(0,y,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,y-.0045,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,y-.0100,0));ANI_.done()}
 const tira=()=>{const g=new THREE.Group(),B=new Body(g),n=12,P=[],N=[];for(let i=0;i<=n;i++){P.push(V3(0,-i/n,-TC));N.push(V3(0,0,1))}B.add(fleje(P,N,WC,TC),CIN);B.done();return g};
 const TIR1=tira();TOP.add(TIR1);
-{const B=new Body(SC),P=[],N=[],n=150;for(let i=0;i<=n;i++){const a=i/n*4*Math.PI,t=i/n;P.push(V3(XB1+(XB2-XB1)*(t-Math.sin(2*Math.PI*t)/(2*Math.PI)),YC-RC*1.004*Math.sin(a),RC*1.004*Math.cos(a)));N.push(V3(0,-Math.sin(a),Math.cos(a)))}B.add(fleje(P,N,WC,TC),CIN);B.done()}
+const CINV=new Body(SC);{const B=CINV,P=[],N=[],n=150;for(let i=0;i<=n;i++){const a=i/n*4*Math.PI,t=i/n;P.push(V3(XB1+(XB2-XB1)*(t-Math.sin(2*Math.PI*t)/(2*Math.PI)),YC-RC*1.004*Math.sin(a),RC*1.004*Math.cos(a)));N.push(V3(0,-Math.sin(a),Math.cos(a)))}B.add(fleje(P,N,WC,TC),CIN);B.done()}
 // de la cinta para abajo: la segunda tira, su anilla, el cordón y la pesa; todo se balancea sobre el cilindro
 const LOW=new THREE.Group();SC.add(LOW);LOW.position.set(XB2,YC,ZB);const TIR2=tira();LOW.add(TIR2);
-const BAJ=new THREE.Group();LOW.add(BAJ);{const R=.0072,r=.0010,B=new Body(BAJ);B.add(anilla(R,r),MP.cro).add(rbox(WC,.0135,TC*2.2,.0004,.01),CIN,MX(0,R+.0070,0)).add(new THREE.CylinderGeometry(r+.0008,r+.0008,WC,18).rotateZ(Math.PI/2),CIN,MX(0,R,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,R+.0045,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,R+.0100,0));B.done()} // el origen, en el centro de la anilla
+const BAJ=new THREE.Group();LOW.add(BAJ);const ANB=new Body(BAJ);{const R=.0072,r=.0010,B=ANB;B.add(anilla(R,r),MP.cro).add(rbox(WC,.0135,TC*2.2,.0004,.01),CIN,MX(0,R+.0070,0)).add(new THREE.CylinderGeometry(r+.0008,r+.0008,WC,18).rotateZ(Math.PI/2),CIN,MX(0,R,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,R+.0045,0)).add(rbox(WC*.80,.0004,TC*2.2+.0003,.0001,.01),COS,MX(0,R+.0100,0));B.done()} // el origen, en el centro de la anilla
 const HP=.0420; // de la anilla a lo alto del pomo de la pesa
 const PES=[pesaF(SC,.046,.098,.0215,'5 kg'),pesaF(SC,.027,.054,.0145,'1 kg')];
 // cordón de algodón: pasa por la anilla, baja por los dos lados del pomo y se ata al cuello
@@ -109,10 +109,10 @@ const COR=PES.map((p,k)=>{const g=new THREE.Group();BAJ.add(g);const B=new Body(
  B.done();return g});
 /* ================= la sonda de temperatura, su pinza y la mordaza ================= */
 const XP=-.135,XQ=-.171,ZQ=ZF+.0174,ACQ=mat('#aeb4ba',.42,.72,{cloud:.3,scr:.45,wear:.4,wcol:'#dfe3e6',id:'acq',frag:'{float v=texture2D(tN,vec2(vOP.y*1.4,vOP.x*31.+vOP.z*27.)).a;roughnessFactor*=.80+.4*v;diffuseColor.rgb*=.92+.14*v;}'});
-{const B=new Body(SC);tableClamp(B,XQ,ZF,TH,{y0:.0001});rodQ(B,XQ,ZF+.016+.0014,-.062,.205,ACQ);
+const SOP=new Body(SC);{const B=SOP;tableClamp(B,XQ,ZF,TH,{y0:.0001});rodQ(B,XQ,ZF+.016+.0014,-.062,.205,ACQ);
  // nuez doble negra que une la varilla cuadrada con el vástago de la pinza, los dos verticales
  const y=.176;jaw(B,mul(MX(XQ,y,ZQ),MX(0,0,0,-Math.PI/2,0,Math.PI,'XYZ')));jaw(B,mul(MX(XP,y,ZQ),MX(0,0,0,-Math.PI/2,0,0,'XYZ')));B.add(rbox(.0060,.0220,.0260,.0010,.01),MP.pas,MX((XP+XQ)/2,y,ZQ));B.done()}
-{const B=new Body(SC),D=.080,cb=ZQ/D,sb=Math.sqrt(1-cb*cb),yJ=YC+D*sb,vd=mat('#5f6b69',.40,.25,{grain:.00004,gs:.022,cloud:.3,scr:.3,wear:.6,wcol:'#a3aaa8',id:'pzu'});
+const PIZ=new Body(SC);{const B=PIZ,D=.080,cb=ZQ/D,sb=Math.sqrt(1-cb*cb),yJ=YC+D*sb,vd=mat('#5f6b69',.40,.25,{grain:.00004,gs:.022,cloud:.3,scr:.3,wear:.6,wcol:'#a3aaa8',id:'pzu'});
  const m=new THREE.Matrix4().makeBasis(V3(0,sb,cb),V3(-1,0,0),V3(0,-cb,sb)).setPosition(XP,YC,0);pinzaC(B,m,.0020,.0660,.0044,true);
  // articulación con su palomilla y vástago
  B.add(cyl(.0105,-.0085,.0085,.0012,34),vd,mul(MX(XP,yJ,ZQ),AXX)).add(rbox(.0110,.0180,.0100,.0016,.006),vd,mul(m,MX(.0690,0,0))).add(cyl(.0060,-.0104,-.0084,.0005,24),M.nik,mul(MX(XP,yJ,ZQ),AXX));wingAt(B,mul(MX(XP+.0085,yJ,ZQ),MX(0,0,0,0,0,-Math.PI/2)),M.nik,.006);
