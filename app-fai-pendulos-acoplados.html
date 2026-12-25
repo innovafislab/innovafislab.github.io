@@ -2903,7 +2903,7 @@ const AYX={
    'Son iguales, con pesas de 50 g. Al separar solo el 1 se excitan los dos modos a la vez. Como sus frecuencias son distintas, la oscilación pasa de un péndulo al otro y vuelve: son los batidos.'],
   'Pendulums 1 and 2',
   ['They are identical, with 50 g weights. Displaced to the same side, they oscillate together: this is the in-phase mode, and its angular frequency <i>ω</i><sub>1</sub> is practically that of a free pendulum of length <i>L</i>.',
-   'They are identical, with 50 g weights. Displaced to opposite sides, they oscillate in the out-of-phase mode. The string that joins them adds a restoring force, and the angular frequency <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>.',
+   'They are identical, with 50 g weights. Displaced to opposite sides, they oscillate in the antiphase mode. The thread that joins them adds a restoring force, and the angular frequency <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>.',
    'They are identical, with 50 g weights. Displacing only number 1 excites both modes at once. As their frequencies are different, the oscillation passes from one pendulum to the other and back: these are the beats.']],
  gan:['pen',
   'Punto de suspensión',
@@ -2913,18 +2913,18 @@ const AYX={
  uve:['aco',
   'Hilo de acoplamiento',
   'Forma una V. En el modo en fase no se deforma, y no influye. En oposición la V se abre y se cierra: la masa <i>M</i> sube y baja, y aparece una fuerza entre los dos péndulos que aumenta la frecuencia.',
-  'Coupling string',
-  'It forms a V. In the in-phase mode it keeps its shape and has no influence. In the out-of-phase mode the V opens and closes: the mass <i>M</i> goes up and down, and a force between the pendulums raises the frequency.'],
+  'Coupling thread',
+  'It forms a V. In the in-phase mode it keeps its shape and has no influence. In the antiphase mode the V opens and closes: the mass <i>M</i> goes up and down, and a force between the pendulums raises the frequency.'],
  nud:['aco',
   'Nudo',
   'Punto en el que el hilo de acoplamiento se ata al péndulo, a la misma altura en los dos. De esa altura depende la constante <i>c</i> de la ecuación <i>ω</i><sub>2</sub><sup>2</sup> = <i>ω</i><sub>1</sub><sup>2</sup> + <i>cM</i>. No hay que tocarlo.',
   'Knot',
-  'Point where the coupling string is tied to the pendulum, at the same height in both. The constant <i>c</i> of the equation <i>ω</i><sub>2</sub><sup>2</sup> = <i>ω</i><sub>1</sub><sup>2</sup> + <i>cM</i> depends on that height. It must not be touched.'],
+  'Point where the coupling thread is tied to the pendulum, at the same height in both. The constant <i>c</i> of the equation <i>ω</i><sub>2</sub><sup>2</sup> = <i>ω</i><sub>1</sub><sup>2</sup> + <i>cM</i> depends on that height. It must not be touched.'],
  mas:['aco',
   'Masa <i>M</i>',
   'Tensa el hilo de acoplamiento: cuanto mayor es, más fuerte es el acoplamiento. Es la del portapesas, 10 g, más la de sus pesas. En la parte B se mide <i>ω</i><sub>2</sub> con cuatro valores, de 30 a 60 g.',
   'Mass <i>M</i>',
-  'It tightens the coupling string: the larger it is, the stronger the coupling. It is that of the hanger, 10 g, plus that of its weights. In part B, <i>ω</i><sub>2</sub> is measured with four values, from 30 to 60 g.'],
+  'It tightens the coupling thread: the larger it is, the stronger the coupling. It is that of the hanger, 10 g, plus that of its weights. In part B, <i>ω</i><sub>2</sub> is measured with four values, from 30 to 60 g.'],
  cro:['',
   'Cronómetro',
   ['Mide el tiempo <i>t</i><sub>10</sub> de diez oscilaciones, con el que se calcula la frecuencia del modo. Se toman diez, y no una, para que influya menos el error de pararlo a mano. Se pone en marcha al soltar los péndulos.',
@@ -2948,12 +2948,12 @@ const AYX={
   'Fuerza de acoplamiento',
   'Es la que ejerce cada péndulo sobre el otro a través del hilo. En el modo en fase es nula. En oposición se suma a la del peso, y por eso <i>ω</i><sub>2</sub> es mayor que <i>ω</i><sub>1</sub>. Está dibujada cuatro veces mayor.',
   'Coupling force',
-  'It is the one each pendulum exerts on the other through the string. It is zero in the in-phase mode. In the out-of-phase mode it adds to that of the weight, so <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>. It is drawn four times larger.'],
+  'It is the one each pendulum exerts on the other through the thread. It is zero in the in-phase mode. In the antiphase mode it adds to that of the weight, so <i>ω</i><sub>2</sub> is larger than <i>ω</i><sub>1</sub>. It is drawn four times larger.'],
  equ:['fue',
   'Posición de equilibrio',
   'Desde ella se miden las separaciones. En equilibrio los péndulos no quedan verticales, porque el hilo de acoplamiento tira de los dos hacia dentro.',
   'Equilibrium position',
-  'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling string pulls both of them inwards.']};
+  'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling thread pulls both of them inwards.']};
 /* ================= la ayuda de las prácticas de FAI: de la lista de textos a lo que pide tfe_ayu.js ================= */
 // AYA: los nombres de los aparatos, en los dos idiomas. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; el nombre y el texto pueden ser listas, y entonces i(), en o, dice cuál toca
 // ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, i, v…, como en tfe_ayu.md
@@ -2971,8 +2971,8 @@ const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYX[k];return Object.assig
  ayCro=(O,o)=>ayA('cro',Object.assign({p:[O.B,O.d,...O.t.map(q=>q.g)]},o)),
  AYINI={es:['Pon el ratón sobre un aparato, o sobre una de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o una de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
   en:['Point at a piece of equipment, or at one of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or one of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
-// el aro pasa por debajo de los recuadros de lectura
-{const e=document.createElement('style');e.textContent='svg.ayr{z-index:0}';document.head.append(e)}
+// el aro pasa por debajo de los recuadros de lectura; y entre los botones de arriba se puede tocar lo que hay detrás (en el móvil, esa franja ocupa todo el ancho, y la parte alta de un soporte queda ahí)
+{const e=document.createElement('style');e.textContent='svg.ayr{z-index:0}.ctls .ctl{pointer-events:none}.ctls .ctl>*{pointer-events:auto}';document.head.append(e)}
 // Lo que se dibuja encima de todo (una flecha, una cota) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
 const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].concat(q.p))(e.g||e).traverse(m=>{if(!m.isMesh||!m.geometry.attributes.position||m.material.colorWrite===false||R.includes(m))return;R.push(m);
    m.raycast=(r,l)=>{if(r.layers.mask!==-1)return;if(vi)m.geometry.boundingSphere=m.geometry.boundingBox=null;const n=l.length;THREE.Mesh.prototype.raycast.call(m,r,l);if(m.material.depthTest===false)for(let i=n;i<l.length;i++)l[i].distance*=.01}});
