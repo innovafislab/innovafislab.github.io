@@ -60,6 +60,6 @@ function aySon(id,O,e,i,tx={}){const c=['amarillo','azul'][i],n='Sonda del canal
  ayPon(id,{g:{z:[[-1.6,45,5.2],[45,53,9.4],[53,61,6.8]],t:'Gancho de la sonda',d:tx.g||'Toca el punto que se quiere medir. Al tirar de la funda hacia atrás asoma un ganchito de metal, que abraza el hilo al soltarla.'},
   x:{b:[-3.4,5,91.6,3.4,9,104.6],mi:1.5,v:()=>'× 1',t:'Conmutador × 1 y × 10',d:'En × 10, al osciloscopio le llega solo la décima parte de la tensión, y la sonda le pide al circuito diez veces menos corriente. Aquí está en × 1.'}})}
 // una pinza de cocodrilo dibujada en otro cuerpo. k: su tamaño
-const ayPi=(id,O,e,k,t,d,n)=>{AYP[id]={n,m:ayEj(O,e,.0495*k),B:()=>[O.B],z:[[-2*k,12*k,3.4*k],[12*k,51*k,5.6*k]],t,d}};
+const ayPi=(id,O,e,k,t,d,n,i)=>{AYP[id]={n,m:ayEj(O,e,.0495*k),B:()=>[O.B],z:[[-2*k,12*k,3.4*k],[12*k,51*k,5.6*k]],t,d,i}};
 /* ----- donde el cable del generador se abre en dos ----- */
 const ayBif=O=>{AYP.bif={n:'Cable del generador',m:()=>O.W,B:()=>[O.B],t:'Donde se abre el cable',d:'El cable del generador es coaxial: un hilo central que lleva la señal y una malla que lo rodea. Aquí se separan: el hilo sigue por el cable rojo, y la malla, que es la masa, por el negro.'}};

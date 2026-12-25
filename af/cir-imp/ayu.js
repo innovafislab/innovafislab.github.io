@@ -11,8 +11,8 @@ ayPla(PLA,{e:{c:[NUD[0]],h:'f',t:'Entrada',d:'Una misma lámina une la pinza roj
  u:{c:[NUD[1]],h:'f',t:'Unión de la bobina y la resistencia',d:'Aquí toca la sonda azul. La tensión entre este punto y la masa es la de la resistencia.'},
  m:{c:[NUD[2]],h:'f',t:'Masa',d:'Es el punto de 0 V. Aquí se juntan la pinza negra del generador y las masas de las dos sondas: por dentro de los aparatos ya están unidas, así que tienen que ir al mismo sitio.'}});
 /* ----- los dos componentes ----- */
-AYP.res={n:'Resistencia de carbón',B:()=>[CR.B],t:'Resistencia',v:()=>'1 kΩ ± 5 %',d:'En ella, la tensión y la corriente suben y bajan a la vez. Por eso sirve para ver la corriente en el osciloscopio, que solo mide tensiones: basta dividir entre <i>R</i>. '+ayTa(1000)};
-AYP.bob={n:'Bobina de ferrita',m:()=>CL_.g.matrixWorld,B:()=>[CL_.B],t:'Bobina',v:()=>'10 mH ± 10 %',d:'Bajo la funda hay cientos de vueltas de hilo de cobre muy fino. La corriente crea en ellas un campo magnético, y cuando cambia, aparece una tensión que se opone al cambio: por eso la corriente va retrasada.'};
+AYP.res={n:'Resistencia de carbón',B:()=>[CR.B],t:'Resistencia',v:()=>'1 kΩ ± 5 %',i:()=>S.p===1?1:0,d:['En ella, la tensión y la corriente suben y bajan a la vez. Por eso sirve para ver la corriente en el osciloscopio, que solo mide tensiones: basta dividir entre <i>R</i>. '+ayTa(1000),'Está fuera del circuito, sola entre las dos pinzas verdes: así el polímetro no mide a la vez nada más. '+ayTa(1000)]};
+AYP.bob={n:'Bobina de ferrita',m:()=>CL_.g.matrixWorld,B:()=>[CL_.B],t:'Bobina',v:()=>'10 mH ± 10 %',i:()=>S.p===2?1:0,d:['Bajo la funda hay cientos de vueltas de hilo de cobre muy fino. La corriente crea en ellas un campo magnético, y cuando cambia, aparece una tensión que se opone al cambio: por eso la corriente va retrasada.','Está fuera del circuito, sola entre las dos pinzas verdes. Con el selector en L se mide su autoinducción, y con el selector en Ω, la resistencia del hilo de cobre, muy largo y muy fino, que lleva bajo la funda.']};
 ayPon('bob',{cod:{b:[-3.9,PI.H*1000+13.2,-3.9,3.9,PI.H*1000+14.4,3.9],mi:2.4,t:'El código 103',d:'Dice cuánto vale: 10 y tres ceros, en microhenrios. Son 10 000 µH, es decir, 10 mH.'},
  pat:{b:[-SEP*1000-1.2,PI.H*1000+.2,-1.6,SEP*1000+1.2,PI.H*1000+2.9,1.6],t:'El hilo de la bobina',d:'Las dos patillas son los extremos de un mismo hilo de varios metros. Es tan fino que también tiene algo de resistencia: se mide con la bobina en el polímetro y el selector en Ω.'}});
 /* ----- sondas y pinzas ----- */
@@ -32,5 +32,5 @@ ca('wk',HP,'K','Hilo negro','Es la malla del cable coaxial. Por él vuelve la co
 for(const i of[0,1])ca('wm'+i,HM,'M'+i,'Cable de masa de la sonda '+(i+1),'Une la malla de la sonda con su pinza pequeña. Cuanto más corto es, menos ruido recoge.');
 for(const k of['a','b'])ca('wp'+k,HO,k,'Cable del polímetro','Une el polímetro con una de las dos pinzas verdes.');
 ca('wo',HR,'O','Cable de red','Trae la corriente del enchufe. Su tercer hilo une la masa del osciloscopio a la tierra del edificio.');
-ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');
+ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');AYP.wo.red=AYP.wn.red=1;
 ayCir(Object.assign({gen:'gen.k',cr:'res',cl:'bob'},...DO.K.map(([k])=>({[k]:'osc.'+k}))))}

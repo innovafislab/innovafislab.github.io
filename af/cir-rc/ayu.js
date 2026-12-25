@@ -20,7 +20,7 @@ aySon('s0',PLA,EXI.s0,0,{d:'Lleva al canal 1 la tensión del generador: la que h
 aySon('s1',PLA,EXI.s1,1,{i:pp,d:['del condensador, '+VC,'de la resistencia, '+VR].map(t=>'Lleva al canal 2 la tensión '+t+': la que hay entre su gancho y su pinza de masa. El aro azul dice de qué canal es.')});
 for(const i of[0,1])ayPi('n'+i,PLA,EXI['n'+i],.62,'Pinza de masa','Da al osciloscopio el punto de 0 V. Las dos masas van al mismo hilo: están unidas dentro del aparato, y si se pusieran en puntos distintos, los unirían como un cable.','Sonda del canal '+(i+1));
 ayPi('pr',PLA,EXI.r,1,'Pinza roja','Trae la señal del generador. Su tensión cambia de signo, y con ella, el sentido de la corriente: unas veces carga el condensador y otras lo descarga.','Cable del generador');
-ayPi('pk',PLA,EXI.k,1,'Pinza negra','Es la masa del generador. Por aquí vuelve la corriente y se cierra el circuito: generador, resistencia, condensador y otra vez al generador.','Cable del generador');
+ayPi('pk',PLA,EXI.k,1,'Pinza negra',['resistencia, condensador','condensador, resistencia'].map(t=>'Es la masa del generador. Por aquí vuelve la corriente y se cierra el circuito: generador, '+t+' y otra vez al generador.'),'Cable del generador',pp);
 /* ----- los cables ----- */
 const ca=(id,H,k,t,d)=>{AYP[id]={n:'Cable',H:()=>H,c:()=>H.c[k],t,d}};
 ca('wg',HG,'G','Cable del generador','Es coaxial: el hilo que lleva la señal va por dentro, y alrededor hay una malla unida a la masa. La malla lo protege del ruido eléctrico de la sala.');
@@ -29,5 +29,5 @@ ca('wr',HP,'R','Hilo rojo','Es el hilo central del cable coaxial: el que lleva l
 ca('wk',HP,'K','Hilo negro','Es la malla del cable coaxial. Por él vuelve la corriente al generador.');
 for(const i of[0,1])ca('wm'+i,HM,'M'+i,'Cable de masa de la sonda '+(i+1),'Une la malla de la sonda con su pinza pequeña. Cuanto más corto es, menos ruido recoge.');
 ca('wo',HR,'O','Cable de red','Trae la corriente del enchufe. Su tercer hilo une la masa del osciloscopio a la tierra del edificio.');
-ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');
+ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');AYP.wo.red=AYP.wn.red=1;
 ayCir(Object.assign({gen:'gen.k'},...DO.K.map(([k])=>({[k]:'osc.'+k}))))}

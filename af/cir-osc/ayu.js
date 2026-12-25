@@ -15,5 +15,5 @@ ca('wr',HP,'R','Hilo rojo','Es el hilo central del cable coaxial: el que lleva l
 ca('wk',HP,'K','Hilo negro','Es la malla del cable coaxial: la masa del generador, los 0 V.');
 ca('wm',HM,'M0','Cable de masa','Une la malla de la sonda con su pinza pequeña. Cuanto más corto es, menos ruido recoge.');
 ca('wo',HR,'O','Cable de red','Trae la corriente del enchufe. Su tercer hilo une la masa del osciloscopio a la tierra del edificio.');
-ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');
-ayCir(Object.assign({gen:'gen.k'},...DO.K.map(([k])=>({[k]:'osc.'+k}))))}
+ca('wn',HN,'N','Alimentación del generador','Viene de un adaptador, que baja a 5 V la tensión del enchufe.');AYP.wo.red=AYP.wn.red=1;
+ayCir(Object.assign({gen:'gen.k'},...DO.K.map(([k])=>({[k]:'osc.'+k}))),'las teclas de los aparatos')}
