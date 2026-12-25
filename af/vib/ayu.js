@@ -3,13 +3,14 @@
 {const PH=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],hP=()=>{const v=enD(0);PH[0][0]=XG+.001;PH[0][1]=YE;PH[1][0]=S.x1;PH[1][1]=PH[2][1]=YC;PH[2][0]=S.x2;PH[3][0]=v.x-.003;PH[3][1]=v.y;return true},
  osG=(k,t,d)=>({a:'osc',p:[OSC.G[k].b],t,d}),osS=(k,t,d)=>({a:'osc',p:[OSC.S[k].b],z:zCaja(-.0062,.0062,-.0045,.0045,-.006,.006,OSC.S[k].g0),t,d}),
  dH=(a,b)=>'Es lo que se estudia: de la frecuencia con la que vibra se obtiene la densidad del metal. Ahora es de '+a+', de '+b+' mm de diámetro. Vibra el trozo que queda entre las cuñas. Tócalo para pulsarlo.';
+hP();
 ayuda({AP:{
  hil:{n:'Hilo',sol:true,si:hP,z:zHilo(PH,.0018,SC),i:()=>AUGON?2:S.h,d:[dH('constantán','0,40'),dH('cobre','0,50'),'Modo fundamental a cámara lenta. Todos los puntos del hilo oscilan a la vez, con amplitud máxima en el centro y nula en las cuñas. Su frecuencia real es la que mide el contador.']},
  cun:{n:'Cuñas',p:[CUN[0].B,CUN[1].B],d:'Sirven para cambiar la longitud <i>l</i> del trozo de hilo que vibra sin cambiar la tensión. Su posición se lee en la regla, en la arista donde se apoya el hilo. Arrástralas.'},
  reg:{n:'Regla',p:[RGG,LIS],d:'Da la posición de cada cuña. La diferencia entre las dos lecturas es <i>l</i>, la longitud del hilo que vibra.'},
  din:{n:'Dinamómetro',sol:true,z:zCil('y',-DT.yb-.0100,.0100,.0096,0,0,DYN.g),d:'Mide la tensión <i>T</i> del hilo, que interviene en la ecuación de la frecuencia. Se lee en el borde del indicador rojo, con una raya por newton.'},
  cla:{n:'Clavijero',p:[BAN,PAB,EJB],z:zCaja(XT-.0290,XT+.0290,YE-.0200,YE+.0500,-.0140,.0260,SC),d:'Sirve para tensar el hilo hasta que el dinamómetro marca la tensión elegida, 20 N. Después no se toca en toda la práctica. Arrastra el botón, o usa «Tensión».'},
- lam:{n:'Lámpara',sol:true,z:zCaja(-.0190,.0190,YC-.0095,YC+.0095,ZX+DIA.f-.0010,-.0116,SC),d:'Ilumina el hilo por detrás para que su sombra caiga sobre la fotocélula. Se alimenta con corriente continua, de la salida de 5 V del contador, para que la luz no parpadee y falsee la señal.'},
+ lam:{n:'Lámpara',sol:true,z:zCaja(-.0190,.0190,YC-.0095,YC+.0095,ZX+DIA.f-.0010,-.0116,SC),d:'Ilumina el hilo por detrás para que su sombra caiga sobre la fotocélula. Se alimenta con corriente continua, de la salida de 5 V del contador, porque una luz que parpadeara falsearía la señal.'},
  fot:{n:'Fotocélula',p:[FOT],z:zCaja(-.0160,.0118,YC-.0260,YC+.0260,ZFO-.001,ZFO+.0560,SC),d:'Detecta la vibración del hilo sin tocarlo. Al vibrar, la sombra del hilo tapa y destapa su rendija, y la corriente que produce varía con la misma frecuencia que el hilo.'},
  amp:{n:'Amplificador',p:[AMP.B],d:'Aumenta la señal de la fotocélula, que es muy débil, para que la puedan medir el contador y el osciloscopio. No cambia su frecuencia.'},
  con:{n:'Contador digital',p:[CON.B],d:'Mide la frecuencia con la que vibra el hilo: cuenta las oscilaciones de la señal durante un segundo. Es el valor que se anota en la tabla para cada longitud <i>l</i>.'},
