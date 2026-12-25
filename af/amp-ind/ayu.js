@@ -4,10 +4,10 @@
  // las líneas del campo cuelgan de la primaria y no se crean hasta que se enseñan
  lin=()=>{const g=PRI.g.children.find(q=>q.isGroup&&q!==PRI.B.g&&Math.abs(q.position.y-PR.yc)<1e-6);return g?g.children[2]:null},
  // las bobinas de inducción que están fuera: para qué sirve cada una
- TO=' Al tocarla se introduce en la primaria.',NE=D=>'Tiene el mismo diámetro que la de 300 espiras y Ø '+D+' mm, y menos espiras: permite estudiar cómo depende '+Ve+' de '+N2+'.'+TO,SC2='Tiene 300 espiras y menor diámetro que la de Ø 41 mm: permite estudiar cómo depende '+Ve+' de la sección '+A2+'.'+TO,
+ TO=' Al tocarla se introduce en la primaria.',NE=D=>'Permite estudiar cómo depende '+Ve+' del número de espiras '+N2+', al compararla con la de 300 espiras y Ø '+D+' mm, que tiene la misma sección.'+TO,SC2='Permite estudiar cómo depende '+Ve+' de la sección '+A2+', al compararla con la de 300 espiras y Ø 41 mm, que tiene el mismo número de espiras.'+TO,
  NOTA=['Es la que se usa para medir '+Ve+' en función de la intensidad y de la frecuencia.'+TO,NE(41),NE(41),SC2,SC2,NE(26),NE(26)],
  SE={};SEC.forEach((o,i)=>{SE['se'+i]={a:'sec',p:[o.B],t:SOL[i].n+' espiras, Ø '+Math.round(SOL[i].d*1000)+' mm',i:()=>CA.us[i]?1:0,
-  d:[NOTA[i],'En ella se induce la tensión '+Ve+' que se mide. No está conectada a la primaria: solo la atraviesa su campo. La tensión es proporcional a su número de espiras '+N2+' y a su sección '+A2+'.']}});
+  d:[NOTA[i],'En ella se induce la tensión '+Ve+' que se mide. No está conectada a la primaria: solo la atraviesa el campo que esta crea. La tensión es proporcional a su número de espiras '+N2+' y a su sección '+A2+'.']}});
 ayuda(ayU({AP:{pri:{n:'Bobina primaria'},sec:{n:'Bobina secundaria'},cab:{n:'Cables'},
  gen:{n:'Generador',p:[GEN.g],d:'Alimenta la primaria con una corriente alterna. Tiene que ser alterna porque, según la ley de Faraday, solo un flujo magnético variable induce tensión en la secundaria. Con él se fijan la intensidad y la frecuencia.'},
  bmu:{n:'Polímetro de sobremesa',p:[BMU.g],d:'Mide la frecuencia '+f+' de la corriente, que interviene en la ley de Faraday. La escala de los mandos del generador solo da un valor aproximado.'}},
@@ -27,7 +27,7 @@ L:Object.assign(SE,{
  /* cables, por circuitos */
  c1:ayCa(HZ,['P1','P2','P3'],{t:'Circuito de la primaria',d:'Generador, amperímetro y primaria, en serie: el amperímetro mide la misma intensidad que crea el campo.'}),
  cf:ayCa(HZ,['F1','F2'],{t:'Medida de la frecuencia',d:'Estos cables conectan el polímetro de sobremesa en paralelo con la salida del generador.'}),
- cs:ayCa(HS,['S1','S2'],{t:'Circuito de la secundaria',d:'Lo forman la secundaria y el voltímetro. No tiene conexión eléctrica con la primaria: el acoplamiento es magnético.'})})},
+ cs:ayCa(HS,['S1','S2'],{p:[HS.B,...PLG.map(p=>p.B)],t:'Circuito de la secundaria',d:'Lo forman la secundaria y el voltímetro. No tiene conexión eléctrica con la primaria: el acoplamiento es magnético.'})})},
  ayPol('amm',AMM,{n:'Amperímetro',i:pa,d:['Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte es la variable: de 0 a 50 mA.','Mide la intensidad eficaz '+Ie+' de la primaria, de la que depende el campo. En esta parte debe mantenerse constante.'],
   lcd:'Lectura de '+Ie+', en miliamperios. Su error es una unidad de la última cifra, así que conviene el alcance más pequeño en el que quepa la medida.',sel:'Debe estar en A∼, corriente alterna: el valor que da es el eficaz.',con:[['mA','COM'],'En serie con la primaria: la corriente entra por mA y sale por COM. No se deben superar 200 mA, porque se funde el fusible.']}),
  ayPol('vol',VOL,{n:'Voltímetro',d:'Mide la tensión eficaz '+Ve+' inducida en la secundaria, la magnitud que se estudia en función de la intensidad y de la frecuencia.',

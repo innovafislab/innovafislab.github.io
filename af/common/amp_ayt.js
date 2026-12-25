@@ -3,7 +3,7 @@
 // Lo que pidió el profesor el 25 de diciembre de 2026, a las 14:31: cada explicación dice qué papel tiene eso en la práctica, qué se mide o se cambia con ello y para qué; cómo está hecho, al final y solo si ayuda. Lo que es obvio (el cable de red, las ranuras, una luz de encendido, un soporte) no se explica: al señalarlo sale el aparato entero. Tono universitario, y que cada texto se entienda por sí solo. Los cables, por circuitos, y los bornes de un polímetro, juntos: cómo se conecta.
 const NOU='En esta práctica no se usa.',NOUS='En esta práctica no se usan.';
 // Un número no se separa de su unidad al partir la línea: aquí, las que no mira tfe_ayu.js
-const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0'):Array.isArray(t)?t.map(ayN):t;
+const ayN=t=>typeof t==='string'?t.replace(/(\d) (?=(?:mT|MΩ|kΩ|kV|nF|pF|mW|A⎓|V⎓|espiras)(?![\wáéíóúñ]))/g,'$1\u00a0').replace(/Ø (?=\d)/g,'Ø\u00a0'):Array.isArray(t)?t.map(ayN):t;
 // junta lo de varios aparatos: {AP, L}
 const ayU=(...Q)=>{const R={AP:Object.assign({},...Q.map(q=>q.AP)),L:Object.assign({},...Q.map(q=>q.L)),ini:['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en la práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en la práctica.']};for(const G of[R.AP,R.L])for(const k in G)G[k]=Object.assign({},G[k],{d:ayN(G[k].d)});return R};
 // las partes de un aparato a las que la práctica ha puesto texto (o[j], un texto, una lista con i, o un objeto para cambiar también el título); las demás no salen
@@ -15,6 +15,9 @@ const ayJ=(G,L)=>({AP:G.AP,L:Object.assign({},G.L,L)});
 const ayMa=(B,...ids)=>B.g.children.filter(q=>q.isMesh&&ids.includes((q.material.userData.o||{}).id));
 // las mallas propias de un cuerpo, sin lo que cuelga de él (otro aparato, las líneas del botón naranja) y, si se quiere, sin las de unos materiales
 const ayTo=(B,...no)=>B.g.children.filter(q=>q.isMesh&&!q.userData.pick&&!no.includes((q.material.userData.o||{}).id));
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, una resistencia, una clavija): arrastrándolo se mueve desde el principio, pero un toque no gira la pieza ni lleva el mando a un número hasta el segundo. Es lo de motor/ayt.js, con una cosa más: d.nada(), si lo que se coge lo define, es soltarlo sin que haya pasado nada
+{const f=ayuda;ayuda=o=>{const R=f(o);let antes=null;box.addEventListener('pointerdown',()=>{antes=AYU.act},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d,x=down.x,y=down.y;let m=false;down.k=null;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(!m&&d.nada)d.nada();else if(d.end)d.end()}}});return R}}
 /* ----- polímetro de mano. o: {n, d, i} el aparato; lcd, la pantalla; sel, el selector; con: [[bornes que se usan], cómo se conecta]; J: {borne: texto}, si hay que explicarlos uno a uno; F: {función: texto}, los sectores de la escala que hacen falta ----- */
 function ayPol(k,O,o){const F=O.F,q=PO,cl=O.cl||{},J=o.J||{},P=()=>O.CB?[O.B,O.CB]:[O.B],BZ=j=>zCil('z',-.0012,cl[j]?.0325:.0028,.0091,q.J[j],q.ys,O.g,F),
  TB={'10A':'Borne de 10 A',mA:'Borne de mA',COM:'Borne COM',V:'Borne V·Ω'},DS=(r,a,b)=>zCil('z',a,b,r,0,q.cy,O.g,F),

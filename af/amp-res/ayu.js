@@ -1,5 +1,5 @@
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
-{const Ri='<i>R</i><sub>i</sub>',Re='<i>R</i><sub>e</sub>',I='<i>I</i>',V='<i>V</i>',ep='<i>ε</i>',
+{const Ri='<i>R</i><sub>i</sub>',Re='<i>R</i><sub>e</sub>',I='<i>I</i>',V='Δ<i>V</i>',ep='<i>ε</i>',
  // un reóstato: el aparato y los dos bornes por los que pasa la corriente
  reo=(k,O,n,d)=>{const q=O.q,b=j=>zCil('z',-q.hu-.0004,-q.hu+(O.cl[j]?.0400:.0060),.0096,q[j][0],q[j][1],O.g);return {AP:{[k]:{n,p:[O.g],d}},L:{
   [k+'bo']:{a:k,p:[O.B],z:[b('c'),b('e')],t:'Conexión',d:'La corriente entra por el borne del cursor y sale por el de un extremo del hilo, de modo que solo recorre el tramo que queda entre los dos. El tercer borne, el de tierra, no se usa.'}}}},
