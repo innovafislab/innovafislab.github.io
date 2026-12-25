@@ -3,6 +3,7 @@ import re,os,sys
 from PIL import Image,ImageEnhance
 O='/home/claude/w/bl/out/';W='/home/claude/w/webrepo/';V=(('aparatos','rec-instrumentos','calibre.html'),('errores','rec-errores','errores.html'))
 for a,n,_ in V:
+    if not os.path.exists(O+'vin-%s.png'%a):continue # solo las que se acaban de hacer
     im=Image.open(O+'vin-%s.png'%a).convert('RGB').resize((960,600),Image.LANCZOS)
     for s,k in(('',1),('-dk',.97)):f=W+'img/vinetas/%s%s.webp'%(n,s);(im if k==1 else ImageEnhance.Brightness(im).enhance(k)).save(f,quality=84,method=6);print(n+s,os.path.getsize(f)//1024,'kB')
 if len(sys.argv)<2:
