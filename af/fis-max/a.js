@@ -24,7 +24,7 @@ const NVT=LMAX/(2*Math.PI*r),NVE=Math.ceil(NVT),XIN=.0450-NVE*HPS,VUE=[-1,1].map
 // PUE se corre por la varilla de la derecha. El haz va según z y cruza el eje entre el hilo y el tope. La cara de la pantalla mira hacia arriba
 const XH=.0560,PUE=new THREE.Group();MO.add(PUE);const SX=XH+.0856,SZ=ZV+Math.sqrt(NLP*NLP-(XR-SX)**2),ZP=SZ+.0030,LED=ledDisp(),PB=new Body(PUE),MP_=mul(MX(XH,0,ZP),new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)));
 const PVG=puertaV(PUE,PB,LED,MP_,{k:'pue'});PVG.modo(1);PB.push(MP_);clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);PB.pop();
-varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34),M.blk2,MX(SX,0,SZ));AYZ.pon('nuz');nuezLP(PB,[XR,ZV],[SX,SZ],.0480,{a:.5,b:.4,c:.35,d:.8});AYZ.pon('');PB.done();
+varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34),M.blk2,MX(SX,0,SZ));nuezLP(PB,[XR,ZV],[SX,SZ],.0480,{a:.5,b:.4,c:.35,d:.8});PB.done();
 /* ================= el cronómetro y el calibre, en la mesa ================= */
 // El cronómetro, a la derecha de la base, derecho para quien mira; el calibre, a la izquierda y, en el móvil en vertical, delante
 const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(new THREE.Matrix4(),[[-8,32],[-11,47],[1,59],[30,62],[62,53],[88,31],[97,3],[86,-17],[66,-14],[55,7],[48,28],[32,43],[15,45],[8,32]]);{const g=CRO.B.g;SC.remove(g);CRG.add(g)}
