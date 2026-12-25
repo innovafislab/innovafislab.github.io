@@ -372,12 +372,12 @@ void main(){`+MIRA+`vec3 T,A=aire(v,w,rm,rm<1.,uS,T),c=vec3(0.);
   float ni=textureGrad(tNi,uv,gx,gy).r;{float y=dot(g,vec3(.3,.6,.1)),ag=smoothstep(.17,.09,max(g.r,g.b))*smoothstep(-.004,.012,g.b-g.r);g=mix(g,vec3(.90,.925,.95)*mix(.50+.46*smoothstep(.05,.55,y),.84,ag),ni);}
   // el relieve de las nubes, con el sol bajo: más clara la cara que le da la luz y más oscura la otra
   float re=1.;if(so>-.03&&so<.9&&nq>.015){vec3 E=normalize(vec3(-n.y,n.x,1e-5)),N=cross(n,E);vec2 d=vec2(dot(uS,E),dot(uS,N));float hz=length(d),pa=max(min(1.6*max(length(dx),length(dy)),.24),mp);d/=max(hz,1e-4);re=clamp(1.+(nq-nubes(l+d*pa*vec2(1./max(.2,cos(l.y*PI/180.)),1.),dx,dy))*.026/pa*min(hz/max(so,.13),5.),.55,1.18);}
-  float mx=max(g.r,max(g.g,g.b)),mar=max(smoothstep(.17,.09,mx)*smoothstep(-.004,.012,g.b-g.r),smoothstep(.075,.045,mx))*(1.-nu)*(1.-nu)*(1.-ni),no=1.-smoothstep(-.14,.02,so);g=mix(vec3(dot(g,vec3(.3,.6,.1))),g,.84);vec3 cn=mix(vec3(.80,.81,.82),vec3(.968,.972,.975),smoothstep(.55,.98,nq));if(nu>.001)cn=(cn*n0+dot(textureLod(tSu,uv,2.5).rgb,vec3(.3,.6,.1))*vec3(.985,1.,1.03)*(nu-n0))/nu;vec3 a=lin(mix(g,cn,nu))+mar*vec3(.0015,.0065,.0150);
+  float mx=max(g.r,max(g.g,g.b)),mar=max(smoothstep(.17,.09,mx)*smoothstep(-.004,.012,g.b-g.r),smoothstep(.075,.045,mx))*(1.-ni),bri=mar*(1.-nu*nu*nu),no=1.-smoothstep(-.14,.02,so);mar*=(1.-nu)*(1.-nu);g=mix(vec3(dot(g,vec3(.3,.6,.1))),g,.84);vec3 cn=mix(vec3(.80,.81,.82),vec3(.968,.972,.975),smoothstep(.55,.98,nq));if(nu>.001)cn=(cn*n0+dot(textureLod(tSu,uv,2.5).rgb,vec3(.3,.6,.1))*vec3(.985,1.,1.03)*(nu-n0))/nu;vec3 a=lin(mix(g,cn,nu))+mar*vec3(.0015,.0065,.0150);
   float ec=luna(n,uS);vec3 I=so>-.1?alSol(n*(1.00001+.0014*nu),uS):vec3(0.),am=vec3(.42,.63,1.)*.055*smoothstep(-.06,.45,so)*(.02+.98*ec);
   // como en las fotos de satélite, se aclara un poco lo que el sol alumbra de lado, y el blanco de las nubes queda neutro
   I=mix(vec3(dot(I,vec3(.3,.5,.2))),I,mix(1.,.5,smoothstep(.02,.30,so)));c=a*(I*pow(max(so+.012*nu,0.),.56)*re+am);
-  // el mar refleja el sol; el viento lo emborrona
-  {vec3 H=normalize(uS-v);float h=max(dot(n,H),0.);c+=mar*I*(.42*pow(h,220.)+.10*pow(h,46.)+.022*pow(h,12.))*smoothstep(0.,.1,so);}
+  // el mar refleja el sol; el viento lo emborrona, y una nube tenue apenas lo tapa
+  {vec3 H=normalize(uS-v);float h=max(dot(n,H),0.);c+=bri*I*(.30*pow(h,220.)+.085*pow(h,46.)+.022*pow(h,12.))*smoothstep(0.,.1,so);}
   // de noche: las ciudades, apagadas donde las tapa una nube, y las nubes, a la luz de la luna
   c+=no*(vec3(1.,.70,.36)*lu*lu*2.4*(1.-.92*smoothstep(.1,.8,nu))+a*vec3(.033,.042,.064)*(1.-.5*ni*(1.-nu)));c=c*T+A*.68;}
  o=revela(mix(A,c,cb)*vec3(2.20,2.32,2.62));}`,
