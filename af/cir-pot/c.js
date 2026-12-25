@@ -19,11 +19,12 @@ function mide(){const R=Rr(),E=VF0(),on=S.m>0&&quieto(),Re=valR(),RL=on?1/(1/Re+
  const k=.004;n.I.forEach((q,i)=>COR.set(String(i+1),q/k));COF.set('R',n.I0/k);COF.set('B',-n.I0/k);for(const c of['Y1','Y2','K'])COM_.set(c,on?I/k:0);let ch=AM.lee(a);ch=VM.lee(b)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(document.hidden)return;RUI=[0,0].map(()=>1+(Math.random()-.5)*3e-4);mide()},1100);
 /* ================= dónde va cada pieza ================= */
-// sitio de cada aparato: [x, z, giro]. cf: dónde descansan las dos clavijas del borne rojo cuando se sacan [x, z, giro, cuánto ruedan]; d: hacia dónde sale el cable de cada pinza y cuánto sube. S: pantalla apaisada; T: móvil en vertical
+// sitio de cada aparato: [x, z, giro]. cf: dónde descansan las dos clavijas del borne rojo cuando se sacan [x, z, giro, cuánto ruedan]; d: hacia dónde sale el cable de cada pinza y cuánto sube. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{src:[-.165,-.030,.06],pla:[-.122,.122,0],am:[.035,-.018,.03],vm:[.170,-.020,-.04],caj:[.100,.150,0],cf:[.176,.140,3.06,-.45],d:{r:[-2.30,.32],b:[-2.15,.30],y:[2.05,.32],k:[1.30,.26]}},
+ W:{src:[-.235,-.045,.07],pla:[-.092,.114,0],am:[-.064,-.025,.04],vm:[.034,-.028,-.01],caj:[.153,.064,-.09],cf:[.060,.082,2.6,-.45],d:{r:[-2.20,.32],b:[-2.05,.30],y:[2.75,.34],k:[1.30,.26]}},
  T:{src:[-.045,-.204,0],pla:[-.088,.082,0],am:[.010,-.022,0],vm:[.112,-.026,-.03],caj:[.106,.146,0],cf:[.022,.206,3.0,-.45],d:{r:[-2.60,.32],b:[-2.15,.30],y:[2.40,.36],k:[.50,.26]}}};let LK='';
 // por dónde pasa en la mesa un cable que, si no, rozaría algo. Y2m y G1m: con las clavijas fuera
-const VIA={S:{B:[[-.225,.036],[-.200,.072]]},T:{R:[[-.088,.0090,-.078]]}};
+const VIA={W:{},S:{B:[[-.225,.036],[-.200,.072]]},T:{R:[[-.088,.0090,-.078]]}};
 // rótulos en la mesa, delante de cada polímetro: [x, z] desde el centro de su borde de abajo
 const RT={am:mesaT(0,0,0,'CORRIENTE','',.120),vm:mesaT(0,0,0,'TENSIÓN','',.120)},RTP=[0,.022];
 const VL=rdVu();let FU=null; // FU: si las dos clavijas están fuera de la caja
@@ -44,7 +45,7 @@ const CO={h:.095,s:.026}; // los cables bajan poco a poco hasta la mesa y dan cu
 function cable(k){if(!LK)return;const [H,a,b]=CB[k];H.set(k,a(),b(),VIA[LK][k],CO)}
 // el camino de la corriente por las patillas de cada resistencia
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['src',SRC],['am',AM],['vm',VM],['pla',PLA],['caj',CAJ]])o.sit(...L[k]);const W=PLA.W;RR.forEach((r,i)=>r.pon(rdEn(W,i)));PZ.r.pon(rdMu(W,'r',...L.d.r));PZ.b.pon(rdMu(W,'b',...L.d.b));PZ.y.pon(rdMu(W,'a',...L.d.y));PZ.k.pon(rdMu(W,'k',...L.d.k));lleva(false);for(const k in CB)cable(k);caminos();
+function layout(){LK=ciDis();const L=LAY[LK];for(const [k,o] of[['src',SRC],['am',AM],['vm',VM],['pla',PLA],['caj',CAJ]])o.sit(...L[k]);const W=PLA.W;RR.forEach((r,i)=>r.pon(rdEn(W,i)));PZ.r.pon(rdMu(W,'r',...L.d.r));PZ.b.pon(rdMu(W,'b',...L.d.b));PZ.y.pon(rdMu(W,'a',...L.d.y));PZ.k.pon(rdMu(W,'k',...L.d.k));lleva(false);for(const k in CB)cable(k);caminos();
  for(const [k,o] of[['am',AM],['vm',VM]]){const p=hacia(o.W,RTP[0],0,RTP[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}
  const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
 /* ================= la potencia de la carga (vista añadida) ================= */

@@ -8,9 +8,9 @@ const GE=genDDS({k:'gen',trazo:(x,w,h,s)=>gdPinta(x,w,h,s),mas(B,O){EXI.g=cxNeg(
 polAlc(true);const PM_=polimetro({k:'pol',col:'az',pos:'OHM2k',cl:{V:['g',-22],COM:['g',-54]}});
 /* ----- placa de inserción. Tres columnas son los tres nudos: la entrada, la unión de los dos componentes y la masa ----- */
 // R va en la fila h y L, en la g, porque en cada agujero solo cabe una patilla. En las mismas columnas hay unos hilos cortos: en la fila f muerden las pinzas del generador; en la j se enganchan las sondas y sus masas
-const NUD=[27,34,41],SEP=(NUD[1]-NUD[0])*PI.p/2,HIL=.0090,xN=i=>PI.x(NUD[i]);
+const NUD=[25,32,39],SEP=(NUD[1]-NUD[0])*PI.p/2,HIL=.0095,xN=i=>PI.x(NUD[i]);
 const PLA=placaIns({k:'pla',mas(B){const y=PI.H;
- for(const [n,f,dx,dz] of[[0,'f',-.0003,.0004],[2,'f',.0004,.0003],[0,'j',.0003,-.0003],[1,'j',-.0002,-.0004],[2,'j',.0003,-.0005]])piHilo(B,[[xN(n),y-.004,PI.z(f)],[xN(n),y+.0030,PI.z(f)],[xN(n)+dx,y+HIL,PI.z(f)+dz]],PIHR,piHi,.004);
+ for(const [n,f,dx,dz] of[[0,'f',-.0003,.0004],[2,'f',.0004,.0003],[0,'j',.0003,-.0003],[1,'j',-.0002,-.0004],[2,'j',.0003,-.0005]])piHilo(B,[[xN(n),y-.004,PI.z(f)],[xN(n),y+.0066,PI.z(f)],[xN(n)+dx,y+HIL,PI.z(f)+dz]],PIHR,piHi,.002);
  // pinzas del generador: vienen de delante, a la izquierda
  EXI.r=coco(B,ciEje([xN(0),y+.0056,PI.z('f')],rdDi(-.62,.40)),'r',1);EXI.k=coco(B,ciEje([xN(2),y+.0056,PI.z('f')],rdDi(.10,.36)),'k',1);
  // sondas: vienen de atrás, enganchadas por la punta y apoyadas en la mesa por el resalte del mango
@@ -18,12 +18,12 @@ const PLA=placaIns({k:'pla',mas(B){const y=PI.H;
  // sus masas, las dos en el mismo hilo, a distinta altura
  EXI.n1=coco(B,ciEje([xN(2),y+.0030,PI.z('j')],rdDi(Math.PI-.36,.20)),'k',.62);EXI.n0=coco(B,ciEje([xN(2),y+.0068,PI.z('j')],rdDi(Math.PI-1.18,.24)),'k',.62)}});
 /* ----- el rincón del polímetro: dos hilos cortos, separados como las patillas, y en cada uno una pinza. pon([columna de su centro, fila de los hilos, fila del componente]): las pinzas salen hacia el lado en el que no está el componente ----- */
-const ZON=(()=>{const g=new THREE.Group();PLA.g.add(g);const B=new Pieza(g,{mov:true}),y=PI.H;for(const s of[-1,1])piHilo(B,[[s*SEP,y-.004,0],[s*SEP,y+.0030,0],[s*(SEP+.0003),y+HIL,.0004]],PIHR,piHi,.004);B.done();return {g,B,x:0,zh:0,zc:0,pon([c,f,h]){this.x=PI.x(c);this.zc=PI.z(h);g.position.set(this.x,0,this.zh=PI.z(f));g.updateMatrixWorld(true)}}})();
+const ZON=(()=>{const g=new THREE.Group();PLA.g.add(g);const B=new Pieza(g,{mov:true}),y=PI.H;for(const s of[-1,1])piHilo(B,[[s*SEP,y-.004,0],[s*SEP,y+.0066,0],[s*(SEP+.0003),y+HIL,.0004]],PIHR,piHi,.002);B.done();return {g,B,x:0,zh:0,zc:0,pon([c,f,h]){this.x=PI.x(c);this.zc=PI.z(h);g.position.set(this.x,0,this.zh=PI.z(f));g.updateMatrixWorld(true)}}})();
 const PZ={a:rdPinza('g',()=>cable('a')),b:rdPinza('g',()=>cable('b'))};
 /* ----- los dos componentes: cada uno se saca y se vuelve a meter entero ----- */
 const RES=new Resis(1);RES.pinta(0,1000);
 const suelto=f=>{const g=new THREE.Group();PLA.g.add(g);const B=new Pieza(g,{mov:true});f(B);B.done();return {g,B,cur:{p:V3(),q:new THREE.Quaternion(),s:0},pon(P){this.cur=P;g.position.copy(P.p);g.quaternion.copy(P.q);g.updateMatrixWorld(true)}}};
-const CR=suelto(B=>RES.pone(B,0,MX(),SEP,PI.H+.0044,PI.H-.004)),CL_=suelto(B=>piCho(B,'103',MX(),SEP,PI.H+.0030,PI.H-.004));
+const CR=suelto(B=>RES.pone(B,0,MX(),SEP,PI.H+.0036,PI.H-.004)),CL_=suelto(B=>piCho(B,'103',MX(),SEP,PI.H+.0030,PI.H-.004));
 /* ----- la bifurcación del cable del generador, en la mesa ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
 /* ================= los cables ================= */

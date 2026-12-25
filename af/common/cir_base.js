@@ -58,3 +58,7 @@ class Ruedas{constructor(par){this.B=new Pieza(par);this.L=[];this.n=new Map()}
  done(){this.B.done();const R=new THREE.Matrix4(),v=V3(),e=new THREE.Matrix3();this.gira=(i,a)=>{const r=this.L[i];if(r.a===a)return false;r.a=a;for(const p of r.P){const g=this.B.g.children.find(q=>q.material===p.mt).geometry,A=g.attributes.position,C=g.attributes.normal,u=p.n?a%(2*Math.PI/p.n):a;R.multiplyMatrices(r.m,new THREE.Matrix4().makeRotationZ(-u));e.setFromMatrix4(R);for(let j=0;j<p.p.length;j+=3){v.set(p.p[j],p.p[j+1],p.p[j+2]).applyMatrix4(R);v.toArray(A.array,3*p.o+j);v.set(p.q[j],p.q[j+1],p.q[j+2]).applyMatrix3(e).normalize();v.toArray(C.array,3*p.o+j)}A.needsUpdate=C.needsUpdate=true}return true};return this}}
 // cable de red que llega hasta el suelo, porque por detrás de la mesa también se mira
 const redS=(A,x,v)=>{const r=redA(A,x,v),z=r[1].p.z;r[2].push([x+.0012,-.2200,z-.0010],[x+.0046,-.4400,z-.0040]);r[1].p.set(x+.0070,-.6480,z-.0060);return r};
+/* ----- qué disposición toca (LAY, de c.js) ----- */
+// T: móvil en vertical. W, en las prácticas que la tengan: ventana ancha y baja, la que deja el navegador en un portátil; más ancha y menos honda que S, para que el montaje salga más grande. Va por la forma de la ventana, no del hueco de la escena: al ocultar la guía nada cambia de sitio
+let CDS='';const ciAncha=()=>innerWidth>1.9*innerHeight,ciDis=()=>CDS=TALL?'T':LAY.W&&ciAncha()?'W':'S';
+addEventListener('resize',()=>{if(CDS&&!TALL&&CDS!=='T'&&LAY.W&&(CDS==='W')!==ciAncha()){touched=false;fly=null;zb=null;relayout()}});

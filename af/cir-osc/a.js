@@ -6,7 +6,8 @@ const GE=genDDS({k:'gen',trazo:(x,w,h,s)=>gdPinta(x,w,h,s),mas(B,O){EXI.g=cxNeg(
 /* ----- las pinzas y la sonda, tumbadas en la mesa. Origen: donde se enganchan la punta y la pinza roja ----- */
 const SUE=apa('sue');{const B=SUE.B=new Pieza(SUE.g),eje=(a,y)=>{const c=Math.sqrt(1-y*y);return [Math.sin(a)*c,y,Math.cos(a)*c]};
  EXI.r=coco(B,ciEje([-.0003,.0084,.0012],eje(-.95,-.121)),'r',1);EXI.k=coco(B,ciEje([.0370,.0084,.0060],eje(-.50,-.121)),'k',1);
- const s=sonda(B,ciEje([0,.0089,0],eje(Math.PI+.05,0)),'y',{l:-1});EXI.s=s;EXI.m=s.m;EXI.n=coco(B,ciEje([.0353,.0094,.0092],eje(Math.PI-.70,-.250)),'k',.62);B.done()}
+ const s=sonda(B,ciEje([0,.0089,0],eje(Math.PI+.05,0)),'y',{l:-1});EXI.s=s;EXI.m=s.m;EXI.n=coco(B,ciEje([.0366,.00835,.0068],eje(1.85,-.10)),'k',.62,.0019,0); // la pinza pequeña muerde la punta de la negra, de lado
+ B.done()}
 /* ----- la bifurcación del cable del generador ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
 /* ================= los cables ================= */
