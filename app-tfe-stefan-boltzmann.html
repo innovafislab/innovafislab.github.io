@@ -267,7 +267,7 @@ function iniciarApp(){
 const $=s=>document.querySelector(s);
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
-/* ================= la escena: mesa blanca de canto negro y pared de paneles, como en el laboratorio de Termodinámica ================= */
+/* ================= la escena: mesa azul de canto negro y pared de paneles, como en el laboratorio de Termodinámica ================= */
 /* ================= la luz y la mesa del laboratorio (prácticas de Cuántica) ================= */
 // La mesa blanca de canto negro de las fotos de 2023 y, para la luz, los reflejos y lo que se ve alrededor, la misma sala que la App 2 del motor de Stirling (af/motor/env.js): paredes blancas y ventanas a la izquierda. Se ponen una sola vez, al leer SCN.mesa, antes de que el motor calcule nada; lo que traía el motor común (la fotografía de otro laboratorio) deja de usarse
 const CULUZ=(()=>{const L=(()=>{
@@ -278,12 +278,12 @@ return ENVD})();let ya=false;const mesa={col:'#f2f2ee',alb:[.70,.70,.68]};return
  // la luz de la ventana (q[8]) pesa más que la que devuelven las paredes, y es algo más cálida que el cielo, como en af/motor/eng.js
  for(const k of['g','m'])for(const q of L[k]){const w=q[8]?[2.20,2.10,1.93]:[.70,.70,.70];for(let i=0;i<3;i++)q[3+i]*=w[i]}
  Object.assign(ENVD,L);const s=[0,0,0];for(const q of ENVD.g)if(q[8])for(let i=0;i<3;i++)s[i]+=q[i]*q[4]*q[1];const l=Math.hypot(...s);s.forEach((v,i)=>{KEYL[i]=v/l});return mesa}}})();
-/* ================= el blanco de la mesa y de la pared del laboratorio de Termodinámica ================= */
-// Un blanco hueso, cálido y algo más oscuro que el de los aparatos: con un blanco puro llenando media pantalla, la práctica deslumbraba. Las ocho App 1 lo toman de aquí; para aclararlo u oscurecerlo se cambia solo este archivo y se vuelven a montar
-// Primero el color del tablero y después el de los paneles. Cada motor tiene su luz y su película, así que los que se escriben no son los mismos para que en pantalla se vean iguales: la mesa, #e3ded1, y la pared, #e0d9cb. alb: la luz que el tablero devuelve a lo que tiene encima
-const BLANCO=(([mesa,pared])=>({mesa:{col:mesa,alb:[1,3,5].map(i=>+(.79*Math.pow((parseInt(mesa.slice(i,i+2),16)/255+.055)/1.055,2.4)).toFixed(4))},pared}))(typeof CULUZ==='undefined'?['#d0c9c0','#b6afa4']:['#d3c7b8','#b4a897']);
-Object.assign(CULUZ.mesa,BLANCO.mesa);
-const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-1.02,x1:1.02,z0:-.53,z1:.50},ty:.08,piv:()=>TALL?[.0,.05,.02,.20]:[LY().ban[0]+.02,LY().ban[1]+.12,.03,.24],manga:[.33,.42,.54],panel:{x:-.06,y:.100,t:[[.215,.196]],tv:[]}}; // la manga, azul: blanca no se vería sobre la mesa blanca
+/* ================= los colores de la mesa y de la pared del laboratorio de Termodinámica ================= */
+// La pared de paneles, siempre de un blanco hueso, cálido y algo más oscuro que el de los aparatos: con un blanco puro llenando media pantalla, la práctica deslumbraba. La mesa, de ese mismo blanco (BLANCO.mesa) o azul de laboratorio (AZUL), la de las demás prácticas; el canto, de goma negra en las dos. Cuál lleva cada App 1 se dice en su scn.js: mesa:AZUL o mesa:BLANCO.mesa. Para aclarar u oscurecer un color se cambia solo este archivo y se vuelven a montar
+// Cada motor tiene su luz y su película, así que los que se escriben no son los mismos para que en pantalla se vean iguales: la mesa blanca, #e3ded1; la azul, #7da1bc; la pared, #e0d9cb. alb: la luz que el tablero devuelve a lo que tiene encima
+const [BLANCO,AZUL]=(([blanca,pared,azul])=>{const m=(col,k)=>({col,alb:[1,3,5].map(i=>+(k*Math.pow((parseInt(col.slice(i,i+2),16)/255+.055)/1.055,2.4)).toFixed(4))});return [{mesa:m(blanca,.79),pared},m(azul,1)]})(typeof CULUZ==='undefined'?['#d0c9c0','#b6afa4','#7390a9']:['#d3c7b8','#b4a897','#687c94']);
+Object.assign(CULUZ.mesa,AZUL);
+const MESAZ=CULUZ.mesa.col===AZUL.col,SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-1.02,x1:1.02,z0:-.53,z1:.50},ty:.08,piv:()=>TALL?[.0,.05,.02,.20]:[LY().ban[0]+.02,LY().ban[1]+.12,.03,.24],manga:MESAZ?null:[.33,.42,.54],panel:{x:-.06,y:.100,t:[[.215,.196]],tv:[]}}; // la manga: blanca sobre la mesa azul; sobre la blanca no se vería, y entonces es azul
 /* ================= renderizador ================= */
 const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=.80;R3.physicallyCorrectLights=true;R3.sortObjects=true;
@@ -1139,10 +1139,10 @@ vec2 foc(vec3 p,vec3 n){vec3 L=uP-p;float d2=dot(L,L),d=sqrt(d2),c=dot(n,L)/d;if
  return F})();
 // Color de un cuerpo incandescente a T kelvin (rojo = 1) y cuánto brilla respecto de otro a T0
 const cuIncan=T=>{const x=cl((T-800)/1700,0,1);return [1,.10+.62*Math.pow(x,.85),.005+.42*Math.pow(x,2.1)]},cuBrillo=(T,T0)=>T<500?0:Math.exp(-24807*(1/T-1/T0));
-/* ================= la mesa blanca del laboratorio de Termodinámica, con el motor de Cuántica ================= */
-// En cua_motor.js la mesa es de madera (CUMAD, cuMad). Aquí, el mismo tablero laminado y blanco que con el motor 2: casi liso, con unas manchas muy tenues y un moteado que solo se ve de cerca. Se cambia en los tres sitios que usan la madera: la imagen de la mesa ya iluminada, el tablero visto de cerca y lo que lleve la misma madera que la mesa (la tarima del banco óptico). Y el canto vuelve a ser el de goma negra. El color y la luz que devuelve van en CULUZ.mesa, en scn.js. Va en mods detrás de cua_foco.js
+/* ================= la mesa laminada del laboratorio de Termodinámica, blanca o azul, con el motor de Cuántica ================= */
+// En cua_motor.js la mesa es de madera (CUMAD, cuMad). Aquí, el mismo tablero laminado que con el motor 2, blanco o azul: casi liso, con unas manchas muy tenues y un moteado que solo se ve de cerca (en el blanco, a menos de la mitad). Se cambia en los tres sitios que usan la madera: la imagen de la mesa ya iluminada, el tablero visto de cerca y lo que lleve la misma madera que la mesa (la tarima del banco óptico). Y el canto vuelve a ser el de goma negra. El color y la luz que devuelve van en CULUZ.mesa, en scn.js. Va en mods detrás de cua_foco.js
 {const LAMI=`vec4 cuMad(vec2 p,vec2 a,vec2 b){vec4 g=textureGrad(tN,p*1.3+.21,a*1.3,b*1.3),h=textureGrad(tN,p*4.7+.37,a*4.7,b*4.7),e=textureGrad(tN,p*23.,a*23.,b*23.);float f=clamp((.012/max(abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),1e-6)-6.)/14.,0.,1.);
-return vec4(vec3(1.+(g.g-.5)*.045+(h.r-.5)*.04+((e.r-.5)*.16+step(.70,e.r)*.05-step(e.r,.30)*.06)*f*.42),(g.g-.5)*.26+h.b*.10);}
+return vec4(vec3(1.+(g.g-.5)*.045+(h.r-.5)*.04+((e.r-.5)*.16+step(.70,e.r)*.05-step(e.r,.30)*.06)*f*${MESA.col===BLANCO.mesa.col?'.42':'1.'}),(g.g-.5)*.26+h.b*.10);}
 `,cam=t=>t.includes(CUMAD)?t.replace(CUMAD,()=>LAMI):t;
  CUM.luzMesa=(f=>()=>{const r=R3.render;R3.render=function(z,c){const q=z.children[0],m=q&&q.material;if(m&&m.isShaderMaterial&&m.fragmentShader.includes(CUMAD)){m.fragmentShader=cam(m.fragmentShader);m.needsUpdate=true}return r.call(this,z,c)};try{f()}finally{R3.render=r}})(CUM.luzMesa);
  if(CUM.mesa){const m=CUM.mesa.material,f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=s=>{f(s);s.fragmentShader=cam(s.fragmentShader)};m.customProgramCacheKey=()=>k()+'|laminado'}
@@ -1187,8 +1187,8 @@ gl_FragColor=vec4(ton(pinta(D,r,m,n,E*k,ao)*uRoom),1.);}`),
  uEN.uFb.value=.80;
  // el mueble que hay debajo de la mesa, del color de los paneles
  BANCO.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(!o)return;if(o.id==='mueble')m.color.copy(lin(BLANCO.pared));
-  // y el moteado del tablero, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
-  if(M2&&o.id==='mesa'){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
+  // y el moteado del tablero blanco, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
+  if(M2&&o.id==='mesa'&&SCN.mesa===BLANCO.mesa){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
  // sobre fondo blanco, el vidrio se distingue por los bordes: vi, cuánto conservan de su claridad (1, como estaban)
  if(M2&&P.vi)glassMat=(f=>(o={})=>f(o.vl?o:Object.assign({},o,{col:new THREE.Color(o.col||'#b9cfc9').multiplyScalar(P.vi)})))(glassMat);
  G.traverse(q=>{q.userData.noFit=q.userData.noFis=true});SC.add(G);if(typeof RF!=='undefined'&&RF.hide)RF.hide.push(G)}
