@@ -60,7 +60,7 @@ function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)),M:cl(Math.round(f('M',30,60,30)/10)*10,30,60),v:Math.round(f('v',0,1,1))}}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[-.09,.35],T:[-.05,.35],P:[-.09,.33]};
+const VW={S:[-.09,.35],T:[-.05,.35],P:[.02,.33]};
 function layout(){CRG.position.set(.168,0,.166);CRG.rotation.y=-.30;PES[1].s.set(-.018,.0001,.158);PES[1].sa=1.1;PES[2].s.set(.020,.0001,.166);PES[2].sa=-.5;PES[0].s.set(-.05,.0001,.16);RNU[0].position.x=-.058;RNU[1].position.x=.052;for(const q of RNU)q.position.z=.084;if(D.Me)wSync()}
 const KEYS={bai:{dbl:()=>[V3(-XV,.05,ZV),.50,-.25,.62]},bad:{dbl:()=>[V3(XV,.05,ZV),.50,.15,.62]},gai:{dbl:()=>[V3(-.150,YC-.004,0),.34,.30,.16]},gad:{dbl:()=>[V3(.150,YC-.004,0),.34,-.30,.16]},por:{dbl:()=>[V3(0,POR.g.position.y-.052,0),.34,-.15,.30]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.215,.05,1.0]}};
 for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,YS-.660,0),.36,-.10,.30]};KEYS[n]={dbl:()=>[V3(NU[i].g.position.x,NU[i].g.position.y,0),.26,-.10,.12]};tag(ORO[i].B,k);tag(NU[i].B,n);tag(HA[i].B,n);tag(HB[i].B,n);tag(HV[i].B,n)}
