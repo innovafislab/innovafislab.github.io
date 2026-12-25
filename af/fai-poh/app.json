@@ -16,7 +16,7 @@
   "fai_cro.js",
   "mec_m2.js",
   "mec_ele.js"
- , "fai_lej.js"],
+ , "fai_lej.js", "tfe_ayu.js"],
  "aug": "Visualizar|fuerzas",
  "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M3 11.500 A7 7 0 0 1 13.200 3.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\"/><path d=\"M10.300 2.100 L14.400 4.200 L11.600 7.700\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.600\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"9.500\" cy=\"13\" rx=\"3.900\" ry=\"2.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-dasharray=\"2.400 1.500\"/></svg>",
  "btns": "<button class=\"fbtn snd\" id=\"sndBtn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Sonido\" title=\"Sonido\"><svg width=\"19\" height=\"16\" viewBox=\"0 0 19 16\" aria-hidden=\"true\"><path d=\"M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.300\" stroke-linejoin=\"round\"/><path class=\"si\" d=\"M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path class=\"no\" d=\"M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/></svg></button>",

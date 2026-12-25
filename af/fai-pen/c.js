@@ -50,7 +50,7 @@ const VW={S:[-.66,.35],T:[-.60,.30],P:[-.62,.30]};
 function layout(){const t=TALL;coloca(t);box.classList.toggle('alto',t);PUE._y=null;wSync()}
 const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},
  // la esfera se aparta arrastrándola por el plano en el que oscila; con un toque se suelta
- bol:{des:1,dcl:1,tap:soltar,grab(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}},dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
+ bol:{des:1,tap:soltar,grab(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}},dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
  sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
@@ -107,3 +107,5 @@ const API={GA,TEC,PVG,MAN,GMA,aCero,modoP,HP,D,S:()=>S,GR,RS,PY,LMIN,LMAX,XMIN,X
 LNG.mas({'Péndulo simple: periodo y amplitud':'Simple pendulum: period and amplitude','Péndulo simple':'Simple pendulum',': periodo y amplitud':': period and amplitude','ángulo y fuerzas':'angle and forces','Longitud':'Length','Separación':'Displacement','Amplitud':'Amplitude','Longitud L':'Length L','Separación x':'Displacement x','Soltar':'Release','Volver a empezar':'Start again','La puerta, de cerca':'The gate, close up','Contador (s)':'Counter (s)','Periodos':'Periods','La puerta fotoeléctrica de cerca, con el haz en rojo':'The light gate close up, with its beam in red','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca':'The light gate, its counter and the periods it stores, close up','Montaje en 3D: de un portaplacas sujeto a un soporte alto cuelga de un hilo una esfera de acero, separada de su posición de reposo; al soltarla oscila entre los brazos de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas, sujeta a la misma varilla y enchufada a su adaptador':'3D setup: a steel sphere hangs by a thread from a plate holder fixed to a tall stand, displaced from its rest position; when released it swings between the arms of a black U-shaped light gate, with a counter with red digits, fixed to the same rod and plugged into its adapter'});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({bol:1});
+//@@FILE ayu.js
+API.AYU=AYU;

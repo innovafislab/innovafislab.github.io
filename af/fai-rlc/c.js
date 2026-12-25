@@ -119,7 +119,7 @@ function augSync(on){if(on){D.u=0;D.sg=1}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(x.c!==LAB.c||!Array.isArray(s.r)||s.r.length!==28)return;S=Object.assign(initState(),{r:s.r.map(v=>v?1:0),vd:Math.round(f('vd',0,3,2)),td:Math.round(f('td',0,3,1)),po:f('po',-1.6,.4,0),ph:f('ph',0,8,0)})}
 /* ================= piezas que se manejan ================= */
-const KEYS={osc:{dbl:()=>OSC.vista()},gen:{dbl:()=>{const v=GEN.vista();v[3]=.62;return v}},pro:{dbl:()=>PRO.vista()},caj:{des:1,dcl:h=>CAJ.cual(h.point)<0,tap(h){const i=CAJ.cual(h.point);if(i>=0)pasa(i)},dbl:()=>CAJ.vista()}};
+const KEYS={osc:{dbl:()=>OSC.vista()},gen:{dbl:()=>{const v=GEN.vista();v[3]=.62;return v}},pro:{dbl:()=>PRO.vista()},caj:{des:1,tap(h){const i=CAJ.cual(h.point);if(i>=0)pasa(i)},dbl:()=>CAJ.vista()}};
 tag(OSC.B,'osc');tag(EX.Bo,'osc');tag(GEN.B,'gen');tag(EX.Bg,'gen');tag(CAJ.B,'caj');tag(CAJ.S,'caj');tag(PRO.B,'pro');tag(EX.Bp,'pro');tag(SDA.B,'pro');
 mandoKF('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,esc:1},KEYS.osc.dbl);mandoKF('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,esc:1},KEYS.osc.dbl);mandoKF('oY',OSC.Y,{get:()=>S.po,set:setPo,p:.05},KEYS.osc.dbl);mandoKF('oX',OSC.X,{get:()=>S.ph,set:setPh,p:.1},KEYS.osc.dbl);
 const HLG={td:[OSC.T.B],vd:[OSC.V.B],po:[OSC.Y.B],ph:[OSC.X.B],r:[CAJ.S]};
@@ -168,6 +168,6 @@ LNG.mas({'Circuito RLC: oscilaciones amortiguadas y resistencia crítica':'RLC c
 //@@FILE emo_viv.js
 {const f=deshaz;deshaz=d=>{vivDes(d);f(d);aparatos();pantalla()}}
 //@@FILE ayu.js
-API.AYU=AYU;API.sila=sila;
+API.AYU=AYU;
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({caj:h=>CAJ.cual(h.point)<0,oT:0,oV:0,oY:0,oX:0});

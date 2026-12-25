@@ -1,5 +1,5 @@
-/* ================= la ayuda: qué es cada cosa del montaje y qué papel tiene ================= */
-// AYA: aparatos. AYT: textos, [aparato, nombre, texto, y los dos en inglés]. Los usa common/fai_ayu.js
+/* ================= la ayuda: qué es cada cosa y qué hace ================= */
+// La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
 const AYA={osc:['Osciloscopio','Oscilloscope'],gen:['Generador de señales','Signal generator'],caj:['Caja de resistencias','Resistance box'],pla:['Placa de conexiones','Breadboard'],son:['Sonda del osciloscopio','Oscilloscope probe'],cab:['Cables','Wires']};
 const AYT={
  osc:['osc',
@@ -217,37 +217,31 @@ const AYT={
   'Lo crea la corriente, y cambia de sentido con ella. Cuando es máximo, la energía de la oscilación está en la bobina; un cuarto de periodo después, está en el condensador.',
   'Magnetic field of the coil',
   'It is created by the current, and it reverses with it. When it is strongest, the energy of the oscillation is in the coil; a quarter of a period later, it is in the capacitor.']};
-/* ----- dónde está cada cosa ----- */
-// Los sitios, en milímetros, en el marco de cada aparato: los de fai_osc.js (OD), fai_gen.js (GN) y fai_caj.js (CD)
-const AYL=(()=>{const L={},vi=(id,x,a,n,o)=>{L[id]=Object.assign({x,n:2,k:[a+'.'+n],p:()=>vivaP(a,n)},o)},si=(a,b)=>()=>LNG.en()?b:a,ca=(...k)=>()=>k.map(c=>({linea:()=>HZ.c[c].getPoints(90),r:HZ.r[c].r,ref:SC})),
- os=(...b)=>cajaF(OSC.g,...b),ge=(...b)=>cajaF(GEN.g,...b),pr=(...b)=>cajaF(PRO.g,...b),kv=(...o)=>({mallas:[EX.Bp],caja:{m:()=>mul(PRO.g.matrixWorld,o[0]),b:o.slice(1).map(v=>v/1000),id:o[7]}});
+//@@FILE fai_ayt.js
+/* ----- dónde está cada cosa: los sitios, en milímetros, son los de fai_osc.js (OD), fai_gen.js (GN) y fai_caj.js (CD) ----- */
+{const L={},es=(a,b)=>LNG.en()?b:a,cab=(id,k,c)=>{L[id]=ayI(k,HZ.B,HZ.me,HZ.r[c].o)},
+ os=(...b)=>ayC(...b,OSC.g),ge=(...b)=>ayC(...b,GEN.g),cj=(...b)=>ayC(...b,CAJ.g);
  /* osciloscopio */
- L.osc={n:0,k:['osc'],p:{mallas:[OSC.B,OSC.V.B,OSC.T.B,OSC.Y.B,OSC.X.B]}};
- {const [x,y,w,h]=OD.lcd;L.pan={p:{caja:os(x-w/2,x+w/2,y-h/2,y+h/2,-6,-3)},z:{mallas:[OSC.B],caja:os(x-w/2-2,x+w/2+2,y-h/2-2,y+h/2+2,-8,.5)}}}
- for(const [id,K,v] of[['oV',OSC.V,()=>fV(OVD[S.vd])],['oT',OSC.T,()=>OTD[S.td]+' µs'],['oY',OSC.Y],['oX',OSC.X]])L[id]={n:2,k:[id],p:{mallas:[K.B]},v:v&&(()=>v().replace(/(\d)(m?V)/,'$1 $2'))};
- vi('niv','niv','osc','d');vi('mar','mar','osc','marcha',{v:()=>S.ru?si('marcha','running')():si('paro','stopped')()});vi('aut','aut','osc','auto');vi('ca1','ca1','osc','ch1');for(const n of['ch2','y2','v2'])vi('ca2_'+n,'ca2','osc',n);
- for(const [n,a,b] of[['util','Utilidad','Utility'],['medir','Medir','Measure'],['adq','Adquirir','Acquire'],['cur','Cursores','Cursors'],['hor','HOR','HOR'],['mat','Mat.','Math'],['menu','Menú','Menu'],['forzar','Forzar','Force'],['copiar','Copiar','Copy'],['m','Multiuso','Multi-use'],...[1,2,3,4,5].map(i=>['f'+i,'','' ])])vi('men_'+n,'men','osc',n,a?{v:si(a,b)}:{});
- vi('oon','oon','osc','on');
- L.en1={p:[{mallas:[EX.Bo]}],z:[{mallas:[EX.Bo]},{mallas:[OSC.B],caja:os(OD.ch1[0]-11,OD.ch1[0]+11,OD.ch1[1]-11,OD.ch1[1]+11,-12,12)}]};
- {const [x,y]=OD.ch2;L.en2={p:{mallas:[OSC.B],caja:os(x-9,x+9,y-9,y+9,-9.4,8)},z:{mallas:[OSC.B],caja:os(x-11,x+11,y-11,y+11,-12,12)}}}
- L.ocl={p:{caja:os(139,146.4,9,26,-2,0)},z:{mallas:[OSC.B],caja:os(137,148,7,28,-5,3)}};L.usb={p:{caja:os(-85,-72,19.4,25,-1,0)},z:{mallas:[OSC.B],caja:os(-87,-70,17,27,-9,2)}};
+ {const [x,y,w,h]=OD.lcd;L.pan=ayP('pan',{p:[OSC.B],z:os(x-w/2-1,x+w/2+1,y-h/2-1,y+h/2+1,-7.5,-3)})}
+ L.oV=ayP('oV',{p:[OSC.V.B],v:()=>fV(OVD[S.vd]).replace('mV',' mV')});L.oT=ayP('oT',{p:[OSC.T.B],v:()=>OTD[S.td]+' µs'});L.oY=ayP('oY',{p:[OSC.Y.B]});L.oX=ayP('oX',{p:[OSC.X.B]});
+ L.niv=ayV('niv','osc','d');L.mar=ayV('mar','osc','marcha',{v:()=>S.ru?es('marcha','running'):es('paro','stopped')});L.aut=ayV('aut','osc','auto');L.ca1=ayV('ca1','osc','ch1');for(const n of['ch2','y2','v2'])L['ca2_'+n]=ayV('ca2','osc',n);
+ for(const [n,a,b] of[['util','Utilidad','Utility'],['medir','Medir','Measure'],['adq','Adquirir','Acquire'],['cur','Cursores','Cursors'],['hor','HOR','HOR'],['mat','Mat.','Math'],['menu','Menú','Menu'],['forzar','Forzar','Force'],['copiar','Copiar','Copy'],['m','Multiuso','Multi-use'],...[1,2,3,4,5].map(i=>['f'+i,'',''])])L['men_'+n]=ayV('men','osc',n,a?{v:()=>es(a,b)}:{});
+ L.oon=ayV('oon','osc','on');
+ // la entrada del canal 1, con su clavija puesta
+ L.en1=ayP('en1',{p:[EX.Bo]});{const [x,y]=OD.ch2;L.en2=ayP('en2',{p:[OSC.B],z:os(x-9,x+9,y-9,y+9,-9.6,9)})}
+ L.ocl=ayP('ocl',{p:[OSC.B],z:os(138,147.5,8,27,-4,2)});L.usb=ayP('usb',{p:[OSC.B],z:os(-86,-71,18,26.5,-7,1)});
  /* generador */
- L.gen={n:0,k:['gen'],p:{mallas:[GEN.B]}};{const [x,y,w,h]=GN.lcd;L.gpa={p:{caja:ge(x-w/2,x+w/2,y-h/2,y+h/2,-8,-6)},z:{mallas:[GEN.B],caja:ge(x-w/2-3,x+w/2+3,y-h/2-3,y+h/2+3,-10,-2)},v:()=>S.fr+' Hz'}}
- vi('gma','gma','gen','man',{v:()=>S.fr+' Hz'});vi('gfl_i','gfl','gen','izq');vi('gfl_d','gfl','gen','der');vi('gt1','gt1','gen','ch1',{v:()=>S.g1?si('SÍ','ON')():'NO'});vi('gs2_t','gs2','gen','ch2');for(const n of['onda','mod','sist','med','ok','f1','f2','f3','f4','f5'])vi('gte_'+n,'gte','gen',n);vi('gon','gon','gen','on');
- L.gsa={p:{mallas:[EX.Bg]},z:[{mallas:[EX.Bg]},{mallas:[GEN.B],caja:ge(GN.bn[1]-10,GN.bn[1]+10,GN.by-10,GN.by+10,-8,14)}]};for(const i of[0,2])L['gs2_'+i]={x:'gs2',p:{mallas:[GEN.B],caja:ge(GN.bn[i]-8,GN.bn[i]+8,GN.by-8,GN.by+8,-4.5,12)},z:{mallas:[GEN.B],caja:ge(GN.bn[i]-10,GN.bn[i]+10,GN.by-10,GN.by+10,-8,14)}};
+ {const [x,y,w,h]=GN.lcd;L.gpa=ayP('gpa',{p:[GEN.B],z:ge(x-w/2-1,x+w/2+1,y-h/2-1,y+h/2+1,-9,-4.7)})}
+ L.gma=ayV('gma','gen','man',{v:()=>S.fr+' Hz'});L.gfl_i=ayV('gfl','gen','izq');L.gfl_d=ayV('gfl','gen','der');L.gt1=ayV('gt1','gen','ch1',{v:()=>S.g1?es('SÍ','ON'):'NO'});L.gs2_t=ayV('gs2','gen','ch2');for(const n of['onda','mod','sist','med','ok','f1','f2','f3','f4','f5'])L['gte_'+n]=ayV('gte','gen',n);L.gon=ayV('gon','gen','on');
+ L.gsa=ayP('gsa',{p:[EX.Bg]});for(const i of[0,2])L['gs2_'+i]=ayP('gs2',{p:[GEN.B],z:ge(GN.bn[i]-8.4,GN.bn[i]+8.4,GN.by-8.4,GN.by+8.4,-5,13)});
  /* caja de resistencias, con sus 28 interruptores */
- L.caj={n:0,k:['caj'],p:{mallas:[CAJ.B]},v:()=>'<i>R</i> = '+String(valR()).replace(/\B(?=(\d{3})+(?!\d))/g,valR()>9999?'\u202f':'')+' Ω'};
- {const me=CAJ.S.casters[0],nv=me.geometry.attributes.position.count/28,va=(f,c)=>{const v=(f+1)*DEC[c];return v>=1e6?v/1e6+' MΩ':v>=1e3?v/1e3+' kΩ':v+' Ω'};CAJ.J.forEach(([f,c],i)=>{const u=CDu(CD.u[c]),w=CDv(CD.v[f]);L['int_'+i]={x:'int',n:2,p:{mallas:[{me,a:i*nv,n:nv}]},z:{mallas:[CAJ.S,CAJ.B],caja:cajaF(CAJ.g,u-5,u+5,28,40,w+2.5,w+15.5)},t:()=>['Interruptor de '+va(f,c),va(f,c).replace('.','.')+' switch'],v:()=>S.r[i]?si('DENTRO: suma','DENTRO: it counts')():si('FUERA: no cuenta','FUERA: it does not count')()}})}
- {const z=CDv(CD.vb),b=(u,k)=>cajaF(CAJ.g,CDu(u)-k,CDu(u)+k,30.4,60,z-k,z+k);L.bor={p:[{mallas:[CAJ.B],caja:b(CD.bo[0],6.5)},{mallas:[CAJ.B],caja:b(CD.bo[1],6.5)},{mallas:[CAJ.B],caja:b(CD.bo[2],6.5)},{mallas:[EX.Bc]}],z:[{mallas:[EX.Bc]},{mallas:[CAJ.B],caja:cajaF(CAJ.g,CDu(CD.bo[0])-8,CDu(CD.bo[2])+8,29,62,z-8,z+8)}]}}
+ {const me=CAJ.S.casters[0],nv=me.geometry.attributes.position.count/28,va=(f,c)=>{const v=(f+1)*DEC[c];return v>=1e6?v/1e6+' MΩ':v>=1e3?v/1e3+' kΩ':v+' Ω'};CAJ.J.forEach(([f,c],i)=>{const t=va(f,c);L['int_'+i]=ayI('int',CAJ.S,me,i*nv,{t:ayD('Interruptor de '+t,t+' switch'),v:()=>S.r[i]?es('DENTRO: suma','IN: it counts'):es('FUERA: no cuenta','OUT: it does not count')})})}
+ L.bor=ayP('bor',{p:[CAJ.B,EX.Bc],z:cj(CDu(CD.bo[0])-7,CDu(CD.bo[2])+7,30.6,90,CDv(CD.vb)-20,CDv(CD.vb)+7)});
  /* placa, con la bobina, el condensador y las pinzas */
- const I_=new THREE.Matrix4(),mC=MX(EX.xC.x,mm(16.2),0,0,-Math.PI/2);L.pla={n:0,k:['pro'],p:{mallas:[PRO.B]}};
- L.bob={p:kv(EX.bo,-5.5,5.5,-1,13,-5.5,5.5,'b'),v:()=>'10 mH'};L.con={p:kv(mC,-4,4,-2,6.5,-2.4,2.4,'c'),v:()=>f1(HP.CL).replace(',',LNG.en()?'.':',')+' nF'};
- L.pin={p:{mallas:[EX.Bp]}};
- /* sonda */
- L.son={n:1,p:{mallas:[SDA.B]}};L.mas={p:ca('ma')};L.cso={p:ca('so')};
- /* cables */
- L.coa={p:ca('co')};L.emp={p:{mallas:[EMP.B]}};L.ros={p:ca('ro')};L.roj={p:ca('rj')};L.neg={p:ca('ne')};L.red_o={x:'red',p:ca('re')};L.red_g={x:'red',p:ca('rg')};
- /* lo que enseña el botón naranja */
- L.cam={p:{caja:{m:()=>mul(PRO.g.matrixWorld,EX.bo),b:[-.022,.022,-.008,.020,-.022,.022]},tras:1},si:()=>AUG.visible,g:1};
- return L})();
-ayudaF({A:AYA,T:AYT,L:AYL,ini:['Pon el ratón sobre un aparato, un cable, un mando o una pieza, y aquí verás qué es, qué hace y qué papel tiene en el experimento. Todo sigue funcionando.','Toca un aparato, un cable, un mando o una pieza y aquí verás qué es, qué hace y qué papel tiene en el experimento. Con dos dedos se acerca.','Put the mouse over an instrument, a wire, a knob or a component, and you will see here what it is, what it does and what role it plays in the experiment. Everything keeps working.','Touch an instrument, a wire, a knob or a component and you will see here what it is, what it does and what role it plays in the experiment. Zoom in with two fingers.']});
+ const mC=MX(EX.xC.x,mm(16.2),0,0,-Math.PI/2);L.bob=ayP('bob',{p:[EX.Bp],z:zCil('y',-.0005,.0125,.0052,0,0,EX.Bp,EX.bo),v:()=>'10 mH'});L.con=ayP('con',{p:[EX.Bp],z:ayC(-3.6,3.6,-1.6,6,-2,2,EX.Bp,mC),v:()=>(LNG.en()?String(HP.CL):f1(HP.CL))+' nF'});L.pin=ayP('pin',{p:[EX.Bp]});
+ /* sonda y cables */
+ cab('mas','mas','ma');cab('cso','cso','so');cab('coa','coa','co');L.emp=ayP('emp',{p:[EMP.B]});cab('ros','ros','ro');cab('roj','roj','rj');cab('neg','neg','ne');cab('red_o','red','re');cab('red_g','red','rg');
+ /* con el botón naranja */
+ L.cam=ayP('cam',{p:LFB.map(l=>l.G),si:()=>AUG.visible});
+ ayuda({AP:{osc:ayA('osc',{p:[OSC.B,OSC.V.B,OSC.T.B,OSC.Y.B,OSC.X.B]}),gen:ayA('gen',{p:[GEN.B]}),caj:ayA('caj',{p:[CAJ.B],v:()=>'<i>R</i> = '+String(valR()).replace(/\B(?=(\d{3})+(?!\d))/g,valR()>9999?'\u202f':'')+' Ω'}),pla:ayA('pla',{p:[PRO.B]}),son:ayA('son',{p:[SDA.B]}),cab:ayA('cab')},L,
+  ini:AYINI})}

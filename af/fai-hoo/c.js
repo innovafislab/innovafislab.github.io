@@ -57,9 +57,9 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={k:Math.round(f('k',0,1,0)
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.20],T:[-.20,.24],P:[-.16,.16]};
 function layout(){const t=TALL;coloca(t);if(typeof PIN!=='undefined')PIN.zone=t&&innerWidth<=820?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
-const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{des:1,dcl:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.205,0,1.0]}};
-for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={dcl:()=>k===S.k,tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
- for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={dcl:()=>k!==S.k,tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
+const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.205,0,1.0]}};
+for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
+ for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
  // el plástico no se señala: un cilindro invisible hace de tubo
  const q=new THREE.Mesh(new THREE.CylinderGeometry(HT.R+.001,HT.R+.001,HT.yb-HT.T0-.010,16,1).translate(0,-(HT.yb+HT.T0)/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'t'+k,pick:true,noFit:true,noFis:true};TUB[k].g.add(q)}
 tag(SOP,'sop');tag(PB,'por');
@@ -95,4 +95,6 @@ limpio();RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro 
 const API={CR,TEC,MAN,GMA,HP,D,S:()=>S,kM,m0,masa,alarga,amp,setN,setK,soltar,pausa,crono,acero,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR,HT,XMX,POR,PAR:COD.PAR};
 LNG.mas({'Ley de Hooke: periodo de oscilación':'Hooke’s law: period of oscillation','Ley de Hooke':'Hooke’s law',': periodo de oscilación':': period of oscillation','Muelle':'Spring','Muelle rojo':'Red spring','Muelle azul':'Blue spring','Pesas':'Weights','Bajar y soltar':'Pull down and release','Volver a empezar':'Start again','Masa colgada':'Hanging mass','(báscula)':'(scales)','Oscilaciones':'Oscillations','El cronómetro y el número de oscilaciones':'The stopwatch and the number of oscillations','Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; del gancho del muelle cuelga un portapesas con pesas, que oscila arriba y abajo. En la mesa, el otro tubo, el resto de las pesas y un cronómetro amarillo':'3D setup: a transparent tube with a spring inside and a scale in centimetres hangs from the clamp of a stand with a black base; a hanger with weights hangs from the hook of the spring and oscillates up and down. On the table, the other tube, the rest of the weights and a yellow stopwatch'});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({chr:1,t0:()=>S.k===0,t1:()=>S.k===1});
+dclPon({chr:1,t0:()=>S.k===0,t1:()=>S.k===1});for(let i=0;i<NP;i++)dclPon({['w0'+i]:()=>S.k===1,['w1'+i]:()=>S.k===0}); // las pesas del muelle que no cuelga no se ponen al tocarlas
+//@@FILE ayu.js
+API.AYU=AYU;
