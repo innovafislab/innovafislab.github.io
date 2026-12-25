@@ -2221,6 +2221,9 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
 // Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
 {const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
+// Al encender la ayuda, el recuadro va al rincón menos lleno, y a veces ahí hay un aparato pequeño o uno transparente. ayLibre({p: piezas}) o ayLibre({sol: true, z: sitios}), antes de ayuda(): lo que tiene que quedar a la vista desde el principio. Se señala un instante, sin que se note, y el recuadro busca otro sitio, aunque sea encima de las ventanitas de lectura. En el móvil no hace falta: allí va siempre al mismo
+let AYLB=false;const ayLibre=o=>{AYL.lib_=Object.assign({a:'',t:'',d:'',si:()=>AYLB},o)};
+{const f=ayuda;ayuda=o=>{const R=f(o);if(o.L&&o.L.lib_){const g=AYU.bt.onclick;AYU.bt.onclick=()=>{g();if(AYU.on&&!PM()){AYLB=true;AYU.va('lib_');AYLB=false;AYU.va('ini')}}}return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 /* ================= efecto invernadero: el montaje ================= */
@@ -2853,6 +2856,8 @@ ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 
 /* ----- el cronómetro ----- */
 ayCro(CRO,'Dice cuándo leer los dos termómetros: cada 30 s los primeros 10 minutos y, después, cada minuto. Arranca solo al encender el foco, y vuelve a empezar al apagarlo.');
 ayuda({R:{'Aire y CO₂':'tec_esc','Aire':'tea_esc','Cronómetro':'cro'},AP:AYA,L:AYL});
+// al encenderla, el recuadro busca sitio sin contar los frascos, que son transparentes, y en una ventana baja se pondría encima del que se estudia: se señala un instante, para que lo deje libre desde el principio
+{const f=AYU.bt.onclick;AYU.bt.onclick=()=>{f();if(AYU.on&&!PM()){AYU.va('frc');AYU.va('tec_');AYU.va('ini')}}}
 const API={AYU,CRO,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,preparar,tapar,encender,apagar,otra,mas30,setVel,AN:()=>AN,KL:()=>KL,FA,FC,FCO,SWI,LUZF,RES,PET,CUC,PRO,ESP,POS,VIN,CHO,HL_,HR,GR,aparta,tapon,tumba,cable,paso,estado,par_,UA:()=>UA,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({tta:1,ttc:1,cuc:1,pro:1,cro:1});
