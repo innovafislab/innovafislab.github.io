@@ -45,7 +45,7 @@ let AYU=null;function ayuda({AP,L,de,alias=q=>q,ini,abre}){const SV='http://www.
   // su sitio en la vista en la que se está: el que se le ha dejado al encuadrarla
   suyo=()=>PM()?act==='ini'?HUE.r:null:CE()?HUE.Z.get(HUE.fir(zb.tg,zb.d)):HUE.r,libre=r=>!(PT&&PT.some(p=>toca(p,I[act].gen?-1e9:9,r))),
   // fijo: solo se cambia de sitio si tapa lo que se explica
-  coloca=fijo=>{if(!on||!box.clientWidth)return;ver();const R=suyo();if(R&&(R!==HUE.r||libre(R))){pon({r:R,i:-1});cam='';return}const S_=sitios();if(fijo&&pos&&pos.i>=0&&pos.i<9){const q=S_.find(q=>q.i===pos.i&&Math.abs(q.r[2]-pos.r[2])<1);if(q&&libre(q.r)){pon(q);return}}
+  coloca=fijo=>{if(!on||!box.clientWidth)return;ver();const R=suyo();/* en la vista de partida no tapa nada del montaje: ahí se queda siempre */if(R&&(R!==HUE.r||!touched||libre(R))){pon({r:R,i:-1});cam='';return}const S_=sitios();if(fijo&&pos&&pos.i>=0&&pos.i<9){const q=S_.find(q=>q.i===pos.i&&Math.abs(q.r[2]-pos.r[2])<1);if(q&&libre(q.r)){pon(q);return}}
    const C=nube();let b=null;for(const q of S_){const c=coste(q.r,C)+q.p-(pos&&pos.i===q.i&&pos.r[2]===q.r[2]?.25:0);if(!b||c<b.c)b=Object.assign(q,{c})}if(!b){const m=6,h=mide(box.clientWidth-2*m);b={r:[m,box.clientHeight-m-h,box.clientWidth-2*m,h],i:0}}pon(b);cam=''},
   // qué se ve: el bocadillo, su línea de entrada (en el móvil, solo en la vista general) y el aro
   ver=()=>{const m=PM(),b=m&&act==='ini',c=CE();ca.classList.toggle('mo',m);ca.classList.toggle('bre',b);ca.classList.toggle('on',on&&!(b&&c));sv.classList.toggle('on',on&&!b);document.body.classList.toggle('ayuda',on&&m&&!b)},
