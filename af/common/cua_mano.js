@@ -1,5 +1,5 @@
 /* ================= una mano para enseñar los cambios del montaje ================= */
-// Una mano derecha de verdad, con su manga de bata: malla de MakeHuman (CC0) con la piel pintada punto a punto, y sus huesos (af/mano/). Se pide al servidor cuando la práctica ya está lista; si no llega, todo sigue igual, sin mano.
+// Una mano derecha de verdad, con su manga de bata: malla de MakeHuman (CC0) con la piel pintada punto a punto, y sus huesos (af/mano-bata/). Se pide al servidor cuando la práctica ya está lista; si no llega, todo sigue igual, sin mano.
 // La luz: la del laboratorio, con lo que la propia mano se tapa, ya calculado en cada punto para cada postura (nueve números por punto); la roja se corre un poco bajo la piel, que es lo que la hace parecer piel y no plástico.
 // No toca nada de la práctica: sus datos se preparan en un hilo aparte, sus sombreadores se enlazan sin parar la página, y la mano y su sombra se dibujan encima de la imagen ya hecha, solo mientras se ven.
 // MANO.carga(): la pide. MANO.pon(R, o): dónde está (matriz de giro de 3 × 3 y muñeca, en metros). MANO.pose(x, mu): postura (13 ángulos) y muñeca [doblar, ladear, girar], en grados. MANO.luz(a, b, t): entre qué dos posturas calculadas está. MANO.ve(a): cuánto se ve (0 a 1)

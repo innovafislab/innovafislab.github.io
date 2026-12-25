@@ -1,5 +1,7 @@
 LA MANO QUE HACE LOS CAMBIOS DEL MONTAJE
 
+(En af/mano está la otra mano, más sencilla, del motor 2: la de vibración de cuerdas y la rueda de Maxwell.)
+
 Qué es. Una mano derecha en 3D, con manga de bata, que aparece al cambiar de parte y hace a la vista los cambios que se harían en el laboratorio (clavijas, resistencia, selectores, mando de la fuente). La estrena la ley de Stefan-Boltzmann (cua-ste). El módulo es común y no toca nada de la práctica que lo usa: af/common/cua_mano.js. Lo que hace la mano en cada práctica se escribe aparte: af/cua-ste/cambio.js es el ejemplo.
 
 De dónde sale. Malla base, objetivos y esqueleto de MakeHuman 1.3.2 (CC0). La piel (relieve, color y aspereza) está pintada aquí punto a punto (pinta.py), sin fotografías. La manga es una simulación de tela de Blender (manga.py).
