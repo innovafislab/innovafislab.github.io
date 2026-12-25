@@ -26,3 +26,6 @@ function ayOsc(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),P=([x,y],r,z1)=>ay
 // Generador de funciones O (emo_gen.js). q: {ap; fr, los dos mandos de la frecuencia; on, la forma de la onda; am, la amplitud; sal, la salida}
 function ayGen(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=j=>GF[j][0]-CPQ.w*500,y=j=>GF[j][1]+CPQ.ib*1e3,P=(j,r)=>ayO(e,x(j),y(j),r,22),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},p?{p:[k,...p]}:{},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
  pon('fr',[P('mu',21.5),P('fr',20.5)],['gM','gR']);pon('on',P('on',21.5),['gS']);pon('am',P('am',19),['gA']);pon('sal',ayR(e,(x('bn')+x('m'))/2,y('bn'),67,22,40))}
+// Fuente regulada O, de 0 a 12 V (emo_f12.js). q: {ap; V y A, sus mandos; bo, los bornes de la continua; ac, las tomas de alterna; sw, el interruptor}
+function ayF12(AP,L,O,q,K={V:'vV',A:'vA'}){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},p?{p:[k,p]}:{},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
+ pon('V',ayO(e,F12.V[0]*1e3,F12.V[1]*1e3,24.5,22),K.V);pon('A',ayO(e,F12.A[0]*1e3,F12.A[1]*1e3,24.5,22),K.A);pon('bo',['p','n'].map(j=>ayR(e,F12[j][0]*1e3,F12[j][1]*1e3,17,17,70)));pon('ac',ayR(e,-58,37.5,46,38,6));pon('sw',ayO(e,F12.sw[0]*1e3,F12.sw[1]*1e3,10,14))}
