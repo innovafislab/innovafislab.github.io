@@ -15,3 +15,14 @@ function ayPol(AP,L,O,ap,o={}){const k=O.k,e=ayEn(()=>O.M);ayAp(AP,L,k,Object.as
 // Fuente universal O (emo_fue.js). q: {ap, el aparato; V y A, los mandos de la continua; con, toda la parte de continua; cs, sus bornes; ac, el puente de la alterna; as, los bornes de la alterna; dis, su protección}
 function ayFue(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),m=v=>v.map(x=>x*1e3),z=(p,r,z1)=>ayO(e,...m(p),r,z1),pon=(j,Z)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
  pon('V',z(FF.V,22,20));pon('A',z(FF.A,22,20));pon('con',ayR(e,-50.7,70,97,90,34));pon('cs',[ayR(e,FF.p[0]*1e3,FF.p[1]*1e3,17,17,34),ayR(e,FF.n[0]*1e3,FF.n[1]*1e3,17,17,34)]);pon('ac',z(FF.ac,30,26));pon('as',[ayR(e,FF.a[0]*1e3,FF.a[1]*1e3,17,17,34),ayR(e,FF.b[0]*1e3,FF.b[1]*1e3,17,17,34)]);pon('dis',z(FF.dis,7.6,14))}
+// Fuente de dos agujas O (emo_gw.js). q: {ap; V, los dos mandos de la tensión; A, los dos de la corriente; ag, las agujas; sw, el pulsador; bo, sus bornes en uso}
+function ayGW(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),P=(j,...a)=>ayO(e,GW[j][0]*1e3,GW[j][1]*1e3,...a),pon=(j,Z)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
+ pon('V',[P('V',10.5,20),P('Vf',10.5,20)]);pon('A',[P('A',10.5,20),P('Af',10.5,20)]);pon('ag',ayR(e,0,109,114,40,6));pon('sw',ayR(e,GW.sw[0]*1e3,GW.sw[1]*1e3,40,20,8));pon('bo',['p','n'].map(j=>P(j,8,44)))}
+// lo que se dice al encender la ayuda, con el ratón y con el dedo: primero, de qué va el montaje
+const ayIni=t=>['Pon el ratón sobre un aparato, una de sus piezas o un cable','Toca un aparato, una de sus piezas o un cable'].map(s=>t+' '+s+' y verás qué papel tiene en la práctica.');
+// Osciloscopio de sobremesa O (emo_osc.js); los sitios, en milímetros desde la esquina de abajo a la izquierda. q: {ap, pan, T, V, X, Y, niv, e1}
+function ayOsc(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),P=([x,y],r,z1)=>ayO(e,x-OX.W*500,y,r,z1),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},p?{p:[k,p]}:{},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
+ pon('pan',ayR(e,OX.sx*1e3,OX.sy*1e3,OX.sw*1e3,OX.sh*1e3,3,-14),'pan');pon('T',P(OX.T,19,22),'oT');pon('V',P(OX.V[0],15,26),'oV');pon('X',P(OX.X,9,18),'oX');pon('Y',P(OX.Y[0],9,18),'oY');pon('niv',P([255,99.5],8,18));pon('e1',ayR(e,OX.ch[0][0]-OX.W*500,OX.ch[0][1],30,34,80))}
+// Generador de funciones O (emo_gen.js). q: {ap; fr, los dos mandos de la frecuencia; on, la forma de la onda; am, la amplitud; sal, la salida}
+function ayGen(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=j=>GF[j][0]-CPQ.w*500,y=j=>GF[j][1]+CPQ.ib*1e3,P=(j,r)=>ayO(e,x(j),y(j),r,22),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k,z:Z},p?{p:[k,...p]}:{},q[j])};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
+ pon('fr',[P('mu',21.5),P('fr',20.5)],['gM','gR']);pon('on',P('on',21.5),['gS']);pon('am',P('am',19),['gA']);pon('sal',ayR(e,(x('bn')+x('m'))/2,y('bn'),67,22,40))}
