@@ -96,6 +96,7 @@ const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><pa
 mcSl(()=>ME.on&&S.md==='a'?{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s:.1,f:.1,g:()=>S.rx,w:setR}:{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:VMX,s:.01,f:.01,g:()=>S.v,w:setV,hl:'kv'});
 mcActs([{h:()=>'<span>Medir <i>c</i></span>',on:()=>medir('c'),act:()=>ME.on&&S.md==='c'},{h:()=>'<span>Medir 2<i>a</i></span>',on:()=>medir('a'),act:()=>ME.on&&S.md==='a'}]);
 mcActs([{go:true,h:()=>S.st===1||S.st===2?IS+'<span>Parar</span>':S.on&&!D.par?IP+'<span>Contar vueltas</span>':'<span>Encender la fuente</span>',on:()=>{if(D.par){ME.hide();red(1)}else if(S.on||S.st===1||S.st===2)crono();else red(1)}}]);
-const API={LQU,BLT,setV,setI,red,vef,cero,BRS,BRB,KN:()=>FU.V.g,FU,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,ME,RGL,setR,LQU,steady,cOf,ROT};
+//@@FILE ayu.js
+const API={AYU,LQU,BLT,setV,setI,red,vef,cero,BRS,BRB,KN:()=>FU.V.g,FU,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,ME,RGL,setR,LQU,steady,cOf,ROT};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({chr:1});
