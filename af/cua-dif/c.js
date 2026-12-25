@@ -2,8 +2,8 @@
 // Lo que cambia de un tubo a otro, dentro de sus tolerancias, y se conserva durante la sesión: la distancia L del grafito a la pantalla (mm), el punto de la pantalla donde da el haz sin desviar (mm, respecto del eje), el ajuste de la pantalla de la fuente y el reparto de luz de los anillos
 function newLab(){return {L:130+(rnd()-.5)*3,ox:(rnd()-.5)*5,oy:(rnd()-.5)*5,gk:1+(rnd()-.5)*.006,sd:rnd()*6.283}}
 let LAB=newLab();const SESV=1,KV0=4,KVM=5,CXR=[-60,12],CYR=[27,39],CSR=[6,115];
-// kv: tensión pedida con el mando; x, y: dónde está el calibre ante la pantalla (la cara de su pata fija y el canto de abajo de la regla, en mm desde el eje del tubo); s: su abertura; lz: luz del laboratorio encendida
-const initState=()=>({kv:KV0,x:-35,y:34,s:70,lz:1});let S=initState();
+// on: la fuente, encendida; kv: tensión pedida con el mando; x, y: dónde está el calibre ante la pantalla (la cara de su pata fija y el canto de abajo de la regla, en mm desde el eje del tubo); s: su abertura; lz: luz del laboratorio encendida
+const initState=()=>({on:1,kv:KV0,x:-35,y:34,s:70,lz:1});let S=initState();
 /* ================= física ================= */
 // Longitud de onda de de Broglie del electrón acelerado con U voltios, en picómetros (con la pequeña corrección relativista)
 const lamPm=U=>1226.43/Math.sqrt(U*(1+.97848e-6*U)),
@@ -15,9 +15,9 @@ const lamPm=U=>1226.43/Math.sqrt(U*(1+.97848e-6*U)),
  ringD=a=>{const R=TD.Ri*1000,b=LAB.L-R,t=b*Math.cos(a)+Math.sqrt(R*R-b*b*Math.sin(a)**2);return 2*t*Math.sin(a)},
 // luz de la pantalla: nada por debajo de 1,2 kV y cada vez más con la tensión. Al ojo le llega comprimida (exponente .42), y así los anillos se distinguen igual de bien con todas las tensiones de la tabla
  lumOf=v=>v<=1.2?0:Math.pow((v-1.2)/(KV0-1.2),1.5);
-// D.kv: tensión que da la fuente en este momento; D.lz: luz del laboratorio; D.t: reloj de los electrones dibujados
-const D={kv:KV0,lz:1,t:0};
-function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumOf(D.kv),A=Math.pow(l,.42)*(1-.16*(1-D.lz)),G=EDU.uG.value.set(0,0,TD.Ri-mm(LAB.L)),P=V3(mm(LAB.ox),mm(LAB.oy),0);P.z=Math.sqrt(TD.Ri**2-P.x**2-P.y**2);EDU.uU.value.copy(P).sub(G).normalize();
+// D.kv: tensión que da la fuente en este momento; D.fi: calor del filamento, de 0 a 1: en frío no salen electrones; D.lz: luz del laboratorio; D.t: reloj de los electrones dibujados
+const D={kv:KV0,fi:1,lz:1,t:0},kvF=()=>S.on?S.kv:0,lumD=()=>lumOf(D.kv)*D.fi;
+function electrones(){const U=Math.max(1,D.kv*1000*LAB.gk),l=lumD(),A=Math.pow(l,.42)*(1-.16*(1-D.lz)),G=EDU.uG.value.set(0,0,TD.Ri-mm(LAB.L)),P=V3(mm(LAB.ox),mm(LAB.oy),0);P.z=Math.sqrt(TD.Ri**2-P.x**2-P.y**2);EDU.uU.value.copy(P).sub(G).normalize();
  EDU.uAl.value.set(...DHK.map(d=>coneOf(U,d)));EDU.uAm.value.set(...AHK.map(a=>a*.95*A));EDU.uSp.value.set(.0078*Math.sqrt(KV0/Math.max(1,D.kv)),30*A,.42*A);EDU.uSd.value=LAB.sd;
  EDU.uCo.value=1-.86*Math.min(1,l*2.2);EDU.uCa.value=1.8*uL.uRoom.value;const q=(2.0+4.3*(1-D.lz))*A/uL.uRoom.value;FOCO.luz(.06*q,q,.24*q)}
 /* ================= el calibre ================= */
@@ -28,12 +28,13 @@ function calUb(){const on=MED.on,p=on?CAL_D:CAL_T;if(CAL.parent!==p)p.add(CAL);C
 // la luz del laboratorio, también para el calibre, que lleva la suya
 function luzS(){SALA(D.lz);CALU.uRoom.value=Math.min(1,2*uL.uRoom.value)}
 function paso(dt){let mv=false;if(dt>0){if(Math.abs(D.lz-S.lz)>.002){D.lz+=(S.lz-D.lz)*(1-Math.exp(-dt/.11));if(Math.abs(D.lz-S.lz)<=.002)D.lz=S.lz;luzS();mv=true}
-  const d=S.kv-D.kv;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.003?S.kv:D.kv+d*(1-Math.exp(-dt/.045));D.kv=n;mv=true}
-  if(AUGON&&lumOf(D.kv)>0){D.t=(D.t+dt*.55*Math.sqrt(D.kv/KV0))%1;mv=true}}
+  const k=kvF(),d=k-D.kv;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.003?k:D.kv+d*(1-Math.exp(-dt/.045));D.kv=n;mv=true}
+  if(D.fi!==S.on){D.fi+=(S.on-D.fi)*(1-Math.exp(-dt/(S.on?.9:.35)));if(Math.abs(D.fi-S.on)<.004)D.fi=S.on;mv=true}
+  if(AUGON&&lumD()>0){D.t=(D.t+dt*.55*Math.sqrt(D.kv/KV0))%1;mv=true}}
  {const a=FUE.ang(S.kv),d=a-FUE.k.g.rotation.z;if(Math.abs(d)>1e-3){FUE.k.g.rotation.z=dt>0?a-d*Math.exp(-dt*22):FUE.k.g.rotation.z;mv=true}}
  if(GOL.paso(dt)){mv=true;TUB.g.rotation.x=GOL.y(11,7,.0040);TUB.g.rotation.y=GOL.y(8.3,6,.0030)}
  if(mv)wSync();return mv}
-function wSync(){FUE.D.set(Math.max(0,D.kv).toFixed(2));electrones();if(AUGON)haz()}
+function wSync(){FUE.sw.pon(S.on);FUE.D.set(S.on?Math.max(0,D.kv).toFixed(2):'off');electrones();if(AUGON)haz()}
 function layout(){const [x,z,g]=CAQ();CAL_T.position.set(x,.0002,z);CAL_T.rotation.set(-Math.PI/2,0,g);calUb();SC.updateMatrixWorld(true);wSync()}
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),man:()=>PSO.w(FUE.k.g),amp:()=>PSO.w(TUG,0,0,.06)};
@@ -43,17 +44,18 @@ SON.cada(dt=>{D.r=(D.r||0)*Math.exp(-dt/.06);SON.pon('roz',Math.min(1,Math.pow(D
 const sig=()=>{wSync();mcSync();invalidate()};
 function setKv(v){v=cl(Math.round(v*100)/100,0,KVM);if(v===S.kv)return;S.kv=v;sig()}
 function setCal(x,y,s){x=cl(x,...CXR);y=cl(y,...CYR);s=cl(Math.round(s*100)/100,...CSR);D.r=(D.r||0)+Math.min(50,Math.abs(s-S.s)*5+Math.abs(x-S.x)*2);Object.assign(S,{x,y,s});calUb();mcSync();invalidate()}
+function red_(){S.on=S.on?0:1;SON.interruptor(PSO.w(FUE.g,0,.06,-.20));sig()} // el interruptor de la fuente está detrás
 function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.interruptor(null,.9);sig()}
-function applyState(){D.kv=S.kv;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(S.kv);luzS();calUb();wSync();invalidate()}
+function applyState(){D.kv=kvF();D.fi=S.on;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(S.kv);luzS();calUb();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n('ox',-3,3)&&n('oy',-3,3)&&n('gk',.99,1.01)))return;LAB={L:+x.L,ox:+x.ox,oy:+x.oy,gk:+x.gk,sd:+x.sd||0};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d,i=initState();S={kv:f(s.kv,0,KVM,KV0),x:f(s.x,...CXR,i.x),y:f(s.y,...CYR,i.y),s:f(s.s,...CSR,i.s),lz:s.lz?1:0}}
+function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n('ox',-3,3)&&n('oy',-3,3)&&n('gk',.99,1.01)))return;LAB={L:+x.L,ox:+x.ox,oy:+x.oy,gk:+x.gk,sd:+x.sd||0};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d,i=initState();S={on:s.on===0?0:1,kv:f(s.kv,0,KVM,KV0),x:f(s.x,...CXR,i.x),y:f(s.y,...CYR,i.y),s:f(s.s,...CSR,i.s),lz:s.lz?1:0}}
 /* ================= vistas de partida y piezas que se manejan ================= */
 // el contorno de la base entra entero en el encuadre: la ventanita no pisa su borde
 {const P=[[-23.6,-115.7],[23.6,-115.7],[95,-78],[95,-17.6],[29,17],[-29,17],[-95,-17.6],[-95,-78]];P.forEach((a,i)=>{const b=P[(i+1)%8];for(let k=0;k<5;k++)for(const y of[8,33])DESK.extra.push(V3(mm(a[0]+(b[0]-a[0])*k/5),mm(y),-mm(a[1]+(b[1]-a[1])*k/5)).applyMatrix4(HOL.matrixWorld))})}
 const VW={S:[.06,.36],T:[-.62,.42],P:[.06,.33]};
-const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
+const cerT=()=>[PSO.w(TUG,0,0,.02),.42,HOA+.30,.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,FUA,.16]},fbt:{tap:red_,dbl:false},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
 mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),.0230,.0140,150);
-tag(FUE.B,'fue');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
+tag(FUE.B,'fue');basculaK(FUE.sw,'fbt');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
 // el tubo se toca en cualquier punto de la ampolla, vidrio incluido
 {const m=new THREE.Mesh(new THREE.SphereGeometry(TD.R,24,16),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'hol',noFit:true};TUG.add(m)}
 const HLG={};
@@ -91,7 +93,7 @@ function hazCrea(){AGG=new THREE.Group();TUG.add(AGG);const V=`uniform vec3 uG,u
  HZ.B=[0,1].map(i=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.0008,.0008,1,10,1,true).translate(0,.5,0).rotateX(Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uT:{value:0},uN:{value:i?18:7},uO:{value:1}},vertexShader:W,fragmentShader:X}));m.renderOrder=112;m.userData.noFit=true;m.raycast=()=>{};AGG.add(m);return m});
  // lo que queda detrás de la pantalla o del brazo se ve a través, más tenue
  HZ.X=[...HZ.C,...HZ.B].map(m=>{const u=m.material.uniforms,k=m.material.clone();k.uniforms=Object.assign({},u,{uO:{value:0}});k.depthFunc=THREE.GreaterDepth;const x=new THREE.Mesh(m.geometry,k);x.frustumCulled=false;x.renderOrder=m.renderOrder+3;x.userData.noFit=true;x.raycast=()=>{};m.add(x);return ()=>k.uniforms.uO.value=u.uO.value*.42})}
-function haz(){if(!AGG)return;const l=lumOf(D.kv);AGG.visible=AUGON&&l>0;if(!AGG.visible)return;const G=EDU.uG.value,U=EDU.uU.value,o=Math.min(1,.35+.65*l);HZ.C.forEach((m,i)=>{const u=m.material.uniforms;u.uAn.value=i?EDU.uAl.value.y:EDU.uAl.value.x;u.uO.value=o*(i?.8:1);u.uT.value=D.t});
+function haz(){if(!AGG)return;const l=lumD();AGG.visible=AUGON&&l>0;if(!AGG.visible)return;const G=EDU.uG.value,U=EDU.uU.value,o=Math.min(1,.35+.65*l);HZ.C.forEach((m,i)=>{const u=m.material.uniforms;u.uAn.value=i?EDU.uAl.value.y:EDU.uAl.value.x;u.uO.value=o*(i?.8:1);u.uT.value=D.t});
  const Z=V3(0,0,1),h=G.dot(U),T=-h+Math.sqrt(h*h-G.lengthSq()+(TD.Ri-.0004)**2),P=V3(0,0,-.1090);[[P,G.clone().sub(P)],[G,U.clone().multiplyScalar(T)]].forEach(([p,v],i)=>{const m=HZ.B[i],L=v.length();m.position.copy(p);m.quaternion.setFromUnitVectors(Z,v.divideScalar(L));m.scale.set(1,1,L);m.material.uniforms.uT.value=D.t;m.material.uniforms.uO.value=o});for(const f of HZ.X)f()}
 function augSync(on){if(on&&!AGG)hazCrea();if(!AGG)return;AGG.visible=on;if(on)haz()}
 /* ================= panel ================= */

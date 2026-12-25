@@ -3,10 +3,10 @@
 const TR={W:.230,H:.168,D:.236,Y:.0120},TSK={dp:[-79,42.6],dn:[-79,23.4],a1:[-53.5,42.6],a2:[-53.5,23.4],f3:[48,43],f4:[74,43],f5:[48,24],f6:[74,24],pe:[-3.2,23.7]},TBR=[-65.5,72.5],TBF=[[48.5,72.8],[74.1,72.8]],TMA=[-1.6,99.6],trM=MX(0,TR.Y,0),trX=(x,y,z=0)=>mul(trM,MX(mm(x),mm(y),CUZ+z));
 // ángulo del mando (grados desde arriba) para v voltios de alterna, y al revés. Las rayas están donde las tiene el aparato; la escala acaba en 15 V y el mando llega un poco más allá
 const TRA=v=>v<1?-165+39*v:-145.5+19.5*v,TRV=a=>a<-126?(a+165)/39:(a+145.5)/19.5;
-function transIN(par,id='tr'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:trM,sk:k=>trX(...TSK[k])},{W,H,D}=TR;B.push(trM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,-.066,.042,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 2 A','180 VA'],'e'+id);
+function transIN(par,id='tr'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:trM,sk:k=>trX(...TSK[k])},{W,H,D}=TR;B.push(trM);cajaIN(B,W,H,D);O.red=espaldaIN(B,W,H,D,RIG,['Fuente de alimentación','variable','230 V ~'],'e'+id,{par:g,F:trM,fus:-1});
  for(const k in TSK)if(k!=='pe')sockIN(B,MX(mm(TSK[k][0]),mm(TSK[k][1]),CUZ),k==='dp'?CU.roj:k==='dn'?M.blu:CU.neg);
  {const m=MX(mm(TSK.pe[0]),mm(TSK.pe[1]),CUZ);B.add(ring(.0043,.0060,-.0004,.0012,.0004,30),M.yel,mul(m,AZ)).add(ring(.0021,.0034,-.0004,.0004,.0002,22),M.gre,mul(m,AZ)).add(cyl(.0045,-.0006,.00012,.0001,24),M.blk2,mul(m,AZ))}
- // disyuntores: casquillo negro con su botón; los tres se hunden al pulsarlos
+ // fusibles automáticos: casquillo negro con su botón; los tres se hunden al pulsarlos. El interruptor está detrás
  const cas=[[0,-.0002],[.0076,-.0002],[.0076,.0022],[.0066,.0034],[.0050,.0036],[.0048,.0030],[0,.0030]];for(const p of[TBR,...TBF])B.add(lathe(cas,.0006,38),CU.neg,mul(MX(mm(p[0]),mm(p[1]),CUZ),AZ));
  // patas
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-TR.Y+.0002],[.0095,-TR.Y+.0002],[.0110,-TR.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
@@ -21,8 +21,8 @@ function transIN(par,id='tr'){const g=new THREE.Group();par.add(g);const B=new B
   t('0…12 V ⎓',-79,59.2,4.2);t('5 A',-79,53.2,4.2);t('0…15 V ∼',-53.4,59.2,4.2);t('5 A',-53.4,53.2,4.2);t('+',-89.4,41,5.4);t('−',-89.4,21.8,5.4);t('CC',-88.4,31.6,4);t('CA',-44.6,31.6,4);
   t('6 V ∼',48.4,59.4,4.2);t('máx. 6 A',48.4,53.4,4.2);t('12 V ∼',74.2,59.4,4.2);t('máx. 6 A',74.2,53.4,4.2);t('CA',61,32,4);x.lineWidth=.8;x.beginPath();x.moveTo(X(54),Y(24));x.lineTo(X(68),Y(24));x.stroke();masaS(x,X(TSK.pe[0]),Y(14),1.2);
   x.fillStyle='#17191c';x.beginPath();x.arc(X(cx+10.4),Y(cy+18.2),1.7,0,7);x.fill()},id,MX(0,H/2,CUZ+.0002));
- [O.btn,...O.fij]=[TBR,...TBF].map(p=>{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(trX(...p));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0042,.0010,.0098,.0007,26),CU.neg,AZ).add(rbox(.0024,.0024,.0004,.0001,.01),M.wht,MX(0,0,.0099));b.done();return {g:q,B:b}});
+ [O.btn,...O.fij]=[TBR,...TBF].map((p,i)=>{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(trX(...p));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0042,.0010,.0098,.0007,26),CU.neg,AZ);if(i)b.add(rbox(.0024,.0024,.0004,.0001,.01),M.wht,MX(0,0,.0099));else capF(b,'6',.00985);b.done();return {g:q,B:b}});
  B.pop();B.done();
  O.led=[LEDO,LEDV].map(c=>{const b=new Body(g);ledAt(b,trX(-65,99.8),c,.0024);return b.done()});O.k=mandoIN(g,trX(...TMA),.0182,.0230);O.max=16;O.ang=v=>-TRA(v)*DEG;O.val=TRV;
- // on: con tensión; sal: el disyuntor ha saltado (su botón sale hacia fuera)
- O.pon=(on,sal)=>{O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.btn.g.position.z=sal?.0034:0};O.pon(1,0);return O}
+ // on: encendida; sal: ha saltado el fusible automático de las salidas que se regulan, y su botón sale hacia fuera. El piloto sigue encendido: está antes de él
+ O.pon=(on,sal)=>{O.red.pon(on);O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.btn.g.position.z=sal?.0034:0};O.pon(1,0);return O}

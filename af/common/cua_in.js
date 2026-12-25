@@ -12,23 +12,25 @@ const marcaC=(x,X,Y,r,L,h=3.3)=>{x.lineWidth=.5;for(const [a,t] of L){const s=Ma
 function pulsaIN(par,B,m,F,mt,punto){B.add(ring(.0040,.0070,-.0004,.0016,.0005,34),CU.neg,mul(m,AZ)).add(ring(.0026,.0042,0,punto?.0060:.0030,.0005,28),CU.neg,mul(m,AZ));const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(F);par.add(o);o.add(g);const b=new Body(g);if(punto)b.add(cyl(.0025,.0010,.0096,.0005,24),CU.neg,AZ).add(rbox(.0022,.0022,.0004,.0001,.01),M.wht,MX(0,0,.0097));else b.add(cyl(.0039,-.0010,.0062,.0008,30),mt,AZ);b.done();return {g,B:b}}
 // escala de un mando del laboratorio: arco de a0 a a1 grados desde arriba, con rayas hacia fuera; L: [ángulo, rótulo o [base, exponente]]; q: radio de los rótulos
 function escIN(x,X,Y,r,a0,a1,L,q,h=3.7){x.lineWidth=.6;x.beginPath();x.arc(X,Y,r,(a0-90)*DEG,(a1-90)*DEG);x.stroke();for(const [a,t] of L){const s=Math.sin(a*DEG),c=-Math.cos(a*DEG);x.beginPath();x.moveTo(X+r*s,Y+r*c);x.lineTo(X+(r+1.9)*s,Y+(r+1.9)*c);x.stroke();if(Array.isArray(t))cuSup(x,t[0],t[1],'',X+q*s,Y+q*c+h*.36,h);else cuT(x,t,X+q*s,Y+q*c+h*.36,h)}}
+// el botón de un fusible automático lleva grabada su corriente, en amperios: t; z, su cara; a, giro del número
+const capF=(b,t,z,a=0,r=.0036)=>rotulo(b,2*r,2*r,40,(x,w,h)=>{x.save();x.translate(w/2,h/2);x.rotate(a);x.fillStyle='#e9ebe7';cuT(x,t,0,t.length>1?1.15:1.5,t.length>1?3.2:4.2,'center',600);x.restore()},'cf'+t+Math.round(a),MX(0,0,z)),cap03=(b,z,a)=>capF(b,'0.3',z,a);
 /* ----- fuente: continua de 0 a 12 V y 2 A, y alterna de 6 y 12 V ----- */
 const FSK={a0:[-71,27],a6:[-51,27],a12:[-31,27],dp:[30.5,27],dn:[50,27]},FBO=[-71,86],FMA=[[15,84.5],[65.5,84.5]];
-function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 1 A','90 VA'],'e'+id);for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
- // disyuntor: casquillo negro y su botón
+function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);O.red=espaldaIN(B,IN.W,IN.H,IN.D,RIP,['Fuente regulada 0…12 V','230 V ~  50/60 Hz','68 VA'],'e'+id,{par:g,F:inM});for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
+ // fusible automático: casquillo negro y su botón, con su corriente grabada, como en el del laboratorio. No es el interruptor, que está detrás: solo sale si ha saltado
  {const q=mul(MX(mm(FBO[0]),mm(FBO[1]),CUZ),AZ);B.add(lathe([[0,-.0002],[.0080,-.0002],[.0080,.0020],[.0070,.0032],[.0052,.0034],[.0050,.0060],[0,.0060]],.0006,40),CU.neg,q)}
  cuRot(B,.180,.126,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)};inR(x,X(-86.4),Y(55),69.4,39);inR(x,X(11),Y(55),58,39);for(const [a,b] of FMA){inC(x,X(a),Y(b),9.7);inR(x,X(a)-2.4,Y(b-4),4.8,19,.1)}inR(x,X(12.6),Y(65.6),55.3,4.8,.1);inR(x,X(37.6),Y(62),4.8,8,.1);x.fillStyle=x.strokeStyle='#22262b';
   t('Fuente regulada',-78,124.8,4.6,'left',700);t('0…12 V de continua',-78,119,4.6,'left',700);t('Encendido',-70.4,104.8,3.9);
   escIN(x,X(FMA[0][0]),Y(FMA[0][1]),14,-137,137,['0','2','4','6','8','10','12'].map((s,i)=>[-135+45*i,s]),19,3.9);escIN(x,X(FMA[1][0]),Y(FMA[1][1]),14,-137,137,['0','0,2','0,4','0,6','0,8','1','1,2','1,4','1,6','1,8','2'].map((s,i)=>[-135+27*i,s]),19,3.6);t('V',29.6,64.8,4);t('A',80.2,64.8,4);
   t('CA',-51,49.8,4.2);t('máx. 5 A',-51,44,4);t('0',-71,36.4,4);t('6 V ∼',-51,36.4,4);t('12 V ∼',-31,36.4,4);t('CC',40,49.8,4.2);t('0…12 V ⎓  0…2 A',40.2,37,3.9);t('+',20.6,25.2,5.4);t('−',60,25.2,5.4)},id,MX(0,IN.H/2,CUZ+.0002));
- B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...FBO));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0038,.0040,.0112,.0006,26),CU.neg,AZ).add(rbox(.0024,.0024,.0004,.0001,.01),M.wht,MX(0,0,.0113));b.done();O.btn={g:q,B:b}}B.done();
+ B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...FBO));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0038,.0040,.0112,.0006,26),CU.neg,AZ);cap03(b,.01125,Math.PI/2);b.done();O.btn={g:q,B:b}}B.done();
  O.led=[LEDO,LEDV].map(c=>{const b=new Body(g);ledAt(b,inX(-70.4,113.4),c,.0016);return b.done()});O.lim=[LEDO,LEDR].map(c=>{const b=new Body(g);ledAt(b,inX(65.5,109.8),c,.0016);return b.done()});
  O.k=FMA.map(p=>mandoIN(g,inX(...p),.0072,.0150));
  // v, a: tensión y corriente de los mandos; on; lim: limitada por la corriente
- O.pon=(on,lim)=>{O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.lim[0].g.visible=!lim;O.lim[1].g.visible=!!lim};O.pon(1,0);O.ang=[v=>-(v/12*270-135)*DEG,a=>-(a/2*270-135)*DEG];return O}
+ O.pon=(on,lim)=>{O.red.pon(on);O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.lim[0].g.visible=!lim;O.lim[1].g.visible=!!lim};O.pon(1,0);O.ang=[v=>-(v/12*270-135)*DEG,a=>-(a/2*270-135)*DEG];return O}
 /* ----- amplificador de medida. vj: el modelo antiguo, con el frente liso ----- */
 const ASK={bnc:[-69,27],in:[-40.7,27],gnd:[-21.3,27],op:[47.7,27],on:[66.6,27]},ABT=[-69.5,71.5],AMA={mode:[-40.5,71.5],zero:[-6,71.5],gain:[29,71.5],tau:[66.8,71.5]},AAN={mode:i=>i?14:-14,gain:i=>-77.5+31*i,tau:i=>-55+27.5*i};
-function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  T 50 mA','10 VA'],'e'+id);
+function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);O.red=espaldaIN(B,IN.W,IN.H,IN.D,RIP,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  M 0,125 A','6 VA'],'e'+id,{par:g,F:inM,fus:1});
  for(const [k,c] of[['in',CU.ama],['gnd',M.wht],['op',CU.ama],['on',M.wht]])sockIN(B,MX(mm(ASK[k][0]),mm(ASK[k][1]),CUZ),c);bncAt(B,MX(mm(ASK.bnc[0]),mm(ASK.bnc[1]),CUZ-.0002));
  B.add(ring(.0064,.0070,-.0004,.0003,.0002,36),CU.neg,mul(MX(mm(ABT[0]),mm(ABT[1]),CUZ),AZ));
  cuRot(B,.180,.126,9,(x,w,h)=>{const c='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),V=vj?s=>s.toUpperCase():s=>s,P=vj?500:600,k=vj?.86:1,t=(s,a,b,z,al='center',q=P)=>{x.fillStyle=c;cuT(x,s,X(a),Y(b),z,al,q)},s=(p,e,q,a,b,z)=>{x.fillStyle=c;cuSup(x,p,e,q,X(a),Y(b),z,P)},[km,kz,kg,kt]=[AMA.mode[0],AMA.zero[0],AMA.gain[0],AMA.tau[0]];
@@ -42,7 +44,8 @@ function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=
   {const a=X(-69),b=Y(55);x.lineWidth=.6;x.beginPath();x.arc(a,b,3.6,0,7);x.stroke();for(const q of[-1,1]){x.beginPath();x.moveTo(a+q*3.6,b);x.lineTo(a+q*5.8,b);x.stroke()}x.beginPath();x.moveTo(a+1.9,b+2);x.lineTo(a-1.7,b-1.8);x.stroke();x.beginPath();x.arc(a,b+1.6,8,-2.1,-1);x.stroke();t('0',-75.6,57,3.4)}},id,MX(0,IN.H/2,CUZ+.0002));
  B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...ABT));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0063,-.0010,.0062,.0008,36),CU.gcl,AZ);b.done();O.btn={g:q,B:b}}B.done();
  // pilotos: qué entrada está en uso, la coaxial del electrómetro o las dos de 4 mm
- const LE=[-69,-31].map(a=>[CU.lvo,LEDV].map(m=>{const b=new Body(g);ledAt(b,inX(a,40),m,.0016);return b.done()}));O.ent=i=>LE.forEach((L,j)=>L.forEach((b,e)=>{b.g.visible=(j===i)===(e===1)}));O.ent(1);
+ const LE=[-69,-31].map(a=>[CU.lvo,LEDV].map(m=>{const b=new Body(g);ledAt(b,inX(a,40),m,.0016);return b.done()}));O.ent=i=>{O.red.pon(i>=0);LE.forEach((L,j)=>L.forEach((b,e)=>{b.g.visible=(j===i)===(e===1)}))};O.ent(1); // i: −1, apagado
+
  O.k={};for(const k in AMA)O.k[k]=mandoIN(g,inX(...AMA[k]),.0068,.0145);return O}
 CU.gcl=mat('#d6d7d5',.42,0,{grain:.000012,gs:.02,cloud:.2,id:'gcl'});
 CU.ama=mat('#c9a21a',.42,0,{grain:.00001,gs:.02,id:'ama'});

@@ -35,7 +35,7 @@ function brazoIN(B,xe){const EX=MX(0,0,0,0,0,-Math.PI/2),w=10; // EX: lo que gir
 // Posiciones en mm desde el centro del borde de abajo del frente, medidas en la foto. Los tres bornes van dentro de casquillos aislantes: entre los de fuera, de 0 a 10 kV; entre cada uno y el del centro, de 0 a 5. P: el conmutador de la pantalla
 const AT={W:.230,H:.168,D:.236,Y:.0120,K:[-56,63.5],P:[34,130],S:[68,[100.5,65.5,30]],D7:[-55.75,129.75]},atM=MX(0,AT.Y,0),atX=(x,y,z=0)=>mul(atM,MX(mm(x),mm(y),CUZ+z)),ATA=v=>-150+30*v;
 const G_ATC=lathe([[.0074,.0002],[.0122,.0002],[.0122,.0192],[.0108,.0210],[.0074,.0210]],.0010,44,{cl:true,cell:.008});
-function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=AT,O={g,B,M:atM,sk:i=>atX(AT.S[0],AT.S[1][i])};B.push(atM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,-.066,.042,['Fuente de alta tensión','230 V ~  50/60 Hz','Fusible  T 0,5 A','0…10 kV ⎓  2 mA'],'e'+id);
+function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=AT,O={g,B,M:atM,sk:i=>atX(AT.S[0],AT.S[1][i])};B.push(atM);cajaIN(B,W,H,D);O.red=espaldaIN(B,W,H,D,RIG,['Fuente de alta tensión','230 V ~  50/60 Hz','20 VA'],'e'+id,{par:g,F:atM,fus:1});
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-AT.Y+.0002],[.0095,-AT.Y+.0002],[.0110,-AT.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  for(const y of AT.S[1]){const m=mul(MX(mm(AT.S[0]),mm(y),CUZ),AZ);B.add(G_ATC,CU.neg,m).add(discoIN(.0076,.0030,24),M.blk2,m)}
  {const m=mul(MX(-.0005,.0295,CUZ),AZ);B.add(ring(.0044,.0070,-.0004,.0014,.0004,34),M.yel,m).add(ring(.0021,.0036,-.0004,.0006,.0002,22),M.gre,m).add(cyl(.0046,-.0006,.00012,.0001,24),M.blk2,m)}

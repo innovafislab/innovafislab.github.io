@@ -84,6 +84,6 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),X={F:f(l.fue),A:f(
   T('B3',E('O','A'),E('R','w1'),[[.064,.318],[.010,.332],[-.056,.334],[-.110,.324],[-.140,.306]]);
   T('R4',E('A','op'),E('M1','V1'),[[.166,-.190],[.178,-.090],[.176,.050],[.150,.082]]);T('B4',E('A','on'),E('M1','C1'),[[.190,-.190],[.194,-.070],[.188,.064],[.140,.098]])}
  // cables de red, por detrás de la mesa
- for(const [q,x] of[['F',-.05],['A',.05]]){const m=mul(X[q],inM,MX(-.052,.044,-IN.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B,m,[[p.x+x*.2,-.420],[p.x+x*.3,-.480]]);C[q+'r']=CRED[CRED.length-1]}
+ for(const [q,x] of[['F',-.05],['A',.05]]){const m=mul(X[q],inM,MX(RIP[0],RIP[1],-IN.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B,m,[[p.x+x*.2,-.420],[p.x+x*.3,-.480]]);C[q+'r']=CRED[CRED.length-1]}
  B.done();sinTocar(B);B.g.visible=false;CBS[k]=B}
 cables('S');cables('T');

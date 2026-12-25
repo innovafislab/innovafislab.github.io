@@ -7,20 +7,20 @@ for(const k in LAY){const l=LAY[k];l.mod=[l.sop[0]+MXC,l.sop[1]+MZC]}
 const LY=()=>LAY[TALL?'T':'S'];
 /* ================= la fuente: regulada, de 0 a 12 V de continua, y alterna de 6 y 12 V. 230 × 168 × 236 mm ================= */
 // Posiciones en mm, medidas en la foto de su frente: x, desde el centro; y, desde el borde de abajo. La toma de alterna de 12 V va del borne de arriba al de abajo de su columna. El interruptor general está detrás, junto al cable de red
-const FW=.230,FH=.168,FD=.236,YF=.0110,FUE=new THREE.Group();SC.add(FUE);const PF=MX(0,YF,0),FX=(x,y,z=0)=>mul(PF,MX(mm(x),mm(y),CUZ+z)),GSK={s6:[-75.8,43.3],c6:[-75.8,24],s12:[-50.4,43.3],c12:[-50.4,24],dp:[45.8,43.3],dn:[45.8,24]},GMA=[[15,90],[75.7,90.3]],FDY=[-63.4,89],GBO=[.0980,.0420];
-const FUB=new Body(FUE);{FUB.push(PF);cajaIN(FUB,FW,FH,FD);espaldaIN(FUB,FW,FH,FD,-.066,.042,['Fuente regulada 0…12 V','230 V ~  50/60 Hz','Fusible  T 1 A','90 VA'],'fg');
+const FW=.230,FH=.168,FD=.236,YF=.0110,FUE=new THREE.Group();SC.add(FUE);const PF=MX(0,YF,0),FX=(x,y,z=0)=>mul(PF,MX(mm(x),mm(y),CUZ+z)),GSK={s6:[-75.8,43.3],c6:[-75.8,24],s12:[-50.4,43.3],c12:[-50.4,24],dp:[45.8,43.3],dn:[45.8,24]},GMA=[[15,90],[75.7,90.3]],FDY=[-63.4,89];let FBT; // FBT: la tecla del interruptor general
+
+const FUB=new Body(FUE);{FUB.push(PF);cajaIN(FUB,FW,FH,FD);FBT=espaldaIN(FUB,FW,FH,FD,RIG,['Fuente regulada 0…12 V','230 V ~  50/60 Hz','68 VA'],'fg',{par:FUE,F:PF});
  for(const s of[-1,1])for(const z of[-.0230,-FD+.0250])FUB.add(lathe([[0,-YF+.0002],[.0095,-YF+.0002],[.0110,-YF+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(FW/2-.0240),0,z));
  for(const [k,c] of[['s6',CU.neg],['c6',CU.neg],['s12',CU.neg],['c12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(FUB,MX(mm(GSK[k][0]),mm(GSK[k][1]),CUZ),c);
- // disyuntor de la salida de alterna: casquillo de níquel y botón negro; pilotos
- {const q=mul(MX(mm(FDY[0]),mm(FDY[1]),CUZ),AZ);FUB.add(lathe([[.0036,-.0002],[.0072,-.0002],[.0072,.0008],[.0066,.0016],[.0060,.0040],[.0052,.0050],[.0036,.0050]].slice(1).concat([[0,.0050]]),.0004,40),M.nik,q).add(lathe([[0,.0048],[.0034,.0048],[.0034,.0100],[.0028,.0110],[0,.0110]],.0005,28),CU.neg,q)}ledAt(FUB,MX(mm(75.6),mm(115),CUZ),LEDO,.0016);
+ // fusible automático, en la entrada de la red: casquillo de níquel y botón negro, con su corriente grabada; pilotos
+ {const q=mul(MX(mm(FDY[0]),mm(FDY[1]),CUZ),AZ);FUB.add(lathe([[.0036,-.0002],[.0072,-.0002],[.0072,.0008],[.0066,.0016],[.0060,.0040],[.0052,.0050],[.0036,.0050]].slice(1).concat([[0,.0050]]),.0004,40),M.nik,q).add(lathe([[0,.0048],[.0034,.0048],[.0034,.0100],[.0028,.0110],[0,.0110]],.0005,28),CU.neg,q);FUB.push(MX(mm(FDY[0]),mm(FDY[1]),CUZ));cap03(FUB,.01105,0);FUB.pop()}ledAt(FUB,MX(mm(75.6),mm(115),CUZ),LEDO,.0016);
  cuRot(FUB,.204,.148,9,(x,w,h)=>{const c='#22262b',X=v=>w/2+v,Y=v=>h-(v-11),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=c;cuT(x,s,X(a),Y(b),z,al,q)},L=(p,g=.55)=>{x.lineWidth=g;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(X(a),Y(b)):x.moveTo(X(a),Y(b)));x.stroke()};x.fillStyle=x.strokeStyle=c;x.lineJoin='miter';
   t('FUENTE REGULADA  0…12 V ⎓',-97,148.4,4.7,'left',600);t('TENSIÓN Y CORRIENTE CONTINUAS',-97,143,4.7,'left',600);t('ENCENDIDO',-63.4,118.8,3.5);
   L([[-74.6,101.2],[-69,101.2],[-58.6,105.4]]);L([[-59.2,101.2],[-52.6,101.2]]);L([[-66.6,102.4],[-67.8,106]],.45);x.beginPath();x.moveTo(X(-68.3),Y(107.6));x.lineTo(X(-69),Y(105.4));x.lineTo(X(-66.8),Y(106.1));x.closePath();x.fill();L([[-62.4,103.8],[-61.6,106.2],[-59.8,105.6],[-61,108],[-63.2,107.4],[-63.8,109.2]],.45);
   const esc=(cx,cy,T,q)=>{x.lineWidth=.55;x.beginPath();x.arc(X(cx),Y(cy),8.7,0,7);x.stroke();T.forEach((s,i)=>{const a=(-135+270*i/(T.length-1))*DEG,u=Math.sin(a),v=Math.cos(a);L([[cx+9*u,cy+9*v],[cx+12*u,cy+12*v]],.6);t(s,cx+q*u,cy+q*v-1.3,3.7)})};esc(...GMA[0],['0','2','4','6','8','10','12'],15.4);esc(...GMA[1],['0','0,2','0,4','0,6','0,8','1','1,2','1,4','1,6','1,8','2'],16.2);t('V',15.4,69.4,4.4);t('A',76,69.4,4.4);
   t('6 V ∼',-76.4,58.6,4.1);t('12 V ∼',-50.4,58.6,4.1);t('MÁX. 5 A',-63.4,51.8,4.1);L([[-69.6,24],[-56.6,24]],.8);t('0…12 V',45.8,58.6,4.1);t('0…2 A',45.8,52.4,4.1);t('+',56.6,41,6.6);t('−',56.8,21.8,6.6)},'fu',MX(0,.0850,CUZ+.0002));
- FUB.push(MX(0,0,-FD,0,Math.PI));FUB.add(rbox(.0150,.0220,.0022,.0008,.01),CU.neg,MX(-GBO[0]+.0600,GBO[1],.0018));FUB.pop();FUB.pop()}FUB.done();
-const FLD=[LEDO,LEDV].map(c=>{const b=new Body(FUE);ledAt(b,FX(-63.4,114.5),c,.0016);b.done();return b}),FBT=new THREE.Group(),FBB=new Body(FBT),FBM=mul(PF,MX(GBO[0]-.0600,GBO[1],-FD-.0022,0,Math.PI));FBT.applyMatrix4(FBM);FUE.add(FBT);{const g=new THREE.Group();while(FBT.children.length)g.add(FBT.children[0]);FBT.add(g);FBT.g=g}
-FBB.add(rbox(.0112,.0170,.0050,.0012,.006),CU.neg,MX(0,0,.0006));rotulo(FBB,.0090,.0150,16,(x,a,h)=>{x.strokeStyle='#f2f4f2';x.lineWidth=.8;x.beginPath();x.moveTo(a/2,h/2-5.4);x.lineTo(a/2,h/2-1.8);x.stroke();x.beginPath();x.arc(a/2,h/2+3.6,1.9,0,7);x.stroke()},'fbt',MX(0,0,.0032));FBB.done();
+ FUB.pop()}FUB.done();
+const FLD=[LEDO,LEDV].map(c=>{const b=new Body(FUE);ledAt(b,FX(-63.4,114.5),c,.0016);b.done();return b});
 const FMD=GMA.map(p=>mandoIN(FUE,FX(...p),.0076,.0150));
 /* ================= el soporte: base en Y, varilla redonda, nuez doble y varilla del módulo ================= */
 const SOP=new THREE.Group();SC.add(SOP);const SOB=new Body(SOP);tripPH(SOB,0,0,-Math.PI/2);SOB.add(cyl(.0060,.0180,.2700,.0010,28,{cell:.03}),M.ste);SOB.done();
@@ -98,5 +98,5 @@ for(const k of['S','T']){const l=LAY[k],B=CBS[k]=new Body(SC),X={F:MX(l.fue[0],0
    T(E('M','u1'),E('P','V'),[[.104,.040,.062],[.122,.100],[.156,.170],[.208,.212],[.254,.222]]);T(E('M','u2'),E('P','C'),[[.180,.040,.066],[.178,.100],[.190,.156],[.216,.190]])}
   else{T(E('F','s12'),E('M','r1'),[[-.165,-.046],[-.120,-.052],[-.088,-.090],[-.040,-.107],[.060,-.110],[.150,-.106],[.200,.040,-.084],[.218,.130,-.076]],{},1);T(E('F','c12'),E('M','r2'),[[-.170,-.030],[-.112,-.040],[-.080,-.080],[-.030,-.097],[.070,-.099],[.165,-.096],[.222,.040,-.080],[.240,.130,-.076]],{},1);
    T(E('M','u1'),E('P','V'),[[.132,.120,.072],[.104,.040,.092],[.086,.150],[.060,.206],[.076,.266],[.120,.300],[.160,.296]]);T(E('M','u2'),E('P','C'),[[.228,.110,.080],[.226,.030,.116],[.214,.180],[.204,.260],[.176,.286],[.156,.278]])}
-  {const mr=mul(X.F,MX(-.066,YF+.042,-FD-.0012,0,Math.PI));cuCabRed(B,mr,k==='S'?[[-.350,-.380],[-.346,-.462]]:[[-.172,-.420],[-.174,-.462]])}
+  {const mr=mul(X.F,MX(RIG[0],YF+RIG[1],-FD-.0012,0,Math.PI));cuCabRed(B,mr,k==='S'?[[-.350,-.380],[-.346,-.462]]:[[-.172,-.420],[-.174,-.462]])}
   B.done();sinTocar(B);B.g.visible=k==='S'}

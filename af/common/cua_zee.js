@@ -144,7 +144,7 @@ function camaraZ(par,x){const g=new THREE.Group();par.add(g);g.position.set(x,ZY
  const v=vidMesh(g,new THREE.SphereGeometry(.0170,26,10,0,6.2832,0,.60),cuVid({a:.03,e:.5,p:2,k:1.3}),111);v.rotation.z=-Math.PI/2;v.position.x=.0170;return {g,B,v,usb:{p:V3(x-.0515,ZYA-.0170,0),d:V3(-1,0,0)}}}
 /* ----- fuente de la lámpara: la misma caja grande que las demás ----- */
 const ZF={W:.230,H:.168,D:.236,Y:.0120,S:[62,29]},zfM=MX(0,ZF.Y,0);
-function fuenteZ(par,id='zf'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=ZF,O={g,B};B.push(zfM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,-.066,.042,['Fuente para lámparas','espectrales','230 V ~  50/60 Hz','Fusible  T 2 A'],'e'+id);
+function fuenteZ(par,id='zf'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=ZF,O={g,B};B.push(zfM);cajaIN(B,W,H,D);espaldaIN(B,W,H,D,RIG,['Fuente para lámparas','espectrales','230 V ~  50 Hz'],'e'+id);
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-ZF.Y+.0002],[.0095,-ZF.Y+.0002],[.0110,-ZF.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  cuRot(B,.204,.146,9,(x,w,h)=>{const T='#22262b',X=v=>w/2+v,Y=v=>h-(v-11.5),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=T;cuT(x,s,X(a),Y(b),z,al,q)};x.fillStyle='#a9dde2';x.beginPath();x.roundRect?x.roundRect(X(46.4),Y(70.6),31.4,58.4,1.2):x.rect(X(46.4),Y(70.6),31.4,58.4);x.fill();
   t('Fuente de alimentación',-94.5,145.6,6,'left',600);t('para lámparas espectrales',-94.5,137.8,6,'left',600);x.fillStyle=T;cuT(x,'U_0_ = 230 V ∼',X(62.1),Y(63),4.5,'center',600);t('Lámpara espectral',62.1,57,3.1);t('10…60 V ∼ / 1 A',62.1,51.6,3.3);

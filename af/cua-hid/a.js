@@ -34,4 +34,4 @@ const CBV={},CBL=new Body(SC);{const F=FAT.g.matrixWorld.clone(),H=[],B=new Body
  const a=clavA(CBL,MX(.1436,YU+.0082,ZT,-Math.PI/2),'r'),b=clavA(CBL,MX(.1436,YL-.0082,ZT,Math.PI/2),'r'),r={r:.0022};
  CBV.b=cuTub(CBL,cuCab(b,s[1],[[.190,.040,ZT+.040],[.236,ZT+.100],[.330,.010],[.452,.128],[.560,.150],[.606,.060,.105]],r,H),M.red);
  CBV.a=cuTub(CBL,cuCab(a,s[0],[[.200,YU+.058,ZT+.012],[.268,YU+.066,ZT+.028],[.336,YU+.030,ZT+.044],[.372,YU-.070,ZT+.054],[.384,.240,ZT+.062],[.388,.110,ZT+.078],[.394,.024,ZT+.106],[.424,-.030],[.500,.088],[.580,.105],[.612,.075,.085]],r,H),M.red);
- {const m=mul(F,atM,MX(-.066,.042,-AT.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(CBL,m,[[p.x+.01,-.420],[p.x+.02,-.490]])}CBL.done();sinTocar(CBL)}
+ {const m=mul(F,atM,MX(RIG[0],RIG[1],-AT.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(CBL,m,[[p.x+.01,-.420],[p.x+.02,-.490]])}CBL.done();sinTocar(CBL)}

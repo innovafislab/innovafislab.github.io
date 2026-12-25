@@ -38,7 +38,7 @@ function controlIN(par,id='un'){const g=new THREE.Group();par.add(g);const B=new
   x.lineWidth=.5;L([68.5,49.6],[68.5,24.9],[98.2,37.1],[68.5,49.6]);x.fillStyle=c;x.beginPath();x.moveTo(X(77),Y(25.4));x.lineTo(X(76.3),Y(27.4));x.lineTo(X(77.7),Y(27.4));x.closePath();x.fill();
   x.lineWidth=.4;L([15.8,19.2],[21,19.2]);L([32.4,19.2],[36,19.2]);R(21,14.6,32.4,24,.2);x.beginPath();x.moveTo(X(37.2),Y(19.2));x.lineTo(X(34.8),Y(18.5));x.lineTo(X(34.8),Y(19.9));x.closePath();x.fill();t('1',26.7,19.9,2.9,'center',500);x.lineWidth=.3;L([24.6,19.3],[28.8,19.3]);t('10',26.7,16.5,2.9,'center',500);
   t('F',-84.4,41.4,4.2);t('K',-84.4,29.2,4.2);t('G',-41,8.4,4.2);t('A',9.7,8.4,4.2);t('E',43.4,47.2,4.2);t('V',65,40.6,4.2);t('U_X_ = U_A_ / 10',43.5,8.8,2.6);t('⊥',60.2,8.8,3.6);t('U_Y_ ∝ I_s_',77,8.8,2.6)},id,MX(0,H/2,UNZ+.0002),.0125);
- B.pop();B.push(unM);espaldaIN(B,W,H,D,-.060,.034,['Aparato de control','230 V ~  50/60 Hz','Fusible  T 1 A','60 VA'],'e'+id,M.las);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(.0130,.0190,.0030,.0008,.01),CU.neg,MX(.0010,.0300,.0014));B.pop();
+ B.pop();B.push(unM);espaldaCH(B,W,H,D,-.060,.034,['Aparato de control','230 V ~  50/60 Hz'],'e'+id,M.las);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(.0130,.0190,.0030,.0008,.01),CU.neg,MX(.0010,.0300,.0014));B.pop();
  // chapas pulidas de los extremos del asa
  for(const s of[-1,1])B.add(rbox(.0290,.0098,.0250,.0014,.008,2),M.ste,MX(s*.0610,H+.0047,-.0800)).add(rbox(.0030,.0070,.0216,.0008,.01),M.blk2,MX(s*.0462,H+.0052,-.0800));
  B.pop();B.done();

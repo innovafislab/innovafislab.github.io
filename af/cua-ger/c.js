@@ -28,7 +28,7 @@ function giros(dt){const a=ANG();let mv=false;for(const k in KG){const d=a[k]-(D
 function layout(){const l=LY();FUE.position.set(l.fue[0],0,l.fue[1]);FUE.rotation.y=l.fue[2];SOP.position.set(l.sop[0],0,l.sop[1]);NUZ.position.y=WOB.position.y=l.yc;POL.at(...l.pol);const [x,z,a]=l.pol;MESA_R.position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);MESA_R.rotation.y=a;CBS.S.g.visible=!TALL;CBS.T.g.visible=TALL;wSync()}
 function wSync(){const w=GOL.t<4;WOB.rotation.set(w?GOL.y(11,5,.010,.4):0,w?GOL.y(17,7,.004):0,w?GOL.y(8,3.2,.0085):0);
  MDD.set(D.sD||'off');const o=S.on;[o&&S.h,o&&!S.t,o&&S.t].forEach((v,i)=>{MLD[i][0].g.visible=!v;MLD[i][1].g.visible=!!v});FLD[0].g.visible=!o;FLD[1].g.visible=!!o;POL.pon(S.md,!!S.mo,D.sM);
- PDB.g.position.z=(S.t?0:-.0046)-.0014*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.g.rotation.x=o?-.15:.15;const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t}
+ PDB.g.position.z=(S.t?0:-.0046)-.0014*D.pd;PHB.g.position.z=-.0024*D.ph;FBT.pon(o);const t=S.t?'Módulo (°C)':'Módulo (mA)';if(CAPM.textContent!==t)CAPM.textContent=t}
 
 const CAPM=document.createElement('figcaption');
 const sig=()=>{electr();pant();mcSync();invalidate()};
@@ -62,8 +62,8 @@ mando('kuc',KNU,()=>S.uc,u=>setP('uc',u,-1,1),q=>setP('uc',S.uc+q*.05,-1,1));KEY
 mando('kfv',FMD[0],()=>S.pv/6-1,u=>setP('pv',(u+1)*6,0,12),q=>setP('pv',S.pv+q*.25,0,12));KEYS.kfv.dbl=KEYS.fue.dbl;
 mando('kfa',FMD[1],()=>S.pa-1,u=>setP('pa',u+1,0,2),q=>setP('pa',S.pa+q*.05,0,2));KEYS.kfa.dbl=KEYS.fue.dbl;
 pMando(POL,'pol',()=>S.md,setM,pOn);
-tag(MOB,'mod');MDP.userData={k:'mod',pick:true,noFit:true};tag(PLM,'mod');tag(PLA,'pla');tag(PDB.B,'pdb');tag(PHB.B,'phb');tag(FUB,'fue');tag(PLF,'fue');tag(FBB,'fbt');tag(SOB,'sop');tag(NUB,'sop');tag(PLP,'pol');
-for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD],[FBM,'fbt',FUE]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(q);m.userData={pick:true,k,noFit:true};p.add(m)}
+tag(MOB,'mod');MDP.userData={k:'mod',pick:true,noFit:true};tag(PLM,'mod');tag(PLA,'pla');tag(PDB.B,'pdb');tag(PHB.B,'phb');tag(FUB,'fue');tag(PLF,'fue');basculaK(FBT,'fbt');tag(SOB,'sop');tag(NUB,'sop');tag(PLP,'pol');
+for(const [q,k,p] of[[F2(...MDB),'pdb',MOD],[B2(...MHB),'phb',MOD]]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(q);m.userData={pick:true,k,noFit:true};p.add(m)}
 const HLG={ip:[KNI.B],pol:[POL.KB]};
 
 /* ================= la pantalla del módulo, de cerca ================= */

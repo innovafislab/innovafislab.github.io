@@ -93,7 +93,7 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),b=mul(MX(0,k==='S'
   U('T1',E('T','t0'),E('A','inT'),[[-.186,.180,-.140],[-.206,.070,-.166],[-.204,.006,-.198],[-.190,.014,-.222]]);U('T2',E('T','t1'),E('A','gndT'),[[-.172,.190,-.152],[-.208,.090,-.178],[-.215,.006,-.206],[-.196,.0022,-.228],[-.166,.012,-.230]]);
   U('O2',E('A','onT'),E('1','C1'),[[-.036,-.200],[-.022,-.120],[-.021,.050],[.004,.104]]);U('O1',E('A','opT'),E('1','V1'),[[-.050,-.200],[-.030,-.120],[-.029,.060],[.010,.124],[.052,.120]]);U('V2',E('C','vb'+k),E('3','C3'),[[.104,.065,.188],[.101,.050,.203],[.1005,.018,.224],[.1005,.250],[.1005,.376],[.090,.424],[.066,.436],[.050,.016,.424]]);U('V1',E('C','vr'+k),E('3','V3'),[[.105,.066,.254],[.106,.052,.271],[.1065,.022,.294],[.1065,.322],[.1055,.384],[.099,.420],[.086,.012,.426]])}
  // cables de red, por detrás de la mesa
- for(const [q,M_,D,a,b] of[['F',trM,TR.D,-.066,.042],['A',inM,IN.D,-.052,.044]]){const m=mul(X[q],M_,MX(a,b,-D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B0,m,[[p.x,-.450],[p.x+.01,-.520]])}
+ for(const [q,M_,D,a,b] of[['F',trM,TR.D,...RIG],['A',inM,IN.D,...RIP]]){const m=mul(X[q],M_,MX(a,b,-D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B0,m,[[p.x,-.450],[p.x+.01,-.520]])}
  B0.done();B0.g.visible=false;CBS[k]={c:B0.g,p:[]};
  for(const p of[0,1]){const H=H0.slice(),Q={},V=(n,...a)=>{const B=new Body(SC);T(B,H,[J[p]],n,...a);B.done();B.g.visible=false;Q[n]=B.g};
   // el de la fuente al amperímetro rodea a este por la izquierda, para no cruzarse con el que sale de él
