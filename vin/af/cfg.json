@@ -1309,26 +1309,5 @@
    150,
    2764
   ]
- },
- "cua-bloque": {
-  "file": "app-cua-difraccion-electrones.html",
-  "h4": "Difracción de electrones",
-  "name": "cua-bloque",
-  "lab": "cuantica",
-  "view": [
-   0.07,
-   0.3,
-   0.7086,
-   0.0358,
-   0.0818,
-   0.0125
-  ],
-  "js": "__app.setAug(true);__app.S().lz=0;for(let i=0;i<120;i++)__app.paso(.03,0);window.__frz=true;",
-  "wait": 700,
-  "crop": [
-   60,
-   235,
-   2720
-  ]
  }
 }
