@@ -709,11 +709,11 @@
   "name": "fis-arquimedes",
   "lab": "fisica",
   "view": [
-   -0.2,
-   0.21,
-   0.75,
-   0.12,
-   0.142,
+   -0.25,
+   0.17,
+   1.43,
+   0.085,
+   0.358,
    0
   ],
   "js": "__app.esfera(2);for(let i=0;i<300;i++)__app.paso(.05);__app.sumerge();for(let i=0;i<300;i++)__app.paso(.05);window.__frz=true;",
@@ -722,7 +722,8 @@
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "TR"
  },
  "cir-osc": {
   "file": "app-cir-osciloscopio.html",
@@ -751,12 +752,12 @@
   "name": "fis-hooke",
   "lab": "fisica",
   "view": [
-   -0.26,
+   -0.5,
    0.17,
-   0.62,
-   0.105,
-   0.175,
-   0.02
+   1.07,
+   0.09,
+   0.262,
+   0
   ],
   "js": "__app.setN(5);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
   "wait": 600,
@@ -837,20 +838,21 @@
   "name": "fis-pendulo-simple",
   "lab": "fisica",
   "view": [
-   -0.62,
-   0.22,
-   0.62,
-   -0.02,
-   0.185,
-   0.03
+   -0.5,
+   0.15,
+   1.74,
+   -0.05,
+   0.48,
+   0
   ],
-  "js": "__app.soltar();for(let i=0;i<4000&&!(__app.D.u>=1);i++)__app.paso(.005);window.__frz=true;",
+  "js": "__app.S().l=.8;__app.applyState();__app.fuera&&__app.fuera();__app.D.th=-.17;__app.paso(1e-5);window.__frz=true;",
   "wait": 600,
   "crop": [
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "TL"
  },
  "fai-aco": {
   "file": "app-fai-pendulos-acoplados.html",
@@ -1145,11 +1147,11 @@
   "name": "fis-plano-inclinado",
   "lab": "fisica",
   "view": [
-   -0.36,
-   0.27,
-   0.66,
-   -0.045,
-   0.115,
+   -0.45,
+   0.22,
+   0.85,
+   -0.068,
+   0.158,
    0
   ],
   "js": "__app.setN(3);__app.setAl(27);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
@@ -1158,7 +1160,8 @@
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "TL"
  },
  "met-con": {
   "file": "app-met-conveccion.html",
@@ -1211,10 +1214,10 @@
   "lab": "fisica",
   "view": [
    -0.3,
-   0.24,
-   0.85,
-   -0.105,
-   0.119,
+   0.2,
+   2.0,
+   -0.06,
+   0.502,
    0
   ],
   "js": "__app.setS(.22);__app.applyState();__app.soltar();for(let i=0;i<4000&&__app.D.t<.135;i++)__app.paso(.001);window.__frz=true;",
@@ -1295,12 +1298,12 @@
   "name": "fis-newton",
   "lab": "fisica",
   "view": [
-   -0.52,
-   0.3,
-   0.8,
-   -0.375,
-   0.128,
-   -0.09
+   -0.8,
+   0.24,
+   1.18,
+   -0.29,
+   0.1,
+   0
   ],
   "js": "__app.setG(47);__app.applyState();__app.COT.visible=false;__app.CM.g.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.27;i++)__app.paso(.004);window.__frz=true;",
   "wait": 600,
