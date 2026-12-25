@@ -7,7 +7,7 @@ const SOL=[{n:300,d:.0400,l:.1600,w:.00050,i:'1,2 A'},{n:300,d:.0320,l:.1600,w:.
 const soH=i=>SOL[i].l+2*(SO.e+SO.mg); // alto total, sin las hembrillas
 const soGri=mat('#a29f97',.48,0,{grain:.000030,gs:.024,cloud:.22,scr:.28,id:'sog'}),soCar=mat('#47474a',.50,0,{grain:.000020,gs:.02,cloud:.2,scr:.2,id:'soc'}),soHil=mat('#c8691e',.30,.80,{id:'soh'});
 // el hilo de cada uno: el fino, apretado; el grueso de 150 espiras, más suelto; el de 75, con un hueco entre espiras por el que se ve el tubo
-const CUS=SOL.map((q,i)=>{const br=[SO.e,soH(i)-SO.e,SO.R-q.d/2];return q.n===75?cobreS('s',.48,'#1c100a',{br,irr:.10,sur:.2,j:.15,jw:.4,hr:.5,osc:.06,cla:.17,k:.7}):q.w>.0008?cobreS('g',.94,'#1e1512',{br,irr:.10,j:.10,jw:.45,b:.25,hr:.35}):cobreS('a',.97,'#2c150a',{br})});
+const soCob=i=>{const q=SOL[i],br=[SO.e,soH(i)-SO.e,SO.R-q.d/2];return q.n===75?cobreS('s',.48,'#1c100a',{br,irr:.10,sur:.2,j:.08,jw:.25,hr:.3,osc:.06,cla:.17,k:.7}):q.w>.0008?cobreS('g',.94,'#1e1512',{br,irr:.10,j:.07,jw:.35,b:.22,hr:.3}):cobreS('a',.97,'#2c150a',{br})};
 // contorno de una brida: círculo con un canto plano
 const soCon=(()=>{const P=[],R=SO.R*1000,a=Math.acos(SO.ch/SO.R),n=72;for(let i=0;i<=n;i++){const t=-Math.PI/2+a+(2*Math.PI-2*a)*i/n;P.push([R*Math.cos(t),R*Math.sin(t)])}return P})();
 // la brida: malla en polares, del agujero al canto; e, su grueso
@@ -20,7 +20,7 @@ function solenoide(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,ch,e,mg,hz,sk,sy
  B.add(G_SBR,mt).add(G_SBR,mt,MX(0,H-e,0));
  // tubo: el hueco se ve por el agujero de las bridas; casquillos junto a ellas
  B.add(ring(hz,rc,e-.0004,H-e+.0004,.0002,56,{cell:.03}),soCar);for(const y of[[e-.0002,e+mg-.0034],[H-e-mg+.0034,H-e+.0002]])B.add(ring(rc-.0002,d/2+.0016,...y,.0006,64),mt);
- {const f=(a,b)=>devanado(d/2,y0,y0+l,l/n,{n:a,k:b}),g=f(72,Math.round(l/.0055));g.lo=f(36,Math.round(l/.011));B.add(g,CUS[i])}
+ {const f=(a,b)=>devanado(d/2,y0,y0+l,l/n,{n:a,k:b}),g=f(72,Math.round(l/.0055));g.lo=f(36,Math.round(l/.011));B.add(g,soCob(i))}
  // hembrillas; por debajo de la brida asoman sus terminales, con el hilo soldado
  for(const s of[-1,1]){B.add(G_SHE,mt,MX(s*sk,H,-sy)).add(ring(.0020,.0026,-.0060,sh-.0004,.0002,16),M.nik,MX(s*sk,H,-sy)).add(cyl(.0021,sh-.0090,sh-.0086,.0001,14),M.blk2,MX(s*sk,H,-sy)).add(lathe([[0,-e-.0096],[.0036,-e-.0096],[.0040,-e-.0080],[.0044,-e+.0004],[0,-e+.0004]],.0004,24),mt,MX(s*sk,H,-sy)).add(rbox(.0044,.0052,.0010,.0004,.006),M.nik,MX(s*sk,H-e-.0118,-sy));
   const a=s*Math.min(.72,sk/(d/2)*.9),ye=s<0?H-y0+w*.5:H-e-mg*.52,q=[[s*sk,H-e-.0130,-sy],[s*sk*.96,H-e-.0140,-sy+.0012]];q.push([Math.sin(a)*(d/2+.0022),ye+.0012,-Math.cos(a)*(d/2+.0022)],[Math.sin(a*.55)*(d/2+(s<0?-w*.4:-.0004)),ye,-Math.cos(a*.55)*(d/2+(s<0?-w*.4:-.0004))]);if(d/2+.0022<sy-.0010)B.add(tube(q,Math.min(w,.0009)*.55,18,6),soHil)}
