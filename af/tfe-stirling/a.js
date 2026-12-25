@@ -143,10 +143,11 @@ const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290; // centro; altura en la que se ap
  // ruedecilla que sube y baja la mecha
  B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),M.ste,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0392],[.0074,.0392],[.0079,.0397],[.0079,.0406],[.0074,.0411],[0,.0411]],.0003,48,{mod:KN(30,.03),r0:.0078}),M.nik,mul(MX(0,.0118,0),AXX));
  B.pop();B.pop();}
+const CHI=[]; // las mallas de la chimenea
 {// chimenea: tubo de vidrio cortado en bisel, con una muesca para el eje de la ruedecilla y otra para que entre el aire
  const R=.0242,y0=HB+.0093,yT=b=>HB+.0570+.0310*(Math.cos(b)*.5+.5),mu=[[0,.115,.0170],[1.95,.165,.0150]],X=[];for(let i=0;i<=80;i++)X.push(i/80*2*Math.PI-1);for(const [c,w] of mu)X.push(c-w,c-w+1e-4,c+w-1e-4,c+w);X.sort((a,b)=>a-b);
  const hay=b=>{for(const [c,w,h] of mu)if(Math.abs(b-c)<w-5e-5)return h;return 0},P=[],N=[],I=[],U=[];X.forEach((b,i)=>{const c=Math.cos(b),s=Math.sin(b);for(const y of[y0+hay(b),yT(b)]){P.push(R*c,y,R*s);N.push(c,0,s);U.push(b,y)}if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}});
- const g=geo(P,N,I,U),pon=q=>{q.position.set(XBQ,0,ZC);return q};pon(wetMesh(GM,g,VMB({a:.010,e:.62,p:1.8}),0));pon(wetMesh(GM,g,VLL({a:.018,e:.86,p:1.6,k:1.2}),14));
+ const g=geo(P,N,I,U),pon=q=>{q.position.set(XBQ,0,ZC);CHI.push(q);return q};pon(wetMesh(GM,g,VMB({a:.010,e:.62,p:1.8}),0));pon(wetMesh(GM,g,VLL({a:.018,e:.86,p:1.6,k:1.2}),14));
  // cantos pulidos: arriba, abajo y en las muescas
  const L=[],br=(p,n,cl)=>L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>V3(...q)),!!cl),n,.00075,5,!!cl));{const p=[];for(let i=0;i<72;i++){const b=i/72*2*Math.PI;p.push([R*Math.cos(b),yT(b),R*Math.sin(b)])}br(p,96,1)}
  for(const [a,b] of[[.13,1.77],[2.13,2*Math.PI-.13]]){const p=[];for(let i=0;i<=30;i++){const t=a+(b-a)*i/30;p.push([R*Math.cos(t),y0+.0007,R*Math.sin(t)])}br(p,40)}for(const [c,w,h] of mu){const e=b=>[R*Math.cos(b),0,R*Math.sin(b)],q=(b,y)=>{const v=e(b);v[1]=y;return v};br([q(c-w,y0+.0005),q(c-w,y0+h*.6),q(c-w,y0+h),q(c,y0+h+.0002),q(c+w,y0+h),q(c+w,y0+h*.6),q(c+w,y0+.0005)],22)}

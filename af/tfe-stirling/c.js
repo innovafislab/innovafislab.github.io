@@ -44,7 +44,7 @@ function adq(){const o=S.o;if(o.run||!TR){OSE.per=D.w>.5?DPI/D.w:0;TR=osPasa(o,O
   let c=0,s=0;for(let i=0;i<N;i++){const v=CY.p0[i]+D.a*CY.dp[i];c+=v*Math.cos(DPI*i/N);s+=v*Math.sin(DPI*i/N)}const rp=((Math.atan2(s,c)-Math.PI)%DPI+DPI)%DPI,co=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−'),f=D.w/DPI,j=e=>1+e*gauss(),F=on?co(f*j(.0008),2)+' Hz':'?';
   TR.fz=F;TR.md={f:F,d:on?co(rp,3)+' rad,  '+co(rp/DEG,1)+'°':'?',c:[0,1].map(i=>{const Q=X.map(v=>v[i]),a=on?Math.min(...Q):0,b=on?Math.max(...Q):0,vd=OSV[o.c[i].v],p=o.c[i].p,ma=b/vd+p>4.05||a/vd+p<-4.05;return [['T',on?co(1000/f*j(.0008),2)+' ms':'?'],['f',F],['V',o.c[i].on?ma?'****':co((on?(i?43:-16)*j(.06):.8*gauss()),1)+' mV':'----'],['Vpp',o.c[i].on?ma?'****':co(on?(b-a)*j(.002):.04,2)+' V':'----']]})}}
  pinta()}
-function pinta(){if(!TR)return;const o=S.o,run=D.w>.5;TR.pt=S.len&&run&&o.run&&TR.k?[TR.k(0,OSE.v(0,D.tv/D.w)),TR.k(1,OSE.v(1,D.tv/D.w))]:null;const md=TR.md;if(o.sm)TR.md=null;OS.D.set({o,R:TR,E:OSE,msg:MO&&MO.msg,off:o.off});TR.md=md;OS.marcha(o.run&&!o.off)}
+function pinta(){if(!TR)return;const o=S.o,run=D.w>.5;TR.pt=S.len&&run&&o.run&&TR.k?[TR.k(0,OSE.v(0,D.tv/D.w)),TR.k(1,OSE.v(1,D.tv/D.w))]:null;const md=TR.md;if(o.sm)TR.md=null;OS.D.set({o,R:TR,E:OSE,msg:MO&&MO.msg,off:o.off});TR.md=md;OS.luces(!o.off,!!o.run)}
 let MO=null;const camO=()=>{adq();mcSync();invalidate()};
 
 /* ================= lo que se mueve ================= */
@@ -163,6 +163,7 @@ partes([['1','sin carga'],['2','con carga']],()=>S.p-1,i=>setP(i+1));
 mcActs([{go:true,h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]);
 mcActs([{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa},{h:()=>IC.fue+'<span>'+(S.fu?'Apagar':'Encender')+'</span>',on:mechero}]);
 mcSl(()=>({l:()=>'Freno',n:'Tornillo del freno',a:0,b:1,s:.001,f:.004,g:()=>S.u,w:setU,hl:'tor'})).parentNode.classList.add('sfr');
-const API={SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
+//@@FILE ayu.js
+const API={AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({tor:0,osc:h=>{const p=h.point.clone().applyMatrix4(mul(OS.W,OS.F0).invert()),q=OS.en(h.point);return !(Math.abs(p.x-.0248)<.0105&&Math.abs(p.y-.0133)<.0065)&&(!q||q[0]==='p')}});

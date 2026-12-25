@@ -24,7 +24,8 @@
    ],
    "da": "osciDig,DO,osIni,osPasa,osPinta,osMandos,OSV,OST,osT,osU,osVx,osTx,osTe,osEst,osMsg,osMnu,OSC,OSN,cabo,cabC,hacia,rumbo,enM"
   },
-  "tfe_osc.js"
+  "tfe_osc.js",
+  "tfe_ayu.js"
  ],
  "aug": "Visualizar|el aire",
  "augsvg": "<svg width=\"21\" height=\"14\" viewBox=\"0 0 21 14\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"4\" r=\"2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"10\" r=\"2\" fill=\"currentColor\"/><circle cx=\"11.500\" cy=\"3.600\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 10 H19 M16.800 7.600 L19.300 10 L16.800 12.400\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",

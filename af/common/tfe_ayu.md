@@ -27,6 +27,7 @@ ayuda({
 - `p`: un `Body`, un grupo, una malla, una clave de `KEYS`, una función que devuelve cualquiera de ellos (para lo que cambia: el cilindro que está montado) o una lista. Si una parte no lo dice, vale el de su aparato.
 - `z`: una zona, o varias, si la parte está dentro de un cuerpo hecho de una pieza: `zCaja(x0,x1,y0,y1,z0,z1,en,m)`, `zCil('x'|'y'|'z', desde, hasta, radio, u, v, en, m)` (u, v: el centro en las otras dos coordenadas), `zEsf(x,y,z,r,en,m)`, `zHilo([[x,y,z]…],r,en,m)`. En metros y en los ejes de la primera pieza de `p`, los mismos en que se construyó en `a.js`; `en` dice otros, y `m` añade una matriz (algo inclinado). El aro rodea lo que hay de la pieza dentro de la zona, así que no hace falta afinarla. Lo que gira o cae se sigue solo: la zona va con su pieza.
 - `z` puede ser una función: recibe el punto señalado, en esos ejes, y devuelve su zona o nada. Para una placa de agujeros: la fila o la columna de ese agujero.
+- `s`: dónde se señala, si no es lo mismo que rodea el aro (`z`): el desplazador de un motor se señala por la parte que se ve y se rodea entero.
 - `tr:[x,y,z]`, o una lista: de una malla que junta muchas piezas, solo la que pasa por ese punto. Un cable de un haz se señala con un punto cualquiera de su recorrido (`tr` puede ser una función, si el cable cambia).
 - `mat`: solo las mallas de ese material, o de esa lista.
 - `sol:true`: lo que no tiene cuerpo (un haz de luz, el aire, un campo). La forma es la de la propia zona. Para un hilo o un haz fino, `zHilo`, que se deja señalar aunque mida menos de un punto.
@@ -42,6 +43,6 @@ Dentro de un vidrio también se llega: el rayo atraviesa lo transparente. De tod
 
 ## Cómo se comprueba
 
-`node tfe-banco/ayuda.js <app> [1366x768 393x714…] [--foto carpeta] [--naranja]`, con la página montada en `webrepo/_<app>.html` y el servidor en el puerto 8790. Señala cada cosa con el ratón (o el dedo) y dice si sale la que toca, si no se alcanza, si el recuadro la tapa o se sale, y qué mallas del montaje quedan sin explicar. Con `--foto` deja una imagen de cada una, y `python3 tfe-banco/hojas.py carpeta 1366x768 salida 620 3 4` las junta en hojas para mirarlas.
+`node tfe-banco/ayuda.js <app> [1366x768 393x714…] [--foto carpeta] [--naranja] [--js "__app.setP(2)"]`, con la página montada en `webrepo/_<app>.html` y el servidor en el puerto 8790. Señala cada cosa con el ratón (o el dedo) y dice si sale la que toca, si no se alcanza, si el recuadro la tapa o se sale, y qué mallas del montaje quedan sin explicar. Con `--foto` deja una imagen de cada una, y `python3 tfe-banco/hojas.py carpeta 1366x768 salida 620 3 4` las junta en hojas para mirarlas.
 
 Si algo no cabe aquí, se dice en `BLOQUES.md` y se añade; el archivo es de Termodinámica.
