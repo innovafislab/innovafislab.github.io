@@ -36,7 +36,7 @@ function tuboH(par,o){const rj=o.col!=='azul',g=new THREE.Group(),sl=new THREE.G
  B.add(lathe([[.0014,yb],[.0112,yb],[HT.rf,yb+.0012],[HT.rf,yb+.0033],[.0120,yb+.0044],[ri-.0001,yb+.0046],[ri-.0001,yb+.0132],[.0066,yb+.0138],[.0062,yb+.0130],[.0060,yb+.0070],[.0014,yb+.0062]],.0006,56,{cl:true,fs:3}),MF.nyl);
  // lámina de color con su rótulo
  B.add(teja(ri-.00042,ri-.00018,T-.0235,T-.0070,-1.95,1.95,34,5),rj?MF.lro:MF.laz);rotuloC(B,ri-.00012,T-.0190,0,.0150,.0085,26,(x,w,h)=>{x.fillStyle='#17181b';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 3.1px '+FONT;x.fillText('LEY DE',w/2,3.5);x.fillText('HOOKE',w/2,7.2)},'lh');
- rotuloC(B,R+.00014,z0+.0098,.66,.0050,.0042,30,(x,w,h)=>{x.fillStyle='#15171a';x.textAlign='center';x.textBaseline='alphabetic';x.font='600 3.4px '+FONT;x.fillText('cm',w/2,h-1.2)},'cmh');
+ rotuloC(B,R+.00014,z0+.0098,.715,.0050,.0042,30,(x,w,h)=>{x.fillStyle='#15171a';x.textAlign='center';x.textBaseline='alphabetic';x.font='600 2.7px '+FONT;x.fillText('cm',w/2,h-1.2)},'cmh');
  B.done();
  glassCyl(g,ri,R,yb+.0046,T-.0069,{n:56,edge:false,m:{a:.012,e:.88,p:2.7,k:.72,col:'#6c7a79'}});
  // varilla, disco indicador (se lee en su canto), aro del muelle y gancho de abajo

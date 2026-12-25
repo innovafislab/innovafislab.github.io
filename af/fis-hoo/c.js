@@ -9,7 +9,7 @@ const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:[0,0,0,0,0,0,0,0],ct:0,on:false,cnt:0,lo:0,
 // Los tres pulsadores del cronómetro: marcha y paro, parcial o a cero, y modo, que enseña la hora. Mide la oscilación hasta que se toca: desde entonces lo lleva quien lo pulsa, hasta la siguiente medida
 const CR=cronoV(CRO,'cr',()=>[D.ct,D.on]);
 // la mano: coge por abajo lo que cuelga, a la altura de la base del portapesas
-const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,HA-HT.g-D.x-POR.L+.0060,0),V3(.70,.50,.52));
+const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,HA-HT.g-D.x-POR.L+.0060,0),MSA);
 const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),quieto=()=>!D.tr&&D.k===S.k,pesOk=()=>D.a.every((v,i)=>v===(i<S.n?1:0));
 function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(D.bo>0){D.bo=Math.max(0,D.bo-dt/.16);mv=true}if(TEC.paso(dt))mv=true;
  if(S.pa){wSync();return mv}

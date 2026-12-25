@@ -24,7 +24,7 @@ function coloca(t){if(t){tumba(0,.012,.205,.05);tumba(1,.020,.245,-.03);pilas([[
  else{tumba(0,.262,-.105,.03);tumba(1,.270,-.058,-.05);pilas([[.112,.052],[.148,.064],[.132,.010],[.172,.018]]);SPO.set(.085,.0002,.085);CRG.position.set(.252,0,.058);CRG.rotation.y=-.12}}
 coloca(false);
 /* ================= la mano que baja las pesas y las suelta ================= */
-// Las coge por abajo, con el pulgar y el índice, y llega desde arriba y por la derecha: con todas las pesas, el portapesas queda a pocos centímetros de la mesa. Postura, de af/mano_fis (pes4.py)
-const MAN=mano(SC,MANO_HOO).ejes(V3(0,1,0),V3(.80,0,.60));
+// Las coge por abajo, el pulgar delante y el índice y el corazón detrás, y llega desde arriba y por la derecha: con todas las pesas, el portapesas queda a pocos centímetros de la mesa. Al irse sigue la dirección a la que apuntan los dedos: la varilla sale entre ellos. Postura, de af/mano_fis (todas.py)
+const MSA=V3(.925,0,.381),MAN=mano(SC,MANO_HOO).ejes(V3(0,1,0),MSA.clone().applyAxisAngle(V3(0,1,0),MANO_HOO.az));
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN.g,POS,CRG,...CRO.t.map(q=>q.g),...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));
