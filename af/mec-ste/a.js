@@ -61,7 +61,9 @@ ayz('pf.dc');PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS
 varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,-.9);PFB.pop();PFB.done();
 // la alimentación sigue a la puerta: los dos hilos cortos, el conector que cuelga por detrás y el cable negro hasta el adaptador
 ayz('ada.cab');const ADP=new Body(SC),MAD=MX(-.378,0,-.215,0,.86),AD=adapta(ADP,MAD),ALI=new Alim(130);ADP.g.userData.noFit=true;ayz('ada.red');cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.010,.0032,AD.acd[2]-.032],[AD.acd[0]-.004,.0030,(AD.acd[2]+SCN.tbl.z0)/2-.014],[AD.acd[0]+.004,.0010,SCN.tbl.z0-.0020],[AD.acd[0]+.004,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]+.004,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]+.004,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();
-function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),d=AD.dcd;ALI.pon(M0,[x-.085,.1560,-.0810],V3(-.30,-1,-.12),[[x-.128,.0200,-.106],[x-.156,.0021,-.116],[x*.40+d[0]*.60-.066,.0021,-.140],d,AD.dc])}
+// ADX: en el móvil en vertical el adaptador se arrima a la puerta, para que se vea entero
+let ADX=0;const adx=p=>[p[0]+ADX,p[1],p[2]];
+function cables(x){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),d=adx(AD.dcd);ALI.pon(M0,[x-.085,.1560,-.0810],V3(-.30,-1,-.12),[[x-.128,.0200,-.106],[x-.156,.0021,-.116],[x*.40+d[0]*.60-.066,.0021,-.140],d,adx(AD.dc)])}
 /* ================= la regla, en la mesa ================= */
 ayz('reg');const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,200,25,.0010,{H:5.0,col:'#c3c6c8',ro:.30,me:.86}),MRG=mul(MX(-.1260,.0002,.1090,0,.045),MX(0,0,0,-Math.PI/2));RGG.applyMatrix4(MRG);ayz('');
 /* ================= lo que se mueve: su sombra va con ello ================= */

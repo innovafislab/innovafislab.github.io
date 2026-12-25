@@ -130,7 +130,8 @@ function cables(x,z){PTA.position.set(x,0,z);PTA.updateMatrixWorld(true);const M
  ALI.pon(M0,c,V3(.10,-1,-.10),[[x-.0480,.0021,z-.0980],[x+.010,.0021,z-.1150],[x+.090,.0021,z-.130],[(x+.13+AD.dcd[0])/2+.012,.0021,(z-.14+AD.dcd[2])/2+.03],AD.dcd,AD.dc])}
 /* ================= cronómetro, calibre y regla de acero, en la mesa ================= */
 const CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-33],[14,-46],[-14,-47],[-35,-34],[-43,-10],[-42,14],[-33,33],[-20,39],[-12,33]]);
-CAL_T.userData.noFit=true;CAL_T.applyMatrix4(mul(MX(-.600,.0004,-.040,0,-.12),MX(0,0,0,-Math.PI/2)));
-ayz('rgl');const RGG=new THREE.Group();SC.add(RGG);const MRG=mul(MX(-.625,.0001,.060,0,-.10),MX(0,0,0,-Math.PI/2)),RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);ayz('');
+// MCT, MRG: dónde quedan el calibre y la regla, tumbados. En el móvil en vertical, junto al canto izquierdo de la mesa, a lo largo: fuera de la vista de partida, que así solo tiene lo que se usa
+CAL_T.userData.noFit=true;const TUMBA=(x,y,z,a)=>mul(MX(x,y,z,0,a),MX(0,0,0,-Math.PI/2)),MCT=()=>TALL?TUMBA(-.565,.0004,.150,Math.PI/2):TUMBA(-.600,.0004,-.040,-.12),MRG=()=>TALL?TUMBA(-.625,.0001,.200,Math.PI/2):TUMBA(-.625,.0001,.060,-.10);
+ayz('rgl');const RGG=new THREE.Group();SC.add(RGG);const RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);ayz('');
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[DIS,PES,PTA,...ALI.todo,RGG,CAL,CSL,...CRO.t.map(q=>q.g)])LUZ.movil(o);LUZ.pared();mesaLisa();revela();reflejoLigero();alcance();

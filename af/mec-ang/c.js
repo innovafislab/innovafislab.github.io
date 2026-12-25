@@ -45,7 +45,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={g:Math.round(f('g',0,2,2)),n:Math.round(f('n',0,9,9)),f:f('f',FMN,FMX,90),t:f('t',0,99,0),d:f('d',0,9.99,0),q:f('q',30,112,104)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.08,.35],T:[.95,.42],P:[-.08,.35]};
+const VW={S:[-.08,.35],T:[0,.48],P:[-.08,.35]};
 function layout(){}
 const KEYS={pf:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;let a=Math.atan2(p.z,p.x),f=S.f;return {move(){const q=planePt(n,h.point);if(!q)return;const b=Math.atan2(q.z,q.x),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f+=d/DEG;setF(f)},end(){}}},dbl:()=>[pol(RH+.02,A0+S.f*DEG,YH-.01),.42,Math.PI/2-(A0+S.f*DEG)+Math.PI-.75,.25]},
  pfr:{tap(){SNM.abre();SNM.tecla();TEC.toca(PV.t);GA.cero();if(D.e!==1)S.d=0;sig()},des:1,dbl:()=>KEYS.pf.dbl()},pfm:{tap(){SNM.abre();SNM.tecla(1.2);GA.modo((GA.e.m+1)%PV.n);if(GA.bien&&D.e!==1)GA.fin(S.d);sig()},des:1,dbl:()=>KEYS.pf.dbl()},cr0:{tap(){CR.toca(0)},des:1,dbl:()=>KEYS.chr.dbl()},cr1:{tap(){CR.toca(1)},des:1,dbl:()=>KEYS.chr.dbl()},cr2:{tap(){CR.toca(2)},des:1,dbl:()=>KEYS.chr.dbl()},
@@ -88,7 +88,7 @@ const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><pa
 mcTabs([[0,'Pequeño'],[1,'Mediano'],[2,'Grande']],()=>S.g,i=>{if(!MED.on&&i!==S.g)HL.show('eje');canal(i)},'Canal del hilo');
 mcSl(()=>MED.on?{l:()=>'Abertura',n:'Abertura del calibre',a:28,b:112,s:.05,f:.05,g:()=>S.q,w:setQ}:{l:()=>'Puerta',n:'Posición de la puerta fotoeléctrica',a:FMN,b:FMX,s:.1,f:.5,g:()=>S.f,w:setF,hl:'pf'});
 mcSl(()=>MED.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
-mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on(){if(MED.on)MED.hide();else{ayVe('dis.emb');soltar()}}},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
+mcActs([{go:true,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IS+'<span>Soltar</span>',on(){if(MED.on)MED.hide();else{ayVe('dis');soltar()}}},{h:()=>'<span>Medir canal</span>',on:()=>MED.show(),off:()=>MED.on}]);
 SNM.voz('giro',vozSoplo(.8,1100));SNM.vol=1.7;SNM.ini();
 //@@FILE ayu.js
 const API={AYU,AYZ,GA,CR,PV,TEC,LUZ,CAL_T,CRO,D,MED,V,HP,RG,setF,setN,setQ,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,medC,applyState};

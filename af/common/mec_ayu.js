@@ -5,19 +5,14 @@
 //  o.si: condición para todo; o.hl: qué se explica al mover algo del panel, si no es la pieza que resalta
 // en el panel: ayVe(id), lo que se explica al pulsar un botón, y ayHl(id), al mover un deslizador, solo con la ayuda encendida (sin ella no se resalta nada)
 const ayVe=id=>{if(id&&AYU&&AYU.on)AYU.va(id)},ayHl=id=>AYU&&AYU.on?id:null;
-function ayMonta(Z,o={}){const AP={},L={},VI={},TR={},N=AYZ.nombres(),b=q=>({es:q[0],en:q[1]}),pide=f=>o.si?f?()=>o.si()&&f():o.si:f;for(const a in AYA)AP[a]={n:b(AYA[a])};
- for(const id of new Set([...Object.keys(AYX),...Object.keys(Z)])){const z=Z[id]||{},q=AYX[z.x||id],en=id===q.a,M=z.m||[id],e={a:q.t[0]===AYA[q.a][0]?undefined:q.a,t:b(q.t),d:b(q.d),si:pide(z.si)}; // si el aparato y la parte se llaman igual, el nombre no se repite
-  if(q.v)e.v=()=>{const v=q.v();return Array.isArray(v)?LNG.t(...v):v};if(z.n)e.n=z.n;if(z.s)VI[id]=z.s;
-  if(z.sol){e.sol=true;e.z=z.sol;e.p=SC}else{const T=[];for(const n of N)if(M.some(m=>n===m||en&&!z.m&&n.startsWith(m+'.'))&&!(z.no||[]).includes(n))T.push(...AYZ.trozos(n));if(!T.length)console.warn('ayuda: '+id+' no tiene piezas');TR[id]=T;e.p=[...new Set(T.map(t=>t[0]))];if(z.z)e.z=z.z}
+function ayMonta(Z,o={}){const AP={},L={},VI={},N=AYZ.nombres(),mk=t=>Array.isArray(t)?t.map(mk):t.replace(/_([^_|]+)(?:\|([^_]+))?_/g,(m,a,n)=>'<i>'+a+(n?'<sub>'+n+'</sub>':'')+'</i>').replace(/\|(\w+)\|/g,'<sub>$1</sub>').replace(/ ([=+−]) /g,'\u00a0$1\u00a0'),b=q=>({es:mk(q[0]),en:mk(q[1])}),pide=f=>o.si?f?()=>o.si()&&f():o.si:f;for(const a in AYA)AP[a]={n:b(AYA[a])};
+ for(const id of new Set([...Object.keys(AYX),...Object.keys(Z)])){const z=Z[id]||{},q=AYX[z.x||id],en=id===q.a,M=z.m||[id],e={a:AYA[q.a]&&q.t[0]!==AYA[q.a][0]?q.a:undefined,t:b(q.t),d:b(q.d),si:pide(z.si)}; // si el aparato y la parte se llaman igual, el nombre no se repite
+  if(q.v)e.v=()=>{const v=q.v();return Array.isArray(v)?LNG.t(...v):v};if(q.i)e.i=q.i;if(z.n)e.n=z.n;if(z.s)VI[id]=z.s;
+  if(z.sol){e.sol=true;e.z=z.sol;e.p=SC}else{const T=N.filter(n=>M.some(m=>n===m||!z.m&&n.startsWith(m+'.')&&(en||!AYX[n]))&&!(z.no||[]).includes(n));if(!T.length)console.warn('ayuda: '+id+' no tiene piezas');e.p={get g(){return {traverse:f=>{for(const n of T)AYZ.mallas(n).forEach(f)}}}};if(z.z)e.z=z.z}
   if(en)Object.assign(AP[id],e,{n:AP[id].n});else L[id]=e}
- // tfe_ayu.js recorta el aro con un mueble tan ancho como el tablero, pero el armario va metido hacia dentro: a la regla que está de pie en el suelo le quitaba media base. SCN.hole, puesto un momento, lo apaga
- const ho=SCN.hole;SCN.hole=ho||true;const A=ayuda({AP,L});SCN.hole=ho;for(const id in TR){const q=A.I[id];q.tr=[0,0,0];Object.defineProperty(q,'TR',{get:()=>TR[id],set(){}})}
+ const A=ayuda({AP,L});for(const id in AYX)if(AYX[id].i&&A.I[id])A.I[id].i=AYX[id].i; // también en los aparatos enteros
  {const f=HL.show;HL.show=k=>f(A.on&&o.hl&&o.hl[k]||k)}
  let t0=0,s0='';{const f=insDraw;insDraw=(...a)=>{const g=A.on&&VI[A.act];if(g){const s=A.act+g(),t=performance.now();if(s!==s0&&t-t0>40){t0=t;s0=s;A.rehaz()}}return f(...a)}}
- // con una ventana de medir abierta, tampoco se ve el texto
- {const e=document.createElement('style');e.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(e)}
- // un recuadro de lectura que queda debajo del de la ayuda se borra de la imagen (rectIn, en core.js), y vuelve al destaparse: hay que volver a dibujar
- new MutationObserver(M=>{if(M.some(m=>(m.oldValue||'').includes('tapado')!==m.target.classList.contains('tapado'))){INS.v=-1;invalidate()}}).observe(box,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
  return A}
 // lo que se dibuja por delante de todo se señala aunque haya algo delante: su zona se acerca a la cámara, que la ve igual. en: el grupo; f(): lo que va detrás de su matriz
 const ayCerca=(en,f)=>{const I=new THREE.Matrix4(),F=new THREE.Matrix4(),k=.3;return ()=>{const c=CAM.position,E=en.matrixWorld;F.set(k,0,0,c.x*(1-k),0,k,0,c.y*(1-k),0,0,k,c.z*(1-k),0,0,0,1);const m=I.copy(E).invert().multiply(F).multiply(E);return f?m.multiply(f()):m}};
