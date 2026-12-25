@@ -12,7 +12,7 @@ const VIVO=(()=>{const EUM='https://view.eumetsat.int/geoserver/',AWS='https://n
  let ob=null,ni=0;const PEN={},manda=(q,a)=>new Promise((si,no)=>{if(!ob){ob=new Worker(URL.createObjectURL(new Blob(['('+OBRERO+')()'],{type:'text/javascript'})));ob.onmessage=e=>{const p=PEN[e.data.id];delete PEN[e.data.id];if(e.data.e)p[1](Error(e.data.e));else p[0](e.data.r)}}PEN[++ni]=[si,no];ob.postMessage({id:ni,q,a})});
  /* ----- qué hora es: la de la última imagen, que no depende del reloj del ordenador ----- */
  const ult=c=>otra(()=>baja(EUM+c.replace(':','/')+'/wms?service=WMS&version=1.3.0&request=GetCapabilities','text',{cache:'no-store'},20000).then(s=>{const m=/name="time" default="([^"]+)"/.exec(s),t=m?Date.parse(m[1]):NaN;if(!t)throw Error('hora '+c);return t}),1);
- async function reloj(){Z.est=1;try{const [g,i,n]=await Promise.all([GEO,IRM,NAT].map(c=>ult(c).catch(()=>0)));let m=g||i;
+ async function reloj(){Z.est=1;if(HQ){RA();RB();FA();FB();FC()}try{const [g,i,n]=await Promise.all([GEO,IRM,NAT].map(c=>ult(c).catch(()=>0)));let m=g||i;
   // si no contestan los satélites, la hora es la del ordenador: los mapas, que vienen de otro sitio, se ven igual
   if(!m){const c=Math.floor((Date.now()-5*HO)/(6*HO))*6*HO;if(!/<Key>/.test(await baja(AWS+'?list-type=2&max-keys=1&prefix='+base(c,0).slice(AWS.length),'text',{cache:'no-store'},20000)))throw Error('hora');m=Date.now()-30*6e4}
   const T1=Math.floor(m/HO)*HO,T3=Math.floor(T1/(3*HO))*3*HO;Z.t0=T3-24*HO;Z.H=(T1-Z.t0)/HO;Z.ir=i||T3-3*HO;Z.na=n;const w=[];for(let h=0;h<=24;h+=3)w.push(h);if(Z.H>24)w.push(Z.H);Z.L={w,e:w,s:Array.from({length:Z.H+1},(_,i)=>i)};Z.est=2}catch(e){Z.est=-1;throw e}return Z}
@@ -36,35 +36,38 @@ const VIVO=(()=>{const EUM='https://view.eumetsat.int/geoserver/',AWS='https://n
  const FA=()=>pr('a','uniform sampler2D tI;out vec4 o;'+LUM+'void main(){vec3 c=texelFetch(tI,ivec2(gl_FragCoord.xy),0).rgb;o=vec4(c,sqrt(Y(c)));}'),
   FB=()=>pr('b','uniform sampler2D tI,tN;uniform float uN;out vec4 o;void main(){ivec2 p=ivec2(gl_FragCoord.xy);o=vec4(uN>.5?texelFetch(tN,p,0).rgb:vec3(0.),texelFetch(tI,p,0).g);}'),
   FC=()=>pr('c','uniform sampler2D tB;out vec4 o;'+LUM+'void main(){vec4 c=texelFetch(tB,ivec2(gl_FragCoord.xy),0);o=vec4(sqrt(c.a),sqrt(Y(c.rgb)),0.,1.);}');
- const COMUN=`uniform vec4 uW[337],uRec,uRi,uRs;uniform vec3 uS;uniform vec2 uTam;out vec4 o;const float PI=3.14159265,RA=PI/180.;
+ // la red, escrita entera, sin bucles ni índices variables: así la prepara deprisa cualquier tarjeta
+ const REDE=(()=>{let p=0,s='float red(vec4 x0,vec4 x1,vec4 x2,vec4 x3,vec4 x4,vec4 x5){';const w=()=>'uW['+p+++']',capa=(n,m,e,o)=>{for(let i=0;i<n;i++){s+='vec4 '+o+i+'=ac('+w();for(let j=0;j<m;j++)for(const c of'xyzw')s+='+'+w()+'*'+e+j+'.'+c;s+=');'}};capa(8,6,'x','h');capa(4,8,'h','k');s+='return clamp('+w()+'.x';for(let i=0;i<4;i++)s+='+dot('+w()+',k'+i+')';return s+',0.,1.);}'})();
+ const COMUN=`layout(std140) uniform Pesos{vec4 uW[337];};uniform vec4 uRec,uRi,uRs;uniform vec3 uS;uniform vec2 uTam;out vec4 o;const float PI=3.14159265,RA=PI/180.;
 float ss(float x,float a,float b){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
 vec4 ac(vec4 a){return max(a,.02*a);}
-float red(vec4 x[6]){vec4 h[8],k[4];int p=0;for(int i=0;i<8;i++){vec4 s=uW[p++];for(int j=0;j<6;j++){s+=uW[p]*x[j].x+uW[p+1]*x[j].y+uW[p+2]*x[j].z+uW[p+3]*x[j].w;p+=4;}h[i]=ac(s);}for(int i=0;i<4;i++){vec4 s=uW[p++];for(int j=0;j<8;j++){s+=uW[p]*h[j].x+uW[p+1]*h[j].y+uW[p+2]*h[j].z+uW[p+3]*h[j].w;p+=4;}k[i]=ac(s);}float r=uW[p++].x;for(int i=0;i<4;i++)r+=dot(uW[p++],k[i]);return clamp(r,0.,1.);}
+${REDE}
 vec2 en(vec2 l,vec4 r){return vec2(l.x-r.x,r.y-l.y)/r.zw;}
 // lo que comparten las dos: suelo del punto (b) y a su alrededor (b4), si es mar (m) y altura del sol (s)
 #define PUNTO vec2 uv=gl_FragCoord.xy/uTam,l=vec2(uRec.x+uv.x*uRec.z,uRec.y-uv.y*uRec.w),ui=en(l,uRi),us=en(l,uRs);float cl=cos(l.y*RA);vec3 n=vec3(cl*cos(l.x*RA),cl*sin(l.x*RA),sin(l.y*RA));float s=dot(n,uS),ps=float(textureSize(tSu,0).x)/uRs.z,pi=float(textureSize(tI,0).x)/uRi.z;vec3 b=textureLod(tSu,us,max(0.,log2(ps/pi))).rgb;float b4=Y(textureLod(tSu,us,log2(4.*ps)).rgb),m=Y(b)<.10&&b.b>=b.r*.9?1.:0.;vec3 sl=vec3(ss(s,sin(-6.*RA),sin(2.*RA)),ss(s,sin(RA),sin(10.*RA)),ss(s,sin(8.*RA),sin(32.*RA)));
 `;
  const RA=()=>pr('A','uniform sampler2D tI,tSu,tLz;uniform float uD;'+LUM+COMUN+`void main(){PUNTO float ct=n.x,te=acos(clamp(ct,-1.,1.))/RA,D=uD>.5?1.-ss(te,56.,66.):1.;if(D<=0.){o=vec4(0.);return;}
  vec4 c=textureLod(tI,ui,0.);vec3 w=normalize(vec3(6.6107,0.,0.)-n),r=2.*s*n-uS;float gl=exp((dot(r,w)-1.)*12.)*m,k=log2(pi);vec4 a=textureLod(tI,ui,k),d=textureLod(tI,ui,k+2.);float y1=Y(a.rgb),y4=Y(d.rgb),L=textureLod(tLz,vec2((l.x+180.)/360.,(90.-l.y)/180.),0.).r;
- vec4 x[6]=vec4[6](c,vec4(b,m),vec4(s,sl),vec4((1.-ct)/.8,gl,L,y1),vec4(sqrt(max(y1-a.a*a.a,0.))*2.,(a.b-a.r)*2.,y4,sqrt(max(y4-d.a*d.a,0.))*2.),vec4(b4,0.,0.,0.));o=vec4(red(x),0.,0.,D);}`),
+ o=vec4(red(c,vec4(b,m),vec4(s,sl),vec4((1.-ct)/.8,gl,L,y1),vec4(sqrt(max(y1-a.a*a.a,0.))*2.,(a.b-a.r)*2.,y4,sqrt(max(y4-d.a*d.a,0.))*2.),vec4(b4,0.,0.,0.)),0.,0.,D);}`),
   RB=()=>pr('B','uniform sampler2D tI,tC,tSu;uniform float uN;'+LUM+COMUN+`void main(){PUNTO float la=abs(l.y),fu=1.-ss(la,69.,74.5);if(fu<=0.){o=vec4(0.);return;}
- vec4 c=textureLod(tI,ui,max(0.,log2(.45/cl))),a3=textureLod(tI,ui,3.),a5=textureLod(tI,ui,5.),a7=textureLod(tI,ui,7.);float r3=textureLod(tC,ui,3.).r,r5=textureLod(tC,ui,5.).r,q=0.;
+ vec4 c=textureLod(tI,ui,max(0.,log2(.45/cl))),a3=textureLod(tI,ui,3.),a5=textureLod(tI,ui,5.),a7=textureLod(tI,ui,7.);float r3=textureLod(tC,ui,3.).r,r5=textureLod(tC,ui,5.).r;vec4 q4=(l.x-vec4(-106.,-37.5,23.,97.))/6.;q4=exp(-q4*q4);float q=max(max(q4.x,q4.y),max(q4.z,q4.w));
  // la de color natural no vale con el sol muy bajo, ni donde está quemada, ni en las juntas entre satélites
- for(int i=0;i<4;i++){float d=(l.x-vec4(-106.,-37.5,23.,97.)[i])/6.;q=max(q,exp(-d*d));}
- float hay=uN*(1.-(1.-ss(s,sin(15.*RA),sin(30.*RA)))*q)*ss(s,sin(5.*RA),sin(18.*RA))*(1.-ss(max(min(a3.r,min(a3.g,a3.b)),min(a5.r,min(a5.g,a5.b))),.60,.74));
- vec4 x[6]=vec4[6](vec4(c.a,c.rgb*hay),vec4(b,m),vec4(s,sl),vec4(hay,a3.a,sqrt(max(a3.a-r3*r3,0.))*3.,a5.a),vec4(sqrt(max(a5.a-r5*r5,0.))*3.,a7.a,Y(a3.rgb)*hay,Y(a5.rgb)*hay),vec4(b4,0.,0.,0.));o=vec4(red(x)*fu,0.,0.,1.);}`);
+ float hay=uN*(1.-(1.-ss(s,sin(15.*RA),sin(30.*RA)))*q)*ss(s,sin(5.*RA),sin(18.*RA))*(1.-ss(max(min(a3.r,min(a3.g,a3.b)),min(a5.r,min(a5.g,a5.b))),.60,.74)*(1.-ss(s,sin(18.*RA),sin(30.*RA))));
+ o=vec4(red(vec4(c.a,c.rgb*hay),vec4(b,m),vec4(s,sl),vec4(hay,a3.a,sqrt(max(a3.a-r3*r3,0.))*3.,a5.a),vec4(sqrt(max(a5.a-r5*r5,0.))*3.,a7.a,Y(a3.rgb)*hay,Y(a5.rgb)*hay),vec4(b4,0.,0.,0.))*fu,0.,0.,1.);}`);
  const respiro=()=>new Promise(r=>{let f=false;const s=()=>{if(!f){f=true;r()}};requestAnimationFrame(s);setTimeout(s,70)});
+ // los programas se preparan mientras llegan las imágenes, sin parar el globo
+ const compila=async(...L)=>{for(const P of L)while(!TIE.lista(P))await respiro()};
  // la tarjeta hace una imagen cada vez, a franjas, entre fotograma y fotograma
  let tu=Promise.resolve();const turno=f=>{const p=tu.then(f);tu=p.catch(()=>{});return p};
  const MUN=[-180,90,360,180],DIS=[-76,62,152,124],TER=[-180,75,360,150];let WA=null,WB=null;
- async function pasa(P,k,TT,W,R,h,q,nf){const S=sol(h);for(let i=0;i<nf;i++){TIE.pasa(P,k,TT,(u,g)=>{g.uniform4fv(u('uW'),W);g.uniform4f(u('uRec'),...R.r);g.uniform4f(u('uRi'),...R.i);g.uniform4f(u('uRs'),...R.s);g.uniform3f(u('uS'),...S);g.uniform2f(u('uTam'),...R.t);g.uniform1f(u(P===PRG.A?'uD':'uN'),q)},i/nf,(i+1)/nf,R.sobre);if(!window.__ya)await respiro()}}
+ async function pasa(P,k,TT,W,R,h,q,nf){const S=sol(h);for(let i=0;i<nf;i++){TIE.pasa(P,k,TT,(u,g)=>{g.bindBufferBase(g.UNIFORM_BUFFER,0,W);g.uniform4f(u('uRec'),...R.r);g.uniform4f(u('uRi'),...R.i);g.uniform4f(u('uRs'),...R.s);g.uniform3f(u('uS'),...S);g.uniform2f(u('uTam'),...R.t);g.uniform1f(u(P===PRG.A?'uD':'uN'),q)},i/nf,(i+1)/nf,R.sobre);if(!window.__ya)await respiro()}}
  const preA=(b,W,H)=>{TIE.imagen('v/g',b,false,false);TIE.hoja('v/a',W,H,4,false);TIE.pasa(FA(),'v/a',[['tI','v/g']],()=>{});TIE.mip('v/a')};
  // el planeta a la hora h: la red B en todo y, encima, la A dentro del disco de Meteosat
- const mundo=(n,h,Ge,Ir,Na)=>turno(async()=>{WA=WA||pesos(PESO.A);WB=WB||pesos(PESO.B);TIE.hoja('v/o',2880,1440,1,true);const t=[2880,1440];TIE.pasa(FA(),'v/o',[['tI','nada']],()=>{});
+ const mundo=(n,h,Ge,Ir,Na)=>turno(async()=>{WA=WA||TIE.pesos(pesos(PESO.A));WB=WB||TIE.pesos(pesos(PESO.B));await compila(RA(),RB(),FA(),FB(),FC());TIE.hoja('v/o',2880,1440,1,true);const t=[2880,1440];TIE.pasa(FA(),'v/o',[['tI','nada']],()=>{});
   if(Ir){TIE.imagen('v/i',Ir,false,false);if(Na)TIE.imagen('v/n',Na,false,false);TIE.hoja('v/b',Ir.width,Ir.height,4,true);TIE.pasa(FB(),'v/b',[['tI','v/i'],['tN',Na?'v/n':'nada']],(u,g)=>g.uniform1f(u('uN'),Na?1:0));TIE.mip('v/b');TIE.hoja('v/c',Ir.width,Ir.height,4,true);TIE.pasa(FC(),'v/c',[['tB','v/b']],()=>{});TIE.mip('v/c');await pasa(RB(),'v/o',[['tI','v/b'],['tC','v/c'],['tSu','suelo']],WB,{r:MUN,i:TER,s:MUN,t},h,Na?1:0,8)}
   if(Ge){preA(Ge,Ge.width,Ge.height);await pasa(RA(),'v/o',[['tI','v/a'],['tSu','suelo'],['tLz','luces']],WA,{r:MUN,i:DIS,s:MUN,t,sobre:true},h,1,6)}
-  TIE.mip('v/o');TIE.cambia('v/o',n);MIR[n]=TIE.mira(n,720,360)});
- const TAM={e:[1440,816,360,204],s:[1472,960,368,240]},cerca=(n,k,h,Ge)=>turno(async()=>{WA=WA||pesos(PESO.A);const [W,H,w2,h2]=TAM[k],r=REC[k].r;preA(Ge,W,H);TIE.hoja('v/o',W,H,1,false);await pasa(RA(),'v/o',[['tI','v/a'],['tSu','suelo-'+k],['tLz','luces']],WA,{r,i:r,s:r,t:[W,H]},h,0,3);TIE.mip('v/o');TIE.cambia('v/o',n);MIR[n]=TIE.mira(n,w2,h2)});
+  TIE.mip('v/o');TIE.cambia('v/o',n);const z=Z.t0,m=await TIE.mira(n,720,360);if(Z.t0===z)MIR[n]=m});
+ const TAM={e:[1440,816,360,204],s:[1472,960,368,240]},cerca=(n,k,h,Ge)=>turno(async()=>{WA=WA||TIE.pesos(pesos(PESO.A));await compila(RA(),FA());const [W,H,w2,h2]=TAM[k],r=REC[k].r;preA(Ge,W,H);TIE.hoja('v/o',W,H,1,false);await pasa(RA(),'v/o',[['tI','v/a'],['tSu','suelo-'+k],['tLz','luces']],WA,{r,i:r,s:r,t:[W,H]},h,0,3);TIE.mip('v/o');TIE.cambia('v/o',n);const z=Z.t0,m=await TIE.mira(n,w2,h2);if(Z.t0===z)MIR[n]=m});
  /* ----- de una imagen a la siguiente ----- */
  const MIR={},FL={},nom=(k,h)=>N+'nub-'+k+dd(h);
  function mueve(k){const L=Z.L[k];for(let i=0;i+1<L.length;i++){const a=MIR[nom(k,L[i])],b=MIR[nom(k,L[i+1])],id=k+i;if(!a||!b||FL[id])continue;FL[id]=1;const [w,h]=k==='w'?[720,360]:TAM[k].slice(2),[gw,gh]=REC[k].m,z0=Z.t0;manda('flujo',[a,b,w,h,k==='w',gw,gh,k==='w'?5:k==='e'?9:14]).then(([u,v])=>{if(Z.t0!==z0||FL[id]!==1)return;if(k==='w')for(let j=0;j<gh;j++){const f=cl((74-Math.abs(90-(j+.5)*2))/5,0,1);for(let i=0;i<gw;i++){u[j*gw+i]*=f;v[j*gw+i]*=f}}TIE.flujo(N+'f'+id,u,v,gw,gh,k==='w',REC[k].r[2]/w);FL[id]=2;invalidate()}).catch(()=>{FL[id]=0})}}
@@ -75,7 +78,7 @@ vec2 en(vec2 l,vec4 r){return vec2(l.x-r.x,r.y-l.y)/r.zw;}
  // trae y prepara una de las imágenes de hoy, por su nombre. La primera se enseña en cuanto llega la de Meteosat, sin esperar a las del resto del planeta
  let pri=true;async function trae(n){const q=n.slice(N.length);if(q==='nieve')return nieve();const k=q[4],h=+q.slice(5),t=Z.t0+h*HO;if(k!=='w'){const b=await wms(GEO,REC[k].r,...TAM[k].slice(0,2),t);await listo('suelo-'+k,'luces');await cerca(n,k,h,b);b.close&&b.close();mueve(k);return}
   const t3=Math.floor(t/(3*HO))*3*HO,ge=wms(GEO,DIS,1216,992,t),ir=wms(IRM,TER,2880,1200,Math.min(t3,Z.ir)),na=t3<=Z.na?wms(NAT,TER,2880,1200,t3):Promise.resolve(null),nulo=p=>p.catch(()=>null);
-  if(pri){pri=false;const lejos=Promise.all([nulo(ir),nulo(na)]);const g=await nulo(ge);await listo('suelo','luces');const r=await Promise.race([lejos,new Promise(s=>setTimeout(s,350))]);if(g&&!r){await mundo(n,h,g,null,null);delete MIR[n];FOTO[n]=2;invalidate();const [a,b]=await lejos;if(a)await mundo(n,h,g,a,b);else MIR[n]=TIE.mira(n,720,360);mueve('w');return}}
+  if(pri){pri=false;const lejos=Promise.all([nulo(ir),nulo(na)]);const g=await nulo(ge);await listo('suelo','luces');const r=await Promise.race([lejos,new Promise(s=>setTimeout(s,350))]);if(g&&!r){await mundo(n,h,g,null,null);delete MIR[n];FOTO[n]=2;invalidate();const [a,b]=await lejos;if(a)await mundo(n,h,g,a,b);else MIR[n]=await TIE.mira(n,720,360);mueve('w');return}}
   const [g,a,b]=await Promise.all([nulo(ge),nulo(ir),nulo(na)]);if(!g&&!a)throw Error('sin imagen a las '+h);await listo('suelo','luces');await mundo(n,h,g,a,b);for(const x of[g,a,b])if(x&&x.close)x.close();mueve('w')}
  // al dejar de mirar el día de hoy, o al empezar otra ventana de 24 horas
  const suelta=()=>{for(const o of[MIR,FL,IDX,PAS])for(const k in o)delete o[k]};

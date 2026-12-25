@@ -18,7 +18,9 @@ function camReset(){const v=fitV0();Object.assign(V,{lon:v.tg.lon,lat:v.tg.lat,d
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function flyTo(tg,d,a=V.az,e=V.inc){touched=true;fly={t0:performance.now(),dur:750,a:{...V},b:{lon:V.lon+vuelta(tg.lon-V.lon),lat:tg.lat,d,az:V.az+Math.atan2(Math.sin(a-V.az),Math.cos(a-V.az)),inc:e}};invalidate()}
 function zoomTo(key,tg,d,a,e){if(zb&&zb.key===key){const p=zb.prev;zb=null;flyTo(p,p.d,p.az,p.inc);touched=p.touched;return}zb={key,prev:{...V,touched}};flyTo(tg,d,a,e)}
-let DPR=1;function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;DPR=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));CM.w=w;CM.h=h;{const q=sitio0();CM.cx=q.x;CM.cy=q.y}cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.width=w+'px';cv.style.height=h+'px';if(!touched)camReset();invalidate()}
+let DPR=1;function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;DPR=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));CM.w=w;CM.h=h;box.parentElement.classList.toggle('estr',!PM()&&w<780);
+ // si en una ventana estrecha los botones de arriba ocupan dos filas, la hoja del calendario baja
+ {const b=box.parentElement.querySelector('.ctls .ctl').getBoundingClientRect().bottom-box.getBoundingClientRect().top+9;CALD.style.top=b>62?Math.round(b)+'px':''}{const q=sitio0();CM.cx=q.x;CM.cy=q.y}cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.width=w+'px';cv.style.height=h+'px';if(!touched)camReset();invalidate()}
 new ResizeObserver(size).observe(box);
 // lleva el punto g de la Tierra a la posición (x, y) de la pantalla, girando el globo; el norte se queda donde está
 function lleva(g,x,y){for(let i=0;i<7;i++){camara(V);const c=aTierra(x,y,true);if(!c)return;const [a,b]=lola(c),[e,f]=lola(g),k=i<2?1:.7,dl=vuelta(e-a)*k,dt=(f-b)*k;if(Math.abs(dl)+Math.abs(dt)<1e-5)break;V.lon=vuelta(V.lon+cl(dl,-40,40));V.lat=cl(V.lat+cl(dt,-30,30),-86,86)}camara(V)}

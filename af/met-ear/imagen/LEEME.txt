@@ -59,6 +59,7 @@ Cómo se hicieron las redes (carpeta red/). Aprenden de los cinco días guardado
   python3 red/entrena.py A 32 16 30000 '' $RED/A.json;  python3 red/entrena.py B 32 16 30000 '' $RED/B.json
   python3 red/mira.py $RED/A.json $RED/B.json AAAAMMDD 0 12      para compararlas con el mapa bueno
   python3 red/pesa.py $RED/A.json $RED/B.json redes.json
-rasgos.py calcula lo que ve la red igual que los programas RA y RB de vivo.js: si se cambia uno, hay que cambiar el otro.
+rasgos.py calcula lo que ve la red igual que los programas RA y RB de vivo.js: si se cambia uno, hay que cambiar el otro. Un matiz: en RB, la imagen de color natural no se usa donde está quemada, y eso ahora solo cuenta con el Sol bajo; la red B se entrenó cuando contaba siempre, y dejaba un borde claro alrededor de los mantos de nubes bajas. El error frente a los mapas buenos es el mismo.
+Los pesos van a la tarjeta en un bloque de variables (UBO), no sueltos: son 337 vectores, y muchos móviles solo admiten 224 o 256 sueltos.
 
 Pruebas: af/t/met-ear_hoy.js (el día de hoy), met-ear_beh.js (los días guardados) y met-ear_tac.js (móvil). Lo que la página pide fuera lo sirve met-ear_red.js.
