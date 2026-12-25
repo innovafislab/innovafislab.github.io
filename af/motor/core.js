@@ -145,7 +145,7 @@ let MDAQ=null;function medirAqui(o){const e=document.createElement('div'),W={on:
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide();else if(MDAQ)MDAQ.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques; dcl: ver «el doble clic», más abajo
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
@@ -160,7 +160,7 @@ const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0
 box.addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
  if(PTR.size>=2){if(down&&down.d&&down.d.end)down.d.end();mode='pinch';touched=true;pd0=pdist();pm0=pmid();foco(...pm0);return}
- down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;
+ down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;dclToma(k,h,e);
  if(left&&K&&K.grab){const d=K.grab(h,e);if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';if(mode==='pan'){const p=h?h.point:enMesa_(e.clientX,e.clientY);if(p)ancla(p)}box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
@@ -182,7 +182,15 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();zoomA(e.clientX,e.clientY,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)));touched=true;invalidate(true)},{passive:false});
-box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
+// El doble clic acerca la vista donde no hay nada que pulsar. Encima de una tecla, un botón, un mando o cualquier pieza que responda a un toque, dos pulsaciones seguidas son dos pulsaciones y la vista no se mueve (Rubén, 25 dic 2026, para todas las prácticas). Cuenta dónde cayó cada una de las dos: la primera puede haberse llevado la pieza
+// KEYS[k].dcl, para lo que no sigue esa regla: 1, o h=>… que lo diga, si ahí el doble clic sí acerca (la caja de un cronómetro, que responde a un toque pero no es un botón; con des:1, sus dos toques se deshacen); 0, un mando que solo se arrastra, sin toque: tampoco acerca
+// Con el dedo, lo que en la imagen mide menos de 30 puntos no se puede pulsar a propósito: si la vista no está ya de cerca, dos toques la acercan
+const DCL=[],dclSi=(k,h)=>{const K=k&&KEYS[k];return !K||(K.dcl===undefined?!K.tap:!!(typeof K.dcl==='function'?K.dcl(h):K.dcl))},
+ dclCerca=()=>!!zb&&(fly?fly.b.tg:TG).distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&(fly?fly.b.dist:dist)<zb.d*1.7,
+ dclMide=k=>{let m=0;const p=V3();for(const q of PICK){if(q.userData.k!==k)continue;const g=q.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,X=[],Y=[];for(let i=0;i<8;i++){p.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(q.matrixWorld).project(CAM);X.push(p.x);Y.push(p.y)}m=Math.max(m,Math.min((Math.max(...X)-Math.min(...X))*box.clientWidth,(Math.max(...Y)-Math.min(...Y))*box.clientHeight)/2)}return m},
+ dclToma=(k,h,e)=>{DCL.push([dclSi(k,h)||e.pointerType==='touch'&&!dclCerca()&&dclMide(k)<30,e.clientX,e.clientY]);if(DCL.length>2)DCL.shift()};
+box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30)){DSH=null;return}
+ const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
