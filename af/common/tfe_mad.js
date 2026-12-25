@@ -1,5 +1,5 @@
 /* ================= la mesa de madera clara del laboratorio de Termodinámica (...MADERA, en tfe_tono.js) ================= */
-// Tablero de listones de 46 mm, barnizado, con el canto de goma negra. El dibujo se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. Sirve con los dos motores. Va en mods detrás de phy.js y de tfe_panel.js; con el de Cuántica, detrás de cua_foco.js
+// Tablero de listones de 46 mm, barnizado, con el canto de goma negra. El dibujo se hace una sola vez, en una textura del tamaño de la mesa; de cerca se le suman el poro y los espejuelos. Sirve con los dos motores. Va en mods detrás de phy.js y de tfe_lab.js; con el de Cuántica, detrás de cua_foco.js
 const MADT=(()=>{const n=v=>v.toFixed(5),v3=a=>'vec3('+a.map(n).join(',')+')',W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,w=Math.min(R3.capabilities.maxTextureSize,COARSE?1536:2560),
  rt=new THREE.WebGLRenderTarget(w,Math.round(w*D/W),{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.MirroredRepeatWrapping,wrapT:THREE.MirroredRepeatWrapping,generateMipmaps:true,depthBuffer:false,stencilBuffer:false,anisotropy:ANI}),
  // cada listón, de tablas de 34 a 64 cm, con su tono y su veta; rgb: la raíz del color; a: la aspereza

@@ -1,3 +1,3 @@
-/* ================= la escena: mesa de madera clara de canto negro y pared de paneles ================= */
+/* ================= la escena: mesa de madera clara de canto negro y, detrás, el laboratorio ================= */
 //@@FILE tfe_tono.js
-const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:470,...MADERA,panel:{x:.05,y:.100,t:[[.86,.196]]}};
+const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:470,...MADERA,lab:{az:60}};

@@ -407,7 +407,7 @@
    0.125,
    0.02
   ],
-  "js": "for(let i=0;i<30;i++)__app.paso(.05);window.__frz=true;__app.SC.traverse(o=>{const m=o.material;if(m&&m.vertexShader&&m.vertexShader.includes('+vec3(uT')){o.visible=false;m.uniforms.uT.value.set(99,99)}});",
+  "js": "for(let i=0;i<30;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
   "crop": [
    90,
