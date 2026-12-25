@@ -8,21 +8,6 @@ const CMG={R:HC.R,y:HC.y,hb:.0470,w:.0260};CMG.yb=CMG.y-CMG.w-CMG.hb/2;CMG.zb=Ma
 const cmN=mat('#1d1d1e',.50,0,{grain:.000046,gs:.020,cloud:.05,scr:.05,dust:.01,id:'cmn',after:GRIS});
 // los pomos de los tacos, de plástico gris
 const cmP=mat('#807f7b',.48,.04,{grain:.000024,gs:.018,cloud:.22,scr:.30,id:'cmp'});
-// El devanado, como en las fotos: hilos iguales, uno al lado de otro, esmaltados en granate. Cada luz de la sala (la ventana y dos tubos del techo) sale como un destello que cruza todo el haz, allí donde el hilo queda de través al reflejo; entre uno y otro, el rojo oscuro del esmalte. uv.x: número de hilo; uv.y: metros a lo largo
-// Mientras algo se mueve, los hilos vistos de lejos se funden antes, para que no hagan aguas; en la foto fina (FINO) se ven todos
-const hiloC=()=>{const W=.955;return mat('#8a2415',.20,.86,{id:'hlc',uv:true,dust:.010,uniforms:{uFi:FINO},head:'uniform float uFi;uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;',frag:`
-vec3 hN=normal,oT=normalize(cross(vec3(1.,0.,0.),vOP-vec3(0.,${HC.y.toFixed(4)},0.))),hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*cross(oT,normalize(vON)));
-float hu=vUU.x+(texture2D(tN,vec2(vUU.y*.42,vUU.x*.013)).g-.5)*.16,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(mix(.22,.40,uFi),mix(.46,.86,uFi),hp);
-float hq=(fract(hu)*2.-1.)/${W.toFixed(3)},ht=clamp(hq,-.985,.985),hc=sqrt(1.-ht*ht);normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);float hg=texture2D(tN,vec2(vUU.y*.9,vUU.x*.021)).g;
-{float s=texture2D(tN,vec2(vUU.y*9.+hr,hr)).r;diffuseColor.rgb*=mix(1.,.90+.16*hr+.06*(s-.5),1.-smoothstep(.12,.40,hp))*(.94+.12*hg);roughnessFactor*=mix(1.02,.90+.20*hr,1.-hf);}
-// entre hilo e hilo, la sombra
-float hin=1.-smoothstep(1.-min(.9,hp*1.3),1.+hp*1.3,abs(hq)),hv=mix(hin,.94,hf);diffuseColor.rgb=mix(vec3(.010,.0025,.002),diffuseColor.rgb,hv);diffuseColor.rgb*=mix(vec3(1.),vec3(1.25,1.7,1.9),hf);totalEmissiveRadiance+=hf*(.25+clamp(IR.a,0.,1.))*vec3(.0060,.0040,.0030);metalnessFactor*=hv;roughnessFactor=mix(.6,roughnessFactor,hv);
-float hs=mix(.03+.97*smoothstep(.22,.92,hc),.72,hf);hs=mix(.10,hs,hv);diffuseColor.rgb=mix(pow(diffuseColor.rgb,vec3(1.15)),diffuseColor.rgb,mix(hc,.7,hf));IR*=vec4(vec3(hs),hs);cuF=hv*mix(.55+.45*smoothstep(.2,1.,hc),.86,hf)*(.88+.24*mix(hr,hg,hf));cuA=hA;cuN=hN;`,
- rad:`if(hf>.01){vec3 r=vec3(0.);float W=0.;for(int i=0;i<7;i++){float t=(float(i)-3.)*.29,c=sqrt(1.-t*t);vec3 n=normalize(hN*c+hA*t);r+=radi(geometry.viewDir,n,material.specularRoughness)*c;W+=c;}radiance=mix(radiance,r/W,hf);}`,
- after:`{float L=max(radiance.r,max(radiance.g,radiance.b));radiance*=vec3(1.12,.60,.52)*mix(.80,1.10,smoothstep(.35,2.6,L));vec3 T=normalize(cross(cuA,cuN)),V=geometry.viewDir;float s=0.;
-#define FRC(l,w,k) {vec3 H=normalize((viewMatrix*vec4(l,0.)).xyz+V);float a=dot(H,T)/w,b=dot(H,cuA)/.95,c=max(dot(H,cuN),.04);s+=k*(exp(-(a*a+b*b)/(c*c))+.10*exp(-(a*a*.16+b*b)/(c*c)))*step(.04,dot(H,cuN));}
-FRC(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.120,3.6)FRC(vec3(-.180,.930,.320),.070,5.0)FRC(vec3(.520,.800,-.100),.075,3.8)
-{float q=smoothstep(.9,5.2,s);radiance+=mix(vec3(1.10,1.15,.95),vec3(1.05,3.6,2.7),q)*s*cuF*(.25+.75*clamp(IR.a,0.,1.));}}`})};
 const G_PMG=lathe([[0,0],[.0076,0],[.0076,.0066],[.0066,.0078],[0,.0080]],.0007,44,{mod:KN(24,.045),r0:.0072});
 // o.cl: clavijas puestas en los bornes: {1: [color, salida], 2: …}
 const HAZ={R:HC.R,n:14,c:13,d:.00170,q:.833},G_HIL=aroHil(HAZ);
