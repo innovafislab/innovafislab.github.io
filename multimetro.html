@@ -296,7 +296,7 @@ main.wrap,.wrap{max-width:1240px!important}
   var PADS = {
     A1: { x: 240, y: 124, n: "A", l: "A" }, B: { x: 370, y: 124, n: "B", l: "B", r: 1 },
     C: { x: 590, y: 124, n: "C", l: "C" }, G: { x: 240, y: 256, n: "G", l: "G" }, G2: { x: 590, y: 256, n: "G", l: "G" },
-    P: { x: 240, y: 368, n: "P", l: "P" }, Q: { x: 370, y: 368, n: "Q", l: "Q", r: 1 }, S: { x: 590, y: 368, n: "S", l: "S" }, N: { x: 240, y: 468, n: "N", l: "N" },
+    P: { x: 240, y: 368, n: "P", l: "P" }, Q: { x: 370, y: 368, n: "Q", l: "Q", r: 1 }, S: { x: 590, y: 368, n: "S", l: "S" }, N: { x: 240, y: 468, n: "N", l: "N" }, N2: { x: 590, y: 468, n: "N", l: "N", d: -26 },
     K1: { x: 50, y: 566, n: "K1", l: "" }, K2: { x: 210, y: 566, n: "K2", l: "" }, L1: { x: 270, y: 566, n: "L1", l: "" }, L2: { x: 400, y: 566, n: "L2", l: "" },
     M1: { x: 460, y: 566, n: "M1", l: "+" }, M2: { x: 620, y: 566, n: "M2", l: "" },
     TP: { x: 152, y: 124, n: "A", l: "", t: 1 }, TN: { x: 152, y: 228, n: "G", l: "", t: 1 }, T1: { x: 152, y: 368, n: "P", l: "", t: 1 }, T2: { x: 152, y: 452, n: "N", l: "", t: 1 }
@@ -490,7 +490,7 @@ main.wrap,.wrap{max-width:1240px!important}
   function foto(f, x, y, w, h, extra) { return '<image href="' + DIR + f + '.webp" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (extra || "") + "/>"; }
   function pad(id) {
     var p = PADS[id];
-    return p.l ? '<text x="' + (p.x + (p.r ? 16 : -15)) + '" y="' + (p.y - 13) + '" text-anchor="middle" font-size="20" ' + MATH + ' fill="' + INK + '">' + p.l + "</text>" : "";
+    return p.l ? '<text x="' + (p.x + (p.d || (p.r ? 16 : -15))) + '" y="' + (p.y - 13) + '" text-anchor="middle" font-size="20" ' + MATH + ' fill="' + INK + '">' + p.l + "</text>" : "";
   }
   function lbl(x, y, name, val, anchor) {
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "start") + '" font-size="18" ' + SANS + ' fill="' + INK + '"><tspan font-weight="700">' + name + '</tspan><tspan x="' + x + '" dy="20" font-size="16" fill="#46505c">' + val + "</tspan></text>";
@@ -564,16 +564,16 @@ main.wrap,.wrap{max-width:1240px!important}
     var h = foto("poli", 818, 0, 422, 656) + '<svg id="kn" x="939" y="268" width="184" height="184" viewBox="0 0 184 184">' + foto("rueda", 0, 0, 1104, 736) + "</svg>";
     var g = "";
     for (var i = 0; i < 4; i++) {
-      var x0 = 950 + i * 54, y0 = 78, sp = segPoly(x0, y0);
+      var x0 = 928 + i * 51, y0 = 81, sp = segPoly(x0, y0);
       g += '<g transform="skewX(-6) translate(' + (y0 + 35) * Math.tan(6 * Math.PI / 180) + ' 0)">';
       ["a", "b", "c", "d", "e", "f", "g"].forEach(function (k) { g += '<polygon id="sg' + i + k + '" points="' + pts(sp[k]) + '"/>'; });
       g += '<circle id="sg' + i + 'p" cx="' + sp.dp[0] + '" cy="' + sp.dp[1] + '" r="3.4"/></g>';
     }
     // la sombra de las cifras cae un poco más abajo, en el fondo de la pantalla
-    h += '<g class="cif">' + g + '<rect id="lcdMinus" x="912" y="109" width="24" height="7" rx="2"/>';
-    h += '<text id="lcdAC" x="894" y="80" font-size="15" font-weight="700" ' + SANS + ' fill="#1d241c">AC ~</text><text id="lcdDC" x="894" y="80" font-size="15" font-weight="700" ' + SANS + ' fill="#1d241c">DC ⎓</text>';
-    h += '<text id="lcdHold" x="1118" y="80" font-size="14" font-weight="700" ' + SANS + ' fill="#1d241c">HOLD</text>';
-    h += '<text id="lcdUnit" x="1170" y="158" text-anchor="end" font-size="22" font-weight="700" ' + SANS + ' fill="#1d241c"></text></g>';
+    h += '<g class="cif">' + g + '<rect id="lcdMinus" x="900" y="112.500" width="21" height="7" rx="2"/>';
+    h += '<text id="lcdAC" x="892" y="77" font-size="15" font-weight="700" ' + SANS + ' fill="#1d241c">AC ~</text><text id="lcdDC" x="892" y="77" font-size="15" font-weight="700" ' + SANS + ' fill="#1d241c">DC ⎓</text>';
+    h += '<text id="lcdHold" x="1130" y="77" font-size="14" font-weight="700" ' + SANS + ' fill="#1d241c">HOLD</text>';
+    h += '<text id="lcdUnit" x="1134" y="150" font-size="21" font-weight="700" ' + SANS + ' fill="#1d241c"></text></g>';
     h += '<path d="M884 58 H1040 L968 166 H884 Z" fill="url(#gVid)"/>';
     h += '<g id="holdBtn" class="click" role="button" tabindex="0" aria-label="Retener la lectura (HOLD)"><rect class="swbase" x="874" y="190" width="78" height="30" rx="9" fill="transparent"/><text x="913" y="210" text-anchor="middle" font-size="13" font-weight="700" ' + SANS + ' fill="#f1f3f5">HOLD</text></g>';
     h += '<text x="1188" y="203" text-anchor="end" font-size="12" font-weight="700" letter-spacing=".1em" ' + SANS + ' fill="#5b6676">MULTÍMETRO DIGITAL</text>';
