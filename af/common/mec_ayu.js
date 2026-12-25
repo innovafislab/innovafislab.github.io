@@ -15,8 +15,8 @@ function ayMonta(Z,o={}){const AP={},L={},VI={},TR={},N=AYZ.nombres(),b=q=>({es:
  let t0=0,s0='';{const f=insDraw;insDraw=(...a)=>{const g=A.on&&VI[A.act];if(g){const s=A.act+g(),t=performance.now();if(s!==s0&&t-t0>40){t0=t;s0=s;A.rehaz()}}return f(...a)}}
  // con una ventana de medir abierta, tampoco se ve el texto
  {const e=document.createElement('style');e.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(e)}
- // un recuadro de lectura que queda debajo del de la ayuda se oculta, y tampoco se dibuja su imagen, que va en el lienzo
- new MutationObserver(M=>{let c=false;for(const m of M)if(m.target.nodeName==='FIGURE'){const t=m.target.classList.contains('tapado');for(const q of m.target.querySelectorAll('.rz'))if(t!==!!q._ay){q._ay=q._off=t;c=true}}if(c){INS.v=-1;invalidate()}}).observe(box,{subtree:true,attributes:true,attributeFilter:['class']});
+ // un recuadro de lectura que queda debajo del de la ayuda se borra de la imagen (rectIn, en core.js), y vuelve al destaparse: hay que volver a dibujar
+ new MutationObserver(M=>{if(M.some(m=>(m.oldValue||'').includes('tapado')!==m.target.classList.contains('tapado'))){INS.v=-1;invalidate()}}).observe(box,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
  return A}
 // lo que se dibuja por delante de todo se señala aunque haya algo delante: su zona se acerca a la cámara, que la ve igual. en: el grupo; f(): lo que va detrás de su matriz
 const ayCerca=(en,f)=>{const I=new THREE.Matrix4(),F=new THREE.Matrix4(),k=.3;return ()=>{const c=CAM.position,E=en.matrixWorld;F.set(k,0,0,c.x*(1-k),0,k,0,c.y*(1-k),0,0,k,c.z*(1-k),0,0,0,1);const m=I.copy(E).invert().multiply(F).multiply(E);return f?m.multiply(f()):m}};
