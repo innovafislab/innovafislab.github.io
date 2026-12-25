@@ -17,7 +17,7 @@ const lluvia=()=>s1(S.n*.2),s1=v=>v.toFixed(1).replace('.',','),mmss=t=>{t=Math.
 // t: pluviómetro, con su trípode, su vaso y su cabezal [x, z, giro]; c: bomba; g: lámina, en la pared [x, y, tamaño]; n: por dónde sale el cable de la red. v: por dónde van los tubos y los cables: w(x, y, z), un punto dado desde el pluviómetro (y = null: en la mesa); c(x, z), uno de la mesa dado desde la bomba, o c(x, z, y)
 const sale=(e,l)=>[e.p.x+e.d.x*l,e.p.z+e.d.z*l],ZPA=TBL.z0-.11;
 // el que sube por la varilla, sujeto con sus bridas, aparta la nuez y entra en el codo del cabezal
-const VAR=w=>[w(-.0118,.150,-.1600),w(-.0110,.200,-.1600),w(-.0110,.265,-.1600),w(-.0110,.330,-.1600),w(-.0196,.440,-.1660),w(-.0230,.500,-.1590),w(-.0186,.5420,-.1230),w(-.0070,.5590,-.0720)],ENG=(w,l)=>[w(l*.0740,null,.0960),w(l*.0540,.0220,.0745)],CON=c=>[c(.1540,.074,.044),c(.1660,.090,.014)];
+const VAR=w=>[w(-.0118,.150,-.1600),w(-.0110,.200,-.1600),w(-.0110,.265,-.1600),w(-.0110,.330,-.1600),w(-.0196,.440,-.1660),w(-.0230,.500,-.1590),w(-.0186,.5420,-.1230),w(-.0070,.5590,-.0720)],ENG=(w,l)=>[w(l*.0770,null,.0990),w(l*.0540,.0230,.0750),w(l*.0480,.0560,.0685)],CON=c=>[c(.1540,.074,.044),c(.1660,.090,.014)];
 const LAY={S:{t:[.170,-.040,.0],l:-1,c:[-.182,.085,.10],g:[-.222,.348,1],n:-.300,
   v:{i:(A,Z,w,c)=>[c(.0740,.052),c(.106,.082),c(.166,.094),w(-.1120,null,.1120),...ENG(w,-1)],
    o:(A,Z,w,c)=>[c(.1290,.044),c(.156,.060),c(.192,.034),c(.202,-.030),w(-.142,null,-.120),w(-.078,.052,-.164),w(-.0330,.095,-.1610),...VAR(w)],
@@ -59,8 +59,9 @@ function paso(dt){dt=Math.min(dt,.1);let mv=false,viv=false;const s=S;
  // las gotas se dibujan treinta veces por segundo: basta para verlas caer, y cuesta la mitad
  if(agua(dt)){AGT+=dt;if(AGT>.028){AGT=0;mv=true}else viv=true}
  if(AUGON){const q=D.q*1e-6,on=s.f===1;HIL.pon(0,LU.bo,LU.py-.0030+(PS===LU.TH*s.l?Math.sqrt(2*s.m*1e-6/.0386/1.733):0),0,on?Math.sqrt(q/(Math.PI*.75)):0);ABA.pon(s.l,LU.TH,PS===LU.TH*s.l?s.m:0)}else{HIL.visible=ABA.visible=false}
- // rotor de la bomba: 1,6 mL por vuelta
- {const w=s.f===1&&s.vel?Math.min(2.4,D.q/1.6*(FVE[s.vel]||1)):0;if(w){GI+=dt*w*2*Math.PI;BOM.gira(GI);viv=true}SO.w=w}
+ // la bomba: lo que gira el rotor, el agua que avanza por los tubos
+ {const w=s.f===1&&s.vel?Math.min(2.4,D.q/BOR.VR*(FVE[s.vel]||1)):0;if(w){GI+=dt*w*2*Math.PI;BOM.gira(GI);HTU.anda(dt*w*BOR.VR*1e-6/(Math.PI*TUI*TUI));viv=true}SO.w=w}
+ if(tinta(dt))mv=true;
  if(BOM.paso(dt))mv=true;CT+=dt;if(CT>.12||s.vel>1){CT=0;if(lee())refresca()}return mv?true:viv?2:false}
 const lee=()=>BOM.L.set(S.on?[TRE[S.T],S.d,mmss(S.s),lluvia()].join('|'):'off');
 /* ================= vistas y piezas que se manejan ================= */
@@ -69,16 +70,20 @@ function applyState(){BOM.T.pon(S.T);BOM.D.pon(S.d);BOM.R.pon(S.on);BOM.luz(S.on
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.q>.98&&x.q<1.02))return;LAB={q:+x.q};S=Object.assign(nuevo(),{T:Math.round(f('T',0,5,3)),d:Math.round(f('d',5,60,30)),f:Math.round(f('f',0,2,0)),s:f('s',0,3600,0),m:f('m',0,3.999,1),l:s.l<0?-1:1,n:Math.round(f('n',0,1000,0)),k:f('k',.93,1.07,1),vel:[0,1,10,60].includes(s.vel)?s.vel:1,on:s.on===0?0:1});if(S.s>S.d*60)S.s=S.d*60}
 const enT=(x,y,z)=>V3(x,y,z).applyMatrix4(TOR.matrixWorld),enC=(x,y,z)=>hacia(mul(BOM.W,BOM.F),x,y,z),yC=()=>BOM.g.rotation.y,yT=()=>TOR.rotation.y;
-const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0),.58,yC(),.14]},plu:{dbl:()=>AUGON?[enT(0,.268,0),.44,yT()+.08,.40]:[enT(0,.300,0),.58,yT()+.10,.24]},cab:{dbl:()=>[enT(0,.530,0),.42,yT()+.2,.12]},vas:{dbl:()=>[enT(0,.090,0),.46,yT()-.1,.18]},bot:{tap:marcha,dbl:vMan,des:1},red:{tap:()=>setOn(!S.on),dbl:vMan,des:1},
+const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0),.58,yC(),.14]},plu:{dbl:()=>AUGON?[enT(0,.268,0),.44,yT()+.08,.40]:[enT(0,.300,0),.58,yT()+.10,.24]},cab:{dbl:()=>[enT(0,.530,0),.42,yT()+.2,.12]},cbz:{dbl:()=>[enC(BO.c[0]/1000,BO.c[1]/1000-.003,.018),.27,yC()+.10,.12]},vas:{dbl:()=>[enT(0,.090,0),.46,yT()-.1,.18]},bot:{tap:marcha,dbl:vMan,des:1},red:{tap:()=>setOn(!S.on),dbl:vMan,des:1},
  // la lámina, de frente; en apaisado, algo a la derecha de los botones y por debajo del panel
  lam:{dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LAM.k,ap=a>1,d=Math.max(.40*k/2/t/(ap?.86:1),.53*k/2/(t*a)),c=LAM.cen();if(ap)c.y+=.030*k;return [c,d,0,0]}}};
 mandoK('mT',BOM.T,{get:()=>S.T,set:setT,p:1,r:1},vMan);mandoK('mD',BOM.D,{get:()=>S.d,set:setD,p:1,r:5},vMan);
-tag(BOM.B,'bom');tag(BOM.rotor,'bom');tag(BOM.K,'bot');tag(BOM.R.B,'red');BOM.R.z.userData.k='red';BOM.R.B.mov=false;for(const b of[PLU.S,PLU.S0,PLU.S1,PLU.A,PLU.E,PLU.P,PLU.N,PLU.K,PLU.B])tag(b,'plu');tag(CAB_.B,'cab');tag(LAM.B,'lam');tag(VAS.K,'vas');
+tag(BOM.B,'bom');for(const q of[BOM.rotor,...BOM.rds])tag(q,'cbz');tag(BOM.K,'bot');tag(BOM.R.B,'red');BOM.R.z.userData.k='red';BOM.R.B.mov=false;for(const b of[PLU.S,PLU.S0,PLU.S1,PLU.A,PLU.E,PLU.P,PLU.N,PLU.K,PLU.B])tag(b,'plu');tag(CAB_.B,'cab');tag(LAM.B,'lam');tag(VAS.K,'vas');
 {const z=new THREE.Mesh(new THREE.CylinderGeometry(LU.rv,LU.rv,LU.hv,20,1).translate(0,LU.hv/2,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'vas',pick:true,noFit:true,noFis:true};TOR.add(z)}
+// y para tocar la cabeza de la bomba, una caja que no se ve
+{const z=new THREE.Mesh(new THREE.BoxGeometry(.0880,.1000,.0400).translate(BO.c[0]/1000,BO.c[1]/1000-.0050,.0200),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'cbz',pick:true,noFit:true,noFis:true};z.applyMatrix4(BOM.F);BOM.g.add(z)}
 const HLG={mT:[BOM.T.B],mD:[BOM.D.B]};
 /* ================= interior del pluviómetro (vista añadida) ================= */
 // Al cuerpo se le abre una ventana por delante: por ella se ven y se iluminan el embudo, el balancín y los desagües
 function augSync(on){if(PLU.abre(on))BAKE.re=BAKE.want=BAKE.sucio=true;sig()}
+// y el agua se tiñe de azul en todo el recorrido, también donde no se ve: por dentro del tubo de acero y del codo del cabezal
+function tinta(dt){const u=TIN.uAz,z=AUGON?1:0;if(u.value===z)return false;u.value=z>u.value?Math.min(1,u.value+dt*3):Math.max(0,u.value-dt*4);tine(VAS.W,u.value);tine(CAB_.W,u.value,2);VAS.och.visible=CAB_.och.visible=u.value>0;return true}
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'Retorno <i>T</i>',n:'Periodo de retorno',a:0,b:5,s:1,f:1,g:()=>S.T,w:setT,hl:'mT'}));
 mcSl(()=>({l:()=>'Duración <i>t</i>',n:'Duración del episodio',a:5,b:60,s:1,f:1,g:()=>S.d,w:setD,hl:'mD'}));
