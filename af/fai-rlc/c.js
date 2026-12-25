@@ -167,3 +167,5 @@ LNG.mas({'Circuito RLC: oscilaciones amortiguadas y resistencia crítica':'RLC c
 /* ================= las teclas y los mandos, vivos ================= */
 //@@FILE emo_viv.js
 {const f=deshaz;deshaz=d=>{vivDes(d);f(d);aparatos();pantalla()}}
+//@@FILE ayu.js
+API.AYU=AYU;API.sila=sila;
