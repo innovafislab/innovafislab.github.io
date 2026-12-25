@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -1229,6 +1230,25 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+// primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
+AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -1837,6 +1857,8 @@ function cronoA(par,m,k){const O={},B=O.B=new Body(par);B.push(m);const F=MX(0,0
  O.par=null;O.hora=false;O.set=t=>{O.t=t;if(O.hora){const d=new Date();return CHR.set(chrTxt(d.getHours()*60+d.getMinutes()+d.getSeconds()/100+.001))}return CHR.set(chrTxt(Math.min(5999.99,O.par===null?t:O.par)))};O.pulsa=i=>{O.bt[i].t=.16};O.paso=dt=>{let q=false;for(const b of O.bt){const z=b.t>0?.0016:0;b.t=Math.max(0,b.t-dt);if(b.g.position.z!==z){b.g.position.z=z;q=true}}return q||O.bt.some(b=>b.t>0)};O.set(0);return O}
 // lo que hacen sus pulsadores. f: {run(): si está en marcha; marcha(): lo pone en marcha o lo para; cero(): lo pone a cero}; dbl: a dónde se acerca la vista
 function cronoK(C,f,dbl){const h=(i,g)=>{const k='crb'+i;C.bt[i].z.userData.k=k;tag(C.bt[i].B,k);KEYS[k]={tap(){C.pulsa(i);g();C.set(C.t||0);if(typeof refresca==='function')refresca();mcSync();invalidate()},dbl,des:1}};h(1,()=>{if(C.hora)return;f.marcha()});h(0,()=>{if(C.hora)return;if(C.par!==null){C.par=null;return}if(f.run()){C.par=C.t;return}f.cero();C.t=0});h(2,()=>{C.hora=!C.hora})}
+// en el móvil de pie, la franja de los botones reserva toda la fila menos una rendija en el centro (fit.js), y lo más alto del montaje se metía en ella, debajo de un botón. Con dos puntos a los lados de su punta, a la misma altura, ya no cabe. o: la pieza
+const _CJ=new THREE.Box3(),flanco=o=>{if(!TALL)return [];_CJ.setFromObject(o);const x=(_CJ.min.x+_CJ.max.x)/2,z=(_CJ.min.z+_CJ.max.z)/2;return [-1,1].map(k=>V3(x+k*.045,_CJ.max.y,z))};
 // lo que cuelga de la pared. Desde detrás la pared no se ve, para no tapar el montaje; lo que cuelga de ella, tampoco: si no, quedaría en el aire
 function cuelga(G,z=TBL.z0-.11){const f=SC.onBeforeRender;SC.onBeforeRender=function(r,s,c,t){G.visible=!c.isPerspectiveCamera||c.position.z>z;f.call(this,r,s,c,t)}}
 /* ================= fuente regulada de continua, de 0 a 12 V y de 0 a 2 A ================= */
@@ -2057,6 +2079,7 @@ function consolaC(k){const O=apa(k),B=O.B=new Cuerpo(O.g),{W,H,D}=CO,F=O.F=cajaM
  {const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,Q(CO.t0)));g0.add(g);const K=O.K0=new Cuerpo(g);K.add(lathe([[0,.0002],[.0087,.0002],[.0087,.0058],[.0077,.0072],[0,.0075]],.0010,44),M.gre,AZ);K.done();let t=0;O.pulsa=()=>{t=.18};O.paso=dt=>{const z=t>0?-.0028:0;t=Math.max(0,t-dt);if(g.position.z!==z){g.position.z=z;return true}return t>0}}
  O.cen=()=>hacia(O.W,0,.110,0);return O}
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
+// Un aparato de medida, una sola explicación o casi: sus teclas y sus bornes van juntos, y no hay textos de soportes ni de cables (el profesor, 25 dic 2026)
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro. Lo que se ve a simple vista (un interruptor, un piloto, el cable de la red) no lleva texto: sale el de su aparato
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya
@@ -2073,6 +2096,8 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
  for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
 /* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
+// Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
+{const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
 /* ================= convección térmica: el montaje ================= */
@@ -2128,8 +2153,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2137,10 +2163,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
