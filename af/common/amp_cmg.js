@@ -25,8 +25,9 @@ FRC(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.120,3.6)FRC(vec3(-.180,.930,.3
 {float q=smoothstep(.9,5.2,s);radiance+=mix(vec3(1.10,1.15,.95),vec3(1.05,3.6,2.7),q)*s*cuF*(.25+.75*clamp(IR.a,0.,1.));}}`})};
 const G_PMG=lathe([[0,0],[.0076,0],[.0076,.0066],[.0066,.0078],[0,.0080]],.0007,44,{mod:KN(24,.045),r0:.0072});
 // o.cl: clavijas puestas en los bornes: {1: [color, salida], 2: …}
-function aro(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,y,hb,yb,zb}=CMG,{hx,y0:ty,li}=TIE,hl=hiloC(),prof=v=>hx-(v-ty)*li+.00005,inc=Math.atan(li);
- B.add(G_HAZ,hl,MX(0,y,0));B.add(G_TIE,cmN).add(rbox(.1120,.0060,.1620,.0011,.013,2),cmN,MX(0,.0036,0));for(const u of[-1,1])B.add(rbox(.0030,.0034,.1620,.0008,.02,1),cmN,MX(u*.0545,.0078,0)).add(rbox(.1070,.0034,.0030,.0008,.02,1),cmN,MX(0,.0078,u*.0795));
+const HAZ={R:HC.R,n:14,c:13,d:.00170,q:.833},G_HIL=aroHil(HAZ);
+function aro(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,y,hb,yb,zb}=CMG,{hx,y0:ty,li}=TIE,hl=hilMat('hlc',{...HAZ,ce:[0,y,0]}),prof=v=>hx-(v-ty)*li+.00005,inc=Math.atan(li);
+ B.add(G_HIL.g,hl,MX(0,y,0)).add(G_HIL.al,hilAl,MX(0,y,0));B.add(G_TIE,cmN).add(rbox(.1120,.0060,.1620,.0011,.013,2),cmN,MX(0,.0036,0));for(const u of[-1,1])B.add(rbox(.0030,.0034,.1620,.0008,.02,1),cmN,MX(u*.0545,.0078,0)).add(rbox(.1070,.0034,.0030,.0008,.02,1),cmN,MX(0,.0078,u*.0795));
  // taco del pie, con su pomo: ahí se une a otra bobina, que aquí no se pone
  {const v=.0540,X=-(prof(v)+.0040);B.add(rbox(.0240,.0170,.0270,.0016,.01,2),cmN,MX(X,v,.0170)).add(G_PMG,cmP,mul(MX(X-.0020,v,.0304),AZ))}
  // bloques: el de arriba, curvado con el aro; los de los lados, derechos, con su brazo y su pomo
@@ -38,7 +39,7 @@ function aro(k,o={}){const O=apa(k),B=O.B=new Cuerpo(O.g),{R,y,hb,yb,zb}=CMG,{hx
   rotulo(B,.0090,.0090,16,(x,W,H)=>{x.fillStyle='#e4e2da';x.fillRect(0,0,W,H);x.fillStyle='#23262a';tx(x,String(n),W/2,H/2+2.5,6.8,'center',700)},'cmb'+n,mul(F(b),MX((n===1?-1:1)*(zq+.0130),0,.00025)))}
  B.done();
  // la varilla atravesada cruza el devanado en z = 0: mientras tanto, el aro se transparenta. k: cuánto deja ver (0…1)
- O.vela=k=>{hl.transparent=k>0;hl.opacity=1-k;for(const q of B.casters)if(q.material===hl)q.renderOrder=k>0?.5:0};
+ {const H=[],A=[];O.g.traverse(q=>{if(q.material===hl)H.push(q);if(q.material===hilAl)A.push(q)});O.vela=k=>{hl.transparent=k>0;hl.opacity=(1-k)*(1-.35*k);for(const q of H)q.renderOrder=k>0?.5:0;for(const q of A)q.visible=k<=0}}
  O.j=n=>O.sal(O.cl[n]);O.eje=(x,h=0,z=0)=>hacia(O.W,x,y+h,z);O.cen=()=>O.eje(0);return O}
 /* ----- la sonda axial y su soporte -----
    Marco propio: la punta, sobre el origen, a CMG.y de la mesa; la varilla sale hacia +x. Mango gris de caja, casquillo niquelado, pinza con su varilla hacia delante, nuez negra, varilla cuadrada y pie de tonel */
