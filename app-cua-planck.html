@@ -1247,9 +1247,23 @@ function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000,G=W>.21,[ls,lb,lt]=G?[12,10,8
   rotulo(B,W-.0140,D-.0220,5,(x,a,b)=>{x.strokeStyle='rgba(8,9,24,.55)';x.lineWidth=.5;for(const u of[24,a-24])for(const v of[26,b-26]){x.beginPath();x.arc(u,v,11,0,7);x.stroke()}},'cir'+k,MX(0,H-.00285,-(D+.0170)/2,-Math.PI/2))}
  else{ // asa de estribo: un botón en cada costado y un arco de pletina por encima de la tapa
   const yp=H*.52,zp=-.0400,e=w+1.6,f=w+5.4,t=h+16.5,o=[[-f,yp*1000-3],[-f,t-5],[-f+1.5,t-1.5],[-f+5,t],[f-5,t],[f-1.5,t-1.5],[f,t-5],[f,yp*1000-3],[e,yp*1000-3],[e,t-7],[e-3,t-4.2],[-e+3,t-4.2],[-e,t-7],[-e,yp*1000-3]];for(const s of[-1,1])B.add(lathe([[0,-.0012],[.0218,-.0012],[.0218,.0040],[.0190,.0062],[0,.0070]],.0008,40),CU.ind,MX(s*(W/2-.0014),yp,zp,0,0,-s*Math.PI/2));B.add(cuExt(o.reverse(),.0170,.0012,2,[],.030),CU.ind,MX(0,0,zp-.0085))}}
-// espalda: tapa clara atornillada, rejilla, interruptor, portafusible y placa; (xr, yr): la toma de red, vista desde delante
-function espaldaIN(B,W,H,D,xr,yr,L,id,mt=CU.cla){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
- rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));B.add(lathe([[0,.0010],[.0076,.0010],[.0076,.0044],[.0066,.0054],[.0066,.0100],[.0056,.0112],[0,.0112]],.0006,28),M.pla,mul(MX(-xr+q*-.0330,yr,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-xr+q*-.0330,yr,.0110,0,0,.5));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
+// La espalda de una caja índigo, como la de la fuente del laboratorio (foto de su parte de atrás y manuales de las demás): una tapa clara a media altura, entre dos filas de ranuras; a la derecha, la toma de la red y, sobre ella, el interruptor; en el centro, la placa de datos
+// q: [x, y] de la toma, vista desde delante (RIG, en la caja grande; RIP, en la pequeña). L: renglones de la placa. o.fus: el fusible que lleva la propia toma: 1, encima; −1, debajo; nada, no lleva. o.par, o.F: el grupo en el que gira la tecla del interruptor y el sitio de la caja en él; sin ellos no hay interruptor. Devuelve la tecla
+CU.tra=mat('#e3e8ee',.50,0,{grain:.000030,gs:.026,cloud:.12,scr:.16,id:'tra'}); // clara: queda a contraluz
+const RIG=[-.0570,.0686],RIP=[-.0480,.0555],RIS=.0310; // RIS: del centro de la toma al del interruptor
+const G_IEC=(()=>{const o=[],c=(x,y,r,a,b,n)=>{for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*DEG;o.push([x+r*Math.cos(t),y+r*Math.sin(t)])}};c(21,0,5,-50.4,50.4,7);c(13.4,9.4,2.6,50.4,90,2);c(-13.4,9.4,2.6,90,129.6,2);c(-21,0,5,129.6,230.4,7);c(-13.4,-9.4,2.6,230.4,270,2);c(13.4,-9.4,2.6,270,309.6,2);return cuExt(o,.0026,.0005,1,[],.014)})();
+// interruptor de balancín, tumbado. m: su sitio en el cuerpo B; F: ese mismo sitio en el grupo par, donde va la tecla. pon(1): hundida por el lado de la raya
+function basculaIN(par,B,m,F){B.add(rbox(.0220,.0156,.0034,.0014,.006),CU.neg,mul(m,MX(0,0,.0004))).add(cuTaco(.0184,.0120,.0004),M.blk2,mul(m,MX(0,0,.0022)));const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(mul(F,MX(0,0,.0012)));par.add(o);o.add(g);const b=new Body(g);b.add(rbox(.0174,.0110,.0058,.0012,.006),CU.neg);
+ rotulo(b,.0150,.0090,16,(x,w,h)=>{x.strokeStyle='#eef0ee';x.lineWidth=.8;x.beginPath();x.moveTo(3.2,h/2-1.9);x.lineTo(3.2,h/2+1.9);x.stroke();x.beginPath();x.arc(w-3.7,h/2,1.8,0,7);x.stroke()},'bas',MX(0,0,.0030));b.done();return {g,B:b,o,pon:on=>{g.rotation.y=on?-.15:.15}}}
+// lo que se toca del interruptor: k, su clave en KEYS
+const basculaK=(R,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.0230,.0170,.0080).translate(0,0,.0030),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};R.o.add(m);tag(R.B,k)};
+function espaldaIN(B,W,H,D,q,L,id,o={}){const R=MX(0,0,-D,0,Math.PI),x=-q[0],y=q[1],n=Math.floor((W-.050)/.0082),l=H*.16,S=Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.8,l*1000]);let I=null;B.push(R);B.add(rbox(W*.877,H*.52,.0018,.0008,.024),CU.tra,MX(0,H*.483,.0004));for(const v of[H-.0050-l/2,.0050+l/2])rejIN(B,n*.0082,l+.002,S,'e'+Math.round(H*1000),MX(0,v,.0003));
+ B.add(G_IEC,CU.neg,MX(x,y,.0006));for(const s of[-1,1])tornC(B,mul(MX(x+s*.0212,y,.0032),AZ),.0019,'cruz',M.nik,s+x*40);
+ if(o.fus)B.add(rbox(.0310,.0112,.0026,.0012,.012),CU.neg,MX(x,y+o.fus*.0162,.0019)).add(rbox(.0264,.0072,.0020,.0006,.012),M.pla,MX(x,y+o.fus*.0165,.0036)).add(cuTaco(.0070,.0013,.0008),M.blk2,MX(x,y+o.fus*.0186,.0045));
+ if(o.par)I=basculaIN(o.par,B,MX(x,y+RIS,.0013),mul(o.F,R,MX(x,y+RIS,.0013)));placaC(B,.0620,.0360,L,'esp'+id,MX(-.0180,y-.0040,.0014));B.pop();return I}
+// la espalda gris de los aparatos que no son índigo: chapa atornillada, con su rejilla y su placa. xr, yr: la toma de red, vista desde delante
+function espaldaCH(B,W,H,D,xr,yr,L,id,mt){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
+ rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
 // cuatro patas de goma; y: altura del borde de abajo del frente
 const patasIN=(B,W,D,y)=>{for(const s of[-1,1])for(const z of[-.0200,-D+.0200])B.add(lathe([[0,-y+.0002],[.0082,-y+.0002],[.0094,-y+.0018],[.0094,.0010],[0,.0010]],.0010,28),M.gom,MX(s*(W/2-.0230),0,z))};
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
@@ -1394,23 +1408,25 @@ const marcaC=(x,X,Y,r,L,h=3.3)=>{x.lineWidth=.5;for(const [a,t] of L){const s=Ma
 function pulsaIN(par,B,m,F,mt,punto){B.add(ring(.0040,.0070,-.0004,.0016,.0005,34),CU.neg,mul(m,AZ)).add(ring(.0026,.0042,0,punto?.0060:.0030,.0005,28),CU.neg,mul(m,AZ));const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(F);par.add(o);o.add(g);const b=new Body(g);if(punto)b.add(cyl(.0025,.0010,.0096,.0005,24),CU.neg,AZ).add(rbox(.0022,.0022,.0004,.0001,.01),M.wht,MX(0,0,.0097));else b.add(cyl(.0039,-.0010,.0062,.0008,30),mt,AZ);b.done();return {g,B:b}}
 // escala de un mando del laboratorio: arco de a0 a a1 grados desde arriba, con rayas hacia fuera; L: [ángulo, rótulo o [base, exponente]]; q: radio de los rótulos
 function escIN(x,X,Y,r,a0,a1,L,q,h=3.7){x.lineWidth=.6;x.beginPath();x.arc(X,Y,r,(a0-90)*DEG,(a1-90)*DEG);x.stroke();for(const [a,t] of L){const s=Math.sin(a*DEG),c=-Math.cos(a*DEG);x.beginPath();x.moveTo(X+r*s,Y+r*c);x.lineTo(X+(r+1.9)*s,Y+(r+1.9)*c);x.stroke();if(Array.isArray(t))cuSup(x,t[0],t[1],'',X+q*s,Y+q*c+h*.36,h);else cuT(x,t,X+q*s,Y+q*c+h*.36,h)}}
+// el botón de un fusible automático lleva grabada su corriente, en amperios: t; z, su cara; a, giro del número
+const capF=(b,t,z,a=0,r=.0036)=>rotulo(b,2*r,2*r,40,(x,w,h)=>{x.save();x.translate(w/2,h/2);x.rotate(a);x.fillStyle='#e9ebe7';cuT(x,t,0,t.length>1?1.15:1.5,t.length>1?3.2:4.2,'center',600);x.restore()},'cf'+t+Math.round(a),MX(0,0,z)),cap03=(b,z,a)=>capF(b,'0.3',z,a);
 /* ----- fuente: continua de 0 a 12 V y 2 A, y alterna de 6 y 12 V ----- */
 const FSK={a0:[-71,27],a6:[-51,27],a12:[-31,27],dp:[30.5,27],dn:[50,27]},FBO=[-71,86],FMA=[[15,84.5],[65.5,84.5]];
-function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Fuente de alimentación','230 V ~  50/60 Hz','Fusible  T 1 A','90 VA'],'e'+id);for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
- // disyuntor: casquillo negro y su botón
+function fuenteIN(par,id='fu'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...FSK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);O.red=espaldaIN(B,IN.W,IN.H,IN.D,RIP,['Fuente regulada 0…12 V','230 V ~  50/60 Hz','68 VA'],'e'+id,{par:g,F:inM});for(const [k,c] of[['a0',CU.neg],['a6',CU.neg],['a12',CU.neg],['dp',CU.roj],['dn',M.blu]])sockIN(B,MX(mm(FSK[k][0]),mm(FSK[k][1]),CUZ),c);
+ // fusible automático: casquillo negro y su botón, con su corriente grabada, como en el del laboratorio. No es el interruptor, que está detrás: solo sale si ha saltado
  {const q=mul(MX(mm(FBO[0]),mm(FBO[1]),CUZ),AZ);B.add(lathe([[0,-.0002],[.0080,-.0002],[.0080,.0020],[.0070,.0032],[.0052,.0034],[.0050,.0060],[0,.0060]],.0006,40),CU.neg,q)}
  cuRot(B,.180,.126,9,(x,w,h)=>{const X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle='#22262b';cuT(x,s,X(a),Y(b),z,al,q)};inR(x,X(-86.4),Y(55),69.4,39);inR(x,X(11),Y(55),58,39);for(const [a,b] of FMA){inC(x,X(a),Y(b),9.7);inR(x,X(a)-2.4,Y(b-4),4.8,19,.1)}inR(x,X(12.6),Y(65.6),55.3,4.8,.1);inR(x,X(37.6),Y(62),4.8,8,.1);x.fillStyle=x.strokeStyle='#22262b';
   t('Fuente regulada',-78,124.8,4.6,'left',700);t('0…12 V de continua',-78,119,4.6,'left',700);t('Encendido',-70.4,104.8,3.9);
   escIN(x,X(FMA[0][0]),Y(FMA[0][1]),14,-137,137,['0','2','4','6','8','10','12'].map((s,i)=>[-135+45*i,s]),19,3.9);escIN(x,X(FMA[1][0]),Y(FMA[1][1]),14,-137,137,['0','0,2','0,4','0,6','0,8','1','1,2','1,4','1,6','1,8','2'].map((s,i)=>[-135+27*i,s]),19,3.6);t('V',29.6,64.8,4);t('A',80.2,64.8,4);
   t('CA',-51,49.8,4.2);t('máx. 5 A',-51,44,4);t('0',-71,36.4,4);t('6 V ∼',-51,36.4,4);t('12 V ∼',-31,36.4,4);t('CC',40,49.8,4.2);t('0…12 V ⎓  0…2 A',40.2,37,3.9);t('+',20.6,25.2,5.4);t('−',60,25.2,5.4)},id,MX(0,IN.H/2,CUZ+.0002));
- B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...FBO));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0038,.0040,.0112,.0006,26),CU.neg,AZ).add(rbox(.0024,.0024,.0004,.0001,.01),M.wht,MX(0,0,.0113));b.done();O.btn={g:q,B:b}}B.done();
+ B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...FBO));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0038,.0040,.0112,.0006,26),CU.neg,AZ);cap03(b,.01125,Math.PI/2);b.done();O.btn={g:q,B:b}}B.done();
  O.led=[LEDO,LEDV].map(c=>{const b=new Body(g);ledAt(b,inX(-70.4,113.4),c,.0016);return b.done()});O.lim=[LEDO,LEDR].map(c=>{const b=new Body(g);ledAt(b,inX(65.5,109.8),c,.0016);return b.done()});
  O.k=FMA.map(p=>mandoIN(g,inX(...p),.0072,.0150));
  // v, a: tensión y corriente de los mandos; on; lim: limitada por la corriente
- O.pon=(on,lim)=>{O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.lim[0].g.visible=!lim;O.lim[1].g.visible=!!lim};O.pon(1,0);O.ang=[v=>-(v/12*270-135)*DEG,a=>-(a/2*270-135)*DEG];return O}
+ O.pon=(on,lim)=>{O.red.pon(on);O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.lim[0].g.visible=!lim;O.lim[1].g.visible=!!lim};O.pon(1,0);O.ang=[v=>-(v/12*270-135)*DEG,a=>-(a/2*270-135)*DEG];return O}
 /* ----- amplificador de medida. vj: el modelo antiguo, con el frente liso ----- */
 const ASK={bnc:[-69,27],in:[-40.7,27],gnd:[-21.3,27],op:[47.7,27],on:[66.6,27]},ABT=[-69.5,71.5],AMA={mode:[-40.5,71.5],zero:[-6,71.5],gain:[29,71.5],tau:[66.8,71.5]},AAN={mode:i=>i?14:-14,gain:i=>-77.5+31*i,tau:i=>-55+27.5*i};
-function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);espaldaIN(B,IN.W,IN.H,IN.D,-.052,.044,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  T 50 mA','10 VA'],'e'+id);
+function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:inM,sk:k=>inX(...ASK[k])};B.push(inM);cajaIN(B,IN.W,IN.H,IN.D);patasIN(B,IN.W,IN.D,IN.Y);O.red=espaldaIN(B,IN.W,IN.H,IN.D,RIP,['Amplificador de medida','230 V ~  50/60 Hz','Fusible  M 0,125 A','6 VA'],'e'+id,{par:g,F:inM,fus:1});
  for(const [k,c] of[['in',CU.ama],['gnd',M.wht],['op',CU.ama],['on',M.wht]])sockIN(B,MX(mm(ASK[k][0]),mm(ASK[k][1]),CUZ),c);bncAt(B,MX(mm(ASK.bnc[0]),mm(ASK.bnc[1]),CUZ-.0002));
  B.add(ring(.0064,.0070,-.0004,.0003,.0002,36),CU.neg,mul(MX(mm(ABT[0]),mm(ABT[1]),CUZ),AZ));
  cuRot(B,.180,.126,9,(x,w,h)=>{const c='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),V=vj?s=>s.toUpperCase():s=>s,P=vj?500:600,k=vj?.86:1,t=(s,a,b,z,al='center',q=P)=>{x.fillStyle=c;cuT(x,s,X(a),Y(b),z,al,q)},s=(p,e,q,a,b,z)=>{x.fillStyle=c;cuSup(x,p,e,q,X(a),Y(b),z,P)},[km,kz,kg,kt]=[AMA.mode[0],AMA.zero[0],AMA.gain[0],AMA.tau[0]];
@@ -1424,7 +1440,8 @@ function ampliIN(par,id='am',vj=0){const g=new THREE.Group();par.add(g);const B=
   {const a=X(-69),b=Y(55);x.lineWidth=.6;x.beginPath();x.arc(a,b,3.6,0,7);x.stroke();for(const q of[-1,1]){x.beginPath();x.moveTo(a+q*3.6,b);x.lineTo(a+q*5.8,b);x.stroke()}x.beginPath();x.moveTo(a+1.9,b+2);x.lineTo(a-1.7,b-1.8);x.stroke();x.beginPath();x.arc(a,b+1.6,8,-2.1,-1);x.stroke();t('0',-75.6,57,3.4)}},id,MX(0,IN.H/2,CUZ+.0002));
  B.pop();{const o=new THREE.Group(),q=new THREE.Group();o.applyMatrix4(inX(...ABT));g.add(o);o.add(q);const b=new Body(q);b.add(cyl(.0063,-.0010,.0062,.0008,36),CU.gcl,AZ);b.done();O.btn={g:q,B:b}}B.done();
  // pilotos: qué entrada está en uso, la coaxial del electrómetro o las dos de 4 mm
- const LE=[-69,-31].map(a=>[CU.lvo,LEDV].map(m=>{const b=new Body(g);ledAt(b,inX(a,40),m,.0016);return b.done()}));O.ent=i=>LE.forEach((L,j)=>L.forEach((b,e)=>{b.g.visible=(j===i)===(e===1)}));O.ent(1);
+ const LE=[-69,-31].map(a=>[CU.lvo,LEDV].map(m=>{const b=new Body(g);ledAt(b,inX(a,40),m,.0016);return b.done()}));O.ent=i=>{O.red.pon(i>=0);LE.forEach((L,j)=>L.forEach((b,e)=>{b.g.visible=(j===i)===(e===1)}))};O.ent(1); // i: −1, apagado
+
  O.k={};for(const k in AMA)O.k[k]=mandoIN(g,inX(...AMA[k]),.0068,.0145);return O}
 CU.gcl=mat('#d6d7d5',.42,0,{grain:.000012,gs:.02,cloud:.2,id:'gcl'});
 CU.ama=mat('#c9a21a',.42,0,{grain:.00001,gs:.02,id:'ama'});
@@ -1647,7 +1664,7 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
  // Los puntos que perfilan un sitio: de las piezas que quedan dentro, los que más sobresalen en 150 direcciones; si no hay ninguna, los del propio volumen
  const DIR=Array.from({length:150},(_,i)=>{const y=1-2*(i+.5)/150,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a)]}),
   suyo=z=>{const R=[];if(z.b)for(let i=0;i<8;i++)R.push(V3(z.b[i&1],z.b[2+(i>>1&1)],z.b[4+(i>>2&1)]));else if(z.z)for(const w of z.z)for(let i=0;i<28;i++)R.push(V3(z.c[0]+z.r*Math.cos(i*Math.PI/14),z.c[1]+z.r*Math.sin(i*Math.PI/14),w));else for(const d of DIR)R.push(V3(z.e[0]+z.r*d[0],z.e[1]+z.r*d[1],z.e[2]+z.r*d[2]));return R},
-  cuerpos=z=>z.de&&[].concat(typeof z.de==='function'?z.de():z.de).flatMap(b=>b.casters||(b.B&&b.B.casters)||[b]),
+  cuerpos=z=>z.de&&[].concat(typeof z.de==='function'?z.de():z.de).flatMap(b=>b.casters||(b.B&&b.B.casters)||(b.isMesh?[b]:(L=>{b.traverse(q=>{if(q.isMesh)L.push(q)});return L})([]))),
   pf=z=>{if(z.Q)return z.Q;if(!AYM)AYM=PICK.filter(q=>!q.userData.pick);let n=0;const B=new Float64Array(150).fill(-1e9),W=new Array(150),I=inv(z).clone(),T=new THREE.Matrix4();const SU=cuerpos(z);if(!z.con)for(const q of SU||AYM){if(!ve(q)||!q.layers.mask||q.userData.paso)continue;T.multiplyMatrices(I,q.matrixWorld);const e=T.elements,g=q.geometry,A=g.attributes.position.array;if(!g.boundingSphere)g.computeBoundingSphere();{const c=g.boundingSphere.center,k=g.boundingSphere.radius*1000+2,x=(e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12])*1000,y=(e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13])*1000,w=(e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14])*1000;if(!den(z,x,y,w,k))continue}
     for(let i=0;i<A.length;i+=3){const x=(e[0]*A[i]+e[4]*A[i+1]+e[8]*A[i+2]+e[12])*1000,y=(e[1]*A[i]+e[5]*A[i+1]+e[9]*A[i+2]+e[13])*1000,w=(e[2]*A[i]+e[6]*A[i+1]+e[10]*A[i+2]+e[14])*1000;if(!den(z,x,y,w,.3))continue;n++;for(let j=0;j<150;j++){const d=DIR[j],s=x*d[0]+y*d[1]+w*d[2];if(s>B[j]){B[j]=s;W[j]=[x,y,w]}}}}
    const R=n>7?[...new Set(W.map(p=>p.map(q=>q.toFixed(2)).join()))].map(s=>V3(...s.split(',').map(Number))):suyo(z);return z.Q=R.map(p=>p.multiplyScalar(.001))},
@@ -1712,42 +1729,45 @@ const ayAlc=i=>{const p=PDI[i],n=p.lab.replace(/[mk]/,'');return p.fn==='OHM'?n+
 const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
  [id,aB(-50,50,-3,182,-90,44),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
  [id+'D',aB(-40.5,40.5,127.5,163.5,35,42),'Pantalla del polímetro','Enseña la lectura y, a la derecha, su unidad. De las cuatro cifras, la primera solo puede ser un 1.','¿Solo sale un 1, a la izquierda? Lo que se mide no cabe en el alcance elegido: hay que girar el selector a uno mayor.'],
- [id+'B',aB(-40,-9,116,127.5,35,43),'Encendido','Enciende y apaga el polímetro. El piloto de al lado, en verde, dice que está encendido.','Va con una pila de 9 V, así que en el laboratorio se apaga al acabar.'],
+ [id+'B',aB(-40,-9,116,127.5,35,43),'Encendido','Enciende y apaga el polímetro. El piloto de al lado, en verde, dice que está encendido.','Va con pila: en el laboratorio, apágalo al acabar.'],
  [id+'S',aC(0,76.8,44,34,56),'Selector','Elige qué se mide y hasta cuánto, que es el alcance. Se gira arrastrándolo, o tocando el número.','¿Qué alcance conviene? El menor en el que quepa la lectura: es el que da más cifras.',{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
- [id+'V',aC(30.8,18.2,8.6,33,100),...(q.V||['Borne V·Ω','Por aquí entra la tensión que se quiere medir. Dentro hay una resistencia muy grande, de unos 10 MΩ.','¿Por qué tan grande? Para que por el polímetro casi no pase corriente. Así, al conectarlo, no cambia lo que se mide.'])],
+ [id+'V',aC(30.8,18.2,8.6,33,100),...(q.V||['Borne V·Ω','Por aquí entra la tensión que se quiere medir. Dentro hay una resistencia muy grande, de millones de ohmios.','¿Por qué tan grande? Para que por el polímetro casi no pase corriente y, al conectarlo, no cambie lo que se mide.'])],
  [id+'C',aC(10.3,18.2,8.6,33,100),...(q.C||['Borne COM','Es la referencia: el polímetro dice cuánta tensión hay en el borne rojo respecto a este.','Si se cambian los dos cables, la lectura es la misma con el signo contrario.'])],
  [id+'A',aB(-40,-2,9.5,27,33,100),...(q.A||['Bornes de corriente','Son para medir intensidad, hasta 200 mA el de la derecha y hasta 10 A el otro. Dentro, la resistencia es muy pequeña.','Aquí no se usan. Conectados a una tensión harían un cortocircuito, y se fundiría el fusible que los protege.'])]]});
-// la espalda de una caja índigo: el fusible y la entrada de la red. D: fondo (mm); xr, yr: la toma de red, vista desde delante, como en espaldaIN(); f: qué fusible lleva; r: qué hace dentro con los 230 V
+// la espalda de una caja índigo (espaldaIN): su interruptor, su fusible y la entrada de la red. D: fondo (mm); q: la toma, RIG o RIP; o.k: la clave del interruptor en KEYS; o.que: qué aparato es; o.fus: 1 o −1, si la toma lleva fusible encima o debajo; o.fc: su contexto; o.r: qué hace dentro con los 230 V
 const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]),
- ayAtras=(id,D,xr,yr,f,r)=>[[id+'Fu',aC(xr+33*-Math.sign(xr),yr,10,-D-16,-D+4),'Fusible','Si el aparato toma demasiada corriente, un hilo se funde y lo desconecta de la red.','La placa de al lado dice cuál lleva: '+f+'. La T quiere decir que es lento: aguanta el tirón del encendido sin fundirse.'],
-  [id+'Re',ayTom(xr,yr,-D+1.4),'Entrada de la red','Por aquí entran los 230 V del enchufe.',r]];
+ ayAtras=(id,D,q,o)=>{const x=q[0]*1000,y=q[1]*1000,L=[];if(o.k)L.push([id+'In',aB(x-13,x+13,y+22,y+40,-D-10,-D+3),'Interruptor','Enciende y apaga '+o.que+'.','Está detrás, junto al cable de la red, como en muchos aparatos de laboratorio.',{k:o.k}]);
+  if(o.fus)L.push([id+'Fu',aB(x-15.5,x+15.5,y+o.fus*16.2-4.6,y+o.fus*16.2+5.4,-D-8,-D+3),'Fusible','Es un hilo fino que se funde y corta la corriente si el aparato toma demasiada.',o.fc||'Va en un cajón, dentro de la propia toma. Para cambiarlo hay que quitar antes el cable.']);
+  L.push([id+'Re',ayTom(x,y,-D+1.4),'Entrada de la red','Por aquí entran los 230 V del enchufe.',o.r]);return L};
 // amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; in, gn, op: textos propios de la entrada, la masa y la salida; ze, gc: contexto del cero y de la amplificación
 const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Amplificador de medida',q.d,q.c,{gen:1,de:()=>[A.B,A.btn.B,...Object.values(A.k).map(k=>k.B)]}],
- [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva','Elige la resistencia de la entrada. En «Baja deriva» es de 10⁴ Ω; en «Electrómetro», de más de 10¹³ Ω.',q.mc,{k:q.k&&q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
+ [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva','Elige la resistencia de la entrada: 10⁴ Ω en «Baja deriva», y más de 10¹³ Ω en «Electrómetro».',q.mc,{k:q.k&&q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
  [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k&&q.k.zero,de:()=>A.k.zero.B}],
  [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k&&q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
- [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo','Hace la media de la señal durante ese tiempo. Cuanto más larga, menos tiemblan las cifras.','A cambio, la lectura tarda más en llegar a su sitio: después de cada cambio hay que esperar un poco.',{k:q.k&&q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
- [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Puesta a cero de la entrada','Une un instante la entrada con la masa, y descarga lo que se haya acumulado en ella.','Solo hace falta en el modo electrómetro, en el que la carga no tiene por dónde irse.'],
- [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial','Es la del modo electrómetro. Su cable lleva alrededor una malla que lo protege de los ruidos eléctricos.','En esta práctica no se usa.'],
- [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.','Tiene que estar en verde el de la entrada que se ha conectado. Si no, la salida no se entera de lo que llega.'],
+ [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo','Es un filtro que quita los temblores rápidos de la señal. Cuanto más larga, más quietas se quedan las cifras.','A cambio, la lectura tarda más en llegar a su sitio: después de cada cambio hay que esperar un poco.',{k:q.k&&q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
+ [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada','Quita la carga que se haya acumulado en la entrada del modo electrómetro. Se pulsa antes de cada medida.','En «Baja deriva» no hace nada.'],
+ [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial','Es la entrada del modo electrómetro. Su cable lleva alrededor una malla, que lo protege de los ruidos eléctricos.','En esta práctica no se usa.'],
+ [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.','Tiene que estar en verde el de la entrada donde están los cables. Si no, la señal no llega a la salida.'],
  [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op],
- ...ayAtras(id,130,-52,44,'T 50 mA','Dentro, un transformador y unos diodos los convierten en las tensiones de continua que usan los circuitos.')]});
+ ...ayAtras(id,130,RIP,{k:q.k&&q.k.red,que:'el amplificador',fus:1,r:'Dentro se convierten en las tensiones pequeñas, de continua, que usan los circuitos.'})]});
+// el botón negro del frente de las fuentes: no es el interruptor
+const ayFus=['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «0.3» que lleva escrito es su corriente, en amperios.'],ayFuR='Dentro, un transformador los baja a unos pocos voltios. Una parte sale tal cual, de alterna, y otra se convierte en continua.';
 // fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: contexto de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos y del botón
 const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Fuente de alimentación',q.d,q.c,{gen:1,de:()=>[F.B,F.btn.B,F.k[0].B,F.k[1].B]}],
  [id+'6',aB(-79.6,-42.4,18.4,35.6,-1,62),...q.f6],[id+'2',aC(-31,27,8.6,-1,62),...q.f12],[id+'p',aC(30.5,27,8.6,-1,94),...q.fp],[id+'n',aC(50,27,8.6,-1,62),...q.fn],
  [id+'V',aC(FMA[0][0],FMA[0][1],17,-1,20),'Mando de la tensión',...q.kv,{k:q.k.v,de:()=>F.k[0].B,v:()=>q.u().toFixed(2).replace('.',',')+' V'}],
  [id+'A',aC(FMA[1][0],FMA[1][1],17,-1,20),'Límite de corriente',...q.ka,{k:q.k.a,de:()=>F.k[1].B,v:()=>q.i().toFixed(2).replace('.',',')+' A'}],
- [id+'E',aC(FBO[0],FBO[1],10,-6,16),'Encendido','Enciende y apaga la fuente. También salta solo si se le pide demasiada corriente.','Con la fuente apagada se quedan sin tensión las dos salidas a la vez.',{k:q.k.e}],
- [id+'l',aC(-70.4,113.4,4,-1,4),'Piloto de encendido','En verde, la fuente está en marcha.','Si está apagado, hay que mirar el botón de debajo y el enchufe.'],
+ [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus],
+ [id+'l',aC(-70.4,113.4,4,-1,4),'Piloto de encendido','En verde, la fuente está encendida.','El interruptor está detrás, junto al cable de la red.'],
  [id+'m',aC(65.5,109.8,4,-1,4),'Piloto del límite','Se enciende cuando la salida de continua llega a la corriente fijada con el mando de debajo.','Mientras está encendido, la tensión de la salida es menor que la que marca su mando.'],
- ...ayAtras(id,130,-52,44,'T 1 A','Dentro, un transformador los baja a unos pocos voltios. Una parte sale tal cual, y otra se rectifica y se regula.')]});
+ ...ayAtras(id,130,RIP,{k:q.k.e,que:'la fuente',r:ayFuR})]});
 // reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: el cursor; e, w, f: sus bornes; k: su clave
 const ayRhe=(R,id,q)=>[{a:'Reóstato',g:R.g,L:[
  [id,aB(-50,50,-1,156,-404,4),'Reóstato',q.d,q.c,{gen:1,de:()=>[R.B,R.C],k:q.k}],
  [id+'E',aC(-5,27,10,-8,66),...q.e],[id+'W',aC(10,123.5,10,-8,66),...q.w],[id+'F',aC(-5,27,10,-470,-396),...q.f],
- [id+'T',aC(29,27,9,-8,20),'Borne de tierra','Une la funda de chapa con la tierra del edificio, por si un cable suelto la tocara por dentro.','Con los pocos voltios de esta práctica no hace falta, y se queda libre.']]},
+ [id+'T',aC(29,27,9,-8,20),'Borne de tierra','Conecta a tierra la funda de metal, para que no dé una descarga si un cable la tocara por dentro.','Con los pocos voltios de esta práctica no hace falta, y se queda libre.']]},
  {a:'Reóstato',g:R.cg,L:[[id+'C',aB(-25,25,151.5,174,-26,26),'Cursor',...q.cu,{k:q.k+'c',de:()=>R.C}]]}];
 /* ================= el sitio de cada cosa ================= */
 // Detrás, la fuente, el amplificador y los dos polímetros, uno al lado de otro; a la derecha, el reóstato, a lo largo; delante, la lámpara y la célula, una frente a otra, con los filtros a la izquierda: son bajas y no tapan lo de detrás.
@@ -1835,7 +1855,7 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),X={F:f(l.fue),A:f(
   T('B3',E('O','A'),E('R','w1'),[[.064,.318],[.010,.332],[-.056,.334],[-.110,.324],[-.140,.306]]);
   T('R4',E('A','op'),E('M1','V1'),[[.166,-.190],[.178,-.090],[.176,.050],[.150,.082]]);T('B4',E('A','on'),E('M1','C1'),[[.190,-.190],[.194,-.070],[.188,.064],[.140,.098]])}
  // cables de red, por detrás de la mesa
- for(const [q,x] of[['F',-.05],['A',.05]]){const m=mul(X[q],inM,MX(-.052,.044,-IN.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B,m,[[p.x+x*.2,-.420],[p.x+x*.3,-.480]]);C[q+'r']=CRED[CRED.length-1]}
+ for(const [q,x] of[['F',-.05],['A',.05]]){const m=mul(X[q],inM,MX(RIP[0],RIP[1],-IN.D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B,m,[[p.x+x*.2,-.420],[p.x+x*.3,-.480]]);C[q+'r']=CRED[CRED.length-1]}
  B.done();sinTocar(B);B.g.visible=false;CBS[k]=B}
 cables('S');cables('T');
 
@@ -2073,7 +2093,7 @@ try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset
 function newLab(){const u=a=>1+(rnd()-.5)*a;return {W:1.78+(rnd()-.5)*.04,eta:.0008*u(.4),lum:u(.2),g1:u(.006),g2:u(.006),of:(rnd()<.5?-1:1)*(.018+.045*rnd())}}
 let LAB=newLab();const SESV=1,ZR=.30; // recorrido del mando de cero: de −ZR a +ZR voltios de salida con amplificación 10⁴
 // al abrir, todo encendido y como pide la ficha: fuente en 3 V y 1 A, amplificador en «low drift», 10⁴ y 0,3 s, y el filtro verde puesto
-const initState=()=>({on:1,u:3,i:1,mo:1,ze:0,ga:4,ta:2,rh:.155,fi:3,sh:0,m1:1,d1:pdi('DCV20'),m2:1,d2:pdi('DCV2')});
+const initState=()=>({on:1,ae:1,u:3,i:1,mo:1,ze:0,ga:4,ta:2,rh:.155,fi:3,sh:0,m1:1,d1:pdi('DCV20'),m2:1,d2:pdi('DCV2')});
 let S=initState();
 /* ================= física ================= */
 // Efecto fotoeléctrico con el método de la tensión de frenado. La luz de la lámpara (filamento a unos 2750 K), filtrada, arranca electrones del cátodo; para llegar al ánodo tienen que vencer la tensión U:
@@ -2088,17 +2108,17 @@ function tablas(){IKT=[];const planck=(l,T)=>Math.pow(l,-5)/(Math.exp(HP*CL_/(l*
 // corriente de la célula, en nA, con el filtro k y la tensión de frenado U (ánodo negativo respecto del cátodo)
 function cellI(k,U){const T=IKT[k],x=Math.max(0,U)/DU,i=Math.floor(x),ik=i>=NU-1?0:T[i]+(T[i+1]-T[i])*(x-i);return ik-LAB.eta*T[0]*(1-Math.exp(-(Math.max(-.2,U)+.2)/.25))}
 const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
-const RREO=330,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pf:0,pb:0,shu:null,fv:-1};
+const RREO=330,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3],D={U:0,I:0,out:0,Vs:0,lim:0,vn:0,vo:null,dr:0,tm:0,s1:'',s2:'',A:{},pb:0,shu:null,fv:-1};
 const vuela=()=>FIL.some(f=>f.u!==f.a);
 // Amplificador de medida. En «low drift» mide la corriente: la convierte en tensión con sus 10⁴ Ω de entrada y la amplifica (con 10⁴, 1 V de salida son 10 nA). En «electrómetro» casi no deja pasar corriente:
 // la célula se carga hasta que la tensión entre sus electrodos frena a todos los electrones, y lo que se amplifica es esa tensión. El cero se desplaza poco a poco con el tiempo (deriva).
 function mide(dt){let Vs=S.on?S.u:0,lim=0;if(Vs/RREO>S.i+1e-9){Vs=S.i*RREO;lim=S.on}const U=Vs*S.rh,luz=S.on&&!S.sh&&!vuela(),G=AMPG[S.ga],tau=AMPT[S.ta];let I=0,vin;D.dr+=gau()*2.5e-4*Math.sqrt(dt)-D.dr*dt/500;
  if(S.mo){I=luz?cellI(S.fi,U):0;vin=I*1e-5;D.vn=0}else{if(luz){let t=0,n=0;while(t<dt&&n++<5000){const i=cellI(S.fi,U+D.vn);let h=Math.min(dt-t,.02),dv=i*1e-9*h/2e-9;if(Math.abs(dv)>.02){h*=.02/Math.abs(dv);dv=Math.sign(dv)*.02}D.vn=cl(D.vn+dv,-12,12);t+=h}I=cellI(S.fi,U+D.vn)}vin=D.vn}
- const ob=cl(G*(vin+(S.ze+LAB.of+D.dr)*1e-4),-10.6,10.6);D.vo=D.vo===null?ob:D.vo+(ob-D.vo)*(tau?1-Math.exp(-dt/tau):1);D.out=cl(D.vo+gau()*G*1e-7/Math.sqrt(1+tau/.05),-10.6,10.6);D.U=U;D.I=I;D.Vs=Vs;D.lim=lim}
+ const ob=cl(G*(vin+(S.ze+LAB.of+D.dr)*1e-4),-10.6,10.6);D.vo=D.vo===null?ob:D.vo+(ob-D.vo)*(tau?1-Math.exp(-dt/tau):1);D.out=cl(D.vo+gau()*G*1e-7/Math.sqrt(1+tau/.05),-10.6,10.6);if(!S.ae)D.out=D.vo=0;D.U=U;D.I=I;D.Vs=Vs;D.lim=lim}
 function pant(){const a=PDI[S.d1],b=PDI[S.d2],x=pLee(a.fn==='OHM'?null:a.fn==='DCV'?D.out*LAB.g1:0,a),y=pLee(b.fn==='OHM'?null:b.fn==='DCV'?D.U*LAB.g2:0,b),c=x!==D.s1||y!==D.s2;D.s1=x;D.s2=y;return c}
 // en cada fotograma: lo que se está moviendo. Las lecturas se renuevan unas tres veces por segundo, como en los aparatos
 function paso(dt){let mv=false;if(dt>0){D.tm-=dt;if(D.tm<=0){D.tm=.36;mide(.36);tRel=performance.now();if(pant())mv=true}}
- for(const k of['pf','pb'])if(D[k]>0){D[k]=Math.max(0,D[k]-dt/.16);mv=true}
+ if(D.pb>0){D.pb=Math.max(0,D.pb-dt/.16);mv=true}
  if(giros(dt))mv=true;if(filtros(dt))mv=true;if(corre(dt))mv=true;if(GOL.paso(dt))mv=true;if(AUGON){augPaso(dt);mv=true}
  wSync();return mv}
 // Con todo quieto solo cambian las cifras: se redibuja nada más ese trozo
@@ -2115,7 +2135,7 @@ function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.sh
 function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(RHE.g,l.rh);p(OPT,l.opt);M1.at(...l.m1);M2.at(...l.m2);[l.m1,l.m2].forEach(([x,z,a],i)=>{ROT[i].position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);ROT[i].rotation.y=a});
  OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
-function wSync(){FUE.pon(S.on,D.lim);FUE.btn.g.position.z=(S.on?-.0016:0)-.0018*D.pf;AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.mo);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
+function wSync(){FUE.pon(S.on,D.lim);AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.ae?S.mo:-1);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
  const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});}
 /* ================= lo que se oye ================= */
 // los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato apenas se oyen al moverse
@@ -2129,19 +2149,21 @@ function setN(k,v,a,b){v=cl(v,a,b);if(v===S[k])return;S[k]=v;sig()}
 function setC(k,v,n){v=((Math.round(v)%n)+n)%n;if(v===S[k])return;S[k]=v;if(k==='mo'){D.vn=0;D.vo=null}SON.selector(PSO.amp());sig()}
 function setM(k,i){if(i===S[k])return;S[k]=i;SON.selector(PSO[k==='d1'?'m1':'m2']());sig()}
 function pOn(k){S[k]=S[k]?0:1;SON.boton(PSO[k](),.8);sig()}
-function red_(){D.pf=1;S.on=S.on?0:1;SON.interruptor(PSO.fue());sig()}
-function descarga(){D.pb=1;D.vn=0;D.vo=null;SON.boton(PSO.amp());sig()} // une un instante la entrada con masa: en «electrómetro» descarga la célula
+// los interruptores están detrás de cada aparato, junto a su cable
+function red_(){S.on=S.on?0:1;SON.interruptor(PSO.fue());sig()}
+function redA(){S.ae=S.ae?0:1;D.vo=null;SON.interruptor(PSO.amp());sig()}
+function descarga(){D.pb=1;if(!S.mo){D.vn=0;D.vo=null}SON.boton(PSO.amp());sig()} // en «electrómetro» descarga la célula; en «baja deriva» no hace nada
 function setFil(i){if(i===S.fi)return;S.fi=i;SON.roce({f:1000,v:.014,a:.02,d:.06,p:PSO.fil(i)});sig()}
 function tapa(){S.sh=S.sh?0:1;const p=PSO.cel();SON.roce({f:1400,v:.024,a:.02,s:.07,d:.04,p});SON.toca('sel',.34,p,{i:1,k:1.12,t:.14});sig()}
 function applyState(){tablas();D.vn=0;D.vo=null;mide(.4);pant();D.A={};D.shu=null;for(const f of FIL)f.u=-1;FIL.forEach((f,i)=>{f.u=f.a=i===S.fi?1:0});giros(0);filtros(0);corre(0);wSync();invalidate()}
 function reinicio(){S=initState();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('W',1.7,1.86)&&n('eta',3e-4,1.4e-3)&&n('lum',.8,1.2)&&n('g1',.99,1.01)&&n('g2',.99,1.01)&&n('of',-.08,.08)))return;LAB={};for(const k of['W','eta','lum','g1','g2','of'])LAB[k]=+x[k];const e=(k,b,d)=>Math.round(f(k,0,b,d));
- S={on:s.on?1:0,u:f('u',0,12,3),i:f('i',0,2,1),mo:s.mo?1:0,ze:f('ze',-ZR,ZR,0),ga:e('ga',5,4),ta:e('ta',4,2),rh:f('rh',0,1,.155),fi:e('fi',4,3),sh:s.sh?1:0,m1:s.m1?1:0,d1:e('d1',PDI.length-1,2),m2:s.m2?1:0,d2:e('d2',PDI.length-1,1)}}
+ S={on:s.on?1:0,ae:s.ae===0?0:1,u:f('u',0,12,3),i:f('i',0,2,1),mo:s.mo?1:0,ze:f('ze',-ZR,ZR,0),ga:e('ga',5,4),ta:e('ta',4,2),rh:f('rh',0,1,.155),fi:e('fi',4,3),sh:s.sh?1:0,m1:s.m1?1:0,d1:e('d1',PDI.length-1,2),m2:s.m2?1:0,d2:e('d2',PDI.length-1,1)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.08,.56],T:[-.04,.62],P:[.08,.46]};
 // t: giro y altura en el móvil de pie, donde los polímetros y el reóstato quedan delante
-const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],KEYS={fue:{dbl:cerca(FUE.g,0,.10,0,.46,0,.34,[.18,.75])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.32,[0,.64])},opt:{dbl:cerca(OPT,0,.075,.02,.46,-.12,.42)},fbt:{tap:red_,dbl:false},abt:{tap:descarga,dbl:false},shu:{tap:tapa,dbl:false}};FILT.forEach((F,i)=>{KEYS['fil'+i]={tap(){unToque(()=>setFil(i))},dbl:()=>[FIL[i].g.getWorldPosition(V3()),.22,VW.S[0],.72]}});
+const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],KEYS={fue:{dbl:cerca(FUE.g,0,.10,0,.46,0,.34,[.18,.75])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.32,[0,.64])},opt:{dbl:cerca(OPT,0,.075,.02,.46,-.12,.42)},fbt:{tap:red_,dbl:false},abk:{tap:redA,dbl:false},abt:{tap:descarga,dbl:false},shu:{tap:tapa,dbl:false}};FILT.forEach((F,i)=>{KEYS['fil'+i]={tap(){unToque(()=>setFil(i))},dbl:()=>[FIL[i].g.getWorldPosition(V3()),.22,VW.S[0],.72]}});
 // mandos: se giran arrastrando alrededor de su eje o tocando un número de su escala. A: ángulo de la posición; I: posición de un ángulo (grados desde arriba, en sentido horario)
 function mando(k,o,par,g,I,r=.016){const c=V3(),n=V3(),x=V3(),y=V3(),pr=()=>{const m=o.g.parent.matrixWorld;n.set(0,0,1).transformDirection(m);c.setFromMatrixPosition(m).addScaledVector(n,o.h);x.set(1,0,0).transformDirection(m);y.set(0,1,0).transformDirection(m)},an=p=>{const v=p.clone().sub(c);return [Math.atan2(v.dot(x),v.dot(y))/DEG,v.length()]};
  KEYS[k]={grab(){pr();const p=planePt(n,c);if(!p)return null;let [a,r0]=an(p),u=-g()/DEG,mv=false;const b0=a;return {move(){pr();const q=planePt(n,c);if(!q)return;const b=an(q)[0];let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>.4)mv=true;a=b;u=cl(u+d,-150,150);I(u)},end(){if(!mv&&r0>.0078)unToque(()=>I(b0))}}},dbl:KEYS[par].dbl};tag(o.B,k);
@@ -2151,8 +2173,8 @@ mando('kv',FUE.k[0],'fue',()=>ANG().kv,a=>setN('u',Math.round((a+135)/270*12*20)
 mando('kmo',AMP.k.mode,'amp',()=>ANG().mode,a=>setC('mo',a>0?1:0,2));mando('kze',AMP.k.zero,'amp',()=>ANG().zero,a=>setN('ze',a/135*ZR,-ZR,ZR));
 mando('kga',AMP.k.gain,'amp',()=>ANG().gain,a=>setC('ga',cercaDe(a,6,AAN.gain),6));mando('kta',AMP.k.tau,'amp',()=>ANG().tau,a=>setC('ta',cercaDe(a,5,AAN.tau),5));
 pMando(M1,'pa',()=>S.d1,i=>setM('d1',i),()=>pOn('m1'));pMando(M2,'pb',()=>S.d2,i=>setM('d2',i),()=>pOn('m2'));reoK(RHE,'reo',()=>S.rh,v=>setN('rh',v,0,1));
-tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fbt');tag(AMP.btn.B,'abt');tag(OPB,'opt');tag(SHB,'shu');tag(PLG.F,'fue');tag(PLG.A,'amp');tag(PLG.O,'opt');tag(PLG.R,'reo');tag(PLG.f.S,'reo');tag(PLG.f.T,'reo');tag(PLG['1'],'pa');tag(PLG['2'],'pb');
-for(const [o,k] of[[FUE.btn,'fbt'],[AMP.btn,'abt']]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};o.g.parent.add(m)}
+tag(FUE.B,'fue');tag(AMP.B,'amp');tag(FUE.btn.B,'fue');basculaK(FUE.red,'fbt');basculaK(AMP.red,'abk');tag(AMP.btn.B,'abt');tag(OPB,'opt');tag(SHB,'shu');tag(PLG.F,'fue');tag(PLG.A,'amp');tag(PLG.O,'opt');tag(PLG.R,'reo');tag(PLG.f.S,'reo');tag(PLG.f.T,'reo');tag(PLG['1'],'pa');tag(PLG['2'],'pb');
+{const o=AMP.btn,k='abt',m=new THREE.Mesh(new THREE.CylinderGeometry(.0085,.0085,.010,20).rotateX(Math.PI/2).translate(0,0,.005),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};o.g.parent.add(m)}
 const HLG={reo:[RHE.C],ze:[AMP.k.zero.B],shu:[SHB]};
 
 // las cifras se leen en los propios polímetros, también en el móvil: no hay ventanitas, y solo se busca sitio para el panel
@@ -2195,35 +2217,35 @@ mcActs([{go:true,h:()=>'<span>'+(S.sh?'Destapar la célula':'Tapar la célula')+
   B1:ct('Cable del negativo al reóstato','Lleva el polo negativo de la fuente al otro extremo del reóstato.','Entre un extremo y otro del hilo hay 3 V. El cursor toma la parte que se quiera.'),
   R2:ct('Cable de la masa','Une el polo positivo de la fuente con la masa del amplificador.','Así el cátodo queda a la tensión del polo positivo, y el ánodo, por debajo. Por eso el ánodo frena a los electrones en vez de atraerlos.'),
   B3:ct('Cable del ánodo','Lleva al ánodo de la célula la tensión del cursor del reóstato.','¿Por qué va al ánodo una tensión negativa? Para frenar a los electrones. Cuando no llega ninguno, su energía máxima es <i>eU</i><sub>0</sub>.'),
-  Y1:ct('Cable del cátodo','Lleva al amplificador la corriente de la célula.','Es una corriente tan pequeña que mover el cable, o acercar la mano, se puede notar en la lectura. Por eso conviene no tocarlo.'),
+  Y1:ct('Cable del cátodo','Lleva al amplificador la corriente de la célula.','Por él pasa la misma corriente que por dentro de la célula: unos pocos nanoamperios.'),
   R3:ct('Cable del polímetro','Une el borne V·Ω del polímetro con el extremo positivo del reóstato, que es el mismo punto que la masa.','Por él casi no pasa corriente, así que medir <i>U</i> no la cambia.'),
   B2:ct('Cable del polímetro','Une el borne COM del polímetro con el cursor del reóstato, que es el mismo punto que el ánodo.','Por él casi no pasa corriente, así que medir <i>U</i> no la cambia.'),
-  R4:ct('Cable de la salida','Lleva la salida del amplificador al borne V·Ω del polímetro «Salida».','Aquí la señal ya es de voltios, y los ruidos no le afectan.'),
+  R4:ct('Cable de la salida','Lleva la salida del amplificador al borne V·Ω del polímetro «Salida».','Aquí la señal ya es de voltios, fácil de medir con un polímetro.'),
   B4:ct('Cable de la salida','Une la masa del amplificador con el borne COM del polímetro «Salida».','Una tensión se mide siempre entre dos puntos, y por eso hacen falta dos cables.'),Fr:ayRED,Ar:ayRED};
 AYU=ayuda([
 {a:'Lámpara',g:OPT,L:[
- ['lam',aB(-98,-21,-1,129,-48,48),'Lámpara','Lleva dentro una bombilla de filamento de 10 W. Da luz de todos los colores y también algo de ultravioleta.','¿Por qué hacen falta los filtros? La energía de los electrones depende de la frecuencia de la luz. Con todos los colores a la vez no se sabría cuál los arranca.',{gen:1}],
- ['ran',aB(-94,-26,123,130,-18,18),'Ranuras','Dejan salir el calor de la bombilla: de lo que gasta, casi todo se va en calor.','Por ellas se ve el resplandor del filamento.'],
- ['bla',aB(-76,-44,7,26,-98,-34),'Bornes de la lámpara','Reciben los 6 V de alterna de la fuente.','La bombilla aguanta hasta 12 V, pero con 6 V ya da luz suficiente y el filamento dura más.']]},
+ ['lam',aB(-98,-21,-1,129,-48,48),'Lámpara','Es una bombilla de filamento dentro de una caja. Da luz de todos los colores y también algo de ultravioleta.','¿Por qué hacen falta los filtros? La energía de los electrones depende de la frecuencia de la luz. Con todos los colores a la vez no se sabría cuál los arranca.',{gen:1}],
+ ['ran',aB(-94,-26,123,130,-18,18),'Ranuras','Dejan salir el calor de la bombilla. De lo que gasta, casi todo se va en calor.','Por ellas se ve el resplandor del filamento.'],
+ ['bla',aB(-76,-44,7,26,-98,-34),'Bornes de la lámpara','Reciben los 6 V de alterna de la fuente.','Su máximo está escrito en la caja: 12 V y 10 W.']]},
 {a:'Lámpara',g:OPT,m:aX(xl),L:[['boc',aC(0,0,21,-1,13.5),'Boca de la lámpara','Por aquí sale la luz. El filtro encaja en el tubo, para que no se escape nada sin filtrar.','Si no hay filtro, la luz sale blanca, con todos los colores mezclados.']]},
 {a:'Célula fotoeléctrica',g:OPT,L:[
- ['cel',aB(19,97,-1,129,-48,48),'Célula fotoeléctrica','Dentro hay una ampolla al vacío con dos electrodos. El cátodo suelta electrones cuando le da la luz, y el ánodo los recoge.','¿De qué es el cátodo? De un metal alcalino, como el potasio o el cesio, del que cuesta poco arrancar electrones. Por eso basta con luz visible.',{gen:1}],
- ['esq',aB(28,88,38,120,44,47.5),'Esquema de la célula','Es lo que hay dentro: el ánodo, a la izquierda, y el cátodo, a la derecha, con la letra K. Las dos líneas bajan hasta sus bornes.','¿Por qué una K? Cátodo se escribe «Kathode» en alemán, y esa letra se ha quedado en los esquemas de todo el mundo.',{n:60}],
+ ['cel',aB(19,97,-1,129,-48,48),'Célula fotoeléctrica','Dentro hay una ampolla al vacío con dos electrodos. El cátodo suelta electrones cuando le da la luz, y el ánodo los recoge.','¿Por qué basta con luz visible? El cátodo es de un material del que cuesta poco arrancar electrones.',{gen:1}],
+ ['esq',aB(28,88,38,120,44,47.5),'Esquema de la célula','Es lo que hay dentro: el ánodo, a la izquierda, y el cátodo, a la derecha, con la letra K. Las dos líneas bajan hasta sus bornes.','¿Por qué una K? Porque cátodo se escribe «Kathode» en alemán.',{n:60}],
  ['bA',aB(39.5,58,7,26,33,98),'Borne del ánodo','Aquí llega la tensión del cursor. Es negativa respecto al cátodo, y por eso frena a los electrones.','Por él pasan también, de vuelta, los pocos electrones que han conseguido llegar.'],
  ['bK',aB(58,76.5,7,26,33,98),'Borne del cátodo','Por aquí sale la corriente de la célula hacia el amplificador.','Son nanoamperios. Aun así, con 1 nA salen del cátodo unos seis mil millones de electrones por segundo.'],
 ]},
 {a:'Dentro de la célula',g:OPT,m:aX(CX*1000+CBX*270),L:[['cat',Object.assign(aC(0,0,14,-3,3),{con:1}),'Cátodo','Es la placa a la que llega la luz. Cada fotón puede arrancar un electrón, y le da toda su energía.','Parte de esa energía se gasta en salir del metal. La que sobra es la que hay que frenar.',{vol:1,tras:1,n:8,si:()=>AUGON}]]},
-{a:'Dentro de la célula',g:OPT,m:aX(CX*1000-CBX*100),L:[['ano',Object.assign(aC(0,0,14,-3,3),{con:1}),'Ánodo','Es un aro, para que la luz pase por dentro y llegue al cátodo. Recoge los electrones que consiguen llegar.','A él también le da algo de luz, y suelta unos pocos electrones. Por eso, con mucha tensión, la corriente llega a cambiar un poco de signo.',{vol:1,tras:1,n:9,si:()=>AUGON}],
- ['ele',Object.assign(aC(0,0,12.5,3,24),{con:1}),'Electrones','Salen del cátodo con más o menos velocidad, y la tensión <i>U</i> los va parando. Los que no llegan al aro vuelven al cátodo.','¿Por qué no salen todos igual de rápidos? Unos vienen de la superficie, y otros, de más adentro, y pierden energía por el camino.',{vol:1,tras:1,n:10,si:()=>AUGON}]]},
+{a:'Dentro de la célula',g:OPT,m:aX(CX*1000-CBX*100),L:[['ano',Object.assign(aC(0,0,14,-3,3),{con:1}),'Ánodo','Recoge los electrones que consiguen llegar. Está puesto de forma que casi no le quita luz al cátodo.','A él también le da algo de luz, y suelta unos pocos electrones. Por eso, con mucha tensión, la corriente llega a cambiar un poco de signo.',{vol:1,tras:1,n:9,si:()=>AUGON}],
+ ['ele',Object.assign(aC(0,0,12.5,3,24),{con:1}),'Electrones','Salen del cátodo con más o menos velocidad, y la tensión <i>U</i> los va parando. Los que no llegan al ánodo vuelven al cátodo.','¿Por qué no salen todos igual de rápidos? Unos vienen de la superficie, y otros, de más adentro, y pierden energía por el camino.',{vol:1,tras:1,n:10,si:()=>AUGON}]]},
 {a:'Luz',g:OPT,m:aX(LX*1000),L:[['haz',Object.assign(aC(0,0,14,36,82),{con:1}),'Haz de luz','Sale blanco de la bombilla, y detrás del filtro solo queda el color que este deja pasar.','¿Por qué están tan juntas las dos cajas? El haz se abre, y desde más lejos entraría menos luz en la célula.',{vol:1,tras:1,n:22,si:()=>AUGON&&!!S.on}]]},
-{a:'Célula fotoeléctrica',g:SHU,L:[['shu',aB(-6,16,-12,12,-12,67),'Pletina','Corre por una guía y tapa la entrada de la luz, como «Tapar la célula».','¿Para qué se tapa? Sin luz no puede haber corriente. Si la salida no marca cero es culpa del amplificador, y se corrige con «Cero».',{k:'shu',de:SHB}]]},
+{a:'Célula fotoeléctrica',g:SHU,L:[['shu',aB(-6,16,-12,12,-12,67),'Tapa de la célula','Es una pletina que corre por una guía y corta el paso de la luz. Hace lo mismo que «Tapar la célula».','¿Para qué se tapa? Sin luz no puede haber corriente. Si la salida no marca cero es culpa del amplificador, y se corrige con «Cero».',{k:'shu',de:SHB}]]},
 ...FILT.map((F,i)=>({a:'Filtros',g:FIL[i].g,m:MX(0,0,0,-Math.PI/2),L:[['fi'+i,aC(0,0,23,-1.5,14),'Filtro de '+F.l+' nm','Solo deja pasar luz '+luz[i]+', en una banda estrecha alrededor de '+F.l+' nm. Se pone tocándolo, o con su número en el panel.',fc[i],{k:'fil'+i}]]})),
-ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
+ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta',red:'abk'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
  d:'La corriente de la célula es demasiado pequeña para un polímetro. Este aparato la convierte en una tensión que sí se puede medir.',c:'Con los ajustes de la ficha, 1 V en la salida son 10 nA en la célula.',
- mc:'¿Para qué tan grande? Para medir tensiones sin dejar pasar corriente. En ese modo, la célula se carga sola hasta que frena a sus propios electrones.',
- ze:['Corrige el cero: con la célula tapada, la salida debe marcar 0. Hace lo mismo que «Cero».','¿Por qué no se queda quieto? Al calentarse, los componentes cambian un poco. Es la deriva, y por eso se ajusta antes de cada medida.'],
+ mc:'Aquí se usa «Baja deriva»: la corriente de la célula pasa por esos 10⁴ Ω y deja en ellos una tensión, que es la que se amplifica.',
+ ze:['Corrige el cero: con la célula tapada, la salida debe marcar 0. Hace lo mismo que «Cero».','¿Por qué se ajusta antes de cada medida? El cero se va moviendo poco a poco, al cambiar la temperatura del aparato. Es la deriva.'],
  gc:['Dice por cuánto se multiplica la tensión de la entrada, de 1 a 10⁵. La ficha pide 10⁴.','Una corriente de 10 nA deja en la entrada 0,1 mV. Multiplicados por 10⁴, son 1 V en la salida.'],
- in:['Entrada','Recibe la corriente del cátodo. El aparato mide la tensión que esa corriente deja en su resistencia de 10⁴ Ω.','Es el mismo truco que un amperímetro: una resistencia conocida convierte una corriente en una tensión.'],
+ in:['Entrada','Recibe la corriente del cátodo. El aparato mide la tensión que esa corriente deja en su resistencia de 10⁴ Ω.','Es lo mismo que hace un amperímetro: una resistencia conocida convierte una corriente en una tensión.'],
  gn:['Masa','Es el cero de tensión del amplificador. Aquí está unida al polo positivo de la fuente.','Así el cátodo queda a la tensión del polo positivo, y el ánodo, por debajo.'],
  op:['Salida','Da la tensión ya amplificada, de hasta 10 V. Va al polímetro «Salida».','Si marca un 1 solo a la izquierda, la corriente es demasiado grande: se arregla subiendo <i>U</i>.']}),
 ayFin(FUE,'fu',{k:{v:'kv',a:'ka',e:'fbt'},u:()=>S.u,i:()=>S.i,d:'Da dos cosas a la vez: 6 V de alterna para la lámpara, y 3 V de continua que el reóstato reparte.',c:'Las dos salidas son independientes: al cambiar la continua, la luz de la lámpara sigue igual.',
@@ -2233,11 +2255,11 @@ ayFin(FUE,'fu',{k:{v:'kv',a:'ka',e:'fbt'},u:()=>S.u,i:()=>S.i,d:'Da dos cosas a 
  fn:['Polo negativo','Va al otro extremo del reóstato.','De aquí sale la tensión que frena a los electrones.'],
  kv:['Fija la tensión que recibe el reóstato. La ficha pide 3 V.','¿Por qué no más? Con más tensión, el mismo movimiento del cursor cambiaría más <i>U</i>, y costaría encontrar el cero.'],
  ka:['Fija la corriente más grande que puede dar la salida de continua. La ficha pide 1 A.','Aquí no llega a actuar: el reóstato solo toma unos 9 mA.']}),
-...ayRhe(RHE,'rh',{k:'reo',d:'Es un hilo largo enrollado en un tubo de cerámica, de 330 Ω. Reparte la tensión de la fuente: el cursor toma la parte que se quiera, de 0 a 3 V.',c:'¿Por qué no se baja la tensión con la propia fuente? Su mando es demasiado basto. Con el cursor se cambia mucho más despacio.',
- cu:['Una escobilla de metal toca el hilo por debajo. Al moverlo cambia la tensión <i>U</i> que frena a los electrones.','Se arrastra, o se mueve con «Reóstato». Cerca del cero de corriente conviene moverlo muy poco.'],
- e:['Extremo del hilo','Está unido al polo positivo de la fuente. Lleva dos clavijas: la otra va al polímetro de <i>U</i>.','Con el cursor en este extremo, <i>U</i> es cero.'],w:['Borne del cursor','Está unido a la escobilla que toca el hilo. De aquí salen el cable del ánodo y el del polímetro.','Su tensión respecto al extremo positivo crece según se aleja de él.'],f:['Extremo del hilo','Está unido al polo negativo de la fuente.','Con el cursor en este extremo, <i>U</i> sería de 3 V, toda la de la fuente.']}),
+...ayRhe(RHE,'rh',{k:'reo',d:'Es una resistencia variable, de 330 Ω. Al mover su cursor cambia la tensión <i>U</i> que frena a los electrones, de 0 a 3 V.',c:'Por dentro es un hilo largo enrollado en un tubo. El cursor lo toca en un punto y toma la parte de la tensión que cae desde ahí hasta un extremo.',
+ cu:['Al moverlo cambia la resistencia entre él y cada extremo, y con ella la tensión <i>U</i> que frena a los electrones.','Se arrastra, o se mueve con «Reóstato». Cerca del cero de corriente conviene moverlo muy poco.'],
+ e:['Extremo del hilo','Está unido al polo positivo de la fuente. Lleva dos clavijas: la otra va al polímetro de <i>U</i>.','Con el cursor en este extremo, <i>U</i> es cero.'],w:['Borne del cursor','Está unido al cursor. De aquí salen el cable del ánodo y el del polímetro.','Su tensión respecto al extremo positivo crece según se aleja de él.'],f:['Extremo del hilo','Está unido al polo negativo de la fuente.','Con el cursor en este extremo, <i>U</i> sería de 3 V, toda la de la fuente.']}),
 ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>S.d1,tag:'pa',d:'Mide la salida del amplificador: 1 V equivale a 10 nA en la célula.',c:'Es el que hay que llevar a cero. Cuando marca 0, ya no llega ningún electrón al ánodo.',
- V:['Borne V·Ω','Por aquí entra la tensión de la salida del amplificador.','Dentro hay una resistencia muy grande, de unos 10 MΩ, para que casi no pase corriente.']}),
+ V:['Borne V·Ω','Por aquí entra la tensión de la salida del amplificador.','Dentro hay una resistencia muy grande, para que casi no pase corriente.']}),
 ayPol(M2,'mb',{a:'Polímetro «Tensión U»',t:'Polímetro «Tensión U»',md:()=>S.d2,tag:'pb',d:'Mide la tensión <i>U</i> entre el cátodo y el ánodo, la que frena a los electrones.',c:'Cuando el otro polímetro marca cero, lo que se lee aquí es la tensión de frenado <i>U</i><sub>0</sub> de ese filtro.'}),
 ...['S','T'].map(k=>ayCab(CBS[k].g,Object.keys(T).map(n=>['c'+n+k,CBC[k][n],...T[n]])))
 ],{pan:{'Cursor del reóstato':'rhC','Cero del amplificador':'amZ','Tapar la célula':'shu','Destapar la célula':'shu','366':'fi0','405':'fi1','436':'fi2','546':'fi3','578':'fi4'}})}
