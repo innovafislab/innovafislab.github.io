@@ -23,9 +23,9 @@ const MBV={value:0},VM={
 /* ----- cordón elástico negro. R: su radio ----- */
 const COR={R:.0006,m:mat('#1e1e21',.78,0,{grain:.00004,gs:.0022,cloud:.2,dust:.03,id:'vco'})};
 /* ================= el vibrador ================= */
-// Origen: su eje, en la mesa. a: hacia dónde miran el portafusibles y, a cada lado, los dos bornes (de z hacia x). yc: altura del agujero del vástago por el que pasa la cuerda. VBR: a qué distancia del eje queda el origen de cada clavija, metida del todo
+// Origen: su eje, en la mesa. a: hacia dónde miran el portafusibles y, a cada lado, los dos bornes (de z hacia x). yc: altura del agujero del vástago por el que pasa la cuerda. VBR: a qué distancia del eje queda el origen de cada clavija, metida del todo; ro: el rótulo, en una línea, por encima de los tornillos, como en el del laboratorio
 const VBA=.50,VBR=.0563,VBY=.0505;
-function vibraN(par,a,yc){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
+function vibraN(par,a,yc,ro){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
  // pie de fieltro, base con su cuello, plato, y arriba el aro y la tapa, con el canto redondo
  B.add(lathe([[0,.0004],[.0405,.0004],[.0412,.0012],[.0412,.0092],[0,.0092]],.0006,72,{cell:.010}),VM.fie);
  B.add(lathe([[0,.0090],[.0464,.0090],[.0476,.0102],[.0476,.0238],[.0462,.0252],[.0420,.0253],[.0420,.0302],[.0404,.0308],[.0374,.0309],[.0374,.0364],[0,.0364]],.0010,92,{cell:.007}),VM.neg).add(lathe([[0,.0362],[.0472,.0362],[.0472,.0394],[0,.0394]],.0008,92,{cell:.010}),VM.neg);
@@ -38,9 +38,9 @@ function vibraN(par,a,yc){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
  for(let i=0;i<4;i++){const t=(i*90+57)*DEG;B.add(cyl(.0028,.0390,.0620,.0003,18,{cell:.008}),VM.pos,MX(.0385*Math.sin(t),0,.0385*Math.cos(t)))}
  // tornillos negros de la tapa, dos agujeros roscados y los rótulos; la parte de abajo del texto, hacia el portafusibles
  for(let i=0;i<4;i++){const t=(26+i*90)*DEG,x=.0260*Math.cos(t),z=.0260*Math.sin(t);B.add(ring(.0040,.0047,.0792,.08006,.0003,34),VM.lis,MX(x,0,z));tornM(B,MX(x,.0782,z),.0040,'cruz',VM.lis,.4+i*1.3)}
- for(const t of[-17,167]){const x=.0400*Math.cos(t*DEG),z=.0400*Math.sin(t*DEG);B.add(ring(.0021,.0027,.0785,.0801,.0002,26),VM.lat,MX(x,0,z)).add(cyl(.0022,.0790,.08003,.00002,20),VM.osc,MX(x,0,z))}
+ for(const t of[-17,167]){const x=.0400*Math.cos(t*DEG),z=.0400*Math.sin(t*DEG);B.add(ring(.0021,ro?.0024:.0027,.0785,.0801,.0002,26),ro?VM.lis:VM.lat,MX(x,0,z)).add(cyl(.0022,.0790,ro?.08009:.08003,.00002,20),VM.osc,MX(x,0,z))}
  rotulo(B,.0900,.0900,14,(x,w,h)=>{x.fillStyle=x.strokeStyle='#e6e4df';x.textAlign='center';x.textBaseline='alphabetic';const c=w/2,T=(t,X,Y,s,p=700)=>{x.font=p+' '+s+'px '+FONT;x.fillText(t,c+X,c+Y)},cur=(t,a0,s,r=37.2)=>{x.save();x.translate(c,c);x.font='700 '+s+'px '+FONT;const k=[...t].map(q=>x.measureText(q).width+s*.03),W=k.reduce((p,q)=>p+q,0);let a=-W/2;[...t].forEach((q,i)=>{const b=a0-(a+k[i]/2)/r;x.save();x.rotate(b);x.fillText(q,0,r+s*.36);x.restore();a+=k[i]});x.restore()};
-  T('Generador',1,-29.4,5.2);T('de vibraciones',1,-23.6,5.2);T('Máx. 1 A',5.5,18.6,4.8);cur('Libre',.48,5);cur('Bloqueado',-.80,5);
+  if(ro)T(ro,0,-30.2,6);else{T('Generador',1,-29.4,5.2);T('de vibraciones',1,-23.6,5.2)}T('Máx. 1 A',5.5,18.6,4.8);cur('Libre',.48,5);cur('Bloqueado',-.80,5);
   // flecha doble, a lo largo del borde
   x.save();x.translate(c,c);x.lineWidth=.6;x.beginPath();x.arc(0,0,37.2,1.385,1.79);x.stroke();for(const [q,s] of[[1.385,-1],[1.79,1]]){x.save();x.rotate(q);x.translate(37.2,0);x.beginPath();x.moveTo(0,s*2.1);x.lineTo(-1.25,-s*.4);x.lineTo(1.25,-s*.4);x.fill();x.restore()}x.restore()},'vbt',MX(0,.08007,0,-Math.PI/2));
  // palanca del bloqueo, que asoma por su ranura

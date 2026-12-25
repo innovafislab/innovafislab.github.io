@@ -1,10 +1,12 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 // Los nodos y los vientres no tienen cuerpo: sus zonas van con la cuerda. nd(i): el punto a i medios husos del vástago; los que no hay se van lejos
-{const nd=i=>()=>S.on&&D.mx>.0012&&i<2*NH?MX(D.x+(XP-D.x)*i/(2*NH),YC,0):MX(0,-9,0),imp=[1,3,5,7,9,11,13,15],par=[2,4,6,8,10,12,14],an=()=>S.on&&D.mx>.0012;
+{const nd=i=>()=>S.on&&D.mx>.0012&&i<2*NH?MX(D.x+(XP-D.x)*i/(2*NH),YC,0):MX(0,-9,0),imp=[1,3,5,7,9,11,13,15],par=[2,4,6,8,10,12,14],an=()=>S.on&&D.mx>.0012,
+ hu=AYT.huso(72,.0016,SC,u=>{const v=u*N0,i=Math.min(N0-1,Math.floor(v)),k=v-i,m=a=>a[i]+(a[i+1]-a[i])*k;return [D.x+(XP-D.x)*u,YC+m(D.C),m(D.A)]});
+hu.si();
 ayuda({AP:{
  gen:{n:'Generador de funciones',p:[GNG],d:'Produce la señal que hace vibrar la cuerda. Al cambiar su frecuencia se buscan los modos normales, que aparecen a las frecuencias en las que la cuerda vibra con mayor amplitud.'},
  vib:{n:'Vibrador',p:[VBO,EJB],d:'Transmite a la cuerda la señal del generador: mueve uno de sus extremos arriba y abajo y envía ondas hacia la polea. Funciona como un altavoz, con una bobina y un imán.'},
- cue:{n:'Cuerda',p:[CU.G],i:()=>AUGON?1:0,d:['Es lo que se estudia. La onda que envía el vibrador se refleja en la polea, y a ciertas frecuencias la onda que va y la que vuelve forman una onda estacionaria de gran amplitud: un modo normal.','Modo normal a cámara lenta. Los puntos de un mismo huso oscilan a la vez, y los del huso contiguo, en sentido opuesto. El número de husos es el número de modo, <i>n</i>.']},
+ cue:{n:'Cuerda',sol:true,si:hu.si,z:hu.z,i:()=>{hu.si();return AUGON?1:0},d:['Es lo que se estudia. La onda que envía el vibrador se refleja en la polea, y a ciertas frecuencias la onda que va y la que vuelve forman una onda estacionaria de gran amplitud: un modo normal.','Modo normal a cámara lenta. Los puntos de un mismo huso oscilan a la vez, y los del huso contiguo, en sentido opuesto. El número de husos es el número de modo, <i>n</i>.']},
  pol:{n:'Polea',p:[PSO,POL],d:'Es el otro extremo fijo de la cuerda, donde se reflejan las ondas. Además dobla la cuerda hacia abajo, para que el peso que cuelga la tense.'},
  pes:{n:'Portapesas y pesa',p:[PEB],d:'Dan a la cuerda la tensión <i>T</i> = <i>mg</i>, con <i>m</i> = 20 g. La tensión interviene en la frecuencia de los modos y hace falta para calcular la densidad lineal de la cuerda.'},
  cin:{n:'Cinta métrica',p:[CTA.K,CTA.H,CTA.T],d:'Mide la longitud <i>L</i> de la cuerda que vibra, del vástago al eje de la polea. De ella dependen las frecuencias de los modos. Al tocarla, el generador se apaga para poder medir.'}},

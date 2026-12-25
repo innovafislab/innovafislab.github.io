@@ -37,6 +37,7 @@ Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobr
 - `az` gira el laboratorio (grados): en la vista de frente, lo que queda detrás es lo que hay en esa dirección. Ventanas, en −110 y −50; pared lisa con la mesa del fondo, en −80 y −70; pizarra, en 20; estantería, en −150; puerta, en 97. `el` lo sube o lo baja. Detrás de una escala impresa en vidrio, pared lisa: mirar también las vistas de medida.
 - `salaH` hace también que el fondo liso de los recuadros sea del color que el agua supone fuera de la imagen, y que lo que se ve a través del agua y del vidrio salga de la misma imagen del laboratorio (`tBc`).
 - `jx`: por dónde pasa la junta del tablero.
+- El giro puede ser distinto en cada formato: `AZL=[apaisado, vertical]` y, en `layout()`, `LABO.uFz.value.x=AZL[+TALL]/360` (`mod/a.js` y `vib/a.js`). En vertical entra más techo y más mesa, y la zona lisa de la pared está en otro sitio.
 - Los latones, azules y rojos que iban bien con la sala antigua salen aquí demasiado vivos: hay que rebajarlos.
 - `node af/t/med.js <práctica>` y `corre.sh` no cambian. Al añadir líneas a `a.js`, `python3 af/f/corre_lineas.py <práctica> <n> [desde]` (desde `af/f`) corre los números de las dos listas, y `python3 fis.py <práctica>` las vuelve a comprobar sin repetir las capturas.
 
@@ -99,6 +100,8 @@ El recuadro que repite una pantalla que ya se lee en la vista de partida no debe
 Con `RECU.on=true` (una línea, detrás de los recuadros), cada recuadro de lectura se retira solo cuando lo que enseña ya se ve en el propio aparato casi igual de grande, de frente, sin un panel encima ni una pieza delante; al alejarse o ponerse de lado, vuelve. Los de `drawOrtho` no necesitan nada más (`rep`, en sus opciones: cuánto de frente hay que estar; 0,94 si no se dice). El de una pantalla busca en la escena la malla que lleva la misma `Disp`; si no la hay, `RECU.disp(lienzo, malla plana)`. `node af/t/repite.js _<práctica>` dice cuáles se retiran en cada vista de cerca.
 
 En un móvil estrecho, si la fila de recuadros no cabe, se encoge (`columna(false)`).
+
+El recuadro de una esfera con aguja gira con la aguja: la cámara del recuadro toma como «arriba» la dirección de la aguja, así que la aguja está quieta y lo que pasa es la escala, con los números siempre derechos (`ten/c.js`, «Rueda»). Al revés, con la escala quieta y la aguja saliéndose del recuadro, al profesor le mareaba.
 
 ## Una práctica en dos laboratorios
 
@@ -221,6 +224,7 @@ Cada archivo explica al principio cómo se usa.
 ## Pruebas
 
 - Encuadre: de las piezas grandes, además de vértices salteados, cuentan los que más sobresalen en 60 direcciones (`DIRF`, en `fit.js`); antes, el canto de un disco se podía meter bajo el panel.
+- Encuadre: `SCN.cen:1` centra el montaje en todo el hueco libre aunque sea mucho más alto que él (un montaje apaisado en un móvil en vertical). Sin él, solo se corrige hasta media altura del montaje.
 - `bash af/t/sintaxis.sh [práctica…]`: monta las prácticas (todas, si no se dice cuáles) y comprueba que ningún nombre del motor choca con uno suyo. Pasarla antes de subir un cambio del motor.
 - `node af/t/revista.js <práctica>` y `python3 af/t/revista.py <práctica> hoja.png 3 0 12`: la práctica desde todos los lados y de cerca.
 - `bash af/f/corre.sh <práctica>`: ninguna pieza cruza a otra, flota ni vuelca. Los nombres de las piezas llevan el número de línea de `a.js` (contando dentro lo que entra con `//@@FILE`): si se añade una línea, las justificaciones de `af/f/<práctica>.json` dejan de casar; `corre_lineas.py` las corre.
@@ -241,3 +245,18 @@ Cada archivo explica al principio cómo se usa.
 - El primer plano de un aparato (doble clic) no puede poner la cámara dentro del recorrido de algo que gira: en `af/rot`, el del cronómetro quedaba dentro de la celda.
 - `node af/t/igual.js <práctica…> | python3 af/t/igual.py`: compara la versión de trabajo (`_<práctica>.html`) con otra de referencia (`_base_<práctica>.html`), punto por punto.
 - `node af/t/cerca.js /tmp/ce _<práctica>` y `python3 af/t/hoja.py`: doble clic en cada aparato desde la vista inicial y una imagen de cada primer plano. `oculta.js`: clics que tocan algo que no se ve. `doble.js`: un doble clic a mitad de medida no la cambia (la lista de piezas va en el propio archivo). `dosdobles.js _<práctica>[:claves]`: el segundo doble clic devuelve a la vista de antes.
+- `bash af/pub1.sh <práctica> <página sin .html> "mensaje"`: sube las fuentes a `taller`, monta con lo último de todos, mira la consola de la página y, solo si sale «bien», publica. Si otro puesto se adelanta, vuelve a intentarlo.
+
+## Ayuda (`common/tfe_ayu.js` y `ayt.js`)
+
+El módulo es de Termodinámica y se usa tal cual; `ayt.js` va justo antes en `mods` y añade lo que hacía falta aquí:
+
+- Un aparato entero (los de `AP`) también puede tener varios textos, con `i`, como sus partes. El módulo solo lo hace en las partes: sin esto, la cuerda de cobre salía descrita como la de constantán.
+- `AYT.huso(n, r, en, f)`: la zona que barre un hilo que vibra, para que el aro rodee el huso entero y no una posición (`mod/ayu.js` y `vib/ayu.js`).
+- Al pulsar el botón naranja, el aro se rehace.
+
+Comprobar siempre la ayuda también con el botón naranja puesto (`node ayuda.js <práctica> … --naranja`, en `tfe-banco`) y con cada opción elegida (el otro líquido, el otro hilo, los otros dinamómetros).
+
+## La línea de autoría (`common/autoria.html`)
+
+No se ve en la web del grupo; solo sale si la página se abre desde otra. Las que se montan con `build.py` la llevan ya. A las demás se la pone `python3 af/common/autoria.py` (se puede repetir las veces que se quiera; conviene pasarla cuando alguien añade páginas).
