@@ -1058,10 +1058,10 @@
   "lab": "fisica",
   "view": [
    -0.42,
-   0.15,
-   0.3,
-   0.048,
-   0.538,
+   0.155,
+   0.41,
+   0.052,
+   0.53,
    0.1
   ],
   "js": "__app.CAL_T.visible=false;__app.CRG.visible=false;__app.soltar();for(let i=0;i<9000&&__app.D.d<.300;i++)__app.paso(.005);for(let i=0;i<200;i++)__app.manos&&__app.manos(.005);window.__frz=true;",
@@ -1070,7 +1070,8 @@
    44,
    150,
    2764
-  ]
+  ],
+  "corner": "BL"
  },
  "fai-pen": {
   "file": "app-fai-pendulo-simple.html",
