@@ -586,7 +586,8 @@
    60,
    235,
    2720
-  ]
+  ],
+  "corner": "TR"
  },
  "tfe-gases": {
   "file": "app-tfe-capacidad-gases.html",
@@ -844,7 +845,8 @@
    60,
    235,
    2720
-  ]
+  ],
+  "corner": "TL"
  },
  "fis-pen": {
   "file": "app-fis-pendulo-simple.html",
@@ -1153,7 +1155,8 @@
    60,
    235,
    2720
-  ]
+  ],
+  "corner": "TR"
  },
  "fis-pla": {
   "file": "app-fis-plano-inclinado.html",
@@ -1282,7 +1285,8 @@
    60,
    235,
    2720
-  ]
+  ],
+  "corner": "TR"
  },
  "met-int": {
   "file": "app-met-contraste-termometro.html",
