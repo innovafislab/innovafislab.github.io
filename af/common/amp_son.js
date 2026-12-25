@@ -11,16 +11,16 @@
  // cadena de paso de lo que corre por dentro de un tubo de plástico: la columna de aire refuerza los medios
  let Tb=null;const tubo=()=>{if(Tb)return Tb;const c=SON.c,a=c.createBiquadFilter(),l=c.createBiquadFilter(),s=c.createStereoPanner?c.createStereoPanner():null;a.type='peaking';a.frequency.value=620;a.Q.value=1.3;a.gain.value=6;l.type='lowpass';l.frequency.value=3400;l.Q.value=.5;a.connect(l);if(s){l.connect(s);s.connect(c.destination)}else l.connect(c.destination);return Tb={e:a,s}};
  Object.assign(SON,{niv:{}, // niv: nivel de cada sonido continuo, para las pruebas
-  tecla:(p,f=1)=>T('boton',p,.60*f,0,1.06),                       // tecla pequeña
+  tecla:(p,f=1)=>T('boton',p,.80*f,0,1.06),                       // tecla pequeña
   muesca:(p,f=1,k=1)=>T(k>1.3?'dial':'muesca',p,f),               // k > 1,3: el selector grande de un polímetro
   palanca:(p,f=1)=>T('bascula',p,f),                              // interruptor de red
   conmuta:(p,f=1)=>T('palanca',p,.55*f,0,1.12),                   // conmutador pequeño de palanca
-  metal:(p,f=1,k=1)=>T('tope',p,f,0,k),
+  apoya:(p,f=1)=>T('apoya',p,.5*f),metal:(p,f=1,k=1)=>T('tope',p,f,0,k),
   pinza(p,f=1){T('tope',p,.75*f,0,1.12);T('tope',p,.45*f,.055,1.3)}, // pinza que muerde un borne
-  madera:(p,f=1,k=1)=>T('capsula',p,1.6*f,0,.80*k),
-  golpea(p,f=1){T('posa',p,.60*f,0,.92);T('tope',p,.40*f,.004,.78)},  // la placa de aluminio, contra las planchas
-  plancha:(p,f=1)=>T('plancha',p,f),posa:(p,f=1)=>T('posa',p,.62*f),
-  pita:(p,f=1)=>SON.pitido(p,.55*f),gira(){},
+  madera:(p,f=1,k=1)=>T('capsula',p,.9*f,0,.80*k),
+  golpea(p,f=1){T('posa',p,.42*f,0,.92);T('tope',p,.40*f,.004,.78)},  // la placa de aluminio, contra las planchas
+  plancha:(p,f=1)=>T('plancha',p,f),posa:(p,f=1)=>T('posa',p,.45*f),
+  pita(){},gira(){}, // los polímetros de sobremesa pitan al pulsar una tecla, pero oírlo en cada pulsación cansa: basta con el toque de la goma
   // jinete que corre por los carriles, d metros más allá: metal sobre metal. Un roce de acero, más grave, a pellizcos que se pisan; más fuerte y algo más agudo cuanto más deprisa va
   jinete(p,d,f=1){const L=SON.vale()&&SON.B.raspa;if(!L||!L.length)return;const c=SON.c,ya=performance.now(),dt=cl((ya-(this.tj||0))/1000,.010,.120);this.tj=ya;this.vj=.6*(dt>=.12?0:this.vj||0)+.4*Math.abs(d)/dt;const u=Math.min(1,this.vj/.55);if(u<.012)return;const [x,q]=lado(p),R=banco();if(R.s)R.s.pan.setTargetAtTime(x,c.currentTime,.05);
    const n=dt>.03?2:1;for(let i=0;i<n;i++){const b=L[Math.floor(Math.random()*L.length)],s=c.createBufferSource(),g=c.createGain(),k=(.50+.20*u)*(.96+.08*Math.random()),l=Math.min(Math.max(.105,dt*2.6),(b.duration-b.o0)*.80/k),t=c.currentTime+i*dt/n,A=.105*f*q*Math.pow(u,.62)*(.72+.56*Math.random())*Math.sqrt(dt/n/.0167);s.buffer=b;s.playbackRate.value=k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(A,t+l*.35);g.gain.linearRampToValueAtTime(0,t+l);s.connect(g);g.connect(R.e);s.start(t,b.o0+Math.random()*Math.max(0,b.duration-b.o0-l*k-.03),l*k);s.onended=()=>g.disconnect()}},

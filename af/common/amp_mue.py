@@ -2,6 +2,7 @@
 """amp_mue.py : las grabaciones que lleva cada práctica de Ampliación → af/amp-<k>/emo_mue.js, que build.py coge antes que common/emo_mue.js.
 Cada página lleva solo las que usa. Las del laboratorio son las de Electromagnetismo (common/emo_mue.js, que prepara emo-banco/mue.py); las propias están en common/amp_mue.js.
  python3 amp_mue.py                      : escribe las de las siete prácticas (o las que se digan: con, cel…)
+ python3 amp_mue.py blando               : rehace los toques blandos de common/amp_mue.js
  python3 amp_mue.py haz <carpeta package>: rehace common/amp_mue.js con «npm pack game-sound-effects» (sonidos CC0: Kenney y OpenGameArt)"""
 import sys,re,json,os,subprocess,base64
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ)
@@ -29,6 +30,33 @@ def haz(P):
         x=abre(f);i=int(np.argmax(np.abs(x)));x=resample(fil(x,70,'hp')[max(0,i-1400):i+6200],int(7600/.58))
         y=abre(g);j=int(np.argmax(np.abs(y)));y=resample(fil(y,60,'hp')[max(0,j-300):j+4200],int(4500/.50));y=fil(y,900,'lp');z=x/np.abs(x).max();k=int(1100/.58);y=y/np.abs(y).max()*.55;z[k:k+len(y)]+=y[:len(z)-k];z=fil(z,3800,'lp');u=np.linspace(0,1,len(z));z*=np.minimum(1,(1-u)/.4);z*=10**((-24-db(z))/20);O['posa'].append(mp3(np.concatenate([np.zeros(64),z,np.zeros(600)])));print('posa',len(z)*1000//SR,'ms',round(db(z),1))
     open(os.path.join(AQ,'amp_mue.js'),'w',encoding='utf8').write('// Grabaciones propias de Ampliación, de dominio público (Kenney, CC0), preparadas con common/amp_mue.py: una lámina que roza y que se posa en su pila\nconst MUA='+json.dumps(O,separators=(',',':'))+';\n')
+def blando():
+    """toques blandos, como de goma, para teclas, selectores, interruptores y clavijas. A Rubén los de common/emo_mue.js (un clic agudo, de 4 a 9 kHz) le resultan metálicos y molestos: estos salen de las mismas grabaciones CC0 (una pieza de plástico que se deja en la mesa), sin nada por encima de 1 o 2 kHz, con el arranque suave y unos 12 dB más bajos"""
+    import numpy as np
+    from scipy.signal import butter,sosfilt,resample
+    SR=44100;E,_=lee(os.path.join(AQ,'emo_mue.js'));P,_=lee(os.path.join(AQ,'amp_mue.js'));C,A=E['capsula'],E['apoya'];O={}
+    def dec(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','1','-ar',str(SR),'-f','f32le','-'],input=base64.b64decode(b),capture_output=True).stdout,np.float32).astype(float)
+    def fil(x,f,t,o=2):return sosfilt(butter(o,f,t,fs=SR,output='sos'),x)
+    def db(x):n=int(.06*SR);return 10*np.log10(np.convolve(np.pad(x,(0,4000))**2,np.ones(n)/n,'same').max()+1e-12)
+    def niv(x,d):return x*10**((d-db(x))/20)
+    def mp3(x):return base64.b64encode(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','64k','-write_xing','0','-id3v2_version','0','-f','mp3','-'],input=x.astype(np.float32).tobytes(),capture_output=True).stdout).decode()
+    def suma(a,b,ms):i=int(ms*44.1);o=np.zeros(max(len(a),i+len(b)));o[:len(a)]+=a;o[i:i+len(b)]+=b;return o
+    # el golpe de una grabación, desde su principio: a otro tono (k), sin agudos por encima de lp, con un arranque de at ms y una caída de de ms
+    def golpe(b,k,lp,at,de,dur=120):
+        x=dec(b);on=max(0,int(np.argmax(np.abs(x)>.05*np.abs(x).max()))-60);x=resample(x[on:],int(len(x[on:])/k));x=fil(fil(x,110,'hp'),lp,'lp',4);n=int(dur*44.1);x=np.pad(x,(0,max(0,n-len(x))))[:n];t=np.arange(n)/44.1;return x*(.5-.5*np.cos(np.pi*np.minimum(1,t/at)))*np.exp(-np.maximum(0,t-at)/de)*np.minimum(1,(dur-t)/12)
+    # el roce de una clavija que entra o sale
+    def roce(b,lp,d):
+        x=dec(b);on=max(0,int(np.argmax(np.abs(x)>.04*np.abs(x).max()))-100);x=fil(fil(x[on:],140,'hp'),lp,'lp',3);n=len(x);t=np.arange(n)/44.1;x=x*np.minimum(1,t/8)*np.minimum(1,(n/44.1-t)/40);e=np.sqrt(np.convolve(x**2,np.ones(500)/500,'same'));return niv(x/(e+.35*e.max()),d)
+    O['boton']=[suma(niv(golpe(C[i],k,1150,4,24),-36),niv(golpe(C[j],k*1.22,1300,4,14,70),-46),92) for i,j,k in((0,1,.86),(1,0,.92),(0,1,.80))] # tecla de goma: baja y hace tope; al soltarla, casi nada
+    O['bascula']=[suma(niv(golpe(A[i],1.25,900,4,30),-34),niv(golpe(C[j],.80,1100,4,20),-39),14) for i,j in((0,0),(1,1))] # interruptor de red
+    O['palanca']=[niv(golpe(C[i],k,1300,3,20,90),-38) for i,k in((0,1.02),(1,1.08))]
+    O['dial']=[niv(golpe(C[i],k,1500,3,15,70),-38) for i,k in((0,1.18),(1,1.26),(0,1.32))] # el selector de un polímetro: cada posición, un toque muy corto
+    O['muesca']=[niv(golpe(C[i],k,1900,2.5,9,50),-42) for i,k in((0,1.55),(1,1.66),(0,1.78))] # un mando pequeño a saltos
+    O['enchufa']=[suma(roce(E['enchufa'][i],1700,-42),niv(golpe(C[j],.98,1200,3,20),-37),m) for i,j,m in((0,0,95),(1,1,40),(2,0,45))] # una clavija roza al entrar y hace tope
+    O['saca']=[roce(E['saca'][i],1800,-41) for i in(0,1)]
+    O['tope']=[niv(golpe(E['tope'][i],k,2400,3,26,140),-40) for i,k in((1,.80),(2,.85),(2,.95))] # una pinza o una pieza de metal
+    P={**{k:v for k,v in P.items() if k not in O},**{k:[mp3(np.concatenate([np.zeros(64),x,np.zeros(500)])) for x in v] for k,v in O.items()}}
+    open(os.path.join(AQ,'amp_mue.js'),'w',encoding='utf8').write('// Grabaciones propias de Ampliación, de dominio público (Kenney, CC0), preparadas con common/amp_mue.py: una lámina que roza y que se posa en su pila, y los toques blandos de teclas, selectores, interruptores y clavijas, que van en lugar de los de emo_mue.js\nconst MUA='+json.dumps(P,separators=(',',':'))+';\n')
 def reparte(L):
     E,co=lee(os.path.join(AQ,'emo_mue.js'));P,_=lee(os.path.join(AQ,'amp_mue.js'))
     for k in L:
@@ -42,5 +70,6 @@ def reparte(L):
         O={n:v for n,v in {**E,**P}.items() if n in U}
         open(os.path.join(D,'emo_mue.js'),'w',encoding='utf8').write('// Las grabaciones que usa esta práctica, de dominio público (CC0). Lo escribe common/amp_mue.py; no se toca a mano\nconst MUE='+json.dumps(O,separators=(',',':'))+co.rstrip()+'\n');print(k,sorted(O),sum(len(x) for v in O.values() for x in v)//1024,'kB')
 if __name__=='__main__':
-    if sys.argv[1:2]==['haz']:haz(sys.argv[2])
+    if sys.argv[1:2]==['haz']:haz(sys.argv[2]) # y después, blando
+    elif sys.argv[1:2]==['blando']:blando()
     else:reparte(sys.argv[1:] or ['ohm','ind','res','con','cel','cmg','esp'])

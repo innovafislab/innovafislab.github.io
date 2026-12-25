@@ -107,9 +107,9 @@ const VIA={S:{V:{f(){const a=MG.position.x+.030,x=t=>a+.055+(.205-a-.055)*t;retu
  T:{V:{f(){const u=cl((DN-.02)/(DMAX-.02),0,1);return [[-.085-.185*u,-.268-.092*u],[-.222-.074*u,-.280+.006*u],[-.312+.006*u,-.205],[-.318+.012*u,-.085+.020*u],[-.308,.045],[-.272,.128],[-.150,.205],[-.040,.290],[.075,.410],[.125,.458]]}},G:{v:[[.205,.030],[.240,.200],[.243,.400],[.205,.512]]}}};
 function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);(k==='V'?HV:HZ).set(k,a,b,v.f?v.f():v.v,v)}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);ponPila();ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0004,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');
- cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const p=hacia(MM.W,L.rot[0],0,L.rot[1]);RT.position.set(p.x,.0003,p.z);RT.rotation.y=MM.g.rotation.y}
+ cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const an=LK==='S'&&ANCHA(),p=hacia(MM.W,an?.235:L.rot[0],0,an?-.030:L.rot[1]);RT.scale.setScalar(an?1.35:1);RT.position.set(p.x,.0003,p.z);RT.rotation.y=MM.g.rotation.y}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[.04,.44],T:[.04,.60],P:[.04,.40]};
+const VW={get S(){return [.04,ANCHA()?.38:.44]},T:[.04,.60],P:[.04,.40]};
 function applyState(){MM.enc(S.bm.on);if(!CM.on)Object.assign(PLF,{k:0,a:0,e:1});CM.sync();enSitio();if(LK)cable('V');mide();invalidate()}
 function paso(dt){const a=midiendo(dt),b=mueve(dt);return a||b}
 // cargas y campo: la carga crece con la capacidad, porque el polímetro mide siempre con la misma tensión

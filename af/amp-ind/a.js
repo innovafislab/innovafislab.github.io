@@ -19,7 +19,7 @@ const PLG=[['y',-1],['k',1]].map(([c,s])=>{const O=apa('plg');O.B=new Cuerpo(O.g
 // P1, del generador al amperímetro; P2, del amperímetro a la primaria; P3, de la primaria al generador; F1 y F2, del generador al polímetro de sobremesa; S1 y S2, de la bobina de inducción al voltímetro; M1 y M2, los de la red
 const HZ=haz(SC,{P1:['r',190],P2:['r',270],P3:['b',150],F1:['r',100],F2:['b',100]}),HS=haz(SC,{S1:['y',270],S2:['k',270]},{mov:true}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032});
 /* ================= rótulos en la mesa ================= */
-const RT={amm:mesaT(0,0,0,'INTENSIDAD I_e_f','en la bobina primaria',.150),vol:mesaT(0,0,0,'TENSIÓN V_e_f','en la bobina secundaria',.150),sec:mesaT(0,0,0,'SECUNDARIA: 300 ESPIRAS, Ø 41 mm','toca otra bobina para cambiarla',.240,2400)};
+const RT={amm:mesaT(0,0,0,'INTENSIDAD I_e_f','en la bobina primaria',.195),vol:mesaT(0,0,0,'TENSIÓN V_e_f','en la bobina secundaria',.195),pri:mesaT(0,0,0,'PRIMARIA: 485 ESPIRAS/m, Ø 75 mm','longitud 750 mm',.260,2400),sec:mesaT(0,0,0,'SECUNDARIA: 300 ESPIRAS, Ø 41 mm','toca otra bobina para cambiarla',.260,2400)};
 /* ================= lo que se mueve ================= */
 mueven(...SEC.map(o=>o.g),...PLG.map(o=>o.g));
 // altas y esbeltas: su sombra en la mesa la lleva SOM, limpia y suave

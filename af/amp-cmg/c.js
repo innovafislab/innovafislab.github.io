@@ -76,11 +76,11 @@ const VIA={S:{P:()=>[[.452,.020,-.092],[.432,-.058],[.372,-.014],[.300,.046],[.2
 function cable(k){const e=K(k),v=VIA[LK][k](e);(k==='S'?HS:HZ).set(k,...e,v.length?v:null,{})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BOB.sit(...L.bob,0);TES.sit(...L.tes);FU.sit(...L.fu);AMM.sit(...L.amm);CUA.position.x=L.bob[0];CUA.position.z=L.bob[1];ponRegla();for(const k of['P','M','N'])cable(k);GI=null;ponSonda();
  HR.set('R1',...redA(TES.red(),L.rm,[]));HR.set('R2',...redA(FU.red(),L.rf,L.vf||[]));
- for(const [k,o,d] of[['tes',TES,L.rt],['amm',AMM,.088]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}if(AUGON)augSync();
+ const an=LK==='S'&&ANCHA();for(const [k,o,d,w] of[['tes',TES,L.rt,[-.480,.016]],['amm',AMM,.088,[.606,.236]]]){const p=an?V3(w[0],0,w[1]):hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].scale.setScalar(an?1.25:1)} // en una ventana ancha, a un lado de cada aparato: delante los tapan la sonda y el panelif(AUGON)augSync();
  // el encuadre de partida deja sitio para la sonda en sus posiciones extremas
  DESK.extra=[];for(const [z,q,t] of[[20,0,0],[20,24,0],[0,24,0],[20,24,1],[0,24,1]]){const [x0,z0]=aSc(z,q),P=t?[[0,CMG.y+.012,-.420],[-SNH.r-.048,.0002,-SNH.xp],[-.048,SNH.h,-SNH.xp]]:[[-.420,CMG.y+.012,0],[-.470,.0040,0],[-SNH.xp,.0002,-SNH.zp+SNH.r],[-SNH.xp,SNH.h,-SNH.zp]];for(const [a,b,c] of P)DESK.extra.push(V3(x0+a,b,z0+c))}}
 /* ================= vistas ================= */
-const VW={S:[-.30,.60],T:[-.10,.64],P:[-.10,.52]};
+const VW={get S(){return [-.30,ANCHA()?.52:.60]},T:[-.10,.64],P:[-.10,.52]};
 function applyState(){[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);luces();TES.pon(S.te);TES.R.pon(S.tr);TES.Z.pon(S.ce/ZST);TES.sw(S.ac);TES.ya();AMM.set(S.d);AMM.enc(S.am);Object.assign(SV,{z:S.p.z,r:S.p.r,th:thO(),v:0,m:0});GI=null;SON.pon('pi',0,1,.05);rotT();if(LK)ponSonda();gh=ghT;BOB.vela(gh);if(AUGON)augSync();mide();invalidate()}
 let quieto=false; // para las pruebas: solo avanza con pasa()
 function paso(dt,si){if(quieto&&si!=="pasa")return false;let r=mueveSonda(dt);if(mueveRegla(dt))r=true;if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}if(gh!==ghT){const e=ghT-gh;gh=Math.abs(e)<.01?ghT:gh+e*(1-Math.exp(-dt/.12));BOB.vela(gh);r=true}return r}

@@ -1,6 +1,6 @@
 // amp-con_beh.js: Condensador: la placa, las planchas, las teclas del polímetro y las dos medidas en la propia mesa, con el calibre y con la regla. DEDO=1: en el móvil, con el dedo
 const D=!!process.env.DEDO;
-require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:860,touch:D},async({p,ev,S,w,drag:arr,rueda,donde,ok,cdp})=>{let s;const C=D?await cdp():null;
+require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:D?860:process.env.ANCHA?680:860,touch:D},async({p,ev,S,w,drag:arr,rueda,donde,ok,cdp})=>{let s;const C=D?await cdp():null;
  const drag=async(a,b,n=8)=>{if(!D)return arr(a,b,n);const e=(t,q)=>C.send('Input.dispatchTouchEvent',{type:t,touchPoints:q?[{x:q[0],y:q[1]}]:[]});await e('touchStart',a);for(let i=1;i<=n;i++)await e('touchMove',[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);await e('touchEnd');await w(160)},
   toque=async q=>{if(D)await p.touchscreen.tap(...q);else await p.mouse.click(...q);await w(D?420:60)},
   lee=()=>ev(()=>{__app.mide();return __app.MM.L.s==='off'?'off':JSON.parse(__app.MM.L.s)}),
@@ -14,7 +14,7 @@ require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:860,touch:D},async({p,ev,
  // separación: deslizador y arrastre de la placa
  await sl(.18);await w(250);s=await S();ok('deslizador: 18 cm',Math.abs(s.d-.18)<1e-9&&Math.abs((await ev(()=>__app.DN()))-.18)<1e-9,s.d);l=await lee();ok('con las placas más cerca, más capacidad',+l.s>.0705,l);
  const pla=()=>ev(()=>{const A=__app;A.SC.updateMatrixWorld(true);return A.scrP(new THREE.Vector3(.079,.345,.10).applyMatrix4(A.MG.matrixWorld))});
- {const q=D?[45,40]:[90,25],a=await pla();await drag(a,[a[0]+q[0],a[1]+q[1]]);s=await S();ok('arrastrar la placa hacia la fija la acerca',s.d<.16&&s.d>.01,s.d);const b=D?await donde('mov'):await pla();await drag(b,[b[0]-q[0]*4,b[1]-q[1]*4]);s=await S();ok('y no pasa del final del banco',s.d<=.36+1e-9&&s.d>.15,s.d);if(!D)await rueda('la placa',await pla(),['d'])}
+ {const q=D?[45,40]:[90,25],a=await pla();await drag(a,[a[0]+q[0],a[1]+q[1]]);s=await S();ok('arrastrar la placa hacia la fija la acerca',s.d<.16&&s.d>.01,s.d);const b=await donde('mov');await drag(b,[b[0]-q[0]*4,b[1]-q[1]*4]);s=await S();ok('y no pasa del final del banco',s.d<=.36+1e-9&&s.d>.15,s.d);if(!D)await rueda('la placa',await pla(),['d'])}
  // planchas: selector, toque en la pila y toque en las puestas
  await p.locator('#ntabs .tab').nth(2).click();ok('entran dos planchas y la placa llega a tope',await fin());s=await S();l=await lee();const c2=await ev(()=>__app.solve());ok('lectura con dos planchas',s.n===2&&Math.abs(+l.s-c2.C*1e9)<.0025&&Math.abs(c2.d-.00595)<1e-9,[l,c2]);
  ok('con planchas no hay deslizador',await p.locator('.msl').first().evaluate(e=>getComputedStyle(e).visibility==='hidden'));
@@ -40,7 +40,7 @@ require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:860,touch:D},async({p,ev,
  if(!D){const a0=await ev(()=>__app.camState().dist),a=await fr(125,2);await p.mouse.dblclick(...a);await w(1000);const c1=await ev(()=>__app.camState().dist);await p.mouse.dblclick(...await fr(125,2));await w(1000);const c3=await ev(()=>__app.camState().dist);ok('doble clic en el polímetro acerca y otro devuelve',c1<a0*.7&&Math.abs(c3-a0)<.01,[a0,c1,c3])}
  // naranja, vista, sesión y reinicio
  await p.click('#augBtn');await w(300);ok('naranja: campo y cargas',await ev(()=>__app.CEL.q.visible));await p.click('#augBtn');await w(200);ok('naranja apagado',await ev(()=>!__app.CEL.q.visible));
- {const a0=await ev(()=>__app.camState());await drag(D?[60,690]:[760,800],D?[150,680]:[860,790]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-a0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-a0.az)<.01&&Math.abs(c3.dist-a0.dist)<.01)}
+ {const a0=await ev(()=>__app.camState());const yb=await ev(()=>innerHeight-50);await drag(D?[60,690]:[760,yb],D?[150,680]:[860,yb-10]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-a0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-a0.az)<.01&&Math.abs(c3.dist-a0.dist)<.01)}
  await p.locator('#ntabs .tab').nth(4).click();await fin();await p.reload();await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',s.n===4&&Math.abs((await ev(()=>__app.DN()))-.0120)<1e-9,s);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(400);s=await S();ok('reinicio',s.n===0&&s.d===.36&&s.bm.fn==='CAP',s);await p.click('#sndBtn');ok('sonido quitado',await p.locator('#sndBtn').evaluate(e=>e.classList.contains('mudo')));await p.click('#sndBtn');
 });

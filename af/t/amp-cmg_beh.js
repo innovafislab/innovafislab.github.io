@@ -1,6 +1,6 @@
 // amp-cmg_beh.js: la sonda (deslizadores, arrastre, toque en la rejilla, giro), la fuente, el teslámetro, el amperímetro, la regla, la vista de lo que no se ve y la sesión hacen lo que deben. DEDO=1: lo mismo en el móvil, con el dedo
 const D=!!process.env.DEDO;
-require('./base.js')({p:'_amp-cmg.html',w:D?430:1440,h:D?860:860,touch:D},async({p,ev,S,w,drag,ok,cdp,U})=>{let s,l;const C=D?await cdp():null;
+require('./base.js')({p:'_amp-cmg.html',w:D?430:1440,h:D?860:process.env.ANCHA?680:860,touch:D},async({p,ev,S,w,drag,ok,cdp,U})=>{let s,l;const C=D?await cdp():null;
  const toca=async q=>{if(D)await p.touchscreen.tap(...q);else await p.mouse.click(...q)},dedo=async(P,n=10)=>{const e=(t,q)=>C.send('Input.dispatchTouchEvent',{type:t,touchPoints:q?[{x:q[0],y:q[1]}]:[]});await e('touchStart',P[0]);for(let i=1;i<P.length;i++)for(let j=1;j<=n;j++)await e('touchMove',[P[i-1][0]+(P[i][0]-P[i-1][0])*j/n,P[i-1][1]+(P[i][1]-P[i-1][1])*j/n]);await e('touchEnd');await w(160)},
   gira=async(P,n=6)=>{if(D)return dedo(P,n);await p.mouse.move(...P[0]);await p.mouse.down();for(let i=1;i<P.length;i++)await p.mouse.move(...P[i],{steps:n});await p.mouse.up();await w(160)},
   num=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())},

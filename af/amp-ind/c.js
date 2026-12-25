@@ -81,8 +81,8 @@ function setPart(p){if(p===S.part)return;S.part=p;applyState();sig()}
 // sitio de cada aparato: [x, z, giro]; gen: [x, z] en la tapa del de sobremesa; sit: el de cada bobina de inducción, de pie; plg: dónde quedan las clavijas sueltas, en el marco de la primaria
 const enP=(x,z)=>{const L=LAY[LK||'S'].pri,c=Math.cos(L[2]),s=Math.sin(L[2]);return [L[0]+x*c+z*s,L[1]-x*s+z*c]};
 // Apaisado: la bobina de campo, que es la protagonista, delante y en el centro; detrás, a la izquierda, el generador sobre el polímetro de sobremesa, y a la derecha, las bobinas de inducción; delante, a sus pies, los dos polímetros
-const LAY={S:{pri:[.010,.100,Math.PI],bmu:[-.400,-.212,.06],gen:[.004,-.060],amm:[-.205,.375,.03],vol:[.215,.375,-.03],plg:[-.480,-.085],sit:[[.020,-.250,0],[.098,-.250,0],[.176,-.250,0],[.254,-.250,0],[.332,-.250,0],[.410,-.250,0],[.488,-.250,0]],m:[-.500,-.440],rs:[.030,.350,0]},
- T:{pri:[-.140,.015,1.40],bmu:[.095,-.215,-.04],gen:[.004,-.060],vol:[.018,.470,.03],amm:[.152,.470,-.03],plg:[-.488,.090],sit:[[.211,.054,0],[-.092,.272,0],[-.082,.364,0],[-.070,.060,0],[.001,.064,0],[.071,.058,0],[.141,.062,0]],m:[.02,.18],rs:[.060,.132,0]}};
+const LAY={S:{pri:[.010,.100,Math.PI],bmu:[-.400,-.212,.06],gen:[.004,-.060],amm:[-.205,.375,.03],vol:[.215,.375,-.03],plg:[-.480,-.085],sit:[[.020,-.250,0],[.098,-.250,0],[.176,-.250,0],[.254,-.250,0],[.332,-.250,0],[.410,-.250,0],[.488,-.250,0]],m:[-.500,-.440],rp:[.030,.272,0],rs:[.030,.345,0]},
+ T:{pri:[-.140,.015,1.40],bmu:[.095,-.215,-.04],gen:[.004,-.060],vol:[.018,.470,.03],amm:[.152,.470,-.03],plg:[-.488,.090],sit:[[.211,.054,0],[-.092,.272,0],[-.082,.364,0],[-.070,.060,0],[.001,.064,0],[.071,.058,0],[.141,.062,0]],m:[.02,.18],rp:[.060,.080,0],rs:[.060,.140,0]}};
 let LK='';
 const K=k=>({P1:()=>[GEN.sal(GEN.cl.s),AMM.sal(AMM.cl.mA)],P2:()=>[AMM.sal(AMM.cl.COM),PRI.sal(PRI.cl.i)],P3:()=>[GEN.sal(GEN.cl.m),PRI.sal(PRI.cl.d)],F1:()=>[GEN.sal(GEN.cl.s2),BMU.sal(BMU.cl.Hz)],F2:()=>[GEN.sal(GEN.cl.m2),BMU.sal(BMU.cl.COM)],S1:()=>[PLG[0].cab(),VOL.sal(VOL.cl.V)],S2:()=>[PLG[1].cab(),VOL.sal(VOL.cl.COM)]})[k]();
 const pr=(x,z,y=CABR+.0002)=>{const p=PRI.eje(x,y-PR.yc,z);return [p.x,p.y,p.z]};
@@ -102,11 +102,11 @@ function cable(k){const e=K(k),v=VIA[LK][k](e),H=k[0]==='S'?HS:HZ;H.set(k,...e,v
 function ponGen(x,z){const m=mul(BMU.g.matrixWorld,BMU.tapa(x,z),MX(0,.0120,0,-.1007));pon(GEN,m);for(const f of GEN.re)f()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['pri',PRI],['bmu',BMU],['amm',AMM],['vol',VOL]])o.sit(...L[k]);ponGen(...L.gen);SEC.forEach((_,i)=>pose(i,CA.us[i],CA.me));clavijas();for(const k of['P1','P2','P3','F1','F2'])cable(k);
  {const a=GEN.red(),b=BMU.red();HR.set('M1',...redA(a,L.m[0],[bu(-.052,.1170,-.2860),bu(-.0535,.1090,-.3100),bu(-.055,.0800,-.3200),bu(-.058,.0260,-.3260)]));HR.set('M2',...redA(b,L.m[1]))}
- for(const [k,o,d] of[['amm',AMM,LK==='S'?.104:.088],['vol',VOL,LK==='S'?.104:.088]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}RT.sec.position.set(L.rs[0],.0003,L.rs[1]);RT.sec.rotation.y=L.rs[2];if(AUGON)augSync()}
+ for(const [k,o,d] of[['amm',AMM,LK==='S'?.104:.088],['vol',VOL,LK==='S'?.104:.088]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}for(const [k,q] of[['pri',L.rp],['sec',L.rs]]){RT[k].position.set(q[0],.0003,q[1]);RT[k].rotation.y=q[2]}if(AUGON)augSync()}
 // los rótulos de los polímetros también cuentan para el encuadre: ninguna ventanita los tapa
-DESK.more=()=>[RT.amm,RT.vol].flatMap(q=>{q.updateMatrixWorld();return [-.047,.047].map(x=>V3(x,0,.0165).applyMatrix4(q.matrixWorld))});
+DESK.more=()=>[RT.amm,RT.vol].flatMap(q=>{q.updateMatrixWorld();return [-.061,.061].map(x=>V3(x,0,.0215).applyMatrix4(q.matrixWorld))});
 /* ================= vistas ================= */
-const VW={S:[0,.56],T:[0,.64],P:[0,.50]};
+const VW={get S(){return [0,ANCHA()?.53:.56]},T:[0,.64],P:[0,.50]};
 function applyState(){const e=E();mandosG();GEN.N.pon(e.nc);GEN.pon(e.on);BMU.set(e.b);BMU.pon(e.bo);BMU.ya();POL.forEach((o,i)=>{o.set(e.m[i].d);o.enc(e.m[i].on)});quieta();fusible();if(AUGON)augSync();mide();invalidate()}
 function paso(dt){let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
 /* ================= lo que no se ve: corrientes y campo B ================= */

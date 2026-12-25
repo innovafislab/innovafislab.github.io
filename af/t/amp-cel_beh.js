@@ -1,5 +1,5 @@
 // amp-cel_beh.js: la fuente, el medidor de campo, la placa, los polímetros, la vista de lo que no se ve y la sesión hacen lo que deben
-require('./base.js')({p:'_amp-cel.html',w:1440,h:860},async({p,ev,S,w,drag,ok,D})=>{let s;
+require('./base.js')({p:'_amp-cel.html',w:1440,h:process.env.ANCHA?680:860},async({p,ev,S,w,drag,ok,D})=>{let s;
  const lee=()=>ev(()=>{__app.DV.ms=__app.DE.ms=-1;__app.mide();const f=l=>l==='off'?'off':l,n=l=>{if(l==='off')return null;const [sg,c,dp]=l.split('|');if(/^1 +$/.test(c))return Infinity;let t=c;if(+dp>=0)t=c.slice(0,+dp+1)+'.'+c.slice(+dp+1);return (sg?-1:1)*parseFloat(t.trim())};return {v:n(__app.DV.L.s),e:n(__app.DE.L.s),V:f(__app.DV.L.s),E:f(__app.DE.L.s)}}),
   en=(o,x,y,z)=>ev(([o,x,y,z])=>{const A=__app;A.SC.updateMatrixWorld(true);const m=o==='FM'?A.CMP.W():o==='FF'?A.FTE.W.clone().multiply(A.FTE.F):o==='B'?A.BNC.W:A[o].M;return A.scrP(new THREE.Vector3(x,y,z).applyMatrix4(m))},[o,x,y,z]),
   sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},v),esc=()=>p.locator('.mctl .mmbtn').first();
@@ -37,7 +37,7 @@ require('./base.js')({p:'_amp-cel.html',w:1440,h:860},async({p,ev,S,w,drag,ok,D}
  await p.click('#augBtn');await w(300);const n1=await ev(()=>{__app.setU(2,30);return __app.CEL.k}),n2=await ev(()=>{__app.setU(2,300);return __app.CEL.k});ok('naranja: más líneas cuanto mayor es el campo',n2>n1&&await ev(()=>__app.CEL.q.visible),[n1,n2]);await ev(()=>__app.setU(2,0));ok('sin campo no hay líneas',await ev(()=>!__app.CEL.q.visible));await ev(()=>__app.setU(2,150));await p.click('#augBtn');await w(200);ok('naranja apagado',await ev(()=>!__app.CEL.q.visible));
  // partes, vista, sesión y reinicio
  await p.locator('#ptabs .tab').nth(1).click();await w(150);ok('parte II',(await S()).p===1&&await ev(()=>document.body.dataset.part==='2'));
- {const c0=await ev(()=>__app.camState());await drag([720,800],[820,790]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-c0.az)<.01&&Math.abs(c3.dist-c0.dist)<.01)}
+ {const c0=await ev(()=>__app.camState());const yb=await ev(()=>innerHeight-50);await drag([720,yb],[820,yb-10]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-c0.az)<.01&&Math.abs(c3.dist-c0.dist)<.01)}
  await sl(1,.0745);await w(150);await p.reload();await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',Math.abs(s.d-.0745)<1e-9&&s.p===1&&s.u[2]===150,s);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(400);s=await S();ok('reinicio: valores del principio, en la misma parte',s.d===.1&&s.rng===1&&s.zero===0&&s.u[2]===150&&s.p===1,s);await p.click('#sndBtn');ok('sonido quitado',await p.locator('#sndBtn').evaluate(e=>e.classList.contains('mudo')));await p.click('#sndBtn');
 });

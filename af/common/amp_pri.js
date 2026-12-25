@@ -26,7 +26,7 @@ const G_CAP=(()=>{let r=null;return ()=>{if(r)return r;const {w,h,yc,y0,th,rf,rh
 const G_PIS=(()=>{let r=null;return ()=>{if(r)return r;const {w,rf,y0}=PR,X=prX(y0)-.0004,a=w-.0004,s=new THREE.Shape();s.moveTo(-a,-.0002);s.lineTo(a,-.0002);s.lineTo(a,X-rf);s.quadraticCurveTo(a-.0002,X-.0002,a-rf,X);s.lineTo(-a+rf,X);s.quadraticCurveTo(-a+.0002,X-.0002,-a,X-rf);s.closePath();return r=plancha(s,.0030,.0004,.011).applyMatrix4(new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0)))}})();
 // hilo rojo: como cobreS (emo_cob.js), con las espiras a la vista en el perfil: cerca del borde, el hueco entre dos espiras deja ver lo que hay detrás
 const prHil=(()=>{const p=1/PR.n1,W=.955;return mat('#7f2118',.19,.86,{id:'prh',uv:true,dust:.012,uniforms:{uFi:FINO},head:'uniform float uFi;uniform mat4 modelMatrix;float cuF=0.;vec3 cuA,cuN;',frag:`
-vec3 hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*vec3(1.,0.,0.)),hN=normal;float hu=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*.10,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(mix(.22,.36,uFi),mix(.46,.80,uFi),hp);
+vec3 hA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*vec3(1.,0.,0.)),hN=normal;float hu=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*.10,hi=floor(hu),hr=fract(sin(hi*12.9898)*43758.5453),hp=fwidth(vUU.x),hf=smoothstep(mix(.22,.32,uFi),mix(.46,.62,uFi),hp);
 float hq=(fract(hu)*2.-1.)/${W.toFixed(3)},ht=clamp(hq*(1.+.05*step(.86,hr)),-.985,.985),hc=sqrt(1.-ht*ht);
 {float g=abs(dot(hN,normalize(vViewPosition))),s=${PR.R.toFixed(4)}*(1.-sqrt(max(0.,1.-g*g)));if(!isOrthographic&&s<${(p/2*W).toFixed(6)}*(1.-hc)*(1.-hf))discard;}
 normal=normalize(hN*hc+hA*ht);normal=mix(normal,hN,hf);float hg=texture2D(tN,vec2(vUU.y*.9,vUU.x*.021)).g;
