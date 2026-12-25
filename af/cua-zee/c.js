@@ -50,11 +50,30 @@ const PAI={w:.3560,x:-.0600,y:-.0008};{const {w,h}=MOP,m=ORD.m,g=ORD.g,t=canvasT
 /* ================= en cada fotograma: lo que se está moviendo ================= */
 const ARR=2.6,ve=()=>S.mo&&S.pc&&D.ar>=ARR; // la pantalla enseña el programa de la cámara
 function paso(dt){let mv=false;if(dt>0){if(S.pc&&D.ar<ARR){D.ar+=dt;mv=true}for(const k in D.pk)if(D.pk[k]>0){D.pk[k]=Math.max(0,D.pk[k]-dt/.18);mv=true}let d=S.x-D.x;if(Math.abs(d)>1e-4){const n=Math.abs(d)<.002?S.x:D.x+d*(1-Math.exp(-dt/.045));D.v+=Math.abs(n-D.x);D.x=n;mv=true}d=S.ang-D.ang;if(Math.abs(d)>1e-3){const n=Math.abs(d)<.05?S.ang:D.ang+d*(1-Math.exp(-dt/.045));D.va+=Math.abs(n-D.ang);D.ang=n;mv=true}}
- if(GOL.paso(dt)){mv=true;LE1.g.rotation.z=GOL.y(12.4,3,.0030);LE2.g.rotation.z=GOL.y(11.9,3,.0030);LE3.g.rotation.z=GOL.y(12.8,3,.0030);POB.g.rotation.z=GOL.y(9.6,2.6,.0040);CAZ.g.rotation.z=GOL.y(10.7,3,.0024);FAB.g.rotation.z=GOL.y(8.8,3,.0022)}
- if(mv)wSync();return mv}
-function wSync(){IMA.pon(D.x);IMA.k.g.rotation.z=-(D.x-37)/2*2*Math.PI;for(const p of[POB,POM])p.k.rotation.x=-D.ang*DEG;{const v=!!ve();ORD.pan.visible=ORD.ima.visible=v;for(const [k,e] of[['pcb',S.pc],['mob',S.mo]]){ORD.led[k].forEach((b,i)=>{b.g.visible=(i===1)===!!e});ORD.bot[k].g.position.z=-.0011*D.pk[k]}}anillos();if(AUGON)haz()}
-function monta(p){POB.g.visible=!!p;POM.g.visible=!p}
-function layout(){const l=LY();for(const [g,q,y] of[[PSU.g,l.psu,0],[ORD.g,l.mon,ALM],[AMO,l.mon,0],[ORD.p,l.pc,0]]){g.position.set(q[0],y,q[1]);g.rotation.y=q[2]}for(const k in CBS)CBS[k].g.visible=(k==='T')===TALL;monta(S.pol);SC.updateMatrixWorld(true);wSync()}
+ if(GOL.paso(dt)){mv=true;LE1.g.rotation.z=GOL.y(12.4,3,.0030);LE2.g.rotation.z=GOL.y(11.9,3,.0030);LE3.g.rotation.z=GOL.y(12.8,3,.0030);if(S.pol&&!MOV)POB.g.rotation.z=GOL.y(9.6,2.6,.0040);CAZ.g.rotation.z=GOL.y(10.7,3,.0024);FAB.g.rotation.z=GOL.y(8.8,3,.0022)}
+ if(MOV&&lleva(dt))mv=true;if(mv)wSync();return mv}
+function wSync(){IMA.pon(D.x);IMA.k.g.rotation.z=-(D.x-37)/2*2*Math.PI;POB.k.rotation.x=-D.ang*DEG;{const v=!!ve();ORD.pan.visible=ORD.ima.visible=v;for(const [k,e] of[['pcb',S.pc],['mob',S.mo]]){ORD.led[k].forEach((b,i)=>{b.g.visible=(i===1)===!!e});ORD.bot[k].g.position.z=-.0011*D.pk[k]}}anillos();if(AUGON)haz()}
+/* ----- el polarizador, en su sitio: 0, tumbado en la mesa; 1, en el banco; 2, por el aire (solo para calcular la luz que le llega de camino: allí no da sombra) ----- */
+function monta(p){POL.pon(p===1?POL.banco(0):p===2?POL.aire(.5):POL.mesa(0));for(const B of[POB.B,POB.K])for(const q of B.casters)p===2?q.layers.disable(1):q.layers.enable(1);marca(MOV?'':S.pol?'pol':'pom')}
+// cómo se llama ahora, para saber qué hacer al tocarlo
+let marcado=null;function marca(k){if(k===marcado)return;marcado=k;for(const b of[POB.B,POB.K])tag(b,k);if(POB.toca)POB.toca.userData.k=k}
+/* ----- la mano lo lleva de un sitio a otro (pol.js) ----- */
+// MOV: lo que está pasando: t, segundos que lleva; dir: 1, lo pone; −1, lo quita; luz: si se tiene ya la luz de los tres sitios
+let MOV=null;const LZS=()=>[0,1,2].every(k=>LUCES.M.has(k)),luzMov=l=>{const M=LUCES.M,a=M.get(l<1?0:2),b=M.get(l<1?2:1),x=Math.round((l<1?l:l-1)*10)/10;LM.a=a;LM.b=b;uL.tVA.value=a.v.texture;uL.tVB.value=b.v.texture;uL.tPA.value=a.p.texture;uL.tPB.value=b.p.texture;uL.tTA.value=a.t.texture;uL.tTB.value=b.t.texture;uL.uMx.value=x};
+BAKE.step=(f=>now=>MOV&&MOV.luz?false:f(now))(BAKE.step);
+// hasta dónde hay que irse para salir de la imagen
+function fuera(l){const e=POL.en(l?POL.DUR:0),v=V3(),J=CUMA.F.R.j;CAM.updateMatrixWorld();for(let L=.40;L<1.35;L+=.05){POL.est.L0=POL.est.L1=L;const M=POL.mano(e);let a=1,b=1,c=1,d=1,z=1;for(const p of[...J,CUMA.F.R.t]){v.copy(p).applyMatrix4(M).applyMatrix4(CAM.matrixWorldInverse);if(v.z<-.02)z=0;v.applyMatrix4(CAM.projectionMatrix);if(v.x<1.05)a=0;if(v.x>-1.05)b=0;if(v.y<1.05)c=0;if(v.y>-1.05)d=0}if(a||b||c||d||z)return L}return 0}
+// el brazo: del codo para arriba, por donde antes se salga de la imagen sin acercarse demasiado a la cámara ni tocar nada. w: la muñeca; e: hacia dónde va el antebrazo
+function hombro(w,e){const c=w.clone().addScaledVector(e,CUMA.CODO),a=V3(0,1,0).cross(e).normalize(),b=V3().crossVectors(e,a),d=V3(),p=V3(),dc=CAM.position.distanceTo(c),tf=Math.tan(CAM.fov*DEG/2);let me=e.clone(),mc=1e9;CAM.updateMatrixWorld();
+ for(const t of[0,.35,.7,1.05,1.35])for(let i=0;i<(t?20:1);i++){const f=i/20*2*Math.PI;d.copy(e).multiplyScalar(Math.cos(t)).addScaledVector(a,Math.sin(t)*Math.cos(f)).addScaledVector(b,Math.sin(t)*Math.sin(f));if(d.y<.12)continue;let L=.06,x=0;for(;L<.80;L+=.04){p.copy(c).addScaledVector(d,L);if(p.y<.44&&p.x>-.55&&p.x<.80&&p.z<.13&&p.z>-.65)x+=.5;p.applyMatrix4(CAM.matrixWorldInverse);const z=-p.z;if(z<.12)break;const h=1+.075/(z*tf),ax=Math.abs(p.x)/(z*tf*CAM.aspect),ay=Math.abs(p.y)/(z*tf);if(z<.45*dc)x+=.25;if(ay>h||ax>1+.075/(z*tf*CAM.aspect))break}const k=L+.22*t*t+x;if(k<mc){mc=k;me=d.clone()}}return me}
+function lleva(dt){const m=MOV,T=POL.T,D_=POL.DUR,t0=m.t;m.t=Math.min(D_,m.t+Math.min(dt,.05)*(m.vel||1));const t=m.dir>0?m.t:D_-m.t,e=POL.en(t),pasa=x=>m.dir>0?t0<x&&m.t>=x:t0<D_-x&&m.t>=D_-x;POL.pon(e.o);
+ const M=POL.mano(e),co=POL.EP.clone().lerp(POL.EF,e.codo).normalize(),v=Math.min(m.v0?ss01(t/.22):1,m.v1?ss01((D_-t)/.22):1);if(!m.h0){const q=u=>{const x=POL.en(u),Mx=POL.mano(Object.assign(x,{l:0,s:0}));return V3(...[12,13,14].map(i=>Mx.elements[i])).add(CUMA.F.G.t.clone().applyMatrix4(new THREE.Matrix4().extractRotation(Mx)))};m.h0=hombro(q(T.b),POL.EP);m.h1=hombro(q(T.d),POL.EF);POL.mano(e)}CUMA.pon(M,e.u,co,v,m.h0.clone().lerp(m.h1,e.codo).normalize());{const l=m.luz?(e.luz<1?e.luz:2-e.luz):t>T.c0&&t<T.d?1:0;CUMA.sombra({c:e.o.p,r:.075,n:V3(1,0,0).applyQuaternion(e.o.q),k:l},v)}
+ if(m.luz)luzMov(e.luz);if(e.pol!==S.pol){S.pol=e.pol;mcSync()}m.oye(pasa);if(m.t>=D_)acaba();return true}
+const ss01=t=>{t=cl(t,0,1);return t*t*(3-2*t)};
+function acaba(){const m=MOV;if(!m)return;MOV=null;S.pol=m.dir>0?1:0;if(CUMA.lista)CUMA.pon(POB.g.matrix,0,null,0);marcado=null;LUCES.a();sig()}
+// el encuadre cuenta siempre con los dos sitios del polarizador: así es el mismo esté donde esté, y nunca queda debajo de un recuadro
+DESK.more=()=>{const p=POB.g.position.clone(),q=POB.g.quaternion.clone(),L=[];for(const o of[POL.mesa(0),POL.banco(0)]){POL.pon(o);deskCorners(POB.g,L)}POB.g.position.copy(p);POB.g.quaternion.copy(q);POB.g.updateMatrixWorld(true);return L};
+function layout(){if(MOV)acaba();const l=LY();for(const [g,q,y] of[[PSU.g,l.psu,0],[ORD.g,l.mon,ALM],[AMO,l.mon,0],[ORD.p,l.pc,0]]){g.position.set(q[0],y,q[1]);g.rotation.y=q[2]}for(const k in CBS)CBS[k].g.visible=(k==='T')===TALL;monta(S.pol);SC.updateMatrixWorld(true);wSync()}
 /* ================= la luz de la lámpara ================= */
 FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setRGB(.86,1,1);LAM.res.pon([.075,.150,.185],.050);drawView=(f=>function(cam,...a){if(cam===CAM)LAM.res.mira();return f(cam,...a)})(drawView);
 /* ================= lo que se oye ================= */
@@ -63,16 +82,25 @@ const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),vol:()=>V3(X
 SON.capa('hus',{r:'seda',vel:1,f:[['lowpass',1500]],g:.025,p:()=>PSO.vol()});SON.capa('pal',{r:'seda',vel:1,f:[['lowpass',2200]],g:.028,p:()=>PSO.pol()});
 SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.7)),.85+.35*Math.min(1,D.v/.6),.09);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.7)),.9+.3*Math.min(1,D.va/30),.08)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
-function sPol(on){const a=V3(XPO,ZYA-.07,0),b=V3(LY().pot[0],0,LY().pot[1]),va=t=>{SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.12,a:.02,s:.10,d:.07,p:a,t});SON.metal(a,.42,1.05,t+.17)},to=t=>{for(let i=0;i<3;i++)SON.roce({f:[['bandpass',3300,.9],['highpass',1500]],v:.06,a:.008,d:.045,p:a,t:t+i*.095})},me=t=>SON.madera(b,.75,.82,t);if(on){me(0);va(.16);to(.42)}else{to(0);va(.24);me(.52)}}
+const sVas=(s=.16,k=1)=>SON.roce({f:[['bandpass',2600,.9],['highpass',900]],v:.10*k,a:.03,s,d:.09,p:V3(XPO,ZYA-.07,0)}),sTope=(k=1)=>SON.metal(V3(XPO,ZYA-.07,0),.36*k,1.05),sMesa=(k=1)=>SON.madera(V3(LY().pot[0],0,LY().pot[1]),.62*k,.82);
+function sPol(on){if(on){sMesa(.5);sVas();setTimeout(sTope,170)}else{sVas();setTimeout(sMesa,300)}}
+// con la mano, cada cosa suena cuando pasa: pasa(t) dice si el movimiento acaba de llegar a ese instante
+const oyePol=on=>{const T=POL.T;return pasa=>{if(on){if(pasa(T.c0+.05))sMesa(.42);if(pasa(T.d0+.10))sVas(.22,.9);if(pasa(T.d-.07))sTope()}else{if(pasa(T.d-.10))sVas(.22,.9);if(pasa(T.c0+.02))sMesa(1)}}};
 /* ================= mandos ================= */
 const sig=()=>{wSync();mcSync();invalidate()};
 function setX(x){x=cl(Math.round(x*100)/100,...LX);if(x===S.x)return;S.x=x;mcSync();invalidate()}
 function setAng(a){a=cl(Math.round(a*2)/2,0,AMX);if(a===S.ang)return;S.ang=a;mcSync();invalidate()}
 // los botones del ordenador y del monitor
 function setPc(k,v){v=v?1:0;D.pk[k]=1;SON.boton(PSO[k]());if(k==='pcb'){if(v&&!S.pc)D.ar=0;S.pc=v}else S.mo=v;sig()}
-function setPol(p){p=p?1:0;if(p===S.pol)return;S.pol=p;sPol(p);LUCES.a();sig()}
-function applyState(){D.ar=S.pc?9:0;D.x=S.x;D.ang=S.ang;D.v=D.va=0;monta(S.pol);wSync();if(typeof MED!=='undefined')cirSync();invalidate()}
-function reinicio(){const p=S.pol;S=initState();if(p!==S.pol)LUCES.a();applyState();mcSync()}
+// el botón, o un toque en el polarizador: lo lleva la mano. Sin ella (tarjetas antiguas, o quien pide menos movimiento) cambia de sitio sin más
+const QUIETO=matchMedia('(prefers-reduced-motion: reduce)');let ESPM=false;function setPol(p,ya){p=p?1:0;if(MOV||p===S.pol)return;
+ // recién abierta la página, la mano puede no estar aún: se la espera
+ if(!ya&&CUMA.on&&!CUMA.lista&&!QUIETO.matches&&!navigator.webdriver){if(!ESPM){ESPM=true;const f=()=>{ESPM=false;setPol(p)};CUMA.prepara().then(f,()=>{CUMA.on=false;f()})}return}
+ if(ya||!CUMA.on||!CUMA.lista||QUIETO.matches){S.pol=p;if(!ya)sPol(p);LUCES.a();sig();return}
+ camSet();const l0=fuera(0),l1=fuera(1);Object.assign(POL.est,{L0:l0||1.35,L1:l1||1.35});marca('');MOV={t:0,dir:p?1:-1,luz:LZS(),v0:!l0,v1:!l1,oye:oyePol(p)};invalidate()}
+function applyState(){corta();D.ar=S.pc?9:0;D.x=S.x;D.ang=S.ang;D.v=D.va=0;monta(S.pol);wSync();if(typeof MED!=='undefined')cirSync();invalidate()}
+const corta=()=>{if(MOV){MOV=null;if(CUMA.lista)CUMA.pon(POB.g.matrix,0,null,0);marcado=null;LUCES.a()}};
+function reinicio(){corta();const p=S.pol;S=initState();if(p!==S.pol)LUCES.a();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('eps',.1,.9)&&n('cx',-.7,.7)&&n('cy',-.6,.6)&&n('kB',.99,1.01)))return;LAB={eps:+x.eps,cx:+x.cx,cy:+x.cy,kB:+x.kB};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={x:f(s.x,...LX,44),pol:s.pol?1:0,ang:f(s.ang,0,AMX,0),r:f(s.r,.2,14.5,5),cx:f(s.cx,-12,12,0),cy:f(s.cy,-9,9,0),pc:s.pc===0?0:1,mo:s.mo===0?0:1}}
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.68,.22],T:[1.00,.42],P:[.62,.22]};
@@ -82,15 +110,15 @@ const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.
 {const n=V3(0,0,1),an=(p,c)=>Math.atan2(p.x-c.x,p.y-c.y);KEYS.vol={dbl:()=>[V3(XIM,.170,.09),.46,.42,.34],grab(){const c=V3(XIM,IMA.F.elements[13]+mm(IZ.ys),mm(127)),p=planePt(n,c);if(!p)return null;let a=an(p,c),x=S.x;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.004)return;const b=an(q,c);let d=b-a;d-=2*Math.PI*Math.round(d/2/Math.PI);a=b;x=cl(x+d/Math.PI,LX[0]-.2,LX[1]+.2);setX(x)}}}}}
 // la palanca del polarizador se arrastra alrededor de su eje; un toque en un número de la escala la lleva hasta él
 {const n=V3(1,0,0),an=(p,c)=>Math.atan2(-(p.z-c.z),p.y-c.y)/DEG;KEYS.pol={dbl:()=>[V3(XPO,ZYA,-.008),.42,1.2,.72],grab(){const c=V3(XPO+.0070,ZYA,0),p=planePt(n,c);if(!p)return null;const a0=an(p,c),d0=p.distanceTo(c);let a=a0,x=S.ang,mv=false;return {move(){const q=planePt(n,c);if(!q||q.distanceTo(c)<.006)return;const b=an(q,c);let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>.6)mv=true;a=b;x=cl(x+d,-20,AMX+20);setAng(x)},end(){if(!mv&&d0>.048&&d0<.076){const b=(a0+360)%360;if(b<=AMX+4)unToque(()=>setAng(b));else if(b>352)unToque(()=>setAng(0))}}}}}}
-tag(BAB,'ban');tag(IMA.B,'ima');for(const c of IMA.m)tag(c.B,'ima');tag(IMA.k.B,'vol');tag(LAM.B,'ima');tag(LE1.B,'le1');tag(LE2.B,'le2');tag(LE3.B,'le3');tag(FAB.B,'fab');tag(CAZ.B,'cam');tag(PSU.B,'fue');tag(PSU.led,'fue');for(const k in ORD.bot){tag(ORD.bot[k].B,k);tocable(ORD.bot[k].g.parent,k,k==='pcb'?.0095:.0100,.008)}tag(ORD.B,'mon');tag(ORD.C,'ord');tag(POB.B,'pol');tag(POB.K,'pol');tag(POM.B,'pom');tag(POM.K,'pom');
-{const z=(g,geo,k,f)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};if(f)f(m);g.add(m)};z(IMA.k.o,new THREE.CylinderGeometry(.0385,.0385,.0135,40).rotateX(Math.PI/2).translate(0,0,.1215),'vol');z(ORD.g,new THREE.PlaneGeometry(MOP.w,MOP.h),'mon',m=>m.applyMatrix4(mul(ORD.m,MX(0,0,.0010))));for(const [p,k] of[[POB,'pol'],[POM,'pom']])z(p.g,new THREE.CylinderGeometry(.0760,.0760,.0200,40).rotateZ(Math.PI/2),k)}
-const HLG={};
+tag(BAB,'ban');tag(IMA.B,'ima');for(const c of IMA.m)tag(c.B,'ima');tag(IMA.k.B,'vol');tag(LAM.B,'ima');tag(LE1.B,'le1');tag(LE2.B,'le2');tag(LE3.B,'le3');tag(FAB.B,'fab');tag(CAZ.B,'cam');tag(PSU.B,'fue');tag(PSU.led,'fue');for(const k in ORD.bot){tag(ORD.bot[k].B,k);tocable(ORD.bot[k].g.parent,k,k==='pcb'?.0095:.0100,.008)}tag(ORD.B,'mon');tag(ORD.C,'ord');
+{const z=(g,geo,k,f)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};if(f)f(m);g.add(m)};z(IMA.k.o,new THREE.CylinderGeometry(.0385,.0385,.0135,40).rotateX(Math.PI/2).translate(0,0,.1215),'vol');z(ORD.g,new THREE.PlaneGeometry(MOP.w,MOP.h),'mon',m=>m.applyMatrix4(mul(ORD.m,MX(0,0,.0010))));z(POB.g,new THREE.CylinderGeometry(.0760,.0760,.0200,40).rotateZ(Math.PI/2),'pom',m=>POB.toca=m)}
+const HLG={};marcado=null;marca(S.pol?'pol':'pom');
 /* ================= de cerca: la escala del imán ================= */
 // Se mira la escala de la placa y el nonio del montante a la vez, desde delante y desde arriba, sin perspectiva. e: el elemento, si se puede ampliar
 const EST=.80,ED=V3(Math.cos(EST),-Math.sin(EST),0),EU=V3(Math.sin(EST),Math.cos(EST),0),FES=new THREE.Color('#3b3d40');
 const vEsc=(q,e={})=>{const z=e._z||1,w=Math.max(34,17.4*q.w/Math.max(1,q.h)),h=w*q.h/Math.max(1,q.w),u=uL.uRoom.value;uL.uRoom.value=u*1.9;drawOrtho(q,V3(XIM-mm(23.2),IMA.F.elements[13],mm(D.x+8)).addScaledVector(EU,mm(.25-(e._py||0)*h)).add(V3(0,0,mm((e._px||0)*w))),ED,EU,mm(w/z),{near:.050,far:.075,bg:FES});uL.uRoom.value=u};
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};let AGG=null;
-const sinHaz=f=>{const v=AGG&&AGG.visible;if(v)AGG.visible=false;f();if(v)AGG.visible=true};
+const sinHaz=f=>{const L=[AGG,CUMA.G,CUMA.GM].filter(g=>g&&g.visible);for(const g of L)g.visible=false;f();for(const g of L)g.visible=true};
 const RZ1=rz('Escala del imán con su nonio, en milímetros','r1'),PIN=mkPin('pinL','','La escala del imán, de cerca',{cls:'lect fix',draw(br){sinHaz(()=>vEsc(rectIn(RZ1,br)))}}),VEN=ventanitas(PIN,{port:['vfi','viz','vde','vds'],sep:1});PIN.el.append(fig('Posición del imán (mm)',RZ1));sobra(RZ1,()=>[V3(XIM-mm(23.2),IMA.F.elements[13],mm(D.x+8)),ED.clone().negate(),mm(Math.max(34,17.4*RZ1.clientWidth/Math.max(1,RZ1.clientHeight)))]);
 /* ================= ventana de medida: la imagen de la cámara, con un círculo ajustable ================= */
 // Como en el programa de la cámara: sobre la imagen se ajusta un círculo a cada anillo y se lee su radio, en milímetros del plano donde la segunda lente forma los anillos
@@ -150,5 +178,7 @@ mcSl(()=>({l:()=>'Imán',n:'Posición de las piezas polares',a:LX[0],b:LX[1],s:.
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',ICI='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
  IPO='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><circle cx="6.500" cy="7.500" r="4.700" fill="none" stroke="currentColor" stroke-width="1.400"/><path d="M6.500 5v5M4.500 5.700v3.600M8.500 5.700v3.600M6.500 2.800V.7" stroke="currentColor" stroke-width="1.100" stroke-linecap="round"/></svg>';
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':ICI+'<span>Medir anillos</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IPO+'<span>'+(S.pol?'Quitar polarizador':'Poner polarizador')+'</span>',on:()=>setPol(!S.pol)}]);
-LUCES.def(()=>[0,1],()=>S.pol,monta);
-const API={CALW,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,GOL,D,MED,VL,IMA,LAM,FAB,LE1,LE2,LE3,CAZ,POB,POM,PSU,ORD,HZ,RING,PHY,Bcal,fieldB,shiftS,setX,setAng,setPol,setPc,ve,setR,setCen,wSync,monta,LAB:()=>LAB};
+LUCES.def(()=>[0,1,2],()=>S.pol,monta);
+// la mano se prepara cuando ya está todo a la vista
+{const f=()=>{if(!CUMA.on)return;if(!CUM.ya||!BAKE.done||document.hidden){setTimeout(f,400);return}CUMA.prepara()};if(!navigator.webdriver)setTimeout(f,900)}
+const API={CALW,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,GOL,D,MED,VL,IMA,LAM,FAB,LE1,LE2,LE3,CAZ,POB,POM,PSU,ORD,HZ,RING,PHY,Bcal,fieldB,shiftS,setX,setAng,setPol,POL,CUMA,MOV:()=>MOV,acaba,lleva,setPc,ve,setR,setCen,wSync,monta,LAB:()=>LAB};

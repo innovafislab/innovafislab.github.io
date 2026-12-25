@@ -1,8 +1,9 @@
 /* ================= el banco y lo que lleva encima ================= */
 const BAN=new THREE.Group();SC.add(BAN);const BAB=new Body(BAN);bancoZ(BAB);for(const x of[XL1,XFP,XL2,XPO,XL3,XCA])jinZ(BAB,x);BAB.done();
 const IMA=imanZ(SC,XIM),LAM=lamparaZ(SC,XIM),LE1=lenteZ(SC,XL1,50),FAB=fabryZ(SC,XFP),LE2=lenteZ(SC,XL2,300),LE3=lenteZ(SC,XL3,50),CAZ=camaraZ(SC,XCA);
-/* ================= el polarizador: en su corredera o tumbado en la mesa ================= */
-const POB=polarZ(SC),POM=polarZ(SC);POB.g.position.set(XPO,ZYA,0);{const q=LAY.S.pot;POM.g.applyMatrix4(mul(MX(q[0],.0064,q[1],0,q[2]),MX(0,0,0,0,0,Math.PI/2)))} // en el mismo sitio en las dos disposiciones
+/* ================= el polarizador: en su corredera, tumbado en la mesa o de camino de un sitio a otro ================= */
+const POB=polarZ(SC),POM=POB;
+//@@FILE pol.js
 /* ================= la fuente, el ordenador y los cables ================= */
 // el monitor, sobre un bloque macizo de la misma madera que la mesa, con la veta a lo largo; en los costados, a lo ancho. Así la imagen queda por encima del banco
 const ALM=.075,AMO=new THREE.Group();SC.add(AMO);{const B=new Body(AMO);B.add(rbox(.300,ALM,.214,.0030,.010,3),mat(MESA.col,.58,0,{envMapIntensity:.62,id:'tar',head:CUMAD,frag:`{vec3 w=abs(normalize(vON));vec2 p=w.y>=max(w.x,w.z)?vOP.xz*vec2(1.,1.5)+vec2(.37,.61):w.z>=w.x?vOP.xy*vec2(1.,2.6)+vec2(1.13,.27):vOP.zy*vec2(1.,2.6)+vec2(2.41,.83);vec4 q=cuMad(p,dFdx(p),dFdy(p));diffuseColor.rgb*=q.rgb;roughnessFactor=clamp(roughnessFactor+q.a,.3,.85);}`}),MX(0,ALM/2,-.060));B.done();sinTocar(B)}

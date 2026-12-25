@@ -5,7 +5,7 @@ const V={
  hid:[['bt("Apagar la luz")','D.lz<.01'],['bt("Encender la luz")','D.lz>.99'],['tab(1)','S.k===1&&D.cam===0&&Math.abs(D.kv-S.kv)<.02&&D.i>0',6],['tab(0)','S.k===0&&D.cam===0&&Math.abs(D.kv-S.kv)<.02',6],['sl(0,3)','Math.abs(D.kv-3)<.06'],['sl(1,200)','Math.abs(CUR[0].g.position.x-mm(S.c[0]-LAB.xt))<1e-5']],
  dif:[['bt("Apagar la luz")','D.lz<.01'],['bt("Encender la luz")','D.lz>.99'],['sl(0,2.5)','Math.abs(D.kv-2.5)<.01&&FUE.D.s.trim()==="2.50"']],
  int:[['bt("Apagar la luz")','D.lz<.01'],['bt("Encender la luz")','D.lz>.99'],['setOn(0)','D.I===0'],['setOn(1)','D.I===1',4],['tab(1)','S.p===1'],['tab(2)','S.p===2'],['tab(0)','S.p===0']],
- zee:[['window._u=RING.U.uS.value;sl(0,40)','Math.abs(D.x-40)<.01&&RING.U.uS.value>_u*1.4'],['window._u=RING.U.uS.value;sl(0,50)','Math.abs(D.x-50)<.01&&RING.U.uS.value<_u*.7'],['bt("Poner polarizador")','S.pol===1&&POB.g.visible'],['sl(1,90)','Math.abs(D.ang-90)<.1&&RING.U.uW.value.x>1'],['bt("Quitar polarizador")','S.pol===0&&!POB.g.visible']],
+ zee:[['window._u=RING.U.uS.value;sl(0,40)','Math.abs(D.x-40)<.01&&RING.U.uS.value>_u*1.4'],['window._u=RING.U.uS.value;sl(0,50)','Math.abs(D.x-50)<.01&&RING.U.uS.value<_u*.7'],['bt("Poner polarizador")','S.pol===1'],['sl(1,90)','Math.abs(D.ang-90)<.1&&RING.U.uW.value.x>1'],['bt("Quitar polarizador")','S.pol===0']],
  ger:[['window._t=S.Tb;calef()','S.h===1&&S.Tb>_t+2',9],['calef()','S.h===0'],['window._s=D.sM;setI(2)','D.sM!==_s&&Math.abs(S.ip-2)<.06',3]],
  pla:[['setFil(0)','FIL[0].u===1&&FIL[3].u===0',5],['setN("u",1,0,12)','S.u===1',2]],
  ste:[['window._s=D.s.join();setK(3)','D.s.join()!==_s',4]],
