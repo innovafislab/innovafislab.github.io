@@ -17,18 +17,21 @@ function flujo(a,b,w,h,rep,gw,gh,sg){
  {const n=w*h,c=new Uint8Array(n),d=new Uint8Array(n);for(let i=0;i<n;i++){const m=Math.min(a[i],b[i],28);c[i]=a[i]-m;d[i]=b[i]-m}a=c;b=d}
  const mit=(s,w,h)=>{const W=w>>1,H=h>>1,o=new Uint8Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=2*j*w+2*i;o[j*W+i]=(s[k]+s[k+1]+s[k+w]+s[k+w+1]+2)>>2}return o};
  const N=[[a,b,w,h]];while(N.length<4&&N[N.length-1][2]>=180){const [p,q,x,y]=N[N.length-1];N.push([mit(p,x,y),mit(q,x,y),x>>1,y>>1])}
- const P=4;let U=null,V=null,Q=null,nx=0,ny=0;
- for(let l=N.length-1;l>=0;l--){const [p,q,W,H]=N[l],mx=Math.ceil(W/P),my=Math.ceil(H/P),u=new Float32Array(mx*my),v=new Float32Array(mx*my),c=new Float32Array(mx*my),R=l===N.length-1?4:2,s=l?1:2;
-  for(let j=0;j<my;j++)for(let i=0;i<mx;i++){const cx=i*P+2,cy=j*P+2;let u0=0,v0=0;if(U){const x=Math.min(nx-1,i>>1),y=Math.min(ny-1,j>>1);u0=2*U[y*nx+x];v0=2*V[y*nx+x]}
+ // cada imagen, con BO puntos de más por cada lado (los del borde, repetidos, o los del otro extremo del mundo): así, al comparar trozos no hay que mirar punto por punto si se sale
+ const P=4,BO=48,marco=(s,w,h)=>{const W=w+2*BO,o=new Uint8Array(W*(h+2*BO));for(let j=0;j<h+2*BO;j++){const y=Math.max(0,Math.min(h-1,j-BO))*w,k=j*W;o.set(s.subarray(y,y+w),k+BO);for(let i=0;i<BO;i++){o[k+i]=s[y+(rep?((i-BO)%w+w)%w:0)];o[k+BO+w+i]=s[y+(rep?i%w:w-1)]}}return o},pv=new Int32Array(144),of=new Int32Array(144),E=new Float64Array(81),A=new Float32Array(9),B=new Float32Array(9),ordena=a=>{for(let i=1;i<9;i++){const v=a[i];let k=i-1;for(;k>=0&&a[k]>v;k--)a[k+1]=a[k];a[k+1]=v}};let U=null,V=null,Q=null,nx=0,ny=0;
+ for(let l=N.length-1;l>=0;l--){const [p0,q0,W,H]=N[l],mx=Math.ceil(W/P),my=Math.ceil(H/P),u=new Float32Array(mx*my),v=new Float32Array(mx*my),c=new Float32Array(mx*my),R=l===N.length-1?4:2,s=l?1:2,D=2*R+1,p=marco(p0,W,H),q=marco(q0,W,H),wb=W+2*BO,LI=BO-7;
+  let n=0;for(let y=-6;y<6;y+=s)for(let x=-6;x<6;x+=s)of[n++]=y*wb+x;
+  // lo que se diferencian, de media, el trozo que está en k0 y el de la otra imagen que está du y dv puntos más allá
+  let k0=0;const co=(du,dv)=>{const k=k0+Math.max(-LI,Math.min(LI,dv))*wb+Math.max(-LI,Math.min(LI,du));let e=0;for(let z=0;z<n;z++){const d=q[k+of[z]]-pv[z];e+=d<0?-d:d}return e/n};
+  for(let j=0;j<my;j++)for(let i=0;i<mx;i++){k0=(j*P+2+BO)*wb+i*P+2+BO;let u0=0,v0=0;if(U){const x=Math.min(nx-1,i>>1),y=Math.min(ny-1,j>>1);u0=2*U[y*nx+x];v0=2*V[y*nx+x]}
    // trozo de 12 × 12 alrededor del nudo
-   const px=[],pv=[];let me=0,va=0;for(let y=-6;y<6;y+=s)for(let x=-6;x<6;x+=s){let X=cx+x,Y=cy+y;if(rep)X=(X+W)%W;else X=X<0?0:X>=W?W-1:X;Y=Y<0?0:Y>=H?H-1:Y;const t=p[Y*W+X];px.push(cx+x,cy+y);pv.push(t);me+=t;va+=t*t}
-   const n=pv.length;me/=n;va=Math.sqrt(Math.max(0,va/n-me*me));const k=j*mx+i;if(va<4){u[k]=u0;v[k]=v0;c[k]=.02;continue}
-   const co=(du,dv)=>{let e=0;for(let z=0;z<n;z++){let X=px[2*z]+du,Y=px[2*z+1]+dv;if(rep)X=(X+2*W)%W;else X=X<0?0:X>=W?W-1:X;Y=Y<0?0:Y>=H?H-1:Y;const d=q[Y*W+X]-pv[z];e+=d<0?-d:d}return e/n};
-   const iu=Math.round(u0),iv=Math.round(v0),D=2*R+1,E=[];let best=1e9,bu=0,bv=0;for(let dv=-R;dv<=R;dv++)for(let du=-R;du<=R;du++){const e=co(iu+du,iv+dv)+.35*Math.hypot(iu+du-u0,iv+dv-v0);E.push(e);if(e<best){best=e;bu=du;bv=dv}}
+   let me=0,va=0;for(let z=0;z<n;z++){const t=p[k0+of[z]];pv[z]=t;me+=t;va+=t*t}
+   me/=n;va=Math.sqrt(Math.max(0,va/n-me*me));const k=j*mx+i;if(va<4){u[k]=u0;v[k]=v0;c[k]=.02;continue}
+   const iu=Math.round(u0),iv=Math.round(v0);let best=1e9,bu=0,bv=0,m=0;for(let dv=-R;dv<=R;dv++)for(let du=-R;du<=R;du++){const x=iu+du-u0,y=iv+dv-v0,e=co(iu+du,iv+dv)+.35*Math.sqrt(x*x+y*y);E[m++]=e;if(e<best){best=e;bu=du;bv=dv}}
    const at=(du,dv)=>Math.abs(du)>R||Math.abs(dv)>R?NaN:E[(dv+R)*D+du+R],fi=(m,z,p)=>{const d=m-2*z+p;return d>1e-3?Math.max(-.5,Math.min(.5,.5*(m-p)/d)):0},su=fi(at(bu-1,bv),best,at(bu+1,bv)),sv=fi(at(bu,bv-1),best,at(bu,bv+1));u[k]=iu+bu+(su||0);v[k]=iv+bv+(sv||0);
    const z0=co(0,0);c[k]=.03+Math.min(1,va/26)*Math.exp(-Math.pow(best/(va+6),2)*1.6)*(.35+.65*Math.min(1,Math.max(0,(z0-best)/(.25*z0+1))))}
   // la mediana de los vecinos quita los que se han equivocado
-  const m=new Float32Array(mx*my),m2=new Float32Array(mx*my);for(let j=0;j<my;j++)for(let i=0;i<mx;i++){const A=[],B=[];for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const X=rep?(i+x+mx)%mx:Math.max(0,Math.min(mx-1,i+x)),Y=Math.max(0,Math.min(my-1,j+y));A.push(u[Y*mx+X]);B.push(v[Y*mx+X])}A.sort((x,y)=>x-y);B.sort((x,y)=>x-y);m[j*mx+i]=A[4];m2[j*mx+i]=B[4]}
+  const m=new Float32Array(mx*my),m2=new Float32Array(mx*my);for(let j=0;j<my;j++)for(let i=0;i<mx;i++){let z=0;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++){const X=rep?(i+x+mx)%mx:Math.max(0,Math.min(mx-1,i+x)),k=Math.max(0,Math.min(my-1,j+y))*mx+X;A[z]=u[k];B[z++]=v[k]}ordena(A);ordena(B);m[j*mx+i]=A[4];m2[j*mx+i]=B[4]}
   U=m;V=m2;Q=c;nx=mx;ny=my}
  // media con pesos, en dos anchuras: donde no hay dibujo cuentan los de más lejos
  const bl=(f,sg)=>{const r=Math.ceil(2.5*sg),K=[];for(let i=-r;i<=r;i++)K.push(Math.exp(-i*i/(2*sg*sg)));const t=new Float32Array(nx*ny),o=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0;for(let k=-r;k<=r;k++){let x=i+k;if(rep)x=(x+4*nx)%nx;else if(x<0||x>=nx)continue;s+=K[k+r]*f[j*nx+x]}t[j*nx+i]=s}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0;for(let k=-r;k<=r;k++){const y=j+k;if(y<0||y>=ny)continue;s+=K[k+r]*t[y*nx+i]}o[j*nx+i]=s}return o};

@@ -79,8 +79,8 @@ function pideNubes(){pideIm('suelo',false,true);pideIm('luces',true,true);if(sin
  if(HT%1||HT%3&&hay('w',Math.floor(HT/3)*3))traeFlujo(DV);
  // después, con calma, las de antes y después; y si está pasando el día, las que vienen
  if(COLA.length||enC>1||!hay('w',HT))return;traeFlujo(DV);for(const n of PL?[1,2,3]:[1,-1,2])for(const k of usa){const q=HORAS(k)[tramo(k,HT).i+n];if(q!==undefined&&!FOTO[nub(k,q)]){pideNub(k,q);return}}if(PL&&HT>15)for(const k of usa)if(!FOTO[nub(k,0)]){pideNub(k,0);return}
- // las del día de hoy tardan más: se van trayendo todas, para que pase sin esperas
- if(VV(DV)&&(PL||!COARSE))for(const h of HORAS('w'))if(!FOTO[nub('w',h)]){pideNub('w',h);return}}
+ // las del día de hoy tardan más: se van trayendo todas, para que pase sin esperas; en un ordenador, también las del recuadro que se esté mirando de cerca
+ if(VV(DV)&&(PL||!COARSE))for(const k of COARSE?['w']:usa)for(const h of HORAS(k))if(!FOTO[nub(k,h)]){pideNub(k,h);return}}
 // lo mismo, con los datos: los de la hora que se ve y, si está pasando el día, los que vienen
 function pideMapas(){const L=archC(DV);if(!L.length||sinHora(DV))return;let n=0;for(const t of faltan()){const q=tres(t);n+=pideD(L,q.a);if(q.f){n+=pideD(L,q.b);pideMov()}}if(!n&&(PL||HT%3)){pideMov();for(const d of[1,2]){const h=tres(HT).a+3*d;if(h<=24&&pideD(L,h))return}if(PL&&HT>17)pideD(L,0)}}
 // en el móvil, para no llenarle la memoria, de la península solo se guardan las doce horas más próximas a la que se ve
