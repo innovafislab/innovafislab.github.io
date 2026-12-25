@@ -1,3 +1,3 @@
-/* ================= la escena: mesa blanca de canto negro y pared de paneles, como en el laboratorio de Termodinámica ================= */
+/* ================= la escena: mesa azul de canto negro y pared de paneles, como en el laboratorio de Termodinámica ================= */
 //@@FILE tfe_tono.js
-const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:470,mesa:BLANCO.mesa,panel:{x:.05,y:.100,t:[[.62,.196]]}};
+const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:470,mesa:AZUL,panel:{x:.05,y:.100,t:[[.62,.196]]}};

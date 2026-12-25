@@ -37,8 +37,8 @@ gl_FragColor=vec4(ton(pinta(D,r,m,n,E*k,ao)*uRoom),1.);}`),
  uEN.uFb.value=.80;
  // el mueble que hay debajo de la mesa, del color de los paneles
  BANCO.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(!o)return;if(o.id==='mueble')m.color.copy(lin(BLANCO.pared));
-  // y el moteado del tablero, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
-  if(M2&&o.id==='mesa'){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
+  // y el moteado del tablero blanco, que solo se ve de cerca, a menos de la mitad: en un color claro llama más la atención que en el azul
+  if(M2&&o.id==='mesa'&&SCN.mesa===BLANCO.mesa){const k='-step(c,.30)*.06)*f;';if(!o.frag.includes(k))console.error('tfe_panel: el moteado de la mesa del motor ha cambiado');o.frag=o.frag.replace(k,'-step(c,.30)*.06)*f*.42;')}});
  // sobre fondo blanco, el vidrio se distingue por los bordes: vi, cuánto conservan de su claridad (1, como estaban)
  if(M2&&P.vi)glassMat=(f=>(o={})=>f(o.vl?o:Object.assign({},o,{col:new THREE.Color(o.col||'#b9cfc9').multiplyScalar(P.vi)})))(glassMat);
  G.traverse(q=>{q.userData.noFit=q.userData.noFis=true});SC.add(G);if(typeof RF!=='undefined'&&RF.hide)RF.hide.push(G)}
