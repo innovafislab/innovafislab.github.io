@@ -68,6 +68,8 @@ for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,Y
 for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}
 tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={tap(){if(!j)return;const on=PUE().includes(j);setM(S.M+(on?-1:1)*p.m)},dbl:()=>D.pi.includes(j)?KEYS.por.dbl():[p.g.position.clone(),.24,-.1,.55]}});
 CR.teclas();
+// con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
+for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
 const HLG={m:[POR.B,...PES.map(p=>p.B)]};
 /* ================= lecturas: las dos pesas, de frente y de cerca, y el cronómetro ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};

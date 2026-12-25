@@ -64,6 +64,8 @@ for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={tap(){
  const q=new THREE.Mesh(new THREE.CylinderGeometry(HT.R+.001,HT.R+.001,HT.yb-HT.T0-.010,16,1).translate(0,-(HT.yb+HT.T0)/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'t'+k,pick:true,noFit:true,noFis:true};TUB[k].g.add(q)}
 tag(SOP,'sop');tag(PB,'por');
 CR.teclas();
+// con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
+for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
 const HLG={t0:[TUB[0].B,TUB[0].S],t1:[TUB[1].B,TUB[1].S],por:[PB],chr:[CRO.B]};
 // el encuadre es el mismo con cualquier muelle y cualquier número de pesas: cuenta con lo más bajo que llega el portapesas
 DESK.more=()=>[V3(RX-.016,YRT+.004,RZ),V3(RX+.016,YRT+.004,RZ),V3(.013,HA-HT.g-XMX-POR.L,0),V3(-.013,HA-HT.g-XMX-POR.L,0)];

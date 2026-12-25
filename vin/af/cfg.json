@@ -688,10 +688,10 @@
   "view": [
    -0.1,
    0.4,
-   0.66,
-   0.02,
-   0.04,
-   -0.03
+   0.7812,
+   -0.0037,
+   0.0447,
+   -0.0344
   ],
   "js": "__app.setB(100);__app.setPo(-.45);window.__frz=true;",
   "wait": 300,
@@ -700,7 +700,8 @@
    137,
    2792
   ],
-  "eq": "R<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">c</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>C<tspan font-family=\"KaTeX_Main\">)</tspan>"
+  "eq": "R<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">c</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>C<tspan font-family=\"KaTeX_Main\">)</tspan>",
+  "corner": "TL"
  },
  "fis-arq": {
   "file": "app-fis-arquimedes.html",
@@ -859,10 +860,10 @@
   "view": [
    -0.1,
    0.22,
-   0.98,
-   0,
-   0.285,
-   0.02
+   1.6927,
+   0.24,
+   0.4532,
+   0.0063
   ],
   "js": "(()=>{const A=__app;A.setM(60);for(let i=0;i<600;i++)A.paso(.01);A.soltar(2);for(let i=0;i<400&&!(A.D.T>A.D.Tr&&A.D.Tr);i++)A.paso(.005);window.__frz=true})();",
   "wait": 600,
@@ -970,10 +971,10 @@
   "view": [
    0.3,
    0.21,
-   0.965,
-   0.012,
-   0.003,
-   0.03
+   1.0097,
+   -0.023,
+   -0.0195,
+   0.0459
   ],
   "js": "__app.setA(85);__app.setF(__app.arm(3));for(let i=0;i<99;i++)__app.paso(.05);window.__frz=true;",
   "wait": 400,
@@ -982,7 +983,8 @@
    137,
    2792
   ],
-  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>"
+  "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>",
+  "corner": "TL"
  },
  "cir-imp": {
   "file": "app-cir-impedancias.html",
@@ -1034,10 +1036,10 @@
   "view": [
    -0.24,
    0.16,
-   0.7,
-   0.075,
-   0.17,
-   0.02
+   1.0423,
+   0.1847,
+   0.267,
+   0.0307
   ],
   "js": "__app.para();__app.setN(4);for(let i=0;i<500;i++)__app.paso(.02);__app.soltar();for(let i=0;i<600&&!(__app.D.lo>=1);i++)__app.paso(.005);window.__frz=true;",
   "wait": 600,
@@ -1078,19 +1080,20 @@
   "view": [
    -0.62,
    0.22,
-   0.7,
-   -0.01,
-   0.215,
-   0.05
+   1.648,
+   0.0581,
+   0.5217,
+   0.0144
   ],
-  "js": "__app.para();__app.setL(.75);__app.setX(.12);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.para();__app.setL(.62);__app.setX(.16);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
   "wait": 600,
   "crop": [
    30,
    137,
    2792
   ],
-  "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan>"
+  "eq": "T <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">2</tspan>π<tspan font-family=\"KaTeX_Main\">√(</tspan>L<tspan font-family=\"KaTeX_Main\">/</tspan>g<tspan font-family=\"KaTeX_Main\">)</tspan>",
+  "corner": "TL"
  },
  "met-sol": {
   "file": "app-met-irradiacion-solar.html",

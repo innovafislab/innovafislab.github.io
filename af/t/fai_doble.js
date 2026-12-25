@@ -1,6 +1,6 @@
-// node fai_doble.js : doble clic en lo que con un toque empieza, para o cambia algo (cronómetro, fuente, esfera, caja de décadas): la vista se acerca y lo que estaba en marcha sigue igual
+// node fai_doble.js : doble clic en lo que con un toque empieza, para o cambia algo (cronómetro, fuente, esfera, pesas, muelles, mandos, caja de décadas): la vista se acerca y lo que estaba en marcha sigue igual
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');
-const L=[['aco','chr'],['hoo','chr'],['poh','chr'],['poh','fue'],['pen','bol'],['rlc','caj']],Q=process.argv.slice(2);
+const L=[['aco','chr'],['aco','w1'],['hoo','chr'],['hoo','w01'],['hoo','t1'],['poh','chr'],['poh','fue'],['poh','fkv'],['poh','mh'],['pen','bol'],['pen','pfr'],['rlc','caj']],Q=process.argv.slice(2);
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking']});let mal=0;
 for(const [a,k] of L){if(Q.length&&!Q.includes(a))continue;const c=await b.newContext({viewport:{width:1280,height:640}}),p=await c.newPage();p.on('pageerror',e=>{mal++;console.log('ERR',a,e.message)});await p.route('**/*',r=>r.request().url().startsWith('http://localhost')?r.continue():r.abort());await p.addInitScript(()=>{window.__draw=false});await p.goto('http://localhost:8790/_fai-'+a+'.html',{waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0&&!__app.BAKE.busy,null,{timeout:120000});await p.waitForTimeout(1200);
  // un punto en el que se coge la pieza: el primero, de fuera a dentro, que la señala
