@@ -241,7 +241,7 @@ html body:not(#_) .mctl .mmbtn .nv{font-weight:500;opacity:.92}.mmbtn.hold{touch
 <p><i>U</i> e <i>I</i> se leen en los polímetros. Su error es una unidad de la última cifra: 0,01&nbsp;V y 0,1&nbsp;mA.</p>
 <p><i>p</i> y <i>T</i> se leen en la estación: 1&nbsp;hPa y 0,1&nbsp;°C.</p>
 <h2>Vista</h2>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice qué es y qué hace. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
+<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca, y otro para volver. En la escena también puedes mantener apretado el botón blanco del pulsador, tocar la llave de vidrio, girar los mandos de la fuente y usar las teclas y las ruedas de los polímetros, la estación y el cronómetro. Si la rueda del amperímetro no está en una escala de mA, el circuito queda abierto y el filamento no calienta. «Visualizar el gas» enseña las moléculas del aire (en naranja, las que el filamento acelera) y la carga que recorre el circuito. El altavoz quita o pone el sonido, y si tocas la mesa, tiembla todo el montaje.</p>
 <p class="note">Gemelo de la práctica: el filamento tarda un momento en ceder su calor, el aire se enfría contra el vidrio y el aceite se mueve con algo de retraso, como en el laboratorio. Solo va más deprisa el enfriamiento con la llave abierta · CC BY-NC-SA 4.0</p>
 </aside></main>
@@ -814,11 +814,12 @@ function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;
 // cable: puntos por los que pasa, con curvas suaves
 // un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
 class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+// SCN.fuera(p, r): si la práctica tiene otro obstáculo (una canaleta), saca de él el punto p del eje de un cable de radio r
 // Un cable no puede doblarse en ángulo: el trazado se relaja, con los extremos quietos, hasta que ninguna curva es más cerrada de lo que permite su grosor (o.s: cuánto, en metros)
 function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.round(L/.0030))),h=SCN.hole,q=c.getSpacedPoints(n),m=q.length,w=q.map((_,i)=>{const d=Math.min(i,m-1-i)*L/n;return sst(.004,.030,d)}),K=Math.round(2*Math.pow((o.s??(.0045+r*2.6))/(L/n),2)),e=r+.0003,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012;
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
- for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
+ for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
  return new THREE.CatmullRomCurve3(q)}
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
@@ -1972,8 +1973,8 @@ const polClaves=(O,o)=>{const N=O.n===7,K=o.k,pide=()=>{o.sig()};tag(O.B,K);KEYS
  // con la tecla de retener apretada un segundo se enciende la luz, como en el de verdad
  if(N){let t0=0,h=0;const k=KEYS[K+'t3'],q=O.te[3];k.grab=()=>{t0=performance.now();q.t=9;pide();return {move(){},end(){q.t=.06;if(performance.now()-t0>650){const s=o.st();s[4]=s[4]?0:1;h=1;SON.tecla(o.p(),.5);pide()}else h=0}}};const tp=k.tap;k.tap=()=>{if(h){h=0;return}tp()}}
  tag(O.kn.B,K+'k');KEYS[K+'k']=mando(K+'k',{par:O.G,m:MX(mm(O.kc[0]),mm(O.kc[1]),.0060),R:O.kR,r:O.kr,a0:O.a0,a1:O.a1,v0:0,v1:O.n-1,sn:1,g:()=>O.gi??o.st()[0],s(v){O.gi=v;const i=Math.round(v),s=o.st();if(i!==s[0]){s[0]=i;s[2]='';s[3]=0;s[6]=0;SON.toca('muesca',{v:.30,p:o.p(),k:.94+.12*Math.random()})||SON.muesca(o.p(),.9);pide()}},vis:[.20,0,.02]});const g=KEYS[K+'k'].grab;KEYS[K+'k'].grab=h=>{O.gi=o.st()[0];return g(h)}};
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué es, qué hace y lo que se preguntaría un alumno. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
 const zCaja=(x0,x1,y0,y1,z0,z1,en,m)=>({f:'caja',q:[Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),Math.min(z0,z1),Math.max(z0,z1)],en,m}),
  zCil=(eje,a,b,r,u=0,v=0,en,m)=>({f:'cil',eje,a:Math.min(a,b),b:Math.max(a,b),r,u,v,en,m}), // eje 'x', 'y' o 'z', de a a b; u, v: su centro en las otras dos coordenadas, en orden
@@ -1981,10 +1982,10 @@ const zCaja=(x0,x1,y0,y1,z0,z1,en,m)=>({f:'caja',q:[Math.min(x0,x1),Math.max(x0,
 // de cada malla de un Body, dónde empieza cada una de las piezas que se le añadieron: para señalar una sola (un cable de un haz, un tornillo)
 {const d=Body.prototype.done;Body.prototype.done=function(){const C=[...this.m].map(([m,L])=>[m,L.map(g=>g.attributes.position.count)]),r=d.call(this);for(const q of this.g.children){const c=q.isMesh&&!q.userData.tz&&C.find(e=>e[0]===q.material);if(c){let a=0;q.userData.tz=[0,...c[1].map(n=>a+=n)]}}return r}}
 let AYU=null;
-function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},SV='http://www.w3.org/2000/svg',tac=matchMedia('(hover:none)').matches,DE={es:['Mostrar|ayuda','Mostrar u ocultar la ayuda','Ayuda',['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás qué es y qué hace.','Toca un aparato, o una de sus piezas, y aquí verás qué es y qué hace.']],en:['Show|help','Show or hide the help','Help',['Point at any piece of equipment, or at one of its parts, and you will see here what it is and what it does.','Tap any piece of equipment, or one of its parts, and you will see here what it is and what it does.']]};
+function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},SV='http://www.w3.org/2000/svg',tac=matchMedia('(hover:none)').matches,DE={es:['Mostrar|ayuda','Mostrar u ocultar la ayuda','Ayuda',['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en esta práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en esta práctica.']],en:['Show|help','Show or hide the help','Help',['Point at any piece of equipment, or at one of its parts, and you will see here what it is for in this experiment.','Tap any piece of equipment, or one of its parts, and you will see here what it is for in this experiment.']]};
  const ALT=new Map();const MU_=[];let on=false,act='ini',lng='es',NO={},FO=null,MK=null,cam=null,pos=null,th=0,tm=0,H0=null,OC=null,TOD=null;
  // la lista de lo que se explica: cada aparato, entero, y sus partes
- const I={ini:{}};for(const a in AP)if(AP[a].d)I[a]={a,gen:true,t:AP[a].n,d:AP[a].d,p:AP[a].p,z:AP[a].z,sol:AP[a].sol,si:AP[a].si,v:AP[a].v};for(const k in L){const q=I[k]=Object.assign({},L[k]);if(!q.p&&!q.sol)q.p=(AP[q.a]||{}).p||SC}for(const a in AP)if(I[a]&&!I[a].p&&!I[a].sol)I[a].p=AP[a].z?SC:Object.values(L).filter(q=>q.a===a&&!q.sol&&q.p).map(q=>q.p);
+ const I={ini:{}};for(const a in AP)if(AP[a].d)I[a]={a,gen:true,t:AP[a].n,d:AP[a].d,p:AP[a].p,z:AP[a].z,sol:AP[a].sol,si:AP[a].si,v:AP[a].v,n:AP[a].pr};for(const k in L){const q=I[k]=Object.assign({},L[k]);if(!q.p&&!q.sol)q.p=(AP[q.a]||{}).p||SC}for(const a in AP)if(I[a]&&!I[a].p&&!I[a].sol)I[a].p=AP[a].z?SC:Object.values(L).filter(q=>q.a===a&&!q.sol&&q.p).map(q=>q.p);
  // z puede ser una función: recibe el punto señalado, en los ejes de la pieza, y devuelve la zona que le toca (una fila de agujeros, una división) o nada
  for(const k in I){const q=I[k];q.id=k;q.zf=typeof q.z==='function'?q.z:null;q.Z=q.z&&!q.zf?[].concat(q.z):[];q.S=q.s?[].concat(q.s):null}
  const idi=()=>document.documentElement.lang==='en'?'en':'es',tx=q=>q&&typeof q==='object'&&!Array.isArray(q)?q[lng]??q.es:q,
@@ -2043,7 +2044,7 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
      for(const k of ZZ){if(k.K){const fa=k.F[a],fb=k.F[b],fc=k.F[c];if(fa&fb&fc)continue;if(!(fa|fb|fc)){T.push(mete(a),mete(b),mete(c));break}const w=corta([lo(k.M,a),lo(k.M,b),lo(k.M,c)],k.K);if(!w)continue;const n=P.length/3,m=k.N.elements;for(const u of w)P.push(m[0]*u[0]+m[4]*u[1]+m[8]*u[2]+m[12],m[1]*u[0]+m[5]*u[1]+m[9]*u[2]+m[13],m[2]*u[0]+m[6]*u[1]+m[10]*u[2]+m[14]);for(let u=1;u<w.length-1;u++)T.push(n,n+u,n+u+1)}
       else{const u=lo(k.M,a),v=lo(k.M,b),w=lo(k.M,c);if(seg(k.z,[(u[0]+v[0]+w[0])/3,(u[1]+v[1]+w[1])/3,(u[2]+v[2]+w[2])/3])<=k.z.r){T.push(mete(a),mete(b),mete(c));break}}}}
     if(T.length)R.push({q:e,m:()=>e.matrixWorld,P,T})}
-   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;return R.map(f=>bajo(ralo(f,.9*c,2.7*c)))},
+   const b=proy(R),c=celda(Math.max(b[1]-b[0],b[3]-b[2])||0)/ppm;const k=R.reduce((a,f)=>a+f.T.length,0)>75000?4.2:2.7;return R.map(f=>bajo(ralo(f,.9*c,k*c)))},
   // lado de la casilla, en puntos, según lo que mide la pieza en la ventana
   celda=l=>l<130?1:l<300?1.5:l<560?2:3,
   // Para el contorno sobran detalles más finos que la cuadrícula: los vértices que caen en la misma casilla, de h metros, se quedan en uno; de los triángulos que caben en un círculo de dos o tres casillas, u metros, bastan sus vértices (D), y los demás se guardan (T), sin repetir
@@ -2291,36 +2292,36 @@ const ALC=.62,GRI=new THREE.Group();GR.add(GRI);const CRO=cronoA(GRI,null,MV,4);
  correa(B,[[-7,36.4],[-8.4,40.5],[-20,44],[-34,42],[-46,33],[-52,20],[-51,6],[-58,2],[-64,9],[-65,22],[-59,37],[-44,49.5],[-26,54],[-10,52.5],[2,47],[7.6,40.5],[6.6,36.4]]);B.done()}enchufeM(1);
 // [x, z, giro] de cada cosa, en apaisado (S) y en vertical (T). b: botella; k: giro de la llave de tres vías; ho: el brazo por el que sale la manguera; m: manómetro; mt: giro de su trípode; t: fuente; e: estación, encima de la fuente; i: pulsador; a, v: amperímetro y voltímetro; r: cronómetro
 // en apaisado, todo en fila, para que nada tape a nada: amperímetro, manómetro, voltímetro, botella y fuente; delante, solo lo que es bajo
-const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.080,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.556,-.006,.38],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[-.122,-.250,.33],k:.76,ho:1,m:[.106,-.372,0],mt:0,t:[.116,-.022,0],e:[0,-.0230],i:[.062,.160,0],a:[-.280,.200,.30],v:[-.170,.200,0],r:[.196,.150,-.06]}};
+const LAY={S:{b:[.035,-.190,.21],k:.06,ho:-1,m:[-.340,-.080,0],mt:0,t:[.312,-.050,0],e:[0,-.0230],i:[.150,.140,0],a:[-.556,-.006,.38],v:[-.142,-.020,0],r:[.330,.195,-.08]},T:{b:[0,-.200,.21],k:.06,ho:-1,m:[-.262,-.245,0],mt:0,t:[.258,-.060,0],e:[0,-.0230],i:[.150,.165,0],a:[-.300,.205,.30],v:[-.185,.205,0],r:[.290,.200,-.06]}};
 const MLA=(L,k)=>MX(L[k][0],k==='b'?YTA:0,L[k][1],0,L[k][2]);
 /* ================= cables y manguera, en cada disposición ================= */
-// las doce clavijas, dos por cable, cada una girada hacia donde va su cable. En cada electrodo, la del voltímetro va pegada a él, y encima, la del circuito: así ningún cable cruza a otro en la mesa
-const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,.55,-.5,0,0,-h,2.4,0,-.2,.25,-.35,0]:[-h,h,-.5,0,0,0,2.85,0,-.2,.25,-.35,0],Q=[mul(F,FUE.J('jp')),sube(bo(1)),sube(bo(-1)),mul(MA,AMP.J(1)),mul(MA,AMP.J(2)),mul(I,PUL.J(-1)),mul(I,PUL.J(1)),mul(F,FUE.J('jn')),bo(1),mul(MV_,VOL.J(3)),bo(-1),mul(MV_,VOL.J(2))];return Q.map((m,i)=>[rol(m,P[i]),'rryyyyaarraa'[i]])};
+// las doce clavijas, dos por cable, cada una girada hacia donde va su cable. En cada electrodo, la del voltímetro va pegada a él, y encima, la del circuito; de pie, en el de la izquierda es al revés: así ningún cable cruza a otro al salir de ellos
+const JCA=(S,F,G,I,MA,MV_,bo,sube)=>{const h=Math.PI/2,P=S?[-h,.55,-.5,0,0,-h,2.4,0,-.2,.25,-.35,0]:[-h,.55,-.8,0,0,-.7,2.95,0,-.1,.25,-.3,0],[ci,vo]=S?[sube(bo(-1)),bo(-1)]:[bo(-1),sube(bo(-1))],Q=[mul(F,FUE.J('jp')),sube(bo(1)),ci,mul(MA,AMP.J(1)),mul(MA,AMP.J(2)),mul(I,PUL.J(-1)),mul(I,PUL.J(1)),mul(F,FUE.J('jn')),bo(1),mul(MV_,VOL.J(3)),vo,mul(MV_,VOL.J(2))];return Q.map((m,i)=>[rol(m,P[i]),'rryyyyaarraa'[i]])};
 // por dónde pasa cada cable: puntos [x, z] en la mesa o [x, altura, z]
 const WCA={S:[
-  [[.226,.0300,.012],[.196,.0060,.034],[.160,.0060,.056]],
+  [[.2240,.0300,.010],[.2060,.0080,.044],[.1830,.0030,.070],[.1580,.0045,.0795]],
   [[.020,.0040,.094],[-.040,.104],[-.160,.106],[-.320,.092],[-.440,.080],[-.5225,.0030,.0671],[-.5523,.0100,.0604]],
   [[-.5067,.0260,.0638],[-.4705,.0130,.0894],[-.420,.0040,.120],[-.340,.132],[-.160,.142],[-.030,.150],[.028,.0060,.150],[.062,.0300,.146]],
   [[.236,.0480,.100],[.250,.0220,.066],[.252,.0050,.040],[.250,.016]],
   [[.092,.0050,.028],[.066,.006],[.020,.000],[-.030,.012],[-.082,.0030,.034],[-.106,.0060,.040]],
   [[.020,.0050,.052],[-.020,.058],[-.070,.068],[-.110,.0030,.070],[-.1310,.0060,.052]]],
  T:[
-  [[.046,.0400,.016],[.030,.0400,.016]],
-  [[-.084,.0040,.060],[-.130,.076],[-.210,.080],[-.290,.082],[-.336,.112],[-.346,.170],[-.338,.240],[-.3082,.0040,.2753],[-.2879,.0130,.2660]],
-  [[-.2486,.0260,.2663],[-.2126,.0130,.2860],[-.168,.0040,.306],[-.100,.310],[-.030,.0060,.272],[-.010,.0300,.215]],
-  [[.116,.0500,.112],[.114,.0260,.088],[.102,.0050,.064],[.080,.034]],
-  [[.004,.0050,.026],[-.006,.080],[-.026,.156],[-.062,.0040,.222],[-.094,.0075,.250],[-.122,.0110,.266]],
-  [[-.066,.0050,.050],[-.060,.110],[-.074,.186],[-.102,.244],[-.134,.0040,.270]]]};
+  [[.1720,.0300,-.002],[.1650,.0080,.034],[.1460,.0030,.060],[.1230,.0045,.0695]],
+  [[-.008,.0050,.062],[-.050,.078],[-.120,.090],[-.210,.096],[-.300,.100],[-.356,.122],[-.372,.180],[-.362,.245],[-.3282,.0040,.2803],[-.3079,.0130,.2710]],
+  [[-.2686,.0260,.2713],[-.2326,.0130,.2910],[-.188,.0040,.311],[-.110,.314],[-.030,.296],[.030,.0060,.262],[.072,.0300,.214]],
+  [[.2100,.0400,.110],[.2145,.0170,.080],[.2160,.0050,.054],[.2145,.030]],
+  [[.080,.0050,.050],[.062,.105],[.028,.165],[-.020,.215],[-.068,.0040,.245],[-.109,.0075,.257],[-.137,.0110,.271]],
+  [[.001,.0045,.096],[-.018,.125],[-.050,.169],[-.085,.213],[-.115,.248],[-.149,.0040,.275]]]};
 const CAB={};for(const k of['S','T']){const L=LAY[k],S=k==='S',B=new Body(SC),O=CAB[k]={B,cu:[]},r=.0017,R=GS.rjo,A=GS.azu,Y=GS.ama,F=MLA(L,'t'),G=MLA(L,'b'),I=MLA(L,'i'),MA=MLA(L,'a'),MV_=MLA(L,'v'),q=(...a)=>a.map(p=>p.length===2?[p[0],r+.0002,p[1]]:p),
   bo=s=>mul(G,BNM(s),MX(0,0,BNL-.0004)),sube=m=>mul(m,MX(0,0,CLH)),J=JCA(S,F,G,I,MA,MV_,bo,sube);
  for(const [m,t] of J.map(e=>[e[0],{r:R,a:A,y:Y}[e[1]]]))clavL(B,m,t);
  const pon=(p,t,s,cor)=>{const c=relaja(new PathM(p,r+.0001),r,{s}),l=c.getLength();B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(l/.0054)),r,7,false),t);if(cor!==undefined)O.cu[cor]=c};
  const W=WCA[k];[[0,1,R,0],[2,3,Y,1],[4,5,Y,2],[6,7,A,3],[8,9,R],[10,11,A]].forEach(([a,b,t,c],n)=>pon([...sL(J[a][0]),...q(...W[n]),...inv(sL(J[b][0]))],t,.018,c));
  // red eléctrica de la fuente
- redM(B,mul(F,MX(.0620,FUN.y0+.0400,-FUN.D,0,Math.PI)),S?[[.2600,-.330],[.1200,-.410],[-.060,-.436]]:[[.1300,-.330],[.020,-.420],[-.110,-.436]]);
+ redM(B,mul(F,MX(.0620,FUN.y0+.0400,-FUN.D,0,Math.PI)),S?[[.2600,-.330],[.1200,-.410],[-.060,-.436]]:[[.206,-.340],[.090,-.420],[-.060,-.436]]);
  // manguera: del brazo de la llave a la boquilla del manómetro
  {const s=L.ho,K=mul(G,MX(0,YK,0,0,L.k-L.b[2])),M=MLA(L,'m'),a=EN(K,s*.0400,0,0),b=EN(K,s*.0560,0,0),c=EN(M,XBU,YPL+MH+.0060,0),n=[c[0]-b[0],c[2]-b[2]];
-  const p=S?[a,b,EN(K,s*.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,s*.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0056,14,false),GS.man);O.ho=h}
+  const p=s<0?[a,b,EN(K,s*.0760,.0025,0),[b[0]+n[0]*.62,b[1]-.010,b[2]+n[1]*.62],[b[0]+n[0]*.90,b[1]-.055,b[2]+n[1]*.90],[c[0]+.0010,c[1]+.075,c[2]],[c[0],c[1]+.030,c[2]],[c[0],c[1]+.012,c[2]],c]:[a,b,EN(K,s*.0760,.0020,0),[b[0]+n[0]*.45,b[1]-.004,b[2]+n[1]*.45],[b[0]+n[0]*.80,b[1]-.040,b[2]+n[1]*.80],[b[0]+n[0]*.98,b[1]-.095,b[2]+n[1]*.98],[c[0],c[1]+.045,c[2]],[c[0],c[1]+.018,c[2]],c],h=relaja(new PathM(p,0),.0050,{libre:1,s:.030});B.add(new THREE.TubeGeometry(h,84,.0056,14,false),GS.man);O.ho=h}
  B.done();for(const q of B.casters)q.userData.noRf=true} // los cables, tan finos, no se notan en el reflejo de la mesa
 movil(GKY,PUL.g,GCO,GME,GAS,GPO);
 
@@ -2418,7 +2419,7 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off||el.closest('.tapado'))return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
@@ -2747,72 +2748,46 @@ const ACA={go:true,h:()=>ICA+'<span>Calentar</span><span class="nv">mantén puls
 {const b=ACA.el,off=()=>calienta(0);b.classList.add('hold');b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch(q){}calienta(1)});for(const k of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(k,off);b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)calienta(1)}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();off()}});addEventListener('blur',off);addEventListener('pointerup',off);document.addEventListener('visibilitychange',()=>{if(document.hidden)off()})}
 const ILL='<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true"><path d="M.8 8.500 H14.200 M7.500 5 V1.500 M4.800 1.500 H10.200" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><circle cx="7.500" cy="8.500" r="3.200" fill="none" stroke="currentColor" stroke-width="1.500"/></svg>';
 mcActs([{h:()=>ILL+'<span>'+(S.ll?'Cerrar la llave':'Abrir la llave')+'</span>',on:()=>llave()}]);
-/* ================= la ayuda: qué es cada cosa ================= */
-{const cab=()=>CAB[TALL?'T':'S'].B,de=(a,b)=>()=>TALL?b:a,Y0F=FUN.y0,tb=(u0,u1,v0,v1,w0=-.0060,w1=.0060)=>zCaja(u0,u1,v0,v1,w0,w1,GM,TUB),
- jk=(g,m)=>zCaja(-.0080,.0080,-.0080,.0080,-.0030,.0480,g,m),te=(O,i,t,d)=>({a:O===VOL?'vol':'amp',p:[(O===VOL?'vol':'amp')+'t'+i],t,d}),yM=YPL-.0520;
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+{const cab=()=>CAB[TALL?'T':'S'].B,Y0F=FUN.y0,tb=(u0,u1,v0,v1,w0=-.0060,w1=.0060)=>zCaja(u0,u1,v0,v1,w0,w1,GM,TUB);
 ayuda({AP:{
- bot:{n:'Botella de 10 litros',p:[GB],d:'Guarda el aire que se calienta: unos 11 gramos. Es tan grande para que el filamento quede lejos de las paredes: si el vidrio estuviera cerca, le quitaría el calor al aire antes de poder medir.'},
- man:{n:'Manómetro inclinado',p:[GM],d:'Compara la presión de la botella con la de la sala empujando un líquido. No tiene nada eléctrico, y aun así aprecia una diezmilésima de la presión del aire.'},
- fue:{n:'Fuente universal',p:[GF],d:'Da la corriente que calienta el filamento. Aquí se usa su salida continua, la de los dos mandos redondos. La otra es alterna y no hace falta.'},
- est:{n:'Estación meteorológica',p:[GE],d:'Da la presión y la temperatura de la sala. Son también las del aire de la botella antes de calentarlo.'},
- pul:{n:'Pulsador',p:[GP],d:'Deja pasar corriente solo mientras se aprieta. Así el filamento calienta un tiempo corto y conocido, y al aire no le da tiempo a perder ese calor por el vidrio.'},
- vol:{n:'Voltímetro',p:[GV],d:'Un polímetro puesto a medir tensión. Va en paralelo, con un cable a cada lado del filamento. Por dentro casi no deja pasar corriente, para no cambiar lo que mide.'},
- amp:{n:'Amperímetro',p:[GA],d:'Un polímetro puesto a medir corriente. Va en serie: toda la del filamento pasa por dentro de él. Por eso casi no opone resistencia.'},
- cro:{n:'Cronómetro',p:[GR],d:'Mide cuánto tiempo ha pasado corriente. Va en la otra mano: se pone en marcha al apretar el pulsador y se para al soltarlo. Entre una mano y otra siempre hay una pequeña diferencia.'},
- cab:{n:'Cables'}},
+ bot:{n:'Botella de 10 litros',p:[GB],d:'Guarda el aire cuya capacidad calorífica se mide. Como está cerrada, el aire se calienta casi a volumen constante: suben su temperatura y su presión. Es de 10 litros para que tarde en perder el calor por las paredes.'},
+ man:{n:'Manómetro inclinado',p:[GM,GTR],d:'Mide cuánto sube la presión del aire al calentarlo, Δ<i>p</i>. Con ella y con el calor que ha dado el filamento se calcula la capacidad calorífica, <i>C</i><sub>V</sub>. Está inclinado para poder leer subidas muy pequeñas, de una décima de milibar.'},
+ fue:{n:'Fuente universal',p:[GF],d:'Da la corriente que calienta el filamento. Con su tensión se elige cuánto calor recibe el aire en cada segundo. Se usa la salida continua, la de los dos mandos redondos.'},
+ est:{n:'Estación meteorológica',p:[GE],d:'Da la presión <i>p</i> y la temperatura <i>T</i> del laboratorio, que son también las del aire de la botella antes de calentarlo. Se anotan antes de empezar.'},
+ pul:{n:'Pulsador',p:[GP],d:'Deja pasar corriente solo mientras se aprieta su botón blanco. Así el aire recibe calor durante un tiempo corto, de 1 a 3 segundos. Al soltarlo hay que leer enseguida lo que ha subido la presión, porque el aire empieza a enfriarse.'},
+ vol:{n:'Voltímetro',p:[GV],d:'Mide <i>U</i>, la tensión del filamento mientras calienta el aire. Con la corriente y el tiempo da el calor que recibe ese aire: Δ<i>Q</i> = <i>U I</i> Δ<i>t</i>. Marca cero hasta que se aprieta el pulsador, porque no pasa corriente.'},
+ amp:{n:'Amperímetro',p:[GA],d:'Mide <i>I</i>, la corriente del filamento mientras calienta el aire. Está en serie con él: toda la corriente que da calor pasa por aquí. Marca cero hasta que se aprieta el pulsador.'},
+ cro:{n:'Cronómetro',p:[GR],d:'Mide Δ<i>t</i>, el tiempo que el filamento ha estado dando calor. Se pone en marcha al apretar el pulsador y se para al soltarlo. Se maneja con la otra mano, y entre las dos siempre hay una pequeña diferencia: por eso su error es de 0,1 s.'}},
 L:{
- fil:{a:'bot',p:[BOT],mat:GS.hil,s:zHilo([[-XEL,YE+.0045,ZEL[0]+.0020],[XEL,YE+.0045,ZEL[1]+.0020]],.0075,GB),t:'Filamento',d:'Un hilo de níquel y cromo, como el de una tostadora, enrollado en muelle. Es tan fino para no quedarse con el calor: casi todo pasa al aire, que en cada medida sube solo unas décimas de grado.'},
- ele:{a:'bot',p:[BOT],z:zCaja(-.0520,.0520,YE-.0065,YE+.0065,-.0460,.2170),mat:[M.ste,M.nik],t:'Electrodos',d:'Dos varillas de acero que cruzan el tapón: por una entra la corriente y por la otra sale. Son mucho más gruesas que el filamento, y por eso ellas casi no se calientan.'},
- bor:{a:'bot',p:()=>[BOT,cab()],z:[-1,1].map(s=>zCil('z',-.0150,.0560,.0100,0,0,GB,BNM(s))),t:'Bornes',d:'En cada uno van dos clavijas, una encima de otra. La de abajo es la del voltímetro: pegada al electrodo, mide la tensión del filamento y no la que se pierde en los demás cables.'},
- tap:{a:'bot',p:[BOT],mat:GS.tap,t:'Tapones',d:'De goma, para que cierren del todo. Con una fuga pequeñísima, la presión bajaría sola y parecería que el aire se ha enfriado.'},
- lla:{a:'bot',p:[GK,'lla'],i:()=>S.ll?1:0,t:'Llave de tres vías',d:['Cerrada, une la botella solo con el manómetro. Al abrirla, sale un poco de aire y la presión vuelve a ser la de la sala. Tócala para abrirla.','Abierta: la botella comunica con la sala, y la presión es la misma dentro y fuera. Así no se puede medir. Tócala para cerrarla.']},
- bas:{a:'bot',p:[BOT],mat:[GS.agl,GS.mel],t:'Taco de madera',d:'Levanta un poco la botella, para que las clavijas de los bornes no choquen con la mesa.'},
- ll2:{a:'bot',p:[GB],z:zCaja(-.0140,.0140,YA-.0140,YA+.0320,.1500,.2460),t:'Llave de abajo',d:'Siempre cerrada. Por ella se mete otro gas cuando se quiere medir uno distinto del aire.'},
- rot:{a:'bot',p:[BOT],z:zEsf(-.0830,.1560,.0715,.0430),mat:[...BOT.g.children].filter(q=>q.isMesh&&(q.material.userData.o||{}).id==='rcbot').map(q=>q.material),t:'Vidrio borosilicato 3.3',d:'El número es lo que se dilata, en millonésimas por grado. Es casi tres veces menos que un vidrio corriente, y por eso no se rompe con los cambios de temperatura.'},
- mol:{a:'bot',sol:true,si:()=>AUGON,z:zCil('y',.0080,.2480,.1040,0,0,GB),t:'Moléculas del aire',d:'Van a unos 500 metros por segundo, y sus golpes contra las paredes son la presión. En naranja, las que ha acelerado el filamento: al chocar con las demás, reparten la energía.'},
- mng:{a:'bot',p:cab,mat:GS.man,t:'Manguera',d:'Lleva la presión de la botella hasta el manómetro. Es de goma gruesa para que no se hinche: si se hinchara, el aire tendría más sitio y la presión subiría menos.'},
+ fil:{a:'bot',p:[BOT],mat:GS.hil,s:zHilo([[-XEL,YE+.0045,ZEL[0]+.0020],[XEL,YE+.0045,ZEL[1]+.0020]],.0075,GB),t:'Filamento',d:'Da el calor que recibe el aire. La corriente lo calienta y, como es un hilo muy fino, apenas guarda calor: casi todo pasa al aire, que en cada medida sube solo unas décimas de grado.'},
+ ele:{a:'bot',p:[BOT],z:zCaja(-.0520,.0520,YE-.0065,YE+.0065,-.0460,.2170),mat:[M.ste,M.nik],t:'Electrodos',d:'Llevan la corriente hasta el filamento, en medio del aire de la botella. Son gruesos para que casi no se calienten: el calor tiene que salir del filamento.'},
+ bor:{a:'bot',p:()=>[BOT,cab()],z:[-1,1].map(s=>zCil('z',-.0150,.0560,.0100,0,0,GB,BNM(s))),t:'Bornes',d:'Por aquí entra y sale la corriente del filamento. En ellos se enchufa también el voltímetro, para medir solo la tensión del filamento y no la que se pierde en los demás cables.'},
+ tap:{a:'bot',p:[BOT],mat:GS.tap,t:'Tapones',d:'Cierran la botella para que no salga aire. Con una fuga, la presión subiría menos, y la capacidad calorífica saldría mayor de lo que es.'},
+ lla:{a:'bot',p:[GK,'lla'],i:()=>S.ll?1:0,t:'Llave de tres vías',d:['Cerrada, deja la botella unida solo al manómetro, y así se mide. Entre una medida y otra se abre unos segundos, para que el aire se enfríe y vuelva a la presión de la sala. Tócala para abrirla.','Abierta: la botella comunica con la sala, y la presión es la misma dentro y fuera. Así, el aire vuelve a estar como al principio para la medida siguiente. Tócala para cerrarla.']},
+ rot:{a:'bot',p:[BOT],z:zEsf(-.0830,.1560,.0715,.0430),mat:[...BOT.g.children].filter(q=>q.isMesh&&(q.material.userData.o||{}).id==='rcbot').map(q=>q.material),t:'Volumen de la botella',d:'<i>V</i>, el volumen de aire que se calienta: 10 litros. Entra en la fórmula de la capacidad calorífica, porque el mismo calor, repartido en más aire, sube menos la presión.'},
+ mol:{a:'bot',sol:true,si:()=>AUGON,z:zCil('y',.0080,.2480,.1040,0,0,GB),t:'Moléculas del aire',d:'Sus golpes contra las paredes son la presión. Las que tocan el filamento, en naranja, se mueven más deprisa y, al chocar, reparten esa energía entre todas: por eso sube la presión en toda la botella.'},
  /* manómetro */
- dep:{a:'man',p:[GM],z:zCil('z',-.0125,.0125,.0212,XBU,YBU),t:'Depósito de aceite',d:'La presión de la botella empuja aquí el aceite hacia el tubo. Como el depósito es mucho más ancho que él, su nivel casi no baja, y basta con leer en el tubo.'},
- tub:{a:'man',sol:true,z:tb(-.0140,SF,-.0036,.0036,-.0036,.0036),n:1,t:'Tubo inclinado',d:'Está inclinado unos 10°. Para subir 1 mm, el aceite tiene que avanzar casi 6 mm por el tubo. Así se leen presiones que en un tubo vertical apenas se notarían.'},
- ace:{a:'man',p:[GM],mat:[ACE,AC2],n:2,t:'Aceite',d:'Rojo para verlo bien, y más ligero que el agua: la misma presión lo empuja más lejos. Con mercurio, 1 mbar no llegaría a subir ni 1 mm.'},
- esl:{a:'man',p:[GM],z:tb(ESA-ESW/2,ESA+ESW/2,ESB-.0130,ESB+.0130,-.0070,-.0030),t:'Escala',d:'Una raya cada 0,1 mbar. Tiene dos numeraciones porque el tubo se puede poner con dos inclinaciones: con esta vale la de abajo.'},
- tri:{a:'man',p:[GTR],t:'Trípode',d:'Con tres patas no cojea nunca, aunque la mesa no sea plana del todo. Así el manómetro se queda como se puso.'},
- niv:{a:'man',p:[GM],z:zCaja(-.0650,-.0150,YPL+MH-.0330,YPL+MH-.0050,-.0120,.0145),t:'Nivel de burbuja',d:'Dice si el manómetro está derecho. Si estuviera torcido, el tubo tendría otra inclinación y la escala engañaría.'},
- pom:{a:'man',p:['pom'],t:'Pomo',d:'Sujeta el bloque en su inclinación. Más empinado llegaría a 4 mbar, pero el aceite se movería la mitad. Está en la posición más sensible.'},
- ven:{a:'man',p:[GM],z:zCaja(.0355,.0535,yM+.0260,yM+.0430,.0040,.0120),t:'Ventanilla del alcance',d:'Dice hasta dónde llega la escala con esta inclinación, 2 mbar. Así se sabe cuál de las dos numeraciones hay que leer.'},
- boq:{a:'man',p:[GM],z:zCil('y',YPL+MH-.0010,YPL+MH+.0330,.0080,XNR,0),t:'Boca abierta',d:'Queda al aire de la sala. Por eso el manómetro no da la presión de la botella, sino cuánto más alta es que la de aquí fuera.'},
+ tub:{a:'man',sol:true,z:tb(-.0140,SF,-.0036,.0036,-.0036,.0036),n:1,t:'Tubo inclinado',d:'Aquí se lee lo que sube la presión del aire, Δ<i>p</i>: al subir, empuja el aceite por el tubo. Como está inclinado, para subir 1 mm el aceite avanza casi 6 mm. Así se leen presiones que en un tubo vertical apenas se notarían.'},
+ ace:{a:'man',p:[GM],mat:[ACE,AC2],n:2,t:'Aceite',d:'Su extremo marca en la escala lo que ha subido la presión del aire. Al avanzar, le deja un poco más de sitio, y el volumen no es del todo constante. Por eso la fórmula lleva una corrección, con la constante <i>a</i> del manómetro.'},
+ esl:{a:'man',p:[GM],z:tb(ESA-ESW/2,ESA+ESW/2,ESB-.0130,ESB+.0130,-.0070,-.0030),t:'Escala',d:'Da lo que sube la presión, Δ<i>p</i>, en milibares, con una raya cada 0,1 mbar. De las dos numeraciones vale la de abajo: es la del alcance que marca la ventanilla, 2 mbar.'},
+ niv:{a:'man',p:[GM],z:zCaja(-.0650,-.0150,YPL+MH-.0330,YPL+MH-.0050,-.0120,.0145),t:'Nivel de burbuja',d:'Dice si el manómetro está bien nivelado. Si no, el tubo tendría otra inclinación, y la escala no daría bien la presión.'},
+ pom:{a:'man',p:['pom'],t:'Pomo',d:'En esta práctica no hace falta tocarlo. Fija la inclinación del manómetro, que está en su posición más sensible.'},
+ boq:{a:'man',p:[GM],z:zCil('y',YPL+MH-.0010,YPL+MH+.0330,.0080,XNR,0),t:'Boca abierta',d:'Está abierta a la sala. Por eso el manómetro da lo que la presión de la botella supera a la del laboratorio, y no la presión total.'},
  /* fuente */
- mv:{a:'fue',p:['mv'],t:'Tensión',d:'Fija los voltios que da la fuente, con una raya por voltio. Con más tensión pasa más corriente, el filamento da más calor y la presión sube más deprisa.'},
- ma:{a:'fue',p:['ma'],t:'Límite de corriente',d:'La fuente no da nunca más corriente que la de este mando: protege lo que se conecta. Si el circuito pide más, se enciende la luz de encima y la tensión baja. Aquí sobra.'},
- ms:{a:'fue',p:['ms'],t:'Selector de la salida alterna',d:'Un puente de metal une el centro con uno de los contactos de alrededor, y cada uno da una tensión alterna distinta. En esta práctica no se usa.'},
- fus:{a:'fue',p:['fus'],t:'Disyuntor',d:'Salta y corta la corriente si se pide demasiada. Hace lo que un fusible, pero no se funde: basta con volver a apretarlo.'},
- hem:{a:'fue',p:()=>[GF,cab()],z:[zCaja(-.0590,-.0390,Y0F+.0140,Y0F+.0535,-.0070,.0480,GF)],t:'Salida continua',d:'La corriente sale por el borne rojo, el\u00a0+, y vuelve por el azul, el\u00a0−. Si el circuito está abierto en algún sitio, no pasa nada por ninguno de los dos.'},
+ mv:{a:'fue',p:['mv'],t:'Tensión',d:'Fija la tensión del filamento, entre 5 y 10 V. Con más tensión da más calor en cada segundo, y la presión sube más deprisa. Con cada tensión se rellena una tabla.'},
+ ma:{a:'fue',p:['ma'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Es la mayor corriente que deja pasar la fuente, y el filamento pide mucha menos.'},
+ ms:{a:'fue',p:['ms'],t:'Selector de la salida alterna',d:'En esta práctica no se usa. Elige la tensión de la salida alterna.'},
  /* estación */
- epr:{a:'est',p:[EST.G],z:zCaja(-.0560,-.0040,.0225,.0715,.0010,.0030,EST.G),t:'Presión de la sala',d:'Al nivel del mar serían unos 1013 hPa. Aquí es menor porque el laboratorio está a unos 650 metros de altura y tiene menos aire encima.'},
- ete:{a:'est',p:[EST.G],z:zCaja(-.0040,.0560,.0225,.0715,.0010,.0030,EST.G),t:'Temperatura de la sala',d:'Es también la del aire de la botella antes de cada medida, si se ha esperado lo suficiente.'},
- e0:{a:'est',p:['e0'],t:'Modo',d:'Cambia la temperatura por la humedad del aire.'},
- e1:{a:'est',p:['e1'],t:'Máximo y mínimo',d:'Enseña el valor más alto y el más bajo desde que se encendió. Así se ve si la sala ha cambiado durante la práctica.'},
- e2:{a:'est',p:['e2'],t:'Unidad',d:'Cambia los hectopascales por milímetros de mercurio y los grados Celsius por Fahrenheit. Los milímetros vienen de los primeros barómetros, que eran una columna de mercurio.'},
- e3:{a:'est',p:['e3'],t:'Luz',d:'Ilumina la pantalla, para leerla con poca luz.'},
- /* pulsador */
- bto:{a:'pul',p:['pul'],t:'Botón',d:'Al apretarlo, una lámina de metal une los dos bornes y cierra el circuito. Al soltarlo, un muelle la separa. Mantenlo apretado para calentar.'},
+ epr:{a:'est',p:[EST.G],z:zCaja(-.0560,-.0040,.0225,.0715,.0010,.0030,EST.G),t:'Presión de la sala',d:'<i>p</i>, la presión del laboratorio, que entra en la fórmula de la capacidad calorífica. Es menor que los 1013 hPa del nivel del mar porque estamos a unos 650 m de altura, y hay menos aire encima.'},
+ ete:{a:'est',p:[EST.G],z:zCaja(-.0040,.0560,.0225,.0715,.0010,.0030,EST.G),t:'Temperatura de la sala',d:'<i>T</i>, la temperatura del laboratorio. Es también la del aire de la botella antes de cada medida, si se le ha dejado enfriar.'},
+ e0:{a:'est',p:['e0','e1','e2','e3'],t:'Teclas',d:'En esta práctica no hace falta tocarlas. La presión se lee en hPa, y la temperatura, en °C.'},
  /* polímetros */
- vpa:{a:'vol',p:[GV],z:zCaja(-.0335,.0335,.1305,.1650,-.0010,.0030,VOL.G),t:'Pantalla',d:'Marca cero hasta que se aprieta el pulsador: sin corriente, entre los extremos del filamento no hay tensión.'},
- volk:{a:'vol',p:['volk'],t:'Rueda',d:'Elige qué se mide. Aquí, voltios de corriente continua, la V con una raya recta. Este polímetro busca él solo la escala.'},
- vjc:{a:'vol',p:()=>[GV,cab()],z:[2,3].map(i=>jk(GV,VOL.J(i))),t:'Bornes que se usan',d:'El de la clavija azul, COM, es el punto de partida de todas las medidas. El de la roja es el de los voltios. Los otros dos son para corrientes, y aquí quedan libres.'},
- volt0:te(VOL,0,'Rango','Fija la escala a mano, en vez de dejar que la elija él.'),volt1:te(VOL,1,'Hz %','Mide la frecuencia de una corriente alterna. Aquí la corriente es continua y no hay nada que contar.'),volt2:te(VOL,2,'Relativo','Toma como cero lo que marca en ese momento y desde ahí cuenta lo que cambia. Es como la tara de una balanza.'),volt3:te(VOL,3,'Retener','Deja quieta la lectura para apuntarla con calma. Si se mantiene apretada, enciende la luz.'),volt4:te(VOL,4,'Encendido','Enciende y apaga el polímetro, que funciona con una pila.'),volt5:te(VOL,5,'Seleccionar','Cambia entre continua y alterna. Aquí, siempre en continua.'),
- apa:{a:'amp',p:[GA],z:zCaja(-.0370,.0370,.1365,.1770,-.0060,.0005,AMP.G),t:'Pantalla',d:'Marca cero hasta que se aprieta el pulsador, que es lo que cierra el circuito.'},
- ampk:{a:'amp',p:['ampk'],t:'Rueda',d:'Elige qué se mide y hasta cuánto. Aquí, hasta 200 mA: si pasa más, marca solo un 1. Fuera de las escalas de mA, el circuito queda abierto y el filamento no calienta.'},
- ajc:{a:'amp',p:()=>[GA,cab()],z:[1,2].map(i=>jk(GA,AMP.J(i))),t:'Bornes que se usan',d:'La corriente entra por uno, cruza una resistencia muy pequeña que lleva dentro y sale por el otro. El aparato mide la tensión en ella y de ahí saca los amperios.'},
- ampt0:te(AMP,0,'Encendido','Enciende y apaga el polímetro, que funciona con una pila.'),ampt1:te(AMP,1,'Retener','Deja quieta la lectura para apuntarla con calma.'),ampt2:te(AMP,2,'Luz','Ilumina la pantalla, para leerla con poca luz.'),ampt3:te(AMP,3,'Seleccionar','Cambia entre continua y alterna. Aquí, siempre en continua.'),
- /* cronómetro */
- crd:{a:'cro',p:[MV.L[4]],t:'Marcha y paro',d:'Pone la cuenta en marcha y la para. Aquí lo aprieta la otra mano, a la vez que el pulsador.'},
- cri:{a:'cro',p:[MV.L[5]],t:'Parcial y a cero',d:'Con la cuenta en marcha, congela la lectura; otro toque la suelta. Con la cuenta parada, la pone a cero.'},
- crm:{a:'cro',p:['crm'],t:'Modo',d:'Cambia entre el cronómetro y la hora. Mientras se mira la hora, la cuenta sigue.'},
- /* cables */
- cir:{a:'cab',p:cab,tr:de([[.196,.0060,.034],[-.160,.0019,.106],[-.160,.0019,.142],[.252,.0050,.040]],[[.046,.0400,.016],[-.210,.0019,.080],[-.100,.0019,.310],[.102,.0050,.064]]),t:'Cables del circuito',d:'Forman un solo camino: del borne rojo de la fuente al filamento, de él al amperímetro, luego al pulsador y vuelta al borne azul. La corriente es la misma en todos.'},
- cvo:{a:'cab',p:cab,tr:de([[.020,.0019,.000],[-.020,.0019,.058]],[[-.006,.0019,.080],[-.060,.0019,.110]]),t:'Cables del voltímetro',d:'Van a los dos lados del filamento. Por ellos casi no pasa corriente: solo le hacen llegar al voltímetro la tensión que hay allí.'},
- red:{a:'cab',p:cab,tr:de([.1200,.0030,-.4100],[.0200,.0030,-.4200]),t:'Cable de red',d:'Lleva a la fuente los 230 V alternos del enchufe. Ella los convierte en unos pocos voltios de continua, que se pueden tocar sin peligro.'}}})}
+ volk:{a:'vol',p:['volk'],t:'Rueda',d:'Tiene que estar en la V con una raya recta, la de tensión continua, que es la que da la fuente.'},
+ volt0:{a:'vol',p:[0,1,2,3,4,5].map(i=>'volt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura: la tensión solo se ve mientras se aprieta el pulsador. Las demás no se usan en esta práctica.'},
+ ampk:{a:'amp',p:['ampk'],t:'Rueda',d:'Tiene que estar en corriente continua, en 200 mA. Si al calentar marca solo un 1, la corriente no cabe en esa escala, y hay que bajar la tensión. Fuera de las escalas de mA el circuito queda abierto.'},
+ ampt1:{a:'amp',p:[0,1,2,3].map(i=>'ampt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura: la corriente solo se ve mientras se aprieta el pulsador. Las demás no se usan en esta práctica.'},
+ /* cables */}})}
 const API={AYU,SON,GOL,D,GF,GR,GE,GP,GA,GV,GB,GM,GK,GKY,LAY,CAB,MV,DVO,DAM,VOL,AMP,EST,CHR,EMD,setV,setA,setSe,calienta,llave,cronoD,cronoI,cronoM,teclaE,fisica,pieza,coloca,scr,enM,HPA,AIR,PIN,corr,pot,PPU,PLL};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({bot:1});
