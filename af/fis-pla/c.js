@@ -37,8 +37,8 @@ function wSync(){const a=rad(D.al),c=Math.cos(a),s=Math.sin(a);PLA.rotation.z=a;
  // el dinamómetro de 5 N
  {const t=D.t5,o=CAR.g.localToWorld(VT.set(0,VC-mm(PLI.vl)+DT.g+D.x5,0)).clone(),q=QP.clone().multiply(Q5);if(t<=0){D5G.position.copy(REP.p);D5G.quaternion.copy(REP.q);D5.set(0)}else if(t>=1){D5G.position.copy(o);D5G.quaternion.copy(q);D5.set(D.x5)}
   else{const up=V3(0,1,0).applyQuaternion(q),e=o.clone().addScaledVector(up,-D.x5+.012*(1-sst2(.80,.94,t))),u=cl(t/.82,0,1);D5G.quaternion.copy(REP.q).slerp(q,sst2(.05,.85,u));D5G.position.copy(REP.p).lerp(e,sst2(0,1,u)).add(V3(0,.09*Math.sin(Math.PI*sst2(0,1,u))*(1-u),.05*Math.sin(Math.PI*u)));const k=v5();D5G.position.addScaledVector(up,k);D5.set(k)}
-  // en el móvil el montaje está más girado: con el plano casi tumbado, la mano se vuelve un poco hacia quien mira para no dar en la varilla
-  antebrazo(TALL?8+28*sst2(9,21,D.al):48+20*sst2(0,60,D.al));MAN.pon(PMA,1,sst2(.22,.60,t))}
+  // en el móvil de pie el montaje está más girado: a 45° no da en la varilla ni con el plano tumbado, y la manga no apunta a quien mira
+  antebrazo(TALL?45:48+20*sst2(0,60,D.al));MAN.pon(PMA,1,sst2(.22,.60,t))}
  if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setAl(v){v=cl(v,0,AMX);if(v===S.al)return;S.al=v;sig()}

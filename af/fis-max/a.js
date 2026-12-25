@@ -32,6 +32,6 @@ const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(new THREE.Matrix4(),[[-
 const zR=TBL.z0,ALI=aliP([{ad:MX(.430,0,-.300,0,-2.05),c:[.318,-.070],v:2.15,s:1,gi:.45,L:1.55,in:[.42,-.10],red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.610,.0031,-.480],[.590,.0031,-.690],...porBorde(.560,zR,.0029)]}}]);
 /* ================= las dos manos que enrollan la rueda ================= */
 // Cogen los topes del eje, cada una con el pulgar por delante y el índice por detrás, atravesados al eje, y los hacen rodar: un dedo hacia arriba y el otro hacia abajo. Los antebrazos vienen de delante y de abajo
-const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);
+const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);aparta([MIZ,true],[MDE]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,CU2,WR,CAL,MIZ.g,MDE.g,...CRO.t.map(q=>q.g),...ALI.todo);

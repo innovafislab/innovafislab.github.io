@@ -48,6 +48,6 @@ function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.0
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
 /* ================= la mano que la suelta ================= */
 // Coge la esfera por los lados, entre el pulgar y los dos primeros dedos, desde el lado del alumno y con los dedos apuntando al péndulo: caben entre las dos torres de la puerta y, al abrirse, la esfera sale entre ellos sin tocarlos
-const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));
+const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));aparta([MAN]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));

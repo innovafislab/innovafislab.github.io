@@ -23,7 +23,7 @@ const D2=dinaT(D2G,{vt:VTD,n:2,m:10,ga:0,e:{p:[.1,.5,1],l:[2.6,3.8,5.2],n:1,n0:-
 const D5G=new THREE.Group();SC.add(D5G);const D5=dinaT(D5G,{vt:VTD,n:5,m:5,dv:'0,05',lam:MF.lzz,ga:Math.PI/2,e:{p:[.05,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5}});
 /* ================= la mano que sostiene el de 5 N ================= */
 // Como en el laboratorio: el tubo, cogido por arriba entre el pulgar y los dos primeros dedos, y el antebrazo hacia la derecha y hacia quien mira. Va con el dinamómetro. Postura, de af/mano_fis (tubo.py)
-const MAN=mano(D5G,MANO_PLA),PMA=V3(0,-DT.T0-.0270,0);
+const MAN=mano(D5G,MANO_PLA),PMA=V3(0,-DT.T0-.0270,0);aparta([MAN]);
 // hacia dónde va el antebrazo: a, grados desde quien mira hacia su derecha
 let MANa=null;const antebrazo=a=>{if(a===MANa)return;MANa=a;a*=DEG;MAN.ejes(V3(0,1,0),V3(Math.sin(a),0,Math.cos(a)))};antebrazo(36);
 /* ================= dónde espera cada cosa ================= */
