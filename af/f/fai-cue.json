@@ -28,11 +28,6 @@
    "cable metido en su clavija"
   ],
   [
-   "cableRed",
-   "geneN",
-   "toma en la espalda del generador"
-  ],
-  [
    "cuerpo@a2[0-9]",
    "cuerpo@a3[0-9]",
    "la cuerda acaba en el nudo del lazo"
@@ -46,6 +41,16 @@
    "cuerda@",
    "cuerpo@a3[0-9]",
    "la banda que barre la cuerda y el trozo que sigue por la polea: es la misma cuerda"
+  ],
+  [
+   "cableRed",
+   "genD",
+   "toma de la red en la espalda del generador"
+  ],
+  [
+   "clavR",
+   "genD",
+   "clavijas metidas en sus bornes"
   ]
  ],
  "sujeto": [],

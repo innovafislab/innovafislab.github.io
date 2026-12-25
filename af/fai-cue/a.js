@@ -36,16 +36,18 @@ const PXC=XP,PYC=AY,COL=(()=>{const n=64,k=11,h=new THREE.BufferGeometry(),Q=new
 /* ================= el generador de funciones y sus cables ================= */
 // Dos colocaciones. En pantallas apaisadas, el generador va delante de la cuerda, de frente. En el móvil en vertical se mira la cuerda desde el lado de la polea, casi a lo largo, y el generador y los bornes del vibrador se vuelven hacia ese lado. SIT: sitio y giro del generador, y giro del vibrador
 const SIT=[{g:[-.020,.150,0],v:0},{g:[.045,.165,.95],v:1.25}];
-const GNG=new THREE.Group();SC.add(GNG);const GNN=geneN(GNG,MX()),GEN=GNN.B,DSG=GNN.pan,DGM=GNN.dis,KNG=GNN.kn,KNB=GNN.KB,BTB=GNN.bt,DSP=pantG(76,3);
-FONTS.push(()=>{for(const d of[DSG,DSP]){const s=d.s;d.s=null;if(s)d.set(s)}});
+// El generador es el del motor (gen.js), el mismo de las prácticas de Acústica: con todas sus teclas y el interruptor de detrás
+const GNG=new THREE.Group();SC.add(GNG);const GN=genD(GNG,MX()),GEN=GN.B,BTB=GN.bt,KNG=GN.kg,KNB=GN.kb,DGM=GN.P;
 // De la salida del generador a los bornes del vibrador: el rojo, del borne azul; el azul, del negro, por fuera, sin cruzarse. El generador, enchufado a la red. Los cables de cada colocación están hechos; solo se ven unos
-const CAB=SIT.map(({g:[gx,gz,ga],v:va},t)=>{const B=new Body(SC),R=new Body(SC),mg=MX(gx,0,gz,0,ga),mv=MX(X0,0,0,0,va),z=gz+FG.z+FG.cl+CLR,L=(u,w,y)=>{const p=V3(u,y,w).applyMatrix4(mg);return [p.x,p.y,p.z]};
- [[VM.roj,VM.caR],[VM.mar,VM.caA]].forEach(([mp,mt],k)=>{const g=mul(mg,GNN.bor[k]),v=mul(mv,VBN.bor[t?k:1-k]),q=(m,d,y=0)=>{const p=V3(0,0,d).applyMatrix4(m);return [p.x,p.y+y,p.z]},X=q(g,0)[0];clavR(B,g,mp);clavR(B,v,mp);
+const CAB=SIT.map(({g:[gx,gz,ga],v:va},t)=>{const B=new Body(SC),R=new Body(SC),mg=MX(gx,0,gz,0,ga),mv=MX(X0,0,0,0,va),z=gz+GN.out[0][2]-.0030+CLR,L=(u,w,y)=>{const p=V3(u,y,w).applyMatrix4(mg);return [p.x,p.y,p.z]};
+ [[VM.roj,VM.caR],[VM.mar,VM.caA]].forEach(([mp,mt],k)=>{const g=mul(mg,MX(...GN.out[k]),MX(0,0,-.0030)),v=mul(mv,VBN.bor[t?k:1-k]),q=(m,d,y=0)=>{const p=V3(0,0,d).applyMatrix4(m);return [p.x,p.y+y,p.z]},X=q(g,0)[0];clavR(B,g,mp);clavR(B,v,mp);
   cableAt(B,[q(g,CLR-.003),q(g,CLR+.010,-.002),...(t?[L(.055+k*.020,.150+k*.006,.0170),L(.072+k*.022,.161+k*.009,.0044),L(.100+k*.025,.144+k*.008,.0024),L(.113+k*.026,.096,.0024),L(.109+k*.026,.020,.0024),L(.100+k*.026,-.060,.0024),...(k?[[-.006,.0024,-.016],[X0+.246,.0024,-.044],[X0+.186,.0024,-.057]]:[[-.012,.0024,.066],[X0+.232,.0024,.084],[X0+.172,.0024,.087]])]:
    [[X-.012,.0170,z+.026+k*.007],[X-.040,.0044,z+.031+k*.011],[gx-.044,.0024,z+.031+k*.012],...(k?[[-.170,.0024,.306],[-.268,.0024,.276],[-.336,.0024,.214]]:[[-.118,.0024,.262],[-.158,.0024,.206],[-.190,.0024,.146]])]),q(v,CLR+.044,-.0440),q(v,CLR+.022,-.0190),q(v,CLR+.008,-.0030),q(v,CLR-.003)],mt,.0019)});B.done();
- {const m=mul(mg,MX(-.040,.0320,-.0650,0,Math.PI)),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.046,.000],[gx-.070,-.060],[gx-.062,-.200],[gx-.080,-.360]]);
+ {const m=mul(mg,GN.red),q=(y,z)=>{const p=V3(0,y,z).applyMatrix4(m);return [p.x,p.y,p.z]};if(!t)cableRed(R,m,[[gx-.046,.000],[gx-.070,-.060],[gx-.062,-.200],[gx-.080,-.360]]);
   // en vertical sale por el extremo izquierdo de la mesa
   else{cableRed(R,m);const x=TBL.x0,z=.190,y=.0034;cableAt(R,[q(0,.0380),q(-.0006,.0460),[-.0775,.0125,.1285],[-.098,y,.125],[-.140,y,.132],[-.220,y,.158],[-.380,y,.184],[x+.020,y,z],[x-.0040,.0024,z],[x-.0136,-.0110,z],[x-.0152,-.0600,z],[x-.0155,-.3200,z],[x-.0155,-.6480,z]],M.cab,.0032)}}R.g.userData.noFit=true;R.done();return [B,R]});
 function coloca(t){const {g,v}=SIT[+t];GNG.position.set(g[0],0,g[1]);GNG.rotation.y=g[2];VIB.rotation.y=v;CAB.forEach((c,i)=>{for(const B of c){const e=i===+t;B.g.visible=e;B.g.position.y=e?0:-9;B.g.updateMatrixWorld(true)}})}coloca(TALL);
 // lo que se mueve: su sombra se calcula en cada fotograma
-EJB.vib=.008;movil(EJE,KNG,...BTB.map(b=>b.g));
+EJB.vib=.008;movil(EJE,KNG,GN.sg,...BTB.map(b=>b.g));
+// la mesa, sin manchas de sombra, y la luz de un día claro, como en las demás prácticas (mec_m2.js)
+mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();

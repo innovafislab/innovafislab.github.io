@@ -30,20 +30,44 @@
    "M = 40 g",
    "__app.D.pa=false;__app.setM(40);for(let i=0;i<600;i++)__app.paso(.01)",
    0
+  ],
+  [
+   "las manos la sujetan",
+   "__app.soltar(1);for(let i=0;i<900&&!(__app.D.T>__app.D.Tr);i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "soltando",
+   "for(let i=0;i<200&&__app.D.e!==1;i++)__app.paso(.01);for(let i=0;i<14;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "en oposición, sujetas",
+   "for(let i=0;i<300;i++)__app.paso(.01);__app.soltar(2);for(let i=0;i<900&&!(__app.D.T>__app.D.Tr);i++)__app.paso(.01)",
+   0
   ]
  ],
  "ok": [
   [
-   "cuerpo@a(17|18|22|24|26|28)",
-   "cuerpo@a(17|18|22|24|26|28)",
+   "cuerpo@a(19|20|24|26|28|30)",
+   "cuerpo@a(19|20|24|26|28|30)",
    "los hilos se juntan en sus nudos"
+  ],
+  [
+   "cuerpo@a42",
+   "pesaOro",
+   "las yemas, en el canto de la pesa"
   ]
  ],
  "vistas": [],
  "sujeto": [
   [
-   "pesaRan@a31",
+   "pesaRan@a33",
    "pesa de ranura de camino entre la mesa y el portapesas"
+  ],
+  [
+   "cuerpo@a42",
+   "las manos del alumno"
   ]
  ]
 }

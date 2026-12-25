@@ -3,9 +3,13 @@
  "title": "Modos normales de una cuerda tensa",
  "file": "app-fai-modos-cuerda.html",
  "mods": [
+  "mec_luz.js",
   "phy.js",
   "cue.js",
+  "fis_vis.js",
+  "mec_m2.js",
   "mec_piezas.js",
+  "gen.js",
   "fai_sop.js",
   "fai_mal.js",
   "fai_vib.js",

@@ -17,6 +17,11 @@
    0
   ],
   [
+   "soltando",
+   "for(let i=0;i<7;i++)__app.paso(.01)",
+   0
+  ],
+  [
    "quitando",
    "__app.setN(2);for(let i=0;i<70;i++)__app.paso(.01)",
    0
@@ -97,6 +102,11 @@
    "tuboH",
    "tuboH",
    "piezas del mismo tubo"
+  ],
+  [
+   "mano",
+   "(portaP|from@a)",
+   "las yemas, en el canto de las pesas"
   ]
  ],
  "vistas": [
@@ -203,6 +213,10 @@
   [
    "portaP",
    "portapesas en el aire o de pie en la mesa durante el cambio"
+  ],
+  [
+   "mano",
+   "la mano del alumno"
   ]
  ]
 }

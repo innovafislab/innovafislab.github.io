@@ -5,11 +5,15 @@
  "lab": "fai",
  "labn": "Física Aplicada a la Ingeniería",
  "mods": [
-  
+  "mec_luz.js",
+  "fis_vis.js",
   "phy.js",
   "fai_cod.js",
+  "mec_mues.js",
   "mec_son.js",
+  "mec_viv.js",
   "mec_piezas.js",
+  "fai_cro.js",
   "mec_m2.js",
   "mec_ele.js"
  ],

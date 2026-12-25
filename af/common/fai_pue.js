@@ -24,7 +24,7 @@ const ledDispN=()=>new Disp(700,265,(x,w,h,s)=>{const m=h/PN.pan[3],k=8*m/52,p=7
   x.shadowColor='rgba(255,50,20,.55)';x.shadowBlur=0;pon('rgba(255,90,70,.075)','rgba(0,0,0,0)',(e,a,on,of)=>{seg7Text(x,a,Y,'8',k,on,of);pt(a,on)});
   x.shadowBlur=18;pon('#ff4422','rgba(0,0,0,0)',(e,a,on,of)=>{if(!e)return;seg7Text(x,a,Y,e[0],k,on,of);if(e[1])pt(a,on)});x.shadowBlur=0;x.globalAlpha=.55;pon('#ff8a5c','rgba(0,0,0,0)',(e,a,on,of)=>{if(!e)return;seg7Text(x,a,Y,e[0],k,on,of);if(e[1])pt(a,on)});x.globalAlpha=1});
 /* ----- la puerta ----- */
-// D: su pantalla (ledDispN); o.k: nombre de la pieza, para poder tocarla; o.modo: posición del conmutador, de 0 a 3: cuenta, un impulso, el tiempo entre dos impulsos y, la última, la oscilación completa de un péndulo, del primer corte del haz al tercero
+// D: su pantalla (ledDispN); o.k: nombre de la pieza, para poder tocarla; o.bot y o.sli: los cuerpos a los que van el pulsador y la tecla del conmutador (puertaNV), que está en la primera de sus cuatro posiciones: cuenta, un impulso, el tiempo entre dos impulsos y, la última, la oscilación completa de un péndulo, del primer corte del haz al tercero
 function puertaN(B,D,o={}){B.add(G_PUN,MQ.pun);const F=(x,y,z=0)=>Mm(x,y,PN.d+z),R=(x,y,z=0)=>Mm(x,y,-PN.d-z,0,Math.PI),G=(k,N,f)=>pozoN(PNH[k],N,f);
  // tornillos hundidos y los dos agujeros roscados, que pasan de lado a lado
  {const g=G('tor',[[.25,0],[0,-.25],[0,-2]],1),m=G('m6',[[.35,0],[0,-.35],[0,-6]],1),r=ring(.0025,.00335,-.0070,-.0001,.00012,30);
@@ -34,8 +34,8 @@ function puertaN(B,D,o={}){B.add(G_PUN,MQ.pun);const F=(x,y,z=0)=>Mm(x,y,PN.d+z)
  // la ventana, con el filtro 1,3 mm por detrás de la cara
  {const [x,y,w,h]=PN.pan;B.add(G('pan',[[.25,0],[0,-.25],[0,-1.4]]),MQ.pun,F(x,y));if(D){const q=dispMesh(B.g,mm(h*700/265),mm(h),dispMat(D.t),mul(...B.M,F(x,y,-1.3)));q.userData.k=o.k;q.userData.noFis=true}}
  // el pulsador de puesta a cero y el conmutador, con su tecla en una de las cuatro posiciones
- B.add(G('bot',[[.2,0],[0,-.2],[0,-2]],1),MQ.pfo,F(...PN.bot)).add(G_PBN,MQ.psb,mul(F(...PN.bot),AZ));
- {const [x,y]=PN.con,u=23.8+2.95*(o.modo??3);B.add(G('con',[[.15,0],[0,-.15],[0,-1.6]],1),MQ.pfo,F(x,y)).add(rbox(.0050,.0021,.0030,.0003,.01,1),MQ.neg,F(u,y,-.3));for(let i=-1;i<2;i++)B.add(rbox(.0004,.0021,.0003,.0001,.01,1),MQ.neg,F(u+i*1.4,y,1.25))}
+ B.add(G('bot',[[.2,0],[0,-.2],[0,-2]],1),MQ.pfo,F(...PN.bot));(o.bot||B).add(G_PBN,MQ.psb,mul(F(...PN.bot),AZ));
+ {const [x,y]=PN.con,u=23.8,C=o.sli||B;B.add(G('con',[[.15,0],[0,-.15],[0,-1.6]],1),MQ.pfo,F(x,y));C.add(rbox(.0050,.0021,.0030,.0003,.01,1),MQ.neg,F(u,y,-.3));for(let i=-1;i<2;i++)C.add(rbox(.0004,.0021,.0003,.0001,.01,1),MQ.neg,F(u+i*1.4,y,1.25))}
  // el rectángulo en relieve del otro brazo, sin letras
  {const q=recN(22,9.2,.5,2,1,2),T=triN(),L=[[.20,0],[0,.07],[-.5,.07],[-.70,.005]].map(([e,z])=>q(e).map(p=>[p[0],p[1],z]));for(let i=1;i<L.length;i++)T.banda(L[i-1],L[i]);B.add(T.geo(30),MQ.pun,F(56,-19.2))}
  // rótulos de delante: las medidas de los trazos salen de la foto, en su escala; e los pasa a milímetros
@@ -51,6 +51,10 @@ function puertaN(B,D,o={}){B.add(G_PUN,MQ.pun);const F=(x,y,z=0)=>Mm(x,y,PN.d+z)
  {const m=mul(R(PNS.dis[0],PNS.dis[1]),AZ);B.add(ring(.0046,.0074,-.0002,.0012,.0004,40),M.nik,m).add(ring(.0040,.0062,.0011,.0030,.0004,6),M.nik,m).add(ring(.00405,.0048,.0020,.0125,.0004,34),M.nik,m).add(cyl(.0041,.0020,.0050,.0003,24),MQ.pfo,m).add(cyl(.0023,.0040,.0100,.0004,22),MH_PF,m).add(ring(.0005,.0009,.0090,.0102,.0002,14),MQ.lat,m);for(const s of[-1,1])B.add(cyl(.0010,0,.0011,.0002,12),M.nik,mul(R(PNS.dis[0]+s*4.7,PNS.dis[1],8.6),MX(0,0,0,0,0,-s*Math.PI/2)))}
  rotulo(B,.1240,.0070,12,(x,w,h)=>{const P=X=>w/2-X-20,y=h/2;x.fillStyle=x.strokeStyle='#e4e2dd';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 5.3px '+FONT;x.fillText('+5 V',P(PNS.mas[0]),y+1.9);x.fillText('Impulsos',P(PNS.sal[0]+1.6),y+1.9);x.fillText('Disparo',P(PNS.dis[0]),y+1.9);const X=P(PNS.men[0]);x.lineWidth=.62;x.beginPath();x.moveTo(X,y-3.1);x.lineTo(X,y+1);x.moveTo(X-2.5,y+1);x.lineTo(X+2.5,y+1);for(const s of[-2.3,0,2.3]){x.moveTo(X+s,y+1);x.lineTo(X+s-1.3,y+2.8)}x.stroke()},'pnd',mul(R(-20,-70.6,.10)));
  return B}
+// La puerta con el pulsador y el conmutador sueltos, para que se muevan (detrás de mec_viv.js). par: el grupo del que cuelga. Devuelve el pulsador (t, de TEC), los cuerpos y modo(i), que pone el conmutador en la posición i. Sus nombres para KEYS: pfr, el pulsador; pfm, el conmutador. Alrededor de cada uno, una caja invisible algo mayor, para acertar con el dedo
+function puertaNV(par,B,D,o={}){const t=TEC.nueva(par,V3(0,0,-1),.0024),sg=new THREE.Group();par.add(sg);const S=new Body(sg);puertaN(B,D,Object.assign({},o,{bot:t.B,sli:S}));t.B.done();S.done();for(const q of t.B.casters)q.userData.k='pfr';for(const q of S.casters)q.userData.k='pfm';
+ for(const [k,x,y,w,h] of[['pfr',PN.bot[0],PN.bot[1],.016,.016],['pfm',PN.con[0],PN.con[1],.022,.010]]){const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,.006),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(Mm(x,y,PN.d+2));q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)}
+ return {t,S,sg,n:4,modo(i){sg.position.x=.00295*i}}}
 // los cables de su alimentación: como Alim, desde estos bornes
 class AlimN extends Alim{pon(M,c,d,p,s=.012){const D=d.clone().normalize(),q=(h,z)=>V3(0,0,z).applyMatrix4(mul(M,pnClav(h))),a=q(PNS.mas,CLR-.002),b=q(PNS.men,CLR-.002),a1=q(PNS.mas,CLR+.012),b1=q(PNS.men,CLR+.012),n=a.clone().sub(b).addScaledVector(D,-a.clone().sub(b).dot(D)).normalize(),A=v=>[v.x,v.y,v.z],C=V3(...c);
   this.g.position.copy(C);this.g.quaternion.setFromUnitVectors(V3(0,1,0),D);this.g.updateMatrixWorld(true);

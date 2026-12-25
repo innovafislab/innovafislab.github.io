@@ -2,8 +2,8 @@
 // Los valores salen del código de FAI: kr y kb, constantes de los muelles rojo y azul (N/m); m0r y m0b, la masa que oscila con cada uno además de la colgada; mp, el portapesas; wr y wb, las cinco pesas de 10 g y las cinco de 20 g (kg).
 // Los muelles son los del laboratorio, de 10 y de 20 N/m (lo pidió el profesor el 24 dic 2026). La versión con código (app-fai-hooke-exp.html) los lleva 2,5 veces más blandos: con un código, aquí cada constante es la de allí por 2,5, y lo demás, igual. Sin código, 10 y 20 justos
 const HP=COD.ini('hooke');if(COD.c){HP.kr*=2.5;HP.kb*=2.5}else{HP.kr=10;HP.kb=20}
-// las varillas, de acero satinado, como en las fotos: más oscuras que un cromado, se distinguen bien de la pared
-MP.cro.color.copy(lin('#a0a1a3'));MP.cro.roughness=.20;MF.cnq.color.multiplyScalar(.80);
+// detrás, el laboratorio, desenfocado; y la sombra de lo que se mueve en la mesa, muy difuminada
+sala({az:-14,k:.88});mesaSuave();
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
 // Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
 const HA=.5320,YRT=.5960,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();
@@ -25,5 +25,8 @@ function pilas(S4){for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const j=NP-1-i,c=S4
 function coloca(t){if(t){tumba(0,.012,.205,.05);tumba(1,.020,.245,-.03);pilas([[.082,.090],[.118,.104],[.150,.076],[.158,.128]]);SPO.set(.070,.0002,.135);CRG.position.set(-.105,0,.128);CRG.rotation.y=.10}
  else{tumba(0,.262,-.105,.03);tumba(1,.270,-.058,-.05);pilas([[.112,.052],[.148,.064],[.132,.010],[.172,.018]]);SPO.set(.085,.0002,.085);CRG.position.set(.252,0,.058);CRG.rotation.y=-.12}}
 coloca(false);
+/* ================= la mano que baja las pesas y las suelta ================= */
+// Las coge por abajo, con el pulgar y el índice, y llega desde arriba y por la derecha: con todas las pesas, el portapesas queda a pocos centímetros de la mesa. Postura, de af/mano_fis (pes4.py)
+const MAN=mano(SC,{"c":[-0.00273,-0.05097,0.12754],"u":[-0.2896,0.3953,0.8717],"ce":{"f1-1":[-31.4,-6.7,24.7],"f1-2":[-3.7,0.0,0.0],"f1-3":[9.8,0.0,0.0],"f2-1":[24.1,-12.5,0.0],"f2-2":[27.2,0.0,0.0],"f2-3":[9.7,0.0,0.0],"f3-1":[57.4,-1.7,0.0],"f3-2":[57.4,0.0,0.0],"f3-3":[30.0,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"ab":{"f1-1":[-32.5,-1.1,29.9],"f1-2":[-4.3,0.0,0.0],"f1-3":[12.3,0.0,0.0],"f2-1":[13.1,-11.0,0.0],"f2-2":[29.1,0.0,0.0],"f2-3":[17.3,0.0,0.0],"f3-1":[60.1,0.1,0.0],"f3-2":[53.1,0.0,0.0],"f3-3":[29.3,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"e":[0.4839,0.8342,-0.2645]}).ejes(V3(0,1,0),V3(.80,0,.60));
 // lo que se mueve: su sombra se calcula en cada fotograma
-movil(POS,CRG,...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));
+movil(MAN.g,POS,CRG,...CRO.t.map(q=>q.g),...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));

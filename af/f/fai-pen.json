@@ -65,6 +65,16 @@
    "cable, 35 cm",
    "__app.para();__app.setX(.02);__app.setL(0.35);for(let i=0;i<500;i++)__app.paso(.01)",
    0
+  ],
+  [
+   "2 cm, entre los brazos de la puerta",
+   "__app.para();__app.setX(.02);__app.setL(.8);for(let i=0;i<500;i++)__app.paso(.01)",
+   0
+  ],
+  [
+   "soltando",
+   "__app.soltar();for(let i=0;i<300&&__app.D.f!==2;i++)__app.paso(.01);for(let i=0;i<5;i++)__app.paso(.01)",
+   0
   ]
  ],
  "ok": [
@@ -92,6 +102,11 @@
    "bolaP",
    "hiloL",
    "el hilo llega al nudo de la anilla"
+  ],
+  [
+   "mano",
+   "bolaP",
+   "las yemas, en la esfera"
   ]
  ],
  "vistas": [
@@ -181,6 +196,10 @@
   [
    "Alim",
    "el conector cuelga de sus dos hilos"
+  ],
+  [
+   "mano",
+   "la mano del alumno"
   ]
  ]
 }

@@ -1,6 +1,8 @@
 /* ================= péndulos acoplados de FAI ================= */
 // Como en las fotos del 30 de octubre de 2026: dos bases grises con su varilla de acero y su nuez con gancho; de cada gancho cuelga, de un hilo, una pesa de latón de 50 g; otro hilo, atado a los dos a la misma altura, forma una uve de la que cuelga el portapesas. Las varillas son de 1 m porque los hilos miden unos 70 cm, como dice la ficha (en las fotos eran más cortos)
 const HP=COD.ini('acoplados'); // Lm: longitud medida con la cinta (m); Le y c: las que entran en la física
+// detrás, el laboratorio, desenfocado; y la sombra de lo que se mueve en la mesa, muy difuminada
+sala({az:12,k:.90});mesaSuave();
 /* ----- medidas ----- */
 // DG: separación de los puntos de suspensión; YS: su altura; LA: hilo, de ahí al nudo; LV: cada mitad de la uve, del nudo al gancho del portapesas; XV, ZV: sitio de las varillas (los hilos están en z = 0)
 const DG=.2235,YS=.8520,LA=.2650,LV=.1150,XV=.1900,YV=1.0040,AXG=Math.acos((XV-DG/2)/NG.x),ZV=-NG.x*Math.sin(AXG),YC=YS+NG.r-NG.y,MP5=.050;
@@ -34,4 +36,8 @@ const CRG=GRU(),CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-3
 // los números de los péndulos, como serigrafiados en la mesa y alargados hacia el fondo, para que se lean desde delante
 const RNU=['1','2'].map(t=>{const f=(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(22,28,33,.92)';x.textAlign='center';x.textBaseline='alphabetic';x.font='800 236px '+FONT;x.fillText(t,W/2,H-38)},k=canvasTex(192,256,f);k.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{f(k.image.getContext('2d'),192,256);k.needsUpdate=true});
  const m=mat('#ffffff',.55,0,{map:k,transparent:true,opacity:.80,depthWrite:false,nocast:true,id:'mesaT',plane:'r'}),q=new THREE.Mesh(new THREE.PlaneGeometry(.036,.066).rotateX(-Math.PI/2),m);q.renderOrder=0;q.position.y=.0003;q.userData.noFit=q.userData.noFis=true;q.raycast=()=>{};SC.add(q);return q});
-movil(...HA.map(o=>o.g),...HB.map(o=>o.g),...HV.map(o=>o.g),...NU.map(o=>o.g),...ORO.map(o=>o.g),POR.g,...PES.map(o=>o.g));
+/* ================= las dos manos que los sueltan ================= */
+// Cada una coge su pesa por el canto, con el pulgar delante y el índice detrás, y llega desde fuera y desde arriba, con la varilla de la pesa entre los dedos: la izquierda, a la del péndulo 1; la derecha, a la del 2. La postura es la de la ley de Hooke (af/fai-hoo), cuyas pesas son casi tan anchas como estas
+const POM={"c":[-0.00273,-0.05097,0.12754],"u":[-0.2896,0.3953,0.8717],"ce":{"f1-1":[-31.4,-6.7,24.7],"f1-2":[-3.7,0.0,0.0],"f1-3":[9.8,0.0,0.0],"f2-1":[24.1,-12.5,0.0],"f2-2":[27.2,0.0,0.0],"f2-3":[9.7,0.0,0.0],"f3-1":[57.4,-1.7,0.0],"f3-2":[57.4,0.0,0.0],"f3-3":[30.0,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"ab":{"f1-1":[-32.5,-1.1,29.9],"f1-2":[-4.3,0.0,0.0],"f1-3":[12.3,0.0,0.0],"f2-1":[13.1,-11.0,0.0],"f2-2":[29.1,0.0,0.0],"f2-3":[17.3,0.0,0.0],"f3-1":[60.1,0.1,0.0],"f3-2":[53.1,0.0,0.0],"f3-3":[29.3,0.0,0.0],"f4-1":[62.0,-2.0,0.0],"f4-2":[62.0,0.0,0.0],"f4-3":[34.0,0.0,0.0],"f5-1":[64.0,-6.0,0.0],"f5-2":[62.0,0.0,0.0],"f5-3":[34.0,0.0,0.0],"w":[-14.0,-10.0,0.0]},"e":[0.4839,0.8342,-0.2645]},
+ MANS=[mano(SC,POM,true).ejes(V3(0,1,0),V3(-.60,0,.80)),mano(SC,POM).ejes(V3(0,1,0),V3(.60,0,.80))];
+movil(...MANS.map(m=>m.g),CRG,...CRO.t.map(q=>q.g),...HA.map(o=>o.g),...HB.map(o=>o.g),...HV.map(o=>o.g),...NU.map(o=>o.g),...ORO.map(o=>o.g),POR.g,...PES.map(o=>o.g));

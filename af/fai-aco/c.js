@@ -4,19 +4,22 @@ const G9=9.81,W1=Math.sqrt(G9/HP.Le),A0=.02,W2=M=>Math.sqrt(W1*W1+HP.c*M),AMP_={
 const LAB={c:COD.c||''},SESV=1;
 // m: cómo se sueltan (1, en fase; 2, en oposición; 3, solo el 1); M: masa del centro, con el portapesas (g); v: 1, oscilando; 0, en reposo
 const initState=()=>({m:1,M:30,v:1});let S=initState();
-// e: 0, en reposo; 1, sueltos; 2, la mano los lleva. t: segundos desde que se soltaron; x: separaciones; ct, con: cronómetro y si corre; pa: todo parado; es: cómo hay que soltarlos cuando la mano acabe con las pesas
+// e: 0, en reposo; 1, sueltos; 2, las manos los llevan, cada una el suyo, desde x0 y con la velocidad v0. os: cómo y con qué masa oscilan, mientras van sueltos; vx: su velocidad. t: segundos desde que se soltaron; x: separaciones; ct, con: cronómetro y si corre; pa: todo parado; es: cómo hay que soltarlos cuando la mano acabe con las pesas
 // pi: pesas puestas en el portapesas, de abajo arriba; mo: la que se está moviendo; Me: masa que ya cuelga (kg)
-const D={e:0,t:0,x:[0,0],x0:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0};
+const D={e:0,t:0,x:[0,0],x0:[0,0],v0:[0,0],os:null,vx:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0};
 const PUE=()=>{const q=[0];if(S.M===50||S.M===60)q.push(1);if(S.M===40||S.M===60)q.push(2);return q},puestas=()=>!D.mo&&(q=>q.length===D.pi.length&&q.every(i=>D.pi.includes(i)))(PUE()),mPi=()=>.010+D.pi.reduce((s,i)=>s+PES[i].m/1000,0);
 const sig=()=>{mcSync();invalidate()};
-// la mano lleva las dos pesas a su sitio de salida (o al reposo) y, al llegar, las suelta a la vez
-function lleva(to,s){D.e=2;D.T=0;D.x0=D.x.slice();D.to=to;D.es=s;D.Tr=.20+9*Math.max(Math.abs(to[0]-D.x[0]),Math.abs(to[1]-D.x[1]))}
-function soltar(m=S.m){S.m=m;S.v=1;D.pa=false;D.ct=0;D.con=false;if(puestas())lleva(xde(m,S.M,0),1);else{D.es=1;if(D.e!==2)lleva([0,0],0),D.es=1}sig()}
-function suelta(){D.e=1;D.t=0;D.x=xde(S.m,S.M,0);D.es=0;D.ct=0;D.con=S.m<3}
-function setM(v){v=cl(Math.round(v/10)*10,30,60);if(v===S.M)return;S.M=v;S.v=0;D.pa=false;D.ct=0;D.con=false;if(D.e!==0||D.x[0]||D.x[1])lleva([0,0],0);D.es=0;sig()}
+// Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va hacia arriba, con la varilla de la pesa entre los dedos: así no la cruza ninguno
+const GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.23:-.23,1,.13)));
+// Las manos cogen las dos pesas, las llevan a su sitio de salida (o al reposo) y, al llegar, las sueltan a la vez. Si ya se movían, las paran sin tirones
+function lleva(to,s){if(D.e!==2)for(const g of GMA)g.coge(D.e===1);D.e=2;D.T=0;D.to=to;D.es=s}
+const oscila=dt=>{const a=D.x;D.t+=dt;D.x=xde(D.os[0],D.os[1],D.t);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt)};
+function soltar(m=S.m){S.m=m;S.v=1;D.pa=false;D.ct=0;D.con=false;CR.libre();if(puestas())lleva(xde(m,S.M,0),1);else{D.es=1;if(D.e!==2)lleva([0,0],0),D.es=1}sig()}
+function suelta(){D.e=1;D.t=0;D.os=[S.m,S.M];D.x=xde(S.m,S.M,0);D.es=0;D.ct=0;D.con=S.m<3;CR.libre();for(const g of GMA)g.suelta()}
+function setM(v){v=cl(Math.round(v/10)*10,30,60);if(v===S.M)return;S.M=v;S.v=0;D.pa=false;D.ct=0;D.con=false;CR.libre();if(D.e!==0||D.x[0]||D.x[1])lleva([0,0],0);D.es=0;sig()}
 function pausa(){D.pa=!D.pa;sig()}
-function crono(){D.pa=false;D.con=!D.con;sig()}
-function acero(){D.con=false;D.ct=0;sig()}
+// el cronómetro, con sus tres pulsadores vivos; se pone en marcha y se para también al tocarlo, con la barra espaciadora y con los botones del panel
+const CR=cronoF(CRO,{t:()=>D.ct,run:()=>D.con,marcha(){D.pa=false;D.con=!D.con},cero(){D.con=false;D.ct=0}}),crono=()=>CR.toca(0),acero=()=>CR.cero();
 /* ----- las pesas de ranura: se ponen y se quitan de una en una, siempre la de más arriba ----- */
 const TPE=.62;
 function mueve(){if(D.mo||D.e||D.x[0]||D.x[1])return;const q=PUE(),k=D.pi.findIndex(i=>!q.includes(i));if(k>=0){const j=D.pi[D.pi.length-1];D.mo={j,s:-1,t:0};D.pi.pop();return}const j=q.find(i=>!D.pi.includes(i));if(j!==undefined)D.mo={j,s:1,t:0}}
@@ -25,10 +28,13 @@ function pesasT(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(
  const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){D.pMe+=h*(900*(m-D.Me)-42*D.pMe);D.Me+=h*D.pMe}if(Math.abs(m-D.Me)<2e-7&&Math.abs(D.pMe)<2e-6){D.Me=m;D.pMe=0}return true}
 function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesasT(dt),re=false;if(!D.pa){
  if(D.con){D.ct=Math.min(5999.99,D.ct+dt);re=true}
- if(D.e===2){D.T+=dt;const u=Math.min(1,D.T/D.Tr),s=ease(u);D.x=[0,1].map(i=>D.x0[i]+(D.to[i]-D.x0[i])*s);mv=true;if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else D.e=0;mcSync()}}
- else if(D.e===1){D.t+=dt;D.x=xde(S.m,S.M,D.t);mv=true}
- if(!D.e&&D.es&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true}
- if(re)CHR.set(chrTxt(D.ct));else if(!D.pa&&!D.con)CHR.set(chrTxt(D.ct));if(mv)wSync();return mv||re}
+ if(D.e===2){mv=true;if(!GMA.every(g=>g.cogida)){if(D.os)oscila(dt)} // hasta que las manos llegan, siguen como iban
+  else{if(!D.T){D.x0=D.x.slice();D.v0=D.os?D.vx:[0,0];D.os=null;D.Tr=.20+9*Math.max(Math.abs(D.to[0]-D.x[0]),Math.abs(D.to[1]-D.x[1]))}
+   D.T+=dt;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>D.to[i]+(D.x0[i]-D.to[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else{D.e=0;for(const g of GMA)g.suelta()}mcSync()}}}
+ else if(D.e===1){oscila(dt);mv=true}
+ if(!D.e&&D.es&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true;
+ for(const g of GMA)if(g.paso(dt))mv=true}
+ if(CR.paso(dt))re=true;CHR.set(CR.txt);if(mv)wSync();return mv||re}
 /* ================= todo en su sitio ================= */
 // Dónde quedan los nudos: con las dos pesas a una distancia dada de su sitio, los hilos se colocan de modo que el conjunto queda lo más bajo posible (los nudos no pesan). Ángulos de los hilos de arriba, por el método de Newton, desde los del fotograma anterior
 const LC=LB+PO5.c,HX=[-DG/2,DG/2],K_={a:[.2,-.2],K:[[0,0],[0,0]],V:[0,0]},EQ_=new Map();
@@ -42,7 +48,7 @@ function wSync(){const X=reposo(D.Me),x=[-X+D.x[0],X+D.x[1]];nudos(x[0],x[1],D.M
  // el portapesas cuelga del hilo como otro péndulo, mucho más corto: se queda casi vertical
  giro(POR.g,V[0]+hb*Math.sin(ab),YS+V[1]+hb*Math.cos(ab),V[0]*W1*W1/G9);
  for(let j=0;j<PES.length;j++){const p=PES[j],q=D.mo&&D.mo.j===j?(D.mo.s>0?D.mo.t:1-D.mo.t):D.pi.includes(j)?1:0;pone(p,j,q)}
- if(AUGON)augStep()}
+ for(const g of GMA)g.pon();if(AUGON)augStep()}
 // q: 0, en la mesa; 1, en el portapesas; entre medias, por el aire hasta un lado de la varilla, hacia ella por la ranura y abajo
 function pone(p,j,q){const n=D.pi.indexOf(j),b=n<0?D.pi:D.pi.slice(0,n);let y=-PP.L+PP.h+.00002;for(const i of b)y+=PES[i].h+.00003;QA.setFromAxisAngle(V3(0,0,1),POR.g.rotation.z);
  if(q<=0){p.g.position.copy(p.s);p.g.quaternion.setFromAxisAngle(EY_,p.sa);return}
@@ -50,7 +56,7 @@ function pone(p,j,q){const n=D.pi.indexOf(j),b=n<0?D.pi:D.pi.slice(0,n);let y=-P
  const e=V3(Math.cos(p.a),0,-Math.sin(p.a)),up=.0075,c=T.clone().addScaledVector(e,-.036);c.y+=up;
  if(q<.58){const s=ease(q/.58);p.g.position.copy(p.s).lerp(c,s);p.g.position.y=p.s.y+(c.y-p.s.y)*ease(Math.min(1,q/.44));p.g.position.z+=.030*Math.sin(Math.PI*s);p.g.quaternion.setFromAxisAngle(EY_,p.sa+(p.a-p.sa)*s)}
  else{const w=(q-.58)/.42,a=ease(cl(w/.66,0,1)),d=cl((w-.66)/.34,0,1);p.g.position.copy(c).addScaledVector(e,.036*a);p.g.position.y=c.y-up*d*d;p.g.quaternion.copy(QB)}}
-function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;D.e=0;D.x=[0,0];D.ct=0;D.con=false;K_.a=[equil(D.Me)[0],-equil(D.Me)[0]];if(S.v)suelta();CHR.set(chrTxt(0));wSync();invalidate()}
+function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;D.e=0;D.x=[0,0];D.os=null;D.ct=0;D.con=false;CR.libre();for(const g of GMA)g.fuera();K_.a=[equil(D.Me)[0],-equil(D.Me)[0]];if(S.v)suelta();CHR.set(CR.txt);wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)),M:cl(Math.round(f('M',30,60,30)/10)*10,30,60),v:Math.round(f('v',0,1,1))}}
 /* ================= vistas y piezas que se manejan ================= */
@@ -61,6 +67,7 @@ for(const i of[0,1]){const k='o'+i,n='n'+i;KEYS[k]={dbl:()=>[V3(i?.0625:-.0625,Y
 // cada base lleva su varilla y su nuez: arriba, la nuez; abajo, la base
 for(const [B,b,g] of[[SOI,'bai','gai'],[SOD,'bad','gad']]){tag(B,b);const q=new THREE.Mesh(new THREE.BoxGeometry(.150,.070,.070),new THREE.MeshBasicMaterial({visible:false}));q.position.set(B===SOI?-.160:.160,YC,ZV+.01);q.userData={k:g,pick:true,noFit:true,noFis:true};SC.add(q)}
 tag(POR.B,'por');PES.forEach((p,j)=>{const k='w'+j;tag(p.B,k);KEYS[k]={tap(){if(!j)return;const on=PUE().includes(j);setM(S.M+(on?-1:1)*p.m)},dbl:()=>D.pi.includes(j)?KEYS.por.dbl():[p.g.position.clone(),.24,-.1,.55]}});
+CR.teclas();
 const HLG={m:[POR.B,...PES.map(p=>p.B)]};
 /* ================= lecturas: las dos pesas, de frente y de cerca, y el cronómetro ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -88,5 +95,6 @@ addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input[type
 /* ----- los datos de este montaje, en la guía y en el panel ----- */
 const TXL=()=>{const t=(HP.Lm*100).toFixed(2);return (LNG.en()?t+' ± 0.05':t.replace('.',',')+' ± 0,05')+' cm'};{const r=mcRow('dat');r.innerHTML='<span>Longitud</span><b></b>';mcBox.prepend(r);LNG.cambio.push(()=>{r.lastChild.innerHTML='<i>L</i> = '+TXL().replace(/ /g,'\u202f')})}
 LNG.guias.push(()=>{const e=$('#side .datos'),l='<i>L</i>&nbsp;=&nbsp;'+TXL().replace(/ /g,'&nbsp;');if(e)e.innerHTML=LNG.t('La longitud de los dos péndulos es '+l+'. Está medida con la cinta métrica, desde el punto de suspensión hasta el centro de la pesa dorada, y su error es media división de la cinta.','The length of the two pendulums is '+l+'. It was measured with a tape measure, from the suspension point to the centre of the golden weight, and its error is half a division of the tape.')});
-const API={D,HP,S:()=>S,xde,W1,W2,soltar,setM,pausa,crono,acero,puestas,wSync,applyState,HA,HB,HV,NU,ORO,POR,PES,SOI,SOD,CRO,CRG,K_,equil,YS,LB,LC,LA,LV,DG,TXL};
+limpio();RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
+const API={CR,TEC,GMA,MANS,D,HP,S:()=>S,xde,W1,W2,soltar,setM,pausa,crono,acero,puestas,wSync,applyState,HA,HB,HV,NU,ORO,POR,PES,SOI,SOD,CRO,CRG,K_,equil,YS,LB,LC,LA,LV,DG,TXL};
 LNG.mas({'Péndulos acoplados: modos normales y batidos':'Coupled pendulums: normal modes and beats','Péndulos acoplados':'Coupled pendulums',': modos normales y batidos':': normal modes and beats','Longitud':'Length','En fase':'In phase','En oposición':'Antiphase','Solo el 1':'Only 1','Masa':'Mass','Masa del centro, en gramos':'Mass at the centre, in grams','Cómo se sueltan los péndulos':'How the pendulums are released','Péndulo 1':'Pendulum 1','Péndulo 2':'Pendulum 2','La pesa del péndulo 1, de cerca':'The weight of pendulum 1, close up','La pesa del péndulo 2, de cerca':'The weight of pendulum 2, close up','Las dos pesas, de cerca, y el cronómetro':'The two weights, close up, and the stopwatch','Montaje en 3D: dos soportes grises de tres pies con varillas de acero; de los ganchos de arriba cuelgan dos péndulos iguales, cada uno con un hilo y una pesa de latón; otro hilo une los dos péndulos en forma de V y de su centro cuelga un portapesas con pesas de ranura; delante, en la mesa, un cronómetro amarillo':'3D setup: two grey three-legged stands with steel rods; two equal pendulums hang from the hooks at the top, each with a thread and a brass weight; another thread joins the two pendulums in the shape of a V, and a hanger with slotted weights hangs from its centre; in front, on the table, a yellow stopwatch'});LNG.ini();
