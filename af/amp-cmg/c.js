@@ -139,6 +139,7 @@ mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.01,g:()
 mcSl(()=>({l:()=>'Cero',n:'Cero del teslámetro',a:-.5,b:.5,s:.002,f:.01,g:()=>S.ce,w:setCe,hl:'ce'}));
 mcActs([{h:()=>'<span>Girar<span class="lg"> la sonda</span></span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span><span class="lg">Medir </span>2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span>'+(S.on?'Apagar':'Encender')+'<span class="lg"> fuente</span></span>',on:enchufa}]);
 //@@FILE atras.js
-const API={MR,mide2R,ponRegla,mueveRegla,CBO,COR,PRE,SV,K,BOB,SNO,REG,TES,FU,AMM,CUA,HZ,HS,HR,RT,LAY,VIA,MK,coilB,corr,tesla,mide,setP,setOri,setU,enchufa,setTr,setAc,setCe,setDial,enciende,enchufaT,layout,cable,giro,giraLibre,ponSonda,pasa(t,h=.016){quieto=true;for(let q=0;q<t-1e-9;q+=h)paso(h,"pasa");invalidate()},sigue(){quieto=false;invalidate()}};
+//@@FILE ayu.js
+const API={AYU,MR,mide2R,ponRegla,mueveRegla,CBO,COR,PRE,SV,K,BOB,SNO,REG,TES,FU,AMM,CUA,HZ,HS,HR,RT,LAY,VIA,MK,coilB,corr,tesla,mide,setP,setOri,setU,enchufa,setTr,setAc,setCe,setDial,enciende,enchufaT,layout,cable,giro,giraLibre,ponSonda,pasa(t,h=.016){quieto=true;for(let q=0;q<t-1e-9;q+=h)paso(h,"pasa");invalidate()},sigue(){quieto=false;invalidate()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({bob:1,rej:1});

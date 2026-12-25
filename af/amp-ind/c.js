@@ -162,6 +162,7 @@ partes([['I','intensidad'],['II','frecuencia']],()=>S.part,setPart);
 mcSl(()=>({l:()=>'<span class="lg">Frecuencia </span><i>f</i>',n:'Frecuencia del generador',a:0,b:20000,s:50,f:10,g:()=>fG(),w:v=>setF(Math.max(1,v)),hl:'gr'}));
 mcSl(()=>({l:()=>'<span class="lg">Amplitud </span><i>U</i>',n:'Amplitud del generador',a:0,b:10,s:.01,f:.01,g:()=>E().u,w:setU,hl:'ga'}));
 polB([['Amperímetro',AMM,'Amper.'],['Voltímetro',VOL,'Volt.']]);
-const API={TI,SOM,pasa(t,h=.02){for(let q=0;q<t-1e-9;q+=h)relevo(h);invalidate()},K,PRI,BMU,GEN,AMM,VOL,SEC,PLG,HZ,HS,HR,CA,COB,SOL,LAY,VIA,E,solve,mide,setGm,setGr,setGw,setU,setF,setDial,setB,enciende,enchufa,cambia,cambiaF,setPart,quieta,pose,clavijas,cable,layout,relevo,COR,COS,AUX,fG,NOW:()=>NOW,enP};
+//@@FILE ayu.js
+const API={AYU,TI,SOM,pasa(t,h=.02){for(let q=0;q<t-1e-9;q+=h)relevo(h);invalidate()},K,PRI,BMU,GEN,AMM,VOL,SEC,PLG,HZ,HS,HR,CA,COB,SOL,LAY,VIA,E,solve,mide,setGm,setGr,setGw,setU,setF,setDial,setB,enciende,enchufa,cambia,cambiaF,setPart,quieta,pose,clavijas,cable,layout,relevo,COR,COS,AUX,fG,NOW:()=>NOW,enP};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({gA:0});SEC.forEach((o,i)=>dclPon({['so'+i]:()=>CA.us[i]>0}));

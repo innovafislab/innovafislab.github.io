@@ -133,6 +133,7 @@ tag(RGL,'reg');
 /* ================= panel ================= */
 {const n=document.createElement('div');n.className='npl';n.innerHTML='<span>Planchas entre las placas</span><div class="tabs" id="ntabs" role="tablist"></div>';const t=n.querySelector('.tabs');for(let i=0;i<=SHT.length;i++){const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.setAttribute('aria-label',i+(i===1?' plancha':' planchas'));q.textContent=i;q.onclick=()=>setN(i);t.appendChild(q);MC.push(()=>{const on=S.n===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})}document.querySelector('header h1').after(n)}
 MC.push(()=>mcBox.classList.toggle('vac',!CM.on&&S.n>0));mcSl(()=>CM.on?CM.sl():S.n?null:{l:()=>'Separación',n:'Separación de las placas',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'mov'});
-const API={paso,SOM,TBL,mueve,pone,BNC,MM,MG,PLA,HZ,HV,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,PLF,CM,CMV,RGG,mide_,setR,grM,xbM,ybM,CEL};
+//@@FILE ayu.js
+const API={AYU,paso,SOM,TBL,mueve,pone,BNC,MM,MG,PLA,HZ,HV,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,PLF,CM,CMV,RGG,mide_,setR,grM,xbM,ybM,CEL};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({mm:h=>MM.tecla(h.point)!=='POW'});

@@ -5,8 +5,8 @@
 SOL.splice(0,7,{n:300,d:.041,l:.160,w:.00050,i:'1,2 A'},{n:200,d:.041,l:.105,w:.00050,i:'1,2 A'},{n:100,d:.041,l:.053,w:.00050,i:'1,2 A'},{n:300,d:.033,l:.160,w:.00050,i:'1,2 A'},{n:300,d:.026,l:.160,w:.00050,i:'1,2 A'},{n:150,d:.026,l:.160,w:.00100,i:'4 A'},{n:75,d:.026,l:.160,w:.00100,i:'4 A'});
 const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-58],COM:['b',-40]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-50],m:['b',-24]}}),PRI=primaria('pri',{cl:{i:['r',-155],d:['b',-25]}});
 const AMM=polimetro({k:'amm',col:'am',pos:'ACA200m',cl:{mA:['r',-112],COM:['r',-62]}}),VOL=polimetro({k:'vol',col:'az',pos:'ACV2',cl:{V:['y',-84],COM:['k',-96]}});
-// el esmalte dorado de las bobinas de inducción, como en la foto
-for(const [m,c] of[[CUS.a,'#ea8a40'],[CUS.g,'#dd803a'],[CUS.s,'#dd803a'],[soHil,'#dd803a']]){m.color.copy(lin(c));m.metalness=.68}
+// el cobre esmaltado de las bobinas de inducción: entre el rojizo de emo_cob.js y el dorado de la foto
+for(const m of[CUS.a,CUS.g,CUS.s,soHil]){m.color.copy(lin('#ac5a29'));m.metalness=.79}
 // (al cerrar cada una, el fondo oscuro de sus dos hembrillas, cerca de la boca)
 const SEC=(()=>{const C=Cuerpo.prototype,f=C.done;let H=0;C.done=function(...a){for(const s of[-1,1])this.add(cyl(.00205,SO.sh-.0019,SO.sh-.0015,.0001,14),M.blk2,MX(s*SO.sk,H,-SO.sy));return f.apply(this,a)};const L=SOL.map((_,i)=>{H=soH(i);return solenoide('so'+i,i)});C.done=f;return L})();
 // el hueco de cada una se oscurece hacia dentro: uv.x, lo hondo que está cada punto desde la boca de arriba, en radios

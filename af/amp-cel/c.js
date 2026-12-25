@@ -88,6 +88,7 @@ mcSl(()=>({l:()=>'<span class="lg">Tensión </span>Δ<i>V</i>',n:'Tensión entre
 mcSl(()=>({l:()=>'<span class="lg">Separación </span><i>d</i>',n:'Separación de las placas',a:DMIN,b:DMAX,s:.0005,f:.0005,g:()=>S.d,w:setD,hl:'mov'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del medidor de campo',a:-330,b:330,s:1,f:1,g:()=>S.zero,w:setZero,hl:'fz'}));
 polB([['Polím. Δ<i>V</i>',DV,'Δ<i>V</i>'],['Polím. <i>E</i>',DE,'<i>E</i>']],{h:()=>'<span>Escala <b class="lv">'+RANGES[S.rng]+' kV/m</b></span>',on(){setRng((S.rng+1)%3)}});
-const API={BNC,CMP,FTE,DV,DE,MG,HZ,HC,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};
+//@@FILE ayu.js
+const API={AYU,BNC,CMP,FTE,DV,DE,MG,HZ,HC,solve,mide,setD,setU,setZero,setRng,setDial,enciende,enchufa,layout,LAY,VIA,cable,CEL,enB,NOW:()=>NOW,WV:()=>WV};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({fz:0});

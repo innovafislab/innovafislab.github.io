@@ -79,4 +79,5 @@ PIN.el.append(fig('Haz y travesaños',RZ));ventanitas(PIN,{port:['vfi','viz'],mo
 mcSl(()=>({l:()=>'<i>I</i><span class="lg"> bobinas</span>',n:'Intensidad de las bobinas',a:0,b:5,s:.01,f:.01,g:()=>S.L.u[1],w:v=>setL(1,v),hl:'la'}));
 mcSl(()=>({l:()=>'<i>V</i><span class="lg"> aceleración</span>',n:'Tensión de aceleración',a:0,b:300,s:.5,f:.5,g:()=>S.R.u[2],w:v=>setR(2,v),hl:'r3'}));
 polB([['Polím. <i>I</i>',DA,'<i>I</i>'],['Polím. <i>V</i>',DV,'<i>V</i>']]);
-const API={K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
+//@@FILE ayu.js
+const API={AYU,K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
