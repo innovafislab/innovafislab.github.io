@@ -411,7 +411,7 @@
   "wait": 400,
   "crop": [
    90,
-   142,
+   138,
    2690
   ]
  },
@@ -475,9 +475,10 @@
   "wait": 900,
   "crop": [
    50,
-   150,
+   138,
    2740
-  ]
+  ],
+  "corner": "TL"
  },
  "mec-ste": {
   "file": "app-mec-steiner.html",
@@ -553,15 +554,15 @@
    -0.42,
    0.3,
    1.86,
-   -0.045,
+   -0.075,
    0.1,
    0
   ],
   "js": "for(let i=0;i<300;i++)__app.paso(.02);__app.S().T[0]=__app.S().Tp=25.31;__app.S().t=287.4;__app.D.sd=__app.S().s=.0312;__app.S().th=.62;__app.coloca();for(let i=0;i<20;i++)__app.paso(.03);window.__frz=true;",
   "wait": 900,
   "crop": [
-   65,
-   178,
+   40,
+   170,
    2320
   ]
  },
