@@ -42,6 +42,6 @@ const MLB=new THREE.MeshBasicMaterial({color:lin(LB_COL),transparent:true,opacit
 // el punto blanco que recorre la señal en la pantalla. pon([X, Y, opacidad]), en puntos de la pantalla
 const PTO=(()=>{const m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,toneMapped:false}),q=augN(new THREE.Mesh(new THREE.CircleGeometry(.00125,28),m)),[cx,cy,w,h,z]=OD.lcd;OSC.g.add(q);q.visible=false;q.renderOrder=5;return {q,pon(p){q.visible=!!p;if(!p)return;m.opacity=p[2];q.position.set(mm(cx+(p[0]/800-.5)*w),mm(cy+(.5-p[1]/480)*h),mm(z+.3))}}})();
 /* ================= rótulos en la mesa ================= */
-const RTC=mesaT(0,0,0,'BOBINA','CONDENSADOR',.150);
+const RTC=mesaT(0,0,0,'BOBINA','CONDENSADOR',.150);RTC.userData.noFit=false; // cuenta para el encuadre: el panel no puede taparlo
 /* ================= lo que se mueve ================= */
 mueven(CAJ.S.g);SDA.B.mov=false; // la sonda solo cambia de sitio con la colocación
