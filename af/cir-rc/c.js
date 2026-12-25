@@ -62,7 +62,6 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const ok=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(ok(x.r,970,1030)&&ok(x.c,9.2e-7,1.02e-6)&&[0,1].every(i=>ok(x.g[i],.98,1.02)&&ok(x.z[i],-.04,.04))))return;LAB={r:x.r,c:x.c,g:x.g.map(Number),z:x.z.map(Number)};S=initState();S.p=s.p?1:0;S.tb=Math.round(f('tb',0,4,4));S.g=ogG(s.g,S.g);S.o=ogO(s.o,S.o)}
 // tocar R o C los cambia de sitio
 KEYS.pla={dbl:()=>[hacia(PLA.W,0,.012,-.004),.235,PLA.g.rotation.y,.72]};KEYS.com={tap(){setP(S.p?0:1)},dbl:KEYS.pla.dbl};KEYS.bif={dbl:()=>[hacia(BIF.W,0,.005,.016),.20]};tag(PLA.B,'pla');tag(PZR,'com');tag(PZC,'com');tag(BIF.B,'bif');HLG.com=[PZR,PZC];
-//@@FILE ayu.js
 /* ================= lectura: la pantalla, ampliada ================= */
 PAN_O=pantO({o:()=>S.o,R:()=>TR,E:OSE,msg:()=>MO.msg,cam(){pinta();refresca();mcSync()},lab:'Pantalla del osciloscopio: arriba, el canal 1, la tensión del generador; abajo, el canal 2, la del componente que se mide'});
 /* ================= panel ================= */
@@ -70,6 +69,7 @@ mcTabs([[0,'Medir <i>V</i><sub>C</sub>'],[1,'Medir <i>V</i><sub>R</sub>']],()=>S
 const TBS=[[0,'Señal'],[1,'CH1'],[2,'CH2'],[3,'Tiempo'],[4,'Cursores']];mcTabs(TBS,()=>S.tb,k=>{S.tb=k;mcSync()},'Mandos').classList.add('tbs');
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.e(1),DE.p(1)],[DE.t,DE.x],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs(BAN.act);
-const API={AYU,AYP,AYL,HN,HR,mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};
+//@@FILE ayu.js
+const API={AYU,HN,HR,mov:()=>CAM_B.on,GRC:()=>[GR,GC],fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,PLA,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,setP,adq,cambia,MO,MG,OSE,osLee,TR:()=>TR,SIG:()=>SIG,tauR,grande:()=>PAN_O.grande(),osPasa,OST,OSV,osT};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({osc:h=>{const q=OS.en(h.point);return !q||q[0]!=='k'},gen:h=>!GE.en(h.point)});

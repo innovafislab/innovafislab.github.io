@@ -82,7 +82,6 @@ const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{
 polK(VM,setDial);tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}mandoK('sv',SRC.V,{get:()=>S.v,set:setV,p:.1,r:.5},KEYS.src.dbl);tag(PLA.B,'pla');tag(HOJ.B,'hoj');tag(PUE.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');
 RR.forEach((r,i)=>{const k='r'+i;KEYS[k]={tap(){if(!S.part)setM(i)},dbl:()=>[r.g.position.clone(),.105,0,.90]};tag(r.B,k);HLG[k]=[r.B]});
 KEYS.cla={tap(){if(S.part===1&&S.q<2)setQ(S.q?0:1)},dbl:()=>VM.vista()};tag(CLA.B,'cla');
-//@@FILE ayu.js
 /* ================= lectura ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantalla del polímetro',{cls:'lect fix lcds'}),FGL=repite(fig('',VM.L.dom()),VM.L);PIN.el.append(FGL); // solo sale donde la pantalla del polímetro queda demasiado pequeña para leerla
 
@@ -95,6 +94,7 @@ mcCx(()=>S.part?{L:C2,cur:()=>S.q,go:setQ,lab:'Qué mide el polímetro en el cir
 const kO=v=>String(v/1000).replace('.',',')+' kΩ';
 mcSl(()=>!S.part&&S.m<6?{l:()=>RI(S.m)+' = <b>'+kO(RDV[S.r[S.m]])+'</b>',n:'Valor marcado de R'+(S.m+1),a:0,b:RDV.length-1,s:1,f:1,g:()=>S.r[S.m],w:v=>setR(S.m,v),hl:'r'+S.m}:{l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'});
 polB([['Polímetro',VM]],{h:()=>'<span>Placa</span>',on(){zoomTo('pla',...KEYS.pla.dbl())}});
-const API={AYU,AYP,AYL,HN,SRC,VM,PLA,HOJ,NUD,RR,PZ,PUE,CLA,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setPart,setM,setQ,setR,setV,setDial,mide,NOW:()=>NOW,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||SLT.some(u=>u),lcd:()=>VM.L.s,nuevo(){LAB=newLab();applyState()}};
+//@@FILE ayu.js
+const API={AYU,HN,SRC,VM,PLA,HOJ,NUD,RR,PZ,PUE,CLA,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setPart,setM,setQ,setR,setV,setDial,mide,NOW:()=>NOW,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||SLT.some(u=>u),lcd:()=>VM.L.s,nuevo(){LAB=newLab();applyState()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({cla:()=>!(S.part===1&&S.q<2)});RR.forEach((r,i)=>dclPon({['r'+i]:()=>!!S.part||S.m===i}));

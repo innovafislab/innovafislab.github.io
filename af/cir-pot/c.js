@@ -68,7 +68,6 @@ function sesLoad(s,x,f){const v=(a,n,m)=>Array.isArray(a)&&a.length===n&&a.every
 const vCaja=()=>{const v=CAJ.vista();v[0]=hacia(CAJ.W,0,.030,.004);v[1]*=.99;v[3]=1.08;return v};
 const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},caj:{tap(h){const i=CAJ.cual(h.point);if(i>=0)pasa(i)},dbl:()=>vCaja()},tor:{tap(){setM(S.m===0?2:0)},dbl:()=>vCaja()}},HLG={sv:[SRC.V.B],re:[CAJ.S]};
 PM_.forEach((o,i)=>polK(o,id=>setDial(i,id)));tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}mandoK('sv',SRC.V,{get:()=>S.v,set:setV,p:.1,r:.5},KEYS.src.dbl);tag(PLA.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');for(const r of RR)tag(r.B,'pla');tag(CAJ.B,'caj');tag(CAJ.S,'caj');tag(EX.B,'caj');tag(GN.B,'caj');tag(TOR.B,'tor');tag(TOR.G.B,'tor');
-//@@FILE ayu.js
 /* ================= lecturas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});PIN.el.append(repite(fig('<i>I</i>',AM.L.dom()),AM.L),repite(fig('<i>V</i><sub>AB</sub>',VM.L.dom()),VM.L));ventanitas(PIN,{movil:['vfi','vfd']});
 /* ================= panel ================= */
@@ -78,6 +77,7 @@ const kO=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,v>9999?' ':'')+' Ω',esc=(
 mcSl(()=>({l:()=>'<i>R</i><sub>e</sub> <span class="ll">= </span><b>'+kO(valN(puesta()))+'</b>',n:'Resistencia de la caja de décadas',a:1,b:4,s:.002,f:.002,g:()=>cl(Math.log10(Math.max(1,valN(puesta()))),1,4),w(u){const c=valN(puesta()),d=u-this.g();let v;if(Math.abs(Math.abs(d)-.002)<1e-7)v=c+Math.sign(d)*esc(c,3);else{v=Math.pow(10,u);const e=esc(v,2);v=Math.round(v/e)*e}setR(v)},hl:'re'}));
 mcSl(()=>({l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'}));
 polB([['<i>I</i>',AM],['<i>V</i><sub>AB</sub>',VM]],{h:()=>'<span>Caja</span>',on(){zoomTo('caj',...vCaja())}});
-const API={AYU,AYP,AYL,HN,SRC,AM,VM,PLA,CAJ,RR,PZ,TOR,EX,NUD,PTC,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setM,setR,setV,setDial,pasa,mide,NOW:()=>NOW,valN,valR,lisR,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||CAJ.S&&CAJ.anda(0),lcd:()=>[AM.L.s,VM.L.s],nuevo(){LAB=newLab();applyState()}};
+//@@FILE ayu.js
+const API={AYU,HN,SRC,AM,VM,PLA,CAJ,RR,PZ,TOR,EX,NUD,PTC,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setM,setR,setV,setDial,pasa,mide,NOW:()=>NOW,valN,valR,lisR,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||CAJ.S&&CAJ.anda(0),lcd:()=>[AM.L.s,VM.L.s],nuevo(){LAB=newLab();applyState()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({caj:h=>CAJ.cual(h.point)<0});
