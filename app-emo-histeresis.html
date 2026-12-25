@@ -1851,7 +1851,7 @@ float dvF(float a,float w){float g=a*a/(w*w);return exp(-.5*g-.06*g*g);}`,
 frag:`cuA=normalize(mat3(viewMatrix)*mat3(modelMatrix)*${V(o.eje||[0,1,0])});cuN=normal;cuP=fwidth(vUU.x);cuU=vUU.x+(texture2D(tN,vec2(vUU.y*2.1,vUU.x*.013)).g-.5)*${f(o.irr??.24)};`,
 end:`{vec3 V=geometry.viewDir,T=normalize(cross(cuA,cuN)),Nw=alMundo(cuN);float p=cuP,x=vUU.y*15.,W=${f(W)};
 float n1=dvR(x,cuU,200.,p),n2=dvR(x*.8+.31,cuU,1100.,p),n3=dvR(x*.55+.67,cuU,4200.,p),n4=texture2D(tN,vec2(vUU.y*3.1,vUU.x*.0011)).g-.5,hr=(fract(sin(floor(cuU)*12.9898)*43758.5453)-.5)*(1.-smoothstep(.5,1.5,p));
-float J=${f(o.j??.06)}*n1+.03*n2+.012*n3,sb=${f(o.b??.20)}*n1+.12*n2+.10*n3,oc=clamp(IR.a*1.25,0.,1.)${o.lado?'*('+o.lado+')':''},cv=${W>.93?'1.':'dvC(cuU,W,p)'},la=.5+.55*dot(${V(KEYL)},Nw)+.10*Nw.y;
+float J=${f(o.j??.042)}*n1+.018*n2+.008*n3,sb=${f(o.b??.20)}*n1+.12*n2+.10*n3,oc=clamp(IR.a*1.25,0.,1.)${o.lado?'*('+o.lado+')':''},cv=${W>.93?'1.':'dvC(cuU,W,p)'},la=.5+.55*dot(${V(KEYL)},Nw)+.10*Nw.y;
 // fuera de los reflejos: más claro hacia la ventana, oscuro por debajo y en el surco entre dos espiras
 float I=mix(${f(o.osc??.21)},${f(o.cla??.37)},smoothstep(.12,.80,la))*(1.+sb)*(1.+.18*n4)*(1.-${f(o.sur??.42)}*dvT(cuU-.5,.13,p)*.326)*(.45+.55*oc)*mix(.62,1.,smoothstep(-.95,.15,Nw.y)),s=0.;
 // a: a qué lado del centro de la franja cae el punto; q: a qué altura del hilo está el destello; d: si la brida tapa esa luz
