@@ -86,8 +86,8 @@ float luzP(vec2 d){float I=0.;if(abs(d.y)<(uMd>.5&&uMd<1.5?70.:3.6*uWs)){
 `,frag:`{const float S=${SCW}.,HN=2.6,YN=${(SCW/2-6.6).toFixed(1)};vec2 p=vUU*S;ePx(p);
  float I=max(eQ(p.x,1.,.050,eF.x,0.),eQ(p.y,1.,.050,eF.y,0.))*.46;I=max(I,max(eQ(p.x,5.,.070,eF.x,0.),eQ(p.y,5.,.070,eF.y,0.))*.64);I=max(I,max(eQ(p.x,10.,.105,eF.x,0.),eQ(p.y,10.,.105,eF.y,0.))*.88);
  float k=floor(p.x/10.+.5),qy=(p.y-YN)/HN,hay=step(.5,k)*step(k,S/10.-.5),z5=floor(p.x/50.+.5)*50.,h5=step(1.,z5)*step(z5,S-1.);I*=1.-hay*max(1.-smoothstep(.68,.90,abs(p.x-10.*k)/HN),h5*(1.-smoothstep(.70,.84,abs(p.x-z5-3.9)/HN)))*(1.-smoothstep(.66,.82,abs(qy-.5)));I=max(I,1.-pow(1.-min(1.,hay*eN(vec2(p.x-10.*k,p.y-YN),k,HN)+h5*eU(vec2(p.x-z5-2.3,p.y-YN),HN))*.95,2.2));I*=.55+.45*smoothstep(.2,.9,uRoom);pInk=I;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.020,.062,.150),I);
- // de lejos, el borde del papel se marca un poco, para que la pantalla no se confunda con la pared
- vec2 bo=min(p,S-p)/max(eF,vec2(1e-4));diffuseColor.rgb*=1.-.74*smoothstep(.55,1.1,max(eF.x,eF.y))*clamp(1.7-min(bo.x,bo.y),0.,1.);}`,
+ // el papel deja a la vista un milímetro de la chapa, todo alrededor: con ese borde la pantalla no se confunde con la pared blanca
+ vec2 bo=clamp((max(vec2(1.1),eF*1.2)-min(p,S-p))/max(eF,vec2(1e-4))+.5,0.,1.);diffuseColor.rgb*=1.-.74*max(bo.x,bo.y);}`,
  // la luz del láser se suma a la que ya tiene el papel; donde hay tinta vuelve menos
  end:`{vec2 q=vUU*${SCW}.;float I=luzP(q-${SCW/2}.-uC);if(I>1e-5){I*=.82+.36*gra(q*7.3+uSd);float v=1.-exp(-uV*pow(I,.7));vec3 R=vec3(1.9,.026,.012)*mix(vec3(1.),vec3(.22,.55,.8),pInk)+vec3(.6,.62,.45)*smoothstep(uH.x,uH.y,I);gl_FragColor.rgb=mix(gl_FragColor.rgb,R,v);}}`});
 /* ================= la pantalla ================= */
