@@ -1936,9 +1936,17 @@ return {cronoM,TEC,HORA}})();
 // huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
 const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
  huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
-// Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas. Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
+// Lo que se añade a ayuda(). Un aparato entero también puede tener varios textos (i). El aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+// R:{principio del rótulo: clave}: al señalar un recuadro de lectura, el aro rodea en la escena lo que el recuadro amplía y el texto dice para qué sirve
+// Con el dedo, el primer toque solo explica, también en lo que se arrastra (un mando, la rueda de un dinamómetro): arrastrándolo se mueve, pero un toque en un número no lo lleva allí hasta el segundo
 {const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));
- let antes=null;box.addEventListener('pointerdown',()=>{antes=AYU.act},true);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
+ const RC=new Map(),R=o.R||{},de=e=>{const g=e.target.closest&&e.target.closest('.pin.lect figure');return g&&RC.has(g)?g:null};for(const g of document.querySelectorAll('.pin.lect figure')){const t=g.querySelector('figcaption'),s=t?t.textContent.replace(/\u00a0/g,' ').trim():'',k=Object.keys(R).find(k=>s.startsWith(k));if(k)RC.set(g,R[k])}
+ // el texto busca un sitio que no tape el recuadro señalado: unas piezas invisibles encima de él hacen que el módulo lo evite, si hay otro sitio
+ const GU=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='pin';d.setAttribute('aria-hidden','true');d.style.cssText='display:none;opacity:0;pointer-events:none;bottom:auto;right:auto;padding:0;border:0';box.append(d);return d}),
+  ex=g=>{const b=box.getBoundingClientRect(),r=g&&g.getBoundingClientRect();for(const d of GU){d.style.display=g?'block':'none';if(g){d.style.left=r.left-b.left+'px';d.style.top=r.top-b.top+'px';d.style.width=r.width+'px';d.style.height=r.height+'px'}}if(g)AYU.va(RC.get(g))};
+ {const h=hover;let u=null;hover=e=>{const g=AYU.on&&e.pointerType!=='touch'?de(e):null;if(!g){if(u)ex(u=null);h(e);return}if(g===u)return;u=g;h({pointerType:'touch',clientX:e.clientX,clientY:e.clientY});ex(g)}}
+ let antes=null;box.addEventListener('pointerdown',e=>{antes=AYU.act;if(!AYU.on||e.pointerType!=='touch')return;const g=de(e);ex(g);if(g&&!e.target.closest('.rz'))e.stopPropagation()},true);
+ box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d||AYU.act===antes)return;const d=down.d;let m=false;down.k=null;down.d={move(q){m=true;d.move(q)},end(){if(m&&d.end)d.end()}}});return AYU}}
 // primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
 AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
@@ -2643,7 +2651,7 @@ const R1=mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recog
 mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R1._o===o)return;R1._o=o;R1.style.display=o?'none':'';R1.nextSibling.firstChild.style.display=o?'none':''});
 /* ================= la ayuda: qué es cada cosa ================= */
-ayuda({AP:{
+ayuda({R:{Altura:'dec',Probeta:'prb',Cronómetro:'cro'},AP:{
  dep:{n:'Depósito',sol:true,z:[zCil('y',YJ,YF,.088,TX,0,SC),zCil('y',YF,YT,RO,TX,0,SC)],d:'Proporciona la presión que empuja el agua por el tubo fino. Esa presión depende de la altura <i>h</i> del nivel, que se cambia de una medida a otra para ver cómo varía el caudal.'},
  tuf:{n:'Tubo fino',sol:true,z:zHilo([[0,0,0],[TL,0,0]],.0036,TUB),d:'Es donde se mide el efecto de la viscosidad. Como es muy estrecho, el rozamiento interno del agua la frena mucho. Su longitud <i>l</i> y su radio <i>r</i> intervienen en la ley de Hagen-Poiseuille. Tócalo para medir <i>l</i>.'},
  prb:{n:'Probeta',sol:true,z:[zCil('y',0,.0100,.0270,0,0,PRG),zCil('y',.0100,.1500,.0110,0,0,PRG)],d:'Recoge el agua que sale del tubo fino para medir el caudal, <i>Q</i> = <i>V</i>/<i>t</i>. El volumen <i>V</i> se lee en el punto más bajo de la superficie del agua, con una raya cada 0,5 mL.'},
