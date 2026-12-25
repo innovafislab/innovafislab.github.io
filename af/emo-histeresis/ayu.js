@@ -22,4 +22,4 @@ ayPol(AP,L,MIB,{n:'Amperímetro',d:'Mide '+I+', la corriente que pasa por las do
 /* ----- cables ----- */
 AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'A1','A2','A3'),{a:'cab',t:'Circuito de las bobinas',d:'Por aquí pasa '+I+': de la fuente al amperímetro, a las dos bobinas, una detrás de otra, y de vuelta. Es un solo camino, así que las dos bobinas llevan la misma corriente.'});
-ayPon({AP,L,ini:ayIni('La corriente de las bobinas imana el núcleo de hierro, y la sonda mide el campo que resulta. Al subir y bajar la corriente en los dos sentidos se recorre el ciclo de histéresis.')})}
+ayPon({AP,L,ini:ayIni('Con este montaje se mide la energía que pierde el hierro al imanarlo en un sentido y en el contrario. La corriente de las bobinas imana el núcleo, y la sonda mide el campo que resulta. Al subir y bajar la corriente se recorre una curva cerrada, el ciclo de histéresis.')})}

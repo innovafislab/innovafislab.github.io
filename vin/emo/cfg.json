@@ -193,7 +193,7 @@
    0.05,
    0.056
   ],
-  "js": "__app.setX(390);__app.RT.ref.visible=false",
+  "js": "__app.setX(390);",
   "wait": 600,
   "crop": [
    30,

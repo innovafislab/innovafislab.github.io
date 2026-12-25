@@ -39,7 +39,7 @@ js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fi
 js = cambia(js, 'const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0)', "const TALL0=()=>box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0)")
 # la ayuda común (tfe_ayu.js), en el móvil: el recuadro mide lo que el texto que enseña, y no lo que el más largo; de pie, va de lado a lado; y busca sitio cada vez, para no taparse a sí mismo lo que explica
 if 'tfe_ayu.js' in cfg.get('mods', []):
-    js = cambia(js, "const k=[w,innerWidth,innerHeight,lng].join()", "const k=[w,innerWidth,innerHeight,lng,PM()&&act].join()")
+    js = cambia(js, "const k=[w,innerWidth,innerHeight,lng].join()", "const k=[w,innerWidth,innerHeight,lng,PM()?act:act==='ini'].join()")
     js = cambia(js, "for(const w of F?[W-2*m]:", "for(const w of F||PM()&&innerHeight>innerWidth?[W-2*m]:")
     js = cambia(js, "if(fijo&&pos){const f=tapa(pos);", "if(fijo&&pos&&!PM()){const f=tapa(pos);")
     js = cambia(js, "if(pos&&b.c>coste(pos,", "if(pos&&!PM()&&b.c>coste(pos,")
@@ -49,6 +49,10 @@ if 'tfe_ayu.js' in cfg.get('mods', []):
     js = cambia(js, "&&!mesa(q)){const g=q.geometry,l=g.userData.lod", "&&!mesa(q)&&!q.userData.papel){const g=q.geometry,l=g.userData.lod")
     js = cambia(js, "let c=lleno(r)+(f>", "let c=lleno(r)+ayTap(r)+(f>")
     js = cambia(js, "@media (max-width:820px),(max-height:520px){.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}", "@media (max-width:820px),(max-height:520px){.ayu>div:not(.v){display:none}.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}")
+    # el texto de entrada, que es el más largo, tiene su propio tamaño: los demás no cargan con él
+    js = cambia(js, "@media (max-width:820px),(max-height:520px){.ayu>div", ".ayu>.ini:not(.v){display:none}\n@media (max-width:820px),(max-height:520px){.ayu>div")
+    js = cambia(js, "const e=$d('div'),a=!q.gen", "const e=$d('div',k==='ini'?'ini':''),a=!q.gen")
+    js = cambia(js, "coloca=fijo=>{if(!on||!box.clientWidth||WIN)return;", "coloca=fijo=>{if(!on||!box.clientWidth||WIN)return;if(coloca.i!==(act==='ini')){coloca.i=act==='ini';fijo=false;pos=null}")
 # de las grabaciones, solo las de los sonidos que usa la práctica
 S_ = '\n'.join(x for x in js if not x.startswith('const MUE=')); U = set(re.findall(r'SON\.(\w+)\(', S_)); U |= {'saca', 'enchufa'} if 'cambia' in U else set(); U |= {'raspa', 'vueltas'} if 'cursor' in U else set()
 def suyas(x):

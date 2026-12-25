@@ -26,7 +26,7 @@ ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Entre los bordes de la hoja solo hay uno
  mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en deriva baja, para que el cero no se mueva mientras se mide: con tensiones tan pequeñas, el más leve cambio se nota.'},
  ze:{t:'Cero',d:'Lleva a cero la salida cuando en la entrada no hay tensión. En la práctica no hace falta tocarlo: la tensión que sobra se quita con el potenciómetro de la placa.'},
  tc:{t:'Constante de tiempo',d:'La salida viene a ser la media de la tensión durante ese tiempo. Cuanto mayor es, menos tiembla la última cifra, pero más hay que esperar tras cada cambio.'},
- bo:{t:'Botón blanco',d:'En esta práctica no se usa.'}});
+ bo:{t:'Botón blanco',d:'Descarga la entrada cuando el amplificador mide cargas, en la posición de electrómetro. Aquí mide una tensión, y no se usa.'}});
 /* ----- polímetros ----- */
 ayPol(AP,L,MIP,{n:'Polímetro naranja',d:'Mide '+I+', la corriente que recorre la hoja. En la primera serie se anota en cada medida; en la segunda sirve para comprobar que sigue en 10 A.'},
  {sel:{d:'Va en A⎓, corriente continua, en el alcance de 10 A. Con más corriente se fundiría su fusible.'}});
@@ -38,4 +38,4 @@ L.c1=Object.assign(ayCa(HZ,'P1','P2','P3'),{a:'cab',t:'Circuito de la placa',d:'
 L.c2=Object.assign(ayCa(HZ,'C1','C2','C3'),{a:'cab',t:'Circuito de las bobinas',d:'Lleva la corriente de las dos bobinas, que crea el campo. No tiene ninguna unión con el circuito de la placa.'});
 L.c3=Object.assign(ayCa(HZ,'H1','H2'),{a:'cab',t:'Cables de la tensión Hall',d:'Unen los bordes de arriba y de abajo de la hoja con el amplificador. Por ellos casi no pasa corriente: solo llevan la tensión que hay entre los dos.'});
 L.c4=Object.assign(ayCa(HZ,'U1','U2'),{a:'cab',t:'Salida del amplificador',d:'Llevan al polímetro azul la tensión '+U+', ya multiplicada por 10<sup>5</sup>.'});
-ayPon({AP,L,ini:ayIni('Una corriente recorre una hoja de cinc metida en un campo magnético. El campo desvía las cargas hacia un borde, y entre los dos bordes aparece la tensión Hall, que es lo que se mide.')})}
+ayPon({AP,L,ini:ayIni('Con este montaje se mide la tensión Hall en un metal. Una corriente recorre una hoja de cinc metida en un campo magnético; el campo desvía las cargas hacia un borde, y entre los dos bordes aparece una tensión muy pequeña, que se amplifica y se mide.')})}
