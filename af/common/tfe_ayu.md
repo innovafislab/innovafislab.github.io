@@ -28,10 +28,12 @@ ayuda({
 - `z`: una zona, o varias, si la parte está dentro de un cuerpo hecho de una pieza: `zCaja(x0,x1,y0,y1,z0,z1,en,m)`, `zCil('x'|'y'|'z', desde, hasta, radio, u, v, en, m)` (u, v: el centro en las otras dos coordenadas), `zEsf(x,y,z,r,en,m)`, `zHilo([[x,y,z]…],r,en,m)`. En metros y en los ejes de la primera pieza de `p`, los mismos en que se construyó en `a.js`; `en` dice otros, y `m` añade una matriz (algo inclinado). El aro rodea lo que hay de la pieza dentro de la zona, así que no hace falta afinarla. Lo que gira o cae se sigue solo: la zona va con su pieza.
 - `z` puede ser una función: recibe el punto señalado, en esos ejes, y devuelve su zona o nada. Para una placa de agujeros: la fila o la columna de ese agujero.
 - `s`: dónde se señala, si no es lo mismo que rodea el aro: una zona, o varias, que valen aunque el rayo no toque nada (hasta lo primero opaco). Para un filamento finísimo, un cilindro a su alrededor; para el desplazador de un motor, la parte que se ve, y el aro lo rodea entero.
-- `tr:[x,y,z]`, o una lista: de una malla que junta muchas piezas, solo la que pasa por ese punto. Un cable de un haz se señala con un punto cualquiera de su recorrido (`tr` puede ser una función, si el cable cambia).
+- `tr:[x,y,z]`, o una lista: de una malla que junta muchas piezas, solo la que pasa por ese punto. Un cable de un haz se señala con un punto cualquiera de su recorrido (`tr` puede ser una función, si el cable cambia). Si ya se sabe qué trozo es, `[malla, primer vértice, último]`.
 - `mat`: solo las mallas de ese material, o de esa lista.
 - `sol:true`: lo que no tiene cuerpo (un haz de luz, el aire, un campo). La forma es la de la propia zona. Para un hilo o un haz fino, `zHilo`, que se deja señalar aunque mida menos de un punto.
 - `si:()=>…`: solo existe a veces (con el botón naranja encendido, en la parte II…).
+
+Lo que baja del tablero (una botella en el suelo, un cable que cae por detrás) solo se rodea donde la mesa no lo tapa.
 
 Dentro de un vidrio también se llega: el rayo atraviesa lo transparente. De todo lo que hay donde se señala gana lo más pequeño; si no conviene, `n:1` pasa por delante.
 
