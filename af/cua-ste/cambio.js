@@ -57,7 +57,8 @@ function cambia(q){const p=S.p,k=TALL?'T':'S',A=AG[k],L=[],CD={},CC={P1:['ph','I
   if(!L.length){T.fin(true);return}
   if(H){MANO.pose(H.x,muneca(H.q,H.e));MANO.pon(new THREE.Matrix4().makeRotationFromQuaternion(H.q),H.o);MANO.luz(H.l,H.l2||H.l,H.l2?H.lt:0);if(cg)ponR(new THREE.Matrix4().compose(H.o,H.q,V3(1,1,1)).multiply(cg))}
   MANO.ve(al);for(const n in CC)if(T.en[n]===p&&CC[n].some(j=>pr[j]>0||pu[j]))tiende(n);
-  if(lz){T.l+=(T.lo-T.l)*(1-Math.exp(-dt*7));if(Math.abs(T.l-(T.lp||0))>.006){T.lp=T.l;uL.uMx.value=Math.max(.001,Math.min(1,T.l))}}};
+  // la luz de las piezas cambia poco a poco, en pasos de 3 en 100: cada uno rehace la luz de toda la mesa
+  if(lz){T.l+=(T.lo-T.l)*(1-Math.exp(-dt*7));if(Math.abs(T.l-(T.lp||0))>(Math.abs(T.lo-T.l)<.004?.0035:.03)){T.lp=T.l;uL.uMx.value=Math.max(.001,Math.min(1,T.l))}}};
  // se acabó, o se ha tocado algo: todo a su sitio de la parte nueva
  T.fin=(bien)=>{if(MT!==T)return;MT=null;SKP.hidden=true;SKP.classList.remove('esp');for(const n in PZ){const o=PZ[n][p];o.g.matrix.identity();o.g.matrixWorldNeedsUpdate=true}for(const n in CD)recoge(n);REG.matrix.copy(RGL);REG.updateMatrixWorld(true);MANO.ve(0);D.A={};if(!bien){SON.clavija(PSO.fue(),0,0);D.T=TAK();D.vt=0}D.vo=null;if(lz)uL.uMx.value=0;LUCES.a();if(!HQ)monta(q);fis(.02);D.tm=0;sig()};
  T.L=L;T.H=()=>H;SKP.hidden=false;monta(p);sig();if(typeof augSync==='function'&&AUGON)augVe(true)}
