@@ -11,7 +11,7 @@ const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assig
  // un hilo recto, de su origen hacia abajo, en los ejes de g
  ayH=(L,g)=>zHilo([[0,0,0],[0,-L,0]],.0007,g),
  // el cronómetro, con sus tres pulsadores: AP y L, donde se apuntan
- ayCro=(AP,L,O)=>{AP.cro=ayA('cro',{n:ayD(AYT.chr[1],AYT.chr[3]),d:ayD(AYT.chr[2],AYT.chr[4]),p:[O.B,...O.t.map(q=>q.g)]});O.t.forEach((q,i)=>L['cr'+i]=ayP('cr'+i,{p:[q.g,'cr'+i]}))},
+ ayCro=(AP,L,O)=>{AP.cro=ayA('cro',{n:ayD(AYT.chr[1],AYT.chr[3]),d:ayD(AYT.chr[2],AYT.chr[4]),p:[O.B,...O.t.map(q=>q.g)]});L.crp=ayP('crp',{p:[O.d]});O.t.forEach((q,i)=>L['cr'+i]=ayP('cr'+i,{p:[q.g,'cr'+i]}))},
  AYINI={es:['Pon el ratón sobre un aparato, o sobre cualquiera de sus partes, y aquí verás qué es, qué hace y qué papel tiene en el experimento. Todo sigue funcionando.','Toca un aparato, o cualquiera de sus partes, y aquí verás qué es, qué hace y qué papel tiene en el experimento. Otro toque lo usa.'],
   en:['Point at a piece of equipment, or at any of its parts, and you will see here what it is, what it does and what role it plays in the experiment. Everything keeps working.','Tap a piece of equipment, or any of its parts, and you will see here what it is, what it does and what role it plays in the experiment. Tap it again to use it.']};
 // el aro pasa por debajo de los recuadros de lectura
