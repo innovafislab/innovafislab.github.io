@@ -3,7 +3,7 @@
 const CULUZ=(()=>{const L=(()=>{
 //@@FILE ../motor/env.js
 return ENVD})();let ya=false;// col: el color del tablero; alb: la luz que devuelve a los aparatos; som: lo claro que se cuenta el tablero al pintar encima la sombra de lo que se mueve; osc y oscP: cuánto se oscurecen, con la luz apagada, la mesa y la pared, para que queden igual que con el blanco de antes; bri y briP: lo mismo, para la luz que les llega de un tubo o de una lámpara del montaje; fon: tono del resto de la sala; pared y mueble: color de los paneles y del frente de la mesa
- const mesa={col:'#d2c5b6',alb:[.69,.675,.645],som:[0.509,0.441,0.370],osc:0.932,oscP:0.669,bri:1.55,briP:1.76,fon:[.975,.955,.925],pared:'#b5a796',mueble:'#b5a896'};
+ const mesa={col:'#d2c5b6',alb:[.69,.675,.645],som:[0.509,0.441,0.370],osc:0.932,bri:1.55,fon:[.975,.955,.925],pared:'#dbddd3',mueble:'#b5a896'};
  // el azul de laboratorio de otras prácticas (af/motor/eng.js), con el mismo canto negro: pon('azul') en scn.js. En la pantalla, unos 134, 172, 201
  const AZUL={col:'#6f89a6',alb:[.172,.278,.398],som:[0.126,0.198,0.301],osc:2.212,bri:3.69},
   // madera clara, de veta fina y satinada (el dibujo, en CUMAD, cua_motor.js): pon('madera')
