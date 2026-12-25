@@ -1,0 +1,9 @@
+/* ================= el canto de la mesa, del derecho (motor 2) ================= */
+// En lib_b.js el canto de goma está dibujado del revés: se ve su cara de dentro, y en las esquinas, donde además el tablero acaba en punta, queda una muesca. Aquí se le da la vuelta, con un gris algo más claro para que de frente se vea igual que antes, y se redondean las esquinas del tablero, que monta medio milímetro sobre el bisel. Lo encontró Cuántica, que lo arregló en cua_motor.js. Va en mods detrás de phy.js; el día que se arregle en lib_b.js, sobra (avisa en la consola)
+{const W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,cx=(TBL.x0+TBL.x1)/2,cz=(TBL.z0+TBL.z1)/2;
+ BANCO.traverse(q=>{const o=q.isMesh&&q.material.userData.o,a=q.geometry;if(!o)return;
+  if(o.id==='canto'){const p=a.attributes.position,n=a.attributes.normal,I=a.index.array;let k=0;for(let i=1;i<p.count;i++)if(p.getX(i)>p.getX(k))k=i;if(n.getX(k)>0){console.error('tfe_canto: el canto de lib_b.js ya está del derecho');return}
+   // s: lo que cada punto se sale del borde del tablero; el labio de arriba, que quedaba al ras, baja por debajo de él
+   for(let i=0;i<p.count;i++){const x=Math.abs(p.getX(i)-cx)-W/2+.006,z=Math.abs(p.getZ(i)-cz)-D/2+.006,s=(x>0&&z>0?Math.hypot(x,z):Math.max(x,z))-.006,y=p.getY(i);if(y>-.0009)p.setY(i,y-(s<.0001?.004:.0001));n.setXYZ(i,-n.getX(i),-n.getY(i),-n.getZ(i))}
+   for(let i=0;i<I.length;i+=3){const t=I[i+1];I[i+1]=I[i+2];I[i+2]=t}p.needsUpdate=n.needsUpdate=a.index.needsUpdate=true;q.material.color.copy(lin('#4c5053'))}
+  if(o.id==='mesa'&&!SCN.hole){const P=[cx,0,cz],N=[0,1,0],I=[];[[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([x,z],i)=>{for(let j=0;j<=6;j++){const u=(i+j/6)*Math.PI/2;P.push(cx+x*(W/2-.006)+.0065*Math.cos(u),0,cz+z*(D/2-.006)+.0065*Math.sin(u));N.push(0,1,0)}});const m=P.length/3-1;for(let i=0;i<m;i++)I.push(0,1+(i+1)%m,1+i);q.geometry=geo(P,N,I)}})}
