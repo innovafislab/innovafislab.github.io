@@ -197,13 +197,14 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 @media (min-width:821px) and (min-height:521px){.mctl.bi{left:10px;right:auto}}
 /* la ayuda (cua_ayu.js): el aro y el recuadro, con el aspecto de emo_css.html; al encenderla, un renglón que dice cómo se usa */
 .ayr{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s}.ayr.on{opacity:1}.ayr path{fill:none;stroke-linejoin:round;stroke-linecap:round}.ayr path.h{stroke:rgba(255,255,255,.88);stroke-width:5.6}.ayr path.c{stroke:#f5821f;stroke-width:2.8}.ayr path.k{stroke-width:inherit}.ayr path.q{stroke:#000}
-.ayu{position:absolute;z-index:2;box-sizing:border-box;display:grid;padding:10px 15px 13px;border:1.6px solid #f5821f;border-radius:13px;background:#fff;box-shadow:0 6px 20px rgba(20,30,45,.20);color:var(--ink);font:400 14.5px/1.4 Inter,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .16s;cursor:default}.ayu.on{opacity:1;visibility:visible}.ayu>div{grid-area:1/1;visibility:hidden}.ayu.on>div.v{visibility:visible}
-.ayu .ap{display:flex;align-items:baseline;gap:14px;margin:0 0 3px;white-space:nowrap}.ayu .ap b{flex:0 1 auto;font-size:16.5px;font-weight:700;line-height:1.25;color:var(--navy);white-space:normal}.ayu .ap span{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--slate)}.ayu .ap i{margin-left:auto;font-style:normal;font-weight:700;color:#b4530a;font-variant-numeric:tabular-nums}.ayu .ap i:empty{display:none}.ayu p{margin:0;text-wrap:pretty}.ayu p.cx{margin-top:5px}.ayu b.q{font-weight:650;color:var(--navy)}html.dk .ayu,html.dk .ayi{background:#161d26}html.dk .ayu .ap i{color:#ffb978}
+.ayu{position:absolute;z-index:2;box-sizing:border-box;display:grid;padding:10px 15px 13px;border:1.6px solid #f5821f;border-radius:13px;background:#fff;box-shadow:0 6px 20px rgba(20,30,45,.20);color:var(--ink);font:400 14.5px/1.4 Inter,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .16s;pointer-events:none}.ayu.on{opacity:1;visibility:visible}.ayu>div{grid-area:1/1;visibility:hidden}.ayu.on>div.v{visibility:visible}
+.ayu .ap{display:flex;align-items:baseline;gap:14px;margin:0 0 3px;white-space:nowrap}.ayu .ap b{flex:0 1 auto;font-size:16.5px;font-weight:700;line-height:1.25;color:var(--navy);white-space:normal}.ayu .ap span{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--slate)}.ayu .ap em{margin-left:auto;font-style:normal;font-weight:700;color:#b4530a;font-variant-numeric:tabular-nums}.ayu .ap em:empty{display:none}.ayu p{margin:0;text-wrap:pretty}.ayu p.cx{margin-top:5px}.ayu b.q{font-weight:650;color:var(--navy)}html.dk .ayu,html.dk .ayi{background:#161d26}html.dk .ayu .ap em{color:#ffb978}
 .ayi{position:absolute;z-index:2;left:10px;top:52px;max-width:calc(100% - 20px);box-sizing:border-box;padding:6px 12px 7px;border:1.6px solid #f5821f;border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(20,30,45,.16);color:var(--navy);font:600 13.5px/1.35 Inter,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .16s;pointer-events:none}.ayi.on{opacity:1;visibility:visible}.ayu.ven,.ayi.ven,.ayr.ven{opacity:0!important;visibility:hidden!important}
 body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}#ayuBtn .two i{font-style:normal}#ayuBtn.corta{padding-left:9px;padding-right:9px}#ayuBtn.corta .two{display:none}
 @media (max-width:820px),(max-height:520px){.ayu{padding:7px 12px 9px;border-radius:11px;font-size:13.5px;line-height:1.34}.ayu .ap{gap:9px;margin:0 0 2px}.ayu .ap b{font-size:15px}.ayu .ap span{font-size:11.5px}.ayu p.cx{margin-top:4px}.ayi{left:8px;top:44px;font-size:12.5px}}
+@media (max-width:380px) and (orientation:portrait){.ctls .ctl{gap:4px!important}.ctls .fbtn{padding-left:6px!important;padding-right:6px!important;font-size:10.6px}}
 @media (max-height:520px){.ayu{font-size:12.5px;line-height:1.3}.ayu .ap b{font-size:14px}}
-@media (min-width:1500px) and (min-height:800px){.ayu{font-size:16px}.ayu .ap b{font-size:18px}.ayu .ap span{font-size:13.5px}.ayi{font-size:15px}}
+@media (min-width:1500px) and (min-height:800px){.ayu{font-size:17px}.ayu .ap b{font-size:19.5px}.ayu .ap span{font-size:14px}.ayi{font-size:15.5px}}
 /* nada de la escena ni de sus cuadros se selecciona como texto, tampoco con un doble clic */
 .left{user-select:none;-webkit-user-select:none}.left input:not([type=range]){user-select:text;-webkit-user-select:text}
 /* la primera vez, la imagen tarda unos segundos en estar lista: mientras, se dice (como en af/motor) */
@@ -271,7 +272,8 @@ html body:not(#_) .mctl .mrow.opts .seg{font-size:11.5px!important;font-variant-
 <p class="pp pp3"><i>λ</i> del láser, en su costado: doble clic para verlo de cerca. Líneas por milímetro de cada red, en su placa y en el panel.</p>
 <p>Errores. <i>a</i>, en la cinta métrica: 1 mm, la división de la escala. <span class="pp pp1"><i>d</i><sub>n</sub>, en el papel milimetrado, del centro del máximo central al centro del otro: 1 mm.</span><span class="pp pp2"><i>r</i><sub>n</sub>, en el papel milimetrado: conviene medir el diámetro del anillo y dividirlo entre dos; así el error es 0,5 mm.</span><span class="pp pp3"><i>r</i><sub>n</sub>, en el papel milimetrado, del centro del máximo central al centro del otro: 1 mm.</span></p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. La pantalla también se arrastra a lo largo de la cinta, y con un toque se ve de frente. Los recuadros se amplían con la rueda o con dos dedos. El botón naranja muestra el camino de la luz.</p>
+<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. La pantalla también se arrastra a lo largo de la cinta, y con un toque se ve de frente. Los recuadros se amplían con la rueda o con dos dedos. «Visualizar el haz de luz» muestra el camino que sigue.</p>
+<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica para qué sirve cada cosa en esta práctica. Basta con poner el ratón encima, o tocarla en el móvil.</p>
 <p class="note">Gemelo de la práctica: las figuras se calculan con la difracción de Fraunhofer de cada placa para la luz de un láser de helio-neón, y todo está a su tamaño real · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -1297,9 +1299,23 @@ function cajaIN(B,W,H,D){const w=W*1000/2,h=H*1000,G=W>.21,[ls,lb,lt]=G?[12,10,8
   rotulo(B,W-.0140,D-.0220,5,(x,a,b)=>{x.strokeStyle='rgba(8,9,24,.55)';x.lineWidth=.5;for(const u of[24,a-24])for(const v of[26,b-26]){x.beginPath();x.arc(u,v,11,0,7);x.stroke()}},'cir'+k,MX(0,H-.00285,-(D+.0170)/2,-Math.PI/2))}
  else{ // asa de estribo: un botón en cada costado y un arco de pletina por encima de la tapa
   const yp=H*.52,zp=-.0400,e=w+1.6,f=w+5.4,t=h+16.5,o=[[-f,yp*1000-3],[-f,t-5],[-f+1.5,t-1.5],[-f+5,t],[f-5,t],[f-1.5,t-1.5],[f,t-5],[f,yp*1000-3],[e,yp*1000-3],[e,t-7],[e-3,t-4.2],[-e+3,t-4.2],[-e,t-7],[-e,yp*1000-3]];for(const s of[-1,1])B.add(lathe([[0,-.0012],[.0218,-.0012],[.0218,.0040],[.0190,.0062],[0,.0070]],.0008,40),CU.ind,MX(s*(W/2-.0014),yp,zp,0,0,-s*Math.PI/2));B.add(cuExt(o.reverse(),.0170,.0012,2,[],.030),CU.ind,MX(0,0,zp-.0085))}}
-// espalda: tapa clara atornillada, rejilla, interruptor, portafusible y placa; (xr, yr): la toma de red, vista desde delante
-function espaldaIN(B,W,H,D,xr,yr,L,id,mt=CU.cla){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
- rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));B.add(lathe([[0,.0010],[.0076,.0010],[.0076,.0044],[.0066,.0054],[.0066,.0100],[.0056,.0112],[0,.0112]],.0006,28),M.pla,mul(MX(-xr+q*-.0330,yr,0),AZ)).add(cuTaco(.0072,.0011,.0008),M.blk2,MX(-xr+q*-.0330,yr,.0110,0,0,.5));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
+// La espalda de una caja índigo, como la de la fuente del laboratorio (foto de su parte de atrás y manuales de las demás): una tapa clara a media altura, entre dos filas de ranuras; a la derecha, la toma de la red y, sobre ella, el interruptor; en el centro, la placa de datos
+// q: [x, y] de la toma, vista desde delante (RIG, en la caja grande; RIP, en la pequeña). L: renglones de la placa. o.fus: el fusible que lleva la propia toma: 1, encima; −1, debajo; nada, no lleva. o.par, o.F: el grupo en el que gira la tecla del interruptor y el sitio de la caja en él; sin ellos no hay interruptor. Devuelve la tecla
+CU.tra=mat('#e3e8ee',.50,0,{grain:.000030,gs:.026,cloud:.12,scr:.16,id:'tra'}); // clara: queda a contraluz
+const RIG=[-.0570,.0686],RIP=[-.0480,.0555],RIS=.0310; // RIS: del centro de la toma al del interruptor
+const G_IEC=(()=>{const o=[],c=(x,y,r,a,b,n)=>{for(let i=0;i<=n;i++){const t=(a+(b-a)*i/n)*DEG;o.push([x+r*Math.cos(t),y+r*Math.sin(t)])}};c(21,0,5,-50.4,50.4,7);c(13.4,9.4,2.6,50.4,90,2);c(-13.4,9.4,2.6,90,129.6,2);c(-21,0,5,129.6,230.4,7);c(-13.4,-9.4,2.6,230.4,270,2);c(13.4,-9.4,2.6,270,309.6,2);return cuExt(o,.0026,.0005,1,[],.014)})();
+// interruptor de balancín, tumbado. m: su sitio en el cuerpo B; F: ese mismo sitio en el grupo par, donde va la tecla. pon(1): hundida por el lado de la raya
+function basculaIN(par,B,m,F){B.add(rbox(.0220,.0156,.0034,.0014,.006),CU.neg,mul(m,MX(0,0,.0004))).add(cuTaco(.0184,.0120,.0004),M.blk2,mul(m,MX(0,0,.0022)));const o=new THREE.Group(),g=new THREE.Group();o.applyMatrix4(mul(F,MX(0,0,.0012)));par.add(o);o.add(g);const b=new Body(g);b.add(rbox(.0174,.0110,.0058,.0012,.006),CU.neg);
+ rotulo(b,.0150,.0090,16,(x,w,h)=>{x.strokeStyle='#eef0ee';x.lineWidth=.8;x.beginPath();x.moveTo(3.2,h/2-1.9);x.lineTo(3.2,h/2+1.9);x.stroke();x.beginPath();x.arc(w-3.7,h/2,1.8,0,7);x.stroke()},'bas',MX(0,0,.0030));b.done();return {g,B:b,o,pon:on=>{g.rotation.y=on?-.15:.15}}}
+// lo que se toca del interruptor: k, su clave en KEYS
+const basculaK=(R,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.0230,.0170,.0080).translate(0,0,.0030),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k,noFit:true};R.o.add(m);tag(R.B,k)};
+function espaldaIN(B,W,H,D,q,L,id,o={}){const R=MX(0,0,-D,0,Math.PI),x=-q[0],y=q[1],n=Math.floor((W-.050)/.0082),l=H*.16,S=Array.from({length:n},(_,i)=>[(i-(n-1)/2)*8.2,0,3.8,l*1000]);let I=null;B.push(R);B.add(rbox(W*.877,H*.52,.0018,.0008,.024),CU.tra,MX(0,H*.483,.0004));for(const v of[H-.0050-l/2,.0050+l/2])rejIN(B,n*.0082,l+.002,S,'e'+Math.round(H*1000),MX(0,v,.0003));
+ B.add(G_IEC,CU.neg,MX(x,y,.0006));for(const s of[-1,1])tornC(B,mul(MX(x+s*.0212,y,.0032),AZ),.0019,'cruz',M.nik,s+x*40);
+ if(o.fus)B.add(rbox(.0310,.0112,.0026,.0012,.012),CU.neg,MX(x,y+o.fus*.0162,.0019)).add(rbox(.0264,.0072,.0020,.0006,.012),M.pla,MX(x,y+o.fus*.0165,.0036)).add(cuTaco(.0070,.0013,.0008),M.blk2,MX(x,y+o.fus*.0186,.0045));
+ if(o.par)I=basculaIN(o.par,B,MX(x,y+RIS,.0013),mul(o.F,R,MX(x,y+RIS,.0013)));placaC(B,.0620,.0360,L,'esp'+id,MX(-.0180,y-.0040,.0014));B.pop();return I}
+// la espalda gris de los aparatos que no son índigo: chapa atornillada, con su rejilla y su placa. xr, yr: la toma de red, vista desde delante
+function espaldaCH(B,W,H,D,xr,yr,L,id,mt){const q=-Math.sign(xr||1);B.push(MX(0,0,-D,0,Math.PI));B.add(rbox(W-.022,H-.028,.0018,.0008,.024),mt,MX(0,H/2,.0004));for(const x of[-1,1])for(const y of[.0205,H-.0205])tornC(B,mul(MX(x*(W/2-.0180),y,.0012),AZ),.0026,'cruz',M.nik,x*2.1+y*31);
+ rejIN(B,.0580,.0500,Array.from({length:9},(_,i)=>[0,22.4-5.6*i,56,2.4]),'esp',MX(-q*W*.22,H-.0644,.0014));placaC(B,.0620,.0360,L,'esp'+id,MX(q*W*.22,H*.50,.0014));B.pop()}
 // cuatro patas de goma; y: altura del borde de abajo del frente
 const patasIN=(B,W,D,y)=>{for(const s of[-1,1])for(const z of[-.0200,-D+.0200])B.add(lathe([[0,-y+.0002],[.0082,-y+.0002],[.0094,-y+.0018],[.0094,.0010],[0,.0010]],.0010,28),M.gom,MX(s*(W/2-.0230),0,z))};
 // bornes de seguridad de 4 mm: hundido, a ras del frente (los aparatos), y con el casquillo saliente (los módulos), que mide CUS
@@ -1567,6 +1583,206 @@ function seLee(s,pos,n,r,u,T){const a=s.el.clientWidth;if(!a||s.g.classList.cont
  new MutationObserver(()=>{const on=!!g();if(c.classList.contains('on')!==on)c.classList.toggle('on',on)}).observe(box,{attributes:true,attributeFilter:['class'],subtree:true})}
 // Al cerrar algo, la página da un paso atrás en el historial (navjs). Si antes de que llegue ese paso cambia otra clase cualquiera (el puntero sobre una pieza, por ejemplo), lo pide dos veces y se sale de la práctica: mientras haya uno en camino, no se pide otro
 {const g=history.go.bind(history);let t=0;history.go=n=>{if(n<0){if(t)return;const f=()=>{clearTimeout(t);t=0;removeEventListener('popstate',f)};addEventListener('popstate',f);t=setTimeout(f,600)}g(n)}}
+/* ================= contorno de una pieza: la línea que rodea su silueta tal como se ve ================= */
+// Para el aro de la ayuda. Sirve para cualquier forma: un trípode, la U de una puerta fotoeléctrica, un trozo de un cuerpo que es una sola malla, un hilo o un cable. La silueta se dibuja en una rejilla pequeña, se mide a qué distancia queda cada casilla y el contorno es la línea que está a «margen» puntos de la pieza
+// sila(q, margen) → {camino(): lo que va en el atributo d de un <path>, puntos(): [[x, y]…], en puntos de la imagen; vale(): si aún sirve con la cámara de ahora}. q, una cosa o varias juntas en una lista; de cada una:
+//  mallas: [Mesh…], cuerpos (Body, con .casters), trozos ({me, a, n}: los n vértices de la malla me que empiezan en el a) o una función que las devuelva; caja: {m: Object3D, Matrix4 o función que la devuelva, b: [x0, x1, y0, y1, z0, z1] (m)}, para quedarse solo con lo que cae dentro
+//  linea: [Vector3…] o función que la devuelva, y r, su radio (m): un hilo, un cable o una varilla fina
+//  caja sin mallas: la propia caja, para lo que no tiene cuerpo (un haz de luz, un hueco)
+//  ref: el grupo con el que se mueve (por defecto, el de la primera malla). El contorno va pegado a él: si la pieza se mueve, la sigue sin volver a calcularse
+// Los huecos se marcan si son grandes (un aro); los pequeños, no
+const sila=(()=>{const V=new THREE.Vector3(),W=new THREE.Vector3(),M4=new THREE.Matrix4(),I4=new THREE.Matrix4(),VP=new THREE.Matrix4(),NMAX=230;let G=new Uint8Array(1),F=new Float32Array(1);
+ const mat4=m=>typeof m==='function'?mat4(m()):m.isObject3D?m.matrixWorld:m,mallas=q=>{const L=typeof q.mallas==='function'?q.mallas():q.mallas||[],R=[];for(const o of L)if(o)for(const e of o.casters||(o.B&&o.B.casters)||[o])R.push(e.me?e:{me:e});return R};
+ // triángulos de una malla que caen en la caja: con su dibujo más sencillo, si lo tiene
+ const TR=new WeakMap(),tris=({me:e,a:va,n:vn},c)=>{let m=TR.get(e);if(!m)TR.set(e,m=new Map());const k=(c?c.b.join()+(c.id||''):'')+(vn?'|'+va+'+'+vn:'');let t=m.get(k);if(t)return t;const g=e.geometry,P=g.attributes.position.array,I=g.index?g.index.array:null,L=g.userData.lod;let a=0,n=I?I.length:P.length/3;if(L&&!vn){let j=0;while(j<L.length-1&&L[j][1]>(c?60000:9000)&&L[j+1][1]>300)j++;[a,n]=L[j]}else if(L)[a,n]=L[0];
+  const o=[],den=i=>!vn||i>=va&&i<va+vn;if(c){M4.copy(mat4(c.m)).invert().multiply(e.matrixWorld);const [x0,x1,y0,y1,z0,z1]=c.b;for(let i=a;i<a+n;i+=3){if(!den(I?I[i]:i))continue;V.set(0,0,0);for(let j=0;j<3;j++){const p=3*(I?I[i+j]:i+j);V.x+=P[p];V.y+=P[p+1];V.z+=P[p+2]}V.multiplyScalar(1/3).applyMatrix4(M4);if(V.x>=x0&&V.x<=x1&&V.y>=y0&&V.y<=y1&&V.z>=z0&&V.z<=z1)for(let j=0;j<3;j++)o.push(I?I[i+j]:i+j)}}else for(let i=a;i<a+n;i+=3){const q=I?I[i]:i;if(den(q))o.push(q,I?I[i+1]:i+1,I?I[i+2]:i+2)}
+  t=Uint32Array.from(o);m.set(k,t);return t};
+ return (q,margen=5)=>{const L=Array.isArray(q)?q:[q],bw=box.clientWidth,bh=box.clientHeight;camSet();CAM.updateMatrixWorld();VP.multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse);
+  // 1. todo lo que hay que dibujar, en puntos de la imagen: triángulos (T) y líneas (S: puntos y medio grueso)
+  const T=[],S=[];let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,ref=null;const cen=new THREE.Vector3();let nc=0;const cab=(x,y,r=0)=>{if(x-r<x0)x0=x-r;if(x+r>x1)x1=x+r;if(y-r<y0)y0=y-r;if(y+r>y1)y1=y+r};
+  // punto de la escena a la imagen; detrás de la cámara no vale
+  const pro=(x,y,z)=>{const e=VP.elements,w=e[3]*x+e[7]*y+e[11]*z+e[15];if(w<1e-4)return null;return [((e[0]*x+e[4]*y+e[8]*z+e[12])/w+1)*bw/2,(1-(e[1]*x+e[5]*y+e[9]*z+e[13])/w)*bh/2,w]};
+  for(const o of L){const c=o.caja,ms=mallas(o);if(o.ref&&!ref)ref=typeof o.ref==='function'?o.ref():o.ref;
+   for(const z of ms){const e=z.me;if(!ref)ref=e;const t=tris(z,c);if(!t.length)continue;const P=e.geometry.attributes.position.array,E=e.matrixWorld.elements,H=new Map(),A=new Float32Array(t.length*2);let ok=true;
+    for(let i=0;i<t.length;i++){let h=H.get(t[i]);if(h===undefined){const p=3*t[i],x=P[p],y=P[p+1],z=P[p+2],X=E[0]*x+E[4]*y+E[8]*z+E[12],Y=E[1]*x+E[5]*y+E[9]*z+E[13],Z=E[2]*x+E[6]*y+E[10]*z+E[14];h=pro(X,Y,Z);H.set(t[i],h);if(h){cab(h[0],h[1]);cen.x+=X;cen.y+=Y;cen.z+=Z;nc++}}if(!h){A[2*i]=NaN;continue}A[2*i]=h[0];A[2*i+1]=h[1]}
+    T.push(A)}
+   if(o.linea){const P=typeof o.linea==='function'?o.linea():o.linea,R=[];for(const p of P){const h=pro(p.x,p.y,p.z);if(!h){R.push(null);continue}const r=Math.max(.6,(o.r||0)*CAM.projectionMatrix.elements[5]*bh/2/h[2]);R.push([h[0],h[1],r]);cab(h[0],h[1],r);cen.add(p);nc++}S.push(R);if(!ref)ref=o.ref||SC}
+   if(c&&!ms.length&&!o.linea){M4.copy(mat4(c.m));if(!ref)ref=c.m.isObject3D?c.m:SC;const [a,b,d,e,f,g]=c.b,C=[];for(let i=0;i<8;i++){V.set(i&1?b:a,i&2?e:d,i&4?g:f).applyMatrix4(M4);const h=pro(V.x,V.y,V.z);if(h){cab(h[0],h[1]);cen.add(V);nc++}C.push(h||[NaN,NaN])}const A=[];for(const [i,j,k,l] of[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]])for(const n of[i,j,k,i,k,l])A.push(C[n][0],C[n][1]);T.push(Float32Array.from(A))}}
+  if(!nc)return {camino:()=>'',puntos:()=>[],vale:()=>false,n:0};cen.multiplyScalar(1/nc);ref=ref||SC;
+  // solo lo que cae cerca de la imagen
+  const mg=margen+4;x0=Math.max(-60,x0-mg);x1=Math.min(bw+60,x1+mg);y0=Math.max(-60,y0-mg);y1=Math.min(bh+60,y1+mg);if(x1<=x0||y1<=y0)return {camino:()=>'',puntos:()=>[],vale:()=>false,n:0};
+  // 2. la rejilla: casillas de k puntos
+  const k=Math.max(1,Math.max(x1-x0,y1-y0)/NMAX),w=Math.ceil((x1-x0)/k)+3,h=Math.ceil((y1-y0)/k)+3,N=w*h;if(G.length<N){G=new Uint8Array(N);F=new Float32Array(N)}else G.fill(0,0,N);
+  const pon=(x,y)=>{if(x>=0&&y>=0&&x<w&&y<h)G[y*w+x]=1},seg=(ax,ay,bx,by,r)=>{const n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)*1.5));for(let i=0;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;if(r<.8)pon(Math.round(x),Math.round(y));else{const a=Math.ceil(r);for(let u=-a;u<=a;u++)for(let v=-a;v<=a;v++)if(u*u+v*v<=r*r+.3)pon(Math.round(x+u),Math.round(y+v))}}};
+  for(const A of T)for(let i=0;i<A.length;i+=6){const ax=(A[i]-x0)/k+1,ay=(A[i+1]-y0)/k+1,bx=(A[i+2]-x0)/k+1,by=(A[i+3]-y0)/k+1,cx=(A[i+4]-x0)/k+1,cy=(A[i+5]-y0)/k+1;if(!(ax===ax&&bx===bx&&cx===cx))continue;
+   const u0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),u1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),v0=Math.max(0,Math.floor(Math.min(ay,by,cy))),v1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));if(u0>u1||v0>v1)continue;
+   if(u1-u0<=2&&v1-v0<=2){pon(Math.round((ax+bx+cx)/3),Math.round((ay+by+cy)/3));pon(Math.round(ax),Math.round(ay));pon(Math.round(bx),Math.round(by));pon(Math.round(cx),Math.round(cy));continue}
+   seg(ax,ay,bx,by,0);seg(bx,by,cx,cy,0);seg(cx,cy,ax,ay,0);const D=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(D)<1e-6)continue;
+   for(let v=v0;v<=v1;v++){let on=false;for(let u=u0;u<=u1;u++){const a=((bx-u)*(cy-v)-(by-v)*(cx-u))/D,b=((cx-u)*(ay-v)-(cy-v)*(ax-u))/D;if(a>=0&&b>=0&&a+b<=1){G[v*w+u]=1;on=true}else if(on)break}}}
+  for(const R of S)for(let i=0;i<R.length;i++){const a=R[i],b=R[Math.min(R.length-1,i+1)];if(a&&b)seg((a[0]-x0)/k+1,(a[1]-y0)/k+1,(b[0]-x0)/k+1,(b[1]-y0)/k+1,(a[2]+b[2])/2/k)}
+  // 3. distancia de cada casilla a la silueta, en casillas (dos pasadas, con los vecinos)
+  const E=1e6;for(let i=0;i<N;i++)F[i]=G[i]?0:E;const q2=Math.SQRT2,q5=Math.sqrt(5);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let d=F[i];if(!d)continue;if(x)d=Math.min(d,F[i-1]+1);if(y){d=Math.min(d,F[i-w]+1);if(x)d=Math.min(d,F[i-w-1]+q2);if(x<w-1)d=Math.min(d,F[i-w+1]+q2);if(x>1)d=Math.min(d,F[i-w-2]+q5);if(x<w-2)d=Math.min(d,F[i-w+2]+q5);if(y>1){if(x)d=Math.min(d,F[i-2*w-1]+q5);if(x<w-1)d=Math.min(d,F[i-2*w+1]+q5)}}F[i]=d}
+  for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;let d=F[i];if(!d)continue;if(x<w-1)d=Math.min(d,F[i+1]+1);if(y<h-1){d=Math.min(d,F[i+w]+1);if(x<w-1)d=Math.min(d,F[i+w+1]+q2);if(x)d=Math.min(d,F[i+w-1]+q2);if(x<w-2)d=Math.min(d,F[i+w+2]+q5);if(x>1)d=Math.min(d,F[i+w-2]+q5);if(y<h-2){if(x<w-1)d=Math.min(d,F[i+2*w+1]+q5);if(x)d=Math.min(d,F[i+2*w-1]+q5)}}F[i]=d}
+  // 4. la línea que está a esa distancia (cuadrados que marchan): tramos sueltos que se van enlazando
+  const iso=margen/k,B=new Map(),lee=(x,y)=>x<0||y<0||x>=w||y>=h?E:F[y*w+x],en=(a,b)=>(iso-a)/(b-a);
+  for(let y=-1;y<h;y++)for(let x=-1;x<w;x++){const a=lee(x,y),b=lee(x+1,y),c=lee(x+1,y+1),d=lee(x,y+1),s=(a<iso?1:0)|(b<iso?2:0)|(c<iso?4:0)|(d<iso?8:0);if(!s||s===15)continue;
+   // lados: 0, arriba; 1, derecha; 2, abajo; 3, izquierda. Se recorren dejando la pieza a la derecha
+   const p=l=>l===0?[x+en(Math.min(a,iso+9),Math.min(b,iso+9)),y,'h'+x+','+y]:l===1?[x+1,y+en(Math.min(b,iso+9),Math.min(c,iso+9)),'v'+(x+1)+','+y]:l===2?[x+en(Math.min(d,iso+9),Math.min(c,iso+9)),y+1,'h'+x+','+(y+1)]:[x,y+en(Math.min(a,iso+9),Math.min(d,iso+9)),'v'+x+','+y];
+   for(const [i,j] of({1:[[3,0]],2:[[0,1]],3:[[3,1]],4:[[1,2]],5:[[3,0],[1,2]],6:[[0,2]],7:[[3,2]],8:[[2,3]],9:[[2,0]],10:[[0,1],[2,3]],11:[[2,1]],12:[[1,3]],13:[[1,0]],14:[[0,3]]})[s]){const u=p(i),v=p(j);B.set(u[2],[u,v])}}
+  const C=[];while(B.size){const k0=B.keys().next().value;let e=B.get(k0);const c=[];let n=0;while(e&&n++<20000){B.delete(e[0][2]);c.push([(e[0][0]-1)*k+x0,(e[0][1]-1)*k+y0]);e=B.get(e[1][2])}if(c.length>5)C.push(c)}
+  const area=c=>{let s=0;for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2},Z=C.map(c=>[c,area(c)]),mx=Math.max(...Z.map(z=>Math.abs(z[1]))),sg=Math.sign((Z.find(z=>Math.abs(z[1])===mx)||[0,1])[1]);
+  const R=Z.filter(z=>Math.sign(z[1])===sg?Math.abs(z[1])>Math.max(30,mx*.004):Math.abs(z[1])>mx*.22).map(z=>{ // se queda con unos pocos puntos y los suaviza
+   let c=z[0];const m=Math.max(1,Math.round(3.2/k)),o=[];for(let i=0;i<c.length;i+=m)o.push(c[i]);for(let v=0;v<2;v++){const L=o.length,s=o.map((p,i)=>{const a=o[(i+L-1)%L],b=o[(i+1)%L];return [(a[0]+2*p[0]+b[0])/4,(a[1]+2*p[1]+b[1])/4]});for(let i=0;i<L;i++)o[i]=s[i]}return o});
+  // 5. pegado a la pieza: cada punto pasa al plano que la corta de frente a la cámara, y de ahí a su grupo
+  const n=new THREE.Vector3();CAM.getWorldDirection(n);const ci=CAM.position.clone(),dz=Math.max(.02,cen.clone().sub(ci).dot(n));I4.copy(ref.matrixWorld).invert();const K=R.map(c=>c.map(([x,y])=>{V.set(x/bw*2-1,1-y/bh*2,.5).unproject(CAM).sub(ci);const t=dz/V.dot(n);return V.multiplyScalar(t).add(ci).clone().applyMatrix4(I4)})),d0=ci.clone().applyMatrix4(I4).sub(cen.clone().applyMatrix4(I4)),W0=bw+'x'+bh;
+  const pun=()=>{camSet();CAM.updateMatrixWorld();VP.multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse).multiply(ref.matrixWorld);const e=VP.elements;return K.map(c=>c.map(p=>{const w=e[3]*p.x+e[7]*p.y+e[11]*p.z+e[15];return [((e[0]*p.x+e[4]*p.y+e[8]*p.z+e[12])/w+1)*box.clientWidth/2,(1-(e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13])/w)*box.clientHeight/2]}))},
+   // curva suave que pasa por los puntos medios
+   cam=()=>pun().map(c=>{const f=v=>v.toFixed(1),l=c.length,m=i=>{const a=c[i%l],b=c[(i+1)%l];return f((a[0]+b[0])/2)+' '+f((a[1]+b[1])/2)};let s='M'+m(l-1);for(let i=0;i<l;i++)s+='Q'+f(c[i][0])+' '+f(c[i][1])+' '+m(i);return s+'Z'}).join('');
+  return {camino:cam,puntos:()=>pun().flat(),n:K.length,ref,cen,
+   // vale mientras se mire la pieza desde casi el mismo sitio y con el mismo tamaño
+   vale(gr=2.5){if(box.clientWidth+'x'+box.clientHeight!==W0)return false;camSet();I4.copy(ref.matrixWorld).invert();V.copy(CAM.position).applyMatrix4(I4).sub(W.copy(cen).applyMatrix4(I4));const a=V.angleTo(d0),z=V.length()/d0.length();return a<gr*Math.PI/180&&z>.94&&z<1.06}}}})();
+/* ================= la ayuda: qué es cada cosa, qué hace y por qué está ahí (prácticas de Cuántica) ================= */
+// Con «Mostrar ayuda», lo que se señala con el ratón (o se toca con el dedo) queda rodeado por un aro, y un recuadro dice qué es, qué hace y por qué está ahí. Se explica lo más pequeño que hay bajo el puntero: el aparato entero, una pieza de dentro, aunque se vea a través de un vidrio, o un mando. Todo sigue funcionando, así que el efecto se ve a la vez que se lee
+// Mismo aspecto que emo_ayu.js; aquí los sitios son volúmenes de la escena, porque casi nada de lo que se explica está en un frente plano
+// Un sitio, en milímetros y en el marco de su aparato: caja, cilindro a lo largo de z, esfera o cable (la curva que devuelve cuTub, en el marco de la escena)
+const aB=(x0,x1,y0,y1,z0,z1)=>({b:[Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),Math.min(z0,z1),Math.max(z0,z1)]}),aC=(x,y,r,z0,z1)=>({c:[x,y],r,z:[Math.min(z0,z1),Math.max(z0,z1)]}),aE=(x,y,z,r)=>({e:[x,y,z],r}),
+ aT=c=>{const n=Math.max(12,Math.round((c.L||c.getLength())/.006)),P=[];for(let i=0;i<=n;i++)P.push(c.getPointAt(i/n));return {P,r:(c.r||.0019)*1000}};
+// G: [{a: nombre del aparato; g: su grupo (o una función que da el grupo o la matriz); m: matriz dentro del grupo; L: [[clave, sitio, título, qué es y qué hace, contexto, opciones]…]}…]
+// un sitio también puede ser {f(x, y, z): si el punto es suyo; o(): puntos de su contorno (m); n: tamaño}
+// opciones. gen: es el aparato entero; vol: se ve a través de algo, basta con que la mirada lo cruce; tras: además se ve a través de todo (lo que dibuja el botón naranja); v(): lo que marca ahora; si(): solo cuando se cumple; g, m: su propio grupo o matriz; n: tamaño con el que compite (mm); k: claves de KEYS de su pieza; cer: solo de cerca, con al menos tantos puntos por milímetro; con: el aro sigue el volumen y no las piezas que hay dentro; de: el aro sigue solo estas piezas (cuerpos); en un aparato entero, o con sil, con su silueta
+// o.pan: {principio del nombre de un deslizador, o del rótulo de un botón, del panel: clave de lo que mueve}
+let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],ID=new Map(),KID=new Map(),v=V3(),NO={};let on=false,act=null,PT=null,CO=null,cam='',tm=0,th=0,pos=null,H0=null,dedo=false,AYM=null,vw=false,AN=null;
+ for(const q of G)for(const [id,f,t,d,cx,p] of q.L){const z=Object.assign({id,a:q.a,t,d,cx,G:q},f,p||{});z.n=z.n??(z.P?1:z.b?Math.sqrt(Math.max((z.b[1]-z.b[0])*(z.b[3]-z.b[2]),(z.b[1]-z.b[0])*(z.b[5]-z.b[4]),(z.b[3]-z.b[2])*(z.b[5]-z.b[4]))):z.c?Math.sqrt(Math.max(Math.PI*z.r*z.r,2*z.r*(z.z[1]-z.z[0]))):z.r*1.77);if(z.gen)z.n+=1e4;Z.push(z);ID.set(id,z);for(const k of[].concat(z.k||[]))KID.set(k,id)}
+ /* ----- el botón, el aro y el recuadro ----- */
+ const bt=document.createElement('button');bt.type='button';bt.id='ayuBtn';bt.className='fbtn tog';bt.setAttribute('aria-pressed','false');bt.setAttribute('aria-label','Mostrar ayuda');
+ bt.innerHTML='<svg width="21" height="19" viewBox="0 0 21 19" aria-hidden="true"><path d="M4 1.4 H17 a2.6 2.6 0 0 1 2.6 2.6 V11 a2.6 2.6 0 0 1 -2.6 2.6 H10 L6.2 17.2 V13.6 H4 a2.6 2.6 0 0 1 -2.6 -2.6 V4 a2.6 2.6 0 0 1 2.6 -2.6 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 5.7 a2 2 0 1 1 3 1.8 c-.7 .4 -1 .7 -1 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="9.6" y="10.1" width="1.8" height="1.8" rx=".9" fill="currentColor"/></svg><span class="two"><i>Mostrar<br></i>ayuda</span>';
+ const sv=document.createElementNS(SV,'svg'),ca=document.createElement('div'),pi=document.createElement('div');sv.setAttribute('class','ayr');sv.setAttribute('aria-hidden','true');
+ sv.innerHTML='<defs><mask id="aym" maskUnits="userSpaceOnUse" x="-99" y="-99" width="5000" height="4000"><rect x="-99" y="-99" width="5000" height="4000" fill="#fff"/><path class="q"/></mask></defs><path class="h"/><path class="c"/><g mask="url(#aym)"><path class="k h"/><path class="k c"/><path class="k h"/></g>';
+ const [a1,a2]=[...sv.children].slice(1),kq=sv.querySelector('.q'),KK=[...sv.querySelectorAll('.k')];ca.className='ayu';ca.setAttribute('role','note');ca.setAttribute('aria-live','polite');pi.className='ayi';
+ const tac=()=>matchMedia('(hover:none)').matches;pi.textContent=(o.ini||['Pon el ratón sobre cualquier parte del montaje y verás qué es y qué hace.','Toca cualquier parte del montaje y verás qué es y qué hace.'])[tac()?1:0];
+ // el recuadro lleva dentro todos los textos, uno encima de otro, y enseña el que toca: así mide siempre lo mismo
+ const nb=s=>s.replace(/(\d) (?=[°a-zA-ZµΩ%]{1,4}\b)/g,'$1\u00a0').replace(/([=≈×]) /g,'$1\u00a0'),preg=s=>s.replace(/^¿[^?]*\?/,q=>'<b class="q">'+q+'</b>');
+ for(const z of Z){const e=document.createElement('div');e.innerHTML='<div class="ap"><b>'+z.t+'</b><em></em>'+(z.v||z.gen||z.a===z.t?'':'<span>'+z.a+'</span>')+'</div><p>'+nb(z.d)+'</p>'+(z.cx?'<p class="cx">'+preg(nb(z.cx))+'</p>':'');NO[z.id]=e;ca.appendChild(e)}
+ box.append(sv,pi,ca);
+ // en el ordenador, al lado del botón naranja; en el móvil, solo con su dibujo y arriba a la derecha, para que la fila de la izquierda no pase del centro y el montaje siga igual de grande
+ const cabeB=()=>{const m=PM(),b=$('#augBtn')||$('#vwBtn'),q=$('#rstBtn');if(m){if(q.previousSibling!==bt)q.parentNode.insertBefore(bt,q)}else if(b.nextSibling!==bt)b.parentNode.insertBefore(bt,b.nextSibling);bt.classList.toggle('corta',m);if(m||!bt.offsetParent)return;const Y=[...bt.parentNode.children].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()),y0=Math.min(...Y.map(q=>q.top));bt.classList.toggle('corta',Y.some(q=>q.top>y0+q.height*.7))};cabeB();addEventListener('resize',cabeB);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cabeB);fitV0=(f=>()=>{cabeB();return f()})(fitV0);
+ /* ----- los sitios, en la escena ----- */
+ const M_=z=>{let g=z.g||z.G.g;if(typeof g==='function')g=g();const m=g?g.isMatrix4?g:g.matrixWorld:null,w=z._m||(z._m=new THREE.Matrix4());m?w.copy(m):w.identity();const k=z.m||z.G.m;if(k)w.multiply(k);return w},
+  hay=z=>{if(z.si&&!z.si())return false;let g=z.g||z.G.g;if(typeof g==='function')g=g();if(!g)return !!z.P;for(let q=g.isMatrix4?null:g;q;q=q.parent)if(!q.visible)return false;return true},
+  IM=new THREE.Matrix4(),inv=z=>{IM.copy(M_(z));IM.invert?IM.invert():IM.getInverse(IM.clone());return IM},
+  den=(z,x,y,w,e)=>z.f?z.f(x,y,w):z.b?x>z.b[0]-e&&x<z.b[1]+e&&y>z.b[2]-e&&y<z.b[3]+e&&w>z.b[4]-e&&w<z.b[5]+e:z.c&&z.z?Math.hypot(x-z.c[0],y-z.c[1])<z.r+e&&w>z.z[0]-e&&w<z.z[1]+e:z.e?Math.hypot(x-z.e[0],y-z.e[1],w-z.e[2])<z.r+e:false,
+  // tramo del rayo que cae dentro (metros desde la cámara)
+  cru=(z,I)=>{const e=I.elements,O=ray.ray.origin,D=ray.ray.direction,a=[0,1,2].map(i=>(e[i]*O.x+e[4+i]*O.y+e[8+i]*O.z+e[12+i])*1000),d=[0,1,2].map(i=>(e[i]*D.x+e[4+i]*D.y+e[8+i]*D.z)*1000);let t0=0,t1=1e9;const tro=(i,p,q)=>{if(Math.abs(d[i])<1e-9){if(a[i]<p||a[i]>q)t1=-1;return}let u=(p-a[i])/d[i],w=(q-a[i])/d[i];if(u>w)[u,w]=[w,u];t0=Math.max(t0,u);t1=Math.min(t1,w)},cua=(A,B,C)=>{const k=B*B-A*C;if(A<1e-9||k<0){if(C>0)t1=-1;return}const s=Math.sqrt(k);t0=Math.max(t0,(-B-s)/A);t1=Math.min(t1,(-B+s)/A)};
+   if(z.b)for(let i=0;i<3;i++)tro(i,z.b[2*i],z.b[2*i+1]);else if(z.z){const x=a[0]-z.c[0],y=a[1]-z.c[1];cua(d[0]*d[0]+d[1]*d[1],x*d[0]+y*d[1],x*x+y*y-z.r*z.r);tro(2,...z.z)}else if(z.e){const q=a.map((s,i)=>s-z.e[i]);cua(d[0]**2+d[1]**2+d[2]**2,q[0]*d[0]+q[1]*d[1]+q[2]*d[2],q[0]**2+q[1]**2+q[2]**2-z.r*z.r)}return t1>t0?[t0,t1]:null},
+  // un cable: a qué distancia de la cámara pasa la mirada por él (m), si lo roza a menos de tol puntos de la imagen; las piezas de los cables no se tocan con el ratón (sinTocar)
+  rac=(z,tol)=>{const O=ray.ray.origin,D=ray.ray.direction,P=z.P,k=2*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight*tol;let m=null,g=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,wx=a.x-O.x,wy=a.y-O.y,wz=a.z-O.z,A=ux*ux+uy*uy+uz*uz||1e-12,B=ux*D.x+uy*D.y+uz*D.z,d=ux*wx+uy*wy+uz*wz,e=D.x*wx+D.y*wy+D.z*wz,q=A-B*B,s=cl(q>1e-12?(B*e-d)/q:0,0,1),t=e+s*B;if(t<=0)continue;const l=Math.hypot(wx+ux*s-D.x*t,wy+uy*s-D.y*t,wz+uz*s-D.z*t),h=z.r/1000+k*t;if(l<h&&(m===null||t<m)){m=t;g=l}}return m},
+  ve=q=>{for(;q;q=q.parent)if(!q.visible)return false;return true};
+ // puntos de la imagen por milímetro, donde está el sitio: los detalles (cer) solo se explican de cerca; de lejos, el aparato
+ const esc=z=>{const m=M_(z).elements;return box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*Math.max(.05,CAM.position.distanceTo(v.set(m[12],m[13],m[14]))))/1000};
+ // lo más pequeño que hay en un punto de la imagen: h, lo primero opaco que toca la mirada
+ const cand=(x,y)=>{if(!AYM)AYM=PICK.filter(q=>!q.userData.pick);setRay({clientX:x,clientY:y});let h=null;for(const q of ray.intersectObjects(AYM,false))if(ve(q.object)){h=q;break}{const p=ray.ray.origin,d=ray.ray.direction;if(p.y>0&&d.y<0){const t=-p.y/d.y,X=p.x+d.x*t,W=p.z+d.z*t;if(X>TBL.x0&&X<TBL.x1&&W>TBL.z0&&W<TBL.z1&&(!h||h.distance>t-.0015))h={distance:t,point:V3(X,0,W),mesa:1}}}
+   const T=h?h.distance+.0025:1e9;let b=null,tc=0;for(const z of Z){if(b&&z.n>=b.n&&!z.P||!hay(z))continue;if(z.P){const t=rac(z,1.5);if(t!==null&&t<T+.004&&(!b||!b.P||t<tc)){b=z;tc=t}continue}if(b&&b.P)continue;if(z.cer&&esc(z)<z.cer)continue;const I=inv(z);if(z.vol){const c=cru(z,I);if(c&&(z.tras||c[0]<T))b=z;continue}if(!h||h.mesa)continue;v.copy(h.point).applyMatrix4(I);if(den(z,v.x*1000,v.y*1000,v.z*1000,1.2))b=z}return b},
+  px=p=>{v.copy(p).project(CAM);return [(v.x+1)/2*box.clientWidth,(1-v.y)/2*box.clientHeight,v.z]},
+  // con el dedo, o si se roza por fuera: lo pequeño que quede a menos de tol puntos y se vea
+  que=(X,Y,tol)=>{const a=cand(X,Y);if(a&&!a.gen&&(tol<6||a.n<30)||!tol)return a;const b=box.getBoundingClientRect(),x=X-b.left,y=Y-b.top,L=[];camSet();CAM.updateMatrixWorld();
+   for(const z of Z){if(z.gen||!hay(z)||z.cer&&esc(z)<z.cer||a&&!a.gen&&z.n>=a.n)continue;let d=1e9,p=null;if(z.P){for(const q of z.P){const w=px(q),e=Math.hypot(w[0]-x,w[1]-y);if(w[2]<1&&e<d){d=e;p=w}}d-=2}else{const Q=z.o?z.o():pf(z),m=M_(z);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,ma=false;for(const q of Q){const w=px(q.clone().applyMatrix4(m));if(w[2]>1){ma=true;break}x0=Math.min(x0,w[0]);x1=Math.max(x1,w[0]);y0=Math.min(y0,w[1]);y1=Math.max(y1,w[1])}if(ma)continue;p=[(x0+x1)/2,(y0+y1)/2];d=Math.hypot(Math.max(0,Math.abs(x-p[0])-(x1-x0)/2),Math.max(0,Math.abs(y-p[1])-(y1-y0)/2));if((x1-x0)*(y1-y0)>9e3)continue}if(d<tol)L.push([d+z.n*.01,z,p])}
+   L.sort((p,q)=>p[0]-q[0]);for(const [,z,p] of L.slice(0,4))if(cand(p[0]+b.left,p[1]+b.top)===z)return z;return a};
+ /* ----- el aro ----- */
+ // Los puntos que perfilan un sitio: de las piezas que quedan dentro, los que más sobresalen en 150 direcciones; si no hay ninguna, los del propio volumen
+ const DIR=Array.from({length:150},(_,i)=>{const y=1-2*(i+.5)/150,r=Math.sqrt(1-y*y),a=i*2.39996;return [r*Math.cos(a),y,r*Math.sin(a)]}),
+  suyo=z=>{const R=[];if(z.b)for(let i=0;i<8;i++)R.push(V3(z.b[i&1],z.b[2+(i>>1&1)],z.b[4+(i>>2&1)]));else if(z.z)for(const w of z.z)for(let i=0;i<28;i++)R.push(V3(z.c[0]+z.r*Math.cos(i*Math.PI/14),z.c[1]+z.r*Math.sin(i*Math.PI/14),w));else for(const d of DIR)R.push(V3(z.e[0]+z.r*d[0],z.e[1]+z.r*d[1],z.e[2]+z.r*d[2]));return R},
+  cuerpos=z=>z.de&&[].concat(typeof z.de==='function'?z.de():z.de).flatMap(b=>b.casters||(b.B&&b.B.casters)||(b.isMesh?[b]:(L=>{b.traverse(q=>{if(q.isMesh)L.push(q)});return L})([]))),
+  pf=z=>{if(z.Q)return z.Q;if(!AYM)AYM=PICK.filter(q=>!q.userData.pick);let n=0;const B=new Float64Array(150).fill(-1e9),W=new Array(150),I=inv(z).clone(),T=new THREE.Matrix4();const SU=cuerpos(z);if(!z.con)for(const q of SU||AYM){if(!ve(q)||!q.layers.mask||q.userData.paso)continue;T.multiplyMatrices(I,q.matrixWorld);const e=T.elements,g=q.geometry,A=g.attributes.position.array;if(!g.boundingSphere)g.computeBoundingSphere();{const c=g.boundingSphere.center,k=g.boundingSphere.radius*1000+2,x=(e[0]*c.x+e[4]*c.y+e[8]*c.z+e[12])*1000,y=(e[1]*c.x+e[5]*c.y+e[9]*c.z+e[13])*1000,w=(e[2]*c.x+e[6]*c.y+e[10]*c.z+e[14])*1000;if(!den(z,x,y,w,k))continue}
+    for(let i=0;i<A.length;i+=3){const x=(e[0]*A[i]+e[4]*A[i+1]+e[8]*A[i+2]+e[12])*1000,y=(e[1]*A[i]+e[5]*A[i+1]+e[9]*A[i+2]+e[13])*1000,w=(e[2]*A[i]+e[6]*A[i+1]+e[10]*A[i+2]+e[14])*1000;if(!den(z,x,y,w,.3))continue;n++;for(let j=0;j<150;j++){const d=DIR[j],s=x*d[0]+y*d[1]+w*d[2];if(s>B[j]){B[j]=s;W[j]=[x,y,w]}}}}
+   const R=n>7?[...new Set(W.map(p=>p.map(q=>q.toFixed(2)).join()))].map(s=>V3(...s.split(',').map(Number))):suyo(z);return z.Q=R.map(p=>p.multiplyScalar(.001))},
+  cie=P=>{P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const f=Q=>{const R=[];for(const p of Q){while(R.length>1&&(R[R.length-1][0]-R[R.length-2][0])*(p[1]-R[R.length-2][1])-(R[R.length-1][1]-R[R.length-2][1])*(p[0]-R[R.length-2][0])<=0)R.pop();R.push(p)}R.pop();return R};return f(P).concat(f(P.reverse()))},
+  CIR=Array.from({length:14},(_,i)=>[Math.cos(i*Math.PI/7),Math.sin(i*Math.PI/7)]),
+  // contorno cerrado del sitio, con 5 puntos de aire; lo muy pequeño lleva más, para que se vea
+  aro=z=>{const m=M_(z),P=[],Q=z.o?z.o():pf(z);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of Q){const w=px(q.clone().applyMatrix4(m));if(w[2]>1||!isFinite(w[0]))return null;P.push(w);x0=Math.min(x0,w[0]);x1=Math.max(x1,w[0]);y0=Math.min(y0,w[1]);y1=Math.max(y1,w[1])}const g=Math.max(5,11-Math.min(x1-x0,y1-y0)/2),R=[];for(const p of cie(P))for(const c of CIR)R.push([p[0]+g*c[0],p[1]+g*c[1]]);return cie(R)},
+  // el contorno de un aparato entero, o de una pieza que lo pida (sil): su silueta, con sus entrantes (sila, de fai_sil.js). Mientras se gira la vista va pegado a la pieza, y se rehace de vez en cuando. Lo demás se rodea con la forma más sencilla que lo encierra
+  cont=z=>{const mv=!!(fly||mode),t=performance.now();if(CO&&CO.z===z&&(CO.s.vale(mv?7:2.5)||mv&&t-CO.t<140))return CO.s;let g=z.g||z.G.g;if(typeof g==='function')g=g();const s=sila({mallas:()=>cuerpos(z).filter(q=>{if(!ve(q)||!q.layers.mask||q.userData.paso)return false;if(q.userData.lod)q.geometry.userData.lod=q.userData.lod;return true}),ref:g&&g.isObject3D?g:SC},5);CO=s.n?{z,s,t}:null;return CO&&s},
+  linea=z=>{const P=[];for(const q of z.P){const w=px(q);if(w[2]<1)P.push(w)}return P},tr=P=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+ /* ----- dónde va el recuadro ----- */
+ // Donde menos tape: se prueban las esquinas, los costados y el centro de arriba y de abajo, más ancho o más estrecho; nunca encima de lo que se explica, ni del panel, ni de los botones. Mientras valga, no se mueve de ahí
+ const toca=(p,m,r)=>p[0]>r[0]-m&&p[0]<r[0]+r[2]+m&&p[1]>r[1]-m&&p[1]<r[1]+r[3]+m,choca=(a,b,m)=>a[0]<b[0]+b[2]+m&&a[0]+a[2]>b[0]-m&&a[1]<b[1]+b[3]+m&&a[1]+a[3]>b[1]-m,
+  mide=w=>{ca.style.width=w+'px';return ca.offsetHeight},
+  estorbo=()=>{const b=box.getBoundingClientRect(),R=[];for(const e of[...document.querySelectorAll('.ctls .ctl>*'),mcBox]){if(!e.offsetParent)continue;const q=e.getBoundingClientRect(),r=[q.left-b.left,q.top-b.top,q.width,q.height];if(q.width&&choca(r,[0,0,b.width,b.height],0))R.push(r)}return R},
+  // AN: el ancho, que se elige una vez para cada tamaño de la ventana
+  sitios=w=>{const W=box.clientWidth,H=box.clientHeight,O=estorbo(),m=PM()?6:10,R=[],h=mide(w);if(h>H-2*m)return R;for(const [i,x] of[m,W-m-w,(W-w)/2].entries())for(const [j,y] of[H-m-h,m,(H-h)/2].entries()){if(i===2&&j===2)continue;let r=[x,y,w,h];for(let k=0;k<3;k++){const q=O.find(q=>choca(r,q,7));if(!q)break;r=[r[0],j===1||j===2&&q[1]+q[3]/2<H/2?q[1]+q[3]+8:q[1]-8-h,w,h]}if(r[1]<m-.5||r[1]+h>H-m+.5||O.some(q=>choca(r,q,6)))continue;R.push({r,p:[0,.01,.02][i]+[0,.02,.05][j]})}return R},
+  dentroP=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c},
+  // los aparatos, vistos desde aquí: lo que ocupa cada uno en la imagen
+  siluetas=()=>{const R=[];for(const z of Z)if(z.gen&&hay(z)){const m=M_(z),P=[];let mal=false;for(const q of pf(z)){const w=px(q.clone().applyMatrix4(m));if(w[2]>1){mal=true;break}P.push(w)}if(!mal)R.push(cie(P))}return R},
+  // lo que tapa: parte de los aparatos y, sobre todo, lo que se está explicando
+  coste=(r,N)=>{let c=0,n=0;if(PT){const z=ID.get(act);let d=0;if(z.P){for(const p of PT)if(toca(p,8,r))d++;d/=PT.length}else if(PT.some(p=>toca(p,8,r))||dentroP(r[0]+r[2]/2,r[1]+r[3]/2,PT)){let k=0,t=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of PT){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}for(let i=0;i<9;i++)for(let j=0;j<9;j++){const x=x0+(x1-x0)*(i+.5)/9,y=y0+(y1-y0)*(j+.5)/9;if(dentroP(x,y,PT)){t++;if(toca([x,y],4,r))k++}}d=Math.max(.02,k/Math.max(1,t))}if(d)c+=z.gen||z.P||z.n>150?.25+4*d:20+20*d}
+   if(N.length){for(let i=0;i<16;i++)for(let j=0;j<8;j++){const x=r[0]+r[2]*(i+.5)/16,y=r[1]+r[3]*(j+.5)/8;if(N.some(P=>dentroP(x,y,P)))n++}c+=n/128}return c},
+  pon=q=>{pos=q;ca.style.cssText='width:'+q.r[2]+'px;left:'+q.r[0]+'px;top:'+q.r[1]+'px'},
+  // fijo: solo se cambia de sitio si tapa lo que se explica
+  coloca=fijo=>{if(!on||act===null||!box.clientWidth||WIN)return;if(fijo&&pos&&coste(pos.r,[])<.25)return;const N=siluetas(),W=box.clientWidth,m=PM()?6:10,mejor=w=>{let b=null;for(const q of sitios(w)){const c=coste(q.r,N)+q.p-(pos&&Math.abs(pos.r[0]-q.r[0])+Math.abs(pos.r[1]-q.r[1])<4?.12:0);if(!b||c<b.k)b=Object.assign(q,{k:c})}return b};
+   if(!AN||AN[0]!==W||AN[1]!==box.clientHeight){let b=null;for(const w of(W<470?[W-2*m]:[560,500,460,420,380,340]).filter(w=>w<=W-2*m)){const q=mejor(w),c=q&&q.k*q.r[2]*q.r[3]/66000+Math.abs(w-(W>1100?520:460))*.0002;if(q&&(!b||c<b[0]))b=[c,w]}AN=[W,box.clientHeight,b?b[1]:Math.min(460,W-2*m)]}
+   let b=mejor(AN[2]);if(!b){const w=AN[2],h=mide(w);b={r:[m,Math.max(m,box.clientHeight-m-h),w,h]}}pon(b);cam=''},
+  // en cada imagen: el aro sigue a la pieza, y se pone al día lo que marca
+  sigue=()=>{const w=!!WIN;if(w!==vw){vw=w;for(const e of[ca,sv,pi])e.classList.toggle('ven',w);cam=''}if(!on||act===null||w)return;const z=ID.get(act),s=z.v&&hay(z)?z.v():'',e=NO[act].querySelector('em');if(e._s!==s){e._s=s;e.innerHTML=s}const c=CAM.matrixWorld.elements,q=z.P?null:M_(z).elements,k=[...c,...(q||[])].map(x=>x.toFixed(5)).join()+CAM.aspect.toFixed(4)+act+box.clientHeight+(hay(z)?1:0);if(k===cam&&!z.o)return;const gira=cam&&cam.split(',').slice(0,15).join()!==k.split(',').slice(0,15).join();cam=k;if(gira){clearTimeout(tm);tm=setTimeout(()=>{if(!on||act===null)return;CO=cam=null;sigue();coloca(true)},260)}
+   sv.setAttribute('viewBox','0 0 '+box.clientWidth+' '+box.clientHeight);let d='',l='';if(!hay(z))PT=null;else if(z.P){PT=linea(z);l=PT.length>1?tr(PT):'';const i=z.P[z.P.length>>1].distanceTo(CAM.position),t=2*z.r/1000*box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*Math.max(.05,i));[15.2,12.4,6.8].forEach((g,j)=>KK[j].style.strokeWidth=(t+g).toFixed(1));kq.style.strokeWidth=(t+4).toFixed(1)}else{const s=(z.gen||z.sil)&&z.de&&cont(z);if(s){d=s.camino();const P=s.puntos();PT=P.length>2?cie(P):null}else{PT=aro(z);d=PT?tr(PT)+'Z':''}}a1.setAttribute('d',d);a2.setAttribute('d',d);for(const q of[kq,...KK])q.setAttribute('d',l)},
+  va=(id,fijo=true)=>{if(!on)return;const z=ID.get(id);if(!z){id=null}if(id!==act){if(act!==null)NO[act].classList.remove('v');act=id;if(id!==null)NO[id].classList.add('v');ca.classList.toggle('on',id!==null);pi.classList.toggle('on',id===null)}cam='';if(id===null){PT=null;for(const q of[a1,a2,kq,...KK])q.setAttribute('d','');return}camSet();CAM.updateMatrixWorld();sigue();coloca(fijo);sigue()},
+  dePan=t=>{const r=t.closest&&(t.closest('.msl')||t.closest('.mmbtn'));if(!r||!o.pan)return null;const i=r.querySelector('input'),s=((i&&i.getAttribute('aria-label'))||r.textContent||'').trim();for(const k in o.pan)if(s.startsWith(k))return typeof o.pan[k]==='function'?o.pan[k]():o.pan[k];return null},
+  luego=f=>{clearTimeout(th);th=setTimeout(()=>{if(on)f()},100)};
+ insDraw=(f=>(...a)=>{const r=f(...a);sigue();return r})(insDraw);
+ // lo que el panel ilumina en azul lo explica la ayuda
+ HL.show=(f=>k=>{if(on&&KID.has(k)){va(KID.get(k));return}f(k)})(HL.show);
+ // con la ayuda puesta, las ventanitas de lectura se retiran: su sitio es para el recuadro
+ rectIn=(f=>(el,br,b)=>on&&el.closest('.pin.lect')?{x:0,y:0,w:0,h:0}:f(el,br,b))(rectIn);
+ /* ----- con qué se elige ----- */
+ // el ratón, al pararse encima de algo (también de un mando del panel); un toque; y al empezar a mover un mando. Un toque donde no hay nada la deja como al principio
+ hover=(f=>e=>{f(e);if(on&&e.pointerType!=='touch'){const x=e.clientX,y=e.clientY;luego(()=>{const z=que(x,y,4);if(z)va(z.id)})}})(hover);
+ box.addEventListener('pointerdown',e=>{clearTimeout(th);dedo=e.pointerType==='touch';H0=null;if(!on||PTR.size>1||!down||WIN)return;H0={x:e.clientX,y:e.clientY,t:dedo,a:act};if(mode==='obj'){const z=que(H0.x,H0.y,dedo?14:4);if(z)va(z.id)}});
+ box.addEventListener('pointerup',e=>{const q=H0;H0=null;if(!on||!q||PTR.size||WIN||Math.hypot(e.clientX-q.x,e.clientY-q.y)>6)return;const z=que(q.x,q.y,q.t?14:4);if(z||q.t)va(z?z.id:null)});box.addEventListener('pointerleave',()=>clearTimeout(th));
+ mcBox.addEventListener('pointerover',e=>{if(!on||e.pointerType==='touch')return;const id=dePan(e.target);if(id)luego(()=>va(id))});mcBox.addEventListener('pointerleave',()=>clearTimeout(th));mcBox.addEventListener('pointerdown',e=>{if(!on)return;const id=dePan(e.target);if(id)va(id)},true);
+ // con el dedo, el primer toque explica y el segundo, sobre lo mismo, usa la pieza (igual que en tfe_ayu.js)
+ let solo=false;box.addEventListener('pointerup',e=>{solo=false;if(!on||!down||down.moved||!H0||PTR.size>1||e.pointerType!=='touch'||WIN)return;const z=que(e.clientX,e.clientY,14);if(z&&z.id!==H0.a){solo=true;down.k=null}},true);unToque=(f=>g=>{if(solo){solo=false;return}f(g)})(unToque);
+ new ResizeObserver(()=>{if(on)setTimeout(()=>{pos=null;AN=null;coloca(false);cam='';sigue()},60)}).observe(box);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{AN=null;if(on)coloca(false)});
+ const pone=x=>{on=!!x;document.body.classList.toggle('ayuda',on);bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);sv.classList.toggle('on',on);clearTimeout(th);clearTimeout(tm);if(on){pos=null;act='';NO['']=NO['']||document.createElement('i');va(null)}else{if(act)NO[act].classList.remove('v');act=null;PT=null;ca.classList.remove('on');pi.classList.remove('on');for(const q of[a1,a2,kq,...KK])q.setAttribute('d','')}invalidate()};
+ bt.onclick=()=>pone(!on);addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&!WIN&&$('#dlg').hidden)pone(false)});
+ return {va,pon:pone,que:(x,y,t=0)=>{const z=que(x,y,t);return z&&z.id},Z,ID,px,M:M_,pf,hay,coloca,get on(){return on},get act(){return act},get pos(){return pos},get aro(){return PT},el:ca}}
+/* ================= la ayuda: los sitios de los aparatos que salen en varias prácticas ================= */
+// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más. Lo que se ve a simple vista (pilotos, interruptores, entradas de la red, soportes) no se explica, y de lo que no se usa solo se dice eso
+const ayNO='En esta práctica no se usa.';
+// cables: g, el grupo en el que están (cada disposición tiene el suyo); L: [[clave, curva, título, texto, contexto]…]
+const ayCab=(g,L,a='Cables')=>({a,g,L:L.filter(q=>q[1]).map(([id,c,...q])=>[id,aT(c),...q])});
+// el alcance elegido en un polímetro, como se dice
+const ayAlc=i=>{const p=PDI[i],n=p.lab.replace(/[mk]/,'');return p.fn==='OHM'?n+(p.lab==='2k'?' kΩ':' Ω'):n+' '+(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓')};
+// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
+const ayUNO='Si solo aparece un 1 a la izquierda, la lectura no cabe en ese alcance.';
+const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
+ [id,aB(-50,50,-3,182,-90,44),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
+ [id+'S',aC(0,76.8,44,34,56),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
+ ...(q.A?[[id+'A',aB(-40,-2,9.5,27,33,100),...q.A]]:[])]});
+const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
+// amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; mc, ze, gc, tc: [texto, contexto] de cada mando; in, gn, op: [título, texto, contexto] de sus bornes; k: claves de los mandos
+const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
+ [id,aB(-100,100,-10,165,-140,24),'Amplificador de medida',q.d,q.c,{gen:1,de:()=>[A.B,A.btn.B,...Object.values(A.k).map(k=>k.B)]}],
+ [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva',...q.mc,{k:q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
+ [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k.zero,de:()=>A.k.zero.B}],
+ [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
+ [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo',...q.tc,{k:q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
+ [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada',ayNO,'Solo actúa en el modo «Electrómetro»: quita la carga que haya quedado en la entrada.'],
+ [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial',ayNO,'Es la entrada del modo «Electrómetro».'],
+ [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op]]});
+// el botón negro del frente de las fuentes: no es el interruptor. n: lo que lleva escrito
+const ayFus=n=>['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
+// fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: [texto, contexto] de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos
+const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
+ [id,aB(-100,100,-10,165,-140,24),'Fuente de alimentación',q.d,q.c,{gen:1,de:()=>[F.B,F.btn.B,F.k[0].B,F.k[1].B]}],
+ [id+'6',aB(-79.6,-42.4,18.4,35.6,-1,62),...q.f6],[id+'2',aC(-31,27,8.6,-1,62),...q.f12],[id+'p',aC(30.5,27,8.6,-1,94),...q.fp],[id+'n',aC(50,27,8.6,-1,62),...q.fn],
+ [id+'V',aC(FMA[0][0],FMA[0][1],17,-1,20),'Mando de la tensión',...q.kv,{k:q.k.v,de:()=>F.k[0].B,v:()=>q.u().toFixed(2).replace('.',',')+' V'}],
+ [id+'A',aC(FMA[1][0],FMA[1][1],17,-1,20),'Límite de corriente',...q.ka,{k:q.k.a,de:()=>F.k[1].B,v:()=>q.i().toFixed(2).replace('.',',')+' A'}],
+ [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus('0.3')]]});
+// reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: [texto, contexto] del cursor; e, w, f: sus bornes; k: su clave
+const ayRhe=(R,id,q)=>[{a:'Reóstato',g:R.g,L:[
+ [id,aB(-50,50,-1,156,-404,4),'Reóstato',q.d,q.c,{gen:1,de:()=>[R.B,R.C],k:q.k}],
+ [id+'E',aC(-5,27,10,-8,66),...q.e],[id+'W',aC(10,123.5,10,-8,66),...q.w],[id+'F',aC(-5,27,10,-470,-396),...q.f],
+ [id+'T',aC(29,27,9,-8,20),'Toma de tierra',ayNO,'']]},
+ {a:'Reóstato',g:R.cg,L:[[id+'C',aB(-25,25,151.5,174,-26,26),'Cursor',...q.cu,{k:q.k+'c',de:()=>R.C}]]}];
 /* ================= el banco, con el láser y los dos discos ================= */
 // Jinetes: el láser, el disco portalentes y el disco portadiafragmas
 const XLA=XB-.200,XLE=XB-.030,EXIT=XLA+.106;
@@ -1803,7 +2019,7 @@ function ventana(o){const card=$('.left .card'),e=document.createElement('div'),
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; wheel(q, h, e): muescas de la rueda; dbl: [punto, distancia, giro, altura] de la vista de cerca
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; wheel(q, h, e): muescas de la rueda; dbl: [punto, distancia, giro, altura] de la vista de cerca; dcl: ver «el doble clic», más abajo
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
@@ -1836,13 +2052,16 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();const h=e.ctrlKey?null:pick(e),q=-cl((e.deltaMode===1?e.deltaY*33:e.deltaY)/100,-1,1),K=h&&KEYS[h.object.userData.k];
  if(K&&K.wheel){K.wheel(q,h,e);return}
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();const nd=cl(dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)),.05,7);zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
+// El doble clic acerca la vista donde no hay nada que pulsar. Encima de una tecla, un botón, un mando o cualquier pieza que responda a un toque, dos pulsaciones seguidas son dos pulsaciones y la vista no se mueve (Rubén, 25 dic 2026, para todas las prácticas). Cuenta dónde cayó cada una de las dos: la primera puede haberse llevado la pieza
+// KEYS[k].dcl, para lo que no sigue esa regla: 1, o h=>… que lo diga, si ahí el doble clic sí acerca (la caja de un cronómetro, que responde a un toque pero no es un botón); 0, un mando que solo se arrastra, sin toque: tampoco acerca
+// Con el dedo, lo que en la imagen mide menos de 30 puntos no se puede pulsar a propósito: si la vista no está ya de cerca, dos toques la acercan
 const DCL=[],dclSi=(k,h)=>{const K=k&&KEYS[k];return !K||(K.dcl===undefined?!K.tap:!!(typeof K.dcl==='function'?K.dcl(h):K.dcl))},
  dclCerca=()=>!!zb&&(fly?fly.b.tg:TG).distanceTo(zb.tg)<Math.max(.05,zb.d*.5)&&(fly?fly.b.dist:dist)<zb.d*1.7,
  dclMide=k=>{let m=0;const p=V3();for(const q of PICK){if(q.userData.k!==k)continue;const g=q.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,X=[],Y=[];for(let i=0;i<8;i++){p.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(q.matrixWorld).project(CAM);X.push(p.x);Y.push(p.y)}m=Math.max(m,Math.min((Math.max(...X)-Math.min(...X))*box.clientWidth,(Math.max(...Y)-Math.min(...Y))*box.clientHeight)/2)}return m},
  dclToma=(k,h,e)=>{DCL.push([dclSi(k,h)||e.pointerType==='touch'&&!dclCerca()&&dclMide(k)<30,e.clientX,e.clientY]);if(DCL.length>2)DCL.shift()};
 // dclPon({k: dcl…}): para varias piezas a la vez
 const dclPon=o=>{for(const k in o)if(KEYS[k])KEYS[k].dcl=o[k]};
-box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30)){return}
+box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30))return;
  const h=pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
@@ -2006,12 +2225,55 @@ mcSl(()=>({l:()=>'Pantalla',n:'Distancia de la pantalla',a:AMN,b:AMX,s:.5,f:1,g:
 const IP='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><rect x="1.200" y="1.200" width="10.600" height="10.600" rx="1.400" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M4.600 1.500v10M8.400 1.500v10M1.500 6.500h10" stroke="currentColor" stroke-width=".9" opacity=".75"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  IL='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M4.500 9.600c0-1.300-1.900-2.200-1.900-4.700a3.900 3.900 0 0 1 7.800 0c0 2.500-1.900 3.400-1.900 4.700z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/><path d="M4.700 11.400h3.600M5.300 13h2.400" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>';
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IP+'<span>Ver la pantalla</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IL+'<span>'+(S.lz?'Apagar la luz':'Encender la luz')+'</span>',on:()=>setLz(!S.lz)}]);
-const API={fitDesk,SON,CUM,CUB,CUV,LUCES,GOL,D,MED,VL,PAN,LAS,PLE,POR,PLH,PLT_,LEH,LET,MCH,uP,HZ,setA,setK,setP,setPar,setOn,setLz,centre,orders,haz,wSync,luzSala,XE,XB,YAX,TAP,PARES,REDES,LAB:()=>LAB};
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+// Los sitios, en milímetros. BAN: el banco, con x a lo largo; LAS, PLE, POR y PAN.g: el láser, los dos discos y la pantalla, cada uno en su jinete o en su base
+{const Y=YAX*1000,EX=XE*1000,LZ=()=>D.I>.5,
+ // las cuatro placas: título; en el portadiafragmas, para qué está y una frase más; en la mesa, para qué se usa. Cada una sale dos veces, puesta y en la mesa
+ PL=[['Dobles rendijas','Con ellas se mide la longitud de onda del láser. Las ondas que salen de las dos rendijas de un par se superponen y forman en la pantalla máximos y mínimos.','Debajo de cada par están la anchura de las rendijas, <i>b</i>, y su separación, <i>g</i>, que entra en la fórmula de <i>λ</i>.','Se usa en la parte 1, para medir la longitud de onda del láser.'],
+  ['Abertura circular','Es el agujero cuyo radio, <i>R</i>, se mide en la parte 2, a partir de los anillos que forma en la pantalla.','En la placa está escrito su diámetro, 0,4 mm, para comparar.','Se usa en la parte 2, en la que se mide su radio.'],
+  ['Red de 4 líneas por milímetro','En la parte 3 se mide la separación entre sus líneas, <i>d</i>, con la posición de los máximos. Después se compara con lo que pone en la placa.','Es como tener muchas rendijas iguales. Por eso los máximos son más estrechos que los de dos rendijas.','Se usa en la parte 3, en la que se mide la separación entre sus líneas.'],
+  ['Red de 10 líneas por milímetro','En la parte 3 se mide la separación entre sus líneas, <i>d</i>, con la posición de los máximos. Después se compara con lo que pone en la placa.','Sus líneas están más juntas que las de la otra red. Por eso los máximos salen más separados.','Se usa en la parte 3, en la que se mide la separación entre sus líneas.']],
+ // la figura de luz, en el papel: mitad de lo que ocupa a lo ancho y a lo alto (mm)
+ fg=()=>{if(S.p===1){const r=1.35*LAMB*S.a/(LAB.dia/2)+2;return [r,r]}let w=0;for(const o of orders())if(o.w>.03&&Math.abs(o.x)<135)w=Math.max(w,Math.abs(o.x));return [w+5,Math.max(4,1.4*haz(ZEL+S.a)+2)]},
+ fig=(id,p,t,d,c)=>[id,{f:(x,y,z)=>{if(x<-2||x>1.5)return false;const q=centre(),[a,b]=fg();return Math.abs(z-q[0])<a&&Math.abs(y-Y-q[1])<b},o:()=>{const q=centre(),[a,b]=fg();return p===1?[...Array(20)].map((_,i)=>V3(-.0003,(Y+q[1]+b*Math.sin(i*Math.PI/10))/1000,(q[0]+a*Math.cos(i*Math.PI/10))/1000)):[[-1,-1],[-1,1],[1,1],[1,-1]].map(k=>V3(-.0003,(Y+q[1]+k[0]*b)/1000,(q[0]+k[1]*a)/1000))},n:24},t,d,c,{si:()=>S.p===p&&LZ()}];
+AYU=ayuda([
+{a:'Láser',g:LAS,L:[
+ ['las',aB(-128,110,-192,34,-28,28),'Láser de helio-neón','Da un haz estrecho y de una sola longitud de onda, <i>λ</i>. En la parte 1 se mide esa <i>λ</i>, y en las otras dos se usa como dato.','Con luz de varias longitudes de onda, los máximos de cada una caerían en sitios distintos y la figura se emborronaría.',{gen:1,de:()=>[LSB,...PIL,LLB]}],
+ ['lav',{f:(x,y,z)=>Math.abs(Math.abs(z)-23.1)<1.6&&Math.abs(x+66.5)<21&&Math.abs(y+20)<32,o:()=>[-1,1].flatMap(s=>[[-87,-51.5],[-46,-51.5],[-46,11.5],[-87,11.5]].map(p=>V3(p[0]/1000,p[1]/1000,s*.0232))),n:52},'Aviso de seguridad','Nunca hay que mirar de frente al haz ni a su reflejo.','Es un láser de clase 2, de menos de 1 mW. El parpadeo protege el ojo de un destello, pero no de quedarse mirándolo.'],
+ ['lda',{f:(x,y,z)=>Math.abs(Math.abs(z)-23.1)<1.6&&Math.abs(x-44)<32&&Math.abs(y+48)<9.5,o:()=>[-1,1].flatMap(s=>[[12.5,-57],[60,-57],[60,-39],[12.5,-39]].map(p=>V3(p[0]/1000,p[1]/1000,s*.0232))),n:35},'Longitud de onda del láser','Con este valor se compara el que se mide en la parte 1. En las partes 2 y 3 es un dato.','Un doble clic en el láser acerca la vista, para leerlo.']]},
+{a:'Banco óptico',g:BAN,L:[
+ ['ban',aB(-305,305,-1,112,-62,62),'Banco óptico','Mantiene en línea el láser, la lente y la placa, para que el haz pase por el centro.','En esta práctica sus piezas no se mueven: lo que cambia es la distancia a la pantalla.',{gen:1,de:BAB}],
+ ['reg',aB(-300,300,42,57,30,46),'Regla del banco',ayNO,'La distancia que hace falta, <i>a</i>, se mide con la cinta métrica.',{n:60}]]},
+{a:'Portalentes',g:PLE,L:[['len',aB(-13,7,-184,62,-62,62),'Portalentes','Lleva la lente de la parte 2. En las partes 1 y 3 está vacío, y el haz pasa sin cambiar.','',{gen:1,de:LEB}]]},
+{a:'Portalentes',g:LEH.g,m:MX(0,0,0,-Math.PI/2),L:[['leh',aC(0,0,28,-11,20),'Lente','Ensancha el haz, para que ilumine entera la abertura. Solo se usa en la parte 2.','El haz sale del láser casi tan estrecho como la abertura. La lente lo junta en un punto, a 10 mm, y a partir de ahí se abre.']]},
+{a:'En la mesa',g:LET.g,m:MX(0,0,0,-Math.PI/2),L:[['let',aC(0,0,28,-11,20),'Lente','Se usa en la parte 2, para ensanchar el haz y que ilumine entera la abertura.','']]},
+{a:'Portadiafragmas',g:POR,L:[
+ ['por',aB(-9,20,-184,90,-62,62),'Portadiafragmas','Sujeta en el haz la placa que se estudia en cada parte: las dobles rendijas, la abertura o una de las redes.','La distancia <i>a</i> se cuenta desde aquí hasta la pantalla.',{gen:1,de:POB}],
+ ['par',aB(-2.4,1.6,-6.5,12.5,-2.2,2.2),'Rendijas iluminadas','El haz ilumina solo un par, el elegido en el panel. De cada rendija sale una onda, y las dos se superponen en la pantalla.','Donde llegan en fase hay un máximo, y donde llegan en oposición de fase, un mínimo.',{si:()=>S.p===0,con:1}],
+ ['abe',aB(-2.4,1.6,-2.6,2.6,-2.6,2.6),'Abertura','Al pasar por ella, la luz se difracta. En la pantalla no sale una mancha del tamaño del agujero, sino un disco rodeado de anillos.','Cuanto más pequeña es la abertura, más grandes son los anillos.',{si:()=>S.p===1,con:1}],
+ ['rie',aB(-2.4,1.6,-3,3,-3,3),'Zona iluminada de la red','El haz ilumina varias líneas a la vez. Solo hay un máximo en las direcciones en las que las ondas de todas llegan en fase.','Son los ángulos <i>θ</i><sub>n</sub> de la fórmula.',{si:()=>S.p===2,con:1}]]},
+...PL.map((q,k)=>({a:'Portadiafragmas',g:PLH[k].g,L:[['pu'+k,aB(-2.6,2,-26,26,-26,26),q[0],q[1],q[2]]]})),
+...PL.map((q,k)=>({a:'En la mesa',g:PLT_[k].g,L:[['me'+k,aB(-4,4,-26,26,-26,26),q[0],q[3],'Al pulsarla pasa al portadiafragmas, y la que había vuelve a la mesa.',{k:'m'+k}]]})),
+{a:'Pantalla',g:PAN.g,L:[
+ ['scr',aB(-36,60,-1,Y+152,-152,152),'Pantalla','En ella se forma la figura que se mide. Se arrastra a lo largo de la cinta, para cambiar la distancia <i>a</i>.','Al alejarla, la figura crece y se mide con menos error relativo, pero también se ve más débil.',{gen:1,de:PAN.B,k:'scr'}],
+ ['pap',aB(-2.4,1.3,Y-150,Y+150,-150,150),'Papel milimetrado','Con él se mide la posición de los máximos o el radio de los anillos. Se ve de frente con «Ver la pantalla».','Su división más pequeña es de 1 mm, y de ella sale el error de la medida.'],
+ fig('f0',0,'Máximos y mínimos','La distancia de cada máximo al central, <i>d</i><sub>n</sub>, es lo que se mide en la parte 1.','¿Por qué no brillan todos igual? Cada rendija, por su anchura, no envía la misma luz en todas las direcciones.'),
+ fig('f1',1,'Disco central y anillos','Se mide el radio, <i>r</i><sub>n</sub>, del mayor anillo que se vea con nitidez, y se cuenta su orden, <i>n</i>.','El disco central es el máximo de orden 1, y el primer anillo oscuro, el mínimo de orden 1.'),
+ fig('f2',2,'Máximos de la red','De cada uno se mide la distancia al central, <i>r</i><sub>n</sub>, y se cuenta su orden, <i>n</i>.','Algún máximo puede salir casi sin luz, por la anchura de las líneas. Aunque no se vea, hay que contarlo.')]},
+{a:'Cinta métrica',g:TPG,L:[
+ ['cin',aB(-5,1656,-1,12,-11,11),'Cinta métrica','Mide la distancia <i>a</i>, de la placa a la pantalla. Se lee donde la corta la pantalla, y su error es de 1 mm.','',{n:120}],
+ ['cga',aB(-8,22,-1,12,-11,11),'Cero de la cinta','Está justo debajo de la placa, porque la distancia <i>a</i> se cuenta desde ella.','',{n:30}]]},
+{a:'Camino de la luz',g:new THREE.Matrix4(),m:MX(0,YAX,0,0,Math.PI/2),L:[
+ ['ha1',Object.assign(aC(0,0,5,(XLA+.112)*1000,EX-3),{con:1}),'Haz del láser','Es el camino de la luz hasta la placa. En la parte 2, la lente lo ensancha.','En el laboratorio no se ve en el aire: aquí se dibuja para poder seguirlo.',{vol:1,si:()=>AUGON&&LZ(),n:9}],
+ ['ha2',Object.assign(aC(0,0,14,EX+14,EX+396),{con:1}),'Luz difractada','Es la luz que va de la placa a cada máximo. Cuanta más luz lleva, más intensa está dibujada.','En las partes 2 y 3, su ángulo con el haz es el de las fórmulas: <i>ϕ</i><sub>n</sub> o <i>θ</i><sub>n</sub>.',{vol:1,si:()=>AUGON&&LZ(),n:13}]]}
+],{pan:{'Distancia de la pantalla':'scr','Ver la pantalla':'pap'}})}
+const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,LUCES,GOL,D,MED,VL,PAN,LAS,PLE,POR,PLH,PLT_,LEH,LET,MCH,uP,HZ,setA,setK,setP,setPar,setOn,setLz,centre,orders,haz,wSync,luzSala,XE,XB,YAX,TAP,PARES,REDES,LAB:()=>LAB};
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({scr:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;for(let k=0;k<4;k++)dclPon({['m'+k]:()=>kPl()===k});
 
 /* ================= arranque ================= */
 TALL=TALL0();pickList();layout();SC.updateMatrixWorld(true);size();applyState();camReset();deskReady();sesIni(sesLoad);applyState();mcSync();BAKE.init();invalidate();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const f of FONTS)f();invalidate()});
-dclPon({scr:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;for(let k=0;k<4;k++)dclPon({['m'+k]:()=>kPl()===k});
 window.__app=Object.assign({AFI,uFT,inv:invalidate,draw:()=>drawView(CAM,null),R3,SC,CAM,BAKE,BODIES,HL,DESK,PINS,KEYS,WET,uL,HQ,VW,S:()=>S,LAB:()=>LAB,WIN:()=>WIN,TALL:()=>TALL,NV:()=>NV,setAug,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{fly=null;az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate()},V0,paso,
  foc:()=>FOC,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}},API);
 }
