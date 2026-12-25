@@ -11,13 +11,8 @@ ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos term
 /* ----- el termómetro digital ----- */
 {const T=MX(0,.0107,0,TMI-Math.PI/2),z=(...b)=>ayZ(...b,DTE,T);
  ayApa('dig','Termómetro digital',[DTE,DTL,...Object.values(DTK).map(q=>q.B)],'Da <i>T</i>, la referencia: aprecia mucho más que el de vidrio y está recién calibrado. Si el de vidrio se aparta de él siempre hacia el mismo lado, ese es su error sistemático.');
- ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. Las últimas cifras bailan porque el agua no está siempre igual de caliente: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
- const t=(q,n,d,v)=>ayPar('d'+q,'dig',n,d,{p:'d'+q,v});
- t('enc','Encendido','En la práctica se deja encendido. Al apagarlo se borran la máxima y la mínima.',aySN(()=>S.dg));
- t('mm','Máxima y mínima','Enseña la temperatura más alta y la más baja desde que se encendió. En la parte 1 dice entre qué valores ha variado el agua mientras tomabas las cinco lecturas.',()=>['','máxima','mínima'][S.dm]);
- t('ret','Retener','Deja fijo el número para anotarlo. Lee a la vez el termómetro de vidrio: las dos lecturas tienen que ser del mismo instante. Con otra pulsación vuelve a medir.',aySN(()=>S.dr!==''));
- t('cer','Cero','En la práctica no se usa. Toma como cero la temperatura de ese momento y enseña solo lo que cambia desde entonces: el número que se ve ya no es <i>T</i>.',aySN(()=>S.dz!==''));
- t('cal','Calibrar','En la práctica no se usa. El aparato ya se ha calibrado con una temperatura conocida, y por eso sirve de referencia.')}
+ ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. Las últimas cifras fluctúan porque el agua no está siempre igual de caliente: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
+ ayPar('dte','dig','Teclas','«Retener» deja fijo el número, para leer los dos termómetros en el mismo instante. «Mín/Máx» da los valores extremos desde que se encendió. «Cero» y «Calib.» cambian lo que se lee: en la práctica no se usan.',{p:Object.keys(DTK).map(k=>'d'+k),v:()=>!S.dg?'apagado':S.dr!==''?'retenido':S.dm?['','máxima','mínima'][S.dm]:S.dz!==''?'cero':''})}
 /* ----- la cuba ----- */
 {const x=BCX*1000,z=BCZ*1000,a=BHX*1000,b=BHZ*1000,t=BT*1000;
  ayPar('cub','','Cuba con agua','Los dos termómetros tienen que medir la misma temperatura: por eso están en la misma agua. Son unos cinco litros, que cambian de temperatura despacio y dan tiempo a leer los dos.',{sol:true,n:-3,z:ayZ(x-a-t,x+a+t,0,150,z-b-t,z+b+t)});
@@ -32,9 +27,8 @@ ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos term
  ayPar('int','tmo','Interruptor','En la práctica se deja encendido. Apagado, el agua ni se calienta ni se remueve: deja de estar igual de caliente en todas partes, y la comparación ya no vale.',{p:'tki',v:aySN(()=>S.on)});
  const c=(x,z,r)=>zCil('y',.040,.1805,r,x/1000,z/1000);
  ayPar('cal','tmo','Calentadores','Dan el calor para pasar de un punto del contraste al siguiente. Con sus 1000 W, estos cinco litros tardan unos dos minutos en subir 5 °C.',{p:[TMO],z:[c(-59,-188,.0037),c(-57,-203,.0037),c(-30,-186,.0037)]});
- ayPar('sen','tmo','Sensores del termostato','Con ellos sabe el aparato si el agua ha llegado a la temperatura del mando, y enciende o apaga los calentadores. Son menos exactos que el termómetro digital: por eso el mando solo orienta.',{p:[TMO],z:[c(-27,-200,.0027),c(-39,-178,.0027)]});
  ayPar('bom','tmo','Bomba','Remueve el agua para que esté igual de caliente en todas partes. Si no lo estuviera, esa diferencia parecería un error del termómetro de vidrio.',{p:[TMO],z:[c(-44,-194,.0088),zCil('y',.023,.0438,.0268,-.044,-.194),ayZ(-22,20.2,29.4,62.8,-194,-176.8)]});
  ayPar('ser','tmo','Serpentín','En esta práctica no se usa. Por él se hace pasar agua fría cuando la cuba tiene que estar por debajo de la temperatura de la sala.',{p:[TMO],z:[zCil('y',.0505,.0912,.0436,-.044,-.194),ayZ(-106,-80,49.5,166,-210,-178),ayZ(-133,-97.4,165.2,185,-211,-177)]})}
-ayuda({AP:AYA,L:AYL});
+ayuda({R:{'Termómetro de vidrio':'ter_esc'},AP:AYA,L:AYL});
 // al encenderla, el recuadro busca sitio sin contar la cuba, que es transparente, y se pondría encima: se señala un instante, para que la deje libre desde el principio
 {const f=AYU.bt.onclick;AYU.bt.onclick=()=>{f();if(AYU.on&&!PM()){AYU.va('cub');AYU.va('ini')}}}

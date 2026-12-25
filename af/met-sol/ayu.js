@@ -12,18 +12,14 @@ ayPar('ray','foc','Rayos de luz','Salen todos con la misma separación, y los qu
  ayApa('dis','Disco graduado',[DSC.B,DSC.q],'Da <i>α</i>, el ángulo con el que llega la luz a la célula: a 90° le da de frente, y a 0°, de canto. Se lee donde señala el canto de la placa. Hay una raya por grado: su error es media división, 0,5°.');
  ayApa('reg','Regla',[RGB_],'Da <i>d</i>, la distancia de la bombilla a la célula. El cero está bajo la bombilla, y se lee donde la toca la raya del disco. En la parte del ángulo, <i>d</i> se queda en 1 m; en la otra es lo que se cambia.')}
 /* ----- el polímetro ----- */
-{const k=POL.k,q=PO,M=[POL.g,()=>PCL[TALL?'T':'S'].B,CBV.B],z=(...b)=>ayZ(...b,POL.g,POL.F),bo=(j,n,d)=>{const x=q.J[j]*1000;ayPar(k+'_b'+j,k,n,d,{p:M,z:z(x-8.9,x+8.9,8,34,-2,40)})},no='En esta práctica no se usa: es para medir corrientes, y de la célula solo se mide la tensión.';
+{const k=POL.k,q=PO,M=[POL.g,()=>PCL[TALL?'T':'S'].B,CBV.B],z=(...b)=>ayZ(...b,POL.g,POL.F);
  ayApa(k,'Polímetro',M,'Mide <i>V</i>, la tensión de la célula, que es lo que se anota en casi toda la práctica. La última cifra cambia porque la luz del foco oscila un poco: por eso se toman cinco lecturas y se hace la media.');
  ayPar(k+'_sel',k,'Selector','Tiene que estar en 2 V⎓: tensión continua, hasta 2 V. En un alcance mayor se pierden decimales, y en las posiciones de corriente o de resistencia ya no se mide <i>V</i>.',{p:k+'s',v:()=>{const p=POL.p();return p.sy+' '+p.lab}});
  ayPar(k+'_h',k,'Retener','Deja fijo el número para anotarlo. Suéltalo antes de la lectura siguiente: si no, las cinco serían la misma.',{p:k+'h',v:aySN(()=>POL.ret)});
- bo('V','Borne V·Ω','Aquí llega el cable rojo, del borne positivo de la célula. Si se cambia con el negro, sale el mismo valor con signo menos.');
- bo('COM','Borne COM','Aquí llega el cable negro, del borne negativo de la célula. <i>V</i> es la tensión del borne rojo respecto a este.');bo('10A','Borne de 10 A',no);bo('mA','Borne de miliamperios',no)}
+ ayPar(k+'_con',k,'Conexión','La célula se conecta entre V·Ω, con su borne positivo, y COM, con el negativo. Si se cambian, sale el mismo valor con signo menos. Los otros dos bornes son para medir corrientes, y aquí no se usan.',{p:M,z:['V','COM','10A','mA'].map(j=>{const x=q.J[j]*1000;return z(x-8.9,x+8.9,8,34,-2,40)})})}
 /* ----- el fotómetro ----- */
 {const z=(...b)=>ayZ(...b,LXO.g);ayApa('lux','Fotómetro',[LXO.B,...Object.values(LXO.T).map(t=>t.B),CBS.B],'Mide <i>E</i>, la luz que llega a cada distancia, y la da en dos unidades: en lux y en pies-candela. En cada distancia se anotan las dos, para ver cómo se relacionan.');
  ayPar('lx_p','lux','Pantalla','Aquí se lee <i>E</i>, con su unidad. El error es el escalón de la última cifra: en lux, 1 hasta 2000 y 10 a partir de ahí; en pies-candela, 0,1 hasta 186 y 1 a partir de ahí.',{z:z(-28.5,28.5,28.8,33,-65,-16)});
  ayPar('sen','lux','Sensor de luz','Con «Fotómetro» se pone delante de la célula, de pie y mirando al foco, para medir la luz que le llega a ella. Solo cuenta la que ve el ojo, no la infrarroja.',{p:[LXO.S.B]});
- const t=(i,n,d,v)=>ayPar('t'+i,'lux',n,d,{p:'t'+i,v});
- t('ret','Retener','Deja fijo el número para anotarlo. Púlsalo otra vez antes de mover la célula: si no, anotarías la luz de la distancia anterior.',aySN(()=>S.ret));
- t('lx','Lux','Da <i>E</i> en lux, la unidad del Sistema Internacional: es la <i>E</i><sub>lux</sub> de la ficha.',aySN(()=>S.u==='lx'));
- t('fc','Pies-candela','Da <i>E</i> en pies-candela, la unidad que se usa en Estados Unidos: es la <i>E</i><sub>sc</sub> de la ficha. Anota las dos unidades sin mover la célula.',aySN(()=>S.u==='fc'))}
-ayuda({AP:AYA,L:AYL});
+ ayPar('lte','lux','Teclas','«lx» y «fc» eligen la unidad: en la ficha son <i>E</i><sub>lux</sub> y <i>E</i><sub>sc</sub>, y se anotan las dos sin mover la célula. «Ret.» deja fijo el número: hay que soltarlo antes de pasar a otra distancia.',{p:['tret','tlx','tfc'],v:()=>S.ret?'retenido':S.u==='fc'?'fc':'lx'})}
+ayuda({R:{'Ángulo':'dis','Distancia':'reg'},AP:AYA,L:AYL});

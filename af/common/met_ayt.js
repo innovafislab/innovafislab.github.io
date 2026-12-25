@@ -1,4 +1,5 @@
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
+// Un aparato de medida, una sola explicación o casi: sus teclas y sus bornes van juntos, y no hay textos de soportes ni de cables (el profesor, 25 dic 2026)
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro. Lo que se ve a simple vista (un interruptor, un piloto, el cable de la red) no lleva texto: sale el de su aparato
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya
@@ -15,5 +16,7 @@ function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,
  for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
 /* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
 function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,C.L,...C.bt.map(b=>b.B)],d)} // C.L: la pantalla y lo impreso
+// Con el dedo, el primer toque solo explica, también en un mando (motor/ayt.js, que va delante de tfe_ayu.js). Aquí, además, el temblor del dedo no lo mueve: hasta cinco puntos no cuenta como arrastrar
+{const f=ayuda;ayuda=o=>{const R=f(o);box.addEventListener('pointerdown',e=>{if(!AYU.on||e.pointerType!=='touch'||mode!=='obj'||!down||!down.d)return;const d=down.d,x=e.clientX,y=e.clientY;let m=false;down.d={move(q){if(m||Math.hypot(q.clientX-x,q.clientY-y)>5){m=true;d.move(q)}},end(){if(d.end)d.end()}}});return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}

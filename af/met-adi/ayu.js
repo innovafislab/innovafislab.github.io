@@ -24,4 +24,4 @@ ayPar('val','bot','Válvula','Con ella se ajusta la oscilación, hasta que el ci
 ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula del coeficiente adiabático: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal, tocándolo, para que la aguja se asiente.');
 ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
 ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. Hay que hacerlo con cuidado: en la fórmula del coeficiente adiabático, el radio está elevado a la cuarta potencia, y un error pequeño en él cuenta cuatro veces. Tócalo para medir.');
-ayuda({AP:AYA,L:AYL});
+ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});

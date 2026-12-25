@@ -29,4 +29,4 @@ ayCro(CRO,'Mide el tiempo desde que se conecta la resistencia. Con él se sabe c
 /* ----- el circuito ----- */
 AYA.cir={n:'Circuito'};
 ayPar('clp','cir','Clavija roja','Al enchufarla se cierra el circuito, y la resistencia empieza a calentar. Ese es el comienzo de la medida: el cronómetro arranca a la vez.',{p:'clp',v:()=>S.f===2&&!S.z?'conectada':'suelta'});
-ayuda({AP:AYA,L:AYL});
+ayuda({R:{'Termómetro':'ter','Cronómetro':'cro','Balanza':'bal'},AP:AYA,L:AYL});
