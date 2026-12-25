@@ -5,6 +5,7 @@ let LAB=newLab();const SESV=1;
 // al abrir, todo encendido. part: qué se mide (0, resistencias; 1, capacidades; 2, autoinducciones); u: cuál de las tres desconocidas está puesta en cada parte; x: posición del cursor (mm); gm, gr: frecuencia del generador, gr × GMU[gm]; gs, forma de la onda; ga, amplitud (V)
 const initState=()=>({part:0,u:[0,0,0],x:500,gm:4,gr:2,gs:0,ga:4});let S=initState();
 const D={um:1,ju:false,xo:null,n:-1,L:0,ab:0};
+//@@FILE esq.js
 /* ================= física ================= */
 // Valores nominales: resistencias (Ω), capacidades (F) y bobinas (autoinducción, resistencia en continua y cuánto sube esta a 2 kHz). Las referencias: 1 kΩ, 1 nF y 15 mH con 6 Ω
 const XR=[470,1500,2200],XC=[470e-12,2.2e-9,4.7e-9],XL=[[2e-3,.8,2.2],[9e-3,2.5,1.6],[35e-3,12,1.25]],ZAU=4000,UMB=7.5e-4; // ZAU: impedancia de los auriculares; UMB: tensión más pequeña que se oye, respecto a la que hay entre los extremos del hilo
@@ -36,10 +37,9 @@ function setGm(v){v=ent(v,5);if(v===S.gm)return;S.gm=v;GEN.M.pon(v);SON.muesca(G
 function setGr(v){v=cl(v,1,10);if(v===S.gr)return;S.gr=v;GEN.R.pon(v);sig()}
 function setGs(v){v=ent(v,2);if(v===S.gs)return;S.gs=v;GEN.S.pon(v);SON.muesca(GEN.g.position);sig()}
 function setGa(v){v=cl(v,0,10);if(v===S.ga)return;S.ga=v;GEN.A.pon(v);sig()}
-function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();rotulos();sig()}
+function setPart(p){if(p===S.part)return;S.part=p;for(const q of MOV)q.u=1;coloca();esquema();sig()}
 // otra desconocida: en las dos primeras partes, la cápsula de la caja vuelve a la mesa y entra la nueva; en la tercera, las dos clavijas pasan a la otra bobina
 function setU(i){const p=S.part,a=S.u[p];if(i===a)return;S.u[p]=i;if(p<2){const L=p?MCO:MRE;for(let j=1;j<4;j++)if(j!==i+1&&L[j].en!==0)L[j].va(0);L[i+1].va(1,.62)}else for(const q of MBO)q.va();sig()}
-const rotulos=()=>RT.ref.pon(['R = 1 kΩ','C = 1 nF','L = 15 mH'][S.part],S.part<2?'la conocida, a la derecha en la caja':'la conocida, la bobina de la derecha');
 /* ----- piezas que cambian de sitio: salen de donde están, van por el aire y entran en el nuevo ----- */
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4();
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -61,8 +61,8 @@ function coloca(){const p=S.part;MRE.forEach((q,j)=>{q.en=+(p===0&&(j===0||j===S
 /* ================= disposición y cables ================= */
 // Todo menos el generador va en un marco común, el del montaje: x, a lo largo del puente; z, hacia delante. En el móvil en vertical ese marco va girado y el puente queda en diagonal, con el cero delante, a la izquierda
 // m: marco [x, z, giro]; gen: el generador, en la mesa; bo: bobinas (la primera, la conocida); re, co: cápsulas que esperan, en la mesa. S: pantalla apaisada; T: móvil en vertical
-const LAY={S:{m:[0,0,0],gen:[-.366,-.232,.10],pue:[0,.150],caj:[.0155,-.035],bo:[[.094,-.262],[-.206,-.262],[-.123,-.262],[-.040,-.262]],re:[[.150,-.080,.05],[.191,-.079,-.04],[.232,-.081,.03],[.273,-.080,-.05]],co:[[.143,-.142,-.05],[.184,-.141,.04],[.225,-.142,-.03],[.265,-.141,.04]],rt:[.205,.232]},
- T:{m:[0,0,.97],gen:[-.285,-.345,.24],pue:[0,.150],caj:[.0155,-.035],rt:[.190,.360]}};
+const LAY={S:{m:[0,0,0],gen:[-.366,-.232,.10],pue:[0,.150],caj:[.0155,-.035],bo:[[.094,-.262],[-.206,-.262],[-.123,-.262],[-.040,-.262]],re:[[.150,-.080,.05],[.191,-.079,-.04],[.232,-.081,.03],[.273,-.080,-.05]],co:[[.143,-.142,-.05],[.184,-.141,.04],[.225,-.142,-.03],[.265,-.141,.04]],ho:[.357,.335,-.02],he:.85},
+ T:{m:[0,0,.97],gen:[-.285,-.345,.24],pue:[0,.150],caj:[.0155,-.035],ho:[.205,.345,.05],he:.78}};
 // en vertical, lo que no se dice está en el mismo sitio del marco que en apaisado; las cápsulas de la fila de detrás, un poco más a la derecha, para que pasen los cables del generador
 {const {S:a,T:b}=LAY,c=Math.cos(b.m[2]),s=Math.sin(b.m[2]);b.bo=a.bo;for(const k of['re','co'])b[k]=a[k].map(([x,z,g])=>{if(k==='co')x+=.012;return [b.m[0]+x*c+z*s,b.m[1]-x*s+z*c,g+b.m[2]]})}
 let LK='',MTX=new THREE.Matrix4(),MAZ=0;const enMon=(O,x,z,a=0)=>{const p=hacia(MTX,x,0,z);O.sit(p.x,p.z,a+MAZ)},viaM=L=>L.map(q=>{const p=hacia(MTX,q[0],q.length===3?q[1]:0,q[q.length-1]);return q.length===3?[p.x,p.y,p.z]:[p.x,p.z]});
@@ -88,11 +88,11 @@ function amarilloT(so){const c=hacia(new THREE.Matrix4().copy(MTX).invert().mult
 function ponCur(){pon(CUR,mul(PTH.W,PTH.en(S.x)));amarillo();const y=PH.yw,z=PH.zw,x=S.x/1000-.5,f=(a,b)=>{const c=new THREE.CatmullRomCurve3([0,.33,.66,1].map(u=>hacia(PTH.W,a+(b-a)*u,y,z)));c.L=c.getLength();return c};if(AUGON||!HHI.c.i){HHI.c={i:f(-.5,x-.001),d:f(x+.001,.5)};COH.pon();COR.pon()}}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];MAZ=L.m[2];MTX=MX(L.m[0],0,L.m[1],0,MAZ);GEN.sit(...L.gen);enMon(PTH,...L.pue);enMon(CAJ,...L.caj);enMon(AUR,...L.caj);BOB.forEach((o,i)=>enMon(o,...L.bo[i],-Math.PI/2));ponCur();coloca();for(const k of['G1','G2','P1','P2'])cable(k);
  {const s=GEN.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]))}COR.pon();
- RT.ref.position.set(L.rt[0],.0003,L.rt[1]);RT.ref.updateMatrixWorld(true);rotulos()}
+ HOJA.tam(L.he||1);HOJA.sit(...L.ho)}
 /* ================= vistas ================= */
 const VW={S:[0,.60],T:[0,.62],P:[0,.62]};
-function applyState(){GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(1);D.xo=null;for(const q of MOV)q.u=1;if(LK){ponCur();coloca()}rotulos();oir();invalidate()}
-let fa=0;function paso(dt){let mv=false;for(const q of MOV)if(q.paso(dt))mv=true;const ab=+MOV.some(q=>q.u<1);if(ab!==D.ab){D.ab=ab;oir()}
+function applyState(){GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(1);D.xo=null;for(const q of MOV)q.u=1;if(LK){ponCur();coloca()}esquema(true);oir();invalidate()}
+let fa=0;function paso(dt){let mv=HOJA.paso(dt);for(const q of MOV)if(q.paso(dt))mv=true;const ab=+MOV.some(q=>q.u<1);if(ab!==D.ab){D.ab=ab;oir()}
  if(D.xo!==null){const e=D.xo-S.x,p=dt*900;if(Math.abs(e)<=p){setX(D.xo);D.xo=null}else setX(S.x+Math.sign(e)*p);mv=true}
  if(AUGON||fa)mv=augPaso(dt)||mv;return mv}
 /* ----- a cámara lenta: la corriente alterna va y viene por los cables y por el hilo. La que pasa por los auriculares es la del cable amarillo: disminuye al acercarse al equilibrio y se anula en él ----- */
@@ -103,8 +103,8 @@ function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,t=(v,k)
 /* ================= piezas que se manejan ================= */
 const xEn=p=>p.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert()).x*1000+500,verCur=()=>[hacia(CUR.W,0,.012,.004),.26,PTH.g.rotation.y,.95];
 const KEYS={gen:{dbl:()=>GEN.vista()},cur:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const d=S.x-xEn(p);D.xo=null;return {move(){const q=planePt(n,h.point);if(q)setX(xEn(q)+d)}}},dbl:verCur},pue:{dcl:1,tap(h){const q=h.point.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert());if(q.y>PH.ys-.001&&Math.abs(q.x)<.5)vaX(q.x*1000+500)},dbl:h=>verCur()},
- caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y,.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y,.62]}};
-tag(GEN.B,'gen');tag(PTH.B,'pue');tag(CUR.B,'cur');tag(CUR.Q,'cur');tag(CAJ.B,'caj');tag(AUR.B,'aur');for(const o of [...KCA,...KBO])tag(o.B,'caj');
+ caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y,.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y,.62]},ho:{dbl:()=>HOJA.vista()}};
+tag(HOJA.B,'ho');tag(GEN.B,'gen');tag(PTH.B,'pue');tag(CUR.B,'cur');tag(CUR.Q,'cur');tag(CAJ.B,'caj');tag(AUR.B,'aur');for(const o of [...KCA,...KBO])tag(o.B,'caj');
 // tocar una cápsula o una bobina de las que esperan la pone en el circuito
 [[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={dcl:()=>!i||S.part===p&&S.u[p]===i-1,tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(!i&&p===0?-.18:0),!i&&p===0?.80:.62]}}));
 mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR',GEN.R,{get:()=>S.gr,set:setGr,p:.05,r:1},KEYS.gen.dbl);mandoK('gS',GEN.S,{get:()=>S.gs,set:setGs,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gA',GEN.A,{get:()=>S.ga,set:setGa,p:.1,r:1},KEYS.gen.dbl);
@@ -129,6 +129,6 @@ partes([['I','resistencias'],['II','capacidades'],['III','autoinducciones']],()=
 // un botón por desconocida
 {const row=mcRow('segs cob');row.setAttribute('role','group');row.setAttribute('aria-label','Lo que se mide');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>setU(j);row.appendChild(b);MC.push(()=>{const t='<span><i>'+'RCL'[S.part]+'</i><sub>x</sub> '+(j+1)+'</span>',on=S.u[S.part]===j;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}}
 mcSl(()=>({l:()=>'Cursor',n:'Posición del cursor en el hilo',a:20,b:980,s:.5,f:.5,g:()=>S.x,w:v=>{D.xo=null;setX(v)},hl:'x'}));
-mcActs([{go:true,h:()=>FGR.classList.contains('gra')?'<span class="two">Reducir<br>la escala</span>':'<span class="two">Ampliar<br>la escala</span>',on(){agranda(RZ,PIN);mcSync()}},{h:()=>SON.on?'<span class="two">Quitar<br>el sonido</span>':'<span class="two">Activar<br>el sonido</span>',on(){SON.pasa();resuena()}}]);
+mcActs([{go:true,h:()=>FGR.classList.contains('gra')?'<span class="two">Reducir<br>la escala</span>':'<span class="two">Ampliar<br>la escala</span>',on(){agranda(RZ,PIN);mcSync()}},{h:()=>SON.on?'<span class="two">Quitar<br>el sonido</span>':'<span class="two">Activar<br>el sonido</span>',on(){SON.pasa();resuena()}},{h:()=>zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){zoomTo('ho',...HOJA.vista());mcSync()}}]);
 //@@FILE ayu.js
-const API={AYU,RT,AKC,KK,curva2,cabC,HZc:()=>HZ.c,GEN,PTH,CUR,CAJ,AUR,CRE,CCO,BOB,KCA,KBO,HZ:HTO,HR,COR,D,MOV,LAY,XR,XC,XL,nivel,vAur,zPar,x0R,fG,setX,vaX,setGm,setGr,setGs,setGa,setPart,setU,layout,ponCur,cable,VIA,amarillo,salta(){for(const q of MOV)if(q.u<1)q.u=1;if(D.xo!==null){S.x=D.xo;D.xo=null}D.ab=0;ponCur();coloca();oir();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
+const API={AYU,HOJA,AKC,KK,curva2,cabC,HZc:()=>HZ.c,GEN,PTH,CUR,CAJ,AUR,CRE,CCO,BOB,KCA,KBO,HZ:HTO,HR,COR,D,MOV,LAY,XR,XC,XL,nivel,vAur,zPar,x0R,fG,setX,vaX,setGm,setGr,setGs,setGa,setPart,setU,layout,ponCur,cable,VIA,amarillo,salta(){for(const q of MOV)if(q.u<1)q.u=1;if(D.xo!==null){S.x=D.xo;D.xo=null}D.ab=0;ponCur();coloca();oir();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};

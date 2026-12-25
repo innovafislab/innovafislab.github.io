@@ -43,6 +43,11 @@ if 'tfe_ayu.js' in cfg.get('mods', []):
     js = cambia(js, "for(const w of F?[W-2*m]:", "for(const w of F||PM()&&innerHeight>innerWidth?[W-2*m]:")
     js = cambia(js, "if(fijo&&pos){const f=tapa(pos);", "if(fijo&&pos&&!PM()){const f=tapa(pos);")
     js = cambia(js, "if(pos&&b.c>coste(pos,", "if(pos&&!PM()&&b.c>coste(pos,")
+    # también más ancho y más bajo, como un pie de foto, y antes sobre los recuadros de lectura (que se ocultan mientras tanto) que sobre el montaje; un papel de la mesa no cuenta como montaje
+    js = cambia(js, "[400,350,310,280].filter((w,i)=>i>2||w<W*.55)", "[560,480,400,350,310,280].filter((w,i)=>i>4||(i>1||!PM())&&w<W*(i<2?.72:.55))")
+    js = cambia(js, "for(const q of R)if(pisan(r,q,2))c+=.22", "for(const q of R)if(pisan(r,q,2))c+=.10")
+    js = cambia(js, "&&!mesa(q)){const g=q.geometry,l=g.userData.lod", "&&!mesa(q)&&!q.userData.papel){const g=q.geometry,l=g.userData.lod")
+    js = cambia(js, "let c=lleno(r)+(f>", "let c=lleno(r)+ayTap(r)+(f>")
     js = cambia(js, "@media (max-width:820px),(max-height:520px){.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}", "@media (max-width:820px),(max-height:520px){.ayu>div:not(.v){display:none}.ayu{padding:7px 12px 9px;border-radius:11px;font-size:14px;line-height:1.33}")
 # de las grabaciones, solo las de los sonidos que usa la práctica
 S_ = '\n'.join(x for x in js if not x.startswith('const MUE=')); U = set(re.findall(r'SON\.(\w+)\(', S_)); U |= {'saca', 'enchufa'} if 'cambia' in U else set(); U |= {'raspa', 'vueltas'} if 'cursor' in U else set()

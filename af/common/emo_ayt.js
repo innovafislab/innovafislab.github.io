@@ -3,6 +3,7 @@
 const ayEn=f=>()=>({matrixWorld:f()}), // un marco que no es el de ninguna pieza
  ayR=(e,x,y,w,h,z1=4,z0=-1)=>zCaja((x-w/2)/1e3,(x+w/2)/1e3,(y-h/2)/1e3,(y+h/2)/1e3,z0/1e3,z1/1e3,e),
  ayO=(e,x,y,r,z1=4,z0=-1)=>zCil('z',z0/1e3,z1/1e3,r/1e3,x/1e3,y/1e3,e),
+ ayF=t=>'<span style="white-space:nowrap">'+t+'</span>', // una fórmula entera, en un solo renglón
  ayS=(s,n)=>'<i>'+s+'</i>'+(n!==undefined?'<sub>'+n+'</sub>':''),
  // el aparato entero, k. Con i, d es una lista: lo que se dice de él depende de cómo está el montaje (la parte de la práctica, casi siempre)
  ayAp=(AP,L,k,q)=>{AP[k]=q;if(q.i)L[k]=Object.assign({},q,{a:k,gen:true,t:q.n,n:0})},
@@ -32,6 +33,8 @@ function ayF12(AP,L,O,q,K={V:'vV',A:'vA'}){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),
 // Amplificador de medida O (emo_amp.js); los sitios, en milímetros del panel. q: {ap; bo, el botón blanco; mo, ze, ga y tc, sus mandos; sal, la salida; ent, la entrada}
 function ayAmp(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=v=>v-CPQ.w*500,y=v=>v+CPQ.ib*1e3,P=(j,r)=>ayO(e,x(AM[j][0]),y(AM[j][1]),r,22),pon=(j,Z,p)=>{if(q[j])L[k+'_'+j]=Object.assign({a:k},p?{p:[k,p]}:{},q[j],{z:Z})};ayAp(AP,L,k,Object.assign({p:[O.g]},q.ap));
  pon('bo',P('bo',9),'abo');pon('mo',P('mo',18),'aM');pon('ze',P('ze',17),'aZ');pon('ga',P('ga',22),'aA');pon('tc',P('tc',20),'aT');pon('sal',ayR(e,x((AM.oa[0]+AM.ob[0])/2),y(AM.oa[1]),38,18,40));if(q.ent)pon('ent',q.ent.z?q.ent.z(e,x,y):ayR(e,x((AM.ia[0]+AM.ib[0])/2),y(AM.ia[1]),40,18,40))}
+// Las hojas de papel de la mesa (hoja(), de amp_hoj.js): el recuadro no las cuenta como montaje, pero si puede no las tapa
+const AYH=[],ayHoja=O=>{AYH.push(O);O.g.traverse(q=>{q.userData.papel=true})},ayTap=r=>{let c=0;for(const O of AYH){let a=1e9,b=-1e9,d=1e9,e=-1e9;for(const s of[-1,1])for(const t of[-1,1]){const v=hacia(O.W,s*O.w/2,0,t*O.h/2).project(CAM),x=(v.x+1)/2*box.clientWidth,y=(1-v.y)/2*box.clientHeight;a=Math.min(a,x);b=Math.max(b,x);d=Math.min(d,y);e=Math.max(e,y)}const u=Math.min(b,r[0]+r[2])-Math.max(a,r[0]),v=Math.min(e,r[1]+r[3])-Math.max(d,r[1]);if(u>0&&v>0)c+=.3*u*v/((b-a)*(e-d))}return c};
 // La ayuda, con los textos tal como tienen que quedar: una fórmula, o un número y su unidad, no se parten al final de un renglón
-function ayPon(o){const U='kV|V|mA|µA|A|mT|mN|cm|mm|µm|nF|pF|µF|mH|kΩ|MΩ|Ω|kHz|Hz|s|%',R=new RegExp('(\\d) (?=(?:'+U+')(?![a-zñáéíóúA-Z]))','g'),f=t=>typeof t==='string'?t.replace(/ ([=≃+]) /g,'\u00a0$1\u00a0').replace(R,'$1\u00a0').replace(/<\/sub> (?=<i>)/g,'</sub>\u00a0'):Array.isArray(t)?t.map(f):t;
+function ayPon(o){const U='kV|V|mA|µA|A|mT|mN|cm|mm|µm|nF|pF|µF|mH|kΩ|MΩ|Ω|kHz|Hz|s|%',R=new RegExp('(\\d) (?=(?:'+U+')(?![a-zñáéíóúA-Z]))','g'),f=t=>typeof t==='string'?t.replace(/ ([=≃+−]) /g,'\u00a0$1\u00a0').replace(R,'$1\u00a0').replace(/<\/sub> (?=<i>)/g,'</sub>\u00a0'):Array.isArray(t)?t.map(f):t;
  for(const G of[o.AP,o.L])for(const k in G)if(G[k].d)G[k].d=f(G[k].d);if(o.ini)o.ini=f(o.ini);ayuda(o)}

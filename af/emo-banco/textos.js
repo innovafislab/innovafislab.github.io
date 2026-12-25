@@ -1,6 +1,6 @@
 // node textos.js practica… : todos los textos de la ayuda, en cada estado (listas enteras), para leerlos seguidos; avisa de undefined, NaN, <b> y textos largos
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking']});
-for(const q of process.argv.slice(2)){const p=await b.newPage({viewport:{width:900,height:500}});await p.goto('http://localhost:8790/_emo-'+q+'.html');await p.waitForFunction(()=>window.__app&&__app.AYU,null,{timeout:90000});
+for(const q of process.argv.slice(2)){const p=await b.newPage({viewport:{width:900,height:500}});await p.goto('http://localhost:8790/_emo-'+q+'.html');await p.waitForFunction(()=>window.__app&&__app.AYU,null,{timeout:90000,polling:250});
 const R=await p.evaluate(()=>{const {AP,L}=__app.AYU,T=[],v=t=>{const e=document.createElement('div');e.innerHTML=t;return e.textContent},f=(k,g,n,d,val)=>{for(const [i,x] of(Array.isArray(d)?d:[d]).entries())if(x!==undefined)T.push([k+(Array.isArray(d)?'·'+(i+1):''),g,Array.isArray(n)?n[i]??n[0]:n,v(x),/<b>|undefined|NaN/.test(x),v(x).length])};for(const k in AP)if(AP[k].d)f(k,'',AP[k].n,AP[k].d);for(const k in L)f(k,(AP[L[k].a]||{}).n||'',L[k].t||(AP[L[k].a]||{}).n,L[k].d);return T});
 console.log('=== '+q);for(const [k,g,n,d,m,l] of R)console.log((m?'MAL ':'')+(l>262?'LARGO '+l+' ':'')+k+' | '+(g?g+' / ':'')+n+': '+d);await p.close()}await b.close()})()

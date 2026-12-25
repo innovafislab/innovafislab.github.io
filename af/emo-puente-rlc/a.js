@@ -18,8 +18,8 @@ const suelta=(k,c)=>{const O=apa(k);O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c
 const HZ=haz(SC,{G1:['r'],G2:['b',110],P1:['r',130],P2:['b',130]}),HY=haz(SC,{Y1:['y',150]}),HK=haz(SC,{K1:['k',70],K2:['k',70],K3:['k',70],K4:['k',70]}),HTO={c:{}},HR=haz(SC,{M1:['n',110]},{r:.0032}),COR=corrientes(HTO,['G1','G2','P1','P2','Y1','K1','K2','K3','K4']);
 // el hilo, a los dos lados del cursor
 const HHI={c:{}},COH=corrientes(HHI,['i','d'],{r:.0011});
-/* ================= rótulos en la mesa ================= */
-const RT={ref:mesaT(0,0,0,'R = 1 kΩ','la conocida, a la derecha en la caja',.270)};
+/* ================= la hoja con el esquema, pegada a la mesa (lo que lleva impreso, en esq.js) ================= */
+let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= lo que se mueve ================= */
 mueven(CUR.g,CUR.q,HY.B.g);
 const FIJA=()=>[...KCA,...KBO,...CRE,...CCO].map(o=>o.g); // lo que se lleva de un sitio a otro (emo_des.js)
