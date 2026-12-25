@@ -62,12 +62,13 @@ PIN.el.append(fig('Dinamómetro (N)',RZ1));
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas sobre la esfera (vista añadida: en el laboratorio no se ve) ================= */
-// Negra, el peso; azul, el empuje; naranja, la fuerza que hace el dinamómetro, que es lo que marca. La escala es la misma para las tres y se adapta al dinamómetro que se usa
+// Negra, el peso; azul, el empuje; naranja, la fuerza que hace el dinamómetro, que es lo que marca; verde, la del fondo del vaso, solo cuando la esfera se apoya en él. La escala es la misma para todas y se adapta al dinamómetro que se usa
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);
 const mkA=(()=>{const sh=new THREE.CylinderGeometry(1,1,1,14,1).translate(0,.5,0),hd=new THREE.ConeGeometry(1,1,18,1).translate(0,.5,0);return c=>{const mt=new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,depthTest:false,transparent:true}),g=new THREE.Group(),a=wetMesh(g,sh,mt,9),b=wetMesh(g,hd,mt,9);a.frustumCulled=b.frustumCulled=false;AG.add(g);return {g,a,b}}})();
-const A_W=mkA(dk()?'#e8edf2':'#1c2733'),A_E=mkA('#1f6fd0'),A_T=mkA('#f0781c');
+const A_W=mkA(dk()?'#e8edf2':'#1c2733'),A_E=mkA('#1f6fd0'),A_T=mkA('#f0781c'),A_N=mkA(dk()?'#4fc08a':'#2a9461');
 const setArr=(o,p,d,r,hm)=>{const l=d.length();o.g.visible=l>.0015;if(!o.g.visible)return;const h=Math.min(hm,l*.6);o.g.position.copy(p);o.g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().divideScalar(l));o.a.scale.set(r,l-h,r);o.b.position.y=l-h;o.b.scale.set(r*3,h,r*3)};
-function augStep(){if(D.tr||CM.u[D.e]>0){A_W.g.visible=A_E.g.visible=A_T.g.visible=false;return}const k=.110/DIN[D.d].n,q=V3(Math.cos(az),0,-Math.sin(az)),c=V3(0,D.z,0),r=rad(D.e);setArr(A_W,c.clone(),V3(0,-pes(D.e)*k,0),.0015,.013);setArr(A_E,c.clone().addScaledVector(q,-.0085),V3(0,D.E*k,0),.0015,.013);setArr(A_T,c.clone().addScaledVector(q,.0085),V3(0,D.F*k,0),.0015,.013)}
+function augStep(){if(D.tr||CM.u[D.e]>0){A_W.g.visible=A_E.g.visible=A_T.g.visible=A_N.g.visible=false;return}const k=.110/DIN[D.d].n,q=V3(Math.cos(az),0,-Math.sin(az)),c=V3(0,D.z,0),r=rad(D.e);setArr(A_W,c.clone(),V3(0,-pes(D.e)*k,0),.0015,.013);setArr(A_E,c.clone().addScaledVector(q,-.0085),V3(0,D.E*k,0),.0015,.013);setArr(A_T,c.clone().addScaledVector(q,.0085),V3(0,D.F*k,0),.0015,.013);
+ setArr(A_N,V3(q.x*.0064,D.z-r,q.z*.0064),V3(0,(D.z-(ZF-R0+r)<2e-5?Math.max(0,pes(D.e)-D.E-D.F):0)*k,0),.0015,.013)}
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */

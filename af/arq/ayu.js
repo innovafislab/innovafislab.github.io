@@ -12,4 +12,5 @@ L:{
  dtu:{a:'din',p:()=>DIN.filter((d,i)=>i!==D.d).map(d=>d.g),t:'Los otros dinamómetros',d:'Hay tres, de 1, 2 y 5 N, porque las esferas tienen pesos muy distintos. Para cada una conviene usar el de menor alcance que pueda con ella, porque su error es menor. Toca uno para colgarlo.'},
  fpe:{a:'esf',p:[A_W.g],si:()=>AUGON,n:1,t:'El peso',d:'Es la fuerza con la que la Tierra atrae la esfera. No cambia al sumergirla, aunque el dinamómetro marque menos.'},
  fem:{a:'esf',p:[A_E.g],si:()=>AUGON,n:1,t:'El empuje',d:'Es la fuerza que hace el agua hacia arriba, igual al peso del agua desalojada. Por eso permite obtener la densidad del agua. Es constante cuando el agua cubre la esfera del todo.'},
+ ffo:{a:'esf',p:[A_N.g],si:()=>AUGON&&A_N.g.visible,n:1,t:'La fuerza del fondo',d:'Aparece cuando la esfera se apoya en el vaso, que sostiene parte del peso. El dinamómetro marca entonces menos que <i>F</i>, así que hay que subir un poco la esfera antes de leer.'},
  fdi:{a:'esf',p:[A_T.g],si:()=>AUGON,n:1,t:'La fuerza del dinamómetro',d:'Es la que se lee en la escala. Sumada al empuje, equilibra el peso. Por eso dentro del agua es menor que en el aire.'}}})}

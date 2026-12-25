@@ -91,7 +91,7 @@ En una pieza estrecha la superficie gira mucho dentro de un solo píxel, y si se
 
 ## Ventanitas
 
-`fitV0` prueba la fila de abajo y la columna de la izquierda y se queda con la que deja el aparato más cerca. No hay que hacer nada.
+`fitV0` prueba la fila de abajo y la columna de la izquierda y se queda con la que deja el aparato más cerca. En un móvil apaisado, con cuatro recuadros o más, prueba también dos columnas a la izquierda: un montaje alto (Tensión superficial, Temperatura y densidad) sale un tercio más grande que con la fila. No hay que hacer nada.
 
 Si en el recuadro hay una escala, `drawOrtho(..., {e:['y', origen, división, tope]})`: el eje ('x' o 'y'), la altura del cero (m), lo que mide una división (m; 1 mm si no se dice) y cuánto se puede acercar como mucho. Con eso cada división mide un número entero de píxeles y todas las rayas se ven iguales; sin eso, unas salen oscuras y otras casi no se ven.
 
@@ -254,6 +254,7 @@ El módulo es de Termodinámica y se usa tal cual; `ayt.js` va justo antes en `m
 - Un aparato entero (los de `AP`) también puede tener varios textos, con `i`, como sus partes. El módulo solo lo hace en las partes: sin esto, la cuerda de cobre salía descrita como la de constantán.
 - `AYT.huso(n, r, en, f)`: la zona que barre un hilo que vibra, para que el aro rodee el huso entero y no una posición (`mod/ayu.js` y `vib/ayu.js`).
 - Al pulsar el botón naranja, el aro se rehace.
+- Con el dedo, el primer toque en lo que se arrastra (un mando, la rueda de un dinamómetro) solo lo explica; arrastrarlo sí lo mueve. Lo que actúa nada más tocarlo (un botón de mantener pulsado) empieza su `grab` con `if(AYT.primero(e))return null`.
 
 Comprobar siempre la ayuda también con el botón naranja puesto (`node ayuda.js <práctica> … --naranja`, en `tfe-banco`) y con cada opción elegida (el otro líquido, el otro hilo, los otros dinamómetros).
 
