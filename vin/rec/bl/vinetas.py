@@ -53,31 +53,35 @@ if Q=='errores':
     k=Nd('papel');im=k.imagen(B+'tex/hoja.png',0,180,0,120,'sRGB');h=k.imagen(B+'tex/hojah.png',0,180,0,120);k.l(im.outputs[0],k.b.inputs['Base Color']);k.set(Roughness=.78);k.b.inputs['Specular IOR Level'].default_value=.22;k.l(k.relieve(h.outputs[0],.35,.06),k.b.inputs['Normal'])
     tr=k.nodo('BsdfTranslucent');k.l(im.outputs[0],tr.inputs[0]);mx=k.nodo('MixShader');mx.inputs[0].default_value=.16;k.l(k.b.outputs[0],mx.inputs[1]);k.l(tr.outputs[0],mx.inputs[2]);k.l(mx.outputs[0],k.out.inputs[0]);e.materials.append(k.m);HO=enl(bpy.data.objects.new('hoja',e));so=HO.modifiers.new('g','SOLIDIFY');so.thickness=.10*S;so.offset=-1
     # ---- lápices de color, hexagonales, afilados: donde el cono corta el lacado salen solas las ondas
-    def lapiz(col,mina,pos,ang,L=150):
+    def lapiz(col,mina,pos,ang,L=90,z=.05):
         ri,rc,ta=3.45,1.55,.180;nt,ss=264,[];s=0
         while s<27:ss.append(s);s+=.045 if s<1 else .11 if s<11.5 else .055 if s<24 else .3
-        ss+=[30,60,L];V=[];F=[];mi=[];fi=[2*math.pi*i/nt for i in range(nt)]
+        ss+=[30,60,L-.2];FI=[(L+.25,.985),(L+.7,.93),(L+1.1,.80),(L+1.35,.60),(L+1.5,.32)];V=[];F=[];mi=[];fi=[2*math.pi*i/nt for i in range(nt)]
         def hx(a):
             u=(a+math.pi/6)%(math.pi/3)-math.pi/6;return (( ri/math.cos(u))**-26+(ri*1.105)**-26)**(-1/26)
         def co(s):return math.sqrt((s*ta)**2+.30**2)-(.30-.24 if s>0 else .06)
         RH=[hx(a) for a in fi]
         for s in ss:
             for a,h in zip(fi,RH):q=min(h,co(s));V.append((s*S,q*math.cos(a)*S,q*math.sin(a)*S))
+        for s,q in FI:
+            for a,h in zip(fi,RH):V.append((s*S,(q*h*(1-(1-q)*.0))*math.cos(a)*S,q*h*math.sin(a)*S))
+        ss+=[q for q,_ in FI]
         for j in range(len(ss)-1):
             for i in range(nt):
                 b=(i+1)%nt;F.append((j*nt+i,(j+1)*nt+i,(j+1)*nt+b,j*nt+b));sm=(ss[j]+ss[j+1])/2;cr=co(sm);mi.append(0 if RH[i]<cr else 2 if cr<rc else 1)
-        F.append(tuple(range(nt)));mi.append(2);e=bpy.data.meshes.new('lap');e.from_pydata(V,[],F)
+        F.append(tuple(range(nt)));mi.append(2);n0=(len(ss)-1)*nt;F.append(tuple(n0+i for i in range(nt)));mi.append(0);e=bpy.data.meshes.new('lap');e.from_pydata(V,[],F)
         lac=liso('laca',col,.20);lac.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.7;lac.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value=.08
         k=Nd('cedro');g=k.ruido((.35,7,7),4,.6);b=k.rampa(g,(.30,lin('#c79566')),(.55,lin('#ddb283')),(.75,lin('#cb9a69')));k.l(b,k.b.inputs['Base Color']);k.set(Roughness=.62);k.l(k.relieve(k.ruido((1.2,20,20),2,.5),.3,.05),k.b.inputs['Normal']);mn=liso('mina',mina,.42,0,.03,30)
         for m in(lac,k.m,mn):e.materials.append(m)
         for q,m in zip(e.polygons,mi):q.material_index=m;q.use_smooth=True
         bm=bmesh.new();bm.from_mesh(e);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(e);bm.free();o=enl(bpy.data.objects.new('lap',e));o.modifiers.new('es','EDGE_SPLIT').split_angle=math.radians(24)
         # tumbado sobre una cara: el eje queda a la altura del hexágono, y la punta, en el aire
-        o.rotation_euler=(0,0,math.radians(ang));o.location=tuple(v*S for v in(pos[0],pos[1],ri+.95));return o
-    lapiz('#1d3f9e','#173480',(119.5,45),-56);lapiz('#b9191c','#a81518',(128,52.5),-62.5)
+        o.rotation_euler=(0,0,math.radians(ang));o.location=tuple(v*S for v in(pos[0],pos[1],ri+z));return o
+    # los dos lápices, enteros, en la mesa, junto a la hoja
+    L1=eval(os.environ.get('L1','((147.3,87),-88,80)'));L2=eval(os.environ.get('L2','((158.3,81),-85.5,73)'));lapiz('#1d3f9e','#173480',*L1);lapiz('#b9191c','#a81518',*L2)
     mundo((.55,.57,.60),(.22,.22,.24),.55);luz('ventana',(-260,330,330),(70,60,0),230,170,9000,(1,.985,.96));luz('panel',(160,60,520),(80,60,0),300,240,2300,(.97,.985,1));luz('rebote',(330,-150,200),(80,50,0),170,120,900,(1,.97,.93))
     sc.view_settings.look='None';sc.view_settings.view_transform='Khronos PBR Neutral'
-    cam((81,46,0),float(os.environ.get('DI','345')),float(os.environ.get('EL','60')),float(os.environ.get('AZ','4')),f=95);haz(float(os.environ.get('EX','1.0')))
+    cam((float(os.environ.get('TX','93.5')),float(os.environ.get('TY','46')),0),float(os.environ.get('DI','412')),float(os.environ.get('EL','60')),float(os.environ.get('AZ','4')),f=95);haz(float(os.environ.get('EX','1.0')))
 if Q=='aparatos':
     def grupo(objs,pos,ang):
         v=enl(bpy.data.objects.new('gr',None))
@@ -103,14 +107,27 @@ if Q=='aparatos':
         for o in LE[q].children_recursive:o.hide_render=True
     for o in ME.children:o.location=o.location-Vector((cx*S,cy*S,0))
     MA=float(os.environ.get('MA','-9'));ME.location=(float(os.environ.get('MX','62'))*S,float(os.environ.get('MY','5'))*S,0);ME.rotation_euler[2]=math.radians(MA)
-    # los cables salen de las clavijas, pasan por encima del canto y bajan a la mesa
+    # los cables salen de las clavijas, pasan por encima del canto, bajan a la mesa y acaban en sus puntas, que descansan delante: nada sale de la imagen
     bpy.context.view_layer.update()
-    def cable(k,P,m,r=1.05):
-        M=LE[k].matrix_world;c=bpy.data.curves.new('cable','CURVE');c.dimensions='3D';c.bevel_depth=r*S;c.bevel_resolution=8;c.resolution_u=30;s=c.splines.new('BEZIER');Q=[M@(Vector(q)*S) for q in P];s.bezier_points.add(len(Q)-1)
+    def cable(k,P,W,m,r=1.05):
+        # P: desde la clavija, en sus ejes; W: ya sobre la mesa, en los de la mesa
+        M=LE[k].matrix_world;Q=[M@(Vector(q)*S) for q in P]+[Vector(q)*S for q in W];c=bpy.data.curves.new('cable','CURVE');c.dimensions='3D';c.bevel_depth=r*S;c.bevel_resolution=8;c.resolution_u=30;s=c.splines.new('BEZIER');s.bezier_points.add(len(Q)-1)
         for q,v in zip(s.bezier_points,Q):q.co=v;q.handle_left_type=q.handle_right_type='AUTO'
         c.materials.append(m);enl(bpy.data.objects.new('cable',c))
-    cable('cr',[(0,-9,4.8),(0,-14,4.8),(.6,-21,2.5),(2,-33,-14),(5,-52,-28.4),(14,-90,-28.6),(30,-160,-28.6)],p['ROO'] if 0 else p['ROJ'])
-    cable('cn',[(0,-9,4.8),(0,-14,4.8),(-.6,-21,2.5),(-3,-33,-14),(-10,-54,-28.4),(-30,-90,-28.6),(-70,-150,-28.6)],p['NEB'])
+    def punta(at,ang,c,cs):
+        # punta de prueba tumbada: at, el extremo de la aguja; ang, hacia dónde queda el mango
+        g=enl(bpy.data.objects.new('pta',None));y=math.radians
+        torno('aguja',[[0,0],[.25,.4],[.95,3.4],[1.0,4.2],[1.0,17]],p['NIQ'],(0,0,0),'y',40,par=g);torno('capu',[[1.0,14.6],[2.0,14.9],[2.25,15.8],[2.25,19]],p['NEG'],(0,0,0),'y',48,par=g)
+        torno('guar',[[2.0,18.2],[5.6,18.5],[6.3,19.2],[6.3,20.2],[5.5,21.2],[4.0,22.2],[3.7,24]],c,(0,0,0),'y',72,par=g);pr=[[3.7,23],[4.0,26]]
+        for i in range(9):q=28+i*2.6;pr+=[[4.35,q],[4.35,q+1.35],[3.95,q+1.65],[3.95,q+2.3]]
+        pr+=[[4.4,53],[4.7,64],[4.6,80],[4.1,88],[3.2,91.5],[2.0,92.5]];torno('mang',pr,c,(0,0,0),'y',72,par=g);pr=[[1.95,91.5]]
+        for i in range(4):q=93+i*2.2;pr+=[[2.0-.12*i,q],[2.0-.12*i,q+1.3],[1.45,q+1.5],[1.45,q+2.0]]
+        torno('ali',pr+[[1.3,102.2],[.9,102.4]],cs,(0,0,0),'y',48,par=g)
+        g.location=(at[0]*S,at[1]*S,5.2*S);g.rotation_euler=(0,0,math.radians(ang-90));u=(math.cos(math.radians(ang)),math.sin(math.radians(ang)));return [(at[0]+u[0]*d,at[1]+u[1]*d,z) for d,z in((96,5.2),(103,5.0),(112,3.2))]
+    RN=[float(v) for v in os.environ.get('PN','-104,-84,-7').split(',')];RR=[float(v) for v in os.environ.get('PR','-92,-101,-6').split(',')]
+    fn=punta(RN[:2],RN[2],p['NEG'],p['NEB']);fr=punta(RR[:2],RR[2],p['ROJ'],p['ROO'])
+    cable('cn',[(0,-9,4.8),(0,-14,4.8),(-.6,-21,2.5),(-2.4,-31,-13)],eval(os.environ.get('WN','[(47,-97,1.2),(33,-103,1.1)]'))+fn[::-1],p['NEB'])
+    cable('cr',[(0,-9,4.8),(0,-14,4.8),(.4,-21,2.5),(.6,-31,-13)],eval(os.environ.get('WR','[(76,-103,1.2),(58,-116,1.1),(38,-112,1.1)]'))+fr[::-1],p['ROO'])
     # calibre: mide el diámetro de un cilindro de latón de 23,65 mm, de pie sobre la mesa
     ab=23.65;c['MOV'].location.x=ab*S;c['VAR'].location.x=(c['RX'][1]+ab)*S
     for o in list(c['PIE'].children):bpy.data.objects.remove(o)
@@ -120,4 +137,4 @@ if Q=='aparatos':
     for x,w,W in((-150,40,700),(20,26,420)):
         o=luz('tira',(x,120,240),(x+30,-20,0),w,300,W,(1,.995,.985))
     sc.view_settings.look='None';sc.view_settings.view_transform='Khronos PBR Neutral'
-    cam((float(os.environ.get('TX','0')),float(os.environ.get('TY','3')),6),float(os.environ.get('DI','630')),float(os.environ.get('EL','54')),float(os.environ.get('AZ','0')),f=85);haz(float(os.environ.get('EX','.35')))
+    cam((float(os.environ.get('TX','0')),float(os.environ.get('TY','-14')),6),float(os.environ.get('DI','760')),float(os.environ.get('EL','54')),float(os.environ.get('AZ','0')),f=85);haz(float(os.environ.get('EX','.35')))

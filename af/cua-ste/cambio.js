@@ -52,13 +52,14 @@ function cambia(q){const p=S.p,k=TALL?'T':'S',A=AG[k],L=[],CD={},CC={P1:['ph','I
  seg(.001,()=>{T.c=q});if(!man(0,k1,{va:{h:.09,T:.70}}))0;sale();
  /* ----- paso a paso ----- */
  T.dura=()=>L.reduce((s,g)=>s+g.T,0);
- T.paso=dt=>{let d=Math.min(dt,.05)*(T.vel||VELM),g;while((g=L[0])){if(!g.on){g.on=1;g.t=0;if(g.ini)g.ini();if(g.trae)g.trae()}g.t+=d;if(g.t<g.T){g.f(g.t/g.T);break}d=g.t-g.T;g.f(1);if(g.fi)g.fi();L.shift()}
+ // si la mano aún está llegando (acaba de abrirse la práctica), se la espera un poco
+ T.paso=dt=>{if(!MANO.lista){T.te=(T.te||0)+dt;SKP.classList.add('esp');if(!MANO.viene||T.te>12)T.fin();return}SKP.classList.remove('esp');let d=Math.min(dt,.05)*(T.vel||VELM),g;while((g=L[0])){if(!g.on){g.on=1;g.t=0;if(g.ini)g.ini();if(g.trae)g.trae()}g.t+=d;if(g.t<g.T){g.f(g.t/g.T);break}d=g.t-g.T;g.f(1);if(g.fi)g.fi();L.shift()}
   if(!L.length){T.fin(true);return}
   if(H){MANO.pose(H.x,muneca(H.q,H.e));MANO.pon(new THREE.Matrix4().makeRotationFromQuaternion(H.q),H.o);MANO.luz(H.l,H.l2||H.l,H.l2?H.lt:0);if(cg)ponR(new THREE.Matrix4().compose(H.o,H.q,V3(1,1,1)).multiply(cg))}
   MANO.ve(al);for(const n in CC)if(T.en[n]===p&&CC[n].some(j=>pr[j]>0||pu[j]))tiende(n);
   if(lz){T.l+=(T.lo-T.l)*(1-Math.exp(-dt*7));if(Math.abs(T.l-(T.lp||0))>.006){T.lp=T.l;uL.uMx.value=Math.max(.001,Math.min(1,T.l))}}};
  // se acabó, o se ha tocado algo: todo a su sitio de la parte nueva
- T.fin=(bien)=>{if(MT!==T)return;MT=null;SKP.hidden=true;for(const n in PZ){const o=PZ[n][p];o.g.matrix.identity();o.g.matrixWorldNeedsUpdate=true}for(const n in CD)recoge(n);REG.matrix.copy(RGL);REG.updateMatrixWorld(true);MANO.ve(0);D.A={};if(!bien){SON.clavija(PSO.fue(),0,0);D.T=TAK();D.vt=0}D.vo=null;if(lz)uL.uMx.value=0;LUCES.a();if(!HQ)monta(q);fis(.02);D.tm=0;sig()};
+ T.fin=(bien)=>{if(MT!==T)return;MT=null;SKP.hidden=true;SKP.classList.remove('esp');for(const n in PZ){const o=PZ[n][p];o.g.matrix.identity();o.g.matrixWorldNeedsUpdate=true}for(const n in CD)recoge(n);REG.matrix.copy(RGL);REG.updateMatrixWorld(true);MANO.ve(0);D.A={};if(!bien){SON.clavija(PSO.fue(),0,0);D.T=TAK();D.vt=0}D.vo=null;if(lz)uL.uMx.value=0;LUCES.a();if(!HQ)monta(q);fis(.02);D.tm=0;sig()};
  T.L=L;T.H=()=>H;SKP.hidden=false;monta(p);sig();if(typeof augSync==='function'&&AUGON)augVe(true)}
 // botón para no esperar: solo está mientras la mano trabaja
 const SKP=(()=>{const b=document.createElement('button');b.id='skpBtn';b.type='button';b.className='fbtn';b.innerHTML='Saltar<svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><path d="M1 1 L6 5 L1 9 Z M6.5 1 L11.500 5 L6.500 9 Z" fill="currentColor"/></svg>';b.hidden=true;b.onclick=()=>{if(MT)MT.fin()};const c=box.parentNode.querySelectorAll('.ctls .ctl');(c[c.length-1]||box).appendChild(b);return b})();

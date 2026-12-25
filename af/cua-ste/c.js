@@ -59,7 +59,7 @@ function rearma(){ya();D.pf=1;if(S.tr){S.tr=0;S.k[1]=Math.min(S.k[1],6);SON.inte
 const fijo=i=>()=>{ya();D['f'+i]=1;SON.boton(PSO.fue(),.5);sig()}; // los de las salidas fijas: sin carga, solo ceden
 function descarga(){ya();D.pb=1;SON.boton(PSO.amp());sig()}
 // Cambiar de parte es cambiar el montaje: la fuente pasa de continua a alterna (o al revés), se quita o se pone la resistencia de 100 Ω y el amperímetro cambia de borne. Lo hace una mano (cambio.js); si no ha llegado, o si se pulsa otra vez, se cambia de golpe. Mientras tanto, la bombilla se enfría
-function setP(p){if(p===S.p){ya();return}ya();if(MANO.lista&&!document.hidden&&window.__draw!==false){cambia(p);return}deGolpe(p)}
+function setP(p){if(p===S.p){ya();return}ya();if(!document.hidden&&window.__draw!==false){if(CUM.ya)MANO.carga();if(MANO.lista||MANO.viene){cambia(p);return}}deGolpe(p)}
 function deGolpe(p){S.p=p;S.tr=0;D.ov=0;D.vo=null;D.T=TAK();D.vt=0;for(const [g,t,s] of[[PSO.fue(),0,1],[PSO.fue(),.13,0],[PSO.caj(),.27,p],[PSO.m(1),.42,0]])SON.clavija(g,t,s);LUCES.a();fis(.02);D.tm=0;sig()}
 //@@FILE cambio.js
 function applyState(){D.T=TAK();D.vt=0;D.vo=null;fis(2.5);D.vt=LAB.ka*prad(D.T);D.vo=null;fis(.02);D.A={};lee();giros(0);luzL(true);wSync();const e=$('#tamb');if(e)e.textContent=LAB.ta.toFixed(1).replace('.',',');invalidate()}
