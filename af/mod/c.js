@@ -48,13 +48,13 @@ function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.
 
 /* ================= la longitud de la cuerda, con la cinta métrica ================= */
 // Se mira desde arriba: el vástago, por un lado, y el eje de la polea, por el otro. Mientras se mide, el generador está apagado, para que la cuerda no se mueva; al cerrar vuelve a encenderse, si lo estaba
-const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE,k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>CTA.e>=ESA-1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.035,YC,.000),Math.max(.86,.86/KV()),0,1.20]:[V3(.005,YC,.02),.76/KV(),0,1.36],
+const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE[+TALL],k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>CTA.e>=ESA-1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.035,YC,.000),Math.max(.86,.86/KV()),0,1.20]:[V3(.005,YC,.02),.76/KV(),0,1.36],
  sl:{l:()=>'Cinta',n:'Posición de la cinta métrica',a:-30,b:60,s:.5,f:.5,g:()=>S.rx,w:setR},ex:[['Vástago (cm)',()=>D.x],['Eje de la polea (cm)',()=>XP]].map(([t,x])=>({t,c:()=>V3(x(),YC,.0095),ancho:.030,near:.0550,far:.1350}))}]});
 function setR(v){v=cl(v,-30,60);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.20,.33],T:[.20,.36],P:[.20,.33]};
-function layout(){}
+const VW={S:[0,.28],T:[0,.30],P:[0,.28]};
+function layout(){LABO.uFz.value.x=AZL[+TALL]/360;CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
 const KEYS={...CM.keys,dsp:{dbl:cerG},gen:{dbl:cerG},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},sw:{tap(){red(S.on?0:1)},dbl:false},
