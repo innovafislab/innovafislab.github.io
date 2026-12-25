@@ -240,7 +240,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <p>Si un polímetro enseña solo un 1 a la izquierda, la lectura no cabe en su alcance. En «Salida» se arregla subiendo <i>U</i>.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. En la escena también puedes tocar un filtro para ponerlo, tocar la pletina negra de la célula para taparla, arrastrar el cursor del reóstato y los mandos de los aparatos. «Visualizar luz y electrones» enseña la luz, los electrones que salen del cátodo y la corriente de los cables.</p>
-<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica qué es cada cosa, qué hace y por qué está ahí. Basta con poner el ratón encima, o tocarla en el móvil.</p>
+<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica para qué sirve cada cosa en esta práctica. Basta con poner el ratón encima, o tocarla en el móvil.</p>
 <p class="note">Gemelo de la práctica: corriente de la célula calculada con el espectro de la lámpara, la banda de cada filtro y la ley de Fowler; el ánodo emite una pequeña corriente inversa, y el amplificador tiene ruido y deriva · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -1716,58 +1716,44 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
  const pone=x=>{on=!!x;document.body.classList.toggle('ayuda',on);bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);sv.classList.toggle('on',on);clearTimeout(th);clearTimeout(tm);if(on){pos=null;act='';NO['']=NO['']||document.createElement('i');va(null)}else{if(act)NO[act].classList.remove('v');act=null;PT=null;ca.classList.remove('on');pi.classList.remove('on');for(const q of[a1,a2,kq,...KK])q.setAttribute('d','')}invalidate()};
  bt.onclick=()=>pone(!on);addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&!WIN&&$('#dlg').hidden)pone(false)});
  return {va,pon:pone,que:(x,y,t=0)=>{const z=que(x,y,t);return z&&z.id},Z,ID,px,M:M_,pf,hay,coloca,get on(){return on},get act(){return act},get pos(){return pos},get aro(){return PT},el:ca}}
-/* ================= la ayuda: textos de los aparatos que salen en varias prácticas ================= */
-// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Lo que cambia de una práctica a otra (para qué está aquí ese aparato) se pasa al llamarlas
-const ayRED=['Cable de la red','Trae los 230 V de un enchufe que está detrás de la mesa.','Lleva tres hilos: dos por los que va y viene la corriente, y uno de tierra, que protege si algo falla por dentro.'];
-// la entrada de la red de un aparato, con su clavija puesta: x, y, su centro; z, la cara de atrás (mm)
-const ayTom=(x,y,z)=>Object.assign(aB(x-19,x+19,y-15,y+15,z-62,z+4),{o:()=>[0,1,2,3,4,5,6,7].map(i=>V3((x+(i&1?14.5:-14.5))/1000,(y+(i&2?10.5:-10.5))/1000,(z-(i&4?23:0))/1000))});
+/* ================= la ayuda: los sitios de los aparatos que salen en varias prácticas ================= */
+// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más. Lo que se ve a simple vista (pilotos, interruptores, entradas de la red, soportes) no se explica, y de lo que no se usa solo se dice eso
+const ayNO='En esta práctica no se usa.';
 // cables: g, el grupo en el que están (cada disposición tiene el suyo); L: [[clave, curva, título, texto, contexto]…]
 const ayCab=(g,L,a='Cables')=>({a,g,L:L.filter(q=>q[1]).map(([id,c,...q])=>[id,aT(c),...q])});
 // el alcance elegido en un polímetro, como se dice
 const ayAlc=i=>{const p=PDI[i],n=p.lab.replace(/[mk]/,'');return p.fn==='OHM'?n+(p.lab==='2k'?' kΩ':' Ω'):n+' '+(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓')};
-// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; md(): posición del selector; tag: su clave en KEYS; V, C, A: textos propios del borne V·Ω, del COM y de los de corriente ([título, texto, contexto]); Am: true si se usa el de mA o el de 10 A
+// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
+const ayUNO='Si solo aparece un 1 a la izquierda, la lectura no cabe en ese alcance.';
 const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
  [id,aB(-50,50,-3,182,-90,44),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
- [id+'D',aB(-40.5,40.5,127.5,163.5,35,42),'Pantalla del polímetro','Enseña la lectura y, a la derecha, su unidad. De las cuatro cifras, la primera solo puede ser un 1.','¿Solo sale un 1, a la izquierda? Lo que se mide no cabe en el alcance elegido: hay que girar el selector a uno mayor.'],
- [id+'B',aB(-40,-9,116,127.5,35,43),'Encendido','Enciende y apaga el polímetro. El piloto de al lado, en verde, dice que está encendido.','Va con pila: en el laboratorio, apágalo al acabar.'],
- [id+'S',aC(0,76.8,44,34,56),'Selector','Elige qué se mide y hasta cuánto, que es el alcance. Se gira arrastrándolo, o tocando el número.','¿Qué alcance conviene? El menor en el que quepa la lectura: es el que da más cifras.',{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
- [id+'V',aC(30.8,18.2,8.6,33,100),...(q.V||['Borne V·Ω','Por aquí entra la tensión que se quiere medir. Dentro hay una resistencia muy grande, de millones de ohmios.','¿Por qué tan grande? Para que por el polímetro casi no pase corriente y, al conectarlo, no cambie lo que se mide.'])],
- [id+'C',aC(10.3,18.2,8.6,33,100),...(q.C||['Borne COM','Es la referencia: el polímetro dice cuánta tensión hay en el borne rojo respecto a este.','Si se cambian los dos cables, la lectura es la misma con el signo contrario.'])],
- [id+'A',aB(-40,-2,9.5,27,33,100),...(q.A||['Bornes de corriente','Son para medir intensidad, hasta 200 mA el de la derecha y hasta 10 A el otro. Dentro, la resistencia es muy pequeña.','Aquí no se usan. Conectados a una tensión harían un cortocircuito, y se fundiría el fusible que los protege.'])]]});
-// la espalda de una caja índigo (espaldaIN): su interruptor, su fusible y la entrada de la red. D: fondo (mm); q: la toma, RIG o RIP; o.k: la clave del interruptor en KEYS; o.que: qué aparato es; o.fus: 1 o −1, si la toma lleva fusible encima o debajo; o.fc: su contexto; o.r: qué hace dentro con los 230 V
-const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]),
- ayAtras=(id,D,q,o)=>{const x=q[0]*1000,y=q[1]*1000,L=[];if(o.k)L.push([id+'In',aB(x-13,x+13,y+22,y+40,-D-10,-D+3),'Interruptor','Enciende y apaga '+o.que+'.','Está detrás, junto al cable de la red, como en muchos aparatos de laboratorio.',{k:o.k}]);
-  if(o.fus)L.push([id+'Fu',aB(x-15.5,x+15.5,y+o.fus*16.2-4.6,y+o.fus*16.2+5.4,-D-8,-D+3),'Fusible','Es un hilo fino que se funde y corta la corriente si el aparato toma demasiada.',o.fc||'Va en un cajón, dentro de la propia toma. Para cambiarlo hay que quitar antes el cable.']);
-  L.push([id+'Re',ayTom(x,y,-D+1.4),'Entrada de la red','Por aquí entran los 230 V del enchufe.',o.r]);return L};
-// amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; in, gn, op: textos propios de la entrada, la masa y la salida; ze, gc: contexto del cero y de la amplificación
+ [id+'S',aC(0,76.8,44,34,56),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
+ ...(q.A?[[id+'A',aB(-40,-2,9.5,27,33,100),...q.A]]:[])]});
+const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
+// amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; mc, ze, gc, tc: [texto, contexto] de cada mando; in, gn, op: [título, texto, contexto] de sus bornes; k: claves de los mandos
 const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Amplificador de medida',q.d,q.c,{gen:1,de:()=>[A.B,A.btn.B,...Object.values(A.k).map(k=>k.B)]}],
- [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva','Elige la resistencia de la entrada: 10⁴ Ω en «Baja deriva», y más de 10¹³ Ω en «Electrómetro».',q.mc,{k:q.k&&q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
- [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k&&q.k.zero,de:()=>A.k.zero.B}],
- [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k&&q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
- [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo','Es un filtro que quita los temblores rápidos de la señal. Cuanto más larga, más quietas se quedan las cifras.','A cambio, la lectura tarda más en llegar a su sitio: después de cada cambio hay que esperar un poco.',{k:q.k&&q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
- [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada','Quita la carga que se haya acumulado en la entrada del modo electrómetro. Se pulsa antes de cada medida.','En «Baja deriva» no hace nada.'],
- [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial','Es la entrada del modo electrómetro. Su cable lleva alrededor una malla, que lo protege de los ruidos eléctricos.','En esta práctica no se usa.'],
- [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.','Tiene que estar en verde el de la entrada donde están los cables. Si no, la señal no llega a la salida.'],
- [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op],
- ...ayAtras(id,130,RIP,{k:q.k&&q.k.red,que:'el amplificador',fus:1,r:'Dentro se convierten en las tensiones pequeñas, de continua, que usan los circuitos.'})]});
-// el botón negro del frente de las fuentes: no es el interruptor
-const ayFus=['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «0.3» que lleva escrito es su corriente, en amperios.'],ayFuR='Dentro, un transformador los baja a unos pocos voltios. Una parte sale tal cual, de alterna, y otra se convierte en continua.';
-// fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: contexto de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos y del botón
+ [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva',...q.mc,{k:q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
+ [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k.zero,de:()=>A.k.zero.B}],
+ [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
+ [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo',...q.tc,{k:q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
+ [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada',ayNO,'Solo actúa en el modo «Electrómetro»: quita la carga que haya quedado en la entrada.'],
+ [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial',ayNO,'Es la entrada del modo «Electrómetro».'],
+ [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op]]});
+// el botón negro del frente de las fuentes: no es el interruptor. n: lo que lleva escrito
+const ayFus=n=>['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
+// fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: [texto, contexto] de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos
 const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Fuente de alimentación',q.d,q.c,{gen:1,de:()=>[F.B,F.btn.B,F.k[0].B,F.k[1].B]}],
  [id+'6',aB(-79.6,-42.4,18.4,35.6,-1,62),...q.f6],[id+'2',aC(-31,27,8.6,-1,62),...q.f12],[id+'p',aC(30.5,27,8.6,-1,94),...q.fp],[id+'n',aC(50,27,8.6,-1,62),...q.fn],
  [id+'V',aC(FMA[0][0],FMA[0][1],17,-1,20),'Mando de la tensión',...q.kv,{k:q.k.v,de:()=>F.k[0].B,v:()=>q.u().toFixed(2).replace('.',',')+' V'}],
  [id+'A',aC(FMA[1][0],FMA[1][1],17,-1,20),'Límite de corriente',...q.ka,{k:q.k.a,de:()=>F.k[1].B,v:()=>q.i().toFixed(2).replace('.',',')+' A'}],
- [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus],
- [id+'l',aC(-70.4,113.4,4,-1,4),'Piloto de encendido','En verde, la fuente está encendida.','El interruptor está detrás, junto al cable de la red.'],
- [id+'m',aC(65.5,109.8,4,-1,4),'Piloto del límite','Se enciende cuando la salida de continua llega a la corriente fijada con el mando de debajo.','Mientras está encendido, la tensión de la salida es menor que la que marca su mando.'],
- ...ayAtras(id,130,RIP,{k:q.k.e,que:'la fuente',r:ayFuR})]});
-// reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: el cursor; e, w, f: sus bornes; k: su clave
+ [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus('0.3')]]});
+// reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: [texto, contexto] del cursor; e, w, f: sus bornes; k: su clave
 const ayRhe=(R,id,q)=>[{a:'Reóstato',g:R.g,L:[
  [id,aB(-50,50,-1,156,-404,4),'Reóstato',q.d,q.c,{gen:1,de:()=>[R.B,R.C],k:q.k}],
  [id+'E',aC(-5,27,10,-8,66),...q.e],[id+'W',aC(10,123.5,10,-8,66),...q.w],[id+'F',aC(-5,27,10,-470,-396),...q.f],
- [id+'T',aC(29,27,9,-8,20),'Borne de tierra','Conecta a tierra la funda de metal, para que no dé una descarga si un cable la tocara por dentro.','Con los pocos voltios de esta práctica no hace falta, y se queda libre.']]},
+ [id+'T',aC(29,27,9,-8,20),'Toma de tierra',ayNO,'']]},
  {a:'Reóstato',g:R.cg,L:[[id+'C',aB(-25,25,151.5,174,-26,26),'Cursor',...q.cu,{k:q.k+'c',de:()=>R.C}]]}];
 /* ================= el sitio de cada cosa ================= */
 // Detrás, la fuente, el amplificador y los dos polímetros, uno al lado de otro; a la derecha, el reóstato, a lo largo; delante, la lámpara y la célula, una frente a otra, con los filtros a la izquierda: son bajas y no tapan lo de detrás.
@@ -2206,61 +2192,55 @@ mcTabs(FILT.map((F,i)=>[i,String(F.l)]),()=>S.fi,setFil,'Filtro, en nanómetros'
 mcSl(()=>({l:()=>'Reóstato',n:'Cursor del reóstato',a:0,b:1,s:.0002,f:.0003,g:()=>S.rh,w:v=>setN('rh',v,0,1),hl:'reo'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del amplificador',a:-ZR,b:ZR,s:.0005,f:.001,g:()=>S.ze,w:v=>setN('ze',v,-ZR,ZR),hl:'ze'}));
 mcActs([{go:true,h:()=>'<span>'+(S.sh?'Destapar la célula':'Tapar la célula')+'</span>',on:tapa}]);
-/* ================= la ayuda: qué es y por qué está ahí cada cosa ================= */
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Los sitios, en milímetros. OPT: el marco de la lámpara y la célula, con la luz hacia +x a la altura YAX
-{const y0=YAX*1000,xl=(LX+LBX/2)*1000,xc=(CX-CBX/2)*1000,aX=x=>MX(x/1000,YAX,0,0,Math.PI/2), // un cilindro a lo largo de x, con z = 0 en ese x
+{const xl=(LX+LBX/2)*1000,aX=x=>MX(x/1000,YAX,0,0,Math.PI/2), // un cilindro a lo largo de x, con z = 0 en ese x
  luz=['ultravioleta','violeta','azul','verde','amarilla'],
- fc=['Esta luz no se ve: es ultravioleta. De los cinco filtros, es el que da los fotones con más energía.','¿Por qué parece un espejo? Lleva muchas capas finísimas, que reflejan los colores que no deja pasar.','¿Por qué estos números tan raros? Son los colores de la lámpara de mercurio, con la que también se hace este experimento.','¿Y si la lámpara diera el doble de luz? Habría el doble de fotones, y más corriente. Pero cada fotón tendría la misma energía, y los electrones se frenarían igual.','De los cinco filtros, es el que da los fotones con menos energía. Aun así, basta para arrancar electrones de este cátodo.'],
- ct=(t,d,c)=>[t,d,c],lam=ct('Cable de la lámpara','Lleva a la lámpara los 6 V de alterna. Son dos, uno para que la corriente vaya y otro para que vuelva.','La lámpara va aparte de lo demás: su corriente no se mezcla con la de la célula.'),
- T={K1:lam,K2:lam,
-  R1:ct('Cable del positivo al reóstato','Lleva el polo positivo de la fuente a un extremo del reóstato.','El otro extremo va al negativo, así que por todo el hilo pasa siempre la misma corriente, de unos 9 mA.'),
-  B1:ct('Cable del negativo al reóstato','Lleva el polo negativo de la fuente al otro extremo del reóstato.','Entre un extremo y otro del hilo hay 3 V. El cursor toma la parte que se quiera.'),
-  R2:ct('Cable de la masa','Une el polo positivo de la fuente con la masa del amplificador.','Así el cátodo queda a la tensión del polo positivo, y el ánodo, por debajo. Por eso el ánodo frena a los electrones en vez de atraerlos.'),
-  B3:ct('Cable del ánodo','Lleva al ánodo de la célula la tensión del cursor del reóstato.','¿Por qué va al ánodo una tensión negativa? Para frenar a los electrones. Cuando no llega ninguno, su energía máxima es <i>eU</i><sub>0</sub>.'),
-  Y1:ct('Cable del cátodo','Lleva al amplificador la corriente de la célula.','Por él pasa la misma corriente que por dentro de la célula: unos pocos nanoamperios.'),
-  R3:ct('Cable del polímetro','Une el borne V·Ω del polímetro con el extremo positivo del reóstato, que es el mismo punto que la masa.','Por él casi no pasa corriente, así que medir <i>U</i> no la cambia.'),
-  B2:ct('Cable del polímetro','Une el borne COM del polímetro con el cursor del reóstato, que es el mismo punto que el ánodo.','Por él casi no pasa corriente, así que medir <i>U</i> no la cambia.'),
-  R4:ct('Cable de la salida','Lleva la salida del amplificador al borne V·Ω del polímetro «Salida».','Aquí la señal ya es de voltios, fácil de medir con un polímetro.'),
-  B4:ct('Cable de la salida','Une la masa del amplificador con el borne COM del polímetro «Salida».','Una tensión se mide siempre entre dos puntos, y por eso hacen falta dos cables.'),Fr:ayRED,Ar:ayRED};
+ fc=['Sus fotones son los de más energía de los cinco: necesita la mayor tensión de frenado.','¿Por qué parece un espejo? Es un filtro de interferencia: refleja los colores que no deja pasar.','¿Por qué estas longitudes de onda? Son las de las rayas de la lámpara de mercurio, con la que también se hace este experimento.','¿Y si llegara el doble de luz? Saldría el doble de electrones y habría más corriente, pero <i>U</i><sub>0</sub> sería la misma: solo depende de la frecuencia.','Sus fotones son los de menos energía de los cinco: necesita la menor tensión de frenado.'],
+ reo=['Cables del reóstato','Ponen los 3 V de la fuente entre los dos extremos del reóstato.','El cursor toma la parte que se quiera de esos 3 V.'],
+ T={R1:reo,B1:reo,
+  R2:['Cable de la masa','Une el polo positivo de la fuente con la masa del amplificador, y así fija la tensión del cátodo.','El ánodo queda a una tensión negativa respecto a él. Por eso frena a los electrones en vez de atraerlos.'],
+  B3:['Cable del ánodo','Lleva al ánodo de la célula la tensión del cursor, que es la que frena a los electrones.',''],
+  Y1:['Cable del cátodo','Lleva al amplificador la corriente de la célula, de unos pocos nanoamperios.','']};
 AYU=ayuda([
 {a:'Lámpara',g:OPT,L:[
- ['lam',aB(-98,-21,-1,129,-48,48),'Lámpara','Es una bombilla de filamento dentro de una caja. Da luz de todos los colores y también algo de ultravioleta.','¿Por qué hacen falta los filtros? La energía de los electrones depende de la frecuencia de la luz. Con todos los colores a la vez no se sabría cuál los arranca.',{gen:1}],
- ['ran',aB(-94,-26,123,130,-18,18),'Ranuras','Dejan salir el calor de la bombilla. De lo que gasta, casi todo se va en calor.','Por ellas se ve el resplandor del filamento.'],
- ['bla',aB(-76,-44,7,26,-98,-34),'Bornes de la lámpara','Reciben los 6 V de alterna de la fuente.','Su máximo está escrito en la caja: 12 V y 10 W.']]},
-{a:'Lámpara',g:OPT,m:aX(xl),L:[['boc',aC(0,0,21,-1,13.5),'Boca de la lámpara','Por aquí sale la luz. El filtro encaja en el tubo, para que no se escape nada sin filtrar.','Si no hay filtro, la luz sale blanca, con todos los colores mezclados.']]},
+ ['lam',aB(-98,-21,-1,129,-48,48),'Lámpara','Da la luz que arranca los electrones del cátodo. Es una bombilla de filamento: tiene todos los colores y algo de ultravioleta.','¿Por qué hacen falta los filtros? La energía de los electrones depende de la frecuencia de la luz, y hay que medir con una sola cada vez.',{gen:1}]]},
+{a:'Lámpara',g:OPT,m:aX(xl),L:[['boc',aC(0,0,21,-1,13.5),'Boca de la lámpara','Aquí encaja el filtro, para que a la célula solo llegue luz de una longitud de onda.','Sin él llegarían todas a la vez, y se mediría la tensión de frenado de la frecuencia más alta.']]},
 {a:'Célula fotoeléctrica',g:OPT,L:[
- ['cel',aB(19,97,-1,129,-48,48),'Célula fotoeléctrica','Dentro hay una ampolla al vacío con dos electrodos. El cátodo suelta electrones cuando le da la luz, y el ánodo los recoge.','¿Por qué basta con luz visible? El cátodo es de un material del que cuesta poco arrancar electrones.',{gen:1}],
- ['esq',aB(28,88,38,120,44,47.5),'Esquema de la célula','Es lo que hay dentro: el ánodo, a la izquierda, y el cátodo, a la derecha, con la letra K. Las dos líneas bajan hasta sus bornes.','¿Por qué una K? Porque cátodo se escribe «Kathode» en alemán.',{n:60}],
- ['bA',aB(39.5,58,7,26,33,98),'Borne del ánodo','Aquí llega la tensión del cursor. Es negativa respecto al cátodo, y por eso frena a los electrones.','Por él pasan también, de vuelta, los pocos electrones que han conseguido llegar.'],
- ['bK',aB(58,76.5,7,26,33,98),'Borne del cátodo','Por aquí sale la corriente de la célula hacia el amplificador.','Son nanoamperios. Aun así, con 1 nA salen del cátodo unos seis mil millones de electrones por segundo.'],
+ ['cel',aB(19,97,-1,129,-48,48),'Célula fotoeléctrica','En ella ocurre el efecto fotoeléctrico: la luz arranca electrones del cátodo, y los que llegan al ánodo forman la corriente que se mide.','¿Por qué basta con luz visible? El cátodo es de un material del que cuesta poco arrancar electrones.',{gen:1}],
+ ['esq',aB(28,88,38,120,44,47.5),'Esquema de la célula','Enseña los dos electrodos y a qué borne va cada uno: el ánodo, a la izquierda, y el cátodo, a la derecha.','El cátodo se marca con una K porque en alemán se escribe «Kathode».',{n:60}],
+ ['bA',aB(39.5,58,7,26,33,98),'Borne del ánodo','Aquí llega la tensión <i>U</i>, negativa respecto al cátodo, que frena a los electrones.',''],
+ ['bK',aB(58,76.5,7,26,33,98),'Borne del cátodo','Por aquí sale hacia el amplificador la corriente de la célula.','Son nanoamperios. Aun así, 1 nA equivale a unos seis mil millones de electrones por segundo.'],
 ]},
-{a:'Dentro de la célula',g:OPT,m:aX(CX*1000+CBX*270),L:[['cat',Object.assign(aC(0,0,14,-3,3),{con:1}),'Cátodo','Es la placa a la que llega la luz. Cada fotón puede arrancar un electrón, y le da toda su energía.','Parte de esa energía se gasta en salir del metal. La que sobra es la que hay que frenar.',{vol:1,tras:1,n:8,si:()=>AUGON}]]},
-{a:'Dentro de la célula',g:OPT,m:aX(CX*1000-CBX*100),L:[['ano',Object.assign(aC(0,0,14,-3,3),{con:1}),'Ánodo','Recoge los electrones que consiguen llegar. Está puesto de forma que casi no le quita luz al cátodo.','A él también le da algo de luz, y suelta unos pocos electrones. Por eso, con mucha tensión, la corriente llega a cambiar un poco de signo.',{vol:1,tras:1,n:9,si:()=>AUGON}],
- ['ele',Object.assign(aC(0,0,12.5,3,24),{con:1}),'Electrones','Salen del cátodo con más o menos velocidad, y la tensión <i>U</i> los va parando. Los que no llegan al ánodo vuelven al cátodo.','¿Por qué no salen todos igual de rápidos? Unos vienen de la superficie, y otros, de más adentro, y pierden energía por el camino.',{vol:1,tras:1,n:10,si:()=>AUGON}]]},
-{a:'Luz',g:OPT,m:aX(LX*1000),L:[['haz',Object.assign(aC(0,0,14,36,82),{con:1}),'Haz de luz','Sale blanco de la bombilla, y detrás del filtro solo queda el color que este deja pasar.','¿Por qué están tan juntas las dos cajas? El haz se abre, y desde más lejos entraría menos luz en la célula.',{vol:1,tras:1,n:22,si:()=>AUGON&&!!S.on}]]},
-{a:'Célula fotoeléctrica',g:SHU,L:[['shu',aB(-6,16,-12,12,-12,67),'Tapa de la célula','Es una pletina que corre por una guía y corta el paso de la luz. Hace lo mismo que «Tapar la célula».','¿Para qué se tapa? Sin luz no puede haber corriente. Si la salida no marca cero es culpa del amplificador, y se corrige con «Cero».',{k:'shu',de:SHB}]]},
-...FILT.map((F,i)=>({a:'Filtros',g:FIL[i].g,m:MX(0,0,0,-Math.PI/2),L:[['fi'+i,aC(0,0,23,-1.5,14),'Filtro de '+F.l+' nm','Solo deja pasar luz '+luz[i]+', en una banda estrecha alrededor de '+F.l+' nm. Se pone tocándolo, o con su número en el panel.',fc[i],{k:'fil'+i}]]})),
-ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta',red:'abk'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
- d:'La corriente de la célula es demasiado pequeña para un polímetro. Este aparato la convierte en una tensión que sí se puede medir.',c:'Con los ajustes de la ficha, 1 V en la salida son 10 nA en la célula.',
- mc:'Aquí se usa «Baja deriva»: la corriente de la célula pasa por esos 10⁴ Ω y deja en ellos una tensión, que es la que se amplifica.',
- ze:['Corrige el cero: con la célula tapada, la salida debe marcar 0. Hace lo mismo que «Cero».','¿Por qué se ajusta antes de cada medida? El cero se va moviendo poco a poco, al cambiar la temperatura del aparato. Es la deriva.'],
- gc:['Dice por cuánto se multiplica la tensión de la entrada, de 1 a 10⁵. La ficha pide 10⁴.','Una corriente de 10 nA deja en la entrada 0,1 mV. Multiplicados por 10⁴, son 1 V en la salida.'],
- in:['Entrada','Recibe la corriente del cátodo. El aparato mide la tensión que esa corriente deja en su resistencia de 10⁴ Ω.','Es lo mismo que hace un amperímetro: una resistencia conocida convierte una corriente en una tensión.'],
- gn:['Masa','Es el cero de tensión del amplificador. Aquí está unida al polo positivo de la fuente.','Así el cátodo queda a la tensión del polo positivo, y el ánodo, por debajo.'],
- op:['Salida','Da la tensión ya amplificada, de hasta 10 V. Va al polímetro «Salida».','Si marca un 1 solo a la izquierda, la corriente es demasiado grande: se arregla subiendo <i>U</i>.']}),
-ayFin(FUE,'fu',{k:{v:'kv',a:'ka',e:'fbt'},u:()=>S.u,i:()=>S.i,d:'Da dos cosas a la vez: 6 V de alterna para la lámpara, y 3 V de continua que el reóstato reparte.',c:'Las dos salidas son independientes: al cambiar la continua, la luz de la lámpara sigue igual.',
- f6:['Salida de 6 V','Enciende la lámpara con tensión alterna.','¿No parpadea la luz? Un poco, cien veces por segundo. No se nota, porque el filamento no tiene tiempo de enfriarse.'],
- f12:['Salida de 12 V','Es otra tensión del mismo transformador. Con ella la lámpara daría más luz, pero duraría menos.','En esta práctica no se usa.'],
- fp:['Polo positivo','Va a un extremo del reóstato y a la masa del amplificador. Lleva dos clavijas, una sobre otra.','Es el punto común del montaje: todas las tensiones se miden desde aquí.'],
- fn:['Polo negativo','Va al otro extremo del reóstato.','De aquí sale la tensión que frena a los electrones.'],
- kv:['Fija la tensión que recibe el reóstato. La ficha pide 3 V.','¿Por qué no más? Con más tensión, el mismo movimiento del cursor cambiaría más <i>U</i>, y costaría encontrar el cero.'],
- ka:['Fija la corriente más grande que puede dar la salida de continua. La ficha pide 1 A.','Aquí no llega a actuar: el reóstato solo toma unos 9 mA.']}),
-...ayRhe(RHE,'rh',{k:'reo',d:'Es una resistencia variable, de 330 Ω. Al mover su cursor cambia la tensión <i>U</i> que frena a los electrones, de 0 a 3 V.',c:'Por dentro es un hilo largo enrollado en un tubo. El cursor lo toca en un punto y toma la parte de la tensión que cae desde ahí hasta un extremo.',
- cu:['Al moverlo cambia la resistencia entre él y cada extremo, y con ella la tensión <i>U</i> que frena a los electrones.','Se arrastra, o se mueve con «Reóstato». Cerca del cero de corriente conviene moverlo muy poco.'],
- e:['Extremo del hilo','Está unido al polo positivo de la fuente. Lleva dos clavijas: la otra va al polímetro de <i>U</i>.','Con el cursor en este extremo, <i>U</i> es cero.'],w:['Borne del cursor','Está unido al cursor. De aquí salen el cable del ánodo y el del polímetro.','Su tensión respecto al extremo positivo crece según se aleja de él.'],f:['Extremo del hilo','Está unido al polo negativo de la fuente.','Con el cursor en este extremo, <i>U</i> sería de 3 V, toda la de la fuente.']}),
-ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>S.d1,tag:'pa',d:'Mide la salida del amplificador: 1 V equivale a 10 nA en la célula.',c:'Es el que hay que llevar a cero. Cuando marca 0, ya no llega ningún electrón al ánodo.',
- V:['Borne V·Ω','Por aquí entra la tensión de la salida del amplificador.','Dentro hay una resistencia muy grande, para que casi no pase corriente.']}),
-ayPol(M2,'mb',{a:'Polímetro «Tensión U»',t:'Polímetro «Tensión U»',md:()=>S.d2,tag:'pb',d:'Mide la tensión <i>U</i> entre el cátodo y el ánodo, la que frena a los electrones.',c:'Cuando el otro polímetro marca cero, lo que se lee aquí es la tensión de frenado <i>U</i><sub>0</sub> de ese filtro.'}),
+{a:'Dentro de la célula',g:OPT,m:aX(CX*1000+CBX*270),L:[['cat',Object.assign(aC(0,0,14,-3,3),{con:1}),'Cátodo','Cada fotón que absorbe puede arrancar un electrón, y le da toda su energía, <i>hf</i>. Parte se gasta en salir del metal, y el resto es la energía cinética que hay que frenar.','Por eso la energía máxima depende de la frecuencia de la luz, y no de cuánta llega.',{vol:1,tras:1,n:8,si:()=>AUGON}]]},
+{a:'Dentro de la célula',g:OPT,m:aX(CX*1000-CBX*100),L:[['ano',Object.assign(aC(0,0,14,-3,3),{con:1}),'Ánodo','Recoge los electrones que consiguen llegar. Cuanto más negativo es, menos llegan, y cuando no llega ninguno la tensión es <i>U</i><sub>0</sub>.','También le da algo de luz, y suelta unos pocos electrones. Por eso, con mucha tensión, la corriente cambia un poco de signo.',{vol:1,tras:1,n:9,si:()=>AUGON}],
+ ['ele',Object.assign(aC(0,0,12.5,3,24),{con:1}),'Electrones','Salen del cátodo con energías distintas. La tensión <i>U</i> frena primero a los más lentos; <i>U</i><sub>0</sub> es la que detiene incluso a los más rápidos.','¿Por qué no salen todos igual? Los que vienen de más adentro del metal pierden energía por el camino.',{vol:1,tras:1,n:10,si:()=>AUGON}]]},
+{a:'Luz',g:OPT,m:aX(LX*1000),L:[['haz',Object.assign(aC(0,0,14,36,82),{con:1}),'Haz de luz','Detrás del filtro solo queda la luz de la longitud de onda que este deja pasar, y es la que llega al cátodo.','',{vol:1,tras:1,n:22,si:()=>AUGON&&!!S.on}]]},
+{a:'Célula fotoeléctrica',g:SHU,L:[['shu',aB(-6,16,-12,12,-12,67),'Tapa de la célula','Sirve para ajustar el cero: sin luz no puede haber corriente, y la salida del amplificador tiene que marcar 0.','Hace lo mismo que «Tapar la célula».',{k:'shu',de:SHB}]]},
+...FILT.map((F,i)=>({a:'Filtros',g:FIL[i].g,m:MX(0,0,0,-Math.PI/2),L:[['fi'+i,aC(0,0,23,-1.5,14),'Filtro de '+F.l+' nm','Deja pasar solo luz '+luz[i]+', de '+F.l+' nm. Con cada filtro se mide una tensión de frenado, <i>U</i><sub>0</sub>, y hacen falta los cinco para trazar la recta.',fc[i],{k:'fil'+i}]]})),
+ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
+ d:'Mide la corriente de la célula, demasiado pequeña para un polímetro. La convierte en una tensión: con los ajustes de la ficha, 1 V en la salida son 10 nA.',c:'',
+ mc:['Se deja en «Baja deriva». Así la corriente de la célula pasa por una resistencia de 10⁴ Ω, y se amplifica la tensión que deja en ella.','El modo «Electrómetro», con más de 10¹³ Ω, es para medir tensiones sin dejar pasar corriente.'],
+ ze:['Con él se pone a 0 la salida, con la célula tapada, antes de cada medida. Hace lo mismo que «Cero».','¿Por qué hay que repetirlo? El cero se mueve poco a poco al cambiar la temperatura del aparato. Es la deriva.'],
+ gc:['Se deja en 10⁴, como pide la ficha. Así 10 nA de la célula dan 1 V en la salida.',''],
+ tc:['Se deja en 0,3 s, como pide la ficha. Es un filtro que quita los temblores rápidos de la lectura.','Con una más larga la lectura tiembla menos, pero tarda más en llegar a su valor.'],
+ in:['Entrada','Por aquí entra la corriente que viene del cátodo.',''],
+ gn:['Masa','Es el cero de tensión del amplificador, y el cátodo está a esa misma tensión. Aquí se une al polo positivo de la fuente.','Así el ánodo queda a una tensión negativa, que frena a los electrones.'],
+ op:['Salida','Da la tensión que se lee en el polímetro «Salida»: 1 V por cada 10 nA de la célula.','Llega hasta 10 V. Si se queda parada ahí, la corriente es demasiado grande: hay que subir <i>U</i>.']}),
+ayFin(FUE,'fu',{k:{v:'kv',a:'ka'},u:()=>S.u,i:()=>S.i,d:'Alimenta la lámpara, con 6 V de alterna, y el reóstato, con 3 V de continua. De esos 3 V sale la tensión que frena a los electrones.',c:'Las dos salidas son independientes: al cambiar la continua, la luz de la lámpara sigue igual.',
+ f6:['Salida de 6 V','Enciende la lámpara. Es de tensión alterna.',''],
+ f12:['Salida de 12 V',ayNO,''],
+ fp:['Polo positivo','Va a un extremo del reóstato y a la masa del amplificador. Es el punto desde el que se mide <i>U</i>.',''],
+ fn:['Polo negativo','Va al otro extremo del reóstato. De aquí sale la tensión negativa que frena a los electrones.',''],
+ kv:['Se deja en 3 V, como pide la ficha: es la mayor tensión que podrá dar el reóstato.','¿Por qué no más? El mismo movimiento del cursor cambiaría más <i>U</i>, y costaría encontrar el cero de corriente.'],
+ ka:['Se deja en 1 A, como pide la ficha. Es la mayor corriente que puede dar la salida de continua.','Aquí no llega a actuar: el reóstato toma unos 9 mA.']}),
+...ayRhe(RHE,'rh',{k:'reo',d:'Es una resistencia variable. Con él se cambia la tensión <i>U</i> que frena a los electrones, de 0 a 3 V, hasta encontrar la que anula la corriente.',c:'Por dentro es un hilo de 330 Ω enrollado en un tubo. El cursor lo toca en un punto y toma la tensión que hay entre ese punto y un extremo.',
+ cu:['Al moverlo cambia la tensión <i>U</i>. Cerca del cero de corriente hay que moverlo muy poco.','Se arrastra, o se mueve con «Reóstato».'],
+ e:['Extremo positivo','Está unido al polo positivo de la fuente. Con el cursor en este extremo, <i>U</i> es cero.',''],w:['Borne del cursor','Lleva la tensión del cursor al ánodo de la célula y al polímetro que mide <i>U</i>.',''],f:['Extremo negativo','Está unido al polo negativo de la fuente. Con el cursor en este extremo, <i>U</i> sería de 3 V.','']}),
+ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>S.d1,tag:'pa',d:'Mide la salida del amplificador, que da la corriente de la célula: 1 V son 10 nA. Hay que llevarlo a 0 con el reóstato.',c:'Cuando marca 0, ya no llega ningún electrón al ánodo, y la tensión del otro polímetro es <i>U</i><sub>0</sub>.',
+ s:['Se usa en tensión continua, en el alcance de 20 V.','Si solo aparece un 1 a la izquierda, la lectura no cabe: se arregla subiendo <i>U</i>.']}),
+ayPol(M2,'mb',{a:'Polímetro «Tensión U»',t:'Polímetro «Tensión U»',md:()=>S.d2,tag:'pb',d:'Mide la tensión <i>U</i> entre el cátodo y el ánodo. Cuando el otro polímetro marca 0, lo que se lee aquí es <i>U</i><sub>0</sub>, que va a la tabla.',c:'',
+ s:['Se usa en el alcance de 2 V de continua. Aprecia 0,001 V, y ese es el error de <i>U</i><sub>0</sub>.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].g,Object.keys(T).map(n=>['c'+n+k,CBC[k][n],...T[n]])))
 ],{pan:{'Cursor del reóstato':'rhC','Cero del amplificador':'amZ','Tapar la célula':'shu','Destapar la célula':'shu','366':'fi0','405':'fi1','436':'fi2','546':'fi3','578':'fi4'}})}
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,D,M1,M2,PDI,FIL,SHU,RHE,FUE,AMP,OPT,setN,setC,setM,setFil,tapa,red_,mide,pant,cellI,IKT:()=>IKT,wSync,GOL,CBC,lay:LAY};

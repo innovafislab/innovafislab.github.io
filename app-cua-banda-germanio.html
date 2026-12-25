@@ -247,7 +247,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <p><i>V</i> se lee en el polímetro, en tensión continua. Su error es una unidad de la última cifra: 0,01&nbsp;V en el alcance de 20&nbsp;V, 0,001&nbsp;V en el de 2&nbsp;V y 0,1&nbsp;mV en el de 200&nbsp;mV.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) o sobre la placa para verlos de cerca. En los propios aparatos, los mandos se giran arrastrándolos y los pulsadores se tocan: el mando <i>I</i><sub>p</sub> es el de la corriente, «Pantalla» cambia de mA a °C y el de la calefacción está detrás del módulo. Los bornes <i>U</i><sub>H</sub> son para medir el efecto Hall y aquí no se usan. «Visualizar portadores y corriente» enseña los electrones (puntos claros) y los huecos (aros naranjas) dentro del germanio, el calor de la placa y la corriente de la fuente.</p>
-<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica qué es cada cosa, qué hace y por qué está ahí. Basta con poner el ratón encima, o tocarla en el móvil.</p>
+<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica para qué sirve cada cosa en esta práctica. Basta con poner el ratón encima, o tocarla en el móvil.</p>
 <p class="note">Gemelo de la práctica: germanio casi intrínseco, con un resto de impurezas y la resistencia de sus contactos; la placa se calienta y se enfría con su inercia · CC BY-NC-SA 4.0</p>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
@@ -1723,58 +1723,44 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
  const pone=x=>{on=!!x;document.body.classList.toggle('ayuda',on);bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);sv.classList.toggle('on',on);clearTimeout(th);clearTimeout(tm);if(on){pos=null;act='';NO['']=NO['']||document.createElement('i');va(null)}else{if(act)NO[act].classList.remove('v');act=null;PT=null;ca.classList.remove('on');pi.classList.remove('on');for(const q of[a1,a2,kq,...KK])q.setAttribute('d','')}invalidate()};
  bt.onclick=()=>pone(!on);addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&!WIN&&$('#dlg').hidden)pone(false)});
  return {va,pon:pone,que:(x,y,t=0)=>{const z=que(x,y,t);return z&&z.id},Z,ID,px,M:M_,pf,hay,coloca,get on(){return on},get act(){return act},get pos(){return pos},get aro(){return PT},el:ca}}
-/* ================= la ayuda: textos de los aparatos que salen en varias prácticas ================= */
-// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Lo que cambia de una práctica a otra (para qué está aquí ese aparato) se pasa al llamarlas
-const ayRED=['Cable de la red','Trae los 230 V de un enchufe que está detrás de la mesa.','Lleva tres hilos: dos por los que va y viene la corriente, y uno de tierra, que protege si algo falla por dentro.'];
-// la entrada de la red de un aparato, con su clavija puesta: x, y, su centro; z, la cara de atrás (mm)
-const ayTom=(x,y,z)=>Object.assign(aB(x-19,x+19,y-15,y+15,z-62,z+4),{o:()=>[0,1,2,3,4,5,6,7].map(i=>V3((x+(i&1?14.5:-14.5))/1000,(y+(i&2?10.5:-10.5))/1000,(z-(i&4?23:0))/1000))});
+/* ================= la ayuda: los sitios de los aparatos que salen en varias prácticas ================= */
+// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más. Lo que se ve a simple vista (pilotos, interruptores, entradas de la red, soportes) no se explica, y de lo que no se usa solo se dice eso
+const ayNO='En esta práctica no se usa.';
 // cables: g, el grupo en el que están (cada disposición tiene el suyo); L: [[clave, curva, título, texto, contexto]…]
 const ayCab=(g,L,a='Cables')=>({a,g,L:L.filter(q=>q[1]).map(([id,c,...q])=>[id,aT(c),...q])});
 // el alcance elegido en un polímetro, como se dice
 const ayAlc=i=>{const p=PDI[i],n=p.lab.replace(/[mk]/,'');return p.fn==='OHM'?n+(p.lab==='2k'?' kΩ':' Ω'):n+' '+(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓')};
-// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; md(): posición del selector; tag: su clave en KEYS; V, C, A: textos propios del borne V·Ω, del COM y de los de corriente ([título, texto, contexto]); Am: true si se usa el de mA o el de 10 A
+// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
+const ayUNO='Si solo aparece un 1 a la izquierda, la lectura no cabe en ese alcance.';
 const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
  [id,aB(-50,50,-3,182,-90,44),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
- [id+'D',aB(-40.5,40.5,127.5,163.5,35,42),'Pantalla del polímetro','Enseña la lectura y, a la derecha, su unidad. De las cuatro cifras, la primera solo puede ser un 1.','¿Solo sale un 1, a la izquierda? Lo que se mide no cabe en el alcance elegido: hay que girar el selector a uno mayor.'],
- [id+'B',aB(-40,-9,116,127.5,35,43),'Encendido','Enciende y apaga el polímetro. El piloto de al lado, en verde, dice que está encendido.','Va con pila: en el laboratorio, apágalo al acabar.'],
- [id+'S',aC(0,76.8,44,34,56),'Selector','Elige qué se mide y hasta cuánto, que es el alcance. Se gira arrastrándolo, o tocando el número.','¿Qué alcance conviene? El menor en el que quepa la lectura: es el que da más cifras.',{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
- [id+'V',aC(30.8,18.2,8.6,33,100),...(q.V||['Borne V·Ω','Por aquí entra la tensión que se quiere medir. Dentro hay una resistencia muy grande, de millones de ohmios.','¿Por qué tan grande? Para que por el polímetro casi no pase corriente y, al conectarlo, no cambie lo que se mide.'])],
- [id+'C',aC(10.3,18.2,8.6,33,100),...(q.C||['Borne COM','Es la referencia: el polímetro dice cuánta tensión hay en el borne rojo respecto a este.','Si se cambian los dos cables, la lectura es la misma con el signo contrario.'])],
- [id+'A',aB(-40,-2,9.5,27,33,100),...(q.A||['Bornes de corriente','Son para medir intensidad, hasta 200 mA el de la derecha y hasta 10 A el otro. Dentro, la resistencia es muy pequeña.','Aquí no se usan. Conectados a una tensión harían un cortocircuito, y se fundiría el fusible que los protege.'])]]});
-// la espalda de una caja índigo (espaldaIN): su interruptor, su fusible y la entrada de la red. D: fondo (mm); q: la toma, RIG o RIP; o.k: la clave del interruptor en KEYS; o.que: qué aparato es; o.fus: 1 o −1, si la toma lleva fusible encima o debajo; o.fc: su contexto; o.r: qué hace dentro con los 230 V
-const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]),
- ayAtras=(id,D,q,o)=>{const x=q[0]*1000,y=q[1]*1000,L=[];if(o.k)L.push([id+'In',aB(x-13,x+13,y+22,y+40,-D-10,-D+3),'Interruptor','Enciende y apaga '+o.que+'.','Está detrás, junto al cable de la red, como en muchos aparatos de laboratorio.',{k:o.k}]);
-  if(o.fus)L.push([id+'Fu',aB(x-15.5,x+15.5,y+o.fus*16.2-4.6,y+o.fus*16.2+5.4,-D-8,-D+3),'Fusible','Es un hilo fino que se funde y corta la corriente si el aparato toma demasiada.',o.fc||'Va en un cajón, dentro de la propia toma. Para cambiarlo hay que quitar antes el cable.']);
-  L.push([id+'Re',ayTom(x,y,-D+1.4),'Entrada de la red','Por aquí entran los 230 V del enchufe.',o.r]);return L};
-// amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; in, gn, op: textos propios de la entrada, la masa y la salida; ze, gc: contexto del cero y de la amplificación
+ [id+'S',aC(0,76.8,44,34,56),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
+ ...(q.A?[[id+'A',aB(-40,-2,9.5,27,33,100),...q.A]]:[])]});
+const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
+// amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; mc, ze, gc, tc: [texto, contexto] de cada mando; in, gn, op: [título, texto, contexto] de sus bornes; k: claves de los mandos
 const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Amplificador de medida',q.d,q.c,{gen:1,de:()=>[A.B,A.btn.B,...Object.values(A.k).map(k=>k.B)]}],
- [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva','Elige la resistencia de la entrada: 10⁴ Ω en «Baja deriva», y más de 10¹³ Ω en «Electrómetro».',q.mc,{k:q.k&&q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
- [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k&&q.k.zero,de:()=>A.k.zero.B}],
- [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k&&q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
- [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo','Es un filtro que quita los temblores rápidos de la señal. Cuanto más larga, más quietas se quedan las cifras.','A cambio, la lectura tarda más en llegar a su sitio: después de cada cambio hay que esperar un poco.',{k:q.k&&q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
- [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada','Quita la carga que se haya acumulado en la entrada del modo electrómetro. Se pulsa antes de cada medida.','En «Baja deriva» no hace nada.'],
- [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial','Es la entrada del modo electrómetro. Su cable lleva alrededor una malla, que lo protege de los ruidos eléctricos.','En esta práctica no se usa.'],
- [id+'L',{f:(x,y,z)=>z>-2&&z<4&&Math.abs(y-40)<4&&(Math.abs(x+69)<4||Math.abs(x+31)<4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5].map(i=>V3((a+2*Math.cos(i))/1000,(40+2*Math.sin(i))/1000,.001))),n:4},'Pilotos de la entrada','Dicen qué entrada está en uso: la coaxial, a la izquierda, o las dos de al lado.','Tiene que estar en verde el de la entrada donde están los cables. Si no, la señal no llega a la salida.'],
- [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op],
- ...ayAtras(id,130,RIP,{k:q.k&&q.k.red,que:'el amplificador',fus:1,r:'Dentro se convierten en las tensiones pequeñas, de continua, que usan los circuitos.'})]});
-// el botón negro del frente de las fuentes: no es el interruptor
-const ayFus=['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «0.3» que lleva escrito es su corriente, en amperios.'],ayFuR='Dentro, un transformador los baja a unos pocos voltios. Una parte sale tal cual, de alterna, y otra se convierte en continua.';
-// fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: contexto de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos y del botón
+ [id+'M',aC(AMA.mode[0],AMA.mode[1],15,-1,20),'Electrómetro o baja deriva',...q.mc,{k:q.k.mode,de:()=>A.k.mode.B,v:()=>q.mo()?'baja deriva':'electrómetro'}],
+ [id+'Z',aC(AMA.zero[0],AMA.zero[1],15,-1,20),'Mando del cero',...q.ze,{k:q.k.zero,de:()=>A.k.zero.B}],
+ [id+'G',aC(AMA.gain[0],AMA.gain[1],17,-1,20),'Amplificación',...q.gc,{k:q.k.gain,de:()=>A.k.gain.B,v:()=>'× 10'+aySup(q.ga())}],
+ [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo',...q.tc,{k:q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
+ [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada',ayNO,'Solo actúa en el modo «Electrómetro»: quita la carga que haya quedado en la entrada.'],
+ [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial',ayNO,'Es la entrada del modo «Electrómetro».'],
+ [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op]]});
+// el botón negro del frente de las fuentes: no es el interruptor. n: lo que lleva escrito
+const ayFus=n=>['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
+// fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: [texto, contexto] de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos
 const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Fuente de alimentación',q.d,q.c,{gen:1,de:()=>[F.B,F.btn.B,F.k[0].B,F.k[1].B]}],
  [id+'6',aB(-79.6,-42.4,18.4,35.6,-1,62),...q.f6],[id+'2',aC(-31,27,8.6,-1,62),...q.f12],[id+'p',aC(30.5,27,8.6,-1,94),...q.fp],[id+'n',aC(50,27,8.6,-1,62),...q.fn],
  [id+'V',aC(FMA[0][0],FMA[0][1],17,-1,20),'Mando de la tensión',...q.kv,{k:q.k.v,de:()=>F.k[0].B,v:()=>q.u().toFixed(2).replace('.',',')+' V'}],
  [id+'A',aC(FMA[1][0],FMA[1][1],17,-1,20),'Límite de corriente',...q.ka,{k:q.k.a,de:()=>F.k[1].B,v:()=>q.i().toFixed(2).replace('.',',')+' A'}],
- [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus],
- [id+'l',aC(-70.4,113.4,4,-1,4),'Piloto de encendido','En verde, la fuente está encendida.','El interruptor está detrás, junto al cable de la red.'],
- [id+'m',aC(65.5,109.8,4,-1,4),'Piloto del límite','Se enciende cuando la salida de continua llega a la corriente fijada con el mando de debajo.','Mientras está encendido, la tensión de la salida es menor que la que marca su mando.'],
- ...ayAtras(id,130,RIP,{k:q.k.e,que:'la fuente',r:ayFuR})]});
-// reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: el cursor; e, w, f: sus bornes; k: su clave
+ [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus('0.3')]]});
+// reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: [texto, contexto] del cursor; e, w, f: sus bornes; k: su clave
 const ayRhe=(R,id,q)=>[{a:'Reóstato',g:R.g,L:[
  [id,aB(-50,50,-1,156,-404,4),'Reóstato',q.d,q.c,{gen:1,de:()=>[R.B,R.C],k:q.k}],
  [id+'E',aC(-5,27,10,-8,66),...q.e],[id+'W',aC(10,123.5,10,-8,66),...q.w],[id+'F',aC(-5,27,10,-470,-396),...q.f],
- [id+'T',aC(29,27,9,-8,20),'Borne de tierra','Conecta a tierra la funda de metal, para que no dé una descarga si un cable la tocara por dentro.','Con los pocos voltios de esta práctica no hace falta, y se queda libre.']]},
+ [id+'T',aC(29,27,9,-8,20),'Toma de tierra',ayNO,'']]},
  {a:'Reóstato',g:R.cg,L:[[id+'C',aB(-25,25,151.5,174,-26,26),'Cursor',...q.cu,{k:q.k+'c',de:()=>R.C}]]}];
 /* ================= el sitio de cada cosa ================= */
 // Como en el laboratorio: a la izquierda la fuente; en el centro el soporte, con el módulo a su derecha, y delante, a la derecha, el polímetro. En el móvil en vertical, el polímetro va delante y el módulo, detrás y más alto.
@@ -2208,53 +2194,38 @@ mcSl(()=>({l:()=>'Corriente',n:'Corriente en la muestra',a:-1,b:1,s:.001,f:.002,
 mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>S.md,w:v=>setM(Math.round(v)),hl:'pol'}));
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
-/* ================= la ayuda: qué es y por qué está ahí cada cosa ================= */
-// Datos del módulo, de la placa y de la fuente: hojas del fabricante y placa de la propia fuente. Los sitios, en milímetros: en la fuente, desde el centro del borde de abajo de su frente; en el módulo y en la placa, desde el centro del módulo
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+// Datos del módulo, de la placa y de la fuente: hojas del fabricante. Los sitios, en milímetros: en la fuente, desde el centro del borde de abajo de su frente; en el módulo y en la placa, desde el centro del módulo
 {const FR=FX(0,0),mA=()=>String(Math.round(D.I*1e3)).replace('-0','0').replace('-','−')+' mA',gr=()=>Math.round(S.Tb+LAB.dT)+' °C',
- ali=['Cable de 12 V','Lleva la tensión alterna de la fuente al módulo. Son dos, porque la corriente tiene que ir y volver.','Son los que más corriente llevan del montaje, sobre todo mientras se calienta la placa.'],
- vr=['Cable de la tensión','Une el borne V·Ω del polímetro con un extremo del cristal.','Por él casi no pasa corriente, así que no quita nada de la que atraviesa la muestra.'],
- va=['Cable de la tensión','Une el borne COM del polímetro con el otro extremo del cristal.','Por él casi no pasa corriente, así que no quita nada de la que atraviesa la muestra.'],
- bm=['Borne de la muestra','Está unido a un extremo del cristal por una pista de la placa. Entre este borne y el del otro lado se mide la tensión <i>V</i>.','¿Por qué no se mide tocando el cristal? Es muy frágil. Las pistas de cobre traen la tensión hasta aquí sin cambiarla.'];
+ bm=['Borne de la muestra','Está unido a un extremo del cristal. Entre este borne y el del otro lado se mide la tensión <i>V</i> de la muestra.','¿Por qué no se mide tocando el cristal? Es muy frágil. Las pistas de cobre traen la tensión hasta aquí sin cambiarla.'];
 AYU=ayuda([
 {a:'Placa con la muestra',g:MOD,L:[
- ['pla',aB(-35,35,-71,21,-3.5,3.5),'Placa con la muestra','Es un circuito impreso. Lleva el cristal de germanio, las pistas que lo unen al módulo y, por detrás, un calentador.','Se enchufa en el módulo, así que se puede cambiar por otra de germanio con impurezas, de tipo n o de tipo p.',{de:PLA}],
- ['ge',aB(-10.2,10.2,-32,-21,.5,4.5),'Cristal de germanio','Es la muestra: una plaquita de germanio sin dopar, de 20 mm de largo, 10 de alto y 1 de grosor. La corriente la recorre a lo largo.','¿Por qué conduce mejor en caliente, al revés que un metal? La agitación térmica suelta electrones de sus enlaces. Cuanto más se calienta, más portadores hay.',{n:14}],
- ['eh',aB(-10.2,10.2,-32,-21,.5,6),'Electrones y huecos','Los puntos claros son electrones, y los aros naranjas, huecos. Van en sentidos contrarios, y al calentar la placa aparecen más.','¿Qué es un hueco? El sitio que deja un electrón al soltarse de su enlace. Un electrón vecino lo ocupa, y así el hueco se mueve como si fuera una carga positiva.',{n:13,si:()=>AUGON}],
- ['est',{f:(x,y,z)=>Math.abs(x)>8&&Math.abs(x)<15&&y>-32.5&&y<-20.5&&z>.5,o:()=>[-1,1].flatMap(a=>[-1,1].flatMap(b=>[8.1,14.8].map(x=>V3(a*x/1000,PLA.GY+b*.0053,.0028)))),n:9},'Contactos de estaño','Sueldan los dos extremos del cristal a las pistas por las que entra y sale la corriente.','También tienen algo de resistencia, que se suma a la del germanio. En frío no se nota; en caliente, cuando el germanio conduce muy bien, un poco.'],
- ['son',aB(-9,-3.5,-22,-13,.5,4),'Sonda de temperatura','Es una resistencia de platino pegada al cristal. Su valor crece con la temperatura, y el módulo lo convierte en grados.','¿Por qué de platino? No se oxida, y su resistencia cambia siempre igual con la temperatura.',{n:4}],
- ['pis',{f:(x,y,z)=>Math.abs(x)>15&&Math.abs(x)<34&&Math.abs(y+26.5)<3&&z>.8,o:()=>[-1,1].flatMap(a=>[15,34].flatMap(x=>[-1,1].map(b=>V3(a*x/1000,PLA.GY+b*.0016,.0014)))),n:16},'Pistas de cobre','Llevan la corriente de un borne a otro, pasando por el cristal. El estaño que las cubre evita que el cobre se oxide.','El triángulo de debajo, a la derecha, avisa de que la placa quema.'],
- ['cal',aB(-26,26,-42,-10,-4,-1.2),'Calentador','Es una pista de cobre en zigzag, justo detrás del cristal. Al pasar la corriente se calienta, como una estufa eléctrica.','¿Por qué en zigzag? Así cabe mucha pista en poco sitio y el calor sale repartido por igual en toda la muestra.',{n:36}],
- ['pei',aB(-14,14,7,20.5,-3,5),'Conector de la placa','La placa se enchufa aquí en el módulo.','Por él pasan la corriente de la muestra, la del calentador y la señal de la sonda de temperatura.',{n:12}]]},
+ ['pla',aB(-35,35,-71,21,-3.5,3.5),'Placa con la muestra','Lleva el cristal de germanio y, justo detrás, el calentador que lo sube hasta 170 °C.','Se enchufa en el módulo, así que se puede cambiar por otra de germanio con impurezas, de tipo n o de tipo p.',{de:PLA}],
+ ['ge',aB(-10.2,10.2,-32,-21,.5,4.5),'Cristal de germanio','Es la muestra, de germanio sin dopar. Se mide cómo crece su conductividad al calentarla, y de ahí sale <i>E</i><sub>g</sub>. La corriente la recorre a lo largo, 20 mm, y su sección es de 10 mm × 1 mm.','¿Por qué conduce mejor en caliente, al revés que un metal? La agitación térmica pasa más electrones a la banda de conducción, y hay más portadores.',{n:14}],
+ ['eh',aB(-10.2,10.2,-32,-21,.5,6),'Electrones y huecos','Son los portadores de la corriente: los puntos claros, electrones; los aros naranjas, huecos. Van en sentidos contrarios, y al calentar la placa aparecen más.','¿Qué es un hueco? El sitio que deja un electrón en la banda de valencia. Otro electrón vecino lo ocupa, y así el hueco se mueve como si fuera una carga positiva.',{n:13,si:()=>AUGON}],
+ ['est',{f:(x,y,z)=>Math.abs(x)>8&&Math.abs(x)<15&&y>-32.5&&y<-20.5&&z>.5,o:()=>[-1,1].flatMap(a=>[-1,1].flatMap(b=>[8.1,14.8].map(x=>V3(a*x/1000,PLA.GY+b*.0053,.0028)))),n:9},'Contactos de estaño','Unen los extremos del cristal con las pistas por las que entra y sale la corriente.','Su resistencia se suma a la del germanio. Solo se nota en caliente, cuando el germanio conduce muy bien.'],
+ ['son',aB(-9,-3.5,-22,-13,.5,4),'Sonda de temperatura','Mide la temperatura <i>T</i> de la muestra, la que enseña la pantalla del módulo.','Es una resistencia de platino, que crece con la temperatura.',{n:4}],
+ ['cal',aB(-26,26,-42,-10,-4,-1.2),'Calentador','Sube la temperatura de la muestra, desde la del laboratorio hasta 170 °C.','Es una pista de cobre en zigzag, justo detrás del cristal, que se calienta al pasar la corriente.',{n:36}]]},
 {a:'Módulo de medida',g:MOD,m:MX(0,0,MD/2),L:[
- ['mod',aB(-82,82,-54,54,-90,45),'Módulo de medida','Lleva la electrónica de la práctica: da la corriente a la muestra, calienta la placa y mide su temperatura.','¿Para qué es el hueco de abajo? Para meter la placa entre los polos de un imán y medir el efecto Hall, que es otra práctica.',{gen:1,de:()=>[MOB,KNI.B,KNU.B]}],
- ['mdd',aB(-77.5,-51,12,26.5,-2,3),'Pantalla del módulo','Enseña la corriente que atraviesa la muestra, en mA, o la temperatura de la placa, en °C.','No tiene decimales. Por eso el error de las dos es de una unidad: 1 mA y 1 °C.',{v:()=>S.on?S.t?gr():mA():'apagada'}],
- ['mpi',aB(-51,-41.5,12,34.5,-1,3),'Pilotos','El rojo se enciende mientras se calienta la placa. Los verdes dicen qué enseña la pantalla: miliamperios o grados.','Si el rojo se apaga solo, la placa ha llegado a 170 °C y la calefacción se ha cortado.',{n:12}],
- ['kip',aC(-58,-9.5,14,-1,20),'Mando de la corriente, <i>I</i><sub>p</sub>','Fija la corriente que atraviesa la muestra. A un lado del cero va en un sentido, y al otro, en el contrario.','¿Por qué siempre 5 mA? Con la corriente fija, si la tensión cambia es solo porque ha cambiado el germanio. Mucha más corriente, además, lo calentaría.',{k:'kip',de:()=>KNI.B,v:mA}],
- ['kuc',aC(58,-9.5,14,-1,20),'Compensación, <i>U</i><sub>H</sub> comp.','Pone a cero la tensión de Hall cuando no hay imán. En esta práctica no se usa.','¿Por qué hace falta en la otra? Los dos contactos que miden esa tensión nunca quedan justo uno enfrente del otro.',{k:'kuc',de:()=>KNU.B}],
- ['pdb',aC(58,19.5,7,-6,12),'Pulsador de la pantalla','Cambia lo que enseña la pantalla: la corriente <i>I</i><sub>p</sub> o la temperatura <i>T</i><sub>p</sub>. Hace lo mismo que «Ver mA» y «Ver °C».','Solo cambia lo que se ve. La corriente y la temperatura siguen igual.',{k:'pdb'}],
- ['muh',aB(-18,18,33,47,-1,9),'Bornes <i>U</i><sub>H</sub>','Dan la tensión de Hall, que aparece de un lado a otro de la muestra al acercar un imán. Aquí no se usan.','El efecto Hall dice si la corriente la llevan sobre todo electrones o huecos.'],
+ ['mod',aB(-82,82,-54,54,-90,45),'Módulo de medida','Hace pasar la corriente <i>I</i> por la muestra, la calienta y mide su temperatura.','El hueco de abajo es para meter la placa entre los polos de un imán, en la práctica del efecto Hall.',{gen:1,de:()=>[MOB,KNI.B,KNU.B]}],
+ ['mdd',aB(-77.5,-51,12,26.5,-2,3),'Pantalla del módulo','Aquí se leen dos de los datos de la tabla: la corriente <i>I</i>, en mA, y la temperatura <i>T</i>, en °C.','No tiene decimales: el error de cada una es de una unidad, 1 mA y 1 °C.',{v:()=>S.on?S.t?gr():mA():'apagada'}],
+ ['kip',aC(-58,-9.5,14,-1,20),'Mando de la corriente, <i>I</i><sub>p</sub>','Fija la corriente que atraviesa la muestra. Se pone en 5 mA y se comprueba en cada medida.','¿Por qué siempre la misma? Así, si la tensión cambia, es porque ha cambiado la conductividad del germanio.',{k:'kip',de:()=>KNI.B,v:mA}],
+ ['kuc',aC(58,-9.5,14,-1,20),'Compensación, <i>U</i><sub>H</sub> comp.',ayNO,'Es para la del efecto Hall.',{k:'kuc',de:()=>KNU.B}],
+ ['pdb',aC(58,19.5,7,-6,12),'Pulsador de la pantalla','Cambia lo que enseña la pantalla: la corriente, para ajustarla a 5 mA, o la temperatura, para medir. Hace lo mismo que «Ver mA» y «Ver °C».','',{k:'pdb'}],
+ ['muh',aB(-18,18,33,47,-1,9),'Bornes <i>U</i><sub>H</sub>',ayNO,'Dan la tensión de Hall, que aparece al acercar un imán.'],
  ['mu1',aB(-54,-36,-38,-20,-1,62),...bm],['mu2',aB(36,54,-38,-20,-1,62),...bm],
- ['mva',aB(-198,-80,33,49,-20,-5),'Varilla del módulo','Sujeta el módulo al soporte.','Con la placa en el aire, el calor no se va a la mesa.',{n:60}],
- ['phb',aC(50.5,6.5,9,-MD*1000-12,-MD*1000+1),'Pulsador de la calefacción','Enciende y apaga el calentador de la placa, como «Calentar la placa».','¿Por qué se corta solo a 170 °C? Un poco más arriba se fundiría el estaño que sujeta el cristal.',{k:'phb'}],
- ['mr',aB(32,69,30,47,-MD*1000-62,-MD*1000+1),'Entrada de 12 V','Por aquí entra la tensión alterna de la fuente, que alimenta la electrónica y el calentador.','El módulo la convierte en la corriente continua que necesita la muestra.'],
- ['mda',aB(40,74,-33,-18,-MD*1000-8,-MD*1000+1),'Toma de datos','Es para leer la corriente, la tensión y la temperatura con un ordenador. Aquí se leen a mano.','Con el ordenador se puede registrar la curva entera mientras la placa se enfría.']]},
-{a:'Soporte',g:SOP,L:[
- ['sop',aB(-130,130,-1,275,-130,130),'Soporte','Una base en Y, pesada para que no vuelque, y una varilla. Sostiene el módulo en alto.','¿Por qué en alto? Así la placa, que llega a 170 °C, no toca nada, y se puede ver por delante y por detrás.',{gen:1,de:()=>[SOB,NUB]}]]},
-{a:'Soporte',g:NUZ,L:[
- ['nuz',aB(-32,34,-24,24,-45,24),'Nuez doble','Une en cruz la varilla del soporte y la del módulo. Al aflojar sus tornillos, el módulo se sube, se baja o se gira.','',{de:NUB,n:60}]]},
+ ['phb',aC(50.5,6.5,9,-MD*1000-12,-MD*1000+1),'Pulsador de la calefacción','Empieza a calentar la placa, como «Calentar la placa». Desde ese momento se anota <i>V</i> cada 10 °C.','¿Por qué se corta solo a 170 °C? Un poco más arriba se fundiría el estaño que sujeta el cristal.',{k:'phb'}],
+ ['mda',aB(40,74,-33,-18,-MD*1000-8,-MD*1000+1),'Toma de datos',ayNO,'Es para registrar las medidas con un ordenador. Aquí se leen a mano.']]},
 {a:'Fuente de alimentación',g:FUE,m:FR,L:[
- ['fue',aB(-120,120,-12,185,-250,25),'Fuente de alimentación','Tiene una salida de tensión alterna, a la izquierda, y otra de continua que se puede regular, a la derecha. Aquí solo se usa la alterna, de 12 V.','Dentro hay un transformador, que baja los 230 V de la red.',{gen:1,de:()=>[FUB,FMD[0].B,FMD[1].B]}],
- ['f12',aB(-59,-42,15,52,-1,62),'Salida de 12 V','Alimenta el módulo: su electrónica y el calentador de la placa.','¿Por qué alterna? Sale directamente del transformador. Para calentar sirve igual que la continua, y el módulo rectifica la que necesita para la muestra.'],
- ['f6',aB(-84.5,-67,15,52,-1,6),'Salida de 6 V','Es otra tensión de alterna, más pequeña.','En esta práctica no se usa.'],
- ['fcc',aB(37,54.5,15,52,-1,6),'Salida de continua','Da de 0 a 12 V, según el mando de tensión. El rojo es el polo positivo, y el azul, el negativo.','En esta práctica no se usa: la corriente de la muestra la da el módulo.'],
- ['kfv',aC(15,90,17,-1,20),'Mando de la tensión','Fija la tensión de la salida de continua, de 0 a 12 V.','Aquí no cambia nada, porque el módulo va conectado a la salida de alterna.',{k:'kfv',de:()=>FMD[0].B}],
- ['kfa',aC(75.7,90.3,17,-1,20),'Límite de corriente','Fija la corriente más grande que puede dar la salida de continua, de 0 a 2 A.','Protege lo que se conecte: al llegar al límite, la fuente baja la tensión para que la corriente no suba más.',{k:'kfa',de:()=>FMD[1].B}],
- ['fdy',aC(-63.4,89,10,-1,14),...ayFus],
- ['fpl',aC(-63.4,114.5,4,-1,4),'Piloto de encendido','En verde, la fuente está encendida.','El interruptor está detrás, junto al cable de la red.'],
- ['fpc',aC(75.6,115,4,-1,4),'Piloto del límite','Se enciende cuando la salida de continua llega a la corriente fijada con el mando de debajo.','Aquí sigue apagado, porque esa salida no se usa.'],
- ...ayAtras('f',FD*1000,RIG,{k:'fbt',que:'la fuente',r:ayFuR})]},
-ayPol(POL,'pol',{md:()=>S.md,tag:'pol',d:'Mide la tensión <i>V</i> entre los dos extremos del cristal.',c:'¿Qué dice esa tensión del germanio? Como la corriente no cambia, cuanto mejor conduce menos tensión hace falta para empujarla.'}),
-...['S','T'].map(k=>ayCab(CBS[k].g,[['c1'+k,CBV[k][0],...ali],['c2'+k,CBV[k][1],...ali],['c3'+k,CBV[k][2],...vr],['c4'+k,CBV[k][3],...va],['c5'+k,CRED[k==='S'?0:1],...ayRED]]))
+ ['fue',aB(-120,120,-12,185,-250,25),'Fuente de alimentación','Alimenta el módulo con 12 V de alterna. De ellos salen la corriente de la muestra y la del calentador.','',{gen:1,de:()=>[FUB,FMD[0].B,FMD[1].B]}],
+ ['f12',aB(-59,-42,15,52,-1,62),'Salida de 12 V','Aquí se conecta el módulo de medida.',''],
+ ['f6',aB(-84.5,-67,15,52,-1,6),'Salida de 6 V',ayNO,''],
+ ['fcc',aB(37,54.5,15,52,-1,6),'Salida de continua',ayNO,''],
+ ['kfv',aC(15,90,17,-1,20),'Mando de la tensión',ayNO,'Regula la salida de continua, de 0 a 12 V, que está libre.',{k:'kfv',de:()=>FMD[0].B}],
+ ['kfa',aC(75.7,90.3,17,-1,20),'Límite de corriente',ayNO,'Es el límite de la salida de continua, que está libre.',{k:'kfa',de:()=>FMD[1].B}],
+ ['fdy',aC(-63.4,89,10,-1,14),...ayFus('0.3')]]},
+ayPol(POL,'pol',{md:()=>S.md,tag:'pol',d:'Mide la tensión <i>V</i> entre los extremos del cristal. Como la corriente no cambia, <i>V</i> baja al crecer la conductividad.',c:'Con <i>V</i> y con <i>I</i> se calcula la conductividad a cada temperatura.',
+ s:['Se empieza en 20 V de continua. Al calentar, la tensión baja mucho: hay que pasar a 2 V, y después a 200 mV, para no perder cifras.',ayUNO]})
 ],{pan:{'Corriente en la muestra':'kip','Selector del polímetro':'polS','Ver mA':'mdd','Ver °C':'mdd','Calentar la placa':'cal','Dejar de calentar':'cal'}})}
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
