@@ -1,7 +1,8 @@
 /* ================= la ayuda de las prácticas de FAI: de la lista de textos a lo que pide tfe_ayu.js ================= */
-// AYA: los nombres de los aparatos, en los dos idiomas. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, v…, como en tfe_ayu.md
-const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayP=(k,o={})=>{const [a,t,d,te,de]=AYT[k];return Object.assign({a,t:ayD(t,te),d:ayD(d,de)},o)},
+// AYA: los nombres de los aparatos, en los dos idiomas. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; el nombre y el texto pueden ser listas, y entonces i(), en o, dice cuál toca
+// ayA(clave, o): un aparato entero, con su texto si lo tiene; ayP(texto, o): una parte. o: p, z, tr, si, i, v…, como en tfe_ayu.md
+// Delante de tfe_ayu.js va motor/ayt.js, de Acústica y Fluidos: i() en los aparatos enteros, el primer toque que solo explica también en lo que se arrastra, y los recuadros de lectura (R)
+const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYX[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayT=(t,te)=>Array.isArray(t)?t.map((x,i)=>ayD(x,te[i])):ayD(t,te),ayP=(k,o={})=>{const [a,t,d,te,de]=AYX[k];return Object.assign({a:a||null,t:ayT(t,te),d:ayD(d,de)},o)},
  // una pieza viva (emo_viv.js), por el nombre de su aparato y el suyo: sus trozos dentro de la malla, por uno de los vértices de cada uno
  ayV=(k,a,n,o)=>{const v=PVIV.find(q=>q.k===a&&q.n===n);return ayP(k,Object.assign({p:[v.B],tr:v.P.map(q=>{const A=q.me.geometry.attributes.position.array,i=3*q.a;return [A[i],A[i+1],A[i+2]]})},o))},
  // un trozo de una malla que junta muchos, por su primer vértice i
@@ -10,13 +11,13 @@ const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYT[k];return Object.assig
  ayC=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(...[x0,x1,y0,y1,z0,z1].map(v=>v/1000),en,m),
  // un hilo recto, de su origen hacia abajo, en los ejes de g
  ayH=(L,g)=>zHilo([[0,0,0],[0,-L,0]],.0007,g),
- // el cronómetro, con sus tres pulsadores: AP y L, donde se apuntan
- ayCro=(AP,L,O)=>{AP.cro=ayA('cro',{n:ayD(AYT.chr[1],AYT.chr[3]),d:ayD(AYT.chr[2],AYT.chr[4]),p:[O.B,...O.t.map(q=>q.g)]});L.crp=ayP('crp',{p:[O.d]});O.t.forEach((q,i)=>L['cr'+i]=ayP('cr'+i,{p:[q.g,'cr'+i]}))},
- AYINI={es:['Pon el ratón sobre un aparato, o sobre cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o cualquiera de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
-  en:['Point at a piece of equipment, or at any of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or any of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
+ // el cronómetro, entero: caja, pantalla y pulsadores. Lleva una sola explicación
+ ayCro=(O,o)=>ayA('cro',Object.assign({p:[O.B,O.d,...O.t.map(q=>q.g)]},o)),
+ AYINI={es:['Pon el ratón sobre un aparato, o sobre una de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o una de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
+  en:['Point at a piece of equipment, or at one of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or one of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};
 // el aro pasa por debajo de los recuadros de lectura
 {const e=document.createElement('style');e.textContent='svg.ayr{z-index:0}';document.head.append(e)}
-// Lo que se dibuja encima de todo (una flecha, una cota, la mano) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
+// Lo que se dibuja encima de todo (una flecha, una cota) no recibe el ratón, para no estorbar, y tfe_ayu.js lo pasa por alto. Aquí se le devuelve, y solo a él: su rayo es el que mira en todas las capas. Lo que se ve a través de los aparatos se señala como se ve, por delante de ellos. K: las claves de AYU.I que son así; vi: si cambian de forma, y no solo de sitio, y el aro tiene que rehacerse
 const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].concat(q.p))(e.g||e).traverse(m=>{if(!m.isMesh||!m.geometry.attributes.position||m.material.colorWrite===false||R.includes(m))return;R.push(m);
    m.raycast=(r,l)=>{if(r.layers.mask!==-1)return;if(vi)m.geometry.boundingSphere=m.geometry.boundingBox=null;const n=l.length;THREE.Mesh.prototype.raycast.call(m,r,l);if(m.material.depthTest===false)for(let i=n;i<l.length;i++)l[i].distance*=.01}});
   const S=new Set(R);Object.defineProperty(q,'M',{get:()=>R,set(){}});Object.defineProperty(q,'Q',{get:()=>S,set(){}})}

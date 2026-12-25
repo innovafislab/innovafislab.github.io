@@ -1,101 +1,66 @@
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-const AYA={sop:['Soporte','Stand'],pen:['Péndulo','Pendulum'],pue:['Puerta fotoeléctrica','Light gate'],ali:['Adaptador','Adapter'],fue:['Ángulo y fuerzas','Angle and forces']};
-const AYT={
- sop:['sop',
-  'Soporte',
-  'Mantiene quieto el punto del que cuelga el péndulo, y por eso su pie pesa tanto. Si la varilla se balanceara con la esfera, el periodo ya no sería el de un péndulo simple.',
-  'Stand',
-  'It keeps the point from which the pendulum hangs still, and that is why its base is so heavy. If the rod swayed with the ball, the period would no longer be that of a simple pendulum.'],
- pla:['sop',
-  'Placas que sujetan el hilo',
-  'Aquí está el punto de giro. El péndulo gira justo donde asoma el hilo, y desde ahí se mide la longitud <i>L</i>, hasta el centro de la esfera. Aprietan el hilo para que no se escurra.',
-  'Plates holding the thread',
-  'This is the pivot. The pendulum swings exactly from where the thread comes out, and the length <i>L</i> is measured from there to the centre of the ball. They grip the thread so that it does not slip.'],
- sob:['sop',
-  'Hilo sobrante',
-  'De aquí se suelta o se recoge hilo para cambiar la longitud del péndulo, que es lo que se hace en la primera parte de la práctica.',
-  'Spare thread',
-  'Thread is let out or taken in here to change the length of the pendulum, which is what is done in the first part of the experiment.'],
+/* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
+// La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
+const AYA={pen:['Péndulo','Pendulum'],pue:['Puerta fotoeléctrica','Light gate'],fue:['Fuerzas','Forces']};
+const AYX={
+ bol:['pen',
+  'Esfera',
+  'Es la masa que oscila, y la longitud <i>L</i> del péndulo se mide hasta su centro. Es pequeña y densa para aproximarse a un péndulo simple: toda la masa en un punto y un rozamiento con el aire despreciable.',
+  'Sphere',
+  'It is the oscillating mass, and the length <i>L</i> of the pendulum is measured to its centre. It is small and dense to come close to a simple pendulum: all the mass at one point and negligible air resistance.'],
  hil:['pen',
   'Hilo',
-  'De su longitud depende el periodo. Casi no pesa y no se estira, y así el péndulo se puede tratar como una sola masa a una distancia fija del punto de giro, que es lo que supone la fórmula.',
-  'Thread',
-  'The period depends on its length. It weighs almost nothing and does not stretch, so the pendulum can be treated as a single mass at a fixed distance from the pivot, which is what the formula assumes.'],
- bol:['pen',
-  'Esfera de acero',
-  'Es la masa del péndulo, pequeña y pesada para que el aire apenas la frene. El periodo no depende de ella: con el doble de masa, la fuerza sería el doble, pero también costaría el doble moverla.',
-  'Steel ball',
-  'It is the mass of the pendulum, small and heavy so that the air hardly slows it down. The period does not depend on it: with twice the mass, the force would double, but so would the effort to move it.'],
- pue:['pue',
+  'Su longitud <i>L</i> es lo que se varía en la parte A: con cada valor se mide el periodo, y de esa dependencia se obtiene <i>g</i>. Es ligero y apenas se estira, para que <i>L</i> no varíe durante la oscilación.',
+  'String',
+  'Its length <i>L</i> is what is varied in part A: the period is measured with each value, and <i>g</i> is obtained from that dependence. It is light and hardly stretches, so that <i>L</i> does not vary during the oscillation.'],
+ pla:['pen',
+  'Punto de suspensión',
+  'Dos placas sujetan el hilo y fijan el punto alrededor del que gira el péndulo, desde el que se mide la longitud <i>L</i>. El hilo sobrante se recoge a un lado y no cuenta en esa longitud.',
+  'Point of suspension',
+  'Two plates grip the string and fix the point about which the pendulum turns, from which the length <i>L</i> is measured. The spare string is gathered to one side and does not count in that length.'],
+ pue:['',
   'Puerta fotoeléctrica',
-  'Mide el periodo del péndulo sin tocarlo. De un brazo al otro va un haz de luz infrarroja, que no se ve, y la esfera lo corta cada vez que pasa.',
+  'Mide el periodo sin el error de parar un cronómetro a mano. La esfera corta un haz de luz entre sus dos brazos cada vez que pasa por el punto más bajo, y el contador mide el tiempo entre esos cortes.',
   'Light gate',
-  'It measures the period of the pendulum without touching it. A beam of infrared light, which cannot be seen, goes from one arm to the other, and the ball cuts it each time it goes by.'],
+  'It measures the period without the error of stopping a stopwatch by hand. The sphere cuts a beam of light between its two arms on each pass through the lowest point, and the counter measures the time between cuts.'],
  haz:['pue',
   'Haz de luz',
-  'Cuando la esfera lo corta, el contador empieza a medir, y para al completarse la oscilación. Está en el punto más bajo, donde la esfera va más deprisa: ahí el corte es más brusco y el tiempo, más exacto.',
+  'Une los dos brazos de la puerta, a la altura de la esfera en reposo. Cuando la esfera lo corta, el contador registra su paso por el punto más bajo. Es infrarrojo y no se ve: el recuadro lo muestra en rojo.',
   'Light beam',
-  'When the ball cuts it, the counter starts timing, and it stops when the oscillation is complete. It is at the lowest point, where the ball goes fastest: the cut is sharper there and the time, more accurate.'],
+  'It joins the two arms of the gate, level with the sphere at rest. When the sphere cuts it, the counter records its passage through the lowest point. It is infrared and invisible: the inset shows it in red.'],
  lcd:['pue',
   'Contador',
-  'Aquí se lee el periodo, en segundos y con milésimas. Hacen falta: cuando la amplitud deja de ser pequeña, el periodo aumenta muy poco, y con un cronómetro en la mano no se notaría.',
+  'Da el periodo de cada oscilación, en segundos. En la parte A se anotan cinco con cada longitud, y su media es <i>T</i><sub>0</sub>. En la parte B se anota el primero de cada medida.',
   'Counter',
-  'The period is read here, in seconds and down to thousandths. They are needed: when the amplitude is no longer small, the period grows very little, and a hand-held stopwatch would not show it.'],
- cer:['pue',
-  'A cero',
-  'Borra la lectura y los periodos guardados, y deja la puerta lista para medir otra vez.',
-  'Reset (A cero)',
-  'It clears the reading and the stored periods, and leaves the gate ready to measure again.'],
+  'It gives the period of each oscillation, in seconds. In part A, five are written down for each length, and their mean is <i>T</i><sub>0</sub>. In part B, the first one of each measurement is written down.'],
  mod:['pue',
   'Conmutador',
-  'Elige qué mide la puerta. En esta práctica, la oscilación completa: empieza con el primer corte del haz y acaba con el tercero, porque en cada periodo la esfera pasa dos veces, una de ida y otra de vuelta.',
+  'Elige lo que mide la puerta. En esta práctica, la última posición: una oscilación completa. Como en cada una la esfera pasa dos veces por el punto más bajo, se mide del primer corte del haz al tercero.',
   'Selector switch',
-  'It chooses what the gate measures. In this experiment, the complete oscillation: it starts with the first cut of the beam and ends with the third, because in each period the ball goes by twice, once each way.'],
- var:['pue',
-  'Varilla de la puerta',
-  'Sirve para subir o bajar la puerta cuando se cambia la longitud del péndulo, y que el haz quede siempre a la altura del centro de la esfera.',
-  'Rod of the gate',
-  'It is used to raise or lower the gate when the length of the pendulum changes, so that the beam is always level with the centre of the ball.'],
- bor:['pue',
-  'Hembrillas de la puerta',
-  'Por la roja y la azul le llega la corriente del adaptador. La amarilla, que manda sus impulsos a otro aparato, no se usa en esta práctica.',
-  'Sockets of the gate',
-  'The current from the adapter comes in through the red and blue ones. The yellow one, which sends its pulses to another instrument, is not used in this experiment.'],
- ali:['ali',
-  'Adaptador',
-  'Da a la puerta fotoeléctrica la corriente que necesita. El péndulo no recibe nada de él: oscila con la energía que le da la mano al apartarlo.',
-  'Adapter',
-  'It gives the light gate the current it needs. The pendulum gets nothing from it: it oscillates with the energy the hand gives it when pulling it aside.'],
- man:['pen',
-  'Mano',
-  'Aparta la esfera y la suelta sin empujarla. Cuanto más la aparta, mayor es la amplitud θ<sub>0</sub>; en la segunda parte de la práctica se mide cómo cambia con ella el periodo.',
-  'Hand',
-  'It pulls the ball aside and releases it without pushing. The further it pulls, the larger the amplitude θ<sub>0</sub>; the second part of the experiment measures how the period changes with it.'],
+  'It selects what the gate measures. Here, the last position: one complete oscillation. As the sphere passes twice through the lowest point in each one, the time goes from the first cut of the beam to the third.'],
  ang:['fue',
-  'Amplitud θ<sub>0</sub> y separación <i>x</i>',
-  'θ<sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. No se mide directamente: se mide la separación <i>x</i>, en horizontal, y el ángulo sale del triángulo que forma con el hilo.',
-  'Amplitude θ<sub>0</sub> and displacement <i>x</i>',
-  'θ<sub>0</sub> is the angle of the thread with the vertical when the ball is released. It is not measured directly: the horizontal displacement <i>x</i> is, and the angle comes from the triangle it forms with the thread.'],
+  'Amplitud <i>θ</i><sub>0</sub> y separación <i>x</i>',
+  '<i>θ</i><sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. No se mide directamente: se mide la separación horizontal <i>x</i> y se calcula con sen <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i>.',
+  'Amplitude <i>θ</i><sub>0</sub> and displacement <i>x</i>',
+  '<i>θ</i><sub>0</sub> is the angle of the string with the vertical when the sphere is released. It is not measured directly: the horizontal displacement <i>x</i> is measured and it is calculated with sin <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i>.'],
  fpe:['fue',
   'Peso',
-  'Es lo que hace oscilar el péndulo, en rojo. Apunta siempre hacia abajo y no cambia; su parte a lo largo del recorrido es la que lleva la esfera hacia el centro.',
+  'Es constante y vertical. Su componente perpendicular al hilo devuelve la esfera hacia el punto más bajo: es la fuerza recuperadora que produce la oscilación.',
   'Weight',
-  'It is what makes the pendulum oscillate, in red. It always points down and does not change; its part along the path is what takes the ball towards the centre.'],
+  'It is constant and vertical. Its component perpendicular to the string returns the sphere towards the lowest point: it is the restoring force that produces the oscillation.'],
  ften:['fue',
   'Tensión del hilo',
-  'La fuerza del hilo sobre la esfera, en naranja. Es mayor abajo, donde la esfera va más deprisa: ahí el hilo sostiene el peso y además curva la trayectoria.',
-  'Tension of the thread',
-  'The force of the thread on the ball, in orange. It is greatest at the bottom, where the ball goes fastest: there the thread holds the weight and also bends the path.']};
+  'Obliga a la esfera a moverse por un arco de radio <i>L</i>. Es máxima en el punto más bajo, donde compensa el peso y además proporciona la fuerza centrípeta.',
+  'Tension of the string',
+  'It makes the sphere move along an arc of radius <i>L</i>. It is largest at the lowest point, where it balances the weight and also provides the centripetal force.']};
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. De la puerta, en milímetros y en su marco (PUE) ----- */
-{const L={},G=(...b)=>ayC(...b,PUE),vF=()=>AG.visible,Y0=V3(0,-1,0),qH=new THREE.Quaternion(),
- AP={sop:ayA('sop',{p:[SOP]}),pue:ayA('pue',{p:[PUE]}),pen:ayA('pen'),ali:ayA('ali',{p:[...ADPS.map(a=>a.B),...[].concat(ALI.todo)]}),man:ayA('man',{p:[MAN.g],si:()=>MAN.sev()}),fue:ayA('fue')};
- L.pla=ayP('pla',{p:[SOP],z:zCaja(-.030,.012,PY-.004,PY+.052,-.027,.027,SC)});L.sob=ayP('sob',{p:[SOB.B||SOB],n:1});
+{const L={},G=(...b)=>ayC(...b,PUE),Y0=V3(0,-1,0),qH=new THREE.Quaternion(),vF=()=>AG.visible&&!GEOM.g.visible,
+ AP={pue:ayA('pue',{p:[PUE]}),pen:ayA('pen'),fue:ayA('fue')};
+ // el punto de suspensión: las placas y, a un lado, el hilo sobrante
+ L.pla=ayP('pla',{p:[SOP],z:zCaja(-.030,.012,PY-.004,PY+.052,-.027,.027,SC)});L.sob=ayP('pla',{p:[SOB.B||SOB],n:1});
  // el hilo: de donde asoma a la esfera
  L.hil=ayP('hil',{sol:true,z:zHilo([[0,0,0],[0,-1,0]],.0015,PEN,()=>{const p=BOL.position,l=p.length();return new THREE.Matrix4().compose(V3(0,0,0),qH.setFromUnitVectors(Y0,V3(p.x/l,p.y/l,p.z/l)),V3(l,l,l))})});
  L.bol=ayP('bol',{p:[BB]});
- L.haz=ayP('haz',{sol:true,z:G(-35,35,-2,2,-2,2)});L.lcd=ayP('lcd',{p:[PUE],z:G(-75,-42.2,-33.5,-18.6,-14,20)});L.cer=ayP('cer',{p:['pfr']});L.mod=ayP('mod',{p:['pfm']});
- L.var=ayP('var',{p:[PB],z:G(78.5,190,-100,-30,-70,16)});L.bor=ayP('bor',{p:[PB],z:G(-78,30,-90,-74,-62,-12)});
- L.ang=ayP('ang',{p:[GEOM.g],si:()=>AG.visible&&GEOM.g.visible});L.fpe=ayP('fpe',{p:[A_W],si:()=>AG.visible&&!GEOM.g.visible});L.ften=ayP('ften',{p:[A_T],si:()=>AG.visible&&!GEOM.g.visible});
- ayuda({AP,L,ini:AYINI});ayE(['man','ang','fpe','ften'])}
+ L.haz=ayP('haz',{sol:true,z:G(-35,35,-2,2,-2,2)});L.lcd=ayP('lcd',{p:[PUE],z:G(-75,-42.2,-33.5,-18.6,-14,20)});L.mod=ayP('mod',{p:['pfm']});
+ L.ang=ayP('ang',{p:[GEOM.g],si:()=>AG.visible&&GEOM.g.visible});L.fpe=ayP('fpe',{p:[A_W],si:vF});L.ften=ayP('ften',{p:[A_T],si:vF});
+ ayuda({R:{'La puerta':'haz','The gate':'haz',Contador:'lcd',Counter:'lcd',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}

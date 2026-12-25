@@ -55,7 +55,7 @@ const GVI=()=>Math.cos(az-GNG.rotation.y)<-.15?[V3(.008,.045,-.06).applyMatrix4(
 const KEYS={dsp:{dbl:()=>[PDG.getWorldPosition(V3()),.185,GNG.rotation.y,.10]},gen:{dbl:GVI},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},
  sw:{tap(){red(S.on?0:1)},dbl:false},
  vib:{dbl:()=>[V3(D.x,.072,0),.36,.20,.34]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]}};
-for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(){REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');tag(GN.sb,'sw');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(VBO,'vib');tag(EJB,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pol');
+for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(h,e){if(AYT.primero(e))return null;REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');tag(GN.sb,'sw');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(VBO,'vib');tag(EJB,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pol');
 const HLG={amp:[KNB]};
 DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(X0+(XP-X0)*i/12,YC+y,0));return p}; // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones
 

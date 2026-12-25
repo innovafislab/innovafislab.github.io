@@ -17,7 +17,7 @@
   "fai_mueble.js",
   "fai_cod.js",
   "fai_lej.js",
-  "tfe_ayu.js"
+  "ayt.js","tfe_ayu.js"
  ],
  "aug": "Cámara|lenta",
  "augsvg": "<svg width=\"22\" height=\"14\" viewBox=\"0 0 22 14\" aria-hidden=\"true\"><path d=\"M1.500 7 C4.500 -.500 8 -.500 11 7 S17.500 14.500 20.500 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.600\" stroke-linecap=\"round\"/><path d=\"M1.500 7 C4.500 14.500 8 14.500 11 7 S17.500 -.500 20.500 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.100\" stroke-linecap=\"round\" stroke-dasharray=\"2 2.200\"/></svg>",

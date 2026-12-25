@@ -1,101 +1,74 @@
-/* ================= la ayuda: qué es cada cosa y qué hace ================= */
-// La pinta common/tfe_ayu.js (cómo se escribe, en tfe_ayu.md). AYA: los aparatos. AYT: los textos, [aparato, nombre, texto, y los dos en inglés]
-const AYA={sop:['Soporte','Stand'],tub:['Muelle','Spring'],mas:['Masa colgada','Hanging mass'],cro:['Cronómetro','Stopwatch'],fue:['Fuerzas','Forces']};
-const AYT={
- sop:['sop',
-  'Soporte',
-  'Mantiene quieto el extremo de arriba del muelle, y por eso su pie pesa tanto. Si cediera con cada oscilación, sería como colgar el muelle de otro muelle y el periodo saldría mayor.',
-  'Stand',
-  'It keeps the upper end of the spring still, and that is why its base is so heavy. If it gave way with each oscillation, it would be like hanging the spring from another one and the period would come out longer.'],
- tub:['tub',
-  'Tubo',
-  'Guía el muelle para que la masa oscile recta, arriba y abajo, sin balancearse. Casi no la frena, y así da tiempo a contar veinte oscilaciones.',
-  'Tube',
-  'It guides the spring so that the mass oscillates straight up and down, without swinging. It hardly slows it down, so there is time to count twenty oscillations.'],
+/* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
+// La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
+const AYA={tub:['Muelle','Spring'],mas:['Masa colgada','Hanging mass'],fue:['Fuerzas','Forces']};
+const AYX={
  mue:['tub',
   'Muelle',
-  'Es lo que se estudia: del periodo se obtiene su constante <i>k</i>, los newtons que harían falta para alargarlo un metro. Cuanto mayor es <i>k</i>, más deprisa oscila la misma masa.',
+  'Se quiere medir su constante elástica <i>k</i>, la fuerza que ejerce por unidad de alargamiento. Se obtiene del periodo con el que oscila la masa colgada. El tubo lo guía para que la oscilación sea vertical.',
   'Spring',
-  'It is what is studied: the period gives its constant <i>k</i>, the newtons it would take to stretch it by one metre. The larger <i>k</i> is, the faster the same mass oscillates.'],
+  'We want to measure its elastic constant <i>k</i>, the force it exerts per unit of extension. It is obtained from the period with which the hanging mass oscillates. The tube guides it so that the oscillation is vertical.'],
  ind:['tub',
   'Varilla con el índice',
-  'Une el muelle con las pesas. Como sube y baja con ellas, su masa también oscila: es parte de la masa adicional <i>m</i><sub>0</sub> que se obtiene en la práctica, y que la báscula no mide.',
+  'Une el muelle con el portapesas y oscila con ellos. Su masa no está incluida en <i>m</i>: forma parte de la masa adicional <i>m</i><sub>0</sub>, que se obtiene en la práctica junto con <i>k</i>.',
   'Rod with the pointer',
-  'It joins the spring to the weights. As it moves up and down with them, its mass oscillates too: it is part of the additional mass <i>m</i><sub>0</sub> obtained in the experiment, which the balance does not measure.'],
+  'It joins the spring to the weight hanger and oscillates with them. Its mass is not included in <i>m</i>: it is part of the additional mass <i>m</i><sub>0</sub>, which is obtained in the experiment together with <i>k</i>.'],
  esc:['tub',
   'Escala',
-  'Da en centímetros lo que se alarga el muelle. En esta práctica no hace falta leerla: la constante <i>k</i> se obtiene del periodo, no del alargamiento.',
+  'Da el alargamiento del muelle, en centímetros. En esta práctica no se usa, porque la constante <i>k</i> se obtiene del periodo y no del alargamiento.',
   'Scale',
-  'It gives the stretch of the spring in centimetres. There is no need to read it in this experiment: the constant <i>k</i> is obtained from the period, not from the stretch.'],
- tb0:['tub',
-  'Tubo con el muelle rojo',
-  'Es el otro muelle que se puede medir, el más blando de los dos: va con las pesas de 10 g. Tócalo para colgarlo.',
-  'Tube with the red spring',
-  'It is the other spring you can measure, the softer of the two: it goes with the 10 g weights. Touch it to hang it.'],
- tb1:['tub',
-  'Tubo con el muelle azul',
-  'Es el otro muelle que se puede medir. Es el doble de duro que el rojo: con el mismo peso se alarga la mitad, y por eso va con pesas de 20 g. Tócalo para colgarlo.',
-  'Tube with the blue spring',
-  'It is the other spring you can measure. It is twice as stiff as the red one: with the same weight it stretches half as much, and that is why it goes with 20 g weights. Touch it to hang it.'],
+  'It gives the extension of the spring, in centimetres. It is not used in this experiment, because the constant <i>k</i> is obtained from the period and not from the extension.'],
+ otr:['tub',
+  ['Muelle rojo',
+   'Muelle azul'],
+  ['Su constante es menor que la del azul, y por eso se mide con pesas de 10 g. Tócalo para colgarlo y medirla.',
+   'Su constante es mayor que la del rojo, y por eso se mide con pesas de 20 g. Tócalo para colgarlo y medirla.'],
+  ['Red spring',
+   'Blue spring'],
+  ['Its constant is smaller than that of the blue one, so it is measured with 10 g weights. Tap it to hang it and measure it.',
+   'Its constant is larger than that of the red one, so it is measured with 20 g weights. Tap it to hang it and measure it.']],
+ pes:['mas',
+  'Pesas',
+  'Forman, con el portapesas, la masa <i>m</i> que oscila. Se añaden de una en una, hasta cinco, y con cada masa se mide el periodo, para estudiar cómo depende de ella.',
+  'Weights',
+  'Together with the hanger, they make up the mass <i>m</i> that oscillates. They are added one by one, up to five, and the period is measured with each mass, to study how it depends on it.'],
+ pe2:['mas',
+  ['Pesas de 10 g',
+   'Pesas de 20 g'],
+  ['Se usan con el muelle rojo. Como su constante es menor, bastan pesas menores para que el periodo cambie lo suficiente de una medida a la siguiente.',
+   'Se usan con el muelle azul. Como su constante es mayor, hacen falta pesas mayores para que el periodo cambie lo suficiente de una medida a la siguiente.'],
+  ['10 g weights',
+   '20 g weights'],
+  ['They are used with the red spring. As its constant is smaller, smaller weights are enough for the period to change sufficiently from one measurement to the next.',
+   'They are used with the blue spring. As its constant is larger, larger weights are needed for the period to change sufficiently from one measurement to the next.']],
  por:['mas',
   'Portapesas',
-  'De él cuelgan las pesas. Su masa también oscila y cuenta en <i>m</i>, así que la primera medida se hace con él solo.',
-  'Weight holder',
-  'The weights hang from it. Its mass oscillates too and counts in <i>m</i>, so the first measurement is made with it alone.'],
- pes:['mas',
-  'Pesa de ranura',
-  'Con estas pesas se cambia la masa que oscila. Se ponen de una en una y se mide el periodo con cada masa: con más masa oscila más despacio, porque cuesta más ponerla en marcha y pararla.',
-  'Slotted weight',
-  'These weights change the mass that oscillates. They are put on one at a time and the period is measured with each mass: with more mass it oscillates more slowly, because it is harder to set in motion and to stop.'],
- chr:['cro',
+  'Sostiene las pesas y oscila con ellas, y por eso su masa está incluida en <i>m</i>. La primera medida se hace con el portapesas solo.',
+  'Weight hanger',
+  'It holds the weights and oscillates with them, so its mass is included in <i>m</i>. The first measurement is made with the hanger alone.'],
+ cro:['',
   'Cronómetro',
-  'Mide lo que tardan veinte oscilaciones de la masa. Dividido entre veinte da el periodo, y el retraso del dedo al pararlo pesa veinte veces menos que si se midiera una sola.',
+  'Mide el tiempo <i>t</i><sub>20</sub> de veinte oscilaciones, con el que se calcula el periodo. Se toman veinte, y no una, para que influya menos el error de pararlo a mano. Se para tocándolo o con la barra espaciadora.',
   'Stopwatch',
-  'It times twenty oscillations of the mass. Divided by twenty, that gives the period, and the delay of the finger when stopping it counts twenty times less than if only one were timed.'],
- crp:['cro',
-  'Pantalla del cronómetro',
-  'Aquí se lee <i>t</i><sub>20</sub>, en minutos, segundos y centésimas. Se mide tres veces con cada masa, porque al parar el cronómetro a mano no sale dos veces lo mismo.',
-  'Display of the stopwatch',
-  '<i>t</i><sub>20</sub> is read here, in minutes, seconds and hundredths. It is measured three times with each mass, because stopping the stopwatch by hand never gives the same value twice.'],
- cr0:['cro',
-  'Marcha y paro',
-  'Se pulsa cuando la masa completa la oscilación número veinte. Al soltarla, el cronómetro se pone en marcha solo. También vale la barra espaciadora.',
-  'Start and stop',
-  'Press it when the mass completes its twentieth oscillation. When the mass is released, the stopwatch starts by itself. The space bar works too.'],
- cr1:['cro',
-  'Parcial y puesta a cero',
-  'Con el cronómetro parado, lo pone a cero para la medida siguiente. En marcha congela el tiempo en la pantalla, y en esta práctica no hace falta.',
-  'Lap and reset',
-  'With the stopwatch stopped, it sets it to zero for the next measurement. While running it freezes the time on the screen, which is not needed in this experiment.'],
- cr2:['cro',
-  'Modo',
-  'Cambia de cronómetro a reloj. En esta práctica no se usa.',
-  'Mode',
-  'It switches from stopwatch to clock. It is not used in this experiment.'],
- man:['mas',
-  'Mano',
-  'Pone la masa a oscilar: la baja un centímetro y la suelta sin empujarla. Da igual bajarla un poco más o un poco menos, porque el periodo no depende de eso.',
-  'Hand',
-  'It sets the mass oscillating: it lowers it by one centimetre and releases it without pushing. A little more or a little less makes no difference, because the period does not depend on it.'],
+  'It measures the time <i>t</i><sub>20</sub> of twenty oscillations, from which the period is calculated. Twenty are taken, and not one, to reduce the effect of stopping it by hand. Tap it or press the space bar to stop it.'],
  fpe:['fue',
   'Peso',
-  'El de todo lo que cuelga, en rojo. No cambia en toda la oscilación: lo que cambia es la fuerza del muelle.',
+  'Es el de las pesas y el portapesas, <i>mg</i>. No cambia durante la oscilación: lo que cambia es la fuerza del muelle.',
   'Weight',
-  'That of everything that hangs, in red. It does not change during the oscillation: what changes is the force of the spring.'],
+  'It is that of the weights and the hanger, <i>mg</i>. It does not change during the oscillation: what changes is the force of the spring.'],
  fmu:['fue',
   'Fuerza del muelle',
-  'Es la que hace oscilar la masa, en naranja. Crece con lo que se alarga el muelle: abajo es mayor que el peso y la sube; arriba es menor, y la masa vuelve a bajar.',
+  'Es proporcional al alargamiento: mayor que el peso por debajo de la posición de equilibrio y menor por encima. Esa diferencia es la fuerza recuperadora que produce la oscilación.',
   'Force of the spring',
-  'It is what makes the mass oscillate, in orange. It grows as the spring stretches: at the bottom it is larger than the weight and lifts the mass; at the top it is smaller, and the mass comes down again.']};
+  'It is proportional to the extension: larger than the weight below the equilibrium position and smaller above it. That difference is the restoring force that produces the oscillation.']};
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. D.k: el tubo que cuelga ----- */
-{const L={},tu=()=>TUB[D.k],ot=()=>TUB[1-D.k],vF=()=>AG.visible&&!D.tr,b0=AYT.tb0,b1=AYT.tb1,
- AP={sop:ayA('sop',{p:[SOP]}),tub:ayA('tub',{p:()=>tu().g}),mas:ayA('mas'),man:ayA('man',{p:[MAN.g],si:()=>MAN.sev()}),fue:ayA('fue')};
- // el muelle, que se estira: un cilindro tan largo como está ahora
- L.mue=ayP('mue',{sol:true,z:zCil('y',-1,0,1,0,0,()=>tu().g,()=>new THREE.Matrix4().makeScale(.0055,.0422+D.x,.0055).setPosition(0,-.0750,0))});
- L.ind=ayP('ind',{p:()=>tu().S});L.esc=ayP('esc',{p:()=>tu().E});
+{const L={},vF=()=>AG.visible&&!D.tr,
+ AP={tub:ayA('mue',{p:()=>TUB[D.k].g}),mas:ayA('mas'),cro:ayCro(CRO),fue:ayA('fue')};
+ L.ind=ayP('ind',{p:()=>TUB[D.k].S});L.esc=ayP('esc',{p:()=>TUB[D.k].E});
  // el que espera en la mesa: el rojo o el azul
- L.tbo={a:'tub',p:()=>ot().g,i:()=>1-D.k,t:[ayD(b0[1],b0[3]),ayD(b1[1],b1[3])],d:ayD([b0[2],b1[2]],[b0[4],b1[4]])};
- L.por=ayP('por',{p:[PB]});PEW.forEach((f,k)=>f.forEach((q,i)=>L['pes'+k+i]=ayP('pes',{p:[q.B],v:()=>k?'20 g':'10 g'})));
- L.fpe=ayP('fpe',{p:[A_W],si:vF});L.fmu=ayP('fmu',{p:[A_T],si:vF});ayCro(AP,L,CRO);
- ayuda({AP,L,ini:AYINI});ayE(['man','fpe','fmu'])}
+ L.otr=ayP('otr',{p:()=>TUB[1-D.k].g,i:()=>1-D.k});
+ L.por=ayP('por',{p:[PB]});
+ // los dos juegos de pesas: el del muelle que cuelga y el otro
+ PEW.forEach((f,k)=>{const a=AYX.pes,b=AYX.pe2;L['pe'+k]={a:'mas',p:f.map(q=>q.B),i:()=>k===D.k?0:1,t:ayT([a[1],b[1][k]],[a[3],b[3][k]]),d:ayD([a[2],b[2][k]],[a[4],b[4][k]]),v:()=>k?'20 g':'10 g'}});
+ L.fpe=ayP('fpe',{p:[A_W],si:vF});L.fmu=ayP('fmu',{p:[A_T],si:vF});
+ ayuda({R:{Cronómetro:'cro',Stopwatch:'cro',Oscila:'cro',Oscilla:'cro'},AP,L,ini:AYINI});ayE(['fpe','fmu'])}
