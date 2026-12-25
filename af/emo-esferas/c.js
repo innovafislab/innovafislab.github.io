@@ -53,7 +53,7 @@ const enF=(o,l)=>mul(o.W,tumba(...l));
 /* ================= disposición ================= */
 // sitio de cada aparato: [x, z, giro]; es: las dos esferas; cav: los hemisferios; gt: giro de la varilla alta; pes, pca, pm2: dónde espera lo que no se usa. pg, py, pn: las tres clavijas, echadas en la mesa; fg, fy, fn: por dónde se acerca cada una a la esfera (acimut). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{sat:[.342,-.140,-.10],amp:[-.305,-.232,.14],m1:[-.185,.225,.06],cja:[.245,.215,-.06],m2:[.402,.240,-.12],es:[[.140,.005,-Math.PI/2],[-.015,-.010,-Math.PI/6]],cav:[.030,-.030,0],gt:0,gc:1.25,pes:[[-1.25,.05],[-1.50,-.02]],pca:[1.45,-.05,0],pm2:[1.20,.24,0],pg:[.055,.245,1.45,1],py:[.055,.172,1.50],pn:[-.318,.150,-1.45],fg:.95,fy:.30,fn:-.75,vn:[-.238,.165,.034]},
- T:{sat:[.145,-.440,-.05],amp:[-.135,-.440,.05],m1:[-.205,.225,.06],cja:[-.005,.130,0],m2:[.192,.256,-.06],es:[[.155,-.080,-Math.PI/2],[.000,-.105,-Math.PI/6]],cav:[0,-.120,0],gt:0,gc:2.0,pes:[[-.70,.0],[-.95,-.05]],pca:[.95,-.10,0],pm2:[.65,.24,0],pg:[-.030,.222,-1.50],py:[.052,.285,1.45],pn:[-.100,.290,-1.50],fg:.10,fy:.85,fn:-.80,vn:[-.150,.200,.140]}},
+ T:{sat:[.152,-.440,-.05],amp:[-.160,-.440,.05],m1:[-.205,.225,.06],cja:[-.005,.130,0],m2:[.192,.256,-.06],es:[[.155,-.080,-Math.PI/2],[.000,-.105,-Math.PI/6]],cav:[0,-.120,0],gt:0,gc:2.0,pes:[[-.70,.0],[-.95,-.05]],pca:[.95,-.10,0],pm2:[.65,.24,0],pg:[-.030,.222,-1.50],py:[.052,.285,1.45],pn:[-.100,.290,-1.50],fg:.10,fy:.85,fn:-.80,vn:[-.150,.200,.140]}},
  // las clavijas del polímetro naranja y del papel de aluminio, echadas en la mesa junto a su aparato, mientras esperan
  LOC={pr:[.060,.080,1.3],pb:[.060,.160,1.3],pf:[-.030,.120,.656]};
 let LK='';

@@ -21,9 +21,17 @@ function vMul(fn){if(D.g===null||fn==='OHM'||fn==='CAP')return D.g===null&&fn!==
 // lo que le llega al canal I: con MASA pulsada, nada; en CA, sin la continua. kV: cuadros por voltio; kT: segundos por cuadro. Fuera de CAL, el ajuste fino descalibra la escala
 const aO=()=>OSC.ma?0:aG(),oO=()=>OSC.ma||OSC.ca?0:oG(),kV=()=>(OSC.y5?5:1)*(OSC.inv?-1:1)/(HVD[S.vd]*LAB.gV*S.fv),kT=()=>HTD[S.td]*LAB.gT*S.ft*(OSC.x10?.1:1);
 // disparo: fase de la onda en la que empieza el trazo, o nada si el nivel no la corta. En AT, el nivel se mueve entre los extremos de la onda; en NORM, recorre ±5 cuadros
-function fase(){const A=aO(),h=Math.abs(A*kV());if(S.nt&&h<.18)return null;const l=S.nt?S.le*5/h:S.le*.94;if(Math.abs(l)>=1)return null;const p=S.fu===2?0:S.fu?l*Math.PI/2:Math.asin(l);return OSC.pend?Math.PI-p:p}
+function fase(){if(OSC.ext)return S.nt?null:0;const A=aO(),h=Math.abs(A*kV());if(S.nt&&h<.18)return null;const l=S.nt?S.le*5/h:S.le*.94;if(Math.abs(l)>=1)return null;const p=S.fu===2?0:S.fu?l*Math.PI/2:Math.asin(l);return OSC.pend?Math.PI-p:p}
+// con DISP. EXT. pulsada, y sin nada en ENT. DISP., cada trazo empieza en un punto cualquiera de la onda: se ven varias a la vez, y no paran quietas. FS: por dónde empiezan las que se ven ahora
+let FS=[.4,2.5,4.6];const suelta=()=>!!(OSC.ext&&!S.nt&&!OSC.off&&!OSC.xy&&!OSC.comp&&(OSC.canal||0)!==1);
+setInterval(()=>{if(document.hidden||!suelta())return;FS=FS.map(()=>Math.random()*2*Math.PI);if(OSC.D.set(oscS()))refresca()},160);
 // s lleva escrito todo lo que cambia el dibujo; la señal se calcula aquí mismo
-function senal(x,X,Y,s,u){const p0=fase();if(p0===null||S.in<.4)return;const q=kV(),A=aO()*q,o=oO()*q+S.py,w=2*Math.PI*fG()*kT(),SW=10.5,P=[],B=[],yy=v=>Y(cl(v,-4.7,4.7)),fc=Math.abs(S.fo-5)/5,wd=1+2.6*fc*fc,k=Math.pow(S.in/6.4,1.25)/Math.sqrt(wd),va=a=>a<-.1||a>10.1,
+function senal(x,X,Y,s,u){if(S.in<.4)return;
+ // prueba de componentes, sin nada conectado: tensión, pero no corriente. Una línea horizontal, algo más corta que la pantalla
+ if(OSC.comp){const P=[];for(let i=0;i<=80;i++)P.push([X(1+S.px+.1*i),Y(0)]);oxTrazo(x,P,u,null,{C:[120,250,196],N:[222,255,236],k:Math.pow(S.in/6.4,1.25),w:1});return}
+ const p=fase();if(OSC.xy)onda(x,X,Y,u,0,1);else if(suelta())for(const q of FS)onda(x,X,Y,u,q,.62);else if(p!==null)onda(x,X,Y,u,p,1)}
+// un trazo de la onda, que empieza en la fase p0; g: su brillo
+function onda(x,X,Y,u,p0,g){const q=kV(),A=aO()*q,o=oO()*q+S.py,w=2*Math.PI*fG()*kT(),SW=10.5,P=[],B=[],yy=v=>Y(cl(v,-4.7,4.7)),fc=Math.abs(S.fo-5)/5,wd=1+2.6*fc*fc,k=g*Math.pow(S.in/6.4,1.25)/Math.sqrt(wd),va=a=>a<-.1||a>10.1,
   // dónde empieza el trazo y con qué fase. Con X × 10, la parte del centro se estira y ocupa toda la pantalla
   px=OSC.x10?-.3:S.px,f0=p0+(OSC.x10?w*(44.7-10*S.px):0);
  // en X-Y no hay base de tiempos: la señal solo mueve el punto de arriba abajo
@@ -34,8 +42,11 @@ function senal(x,X,Y,s,u){const p0=fase();if(p0===null||S.in<.4)return;const q=k
  oxTrazo(x,P,u,B,{C:[120,250,196],N:[222,255,236],k,w:wd})}
 // lo que vale un cuadro, con ×10 y ×5 tenidos en cuenta; >, fuera de CAL
 const uni=(v,L)=>{const [k,u]=L.find(q=>v>=q[0]*.0999)||L[L.length-1];return String(+(v/k).toPrecision(2)).replace('.',',')+' '+u},capT=()=>[(S.ft>1.0001?'&gt; ':'')+uni(HTD[S.td]*(OSC.x10?.1:1),[[1,'s'],[1e-3,'ms'],[1e-6,'µs'],[1e-9,'ns']]),(S.fv>1.0001?'&gt; ':'')+uni(HVD[S.vd]/(OSC.y5?5:1),[[1,'V'],[1e-3,'mV']])];
-const oscSync=()=>{const f=v=>+v.toFixed(3);if(OSC.D.set([fG(),aO(),oO(),S.fu,S.td,S.vd,S.px,S.py,S.le,S.nt,S.in,S.fo,S.ft,S.fv].map(f).join('|')))invalidate();OSC.tr(!OSC.off&&fase()!==null);BAS.D.set(BAS.off?'off':geL(fG()));BAS.P.set(BAS.off?'off':fuL(S.ma?0:vF(0)*LAB.gF,S.ma)+'|'+fuL(S.mb?0:vF(1)*LAB.gF,S.mb)+'|'+S.ou);};
-BAS.alRed=()=>{BAS.forma(S.fu);sig()};OSC.alRed=()=>sig();
+const oscS=()=>[fG(),aO(),oO(),S.fu,S.td,S.vd,S.px,S.py,S.le,S.nt,S.in,S.fo,S.ft,S.fv].concat(suelta()?FS:[]).map(v=>+v.toFixed(3)).join('|'),oscSync=()=>{if(OSC.D.set(oscS()))invalidate();OSC.tr(!OSC.off&&!OSC.ext&&!OSC.comp&&fase()!==null);
+ // FUERA DE PANTALLA: por dónde se sale el trazo
+ {const h=Math.abs(aO()*kV()),o=oO()*kV()+S.py,v=!OSC.off&&!OSC.comp&&(OSC.canal||0)!==1;OSC.fuera(v&&o+h>4,v&&o-h<-4)}
+BAS.D.set(BAS.off?'off':geL(fG()));BAS.P.set(BAS.off?'off':fuL(S.ma?0:vF(0)*LAB.gF,S.ma)+'|'+fuL(S.mb?0:vF(1)*LAB.gF,S.mb)+'|'+S.ou);};
+BAS.alRed=()=>{BAS.forma(S.fu);sig()};OSC.alRed=()=>sig();OSC.alMover=()=>{if(LK)oscSync()};
 function mide(){const r=MUL.lee(vMul(podP(MUL.pos).fn));if(r)refresca();return r}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambia la pantalla: se rehace su trozo de imagen, no la escena
 /* ================= mover cosas ================= */
@@ -78,42 +89,39 @@ const TI3={S:{V1:[.95,.01,.92],V2:[.85,.01,.85]},T:{V1:[.95,.01,.80],V2:[.85,.01
 function cable(k){const e=KK(k),V=k[0]==='V',q=V?MOV[k==='V1'?0:1].u:0,t=V?(S.part===2?sst(0,1,q):1-sst(0,1,q)):0,[f,s,g]=TIR[LK][k].map((v,i)=>t?v+(TI3[LK][k][i]-v)*t:v);(V?HV:HZ).set(k,...e,curva2(...e,f,s,g),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];BAS.sit(...L.ba);OSC.sit(...L.ba);MUL.sit(...L.mu);for(const q of MOV){q.u=1;q.pon()}cable('S1');cable('S2');
  {const s=OSC.red(),t=BAS.red();HR.set('M1',...redC(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redC(t,t.p.x-.030,[[t.p.x-.012,t.p.z-.060]]))}
- const p=hacia(MUL.W,0,0,.0260);RT.mul.position.set(p.x,.0003,p.z);RT.mul.rotation.y=MUL.g.rotation.y;RT.mul.updateMatrixWorld(true);rotulos()}
+ const p=hacia(MUL.W,0,0,.0260);const k=LK==='T'?.80:1;RT.mul.position.set(p.x-(LK==='T'?.010:0),.0003,p.z);RT.mul.scale.setScalar(k);RT.mul.rotation.y=MUL.g.rotation.y;RT.mul.updateMatrixWorld(true);rotulos()}
 /* ================= vistas ================= */
 const VW={S:[-.06,.36],T:[-.03,.40],P:[-.03,.38]};
 function applyState(){D.v=null;for(const k in MND)MND[k][0]().pon(S[k]);OSC.T.pon(S.td);OSC.V.pon(S.vd);for(const k in TEC)TEC[k]().pon(S[k]);BAS.forma(S.fu);MUL.set(S.dm);for(const q of MOV)q.u=1;D.g=S.part===2?1:0;if(LK)for(const q of MOV)q.pon();rotulos();oscSync();mide();invalidate()}
 function paso(dt){let mv=false;for(const q of MOV)if(q.paso(dt))mv=true;
  if(D.v){const v=D.v;v.t=Math.min(1,v.t+dt/.55);const e=sst(0,1,v.t);for(const k in v.a){const K=k==='td'?OSC.T:k==='vd'?OSC.V:MND[k][0]();K.pon(v.a[k]+(S[k]-v.a[k])*e)}if(v.t>=1)D.v=null;mv=true}
- if(AUGON||TUB.visible)mv=augPaso(dt)||mv;return mv}
-/* ----- a cámara lenta: el haz barre la pantalla en 3,4 s. Las placas de arriba y abajo llevan la tensión de la señal; las de los lados, la de la base de tiempos ----- */
-const ROJ=lin('#e0243c'),AZL=lin('#1d5fe0');
-function augPaso(dt){const on=AUGON;TUB.visible=on;if(!on){D.s=0;return true}const T=3.4,R=.35;D.s=((D.s||0)+dt)%(T+R);const p0=fase(),u=D.s<T?D.s/T:1-(D.s-T)/R,ida=D.s<T,d=u*10,A=aO()*kV(),o=oO()*kV()+S.py,w=2*Math.PI*fG()*kT(),wv=Math.min(w,2*Math.PI*1.2),y=cl(p0===null?0:o+A*ONDA[S.fu](p0+(S.fu===2?1e-6:0)+wv*d),-4.1,4.1),x=cl(d-5+S.px,-5.1,5.1);
- // el haz se dobla dentro de cada pareja de placas y sigue recto hasta la pantalla
- const X=(x-(HS.sx+.069)*100)*.01,Y=y*.01,yc=(TB.y0+TB.y1)/2,xc=(TB.x0+TB.x1)/2,fy=z=>Y*Math.max(0,z<TB.y0?0:z<TB.y1?(z-TB.y0)*(z-TB.y0)/(2*(TB.y1-TB.y0)):z-yc)/(-yc),fx=z=>X*Math.max(0,z<TB.x0?0:z<TB.x1?(z-TB.x0)*(z-TB.x0)/(2*(TB.x1-TB.x0)):z-xc)/(-xc);HAZ.pon([TB.zc,TB.y0,yc,TB.y1,xc,TB.x1,-.0004].map(z=>[fx(z),fy(z),z]));
- const ve=ida&&p0!==null&&S.in>.4&&!OSC.off;for(const q of HAZ.q)q.visible=ve;PTO.visible=ve;PTO.position.set(X,Y,.0004);const pl=(L,v)=>L.forEach((q,i)=>{const s=i?-v:v;q.material.color.copy(s>=0?ROJ:AZL);q.material.opacity=.22+.62*Math.min(1,Math.abs(s))});pl(PLY,y/4);pl(PLX,x/5);return true}
-function augSync(){invalidate()}
+ return mv}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(x.v===1&&['gT','gV','gA','k1','k2','gM','gF'].every(k=>n(x[k],.95,1.05))))return;LAB={v:1,gT:x.gT,gV:x.gV,gA:x.gA,k1:x.k1,k2:x.k2,gM:x.gM,gF:x.gF};const o=initState(),LI={rg:[0,7,1],fx:[.095,1.1],am:[0,1],a1:[0,1,1],a2:[0,1,1],td:[0,19,1],vd:[0,11,1],px:[-5,5],py:[-4,4],fu:[0,2,1],of:[-5,5],on:[0,1,1],le:[-1,1],nt:[0,1,1],in:[0,10],fo:[0,10],ft:[1,2.5],fv:[1,2.5],ca:[0,20],fa:[-.5,.5],cb:[0,20],fb:[-.5,.5],ma:[0,1,1],mb:[0,1,1],ou:[0,1,1]},lee=(de,k,df)=>{if(k==='dm')return de&&podP(de[k])?de[k]:df;const [a,b,e]=LI[k],v=de&&n(de[k],a,b)?de[k]:df;return e?Math.round(v):v};
  S=o;S.part=Math.round(f('part',0,2,0));S.q=PAR().map((q,i)=>{const de=Array.isArray(s.q)?s.q[i]:null,r={};for(const k of PK)r[k]=lee(de,k,q[k]);return r});for(const k in LI)S[k]=lee(s,k,PK.includes(k)?S.q[S.part][k]:o[k]);S.dm=lee(s,'dm',S.q[S.part].dm)}
 /* ================= piezas que se manejan ================= */
-const vG=()=>BAS.vg(),vF_=()=>BAS.vf(),vO=()=>OSC.vista();
+//@@FILE ayu.js
+// lo que mueve el panel de mandos lo explica también la ayuda
+setTd=avisa(setTd,()=>'oT');setVd=avisa(setVd,()=>'oV');setM=avisa(setM,k=>({fx:'gF',am:'gA',of:'gO',px:'oX',py:'oY',le:'oL',in:'oI',fo:'oE',ft:'oTf',fv:'oVf',ca:'fA',fa:'fa',cb:'fB',fb:'fb'})[k]);setB=avisa(setB,k=>'t'+k);setRg=avisa(setRg,d=>d>0?'tup':'tdn');setFu=avisa(setFu,()=>'tfu');setDm=avisa(setDm,()=>'muls');
+// de cerca, cada aparato entero, sin que el panel ni los botones tapen sus mandos; en el móvil en vertical, del osciloscopio, los mandos (la pantalla tiene su propia vista). F: rectángulo del frente, en milímetros (ayu.js)
+const frente=(a,[x0,y0,x1,y1],z=18)=>{const m=aP[a].m(),P=[];for(const x of[x0,x1])for(const y of[y0,y1])for(const q of[0,z])P.push(V3(x,y,q).applyMatrix4(m));return P},dir=(a,e)=>{const n=rumbo(aP[a].m(),0,0,1);return [Math.atan2(n.x,n.z),e]},
+ vO=()=>cerca(frente('osc',TALL&&PM()?[141,7,284,124]:[0,0,285,125]),...dir('osc',.12)),vG=()=>cerca(frente('gen',[-2.6,-3.4,141,71.6]),...dir('gen',.16)),vF_=()=>cerca(frente('fue',[-10,-3.4,137.6,71.6]),...dir('fue',.16)),vM=()=>{const v=MUL.vista();return cerca(frente('mul',[0,0,90,190],14),v[2],v[3])||v};
 const vP=()=>deFrente(OSC.pan(),HS.sw,HS.sh),KEYS={osc:{dbl:vO},pan:{dbl:vP},bas:{dbl:vG},gen:{dbl:vG},fue:{dbl:vF_}};tag(OSC.B,'osc');tag(BAS.B,'bas');
 // el frente del bastidor, en dos mitades: doble clic en cada una acerca a su módulo
 for(const [k,m] of[['gen',HB.g],['fue',HB.f]]){const q=new THREE.Mesh(new THREE.PlaneGeometry(HB.w/1000,HB.h/1000),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(mul(BAS.F,hbP(m,HB.w/2,HB.h/2,.0004)));q.userData={pick:true,noFit:true,k};BAS.g.add(q)}
 {const p=OSC.pan(),q=new THREE.Mesh(new THREE.PlaneGeometry(HS.sw,HS.sh),new THREE.MeshBasicMaterial({visible:false})),r=p.u.clone().cross(p.n);q.applyMatrix4(new THREE.Matrix4().copy(OSC.W).invert().multiply(new THREE.Matrix4().makeBasis(r,p.u,p.n).setPosition(p.c.clone().addScaledVector(p.n,.0012))));q.userData={pick:true,noFit:true,k:'pan'};OSC.g.add(q)}
-VCL.forEach(o=>tag(o.B,'mul'));polK(MUL,setDm);
+VCL.forEach(o=>tag(o.B,'mul'));polK(MUL,setDm);KEYS.mul.dbl=KEYS.muls.dbl=vM;
 const mK=(k,id,p,r,v)=>mandoK(k,MND[id][0](),{get:()=>S[id],set:w=>setM(id,w),p,r},v);
 mandoK('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,r:1,mx:1},vO);mandoK('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,r:1,mx:1},vO);mK('oX','px',.05,.5,vO);mK('oY','py',.05,.5,vO);mK('oL','le',.02,.1,vO);mK('oI','in',.2,.5,vO);mK('oE','fo',.2,.5,vO);mK('oTf','ft',.02,.05,vO);mK('oVf','fv',.02,.05,vO);
 mK('gF','fx',.005,.005,vG);delete KEYS.gF.tap;mK('gO','of',.1,.5,vG);mK('gA','am',.01,.05,vG);mK('fA','ca',.2,.5,vF_);mK('fa','fa',.02,.05,vF_);mK('fB','cb',.2,.5,vF_);mK('fb','fb',.02,.05,vF_);
 const tK=(k,K,on,dbl)=>{tag(K.B,k);K.d.userData.k=k;KEYS[k]={tap:on,dbl}};
 for(const [k,j] of[['a1','a1'],['a2','a2'],['on','on']])tK('t'+k,TEC[j](),()=>setB(j),vG);for(const j of['ma','mb','ou'])tK('t'+j,TEC[j](),()=>setB(j),vF_);tK('tnt',OSC.N,()=>setB('nt'),vO);tK('tdn',BAS.dn,()=>setRg(-1),vG);tK('tup',BAS.up,()=>setRg(1),vG);tK('tfu',BAS.fu,()=>setFu(),vG);
 const HLG={fx:[BAS.f.B],am:[BAS.a.B],td:[OSC.T.B,OSC.AT.B],vd:[OSC.V.B,OSC.AV.B],px:[OSC.X.B],py:[OSC.Y.B],ca:[BAS.ca.B],fa:[BAS.fa.B],cb:[BAS.cb.B],fb:[BAS.fb.B]};
-/* ================= lecturas: la pantalla del osciloscopio, de frente, y las de los otros aparatos ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La pantalla del osciloscopio, vista de frente');const FGO=repite(fig('Pantalla',RZ),()=>{const p=OSC.pan();return {c:p.c,u:p.u,v:p.u.clone().cross(p.n),h:HS.sw/10.4}},0,[9,12]);
-const PIN=mkPin('pinO','','La pantalla del osciloscopio',{cls:'lect fix',draw(br){const p=OSC.pan(),v=TUB.visible;TUB.visible=false;drawOrtho(rectIn(RZ,br,2),p.c,p.n.clone().negate(),p.u,HS.sw-.0006,{near:.0035,far:.0060,bg:new THREE.Color('#22302e')});TUB.visible=v}});PIN.el.append(FGO);
-const PIC=mkPin('pinL','','Lo que marcan los otros aparatos',{cls:'lect fix lcds'}),FGG=repite(fig('Generador',BAS.D.dom()),BAS.D),FGF=repite(fig('Fuente <i>A</i> y fuente <i>B</i>',BAS.P.dom()),BAS.P),FGM=repite(fig('Polímetro',MUL.L.dom()),MUL.L);PIC.el.append(FGG,FGF,FGM);// en la parte de la fuente no se usa el osciloscopio: su recuadro no se enseña
-const vent=f=>{FGO.style.visibility=f?'hidden':'';FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
-ventanitas([PIN,PIC],{port:[['vfi'],['vsi','vfd','viz']],movil:[['vfi'],['vsd','vfd','vde']],tumb:[['vfi','vsi'],['vsi','vfd','vde']]});{const f0=fitV0;fitV0=()=>{const p=S.part===2;if(p)vent(false);const r=f0();if(p)vent(true);return r}} // el encuadre, el mismo en las tres partes
+/* ================= lecturas de los otros aparatos, donde no se distinguen en ellos ================= */
+const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
+const PIC=mkPin('pinL','','Lo que marcan los otros aparatos',{cls:'lect fix lcds'}),FGG=repite(fig('Generador',BAS.D.dom()),BAS.D),FGF=repite(fig('Fuente <i>A</i> y fuente <i>B</i>',BAS.P.dom()),BAS.P),FGM=repite(fig('Polímetro',MUL.L.dom()),MUL.L);PIC.el.append(FGG,FGF,FGM);// en cada parte, solo los del aparato que se usa
+const vent=f=>{FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
+ventanitas(PIC,{port:['vfi','vsi','vfd','viz'],movil:['vfd','vfi','vsd','vsi'],tumb:['vfi','vsi','vfd','vde']});{const f0=fitV0;fitV0=()=>{const p=S.part===2;if(p)vent(false);const r=f0();if(p)vent(true);return r}} // el encuadre, el mismo en las tres partes
 /* ================= panel ================= */
 partes([['I','frecuencia'],['II','tensión'],['III','fuente']],()=>S.part,setPart);
 // cuatro deslizadores, distintos en cada parte
@@ -122,9 +130,9 @@ const porD=i=>capT()[i].replace(' ','&nbsp;')+'<small>/div</small>',sl=(l,n,k,a,
  [sl('Amplitud','Amplitud del generador','am',0,1,.005,.01),Object.assign(sl('','Sensibilidad del canal I','vd',0,11,1,1),{l:()=>porD(1)}),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],
  [sl('<i>A</i> grueso','Fuente A, ajuste grueso','ca',0,20,.05,.1),sl('<i>A</i> fino','Fuente A, ajuste fino','fa',-.5,.5,.005,.01),sl('<i>B</i> grueso','Fuente B, ajuste grueso','cb',0,20,.05,.1),sl('<i>B</i> fino','Fuente B, ajuste fino','fb',-.5,.5,.005,.01)]];
 for(let i=0;i<4;i++)mcSl(()=>SLS[S.part][i]);
-const dos=(a,b)=>'<span class="two">'+a+'<br>'+b+'</span>',polT=()=>{const p=podP(MUL.pos);return '<span>V <small>'+p.sy+' '+p.lab+'</small></span>'},verP=()=>{if(WIN)WIN.hide();zoomTo('mul',...MUL.vista())},amp=()=>{if(WIN)WIN.hide();zoomTo('pan',...vP());mcSync()};
+const dos=(a,b)=>'<span class="two">'+a+'<br>'+b+'</span>',polT=()=>{const p=podP(MUL.pos);return '<span>V <small>'+p.sy+' '+p.lab+'</small></span>'},verP=()=>{if(WIN)WIN.hide();zoomTo('mul',...vM())},amp=()=>{if(WIN)WIN.hide();zoomTo('pan',...vP());mcSync()};
 mcActs([{go:true,h:()=>S.part===2?dos(S.ou?'Apagar':'Encender','salidas'):zb&&zb.key==='pan'?dos('Volver al','montaje'):dos('Ampliar','pantalla'),on(){S.part===2?setB('ou'):amp()}},
  {h:()=>S.part===0?'<span><i>f</i> ÷ 10</span>':S.part===1?'−20 dB':dos('Fuente A','en '+(S.ma?'V':'mA')),on(){S.part===0?setRg(-1):setB(S.part===1?'a1':'ma')},act:()=>S.part===1&&S.a1},
  {h:()=>S.part===0?'<span><i>f</i> × 10</span>':S.part===1?'−20 dB':dos('Fuente B','en '+(S.mb?'V':'mA')),on(){S.part===0?setRg(1):setB(S.part===1?'a2':'mb')},act:()=>S.part===1&&S.a2},
  {h:polT,on:verP}]);
-const API={BAS,OSC,MUL,VCL,HZ,HV,HR,D,MOV,LAY,TIR,TI3,AVP,RT,TUB,RFS,HTD,HVD,fG,aG,oG,vF,vMul,fase,geL,fuL,setM,setTd,setVd,setB,setRg,setFu,setDm,setPart,cable,layout,mide,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon()}D.v=null;applyState();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
+const API={AYU,BAS,OSC,MUL,VCL,HZ,HV,HR,D,MOV,LAY,TIR,TI3,AVP,RT,RFS,HTD,HVD,fG,aG,oG,vF,vMul,fase,geL,fuL,setM,setTd,setVd,setB,setRg,setFu,setDm,setPart,cable,layout,mide,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon()}D.v=null;applyState();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};

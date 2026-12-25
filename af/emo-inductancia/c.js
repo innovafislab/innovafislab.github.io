@@ -67,7 +67,7 @@ function relevo(dt){if(cu===S.c&&pl===1&&us[cu]===1)return false;const p0=EXC.g.
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; sit: el de cada solenoide cuando está de pie. S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{osc:[-.186,-.175,.13],gen:[.106,-.215,-.03],caj:[-.250,.112,.06],exc:[.172,.095,.05],sit:[[.262,-.268,-.1],[.340,-.212,-.2],[.264,-.150,-.1],[.344,.028,-.2],[.270,.092,-.1],[.342,-.092,-.2],[.266,-.030,-.1]]},
- T:{osc:[-.118,-.196,.07],gen:[.172,-.216,-.12],caj:[-.180,.050,.04],exc:[.216,.080,.05],sit:[[.082,.374,.1],[.154,.372,0],[.190,.447,0],[.118,.444,.1],[.262,.444,0],[.226,.374,0],[.298,.372,0]]}};
+ T:{osc:[-.118,-.196,.07],gen:[.172,-.216,-.12],caj:[-.180,.050,.04],exc:[.216,.080,.05],sit:[[-.044,.366,.1],[.039,.372,0],[.288,.366,-.1],[-.132,.352,.1],[-.217,.344,.2],[.122,.366,0],[.205,.372,0]]}};
 let LK='';const K=k=>({R1:()=>[GEN.sal(GEN.cl.s),EXC.sal(EXC.cl.i)],R2:()=>[GEN.sal(GEN.cl.m),EXC.sal(EXC.cl.d)],Y1:()=>[CAJ.sal(CAJ.cl.ba),PLG[0].cab()],Y2:()=>[CAJ.sal(CAJ.cl.bb),PLG[1].cab()],B1:()=>[OSC.sal(OSC.cl.s),CAJ.sal(CAJ.cl.ob)],B2:()=>[OSC.sal(OSC.cl.m),CAJ.sal(CAJ.cl.oa)]})[k]();
 // cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa. f: cuánto tira cada extremo (respecto a la distancia); s: lo que además cede por su peso (m)
 const curva2=(a,b,f=.42,s=.010,g=f,n=6)=>{const k=.014,A=a.p.clone().addScaledVector(a.d,k),D=b.p.clone().addScaledVector(b.d,k),l=A.distanceTo(D),B=A.clone().addScaledVector(a.d,l*f),C=D.clone().addScaledVector(b.d,l*g),L=[],m=CABR+.0004;for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,q=[u*u*u,3*u*u*t,3*u*t*t,t*t*t],e=c=>A[c]*q[0]+B[c]*q[1]+C[c]*q[2]+D[c]*q[3],y=e('y')-s*4*t*u;L.push([e('x'),y>m+.02?y:m+.02*Math.exp((y-m)/.02-1),e('z')])}return L};
@@ -98,10 +98,7 @@ mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR
 // tocar un solenoide de los que esperan lo pone en el montaje
 SOS.forEach((o,i)=>{tag(o.B,'so'+i);KEYS['so'+i]={tap(){setC(i)},dbl:()=>us[i]===1?[hacia(o.W,0,o.H/2,0),.34,EXC.g.rotation.y-.55,.42]:[hacia(o.W,0,o.H*.72,0),.30,o.g.rotation.y+(i===4&&!TALL?.18:0),i===3&&!TALL?.73:.55]}});
 const HLG={td:[OSC.T.B],vd:[OSC.V.B],px:[OSC.X.B],py:[OSC.Y.B],gm:[GEN.M.B],gr:[GEN.R.B],gs:[GEN.S.B],ga:[GEN.A.B]};
-/* ================= lectura: la pantalla del osciloscopio, de frente ================= */
-const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','La pantalla del osciloscopio, vista de frente');const FGO=repite(fig('Pantalla',RZ),()=>{const p=OSC.pan();return {c:p.c,u:p.u,v:p.u.clone().cross(p.n),h:OX.sw/10.4}},0,[9,12]);
-const PIN=mkPin('pinO','','La pantalla del osciloscopio',{cls:'lect fix',draw(br){const p=OSC.pan(),v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),p.c,p.n.clone().negate(),p.u,OX.sw-.0004,{near:.0035,far:.0060,bg:new THREE.Color('#22303c')});AUG.visible=v}});PIN.el.append(FGO);
-ventanitas(PIN,{port:['vfi','viz','vsd'],movil:['vsi','vfi','vsd'],tumb:['vfi','vsi','vsd']});
+ventanitas([]);
 // el encuadre vale para los siete solenoides: cuenta con el más largo en su sitio y con todos los demás de pie
 DESK.more=()=>{const L=[],s=LAY[LK].sit;s.forEach((p,i)=>{for(const y of[0,soH(i)+SO.sh])for(const [a,b] of[[-1,0],[1,0],[0,1],[0,-1]])L.push(V3(p[0]+a*SO.R,y,p[1]+b*SO.R))});for(const [q,w] of[[RT.caj,.140],[RT.so,.150]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.36,0,.0130));return L};
 /* ================= panel ================= */
