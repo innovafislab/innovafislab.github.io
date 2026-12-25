@@ -34,7 +34,7 @@ function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, la misma colocación más junta, para llenar el ancho; el recuadro de la regla va entonces arriba a la derecha, donde no hay nada
-const LAY={S:{ban:[-.100,-.205,-.30],dv:[-.292,.138,.13],de:[-.118,.160,.04],fa:[.232,.150,-.17],red:[.420,[]]},T:{ban:[-.090,-.295,-.42],dv:[-.250,.185,.10],de:[-.112,.201,.03],fa:[.145,.215,-.12],red:[.315,[]]}};
+const LAY={S:{ban:[-.100,-.205,-.30],dv:[-.292,.138,.13],de:[-.118,.160,.04],fa:[.232,.150,-.17],red:[.420,[]]},T:{ban:[-.075,-.385,-.36],dv:[-.285,.330,.05],de:[-.128,.335,.02],fa:[.165,.320,-.05],red:[.300,[]]}};
 let LK='';
 const enB=(x,z,y)=>{const p=hacia(BNC.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,p.y,p.z]};
 const K=k=>({A:()=>[FTE.sal(FTE.cl.p3),DV.sal(DV.cl.V)],B:()=>[FTE.sal(FTE.cl.n3),DV.sal(DV.cl.COM)],C:()=>[DV.sal(cR),enM(new THREE.Matrix4().copy(MG.matrixWorld),cM)],G:()=>[DV.sal(DV.cl.g),BNC.sal(CMP.cl.t)],E1:()=>[FTE.sal(FTE.cl.p1),BNC.sal(CMP.cl.pp)],E2:()=>[FTE.sal(FTE.cl.n1),BNC.sal(CMP.cl.pn)],F1:()=>[BNC.sal(CMP.cl.op),DE.sal(DE.cl.V)],F2:()=>[BNC.sal(CMP.cl.on),DE.sal(DE.cl.COM)]})[k]();
@@ -48,17 +48,19 @@ const VIA={S:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.110,.066),[-.020,.226],enA
   E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enB(.272,.122),enB(.270,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.095),enB(.261,.130),enB(.258,.090,.050),enB(.254,.052,.135)]},
   F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.252,.138),enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.232,.094,.045),enB(.234,.146),enA(DE,.084,-.070),enA(DE,.066,.012)]}},
  // en el móvil, lo mismo, más junto: cambian solo los puntos de la mesa
- T:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.092,.070),[-.018,.285],enA(DE,-.010,.026),enA(DV,.072,.030)]},B:{f:()=>[enA(FTE,-.030,.052),enA(FTE,-.096,.060),[-.018,.275],enA(DE,-.010,.016),enA(DV,.064,.018)]},
-  E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enA(FTE,-.134,-.190),[.0535,-.0245],[.076,-.050],enB(.262,.110),enB(.268,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.100),enA(FTE,-.143,-.195),[.0492,-.0320],[.067,-.057],enB(.250,.118),enB(.258,.090,.050),enB(.254,.052,.135)]},
-  F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.236,.142),[.0441,-.0410],[.004,.040],enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.230,.094,.045),enB(.224,.146),[.0393,-.0492],[-.006,.030],enA(DE,.084,-.070),enA(DE,.066,.012)]},
-  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.066,.014,.038),enA(DV,.082,-.022,.010),enA(DV,.088,-.075),enA(DV,.092,-.124),[-.146,-.010],[-.104,-.056],enB(.110,.178),enB(.130,.136,.050)]}}};
+ T:{A:{f:()=>[enA(FTE,-.030,.062),enA(FTE,-.092,.074),enA(DE,.092,.062),enA(DE,.040,.046),enA(DE,-.010,.026),enA(DV,.072,.030)]},B:{f:()=>[enA(FTE,-.030,.052),enA(FTE,-.096,.064),enA(DE,.092,.052),enA(DE,.040,.036),enA(DE,-.010,.016),enA(DV,.064,.018)]},
+  E1:{f:()=>[enA(FTE,-.106,.030),enA(FTE,-.134,.004),enA(FTE,-.134,-.100),enA(FTE,-.130,-.190),[.056,.060],[.082,-.030],enB(.262,.110),enB(.268,.084,.055),enB(.264,.048,.150)]},E2:{f:()=>[enA(FTE,-.108,.040),enA(FTE,-.143,.006),enA(FTE,-.143,-.100),enA(FTE,-.140,-.195),[.046,.055],[.070,-.034],enB(.250,.118),enB(.258,.090,.050),enB(.254,.052,.135)]},
+  F1:{f:()=>[enB(.262,-.012,.214),enB(.260,.034,.140),enB(.252,.086,.052),enB(.236,.142),[.052,-.060],[.000,.080],[-.022,.190],enA(DE,.098,-.070),enA(DE,.084,.008)]},F2:{f:()=>[enB(.240,.012,.185),enB(.236,.052,.120),enB(.230,.094,.045),enB(.224,.146),[.040,-.066],[-.012,.070],[-.034,.180],enA(DE,.084,-.070),enA(DE,.066,.012)]},
+  G:{f:()=>[enA(DV,.044,.034,.061),enA(DV,.066,.014,.038),enA(DV,.082,-.022,.010),enA(DV,.088,-.075),enA(DV,.086,-.124),[-.196,.150],[-.170,.030],[-.110,-.090],enB(.110,.178),enB(.130,.136,.050)]}}};
 for(const k in VIA.S)if(!VIA.T[k])VIA.T[k]=VIA.S[k];
 // los que no se mueven: donde dos se cruzan, el de después pasa por encima, y el de la placa, por encima de todos
 const QUI=['E1','E2','A','B','F1','F2','G'].map(k=>[HZ,k]);
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};(k==='C'?HC:HZ).set(k,a,b,v.f?v.f():v.v,{sobre:k==='C'?QUI:QUI.slice(0,QUI.findIndex(q=>q[1]===k))})}
-const RTP={dv:[0,.022],de:[.006,.058]},RTW={dv:[[-.462,.052,1.3]],de:[[-.088,.270,1.3],[.032,.155,1.1]]}; // rótulos; RTW: en una ventana ancha, donde no los cruza ningún cable ni los tapa el recuadro
+const RTP={dv:[0,.022],de:[.006,.058]},RTT={dv:[-.002,.070],de:[-.014,.070]},RTW={dv:[[-.462,.052,1.3]],de:[[-.088,.270,1.3],[.032,.155,1.1]]}; // rótulos; RTW: en una ventana ancha, donde no los cruza ningún cable ni los tapa el recuadro
+// en vertical, los dos rótulos cuentan para el encuadre
+DESK.more=()=>LK==='T'?[RT.dv,RT.de].flatMap(q=>{q.updateMatrixWorld();return [-.040,.040].map(x=>V3(x,0,.0180).applyMatrix4(q.matrixWorld))}):[];
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const [,k] of QUI)cable(k);cable('C');HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
- for(const [k,o] of[['dv',DV],['de',DE]]){const a=o.g.rotation.y,p=hacia(o.W,LK==='T'&&k==='de'?-.024:RTP[k][0],0,RTP[k][1]);rotula(RT[k],(LK==='S'&&ANCHA()?RTW[k].map(([x,z,e])=>[x,z,a,e]):[]).concat([[p.x,p.z,a,1]],LK==='S'&&k==='de'?[[.032,.155,a,1]]:[]))}}
+ for(const [k,o] of[['dv',DV],['de',DE]]){const a=o.g.rotation.y,q=LK==='T'?RTT[k]:RTP[k],p=hacia(o.W,q[0],0,q[1]);rotula(RT[k],(LK==='S'&&ANCHA()?RTW[k].map(([x,z,e])=>[x,z,a,e]):[]).concat([[p.x,p.z,a,LK==='T'?1.25:1]],LK==='S'&&k==='de'?[[.032,.155,a,1]]:[]))}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[.04,.46],T:[.04,.60],P:[.04,.42]};
 function applyState(){FTE.V.forEach((v,i)=>v.pon(S.u[i]));FTE.pon(S.on);CMP.Z.pon(S.zero);pilotos();WV=solve().fm?1:0;CMP.vel(WV);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});ponPlaca();if(LK)cable('C');if(AUGON)augSync();mide();invalidate()}
