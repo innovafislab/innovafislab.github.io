@@ -1,4 +1,5 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:4,k:.90});
 /* ================= la celda ================= */
 // Los aparatos son los del laboratorio. Las alturas y los diámetros, medidos sobre la foto del 14 de abril de 2026; las piezas, sobre la del cajón del 20 de septiembre de 2024. Las piezas de estos aparatos cuentan por separado en la comprobación física: ,fuente12( ,puertaF( ,tonelG( ,mordazaP( ,adapta( ,clav( ,cabo( ,cronoM(
 // Medidas interiores (m): A0, media anchura; HD, medio fondo; YB, fondo; YL, línea horizontal impresa (superficie en reposo), a 10 cm del fondo; YT, borde. YC: cara de abajo, por fuera
@@ -21,7 +22,7 @@ CEL.done();
 const YP=YE0-.0043,PUL=new Body(ROT);{const m=mat('#ece8dd',.50,0,{grain:.00001,gs:.02,cloud:.2,scr:.2,id:'pul',frag:'if(vON.y>.6){vec2 q=vOP.xz*1000.;float r=length(q),a=atan(q.y,q.x),k=floor((a+.35)/1.2566371+.5)*1.2566371-.35,d=(abs(a-k)-.079)*r,w=fwidth(length(q));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022),(1.-smoothstep(-w*.6,w*.6,d))*smoothstep(13.4-w,13.4+w,r)*(1.-smoothstep(23.9-w,23.9+w,r)));}'});
  PUL.add(lathe([[0,YE0-.0082],[.0250,YE0-.0082],[.0250,YE0-.0062],[.0224,YE0-.0050],[.0224,YE0-.0036],[.0250,YE0-.0024],[.0250,YE0-.0010],[0,YE0-.0010]],.0004,80,{cell:.010}),MQ.tor).add(lathe([[0,YE0-.0010],[.0247,YE0-.0010],[.0247,YE0],[0,YE0]],.0002,80,{cell:.012}),m)}PUL.done();
 // la banderita: una tira de cinta roja y blanca de 12 mm de ancho, pegada al canto de la celda y algo caída. Pasa entre los dos brazos de la barrera y corta su haz, que es vertical
-const FLY=YB+.0530,FX0=-(A0+WL),FX1=-.1070,FW2=.0060,CIN=mat('#a82a22',.40,0,{grain:.00001,gs:.02,cloud:.25,scr:.3,id:'cinta',frag:'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.77,.66),smoothstep(-.0966,-.0968,vOP.x));'});const FLG=new Body(ROT);{const n=10,P=[],N=[],U=[],I=[],h=.00016,L=FX0-FX1,y=u=>FLY+.0052-.0098*u*u-.0020*u;
+const FLY=YB+.0530,FX0=-(A0+WL),FX1=-.1070,FW2=.0060,CIN=mat('#a82a22',.62,0,{grain:.00001,gs:.02,cloud:.25,scr:.3,id:'cinta',frag:'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.77,.66),smoothstep(-.0966,-.0968,vOP.x));'});const FLG=new Body(ROT);{const n=10,P=[],N=[],U=[],I=[],h=.00016,L=FX0-FX1,y=u=>FLY+.0052-.0098*u*u-.0020*u;
  for(let i=0;i<=n;i++){const u=i/n,x=FX0-L*u,s=(y(Math.min(1,u+.01))-y(Math.max(0,u-.01)))/(-L*(Math.min(1,u+.01)-Math.max(0,u-.01))),l=Math.hypot(1,s);for(const k of[1,-1])for(const z of[-FW2,FW2]){P.push(x,y(u)+k*h,z);N.push(-s*k/l,k/l,0);U.push(u,z)}}
  for(let i=0;i<n;i++){const a=4*i,b=a+4;I.push(a,b,a+1,b,b+1,a+1,a+2,a+3,b+2,b+2,a+3,b+3);I.push(a+1,b+1,a+3,b+1,b+3,a+3,a,a+2,b,b,a+2,b+2)}I.push(4*n,4*n+2,4*n+1,4*n+1,4*n+2,4*n+3);
  FLG.add(geo(P,N,I,U),CIN).add(rbox(.0004,.0190,2*FW2,.00015,.006,1),CIN,MX(FX0-.0002,FLY-.0042,0))}FLG.done();
@@ -69,7 +70,7 @@ FONTS.push(()=>{IMT.dib();SHX.geometry.dispose();SHX.geometry=IMT.geo()});
 const LQU={uPc:{value:YL},uPk:{value:0},uRz:{value:new THREE.Vector4()}};
 const LQM=liquidMat({B:[A0,YB,HD,YT+.002],col:'#a9d8ea',per:.026,sc:[.42,.66,.80,3.2],steps:16,ed:.85,uniforms:LQU,head:'uniform float uPc,uPk;uniform vec4 uRz;',h:'float hs(vec2 q){return uPc+uPk*q.x*q.x+uRz.x*sin(q.x*uRz.y+uRz.z)+uRz.w*q.x+MS*(1.-.75*uOr)*(.0009*exp((abs(q.y)-.006)/.0013)+.0007*exp((abs(q.x)-.0695)/.0013));}'});
 const LIQ=liquidMesh(ROT,new THREE.BoxGeometry(2*A0,YT-YB,2*HD).translate(0,(YT+YB)/2,0),LQM);LIQ.layers.enable(7);
-{const g=glassMat({a:.02,e:.75,p:3.2,k:.9}),gb=glassMat({a:.01,e:.45,side:THREE.BackSide,p:3.2,k:.7}),gs=glassMat({solid:true,col:'#dadedc'}),em=edgeMat(),W2=A0+WL,D2=HD+WF,y0=YC,yt=YT+.007,H=yt-y0;
+{const g=glassMat({a:.02,e:.75,p:3.2,k:.7}),gb=glassMat({a:.01,e:.45,side:THREE.BackSide,p:3.2,k:.7}),gs=glassMat({solid:true,col:'#dadedc'}),em=edgeMat(),W2=A0+WL,D2=HD+WF,y0=YC,yt=YT+.007,H=yt-y0;
  const f=q=>{q.layers.enable(7);return q},add=(q,m,o)=>f(wetMesh(ROT,q,m,o)),out=rbox(2*W2,H,2*D2,.0009,.05).translate(0,y0+H/2,0);
  add(out,gb,0);add(out,g,3);
  // los cantos macizos: los dos laterales, el fondo y la tapa, con su orificio de llenado
@@ -135,7 +136,7 @@ const CAB=new Body(SC);{const T=V3(0,0,1).transformDirection(MOM),ap=(e,l)=>{con
  for(const [e,s] of[[BCL.p,1],[BCL.n,-1]])cableAt(CAB,[ap(e,-.003),ap(e,.010),ap(e,.026),V(-.030,s*.0050),V(-.006,s*.0014),V(.004,s*.0013)],ME_N,.0012,{s:.007});
  CAB.add(lathe([[0,-.0010],[.0026,-.0010],[.0028,.0004],[.0027,.0280],[.0022,.0300],[0,.0300]],.0004,20),ME_N,new THREE.Matrix4().compose(V3(...c),new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d),V3(1,1,1)));
  const AD=adapta(CAB,MX(-.330,0,-.395,0,.55)),z0=SCN.tbl.z0;cableAt(CAB,[V(.026,0),V(.044,0),[-.2520,.0800,-.1560],[-.2580,.0200,-.1840],[-.2760,.0021,-.2280],[-.2960,.0021,-.2900],AD.dcd,AD.dc],ME_N,.0019,{s:.014});
- const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],[AD.acd[0]-.016,.0032,z0+.060],[AD.acd[0]-.012,.0010,z0-.0020],[AD.acd[0]-.012,-.0150,z0-.0125],[AD.acd[0]-.012,-.0700,z0-.0140],[AD.acd[0]-.012,-.3000,z0-.0145]],ME_N,.0029);RD.done();for(const q of RD.casters)q.userData.noFit=true}
+ const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],...porBorde(AD.acd[0]-.014,z0,.0029)],ME_N,.0029);RD.done();for(const q of RD.casters)q.userData.noFit=true}
 CAB.done();
 const CHM=MX(-.052,0,-.158,0,.24),STW=cronoM(CHM,[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 /* ================= la regla ================= */
@@ -145,5 +146,5 @@ const reglaEn=(q,x=0,y=0)=>{const g=RGL.g;if(q){g.position.set(x,YTA+.0006+y,-.0
 for(const s of[-1,1]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.0003,2*(HD+WF)-.0008).rotateX(-Math.PI/2).translate(s*A0,YTA+.0001,0),new THREE.MeshBasicMaterial({color:lin('#6d8986'),toneMapped:false}));q.userData.noFit=true;ROT.add(q)}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ROT,MPR,FU.V.g,FU.A.g,FU.SW.g,FU.bot[0].g,BRB,BRS,RGL.g);
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpio();MP.cro.color.copy(lin('#bcc0c3'));reflejoLigero();alcance();

@@ -1,10 +1,13 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:-8,k:.90});
 /* ================= el depósito ================= */
 // Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo; RD, su radio interior
 const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.112,RD=.004;
 const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,.0220],[.0795,.0245],[.0700,.0245],[.0700,.0400],[.0648,.0400],[.0594,.0400],[.0350,.0400],[0,.0400]],.0010,80),M.wht,MX(TX,0,0));DEP.done();
-// tubo de salida, con su casquillo en la pared
-const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX);TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,44,{cl:true}),M.bra,m).add(lathe([[.0062,-.0520],[.0110,-.0520],[.0110,-.0420],[.0098,-.0405],[.0062,-.0405]],.0006,44,{cl:true}),M.pla,m).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
+// tubo de salida, de latón torneado, con una brida de goma negra pegada a la pared: su cara de dentro sigue la curva del depósito
+const LAT=mat('#cfb069',.21,.92,{cloud:.2,scr:.35,id:'lat',frag:'{float a=texture2D(tN,vec2(vOP.x*61.,.37)).a,b=texture2D(tN,vec2(vOP.x*9.,.71)).g;roughnessFactor*=.72+.60*a;diffuseColor.rgb*=.93+.10*a+.06*b;}'});
+const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,-.0520],[.0112,-.0520],[.0112,-.0425],[.0100,-.0405],[.0074,-.0402],[.0061,-.0408]],.0007,56,{cl:true}).applyMatrix4(m),p=br.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<XS-.0470)p.setX(i,TX+Math.sqrt(RO*RO-p.getZ(i)**2)+.00005);
+ TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
 glassCyl(new THREE.Group().translateX(TX),RI,RO,YF+.0001,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:2});
@@ -30,5 +33,5 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.05;CAL_T.position.set(.020,
 const JO=boca(SC,V3(XS-.001,YO-.0002,0),{n:110,ond:.55,ord:2}),JI=jet(SC,{r:.0040,n:60,ord:1,ond:.8});
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(GR.M,TAP,CAL);
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpio();reflejoLigero();alcance();

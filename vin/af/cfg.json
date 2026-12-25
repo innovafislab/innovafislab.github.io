@@ -152,10 +152,10 @@
   "name": "flu-liquido-rotacion",
   "view": [
    -0.36,
-   0.27,
-   0.96,
-   0.045,
-   0.225,
+   0.25,
+   0.8,
+   0.055,
+   0.25,
    -0.05
   ],
   "js": "window.__frz=true;__app.setV(8.6);__app.steady();__app.ROT.rotation.y=-.60;",
