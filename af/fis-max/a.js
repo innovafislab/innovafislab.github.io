@@ -29,9 +29,9 @@ varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34
 // El cronómetro, a la derecha de la base, derecho para quien mira; el calibre, a la izquierda y, en el móvil en vertical, delante
 const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(new THREE.Matrix4(),[[-8,32],[-11,47],[1,59],[30,62],[62,53],[88,31],[97,3],[86,-17],[66,-14],[55,7],[48,28],[32,43],[15,45],[8,32]]);{const g=CRO.B.g;SC.remove(g);CRG.add(g)}
 /* ================= la alimentación de la puerta ================= */
-const zR=TBL.z0,ALI=aliP([{ad:MX(.430,0,-.300,0,-2.05),c:[.318,-.070],v:2.15,s:1,gi:.45,L:1.55,red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.610,.0031,-.480],[.590,.0031,-.690],...porBorde(.560,zR,.0029)]}}]);
+const zR=TBL.z0,ALI=aliP([{ad:MX(.430,0,-.300,0,-2.05),c:[.318,-.070],v:2.15,s:1,gi:.45,L:1.55,in:[.42,-.10],red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.610,.0031,-.480],[.590,.0031,-.690],...porBorde(.560,zR,.0029)]}}]);
 /* ================= las dos manos que enrollan la rueda ================= */
-// Cogen los topes del eje, cada una entre el pulgar y el índice, y los hacen rodar. Los antebrazos vienen de delante y de abajo
+// Cogen los topes del eje, cada una con el pulgar por delante y el índice por detrás, atravesados al eje, y los hacen rodar: un dedo hacia arriba y el otro hacia abajo. Los antebrazos vienen de delante y de abajo
 const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,CU2,WR,CAL,MIZ.g,MDE.g,...CRO.t.map(q=>q.g),...ALI.todo);

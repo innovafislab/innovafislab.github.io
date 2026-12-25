@@ -10,5 +10,5 @@ require('./base.js')({p:process.argv[2]||'_fis-max.html'},async({ev,ok})=>{
   const L=o.ds.slice(Math.floor(o.ds.length*.3),Math.floor(o.ds.length*.7));o.giro=L.reduce((x,y)=>x+y,0)/L.length*A.r;o.f=D.f;o.fin=[D.d,D.rot,A.LADO()];delete o.ds;
   A.soltar();n=0;while(!D.med&&n++<20000)A.paso(.002);o.tc=D.tc;return o},[antes,cuando]);
  const E=[[0,'baja'],[1,'sube'],[1,'baja'],[2,'sube'],[2,'baja'],[3,'sube'],[0,'media'],[1,'media']];
- for(const [n,c] of E){const o=await prueba(n,c),L=n%2?-1:1,esp=c==='media'?0:L;ok(`cogida tras ${n} rebotes, ${c==='media'?'en la media vuelta de abajo':'cuando '+c}: se enrolla por ${o.lado>0?'delante':'detrás'}, hacia ${o.giro>0?'un':'otro'} lado`,(!esp||o.lado===esp)&&o.mal===0&&Math.abs(o.giro-o.lado)<.35&&o.saltod<.012&&o.saltor<.8&&o.f===0&&o.fin[0]===0&&o.fin[2]===o.lado&&Math.abs(o.tc-2.4)<4,o)}
+ for(const [n,c] of E){const o=await prueba(n,c),L=n%2?-1:1,esp=c==='media'?0:L;ok(`cogida tras ${n} rebotes, ${c==='media'?'en la media vuelta de abajo':'cuando '+c}: se enrolla por ${o.lado>0?'delante':'detrás'}, hacia ${o.giro>0?'un':'otro'} lado`,(!esp||o.lado===esp)&&o.mal===0&&o.giro*o.lado>.02&&Math.abs(o.giro)<1.05&&o.saltod<.012&&o.saltor<.8&&o.f===0&&o.fin[0]===0&&o.fin[2]===o.lado&&Math.abs(o.tc-2.4)<4,o)}
 });

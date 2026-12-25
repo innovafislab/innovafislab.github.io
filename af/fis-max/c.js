@@ -3,8 +3,8 @@
 const GR=9.80,ACE=GR/(1+HP.Iz/(HP.m*r*r)),FI=2*r,SMIN=.10,SMAX=.55,LAB={c:COD.c||''},SESV=1,gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 // p: parte (0, tiempo; 1, velocidad); s: distancia del deslizador (m); r: 1, suelta; pa: parada; l: cámara lenta
 const initState=()=>({p:0,s:.40,r:0,pa:0,l:0});let S=initState();
-// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos
-const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0},LENTO=.2;
+// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos; kg: qué parte del giro de verdad se ve mientras la enrollan
+const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0,kg:1},LENTO=.2;
 // Los mandos de la puerta y del cronómetro. Sin tocarlos, marcan lo que mide la práctica; al tocarlos, la puerta mide lo que pase a partir de entonces, en el modo que tenga su conmutador, y el cronómetro lo lleva quien lo pulsa. Al volver a empezar, todo vuelve a estar como lo pide la práctica
 const GA=contador('pf',1),CR=cronoV(CRO,'cr',()=>[D.tc,!!D.ma]),libres=()=>{GA.nuevo();CR.libre();D.re=0};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();D.re=1;GA.cero();sig()}
@@ -20,7 +20,9 @@ function cae(dt){const n=10,h=dt/n;if(D.ma)D.tc+=dt;for(let i=0;i<n;i++){
   if(D.d>=LMAX&&D.v>0){D.rot-=g*(LMAX-a)/r;D.d=LMAX;D.pr=0;D.ta=0;D.tw=D.v/r;D.tv=D.v;D.te=D.v<.012?Math.PI/2:Math.PI;D.v=0;continue}
   if(!D.pr&&D.v>0&&D.d<.02){D.d=.02;D.v=0}D.rot-=g*(D.d-a)/r;
   if(D.re){const c=Math.abs(D.d-S.s)<r;if(c!==D.co){D.co=c;if(c)GA.corta();else{GA.abre();if(GA.e.m===1&&GA.e.f&&Math.abs(D.v)>.01)GA.fin(Math.round((FI/Math.abs(D.v)+gauss(.0002))*1000)/1000)}}GA.paso(h)}}}
-const TVU=[.42,1.45]; // lo que se tarda en volver a enrollar el hilo (s): algo fijo y, además, según lo que haya bajado
+const TVU=[.70,1.50]; // lo que se tarda en volver a enrollar el hilo (s): algo fijo y, además, según lo que haya bajado
+// Para recoger todo el hilo en ese tiempo la rueda tendría que dar más de diez vueltas por segundo, y a ese ritmo sus radios engañan al ojo, como las ruedas de los coches en el cine: parece quieta, o que gira al revés. Mientras la enrollan se ve girar a VGI vueltas por segundo, lo que hacen rodar los dedos en cada pasada, y así se distingue hacia qué lado la enroscan. eT: arranca y para poco a poco y, entre medias, va a ritmo constante
+const VGI=1.25,RAM=.16,eT=u=>u<RAM?u*u/(2*RAM*(1-RAM)):u>1-RAM?1-(1-u)**2/(2*RAM*(1-RAM)):(u-RAM/2)/(1-RAM);
 // Las manos sujetan la rueda mientras está arriba, la sueltan abriendo los dedos y vuelven para enrollarla. Se van también para medir el eje con el calibre
 const MQF=.050,ha=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d);
 function manos(dt){const q=D.f>1||D.f===0&&!CM.on&&!(S.r&&D.s===S.s),a=[D.mv,D.mk,D.mq].join();
@@ -32,7 +34,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  if(manos(dt))mv=true;
  // las manos la alcanzan mientras aún se mueve, y la enrollan
  if(D.f===3){cae(dt);mv=true;if(D.mk>=1&&D.mq<=0)enrolla()}
- else if(D.f===2){D.u=Math.min(1,D.u+dt/(TVU[0]+TVU[1]*D.d0/LMAX));D.mt+=dt*3.3;const e=ease(D.u);D.d=D.d0*(1-e);D.rot=-LADO()*D.d/r+D.r0*(1-e);mv=true;if(D.u>=1){D.f=0;D.d=0;D.rot=0;D.r0=0;D.a0=-1}}
+ else if(D.f===2){D.u=Math.min(1,D.u+dt/(TVU[0]+TVU[1]*D.d0/LMAX));D.mt+=dt*2.5*Math.min(1,.25+D.u/RAM,.25+(1-D.u)/RAM);const e=eT(D.u);D.d=D.d0*(1-e);D.rot=-LADO()*D.kg*D.d/r+D.r0*(1-e);mv=true;if(D.u>=1){D.f=0;D.d=0;D.rot=0;D.r0=0;D.a0=-1}}
  // suelta: espera a que la puerta esté en su sitio y a que los dedos se abran
  else if(D.f===0&&S.r&&D.s===S.s){mv=true;if(D.mk<.35||D.mv<.05){D.f=1;D.d=D.v=D.t=D.rot=D.nb=0;D.ta=-1;D.pr=1;D.med=0;D.tc=0;D.ma=1;D.dt=0}}
  if(TEC.paso(dt))mv=true;if(!S.pa&&CR.paso(dt*(S.l&&D.f===1?LENTO:1)))mv=true;
@@ -47,14 +49,15 @@ function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*
  VUE.ne=ne;VUE.z=ZT*Math.cos(a);
  const yp=YS-D.s;if(PUE._y!==yp||PUE._t!==TALL){PUE._y=yp;PUE._t=TALL;PUE.position.y=yp;CU2.position.y=yp;MO.updateMatrixWorld(true);ALI.pon(mul(PUE.matrixWorld,MP_))}
  ponManos();PVG.modo(GA.e.m);LED.set(D.re?GA.txt:D.dt.toFixed(3));CHR.set(CR.txt);haz();if(AUGON)augStep()}
-// los dedos giran con el tope, se abren un poco y vuelven a por él, primero los de una mano y luego los de la otra; la derecha se aparta hacia delante al pasar por la puerta
+// el pulgar, por delante, y el índice, por detrás, hacen rodar el tope: uno baja mientras el otro sube, o al revés si el hilo se enrolla por el otro lado; se abren un poco y vuelven a por él, primero los de una mano y luego los de la otra; la derecha se aparta hacia delante al pasar por la puerta
 const PM_=V3(),PMX=V3(),PMY=V3(),MAP=[[MIZ,-1,0],[MDE,1,.5]];
 function ponManos(){if(D.mv<=.004){MIZ.pon(PM_,1,0);MDE.pon(PM_,1,0);return}
- const y=W.position.y,e=y-PUE.position.y,u=D.f===2?Math.min(1,D.u*9,(1-D.u)*9):0,g=1-(e>0?sst(.070,.1005,e):sst(.066,.104,-e)),fi=28+22*cl((y-.20)/.66,0,1); // fi: cuánto baja el antebrazo (grados): más, cuanto más arriba está la rueda; el derecho, casi nada justo encima de la puerta
- for(const [M,l,f] of MAP){const h=(D.mt+f)%1,q=h<.62?0:(h-.62)/.38,s=q?1-2*ease(q):-1+2*h/.62,z=l>0?g:0,k=D.mk*(1-.45*u*Math.sin(Math.PI*q))*(1-.75*z),d=D.mq,a=(l>0&&e>0?fi*sst(.090,.230,e):fi)*Math.PI/180,sf=Math.sin(a),cf=Math.cos(a);M.ejes(PMX.set(l,0,0),PMY.set(0,-sf,cf));M.pon(PM_.set(l*(.0695+.25*d+.035*z),y-.75*sf*d,cf*d+.136*z),k,D.mv,u*s*LADO())}}
+ // sol: la rueda no ha bajado mucho más que la puerta y la izquierda empieza sola. g: cuánto se aparta la derecha al pasar por la puerta: abre los dedos, saca la mano hacia fuera (t), que el índice va por detrás del tope, y luego hacia delante; al volver, al revés. Lo mismo (d) al llegar y al irse; sale lo justo, para no dar con la varilla ni con la regla. ar: junto al soporte de arriba, las pasadas son más cortas; fi: cuánto baja el antebrazo (grados): más, cuanto más arriba está la rueda; el derecho, casi nada justo encima de la puerta
+ const y=W.position.y,yp=PUE.position.y,e=y-yp,sol=YS-D.d0-yp>-.35,u=D.f===2?Math.min(1,D.u*9,(1-D.u)*9):0,g=e>0?1-cl((e-.070)/.080,0,1):sol?1:1-cl((-e-.176)/.090,0,1),ar=sst(.015,.130,D.d),fi=28+22*cl((y-.20)/.66,0,1),d=D.mq,hac=Math.max(0,d-.016);
+ for(const [M,l,f] of MAP){const h=(D.mt+f)%1,q=h<.62?0:(h-.62)/.38,s=q?1-2*ease(q):-1+2*h/.62,z=l>0?cl((g-.24)/.76,0,1):0,t=cl(Math.max(d/.018,z/.45),0,1),k=D.mk*(1-.45*u*Math.sin(Math.PI*q))*(l>0?1-ease(cl(g/.24,0,1)):1),a=(l>0&&e>0?fi*sst(.090,.230,e):fi)*Math.PI/180+.105*u*s*ar*LADO(),sf=Math.sin(a),cf=Math.cos(a);M.ejes(PMX.set(l,0,0),PMY.set(0,-sf,cf));M.pon(PM_.set(l*(.0695+.0195*ease(t)+.25*Math.max(0,d-.034)),y-.75*sf*hac,(.0062+.0030*t)*ease(cl((t-.09)/.36,0,1))+cf*hac+.136*ease(cl((z-.21)/.79,0,1))),k,l>0&&sol?D.mv*sst(.030,.075,e):D.mv,u*s*(.45+.55*ar)*LADO())}}
 const sig=()=>{mcSync();wSync();invalidate()};
 // Las manos vuelven a enrollar el hilo y la rueda sube; el cronómetro y el contador se ponen a cero. No siempre se gira hacia el mismo lado: hay que seguir enrollándolo por donde ya venga, y eso se invierte cada vez que la rueda llega abajo. Si la cogen justo en la media vuelta de abajo, sin hilo enrollado, por el lado que tenga más cerca. a0: por dónde salía el hilo del eje al cogerla
-function enrolla(){D.a0=D.ta>=0?(LADO()>0?D.ta:Math.PI-D.ta):-1;if(D.ta>Math.PI/2)D.nb++;D.ld=(D.nb+D.ld)%2;D.nb=0;D.ta=-1;D.d0=D.d;D.r0=(()=>{let a=(D.rot+LADO()*D.d0/r)%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a})();D.f=2;D.u=0;D.v=0;D.med=0;D.mt=0}
+function enrolla(){D.a0=D.ta>=0?(LADO()>0?D.ta:Math.PI-D.ta):-1;if(D.ta>Math.PI/2)D.nb++;D.ld=(D.nb+D.ld)%2;D.nb=0;D.ta=-1;D.d0=D.d;D.kg=Math.min(1,2*Math.PI*VGI*(TVU[0]+TVU[1]*D.d0/LMAX)*(1-RAM)*r/Math.max(D.d0,1e-6));D.r0=(()=>{let a=(D.rot+LADO()*D.kg*D.d0/r)%(2*Math.PI);if(a>Math.PI)a-=2*Math.PI;if(a<-Math.PI)a+=2*Math.PI;return a})();D.f=2;D.u=0;D.v=0;D.med=0;D.mt=0}
 function sube(){if(D.f===1)D.f=3;S.r=0;S.pa=0;D.ma=0;D.tc=0;D.dt=0;D.med=D.f===3?1:0;libres()}
 function setS(v){v=cl(v,SMIN,SMAX);if(v===S.s)return;sube();S.s=v;sig()}
 function soltar(){if(CM.on)return;if(S.r)sube();else{libres();S.r=1;S.pa=0;USO.ev('soltar')}sig()}

@@ -2,13 +2,13 @@
 // De la foto del 21 de febrero de 2023: de los bornes, bajo la puerta, salen dos hilos cortos, rojo y negro, a un conector que cuelga; de él baja un solo cable negro, que en la mesa da unas vueltas y llega al adaptador.
 // El cable mide siempre lo mismo: al bajar la puerta sobra más en la mesa y las vueltas se abren; al subirla se cierran.
 const RCA=.0021,herm=(a,u,b,v,n,o)=>{for(let i=1;i<=n;i++){const t=i/n,q=t*t,c=q*t,A=2*c-3*q+1,B=c-2*q+t,C=3*q-2*c,E=c-q;o.push([0,1,2].map(k=>{const x=A*a[k]+B*u[k]+C*b[k]+E*v[k];return k===1?Math.max(RCA,x):x}))}return o},larg=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return l};
-// aliP(o): o.ad, dónde va el adaptador (matriz); o.red, puntos del cable de la red desde el adaptador; o.c, centro de las vueltas [x, z]; o.v, cuántas; o.s, hacia dónde giran (1 o −1); o.L, largo del cable (m); o.hx, giro del cuelgue. pon(M): M, matriz de la puerta. sitio(o2): cambia de sitio (la disposición del móvil)
+// aliP(o): o.ad, dónde va el adaptador (matriz); o.red, puntos del cable de la red desde el adaptador; o.c, centro de las vueltas [x, z]; o.v, cuántas; o.s, hacia dónde giran (1 o −1); o.L, largo del cable (m); o.in, hacia dónde se inclina el conector que cuelga [x, z]. pon(M): M, matriz de la puerta. sitio(o2): cambia de sitio (la disposición del móvil)
 function aliP(o){const A=new Alim(270),n=V3(),X=[];let q=null,cur=null;
  const mk=o=>{const B=new Body(SC),a=adapta(B,o.ad);B.g.userData.noFit=true;cableAt(B,[a.ac,a.acd,...o.red(a)],ME_N,.0029);B.done();return Object.assign({B,a},o)};
  const E={g:A.g,todo:A.todo.map(t=>t.isObject3D?t:t.g),sitios:o.map(mk),
   sitio(i){E.sitios.forEach((s,j)=>{const v=i===j;s.B.g.visible=v;s.B.g.position.y=v?0:-9;s.B.g.updateMatrixWorld(true)});q=E.sitios[i];cur=null},
   pon(M){const y=M.elements[13],k=y.toFixed(5)+q.L;if(cur===k)return;cur=k;
-   const a=V3(0,0,CLR).applyMatrix4(mul(M,pfSock(PFS.mas))),b=V3(0,0,CLR).applyMatrix4(mul(M,pfSock(PFS.men))),c=a.add(b).multiplyScalar(.5);c.y-=.040;const d=V3(.03,-1,-.02).normalize(),CN=CNL-.004,e=[c.x+d.x*CN,c.y+d.y*CN,c.z+d.z*CN],{c:[cx,cz],v,s}=q,D=q.a.dcd,G=q.a.dc,h=V3(cx-e[0],0,cz-e[2]).normalize();
+   const a=V3(0,0,CLR).applyMatrix4(mul(M,pfSock(PFS.mas))),b=V3(0,0,CLR).applyMatrix4(mul(M,pfSock(PFS.men))),c=a.add(b).multiplyScalar(.5);c.y-=.040;const [ix,iz]=q.in||[.03,-.02],d=V3(ix,-1,iz).normalize(),CN=CNL-.004,e=[c.x+d.x*CN,c.y+d.y*CN,c.z+d.z*CN],{c:[cx,cz],v,s}=q,D=q.a.dcd,G=q.a.dc,h=V3(cx-e[0],0,cz-e[2]).normalize();
    // las vueltas, algo ovaladas (ov) y giradas (gi), nunca un círculo de compás
    const ov=q.ov??.80,gi=q.gi??.5,cg=Math.cos(gi),sg=Math.sin(gi),Rb=.042;
    const ruta=r=>{const F=2*Math.PI*v,gp=.0060,hx=h.x*cg+h.z*sg,hz=-h.x*sg+h.z*cg,a0=Math.atan2(-s*hx,s*hz/ov)+s*.12,at=t=>{const R=r-gp*t/(2*Math.PI),f=a0+s*t,x=R*Math.cos(f),z=R*Math.sin(f)*ov,dx=-s*Math.sin(f),dz=s*Math.cos(f)*ov,l=Math.hypot(dx,dz);return [cx+x*cg-z*sg,cz+x*sg+z*cg,(dx*cg-dz*sg)/l,(dx*sg+dz*cg)/l]},u=at(0),p=[e],y1=Rb+RCA;
