@@ -58,7 +58,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const p=Math.round(f('p',0,1,0));S={p,v:Math.round(f('v',0,7,p)),f:f('f',-FMX,FMX,15),r:Math.round(f('r',0,2,1)),x:Math.round(f('x',0,1,0)),u:f('u',0,18,0),i:f('i',0,5,0),o:Math.round(f('o',0,1,1)),g:f('g',0,10,2.6),h:f('h',0,10,5)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.08,.40],T:[.10,.50],P:[-.02,.50]};
+const VW={S:[.08,.40],T:[0,.50],P:[-.02,.50]};
 // los cables con los aparatos separados (cablea, en a.js, los tiende en la disposición del móvil)
 function tiende(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E=EJ.matrixWorld,R=REC.g.matrixWorld,A=AMP.g.matrixWorld,X=v=>PEN.position.x+mm(v),Z=v=>PEN.position.z+mm(v),fx=FUE.g.position.x,fz=FUE.g.position.z,ax=AMP.g.position.x,az=AMP.g.position.z,rx=REC.g.position.x,rz=REC.g.position.z,zb=Z(-64),zf=Z(76),xi=X(TAB[0]),xd=X(TAB[1]),tb=[[xi,xd,YA-mm(HB),zb,zf]],
  U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),{cajas:tb,...o}),rj=mul(F,FUE.mt('rj')),nz=mul(F,FUE.mt('az')),t1=mul(F,FUE.mt('a1')),t2=mul(F,FUE.mt('a2')),fr=mul(E,PB.BRN[0]),fa=mul(E,PB.BRN[1]),mr=mul(E,PB.MOT[0]),ma=mul(E,PB.MOT[1]),
@@ -75,7 +75,12 @@ function tiende(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[[ax+.0690,az-.0520],[ax+.0830,az-.0100],[ax+.0880,rz+.0520]],{ga:2.35,gb:-.95,s:.012});
  PQM.copy(MX(.018,.0065,.031,0,.35)).multiply(MX(0,0,0,0,0,Math.PI/2));
  const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
-function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.083,0);p(FUE.g,.150,-.170);p(REC.g,.183,.158,-Math.PI/2);p(AMP.g,.034,.187);p(CRG,-.130,.165,-.12)}else{p(PEN,.095,0);p(FUE.g,-.262,-.205);p(REC.g,-.156,.118);p(AMP.g,-.310,.128);p(CRG,.300,.172,-.16);tiende();wSync();return}cablea();wSync()}
+// En vertical, los del freno son los de Mecánica (cablea). La alterna y la red van aquí: el cable de la hembrilla de abajo, por dentro, al borne de atrás del rectificador; el de la de arriba, por fuera, al de delante. Así no se cruzan ni pasan por encima de la caja
+function tiendeT(){const r=.0019,F=FUE.g.matrixWorld,R=REC.g.matrixWorld,z0=TBL.z0,fx=FUE.g.position.x,fz=FUE.g.position.z,rx=REC.g.position.x,rz=REC.g.position.z,zm=(fz+rz)/2,U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),o);
+ U(CAB.a1,mul(F,FUE.mt('a2')),mul(R,REC.s.a1),[[fx+.0580,fz+.0640,.0090],[fx+.0660,fz+.1040],[fx+.0800,zm-.0800],[rx+.0340,zm],[rx+.0390,zm+.0850],[rx+.0450,rz-.1080,.0110]],{ga:.10,gb:-1.62});
+ U(CAB.a2,mul(F,FUE.mt('a1')),mul(R,REC.s.a2),[[fx+.0960,fz+.0560,.0090],[fx+.1030,fz+.1000],[fx+.1080,zm-.0800],[rx+.0600,zm],[rx+.0640,zm+.0800],[rx+.0715,rz-.0560],[rx+.0750,rz-.0100,.0110]],{ga:1.15,gb:-2.85});
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
+function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.098,-.045);p(FUE.g,.192,Math.max(-.325,TBL.z0+.275));p(REC.g,.242,.182,-Math.PI/2);p(AMP.g,.092,.210);p(CRG,-.165,.202,-.12)}else{p(PEN,.095,0);p(FUE.g,-.262,-.205);p(REC.g,-.156,.118);p(AMP.g,-.310,.128);p(CRG,.300,.172,-.16);tiende();wSync();return}cablea();tiendeT();wSync()}
 const W3=(x,y,z=0)=>V3(PEN.position.x+mm(x),YA+mm(y),PEN.position.z+mm(z)),ZN=V3(0,0,1);
 // hembrilla del selector que hay en un punto de la fuente (−1, ninguna)
 const henS=h=>{const p=h.point.clone().applyMatrix4(mul(FUE.g.matrixWorld,FUE.F).invert()),x=(p.x*1000+105)-FU.c[0],y=(p.y*1000-11.2)-FU.c[1],r=Math.hypot(x,y);if(p.z<-.004||r<12||r>31)return -1;const i=Math.round((Math.atan2(x,y)/DEG+135)/45);return i>=0&&i<7?i:-1};

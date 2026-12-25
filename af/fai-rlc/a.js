@@ -45,3 +45,5 @@ const PTO=(()=>{const m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:
 const RTC=mesaT(0,0,0,'BOBINA','CONDENSADOR',.150);RTC.userData.noFit=false; // cuenta para el encuadre: el panel no puede taparlo
 /* ================= lo que se mueve ================= */
 mueven(CAJ.S.g);SDA.B.mov=false; // la sonda solo cambia de sitio con la colocación
+// el mueble de la mesa, con sus cajones (fai_mueble.js)
+cajones();

@@ -601,7 +601,11 @@
   ],
   "js": "__app.calienta(1);for(let i=0;i<105;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
-  "crop": [50, 125, 2740]
+  "crop": [
+   50,
+   125,
+   2740
+  ]
  },
  "tfe-stirling": {
   "file": "app-tfe-motor-stirling-2.html",
@@ -618,7 +622,11 @@
   ],
   "js": "for(let i=0;i<200;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
-  "crop": [150, 142, 2560]
+  "crop": [
+   150,
+   142,
+   2560
+  ]
  },
  "met-adi": {
   "file": "app-met-coef-adiabatico.html",
