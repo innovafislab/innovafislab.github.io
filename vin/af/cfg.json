@@ -1237,8 +1237,8 @@
    0.95,
    0.24
   ],
-  "js": "__app.setHora(12);{const e=document.createElement('style');e.textContent='.mar{display:none!important}';document.head.append(e)}",
-  "wait": 7000,
+  "js": "__app.setDia(1);__app.setHora(12);{const e=document.createElement('style');e.textContent='.mar,.dias,canvas.rot{display:none!important}';document.head.append(e)}",
+  "wait": 14000,
   "crop": [
    90,
    190,

@@ -1,10 +1,11 @@
 De dónde salen las imágenes y los mapas de lib/meteo/tierra/ y cómo se hacen (diciembre de 2026)
 
-«Observación con Earth» guarda cinco días. La lista está en dias.json, que es la misma para esta cadena y para la página (monta.py la mete en tierra.js):
-  d, f, n, p   fecha (AAAAMMDD), cómo se escribe, nombre en el selector y al pie de la captura
+«Observación con Earth» se abre en el día de hoy, que no está guardado: lo trae la propia página al abrirse (vivo.js; al final de este archivo). Además guarda cinco días. La lista está en dias.json, que es la misma para esta cadena y para la página (monta.py la mete en tierra.js):
+  d, f, n, p   fecha (AAAAMMDD), cómo se escribe, nombre en el botón de ese día y pie de la lectura
   t            esquina suroeste del recuadro especial de 40° x 30° (un ciclón tropical), si lo hay
   g            hacia dónde gira el globo al elegir el día, si no es España
   s            sitios a los que llevan los enlaces de la guía: longitud, latitud y distancia
+  h            hora UTC a la que se abre
   dec, eot     declinación del Sol y ecuación del tiempo a las 12 UTC (astro.py)
   ec           día de eclipse: polinomios de la posición del Sol y de la Luna alrededor de las 18 UTC (astro.py)
 
@@ -31,6 +32,8 @@ Para cada día:
   python3 saca.py        nub-*.webp, nieve.webp, luces-t.webp y flujo.bin (el movimiento de las nubes entre horas)
   python3 mapas.py       superficie-HH.bin, perfiles-HH.bin, altura-HH.bin y mov.bin (el movimiento de los mapas)
 
+La foto del botón de cada día es mini.webp, en su carpeta: 352 x 240 puntos, una captura de la propia página en lo que lo hace especial.
+
 lib.py: lo común, y las peculiaridades de algunos días (HUECO: horas sin imagen; ECLIPSE: horas en que la sombra de la Luna oscurece la imagen). est.py: abre los discos. flujo.py: movimiento entre dos imágenes. flujo_mapas.py: entre dos mapas, siguiendo el centro de cada borrasca.
 
 Dos cosas que costó ver:
@@ -38,3 +41,24 @@ Dos cosas que costó ver:
 - mov.bin va de 180° O a 180° E, y los campos del GFS, de 0° a 360°.
 
 EUMETView guarda el GeoColour de Meteosat-12 desde el 23 de septiembre de 2024, y la térmica mundial, desde junio de 2021. El GFS de AWS, desde 2021.
+
+El día de hoy (vivo.js, vivo_hilo.js y redes.json)
+
+Al abrirse, la página pregunta a EUMETView cuál es la última imagen y de ahí saca la hora: no depende del reloj del ordenador. La hora 0 es la de 24 horas antes, en un múltiplo de tres, y la última, 24, 25 o 26. Después pide las imágenes y los mapas, según hacen falta:
+- Meteosat (mtg_fd:rgb_geocolour), la térmica mundial (mumi:worldcloudmap_ir108) y la de color natural (mumi:wideareacoverage_rgb_natural). Una red neuronal pequeña, en la tarjeta gráfica, las convierte en la opacidad de las nubes, que es lo mismo que llevan los días guardados. La red A mira la de Meteosat; la B, las otras dos.
+- El GFS de cada medio grado (pgrb2.0p50), campo a campo, con peticiones por trozos: el índice (.idx) dice en qué bytes está cada uno. Para cada hora, la pasada más reciente que ya esté publicada. vivo_hilo.js descifra el GRIB2; comprobado con eccodes, da exactamente lo mismo.
+- El movimiento de las nubes entre dos imágenes también se calcula en ese hilo, con el método de flujo.py simplificado.
+Todos los ordenadores piden las mismas direcciones, así que en una clase casi todo sale de la caché de EUMETView. Ese servicio admite unas 20 peticiones seguidas de imágenes nuevas y después las retrasa un segundo.
+Si no contestan los satélites, los mapas funcionan; si no contesta la NOAA, las imágenes también. Sin conexión lo dice en la hoja del calendario y lo vuelve a intentar cada 12 segundos.
+
+Cómo se hicieron las redes (carpeta red/). Aprenden de los cinco días guardados: lo que ven es la imagen, el suelo despejado, el Sol y lo que hay alrededor; lo que tienen que dar, la opacidad que se sacó con mundo.py, junta.py y cerca.py. Solo hay que rehacerlas si cambian el suelo, esas opacidades o las capas de EUMETSAT.
+  export TRABAJO=/home/claude/tmp/dias RED=/home/claude/tmp/red     (con los cinco días ya hechos en TRABAJO)
+  DIA=AAAAMMDD python3 red/disco.py    cinco veces: la opacidad del disco de Meteosat de cada día
+  python3 red/natural.py               imágenes de color natural de los cinco días
+  python3 red/datos.py; python3 red/datosb.py       los puntos de los que aprenden
+  python3 red/entrena.py A 32 16 30000 '' $RED/A.json;  python3 red/entrena.py B 32 16 30000 '' $RED/B.json
+  python3 red/mira.py $RED/A.json $RED/B.json AAAAMMDD 0 12      para compararlas con el mapa bueno
+  python3 red/pesa.py $RED/A.json $RED/B.json redes.json
+rasgos.py calcula lo que ve la red igual que los programas RA y RB de vivo.js: si se cambia uno, hay que cambiar el otro.
+
+Pruebas: af/t/met-ear_hoy.js (el día de hoy), met-ear_beh.js (los días guardados) y met-ear_tac.js (móvil). Lo que la página pide fuera lo sirve met-ear_red.js.
