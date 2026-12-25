@@ -2131,7 +2131,8 @@ function ayMonta(Z,o={}){const AP={},L={},VI={},TR={},N=AYZ.nombres(),b=q=>({es:
   if(q.v)e.v=()=>{const v=q.v();return Array.isArray(v)?LNG.t(...v):v};if(z.n)e.n=z.n;if(z.s)VI[id]=z.s;
   if(z.sol){e.sol=true;e.z=z.sol;e.p=SC}else{const T=[];for(const n of N)if(M.some(m=>n===m||en&&!z.m&&n.startsWith(m+'.'))&&!(z.no||[]).includes(n))T.push(...AYZ.trozos(n));if(!T.length)console.warn('ayuda: '+id+' no tiene piezas');TR[id]=T;e.p=[...new Set(T.map(t=>t[0]))];if(z.z)e.z=z.z}
   if(en)Object.assign(AP[id],e,{n:AP[id].n});else L[id]=e}
- const A=ayuda({AP,L});for(const id in TR){const q=A.I[id];q.tr=[0,0,0];Object.defineProperty(q,'TR',{get:()=>TR[id],set(){}})}
+ // tfe_ayu.js recorta el aro con un mueble tan ancho como el tablero, pero el armario va metido hacia dentro: a la regla que está de pie en el suelo le quitaba media base. SCN.hole, puesto un momento, lo apaga
+ const ho=SCN.hole;SCN.hole=ho||true;const A=ayuda({AP,L});SCN.hole=ho;for(const id in TR){const q=A.I[id];q.tr=[0,0,0];Object.defineProperty(q,'TR',{get:()=>TR[id],set(){}})}
  {const f=HL.show;HL.show=k=>f(A.on&&o.hl&&o.hl[k]||k)}
  let t0=0,s0='';{const f=insDraw;insDraw=(...a)=>{const g=A.on&&VI[A.act];if(g){const s=A.act+g(),t=performance.now();if(s!==s0&&t-t0>40){t0=t;s0=s;A.rehaz()}}return f(...a)}}
  // con una ventana de medir abierta, tampoco se ve el texto
