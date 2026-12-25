@@ -1,4 +1,4 @@
-/* ================= baño termostático, soporte con dos termómetros y termómetro digital (Introducción a la experimentación) ================= */
+/* ================= baño termostático, soporte con dos termómetros y termómetro digital (Contraste de un termómetro) ================= */
 // Usa jet.js, vas.js, phy.js, fino.js, met_piezas.js y met_vidrio.js. La cuba y el termostato son el mismo aparato que en «Temperatura y densidad de los líquidos» (af/den): el dibujo es una copia de aquel
 // Medidas (m): BCX, BCZ, centro de la cuba; BHX y BHZ, mitades del hueco; BT, pared; BY0, fondo; BH, borde; YB, nivel del agua; TMX, TMZ, eje del termostato; RSE, radio del serpentín
 const BCX=-.036,BHX=.076,BHZ=.146,BCZ=.028-BHZ,BT=.005,BY0=.0065,BH=.150,YB=.1210,TMX=BCX-.008,TMZ=BCZ-.076,RSE=.0400;

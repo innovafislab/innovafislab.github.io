@@ -39,7 +39,7 @@ function sesLoad(s,x,f){if(!(x.T0>20&&x.T0<23&&Math.abs(x.a-1)<.04&&Math.abs(x.b
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.38,.27],T:[-.38,.27],P:[-.38,.24]};
-function layout(){const k=TALL?'T':'S',[x,z,g]=LAY[k].d;GDI.position.set(x,0,z);GDI.rotation.y=g;for(const j in CAB)CAB[j].g.visible=j===k}
+function layout(){const k=TALL?'T':'S',[x,z,g]=LAY[k].d;GDI.position.set(x,0,z);GDI.rotation.y=g;for(const j in CAB)CAB[j].g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(TVI.B.g)}
 const punta=()=>V3(0,TVI.y(marca(S.Tv)),0).applyMatrix4(TVI.g.matrixWorld);
 // el mando se gira arrastrándolo alrededor; al tocar un número de su escala, va a él
 const NZ=V3(0,0,1),angM=p=>[Math.atan2(p.x-TKN.position.x,p.y-TKN.position.y)/DEG,Math.hypot(p.x-TKN.position.x,p.y-TKN.position.y)],PaA=v=>-135+270*(v-PMI)/(PMA-PMI),AaP=a=>PMI+(PMA-PMI)*(a+135)/270,vMan=()=>[V3(TMX,PNY,TMF),.30,-.1,.10];

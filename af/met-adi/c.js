@@ -57,7 +57,7 @@ const lugar=u=>{const [x,z]=SIM(),b=GO.worldToLocal(V3(x,.0002,z)),y=YV+OS.y;ret
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.05,.34],T:[.02,.50],P:[-.05,.32]};
 const LK=()=>TALL?'T':'S';
-function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);CM.sync();if(CM.u[0]>0)CIL.position.copy(lugar(CM.u[0]))}
+function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);CM.sync();if(CM.u[0]>0)CIL.position.copy(lugar(CM.u[0]))}
 // la cara de la barrera se lee desde el otro lado del tubo, por encima
 const vBar=()=>[V3(0,YB,-.040).applyMatrix4(GO.matrixWorld),.33,Math.PI+GO.rotation.y-.10,.92],vCr=()=>[GCR.position.clone().add(V3(0,.015,0)),.28,LAY[LK()].c[2],.95];
 // el tornillo de la válvula: se gira arrastrándolo en círculo
