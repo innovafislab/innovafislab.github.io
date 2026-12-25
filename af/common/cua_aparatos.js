@@ -116,7 +116,7 @@ function nuezGR(B,dz){const N=CU.nuz,b=(x0,x1,y0,y1,z0,z1)=>B.add(rbox(x1-x0,y1-
  const zb=dz-.0260;b(-.0150,.0170,-.0260,.0150,dz+.0050,-.0120);b(-.0150,.0170,-.0260,-.0170,zb-.0080,-.0120);b(-.0150,.0170,-.0260,.0170,zb-.0080,zb);B.add(G_ROS(.0420),CU.tor,mul(MX(.0010,0,dz-.0052),MX(0,0,0,-Math.PI/2)));pal(mul(MX(.0010,0,dz-.0490),MX(0,0,0,0,-Math.PI/2)))}
 CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});CU.lve=mat('#1c5c22',.25,0,{id:'lve',frag:'totalEmissiveRadiance+=vec3(.02,.40,.04);'}); // piloto verde, apagado y encendido
 // rótulo grabado en la mesa, junto a un aparato: qué mide
-const rotMesa=(B,x,z,a,l1,l2,id)=>cuRot(B,.120,.030,16,(c,w,h)=>{const f=(d,q)=>{c.fillStyle=q;cuT(c,l1,w/2,12+d,9.4,'center',700);cuT(c,l2,w/2,23+d,7.6,'center',600)};f(.28,'rgba(255,255,255,.40)');f(0,'rgba(38,44,50,.74)')},'me'+id,MX(x,.0004,z,-Math.PI/2,a));
+const rotMesa=(B,x,z,a,l1,l2,id)=>cuRot(B,.120,.030,16,(c,w,h)=>{const f=(d,q)=>{c.fillStyle=q;cuT(c,l1,w/2,12+d,9.4,'center',700);cuT(c,l2,w/2,23+d,7.6,'center',600)};f(.28,'rgba(255,255,255,.30)');f(0,'rgba(32,36,41,.86)')},'me'+id,MX(x,.0004,z,-Math.PI/2,a));
 /* ----- polímetro digital de 3½ cifras: 95 × 179 × 37 mm, de pie sobre su apoyo ----- */
 // Selector: [símbolo, función, [[rótulo, alcance, unidad, decimales, escala], …]]
 const PDI=(G=>{const n=G.reduce((u,q)=>u+q[2].length,0),k=G.length,st=360/((n-k)+1.6*k),out=[];let an=-(G[0][2].length-1)*st/2;G.forEach(([sym,fn,L],gi)=>{for(const [lab,rg,un,dec,sc] of L){out.push({id:fn+lab,lab,an,fn,rg,un,dec,sc,gi,sym});an+=st}an+=.6*st});out.st=st;return out})

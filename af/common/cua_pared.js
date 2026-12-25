@@ -6,7 +6,7 @@ const PARED=(()=>{if(!HQ||!CUBO)return null;const P=Object.assign({x:-.06,an:.62
  pasos=(A,a,b,Z,p)=>{const L=[];for(let v=a,q=p;v>A+.02;){q*=1.6;v=Math.max(A,v-q);L.unshift(v)}const n=Math.round((b-a)/p);for(let i=0;i<=n;i++)L.push(a+(b-a)*i/n);for(let v=b,q=p;v<Z-.02;){q*=1.6;v=Math.min(Z,v+q);L.push(v)}return L},
  xs=pasos(X0,Math.max(X0,TBL.x0-.25),Math.min(X1,TBL.x1+.25),X1,.040),ys=pasos(Y0,-.16,.88,Y1,.040),nx=xs.length,ny=ys.length,V=[],N=[],I=[];
  for(const y of ys)for(const x of xs){V.push(x,y,z);N.push(0,0,1)}for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;I.push(a,a+1,a+nx,a+1,a+nx+1,a+nx)}
- const OSC='D*=mix(.38,1.,smoothstep(.15,1.,uRoom));',COL='#dedac8',pa=mat(COL,.6,0,{nocast:true,id:'paneles',uv:true}),pe=mat('#141517',.42,0,{nocast:true,id:'perfil',cu:OSC}),
+ const OSC='D*=mix(.38,1.,smoothstep(.15,1.,uRoom));',COL=MESA.pared||'#dedac8',pa=mat(COL,.6,0,{nocast:true,id:'paneles',uv:true}),pe=mat('#141517',.42,0,{nocast:true,id:'perfil',cu:OSC}),
  // el hueco de cada toma se calcula por dentro, con su fondo, sus dos agujeros y las dos lengüetas de tierra: q, el punto del borde; v, hacia dónde se mira
  C=P.t.flatMap(([x,y])=>[-1,1].map(s=>'vec2('+f(x+s*.0405)+','+f(y)+')')),
  to=mat('#f3f2ed',.34,0,{nocast:true,id:'toma',cu:OSC+(C.length?`if(oN.z>.5){const vec2 cT[${C.length}]=vec2[${C.length}](${C.join(',')});vec3 v=normalize(vWP-cameraPosition);for(int i=0;i<${C.length};i++){vec2 q=vWP.xy-cT[i];if(dot(q,q)<.0198*.0198){const float R=.0198,H=.0165;float t=H/max(-v.z,.04),a=max(dot(v.xy,v.xy),1e-6),b=dot(q,v.xy),w=max(fwidth(q.x)+fwidth(q.y),1e-6)*.7+.00005;vec2 p=q+v.xy*t;vec3 g;if(dot(p,p)<R*R){float l=length(p),h=min(length(p-vec2(.0095,0.)),length(p+vec2(.0095,0.)));g=vec3(mix(1.,.05,smoothstep(.0027+w,.0027-w,h)),.62*(1.-.45*smoothstep(R*.55,R,l))*(.86-.14*p.y/R),0.);}
@@ -25,7 +25,7 @@ if(b<.03)k=exp(-max(b,0.)*(d<0.?143.:286.))*(d<0.?.45:.30);
 ${P.t.map(t=>'{vec2 c=max(abs(vP.xy-vec2('+f(t[0])+','+f(t[1]-.003)+'))-vec2(.0800,.0390),0.);if(max(c.x,c.y)<.025)k=max(k,exp(-length(c)*182.)*.42);}').join('')}
 if(x<.0060+w){float q=max(.0011,.5*w);A=mix(A*(1.-.22*smoothstep(.0035,.0011,x)*min(1.,.0035/w)),vec3(.0070),clamp((q-x)/w+.5,0.,1.)*min(1.,.00125/q));}
 vec3 L=E*A*(1.-k),v=normalize(vP-cameraPosition);float F=1.-clamp(-v.z,0.,1.);F*=F*F*F*F;L=L*(.964-.45*F)+E*.0085;if(F>.004)L+=(textureLod(tEC,vec3(v.xy,-v.z),5.).rgb*(.036+.45*F)-E*.0085)*smoothstep(.004,.05,F)*(1.-k);
-gl_FragColor=vec4(cuT((cuOsc(L,uRoom,.38)+vF*A*((1.-k)*uRoom))*uPk),1.);}`});
+gl_FragColor=vec4(cuT((cuOsc(L,uRoom,${f(MESA.oscP||.38)})+vF*A*((1.-k)*uRoom${MESA.briP?'*mix('+f(MESA.briP)+',1.,smoothstep(.15,1.,uRoom))':''}))*uPk),1.);}`});
  // si en el montaje hay una lámpara (cua_foco.js), también le llega su luz
  mt.onBeforeCompile=s=>{if(!CUSH.foco())return;Object.assign(s.uniforms,FOCO.u);s.vertexShader=s.vertexShader.replace('/*F*/','uniform sampler2D tVF;uniform vec3 uFc;').replace('/*L*/','vF=uFc*texelFetch(tVF,lz(i),0).r;')};
  g.children.find(e=>e.isMesh&&e.material===pa).material=mt;
