@@ -2618,7 +2618,7 @@ DESK.more=()=>LK==='T'?[RT.dv,RT.de].flatMap(q=>{q.updateMatrixWorld();return [-
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['ban',BNC],['dv',DV],['de',DE],['fa',FTE]])o.sit(...L[k]);ponPlaca();for(const [,k] of QUI)cable(k);cable('C');HR.set('R',...redA(FTE.red(),L.red[0],L.red[1]));
  for(const [k,o] of[['dv',DV],['de',DE]]){const a=o.g.rotation.y,q=LK==='T'?RTT[k]:RTP[k],p=hacia(o.W,q[0],0,q[1]);rotula(RT[k],(LK==='S'&&ANCHA()?RTW[k].map(([x,z,e])=>[x,z,a,e]):[]).concat([[p.x,p.z,a,LK==='T'?1.25:1]],LK==='S'&&k==='de'?[[.032,.155,a,1]]:[]))}}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[.04,.46],T:[.04,.60],P:[.04,.42]};
+const VW={S:[.04,.46],T:[0,.60],P:[0,.42]};
 function applyState(){FTE.V.forEach((v,i)=>v.pon(S.u[i]));FTE.pon(S.on);CMP.Z.pon(S.zero);pilotos();WV=solve().fm?1:0;CMP.vel(WV);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});ponPlaca();if(LK)cable('C');if(AUGON)augSync();mide();invalidate()}
 function paso(dt){return rueda(dt)}
 // más líneas, y más marcadas, cuanto mayor es el campo; la carga de las placas también crece con él
