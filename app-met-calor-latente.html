@@ -807,11 +807,12 @@ function tableClamp(B,x,zf,th,o={}){const w=.030,d=.030,z0=zf+d/2+.0024,yT=.020;
 // cable: puntos por los que pasa, con curvas suaves
 // un cable tendido sobre la mesa se apoya en ella: la curva nunca baja de su propio radio mientras está encima del tablero (o: libre, para los que no)
 class PathM extends Path3{constructor(p,r){super(p);this.r=r}getPoint(t,o){const q=super.getPoint(t,o),h=SCN.hole;if(this.r&&q.y>-.02&&q.x>TBL.x0&&q.x<TBL.x1&&q.z>TBL.z0&&q.z<TBL.z1&&!(h&&q.x>h[0]&&q.x<h[1]&&q.z>h[2]&&q.z<h[3]))q.y=Math.max(q.y,this.r);return q}}
+// SCN.fuera(p, r): si la práctica tiene otro obstáculo (una canaleta), saca de él el punto p del eje de un cable de radio r
 // Un cable no puede doblarse en ángulo: el trazado se relaja, con los extremos quietos, hasta que ninguna curva es más cerrada de lo que permite su grosor (o.s: cuánto, en metros)
 function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.round(L/.0030))),h=SCN.hole,q=c.getSpacedPoints(n),m=q.length,w=q.map((_,i)=>{const d=Math.min(i,m-1-i)*L/n;return sst(.004,.030,d)}),K=Math.round(2*Math.pow((o.s??(.0045+r*2.6))/(L/n),2)),e=r+.0003,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012;
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
- for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0)fuera(q[i]);a=b}}
+ for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
  return new THREE.CatmullRomCurve3(q)}
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
@@ -1803,9 +1804,8 @@ const G_MP1=lathe([[0,.0002],[.0081,.0002],[.0080,.0016],[.0070,.0136],[0,.0136]
 function mandoG(O,F,x,y,o={}){const g0=new THREE.Group(),g=new THREE.Group(),m=mul(F,MX(x,y,0)),I=new THREE.Matrix4(),e=new THREE.Matrix4().makeScale(o.k||1,o.k||1,1);O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});if(o.dib)o.dib(B,e);else B.add(G_MP1,ME.neg,mul(e,AZ)).add(G_MP2,MTA,mul(e,AZ)).add(rbox(.0008,.0050,.0004,.0001,.01),M.blk2,mul(e,MX(0,.0036,.0153))).add(rbox(.0009,.0008,.0118,.0002,.01),M.wht,mul(e,MX(0,.00762,.0076,.084)));B.done();
  const K=Object.assign({a0:-135,a1:135,v0:0,v1:1,rd:.021},o,{B,g,O});K.an=v=>K.a0+(K.a1-K.a0)*(v-K.v0)/(K.v1-K.v0);K.va=a=>K.v0+(K.v1-K.v0)*(a-K.a0)/(K.a1-K.a0);K.pon=v=>{g.rotation.z=-K.an(v)*DEG};K.N=()=>rumbo(mul(O.W,F),0,0,1);K.ang=p=>{I.copy(mul(O.W,m));if(I.invert)I.invert();else I.getInverse(I.clone());const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]};
  const d=new THREE.Mesh(new THREE.CircleGeometry(K.rd,36),new THREE.MeshBasicMaterial({visible:false}));d.position.z=.0040;d.userData={pick:true,noFit:true};g0.add(d);K.d=d;if(typeof MANDOS==='object')MANDOS.push(K);return K}
-// manejarlo: arrastrar alrededor, la rueda (cada muesca, un paso; seguidas, cada vez más) o tocar en su escala. c: get, set, p: paso de la rueda, r: redondeo al tocar
-function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.min(K.v0,K.v1),Math.max(K.v0,K.v1));KEYS[k]={wheel(q,h,e){c.set(lim(c.get()+q*c.p*ruedaGan(e,q,1.22,c.mx||24)))},
- grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],s=K.an(c.get());const A=Math.min(K.a0,K.a1),B=Math.max(K.a0,K.a1);return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,A,B);c.set(K.va(s))}}},
+// manejarlo: arrastrar alrededor o tocar en su escala; la rueda del ratón no lo mueve. c: get, set, r: redondeo al tocar
+function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.min(K.v0,K.v1),Math.max(K.v0,K.v1));KEYS[k]={grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],s=K.an(c.get());const A=Math.min(K.a0,K.a1),B=Math.max(K.a0,K.a1);return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,A,B);c.set(K.va(s))}}},
  tap(h){const [a,d]=K.ang(h.point);if(d>.0095&&a>K.a0-12&&a<K.a1+12)c.set(lim(Math.round(K.va(cl(a,K.a0,K.a1))/c.r)*c.r))},dbl}}
 // piloto: dos piezas, encendido y apagado, y se ve una de las dos; gm: su forma, si no es redondo
 const piloto=(O,m,on,off,r=.0021,gm=null)=>{const L=[on,off].map(mt=>{const g=new THREE.Group();O.g.add(g);const B=new Cuerpo(g,{quieto:true});B.add(gm||cyl(r,-.0004,.0014,.0006,18),mt,gm?m:mul(m,AZ));B.done();return g});return v=>{if(L[0].visible===!!v&&L[1].visible===!v)return;L[0].visible=!!v;L[1].visible=!v}};
@@ -2240,21 +2240,15 @@ const AYA={},AYL={},ayN=d=>Array.isArray(d)?d.map(ayN):d.replace(/(\d) (?=\d{3}(
  ayApa=(id,n,p,d,o)=>{AYA[id]=Object.assign({n,p,d:ayN(d)},o)},ayPar=(id,a,t,d,o)=>{AYL[id]=Object.assign({a,t,d:ayN(d)},o)},
  ayZ=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(x0/1000,x1/1000,y0/1000,y1/1000,z0/1000,z1/1000,en,m), // una caja, en milímetros
  aySN=f=>()=>f()?'SÍ':'NO';
-/* ----- termómetro de vidrio (termoV). id: su clave; TV: el termómetro. o: n, su nombre; d, qué mide aquí y para qué; dep, qué toca su depósito; e, hasta dónde llega la parte que explica la escala (mm sobre el cero): por encima sale el texto del termómetro. Pasa por delante del vidrio o del agua en que está metido ----- */
-function ayTer(id,TV,o={}){const c=(a,b)=>ayZ(-6,6,a,b,-6,6),y0=TV.y(0)*1000,p=[TV.B];AYA[id]={n:o.n||'Termómetro',p,pr:1,d:ayN(o.d||'Mide la temperatura.')};
- if(o.dep)ayPar(id+'_dep',id,'Depósito',o.dep,{z:c(-1,15),n:1});
- ayPar(id+'_esc',id,'Escala','Tiene una raya por grado. Se lee con el ojo a la altura de la columna: desde más arriba o más abajo sale otro valor.',{z:c(y0-15,y0+(o.e||180)),n:1})}
-/* ----- polímetro (met_pol.js). o: n, qué polímetro es; d, qué mide aquí y para qué; s: en qué posición tiene que estar y por qué; b: {borne: texto}, los que se usan; p, piezas a mayores (clavijas que van aparte) ----- */
-function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),z=(...b)=>ayZ(...b,O.g,F),q=PO,b=o.b||{},NO_='En esta práctica no se usa.';ayApa(k,o.n,M,o.d);
+/* ----- termómetro de vidrio (termoV): una sola explicación. id: su clave; TV: el termómetro. o: n, su nombre; d, qué mide aquí y para qué. Pasa por delante del vidrio o del agua en que está metido ----- */
+function ayTer(id,TV,o={}){AYA[id]={n:o.n||'Termómetro',p:[TV.B],pr:1,d:ayN(o.d||o.dep||'Mide la temperatura.')}}
+/* ----- polímetro (met_pol.js). o: n, qué polímetro es; d, qué mide aquí y para qué; s: en qué posición tiene que estar y por qué; t: para qué sirven aquí sus teclas; b: {borne: texto}, solo si en la práctica importa cuál es; p, piezas a mayores (clavijas que van aparte) ----- */
+function ayPol(O,o){const k=O.k,F=O.F,M=[O.g].concat(o.p||[]),b=o.b||{};ayApa(k,o.n,M,o.d);
  ayPar(k+'_sel',k,'Selector',o.s||'Elige qué mide el polímetro y hasta qué valor.',{p:k+'s',v:()=>{const p=O.p();return p.sy+' '+p.lab}});
- ayPar(k+'_h',k,'Retener','Deja fija la lectura para anotarla con calma. Hasta que se pulsa otra vez, el número no cambia, aunque cambie lo que se mide.',{p:k+'h',v:aySN(()=>O.ret)});
- const bo=(j,n,d)=>{const x=q.J[j]*1000;ayPar(k+'_b'+j,k,n,b[j]||d,{p:M,z:z(x-8.9,x+8.9,8,34,-2,40)})};
- bo('V','Borne V·Ω','Aquí llega uno de los dos cables. La tensión se mide entre este borne y COM.');bo('COM','Borne COM','Aquí llega el otro cable. Si se cambian los dos entre sí, sale el mismo número con signo menos.');
- bo('10A','Borne de 10 A',NO_);bo('mA','Borne de miliamperios',NO_)}
-/* ----- cronómetro (cronoA). d: qué se cronometra y para qué; m: cuándo se pone en marcha y se para ----- */
-function ayCro(C,d,m){ayApa('cro','Cronómetro',[C.B,...C.bt.map(b=>b.B)],d);const t=(i,n,x)=>ayPar('cro_'+i,'cro',n,x,{p:'crb'+i});
- t(1,'Marcha y paro',m||'Pone en marcha la cuenta y la para.');
- t(0,'Parcial y puesta a cero','En marcha, deja fijo el número para anotarlo, y la cuenta sigue por dentro. Parado, vuelve a cero.');t(2,'Hora','En esta práctica no se usa. Pasa del cronómetro a la hora del día.')}
+ ayPar(k+'_tec',k,'Teclas',o.t||'La única que puede hacer falta es «Retener», que deja fija la lectura para anotarla con calma.',{p:[k+'p',k+'h',k+'l']});
+ for(const j in b){const x=PO.J[j]*1000;ayPar(k+'_b'+j,k,{V:'Borne V·Ω',COM:'Borne COM','10A':'Borne de 10 A',mA:'Borne de miliamperios'}[j],b[j],{p:M,z:ayZ(x-8.9,x+8.9,8,34,-2,40,O.g,F)})}}
+/* ----- cronómetro (cronoA): una sola explicación. d: qué se cronometra y para qué ----- */
+function ayCro(C,d){ayApa('cro','Cronómetro',[C.B,...C.bt.map(b=>b.B)],d)}
 /* ----- foco e interruptor (met_foco.js). C: los cuerpos de sus cables; o: d, qué hace aquí; on(), si luce ----- */
 function ayFoc(F,W,C,o){ayApa('foc','Foco',[F.B,F.Q,F.P],o.d);const c=(a,b,r)=>zCil('z',a,b,r,0,0,F.B);
  ayPar('foc_bom','foc','Bombilla','Dentro hay un hilo de wolframio que la corriente pone a unos 2500 °C. Menos de una décima parte de lo que emite es luz visible; casi todo es radiación infrarroja, que no se ve, pero calienta.',{p:[F.B],mat:[FOM.bom,FOM.esp]});
@@ -2469,7 +2463,7 @@ let zb=null;function zoomTo(key,tg,d,a,e){const cT=fly?fly.b.tg:TG,cD=fly?fly.b.
 
 /* ================= vistas de frente y recuadros ================= */
 const DARK=new THREE.Color(0x050608),PAG=new THREE.Color(dk()?'#0f141a':'#ffffff'),CLARO=new THREE.Color(dk()?'#9aa1a8':'#e9ebea');WET.u.uCB.value.copy(PAG);
-function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off||el.closest('.tapado'))return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
+function rectIn(el,br,b=0){const r=el.getBoundingClientRect();if(el._off)return {el,x:0,y:0,w:0,h:0};return {el,x:Math.round(r.left-br.left)+b,y:Math.round(r.top-br.top)+b,w:Math.round(r.width)-2*b,h:Math.round(r.height)-2*b}}
 // vista sin perspectiva: un milímetro mide lo mismo en toda la imagen. cen: punto al que mira; dir: hacia dónde mira; up: arriba; sx: metros a lo ancho; pl: distancia delante y detrás del punto que se dibuja
 const OCAM=new THREE.OrthographicCamera(-1,1,1,-1,.01,2);
 function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);if(q.w<20||q.h<14)return;{const i=INS.L.length,r=INS.P[i];if(HQ&&r&&r.w===q.w&&r.h===q.h&&(i+INS.n)%2){r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);INS.f=true;return}}const zr=q.el&&q.el._rz;if(zr&&zr.z>1){cen=cen.clone().addScaledVector(dir.clone().cross(up).normalize(),zr.x*sx).addScaledVector(up,-zr.y*sx*q.h/q.w);sx/=zr.z}
@@ -2973,34 +2967,27 @@ S=initState();
  ayPar('vde','cal','Vaso de dentro','En él se funde el hielo y después se calienta el agua. El vaso se calienta con ella, y se queda con una pequeña parte del calor de la resistencia.',{sol:true,z:zCil('y',.0066,.1146,.0396,0,0,GK)});
  ayPar('hie','cal',['Hielo y agua','Agua del hielo'],['Es lo que se estudia. Mientras quede hielo, el calor de la resistencia se emplea en fundirlo, y la mezcla sigue a 0 °C. Cuanto mayor es el calor latente, más tarda en fundirse todo. Está picado para que se funda por igual.','Todo el hielo se ha fundido: acaba la primera parte de la práctica. Ahora el calor de la resistencia sube la temperatura del agua, y lo deprisa que sube depende de su calor específico.'],{sol:true,z:zCil('y',.0090,.0480,.0371,0,0,GK),i:()=>S.i>0?0:1,si:HV});
  const m=MX(BKX,0,BKZ,0,BKA);
- ayPar('blo','cal','Bornes de la resistencia','Por uno entra la corriente que calienta la resistencia, y por el otro sale.',{p:[TAR],z:ayZ(-30,30,132.8,185,-20,20,undefined,m)});
  ayPar('var','cal','Varillas de latón','Llevan la corriente hasta la resistencia, en el fondo del vaso. Son gruesas para que casi no se calienten: el calor tiene que salir abajo, dentro del agua.',{p:[TAR],z:[-9.5,9.5].map(x=>ayZ(x-3.6,x+3.6,21.8,132.8,-3.6,3.6,undefined,m)),n:1});
  ayPar('res','cal','Resistencia','Da el calor que funde el hielo y, después, calienta el agua. Toda la energía eléctrica que recibe se convierte en calor: en cada segundo, <i>V</i>·<i>I</i> julios. Está siempre bajo el agua, para que todo ese calor se quede en ella.',{p:[TAR],mat:CS.hil,n:1});
  ayPar('agi','cal','Agitador','Mezcla el agua y el hielo para que todo esté a la misma temperatura. Hay que agitar antes de cada lectura: con la mezcla quieta, el termómetro marca la del agua que lo rodea, que no es la del resto.',{p:[GA],n:1})}
-ayTer('ter',TER,{e:85,d:'Mide la temperatura de la mezcla, que se anota cada dos o tres minutos. Dice en qué parte de la práctica se está: mientras se funde el hielo marca 0 °C, y cuando se ha fundido todo, empieza a subir.'});
+ayTer('ter',TER,{d:'Mide la temperatura de la mezcla, que se anota cada dos o tres minutos. Dice en qué parte de la práctica se está: mientras se funde el hielo marca 0 °C, y cuando se ha fundido todo, empieza a subir.'});
 /* ----- la balanza y el vaso del hielo ----- */
 ayApa('bal','Balanza',[GB],'Sirve para pesar el hielo que se va a fundir. Esa masa, <i>m</i>, hace falta para calcular el calor latente y el calor específico. Se puso a cero con el vaso vacío encima: por eso da solo la del hielo.');
-{const t=(i,n,d,v)=>ayPar('blt'+i,'bal',n,d,{p:'blt'+i,v});t(0,'Encendido','Si se apaga la balanza, olvida el cero: al encenderla otra vez, pesa el hielo con el vaso.',aySN(()=>S.bo));t(1,'Unidades','Cambia de unidades. En esta práctica se usan gramos.',()=>['gramos','onzas','quilates'][S.bu]);t(2,'Contar piezas','En esta práctica no se usa. Sirve para contar piezas iguales por su peso.');t(3,'Tara','Pone la balanza a cero con lo que haya encima. Se hizo con el vaso vacío, para que dé solo la masa del hielo.')}
+ayPar('blt','bal','Teclas','En esta práctica no hace falta tocarlas: la balanza ya da gramos, y ya está a cero con el vaso vacío. Si se apaga, olvida ese cero y pesa también el vaso.',{p:['blt0','blt1','blt2','blt3']});
 ayPar('cub','bal',['Hielo picado','Vaso vacío'],['Es el hielo que se va a fundir. Se pesa antes de echarlo al calorímetro, y se echa escurrido: el agua que llevara pegada contaría en la balanza, pero no gastaría calor en fundirse. Al tocarlo, se vuelca.','El hielo que llevaba ya está en el calorímetro.'],{sol:true,z:zCil('y',0,.0910,.0355,0,0,GC),i:()=>S.f===0?0:1});
 /* ----- la fuente ----- */
 {const z=(...b)=>ayZ(...b,undefined,SRC.F),p=[SRC.g];ayApa('src','Fuente de alimentación',p,'Da la corriente que calienta la resistencia. De aquí sale toda la energía que funde el hielo y calienta el agua.');
  ayPar('mv','src','Mando de la tensión','Fija la tensión de la resistencia y, con ella, el calor que da en cada segundo. Con 12 V, el hielo tarda unos 25 minutos en fundirse. No se toca durante la medida, para que la potencia sea siempre la misma.',{p:'mv',v:()=>S.U.toFixed(1).replace('.',',')+' V'});
  ayPar('ma','src','Límite de corriente','En esta práctica se deja al máximo. Es la mayor corriente que da la fuente: si la resistencia pidiera más, la tensión bajaría, y con ella el calor.',{p:'ma',v:()=>S.A.toFixed(2).replace('.',',')+' A'});
- ayPar('src_p','src','Borne positivo','De aquí sale la corriente que va a la resistencia. El otro cable rojo solo lleva la tensión al polímetro que la mide.',{p,z:z(18.6,37.3,14,48,-1,40)});
- ayPar('src_n','src','Borne negativo','Aquí vuelve la corriente después de pasar por la resistencia.',{p,z:z(37.5,58,14,48,-1,60)});
  ayPar('src_ac','src','Salida de alterna','En esta práctica no se usa: la resistencia se conecta a la salida continua.',{p,z:z(-82.6,-17.7,19.3,54.7,-1,16)});
  ayPar('src_li','src','Piloto del límite','Si se enciende en rojo, la corriente ha llegado al límite del mando «A», y la resistencia recibe menos tensión de la elegida. Hay que subir ese mando.',{p,z:z(58,68,103.5,114.5,-1,4),v:()=>D.cc?'encendido':'apagado'})}
 /* ----- los polímetros y el cronómetro ----- */
-ayPol(PV,{n:'Polímetro de la tensión',d:'Mide <i>V</i>, la tensión que recibe la resistencia. Multiplicada por la corriente da la potencia: el calor que reciben el hielo y el agua en cada segundo.',s:'Tiene que estar en V⎓, tensión continua, en el alcance de 20. Es el más pequeño en el que caben los 12 V de la fuente, y por eso el que da más decimales.',b:{V:'Aquí llega el cable que viene del borne positivo de la fuente.',COM:'Aquí llega el cable que viene del borne negativo de la fuente. La tensión se mide entre los dos.'}});
-ayPol(PA,{n:'Polímetro de la corriente',d:'Mide <i>I</i>, la corriente que pasa por la resistencia. Con ella y con la tensión se calcula la potencia con la que se funde el hielo. Está en serie: toda la corriente de la resistencia pasa por él.',s:'Tiene que estar en A⎓, corriente continua, en el alcance de 10: por la resistencia pasan casi 2 A.',b:{'10A':'Por aquí entra la corriente que viene de la fuente. Se usa este borne porque pasan casi 2 A, y el de al lado solo admite 200 mA.',COM:'Por aquí sale la corriente hacia la resistencia: la misma que entró por el otro borne.',V:'En este polímetro no se usa, porque mide corriente.'}});
-ayCro(CRO,'Mide el tiempo desde que se conecta la resistencia. Con él se sabe cuánto tarda en fundirse todo el hielo y, después, lo deprisa que se calienta el agua. Con ×10 y ×30 corre más deprisa, como todo lo demás.','Pone en marcha la cuenta y la para. Aquí arranca sola al conectar la resistencia, y no se para hasta el final.');
+ayPol(PV,{n:'Polímetro de la tensión',d:'Mide <i>V</i>, la tensión que recibe la resistencia. Multiplicada por la corriente da la potencia: el calor que reciben el hielo y el agua en cada segundo.',s:'Tiene que estar en V⎓, tensión continua, en el alcance de 20. Es el más pequeño en el que caben los 12 V de la fuente, y por eso el que da más decimales.'});
+ayPol(PA,{n:'Polímetro de la corriente',d:'Mide <i>I</i>, la corriente que pasa por la resistencia. Con ella y con la tensión se calcula la potencia con la que se funde el hielo. Está en serie: toda la corriente de la resistencia pasa por él.',s:'Tiene que estar en A⎓, corriente continua, en el alcance de 10: por la resistencia pasan casi 2 A.',b:{'10A':'Por aquí entra la corriente que viene de la fuente. Se usa este borne porque pasan casi 2 A, y el de al lado solo admite 200 mA.'}});
+ayCro(CRO,'Mide el tiempo desde que se conecta la resistencia. Con él se sabe cuánto tarda en fundirse todo el hielo y, después, lo deprisa que se calienta el agua. Con ×10 y ×30 corre más deprisa, como todo lo demás.');
 /* ----- el circuito ----- */
 AYA.cir={n:'Circuito'};
-{const c=(H,n)=>()=>H.c[n].getPoint(.5).toArray();
- ayPar('clp','cir','Clavija roja','Al enchufarla se cierra el circuito, y la resistencia empieza a calentar. Ese es el comienzo de la medida: el cronómetro arranca a la vez.',{p:'clp',v:()=>S.f===2&&!S.z?'conectada':'suelta'});
- ayPar('cR','cir','Cable de la corriente','Lleva la corriente de la fuente al polímetro que la mide, y de ahí sigue a la resistencia. Con el botón naranja se ve hacia dónde va.',{p:[HM.B],tr:c(HM,'R')});
- ayPar('cB','cir','Cables azules','Llevan la corriente del polímetro a la resistencia y, de vuelta, a la fuente.',{p:[HM.B],tr:()=>[c(HM,'B1')(),c(HM,'B2')()]});
- ayPar('cV','cir','Cables del voltímetro','Llevan la tensión de la fuente al polímetro que la mide. Por ellos casi no pasa corriente: a la resistencia le llega la misma con ellos que sin ellos.',{p:[HZ.B],tr:()=>[c(HZ,'V1')(),c(HZ,'V2')()]})}
+ayPar('clp','cir','Clavija roja','Al enchufarla se cierra el circuito, y la resistencia empieza a calentar. Ese es el comienzo de la medida: el cronómetro arranca a la vez.',{p:'clp',v:()=>S.f===2&&!S.z?'conectada':'suelta'});
 ayuda({AP:AYA,L:AYL});
 const API={AYU,reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
