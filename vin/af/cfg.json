@@ -174,10 +174,10 @@
   "name": "flu-vaciado-deposito",
   "view": [
    -0.3,
-   0.4,
-   0.86,
-   0.05,
-   0.17,
+   0.32,
+   0.95,
+   0.06,
+   0.215,
    0
   ],
   "js": "__app.tapon();for(let i=0;i<20;i++)__app.paso(.05);__app.S().y=.235;__app.wSync();window.__frz=true;",
