@@ -182,6 +182,7 @@ mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':ICI+'<span>Medir ani
 LUCES.def(()=>[0,1,2],()=>S.pol,monta);LUCES.para=()=>MOV&&!MOV.luz&&MOV.t>=(MOV.dir>0?POL.T.c0:POL.DUR-POL.T.d);
 // la mano se prepara cuando ya está todo a la vista
 {const f=()=>{if(!CUMA.on)return;if(!CUM.ya||!BAKE.done||document.hidden){setTimeout(f,400);return}CUMA.prepara()};if(!navigator.webdriver)setTimeout(f,900)}
-const API={CALW,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,GOL,D,MED,VL,IMA,LAM,FAB,LE1,LE2,LE3,CAZ,POB,POM,PSU,ORD,HZ,RING,PHY,Bcal,fieldB,shiftS,setX,setAng,setPol,POL,CUMA,MOV:()=>MOV,acaba,lleva,setPc,ve,setR,setCen,wSync,monta,LAB:()=>LAB};
+//@@FILE ayu.js
+const API={AYU:()=>AYU,CALW,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,GOL,D,MED,VL,IMA,LAM,FAB,LE1,LE2,LE3,CAZ,POB,POM,PSU,ORD,HZ,RING,PHY,Bcal,fieldB,shiftS,setX,setAng,setPol,POL,CUMA,MOV:()=>MOV,acaba,lleva,setPc,ve,setR,setCen,wSync,monta,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({mon:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;
