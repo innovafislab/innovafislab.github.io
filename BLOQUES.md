@@ -47,6 +47,8 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 **Viñetas enteras.** `vin/af/encuadre.js` ya no encuentra la página (busca «Object.assign({AFI,» y el motor escribe ahora «{CHR,AFI,»); mientras quien lo lleva lo cambia, `af/cir-banco/encuadre.js` hace lo mismo.
 
+**Viñeta de Ley de Ohm, para Ampliación (25 dic 2026).** Sale cortada por los lados y por abajo, y la ecuación tapa parte de la fuente. Se ve también en el bloque de Circuitos, que enlaza la práctica.
+
 **Cobre, sin brillo de oro (25 dic 2026).** En las espiras de las bobinas, a las 02:00: «un brillo dorado que parece oro… una práctica de verdad no te brilla así». Menos reflejo y un cobre más oscuro y rojizo: `emo_hel.js`, `emo_cob.js`, `emo_his.js` y `emo_sol.js`.
 
 **Modos normales de Acústica y Fluidos (25 dic 2026).** El profesor prefiere el montaje de FAI (la cuerda negra), así que `af/mod` lo usa ahora tal cual: `common/fai_vib.js`, `fai_sop.js` y `fai_mal.js`. Aquí, además, el vibrador se mueve por la mesa, hay cinta métrica, las cuatro teclas del generador funcionan y detrás hay un interruptor. Quien cambie esos tres módulos, que pase también `af/t/mod_beh.js`.
