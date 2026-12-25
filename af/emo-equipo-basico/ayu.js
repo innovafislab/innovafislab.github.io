@@ -90,7 +90,7 @@ const aY=(()=>{const L={},te=(id,a,[x,y],o,w=5.6,h=6)=>{L[id]=Object.assign({a,x
  return L})();
 // las clavijas del polímetro que están en la señal o en la fuente, y los adaptadores, que sobresalen del frente
 for(const i of[0,1])aP['vc'+i]={n:'Polímetro',m:()=>mul(VCL[i].W,mE),w:0,h:0,k:[]};
-{const d='Para medir una tensión, el polímetro va en paralelo: el cable rojo, en la señal o en el positivo; el negro, en la masa o en el negativo.';for(const i of[0,1])aY['cab'+i]={a:'vc'+i,x:0,y:0,r:7,z:[4,18],t:'Cables del polímetro',d}}
+{const d='Para medir una tensión, el polímetro va en paralelo: el cable rojo, en la señal o en el positivo; el negro, en la masa o en el negativo.';for(const i of[0,1])aY['cab'+i]={a:'vc'+i,x:0,y:0,r:7.4,z:[5,33],t:'Cables del polímetro',d}}
 ayuda({AP:aP,L:aY,alias:id=>id&&id.startsWith('mS')?'mS_'+podP(MUL.pos).fn:id,ini:['Pon el ratón sobre un mando, una tecla, un conector o una pantalla, o púlsalo, y aquí verás qué es, qué hace y cuándo se usa.','Toca un mando, una tecla, un conector o una pantalla y aquí verás qué es, qué hace y cuándo se usa. Con dos dedos se acerca.'],
  de(h,k){for(let i=0;i<2;i++)if(VCL[i].B.casters.includes(h.object))return 'cab'+i;for(const [a,id,c] of[['osc','ad1',HS.ch[0]],['gen','ad2',HB.s]]){if(!aP[a].k.includes(k))continue;const p=h.point.clone().applyMatrix4(new THREE.Matrix4().copy(aP[a].m()).invert());if(p.z>10&&Math.abs(p.x-c[0])<20&&p.y>c[1]-10)return id}return null}});
 function augSync(on){AYU.pon(on)}

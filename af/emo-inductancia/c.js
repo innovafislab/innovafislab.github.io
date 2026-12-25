@@ -96,7 +96,7 @@ tag(OSC.B,'osc');{const p=OSC.pan(),q=new THREE.Mesh(new THREE.PlaneGeometry(OX.
 mandoK('oT',OSC.T,{get:()=>S.td,set:setTd,p:1,r:1,mx:1},KEYS.osc.dbl);mandoK('oV',OSC.V,{get:()=>S.vd,set:setVd,p:1,r:1,mx:1},KEYS.osc.dbl);mandoK('oX',OSC.X,{get:()=>S.px,set:setPx,p:.05,r:.5},KEYS.osc.dbl);mandoK('oY',OSC.Y,{get:()=>S.py,set:setPy,p:.05,r:.5},KEYS.osc.dbl);
 mandoK('gM',GEN.M,{get:()=>S.gm,set:setGm,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gR',GEN.R,{get:()=>S.gr,set:setGr,p:.05,r:1},KEYS.gen.dbl);mandoK('gS',GEN.S,{get:()=>S.gs,set:setGs,p:1,r:1,mx:1},KEYS.gen.dbl);mandoK('gA',GEN.A,{get:()=>S.ga,set:setGa,p:.1,r:1},KEYS.gen.dbl);
 // tocar un solenoide de los que esperan lo pone en el montaje
-SOS.forEach((o,i)=>{tag(o.B,'so'+i);KEYS['so'+i]={tap(){setC(i)},dbl:()=>us[i]===1?[hacia(o.W,0,o.H/2,0),.34,EXC.g.rotation.y-.55,.42]:[hacia(o.W,0,o.H*.72,0),.30,o.g.rotation.y+(i===4&&!TALL?.18:0),i===3&&!TALL?.73:.55]}});
+SOS.forEach((o,i)=>{tag(o.B,'so'+i);KEYS['so'+i]={tap(){setC(i)},dbl:()=>us[i]===1?[hacia(o.W,0,o.H/2,0),TALL?.56:.34,EXC.g.rotation.y-(TALL?0:.55),TALL?.95:.42]:[hacia(o.W,0,o.H*.72,0),.30,o.g.rotation.y+(i===4&&!TALL?.18:0),i===3&&!TALL?.73:.55]}});
 const HLG={td:[OSC.T.B],vd:[OSC.V.B],px:[OSC.X.B],py:[OSC.Y.B],gm:[GEN.M.B],gr:[GEN.R.B],gs:[GEN.S.B],ga:[GEN.A.B]};
 ventanitas([]);
 // el encuadre vale para los siete solenoides: cuenta con el más largo en su sitio y con todos los demás de pie
