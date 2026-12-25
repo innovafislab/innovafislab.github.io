@@ -181,11 +181,18 @@ main.wrap,.wrap{max-width:1240px!important}
 .read p{font-size:.8rem!important;margin:2px 0 0!important;line-height:1.35}
 @media (max-width:640px){.read{gap:6px!important;margin-top:8px!important}.read>div{padding:6px 8px!important}.read h3{font-size:.72rem!important}.read .v,.read .tot .v{font-size:1.05rem!important}.read p{display:none}.wrap .panel>svg{max-height:max(260px,calc(100svh - 400px))!important}}
 </style><style id="calreal">
-#cal{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#cal{touch-action:pan-y;-webkit-user-select:none;user-select:none;overflow:hidden;border-radius:10px;background:#d3d8dc url(img/recursos/calibre-mesa.webp) center/cover}
 #cal .corr{cursor:grab;touch-action:none}#cal .corr.cogida{cursor:grabbing}
-#cal .papel{fill:#fff}#cal .rotd{fill:var(--slate)}
-#cal .rj{paint-order:stroke;stroke:#fff;stroke-opacity:.72;stroke-width:.17px;stroke-linejoin:round}
-html.dk #cal .papel{fill:#e6eaee}
+#cal .rotd{fill:#3f4a56}
+#cal .rj{paint-order:stroke;stroke:#fff;stroke-opacity:.78;stroke-width:.17px;stroke-linejoin:round}
+/* el deslizador y los signos, como en los simuladores */
+.ctl{gap:10px!important}.ctl button{border:0!important;background:none!important;width:34px!important;height:34px!important;border-radius:8px!important;font-size:1.25rem!important;font-weight:500!important;line-height:1;color:#3f4a56!important}.ctl button:hover{color:#0f1720!important}.ctl button:focus-visible{outline:2px solid #1f6fd0;outline-offset:-2px}
+#slide{-webkit-appearance:none;appearance:none;height:30px;margin:0;background:none;cursor:pointer}
+#slide::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:#4a525c}#slide::-moz-range-track{height:2px;border-radius:2px;background:#4a525c}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff 0,#f5f6f7 42%,#dde0e4 100%);border:1px solid rgba(45,52,62,.34);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),inset 0 0 0 3px rgba(45,52,62,.09),0 1px 2.5px rgba(20,30,45,.26)}
+#slide::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff 0,#f5f6f7 42%,#dde0e4 100%);border:1px solid rgba(45,52,62,.34);box-shadow:0 1px 2.5px rgba(20,30,45,.26)}
+#slide:focus{outline:none}#slide:focus-visible::-webkit-slider-thumb{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 0 0 3px rgba(60,70,82,.2),0 1px 2.5px rgba(20,30,45,.26)}
+html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runnable-track{background:#7c8794}html.dk #slide::-moz-range-track{background:#7c8794}
 </style><script src="i18n.js" defer></script></head>
 <body>
 <!--snav--><header class="snav"><div class="in" style="max-width:1240px"><div class="bl"><a class="br" href="index.html"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#070c15"/><rect x="7" y="7" width="2.4" height="20" fill="#7a5cff"/><rect x="11.5" y="7" width="2.4" height="20" fill="#2fb7e8"/><rect x="17" y="7" width="2.4" height="20" fill="#57d163"/><rect x="21" y="7" width="2.4" height="20" fill="#f4a62a"/><rect x="25.5" y="7" width="2.4" height="20" fill="#ff4d4d"/></svg>INNOVA-FIS-LAB</a></div><nav aria-label="Secciones de la web"><a href="index.html">Inicio</a><a href="equipo.html">Equipo</a><a href="novedades.html">Novedades</a><a href="colaboracion.html">Colaboración</a></nav><button type="button" class="thm" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></div></header><!--/snav-->
@@ -257,10 +264,11 @@ html.dk #cal .papel{fill:#e6eaee}
 <script>
 (function () {
   "use strict";
-  // Las piezas son imágenes hechas con la misma luz (img/recursos/cal-*.webp): cuerpo, corredera, varilla y pieza, a 12 puntos por milímetro, y las dos escalas del detalle, a 44.
-  // Todo se coloca en milímetros: x = 0, la cara de la boca fija; y = 0, la línea en que se juntan la regla y el nonio; y, hacia abajo. La corredera se mueve lo que mide la pieza.
-  var AP = 0.05, NS = "http://www.w3.org/2000/svg", RED = "#b3261e", DIR = "img/recursos/cal-";
-  var ZL = 5.2, ZW = 26, ZT = 4.55, ZH = 9.2; // detalle: milímetros a la izquierda del cero del nonio, ancho, lo que se ve por encima de la línea de unión y alto
+  // Las piezas son imágenes hechas con la misma luz (img/recursos/calibre-*.webp): cuerpo, corredera, varilla y pieza, a 12 puntos por milímetro, y las dos escalas del detalle, a 44.
+  // Se ven como las ve quien está sentado delante: algo inclinadas y sin perspectiva, así que a lo ancho todo está a escala. En milímetros: x = 0, la cara de la boca fija; y = 0, la línea en que se juntan la regla y el nonio; y, hacia abajo. La corredera se mueve lo que mide la pieza.
+  // Las dos escalas empiezan D0 milímetros a la derecha de las bocas, como en un calibre de verdad
+  var AP = 0.05, D0 = 8, NS = "http://www.w3.org/2000/svg", RED = "#b3261e", DIR = "img/recursos/calibre-";
+  var ZL = 5.2, ZW = 26, ZT = 5.1, ZH = 9.7; // detalle: milímetros a la izquierda del cero del nonio, ancho, lo que se ve por encima de la línea de unión y alto
   var $ = function (id) { return document.getElementById(id); };
   function fmt(v, d) { return v.toFixed(d).replace(".", ","); }
   function split(L) {
@@ -278,49 +286,52 @@ html.dk #cal .papel{fill:#e6eaee}
   var defs = el(svg, "defs", {});
   defs.innerHTML = '<clipPath id="cPz"><rect id="cPzR" x="0" y="8" width="20" height="34"/></clipPath><clipPath id="cDet"><rect id="cDetR" rx="5"/></clipPath>' +
     '<linearGradient id="gBo" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d1208" stop-opacity=".5"/><stop offset="1" stop-color="#1d1208" stop-opacity="0"/></linearGradient>' +
-    '<linearGradient id="gSo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10151b" stop-opacity=".42"/><stop offset=".45" stop-color="#10151b" stop-opacity=".15"/><stop offset="1" stop-color="#10151b" stop-opacity="0"/></linearGradient>';
+    '<linearGradient id="gBr" x1="0" y1="0" x2="1" y2=".32"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity=".85"/><stop offset=".62" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".40"/></linearGradient>';
   /* ---- el calibre entero ---- */
   var gen = el(svg, "g", {});
-  var var_ = im(gen, "varilla", 99, 173, 0, 10);
-  im(gen, "cuerpo", -20, 172, -43, 31);
+  var var_ = im(gen, "varilla", 164, 223, -2, 9);
+  im(gen, "cuerpo", -21, 176, -44, 30);
   var pz = el(gen, "g", { "clip-path": "url(#cPz)" });
-  im(pz, "pieza", -2, 54, -33, -11);
-  el(pz, "rect", { x: 0, y: 16, width: 1.1, height: 12, fill: "url(#gBo)" });
-  var bo2 = el(pz, "rect", { x: 0, y: 16, width: 1.1, height: 12, fill: "url(#gBo)" });
+  im(pz, "pieza", -3, 56, -37, -9);
+  el(pz, "rect", { x: 0, y: 14.8, width: 1.1, height: 12, fill: "url(#gBo)" });
+  var bo2 = el(pz, "rect", { x: 0, y: 14.8, width: 1.1, height: 12, fill: "url(#gBo)" });
   // cota sobre la pieza
   var cota = el(gen, "path", { fill: "none", stroke: "#3a2410", "stroke-width": .24, "stroke-linecap": "round", "stroke-linejoin": "round" });
-  var cotaT = txt(gen, { "text-anchor": "middle", "font-size": 3.2, "font-weight": 650, "font-family": F, fill: "#33200e", y: 21.6 });
+  var cotaT = txt(gen, { "text-anchor": "middle", "font-size": 3.2, "font-weight": 650, "font-family": F, fill: "#33200e", y: 20.6 });
   var corr = el(gen, "g", { "class": "corr" });
-  im(corr, "corredera", -14, 38, -43, 31);
-  el(corr, "path", { d: "M-1 -16 H28.2 V-1 L26 18 H15 L10 32 L4 38 H0 V8 H-1 Z", fill: "transparent" });
-  var etq = el(gen, "g", {}), etqR = el(etq, "rect", { width: 18, height: 4.6, rx: .8, y: 30.2, fill: "#fff", stroke: "#cfa577", "stroke-width": .22 }), etqT = txt(etq, { "text-anchor": "middle", "font-size": 3.2, "font-weight": 650, "font-family": F, fill: "#33200e", y: 33.6 });
+  im(corr, "corredera", -16, 46, -44, 30);
+  el(corr, "path", { d: "M-1 -16 H35 V13 L30 17 H15 L10 30 L4 37 H0 V10 H-1 Z", fill: "transparent" });
+  var etq = el(gen, "g", {}), etqR = el(etq, "rect", { width: 18, height: 4.6, rx: .8, y: 38.9, fill: "#fff", stroke: "#cfa577", "stroke-width": .22 }), etqT = txt(etq, { "text-anchor": "middle", "font-size": 3.2, "font-weight": 650, "font-family": F, fill: "#33200e", y: 42.3 });
   var lente = el(gen, "rect", { y: -ZT, width: ZW, height: ZH, rx: .9, fill: "none", stroke: RED, "stroke-width": .3 });
   /* ---- el detalle ---- */
   var rot = txt(svg, { "font-size": 11, "font-weight": 600, "font-family": F, "class": "rotd" }, "Detalle del nonio");
   var det = el(el(svg, "g", { "clip-path": "url(#cDet)" }), "svg", { preserveAspectRatio: "none" });
-  var fondo = el(det, "rect", { y: -ZT, width: ZW, height: ZH, "class": "papel" });
-  el(det, "rect", { x: -20, y: 2.35, width: 140, height: 2.2, fill: "url(#gSo)" });
-  im(det, "detR", -7, 80, -2.6, 5);
+  im(det, "detR", -7, 80, -.4, 5.6);
   var dn = el(det, "g", {});
-  im(dn, "detN", -2.4, 23.6, -5.2, .8);
+  im(dn, "detN", -5.5, 23.1, -5, .35);
+  // el brillo de la luz que entra por la izquierda
+  var bri = el(det, "rect", { y: -ZT, width: ZW, height: ZH, fill: "url(#gBr)", "pointer-events": "none", style: "mix-blend-mode:soft-light" });
   var hr = { stroke: RED, "stroke-width": .19, "stroke-linecap": "butt" };
   var mE = el(det, "path", hr), m0 = el(det, "path", hr), mR = el(det, "path", hr), mN = el(det, "path", hr), aro = el(det, "circle", { cy: 0, r: .46, fill: "none", stroke: RED, "stroke-width": .12 });
   var rj = { "font-weight": 700, "font-family": F, fill: RED, "font-size": .86, "class": "rj" };
   var tE1 = txt(det, rj), tE2 = txt(det, rj), tD = txt(det, rj);
-  set(tE1, { "text-anchor": "end", y: 3.32 }); set(tE2, { "text-anchor": "end", y: 4.32 }); set(tD, { y: 4.36 });
+  set(tE1, { "text-anchor": "end", y: 2.5 }); set(tE2, { "text-anchor": "end", y: 3.5 }); set(tD, { y: 4.32 });
   var marco = el(svg, "rect", { rx: 5, fill: "none", stroke: RED, "stroke-width": 1.2 });
 
-  /* ---- dos encuadres: en pantalla ancha, el calibre entero; en el móvil, la parte que se lee y el detalle debajo ---- */
+  /* ---- tres encuadres: en pantalla grande, el calibre entero y el detalle debajo de la regla; si es ancha y baja, el detalle, más grande, a la derecha; en el móvil, la parte que se lee y el detalle debajo ---- */
   var MQ = matchMedia("(max-width: 640px) and (orientation: portrait)"), E = null;
   function encuadre() {
-    var mob = MQ.matches; E = mob ? { K: 4, X: 112, Y: 104, ix: 50, iy: 276, k: 372 / ZW } : { K: 3.5, X: 57, Y: 90.5, ix: 402, iy: 117, k: 15 };
+    var mob = MQ.matches, an = svg.parentNode.clientWidth - 32, al = parseFloat(getComputedStyle(svg).maxHeight) || 1e4, baja = !mob && an / al > 3.6; E = mob ? { K: 3.8, X: 108, Y: 98, ix: 50, iy: 284, k: 372 / ZW } : baja ? { K: 3.4, X: 56, Y: 88, ix: 636, iy: 84, k: 18.4 } : { K: 3.4, X: 56, Y: 88, ix: 398, iy: 113, k: 15 };
     var w = ZW * E.k, h = ZH * E.k;
-    svg.setAttribute("viewBox", mob ? "50 2 372 " + (E.iy + h) : "0 0 800 258");
+    svg.setAttribute("viewBox", mob ? "50 0 372 " + (E.iy + h) : baja ? "0 0 1126 270" : "0 0 800 270");
     gen.setAttribute("transform", "translate(" + E.X + " " + E.Y + ") scale(" + E.K + ")");
-    set(rot, { x: mob ? E.ix : E.ix + w, "text-anchor": mob ? "start" : "end", y: E.iy - 6, "font-size": mob ? 14 : 11 }); set(det, { x: E.ix, y: E.iy, width: w, height: h }); [marco, $("cDetR")].forEach(function (n) { set(n, { x: E.ix, y: E.iy, width: w, height: h }); }); svg.style.overflow = mob ? "hidden" : "visible";
+    set(rot, { x: mob ? E.ix : E.ix + w, "text-anchor": mob ? "start" : "end", y: E.iy - 6, "font-size": mob ? 14 : 11 }); set(det, { x: E.ix, y: E.iy, width: w, height: h }); [marco, $("cDetR")].forEach(function (n) { set(n, { x: E.ix, y: E.iy, width: w, height: h }); });
   }
   encuadre();
-  if (MQ.addEventListener) MQ.addEventListener("change", function () { encuadre(); if (pos !== null) draw(pos, split(tgt)); });
+  var enc = 0;
+  function otra() { if (!enc) enc = requestAnimationFrame(function () { enc = 0; encuadre(); if (pos !== null) draw(pos, split(tgt)); }); }
+  if (MQ.addEventListener) MQ.addEventListener("change", otra);
+  window.addEventListener("resize", otra);
 
   var pos = null, tgt = null, raf = 0;
   function render() {
@@ -334,20 +345,20 @@ html.dk #cal .papel{fill:#e6eaee}
     draw(pos, split(tgt));
     raf = pos === tgt ? 0 : requestAnimationFrame(step);
   }
-  function rayaR(m) { return m % 10 === 0 ? 2.10 : m % 5 === 0 ? 1.62 : 1.15; }
-  function rayaN(i) { return i % 10 === 0 ? 1.70 : i % 2 === 0 ? 1.45 : .98; }
+  function rayaR(m) { return .951 * (m % 10 === 0 ? 2.55 : m % 5 === 0 ? 2 : 1.45); }
+  function rayaN(i) { return .862 * (i % 10 === 0 ? 2 : i % 2 === 0 ? 1.65 : 1.15) - .05; }
   function draw(P, r) {
-    var tr = "translate(" + P.toFixed(4) + " 0)", s = fmt(r.L, 2) + " mm", c = 24.6, a = Math.min(1.5, P / 3), x1 = .5, x2 = P - .5;
-    corr.setAttribute("transform", tr); dn.setAttribute("transform", tr); var_.setAttribute("transform", "translate(" + (P - 5).toFixed(4) + " 0)");
+    var tr = "translate(" + P.toFixed(4) + " 0)", s = fmt(r.L, 2) + " mm", c = 23.4, a = Math.min(1.5, P / 3), x1 = .5, x2 = P - .5;
+    corr.setAttribute("transform", tr); dn.setAttribute("transform", tr); var_.setAttribute("transform", "translate(" + (P - 50).toFixed(4) + " 0)");
     $("cPzR").setAttribute("width", Math.max(0, P));
     bo2.setAttribute("transform", "translate(" + P + " 0) scale(-1 1)");
     cota.setAttribute("d", "M" + x1 + " " + c + " H" + x2 + " M" + (x1 + a) + " " + (c - a * .55) + " L" + x1 + " " + c + " L" + (x1 + a) + " " + (c + a * .55) + " M" + (x2 - a) + " " + (c - a * .55) + " L" + x2 + " " + c + " L" + (x2 - a) + " " + (c + a * .55));
     var cabe = P >= 18.5; cotaT.textContent = cabe ? s : ""; cotaT.setAttribute("x", P / 2);
     etq.style.display = cabe ? "none" : ""; etqT.textContent = s; set(etqT, { x: P / 2 }); set(etqR, { x: P / 2 - 9 });
-    var x0 = P - ZL; lente.setAttribute("x", x0);
-    det.setAttribute("viewBox", x0.toFixed(4) + " " + -ZT + " " + ZW + " " + ZH); fondo.setAttribute("x", x0);
+    var x0 = P - ZL; lente.setAttribute("x", x0 + D0); bri.setAttribute("x", x0);
+    det.setAttribute("viewBox", x0.toFixed(4) + " " + -ZT + " " + ZW + " " + ZH);
     // en rojo: la última raya de la regla antes del cero, el cero del nonio y las dos rayas que coinciden
-    mE.setAttribute("d", "M" + r.e + " 0 V" + -rayaR(r.e)); m0.setAttribute("d", "M" + P + " 0 V1.70");
+    mE.setAttribute("d", "M" + r.e + " 0 V" + -rayaR(r.e)); m0.setAttribute("d", "M" + P + " 0 V" + rayaN(0));
     mR.setAttribute("d", "M" + (r.e + r.k) + " 0 V" + -rayaR(r.e + r.k)); mN.setAttribute("d", "M" + (P + r.k * .95) + " 0 V" + rayaN(r.k));
     aro.setAttribute("cx", r.e + r.k);
     tE1.textContent = String(r.e / 10).replace(".", ",") + " cm"; tE2.textContent = "= " + r.e + " mm"; tE1.setAttribute("x", P - 1.2); tE2.setAttribute("x", P - 1.2);
