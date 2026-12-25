@@ -323,12 +323,12 @@
   "h4": "Vibración de cuerdas",
   "name": "flu-vibracion-cuerdas",
   "view": [
-   -0.1,
-   0.3,
-   1.14,
-   0.1,
-   0.105,
-   -0.09
+   -0.34,
+   0.27,
+   0.56,
+   -0.035,
+   0.08,
+   -0.03
   ],
   "js": "__app.setL(.5);__app.pulsa();for(let i=0;i<110;i++)__app.paso(.02);__app.D.A=.006;__app.wSync();window.__frz=true;",
   "wait": 400,

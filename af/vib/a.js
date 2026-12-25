@@ -1,54 +1,64 @@
-/* ================= el montaje, en el canto de la mesa ================= */
-// Como en la figura del manual: tres mordazas con varilla cuadrada; el hilo va del gancho de la izquierda al dinamómetro, que tira de él desde el tensor de la derecha.
-// Medidas (m): YC, altura del hilo sobre las cuñas; YE, la de sus extremos; XG, gancho; XF, final del hilo; XT, eje del tensor; el cero de la escena está en la rendija
-const YC=.0455,YE=.0410,XG=-.3620,XF=.3560,XT=.6720,ZV=ZF+.016,XVI=-.3900,XVD=.7260,BAN=new Body(SC);
-{for(const [x,y0] of[[XVI,.0001],[0,.0013],[XVD,.0001]]){tableClamp(BAN,x,ZF,TH,{y0});if(x)rodQ(BAN,x,ZV,-.060,.190)}
- // gancho: varilla con la punta doblada, sujeta con una nuez
- nuezPH(BAN,XVI,YE,ZV,Math.PI/2,.0280);BAN.add(cyl(.0050,-.0120,.082,.0010,22),MP.cro,mul(MX(XVI+.0280,YE,0),AZ)).add(tube([[XG,YE,-.0110],[XG,YE,-.0150],[XG,YE+.0025,-.0185],[XG,YE+.0080,-.0190]],.0022,30,12),MP.cro);
- // tensor: horquilla de chapa con su eje, rueda de latón y tornillo sin fin, en el extremo de un vástago
- nuezPH(BAN,XVD,YE,ZV,Math.PI,ZV);BAN.push(MX(XT,YE,0));BAN.add(cyl(.0050,.0120,.120,.0010,22),MP.cro,AXX).add(rbox(.0016,.0220,.0220,.0005,.01),MP.cro,MX(.0120,0,0));for(const s of[-1,1])BAN.add(rbox(.0260,.0220,.0015,.0005,.01),MP.cro,MX(-.0008,0,s*.0110));
- BAN.add(rbox(.0100,.0024,.0085,.0006,.01),MP.cro,MX(-.0085,.0100,.0145)).add(rbox(.0100,.0024,.0085,.0006,.01),MP.cro,MX(-.0085,-.0100,.0145)).pop()}BAN.done();
-/* ================= la regla de un metro, sujeta por las mordazas ================= */
-const RG0=-.350,RGG=new THREE.Group();SC.add(RGG);const RGL=regla(RGG,1000,18,{H:6.0,big:1.1,col:'#e4e2d8'});RGG.rotation.x=-Math.PI/2;RGG.position.set(RG0,.0006,.0104);
+/* ================= el laboratorio, detrás ================= */
+sala({az:4,k:.90});
+/* ================= el montaje, junto al canto de la mesa ================= */
+// Los soportes y la zona de la luz, como en la foto del laboratorio (sujeta.js y lampara.js); el hilo va del gancho de la izquierda al dinamómetro, que tira de él desde el clavijero de la derecha.
+// Medidas (m): YC, altura del hilo sobre las cuñas; YE, la de sus extremos; XG, gancho; XF, final del hilo; XT, eje del clavijero + 6 mm; el cero de la escena está en la rendija. ZV: plano de las varillas de las mordazas; XVI, XM, XVD: sitio de cada mordaza
+const YC=.0455,YE=.0410,XG=-.3620,XF=.3560,XT=.7540,ZV=ZF+MGZ,XVI=XG-.0280,XM=.1200,XVD=.8000,BAN=new Body(SC);
+{for(const [x,a] of[[XVI,-1.1],[XVD,-1.9]]){mordG(BAN,x,ZF,TH,{q:1,a});varQ(BAN,x,ZV,-.1500,.0960)}
+ // gancho: varilla con la punta doblada, cogida con una nuez
+ nuezG(BAN,MX(XVI,YE,ZV,0,Math.PI/2),{q:1,a:.3,b:.9});BAN.add(cyl(.0050,.0092,.1230,.0012,26,{cell:.03}),M.ste,mul(MX(XG,YE,0),AZ))}
+ // el gancho, más fino, en la punta de la varilla. CGI: su eje, del que se ata el hilo
+const CGI=new Path3([[XG,YE+.0140,-.0150],[XG,YE+.0085,-.0163],[XG,YE+.0025,-.0145],[XG,YE,-.0092],[XG,YE,-.0040],[XG,YE,.0040],[XG,YE,.0110]]),RGI=.0021;BAN.add(conTapas(new THREE.TubeGeometry(CGI,60,RGI,14,false)),M.ste);
+// clavijero: un clavijero de guitarra atornillado a una pletina, en la punta de otra varilla
+const YR=.0350,XRD=XVD-.0280;nuezG(BAN,MX(XVD,YR,ZV,0,-Math.PI/2),{q:1,s:-1,a:.4,b:-.5});
+{const X=XT-.0060,cr=MP.cro;BAN.add(cyl(.0050,.0070,.1300,.0010,26,{cell:.03}),M.ste,mul(MX(XRD,YR,0),AZ)).add(colada((()=>{const a=Math.atan2(YR-YE,.0240),L=Math.hypot(24,(YR-YE)*1000),w=8.2,p=[];for(let i=0;i<=12;i++){const t=Math.PI/2+i/12*Math.PI;p.push([-2+w*Math.cos(t),w*Math.sin(t)])}for(let i=0;i<=12;i++){const t=-Math.PI/2+i/12*Math.PI;p.push([L+w*Math.cos(t),w*Math.sin(t)])}return p.map(q=>[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)])})(),0,1.8,.4,{r:.1,n:1,k:1,h:[[0,0,3.3]]}),cr,MX(X,YE,.0052));BAN.push(MX(X+.0240,YR,.0052,0,Math.PI));tornC(BAN,mul(MX(0,0,.0002),AZ),.0034,'cruz',M.nik,.6);BAN.pop();
+ // caja del engranaje, cerrada, con su tapa en relieve y sus dos tornillos
+ BAN.push(MX(X-.0030,YE+.0004,.0070));BAN.add(rbox(.0172,.0192,.0096,.0030,.006,3),cr,MX(0,0,.0048)).add(rbox(.0118,.0136,.0022,.0010,.006,2),cr,MX(0,0,.0100)).add(rbox(.0066,.0084,.0018,.0008,.006,2),cr,MX(0,0,.0114));
+ BAN.add(colada([[7,-4.6],[14.6,-4.2],[17.5,0],[14.6,4.2],[7,4.6]],0,1.5,.4,{r:2,k:1}),cr);BAN.push(MX(.0136,0,.0015));tornC(BAN,mul(MX(0,0,.0002),AZ),.0023,'cruz',M.nik,.3);BAN.pop();BAN.add(cyl(.0033,.0090,.0112,.0006,26),cr,MX(-.0045,0,.0048)).pop()}
+// fotocélula: su mordaza, con una varilla redonda; una nuez y la pinza, que baja en diagonal hasta coger el cilindro
+const ZFO=.0215,ZPF=.0495,TPF=50*DEG,YPF=YC+PIG*Math.sin(TPF);mordG(BAN,XM,ZF,TH,{a:-.55});BAN.add(cyl(.0050,-.0620,.1470,.0010,26,{cell:.03}),M.ste,MX(XM,0,ZV));BAN.done();
+const FOT=new Body(SC),EFO=fotocelA(FOT,MX(0,YC,ZFO));pinzaG(FOT,MX(0,YC,ZPF,0,0,TPF+Math.PI),{r:FCL.r,a:-TPF,L:.1080,t:1});nuezG(FOT,MX(XM,YPF,ZV,0,Math.PI),{a:.9,b:.25});FOT.done();
+// lámpara: el distribuidor, cogido por su vástago; la caja, enchufada delante; la bombilla queda a 2 cm del hilo
+const ZX=-.0200-LMP.R-LMP.b-DIA.f-.0004,ZPL=ZX-.0211,ZB=ZPL-.0280,TPL=160*DEG,XL=-.1380,YPL=YC+PIG*Math.sin(TPL),LAM=new Body(SC),LUG=new THREE.Group();SC.add(LUG);
+const DIS=distribA(LUG,LAM,MX(0,YC,ZX),.0460),BOM_=lamparaC(LUG,LAM,mul(DIS.del,MX(0,0,.0004,Math.PI/2)));
+pinzaG(LAM,MX(0,YC,ZPL,0,0,TPL+Math.PI),{r:.0050,a:Math.PI-TPL,L:.1120});nuezG(LAM,MX(XL,YPL,ZB),{q:1,a:-.7,b:.7});varQ(LAM,XL,ZB,.0445,.2150);tonelG(LAM,XL,ZB,0,0);
+const ELA=[1,-1].map(s=>clav(LAM,DIS.arr(s),'r',s>0?4:42));LAM.done();
+// mancha de luz sobre la rendija, con la sombra del hilo
+const MAN=new THREE.Mesh(new THREE.CircleGeometry(.0098,44),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vP;uniform float uA;void main(){float r=length(vP),a=.74*(1.-smoothstep(5.0,9.8,r)),s=1.-clamp((.75+uA-abs(vP.y))/.5,0.,1.)*mix(.85,.30,clamp(uA/2.,0.,1.));gl_FragColor=vec4(vec3(1.,.93,.70)*s,a);}'}));MAN.rotation.y=Math.PI;MAN.position.set(0,YC,ZFO-.0004);MAN.userData.noFit=true;SC.add(MAN);
+/* ================= la regla de un metro ================= */
+// Como la de la foto: un listón negro con la cara de arriba blanca. Está apoyada en la mesa, justo delante de las cuñas
+const RG0=-.350,RGH=.0085,RGZ=.0112,RGW=.0250,RGG=new THREE.Group();SC.add(RGG);const RGL=regla(RGG,1000,25,{H:6.0,big:1.1,col:'#e9e7df'});RGG.rotation.x=-Math.PI/2;RGG.position.set(RG0,RGH-.0005,RGZ);
+{const L=new Body(SC);L.add(rbox(1.0120,RGH-.0011,RGW+.0004,.0008,.03,1),mat('#1b1b1c',.50,0,{grain:.000030,gs:.03,cloud:.3,scr:.35,wear:.55,wcol:'#7c7a76',id:'lis'}),MX(RG0+.5,(RGH-.0011)/2+.00008,RGZ+RGW/2));L.done()}
 /* ================= las dos cuñas ================= */
 // Pie de letrero de plástico gris, triangular: el hilo se apoya en la arista de arriba, que marca el extremo de la parte que vibra
 const G_CUN=sheet([[-45,.2],[45,.2],[45,2.6],[1.8,44.5],[1.0,45.0],[-1.0,45.0],[-1.8,44.5],[-45,2.6]],.0200,.0005,[-1,1].map(q=>{const c=new THREE.Path();c.absarc(q*.0340,.0062,.0023,0,2*Math.PI,true);return c})).translate(0,0,-.0100),CUNM=mat('#7f8a8a',.52,0,{grain:.000040,gs:.026,cloud:.25,scr:.30,wear:.45,wcol:'#c3caca',id:'cun'});
 const CUN=[0,1].map(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);B.add(G_CUN,CUNM);B.done();return {g,B}});
-/* ================= el hilo ================= */
-// Vibra de arriba abajo: la luz va en horizontal, así que su sombra sube y baja sobre la rendija
-const RHI=.00048,CHI=['#b3ac9e','#d98452'],INC=0,HI=[0,1].map(i=>cuerda(SC,{n:160,r:RHI,col:CHI[i],me:.92,ro:.22})),HS=HI.map((c,i)=>{c.G.position.y=YC;c.G.rotation.x=INC;const m=new THREE.MeshStandardMaterial({color:lin(CHI[i]),roughness:.22,metalness:.92,envMapIntensity:1}),G=new THREE.Group();G.position.y=YC;SC.add(G);const a=c.tb(m),b=c.tb(m);G.add(a,b);const z=new THREE.Mesh(new THREE.TorusGeometry(.0018,RHI,8,24).rotateX(Math.PI/2),m);z.position.set(XF-.0020,YE-YC,0);G.add(z);a.G=G;return [a,b,z]}); // cada hilo, con su lazada en el dinamómetro
-{const L=new Body(SC);L.add(new THREE.TorusGeometry(.0056,RHI,8,30),mat('#b3ac9e',.22,.92,{id:'laz'}),MX(XG,YE,0));L.done()} // lazada en el gancho
 /* ================= el dinamómetro de 100 N, tumbado ================= */
-const DYT=new THREE.Group();SC.add(DYT);DYT.rotation.x=-.40;const DYN=dinamo(DYT,{n:100,c:'#df7d1c',m:100,gt:-Math.PI/2,e:{p:[1,5,10],n:10,n0:-.5}});DYN.g.rotation.z=-Math.PI/2;
-// las cifras de la escala, derechas con el dinamómetro tumbado, como el rótulo «100 N»
-for(const q of DYN.E.children){const f=q.material.fragmentShader,g=f.replace(/num\(vec2\(\(s-\(.*?\)\)\/H,-\(y-10\.0000\*k\)\/H\+\.5\),/,'num(vec2(-(y-10.*k)/H,-(s+2.15)/H+.5),');if(g===f)throw Error('escala');q.material.fragmentShader=g;q.material.needsUpdate=true}
-/* ================= el tensor: eje con el sedal, rueda y palomilla ================= */
-const EJE=new THREE.Group(),PAL=new THREE.Group();SC.add(EJE,PAL);EJE.position.set(XT-.0060,YE,0);PAL.position.set(XT-.0135,YE,.0150);const EJB=new Body(EJE),PAB=new Body(PAL);
-EJB.add(cyl(.0024,-.0135,.0165,.0004,20),M.nik,AZ).add(lathe([[0,-.0040],[.0034,-.0040],[.0034,.0040],[0,.0040]],.0004,24,{cell:.0009,mod:null}),mat('#dfe4e6',.35,0,{id:'sed'}),AZ).add(lathe([[0,.0125],[.0058,.0125],[.0058,.0162],[0,.0162]],.0002,162,{mod:t=>{const u=Math.abs(((t*18/(2*Math.PI))%1)-.5)*2;return 1-.17*Math.max(0,Math.min(1,(u-.36)/.34))},r0:.0050}),M.bra,AZ).add(cyl(.0034,.0160,.0170,.0003,24),M.bra,AZ);tornC(EJB,mul(MX(0,0,.0169),AZ),.0021,'ran',M.nik,.4);EJB.done();
-PAB.add(cyl(.0014,-.0135,.0180,.0003,18),M.nik).add(rosca(.0017,.0027,-.0070,.0070,.0019,{n:30,q:9}),M.nik).add(lathe([[0,.0112],[.0026,.0112],[.0026,.0150],[.0019,.0170],[0,.0170]],.0003,24),M.nik);
-{const e=(a,b,z)=>{const p=[];for(let i=0;i<40;i++){const t=i/40*2*Math.PI;p.push([a*Math.cos(t)*(1+.10*Math.cos(2*t)),b*Math.sin(t)])}return p},q=sheet(e(10.5,7.6),.0016,.0005).translate(0,0,-.0008);PAB.add(q,MP.cro,MX(0,.0242,0));for(const s of[-1,1])for(const x of[-1,1])PAB.add(new THREE.SphereGeometry(1,22,10).scale(.0034,.0046,.0005),MP.cro,MX(x*.0054,.0242,s*.0007))}PAB.done();
-// sedal, del gancho del dinamómetro al eje
-const SED=new THREE.Mesh(new THREE.CylinderGeometry(.00045,.00045,1,8,1).rotateZ(-Math.PI/2).translate(.5,0,0),new THREE.MeshStandardMaterial({color:lin('#c8d0d3'),roughness:.35,envMapIntensity:.9}));SED.userData.noFit=true;SC.add(SED);
-const LZ=new THREE.Mesh(new THREE.TorusGeometry(.0016,.00045,8,22).rotateX(Math.PI/2),SED.material);LZ.userData.noFit=true;SC.add(LZ); // lazada del sedal en el gancho
-
-/* ================= la luz: lámpara detrás del hilo y fotocélula delante, a su misma altura ================= */
-// Los dos van enchufados en sendos distribuidores. El de la fotocélula, de pie en la mordaza del centro; el de la lámpara, tumbado y sujeto con una nuez a una varilla con su base. El haz va en horizontal, de la bombilla a la rendija, y el hilo está en medio.
-const ZD=ZV,ZR=ZD-DIZ-.0165,ZL=-.0520,YH=YC+.0170+DIZ,ZBB=-.1080,XBB=.0280,ZBU=-.0290;
-const caG1=(B,z,q)=>{B.add(rbox(.0340,.0340,.0160,.0020,.009),M.ano,MX(0,YC,z));for(const s of[-1,1])B.add(cyl(.0034,0,.0010,.0003,18),M.nik,mul(MX(s*DIX,YC,z),q))};
-const FOT=new Body(SC);{distrib(FOT,MX(0,YC,ZD),.118);caG1(FOT,ZR+.0080,MX(0,0,.0078,Math.PI/2));
- // cara de la fotocélula, hacia la lámpara: chapa con la rendija, paralela al hilo
- FOT.add(rbox(.0250,.0200,.0010,.0004,.006),mat('#c9ccce',.42,.4,{cloud:.25,scr:.4,id:'pre',frag:'if(vON.z<-.7){vec2 p=vec2(vOP.x,vOP.y-'+YC.toFixed(5)+')*1000.;float px=max(fwidth(p.y),1e-4);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.004),clamp((.45-abs(p.y))/px+.5,0.,1.)*step(abs(p.x),9.));}'}),MX(0,YC,ZR));
- for(const x of[-.0145,.0145])for(const y of[-.0145,.0145])FOT.add(cyl(.0013,-.0002,.0006,.0003,14),M.nik,MX(x,YC+y,ZR+.0002,-Math.PI/2));
- const m=mul(MX(0,YC,ZD+DIZ),MX(0,0,0,0,0,Math.PI/2));adapBNC(FOT,m);bncPlug(FOT,mul(m,MX(0,0,ADZ)))}FOT.done();
-const LAM=new Body(SC);{barrelBase(LAM,XBB,ZBB,-.6);rodQ(LAM,XBB,ZBB,.046,.290);nuezPH(LAM,XBB,YH,ZBB,-Math.PI/2,XBB);
- const h=MX(0,YH,ZL,Math.PI/2);distrib(LAM,h,.100);caG1(LAM,ZL,MX(0,.0170,0));
- for(const [s,c] of[[-1,M.blu],[1,M.red]])plugAt(LAM,MX(s*(DIL+.0004),YH,ZL,0,s*Math.PI/2),c);
- // portalámparas de rosca E10 y su bombilla, a 3 cm del hilo
- LAM.add(ring(.0052,.0072,.0078,.0100,.0005,30),M.ano,MX(0,YC,ZL,Math.PI/2)).add(lathe([[0,.0078],[.0050,.0078],[.0050,.0150],[.0044,.0162],[0,.0162]],.0005,30,{cell:.0008,mod:null}),mat('#b99a55',.30,.9,{id:'ros',frag:'diffuseColor.rgb*=.62+.38*smoothstep(-.5,.5,sin(vOP.z*4200.));'}),MX(0,YC,ZL,Math.PI/2))}LAM.done();
-{const g=glassMat({a:.10,e:.62,p:2.0,col:'#fff3d8'}),q=lathe([[0,-.0072],[.0040,-.0070],[.0046,-.0050],[.0054,.0000],[.0040,.0042],[0,.0054]],.0010,26).rotateX(Math.PI/2).translate(0,YC,ZBU);wetMesh(SC,q,g,3)}
-const BUL=new THREE.Mesh(new THREE.SphereGeometry(.0026,20,14),new THREE.MeshBasicMaterial({color:lin('#fff1c4'),toneMapped:false}));BUL.position.set(0,YC,ZBU);BUL.scale.x=1.3;BUL.userData.noFit=true;BUL.userData.noFis=true;SC.add(BUL); // el filamento encendido
-// mancha de luz sobre la rendija, con la sombra del hilo
-const MAN=new THREE.Mesh(new THREE.CircleGeometry(.0098,44),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vP;uniform float uA;void main(){float r=length(vP),a=.60*(1.-smoothstep(5.0,9.8,r)),s=1.-clamp((.75+uA-abs(vP.y))/.5,0.,1.)*mix(.85,.30,clamp(uA/2.,0.,1.));gl_FragColor=vec4(vec3(1.,.93,.70)*s,a);}'}));MAN.rotation.y=Math.PI;MAN.position.set(0,YC,ZR-.0009);MAN.userData.noFit=true;SC.add(MAN);
+// El de tubo del laboratorio (fis_apa.js). DYT gira con la inclinación; la varilla con el gancho, con el gancho en horizontal
+const DYT=new THREE.Group();SC.add(DYT);DYT.rotation.x=-.40;const DYN=dinaT(DYT,{n:100,m:100,dv:'1',ga:Math.PI/2-.40*0,gt:.4,lam:mat('#d9791f',.36,0,{grain:.000006,gs:.02,cloud:.15,id:'lam100'}),e:{p:[1,5,10],l:[1.9,2.7,3.6],n:10,n0:-.5,x0:3.9,xr:-.25,H:3.4,an:1.5}});DYN.g.rotation.z=-Math.PI/2;DYN.sl.rotation.y=Math.PI/2+.40;
+// el rótulo, como las cifras, se lee con el dinamómetro tumbado
+DYN.g.traverse(q=>{if(q.isMesh&&q.material.map&&q.material.userData.o&&/^rcdt/.test(q.material.userData.o.id||''))q.visible=false});{const B=new Body(DYN.g),R=DT.ri-.00012,h=.0340,a=.0130/R,g=new THREE.CylinderGeometry(R,R,h,24,1,true,-a/2,a),u=g.attributes.uv;for(let i=0;i<u.count;i++){const x=u.getX(i),y=u.getY(i);u.setXY(i,y,1-x)}const t=canvasTex(816,312,(x,w,H)=>{x.clearRect(0,0,w,H);x.fillStyle='#15171a';x.textBaseline='middle';x.textAlign='left';x.font='700 168px '+FONT;x.fillText('100 N',90,H*.50);x.font='600 62px '+FONT;x.fillText('1 N',636,H*.50+36)});t.minFilter=THREE.LinearMipMapLinearFilter;B.add(g,mat('#ffffff',.5,0,{map:t,transparent:true,depthWrite:false,nocast:true,id:'rcdy',order:3}),MX(0,-DT.T0-.0475,0));B.done()}
+// las cifras de la escala, derechas con el dinamómetro tumbado
+for(const q of DYN.E.children){const f=q.material.fragmentShader,g=f.replace(/num\(vec2\(\((?:s-)?.*?\)\/H,-\(y-10\.0000\*k\)\/H\+\.5\),/,'num(vec2(-(y-10.*k)/H,-(s+2.15)/H+.5),');if(g===f)throw Error('escala');q.material.fragmentShader=g;q.material.needsUpdate=true}
+/* ================= el hilo ================= */
+// Vibra de arriba abajo: la luz va en horizontal, así que su sombra sube y baja sobre la rendija. De cada hilo: el trozo que vibra (HI), los dos tramos rectos de fuera de las cuñas y, en cada gancho, sus vueltas apretadas, con el cabo retorcido sobre el propio hilo
+const RHI=.00042,CHI=['#b3ac9e','#d98452'],INC=0,HI=[0,1].map(i=>cuerda(SC,{n:160,r:RHI,col:CHI[i],me:.92,ro:.22}));
+const cerca=(c,p)=>{let b=0,m=9;for(let i=0;i<=400;i++){const d=c.getPointAt(i/400).distanceTo(p);if(d<m){m=d;b=i/400}}return b};
+// eje del gancho de abajo y del de arriba del dinamómetro, en sus grupos
+const CGD=new Path3([[0,-31.6],[0,-33.2],[-.9,-36.2],[-3.4,-39.6],[-4.7,-43],[-3.7,-46.6],[0,-48.6],[3.4,-47.5],[5.7,-44.8],[6.9,-42.2]].map(q=>[mm(q[0]),-DT.yb+mm(q[1]),0])),CGA=new Path3([[0,-37,0],[0,-30,0],[.3,-26.5,0],[2.2,-22.5,0],[4.2,-18,0],[4.6,-13,0],[4.6,-5,0],[4.1,-1.3,0],[2.4,1.45,0],[0,2.4,0],[-2.4,1.45,0],[-4.1,-1.3,0],[-4.6,-5,0],[-4.6,-15.5,0]].map(q=>q.map(mm)));
+const tubo=(P,r,k=8)=>conTapas(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,false,'centripetal'),Math.round(P.length*2.2),r,k,false)),recto=(r,m)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,9,1,true).translate(0,.5,0),m);q.userData.noFit=true;q.frustumCulled=false;const a=V3(0,1,0),d=V3();q.va=(A,B)=>{d.copy(B).sub(A);const l=d.length();q.position.copy(A);q.scale.y=l;q.quaternion.setFromUnitVectors(a,d.divideScalar(l))};SC.add(q);return q};
+// NUD: el nudo del dinamómetro, que gira alrededor de su gancho cuando el hilo y él no llevan la misma inclinación
+const NUD=new THREE.Group(),PGD=V3(0,-DT.yb-.0486,0);DYN.sl.add(NUD);NUD.position.copy(PGD);
+const PIZ=(()=>{const P=atado(new THREE.CatmullRomCurve3(CGI.points,false,'centripetal'),cerca(CGI,V3(XG,YE,0)),RGI,RHI,V3(1,0,0),{n:6,t:5});return {P,A:P[0].clone()}})(),PDE=(()=>{const P=atado(CGD,cerca(CGD,PGD),.00105,RHI,V3(0,-1,0),{n:5,t:5}).map(p=>p.sub(PGD));return {P,A:P[0].clone()}})();
+const HS=CHI.map((c,i)=>{const m=mat(c,.22,.92,{cloud:.2,id:'hil'+i}),q=[SC,NUD].map(p=>{const g=new THREE.Group();p.add(g);return g});[PIZ.P,PDE.P].forEach((P,j)=>{const b=new Body(q[j]);b.add(tubo(P,RHI),m);b.done()});const s=new THREE.MeshStandardMaterial({color:lin(c),roughness:.22,metalness:.92,envMapIntensity:1});return {n:q,r:[recto(RHI,s),recto(RHI,s)]}});
+/* ================= el clavijero: eje con el sedal enrollado y su botón ================= */
+const EJE=new THREE.Group(),PAL=new THREE.Group();SC.add(EJE,PAL);EJE.position.set(XT-.0060,YE,0);PAL.position.set(XT-.0135,YE,.0118);const EJB=new Body(EJE),PAB=new Body(PAL),SEDM=mat('#dfe4e4',.28,0,{id:'sed',cloud:.1});
+EJB.add(lathe([[0,-.0096],[.0024,-.0096],[.0030,-.0088],[.0030,.0056],[0,.0056]],.0005,30,{cell:.004}),MP.cro,AZ).add(cyl(.0010,-.0031,.0031,.0002,14),M.blk2,MX(0,0,-.0068)).add(rosca(.0031,.0037,-.0036,.0036,.0009,{n:30,q:6}),SEDM,AZ).add(cyl(.0032,-.0036,.0036,.0003,28,{cell:.002}),SEDM,AZ);EJB.done();
+PAB.add(cyl(.0017,.0080,.0205,.0004,20),MP.cro).add(lathe([[0,.0112],[.0031,.0112],[.0031,.0130],[.0024,.0142],[0,.0142]],.0004,28),MP.cro).add(lathe([[0,.0178],[.0030,.0178],[.0036,.0200],[.0036,.0215],[0,.0215]],.0005,28),MP.cro);
+// el botón, de una pieza, con las caras casi planas y el canto redondo
+{const g=new THREE.SphereGeometry(1,44,26),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),e=Math.hypot(x,y),t=Math.atan2(y,x),k=e>1e-6?Math.pow(e,.62)/e:0;p.setXYZ(i,.0106*x*k*(1+.09*Math.cos(2*t)),.0074*y*k*(1-.10*Math.cos(2*t)),.0031*Math.sign(z)*Math.pow(Math.abs(z),.60))}g.computeVertexNormals();PAB.add(crease(g,80),MP.cro,MX(0,.0278,0))}PAB.done();
+// el sedal, del gancho del dinamómetro al eje, con su nudo
+const SDS=new THREE.MeshStandardMaterial({color:lin('#d3dadb'),roughness:.30,envMapIntensity:.95}),SED=recto(.00042,SDS),PAR=(()=>{const P=atado(CGA,cerca(CGA,V3(0,.0024,0)),.0019,.00042,V3(0,1,0),{n:2,t:6,l:.016});const B=new Body(DYN.g);B.add(tubo(P,.00042),SEDM);B.done();return P[0].clone()})();
 /* ================= los carretes de hilo ================= */
 // Cada uno: alas de plástico moldeado con su muesca, tubo hueco, el hilo enrollado espira a espira (la última capa, a medio gastar), el cabo que sale por la muesca y la etiqueta de papel pegada en el ala
 // deLejos: de lejos, las espiras de una en una ya no caben en un píxel y el carrete parecía un cilindro liso. En uno de verdad se siguen viendo rayas: grupos de espiras algo más juntas o más separadas. Aquí se dibujan esos grupos, de 2 a 11 espiras, y a cada distancia salen los que miden de tres a siete píxeles
@@ -67,35 +77,40 @@ const CAR=new Body(SC);{const pl=mat('#e6e3da',.42,0,{grain:.000030,gs:.018,clou
     for(let i=0;i<260;i++){X.fillStyle='rgba(120,95,50,'+(.02+.05*rnd())+')';X.fillRect(-17+34*rnd(),-17+34*rnd(),.1+.7*rnd(),.08)}X.restore();X.save();X.translate(c,c);X.textBaseline='middle';X.fillStyle='#fff';X.textAlign='center';X.font='700 2.5px '+FONT;{const t=o.t[0],n=t.length;let L=0;const W=[...t].map(u=>X.measureText(u).width+.22);const T=W.reduce((a,b)=>a+b,0);[...t].forEach((u,i)=>{const a=-Math.PI/2+(L+W[i]/2-T/2)/14.1;X.save();X.rotate(a+Math.PI/2);X.translate(0,-14.2);X.fillText(u,0,0);X.restore();L+=W[i]})}
     X.fillStyle='#26282b';X.font='700 2.7px '+FONT;X.fillText(o.t[1],0,10.2);X.font='500 1.75px '+FONT;X.fillText(o.t[2],0,13.1);X.strokeStyle='rgba(60,50,30,.45)';X.lineWidth=.12;X.beginPath();X.arc(0,0,16.3,0,2*Math.PI);X.stroke();X.beginPath();X.arc(0,0,8.3,0,2*Math.PI);X.stroke();X.restore()},'car'+o.id,mul(m,MX(0,.0378-.0003,0,-Math.PI/2,0,o.gr)))};
  const den=mat('#cfccc2',.6,0,{side:THREE.DoubleSide,id:'crd'});
- carrete(-.235,-.130,.35,{id:'k',c:'#c3bcae',ro:.24,p:.00040,q:.72,irr:.6,den,et:'#5b6470',gr:.2,lb:.85,la:.0040,lh:.0045,t:['HILO DE CONSTANTÁN','Ø 0,40 mm','100 m · 3,9 Ω/m']});
- carrete(-.183,-.112,-.5,{id:'u',c:'#e08a58',ro:.17,p:.00050,q:.58,irr:.8,den,et:'#a8441f',gr:-.75,lb:1.05,la:.0060,lh:.0030,t:['HILO DE COBRE','Ø 0,50 mm','50 m · 0,09 Ω/m']})}CAR.done();
+ carrete(-.300,-.128,.35,{id:'k',c:'#c3bcae',ro:.24,p:.00040,q:.72,irr:.6,den,et:'#5b6470',gr:.2,lb:.85,la:.0040,lh:.0045,t:['HILO DE CONSTANTÁN','Ø 0,40 mm','100 m · 3,9 Ω/m']});
+ carrete(-.246,-.146,-.5,{id:'u',c:'#e08a58',ro:.17,p:.00050,q:.58,irr:.8,den,et:'#a8441f',gr:-.75,lb:1.05,la:.0060,lh:.0030,t:['HILO DE COBRE','Ø 0,50 mm','50 m · 0,09 Ω/m']})}CAR.done();
 
 /* ================= amplificador y contador ================= */
 // Los de la foto del laboratorio (mec_acu.js): caja azul marino y frente blanco. AMP.F, CON.F: marco de su frente. La señal sale del amplificador dos veces: por el conector coaxial, al osciloscopio, y por las dos hembrillas, al contador; de los 5 V del contador sale la corriente de la lámpara
-const AMX=.142,COX=.412,AMZ=-.222,AMP=ampliV({k:'amp',bin:1,bnc:1,cl:{y:['y','r',-90],k:['k1','b',-90]}}).sit(AMX,AMZ),CON=contadorV({k:'con',cl:{p:['p','r',-90],n:['n','b',-90],a:['v1','r',-90],b:['v2','b',-90]}}).sit(COX,AMZ),DSC=CON.D,DCM=CON.P;
+const AMX=.172,COX=.444,AMZ=-.285,AMP=ampliV({k:'amp',bnc:1,cl:{y:['y','r',-90],k:['k1','b',-90]}}).sit(AMX,AMZ),CON=contadorV({k:'con',cl:{p:['p','r',-90],n:['n','b',-90],a:['v1','r',-90],b:['v2','b',-90]}}).sit(COX,AMZ),DSC=CON.D,DCM=CON.P;
 
 /* ================= el osciloscopio ================= */
 // Analógico, como el de la foto de la ficha de Mecánica Clásica; aquí, con todos sus mandos vivos (mec_osc.js). Enseña la señal amplificada de la fotocélula
-const OSC=osciloscopioV(-.190,-.225,trazaV);
+const OSC=osciloscopioV(-.285,-.288,trazaV);
 /* ================= cables ================= */
-{const CAB=new Body(SC),w=(m,p)=>{const v=V3(...p).applyMatrix4(m);return [v.x,v.y,v.z]},R=.0024,zc=ZD+DIZ+ADZ+BNCL,rec=(e,l)=>{const v=e.p.clone().addScaledVector(e.d,l);return [v.x,v.y,v.z]};
- // de la fotocélula, por delante y por encima del hilo, a la entrada del amplificador
- {const e=AMP.sal(AMP.bin);cableAt(CAB,[[0,YC,zc-.002],[0,YC-.0010,zc+.010],[.0170,YC-.0030,zc+.026],[.0480,YC+.0040,zc+.012],[.0700,.0700,.0800],[.0790,.0940,.0200],[.0790,.0990,-.0500],[.0780,.0930,-.1150],rec(e,.022),rec(e,.010),rec(e,-.002)],M.cab,R)}
+{const CAB=new Body(SC),w=(m,p)=>{const v=V3(...p).applyMatrix4(m);return [v.x,v.y,v.z]},R=.0024,rec=(e,l)=>{const v=e.p.clone().addScaledVector(e.d,l);return [v.x,v.y,v.z]};
+ // en la entrada del amplificador, un adaptador de coaxial a dos hembrillas, con las dos clavijas del cable de la fotocélula; sus dos hilos se juntan en un manguito termorretráctil
+ {const m=AMP.bin.m.clone().premultiply(AMP.W?AMP.W:new THREE.Matrix4()),H=adapIN(CAB,m),E=[['r',-1],['b',1]].map(([c,s])=>clav(CAB,H(s),c,-90)),X=V3(0,0,0).applyMatrix4(m).x,j=[X-.0040,.0085,AMZ+.1080],gr=CLC.s[1];
+  E.forEach((e,i)=>{const s=i?1:-1;cableAt(CAB,[rec(e,-.004),rec(e,0),rec(e,.012),[X+s*.0060,.0150,AMZ+.0920],[j[0]+s*.0011,j[1]+.0008,j[2]-.0060],[j[0]+s*.0010,j[1],j[2]+.0040]],CLC[e.c][1],.00135)});
+  CAB.add(tube([[j[0],j[1]+.0012,j[2]-.0070],[j[0]-.0004,j[1]-.0010,j[2]+.0040],[j[0]-.0014,.0052,j[2]+.0150],[j[0]-.0030,.0034,j[2]+.0250]],.0030,30,14),M.gom);
+  // el cable gris: de la fotocélula a la mesa, por encima de la regla, por debajo del hilo y de la lámpara
+  cableAt(CAB,[rec(EFO,-.003),rec(EFO,.004),[.0004,.0190,ZFO+.0100],[.0008,.0130,ZFO+.0040],[.0010,RGH+.0026,.0190],[.0012,RGH+.0031,.0130],[.0014,.0100,.0068],[.0018,.0052,.0004],[.0022,.0022,-.0090],[.0040,.0021,-.0400],[.0120,.0021,-.0780],[.0360,.0021,-.1120],[.0700,.0021,-.1300],[j[0]-.0130,.0021,j[2]+.0360],[j[0]-.0030,.0034,j[2]+.0250],[j[0]-.0014,.0052,j[2]+.0150]],gr,.0019)}
  // de su salida, al contador, tendidos en la mesa entre los dos
- cabo(CAB,AMP.sal(AMP.cl.y),CON.sal(CON.cl.p),[[.1830,-.1490],[.2500,-.1330],[.3240,-.1430]]);cabo(CAB,AMP.sal(AMP.cl.k),CON.sal(CON.cl.n),[[.1790,-.1560],[.2470,-.1400],[.3240,-.1520]]);
+ const dx=AMX-.142,dz=AMZ+.222;cabo(CAB,AMP.sal(AMP.cl.y),CON.sal(CON.cl.p),[[.1830+dx,-.1490+dz],[.2500+dx,-.1330+dz],[.3240+dx,-.1430+dz]]);cabo(CAB,AMP.sal(AMP.cl.k),CON.sal(CON.cl.n),[[.1790+dx,-.1560+dz],[.2470+dx,-.1400+dz],[.3240+dx,-.1520+dz]]);
  // y por el coaxial, al osciloscopio
- {const e=AMP.sal(AMP.bnc),K=(x,y,v)=>w(OSC.M,[x,y,v]),[bx,by]=OBN[0],zb=BNCL-.0030;cableAt(CAB,[rec(e,-.002),rec(e,.008),[AMX+.0540,.0560,-.1520],[AMX+.0420,.0130,-.1240],[.1300,.0026,-.1130],[.0800,.0026,-.1290],[.0420,.0026,-.1500],[.0020,.0026,-.1540],[-.0400,.0026,-.1390],[-.0820,.0050,-.1290],[-.1180,.0260,-.1270],[-.1500,.0640,-.1360],K(bx+.0060,by-.0060,zb+.0340),K(bx,by-.0006,zb+.0100),K(bx,by,zb)],M.cab,R)}
+ {const e=AMP.sal(AMP.bnc),K=(x,y,v)=>w(OSC.M,[x,y,v]),[bx,by]=OBN[0],zb=BNCL-.0030,z=AMZ;cableAt(CAB,[rec(e,-.002),rec(e,.008),[AMX+.0480,.0560,z+.0700],[AMX+.0300,.0130,z+.0980],[AMX-.0060,.0045,-.1660],[.1300,.0026,-.1570],[.1130,.0052,-.1500],[.0920,.0086,-.1455],[.0690,.0052,-.1470],[.0400,.0026,-.1540],[-.0100,.0026,-.1660],[-.0600,.0026,-.1780],[-.1200,.0026,-.1870],[-.1720,.0040,-.1890],[-.2060,.0230,-.1840],K(bx+.0120,by-.0200,zb+.0480),K(bx+.0010,by-.0020,zb+.0220),K(bx,by,zb+.0080),K(bx,by,zb)],M.cab,R)}
  // de los 5 V del contador a la lámpara
- {const x=DIL+.0004+PLUGL,E=s=>({p:V3(s*(x-.002),YH,ZL),d:V3(s,0,0),c:s>0?'r':'b'});cabo(CAB,E(1),CON.sal(CON.cl.a),[[.1300,-.0860],[.2300,-.0960],[.3500,-.1010],[.4600,-.1160]]);
- cabo(CAB,E(-1),CON.sal(CON.cl.b),[[-.0720,.0300,ZL-.0030],[-.0560,-.0600],[-.0100,-.0560],[.0500,-.0560],[.1300,-.0760],[.2300,-.0860],[.3500,-.0910],[.4600,-.1050]])}
+ cabo(CAB,ELA[0],CON.sal(CON.cl.a),[[.0560,.1010,ZX-.0040],[.0860,.0560,ZX-.0140],[.1080,.0160,ZX-.0260],[.1420,.00205,ZX-.0420],[.2300,-.1560],[.3400,-.1700],[.4400,-.1820]]);
+ cabo(CAB,ELA[1],CON.sal(CON.cl.b),[[.0300,.1060,ZX-.0290],[.0640,.0820,ZX-.0370],[.0930,.0300,ZX-.0460],[.1240,.0060,ZX-.0540],[.1600,-.1500],[.2300,-.1640],[.3400,-.1780],[.4400,-.1920]]);
  // los tres aparatos, enchufados a la red
  cabo(CAB,...redA(AMP.red(),AMX-.060),{mt:M.cab});cabo(CAB,...redA(CON.red(),COX-.060),{mt:M.cab});
- {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480);cableAt(CAB,[e,f,[f[0],f[1]-.0150,f[2]-.0130],[f[0],f[1]-.0500,f[2]-.0170],[f[0],f[1]-.1400,f[2]-.0180],[f[0],-.3200,f[2]-.0180],[f[0],-.6480,f[2]-.0180]],M.cab,.0032,{libre:1})}
+ {const m=mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),q=(y,z)=>{const v=V3(0,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};cableRed(CAB,m,null,.0032);const e=q(0,.0380),f=q(-.0004,.0480),x=f[0]+.0300;cableAt(CAB,[e,f,[f[0]+.0030,f[1]*.42,f[2]-.0340],[f[0]+.0120,.0050,f[2]-.0620],[x-.0040,.0034,f[2]-.1100],...porBorde(x,TBL.z0,.0032)],M.cab,.0032)}
 CAB.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
 /* ================= el dedo que pulsa el hilo ================= */
-// Solo se ve mientras lo pulsa. SDE: su sombra en el tablero, muy suave
-const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(-.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las demás prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// Solo se ve mientras lo pulsa. Es la izquierda: llega por el lado libre, el que no ocupa la pinza de la fotocélula. SDE: su sombra en el tablero, muy suave
+const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
+DEDO.H.scale.x*=-1;DEDO.mt.color=lin('#c8967c');
+// la mesa, sin manchas de sombra; en su reflejo, solo lo que se nota (mec_m2.js)
+mesaLisa();reflejoLigero();alcance();

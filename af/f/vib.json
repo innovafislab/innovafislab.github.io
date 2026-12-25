@@ -24,74 +24,14 @@
  ],
  "ok": [
   [
-   "distrib@a",
-   "tableClamp@a5",
-   "vástago del distribuidor sujeto en la mordaza"
+   "adapIN",
+   "ampliV",
+   "adaptador enroscado en la entrada"
   ],
   [
-   "cuerpo@a(27|10|9)",
-   "cuerpo@a(27|28|9)",
-   "eje y tornillo sin fin en los agujeros de su horquilla, y engranados"
-  ],
-  [
-   "cuerpo@a27",
-   "cuerpo@a30",
-   "sedal enrollado en su eje"
-  ],
-  [
-   "cuerpo@a30",
-   "dinamo",
-   "sedal atado al gancho"
-  ],
-  [
-   "dinamo",
-   "tb@a19",
-   "hilo atado al dinamómetro"
-  ],
-  [
-   "cuerpo@a(7|20)",
-   "tb@a19",
-   "hilo atado al gancho"
-  ],
-  [
-   "cuerpo@a4[34]",
-   "wetMesh@a4[45]",
-   "bombilla roscada en su portalámparas"
-  ],
-  [
-   "cuerpo@a19",
-   "dinamo",
-   "lazada del hilo en el gancho"
-  ],
-  [
-   "cuerpo@a19",
-   "tb@a19",
-   "lazada del hilo"
-  ],
-  [
-   "cuerpo@a31",
-   "(dinamo|cuerpo@a30)",
-   "lazada del sedal"
-  ],
-  [
-   "cuerpo@a32",
-   "dinamo",
-   "lazada del sedal en el gancho"
-  ],
-  [
-   "cuerpo@a47",
-   "wetMesh@a48",
-   "bombilla roscada en su portalámparas"
-  ],
-  [
-   "cuerpo@a31",
-   "cuerpo@a32",
-   "lazada del sedal"
-  ],
-  [
-   "cuerpo@a27",
-   "cuerpo@a31",
-   "sedal enrollado en su eje"
+   "(cabo|cableAt)",
+   "(ampliV|contadorV|clav|osciloscopioV)",
+   "cable en su clavija, en su conector o en la toma de la red"
   ],
   [
    "cableRed",
@@ -99,9 +39,49 @@
    "toma de red encastrada en la tapa"
   ],
   [
-   "(cabo|cableAt)",
-   "(ampliV|contadorV|plugAt|osciloscopioV)",
-   "cable en su clavija, en su conector o en la toma de la red"
+   "distribA",
+   "lamparaC",
+   "patas de la lámpara en los casquillos del distribuidor"
+  ],
+  [
+   "cableAt",
+   "fotocelA",
+   "cable en su pasamuros"
+  ],
+  [
+   "cableAt@a9[0-9]",
+   "cuerpo@a95",
+   "los hilos y el cable, dentro del manguito termorretráctil"
+  ],
+  [
+   "cuerpo@a1[67]",
+   "cuerpo@a57",
+   "eje del botón, en el cuello de la caja del engranaje"
+  ],
+  [
+   "cuerpo@a61",
+   "dinaT",
+   "sedal atado al gancho de arriba"
+  ],
+  [
+   "cuerpo@a56",
+   "cuerpo@a61",
+   "sedal enrollado en su eje"
+  ],
+  [
+   "cuerpo@a11",
+   "cuerpo@a53",
+   "hilo atado al gancho"
+  ],
+  [
+   "cuerpo@a53",
+   "dinaT",
+   "hilo atado al dinamómetro"
+  ],
+  [
+   "cuerpo@a40",
+   "dinaT",
+   "rótulo pegado por dentro del tubo"
   ]
  ],
  "vistas": [
