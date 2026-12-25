@@ -177,6 +177,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (max-width:820px),(max-height:520px){.pin{left:7px;bottom:6px}.lect{gap:6px}.lect canvas{height:33px!important}.lect figcaption{font-size:11px}.pin.lect figcaption{padding:0 4px 1px!important;border-radius:5px;letter-spacing:-.015em}}
 @media (max-width:340px){#pinL{transform:scale(.9);transform-origin:0 100%}}
 .pin.lect.col{top:54px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.pin.lect.col .co{flex-direction:column;align-items:flex-start;gap:9px}
+.pin.lect.col.dos{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:start!important}
 @media (max-width:820px),(max-height:520px){.pin.lect.col,.pin.lect.col .co{gap:5px}.pin.lect.col{top:46px}}
 /* ventana de medida */
 /* medir con el calibre en la escena (medc.js): solo queda el recuadro del nonio o, con una regla, los de sus dos extremos */
@@ -213,6 +214,9 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important;gap:6px}html body:no
 @media (max-width:820px) and (orientation:portrait) and (max-height:770px){#pinA{--aw:92px}}
 /* móvil tumbado: la columna de mandos es estrecha */
 @media (orientation:landscape) and (max-height:520px){#pinA{--aw:138px}.mrow.dat{flex-direction:column;gap:1px;padding:0 2px 2px}html body:not(#_) .mctl .mrow.segs .seg{font-size:10.8px!important;letter-spacing:-.02em;padding:0!important}html body:not(#_) .mctl .mrow.acts .mmbtn{padding:0 2px!important;font-size:12.5px!important}.mctl .mrow.acts .mmbtn svg{display:none}}
+/* con las barras del navegador a la vista quedan unos 280 px de alto: el cronómetro pasa a otra columna */
+@media (orientation:landscape) and (max-height:350px){.sim3 #pinA{flex-flow:column wrap!important;align-content:flex-start;height:calc(100% - 52px);width:262px;gap:4px 8px;pointer-events:none;--aw:126px}#pinA figure{pointer-events:auto}}
+@media (orientation:landscape) and (max-height:350px) and (max-width:700px){.sim3 #pinA{width:216px;--aw:104px}}
 </style>
 <header><a class="back" href="laboratorios.html#fai" aria-label="Volver al Laboratorio de Física Aplicada a la Ingeniería">←</a><h1>Péndulos acoplados: modos normales y batidos</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
@@ -2422,8 +2426,9 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;DISP=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha; y los recuadros de lectura, en fila abajo o en columna a la izquierda (mejor para los montajes altos): se queda la combinación que deja el montaje más grande; a igualdad, si el montaje es alto, la columna
+// En un móvil apaisado, con cuatro recuadros o más, también en dos columnas (c=2): en una no caben, y en fila dejan un montaje alto en dos tercios de la ventana
 // Si no caben con su tamaño, los recuadros se encogen un poco (los rótulos, no)
-function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',c);if(!e.offsetParent)continue;
+function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.querySelectorAll('.rz,canvas');for(const q of L){q.style.removeProperty('width');q.style.removeProperty('height')}e.classList.toggle('col',!!c);e.classList.toggle('dos',c===2);if(!e.offsetParent)continue;
   // en fila, si no caben a lo ancho (en un móvil estrecho), también
   if(!c){const F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent&&getComputedStyle(f).position!=='absolute');if(F.length<2)continue;const x0=box.getBoundingClientRect().left,B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),so=()=>Math.max(...F.map(f=>f.getBoundingClientRect().right))-x0-box.clientWidth+6;let k=1;for(let i=0;i<5;i++){const s=so();if(s<=0)break;k*=Math.max(.8,1-s/B.reduce((s,q)=>s+q[1]*k,0));if(k<.6)break;for(const [q,w,g] of B){if(q.tagName!=='CANVAS')q.style.setProperty('width',Math.floor(w*k)+'px','important');q.style.setProperty('height',Math.floor(g*k)+'px','important')}}continue}
   const av=box.getBoundingClientRect().bottom-8-e.getBoundingClientRect().top,F=[...e.querySelectorAll('figure')].filter(f=>f.offsetParent),h=e.offsetHeight;if(h<=av||!F.length)continue;const B=[...L].filter(q=>q.offsetParent).map(q=>[q,q.offsetWidth,q.offsetHeight]),t=B.reduce((s,q)=>s+q[2],0),k=(av-(h-t))/t;if(k<.66)continue;
@@ -2431,10 +2436,11 @@ function columna(c){for(const p of PINS)if(p.zone!==false){const e=p.el,L=e.quer
 function cabeCol(){const b=box.getBoundingClientRect();return PINS.some(p=>p.zone!==false&&p.el.offsetParent)&&PINS.every(p=>{if(p.zone===false||!p.el.offsetParent)return true;const r=p.el.getBoundingClientRect();return r.bottom<b.bottom-5&&r.width<b.width*.45})}
 // Una vez elegida, la disposición se mantiene al ocultar la guía o cambiar la ventana, salvo que otra deje el montaje bastante más grande: los recuadros no van de un lado a otro
 let DISP=null;function fitV0(){const v=V0(),R=[];
- for(const c of[false,true]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
+ const nf=PM()&&!TALL?PINS.reduce((n,p)=>n+(p.zone===false?0:[...p.el.querySelectorAll('figure')].filter(f=>f.offsetParent).length),0):0;
+ for(const c of nf>3?[0,1,2]:[0,1]){columna(c);if(c&&!cabeCol())continue;for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);if(p&&pisa()||c&&!PM()&&pisa())continue;const r=fitDesk(v);if(r)R.push(Object.assign(r,{c,p}))}}
  let b=null;for(const r of R)if(!b||r.m<b.m*(r.c&&!b.c?r.alto>.8?1.012:.97:r.p&&!b.p?.98:1)-1e-4)b=r;
  const q=b&&DISP&&DISP.t===TALL&&R.find(r=>r.c===DISP.c&&r.p===DISP.p);if(q&&q.m<b.m*1.12)b=q;if(b&&DESK.ready)DISP={c:b.c,p:b.p,t:TALL};
- columna(!!b&&b.c);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
+ columna(b?b.c:0);mcBox.classList.toggle('bt',!!b&&b.p);return b||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
 function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h))));if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
