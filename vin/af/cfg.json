@@ -859,11 +859,11 @@
   "name": "fai-pendulos-acoplados",
   "view": [
    -0.1,
-   0.22,
-   1.6927,
-   0.24,
-   0.4532,
-   0.0063
+   0.18,
+   1.12,
+   0.18,
+   0.29,
+   0.02
   ],
   "js": "(()=>{const A=__app;A.setM(60);for(let i=0;i<600;i++)A.paso(.01);A.soltar(2);for(let i=0;i<400&&!(A.D.T>A.D.Tr&&A.D.Tr);i++)A.paso(.005);window.__frz=true})();",
   "wait": 600,
@@ -1080,13 +1080,13 @@
   "name": "fai-pendulo-simple",
   "view": [
    -0.62,
-   0.22,
-   1.648,
-   0.0581,
-   0.5217,
-   0.0144
+   0.16,
+   1.0,
+   0.03,
+   0.755,
+   0.05
   ],
-  "js": "__app.para();__app.setL(.62);__app.setX(.16);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.para();__app.setL(.36);__app.setX(.13);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
   "wait": 600,
   "crop": [
    30,
