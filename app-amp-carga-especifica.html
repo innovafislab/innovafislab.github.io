@@ -270,7 +270,7 @@ const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // En el móvil, donde el montaje va en vertical, la mesa es más honda
 const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth;
-const SCN={tbl:{x0:-.76,x1:.76,z0:HONDA?-.70:-.50,z1:.70},ty:.05,piv:()=>[BOB?BOB.g.position.x:0,BOB?BOB.g.position.z:0,.02,.26]};
+const SCN={tbl:{x0:-.76,x1:.76,z0:HONDA?-.70:-.50,z1:HONDA?.86:.70},ty:.05,piv:()=>[BOB?BOB.g.position.x:0,BOB?BOB.g.position.z:0,.02,.26]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
@@ -2583,7 +2583,7 @@ function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mod
 // la rueda acerca o aleja siempre, también sobre un mando: los mandos se mueven arrastrándolos o con su deslizador
 let focT=0;box.addEventListener('wheel',e=>{e.preventDefault();
  if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();zoomA(e.clientX,e.clientY,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)));touched=true;invalidate(true)},{passive:false});
-box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}zoomTo('pt',h.point,Math.max(.22,dist*.42))});
+box.addEventListener('dblclick',e=>{const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
 function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
@@ -2667,7 +2667,7 @@ function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{bob:[-.010,-.150,0],fl:[-.408,-.045,.14],fr:[.440,-.045,-.14],da:[-.165,.165,.08],dv:[.165,.165,-.08],rl:[-.47,[]],rr:[.50,[]]},T:{bob:[-.010,-.070,-.42],fl:[-.150,-.420,.10],fr:[.165,-.400,-.10],da:[-.115,.300,.10],dv:[.112,.330,-.06],rl:[-.18,[]],rr:[.20,[]]}};
+const LAY={S:{bob:[-.010,-.150,0],fl:[-.408,-.045,.14],fr:[.440,-.045,-.14],da:[-.165,.165,.08],dv:[.165,.165,-.08],rl:[-.47,[]],rr:[.50,[]]},T:{bob:[-.010,-.070,-.42],fl:[-.150,-.420,.10],fr:[.165,-.400,-.10],da:[-.140,.326,.10],dv:[.118,.334,-.06],rl:[-.18,[]],rr:[.20,[]]}};
 let LK='';
 const enA=(o,x,z,y)=>{const p=hacia(o.W,x,y||0,z);return y===undefined?[p.x,p.z]:[p.x,p.y,p.z]};
 const K=k=>({c1:()=>[FL.sal(FL.cl.p),DA.sal(DA.cl['10A'])],c2:()=>[DA.sal(DA.cl.COM),BOB.sa('di')],c3:()=>[BOB.sa('dd'),BOB.sa('ti')],c4:()=>[BOB.sa('td'),FL.sal(FL.cl.n)],
@@ -2680,7 +2680,7 @@ const VIA={S:{c1:{v:[[-.499,.028],[-.496,.088],[-.446,.158],[-.360,.204],[-.280,
   w:{v:[[.318,-.085],[.322,-.030],[.338,.017],[.364,.027]]},a:{v:[[.306,-.120],[.305,-.060],[.309,-.012],[.327,.034],[.360,.049],[.395,.038]]},k:{v:[[.295,-.105],[.293,-.050],[.296,.000],[.314,.050],[.353,.069],[.402,.056],[.430,.034]]},
   h2:{v:[[.284,-.110],[.281,-.045],[.284,.010],[.302,.064],[.347,.088],[.420,.085],[.472,.062],[.490,.040]]},h1:{v:[[.272,-.095],[.269,-.040],[.272,.018],[.291,.078],[.341,.106],[.420,.106],[.505,.101],[.551,.078],[.552,.044]]},
   vr:{v:[[.415,.0100,.060],[.398,.0092,.086],[.380,.0060,.114],[.344,.152],[.296,.190],[.250,.212],[.216,.208]]},vb:{v:[[.412,.0100,.082],[.402,.0092,.106],[.388,.0050,.134],[.360,.180],[.312,.220],[.248,.239],[.188,.238],[.162,.220]]}},
- T:{c1:{v:[[-.246,-.342],[-.262,-.280],[-.262,-.150],[-.256,0],[-.250,.130],[-.234,.255],[-.206,.330],[-.172,.346]]},c2:{v:[[-.050,.326],[-.030,.300],[-.029,.235],[-.054,.165],[-.104,.106],[-.140,.080],[-.142,.056]]},c3:C3,
+ T:{c1:{v:[[-.246,-.342],[-.264,-.280],[-.266,-.150],[-.264,0],[-.264,.140],[-.256,.274],[-.231,.352],[-.197,.371]]},c2:{v:[[-.075,.351],[-.052,.325],[-.047,.256],[-.064,.180],[-.108,.110],[-.140,.080],[-.142,.056]]},c3:C3,
   c4:{f:()=>[bo(.066,-.161,.0030),bo(.046,-.180,.0072),bo(.016,-.196,.0050),[.020,-.285],[-.070,-.305],[-.150,-.314],[-.204,-.332],[-.222,-.350]]},
   w:{v:[[.286,.088],[.276,.050],[.254,-.010],[.240,-.090],[.236,-.180],[.222,-.245],[.185,-.272],[.135,-.280],[.100,-.296],[.088,-.320]]},a:{v:[[.303,.045],[.290,0],[.268,-.055],[.253,-.120],[.248,-.195],[.233,-.258],[.200,-.286],[.176,-.296],[.155,-.300],[.150,-.306]]},
   k:{v:[[.312,.060],[.304,.012],[.282,-.050],[.266,-.120],[.260,-.200],[.246,-.266],[.216,-.298],[.180,-.312],[.156,-.328]]},h2:{v:[[.322,.040],[.314,0],[.294,-.055],[.278,-.125],[.272,-.205],[.260,-.270],[.236,-.302],[.210,-.316],[.193,-.326]]},
