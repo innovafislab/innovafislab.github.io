@@ -1763,9 +1763,9 @@ const MBV={value:0},VM={
 /* ----- cordón elástico negro. R: su radio ----- */
 const COR={R:.0006,m:mat('#1e1e21',.78,0,{grain:.00004,gs:.0022,cloud:.2,dust:.03,id:'vco'})};
 /* ================= el vibrador ================= */
-// Origen: su eje, en la mesa. a: hacia dónde miran el portafusibles y, a cada lado, los dos bornes (de z hacia x). yc: altura del agujero del vástago por el que pasa la cuerda. VBR: a qué distancia del eje queda el origen de cada clavija, metida del todo
+// Origen: su eje, en la mesa. a: hacia dónde miran el portafusibles y, a cada lado, los dos bornes (de z hacia x). yc: altura del agujero del vástago por el que pasa la cuerda. VBR: a qué distancia del eje queda el origen de cada clavija, metida del todo; ro: el rótulo, en una línea, por encima de los tornillos, como en el del laboratorio
 const VBA=.50,VBR=.0563,VBY=.0505;
-function vibraN(par,a,yc){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
+function vibraN(par,a,yc,ro){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
  // pie de fieltro, base con su cuello, plato, y arriba el aro y la tapa, con el canto redondo
  B.add(lathe([[0,.0004],[.0405,.0004],[.0412,.0012],[.0412,.0092],[0,.0092]],.0006,72,{cell:.010}),VM.fie);
  B.add(lathe([[0,.0090],[.0464,.0090],[.0476,.0102],[.0476,.0238],[.0462,.0252],[.0420,.0253],[.0420,.0302],[.0404,.0308],[.0374,.0309],[.0374,.0364],[0,.0364]],.0010,92,{cell:.007}),VM.neg).add(lathe([[0,.0362],[.0472,.0362],[.0472,.0394],[0,.0394]],.0008,92,{cell:.010}),VM.neg);
@@ -1778,9 +1778,9 @@ function vibraN(par,a,yc){const B=new Body(par),O={B};B.push(MX(0,0,0,0,a));
  for(let i=0;i<4;i++){const t=(i*90+57)*DEG;B.add(cyl(.0028,.0390,.0620,.0003,18,{cell:.008}),VM.pos,MX(.0385*Math.sin(t),0,.0385*Math.cos(t)))}
  // tornillos negros de la tapa, dos agujeros roscados y los rótulos; la parte de abajo del texto, hacia el portafusibles
  for(let i=0;i<4;i++){const t=(26+i*90)*DEG,x=.0260*Math.cos(t),z=.0260*Math.sin(t);B.add(ring(.0040,.0047,.0792,.08006,.0003,34),VM.lis,MX(x,0,z));tornM(B,MX(x,.0782,z),.0040,'cruz',VM.lis,.4+i*1.3)}
- for(const t of[-17,167]){const x=.0400*Math.cos(t*DEG),z=.0400*Math.sin(t*DEG);B.add(ring(.0021,.0027,.0785,.0801,.0002,26),VM.lat,MX(x,0,z)).add(cyl(.0022,.0790,.08003,.00002,20),VM.osc,MX(x,0,z))}
+ for(const t of[-17,167]){const x=.0400*Math.cos(t*DEG),z=.0400*Math.sin(t*DEG);B.add(ring(.0021,ro?.0024:.0027,.0785,.0801,.0002,26),ro?VM.lis:VM.lat,MX(x,0,z)).add(cyl(.0022,.0790,ro?.08009:.08003,.00002,20),VM.osc,MX(x,0,z))}
  rotulo(B,.0900,.0900,14,(x,w,h)=>{x.fillStyle=x.strokeStyle='#e6e4df';x.textAlign='center';x.textBaseline='alphabetic';const c=w/2,T=(t,X,Y,s,p=700)=>{x.font=p+' '+s+'px '+FONT;x.fillText(t,c+X,c+Y)},cur=(t,a0,s,r=37.2)=>{x.save();x.translate(c,c);x.font='700 '+s+'px '+FONT;const k=[...t].map(q=>x.measureText(q).width+s*.03),W=k.reduce((p,q)=>p+q,0);let a=-W/2;[...t].forEach((q,i)=>{const b=a0-(a+k[i]/2)/r;x.save();x.rotate(b);x.fillText(q,0,r+s*.36);x.restore();a+=k[i]});x.restore()};
-  T('Generador',1,-29.4,5.2);T('de vibraciones',1,-23.6,5.2);T('Máx. 1 A',5.5,18.6,4.8);cur('Libre',.48,5);cur('Bloqueado',-.80,5);
+  if(ro)T(ro,0,-30.2,6);else{T('Generador',1,-29.4,5.2);T('de vibraciones',1,-23.6,5.2)}T('Máx. 1 A',5.5,18.6,4.8);cur('Libre',.48,5);cur('Bloqueado',-.80,5);
   // flecha doble, a lo largo del borde
   x.save();x.translate(c,c);x.lineWidth=.6;x.beginPath();x.arc(0,0,37.2,1.385,1.79);x.stroke();for(const [q,s] of[[1.385,-1],[1.79,1]]){x.save();x.rotate(q);x.translate(37.2,0);x.beginPath();x.moveTo(0,s*2.1);x.lineTo(-1.25,-s*.4);x.lineTo(1.25,-s*.4);x.fill();x.restore()}x.restore()},'vbt',MX(0,.08007,0,-Math.PI/2));
  // palanca del bloqueo, que asoma por su ranura
@@ -2032,6 +2032,14 @@ const alcance=()=>{const V=BAKE.J.slice(0,COARSE?3:5),H=new WeakSet(),me=new Wea
  const llega=(m,f,d)=>{let a=0,b=2;for(const x of X){const v=-d[x],h=(m.max[x]-m.min[x]+f.max[x]-f.min[x])/2+.012,c=(m.max[x]+m.min[x]-f.max[x]-f.min[x])/2;for(const s of[1,-1]){const p=s*v-.05,q=h-s*c;if(p>1e-9)b=Math.min(b,q/p);else if(p<-1e-9)a=Math.max(a,q/p);else if(q<0)return false}if(a>b)return false}return true};
  const pon=f=>{const q=f.m;if(H.has(q))return;H.add(q);Object.defineProperty(q,'visible',{configurable:true,set(){},get(){if(R3.getRenderTarget()!==LM.v)return true;const e=me.get(q)||me.set(q,{n:-1,v:true,y:true}).get(q);if(e.n!==n){e.n=n;const F=q.__f;let k=false;if(F){if(F.b)caja(F.b,A);else A.min.copy(F.c).subScalar(F.r),A.max.copy(F.c).addScalar(F.r);k=moviles().some(m=>V.some(j=>llega(m,A,j.d)))}else k=true;e.v=k||e.y;e.y=k}return e.v}})};
  const m=BAKE.mueve;BAKE.mueve=()=>{n++;m();for(const L of[BAKE.Zs,BAKE.O])if(L)for(const f of L)if(f.m){f.m.__f=f;pon(f)}}};
+/* ================= la ayuda de lo que se repite ================= */
+// Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
+// cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Un aparato entero también puede tener varios textos (i), y el aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));return AYU}}
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -2252,7 +2260,7 @@ for(const m of MATS)if(m.userData.o.id==='canto')m.userData.o.vert=m.userData.o.
 for(const b of BODIES)for(const q of b.g.children)if(q.isMesh&&q.material.userData.o&&q.material.userData.o.id==='canto'){const I=q.geometry.index.array,N=q.geometry.attributes.normal.array;for(let i=0;i<I.length;i+=3){const t=I[i];I[i]=I[i+1];I[i+1]=t}for(let i=0;i<N.length;i++)N[i]=-N[i];b.L.N.set(N,3*q.userData.v0)}
 /* ================= el vibrador ================= */
 // VMO se desplaza por la mesa con todo el aparato. El cuerpo (VIB) se puede girar; el vástago, no: su agujero mira siempre a la polea
-const VMO=new THREE.Group(),VIB=new THREE.Group(),VAG=new THREE.Group();SC.add(VMO);VMO.add(VIB,VAG);const VBN=vibraN(VIB,.25,YC),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;VAG.add(EJE);
+const VMO=new THREE.Group(),VIB=new THREE.Group(),VAG=new THREE.Group();SC.add(VMO);VMO.add(VIB,VAG);const VBN=vibraN(VIB,.25,YC,'Vibrador'),VBO=VBN.B,EJE=VBN.eje,EJB=VBN.E;VAG.add(EJE);
 /* ================= la polea, en su portaplacas, sujeto por la mordaza al extremo de la mesa ================= */
 const PSO=new Body(SC),YHB=AY+mm(PLN.b-5.8);portaN(PSO,MX(XRO,YHB,ZH),2*PLN.g+.1,-38-YHB*1000);mordN(PSO,XE,ZH,SCN.edge.t*1000);PSO.done();
 const PLG=new THREE.Group();PLG.position.set(XP,AY,0);SC.add(PLG);const POL=poleaN(PLG);
@@ -2787,11 +2795,13 @@ mcSl(()=>CM.on?CM.sl():{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
 /* ================= la ayuda: qué es cada cosa ================= */
 // Los nodos y los vientres no tienen cuerpo: sus zonas van con la cuerda. nd(i): el punto a i medios husos del vástago; los que no hay se van lejos
-{const nd=i=>()=>S.on&&D.mx>.0012&&i<2*NH?MX(D.x+(XP-D.x)*i/(2*NH),YC,0):MX(0,-9,0),imp=[1,3,5,7,9,11,13,15],par=[2,4,6,8,10,12,14],an=()=>S.on&&D.mx>.0012;
+{const nd=i=>()=>S.on&&D.mx>.0012&&i<2*NH?MX(D.x+(XP-D.x)*i/(2*NH),YC,0):MX(0,-9,0),imp=[1,3,5,7,9,11,13,15],par=[2,4,6,8,10,12,14],an=()=>S.on&&D.mx>.0012,
+ hu=AYT.huso(72,.0016,SC,u=>{const v=u*N0,i=Math.min(N0-1,Math.floor(v)),k=v-i,m=a=>a[i]+(a[i+1]-a[i])*k;return [D.x+(XP-D.x)*u,YC+m(D.C),m(D.A)]});
+hu.si();
 ayuda({AP:{
  gen:{n:'Generador de funciones',p:[GNG],d:'Produce la señal que hace vibrar la cuerda. Al cambiar su frecuencia se buscan los modos normales, que aparecen a las frecuencias en las que la cuerda vibra con mayor amplitud.'},
  vib:{n:'Vibrador',p:[VBO,EJB],d:'Transmite a la cuerda la señal del generador: mueve uno de sus extremos arriba y abajo y envía ondas hacia la polea. Funciona como un altavoz, con una bobina y un imán.'},
- cue:{n:'Cuerda',p:[CU.G],i:()=>AUGON?1:0,d:['Es lo que se estudia. La onda que envía el vibrador se refleja en la polea, y a ciertas frecuencias la onda que va y la que vuelve forman una onda estacionaria de gran amplitud: un modo normal.','Modo normal a cámara lenta. Los puntos de un mismo huso oscilan a la vez, y los del huso contiguo, en sentido opuesto. El número de husos es el número de modo, <i>n</i>.']},
+ cue:{n:'Cuerda',sol:true,si:hu.si,z:hu.z,i:()=>{hu.si();return AUGON?1:0},d:['Es lo que se estudia. La onda que envía el vibrador se refleja en la polea, y a ciertas frecuencias la onda que va y la que vuelve forman una onda estacionaria de gran amplitud: un modo normal.','Modo normal a cámara lenta. Los puntos de un mismo huso oscilan a la vez, y los del huso contiguo, en sentido opuesto. El número de husos es el número de modo, <i>n</i>.']},
  pol:{n:'Polea',p:[PSO,POL],d:'Es el otro extremo fijo de la cuerda, donde se reflejan las ondas. Además dobla la cuerda hacia abajo, para que el peso que cuelga la tense.'},
  pes:{n:'Portapesas y pesa',p:[PEB],d:'Dan a la cuerda la tensión <i>T</i> = <i>mg</i>, con <i>m</i> = 20 g. La tensión interviene en la frecuencia de los modos y hace falta para calcular la densidad lineal de la cuerda.'},
  cin:{n:'Cinta métrica',p:[CTA.K,CTA.H,CTA.T],d:'Mide la longitud <i>L</i> de la cuerda que vibra, del vástago al eje de la polea. De ella dependen las frecuencias de los modos. Al tocarla, el generador se apaga para poder medir.'}},

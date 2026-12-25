@@ -2561,7 +2561,11 @@ return {ampliV,contadorV,cabo,mandoK,clav,CLC,CABR,RYE,ACD}})();
 /* ================= la ayuda de lo que se repite ================= */
 // Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
 // cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
-const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0))};
+// huso: lo que barre un hilo que vibra, en n cajas seguidas. f(u), con u de 0 a 1: [x, altura del centro, lo que se aparta arriba y abajo]; r, a mayores. Da las zonas, z, y si(), que las pone al día
+const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX(x,0,0)),
+ huso(n,r,en,f){const z=Array.from({length:n},()=>zCaja(0,1,0,1,-r,r,en));return {z,si(){let a=f(0);for(let i=0;i<n;i++){const b=f((i+1)/n),q=z[i].q;q[0]=a[0];q[1]=b[0];q[2]=Math.min(a[1]-a[2],b[1]-b[2])-r;q[3]=Math.max(a[1]+a[2],b[1]+b[2])+r;z[i].K=null;a=b}return true}}}};
+// Un aparato entero también puede tener varios textos (i), y el aro se rehace al encender o apagar el botón naranja, que cambia la forma de algunas cosas
+{const f=ayuda;ayuda=o=>{f(o);for(const a in o.AP)if(o.AP[a].i&&AYU.I[a])AYU.I[a].i=o.AP[a].i;const b=$('#augBtn');if(b)b.addEventListener('click',()=>setTimeout(()=>{const q=AYU.on&&AYU.I[AYU.act];if(q){if(q.si)q.si();AYU.rehaz()}},60));return AYU}}
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
@@ -3354,12 +3358,13 @@ mcSl(()=>({l:()=>'Cuñas',n:'Separación de las cuñas',a:LMN*1000,b:LMX*1000,s:
 mcActs([{go:true,h:()=>IP+'<span>Pulsar el hilo</span>',on:pulsa}]);
 /* ================= la ayuda: qué es cada cosa ================= */
 // PH: el hilo, del gancho al dinamómetro, con las cuñas donde estén
-{const PH=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],hP=()=>{const v=enD(0);PH[0][0]=XG+.001;PH[0][1]=YE;PH[1][0]=S.x1;PH[1][1]=PH[2][1]=YC;PH[2][0]=S.x2;PH[3][0]=v.x-.003;PH[3][1]=v.y;return true},
+{const PH=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],hP=()=>{const v=enD(0);PH[0][0]=XG+.001;PH[0][1]=YE;PH[1][0]=S.x1;PH[1][1]=PH[2][1]=YC;PH[2][0]=S.x2;PH[3][0]=v.x-.003;PH[3][1]=v.y;return hu.si()},
+ hu=AYT.huso(40,.0016,SC,u=>{const a=u*Math.PI;return [S.x1+lon()*u,YC,D.g>=0?0:D.A*(Math.sin(a)+D.p3*Math.abs(Math.sin(3*a)))]}),
  osG=(k,t,d)=>({a:'osc',p:[OSC.G[k].b],t,d}),osS=(k,t,d)=>({a:'osc',p:[OSC.S[k].b],z:zCaja(-.0062,.0062,-.0045,.0045,-.006,.006,OSC.S[k].g0),t,d}),
  dH=(a,b)=>'Es lo que se estudia: de la frecuencia con la que vibra se obtiene la densidad del metal. Ahora es de '+a+', de '+b+' mm de diámetro. Vibra el trozo que queda entre las cuñas. Tócalo para pulsarlo.';
 hP();
 ayuda({AP:{
- hil:{n:'Hilo',sol:true,si:hP,z:zHilo(PH,.0018,SC),i:()=>AUGON?2:S.h,d:[dH('constantán','0,40'),dH('cobre','0,50'),'Modo fundamental a cámara lenta. Todos los puntos del hilo oscilan a la vez, con amplitud máxima en el centro y nula en las cuñas. Su frecuencia real es la que mide el contador.']},
+ hil:{n:'Hilo',sol:true,si:hP,z:[zHilo(PH,.0018,SC),...hu.z],i:()=>{hP();return AUGON?2:S.h},d:[dH('constantán','0,40'),dH('cobre','0,50'),'Modo fundamental a cámara lenta. Todos los puntos del hilo oscilan a la vez, con amplitud máxima en el centro y nula en las cuñas. Su frecuencia real es la que mide el contador.']},
  cun:{n:'Cuñas',p:[CUN[0].B,CUN[1].B],d:'Sirven para cambiar la longitud <i>l</i> del trozo de hilo que vibra sin cambiar la tensión. Su posición se lee en la regla, en la arista donde se apoya el hilo. Arrástralas.'},
  reg:{n:'Regla',p:[RGG,LIS],d:'Da la posición de cada cuña. La diferencia entre las dos lecturas es <i>l</i>, la longitud del hilo que vibra.'},
  din:{n:'Dinamómetro',sol:true,z:zCil('y',-DT.yb-.0100,.0100,.0096,0,0,DYN.g),d:'Mide la tensión <i>T</i> del hilo, que interviene en la ecuación de la frecuencia. Se lee en el borde del indicador rojo, con una raya por newton.'},
