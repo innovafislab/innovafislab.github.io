@@ -217,11 +217,11 @@
   "h4": "Ecuación de Darcy-Weisbach",
   "name": "flu-darcy-weisbach",
   "view": [
-   -0.16,
-   0.22,
-   1.25,
-   0,
-   0.305,
+   -0.2,
+   0.19,
+   0.99,
+   -0.005,
+   0.312,
    0
   ],
   "js": "__app.setH(.36);for(let i=0;i<400;i++)__app.paso(.05);__app.recoger();for(let i=0;i<160;i++)__app.paso(.05);window.__frz=true;",

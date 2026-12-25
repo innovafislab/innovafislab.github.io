@@ -8,7 +8,9 @@ const CALU={uRoom:{value:1},uFr:{value:0},uSl:{value:0}}; // uFr: 1 en las vista
 const STH=k=>'uniform float uFr,uSl;float gI=0.,gS=0.;vec3 acero(vec3 n,vec3 o,vec2 v){float b=texture2D(tN,vec2(o.x*7.,o.y*52.)).a,c=texture2D(tN,o.xy*9.).g,l=dot(n,normalize(vec3(-.42,.70,.72)))/.66;float g=.84+.26*exp(-pow((v.x+.010+v.y*.35)/.022,2.))+.12*exp(-pow((v.x-.036+v.y*.35)/.010,2.));return vec3(.520,.545,.572)*'+k+'*g*(.95+.10*b)*(.97+.06*c)*clamp(l,.18,1.42);}\n';
 const STE='if(uFr>.5){vec3 c=acero(normal,vOP,-vViewPosition.xy)*(1.-gS);gl_FragColor.rgb=mix(c,vec3(.012,.013,.015),gI)*uRoom;}';
 const NUMH=GLSL_NUM;
-const mSt=(k,frag,id)=>mat(k>.95?'#c9cdd0':'#b4b8bb',.44,.70,{scr:.2,cloud:.25,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:frag||'',end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
+// En perspectiva, acero inoxidable satinado: refleja la sala, borrosa, con la veta del pulido a lo largo, algún roce y los cantos algo más brillantes
+const STV='{float vb=texture2D(tN,vec2(vOP.x*5.,vOP.y*88.)).a,vc=texture2D(tN,vec2(vOP.x*17.+.3,vOP.y*230.)).a,vd=texture2D(tN,vOP.xy*11.).g,h1=clamp((.0012/gW-.4)/1.2,0.,1.);roughnessFactor=clamp(roughnessFactor*(.74+.42*vb)+(vd-.5)*.10,.12,.7);diffuseColor.rgb*=.93+(vb-.5)*.12+(vc-.5)*.12*h1+(vd-.5)*.05;}';
+const mSt=(k,frag,id)=>mat(k>.95?'#dcdfe0':'#cdd0d2',.32,.74,{scr:.35,cloud:.25,dust:.03,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:STV+(frag||''),end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
 // regla: milímetros, medios centímetros y centímetros numerados; sombra de la corredera sobre ella
 const BEAM='{vec2 p=vOP.xy*1000.,fw=max(fwidth(p),vec2(.0001));if(vON.z>.7&&p.y>-.01){float in1=step(-.2,p.x)*step(p.x,150.2),px=fw.x,hw=max(.058,.52*px);'+
  'float t=tick(p.x,1.,min(hw,.17),px)*step(p.y,2.2);t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0));t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k,dFdx(p)/HS,dFdy(p)/HS)*ver(HS,fw),un=cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6))*ver(2.6,fw);gI=max(t,max(nk,un));'+

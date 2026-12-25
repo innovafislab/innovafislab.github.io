@@ -28,7 +28,7 @@ function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);const y=D.
  if(VAS.position.z!==D.z)VAS.position.set(XC,YS+.0006,D.z);GR.M.rotation.y=-gr/QMX*6.5;
  // las columnas tiemblan un poco: el agua va en régimen turbulento
  const Re=D.u*LAB.D/1000/NU,kc=sst(2050,2500,Re)*(1-sst(3500,4200,Re)),ds=.0011*kc*(Math.sin(t*2.3)*Math.sin(t*.71+1)+.6*Math.sin(t*3.9+2)); // entre los dos regímenes, el flujo no es estacionario y las columnas oscilan más
- for(let i=0;i<6;i++){const h=Math.max(.0006,hcol(i)+ds*(1-i*.17)+.00035*k*(Math.sin(t*5.1+i*1.7)+.7*Math.sin(t*8.7+i*2.9)));D.n[i]=h;COL[i].c.scale.y=Math.max(.0006,h-.0040);COL[i].m.position.y=YA+h;COL[i].c.position.x=COL[i].m.position.x=COL[i].x}
+ for(let i=0;i<6;i++){const h=Math.max(.0006,hcol(i)+ds*(1-i*.17)+.00035*k*(Math.sin(t*5.1+i*1.7)+.7*Math.sin(t*8.7+i*2.9)));D.n[i]=h;uNV.value[i]=h*1000;COL[i].c.scale.y=Math.max(.0006,h-.0040);COL[i].m.position.y=YA+h;COL[i].c.position.x=COL[i].m.position.x=COL[i].x}
  const inV=D.z<.02,ys=YS+.0006+VA.y(S.V),ye=inV?ys:FRG.y,v0=Math.max(D.u,.15),hf=YC-ye;JO.visible=Q>.4;if(JO.visible){const u=JO.u;u.uP0.value.set(XC,YC+.0005,0);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*Math.max(.002,hf)))/G;u.uTt.value=t;u.uR.value=Math.sqrt(Q*1e-6/v0/Math.PI)}
  VA.W.u.uRp.value.set(inV&&Q>1?.0016:.0006*Math.exp(-3*Math.max(0,D.z)/VZ0),t*28,0,0);FRG.P.u.uTt.value=t;
  // el vaso lleno rebosa por el pico
