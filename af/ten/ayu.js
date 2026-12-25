@@ -1,1 +1,34 @@
-/* la ayuda: por escribir */
+/* ================= la ayuda: qué es cada cosa ================= */
+{const hP=()=>S.w&&D.s>.0004&&!CM.u[0];
+ayuda({AP:{
+ din:{n:'Dinamómetro de torsión',p:[DIA,RUB,BRB,MAR],d:'Mide fuerzas de milésimas de newton: 1 mN es lo que pesan unos cuatro granos de arroz. Al girar la rueda se retuerce un muelle, y el brazo tira del anillo con la fuerza que se quiera.'},
+ ani:{n:'Anillo',p:[ANB],d:'De metal, muy fino y con el borde de abajo afilado. Al salir del agua arrastra una película que tira de él hacia abajo por todo su contorno. Lo que se busca es cuánto tira justo cuando se rompe.'},
+ vas:{n:'Vaso',sol:true,z:zCil('y',YPL,YPL+VH,.0425,0,0,SC),d:'Aquí no sube el anillo: baja el agua. Así el brazo se queda quieto en su sitio y la fuerza se mide sin tirones.'},
+ jer:{n:'Jeringuilla',p:[JER],d:'Saca agua del vaso, o la devuelve, por el tubo de goma. Con ella el nivel baja poco a poco sin tocar nada más.'},
+ pla:{n:'Placa con agitador',p:[PLA,PKB,MGB,TEC[0].B,TEC[1].B],d:'Calienta el agua, para repetir la medida a otras temperaturas. Además lleva dentro un imán que gira y remueve el agua, para que toda esté igual de caliente.'},
+ ter:{n:'Termómetro',p:[TER.g],d:'Con divisiones de 1 °C. Hay que apuntar la temperatura en cada medida, porque la tensión superficial baja al calentar el agua: se nota en unos pocos grados.'},
+ sop:{n:'Soporte',p:[SOP],d:'La base es pesada para que nada tiemble. Con una fuerza tan pequeña, un golpe en la mesa basta para romper la película.'},
+ cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro del anillo por fuera, con las patas. Hay que cerrarlo sin apretar: el anillo es tan fino que se deforma. Tócalo para medir.'}},
+L:{
+ rue:{a:'din',p:[RUB],t:'Rueda y aguja',d:'Al girarla se retuerce el muelle y el brazo tira más fuerte del anillo. La aguja dice con cuánta fuerza. Arrástrala despacio cuando la película esté a punto de romperse.'},
+ esf:{a:'din',p:[DIA],z:zCil('z',-.0145,.0110,RDI+.0005,0,0,DIA.g),t:'Escala',d:'De 0 a 10 mN, con una raya cada 0,1 mN. Toca un número y la aguja va a él.'},
+ bra:{a:'din',p:[BRB],t:'Brazo',d:'Una varilla muy fina de la que cuelga el anillo. No es la que mide: solo avisa. Si está en medio de la zona blanca, la rueda tira exactamente lo mismo que el agua.'},
+ mar:{a:'din',p:[MAR],t:'Zona blanca',d:'Entre las dos marcas negras debe quedar el brazo al leer. Si se va hacia arriba, sobra fuerza en la rueda; si se va hacia abajo, falta.'},
+ cer:{a:'din',p:[DIA],z:zCaja(-.016,.016,-.016,.016,-.1140,-.0940,DIA.g),t:'Botón del cero',d:'Está detrás. Compensa el peso del anillo antes de empezar: con el anillo en el aire y la aguja en 0, se gira hasta que el brazo queda en la zona blanca. Desde entonces la rueda solo marca lo que tira el agua.'},
+ hil:{a:'ani',p:()=>HLS,t:'Hilos',d:'Son tres para que el anillo cuelgue horizontal. Si se inclinara, la película se rompería antes por un lado y la fuerza saldría más pequeña.'},
+ pel:{a:'ani',sol:true,n:1,si:hP,z:zCil('y',0,1,RAN+.0022,0,0,SC,()=>MX(0,D.H,0).multiply(new THREE.Matrix4().makeScale(1,Math.max(.0006,D.s),1))),t:'Película de agua',d:'Es un tubo de agua muy fino con dos caras, una por fuera y otra por dentro. Cada una tira del anillo: por eso en la fórmula sale 4π<i>R</i>, dos veces el contorno.'},
+ agu:{a:'vas',sol:true,tam:.10,z:AYT.agua(0,VRI-.0002,YF,()=>D.H),t:'Agua',d:'Sus moléculas se atraen entre sí. Las de la superficie no tienen vecinas por arriba y se agarran más a las de al lado, como una piel estirada. Sobre ella caminan algunos insectos.'},
+ ima:{a:'vas',sol:true,z:zCaja(-.0130,.0130,YF,YF+.0080,-.0130,.0130,SC),t:'Barra agitadora',d:'Un imán forrado de plástico. Lo hace girar otro que hay dentro de la placa, sin que se toquen. Páralo antes de medir: si el agua se mueve, la película se rompe antes de tiempo.'},
+ tuv:{a:'jer',sol:true,z:zCil('y',YF+.004,YTU,.0032,XTU,ZTU,SC),t:'Tubo de vidrio',d:'Llega casi hasta el fondo del vaso, para sacar y meter agua sin mover la superficie.'},
+ tug:{a:'jer',p:[TUG],t:'Tubo de goma',d:'Une la jeringuilla con el tubo de vidrio. Está lleno de agua: si tuviera burbujas, el nivel respondería tarde al émbolo.'},
+ emb:{a:'jer',p:[EMK],t:'Émbolo',d:'Se tira de él para sacar agua del vaso y se empuja para devolverla. Arrástralo, o usa «Jeringuilla».'},
+ pto:{a:'pla',p:[PLA],z:zCil('y',.0690,YPL+.0002,.0690,0,0,SC),t:'Plato',d:'De metal, y se calienta. En el laboratorio no lo toques después de usarlo: sigue quemando un buen rato aunque esté apagado.'},
+ kpl:{a:'pla',p:[PKB],t:'Mando de la temperatura',d:'Elige a cuántos grados se pone el plato. El agua tarda en calentarse, y siempre se queda algo por debajo.'},
+ sca:{a:'pla',p:[TEC[0].B],t:'Interruptor de la calefacción',d:'Enciende y apaga el calor. Mientras calienta, brilla la lucecita roja que tiene al lado.'},
+ kag:{a:'pla',p:[MGB],t:'Mando del agitador',d:'Elige lo deprisa que gira la barra de imán que hay en el agua.'},
+ sag:{a:'pla',p:[TEC[1].B],t:'Interruptor del agitador',d:'Pone en marcha y para la barra de imán. Mientras se mide debe estar parado.'},
+ pin:{a:'sop',p:[SOP],z:[zCaja(XTE-.018,RX+.018,.1600,.2060,RZ-.020,ZTE+.022,SC),zCaja(XTU-.018,.0630,.1750,.2210,-.1660,ZTU+.022,SC)],t:'Pinzas',d:'Sujetan el termómetro y el tubo de vidrio dentro del agua sin que toquen el anillo ni el vaso.'},
+ ...AYT.cal('cal','f'),
+ fpe:{a:'ani',p:[A_W.g],si:()=>AUGON,n:1,t:'El peso del anillo',d:'Tira hacia abajo todo el tiempo. El dinamómetro no lo marca, porque se compensó antes de empezar.'},
+ fhi:{a:'ani',p:[A_T.g],si:()=>AUGON,n:1,t:'La fuerza del hilo',d:'Sostiene el anillo. Es la suma de su peso y de lo que tira el agua.'},
+ fsu:{a:'ani',p:()=>A_S.map(o=>o.g),si:()=>AUGON&&!!S.w,n:1,t:'La tensión superficial',d:'La película tira del anillo hacia abajo por todo su contorno. Al subir el anillo se pone cada vez más vertical y tira más, hasta que se rompe.'}}})}
