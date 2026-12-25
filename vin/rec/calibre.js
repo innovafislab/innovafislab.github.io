@@ -1,9 +1,9 @@
 (function () {
   "use strict";
-  // Las piezas son imágenes hechas con la misma luz (img/recursos/cal-*.webp): cuerpo, corredera, varilla y pieza, a 12 puntos por milímetro, y las dos escalas del detalle, a 44.
+  // Las piezas son imágenes hechas con la misma luz (img/recursos/calibre-*.webp): cuerpo, corredera, varilla y pieza, a 12 puntos por milímetro, y las dos escalas del detalle, a 44.
   // Se ven como las ve quien está sentado delante: algo inclinadas y sin perspectiva, así que a lo ancho todo está a escala. En milímetros: x = 0, la cara de la boca fija; y = 0, la línea en que se juntan la regla y el nonio; y, hacia abajo. La corredera se mueve lo que mide la pieza.
   // Las dos escalas empiezan D0 milímetros a la derecha de las bocas, como en un calibre de verdad
-  var AP = 0.05, D0 = 8, NS = "http://www.w3.org/2000/svg", RED = "#b3261e", DIR = "img/recursos/cal-";
+  var AP = 0.05, D0 = 8, NS = "http://www.w3.org/2000/svg", RED = "#b3261e", DIR = "img/recursos/calibre-";
   var ZL = 5.2, ZW = 26, ZT = 5.1, ZH = 9.7; // detalle: milímetros a la izquierda del cero del nonio, ancho, lo que se ve por encima de la línea de unión y alto
   var $ = function (id) { return document.getElementById(id); };
   function fmt(v, d) { return v.toFixed(d).replace(".", ","); }
@@ -21,7 +21,8 @@
   var svg = $("cal"), F = "InterT,sans-serif";
   var defs = el(svg, "defs", {});
   defs.innerHTML = '<clipPath id="cPz"><rect id="cPzR" x="0" y="8" width="20" height="34"/></clipPath><clipPath id="cDet"><rect id="cDetR" rx="5"/></clipPath>' +
-    '<linearGradient id="gBo" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d1208" stop-opacity=".5"/><stop offset="1" stop-color="#1d1208" stop-opacity="0"/></linearGradient>';
+    '<linearGradient id="gBo" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d1208" stop-opacity=".5"/><stop offset="1" stop-color="#1d1208" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="gBr" x1="0" y1="0" x2="1" y2=".32"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity=".85"/><stop offset=".62" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".40"/></linearGradient>';
   /* ---- el calibre entero ---- */
   var gen = el(svg, "g", {});
   var var_ = im(gen, "varilla", 164, 223, -2, 9);
@@ -44,6 +45,8 @@
   im(det, "detR", -7, 80, -.4, 5.6);
   var dn = el(det, "g", {});
   im(dn, "detN", -5.5, 23.1, -5, .35);
+  // el brillo de la luz que entra por la izquierda
+  var bri = el(det, "rect", { y: -ZT, width: ZW, height: ZH, fill: "url(#gBr)", "pointer-events": "none", style: "mix-blend-mode:soft-light" });
   var hr = { stroke: RED, "stroke-width": .19, "stroke-linecap": "butt" };
   var mE = el(det, "path", hr), m0 = el(det, "path", hr), mR = el(det, "path", hr), mN = el(det, "path", hr), aro = el(det, "circle", { cy: 0, r: .46, fill: "none", stroke: RED, "stroke-width": .12 });
   var rj = { "font-weight": 700, "font-family": F, fill: RED, "font-size": .86, "class": "rj" };
@@ -51,17 +54,20 @@
   set(tE1, { "text-anchor": "end", y: 2.5 }); set(tE2, { "text-anchor": "end", y: 3.5 }); set(tD, { y: 4.32 });
   var marco = el(svg, "rect", { rx: 5, fill: "none", stroke: RED, "stroke-width": 1.2 });
 
-  /* ---- dos encuadres: en pantalla ancha, el calibre entero; en el móvil, la parte que se lee y el detalle debajo ---- */
+  /* ---- tres encuadres: en pantalla grande, el calibre entero y el detalle debajo de la regla; si es ancha y baja, el detalle, más grande, a la derecha; en el móvil, la parte que se lee y el detalle debajo ---- */
   var MQ = matchMedia("(max-width: 640px) and (orientation: portrait)"), E = null;
   function encuadre() {
-    var mob = MQ.matches; E = mob ? { K: 3.8, X: 108, Y: 98, ix: 50, iy: 284, k: 372 / ZW } : { K: 3.4, X: 56, Y: 88, ix: 398, iy: 113, k: 15 };
+    var mob = MQ.matches, an = svg.parentNode.clientWidth - 32, al = parseFloat(getComputedStyle(svg).maxHeight) || 1e4, baja = !mob && an / al > 3.6; E = mob ? { K: 3.8, X: 108, Y: 98, ix: 50, iy: 284, k: 372 / ZW } : baja ? { K: 3.4, X: 56, Y: 88, ix: 636, iy: 84, k: 18.4 } : { K: 3.4, X: 56, Y: 88, ix: 398, iy: 113, k: 15 };
     var w = ZW * E.k, h = ZH * E.k;
-    svg.setAttribute("viewBox", mob ? "50 0 372 " + (E.iy + h) : "0 0 800 270");
+    svg.setAttribute("viewBox", mob ? "50 0 372 " + (E.iy + h) : baja ? "0 0 1126 270" : "0 0 800 270");
     gen.setAttribute("transform", "translate(" + E.X + " " + E.Y + ") scale(" + E.K + ")");
     set(rot, { x: mob ? E.ix : E.ix + w, "text-anchor": mob ? "start" : "end", y: E.iy - 6, "font-size": mob ? 14 : 11 }); set(det, { x: E.ix, y: E.iy, width: w, height: h }); [marco, $("cDetR")].forEach(function (n) { set(n, { x: E.ix, y: E.iy, width: w, height: h }); });
   }
   encuadre();
-  if (MQ.addEventListener) MQ.addEventListener("change", function () { encuadre(); if (pos !== null) draw(pos, split(tgt)); });
+  var enc = 0;
+  function otra() { if (!enc) enc = requestAnimationFrame(function () { enc = 0; encuadre(); if (pos !== null) draw(pos, split(tgt)); }); }
+  if (MQ.addEventListener) MQ.addEventListener("change", otra);
+  window.addEventListener("resize", otra);
 
   var pos = null, tgt = null, raf = 0;
   function render() {
@@ -85,7 +91,7 @@
     cota.setAttribute("d", "M" + x1 + " " + c + " H" + x2 + " M" + (x1 + a) + " " + (c - a * .55) + " L" + x1 + " " + c + " L" + (x1 + a) + " " + (c + a * .55) + " M" + (x2 - a) + " " + (c - a * .55) + " L" + x2 + " " + c + " L" + (x2 - a) + " " + (c + a * .55));
     var cabe = P >= 18.5; cotaT.textContent = cabe ? s : ""; cotaT.setAttribute("x", P / 2);
     etq.style.display = cabe ? "none" : ""; etqT.textContent = s; set(etqT, { x: P / 2 }); set(etqR, { x: P / 2 - 9 });
-    var x0 = P - ZL; lente.setAttribute("x", x0 + D0);
+    var x0 = P - ZL; lente.setAttribute("x", x0 + D0); bri.setAttribute("x", x0);
     det.setAttribute("viewBox", x0.toFixed(4) + " " + -ZT + " " + ZW + " " + ZH);
     // en rojo: la última raya de la regla antes del cero, el cero del nonio y las dos rayas que coinciden
     mE.setAttribute("d", "M" + r.e + " 0 V" + -rayaR(r.e)); m0.setAttribute("d", "M" + P + " 0 V" + rayaN(0));

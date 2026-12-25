@@ -5,14 +5,14 @@ import com;from com import *
 import bmesh,numpy as np
 from mathutils import Vector,Matrix
 Q,AN,MU=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);SAL=sys.argv[4] if len(sys.argv)>4 else '/home/claude/w/bl/out/vin-%s.png'%Q;B='/home/claude/w/bl/'
-def carga(f):
+def carga(f,*mas):
     # las piezas de otro guion, sin sus fotos
-    a=sys.argv;sys.argv=[f,'nada'];g={'__name__':'pieza'};exec(compile(open(B+f).read(),f,'exec'),g);sys.argv=a;return g
+    a=sys.argv;sys.argv=[f,'nada',*mas];g={'__name__':'pieza'};exec(compile(open(B+f).read(),f,'exec'),g);sys.argv=a;return g
 sc=nueva();com.nueva=lambda:bpy.context.scene
 if Q=='aparatos':
-    c=carga('calibre.py');p=carga('poli.py')
+    c=carga('calibre2.py','col=.50','rug=.31');p=carga('poli.py')
     for o in list(bpy.data.objects):
-        if o.type=='LIGHT':bpy.data.objects.remove(o)
+        if o.type=='LIGHT' or o.name=='techo':bpy.data.objects.remove(o)
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.render.film_transparent=False
 # ---- mesa de listones de roble claro
 def mesa():
@@ -112,9 +112,9 @@ if Q=='aparatos':
     cable('cr',[(0,-9,4.8),(0,-14,4.8),(.6,-21,2.5),(2,-33,-14),(5,-52,-28.4),(14,-90,-28.6),(30,-160,-28.6)],p['ROO'] if 0 else p['ROJ'])
     cable('cn',[(0,-9,4.8),(0,-14,4.8),(-.6,-21,2.5),(-3,-33,-14),(-10,-54,-28.4),(-30,-90,-28.6),(-70,-150,-28.6)],p['NEB'])
     # calibre: mide el diámetro de un cilindro de latón de 23,65 mm, de pie sobre la mesa
-    ab=23.65;c['MOV'].location.x=ab*S;c['VAR'].location.x=(160+ab)*S
+    ab=23.65;c['MOV'].location.x=ab*S;c['VAR'].location.x=(c['RX'][1]+ab)*S
     for o in list(c['PIE'].children):bpy.data.objects.remove(o)
-    torno('pieza',[[0,0],[ab/2-.5,0],[ab/2-.02,.5],[ab/2-.02,15.4],[ab/2-.6,16],[0,16]],acero('latonP',col=(.80,.55,.19,1),rug=.20,cep=1),(ab/2,-19.5,0),'z',160,par=c['PIE'])
+    torno('pieza',[[0,0],[ab/2-.5,0],[ab/2-.02,.5],[ab/2-.02,15.4],[ab/2-.6,16],[0,16]],acero('latonP',col=(.80,.55,.19,1),rug=.20,cep=1),(ab/2,-20.5,0),'z',160,par=c['PIE'])
     CA=grupo([c['FIJ'],c['MOV'],c['VAR'],c['PIE']],(float(os.environ.get('CX','-100')),float(os.environ.get('CY','-38')),0),float(os.environ.get('CA','50')))
     mundo((.55,.57,.60),(.20,.20,.22),.6);luz('ventana',(-300,330,340),(0,0,0),240,180,11000,(1,.985,.96));luz('panel',(60,80,560),(0,0,0),320,260,2600,(.97,.985,1));luz('rebote',(330,-190,220),(0,0,0),190,130,1300,(1,.97,.93))
     for x,w,W in((-150,40,700),(20,26,420)):
