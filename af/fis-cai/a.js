@@ -4,13 +4,13 @@ const HP=COD.q('caida',600802605,'0HywbzMvCv2llQW/ghOL8Do6yeNRmgbFmMKrQhMFF4lnRX
 sala({k:1.02});mesaSuave();
 /* ================= la base, la columna con su regla y la plataforma de contacto ================= */
 // MO: el aparato; su origen, el eje de la columna, en la mesa
-const MO=new THREE.Group();SC.add(MO);const BAS=new Body(MO);baseC(BAS);columnaC(BAS);cajaB(BAS,MX(.0890,mm(CAI.yb),0));
+const MO=new THREE.Group();SC.add(MO);const BAS=new Body(MO);baseC(BAS);AYZ.pon('col');columnaC(BAS);AYZ.pon('caj');cajaB(BAS,MX(.0890,mm(CAI.yb),0));AYZ.pon('');
 const SEN=new Body(MO);SEN.push(MX(0,mm(CAI.yb),0));platC(SEN,0);SEN.pop();
 // las dos hembrillas y sus clavijas: la roja, delante; la negra, detrás. GIB: hacia dónde sale cada cable
 const GIB=[-.85,-1.35],BOR=[1,-1].map((s,i)=>mul(MX(mm(CAI.xs),mm(CAI.yz),s*mm(CAI.zs)),MX(0,.0030,0,-Math.PI/2),MX(0,0,0,0,0,GIB[i])));for(const s of[1,-1])bornN(SEN,MX(mm(CAI.xs),mm(CAI.yz),s*mm(CAI.zs)));clavS(SEN,BOR[0],M.red);clavS(SEN,BOR[1],M.pla);BAS.done();SEN.done();
 /* ================= la plataforma del electroimán ================= */
 // PUP: su origen, a la altura de su borde de abajo, que es la de la parte baja de la bola sujeta. ABZ: la abrazadera, aparte porque en el recuadro de la regla no se dibuja
-const PUP=new THREE.Group();MO.add(PUP);const PB=new Body(PUP);platC(PB,1);imanC(PB);const RCE=rcaC(PB,MX(mm(CAI.xr),mm(CAI.h),.0130,0,2.95));PB.done(); // RCE: de dónde sale el cable, ya doblado hacia atrás
+const PUP=new THREE.Group();MO.add(PUP);const PB=new Body(PUP);platC(PB,1);AYZ.pon('ima');imanC(PB);const RCE=rcaC(PB,MX(mm(CAI.xr),mm(CAI.h),.0130,0,2.95));AYZ.pon('');PB.done(); // RCE: de dónde sale el cable, ya doblado hacia atrás
 const ABZ=new THREE.Group();PUP.add(ABZ);const AB=new Body(ABZ);abraC(AB);AB.done();
 /* ================= la bola, de acero, de 20 mm ================= */
 const RBO=mm(CAI.rb),BOL=new THREE.Group();MO.add(BOL);const BB=new Body(BOL);BB.add(new THREE.SphereGeometry(RBO,64,40),M.ste).done();

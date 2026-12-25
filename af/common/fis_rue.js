@@ -34,10 +34,10 @@ const G_LLA=(()=>{const {R,ri,w,hx,hr,hp}=RUE,h=.29,st=Array.from({length:19},(_
  // cubo de fundición, con el paso suave a los brazos; o: radio de su taladro (mm)
  G_CUB=o=>{const f=[[15.4,3.7],[14.4,4.0],[13.1,4.55],[12.05,5.55],[11.45,6.85],[11.25,8.3],[11.25,9.1],[11.05,9.85],[10.4,10.4],[9.45,10.8],[8.95,11.28],[8.7,12.0],[8.7,16.7],[8.55,17.4],[8.05,17.9],[7.35,18.05]],L=[[o,-17.6],...f.slice().reverse().map(([r,a])=>[r,-a]),...f,[o,17.6],[o,-17.6]],g=new THREE.LatheGeometry(L.map(([r,a])=>new THREE.Vector2(mm(r),mm(a))),64);g.applyMatrix4(MX(0,0,0,0,0,-Math.PI/2));return junta(crease(g,34))};
 // W: el cuerpo que gira. r: radio del eje (m); g0: giro de los brazos respecto al taladro
-function ruedaM(par,r){const B=new Body(par),X=MX(0,0,0,0,0,-Math.PI/2);B.add(G_LLA,MF.nar).add(G_BRA,MF.nar,MX(0,0,0,-.5)).add(G_CUB(r*1000+.02),MF.nar);
- B.add(cyl(r,-.0660,.0660,.0004,30,{cell:.006}),MP.cro,X);
+function ruedaM(par,r){const B=new Body(par),X=MX(0,0,0,0,0,-Math.PI/2);ayz('aro');B.add(G_LLA,MF.nar);ayz('');B.add(G_BRA,MF.nar,MX(0,0,0,-.5)).add(G_CUB(r*1000+.02),MF.nar);
+ ayz('eje');B.add(cyl(r,-.0660,.0660,.0004,30,{cell:.006}),MP.cro,X);
  B.add(lathe([[0,.0570],[r-.00004,.0570],[r-.00004,.0585],[0,.0585]],.00004,40),MF.cte,X); // la cara del corte con el que se mide el eje: queda dentro de él y fuera de esa ventana no se ve
- for(const s of[-1,1])B.add(lathe([[0,-mm(RUE.tl/2)],[mm(RUE.tr),-mm(RUE.tl/2)],[mm(RUE.tr),mm(RUE.tl/2)],[0,mm(RUE.tl/2)]],.0006,48,{fs:3,cell:.006}),MF.top,mul(Mm(s*RUE.tx,0,0),X));
+ ayz('top');for(const s of[-1,1])B.add(lathe([[0,-mm(RUE.tl/2)],[mm(RUE.tr),-mm(RUE.tl/2)],[mm(RUE.tr),mm(RUE.tl/2)],[0,mm(RUE.tl/2)]],.0006,48,{fs:3,cell:.006}),MF.top,mul(Mm(s*RUE.tx,0,0),X));ayz('');
  return B.done()}
 
 /* ----- el hilo: cordón fino retorcido, de 0,58 mm ----- */

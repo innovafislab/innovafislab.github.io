@@ -5,7 +5,7 @@ pared({k:1.02});mesaSuave();
 /* ================= soporte: trípode azul marino, varilla de 12 mm, nuez gris y portaplacas ================= */
 // El hilo sale de las placas en (0, PY, 0) y la esfera oscila según z. El haz de la puerta va según x. RX, RZ: la varilla, a la derecha y algo por detrás, para que las dos varillas horizontales queden encima una de otra
 const PY=.9750,RS=.0125,RX=.1130,RZ=-NLZ,YRT=PY+HPL+.0560,SOP=new Body(SC);tripodeP(SOP,RX,RZ,-150*DEG);varilla(SOP,RX,RZ,.0200,YRT,.0060);
-nuezL(SOP,MX(RX,PY+HPL,RZ));placasL(SOP,MX(0,PY,0),RX+.0330);SOP.done();
+nuezL(SOP,MX(RX,PY+HPL,RZ));AYZ.pon('pla');placasL(SOP,MX(0,PY,0),RX+.0330);AYZ.pon('');SOP.done();
 /* ================= el hilo que sobra, enrollado en la varilla del portaplacas ================= */
 // Con el péndulo más corto sobra más hilo: se ven más vueltas. sobra(l): metros de hilo recogidos
 const HSR=.00026,HSV=.0050+HSR,HSP=.00056,HSN=24,SOB=(()=>{const n=HSN*20,p=[],q=Math.PI/4,at=(x,r,a)=>V3(x,PY+HPL+r*Math.sin(a),r*Math.cos(a));
@@ -21,7 +21,7 @@ const HIM=hiloM({c:'#4a4c4e',ro:.6,r:.00026}),HI=hiloL(PEN,HIM,.00026);
 // Se corre por la varilla del soporte con la esfera. LED: lo que marca su contador; el conmutador está en la cuarta posición, la de la oscilación completa
 const PUE=new THREE.Group();SC.add(PUE);const LED=ledDisp(),PB=new Body(PUE),PVG=puertaV(PUE,PB,LED,new THREE.Matrix4(),{k:'pue',per:true});PVG.modo(3);clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);
 const YV=-.0770;PB.add(lathe([[0,.0838],[.0050,.0838],[.0050,.1840],[0,.1840]],.0009,30,{cell:.03}),MP.cro,MX(0,YV,0,0,0,-Math.PI/2)).add(ring(.0051,.0072,.0849,.0855,.0002,34),M.blk2,MX(0,YV,0,0,0,-Math.PI/2));
-nuezP(PB,MX(RX,YV-NZB,RZ,0,-Math.PI/2),MQ.nav,{a:.9,b:.55});PB.done();
+AYZ.pon('nuz');nuezP(PB,MX(RX,YV-NZB,RZ,0,-Math.PI/2),MQ.nav,{a:.9,b:.55});AYZ.pon('');PB.done();
 /* ================= la alimentación: los dos hilos, el conector y el cable hasta el adaptador ================= */
 // Dos sitios para el adaptador: a la izquierda, y, en el móvil en vertical, a la derecha, por detrás del trípode. Solo se ve uno
 const ALI=new Alim(270),ADPS=[[MX(-.300,0,-.318,0,1.34),-1],[MX(.466,0,-.326,0,-1.22),1]].map(([m,s])=>{const B=new Body(SC),A=adapta(B,m),a=A.ac,d=A.acd,z=SCN.tbl.z0;B.g.userData.noFit=true;cableAt(B,[a,d,[d[0]+s*.034,.0031,d[2]-.004],[d[0]+s*.062,.0031,d[2]-.026],...porBorde(d[0]+s*.072,z,.0029)],ME_N,.0029);B.done();return {B,A,s}});
