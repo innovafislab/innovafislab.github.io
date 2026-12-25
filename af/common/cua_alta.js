@@ -85,11 +85,11 @@ function tuboES(par,k){const g=new THREE.Group();par.add(g);const B=new Body(g),
 const RG={L:1000,H:27,T:8};
 // uGl: luz que le llega del tubo, en el milímetro uGl.a
 const uGLR={value:new THREE.Vector4(0,0,0,330)};
-CU.reg=mat('#a9abaa',.42,.30,{cloud:.12,scr:.30,uv:true,id:'reg',uniforms:Object.assign({uGl:uGLR},uD),head:'uniform vec4 uGl;'+GLSL_NUM,frag:`{vec2 p=vUU*vec2(${RG.L}.,${RG.H}.),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),y=p.y,f1=clamp((1./px-2.)/2.,0.,1.),f5=clamp((5./px-2.)/3.,0.,1.),f10=clamp((10./px-2.5)/3.,0.,1.),de=step(-.2,p.x)*step(p.x,${RG.L}.2);
- float t=tick(p.x,1.,.10,px)*step(y,5.)*f1;t=max(t,tick(p.x,5.,.10,px)*step(y,7.)*f5);t=max(t,tick(p.x,10.,.12,px)*step(y,11.)*f10);t=max(t,tick(p.x,100.,.14,px)*step(y,18.2));
- float k=floor(p.x/10.+.5),h=floor(p.x/100.+.5),fn=clamp((3.3/px-4.)/3.,0.,1.),fh=clamp((5.8/px-4.)/3.,0.,1.),nh=step(.5,h)*step(h,9.5)*num(vec2((p.x-100.*h)/5.8,(y-19.1)/5.8),100.*h)*fh,nd=step(.5,mod(k,10.))*step(.5,k)*step(k,99.5)*num(vec2((p.x-10.*k)/3.3,(y-11.9)/3.3),10.*mod(k,10.))*fn;
- nd=max(nd,step(p.x,12.)*glyph(vec2((p.x-3.2)/3.3,(y-19.1)/3.3),11.)*fn+step(p.x,12.)*glyph(vec2((p.x-3.2)/3.3-ADV,(y-19.1)/3.3),11.)*fn);
- float I=max(t,max(nh,nd))*de;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.013,.016),I*.96);metalnessFactor*=1.-I;{float g=(p.x-uGl.a)/62.;totalEmissiveRadiance+=uGl.rgb*diffuseColor.rgb*(1./(1.+g*g*2.2)-.04)*step(abs(g),3.3);}}`});
+CU.reg=mat('#a9abaa',.42,.30,{cloud:.12,scr:.30,uv:true,id:'reg',uniforms:Object.assign({uGl:uGLR},uE),head:'uniform vec4 uGl;'+CUESC,rad:CUESR,frag:`{vec2 p=vUU*vec2(${RG.L}.,${RG.H}.);ePx(p);float y=p.y,de=step(-.2,p.x)*step(p.x,${RG.L}.2);
+ float t=eP(p.x,1.,.10,.08)*eH(y,5.);t=max(t,eP(p.x,5.,.10,.06)*eH(y,7.));t=max(t,eP(p.x,10.,.12,.04)*eH(y,11.));t=max(t,eP(p.x,100.,.14,0.)*eH(y,18.2));
+ float k=floor(p.x/10.+.5),h=floor(p.x/100.+.5),nh=step(.5,h)*step(h,9.5)*eN(vec2(p.x-100.*h,y-19.1),100.*h,5.8),nd=step(.5,mod(k,10.))*step(.5,k)*step(k,99.5)*eN(vec2(p.x-10.*k,y-11.9),10.*mod(k,10.),3.3);
+ nd=max(nd,step(p.x,12.)*(eC(vec2(p.x-3.2,y-19.1),11.,3.3)+eC(vec2(p.x-3.2-ADV*3.3,y-19.1),11.,3.3)));
+ gI=max(t,max(nh,nd))*de;{float g=(p.x-uGl.a)/62.;totalEmissiveRadiance+=uGl.rgb*diffuseColor.rgb*(1./(1.+g*g*2.2)-.04)*step(abs(g),3.3);}}`,end:CUESM});
 // la cara de una escala no llega a los bordes de su regla: cada punto lleva la medida de donde está. L, H: tamaño de la regla; a, b: lo que le falta en cada borde (m)
 const caraRG=(L,H,a,b,n=48)=>{const g=new THREE.PlaneGeometry(L-2*a,H-2*b,n,3),u=g.attributes.uv.array;for(let i=0;i<u.length;i+=2){u[i]=(a+u[i]*(L-2*a))/L;u[i+1]=(b+u[i+1]*(H-2*b))/H}return g};
 // el cero, en x = 0; la cara de la escala, en z = 0; el canto de abajo, en y = 0
@@ -101,9 +101,9 @@ function cursorIN(B,s,m=CU.cur){const X=(a,b)=>s>0?[a,b]:[-b,-a],b=(x0,x1,y0,y1,
  b(0,.0205,.0274,.0290,-T-.0020,.0019);b(.0265,.0470,.0274,.0290,-T-.0020,.0019);b(0,.0470,.0170,.0286,-T-.0022,-T-.0006);return B}
 /* ----- regla de madera, con los milímetros en los dos cantos y los centímetros en medio (las decenas, en negro) ----- */
 const RM={W:27,T:6};
-CU.mad=(L=>mat('#bb9866',.55,0,{cloud:.18,scr:.25,uv:true,id:'mad',uniforms:uD,head:GLSL_NUM,frag:`{const float W=${RM.W}.;vec2 p=vUU*vec2(${L}.,W),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),y=min(p.y,W-p.y),f1=clamp((1./px-2.)/2.,0.,1.),f5=clamp((5./px-2.)/3.,0.,1.),f10=clamp((10./px-2.5)/3.,0.,1.);
+CU.mad=(L=>mat('#bb9866',.55,0,{cloud:.18,scr:.25,uv:true,id:'mad',uniforms:uE,head:CUESC,frag:`{const float W=${RM.W}.;vec2 p=vUU*vec2(${L}.,W);ePx(p);float px=max(eF.x,eF.y),y=min(p.y,W-p.y);
  vec4 g=texture2D(tN,vec2(p.x*.0021,p.y*.045)),h=texture2D(tN,vec2(p.x*.011+.3,p.y*.31));diffuseColor.rgb*=.80+.26*g.r+.16*(h.g-.5);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.66,.50),smoothstep(.55,.80,h.r)*.5*clamp((.25/px-.3),0.,1.));
- float t=tick(p.x,1.,.09,px)*step(y,3.6)*f1;t=max(t,tick(p.x,5.,.10,px)*step(y,5.)*f5);t=max(t,tick(p.x,10.,.12,px)*step(y,6.6)*f10);
- const float HN=4.6;float k=floor(p.x/10.+.5),d=step(mod(k+.1,10.),.5)*step(.5,k),fn=clamp((HN/px-4.)/4.,0.,1.),n=step(.5,k)*num(vec2((p.x-10.*k)/HN,(p.y-W*.5)/HN+.5),k)*fn;vec2 b=abs(vec2(p.x-10.*k,p.y-W*.5))-vec2(3.4,2.5);float c=d*(1.-smoothstep(.0,max(px,.12),length(max(b,0.))+min(max(b.x,b.y),0.)-.9))*clamp((8./px-3.)/4.,0.,1.);
- n=max(n,step(p.x,8.5)*(glyph(vec2((p.x-1.4)/3.2,(p.y-W*.5)/3.2+.5),10.)+glyph(vec2((p.x-1.4)/3.2-ADV,(p.y-W*.5)/3.2+.5),11.))*clamp((3.2/px-4.)/4.,0.,1.));
- vec3 bk=vec3(.018,.015,.013);diffuseColor.rgb=mix(diffuseColor.rgb,bk,max(t*.92,c));diffuseColor.rgb=mix(diffuseColor.rgb,mix(bk,vec3(.72,.62,.44),d),n);}`}));
+ float t=eP(p.x,1.,.09,.10)*eH(y,3.6);t=max(t,eP(p.x,5.,.10,.05)*eH(y,5.));t=max(t,eP(p.x,10.,.12,.03)*eH(y,6.6));
+ const float HN=4.6;float k=floor(p.x/10.+.5),d=step(mod(k+.1,10.),.5)*step(.5,k),n=step(.5,k)*eN(vec2(p.x-10.*k,p.y-W*.5+HN*.5),k,HN);vec2 b=abs(vec2(p.x-10.*k,p.y-W*.5))-vec2(3.4,2.5);float c=d*clamp(.5-(length(max(b,0.))+min(max(b.x,b.y),0.)-.9)/px,0.,1.);
+ n=max(n,step(p.x,8.5)*eU(vec2(p.x-1.4,p.y-W*.5+1.6),3.2));
+ vec3 bk=vec3(.018,.015,.013);diffuseColor.rgb=eI(diffuseColor.rgb,bk,max(t*.92,c));diffuseColor.rgb=d>.5?mix(diffuseColor.rgb,vec3(.72,.62,.44),n):eI(diffuseColor.rgb,bk,n);}`}));

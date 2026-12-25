@@ -54,10 +54,10 @@ const lenteP=(par,m,an)=>{const g=new THREE.Group();par.add(g);g.applyMatrix4(m)
 /* ================= cinta métrica ================= */
 // Tendida en la mesa, junto al camino de la luz, con el cero justo debajo del plano de la placa. El gancho del extremo apoya en la mesa y la hoja, algo combada, baja enseguida hasta ella. La caja queda al final
 const TAP={L:1660,W:19,z:.112},TAY=x=>.0006+.0066*Math.pow(Math.max(0,1-x/.070),2);
-CU.cin=mat('#c48e45',.60,.02,{cloud:.10,scr:.18,uv:true,id:'cin',uniforms:uD,head:GLSL_NUM,frag:`{const float W=${TAP.W.toFixed(1)};vec2 p=vUU*vec2(${TAP.L.toFixed(1)},W),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),y=p.y,f1=clamp((1./px-1.6)/1.6,0.,1.),f5=clamp((5./px-1.6)/1.6,0.,1.);
- float t=tick(p.x,1.,.075,px)*step(W-3.2,y)*f1;t=max(t,tick(p.x,5.,.085,px)*step(W-4.8,y)*f5);t=max(t,tick(p.x,10.,.105,px)*step(W-6.4,y));t=max(t,tick(p.x,1.,.075,px)*step(y,2.2)*f1);t=max(t,tick(p.x,5.,.085,px)*step(y,3.2)*f5);t*=step(-.2,p.x);
- const float HN=4.2,HU=2.3;float k=floor(p.x/10.+.5),k5=floor(p.x/50.+.5)*5.,fn=clamp((HN/px-3.4)/3.,0.,1.),fu=clamp((HU/px-3.4)/3.,0.,1.),nk=step(2.5,k)*num(vec2((p.x-10.*k)/HN,(y-7.6)/HN),k)*fn,un=step(2.5,k5)*cm(vec2((p.x-10.*k5)/HU+ADV,(y-4.2)/HU))*fu;
- vec3 bk=vec3(.012);diffuseColor.rgb=mix(diffuseColor.rgb,bk,t);diffuseColor.rgb=mix(diffuseColor.rgb,mix(bk,vec3(.40,.030,.024),1.-step(.5,mod(k,10.))),nk);diffuseColor.rgb=mix(diffuseColor.rgb,bk,un);}`});
+CU.cin=mat('#c48e45',.60,.02,{cloud:.10,scr:.18,uv:true,id:'cin',uniforms:uE,head:CUESC,frag:`{const float W=${TAP.W.toFixed(1)};vec2 p=vUU*vec2(${TAP.L.toFixed(1)},W);ePx(p);float y=p.y,z=W-y;
+ float t=max(eP(p.x,1.,.075,.08)*max(eH(z,3.2),eH(y,2.2)),max(eP(p.x,5.,.085,.04)*max(eH(z,4.8),eH(y,3.2)),eP(p.x,10.,.105,.02)*eH(z,6.4)))*step(-.2,p.x);
+ const float HN=4.2,HU=2.3;float k=floor(p.x/10.+.5),k5=floor(p.x/50.+.5)*5.,nk=step(2.5,k)*eN(vec2(p.x-10.*k,y-7.6),k,HN),un=step(2.5,k5)*eU(vec2(p.x-10.*k5+ADV*HU,y-4.2),HU);
+ vec3 bk=vec3(.012);diffuseColor.rgb=eI(diffuseColor.rgb,bk,max(t,un));diffuseColor.rgb=eI(diffuseColor.rgb,mix(bk,vec3(.40,.030,.024),1.-step(.5,mod(k,10.))),nk);}`});
 const TPG=new THREE.Group();SC.add(TPG);TPG.position.set(XE,0,TAP.z);const TPB=new Body(TPG);
 {const B=TPB,P=[],N=[],I=[],U=[],X=[],m=7,L=mm(TAP.L);for(let i=0;i<=14;i++)X.push(i*.005);for(let i=1;i<=56;i++)X.push(.070+(L-.070)*i/56);X.forEach(x=>{const dy=x<.070?-2*.0066*(1-x/.070)/.070:0;for(let j=0;j<m;j++){const v=j/(m-1),q=2*v-1,c=.0013*q*q,dc=-.0013*4*q/mm(TAP.W);const l=Math.hypot(dy,1,dc);P.push(x,TAY(x)+c,mm(TAP.W)*(.5-v));N.push(-dy/l,1/l,-dc/l);U.push(x/L,v)}});for(let i=0;i<X.length-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1;I.push(a,c,b,b,c,d)}B.add(geo(P,N,I,U),CU.cin);
  // gancho, con sus dos remaches
@@ -71,7 +71,7 @@ const TPG=new THREE.Group();SC.add(TPG);TPG.position.set(XE,0,TAP.z);const TPB=n
 const LAMB=632.8e-6,W0=.33,ZRL=Math.PI*W0*W0/LAMB,haz=z=>W0*Math.sqrt(1+(z/ZRL)**2),ZEL=(XE-EXIT)*1000,WE=haz(ZEL),ZF=(XE-XLN)*1000-10,WL=haz((XLN-EXIT)*1000)*ZF/10; // haz gaussiano: radio en la boca del láser, a z milímetros de ella y al llegar a la placa; con la lente, distancia de su foco a la placa y radio del haz, ya ensanchado, en ella
 const SCW=300,uP={uA:{value:1000},uMd:{value:0},uB:{value:.1},uG:{value:.25},uR:{value:.2},uDr:{value:.25},uK:{value:.5},uWs:{value:1},uE:{value:1},uC:{value:new THREE.Vector2()},uSd:{value:0},uV:{value:3.2},uH:{value:new THREE.Vector2(2.5,40)}}; // uV: cuánto se nota la luz; uH: desde qué intensidad y hasta cuál se va blanqueando el centro
 CU.chp=mat('#11151c',.50,.05,{cloud:.07,scr:.24,wear:.30,wcol:'#5c5d61',id:'chp'});
-CU.pap=mat('#e9e8e2',.62,0,{cloud:.05,uv:true,id:'pap',polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-6,uniforms:Object.assign({},uD,uP),head:GLSL_NUM+`
+CU.pap=mat('#e9e8e2',.62,0,{cloud:.05,uv:true,id:'pap',polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-6,uniforms:Object.assign({},uE,uP),head:CUESC+`
 uniform float uA,uMd,uB,uG,uR,uDr,uK,uWs,uE,uSd,uV;uniform vec2 uC,uH;float pInk=0.;const float LAM=${LAMB.toExponential(6)};
 float hsh(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float gra(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hsh(i),hsh(i+vec2(1.,0.)),f.x),mix(hsh(i+vec2(0.,1.)),hsh(i+vec2(1.,1.)),f.x),f.y);}
@@ -82,8 +82,9 @@ float luzP(vec2 d){float I=0.;if(abs(d.y)<(uMd>.5&&uMd<1.5?70.:3.6*uWs)){
  if(uMd<.5){float s=d.x/sqrt(d.x*d.x+uA*uA),e=snc(3.14159265*uB*s/LAM),c=cos(3.14159265*uG*s/LAM);I=e*e*c*c*exp(-2.*d.y*d.y/(uWs*uWs));}
  else if(uMd<1.5){float r=length(d),j=jnc(6.2831853*uR*r/sqrt(r*r+uA*uA)/LAM);I=j*j;}
  else{float s=d.x/sqrt(d.x*d.x+uA*uA),m0=floor(s*uDr/LAM+.5),A=0.;for(int n=-1;n<=1;n++){float m=m0+float(n),q=m*LAM/uDr,x=d.x-uA*q/sqrt(1.-q*q);A+=snc(3.14159265*uK*m)*exp(-x*x/(uWs*uWs));}I=A*A*exp(-2.*d.y*d.y/(uWs*uWs));}}return I*uE;}
-`,frag:`{const float S=${SCW}.,HN=2.6,YN=${(SCW/2-6.6).toFixed(1)};vec2 p=vUU*S,fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-5),f1=clamp((1./px-3.)/3.,0.,1.),f5=clamp((5./px-3.)/4.,0.,1.),f10=clamp((10./px-3.5)/5.,0.,1.),I=max(tick(p.x,1.,.050,px),tick(p.y,1.,.050,px))*.46*f1;I=max(I,max(tick(p.x,5.,.070,px),tick(p.y,5.,.070,px))*.64*f5);I=max(I,max(tick(p.x,10.,.105,px),tick(p.y,10.,.105,px))*.88*f10);
- float k=floor(p.x/10.+.5),fn=clamp((HN/px-4.5)/5.,0.,1.),qy=(p.y-YN)/HN,hay=step(.5,k)*step(k,S/10.-.5),z5=floor(p.x/50.+.5)*50.,h5=step(1.,z5)*step(z5,S-1.);I*=1.-fn*hay*max(1.-smoothstep(.68,.90,abs(p.x-10.*k)/HN),h5*(1.-smoothstep(.70,.84,abs(p.x-z5-3.9)/HN)))*(1.-smoothstep(.66,.82,abs(qy-.5)));I=max(I,(hay*num(vec2((p.x-10.*k)/HN,qy),k)+h5*cm(vec2((p.x-z5-2.3)/HN,qy)))*fn*.95);I*=.55+.45*smoothstep(.2,.9,uRoom);pInk=I;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.020,.062,.150),I);}`,
+`,frag:`{const float S=${SCW}.,HN=2.6,YN=${(SCW/2-6.6).toFixed(1)};vec2 p=vUU*S;ePx(p);
+ float I=max(eQ(p.x,1.,.050,eF.x,0.),eQ(p.y,1.,.050,eF.y,0.))*.46;I=max(I,max(eQ(p.x,5.,.070,eF.x,0.),eQ(p.y,5.,.070,eF.y,0.))*.64);I=max(I,max(eQ(p.x,10.,.105,eF.x,0.),eQ(p.y,10.,.105,eF.y,0.))*.88);
+ float k=floor(p.x/10.+.5),qy=(p.y-YN)/HN,hay=step(.5,k)*step(k,S/10.-.5),z5=floor(p.x/50.+.5)*50.,h5=step(1.,z5)*step(z5,S-1.);I*=1.-hay*max(1.-smoothstep(.68,.90,abs(p.x-10.*k)/HN),h5*(1.-smoothstep(.70,.84,abs(p.x-z5-3.9)/HN)))*(1.-smoothstep(.66,.82,abs(qy-.5)));I=max(I,1.-pow(1.-min(1.,hay*eN(vec2(p.x-10.*k,p.y-YN),k,HN)+h5*eU(vec2(p.x-z5-2.3,p.y-YN),HN))*.95,2.2));I*=.55+.45*smoothstep(.2,.9,uRoom);pInk=I;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.020,.062,.150),I);}`,
  // la luz del láser se suma a la que ya tiene el papel; donde hay tinta vuelve menos
  end:`{vec2 q=vUU*${SCW}.;float I=luzP(q-${SCW/2}.-uC);if(I>1e-5){I*=.82+.36*gra(q*7.3+uSd);float v=1.-exp(-uV*pow(I,.7));vec3 R=vec3(1.9,.026,.012)*mix(vec3(1.),vec3(.22,.55,.8),pInk)+vec3(.6,.62,.45)*smoothstep(uH.x,uH.y,I);gl_FragColor.rgb=mix(gl_FragColor.rgb,R,v);}}`});
 /* ================= la pantalla ================= */
