@@ -28,7 +28,7 @@ const GK=(n,d)=>t=>1-d*Math.pow(Math.abs(Math.sin(t*n/2)),.6),GM={
 const HIM=hiloM({c:'#bd9c69',ro:.8,r:.00045});
 /* ================= la base, con sus dos soportes, y la varilla del pivote ================= */
 // GIR: todo el giróscopo, con el origen en la mesa, bajo el pivote. BAS: la base, que en la parte I está algo girada (RHO) para que la segunda varilla quede al lado del eje. DNZ: de una varilla a otra en la nuez
-const DNZ=.0280,RHO=Math.asin(DNZ/.145),GIR=new THREE.Group();SC.add(GIR);const BAS=new THREE.Group();GIR.add(BAS);const BB=new Body(BAS);
+const DNZ=.0280,RHO=Math.asin(DNZ/.145),GIR=new THREE.Group();SC.add(GIR);const BAS=new THREE.Group();GIR.add(BAS);ayz('bas');const BB=new Body(BAS);
 BB.add(placaR(redon([[-95,0,2.6],[-95,25,3],[95,25,3],[95,0,2.6],[83,0,.4],[83,1.8,.4],[93.2,1.8,1],[93.2,23.2,1.4],[-93.2,23.2,1.4],[-93.2,1.8,1],[-83,1.8,.4],[-83,0,.4]],1,2),.2500,.0004,[],1,.046).applyMatrix4(MX(-.1975,.0001,0,0,Math.PI/2)),GM.azu);
 for(const [x,s] of[[0,1],[-.145,-1]]){const m=MX(x,0,0);BB.add(ring(.0052,.0122,.0248,.0550,.0014,48),GM.neg,m).add(cyl(.0053,.0246,.0262,.0001,20),M.blk2,m);
  const q=mul(MX(x+s*.0118,.0425,0),MX(0,0,0,0,0,-s*Math.PI/2));BB.add(cyl(.0026,0,.0080,.0003,16),GM.lat,q).add(lathe([[0,.0066],[.0080,.0066],[.0082,.0074],[.0082,.0168],[.0076,.0180],[0,.0180]],.0006,72,{mod:GK(30,.05),r0:.0074}),MQ.gri,q)}
@@ -42,33 +42,33 @@ const G_NA=(()=>{const h=Math.PI/2,ar=(R,a,b,n)=>Array.from({length:n+1},(_,i)=>
 function nuezA(B,m,a=0,b=0){B.push(m);for(const [g,q] of G_NA)B.add(g,GM.fun,q);for(const [q,g] of[[MX(0,0,0,0,0,Math.PI/2),a],[mul(MX(.0280,0,0),MX(0,0,0,0,0,-Math.PI/2)),b]]){B.push(q);B.add(lathe([[0,.0118],[.0063,.0118],[.0066,.0130],[.0066,.0232],[.0058,.0244],[0,.0244]],.0008,34),GM.fun).add(cyl(.0029,.0052,.0385,.0004,18,{cell:.0010}),M.nik)
   .add(lathe([[0,.0372],[.0092,.0372],[.0098,.0378],[.0098,.0412],[.0092,.0418],[0,.0418]],.0004,96,{mod:GK(56,.020),r0:.0094}),MQ.tof,MX(0,0,0,0,g));B.pop()}B.pop();return B}
 // VAR: la segunda varilla con la nuez; origen, el pie de la varilla. En la parte I va en el segundo soporte de la base y sujeta el eje; en la parte II se quita y queda echada en la mesa, apoyada en las cabezas de los tornillos
-const VAR=new THREE.Group();SC.add(VAR);const VB=new Body(VAR);varilla(VB,0,0,0,.2640,.0050);nuezA(VB,MX(0,YE-.0262,0,0,Math.PI/2),.4,1.1);VB.done();
+const VAR=new THREE.Group();SC.add(VAR);ayz('var');const VB=new Body(VAR);varilla(VB,0,0,0,.2640,.0050);nuezA(VB,MX(0,YE-.0262,0,0,Math.PI/2),.4,1.1);VB.done();
 /* ================= la cabeza: gira alrededor de la varilla ================= */
 // CAB: origen, el pivote. EJE: cabecea alrededor de z. EY: el mismo eje, con y a lo largo de él, para lo torneado. DIS: lo que gira con el disco
-const CAB=new THREE.Group();GIR.add(CAB);CAB.position.y=YE;const CB=new Body(CAB),EJE=new THREE.Group();CAB.add(EJE);const EY=new THREE.Group();EY.rotation.z=-Math.PI/2;EJE.add(EY);const DIS=new THREE.Group();EY.add(DIS);
+ayz('cab');const CAB=new THREE.Group();GIR.add(CAB);CAB.position.y=YE;const CB=new Body(CAB),EJE=new THREE.Group();CAB.add(EJE);const EY=new THREE.Group();EY.rotation.z=-Math.PI/2;EJE.add(EY);const DIS=new THREE.Group();EY.add(DIS);
 CB.add(rbox(.0300,.0885,.0300,.0009,.012,2),GM.blq,MX(0,-.05575,0)).add(cyl(.0060,-.0148,.0148,.0005,34),M.ste,AZ);
 // las dos placas: el lado del contrapeso es un arco con la escala del cabeceo
 {const p=[];for(let i=0;i<=14;i++){const a=(-47+82*i/14)*DEG;p.push([-42*Math.cos(a),42*Math.sin(a),.01])}const P=redon([[-24,-35,3],[36,-35,5],[36,27,6],[-29,27,3],...p.slice().reverse()],5,5),G=placaR(P,.0025,.0005,[],2,.014).translate(0,0,-.00125);
-for(const s of[-1,1]){CB.add(G,GM.azu,MX(0,0,s*.01640));const F=(x,y,z=0)=>MX(mm(x),mm(y),s*(.01765+z));
+for(const s of[-1,1]){ayz('esc');CB.add(G,GM.azu,MX(0,0,s*.01640));ayz('cab');const F=(x,y,z=0)=>MX(mm(x),mm(y),s*(.01765+z));
  tornM(CB,mul(F(0,0),MX(0,0,0,s>0?0:Math.PI),AZ),.0040,'ran',M.nik,.5);for(const x of[-8,10])tornM(CB,mul(F(x,-19.5),MX(0,0,0,s>0?0:Math.PI),AZ),.0034,'ran',GM.lat,x*.7);
  // de 130°, arriba, a 50°, con 90° cuando el eje está horizontal
- rotulo(CB,.0840,.0620,14,(x,w,h)=>{const cx=w/2,cy=h/2-4,q=s>0?-1:1;x.strokeStyle=x.fillStyle='#f6f7f8';x.textBaseline='middle';x.textAlign='center';for(let a=50;a<=130;a+=10){const t=(a-90)*DEG,c=Math.cos(t),d=-Math.sin(t);x.lineWidth=1.10;x.beginPath();x.moveTo(cx+q*41.2*c,cy+41.2*d);x.lineTo(cx+q*32.2*c,cy+32.2*d);x.stroke();if((a-50)%20===0){x.save();x.translate(cx+q*24.4*c,cy+24.4*d);x.rotate(-q*(a-90)*DEG*.94);x.font='700 5.3px '+FONT;x.fillText(a+'°',0,0);x.restore()}}},'ges'+s,mul(MX(0,-.004,s*.01777),MX(0,0,0,0,s>0?0:Math.PI)))}}
-CB.done();
+ ayz('esc');rotulo(CB,.0840,.0620,14,(x,w,h)=>{const cx=w/2,cy=h/2-4,q=s>0?-1:1;x.strokeStyle=x.fillStyle='#f6f7f8';x.textBaseline='middle';x.textAlign='center';for(let a=50;a<=130;a+=10){const t=(a-90)*DEG,c=Math.cos(t),d=-Math.sin(t);x.lineWidth=1.10;x.beginPath();x.moveTo(cx+q*41.2*c,cy+41.2*d);x.lineTo(cx+q*32.2*c,cy+32.2*d);x.stroke();if((a-50)%20===0){x.save();x.translate(cx+q*24.4*c,cy+24.4*d);x.rotate(-q*(a-90)*DEG*.94);x.font='700 5.3px '+FONT;x.fillText(a+'°',0,0);x.restore()}}},'ges'+s,mul(MX(0,-.004,s*.01777),MX(0,0,0,0,s>0?0:Math.PI)))}}
+ayz('');CB.done();
 /* ================= el eje, el contrapeso y el puntero del cabeceo ================= */
-const XF=.250,EB=new Body(EY);{const a=-(HP.rs+.0150),g=-HP.rs,b=XF-.0110;EB.add(lathe([[0,a],[.0046,a],[.0050,a+.0006],[.0050,g-.0017],[.0037,g-.0010],[.0037,g+.0010],[.0050,g+.0017],[.0050,-.0075],[0,-.0075]],.0004,30,{cell:.020}),M.ste).add(cyl(.0040,.0075,XD+HP.d/2-.0030,.0003,28,{cell:.020}),GM.eje).add(lathe([[0,XD+HP.d/2-.0040],[.0040,XD+HP.d/2-.0040],[.0040,b-.0017],[.0029,b-.0010],[.0029,b+.0010],[.0040,b+.0017],[.0040,XF-.0006],[.0036,XF],[0,XF]],.0004,28,{cell:.020}),GM.eje);
+const XF=.250,EB=new Body(EY);ayz('eje');{const a=-(HP.rs+.0150),g=-HP.rs,b=XF-.0110;EB.add(lathe([[0,a],[.0046,a],[.0050,a+.0006],[.0050,g-.0017],[.0037,g-.0010],[.0037,g+.0010],[.0050,g+.0017],[.0050,-.0075],[0,-.0075]],.0004,30,{cell:.020}),M.ste).add(cyl(.0040,.0075,XD+HP.d/2-.0030,.0003,28,{cell:.020}),GM.eje).add(lathe([[0,XD+HP.d/2-.0040],[.0040,XD+HP.d/2-.0040],[.0040,b-.0017],[.0029,b-.0010],[.0029,b+.0010],[.0040,b+.0017],[.0040,XF-.0006],[.0036,XF],[0,XF]],.0004,28,{cell:.020}),GM.eje);
  // casquillo en el que se cruzan el eje y el pasador del pivote, y el aro negro que sujeta el rodamiento por fuera
  EB.add(rbox(.0130,.0160,.0140,.0012,.01,2),M.ste).add(ring(.0040,.0062,XD+HP.d/2-.0012,XD+HP.d/2+.0062,.0008,34),GM.nea)}EB.done();
-const CNB=new Body(EY);{const a=XCO-.0155,b=XCO+.0155;CNB.add(ring(.0050,.0350,a,b,.0010,110,{cell:.010}),MQ.tor);const q=MX(0,XCO,0,0,0,Math.PI/2);CNB.add(cyl(.0026,.0340,.0400,.0003,16),GM.lat,q).add(lathe([[0,.0372],[.0094,.0372],[.0100,.0380],[.0100,.0452],[.0092,.0462],[0,.0462]],.0007,72,{mod:GK(30,.05),r0:.0090}),GM.neg,q)}CNB.done();
+const CNB=new Body(EY);ayz('cnt');{const a=XCO-.0155,b=XCO+.0155;CNB.add(ring(.0050,.0350,a,b,.0010,110,{cell:.010}),MQ.tor);ayz('cnt.tor');const q=MX(0,XCO,0,0,0,Math.PI/2);CNB.add(cyl(.0026,.0340,.0400,.0003,16),GM.lat,q).add(lathe([[0,.0372],[.0094,.0372],[.0100,.0380],[.0100,.0452],[.0092,.0462],[0,.0462]],.0007,72,{mod:GK(30,.05),r0:.0090}),GM.neg,q)}CNB.done();
 // puntero: una tira fina doblada, que sale del eje y pasa por delante de la placa
-{const B=new Body(EJE);B.add(placaR(redon([[-52,-1.4,.3],[-39.4,-1.4,.8],[-39.4,1.4,.8],[-52,1.4,.3]],.3,2),.0008,.0002,[],1,.02),M.nik,MX(0,0,.0189)).add(rbox(.0008,.0028,.0150,.0002,.02,1),M.nik,MX(-.0516,0,.0121)).add(ring(.0050,.0070,-.0035,.0035,.0004,26),M.nik,mul(MX(-.0516,0,0),MX(0,0,0,0,0,-Math.PI/2)));B.done()}
+ayz('pun');{const B=new Body(EJE);B.add(placaR(redon([[-52,-1.4,.3],[-39.4,-1.4,.8],[-39.4,1.4,.8],[-52,1.4,.3]],.3,2),.0008,.0002,[],1,.02),M.nik,MX(0,0,.0189)).add(rbox(.0008,.0028,.0150,.0002,.02,1),M.nik,MX(-.0516,0,.0121)).add(ring(.0050,.0070,-.0035,.0035,.0004,26),M.nik,mul(MX(-.0516,0,0),MX(0,0,0,0,0,-Math.PI/2)));B.done()}
 /* ================= el disco, con su rodamiento, el tambor y la lengüeta de cartón ================= */
-const DB=new Body(EY),TB=new Body(EY),y0=XD-HP.d/2,y1=XD+HP.d/2;
-DB.add(ring(.0148,HP.R,y0,y1,.0007,160,{cell:.013}),GM.dsc).add(ring(.0112,.0149,y1-.0050,y1+.0005,.0004,70),GM.aro).add(cyl(.0113,y1-.0060,y1-.0036,.0002,40),M.blk2).add(ring(.0092,.0112,y1-.0040,y1-.0006,.0003,50),GM.eje).add(ring(.0066,.0092,y1-.0040,y1-.0012,.0002,44),GM.nea).add(ring(.0040,.0066,y1-.0040,y1-.0005,.0003,40),GM.eje).done();
+ayz('dsc');const DB=new Body(EY),TB=new Body(EY),y0=XD-HP.d/2,y1=XD+HP.d/2;
+DB.add(ring(.0148,HP.R,y0,y1,.0007,160,{cell:.013}),GM.dsc);ayz('dsc.rod');DB.add(ring(.0112,.0149,y1-.0050,y1+.0005,.0004,70),GM.aro).add(cyl(.0113,y1-.0060,y1-.0036,.0002,40),M.blk2).add(ring(.0092,.0112,y1-.0040,y1-.0006,.0003,50),GM.eje).add(ring(.0066,.0092,y1-.0040,y1-.0012,.0002,44),GM.nea).add(ring(.0040,.0066,y1-.0040,y1-.0005,.0003,40),GM.eje).done();
 // la pestaña de fuera del tambor, FTB de gruesa: entre ella y el disco se enrolla la cuerda
-TB.add(ring(.0042,HP.r,XTB+FTB-.0003,y0+.0004,.0003,90,{cell:.009}),GM.tam).add(ring(.0042,HP.r+.0052,XTB,XTB+FTB,.0007,100,{cell:.009}),GM.tam).done();
+ayz('tam');TB.add(ring(.0042,HP.r,XTB+FTB-.0003,y0+.0004,.0003,90,{cell:.009}),GM.tam).add(ring(.0042,HP.r+.0052,XTB,XTB+FTB,.0007,100,{cell:.009}),GM.tam).done();
 // cinta adhesiva: una tira de ancho w que sigue el camino P, de puntos [radio, y]
 const cinta=(P,w,m)=>{const p=[],n=[],I=[],k=m||1;P.forEach(([r,y],i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dr=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dr,dy);for(let j=0;j<=6;j++){const x=(j/6-.5)*w,R=Math.sqrt(Math.max(0,r*r-x*x*k));p.push(x,y,R);n.push(0,dr/l,-dy/l)}if(i)for(let j=0;j<6;j++){const e=(i-1)*7+j;I.push(e,e+1,e+7,e+1,e+8,e+7)}});return geo(p,n,I)};
-const FLG=new Body(DIS);{const R=HP.R,c=XD;FLG.add(rbox(.0280,.0026,.0265,.0004,.009,1),GM.car,MX(0,c,R+.01395)).add(rbox(.0280,.0100,.0024,.0004,.009,1),GM.car,MX(0,c+.0040,R+.0014));
+ayz('len');const FLG=new Body(DIS);{const R=HP.R,c=XD;FLG.add(rbox(.0280,.0026,.0265,.0004,.009,1),GM.car,MX(0,c,R+.01395)).add(rbox(.0280,.0100,.0024,.0004,.009,1),GM.car,MX(0,c+.0040,R+.0014));
  // por fuera y por dentro, del cartón a la cara del disco
  FLG.add(cinta([[R+.0190,c+.00145],[R+.0045,c+.00155],[R+.0030,c+.0032],[R+.0029,c+.0085],[R+.0012,y1-.0002],[R-.0010,y1+.00025],[R-.0230,y1+.00025]],.0190),GM.cel).add(cinta([[R+.0170,c-.00145],[R+.0030,c-.00155],[R+.0010,c-.0030],[R+.0004,c-.0060],[R-.0002,y0-.0002],[R-.0215,y0-.00025]],.0190),GM.cel);
  // y otra tira, a lo largo del canto
@@ -84,10 +84,10 @@ const HLg=hiloL(SC,HIM,.00045),HNU=new THREE.Mesh(new THREE.SphereGeometry(.0016
 const HSE=(()=>{const p=[];for(let i=0;i<=24;i++){const t=i/24;p.push(V3(.0042*Math.cos(Math.PI*t),-Math.sin(Math.PI*t),0))}const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),30,.00045,6,false),HIM);m.visible=false;SC.add(m);return m})();
 /* ================= la pesa: portapesas de 10 g con una pesa de 50 g y otra de 10 g ================= */
 // Origen: dentro del gancho, donde se cuelga; el gancho queda en el plano de y y z
-const PES=new THREE.Group();SC.add(PES);const PSB=new Body(PES);{const b=-LCR,p=[];for(let i=0;i<=16;i++){const a=(5+195*i/16)*DEG;p.push([0,-.0052+.0052*Math.sin(a),-.0052*Math.cos(a)])}p.push([0,-.0098,.0034],[0,-.0135,.0004],[0,-.0170,0],[0,-.0300,0]);PSB.add(tube(p,.00085,60,8),M.nik).add(cyl(.00085,b+.0020,-.0290,.0002,12,{cell:.02}),M.nik).add(cyl(.0112,b,b+.0028,.0005,48),M.nik);
+const PES=new THREE.Group();SC.add(PES);const PSB=new Body(PES);ayz('pes');{const b=-LCR,p=[];for(let i=0;i<=16;i++){const a=(5+195*i/16)*DEG;p.push([0,-.0052+.0052*Math.sin(a),-.0052*Math.cos(a)])}p.push([0,-.0098,.0034],[0,-.0135,.0004],[0,-.0170,0],[0,-.0300,0]);PSB.add(tube(p,.00085,60,8),M.nik).add(cyl(.00085,b+.0020,-.0290,.0002,12,{cell:.02}),M.nik).add(cyl(.0112,b,b+.0028,.0005,48),M.nik);
  // pesas ranuradas: cilindros negros con una ranura hasta el centro
  const G=(h)=>{const q=[],R=12,w=1.7;for(let i=0;i<=52;i++){const a=(8.2+343.6*i/52)*DEG;q.push([R*Math.cos(a),R*Math.sin(a)])}q.push([.6,-w,.3]);for(let i=0;i<=8;i++){const a=(-90-180*i/8)*DEG;q.push([w*Math.cos(a),w*Math.sin(a)])}q.push([.6,w,.3]);return placaR(q,h,.0005,[],2,.010,38)};
- const A=G(.0142),B=G(.0030);PSB.add(A,GM.pes,MX(0,b+.0029,0,-Math.PI/2,.7)).add(B,GM.pes,MX(0,b+.0172,0,-Math.PI/2,2.9))}PSB.done();
+ const A=G(.0142),B=G(.0030);PSB.add(A,GM.pes,MX(0,b+.0029,0,-Math.PI/2,.7)).add(B,GM.pes,MX(0,b+.0172,0,-Math.PI/2,2.9))}PSB.done();ayz('');
 /* ================= parte I: el suelo, el zócalo de la mesa y la regla vertical con su cursor ================= */
 // El suelo solo se dibuja alrededor de la mesa y se funde con el de la sala. El terrazo de una baldosa de 40 cm se calcula una vez, en una imagen, y se gira de unas a otras. La sombra se calcula aquí mismo: la de la mesa, la del pie de la regla y la de la pesa, que se oscurece al acercarse. uP: x, z y altura de la base de la pesa
 const RGX=PX[0]+XHI-.0200,RGZ=PZE[0]+HP.r+.00045-.0120-.0080-.0071,uSU={uP:{value:new THREE.Vector3(0,9,0)}};
@@ -112,7 +112,7 @@ const SUE=(()=>{const x0=XE-1.10,x1=XE+2.60,z0=SCN.tbl.z0-.108,z1=2.30,g=new THR
 // ZOC: el zócalo del mueble, que solo se ve al mirar hacia el suelo
 const ZOC=new Body(SC);ZOC.add(rbox(XE-.034-SCN.tbl.x0-.034-.080,H0-.6565,SCN.tbl.z1-SCN.tbl.z0-.17,.001,.20,1),mat('#3b3d40',.6,0,{cloud:.1,dust:.08,nocast:true,id:'gzo'}),MX((XE+SCN.tbl.x0)/2,-(H0+.6565)/2,(SCN.tbl.z0+SCN.tbl.z1)/2-.030)).done();for(const q of ZOC.casters)q.userData.noFit=true;ZOC.g.traverse(q=>q.userData.noFit=true);
 // REG: la regla de un metro del laboratorio, blanca por delante y negra por detrás, con el canto derecho en bisel, que es donde van los milímetros. De pie en el suelo, donde está su cero, pegada al costado de la mesa y metida en la ranura de una base. La pesa baja por delante de su canto graduado: la altura de su base se lee directamente
-const REG=new THREE.Group();SC.add(REG);REG.position.set(RGX,-H0,RGZ);const RB=new Body(REG);
+const REG=new THREE.Group();SC.add(REG);REG.position.set(RGX,-H0,RGZ);const RB=new Body(REG);ayz('reg.bas');
 {const w=6.0,q=8.4,B=MX(0,.0001,.0010,-Math.PI/2);RB.add(placaR(redon([[-50,-9],[50,-9],[50,45],[-50,45]],5,4),.0300,.0024,[hueco([[-22,-q/2],[-22,q/2],[22,q/2],[22,-q/2]])],2,.021),MQ.nav,B);
  // el tornillo que la aprieta, por el costado
  RB.add(cyl(.0030,.0470,.0620,.0004,18,{cell:.001}),M.nik,MX(0,.0160,-.0200,0,0,-Math.PI/2)).add(cyl(.0066,.0490,.0520,.0008,28),MQ.nav,MX(0,.0160,-.0200,0,0,-Math.PI/2));palaG(RB,MX(.0620,.0160,-.0200,0,0,-Math.PI/2),.35)}
@@ -120,17 +120,17 @@ const RGM=mat('#eeede8',.32,0,{cloud:.10,scr:.24,dust:.03,id:'grg',uniforms:uD,h
  if(n.z>.3){vec2 ax=dFdx(p),ay=dFdy(p);float wx=max(length(vec2(ax.x,ay.x)),1e-4),wy=max(length(vec2(ax.y,ay.y)),1e-4),y=p.y,t=rayT(y,1.,.10,wy)*bor(5.6-p.x,wx);t=max(t,rayT(y,5.,.13,wy)*bor(7.6-p.x,wx));t=max(t,rayT(y,10.,.18,wy)*bor(10.2-p.x,wx));t=max(t,rayT(y,100.,.30,wy)*bor(16.-p.x,wx));t*=step(-.3,y)*step(y,1000.3);t=min(1.,t*(1.5-.5*t));
  // en cada centímetro, su número; los cientos, más grandes
  float k=floor(y/10.+.5),c=mod(k,10.),n1=step(.5,c)*step(.5,k)*step(k,99.5)*cifT(vec2(((k<9.5?14.4:16.2)-p.x)/4.8,(y-10.*k)/4.8+.5),10.*k,vec2(-ax.x,ax.y)/4.8,vec2(-ay.x,ay.y)/4.8),h=floor(y/100.+.5),n2=step(.5,h)*step(h,9.5)*cifT(vec2((26.0-p.x)/8.4,(y-100.*h)/8.4+.5),100.*h,vec2(-ax.x,ax.y)/8.4,vec2(-ay.x,ay.y)/8.4);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.019,.022),max(t,max(n1,n2)));}}`});
-RB.add(placaR(redon([[-20,0],[20,0],[20,-2.2],[13.6,-7],[-20,-7]],.4,1),1.0030,.0003,[],1,.066,30).applyMatrix4(MX(0,.0002,0,-Math.PI/2)),RGM);rotulo(RB,.0140,.0080,20,(x,w,h)=>{x.fillStyle='#17191c';x.textAlign='center';x.textBaseline='middle';x.font='600 5.6px '+FONT;x.fillText('mm',w/2,h/2)},'rmm',MX(-.0070,.9760,.00712));RB.done();sinLod(RB);
+ayz('reg');RB.add(placaR(redon([[-20,0],[20,0],[20,-2.2],[13.6,-7],[-20,-7]],.4,1),1.0030,.0003,[],1,.066,30).applyMatrix4(MX(0,.0002,0,-Math.PI/2)),RGM);rotulo(RB,.0140,.0080,20,(x,w,h)=>{x.fillStyle='#17191c';x.textAlign='center';x.textBaseline='middle';x.font='600 5.6px '+FONT;x.fillText('mm',w/2,h/2)},'rmm',MX(-.0070,.9760,.00712));RB.done();sinLod(RB);
 /* ================= parte II: la puerta fotoeléctrica, delante del disco, y su adaptador ================= */
 // PTA: origen, la mesa, bajo el haz. El disco pasa entre los brazos; el haz queda justo por fuera de su borde. Para la precesión se aparta hacia delante
 const YH=.2100,ZH=Math.sqrt((HP.R+.0125)**2-(YE-YH)**2),ZF=.360,PTA=new THREE.Group();SC.add(PTA);const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,YH,0);
-const PVG=puertaV(PTA,PFB,LED,MPF,{k:"pf"});PVG.modo(2);PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();varilla(PFB,0,0,.0300,YH-.0846);tonelG(PFB,0,0,2.2);PFB.done();
-const ADP=new Body(SC),MAD=MX(.268,0,-.330,0,-.42),AD=adapta(ADP,MAD),ALI=new Alim(150);ADP.g.traverse(q=>q.userData.noFit=true);cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]+.020,.0032,AD.acd[2]-.022],[AD.acd[0]+.034,.0010,SCN.tbl.z0-.0020],[AD.acd[0]+.036,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]+.036,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]+.036,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();
+const PVG=puertaV(PTA,PFB,LED,MPF,{k:"pf"});PVG.modo(2);ayz('pf.dc');PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();ayz('pf.bas');varilla(PFB,0,0,.0300,YH-.0846);tonelG(PFB,0,0,2.2);PFB.done();
+ayz('ada.cab');const ADP=new Body(SC),MAD=MX(.268,0,-.330,0,-.42),AD=adapta(ADP,MAD),ALI=new Alim(150);ADP.g.traverse(q=>q.userData.noFit=true);ayz('ada.red');cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]+.020,.0032,AD.acd[2]-.022],[AD.acd[0]+.034,.0010,SCN.tbl.z0-.0020],[AD.acd[0]+.036,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]+.036,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]+.036,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();
 function cables(x,z){PTA.position.set(x,0,z);PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),c=[x-.0600,YH-.1130,z-.0700];
  ALI.pon(M0,c,V3(.10,-1,-.10),[[x-.0480,.0021,z-.0980],[x+.010,.0021,z-.1150],[x+.090,.0021,z-.130],[(x+.13+AD.dcd[0])/2+.012,.0021,(z-.14+AD.dcd[2])/2+.03],AD.dcd,AD.dc])}
 /* ================= cronómetro, calibre y regla de acero, en la mesa ================= */
 const CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-33],[14,-46],[-14,-47],[-35,-34],[-43,-10],[-42,14],[-33,33],[-20,39],[-12,33]]);
 CAL_T.userData.noFit=true;CAL_T.applyMatrix4(mul(MX(-.600,.0004,-.040,0,-.12),MX(0,0,0,-Math.PI/2)));
-const RGG=new THREE.Group();SC.add(RGG);const MRG=mul(MX(-.625,.0001,.060,0,-.10),MX(0,0,0,-Math.PI/2)),RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);
+ayz('rgl');const RGG=new THREE.Group();SC.add(RGG);const MRG=mul(MX(-.625,.0001,.060,0,-.10),MX(0,0,0,-Math.PI/2)),RGB=reglaP(RGG,300,25,.0010,{col:'#c3c6c8',ro:.30,me:.86});RGB.g.traverse(q=>q.userData.noFit=true);ayz('');
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[DIS,PES,PTA,...ALI.todo,RGG,CAL,CSL,...CRO.t.map(q=>q.g)])LUZ.movil(o);LUZ.pared();mesaLisa();revela();reflejoLigero();alcance();

@@ -14,33 +14,33 @@ const HE=7.4,DM=mat('#f5f5f2',.42,0,{nocast:true,id:'plt',uniforms:Object.assign
   float j=floor(d/10.+.5),n=abs(r-159.2)<${(HE*.8).toFixed(1)}?cifT(vec2((10.*j-d)*k/${HE.toFixed(2)},(163.4-r)/${HE.toFixed(2)}),10.*mod(j,36.),vec2(-gt.x,-gr.x)/${HE.toFixed(2)},vec2(-gt.y,-gr.y)/${HE.toFixed(2)}):0.;float d0=d>180.?d-360.:d,l=box(d0*k,.17,pt)*step(48.,r)*bor(154.-r,pr);
   float g=texture2D(tN,p*.031).r;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.050,.094,.300)*(1.+(g-.5)*.10*clamp((1./px-.7)/1.6,0.,1.)),s);roughnessFactor=mix(roughnessFactor,.50,s);gMt=.80-.52*s;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.013,.016),max(max(t,n),l*.9));vec4 u1=texture2D(tN,p*.0023);roughnessFactor=clamp(roughnessFactor*(.95+.10*u1.g),.08,1.);diffuseColor.rgb*=.985+.02*u1.g;}}`});
-const PLT=[],DB=new Body(PLG);DB.add(lathe([[0,YD-TD],[RD,YD-TD],[RD,YD-.00002],[0,YD-.00002]],.0007,150,{cell:.0125,fs:2}),mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'plc'}));DB.add(new THREE.RingGeometry(.030,RD-.0007,150,18).rotateX(-Math.PI/2).translate(0,YD,0),DM);DB.done();
+const PLT=[],DB=new Body(PLG);ayz('pla');DB.add(lathe([[0,YD-TD],[RD,YD-TD],[RD,YD-.00002],[0,YD-.00002]],.0007,150,{cell:.0125,fs:2}),mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'plc'}));DB.add(new THREE.RingGeometry(.030,RD-.0007,150,18).rotateX(-Math.PI/2).translate(0,YD,0),DM);DB.done();
 // eje con tres canales: de abajo arriba, el grande, el mediano y el pequeño. GY: altura del centro de cada canal sobre el plato; HU: las cuatro piezas en que se corta, para ver el canal que se mide
-MQ.pom=mat('#1a1a1c',.24,0,{cloud:.18,scr:.30,dust:.04,id:'mqo'});const GY=[.0120,.0074,.0028],HU=[];{const Y=YD+.0001,cor=(r,a,b)=>[[0,a],[r,a],[r,b],[0,b]],L=[[[.0485,0,.0010],[RG[2],.0010,.0046]],[[.0485,.0046,.0056],[RG[1],.0056,.0092]],[[.0335,.0092,.0102],[RG[0],.0102,.0138]]];
+MQ.pom=mat('#1a1a1c',.24,0,{cloud:.18,scr:.30,dust:.04,id:'mqo'});const GY=[.0120,.0074,.0028],HU=[];ayz('can');{const Y=YD+.0001,cor=(r,a,b)=>[[0,a],[r,a],[r,b],[0,b]],L=[[[.0485,0,.0010],[RG[2],.0010,.0046]],[[.0485,.0046,.0056],[RG[1],.0056,.0092]],[[.0335,.0092,.0102],[RG[0],.0102,.0138]]];
  for(const q of L){const B=new Body(PLG);for(const [r,a,b] of q)B.add(lathe(cor(r,Y+a,Y+b),b-a<.002?.00022:.00010,120,{cell:.010}),b-a<.002?MQ.tof:MQ.tor);HU.push(B.done())}
  const B=new Body(PLG);B.add(lathe([[0,Y+.0138],[.0185,Y+.0138],[.0185,Y+.0176],[.0172,Y+.0188],[.0050,Y+.0190],[.0044,Y+.0186],[0,Y+.0186]],.0004,110,{cell:.008}),MQ.tor);
  // pomo negro que sujeta el plato a su eje
- B.add(lathe([[0,Y+.0184],[.0052,Y+.0184],[.0046,Y+.0212],[0,Y+.0212]],.0004,30),MQ.pom).add(new THREE.SphereGeometry(.0098,40,26),MQ.pom,MX(0,Y+.0298,0));HU.push(B.done())}
+ ayz('pom');B.add(lathe([[0,Y+.0184],[.0052,Y+.0184],[.0046,Y+.0212],[0,Y+.0212]],.0004,30),MQ.pom).add(new THREE.SphereGeometry(.0098,40,26),MQ.pom,MX(0,Y+.0298,0));HU.push(B.done())}
 // pantalla: chapa de plástico de 15° que sobresale del borde y corta el haz; una lengüeta con la raya del centro queda encima del plato, en el cero de la escala
-const MSK=new Body(ROT);{const pl=mat('#d5d2c2',.44,0,{grain:.000016,gs:.020,cloud:.22,scr:.35,dust:.02,id:'psk'}),se=(r0,r1,a,n=9)=>{const p=[];for(let i=0;i<=n;i++){const t=(-a+2*a*i/n)*DEG;p.push([r1*Math.cos(t),r1*Math.sin(t)])}for(let i=n;i>=0;i--){const t=(-a+2*a*i/n)*DEG;p.push([r0*Math.cos(t),r0*Math.sin(t)])}return p},pl0=(q,y,t)=>MSK.add(placaR(q,t,.0003,[],2,.010),pl,MX(0,y,0,-Math.PI/2));
+ayz('pan');const MSK=new Body(ROT);{const pl=mat('#d5d2c2',.44,0,{grain:.000016,gs:.020,cloud:.22,scr:.35,dust:.02,id:'psk'}),se=(r0,r1,a,n=9)=>{const p=[];for(let i=0;i<=n;i++){const t=(-a+2*a*i/n)*DEG;p.push([r1*Math.cos(t),r1*Math.sin(t)])}for(let i=n;i>=0;i--){const t=(-a+2*a*i/n)*DEG;p.push([r0*Math.cos(t),r0*Math.sin(t)])}return p},pl0=(q,y,t)=>MSK.add(placaR(q,t,.0003,[],2,.010),pl,MX(0,y,0,-Math.PI/2));
  pl0(se(176.0,213,7.5),YD-.0022,.0014);pl0(redon([[158.5,-8.6,4],[182,-8.6,1],[182,8.6,1],[158.5,8.6,4]],1,4),YD+.0001,.0010);pl0(redon([[176.1,-9.4,.5],[182,-9.4,1],[182,9.4,1],[176.1,9.4,.5]],.5,2),YD-.0009,.0013);
  for(const s of[-1,1]){pl0(redon([[164,s*12-5,2],[177.6,s*12-5,.5],[177.6,s*12+5,.5],[164,s*12+5,2]],1,3),YD-TD-.0013,.0012);pl0(redon([[176.1,s*12-5,.5],[178.4,s*12-5,.5],[178.4,s*12+5,.5],[176.1,s*12+5,.5]],.4,2),YD-TD-.0013,TD+.0004)}
  rotulo(MSK,.0315,.0440,12,(x,w,h)=>{x.fillStyle='#17191c';x.fillRect(0,h/2-.45,w,.9);x.save();x.translate(w-4.2,h/2-9.5);x.rotate(-Math.PI/2);x.textAlign='center';x.font='600 2.6px '+FONT;x.fillText('PANTALLA',0,0);x.restore();x.save();x.translate(w-4.2,h/2+9.5);x.rotate(-Math.PI/2);x.textAlign='center';x.font='600 2.6px '+FONT;x.fillText('0,262 rad',0,0);x.restore()},'psk',MX(.18215+.01575,YD-.00076,0,-Math.PI/2));
  rotulo(MSK,.0232,.0160,14,(x,w,h)=>{x.fillStyle='#17191c';x.fillRect(0,h/2-.4,w,.8);for(const s of[-1,1])for(let i=1;i<4;i++)x.fillRect(1.6,h/2+s*i*2.15-.13,i===3?6.8:5,.26)},'psl',MX(.15880+.0116,YD+.00113,0,-Math.PI/2))}MSK.done();
 /* ================= el eje con sus rodamientos, en el trípode ================= */
 const YB=YD-TD-.0006,EST=new Body(SC);
-tripodeP(EST,0,0,-92*DEG);varilla(EST,0,0,.0200,YB-.0340,.0060);
+tripodeP(EST,0,0,-92*DEG);ayz('rod');varilla(EST,0,0,.0200,YB-.0340,.0060);
 EST.add(lathe([[0,YB-.0470],[.0112,YB-.0470],[.0120,YB-.0460],[.0120,YB-.0368],[.0168,YB-.0350],[.0174,YB-.0342],[.0174,YB-.0094],[.0166,YB-.0084],[0,YB-.0084]],.0006,60,{cell:.008}),MQ.tor).add(cyl(.0021,.0100,.0128,.0002,6),M.blk2,MX(0,YB-.0415,0,Math.PI/2,.5)).add(cyl(.0062,YB-.0090,YB-.0040,.0004,34),M.nik);EST.done();
 // el platillo en el que se apoya el plato gira con él
 {const Q=new Body(PLG),B=new Body(ROT);Q.add(lathe([[0,YB-.0074],[.0140,YB-.0074],[.0290,YB-.0052],[.0300,YB-.0044],[.0300,YB],[0,YB]],.0006,84,{cell:.008}),MQ.tor);PLT.push(Q.done());for(let k=0;k<3;k++)tornM(B,mul(MX(.0235*Math.cos(k*2.0944),YB-.0056,.0235*Math.sin(k*2.0944)),MX(0,0,0,Math.PI)),.0021,'cruz',M.nik,k);PLT.push(B.done())}
 /* ================= mordazas, disparador y su cable ================= */
-const XPN=RP*Math.cos(AP),XDS=XPN-mm(DS.x),YDS=YD+.0050-mm(DS.pin)-mm(DS.h)/2,XQ=.2000,MOR=new Body(SC);mordazaP(MOR,XDS+mm(DS.v),ZE,TH);mordazaP(MOR,XQ,ZE,TH);varilla(MOR,XDS+mm(DS.v),ZP,-.1040,YDS-.0200);
+const XPN=RP*Math.cos(AP),XDS=XPN-mm(DS.x),YDS=YD+.0050-mm(DS.pin)-mm(DS.h)/2,XQ=.2000,MOR=new Body(SC);ayz('mor.a');mordazaP(MOR,XDS+mm(DS.v),ZE,TH);ayz('mor.b');mordazaP(MOR,XQ,ZE,TH);ayz('dis');varilla(MOR,XDS+mm(DS.v),ZP,-.1040,YDS-.0200);
 const DIS=disparador(SC);DIS.g.position.set(XDS,YDS,ZP);
-const x0=XPN,y0=YDS-mm(DS.h)/2-.0150,CDI=new THREE.CatmullRomCurve3([V3(x0,y0+.004,ZP),V3(x0,y0-.010,ZP),V3(x0-.0035,.080,ZP+.0060),V3(x0-.0135,.030,ZP+.0220),V3(x0-.0225,-.025,ZP+.0290),V3(x0-.0250,-.080,ZP+.0230)],false,'centripetal');MOR.add(new THREE.TubeGeometry(CDI,90,.0019,10,false),M.cab);
+const x0=XPN,y0=YDS-mm(DS.h)/2-.0150,CDI=new THREE.CatmullRomCurve3([V3(x0,y0+.004,ZP),V3(x0,y0-.010,ZP),V3(x0-.0035,.080,ZP+.0060),V3(x0-.0135,.030,ZP+.0220),V3(x0-.0225,-.025,ZP+.0290),V3(x0-.0250,-.080,ZP+.0230)],false,'centripetal');ayz('dis.cab');MOR.add(new THREE.TubeGeometry(CDI,90,.0019,10,false),M.cab);
 const EMB=(()=>{const p=CDI.getPointAt(1),t=CDI.getTangentAt(1),q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),t);return emboloP(MOR,SC,new THREE.Matrix4().compose(p,q,V3(1,1,1)))})();MOR.done();
 /* ================= la polea, el hilo y las pesas ================= */
 // POL: gira alrededor de su varilla para que la rueda quede en línea con el hilo; al cambiar de canal sube o baja con él
-const POL=new THREE.Group();SC.add(POL);POL.position.set(XQ,0,ZP);const PLB=new Body(POL);varilla(PLB,0,0,-.1040,YD-.0400-PO.r+GY[2]);PLB.done();const PLE=poleaP(POL);PLE.g.position.x=PO.v;
+const POL=new THREE.Group();SC.add(POL);POL.position.set(XQ,0,ZP);const PLB=new Body(POL);ayz('pol');varilla(PLB,0,0,-.1040,YD-.0400-PO.r+GY[2]);PLB.done();const PLE=poleaP(POL);PLE.g.position.x=PO.v;
 const HIM=hiloM({c:'#3a3b3e',ro:.5}),QA=Math.atan2(ZP,XQ),QD=Math.hypot(XQ,ZP),BET=g=>QA+Math.asin(RG[g]/QD); // dirección del hilo con cada canal
 const HL1=hiloL(SC,HIM),HL2=hiloL(SC,HIM),HAR=new THREE.Mesh(new THREE.TorusGeometry(PO.r,.00028,6,22,Math.PI/2),HIM);PLE.g.add(HAR);
 const PES=pesas(SC,9);
@@ -48,11 +48,11 @@ const PES=pesas(SC,9);
 const NVU=3.4,DEV=RG.map((r,i)=>{const S=Math.round(NVU*64),R=r+.00030,p=[];for(let k=0;k<=S;k++){const u=k/S*NVU*2*Math.PI;p.push(V3(R*Math.cos(u),YD+GY[i]-.00105+.00060*k/S*NVU,R*Math.sin(u)))}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),S,.00028,6,false),m=new THREE.Mesh(g,HIM);ROT.add(m);return {m,S}});
 /* ================= la puerta fotoeléctrica, su base y sus cables ================= */
 const PTA=new THREE.Group();SC.add(PTA);PTA.position.y=YH;const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2),PV=puertaV(PTA,PFB,LED,MPF,{k:'pf'});PV.modo(1);
-PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();
+ayz('pf.dc');PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();ayz('pf.bas');
 varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,2.4);PFB.pop();PFB.done();
 const HAZ=new THREE.Mesh(new THREE.PlaneGeometry(.0300,.00042).rotateX(-Math.PI/2).translate(.0150,YD+.0016-YH,0),new THREE.MeshBasicMaterial({color:lin('#e02a1c'),toneMapped:false,depthTest:false,transparent:true}));HAZ.renderOrder=30;HAZ.visible=false;HAZ.userData.noFit=true;PTA.add(HAZ); // solo se ve en el recuadro: el radio del haz sobre la escala
 // la alimentación: los dos hilos cortos, el conector que cuelga por detrás de la puerta y el cable negro, tendido en la mesa por fuera del plato, hasta el adaptador, que se queda en la esquina de atrás
-const ADP=new Body(SC),MAD=MX(-.245,0,-.395,0,.38),AD=adapta(ADP,MAD),ALI=new Alim(170);ADP.g.userData.noFit=true;cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.026,.0032,AD.acd[2]-.030],[AD.acd[0]-.050,.0010,SCN.tbl.z0-.0020],[AD.acd[0]-.054,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]-.056,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]-.056,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();
+ayz('ada.cab');const ADP=new Body(SC),MAD=MX(-.245,0,-.395,0,.38),AD=adapta(ADP,MAD),ALI=new Alim(170);ADP.g.userData.noFit=true;ayz('ada.red');cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.026,.0032,AD.acd[2]-.030],[AD.acd[0]-.050,.0010,SCN.tbl.z0-.0020],[AD.acd[0]-.054,-.0150,SCN.tbl.z0-.0125],[AD.acd[0]-.056,-.0700,SCN.tbl.z0-.0140],[AD.acd[0]-.056,-.3000,SCN.tbl.z0-.0145]],ME_N,.0029);ADP.done();ayz('');
 function cables(A){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),o=pol(1,A),u=pol(1,A+Math.PI/2),q=(r,h,y)=>[o.x*r+u.x*h,y,o.z*r+u.z*h],
   // de la puerta al adaptador, por fuera: el rincón está hacia los 227°
   g=Math.atan2(AD.dcd[2],AD.dcd[0]),R1=.385,a0=A+.20,a1=(g+TAU_)%TAU_-.10,p=[q(.312,.0700,.0100),q(.330,.0850,.0021)];

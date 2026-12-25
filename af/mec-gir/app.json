@@ -5,6 +5,7 @@
  "lab": "mecanica",
  "labn": "Mecánica Clásica",
  "mods": [
+  "mec_ayz.js",
   "mec_luz.js",
   "fis_vis.js",
   "phy.js",
@@ -15,7 +16,10 @@
   "mec_viv.js",
   "mec_piezas.js",
   "mec_m2.js",
-  "cua_tab.js"
+  "cua_tab.js",
+  "tfe_ayu.js",
+  "mec_ayt.js",
+  "mec_ayu.js"
  ],
  "aug": "Visualizar|momentos",
  "augsvg": "<svg width=\"19\" height=\"17\" viewBox=\"0 0 19 17\" aria-hidden=\"true\"><path d=\"M2.500 9.500 C2.500 5.500 16.500 5.500 16.500 9.500 C16.500 13.500 6 14 3.600 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\"/><path d=\"M3 14.300 L3.200 11.200 L6.200 11.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9.500 9.500 V1.500 M7.300 3.600 L9.500 1.300 L11.700 3.600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
