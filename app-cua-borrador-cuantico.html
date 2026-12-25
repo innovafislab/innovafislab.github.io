@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html{touch-action:manipulation}</style>
 <script id="thm">(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk")}catch(e){}})()</script>
 <title>Borrador cuántico · INNOVA-FIS-LAB</title>
 <script>
@@ -869,7 +869,8 @@ box.addEventListener('dblclick',e=>{const h=pick(e);if(!h)return;const k=h.objec
  if(isPol(k)){zoomTo(k,W(POL[k].g),.34,-1.25,.16);return} // al disco, casi de frente a su escala
  if(k==='qwp'){zoomTo(k,W(QWP.g),.34,.50,.26);return}if(k==='lens'){zoomTo(k,W(LENS.g),.32,-1.1,.22);return}
  if(k==='sc1'){zoomTo(k,W(G1),.36,-.80,.42);return}if(k==='sc2'){zoomTo(k,W(G2),.36,-.10,.40);return}
- if(k==='k0'||k==='k1'||MI[k]){const g=MI[k[0]==='k'?'M4':k];zoomTo(k[0]==='k'?'M4':k,W(g.g),.26,{M1:.25,M2:-1.05,M3:.2,M4:.55}[k[0]==='k'?'M4':k],.42);return}
+ if(k==='k0'||k==='k1')return; // los tornillos de M4 se giran: dos pulsaciones seguidas en uno no acercan la vista
+ if(MI[k]){const g=MI[k];zoomTo(k,W(g.g),.26,{M1:.25,M2:-1.05,M3:.2,M4:.55}[k],.42);return}
  if(k==='cal')return;zoomTo('pt',h.point,Math.max(.22,dist*.42))});
 function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('grab',!!(isPol(k)||k==='sc1'||k==='k0'||k==='k1'));box.classList.toggle('ptr',k==='cal')}
 
