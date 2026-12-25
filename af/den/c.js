@@ -38,7 +38,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.g>.99&&x.g<=1&&x.f>.999&&x.f<1.001&&x.T0>15&&x.T0<25))return;LAB={g:+x.g,f:+x.f,T0:+x.T0};const i=initState();S={l:s.l?1:0,P:Math.round(f('P',0,TPX,20)),T:f('T',15,TPX,20),Tb:f('Tb',15,TPX,20),A:Math.round(f('A',0,20,i.A)),B:f('B',0,.2,i.B),on:s.on===0?0:1,L:Math.round(f('L',20,TPX,TPX))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.42,.24],T:[-.46,.26],P:[-.42,.20]};
+const VW={S:[-.42,.34],T:[-.46,.40],P:[-.42,.30]};
 function layout(){}
 // las pesas se arrastran a lo largo de su regla. La mayor, al soltarla, cae en la muesca más cercana
 const corre=i=>({grab(h){const nz=V3(0,0,1),p0=planePt(nz,h.point);if(!p0)return null;const a0=D.a,b0=D.b;return {move(){const p=planePt(nz,h.point);if(!p)return;const d=-(p.x-p0.x)/LSC;DRG=i;if(i){D.b=cl(b0+d*.2,0,.2);S.B=Math.round(D.b*1e4)/1e4}else{D.a=cl(a0+d*20,0,20);S.A=Math.round(D.a)}sig()},end(){DRG=-1;invalidate()}}},dbl:()=>[enBra(i?xv(S.B,.2):xv(S.A/10,2),.008),.15,0,.10]});

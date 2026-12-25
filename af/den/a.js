@@ -1,4 +1,5 @@
-
+/* ================= el laboratorio, detrás ================= */
+salaH({az:-8,k:.90});
 /* ================= la cuba ================= */
 // La colocación es la de la foto de la ficha: la cuba, a lo largo de z; el termostato, sujeto en la pared del fondo, mirando al frente; el tubo con el líquido, en la esquina de delante, y la balanza al lado, con el brazo sobre él
 // Medidas (m): BCX, BCZ, centro; BHX y BHZ, mitades del hueco; BT, pared; BY0, fondo; BH, borde; YB, nivel del agua. TX: eje del tubo con el líquido, en z = 0; TRO y TRI, sus radios; TY0 y TH1, fondo y boca; YL, nivel del líquido
@@ -46,7 +47,7 @@ const ACS=mat('#d3d6d9',.19,.95,{cloud:.35,scr:.30,dust:.03,opacity:.5}); // ace
  TMO.add(tube([[TMX+.0240,.0340,TMZ+.0040],[TMX+.0420,.0340,TMZ+.0070],[TMX+.0540,.0380,TMZ+.0100],[TMX+.0590,.0480,TMZ+.0120],[TMX+.0600,.0620,TMZ+.0130]],.0040,40,14,.78),ACS);
  // cable de red, gris: baja por detrás y cae por el borde de la mesa
  const gz=mat('#7b8084',.55,0,{grain:.00001,gs:.02,cloud:.2,id:'cag'}),zb=TMF-D,xc=TMX-.0300;TMO.add(lathe([[0,-.0020],[.0070,-.0020],[.0070,.0050],[.0048,.0180],[0,.0180]],.0008,26),M.pla,mul(MX(xc,TMY+.0180,zb),MX(0,0,0,-Math.PI/2)));
- cableAt(TMO,[[xc,TMY+.0180,zb-.0140],[xc,TMY+.0170,zb-.0260],[xc-.0040,TMY-.0200,zb-.0420],[xc-.0120,.0700,zb-.0520],[xc-.0260,.0120,zb-.0600],[xc-.0500,.0035,zb-.0680],[xc-.0800,.0035,-.3780],[xc-.0840,.0025,-.4030],[xc-.0840,-.0120,-.4125],[xc-.0840,-.0600,-.4145],[xc-.0840,-.3200,-.4150],[xc-.0840,-.6480,-.4150]],gz,.0033)}TMO.done();
+ cableAt(TMO,[[xc,TMY+.0180,zb-.0140],[xc,TMY+.0170,zb-.0260],[xc-.0040,TMY-.0200,zb-.0420],[xc-.0120,.0700,zb-.0520],[xc-.0260,.0120,zb-.0600],[xc-.0500,.0035,zb-.0680],[xc-.0800,.0035,-.3780],[xc-.0860,.0035,-.5400],...porBorde(xc-.0880,TBL.z0,.0033)],gz,.0033)}TMO.done();
 TKN.position.set(KX,KY,TMF+.0018);SC.add(TKN);const TKB=new Body(TKN);TKB.add(lathe([[0,.0002],[.0132,.0002],[.0138,.0014],[.0126,.0170],[.0112,.0188],[0,.0188]],.0014,64,{mod:KN(24,.035),r0:.0120}),mat('#e2dfd5',.40,0,{grain:.00001,gs:.02,cloud:.2,scr:.2,id:'mtk'}),AZ).add(rbox(.0015,.0095,.0008,.0002,.01),M.blk2,MX(0,.0064,.0189));TKB.done();
 const LKN=new THREE.Group();LKN.position.set(SX,SY,TMF+.0018);SC.add(LKN);const LKB=new Body(LKN),LKM=mat('#cfccc0',.42,0,{cloud:.2,scr:.2,id:'sel'});LKB.add(lathe([[0,.0002],[.0072,.0002],[.0074,.0010],[.0068,.0090],[.0060,.0100],[0,.0100]],.0008,40),LKM,AZ).add(rbox(.0032,.0136,.0052,.0010,.01),LKM,MX(0,0,.0117)).add(rbox(.0008,.0050,.0006,.0002,.01),M.blk2,MX(0,.0040,.0145));LKB.done();
 const TEC=tecla(SC,MX(GX,GY,TMF+.0036),.0170,.0232);
@@ -124,5 +125,5 @@ const JI=[(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g),r=.0011,
 JI.forEach((o,i)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(o.w,o.h+.006,.0190).translate(0,-o.h/2+.001,0),new THREE.MeshBasicMaterial({visible:false}));c.userData={pick:true,k:'j'+i,noFit:true};o.g.add(c)}); // la caja invisible facilita cogerlas
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(TKN,BRA,FLO,...JI.map(j=>j.g));
-// la mesa, sin manchas de sombra, y la luz de un día claro, como en las prácticas de Mecánica (mec_m2.js)
-mesaLisa();revela({g:[1.028,1.012,1.007]});reflejoLigero();alcance();
+// la mesa, sin manchas de sombra
+mesaLisa();limpio();reflejoLigero();alcance();
