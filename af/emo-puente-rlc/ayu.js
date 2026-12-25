@@ -1,0 +1,25 @@
+/* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
+{const x_=ayS('x'),x1=ayS('x',1),x2=ayS('x',2),R1=ayS('R',1),R2=ayS('R',2),AP={},L={},p=()=>S.part,LI=[CRE,CCO,BOB],inc=()=>LI[S.part][S.u[S.part]+1],con=()=>LI[S.part][0],Q=['R','C','L'].map(s=>[ayS(s,'x'),ayS(s)]);
+/* ----- el hilo y el cursor ----- */
+AP.pue={n:'Hilo con su escala',p:[PTH.g],d:'Es una de las dos ramas del puente. El cursor lo divide en dos tramos, de resistencias '+R1+' y '+R2+', proporcionales a sus longitudes. Por eso basta con leer la posición '+x_+', y no hace falta conocer esas resistencias.'};
+ayAp(AP,L,'cur',{n:'Cursor',p:[CUR.g],i:()=>S.part===2?1:0,d:['Toca el hilo y lo divide en dos tramos. Se desliza hasta que el tono deja de oírse, '+x1+', y se sigue hasta que vuelve a oírse, '+x2+'. El equilibrio está en el punto medio, '+x_+'.','Toca el hilo y lo divide en dos tramos. Con las bobinas el tono puede no apagarse: se buscan dos posiciones, '+x1+' y '+x2+', a los lados del mínimo, en las que se oiga igual de fuerte.']});
+/* ----- las dos impedancias ----- */
+AP.imp={n:'Las dos impedancias'};
+L.inc={a:'imp',p:[()=>inc().g,()=>S.part===2?[KBO[0].g,KBO[1].g]:[]],i:p,t:['Resistencia desconocida','Condensador desconocido','Bobina desconocida'],d:['Es la que se quiere medir, '+Q[0][0]+'. En el equilibrio se sabe cuántas veces es mayor o menor que la conocida. Al final se compara con lo que indican sus bandas de colores.','Es el que se quiere medir, '+Q[1][0]+'. En el equilibrio se sabe cuántas veces es mayor o menor que el conocido. Al final se compara con el valor que lleva impreso.','Es la que se quiere medir, '+Q[2][0]+'. En el equilibrio se sabe cuántas veces es mayor o menor que la conocida. Con las tres se comprueba si '+Q[2][0]+' depende del cuadrado del número de espiras.']};
+L.con={a:'imp',p:[()=>con().g,()=>S.part===2?[KBO[2].g,KBO[3].g]:[]],i:p,t:['Resistencia conocida','Condensador conocido','Bobina conocida'],d:['Es la referencia: '+Q[0][1]+' = 1000 Ω. El puente solo compara, así que '+Q[0][0]+' se conoce tan bien como se conozca esta. No se cambia en toda la parte.','Es la referencia: '+Q[1][1]+' = 1 nF. El puente solo compara, así que '+Q[1][0]+' se conoce tan bien como se conozca este. No se cambia en toda la parte.','Es la referencia: '+Q[2][1]+' = 15 mH. El puente solo compara, así que '+Q[2][0]+' se conoce tan bien como se conozca esta. No se cambia en toda la parte.']};
+L.esp={a:'imp',p:()=>[].concat(...LI).filter(o=>o!==inc()&&o!==con()).map(o=>o.g),t:'Las que esperan',d:'En cada parte se miden tres: resistencias en la I, condensadores en la II y bobinas en la III. Al tocar una, pasa al circuito.'};
+L.caj={a:'imp',p:[CAJ.g,()=>S.part===2?KCA.map(o=>o.g):[]],t:'Caja de conexiones',d:'Aquí se monta la otra rama del puente: la impedancia desconocida y la conocida, una detrás de otra. Del punto en que se juntan sale uno de los dos cables de los auriculares.'};
+L.ck=Object.assign(ayCa(HK,'K1','K2','K3','K4'),{a:'imp',si:()=>S.part===2,t:'Cables de las bobinas',d:'Las bobinas no caben en la caja, y estos cables las unen a ella: así quedan una detrás de otra, como las resistencias y los condensadores en las otras partes.'});
+/* ----- auriculares ----- */
+AP.aur={n:'Auriculares',p:[AUR.g],d:'Dicen si el puente está equilibrado. Unen el cursor con el punto en que se juntan las dos impedancias: cuando los dos puntos están a la misma tensión, no pasa corriente por ellos y no se oye nada.'};
+/* ----- generador ----- */
+ayGen(AP,L,GEN,{ap:{n:'Generador de funciones',d:'Alimenta el puente con una tensión alterna. Tiene que ser alterna por dos motivos: para que se oiga en los auriculares, y porque una corriente continua no pasa por los condensadores.'},
+ fr:{t:'Frecuencia',d:'Los dos mandos fijan el tono que se oye. Se deja en 2 kHz, que se oye muy bien aunque sea débil. Si se cambia, cambia el tono, pero no la posición del equilibrio.'},
+ on:{t:'Forma de la onda',v:()=>['senoidal','triangular','cuadrada'][S.gs],d:'Va en la senoidal, que suena como un solo tono. Así es más fácil decidir cuándo deja de oírse.'},
+ am:{t:'Amplitud',d:'Hace el tono más o menos fuerte, sin mover el equilibrio. Cuanto más fuerte, más estrecho es el intervalo en silencio y mejor se conoce '+x_+'.'}});
+/* ----- cables ----- */
+AP.cab={n:'Cables'};
+L.cg=Object.assign(ayCa(HZ,'G1','G2'),{a:'cab',t:'Cables del generador',d:'Llevan la tensión a los dos extremos del puente. Desde ahí, la corriente se reparte entre las dos ramas: el hilo y las dos impedancias.'});
+L.ch=Object.assign(ayCa(HZ,'P1','P2'),{a:'cab',t:'Cables del hilo',d:'Unen los extremos del hilo con los de la rama de las impedancias, para que las dos ramas queden en paralelo, con la misma tensión.'});
+L.cy=Object.assign(ayCa(HY,'Y1'),{a:'cab',t:'Cable amarillo',d:'Une el cursor con los auriculares. Es por donde pasa la corriente que se oye; en el equilibrio no pasa ninguna.'});
+ayuda({AP,L,ini:ayIni('El generador alimenta dos ramas: el hilo, que el cursor divide en dos tramos, y dos impedancias, una conocida y otra que se quiere medir. Cuando el tono se apaga, el puente está equilibrado.')})}

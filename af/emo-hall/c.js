@@ -94,4 +94,5 @@ mcSl(()=>({l:()=>'<span class="pq">Corriente placa</span><span class="gq">Placa<
 mcSl(()=>({l:()=>'<span class="pq">Corriente bobinas</span><span class="gq">Bobinas</span>',n:'Corriente de las bobinas',a:0,b:5,s:.01,f:.05,g:()=>S.b,w:setB,hl:'B'}));
 mcSl(()=>({l:()=>'Comp<span class="pq">ensación</span><span class="gq">.</span>',n:'Potenciómetro de la placa',a:-1,b:1,s:.0005,f:.001,g:()=>S.p,w:setP,hl:'P'}));
 mcActs([{go:true,h:()=>S.on?'Quitar campo':'Poner campo',on(){setOn(!S.on)}}]);
-const API={IMA,COB,PLA,SOP,SRP,SRB,AMP,TES,MIP,MUV,HZ,HR,HS,COR,COJ,D,Ip,Ibf,Bent,Bya,Uh,Usal,Uya,quieta,actua,setI,setV,setB,setW,setOn,setP,setMo,setZe,setGa,setTc,setDi,setDu,boton,cable,VIA,LAY,layout,mide,salta(){actua();quieta();TES.ya();mide();SRP.ya();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
+//@@FILE ayu.js
+const API={AYU,IMA,COB,PLA,SOP,SRP,SRB,AMP,TES,MIP,MUV,HZ,HR,HS,COR,COJ,D,Ip,Ibf,Bent,Bya,Uh,Usal,Uya,quieta,actua,setI,setV,setB,setW,setOn,setP,setMo,setZe,setGa,setTc,setDi,setDu,boton,cable,VIA,LAY,layout,mide,salta(){actua();quieta();TES.ya();mide();SRP.ya();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
