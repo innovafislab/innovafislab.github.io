@@ -7,7 +7,7 @@ ayPar('foc_bom','foc','Bombilla','De aquí sale la luz, y desde aquí se cuenta 
 ayPar('swi','foc','Interruptor','En la práctica se deja encendido. Prueba a apagarlo un momento y mira el polímetro: a la célula le sigue llegando algo de luz, la de la sala.',{p:[SWI.B,SWI.K],v:aySN(()=>S.on)});
 ayPar('ray','foc','Rayos de luz','Salen todos con la misma separación, y los que llegan a la célula van en naranja vivo. Cuéntalos al girarla y al alejarla: cuantos menos recibe, menos tensión da.',{sol:true,n:-1,z:zCil('z',.015,.300,.095,0,0,FCO.H),si:()=>AUGON&&S.on});
 /* ----- la célula, el disco y la regla ----- */
-{const y=CEL.y0*1000,z=(...b)=>ayZ(...b,CELU.g);ayApa('cel','Célula solar',[CELU.B],'Es la superficie que recibe la luz. Da una tensión <i>V</i> que, con poca luz, es proporcional a la potencia que absorbe: así se compara la que le llega con cada ángulo y a cada distancia. Son cuatro células seguidas, y sus tensiones se suman.');
+{const y=CEL.y0*1000,z=(...b)=>ayZ(...b,CELU.g);ayApa('cel','Célula solar',[CELU.B],'Es la superficie que recibe la luz. Con poca luz, su tensión <i>V</i> es proporcional a la potencia que absorbe: por eso basta con medir <i>V</i>. Son cuatro células en serie, aunque parecen ocho: una tira de metal cruza cada una por la mitad.');
  ayPar('boc','cel','Bornes de la célula','Entre los dos se mide <i>V</i>. Solo está conectado el polímetro, que casi no deja pasar corriente: así, la tensión depende de la luz que llega y no del circuito.',{z:[-46,46].map(x=>z(x-9,x+9,y+1,y+23,8,45))});
  ayApa('dis','Disco graduado',[DSC.B,DSC.q],'Da <i>α</i>, el ángulo con el que llega la luz a la célula: a 90° le da de frente, y a 0°, de canto. Se lee donde señala el canto de la placa. Hay una raya por grado: su error es media división, 0,5°.');
  ayApa('reg','Regla',[RGB_],'Da <i>d</i>, la distancia de la bombilla a la célula. El cero está bajo la bombilla, y se lee donde la toca la raya del disco. En la parte del ángulo, <i>d</i> se queda en 1 m; en la otra es lo que se cambia.')}
@@ -16,12 +16,12 @@ ayPar('ray','foc','Rayos de luz','Salen todos con la misma separación, y los qu
  ayApa(k,'Polímetro',M,'Mide <i>V</i>, la tensión de la célula, que es lo que se anota en casi toda la práctica. La última cifra cambia porque la luz del foco oscila un poco: por eso se toman cinco lecturas y se hace la media.');
  ayPar(k+'_sel',k,'Selector','Tiene que estar en 2 V⎓: tensión continua, hasta 2 V. En un alcance mayor se pierden decimales, y en las posiciones de corriente o de resistencia ya no se mide <i>V</i>.',{p:k+'s',v:()=>{const p=POL.p();return p.sy+' '+p.lab}});
  ayPar(k+'_h',k,'Retener','Deja fijo el número para anotarlo. Suéltalo antes de la lectura siguiente: si no, las cinco serían la misma.',{p:k+'h',v:aySN(()=>POL.ret)});
- bo('V','Borne de tensiones','Aquí llega el cable rojo, del borne positivo de la célula. Si se cambia con el negro, sale el mismo valor con signo menos.');
- bo('COM','Borne común','Aquí llega el cable negro, del borne negativo de la célula. <i>V</i> es la tensión del borne rojo respecto a este.');bo('10A','Borne de 10 A',no);bo('mA','Borne de miliamperios',no)}
+ bo('V','Borne V·Ω','Aquí llega el cable rojo, del borne positivo de la célula. Si se cambia con el negro, sale el mismo valor con signo menos.');
+ bo('COM','Borne COM','Aquí llega el cable negro, del borne negativo de la célula. <i>V</i> es la tensión del borne rojo respecto a este.');bo('10A','Borne de 10 A',no);bo('mA','Borne de miliamperios',no)}
 /* ----- el fotómetro ----- */
 {const z=(...b)=>ayZ(...b,LXO.g);ayApa('lux','Fotómetro',[LXO.B,...Object.values(LXO.T).map(t=>t.B),CBS.B],'Mide <i>E</i>, la luz que llega a cada distancia, y la da en dos unidades: en lux y en pies-candela. En cada distancia se anotan las dos, para ver cómo se relacionan.');
  ayPar('lx_p','lux','Pantalla','Aquí se lee <i>E</i>, con su unidad. El error es el escalón de la última cifra: en lux, 1 hasta 2000 y 10 a partir de ahí; en pies-candela, 0,1 hasta 186 y 1 a partir de ahí.',{z:z(-28.5,28.5,28.8,33,-65,-16)});
- ayPar('sen','lux','Sensor de luz','Ocupa el sitio de la célula para medir la luz que le llega a ella: por eso se pone justo delante, de pie y mirando al foco. Solo cuenta la luz que ve el ojo, no la infrarroja.',{p:[LXO.S.B]});
+ ayPar('sen','lux','Sensor de luz','Con «Fotómetro» se pone delante de la célula, de pie y mirando al foco, para medir la luz que le llega a ella. Solo cuenta la que ve el ojo, no la infrarroja.',{p:[LXO.S.B]});
  const t=(i,n,d,v)=>ayPar('t'+i,'lux',n,d,{p:'t'+i,v});
  t('ret','Retener','Deja fijo el número para anotarlo. Púlsalo otra vez antes de mover la célula: si no, anotarías la luz de la distancia anterior.',aySN(()=>S.ret));
  t('lx','Lux','Da <i>E</i> en lux, la unidad del Sistema Internacional: es la <i>E</i><sub>lux</sub> de la ficha.',aySN(()=>S.u==='lx'));

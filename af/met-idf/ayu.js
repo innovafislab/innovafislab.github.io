@@ -23,7 +23,7 @@
   ayPar('laz','per','Tubo de la bomba','Por él pasa toda el agua que después llueve. El tubo está quieto: lo que avanza es el agua de dentro, que empujan los rodillos. Cuando un rodillo lo suelta, recupera su forma y aspira más agua del vaso.',{sol:true,z:zHilo(Q,.0046,BOM.lazo),n:.4})}}
 /* ----- la lluvia: el cabezal ----- */
 {const g=CAB_.G,B=[CAB_.B];
- ayApa('cab','Cabezal de goteo',B,'Hace de nube: deja caer el agua de la bomba gota a gota, a ritmo constante y por igual en toda la boca del pluviómetro. Así, cada episodio tiene una sola intensidad, la de un punto de la curva.');
+ ayApa('cab','Cabezal de goteo',B,'Hace de nube: deja caer el agua de la bomba gota a gota, a ritmo constante, dentro de la boca del pluviómetro. Así, cada episodio tiene una sola intensidad, la de un punto de la curva.');
  ayPar('agu','cab','Agujas','De cada una cuelga una gota, que cae cuando pesa demasiado. Todas son casi iguales: si el episodio es más intenso, no caen gotas más grandes, sino más seguidas.',{p:B,z:zCil('y',LU.YF-.001,LU.YC+.0004,.0575,0,0,g),n:1})}
 /* ----- el pluviómetro ----- */
 {const P=PLU,g=P.P.g,z=(...b)=>ayZ(...b,g),T=[P.B,P.P,P.N,P.S,P.S0,P.S1,P.A,P.E,P.K];

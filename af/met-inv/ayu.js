@@ -23,9 +23,9 @@ ayPar('swi','foc','Interruptor','Enciende y apaga el foco, como los botones del 
 ayPar('luz','foc','Luz del foco','En amarillo, lo que emite el foco. Llega por igual a los dos frascos. Una parte la absorben el vidrio, el termómetro y lo que hay dentro, y eso es lo que los calienta.',{sol:true,z:zCil('z',.010,.090,.080,0,0,FCO.H),si:()=>AUGON&&S.on&&S.f!==4});
 /* ----- el bicarbonato y el vinagre ----- */
 ayApa('bic','Bicarbonato',[PET.g,CUC.B,CUC.Q],'De aquí sale el CO₂ que se estudia: el gas se forma al juntarlo con el vinagre dentro del frasco. Con media cucharada sobra, porque lo que se acaba antes es el vinagre.');
-ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 mL de gas. De un experimento a otro no sale exactamente la misma cantidad, y por eso cada uno se analiza aparte.',{sol:true,z:[zCil('y',0,.0150,.0180,0,0,PRO.g),zCil('y',.0150,.1400,.0090,0,0,PRO.g)]});
+ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 mL de gas. De un experimento a otro no sale exactamente la misma cantidad, y por eso cada uno se analiza aparte.',{sol:true,z:[zCil('y',-.001,.0150,.0215,0,0,PRO.g),zCil('y',.0150,.1400,.0090,0,0,PRO.g)]});
 /* ----- el cronómetro ----- */
-ayApa('cro','Cronómetro',[CRO.B,...CRO.bt.map(b=>b.B)],'Dice cuándo toca leer los dos termómetros: cada 30 s los primeros 10 minutos y, después, cada minuto. Arranca solo al encender el foco, y empieza otra vez desde cero al apagarlo, porque el enfriamiento se cuenta aparte.');
+ayApa('cro','Cronómetro',[CRO.B,CRO.L,...CRO.bt.map(b=>b.B)],'Dice cuándo toca leer los dos termómetros: cada 30 s los primeros 10 minutos y, después, cada minuto. Arranca solo al encender el foco, y empieza otra vez desde cero al apagarlo, porque el enfriamiento se cuenta aparte.');
 {const t=(i,n,d)=>ayPar('cro_'+i,'cro',n,d,{p:'crb'+i});
  t(1,'Marcha y paro','En la práctica no hace falta: arranca solo con el foco. Si lo paras, los frascos siguen calentándose o enfriándose, y los tiempos que anotes después ya no valdrán.');
  t(0,'Parcial y puesta a cero','Deja fijo el tiempo en la pantalla, para anotarlo junto a las dos temperaturas, mientras por dentro sigue contando. Con el cronómetro parado, lo pone a cero.');

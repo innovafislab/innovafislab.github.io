@@ -22,7 +22,7 @@ const celT=(()=>{const K=COARSE?8:12,N=112*K,f=(x,W,H)=>{const X=v=>(v+56)*K,Y=v
   x.strokeStyle='rgba(120,124,124,.5)';x.lineWidth=.25*K;x.strokeRect(X(x0),Y(y1),104*K,53.5*K);
   const T=(t,a,b,s,al='center',c='#202326',p=700)=>{x.fillStyle=c;x.font=p+' '+s*K+'px '+FONT;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,X(a),Y(b))};
   T('BATERÍA SOLAR',-1.5,99.6,4.1,'right','#1a1c1e',800);T('4 CÉLULAS',1.5,99.6,3.7,'left','#4c5052',600);
-  ['Silicio policristalino','Cuatro células en serie','de 25 mm × 50 mm'].forEach((t,i)=>T(t,-52,30-i*3.3,2.25,'left','#1f2326',700));['Tensión máx.: 2,3 V','Temperatura máx.: 100 °C'].forEach((t,i)=>T(t,52,30-i*3.3,2.25,'right','#1f2326',700));
+  ['Silicio policristalino','Cuatro células en serie','de 25 mm × 50 mm'].forEach((t,i)=>T(t,-52,30-i*3.3,2.25,'left','#1f2326',700));['Tensión máx.: 2 V'].forEach((t,i)=>T(t,52,30-i*3.3,2.25,'right','#1f2326',700));
   T('−',-34.6,10.2,5.4,'center','#1a1c1e',800);T('+',34.6,10.2,5.4,'center','#1a1c1e',800)},t=canvasTex(N,N,f);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{f(t.image.getContext('2d'),N,N);t.needsUpdate=true});return t})();
 SLM.cel=mat('#ffffff',.40,0,{map:celT,clearcoat:1,clearcoatRoughness:.045,cloud:.10,scr:.10,dust:.03,id:'slc'});
 // O.g: gira sobre el eje. O.J: por dónde salen los cables de sus dos clavijas, en O.g. a: hacia dónde sale cada uno (grados, visto de frente)
@@ -30,7 +30,7 @@ function celulaS(par,o={}){const G=new THREE.Group();par.add(G);const B=new Body
  B.add(rbox(C.W,C.H,.0050,.0011,.012,2),SLM.pla,MX(0,y+C.H/2,.0065)).add(panG(C.W-.0014,C.H-.0014,.010),SLM.cel,MX(0,y+C.H/2,.00906));
  // por detrás: el taco que recibe la varilla, las tuercas de las hembrillas y la placa
  B.add(rbox(.0240,.0320,.0130,.0016,.008,2),SLM.pla,MX(0,y+.0150,-.0024));for(const s of[-1,1])B.add(cyl(.0062,-.0002,.0032,.0004,6),M.nik,mul(MX(s*C.jx,y+C.jy,.0040),MX(0,0,0,-Math.PI/2))).add(cyl(.0036,.0030,.0066,.0004,18),M.nik,mul(MX(s*C.jx,y+C.jy,.0040),MX(0,0,0,-Math.PI/2)));
- placaC(B,.0560,.0230,['Batería solar','4 células en serie','2,3 V máx. · 100 °C máx.'],'slr',mul(MX(0,y+.0700,.00385),MX(0,0,0,0,Math.PI)));
+ placaC(B,.0560,.0230,['Batería solar','4 células en serie','2 V máx.'],'slr',mul(MX(0,y+.0700,.00385),MX(0,0,0,0,Math.PI)));
  // tornillos: los dos de arriba sujetan la lámina transparente; el del centro, la varilla
  for(const s of[-1,1])tornC(B,mul(MX(s*.0482,y+.1030,.0091),AZ),.0026,'cruz',SLM.neg,s*.7);tornC(B,mul(MX(0,y+.0140,.0091),AZ),.0034,'ranura' in G_TOR?'ranura':'cruz',M.nik,.4);
  const a=o.a||[-78,-60];O.J=[['k',-1],['r',1]].map(([c,s],i)=>{const m=MX(s*C.jx,y+C.jy,.0091);hemb(B,m,c);return clav(B,mul(m,MX(0,0,.0022)),c,a[i])});B.done();return O}
