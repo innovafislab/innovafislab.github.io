@@ -2322,7 +2322,7 @@ function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
   U(CAB.a1,t2,mul(R,REC.s.a1),[],{ga:-.30,gb:2.95,s:.02});U(CAB.a2,t1,mul(R,REC.s.a2),[],{ga:.72,gb:3.4,s:.02});
   PQM.copy(MX(.008,.0065,.036,0,.35))}
  PQM.multiply(MX(0,0,0,0,0,Math.PI/2));
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);LUZ.pared();
 // el motor no se conecta: sus dos cables, fuera
@@ -2438,8 +2438,10 @@ function drawOrtho(q,cen,dir,up,sx,o={}){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,
  if(HQ){const r={t:drawView(OCAM,q,o.mk??1,o.wk??64,false,ss,sy),x:q.x,y:vy,w:q.w,h:q.h};INS.L.push(r);AFI.pega(r)}
  else{R3.setScissorTest(true);R3.setViewport(q.x,vy,q.w,q.h);R3.setScissor(q.x,vy,q.w,q.h);R3.clear();const ac=R3.autoClear;R3.autoClear=false;drawView(OCAM,q,o.mk??1,o.wk??64);R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight)}
  FON.visible=fv;SC.background=bg;WET.u.uCB.value.copy(cb)}
-// recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo
-function mkPin(id,html,lab,o={}){const el=document.createElement(o.click?'button':'div');if(o.click){el.type='button';el.onclick=o.click}el.id=id;el.className='pin '+(o.cls||'');if(lab)el.setAttribute('aria-label',lab);el.innerHTML=html;box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());const p=Object.assign({el},o);PINS.push(p);return p}
+// recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo. La rueda sobre un recuadro se queda en él: no mueve la escena de detrás
+function mkPin(id,html,lab,o={}){const el=document.createElement(o.click?'button':'div');if(o.click){el.type='button';el.onclick=o.click}el.id=id;el.className='pin '+(o.cls||'');if(lab)el.setAttribute('aria-label',lab);el.innerHTML=html;box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});const p=Object.assign({el},o);PINS.push(p);return p}
+// «Vista inicial» y ↺ devuelven también los recuadros a su tamaño: _ini lo pone quien los amplía
+const pinIni=()=>{for(const p of PINS)for(const e of p.el.querySelectorAll('*'))if(e._ini)e._ini()};
 let WIN=null; // ventana de medida abierta
 // Los recuadros solo se vuelven a dibujar si ha cambiado algo en la mesa; si solo se mueve la vista, se llevan otra vez al lienzo como estaban
 // Mientras algo se mueve se rehace en cada fotograma la mitad de los recuadros, por turno; al pararse se rehacen todos, ya con el dibujo fino (INS.f: falta hacerlo)
@@ -2467,6 +2469,7 @@ function detalle(el,pin){const Z=el._rz={z:1,x:0,y:0},P=new Map(),fg=el.closest(
  addEventListener('pointerdown',e=>{if(P.size===1&&!P.has(e.pointerId)&&e.pointerType==='touch'){e.stopPropagation();e.preventDefault();abre(e)}},true);
  addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;e.stopPropagation();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>=2){const [d,x,y]=dos();if(d0>0)zp(x,y,cl(Z.z*d/d0,1,10));d0=d;ap();return}if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)mv=9;if(Z.z>1){Z.x-=(e.clientX-o[0])/el.clientWidth/Z.z;Z.y-=(e.clientY-o[1])/el.clientHeight/Z.z;ap()}},true);
  const gran=()=>{const on=!fg.classList.contains('gra');for(const f of pin.querySelectorAll('figure')){f.style.visibility=on&&f!==fg?'hidden':'';for(const q of f.querySelectorAll('.rz'))q._off=on&&f!==fg||f.classList.contains('sob')}if(on){const w=el.offsetWidth,h=el.offsetHeight,k=Math.min((box.clientWidth-26)/w,(box.clientHeight*.64)/h,3.2);fg.style.cssText+=';position:absolute;left:0;'+(pin.classList.contains('col')?'top':'bottom')+':0;z-index:4';el.style.setProperty('width',Math.round(w*k)+'px','important');el.style.setProperty('height',Math.round(h*k)+'px','important')}else{fg.style.position=fg.style.left=fg.style.top=fg.style.bottom=fg.style.zIndex='';el.style.width=el.style.height='';if(pin.classList.contains('col'))columna(true);Z.z=1;Z.x=Z.y=0}fg.classList.toggle('gra',on);ap()};
+ el._ini=()=>{if(fg.classList.contains('gra'))gran();else if(Z.z>1){Z.z=1;ap()}};
  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);d0=0;if(e.type==='pointerup'&&!P.size&&mv<5){const t=e.timeStamp;if(t-t0<380){t0=0;gran()}else t0=t}};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);el.addEventListener('dblclick',e=>e.stopPropagation())}
 // Imagen ampliable: v.cx, v.cy (centro) y v.z (aumento) en las unidades de o; rueda o dos dedos amplían donde está el puntero; al arrastrar el fondo se desplaza. o.hit(m, tol, dedo): qué hay en ese punto; devuelve {move(m), cur, tap()} o nada
 function visor(el,o){const v={z:1,cx:o.cx,cy:o.cy},ZM=o.zm||16,P=new Map();let dr=null,d0=0,m0=null;el.style.touchAction='none';
@@ -2607,7 +2610,7 @@ function mcSl(C){const l=document.createElement('div'),s=document.createElement(
 // fila de botones: [{h(): contenido, on(): acción, go: principal, act(): pulsado, off(): apagado}]
 function mcActs(L){const row=mcRow('acts');for(const o of L){const b=document.createElement('button'),d=document.createElement('div');b.type='button';b.className='mmbtn'+(o.go?' go':'');d.className='msel';d.appendChild(b);row.appendChild(d);b.onclick=o.on;MC.push(()=>{const t=o.h();if(b._t!==t){b._t=t;b.innerHTML=t}if(o.act){const a=!!o.act();if(b._a!==a){b._a=a;b.classList.toggle('act',a)}}if(o.off){const f=!!o.off();if(b.disabled!==f)b.disabled=f}});o.el=b}return row}
 $('#gbtn').onclick=()=>{if(PM()){document.documentElement.style.setProperty('--gtop',$('header').getBoundingClientRect().bottom+'px');document.body.classList.toggle('guide');return}const h=document.body.classList.toggle('noside');$('#gbtn').innerHTML='<span>'+(h?'Mostrar':'Ocultar')+' </span>guía'};
-$('#vwBtn').onclick=()=>{if(WIN)WIN.hide();if(MDAQ)MDAQ.hide(false);const v=fitV0();zb=null;FOC=null;D0=v.dist;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#vwBtn').onclick=()=>{if(WIN)WIN.hide();if(MDAQ)MDAQ.hide(false);pinIni();const v=fitV0();zb=null;FOC=null;D0=v.dist;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;if(WIN)WIN.hide();if(MDAQ)MDAQ.hide(false);reinicio();setAug(false);$('#vwBtn').onclick()};
@@ -2692,12 +2695,12 @@ function tiende(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
  U(CAB.bb,mul(A,AMP.s.a),fa,[[ax-.020,az-.1040,.016],[ax+.022,az-.1200],[ax+.0800,az-.1240],[rx-.0450,(fz+rz)/2+.0250,.0070],[rx+.0040,(fz+rz)/2-.0085,.0070],[rx+.0440,zb-.0060],[xi+.002,zb-.0170],[xi+.030,zb-.0150],...za],{ga:3.05,gb:-.20});
  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[[ax+.0690,az-.0520],[ax+.0830,az-.0100],[ax+.0880,rz+.0520]],{ga:2.35,gb:-.95,s:.012});
  PQM.copy(MX(.018,.0065,.031,0,.35)).multiply(MX(0,0,0,0,0,Math.PI/2));
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
 // En vertical, los del freno son los de Mecánica (cablea). La alterna y la red van aquí: el cable de la hembrilla de abajo, por dentro, al borne de atrás del rectificador; el de la de arriba, por fuera, al de delante. Así no se cruzan ni pasan por encima de la caja
 function tiendeT(){const r=.0019,F=FUE.g.matrixWorld,R=REC.g.matrixWorld,z0=TBL.z0,fx=FUE.g.position.x,fz=FUE.g.position.z,rx=REC.g.position.x,rz=REC.g.position.z,zm=(fz+rz)/2,U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),o);
  U(CAB.a1,mul(F,FUE.mt('a2')),mul(R,REC.s.a1),[[fx+.0580,fz+.0640,.0090],[fx+.0660,fz+.1040],[fx+.0800,zm-.0800],[rx+.0340,zm],[rx+.0390,zm+.0850],[rx+.0450,rz-.1080,.0110]],{ga:.10,gb:-1.62});
  U(CAB.a2,mul(F,FUE.mt('a1')),mul(R,REC.s.a2),[[fx+.0960,fz+.0560,.0090],[fx+.1030,fz+.1000],[fx+.1080,zm-.0800],[rx+.0600,zm],[rx+.0640,zm+.0800],[rx+.0715,rz-.0560],[rx+.0750,rz-.0100,.0110]],{ga:1.15,gb:-2.85});
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135]],{s:.013})}
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
 function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.098,-.045);p(FUE.g,.192,Math.max(-.325,TBL.z0+.275));p(REC.g,.242,.182,-Math.PI/2);p(AMP.g,.092,.210);p(CRG,-.165,.202,-.12)}else{p(PEN,.095,0);p(FUE.g,-.262,-.205);p(REC.g,-.156,.118);p(AMP.g,-.310,.128);p(CRG,.300,.172,-.16);tiende();wSync();return}cablea();tiendeT();wSync()}
 const W3=(x,y,z=0)=>V3(PEN.position.x+mm(x),YA+mm(y),PEN.position.z+mm(z)),ZN=V3(0,0,1);
 // hembrilla del selector que hay en un punto de la fuente (−1, ninguna)
