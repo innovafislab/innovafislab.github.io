@@ -6,7 +6,7 @@ def E(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:120]);s=s.replace(a,b)
 s=re.sub(r'<style id="ayucss">.*?</style>\n','',s,flags=re.S);s=re.sub(r'/\*ayu-ini\*/.*?/\*ayu-fin\*/\n','',s,flags=re.S)
-css=open(C+'cua_css.html').read();i=css.index('/* la ayuda (cua_ayu.js)');j=css.index('/* si un aparato queda debajo del panel',i);css=css[i:j].rstrip('\n') # lo que sigue, el panel que se aclara, la página ya lo tiene en su sitio
+css=open(C+'cua_css.html').read();i=css.index('/* la ayuda (cua_ayu.js)');j=css.index('/* la pregunta de ↺',i);css=css[i:j].rstrip('\n') # lo que sigue (la pregunta de ↺ y el panel que se aclara), la página ya lo tiene en su sitio
 assert '.ayi{' in css and '.ayu.on' in css
 css+='@media (max-width:820px),(max-height:520px){body.ayuda #pin,body.ayuda #pinr{visibility:hidden}}\n' # en el móvil, los recuadros dejan su sitio al de la ayuda
 E('</head>','<style id="ayucss">'+css+'</style>\n</head>')

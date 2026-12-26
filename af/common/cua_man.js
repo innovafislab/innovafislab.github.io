@@ -8,4 +8,4 @@ const tocable=(g,k,r=.0085,h=.012)=>{const m=new THREE.Mesh(new THREE.CylinderGe
 // la posición más cercana a un ángulo, en un mando de posiciones fijas
 const cercaDe=(a,n,f)=>{let b=0,d=1e9;for(let i=0;i<n;i++){const e=Math.abs(a-f(i));if(e<d){d=e;b=i}}return b};
 // botones de los polímetros: dicen en qué alcance está cada uno y acercan la vista a él; otro toque la devuelve. L: [[rótulo, polímetro, posición del selector]…]
-const mcMet=L=>mcActs(L.map(([t,O,g],i)=>({h:()=>{const p=PDI[g()];return '<span>'+t+' <small>'+p.lab.replace(/[mk]/,'')+' '+(p.fn==='OHM'?(p.lab==='2k'?'kΩ':'Ω'):(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓'))+'</small></span>'},on:()=>{const a=O.cerca(PM()&&TALL?1.02:1.12);zoomTo('met'+i,a[0],a[1],a[2],a[3])}})));
+const mcMet=L=>mcActs(L.map(([t,O,g],i)=>({h:()=>'<span>'+t+' <small>'+PDI[g()].al+'</small></span>',on:()=>{const a=O.cerca(PM()&&TALL?1.02:1.12);zoomTo('met'+i,a[0],a[1],a[2],a[3])}})));

@@ -95,7 +95,9 @@ function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=
 /* ================= panel ================= */
 const IT='<svg width="16" height="15" viewBox="0 0 16 15" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"><path d="M4 9.500 C2.200 7.600 5.800 5.200 4 3M8 9.500 C6.200 7.600 9.800 5.200 8 3M12 9.500 C10.200 7.600 13.800 5.200 12 3M2 13.200H14"/></g></svg>';
 mcSl(()=>({l:()=>'Corriente',n:'Corriente en la muestra',a:-1,b:1,s:.001,f:.002,g:()=>uDe(S.ip),w:u=>setI(Math.abs(u-uDe(S.ip))<.0025?S.ip+Math.sign(u-uDe(S.ip))*.1:iDe(u)),hl:'ip'}));
-mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>S.md,w:v=>setM(Math.round(v)),hl:'pol'}));
+// el deslizador recorre las posiciones del selector en el orden en que están en su escala
+const PDO=PDI.map((p,i)=>i).sort((a,b)=>PDI[a].an-PDI[b].an);
+mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>PDO.indexOf(S.md),w:v=>setM(PDO[Math.round(v)]),hl:'pol'}));
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
 //@@FILE ayu.js

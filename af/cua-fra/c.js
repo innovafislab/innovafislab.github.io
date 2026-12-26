@@ -5,6 +5,7 @@ let LAB=newLab();const SESV=2,TMIN=140,TMAX=200;
 // al abrir, todo encendido y caliente: la estufa a 175 °C, el cátodo caldeado, la rampa de 0 a 60 V, la curva en el osciloscopio y el polímetro en el alcance de 200 V
 // os: los demás mandos del osciloscopio, que se abren en X-Y, con los dos canales en continua y los mandos finos en su tope calibrado. Las perillas, de −1 a 1 (las finas, bv, v1 y v2, de 0 a 1): horizontal (ph), posición de cada canal (p1, p2), intensidad (in), foco (fo) y nivel (nv); t, tiempo por división (20, X-Y); md, modo de disparo; fu, su fuente; mv, modo vertical; a1, a2: alterna, masa o continua; y las teclas
 const OSI={ph:.13,p1:-.21,p2:.15,in:.38,fo:-.17,nv:-.11,bv:1,v1:1,v2:1,t:20,md:0,fu:0,mv:2,a1:2,a2:2,x10:0,alt:0,pe:0,cho:0,inv:0};
+const DIA=()=>S.d; // la posición del selector del polímetro (la pide tfe_polc.js)
 const initState=()=>({uf:8,ug:0,um:0,ux:60,ue:1.5,pe:1,gn:1,man:0,uo:1,ts:175,oh:1,xs:2,ys:2,oo:1,on:1,d:pdi('DCV200'),os:Object.assign({},OSI)});
 let S=initState();
 /* ================= física ================= */
@@ -133,7 +134,7 @@ function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.pl.visible
 const sl=(k,t,n,b,hl)=>mcSl(()=>({l:()=>t,n,a:0,b,s:.1,f:.1,g:()=>S[k],w:v=>setU(k,v),hl}));
 sl('um','<i>U</i><sub>mín</sub>','Tensión de aceleración mínima',80,'um');sl('ux','<i>U</i><sub>máx</sub>','Tensión de aceleración máxima',80,'ux');sl('uf','Caldeo <i>U</i><sub>F</sub>','Tensión de caldeo',12,'uf');sl('ue','Frenado <i>U</i><sub>e</sub>','Tensión de frenado',12,'ue');mcSl(()=>({l:()=>'Estufa',n:'Temperatura de la estufa',a:TMIN,b:TMAX,s:1,f:1,g:()=>S.ts,w:setTs,hl:'ts'}));
 {const IO='<span>Osciloscopio</span>';
- mcActs([{h:()=>IO,go:true,on:()=>{const v=vOsc();zoomTo('osc',V3(...v[0]),v[1],v[2],v[3]);mcSync()}},{h:()=>'<span>Modo: '+(S.man?'manual':'rampa')+'</span>',act:()=>!!S.man,on:()=>setMan(!S.man)},{h:()=>{const p=PDI[S.d];return '<span><i>V</i> <small>'+p.lab.replace(/[mk]/,'')+' '+(p.fn==='OHM'?(p.lab==='2k'?'kΩ':'Ω'):(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓'))+'</small></span>'},on:()=>{const a=M1.cerca(PM()&&TALL?1.02:1.12);zoomTo('p0',a[0],a[1],a[2],a[3])}}])}
+ mcActs([{h:()=>IO,go:true,on:()=>{const v=vOsc();zoomTo('osc',V3(...v[0]),v[1],v[2],v[3]);mcSync()}},{h:()=>'<span>Modo: '+(S.man?'manual':'rampa')+'</span>',act:()=>!!S.man,on:()=>setMan(!S.man)},{h:()=>'<span><i>V</i> <small>'+PDI[S.d].al+'</small></span>',on:()=>{const a=M1.cerca(PM()&&TALL?1.02:1.12);zoomTo('p0',a[0],a[1],a[2],a[3])}}])}
 //@@FILE ayu.js
 const API={AYU:()=>AYU,SON,CUM,CUB,CUV,D,M1,PDI,pdi,UNI,EST,OSC,setU,setV,setMan,setPe,setTs,setUo,setOh,setOo,setO,OSI,setM,fis,lee,traza,luces,wSync,GOL,CBC,CLV,lay:LAY,LAB:()=>LAB,nOf,fhI,vOsc,VEN,mide:()=>{fis(1e-4);lee();traza(true);wSync()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

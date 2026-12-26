@@ -1,0 +1,6 @@
+/* ================= los polímetros de colores (tfe_polc.js), en las prácticas de Cuántica ================= */
+// Va en mods detrás de tfe_polc.js. Los colores, ajustados a esta película para que en pantalla queden como en Electromagnetismo: [funda, su roce, frente, selector]; y sin roces claros en el canto, que de cerca se veían como puntos sueltos
+Object.assign(POCO,{am: ['#dc7a15','#efcf88','#d6ba90','#e9891c'], ve: ['#306040','#8fc0a5','#afd7b9','#285c3d'], na: ['#c14723','#eeb394','#dab299','#c75527']});
+polim=(f=>(r,id,o={})=>{poMt(o.col).fun.userData.o.wear=0;return f(r,id,o)})(polim);
+// En Stefan-Boltzmann: son algo más altos que los que había, y con el móvil de pie el de la tensión va más cerca, con sus dos cables, para que no tape el de la salida; y como su selector es más estrecho, de 8 mm, la mano cierra un poco más los dedos al girarlo. En la práctica de Termodinámica (tfe-stefan) esto mismo está en su a.js y en su cambio.js
+if(typeof manoEn==='function'){const d=.036;polim=(f=>(...q)=>{if(q[1]==='sa')LAY.T.m3[1]+=d;return f(...q)})(polim);cuCab=(f=>(a,z,v,...q)=>f(a,z,v.map(p=>p[p.length-1]>.35?[...p.slice(0,-1),p[p.length-1]+d]:p),...q))(cuCab);manoEn=(f=>(W,g,ab=0,...q)=>f(W,g,g[0]==='dic'?ab*1.34-.34:ab,...q))(manoEn)}
