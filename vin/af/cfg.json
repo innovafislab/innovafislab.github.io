@@ -543,7 +543,8 @@
    60,
    235,
    2720
-  ]
+  ],
+  "corner": "BR"
  },
  "tfe-mec": {
   "file": "app-tfe-equivalente-mecanico.html",
