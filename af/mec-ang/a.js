@@ -15,7 +15,7 @@ const HE=7.4,DM=mat('#f5f5f2',.42,0,{nocast:true,id:'plt',uniforms:Object.assign
   float g=texture2D(tN,p*.031).r;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.050,.094,.300)*(1.+(g-.5)*.10*clamp((1./px-.7)/1.6,0.,1.)),s);roughnessFactor=mix(roughnessFactor,.50,s);gMt=.80-.52*s;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.013,.016),max(max(t,n),l*.9));vec4 u1=texture2D(tN,p*.0023);roughnessFactor=clamp(roughnessFactor*(.95+.10*u1.g),.08,1.);diffuseColor.rgb*=.985+.02*u1.g;}}`});
 const PLT=[],DB=new Body(PLG);ayz('pla');DB.add(lathe([[0,YD-TD],[RD,YD-TD],[RD,YD-.00002],[0,YD-.00002]],.0007,150,{cell:.0125,fs:2}),mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'plc'}));DB.add(new THREE.RingGeometry(.030,RD-.0007,150,18).rotateX(-Math.PI/2).translate(0,YD,0),DM);DB.done();
-// eje con tres canales: de abajo arriba, el grande, el mediano y el pequeño. GY: altura del centro de cada canal sobre el plato; HU: las cuatro piezas en que se corta, para ver el canal que se mide
+// eje con tres canales: de abajo arriba, el grande, el mediano y el pequeño. GY: altura del centro de cada canal sobre el plato; HU: las cuatro piezas de que está hecho
 MQ.pom=mat('#1a1a1c',.24,0,{cloud:.18,scr:.30,dust:.04,id:'mqo'});const GY=[.0120,.0074,.0028],HU=[];ayz('can');{const Y=YD+.0001,cor=(r,a,b)=>[[0,a],[r,a],[r,b],[0,b]],L=[[[.0485,0,.0010],[RG[2],.0010,.0046]],[[.0485,.0046,.0056],[RG[1],.0056,.0092]],[[.0335,.0092,.0102],[RG[0],.0102,.0138]]];
  for(const q of L){const B=new Body(PLG);for(const [r,a,b] of q)B.add(lathe(cor(r,Y+a,Y+b),b-a<.002?.00022:.00010,120,{cell:.010}),b-a<.002?MQ.tof:MQ.tor);HU.push(B.done())}
  const B=new Body(PLG);B.add(lathe([[0,Y+.0138],[.0185,Y+.0138],[.0185,Y+.0176],[.0172,Y+.0188],[.0050,Y+.0190],[.0044,Y+.0186],[0,Y+.0186]],.0004,110,{cell:.008}),MQ.tor);
@@ -49,7 +49,7 @@ const NVU=3.4,DEV=RG.map((r,i)=>{const S=Math.round(NVU*64),R=r+.00030,p=[];for(
 /* ================= la puerta fotoeléctrica, su base y sus cables ================= */
 const PTA=new THREE.Group();SC.add(PTA);PTA.position.y=YH;const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,0,0,0,0,-Math.PI/2),PV=puertaV(PTA,PFB,LED,MPF,{k:'pf'});PV.modo(1);
 ayz('pf.dc');PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();ayz('pf.bas');
-varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,2.4);PFB.pop();PFB.done();
+varilla(PFB,-.077,0,-YH+.0300,-.0846);PFB.push(MX(0,-YH,0));tonelG(PFB,-.077,0,-1.2);PFB.pop();PFB.done();
 const HAZ=new THREE.Mesh(new THREE.PlaneGeometry(.0300,.00042).rotateX(-Math.PI/2).translate(.0150,YD+.0016-YH,0),new THREE.MeshBasicMaterial({color:lin('#e02a1c'),toneMapped:false,depthTest:false,transparent:true}));HAZ.renderOrder=30;HAZ.visible=false;HAZ.userData.noFit=true;PTA.add(HAZ); // solo se ve en el recuadro: el radio del haz sobre la escala
 // El cable de red no se queda cortado en el aire: entra en una toma del propio mueble, debajo de donde cae, como en Cuántica, Termodinámica y Electromagnetismo. RYT: altura del centro de las tomas; RZT: la cara de atrás del mueble
 const RYT=-.150,RZT=TBL.z0+(SCN.edge?.069:.028),ENCM=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'});
@@ -59,15 +59,17 @@ const tomaX=x=>{const c=(TBL.x0+TBL.x1)/2,h=RZT-TBL.z0+.0450;x=cl(x,TBL.x0+h,TBL
 const TOMM=new Map(),caeM=(k,x,par=SC)=>{const z=TBL.z0,e=tomaX(x),u=t=>x+(e-x)*t;let g=TOMM.get(k);if(!g){TOMM.set(k,g=new THREE.Group());g.userData.noFit=true;par.add(g);const T=new Body(g),q=z=>MX(0,RYT,RZT-z,0,Math.PI);T.add(rbox(.0700,.0800,.0090,.0030,.01,3),ENCM,q(.0045)).add(ring(.0195,.0228,0,.0030,.0006,40),ENCM,mul(q(.0088),AZ)).add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(.0094),AZ)).add(lathe([[0,.0100],[.0062,.0100],[.0062,.0210],[.0046,.0330],[0,.0330]],.0010,20),M.pla,MX(0,RYT,RZT-.0200)).done();T.noda=true;for(const c of T.casters)c.raycast=()=>{}}g.position.x=e;
  return [[x,.0010,z-.0020],[u(.05),-.0150,z-.0120],[u(.30),-.0470,z-.0110],[u(.70),-.0740,z+.0120],[e,-.0960,RZT-.0270],[e,RYT+.0300,RZT-.0200],[e,RYT+.0200,RZT-.0200]]};
 // la alimentación: los dos hilos cortos, el conector que cuelga por detrás de la puerta y el cable negro, tendido en la mesa por fuera del plato, hasta el adaptador, que se queda en la esquina de atrás
-ayz('ada.cab');const ADP=new Body(SC),MAD=MX(-.245,0,-.395,0,.38),AD=adapta(ADP,MAD),ALI=new Alim(170);ADP.g.userData.noFit=true;ayz('ada.red');cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.026,.0032,AD.acd[2]-.030],...caeM('ada',AD.acd[0]-.050,ADP.g)],ME_N,.0029);ADP.done();ayz('');
-function cables(A){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),o=pol(1,A),u=pol(1,A+Math.PI/2),q=(r,h,y)=>[o.x*r+u.x*h,y,o.z*r+u.z*h],
-  // de la puerta al adaptador, por fuera: el rincón está hacia los 227°
-  g=Math.atan2(AD.dcd[2],AD.dcd[0]),R1=.385,a0=A+.20,a1=(g+TAU_)%TAU_-.10,p=[q(.312,.0700,.0100),q(.330,.0850,.0021)];
- for(let i=1,n=Math.max(1,Math.ceil(Math.abs(a1-a0)/(20*DEG)));i<=n;i++){const f=a0+(a1-a0)*i/(n+.35),k=i/(n+.35),r=.352+(Math.hypot(AD.dcd[0],AD.dcd[2])-.352)*k*k,x=cl(r*Math.cos(f),TBL.x0+.02,TBL.x1-.02),z=cl(r*Math.sin(f),TBL.z0+.02,TBL.z1-.02);p.push([x,.0021,z])}
- ALI.pon(M0,q(.300,.0660,.1500),V3(u.x*.10+o.x*.06,-1,u.z*.10+o.z*.06),[...p,AD.dcd,AD.dc])}
+ayz('ada.cab');const ADP=new Body(SC),MAD=MX(-.245,0,-.395,0,.38),AD=adapta(ADP,MAD),ALI=new Alim(170,cabM);ADP.g.userData.noFit=true;ayz('ada.red');SOMC.abre();cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]-.026,.0032,AD.acd[2]-.030],...caeM('ada',AD.acd[0]-.050,ADP.g)],cabM(ME_N),.0029);SOMC.cierra();ADP.done();ayz('');
+// la sombra de los cables en la mesa: la del que va a la puerta se rehace al moverla (mec_som.js)
+SOMC.pon([SOMC.mesa(TBL.x0+.002,-.10,TBL.z0+.001,-.30)],{paso:COARSE?.0011:.0007});const SOA=somV([SOMC.mesa(TBL.x0+.002,.44,TBL.z0+.001,TBL.z1-.001)],[ALI.c,ALI.r,ALI.k],{paso:COARSE?.0016:.0011,dl:.3});
+// el cable cae del conector, rodea el plato por fuera del pie de la puerta (RCB) y entra de frente en el adaptador, con las esquinas redondeadas (tende, de mec_som.js)
+const RCB=.330,PCB=(()=>{const x=AD.dcd[0]-AD.dc[0],z=AD.dcd[2]-AD.dc[2],l=Math.hypot(x,z);let k=.030;while(k<.09&&Math.hypot(AD.dcd[0]+x/l*k,AD.dcd[2]+z/l*k)>RCB)k+=.001;return [AD.dcd[0]+x/l*k,AD.dcd[2]+z/l*k]})();
+function cables(A){PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),o=pol(1,A),u=pol(1,A+Math.PI/2),c=[o.x*.300+u.x*.0660,.1500,o.z*.300+u.z*.0660],d=V3(u.x*.10+o.x*.06,-1,u.z*.10+o.z*.06),P=[[c[0]+d.x*.040,c[2]+d.z*.040]],g=q=>(Math.atan2(q[1],q[0])+TAU_)%TAU_,a=g(P[0]),b=g(PCB),n=Math.ceil(Math.abs(b-a)/(14*DEG));
+ for(let i=1;i<n;i++){const q=pol(RCB,a+(b-a)*i/n);P.push([q.x,q.z])}
+ ALI.pon(M0,c,d,tende([...P,PCB],AD.dcd,AD.dc));SOA()}
 const TAU_=2*Math.PI;
 /* ================= cronómetro y calibre, en la mesa ================= */
 const CRO=cronoM(MX(.2720,0,.0740,0,-.22),[[13,31],[21,39],[33,34],[40,18],[42,-6],[37,-30],[20,-45],[-8,-49],[-33,-37],[-42,-12],[-41,14],[-32,33],[-20,39],[-12,33]]);
 CAL_T.applyMatrix4(mul(MX(-.0300,.0004,.0905,0,-.035),MX(0,0,0,-Math.PI/2)));
 /* ================= lo que se mueve: su sombra va con ello ================= */
-for(const o of[PTA,ROT,PES.g,POL,...ALI.todo,DIS.p,EMB.g,...CRO.t.map(q=>q.g)])LUZ.movil(o);LUZ.pared();mesaLisa();revela();reflejoLigero();alcance();
+for(const o of[PTA,ROT,PES.g,POL,...ALI.todo,DIS.p,EMB.g,CAL,...CRO.t.map(q=>q.g)])LUZ.movil(o);LUZ.pared();muebleMate();mesaLisa();revela();reflejoLigero();alcance();

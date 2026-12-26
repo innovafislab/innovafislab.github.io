@@ -25,4 +25,4 @@ ayPon('',{'ar.f':{t:['Fuerza del hilo','Force of the thread'],d:['Actúa en el b
  'ar.l':{t:['Momento angular','Angular momentum'],d:['Vale _I|z__ω_ y aumenta mientras el plato gira. Su variación por unidad de tiempo es igual al momento de la fuerza: es la ley en la que se basa la práctica.','It equals _I|z__ω_ and increases while the turntable turns. Its change per unit time is equal to the torque: this is the law the experiment is based on.']}});
 // dónde está cada cosa: lo que no sale solo del nombre de sus piezas (mec_ayu.js)
 ayMonta({...ayHaz(PTA,MPF),ada:{m:['ada']},'pla.esc':ayCorona('pla',PLG,YD,.1580,.1756),dis:{m:['dis','dis.pin','dis.cab','dis.emb','dis.bor','mor.a']},pol:{m:['pol','pol.rue','mor.b']},hil:{n:aNF,sol:[ayHilo(HL1),ayHilo(HL2)]},
- 'ar.f':ayFlecha(A_F,.0014),'ar.p':ayFlecha(A_P,.0014),'ar.m':ayFlecha(A_M,.0017),'ar.l':ayFlecha(A_L,.0017)},{hl:{eje:'can'}});
+ 'ar.f':ayFlecha(A_F,.0014),'ar.p':ayFlecha(A_P,.0014),'ar.m':ayFlecha(A_M,.0017),'ar.l':ayFlecha(A_L,.0017)},{hl:{eje:'can'},R:{Ángulo:'pla.esc',Contador:'pf',Cronómetro:'cr'}});

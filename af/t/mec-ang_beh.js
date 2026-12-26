@@ -1,4 +1,4 @@
-require('./base.js')({p:'_mec-ang.html',w:1280,h:700},async({p,ev,S,P,w,drag,ok})=>{let s;const D=()=>ev(()=>{const d=__app.D;return {e:d.e,th:d.th,pin:d.pin,yt:d.yt}}),sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v),go=()=>p.locator('.mctl .mmbtn.go').click(),YD=.197;
+require('./base.js')({p:'_mec-ang.html',w:1280,h:700},async({p,ev,S,P,w,drag,ok,toca})=>{let s;const D=()=>ev(()=>{const d=__app.D;return {e:d.e,th:d.th,pin:d.pin,yt:d.yt}}),sl=(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v),go=()=>p.locator('.mctl .mmbtn.go').click(),YD=.197;
  await ev(()=>{__app.LUZ.todo=()=>{};__app.BAKE.step=()=>false}); // sin rehacer la luz, que aquí no se mira y va muy despacio sin tarjeta
  const q=await ev(()=>{const A0=Math.PI-Math.asin(__app.SC?.0:0);return null});
  // arrastrar la puerta por su caja
@@ -11,9 +11,12 @@ require('./base.js')({p:'_mec-ang.html',w:1280,h:700},async({p,ev,S,P,w,drag,ok}
  await p.locator('.seg',{hasText:'Pequeño'}).click();await w(3500);d=await D();s=await S();ok('canal pequeño, recogido y a su altura',s.g===0&&d.e===0&&Math.abs(d.yt-.0120)<1e-6,[s.g,d]);
  // pesas con la rueda no; tocándolas, una más
  await sl(1,4);await w(100);ok('pesas 4',(await S()).n===4);
- // calibre
- await p.locator('.mmbtn',{hasText:'Medir canal'}).click();await w(400);ok('ventana del calibre',await ev(()=>!!__app.WIN()));const r1=await ev(()=>__app.RG[0]*2000);await sl(0,28);await w(150);s=await S();ok('el calibre topa en el fondo del canal',Math.abs(s.q-r1)<1e-6,[s.q,r1]);
- await p.locator('.mmbtn',{hasText:'Ver el montaje'}).click();await w(300);ok('volver al montaje',await ev(()=>!__app.WIN()));
+ // calibre, en el propio aparato: el hilo se quita, el portapesas queda en la mesa y el calibre va al canal
+ const den=()=>p.waitForFunction(()=>__app.CM.dentro(),null,{timeout:15000}).then(()=>true).catch(()=>false),fue=()=>p.waitForFunction(()=>!__app.CM.on&&__app.D.fh===0&&__app.CM.s>=1,null,{timeout:15000}).then(()=>true).catch(()=>false);
+ await p.locator('.mmbtn',{hasText:'Medir canal'}).click();ok('el calibre llega al canal',await den());ok('el hilo, quitado',await ev(()=>__app.D.fh===1));const r1=await ev(()=>__app.RG[0]*2000);await sl(0,28);await w(150);s=await S();ok('el calibre topa en el fondo del canal',Math.abs(s.q-r1)<1e-6,[s.q,r1]);
+ await p.locator('.seg',{hasText:'Grande'}).click();await w(200);ok('otro canal sin salir',await den());s=await S();const r3=await ev(()=>__app.RG[2]*2000);ok('llega abierto',s.g===2&&s.q>r3+10,[s.g,s.q,r3]);await sl(0,28);await w(150);ok('y topa',Math.abs((await S()).q-r3)<1e-6);
+ await p.locator('.mmbtn',{hasText:'Ver el montaje'}).click();await w(60);await go();ok('soltar mientras se recoge el calibre: espera al hilo',await ev(()=>__app.D.go===1&&__app.D.e===0));ok('vuelve al montaje',await fue());ok('y entonces suelta',await p.waitForFunction(()=>__app.D.e===1,null,{timeout:5000}).then(()=>true).catch(()=>false));
+ await p.waitForFunction(()=>__app.D.e===2,null,{timeout:30000});await toca('cal');ok('tocar el calibre abre la medida',await ev(()=>__app.CM.on)&&await den());await p.locator('.calov.esc .x').click();await fue();
  // rueda sobre la escena: acerca; doble clic: acerca y vuelve
  const c0=await ev(()=>__app.camState().dist);await p.mouse.move(...await P(0,.21,0));await p.mouse.wheel(0,-300);await w(200);ok('la rueda acerca',await ev(()=>__app.camState().dist)<c0);await p.click('#vwBtn');await w(900);ok('vista inicial',Math.abs(await ev(()=>__app.camState().dist)-c0)<.02);
  await p.mouse.dblclick(...await P(-.108,.13,.17));await w(1000);const c1=await ev(()=>__app.camState().dist);ok('doble clic acerca el disparador',c1<.5,c1);await p.mouse.dblclick(...await P(-.103,.14,.17));await w(1000);ok('otro doble clic vuelve',Math.abs(await ev(()=>__app.camState().dist)-c0)<.05,await ev(()=>__app.camState().dist));
