@@ -27,7 +27,7 @@ REB.add(cuExt(cuRR(-25,-25,25,25,1.6,4),.0020,.0004,1,[cuRR(-18,-12,18,12,.6,2).
 REB.push(MX(0,0,PDV));tuboIN(REB,MX(0,0,0),.0470,.2060,1.1);tonelIN(REB,MX(0,0,0),.35);REB.pop();REB.done();
 {const q=vidMesh(RED,new THREE.PlaneGeometry(.0358,.0238),cuVid({a:.03,e:.10,p:3,side:THREE.DoubleSide,k:.8,col:'#d9d6e6'}),111);q.position.set(0,YT,PDX-.0003)}
 /* ================= la regla de madera, de la regla del tubo a la red ================= */
-const RMX=-.0530,MAD=new THREE.Group();SC.add(MAD);MAD.position.set(RMX,0,ZS);const MAB=new Body(MAD);MAB.add(rbox(mm(RM.W),mm(RM.T),.6000,.0008,.024),mat('#a87b40',.55,0,{cloud:.2,scr:.25,id:'mal'}),MX(0,mm(RM.T/2)+.0002,.3000)).add(caraRG(.6000,mm(RM.W),.0005,.0006),CU.mad(600),mul(MX(0,mm(RM.T)+.0003,.3000),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0))));MAB.done();
+const RMX=-.0530,MAD=new THREE.Group();SC.add(MAD);MAD.position.set(RMX,0,ZS);const MAB=new Body(MAD);MAB.add(rbox(mm(RM.W),mm(RM.T),.6000,.0008,.024),mat('#bb9866',.55,0,{cloud:.2,scr:.25,id:'mal'}),MX(0,mm(RM.T/2)+.0002,.3000)).add(caraRG(.6000,mm(RM.W),.0005,.0006),CU.mad(600),mul(MX(0,mm(RM.T)+.0003,.3000),new THREE.Matrix4().makeBasis(V3(0,0,1),V3(1,0,0),V3(0,1,0))));MAB.done();
 /* ================= la fuente de alta tensión y sus cables ================= */
 const FAT=altaIN(SC);FAT.g.position.set(.520,0,-.030);FAT.g.rotation.y=-.20;FAT.g.updateMatrixWorld(true);
 const CBV={},CBL=new Body(SC);{const F=FAT.g.matrixWorld.clone(),H=[],B=new Body(FAT.g),s=[0,2].map(i=>enMar(F,clavHV(B,FAT.sk(i))));B.done();

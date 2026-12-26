@@ -4,4 +4,4 @@
 const XS=s=>(500-s)/1000,XIM=XS(106),XL1=XS(227),XFP=XS(410),XL2=XS(579),XPO=XS(700),XL3=XS(927),XCA=XS(971); // imán, lente 1, interferómetro, lente 2, polarizador, lente 3 y cámara
 // Delante, a todo lo ancho, el banco; detrás, por encima de él, el monitor; y, al fondo, la fuente de la lámpara y el miniordenador, que no hay que tocar. psu, mon, pc y pot: la fuente, el monitor, el ordenador y el polarizador cuando está en la mesa. [x, z, giro]
 const LAY={S:{psu:[.372,-.470,.30],mon:[-.170,-.420,.26],pc:[-.480,-.270,.30],pot:[.055,.135,2.845]},T:{psu:[.112,-.335,.80],mon:[-.300,-.360,.62],pc:[-.500,-.200,.80],pot:[.055,.135,2.845]}},LY=()=>LAY[TALL?'T':'S'];
-const SCN={get mesa(){return CULUZ.pon('madera')},tbl:{x0:-.700,x1:.880,z0:-.830,z1:.225},ty:.16,tres:1280,fn0:.004,fr0:.022,piv:()=>[0,0,.12,.32],lab:{az:40,el:7,p:.22}};
+const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-.700,x1:.880,z0:-.830,z1:.225},ty:.16,tres:1280,fn0:.004,fr0:.022,piv:()=>[0,0,.12,.32],pared:{t:[[.085,.196]]}};

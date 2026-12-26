@@ -1,4 +1,4 @@
-# mesa.py entrada salida : pone en la página del borrador la mesa de madera clara, la pared de baldosa y la sala de las demás prácticas (véase LEEME.md)
+# mesa.py entrada salida : pone en la página del borrador la mesa azul, la pared de baldosa y la sala de las demás prácticas (véase LEEME.md)
 import re,sys
 A=__file__.rsplit('/',1)[0]+'/' if '/' in __file__ else './';C=A+'../';ent,sal=sys.argv[1:3];s=open(ent).read()
 def E(a,b,n=1):
@@ -6,7 +6,7 @@ def E(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:120]);s=s.replace(a,b)
 env=open(C+'motor/env.js').read();img=re.search(r'"img":\s*"(data:image/webp;base64,[^"]+)"',env).group(1)
 # 1. lo que devuelve la mesa a las piezas
-E("fl:[.69,.60,.46],pl:[.085,.083,.078]}; // techo, paredes, mesa de madera y placa óptica","fl:[.91,.75,.57],pl:[.085,.083,.078]}; // techo, paredes, mesa de madera clara y placa óptica")
+E("fl:[.69,.60,.46],pl:[.085,.083,.078]}; // techo, paredes, mesa de madera y placa óptica","fl:[.253,.392,.577],pl:[.085,.083,.078]}; // techo, paredes, mesa azul y placa óptica")
 # el acero del calibre y de la regla, algo más oscuro: sobre la mesa blanca casi no se veían
 E("mat(k>.95?'#c9cdd0':'#b4b8bb',.32,.88","mat(k>.95?'#8f9498':'#7f8488',.36,.80")
 E("mat('#cfd2d4',.36,.70,{scr:.35,cloud:.25,id:'rl'","mat('#a7abae',.40,.60,{scr:.35,cloud:.25,id:'rl'")
@@ -17,14 +17,13 @@ E("add([...document.querySelectorAll('.ctls .ctl:first-child>*:not([hidden])')])
 # 2. la mesa
 i=s.index("/* ================= la mesa del laboratorio ================= */");j=s.index("/* ================= montaje, estado y sesión ================= */");b=s[i:j]
 g0=b.index(" const g=new THREE.PlaneGeometry(W,D)");g1=b.index("/* ================= el laboratorio que se ve detrás")
-mot=open(C+'common/cua_motor.js').read();mad=re.search(r'const CUMAD=MESA\.mad\?`(.*?)`:`',mot,re.S).group(1);mad=mad[:mad.index('vec4 cuFib(')];assert mad.count('textureGrad(tN,p*k+o,a*k,b*k)')==1
 mesa="""/* ================= la mesa del laboratorio ================= */
-// Tablero de madera clara, de canto negro, con el mismo dibujo que en las demás prácticas (af/common/cua_motor.js): recoge la luz y las sombras calculadas; debajo, el mueble. Ni da sombra ni cuenta para encuadrar.
+// Tablero laminado azul, de canto negro, como el de las demás prácticas: recoge la luz y las sombras calculadas; debajo, el mueble. Ni da sombra ni cuenta para encuadrar.
 const CUOSC='vec3 cuOsc(vec3 c,float u,float k){float q=smoothstep(.15,1.,u);return mix(vec3(dot(c,vec3(.2126,.7152,.0722)))*vec3(.95,1.,1.06),c,.2+.8*q)*(u*mix(k,1.,q));}\\n'; // con la luz apagada, la mesa y la pared se quedan en un gris oscuro sin color: si no, siendo tan grandes, compiten con el haz
-{const X0=-.56,X1=1.06,Z0=-.43,Z1=.60,W=X1-X0,D=Z1-Z0,cx=(X0+X1)/2,cz=(Z0+Z1)/2,T=.030,LAMI='#a28355';
- const LAMG=`"""+mad+"""vec4 lami(vec2 p){return cuMad(p,dFdx(p),dFdy(p));}
-`.replace(...(R3.capabilities.isWebGL2?['','']:['textureGrad(tN,p*k+o,a*k,b*k)','texture2D(tN,p*k+o)']));
- const tab=mat(LAMI,.50,0,{plane:'t',nocast:true,envMapIntensity:.45,id:'tablero',head:LAMG,frag:'{vec4 w=lami(vWP.xz);diffuseColor.rgb*=w.rgb*mix(vec3(0.889,1.286,2.906),vec3(1.),smoothstep(.15,1.,uRoom));roughnessFactor=clamp(roughnessFactor+w.a,.28,.8);}'}),
+{const X0=-.56,X1=1.06,Z0=-.43,Z1=.60,W=X1-X0,D=Z1-Z0,cx=(X0+X1)/2,cz=(Z0+Z1)/2,T=.030,LAMI='#4c6881';
+ const LAMG=`vec4 lami(vec2 p){vec2 a=dFdx(p),b=dFdy(p);float px=abs(a.x)+abs(b.x)+abs(a.y)+abs(b.y),f=clamp((.012/max(px,1e-6)-6.)/14.,0.,1.);vec4 g=texture2D(tN,p*1.3+.21),h=texture2D(tN,p*4.7+.37),e=texture2D(tN,p*23.);return vec4(vec3(1.+(g.g-.5)*.045+(h.r-.5)*.04+((e.r-.5)*.16+step(.70,e.r)*.05-step(e.r,.30)*.06)*f),(g.g-.5)*.26+h.b*.10);}
+`;
+ const tab=mat(LAMI,.56,0,{plane:'t',nocast:true,envMapIntensity:.30,id:'tablero',head:LAMG,frag:'{vec4 w=lami(vWP.xz);diffuseColor.rgb*=w.rgb*mix(vec3(3.585,2.176,1.606),vec3(1.),smoothstep(.15,1.,uRoom));roughnessFactor=clamp(roughnessFactor+w.a,.28,.8);}'}),
   can=mat('#212225',.50,0,{nocast:true,id:'canto',frag:'{vec4 e=vec4('+[X0+.006,Z0+.006,X1-.006,Z1-.006].map(v=>v.toFixed(4)).join(',')+');vec3 k=cameraPosition;vec2 n=vWP.xz-clamp(vWP.xz,e.xy,e.zw);if(!isOrthographic&&k.y>0.&&dot(n,k.xz-vWP.xz)<0.)discard;vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*9.);diffuseColor.rgb=mix(vec3('+lin(LAMI).toArray().map(v=>v.toFixed(4)).join(',')+'),diffuseColor.rgb*(.94+.12*a.g),smoothstep(.0009,.0017,-vOP.y));roughnessFactor*=.85+.4*a.r;}'}),
 """
 k=b.index("  mue=mat(");resto=b[k:g1]

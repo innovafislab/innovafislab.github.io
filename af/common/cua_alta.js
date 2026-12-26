@@ -101,7 +101,7 @@ function cursorIN(B,s,m=CU.cur){const X=(a,b)=>s>0?[a,b]:[-b,-a],b=(x0,x1,y0,y1,
  b(0,.0205,.0274,.0290,-T-.0020,.0019);b(.0265,.0470,.0274,.0290,-T-.0020,.0019);b(0,.0470,.0170,.0286,-T-.0022,-T-.0006);return B}
 /* ----- regla de madera, con los milímetros en los dos cantos y los centímetros en medio (las decenas, en negro) ----- */
 const RM={W:27,T:6};
-CU.mad=(L=>mat('#a87b40',.55,0,{cloud:.18,scr:.25,uv:true,id:'mad',uniforms:uE,head:CUESC,frag:`{const float W=${RM.W}.;vec2 p=vUU*vec2(${L}.,W);ePx(p);float px=max(eF.x,eF.y),y=min(p.y,W-p.y);
+CU.mad=(L=>mat('#bb9866',.55,0,{cloud:.18,scr:.25,uv:true,id:'mad',uniforms:uE,head:CUESC,frag:`{const float W=${RM.W}.;vec2 p=vUU*vec2(${L}.,W);ePx(p);float px=max(eF.x,eF.y),y=min(p.y,W-p.y);
  vec4 g=texture2D(tN,vec2(p.x*.0021,p.y*.045)),h=texture2D(tN,vec2(p.x*.011+.3,p.y*.31));diffuseColor.rgb*=.80+.26*g.r+.16*(h.g-.5);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.66,.50),smoothstep(.55,.80,h.r)*.5*clamp((.25/px-.3),0.,1.));
  float t=eP(p.x,1.,.09,.10)*eH(y,3.6);t=max(t,eP(p.x,5.,.10,.05)*eH(y,5.));t=max(t,eP(p.x,10.,.12,.03)*eH(y,6.6));
  const float HN=4.6;float k=floor(p.x/10.+.5),d=step(mod(k+.1,10.),.5)*step(.5,k),n=step(.5,k)*eN(vec2(p.x-10.*k,p.y-W*.5+HN*.5),k,HN);vec2 b=abs(vec2(p.x-10.*k,p.y-W*.5))-vec2(3.4,2.5);float c=d*clamp(.5-(length(max(b,0.))+min(max(b.x,b.y),0.)-.9)/px,0.,1.);
