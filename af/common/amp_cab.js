@@ -10,7 +10,7 @@ function haz(par,D,o={}){const SID='h'+(haz.n=(haz.n||0)+1)+':',K=o.k||8,RC=o.r|
  H.pon=(n,c)=>{const R=H.r[n],g=new THREE.TubeGeometry(c,R.s,RC,K,false);pone(R,(A,o)=>{for(const k of['position','normal']){A[k].array.set(g.attributes[k].array,o*3);A[k].needsUpdate=true}});if(R.q)R.q.set(g.attributes.position.array);g.dispose();c.L=c.getLength();H.c[n]=c;SOM.cable(SID+n,c,RC);if(H.on)H.on(n,c)};
  // con emo_fle.js en la práctica, ninguna curva es más cerrada de lo que deja la rigidez del cable (R: su radio mínimo); H.mem: mientras se mueve, cada fotograma parte de cómo quedó en el anterior
  // q.sobre: los cables ya tendidos por encima de los que pasa
- H.set=(n,A,Z,v,q={})=>{const c=cabC(A,Z,v,o.r?Object.assign({r:RC},q):q);let k=typeof flexa==='function'&&(q.R??o.R)!==0?flexa(c,RC,Object.assign({R:o.R,mem:(H.mem||(H.mem={}))[n]||(H.mem[n]={})},q)):c;if(q.sobre)k=monta(k,RC,q.sobre);H.pon(n,k)};
+ H.set=(n,A,Z,v,q={})=>{const c=cabC(A,Z,v,o.r?Object.assign({r:RC},q):q);const fx=SCN.flexa||(typeof flexa==='function'?flexa:null);let k=fx&&(q.R??o.R)!==0?fx(c,RC,Object.assign({R:o.R,mem:(H.mem||(H.mem={}))[n]||(H.mem[n]={})},q)):c;if(q.sobre)k=monta(k,RC,q.sobre);H.pon(n,k)};
  // cable que no se usa: se recoge en un punto, dentro de un aparato (p)
  H.quita=(n,p)=>{const R=H.r[n],k=(R.s+1)*(K+1);pone(R,(A,o)=>{for(let i=0;i<k;i++)A.position.setXYZ(o+i,p.x,p.y,p.z);A.position.needsUpdate=true});if(R.q)for(let i=0,q=R.q;i<q.length;i+=3){q[i]=p.x;q[i+1]=p.y;q[i+2]=p.z}H.c[n]=null;SOM.cable(SID+n,null)};B.L.I=new Uint32Array(0);return H}
 // monta(c, r, L): el cable c pasa por encima de los ya tendidos L ([[su haz, nombre], …]) donde los cruza sobre la mesa: un lomo suave, como el de un cable apoyado en otro

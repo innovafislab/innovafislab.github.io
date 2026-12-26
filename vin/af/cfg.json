@@ -116,11 +116,11 @@
   "lab": "ampliacion",
   "view": [
    0,
-   0.46,
-   1.639,
-   0.046,
+   0.5,
+   1.553,
+   0.008,
    0.05,
-   0.015
+   0.025
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
   "wait": 800,
@@ -129,7 +129,7 @@
    205,
    2600
   ],
-  "corner": "TR"
+  "corner": "BC"
  },
  "amp-ohm": {
   "file": "app-amp-ley-ohm-3d.html",

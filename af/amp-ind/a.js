@@ -1,16 +1,18 @@
 /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,sobremesa( ,generador( ,primaria( ,polimetro( ,solenoide( )
+// Detrás, en el banco elevado, el generador, el polímetro de sobremesa y las bobinas de inducción que no se usan; delante, en la mesa, la bobina de campo y los dos polímetros de mano
+banco({z:-.415,h:.195,xe:-.300});
 // Circuito de la primaria (rojo y azul): el generador, el amperímetro y la bobina de campo. En la salida del generador, el polímetro de sobremesa mide la frecuencia. La bobina de inducción (amarillo y negro) va dentro de la de campo, y el voltímetro mide la tensión que aparece en ella
 // Las siete bobinas de inducción, en el orden de siempre: espiras, diámetro y longitud del devanado, grueso del hilo y corriente máxima
 SOL.splice(0,7,{n:300,d:.041,l:.160,w:.00050,i:'1,2 A'},{n:200,d:.041,l:.105,w:.00050,i:'1,2 A'},{n:100,d:.041,l:.053,w:.00050,i:'1,2 A'},{n:300,d:.033,l:.160,w:.00050,i:'1,2 A'},{n:300,d:.026,l:.160,w:.00050,i:'1,2 A'},{n:150,d:.026,l:.160,w:.00100,i:'4 A'},{n:75,d:.026,l:.160,w:.00100,i:'4 A'});
-const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-58],COM:['b',-40]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-50],m:['b',-24]}}),PRI=primaria('pri',{cl:{i:['r',-155],d:['b',-25]}});
+const BMU=sobremesa({k:'bmu',cl:{Hz:['r',-138],COM:['b',-146]}}),GEN=generador({k:'gen',a:-143.7*DEG,cl:{s:['r',-112],m:['b',-100]}}),PRI=primaria('pri',{cl:{i:['r',-155],d:['b',-90]}});
 const AMM=polimetro({k:'amm',col:'am',pos:'ACA200m',cl:{mA:['r',-112],COM:['r',-62]}}),VOL=polimetro({k:'vol',col:'az',pos:'ACV2',cl:{V:['y',-84],COM:['k',-96]}});
 // (al cerrar cada una, el fondo oscuro de sus dos hembrillas, cerca de la boca)
 const SEC=(()=>{const C=Cuerpo.prototype,f=C.done;let H=0;C.done=function(...a){for(const s of[-1,1])this.add(cyl(.00205,SO.sh-.0019,SO.sh-.0015,.0001,14),M.blk2,MX(s*SO.sk,H,-SO.sy));return f.apply(this,a)};const L=SOL.map((_,i)=>{H=soH(i);return solenoide('so'+i,i)});C.done=f;return L})();
 // el hueco de cada una se oscurece hacia dentro: uv.x, lo hondo que está cada punto desde la boca de arriba, en radios
 {const o=soCar.userData.o;o.uv=true;o.frag+='IR*=.05+.92*exp(-vUU.x*.70);';for(const O of SEC)for(const q of O.B.casters)if(q.material===soCar){const p=q.geometry.attributes.position,u=q.geometry.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,Math.max(0,O.H-p.getY(i))/SO.hz,0)}}
 // las clavijas del polímetro de sobremesa, enchufadas en la espalda de las del circuito
-{const B=new Cuerpo(GEN.g);GEN.cl.s2=clav(B,GEN.cl.s.m,'r',-96);GEN.cl.m2=clav(B,GEN.cl.m.m,'b',-84);GEN.B2=B;B.done()}
+{const B=new Cuerpo(GEN.g);GEN.cl.s2=clav(B,GEN.cl.s.m,'r',-72);GEN.cl.m2=clav(B,GEN.cl.m.m,'b',-30);GEN.B2=B;B.done()}
 // las dos clavijas que se cambian de una bobina de inducción a otra, cada una en su grupo: la amarilla va al borne V del voltímetro y la negra, al COM
 const PLG=[['y',-1],['k',1]].map(([c,s])=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});
 /* ================= los cables ================= */

@@ -1,0 +1,27 @@
+/* ================= el banco elevado ================= */
+// La caja clara de enchufes (motor/canal.js), ancha, de lado a lado de la mesa y por detrás, con los aparatos encima, como en Vibración de cuerdas: quedan atrás y en alto, y lo que se estudia, delante, con su cara lisa por fondo. Usa canal.js, amp_som.js, amp_base.js y emo_fle.js; amp_cab.js (haz) tiende los cables con SCN.flexa, para que respeten el banco
+// banco({z, h, xe}): z, su centro; h, de él a su cara de delante; xe, el centro del doble enchufe, en la cara de detrás, con las clavijas de dos aparatos ya puestas. BAN: z, h; y, su altura; f, su cara de delante; b, la de detrás; red: por dónde entra el cable en cada clavija, la de la derecha y la de la izquierda (vistas de frente)
+const BAN={};
+function banco({z,h,xe}){const y=CNLT.h,B=new Body(SC),q=ENCH.z+.0118,cl=[[0,-.0110],[.0186,-.0110],[.0186,.0006],[.0197,.0024],[.0197,.0130],[.0150,.0200],[0,.0200]],cu=[[0,.0080],[.0082,.0080],[.0076,.0200],[.0050,.0225],[.0046,.0400],[0,.0400]];
+ canaleta(B,MX(0,0,z),TBL.x0+.012,TBL.x1-.012,h,[TBL.x0,TBL.x1,COARSE?.018:.012]);enchufe(B,MX(xe,.0425,z-h,0,Math.PI));
+ Object.assign(BAN,{z,h,y,f:z+h,b:z-h,red:[1,-1].map(s=>{const e=xe+s*ENCH.x;B.push(MX(e,.0425,z-h-ENCH.z,0,Math.PI)).add(lathe(cl,.0022,56,{fs:4,cell:.006}),M.pla,AZ).add(lathe(cu,.0010,32,{fs:3,cell:.004}),M.pla,MX(0,0,.0118));B.pop();return {p:V3(e,.0815,z-h-q),d:V3(0,1,0)}})});
+ B.done();B.g.userData.noFit=true;BAN.B=B;
+ // BAN.cae(k): los puntos de un cable de red desde la tapa a la clavija k: un cuarto de vuelta por el canto de detrás
+ BAN.cae=k=>{const e=BAN.red[k].p,R=.027;return [[e.x,y+.0034,e.z+R+.022],...[0,1,2,3].map(j=>[e.x,y+.0034-(y+.0034-e.y-.004)*(1-Math.cos(j*Math.PI/6)),e.z+R-R*Math.sin(j*Math.PI/6)])]};
+ // los cables no entran en él
+ SCN.fuera=(p,r)=>{const R=.0100,e=r+.0002,hz=h+.0025,s=p.z<z?-1:1,qy=p.y-(y-R),qz=Math.abs(p.z-z)-(hz-R);if(p.y<-.02||qy>=R+e||qz>=R+e)return;if(qy>0&&qz>0){const d=Math.hypot(qy,qz);if(d<R+e){p.y=y-R+qy/d*(R+e);p.z=z+s*(hz-R+qz/d*(R+e))}}else if(qy>=qz)p.y=y+e;else p.z=z+s*(hz+e)};
+ // la sombra de lo que está encima (amp_som.js), en su cara de arriba; algo más cargada, porque en lo blanco se nota menos
+ SCN.alto=(a,b)=>Math.abs(b-z)<h+.0030?y:0;SOM.lee(MCAN,'smoothstep(.70,.96,vON.y)*','1.7');SCN.flexa=flexaB;return BAN}
+// flexaB: flexa (emo_fle.js) con un obstáculo más, el banco
+const flexaB=(c,r,o={})=>{const L=c.getLength(),Rm=o.R??(r<.001?.007:Math.min(r<.0022?.038:.044,Math.max(.016,L*.11))),n=Math.min(240,Math.max(14,Math.round(L/.0052))),h=L/n,Q=c.getSpacedPoints(n),m=n+1,X=new Float64Array(m*3),O=new Float64Array(m*3),W=new Float64Array(m),cm=h*h/Rm,e=r+.0003,e2=r+.0011,zc=TBL.z0-.0012,E=SCN.edge,zt=(E?E.z:TBL.z1)+.0012,N=o.n||(r>.003?220:160),at=o.at??(r>.003?.0012:.0025),M=o.mem,ya=performance.now(),tib=!!(M&&M.D&&BAKE.done&&ya-M.t<500),NP=tib?26:N,ga=1-48/N;
+ for(let i=0;i<m;i++){const p=Q[i],d=Math.min(i,n-i)*h;X[3*i]=O[3*i]=p.x;X[3*i+1]=O[3*i+1]=p.y;X[3*i+2]=O[3*i+2]=p.z;W[i]=sst(.007,.016,d);if(tib&&W[i]>0){const u=i/n*M.n,a=Math.min(M.n-1,Math.floor(u)),f=u-a;for(let j=0;j<3;j++)X[3*i+j]+=(M.D[3*a+j]*(1-f)+M.D[3*a+3+j]*f)*W[i]*ga}}
+ // el tablero: el cable se apoya en él y, si cae por el canto de atrás, lo rodea con algo de holgura
+ const fuera=i=>{const x=X[i],y=X[i+1],z=X[i+2];if(o.libre||y>=e2+.0002)return;if(x>TBL.x0-e&&x<TBL.x1+e){if(z<=zc){if(y>0){const d=Math.hypot(y,zc-z);if(d<e2&&d>1e-6){X[i+1]=y*e2/d;X[i+2]=zc-(zc-z)*e2/d}}else if(y>-.028&&zc-z<e2)X[i+2]=zc-e2;return}const m=e+(e2-e)*Math.exp(-(z-zc)/.008);if(z<TBL.z0+.05&&y>=0&&y<m){X[i+1]=m;return}}if(y>=e||y<-.028)return;const u=e-y,a=z-(TBL.z0-.0012-e),b=zt+e-z,g=x-(TBL.x0-e),d=TBL.x1+e-x,k=Math.min(a,b,g,d);if(k<=0)return;if(u<=k)X[i+1]=e;else if(k===a)X[i+2]-=a;else if(k===b)X[i+2]+=b;else if(k===g)X[i]-=g;else X[i]+=d};
+ // el banco: se apoya en su tapa, dobla en su canto redondo o baja pegado a su cara
+ const vb=V3(),banca=i=>{if(X[i+2]>BAN.f+.008)return;vb.set(X[i],X[i+1],X[i+2]);SCN.fuera(vb,r);X[i]=vb.x;X[i+1]=vb.y;X[i+2]=vb.z};
+ const dobla=i=>{const a=3*i-3,b=3*i,d=3*i+3,x=X[a]-2*X[b]+X[d],y=X[a+1]-2*X[b+1]+X[d+1],z=X[a+2]-2*X[b+2]+X[d+2],l=Math.sqrt(x*x+y*y+z*z);if(l<=cm)return;const u=W[i-1],v=W[i],w=W[i+1],s=u+4*v+w;if(s<1e-6)return;const k=(l-cm)/(s*l)*.9;X[a]-=u*k*x;X[a+1]-=u*k*y;X[a+2]-=u*k*z;X[b]+=2*v*k*x;X[b+1]+=2*v*k*y;X[b+2]+=2*v*k*z;X[d]-=w*k*x;X[d+1]-=w*k*y;X[d+2]-=w*k*z};
+ const estira=i=>{const a=3*i,b=a+3,x=X[b]-X[a],y=X[b+1]-X[a+1],z=X[b+2]-X[a+2],l=Math.sqrt(x*x+y*y+z*z),u=W[i],w=W[i+1],s=u+w;if(s<1e-6||l<1e-9)return;const k=(l-h)/(l*s);X[a]+=u*k*x;X[a+1]+=u*k*y;X[a+2]+=u*k*z;X[b]-=w*k*x;X[b+1]-=w*k*y;X[b+2]-=w*k*z};
+ for(let q=0;q<NP;q++){if(q&1){for(let i=1;i<n;i++)dobla(i);for(let i=0;i<n;i++)estira(i)}else{for(let i=n-1;i>0;i--)dobla(i);for(let i=n-1;i>=0;i--)estira(i)}for(let i=1;i<n;i++){const j=3*i,w=at*W[i];X[j]+=(O[j]-X[j])*w;X[j+1]+=(O[j+1]-X[j+1])*w;X[j+2]+=(O[j+2]-X[j+2])*w;if(W[i]>0){fuera(j);banca(j)}}}
+ for(let q=0;q<4;q++){let a=X[0],b=X[1],d=X[2];for(let i=1;i<n;i++){const j=3*i,w=.25*W[i],x=X[j],y=X[j+1],z=X[j+2];X[j]+=(a-2*x+X[j+3])*w;X[j+1]+=(b-2*y+X[j+4])*w;X[j+2]+=(d-2*z+X[j+5])*w;if(W[i]>0){fuera(j);banca(j)};a=x;b=y;d=z}}
+ if(M){const D=M.D&&M.D.length===3*m?M.D:M.D=new Float64Array(3*m);for(let i=0;i<3*m;i++)D[i]=X[i]-O[i];M.n=n;M.t=ya}
+ const P=[];for(let i=0;i<m;i++)P.push(V3(X[3*i],X[3*i+1],X[3*i+2]));const s=new THREE.CatmullRomCurve3(P);s.arcLengthDivisions=Math.max(200,2*n);return s};
