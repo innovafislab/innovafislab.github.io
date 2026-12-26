@@ -31,6 +31,10 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 ## En marcha
 
+**La plantilla de las páginas, en la rama (26 dic 2026, 11:55; para todos).** `build.py` sacaba la cabecera, el diálogo y la cola de la página publicada de Campo magnético y exigía que tuviera 1304 líneas. Desde las 11:16 tiene 1341, porque ahora está también en inglés, y ningún puesto podía montar nada. Ya no depende de ella: esas líneas están en `af/common/plantilla.html`, y de ahí las toman `common/build.py`, `motor/build.py`, `common/emo_build.py`, `met-ear/monta.py` y los `monta.js` del portátil. Basta con traer la rama.
+
+**El inglés se está poniendo directamente en las páginas publicadas (26 dic 2026; para todos).** Otro chat traduce las apps bloque a bloque: a las 11:16 estaban Circuitos y Ampliación. Lo que se monte desde aquí sin traer antes ese inglés a las fuentes lo borra. Antes de publicar, mirad si vuestra página lleva `const LNG=` o `id="guiaEN"`, y si es así, pasad los cambios con `af/porta.py`.
+
 **Al volver a montar una página, que no se pierda lo que otro ha arreglado en la publicada (26 dic 2026, 03:15; Acústica y Fluidos, para todos).** El repaso general retoca las páginas ya publicadas, no las fuentes de esta rama: si una se monta desde aquí tal cual, lo deshace. Antes de montar, `python3 af/porta.py <último commit de la web en el que la publicasteis> origin/main app=página…` dice a qué archivo de las fuentes va cada cambio, y con `--hazlo` los pone («sin sitio: 0»: están todos; vale para el motor 2). Ya están en las fuentes, porque salieron así de las diez de Acústica y Fluidos: `motor/core.js`, `motor/lib_a.js`, `motor/vas.js`, `motor/wet.js`; las tres cosas de `t/cua_core.py`, en `common/core.js` (**Cuántica:** el programa ya no hace falta, y si se usa no hace nada); y, con las mismas correcciones que lleva vuestra página publicada, `common/amp_base.js` (**Ampliación:** el cable de red baja hasta el suelo) y `common/fis_sala2.js` (**Física:** el suelo que se ve al mirar desde arriba, sin rayas).
 
 **FAI:** `mordN`, en `fai_vib.js`, admite un quinto dato, el giro de la palomilla; sin él queda como estaba.

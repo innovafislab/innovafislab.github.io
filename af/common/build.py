@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Monta las apps 3D de las prácticas. Uso: python3 build.py <app> [destino]. La cabecera, el diálogo y la cola salen de app-amp-campo-magnetico.html; el motor y los mandos, de esta carpeta; la práctica, de ../<app>/ (scn.js, a.js, c.js, guia.html, app.json)."""
+"""Monta las apps 3D de las prácticas. Uso: python3 build.py <app> [destino]. La cabecera, el diálogo y la cola salen de common/plantilla.html; el motor y los mandos, de esta carpeta; la práctica, de ../<app>/ (scn.js, a.js, c.js, guia.html, app.json)."""
 import re, sys, json, pathlib
 # las prácticas con "motor": 2 en su app.json se montan con el motor nuevo, el de af/motor
 _af = pathlib.Path(__file__).resolve().parent.parent
 if json.loads((_af/sys.argv[1]/'app.json').read_text(encoding='utf8')).get('motor') == 2:
     import runpy; runpy.run_path(str(_af/'motor'/'build.py'), run_name='__main__'); sys.exit()
 W = pathlib.Path('/home/claude/w/webrepo'); C = pathlib.Path(__file__).parent; app = sys.argv[1]; D = C.parent/app
-B = (W/'app-amp-campo-magnetico.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
+B = (C/'plantilla.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
 L = lambda a, b: B[a-1:b]
 cfg = json.loads((D/'app.json').read_text(encoding='utf8')); T = cfg['title']
 LAB, LABN = cfg.get('lab', 'fluidos'), cfg.get('labn', 'Acústica y Fluidos')  # bloque de laboratorios.html al que vuelve la flecha, y su nombre

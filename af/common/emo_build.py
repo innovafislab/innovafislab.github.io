@@ -2,7 +2,7 @@
 """Monta las apps del bloque de Electromagnetismo: python3 emo_build.py <app> [destino]. Como build.py con el motor 2 (af/motor), más los módulos del bloque: emo_m2.js, delante de los aparatos; emo_fin.js, detrás de core.js; y emo_viv.js y emo_des.js, detrás de c.js."""
 import re, sys, json, pathlib, os
 W = pathlib.Path('/home/claude/w/webrepo'); C = pathlib.Path(__file__).parent; M2 = C.parent/'motor'; app = sys.argv[1]; D = C.parent/app
-B = (W/'app-amp-campo-magnetico.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
+B = (C/'plantilla.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
 L = lambda a, b: B[a-1:b]
 cfg = json.loads((D/'app.json').read_text(encoding='utf8')); T = cfg['title']; assert cfg.get('motor') == 2  # el motor de Acústica y Fluidos (af/motor); los módulos del bloque se buscan aquí
 LAB, LABN = cfg.get('lab', 'electromagnetismo'), cfg.get('labn', 'Electromagnetismo')

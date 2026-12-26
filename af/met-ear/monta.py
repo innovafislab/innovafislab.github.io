@@ -2,7 +2,7 @@
 """Monta «Observación con Earth»: python3 monta.py [destino]. No lleva mesa ni aparatos, así que no usa el motor 3D del taller, sino un globo propio (globo.js, en la tarjeta gráfica). La cabecera, los estilos, la sesión, el panel de mandos, el botón naranja y el sonido son los de todas las prácticas: salen de af/motor/ y de app-amp-campo-magnetico.html, como en af/motor/build.py."""
 import re, sys, json, pathlib
 D = pathlib.Path(__file__).resolve().parent; M = D.parent/'motor'; W = pathlib.Path('/home/claude/w/webrepo')
-B = (W/'app-amp-campo-magnetico.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
+B = (D.parent/'common'/'plantilla.html').read_text(encoding='utf8').rstrip('\n').split('\n'); assert len(B) == 1304, len(B)
 L = lambda a, b: B[a-1:b]
 R = lambda p: p.read_text(encoding='utf8').rstrip('\n')
 cfg = json.loads(R(D/'app.json')); T, LAB, LABN = cfg['title'], cfg['lab'], cfg['labn']
