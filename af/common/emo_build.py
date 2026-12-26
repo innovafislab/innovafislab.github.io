@@ -37,8 +37,8 @@ PHX = [] if not os.environ.get('PHX') else ['const PHSKIP='+json.dumps(re.findal
 if PHX: assert len(sys.argv) > 2 and '_f_' in sys.argv[2]
 X = lambda n: M2/n if (M2/n).exists() else C/n
 js = F(D/'scn.js')+F(M2/'eng.js')+PHX+F(M2/'lib_a.js')+F(M2/'lib_b.js')+F(M2/'fino.js')+F(M2/'wet.js')+F(M2/'foto.js')+F(M2/'cau.js')+F(C/'emo_m2.js')+sum([F(X(m)) for m in cfg.get('mods', [])], [])+F(D/'a.js')+F(M2/'core.js')+F(C/'emo_fin.js')+F(D/'c.js')+F(C/'emo_viv.js')+F(C/'emo_des.js')+F(M2/'boot.js')
-# en el móvil en vertical, la disposición vertical aunque el recuadro quede algo más ancho que alto (pantallas pequeñas con muchos mandos)
-js = cambia(js, 'const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0)', "const TALL0=()=>box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0)")
+# la disposición vertical, solo con la mesa honda (HONDA, en scn.js: el móvil, y el ordenador si la escena se abre más alta que ancha); y, en el móvil en vertical, aunque el recuadro quede algo más ancho que alto (pantallas pequeñas con muchos mandos)
+js = cambia(js, 'const TALL0=()=>box.clientHeight>Math.max(box.clientWidth,SCN.tall||0)', "const TALL0=()=>HONDA&&box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0)")
 # dos arreglos del repaso general (26 dic 2026) que el motor común no trae todavía; cuando los traiga, esto no hace nada: la rueda sobre un recuadro se queda en él, sin mover la escena de detrás, y «Vista inicial» y ↺ devuelven los recuadros a su tamaño
 if not any('pinIni' in x for x in js):
     js = cambia(js, "// recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo\n", "// recuadro fijo sobre la escena. o.draw(br): qué se dibuja en él; o.click: qué hace al pulsarlo. La rueda sobre un recuadro se queda en él: no mueve la escena de detrás\n")
