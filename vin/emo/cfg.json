@@ -142,10 +142,10 @@
   "view": [
    -0.03,
    0.38,
-   1.214,
-   -0.018,
+   1.354,
+   0.025,
    0.05,
-   -0.079
+   -0.108
   ],
   "js": "__app.setV(5);__app.quieta();__app.haz1('tierra');__app.salta();__app.haz1('carga');__app.salta();__app.setOn(1);",
   "wait": 600,
