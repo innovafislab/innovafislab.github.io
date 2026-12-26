@@ -243,7 +243,7 @@ function drawView(cam,q,mk=1,wk=64,seg=false,ss=1,sy=ss){const H=box.clientHeigh
  if(pal){if(!seg){BAKE.mueve();reflejo()}if(uL.uDz.value.y>0)lejania(cam);LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
  if(!WET.cp)calcas();const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
- cam.layers.mask=mk;R3.render(SC,cam);
+ cam.layers.mask=mk;if(!pal)uD.uIW.value.set(rt?0:Math.floor(q.x*pr),rt?0:Math.floor((H-q.y-q.h)*pr),w,h);R3.render(SC,cam);
  if(WET.n){let T=rt&&rt.texture;if(!rt){const X=pal?0:Math.floor(q.x*pr),Y=pal?0:Math.floor((H-q.y-q.h)*pr),k=pal?'t1':'t2';T=WET[k];if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=WET[k]=copiaTex(w,h)}_db.set(X,Y);R3.copyFramebufferToTexture(_db,T)}
   WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg}
- R3.autoClear=ac;cam.layers.mask=L0;if(rt)R3.setRenderTarget(null);return rt&&rt.texture}
+ R3.autoClear=ac;cam.layers.mask=L0;uD.uIW.value.set(0,0,0,0);if(rt)R3.setRenderTarget(null);return rt&&rt.texture}

@@ -19,16 +19,16 @@ function steady(){D.w=wT();D.u=D.w*D.w;D.du=0;D.cv=cMed();D.cs=false;liqSync()}
 const vt=()=>S.pm?Math.min(9.999,S.pv>=0?S.pv:D.pk?D.t-D.pt:0).toFixed(3):String(S.n%10000).padStart(4,'0');
 // el cronómetro: MARCHA/PARO cuenta las vueltas, como el botón; con PARCIAL/A CERO, parado, vuelve a cero
 const CR=cronoP(STW,{pos:V3(-.052,.015,-.158),run:()=>S.st===2,marcha:()=>crono(),cero(){S.st=0;S.t=0}});
-function paso(dt){const cr=CR.paso(dt);if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return cr||D.w>.02||vef()>LAB.v0||AUGON}
+function paso(dt){const cr=CR.paso(dt);if(dt>0)D.df+=(Math.min(dt,.05)-D.df)*.08;if(dt<=0){return cr||D.w>.02||vef()>LAB.v0||AUGON||enC()&&(D.ps!==0||D.cs)||D.par&&D.rg<1} // también si solo falta poner de frente la celda parada, o apoyar en ella la regla
  const n=Math.max(1,Math.ceil(dt/.01)),h=dt/n;for(let i=0;i<n;i++){D.dr+=(-D.dr/6)*h+.0011*Math.sqrt(h)*(rnd()+rnd()+rnd()-1.5)*2;D.w+=(wT()*(1+D.dr)-D.w)*h/.75;if(D.w<.05&&vef()<=LAB.v0)D.w=0;
   const w0=7.5;D.du+=(w0*w0*(D.w*D.w-D.u)-2*.42*w0*D.du)*h;D.u=Math.max(0,D.u+D.du*h);D.t+=h;if(S.st===2)S.t+=h;const p0=D.phi;D.phi+=D.w*h;
   // la barrera solo cuenta cuando la banderita, al girar, llega al haz: se mira a lo largo del giro, a trozos más estrechos que la banderita
-  const m=Math.max(1,Math.ceil((D.phi-p0)/.02));for(let j=1;j<=m;j++){const q=p0+(D.phi-p0)*j/m,c=corta(q);if(c&&!D.cut){const f=D.w>0?(D.phi-q)/D.w:0;if(S.st===1){S.st=2;S.t=f;S.n=0;mcSync()}else if(S.st!==3||S.pm)S.n++;if(S.pm&&S.pv<0){D.pk++;if(D.pk===1)D.pt=D.t-f;else if(D.pk===S.pm&&S.pm>1)S.pv=D.t-f-D.pt}}else if(!c&&D.cut&&S.pm===1&&S.pv<0&&D.pk===1)S.pv=D.t-(D.phi-q)/Math.max(D.w,1e-3)-D.pt;D.cut=c;if(c)D.vis=true}}
+  const m=Math.max(1,Math.ceil((D.phi-p0)/.02));for(let j=1;j<=m;j++){const q=p0+(D.phi-p0)*j/m,c=corta(q);if(c&&!D.cut){const f=D.w>0?(D.phi-q)/D.w:0;if(S.st===1){S.st=2;S.t=f;S.n=0;mcSync()}else if(S.st!==3||S.pm||D.z)S.n++;if(S.pm&&S.pv<0){D.pk++;if(D.pk===1)D.pt=D.t-f;else if(D.pk===S.pm&&S.pm>1)S.pv=D.t-f-D.pt}}else if(!c&&D.cut&&S.pm===1&&S.pv<0&&D.pk===1)S.pv=D.t-(D.phi-q)/Math.max(D.w,1e-3)-D.pt;D.cut=c;if(c)D.vis=true}}
  if(D.phi>400*Math.PI){D.phi-=400*Math.PI}
  CNT.set(vt());CHR.set(CR.txt);
- if(enC()){ // como en una foto: la celda acaba la vuelta, se queda de frente y solo se ve temblar el agua; si cambia la tensión, sube o baja
+ if(enC()){ // como en una foto: la celda acaba la vuelta, se queda de frente y solo se ve temblar el agua; si cambia la tensión, sube o baja, y la vista va con su punto más bajo
   let mv=false;if(D.ps){const v=D.w0*Math.sqrt(Math.min(1,Math.abs(D.ps)/D.p0))+2,q=Math.sign(D.ps)*Math.min(Math.abs(D.ps),v*dt);D.ps-=q;beltSync(q);mv=true}ROT.rotation.y=-D.ps;
-  const e=Math.abs(cMed()-D.cv);if(e>.15)D.cs=true;else if(e<.015)D.cs=false;if(D.cs){D.cv=cMed();mv=true}if(mv||AUGON){liqSync();if(AUGON)augStep()}const c=vt()+CHR.s;if(c!==D.vc){D.vc=c;if(seVe(PCN)||seVe(PCH))mv=true}return cr||mv||(!AUGON&&D.w>1?'v':false)} // las cifras de la barrera y del cronómetro cambian: si se ven, hay que volver a dibujar
+  const e=Math.abs(cMed()-D.cv);if(e>.15)D.cs=true;else if(e<.015)D.cs=false;if(D.cs){const c0=D.cv;D.cv=cMed();(fly?fly.b.tg:TG).y+=(D.cv-c0)/1000;mv=true}if(mv||AUGON){liqSync();if(AUGON)augStep()}const c=vt()+CHR.s;if(c!==D.vc){D.vc=c;if(seVe(PCN)||seVe(PCH))mv=true}return cr||mv||(!AUGON&&D.w>1?'v':false)} // las cifras de la barrera y del cronómetro cambian: si se ven, hay que volver a dibujar
  if(D.par){if(D.w<.5){D.w=0;const e=Math.atan2(Math.sin(D.phi),Math.cos(D.phi));if(Math.abs(e)>.002)D.phi-=e*(1-Math.exp(-dt/.09));else{D.phi=0;if(D.rg<1){if(D.rg<0)D.rg=0;D.rg=Math.min(1,D.rg+dt/.22);reglaEn(1,S.rx/1000,.028*(1-D.rg*D.rg))}}}else D.w*=Math.exp(-dt/.24)}
  ROT.rotation.y=D.phi;beltSync();liqSync();if(AUGON)augStep();return cr||D.w>0||vef()>LAB.v0||Math.abs(D.du)>1e-3||D.u>1e-3||AUGON||D.par&&D.rg<1}
 // lo que tiembla el agua mientras la celda gira, en una de las imágenes que se alternan (core.js)
@@ -39,11 +39,11 @@ function setV(v){v=cl(Math.round(v*100)/100,0,VMX);if(v===S.v)return;S.v=v;knobS
 function setI(v){v=cl(Math.round(v*100)/100,0,2);if(v===S.im)return;S.im=v;knobSync();mcSync();invalidate()}
 function red(v){if(S.on===v)return;S.on=v;knobSync();mcSync();invalidate()}
 function knobSync(){FU.V.pon(S.v);FU.A.pon(S.im);FU.pon(S.on&&!D.par?1:0);FU.lim(lim()&&!D.par?1:0);BRS.position.x=S.pm*.0046}
-// la barrera: «Retorno a cero» y el conmutador, que pasa a la posición siguiente
-function cero(){S.n=0;S.pv=-1;D.pk=0;CNT.set(vt())}
+// la barrera: «Retorno a cero» y el conmutador, que pasa a la posición siguiente. D.z: puesta a cero después de «Parar», que deja quieta la cuenta; desde ahí vuelve a contar
+function cero(){S.n=0;S.pv=-1;D.pk=0;D.z=1;CNT.set(vt())}
 function pulsa(g,d){g.position.z=-d;invalidate();setTimeout(()=>{g.position.z=0;invalidate()},150);D.pu=(D.pu||0)+1}
 // «Empezar» pone la barrera a cero y deja el cronómetro listo: arranca con el siguiente paso de la banderita
-function crono(){CR.libre();if(S.st!==1&&S.st!==2&&S.pm){S.pm=0;knobSync()}if(S.st===1||S.st===2){if(S.st===1){S.st=0;S.t=0}else S.st=3}else{if(D.w<.5){S.st=0;S.t=0;cero();CHR.set(CR.txt);mcSync();invalidate();return}S.st=1;S.t=0;cero();CHR.set(CR.txt)}mcSync();invalidate()}
+function crono(){CR.libre();if(S.st!==1&&S.st!==2&&S.pm){S.pm=0;knobSync()}if(S.st===1||S.st===2){if(S.st===1){S.st=0;S.t=0}else{S.st=3;D.z=0}}else{if(D.w<.5){S.st=0;S.t=0;cero();CHR.set(CR.txt);mcSync();invalidate();return}S.st=1;S.t=0;cero();CHR.set(CR.txt)}mcSync();invalidate()}
 function applyState(){knobSync();CNT.set(vt());CHR.set(CR.txt);steady();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.k>2&&x.k<4&&x.a>.06&&x.a<.08))return;LAB={k:+x.k,v0:cl(+x.v0||1,.5,1.5),a:+x.a,y0:cl(+x.y0||0,-.001,.001)};S={v:f('v',0,VMX,6.2),on:Math.round(f('on',0,1,1)),im:f('im',0,2,2),pm:Math.round(f('pm',0,3,0)),pv:-1,t:f('t',0,1e5),n:Math.round(f('n',0,1e6)),st:s.st===3?3:0,rx:f('rx',-40,40),md:s.md==='a'?'a':'c'};if(S.st===0){S.t=0;S.n=0}}
@@ -63,8 +63,8 @@ const HLG={kv:[FU.V.B],ka:[FU.A.B],sw:[FU.SW],bre:[PFB],bco:[PFK],chr:[STW.B]};
 
 /* ================= medir, en la propia escena ================= */
 // «Medir c»: la cámara se pone delante de la celda, a la altura del punto más bajo del agua, y la celda se ve parada y de frente, como en una foto; el motor y la barrera siguen. «Medir 2a»: el motor se desconecta, la celda se para y la regla se apoya encima de ella
-const ME=medirAqui({vista(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return S.md==='c'?[V3(0,YL+cMed()/1000,0),Math.max(.24,.165/K),0,0]:[V3(0,YTA,-.004),Math.max(.205,.176/K),0,.92]},
- open(){if(S.md==='c'){const e=((-D.phi)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);D.w0=Math.max(D.w,6);D.ps=D.w<1&&e>Math.PI?e-2*Math.PI:e+(D.w>1&&e<.8?2*Math.PI:0);D.p0=Math.abs(D.ps)||1;D.cs=true}else{D.par=1;D.rg=-1;if(S.st===1||S.st===2){S.st=3}knobSync()}},
+const ME=medirAqui({vista(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return S.md==='c'?[V3(0,YL+cMed()/1000,0),Math.max(.24,.165/K),0,0]:[V3(0,YTA,-.004),Math.max(.205,.214/K),0,.92]},
+ open(){if(S.md==='c'){const e=((-D.phi)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);D.w0=Math.max(D.w,6);D.ps=D.w<1&&e>Math.PI?e-2*Math.PI:e+(D.w>1&&e<.8?2*Math.PI:0);D.p0=Math.abs(D.ps)||1;D.cv=cMed();D.cs=true}else{D.par=1;D.rg=-1;if(S.st===1||S.st===2){S.st=3;D.z=0}knobSync()}},
  close(){D.ps=0;if(D.par){D.par=0;D.rg=-1;reglaEn(0);knobSync()}if(D.w<1&&S.md==='c')D.phi=0}});
 // los sitios de las dos pantallas de la escena, y si están a la vista
 const PCN=[],PCH=[];SC.traverse(q=>{const m=q.isMesh&&q.material&&q.material.map;if(m&&m===CNT.t)PCN.push(q);if(m&&m===CHR.t)PCH.push(q)});const _sv=V3(),seVe=L=>L.some(q=>{q.geometry.boundingSphere||q.geometry.computeBoundingSphere();_sv.copy(q.geometry.boundingSphere.center).applyMatrix4(q.matrixWorld).project(CAM);return Math.abs(_sv.x)<1.03&&Math.abs(_sv.y)<1.03&&_sv.z<1});

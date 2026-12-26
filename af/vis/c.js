@@ -47,8 +47,8 @@ function sesLoad(s,x,f){if(!(x.D>1.3&&x.D<1.5&&x.l>415&&x.l<425&&x.mu>9e-4&&x.mu
 
 /* ================= la longitud del tubo, con la regla ================= */
 // fue(): el depósito ya se ha vaciado y el tubo puede salir. Hasta entonces la cámara se queda mirando el montaje; después va con el tubo a la regla
-const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,fue=()=>!!D.as&&D.y<=YMN+1e-6,CM=calAqui({esp:1.0,open(){if(S.st===1)recoger()},listo:fue,P:[{rg:{g:RGG,rest:()=>RRE(-20),k:'reg',sal:V3(0,.003,0)},sal:V3(0,.003,0),m:()=>RRE(S.rx),v:()=>!fue()?!touched?[TG.clone(),dist,az,el]:CAM.aspect>1?[V3(-.09,.24,0),Math.max(1.15,.90/KV()),.10,.24]:[V3(-.07,.24,0),.78/KV(),.10,.24]:CAM.aspect>1?[V3(XT0+.21,0,ZRG-.098),Math.max(.62,.52/KV()),0,1.15]:[V3(XT0+.21,0,ZRG+.03),.475/KV(),0,1.46],
- sl:{l:()=>'Regla',n:'Posición de la regla',a:-40,b:20,s:.1,f:.1,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Extremo derecho (cm)':'Extremo izquierdo (cm)',c:()=>V3(XT0+i*mm(LAB.l),.002,ZRG+.0062),ancho:.0225,near:.03,far:.006}))}]});
+const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,fue=()=>!!D.as&&D.y<=YMN+1e-6,CM=calAqui({esp:1.0,open(){if(S.st===1)recoger()},listo:fue,P:[{rg:{g:RGG,rest:()=>RRE(-20),k:'reg',sal:V3(0,.003,0)},sal:V3(0,.003,0),m:()=>RRE(S.rx),v:()=>!fue()?!touched?[TG.clone(),dist,az,el]:CAM.aspect>1?[V3(-.09,.24,0),Math.max(1.15,.90/KV()),.10,.24]:[V3(-.07,.24,0),.78/KV(),.10,.24]:CAM.aspect>1?[V3(XT0+.21,0,ZRG-.040),Math.max(.60,.50/KV()),0,1.15]:[V3(XT0+.21,0,ZRG+.03),.475/KV(),0,1.46],
+ sl:{l:()=>'Regla',n:'Posición de la regla',a:-40,b:20,s:.1,f:.1,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Extremo derecho (cm)':'Extremo izquierdo (cm)',c:()=>V3(XT0+i*mm(LAB.l),.002,ZRG+.0062),ancho:.0285,near:.03,far:.006}))}]});
 function setR(v){v=cl(v,-40,20);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
@@ -63,7 +63,7 @@ const HLG={gri:[GR.K],vlv:[PAB],prb:[PR.B]};
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=l=>{const d=document.createElement('div');d.className='rz';d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('El nivel del agua del depósito, de frente y de cerca'),RZ2=rz('El agua de la probeta, de frente y de cerca'),PIN=mkPin('pinL','','El nivel del depósito, la probeta y el cronómetro, de cerca',{cls:'lect fix',draw(br){
  drawOrtho(rectIn(RZ1,br),V3(TX+.012,YO+cl(D.as?D.y:S.y,.004,.42),0),FZ,UPY,.050,{near:.10,far:.10,e:['y',YO]});const y=PRG.position.y+PR.y(cl(S.V,3.5,35.5));drawOrtho(rectIn(RZ2,br),V3(PRG.position.x,y,PRG.position.z),FZ,UPY,.030,{near:.026,far:.020,e:['y',PRG.position.y+PR.yb,PR.u*.0005]})}});
-PIN.el.append(fig('Altura <i>h</i>',RZ1),fig('Probeta (mL)',RZ2),fig('Cronómetro',CHR.dom()));
+PIN.el.append(fig('Altura <i>h</i> (cm)',RZ1),fig('Probeta (mL)',RZ2),fig('Cronómetro',CHR.dom()));
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= la velocidad del agua dentro del tubo (vista añadida: en el laboratorio no se ve) ================= */
@@ -82,7 +82,7 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Grifo',n:'Abertura del grifo',a:0,b:1,s:.01,f:.02,g:()=>S.g,w:setG,hl:'gri'});
 const R1=mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recoger agua</span>',on(){HL.show('prb');recoger()}}]);
-mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
+mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i class="ele">l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 MC.push(()=>{const o=CM.on;if(R1._o===o)return;R1._o=o;R1.style.display=o?'none':'';R1.nextSibling.firstChild.style.display=o?'none':''});
 //@@FILE ayu.js
 const API={AYU,A2,JD,POOL,PBN,D,CM,RGG,TUB,XT0,YMN,setR,setG,recoger,vaciar,caudal,wSync,PR,PRG,GOT};

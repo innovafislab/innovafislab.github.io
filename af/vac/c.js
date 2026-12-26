@@ -50,7 +50,7 @@ const HLG={gri:[GR.K],tpn:[TPN],chr:[STW.B]};
 
 /* ================= el nivel, de cerca ================= */
 // Recuadro: el depósito visto de frente a la altura del agua, para saber cuándo pasa por una marca
-const UPY=V3(0,1,0),PIN=mkPin('pinL','<figure class="niv"><div class="rz" role="img" aria-label="El nivel del agua visto de frente y de cerca, junto a la escala"></div><figcaption>Nivel del agua</figcaption></figure>','El nivel del agua y el cronómetro, de cerca',{cls:'lect fix',draw(br){const q=rectIn(PZ,br,0);drawOrtho(q,V3(TX+.010,YO+cl(D.as?D.y:S.y,.004,.38),0),V3(0,0,-1),UPY,.050,{near:.09,far:.09,e:['y',YO]})}}),PZ=PIN.el.querySelector('.rz');
+const UPY=V3(0,1,0),PIN=mkPin('pinL','<figure class="niv"><div class="rz" role="img" aria-label="El nivel del agua visto de frente y de cerca, junto a la escala"></div><figcaption>Nivel del agua (cm)</figcaption></figure>','El nivel del agua y el cronómetro, de cerca',{cls:'lect fix',draw(br){const q=rectIn(PZ,br,0);drawOrtho(q,V3(TX+.010,YO+cl(D.as?D.y:S.y,.004,.38),0),V3(0,0,-1),UPY,.050,{near:.09,far:.09,e:['y',YO]})}}),PZ=PIN.el.querySelector('.rz');
 {const g=document.createElement('figure');g.innerHTML='<figcaption>Cronómetro</figcaption>';g.prepend(CHR.dom());PIN.el.append(g)}
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 

@@ -10,7 +10,7 @@ const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,-.0520],[.
  TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
 glassCyl(new THREE.Group().translateX(TX),RI,RO,YF+.0001,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
-const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:2});
+const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:9.5,un:3.6});
 const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
 const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI,YO,0],[1,0,0],.0115,.0110,.0061,'#1d2022'],[[TX+.059,YO,0],[1,0,0],.0530,.0060,0,'#b98d2f'],[[XS+.0010,YO,0],[1,0,0],.0166,.0082,0,'#cf3a33']]]),apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);LG.add(ESC);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);

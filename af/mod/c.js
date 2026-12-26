@@ -1,10 +1,10 @@
 /* ================= estado y física ================= */
-const G=9.8,MAS=.0200,XV1=-.330,XV2=-.240,FMN=1,FMX=120; // masa que cuelga (kg), recorrido del vibrador (m) y de la frecuencia (Hz)
+const G=9.8,MAS=.0200,FMN=1,FMX=120,RXM=Math.round((XV2-X00)*1000); // masa que cuelga (kg), recorrido de la frecuencia (Hz) y lo más que se acerca a la polea el cero de la cinta (mm)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: densidad lineal de la cuerda (kg/m), rozamiento de la polea y anchura de las resonancias (Hz)
 function newLab(){return {mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.34+rnd()*.05}}
-let LAB=newLab();const SESV=4;
-// Al abrir, la cuerda, de unos 58 cm, vibra con dos husos, cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: cinta métrica (mm)
-const initState=()=>{const x=-.282,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/L+.3)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
+let LAB=newLab();const SESV=5;
+// Al abrir, la cuerda, de unos 64 cm, vibra con dos husos, cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
+const initState=()=>{const x=-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/L+.3)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
 let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),C:new Float32Array(N0+1),Y:new Float32Array(N0+1),Z:new Float32Array(N0+1),t:0,ph:0,x:S.x,mx:0,qt:0,en:0};
 const cel=()=>Math.sqrt(MAS*G*LAB.p/LAB.mu),arm=n=>n*cel()/(2*(XP-S.x));
 // Las cuatro formas de la señal, todas con la misma altura, como suma de senos: [orden, amplitud, fase]
@@ -23,11 +23,11 @@ reA();
 // amplitud del vástago (m), y si se nota
 const vib=()=>S.on&&S.a>0?MO.reduce((a,q)=>a+q.X,0):0;
 // la cinta sale cuando su cero ya está en su sitio, y se recoge antes de volver a la mesa
-function saca(dt){const e=CM.on&&CM.s>=1?ESA:0;return CTA.ext(CTA.e+cl(e-CTA.e,-dt*2.2,dt*1.7))}
+function saca(dt){const e=CM.on&&CM.s>=1?ESA(S.rx):0;return CTA.ext(CTA.e+cl(e-CTA.e,-dt*2.2,dt*1.7))}
 function paso(dt){if(dt<=0)return true;let mv=saca(dt);if(CM.paso(dt))mv=true;if(mv)D.qt=.4;const e=1-Math.exp(-dt/.30);let m=0,df=0;for(let i=0;i<=N0;i++){const d=AT[i]-D.A[i],c=CT[i]-D.C[i];df=Math.max(df,Math.abs(d),Math.abs(c));D.A[i]+=d*e;D.C[i]+=c*e;if(D.A[i]>m)m=D.A[i]}if(df>4e-5)mv=true;else{D.A.set(AT);D.C.set(CT);m=0;for(const v of AT)if(v>m)m=v}D.mx=m;const dx=S.x-D.x;if(dx){D.x+=cl(dx,-dt*.25,dt*.25);D.qt=.4;mv=true}else if(D.qt>0&&!mv){D.qt-=dt;if(D.qt<=0)BAKE.fija(...SUEL);mv=true} // al quedarse quietos, el vibrador, los cables y la cinta vuelven a contar como fijos
  if(REP.t){REP.t-=dt;if(REP.t<=0){REP.t=.075;pulsa(REP.i)}mv=true}
  D.t+=dt;if(AUGON&&(S.on||m>4e-5)){D.ph+=dt*2*Math.PI*.42;mv=true}wSync();return mv||(!AUGON&&vib()>3e-5?'v':false)} // 'v': lo único que se mueve es la vibración
-function wSync(){const x0=D.x;VMO.position.x=x0;cables(x0);
+function wSync(){const x0=D.x;VMO.position.x=x0;cables(x0);pesa(x0);
  if(AUGON)lenta();else{CU.env(x0,XP,0,D.A,GAR,null,SG,D.C);if(window.__frz||!S.on)EJE.position.y=0;else vibra(Math.random());COL.pon(0,0,0)}
  MBV.value=EJE.position.y;DSG.set(S.f.toFixed(1).replace('.',',')+'|'+S.dg+'|'+S.wv+'|'+S.on);GN.ampl(S.a);GN.enc(S.on);for(let i=0;i<4;i++)GN.pul(i,REP.i===i&&REP.on||D['b'+i]&&performance.now()-D['b'+i]<160)}
 // el vástago, en un punto de su recorrido: u, de 0 (abajo) a 1 (arriba)
@@ -44,23 +44,26 @@ function boton(i){D['b'+i]=performance.now();setTimeout(()=>{wSync();invalidate(
 function red(v){if(S.on===v)return;S.on=v;if(v)S.dg=-1;reA();wSync();sig()}
 function applyState(){CTA.ext(0);CM.sync();reA();D.A.set(AT);D.C.set(CT);D.x=S.x;wSync();invalidate()}
 function reinicio(){S=initState();applyState();D.qt=.1;mcSync()}
-function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.w<.4))return;LAB={mu:+x.mu,p:+x.p,w:+x.w};const e=(k,a,b,d)=>Math.round(f(k,a,b,d));S={x:f('x',XV1,XV2,-.282),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:e('a',0,100,85),dg:e('dg',-1,4,0),du:e('du',0,4,0),on:e('on',0,1,1),wv:e('wv',0,3,0),rx:f('rx',-30,60),W:0}}
+function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.w<.4))return;LAB={mu:+x.mu,p:+x.p,w:+x.w};const e=(k,a,b,d)=>Math.round(f(k,a,b,d));S={x:f('x',XV1,XV2,-.340),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:e('a',0,100,85),dg:e('dg',-1,4,0),du:e('du',0,4,0),on:e('on',0,1,1),wv:e('wv',0,3,0),rx:f('rx',0,RXM),W:0}}
 
 /* ================= la longitud de la cuerda, con la cinta métrica ================= */
 // Se mira desde arriba: el vástago, por un lado, y el eje de la polea, por el otro. Mientras se mide, el generador está apagado, para que la cuerda no se mueva; al cerrar vuelve a encenderse, si lo estaba
-const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE[+TALL],k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>CTA.e>=ESA-1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.035,YC,.000),Math.max(.86,.86/KV()),0,1.20]:[V3(.005,YC,.02),.76/KV(),0,1.36],
- sl:{l:()=>'Cinta',n:'Posición de la cinta métrica',a:-30,b:60,s:.5,f:.5,g:()=>S.rx,w:setR},ex:[['Vástago (cm)',()=>D.x],['Eje de la polea (cm)',()=>XP]].map(([t,x])=>({t,c:()=>V3(x(),YC,.0095),ancho:.030,near:.0550,far:.1350}))}]});
-function setR(v){v=cl(v,-30,60);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
+const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({esp:.1,open(){D.en=S.on;if(S.on)red(0)},close(){if(D.en)red(1)},P:[{rg:{g:RGG,rest:()=>RRE[+TALL],k:'cin',sal:V3(0,.11,0)},sal:V3(0,.060,0),ok:()=>Math.abs(CTA.e-ESA(S.rx))<1e-6,m:()=>RME(S.rx),v:()=>CAM.aspect>1?[V3(.020,YC,.000),Math.max(.90,.90/KV()),0,1.20]:[V3(-.045,YC,.02),.80/KV(),0,1.36],
+ sl:{l:()=>'Cinta',n:'Posición de la cinta métrica',a:0,b:RXM,s:.5,f:.5,g:()=>S.rx,w:setR},ex:[['Vástago (cm)',()=>D.x],['Eje de la polea (cm)',()=>XP]].map(([t,x])=>({t,c:()=>V3(x(),YC,.0095),ancho:.030,near:.0550,far:.1350}))}]});
+CM.ME.em=1.19; // con la cinta junto a la cuerda se mira desde arriba, como hay que leerla: más tumbada, la vista enseñaría la cinta en el aire
+// la caja se queda en su sitio: la cinta se saca o se recoge lo que se mueve el gancho
+function setR(v){v=cl(v,0,RXM);if(v===S.rx)return;const f=CM.dentro();S.rx=v;if(f)CTA.ext(ESA(v));CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[0,.28],T:[0,.30],P:[0,.28]};
 function layout(){LABO.uFz.value.x=AZL[+TALL]/360;CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
-const KEYS={...CM.keys,dsp:{dbl:cerG},gen:{dbl:cerG},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},sw:{tap(){red(S.on?0:1)},dbl:false},
- vib:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.x-p.x;return {move(){const q=planePt(n,h.point);if(q)setX(q.x+o)}}},dbl:()=>[V3(D.x,.072,0),.36,.20,.34]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]}};
-for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(h,e){if(AYT.primero(e))return null;REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(SWB,'sw');tag(VBO,'vib');tag(EJB,'vib');tag(CAB.C,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pol');
-DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));return p}; // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones
+const KEYS={...CM.keys,dsp:{dbl:cerG,kz:'gen'},gen:{dbl:cerG},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},sw:{tap(){red(S.on?0:1)},dbl:false},
+ vib:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.x-p.x;return {move(){const q=planePt(n,h.point);if(q)setX(q.x+o)}}},dbl:()=>[V3(D.x,.072,0),.36,.20,.34]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]},pes:{dbl:()=>[V3(XH-.02,YNU-.050,0),.32,-.30,.10]}};
+for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(h,e){if(AYT.primero(e))return null;REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(SWB,'sw');tag(VBO,'vib');tag(EJB,'vib');tag(CAB.C,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pes');
+// al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones, y con todo el recorrido: el vibrador y sus cables, lo más a la izquierda, y la pesa, lo más abajo
+DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));for(const y of[0,.08])p.push(V3(XV1-.048,y,0));for(const [y,z] of[[.114,ZCN],[.105,ZCN+.083],[.003,ZCN+.09]])p.push(V3(UCR(0,0)-.005,y,z));for(const s of[-1,1])p.push(V3(XH+s*PP.R,yNudo(XV2)-LZO-PP.L,0));return p};
 const HLG={amp:[KNB],vib:[VBO],dsp:[],sw:[SWB]};
 
 /* ================= la frecuencia, de cerca ================= */
@@ -82,8 +85,9 @@ function augSync(){wSync()}
 
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-mcSl(()=>CM.on?{l:()=>'Vibrador',n:'Posición del vibrador',a:XV1*1000,b:XV2*1000,s:.5,f:.5,g:()=>S.x*1000,w:v=>setX(v/1000)}:{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
-mcSl(()=>CM.on?CM.sl():{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});
+mcSl(()=>({l:()=>'Vibrador',n:'Posición del vibrador',a:XV1*1000,b:XV2*1000,s:.5,f:.5,g:()=>S.x*1000,w:v=>setX(v/1000),hl:'vib'}));
+mcSl(()=>CM.on?CM.sl():{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
+mcSl(()=>CM.on?null:{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
 //@@FILE ayu.js
-const API={AYU,D,CM,CTA,X00,ESA,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};
+const API={AYU,D,CM,CTA,X00,ESA,XV1,XV2,PEG,RXM,CBK,yNudo,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};

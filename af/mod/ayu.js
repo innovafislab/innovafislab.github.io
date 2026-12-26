@@ -5,10 +5,10 @@
 hu.si();
 ayuda({R:{Generador:'pan'},AP:{
  gen:{n:'Generador de funciones',p:[GNG],d:'Produce la señal que hace vibrar la cuerda. Al cambiar su frecuencia se buscan los modos normales, que aparecen a las frecuencias en las que la cuerda vibra con mayor amplitud.'},
- vib:{n:'Vibrador',p:[VBO,EJB],d:'Transmite a la cuerda la señal del generador: mueve uno de sus extremos arriba y abajo y envía ondas hacia la polea. Funciona como un altavoz, con una bobina y un imán.'},
+ vib:{n:'Vibrador',p:[VBO,EJB],d:'Transmite a la cuerda la señal del generador: mueve uno de sus extremos arriba y abajo y envía ondas hacia la polea. Al desplazarlo por la mesa cambia la longitud <i>L</i> que vibra. Funciona como un altavoz, con una bobina y un imán.'},
  cue:{n:'Cuerda',sol:true,si:hu.si,z:hu.z,i:()=>{hu.si();return AUGON?1:0},d:['Es lo que se estudia. La onda que envía el vibrador se refleja en la polea, y a ciertas frecuencias la onda que va y la que vuelve forman una onda estacionaria de gran amplitud: un modo normal.','Modo normal a cámara lenta. Los puntos de un mismo huso oscilan a la vez, y los del huso contiguo, en sentido opuesto. El número de husos es el número de modo, <i>n</i>.']},
  pol:{n:'Polea',p:[PSO,POL],d:'Es el otro extremo fijo de la cuerda, donde se reflejan las ondas. Además dobla la cuerda hacia abajo, para que el peso que cuelga la tense.'},
- pes:{n:'Portapesas y pesa',p:[PEB],d:'Dan a la cuerda la tensión <i>T</i> = <i>mg</i>, con <i>m</i> = 20 g. La tensión interviene en la frecuencia de los modos y hace falta para calcular la densidad lineal de la cuerda.'},
+ pes:{n:'Portapesas y pesa',p:[PEB],d:'Dan a la cuerda la tensión <i>T</i> = <i>mg</i>, con <i>m</i> = 20 g. La tensión interviene en la frecuencia de los modos y hace falta para calcular la densidad lineal de la cuerda. Al acercar el vibrador a la polea bajan, y al alejarlo suben, pero la tensión no cambia.'},
  cin:{n:'Cinta métrica',p:[CTA.K,CTA.H,CTA.T],d:'Mide la longitud <i>L</i> de la cuerda que vibra, del vástago al eje de la polea. De ella dependen las frecuencias de los modos. Al tocarla, el generador se apaga para poder medir.'}},
 L:{
  nod:{a:'cue',sol:true,si:an,n:1,z:par.map(i=>zCaja(-.0085,.0085,-.0090,.0090,-.006,.006,null,nd(i))),t:'Nodo',d:'Punto de la cuerda que no se mueve, porque en él la onda que va y la que vuelve se anulan siempre. Los nodos separan los husos, que hay que contar para saber el número de modo <i>n</i>.'},

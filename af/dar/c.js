@@ -49,7 +49,7 @@ function sesLoad(s,x,f){if(!(x.D>6.8&&x.D<7.2&&x.L>396&&x.L<404&&Math.abs(x.e)<.
 const KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,AN=()=>CAM.aspect>1,YRG=YA+.044,CM=calAqui({esp:.12,open(){if(S.m===0&&S.st===1)recoger()},ir(){if(S.m===0&&S.st===1)recoger()},listo:i=>i===1||D.as&&D.vc>=1&&D.ga<1,P:[
  {in:1,q0:4,a:2.5,b:11,sal:V3(0,-.030,.045),lo:()=>LAB.D,m:()=>MX(XC-LAB.D/2000,YC-.0285,-.0015),v:()=>AN()?[V3(XC+.008,YC+.006,0),Math.max(.205,.165/KV()),-.06,.07]:[V3(XC+.022,YC-.006,0),.108/KV(),-.06,.07]},
  {rg:{g:RGG,rest:()=>RRE,k:'reg'},sal:V3(0,.0,.05),m:()=>MX(X1+mm(S.rx),YRG,.0078),v:()=>AN()?[V3(BX-.030,YA+.050,0),Math.max(.58,.520/KV()),-.05,.13]:[V3(BX,YA+.075,0),.450/KV(),-.05,.13],
-  sl:{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s:.1,f:.1,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Tubo 6 (cm)':'Tubo 1 (cm)',c:()=>V3(i?X6:X1,YRG-.0062,.0078),ancho:.0225,near:.02,far:.024}))}]});
+  sl:{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s:.1,f:.1,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Tubo 6 (cm)':'Tubo 1 (cm)',c:()=>V3(i?X6:X1,YRG-.0062,.0078),ancho:.0285,near:.02,far:.024}))}]});
 function setR(v){v=cl(v,-40,40);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 const medir=i=>CM.ir(i);
 

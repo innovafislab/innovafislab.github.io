@@ -18,8 +18,8 @@ for(const m of MATS)peli(m);mat=(f=>function(...a){return peli(f(...a))})(mat);
 const DESF=.0079; // desenfoque de lo que está muy lejos (radianes): el radio del disco con el que se hizo la imagen del fondo
 const sala=(o={})=>{const t=new THREE.Texture(),u={tFo:{value:t},uFz:{value:new THREE.Vector3((o.az||0)/360,o.k??1,(o.el||0)/68)}};t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
  const m=FON.material;Object.assign(m.uniforms,u);m.fragmentShader='varying vec3 vD;uniform sampler2D tFo;uniform vec3 uFz;'+PEL+`
-// la imagen llega hasta 34° por debajo del horizonte. Más abajo, donde se mira desde arriba, el suelo: su última fila, cada vez más difuminada a lo ancho; si solo se alargara, saldrían rayas que van todas a los pies de la cámara
-vec3 sueF(vec3 c,vec2 q,float y){float a=asin(clamp(-y,-1.,1.));if(a>.50){float e=.04+.46*smoothstep(.50,1.20,a);vec3 s=vec3(0.);for(int i=0;i<16;i++)s+=texture2D(tFo,vec2(q.x+e*(float(i)-7.5)/7.5,.02)).rgb;c=mix(c,s/16.,smoothstep(.50,.62,a));}return c;}
+// la imagen llega hasta 34° por debajo del horizonte. Más abajo, donde se mira desde arriba, el suelo: su última fila, cada vez más difuminada a lo ancho hasta quedar en su color medio; si solo se alargara, saldrían rayas que van todas a los pies de la cámara
+vec3 sueF(vec3 c,vec2 q,float y){float a=asin(clamp(-y,-1.,1.));if(a>.50){float e=.04+.10*smoothstep(.50,.80,a);vec3 s=vec3(0.),m=s;for(int i=0;i<16;i++){s+=texture2D(tFo,vec2(q.x+e*(float(i)-7.5)/7.5,.02)).rgb;m+=texture2D(tFo,vec2((float(i)+.5)/16.,.02)).rgb;}c=mix(mix(c,s/16.,smoothstep(.50,.62,a)),m/16.,smoothstep(.54,.86,a));}return c;}
 void main(){vec3 d=normalize(vD);vec2 q=vec2(atan(d.x,-d.z)*.1591549+.5+uFz.x,asin(clamp(d.y,-1.,1.))*.8425850+.5+uFz.z);vec3 c=texture2D(tFo,q).rgb;c=sueF(c,q,d.y);c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c))*1.6;float l=min(c.r,min(c.g,c.b));c*=1.+3.*smoothstep(1.2,1.6,l);
  if(isOrthographic)c=vec3(.62);
  gl_FragColor=vec4(tonS(c*uFz.y),1.);}`;m.needsUpdate=true;

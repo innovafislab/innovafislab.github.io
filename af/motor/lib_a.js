@@ -50,11 +50,14 @@ float gl1(vec2 p,float g,vec2 a,vec2 b){vec2 c=clamp(p,vec2(.015,.005),vec2(ADV-
 float glyph(vec2 q,float g,vec2 dx,vec2 dy){vec2 a=dx*.5,b=dy*.5;dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,a,b)+gl1(q+dx-dy,g,a,b)+gl1(q-dx+dy,g,a,b)+gl1(q+dx+dy,g,a,b))*.25;return s*(1.75-.75*s);}
 // una cifra suelta: donde q salta de una cifra a otra, lo que cambia de un punto a otro no vale para elegir el nivel
 float glyph(vec2 q,float g){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return glyph(q,g,dx,dy);}
+// en un recuadro, un número que el borde cortaría no se dibuja: aparece cuando cabe entero. a: la mitad de su ancho
+uniform vec4 uIW;float ent(vec2 q,float a,vec2 dx,vec2 dy){float D=dx.x*dy.y-dy.x*dx.y,m=1e3;if(uIW.z<1.||abs(D)<1e-12)return 1.;for(int i=0;i<4;i++){vec2 c=vec2(i<2?-a:a,i==0||i==2?0.:1.)-q,p=gl_FragCoord.xy-uIW.xy+vec2(c.x*dy.y-c.y*dy.x,dx.x*c.y-dx.y*c.x)/D;m=min(m,min(min(p.x,p.y),min(uIW.z-p.x,uIW.w-p.y)));}return clamp(m*1.5,0.,1.);}
 // un número centrado en q = 0. dx, dy: lo que cambia q de un píxel al siguiente; hay que darlas si q salta de un número a otro a mitad de una cifra
-float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||abs(q.y-.5)>.5+max(.15,.5*max(abs(dx.y),abs(dy.y))))return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
+float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||abs(q.y-.5)>.5+max(.15,.5*max(abs(dx.y),abs(dy.y))))return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy)*ent(q,nd*ADV*.5,dx,dy);}
 float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return num(q,k,dx,dy);}
-float cm(vec2 q){vec2 dx=dFdx(q),dy=dFdy(q);return q.y<-.15||q.y>1.15?0.:glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy);}`;
-const uD={tD:{value:DIG}};
+float cm(vec2 q,vec2 dx,vec2 dy){return q.y<-.15||q.y>1.15?0.:(glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy))*ent(q-vec2(ADV,0.),ADV,dx,dy);}
+float cm(vec2 q){return cm(q,dFdx(q),dFdy(q));}`;
+const uD={tD:{value:DIG},uIW:{value:new THREE.Vector4()}}; // uIW: el sitio y el tamaño, en puntos, del recuadro que se está dibujando
 const FONTS=[()=>DIG.draw()]; // lo que hay que volver a dibujar cuando llega la tipografía
 
 /* ================= cifras de siete segmentos ================= */

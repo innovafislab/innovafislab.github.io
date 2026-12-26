@@ -6,7 +6,7 @@ const TX=-.270,RI=.070,RO=.074,YJ=.124,YF=YJ+.030,YO=YF+.022,YT=YO+.448,TL=.420,
 M.bra.color.copy(lin('#cfb069'));M.bra.roughness=.22; // latón, menos amarillo
 const DEP=new Body(SC);labJack(DEP,TX,0,YJ,.170,-.0);DEP.add(lathe([[0,.0003],[.086,.0003],[.088,.0020],[.088,.0150],[.0855,.0175],[.0800,.0175],[.0800,.0300],[.0748,.0300],[.0694,.0300],[.0400,.0300],[0,.0300]],.0010,80),M.wht,MX(TX,YJ,0));DEP.done();
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);glassCyl(LG,RI,RO,YF+.0001,YT);
-const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:43,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:4});LG.add(ESC);
+const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:43,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:9.5,un:3.6});LG.add(ESC);
 const LIQ=aguaCil(LG,RI,YF,YT-.002,{mat:{col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI-.001,YO,0],[1,0,0],.0140,.0098,.0027,'#1d2022']],[[[TX-RO+.004,YF+.014,0],[-1,0,0],.0160,.0085,0,'#b98d2f'],[[TX-RO-.012,YF+.014,0],[-1,0,0],.0200,.0112,0,'#b98d2f'],[[TX-RO-.030,YF+.014,0],[-1,0,0],.0160,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.020,0],[0,1,0],.0140,.0050,0,'#b98d2f'],[[TX-RO-.022,YF+.035,-.006],[0,0,1],.0460,.0040,0,'#cf3a33'],[[TX-RO-.036,YF+.014,0],[-.031,-.009,-.008],.0340,.0062,0,'#a9bcc2']]]),apo:[TX,0,YF,.0800],cf:[.8,.8,.78]}});LIQ.u.uRp.value.set(0,0,.012,-.030);
 /* ================= el tubo fino ================= */
 // Vidrio de 5,4 mm por fuera y 1,4 mm por dentro; por dentro va lleno de agua. Atraviesa la pared con un tapón de goma, del que se saca para medirlo

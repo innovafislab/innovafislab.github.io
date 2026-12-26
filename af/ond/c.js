@@ -26,7 +26,7 @@ function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j
  for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,c=Math.cos(a),s=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let x=1,y=0;for(let j=i;j<i+h;j++){const u=re[j+h]*x-im[j+h]*y,v=re[j+h]*y+im[j+h]*x;re[j+h]=re[j]-u;im[j+h]=im[j]-v;re[j]+=u;im[j]+=v;const q=x*c-y*s;y=x*s+y*c;x=q}}}}
 const DF=FSM/NSM,FMX=1000,NF=FMX/DF;
 function espectro(n=NSM){const re=new Float64Array(NSM),im=new Float64Array(NSM);for(let i=0;i<n;i++)re[i]=G.y[i]*(.5-.5*Math.cos(2*Math.PI*i/n));fft(re,im);G.sp=new Float32Array(NF+1);let m=0,k=0;for(let i=1;i<=NF;i++){const v=Math.hypot(re[i],im[i])/n*4;G.sp[i]=v;if(i*DF>40&&v>m){m=v;k=i}}G.am=m;G.fm=k*DF}
-const vista=()=>{G.vt=[0,2];G.vf=S.t?[400,480]:[200,550];G.ct=G.cf=null};
+const vista=()=>{G.vt=[0,2];G.vf=S.t?[380,480]:[200,550];G.ct=G.cf=null};
 // D.viv: la señal entra en directo; D.tg: tiempo desde el último golpe; D.rec: se ha pedido grabar y se espera a que la ventana de dos segundos esté llena
 const GEN=2.05;
 function directo(){if(!D.viv){G.y=new Float32Array(NSM);for(let i=0;i<NSM;i++)G.y[i]=.0035*gau();G.n=NSM;G.sp=null;G.am=0;G.vt=[0,2];G.ct=G.cf=null;D.viv=true;G.gr=false;sig()}D.tg=0;G.ns=0;G.dirty=true}
