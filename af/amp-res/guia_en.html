@@ -1,0 +1,45 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the electromotive force <i>ε</i> and the internal resistance <i>R</i><sub>i</sub> of a battery. The more current it delivers, the lower the voltage between its terminals; that voltage is measured for different currents and, from how it falls, <i>ε</i> and <i>R</i><sub>i</sub> are obtained.</p>
+<h2>Theory</h2>
+<p>A real battery behaves like an ideal source of electromotive force <i>ε</i> in series with an internal resistance <i>R</i><sub>i</sub>. When it delivers a current <i>I</i>, the voltage between its terminals is lower than <i>ε</i>:</p>
+<div class="eq" data-tex="\Delta V=\varepsilon-I\,R_i" aria-label="Voltage across the terminals of the battery">Δ<i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
+<p>The current is set by the external resistance <i>R</i><sub>e</sub> of the circuit, which here is two rheostats in series:</p>
+<div class="eq" data-tex="I=\dfrac{\varepsilon}{R_i+R_e}" aria-label="Current in the circuit"><i>I</i> = <i>ε</i> / (<i>R</i><sub>i</sub> + <i>R</i><sub>e</sub>)</div>
+<h2>What to do</h2>
+<p>The circuit is set up: the <span class="pp pp1">flat 4.5&nbsp;V battery</span><span class="pp pp2">9&nbsp;V battery</span>, the two rheostats in series and the ammeter, also in series. The voltmeter is in parallel with the battery, clipped to its terminals. The two multimeters are on and measuring: the ammeter on 10&nbsp;A⎓ and the voltmeter on 20&nbsp;V⎓.</p>
+<svg class="esq" viewBox="0 0 350 186" role="img" aria-label="Diagram of the setup: battery with electromotive force and internal resistance, voltmeter in parallel with the battery, and in series the 100 Ω and 10 Ω rheostats and the ammeter">
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+<rect x="8" y="10" width="106" height="166" stroke-dasharray="5 4" stroke-width="1"/>
+<path d="M46 96 V40 H58 M96 40 H172 M46 108 V158 H328 V113 M328 87 V40 H300 M258 40 H238 M196 40 H172 V87 M172 113 V158"/>
+<path d="M28 96 H64"/><path d="M38 106 H54" stroke-width="4.5"/>
+<rect x="58" y="31" width="38" height="18"/><rect x="196" y="31" width="42" height="18"/><rect x="258" y="31" width="42" height="18"/>
+<circle cx="172" cy="100" r="13"/><circle cx="328" cy="100" r="13"/>
+<path d="M201 55 L232 26 M263 55 L294 26"/>
+</g>
+<g fill="currentColor" stroke="none">
+<circle cx="128" cy="40" r="3"/><circle cx="128" cy="158" r="3"/>
+<path d="M235.500 22.800 L226.200 26.400 L231.200 31.800 Z M297.500 22.800 L288.200 26.400 L293.200 31.800 Z M157 40 L147 35.600 V44.400 Z"/>
+<g font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic" font-size="15" text-anchor="middle">
+<text x="15" y="106" text-anchor="start">ε</text><text x="77" y="24">R<tspan font-size="10" dy="3">i</tspan></text><text x="150" y="29">I</text>
+<text x="172" y="105.500">V</text><text x="328" y="105.500">A</text><text x="141" y="105">ΔV</text>
+</g>
+<g font-family="KaTeX_Main,'Times New Roman',serif" font-size="13" text-anchor="middle">
+<text x="217" y="72">100 Ω</text><text x="279" y="72">10 Ω</text><text x="128" y="58" font-size="15">+</text><text x="128" y="148" font-size="15">−</text><text x="61" y="170" font-size="11.500">battery</text>
+</g></g></svg>
+<p>The current is changed with the rheostats: the 100&nbsp;Ω one is for the coarse adjustment and the 10&nbsp;Ω one for the fine adjustment. Move their sliders until the ammeter reads 0.1&nbsp;A and write down <i>I</i> and <i>V</i>. Repeat, raising the current in steps of 0.1&nbsp;A up to 1&nbsp;A.</p>
+<p><b>Result.</b> Plot <i>V</i> against <i>I</i> and fit the straight line. From the fit, obtain <i>ε</i> and <i>R</i><sub>i</sub>.</p>
+<h2>Table of the worksheet <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>I</i></th><th><i>ε</i><sub>I</sub></th><th><i>V</i></th><th><i>ε</i><sub>V</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>I</i> is read on the ammeter, on the 10 A range, and <i>V</i> on the voltmeter, on the 20 V range. The error of each reading is one unit of the last digit of the screen: 0.01 A and 0.01 V.</p>
+<h2>How it is used</h2>
+<p>Rheostats: drag the black slider along the slot, or use its slider in the panel; for fine adjustment, the − and + signs of the panel. The farther the slider is from the terminals, the greater the resistance. The label on the slider says which is the 100&nbsp;Ω one and which the 10&nbsp;Ω one.</p>
+<p>Multimeters: at the start they are already on and measuring; they are switched off and on with the red key. The selector is turned by dragging it or by tapping a number; here the measurements are direct (⎓). RETENER (hold) freezes the reading, with an H on the screen, and LUZ (light) lights it up. The ammeter is connected to the 10&nbsp;A and COM sockets, and the voltmeter, to the V·Ω and COM ones.</p>
+<p>Battery: <span class="pp pp1">the short strip is the + pole and the long one, the −. </span>The selector in the header swaps the flat battery for the 9&nbsp;V one. The rheostats and the multimeters stay as they were.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom, also over an instrument; right button or two fingers to move. With a double click, away from buttons and knobs, you move closer to an instrument, and with another one you go back. The «Voltmeter» and «Ammeter» buttons bring the view closer to each multimeter. The loudspeaker turns the sound on or off.</p>
+<p>With «Show help» on, point at an instrument, or at one of its parts, and a box tells you what it is for in the experiment. On a phone, the first tap explains it and the second one uses the part.</p>
+<p>The orange button shows the current that leaves the + pole of the battery, goes through the two rheostats and the ammeter and returns to the − pole. It moves faster the greater the current is. Hardly any current flows through the wires of the voltmeter, so it is not drawn.</p>
+<p class="note">Twin of the experiment: real battery with internal resistance, slide rheostats and digital multimeters · CC BY-NC-SA 4.0</p>
+</template>

@@ -143,7 +143,7 @@ const AUX=(()=>{let ok=false,ph=0,mP,mS,mB,mG,tP,tS,H,G,fan;const LW=PR.L,VS=[],
    if(CA.c>=0){const r=rumbo(SEC[CA.c].W,0,1,0).dot(rumbo(PRI.W,1,0,0))<0?-1:1;tS.offset.x=.8*kV*s*r;mS.opacity=kV*(.18+.75*ac)}
    for(const [n,g] of[['P1',1],['P2',1],['P3',-1]])COR.set(n,g*kI);COR.anda(true,dt,-c);const v=CA.pl===1&&CA.c>=0?.45*kV:0;COS.set('S1',v);COS.set('S2',-v);COS.anda(v>0,dt,-s)}};return O})();
 function augSync(){AUX.ver();if(!AUGON){COR.anda(false,0);COS.anda(false,0)}invalidate()}
-function reinicio(){const p=S.part;S.e[p]=parteI(p);applyState();mcSync()}
+function reinicio(){S=Object.assign(initState(),{part:S.part});applyState();mcSync()} // las dos partes, como al abrir
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(Array.isArray(x.g)&&x.g.length===2&&x.g.every(v=>n(v,.99,1.01))&&n(x.vn,.0002,.0005)&&n(x.L,.9e-3,1.1e-3)))return;LAB={g:x.g.slice(),vn:x.vn,L:x.L};const o=initState();S={part:s.part===1?1:0,e:o.e.map((d,p)=>{const q=(Array.isArray(s.e)&&s.e[p])||{},v=(k,a,b)=>n(q[k],a,b)?q[k]:d[k],m=(q.m||[]);return {nc:v('nc',-5,5),bo:q.bo!==false,on:q.on!==false,gm:Math.round(v('gm',0,5)),gr:v('gr',1,10),gw:Math.round(v('gw',0,2)),u:v('u',0,10),c:Math.round(v('c',0,6)),b:Math.round(v('b',0,8)),m:[0,1].map(i=>{const t=m[i]||{};return Object.assign({on:t.on!==false,d:podP('az',t.d)?t.d:d.m[i].d},i?{}:{fu:t.fu!==false})})}})}}
 /* ================= piezas que se manejan ================= */
 const detG=()=>{const m=mul(GEN.W,GEN.F),n=rumbo(m,0,0,-1);return [hacia(m,0,.070,-CPQ.D),.52,Math.atan2(n.x,n.z)+.35,.30]};
