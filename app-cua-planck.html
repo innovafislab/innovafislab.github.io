@@ -40,7 +40,7 @@ body.noside main{grid-template-columns:minmax(0,1fr)}body.noside .side{display:n
 .fbtn{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 11px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#17324d;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0000000f}
 .fbtn:hover{background:#fff}.fbtn[hidden]{display:none}.fbtn.warnb{color:var(--warn);border-color:#f1b8b3;background:#fff5f4}.fbtn.tog{background:#fff4e8;border-color:#f5821f;color:#7a3d06}.fbtn.tog:hover{background:#ffe9d2}.fbtn.tog svg{flex:none}.fbtn.tog circle{fill:#f5821f}.fbtn.tog.on{background:#f5821f;border-color:#f5821f;color:#fff}.fbtn.tog.on:hover{background:#ec7612}.fbtn.tog.on circle{fill:#fff}html.dk .fbtn.tog{background:#3a2412;border-color:#f5821f;color:#ffd9b5}html.dk .fbtn.tog.on{background:#f5821f;color:#fff}.fnote{align-self:center;font:500 12px/1.3 Inter,system-ui,sans-serif;color:var(--slate);background:rgba(255,255,255,.9);border-radius:10px;padding:4px 9px}.fnote[hidden]{display:none}html.dk .fnote{background:rgba(20,26,33,.9)}.fnote i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}.fnote i:first-child{margin-left:0}
 html.dk .fbtn{background:var(--bg);color:var(--ink)}
-.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:70}.dlg[hidden]{display:none}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:20}.dlg[hidden]{display:none}
 .dlgc{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px 22px;max-width:420px;margin:16px;box-shadow:0 10px 40px #0004;font-size:16px}
 .dlgc p{margin:0 0 16px}.dlgb{display:flex;gap:10px;justify-content:flex-end}
 .hbtn.pri{background:#1d5fa8;border-color:#1d5fa8;color:#fff}
@@ -212,7 +212,9 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}#ay
 .sim3:has(>[role=alert])::before{content:none!important}
 html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 /* la copia oculta de cada ecuación (la que leen los lectores de pantalla) se queda dentro de la guía: si no, alarga la página y sale una segunda barra */
-.side{position:relative}.side .eq,.side .katex{position:relative}/* si un aparato queda debajo del panel, el panel se aclara para dejarlo ver; al llevar el puntero a él vuelve a su fondo */
+.side{position:relative}.side .eq,.side .katex{position:relative}/* la pregunta de ↺, por encima del panel de mandos */
+.dlg{z-index:70}
+/* si un aparato queda debajo del panel, el panel se aclara para dejarlo ver; al llevar el puntero a él vuelve a su fondo */
 .mctl{transition:background-color .25s}.mctl .mmbtn{transition:opacity .25s}@media (hover:hover){.mctl.velo:not(:hover):not(:focus-within){background:rgba(255,255,255,.46);text-shadow:0 0 2px #fff,0 0 5px #fff}html.dk .mctl.velo:not(:hover):not(:focus-within){background:rgba(22,29,38,.46);text-shadow:0 0 2px #10161d,0 0 5px #10161d}.mctl.velo .mmbtn{text-shadow:none}.mctl.velo:not(:hover):not(:focus-within) .mmbtn{opacity:.72}}
 </style>
 <header><a class="back" href="laboratorios.html#cuantica" aria-label="Volver al Laboratorio de Física Cuántica">←</a><h1>Constante de Planck</h1>
@@ -1239,9 +1241,7 @@ const CU={
  pan:mat('#f1f1ec',.42,0,{grain:.000008,gs:.02,cloud:.2}),                                        // frente, blanco
  neg:mat('#17181a',.42,0,{grain:.000018,gs:.022,cloud:.25,scr:.2}),                               // plástico negro liso
  tap:mat('#7b7c7d',.42,.08,{grain:.000006,gs:.016,cloud:.18,scr:.22}),                           // tapa gris de los mandos
- hol:mat('#3b465c',.62,0,{grain:.000060,gs:.030,cloud:.25,scr:.15,wear:.25,wcol:'#77839b'}),      // goma del polímetro
- ner:mat('#55617c',.62,0,{id:'ner'}),                                                             // y sus nervios
- bla:mat('#e9ebe6',.44,0,{grain:.000020,gs:.022,cloud:.2,scr:.2})};                               // frente del polímetro
+ roj:mat('#9c2f28',.42,0,{grain:.00001,gs:.02,id:'roj'})};                                        // bornes rojos
 // divide los triángulos largos: la luz se calcula en los vértices y una cara grande necesita algunos por dentro
 function cuDiv(P,L){for(let it=0;it<7;it++){const O=[];let ch=false;for(let i=0;i<P.length;i+=9){const a=P.slice(i,i+3),b=P.slice(i+3,i+6),c=P.slice(i+6,i+9),d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]),m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2],k=(d(a,b)>L?1:0)+(d(b,c)>L?2:0)+(d(c,a)>L?4:0),t=(...v)=>{for(const p of v)O.push(p[0],p[1],p[2])};
    if(!k){t(a,b,c);continue}ch=true;const ab=m(a,b),bc=m(b,c),ca=m(c,a);
@@ -1350,61 +1350,11 @@ function nuezGR(B,dz){const N=CU.nuz,b=(x0,x1,y0,y1,z0,z1)=>B.add(rbox(x1-x0,y1-
 CU.lvo=mat('#1d3524',.28,0,{id:'lvo'});CU.lve=mat('#1c5c22',.25,0,{id:'lve',frag:'totalEmissiveRadiance+=vec3(.02,.40,.04);'}); // piloto verde, apagado y encendido
 // rótulo grabado en la mesa, junto a un aparato: qué mide
 const rotMesa=(B,x,z,a,l1,l2,id)=>cuRot(B,.120,.030,16,(c,w,h)=>{const f=(d,q)=>{c.fillStyle=q;cuT(c,l1,w/2,12+d,9.4,'center',700);cuT(c,l2,w/2,23+d,7.6,'center',600)};f(.28,'rgba(255,255,255,.30)');f(0,'rgba(32,36,41,.86)')},'me'+id,MX(x,.0004,z,-Math.PI/2,a));
-/* ----- polímetro digital de 3½ cifras: 95 × 179 × 37 mm, de pie sobre su apoyo ----- */
-// Selector: [símbolo, función, [[rótulo, alcance, unidad, decimales, escala], …]]
-const PDI=(G=>{const n=G.reduce((u,q)=>u+q[2].length,0),k=G.length,st=360/((n-k)+1.6*k),out=[];let an=-(G[0][2].length-1)*st/2;G.forEach(([sym,fn,L],gi)=>{for(const [lab,rg,un,dec,sc] of L){out.push({id:fn+lab,lab,an,fn,rg,un,dec,sc,gi,sym});an+=st}an+=.6*st});out.st=st;return out})
- ([['V','DCV',[['200m',.2,'mV',1,1e3],['2',2,'V',3,1],['20',20,'V',2,1],['200',200,'V',1,1]]],['V~','ACV',[['20',20,'V',2,1],['200',200,'V',1,1]]],['A~','ACA',[['10',10,'A',2,1]]],['A','DCA',[['10',10,'A',2,1]]],['mA','DCA',[['200',.2,'mA',1,1e3],['20',.02,'mA',2,1e3]]],['Ω','OHM',[['200',200,'Ω',1,1],['2k',2e3,'kΩ',3,1e-3]]]]);
-const pdi=id=>PDI.findIndex(p=>p.id===id),PU=.38,PCX=125,PCY=268,PKR=42,PJK=[['10A','10 A',44],['mA','mA',98],['COM','COM',152],['V','V·Ω',206]],PJY=422,PW_=.0950,PH_=.1786,PD_=.0370,PMX=(u,v,z=0)=>MX(mm((u-125)*PU),mm((470-v)*PU),PD_+z);
-// lectura: val en unidades del alcance p (V, A, Ω); null: fuera de escala. Devuelve lo que enseña la pantalla
-function pLee(val,p){const ac=p.fn==='ACV'||p.fn==='ACA'?'AC':p.fn==='OHM'?'':'DC',v=val===null?1e9:val*p.sc,c=Math.round(Math.abs(v)*Math.pow(10,p.dec)),neg=val!==null&&v<0&&c>0&&ac==='DC';if(c>1999)return ['1   ',-1,neg?1:0,ac,p.un].join('|');const s=String(c).padStart(4,'0').split(''),d=3-p.dec;s[0]=s[0]==='1'?'1':' ';for(let i=1;i<d;i++){if(s[i]==='0'&&s.slice(0,i).every(q=>q===' '))s[i]=' ';else break}return [s.join(''),p.dec>0?d:-1,neg?1:0,ac,p.un].join('|')}
-const polPt=(r,a)=>{const t=(a-90)*DEG;return [PCX+r*Math.cos(t),PCY+r*Math.sin(t)]};
-const G_POL=(()=>{const c=(p,a,b,u,v,n=4)=>{const q=p[p.length-1];for(let i=1;i<=n;i++){const t=i/n,s=1-t;p.push([s*s*q[0]+2*s*t*a+t*t*u,s*s*q[1]+2*s*t*b+t*t*v])}},l=(p,x,y)=>{const q=p[p.length-1],n=Math.max(1,Math.round(Math.hypot(x-q[0],y-q[1])/52));for(let i=1;i<=n;i++)p.push([q[0]+(x-q[0])*i/n,q[1]+(y-q[1])*i/n])},p=[[24,2]];
- l(p,226,2);c(p,242,2,245,18);l(p,248,101);c(p,249,119,241,135);l(p,237,162);c(p,234,184,238,205);l(p,244,252);c(p,246,267,244,289);l(p,237,346);c(p,234,363,237,383);l(p,241,431);c(p,243,459,224,466);c(p,216,469,204,469);l(p,44,469);c(p,15,469,11,453);c(p,8,446,9,430);l(p,13,386);c(p,16,364,13,348);l(p,6,289);c(p,3,270,6,253);l(p,13,202);c(p,17,183,13,163);l(p,9,137);c(p,1,119,2,103);l(p,5,20);c(p,6,2,24,2);p.pop();
- const q=(kx,ky)=>p.map(([x,y])=>[(x-125)*PU*kx,(235-y)*PU*ky]).reverse();return {fuera:q(1,1),dentro:q(.905,.950)}})();
-const G_PB={h:null,p:null,a:null};
-function pCara(x){x.save();x.scale(PU,PU);const az='#1d2c4f',ro='#a2301f';x.fillStyle=az;x.textAlign='left';x.font='700 11.5px '+FONT;x.fillText('POLÍMETRO DIGITAL',24,32);x.fillStyle='#5d6878';x.font='600 8px '+FONT;x.fillText('3½ cifras',186,31);
- for(let i=0;i<PDI.length;){const G=PDI.filter(p=>p.gi===PDI[i].gi),p=G[0],cu=p.fn==='ACA'||p.fn==='DCA',c=cu?ro:az,a=p.an-PDI.st*.37,b=G[G.length-1].an+PDI.st*.37,md=(a+b)/2;i+=G.length;x.strokeStyle=cu?'#b77a6c':'#7f8a99';x.lineWidth=1.1;x.beginPath();x.arc(PCX,PCY,91,(a-90)*DEG,(b-90)*DEG);x.stroke();for(const t of[a,b]){x.beginPath();x.moveTo(...polPt(87,t));x.lineTo(...polPt(95,t));x.stroke()}
-  x.save();x.translate(...polPt(100,md));const w=(md%360+360)%360;x.rotate((w>90&&w<270?md+180:md)*DEG);x.fillStyle=c;x.textAlign='center';x.font='700 14px '+FONT;x.fillText(p.fn==='DCV'||p.fn==='DCA'?p.sym+' ⎓':p.sym.replace('~',' ∼'),0,4.8);x.restore()}
- for(const p of PDI){x.strokeStyle=x.fillStyle=p.fn==='ACA'||p.fn==='DCA'?ro:az;x.lineWidth=1.7;x.beginPath();x.moveTo(...polPt(PKR+7,p.an));x.lineTo(...polPt(PKR+14,p.an));x.stroke();x.textAlign='center';x.font='700 14px '+FONT;const v=polPt(74,p.an);x.fillText(p.lab,v[0],v[1]+4.8)}
- x.fillStyle='rgba(54,68,60,.13)';x.beginPath();x.roundRect?x.roundRect(26,381,198,68,6):x.rect(26,381,198,68);x.fill();for(const [j,t,X] of PJK){x.fillStyle=j==='mA'||j==='10A'?ro:az;x.textAlign='center';x.font='700 13.5px '+FONT;x.fillText(t,X,398)}
- x.fillStyle=az;x.font='600 7.4px '+FONT;for(const [t,X] of[['10 A MÁX.',44],['200 mA MÁX.',98],['COMÚN',152],['750 V MÁX.',206]])x.fillText(t,X,446.5);x.restore()}
-// o.col: 'na' naranja, 've' verde o 'am' amarillo, como los de Electromagnetismo (emo_pol.js); sin él, azul marino. [goma, su roce, nervios, frente, selector]
-const polC=(()=>{const T={na:['#c0521b','#eab08e','#ce6730','#ecdccd','#ad4415'],ve:['#27704a','#8fc0a5','#3f8a62','#d5e5d6','#1f6341'],am:['#ca8d14','#efd49a','#d6a236','#ecdfc0','#b5770e']},C={};
- return k=>T[k]?C[k]||(C[k]=(([a,b,c,d,e])=>({hol:mat(a,.60,0,{grain:.000060,gs:.030,cloud:.25,scr:.15,wear:.25,wcol:b}),ner:mat(c,.60,0),bla:mat(d,.44,0,{grain:.000020,gs:.022,cloud:.2,scr:.2}),sel:mat(e,.46,0,{grain:.000020,gs:.022,cloud:.2,scr:.2}),dis:CU.bla,ray:M.wht}))(T[k])):{hol:CU.hol,ner:CU.ner,bla:CU.bla,sel:CU.bla,dis:M.gry,ray:CU.azo}})();
-// Va en su grupo, O.G, que apoya en la mesa por su origen (borde de abajo, en el centro); O.at(x, z, giro) lo coloca. role: rótulo que lleva debajo de la pantalla; lean: cuánto se echa hacia atrás (rad)
-function polim(role,id,o={}){const Q=polC(o.col),ln=o.lean??.52,T=MX(0,0,0,-ln),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G};G_PB.h=G_PB.h||cuExt(G_POL.fuera,PD_-.0012,.0052,3,[],.030,34).translate(0,PH_/2,0);G_PB.p=G_PB.p||cuExt(G_POL.dentro,.0060,.0009,1,[],.022,34).translate(0,PH_/2,PD_-.0060);
- B.push(T);B.add(G_PB.h,Q.hol).add(G_PB.p,Q.bla);
- // la goma lleva nervios en los flancos
- for(const s of[-1,1])for(const [v,u] of[[56,121.8],[67,122.1],[78,122.4],[255,118.8],[266,119],[277,118.7],[405,112.5],[416,113.4]])B.add(cuTaco(.0022,.0019,PD_*.50),Q.ner,MX(s*mm(u*PU),mm((470-v)*PU),PD_*.48));
- // pantalla: marco, y pulsador de encendido
- B.add(rbox(mm(212*PU),mm(92*PU),.0016,.0006,.012),CU.neg,PMX(125,87,.0001)).add(rbox(mm(60*PU),mm(21*PU),.0034,.0009,.01),CU.neg,PMX(54,150,.0010)).add(rbox(mm(66*PU),mm(26*PU),.0010,.0004,.01),M.gry,PMX(54,150,.0001));
- cuRot(B,.0950,.1786,12,pCara,'pol',MX(0,PH_/2,PD_+.00025));rotulo(B,.0216,.0074,16,(x,w,h)=>{x.fillStyle='#e9ecea';x.textAlign='center';x.font='700 4.3px '+FONT;x.fillText('ON / OFF',w/2,5.2)},'polo',PMX(54,150,.0028));
- rotulo(B,.0400,.0090,14,(x,w,h)=>{x.fillStyle='#cfd4cf';x.beginPath();x.roundRect?x.roundRect(.2,.2,w-.4,h-.4,1):x.rect(0,0,w,h);x.fill();x.fillStyle='#22272b';cuT(x,role,w/2,6.4,5.4,'center',700)},'polr'+id,PMX(176,150,.0004));
- for(const [j,,u] of PJK)sockIN(B,PMX(u,PJY,.0002),j==='COM'?CU.neg:CU.roj);
- // espalda: tapa de la pila con su tornillo, placa y apoyo abatible
- B.push(MX(0,0,0,0,Math.PI));B.add(cuExt(cuRR(-31,24,31,126,4,3),.0014,.0005,1,[],.035),CU.neg,MX(0,0,0));for(const [x,y] of[[-29,.012],[29,.012],[-29,.166],[29,.166]])tornC(B,mul(MX(mm(x),y,-.0002),AZ),.0024,'cruz',M.nik,x+y*90);tornC(B,mul(MX(0,.0300,.0013),AZ),.0026,'ran',M.nik,.6);B.pop();B.pop();
- // apoyo: chapa de plástico con ventana, de la bisagra de la espalda a la mesa
- {const yh=.128,a=V3(0,yh,-.0010).applyMatrix4(T),q=V3(0,0,1),b=a.clone().addScaledVector(q,-.052).setY(.0024),d=a.clone().sub(b),l=d.length(),X=V3(1,0,0),Y=d.normalize(),Z=X.clone().cross(Y),R=new THREE.Matrix4().makeBasis(X,Y,Z).setPosition(b);B.add(cuExt(cuRR(-26,-1.6,26,l*1000,3,3),.0032,.0008,1,[cuRR(-17,9,17,l*1000-14,3,3).reverse()],.045),CU.neg,mul(R,MX(0,0,-.0016)))}
- B.done();
- // pantalla de cristal líquido, piloto y selector
- O.D=new Disp(606,246,(x,w,h,s)=>{const on=s!=='off',g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#a9b7a0');g.addColorStop(.3,'#bfcab1');g.addColorStop(1,'#b0bca2');x.fillStyle=g;x.fillRect(0,0,w,h);const [c,dp,ng,ac,un]=on?s.split('|'):['    ',-1,0,'',''],tk='#16211d',X=[66,190,314,438];x.save();for(let i=0;i<4;i++){x.save();x.translate(X[i],38);x.scale(2.9,2.9);seg7(x,0,0,c[i],tk,'rgba(28,46,36,.045)');x.restore()}x.restore();x.fillStyle=tk;if(+dp>=0){x.beginPath();x.arc(X[dp]+91,190,9.5,0,7);x.fill()}if(+ng)x.fillRect(16,106,34,13);x.textAlign='left';x.font='700 34px '+FONT;x.fillText(ac,12,36);x.textAlign='right';x.font='700 44px '+FONT;x.fillText(un,w-12,h-16)});
- O.P=dispMesh(G,mm(202*PU),mm(82*PU),dispMat(O.D.t),mul(T,PMX(125,87,.00115)));O.P.userData.noFit=true;
- O.L=[new Body(G),new Body(G)];O.L.forEach((b,i)=>{ledAt(b,mul(T,PMX(98,150,.0003)),i?LEDV:LEDO,.0017);b.done()});
- O.K=new THREE.Group();const kg=new THREE.Group();kg.applyMatrix4(mul(T,PMX(PCX,PCY,.0004)));G.add(kg);kg.add(O.K);const k=O.KB=new Body(O.K),r=mm(PKR*PU);k.add(lathe([[0,0],[r*1.03,0],[r*1.03,.0014],[r*.96,.0030],[0,.0030]],.0006,44),Q.dis,AZ);
- {const w=r*.40,p=[],n=12,add=(x,y)=>p.push([x*1000,y*1000]);for(let i=0;i<=n;i++){const t=i/n;add(w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}for(let i=1;i<=n;i++){const a=i/n*Math.PI;add(w*Math.cos(a),-r*.16-w*0-r*.72*Math.sin(a))}for(let i=n-1;i>0;i--){const t=i/n;add(-w*(.18+.82*Math.pow(t,.7)),r*(.94-1.10*t))}add(-w*.18,r*.94);k.add(cuExt(p.reverse(),.0090,.00088,3,[],.014,34),Q.sel,MX(0,0,.0026)).add(rbox(.0011,r*.50,.0005,.0001,.01),Q.ray,MX(0,r*.56,.0116))}k.done();
- // superficie que recoge los toques en la escala del selector
- O.R=new THREE.Mesh(new THREE.CircleGeometry(mm(114*PU),48),new THREE.MeshBasicMaterial({visible:false}));O.R.applyMatrix4(mul(T,PMX(PCX,PCY,.0003)));O.R.userData={pick:true,noFit:true};G.add(O.R);
- O.at=(x,z,a)=>{G.position.set(x,0,z);G.rotation.y=a;const M=O.M=mul(MX(x,0,z,0,a),T);O.n=V3(0,0,1).transformDirection(M);O.c=V3().setFromMatrixPosition(mul(M,PMX(PCX,PCY)));O.x=V3(1,0,0).transformDirection(M);O.y=V3(0,1,0).transformDirection(M)};O.at(0,0,0);
- O.ang=p=>{const v=p.clone().sub(O.c);return [Math.atan2(v.dot(O.x),v.dot(O.y))/DEG,v.length()]};
- O.jack=(j,l=0)=>mul(T,PMX(PJK.find(q=>q[0]===j)[2],PJY,.0002+l));
- O.pon=(i,on,s)=>{O.K.rotation.z=-PDI[i].an*DEG;O.L[0].g.visible=!on;O.L[1].g.visible=on;return O.D.set(on?s:'off')};
- O.cerca=(k=1)=>{const p=V3(0,PH_/2,PD_).applyMatrix4(O.M);return [p,.40*k,Math.atan2(O.n.x,O.n.z),Math.asin(O.n.y)-.04]};return O}
-CU.roj=mat('#9c2f28',.42,0,{grain:.00001,gs:.02,id:'roj'});CU.azo=mat('#1d2c4f',.45,0,{id:'azo'});
+/* ----- polímetro digital de mano: el de las demás prácticas (emo_pol.js), de colores; lo pone tfe_polc.js, que va en mods detrás de cua_in.js ----- */
+// PDI: las posiciones del selector, y pdi(id), la de un alcance. polim(rótulo, id, {col}): el aparato, en su grupo, O.G, que apoya en la mesa por su origen (borde de abajo, en el centro); O.at(x, z, giro) lo coloca; O.pon(posición, encendido, lo que enseña); O.jack(borne); O.cerca(): la vista de cerca. pLee(valor, posición): lo que enseña la pantalla. pMando(O, clave, posición, cambiarla, encender): su selector y su tecla
+const PDI=[],pdi=id=>PDI.findIndex(p=>p.id===id);let pLee,polim,pMando;
 // posición del selector más cercana a un ángulo (grados)
 const pCerca=a=>{let b=0,d=1e9;PDI.forEach((p,i)=>{const e=Math.abs(((a-p.an)%360+540)%360-180);if(e<d){d=e;b=i}});return b};
-// lo que se puede hacer con el selector y con el pulsador de encendido de un polímetro O; g(): posición; s(i): la cambia; on(): enciende o apaga; k: su clave
-function pMando(O,k,g,s,on){KEYS[k+'s']={grab(h){const w=O.n.clone().multiplyScalar(h.object===O.R?0:.0105),c=O.c.clone().add(w),pt=()=>{const p=planePt(O.n,c);return p&&p.sub(w)},p=pt();if(!p)return null;let a=O.ang(p)[0],u=PDI[g()].an,mv=false;return {move(){const q=pt();if(!q)return;const b=O.ang(q)[0];let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>1)mv=true;a=b;u+=d;s(pCerca(u))},end(){if(!mv){const [b,r]=O.ang(p);if(r>mm(PKR*PU))unToque(()=>s(pCerca(b)))}}}},dbl:()=>O.cerca()};
- const enT=h=>{const p=h.point.clone().applyMatrix4(O.M.clone().invert()),u=p.x*1000/PU+125,v=470-p.y*1000/PU;return Math.abs(u-54)<34&&Math.abs(v-150)<14};KEYS[k]={dcl:h=>!enT(h),tap(h){if(h&&enT(h))on()},dbl:()=>O.cerca()};tag(O.B,k);tag(O.KB,k+'s');O.P.userData.k=k;O.P.userData.pick=true;O.R.userData.k=k+'s'}
 /* ================= piezas que se mueven sin volver a calcular la luz (prácticas de Cuántica) ================= */
 // La luz de cada punto se calcula una sola vez, al abrir, y las piezas que se mueven ya traen calculada la de los dos sitios entre los que van: al moverse pasa de una a otra, fotograma a fotograma. Su sombra en la mesa es un dibujo aparte, que va con ellas. Así nada llega tarde y mover algo no cuesta nada.
 // f(B, mt): añade las piezas al cuerpo B; mt(material) da el mismo material con la luz de los dos sitios. Devuelve {g: grupo que se mueve, B, casa y otro: los dos sitios (grupos quietos), luz(u): 0, la del primero; 1, la del segundo}
@@ -1586,6 +1536,144 @@ const reoK=(O,k,get,set)=>{tag(O.B,k);tag(O.C,k+'c');const c=()=>V3(0,RE.H*.7,-.
 // los cables no paran los toques: un botón que queda detrás de uno se puede pulsar igual
 const sinTocar=B=>{for(const q of B.casters)q.userData.paso=true};
 pickList=(f=>()=>{f();for(let i=PICK.length-1;i>=0;i--)if(PICK[i].userData.paso)PICK.splice(i,1)})(pickList);
+/* ================= polímetros de colores: los de Electromagnetismo, en las prácticas con el motor de Cuántica ================= */
+// El mismo aparato, tomado de emo_pol.js: su contorno, su frente, sus alcances, sus colores y su pantalla. Aquí se hace con las piezas de cua_aparatos.js, que es como lo ilumina el motor de Cuántica, y sustituye al suyo: polim(), PDI, pLee() y pMando() se usan igual que allí. Va en mods detrás de cua_in.js. Su ayuda, en tfe-stefan/ayu.js
+const tx=(x,t,X,Y,h,al='center',w=600)=>{x.font=w+' '+h+'px '+FONT;x.textAlign=al;x.fillText(t,X,Y)}; // la que espera encontrar emo_pol.js
+/* ================= polímetro digital de mano ================= */
+// Funda de goma de color, frente claro del mismo tono, selector giratorio y cuatro bornes. o.col: 'az' azul, 'am' amarillo, 've' verde, 'na' naranja, 'tu' turquesa; cada polímetro de un montaje lleva el suyo. Tamaño real: 90 × 190 × 40 mm. Reclinado sobre su pata.
+// Marco propio: x, a la derecha; y, hacia arriba por el frente; z = 0, la cara del frente. Origen: borde de abajo, en el centro
+const PO={W:.0900,H:.1900,D:.0390,TH:47*DEG,cx:0,cy:.0930,rk:.0158,ys:.0235,J:{'10A':-.0282,mA:-.0094,COM:.0094,V:.0282}};
+// [símbolo, función, [[rótulo, fondo de escala, unidad, decimales, factor]…]]; en orden de las agujas del reloj, con el primer grupo arriba
+const POD=(()=>{const G=[['V⎓','DCV',[['200m',.2,'mV',1,1e3],['2',2,'V',3,1],['20',20,'V',2,1],['200',200,'V',1,1],['1000',1000,'V',0,1]]],['V∼','ACV',[['2',2,'V',3,1],['20',20,'V',2,1],['200',200,'V',1,1],['750',750,'V',0,1]]],['A∼','ACA',[['10',10,'A',2,1]]],['A⎓','DCA',[['10',10,'A',2,1],['200m',.2,'mA',1,1e3],['20m',.02,'mA',2,1e3],['200µ',2e-4,'µA',1,1e6],['20µ',2e-5,'µA',2,1e6]]],['F','CAP',[['20n',2e-8,'nF',2,1e9],['200µ',2e-4,'µF',1,1e6]]],['Ω','OHM',[['200',200,'Ω',1,1],['20k',2e4,'kΩ',2,1e-3],['2M',2e6,'MΩ',3,1e-6]]]],n=G.reduce((u,q)=>u+q[2].length,0),k=G.length,st=360/(n+.55*k),o=[];let an=-(G[0][2].length-1)*st/2;G.forEach(([sy,fn,L],g)=>{for(const [lab,rg,un,dec,sc] of L){o.push({id:fn+lab,lab,an,fn,rg,un,dec,sc,g,sy});an+=st}an+=.55*st});o.st=st;return o})();
+const podP=id=>POD.find(p=>p.id===id);
+// contorno de la funda: hombros anchos, cintura junto al selector. e: lo que se mete hacia dentro (mm)
+const poCon=e=>{const s=new THREE.Shape(),w=45-e,h=190-e,k=e*.35,P=[[0,e,1],[w-8,e,1],[w-1.5,e+3,0],[w,12,1],[w-.6,44,1],[w-3.4+k,72,1],[w-3.4+k,104,1],[w-.4,132,1],[w,150,1],[w,h-13,1],[w-1.5,h-3.5,0],[w-12,h,1],[0,h,1]],A=P.concat(P.slice(1,-1).reverse().map(q=>[-q[0],q[1],q[2]])).map(q=>V3(q[0],q[1],0)),c=new THREE.CatmullRomCurve3(A,true,'centripetal').getPoints(104);c.forEach((q,i)=>i?s.lineTo(mm(q.x),mm(q.y)):s.moveTo(mm(q.x),mm(q.y)));return s};
+// [funda, roce de la funda, frente, selector, su base]
+const POCO={az:['#2b5c9e','#7f9fc8','#dfe9f4','#2a5690'],am:['#dd9f1c','#efcf88','#f8edcf','#c78812'],ve:['#37855a','#8fc0a5','#dfeee2','#2d724c'],na:['#d65c27','#eeb394','#f9e6d8','#bb4c1b'],tu:['#2a8b95','#8cc6ca','#dcefef','#20767f']},
+ poMt=(()=>{const C={};return k=>C[k]||(C[k]=(c=>({fun:mat(c[0],.56,0,{grain:.000060,gs:.016,cloud:.24,scr:.18,wear:.25,wcol:c[1],id:'pof'}),sel:mat(c[3],.42,0,{grain:.000018,gs:.020,cloud:.2,scr:.16,id:'pos'}),car:mat(c[2],.50,0,{map:poCara,grain:.000012,gs:.02,cloud:.18,scr:.14,id:'poca'})}))(POCO[k]||POCO.az))})(),
+ poCue=mat('#5d656b',.46,0,{grain:.000030,gs:.020,cloud:.2,scr:.2,id:'poc'}),poMar=mat('#3a4248',.42,0,{grain:.000020,gs:.020,cloud:.2,scr:.14,id:'pom'}),poBas=mat('#f3f4f2',.40,0,{grain:.000014,gs:.020,cloud:.2,scr:.12,id:'pob'});
+// la tinta del frente, sobre blanco: el color de cada frente lo pone su material. Cada función tiene su color, en el arco y en los alcances
+const POT={DCV:'#1d4f9e',ACV:'#1d4f9e',ACA:'#c2410c',DCA:'#c2410c',CAP:'#6b3fa0',OHM:'#1c7a45'};
+const poCara=(()=>{const K=11,w=82,h=182,f=(x,W,H)=>{x.setTransform(K,0,0,K,0,0);x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.setTransform(K,0,0,K,w/2*K,(h+4)*K); // origen: el del aparato; y hacia arriba con signo cambiado
+  const ti='#25323c',or=POT.DCA,Y=v=>-v,T=(t,a,b,s,al,c=ti,q=700)=>{x.fillStyle=c;tx(x,t,a,Y(b),s,al,q)};T('POLÍMETRO DIGITAL',-36.5,177.0,3.5,'left');T('2000 CUENTAS',36.5,177.2,2.3,'right','#5c6a74',600);
+  x.strokeStyle='#8c9aa3';x.lineWidth=.25;x.beginPath();x.moveTo(-36.5,Y(174.6));x.lineTo(36.5,Y(174.6));x.stroke();
+  T('ENCENDIDO',-25.6,129.0,2.3,'left',ti,600);
+  // selector: raya, alcance y arco de cada función, con su símbolo; detrás, un sector suave de su color
+  const cy=PO.cy*1000,q=(r,a)=>[r*Math.sin(a*DEG),Y(cy+r*Math.cos(a*DEG))],gr=[];for(const p of POD){(gr[p.g]=gr[p.g]||[]).push(p)}
+  for(const G of gr){const a0=G[0].an-POD.st*.46,a1=G[G.length-1].an+POD.st*.46,c=POT[G[0].fn],m=(a0+a1)/2,wr=((m%360)+360)%360;x.fillStyle=c;x.globalAlpha=.13;x.beginPath();x.arc(0,Y(cy),28.6,(a0-90)*DEG,(a1-90)*DEG);x.arc(0,Y(cy),17.0,(a1-90)*DEG,(a0-90)*DEG,true);x.closePath();x.fill();x.globalAlpha=1;
+   x.strokeStyle=c;x.lineWidth=.85;x.beginPath();x.arc(0,Y(cy),29.0,(a0-90)*DEG,(a1-90)*DEG);x.stroke();const s=G[0].sy,[a,b]=q(32.6,m);x.save();x.translate(a,b);x.rotate((wr>90&&wr<270?m+180:m)*DEG);x.fillStyle=c;tx(x,s,0,1.35,4.3,'center',700);x.restore()}
+  for(const p of POD){x.strokeStyle=ti;x.lineWidth=.45;x.beginPath();x.moveTo(...q(17.4,p.an));x.lineTo(...q(19.6,p.an));x.stroke();const [a,b]=q(24.5,p.an);x.fillStyle=ti;tx(x,p.lab,a,b+.95,p.lab.length>3?2.15:p.lab.length>2?2.6:2.9,'center',700)}
+  // bornes
+  const yj=PO.ys*1000;for(const [j,t,b] of[['10A','10 A','máx. 10 A'],['mA','mA','máx. 200 mA'],['COM','COM','común'],['V','V·Ω·F','máx. 1000 V']]){const X=PO.J[j]*1000,c=j==='10A'||j==='mA'?or:ti;T(t,X,yj+11.0,3.2,'center',c);T(b,X,yj-12.8,1.85,'center','#4d5a64',600)}
+  x.strokeStyle='#7d8b95';x.lineWidth=.25;x.beginPath();x.moveTo(PO.J.COM*1000,Y(yj-14.6));x.lineTo(PO.J.COM*1000,Y(yj-15.8));x.lineTo(PO.J.V*1000,Y(yj-15.8));x.lineTo(PO.J.V*1000,Y(yj-14.6));x.stroke();x.setTransform(1,0,0,1,0,0)};
+ const t=canvasTex(w*K,h*K,f);t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{f(t.image.getContext('2d'));t.needsUpdate=true});return t})();
+// lectura: v, valor real en la unidad base (null: fuera de alcance o abierto); p, posición del selector → «signo|cifras|punto|AC o DC|unidad»
+function polL(v,p){const al=p.fn==='ACV'||p.fn==='ACA'?'AC':p.fn==='DCV'||p.fn==='DCA'?'DC':'',fu='|1   |-1|'+al+'|'+p.un;if(v===null||!isFinite(v))return fu;const u=v*p.sc,n=Math.round(Math.abs(u)*10**p.dec);if(n>1999)return (u<0&&al==='DC'?'-':'')+fu;const s=String(n).padStart(4,'0').split(''),dp=p.dec?3-p.dec:-1;for(let i=0;i<(p.dec?dp:3);i++){if(s[i]==='0')s[i]=' ';else break}return (u<0&&n>0&&al==='DC'?'-':'')+'|'+s.join('')+'|'+dp+'|'+al+'|'+p.un}
+const poLCD=()=>new Disp(640,272,(x,w,h,s)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#87927b');g.addColorStop(.12,'#959f88');g.addColorStop(1,'#9da78f');x.fillStyle=g;x.fillRect(0,0,w,h);if(s==='off'){for(let i=0;i<4;i++){x.save();x.translate(103+i*128,46);x.scale(2.72,2.72);seg7(x,0,0,' ','#000','rgba(26,35,32,.030)');x.restore()}return}
+ const [sg,c,dp,ac,un]=s.split('|'),k=2.72;for(let i=0;i<4;i++){x.save();x.translate(103+i*128,46);x.scale(k,k);seg7(x,0,0,c[i],lcdInk,'rgba(26,35,32,.050)');x.restore()}x.fillStyle=lcdInk;if(+dp>=0){x.beginPath();x.arc(103+dp*128+87,46+52*k+4,8.8,0,7);x.fill()}if(sg)x.fillRect(34,112,46,11);x.textBaseline='alphabetic';x.textAlign='left';x.font='700 34px '+FONT;x.fillText(ac,26,58);x.textAlign='right';x.font='700 40px '+FONT;x.fillText(un,w-18,h-16)});
+// o: x, z (borde de abajo sobre la mesa), a (giro), k (clave de la pieza), pos (posición del selector). O.J(j): hembrilla del borne j; O.lee(v): valor que le llega
+const G_POF=(()=>{const b=.0044;return crease(new THREE.ExtrudeGeometry(poCon(0),{depth:PO.D-.0030-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3}).translate(0,0,b-PO.D),40)})(),G_POA=(()=>{const s=poCon(0),b=.0012;s.holes.push(poCon(3.6));return crease(new THREE.ExtrudeGeometry(s,{depth:.0085-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:2}).translate(0,0,b-.0067),40)})(),G_POC=(()=>{const g=new THREE.ShapeGeometry(poCon(3.2)),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,(p.getX(i)*1000+41)/82,(p.getY(i)*1000-4)/182);return g})();
+function polimetro(o){const D0=PO.D,r=.0044,th=PO.TH,y0=r-r*Math.cos(th)+(D0-r)*Math.sin(th)+.0002,F=mul(MX(0,y0,0),MX(0,0,0,-th)),O=apa(o.k),B=new Cuerpo(O.g),L=poLCD(),I=new THREE.Matrix4(),Q=poMt(o.col||'az');O.col=(POCO[o.col]||POCO.az)[0];L.dom=()=>{const e=Disp.prototype.dom.call(L);e.style.boxShadow='0 0 0 3px '+O.col+',0 0 0 4px rgba(20,30,45,.28),0 3px 9px rgba(20,30,45,.18)';return e}; // la lectura ampliada lleva el color de su aparato
+Object.assign(O,{B,M:F.clone(),L,o,n:V3(0,0,1),pos:o.pos,F});O.re.push(()=>{O.M.copy(mul(O.W,F));O.n=rumbo(O.M,0,0,1);if(I.invert)I.copy(O.M).invert();else I.getInverse(O.M)});B.push(F);
+ B.add(G_POF,Q.fun).add(G_POA,Q.fun).add(G_POC,Q.car,MX(0,0,-.0004));
+ // nervios de la funda, a los lados
+ for(const s of[-1,1])for(const [y,w] of[[.150,.0447],[.156,.0448],[.162,.0448],[.168,.0447],[.0790,.0414],[.0850,.0413],[.0910,.0413],[.0970,.0414],[.0180,.0447],[.0240,.0447],[.0300,.0446]])B.add(rbox(.0024,.0026,.0220,.0009,.02),Q.fun,MX(s*w,y,-.0190));
+ // ventana: marco negro, pantalla y su cristal
+ B.add(crease(new THREE.ExtrudeGeometry((()=>{const s=rrS(new THREE.Shape(),-.0370,.1330,.0370,.1722,.0040);s.holes.push(rrS(new THREE.Path(),-.0336,.1364,.0336,.1688,.0020));return s})(),{depth:.0008,bevelEnabled:true,bevelThickness:.0006,bevelSize:.0006,bevelOffset:-.0006,bevelSegments:2,curveSegments:6}),40),poMar,MX(0,0,-.0004));
+ const pm=mat('#ffffff',.30,0,{map:L.t,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1,nocast:true,dust:.03,id:'polcd'});B.add(new THREE.PlaneGeometry(.0676,.0328),pm,MX(0,.1526,.0001));
+ // interruptor y tornillo; hembrillas
+ vivaE(B,{n:'on',t:'tec',m:MX(-.0320,.1298,.0006),w:.0110,h:.0062,z:.0014,c:.0009,fija:1,x0:1,f:x=>O.apaga(!x)},()=>B.add(rbox(.0110,.0062,.0026,.0010,.006,2),mat('#e2452c',.42,0,{cloud:.2,id:'popw'}),MX(-.0320,.1298,.0006)));
+ for(const [j,x] of Object.entries(PO.J)){const m=MX(x,PO.ys,-.0002);B.add(ring(.0040,.0080,-.0004,.0012,.0005,34),j==='COM'?M.pla:SKC.r,mul(m,AZ)).add(ring(.0021,.0041,-.0010,.0008,.0003,24),M.pla,mul(m,AZ)).add(lathe([[.0022,.0003],[0,.0003]],.0001,16),M.blk2,mul(m,AZ))}
+ // clavijas puestas en sus bornes: o.cl = {borne: [color, hacia dónde sale el cable]}
+ // o.quita: van aparte, en O.cb, porque a veces no están
+ O.cl={};{let q=B;if(o.quita){O.cb=new THREE.Group();O.g.add(O.cb);q=O.CB=new Cuerpo(O.cb);q.push(F)}for(const [j,[c,a]] of Object.entries(o.cl||{}))O.cl[j]=enM(F,clav(q,MX(PO.J[j],PO.ys,.0008),c,a));if(o.quita){q.pop();q.done()}}
+ // espalda: tapa con tornillos, pata y placa
+ const zb=-D0;B.add(rbox(.0560,.1500,.0016,.0007,.02),poCue,MX(0,.0930,zb-.0002));for(const s of[-1,1])for(const y of[.0260,.1590])tornC(B,mul(MX(s*.0210,y,zb-.0008),MX(0,0,0,-Math.PI/2)),.0022,'cruz',M.nik,s+y*20);
+ // rótulo de detrás: sin tierra, que un aparato de pila no lleva; con el doble cuadrado del doble aislamiento
+ rotulo(B,.0420,.0260,12,(x,w,h)=>{x.fillStyle='#b9bcbd';x.beginPath();x.roundRect?x.roundRect(.2,.2,w-.4,h-.4,1.2):x.rect(.2,.2,w-.4,h-.4);x.fill();x.fillStyle=x.strokeStyle='#23272b';x.lineWidth=.18;x.strokeRect(1.4,1.4,w-2.8,h-2.8);x.textBaseline='alphabetic';x.textAlign='left';['Polímetro digital','Fusibles: F 0,2 A y 10 A','Pila de 9 V'].forEach((t,i)=>{x.font=(i?'500 2.9px ':'700 3.7px ')+FONT;x.fillText(t,3.6,7+i*5.1)});x.lineWidth=.42;x.strokeRect(w-10.4,h-9.6,6,6);x.strokeRect(w-9.2,h-8.4,3.6,3.6)},'po',mul(MX(0,.0520,zb-.0011),MX(0,0,0,0,Math.PI)));
+ // pata: de la bisagra a la mesa. o.tumb: va aparte, porque a veces el polímetro se deja tumbado en la mesa, con la pata plegada
+ {let q=B;if(o.tumb){O.pa=new THREE.Group();O.g.add(O.pa);q=new Cuerpo(O.pa)}const yh=.1330,h=hacia(F,0,yh,zb-.0030),Lp=.0930,wl=h.y-.0016,z=Math.sqrt(Math.max(1e-6,Lp*Lp-wl*wl)),dz=V3(0,0,-1),e=h.clone().addScaledVector(dz,z);e.y=-.00025;const u=e.clone().sub(h).normalize(),x=rumbo(F,1,0,0),n=x.clone().cross(u),m=new THREE.Matrix4().makeBasis(x,u,n);m.setPosition(h.clone().add(e).multiplyScalar(.5));B.pop();
+  for(const s of[-1,1])q.add(rbox(.0070,Lp,.0030,.0012,.02),poCue,mul(m,MX(s*.0210,0,0)));q.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(m,MX(0,Lp/2-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(m,MX(0,-Lp/2+.0050,0)));B.push(F);if(o.tumb)q.done()}
+ B.pop();B.done();O.P=B.g.children.find(q=>q.material===pm);
+ // selector
+ const g0=new THREE.Group(),g=new THREE.Group();O.g.add(g0);g0.applyMatrix4(mul(F,MX(PO.cx,PO.cy,-.0003)));g0.add(g);const S=new Cuerpo(g),rk=PO.rk;S.add(lathe([[0,0],[rk,0],[rk,.0016],[rk-.0010,.0030],[0,.0030]],.0007,64),poBas,AZ).add(lathe([[0,.0028],[rk-.0022,.0028],[rk-.0030,.0056],[0,.0056]],.0008,64),Q.sel,AZ);
+ {const s=new THREE.Shape(),a=.0040,L1=rk-.0014;s.moveTo(-a,-L1+.003);s.quadraticCurveTo(-a,-L1,0,-L1);s.quadraticCurveTo(a,-L1,a,-L1+.003);s.quadraticCurveTo(a*.70,0,a*.86,L1-.0040);s.lineTo(0,L1+.0008);s.lineTo(-a*.86,L1-.0040);s.quadraticCurveTo(-a*.70,0,-a,-L1+.003);const b=.0012;S.add(crease(new THREE.ExtrudeGeometry(s,{depth:.0082-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:3,curveSegments:10}).translate(0,0,.0046+b),40),Q.sel).add(rbox(.0011,.0085,.0006,.0002,.01),o.col==='am'?poMar:M.wht,MX(0,rk-.0068,.0128))}
+ S.done();O.S=S;O.gs=g;O.J=j=>mul(F,MX(PO.J[j],PO.ys,.0008));
+ // el valor se refresca unas tres veces por segundo, como en un polímetro de verdad (O.ms, si el tiempo del montaje va más deprisa)
+ let t0=0,ul='',pd=0,vl=null;O.set=id=>{O.pos=id;const p=podP(id);g.rotation.z=-p.an*DEG;t0=0;O.lee(vl)};O.lee=v=>{vl=v;const p=podP(O.pos),s=O.off?'off':polL(v,p);if(s===L.s){clearTimeout(pd);pd=0;return false}const now=performance.now(),q=s.split('|').slice(3).join();const ms=O.ms||330;if(q===ul&&now-t0<ms){if(!pd)pd=setTimeout(()=>{pd=0;if(O.lee(vl))refresca()},ms+5-(now-t0));return false}ul=q;t0=now;clearTimeout(pd);pd=0;return L.set(s)};
+ // con su tecla roja se apaga la pantalla
+ O.apaga=v=>{O.off=!!v;t0=0;O.lee(vl);refresca()};
+ // dónde cae un punto del frente, respecto del selector: ángulo (grados, 0 arriba) y distancia
+ O.ang=p=>{const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x-PO.cx,q.y-PO.cy)/DEG,Math.hypot(q.x-PO.cx,q.y-PO.cy)]};
+ // O.tumba(v): tumbado (true) o apoyado en su pata; vale desde la siguiente vez que se coloca
+ if(o.tumb){const si=O.sit,g1=O.g,q=Math.PI/2-th;let fl=false;g1.rotation.order='YXZ';O.tumba=v=>{fl=!!v;O.pa.visible=!fl};O.sit=(x,z,a=0,y=0)=>{g1.rotation.x=fl?-q:0;const s=fl?y0*Math.sin(q):0;return si(x+s*Math.sin(a),z+s*Math.cos(a),a,fl?y+D0+.0022-y0*Math.cos(q):y)}}
+ O.vista=(k=1)=>{const e=Math.min(1.30,Math.asin(Math.min(1,O.n.y))),d=(TALL?PO.H*1.10:PO.H*1.12)/(2*Math.tan(CAM.fov*DEG/2))*k,dw=PO.W*1.12/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect);return [hacia(O.M,0,PO.H/2,0),Math.max(d,dw),O.n.y>.99?O.g.rotation.y:Math.atan2(O.n.x,O.n.z),e]};
+ if(o.x!==undefined)O.sit(o.x,o.z,o.a||0);return O}
+// alcance más cercano a un ángulo, y mandos: arrastrar, rueda, tocar un número, doble clic
+const podA=a=>POD.reduce((b,p)=>{const d=Math.abs(((a-p.an)%360+540)%360-180);return d<b[0]?[d,p]:b},[1e9,null])[1];
+function polK(O,set){tag(O.B,O.k);if(O.CB)tag(O.CB,O.k);tag(O.S,O.k+'s');O.P.userData={k:O.k,pick:true,noFit:true};const dbl=()=>O.vista(),gir={grab(h){const p=planePt(O.n,h.point);if(!p)return null;let a=O.ang(p)[0],s=podP(O.pos).an,mv=0;return {move(){const q=planePt(O.n,h.point);if(!q)return;const b=O.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s+=d;mv+=Math.abs(d);if(mv>2)set(podA(s).id)}}},tap(h){const [a,d]=O.ang(h.point);if(d>PO.rk*.9)set(podA(a).id)},dbl};
+ KEYS[O.k+'s']=gir;KEYS[O.k]={dbl};const m=new THREE.Mesh(new THREE.CircleGeometry(.0355,40),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(mul(O.F,MX(PO.cx,PO.cy,.0030)));m.userData={pick:true,k:O.k+'s',noFit:true};O.g.add(m)}
+/* ----- botones de los polímetros en el panel: acercan la vista al aparato, para girar su selector; otro toque la devuelve. Al lado del nombre, su alcance ----- */
+function polB(L,x){mcActs(L.map(([t,o])=>({h:()=>{const p=podP(o.pos);return '<span>'+t+' <small>'+p.sy+' '+p.lab+'</small></span>'},on(){if(WIN)WIN.hide();const v=o.vista();zoomTo(o.k,...v)}})).concat(x?[x]:[]))}
+// La película del motor de Cuántica aclara más los colores que la de Electromagnetismo: con estos, en pantalla quedan como allí. Y el rojo de los bornes y de la tecla, igual
+Object.assign(POCO,{am:['#e6871f','#efcf88','#d6ba90','#e28425'],ve:['#3d6c4d','#8fc0a5','#afd7b9','#346247'],na:['#c64d31','#eeb394','#d5a794','#b25130']});
+const PCB=mat('#74221e',.42,0,{grain:.000018,gs:.022,cloud:.25,scr:.2,id:'pcb'}),PCT=mat('#fb3f28',.42,0,{cloud:.2,id:'popw'});
+// Los alcances: primero, los que tenía el de Cuántica y en su mismo orden, para que valga lo que se guardó en la sesión; después, los demás. Los de µA van por el mismo borne que los de mA, y por eso llevan su mismo nombre: el circuito los trata igual, y la lectura no cabe. al: el alcance, como se dice
+{const L=['DCV200m','DCV2','DCV20','DCV200','ACV20','ACV200','ACA10','DCA10','DCA200m','DCA20m','OHM200','OHM20k'],Q=POD.slice().sort((a,b)=>{const i=L.indexOf(a.id),j=L.indexOf(b.id);return (i<0?99:i)-(j<0?99:j)});
+ PDI.length=0;for(const p of Q)PDI.push(Object.assign({},p,{id:p.fn==='DCA'?p.id.replace(/[mµ]$/,''):p.id,sym:p.sy[0],al:p.lab.replace(/[a-zµM]$/,'')+' '+p.un+(p.fn[0]==='D'?' ⎓':p.fn[0]==='A'?' ∼':'')}))}
+// en capacidad no hay nada que medir: el circuito tiene tensión
+pLee=(v,p)=>polL(p.fn==='CAP'?null:v,p);
+// en los botones del panel, el alcance de cada uno
+mcActs=(f=>L=>f(L.map((o,i)=>o.h&&/<small>/.test(o.h())?Object.assign({},o,{h:()=>o.h().replace(/<small>.*<\/small>/,'<small>'+PDI[DIA(i)].al+'</small>')}):o)))(mcActs);
+const PCF=(()=>{const D=PO.D,
+ // los contornos, en mm: el de fuera, el del frente, el de dentro del borde y otro más adentro. De los puntos que da poCon() se dejan los mismos en los cuatro: se quitan los que se apartan menos de 0,025 mm de la recta entre sus vecinos, sin dejar tramos de más de 8 mm
+ C=(()=>{const G=[0,3.2,3.6,8].map(e=>poCon(e).getPoints().map(q=>[q.x*1000,q.y*1000]).slice(0,-1)),n=G[0].length,sim=(a,b)=>{let m=0,k=-1;for(const P of G){const A=P[a],B=P[b%n],l=Math.hypot(B[0]-A[0],B[1]-A[1])||1;for(let i=a+1;i<b;i++){const d=Math.abs((B[0]-A[0])*(P[i][1]-A[1])-(B[1]-A[1])*(P[i][0]-A[0]))/l;if(d>m){m=d;k=i}}}return m>.025?[...sim(a,k),...sim(k,b)]:[a]},parte=(a,b)=>b-a>1&&Math.hypot(G[0][a][0]-G[0][b%n][0],G[0][a][1]-G[0][b%n][1])>8?[...parte(a,a+b>>1),...parte(a+b>>1,b)]:[a],K=[...sim(0,n>>1),...sim(n>>1,n)].flatMap((a,i,k)=>parte(a,i+1<k.length?k[i+1]:n));return G.map(P=>K.map(i=>P[i]))})(),
+ // el borde: su perfil, barrido entre el contorno de fuera (A) y el de dentro (B). Empieza bajo la funda y acaba bajo el frente. f: hacia dónde mira cada punto del perfil (grados: 0, afuera; 90, al frente; 180, adentro)
+ borde=(A,B)=>{const n=A.length,P=[],N=[],I=[],L=[0,0,0,30,60,90,90,120,150,180,180],m=L.length;for(let i=0;i<=n;i++){const q=i%n,[x,y]=A[q],a=A[(q+n-1)%n],b=A[(q+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[1]-a[1])/l,v=(a[0]-b[0])/l,X=B[q][0]-x,Y=B[q][1]-y,W=Math.hypot(X,Y),r=Math.min(1.2,W/2-.05);
+   L.forEach((f,j)=>{const c=Math.cos(f*DEG),s=Math.sin(f*DEG),e=j?j<6?r*(1-c):W-r*(1+c):.08,z=j===0?-8.4:j===1?-7.45:j===m-1?-1:1.8-r+r*s;P.push((x+X*e/W)/1000,(y+Y*e/W)/1000,D+z/1000);N.push(u*c,v*c,s)});if(i<n)for(let j=0;j<m-1;j++){const k=i*m+j;I.push(k,k+m,k+m+1,k,k+m+1,k+1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));g.setIndex(I);return g},
+ // el frente: junto al borde, tiras a su paso, para que su sombra salga lisa; por dentro, celdas de 8 mm
+ cara=(A,B)=>{const n=A.length,V=[],I=[],U=B.map(p=>[p[0]/1000,p[1]/1000]),T=THREE.ShapeUtils.triangulateShape(U.map(p=>new THREE.Vector2(...p)),[]).map(([a,b,c])=>(U[b][0]-U[a][0])*(U[c][1]-U[a][1])<(U[b][1]-U[a][1])*(U[c][0]-U[a][0])?[a,c,b]:[a,b,c]);
+  for(const t of[0,.2,.55,1])A.forEach((a,i)=>V.push([0,1].map(k=>(a[k]+(B[i][k]-a[k])*t)/1000)));for(let j=0;j<3;j++)for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;I.push(a,b,b+n,a,b+n,a+n)}for(const q of cuMalla(U,T,.008))for(const k of q)I.push(3*n+k);V.push(...U.slice(n));
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V.flatMap(p=>[p[0],p[1],D-.0004]),3));g.setAttribute('normal',new THREE.Float32BufferAttribute(V.flatMap(()=>[0,0,1]),3));g.setAttribute('uv',new THREE.Float32BufferAttribute(V.flatMap(p=>[(p[0]*1000+41)/82,(p[1]*1000-4)/182]),2));g.setIndex(I);return g};
+ const s=new THREE.Shape(),w=.0040,l=PO.rk-.0014;s.moveTo(-w,-l+.003);s.quadraticCurveTo(-w,-l,0,-l);s.quadraticCurveTo(w,-l,w,-l+.003);s.quadraticCurveTo(w*.70,0,w*.86,l-.0040);s.lineTo(0,l+.0008);s.lineTo(-w*.86,l-.0040);s.quadraticCurveTo(-w*.70,0,-w,-l+.003);const q=s.getPoints(8).map(q=>[q.x*1000,q.y*1000]);q.pop();
+ return {f:cuExt(C[0],D-.0030,.0044,3,[],.030,34),a:borde(C[0],C[2]),c:cara(C[1],C[3]),k:cuExt(q,.0082,.0012,3,[],.014,40).translate(0,0,.0046),m:cuExt(cuRR(-37,133,37,172.2,4,5),.0016,.0006,2,[cuRR(-33.6,136.4,33.6,168.8,2,3).reverse()],.022).translate(0,0,D-.0004)}})();
+// o.col: su color, 'am' amarillo, 've' verde o 'na' naranja; o.lean: cuánto se echa hacia atrás (rad). El origen: borde de abajo de la espalda, en el centro; T: su marco, con y hacia arriba por el frente y z hacia fuera
+polim=(role,id,o={})=>{const D=PO.D,ln=o.lean??.52,T=mul(MX(0,.0002-.0044*(Math.cos(ln)+Math.sin(ln)-1),0),MX(0,0,0,-ln)),G=new THREE.Group();SC.add(G);const B=new Body(G),O={B,T,G},Q=poMt(o.col||'az'),am=o.col==='am';
+ B.push(T);B.add(PCF.f,Q.fun).add(PCF.a,Q.fun).add(PCF.c,Q.car);
+ // nervios de la funda, a los lados
+ for(const s of[-1,1])for(const [y,w] of[[.150,.0447],[.156,.0448],[.162,.0448],[.168,.0447],[.0790,.0414],[.0850,.0413],[.0910,.0413],[.0970,.0414],[.0180,.0447],[.0240,.0447],[.0300,.0446]])B.add(rbox(.0024,.0026,.0220,.0009,.02),Q.fun,MX(s*w,y,D-.0190));
+ // marco de la pantalla, tecla de encendido y bornes
+ B.add(PCF.m,poMar).add(rbox(.0110,.0062,.0026,.0010,.006,2),PCT,MX(-.0320,.1298,D+.0006));
+ for(const [j,x] of Object.entries(PO.J)){const m=mul(MX(x,PO.ys,D-.0002),AZ);B.add(aroIN(.0040,.0080,-.0004,.0012,.0005,34),j==='COM'?CU.neg:PCB,m).add(aroIN(.0021,.0041,-.0010,.0008,.0003,20),CU.neg,m).add(discoIN(.0045,.0003,16),M.blk2,m)}
+ // etiqueta con lo que mide
+ rotulo(B,.0336,.0070,16,(x,w,h)=>{x.fillStyle='#f4f5f1';x.beginPath();x.roundRect?x.roundRect(.15,.15,w-.3,h-.3,.7):x.rect(0,0,w,h);x.fill();x.strokeStyle='rgba(40,48,54,.45)';x.lineWidth=.18;x.stroke();x.fillStyle='#20262b';cuT(x,role,w/2,5.15,4.6,'center',700)},'polr'+id,MX(.0212,.1287,D-.0002));
+ // espalda: tapa con tornillos y placa
+ B.push(MX(0,0,0,0,Math.PI));B.add(rbox(.0560,.1500,.0016,.0007,.02),poCue,MX(0,.0930,.0002));for(const s of[-1,1])for(const y of[.0260,.1590]){const m=MX(s*.0210,y,.0008,0,0,s+y*20);B.add(lathe([[.0022,-.0002],[.0022,.0006],[0,.0010]],.0003,18),M.nik,mul(m,AZ));for(const a of[0,Math.PI/2])B.add(cuTaco(.0026,.0005,.0003),M.blk2,mul(m,MX(0,0,.0009,0,0,a)))}
+ rotulo(B,.0420,.0260,12,(x,w,h)=>{x.fillStyle='#b9bcbd';x.beginPath();x.roundRect?x.roundRect(.2,.2,w-.4,h-.4,1.2):x.rect(.2,.2,w-.4,h-.4);x.fill();x.fillStyle=x.strokeStyle='#23272b';x.lineWidth=.18;x.strokeRect(1.4,1.4,w-2.8,h-2.8);x.textBaseline='alphabetic';x.textAlign='left';['Polímetro digital','Fusibles: F 0,2 A y 10 A','Pila de 9 V'].forEach((t,i)=>{x.font=(i?'500 2.9px ':'700 3.7px ')+FONT;x.fillText(t,3.6,7+i*5.1)});x.lineWidth=.42;x.strokeRect(w-10.4,h-9.6,6,6);x.strokeRect(w-9.2,h-8.4,3.6,3.6)},'po',MX(0,.0520,.0011));B.pop();B.pop();
+ // pata: dos barras, de la bisagra a la mesa
+ {const a=V3(0,.1330,-.0030).applyMatrix4(T),b=V3(0,.0009,a.z-.044),d=a.clone().sub(b),l=d.length(),X=V3(1,0,0),Y=d.normalize(),R=new THREE.Matrix4().makeBasis(X,Y,X.clone().cross(Y)).setPosition(b);for(const s of[-1,1])B.add(rbox(.0070,l,.0030,.0012,.03),poCue,mul(R,MX(s*.0210,l/2,0)));B.add(rbox(.0490,.0100,.0030,.0012,.02),poCue,mul(R,MX(0,l-.0050,0))).add(rbox(.0420,.0070,.0028,.0010,.02),poCue,mul(R,MX(0,.0050,0)))}
+ B.done();
+ // pantalla
+ O.D=poLCD();O.P=dispMesh(G,.0676,.0328,dispMat(O.D.t,{color:new THREE.Color(1.45,1.45,1.45)}),mul(T,MX(0,.1526,D+.0001)));O.P.userData.noFit=true;
+ // selector, y la superficie que recoge los toques en su escala
+ const kg=new THREE.Group(),F=mul(T,MX(PO.cx,PO.cy,D-.0003)),r=PO.rk;kg.applyMatrix4(F);G.add(kg);O.K=new THREE.Group();kg.add(O.K);
+ O.KB=new Body(O.K).add(lathe([[r,0],[r,.0016],[r-.0010,.0030],[0,.0030]],.0007,48),poBas,AZ).add(lathe([[r-.0022,.0028],[r-.0030,.0056],[0,.0056]],.0008,48),Q.sel,AZ).add(PCF.k,Q.sel).add(cuTaco(.0011,.0085,.0006),am?poMar:M.wht,MX(0,r-.0068,.0128)).done();
+ O.R=new THREE.Mesh(new THREE.CircleGeometry(.0355,48),new THREE.MeshBasicMaterial({visible:false}));O.R.applyMatrix4(F);O.R.userData={pick:true,noFit:true};G.add(O.R);
+ O.at=(x,z,a)=>{G.position.set(x,0,z);G.rotation.y=a;const M=O.M=mul(MX(x,0,z,0,a),T),v=(x,y,z)=>V3(x,y,z).transformDirection(M);O.n=v(0,0,1);O.x=v(1,0,0);O.y=v(0,1,0);O.c=V3().setFromMatrixPosition(mul(M,MX(PO.cx,PO.cy,D)))};O.at(0,0,0);
+ O.ang=p=>{const v=p.clone().sub(O.c);return [Math.atan2(v.dot(O.x),v.dot(O.y))/DEG,v.length()]};
+ O.jack=(j,l=0)=>mul(T,MX(PO.J[j],PO.ys,D+.0002+l));
+ O.pon=(i,on,s)=>{O.K.rotation.z=-PDI[i].an*DEG;return O.D.set(on&&s?s:'off')};
+ O.cerca=(k=1)=>[V3(0,PO.H/2,D).applyMatrix4(O.M),.42*k,Math.atan2(O.n.x,O.n.z),Math.asin(O.n.y)-.04];return O};
+// su selector y su tecla de encendido. g(): posición; s(i): la cambia; on(): enciende o apaga; k: su clave
+pMando=(O,k,g,s,on)=>{KEYS[k+'s']={grab(h){const w=O.n.clone().multiplyScalar(h.object===O.R?0:.0125),c=O.c.clone().add(w),pt=()=>{const p=planePt(O.n,c);return p&&p.sub(w)},p=pt();if(!p)return null;let a=O.ang(p)[0],u=PDI[g()].an,mv=false;return {move(){const q=pt();if(!q)return;const b=O.ang(q)[0];let d=b-a;d-=360*Math.round(d/360);if(Math.abs(d)>1)mv=true;a=b;u+=d;s(pCerca(u))},end(){if(!mv){const [b,r]=O.ang(p);if(r>PO.rk)unToque(()=>s(pCerca(b)))}}}},dbl:()=>O.cerca()};
+ const enT=h=>{const p=h.point.clone().applyMatrix4(O.M.clone().invert());return Math.abs(p.x+.0320)<.0110&&Math.abs(p.y-.1298)<.0055};KEYS[k]={dcl:h=>!enT(h),tap(h){if(h&&enT(h))on()},dbl:()=>O.cerca()};tag(O.B,k);tag(O.KB,k+'s');O.P.userData.k=k;O.P.userData.pick=true;O.R.userData.k=k+'s'};
+/* ================= los polímetros de colores (tfe_polc.js), en las prácticas de Cuántica ================= */
+// Va en mods detrás de tfe_polc.js. Los colores, ajustados a esta película para que en pantalla queden como en Electromagnetismo: [funda, su roce, frente, selector]; y sin roces claros en el canto, que de cerca se veían como puntos sueltos
+Object.assign(POCO,{am: ['#dc7a15','#efcf88','#d6ba90','#e9891c'], ve: ['#306040','#8fc0a5','#afd7b9','#285c3d'], na: ['#c14723','#eeb394','#dab299','#c75527']});
+polim=(f=>(r,id,o={})=>{poMt(o.col).fun.userData.o.wear=0;return f(r,id,o)})(polim);
+// En Stefan-Boltzmann: son algo más altos que los que había, y con el móvil de pie el de la tensión va más cerca, con sus dos cables, para que no tape el de la salida; y como su selector es más estrecho, de 8 mm, la mano cierra un poco más los dedos al girarlo. En la práctica de Termodinámica (tfe-stefan) esto mismo está en su a.js y en su cambio.js
+if(typeof manoEn==='function'){const d=.036;polim=(f=>(...q)=>{if(q[1]==='sa')LAY.T.m3[1]+=d;return f(...q)})(polim);cuCab=(f=>(a,z,v,...q)=>f(a,z,v.map(p=>p[p.length-1]>.35?[...p.slice(0,-1),p[p.length-1]+d]:p),...q))(cuCab);manoEn=(f=>(W,g,ab=0,...q)=>f(W,g,g[0]==='dic'?ab*1.34-.34:ab,...q))(manoEn)}
 /* ================= las ventanitas de lectura, donde menos estorben ================= */
 // Se prueban abajo en fila, a la izquierda en columna y a la derecha en columna, con el panel de mandos arriba o abajo, y también las dos cosas a la izquierda, con el panel debajo, que es lo mejor en una ventana baja; se queda la combinación con la que el montaje sale más grande (misma idea que tfe_ven.js). Solo se decide al abrir o al cambiar el tamaño de la ventana, y para cambiar de sitio lo que ya está puesto el montaje tiene que ganar un 12 %: al ocultar la guía o al volver a la vista inicial las ventanitas y el panel se quedan donde estaban. Se compara lo lejos que queda la cámara en la dirección en que se mira (dist se mide hasta TG, que cambia de sitio)
 // P: lo que devuelve mkPin. o: {port, movil, tumb, con}: sitios que se prueban en el ordenador, en el móvil de pie y en el móvil tumbado; con: la figura que se queda encima del panel cuando va todo a la izquierda y las ventanitas están en fila (si no, van en columna sobre él); sep: se prueba también el panel abajo a la izquierda y las ventanitas a la derecha. Otros sitios, que hay que pedir: 'vds', arriba a la derecha, debajo del panel si está allí; en el móvil de pie, en fila y debajo de los botones; y 'vis', para el móvil de pie: arriba a la izquierda, en columna, debajo de los botones. En las prácticas sin ventanitas, P es un elemento suelto: solo se busca sitio para el panel
@@ -1791,14 +1879,12 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
 const ayNO='En esta práctica no se usa.';
 // cables: g, el grupo en el que están (cada disposición tiene el suyo); L: [[clave, curva, título, texto, contexto]…]
 const ayCab=(g,L,a='Cables')=>({a,g,L:L.filter(q=>q[1]).map(([id,c,...q])=>[id,aT(c),...q])});
-// el alcance elegido en un polímetro, como se dice
-const ayAlc=i=>{const p=PDI[i],n=p.lab.replace(/[mk]/,'');return p.fn==='OHM'?n+(p.lab==='2k'?' kΩ':' Ω'):n+' '+(p.lab.endsWith('m')?'m':'')+p.sym.replace('~','')+(p.fn[0]==='A'?' ∼':' ⎓')};
-// polímetro (cua_aparatos.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
+// polímetro (tfe_polc.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
 const ayUNO='Si solo aparece un 1 a la izquierda, la lectura no cabe en ese alcance.';
 const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
- [id,aB(-50,50,-3,182,-90,44),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
- [id+'S',aC(0,76.8,44,34,56),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>ayAlc(q.md())}],
- ...(q.A?[[id+'A',aB(-40,-2,9.5,27,33,100),...q.A]]:[])]});
+ [id,aB(-48,48,-3,194,-101,46),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
+ [id+'S',aC(0,93,35,36,58),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>PDI[q.md()].al}],
+ ...(q.A?[[id+'A',aB(-38,-1,14.5,32.5,36,100),...q.A]]:[])]});
 const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
 // amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; mc, ze, gc, tc: [texto, contexto] de cada mando; in, gn, op: [título, texto, contexto] de sus bornes; k: claves de los mandos
 const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
