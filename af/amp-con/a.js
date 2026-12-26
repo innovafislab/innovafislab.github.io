@@ -11,7 +11,7 @@ const SHT=[.00300,.00295,.00305,.00300,.00310,.00295,.00305],SL=BO.PL,PLM=mat('#
  PLA=SHT.map((t,i)=>{const g=new THREE.Group();SC.add(g);const B=new Cuerpo(g);B.add(rbox(t,SL,SL,.00035,.0135),PLM);rotulo(B,.014,.016,16,(x,w,h)=>{x.fillStyle='#6d737b';x.textBaseline='alphabetic';tx(x,String(i+1),w/2,h-2.2,13,'center',600)},'pn'+i,MX(t/2+.00010,SL/2-.0150,SL/2-.0140,0,Math.PI/2));B.done();return {g,B,t,q:0}});
 /* ================= los cables ================= */
 // el de la placa móvil (V) va aparte, porque es el único que se mueve
-const HV=haz(SC,{V:['b',130]}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',70]},{r:.0031});
+const HV=haz(SC,{V:['b',130]}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',110]},{r:.0031});
 /* ================= regla y calibre, para medir las planchas ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,300,28,{H:5.4,big:1.1,col:'#ecd9a2'});SC.add(RGG);
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */

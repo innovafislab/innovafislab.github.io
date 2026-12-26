@@ -14,7 +14,7 @@ const RB=new Cuerpo(DV.g),cR=clav(RB,resisT(RB,mul(DV.cl.V.m,MX(0,0,.0001))),'r'
 DV.cl.g=clav(RB,mul(DV.cl.COM.m,MX(0,0,.0001)),'b',-62);RB.done();
 /* ================= los cables ================= */
 // A y B, de la fuente al polímetro ΔV; C, de la resistencia a la placa móvil, aparte porque es el único que se mueve; G, tierra; E1 y E2, alimentación del medidor; F1 y F2, su salida
-const HG=new THREE.Group();SC.add(HG);const HZ=haz(HG,{A:['r',110],B:['b',110],G:['b',130],E1:['y',130],E2:['k',130],F1:['r',130],F2:['b',130]}),HC=haz(HG,{C:['r',130]}),HR=haz(HG,{R:['s',70]},{r:.0031});
+const HG=new THREE.Group();SC.add(HG);const HZ=haz(HG,{A:['r',110],B:['b',110],G:['b',130],E1:['y',130],E2:['k',130],F1:['r',130],F2:['b',130]}),HC=haz(HG,{C:['r',130]}),HR=haz(HG,{R:['s',110]},{r:.0031});
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */
 // Las placas no quedan justo enfrentadas: la móvil está DZP más atrás. El campo se dibuja donde se solapan
 const DZP=BO.da,CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,-DZP/2);const CEL=campoPlacas(CEG,{L:BO.PL,Lz:BO.PL-DZP,n:9,cel:1}),NQ=130,

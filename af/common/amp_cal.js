@@ -1,0 +1,3 @@
+/* ================= la unidad de la regla del calibre, también al principio ================= */
+// En el recuadro del nonio se ve el principio de la regla, y el «cm» de motor/cal.js está al final, en los 154 mm: aquí va también a la izquierda del cero. Va en mods, detrás de cal.js
+{const a='un=cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6))',b='un=max('+a.slice(3)+',cm(vec2((p.x+9.6)/2.6,(p.y-4.6)/2.6)))';CAL.traverse(o=>{const m=o.material;if(!m||!m.onBeforeCompile||m._cm)return;m._cm=true;const f=m.onBeforeCompile;m.onBeforeCompile=function(s,r){f.call(this,s,r);s.fragmentShader=s.fragmentShader.replace(a,b)}})}
