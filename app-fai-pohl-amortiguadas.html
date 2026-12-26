@@ -2328,7 +2328,12 @@ for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of 
 // el motor no se conecta: sus dos cables, fuera
 for(const k of['mr','ma']){SC.remove(CAB[k].c.B.g,CAB[k].A,CAB[k].Z);CAB[k]={pon(){}}}
 // el mueble de la mesa, con sus cajones (fai_mueble.js)
-cajones();
+/* ================= el mueble de la mesa, gris cálido y mate ================= */
+// Para las prácticas con la luz del motor en las que se ve la mesa por delante: el mismo mueble que en Vibración de cuerdas, en vez del blanco, que deslumbraba. Va en mods detrás de fai_mueble.js, que pone los cajones; muebleMate() se llama una vez, al final de a.js. Los cajones, solo por delante (por detrás están las tomas de red) y en un número entero a lo ancho, para que ninguno quede cortado en la esquina
+// Con la luz de fis_env.js, lo mismo lo hace mate() (fis_mate.js)
+const muebleMate=(o={})=>{cajones();const f=v=>v.toFixed(4),w=TBL.x1-TBL.x0-(SCN.edge?.150:.068),n=Math.max(1,Math.round(w/.45)),h=f(w/n);BANCO.traverse(q=>{const m=q.isMesh&&q.material,c=m&&m.userData.o;if(!c||c.id!=='mueble')return;m.color.copy(lin(o.col||'#a9a7a3'));
+ for(const [a,b] of[['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['vec3(.40,.41,.42)','vec3(.34,.335,.325)'],['vec3(.46,.47,.48)','vec3(.40,.41,.42)'],['de=step(.5,abs(vON.z))','de=step(.5,vON.z)'],['if(y<.052||de<.5)j=1.;','if(y<.048||de<.5)j=1.;']]){if(!c.frag.includes(a))console.warn('mueble_mate: fai_mueble.js ha cambiado');c.frag=c.frag.replace(a,b)}})};
+muebleMate();
 
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
