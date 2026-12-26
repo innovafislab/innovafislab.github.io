@@ -1,1 +1,6 @@
-<style>body.conhoja #pinL,body.conhoja #pinL *{visibility:hidden!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .msel{flex:1 1 auto!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 6px!important}</style>
+<style>body.conhoja #pinL,body.conhoja #pinL *{visibility:hidden!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .msel{flex:1 1 auto!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 6px!important}
+/* móvil estrecho, de pie: la fila de abajo entera sin cortar ningún rótulo */
+@media (max-width:385px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts:has(.besq){gap:5px!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 4px!important;font-size:12.5px!important}}
+/* móvil tumbado: los botones, a dos o tres por fila; con poca altura, todo algo más bajo, para que «Esquema» no quede fuera */
+@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.acts:has(.besq){gap:5px!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 4px!important;font-size:12.5px!important}}
+@media (max-height:330px) and (orientation:landscape){html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{height:29px!important}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:4px!important}html body:not(#_) .mctl .mrow.segs .seg{height:27px!important}}</style>
