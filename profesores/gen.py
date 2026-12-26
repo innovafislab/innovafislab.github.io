@@ -9,8 +9,9 @@ Todo se hace desde la página: ningún botón acaba en la vista de carpetas de S
   · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, lo que se vaya añadiendo, «Arrastra aquí un documento» y «Añade un enlace».
     Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
     ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Para quitar algo: botón derecho, «Eliminar».
-  · Después, los laboratorios. El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
-    (SitePages/Laboratorios). Cada práctica es una tarjeta con un mosaico de miniaturas, y es también su carpeta: una foto que se
+  · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
+    El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
+    (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
   · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
     (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
@@ -28,6 +29,7 @@ El guion se ejecuta si en laboratorios.html se añade una práctica o se le camb
   python3 profesores/gen.py RUTA_DE_LA_WEB > profesores/guion.js
 
 y ejecutar guion.js (sp.js con los datos dentro) en una pestaña del equipo abierta por su propietario. Se puede repetir: no borra nada y no duplica nada.
+Un cambio de diseño se prueba antes con el modo de ensayo, que lo monta en una página aparte (ver el principio de sp.js).
 El programa se para con un aviso si falta decir en qué carpeta están la ficha o las fotos de una práctica (FICHAS, FICHA y FOTOS).
 """
 import re, sys, os, html, json
@@ -106,5 +108,5 @@ for i, h, ps in bloques:
     for x in ps:
         if re.search(r'["*:<>?\\|/]', x[2]): sys.exit(f'nombre no válido en SharePoint: {x[2]}')
     if len({x[2] for x in ps}) < len(ps): sys.exit(f'dos prácticas de «{BL[i]}» con la misma carpeta')
-    D.append([BL[i], ps])
+    D.append([BL[i], ps, len(L)])
 print(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sp.js'), encoding='utf-8').read().replace('/*DATOS*/[]', json.dumps(D, ensure_ascii=False)))
