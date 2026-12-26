@@ -1,5 +1,5 @@
 /* ================= lo que las prácticas de Termodinámica ponen al motor 2 ================= */
-// La mesa de madera va en tfe_mad.js, y lo que hay detrás, en tfe_lab.js. Aquí va lo que las piezas del bloque esperan del motor
+// Lo que hay detrás de la mesa va en tfe_lab.js. Aquí va lo que las piezas del bloque esperan del motor
 if(SCN.pared&&Math.abs(TBL.z0-ROOM.a[2]-SCN.pared)>.005)console.error('tfe_pared.js: la pared no está a la distancia que dice SCN.pared');
 
 function sigue(){invalidate()}

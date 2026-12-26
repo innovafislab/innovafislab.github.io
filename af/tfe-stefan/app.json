@@ -6,10 +6,10 @@
  "mods": [
   "phy.js",
   "cua_motor.js",
-  "cua_foco.js",
-  "tfe_mad.js",
   "fis_fondo2.js",
   "tfe_lab.js",
+  "cua_pared.js",
+  "cua_foco.js",
   "cua_luces.js",
   "cua_vivo.js",
   "cua_son.js",
