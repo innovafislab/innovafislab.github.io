@@ -18,6 +18,7 @@ Para una práctica nueva es lo recomendable. Para pasar una que ya existe:
 ## Luz (`luz.js`)
 
 - Lo que no se mueve lleva la luz calculada de antemano, con más de cien direcciones. Lo declarado con `movil` se ilumina y da sombra en el mismo fotograma: no queda ninguna sombra atrás.
+- **La sombra de los cables va aparte (`somc.js`)**: con un cable de unos milímetros, la luz por vértices (en una canaleta) o en la imagen de la mesa salía a manchas. `SOMC.abre()` antes de tenderlos, `SOMC.cierra()` después, y al final del montaje `SOMC.pon([superficies por las que pasan])`: `SOMC.mesa(x0,x1,z0,z1,altura,color)` o `supC(…)` (`canal.js`), para la canaleta. Se calcula una vez, al abrir. Ejemplo, `af/vib/a.js`; ahí también, la del dinamómetro, que se corre con él.
 - Si algo se mueve y no se ha declarado, su sombra se queda donde estaba. `node af/t/mov1.js <práctica>` lo encuentra.
 - `node af/t/luz2.js` compara la luz al vuelo con la calculada entera.
 - Si al cambiar de parte salen a la mesa piezas que aún no tienen luz (los dos diapasones grandes), se verían negras un momento. `BAKE.request()` lo detecta (`BAKE.nuevo`) y `core.js` deja la imagen anterior hasta que la luz está: de 50 a 200 ms en el portátil. Las prácticas con su propio bucle tienen que mirarlo ellas.
@@ -200,6 +201,7 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 | `acu.js` | amplificador de baja frecuencia y contador digital | `af/vib` |
 | `caja.js` | caja azul de sobremesa, con la quinta parte de triángulos | `af/vib` |
 | `polea.js` | polea con su pinza (la de `af/mod` es la de `fai_vib.js`) | |
+| `dinar.js` | dinamómetro de tubo, tumbado, con las medidas del de Física (`fis_apa.js`): se ve como un tubo de metacrilato grueso (reflexión total en los márgenes, línea de la lámpara) y su muelle tiene la constante que marca la escala | `af/vib` |
 | `sujeta.js` | nuez gris, pinza universal, mordaza de mesa y base de tonel, con la rosca de sus tornillos | `af/vib` |
 | `lampara.js` | lámpara, distribuidor de metacrilato en cruz y fotocélula | `af/vib` |
 | `pc.js` | ordenador portátil, con su pantalla en un lienzo | `af/ond` |
