@@ -284,12 +284,15 @@ main.wrap,.wrap{max-width:1240px!important}
 
 </main>
 
+<script>/* los textos de esta página, en inglés: los toma i18n.js */window.I18N={"Cómo se usa el multímetro": "How to use the multimeter", "Instrucciones": "Instructions", "Cambiar fusible": "Replace fuse", "Empezar de nuevo": "Start again", "Instrumentos": "Instruments", "Tareas": "Tasks", "Placa con circuitos y multímetro digital": "Board with circuits and a digital multimeter", "Simulador de un multímetro digital: tensión, corriente, resistencia y capacidad en un circuito.": "Simulator of a digital multimeter: voltage, current, resistance and capacitance in a circuit.", "Cables.": "Leads.", "Uno de los dos va siempre en": "One of the two always goes in", "; por convenio se usa el negro. El otro va en": "; by convention, the black one. The other goes in", "para medir tensión, resistencia y capacidad, y en": "to measure voltage, resistance and capacitance, and in", "para medir corriente.": "to measure current.", "Rueda.": "Dial.", "Elige la magnitud: tensión (V), corriente (A), resistencia (Ω) o capacidad (F). ⎓ es continua y ~ es alterna. Elige un rango mayor que el valor esperado.": "Choose the quantity: voltage (V), current (A), resistance (Ω) or capacitance (F). ⎓ is DC and ~ is AC. Choose a range above the expected value.", "Rango.": "Range.", "Si la pantalla marca": "If the display shows", ", el valor supera el rango: sube de rango. Si salen pocas cifras, baja de rango.": ", the value exceeds the range: go to a higher one. If there are only a few digits, go to a lower one.", "Tensión:": "Voltage:", "las puntas van en paralelo, a los dos extremos del elemento.": "the probes go in parallel, at the two ends of the element.", "Corriente:": "Current:", "el multímetro va en serie. Abre el interruptor S y pon una punta a cada lado. Si no sabes cuánta corriente hay, empieza en": "the multimeter goes in series. Open switch S and put one probe on each side. If you do not know how much current there is, start with", "; la entrada mA admite como máximo 400 mA.": "; the mA input takes 400 mA at most.", "Resistencia y capacidad:": "Resistance and capacitance:", "con el circuito sin alimentación y, mejor, con el componente aislado.": "with the circuit unpowered and, better still, with the component on its own.", "En pantalla:": "On screen:", "arrastra las clavijas y las puntas; pulsa la rueda, los interruptores ON/OFF y los interruptores S. La tensión de cada fuente se ajusta con su mando: botones − y + (mantén pulsado para ir más rápido) o arrastrando el mando hacia arriba o abajo. Así puedes medir corrientes grandes y pequeñas y practicar el cambio de rango. Para ver algo de cerca, gira la rueda del ratón encima, usa dos dedos o haz doble clic; arrastrando el fondo te mueves.": "drag the plugs and the probes; press the dial, the ON/OFF switches and the S switches. The voltage of each supply is set with its knob: − and + buttons (hold to go faster) or by dragging the knob up or down. This way you can measure large and small currents and practise changing range. To see something up close, turn the mouse wheel over it, use two fingers or double-click; drag the background to move around.", "CIRCUITO DE CONTINUA": "DC CIRCUIT", "CIRCUITO DE ALTERNA": "AC CIRCUIT", "COMPONENTES SUELTOS": "LOOSE COMPONENTS", "FUENTE": "SUPPLY", "MULTÍMETRO DIGITAL": "DIGITAL MULTIMETER", "¿?": "?", "cerrado": "closed", "abierto": "open", "Fusibles:": "Fuses:", "bien": "OK", "fundido": "blown", "Alimentación": "Supply switch", "Subir tensión": "Increase voltage", "Bajar tensión": "Decrease voltage", "Tensión de la fuente": "Supply voltage", "Retener la lectura (HOLD)": "Hold the reading (HOLD)", "Selector de función y rango": "Function and range dial", "Clavija del cable rojo": "Plug of the red lead", "Clavija del cable negro": "Plug of the black lead", "Punta del cable rojo": "Probe of the red lead", "Punta del cable negro": "Probe of the black lead", "Tensión de la fuente continua": "Voltage of the DC supply", "Tensión en R₂ (continua)": "Voltage across R₂ (DC)", "Corriente en el circuito de continua": "Current in the DC circuit", "Tensión de la fuente alterna": "Voltage of the AC supply", "Tensión en R₄ (alterna)": "Voltage across R₄ (AC)", "Corriente en el circuito de alterna": "Current in the AC circuit", "Resistencia Rₓ": "Resistance Rₓ", "Capacidad de C₁": "Capacitance of C₁", "Capacidad de C₂": "Capacitance of C₂", "Interruptor S₁ cerrado. Pulsa para abrirlo": "Switch S₁ closed. Press to open it", "Interruptor S₁ abierto. Pulsa para cerrarlo": "Switch S₁ open. Press to close it", "Interruptor S₂ cerrado. Pulsa para abrirlo": "Switch S₂ closed. Press to open it", "Interruptor S₂ abierto. Pulsa para cerrarlo": "Switch S₂ open. Press to close it"};</script>
 <script src="lib/zoom.js"></script>
 <script>
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
+  // los avisos se escriben en el idioma elegido; lo demás lo cambia i18n.js con la lista de arriba
+  function L(es, en) { return document.documentElement.lang === "en" ? en : es; }
   var svg = $("mm");
   var INK = "#1b2430", WIRE = "#46525e", SANS = 'font-family="InterT,sans-serif"', MATH = 'font-family="CMMath,serif"';
 
@@ -619,9 +622,9 @@ main.wrap,.wrap{max-width:1240px!important}
     var d = ((st.dial - knAt) % NPOS + NPOS) % NPOS, s = d > NPOS / 2 ? -1 : 1;
     if (d) knT = setInterval(function () { knPon((knAt + s + NPOS) % NPOS); if (knAt === st.dial) { clearInterval(knT); knT = null; } }, 26);
     $("knob").setAttribute("aria-valuenow", st.dial);
-    var p = POS[st.dial]; $("knob").setAttribute("aria-valuetext", p.f === "OFF" ? "Apagado" : fnName(p.f) + ", rango " + p.r);
+    var p = POS[st.dial]; $("knob").setAttribute("aria-valuetext", p.f === "OFF" ? L("Apagado", "Off") : fnName(p.f) + L(", rango ", ", range ") + p.r);
   }
-  function fnName(f) { return { Vdc: "tensión continua", Vac: "tensión alterna", Adc: "corriente continua", Aac: "corriente alterna", Ohm: "resistencia", F: "capacidad", OFF: "apagado" }[f]; }
+  function fnName(f) { return L({ Vdc: "tensión continua", Vac: "tensión alterna", Adc: "corriente continua", Aac: "corriente alterna", Ohm: "resistencia", F: "capacidad", OFF: "apagado" }, { Vdc: "DC voltage", Vac: "AC voltage", Adc: "direct current", Aac: "alternating current", Ohm: "resistance", F: "capacitance", OFF: "off" })[f]; }
 
   /* ================= Dibujo: cables ================= */
   var TILT = 16 * Math.PI / 180, CBL = null;
@@ -783,7 +786,7 @@ main.wrap,.wrap{max-width:1240px!important}
   function nodeName(n) { var k = Object.keys(PADS).filter(function (p) { return PADS[p].n === n; })[0]; return PADS[k].l || ({ K1: "Rₓ", K2: "Rₓ", L1: "C₁", L2: "C₁", M1: "C₂", M2: "C₂" })[n]; }
 
   /* ================= Mensajes ================= */
-  var fuseMsg = null;
+  var fuseMsg = null, fin = false;
   function say(kind, html, btn) {
     var s = $("status"); s.className = "status " + (kind || "");
     s.querySelector(".ic span").textContent = kind === "ok" ? "✓" : kind === "bad" ? "!" : kind === "warn" ? "!" : "i";
@@ -793,51 +796,55 @@ main.wrap,.wrap{max-width:1240px!important}
     var T = TASKS[cur], p = POS[st.dial], cfg = an.cfg;
     var sc = (T.f === "Vdc" || T.f === "Adc") ? st.vdc / 12 : (T.f === "Vac" || T.f === "Aac") ? st.vac / 12 : 1, EXP = T.e * sc;
     var best = (function () { var c = POS.filter(function (q) { return q.f === T.f && spec(q).max >= EXP * 1.0005; }); c.sort(function (a, b) { return spec(a).max - spec(b).max; }); return c.length ? c[0].r : T.best; })();
-    var rj = leads.red.plug.jack, bj = leads.black.plug.jack;
-    if (fuseMsg) return say("bad", fuseMsg);
-    var head = "<b>Tarea " + (cur + 1) + ":</b> " + T.t.charAt(0).toLowerCase() + T.t.slice(1) + ". ";
+    var rj = leads.red.plug.jack, bj = leads.black.plug.jack, tn = L(T.t, window.I18N[T.t]);
+    fin = false;
+    if (fuseMsg) return say("bad", fuseMsg === "mA" ? L("Se ha fundido el <b>fusible de mA</b>: pasaron más de 400 mA por esa entrada. Cuando no sepas cuánta corriente hay, mide primero en <b>10A</b> y pasa a mA solo si es menor de 400 mA. Cambia el fusible para seguir.", "The <b>mA fuse</b> has blown: more than 400 mA went through that input. When you do not know how much current there is, measure first with <b>10A</b> and move to mA only if it is below 400 mA. Replace the fuse to go on.")
+      : L("Se ha fundido el <b>fusible de 10A</b>: el multímetro estaba en cortocircuito con la fuente. Una entrada de corriente nunca se pone en paralelo. Cambia el fusible para seguir.", "The <b>10A fuse</b> has blown: the multimeter was short-circuiting the supply. A current input is never connected in parallel. Replace the fuse to go on."));
+    var head = L("<b>Tarea ", "<b>Task ") + (cur + 1) + ":</b> " + tn.charAt(0).toLowerCase() + tn.slice(1) + ". ";
     var xj = rj === "COM" ? bj : bj === "COM" ? rj : null;
-    if (!bj && !rj) return say("", head + "Empieza conectando los cables al multímetro: arrastra una clavija a <b>COM</b> (por convenio, la negra).");
-    if (rj !== "COM" && bj !== "COM") return say("warn", head + "Uno de los dos cables tiene que ir en <b>COM</b>.");
-    if (!xj) return say("", head + "Ahora conecta el otro cable: en <b>VΩ</b> para tensión, resistencia y capacidad; en <b>mA</b> o <b>10A</b> para corriente.");
-    if (p.f === "OFF") return say("", head + "El multímetro está apagado. Gira la rueda hasta la magnitud que quieres medir.");
+    if (!bj && !rj) return say("", head + L("Empieza conectando los cables al multímetro: arrastra una clavija a <b>COM</b> (por convenio, la negra).", "Start by connecting the leads to the multimeter: drag one plug to <b>COM</b> (by convention, the black one)."));
+    if (rj !== "COM" && bj !== "COM") return say("warn", head + L("Uno de los dos cables tiene que ir en <b>COM</b>.", "One of the two leads has to go in <b>COM</b>."));
+    if (!xj) return say("", head + L("Ahora conecta el otro cable: en <b>VΩ</b> para tensión, resistencia y capacidad; en <b>mA</b> o <b>10A</b> para corriente.", "Now connect the other lead: to <b>VΩ</b> for voltage, resistance and capacitance; to <b>mA</b> or <b>10A</b> for current."));
+    if (p.f === "OFF") return say("", head + L("El multímetro está apagado. Gira la rueda hasta la magnitud que quieres medir.", "The multimeter is off. Turn the dial to the quantity you want to measure."));
     var isA = p.f === "Adc" || p.f === "Aac";
-    if (isA && xj === "V") return say("warn", head + "Para medir corriente el cable que no está en COM va en <b>mA</b> o en <b>10A</b>, no en VΩ.");
-    if (!isA && xj !== "V") return say("warn", head + "Con la rueda en " + fnName(p.f) + " el cable que no está en COM va en <b>VΩ</b>. En una entrada de corriente el multímetro es casi un cortocircuito.");
-    if (isA && p.r === "10A" && xj === "mA") return say("warn", head + "La rueda está en 10 A pero el cable está en la entrada mA: pásalo a <b>10A</b>.");
-    if (isA && p.r !== "10A" && xj === "A") return say("warn", head + "La rueda está en un rango de mA pero el cable está en la entrada 10A: pásalo a <b>mA</b>, o gira la rueda a 10 A.");
-    if (!cfg || !cfg.x || !cfg.c) return say("", head + "Coloca las dos puntas sobre los puntos de medida (los círculos dorados).");
-    if ((p.f === "Ohm" || p.f === "F") && an.live) return say("warn", head + "Hay tensión entre las puntas: apaga la alimentación antes de medir " + (p.f === "Ohm" ? "resistencias" : "capacidades") + ".");
+    if (isA && xj === "V") return say("warn", head + L("Para medir corriente el cable que no está en COM va en <b>mA</b> o en <b>10A</b>, no en VΩ.", "To measure current, the lead that is not in COM goes in <b>mA</b> or in <b>10A</b>, not in VΩ."));
+    if (!isA && xj !== "V") return say("warn", head + L("Con la rueda en ", "With the dial on ") + fnName(p.f) + L(" el cable que no está en COM va en <b>VΩ</b>. En una entrada de corriente el multímetro es casi un cortocircuito.", ", the lead that is not in COM goes in <b>VΩ</b>. In a current input the multimeter is almost a short circuit."));
+    if (isA && p.r === "10A" && xj === "mA") return say("warn", head + L("La rueda está en 10 A pero el cable está en la entrada mA: pásalo a <b>10A</b>.", "The dial is on 10 A but the lead is in the mA input: move it to <b>10A</b>."));
+    if (isA && p.r !== "10A" && xj === "A") return say("warn", head + L("La rueda está en un rango de mA pero el cable está en la entrada 10A: pásalo a <b>mA</b>, o gira la rueda a 10 A.", "The dial is on a mA range but the lead is in the 10A input: move it to <b>mA</b>, or turn the dial to 10 A."));
+    if (!cfg || !cfg.x || !cfg.c) return say("", head + L("Coloca las dos puntas sobre los puntos de medida (los círculos dorados).", "Place the two probes on the test points (the golden circles)."));
+    if ((p.f === "Ohm" || p.f === "F") && an.live) return say("warn", head + L("Hay tensión entre las puntas: apaga la alimentación antes de medir ", "There is a voltage between the probes: switch the supply off before measuring ") + (p.f === "Ohm" ? L("resistencias", "resistance") : L("capacidades", "capacitance")) + ".");
     // evaluación de la tarea
     var right = sameNodes(cfg, T.n);
     if (p.f !== T.f) {
       if ((T.f === "Vdc" && p.f === "Vac") || (T.f === "Vac" && p.f === "Vdc") || (T.f === "Adc" && p.f === "Aac") || (T.f === "Aac" && p.f === "Adc"))
-        return say("warn", head + "Revisa si la magnitud es <b>continua (⎓)</b> o <b>alterna (~)</b>: un multímetro en continua lee casi 0 en alterna, y al revés.");
-      return say("", head + "La rueda está en " + fnName(p.f) + ". Para esta tarea necesitas " + fnName(T.f) + ".");
+        return say("warn", head + L("Revisa si la magnitud es <b>continua (⎓)</b> o <b>alterna (~)</b>: un multímetro en continua lee casi 0 en alterna, y al revés.", "Check whether the quantity is <b>DC (⎓)</b> or <b>AC (~)</b>: a multimeter set to DC reads almost 0 with AC, and vice versa."));
+      return say("", head + L("La rueda está en ", "The dial is on ") + fnName(p.f) + L(". Para esta tarea necesitas ", ". For this task you need ") + fnName(T.f) + ".");
     }
     if (T.j && !right) {
-      if (st[T.j]) return say("", head + "Para medir corriente el multímetro va en serie: abre el interruptor <b>" + SW[T.j] + "</b> y pon una punta a cada lado.");
-      return say("", head + "Pon una punta a cada lado del interruptor " + SW[T.j] + " abierto.");
+      if (st[T.j]) return say("", head + L("Para medir corriente el multímetro va en serie: abre el interruptor <b>", "To measure current the multimeter goes in series: open switch <b>") + SW[T.j] + L("</b> y pon una punta a cada lado.", "</b> and put one probe on each side."));
+      return say("", head + L("Pon una punta a cada lado del interruptor " + SW[T.j] + " abierto.", "Put one probe on each side of the open switch " + SW[T.j] + "."));
     }
-    if (T.j && st[T.j]) return say("warn", head + "Con el interruptor " + SW[T.j] + " cerrado la corriente pasa por él y no por el multímetro. Ábrelo.");
-    if (!right) return say("", head + "Las puntas no están en los puntos adecuados. " + (/^[KLM]/.test(T.n[0]) ? "Pon una punta en cada extremo de " + nodeName(T.n[0]) + "." : "Mide entre " + nodeName(T.n[0]) + " y " + nodeName(T.n[1]) + "."));
-    if (EXP < 1e-9) return say("warn", head + "La fuente está a <b>0 V</b>: sube la tensión con el mando de la fuente para tener algo que medir.");
-    if (rd.ol) return say("warn", head + "<b>OL</b>: el valor supera el rango. Gira la rueda a un rango mayor.");
+    if (T.j && st[T.j]) return say("warn", head + L("Con el interruptor " + SW[T.j] + " cerrado la corriente pasa por él y no por el multímetro. Ábrelo.", "With switch " + SW[T.j] + " closed, the current goes through it and not through the multimeter. Open it."));
+    if (!right) return say("", head + L("Las puntas no están en los puntos adecuados. ", "The probes are not on the right points. ") + (/^[KLM]/.test(T.n[0]) ? L("Pon una punta en cada extremo de ", "Put one probe at each end of ") + nodeName(T.n[0]) + "." : L("Mide entre ", "Measure between ") + nodeName(T.n[0]) + L(" y ", " and ") + nodeName(T.n[1]) + "."));
+    if (EXP < 1e-9) return say("warn", head + L("La fuente está a <b>0 V</b>: sube la tensión con el mando de la fuente para tener algo que medir.", "The supply is at <b>0 V</b>: turn the voltage up with the supply knob to have something to measure."));
+    if (rd.ol) return say("warn", head + L("<b>OL</b>: el valor supera el rango. Gira la rueda a un rango mayor.", "<b>OL</b>: the value exceeds the range. Turn the dial to a higher range."));
     var val = Math.abs(rd.v);
-    if (Math.abs(val - EXP) / EXP > 0.06) return say("warn", head + "La lectura no es la esperada. Comprueba las conexiones.");
-    var neg = (p.f === "Vdc" || p.f === "Adc") && rd.v < 0 ? " El signo − indica que las puntas están al revés: no es un error, solo la polaridad." : "";
-    if (p.r !== best) return say("warn", head + "Bien, la medida es correcta, pero baja de rango para tener más cifras significativas." + neg);
-    if (!done[cur]) { done[cur] = true; renderTasks(); setTimeout(function () { var nx = TASKS.findIndex(function (_, i) { return !done[i]; }); if (nx >= 0 && done[cur]) { cur = nx; renderTasks(); update(true); } }, 2600); }
-    return say("ok", head + "¡Correcto! Lectura: " + (lastShown && lastShown.txt ? lastShown.txt : "") + " " + rd.s.unit + "." + neg);
+    if (Math.abs(val - EXP) / EXP > 0.06) return say("warn", head + L("La lectura no es la esperada. Comprueba las conexiones.", "The reading is not the expected one. Check the connections."));
+    var neg = (p.f === "Vdc" || p.f === "Adc") && rd.v < 0 ? L(" El signo − indica que las puntas están al revés: no es un error, solo la polaridad.", " The − sign means that the probes are reversed: it is not an error, only the polarity.") : "";
+    if (p.r !== best) return say("warn", head + L("Bien, la medida es correcta, pero baja de rango para tener más cifras significativas.", "Good, the measurement is right, but go to a lower range to get more significant figures.") + neg);
+    if (!done[cur]) { done[cur] = true; renderTasks(); setTimeout(function () { var nx = TASKS.findIndex(function (_, i) { return !done[i]; }); if (nx >= 0 && done[cur]) { cur = nx; renderTasks(); update(true); } else if (nx < 0) acaba(); }, 2600); }
+    return say("ok", head + L("¡Correcto! Lectura: ", "Correct! Reading: ") + (lastShown && lastShown.txt ? lastShown.txt : "") + " " + rd.s.unit + "." + neg);
   }
+
+  // con las nueve tareas hechas, el aviso de cierre; se queda hasta que se toca algo
+  function acaba() { fin = true; say("ok", L("<b>Has completado las nueve tareas.</b> Puedes repetir cualquiera pulsándola en la lista, o volver al principio con «Empezar de nuevo».", "<b>You have completed the nine tasks.</b> You can repeat any of them by pressing it in the list, or go back to the beginning with “Start again”.")); }
 
   /* ================= Bucle ================= */
   var lastAn = null, lastRd = null;
   function update(full) {
     var an = analyse(), blown = checkFuses(an);
     if (blown) {
-      fuseMsg = blown === "mA" ? "Se ha fundido el <b>fusible de mA</b>: pasaron más de 400 mA por esa entrada. Cuando no sepas cuánta corriente hay, mide primero en <b>10A</b> y pasa a mA solo si es menor de 400 mA. Cambia el fusible para seguir."
-        : "Se ha fundido el <b>fusible de 10A</b>: el multímetro estaba en cortocircuito con la fuente. Una entrada de corriente nunca se pone en paralelo. Cambia el fusible para seguir.";
+      fuseMsg = blown;
       an = analyse();
     }
     lastAn = an; lastRd = reading(an);
@@ -853,7 +860,7 @@ main.wrap,.wrap{max-width:1240px!important}
     var park = { red: [694, 84], black: [694, 332] };
     ["red", "black"].forEach(function (k) { var P = leads[k].plug; P.jack = null; P.x = park[k][0]; P.y = park[k][1]; });
     st.fuseMA = true; st.fuseA = true; fuseMsg = null; drawLeads(); update(true);
-    say("", "Fusible cambiado. Para cambiarlo has tenido que sacar los cables: vuelve a conectarlos.");
+    say("", L("Fusible cambiado. Para cambiarlo has tenido que sacar los cables: vuelve a conectarlos.", "Fuse replaced. To replace it you had to take out the leads: connect them again."));
   });
   $("reset").addEventListener("click", function () {
     st = { dcOn: true, acOn: true, J1: true, J3: true, fuseMA: true, fuseA: true, dial: 0, hold: false, vdc: 12, vac: 12 };
@@ -864,6 +871,8 @@ main.wrap,.wrap{max-width:1240px!important}
   $("guideBtn").addEventListener("click", function () { var o = $("guidePanel").hidden; $("guidePanel").hidden = !o; this.setAttribute("aria-expanded", o ? "true" : "false"); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("guidePanel").hidden) { $("guidePanel").hidden = true; $("guideBtn").setAttribute("aria-expanded", "false"); } });
   initLeads(); drawBoard(); drawMeter(); drawLeads(); setKnob(); renderTasks(); update(true);
+  // al cambiar de idioma se vuelve a escribir el aviso
+  new MutationObserver(function () { setKnob(); if (fin) acaba(); else update(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.__mm = { st: st, leads: function () { return leads; }, place: function (k, what, id) { var o = leads[k][what], set = what === "plug" ? JACKS : PADS; o.x = set[id].x; o.y = set[id].y; if (what === "plug") o.jack = id; else o.pad = id; drawLeads(); update(true); }, dial: function (f, r) { var i = POS.findIndex(function (p) { return p.f === f && p.r === r; }); setDial(i); }, toggle: function (k) { st[k] = !st[k]; drawDyn(); update(true); }, status: function () { return $("statusTx").textContent; }, lcd: function () { return lastShown; } };
 })();
 </script>

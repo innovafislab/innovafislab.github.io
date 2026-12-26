@@ -345,7 +345,7 @@ html.dk .xlf:hover svg path{fill:#a4f0c4}
     <p class="when"><span data-tex="T^2 = \tfrac{4\pi^2}{g}\,L"></span> es una recta <span data-tex="y = A + B\,x"></span>. La gráfica lleva las barras de error de <span data-tex="T^2"></span> y la recta de ajuste:</p></div>
   <div class="cuad p1"><div class="fg" data-fig="tl" data-c="32" role="img" aria-label="Gráfica de T al cuadrado frente a L con barras de error y recta de ajuste"></div></div>
   <div class="marg"><p class="when">La ordenada <span data-tex="A"></span> es compatible con cero, como predice la fórmula.</p></div>
-  <div class="cuad"><div class="ren"><span data-tex="B = (4{,}01 \pm 0{,}03)\ \text{s}^2/\text{m}"></span><span class="sep"></span><span data-tex="A = (0{,}006 \pm 0{,}013)\ \text{s}^2"></span></div></div>
+  <div class="cuad"><div class="ren"><span data-tex="B = (4{,}01 \pm 0{,}03)\ \text{s}^2/\text{m}"></span><span class="sep"></span><span data-tex="A = (0{,}01 \pm 0{,}01)\ \text{s}^2"></span></div></div>
 
   <div class="marg p1"><h3 class="paso"><a class="tag" href="#indirecto" title="Ver el apartado indirecto"><span class="num" data-num="2"></span><span class="mano">Indirecto</span></a><span class="mano t3"><span data-tex="g"></span> a partir de la pendiente</span></h3>
     <p class="when">La pendiente es <span data-tex="B = 4\pi^2/g"></span>, así que <span data-tex="g"></span> se calcula con <span data-tex="B"></span> y su error con la derivada:</p></div>
@@ -354,6 +354,9 @@ html.dk .xlf:hover svg path{fill:#a4f0c4}
 </section>
 </main>
 <!--sfoot--><footer class="sfoot"><div class="in" style="max-width:1240px"><span>INNOVA-FIS-LAB · Grupo de Innovación Docente en Laboratorios de Física · Universidad Rey Juan Carlos</span><span>Materiales con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span></div></footer><!--/sfoot-->
+<script>/* en inglés, los números van con punto y las funciones de Excel con su nombre inglés: lo toma i18n.js */
+window.I18N={"Cronómetro digital (resolución 0,01 s):": "Digital stopwatch (resolution 0.01 s):", "Ejemplo con cinco medidas del tiempo de caída desde una altura fija: 0,452; 0,447; 0,455; 0,449; 0,451 s": "Example with five measurements of the fall time from a fixed height: 0.452; 0.447; 0.455; 0.449; 0.451 s", "Con la cinta métrica, analógica y con división de 1 mm, se miden cinco longitudes, de 0,30 a 0,70 m. Cada una tiene el error de la resolución:": "With the measuring tape, analogue with a 1 mm division, five lengths from 0.30 to 0.70 m are measured. Each one has the error of the resolution:", ", cinco veces el tiempo de 10 oscilaciones con un cronómetro digital que aprecia décimas de segundo (resolución 0,1 s): 11,0; 11,1; 10,9; 11,0; 11,0 s.": ", five times the time of 10 oscillations with a digital stopwatch that reads tenths of a second (resolution 0.1 s): 11.0; 11.1; 10.9; 11.0; 11.0 s.", "Sale menor que la resolución del cronómetro (0,1 s), así que se toma la resolución:": "It comes out smaller than the resolution of the stopwatch (0.1 s), so the resolution is taken:", "es mayor que la resolución: se toma el error de la media, redondeado a 0,2 s.": "is larger than the resolution: the error of the mean is taken, rounded to 0.2 s.", "PROMEDIO": "AVERAGE", "DESVEST.M": "STDEV.S", "PROMEDIO · DESVEST.M": "AVERAGE · STDEV.S", "ESTIMACION.LINEAL": "LINEST", "Ver el vídeo: ESTIMACION.LINEAL en Excel": "Watch the video: LINEST (ESTIMACION.LINEAL) in Excel"};
+(function(){var w=document.createTreeWalker(document.getElementById("cuaderno"),NodeFilter.SHOW_TEXT),n,k;while(n=w.nextNode()){k=n.nodeValue.replace(/\s+/g," ").trim();if(/\d,\d/.test(k)&&/^[\d\s.,;±*−-]+$/.test(k))I18N[k]=k.replace(/(\d),(\d)/g,"$1.$2")}})();</script>
 <script src="lib/mano/mano.js"></script>
 <script id="cuaderno-js">
 /* La página de errores, escrita a mano: textos, fórmulas y dibujos salen de lib/mano/mano.js */
@@ -362,6 +365,9 @@ html.dk .xlf:hover svg path{fill:#a4f0c4}
 var M=window.Mano,C=document.getElementById("cuaderno"),SVGNS="http://www.w3.org/2000/svg";
 function $$(s,r){return[].slice.call((r||C).querySelectorAll(s))}
 function q(){return parseFloat(getComputedStyle(C).getPropertyValue("--q"))||18}
+/* el signo decimal: coma, y en inglés punto */
+function EN(){return document.documentElement.lang==="en"}
+function dc(s){return EN()?s:s.replace(".",",")}
 var nveces={};function vez(t){return nveces[t]=(nveces[t]||0)+1}
 
 /* ---- lo escrito a mano: cada palabra es un dibujo; el texto sigue debajo para los lectores y para el inglés */
@@ -376,7 +382,7 @@ var T1=t1();
 function f_(el){return el.closest(".t1")?T1:el.closest(".gra")?1.9:el.closest(".t2")?1.72:el.closest(".t3")?1.5:el.closest(".tab,.tag")?1.06:1.25}
 function mano(el,ar,ab){var f=f_(el);if(f>2){ar=2;ab=1}else if(el.closest(".tab")){ar=1.36;ab=.64}$$(".mt",el).forEach(function(m){if(m.nextSibling&&m.nextSibling.className==="ms")palabras(m.parentNode,ar||1,ab||1,f)});
  $$("[data-tex]",el).forEach(function(x){var F=cuenta(x);x.innerHTML=F.mml+M.enCuadro(F.b,F.R,ar||1,ab||1,"",f)});if(el.classList.contains("sub")||el.classList.contains("cab"))subraya(el)}
-function cuenta(x){var t=x.getAttribute("data-tex");return M.formula(t,x._v||(x._v=vez(t)))}
+function cuenta(x){var t=x.getAttribute("data-tex");if(EN())t=t.replace(/\{,\}/g,".");return M.formula(t,x._v||(x._v=vez(t)))}
 /* raya de lápiz por debajo */
 function subraya(el){var v=el.querySelector(":scope>.sr"),S=$$("svg.mn",el);if(!S.length)return;var a=S[0].getBoundingClientRect(),b=S[S.length-1].getBoundingClientRect(),w=b.right-a.left;if(v&&v._w===Math.round(w))return;if(v)v.remove();if(w<4||Math.abs(a.top-b.top)>4)return;
  var g=el.classList.contains("sub"),u=q()/18,L=new M.Lienzo(w/u/18,g?1:.6,el.textContent);if(g){L.traza([[2,5],[w/u*.35,3.4],[w/u*.7,4],[w/u-4,2.4],[w/u+2,3.4,1],[w/u*.7,8.6],[w/u*.3,10],[w/u*.12,11]],{c:"ro",g:2.7,paso:14})}else L.traza([[0,4],[w/u*.5,3],[w/u,3.4]],{c:"az",g:1.5,paso:14});
@@ -400,7 +406,7 @@ function resultado(F,ar,ab,f){var b=F.b,R=F.R,w=b.w+72,y0=-(Math.max(b.h,165)+32
 /* de lo que sale a lo que se escribe */
 function flecha(x){var L=new M.Lienzo(2.4,2,"f"+vez("fle"));L.traza([[2,12.5],[20,11.6],[38,12.4]],{c:"ro",g:2});L.punta(40,12.4,.02,{c:"ro",g:2,p:9});var v=x.querySelector("svg");if(v)v.remove();x.insertAdjacentHTML("beforeend",L.svg())}
 /* las funciones de Excel, en verde */
-function excel(x,ar,ab){if(!x.querySelector(".mt")){var m=document.createElement("span");m.className="mt";m.textContent=x.textContent;x.textContent="";x.appendChild(m);var z=document.createElement("span");z.className="ms";z.setAttribute("aria-hidden","true");x.appendChild(z)}
+function excel(x,ar,ab){if(!x.querySelector(".mt")){var m=document.createElement("span");m.className="mt";while(x.firstChild)m.appendChild(x.firstChild);x.appendChild(m);var z=document.createElement("span");z.className="ms";z.setAttribute("aria-hidden","true");x.appendChild(z)}
  var t=x.querySelector(".mt").textContent,R=M.azar(M.semilla(t)),b=M.palabra(t,R),k=.80,w=b.w*k+56,S=b.s.map(function(t){return{g:t.g*.94,p:t.p.map(function(p){return[p[0]*k+26,p[1]*k+8,p[2]]})}}),s=M.enCuadro({w:w,h:0,d:0,s:S},R,ar,ab,"ve"),
   P=[[14,-158],[w*.5,-161],[w-14,-157],[w-3,-144],[w-4,-70],[w-4,14],[w-16,26],[w*.5,29],[14,26],[3,12],[4,-70],[3,-144],[16,-159]],d=M.curva(P,24).map(function(c){return M.contorno(c,M.W*.82,R,1,1,1)}).join("");
  x.querySelector(".ms").innerHTML=s.replace("</svg>",'<path d="'+d+'"/></svg>')}
@@ -413,14 +419,14 @@ crono:function(){var L=new M.Lienzo(7,8,"crono"),x=61,y=82;
  L.traza([[x+31.5,y-40],[x+35,y-44.5,1],[x+32,y-47.5,1],[x+38,y-53,1],[x+49.5,y-42.5,1],[x+44,y-37,1],[x+41,y-39.5,1],[x+37.5,y-35]],{g:1.7});L.sombra([[x+33,y-47],[x+38,y-52],[x+48,y-42.5],[x+43.5,y-38]],{an:20,sep:3.4,a:.4});
  L.circulo(x,y,49,{g:2.1,a0:-1.3});L.circulo(x,y,42,{g:1.3,a0:.4,sob:.1});
  L.traza([[x-32,y-15],[x,y-16],[x+31,y-15],[x+34,y-12],[x+34,y+13],[x+31,y+17],[x,y+18],[x-31,y+17],[x-34,y+13],[x-34,y-12],[x-30,y-16]],{g:1.8});
- L.texto(x-3,y+11,"12,47",{al:14.5,an:.5,gr:1.12});
- L.traza([[x+15,y+13.5],[x+22,y+13],[x+29,y+13.6]],{c:"ro",g:2.2});L.traza([[x+12,y+29],[x+20,y+27],[x+23,y+18]],{c:"ro",g:1.5});L.punta(x+23.2,y+17,-1.45,{c:"ro",g:1.5,p:5.5});L.texto(x-24,y+33,"0,01 s",{c:"ro",al:8.6});return L},
+ L.texto(x-3,y+11,dc("12.47"),{al:14.5,an:.5,gr:1.12});
+ L.traza([[x+15,y+13.5],[x+22,y+13],[x+29,y+13.6]],{c:"ro",g:2.2});L.traza([[x+12,y+29],[x+20,y+27],[x+23,y+18]],{c:"ro",g:1.5});L.punta(x+23.2,y+17,-1.45,{c:"ro",g:1.5,p:5.5});L.texto(x-24,y+33,dc("0.01 s"),{c:"ro",al:8.6});return L},
 regla:function(c){c=Math.min(16,c);var L=new M.Lienzo(c,6,"regla"),w=c*18,u=12,x0=w/2-(234-234)*u-12,X=function(m){return x0+(m-234)*u},a=Math.ceil(234-(x0-6)/u),z=Math.floor(234+(w-10-x0)/u),y=52,h=48;
  L.sombra([[2,24],[X(234),24],[X(234),y-2],[4,y-2]],{c:"na",an:-28,sep:4.6,a:.46});L.traza([[1,23],[X(234)*.5,22.4],[X(234),23,1],[X(234)+.4,36],[X(234),y-2]],{c:"na",g:1.9});L.traza([[4,y-3],[1,43],[5,36],[1,29],[3,23]],{c:"na",g:1.5});
  L.linea(1,y,w-2,y,{g:2});L.linea(3,y+h,w-3,y+h,{g:2});L.traza([[1,y],[4,y+12],[0,y+24],[4,y+36],[2,y+h]],{g:1.4});L.traza([[w-2,y],[w-5,y+12],[w-1,y+24],[w-5,y+36],[w-3,y+h]],{g:1.4});
  for(var m=a;m<=z;m++){if(X(m)<7||X(m)>w-8)continue;var l=m%10===0?19:m%5===0?14:8;L.linea(X(m),y+1,X(m),y+l,{g:m%10===0?1.8:1.3,t:.3});if(m%10===0)L.texto(X(m),y+37,String(m),{al:9.4,an:.5})}
  L.texto(w-12,y+42,"mm",{al:7.6,an:1});
- L.sombra([[X(233.5),y-14],[X(234.5),y-14],[X(234.5),y+9],[X(233.5),y+9]],{c:"ro",an:-60,sep:3,a:.5,m:.2});[233.5,234.5].forEach(function(m){L.linea(X(m),y-15,X(m),y+10,{c:"ro",g:1.5,t:.3})});L.texto(X(234.5)+9,y-14,"± 0,5 mm",{c:"ro",al:9});return L},
+ L.sombra([[X(233.5),y-14],[X(234.5),y-14],[X(234.5),y+9],[X(233.5),y+9]],{c:"ro",an:-60,sep:3,a:.5,m:.2});[233.5,234.5].forEach(function(m){L.linea(X(m),y-15,X(m),y+10,{c:"ro",g:1.5,t:.3})});L.texto(X(234.5)+9,y-14,dc("± 0.5 mm"),{c:"ro",al:9});return L},
 rect:function(){var L=new M.Lienzo(12,9,"rect"),x=9,y=27,w=162,h=98,e=9;
  L.sombra([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],{an:-50,sep:5.2,a:.30});
  L.sombra([[x+w,y],[x+w+e,y],[x+w+e,y+h],[x+w,y+h]],{c:"ro",an:-35,sep:3.4,a:.6,m:.3});L.sombra([[x,y-e],[x+w,y-e],[x+w,y],[x,y]],{c:"ro",an:-55,sep:3.4,a:.6,m:.3});
@@ -437,7 +443,7 @@ gauss:function(c,T){c=Math.max(17,Math.min(43,c));var gr=c>=36,H=gr?29:20,L=new 
  L.sombra(a.concat([[cx,y0]]),{c:"na",an:-58,sep:5.4,a:.40,g:2.8});L.sombra(b.concat([[cx,y0]]),{c:"az",an:52,sep:5.4,a:.36,g:2.7});
  L.traza(a,{c:"na",g:2.8,t:.4});L.traza(b,{c:"az",g:2.8,t:.4});L.rayas(cx,y0-A+5,cx,y0-3,{c:"az",g:1.5,l:9,h:6});
  L.linea(4,y0,c*18-10,y0,{c:"gr",g:2.1});L.punta(c*18-4,y0,0,{c:"gr",g:2.1,p:10});
- [.445,.45,.455].forEach(function(t){L.linea(X(t),y0,X(t),y0+7,{c:"gr",g:1.6,t:.2});L.texto(X(t),y0+27,t.toFixed(3).replace(".",","),{c:"gr",al:10*e,an:.5})});L.tex(c*18-6,y0+27,"t\\ (\\text{s})",{c:"gr",al:10*e,an:1});
+ [.445,.45,.455].forEach(function(t){L.linea(X(t),y0,X(t),y0+7,{c:"gr",g:1.6,t:.2});L.texto(X(t),y0+27,dc(t.toFixed(3)),{c:"gr",al:10*e,an:.5})});L.tex(c*18-6,y0+27,"t\\ (\\text{s})",{c:"gr",al:10*e,an:1});
  [.452,.447,.455,.449,.451].forEach(function(t){L.punto(X(t),y0,5.2,{c:"gr"})});
  function cota(y,d,tx,co){var P=M.monta(M.lee(tx),L.R),w=P.w*.112*e+14;L.linea(cx-d,y-7,cx-d,y+7,{c:co,g:2,t:.3});L.linea(cx+d,y-7,cx+d,y+7,{c:co,g:2,t:.3});L.linea(cx-d,y,cx-w/2,y,{c:co,g:2});L.linea(cx+w/2,y,cx+d,y,{c:co,g:2});L.pon(P,cx,y+5.5,{al:11.2*e,an:.5,c:co})}
  cota(y0+47,3*sm,"\\pm\\varepsilon_{\\bar t}","az");cota(y0+76,3*s,"\\pm 3s","na");
@@ -460,8 +466,8 @@ pendulo:function(c){var k=c>=9?1:.70,L=new M.Lienzo(c>=9?9:6,c>=9?11:8,"pendulo"
  L.flecha(x+n[0]*e+3,y+n[1]*e+6,bx+n[0]*e,by+n[1]*e,{c:"ro",g:1.7,p:8});L.punta(x+n[0]*e+2,y+n[1]*e+3,-Math.PI/2-a,{c:"ro",g:1.7,p:8});L.texto((x+bx)/2+n[0]*e+7,(y+by)/2+3,"L",{c:"ro",al:c>=9?13.5:11});return L},
 tl:function(c){c=Math.max(16,Math.min(32,c));var g=c>=27,kx=Math.min(5,Math.floor((c-5.5)/5)),ky=g?4:3,x0=(g?5:4)*18,H=ky*4+5,y0=(ky*4+2)*18,L=new M.Lienzo(c,H,"tl"),X=function(l){return x0+(l-.25)*10*kx*18},Y=function(t){return y0-(t-1)*2*ky*18},al=g?10.6:9.6,xe=X(.75)+(g?16:10);
  L.linea(x0-5,y0,xe,y0,{g:2.1,t:.5});L.punta(xe+5,y0,0,{g:2.1,p:10});L.linea(x0,y0+5,x0,Y(3)-16,{g:2.1,t:.5});L.punta(x0,Y(3)-21,-Math.PI/2,{g:2.1,p:10});
- [1,1.5,2,2.5,3].forEach(function(t){L.linea(x0-5,Y(t),x0+4,Y(t),{g:1.6,t:.2});L.texto(x0-11,Y(t)+al*.78,t.toFixed(1).replace(".",","),{al:al,an:1})});
- [.3,.4,.5,.6,.7].forEach(function(l){L.linea(X(l),y0-4,X(l),y0+5,{g:1.6,t:.2});L.texto(X(l),y0+al*2.45,l.toFixed(1).replace(".",","),{al:al,an:.5})});
+ [1,1.5,2,2.5,3].forEach(function(t){L.linea(x0-5,Y(t),x0+4,Y(t),{g:1.6,t:.2});L.texto(x0-11,Y(t)+al*.78,dc(t.toFixed(1)),{al:al,an:1})});
+ [.3,.4,.5,.6,.7].forEach(function(l){L.linea(X(l),y0-4,X(l),y0+5,{g:1.6,t:.2});L.texto(X(l),y0+al*2.45,dc(l.toFixed(1)),{al:al,an:.5})});
  L.linea(X(.27),Y(4.01*.27+.006),X(.73),Y(4.01*.73+.006),{c:"ro",g:2.8,t:.25});
  [[.3,1.21,.022],[.4,1.613,.051],[.5,2.016,.028],[.6,2.403,.062],[.7,2.822,.067]].forEach(function(p){var x=X(p[0]),y=Y(p[1]),e=p[2]*2*ky*18;L.linea(x,y-e,x,y+e,{g:1.7,t:0});L.linea(x-6,y-e,x+6,y-e,{g:1.7,t:.2});L.linea(x-6,y+e,x+6,y+e,{g:1.7,t:.2});L.punto(x,y,4.3)});
  L.tex(x0+13,Y(3)-8,"T^2\\ (\\text{s}^2)",{al:al*1.12});L.tex(xe+8,y0-12,"L\\ (\\text{m})",{al:al*1.12,an:1});
@@ -472,7 +478,7 @@ video:function(c,T,el){c=Math.min(+el.getAttribute("data-c"),c);var L=new M.Lien
  var x=w-31,y=h-31;L.sombra([[x-6,y-10],[x+11,y],[x-6,y+10]],{c:"ro",an:-30,sep:2.6,g:2.4,a:.95,m:.2});L.traza([[x-6,y-10],[x+11,y,1],[x-6,y+10,1],[x-6,y-11]],{c:"ro",g:1.8});L.circulo(x,y,18,{c:"ro",g:2});L.linea(16,h-30,w-62,h-30,{g:1.4});L.punto(26,h-30,3.6);return L}
 };
 function figura(el){var v0=el.closest(".vthumb"),c=Math.min(+el.getAttribute("data-c")||99,Math.floor(((v0?C.clientWidth-30:el.parentNode.clientWidth)+1)/q()));if(c<4)return;if(el.dataset.fig==="gauss")el.parentNode.classList.toggle("an",c>=36);
- var T=$$(".mt",el).map(function(m){return m.textContent.trim()}),k=c+"|"+T.join("|");if(el._k===k)return;el._k=k;var L=FIG[el.getAttribute("data-fig")](c,T,el),v=el.querySelector("svg"),t=document.createElement("div");t.innerHTML=L.svg();if(v)v.replaceWith(t.firstChild);else el.appendChild(t.firstChild)}
+ var T=$$(".mt",el).map(function(m){return m.textContent.trim()}),k=c+"|"+T.join("|")+(EN()?"|en":"");if(el._k===k)return;el._k=k;var L=FIG[el.getAttribute("data-fig")](c,T,el),v=el.querySelector("svg"),t=document.createElement("div");t.innerHTML=L.svg();if(v)v.replaceWith(t.firstChild);else el.appendChild(t.firstChild)}
 function numero(el){var L=new M.Lienzo(2.4,2.4,"n"+el.dataset.num);L.texto(21,29.5,el.dataset.num,{al:13,an:.5,gr:1.15});L.circulo(21.6,21.6,17.5,{c:"ro",g:2.3,a0:-2.2,de:.10,sob:.5});el.insertAdjacentHTML("beforeend",L.svg())}
 function cheuron(el){var L=new M.Lienzo(1,1,"che");L.traza([[3,6],[9,12.6,1],[15.4,5.4]],{g:2});el.innerHTML=L.svg()}
 
@@ -482,7 +488,7 @@ function escribe(z){z._hecho=1;
  $$(".mano",z).forEach(function(e){if(!e.parentNode.closest(".mano"))parte(e)});
  $$(".ren",z).forEach(function(r){hazlo(r,function(){renglon(r)})});
  $$(".mano",z).forEach(function(e){if(!e.closest(".ren"))hazlo(e,function(){mano(e)})});
- $$("[data-tex]",z).forEach(function(x){if(x.closest(".ren,.mano"))return;var F=cuenta(x);x.innerHTML=F.mml+(x.closest(".tab")?M.enCuadro(F.b,F.R,1.36,.64,"",1.06):M.enTexto(F.b,F.R))});
+ $$("[data-tex]",z).forEach(function(x){if(x.closest(".ren,.mano"))return;hazlo(x,function(){var F=cuenta(x);x.innerHTML=F.mml+(x.closest(".tab")?M.enCuadro(F.b,F.R,1.36,.64,"",1.06):M.enTexto(F.b,F.R))})});
  $$(".fle",z).forEach(function(x){if(!x.closest(".ren"))flecha(x)});
  $$(".num",z).forEach(numero);$$(".che",z).forEach(cheuron);
  $$(".fg",z).forEach(function(f){hazlo(f,function(){figura(f)})})}
@@ -502,7 +508,9 @@ function rehaz(){var t=t1();if(t!==T1){T1=t;$$(".t1").forEach(function(e){mano(e
 rehaz();
 var an=innerWidth,tm;addEventListener("resize",function(){if(innerWidth===an)return;an=innerWidth;clearTimeout(tm);tm=setTimeout(rehaz,120)});addEventListener("load",rehaz);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cuadra);
 /* al cambiar de idioma se vuelve a escribir */
-var pend=[];new MutationObserver(function(ms){ms.forEach(function(m){var e=m.target.parentElement;while(e&&!e._pon)e=e.parentElement;if(e&&pend.indexOf(e)<0)pend.push(e)});if(pend.length)requestAnimationFrame(function(){pend.splice(0).forEach(function(e){e._pon();vela(e)});cuadra()})}).observe(C,{characterData:true,subtree:true});
+var pend=[],LG=EN();function otra(e){while(e&&!e._pon)e=e.parentElement;if(e&&pend.indexOf(e)<0)pend.push(e)}function lanza(){if(pend.length)requestAnimationFrame(function(){pend.splice(0).forEach(function(e){e._pon();vela(e)});cuadra()})}
+new MutationObserver(function(ms){ms.forEach(function(m){otra(m.target.parentElement)});lanza()}).observe(C,{characterData:true,subtree:true});
+new MutationObserver(function(){if(LG===EN())return;LG=EN();$$("[data-tex],.fg").forEach(otra);lanza()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 /* se escribe al llegar a ello, una sola vez; con «reducir movimiento», ya escrito */
 var GR=[],vivo=window.IntersectionObserver&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!document.hidden;
 function tinta(g){return $$("svg.mn path,svg.dib path",g)}

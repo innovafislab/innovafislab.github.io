@@ -261,6 +261,7 @@ html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runna
     <div class="tot"><h3>Medida</h3><div class="v" id="rTot"></div><p>Parte entera + parte decimal.</p></div>
   </div>
 </main>
+<script>/* los textos de esta página, en inglés: los toma i18n.js */window.I18N={"Cómo se lee el calibre": "How to read the caliper", "Medida =": "Measurement =", "parte entera": "integer part", "(milímetros de la regla antes del 0 del nonio) +": "(millimetres on the main scale before the 0 of the vernier) +", "parte decimal": "decimal part", "(raya del nonio que mejor coincide con la regla).": "(vernier line that best matches the main scale).", "Calibre midiendo una pieza, con el detalle del nonio": "Caliper measuring a part, with a close-up of the vernier", "Tamaño de la pieza": "Size of the part", "Reducir 0,05 mm": "Decrease by 0.05 mm", "Aumentar 0,05 mm": "Increase by 0.05 mm", "Parte entera": "Integer part", "Última raya de la regla a la izquierda del cero del nonio.": "Last line of the main scale to the left of the vernier zero.", "Parte decimal": "Decimal part", "Medida": "Measurement", "Parte entera + parte decimal.": "Integer part + decimal part.", "Detalle del nonio": "Vernier close-up", "Instrumentos": "Instruments", "Lectura de un calibre con nonio de 1/20: parte entera y parte decimal.": "Reading a caliper with a 1/20 vernier: integer part and decimal part."};</script>
 <script src="lib/zoom.js"></script>
 <script>
 (function () {
@@ -271,7 +272,8 @@ html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runna
   var AP = 0.05, D0 = 8, NS = "http://www.w3.org/2000/svg", RED = "#b3261e", DIR = "img/recursos/calibre-";
   var ZL = 5.2, ZW = 26, ZT = 5.1, ZH = 9.7; // detalle: milímetros a la izquierda del cero del nonio, ancho, lo que se ve por encima de la línea de unión y alto
   var $ = function (id) { return document.getElementById(id); };
-  function fmt(v, d) { return v.toFixed(d).replace(".", ","); }
+  function EN() { return document.documentElement.lang === "en"; }
+  function fmt(v, d) { var s = v.toFixed(d); return EN() ? s : s.replace(".", ","); }
   function split(L) {
     var e = Math.floor(L + 1e-9), k = Math.round((L - e) / AP);
     if (k >= 20) { e += 1; k = 0; }
@@ -362,15 +364,17 @@ html.dk .ctl button{color:#aeb8c3!important}html.dk #slide::-webkit-slider-runna
     mE.setAttribute("d", "M" + r.e + " 0 V" + -rayaR(r.e)); m0.setAttribute("d", "M" + P + " 0 V" + rayaN(0));
     mR.setAttribute("d", "M" + (r.e + r.k) + " 0 V" + -rayaR(r.e + r.k)); mN.setAttribute("d", "M" + (P + r.k * .95) + " 0 V" + rayaN(r.k));
     aro.setAttribute("cx", r.e + r.k);
-    tE1.textContent = String(r.e / 10).replace(".", ",") + " cm"; tE2.textContent = "= " + r.e + " mm"; tE1.setAttribute("x", P - 1.2); tE2.setAttribute("x", P - 1.2);
+    tE1.textContent = (EN() ? String(r.e / 10) : String(r.e / 10).replace(".", ",")) + " cm"; tE2.textContent = "= " + r.e + " mm"; tE1.setAttribute("x", P - 1.2); tE2.setAttribute("x", P - 1.2);
     var xd = P + r.k * .95, ad = xd - 2.2 < P - .2 ? "start" : (xd + 2.2 > x0 + ZW - .3 ? "end" : "middle");
     set(tD, { x: ad === "start" ? P - .3 : ad === "end" ? x0 + ZW - .4 : xd, "text-anchor": ad }); tD.textContent = "+" + fmt(r.d, 2) + " mm";
     $("rInt").textContent = r.e + " mm";
     $("rDec").textContent = fmt(r.d, 2) + " mm";
     var nl = fmt(r.k / 2, r.k % 2 ? 1 : 0);
-    $("rDecTxt").textContent = "Coincide la raya " + nl + " del nonio: " + nl + (r.k === 2 ? " décima" : " décimas") + " = " + fmt(r.d, 2) + " mm.";
+    $("rDecTxt").textContent = EN() ? "Line " + nl + " of the vernier matches: " + nl + (r.k === 2 ? " tenth" : " tenths") + " = " + fmt(r.d, 2) + " mm." : "Coincide la raya " + nl + " del nonio: " + nl + (r.k === 2 ? " décima" : " décimas") + " = " + fmt(r.d, 2) + " mm.";
     $("rTot").textContent = fmt(r.L, 2) + " mm";
   }
+  // al cambiar de idioma cambian las cifras y sus rótulos
+  new MutationObserver(function () { if (pos !== null) draw(pos, split(tgt)); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   function pone(v) { $("slide").value = Math.min(50, Math.max(2, Math.round(v / AP) * AP)).toFixed(2); render(); }
   function nudge(d) { pone(parseFloat($("slide").value) + d); }
   $("slide").addEventListener("input", render);
