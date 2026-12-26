@@ -1,7 +1,7 @@
 // Como eq.js, para las tarjetas de FAI, que ya llevaban una captura: mide la ecuación de cfg.json con las letras de la página y guarda su marcado. node fai_eq.js <clave>
 const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs'),k=process.argv[2],C=JSON.parse(fs.readFileSync(__dirname+'/cfg.json','utf8'))[k];
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
- await p.goto('http://localhost:8790/laboratorios.html');await p.evaluate(()=>{document.querySelectorAll('details.lab').forEach(d=>d.open=true)});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1200);
+ await p.goto('http://localhost:8790/laboratorios.html#fisica');await p.evaluate(()=>{document.querySelectorAll('details.lab').forEach(d=>d.open=true)});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(1200);
  const r=await p.evaluate(C=>{const box=document.createElement('div');box.className='practice';box.style.cssText='position:fixed;left:0;top:0;width:480px;z-index:99999';box.innerHTML='<div class="fig" style="aspect-ratio:16/10"><svg viewBox="0 0 240 150"><text x="20" y="80" class="m a" style="font-size:14px" data-eq="1">'+C.eq+'</text></svg></div>';document.body.appendChild(box);
   const sv=box.querySelector('svg'),e=sv.querySelector('text'),M=sv.getScreenCTM().inverse().multiply(e.getScreenCTM()),q=e.getBBox();return {n:1,bb:[M.a*q.x+M.e,M.d*q.y+M.f,M.a*q.width,M.d*q.height].map(v=>+v.toFixed(2)),html:e.outerHTML,blk:C.lab}},C);
  fs.writeFileSync(__dirname+'/eq_'+k+'.json',JSON.stringify(r,null,1));console.log(JSON.stringify(r));await b.close()})();
