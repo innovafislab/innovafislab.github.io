@@ -584,7 +584,7 @@
  },
  "cua-fra": {
   "file": "app-cua-franck-hertz.html",
-  "h4": "Experimento de Franck-Hertz",
+  "h4": "Experimento de Franck-Hertz: mercurio",
   "name": "cua-franck-hertz",
   "lab": "cuantica",
   "view": [
@@ -1431,5 +1431,49 @@
    235,
    2720
   ]
+ },
+ "cua-frd": {
+  "file": "app-cua-franck-hertz-digital.html",
+  "h4": "Experimento de Franck-Hertz: mercurio",
+  "name": "cua-franck-hertz",
+  "lab": "cuantica",
+  "view": [
+   0,
+   0.35,
+   1.28,
+   -0.0117,
+   0.1681,
+   -0.1404
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   235,
+   2720
+  ],
+  "corner": "TR"
+ },
+ "cua-fne": {
+  "file": "app-cua-franck-hertz-neon.html",
+  "h4": "Experimento de Franck-Hertz: neón",
+  "name": "cua-franck-hertz-neon",
+  "lab": "cuantica",
+  "view": [
+   0,
+   0.35,
+   1.28,
+   -0.0117,
+   0.1681,
+   -0.1404
+  ],
+  "js": "window.__frz=true;",
+  "wait": 500,
+  "crop": [
+   60,
+   235,
+   2720
+  ],
+  "corner": "TR"
  }
 }
