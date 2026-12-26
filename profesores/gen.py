@@ -4,6 +4,7 @@
 Desde el 26 de diciembre de 2026 la página no está en la web, que es pública: es la página «Profesores» del sitio de SharePoint del equipo,
 y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
 Todo se hace desde la página: ningún botón acaba en la vista de carpetas de SharePoint (salvo en el móvil, donde no se puede arrastrar).
+Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint: carga la mitad de programas y se ve igual. Sin eso, o con «?env=Embedded», tarda más.
 
   · Arriba del todo, en todas las páginas, «Volver a la web» y el índice de los laboratorios.
   · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, la carpeta de las fichas por curso, lo que se vaya añadiendo, «Arrastra aquí un documento»
