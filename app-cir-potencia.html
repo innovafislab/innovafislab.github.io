@@ -215,7 +215,12 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 @media (min-width:821px) and (max-width:1200px) and (min-height:521px){header{gap:8px 10px;padding:8px 12px}.tab .pl{display:none}header h1{font-size:clamp(17px,1.9vw,22px)}header .tabs .tab{padding:5px 9px;font-size:13px}header .encb .encl{display:none}}
 @media (min-width:821px) and (max-width:1000px) and (min-height:521px){.tab .pr{display:none}header .tabs .tab{min-width:34px}}
 body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important}</style>
-<style>body.conhoja #pinL,body.conhoja #pinL *{visibility:hidden!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .msel{flex:1 1 auto!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 6px!important}</style>
+<style>body.conhoja #pinL,body.conhoja #pinL *{visibility:hidden!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .msel{flex:1 1 auto!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 6px!important}
+/* móvil estrecho, de pie: la fila de abajo entera sin cortar ningún rótulo */
+@media (max-width:385px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts:has(.besq){gap:5px!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 4px!important;font-size:12.5px!important}}
+/* móvil tumbado: los botones, a dos o tres por fila; con poca altura, todo algo más bajo, para que «Esquema» no quede fuera */
+@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.acts:has(.besq){gap:5px!important}html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{padding:0 4px!important;font-size:12.5px!important}}
+@media (max-height:330px) and (orientation:landscape){html body:not(#_) .mctl .mrow.acts:has(.besq) .mmbtn{height:29px!important}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:4px!important}html body:not(#_) .mctl .mrow.segs .seg{height:27px!important}}</style>
 <style>.mctl .msl b{font-weight:700}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) #pinL.lcds canvas{height:34px!important}}
 @media (max-height:520px) and (orientation:landscape){.mctl .ll{display:none}html body:not(#_) .mctl .msl>span{flex-basis:5.5em!important;width:5.5em!important;letter-spacing:-.02em}}</style>
