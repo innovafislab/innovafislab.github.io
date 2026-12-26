@@ -38,7 +38,7 @@ html.dk{background:#0f141a}
 html.dk [style*="color:#111"],html.dk [style*="color: #111"],html.dk [style*="color:#1b2430"]{color:var(--ink)!important}
 html.dk{--navy:#2b5784!important}
 html.dk header h1{color:var(--ink)!important}
-html.dk .sim,html.dk svg.sim{filter:invert(.9) hue-rotate(180deg) saturate(1.1)}
+html.dk .sim,html.dk svg.sim,html.dk svg.scene,html.dk .col canvas{filter:invert(.9) hue-rotate(180deg) saturate(1.1)}
 html.dk [style*="#fff0c1"]{background:#2b2617!important}
 html.dk .read>label{background:var(--paper)!important}
 html.dk .sim3 .gph,html.dk .sim3 .per{background:rgba(255,255,255,.94)!important;border-color:#e2e6eb!important;filter:invert(.88) hue-rotate(180deg)}
@@ -236,9 +236,10 @@ const REF={ice:2100,water:4180,vapor:2010,Lf:334.4,Lv:2257};
 const NAME={ice:'Hielo',fusion:'Fusión',water:'Agua',vaporization:'Vaporización',vapor:'Vapor'};
 const PHN={ice:'Calentamiento del hielo',fusion:'Fusión del hielo',water:'Calentamiento del agua',vaporization:'Vaporización',vapor:'Calentamiento del vapor'};
 const COL={ice:'#2f6fb7',water:'#148a86',vapor:'#8a4fb0'};
-const nf=(x,d)=>Number.isFinite(x)?(Math.abs(x)<0.5*10**-Math.max(0,d)?0:x).toLocaleString('es-ES',{minimumFractionDigits:Math.max(0,d),maximumFractionDigits:Math.max(0,d)}):'–';
+const EN=()=>document.documentElement.lang==='en'; // en inglés, los decimales van con punto
+const nf=(x,d)=>Number.isFinite(x)?(Math.abs(x)<0.5*10**-Math.max(0,d)?0:x).toLocaleString(EN()?'en-GB':'es-ES',{minimumFractionDigits:Math.max(0,d),maximumFractionDigits:Math.max(0,d)}):'–';
 const K=(s,disp)=>katex.renderToString(s,{throwOnError:false,displayMode:!!disp});
-const tn=(x,d)=>(Math.abs(x)<0.5*10**-Math.max(0,d)?0:x).toFixed(Math.max(0,d)).replace('-','−').replace('.','{,}');
+const tn=(x,d)=>(Math.abs(x)<0.5*10**-Math.max(0,d)?0:x).toFixed(Math.max(0,d)).replace('-','−').replace('.',EN()?'.':'{,}');
 function roundErr(e){if(!(e>0))return{e:0,d:2};let p=Math.floor(Math.log10(e)),d=-p,r=Math.round(e*10**d)/10**d;if(r>=10**(p+1)*(1-1e-12)){d-=1;r=Math.round(e*10**d)/10**d;}return{e:r,d};}
 function pm(v,e,unit){const R=roundErr(e);let s;if(R.d<0||Math.abs(v)>=1e4){const k=Math.floor(Math.log10(Math.abs(v)||1)),dd=Math.max(0,R.d+k);s='('+tn(v/10**k,dd)+'\\pm '+tn(R.e/10**k,dd)+')\\cdot 10^{'+k+'}';}else s='('+tn(v,R.d)+'\\pm '+tn(R.e,R.d)+')';return s+(unit?'\\ '+unit:'');}
 let S,measures=[],now=0,playing=false,frame=0,last=0,seed=86531,shown=-1;
@@ -339,7 +340,7 @@ $('reset').onclick=reset;$('complete').onclick=()=>{stop();now=S.total;$('play')
 $('newMeasures').onclick=()=>{measures=schedule();output(true);};
 for(const id of ['volt','res','mass','t0','maxT','dtm'])$(id).addEventListener('input',reset);$('real').addEventListener('change',reset);
 for(const id of ['errV','errI','errT','errM','errTime'])$(id).addEventListener('input',()=>{measures=schedule();labels();output(true);});
-$('speed').addEventListener('input',labels);window.addEventListener('resize',()=>output(true));
+$('speed').addEventListener('input',labels);window.addEventListener('resize',()=>{labels();output(true)});
 $('csv').onclick=()=>{const u=unc(),seen=measures.filter(p=>p.t<=now+1e-7),L=['n;tramo;t_s;error_t_s;T_C;error_T_C'];seen.forEach((p,j)=>L.push([j+1,NAME[p.key],nf(p.tObs,2),nf(u.t,2),nf(p.T,2),nf(u.T,1)].join(';')));L.push('');L.push('masa_kg;'+nf(S.m,3)+';error_masa_kg;'+nf(u.m,5));L.push('tension_V;'+nf(S.V,2)+';error_V;'+nf(u.V,2));L.push('intensidad_A;'+nf(S.I,3)+';error_I;'+nf(u.I,2));
  const blob=new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='medidas_calorimetria.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 $('formula').innerHTML=[K('P = V I'),K('\\varepsilon_P = \\sqrt{(I\\,\\varepsilon_V)^2 + (V\\,\\varepsilon_I)^2}'),K('c = \\dfrac{P}{m\\,a}'),K('\\varepsilon_c = c\\,\\sqrt{\\left(\\dfrac{\\varepsilon_P}{P}\\right)^2 + \\left(\\dfrac{\\varepsilon_m}{m}\\right)^2 + \\left(\\dfrac{\\varepsilon_a}{a}\\right)^2}'),K('L = \\dfrac{P\\,\\Delta t}{m}'),K('\\varepsilon_L = L\\,\\sqrt{\\left(\\dfrac{\\varepsilon_P}{P}\\right)^2 + \\left(\\dfrac{\\varepsilon_{\\Delta t}}{\\Delta t}\\right)^2 + \\left(\\dfrac{\\varepsilon_m}{m}\\right)^2}')].map(s=>'<span>'+s+'</span>').join('');
