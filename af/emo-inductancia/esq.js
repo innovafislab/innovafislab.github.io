@@ -1,0 +1,19 @@
+/* ================= esquema del montaje, impreso en la hoja de la mesa (emo_esq.js) ================= */
+ESQ=x=>{const q=dibE(x),T=CHO.k,p=S.part,yt=27,yb=77;q.titulo();
+ // circuito que excita, en rojo; circuito que oscila, en amarillo; señal al osciloscopio, en azul
+ q.cab('r',[20,43],[20,yt],[58,yt],[58,34]);q.cab('r',[20,61],[20,yb],[58,yb],[58,70]);q.cab('y',[94,34],[94,yt],[137,yt],[137,49]);q.cab('y',[94,70],[94,yb],[137,yb],[137,55]);q.cab('b',[137,yt],[182,yt],[182,36]);q.cab('b',[137,yb],[182,yb],[182,66]);q.dot(137,yt);q.dot(137,yb);
+ q.fue(20,52,9.5,'cu');q.bov(58,34,70,6,1);q.bov(94,34,70,8,-1);
+ for(const y of[45,52,59])q.fl(CHO.B,1.1,67.5,y,84.5,y,3.6);q.le([['B']],76,41,10,'c',CHO.B);q.le([['L']],99,56,14);
+ q.ln(T,2.1,[128.5,49],[145.5,49]);q.ln(T,2.1,[128.5,55],[145.5,55]);
+ // osciloscopio
+ q.rec(160,36,44,30,2.5,'#f4f4f0');q.rec(163.5,39.5,29,23,1.2,'#d6e8f6',T,.8);for(const y of[43.5,51,58.5]){q.dot(198.4,y,T,1.7)}
+ const onda=(a,b,A,P,t,L,w)=>{x.strokeStyle=T;x.lineWidth=w;x.beginPath();x.moveTo(a-L*.07,b);for(let i=0;i<=240;i++){const u=i/240*L*.93;x.lineTo(a+u,b-A*Math.exp(-u/t)*Math.sin(2*Math.PI*u/P))}x.stroke()};onda(166.5,51,9,5.4,9,26,1);
+ q.tt(LNG.t(['generador','500 Hz'],['generator','500 Hz']),20,86);q.tt(LNG.t(['bobina de','excitación'],['excitation','coil']),58,86);q.tt(LNG.t('solenoide','solenoid'),94,86);q.le([['C'],[LNG.t(' = 1,47 nF',' = 1.47 nF'),0,1]],134.5,86.4,8.6,'c');q.tt(LNG.t('osciloscopio','oscilloscope'),183,86);
+ // lo que se ve en la pantalla: el circuito amarillo, que oscila y se amortigua
+ q.rec(12,103,98,40,1.5,'#eef5fb',T,.9);onda(21,125,19,22,44,84,1.5);{const a=21+5.5+22,b=a+22,y=113.4,m=u=>125-19*Math.exp(-(u-21)/44);for(const u of[a,b])q.ln(T,.7,[u,y-2.4],[u,m(u)-1.2]);q.cota(a+.5,y,b-.5,y);q.le([['T']],(a+b)/2,y-1.8,10.5,'c')}q.tt(LNG.t('en el osciloscopio','on the oscilloscope'),106.5,139.6,'right',6)
+ // el solenoide, con lo que cambia en cada parte
+ {const N=[['N']],l=[['l']],r=[['r']],V=[N,l,r][p];const e=q.tt(LNG.t('Parte ','Part ')+['I','II','III'][p]+LNG.t(': cambia',': changing'),131,99.6,'left',7.6,700);q.le(V,e+.6,99.8,11.5,0,'#b3420c');
+  q.rec(133,108,62,21,0,CHO.c,T,.9);x.strokeStyle='rgba(60,24,6,.50)';x.lineWidth=.55;for(let i=1;i<31;i++){x.beginPath();x.moveTo(133+2*i,108.4);x.lineTo(133+2*i,128.6);x.stroke()}for(const a of[130.4,195])q.rec(a,103.8,2.6,29.4,.6,'#c9cbca',T,.9);
+  q.cota(133.4,137.2,194.6,137.2);q.le(l,164,146.2,11.5,'c');q.cota(201.4,108.2,201.4,118.5);q.ln(T,.7,[198.6,118.5],[204.2,118.5]);q.le(r,204,116.4,11);
+  const w=q.an([['N'],[LNG.t(' vueltas',' turns'),0,1]],11)+7;q.rec(164-w/2,112.8,w,11.6,2,'#fdfdfb',T,0);q.le([['N'],[LNG.t(' vueltas',' turns'),0,1]],164,122.2,11,'c')}};
+LNG.cambio.push(()=>{HOJA.pinta();invalidate()});if(document.fonts&&document.fonts.load)Promise.all(['italic 20px KaTeX_Math','20px KaTeX_Main'].map(f=>document.fonts.load(f,'NLCTBlr0'))).then(()=>{HOJA.pinta();invalidate()}).catch(()=>{});

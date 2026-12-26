@@ -9,6 +9,8 @@ const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(
 const HZ=haz(SC,{R1:['r'],R2:['r'],Y1:['y'],Y2:['y'],B1:['b'],B2:['b']}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['R1','R2','Y1','Y2']);
 /* ================= rótulos en la mesa ================= */
 const RT={so:mesaT(0,0,0,'300 ESPIRAS','Ø 40 mm,  l = 160 mm',.150),caj:mesaT(0,0,0,'C = 1,47 nF','1 nF y 470 pF en paralelo',.140)};
+/* ================= la hoja con el esquema, pegada a la mesa (lo que lleva impreso, en esq.js) ================= */
+let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= lo que no se ve: corriente por los cables y campos de las dos bobinas ================= */
 const AUG=new THREE.Group();EXC.g.add(AUG);AUG.visible=false;
 /* ================= lo que se mueve ================= */

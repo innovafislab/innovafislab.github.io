@@ -11,6 +11,8 @@ const HZ=haz(SC,{P1:['r',190],P2:['r',170],P3:['b',150],C1:['y',150],C2:['y',130
 const CIP=['P1','P2','P3'],CIB=['C1','C2','C3'],COR=corrientes(HZ,[...CIP,...CIB]);
 /* ================= rótulos en la mesa ================= */
 const RT={mi:mesaT(0,0,0,'CORRIENTE','I, por la placa',.115),mu:mesaT(0,0,0,'TENSIÓN','a la salida del amplificador',.130)};
+/* ================= la hoja con el esquema, pegada a la mesa (lo que lleva impreso, en esq.js) ================= */
+let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= lo que no se ve: la corriente de la hoja, la carga de sus bordes y el campo ================= */
 // líneas de campo: con la conexión del montaje, suben por la rama de la derecha y cruzan el entrehierro hacia la izquierda
 const FLU=new THREE.Group();IMA.g.add(FLU);FLU.visible=false;

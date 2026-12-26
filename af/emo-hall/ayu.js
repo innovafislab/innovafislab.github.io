@@ -38,4 +38,6 @@ L.c1=Object.assign(ayCa(HZ,'P1','P2','P3'),{a:'cab',t:'Circuito de la placa',d:'
 L.c2=Object.assign(ayCa(HZ,'C1','C2','C3'),{a:'cab',t:'Circuito de las bobinas',d:'Lleva la corriente de las dos bobinas, que crea el campo. No tiene ninguna unión con el circuito de la placa.'});
 L.c3=Object.assign(ayCa(HZ,'H1','H2'),{a:'cab',t:'Cables de la tensión Hall',d:'Unen los bordes de arriba y de abajo de la hoja con el amplificador. Por ellos casi no pasa corriente: solo llevan la tensión que hay entre los dos.'});
 L.c4=Object.assign(ayCa(HZ,'U1','U2'),{a:'cab',t:'Salida del amplificador',d:'Llevan al polímetro azul la tensión '+U+', ya multiplicada por 10<sup>5</sup>.'});
+/* ----- la hoja ----- */
+ayHoja(HOJA,.12);ayAp(AP,L,'esq',{n:'Esquema del montaje',p:[HOJA.g],d:'Son los circuitos que están montados en la mesa, con cada cable de su color: el de la corriente '+I+', que recorre la hoja de cinc; el que lleva la tensión de sus bordes al amplificador y al polímetro azul; y, abajo, el de las bobinas, que crean el campo. Con «Ver el esquema» se lee de cerca.'});
 ayPon({AP,L,ini:ayIni('Con este montaje se mide la tensión Hall en un metal. Una corriente recorre una hoja de cinc metida en un campo magnético; el campo desvía las cargas hacia un borde, y entre los dos bordes aparece una tensión muy pequeña, que se amplifica y se mide.')})}

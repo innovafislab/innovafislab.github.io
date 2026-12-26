@@ -28,12 +28,13 @@ function setSw(v){if(v===S.sw)return;S.sw=v;SON.palanca(SWB.g.position);mide();s
 function setDial(i,id){if(S.d[i]===id)return;S.d[i]=id;POL[i].set(id);SON.dial(POL[i].g.position);mide();sig()}
 // si no ha saltado, el botón solo se hunde un poco
 function rearma(){if(!S.trip){SRC.aprieta();SON.boton(SRC.g.position,.6);return}S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.1);mide();sig()}
-function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;secu();COR.pon();if(a!==b)for(const q of[A2,NUC])b?SON.enchufa(q.g.position):SON.saca(q.g.position);mide();sig()}
+function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;esquema(p);secu();COR.pon();if(a!==b)for(const q of[A2,NUC])b?SON.enchufa(q.g.position):SON.saca(q.g.position);mide();sig()}
 // en la parte II el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
 function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb.visible=on;if(on){cable('G1');cable('G2')}else{const p=hacia(NUC.W,0,.0001,0);HZ.quita('G1',p);HZ.quita('G2',p)}}
+//@@FILE esq.js
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad; M: móvil en vertical con el recuadro casi cuadrado, más juntos. El transformador, en el centro; nada tapa nada (emo-banco/tapado.js)
-const LAY={S:{src:[-.200,-.265,.09],rhe:[-.390,-.075,.10],a1:[-.215,.145,.09],nuc:[.022,-.050,0],sw:[.012,.180,0],vm:[.172,.215,-.07],a2:[.320,-.025,-.20]},T:{rhe:[-.150,-.265,.03],src:[.118,-.340,-.04],nuc:[-.022,-.045,0],a1:[-.196,.100,.08],a2:[.204,-.010,-.12],sw:[-.045,.172,0],vm:[.100,.285,-.05]},M:{rhe:[-.252,-.100,.05],src:[-.080,-.300,.03],nuc:[.112,-.095,0],a1:[-.113,.094,.05],a2:[.268,-.172,-.12],sw:[.036,.140,0],vm:[.212,.202,-.07]}},cualD=()=>TALL?'T':PM()&&innerHeight>innerWidth?'M':'S';
+const LAY={S:{src:[-.200,-.265,.09],rhe:[-.390,-.075,.10],a1:[-.215,.145,.09],nuc:[.022,-.050,0],sw:[.012,.180,0],vm:[.172,.215,-.07],a2:[.320,-.025,-.20],ho:[[.217,-.262,-.04,.46]]},T:{rhe:[-.150,-.265,.03],src:[.118,-.340,-.04],nuc:[-.022,-.045,0],a1:[-.196,.100,.08],a2:[.204,-.010,-.12],sw:[-.045,.172,0],vm:[.100,.285,-.05],ho:[[-.215,.275,.06,.50],[.340,-.060,-.06,.48],[-.158,.305,.05,.36]]},M:{rhe:[-.252,-.100,.05],src:[-.080,-.300,.03],nuc:[.112,-.095,0],a1:[-.113,.094,.05],a2:[.268,-.172,-.12],sw:[.036,.140,0],vm:[.212,.202,-.07],ho:[[-.200,.236,.06,.50]]}},cualD=()=>TALL?'T':PM()&&innerHeight>innerWidth?'M':'S';
 const RTP={a1:[0,.026],a2:[.001,.022],vm:[0,.026]},RTM={a1:[0,.026],a2:[.001,.022],vm:[-.038,.026]};
 let LK='';
 const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl.e),A1.sal(A1.cl['10A'])],P3:()=>[A1.sal(A1.cl.COM),CLB[0].sal('ta')],P4:()=>[CLB[0].sal('ba'),SRC.sal(SRC.cl.b)],Y1:()=>[CLB[0].sal('tb'),SWB.sal(SWB.cl.i1)],K1:()=>[CLB[0].sal('bb'),SWB.sal(SWB.cl.i3)],Y2:()=>[CLB[1].sal('ta'),SWB.sal(SWB.cl.i2)],K2:()=>[CLB[1].sal('ba'),SWB.sal(SWB.cl.i4)],YV:()=>[SWB.sal(SWB.cl.ca),VM.sal(VM.cl.V)],KV:()=>[SWB.sal(SWB.cl.cb),VM.sal(VM.cl.COM)],G1:()=>[CLB[1].sal('tb'),A2.sal(A2.cl['10A'])],G2:()=>[CLB[1].sal('bb'),A2.sal(A2.cl.COM)]})[k]();
@@ -42,15 +43,15 @@ const VIA={S:{},T:{},M:{P1:{v:[[-.060,-.200],[-.105,-.130],[-.160,-.106],[-.184,
 const ARC={Y1:[.62,.004,.62],K1:[.62,.004,.62],Y2:[.62,.004,.62],K2:[.84,.004,.84]};
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,ARC[k]?arcoC(a,b,...ARC[k]):v.v,v)}
 function cablesB(s){for(const k of s?['Y2','K2','G1','G2']:['P3','Y1','P4','K1'])if(k[0]!=='G'||S.part===1)cable(k);COR.pon()}
-function layout(){LK=cualD();const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redC(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
+function layout(){LK=cualD();const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);hojaA(L.ho);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redC(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
  for(const [k,o] of[['a1',A1],['a2',A2],['vm',VM]]){const m=LK==='M',q=(m?RTM:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].scale.setScalar(m?.88:1);RT[k].rotation.y=o.g.rotation.y}}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[0,.58],T:[-.02,.60],P:[0,.58]};
 // al tumbar o levantar el móvil, la disposición que toca
 new ResizeObserver(()=>{if(LK&&LK!==cualD()){relayout();touched=false;camReset()}}).observe(box);
-function applyState(){PU.a=ftA(S.tap);PU.z=0;SRC.puente(PU.a,0);SRC.salta(S.trip);RHE.set(S.rh);CLB.forEach((c,i)=>c.pon(S.n[i]));PX=S.sw?1:-1;SWB.gira(PX);POL.forEach((o,i)=>o.set(S.d[i]));if(LK){cablesB(0);cablesB(1);secu();COR.pon()}mide();invalidate()}
+function applyState(){PU.a=ftA(S.tap);PU.z=0;SRC.puente(PU.a,0);SRC.salta(S.trip);RHE.set(S.rh);CLB.forEach((c,i)=>c.pon(S.n[i]));PX=S.sw?1:-1;SWB.gira(PX);POL.forEach((o,i)=>o.set(S.d[i]));if(LK){cablesB(0);cablesB(1);secu();COR.pon()}esquema(S.part,1);mide();invalidate()}
 let PX=-1,FA=0;const PU={a:0,z:0};
-function paso(dt){let mv=SRC.suelta(dt);const X=S.sw?1:-1;if(PX!==X){const d=X-PX,q=dt*14;PX=Math.abs(d)<=q?X:PX+Math.sign(d)*q;SWB.gira(PX);mv=true}
+function paso(dt){let mv=SRC.suelta(dt);if(HOJA.paso(dt))mv=true;const X=S.sw?1:-1;if(PX!==X){const d=X-PX,q=dt*14;PX=Math.abs(d)<=q?X:PX+Math.sign(d)*q;SWB.gira(PX);mv=true}
  // el puente de la fuente sale de sus hembrillas, gira hasta la toma elegida y vuelve a entrar
  {const A=ftA(S.tap),d=A-PU.a;if(d||PU.z){if(Math.abs(d)>.01){if(PU.z<.0100)PU.z=Math.min(.0100,PU.z+dt*.09);else{const q=dt*620;PU.a=Math.abs(d)<=q?A:PU.a+Math.sign(d)*q}}else{PU.a=A;PU.z=Math.max(0,PU.z-dt*.09);if(!PU.z)SON.enchufa(SRC.g.position,.8)}SRC.puente(PU.a,PU.z);mv=true}}
  const on=AUGON&&NOW.I1>1e-3;if(on){FA+=dt*2*Math.PI*.55;const s=Math.sin(FA);COR.anda(true,dt,Math.cos(FA-.5));FLU.visible=true;const k=Math.min(1,Math.sqrt(NOW.B/.5));for(const l of LFL){l.m.opacity=(.08+.85*k)*Math.abs(s);l.sen(s)}FLB.material.opacity=.25+.75*Math.abs(s);mv=true}else if(FLU.visible){FLU.visible=false;COR.anda(false,0,0);mv=true}return mv}
@@ -58,8 +59,8 @@ function augSync(){invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.g)&&x.g.length===3&&x.g.every(v=>Math.abs(v-1)<.02)&&x.j>2e4&&x.j<8e4&&x.d>3e6&&x.d<4.2e6))return;LAB={g:x.g.map(Number),j:+x.j,d:+x.d};const r=(k,a,b,d)=>Math.round(f(k,a,b,d)),n=Array.isArray(s.n)?s.n:[5,5];S={part:r('part',0,2,0),tap:r('tap',0,6,2),trip:s.trip?1:0,rh:f('rh',0,1,.3),n:[0,1].map(i=>cl(Math.round(+n[i]||5),1,7)),sw:s.sw?1:0,d:initState().d.map((d,i)=>Array.isArray(s.d)&&podP(s.d[i])?s.d[i]:d)}}
 const nucC=()=>hacia(NUC.W,0,.095,0);
-const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.11,0),.46,SRC.g.rotation.y+(TALL?0:.18),.24]},nuc:{dbl:()=>[nucC(),.46,NUC.g.rotation.y-(TALL?0:.18),TALL?.44:.34]},sw:{dcl:h=>{const p=h.point.clone().applyMatrix4((I=>I.invert?I.copy(SWB.W).invert():I.getInverse(SWB.W))(new THREE.Matrix4()));return Math.min(Math.abs(p.x-CM.ca),Math.abs(p.x-CM.cb))>.018||Math.abs(p.z-CM.zk)>.018},tap(){setSw(S.sw?0:1)},dbl:()=>[hacia(SWB.W,0,.045,0),.36,SWB.g.rotation.y,.85]}};KEYS.swp={tap:KEYS.sw.tap,dbl:KEYS.sw.dbl};
-POL.forEach((o,i)=>polK(o,id=>setDial(i,id)));reoK(RHE,()=>S.rh,setRh);tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}tag(NUC.B,'nuc');tag(SWB.B,'sw');SWB.P.forEach(q=>tag(q,'swp'));
+const KEYS={ho:{dbl:hojaV},src:{dbl:()=>[hacia(SRC.W,0,.11,0),.46,SRC.g.rotation.y+(TALL?0:.18),.24]},nuc:{dbl:()=>[nucC(),.46,NUC.g.rotation.y-(TALL?0:.18),TALL?.44:.34]},sw:{dcl:h=>{const p=h.point.clone().applyMatrix4((I=>I.invert?I.copy(SWB.W).invert():I.getInverse(SWB.W))(new THREE.Matrix4()));return Math.min(Math.abs(p.x-CM.ca),Math.abs(p.x-CM.cb))>.018||Math.abs(p.z-CM.zk)>.018},tap(){setSw(S.sw?0:1)},dbl:()=>[hacia(SWB.W,0,.045,0),.36,SWB.g.rotation.y,.85]}};KEYS.swp={tap:KEYS.sw.tap,dbl:KEYS.sw.dbl};
+POL.forEach((o,i)=>polK(o,id=>setDial(i,id)));reoK(RHE,()=>S.rh,setRh);tag(HOJA.B,'ho');tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}tag(NUC.B,'nuc');tag(SWB.B,'sw');SWB.P.forEach(q=>tag(q,'swp'));
 // puente de la fuente: se cambia de toma arrastrándolo, con la rueda o tocando un número; el disyuntor se rearma pulsándolo
 {const tA=a=>{let b=0,d=1e9;for(let i=0;i<7;i++){const q=Math.abs(((a-ftA(i))%360+540)%360-180);if(q<d){d=q;b=i}}return b};KEYS.sel={grab(h){const n=SRC.N(),p=planePt(n,h.point);if(!p)return null;let a=SRC.ang(p)[0],s=ftA(S.tap);return {move(){const q=planePt(n,h.point);if(!q)return;const b=SRC.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,-150,150);setTap(tA(s))}}},tap(h){const [a,d]=SRC.ang(h.point);if(d>.0095)setTap(tA(a))},dbl:KEYS.src.dbl};tag(SRC.S,'sel');const m=new THREE.Mesh(new THREE.CircleGeometry(.0330,40),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(mul(SRC.F,MX(...FF.ac,.0050)));m.userData={pick:true,k:'sel',noFit:true};SRC.g.add(m);
  KEYS.dis={tap:rearma,dbl:KEYS.src.dbl};tag(SRC.T,'dis')}
@@ -71,7 +72,7 @@ const HLG={rhe:[RHE.C],sel:[SRC.S],n0:CLB[0].B.slice(0,1),n1:CLB[1].B.slice(0,1)
 /* ================= lecturas ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},PIN=mkPin('pinL','','Pantallas de los polímetros',{cls:'lect fix lcds'});
 const FG=[repite(fig('<i>I</i><sub>1</sub>',A1.L.dom()),A1.L),repite(fig('Voltímetro',VM.L.dom()),VM.L),repite(fig('<i>I</i><sub>2</sub>',A2.L.dom()),A2.L)];PIN.el.append(...FG);MC.push(()=>{const v=S.part===1?'':'hidden';if(FG[2].style.visibility!==v)FG[2].style.visibility=v;const t=S.sw?'<i>V</i><sub>2</sub>':'<i>V</i><sub>1</sub>';if(FG[1]._t!==t){FG[1]._t=t;FG[1].lastChild.innerHTML=t}});
-ventanitas(PIN,{movil:['vfi']});
+ventanitas(PIN,{movil:['vfi']});hojaFit(()=>LAY[LK].ho);
 /* ================= panel ================= */
 partes([['I','tensiones'],['II','corrientes'],['III','espiras']],()=>S.part,setPart);
 mcTabs([[0,'Medir <i>V</i><sub>1</sub>'],[1,'Medir <i>V</i><sub>2</sub>']],()=>S.sw,setSw,'Conmutador del voltímetro');
@@ -79,6 +80,7 @@ mcSl(()=>({l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:6,s:1,f:1,g:()=>S.tap,
 mcSl(()=>({l:()=>'Reóstato',n:'Cursor del reóstato',a:0,b:1,s:.001,f:.004,g:()=>S.rh,w:setRh,hl:'rhe'}));
 mcSl(()=>({l:()=>'<i>N</i><sub>1</sub> = '+TAPV[S.n[0]],n:'Espiras del primario',a:1,b:7,s:1,f:1,g:()=>S.n[0],w:v=>setN(0,v),hl:'n0'}));
 mcSl(()=>({l:()=>'<i>N</i><sub>2</sub> = '+TAPV[S.n[1]],n:'Espiras del secundario',a:1,b:7,s:1,f:1,g:()=>S.n[1],w:v=>setN(1,v),hl:'n1'}));
-polB([['A<sub>1</sub>',A1],['V',VM],['A<sub>2</sub>',A2]],{h:()=>'Rearmar',on:rearma,off:()=>!S.trip});
+// el último botón enseña el esquema; si ha saltado el disyuntor, rearma
+const BRE={h:()=>S.trip?'Rearmar':zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){if(S.trip)return rearma();zoomTo('ho',...hojaV());mcSync()}};polB([['A<sub>1</sub>',A1],['V',VM],['A<sub>2</sub>',A2]],BRE);MC.push(()=>{const t=!!S.trip;if(BRE._t!==t){BRE._t=t;BRE.el.classList.toggle('go',t)}});
 //@@FILE ayu.js
-const API={AYU,SRC,RHE,A1,A2,VM,NUC,SWB,CLB,HZ,COR,solve,mide,setTap,setRh,setN,setSw,setDial,setPart,rearma,NOW:()=>NOW,cable,VIA,LAY,layout};
+const API={AYU,HOJA,SRC,RHE,A1,A2,VM,NUC,SWB,CLB,HZ,COR,solve,mide,setTap,setRh,setN,setSw,setDial,setPart,rearma,NOW:()=>NOW,cable,VIA,LAY,layout};

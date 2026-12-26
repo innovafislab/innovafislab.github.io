@@ -103,7 +103,7 @@ function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,t=(v,k)
 /* ================= piezas que se manejan ================= */
 const xEn=p=>p.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert()).x*1000+500,verCur=()=>[hacia(CUR.W,0,.012,.004),.26,PTH.g.rotation.y,.95];
 const KEYS={gen:{dbl:()=>GEN.vista()},cur:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const d=S.x-xEn(p);D.xo=null;return {move(){const q=planePt(n,h.point);if(q)setX(xEn(q)+d)}}},dbl:verCur},pue:{dcl:1,tap(h){const q=h.point.clone().applyMatrix4(new THREE.Matrix4().copy(PTH.W).invert());if(q.y>PH.ys-.001&&Math.abs(q.x)<.5)vaX(q.x*1000+500)},dbl:h=>verCur()},
- caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y,.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y,.62]},ho:{dbl:()=>HOJA.vista()}};
+ caj:{dbl:()=>[CAJ.cen(),.34,CAJ.g.rotation.y,.80]},aur:{dbl:()=>[AUR.cen(),.46,AUR.g.rotation.y,.62]},ho:{dbl:hojaV}};
 tag(HOJA.B,'ho');tag(GEN.B,'gen');tag(PTH.B,'pue');tag(CUR.B,'cur');tag(CUR.Q,'cur');tag(CAJ.B,'caj');tag(AUR.B,'aur');for(const o of [...KCA,...KBO])tag(o.B,'caj');
 // tocar una cápsula o una bobina de las que esperan la pone en el circuito
 [[CRE,'re',0],[CCO,'co',1],[BOB,'bo',2]].forEach(([L,k,p])=>L.forEach((o,i)=>{tag(o.B,k+i);KEYS[k+i]={dcl:()=>!i||S.part===p&&S.u[p]===i-1,tap(){if(!i)return;if(S.part!==p){S.u[p]=i-1;setPart(p)}else setU(i-1)},dbl:()=>[hacia(o.W,0,.018,0),p===2?.34:.17,PTH.g.rotation.y+(!i&&p===0?-.18:0),!i&&p===0?.80:.62]}}));
@@ -129,6 +129,6 @@ partes([['I','resistencias'],['II','capacidades'],['III','autoinducciones']],()=
 // un botón por desconocida
 {const row=mcRow('segs cob');row.setAttribute('role','group');row.setAttribute('aria-label','Lo que se mide');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>setU(j);row.appendChild(b);MC.push(()=>{const t='<span><i>'+'RCL'[S.part]+'</i><sub>x</sub> '+(j+1)+'</span>',on=S.u[S.part]===j;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}}
 mcSl(()=>({l:()=>'Cursor',n:'Posición del cursor en el hilo',a:20,b:980,s:.5,f:.5,g:()=>S.x,w:v=>{D.xo=null;setX(v)},hl:'x'}));
-mcActs([{go:true,h:()=>FGR.classList.contains('gra')?'<span class="two">Reducir<br>la escala</span>':'<span class="two">Ampliar<br>la escala</span>',on(){agranda(RZ,PIN);mcSync()}},{h:()=>zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){zoomTo('ho',...HOJA.vista());mcSync()}}]);
+mcActs([{go:true,h:()=>FGR.classList.contains('gra')?'<span class="two">Reducir<br>la escala</span>':'<span class="two">Ampliar<br>la escala</span>',on(){agranda(RZ,PIN);mcSync()}},{h:()=>zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){zoomTo('ho',...hojaV());mcSync()}}]);
 //@@FILE ayu.js
 const API={AYU,HOJA,AKC,KK,curva2,cabC,HZc:()=>HZ.c,GEN,PTH,CUR,CAJ,AUR,CRE,CCO,BOB,KCA,KBO,HZ:HTO,HR,COR,D,MOV,LAY,XR,XC,XL,nivel,vAur,zPar,x0R,fG,setX,vaX,setGm,setGr,setGs,setGa,setPart,setU,layout,ponCur,cable,VIA,amarillo,salta(){for(const q of MOV)if(q.u<1)q.u=1;if(D.xo!==null){S.x=D.xo;D.xo=null}D.ab=0;ponCur();coloca();oir();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
