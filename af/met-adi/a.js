@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= coeficiente adiabático: materiales ================= */
 // La misma app sirve a dos laboratorios: con ?lab=termo, la flecha vuelve a Termodinámica
 const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase();if(LABQ==='termo'){document.body.dataset.lab=LABQ;const b=document.querySelector('header a.back');if(b){b.href='laboratorios.html#termo';b.setAttribute('aria-label','Volver al Laboratorio de Termodinámica')}}
@@ -182,3 +183,5 @@ for(const k of['S','T']){const L=LAY[k],W=VIA[k],B=new Body(SC),O=CAB[k]={B,g:[]
  cableAt(B,[PT(p,.0730,.0190,-.0120),PT(p,.0860,.0170,-.0120),PT(p,.1050,.0040,-.0150),...W[5]],M.cab,.0026);for(const i of[4,5])tomaM(B.g,W[i][W[i].length-1][0]);B.done()}
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(CIL,KV,KBO,CAL);
+/* ----- en la pared ----- */
+const GLO=globoM(muroG());

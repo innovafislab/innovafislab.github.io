@@ -35,4 +35,5 @@
  ayPar('niv','plu','Nivel de burbuja','Sirve para comprobar que el pluviómetro está horizontal. Inclinado, una cazoleta volcaría antes que la otra, y ya no todos los vuelcos serían de 0,2 mm.',{p:[P.P],z:z(35,56,19.6,27,33.5,54.5),n:2})}
 /* ----- el agua ----- */
 ayApa('agu_','Circuito del agua',[VAS.g,VAS.gan,HTU.B],'El agua es siempre la misma: la bomba la sube del vaso al cabezal, cae en el pluviómetro, que la mide, y vuelve al vaso. Las burbujas de los tubos permiten ver a qué velocidad circula.');
+ayApa('par','Paraguas',[PAR.B,PAR.C],'Un milímetro de lluvia es un litro por metro cuadrado. Abierto, este paraguas cubre unos 0,75 m²: por cada milímetro que marca el pluviómetro, le caerían encima tres cuartos de litro.');
 ayuda({AP:AYA,L:AYL});

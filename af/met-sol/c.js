@@ -77,7 +77,7 @@ const setPol=id=>{if(id===S.pos)return;S.pos=id;POL.set(id);lee(KL);sig()},encPo
 // La luz del foco sube y baja un poco con la tensión de la red
 let KL=0,FL=0,fl2=0;const gau=()=>{let s=0;for(let i=0;i<6;i++)s+=Math.random();return (s-3)*1.414};
 function paso(dt){dt=Math.min(dt,.1);let mv=false;
- {const m=S.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true}
+ {const m=S.on?1:0,k=KL+(m-KL)*(1-Math.exp(-dt/(m?.055:.10)));KL=Math.abs(m-k)<.004?m:k;if(LUZF.luz(KL)||KL!==m)mv=true;CIAS.S.luz(KL)}if(CIAS.paso(dt))mv=true;
  if(AN){AN.t+=dt;const u=cl(AN.t/1.05,0,1);sensor(AN.a+(AN.b-AN.a)*u);cables();LUZF.toca();if(u>=1){AN=null;sensor(S.f);mcSync()}mv=true}
  FL+=-FL*dt/1.1+gau()*Math.sqrt(2*dt/1.1);const k=KL*(1+.0042*FL);
  if(LXO.paso(dt))mv=true;if(rayStep(dt))mv=true;if(lee(k))refresca();return mv?true:2}
@@ -92,6 +92,7 @@ const KEYS={cel:{grab(h){const n=V3(0,1,0),c=CAR.position,q=h.point.clone(),lej=
  dis:{grab(h){const n=V3(0,1,0),q=h.point.clone(),p0=planePt(n,q),d0=S.d;return p0?{move(){const p=planePt(n,q);if(p)setD(d0+(p.x-p0.x)*UX[0]+(p.z-p0.z)*UX[1])}}:null},dbl:()=>[cenW(CAR,.01),.46,0,.95]},
  reg:{dbl:()=>{const [x,z]=B2W(S.d,-DIS.R-.012);return [V3(x,.005,z),.26,0,1.40]}},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.78,.55,.28]},swi:{tap:foco_,dbl:()=>[cenW(SWI.g,.01),.30,SWI.g.rotation.y,.80]},sen:{tap:fotom,dbl:()=>[cenW(LXO.S.g,.01),.34,0,.55],des:1},lux:{dbl:()=>[cenW(LXO.g,.02),.46,LXO.g.rotation.y,.95]}};
 tag(CELU.B,'cel');tag(DSC.B,'dis');DSC.q.userData.k='dis';DSC.q.userData.pick=true;tag(RGB_,'reg');for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');tag(LXO.S.B,'sen');tag(LXO.B,'lux');for(const [id,t] of Object.entries(LXO.T)){tag(t.B,'t'+id);KEYS['t'+id]={tap:()=>tecla(id),dbl:KEYS.lux.dbl}}polK(POL,setPol,encPol);
+CIAS.H.forEach((q,i)=>{tocaM(q.B.g,'ci'+i);KEYS['ci'+i]={tap(){CIAS.toca(i);sig()},dbl:()=>[CIAS.cen(i),.36*CIAS.g.scale.x,0,.02]}});
 const HLG={cel:[CELU.B],dis:[DSC.B,CELU.B]};
 /* ================= lo que se lee, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -118,7 +119,8 @@ mcSl(()=>({l:()=>'Distancia <i>d</i>',n:'Distancia de la bombilla a la célula',
 const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>'};
 mcActs([{h:()=>IC.on+'<span>Foco</span>',on:foco_,act:()=>!!S.on},{h:()=>'<span>Fotómetro</span>',on:fotom,act:()=>!!S.f,off:()=>!!AN}]);
 polB([['Polímetro',POL,'<i>V</i>']],{h:()=>'<span title="Unidad del fotómetro">Unidad <small>'+S.u+'</small></span>',on(){tecla(S.u==='lx'?'fc':'lx')},off:()=>!S.lx});
+viste(CIAS,{p:()=>LK==='T'?[.10,.42]:[-.06,.36],k:[1,.55],li:()=>[FCO.B,FCO.P,FCO.Q,CELU.B],al:()=>{const [p,d]=LUZF.at();CIAS.S.lampara(p,d,LUZF.E*.838)}});
 //@@FILE ayu.js
-const API={AYU,reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};
+const API={AYU,CIAS,reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({sen:1});
+dclPon({sen:1,ci0:1,ci1:1,ci2:1,ci3:1});

@@ -24,6 +24,8 @@ ayPar('luz','foc','Luz del foco','En amarillo, lo que emite el foco. Llega por i
 /* ----- el bicarbonato y el vinagre ----- */
 ayApa('bic','Bicarbonato',[PET.g,CUC.B,CUC.Q],'De aquí sale el CO₂ que se estudia: el gas se forma al juntarlo con el vinagre dentro del frasco. Con media cucharada sobra, porque lo que se acaba antes es el vinagre.');
 ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 mL de gas. De un experimento a otro no sale exactamente la misma cantidad, y por eso cada uno se analiza aparte.',{sol:true,z:[zCil('y',-.001,.0150,.0215,0,0,PRO.g),zCil('y',.0150,.1400,.0090,0,0,PRO.g)]});
+/* ----- la pizarra de la pared ----- */
+ayApa('piz','Pizarra',[PIZA.B,PIZA.C],'Lo que imitan los frascos, a escala de la Tierra: el suelo, calentado por el Sol, emite infrarrojo; el CO₂ absorbe una parte, y la atmósfera emite a su vez hacia el espacio y hacia el suelo, que así se enfría menos.');
 /* ----- el cronómetro ----- */
 ayCro(CRO,'Dice cuándo leer los dos termómetros: cada 30 s los primeros 10 minutos y, después, cada minuto. Arranca solo al encender el foco, y vuelve a empezar al apagarlo.');
 ayuda({R:{'Aire y CO₂':'tec_esc','Aire':'tea_esc','Cronómetro':'cro'},AP:AYA,L:AYL});

@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= irradiación solar: el montaje ================= */
 /* ----- foco, con su cable y su interruptor. La bombilla, a la altura del centro de las células ----- */
 const HC=DIS.t+CEL.y0+(CEL.b0+CEL.b1)/2,FCO=focoL(SC,{h:HC,t:0,hv:.292,a:.30}),SWI=interr(SC),HL_=haz(SC,{L:['n',130]},{r:.0030}),HR=haz(SC,{N:['n',190]},{r:.0030});
@@ -15,3 +16,5 @@ const RT={pol:mesaT(0,0,0,rotL('TENSIÓN'),rotL('de la célula'),.118),lux:mesaT
 paredSuave(.42,.085);mesaSuave();
 /* ----- lo que se mueve ----- */
 movil(CAR,LXO.S.g,SWI.c,CBV.B.g,CBS.B.g);mueven();LUZF.viv={mov:[CELU.B,DSC.B,LXO.S.B,CBV.B,CBS.B],rec:()=>RECT(),cil:()=>{const p=CAR.position,y=DIS.t;return [[p.x,p.z,BAR.R,y,y+BAR.hc],[p.x,p.z,BAR.Rc,y+BAR.hc,y+BAR.h],[p.x,p.z,.0050,y+BAR.h,y+CEL.y0]]}};
+/* ----- en la pared: lo que hace la luz del Sol en un papel, según el tiempo que le da ----- */
+const CIAS=cianosM(muroG());
