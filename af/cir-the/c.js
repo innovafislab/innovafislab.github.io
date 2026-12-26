@@ -20,7 +20,7 @@ setInterval(()=>{if(document.hidden)return;RUI=1+(Math.random()-.5)*3e-4;mide()}
 /* ================= dónde va cada pieza ================= */
 // sitio de cada aparato: [x, z, giro]. rf, bf y pu: dónde descansan en la mesa las pinzas de la fuente y el cable corto; d: hacia dónde sale el cable de cada pinza y cuánto sube. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{src:[-.130,-.040,.06],vm:[.168,.050,-.10],pla:[.030,.112,0],hoj:[-.156,.118,.03],rf:[.020,.052,-2.3],bf:[-.030,.060,-2.2],pu:[-.012,.170,.25],d:{r:[-2.30,.32],b:[-2.15,.30],y:[1.50,.30],v:[1.62,.34],k:[1.48,.26]}},
- W:{src:[-.225,-.040,.07],vm:[.128,.022,-.10],pla:[-.006,.080,0],hoj:[.002,-.070,0],rf:[-.106,.048,-2.3],bf:[-.142,.056,-2.2],pu:[-.112,.108,.25],d:{r:[-1.90,.30],b:[-1.72,.28],y:[1.50,.30],v:[1.62,.34],k:[1.48,.26]}},
+ W:{src:[-.225,-.040,.07],vm:[.128,.022,-.10],pla:[-.006,.080,0],hoj:[-.010,-.045,0],he:1.15,rf:[-.106,.048,-2.3],bf:[-.142,.056,-2.2],pu:[-.112,.108,.25],d:{r:[-1.90,.30],b:[-1.72,.28],y:[1.50,.30],v:[1.62,.34],k:[1.48,.26]}},
  // en vertical, la placa va sola en el centro; delante, la hoja y el polímetro, con un cable a cada lado
  T:{src:[-.035,-.16,0],vm:[.110,.225,-.05],pla:[-.036,.05,0],hoj:[-.070,.238,0],rf:[.040,-.030,-2.6],bf:[-.085,-.035,2.4],pu:[-.080,.128,.1],d:{r:[-3.0,.32],b:[-2.75,.32],y:[1.55,.30],v:[1.9,.34],k:[.35,.26]}}};let LK='';
 // por dónde pasa en la mesa el cable de cada pinza, si hace falta decirlo: puesta en su sitio y, con m, quitada; Yv: la del polímetro, en V₀; Yi, con su clavija en la hembrilla de los miliamperios
@@ -62,10 +62,10 @@ const EX={R:()=>[SRC.sal(SRC.cl.p),PZ.r],B:()=>[SRC.sal(SRC.cl.n),PZ.b],Y:()=>[C
 const CO={h:.090,s:.024}; // los cables bajan poco a poco hasta la mesa y dan curvas amplias
 function cable(k){if(!LK)return;const [a,z]=EX[k](),w=k==='Y'&&CLA.s&&VIA[LK].Yi;let v=z.cur.v;if(w&&v)v=v.map((p,i)=>p.map((x,j)=>x+(w[i][j]-x)*CLA.s));(k==='R'||k==='B'?HF:HM).set(k,a,z.sal(),v,CO)}
 // rótulos en la mesa, delante del polímetro: lo que mide en cada caso
-const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(mesaT(0,0,0,['RESISTENCIA','TENSIÓN','CORRIENTE'][i],'',[.095,.105,.100][i]),{f})),RTP={S:[-.014,.004],W:[-.014,.004],T:[0,.050]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
+const RT=['OHM','DCV','DCA'].map((f,i)=>Object.assign(rotC(['RESISTENCIA','TENSIÓN','CORRIENTE'][i],[.095,.105,.100][i]),{f})),RTP={S:[-.014,.004],W:[-.014,.004],T:[0,.050]},rotM=()=>{const f=que();for(const r of RT)r.visible=r.f===f};
 // el camino de la corriente por las patillas de cada resistencia
 function caminos(){RR.forEach((r,i)=>{const m=r.g.matrixWorld,s=r.cur.s,q=piCod([[-s,-.0040,0],[-s,0,0],[s,0,0],[s,-.0040,0]].map(p=>V3(...p).applyMatrix4(m).toArray()),.0011);q.L=q.getLength();HR.c[String(i+1)]=q});COR.pon();for(const k in COR.L){const e=COR.L[k];if(e.c)e.m.uniforms.uL.value=e.c.L*5}COF.pon();COM_.pon()}
-function layout(){LK=ciDis();const L=LAY[LK];for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
+function layout(){LK=ciDis();const L=LAY[LK];HOJ.tam(L.he||1);for(const [k,o] of[['src',SRC],['vm',VM],['pla',PLA],['hoj',HOJ]])o.sit(...L[k]);CLA.pon(S.part===1&&S.q===1?1:0);lleva(false);for(const k in EX)cable(k);caminos();{const s=SRC.red();HN.set('N',...redS(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.060]]))}
  for(const r of RT){const p=hacia(VM.W,RTP[LK][0],0,RTP[LK][1]);r.position.set(p.x,.0003,p.z);r.rotation.y=VM.g.rotation.y}}
 /* ================= vistas ================= */
 const VW={S:[-.02,.56],T:[0,.62],P:[-.02,.56]};
@@ -76,10 +76,11 @@ function paso(dt){let mv=VL.anda(dt);if(salta(dt))mv=true;const z=S.part===1&&S.
  if(AUGON){NUD.ver(box.clientHeight/(2*dist*Math.tan(CAM.fov*DEG/2)));const q=!mv||quieto(),a=COR.anda(q,dt),b=COF.anda(q,dt),c=COM_.anda(q,dt);if(a||b||c)mv=true}else if(AN){COR.anda(false,0);COF.anda(false,0);COM_.anda(false,0);mv=true}AN=AUGON;return mv}
 let AN=false;
 function augSync(){NUD.visible=AUGON;invalidate()}
+MC.push(()=>{const k=S.part+':'+S.m;if(NUD._k===k)return;NUD._k=k;NUD.parte(S.part,S.m)});
 function reinicio(){ILI=1;S=initState();applyState();fueL();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.d)&&x.d.length===6&&x.d.every(q=>Array.isArray(q)&&q.length===RDV.length&&q.every(v=>Math.abs(v)<=.05))&&Math.abs(x.k-1)<.04))return;LAB={d:x.d.map(q=>q.map(Number)),k:+x.k};const n=(k,a,b,d)=>Math.round(f(k,a,b,d)),D=initState(),r=Array.isArray(s.r)?s.r:[];S=D;S.part=n('part',0,1,0);S.m=n('m',0,6,0);S.q=n('q',0,2,0);S.v=Math.round(f('v',0,18,10)*10)/10;S.r=D.r.map((d,i)=>{const v=Math.round(+r[i]);return v>=0&&v<RDV.length?v:d});for(const k in D.d)if(s.d&&podP(s.d[k])&&podP(s.d[k]).fn===k)S.d[k]=s.d[k];S.pos=podP(s.pos)?s.pos:S.d[que()]}
 /* ================= piezas que se manejan ================= */
-const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},hoj:{dbl:()=>[hacia(HOJ.W,0,0,0),Math.max(.270,.160/(2*Math.tan(CAM.fov*DEG/2)*CAM.aspect)),HOJ.g.rotation.y,1.05]}},HLG={sv:[SRC.V.B]};
+const KEYS={src:{dbl:()=>[hacia(SRC.W,0,.100,0),.46,SRC.g.rotation.y,.26]},pla:{dbl:()=>[hacia(PLA.W,.036,.012,.004),.200,PLA.g.rotation.y,.80]},hoj:{dbl:()=>HOJ.vista()}},HLG={sv:[SRC.V.B]};
 polK(VM,setDial);tag(SRC.B,'src');for(const q of[SRC.V,SRC.A]){tag(q.B,'src');q.d.userData.k='src'}mandoK('sv',SRC.V,{get:()=>S.v,set:setV,p:.1,r:.5},KEYS.src.dbl);tag(PLA.B,'pla');tag(HOJ.B,'hoj');tag(PUE.B,'pla');for(const k in PZ)tag(PZ[k].B,'pla');
 RR.forEach((r,i)=>{const k='r'+i;KEYS[k]={tap(){if(!S.part)setM(i)},dbl:()=>[r.g.position.clone(),.105,0,.90]};tag(r.B,k);HLG[k]=[r.B]});
 KEYS.cla={tap(){if(S.part===1&&S.q<2)setQ(S.q?0:1)},dbl:()=>VM.vista()};tag(CLA.B,'cla');
@@ -94,7 +95,7 @@ const C1=[0,1,2,3,4,5].map(i=>[i,RI(i)]).concat([[6,'<i>V</i><sub>0</sub>']]),C2
 mcCx(()=>S.part?{L:C2,cur:()=>S.q,go:setQ,lab:'Qué mide el polímetro en el circuito'}:{L:C1,cur:()=>S.m,go:setM,lab:'Qué mide el polímetro'},7);
 const kO=v=>String(v/1000).replace('.',',')+' kΩ';
 mcSl(()=>!S.part&&S.m<6?{l:()=>RI(S.m)+' = <b>'+kO(RDV[S.r[S.m]])+'</b>',n:'Valor marcado de R'+(S.m+1),a:0,b:RDV.length-1,s:1,f:1,g:()=>S.r[S.m],w:v=>setR(S.m,v),hl:'r'+S.m}:{l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:18,s:.1,f:.1,g:()=>S.v,w:setV,hl:'sv'});
-polB([['Polímetro',VM]],{h:()=>'<span>Placa</span>',on(){zoomTo('pla',...KEYS.pla.dbl())}});
+polB([['Polímetro',VM]],{h:()=>'<span>Placa</span>',on(){zoomTo('pla',...KEYS.pla.dbl())}});ponEsq('hoj');
 //@@FILE ayu.js
 const API={AYU,HN,SRC,VM,PLA,HOJ,NUD,RR,PZ,PUE,CLA,HF,HM,COR,COF,COM_,VL,LAY,VIA,layout,cable,setPart,setM,setQ,setR,setV,setDial,mide,NOW:()=>NOW,Rr,VF0,rdTh,rdRes,quieto,mov:()=>!quieto()||SLT.some(u=>u),lcd:()=>VM.L.s,nuevo(){LAB=newLab();applyState()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

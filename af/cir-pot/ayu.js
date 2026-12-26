@@ -36,6 +36,11 @@ ayPla(PLA,['Placa con el circuito','Aquí está el circuito que entrega la poten
  pue:'Une dos columnas para que las dos sean el punto A, porque a él llegan cuatro resistencias y la pinza amarilla.',
  col:'Sus cinco agujeros están unidos por dentro. Así se hacen los puntos del circuito: lo que va a un mismo punto se enchufa en la misma columna.',
  ran:'A un lado y a otro, los agujeros no están unidos. '+Rn(2)+', '+Rn(5)+' y '+Rn(6)+' la cruzan para llegar a la fila del punto B.'});
+/* ----- la hoja ----- */
+AYP.hoj={gr:1,t:'Esquema del circuito',m:()=>HOJ.W,B:()=>[HOJ.B],i:est,d:['Con «Abierto», la caja, '+RE+', está desconectada, y entre A y B solo queda el voltímetro.','Con «Corto», la caja, '+RE+', vale 0 Ω y une A con B.','El amperímetro va en serie con la caja, '+RE+', y el voltímetro, en paralelo.'].map(t=>'Es el circuito de la mesa, con cada cable de su color: sirve para comprobar las conexiones una a una. '+t)};
+ayPon('hoj',{iz:{b:[-66,-2,-31,14,8,45]},de:{b:[16,-2,-13,70,8,38]}},{
+ iz:['Lo que entrega la potencia','La fuente y las seis resistencias. Visto desde A y B, todo esto equivale a una sola fuente, '+VT+', en serie con una resistencia, '+RT+'.'],
+ de:['Lo que la recibe, y cómo se mide','La caja, '+RE+'. El círculo naranja es el amperímetro, que da la corriente '+I+', y el azul, el voltímetro, que da la tensión '+VAB+'. Su producto es la potencia.']});
 ['Lleva la corriente de la entrada al punto central.','Va del punto central a B: por ella vuelve a la fuente parte de la corriente sin pasar por la caja.','Une el punto central con A.','Une directamente la entrada con A.','Va de A a B, como la caja: entre las dos se reparten la corriente.','Va de A a B, como la caja: entre las dos se reparten la corriente.'].forEach((d,i)=>aySue('r'+(i+1),()=>[RR[i].B],{t:'Resistencia '+Rn(i+1),v:()=>ayOh(RNO[i])+' ± 5 %',d:d+' Las seis, junto con la fuente, deciden '+VT+' y '+RT+', que es lo único que nota la caja. '+ayTa(RNO[i])}));
 /* ----- los cables, cada uno con su pinza ----- */
 const cab=(id,H,k,p,T,o=1)=>{const q=o?ayAu(T,AYCOR):T;ayCab(id,H,k,q);if(p)aySue('p'+p,()=>[PZ[p].B],q)};

@@ -79,3 +79,5 @@ let CDS='';const ciAncha=()=>innerWidth>1.9*innerHeight,ciDis=()=>CDS=TALL?'T':L
 addEventListener('resize',()=>{if(CDS&&!TALL&&CDS!=='T'&&LAY.W&&(CDS==='W')!==ciAncha()){touched=false;fly=null;zb=null;relayout()}});
 // En este bloque, el recuadro con la pantalla ampliada se quita solo al acercarse a lo que taparía (cir_ban.js): las vistas de cerca (emo_ven.js, despeja) no tienen que apartarse de él
 soloLejos.on=true;
+// rótulo de la mesa, en el idioma de la página. t: lo que dice; w: ancho máximo (m)
+const rotC=(t,w)=>{const m=mesaT(0,0,0,LNG.d(t),'',w);LNG.cambio.push(()=>m.pon(LNG.d(t),''));return m};

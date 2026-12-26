@@ -30,8 +30,8 @@ ayPla(PLA,{i:pa,d:['Por ahora solo sujeta la resistencia que se mide, con una pi
  col:'Sus cinco agujeros están unidos por dentro. Así se hacen los puntos del circuito: lo que va a un mismo punto se enchufa en la misma columna.',
  ran:'A un lado y a otro, los agujeros no están unidos. Las resistencias que van al punto B la cruzan para llegar a su fila.'});
 /* ----- la hoja ----- */
-AYP.hoj={gr:1,n:'Hoja con el circuito',t:'Hoja con el circuito',m:()=>HOJ.W,B:()=>[HOJ.B],i:pa,d:['Es el circuito que se estudia. Mientras se mide una resistencia, las demás esperan en su sitio del dibujo, y en la parte 2 cada una va a ese mismo sitio de la placa.','Es el circuito que está montado en la placa. Con él, y con los valores que has medido, se calculan a mano '+VT+' y '+RT+' para compararlos con los de las medidas.']};
-ayPon('hoj',{f:{b:[-66,-2,2,-50,4,16]},ab:{b:[[57,-2,-14,72,9,-2],[57,-2,26,72,9,38]]}},{
+AYP.hoj={gr:1,t:'Esquema del circuito',m:()=>HOJ.W,B:()=>[HOJ.B],i:pa,d:['Es el circuito que se estudia. Mientras se mide una resistencia, las demás esperan en su sitio del dibujo, y en la parte 2 cada una va a ese mismo sitio de la placa.','Es el circuito que está montado en la placa. Con él, y con los valores que has medido, se calculan a mano '+VT+' y '+RT+' para compararlos con los de las medidas.']};
+ayPon('hoj',{f:{b:[-63,-2,4,-37,4,24]},ab:{b:[[55,-2,-12,72,9,2],[55,-2,26,72,9,40]]}},{
  f:['La fuente, '+V0,'La raya larga es el borne positivo. Para calcular '+RT+' se sustituye por un cortocircuito, que en la placa es el cable verde.'],
  ab:['Los puntos A y B','Desde ellos se mira el circuito: el teorema cambia todo lo que queda a su izquierda por una fuente, '+VT+', en serie con una resistencia, '+RT+'.']});
 /* ----- las resistencias: en la placa, midiéndose o en la hoja ----- */

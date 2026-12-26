@@ -21,6 +21,7 @@ const RES=new Resis(1);RES.pinta(0,1000);
 const GR=new THREE.Group(),GC=new THREE.Group();PLA.g.add(GR,GC);const PZR=new Pieza(GR),PZC=new Pieza(GC);RES.pone(PZR,0,MX(),SEP,PI.H+.0036,PI.H-.004);piCon(PZC,piCer('105'),MX(),SEP,PI.H+.0060,PI.H-.004);PZR.done();PZC.done();
 /* ----- la bifurcación del cable del generador, en la mesa ----- */
 const BIF=apa('bif');{const B=BIF.B=new Pieza(BIF.g),q=cxBif(B,MX(0,.0056,0),1);EXI.be=q.e;EXI.br=q.r;EXI.bk=q.k;B.done()}
+//@@FILE esq.js
 /* ================= los cables ================= */
 const HG=hazC(SC,{G:['k',110]},{r:.0023,k:10}),HS=hazC(SC,{S0:['k',90],S1:['k',90]},{r:.0018}),HP=hazC(SC,{R:['or',70],K:['on',70]},{r:.0014}),HM=hazC(SC,{M0:['k',80],M1:['k',70]},{r:.00095,k:7}),HR=haz(SC,{O:['s',170]},{r:.0032}),HN=haz(SC,{N:['n',170]},{r:.0017});
 /* ================= la corriente y la carga (vista añadida) ================= */

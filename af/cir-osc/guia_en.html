@@ -1,0 +1,32 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To learn what each group of controls of an oscilloscope is for, and to use it to measure the amplitude, the period, the frequency and the rms value of the signal given by a generator.</p>
+<h2>Theory</h2>
+<p>The oscilloscope draws how a voltage changes with time: the voltage, vertically, and the time, horizontally. The screen is divided into squares, and the controls say how much each one is worth: so many volts per square (V/div) and so many seconds per square (s/div).</p>
+<p>In a signal that repeats itself, the period <i>T</i> is how long one full cycle lasts, and the frequency, the number of cycles in one second:</p>
+<div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div>
+<p>The peak-to-peak voltage, <i>V</i><sub>pp</sub>, goes from the bottom crest to the top one. The amplitude, or peak voltage, is half of it:</p>
+<div class="eq" data-tex="V_{\mathrm p}=\dfrac{V_{\mathrm{pp}}}{2}" aria-label="V sub p equals V sub p p over two"><i>V</i><sub>p</sub> = <i>V</i><sub>pp</sub>/2</div>
+<p>The rms value is the steady voltage that would heat a resistor by the same amount. For a sine signal it is</p>
+<div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{V_{\mathrm p}}{\sqrt{2}}" aria-label="V rms equals V sub p over the root of two"><i>V</i><sub>ef</sub> = <i>V</i><sub>p</sub>/√2</div>
+<h2>What to do</h2>
+<p>Everything is connected and switched on. The generator gives a 1&nbsp;kHz sine through its cable with clips. The tip of the probe is hooked onto the red clip, and its ground clip onto the black one; that is how the signal reaches channel&nbsp;1 (CH1). The five menus of the panel move the same knobs and keys that are on the instruments: the one that moves lights up in blue.</p>
+<p><b>Vertical.</b> «Scale» says how many volts each square is worth vertically, and «Position» moves the signal up or down. The yellow 1 on the left marks the height of zero volts. Change the scale: the signal takes up more or fewer squares, but its voltage does not change. To measure, it should fill almost the whole height without going off the screen.</p>
+<p><b>Horizontal.</b> «Scale» says how much time each square is worth horizontally. A good rule is to choose a tenth of the period, so that one full cycle takes up about ten squares. With «To the left» the signal starts to be drawn almost at the beginning of the screen, and so the whole period fits.</p>
+<p><b>Trigger.</b> For the image to stay still, the oscilloscope has to start drawing always at the same point of the signal: when it crosses the trigger level, which is marked by the arrow on the right. Raise «Level» above the signal: the image runs and at the top it no longer says «Disparado» (triggered). Put it back within the signal and try «Rising» and «Falling».</p>
+<p><b>Cursors.</b> They are two lines, <i>a</i> and <i>b</i>, which are moved with the sliders or by dragging them on the enlarged screen. The time ones measure along the horizontal, and the voltage ones, along the vertical. Below you can read where each one is and the difference between them.</p>
+<p><b>Part 1: period and frequency.</b> With a sine wave, set the frequencies 50, 100, 500, 1000, 5000 and 10&nbsp;000&nbsp;Hz in «Signal». For each one adjust the horizontal scale and put one time cursor at the beginning of a period and the other at the end: Δ<i>T</i> is the period. Work out the frequency and compare it with the one shown by the generator.</p>
+<p><b>Part 2: amplitude and rms value.</b> At 100&nbsp;Hz, give the amplitude five values between 0.5 and 5&nbsp;V. For each one adjust the vertical scale and put one voltage cursor on the bottom crest and the other on the top one: Δ<i>V</i> is <i>V</i><sub>pp</sub>. Work out <i>V</i><sub>p</sub> and <i>V</i><sub>ef</sub>.</p>
+<p><b>To check it.</b> The oscilloscope can also make these measurements. Press its «Medidas» (measurements) key and, in the menu that opens, add those of CH1: the period, the frequency, the peak-to-peak value and the rms value. They are read below the enlarged screen when the cursors are off. Repeat it with the square and triangular waves: the rms value is no longer <i>V</i><sub>p</sub>/√2.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>f</i> of the generator (Hz)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>100</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10&nbsp;000</td><td></td><td></td></tr></table>
+<table><tr><th><i>V</i><sub>pp</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>p</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>The period is measured with the two time cursors, which move from dot to dot of the screen. There are 50 dots in each square: the error of each cursor is the time scale divided by 50.</p>
+<p>The peak-to-peak voltage is measured with the voltage ones. Here the thickness of the trace matters: put the cursor at the centre of the line and take as the error of each one the voltage scale divided by 25.</p>
+<p>The more squares are taken up by what is measured, the less that error weighs. That is why the scales are adjusted first.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it from the front, and again to go back. From the front, all the keys and knobs work like the real ones, also those the experiment does not use. The knobs are turned by dragging them around their centre; pressing a position knob sets it to zero. Double-clicking the enlarged screen makes it bigger. The loudspeaker turns the sound on or off. The orange button goes in slow motion: at the clips you can see which one is positive and which one negative at each moment, and on the screen, the point that is being drawn.</p>
+<p>With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. Close up, more of them can be told apart, for example each key.</p>
+<p class="note">Twin of the experiment: the amplitude of the generator and the calibration of the oscilloscope change a little from one instrument to another, within what their makers state · CC BY-NC-SA 4.0</p>
+</template>

@@ -1,0 +1,50 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the impedance of a coil and a resistor in series, fed with alternating current, and to compare it with the one worked out from their values.</p>
+<h2>Theory</h2>
+<p>With alternating current, a coil makes the current lag behind the voltage. With complex numbers, a resistance <i>R</i> and a coil of self-inductance <i>L</i> in series are equivalent to a single impedance</p>
+<div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalent equals R plus i times L times omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
+<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i> depends on the frequency of the generator:</p>
+<div class="eq" data-tex="\omega=2\pi f" aria-label="omega equals two pi times f"><i>ω</i> = 2π<i>f</i></div>
+<p>The modulus of the impedance relates the rms voltage of the generator, <i>V</i><sub>g</sub>, to the rms current, and its argument is how far the voltage is ahead of the current:</p>
+<div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="modulus of Z equivalent equals V sub g over I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
+<div class="eq" data-tex="\arg Z_{\mathrm{eq}}=\varphi_{V_g}-\varphi_I" aria-label="argument of Z equivalent equals phi of V sub g minus phi of I">arg <i>Z</i><sub>eq</sub> = <i>φ</i><sub>Vg</sub> − <i>φ</i><sub>I</sub></div>
+<p>The oscilloscope does not measure currents, but in the resistor the voltage <i>V</i><sub>R</sub> and the current go together. That is why <i>φ</i><sub>I</sub> = <i>φ</i><sub>VR</sub>, and the current is obtained with Ohm's law:</p>
+<div class="eq" data-tex="I=\dfrac{V_R}{R}" aria-label="I equals V sub R over R"><i>I</i> = <i>V</i><sub>R</sub>/<i>R</i></div>
+<p>What is measured on the screen is the peak-to-peak voltage, Δ<i>V</i><sub>pp</sub>, which for a sine wave gives the rms value:</p>
+<div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{\Delta V_{\mathrm{pp}}}{2\sqrt2}" aria-label="V rms equals delta V peak to peak over two square root of two"><i>V</i><sub>ef</sub> = Δ<i>V</i><sub>pp</sub>/(2√2)</div>
+<p>and the time Δ<i>t</i> by which one wave lags behind the other, which gives the phase difference, where <i>T</i> is the period:</p>
+<div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta phi equals two pi times delta t over T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
+<h2>What to do</h2>
+<p>The circuit is built and switched on. Its diagram is on the sheet on the table, and the «Diagram» button brings it closer. On the breadboard, the 10&nbsp;mH coil and the 1&nbsp;kΩ resistor are in series. The probe with the yellow ring takes the generator voltage, <i>V</i><sub>g</sub>, to channel&nbsp;1, and the one with the blue ring, that of the resistor, <i>V</i><sub>R</sub>, to channel&nbsp;2.</p>
+<svg class="esq" viewBox="0 0 330 178" role="img" aria-label="Diagram of the setup: the generator, the coil and the resistor in series. Channel 1 is hooked between the generator and the coil; channel 2, between the coil and the resistor, and the grounds, onto the bottom wire">
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 88 V56 H128 M188 56 H262 V84 M262 124 V152 H52 V118"/><path d="M128 56 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0 a7.500 8.500 0 0 1 15 0"/>
+<circle cx="52" cy="103" r="15"/><path d="M43 103 q4.500 -10 9 0 t9 0"/><rect x="254" y="84" width="16" height="40"/>
+<path d="M90 56 V28 M224 56 V28 M157 152 V160 M147 160 H167 M151 164.500 H163 M155 169 H159"/>
+</g>
+<g fill="currentColor" stroke="none">
+<circle cx="90" cy="56" r="3"/><circle cx="224" cy="56" r="3"/><circle cx="157" cy="152" r="3"/><path d="M262 76 L257.600 66 H266.400 Z"/>
+<g font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic" font-size="15" text-anchor="middle"><text x="20" y="108">V<tspan font-size="10" dy="3">g</tspan></text><text x="158" y="40">L</text><text x="287" y="109">R</text><text x="277" y="74">I</text></g>
+<g font-family="KaTeX_Main,'Times New Roman',serif" font-size="13" text-anchor="middle"><text x="90" y="21">channel 1</text><text x="224" y="21">channel 2</text><text x="188" y="172">ground</text></g>
+</g></svg>
+<p><b>The components.</b> With «Measure <i>R</i>» and «Measure <i>L</i>», the component comes out of the circuit and is put between the two clips of the multimeter. The «Multimeter» button brings it closer, and pressing it again returns to the previous view. Turn its selector to the smallest range that can hold the measurement, which is the one that gives most digits; if it does not fit, the screen shows only a 1 on the left. Write down <i>R</i> and <i>L</i>, and go back to «Circuit».</p>
+<p><b>The signal.</b> The generator gives a sine wave of 50&nbsp;kHz and 2&nbsp;V amplitude, which its screen shows as 4&nbsp;Vpp. Both are changed with «Signal». Write down the frequency <i>f</i> measured by the oscilloscope: it is at the top right of its screen.</p>
+<p><b>The amplitudes.</b> In «CH1» and in «CH2» choose the scale with which each wave takes up the greatest possible height without going off the screen. With «Δ<i>V</i><sub>1</sub>» two horizontal cursors appear: take one to the maximum of the wave of channel&nbsp;1 and the other to the minimum, and write down Δ<i>V</i>. Repeat with «Δ<i>V</i><sub>2</sub>» and the wave of channel&nbsp;2.</p>
+<p><b>The phase difference.</b> In «Time» choose the scale with which a little more than one period is seen. With «Δ<i>t</i>» two vertical cursors appear: put one where the wave of channel&nbsp;1 crosses the horizontal axis on its way up, and the other where that of channel&nbsp;2 crosses it afterwards. Write down Δ<i>t</i>. Both waves have to be centred on that axis, with the position at zero.</p>
+<p><b>The waves.</b> «Freeze» holds the image still: take a screenshot in which the two waves are seen with their scales.</p>
+<p><b>Result.</b> Work out the rms current, and the modulus and the argument of <i>Z</i><sub>eq</sub>, with their errors. Then work out both with the first equation, from the values of <i>R</i>, <i>L</i> and <i>f</i> you have measured, and compare them.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th><i>R</i> ± <i>ε</i> (Ω)</th><th><i>L</i> ± <i>ε</i> (H)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th>Δ<i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th>Δ<i>V</i><sub>2</sub> ± <i>ε</i> (V)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>V</i><sub>g</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>R</sub> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th><th>Δ<i>φ</i> ± <i>ε</i> (rad)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<table><tr><th></th><th>Measured</th><th>Calculated</th></tr><tr><td>|<i>Z</i><sub>eq</sub>| ± <i>ε</i> (Ω)</td><td></td><td></td></tr><tr><td>arg <i>Z</i><sub>eq</sub> ± <i>ε</i> (rad)</td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>Δ<i>t</i> is measured with two time cursors, which move from dot to dot of the screen. There are 50 dots in each square, so the error of each cursor is the time scale divided by 50: 0.04&nbsp;µs with 2&nbsp;µs per square.</p>
+<p>Δ<i>V</i> is measured with two voltage cursors. Here the thickness of the trace matters: put each one at the centre of the line and take as the error the voltage scale divided by 25, 0.02&nbsp;V with 500&nbsp;mV per square.</p>
+<p>On the multimeter, the error is one unit of the last digit: 0.001&nbsp;kΩ on the 2&nbsp;kΩ range and 0.01&nbsp;mH on the 20&nbsp;mH one. So is that of the frequency: 0.01&nbsp;kHz.</p>
+<p>The coil is a very thin wire with many turns and it also has a resistance of about 30&nbsp;Ω, which can be measured by setting the multimeter to ohms. The formula does not include it, because here it hardly changes the impedance.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) or the board to see it close up, and again to go back. All the keys and knobs of the oscilloscope and of the generator work like the real ones, also those the experiment does not use; the knobs are turned by dragging them around their centre. The cursors can be dragged on the enlarged screen, and double-clicking it makes it bigger. Tapping the coil or the resistor takes it to the multimeter or returns it to the circuit. The loudspeaker turns the sound on or off. The orange button shows in slow motion the current and the magnetic field of the coil and, on the screen, the point that is being drawn.</p>
+<p>With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. Close up, more of them can be told apart, for example each column of the breadboard.</p>
+<p class="note">Twin of the experiment: the real values of <i>R</i> and <i>L</i> change from one setup to another, within their tolerance, and the generator has an output resistance of 50&nbsp;Ω, so its voltage drops a little when the circuit is connected · CC BY-NC-SA 4.0</p>
+</template>

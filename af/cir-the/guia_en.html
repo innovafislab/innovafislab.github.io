@@ -1,0 +1,46 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To check that a circuit with a source and six resistors, seen from two of its points, behaves like a single voltage source <i>V</i><sub>th</sub> in series with a single resistance <i>R</i><sub>th</sub>. Both are obtained by measuring and are compared with the ones found by solving the circuit.</p>
+<h2>Theory</h2>
+<p>Thévenin's theorem says that any linear circuit, seen from two points A and B, is equivalent to a voltage source <i>V</i><sub>th</sub> in series with a resistance <i>R</i><sub>th</sub>. If something that carries a current <i>I</i> is connected between A and B, the voltage between the two points is</p>
+<div class="eq" data-tex="V_{AB}=V_{\mathrm{th}}-R_{\mathrm{th}}\,I" aria-label="V sub A B equals V Thévenin minus R Thévenin times I"><i>V</i><sub>AB</sub> = <i>V</i><sub>th</sub> − <i>R</i><sub>th</sub>&thinsp;<i>I</i></div>
+<p>Two measurements are enough to find them. In open circuit, with nothing between A and B, no current flows, and the voltage measured is the Thévenin voltage:</p>
+<div class="eq" data-tex="V_{AB}=V_{\mathrm{th}}" aria-label="V sub A B equals V Thévenin"><i>V</i><sub>AB</sub> = <i>V</i><sub>th</sub></div>
+<p>In short circuit, with A and B joined, the voltage between them is zero, and the current from one to the other, <i>I</i><sub>cc</sub>, is limited only by the Thévenin resistance:</p>
+<div class="eq" data-tex="R_{\mathrm{th}}=\dfrac{V_{\mathrm{th}}}{I_{\mathrm{cc}}}" aria-label="R Thévenin equals V Thévenin over I of short circuit"><i>R</i><sub>th</sub> = <i>V</i><sub>th</sub>/<i>I</i><sub>cc</sub></div>
+<p>There is another way to obtain the resistance. The source is replaced by a wire, and the resistance left between A and B is measured with the ohmmeter:</p>
+<div class="eq" data-tex="R_{AB}=R_{\mathrm{th}}" aria-label="R sub A B equals R Thévenin"><i>R</i><sub>AB</sub> = <i>R</i><sub>th</sub></div>
+<h2>What to do</h2>
+<p>The circuit diagram is on the sheet on the table, and the «Diagram» button brings it closer. The multimeter measures whatever is between its two clips, the yellow one and the black one. On the breadboard, the five holes of each half column are joined inside, and so are those of the long strip at the front.</p>
+<div class="pp pp1">
+<p><b>The resistors.</b> Each one is measured on its own, before building the circuit: once in place, the multimeter would measure the others at the same time. The buttons <i>R</i><sub>1</sub> to <i>R</i><sub>6</sub> choose which one is put on the board, between the two clips; the others wait on the sheet, each in its place in the drawing. The slider swaps it for another of those available in the laboratory. Choose the six, measure them and write them down.</p>
+<p><b>The range.</b> Turn the selector of the multimeter to the smallest range that can hold the measurement, which is the one that gives most digits. If it does not fit, the screen shows only a 1 on the left. The «Multimeter» button brings it closer, and pressing it again returns to the previous view.</p>
+<p><b>The source.</b> Press <i>V</i><sub>0</sub>: the yellow clip moves to the same point as the red one of the source, and the multimeter measures its voltage with nothing connected. Set it between 5 and 15&nbsp;V with «Source» and write it down.</p>
+<p>Then go on to part&nbsp;2, without changing the source or the resistors any more.</p>
+</div>
+<div class="pp pp2">
+<p>The six resistors are on the board in the same place as in the drawing: at the back, <i>R</i><sub>4</sub>; in the centre, <i>R</i><sub>1</sub> and <i>R</i><sub>3</sub>; and towards the front, <i>R</i><sub>2</sub>, <i>R</i><sub>5</sub> and <i>R</i><sub>6</sub>. Point A is the two columns joined by the yellow jumper, and B, the long strip at the front.</p>
+<p><b>Open circuit.</b> With <i>V</i><sub>AB</sub> the multimeter, as a voltmeter, measures the voltage between A and B.</p>
+<p><b>Short circuit.</b> With <i>I</i><sub>cc</sub> the yellow plug moves to the mA socket. The multimeter, as an ammeter, joins A to B and measures the current from one to the other.</p>
+<p><b>Without the source.</b> With <i>R</i><sub>AB</sub> the two clips of the source are removed first, and then the green wire is put where the source was. This order matters: a wire between the terminals of the connected source would short-circuit it. The multimeter, as an ohmmeter, measures the resistance between A and B.</p>
+<p>In all three measurements use the selector to find the range that gives most digits.</p>
+<p><b>Result.</b> Obtain <i>V</i><sub>th</sub> and <i>R</i><sub>th</sub> from the first two measurements, with their errors, and compare <i>R</i><sub>th</sub> with the one you measured without the source. Then work out both by hand, from the drawing and from the values you have measured for the resistors and for <i>V</i><sub>0</sub>, and compare them too.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<div class="pp pp1">
+<table><tr><th></th><th>Marked value (kΩ)</th><th><i>R</i> ± <i>ε</i> (kΩ)</th></tr><tr><td><i>R</i><sub>1</sub></td><td></td><td></td></tr><tr><td><i>R</i><sub>2</sub></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td><i>R</i><sub>6</sub></td><td></td><td></td></tr></table>
+<table><tr><th><i>V</i><sub>0</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td></tr></table>
+</div>
+<div class="pp pp2">
+<table><tr><th><i>V</i><sub>AB</sub> ± <i>ε</i> (V)</th><th><i>I</i><sub>cc</sub> ± <i>ε</i> (mA)</th><th><i>R</i><sub>AB</sub> ± <i>ε</i> (kΩ)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<table><tr><th></th><th>Measured</th><th>Calculated</th></tr><tr><td><i>V</i><sub>th</sub> (V)</td><td></td><td></td></tr><tr><td><i>R</i><sub>th</sub> (kΩ)</td><td></td><td></td></tr></table>
+</div>
+<h2>Data and errors</h2>
+<p>Everything is read on the multimeter, and the error of each reading is one unit of its last digit, which depends on the range: 0.001&nbsp;kΩ on the 2&nbsp;kΩ range and 0.01&nbsp;kΩ on the 20&nbsp;kΩ one; 0.01&nbsp;V on the 20&nbsp;V one; 0.01&nbsp;mA on the 20&nbsp;mA one and 0.1&nbsp;mA on the 200&nbsp;mA one.</p>
+<p>The marked value of a resistor is given by its colour bands. The last one, gold, says that the real value may differ from it by up to 5&nbsp;%; that is why they have to be measured.</p>
+<p>As a voltmeter, the multimeter has a resistance of 10&nbsp;MΩ, and as an ammeter, of 1&nbsp;Ω: in neither case does it noticeably change what is measured.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) or the sheet to see it close up, and again to go back. The «Board» button brings the breadboard closer. The knob of the source and the selector of the multimeter are turned by dragging them or by tapping a number on their scale; the other knobs and switches of the instruments also work, including those at the back of the source. In part&nbsp;1, tapping a resistor on the sheet puts it in place to be measured. The loudspeaker turns the sound on or off. The orange button shows what cannot be seen: the holes of the board that are joined at each point of the circuit, and the current, which moves faster where there is more of it.</p>
+<p>With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. Close up, more of them can be told apart, for example each column of the breadboard.</p>
+<p class="note">Twin of the experiment: the real value of each resistor changes from one setup to another, within its 5&nbsp;%, and the scale on the knob of the source is only a guide: the voltage is measured · CC BY-NC-SA 4.0</p>
+</template>

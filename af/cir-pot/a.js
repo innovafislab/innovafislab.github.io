@@ -10,6 +10,7 @@ const CAJ=cajaNum('caj');
 // en cada borne, una clavija y otra enchufada encima, la del voltímetro; las del borne rojo se sacan juntas. Cada una se gira sobre su espiga (grados) para que su cable salga hacia donde va, esté donde esté cada aparato
 const cima=(c='g')=>{const B=new Cuerpo(null,{mov:true}),g=B.g,b=clav(B,MX(),c,0);B.done();return {B,g,m:b.m,pon(m,a){mul(m,MX(0,0,0,0,0,a*DEG)).decompose(g.position,g.quaternion,g.scale);g.updateMatrixWorld(true)},sal:()=>({p:b.p.clone().applyMatrix4(g.matrixWorld),d:b.d.clone().transformDirection(g.matrixWorld),c:b.c})}},GK=cima('k'),GN=cima();
 const TOR=(()=>{const B=new Cuerpo(null,{mov:true}),g=B.g,a=clav(B,MX(),'y',150),G=cima();B.done();const s=e=>()=>({p:e.p.clone().applyMatrix4(g.matrixWorld),d:e.d.clone().transformDirection(g.matrixWorld),c:e.c});return {B,g,cur:{p:V3(),q:new THREE.Quaternion(),s:0},pon(P){this.cur=P;g.position.copy(P.p);g.quaternion.copy(P.q);g.updateMatrixWorld(true);{const L=LAY[LK];G.pon(mul(g.matrixWorld,a.m),L.gi[1]-(L.gb||GB)[1]+150)}cable('Y2');cable('G1')},y:s(a),G}})();
+//@@FILE esq.js
 /* ================= los cables ================= */
 // Rojo y azul, de la fuente a la placa; amarillo, de A al amperímetro y del amperímetro a la caja; negro, de la caja a B; verde, el voltímetro
 const HF=hazC(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=hazC(SC,{Y1:['oy',90],K:['on',90],Y2:['oy',90],G1:['g',80],G2:['g',80]},{r:.0017}),HN=haz(SC,{N:['n',170]},{r:.0032});
