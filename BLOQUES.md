@@ -9,6 +9,7 @@
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 | Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
+| Física | Recursos, «Instrumentos de medida» (encargo del profesor, 26 dic 2026, 12:21; en marcha) | `calibre.html`, `multimetro.html`, `img/recursos/` | `vin/rec/`, `af/rec-*`, `af/common/rec_*.js` |
 | Ampliación | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 | FAI, Ing. Mecánica | Física Aplicada a la Ingeniería, IMec (`#fai`) | `app-fai-*` | `af/fai-*`, `af/common/fai_*.js` |
 | Circuitos | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
