@@ -45,7 +45,7 @@ BL = {'fisica': 'Física', 'ampliacion': 'Ampliación de Física', 'cuantica': '
       'electromagnetismo': 'Electromagnetismo', 'circuitos': 'Circuitos Eléctricos', 'fai': 'Física Aplicada a la Ingeniería (IMec)',
       'faioi': 'Física Aplicada a la Ingeniería (IOI)', 'mecanica': 'Mecánica Clásica', 'termo': 'Termodinámica y Física Estadística'}
 MX, IO, TE = 'Física/Rueda de Maxwell', BL['faioi'] + '/', BL['termo'] + '/'
-# Prácticas cuyo montaje es el de otra asignatura, o cuya carpeta no se llama igual que la práctica (en SharePoint no valen los dos puntos)
+# Prácticas cuyo montaje es el de otra asignatura (su carpeta se estrena con una copia de esas fotos), o cuya carpeta no se llama igual que la práctica (en SharePoint no valen los dos puntos)
 FOTOS = {('cuantica', 'Ley de Stefan-Boltzmann'): TE + 'Ley de Stefan-Boltzmann', ('fluidos', 'Modos normales de vibración'): BL['fai'] + '/Modos normales de una cuerda tensa',
          ('meteo', 'Calor latente y calor específico'): TE + 'Calor latente y calor específico', ('meteo', 'Coeficiente adiabático de los gases'): TE + 'Coeficiente adiabático de los gases',
          ('electromagnetismo', 'Campo magnético de una bobina'): 'Ampliación de Física/Campo magnético', ('electromagnetismo', 'Inducción electromagnética'): 'Ampliación de Física/Inducción electromagnética',
@@ -85,8 +85,12 @@ D = []
 for i, h, ps in bloques:
     L = []
     for p in ps:
-        n = html.unescape(re.sub('<[^>]+>', '', p)); c = FOTOS.get((i, p), BL[i] + '/' + p)
-        if re.search(r'["*:<>?\\|]', c): sys.exit(f'nombre no válido en SharePoint: {c}')
-        L.append((n, url(J, FICHA.get((i, p), FICHAS[i]) or ''), html.unescape(re.sub('<[^>]+>', '', c))))
-    D.append([BL[i], junta(L)])
+        n = html.unescape(re.sub('<[^>]+>', '', p)); c = html.unescape(re.sub('<[^>]+>', '', FOTOS.get((i, p), BL[i] + '/' + p)))
+        L.append((n, url(J, FICHA.get((i, p), FICHAS[i]) or ''), c))
+    # [práctica, dirección de su ficha, su carpeta, carpeta de otra asignatura con el mismo montaje o '']
+    ps = [[n, f, c.split('/')[1], ''] if c.startswith(BL[i] + '/') else [n, f, n.split(':')[0].strip(), c] for n, f, c in junta(L)]
+    for x in ps:
+        if re.search(r'["*:<>?\\|/]', x[2]): sys.exit(f'nombre no válido en SharePoint: {x[2]}')
+    if len({x[2] for x in ps}) < len(ps): sys.exit(f'dos prácticas de «{BL[i]}» con la misma carpeta')
+    D.append([BL[i], ps])
 print(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sp.js'), encoding='utf-8').read().replace('/*DATOS*/[]', json.dumps(D, ensure_ascii=False)))
