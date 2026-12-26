@@ -405,9 +405,12 @@ main.wrap,.wrap{max-width:1240px!important}
 
 </main>
 <script>
-  Array.prototype.forEach.call(document.querySelectorAll("a[data-lab]"), function (a) {
-    a.addEventListener("click", function () { try { localStorage.setItem("labOpen", a.dataset.lab); } catch (e) {} });
-  });
+  // al volver, la portada se abre por arriba, con el escudo y los datos del grupo a la vista
+  history.scrollRestoration = "manual";
+  addEventListener("pagehide", function () { scrollTo(0, 0); });
+  addEventListener("pageshow", function (e) { if (e.persisted) scrollTo(0, 0); });
+  // y desde ella cada laboratorio se abre también por arriba, aunque antes se hubiera bajado en él
+  document.querySelectorAll("a[data-lab]").forEach(function (a) { a.addEventListener("click", function () { try { sessionStorage.removeItem("labScroll"); } catch (e) {} }); });
 </script>
 
 
