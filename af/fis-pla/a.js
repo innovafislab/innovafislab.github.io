@@ -19,7 +19,8 @@ const NP=4,PES_=Array.from({length:NP},()=>pesaB(SC));
 // El de 2 N, en sus pinzas, con el cero en el extremo de arriba. El de 5 N espera en la mesa y, en la segunda parte, tira del carro perpendicularmente al plano
 const D2G=new THREE.Group();PLA.add(D2G);D2G.position.set(mm(PLI.ud),mm(PLI.vd),0);D2G.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0,-Math.cos(TE),Math.sin(TE)),V3(1,0,0),V3(0,Math.sin(TE),Math.cos(TE))));
 const VTD={a:.022,e:.40,p:2.4,k:.75,col:'#a59c90',ce:.45,cc:'#b4aea4'}; // el tubo, sin tinte: aquí no está sobre la mesa azul, sino sobre el aluminio
-const D2=dinaT(D2G,{vt:VTD,n:2,m:10,ga:0,e:{p:[.1,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5,k:2,dec:true}});
+const GI2={value:0}; // en 1, las cifras de la escala, derechas para quien la mira tumbada: solo mientras se dibuja su recuadro
+const D2=dinaT(D2G,{vt:VTD,n:2,m:10,ga:0,e:{p:[.1,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5,k:2,dec:true,gir:GI2}});
 const D5G=new THREE.Group();SC.add(D5G);const D5=dinaT(D5G,{vt:VTD,n:5,m:5,dv:'0,05',lam:MF.lzz,ga:Math.PI/2,e:{p:[.05,.5,1],l:[2.6,3.8,5.2],n:1,n0:-.5}});
 /* ================= la mano que sostiene el de 5 N ================= */
 // Como en el laboratorio: el tubo, cogido por arriba entre el pulgar y los dos primeros dedos, y el antebrazo hacia la derecha y hacia quien mira. Va con el dinamómetro. Postura, de af/mano_fis (tubo.py)

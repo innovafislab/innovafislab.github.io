@@ -7,22 +7,22 @@ function lanza(sc){const L={s:sc/100};L.fail=Math.random()<.045;L.a=AC0*(1+.002*
 const enT=(L,d)=>d<=PM_.Ds?L.tau+Math.sqrt(2*Math.max(d,0)/L.a):L.tf+(d-PM_.Ds)/L.vf,enD=(L,t)=>t<=L.tau?0:t<L.tf?.5*L.a*(t-L.tau)**2:t<L.tb?PM_.Ds+L.vf*(t-L.tf):PM_.Dt;
 // p: parte (0, espacio; 1, velocidad); g: marca de la regla en la que está la puerta (cm); l: cámara lenta
 const initState=()=>({p:0,g:GMIN,l:0});let S=initState();
-// f: 0, el carrito, sujeto; 4, la mano izquierda va a apretar el émbolo; 1, corre; 2, ha llegado al tope; 3, la derecha lo trae de vuelta; 5, el pasador baja a su agujero. mi y me: las manos izquierda y derecha; de cada una, qué hace (0, no está; 1, llega y coge; 2, suelta y se va), cuánto se ve, cuánto cierra los dedos y a qué distancia está (m). g: por dónde va la puerta (sigue al deslizador); d: lo que ha avanzado el carrito (m); t: tiempo desde que se suelta; L: el lanzamiento; pn: pasador (1, retirado), que sube lo que entra el émbolo; w: lo que queda de espera; x3, x4: lo que marcan las dos ventanas; hf: el hilo se ha salido de la polea; gi: giro de la polea; del cronómetro: on, encendido; mo, modo; fi y fp, sus dos conmutadores; nu: se ha borrado o cambiado a mitad de la medida
-const D={f:0,g:GMIN,d:0,v:0,t:0,L:null,pn:0,w:0,u:0,d0:0,x3:0,x4:0,hf:0,gi:0,vg:0,on:1,mo:2,fi:0,fp:1,nu:0,mi:[0,0,0,0],me:[0,0,0,0]};
-const libre=()=>D.f===0,quieto=()=>D.f===0&&D.g===S.g&&D.pn===0&&!D.mi[0]&&!D.me[0],TVU=1.25;
-// MQF: desde dónde llegan; KE0: lo que ha cerrado la izquierda cuando el pulgar llega al botón
-const MQF=.042,KE0=.403,ha=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d),mueve=(m,dt)=>{if(!m[0])return false;
+// f: 0, el carrito, sujeto: la mano izquierda mantiene apretado el pulsador del cable, que es lo que tiene metido el pasador; 4, deja de apretarlo; 1, corre; 2, ha llegado al tope; 3, la derecha lo trae de vuelta; 5, la izquierda vuelve a apretar y el pasador baja a su agujero. mi y me: las manos izquierda y derecha; de cada una, qué hace (0, no está; 1, llega y coge; 2, suelta y se va; la izquierda no se va: 1, aprieta; 2, levanta el pulgar), cuánto se ve, cuánto cierra los dedos y a qué distancia está (m). g: por dónde va la puerta (sigue al deslizador); d: lo que ha avanzado el carrito (m); t: tiempo desde que se suelta; L: el lanzamiento; pn: pasador (1, retirado), que sube lo que sale el pulsador; w: lo que queda de espera; x3, x4: lo que marcan las dos ventanas; hf: el hilo se ha salido de la polea; gi: giro de la polea; del cronómetro: on, encendido; mo, modo; fi y fp, sus dos conmutadores; nu: se ha borrado o cambiado a mitad de la medida
+const D={f:0,g:GMIN,d:0,v:0,t:0,L:null,pn:0,w:0,u:0,d0:0,x3:0,x4:0,hf:0,gi:0,vg:0,on:1,mo:2,fi:0,fp:1,nu:0,mi:[1,1,1,0],me:[0,0,0,0]};
+const libre=()=>D.f===0,quieto=()=>D.f===0&&D.g===S.g&&D.pn===0&&!D.me[0],TVU=1.25;
+// MQF: desde dónde llega la derecha; KE0: lo que ha cerrado la izquierda cuando el pulgar toca el botón; KA0: lo que queda cerrada cuando lo levanta
+const MQF=.042,KE0=.403,KA0=.10,ha=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d),mueve=(m,dt)=>{if(!m[0])return false;
  if(m[0]===1){if(m[1]<.02){m[2]=0;m[3]=MQF}m[1]=ha(m[1],1,dt/.14);m[3]=Math.max(0,m[3]-(.05+12*m[3])*dt);if(m[3]<.008)m[2]=ha(m[2],1,dt/.20)}
  else{m[2]=ha(m[2],0,dt/.14);if(m[2]<.20)m[3]+=(.06+5*m[3])*dt;if(m[3]>.010)m[1]=ha(m[1],0,dt/.20);if(m[1]<=0)m.fill(0)}
  return true};
 function paso(dt){if(dt<=0)return true;let mv=false;D.vg=0;const h=Math.min(dt,.05),d0=D.d;
  if(D.g!==S.g){const d=S.g-D.g,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.06,Math.min(150*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.g=Math.abs(d)<=.06?S.g:D.g+q;D.vg=q/dt;mv=true}
- if(mueve(D.mi,dt))mv=true;if(mueve(D.me,dt))mv=true;D.pn=cl((D.mi[2]-KE0)/(1-KE0),0,1);
- // el émbolo ha entrado del todo: el pasador está arriba y el carrito, libre
+ {const m=D.mi,k=ha(m[2],m[0]===1?1:KA0,dt/(m[0]===1?.20:.15));if(k!==m[2]){m[2]=k;mv=true}}if(mueve(D.me,dt))mv=true;D.pn=1-cl((D.mi[2]-KE0)/(1-KE0),0,1);
+ // el pulsador ha salido del todo: el pasador está arriba y el carrito, libre
  if(D.f===4){mv=true;if(D.pn>=1){D.f=1;D.t=0}}
- if(D.f===1){D.t+=h*(S.l?LENTO:1);const L=D.L;D.d=enD(L,D.t);if(!D.nu){D.x3=D.t<L.tl?D.t:L.c1;D.x4=D.t>=L.tr?L.c2:D.t>=L.tl?D.t-L.tl:0}if(L.fail&&D.t>L.tau+.15)D.hf=1;if(D.d>.030&&D.mi[0]===1)D.mi[0]=2;if(D.t>=L.tb+.12){D.f=2;D.w=.65}mv=true}
+ if(D.f===1){D.t+=h*(S.l?LENTO:1);const L=D.L;D.d=enD(L,D.t);if(!D.nu){D.x3=D.t<L.tl?D.t:L.c1;D.x4=D.t>=L.tr?L.c2:D.t>=L.tl?D.t-L.tl:0}if(L.fail&&D.t>L.tau+.15)D.hf=1;if(D.t>=L.tb+.12){D.f=2;D.w=.65}mv=true}
  else if(D.f===2){D.w-=dt;if(D.w<.30)D.me[0]=1;if(D.w<=0&&D.me[2]>=1){D.f=3;D.u=0;D.d0=D.d}mv=true}
- else if(D.f===3){if(D.u>.60)D.mi[0]=1;const u=Math.min(1,D.u+dt/TVU),d=D.d0*(1+Math.cos(Math.PI*u))/2;if(d>.012||D.pn>=1){D.u=u;D.d=d}if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=2}mv=true}
+ else if(D.f===3){D.u=Math.min(1,D.u+dt/TVU);D.d=D.d0*(1+Math.cos(Math.PI*D.u))/2;if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=1}mv=true}
  else if(D.f===5){mv=true;if(D.pn<=0){D.f=0;D.L=null;D.me[0]=2;mcSync()}}
  D.v=(D.d-d0)/dt;if(TEC.paso(dt))mv=true;
  if(CM.paso(dt))mv=true;
@@ -32,7 +32,7 @@ const PMA=V3(),Q1=V3(),Q2=V3(),fmT=t=>(Math.floor(Math.min(t,9.999)*1000+1e-9)/1
 // lo que se refleja en la cara de arriba del carril: el carrito, la puerta y el tope
 const refl=(i,x,y,z,a,b,c,k)=>{uCJ.uCc.value[i].set(x,y,z);uCJ.uCh.value[i].set(a,b,c);if(k)uCJ.uCk.value[i].set(...k.map((v,j)=>v*E0V[j]*.286))};
 refl(0,0,mm(NEW.yc+22.5),0,mm(NEW.Lc/2),.0225,.0523,[.20,.23,.29]);refl(1,0,.150,-.092,.0125,.075,.034,[.012,.012,.013]);refl(2,X0M+1.488,.116,0,.022,.020,.030,[.35,.35,.34]);
-function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CAR.position.x+mm(NEW.Lc/2);uCJ.uCc.value[1].x=X0M+PUE.position.x;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EM0).addScaledVector(EMY,-.0080*D.pn);MIZ.pon(PMA.copy(EM0).addScaledVector(EMZ,D.mi[3]),D.mi[2],D.mi[1]);MDE.pon(PMA.set(.018+.35*D.me[3],.14*D.me[3],.93*D.me[3]),D.me[2],D.me[1]);
+function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CAR.position.x+mm(NEW.Lc/2);uCJ.uCc.value[1].x=X0M+PUE.position.x;DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EM0).addScaledVector(EMY,-.0080*(1-D.pn));MIZ.pon(PMA.copy(EM0).addScaledVector(EMZ,D.mi[3]),D.mi[2],D.mi[1]);MDE.pon(PMA.set(.018+.35*D.me[3],.14*D.me[3],.93*D.me[3]),D.me[2],D.me[1]);
  const x=mm(10*D.g);if(PUE._x!==x){PUE._x=x;PUE.position.x=x;cables();COT._k=''}
  {const k=S.p+(D.f?'c':'r');if(COT._k!==k){COT._k=k;cota()}}
  hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=!CM.on;haz();if(AUGON)augStep()}
@@ -50,13 +50,13 @@ const SMB=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:fa
 const sombra=()=>{const m=MAS.position,h=Math.max(0,m.y-YSU);SMB.position.x=m.x;SMB.position.z=m.z;SMB.visible=h<.12;SMB.material.uniforms.k.value=.60*Math.exp(-h*26);SMB.material.uniforms.r.value=.004+h*.5};
 const sig=()=>{mcSync();wSync();invalidate()};
 function setG(v){v=cl(v,GMIN,GMAX);if(v===S.g||!libre())return;S.g=v;sig()}
-function soltar(){if(CM.on||!libre()||D.g!==S.g&&Math.abs(D.g-S.g)>.5)return;D.g=S.g;D.L=lanza(S.g-G0);D.f=4;D.mi[0]=1;D.t=0;D.x3=D.x4=0;D.hf=0;crono0();USO.ev('soltar');sig()}
+function soltar(){if(CM.on||!libre()||D.g!==S.g&&Math.abs(D.g-S.g)>.5)return;D.g=S.g;D.L=lanza(S.g-G0);D.f=4;D.mi[0]=2;D.t=0;D.x3=D.x4=0;D.hf=0;crono0();USO.ev('soltar');sig()}
 // Los mandos del cronómetro: al soltar el carrito, todos vuelven solos a como los pide la práctica
 function crono0(){D.on=1;D.mo=2;D.fi=0;D.fp=1;D.nu=0}
 function mandoC(k){if(CRN.T[k].d)TEC.toca(CRN.T[k]);SNM.tecla();if(k==='red')D.on=D.on?0:1;else if(k==='fli')D.fi=D.fi?0:1;else if(k==='flp')D.fp=D.fp?0:1;else if(k==='mod'&&D.on)D.mo=(D.mo+1)%8;if(k==='red'||k==='cer'||k==='mod'){D.x3=D.x4=0;D.nu=1}sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p||!libre())return;if(CM.on)CM.hide();S.p=i;USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});D.mi.fill(0);D.me.fill(0);crono0();PUE._x=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});D.mi=[1,1,1,0];D.me.fill(0);crono0();PUE._x=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -66,7 +66,10 @@ addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closes
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.80,.37],T:[-1.05,.42],P:[-.66,.36]};
-function layout(){box.classList.toggle('alto',TALL);CM.sync();wSync()}
+// el brazo llega por la izquierda; en el móvil de pie, que lo mira más de lado, algo más desde atrás, para que se vea el pulgar en el pulsador
+function layout(){box.classList.toggle('alto',TALL);CM.sync();vieneIZ(TALL?1.90:1.68);wSync()}
+// mirada desde detrás del codo, la mano no se ve (fai_mav.js): su sombra tampoco
+BAKE.mueve=(f=>()=>{MIZ.g.visible=MIZ.ve()>.004;f()})(BAKE.mueve);
 const cerca=(x,y,z,d,a,e)=>()=>[MO.localToWorld(V3(mm(x),mm(y),mm(z))),d,a,e];
 const KEYS={pue:{grab(h){if(!libre())return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const x0=p.x,g0=S.g;return {move(){const q=planePt(n,h.point);if(q)setG(g0+(q.x-x0)*100)}}},dbl:()=>[PUE.localToWorld(V3(0,.118,-.072)),.36,-.42,.42]},car:{tap:soltar,des:1,dbl:()=>[CAR.localToWorld(V3(.065,.030,0)),.46,-.30,.48]},dis:{tap:soltar,des:1,dbl:()=>[DIS.g.getWorldPosition(V3()).add(V3(0,-.012,0)),.38,-.46,.30]},cro:{dbl:()=>[TMG.localToWorld(V3(0,.066,.060)),.44,TMG.rotation.y,.30]},pol:{dbl:cerca(1512,112,0,.34,.62,.36)},mas:{dbl:()=>[MAS.localToWorld(V3(0,.05,0)),.34,.30,.14]},reg:{dbl:()=>[MO.localToWorld(V3(mm(10*D.g),mm(NEW.yr),-.040)),.30,0,.85]}};
 for(const k in CRN.T){tag(CRN.T[k].B,k);teclaV(k,()=>mandoC(k),'cro')}
