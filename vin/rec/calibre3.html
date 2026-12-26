@@ -1,0 +1,17 @@
+<main id="esc">
+  <svg id="cal" role="img" aria-label="Calibre midiendo una pieza, con el detalle del nonio"></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defd"></defs></svg>
+  <div class="vent" id="vDet"><svg id="sDet" aria-hidden="true"></svg></div>
+  <span class="rotd" id="rDet">Detalle del nonio</span>
+  <section class="pnl lect" id="lect" aria-label="Lectura" aria-live="off">
+    <div class="ce"><svg class="mini" id="sA" aria-hidden="true"></svg><h3>Parte entera</h3><div class="v" id="rInt"></div><p id="rIntTxt"></p></div>
+    <b class="sg" aria-hidden="true">+</b>
+    <div class="cd"><svg class="mini" id="sB" aria-hidden="true"></svg><h3>Parte decimal</h3><div class="v" id="rDec"></div><p id="rDecTxt"></p></div>
+    <b class="sg" aria-hidden="true">=</b>
+    <div class="cm"><h3>Medida</h3><div class="v" id="rTot"></div><p>Parte entera + parte decimal.</p></div>
+  </section>
+  <div class="pnl ctl" id="ctl">
+    <label for="slide">Tamaño de la pieza</label>
+    <div><button type="button" id="minus" aria-label="Reducir 0,05 mm">−</button><input id="slide" type="range" min="2" max="50" step="0.05" value="23.65"><button type="button" id="plus" aria-label="Aumentar 0,05 mm">+</button></div>
+  </div>
+</main>

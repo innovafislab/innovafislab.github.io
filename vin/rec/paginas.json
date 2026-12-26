@@ -1,0 +1,29 @@
+{
+ "calibre": {
+  "h1": "Cómo se lee el calibre",
+  "title": "Uso del calibre · INNOVA-FIS-LAB",
+  "desc": "Lectura de un calibre con nonio de 1/20: parte entera y parte decimal.",
+  "html": "calibre3.html",
+  "css": "calibre3.css",
+  "js": "calibre3.js",
+  "en": {
+   "Volver al inicio": "Back to the home page",
+   "Lectura": "Reading",
+   "Cambiar entre modo claro y oscuro": "Switch between light and dark mode",
+   "Modo claro / oscuro": "Light / dark mode",
+   "Uso del calibre · INNOVA-FIS-LAB": "Using the caliper · INNOVA-FIS-LAB",
+   "Medida": "Reading",
+   "Parte entera + parte decimal.": "Integer part + decimal part."
+  }
+ },
+ "multimetro": {
+  "h1": "Cómo se usa el multímetro",
+  "title": "Uso del multímetro · INNOVA-FIS-LAB",
+  "desc": "Simulador de un multímetro digital: tensión, corriente, resistencia y capacidad en un circuito.",
+  "html": "multimetro3.html",
+  "css": "multimetro3.css",
+  "js": "multimetro3.js",
+  "cab": "multimetro3_cab.html",
+  "en": {}
+ }
+}

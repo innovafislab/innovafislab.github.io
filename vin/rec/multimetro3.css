@@ -1,0 +1,82 @@
+#mm{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#mm image{-webkit-user-drag:none}
+#mm .cif{filter:drop-shadow(1.6px 2.2px .5px rgba(30,40,28,.20))}
+#mm .grab{cursor:grab}#mm .grab:active{cursor:grabbing}#mm .click{cursor:pointer}#mm #knob{cursor:grab}
+#mm [tabindex]:focus{outline:none}
+#mm [tabindex]:focus-visible .swbase{stroke:#1f6fd0;stroke-width:2.5}
+#mm .click:hover .swbase{fill:rgba(255,255,255,.06)}
+#mm .sw:hover .swbase{stroke:#1f4e79;stroke-width:2.5}
+/* cabecera */
+.cab .hb{flex:none;height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
+.cab .hb:hover{border-color:#b9c3ce}.cab .hb[aria-expanded=true]{background:var(--acc-soft);border-color:var(--acc)}
+.fuses{display:flex;gap:9px;font-size:14px;color:var(--slate);margin-right:4px}
+.fuses b{font-weight:600;color:var(--ink)}.fuses .blown,.fuses .blown b{color:var(--bad)}
+/* tareas: el aviso y la lista */
+#tareas{display:flex;flex-direction:column;gap:calc(7px*var(--u));padding:calc(9px*var(--u))}
+.barra{display:none}
+.status{flex:0 0 34%;min-height:0;overflow:auto;display:flex;gap:9px;align-items:flex-start;padding:calc(9px*var(--u)) calc(11px*var(--u));border-radius:9px;background:var(--acc-soft);color:var(--acc-ink);font-size:calc(14px*var(--u));line-height:1.34}
+.status.ok{background:var(--ok-soft);color:var(--ok)}.status.warn{background:var(--warn-soft);color:var(--warn)}.status.bad{background:var(--bad-soft);color:var(--bad)}
+.status .ic{flex:none;width:calc(20px*var(--u));height:calc(20px*var(--u));border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:calc(13px*var(--u));background:currentColor}
+.status .ic span{color:var(--bg)}
+.status .tx{flex:1;min-width:0}
+.btn.red{margin-top:5px;padding:4px 12px;border:1.5px solid var(--bad);border-radius:999px;background:var(--bg);color:var(--bad);font-size:calc(13.5px*var(--u));font-weight:600;cursor:pointer}.btn.red[hidden]{display:none}
+.tasks{flex:1 1 0;min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(4px*var(--u))}
+.tasks li{min-height:0}
+.tasks button{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(8px*var(--u));align-items:center;padding:0 calc(7px*var(--u));text-align:left;font-size:calc(13.4px*var(--u));line-height:1.18;border-radius:8px;border:1.5px solid transparent;background:var(--paper);color:var(--ink);cursor:pointer}
+.tasks button:hover{border-color:var(--line)}.tasks button[aria-current=true]{border-color:var(--acc);background:var(--bg)}
+.tasks .n{width:calc(22px*var(--u));height:calc(22px*var(--u));border-radius:50%;display:grid;place-items:center;font-size:calc(12px*var(--u));font-weight:700;background:var(--bg);border:1.5px solid #c1cad4;color:var(--slate)}
+.tasks .done .n{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+/* instrucciones: encima del dibujo, con su aspa */
+.guia{z-index:20;left:14px;right:14px;top:14px;max-height:calc(100% - 28px);overflow:auto;padding:16px 46px 16px 20px;font-size:15px;line-height:1.45}
+.guia[hidden]{display:none}
+.guia ol{margin:0;padding:0 0 0 18px;columns:3;column-gap:34px}.guia li{margin:0 0 6px;break-inside:avoid}.guia b{color:var(--acc-ink)}
+.guia .gnote{margin:8px 0 0;color:var(--slate);font-size:14.5px}
+.cerrar{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--slate);cursor:pointer}.cerrar:hover{background:var(--paper);color:var(--ink)}
+@media (max-width:1000px){.guia ol{columns:2}}@media (max-width:640px){.guia{left:8px;right:8px;top:8px;max-height:calc(100% - 16px);padding:12px 40px 12px 14px;font-size:14px}.guia ol{columns:1}.guia .gnote{font-size:13.5px}}
+@media (min-width:415px) and (max-width:1400px){.cab{gap:8px 10px!important}}
+@media (max-width:1400px){.cab h1{font-size:23.5px}.cab .hb{padding:0 11px;font-size:14px;height:34px}.fuses{font-size:13px;gap:7px;margin-right:0}}
+@media (max-width:1120px){.cab h1{font-size:19px}.fuses{display:none}}
+/* tableta: las tareas, debajo */
+#esc[data-d=medio] #tareas{flex-direction:row}
+#esc[data-d=medio] .status{flex:0 0 38%}
+#esc[data-d=medio] .tasks{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,minmax(0,1fr))}
+#esc[data-d=medio][data-pie="1"] .status{flex:0 0 42%}
+#esc[data-d=medio][data-pie="1"] .tasks{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(9,minmax(0,1fr))}
+/* móvil de pie: las tareas, en una fila de números, con los dos botones al lado; debajo, el aviso, siempre del mismo alto */
+#esc[data-d=alto] #tareas{display:grid;grid-template:28px minmax(0,1fr)/minmax(0,1fr) auto;gap:5px 10px;padding:7px 8px 7px}
+#esc[data-d=alto] .barra{display:flex;gap:6px;grid-area:1/2}
+#esc[data-d=alto] .tasks{grid-area:1/1;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+#esc[data-d=alto] .tasks button{display:grid;grid-template-columns:1fr;place-items:center;padding:0;background:none;border:0}
+#esc[data-d=alto] .tasks .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#esc[data-d=alto] .tasks .n{width:25px;height:25px;font-size:13px}
+#esc[data-d=alto] .tasks button[aria-current=true] .n{border-color:var(--acc);background:var(--acc);color:#fff}
+#esc[data-d=alto] .status{grid-area:2/1/3/3;padding:5px 9px;font-size:calc(12.8px*var(--u));line-height:1.28}
+#esc[data-d=alto] .status .ic{display:none}
+/* con un fusible fundido, el botón de cambiarlo ocupa el sitio de los números */
+#esc[data-d=alto] .fundido .tasks{visibility:hidden}
+#esc[data-d=alto] .btn.red{position:absolute;left:8px;top:7px;margin:0;height:30px;padding:0 16px}
+.ib{width:28px;height:28px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);color:var(--navy);font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* en el móvil, las letras del dibujo, algo mayores: el tablero y el multímetro se ven más pequeños */
+#esc:is([data-d=alto],[data-d=bajo]) .tn{font-size:25px}
+#esc:is([data-d=alto],[data-d=bajo]) .tc{font-size:22px}
+#esc:is([data-d=alto],[data-d=bajo]) .tv{font-size:19.5px}
+#esc:is([data-d=alto],[data-d=bajo]) .ts{font-size:19px}
+#esc:is([data-d=alto],[data-d=bajo]) .tf{font-size:13.6px;letter-spacing:-.01em}
+#esc:is([data-d=alto],[data-d=bajo]) .tfa{font-size:11.6px;letter-spacing:-.02em}
+#esc:is([data-d=alto],[data-d=bajo]) .tt{font-size:17px}
+#esc:is([data-d=alto],[data-d=bajo]) .td{font-size:15px;letter-spacing:-.035em}
+#esc:is([data-d=alto],[data-d=bajo]) .tdj{font-size:13.7px}
+#esc:is([data-d=alto],[data-d=bajo]) .tj{font-size:18px}
+#esc:is([data-d=alto],[data-d=bajo]) .tm{font-size:13px;letter-spacing:-.02em}
+#esc:is([data-d=alto],[data-d=bajo]) .th{font-size:15.5px}
+/* móvil tumbado */
+#esc[data-d=bajo] #tareas{gap:5px;padding:6px}
+#esc[data-d=bajo] .status{flex:1 1 0;font-size:12.5px;padding:6px 8px}
+#esc[data-d=bajo] .tasks{flex:0 0 28px;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px}
+#esc[data-d=bajo] .tasks button{grid-template-columns:1fr;place-items:center;padding:0;background:none;border:0}
+#esc[data-d=bajo] .tasks .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#esc[data-d=bajo] .tasks .n{width:21px;height:21px;font-size:11.5px}
+#esc[data-d=bajo] .tasks button[aria-current=true] .n{border-color:var(--acc);background:var(--acc);color:#fff}
+@media (max-width:820px){.fuses{display:none}}
+@media (max-width:620px){.cab .hb{display:none}}

@@ -10,9 +10,10 @@ def carga(f,*mas):
     a=sys.argv;sys.argv=[f,'nada',*mas];g={'__name__':'pieza'};exec(compile(open(B+f).read(),f,'exec'),g);sys.argv=a;return g
 sc=nueva();com.nueva=lambda:bpy.context.scene
 if Q=='aparatos':
-    c=carga('calibre2.py','col=.50','rug=.31');p=carga('poli.py')
+    c=carga('calibre3.py','esc_=V',*os.environ.get('CAL','').split());p=carga('poli.py')
+    TE=os.environ.get('TECHO') # con el techo claro y seguido de la página, en vez de con focos
     for o in list(bpy.data.objects):
-        if o.type=='LIGHT' or o.name=='techo':bpy.data.objects.remove(o)
+        if not TE and (o.type=='LIGHT' or o.name=='techo'):bpy.data.objects.remove(o)
 sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.render.film_transparent=False
 # ---- mesa de listones de roble claro
 def mesa():
@@ -30,7 +31,7 @@ def plano(n,x0,x1,y0,y1,z,m,par=None):
     e=bpy.data.meshes.new(n);e.from_pydata([(x0*S,y0*S,z*S),(x1*S,y0*S,z*S),(x1*S,y1*S,z*S),(x0*S,y1*S,z*S)],[],[(0,1,2,3)]);e.materials.append(m);o=enl(bpy.data.objects.new(n,e))
     if par:o.parent=par
     return o
-MESA=plano('mesa',-900,900,-700,900,0,mesa())
+MESA=plano('mesa',-900,900,-700,900,0,c['MESA'] if Q=='aparatos' else mesa()) # los aparatos, en la mesa azul de las prácticas
 def cam(mira,dist,ele,azi,f=70,foc=None,apert=0):
     # ele: altura sobre la mesa en grados; azi: giro alrededor
     e,a=math.radians(ele),math.radians(azi);M=Vector(mira)*S;d=Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)));k=bpy.data.cameras.new('c');k.lens=f;k.sensor_width=36;k.clip_end=5000;o=enl(bpy.data.objects.new('c',k));o.location=M+d*dist*S;o.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler();sc.camera=o
@@ -128,13 +129,14 @@ if Q=='aparatos':
     fn=punta(RN[:2],RN[2],p['NEG'],p['NEB']);fr=punta(RR[:2],RR[2],p['ROJ'],p['ROO'])
     cable('cn',[(0,-9,4.8),(0,-14,4.8),(-.6,-21,2.5),(-2.4,-31,-13)],eval(os.environ.get('WN','[(47,-97,1.2),(33,-103,1.1)]'))+fn[::-1],p['NEB'])
     cable('cr',[(0,-9,4.8),(0,-14,4.8),(.4,-21,2.5),(.6,-31,-13)],eval(os.environ.get('WR','[(76,-103,1.2),(58,-116,1.1),(38,-112,1.1)]'))+fr[::-1],p['ROO'])
-    # calibre: mide el diámetro de un cilindro de latón de 23,65 mm, de pie sobre la mesa
+    # el calibre de clase, con la misma pieza que en la página: un cilindro de haya de 23,65 mm
     ab=23.65;c['MOV'].location.x=ab*S;c['VAR'].location.x=(c['RX'][1]+ab)*S
     for o in list(c['PIE'].children):bpy.data.objects.remove(o)
-    torno('pieza',[[0,0],[ab/2-.5,0],[ab/2-.02,.5],[ab/2-.02,15.4],[ab/2-.6,16],[0,16]],acero('latonP',col=(.80,.55,.19,1),rug=.20,cep=1),(ab/2,-20.5,0),'z',160,par=c['PIE'])
+    torno('pieza',[[0,0],[5.7,0],[6,.3],[6,ab-.3],[5.7,ab],[0,ab]],c['madera'](),(0,c['YM'],6),'x',160,par=c['PIE'])
     CA=grupo([c['FIJ'],c['MOV'],c['VAR'],c['PIE']],(float(os.environ.get('CX','-100')),float(os.environ.get('CY','-38')),0),float(os.environ.get('CA','50')))
-    mundo((.55,.57,.60),(.20,.20,.22),.6);luz('ventana',(-300,330,340),(0,0,0),240,180,11000,(1,.985,.96));luz('panel',(60,80,560),(0,0,0),320,260,2600,(.97,.985,1));luz('rebote',(330,-190,220),(0,0,0),190,130,1300,(1,.97,.93))
-    for x,w,W in((-150,40,700),(20,26,420)):
-        o=luz('tira',(x,120,240),(x+30,-20,0),w,300,W,(1,.995,.985))
+    if not TE:
+        mundo((.55,.57,.60),(.20,.20,.22),.6);luz('ventana',(-300,330,340),(0,0,0),240,180,11000,(1,.985,.96));luz('panel',(60,80,560),(0,0,0),320,260,2600,(.97,.985,1));luz('rebote',(330,-190,220),(0,0,0),190,130,1300,(1,.97,.93))
+        for x,w,W in((-150,40,float(os.environ.get('T1','700'))),(20,26,float(os.environ.get('T2','420')))):
+            o=luz('tira',(x,120,240),(x+30,-20,0),w,300,W,(1,.995,.985))
     sc.view_settings.look='None';sc.view_settings.view_transform='Khronos PBR Neutral'
     cam((float(os.environ.get('TX','0')),float(os.environ.get('TY','-14')),6),float(os.environ.get('DI','760')),float(os.environ.get('EL','54')),float(os.environ.get('AZ','0')),f=85);haz(float(os.environ.get('EX','.35')))
