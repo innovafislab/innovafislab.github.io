@@ -53,7 +53,14 @@ function esqSerie(q,{o,ca,cb,ta,tb,m=[]}){const {T,R}=HOC,xG=37,yG=94,r=13.5,y=5
  const l=q[ca](xm,y),h=q[cb](xc,yc,1);q.ln(T,1.6,[xa,y],[xm-l,y]);q.ln(T,1.6,[xm+l,y],[xc,y],[xc,yc-h]);q.ln(T,1.6,[xc,yc+h],[xc,z],[xm,z]);
  q.le(ta,xm,y-(ca==='con'?13:9.6),12.5);q.le(tb,xc-13,yc+4,12.5,'right');
  [xa,xb].forEach((a,i)=>q.son(i,a,y,34,m[i]));q.mas(xm,z);q.tx(LNG.t('masa','ground'),xm+11,z+9.4,8.2,'left');for(const [a,b] of[[xa,y],[xb,y],[xm,z]])q.pu(a,b)}
+/* ----- el encuadre ----- */
+// La hoja ocupa el hueco que dejan los aparatos y así no los empequeñece. Si en una ventana quedaría cortada, o debajo de un recuadro o del panel, entra en la cuenta como uno más (salvo que el montaje saliera mucho más pequeño)
+function encHoja(O){if(!O.g.userData.noFit)return;const f=fitV0,NO=[],v=V3(),pt=(a,b)=>V3(a*O.w,0,b*O.h).applyMatrix4(O.W),
+ // ¿se ve entera con la vista r? Se mira en 63 puntos, que llegan hasta el margen del papel
+ ve=r=>{const b=box.getBoundingClientRect(),ce=Math.cos(r.el),se=Math.sin(r.el),sa=Math.sin(r.az),ca=Math.cos(r.az),k=b.height/2/Math.tan(CAM.fov*DEG/2),Z=[...document.querySelectorAll('.ctls .ctl>*'),...PINS.filter(p=>p.zone!==false).map(p=>p.el),...(PM()?[]:[mcBox])].map(e=>e.getBoundingClientRect()).filter(q=>q.width&&q.height);
+  for(let i=0;i<9;i++)for(let j=0;j<7;j++){v.copy(pt((i/8-.5)*.97,(j/6-.5)*.97)).sub(r.tg);const z=k/(r.dist-v.x*ce*sa-v.y*se-v.z*ce*ca),x=b.left+b.width/2+z*(v.x*ca-v.z*sa),y=b.top+b.height/2-z*(v.y*ce-v.x*se*sa-v.z*se*ca);if(x<b.left+3||x>b.right-3||y<b.top+3||y>b.bottom-3||Z.some(q=>x>q.left-2&&x<q.right+2&&y>q.top-2&&y<q.bottom+2))return false}return true};
+ fitV0=()=>{DESK.extra=NO;const r=f();if(!r.m||!DESK.ready||ve(r))return r;DESK.extra=[[-1,-1],[0,-1],[1,-1],[1,1],[0,1],[-1,1]].map(([a,b])=>pt(a/2,b/2));const q=f();if(q.m&&q.m<1.22*r.m)return q;DESK.extra=NO;return f()}}
 /* ----- el botón «Esquema», que la acerca y la aleja, al final de la última fila de botones del panel ----- */
-// Mientras se mira de cerca, el recuadro con la pantalla de un aparato se quita, porque taparía media hoja (conhoja, en cir_hoj.html). K: el nombre de la hoja
+// Mientras se mira de cerca, el recuadro con la pantalla de un aparato se quita, porque taparía media hoja (conhoja, en cir_hoj.html). K: el nombre de la hoja. Se llama al final, cuando ya están los recuadros: también prepara el encuadre
 function ponEsq(K){const r=mcActs([{h:()=>'<span>Esquema</span>',on(){if(WIN)WIN.hide();zoomTo(K,...KEYS[K].dbl())}}]),d=r.lastChild;d.classList.add('besq');r.previousElementSibling.appendChild(d);r.remove();
- let u=null;const f=insDraw;insDraw=(...a)=>{const c=!!zb&&zb.key===K&&dclCerca();if(c!==u){u=c;document.body.classList.toggle('conhoja',c)}return f(...a)}}
+ let u=null;const f=insDraw;insDraw=(...a)=>{const c=!!zb&&zb.key===K&&dclCerca();if(c!==u){u=c;document.body.classList.toggle('conhoja',c)}return f(...a)};encHoja(HOJ)}

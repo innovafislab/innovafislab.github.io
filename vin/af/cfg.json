@@ -669,17 +669,17 @@
   "corner": "TR"
  },
  "cir-rc": {
-  "file": "_cir-rc.html",
+  "file": "app-cir-rc.html",
   "h4": "Dinámica de circuitos RC",
   "name": "cir-rc",
   "lab": "circuitos",
   "view": [
    -0.06,
    0.45,
-   0.891,
-   -0.0062,
-   -0.0192,
-   0.0274
+   0.7816,
+   -0.0029,
+   0.0164,
+   0.0104
   ],
   "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,
@@ -821,7 +821,7 @@
   "corner": "TL"
  },
  "cir-the": {
-  "file": "_cir-the.html",
+  "file": "app-cir-thevenin.html",
   "h4": "Teorema de Thévenin",
   "name": "cir-thevenin",
   "lab": "circuitos",
@@ -931,7 +931,7 @@
   "corner": "TL"
  },
  "cir-pot": {
-  "file": "_cir-pot.html",
+  "file": "app-cir-potencia.html",
   "h4": "Máxima transferencia de potencia",
   "name": "cir-potencia",
   "lab": "circuitos",
@@ -1020,17 +1020,17 @@
   "corner": "TR"
  },
  "cir-imp": {
-  "file": "_cir-imp.html",
+  "file": "app-cir-impedancias.html",
   "h4": "Medición de impedancias",
   "name": "cir-impedancias",
   "lab": "circuitos",
   "view": [
    -0.05,
    0.45,
-   0.9112,
-   -0.0203,
-   -0.0219,
-   0.03
+   0.877,
+   -0.0394,
+   -0.0146,
+   0.0255
   ],
   "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,

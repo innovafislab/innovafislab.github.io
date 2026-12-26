@@ -75,8 +75,9 @@ class Ruedas{constructor(par){this.B=new Pieza(par);this.L=[];this.n=new Map()}
 const redS=(A,x,v)=>{const r=redA(A,x,v),z=r[1].p.z;r[2].push([x+.0012,-.2200,z-.0010],[x+.0046,-.4400,z-.0040]);r[1].p.set(x+.0070,-.6480,z-.0060);return r};
 /* ----- qué disposición toca (LAY, de c.js) ----- */
 // T: móvil en vertical. W, en las prácticas que la tengan: ventana ancha y baja, la que deja el navegador en un portátil; más ancha y menos honda que S, para que el montaje salga más grande. Va por la forma de la ventana, no del hueco de la escena: al ocultar la guía nada cambia de sitio
-let CDS='';const ciAncha=()=>innerWidth>1.9*innerHeight,ciDis=()=>CDS=TALL?'T':LAY.W&&ciAncha()?'W':'S';
-addEventListener('resize',()=>{if(CDS&&!TALL&&CDS!=='T'&&LAY.W&&(CDS==='W')!==ciAncha()){touched=false;fly=null;zb=null;relayout()}});
+// G, si la hay: la misma en una ventana grande, donde los recuadros y el panel ocupan una parte menor
+let CDS='';const ciCual=()=>LAY.W&&innerWidth>1.9*innerHeight?LAY.G&&innerWidth>1590?'G':'W':'S',ciDis=()=>CDS=TALL?'T':ciCual();
+addEventListener('resize',()=>{if(CDS&&!TALL&&CDS!=='T'&&CDS!==ciCual()){touched=false;fly=null;zb=null;relayout()}});
 // En este bloque, el recuadro con la pantalla ampliada se quita solo al acercarse a lo que taparía (cir_ban.js): las vistas de cerca (emo_ven.js, despeja) no tienen que apartarse de él
 soloLejos.on=true;
 // rótulo de la mesa, en el idioma de la página. t: lo que dice; w: ancho máximo (m)
