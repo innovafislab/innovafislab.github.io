@@ -68,5 +68,5 @@ function espiraE(k,i){const O=apa(k),B=O.B=new Cuerpo(O.g),{n,d}=ESP[i],R=d/2,yc
  // n vueltas, una al lado de otra; por arriba se abren para entrar en la clavija
  const ab=.0045/R;for(let j=0;j<n;j++){const x=(j-(n-1)/2)*e,P=[];for(let q=0;q<=64;q++){const a=ab+(TAU-2*ab)*q/64;P.push([x,yc+R*Math.cos(a),R*Math.sin(a)])}P.unshift([x*.6,-ESB-.0004,.0026],[x*.9,-ESB-.0028,.0034]);P.push([x*.9,-ESB-.0028,-.0034],[x*.6,-ESB-.0004,-.0026]);B.add(tube(P,ESR,n>1?150:140,9),toHil)}
  if(d>.1)for(const s of[-1,1])B.add(rbox(Math.max(.0062,n*e+.0036),.0100,.0056,.0008,.006),ME.neg,MX(0,yc,s*R));B.done();O.i=i;O.R=R;O.c=-yc;
- // de pie en la mesa: se apoya en la punta de las dos patas y en la parte baja del aro. (x, z): dónde; a: hacia dónde apuntan las patas
- O.pie=(x,z,a)=>{const r=R+ESR,l=O.c+.0090,b=Math.asin(-r/l);return mul(MX(x,r+.0007,z,0,a),MX(0,0,0,Math.PI/2-b),MX(0,O.c,0))};return O}
+ // tumbada en la mesa: se apoya en el canto de la clavija, que es más ancha que el aro, y en la parte del aro opuesta a ella; queda inclinada un ángulo t. (x, z): dónde está el centro; a: hacia dónde apuntan las patas
+ O.pie=(x,z,a)=>{const u=(n-1)*e/2,K=R+O.c-ESB,J=.0150-u,t=Math.atan2(J,K)-Math.asin(ESR/Math.hypot(J,K)),c=Math.cos(t),s=Math.sin(t);return mul(MX(x,ESR+.0007+u*c+R*s,z,0,a),new THREE.Matrix4().makeBasis(V3(0,-c,s),V3(0,s,c),V3(-1,0,0)),MX(0,O.c,0))};return O}

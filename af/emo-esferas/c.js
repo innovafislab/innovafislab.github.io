@@ -5,7 +5,7 @@ let LAB=newLab();const SESV=1;
 // al abrir, todo encendido y la esfera grande ya medida a 1 kV. part: 0, esferas; 1, condensador esférico; sel: esfera que se mide (0, la de 1 cm; 1, la de 6 cm); v: tensión de la fuente en la parte I (kV); w, en la II (V); on: encendida
 // Q: carga de cada esfera y de los hemisferios (nC); Qa: la que tiene el condensador del amplificador (nC); ul: lo último que se ha hecho; mo, ze, ga, tc: mandos del amplificador; d1, d2: selectores de los polímetros
 const initState=()=>({part:0,sel:1,v:1,w:100,on:1,Q:[0,0,0],Qa:0,ul:'n',mo:0,ze:0,ga:0,tc:1,d1:'DCV20',d2:'DCV1000',ini:1});let S=initState();
-const D={v:0,V0:0,tV:-1e9,y0:0,tY:-1e9,tl:0,rel:0,con:'',fk:1,bo:0,mv:null,cola:'',ch:0};
+const D={v:0,V0:0,tV:-1e9,y0:0,tY:-1e9,tl:0,rel:0,pide:null,con:'',fk:1,bo:0,mv:null,cola:'',ch:0};
 /* ================= física ================= */
 // CES: capacidad de cada conductor respecto de lo que lo rodea, en pF (esfera de 1 cm, esfera de 6 cm y los dos hemisferios juntos); CME: la parte que comparte con la alta tensión: el cable que ha quedado en la mesa o, en la parte II, la esfera interior. CCA: el condensador del amplificador (nF); TAF: lo que tarda en perderse la carga por los soportes (s)
 const CES=[1.18,7.07,11.6],CME=[.016,.10,3.29],CCA=10,TAF=900,CS=k=>CES[k]*LAB.c[k],CM=k=>CME[k]*(k===2?LAB.c[2]:1);
@@ -93,11 +93,13 @@ function coloca(){const L=LAY[LK],es=i=>[L.es[i][0],L.es[i][1],L.es[i][2]||0],pe
 const MOVILES=['H','G','Y','F','V1','V2'];
 function relevo(dt){if(!D.rel)return false;const a=D.v,d=D.rel;D.v=cl(a+d*dt/4.2,0,1);coloca();for(const k of MOVILES)cable(k);
  const pasa=(t,f)=>{if((a<t)!==(D.v<t))f()};pasa(.03,()=>SON.saca(ESM[1].g.position,.5));pasa(.68,()=>SON.apoya(CAV.g.position,.9));pasa(.78,()=>SON.apoya(MV2.g.position,.6));pasa(.12,()=>SON.saca(PZ.ph.g.position,1));pasa(.31,()=>SON.enchufa(PZ.ph.g.position,1));for(const [t,o] of[[.94,PZ.pr],[.98,PZ.pb],[.89,PZ.pf],[.95,PZ.pg]])pasa(t,()=>SON.enchufa(o.g.position,.9));pasa(.35,()=>SON.apoya(ESM[1].g.position,.5));
- if(d>0?D.v>=1:D.v<=0){D.rel=0;corre();desdeV();fin()}return true}
+ if(d>0?D.v>=1:D.v<=0){D.rel=0;corre();desdeV();fin();pedida()}return true}
+function pedida(){if(D.pide!=null)setPart(D.pide)}
 function fin(){luces();perV();COR.pon();CON.pon();sig()}
 // los hemisferios, enteros o transparentes
 function abre(v){if(CAV.ab===v)return;CAV.ab=v;CAV.abre(v)}
-function setPart(p){if(p===S.part||D.rel||D.mv)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;D.se=null;luces();SON.muesca(SAT.g.position,1);sig()}
+// si se pulsa una pestaña mientras las piezas se están recolocando, queda pedida (D.pide): se marca ya y se cambia al acabar
+function setPart(p){if(D.rel||D.mv){D.pide=p===S.part?null:p;mcSync();return}D.pide=null;if(p===S.part)return;corre();desdeV();S.part=p;S.ul='n';S.Q=S.Q.map(()=>0);S.Qa=0;quieta();D.rel=p?1:-1;D.se=null;luces();SON.muesca(SAT.g.position,1);sig()}
 /* ----- las tres clavijas que se llevan a la esfera ----- */
 const HAC={tierra:['py','y','Y'],carga:['pg','g','G'],mide:['pn','n','N']};
 function haz1(q){if(D.rel)return;if(D.mv){D.cola=q;mcSync();return}if(q==='carga'&&S.part)return;D.mv={q,p:HAC[q][0],c:HAC[q][1],k:HAC[q][2],t:0,s:0,B:null};sig()}
@@ -105,20 +107,20 @@ const TA=.80,TT=.42;
 function viaje(dt){const m=D.mv;if(!m)return false;const a=m.t;m.t+=dt;const t=m.t,s=t<TA?t/TA:t<TA+TT?1:1-(t-TA-TT)/TA;m.s=cl(s,0,1);const P=POS[m.p],k=quien();PZ[m.p].pon(entre(P.r(),P.t(k),m.s,m.p==='pn'?{m:LAY[LK].vn}:{}));cable(m.k);
  if(a<TA&&t>=TA){corre();const V=Math.abs(Vhv());desdeY();D.con=m.c;D.fk=1+cl(gauss(),-2.5,2.5)*.0055;if(m.c==='n'){const q=quien();S.Q[q]=S.Q[q]*D.fk}if(m.c==='g')chispa(V);reparte();S.ul=m.q;if(m.q==='tierra')boton(1);sig()}
  if(a<TA+TT&&t>=TA+TT){corre();D.con='';sig()}
- if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.capsula(PZ[m.p].g.position,.4);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}if(BAKE.done)BAKE.request(520);sig()}return true}
+ if(t>=2*TA+TT){D.mv=null;PZ[m.p].pon(P.r());cable(m.k);SON.capsula(PZ[m.p].g.position,.4);COR.pon();CON.pon();if(D.cola){const q=D.cola;D.cola='';haz1(q)}else pedida();if(BAKE.done)BAKE.request(520);sig()}return true}
 // una chispa pequeña salta entre la punta y la esfera justo antes de tocarse, si hay tensión de sobra
 function chispa(V){if(V<1.5)return;const m=D.mv,p=hacia(PZ[m.p].W,0,0,-ESPL),c=cen(quien());CHI.position.copy(p.lerp(c,.002/p.distanceTo(c)));CHI.scale.setScalar(.004+.0013*V);D.ch=performance.now();CHI.visible=true;SON.chispa(CHI.position,cl(.15+.085*V,0,1))}
 function apagaC(){if(!CHI.visible)return false;if(performance.now()-D.ch>90)CHI.visible=false;return true}
 /* ================= vistas ================= */
 let EXT=[];DESK.more=()=>{const L=EXT.slice();for(const [q,w] of[[RT.m1,.125],[RT.m2,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0125));return L};const VW={S:[-.03,.50],T:[.0,.60],P:[-.03,.50]};
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L.amp);MV1.sit(...L.m1);CJA.sit(...L.cja);CAV.gira(L.gt,L.gc);if(D.mv){D.con='';D.mv=null;D.cola=''}if(D.rel){D.v=S.part;D.rel=0;luces()}coloca();for(const k of[...MOVILES,'J','R1','R2','N'])cable(k);
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];SAT.sit(...L.sat);AMP.sit(...L.amp);MV1.sit(...L.m1);CJA.sit(...L.cja);CAV.gira(L.gt,L.gc);if(D.mv){D.con='';D.mv=null;D.cola=''}D.pide=null;if(D.rel){D.v=S.part;D.rel=0;luces()}coloca();for(const k of[...MOVILES,'J','R1','R2','N'])cable(k);
  {const s=SAT.red(),a=AMP.red();HR.set('M1',...redC(s,s.p.x+.030,[[s.p.x+.012,s.p.z-.060]]));HR.set('M2',...redC(a,a.p.x-.030,[[a.p.x-.012,a.p.z-.060]]))}COR.pon();CON.pon();
  {const v=D.v;EXT=[];for(const q of[1-v,v]){D.v=q;coloca();for(const k of MOVILES)cable(k);if(q!==v)EXT=deskCorners(SC,[])}}
  for(const k of['m1','m2']){const [x,z,a]=L[k],p=hacia(MX(x,0,z,0,a),0,0,k==='m1'?.058:.070);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=a;RT[k].updateMatrixWorld(true)}}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){corre();const p=podP(MV1.pos),no=p.fn==='OHM'||p.fn==='CAP',a=MV1.lee(no?null:p.fn==='DCV'?Vya()+gauss()*3e-4*Math.pow(10,S.ga*.5):0),q=podP(MV2.pos),V=Vhv()*1000,b=MV2.lee(q.fn==='OHM'||q.fn==='CAP'?null:q.fn==='DCV'&&S.part&&!D.rel?V*(1+gauss()*3e-4):0),c=SAT.lee(S.on?Math.abs(V)/1000/LAB.gV:null);if(a||b||c)refresca();return a||b||c}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
-function applyState(){D.v=S.part;D.se=null;vivPon(SAT.B,'red',S.on,1);D.rel=0;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';reparte();D.con='';S.ul='mide'}perV();luces();AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();invalidate()}
+function applyState(){D.v=S.part;D.se=null;vivPon(SAT.B,'red',S.on,1);D.rel=0;D.pide=null;D.mv=null;D.cola='';D.con='';D.bo=0;D.tl=performance.now();quieta();if(S.ini){S.ini=0;const k=quien();S.Q[k]=(CS(k)-CM(k))*S.v*LAB.gV;D.con='n';reparte();D.con='';S.ul='mide'}perV();luces();AMP.modo(S.mo);AMP.Z.pon(S.ze);AMP.A.pon(S.ga);AMP.T.pon(S.tc);AMP.pulsa(0);MV1.set(S.d1);MV2.set(S.d2);if(LK){coloca();for(const k of[...MOVILES,'N'])cable(k);COR.pon()}mide();invalidate()}
 function paso(dt){let mv=relevo(dt);if(viaje(dt))mv=true;if(apagaC())mv=true;if(AUGON||AUG.visible)mv=augPaso(dt)||mv;return mv}
 /* ================= lo que no se ve ================= */
 // la carga de cada conductor y su campo, con los valores de ahora; durante un contacto, la carga que pasa por el cable
@@ -147,7 +149,7 @@ const PIN=mkPin('pinL','','Lo que marcan el amplificador y la tensión de la fue
 MC.push(()=>{const p=S.part;if(F2._p===p)return;F2._p=p;F2.style.display=p?'none':'';F3.style.display=p?'':'none'});
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 /* ================= panel ================= */
-partes([['I','esferas metálicas'],['II','condensador esférico']],()=>S.part,setPart);
+partes([['I','esferas metálicas'],['II','condensador esférico']],()=>D.pide??S.part,setPart);
 const RSE=mcTabs([[0,'<i>R</i> = 1 cm'],[1,'<i>R</i> = 6 cm']],()=>S.sel,setSel,'Esfera que se mide');const RAC=mcActs([{h:()=>{const p=podP(S.d1);return '<span>Polímetro <small>'+p.sy+' '+p.lab+'</small></span>'},on(){zoomTo('mv1',...MV1.vista())}},{h:()=>'<span>Amplif<span class="pq">icador</span><span class="gq">.</span></span>',on(){zoomTo('amp',...AMP.vista())}}]);RAC.classList.add('rac');MC.push(()=>{const h=!!S.part;if(RSE._h!==h){RSE._h=h;RSE.style.display=h?'none':'';RAC.style.display=h?'':'none'}});
 mcSl(()=>S.part?{l:()=>'<span class="pq">Tensión </span><i>V</i><sub>2</sub>',n:'Tensión de la fuente, en voltios',a:0,b:1000,s:2,f:100,g:()=>S.w,w:setW,hl:'V'}:{l:()=>'<span class="pq">Tensión </span><i>V</i><sub>2</sub>',n:'Tensión de la fuente, en kilovoltios',a:0,b:10,s:.1,f:1,g:()=>S.v,w:setV,hl:'V'});
 // lo que toca hacer ahora, en azul

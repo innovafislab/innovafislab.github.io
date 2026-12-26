@@ -47,9 +47,9 @@ function relevo(dt){if(cu===S.e&&us[cu]===1)return false;const p0=BAL.g.position
  for(let i=0;i<ESP.length;i++)if(i!==S.e&&us[i]>0){const a=us[i];if(a===1){SON.saca(p0,.7);cu=-1;sig()}us[i]=Math.max(0,a-dt/1.45);pose(i,us[i]);if(us[i]===0){SON.capsula(ESQ[i].g.position,.8);if(BAKE.done)BAKE.request(520)}mv=true}
  if(!mv&&us[S.e]<1){const a=us[S.e];us[S.e]=Math.min(1,a+dt/1.45);pose(S.e,us[S.e]);if(a<.95&&us[S.e]>=.95)SON.enchufa(p0,.7);if(us[S.e]===1){cu=S.e;if(BAKE.done)BAKE.request(520);sig()}mv=true}return mv}
 /* ================= disposición y cables ================= */
-// sitio de cada aparato: [x, z, giro]; hel: bobinas y, con ellas, la balanza; es: espiras que esperan, [x, z, hacia dónde apuntan las patas]. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{hel:[0,-.020,.96],srb:[-.475,-.130,.24],mb:[-.258,.190,.08],sre:[.474,-.110,-.28],me:[.287,.192,-.12],es:[[.066,.334,.5],[.066,.334,.5],[.116,.320,.5],[.165,.305,.5],[.206,.290,.5]]},
- T:{hel:[.020,-.120,.96],srb:[-.332,.130,.15],mb:[-.118,.268,.05],sre:[.408,.092,-.19],me:[.205,.262,-.08],es:[[-.040,.360,.4],[-.040,.360,.4],[.010,.360,.4],[.060,.355,.4],[.105,.350,.4]]}};
+// sitio de cada aparato: [x, z, giro]; hel: bobinas y, con ellas, la balanza; es: espiras que esperan, tumbadas, [x, z, hacia dónde apuntan las patas]; la pequeña, dentro de la de dos vueltas. S: pantalla apaisada; T: móvil en vertical, en profundidad
+const LAY={S:{hel:[0,-.020,.96],srb:[-.475,-.130,.24],mb:[-.258,.190,.08],sre:[.474,-.110,-.28],me:[.287,.192,-.12],es:[[-.140,.320,.45],[.005,.315,.45],[.150,.310,.45],[.262,.302,.45],[.004,.314,.75]]},
+ T:{hel:[.020,-.120,.96],srb:[-.332,.130,.15],mb:[-.118,.268,.05],sre:[.408,.092,-.19],me:[.205,.262,-.08],es:[[-.170,.485,.4],[-.025,.480,.4],[.120,.475,.4],[.235,.465,.4],[-.026,.479,.7]]}};
 let LK='';const K=k=>({B1:()=>[SRB.sal(SRB.cl.p),MIB.sal(MIB.cl['10A'])],B2:()=>[MIB.sal(MIB.cl.COM),HEL.j('d2')],B3:()=>[HEL.j('d1'),HEL.j('i1')],B4:()=>[HEL.j('i2'),SRB.sal(SRB.cl.n)],E1:()=>[SRE.sal(SRE.cl.p),BAL.sal(BAL.cl.b)],E2:()=>[BAL.sal(BAL.cl.a),MIE.sal(MIE.cl['10A'])],E3:()=>[MIE.sal(MIE.cl.COM),SRE.sal(SRE.cl.n)]})[k]();
 const enB=(x,z)=>{const p=hacia(HEL.W,x,0,z);return [p.x,p.z]};
 // cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa
