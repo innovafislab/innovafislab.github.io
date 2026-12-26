@@ -59,7 +59,8 @@ BL = {'fisica': 'Física', 'ampliacion': 'Ampliación de Física', 'cuantica': '
       'faioi': 'Física Aplicada a la Ingeniería (IOI)', 'mecanica': 'Mecánica Clásica', 'termo': 'Termodinámica y Física Estadística'}
 MX, IO, TE = 'Física/Rueda de Maxwell', BL['faioi'] + '/', BL['termo'] + '/'
 # Prácticas cuyo montaje es el de otra asignatura (su carpeta se estrena con una copia de esas fotos), o cuya carpeta no se llama igual que la práctica (en SharePoint no valen los dos puntos)
-FOTOS = {('cuantica', 'Ley de Stefan-Boltzmann'): TE + 'Ley de Stefan-Boltzmann', ('fluidos', 'Modos normales de vibración'): BL['fai'] + '/Modos normales de una cuerda tensa',
+FOTOS = {('cuantica', 'Experimento de Franck-Hertz: mercurio'): BL['cuantica'] + '/Experimento de Franck-Hertz', ('cuantica', 'Experimento de Franck-Hertz: neón'): BL['cuantica'] + '/Experimento de Franck-Hertz',
+         ('cuantica', 'Ley de Stefan-Boltzmann'): TE + 'Ley de Stefan-Boltzmann', ('fluidos', 'Modos normales de vibración'): BL['fai'] + '/Modos normales de una cuerda tensa',
          ('meteo', 'Calor latente y calor específico'): TE + 'Calor latente y calor específico', ('meteo', 'Coeficiente adiabático de los gases'): TE + 'Coeficiente adiabático de los gases',
          ('electromagnetismo', 'Campo magnético de una bobina'): 'Ampliación de Física/Campo magnético', ('electromagnetismo', 'Inducción electromagnética'): 'Ampliación de Física/Inducción electromagnética',
          ('circuitos', 'Ley de Ohm y asociaciones de resistencias'): 'Ampliación de Física/Ley de Ohm', ('circuitos', 'Dinámica de circuitos RC'): 'Electromagnetismo/Dinámica de circuitos RC',
@@ -85,15 +86,15 @@ for k in list(FICHA) + list(FOTOS):
     if k not in usadas: sys.exit(f'SOBRA o ha cambiado de nombre: {k}')
 
 
-# varias prácticas que usan las mismas fotos dentro de un laboratorio van en una sola tarjeta («Momento y momento angular I, II y III»)
+# varias prácticas seguidas con la misma ficha y las mismas fotos van en una sola tarjeta: «Momento y momento angular I, II y III», «Experimento de Franck-Hertz: mercurio y neón»
 def junta(ps):
     out = []
     for p, f, c in ps:
         q = out[-1] if out else None
-        r = re.fullmatch(r'(.*?) (I{1,3})', p)
+        r = re.fullmatch(r'(.*?(?: (?=I{1,3}$)|: ))(.+)', p)
         if q and r and q[1] == f and q[2] == c and q[3] == r.group(1): q[4].append(r.group(2)); continue
         out.append([p, f, c, r.group(1) if r else p, [r.group(2)] if r else []])
-    return [[b + (' ' + (', '.join(n[:-1]) + ' y ' + n[-1] if len(n) > 1 else n[0]) if n else ''), f, c] for _, f, c, b, n in out]
+    return [[b + (', '.join(n[:-1]) + ' y ' if len(n) > 1 else '') + (n[-1] if n else ''), f, c] for _, f, c, b, n in out]
 D = []
 for i, h, ps in bloques:
     L = []
