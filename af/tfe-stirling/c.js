@@ -1,6 +1,6 @@
 /* ================= estado y física ================= */
 // Modelo de tipo Schmidt del motor: el desplazador reparte el aire entre el extremo caliente y el frío con 90° de adelanto sobre el émbolo; V va de 32 a 44 cm³. Ajustado al motor del laboratorio y a la tabla del fabricante: sin carga, unas 945 min⁻¹ con T1 ≈ 150 °C y T2 ≈ 54 °C, y la presión oscila unos 570 hPa, 130° por delante del volumen: unos 0,40 J por ciclo. Al frenar, T1 sube, T2 baja, el ciclo crece algo, el rozamiento por ciclo baja linealmente con n y el motor se para con unos 22·10⁻³ N·m
-const PHY={VD:24,Vhd:2,Vcd:2,Vr:4,om:.25,kap:.15,eps:3.72,nL:255,q:3,c:.157,I:4e-4,NP:120,push:40,gu:.42},MMX=.025,DPI=2*Math.PI,SLW=60; // SLW: lo que frena la imagen la cámara lenta
+const PHY={VD:24,Vhd:2,Vcd:2,Vr:4,om:.25,kap:.15,eps:3.72,nL:255,q:3,c:.157,I:4e-4,NP:120,push:40,gu:.42},MMX=.025,DPI=2*Math.PI,SLW=80; // SLW: lo que frena la imagen la cámara lenta
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: temperatura (°C) y presión (hPa) del laboratorio, trabajo del ciclo, rozamiento y temperatura del foco caliente respecto de los de referencia
 function newLab(){const u=a=>(rnd()-.5)*2*a;return {Ta:21.4+2*rnd(),p:936+12*rnd(),kw:1+u(.010),kf:1+u(.025),dT:u(1.5)}}
 let LAB=newLab();const SESV=2;
@@ -102,29 +102,20 @@ function osS(q){const d=osI(),n=(v,a,b,z)=>{v=+v;return isFinite(v)?cl(v,a,b):z}
 function sesLoad(s,x,f){if(!(x.Ta>18&&x.Ta<26&&x.p>920&&x.p<960&&Math.abs(x.kw-1)<.02&&Math.abs(x.kf-1)<.05&&Math.abs(x.dT)<3))return;LAB={Ta:+x.Ta,p:+x.p,kw:+x.kw,kf:+x.kf,dT:+x.dT};S={p:s.p===2?2:1,u:f('u',0,1,0),dT:!!s.dT,fu:true,len:!!s.len,k:Math.round(f('k',0,99,0)),o:osS(s.o)};regimen();D.ph=Math.asin(cl(D.Mb/MMX,0,1))}
 regimen();
 
-/* ================= el aire, a la vista ================= */
-// Siempre el mismo aire, repartido según el volumen y la temperatura de cada parte: extremo caliente, holgura del desplazador, extremo frío, conducto y cilindro de trabajo. Cada partícula guarda su sitio en esa fila, así que se la ve pasar de un lado a otro, apretarse y separarse
-const AIR=(()=>{const n=380,P=new Float32Array(3*n),C=new Float32Array(n),A=new Float32Array(n),Q=[];for(let i=0;i<n;i++)Q.push({s:(i+rnd())/n,r:Math.sqrt(rnd()),a:DPI*rnd(),p:DPI*rnd(),f:.6+.8*rnd()});const g=new THREE.BufferGeometry();for(const [k,a,c] of[['position',P,3],['aC',C,1],['aA',A,1]])g.setAttribute(k,new THREE.BufferAttribute(a,c));
- const uA={value:0},m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uH:{value:800},uA},vertexShader:'attribute float aC,aA;uniform float uH;varying float vC,vA;void main(){vC=aC;vA=aA;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(uH*.0023/-p.z,2.5,30.);}',
-  fragmentShader:'varying float vC,vA;uniform float uA;void main(){vec2 q=gl_PointCoord*2.-1.;q.y=-q.y;float r=dot(q,q);if(r>1.||vA<.01)discard;float z=sqrt(1.-r);vec3 n=vec3(q,z);float l=.55+.52*clamp(dot(n,normalize(vec3(-.45,.65,.65))),0.,1.);vec3 c=mix(vec3(.10,.42,.92),vec3(1.,.30,.05),smoothstep(0.,1.,vC))*l+vec3(.55)*pow(max(0.,dot(n,normalize(vec3(-.35,.55,.75)))),20.);gl_FragColor=vec4(c,uA*vA*(1.-smoothstep(.72,1.,r)));}'}),o=new THREE.Points(g,m);
- // el volumen que ocupa: teñido según su temperatura. uX: extremos del desplazador; uY: base del émbolo
- const uX={value:new THREE.Vector3()},uK={value:1},v=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uX,uK,uA},vertexShader:'varying vec3 vP,vN,vV;void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vV=-p.xyz;gl_Position=projectionMatrix*p;}',
-  fragmentShader:'varying vec3 vP,vN,vV;uniform vec3 uX;uniform float uK,uA;void main(){float e=1.-abs(dot(normalize(vN),normalize(vV))),t=0.,k=1.;if(vP.y<'+(HB+.0545).toFixed(4)+'){if(vP.x<'+(AX+.0180).toFixed(4)+'&&vP.y>uX.z)discard;}else{t=smoothstep(uX.x,uX.y,vP.x);k=vP.x>uX.x&&vP.x<uX.y?.45:1.;}gl_FragColor=vec4(mix(vec3(.12,.46,.95),vec3(1.,.27,.06),t*uK),uA*k*(.13+.34*e*e));}'});
- const T=[[.0150,.0452],[.0150,.1440],[.0146,.1492],[.0130,.1544],[.0100,.1584],[.0058,.1610],[0,.1619]],G=juntaG([lathe(T,.0028,40,{cell:.2}).applyMatrix4(TX(AX,AY,ZC)),lathe([[0,HB+.0152],[.0123,HB+.0152],[.0123,HB+.0540],[0,HB+.0540]],.0004,36,{cell:.2}).translate(AX,0,ZC),cyl(.0027,HB+.0150,HB+.0544,.0002,16,{cell:.2}).translate(AX+.0240,0,ZC)]),h=new THREE.Mesh(G,v);
- for(const [q,k] of[[h,18],[o,19]]){q.frustumCulled=false;q.visible=false;q.layers.set(6);q.renderOrder=k;q.userData.noFit=q.userData.noFis=true;GM.add(q)}return {o,h,g,P,C,A,Q,uA,uX,uK,m}})();
-function airePos(){const H=PHY,t=D.tv,sn=Math.sin(t),q=mec(t),Tc=D.T2+273.15,Th=Tc+H.eps*Math.max(0,D.T1-D.T2),Tw=Tc+H.om*(Th-Tc),xl=q.xd,xr=xl+LDS,yb=q.yp-.0080,k=cl((D.T1-D.T2)/70,0,1),m=[(H.VD*(1+sn)/2+H.Vhd)/Th,H.Vr*.7/((Th+Tc)/2),(H.VD*(1-sn)/2+H.Vcd)/Tc,1.3/Tc,6*(1-Math.cos(t))/Tw],c=[0];let M=0;for(const v of m)M+=v;for(let i=0;i<5;i++)c.push(c[i]+m[i]/M);
- AIR.uX.value.set(xl+.002,xr-.006,yb);AIR.uK.value=k;const R=.0143,dome=r=>.0175*Math.sqrt(Math.max(0,1-(r/.0152)**2));
- for(let i=0;i<AIR.Q.length;i++){const e=AIR.Q[i],w=e.f*D.vf*DPI+e.p,J=.00050,jx=J*Math.sin(w),jr=J*Math.cos(1.37*w+e.p),j=3*i;let X=0,Y=0,Z=0,a=1,h=0;const u=z=>cl((e.s-c[z])/(c[z+1]-c[z]||1),0,1),ca=Math.cos(e.a),sa=Math.sin(e.a);
-  if(e.s<c[1]){const r=e.r*R,x1=AX+.1440+dome(r)-.0012,x0=xr-.0130+dome(r)*.72+.0012;X=x1-u(0)*Math.max(.0004,x1-x0)+jx;Y=AY+(r+jr)*ca;Z=ZC+(r+jr)*sa;h=1}
-  else if(e.s<c[2]){const v=u(1);X=xr-.0130-v*(xr-.0130-xl)+jx;Y=AY+.01505*ca;Z=ZC+.01505*sa;h=1-v}
-  else if(e.s<c[3]){const r=e.r*R;X=xl-.0010-u(2)*Math.max(.0004,xl-.0010-(AX+.0452))+jx;Y=AY+(r+jr)*ca;Z=ZC+(r+jr)*sa}
-  else if(e.s<c[4]){const v=u(3),y=AY-.0205-v*1.16*(AY-.0205-HB-.0146);X=AX+.0240+.0020*e.r*ca;Y=y;Z=ZC+.0020*e.r*sa;a=y<HB+.0150?0:1}
-  else{const r=e.r*.0114;X=AX+(r+jr)*ca;Y=HB+.0162+u(4)*Math.max(0,yb-HB-.0174)+jx;Z=ZC+(r+jr)*sa;a=yb-HB<.0166?0:1}
-  AIR.P[j]=X;AIR.P[j+1]=Y;AIR.P[j+2]=Z;AIR.C[i]=h*k;AIR.A[i]=a}
- for(const z of['position','aC','aA'])AIR.g.attributes[z].needsUpdate=true}
-function aireStep(dt){const on=AUGON&&!WIN,A=AIR.uA,a0=A.value;A.value=cl(a0+(on?dt*3:-dt*4),0,.95);uHO.value=1-.72*A.value/.95;AIR.o.visible=AIR.h.visible=A.value>0;if(!AIR.o.visible)return a0>0;AIR.m.uniforms.uH.value=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360));airePos();return true}
-// con el aire a la vista, el motor va a cámara lenta: a su velocidad no se podría seguir. Al quitarlo, vuelve a como estaba
-function augSync(on){if(on){AIR.o.visible=AIR.h.visible=true;if(!S.len){lenta(true);S.la=true}}else if(S.la)lenta(false);invalidate()}
+//@@FILE gas.js
+// cada imagen: el aire avanza lo que ha avanzado el motor. A su velocidad real no se podría seguir: al ponerlo a la vista, el motor va a cámara lenta, y al quitarlo vuelve a como estaba
+function aireStep(dt){const U=GMT.uniforms,A=U.uA,a0=A.value,on=AUGON&&!WIN,k=cl(D.sl*2.2-1.1,0,1);A.value=cl(a0+(on?dt*2.6:-dt*4),0,1);uHO.value=1-.75*A.value;GAIRE.g.visible=A.value>0;if(!GAIRE.g.visible){GAS.ya=false;return a0>0}
+ const dr=dt*Math.pow(SLW,-D.sl),w=D.w,Tc=D.T2+273.15;GAS.Tc=Tc;GAS.Th=Math.min(900,Tc+PHY.eps*Math.max(0,D.T1-D.T2));
+ // al ponerlo a la vista, unas vueltas de antemano: el aire ya está como en marcha
+ if(!GAS.ya){GAS.ya=GAS.nue=true;GG.T.forEach((v,i)=>GG.T[i]=gTg(i));for(const c of[GK,GC,GW])c.T.fill(Tc);GH.T.fill(GAS.Th);if(w>1){const n=160,q=DPI/n;for(let i=-4*n;i<0;i++)gasPaso(D.tv+i*q,D.tv+(i+1)*q,q/w)}else{gasV(D.tv,_gb);GH.V=_gb.h;GC.V=_gb.c;GW.V=_gb.w}GAS.t=D.tv;GAS.x=_gb.xl;GAS.y=_gb.yb;gasTex(1)}
+ // con el motor a su velocidad, las motas no se podrían seguir y no salen: quedan los colores, que son la media de la vuelta, y basta avanzar un trozo en cada imagen
+ else if(!k){for(let i=0;i<12;i++,GAS.t+=w*4e-4)gasPaso(GAS.t,GAS.t+w*4e-4,4e-4);GAS.nue=true}
+ else if(dr>0){const n=Math.min(40,Math.ceil(dr/1.6e-4)),q=dr/n;if(GAS.nue){GAS.nue=false;gasSiembra();GAIRE.q.attributes.aO.needsUpdate=true}for(let i=n;i>0;i--){gasPaso(D.tv-w*q*i,D.tv-w*q*(i-1),q);gasMotas(q,dt/n)}GAS.t=D.tv}
+ const m=D.sl>.98?1:1-Math.exp(-dt/(.02+.30*(1-D.sl)));GAS.x+=(_gb.xl-GAS.x)*m;GAS.y+=(_gb.yb-GAS.y)*m;gasTex(m);U.uT.value=(U.uT.value+dt)%1000;U.uX.value.set(GAS.x,GAS.x+LDS);GAIRE.alto(GAIRE.W,GYA-AY,Math.max(.0001,GAS.y-GYA));
+ // de lejos, menos motas y el aire algo más opaco, para que se distinga
+ const u=GAIRE.mp.uniforms,px=box.clientHeight*R3.getPixelRatio()/(2*Math.tan(CAM.fov*Math.PI/360)),z0=cl((px/Math.max(.05,CAM.position.distanceTo(enG(AX+.1,AY,ZC)))-700)/3400,0,1);u.uH.value=px;u.uM.value=k;u.uN.value=.16+.95*z0;U.uK.value=1.65-.65*cl(z0*2,0,1);
+ GAIRE.D.visible=k>0&&!GAS.nue;if(GAIRE.D.visible){gasPos(dt);for(const z of['position','aT','aA'])GAIRE.q.attributes[z].needsUpdate=true}return true}
+function augSync(on){if(on){if(!S.len){lenta(true);S.la=true}}else if(S.la)lenta(false);invalidate()}
 
 /* ================= lo que se oye ================= */
 // El motor: el aire que se comprime y se expande, y los toques de las bielas en cada vuelta. Va a la velocidad del motor y se oye bajo, como a un metro. A cámara lenta no suena, y el osciloscopio y el medidor, nunca

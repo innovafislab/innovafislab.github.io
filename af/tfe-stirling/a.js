@@ -82,8 +82,8 @@ rotulo(MOT,.0520,.0150,12,(x,w,h)=>{x.fillStyle='rgba(236,238,242,.92)';TXT(x,'M
  B.add(ring(.0020,.0034,0,.0032,.0004,20),M.nik,TZ(AX-.0170,HB+.0490,zs));
  cableAt(B,[[AX-.0252,HB+.0168,ZC+.0120],[AX-.0252,HB+.0300,ZC+.0118],[AX-.0236,HB+.0420,ZC+.0060],[AX-.0190,HB+.0488,ZC-.0060],[AX-.0170,HB+.0490,ZC-.0140],[AX-.0170,HB+.0490,zs+.0010]],ST.pvc,.0029,{libre:true,s:.010})}
 // lo que es de vidrio o metacrilato: cilindro de trabajo, conducto que lo une con el extremo frío y tapa de la caja
-VID(GM,ring(.0127,.0145,HB+.0148,AY-.0207,.0002,48,{cell:.05}).translate(AX,0,ZC),5);
-VID(GM,ring(.0029,.0042,HB+.0147,AY-.0206,.0002,22,{cell:.06}).translate(AX+.0240,0,ZC),5);
+VID(GM,ring(.0127,.0145,HB+.0148,AY-.0207,.0002,48,{cell:.05}).translate(AX,0,ZC),7);
+VID(GM,ring(.0029,.0042,HB+.0147,AY-.0206,.0002,22,{cell:.06}).translate(AX+.0240,0,ZC),7);
 wetMesh(GM,rbox(.0410,.0410,.0040,.0004,.05,1),GLV({a:.012,e:.50,p:2.0,k:.95,col:'#d5e2e6'}),8).position.set(AX,AY,ZC+.0186);edgeBox(GM,.0406,.0406,.0038,[AX,AY,ZC+.0186],GLV({a:.18,e:.95,p:.8,k:1.2,col:'#c3d3d8'}),.0009,7);
 
 /* ----- lo que gira: disco del cigüeñal, buje y volante. Son de revolución, así que solo cambian el dibujo de sus agujeros y la marca del volante ----- */
@@ -165,7 +165,7 @@ const uHO={value:1};{const hol=(f,side)=>conU(wetMat({side,depthWrite:false,blen
  const R=.0243,V=[],N=[],I=[],yT=b=>HB+.0565+.0310*(Math.cos(b)*.5+.5);for(let i=0;i<=64;i++){const b=i/32*Math.PI,c=Math.cos(b),s=Math.sin(b);V.push(R*c,HB+.0300-AY,R*s,R*c,yT(b)-AY,R*s);N.push(c,0,s,c,0,s);if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
  pon(geo(V,N,I),'float t=atan(vL.z,vL.x),y=(vL.y+'+(AY-HB).toFixed(4)+')*1000.,c=.5+.5*cos(t),T=57.+31.*c;vec2 q=vec2(t*.15915,y/152.);float s=texture2D(tN,q*2.).r*.62+texture2D(tN,q*3.+.4).r*.38,u=texture2D(tN,q*2.+.2).g,z=pow(c,2.)*smoothstep(46.,74.,y)*(.6+.4*smoothstep(T-24.,T-4.,y)),v=(1.-smoothstep(.5,4.,abs(y-45.-6.*(u-.5))))*.80*(1.-.75*c);float e=max(z,v),h=.80-.24*e*(.75+.5*u);a=smoothstep(h,h+.05,s)*step(.04,e)*.88;k=vec3(.085,.068,.058);',XBQ,.2,14.5)}
 /* ----- la llama: sale de la mecha, se abre bajo el tubo y lo lame. uT: su tiempo; uA: cuánto arde ----- */
-const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor,uniforms:{uT:{value:0},uA:{value:1},tN:{value:NOISE}},vertexShader:'varying vec2 vP;void main(){vP=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.),u=modelViewMatrix*vec4(0.,1.,0.,0.);vec3 y=normalize(u.xyz),x=normalize(cross(y,vec3(0.,0.,1.)));c.xyz+=x*position.x+y*position.y;gl_Position=projectionMatrix*c;}',
+const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uT:{value:0},uA:{value:1},tN:{value:NOISE}},vertexShader:'varying vec2 vP;void main(){vP=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.),u=modelViewMatrix*vec4(0.,1.,0.,0.);vec3 y=normalize(u.xyz),x=normalize(cross(y,vec3(0.,0.,1.)));c.xyz+=x*position.x+y*position.y;gl_Position=projectionMatrix*c;}',
  fragmentShader:`varying vec2 vP;uniform float uT,uA;uniform sampler2D tN;float ns(vec2 p){return texture2D(tN,p).r*.6+texture2D(tN,p*2.03+.37).r*.4;}
 void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=22.5*mix(.30,1.,uA),h=p.y/H,t=uT,hh=clamp(h,0.,1.2);
  // vaivén: despacio abajo, más arriba
@@ -177,7 +177,8 @@ void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=2
  vec3 c=vec3(.24,.27,.62)*az*.80+vec3(1.,.40,.06)*l*1.10+vec3(.98,.66,.26)*l*l*1.10+vec3(.42,.38,.26)*l*l*l*l;
  // donde toca el vidrio se aplasta contra él
  float k=smoothstep(.78,.96,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(13.5,4.,abs(p.x-s*.5));c+=vec3(1.,.44,.09)*k*.50*(.55+.7*f)*b;
- gl_FragColor=vec4(min(c*uA*1.10,vec3(1.)),1.);}`});
+ // tapa en parte lo que tiene detrás: si solo sumara luz, delante de algo blanco no se vería
+ c=min(c*uA*1.10,vec3(1.));gl_FragColor=vec4(c,.72*max(c.r,max(c.g,c.b)));}`});
 const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GM.add(LLG);LLG.position.set(XBQ,YME-.0015,ZC);
 
 /* ================= medidor de par: la escala, en su pie, y el freno Prony ================= */
