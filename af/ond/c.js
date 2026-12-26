@@ -38,7 +38,7 @@ function borra(){D.viv=D.rec=false;G.gr=false;G.y=null;G.n=0;G.sp=null;vista();G
 // al abrir la práctica, el programa ya enseña una señal grabada
 function deEntrada(){const a=D.a.slice(),b=D.b.slice(),f=D.fj;toque(S.t?'A':'S');if(S.t)toque('B');D.c=0;for(let i=0;i<60;i++)osc(.004);G.y=new Float32Array(NSM);muestras(G.y,0,NSM);G.n=NSM;espectro();G.gr=true;D.viv=D.rec=false;D.a=a;D.b=b;D.fj=f;D.c=0;vista();G.dirty=true}
 /* ---- dibujo de las dos gráficas ---- */
-const CS={bg:'#ffffff',ink:'#1d2733',gr:'#dfe5ec',ax:'#7d8995',l:'#1f6fd0',c:'#d2352b'},es=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+const CS={bg:'#ffffff',ink:'#1d2733',gr:'#dfe5ec',ax:'#7d8995',l:'#1f6fd0',c:'#d2352b'},es=(v,d)=>v.toFixed(d).replace('.',LNG.t(',','.')).replace('-','−');
 function pasoB(r,n){const p=Math.pow(10,Math.floor(Math.log10(r/n)));for(const k of[1,2,5,10])if(r/(k*p)<=n)return k*p;return 10*p}
 // marco con divisiones; devuelve la función que pasa del valor al punto
 function marco(x,X,Y,W,H,v,fs,lab){const n=Math.max(2,Math.floor(W/(fs*4.4))),st=pasoB(v[1]-v[0],n),d=Math.max(0,-Math.floor(Math.log10(st)+1e-9)),f=q=>X+(q-v[0])/(v[1]-v[0])*W;x.fillStyle=CS.bg;x.fillRect(X,Y,W,H);x.lineWidth=Math.max(1,fs*.045);x.strokeStyle=CS.gr;x.fillStyle=CS.ink;x.font='500 '+fs+'px '+FONT;x.textAlign='center';x.textBaseline='top';
@@ -53,16 +53,16 @@ function pintaT(x,X,Y,W,H,fs){const v=G.vt,f=marco(x,X,Y,W,H,v,fs,'t (s)'),m=Y+H
 function pintaF(x,X,Y,W,H,fs,big){const v=G.vf,f=marco(x,X,Y,W,H,v,fs,'f (Hz)');x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();const ok=G.sp&&G.am>.012;
  if(G.sp){const k=H*(big?.66:.80)/Math.max(G.am,.012),i0=Math.max(0,Math.floor(v[0]/DF)-1),i1=Math.min(NF,Math.ceil(v[1]/DF)+1);x.beginPath();for(let i=i0;i<=i1;i++){const px=f(i*DF),py=Y+H-G.sp[i]*k;if(i===i0)x.moveTo(px,py);else x.lineTo(px,py)}x.strokeStyle=CS.l;x.lineWidth=Math.max(1.3,fs*.11);x.lineJoin='round';x.stroke();x.lineTo(f(i1*DF),Y+H);x.lineTo(f(i0*DF),Y+H);x.fillStyle='rgba(31,111,208,.14)';x.fill()}
  if(G.cf!==null&&ok)cursor(x,f(G.cf),X,Y,W,H,fs,'f = '+es(G.cf,1)+' Hz');x.restore();
- if(big){x.textBaseline='top';x.textAlign='right';x.fillStyle=ok&&!(D.viv&&D.tg<GEN)?CS.ink:CS.ax;x.font='700 '+big+'px '+FONT;x.fillText(ok?'Máximo: '+es(G.fm,1)+' Hz':G.sp?'Señal muy débil':D.viv?'':'Golpea el diapasón',X+W-fs*.6,Y+fs*.45)}borde(x,X,Y,W,H,fs)}
+ if(big){x.textBaseline='top';x.textAlign='right';x.fillStyle=ok&&!(D.viv&&D.tg<GEN)?CS.ink:CS.ax;x.font='700 '+big+'px '+FONT;x.fillText(ok?LNG.t('Máximo: ','Maximum: ')+es(G.fm,1)+' Hz':G.sp?LNG.t('Señal muy débil','Very weak signal'):D.viv?'':LNG.t('Golpea el diapasón','Strike the tuning fork'),X+W-fs*.6,Y+fs*.45)}borde(x,X,Y,W,H,fs)}
 // La pantalla del portátil: la ventana del programa, con su menú y sus botones, y debajo la barra del escritorio, con la hora de verdad. Lo que no cambia se dibuja una vez (PF)
-let PF=null;FONTS.push(()=>{PF=null;G.dirty=true});
+let PF=null;FONTS.push(()=>{PF=null;G.dirty=true});LNG.cambio.push(()=>{PF=null;G.dirty=true;invalidate()});
 function fondoPC(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),R=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()},L=(...p)=>{x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.stroke()},T=(t,a,b,f,q='#27313c',g=400,al='left')=>{x.font=g+' '+f+'px '+FONT;x.textAlign=al;x.textBaseline='middle';x.fillStyle=q;x.fillText(t,a,b)},
   onda=(a,b,k,q)=>{x.strokeStyle=q;x.lineWidth=k*.13;x.lineCap='round';x.beginPath();for(let i=0;i<=40;i++){const u=i/40,y=Math.sin(u*Math.PI*6)*Math.sin(u*Math.PI)*k*.42;x[i?'lineTo':'moveTo'](a+(u-.5)*k,b-y)}x.stroke()};
  x.lineJoin=x.lineCap='round';x.fillStyle='#fbfcfd';x.fillRect(0,0,PW,PH);
  // título, con sus tres botones
- x.fillStyle='#e8edf3';x.fillRect(0,0,PW,34);x.fillStyle='#1f6fd0';R(12,7,20,20,5);x.fill();onda(22,17,15,'#fff');T('Analizador de sonido',42,18,17,'#1c2732',500);x.strokeStyle='#2b3642';x.lineWidth=1.5;L([PW-128,17.5],[PW-114,17.5]);x.strokeRect(PW-81,11.5,12,12);L([PW-34,11],[PW-21,24]);L([PW-21,11],[PW-34,24]);
+ x.fillStyle='#e8edf3';x.fillRect(0,0,PW,34);x.fillStyle='#1f6fd0';R(12,7,20,20,5);x.fill();onda(22,17,15,'#fff');T(LNG.t('Analizador de sonido','Sound analyser'),42,18,17,'#1c2732',500);x.strokeStyle='#2b3642';x.lineWidth=1.5;L([PW-128,17.5],[PW-114,17.5]);x.strokeRect(PW-81,11.5,12,12);L([PW-34,11],[PW-21,24]);L([PW-21,11],[PW-34,24]);
  // menú
- let X=16;for(const t of['Archivo','Edición','Ver','Medida','Análisis','Ayuda']){T(t,X,51,17);X+=x.measureText(t).width+26}
+ let X=16;for(const t of LNG.en()?['File','Edit','View','Measure','Analysis','Help']:['Archivo','Edición','Ver','Medida','Análisis','Ayuda']){T(t,X,51,17);X+=x.measureText(t).width+26}
  // barra de herramientas
  x.fillStyle='#f1f4f8';x.fillRect(0,68,PW,44);x.strokeStyle='#d5dce4';x.lineWidth=1;L([0,68.5],[PW,68.5]);L([0,111.5],[PW,111.5]);const y=90,q='#44525f';x.strokeStyle=x.fillStyle=q;x.lineWidth=2;
  x.beginPath();x.moveTo(20,79);x.lineTo(30,79);x.lineTo(36,85);x.lineTo(36,101);x.lineTo(20,101);x.closePath();x.stroke();L([30,79],[30,85],[36,85]);                                   // nuevo
@@ -81,7 +81,7 @@ function fondoPC(){const c=document.createElement('canvas');c.width=PW;c.height=
  x.beginPath();x.moveTo(1082,m-3.5);x.lineTo(1087,m-3.5);x.lineTo(1093,m-9);x.lineTo(1093,m+9);x.lineTo(1087,m+3.5);x.lineTo(1082,m+3.5);x.closePath();x.fill();for(const r of[5,9]){x.beginPath();x.arc(1094,m,r,-.8,.8);x.stroke()} // sonido
  x.lineWidth=1.8;R(1120,m-6.5,25,13,3);x.stroke();x.fillRect(1123,m-3.5,17,7);x.fillRect(1146.500,m-2.5,2.5,5);return PF=c} // batería
 function pantalla(){const x=PCX,h=new Date(),d2=v=>String(v).padStart(2,'0');x.drawImage(PF||fondoPC(),0,0);x.textBaseline='middle';x.textAlign='right';x.fillStyle='#27313c';x.font='500 15px '+FONT;x.fillText(h.getHours()+':'+d2(h.getMinutes()),PW-22,PH-28);x.fillText(d2(h.getDate())+'/'+d2(h.getMonth()+1)+'/'+h.getFullYear(),PW-22,PH-11);
- {const t=D.rec?'Grabando…':D.viv?'En directo':G.gr?'Grabada':'';if(t){x.font='600 26px '+FONT;x.fillStyle='#1c2732';x.fillText(t,PW-24,91);const w=x.measureText(t).width;x.fillStyle=D.viv&&!D.rec?'#22a852':'#e0362c';x.beginPath();x.arc(PW-44-w,90,9,0,7);x.fill()}}
+ {const t=D.rec?LNG.t('Grabando…','Recording…'):D.viv?LNG.t('En directo','Live'):G.gr?LNG.t('Grabada','Recorded'):'';if(t){x.font='600 26px '+FONT;x.fillStyle='#1c2732';x.fillText(t,PW-24,91);const w=x.measureText(t).width;x.fillStyle=D.viv&&!D.rec?'#22a852':'#e0362c';x.beginPath();x.arc(PW-44-w,90,9,0,7);x.fill()}}
  pintaT(x,26,122,PW-52,216,35);pintaF(x,26,392,PW-52,318,35,66);PCM.needsUpdate=true}
 
 /* ================= el mazo: de la mesa al diapasón y vuelta ================= */

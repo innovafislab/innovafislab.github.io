@@ -1,7 +1,7 @@
 /* ================= los sonidos de la práctica ================= */
 //@@FILE mue.js
 // El hilo pulsado: su frecuencia es la que mide el contador, y los armónicos impares, que se apagan antes, le dan el timbre. Si se cambia la tensión mientras suena, el tono sube o baja. A cámara lenta vibra tan despacio que no se oye
-const NA=11,pHi=V3(0,YC,0),pOs=V3(-.30,.22,-.25),pC=i=>()=>CUN[i].g.position,tHi=SON.tonos(pHi,NA,{sf:.03,s:.010}),NC=16,tAl=SON.tonos(V3(COX+.08,YA+.13,AMZ),NC,{sf:.03,s:.008});
+const NA=11,pHi=V3(0,YC,0),pOs=V3(OXX,.22,OXZ),pC=i=>()=>CUN[i].g.position,tHi=SON.tonos(pHi,NA,{sf:.03,s:.010}),NC=16,tAl=SON.tonos(V3(COX+.08,YA+.13,AMZ),NC,{sf:.03,s:.008});
 // El altavoz del contador, si se enciende con su tecla: un chasquido por vibración. Son armónicos seguidos de la frecuencia, sin los más graves, que un altavoz tan pequeño no da
 let gA=[],A0=0,pP=9,vT=0;
 function sonar(dt){const h=S.h,d=LAB.d[h],T=Math.max(1,D.T*LAB.k),l=lon(),lenta=AUGON&&!WIN;

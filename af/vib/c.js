@@ -61,10 +61,10 @@ function reinicio(){S=initState();D.A=0;D.tp=9;applyState();pulsa();mcSync()}
 function sesLoad(s,x,f){if(!(Array.isArray(x.d)&&x.d.length===2&&x.d.every((v,i)=>Math.abs(v/HIL[i].d-1)<.02)&&Math.abs(x.k-1)<.03&&x.z>.5&&x.z<2))return;LAB={d:x.d,k:+x.k,z:+x.z};S={h:s.h?1:0,T:f('T',TMN,TMX2,20),x1:f('x1',-XMX,-XMN,-.3),x2:f('x2',XMN,XMX,.3),f:Math.round(f('f',0,2000,0)),td:Math.round(f('td',0,15,3)),vd:Math.round(f('vd',0,9,2)),n:0,pe:0};{const b=initState();for(const k of['o','a','c']){S[k]=b[k];if(s[k])for(const q in b[k]){const v=+s[k][q];if(Number.isFinite(v)&&Math.abs(v)<=9)S[k][q]=v}}}if(S.f>0)S.pe=1/S.f;if(S.x2-S.x1<LMN){S.x1=-.3;S.x2=.3}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-// De frente: el hilo, delante de todo; los aparatos, detrás, en alto. AZL: el giro del laboratorio en cada formato (a.js)
-const VW={S:[0,.26],T:[0,.30],P:[0,.26]};
-function layout(){LABO.uFz.value.x=AZL[+TALL]/360}
-const KEYS={hil:{tap:pulsa,dbl:()=>[V3(0,YC,0),.32,0,.30]},pal:{grab(h,e){const y0=e.clientY,x0=e.clientX,T0=S.T;return {move(q){setT(T0+((q.clientX-x0)-(q.clientY-y0))*.12)}}},dbl:()=>[V3(XT-.008,YE+.008,0),.20,-.25,.42]},din:{dbl:()=>[enD(XD()-XF-.12),.32,0,.40]},con:{dbl:()=>Math.cos(az)<-.15?CON.detras():CON.vista()},amp:{dbl:()=>Math.cos(az)<-.15?AMP.detras():AMP.vista()},lam:{dbl:()=>[V3(0,YC+.008,-.030),.34,.55,.42]},osc:{dbl:()=>[V3(-.285,.135,-.288),.46,0,.24]}};
+// De frente y desde arriba: el hilo, delante de todo; los aparatos, detrás, en alto
+const VW={S:[0,.625],T:[0,.625],P:[0,.50]};
+function layout(){}
+const KEYS={hil:{tap:pulsa,dbl:()=>[V3(0,YC,0),.32,0,.30]},pal:{grab(h,e){const y0=e.clientY,x0=e.clientX,T0=S.T;return {move(q){setT(T0+((q.clientX-x0)-(q.clientY-y0))*.12)}}},dbl:()=>[V3(XT-.008,YE+.008,0),.20,-.25,.42]},din:{dbl:()=>[enD(XD()-XF-.12),.32,0,.40]},con:{dbl:()=>Math.cos(az)<-.15?CON.detras():CON.vista()},amp:{dbl:()=>Math.cos(az)<-.15?AMP.detras():AMP.vista()},lam:{dbl:()=>[V3(0,YC+.008,-.030),.34,.55,.42]},osc:{dbl:()=>[V3(OXX+.017,.135,OXZ-.013),.46,0,.24]}};
 // mandos del osciloscopio: se giran arrastrando o con la rueda; un toque en un número de la escala lleva el mando a él
 for(const [k,o,c,a0,da,r] of[['td',OSC.T,OCT,-150,20,.0235],['vd',OSC.V,OCV[0],-135,30,.0158]]){KEYS['o'+k]={grab(h){const p=planePt(OSC.N,h.point);if(!p)return null;let a=OSC.ang(p,c)[0],s=0;const i=S[k];return {move(){const q=planePt(OSC.N,h.point);if(!q)return;const b=OSC.ang(q,c)[0];s+=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;setO(k,Math.round(i+s/(da*DEG)))}}},tap(h){const [a,d]=OSC.ang(h.point,c);if(d>.0095)setO(k,Math.round((a/DEG-a0)/da))},dbl:KEYS.osc.dbl};tag(o.b,'o'+k);
  const m=new THREE.Mesh(new THREE.CircleGeometry(r,40),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(OSC.Q(c[0],c[1],.0010));m.userData={pick:true,k:'o'+k,noFit:true};SC.add(m)}

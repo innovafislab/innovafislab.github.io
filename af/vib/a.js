@@ -1,6 +1,6 @@
-/* ================= el laboratorio, detrás ================= */
-// detrás, una pared lisa: AZL, el giro del laboratorio con la pantalla apaisada y en un móvil en vertical
-const AZL=[174,154],LABO=salaH({az:AZL[+TALL],k:1.05,jx:-.62});
+/* ================= la sala ================= */
+// La mesa mate, la luz y la pared de azulejo del motor, como en Transformador y como en la foto del laboratorio (salah.js)
+paredA({jx:-.62,mu:'.365,.341,.303',ti:'.34,.335,.325'});
 /* ================= el montaje, junto al canto de la mesa ================= */
 // Los soportes y la zona de la luz, como en la foto del laboratorio (sujeta.js y lampara.js); el hilo va del gancho de la izquierda al dinamómetro, que tira de él desde el clavijero de la derecha.
 // Medidas (m): YC, altura del hilo sobre las cuñas; YE, la de sus extremos; XG, gancho; XF, final del hilo; XT, eje del clavijero + 6 mm; el cero de la escena está en la rendija. ZV: plano de las varillas de las mordazas; XVI, XM, XVD: sitio de cada mordaza
@@ -29,7 +29,7 @@ const ELA=[1,-1].map(s=>clav(LAM,DIS.arr(s),s>0?'r':'b',s>0?4:42));LAM.done();
 const MAN=new THREE.Mesh(new THREE.CircleGeometry(.0098,44),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vP;uniform float uA;void main(){float r=length(vP),a=.74*(1.-smoothstep(5.0,9.8,r)),s=1.-clamp((.75+uA-abs(vP.y))/.5,0.,1.)*mix(.85,.30,clamp(uA/2.,0.,1.));gl_FragColor=vec4(vec3(1.,.93,.70)*s,a);}'}));MAN.rotation.y=Math.PI;MAN.position.set(0,YC,ZFO-.0004);MAN.userData.noFit=true;SC.add(MAN);
 /* ================= la regla de un metro ================= */
 // Como la de la foto: un listón negro con la cara de arriba blanca. Está apoyada en la mesa, justo delante de las cuñas
-const RG0=-.350,RGH=.0085,RGZ=.0112,RGW=.0250,RGG=new THREE.Group();SC.add(RGG);const RGL=regla(RGG,1000,25,{H:6.0,big:1.1,col:'#e9e7df'});RGG.rotation.x=-Math.PI/2;RGG.position.set(RG0,RGH-.0005,RGZ);
+const RG0=-.350,RGH=.0085,RGZ=.0112,RGW=.0250,RGG=new THREE.Group();SC.add(RGG);const RGL=regla(RGG,1000,25,{H:6.0,big:1.1,col:'#ecece9'});RGG.rotation.x=-Math.PI/2;RGG.position.set(RG0,RGH-.0005,RGZ);
 const LIS=new Body(SC);LIS.add(rbox(1.0120,RGH-.0011,RGW+.0004,.0008,.03,1),mat('#1b1b1c',.50,0,{grain:.000030,gs:.03,cloud:.3,scr:.35,wear:.55,wcol:'#7c7a76',id:'lis'}),MX(RG0+.5,(RGH-.0011)/2+.00008,RGZ+RGW/2));LIS.done();
 /* ================= las dos cuñas ================= */
 // Pie de letrero de plástico gris, triangular: el hilo se apoya en la arista de arriba, que marca el extremo de la parte que vibra
@@ -81,20 +81,20 @@ const CAR=new Body(SC);{const pl=mat('#e6e3da',.42,0,{grain:.000030,gs:.018,clou
     for(let i=0;i<260;i++){X.fillStyle='rgba(120,95,50,'+(.02+.05*rnd())+')';X.fillRect(-17+34*rnd(),-17+34*rnd(),.1+.7*rnd(),.08)}X.restore();X.save();X.translate(c,c);X.textBaseline='middle';X.fillStyle='#fff';X.textAlign='center';X.font='700 2.5px '+FONT;{const t=o.t[0],n=t.length;let L=0;const W=[...t].map(u=>X.measureText(u).width+.22);const T=W.reduce((a,b)=>a+b,0);[...t].forEach((u,i)=>{const a=-Math.PI/2+(L+W[i]/2-T/2)/14.1;X.save();X.rotate(a+Math.PI/2);X.translate(0,-14.2);X.fillText(u,0,0);X.restore();L+=W[i]})}
     X.fillStyle='#26282b';X.font='700 2.7px '+FONT;X.fillText(o.t[1],0,10.2);X.font='500 1.75px '+FONT;X.fillText(o.t[2],0,13.1);X.strokeStyle='rgba(60,50,30,.45)';X.lineWidth=.12;X.beginPath();X.arc(0,0,16.3,0,2*Math.PI);X.stroke();X.beginPath();X.arc(0,0,8.3,0,2*Math.PI);X.stroke();X.restore()},'car'+o.id,mul(m,MX(0,.0378-.0003,0,-Math.PI/2,0,o.gr)))};
  const den=mat('#cfccc2',.6,0,{side:THREE.DoubleSide,id:'crd'});
- carrete(.462,-.247,.35,{id:'k',c:'#c3bcae',ro:.24,p:.00040,q:.72,irr:.6,den,et:'#5b6470',gr:.2,lb:.85,la:.0040,lh:.0045,t:['HILO DE CONSTANTÁN','Ø 0,40 mm','100 m · 3,9 Ω/m']});
- carrete(.520,-.261,-.5,{id:'u',c:'#e08a58',ro:.17,p:.00050,q:.58,irr:.8,den,et:'#a8441f',gr:-.75,lb:1.05,la:.0060,lh:.0030,t:['HILO DE COBRE','Ø 0,50 mm','50 m · 0,09 Ω/m']})}CAR.done();
+ carrete(.640,-.247,.35,{id:'k',c:'#c3bcae',ro:.24,p:.00040,q:.72,irr:.6,den,et:'#5b6470',gr:.2,lb:.85,la:.0040,lh:.0045,t:['HILO DE CONSTANTÁN','Ø 0,40 mm','100 m · 3,9 Ω/m']});
+ carrete(.698,-.261,-.5,{id:'u',c:'#e08a58',ro:.17,p:.00050,q:.58,irr:.8,den,et:'#a8441f',gr:-.75,lb:1.05,la:.0060,lh:.0030,t:['HILO DE COBRE','Ø 0,50 mm','50 m · 0,09 Ω/m']})}CAR.done();
 
 /* ================= la canaleta de enchufes, detrás, con los tres aparatos encima ================= */
 // Como en Modos normales (canal.js): el hilo queda delante de todo, y los aparatos, atrás y en alto. Es ancha porque el osciloscopio tiene mucho fondo. ZCN: su centro; ZHC: de él a su cara de delante; YA: su altura; XEN: los dos enchufes, en la cara de detrás
-const ZHC=.1900,ZCN=-.3810,YA=CNLT.h,XEN=[-.150,.180],CNB=new Body(SC);canaleta(CNB,MX(0,0,ZCN),TBL.x0+.012,TBL.x1-.012,ZHC);for(const x of XEN)enchufe(CNB,MX(x,.0425,ZCN-ZHC,0,Math.PI));CNB.done();CNB.g.userData.noFit=true;
+const ZHC=.1900,ZCN=-.3810,YA=CNLT.h,XEN=[.035,.365],CNB=new Body(SC);canaleta(CNB,MX(0,0,ZCN),TBL.x0+.012,TBL.x1-.012,ZHC,[-.28,.74,.011]);for(const x of XEN)enchufe(CNB,MX(x,.0425,ZCN-ZHC,0,Math.PI));CNB.done();CNB.g.userData.noFit=true;
 // los cables no entran en ella: se apoyan en su tapa, doblan en su canto redondo o bajan pegados a su cara
 SCN.fuera=(p,r)=>{const R=.0100,e=r+.0002,hz=ZHC+.0025,s=p.z<ZCN?-1:1,qy=p.y-(YA-R),qz=Math.abs(p.z-ZCN)-(hz-R);if(p.y<-.02||qy>=R+e||qz>=R+e)return;if(qy>0&&qz>0){const d=Math.hypot(qy,qz);if(d<R+e){p.y=YA-R+qy/d*(R+e);p.z=ZCN+s*(hz-R+qz/d*(R+e))}}else if(qy>=qz)p.y=YA+e;else p.z=ZCN+s*(hz+e)};
 // Los de la foto del laboratorio (mec_acu.js): caja azul marino y frente blanco. AMP.F, CON.F: marco de su frente. La señal sale del amplificador dos veces: por el conector coaxial, al osciloscopio, y por las dos hembrillas, al contador; de los 5 V del contador sale la corriente de la lámpara
-const AMX=-.012,COX=.240,AMZ=-.277,AMP=ampliV({k:'amp',bnc:1,cl:{y:['y','r',-90],k:['k1','b',-90]}}).sit(AMX,AMZ,0,YA),CON=contadorV({k:'con',cl:{p:['p','r',-90],n:['n','b',-90],a:['v1','r',-90],b:['v2','b',-90]}}).sit(COX,AMZ,0,YA),DSC=CON.D,DCM=CON.P;
+const AMX=.173,COX=.425,AMZ=-.277,AMP=ampliV({k:'amp',bnc:1,cl:{y:['y','r',-90],k:['k1','b',-90]}}).sit(AMX,AMZ,0,YA),CON=contadorV({k:'con',cl:{p:['p','r',-90],n:['n','b',-90],a:['v1','r',-90],b:['v2','b',-90]}}).sit(COX,AMZ,0,YA),DSC=CON.D,DCM=CON.P;
 
 /* ================= el osciloscopio ================= */
 // Analógico, como el de la foto de la ficha de Mecánica Clásica; aquí, con todos sus mandos vivos (mec_osc.js). Enseña la señal amplificada de la fotocélula
-const OXX=-.302,OXZ=-.275,OSC=osciloscopioV(OXX,OXZ,trazaV,YA);
+const OXX=-.117,OXZ=-.275,OSC=osciloscopioV(OXX,OXZ,trazaV,YA);
 /* ================= cables ================= */
 {const CAB=new Body(SC),w=(m,p)=>{const v=V3(...p).applyMatrix4(m);return [v.x,v.y,v.z]},R=.0024,rec=(e,l)=>{const v=e.p.clone().addScaledVector(e.d,l);return [v.x,v.y,v.z]},YR1=YA+CABR+.0002; // YR1: el eje de un cable apoyado en la canaleta
  // en la entrada del amplificador, un adaptador de coaxial a dos hembrillas, con las dos clavijas del cable de la fotocélula. Sus dos hilos caen por delante de la canaleta y se juntan en un manguito termorretráctil
@@ -102,14 +102,14 @@ const OXX=-.302,OXZ=-.275,OSC=osciloscopioV(OXX,OXZ,trazaV,YA);
   E.forEach((e,i)=>{const s=i?1:-1,q=rec(e,.012);cableAt(CAB,[rec(e,-.004),rec(e,0),q,[X+s*.0068,q[1]-.0240,(q[2]+ZT)/2+.0006],[j[0]+s*.0016,j[1]+.0220,ZT+.0002],[j[0]+s*.0010,j[1]-.0040,ZT]],CLC[e.c][1],.00135)});
   CAB.add(tube([[j[0],j[1]+.0060,ZT],[j[0],j[1]-.0060,ZT],[j[0]+.0002,j[1]-.0160,ZT-.0002],[j[0]+.0006,j[1]-.0260,ZT-.0006]],.0030,30,14),M.gom);
   // el cable gris: de la fotocélula a la mesa, por encima de la regla y por debajo del hilo y de la lámpara, derecho hasta el pie de la canaleta
-  cableAt(CAB,[rec(EFO,-.003),rec(EFO,.004),[.0004,.0190,ZFO+.0100],[.0008,.0130,ZFO+.0040],[.0010,RGH+.0031,.0190],[.0012,RGH+.0038,.0126],[.0012,.0108,.0068],[.0011,.0052,.0004],[.0002,.0022,-.0090],[-.0070,.0021,-.0420],[-.0280,.0021,-.0780],[-.0530,.0021,-.1080],[-.0690,.0021,-.1310],[j[0]+.0010,.0036,ZT+.0250],[j[0]+.0014,.0120,ZT+.0085],[j[0]+.0010,.0300,ZT-.0002],[j[0]+.0008,.0500,ZT-.0012],[j[0]+.0006,j[1]-.0240,ZT-.0006],[j[0]+.0002,j[1]-.0140,ZT-.0002]],gr,.0019)}
+  cableAt(CAB,[rec(EFO,-.003),rec(EFO,.004),[.0004,.0190,ZFO+.0100],[.0008,.0130,ZFO+.0040],[.0010,RGH+.0031,.0190],[.0012,RGH+.0038,.0126],[.0012,.0108,.0068],[.0011,.0052,.0004],[.0002,.0022,-.0090],[.0060,.0021,-.0420],[.0260,.0021,-.0780],[.0500,.0021,-.1080],[.0660,.0021,-.1310],[j[0]+.0010,.0036,ZT+.0250],[j[0]+.0014,.0120,ZT+.0085],[j[0]+.0010,.0300,ZT-.0002],[j[0]+.0008,.0500,ZT-.0012],[j[0]+.0006,j[1]-.0240,ZT-.0006],[j[0]+.0002,j[1]-.0140,ZT-.0002]],gr,.0019)}
  // de su salida, al contador, echados en la canaleta entre los dos
  cabo(CAB,AMP.sal(AMP.cl.y),CON.sal(CON.cl.p),[[AMX+.050,YR1,-.2210],[AMX+.110,YR1,-.2130],[COX-.086,YR1,-.2190]]);cabo(CAB,AMP.sal(AMP.cl.k),CON.sal(CON.cl.n),[[AMX+.046,YR1,-.2310],[AMX+.108,YR1,-.2210],[COX-.088,YR1,-.2290]]);
  // y por el coaxial, al osciloscopio, por detrás de los cables que caen de la entrada y por debajo del asa
  {const e=AMP.sal(AMP.bnc),K=(x,y,v)=>w(OSC.M,[x,y,v]),[bx,by]=OBN[0],zb=BNCL-.0030,y=YA+R+.0002;cableAt(CAB,[rec(e,-.002),rec(e,.008),[AMX+.0440,YA+.0480,-.2170],[AMX+.0330,YA+.0120,-.2180],[AMX+.0060,y,-.2270],[AMX-.0400,y,-.2350],[AMX-.0900,y,-.2380],[AMX-.1500,y,-.2380],[OXX+.0900,y,-.2370],[OXX+.0520,YA+.0110,-.2290],K(bx+.0120,by-.0200,zb+.0300),K(bx+.0010,by-.0020,zb+.0180),K(bx,by,zb+.0070),K(bx,by,zb)],M.cab,R)}
- // de los 5 V del contador a la lámpara: cuelgan entre ella y el borde de la canaleta, y siguen por encima
- cabo(CAB,ELA[0],CON.sal(CON.cl.a),[[.0560,.0960,ZX-.0060],[.1000,.0860,ZX-.0380],[.1420,.1060,ZX-.0820],[.1720,YR1,-.2100],[.2250,YR1,-.2070],[.2860,YR1,-.2090]]);
- cabo(CAB,ELA[1],CON.sal(CON.cl.b),[[.0300,.1010,ZX-.0220],[.0800,.0900,ZX-.0500],[.1260,.1080,ZX-.0900],[.1600,YR1,-.2180],[.2250,YR1,-.2150],[.2860,YR1,-.2180]]);
+ // de los 5 V del contador a la lámpara: bajan a la mesa, van echados en ella hasta el pie de la canaleta, suben pegados a su cara y siguen por encima
+ cabo(CAB,ELA[0],CON.sal(CON.cl.a),[[.0560,.0860,ZX-.0080],[.1000,.0360,ZX-.0240],[.1480,.0040,ZX-.0420],[.2000,.0026,ZX-.0600],[.2600,.0030,ZX-.0860],[.3000,.0180,ZX-.1180],[.3240,.0700,-.1880],[COX-.0720,YR1,-.2090],[COX-.0150,YR1,-.2070],[COX+.0460,YR1,-.2090]]);
+ cabo(CAB,ELA[1],CON.sal(CON.cl.b),[[.0300,.0960,ZX-.0220],[.0800,.0480,ZX-.0380],[.1320,.0050,ZX-.0560],[.1880,.0026,ZX-.0720],[.2460,.0030,ZX-.0970],[.2860,.0180,ZX-.1220],[.3100,.0700,-.1880],[COX-.0840,YR1,-.2180],[COX-.0150,YR1,-.2150],[COX+.0460,YR1,-.2180]]);
  // los tres aparatos, enchufados detrás
  {const c=V3(0,0,ZCN),toma=A=>mul(A.W,A.F,MX(.0600,RYE,-ACD-.0006,0,Math.PI));[[mul(OSC.M,MX(.0600,.0480,-OSD,0,Math.PI)),0,{s:-1}],[toma(AMP),1,{s:-1,ya:1}],[toma(CON),1,{s:1,ya:1}]].forEach(([m,i,o])=>enchufado(CAB,m,c,XEN[i],Object.assign({z:ZHC},o)))}
 CAB.done()}
@@ -120,4 +120,6 @@ movil(...CUN.map(c=>c.g),DYT,EJE,PAL);
 const DEDO=mano(SC),SDE=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{uA:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float uA;void main(){float q=exp(-dot(u,u)*3.2)-.04;if(q<=0.)discard;gl_FragColor=vec4(.02,.04,.08,q*uA);}'}),g=new THREE.PlaneGeometry(.050,.110).rotateX(-Math.PI/2).rotateY(.62),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getZ(i)>ZF)p.setZ(i,ZF);const q=new THREE.Mesh(g,m);q.renderOrder=1;q.userData.noFit=true;q.visible=false;SC.add(q);return q})();
 DEDO.H.scale.x*=-1;DEDO.mt.color=lin('#c8967c');
 // la mesa, sin manchas de sombra; en su reflejo, solo lo que se nota (mec_m2.js)
+// Los blancos, cada uno con el suyo: la canaleta y el osciloscopio, algo tostados; la regla, blanca
+for(const m of MATS){const c={cna:'#b0aea9',osb:'#cbc6b8',osp:'#c3beaf'}[(m.userData.o||{}).id];if(c)m.color.copy(lin(c))}
 mesaLisa();limpiaF();reflejoLigero();alcance();

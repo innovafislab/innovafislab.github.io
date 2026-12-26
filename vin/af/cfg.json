@@ -335,10 +335,10 @@
   "name": "flu-vibracion-cuerdas",
   "view": [
    0,
-   0.27,
-   0.95,
-   0.045,
-   0.122,
+   0.4,
+   1.17,
+   0.165,
+   0.12,
    -0.06
   ],
   "js": "__app.setL(.5);__app.pulsa();for(let i=0;i<110;i++)__app.paso(.02);__app.D.A=.0085;__app.wSync();window.__frz=true;",

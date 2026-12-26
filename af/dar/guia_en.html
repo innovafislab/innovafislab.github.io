@@ -1,0 +1,37 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure how much energy the water loses through friction as it goes along a smooth pipe and to obtain, for different speeds, the Darcy friction factor <i>f</i>. It is then checked which equation describes it best according to the Reynolds number.</p>
+<h2>Theory</h2>
+<p>The water rises in each vertical tube to a height that shows the pressure below it. As the pipe is horizontal and has a constant cross-section, the speed <i>u</i> is the same all along it, and how far the water goes down between the first tube and the last one is the head loss:</p>
+<div class="eq" data-tex="h_f=h_1-h_2" aria-label="h f equals h one minus h two"><i>h<sub>f</sub></i> = <i>h</i><sub>1</sub> − <i>h</i><sub>2</sub></div>
+<p>The Darcy-Weisbach equation relates it to the speed:</p>
+<div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f equals f times L u squared over two g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
+<p>where <i>L</i> is the distance between the two tubes and <i>D</i>, the inner diameter of the pipe. The regime depends on the Reynolds number:</p>
+<div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re equals rho u D over mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
+<p>Below about 2100 it is laminar, and the Hagen-Poiseuille law leads to</p>
+<div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f equals 64 over Re"><i>f</i> = 64/<i>Re</i></div>
+<p>Above about 4000 it is turbulent, and in a smooth pipe the Blasius equation holds:</p>
+<div class="eq" data-tex="f=\dfrac{0.316}{\sqrt[4]{Re}}" aria-label="f equals 0.316 over the fourth root of Re"><i>f</i> = 0.316/<i>Re</i><sup>1/4</sup></div>
+<h2>What to do</h2>
+<p>The water is already flowing: it leaves the tank, goes along the pipe and falls into the sink.</p>
+<p><b>The pipe.</b> Press «Measure <i>D</i> and <i>L</i>». The caliper measures the diameter from the inside, with its small jaws, at the mouth of the outlet: open it with «Opening», or by dragging its moving part, until the jaws touch the wall, and read the vernier, which the box shows enlarged. For this, the tap closes and the tank goes down in fast motion until no more water comes out; at the end it is filled again. For the distance, the ruler is brought close to the tubes: drag it, or use «Ruler», and read in the two boxes where the centre of the first tube and that of the last one are.</p>
+<p><b>The height of the tank.</b> Choose the height <i>H</i> of the water with «Level». In the laboratory the tap has to be adjusted very carefully until the level stays still; here the tap adjusts itself. Wait until the level and the six columns stop moving.</p>
+<p><b>The columns.</b> Read <i>h</i><sub>1</sub> in the first tube and <i>h</i><sub>2</sub> in the last one. The boxes in the corner show both close up, each one next to its scale, which has its zero at the axis of the pipe. If the water oscillates a little, take the mean value.</p>
+<p><b>The flow rate.</b> Press «Collect water»: the empty beaker moves under the outlet and the stopwatch starts. When there are about 700&nbsp;mL, press «Stop» and read the volume <i>V</i> and the time <i>t</i>. The flow rate is <i>Q</i> = <i>V</i>/<i>t</i>.</p>
+<p>Repeat it with 11 different heights <i>H</i>, spread between the lowest one and the highest one.</p>
+<p><b>Result.</b> Work out the speed <i>u</i> from the flow rate and the cross-section of the pipe, then <i>Re</i> and, with the Darcy-Weisbach equation, <i>f</i>. Plot <i>f</i> against <i>Re</i> and draw in the same figure the two equations, 64/<i>Re</i> and Blasius. Also plot ln&nbsp;<i>f</i> against ln&nbsp;<i>Re</i> and make the linear fit, ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>Re</i> + <i>b</i>, with the points that are in the same regime.</p>
+<h2>Tables <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th></th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th></th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>μ</i> = 0.00100 ± 0.00005&nbsp;Pa·s, a 20&nbsp;°C; <i>ρ</i> = 998 ± 1&nbsp;kg/m³; <i>g</i> = 9.800 ± 0.001&nbsp;m/s².</p>
+<p><i>D</i> is read on the caliper: its error is what the vernier resolves, 0.05&nbsp;mm. It has a large effect on the result, because it appears in the speed and again in <i>f</i>.</p>
+<p><i>L</i> is the difference of two readings on the ruler, each with an error of 1&nbsp;mm.</p>
+<p><i>h</i><sub>1</sub> and <i>h</i><sub>2</sub> are read on the scales of the panel, with one line per millimetre: the error of each is 1&nbsp;mm. With the water low, the head loss is a few millimetres and that error is the dominant one.</p>
+<p><i>V</i> is read on the beaker, with a line every 20&nbsp;mL; by eye half of that can be told, 10&nbsp;mL. The more water you collect, the less it matters.</p>
+<p><i>t</i> is read on the stopwatch, which resolves 0.01&nbsp;s, but placing and removing the beaker exactly at the same time as the stopwatch is never perfect: allow for one or two tenths of a second.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on a part (away from buttons and knobs) to see it close up. The loudspeaker turns the sound on or off. The green handle of the tap can also be turned by dragging it. The orange button draws two lines: the orange one joins the heights the water reaches in the six tubes (the pressure) and the blue one adds the energy of the motion to it, <i>u</i>²/2<i>g</i>. The two go down together: that drop is the head loss.</p>
+<p>With <b>«Show help»</b>, point at an instrument or at one of its parts and a box says what it is for in the experiment. On a phone, the first tap explains it and the second one uses it.</p>
+<p class="note">Twin of the experiment: the water follows 64/<i>Re</i> in the laminar regime, Blasius in the turbulent one and a gradual, unstable change between the two; everything is at its real size · CC BY-NC-SA 4.0</p>
+</template>
