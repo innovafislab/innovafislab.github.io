@@ -5,11 +5,12 @@ Desde el 26 de diciembre de 2026 la página no está en la web, que es pública:
 y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
 Todo se hace desde la página: ningún botón acaba en la vista de carpetas de SharePoint (salvo en el móvil, donde no se puede arrastrar).
 
-  · Arriba, en una sola fila: el horario de profesores, la guía de los polímetros, lo que se vaya añadiendo, «Arrastra aquí un documento» y «Añade un enlace».
+  · Arriba del todo, en todas las páginas, «Volver a la web» y el índice de los laboratorios.
+  · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, lo que se vaya añadiendo, «Arrastra aquí un documento» y «Añade un enlace».
     Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
     ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Para quitar algo: botón derecho, «Eliminar».
-  · Debajo, los laboratorios, con un índice que funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
-    (SitePages/Laboratorios), con ese mismo índice. Cada práctica es una tarjeta con un mosaico de miniaturas, y es también su carpeta: una foto que se
+  · Después, los laboratorios. El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
+    (SitePages/Laboratorios). Cada práctica es una tarjeta con un mosaico de miniaturas, y es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
   · «Ficha» abre el documento, o una lista si hay varios (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
     (SitePages/Practicas/<número de su carpeta>.aspx), con todas sus fotos y «Volver» a la de su laboratorio.
