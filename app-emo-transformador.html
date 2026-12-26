@@ -327,7 +327,7 @@ const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // En el móvil, donde el montaje puede ir en vertical, la mesa es más honda
-const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth;
+const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth||box.clientHeight>box.clientWidth;
 const SCN={tall:400,tbl:{x0:-.66,x1:.66,z0:HONDA?-.56:-.50,z1:HONDA?.66:.46},ty:.05,piv:()=>[NUC.g.position.x,NUC.g.position.z,.03,.18]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
@@ -792,7 +792,7 @@ const AZ=MX(0,0,0,Math.PI/2),AXX=MX(0,0,0,0,0,-Math.PI/2),mul=(...a)=>a.reduce((
 const cyl=(r,y0,y1,f=.0004,n=24,o)=>lathe([[0,y0],[r,y0],[r,y1],[0,y1]],f,n,o),ring=(ri,ro,y0,y1,f=.0004,n=48,o={})=>lathe([[ro,y0],[ro,y1],[ri,y1],[ri,y0]],f,n,Object.assign({cl:true},o));
 class Path3 extends THREE.CatmullRomCurve3{constructor(p){super(p.map(q=>V3(...q)),false,'centripetal')}}
 const tube=(p,r,n=80,k=10,hu=0)=>conTapas(new THREE.TubeGeometry(new Path3(p),n,r,k,false),hu); // hu: parte hueca del radio, si es un tubo abierto
-const TALL0=()=>box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0);let TALL=TALL0(); // pantalla más alta que ancha (móvil en vertical)
+const TALL0=()=>HONDA&&box.clientHeight>Math.max(box.clientWidth*(matchMedia('(max-width:820px) and (orientation:portrait)').matches?.72:1),SCN.tall||0);let TALL=TALL0(); // pantalla más alta que ancha (móvil en vertical)
 const DEG=Math.PI/180,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ================= cifras y escalas dibujadas en la propia superficie (nítidas a cualquier distancia) ================= */
@@ -2774,14 +2774,17 @@ deshaz=d=>{vivDes(d);const a=JSON.parse(d.S),b=JSON.parse(d.D);for(const k in b)
  x.onclick=()=>{const r=g(),p=r&&PINS.find(p=>p.el.contains(r));if(p){agranda(r,p);mcSync()}};
  new MutationObserver(()=>{const on=!!g();if(c.classList.contains('on')!==on)c.classList.toggle('on',on)}).observe(box,{attributes:true,attributeFilter:['class'],subtree:true})}
 /* ================= la luz, al empezar y al acabar un movimiento ================= */
-// Lo que se mueve lleva una luz calculada con menos direcciones, y en la mesa la sombra de un cable sale a cuentas. Por eso, cuando todo lleva un momento quieto, lo que se ha movido vuelve a la luz fija, sin parar la imagen. Y cuando una pieza grande echa a andar no se dibuja hasta que su sombra se ha quitado de donde estaba (unos 150 ms en el portátil): si no, se queda atrás un momento
+// Lo que se mueve lleva una luz calculada con menos direcciones, y en la mesa la sombra de un cable sale a cuentas. Por eso, cuando todo lleva un momento quieto, lo que se ha movido vuelve a la luz fija, sin parar la imagen y sin que se note: mientras se hace la cuenta (FPE), sigue como estaba, con su luz y su sombra de móvil, y pasa a fijo en el mismo fotograma en que la luz nueva está lista; si antes se vuelve a mover, la cuenta no vale. Y cuando una pieza grande echa a andar no se dibuja hasta que su sombra se ha quitado de donde estaba (unos 150 ms en el portátil): si no, se queda atrás un momento
 // FIJ: lo que tiene luz fija mientras está quieto: lo que no es de los que se mueven (mueven), los cables y lo que la práctica lleva de un sitio a otro (FIJA). Lo de FIJA echa a andar junto, para esperar una sola vez. Los mandos y las agujas siguen como están
 const FIJ=[],LLE=[];{const G=typeof FIJA==='function'?FIJA():[];for(const b of BODIES){let l=false;for(let o=b.g;o&&!l;o=o.parent)l=G.includes(o);if(l)LLE.push(b);if(l||b.haz||!b.mov){b.mov=false;FIJ.push(b)}}}
-let fT=0,tU=-1e9;box.addEventListener('wheel',()=>{tU=performance.now()},{passive:true});
-function afija(){fT=0;const L=FIJ.filter(b=>b.mov),t=performance.now();if(!L.length)return;if(document.hidden||mode||fly||BAKE.busy||BAKE.want||t-tU<350||L.some(b=>t-(b.tm||0)<350)){fT=setTimeout(afija,160);return}for(const b of L){b.mov=false;b.w=null}BAKE.request();BAKE.nuevo=false}
-{const f=BAKE.step,ra=b=>b.ra??(b.ra=Math.max(0,...b.casters.map(q=>{const g=q.geometry;if(!g.boundingSphere)g.computeBoundingSphere();return g.boundingSphere.radius})));
+// MVF: lo que ha devuelto paso en el último fotograma (true, algo se mueve); FPI: lo que toca pasar a fijo; fP: desde cuándo
+let fT=0,tU=-1e9,MVF=false,FPI=null,FPE=null,fP=0;box.addEventListener('wheel',()=>{tU=performance.now()},{passive:true});{const f=paso;paso=dt=>MVF=f(dt)}
+function afija(){fT=0;const L=FIJ.filter(b=>b.mov),t=performance.now();if(!L.length)return;if(document.hidden||mode||fly||MVF===true||BAKE.busy||BAKE.want||t-tU<350||L.some(b=>t-(b.tm||0)<350)){fT=setTimeout(afija,160);return}FPI=L;invalidate()}
+{const f=BAKE.step,ra=b=>b.ra??(b.ra=Math.max(0,...b.casters.map(q=>{const g=q.geometry;if(!g.boundingSphere)g.computeBoundingSphere();return g.boundingSphere.radius}))),luego=()=>{if(!fT)fT=setTimeout(afija,200)};
  // q: ya se sabía que se movía (lo descubre el motor al dibujar)
- BAKE.step=now=>{let n=false,g=false;for(const b of FIJ)if(!b.mov)b.q=false;else if(!b.q){b.q=n=true;if(!b.haz&&b.vis&&ra(b)>.025)g=true}if(g&&BAKE.done){for(const b of LLE)b.mov=b.q=true;BAKE.want=BAKE.nuevo=true;invalidate()}if(n&&!fT)fT=setTimeout(afija,200);return f(now)}}
+ BAKE.step=now=>{let n=false,g=false;if(FPE&&(BAKE.re||FPE.some(b=>b.tm>fP))){FPE=null;BAKE.re=BAKE.want=true;luego()}for(const b of FIJ)if(!b.mov)b.q=false;else if(!b.q){b.q=n=true;if(!b.haz&&b.vis&&ra(b)>.025)g=true}if(g&&BAKE.done){for(const b of LLE)b.mov=b.q=true;BAKE.want=BAKE.nuevo=true;invalidate()}if(n)luego();
+  if(FPI&&!FPE){const s=BAKE.sucio;FPE=FPI;FPI=null;fP=performance.now();for(const b of FPE){b.mov=false;b.w=null}BAKE.request();BAKE.nuevo=false;const r=f(now);if(BAKE.busy){for(const b of FPE)b.mov=true;BAKE.sucio=s}else FPE=null;return r}
+  const r=f(now);if(FPE&&!BAKE.busy){for(const b of FPE)b.mov=false;FPE=null}return r}}
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
 // La primera vez que se abre una práctica, la tarjeta gráfica tiene que traducir varias decenas de programas, uno por material. Pedidos uno detrás de otro, según van haciendo falta, son de uno a dos segundos con la página parada. Aquí se piden juntos los que hacen falta para la primera imagen y se espera sin bloquear nada; los demás (piezas que aún no se ven, ventanas de medida), después, poco a poco, para que tampoco se note la primera vez que salen. En las visitas siguientes el navegador ya los tiene guardados
