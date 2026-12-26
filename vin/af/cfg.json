@@ -315,7 +315,7 @@
    0,
    0.28,
    0.78,
-   0.0,
+   0,
    0.072,
    -0.02
   ],
@@ -669,19 +669,19 @@
   "corner": "TR"
  },
  "cir-rc": {
-  "file": "app-cir-rc.html",
+  "file": "_cir-rc.html",
   "h4": "Dinámica de circuitos RC",
   "name": "cir-rc",
   "lab": "circuitos",
   "view": [
    -0.06,
    0.45,
-   0.8335,
-   -0.0048,
-   -0.0067,
-   0.0214
+   0.891,
+   -0.0062,
+   -0.0192,
+   0.0274
   ],
-  "js": "window.__frz=true;",
+  "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,
   "crop": [
    110,
@@ -702,7 +702,7 @@
    -0.0067,
    0.0214
   ],
-  "js": "window.__frz=true;",
+  "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,
   "crop": [
    110,
@@ -821,17 +821,17 @@
   "corner": "TL"
  },
  "cir-the": {
-  "file": "app-cir-thevenin.html",
+  "file": "_cir-the.html",
   "h4": "Teorema de Thévenin",
   "name": "cir-thevenin",
   "lab": "circuitos",
   "view": [
    -0.02,
    0.46,
-   0.8518,
-   -0.0766,
-   0.0962,
-   0.0021
+   0.8248,
+   -0.077,
+   0.0919,
+   0.0042
   ],
   "js": "__app.setQ(0);for(let i=0;i<260;i++)__app.paso(.03);window.__frz=true;",
   "wait": 900,
@@ -896,7 +896,7 @@
    1.8,
    0.225,
    0.418,
-   0.0
+   0
   ],
   "js": "(()=>{const A=__app;A.setM(60);for(let i=0;i<600;i++)A.paso(.01);A.soltar(2);for(let i=0;i<400&&!(A.D.T>A.D.Tr&&A.D.Tr);i++)A.paso(.005);window.__frz=true})();",
   "wait": 600,
@@ -931,19 +931,19 @@
   "corner": "TL"
  },
  "cir-pot": {
-  "file": "app-cir-potencia.html",
+  "file": "_cir-pot.html",
   "h4": "Máxima transferencia de potencia",
   "name": "cir-potencia",
   "lab": "circuitos",
   "view": [
    -0.02,
    0.485,
-   0.9574,
-   -0.0492,
-   0.0846,
-   0.0074
+   0.9727,
+   -0.0491,
+   0.0967,
+   0.001
   ],
-  "js": "window.__frz=true;",
+  "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,
   "crop": [
    110,
@@ -1020,19 +1020,19 @@
   "corner": "TR"
  },
  "cir-imp": {
-  "file": "app-cir-impedancias.html",
+  "file": "_cir-imp.html",
   "h4": "Medición de impedancias",
   "name": "cir-impedancias",
   "lab": "circuitos",
   "view": [
    -0.05,
    0.45,
-   0.8511,
-   -0.0388,
-   -0.0087,
-   0.0237
+   0.9112,
+   -0.0203,
+   -0.0219,
+   0.03
   ],
-  "js": "window.__frz=true;",
+  "js": "__app.HOJ.g.userData.noFit=false;window.__frz=true;",
   "wait": 900,
   "crop": [
    110,
