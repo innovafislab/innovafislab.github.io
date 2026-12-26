@@ -12,11 +12,15 @@ Todo se hace desde la página: ningún botón acaba en la vista de carpetas de S
   · Después, los laboratorios. El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta con un mosaico de miniaturas, y es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
-  · «Ficha» abre el documento, o una lista si hay varios (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
+  · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
+    (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
     (SitePages/Practicas/<número de su carpeta>.aspx), con todas sus fotos y «Volver» a la de su laboratorio.
   · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. En el mosaico entra sola en cinco minutos como mucho: la pone la tarea
     «Miniaturas de la página Profesores» de Power Automate, en la cuenta del propietario del equipo (miniaturas.json es una copia de cómo está hecha). Si se parase,
     las miniaturas dejarían de cambiar y todo lo demás seguiría igual: se ponen al día volviendo a ejecutar el guion.
+  · Las fichas de la web son una copia aparte y no cambian solas. La tarea «Avisar de cambios en las fichas» de Power Automate mira cada hora la carpeta compartida
+    de las fichas y escribe al coordinador si alguien cambia, añade, mueve o borra alguna: cuál, quién y cuándo, con un enlace para verla y otro a sus versiones
+    anteriores (avisos.json es una copia de cómo está hecha; lo que ya ha avisado lo apunta en la lista oculta «Avisos de las fichas»). Pasarla a la web lo decide él.
   · Las prácticas con el montaje de otra asignatura tienen su propia carpeta, que se estrena con una copia de aquellas fotos.
 
 El guion se ejecuta si en laboratorios.html se añade una práctica o se le cambia el nombre:
