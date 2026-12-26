@@ -116,32 +116,25 @@ const tomaX=x=>{const c=(TBL.x0+TBL.x1)/2,h=RZT-TBL.z0+.0450;x=cl(x,TBL.x0+h,TBL
 // caeM(k, x, par): el último tramo del cable k, que llega al canto en x; pone su toma, con la clavija, en par. La toma no da sombra en el cálculo de la luz, porque el mueble tiene muy pocos puntos y le saldría una mancha, ni cuenta para el encuadre
 const TOMM=new Map(),caeM=(k,x,par=SC)=>{const z=TBL.z0,e=tomaX(x),u=t=>x+(e-x)*t;let g=TOMM.get(k);if(!g){TOMM.set(k,g=new THREE.Group());g.userData.noFit=true;par.add(g);const T=new Body(g),q=z=>MX(0,RYT,RZT-z,0,Math.PI);T.add(rbox(.0700,.0800,.0090,.0030,.01,3),ENCM,q(.0045)).add(ring(.0195,.0228,0,.0030,.0006,40),ENCM,mul(q(.0088),AZ)).add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(.0094),AZ)).add(lathe([[0,.0100],[.0062,.0100],[.0062,.0210],[.0046,.0330],[0,.0330]],.0010,20),M.pla,MX(0,RYT,RZT-.0200)).done();T.noda=true;for(const c of T.casters)c.raycast=()=>{}}g.position.x=e;
  return [[x,.0010,z-.0020],[u(.05),-.0150,z-.0120],[u(.30),-.0470,z-.0110],[u(.70),-.0740,z+.0120],[e,-.0960,RZT-.0270],[e,RYT+.0300,RZT-.0200],[e,RYT+.0200,RZT-.0200]]};
-const caN=(n,...a)=>{ayz(n);const c=new Cabo(...a);ayz('');return c},CAB={mr:caN('cab.mot',M.red),ma:caN('cab.mot',M.blu),a1:caN('cab.alt',M.yel,M.yel,90),a2:caN('cab.alt',M.yel,M.yel,90),br:caN('cab.fre',M.red),bb:caN('cab.fre',M.blu),ab:caN('cab.fre',M.blu,M.blu,90)};ayz('fu.red');const CRE=new CabV(M.cab,.0032,80);ayz('');
+// cada cable, con el material de su clavija, pero con la sombra aparte (mec_som.js, si está)
+const cbM=typeof cabM==='function'?cabM:m=>m,caN=(n,m,k)=>{ayz(n);const c=new Cabo(cbM(m),m,k);ayz('');return c},CAB={mr:caN('cab.mot',M.red),ma:caN('cab.mot',M.blu),a1:caN('cab.alt',M.yel,90),a2:caN('cab.alt',M.yel,90),br:caN('cab.fre',M.red),bb:caN('cab.fre',M.blu),ab:caN('cab.fre',M.blu,90)};ayz('fu.red');const CRE=new CabV(cbM(M.cab),.0032,80);ayz('');
+// colaR(x): el último tramo del cable de red, desde el canto de la mesa. FAI, que usa este mismo montaje, lo lleva al suelo
+let colaR=x=>caeM('fu',x);
 // PQM: dónde queda el puente cuando se deja en la mesa, delante de la fuente
 const PQM=new THREE.Matrix4();
-function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E=EJ.matrixWorld,R=REC.g.matrixWorld,A=AMP.g.matrixWorld,px=PEN.position.x,pz=PEN.position.z,X=v=>px+mm(v),Z=v=>pz+mm(v),fx=FUE.g.position.x,fz=FUE.g.position.z,ax=AMP.g.position.x,az=AMP.g.position.z,zb=Z(-64),zf=Z(76),xi=X(TAB[0]),xd=X(TAB[1]),yb=YA-mm(HB)+r+.0004,tb=[[xi,xd,YA-mm(HB),zb,zf]],
+// Con el móvil de pie, la fuente queda detrás del péndulo y los demás aparatos, delante: por dónde va cada cable. En las demás pantallas los tiende tiende() (c.js)
+function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E=EJ.matrixWorld,R=REC.g.matrixWorld,A=AMP.g.matrixWorld,px=PEN.position.x,pz=PEN.position.z,X=v=>px+mm(v),Z=v=>pz+mm(v),fx=FUE.g.position.x,fz=FUE.g.position.z,zb=Z(-64),zf=Z(76),xi=X(TAB[0]),xd=X(TAB[1]),yb=YA-mm(HB)+r+.0004,tb=[[xi,xd,YA-mm(HB),zb,zf]],
  // los puntos de la mesa: [x, z] o [x, z, altura]
- U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),{cajas:tb,...o}),rj=mul(F,FUE.mt('rj')),nz=mul(F,FUE.mt('az')),t1=mul(F,FUE.mt('a1')),t2=mul(F,FUE.mt('a2')),fr=mul(E,PB.BRN[0]),fa=mul(E,PB.BRN[1]),mr=mul(E,PB.MOT[0]),ma=mul(E,PB.MOT[1]),
- // los dos tramos finales hasta la placa del freno: el rojo, por dentro; el azul, por fuera
- zr=[[X(-86),zb-.0060],[X(-52),zb-.0170],[X(-30),zb-.0300,.0055]],za=[[X(-90),zb-.0130],[X(-54),zb-.0310],[X(-22),zb-.0440],[X(-2),zb-.0400,.0065]];
- if(TALL){
-  U(CAB.mr,rj,mr,[],{ga:.55,gb:-1.10,s:.012});U(CAB.ma,nz,ma,[],{ga:-.45,gb:.60,s:.012});
-  U(CAB.a2,t1,mul(R,REC.s.a1),[[fx+.098,fz+.0420,.014],[xd-.012,fz+.0560],[xd+.012,zb-.0120],[xd+.0145,Z(6)],[xd+.0110,zf+.0020],[xd+.0020,zf+.0190,.022]],{ga:1.25,gb:-2.40});
-  U(CAB.a1,t2,mul(R,REC.s.a2),[[fx+.074,fz+.0320,.012],[fx+.100,fz+.0330],[xd-.008,fz+.0480],[xd+.0195,zb-.0140],[xd+.0220,Z(10)],[xd+.0215,zf+.0500],[xd+.0120,zf+.0880,.016]],{ga:.45,gb:-2.70});
-  // al freno, por encima de la tabla: entre el péndulo y el motor, por debajo de la biela
-  U(CAB.br,mul(R,REC.s.ma),fr,[[REC.g.position.x-.0628,REC.g.position.z-.012,.030],[REC.g.position.x-.0636,REC.g.position.z-.034,.006],[REC.g.position.x-.066,zf+.0240],[X(178),zf+.0110,.006],[X(158),zf+.0056,.0190],[X(149),zf+.0010,yb+.0010],[X(137),Z(58),yb],[X(130),Z(22),yb],[X(127),Z(-28),yb],[X(121),Z(-52),yb],[X(117),Z(-61),yb+.0010],[X(114),zb-.0050,yb-.0004],[X(107),zb-.0130,.0100],[X(84),zb-.0270],[X(46),zb-.0410],[X(10),zb-.0445],[X(-7),zb-.0390,.0060]],{ga:-1.27,gb:.20});
-  U(CAB.bb,mul(A,AMP.s.a),fa,[[X(92),zf+.0190,.050],[X(106),zf+.0040,.0275],[X(120),Z(58),yb],[X(121),Z(22),yb],[X(118),Z(-28),yb],[X(112),Z(-52),yb],[X(108),Z(-61),yb+.0010],[X(104),zb-.0050,yb-.0004],[X(97),zb-.0118,.0100],[X(76),zb-.0195],[X(50),zb-.0285],[X(32),zb-.0305,.0050]],{ga:2.6,gb:.20});
-  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.9,gb:-1.9,s:.008});
-  PQM.copy(MX(.335-fx,.0065,-.150-fz,0,.25))}
- else{
-  U(CAB.mr,rj,mr,[[fx-.036,fz+.060,.012],[fx+.004,fz+.0700],[fx+.070,fz+.0500],[X(-150),zb-.0290],[X(-70),zb-.0480],[X(-20),zb-.0590],[X(40),zb-.0560],[X(110),zb-.0400],[X(152),zb-.0250,.006]],{ga:.62,gb:1.15});
-  U(CAB.ma,nz,ma,[[fx-.042,fz+.068,.008],[fx+.004,fz+.0775],[fx+.070,fz+.0575],[X(-150),zb-.0215],[X(-70),zb-.0405],[X(-20),zb-.0515],[X(40),zb-.0485],[X(112),zb-.0325],[X(160),zb-.0195,.004]],{ga:.35,gb:.60});
-  U(CAB.br,mul(R,REC.s.ma),fr,[[xi-.0098,Z(74),.012],[xi-.0098,Z(44)],[xi-.0100,Z(-20)],[xi-.0098,Z(-48)],[xi-.0066,zb-.0050],[xi+.0070,zb-.0088],[xi+.028,zb-.0068],...zr],{ga:2.1,gb:-.20});
-  U(CAB.bb,mul(A,AMP.s.a),fa,[[ax-.028,az-.106,.016],[ax+.012,az-.110],[fx+.030,fz+.0880],[fx+.074,fz+.0620],[xi+.002,zb-.0160],[xi+.030,zb-.0140],...za],{ga:Math.PI,gb:-.20});
-  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.35,gb:3.9,s:.008});
-  U(CAB.a1,t2,mul(R,REC.s.a1),[],{ga:-.30,gb:2.95,s:.02});U(CAB.a2,t1,mul(R,REC.s.a2),[],{ga:.72,gb:3.4,s:.02});
-  PQM.copy(MX(.008,.0065,.036,0,.35))}
- PQM.multiply(MX(0,0,0,0,0,Math.PI/2));
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],...caeM('fu',x)],{s:.013})}
+ U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),{cajas:tb,...o}),rj=mul(F,FUE.mt('rj')),nz=mul(F,FUE.mt('az')),t1=mul(F,FUE.mt('a1')),t2=mul(F,FUE.mt('a2')),fr=mul(E,PB.BRN[0]),fa=mul(E,PB.BRN[1]),mr=mul(E,PB.MOT[0]),ma=mul(E,PB.MOT[1]),rx=REC.g.position.x,rz=REC.g.position.z,zm=(fz+rz)/2;
+ U(CAB.mr,rj,mr,[],{ga:.55,gb:-1.10,s:.012});U(CAB.ma,nz,ma,[],{ga:-.45,gb:.60,s:.012});
+ // la alterna: el cable de la hembrilla de abajo, por dentro, al borne de atrás del rectificador; el de la de arriba, por fuera, al de delante. Así no se cruzan ni pasan por encima de la caja
+ U(CAB.a1,t2,mul(R,REC.s.a1),[[fx+.0580,fz+.0640,.0090],[fx+.0660,fz+.1040],[fx+.0800,zm-.0800],[rx+.0340,zm],[rx+.0390,zm+.0850],[rx+.0450,rz-.1080,.0110]],{ga:.10,gb:-1.62});
+ U(CAB.a2,t1,mul(R,REC.s.a2),[[fx+.0960,fz+.0560,.0090],[fx+.1030,fz+.1000],[fx+.1080,zm-.0800],[rx+.0600,zm],[rx+.0640,zm+.0800],[rx+.0715,rz-.0560],[rx+.0750,rz-.0100,.0110]],{ga:1.15,gb:-2.85});
+ // al freno, por encima de la tabla: entre el péndulo y el motor, por debajo de la biela
+ U(CAB.br,mul(R,REC.s.ma),fr,[[REC.g.position.x-.0628,REC.g.position.z-.012,.030],[REC.g.position.x-.0636,REC.g.position.z-.034,.006],[REC.g.position.x-.066,zf+.0240],[X(178),zf+.0110,.006],[X(158),zf+.0056,.0190],[X(149),zf+.0010,yb+.0010],[X(137),Z(58),yb],[X(130),Z(22),yb],[X(127),Z(-28),yb],[X(121),Z(-52),yb],[X(117),Z(-61),yb+.0010],[X(114),zb-.0050,yb-.0004],[X(107),zb-.0130,.0100],[X(84),zb-.0270],[X(46),zb-.0410],[X(10),zb-.0445],[X(-7),zb-.0390,.0060]],{ga:-1.27,gb:.20});
+ U(CAB.bb,mul(A,AMP.s.a),fa,[[X(92),zf+.0190,.050],[X(106),zf+.0040,.0275],[X(120),Z(58),yb],[X(121),Z(22),yb],[X(118),Z(-28),yb],[X(112),Z(-52),yb],[X(108),Z(-61),yb+.0010],[X(104),zb-.0050,yb-.0004],[X(97),zb-.0118,.0100],[X(76),zb-.0195],[X(50),zb-.0285],[X(32),zb-.0305,.0050]],{ga:2.6,gb:.20});
+ U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.9,gb:-1.9,s:.008});
+ PQM.copy(MX(.335-fx,.0065,-.150-fz,0,.25)).multiply(MX(0,0,0,0,0,Math.PI/2));
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],...colaR(x)],{s:.013})}
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);LUZ.pared();
