@@ -2601,7 +2601,7 @@ function newLab(){const u=k=>1+(rnd()-.5)*2*k;return {gA:u(.004),gT:u(.015),kH:[
 let LAB=newLab();const SESV=1;
 // al abrir, todo encendido y el núcleo macizo imanándose por primera vez. part: núcleo que está puesto (0, macizo; 1, de chapas); i: límite de corriente de la fuente; on: encendida; inv: conexión invertida; M: estado de cada núcleo [B dentro del hierro (T), cuánto se ha vencido la histéresis (de −1 a 1)]; db: selector del polímetro
 const initState=()=>({part:0,i:1,v:12,on:1,inv:0,M:[[0,0],[0,0]],db:'DCA10',ini:1});let S=initState();
-const D={I:0,gi:0,rel:null,b0:0,t0:-1e9};
+const D={I:0,gi:0,rel:null,pide:null,b0:0,t0:-1e9};
 /* ================= física ================= */
 const RCB=5.3; // las dos bobinas en serie, el amperímetro y los cables (ohmios)
 // l: longitud media del circuito magnético (m); s: sección (m²); Hc: campo coercitivo (A/m); H sin histéresis = a·B + b·Bⁿ; b0: lo que tarda en cambiar de rama (T). SG: parte del flujo que se escapa entre las ramas; DE: entrehierro (la sonda y el mal ajuste del yugo, m)
@@ -2626,7 +2626,8 @@ function setDb(id){if(id===S.db)return;S.db=id;MIB.set(id);SON.dial(MIB.g.positi
 // invertir la conexión: la clavija roja y la azul cambian de borne
 function invierte(){if(!listo())return;S.inv=S.inv?0:1;for(const q of MOV)q.va();sig()}
 // cambiar de núcleo: antes, la corriente a cero
-function setPart(p){if(p===S.part||D.rel)return;desde();S.part=p;if(S.i){S.i=0;SRB.A.pon(0)}actua();D.rel={a:D.k,b:p,u:0};sig()}
+// si se pulsa una pestaña mientras se cambian los núcleos, queda pedida (D.pide): se marca ya y se cambia al acabar
+function setPart(p){if(D.rel){D.pide=p===S.part?null:p;mcSync();return}D.pide=null;if(p===S.part)return;desde();S.part=p;if(S.i){S.i=0;SRB.A.pon(0)}actua();D.rel={a:D.k,b:p,u:0};sig()}
 /* ----- piezas en movimiento ----- */
 const MOV=[],QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),VS=V3(),ES=V3(1,1,1),MB=new THREE.Matrix4(),UP=V3(0,1,0);
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -2648,7 +2649,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 function relevo(dt){const R=D.rel;if(!R)return false;const a=R.u;R.u=Math.min(2,a+dt/2.0);const u=R.u,g=PIE.g.position;if(u<1)coloca(R.a,u,LAY[LK].et);else{const L=LAY[LK],t=sst(.46,.90,u-1);espera(R.a,L.et.map((q,i)=>lerp(q,L.es[i],t)),.012*Math.min(1,4*t,4*(1-t)));if(a<1)SON.hierro(NUH[R.a].U.g.position);coloca(R.b,2-u)}
  for(const [t,f] of[[.90,()=>SON.hierro(NUH[R.a].U.g.position,.8)],[1.52,()=>SON.hierro(g,.6)],[1.76,()=>SON.capsula(g,.6)],[1.90,()=>SON.hierro(NUH[R.a].U.g.position,.6)]])if(a<t&&u>=t)f();
  for(const k of['A2','P1','A3'])cable(k);cableS();
- if(u>=2){espera(R.a,LAY[LK].es);desde();D.k=R.b;D.rel=null;SON.yugo(g);D.I=0;COR.pon();if(BAKE.done)BAKE.request(520);sig()}return true}
+ if(u>=2){espera(R.a,LAY[LK].es);desde();D.k=R.b;D.rel=null;SON.yugo(g);D.I=0;COR.pon();if(BAKE.done)BAKE.request(520);sig();if(D.pide!=null)setPart(D.pide)}return true}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; nu: núcleo; es: dónde espera el otro núcleo; et: donde se deja un momento el que sale; al: cuánto se levanta al llevarlo; ph: giro de la sonda con su soporte; gp: cuánto se aparta la sonda (rad). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{nu:[.000,.105,-.14],srb:[-.300,-.195,.13],te:[.352,-.205,-.24],mb:[-.285,.215,.09],es:[.268,.250,-.32],et:[.085,.335,-.10],al:0,ph:0,gp:.95},
@@ -2663,12 +2664,12 @@ function cable(k){const e=K(k);let v=VIA[LK][k](e);if(k!=='A1')v=sube(v,k==='A2'
 // el cable de la sonda: k, cuánto se ha apartado (de 0 a 1). En vertical, al apartarla, se levanta de la mesa y rodea la varilla por delante, sin salir de debajo de la pata de atrás
 const VIS={S:k=>{const b=sst(0,1,k),Q=[[.178,.114,-.160],[.200,.066,-.172],[.212,.018,-.172],[.226,.0030,-.160],[.246,.0026,-.143],[.270,.0080,-.122],[.281,.034,-.112]];return [[.070,.112,-.118],[.096,.056,-.156],[.136,.010,-.172],[.190,.0026,-.162],[.238,.0026,-.145],[.270,.0080,-.122],[.281,.034,-.112]].map((p,i)=>p.map((v,j)=>lerp(v,Q[i][j],b)))},T:k=>{const a=sst(0,.30,k),b=sst(.28,1,k);return [[-.066,-.190,.085,.116,-.176],[-.036,-.230,.014,.094,-.200],[-.014,-.254,-.004,.060,-.246],[.006,-.272,-.008,.008,-.286],[.050,-.286,.046,.0026,-.290]].map(([x,z,X,Y,Z])=>[lerp(x,X,b),lerp(.0026,Y,a),lerp(z,Z,b)])}};
 function cableS(){HS.set('S1',PRB.cab(),TES.son(),VIS[LK](D.gi),{k:.018,r:.0024})}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];PIE.sit(...L.nu);{const p=hacia(mul(PIE.W,MX(HI.ex,0,.0040,0,L.ph)),SOH.L,0,-SOH.z1);PRB.sit(p.x,p.z,L.nu[2]+L.ph)}for(const [k,o] of[['srb',SRB],['mb',MIB],['te',TES]])o.sit(...L[k]);if(D.rel){D.k=S.part;D.rel=null}for(const q of MOV){q.u=1;q.pon()}coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];PIE.sit(...L.nu);{const p=hacia(mul(PIE.W,MX(HI.ex,0,.0040,0,L.ph)),SOH.L,0,-SOH.z1);PRB.sit(p.x,p.z,L.nu[2]+L.ph)}for(const [k,o] of[['srb',SRB],['mb',MIB],['te',TES]])o.sit(...L[k]);D.pide=null;if(D.rel){D.k=S.part;D.rel=null}for(const q of MOV){q.u=1;q.pon()}coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();
  {const s=SRB.red();HR.set('M1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));const t=TES.ali(),b=hacia(TES.W,.1050,0,.0100),c=hacia(TES.W,.1100,0,-.0500);HR.set('M2',...redC(t,c.x+.010,[[t.p.x+.004,.0034,t.p.z+.016],[b.x,b.z],[c.x,c.z]]))}COR.pon();
  for(const [k,o,d] of[['mb',MIB,.0250],['te',TES,TF.D/2+.0260]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y;RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[0,.56],T:[.0,.62],P:[.0,.56]};
-function applyState(){D.k=S.part;D.rel=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();invalidate()}
+function applyState(){D.k=S.part;D.rel=D.pide=null;D.I=0;SRB.V.pon(S.v);SRB.A.pon(S.i);SRB.pon(S.on);MIB.set(S.db);for(const q of MOV)q.u=1;if(S.ini){S.ini=0;actua()}else D.I=Ib();quieta();if(LK){for(const q of MOV)q.pon();coloca(1-D.k,1);coloca(D.k,0);for(const k of['A1','A2','P1','A3'])cable(k);cableS();COR.pon()}TES.ya();mide();invalidate()}
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)*1.414};
 function mide(){const p=podP(MIB.pos),I=D.I,a=MIB.lee(p.fn==='OHM'||p.fn==='CAP'?null:p.id==='DCA10'?I*LAB.gA*(1+gauss()*.0004):0);SRB.lim(con()&&S.v/RCB>S.i+1e-9);const b=TES.lee(Bya()*LAB.gT+gauss()*3e-5);if(a||b)refresca();return a||b}
 setInterval(()=>{if(!document.hidden)mide()},650); // solo cambian las pantallas: se rehace su trozo de imagen, no la escena
@@ -2692,7 +2693,7 @@ const PIN=mkPin('pinL','','Lo que marcan el amperímetro y el teslámetro',{cls:
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 DESK.more=()=>{const L=[];for(const [q,w] of[[RT.mb,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));return L};
 /* ================= panel ================= */
-partes([['I','núcleo macizo'],['II','núcleo laminado']],()=>S.part,setPart);
+partes([['I','núcleo macizo'],['II','núcleo laminado']],()=>D.pide??S.part,setPart);
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.05,g:()=>S.i,w:setI,hl:'I'}));
 mcActs([{go:true,h:()=>'<span class="two">Invertir<br>cables</span>',on:invierte},{h:()=>S.on?'<span class="two">Apagar<br>fuente</span>':'<span class="two">Encender<br>fuente</span>',on(){setOn(!S.on)}}]);
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
