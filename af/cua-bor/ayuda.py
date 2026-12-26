@@ -10,7 +10,7 @@ css=open(C+'cua_css.html').read();i=css.index('/* la ayuda (cua_ayu.js)');j=css.
 assert '.ayi{' in css and '.ayu.on' in css
 css+='@media (max-width:820px),(max-height:520px){body.ayuda #pin,body.ayuda #pinr{visibility:hidden}}\n' # en el móvil, los recuadros dejan su sitio al de la ayuda
 E('</head>','<style id="ayucss">'+css+'</style>\n</head>')
-m=open(C+'cua_ayu.js').read()
+m=open(C+'cua_ayu.js').read().replace('LNGU','LNG') # esta página lleva su propio LNG (español e inglés)
 def R(a,b,n=1):
     global m
     assert m.count(a)==n,(m.count(a),a[:120]);m=m.replace(a,b)

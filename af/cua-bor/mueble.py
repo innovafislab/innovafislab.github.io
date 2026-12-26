@@ -1,0 +1,7 @@
+# Borrador cuántico: el mueble de la mesa, gris cálido y con cajones, como en las demás prácticas (common/cua_mueble.js). python3 mueble.py entrada.html salida.html  (se puede repetir sobre una página que ya lo tiene)
+import sys
+ent,sal=sys.argv[1:3];s=open(ent,encoding='utf8').read()
+i=s.index("  mue=mat('#");j=s.index("'});",i)+4
+N="""  mue=mat('#b3aa9c',.50,0,{nocast:true,id:'mueble',frag:(h=>'{float y=-(vOP.y+'+T.toFixed(3)+'),x=vOP.x-('+cx.toFixed(3)+'),w=max(length(fwidth(vOP)),1e-5);vec3 D=diffuseColor.rgb*(.955+.08*texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3).g);float ba=1.-smoothstep(.046-w,.046+w,y),X=x/'+h.toFixed(5)+'+'+(Math.round((W-.056)/.45)/2).toFixed(1)+',c=(fract(X)-.5)*'+h.toFixed(5)+',g='+h.toFixed(5)+'*.5-abs(c),R=(y-.052)/.152,q=fract(R)*.152,de=step(.5,vON.z);vec2 wj=max(fwidth(vec2(x,y)),vec2(1e-5)),jj=clamp((.0013-vec2(g,min(q,.152-q)))/wj+.5,0.,1.)*min(vec2(1.),.0026/wj);float j=1.-max(jj.x,jj.y);if(y<.048||de<.5)j=1.;D*=1.-.78*(1.-j);float t1=de*(1.-smoothstep(.0048,.0048+w,length(vec2(max(abs(c)-.0632,0.),q-.046)))),t2=de*(1.-smoothstep(.050,.078,abs(c)))*smoothstep(.030,.052,q)*(1.-smoothstep(.054,.074,q));if(y>.052){D*=1.-.38*t2;D=mix(D,vec3(.60,.615,.63)*(.62+.90*smoothstep(.0515,.0425,q)),t1);}D*=1.-.55*exp(-max(y-.046,0.)*26.);diffuseColor.rgb=mix(D,vec3(.55,.585,.61)*(1.+.24*smoothstep(.020,.008,abs(y-.018))),ba)*(1.-.80*exp(-y*150.));}')((W-.056)/Math.round((W-.056)/.45))});"""
+assert s[i:j].count('\n')==0
+s=s[:i]+N+s[j:];open(sal,'w',encoding='utf8').write(s);print(len(s))

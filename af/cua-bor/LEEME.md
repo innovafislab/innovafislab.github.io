@@ -7,3 +7,5 @@ Es una página suelta, con una versión anterior del motor: no se monta con `bui
 - `bor_beh.js` la prueba entera (ratón con la ayuda puesta y quitada, y dedo en el móvil de pie y tumbado).
 
 En la página, para probar desde la consola: `__bc.view(az, el, d, x, y, z)`, `__bc.camState()`, `__bc.AYU()`.
+- `python3 mueble.py página salida` pone al mueble de la mesa el gris cálido y los cajones de las demás prácticas (los de `common/cua_mueble.js`). Se puede repetir.
+- `ayuda.py` cambia `LNGU` por `LNG`: el módulo de la ayuda usa el primero, y esta página lleva su propio `LNG`.
