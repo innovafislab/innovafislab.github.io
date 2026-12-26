@@ -64,7 +64,7 @@ function soltar(){if(CM.on)return;if(S.r)sube();else{libres();S.r=1;S.pa=0;USO.e
 function pausa(){if(!S.r)return;S.pa=S.pa?0:1;sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p)return;S.p=i;sube();USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,mv:1,mk:1,mq:0,mt:0});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,mv:1,mk:1,mq:0,mt:0,kg:1});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -101,7 +101,8 @@ function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
 /* ================= la puerta de cerca, el cronómetro y el contador, a la derecha, bajo el panel ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // La puerta, vista de cerca y algo desde arriba: la rueda entra por arriba y se ve cómo su eje cruza el haz entre los dos brazos. VP: dónde está la cámara y a dónde mira, desde el centro del haz, en los ejes del montaje; fov: su ángulo. En esta vista el haz se ve siempre
-const VP={o:V3(.146,.135,.159),t:V3(-.008,.006,.010),f:31.5},RZ1=rz('La puerta de cerca: el eje de la rueda pasa entre sus dos brazos y corta el haz','r1'),CR_=V3(),OJ_=V3(),PIN=mkPin('pinL','','La puerta de cerca, el cronómetro y el contador',{cls:'lect fix',draw(br){PUE.localToWorld(CR_.set(XH,0,ZP).add(VP.t));PUE.localToWorld(OJ_.set(XH,0,ZP).add(VP.o));const h=HAZ.visible,mi=MIZ.g.visible,md=MDE.g.visible;drawPers(rectIn(RZ1,br),OJ_,CR_,VP.f,{antes(){HAZ.visible=true;MIZ.g.visible=MDE.g.visible=false;uL.uRoom.value=1.16},luego(){HAZ.visible=h;MIZ.g.visible=mi;MDE.g.visible=md;uL.uRoom.value=1}})}});
+const VP={o:V3(.146,.135,.159),t:V3(-.008,.006,.010),f:31.5},RZ1=rz('La puerta de cerca: el eje de la rueda pasa entre sus dos brazos y corta el haz','r1'),CR_=V3(),OJ_=V3(),PIN=mkPin('pinL','','La puerta de cerca, el cronómetro y el contador',{cls:'lect fix',draw(br){const q=rectIn(RZ1,br),y=W.position.y-PUE.position.y;if((y>.180||y<-.245)&&otraVez(q,[Math.round(D.d*80),D.s,D.f,HAZ.visible]))return; // con la rueda lejos, aquí solo cambia un poco la luz: se rehace cada 12 mm de bajada
+ PUE.localToWorld(CR_.set(XH,0,ZP).add(VP.t));PUE.localToWorld(OJ_.set(XH,0,ZP).add(VP.o));const h=HAZ.visible,mi=MIZ.g.visible,md=MDE.g.visible;drawPers(q,OJ_,CR_,VP.f,{antes(){HAZ.visible=true;MIZ.g.visible=MDE.g.visible=false;uL.uRoom.value=1.16},luego(){HAZ.visible=h;MIZ.g.visible=mi;MDE.g.visible=md;uL.uRoom.value=1}})}});
 const F3=fig('Contador Δ<i>t</i> (s)',LED.dom(),'f3');PIN.el.append(fig('<span class="cl">El eje, al cruzar la puerta</span><span class="cs">El eje, en la puerta</span>',RZ1,'f1'),fig('Cronómetro <i>t</i>',CHR.dom(),'f2'),F3);MC.push(()=>{const p=S.p;if(PIN._p===p)return;PIN._p=p;F3.classList.toggle('no',!p);invalidate()});
 
 /* ================= medir el diámetro del eje, con el calibre ================= */

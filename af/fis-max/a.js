@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('maxwell',985094330,'Y14Wpgi+jxlt5MMTO/qbh71goCD25Nr3mULZThQx5eWphr0SaLBvtASjxkmEvtIwUx4eDfNixQ6Ir0Bzdni80d4=');
-abierto({az:90,k:1.88,mu:'.498,.463,.398',tab:[.0785,.1435,.2360],ve:.75});acero('#a6a7a9',.19);
+fondoH(abierto({az:90,k:1.88,mu:'.498,.463,.398',tab:[.0785,.1435,.2360],ve:.75}));acero('#a6a7a9',.19);
 mesaSuave();
 /* ================= dónde va cada cosa ================= */
 // MO: todo el montaje, algo girado sobre la mesa: la rueda se ve entre las dos varillas, casi de canto, con el eje a lo ancho, sus dos topes y los dos hilos a la vista. En él, la barra y el eje de la rueda van según x, la rueda baja en z = 0 y lo de atrás queda en z < 0
@@ -18,7 +18,7 @@ const RX=.1195,RZ=-.1360,YR0=.0600,REA=reglaA(MO,RX,YR0,RZ),REG=new Body(MO);pie
 const CU2=new THREE.Group();MO.add(CU2);const CUB=new Body(CU2);cursorA(CUB,MX(RX,0,RZ),true);CUB.done();
 /* ================= la rueda y su hilo ================= */
 // W baja con el eje; WR gira con la rueda; WH, las vueltas de hilo, que giran con el eje
-const W=new THREE.Group(),WR=new THREE.Group(),WH=new THREE.Group();MO.add(W);W.add(WR);W.add(WH);const RUB=ruedaM(WR,r);
+const W=new THREE.Group(),WR=new THREE.Group(),WH=new THREE.Group();MO.add(W);W.add(WR);W.add(WH);const RUB=luzRueda(somRueda(ruedaM(WR,r),r));
 const NVT=LMAX/(2*Math.PI*r),NVE=Math.ceil(NVT),XIN=.0450-NVE*HPS,VUE=[-1,1].map(s=>vueltasM(WH,r,s,XIN,NVE,HIV)),HL1=hiloL(MO,HI1,HRR),HL2=hiloL(MO,HI2,HRR);
 /* ================= la puerta fotoeléctrica, tumbada, con su varilla y su nuez ================= */
 // PUE se corre por la varilla de la derecha. El haz va según z y cruza el eje entre el hilo y el tope. La cara de la pantalla mira hacia arriba
@@ -35,3 +35,5 @@ const zR=TBL.z0,ALI=aliP([{ad:MX(.262,0,-.420,0,-1.30),c:[.190,-.222],v:2.15,s:1
 const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);aparta([MIZ,true],[MDE]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,CU2,WR,CAL,MIZ.g,MDE.g,...CRO.t.map(q=>q.g),...ALI.todo);
+// la rueda y las manos se mueven juntas, por esta zona: así su luz está preparada desde antes de empezar y no hay que rehacer nada a mitad de camino (fis_luz.js)
+BAKE.grupo=new Set([RUB,MIZ.B,MDE.B]);MIZ.B.turno=0;MDE.B.turno=1;BAKE.zona={c:V3(-.04,.50,.25),r:.69}; // la esfera que las contiene en todo momento, con los antebrazos

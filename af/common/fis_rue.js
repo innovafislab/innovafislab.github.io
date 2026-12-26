@@ -1,6 +1,6 @@
 /* ================= rueda de Maxwell: rueda, hilo, base en A, regla con cursores y nuez en paralelo ================= */
 // De las fotos del 21 de febrero de 2023 y de diciembre de 2020 (01_Fisica/Rueda_de_Maxwell); la planta de la base, medida sobre la foto con la regla de un metro como patrón. Sin marcas. La rueda es la de la versión anterior: las mismas medidas, brazos, cubo y taladro
-// El esmalte, en dos capas, como el de verdad: debajo, la pintura naranja, que da un brillo ancho; encima, el barniz, que refleja nítidas las ventanas y las lámparas de la sala (con las aguas de la piel de naranja). Dentro de la rueda, lo que refleja un brazo o la llanta es la propia rueda: rueE() lo busca en su dibujo (llanta, seis brazos y cubo).
+// El esmalte, en dos capas, como el de verdad: debajo, la pintura naranja, que da un brillo ancho; encima, un barniz satinado, en el que las ventanas y las lámparas de la sala quedan como una mancha de luz ancha, sin bordes (con .115 de rugosidad parecía lacada). Dentro de la rueda, lo que refleja un brazo o la llanta es la propia rueda: rueE() lo busca en su dibujo (llanta, seis brazos y cubo).
 // Desgaste, el de las fotos: el canto de la llanta, con el metal a la vista en una línea fina e irregular; roces y picaduras en la banda, por donde rueda al dejarla en la mesa
 MF.nar=mat('#d8602c',.42,0,{grain:.000007,gs:.020,cloud:.14,scr:.22,dust:.015,id:'nar',
  vhead:'varying vec3 vVO;',vert:'{mat3 m=mat3(modelMatrix);vec3 d=isOrthographic?vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z):cameraPosition-(modelMatrix*vec4(transformed,1.)).xyz;vVO=vec3(dot(m[0],d),dot(m[1],d),dot(m[2],d));}',
@@ -14,13 +14,13 @@ float me=0.;vec3 co;
  float e1=length(vec2(max(66.-ro,0.),max(15.8-ax,0.))),e2=ro<56.?length(vec2(max(ro-51.,0.),max(15.8-ax,0.))):9.,e3=ro<9.?length(vec2(max(8.7-ro,0.),max(18.05-ax,0.))):9.;
  me=max(smoothstep(fw,-fw,e1-(.46+2.9*(ng-.46))),max(smoothstep(fw,-fw,e2-(.02+2.6*(ng-.50))),smoothstep(fw,-fw,e3-(-.05+2.4*(ng-.50)))));
  if(ro>65.4){vec4 n3=tz(150.,.29);float q=vOP.x*1000.-1.,z=n3.g*.55+n2.g*.45,u=.775+.0011*q*q-.10*smoothstep(.45,.72,b.g),v=textureLod(tN,vec2(atan(vOP.y,vOP.z)*.4774648,vOP.x*31.),max(gL+5.,0.)).a;me=max(me,smoothstep(0.,.035+.02/max(w,.05),z-u)*w*.9);diffuseColor.rgb*=1.+(v-.5)*.10*w;roughnessFactor+=(v-.5)*.16*w;}
- vec3 a=grd(19.,.2);if(w>0.)normal=incl(normal,a.yz*(.000030*w));diffuseColor.rgb*=.95+.09*b.g;
+ vec3 a=grd(19.,.2);if(w>0.)normal=incl(normal,a.yz*(.000020*w));diffuseColor.rgb*=.95+.09*b.g;
  // el taladro de la llanta: por dentro, oscuro
  float d=length(vec2(vOP.y,vOP.x-.0020)),k=step(vOP.z,-.0600)*(1.-smoothstep(.00150,.00190,d));diffuseColor.rgb*=1.-.90*k;IR*=1.-.75*k;me*=1.-k;
  co=diffuseColor.rgb*(IR.rgb*.55+vec3(CEO))*.3183;Ro=reflect(-normalize(vVO),normalize(vON));
  diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.35*smoothstep(1.1,.1,abs(e1-1.1))*(1.-me)*w),vec3(.50,.485,.465)*(.66+.55*n2.g),me);metalnessFactor=mix(metalnessFactor,.88,me);roughnessFactor=mix(roughnessFactor,.27+.2*n2.r,me);}`,
  rad:'float ke=rueE(vOP,Ro,.30);radiance=mix(radiance*mix(.62,1.,me),co,ke*.9);',
- end:`{vec3 nc=normalize(mix(geometryNormal,normal,.65));vec3 dd=max(abs(dFdx(geometryNormal)),abs(dFdy(geometryNormal)));float rc=.115+.9*max(max(dd.x,dd.y),dd.z)+.10*tz(2.1,.4).b,nk=clamp(dot(nc,V),0.,1.),F=(.045+.955*exp2((-5.55473*nk-6.98316)*nk))*(1.-me);vec3 Rk=alMundo(reflect(-V,nc)),cr=textureLod(tEC,Rk,clamp(7.43+2.*log2(rc),0.,6.)).rgb;
+ end:`{vec3 nc=normalize(mix(geometryNormal,normal,.65));vec3 dd=max(abs(dFdx(geometryNormal)),abs(dFdy(geometryNormal)));float rc=.175+.9*max(max(dd.x,dd.y),dd.z)+.10*tz(2.1,.4).b,nk=clamp(dot(nc,V),0.,1.),F=(.034+.966*exp2((-5.55473*nk-6.98316)*nk))*(1.-me);vec3 Rk=alMundo(reflect(-V,nc)),cr=textureLod(tEC,Rk,clamp(7.43+2.*log2(rc),0.,6.)).rgb;
  // hacia abajo, el tablero
  if(Rk.y<-.004){vec2 q=(vWP.xz+Rk.xz*(max(vWP.y,.0004)/-Rk.y)-uTq.xy)*uTq.zw,e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));cr=mix(cr,vec3(TAB)*MSQ,e.x*e.y*smoothstep(0.,.06,-Rk.y));}
  cr=mix(cr*mix(1.,so,.6)*uRoom,co,rueE(vOP,Ro,.05));gl_FragColor.rgb=gl_FragColor.rgb*(1.-F)+cr*F;}`.replace('TAB',()=>E0V.map(v=>(v*.9).toFixed(3)).join(',')).replace('MSQ',()=>MESAQ())});
@@ -42,10 +42,11 @@ const G_LLA=(()=>{const {R,ri,w,hx,hr,hp}=RUE,h=.29,st=Array.from({length:19},(_
   S=[[R-1.1,-w],[R-.56,-w+.13],[R-.16,-w+.49],[R,-w+1.08],[R,-7],...st.map(a=>[R,a]),[R,9],[R,w-1.08],[R-.16,w-.49],[R-.56,w-.13],[R-1.1,w],[58.6,w],[ri+1.65,w],[ri+.85,w-.15],[ri+.28,w-.65],[ri,w-1.55],[ri,5],[ri,-5],[ri,-w+1.55],[ri+.28,-w+.65],[ri+.85,-w+.15],[ri+1.65,-w],[58.6,-w]],m=S.length;
   // normales del perfil, con más peso para el lado más largo: las caras planas quedan planas
   const NS=S.map((p,j)=>{let a=0,b=0;for(const [u,v] of[[S[(j+m-1)%m],p],[p,S[(j+1)%m]]]){const dr=v[0]-u[0],dx=v[1]-u[1];a+=dx*Math.hypot(dr,dx)**.5;b-=dr*Math.hypot(dr,dx)**.5}const l=Math.hypot(a,b);return [a/l,b/l]});
-  const A=Array.from({length:120},(_,i)=>i/120*2*Math.PI);for(let i=-9;i<=9;i++)A.push(Math.PI+i*h/R);A.sort((a,b)=>a-b);const an=A.filter((a,i)=>!i||a-A[i-1]>1e-5),n=an.length,P=[],N=[],I=[],U=[];
-  for(const a of an)for(let j=0;j<m;j++){let [rr,x]=S[j],[nr,nx]=NS[j],nt=0;if(rr===R){let u=R*(a-Math.PI),v=x-hx,d=Math.hypot(u,v),f=cl((d-hr+.31)/.48,0,1),b=f*f*(3-2*f);rr-=hp*(1-b);if(d>0&&f>0&&f<1){const s=hp*6*f*(1-f)/(.48*d);nt=-s*u;nx=-s*v;nr=1}}
+  // las filas finas de alrededor del taladro (5 a 23), solo en las columnas que lo cruzan; donde se juntan unas y otras, un abanico
+  const A=Array.from({length:120},(_,i)=>i/120*2*Math.PI);for(let i=-9;i<=9;i++)A.push(Math.PI+i*h/R);A.sort((a,b)=>a-b);const an=A.filter((a,i)=>!i||a-A[i-1]>1e-5),n=an.length,P=[],N=[],I=[],U=[],K=an.map(a=>Math.abs(a-Math.PI)<9.5*h/R),F=[0,1].map(q=>S.map((_,j)=>j).filter(j=>q||j<5||j>23)),O=[];let np=0;for(const q of K){O.push(np);np+=F[+q].length}
+  for(let i=0;i<n;i++)for(const j of F[+K[i]]){const a=an[i];let [rr,x]=S[j],[nr,nx]=NS[j],nt=0;if(rr===R){let u=R*(a-Math.PI),v=x-hx,d=Math.hypot(u,v),f=cl((d-hr+.31)/.48,0,1),b=f*f*(3-2*f);rr-=hp*(1-b);if(d>0&&f>0&&f<1){const s=hp*6*f*(1-f)/(.48*d);nt=-s*u;nx=-s*v;nr=1}}
    const l=Math.hypot(nr,nx,nt)||1,s=Math.sin(a),c=Math.cos(a);P.push(mm(x),mm(rr*s),mm(rr*c));N.push(nx/l,(nr*s+nt*c)/l,(nr*c-nt*s)/l);U.push(0,0)}
-  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m,c=((i+1)%n)*m+j,d=((i+1)%n)*m+(j+1)%m;I.push(a,b,c,b,d,c)}
+  const en=(i,j)=>O[i]+(K[i]||j<5?j:j-19);for(let i=0;i<n;i++){const u=(i+1)%n,L=F[K[i]&&K[u]?1:0];L.forEach((j,k)=>{const s=L[(k+1)%L.length];if(j===4&&K[i]!==K[u]){for(let e=4;e<24;e++){const p=e<14?4:24;if(K[u])I.push(en(i,p),en(u,e+1),en(u,e));else I.push(en(i,e),en(i,e+1),en(u,p))}if(K[u])I.push(en(i,4),en(i,24),en(u,14));else I.push(en(i,14),en(u,24),en(u,4));return}const a=en(i,j),b=en(i,s),c=en(u,j),d=en(u,s);I.push(a,b,c,b,d,c)})}
   return geo(P,N,I,U)})(),
  // seis brazos: el disco con seis ventanas; cada lado es tangente al brazo, al cubo y a la cara interior de la llanta
  G_BRA=(()=>{const W=new THREE.Shape(),hs=Math.PI/6,ha=3.65,r0=13.5,r1=51.8,f0=3.2,f1=2.7;W.absarc(0,0,53,0,Math.PI*2,false);const fil=(R,f)=>{const o=ha+f;return {R,b:hs-Math.asin(o/R),l:Math.sqrt(R*R-o*o)}},a=fil(r0+f0,f0),e=fil(r1-f1,f1),po=(R,t)=>[R*Math.cos(t),R*Math.sin(t)];
@@ -61,6 +62,18 @@ function ruedaM(par,r){const B=new Body(par),X=MX(0,0,0,0,0,-Math.PI/2);B.add(G_
  B.add(lathe([[0,.0570],[r-.00004,.0570],[r-.00004,.0585],[0,.0585]],.00004,40),MF.cte,X); // la cara del corte con el que se mide el eje: queda dentro de él y fuera de esa ventana no se ve
  ayz('top');for(const s of[-1,1])B.add(lathe([[0,-mm(RUE.tl/2)],[mm(RUE.tr),-mm(RUE.tl/2)],[mm(RUE.tr),mm(RUE.tl/2)],[0,mm(RUE.tl/2)]],.0006,48,{fs:3,cell:.006}),MF.top,mul(Mm(s*RUE.tx,0,0),X));ayz('');
  return B.done()}
+
+// la rueda con la que se da sombra (sombraL, fis_flu.js): la misma forma con lo justo, unas 2 000 caras en vez de 22 000, y siempre por dentro de la que se ve
+function somRueda(B,r){const X=MX(0,0,0,0,0,-Math.PI/2),Y=mul(MX(0,0,0,-.5),MX(0,0,0,0,Math.PI/2)),la=(n,L)=>new THREE.LatheGeometry(L.map(([a,b])=>new THREE.Vector2(mm(a),mm(b))),n),{w,tx,tl,tr}=RUE,R=RUE.R-.15,o=r*1000-.05,h=[[7.5,17.8],[8.5,16.6],[8.5,11.8],[11,9],[11.2,6.8],[14.2,4],[15.2,3.6]],ci=(a,b,c)=>[[0,a],[c,a],[c,b],[0,b]];
+ return sombraL(B,[la(72,[[51.2,-14.2],[52.6,-w+.2],[R-1,-w+.2],[R,-w+1.2],[R,w-1.2],[R-1,w-.2],[52.6,w-.2],[51.2,14.2],[51.2,-14.2]]),X],
+  ...[0,1,2,3,4,5].map(k=>[new THREE.BoxGeometry(mm(41),mm(8),mm(8.6)).translate(mm(31.5),0,0).rotateZ(k*Math.PI/3),Y]),
+  [la(24,[[o,-17.8],...h.map(([a,b])=>[a,-b]),...h.slice().reverse(),[o,17.8]]),X],[la(12,ci(-66,66,o)),X],...[-1,1].map(s=>[la(20,ci(s*tx-tl/2+.2,s*tx+tl/2-.2,tr-.12)),X]))}
+// puntos de la rueda en los que se calcula la luz (menosLuz, fis_flu.js): en lo que es de revolución, unos cuantos de cada anillo, a 7 mm uno de otro como poco; lo que queda metido dentro de otra parte de la rueda no cuenta
+function luzRueda(B){const pun=(me,oc)=>{const P=me.geometry.attributes.position.array,N=me.geometry.attributes.normal.array,n=P.length/3,R=new Map(),S=[],Q=new Uint32Array(4*n),uno=i=>{Q.fill(S.length,4*i,4*i+4);S.push(i)};
+  for(let i=0;i<n;i++){const [x,y,z]=P.subarray(3*i,3*i+3),[a,b,c]=N.subarray(3*i,3*i+3),o=Math.hypot(y,z);if(oc(Math.abs(x)*1e3,o*1e3))continue;const u=(b*y+c*z)/(o||1),v=(c*y-b*z)/(o||1);if(o<1e-4||Math.abs(v)>.05){uno(i);continue}const k=[x*1e5,o*1e5,a*40,u*40].map(Math.round).join();(R.get(k)||R.set(k,[]).get(k)).push([Math.atan2(z,y),i])}
+  for(const L of R.values()){if(L.length<30){for(const q of L)uno(q[1]);continue}L.sort((a,b)=>a[0]-b[0]);const o=Math.hypot(P[3*L[0][1]+1],P[3*L[0][1]+2]),k=Math.max(14,Math.min(40,Math.floor(2*Math.PI*o/.007))),E=[],s=S.length;for(let i=0,j=0;i<k;i++){const t=L[0][0]+i*2*Math.PI/k;while(j+1<L.length&&Math.abs(L[j+1][0]-t)<=Math.abs(L[j][0]-t))j++;if(E[E.length-1]!==j){E.push(j);S.push(L[j][1])}}
+   let q=0;L.forEach(([t,i],j)=>{while(q+1<E.length&&E[q+1]<=j)q++;const a=L[E[q]][0],b=q+1<E.length?L[E[q+1]][0]:L[E[0]][0]+2*Math.PI,w=Math.round(4*(t-a)/(b-a));for(let e=0;e<4;e++)Q[4*i+e]=s+(e<4-w?q:(q+1)%E.length)})}
+  return {S,Q}},C=B.casters;luz4(MF.nar);luz4(MF.top);return menosLuz(B,pun(C[0],(x,o)=>o<2.95&&x<17.4||o>51.4&&o<62.6&&x<15.2||o<11.2&&x<4.7),0,0,pun(C[3],()=>false))}
 
 /* ----- el hilo: cordón fino retorcido, de 0,58 mm ----- */
 // Como hiloM (de lejos nunca mide menos de un píxel), con los cabos retorcidos a la vista de cerca. uLg: metros que mide el tramo; vuelta: el que va enrollado, más oscuro entre vuelta y vuelta
