@@ -1864,7 +1864,7 @@ function osciloscopioD(o){const O=apa(o.k),B=O.B=(O.vivo=()=>{},new CuerpoF(O.g)
  tec('hor',xk(588),yk(352),11.8,5.7,2.8,FO.tec,'HOR',2.5);tec('mat',xk(530),yk(509),11.8,5.7,2.8,FO.tec,'Mat.',2.3);tec('ch1',xk(470.5),yk(564),11.8,5.7,2.8,FO.ch1,'CH1',2.4);tec('ch2',xk(588),yk(564),11.8,5.7,2.8,FO.ch2,'CH2',2.4);tec('menu',xk(706),yk(533),11.8,5.7,2.8,FO.tec,'Menú',2.3);tec('forzar',xk(706),yk(592),11.8,5.7,2.8,FO.tec,'Forzar',2.2);tec('copiar',xk(706),yk(650),11.8,5.7,2.8,FO.cop,'Copiar',2.2);
  letreros(B,TK,COARSE?14:22,'odt');
  /* los mandos que en la práctica no hacen falta: multiuso (M), del canal 2 (Y2 y V2) y nivel de disparo (D). O.vivo(nombre, grados girados desde el principio) */
- for(const [k,n,a,e] of[['M','m',.4,{vuelta:1}],['Y2','y2',1.1,{a:360}],['V2','v2',2.3,{a:180,b:90,mue:30}],['D','d',.75,{a:300}]]){const x0=-a/DEG;vivaF(B,{n,t:'gir',m:Q(...OD[k],OD.pan+.2),r:.0078,z:.0120,x0,vuelta:!!e.vuelta,a0:x0-(e.a||0),a1:x0+(e.b||e.a||0),mue:e.mue,f:x=>O.vivo(n,x-x0)},()=>mandoOD(B,mul(Q(...OD[k],OD.pan+.2),MX(0,0,0,0,0,a))))}
+ for(const [k,n,a,e] of[['M','m',.4,{vuelta:1}],['Y2','y2',1.1,{a:360}],['V2','v2',2.3,{a:180,b:90,mue:30}],['D','d',.75,{a:300}]]){const x0=-a/DEG;vivaF(B,{n,t:'gir',m:Q(...OD[k],OD.pan+.2),r:.0078,z:.0120,x0,vuelta:!!e.vuelta,a0:x0-(e.a||0),a1:x0+(e.b||e.a||0),mue:e.mue,cen:n==='m'?()=>O.vivo('mc',1):0,f:x=>O.vivo(n,x-x0)},()=>mandoOD(B,mul(Q(...OD[k],OD.pan+.2),MX(0,0,0,0,0,a))))}
  /* serigrafía del panel */
  {const w=95.4,h=137.2,cx=97.6,cy=76.74,X=v=>v-cx+w/2,Y=v=>h/2-(v-cy),px=p=>X(xk(p)),py=p=>Y(yk(p));serig(B,mm(w),mm(h),COARSE?9:15,(c)=>{const ink='#2f3135',cla='#4a4d52',T=(t,a,b,s,an='center',p=600)=>{c.fillStyle=ink;tF(c,t,px(a),py(b)+s*.36,s,an,p)},L=(P,z)=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](px(p[0]),py(p[1])));if(z)c.closePath();c.stroke()},zona=(P,t,a,b,s=2.15)=>{c.fillStyle='#6d7076';c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](px(p[0]),py(p[1])));c.fill();c.fillStyle='#24262a';tF(c,t,px(a),py(b)+s*.36,s,'center',700)},
    pul=(a,b,t,t2)=>{c.fillStyle='#1f2124';const x=px(a),y=py(b);c.fillRect(x-.35,y-2.3,.7,1.1);c.beginPath();c.moveTo(x-.8,y-1.5);c.lineTo(x+.8,y-1.5);c.lineTo(x,y-.7);c.fill();c.beginPath();c.moveTo(x-.95,y-.5);c.lineTo(x+.95,y-.5);c.lineTo(x+1.25,y+1.2);c.lineTo(x-1.25,y+1.2);c.fill();c.fillRect(x-1.8,y+1.2,3.6,.28);if(t)tF(c,t,x,y+3.1,1.55,'center',700);if(t2)tF(c,t2,x,y+4.8,1.55,'center',700)},
@@ -1935,14 +1935,24 @@ const GN={W:194,D:176,p:-4.6,lcd:[-41.05,36.4,48.96,36.72,-7.4],bn:[16.6,41.4,67
 const FG={cas:fp('#cac6bb',.52,0,{grain:.000034,gs:.022,cloud:.22,scr:.14,gri:.5}),pan:fp('#cfcdc2',.50,0,{grain:.000012,gs:.020,cloud:.2,scr:.08,gri:.5}),tec:fp('#a29e98',.46,0,{cloud:.2,gri:.5}),tcl:fp('#c6ccce',.40,0,{cloud:.2,scr:.06,gri:.5}),man:fp('#c4c1b6',.46,0,{grain:.000016,gs:.02,cloud:.25,scr:.12,gri:.5}),bla:fp('#e6e4da',.42,0,{cloud:.2,gri:.6}),azu:fp('#0f1d4a',.24,0,{scr:.1,gri:0}),som:fp('#77736a',.7,0,{scr:0})};
 // contorno de la caja; e: lo que se hunde la banda de cada hombro (mm)
 const gnCon=e=>{const A=[[95.6,43],[95,48.5],[94.2,53],[93.0,57.4],[91.4,61.2],[89.4,64.6],[87.2,67.0],[84.6,68.6],[81.6,69.2]],q=(p,k)=>{const a=A[Math.max(0,k-1)],b=A[Math.min(A.length-1,k+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [p[0]-(b[1]-a[1])/l*e,p[1]+(b[0]-a[0])/l*e]},R=[...cPol([[0,5.2],[85,5.2,6],[94.4,12.5,9],[97,27,26],[95.6,43]],4).slice(1,-1),A[0],A[1],A[2],q(A[2],2),q(A[3],3),q(A[4],4),q(A[5],5),q(A[6],6),A[6],A[7],A[8]];return [...R,...R.slice().reverse().map(p=>[-p[0],p[1]])]},G_CAJ=gnCon(0),G_CAR=gnCon(1.5),G_PAN=cPol([[-86.6,11.4,4],[86.6,11.4,4],[91,23,14],[90.4,44,20],[88.4,62,5],[-88.4,62,5],[-90.4,44,20],[-91,23,14]],4);
-/* ----- pantalla: 320 × 240 puntos. s: 'frecuencia|amplitud|desviación|canal 1 (1, encendido)|canal 2|cifra elegida con las flechas'; apagada, 'no' ----- */
-const pantGN=()=>{const K=COARSE?2.4:3.4;return new Disp(320*K,240*K,(x,w,h,s)=>{const [fr,am,of,e1='1',e2='1',dg='9']=s.split('|');x.setTransform(K,0,0,K,0,0);x.fillStyle='#07080c';x.fillRect(0,0,320,240);if(s==='no')return;const Y='#e6dc58',A='#58b6ea',m='"IBM Plex Mono",ui-monospace,monospace',T=(t,a,b,p,c,f=m,al='left',an)=>{x.fillStyle=c;x.font=p+'px '+f;x.textAlign=al;x.textBaseline='alphabetic';if(an){const l=x.measureText(t).width;x.save();x.translate(a,b);x.scale(an/l,1);x.fillText(t,0,0);x.restore()}else x.fillText(t,a,b)},caja=(y,q,c)=>{x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(14,y);x.lineTo(246,y);x.quadraticCurveTo(254,y,254,y+8);x.lineTo(254,y+q-8);x.quadraticCurveTo(254,y+q,246,y+q);x.lineTo(14,y+q);x.quadraticCurveTo(6,y+q,6,y+q-8);x.lineTo(6,y+8);x.quadraticCurveTo(6,y,14,y);x.stroke()},on=(y,v)=>{x.fillStyle=v?'#1d46d8':'#33383f';x.fillRect(211,y,38,19);T(v?'ON':'OFF',230,y+15,'600 16',v?'#4fe06a':'#b9c0c7',m,'center')};
-  caja(3,140,Y);x.fillStyle='#f2f2ee';x.beginPath();x.arc(17,17,4,0,7);x.fill();T('CH1=','24',22.5,'600 16',Y);T('Cuadrada',142,22.5,'600 16',Y,m,'center');on(7,e1==='1');
+/* ----- pantalla: 320 × 240 puntos. s: 'frecuencia|amplitud|desviación|canal 1 (1, encendido)|canal 2|cifra elegida con las flechas|lo que cambia el mando|onda|ciclo|fase|cifra de la amplitud|brillo'; 'P…', una página de MOD, SIST o MED; apagada, 'no' ----- */
+// las páginas: título, líneas y las cinco casillas [rótulo, valor, lo que hace su tecla]
+const GDW=['Cuadrada','Seno','Triang.'],paginaG=(p,g)=>p===1?['MODULACIÓN: '+['barrido','pulsos','ráfaga'][g.mf],[[['Inicio','1,000 kHz'],['Final','10,000 kHz'],['Tiempo','1,0 s']],[['Ancho','1,00 µs'],['Periodo','1,000 ms'],['Amplitud','5,00 V']],[['Ciclos','3'],['Origen','manual'],['Canal','CH1']]][g.mf].concat([['Estado','parada']]),[['FUNC',['BARR','PULSO','RÁFAGA'][g.mf],gcic('mf',3)],g.mf?0:['SENT',['SUBE','BAJA','IDA/VTA'][g.ms],gcic('ms',3)],g.mf?0:['MODO',['LINEAL','LOGAR.'][g.mm],gcic('mm',2)],0,0]]
+ :p===2?['SISTEMA',[['Brillo de la pantalla',String(g.br)],['Idioma','Español'],['CH2 sigue a CH1',g.si?'Sí':'No']],[['BRILLO',String(g.br),()=>{S.gx.br=g.br>=12?4:g.br+2}],['IDIOMA','ESP'],['SINCR.',g.si?'Sí':'No',gcic('si',2)],0,0]]
+ :[g.ff?'CONTADOR':'FRECUENCÍMETRO',g.ff?[['Cuenta','0'],['Entrada ext.','sin señal']]:[['Frecuencia','0,000 Hz'],['Periodo','0,000 µs'],['Ciclo','0,0 %'],['Entrada ext.','sin señal']],[['FUNC',g.ff?'CONTAR':'MEDIR',gcic('ff',2)],['ACOPLO',g.fa?'CC':'CA',gcic('fa',2)],['PUERTA',['0,01 s','0,1 s','1 s','10 s'][g.ft],gcic('ft',4)],['MODO',g.fm?'PERIODO':'FREC',gcic('fm',2)],0]];
+const pantGN=()=>{const K=COARSE?2.4:3.4;return new Disp(320*K,240*K,(x,w,h,s)=>{const pg=s[0]==='P'?JSON.parse(s.slice(1)):null,[fr,am,of,e1='1',e2='1',dg='9',gf='0',gw='0',gd='50',gh='0',ad='1',br='10']=pg?[]:s.split('|');x.setTransform(K,0,0,K,0,0);x.fillStyle='#07080c';x.fillRect(0,0,320,240);if(s==='no')return;const Y='#e6dc58',A='#58b6ea',m='"IBM Plex Mono",ui-monospace,monospace',T=(t,a,b,p,c,f=m,al='left',an)=>{x.fillStyle=c;x.font=p+'px '+f;x.textAlign=al;x.textBaseline='alphabetic';if(an){const l=x.measureText(t).width;x.save();x.translate(a,b);x.scale(an/l,1);x.fillText(t,0,0);x.restore()}else x.fillText(t,a,b)},caja=(y,q,c)=>{x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(14,y);x.lineTo(246,y);x.quadraticCurveTo(254,y,254,y+8);x.lineTo(254,y+q-8);x.quadraticCurveTo(254,y+q,246,y+q);x.lineTo(14,y+q);x.quadraticCurveTo(6,y+q,6,y+q-8);x.lineTo(6,y+8);x.quadraticCurveTo(6,y,14,y);x.stroke()},on=(y,v)=>{x.fillStyle=v?'#1d46d8':'#33383f';x.fillRect(211,y,38,19);T(v?'ON':'OFF',230,y+15,'600 16',v?'#4fe06a':'#b9c0c7',m,'center')},
+  // la cifra i de un texto ya escrito en (a, b), señalada; an: el ancho al que se ha ajustado
+  cif=(t,i,a,b,p,f=m,an)=>{x.font=p+'px '+f;x.textAlign='left';const px=+p.split(' ').pop(),k=an?an/x.measureText(t).width:1,l=x.measureText(t.slice(0,i)).width,c=x.measureText(t[i]).width;x.save();x.translate(a,b);x.scale(k,1);x.fillStyle='#e8862c';x.fillRect(l,-px*.80,c,px*.92);x.fillStyle='#fbf7d0';x.fillText(t[i],l,0);x.restore()},
+  // las casillas de la derecha, cada una junto a su tecla
+  tab=(t,i,c,v)=>{const y=48*i;if(v===undefined)T(t,290,y+31,(t.length>4?'600 16':'600 19'),c,'Inter,Arial,sans-serif','center');else{T(t,290,y+20,'600 12.5',c,'Inter,Arial,sans-serif','center');T(v,290,y+38,v.length>6?'700 12':'700 14.5','#f2f2ee','Inter,Arial,sans-serif','center')}x.strokeStyle='#5b6a76';x.lineWidth=1.3;x.beginPath();x.moveTo(320,y+47.5);x.lineTo(265,y+47.5);x.lineTo(259,y+41);x.lineTo(259,y+7);x.lineTo(265,y+.5);x.stroke()},
+  luz=b=>{if(b<10){x.fillStyle='rgba(0,0,0,'+(.085*(10-b)).toFixed(2)+')';x.fillRect(0,0,320,240)}};
+  if(pg){const [t,L,M]=paginaG(...pg);caja(3,234,A);T(t,14,27,'700 16','#f2f2ee','Inter,Arial,sans-serif');x.strokeStyle=A;x.lineWidth=1.2;x.beginPath();x.moveTo(12,38);x.lineTo(248,38);x.stroke();L.forEach(([a,b],i)=>{T(a,14,68+i*34,'500 15.5',A,'Inter,Arial,sans-serif');T(b,246,68+i*34,'600 16',Y,'Inter,Arial,sans-serif','right')});M.forEach((q,i)=>q?tab(q[0],i,A,q[1]):tab('',i,A));luz(pg[1].br);return}
+  caja(3,140,Y);x.fillStyle='#f2f2ee';x.beginPath();x.arc(17,17,4,0,7);x.fill();T('CH1=','24',22.5,'600 16',Y);if(gf==='5'){x.fillStyle='#e8862c';x.fillRect(95,8.5,94,18.5)}T(GDW[+gw],142,22.5,'600 16',gf==='5'?'#fbf7d0':Y,m,'center');on(7,e1==='1');
   {const p='600 25',f='Inter,Arial,sans-serif',L=fr,d=10;x.font=p+'px '+f;const W=x.measureText(L+' Hz').width,k=236/W;x.save();x.translate(11,54);x.scale(k,1);let u=0;[...L].forEach((c,i)=>{const l=x.measureText(c).width;if(i===+dg){x.fillStyle='#e8862c';x.fillRect(u,-20,l,23);x.fillStyle='#fbf7d0'}else x.fillStyle=Y;x.textAlign='left';x.fillText(c,u,0);u+=l});x.fillStyle=Y;x.fillText(' Hz',u,0);x.restore()}
-  T(am+' V',11,85,'600 24',Y,'Inter,Arial,sans-serif');T('OFFS: '+of+'V',11,108,'500 16',Y);T('CICLO:50,0%',11,130,'500 16',Y);
-  x.strokeStyle='#2f56e0';x.lineWidth=1.4;x.beginPath();x.moveTo(138,136);x.lineTo(138,66);x.moveTo(132,101);x.lineTo(247,101);x.stroke();x.strokeStyle=Y;x.lineWidth=1.8;x.beginPath();x.moveTo(140,76);x.lineTo(165,76);x.lineTo(165,126);x.lineTo(190,126);x.lineTo(190,76);x.lineTo(215,76);x.lineTo(215,126);x.lineTo(240,126);x.stroke();
-  caja(147,90,A);T('CH2=',27,165,'500 15',A);T('Seno',142,165,'500 15',A,m,'center');on(151,e2==='1');T("FREC:00'010'000,00 Hz",11,186,'500 15',A,m,'left',196);T('AMPL:05,000V CICLO:50,0%',11,208,'500 15',A,m,'left',236);T('OFFS: 0,00V  FASE:000,0°',11,230,'500 15',A,m,'left',236);
-  ['FREC','AMPL','OFFS','CICLO','FASE'].forEach((t,i)=>{const y=48*i;T(t,290,y+31,(t.length>4?'600 16':'600 19'),i?'#46545f':Y,'Inter,Arial,sans-serif','center');x.strokeStyle='#5b6a76';x.lineWidth=1.3;x.beginPath();x.moveTo(320,y+47.5);x.lineTo(265,y+47.5);x.lineTo(259,y+41);x.lineTo(259,y+7);x.lineTo(265,y+.5);x.stroke()})})};
+  T(am+' V',11,85,'600 24',Y,'Inter,Arial,sans-serif');const tO='OFFS: '+of+'V',tC='CICLO:'+(+gd).toFixed(1).replace('.',',')+'%';T(tO,11,108,'500 16',Y);T(tC,11,130,'500 16',Y);if(gf==='1')cif(am+' V',[1,3,4,5][+ad],11,85,'600 24','Inter,Arial,sans-serif');if(gf==='2')cif(tO,tO.indexOf(',')+1,11,108,'500 16');if(gf==='3')cif(tC,tC.indexOf(',')-1,11,130,'500 16');
+  x.strokeStyle='#2f56e0';x.lineWidth=1.4;x.beginPath();x.moveTo(138,136);x.lineTo(138,66);x.moveTo(132,101);x.lineTo(247,101);x.stroke();x.strokeStyle=Y;x.lineWidth=1.8;x.beginPath();if(gw==='0'){const d=gd/2;x.moveTo(140,76);x.lineTo(140+d,76);x.lineTo(140+d,126);x.lineTo(190,126);x.lineTo(190,76);x.lineTo(190+d,76);x.lineTo(190+d,126);x.lineTo(240,126)}else for(let i=0;i<=100;i++){const u=i/50,f=(u+.25)%1;x[i?'lineTo':'moveTo'](140+i,101-25*(gw==='1'?Math.sin(2*Math.PI*u):f<.5?4*f-1:3-4*f))}x.stroke();
+  caja(147,90,A);T('CH2=',27,165,'500 15',A);T('Seno',142,165,'500 15',A,m,'center');on(151,e2==='1');T("FREC:00'010'000,00 Hz",11,186,'500 15',A,m,'left',196);T('AMPL:05,000V CICLO:50,0%',11,208,'500 15',A,m,'left',236);{const t='OFFS: 0,00V  FASE:'+gh.padStart(3,'0')+',0°';T(t,11,230,'500 15',A,m,'left',236);if(gf==='4')cif(t,t.length-4,11,230,'500 15',m,236)}
+  ['FREC','AMPL','OFFS','CICLO','FASE'].forEach((t,i)=>tab(t,i,i===+gf?Y:'#46545f'));luz(+br)})};
 /* ----- el aparato ----- */
 function generadorD(k){const O=apa(k),B=O.B=(O.vivo=()=>{},new CuerpoF(O.g)),{D,p}=GN,F=O.F=new THREE.Matrix4(),Q=(x,y,z=0)=>MX(mm(x),mm(y),mm(z)),Z=(C,e,z)=>cDes(C,e).map(q=>[q[0],q[1],z]);
  // caja: costados y tapa de una pieza, con el canto de delante y el de detrás redondeados
@@ -2843,47 +2853,78 @@ const OVD=[.05,.1,.2,.5],OTD=[10,20,50,100]; // lo que vale un cuadro: en vertic
 // r: los 28 interruptores de la caja (1, abajo: suma su resistencia); vd, td: escalas; po: posición vertical (V); ph: posición horizontal (cuadros hacia la izquierda)
 const lisR=v=>{const o=Array(28).fill(0),d=String(v).padStart(4,'0');for(let i=0;i<4;i++)for(const k of CIF[+d[i]])o[CAJ.idx(k-1,i+3)]=1;return o};
 // Lo que en la práctica no hace falta tocar, pero también responde. Osciloscopio: oe, encendido; ru, midiendo (si no, parado en la imagen de rp, su resistencia, y sp, si llegaba señal); c1 y c2, canales a la vista; y2 y v2, posición y escala del canal 2; nt, nivel de disparo, partido por la tensión del generador. Generador: ge, encendido; g1 y g2, salidas; fr, frecuencia (Hz); dg, la cifra elegida con las flechas
-const initState=()=>({r:lisR(200),vd:2,td:1,po:0,ph:0,oe:1,ru:1,rp:0,sp:1,c1:1,c2:0,y2:0,v2:6,nt:.5,ge:1,g1:1,g2:1,fr:100,dg:9});let S=initState();
-const D={gm:0,nk:0,tn:0,tt:0,ti:.28,sg:1,u:0};
+// Y los menús. Osciloscopio: mn, el que está abierto; cu, los cursores (on; t, 1 si son de voltaje; l, el que mueve el mando; x e y, en cuadros desde el centro); me, las medidas puestas; aq, 1 si promedia; ma, mv y mp, la cuenta con los dos canales, su escala y su cero; tm, 1 si solo barre con disparo; te, 1 si dispara en la bajada. Generador: gf, lo que cambia el mando (0 a 4, las teclas de menú; 5, la onda); gw, la onda; ga y go, amplitud y desplazamiento (V; null, los del montaje); gd, ciclo (%); gh, fase; ad, la cifra elegida de la amplitud; gp y gx, la página que se ve y lo elegido en ellas; rg, cómo estaba el generador en la imagen parada
+const initState=()=>({r:lisR(200),vd:2,td:1,po:0,ph:0,oe:1,ru:1,rp:0,sp:1,c1:1,c2:0,y2:0,v2:6,nt:.5,ge:1,g1:1,g2:1,fr:100,dg:9,
+ mn:'',cu:{on:0,t:0,l:0,x:[-5,-2],y:[1,-1]},me:[],aq:0,ma:0,mv:2,mp:-1,tm:0,te:0,gf:0,gw:0,ga:null,go:null,gd:50,gh:0,ad:1,gp:0,gx:{mf:0,ms:0,mm:0,ff:0,fa:0,ft:2,fm:0,br:10,si:0},rg:null});let S=initState();
+const D={gm:0,om:0,ms:'',nk:0,tn:0,tt:0,ti:.28,sg:1,u:0};
 const valR=()=>S.r.reduce((s,v,i)=>s+(v?(CAJ.J[i][0]+1)*DEC[CAJ.J[i][1]]:0),0),cifR=c=>[0,1,2,3].reduce((s,f)=>s+(S.r[CAJ.idx(f,c)]?f+1:0),0),valB=()=>[3,4,5,6].reduce((s,c)=>s+cifR(c)*DEC[c],0), // toda la caja; una década; las cuatro décadas de la derecha
- sale=()=>S.ge&&S.g1,hay=()=>S.ru?sale():S.sp,rOsc=()=>S.ru?valR():S.rp; // si el generador da señal; si la hay en la pantalla, y con qué resistencia
+ sale=()=>S.ge&&S.g1,viva=()=>S.ru&&(sale()||!S.tm),hay=()=>viva()?sale():S.sp,rOsc=()=>viva()?valR():S.rp, // si el generador da señal; si la imagen se renueva; si hay señal en la pantalla, y con qué resistencia
+ gAct=()=>({f:S.fr,w:S.gw,d:S.gd,a:S.ga??HP.V0,o:S.go??HP.V0/2}),gOsc=()=>viva()?gAct():S.rg||gAct(), // el generador, ahora y en la imagen de la pantalla
+ guarda=()=>{const [R,s,g]=[rOsc(),hay()?1:0,gOsc()];S.rp=R;S.sp=s;S.rg=g}; // la imagen de este momento, por si se para
 /* ================= física: la misma que la simulación con código ================= */
 // Tensión del condensador, partida por la del generador, t segundos después de que esta suba de 0 a V0
 const CIR=(()=>{const {L,C,RL,Rg,V0:Vg}=HP,w0=1/Math.sqrt(L*C),RE=1e6; // RE: resistencia de entrada del osciloscopio, que solo cuenta con resistencias muy grandes
  const g1=(t,RT)=>{const a=RT/(2*L);if(a<w0*.9999){const wd=Math.sqrt(w0*w0-a*a);return 1-Math.exp(-a*t)*(Math.cos(wd*t)+a/wd*Math.sin(wd*t))}if(a<=w0*1.0001)return 1-(1+a*t)*Math.exp(-a*t);const s=Math.sqrt(a*a-w0*w0),r1=-a+s,r2=-a-s;return 1+(r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r1-r2)};
  let k=null,q=null;const O={L,C,RL,Rg,Vg,w0,T0:2*Math.PI/w0,
- // R: resistencia de la caja; th: medio periodo del generador (s). g(t): tensión del condensador (en unidades de Vg); tc: instante en que cruza el nivel de disparo; tf: cuándo se ha apagado la respuesta
- q(R){const th=.5/S.fr;if(k===R+'|'+th)return q;k=R+'|'+th;const RT=R+RL+Rg;q={R,RT,ex:1};
+ // R: resistencia de la caja; G: el generador (gAct); th: lo que dura el tramo alto (s). g(t): tensión del condensador (en unidades de la amplitud); h(t), lo mismo desde la bajada; fr1: la parte de la tensión continua que le llega; tc: instante en que cruza el nivel de disparo; tf: cuándo se ha apagado la respuesta
+ q(R,G=gAct()){const th=G.d/100/G.f,k1=R+'|'+G.f+'|'+G.w+'|'+G.d;if(k===k1)return q;k=k1;const RT=R+RL+Rg,T=1/G.f;q={R,RT,ex:1,fr1:R<=11110?1:RE/(RE+RT)};
+  // seno y triangular: a estas frecuencias el circuito las sigue sin oscilar; con una resistencia enorme, llegan más pequeñas
+  if(G.w){const m=q.fr1/2,A=m/Math.hypot(1,2*Math.PI*G.f*RT*q.fr1*C),on=G.w===1?u=>Math.sin(2*Math.PI*u):u=>{u-=Math.floor(u+.25);return u<.25?4*u:2-4*u};q.g=t=>m+A*on(t*G.f);q.h=t=>m-A*on(t*G.f);q.cr=nt=>(G.w===1?Math.asin(2*nt-1)/(2*Math.PI):(2*nt-1)/4)/G.f;q.tf=th;q.nt=null;return q}
   if(R<=11110)q.g=t=>t<0?0:g1(t,RT);else{const f=RE/(RE+RT),tau=RT*f*C,h=Math.exp(-th/tau),vi=f*h/(1+h),vm=f-vi;q.ex=vm-vi;q.vi=vi;q.g=t=>t<0?vi+(vm-vi)*Math.exp(-(t+th)/tau):vm+(vi-vm)*Math.exp(-t/tau)} // con la caja a tope, el condensador no llega a cargarse en medio periodo
-  const a=RT/(2*L),ix=a<w0?Math.PI/Math.sqrt(w0*w0-a*a):th;q.cr=nt=>{const lv=R<=11110?nt:q.g(0)+(q.g(th)-q.g(0))*nt;let t0=0,t1=ix;for(let i=0;i<60;i++){const m=(t0+t1)/2;if(q.g(m)<lv)t0=m;else t1=m}return t1};q.nt=S.nt;q.tc=q.cr(S.nt);
+  q.h=t=>q.g(0)+q.g(th)-q.g(t);
+  // con otro ciclo de trabajo, la bajada puede verse en la misma pantalla: se suman los escalones de los periodos vecinos
+  if(G.d!==50){if(R<=11110){const s=t=>t<0?0:g1(t,RT);q.g=t=>{let v=0;for(let n=-1;n<3;n++)v+=s(t+n*T)-s(t-th+n*T);return v}}else{const f=q.fr1,tau=RT*f*C,h1=Math.exp(-th/tau),h2=Math.exp(-(T-th)/tau),vm=f*(1-h1)/(1-h1*h2),vi=vm*h2;q.ex=vm-vi;q.vi=vi;q.g=t=>{t-=Math.floor(t/T)*T;return t<th?f+(vi-f)*Math.exp(-t/tau):vm*Math.exp(-(t-th)/tau)}}q.h=t=>q.g(t+th)}
+  const a=RT/(2*L),ix=a<w0?Math.PI/Math.sqrt(w0*w0-a*a):th;q.cr=nt=>{const lv=R<=11110?nt:q.g(0)+(q.g(th)-q.g(0))*nt;let t0=0,t1=ix;for(let i=0;i<60;i++){const m=(t0+t1)/2;if(q.g(m)<lv)t0=m;else t1=m}return t1};q.nt=null;
   const p=a<w0?a:Math.max(1/(RT*C)*.9,a-Math.sqrt(Math.max(0,a*a-w0*w0)));q.tf=Math.min(th,Math.log(50)/p);return q},
  // corriente, en unidades de la mayor que tendría el circuito sin rozamiento
  i(R,t){const g=O.q(R).g,h=O.T0/600;return t<=0?0:(g(t+h)-g(Math.max(0,t-h)))/(t>h?2*h:t+h)/w0}};return O})();
 /* ----- lo que se ve en la pantalla del osciloscopio (en puntos: 800 × 480) ----- */
 // ruido de cada medida: 2 mV
 const RUI=(()=>{const a=new Float32Array(8192);for(let i=0;i<8192;i++){let u=0;for(let j=0;j<6;j++)u+=Math.random();a[i]=(u-3)*1.4142*.002}return a})();
-const f1=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-','−'),fV=v=>Math.abs(v)<.9995?Math.round(v*1000)+'mV':f1(v,2)+'V',fT=v=>v<999.95?f1(v)+'µs':f1(v/1000,2)+'ms';
+const f1=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-','−'),fV=v=>Math.abs(v)<.9995?f1(Math.round(v*1000)||0,0)+'mV':f1(v,2)+'V',fT=v=>v<999.95?f1(v)+'µs':f1(v/1000,2)+'ms';
 const yOsc=v=>OP.cy+3*OP.u-(v+S.po)/OVD[S.vd]*OP.u,xDis=()=>OP.cx-(6+S.ph)*OP.u; // altura de una tensión; sitio del disparo
-function trazoOsc(x){if(!S.oe){x.fillStyle='#05070d';x.fillRect(0,0,800,480);return}const {x0,y0,u,w,h,cx,cy}=OP,TD=OTD[S.td]*1e-6,q=CIR.q(rOsc()),xT=xDis(),se=hay(),B=y0+h,T=(t,a,b,p=14,c='#eef3f8',al='left',g=600)=>{x.font=g+' '+p+'px '+FONT;x.fillStyle=c;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,a,b)};
- if(q.nt!==S.nt){q.nt=S.nt;q.tc=q.cr(S.nt)}
+function trazoOsc(x){if(!S.oe){x.fillStyle='#05070d';x.fillRect(0,0,800,480);return}const {x0,y0,u,w,h,cx,cy}=OP,TD=OTD[S.td]*1e-6,G=gOsc(),q=CIR.q(rOsc(),G),V0=(G.o-G.a/2)*q.fr1,xT=xDis(),se=hay(),B=y0+h,ru=S.aq?.25:1,T=(t,a,b,p=14,c='#eef3f8',al='left',g=600)=>{x.font=g+' '+p+'px '+FONT;x.fillStyle=c;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(t,a,b)};
+{const n=S.te?1-S.nt:S.nt;if(q.nt!==n){q.nt=n;q.tc=q.cr(n)}}
+ const n0=D.nk*811,vC=i=>(se?(S.te?q.h:q.g)((x0+i-xT)/u*TD+q.tc)*G.a+V0:0)+RUI[(n0+i*7)&8191]*ru; // lo que mide el canal 1 en cada punto
  // la señal: una medida por punto, con la resolución del aparato (25 niveles por cuadro); el canal 2, sin nada conectado, solo da una raya
  if(S.c2){x.save();x.beginPath();x.rect(x0+1,y0+1,w-2,h-2);x.clip();x.lineJoin='round';x.beginPath();const y2=cy-S.y2*u,n2=D.nk*577;for(let i=0;i<=w;i++)x[i?'lineTo':'moveTo'](x0+i,y2+Math.round(RUI[(n2+i*5)&8191]/.002*.42)*2);x.strokeStyle='#45a2ec';x.lineWidth=2.6;x.stroke();x.restore()}
- if(S.c1){x.save();x.beginPath();x.rect(x0+1,y0+1,w-2,h-2);x.clip();x.lineJoin='round';x.lineCap='round';x.beginPath();const n0=D.nk*811;for(let i=0;i<=w;i++){const t=(x0+i-xT)/u*TD+q.tc,v=(se?q.g(t)*CIR.Vg:0)+RUI[(n0+i*7)&8191],y=cl(Math.round(yOsc(v)/2)*2,-60,540);x[i?'lineTo':'moveTo'](x0+i,y)}
+ if(S.c1){x.save();x.beginPath();x.rect(x0+1,y0+1,w-2,h-2);x.clip();x.lineJoin='round';x.lineCap='round';x.beginPath();for(let i=0;i<=w;i++){const y=cl(Math.round(yOsc(vC(i))/2)*2,-60,540);x[i?'lineTo':'moveTo'](x0+i,y)}
  x.strokeStyle='#ece23c';x.lineWidth=3.1;x.stroke();x.strokeStyle='#fdf9b4';x.lineWidth=1.1;x.stroke();x.restore()}
+ // la cuenta con los dos canales, en rojo, y los cursores
+ if(S.ma){x.save();x.beginPath();x.rect(x0+1,y0+1,w-2,h-2);x.clip();x.lineJoin='round';x.beginPath();for(let i=0;i<=w;i++)x[i?'lineTo':'moveTo'](x0+i,cl(cy-S.mp*u-Math.round(vC(i)/OVD[S.mv]*u/2)*2,-60,540));x.strokeStyle='#ff6f61';x.lineWidth=2.4;x.stroke();x.restore()}
+ if(S.cu.on){const c=S.cu;for(const j of[0,1]){const s=c.l===2||c.l===j;let a,b;x.strokeStyle='#ffffff';x.lineWidth=1.5;x.setLineDash(s?[9,4]:[3,5]);x.beginPath();if(c.t){a=S.mn?648:764;b=cl(cy-c.y[j]*u,y0+1,B-1);x.moveTo(x0,b);x.lineTo(x0+w,b);b=cl(b,y0+10,B-10)}else{a=cx+c.x[j]*u;b=y0+34+20*j;x.moveTo(a,y0);x.lineTo(a,B)}x.stroke();x.setLineDash([]);x.fillStyle=s?'#ffffff':'#b9c0c9';x.fillRect(a-8,b-9,16,18);T('ab'[j],a,b+4.6,14.5,'#0b1428','center',800)}}
  // arriba: estado, memoria con la ventana que se ve, y retraso respecto al centro
- if(!S.ru){x.fillStyle='#05070d';x.fillRect(28,2,18,18);x.fillStyle='#e8402c';x.fillRect(30,5,12,12)}T(S.ru?se?'Disp.':'Auto':'Paro',60,16);x.strokeStyle='#eef3f8';x.lineWidth=1.8;const bx=393,k=15,y=11;x.beginPath();x.moveTo(bx-10*k,y);x.lineTo(bx+10*k,y);for(const e of[-10,10,-7.6,7.6]){x.moveTo(bx+e*k,y-5);x.lineTo(bx+e*k,y+5)}for(const [e,s] of[[-10,1],[10,-1],[-7.6,1],[7.6,-1]]){x.moveTo(bx+e*k,y-5);x.lineTo(bx+e*k+s*4,y-5);x.moveTo(bx+e*k,y+5);x.lineTo(bx+e*k+s*4,y+5)}x.stroke();{const a=bx+Math.max(-9.7,-(6+S.ph))*k;x.fillStyle='#f0b030';x.beginPath();x.moveTo(a-4,y-9);x.lineTo(a+4,y-9);x.lineTo(a,y-2);x.fill()}
+ if(!S.ru){x.fillStyle='#05070d';x.fillRect(28,2,18,18);x.fillStyle='#e8402c';x.fillRect(30,5,12,12)}T(S.ru?sale()?'Disp.':S.tm?'Listo':'Auto':'Paro',60,16);x.strokeStyle='#eef3f8';x.lineWidth=1.8;const bx=393,k=15,y=11;x.beginPath();x.moveTo(bx-10*k,y);x.lineTo(bx+10*k,y);for(const e of[-10,10,-7.6,7.6]){x.moveTo(bx+e*k,y-5);x.lineTo(bx+e*k,y+5)}for(const [e,s] of[[-10,1],[10,-1],[-7.6,1],[7.6,-1]]){x.moveTo(bx+e*k,y-5);x.lineTo(bx+e*k+s*4,y-5);x.moveTo(bx+e*k,y+5);x.lineTo(bx+e*k+s*4,y+5)}x.stroke();{const a=bx+Math.max(-9.7,-(6+S.ph))*k;x.fillStyle='#f0b030';x.beginPath();x.moveTo(a-4,y-9);x.lineTo(a+4,y-9);x.lineTo(a,y-2);x.fill()}
  T('T:'+fT((6+S.ph)*OTD[S.td]),560,16);
  // marca del disparo (T), nivel de 0 V (1) y nivel de disparo
  {const a=Math.max(x0+8,xT);x.fillStyle='#f0b030';x.beginPath();x.moveTo(a-7,y0+2);x.lineTo(a+7,y0+2);x.lineTo(a+7,y0+13);x.lineTo(a,y0+19);x.lineTo(a-7,y0+13);x.closePath();x.fill();T('T',a,y0+13,11,'#16181c','center',800)}
  if(S.c2){const y=cl(cy-S.y2*u,y0+7,B-7);x.fillStyle='#45a2ec';x.beginPath();x.moveTo(2,y-7);x.lineTo(12,y-7);x.lineTo(19,y);x.lineTo(12,y+7);x.lineTo(2,y+7);x.closePath();x.fill();T('2',7.5,y+4.6,13,'#16181c','center',800)}
  if(S.c1){const y=cl(yOsc(0),y0+7,B-7);x.fillStyle='#ece23c';x.beginPath();x.moveTo(2,y-7);x.lineTo(12,y-7);x.lineTo(19,y);x.lineTo(12,y+7);x.lineTo(2,y+7);x.closePath();x.fill();T('1',7.5,y+4.6,13,'#16181c','center',800)}
- {const y=cl(yOsc(S.nt*CIR.Vg),y0+6,B-6);x.fillStyle='#ece23c';x.beginPath();x.moveTo(781,y);x.lineTo(795,y-6.5);x.lineTo(795,y+6.5);x.closePath();x.fill()}
+ {const y=cl(yOsc(S.nt*G.a+V0),y0+6,B-6);x.fillStyle='#ece23c';x.beginPath();x.moveTo(781,y);x.lineTo(795,y-6.5);x.lineTo(795,y+6.5);x.closePath();x.fill()}
  // abajo: base de tiempos, muestreo y memoria; en la banda azul, los dos canales y el disparo
  const mu=500/OTD[S.td];T('M: '+OTD[S.td]+'µs',20,437);T('('+mu+'MS/s)',150,437);T('Prof.:10K',272,437);
  const can=(n,y,a,b)=>{x.fillStyle='#f4f7fa';x.fillRect(5,y-12,13,14);T(String(n),11.5,y,13,'#24508f','center',800);T(a,24,y);x.strokeStyle='#eef3f8';x.lineWidth=1.4;x.beginPath();x.moveTo(82,y-7);x.lineTo(94,y-7);for(const q of[82,86.8,91.6]){x.moveTo(q,y-3);x.lineTo(q+2.4,y-3)}x.stroke();T(b,112,y)};
- can(1,456,fV(OVD[S.vd]),f1(-3+S.po/OVD[S.vd],2)+'div');T(se?f1(S.fr,3)+'Hz':'<2Hz',212,456);T('CH1:CC',410,456);x.strokeStyle='#eef3f8';x.lineWidth=1.8;x.beginPath();x.moveTo(474,455);x.lineTo(481,455);x.lineTo(481,445);x.lineTo(488,445);x.stroke();T(fV(Math.round(CIR.Vg*S.nt*100)/100),496,456);can(2,474,V2D[S.v2],f1(S.y2,2)+'div')}
+ can(1,456,fV(OVD[S.vd]),f1(-3+S.po/OVD[S.vd],2)+'div');T(se?f1(G.f,3)+'Hz':'<2Hz',212,456);T('CH1:CC',410,456);x.strokeStyle='#eef3f8';x.lineWidth=1.8;x.beginPath();{const a=S.te?445:455,b=900-a;x.moveTo(474,a);x.lineTo(481,a);x.lineTo(481,b);x.lineTo(488,b)}x.stroke();T(fV(Math.round((G.a*S.nt+V0)*100)/100),496,456);can(2,474,V2D[S.v2],f1(S.y2,2)+'div');
+ // lo que leen los cursores y las medidas, en franjas al pie de la cuadrícula; el menú, a la derecha; y los avisos
+ {let b=B-2;const W2=S.mn?645:758,franja=(L,c)=>{b-=30;x.fillStyle='rgba(6,12,28,.82)';x.fillRect(x0+1,b,W2,30);x.fillStyle='rgba(180,206,236,.55)';x.fillRect(x0+1,b,W2,1);L.forEach(([n,v],i)=>{const a=x0+10+W2/L.length*i;T(n,a,b+21,17,c,'left',700);const l=x.measureText(n).width;T(v,a+l+7,b+21,18,'#ffffff','left',700)})};
+  if(S.cu.on)franja(lee(xT),'#cfe0f4');if(S.me.length)franja(mide(se||S.ru?vC:null),'#ece23c')}
+ if(S.mn)menu(x,T);
+ if(D.ms){x.font='700 20px '+FONT;const l=x.measureText(D.ms).width+36;x.fillStyle='rgba(12,24,52,.92)';x.fillRect(cx-l/2,196,l,44);x.strokeStyle='#dfe9f3';x.lineWidth=1.4;x.strokeRect(cx-l/2,196,l,44);T(D.ms,cx,225,20,'#ffffff','center',700)}}
+// lo que dicen los cursores: los tiempos, desde el disparo; las tensiones, desde los 0 V del canal 1
+const lee=xT=>{const c=S.cu;if(c.t){const v=c.y.map(y=>(3+y)*OVD[S.vd]-S.po);return [['Va',fV(v[0])],['Vb',fV(v[1])],['ΔV',fV(Math.abs(v[1]-v[0]))]]}const t=c.x.map(q=>(OP.cx+q*OP.u-xT)/OP.u*OTD[S.td]),d=Math.abs(t[1]-t[0]);return [['Ta',fT(t[0])],['Tb',fT(t[1])],['ΔT',fT(d)],['1/ΔT',d<1e-6?'----':d>1000?f1(1e6/d)+'Hz':f1(1e3/d,2)+'kHz']]},
+ // las medidas automáticas, sobre lo que se ve: si la señal se sale por arriba o por abajo, no las da
+ OMD=['Vpp','Vmáx','Vmín','Vmed','Vef'],mide=vC=>{let a=1e9,b=-1e9,s=0,s2=0;const n=OP.w+1;if(vC)for(let i=0;i<n;i++){const v=vC(i);a=Math.min(a,v);b=Math.max(b,v);s+=v;s2+=v*v}const mal=!vC||!S.c1?'----':yOsc(b)<OP.y0||yOsc(a)>OP.y0+OP.h?'****':'';return S.me.map(q=>[OMD[q],mal||fV([b-a,b,a,s/n,Math.sqrt(s2/n)][q])])},
+ // los menús: cinco casillas [rótulo, valor, lo que hace su tecla], cada una a la altura de la suya
+ OMT={cur:'Cursores',tme:'Disparo',med:'Medidas',adq:'Adquisición',mat:'Matemáticas',util:'Utilidad'},cic=(k,n)=>()=>{S[k]=(S[k]+1)%n},
+ casillas=()=>{const c=S.cu,nx=[0,1,2,3,4].find(q=>!S.me.includes(q));return {cur:[['Tipo',c.t?'Voltaje':'Tiempo',()=>{c.t=c.t?0:1}],['Línea',['a','b','a y b'][c.l],()=>{c.l=(c.l+1)%3}],['Canal','CH1'],['Cursores',c.on?'Sí':'No',()=>{c.on=c.on?0:1}],0],
+  tme:[['Tipo','Flanco'],['Canal','CH1'],['Modo',S.tm?'Normal':'Auto',()=>{guarda();S.tm=S.tm?0:1}],['Pendiente',S.te?'Baja ↓':'Sube ↑',cic('te',2)],['Acoplo','CC']],
+  med:[['Añadir',nx===undefined?'----':OMD[nx],()=>{if(nx!==undefined)S.me.push(nx)}],['Quitar',S.me.length?OMD[S.me[S.me.length-1]]:'----',()=>{S.me.pop()}],['Quitar','Todas',()=>{S.me=[]}],0,0],
+  adq:[['Modo',S.aq?'Promedio':'Muestra',cic('aq',2)],['Memoria','10K'],0,0,0],
+  mat:[['Operación',['Ninguna','CH1 + CH2','CH1 − CH2'][S.ma],cic('ma',3)],['Escala',fV(OVD[S.mv]),cic('mv',4)],['Cero',f1(S.mp,0)+' div',()=>{S.mp=S.mp<=-3?3:S.mp-1}],0,0],
+  util:[['Idioma','Español'],['Sonido','Sí'],0,0,0]}[S.mn]},
+ menu=(x,T)=>{x.fillStyle='#2c5a9c';x.fillRect(666,22,113,20);T(OMT[S.mn],722.5,37,14.5,'#ffffff','center',700);casillas().forEach((q,i)=>{const y=[81,159,237.5,316,394][i]-26;x.fillStyle=q?'rgba(214,226,242,.95)':'rgba(120,146,184,.45)';x.fillRect(666,y,113,52);if(!q)return;T(q[0],722.5,y+17,14.5,'#1d2c48','center');x.fillStyle='#16284a';x.fillRect(672,y+23,101,24);T(q[1],722.5,y+40.5,q[1].length>9?14:15.5,'#ffffff','center',700)})};
 const V2D=['5mV','10mV','20mV','50mV','100mV','200mV','500mV','1,00V','2,00V','5,00V'];
-const clave=()=>S.oe?[rOsc(),S.vd,S.td,S.po.toFixed(3),S.ph.toFixed(2),D.nk,S.ru,hay()?1:0,S.c1,S.c2,S.y2,S.v2,S.nt,S.fr].join('|'):'no';
+const clave=()=>S.oe?[rOsc(),S.vd,S.td,S.po.toFixed(3),S.ph.toFixed(2),D.nk,S.ru,hay()?1:0,S.c1,S.c2,S.y2,S.v2,S.nt,S.mn,S.aq,S.ma,S.mv,S.mp,S.tm,S.te,sale()?1:0,JSON.stringify([S.cu,S.me,gOsc()]),D.ms].join('|'):'no';
 // vuelve a dibujar la pantalla del aparato y su ampliación
 function pantalla(){if(OSC.D.set(clave())){pinta();return true}return false}
 // cada cuánto se renueva el ruido en la pantalla del aparato: si se mira de tan cerca que llena la imagen, menos veces, porque cuesta más
@@ -2891,19 +2932,35 @@ const cada=()=>{const h=.086/(2*Math.tan(CAM.fov*DEG/2)*Math.max(.05,CAM.positio
 /* ================= mover cosas ================= */
 // lo que enseñan los dos aparatos según su estado: la pantalla del generador, con sus luces, y la tecla «Marcha/Paro»
 const frG=()=>{const [a,b]=S.fr.toFixed(2).split('.'),d=a.padStart(8,'0');return d.slice(0,2)+"'"+d.slice(2,5)+"'"+d.slice(5)+','+b};
-function aparatos(){GEN.D.set(S.ge?frG()+'|'+CIR.Vg.toFixed(3).padStart(6,'0').replace('.',',')+'|'+(CIR.Vg/2).toFixed(2).replace('.',',')+'|'+S.g1+'|'+S.g2+'|'+S.dg:'no');GEN.luces(S.ge,S.ge&&S.g1,S.ge&&S.g2);const i=S.oe?S.ru?1:0:-1;if(D.lr!==i){D.lr=i;ORUN(i)}}
+function aparatos(){const G=gAct();GEN.D.set(S.ge?S.gp?'P'+JSON.stringify([S.gp,S.gx]):frG()+'|'+G.a.toFixed(3).padStart(6,'0').replace('.',',')+'|'+f1(G.o,2)+'|'+S.g1+'|'+S.g2+'|'+(S.gf?-1:S.dg)+'|'+[S.gf,S.gw,S.gd,S.gh,S.ad,S.gx.br].join('|'):'no');GEN.luces(S.ge,S.ge&&S.g1,S.ge&&S.g2);const i=S.oe?S.ru?1:0:-1;if(D.lr!==i){D.lr=i;ORUN(i)}}
 const sig=()=>{aparatos();pantalla();mcSync();invalidate()};
-/* ----- las teclas y los mandos que en la práctica no hacen falta: hacen lo mismo que en el aparato de verdad; los menús, no ----- */
-OSC.vivo=(n,x)=>{if(n==='on'){if(x)S.oe=S.oe?0:1}else if(!S.oe)return;
+/* ----- las teclas y los mandos que en la práctica no hacen falta: hacen lo mismo que en el aparato de verdad ----- */
+// un aviso en la pantalla del osciloscopio, un momento
+let msT=0;const avisa=(t,ms=1400)=>{D.ms=t;clearTimeout(msT);msT=setTimeout(()=>{D.ms='';pantalla();invalidate()},ms)},OTM={medir:'med',adq:'adq',cur:'cur',menu:'tme',mat:'mat',util:'util'};
+OSC.vivo=(n,x)=>{if(n==='on'){if(x){S.oe=S.oe?0:1;S.mn='';D.ms=''}}else if(!S.oe)return;
+ // el mando multiuso mueve los cursores: una vuelta, unos tres cuadros y medio
+ else if(n==='m'){const k=Math.round(x/2),d=k-D.om,c=S.cu;D.om=k;if(!d||!c.on)return;const L=c.t?c.y:c.x,m=c.t?4:7.6;for(const j of c.l===2?[0,1]:[c.l])L[j]=cl(Math.round((L[j]+d*.02)*50)/50,-m,m)}
  else if(n==='y2')S.y2=cl(Math.round(x/3.6*4)/100,-4,4);else if(n==='v2')S.v2=cl(6+Math.round(x/30),0,9);else if(n==='d')S.nt=cl(Math.round(50+x*.15)/100,.05,.95);
- else if(!x)return;else if(n==='marcha'){if(S.ru){S.rp=valR();S.sp=sale();S.ru=0}else S.ru=1}
- else if(n==='auto'){const o=initState();for(const k of['vd','td','po','ph','ru','c1'])S[k]=o[k];OSC.V.pon(S.vd);OSC.T.pon(S.td);OSC.Y.pon(S.po);OSC.X.pon(S.ph)}
+ else if(!x)return;else if(n==='marcha'){if(S.ru){guarda();S.ru=0}else S.ru=1}
+ else if(n==='mc'){if(!S.mn)return;S.mn=''}
+ else if(OTM[n]){const k=OTM[n];S.mn=S.mn===k?'':k;if(S.mn==='cur')S.cu.on=1;if(S.mn==='mat'&&!S.ma)S.ma=1}
+ else if(n[0]==='f'&&n.length===2){const q=S.mn&&casillas()[+n[1]-1];if(!q||!q[2])return;q[2]()}
+ else if(n==='hor'){S.ph=0;OSC.X.pon(0);avisa('Posición horizontal: inicial',900)}else if(n==='forzar')avisa(S.ru?'Disparo forzado':'Parado',900);else if(n==='copiar')avisa('No hay memoria USB')
+ else if(n==='auto'){const o=initState();for(const k of['vd','td','po','ph','ru','c1','tm','te'])S[k]=o[k];OSC.V.pon(S.vd);OSC.T.pon(S.td);OSC.Y.pon(S.po);OSC.X.pon(S.ph)}
  else if(n==='ch1'||n==='ch2')S['c'+n[2]]=S['c'+n[2]]?0:1;else return;sig()};
 // el mando grande cambia la cifra elegida con las flechas, de 10 a 200 Hz: más deprisa, a la señal no le daría tiempo a apagarse entre un salto y el siguiente
 const CGE=[0,1,3,4,5,7,8,9,11,12],PGE={0:1e7,1:1e6,3:1e5,4:1e4,5:1e3,7:100,8:10,9:1,11:.1,12:.01};
-GEN.vivo=(n,x)=>{if(n==='on'){if(x)S.ge=S.ge?0:1}else if(!S.ge)return;
+// en las otras casillas: la amplitud, de 0,1 a 3 V, para que la señal quepa en la pantalla del osciloscopio; y el ciclo, del 20 al 80 %, para que se apague antes del salto siguiente
+const mas=(k,v,a,b,p)=>{v=cl(Math.round(v*p)/p,a,b);S[k]=v},GP3={mod:1,sist:2,med:3},gcic=(k,n)=>()=>{S.gx[k]=(S.gx[k]+1)%n};
+GEN.vivo=(n,x)=>{if(n==='on'){if(x){if(S.ru)guarda();S.ge=S.ge?0:1;S.gp=0}}else if(!S.ge)return;
+ else if(n==='man'&&(S.gf||S.gp)){const k=Math.round(x/15),d=k-D.gm,G=gAct();D.gm=k;if(!d)return;if(S.gp){if(S.gp!==2)return;S.gx.br=cl(S.gx.br+Math.sign(d),1,12)}else if(S.gf===1)mas('ga',G.a+d*[1,.1,.01,.001][S.ad],.1,3,1e3);else if(S.gf===2)mas('go',G.o+d*.1,-3,3,100);else if(S.gf===3)mas('gd',S.gd+d,20,80,10);else if(S.gf===4)S.gh=((S.gh+d)%360+360)%360;else S.gw=((S.gw+Math.sign(d))%3+3)%3}
  else if(n==='man'){const k=Math.round(x/15),d=k-D.gm;D.gm=k;if(!d)return;const f=cl(Math.round((S.fr+d*PGE[S.dg])*100)/100,10,200);if(f===S.fr)return;S.fr=f}
- else if(!x)return;else if(n==='izq'||n==='der')S.dg=CGE[cl(CGE.indexOf(S.dg)+(n==='der'?1:-1),0,9)];else if(n==='ch1'||n==='ch2')S['g'+n[2]]=S['g'+n[2]]?0:1;else return;sig()};
+ else if(!x)return;else if(GP3[n])S.gp=S.gp===GP3[n]?0:GP3[n];
+ else if(n[0]==='f'&&n.length===2){const i=+n[1]-1;if(S.gp){const q=paginaG(S.gp,S.gx)[2][i];if(!q||!q[2])return;q[2]()}else S.gf=i}
+ else if(n==='onda'){if(S.gp)S.gp=0;else{if(S.gf===5)S.gw=(S.gw+1)%3;S.gf=5}}
+ else if(n==='ok'){if(S.gp)S.gp=0;else{if(S.ru)guarda();S.g1=S.g2=S.g1||S.g2?0:1}}
+ else if(n==='izq'||n==='der'){const d=n==='der'?1:-1;if(S.gp)return;if(S.gf===5)S.gw=((S.gw+d)%3+3)%3;else if(S.gf===1)S.ad=cl(S.ad+d,0,3);else if(!S.gf)S.dg=CGE[cl(CGE.indexOf(S.dg)+d,0,9)];else return}
+ else if(n==='ch1'||n==='ch2'){if(n==='ch1'&&S.ru)guarda();S['g'+n[2]]=S['g'+n[2]]?0:1}else return;sig()};
 // cada década se cambia con los interruptores que hacen falta para su cifra
 function setB(v){v=cl(Math.round(v),0,9999);if(v===valB())return;const n=lisR(v);for(let i=0;i<28;i++)if(CAJ.J[i][1]>2)S.r[i]=n[i];CAJ.pon(S.r);sig()}
 function pasa(i){S.r[i]=S.r[i]?0:1;CAJ.pon(S.r);sig()}
@@ -2944,12 +3001,12 @@ function layout(){LK=cual();const L=LAY[LK];SDA.g.rotation.y=-L.so*DEG;for(const
 const VW={S:[-.05,.52],T:[-.02,.60],P:[-.05,.50]};
 function applyState(){CAJ.pon(S.r,true);OSC.T.pon(S.td);OSC.V.pon(S.vd);OSC.Y.pon(S.po);OSC.X.pon(S.ph);aparatos();pantalla();invalidate()}
 /* ----- a cámara muy lenta: lo que ocurre en cada salto del generador, de subida y de bajada. La señal de la pantalla es la de subida: el punto blanco la recorre a la vez ----- */
-function lenta(dt){const R=valR(),q=CIR.q(R),ve=Math.max(20e-6,q.tf/20);D.u+=dt*ve;const fin=q.tf+1.0*ve;if(D.u>fin){D.u=0;D.sg=-D.sg}const t=Math.min(D.u,q.tf*1.2),g=q.ex===1?q.g(t):(q.g(t)-q.vi)/q.ex,si=sale()?1:0,v=si*(D.sg>0?g:1-g),i=si*D.sg*CIR.i(R,t)/(q.ex||1),I=cl(i,-1,1);
+function lenta(dt){const R=valR(),G=gAct(),q=CIR.q(R),ve=Math.max(20e-6,q.tf/20);D.u+=dt*ve;const fin=q.tf+1.0*ve;if(D.u>fin){D.u=0;D.sg=-D.sg}const t=Math.min(D.u,q.tf*1.2),g=q.ex===1?q.g(t):(q.g(t)-q.vi)/q.ex,si=sale()&&!S.gw?1:0,v=si*(D.sg>0?g:1-g),i=si*D.sg*CIR.i(R,t)/(q.ex||1),I=cl(i,-1,1);
  AUG.visible=true;COR.set('co',I);COR.set('ro',I);COR.set('rj',I);COR.set('ne',-I);COR.anda(true,dt);
  const n=Math.min(6,Math.abs(v)*3.4),e=v<0?-1:1;QP.q.scale.z=QN.q.scale.z=e;QP.n(n);QN.n(n);MLB.opacity=.9*Math.min(1,Math.sqrt(Math.abs(I))*1.1);if(D.si!==(I<0)){D.si=I<0;for(const l of LFB)l.sen(I<0?-1:1)}
  // el punto de la pantalla
- const X=xDis()+(D.u-q.tc)/(OTD[S.td]*1e-6)*OP.u,Y=yOsc(q.g(D.u)*CIR.Vg),a=si&&S.oe&&S.ru&&S.c1&&D.sg>0?Math.min(1,(fin-D.u)/(.4*ve),D.u/(.15*ve)+.2):0;D.pt=a>.02&&X>OP.x0+3&&X<OP.x0+OP.w-3&&Y>OP.y0+3&&Y<OP.y0+OP.h-3?[X,Y,a]:null;PTO.pon(D.pt);pinta()}
-function paso(dt){let mv=CAJ.anda(dt);D.tn+=dt;if(D.tn>.28){D.tt+=D.tn;D.tn=0;if(S.oe&&S.ru)D.nk=(D.nk+1)%97;pinta();if(D.tt>=D.ti){D.tt=0;D.ti=cada();if(pantalla())refresca()}}
+ {const n=S.te?1-S.nt:S.nt;if(q.nt!==n){q.nt=n;q.tc=q.cr(n)}}const X=xDis()+(D.u-q.tc)/(OTD[S.td]*1e-6)*OP.u,Y=yOsc((S.te?q.h:q.g)(D.u)*G.a+(G.o-G.a/2)*q.fr1),a=si&&S.oe&&S.ru&&S.c1&&(S.te?D.sg<0:D.sg>0)?Math.min(1,(fin-D.u)/(.4*ve),D.u/(.15*ve)+.2):0;D.pt=a>.02&&X>OP.x0+3&&X<OP.x0+OP.w-3&&Y>OP.y0+3&&Y<OP.y0+OP.h-3?[X,Y,a]:null;PTO.pon(D.pt);pinta()}
+function paso(dt){let mv=CAJ.anda(dt);D.tn+=dt;if(D.tn>.28){D.tt+=D.tn;D.tn=0;if(S.oe&&viva())D.nk=(D.nk+1)%97;pinta();if(D.tt>=D.ti){D.tt=0;D.ti=cada();if(pantalla())refresca()}}
  if(AUGON){lenta(dt);mv=true}else if(AUG.visible){AUG.visible=false;COR.anda(false,0);D.pt=null;PTO.pon(null);pinta();mv=true}return mv?true:2}
 function augSync(on){if(on){D.u=0;D.sg=1}invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
@@ -3030,7 +3087,7 @@ const PVIV=[];let vivPaso,vivDes,vivIni,vivPon;{const T=new THREE.Matrix4(),L=ne
    if(v.paso)K.tap=h=>{const [a]=ang(h.point);let x=v.o+v.paso;if(!v.vuelta&&x>a1+1e-6)x=a0;SON.saca(sitio(v));lleva(v,x);v.son=1};
    else{K.grab=h=>{const n=E(),p=planePt(n,h.point);if(!p)return null;let a=ang(p)[0],s=v.x;return {move(){const q=planePt(n,h.point);if(!q)return;const b=ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=v.vuelta?s+d:cl(s+d,a0,a1);va(s)}}};
     // un toque en el borde lleva la marca a ese sitio, sin saltos
-    K.tap=h=>{const [a,d]=ang(h.point);if(d<v.r*.45)return;let t=v.vuelta?v.x+((a-v.x)%360+540)%360-180:cl(a,a0,a1);if(v.mue){t=a0+Math.round((t-a0)/v.mue)*v.mue;SON.muesca(sitio(v),.9)}HIS.push([RELOJ,v,v.o]);v.o=t;ACT.add(v);invalidate()}}}
+    K.tap=h=>{const [a,d]=ang(h.point);if(d<v.r*.45){if(v.cen){SON.boton(sitio(v),.7);v.cen()}return}let t=v.vuelta?v.x+((a-v.x)%360+540)%360-180:cl(a,a0,a1);if(v.mue){t=a0+Math.round((t-a0)/v.mue)*v.mue;SON.muesca(sitio(v),.9)}HIS.push([RELOJ,v,v.o]);v.o=t;ACT.add(v);invalidate()}}}
   else K.tap=()=>{const p=sitio(v);if(v.t==='tec'){SON.boton(p,v.vol||.7);if(v.fija)lleva(v,v.o?0:1);else{v.t0=.09;lleva(v,1)}}else if(v.t==='bas'){SON.bascula(p,1);lleva(v,v.o?0:1)}else{const n=v.pos.length;v.s=v.s||1;if(v.o+v.s<0||v.o+v.s>=n)v.s=-v.s;SON.muesca(p,.7);lleva(v,v.o+v.s)}}}
  // los mandos que van aparte y que nadie maneja en esta práctica: giran, y ya está
  MANDOS.forEach((m,i)=>{const k0=m.d.userData.k,q=k0&&KEYS[k0];if(q&&q.grab)return;const a=-m.g.rotation.z/DEG,s={v:cl(m.va(a),Math.min(m.v0,m.v1),Math.max(m.v0,m.v1))},v0=s.v,k='lib'+i;let l=null;mandoK(k,m,{get:()=>s.v,set(v){s.v=v;m.pon(v);const f=typeof VIVO==='object'&&VIVO[(k0||'')+'.mando'];if(f)f(v,m);invalidate()},p:(m.v1-m.v0)/100,r:(m.v1-m.v0)/50},q?q.dbl:()=>[hacia(m.d.matrixWorld,0,0,0),.30,az,el]);m.libre=()=>{s.v=v0;m.pon(v0)}});
