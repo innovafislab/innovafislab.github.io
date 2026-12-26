@@ -1393,7 +1393,7 @@ const STV='{float vb=texture2D(tN,vec2(vOP.x*5.,vOP.y*88.)).a,vc=texture2D(tN,ve
 const mSt=(k,frag,id)=>mat(k>.95?'#dcdfe0':'#cdd0d2',.32,.74,{scr:.35,cloud:.25,dust:.03,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:STV+(frag||''),end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
 // regla: milímetros, medios centímetros y centímetros numerados; sombra de la corredera sobre ella
 const BEAM='{vec2 p=vOP.xy*1000.,fw=max(fwidth(p),vec2(.0001));if(vON.z>.7&&p.y>-.01){float in1=step(-.2,p.x)*step(p.x,150.2),px=fw.x,hw=max(.058,.52*px);'+
- 'float t=tick(p.x,1.,min(hw,.17),px)*step(p.y,2.2);t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0));t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k,dFdx(p)/HS,dFdy(p)/HS)*ver(HS,fw),un=cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6))*ver(2.6,fw);gI=max(t,max(nk,un));'+
+ 'float t=tick(p.x,1.,min(hw,.17),px)*step(p.y,2.2);t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0));t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k,dFdx(p)/HS,dFdy(p)/HS)*ver(HS,fw),un=max(cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6)),cm(vec2((p.x+9.6)/2.6,(p.y-4.6)/2.6)))*ver(2.6,fw);gI=max(t,max(nk,un));'+
  'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012),gI);metalnessFactor*=1.-gI;roughnessFactor=mix(roughnessFactor,.6,gI);float a=uSl-'+CALR.g.toFixed(1)+',b=uSl+'+CALR.sw.toFixed(1)+';'+
  'gS=max(.40*(1.-smoothstep(0.,1.7,'+CALR.h.toFixed(1)+'-p.y))*step(a,p.x)*step(p.x,b+1.),.42*(1.-smoothstep(0.,2.2,p.x-b))*step(b,p.x));}}';
 // nonio: 21 rayas separadas 0,95 mm, numeradas de 0 a 10 cada dos
@@ -1719,7 +1719,7 @@ function apa(k){const g=new THREE.Group();SC.add(g);const O={g,k,W:new THREE.Mat
 // toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
 const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
 // cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
-const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240]];return [A,{p:V3(x,-.3000,z-.0240),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
+const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240],[x+.0012,-.2200,z-.0250],[x+.0046,-.4400,z-.0280]];return [A,{p:V3(x+.0070,-.6480,z-.0300),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
 /* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
@@ -2353,7 +2353,7 @@ const SHT=[.00300,.00295,.00305,.00300,.00310,.00295,.00305],SL=BO.PL,PLM=mat('#
  PLA=SHT.map((t,i)=>{const g=new THREE.Group();SC.add(g);const B=new Cuerpo(g);B.add(rbox(t,SL,SL,.00035,.0135),PLM);rotulo(B,.014,.016,16,(x,w,h)=>{x.fillStyle='#6d737b';x.textBaseline='alphabetic';tx(x,String(i+1),w/2,h-2.2,13,'center',600)},'pn'+i,MX(t/2+.00010,SL/2-.0150,SL/2-.0140,0,Math.PI/2));B.done();return {g,B,t,q:0}});
 /* ================= los cables ================= */
 // el de la placa móvil (V) va aparte, porque es el único que se mueve
-const HV=haz(SC,{V:['b',130]}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',70]},{r:.0031});
+const HV=haz(SC,{V:['b',130]}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',110]},{r:.0031});
 /* ================= regla y calibre, para medir las planchas ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,300,28,{H:5.4,big:1.1,col:'#ecd9a2'});SC.add(RGG);
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */

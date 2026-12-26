@@ -1684,7 +1684,7 @@ function apa(k){const g=new THREE.Group();SC.add(g);const O={g,k,W:new THREE.Mat
 // toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
 const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
 // cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
-const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240]];return [A,{p:V3(x,-.3000,z-.0240),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
+const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240],[x+.0012,-.2200,z-.0250],[x+.0046,-.4400,z-.0280]];return [A,{p:V3(x+.0070,-.6480,z-.0300),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
 /* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
@@ -2586,7 +2586,7 @@ const FR=fuente3({k:'fr',cl:{p2:['k',-60],n2:['b',-130],p3:['r',-120],n3:['k',-1
 const DA=polimetro({k:'da',col:'am',pos:'DCA10',cl:{'10A':['r',-120],COM:['r',-60]}}),DV=polimetro({k:'dv',col:'az',pos:'DCV200',cl:{V:['r',-60],COM:['b',-110]}});
 /* ================= los cables ================= */
 // Bobinas, en serie con el amperímetro: c1, + de la fuente al amperímetro; c2, a la bobina de delante; c3, de esta a la de detrás; c4, − de la fuente. Tubo: a, ánodo; w, cilindro de Wehnelt; k, cátodo; h1 y h2, caldeo; j y l, puentes entre bornes de la fuente; vr y vb, voltímetro
-const HZ=haz(SC,{c1:['r',130],c2:['r',130],c3:['b',130],c4:['b',150],a:['r',130],w:['b',130],k:['k',130],h1:['y',130],h2:['y',130],j:['k',60],l:['k',60],vr:['r',130],vb:['b',130]}),HR=haz(SC,{RL:['s',70],RR:['s',70]},{r:.0031});
+const HZ=haz(SC,{c1:['r',130],c2:['r',130],c3:['b',130],c4:['b',150],a:['r',130],w:['b',130],k:['k',130],h1:['y',130],h2:['y',130],j:['k',60],l:['k',60],vr:['r',130],vb:['b',130]}),HR=haz(SC,{RL:['s',110],RR:['s',110]},{r:.0031});
 /* ================= rótulos en la mesa ================= */
 const RT={da:mesaT(0,0,0,'INTENSIDAD I','en las bobinas',.250),dv:mesaT(0,0,0,'TENSIÓN V','de aceleración',.250)};
 /* ================= lo que se mueve ================= */

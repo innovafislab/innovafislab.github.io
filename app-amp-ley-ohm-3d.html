@@ -1628,7 +1628,7 @@ function apa(k){const g=new THREE.Group();SC.add(g);const O={g,k,W:new THREE.Mat
 // toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
 const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
 // cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
-const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240]];return [A,{p:V3(x,-.3000,z-.0240),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
+const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240],[x+.0012,-.2200,z-.0250],[x+.0046,-.4400,z-.0280]];return [A,{p:V3(x+.0070,-.6480,z-.0300),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
 /* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
@@ -3026,7 +3026,9 @@ function cambiaF(){HIST.push(foto_());S.m.forEach(m=>m.fu=true);SOL=null;SON.enc
 /* ----- rótulos de la mesa: qué mide cada polímetro. Si se ha cambiado el circuito a mano, ya no se sabe: solo cuál es ----- */
 function pista(){const L=!S.part||!!S.X,k=L?'':cfgKey();RT[0].pon(...(L?['MULTÍMETRO 1','']:k==='p0'?['INTENSIDAD TOTAL','I_a_s_o_c, en miliamperios']:k==='p3'?['INTENSIDAD POR R_3','I_3, en miliamperios']:k==='p4'?['INTENSIDAD POR R_4','I_4, en miliamperios']:['INTENSIDAD','I, en miliamperios']));RT[1].pon(...(L?['MULTÍMETRO 2','']:k==='s0'?['TENSIÓN DE LA ASOCIACIÓN','V_a_s_o_c, en voltios']:k==='s1'?['TENSIÓN EN R_1','V_1, en voltios']:k==='s2'?['TENSIÓN EN R_2','V_2, en voltios']:['TENSIÓN','V, en voltios']))}
 /* ================= disposición ================= */
-function layout(){LK=disp();const L=LAY[LK];HOJA.tam(L.he||1);for(const [k,o] of[['fu',FU],['pla',PLA],['m1',M1],['m2',M2],['ho',HOJA]])o.sit(...L[k]);bornes();obstaculos();cajas();POL.forEach((o,i)=>{const p=hacia(o.W,(i?1:-1)*(L.rx||0),0,L.rt);RT[i].position.set(p.x,.0003,p.z);RT[i].rotation.y=o.g.rotation.y;RT[i].scale.setScalar(L.re||1)});for(const [R,q] of[[RTC,L.rc],[RTP,L.rp]])R.forEach((r,i)=>{if(q)r.position.set(q[0],.0003,q[1]+i*.0082)});RTI.position.set(L.ri[0],.0003,L.ri[1]);arma(false);if(AUGON)augSync()}
+// el cable de red de la fuente: por la mesa hasta el canto de atrás, por donde cae
+const HN=haz(SC,{N:['n',170]},{r:.0032});
+function layout(){LK=disp();const L=LAY[LK];HOJA.tam(L.he||1);for(const [k,o] of[['fu',FU],['pla',PLA],['m1',M1],['m2',M2],['ho',HOJA]])o.sit(...L[k]);bornes();obstaculos();cajas();POL.forEach((o,i)=>{const p=hacia(o.W,(i?1:-1)*(L.rx||0),0,L.rt);RT[i].position.set(p.x,.0003,p.z);RT[i].rotation.y=o.g.rotation.y;RT[i].scale.setScalar(L.re||1)});for(const [R,q] of[[RTC,L.rc],[RTP,L.rp]])R.forEach((r,i)=>{if(q)r.position.set(q[0],.0003,q[1]+i*.0082)});RTI.position.set(L.ri[0],.0003,L.ri[1]);arma(false);{const s=FU.red();HN.set('N',...redA(s,s.p.x-.012,[[s.p.x-.004,s.p.z-.050]]))}if(AUGON)augSync()}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={get S(){return [0,LK==='W'?.86:.88]},T:[0,.86],P:[0,.84]}; // bastante desde arriba: la placa y lo que hay en ella se ven de un vistazo, y todavía se lee el frente de la fuente
 function applyState(){SOL=null;[FU.V,FU.A].forEach((v,i)=>v.pon(S.u[i]));FU.pon(S.on);POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});if(LK)arma(false);esquema(true);fusibles();cabecera();mide();if(AUGON)augSync();invalidate()}

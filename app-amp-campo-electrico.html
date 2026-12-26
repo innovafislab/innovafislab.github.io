@@ -1687,7 +1687,7 @@ function apa(k){const g=new THREE.Group();SC.add(g);const O={g,k,W:new THREE.Mat
 // toma de red en la espalda, con su enchufe: devuelve por dónde sale el cable
 const tomaRed=(O,B,F,D,x,y)=>{const m=mul(MX(-x,y,-D-.0006),MX(0,0,0,0,Math.PI));cableRed(B,m);O.red=()=>O.sal(enM(F,{p:hacia(m,0,0,.0400),d:rumbo(m,0,0,1),m,c:'n'}))};
 // cable de red por la mesa hasta el canto de atrás, por donde cae. v: puntos (x, z) por los que pasa; x: dónde cae
-const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240]];return [A,{p:V3(x,-.3000,z-.0240),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
+const redA=(A,x,v=[])=>{const z=TBL.z0,r=.0032,P=[...v,[x,r+.0002,z+.0340],[x,r+.0036,z+.0070],[x,r+.0012,z-.0095],[x,-.0140,z-.0215],[x,-.0600,z-.0240],[x+.0012,-.2200,z-.0250],[x+.0046,-.4400,z-.0280]];return [A,{p:V3(x+.0070,-.6480,z-.0300),d:V3(0,1,0)},P,{k2:.02,s:.012}]};
 // FINO.value: 1 mientras se suman las imágenes de la foto fina (amp_fin.js); lo rayado muy fino, como las espiras vistas de lejos, solo se dibuja entonces: en una imagen suelta haría aguas
 const FINO={value:0};
 /* ----- pieza que se pulsa: cede y vuelve. m: marco del aparato, con el eje z hacia fuera; f(B): lo que lleva; d: cuánto cede; r: radio de la zona que responde al toque. Se dan de alta con vivosK (amp_rue.js) ----- */
@@ -1865,14 +1865,14 @@ const cajaM=(x,z,a=0,t=.10)=>mul(MX(x,.0290,z,0,a),MX(0,0,0,-t));
 const frenteAZ=(B,W,H,f,id,k=7)=>{const w=W-2*PIX-.002,h=H-PIB-PIT-.002;return rotulo(B,w,h,k,(x,a,b)=>{x.fillStyle=x.strokeStyle='#14171a';x.textBaseline='alphabetic';f(x,v=>a/2+v,v=>b-(v-(PIB+.001)*1000))},id,MX(0,(H+PIB-PIT)/2,.00012))};
 /* ----- mando de aparato: cuerpo negro con estrías anchas, algo cónico, tapa gris claro con una raya negra y otra blanca que baja por el costado. Gira con su grupo ----- */
 const G_MP1=lathe([[0,.0002],[.0081,.0002],[.0080,.0016],[.0070,.0136],[0,.0136]],.0005,72,{mod:KN(12,.055),r0:.0074}),MTA=mat('#a6a49c',.48,0,{grain:.000020,gs:.022,cloud:.2,scr:.24,id:'mta'}),G_MP2=lathe([[0,.0130],[.0067,.0130],[.0067,.0146],[.0061,.0153],[0,.0154]],.0004,44);
-// O: aparato; F: matriz de su frente; (x, y): sitio en el frente; o: a0, a1, ángulos de los extremos (grados, 0 arriba); v0, v1, sus valores; k, tamaño; rd, hasta dónde llega su escala (m); dib(B, e), si el mando es de otra forma
+// O: aparato; F: matriz de su frente; (x, y): sitio en el frente; o: a0, a1, ángulos de los extremos (grados, 0 arriba); v0, v1, sus valores; k, tamaño; rd, hasta dónde llega su escala, con sus números (m); nu, los números que lleva escritos: un toque en uno lleva su mando a él, aunque caiga en la zona del de al lado; dib(B, e), si el mando es de otra forma
 function mandoG(O,F,x,y,o={}){const g0=new THREE.Group(),g=new THREE.Group(),m=mul(F,MX(x,y,0)),I=new THREE.Matrix4(),e=new THREE.Matrix4().makeScale(o.k||1,o.k||1,1);O.g.add(g0);g0.applyMatrix4(m);g0.add(g);const B=new Cuerpo(g,{quieto:true});if(o.dib)o.dib(B,e);else B.add(G_MP1,ME.neg,mul(e,AZ)).add(G_MP2,MTA,mul(e,AZ)).add(rbox(.0008,.0050,.0004,.0001,.01),M.blk2,mul(e,MX(0,.0036,.0153))).add(rbox(.0009,.0008,.0118,.0002,.01),M.wht,mul(e,MX(0,.00762,.0076,.084)));B.done();
  const K=Object.assign({a0:-135,a1:135,v0:0,v1:1,rd:.021},o,{B,g,O});K.an=v=>K.a0+(K.a1-K.a0)*(v-K.v0)/(K.v1-K.v0);K.va=a=>K.v0+(K.v1-K.v0)*(a-K.a0)/(K.a1-K.a0);K.pon=v=>{g.rotation.z=-K.an(v)*DEG};K.N=()=>rumbo(mul(O.W,F),0,0,1);K.ang=p=>{I.copy(mul(O.W,m));if(I.invert)I.invert();else I.getInverse(I.clone());const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]};
  const d=new THREE.Mesh(new THREE.CircleGeometry(K.rd,36),new THREE.MeshBasicMaterial({visible:false}));d.position.z=.0040;d.userData={pick:true,noFit:true};g0.add(d);K.d=d;return K}
 // manejarlo: arrastrar alrededor, la rueda (muesca a muesca, un paso; si se gira seguido, cada vez más) o tocar en su escala. c: get, set, p: paso de la rueda, r: redondeo al tocar (0: tocar no hace nada)
-function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;const lim=v=>cl(v,Math.min(K.v0,K.v1),Math.max(K.v0,K.v1)),D={gira(x){const a=Math.abs(x);c.set(lim(c.get()+Math.sign(x)*c.p*(a>1?Math.pow(a,1.7):a)))},
+function mandoK(k,K,c,dbl){tag(K.B,k);K.d.userData.k=k;K.c=c;const lim=v=>cl(v,Math.min(K.v0,K.v1),Math.max(K.v0,K.v1)),D={gira(x){const a=Math.abs(x);c.set(lim(c.get()+Math.sign(x)*c.p*(a>1?Math.pow(a,1.7):a)))},
  grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],s=K.an(c.get());const A=Math.min(K.a0,K.a1),B=Math.max(K.a0,K.a1);return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0],d=((b-a)%360+540)%360-180;a=b;s=cl(s+d,A,B);c.set(K.va(s))}}},dbl};
- if(c.r)D.des=1,D.tap=h=>{const [a,d]=K.ang(h.point);if(d>.0095&&a>K.a0-12&&a<K.a1+12)c.set(lim(Math.round(K.va(cl(a,K.a0,K.a1))/c.r)*c.r))};KEYS[k]=D}
+ if(c.r)D.des=1,D.tap=h=>{const [a,d]=K.ang(h.point);if(K.nu&&d>.0150){let b=null;for(const Q of K.O.V||[K])if(Q.nu&&Q.c){const [u,r]=Q.ang(h.point);for(const v of Q.nu){const t=Q.an(v)*DEG,l=Math.hypot(r*Math.sin(u*DEG)-.0188*Math.sin(t),r*Math.cos(u*DEG)-.0178*Math.cos(t));if(l<(b?b[0]:.0036))b=[l,Q,v]}}if(b){b[1].c.set(b[2]);return}}if(d>.0095&&a>K.a0-12&&a<K.a1+12)c.set(lim(Math.round(K.va(cl(a,K.a0,K.a1))/c.r)*c.r))};KEYS[k]=D}
 // piloto: dos piezas, encendido y apagado, y se ve una de las dos
 // su capuchón: una cúpula de radio r
 const domoL=r=>lathe([[r,-.0004],[r,.0005],...[11,22,33,44,55,66,78].map(a=>[r*Math.cos(a*DEG),.0005+r*.82*Math.sin(a*DEG)]),[0,.0005+r*.82]],.00005,22);
@@ -1906,7 +1906,7 @@ function fuente3(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,X,ym,yl,yp,yn,
   {const u=U(26.2),v=V(51.6);x.lineWidth=.62;x.lineJoin='round';x.beginPath();x.moveTo(u,v-8.6);x.lineTo(u+5.0,v);x.lineTo(u-5.0,v);x.closePath();x.stroke();x.beginPath();x.moveTo(u-.42,v-6.2);x.lineTo(u+.42,v-6.2);x.lineTo(u+.26,v-2.5);x.lineTo(u-.26,v-2.5);x.closePath();x.fill();x.beginPath();x.arc(u,v-1.35,.48,0,7);x.fill();const w=V(16.6);x.lineWidth=.5;x.beginPath();x.moveTo(u,w-1.9);x.lineTo(u,w);x.moveTo(u-2.6,w);x.lineTo(u+2.6,w);x.moveTo(u-1.7,w+1.0);x.lineTo(u+1.7,w+1.0);x.moveTo(u-.8,w+2.0);x.lineTo(u+.8,w+2.0);x.stroke()}},'f3');
  B.pop();pieAZ(B,F,W,.10,D);B.done();
  // mandos: 0…12 V (hasta el tope), 0…50 V y 0…300 V
- O.V=[mandoG(O,F,X[0],ym,{a0:-138,a1:-138+23*FT.v1,v1:FT.v1,rd:.0180}),mandoG(O,F,X[1],ym,{a0:-138,a1:138,v1:50,rd:.0180}),mandoG(O,F,X[2],ym,{a0:-138,a1:138,v1:300,rd:.0180})];
+ O.V=[mandoG(O,F,X[0],ym,{a0:-138,a1:-138+23*FT.v1,v1:FT.v1,rd:.0215,nu:[0,5,12]}),mandoG(O,F,X[1],ym,{a0:-138,a1:138,v1:50,rd:.0215,nu:[0,10,20,30,40,50]}),mandoG(O,F,X[2],ym,{a0:-138,a1:138,v1:300,rd:.0215,nu:[0,100,200,300]})];
  O.led=piloto(O,mul(F,Q(...FT.led)),PIV,PIVo,.0019);for(const u of X)B_led(O,mul(F,Q(u,yl)));O.led(1);
  O.pon=v=>{sg.rotation.y=v?.10:-.10;O.led(v)};O.pon(1);O.SW=SW;O.cen=()=>hacia(O.W,0,.11,0);
  O.vista=()=>{const n=rumbo(mul(O.W,F),0,0,1);return [hacia(mul(O.W,F),0,.084,0),TALL?.62:.44,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]};
@@ -2498,7 +2498,7 @@ const RB=new Cuerpo(DV.g),cR=clav(RB,resisT(RB,mul(DV.cl.V.m,MX(0,0,.0001))),'r'
 DV.cl.g=clav(RB,mul(DV.cl.COM.m,MX(0,0,.0001)),'b',-62);RB.done();
 /* ================= los cables ================= */
 // A y B, de la fuente al polímetro ΔV; C, de la resistencia a la placa móvil, aparte porque es el único que se mueve; G, tierra; E1 y E2, alimentación del medidor; F1 y F2, su salida
-const HG=new THREE.Group();SC.add(HG);const HZ=haz(HG,{A:['r',110],B:['b',110],G:['b',130],E1:['y',130],E2:['k',130],F1:['r',130],F2:['b',130]}),HC=haz(HG,{C:['r',130]}),HR=haz(HG,{R:['s',70]},{r:.0031});
+const HG=new THREE.Group();SC.add(HG);const HZ=haz(HG,{A:['r',110],B:['b',110],G:['b',130],E1:['y',130],E2:['k',130],F1:['r',130],F2:['b',130]}),HC=haz(HG,{C:['r',130]}),HR=haz(HG,{R:['s',110]},{r:.0031});
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */
 // Las placas no quedan justo enfrentadas: la móvil está DZP más atrás. El campo se dibuja donde se solapan
 const DZP=BO.da,CEG=new THREE.Group();BNC.g.add(CEG);CEG.position.set(0,BO.yc,-DZP/2);const CEL=campoPlacas(CEG,{L:BO.PL,Lz:BO.PL-DZP,n:9,cel:1}),NQ=130,
