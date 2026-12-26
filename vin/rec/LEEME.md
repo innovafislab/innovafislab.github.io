@@ -10,6 +10,7 @@
 
 - Calibre, de pie: el calibre entero y en vertical, y a su derecha, ampliados, los dos sitios en que se lee: en azul la parte entera y en rojo la decimal, con los mismos colores en la medida. Dos recuadros dicen en el calibre qué trozo enseña cada uno.
 - Multímetro, de pie: arriba las tareas y el aviso, siempre del mismo alto; debajo, solo el circuito de la tarea (`TIRAS`: continua, alterna o componentes) y el multímetro. Lo que se arrastra sube por encima del dedo.
+- La parte entera se da como se lee en la regla, en centímetros, y al lado en milímetros (2,3 cm = 23 mm): lo pidió el profesor porque algún alumno dudaba. `reserva()` guarda el alto del texto más largo de cada explicación, y así nada se mueve al cambiar la medida.
 - Las escalas y las cifras del calibre no van en las imágenes: se dibujan con trazos (`glifos.py` las saca de `bl/marcas.py`), y se ven nítidas a cualquier tamaño.
 - Al salir y volver se conserva lo hecho (en la sesión). «Atrás» cierra antes las instrucciones, y las pestañas no dejan rastro: desde cualquiera de las dos se vuelve a la portada.
 

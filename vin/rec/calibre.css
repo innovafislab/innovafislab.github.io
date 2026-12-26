@@ -30,6 +30,7 @@ html.dk #slide::-webkit-slider-runnable-track{background:#7c8794}html.dk #slide:
 #esc[data-d=alto] .lect .mini{display:block;width:100%;grid-column:1/-1;margin-bottom:calc(5px*var(--u));background:#8fb3ca}
 #esc[data-d=alto] .lect h3{padding-left:9px;font-size:calc(12.6px*var(--u));white-space:nowrap}
 #esc[data-d=alto] .lect .v{text-align:right;padding-right:9px;font-size:calc(18.6px*var(--u))}
+#esc[data-d=alto] .ce .v{grid-column:1/-1;text-align:left;padding:0 9px}
 #esc[data-d=alto] .lect p{grid-column:1/-1;padding:0 9px;font-size:calc(12.2px*var(--u));line-height:1.27}
 #esc[data-d=alto] .cm{padding-top:calc(6px*var(--u))!important}
 #esc[data-d=alto] .cm .v{font-size:calc(22px*var(--u))}
@@ -42,5 +43,5 @@ html.dk #slide::-webkit-slider-runnable-track{background:#7c8794}html.dk #slide:
 #esc[data-d=bajo] .lect .sg,#esc[data-d=bajo] .lect p{display:none}
 #esc[data-d=bajo] .lect>div{display:flex;flex-direction:column}
 #esc[data-d=bajo] .lect h3{font-size:12px}
-#esc[data-d=bajo] .lect .v{font-size:19px;line-height:1.1}#esc[data-d=bajo] .cm .v{font-size:22px}
+#esc[data-d=bajo] .lect .v{font-size:19px;line-height:1.1}#esc[data-d=bajo] .ce .v{font-size:17.5px;line-height:1.2}#esc[data-d=bajo] .cm .v{font-size:22px}
 #esc[data-d=bajo] .ctl{padding:4px 8px}#esc[data-d=bajo] .ctl label{font-size:13px}#esc[data-d=bajo] .ctl>div{gap:2px}

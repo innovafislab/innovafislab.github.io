@@ -124,7 +124,7 @@
   // de pie: el calibre, en vertical y entero; al lado, ampliados, los dos sitios en que se lee
   function alto(m) {
     var K = Math.min((H - 2 * m) / 271.4, W * .43 / 67.4), X = m + 39.8 * K, Y = m + 14.2 * K, xc = X + 27.9 * K + 10, wc = W - m - xc, u = lim(wc / 176, .9, 1.4), hm;
-    esc.dataset.d = "alto"; esc.style.setProperty("--u", u); $("ctl").style.bottom = ""; caja("lect", xc, m, wc, 0); caja("ctl", xc, 0, wc, 0); ["sA", "sB"].forEach(function (i) { $(i).style.height = "0px"; }); textos();
+    esc.dataset.d = "alto"; esc.style.setProperty("--u", u); $("ctl").style.bottom = ""; caja("lect", xc, m, wc, 0); caja("ctl", xc, 0, wc, 0); ["sA", "sB"].forEach(function (i) { $(i).style.height = "0px"; }); reserva();
     hm = lim((H - 2 * m - 10 - $("lect").offsetHeight - $("ctl").offsetHeight) / 2, 70, wc * .86);
     return { m: "alto", giro: 90, K: K, X: X, Y: Y, mini: { w: wc, h: hm }, l: [xc, m, wc, 0], u: u, c: [xc, 0, wc, 0] };
   }
@@ -134,7 +134,7 @@
     if (H > 1.12 * W) D = alto(m); else if (H < 300) D = bajo(m); else { a = ancho(m); b = medio(m); D = b.v.k * 1.0 > a.v.k * 1.12 ? b : a; }
     esc.dataset.d = D.m; esc.style.setProperty("--u", D.u); caja("lect", D.l[0], D.l[1], D.l[2], D.l[3]); caja("ctl", D.c[0], D.c[1], D.c[2], D.c[3]);
     if (D.mini) { ["sA", "sB"].forEach(function (i) { $(i).style.height = D.mini.h + "px"; }); $("ctl").style.top = "auto"; $("ctl").style.bottom = m + "px"; }
-    if (!D.mini) $("ctl").style.bottom = "";
+    if (!D.mini) { $("ctl").style.bottom = ""; reserva(); }
     set(svg, { viewBox: "0 0 " + W + " " + H }); set(mesa, { width: W, height: H });
     gen.setAttribute("transform", "translate(" + D.X.toFixed(2) + " " + D.Y.toFixed(2) + ")" + (D.giro ? " rotate(90)" : "") + " scale(" + D.K.toFixed(4) + ")");
     // el grano del laminado cubre toda la mesa
@@ -184,8 +184,14 @@
     } else { marco(1); marco(2); }
     textos();
   }
-  function textos() {
-    var r = split(tgt === null ? parseFloat($("slide").value) : tgt), nl = fmt(r.k / 2, r.k % 2 ? 1 : 0), tD = fmt(r.d, 2) + "\u00a0mm"; $("rInt").textContent = r.e + "\u00a0mm"; $("rDec").textContent = tD;
+  // cada explicación reserva el alto de su texto más largo: al cambiar la medida, nada se mueve
+  function reserva() {
+    var P = ["rIntTxt", "rDecTxt"].map($), mx = [0, 0]; P.forEach(function (p) { p.style.minHeight = ""; });
+    [23, 23.65, 49.95].forEach(function (v) { textos(split(v)); P.forEach(function (p, i) { mx[i] = Math.max(mx[i], p.offsetHeight); }); });
+    P.forEach(function (p, i) { p.style.minHeight = mx[i] + "px"; }); textos();
+  }
+  function textos(q) {
+    var r = q || split(tgt === null ? parseFloat($("slide").value) : tgt), nl = fmt(r.k / 2, r.k % 2 ? 1 : 0), tD = fmt(r.d, 2) + "\u00a0mm"; $("rInt").textContent = fmt(r.e / 10, 1) + "\u00a0cm\u00a0= " + r.e + "\u00a0mm"; $("rDec").textContent = tD;
     $("rIntTxt").textContent = r.k ? (EN() ? "Last line of the main scale to the left of the vernier zero." : "Última raya de la regla a la izquierda del cero del nonio.") : (EN() ? "Line of the main scale that matches the vernier zero." : "Raya de la regla que coincide con el cero del nonio.");
     $("rDecTxt").textContent = EN() ? "Line " + nl + " of the vernier matches: " + nl + (r.k === 2 ? "\u00a0tenth" : "\u00a0tenths") + " = " + tD + "." : "Coincide la raya " + nl + " del nonio: " + nl + (r.k === 2 ? "\u00a0décima" : "\u00a0décimas") + " = " + tD + ".";
     $("rTot").innerHTML = '<span class="az">' + r.e + '</span><span class="rj">' + fmt(r.d, 2).slice(1) + "</span>\u00a0mm";
