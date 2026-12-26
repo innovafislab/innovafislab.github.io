@@ -129,7 +129,7 @@ const sg=String.fromCharCode(8196,8202),ancla=i=>'00000000-0000-4000-8000-'+Stri
 for(const c of['Practicas','Laboratorios']){const d=dir(S+'SitePages/'+c,'Folder');if(!(await g(d+'?$select=Exists')).Exists)await p('/_api/web/folders',{ServerRelativeUrl:S+'SitePages/'+c});await permiso(d+'/ListItemAllFields')}
 // el índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene la suya, con la misma fila arriba. (Saltar a un punto de la página entera no vale: las galerías se cargan al llegar a ellas y, según lo ancha que sea la pantalla, se acaba en otro laboratorio)
 const nomb=b=>corto[b]||b,arch=b=>'Laboratorios/'+nomb(b).normalize('NFD').replace(/[\u0300-\u036f()]/g,'').replace(/ /g,'-')+'.aspx',suyo=b=>B+'/SitePages/'+arch(b)+'?env=Embedded',
- indice=yo=>'<p><span class="fontSizeMedium">'+[['Todos',PR],...D.map(([b])=>[nomb(b),suyo(b)])].map(([t,u])=>{const x=e(t).replace(/ /g,'&nbsp;');return t===yo?'<strong>'+x+'</strong>':'<a href="'+u+'">'+x+'</a>'}).join('&nbsp;&nbsp;&nbsp; ')+'</span></p>',
+ indice=yo=>'<p><span class="fontSizeMediumPlus">'+[['Todos',PR],...D.map(([b])=>[nomb(b),suyo(b)])].map(([t,u])=>{const x=e(t).replace(/ /g,'&nbsp;');return t===yo?'<strong>'+x+'</strong>':'<a href="'+u+'">'+x+'</a>'}).join('&nbsp;&nbsp;&nbsp; ')+'</span></p>',
  alto=ps=>Math.ceil(ps.length/5)*246+52; // lo que va a ocupar cada galería, con cinco tarjetas por fila: SharePoint guarda ese hueco mientras carga
 const ya=(await g(PL+'/items?$select=Id,Title,FileRef&$top=2000')).value;let paginas=0;
 for(const q of V){const r='Practicas/'+q.id+'.aspx',x=ya.find(x=>x.FileRef===S+'SitePages/'+r);if(x&&x.Title===q.n&&!rehacer)continue;
