@@ -1,4 +1,6 @@
 /* ================= ligero, claro y siempre igual de nítido: ajustes de las prácticas de Cuántica sobre el motor común ================= */
+// el idioma: con cua_lng.js, español o inglés; sin él (otra página que use estos módulos), siempre en español
+const LNGU=typeof LNG==='undefined'?{en:()=>false,t:a=>a,d:q=>q,es:(e,a)=>a?e.getAttribute(a):e.textContent,mas(){},ya(){},ini(){},guias:[],cambio:[]}:LNG;
 // No cambia el código común: retoca, antes de que se compilen, los materiales y las funciones que el motor deja a la vista
 // CUSA: la sala, la misma que en af/motor/eng.js: sus esquinas (a, b; la pared queda 11 cm detrás de la mesa) y el punto desde el que se calculó su vista (c)
 // cuOsc: al apagar la luz, lo blanco del laboratorio (la mesa y la pared) se queda en un gris oscuro sin color; si no, siendo tan grande, compite con lo que brilla en el montaje. k: cuánto se oscurece además de lo que baja la luz

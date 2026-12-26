@@ -63,7 +63,9 @@ function descarga(){ya();D.pb=1;SON.boton(PSO.amp());sig()}
 function setP(p){if(p===S.p){ya();return}ya();if(!document.hidden&&window.__draw!==false){if(CUM.ya)MANO.carga();if(MANO.lista||MANO.viene){cambia(p);return}}deGolpe(p)}
 function deGolpe(p){S.p=p;S.tr=0;D.ov=0;D.vo=null;D.T=TAK();D.vt=0;for(const [g,t,s] of[[PSO.fue(),0,1],[PSO.fue(),.13,0],[PSO.caj(),.27,p],[PSO.m(1),.42,0]])SON.clavija(g,t,s);LUCES.a();fis(.02);D.tm=0;sig()}
 //@@FILE cambio.js
-function applyState(){D.T=TAK();D.vt=0;D.vo=null;fis(2.5);D.vt=LAB.ka*prad(D.T);D.vo=null;fis(.02);D.A={};lee();giros(0);luzL(true);wSync();const e=$('#tamb');if(e)e.textContent=LAB.ta.toFixed(1).replace('.',',');invalidate()}
+function applyState(){D.T=TAK();D.vt=0;D.vo=null;fis(2.5);D.vt=LAB.ka*prad(D.T);D.vo=null;fis(.02);D.A={};lee();giros(0);luzL(true);wSync();ponTa();invalidate()}
+function ponTa(){const e=$('#tamb');if(e)e.textContent=LAB.ta.toFixed(1).replace('.',LNGU.t(',','.'))} // la temperatura del laboratorio, en la guía
+LNGU.guias.push(ponTa);
 function reinicio(){ya();const p=S.p;S=initState();if(p!==S.p)LUCES.a();D.tm=0;applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('r0',.15,.18)&&n('rc',.005,.03)&&n('ta',20,25)&&n('cr',1e-12,1.3e-12)&&n('ka',1.6e-4,2e-4)&&n('r1',98,102)&&n('g1',.99,1.01)&&n('g2',.99,1.01)&&n('g3',.99,1.01)&&n('of',-1e-3,1e-3)))return;const f=(v,a,b,d)=>isFinite(+v)&&v!==null?cl(+v,a,b):d,e=(v,b,d)=>Math.round(f(v,0,b,d)),o=initState(),L=(a,g)=>Array.isArray(a)?a:g;
  LAB={};for(const k of['r0','rc','ta','cr','ka','r1','g1','g2','g3','of'])LAB[k]=+x[k];S={p:s.p?1:0,k:o.k.map((d,i)=>f(L(s.k,[])[i],0,FUE.max,d)),fe:s.fe===0?0:1,ae:s.ae===0?0:1,tr:0,mo:s.mo?1:0,ze:f(s.ze,-ZR,ZR,0),ga:e(s.ga,5,3),ta:e(s.ta,4,3),on:o.on.map((d,i)=>L(s.on,o.on)[i]?1:0),d:o.d.map((q,i)=>q.map((d,j)=>e(L(L(s.d,[])[i],[])[j],PDI.length-1,d)))}}
@@ -108,3 +110,4 @@ mcSl(()=>({l:()=>'Fuente',n:'Mando de la fuente',a:0,b:FUE.max,s:.01,f:.01,g:KNB
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,D,M1,M2,M3,PDI,pdi,FUE,AMP,BAN,TER,LAM,CAJ,RES,setK,setN,setC,setM,setP,rearma,fis,lee,luzL,wSync,GOL,CBC,CLV,lay:LAY,XT,XL,YAX,LAB:()=>LAB,S:()=>S,rfil,MANO,MT:()=>MT,DIAL0,AG};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;
+queueMicrotask(()=>LNGU.ini()); // cuando todo está en su sitio, la app en el idioma elegido (cua_lng.js)

@@ -1,0 +1,36 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the Bohr magneton, <i>μ</i><sub>B</sub>, with the Zeeman effect. The red line of cadmium, seen with a Fabry-Perot interferometer, forms rings; in a magnetic field each ring splits into three, further apart the stronger the field. That splitting is measured with five values of the field, <i>B</i>, and <i>μ</i><sub>B</sub> is obtained from how it grows with the field.</p>
+<h2>Theory</h2>
+<p>In each triplet, the energy of the light of the central ring does not change with the field, and that of the other two moves away from it</p>
+<div class="eq" data-tex="\Delta E=\mu_B\,B" aria-label="Delta E equals mu sub B times B">Δ<i>E</i> = <i>μ</i><sub>B</sub><i>B</i></div>
+<p>The difference in frequency between the light of the central ring and that of one of its neighbours comes from the radii of the rings:</p>
+<div class="eq" data-tex="\Delta\nu=\dfrac{c}{2\mu t}\,\dfrac{\delta}{\Delta}" aria-label="Delta nu equals c over two mu t, times delta over Delta">Δ<i>ν</i> = (<i>c</i>/2<i>μt</i>)·(<i>δ</i>/Δ)</div>
+<p>where <i>c</i> is the speed of light, and <i>t</i> and <i>μ</i>, the thickness and the refractive index of the quartz plate of the interferometer. Δ is the mean of the differences between the squares of the radii of the same ring in two consecutive orders,</p>
+<div class="eq" data-tex="\Delta_{a}^{p+1,p}=r_{p+1,a}^{2}-r_{p,a}^{2}" aria-label="Delta sub a, of the orders p plus one and p, equals r sub p plus one a squared minus r sub p a squared">Δ = <i>r</i><sub>p+1,a</sub>² − <i>r</i><sub>p,a</sub>²</div>
+<p>and <i>δ</i>, the mean of the differences between two rings of the same order:</p>
+<div class="eq" data-tex="\delta_{a,b}^{p}=\left|r_{p,a}^{2}-r_{p,b}^{2}\right|" aria-label="delta equals the absolute value of r sub p a squared minus r sub p b squared"><i>δ</i> = |<i>r</i><sub>p,a</sub>² − <i>r</i><sub>p,b</sub>²|</div>
+<p>Here <i>p</i> numbers the triplets from the centre, <i>r</i><sub>p,a</sub> is the radius of the central ring of triplet <i>p</i>, and <i>r</i><sub>p,b</sub>, that of one of its two neighbours.</p>
+<h2>What to do</h2>
+<p>Everything is set up and switched on: the cadmium lamp, between the pole pieces of the magnet; the camera picks up the rings and the computer shows them. In the laboratory, do not bring iron objects or watches close to the magnet.</p>
+<p><b>Field.</b> It is changed by moving the pole pieces apart or closer together. Turn the handwheel of the magnet, or use «Magnet», to five different positions. Read each one on the vernier scale, which the small window shows close up, and obtain <i>B</i> with the calibration curve. Below about 40&nbsp;mm it is hard to tell which triplet each ring belongs to, and above about 51&nbsp;mm the three of each triplet almost merge.</p>
+<p><b>Radii.</b> At each position, press «Measure rings» to see the image of the camera with a measuring circle. Drag its cross until the circle is concentric with the rings. Then take the circle to each ring, by dragging it or tapping the image, and refine it with − and +.</p>
+<p>Measure the first four complete triplets from the centre, <i>p</i> = 1 to 4: in each one, the central ring, <i>r</i><sub>p,a</sub>, and one of its neighbours, <i>r</i><sub>p,b</sub>, always the outer one or always the inner one. If the fourth triplet is cut off, adjust the circle with the arcs at the sides. «See the setup» goes back to the laboratory.</p>
+<p><b>Polariser.</b> It is used to know which ring is which. «Insert polariser» places it on the bench; turn it by its lever, or with «Polariser»: at 0° only the two side rings of each triplet are seen, and at 90°, only the central one.</p>
+<p><b>Result.</b> For each field work out the Δ and the <i>δ</i>, their means, Δ<i>ν</i> and Δ<i>E</i> = <i>h</i>Δ<i>ν</i>, with <i>h</i> the Planck constant. Fit the straight line Δ<i>E</i> = <i>aB</i> + <i>b</i> and, from it, obtain <i>μ</i><sub>B</sub> with its error.</p>
+<h2>Table of the worksheet <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th>Rings</th><th><i>d</i><sub>1</sub></th><th>…</th><th><i>d</i><sub>5</sub></th></tr><tr><td><i>r</i><sub>4,a</sub> ± <i>ε</i><sub>r</sub> (m)</td><td></td><td></td><td></td></tr><tr><td><i>r</i><sub>4,b</sub> ± <i>ε</i><sub>r</sub> (m)</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td><i>r</i><sub>1,b</sub> ± <i>ε</i><sub>r</sub> (m)</td><td></td><td></td><td></td></tr></table>
+<p>where <i>d</i><sub>1</sub> to <i>d</i><sub>5</sub> are the five positions of the magnet.</p>
+<h2>Data and errors</h2>
+<p><i>t</i> = 3&nbsp;mm and <i>μ</i> = 1.456: thickness and refractive index of the quartz plate.</p>
+<p><i>c</i>&nbsp;=&nbsp;2.998·10<sup>8</sup>&nbsp;m/s; <i>h</i>&nbsp;=&nbsp;6.626·10<sup>−34</sup>&nbsp;J·s.</p>
+<p>The position is read on the scale of the magnet, whose vernier resolves 0.1&nbsp;mm: that is its error.</p>
+<p><i>B</i> is read on the calibration curve. Its error is how much <i>B</i> changes on the curve when the position is moved by 0.1&nbsp;mm.</p>
+<svg id="calTh" role="button" tabindex="0" aria-label="Calibration curve of the magnet. Tap it to see it enlarged."></svg>
+<p><button class="calb" id="calBtn" type="button">See the curve enlarged</button></p>
+<p><i>r</i> is read on the program of the camera, in millimetres and with two decimals. The ring has a certain width: take as the error <i>ε</i><sub>r</sub> how far you can move the circle without it ceasing to be centred on the ring.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. The image of the rings, the scale and the curve can also be enlarged. The orange button shows the field between the pole pieces and the path of the light.</p>
+<p>«Show help», the speech bubble with a question mark, explains what each thing is for in this experiment. Just point at it, or tap it on a phone.</p>
+<p class="note">Twin of the experiment: the rings are calculated with the quartz plate of the interferometer (3 mm, 90 % mirrored) and the field, with the calibration curve of the magnet; everything is at its real size · CC BY-NC-SA 4.0</p>
+</template>

@@ -109,3 +109,4 @@ mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IP+'<span>Ver la pan
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,LUCES,GOL,D,MED,VL,PAN,LAS,PLE,POR,PLH,PLT_,LEH,LET,MCH,uP,HZ,setA,setK,setP,setPar,setOn,setLz,centre,orders,haz,wSync,luzSala,XE,XB,YAX,TAP,PARES,REDES,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({scr:1});for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;for(let k=0;k<4;k++)dclPon({['m'+k]:()=>kPl()===k});
+queueMicrotask(()=>LNGU.ini()); // cuando todo está en su sitio, la app en el idioma elegido (cua_lng.js)
