@@ -123,5 +123,5 @@ DEDO.H.scale.x*=-1;DEDO.mt.color=lin('#c8967c');
 for(const m of MATS){const c={cna:'#b0aea9',osb:'#cbc6b8',osp:'#c3beaf'}[(m.userData.o||{}).id];if(c)m.color.copy(lin(c))}
 SOMC.pon([supC(ZCN,-.40,.80,ZHC,.140),SOMC.mesa(-.10,.50,-.1925,.0095),SOMC.mesa(-.03,.03,RGZ,RGZ+RGW,RGH,'#ecece9')]);
 // la del dinamómetro, que se corre con él al cambiar la tensión: aquí, con 20 N. SDY: sus capas, en el tablero y en la regla
-const TDY=20,SDY=(()=>{const X=XF+DT.g+TDY*.001;for(const [a,b,r] of DYN.tapa)SOMC.apunta([[X+a,YE,0],[X+b,YE,0]],r,null);return SOMC.pon([SOMC.mesa(.20,.98,-.1925,ZF-.0010),Object.assign(SOMC.mesa(.20,.98,RGZ,RGZ+RGW,RGH,'#ecece9'),{rec:[RG0,RG0+1]})],{h:[.06,.08],R:.17,dl:.005,paso:.002,f:5})})();
+const TDY=20,SDY=(()=>{const X=XF+DT.g+TDY*.001;for(const [a,b,r] of DYN.tapa)SOMC.apunta([[X+a,YE,0],[X+b,YE,0]],r,null);return SOMC.pon([SOMC.mesa(.20,.98,-.1925,ZF-.0010),Object.assign(SOMC.mesa(.20,.98,RGZ,RGZ+RGW,RGH,'#ecece9'),{rec:[RG0,RG0+1]})],{h:[.06,.08],R:.17,dl:.12,paso:.002,f:5})})();
 mesaLisa();limpiaF();reflejoLigero();alcance();
