@@ -220,7 +220,7 @@
       "accept": "application/json;odata=nometadata",
       "content-type": "application/json;odata=nometadata"
      },
-     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Vistas\",\"FieldValue\":\"@{replace(string(body('Numeros')),'\"','')}\"},{\"FieldName\":\"Fallos\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":true}"
+     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Vistas\",\"FieldValue\":\"@{replace(string(body('Numeros')),decodeUriComponent('%22'),'')}\"},{\"FieldName\":\"Fallos\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":true}"
     },
     "authentication": "@parameters('$authentication')"
    }
