@@ -1475,5 +1475,28 @@
    2720
   ],
   "corner": "TR"
+ },
+ "cua-dif-osc": {
+  "file": "app-cua-difraccion-electrones.html",
+  "h4": "Difracción de electrones",
+  "name": "cua-difraccion-electrones-oscuras",
+  "lab": "cuantica",
+  "view": [
+   -0.125,
+   0.47,
+   0.7,
+   0.035,
+   0.092,
+   0.075
+  ],
+  "js": "__app.setAug(true);__app.S().lz=0;for(let i=0;i<120;i++)__app.paso(.03,0);window.__frz=true;",
+  "wait": 700,
+  "crop": [
+   60,
+   235,
+   2720
+  ],
+  "corner": "TL",
+  "solo": "portada: no va en la tarjeta de laboratorios.html"
  }
 }
