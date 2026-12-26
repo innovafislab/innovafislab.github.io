@@ -1,0 +1,293 @@
+{
+ "_": "La tarea «Avisar de cambios en las fichas» de Power Automate (la explicación, en gen.py): se ejecuta cada hora y este es su único paso, un ámbito. No lleva ninguna clave. CORREO es la dirección del coordinador, y las conexiones con SharePoint y con Outlook son las de su cuenta.",
+ "type": "Scope",
+ "actions": {
+  "Memoria": {
+   "runAfter": {},
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+     "parameters/method": "GET",
+     "parameters/uri": "_api/web/lists/getbytitle('Avisos de las fichas')/items(1)?$select=Vistas,Fallos",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata"
+     }
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Actividad": {
+   "runAfter": {
+    "Memoria": [
+     "Succeeded"
+    ]
+   },
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc-my.sharepoint.com/personal/javier_used_urjc_es",
+     "parameters/method": "GET",
+     "parameters/uri": "_api/v2.1/drive/items/01KRGROJRJ7LHRXH4R25GLWOYXWJJRNEVO/activities?$top=200&$expand=driveItem($select=id,name,webUrl,file,folder)",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata"
+     }
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Recientes": {
+   "runAfter": {
+    "Actividad": [
+     "Succeeded"
+    ]
+   },
+   "type": "Query",
+   "inputs": {
+    "from": "@body('Actividad')?['value']",
+    "where": "@greater(item()?['activityDateTime'],addDays(utcNow(),-6))"
+   }
+  },
+  "Numeros": {
+   "runAfter": {
+    "Recientes": [
+     "Succeeded"
+    ]
+   },
+   "type": "Select",
+   "inputs": {
+    "from": "@body('Recientes')",
+    "select": "@item()?['id']"
+   }
+  },
+  "Nuevas": {
+   "runAfter": {
+    "Numeros": [
+     "Succeeded"
+    ]
+   },
+   "type": "Query",
+   "inputs": {
+    "from": "@body('Recientes')",
+    "where": "@and(not(contains(coalesce(body('Memoria')?['Vistas'],''),item()?['id'])),or(not(equals(item()?['delete'],null)),and(or(endsWith(toLower(coalesce(item()?['driveItem']?['name'],'')),'.docx'),endsWith(toLower(coalesce(item()?['driveItem']?['name'],'')),'.doc'),endsWith(toLower(coalesce(item()?['driveItem']?['name'],'')),'.pdf')),not(equals(if(not(equals(item()?['delete'],null)),'delete',if(not(equals(item()?['create'],null)),'create',if(not(equals(item()?['rename'],null)),'rename',if(not(equals(item()?['move'],null)),'move',if(not(equals(item()?['restore'],null)),'restore',if(not(equals(item()?['edit'],null)),'edit','')))))),'')))))"
+   }
+  },
+  "Datos": {
+   "runAfter": {
+    "Nuevas": [
+     "Succeeded"
+    ]
+   },
+   "type": "Select",
+   "inputs": {
+    "from": "@body('Nuevas')",
+    "select": {
+     "clave": "@concat(if(not(equals(item()?['delete'],null)),'delete',if(not(equals(item()?['create'],null)),'create',if(not(equals(item()?['rename'],null)),'rename',if(not(equals(item()?['move'],null)),'move',if(not(equals(item()?['restore'],null)),'restore',if(not(equals(item()?['edit'],null)),'edit','')))))),'|',coalesce(item()?['delete']?['resourceName'],item()?['driveItem']?['name'],''),'|',item()?['actor']?['user']?['email'])",
+     "nombre": "@replace(replace(coalesce(item()?['delete']?['resourceName'],item()?['driveItem']?['name'],''),'&','&amp;'),'<','&lt;')",
+     "asunto": "@if(not(equals(item()?['delete'],null)),'Han borrado',if(not(equals(item()?['create'],null)),'Ficha nueva',if(not(equals(item()?['rename'],null)),'Una ficha ha cambiado de nombre',if(not(equals(item()?['move'],null)),'Han movido una ficha',if(not(equals(item()?['restore'],null)),'Han recuperado una ficha','Ha cambiado una ficha')))))",
+     "texto": "@concat('<p style=\"margin:0 0 24px 0\"><b style=\"font-size:17px\">',replace(replace(coalesce(item()?['delete']?['resourceName'],item()?['driveItem']?['name'],''),'&','&amp;'),'<','&lt;'),'</b><br><span style=\"color:#6b7c8f\">',replace(replace(join(if(not(equals(item()?['delete'],null)),skip(split(last(split(coalesce(item()?['driveItem']?['webUrl'],''),'/Documents/')),'/'),1),take(skip(split(last(split(coalesce(item()?['driveItem']?['webUrl'],''),'/Documents/')),'/'),1),max(0,sub(length(split(last(split(coalesce(item()?['driveItem']?['webUrl'],''),'/Documents/')),'/')),2)))),' › '),'&','&amp;'),'<','&lt;'),'</span><br>',if(not(equals(item()?['delete'],null)),'Lo ha borrado ',if(not(equals(item()?['create'],null)),'La ha añadido ',if(not(equals(item()?['rename'],null)),concat('Antes se llamaba «',item()?['rename']?['oldName'],'». Le ha cambiado el nombre '),if(not(equals(item()?['move'],null)),'La ha movido ',if(not(equals(item()?['restore'],null)),'La ha recuperado ','La ha cambiado '))))),coalesce(item()?['actor']?['user']?['displayName'],'alguien sin identificar'),', el ',convertFromUtc(item()?['activityDateTime'],'Romance Standard Time','d/M'),' a las ',convertFromUtc(item()?['activityDateTime'],'Romance Standard Time','HH:mm'),'.',if(not(equals(item()?['delete'],null)),'<br>Se puede recuperar de la papelera del OneDrive de Javier.',concat('<br><a href=\"https://urjc-my.sharepoint.com/personal/javier_used_urjc_es/_layouts/15/Doc.aspx?sourcedoc=',uriComponent(concat('/personal/javier_used_urjc_es/Documents/',last(split(coalesce(item()?['driveItem']?['webUrl'],''),'/Documents/')))),'&action=view\">Ver la ficha</a>',if(not(equals(item()?['edit'],null)),concat(' &nbsp;·&nbsp; <a href=\"https://urjc-my.sharepoint.com/personal/javier_used_urjc_es/_layouts/15/Versions.aspx?FileName=',uriComponent(concat('/personal/javier_used_urjc_es/Documents/',last(split(coalesce(item()?['driveItem']?['webUrl'],''),'/Documents/')))),'\">Versiones anteriores</a>'),''))),'</p>')"
+    }
+   }
+  },
+  "Claves": {
+   "runAfter": {
+    "Datos": [
+     "Succeeded"
+    ]
+   },
+   "type": "Select",
+   "inputs": {
+    "from": "@body('Datos')",
+    "select": "@item()?['clave']"
+   }
+  },
+  "Lineas": {
+   "runAfter": {
+    "Claves": [
+     "Succeeded"
+    ]
+   },
+   "type": "Select",
+   "inputs": {
+    "from": "@range(0,length(body('Datos')))",
+    "select": "@if(contains(take(body('Claves'),item()),body('Claves')?[item()]),'',body('Datos')?[item()]?['texto'])"
+   }
+  },
+  "Avisos": {
+   "runAfter": {
+    "Lineas": [
+     "Succeeded"
+    ]
+   },
+   "type": "Query",
+   "inputs": {
+    "from": "@body('Lineas')",
+    "where": "@not(equals(item(),''))"
+   }
+  },
+  "Asunto": {
+   "runAfter": {
+    "Avisos": [
+     "Succeeded"
+    ]
+   },
+   "type": "Compose",
+   "inputs": "@if(equals(length(body('Avisos')),1),concat(body('Datos')?[0]?['asunto'],': ',body('Datos')?[0]?['nombre']),concat('Fichas: ',string(length(body('Avisos'))),' cambios'))"
+  },
+  "Cuerpo": {
+   "runAfter": {
+    "Asunto": [
+     "Succeeded"
+    ]
+   },
+   "type": "Compose",
+   "inputs": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.5;color:#17324d\">',join(body('Avisos'),''),'<p style=\"margin:30px 0 0 0;color:#4a5b6c;font-size:15px\">La web de los alumnos sigue igual que estaba. Para que tenga este cambio, dile a Claude «súbela».<br>En la lista de versiones anteriores las horas salen con 9 horas menos.</p></div>')"
+  },
+  "Si_hay_algo": {
+   "runAfter": {
+    "Cuerpo": [
+     "Succeeded"
+    ]
+   },
+   "type": "If",
+   "expression": {
+    "and": [
+     {
+      "greater": [
+       "@length(body('Avisos'))",
+       0
+      ]
+     }
+    ]
+   },
+   "actions": {
+    "Correo": {
+     "runAfter": {},
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_office365",
+       "operationId": "SendEmailV2",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "parameters": {
+       "emailMessage/To": "CORREO",
+       "emailMessage/Subject": "@{outputs('Asunto')}",
+       "emailMessage/Body": "@{outputs('Cuerpo')}",
+       "emailMessage/Importance": "Normal"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   },
+   "else": {
+    "actions": {}
+   }
+  },
+  "Recordar": {
+   "runAfter": {
+    "Si_hay_algo": [
+     "Succeeded"
+    ]
+   },
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+     "parameters/method": "POST",
+     "parameters/uri": "_api/web/lists/getbytitle('Avisos de las fichas')/items(1)/ValidateUpdateListItem",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata",
+      "content-type": "application/json;odata=nometadata"
+     },
+     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Vistas\",\"FieldValue\":\"@{join(body('Numeros'),';')}\"},{\"FieldName\":\"Fallos\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":true}"
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Contar_fallo": {
+   "runAfter": {
+    "Actividad": [
+     "Failed",
+     "TimedOut"
+    ]
+   },
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+     "parameters/method": "POST",
+     "parameters/uri": "_api/web/lists/getbytitle('Avisos de las fichas')/items(1)/ValidateUpdateListItem",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata",
+      "content-type": "application/json;odata=nometadata"
+     },
+     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Fallos\",\"FieldValue\":\"@{add(int(coalesce(body('Memoria')?['Fallos'],'0')),1)}\"}],\"bNewDocumentUpdate\":true}"
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Si_van_tres": {
+   "runAfter": {
+    "Contar_fallo": [
+     "Succeeded"
+    ]
+   },
+   "type": "If",
+   "expression": {
+    "and": [
+     {
+      "equals": [
+       "@add(int(coalesce(body('Memoria')?['Fallos'],'0')),1)",
+       3
+      ]
+     }
+    ]
+   },
+   "actions": {
+    "Correo_sin_acceso": {
+     "runAfter": {},
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_office365",
+       "operationId": "SendEmailV2",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+      },
+      "parameters": {
+       "emailMessage/To": "CORREO",
+       "emailMessage/Subject": "No puedo leer la carpeta de las fichas",
+       "emailMessage/Body": "<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.5;color:#17324d\"><p>La tarea que vigila la carpeta «Fichas Laboratorio» del OneDrive de Javier lleva tres horas sin poder leerla. Puede que la hayan movido o borrado, o que ya no esté compartida contigo.</p><p>La web de los alumnos no depende de esa carpeta y sigue igual.</p></div>",
+       "emailMessage/Importance": "Normal"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   },
+   "else": {
+    "actions": {}
+   }
+  }
+ },
+ "runAfter": {}
+}
