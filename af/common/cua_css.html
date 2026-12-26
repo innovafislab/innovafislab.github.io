@@ -26,4 +26,6 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}#ay
 .sim3:has(>[role=alert])::before{content:none!important}
 html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 /* la copia oculta de cada ecuación (la que leen los lectores de pantalla) se queda dentro de la guía: si no, alarga la página y sale una segunda barra */
-.side{position:relative}.side .eq,.side .katex{position:relative}</style>
+.side{position:relative}.side .eq,.side .katex{position:relative}/* si un aparato queda debajo del panel, el panel se aclara para dejarlo ver; al llevar el puntero a él vuelve a su fondo */
+.mctl{transition:background-color .25s}.mctl .mmbtn{transition:opacity .25s}@media (hover:hover){.mctl.velo:not(:hover):not(:focus-within){background:rgba(255,255,255,.46);text-shadow:0 0 2px #fff,0 0 5px #fff}html.dk .mctl.velo:not(:hover):not(:focus-within){background:rgba(22,29,38,.46);text-shadow:0 0 2px #10161d,0 0 5px #10161d}.mctl.velo .mmbtn{text-shadow:none}.mctl.velo:not(:hover):not(:focus-within) .mmbtn{opacity:.72}}
+</style>
