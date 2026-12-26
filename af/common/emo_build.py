@@ -21,6 +21,8 @@ head = [h.replace('<title>Campo magnético de una bobina · INNOVA-FIS-LAB</titl
 assert any('<title>'+T in h for h in head)
 tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace('var N={"ampliacion": "Ampliación de Física"},l=\'ampliacion\'', 'var N='+json.dumps({LAB: LABN}, ensure_ascii=False)+',l=\''+LAB+'\'') for t in L(1244, len(B))]
 assert any("'"+T+"'" in t for t in tail) and any('"'+LAB+'"' in t for t in tail)
+# en inglés: con en.js y guia_en.html en la carpeta de la práctica (los trae en_trae.py), entra el selector ES | EN de motor/lng.js, como en motor/build.py
+EN = (D/'en.js').exists() and (D/'guia_en.html').exists()
 AUG = cfg.get('aug'); two = lambda s: '<span class="two">'+s.replace('|', '<br>')+'</span>'
 btn = '<button class="fbtn" id="vwBtn" type="button">Vista inicial</button>'+('<button class="fbtn tog" id="augBtn" type="button" aria-pressed="false">'+cfg.get('augsvg', '')+(two(AUG) if '|' in AUG else '<span>'+AUG+'</span>')+'</button>' if AUG else '')+cfg.get('btns', '')
 body = F(M2/'css.html') + ([] if not (D/'css.html').exists() else F(D/'css.html')) + [
@@ -29,7 +31,7 @@ body = F(M2/'css.html') + ([] if not (D/'css.html').exists() else F(D/'css.html'
  '<main><section class="left"><div class="card">',
  '<div class="sim3" id="v3" aria-label="'+cfg['aria']+'"><canvas id="cv"></canvas></div>',
  '<div class="ctls"><div class="ctl">'+btn+'</div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>',
- '</div><div class="mctl" id="mctl"></div></section>', '<aside class="side card" id="side">'] + F(D/'guia.html') + ['</aside></main>']
+ '</div><div class="mctl" id="mctl"></div></section>', '<aside class="side card" id="side">'] + F(D/'guia.html') + (F(D/'guia_en.html') if EN else []) + ['</aside></main>']
 # solo para la comprobación física (carpeta f): apunta las piezas; nunca en la app que se publica
 PHX = [] if not os.environ.get('PHX') else ['const PHSKIP='+json.dumps(re.findall(r'(?:function |const |,)([A-Za-z_]\w*)(?:=\([^)]*\)=>|=\w+=>|\()', '\n'.join(F(D/'a.js'))))+';']+F(C.parent/'f'/'phx.js')
 if PHX: assert len(sys.argv) > 2 and '_f_' in sys.argv[2]
@@ -65,7 +67,15 @@ def suyas(x):
     m = re.match(r'const MUE=(\{.*\});$', x)
     return x if not m else 'const MUE='+json.dumps({k: v for k, v in json.loads(m.group(1)).items() if k in U}, separators=(',', ':'))+';'
 js = [suyas(x) for x in js]
-txt = '\n'.join(head+body+L(187, 193)+js+tail); dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
+ini = L(187, 193)
+if EN:
+    k = next(i for i, l in enumerate(ini) if l.startswith('const $=')) + 1; ini = ini[:k]+F(M2/'lng.js')+F(D/'en.js')+ini[k:]
+txt = '\n'.join(head+body+ini+js+tail)
+if EN:  # la ayuda, los rótulos de la mesa y el arranque, en el idioma elegido; los módulos comunes no se tocan, porque los usan también páginas sin lng.js
+    for a, b, n in [('window.__app=Object.assign(', 'LNG.ini();\nwindow.__app=Object.assign(', 1), ('q[lng]??q.es:q,', 'q[lng]??q.es:LNG.d(q),', None), ('const r=(t,p,s,y)=>{', 'const r=(t,p,s,y)=>{t=LNG.d(t);', None)]:
+        c = txt.count(a); assert c == n or n is None and c < 2, (a, c); txt = txt.replace(a, b)
+    txt = re.sub(r'(^const mesaT=.*?FONTS\.push\(re\);)', r'\1LNG.cambio.push(re);', txt, flags=re.M)
+dst = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else W/cfg['file']
 dst.write_text(txt, encoding='utf8'); print(dst, dst.stat().st_size, 'bytes')
 # una función con el nombre de otra del motor la pisa sin avisar
 import subprocess; r = subprocess.run(['python3', str(C.parent/'emo-banco'/'dupf.py'), str(dst)], capture_output=True, text=True)

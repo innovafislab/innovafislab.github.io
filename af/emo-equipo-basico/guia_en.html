@@ -1,0 +1,62 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To learn how to use the basic equipment of the laboratory: an oscilloscope, a function generator, a direct voltage source and a multimeter. The period and the voltage of an alternating signal are measured with the oscilloscope, and compared with what the generator and the multimeter show.</p>
+<h2>Theory</h2>
+<p class="pp pp1 pp2">The generator gives a sinusoidal alternating voltage and the oscilloscope draws it: horizontally, the time; vertically, the voltage. Each square of the screen is one division, and it is worth what its knob says: TIEMPO/DIV (time/div) horizontally and VOLTIOS/DIV (volts/div) vertically.</p>
+<div class="pp pp1">
+<p>The period <i>T</i> is the time the signal takes to repeat itself. It is used to work out the frequency <i>f</i>:</p>
+<div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div>
+</div>
+<div class="pp pp2">
+<p>The peak-to-peak voltage <i>V</i><sub>PP</sub> is the one between the minimum and the maximum of the wave. The peak voltage <i>V</i><sub>P</sub>, from the centre to the maximum, is half of it:</p>
+<div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P equals V sub P P over two"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div>
+<p>The rms voltage <i>V</i><sub>ef</sub> is the one a multimeter measures in alternating current. If the signal is sinusoidal, it satisfies</p>
+<div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P equals square root of two times V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div>
+</div>
+<div class="pp pp3">
+<p>The source has three independent direct voltage outputs. Those at the sides, <i>A</i> and <i>B</i>, are controlled from 0 to 20&nbsp;V with two knobs, a coarse one and a fine one. The central one is fixed, at about 5&nbsp;V.</p>
+<p>Its screen shows the voltage of <i>A</i>, on the left, and that of <i>B</i>, on the right. The button on each side switches from the voltage, in volts, to the current, in milliamperes.</p>
+</div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p>The setup is already made and switched on: the output of the generator, at 50&nbsp;Hz, is connected to channel I of the oscilloscope and to the multimeter. To find out what a control is and what it is for, point at it (on a phone, tap it): the help, which is on at the start, tells you.</p>
+<p><b>Part I: frequency.</b> With the slider of the time per division (at the start, «5&nbsp;ms/div»), choose the scale on which one period takes up as much of the screen as possible without leaving it. Double-click on the screen, or press «Enlarge screen», and, with «Position ↔», take a point where the wave crosses the central line to a vertical line of the grid. Count the divisions until the wave repeats itself and multiply them by what each one is worth.</p>
+<p>Repeat the measurement with 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> and 10<sup>4</sup>&nbsp;Hz. Each time «<i>f</i>&nbsp;÷&nbsp;10» and «<i>f</i>&nbsp;×&nbsp;10» are pressed, the frequency is divided or multiplied by 10; «Frequency» adjusts it. The screen of the generator shows its value.</p>
+<p><b>Result.</b> Work out each frequency with its error and compare it with the one shown by the generator.</p>
+</div>
+<div class="pp pp2">
+<p>The setup is the same. The generator now gives 100&nbsp;Hz, with «Amplitude» at its maximum.</p>
+<p><b>Part II: voltage.</b> With the slider of the volts per division, choose the scale on which the wave takes up as much of the screen as possible without leaving it. Double-click on the screen, or press «Enlarge screen». With «Position ↕», take the minima to a horizontal line of the grid and, with «Position ↔», a maximum to the central vertical line, which has finer marks. Count the divisions between the minimum and the maximum and multiply them by what each one is worth.</p>
+<p>Repeat the measurement with «Amplitude» at the centre; with «Amplitude» at the centre and one «−20&nbsp;dB» button pressed, which divides the signal by 10; and with «Amplitude» at its maximum and both buttons pressed.</p>
+<p><b>Result.</b> Work out <i>V</i><sub>P</sub> and <i>V</i><sub>ef</sub> with their errors and compare <i>V</i><sub>ef</sub> with what the multimeter reads in each case.</p>
+</div>
+<div class="pp pp3">
+<p>The multimeter is now connected to output <i>B</i> of the source and measures direct voltage. This part has no table: it is for learning how to use the source.</p>
+<p><b>Part III: source.</b> Before connecting a circuit to a source, its voltage has to be lowered to the minimum, and then it is raised to the one needed. Press «Switch off outputs», lower «<i>B</i>&nbsp;coarse» to the minimum and press «Switch on outputs». Raise «<i>B</i>&nbsp;coarse» until it is close to 5&nbsp;V and adjust with «<i>B</i>&nbsp;fine» until the multimeter reads 5.00&nbsp;V.</p>
+<p>Try other voltages and compare what the source and the multimeter read. «Source&nbsp;B in mA» shows the current: it is almost zero, because the resistance of the multimeter is very large.</p>
+</div>
+<div class="pp pp1 pp2">
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+</div>
+<table class="pp pp1"><tr><th>Generator (Hz)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>100</td><td></td><td></td></tr><tr><td>500</td><td></td><td></td></tr><tr><td>10<sup>3</sup></td><td></td><td></td></tr><tr><td>5·10<sup>3</sup></td><td></td><td></td></tr><tr><td>10<sup>4</sup></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th>Generator</th><th><i>V</i><sub>PP</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>P</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>Maximum</td><td></td><td></td><td></td></tr><tr><td>Centre</td><td></td><td></td><td></td></tr><tr><td>Centre, one button</td><td></td><td></td><td></td></tr><tr><td>Maximum, both</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<div class="pp pp1">
+<p><b>Period.</b> It is read on the screen of the oscilloscope. The central line has five marks in each division, so the error of the reading is 0.2 divisions multiplied by what each one is worth. With 2&nbsp;ms per division, for example, it is 0.4&nbsp;ms.</p>
+<p><b>Frequency of the generator.</b> Its error is one unit of the last digit of its screen.</p>
+</div>
+<div class="pp pp2">
+<p><b>Peak-to-peak voltage.</b> It is read on the screen of the oscilloscope. The central vertical line has five marks in each division, so the error of the reading is 0.2 divisions multiplied by what each one is worth. With 5&nbsp;V per division, for example, it is 1&nbsp;V.</p>
+<p><b>Rms voltage.</b> The one read on the multimeter has an error of one unit of its last digit. Tap the «V» button to move closer to it and turn its selector: always choose the smallest scale that can hold the reading.</p>
+</div>
+<p class="pp pp1 pp2">The two knobs of the oscilloscope have a fine adjustment, the one with the red cap. It has to be on CAL, as in the setup: if not, the scale is not worth what the knob says, and the sign &gt; appears in front in the slider.</p>
+<div class="pp pp3">
+<p><b>Voltage of the source.</b> The error of its screen is one unit of the last digit: 0.1&nbsp;V.</p>
+<p><b>Voltage on the multimeter.</b> Its error is also one unit of the last digit: on the 20&nbsp;V scale, 0.01&nbsp;V.</p>
+</div>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also those that are not needed in this experiment. All the controls can also be used on the instruments themselves: the knobs are turned by dragging them or by tapping a number on their scale, and the keys are pressed.</p>
+<p>With the AT/NORM key not pressed, the oscilloscope keeps the wave still by itself. If it is pressed, NIVEL (level) has to be turned until the wave appears, still.</p>
+<p>The help is turned off and on with the orange button, «Show help». It marks the knob, key or connector pointed at and says what it is for in the experiment. The control keeps working, so its effect is seen at the same time.</p>
+<p class="note">Twin of the experiment: time base, sensitivity, attenuators and multimeter, each with its own tolerance · CC BY-NC-SA 4.0</p>
+</template>

@@ -1,0 +1,42 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the Earth's magnetic field in the laboratory: its horizontal component and its vertical component. First a pair of Helmholtz coils is calibrated, by measuring with a Hall probe the field they create with each current. Then that field, now known, deflects a compass, and the horizontal component is obtained from how much it does so. Finally, the dip of the needle, free in a vertical plane, gives the vertical component.</p>
+<h2>Theory</h2>
+<p>The two Helmholtz coils, carrying the same current <i>I</i>, create at their centre an almost uniform horizontal field <i>B</i><sub>H</sub>, proportional to it, with a constant <i>K</i> that depends on the coils:</p>
+<div class="eq" data-tex="B_H=K\,I" aria-label="B sub H equals K times I"><i>B</i><sub>H</sub> = <i>K I</i></div>
+<p>The axis of the coils is perpendicular to the N-S direction. The compass points along the horizontal field that results from adding that of the coils and the horizontal component of the Earth's field, <sup>h</sup><i>B</i><sub>E</sub>, and it is deflected from north by an angle <i>α</i>:</p>
+<div class="eq" data-tex="\operatorname{tan}\alpha=\dfrac{B_H}{{}^{h}\!B_E}" aria-label="tangent of alpha equals B sub H over the horizontal component of B sub E">tan <i>α</i> = <i>B</i><sub>H</sub> / <sup>h</sup><i>B</i><sub>E</sub></div>
+<div class="eq" data-tex="K\,I={}^{h}\!B_E\,\operatorname{tan}\alpha" aria-label="K times I equals the horizontal component of B sub E times tangent of alpha"><i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>α</i></div>
+<p>With the needle free in the vertical N-S plane, it lines up with the Earth's field <i>B</i><sub>E</sub>, tilted by an angle <i>θ</i> with respect to the horizontal. Its vertical component <sup>v</sup><i>B</i><sub>E</sub> satisfies</p>
+<div class="eq" data-tex="{}^{v}\!B_E={}^{h}\!B_E\,\operatorname{tan}\theta" aria-label="vertical component of B sub E equals its horizontal component times tangent of theta"><sup>v</sup><i>B</i><sub>E</sub> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>θ</i></div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p>The setup is already made and switched on. The source, the ammeter and the two coils are in series; the yellow wire joins the No.&nbsp;1 terminals of the coils. The needles of the source are only a guide; the current is read on the ammeter. The Hall probe is at the centre, along the axis, and the compass waits behind.</p>
+<p><b>Part I: calibration of the coils.</b> To find out what field they create with each current, <i>B</i><sub>H</sub> is measured with the probe and <i>K</i> is obtained.</p>
+<p>Press «Switch off source» and bring the reading of the teslameter to zero with «Zero». Switch it on again and, with «Voltage» and «Fine tuning», take the current to 0.25&nbsp;A. «Current» is the limit the source does not let through: there is no need to touch it. Wait for the reading to settle and write down <i>I</i> and <i>B</i><sub>H</sub>. Repeat every 0.25&nbsp;A up to 2&nbsp;A.</p>
+<p><b>Result.</b> Plot <i>B</i><sub>H</sub> against <i>I</i>, fit the straight line by linear regression and obtain the constant <i>K</i>.</p>
+</div>
+<div class="pp pp2">
+<p><b>Part II: horizontal component.</b> The field of the coils, now known, deflects the compass; <sup>h</sup><i>B</i><sub>E</sub> is obtained from the current needed for each deflection. The source has been switched off, the probe has been removed and the compass is at the centre of the coils.</p>
+<p>N-S direction: wait for the needle to stop and turn the compass with its slider, or by dragging its foot, until the needle is at the zero of the graduated circle.</p>
+<p>Press «Switch on source»: about 0.50&nbsp;A flow and the needle is deflected to nearly 90°. Lower the current very slowly with «Voltage» until the deflection is 80° and write down <i>I</i>. Carry on in steps of 10° down to 10°; when «Voltage» reaches zero, continue with «Fine tuning».</p>
+<p>Below 0.2&nbsp;A, press «mA socket»: the ammeter resolves much more. No more than 200&nbsp;mA should go through that socket; if they do, the fuse blows and has to be changed.</p>
+<p><b>Result.</b> Plot <i>K I</i> against tan&nbsp;<i>α</i>, fit the straight line by linear regression and obtain <sup>h</sup><i>B</i><sub>E</sub>.</p>
+</div>
+<div class="pp pp3">
+<p><b>Part III: vertical component.</b> The dip of the needle relates the two components of the Earth's field and, with <sup>h</sup><i>B</i><sub>E</sub> already known, <sup>v</sup><i>B</i><sub>E</sub> is obtained.</p>
+<p>The source is off. With the compass in the N-S direction, the graduated circle has been turned until it is vertical, and the needle swings in the vertical plane. Wait for it to stop and read the angle <i>θ</i> it makes with the horizontal, which is the zero of the circle.</p>
+<p><b>Result.</b> Work out <sup>v</sup><i>B</i><sub>E</sub> and, with the two components, the Earth's field <i>B</i><sub>E</sub>. Compare them with the values expected in Madrid.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>B</i><sub>H</sub> ± <i>ε</i> (mT)</th></tr><tr><td>0.25</td><td></td></tr><tr><td>0.50</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>2.00</td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>α</i> ± <i>ε</i> (°)</th><th><i>I</i> ± <i>ε</i> (A)</th><th>tan <i>α</i></th><th><i>K I</i> (mT)</th></tr><tr><td>80</td><td></td><td></td><td></td></tr><tr><td>70</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>θ</i> ± <i>ε</i> (°)</th><th><sup>v</sup><i>B</i><sub>E</sub> ± <i>ε</i> (mT)</th><th><i>B</i><sub>E</sub> ± <i>ε</i> (mT)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>I</i> is read on the ammeter and its error is one unit of the last digit: 0.01&nbsp;A in the 10&nbsp;A socket; 0.1&nbsp;mA or 0.01&nbsp;mA in the mA socket, with the selector on 200&nbsp;mA or on 20&nbsp;mA.</p>
+<p><i>B</i><sub>H</sub> is read on the teslameter, in milliteslas: on the 20&nbsp;mT range, its error is 0.01&nbsp;mT.</p>
+<p><i>α</i> and <i>θ</i> are read on the graduated circle of the compass, which has one division every 2°: their error is 1°. The two ends of the needle should read the same.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the teslameter. The knobs of the instruments are turned by dragging them or by tapping next to them, and the source is also switched on and off with its push button. The box with the circle of the compass is enlarged with the wheel or with two fingers, and a double click makes it large. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows the current along the wires and the windings, the field of the coils, in blue, and that of the Earth, in violet.</p>
+<p class="note">Twin of the experiment: field of the coils computed turn by turn, Earth's field with its two components, and needle with inertia and friction · CC BY-NC-SA 4.0</p>
+</template>

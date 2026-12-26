@@ -1,0 +1,38 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To study how a transformer transforms the voltage and the current, and to measure its coupling coefficient <i>f</i>, which says how far it is from the ideal one. The output voltage is measured against the input voltage, the output current against the input current and, finally, the output voltage against the number of turns of the secondary.</p>
+<h2>Theory</h2>
+<p>An alternating voltage <i>V</i><sub>1</sub> applied to the primary coil, with <i>N</i><sub>1</sub> turns, creates in the iron core a changing magnetic flux, which induces in the secondary coil, with <i>N</i><sub>2</sub> turns, a voltage <i>V</i><sub>2</sub>. With <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> the currents of each coil, in the ideal transformer</p>
+<div class="eq" data-tex="V_2=\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
+<div class="eq" data-tex="I_2=\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
+<p>In the real transformer part of the magnetic flux is lost, and the two relations are written with the coupling coefficient <i>f</i>:</p>
+<div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals f times N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
+<div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals one over f, times N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
+<h2>What to do</h2>
+<div class="pp pp1">
+<p>The setup is already made and switched on. The alternating source feeds the primary, which is the coil on the left, through the rheostat and the ammeter A<sub>1</sub>. The secondary is open. A single voltmeter measures the two voltages: «Measure <i>V</i><sub>1</sub>» and «Measure <i>V</i><sub>2</sub>» move the switch of the blue box.</p>
+<p><b>Part I: voltages.</b> The voltage of the secondary is compared with that of the primary, to obtain <i>f</i> from the voltages. With <i>N</i><sub>1</sub> = 84 and <i>N</i><sub>2</sub> = 84, take <i>V</i><sub>1</sub> from 1 to 10&nbsp;V in steps of 0.5&nbsp;V: «Source» moves the black link to another tap and «Rheostat» adjusts the value. At each step write down <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub>.</p>
+<p><b>Result.</b> Plot <i>V</i><sub>2</sub> against <i>V</i><sub>1</sub> and fit the straight line <i>V</i><sub>2</sub> = <i>a&nbsp;V</i><sub>1</sub> + <i>b</i>, with its correlation coefficient <i>r</i>. Compare the fit with the equation of the real transformer and work out the coupling coefficient.</p>
+</div>
+<div class="pp pp2">
+<p><b>Part II: currents.</b> The two currents are compared, to obtain <i>f</i> in another way. The secondary is now closed with the ammeter A<sub>2</sub>, the one with the green wires, which measures <i>I</i><sub>2</sub>; A<sub>1</sub> measures <i>I</i><sub>1</sub>.</p>
+<p>With <i>N</i><sub>1</sub> = 84 and <i>N</i><sub>2</sub> = 84, change <i>I</i><sub>1</sub> with «Source» and «Rheostat», and write down <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> at the same time for about ten points. Do not go above 5&nbsp;A: the breaker of the source trips. If it trips, turn the rheostat up and press «Rearm».</p>
+<p><b>Result.</b> Plot <i>I</i><sub>2</sub> against <i>I</i><sub>1</sub> and fit the straight line <i>I</i><sub>2</sub> = <i>a′&nbsp;I</i><sub>1</sub> + <i>b′</i>, with its correlation coefficient <i>r′</i>. Work out the coupling coefficient again and compare it with the one given by the voltages.</p>
+</div>
+<div class="pp pp3">
+<p><b>Part III: number of turns.</b> With the voltage of the primary fixed, the number of turns of the secondary, which is open again, is changed, to see how its voltage changes.</p>
+<p>Set <i>N</i><sub>1</sub> = 28 with its slider, which takes the plugs to two sockets with 28 turns between them; change the voltmeter to the 2&nbsp;V∼ range (press «V» and tap the number on its selector) and take <i>V</i><sub>1</sub> to 0.2&nbsp;V with the source at 2&nbsp;V and the rheostat. Measure <i>V</i><sub>2</sub> for <i>N</i><sub>2</sub> = 14, 28, 42, 70, 84, 112 and 140 turns.</p>
+<p><b>Result.</b> Plot <i>V</i><sub>2</sub> against <i>N</i><sub>2</sub> and fit the straight line <i>V</i><sub>2</sub> = <i>a″&nbsp;N</i><sub>2</sub> + <i>b″</i>, with its correlation coefficient <i>r″</i>. Compare the slope with the one predicted by the equation of the transformer.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>1.0</td><td></td></tr><tr><td>1.5</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10.0</td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>I</i><sub>1</sub> ± <i>ε</i> (A)</th><th><i>I</i><sub>2</sub> ± <i>ε</i> (A)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>28</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>V</i><sub>1</sub> and <i>V</i><sub>2</sub> are read on the voltmeter. Their error is one unit of the last digit: 0.01&nbsp;V on the 20&nbsp;V∼ range and 0.001&nbsp;V on the 2&nbsp;V∼ one.</p>
+<p><i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> are read on the two ammeters, on the 10&nbsp;A∼ range: their error is 0.01&nbsp;A.</p>
+<p>Each coil has 140 turns and six sockets. From bottom to top, between each one and the next there are 14, 28, 42, 28 and 28 turns, as printed beside them; the turns used are those between the two sockets connected, and their number has no error. The rheostat is of 10&nbsp;Ω and can take 5.7&nbsp;A.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the source. The link of the source and the selectors of the multimeters are changed by dragging them or by tapping a number on their scale; the slider of the rheostat is dragged. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The «A<sub>1</sub>», «V» and «A<sub>2</sub>» buttons bring the view closer to each multimeter. The orange button shows the current along the wires and the magnetic flux inside the core, which change direction at the same time, much more slowly than the real 50&nbsp;Hz.</p>
+<p class="note">Twin of the experiment: the core saturates, and each coil has resistance and loses some flux, as in a real one · CC BY-NC-SA 4.0</p>
+</template>

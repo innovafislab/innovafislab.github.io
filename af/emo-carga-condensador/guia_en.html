@@ -1,0 +1,43 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure how the current <i>I</i> through a capacitor changes with time while it charges and while it discharges, and to obtain the time constant <i>τ</i> of the circuit for different capacitances, resistances and voltages.</p>
+<h2>Theory</h2>
+<p>The source, of electromotive force <i>ε</i>, some resistors, of total value <i>R</i>, the multimeter and a capacitor of capacitance <i>C</i> are in series. With the switch at <b>a</b>, the capacitor charges and the current decreases with time <i>t</i>:</p>
+<div class="eq" data-tex="I(t)=I_0\,e^{-t/RC}" aria-label="I of t equals I sub zero times e to the minus t over R C"><i>I</i>(<i>t</i>) = <i>I</i><sub>0</sub> e<sup>−<i>t</i>/<i>RC</i></sup></div>
+<div class="eq" data-tex="I_0=\dfrac{\varepsilon}{R}" aria-label="I sub zero equals epsilon over R"><i>I</i><sub>0</sub> = <i>ε</i>/<i>R</i></div>
+<p>With the switch at <b>b</b>, the source is left out of the circuit and the capacitor discharges through the same resistors. The current goes the opposite way and decreases with the same law, now with</p>
+<div class="eq" data-tex="I_0=\dfrac{Q_0}{RC}" aria-label="I sub zero equals Q sub zero over R C"><i>I</i><sub>0</sub> = <i>Q</i><sub>0</sub>/<i>RC</i></div>
+<p>where <i>Q</i><sub>0</sub> is the charge of the capacitor when the discharge begins. The product <i>τ</i>&nbsp;=&nbsp;<i>RC</i> is the time constant of the circuit.</p>
+<h2>What to do</h2>
+<p>The setup is already made and switched on: the source gives 10&nbsp;V and the 4.7&nbsp;µF capacitor is charging through four 1&nbsp;MΩ resistors in series. The multimeter shows the current in microamperes.</p>
+<p><b>One measurement.</b> Press «Discharge»: the switch goes to <b>b</b>. Wait until the multimeter reads 0.00. Press «Charge»: the switch goes to <b>a</b> and, at the same time, the stopwatch starts from zero. Write down <i>I</i> at equal intervals of time until the charging is complete. Before the next measurement, discharge the capacitor again.</p>
+<p>Some charges last several minutes. «×5» and «×15» make time go faster in the whole setup, also on the stopwatch, and «Pause» stops it while you write.</p>
+<div class="pp pp1">
+<p><b>Part I: capacitance.</b> The voltage, 10&nbsp;V, and the resistance, <i>R</i>&nbsp;=&nbsp;4&nbsp;MΩ, do not change.</p>
+<p>Measure with the 4.7&nbsp;µF capacitor, writing down <i>I</i> every 5&nbsp;s. Press «32&nbsp;µF» to connect one of the two large capacitors and measure every 10&nbsp;s. Press «64&nbsp;µF» to put them in parallel, with the two white links, and measure every 10&nbsp;s as well.</p>
+</div>
+<div class="pp pp2">
+<p><b>Part II: resistance.</b> The voltage, 10&nbsp;V, and the capacitance, <i>C</i>&nbsp;=&nbsp;32&nbsp;µF, do not change.</p>
+<p>Measure with <i>R</i>&nbsp;=&nbsp;1&nbsp;MΩ, writing down <i>I</i> every 10&nbsp;s. Press «2&nbsp;MΩ», «3&nbsp;MΩ» and «4&nbsp;MΩ» to move the red plug, which puts two, three or all four resistors in series into the circuit, and repeat the measurement in each case.</p>
+</div>
+<div class="pp pp3">
+<p><b>Part III: voltage.</b> The resistance, <i>R</i>&nbsp;=&nbsp;2&nbsp;MΩ, and the capacitance, <i>C</i>&nbsp;=&nbsp;32&nbsp;µF, do not change.</p>
+<p>Measure with 10&nbsp;V, writing down <i>I</i> every 10&nbsp;s. With the capacitor discharged, set 8&nbsp;V with «Voltage» or by turning the knob of the source, and repeat the measurement; do the same with 6&nbsp;V and with 4&nbsp;V.</p>
+</div>
+<p><b>Result.</b> In each case, plot <i>I</i> against <i>t</i> and log&nbsp;<i>I</i> against <i>t</i>. Fit by least squares the straight line log&nbsp;<i>I</i>&nbsp;=&nbsp;<i>a</i><i>t</i>&nbsp;+&nbsp;<i>b</i>, with its correlation coefficient <i>r</i>, and obtain <i>τ</i> from the fit. Compare it with the product <i>RC</i>.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>t</i> (s)</th><th>4.7&nbsp;µF: <i>I</i> (µA)</th><th><i>t</i> (s)</th><th>32&nbsp;µF: <i>I</i> (µA)</th><th>64&nbsp;µF: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td>0</td><td></td><td></td></tr><tr><td>5</td><td></td><td>10</td><td></td><td></td></tr><tr><td>10</td><td></td><td>20</td><td></td><td></td></tr><tr><td>…</td><td></td><td>…</td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>t</i> (s)</th><th>1&nbsp;MΩ: <i>I</i> (µA)</th><th>2&nbsp;MΩ: <i>I</i> (µA)</th><th>3&nbsp;MΩ: <i>I</i> (µA)</th><th>4&nbsp;MΩ: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>t</i> (s)</th><th>10&nbsp;V: <i>I</i> (µA)</th><th>8&nbsp;V: <i>I</i> (µA)</th><th>6&nbsp;V: <i>I</i> (µA)</th><th>4&nbsp;V: <i>I</i> (µA)</th></tr><tr><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp1"><tr><th><i>C</i> (µF)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>4.7</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>32</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>64</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>R</i> (MΩ)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>b</i> ± <i>ε</i></th><th><i>r</i></th><th><i>τ</i> ± <i>ε</i> (s)</th><th><i>RC</i> (s)</th></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p>The resistors, of 1&nbsp;MΩ, and the capacitors have their nominal value written on them, with a tolerance of 5&nbsp;%.</p>
+<p><i>I</i> is read on the multimeter, on the 20&nbsp;µA range: its error is one unit of the last digit, 0.01&nbsp;µA. During the discharge the reading is negative, because the current goes in through the COM socket.</p>
+<p><i>t</i> is read on the stopwatch, which gives hundredths of a second. If you read the two instruments while they are running, its error is the time it takes to look from one to the other, a few tenths of a second; in «Pause», the two readings are of the same instant and the last digit is enough.</p>
+<p>The voltage is read on the scale of the knob of the source, which has a mark every volt.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the source. The knobs of the source and the selector of the multimeter are turned by dragging them or by tapping a number on their scale. The switch changes when it is tapped, and a capacitor is connected by tapping its box. The buttons at the top of the stopwatch also work: the right one starts and stops it; the left one sets it to zero. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows the current along the wires and the charge of the capacitor: each sign represents 16&nbsp;µC.</p>
+<p class="note">Twin of the experiment: series circuit with the real value of each resistor and each capacitor, within its tolerance, and the resistance of the multimeter · CC BY-NC-SA 4.0</p>
+</template>

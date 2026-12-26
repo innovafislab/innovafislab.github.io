@@ -1,0 +1,40 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the inductance <i>L</i> of several solenoids and see how it depends on their number of turns <i>N</i>, on their length <i>l</i> and on their radius <i>r</i>. Each solenoid forms, with some capacitors of known capacitance, a circuit that oscillates; <i>L</i> is obtained from its period, measured on the oscilloscope.</p>
+<h2>Theory</h2>
+<p>The generator applies a square wave to the excitation coil (red wires). Each time the voltage changes sign, the change in the magnetic field of that coil induces an emf in the solenoid, and the circuit it forms with the capacitors (yellow wires) is left oscillating until the oscillation dies away. The oscilloscope (blue wires) shows that oscillation, of angular frequency</p>
+<div class="eq" data-tex="\omega_0=\dfrac{1}{\sqrt{L\,C_{\mathrm{tot}}}}" aria-label="omega sub zero equals one over the square root of L times C total"><i>ω</i><sub>0</sub> = 1 / √(<i>L C</i><sub>tot</sub>)</div>
+<div class="eq" data-tex="C_{\mathrm{tot}}=C+C_i" aria-label="C total equals C plus C sub i"><i>C</i><sub>tot</sub> = <i>C</i> + <i>C<sub>i</sub></i></div>
+<p>where <i>C</i> is the capacitance of the capacitors and <i>C<sub>i</sub></i>, that of the oscilloscope input. The period <i>T</i> is measured on the screen, and it is used to work out the frequency <i>f</i> = 1/<i>T</i> and <i>ω</i><sub>0</sub> = 2π<i>f</i>.</p>
+<p>For a solenoid without a core, an approximate formula that gives good results, in SI units, is</p>
+<div class="eq" data-tex="L=2.1\times10^{-6}\,N^2\,r\left(\dfrac{r}{l}\right)^{3/4}" aria-label="L equals 2.1 times 10 to the minus 6, times N squared, times r and times r over l to the three quarters"><i>L</i> = 2.1 × 10<sup>−6</sup> <i>N</i><sup>2</sup> <i>r</i> (<i>r</i>/<i>l</i>)<sup>3/4</sup></div>
+<h2>What to do</h2>
+<p>The setup is already made and switched on: the generator gives a square wave of 500&nbsp;Hz and medium amplitude, and the screen shows the damped oscillation of the solenoid next to the excitation coil.</p>
+<p><b>Measuring the period.</b> With the slider of the time per division (at the start, «5&nbsp;µs/div»), fit several well separated oscillations on the screen; with that of the volts per division and «Position ↕», make them fill its height. Double-click on the screen, or press «Enlarge screen», and, with «Position ↔», take a maximum to a vertical line of the grid. Count the divisions taken up by several complete oscillations, multiply them by what each division is worth and divide by the number of oscillations.</p>
+<div class="pp pp1">
+<p><b>Part I: number of turns.</b> To see only the effect of <i>N</i>, three solenoids with the same diameter, 26&nbsp;mm, and the same length, 160&nbsp;mm, are compared.</p>
+<p>Measure <i>T</i> with the 300-turn solenoid. Press «<i>N</i>&nbsp;=&nbsp;150» to change it for the 150-turn one, adjust the controls again and measure; repeat with «<i>N</i>&nbsp;=&nbsp;75». Work out <i>f</i> and <i>L</i> in each case.</p>
+<p><b>Result.</b> Plot <i>L</i> against <i>N</i>. Then fit ln&nbsp;<i>L</i> against ln&nbsp;<i>N</i> by linear regression and compare the slope and the intercept with those given by the approximate formula.</p>
+</div>
+<div class="pp pp2">
+<p><b>Part II: length.</b> Three solenoids with the same diameter, 40&nbsp;mm, and different lengths are compared. As they also have different numbers of turns (300, 200 and 100), <i>L</i>/<i>N</i><sup>2</sup> is compared.</p>
+<p>Measure <i>T</i> with the 160&nbsp;mm solenoid. Press «<i>l</i>&nbsp;=&nbsp;105&nbsp;mm» to change it, adjust the controls again and measure; repeat with «<i>l</i>&nbsp;=&nbsp;53&nbsp;mm». Work out <i>f</i> and <i>L</i>/<i>N</i><sup>2</sup> in each case.</p>
+<p><b>Result.</b> Plot <i>L</i>/<i>N</i><sup>2</sup> against <i>l</i>. Then fit ln(<i>L</i>/<i>N</i><sup>2</sup>) against ln&nbsp;<i>l</i> by linear regression and compare the slope and the intercept with those given by the approximate formula.</p>
+</div>
+<div class="pp pp3">
+<p><b>Part III: radius.</b> To see only the effect of <i>r</i>, three solenoids with the same number of turns, 300, and the same length, 160&nbsp;mm, are compared.</p>
+<p>Measure <i>T</i> with the solenoid of 20&nbsp;mm in radius. Press «<i>r</i>&nbsp;=&nbsp;16&nbsp;mm» to change it, adjust the controls again and measure; repeat with «<i>r</i>&nbsp;=&nbsp;13&nbsp;mm». Work out <i>f</i> and <i>L</i> in each case.</p>
+<p><b>Result.</b> Plot <i>L</i> against <i>r</i>. Then fit ln&nbsp;<i>L</i> against ln&nbsp;<i>r</i> by linear regression and compare the slope and the intercept with those given by the approximate formula.</p>
+</div>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table class="pp pp1"><tr><th><i>N</i></th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i> (µH)</th></tr><tr><td>300</td><td></td><td></td><td></td></tr><tr><td>150</td><td></td><td></td><td></td></tr><tr><td>75</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>l</i> (mm)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i>/<i>N</i><sup>2</sup> (µH)</th></tr><tr><td>160</td><td></td><td></td><td></td></tr><tr><td>105</td><td></td><td></td><td></td></tr><tr><td>53</td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>r</i> (mm)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> (kHz)</th><th><i>L</i> (µH)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td></tr><tr><td>13</td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>C</i>&nbsp;=&nbsp;1.47&nbsp;nF, with an error of 1&nbsp;% (it is two capacitors in parallel, of 1&nbsp;nF and 470&nbsp;pF), and <i>C<sub>i</sub></i>&nbsp;=&nbsp;20&nbsp;pF.</p>
+<p><i>T</i> is read on the screen of the oscilloscope. Each division has five parts, and each position is read with an error of half a part: 0.1 divisions. That error is shared among the oscillations counted: the more there are, the smaller that of <i>T</i>.</p>
+<p>The number of turns, the diameter 2<i>r</i> and the length <i>l</i> are written on the flange of each solenoid. They were measured with the caliper, 2<i>r</i> ± 0.1&nbsp;mm, and with the ruler, <i>l</i> ± 0.5&nbsp;mm.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the generator. The knobs of the oscilloscope and of the generator are turned by dragging them or by tapping a number on their scale; the «Controls of the generator» button changes the sliders. When one of the solenoids that are waiting is tapped, it moves to the setup. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows, in slow motion, the current along the wires, the field of the excitation coil, in blue, and that of the solenoid, in violet.</p>
+<p class="note">Twin of the experiment: inductance of each solenoid computed from its measurements, coupled to the excitation coil and damped by the resistance of the wire · CC BY-NC-SA 4.0</p>
+</template>

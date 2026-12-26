@@ -1,0 +1,37 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To measure the hysteresis loop of two iron cores, one solid and one laminated, and to obtain for each one its saturation field, its remanent field, its coercive field and the energy lost in each cycle.</p>
+<h2>Theory</h2>
+<p>The current of the coils creates in the core a magnetising field <b><i>H</i></b>. The iron responds with its own magnetisation <b><i>M</i></b>, and the magnetic field inside the core is</p>
+<div class="eq" data-tex="\vec B=\mu_0\left(\vec H+\vec M\right)" aria-label="vector B equals mu sub zero times, open bracket, vector H plus vector M, close bracket"><b><i>B</i></b> = <i>μ</i><sub>0</sub>(<b><i>H</i></b> + <b><i>M</i></b>)</div>
+<p>The relation between <i>B</i> and <i>H</i> is not a straight line and depends on what has happened to the iron before. As <i>H</i> increases, <i>B</i> grows more and more slowly towards the saturation field, <i>B</i><sub>s</sub>. On returning to <i>H</i>&nbsp;=&nbsp;0, the core keeps a remanent field, <i>B</i><sub>r</sub>. To cancel it, a magnetising field in the opposite direction has to be applied, the coercive field, <i>H</i><sub>c</sub>.</p>
+<p>In a complete cycle, <i>B</i> against <i>H</i> draws a closed curve. The energy lost in each cycle is</p>
+<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U equals the volume times the closed integral of H differential of B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
+<p>where Vol is the volume of the core. <i>H</i> is obtained from the current <i>I</i> with Ampère's law:</p>
+<div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H times l equals N sub one times I plus N sub two times I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
+<p>where <i>l</i> is the mean length of the magnetic circuit, and <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>, the turns of the two coils, which are in series.</p>
+<h2>What to do</h2>
+<p>The setup is already made and switched on. The same current <i>I</i> goes through the ammeter and through the two coils. The Hall probe is in the air gap, between the right arm of the core and the yoke that closes it, and the teslameter shows the field <i>B</i> there.</p>
+<p><b>One series.</b> «Current» changes <i>I</i>; with its − and + signs, in steps of 0.05&nbsp;A. In each series, <i>I</i> always has to change in the same direction: if you go past a value do not go back, because the iron would follow another path. «Swap wires» moves the two plugs of the source to the other terminal, and the current then goes in the opposite direction.</p>
+<div class="pp pp1">
+<p><b>Part I: solid core.</b> Raise <i>I</i> to 2&nbsp;A to saturate the core. This first rise is not part of the cycle.</p>
+<p>Now measure the four series of the cycle. Lower <i>I</i> to 0, writing down <i>I</i> and <i>B</i> every 0.2&nbsp;A. Press «Swap wires» and raise it to 2&nbsp;A in the opposite direction. Lower it again to 0. Press «Swap wires» again and raise it to 2&nbsp;A.</p>
+<p>At the beginning of each rise write down more points, every 0.05&nbsp;A, until <i>B</i> has changed sign.</p>
+</div>
+<div class="pp pp2">
+<p><b>Part II: laminated core.</b> The other core is made of thin sheets. On going to this part, the current drops to 0 and the cores are exchanged.</p>
+<p>Raise <i>I</i> to 2&nbsp;A and measure the same four series: down to 0, up with the wires swapped, down to 0 and up with the wires as at the beginning. At the beginning of each rise write down more points, every 0.05&nbsp;A.</p>
+</div>
+<p><b>Result.</b> Work out <i>H</i> in each measurement and plot <i>B</i> against <i>H</i> for the two cores. From each curve obtain <i>B</i><sub>s</sub>, <i>B</i><sub>r</sub>, <i>H</i><sub>c</sub> and the energy <i>U</i> lost in each cycle; the area can be worked out with the polyarea function of Matlab or by counting squares on graph paper.</p>
+<p>Also work out the power that would be lost through hysteresis in each core with an alternating current of 50&nbsp;Hz strong enough to saturate it.</p>
+<h2>Table <small class="rw">(fill in in Word)</small></h2>
+<table><tr><th>Series</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, down</td><td>2.00</td><td></td><td></td></tr><tr><td></td><td>1.80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>2, up, wires swapped</td><td>−0.05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>3, down</td><td>−1.80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>4, up</td><td>0.05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>I</i> is read on the ammeter, on the 10&nbsp;A range: its error is one unit of the last digit, 0.01&nbsp;A.</p>
+<p><i>B</i> is read on the teslameter, in milliteslas. Its error is one unit of the last digit: 0.1&nbsp;mT up to 200&nbsp;mT and 1&nbsp;mT above that.</p>
+<table><tr><th>Core</th><th><i>S</i> (cm<sup>2</sup>)</th><th><i>l</i> (cm)</th></tr><tr><td>Solid</td><td>9.0 ± 0.1</td><td>36.4 ± 0.2</td></tr><tr><td>Laminated</td><td>9.0 ± 0.1</td><td>35.4 ± 0.2</td></tr></table>
+<p><i>S</i> is the cross-section of the core. Each coil has 600 turns, <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600, and the air gap is the thickness of the probe, <i>d</i>&nbsp;=&nbsp;2.0&nbsp;±&nbsp;0.1&nbsp;mm. No more than 2&nbsp;A should go through the coils.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the source. The knobs of the source and the selector of the multimeter are turned by dragging them or by tapping a number on their scale. Tapping the plugs of the source moves them to the other terminal, and tapping the core that waits on the table puts it in the setup. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows the current along the wires and the field <b><i>B</i></b> inside the core.</p>
+<p class="note">Twin of the experiment: magnetisation with saturation and hysteresis, different in each iron, and with the air gap of the probe · CC BY-NC-SA 4.0</p>
+</template>
