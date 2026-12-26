@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor
 /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,sobremesa( ,generador( ,primaria( ,polimetro( ,solenoide( )
 // Detrás, en el banco elevado, el generador, el polímetro de sobremesa y las bobinas de inducción que no se usan; delante, en la mesa, la bobina de campo y los dos polímetros de mano

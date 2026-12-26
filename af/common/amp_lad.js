@@ -1,0 +1,4 @@
+/* ================= la pared de azulejo del motor, y el laboratorio a los lados y por detrás ================= */
+// Con la pared de azulejo, al girar la vista se veía a los lados y por detrás la sala del motor, tan desenfocada que parecía niebla de colores. tfe_lab.js, con SCN.bald, pone ahí el laboratorio, pero cambia algo la pared (juntas más marcadas, otro tono) y el vidrio. paredLab(), en a.js, los deja como los del motor: la vista de partida no cambia.
+// Va en mods justo delante de tfe_lab.js, y en SCN, bald:{k:[1,1,1]}
+const paredLab=((s,g)=>()=>{const m=FON.material,f=m.fragmentShader,i=s.indexOf('void main()'),j=f.indexOf('uniform sampler2D tFo');if(i<0||j<0)throw new Error("paredLab");m.fragmentShader=s.slice(0,i)+f.slice(j);m.needsUpdate=true;glassMat=g})(FON.material.fragmentShader,glassMat);

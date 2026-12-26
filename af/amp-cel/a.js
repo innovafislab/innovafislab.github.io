@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor
 /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,banco( ,portaplaca( ,campimetro( ,fuente3( ,polimetro( ,resisT( )
 // Condensador de dos placas en el banco: la de la derecha, a tierra, va atornillada al medidor de campo y no se mueve; la de la izquierda, la que tiene tensión, va en un jinete que corre por los carriles, con su vástago por detrás del poste, como en el laboratorio

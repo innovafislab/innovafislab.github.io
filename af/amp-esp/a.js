@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor
 /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,bobinas( ,tuboHaz( ,fuente( ,fuente3( ,polimetro( )
 // Bobinas de Helmholtz con el tubo de haz filiforme, sujeto a ellas por los dos cuellos. YT: altura del eje del tubo

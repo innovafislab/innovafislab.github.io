@@ -1,3 +1,4 @@
+paredLab(); // la pared de azulejo, la del motor
 /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,banco( ,portaplaca( ,bancoMM( )
 // Dos placas enfrentadas en el banco: la de la derecha no se mueve de su sitio y la de la izquierda va en un jinete que corre por los carriles. El polímetro de sobremesa mide la capacidad entre ellas
