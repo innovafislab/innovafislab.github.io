@@ -5,7 +5,7 @@
  "labn": "Termodinámica y Física Estadística",
  "mods": [
   "phy.js",
-  "cua_motor.js",
+  "cua_motor.js", "cua_mueble.js",
   "fis_fondo2.js",
   "tfe_lab.js",
   "cua_pared.js",
