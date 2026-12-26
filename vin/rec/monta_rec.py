@@ -35,6 +35,7 @@ s='''<!doctype html>
 <script>
 %s
 </script>
+<script>/* de un instrumento a otro sin dejar rastro: «atrás» vuelve a la portada */document.querySelectorAll(".itabs a").forEach(function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();location.replace(a.href)})});</script>
 %s%s</body>
 </html>
 '''%(tema,P['title'],P['desc'],fuentes,L('rec.css'),L(P['css']),cab,L(P['html']),json.dumps(I,ensure_ascii=False),js,temajs,autoria)

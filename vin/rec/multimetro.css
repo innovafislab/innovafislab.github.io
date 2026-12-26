@@ -6,6 +6,7 @@
 #mm [tabindex]:focus-visible .swbase{stroke:#1f6fd0;stroke-width:2.5}
 #mm .click:hover .swbase{fill:rgba(255,255,255,.06)}
 #mm .sw:hover .swbase{stroke:#1f4e79;stroke-width:2.5}
+#esc>.zini{left:var(--zx)!important;top:var(--zy)!important}
 /* cabecera */
 .cab .hb{flex:none;height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:15px;font-weight:600;color:var(--navy);cursor:pointer}
 .cab .hb:hover{border-color:#b9c3ce}.cab .hb[aria-expanded=true]{background:var(--acc-soft);border-color:var(--acc)}
@@ -27,12 +28,12 @@
 .tasks .n{width:calc(22px*var(--u));height:calc(22px*var(--u));border-radius:50%;display:grid;place-items:center;font-size:calc(12px*var(--u));font-weight:700;background:var(--bg);border:1.5px solid #c1cad4;color:var(--slate)}
 .tasks .done .n{background:var(--ok);border-color:var(--ok);color:var(--bg)}
 /* instrucciones: encima del dibujo, con su aspa */
-.guia{z-index:20;left:14px;right:14px;top:14px;max-height:calc(100% - 28px);overflow:auto;padding:16px 46px 16px 20px;font-size:15px;line-height:1.45}
+.guia{z-index:20;background:var(--bg);left:14px;right:14px;top:14px;max-height:calc(100% - 28px);overflow:auto;padding:16px 46px 16px 20px;font-size:15px;line-height:1.45}
 .guia[hidden]{display:none}
 .guia ol{margin:0;padding:0 0 0 18px;columns:3;column-gap:34px}.guia li{margin:0 0 6px;break-inside:avoid}.guia b{color:var(--acc-ink)}
 .guia .gnote{margin:8px 0 0;color:var(--slate);font-size:14.5px}
-.cerrar{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--slate);cursor:pointer}.cerrar:hover{background:var(--paper);color:var(--ink)}
-@media (max-width:1000px){.guia ol{columns:2}}@media (max-width:640px){.guia{left:8px;right:8px;top:8px;max-height:calc(100% - 16px);padding:12px 40px 12px 14px;font-size:14px}.guia ol{columns:1}.guia .gnote{font-size:13.5px}}
+.cerrar{position:sticky;float:right;top:-8px;margin:-8px -38px 0 4px;width:34px;height:34px;border:0;border-radius:50%;background:none;font-size:24px;line-height:1;color:var(--slate);cursor:pointer}.cerrar:hover{background:var(--paper);color:var(--ink)}
+@media (max-width:1000px){.guia ol{columns:2}}@media (max-width:640px){.guia{left:8px;right:8px;top:8px;max-height:calc(100% - 16px);padding:12px 40px 12px 14px;font-size:14px}.cerrar{margin-right:-36px;top:-6px}.guia ol{columns:1}.guia .gnote{font-size:13.5px}}
 @media (min-width:415px) and (max-width:1400px){.cab{gap:8px 10px!important}}
 @media (max-width:1400px){.cab h1{font-size:23.5px}.cab .hb{padding:0 11px;font-size:14px;height:34px}.fuses{font-size:13px;gap:7px;margin-right:0}}
 @media (max-width:1120px){.cab h1{font-size:19px}.fuses{display:none}}

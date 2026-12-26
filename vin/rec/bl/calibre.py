@@ -1,11 +1,11 @@
-# calibre3.py: el calibre de clase (el de las fotos del laboratorio: tornillo arriba, apoyo para el pulgar abajo, nonio de 39 mm), sobre la mesa azul, con luz clara y repartida
+# calibre.py: el calibre de clase (el de las fotos del laboratorio: tornillo arriba, apoyo para el pulgar abajo, nonio de 39 mm), sobre la mesa azul, con luz clara y repartida
 # La cámara mira desde arriba, inclinada TH hacia el sur y sin perspectiva: en x todo está a escala exacta, y la corredera se puede mover sin que cambie nada
 # En milímetros. x = 0, la cara de medir de la boca fija; y = 0, la línea en que se juntan la regla y el nonio; z = 0, la mesa
 import sys;sys.path.insert(0,'/home/claude/w/bl')
 from com import *
 import bmesh
 from mathutils import Vector
-from marcas3 import RX,RY,NX,NY,UX,UY,D0
+from marcas import RX,RY,NX,NY,UX,UY,D0
 TH=math.radians(18);CT,ST=math.cos(TH),math.sin(TH);Z0,Z1=.9,4.4      # Z0, Z1: caras de atrás y de delante de la regla
 A=sys.argv[1:];Q=[a for a in A if '=' not in a] or ['prueba'];KV=dict(a.split('=') for a in A if '=' in a);MU=int(KV.get('mu',48));PPM=float(KV.get('ppm',5));PP=float(KV.get('p',23.65));Z=KV.get('esc_','Z' if 'det' in Q[0] else '')
 sc=nueva();sc.view_settings.view_transform=KV.get('vt','Khronos PBR Neutral').replace('_',' ')
@@ -37,7 +37,7 @@ def acero2(n,col=.70,rug=.28,tono=(.985,.995,1.),fina=.10,dir=0,lin_=.5,marcas=N
 # cromado mate en la regla y en la corredera; las bocas, rectificadas
 SAT=dict(col=float(KV.get('col',.70)),rug=float(KV.get('rug',.36)),fina=.13,lin_=.22,ani=float(KV.get('ani',.35)),mancha=.03,tono=(.952,.980,1.),veta=.05)
 GRA='prueba' in Q or 'esc_' in KV # solo la prueba y la viñeta (esc_=V) llevan las escalas grabadas; en las capas de la página las dibuja ella con trazos, nítidos a cualquier tamaño
-REG=acero2('regla',marcas=GRA and (T+'regla3'+Z+'.png',*RX,*RY),desl=.22,roce=.14,sem=1.,**SAT);NON=acero2('nonio',marcas=GRA and (T+'nonio3'+Z+'.png',*NX,*NY),roce=.10,sem=2.,**SAT);PUG=acero2('pulgadas',marcas=GRA and (T+'pulg3'+Z+'.png',*UX,*UY),roce=.14,sem=3.3,**SAT)
+REG=acero2('regla',marcas=GRA and (T+'regla'+Z+'.png',*RX,*RY),desl=.22,roce=.14,sem=1.,**SAT);NON=acero2('nonio',marcas=GRA and (T+'nonio'+Z+'.png',*NX,*NY),roce=.10,sem=2.,**SAT);PUG=acero2('pulgadas',marcas=GRA and (T+'pulg'+Z+'.png',*UX,*UY),roce=.14,sem=3.3,**SAT)
 BOC=acero2('bocas',col=float(KV.get('boc',.565)),rug=.30,fina=.08,dir=0,lin_=.55,roce=.30,ani=.5,sem=4.1,mancha=.04,tono=(1.,.985,.965),veta=.24);REC=acero2('rectificado',col=.70,veta=.16,rug=.22,fina=.03,dir=8,lin_=.70,roce=.5,ani=.5,sem=5.7)
 PUL=acero2('pulido',col=.76,rug=.20,fina=.03,dir=0,lin_=.25,roce=.5,sem=6.2);MOL=acero2('moleteado',col=.66,rug=.26,fina=.12,lin_=.1,roce=.3,sem=7.7);NEG=liso('negro','#0b0c0e',.6)
 # ---------------- piezas ----------------
@@ -166,9 +166,9 @@ if "prueba" in Q:
 for q in Q:
     if q not in HOJA:continue
     x0,x1,y0,y1,pp=HOJA[q];pp*=float(KV.get('esc',1)) # esc=2.8 sal=outg sinsombra=1: las imágenes grandes, las que se ven al acercar la página
-    if q=='mesa':ver();plano(0,-300,480,-300,300,MESA,'mesa');foto2(O+'mesa3.png',x0,x1,y0,y1,pp,MU);continue
+    if q=='mesa':ver();plano(0,-300,480,-300,300,MESA,'mesa');foto2(O+'mesa.png',x0,x1,y0,y1,pp,MU);continue
     d=q in('corredera','detN');R=fondo(d);ob={'cuerpo':FIJ,'detR':FIJ,'corredera':MOV,'detN':MOV,'varilla':VAR,'pieza':PIE}[q];ver(ob);e=0
     if d:e=60;MOV.location.x=60*S;bpy.data.objects['techo'].location.x=(60-PP)*S # a mitad de la regla, para que la cabeza no le quite luz; el techo va con ella, y así refleja lo mismo que cuando mide PP
     if q=='varilla':VAR.location.x=XV*S;bpy.data.objects['techo'].location.x=34*S
-    if 'solosombra' not in KV:foto2(O+q+'3.png',x0+e,x1+e,y0,y1,pp,MU)
-    if 'sinsombra' not in KV:sombra(O+q+'3',R,ob,(x0+e,x1+e,y0,y1))
+    if 'solosombra' not in KV:foto2(O+q+'.png',x0+e,x1+e,y0,y1,pp,MU)
+    if 'sinsombra' not in KV:sombra(O+q,R,ob,(x0+e,x1+e,y0,y1))

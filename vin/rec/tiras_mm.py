@@ -3,7 +3,7 @@
 
 En el móvil de pie no cabe el tablero entero junto al multímetro, así que se ve solo el circuito de la tarea. Cada uno es un tablero completo, con sus cantos,
 sus cuatro tornillos y su sombra: el marco sale de los bordes de `mm-placa-g.webp` y lo de dentro, de su zona, con la raya de separación borrada.
-Escribe `mm-tira{0,1,2}.webp` (2 puntos por unidad) y `mm-tira{0,1,2}-g.webp` (5, para el zoom) en img/recursos de la web. Las medidas, en unidades del dibujo, son las de TIRAS en multimetro3.js."""
+Escribe `mm-tira{0,1,2}.webp` (2 puntos por unidad) y `mm-tira{0,1,2}-g.webp` (5, para el zoom) en img/recursos de la web. Las medidas, en unidades del dibujo, son las de TIRAS en multimetro.js."""
 import os
 import numpy as np, cv2
 WEB = os.environ.get("WEB", "/home/claude/innovafislab.github.io"); D = WEB + "/img/recursos/"; K = 5; M, MR = 12, 16   # márgenes de la imagen alrededor del tablero (a la derecha, 16)

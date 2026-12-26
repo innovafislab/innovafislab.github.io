@@ -10,7 +10,7 @@ def carga(f,*mas):
     a=sys.argv;sys.argv=[f,'nada',*mas];g={'__name__':'pieza'};exec(compile(open(B+f).read(),f,'exec'),g);sys.argv=a;return g
 sc=nueva();com.nueva=lambda:bpy.context.scene
 if Q=='aparatos':
-    c=carga('calibre3.py','esc_=V',*os.environ.get('CAL','').split());p=carga('poli.py')
+    c=carga('calibre.py','esc_=V',*os.environ.get('CAL','').split());p=carga('poli.py')
     TE=os.environ.get('TECHO') # con el techo claro y seguido de la página, en vez de con focos
     for o in list(bpy.data.objects):
         if not TE and (o.type=='LIGHT' or o.name=='techo'):bpy.data.objects.remove(o)

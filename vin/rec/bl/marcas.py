@@ -1,4 +1,4 @@
-# marcas3.py: lo grabado en el calibre de clase (blanco = grabado), a 60 puntos por milímetro, y los roces del acero. Cifras de un solo trazo, como las que deja el pantógrafo
+# marcas.py: lo grabado en el calibre de clase (blanco = grabado), a 60 puntos por milímetro, y los roces del acero. Cifras de un solo trazo, como las que deja el pantógrafo
 # Regla: milímetros abajo (de 0 a 157), con los centímetros escritos encima, y pulgadas arriba. Nonio: 20 divisiones en 39 mm (0,05 mm). La regla empieza a contar en x = D0 y el nonio, en x = D0 de la corredera
 # Las de la vista general llevan los trazos algo más gruesos que las del detalle (Z); las de la viñeta (V), más todavía, y las cifras algo mayores, porque se ve muy pequeña
 import cairocffi as c,math,random
@@ -54,15 +54,15 @@ def hazlo(D='/home/claude/w/bl/tex/'):
         for i in range(0,16*6+1):
             x=D0+i*25.4/16;l.raya(x,11.9,(8.5 if i%16==0 else 9.0 if i%8==0 else 9.0 if i%4==0 else 9.35),.09*g)
             if i%16==0 and i:l.texto(x+.75,7.35,str(i//16),1.45,.14*(1.15 if g>1 else 1),'i')
-        l.texto(D0+6*25.4+4.2,7.35,'in',1.45,.14*(1.15 if g>1 else 1),'i');l.texto(192,4.3,'INOX',1.9,.17,e=.32);l.guarda(D+'regla3%s.png'%z)
+        l.texto(D0+6*25.4+4.2,7.35,'in',1.45,.14*(1.15 if g>1 else 1),'i');l.texto(192,4.3,'INOX',1.9,.17,e=.32);l.guarda(D+'regla%s.png'%z)
         l=L(*NX,*NY)
         for i in range(21):l.raya(D0+i*1.95,.05,-(2.35 if i%2==0 else 1.55),(.112 if i%2==0 else .10)*g)
         for i in range(11):l.texto(D0+i*3.9,-4.42-(hn-1.62),str(i),hn,wn,e=.15)
-        l.texto(49.2,-3.30,'0,05 mm',1.32,.135*(1.15 if g>1 else 1));l.guarda(D+'nonio3%s.png'%z)
+        l.texto(49.2,-3.30,'0,05 mm',1.32,.135*(1.15 if g>1 else 1));l.guarda(D+'nonio%s.png'%z)
         l=L(*UX,*UY)
         for i in range(9):l.raya(D0+i*25.4*7/16/8+0,9.6,(11.75 if i%4==0 else 11.1),.09*g)
         for i in(0,4,8):l.texto(D0+i*25.4*7/16/8,12.15,str(i),1.35,.135*(1.15 if g>1 else 1))
-        l.texto(38,11.6,'1/128 in',1.25,.13*(1.15 if g>1 else 1));l.guarda(D+'pulg3%s.png'%z)
+        l.texto(38,11.6,'1/128 in',1.25,.13*(1.15 if g>1 else 1));l.guarda(D+'pulg%s.png'%z)
 def roces(f,W,H,n,sem,largo,ang=None,p=40):
     # rayitas finas y curvas del uso: blancas sobre negro, de fuerza muy distinta; se repite sin junta
     random.seed(sem);w,h=int(W*p),int(H*p);s=c.ImageSurface(c.FORMAT_A8,w,h);k=c.Context(s);k.set_line_cap(c.LINE_CAP_ROUND)

@@ -1,6 +1,6 @@
-# glifos.py: las cifras grabadas de marcas3.py, como curvas de Bézier, para dibujarlas en la página con trazos. Escribe la lista GL de calibre3.js: letra: [ancho, [trazo, …]]; cada trazo, una lista de números: x, y y, después, grupos de 2 (recta) o de 6 (curva) puestos como [2, x, y] o [6, …]
+# glifos.py: las cifras grabadas de marcas.py, como curvas de Bézier, para dibujarlas en la página con trazos. Escribe la lista GL de calibre.js: letra: [ancho, [trazo, …]]; cada trazo, una lista de números: x, y y, después, grupos de 2 (recta) o de 6 (curva) puestos como [2, x, y] o [6, …]
 import sys,math,json;sys.path.insert(0,'/home/claude/w/taller/vin/rec/bl')
-from marcas3 import G
+from marcas import G
 def arco(cx,cy,rx,ry,a,b):
     n=max(1,math.ceil(abs(b-a)/90-1e-6));o=[];d=math.radians((b-a)/n);k=4/3*math.tan(d/4)
     for i in range(n):

@@ -9,7 +9,7 @@
 | Cuántica | Física Cuántica (`#cuantica`) | `app-cua-*` | `af/cua-*`, `af/common/cua_*.js` |
 | Mecánica | Mecánica Clásica (`#mecanica`) | `app-mec-*` | `af/mec-*`, `af/common/mec_*.js` |
 | Física | Laboratorio de Física (`#fisica`) | `app-fis-*`, `simulador-newton.html` | `af/fis-*`, `af/common/fis_*.js` |
-| Física | Recursos, «Instrumentos de medida» (encargo del profesor, 26 dic 2026, 12:21; en marcha) | `calibre.html`, `multimetro.html`, `img/recursos/` | `vin/rec/`, `af/rec-*`, `af/common/rec_*.js` |
+| Física | Recursos, «Instrumentos de medida» (encargo del profesor, 26 dic 2026; hecho) | `calibre.html`, `multimetro.html`, `img/recursos/` | `vin/rec/`, `af/rec-*`, `af/common/rec_*.js` |
 | Ampliación | Ampliación de Física (`#ampliacion`) | `app-amp-*` | `af/amp-*`, `af/common/amp_*.js` |
 | FAI, Ing. Mecánica | Física Aplicada a la Ingeniería, IMec (`#fai`) | `app-fai-*` | `af/fai-*`, `af/common/fai_*.js` |
 | Circuitos | Circuitos Eléctricos (`#circuitos`) | `app-cir-*` | `af/cir-*`, `af/common/cir_*.js` |
@@ -139,6 +139,8 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 **Toques blandos en Acústica y Fluidos (25 dic 2026).** Los clics de teclas, interruptores y topes le suenan metálicos, «como de bolígrafo». `common/flu_mue.py` coge ahora los de `common/amp_mue.js`, los que hizo Ampliación. Vale la pena hacer lo mismo en los demás bloques.
 
 **Recursos (25 dic 2026): errores, calibre y multímetro.** Lo pidió el profesor. `errores.html` es ahora un cuaderno de laboratorio escrito a mano (`lib/mano/`; cómo está hecho, en `vin/cua/LEEME.md`). El calibre, el multímetro y sus circuitos se pueden acercar con la rueda, dos dedos o doble clic (`lib/zoom.js`), y de cerca llevan imágenes más grandes, que solo se piden entonces (`vin/rec/LEEME.md`). `lib/zoom.js` sirve para cualquier dibujo SVG.
+
+**Calibre y multímetro, a toda la pantalla (26 dic 2026): hecho por Física y publicado.** Lo pidió el profesor: el calibre es ahora el de clase, sobre la mesa azul y sin sombras que estorben al leer; las dos páginas llevan la cabecera de las simulaciones (sin el menú de la web) y ocupan toda la ventana, con una disposición propia en el móvil de pie. Las monta `vin/rec/monta_rec.py`; no las toquéis a mano, salvo el inglés, que se conserva. Sus imágenes del calibre son ahora `img/recursos/cal-*`; las `calibre-*` ya no están.
 
 **Recursos y hielo (24 dic 2026, noche): hecho por Termodinámica y publicado.** Lo pidió el profesor. `calibre.html` y `multimetro.html` llevan los aparatos realistas, vistos de frente y sin giro, con imágenes hechas con Blender; el resto de la página (tareas, cálculo, avisos) es el de antes. Las viñetas de las dos tarjetas de «Recursos» son `img/vinetas/rec-instrumentos*` y `rec-errores*`. Cómo se hacen y se cambian, en `vin/rec/LEEME.md`. El hielo de calor latente es `af/common/tfe_hielo.js` (`hieloPicado`), lo usa `af/met-cal`, que vuelve a Meteorología. Dos cosas vistas de paso, para quien las lleva: entre unos 565 y 825 píxeles de ancho (tableta en vertical), «Colaboración» se monta sobre «ES | EN» en la cabecera de todas las páginas (puesto 1); y en `laboratorios.html` la fórmula de la tarjeta de Meteorología se sale por la derecha de su viñeta, aunque en `index.html` está bien (Meteorología).
 
