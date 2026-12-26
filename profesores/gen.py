@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Página de los profesores: fichas y fotos de cada práctica, en el equipo de Teams del grupo.
+"""Página de los profesores: documentos útiles, y ficha y fotos de cada práctica, en el equipo de Teams del grupo.
 
-Desde el 26 de diciembre de 2026 la página no está en la web, que es pública: es la vista «Profesores» de la biblioteca de documentos del equipo
-(carpeta «Fotos de prácticas»), y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
+Desde el 26 de diciembre de 2026 la página no está en la web, que es pública: es la página «Profesores» del sitio de SharePoint del equipo,
+y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
 
-  · Cada foto es una tarjeta con su miniatura, el nombre de la práctica y el botón «Ficha». Una carpeta sin fotos sale como «Sin foto».
-  · Una foto nueva sale sola, porque la carpeta le pone su laboratorio y su práctica (valores predeterminados de columna).
+  · Arriba, «Para tener a mano»: lo que haya en la carpeta «Fotos de prácticas/Para tener a mano» (documentos o vínculos) sale solo.
+  · Debajo, un índice y los laboratorios. Cada práctica es una tarjeta con un mosaico de miniaturas, «Ficha» y «Fotos»; sin fotos pone «Sin foto».
+    Al pulsar una miniatura se abre la foto en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
+  · Una foto nueva sale como «+1» en su tarjeta, que lleva a la carpeta. Entra en el mosaico al volver a ejecutar el guion.
   · Las prácticas que usan el montaje de otra asignatura son un vínculo (.url) a la carpeta donde están las fotos.
 
-Solo hay que tocarla si en laboratorios.html se añade una práctica o se le cambia el nombre:
+El guion se ejecuta para meter en los mosaicos las fotos nuevas, y también si en laboratorios.html se añade una práctica o se le cambia el nombre:
 
   python3 profesores/gen.py RUTA_DE_LA_WEB > guion.js
 
