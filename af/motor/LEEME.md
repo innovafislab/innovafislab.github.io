@@ -29,11 +29,12 @@ Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobr
 
 1. `env.js` de la práctica, con una sola línea: `//@@FILE fis_env.js`.
 2. `scn.js`: el tablero (`tbl`) va de x −1,05 a 1,1 o 1,25 y de z −0,80 o −0,90 hasta unos 5 cm por delante del montaje; `tres:1180, mesa:{alb:[.170,.242,.330],col:'#7489a0'}, fov:40, peli:{ex:1.02}`.
-3. `mods`: fuera `mec_luz.js`; `fis_real.js`, `fis_fondo2.js`, `fis_sala2.js` y `salah.js` antes de `fis_vis.js`, y `mec_m2.js` después.
-4. `a.js` empieza con `salaH({az:…,k:1.05})` y acaba con `mesaLisa();limpiaF();reflejoLigero();alcance();`.
+3. `mods`: fuera `mec_luz.js`; `fis_real.js`, `fis_fondo2.js`, `fis_sala2.js`, `salah.js` y `fis_mate.js` antes de `fis_vis.js`, y `mec_m2.js` después.
+4. `a.js` empieza con `salaH({az:…,k:1.05});mate();` y acaba con `mesaLisa();limpiaF();reflejoLigero();alcance();`.
 5. Los cables que caían por detrás de la mesa antigua acaban en `...porBorde(x,TBL.z0,radio)`.
 
 - `salaH`: como `sala`, pero vuelve a abrir el hueco del fregadero (`SCN.hole`) y dibuja la orilla del tablero antes que lo demás que es transparente. Con `sala` a secas, lo impreso en un vidrio que quede delante de la orilla de atrás sale cortado por una franja.
+- `mate` (`fis_mate.js`, desde el 26 de diciembre): la mesa azul mate y el mueble gris cálido de Vibración de cuerdas, sin cambiar la luz ni el fondo. Los tonos están ajustados para que, con esta luz y esta curva, se vean como los de la mesa del motor. `mate({fon:0})` deja los bancos del fondo como están.
 - `limpiaF`: roces y polvo con mesura y varillas de acero claro. Como `limpio()`, pero vale también sin `phy.js`.
 - `az` gira el laboratorio (grados): en la vista de frente, lo que queda detrás es lo que hay en esa dirección. Ventanas, en −110 y −50; pared lisa con la mesa del fondo, en −80 y −70; pizarra, en 20; estantería, en −150; puerta, en 97. `el` lo sube o lo baja. Detrás de una escala impresa en vidrio, pared lisa: mirar también las vistas de medida.
 - `salaH` hace también que el fondo liso de los recuadros sea del color que el agua supone fuera de la imagen, y que lo que se ve a través del agua y del vidrio salga de la misma imagen del laboratorio (`tBc`).
