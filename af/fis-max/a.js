@@ -1,9 +1,8 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('maxwell',985094330,'Y14Wpgi+jxlt5MMTO/qbh71goCD25Nr3mULZThQx5eWphr0SaLBvtASjxkmEvtIwUx4eDfNixQ6Ir0Bzdni80d4=');
-paredE({br:.62,mu:'.365,.341,.303',ti:'.34,.335,.325'});
+abierto({az:90,k:1.88,mu:'.498,.463,.398',tab:[.0785,.1435,.2360],ve:.75});acero('#a6a7a9',.19);
 mesaSuave();
-MF.nar.color.copy(lin('#b65739')); // con esta luz, el naranja de la rueda sale más vivo que en el laboratorio
 /* ================= dónde va cada cosa ================= */
 // MO: todo el montaje, algo girado sobre la mesa: la rueda se ve entre las dos varillas, casi de canto, con el eje a lo ancho, sus dos topes y los dos hilos a la vista. En él, la barra y el eje de la rueda van según x, la rueda baja en z = 0 y lo de atrás queda en z < 0
 const BET=.20,MOX=.010,MOZ=.108,MO=new THREE.Group();MO.position.set(MOX,0,MOZ);MO.rotation.y=BET;SC.add(MO);
@@ -30,7 +29,7 @@ varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34
 // El cronómetro, a la derecha de la base, derecho para quien mira; el calibre, a la izquierda y, en el móvil en vertical, delante
 const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(new THREE.Matrix4(),[[-8,32],[-11,47],[1,59],[30,62],[62,53],[88,31],[97,3],[86,-17],[66,-14],[55,7],[48,28],[32,43],[15,45],[8,32]]);{const g=CRO.B.g;SC.remove(g);CRG.add(g)}
 /* ================= la alimentación de la puerta ================= */
-const zR=TBL.z0,ALI=aliP([{ad:MX(.262,0,-.420,0,-1.30),c:[.190,-.222],v:2.15,s:1,gi:.45,L:1.55,in:[.50,-.36],sa:[.96,-.20],som:[.08,.36,-.445,.183],red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.500,.0031,-.640],[.520,.0031,-.790],...porBorde(.500,zR,.0029)]}}]);for(const g of ALI.todo)g.userData.noFit=true;
+const zR=TBL.z0,ALI=aliP([{ad:MX(.262,0,-.420,0,-1.30),c:[.190,-.222],v:2.15,s:1,gi:.45,L:1.55,in:[.50,-.36],sa:[.96,-.20],som:[.08,.36,-.445,.183],red:a=>{const u=[a.acd[0]-a.ac[0],a.acd[2]-a.ac[2]],l=Math.hypot(...u),q=k=>[a.acd[0]+u[0]/l*k,.0031,a.acd[2]+u[1]/l*k];return [q(.045),[.500,.0031,-.640],[.520,.0031,-.790],...porBorde(.500,zR,.0029),[.500,-.800,zR-.0121],[.500,-.858,zR-.002],[.500,-.888,zR+.030],[.500,-.897,zR+.088]]}}]);for(const g of ALI.todo)g.userData.noFit=true;
 /* ================= las dos manos que enrollan la rueda ================= */
 // Cogen los topes del eje, cada una con el pulgar por delante y el índice por detrás, atravesados al eje, y los hacen rodar: un dedo hacia arriba y el otro hacia abajo. Los antebrazos vienen de delante y de abajo
 const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);aparta([MIZ,true],[MDE]);

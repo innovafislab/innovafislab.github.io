@@ -9,7 +9,8 @@
 @media (orientation:landscape) and (max-height:385px) and (max-width:735px){.sim3 #pinL.col,.sim3 #pinL{width:200px}#pinL .rz{width:96px;height:92px}#pinL .f2 canvas,#pinL .f3 canvas{width:96px!important}}
 /* en el portátil, los recuadros van a la derecha, del lado de la puerta, bajo el panel y con su mismo ancho; el montaje queda a la izquierda */
 @media (min-width:821px) and (min-height:521px){html body:not(#_) .mctl,html body:not(#_) .mctl.bt{top:9px;bottom:auto}.sim3 #pinL,.sim3 #pinL.col{left:auto;right:9px;top:110px;bottom:auto;flex-direction:column;align-items:flex-start!important;gap:9px}.sim3 #pinL .co{flex-direction:column;align-items:flex-start;gap:9px}#pinL .rz{width:268px;height:330px;box-sizing:border-box}#pinL .f2 canvas,#pinL .f3 canvas{width:262px!important}}
-@media (min-width:821px) and (max-width:1010px) and (min-height:521px){.sim3 #pinL,.sim3 #pinL.col{top:147px}}
+/* ventana estrecha con la guía al lado: el panel baja, para no tapar los botones de arriba, y los recuadros son más pequeños, para que el montaje no quede detrás */
+@media (min-width:821px) and (max-width:1010px) and (min-height:521px){html body:not(#_) .mctl,html body:not(#_) .mctl.bt{top:48px}.sim3 #pinL,.sim3 #pinL.col{top:149px;align-items:flex-end!important}#pinL .rz{width:178px;height:226px}#pinL .f2 canvas,#pinL .f3 canvas{width:178px!important}}
 @media (min-width:1400px) and (min-height:800px){#pinL .rz{height:420px}}
 /* móvil estrecho (360 px): con 148 px, los recuadros pasaban del centro de la pantalla y el montaje se quedaba sin sitio */
 @media (max-width:385px) and (orientation:portrait){#pinL .rz{width:126px;height:158px}#pinL .f2 canvas,#pinL .f3 canvas{width:126px!important}#pinL .cl{display:none}#pinL .cs{display:inline}}

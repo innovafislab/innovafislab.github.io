@@ -1,13 +1,35 @@
 /* ================= rueda de Maxwell: rueda, hilo, base en A, regla con cursores y nuez en paralelo ================= */
 // De las fotos del 21 de febrero de 2023 y de diciembre de 2020 (01_Fisica/Rueda_de_Maxwell); la planta de la base, medida sobre la foto con la regla de un metro como patrón. Sin marcas. La rueda es la de la versión anterior: las mismas medidas, brazos, cubo y taladro
-MF.nar=mat('#c1563c',.20,.03,{envMapIntensity:.85,grain:.000007,gs:.020,cloud:.16,scr:.26,wear:.30,wcol:'#c9b9a6',dust:.02,id:'nar',frag:`{float w=clamp((.0011/gW-.6)/1.5,0.,1.);vec4 b=tz(5.3,.31);if(w>0.){vec3 a=grd(19.,.2);normal=incl(normal,a.yz*(.000045*w));}diffuseColor.rgb*=.955+.075*b.g;
+// El esmalte, en dos capas, como el de verdad: debajo, la pintura naranja, que da un brillo ancho; encima, el barniz, que refleja nítidas las ventanas y las lámparas de la sala (con las aguas de la piel de naranja). Dentro de la rueda, lo que refleja un brazo o la llanta es la propia rueda: rueE() lo busca en su dibujo (llanta, seis brazos y cubo).
+// Desgaste, el de las fotos: el canto de la llanta, con el metal a la vista en una línea fina e irregular; roces y picaduras en la banda, por donde rueda al dejarla en la mesa
+MF.nar=mat('#d8602c',.42,0,{grain:.000007,gs:.020,cloud:.14,scr:.22,dust:.015,id:'nar',
+ vhead:'varying vec3 vVO;',vert:'{mat3 m=mat3(modelMatrix);vec3 d=isOrthographic?vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z):cameraPosition-(modelMatrix*vec4(transformed,1.)).xyz;vVO=vec3(dot(m[0],d),dot(m[1],d),dot(m[2],d));}',
+ head:`varying vec3 vVO;
+float rueE(vec3 p,vec3 d,float s){float c=dot(p.yz,p.yz)-.002601;if(c>.00005)return 0.;float a=max(dot(d.yz,d.yz),1e-5),b=dot(p.yz,d.yz),t=(-b+sqrt(max(b*b-a*c,0.)))/a,w=.0004+s*t,k=1.-smoothstep(.0152-w,.0152+w,abs(p.x+t*d.x)),u=(abs(p.x)-.0046)/max(-d.x*sign(p.x),1e-4);
+if(u>0.&&u<t){vec2 q=p.yz+u*d.yz;q=vec2(-(q.x*.4794+q.y*.8776),q.x*.8776-q.y*.4794);vec3 e=abs(vec3(q.y,q.x*.8660-q.y*.5,q.x*.8660+q.y*.5));w=.0004+s*u;k=max(k,max(1.-smoothstep(.0042-w,.0042+w,min(e.x,min(e.y,e.z))),1.-smoothstep(.0140-w,.0140+w,length(q))));}return k;}
+float me=0.;vec3 co;
+`,
+ frag:`vec3 Ro;{float ro=length(vOP.yz)*1000.,ax=abs(vOP.x)*1000.,w=clamp((.0011/gW-.6)/1.5,0.,1.);vec4 b=tz(5.3,.31),n1=tz(11.,.17),n2=tz(47.,.53);float ng=n1.g*.55+n2.g*.30+n2.r*.15,fw=max(gW*650.,.10);
+ // el metal a la vista: en los dos cantos de la llanta y, por dentro, menos; en la boca del cubo; picaduras en la banda de rodadura
+ float e1=length(vec2(max(66.-ro,0.),max(15.8-ax,0.))),e2=ro<56.?length(vec2(max(ro-51.,0.),max(15.8-ax,0.))):9.,e3=ro<9.?length(vec2(max(8.7-ro,0.),max(18.05-ax,0.))):9.;
+ me=max(smoothstep(fw,-fw,e1-(.46+2.9*(ng-.46))),max(smoothstep(fw,-fw,e2-(.02+2.6*(ng-.50))),smoothstep(fw,-fw,e3-(-.05+2.4*(ng-.50)))));
+ if(ro>65.4){vec4 n3=tz(150.,.29);float q=vOP.x*1000.-1.,z=n3.g*.55+n2.g*.45,u=.775+.0011*q*q-.10*smoothstep(.45,.72,b.g),v=textureLod(tN,vec2(atan(vOP.y,vOP.z)*.4774648,vOP.x*31.),max(gL+5.,0.)).a;me=max(me,smoothstep(0.,.035+.02/max(w,.05),z-u)*w*.9);diffuseColor.rgb*=1.+(v-.5)*.10*w;roughnessFactor+=(v-.5)*.16*w;}
+ vec3 a=grd(19.,.2);if(w>0.)normal=incl(normal,a.yz*(.000030*w));diffuseColor.rgb*=.95+.09*b.g;
  // el taladro de la llanta: por dentro, oscuro
- float d=length(vec2(vOP.y,vOP.x-.0020)),k=step(vOP.z,-.0600)*(1.-smoothstep(.00150,.00190,d));diffuseColor.rgb*=1.-.90*k;IR*=1.-.75*k;}`}); // fundición esmaltada en naranja
-MF.top=mat('#ad2428',.20,0,{envMapIntensity:.85,grain:.000004,gs:.03,cloud:.12,scr:.34,dust:.02,id:'top'});       // plástico rojo brillante de los topes
+ float d=length(vec2(vOP.y,vOP.x-.0020)),k=step(vOP.z,-.0600)*(1.-smoothstep(.00150,.00190,d));diffuseColor.rgb*=1.-.90*k;IR*=1.-.75*k;me*=1.-k;
+ co=diffuseColor.rgb*(IR.rgb*.55+vec3(CEO))*.3183;Ro=reflect(-normalize(vVO),normalize(vON));
+ diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.35*smoothstep(1.1,.1,abs(e1-1.1))*(1.-me)*w),vec3(.50,.485,.465)*(.66+.55*n2.g),me);metalnessFactor=mix(metalnessFactor,.88,me);roughnessFactor=mix(roughnessFactor,.27+.2*n2.r,me);}`,
+ rad:'float ke=rueE(vOP,Ro,.30);radiance=mix(radiance*mix(.62,1.,me),co,ke*.9);',
+ end:`{vec3 nc=normalize(mix(geometryNormal,normal,.65));vec3 dd=max(abs(dFdx(geometryNormal)),abs(dFdy(geometryNormal)));float rc=.115+.9*max(max(dd.x,dd.y),dd.z)+.10*tz(2.1,.4).b,nk=clamp(dot(nc,V),0.,1.),F=(.045+.955*exp2((-5.55473*nk-6.98316)*nk))*(1.-me);vec3 Rk=alMundo(reflect(-V,nc)),cr=textureLod(tEC,Rk,clamp(7.43+2.*log2(rc),0.,6.)).rgb;
+ // hacia abajo, el tablero
+ if(Rk.y<-.004){vec2 q=(vWP.xz+Rk.xz*(max(vWP.y,.0004)/-Rk.y)-uTq.xy)*uTq.zw,e=smoothstep(vec2(0.),vec2(.05),min(q,1.-q));cr=mix(cr,vec3(TAB)*MSQ,e.x*e.y*smoothstep(0.,.06,-Rk.y));}
+ cr=mix(cr*mix(1.,so,.6)*uRoom,co,rueE(vOP,Ro,.05));gl_FragColor.rgb=gl_FragColor.rgb*(1.-F)+cr*F;}`.replace('TAB',()=>E0V.map(v=>(v*.9).toFixed(3)).join(',')).replace('MSQ',()=>MESAQ())});
+MF.nar.userData.o.frag=MF.nar.userData.o.frag.replace('CEO',()=>E0V.map(v=>(v*.20).toFixed(3)).join(','));
+MF.top=mat('#b3191f',.13,0,{envMapIntensity:1,grain:.000004,gs:.03,cloud:.12,scr:.34,dust:.02,id:'top'});       // plástico rojo brillante de los topes
 MF.bnv=mat('#2b2a37',.47,.03,{grain:.000095,gs:.0120,cloud:.22,scr:.26,wear:.36,wcol:'#6c6e7d',dust:.055,id:'bnv'}); // esmalte azul marino, de grano fino, de la base en A
 MF.goc=mat('#7d7a75',.62,0,{grain:.000020,gs:.018,cloud:.26,scr:.22,dust:.07,id:'goc'});       // goma clara de los pies
 MF.plc=mat('#8f8c86',.46,0,{grain:.000016,gs:.020,cloud:.22,scr:.30,wear:.25,wcol:'#d8d5cd',dust:.05,id:'plc'});    // plástico gris claro de las palomillas
-MF.cur=mat('#b95444',.40,0,{envMapIntensity:.8,grain:.000008,gs:.022,cloud:.14,scr:.30,dust:.02,id:'cur'});       // plástico rojo anaranjado de los cursores
+MF.cur=mat('#c4502f',.34,0,{envMapIntensity:1,grain:.000008,gs:.022,cloud:.14,scr:.30,dust:.02,id:'cur'});       // plástico rojo anaranjado de los cursores
 MF.caj=mat('#c9c8c3',.42,.05,{grain:.000009,gs:.020,cloud:.20,scr:.36,wear:.40,wcol:'#8f9092',dust:.04,id:'caj'});       // caja de aluminio lacada en gris muy claro del sujetador
 MF.cte=mat('#c3c7ca',.45,0,{brush:2,cloud:.25,scr:.3,id:'cte',frag:'IR=vec4(2.35,2.40,2.46,1.);'}); // cara del corte del eje
 MF.hir=mat('#77716a',.70,0,{cloud:.12,scr:.2,dust:0,id:'hir'}); // los nudos y lazos de ese hilo
@@ -49,10 +71,10 @@ function hiloT(o={}){const r=HRR,u={uPxH:{value:.001},uLg:{value:1}},m=new THREE
 // las vueltas del eje: una hélice de verdad que empieza en un punto fijo del eje, del lado de la rueda, y crece hacia fuera. lado: −1 o 1; x0: dónde empieza (m); n: vueltas que caben. pon(v, s): vueltas que hay enrolladas y hacia qué lado (1 o −1). Origen de los ángulos: hacia +z
 function vueltasM(par,r,lado,x0,n,mt){const q=18,k=5,m=Math.ceil(n*q)+1,R=r+HRR,P=new Float32Array(3*m*(k+1)),N=new Float32Array(3*m*(k+1)),U=new Float32Array(2*m*(k+1)),I=[],J=[],K=[],t=HPS/(2*Math.PI),l=Math.hypot(t,R);
  for(let i=0;i<m;i++){const a=i/q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),x=lado*(x0+t*a),T=[lado*t/l,R*c/l,-R*s/l],n0=[0,s,c],b=[T[1]*n0[2]-T[2]*n0[1],T[2]*n0[0]-T[0]*n0[2],T[0]*n0[1]-T[1]*n0[0]];for(let j=0;j<=k;j++){const f=j/k*2*Math.PI,C=Math.cos(f),D=Math.sin(f),o=i*(k+1)+j;for(let e=0;e<3;e++){const w=C*n0[e]+D*b[e];N[3*o+e]=w;P[3*o+e]=[x,R*s,R*c][e]+HRR*w}U[2*o]=j/k;U[2*o+1]=a*l}}
- for(let i=0;i<m-1;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+1,c=a+k+1,d=c+1;lado>0?I.push(a,b,c,b,d,c):I.push(a,c,b,b,c,d)}
+ for(let i=0;i<m-1;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+1,c=a+k+1,d=c+1;I.push(a,b,c,b,d,c)}
  // de lejos: la mitad de anillos y tres lados; de muy lejos, un manguito liso con un anillo por vuelta (el lado de fuera del hilo)
- for(let i=0;i+2<m;i+=2)for(const [j0,j1] of[[0,1],[1,k-1],[k-1,k]]){const a=i*(k+1)+j0,b=i*(k+1)+j1,c=(i+2)*(k+1)+j0,d=(i+2)*(k+1)+j1;lado>0?J.push(a,b,c,b,d,c):J.push(a,c,b,b,c,d)}
- for(let i=0;i+q<m;i+=3){const a=i*(k+1),b=(i+3)*(k+1),c=(i+q)*(k+1),d=Math.min(i+q+3,m-1)*(k+1);lado>0?K.push(a,b,c,b,d,c):K.push(a,c,b,b,c,d)}
+ for(let i=0;i+2<m;i+=2)for(const [j0,j1] of[[0,1],[1,k-1],[k-1,k]]){const a=i*(k+1)+j0,b=i*(k+1)+j1,c=(i+2)*(k+1)+j0,d=(i+2)*(k+1)+j1;J.push(a,b,c,b,d,c)}
+ for(let i=0;i+q<m;i+=3){const a=i*(k+1),b=(i+3)*(k+1),c=(i+q)*(k+1),d=Math.min(i+q+3,m-1)*(k+1);K.push(a,b,c,b,d,c)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array([...I,...J,...K]),1));g.computeBoundingSphere();
  const L=[[0,I.length,6*k*q],[I.length,J.length,9*q],[I.length+J.length,K.length,2*q]],me=new THREE.Mesh(g,mt),w=V3();let v=n;par.add(me);
  // cuántas vueltas se dibujan y con cuánto detalle, según lo que mide un píxel en cada vista
