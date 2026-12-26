@@ -6,8 +6,8 @@ y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en
 Todo se hace desde la página: ningún botón acaba en la vista de carpetas de SharePoint (salvo en el móvil, donde no se puede arrastrar).
 
   · Arriba del todo, en todas las páginas, «Volver a la web» y el índice de los laboratorios.
-  · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, lo que se vaya añadiendo, «Arrastra aquí un documento» y «Añade un enlace».
-    Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
+  · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, la carpeta de las fichas por curso, lo que se vaya añadiendo, «Arrastra aquí un documento»
+    y «Añade un enlace». Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
     ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Para quitar algo: botón derecho, «Eliminar».
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
@@ -15,10 +15,14 @@ Todo se hace desde la página: ningún botón acaba en la vista de carpetas de S
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
   · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
     (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
-    (SitePages/Practicas/<número de su carpeta>.aspx), con todas sus fotos y «Volver» a la de su laboratorio.
-  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. En el mosaico entra sola en cinco minutos como mucho: la pone la tarea
-    «Miniaturas de la página Profesores» de Power Automate, en la cuenta del propietario del equipo (miniaturas.json es una copia de cómo está hecha). Si se parase,
-    las miniaturas dejarían de cambiar y todo lo demás seguiría igual: se ponen al día volviendo a ejecutar el guion.
+    (SitePages/Practicas/<número de su carpeta>.aspx), con «Volver» a la de su laboratorio, los otros documentos y todas las fotos.
+  · «Otros» es el cajón de lo que no es ficha ni foto: el manual de un aparato, una referencia, un vídeo… No se pregunta de qué tipo es: se ve por el icono y el nombre.
+    Vacío, lleva a añadirlo a la página de la práctica, con la misma fila que la de arriba («Arrastra aquí un documento», «Añade un enlace»). Con algo dentro, dice cuántos hay
+    y abre la lista. Es otra biblioteca, «Otros documentos», con una carpeta por práctica. Un documento soltado encima de una tarjeta cae entre las fotos y pasa solo a «Otros».
+  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. En el mosaico entra sola en cinco minutos como mucho, igual que el número de «Otros»:
+    los pone la tarea «Miniaturas de la página Profesores» de Power Automate, en la cuenta del propietario del equipo (miniaturas.json es una copia de cómo está hecha), que es
+    también la que pasa a «Otros» un documento soltado en una tarjeta. Si se parase, las tarjetas dejarían de cambiar y todo lo demás seguiría igual: se ponen al día volviendo
+    a ejecutar el guion.
   · Las fichas de la web son una copia aparte y no cambian solas. La tarea «Avisar de cambios en las fichas» de Power Automate mira cada hora la carpeta compartida
     de las fichas y escribe al coordinador si alguien cambia, añade, mueve o borra alguna: cuál, quién y cuándo, con un enlace para verla y otro a sus versiones
     anteriores (avisos.json es una copia de cómo está hecha; lo que ya ha avisado lo apunta en la lista oculta «Avisos de las fichas»). Pasarla a la web lo decide él.
