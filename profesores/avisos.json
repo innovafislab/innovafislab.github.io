@@ -67,7 +67,9 @@
    "type": "Select",
    "inputs": {
     "from": "@body('Recientes')",
-    "select": "@item()?['id']"
+    "select": {
+     "i": "@item()?['id']"
+    }
    }
   },
   "Nuevas": {
@@ -99,7 +101,7 @@
     }
    }
   },
-  "Claves": {
+  "Lineas": {
    "runAfter": {
     "Datos": [
      "Succeeded"
@@ -107,20 +109,10 @@
    },
    "type": "Select",
    "inputs": {
-    "from": "@body('Datos')",
-    "select": "@item()?['clave']"
-   }
-  },
-  "Lineas": {
-   "runAfter": {
-    "Claves": [
-     "Succeeded"
-    ]
-   },
-   "type": "Select",
-   "inputs": {
     "from": "@range(0,length(body('Datos')))",
-    "select": "@if(contains(take(body('Claves'),item()),body('Claves')?[item()]),'',body('Datos')?[item()]?['texto'])"
+    "select": {
+     "t": "@if(contains(string(take(body('Datos'),item())),body('Datos')?[item()]?['clave']),'',body('Datos')?[item()]?['texto'])"
+    }
    }
   },
   "Avisos": {
@@ -132,12 +124,25 @@
    "type": "Query",
    "inputs": {
     "from": "@body('Lineas')",
-    "where": "@not(equals(item(),''))"
+    "where": "@not(equals(item()?['t'],''))"
+   }
+  },
+  "Indice": {
+   "runAfter": {
+    "Avisos": [
+     "Succeeded"
+    ]
+   },
+   "type": "Compose",
+   "inputs": {
+    "r": {
+     "a": "@body('Avisos')"
+    }
    }
   },
   "Asunto": {
    "runAfter": {
-    "Avisos": [
+    "Indice": [
      "Succeeded"
     ]
    },
@@ -151,7 +156,7 @@
     ]
    },
    "type": "Compose",
-   "inputs": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.5;color:#17324d\">',join(body('Avisos'),''),'<p style=\"margin:30px 0 0 0;color:#4a5b6c;font-size:15px\">La web de los alumnos sigue igual que estaba. Para que tenga este cambio, dile a Claude «súbela».<br>En la lista de versiones anteriores las horas salen con 9 horas menos.</p></div>')"
+   "inputs": "@concat('<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.5;color:#17324d\">',join(xpath(xml(outputs('Indice')),'/r/a/t/text()'),''),'<p style=\"margin:30px 0 0 0;color:#4a5b6c;font-size:15px\">La web de los alumnos sigue igual que estaba. Para que tenga este cambio, dile a Claude «súbela».<br>En la lista de versiones anteriores las horas salen con 9 horas menos.</p></div>')"
   },
   "Si_hay_algo": {
    "runAfter": {
@@ -215,7 +220,7 @@
       "accept": "application/json;odata=nometadata",
       "content-type": "application/json;odata=nometadata"
      },
-     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Vistas\",\"FieldValue\":\"@{join(body('Numeros'),';')}\"},{\"FieldName\":\"Fallos\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":true}"
+     "parameters/body": "{\"formValues\":[{\"FieldName\":\"Vistas\",\"FieldValue\":\"@{replace(string(body('Numeros')),'\"','')}\"},{\"FieldName\":\"Fallos\",\"FieldValue\":\"0\"}],\"bNewDocumentUpdate\":true}"
     },
     "authentication": "@parameters('$authentication')"
    }
