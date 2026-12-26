@@ -1,0 +1,144 @@
+{
+ "_": "La tarea «Miniaturas de la página Profesores» de Power Automate (la explicación, en gen.py). No lleva ninguna clave: la conexión con SharePoint es la de quien la crea.",
+ "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+ "contentVersion": "1.0.0.0",
+ "parameters": {
+  "$connections": {
+   "defaultValue": {},
+   "type": "Object"
+  },
+  "$authentication": {
+   "defaultValue": {},
+   "type": "SecureObject"
+  }
+ },
+ "triggers": {
+  "Cada_cinco_minutos": {
+   "recurrence": {
+    "frequency": "Minute",
+    "interval": 5
+   },
+   "type": "Recurrence"
+  }
+ },
+ "actions": {
+  "Fotos": {
+   "runAfter": {},
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+     "parameters/method": "GET",
+     "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileDirRef&$filter=FSObjType eq 0 and (File_x0020_Type eq 'jpg' or File_x0020_Type eq 'jpeg' or File_x0020_Type eq 'png' or File_x0020_Type eq 'webp' or File_x0020_Type eq 'heic' or File_x0020_Type eq 'gif')&$orderby=FileLeafRef&$top=4000",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata"
+     }
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Tarjetas": {
+   "runAfter": {
+    "Fotos": [
+     "Succeeded"
+    ]
+   },
+   "type": "OpenApiConnection",
+   "inputs": {
+    "host": {
+     "connectionName": "shared_sharepointonline",
+     "operationId": "HttpRequest",
+     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    },
+    "parameters": {
+     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+     "parameters/method": "GET",
+     "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileRef,IFLFotos&$filter=FSObjType eq 1 and IFLPractica ne null&$top=500",
+     "parameters/headers": {
+      "accept": "application/json;odata=nometadata"
+     }
+    },
+    "authentication": "@parameters('$authentication')"
+   }
+  },
+  "Indice": {
+   "runAfter": {
+    "Tarjetas": [
+     "Succeeded"
+    ]
+   },
+   "type": "Compose",
+   "inputs": {
+    "r": {
+     "f": "@body('Fotos')?['value']"
+    }
+   }
+  },
+  "Comparar": {
+   "runAfter": {
+    "Indice": [
+     "Succeeded"
+    ]
+   },
+   "type": "Select",
+   "inputs": {
+    "from": "@body('Tarjetas')?['value']",
+    "select": {
+     "Id": "@string(item()?['Id'])",
+     "antes": "@coalesce(item()?['IFLFotos'],'')",
+     "ahora": "@join(take(xpath(xml(outputs('Indice')),concat('/r/f[FileDirRef=\"',item()?['FileRef'],'\"]/Id/text()')),40),';')"
+    }
+   }
+  },
+  "Distintas": {
+   "runAfter": {
+    "Comparar": [
+     "Succeeded"
+    ]
+   },
+   "type": "Query",
+   "inputs": {
+    "from": "@body('Comparar')",
+    "where": "@not(equals(string(item()?['antes']),string(item()?['ahora'])))"
+   }
+  },
+  "Para_cada_una": {
+   "foreach": "@body('Distintas')",
+   "runAfter": {
+    "Distintas": [
+     "Succeeded"
+    ]
+   },
+   "type": "Foreach",
+   "actions": {
+    "Apuntar": {
+     "runAfter": {},
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+       "parameters/method": "POST",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items(@{items('Para_cada_una')?['Id']})/ValidateUpdateListItem",
+       "parameters/headers": {
+        "accept": "application/json;odata=nometadata",
+        "content-type": "application/json;odata=nometadata"
+       },
+       "parameters/body": "{\"formValues\":[{\"FieldName\":\"IFLFotos\",\"FieldValue\":\"@{items('Para_cada_una')?['ahora']}\"}],\"bNewDocumentUpdate\":true}"
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    }
+   }
+  }
+ }
+}

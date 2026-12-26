@@ -5,19 +5,21 @@ Desde el 26 de diciembre de 2026 la página no está en la web, que es pública:
 y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
 Todo se hace desde la página: ningún botón acaba en la vista de carpetas de SharePoint (salvo en el móvil, donde no se puede arrastrar).
 
-  · «Para tener a mano»: los documentos de la carpeta «Fotos de prácticas/Para tener a mano». Se añaden arrastrándolos a la página.
-  · «Enlaces»: la lista «Enlaces» del sitio, para lo que ya está guardado en otra parte. «Añadir un enlace» abre un formulario con el enlace
-    y el nombre y, al guardar, vuelve solo a la página.
+  · Arriba, en una sola fila: el horario de profesores, la guía de los polímetros, lo que se vaya añadiendo, «Arrastra aquí un documento» y «Añade un enlace».
+    Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
+    ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Para quitar algo: botón derecho, «Eliminar».
   · Debajo, un índice y los laboratorios. Cada práctica es una tarjeta con un mosaico de miniaturas, y es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
   · «Ficha» abre el documento, o una lista si hay varios (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
     (SitePages/Practicas/<número de su carpeta>.aspx), con todas sus fotos y «Volver a Profesores».
-  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. Entra en el mosaico al volver a ejecutar el guion.
+  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. En el mosaico entra sola en cinco minutos como mucho: la pone la tarea
+    «Miniaturas de la página Profesores» de Power Automate, en la cuenta del propietario del equipo (miniaturas.json es una copia de cómo está hecha). Si se parase,
+    las miniaturas dejarían de cambiar y todo lo demás seguiría igual: se ponen al día volviendo a ejecutar el guion.
   · Las prácticas con el montaje de otra asignatura tienen su propia carpeta, que se estrena con una copia de aquellas fotos.
 
-El guion se ejecuta para meter en los mosaicos las fotos nuevas, y también si en laboratorios.html se añade una práctica o se le cambia el nombre:
+El guion se ejecuta si en laboratorios.html se añade una práctica o se le cambia el nombre:
 
-  python3 profesores/gen.py RUTA_DE_LA_WEB > guion.js
+  python3 profesores/gen.py RUTA_DE_LA_WEB > profesores/guion.js
 
 y ejecutar guion.js (sp.js con los datos dentro) en una pestaña del equipo abierta por su propietario. Se puede repetir: no borra nada y no duplica nada.
 El programa se para con un aviso si falta decir en qué carpeta están la ficha o las fotos de una práctica (FICHAS, FICHA y FOTOS).
