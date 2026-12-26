@@ -511,7 +511,7 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  // Los móviles se reparten en dos: los que se están moviendo (A), que se recalculan en cada fotograma, y los demás, cuya luz se calcula solo cuando cambia el reparto
  let A=new Set(),tA=0;const activo=b=>b.vis&&!b.fuera;
  function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>(i===13&&b.vib||2e-6)){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
- const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1};
+ const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1||!!b.noda};
  // B.viejo: hay puntos que miran hacia el otro lado con la luz sin poner al día; si nada se mueve pero la cámara sí, se ponen
  // Hasta que la luz se ha calculado una vez, lo sumado solo está a la vista dentro de B.step (en): si algo ya se mueve al abrir y la imagen aparece antes de acabar la cuenta (un equipo lento, boot.js), rehacer la luz desde fuera tomaría el mapa vacío y la escena saldría negra
  const cP=V3();let en=false;
@@ -1660,6 +1660,9 @@ vec3 labo(vec3 d,float s){float e=asin(clamp(d.y,-1.,1.))+s;vec2 q=vec2(atan(d.x
  const suelo=im=>{const n=64,c=document.createElement('canvas');c.width=n;c.height=1;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,im.height*.955,im.width,im.height*.045,0,0,n,1);const P=x.getImageData(0,0,n,1).data,d=s.image.data;for(let k=0;k<3;k++){let m=0;for(let j=0;j<n;j++)m+=P[j*4+k]/n;for(let i=0;i<n;i++){let v=0,w=0;for(let j=0;j<n;j++){let a=Math.abs(i-j);a=Math.min(a,n-a)*360/n;const g=Math.exp(-a*a/800);v+=P[j*4+k]*g;w+=g}d[i*4+k]=v/w;d[(n+i)*4+k]=m}}for(let i=0;i<2*n;i++)d[i*4+3]=255;s.needsUpdate=true};
  const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;suelo(im);if(t.cubo)t.cubo();if(typeof invalidate==='function')invalidate()};im.src=FONDO;
  camReset=(g=>()=>{g();gira()})(camReset);return {u,gira}})();
+/* ================= el mueble de la mesa, en las prácticas de fondo abierto ================= */
+// Va en mods detrás de tfe_lab.js, que le pone los cajones de fai_mueble.js y su color. Por detrás, donde están las tomas de la red, el mueble es liso; por delante, un número entero de cajones, para que ninguno quede cortado en la esquina (lo mismo que hace muebleMate, de mueble_mate.js, pero con el color de tfe_lab.js)
+{const f=v=>v.toFixed(4),w=TBL.x1-TBL.x0-.068,n=Math.max(1,Math.round(w/.45)),h=f(w/n);BANCO.traverse(q=>{const c=q.isMesh&&q.material.userData.o;if(!c||c.id!=='mueble')return;for(const [a,b] of[['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['de=step(.5,abs(vON.z))','de=step(.5,vON.z)'],['if(y<.052||de<.5)j=1.;','if(y<.048||de<.5)j=1.;']])c.frag=c.frag.replace(a,b)})}
 /* ================= lo que las piezas de este bloque esperan del motor ================= */
 // Las prácticas de Electromagnetismo usan el motor 2 (af/motor), el de Acústica y Fluidos: su sala, su luz de ventana, su mesa y su cámara. Aquí, solo lo que falta
 // Un Cuerpo puede llevar piezas vivas: teclas, palancas, interruptores y mandos que se dibujan con él, en su misma malla, y que emo_viv.js mueve al tocarlos. viva(o, f): lo que añada f es una de ellas; o.m, su sitio en el marco del momento (z, hacia fuera); lo demás de o, en emo_viv.js. MANDOS: los mandos giratorios que van aparte (mandoG)
