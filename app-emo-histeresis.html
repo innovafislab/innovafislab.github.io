@@ -327,7 +327,7 @@ const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // En el móvil, donde el montaje puede ir en vertical, la mesa es más honda
 const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth||box.clientHeight>box.clientWidth;
-const SCN={tbl:{x0:-.86,x1:.86,z0:HONDA?-.60:-.44,z1:.52},ty:.06,piv:()=>[PIE.g.position.x,PIE.g.position.z,.04,.20]};
+const SCN={tbl:{x0:-.86,x1:.86,z0:HONDA?-.64:-.44,z1:.52},ty:.06,piv:()=>[PIE.g.position.x,PIE.g.position.z,.04,.20]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
