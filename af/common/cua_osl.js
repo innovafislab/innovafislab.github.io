@@ -55,4 +55,4 @@ function mandos(O,H){const J=osMandos(O,Object.assign({t0:osT(1e-6),t1:osT(.5)},
 const ini=q=>Object.assign(osIni({c:[{on:1,v:7,p:-3,ac:0,inv:0},{on:1,v:7,p:-3,ac:0,inv:0}],t:osT(5e-3),tr:{s:0,l:3,e:0,m:0}}),{xy:1,off:0,pe:0,co:0},q||{});
 // lo guardado en la sesión, si es válido
 const lee=(q,d=ini())=>{if(!q||typeof q!=='object')return d;const n=(v,a,b,e)=>v!==null&&isFinite(+v)?Math.round(cl(+v,a,b)):e,f=(v,a,b,e)=>v!==null&&isFinite(+v)?cl(+v,a,b):e;d.c.forEach((c,i)=>{const s=(q.c||[])[i]||{};c.on=n(s.on,0,1,c.on);c.v=n(s.v,0,9,c.v);c.p=f(s.p,-4,4,c.p);c.ac=n(s.ac,0,2,c.ac);c.inv=n(s.inv,0,1,c.inv)});for(const [k,b] of[['run',1],['xy',1],['off',1],['pe',4],['co',1],['aq',2],['ma',2]])d[k]=n(q[k],0,b,d[k]);d.t=n(q.t,osT(1e-6),osT(.5),d.t);d.x=f(q.x,-7.6,7.6,d.x);d.mv=n(q.mv,0,9,d.mv);d.mp=f(q.mp,-4,4,d.mp);const t=q.tr||{};d.tr={s:n(t.s,0,1,0),l:f(t.l,-40,40,3),e:n(t.e,0,1,0),m:n(t.m,0,1,0)};return d};
-return {ini,lee,pasa,pinta,mandos,V:OSV,XG,Vx:osVx,PER}})();
+return {ini,lee,pasa,pinta,mandos,V:OSV,T:OST,XG,Vx:osVx,Tx:osTx,U:osU,PER}})();

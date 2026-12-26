@@ -38,7 +38,9 @@ require('./base.js')({p:'_cua-frd.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok}
   a=await od();await gir('tl',50);b=await od();ok('nivel del disparo',b.tr.l!==a.tr.l,[a.tr.l,b.tr.l]);await pul('hor');await pul('auto');await w(200);ok('auto',await ev(()=>!!__app.MO.msg));
   await pul('c0');ok('menú del canal 1',(await od()).mn==='c0');await toc('m');ok('el multifunción, apretado, cierra el menú',!(await od()).mn);
   await pul('adq');await pul('s3');await pul('adq');ok('otra vez en XY',(await od()).xy===1&&!(await od()).mn);
-  await pul('on');ok('apagado: pantalla a oscuras',(await od()).off===1&&await ev(()=>(__app.osc(true),__app.OSD.D.x).getImageData(700,500,1,1).data[2]<60));await pul('run');await gir('v0',50);await pul('on');await w(300);ok('encendido otra vez',(await od()).off===0);
+  // el interruptor está abajo a la izquierda, fuera de la vista de los mandos en una ventana estrecha
+  await ev(()=>{const A=__app,g=A.OSD.g,v=new THREE.Vector3(.0,.06,0).applyMatrix4(g.matrixWorld);A.view(g.rotation.y,.20,.60,v.x,v.y,v.z)});await w(400);
+  await pul('on');ok('apagado: pantalla a oscuras',(await od()).off===1&&await ev(()=>(__app.osc(true),__app.OSD.D.x).getImageData(700,500,1,1).data[2]<60));await pul('on');await w(300);ok('encendido otra vez',(await od()).off===0);
   await ev(()=>{Object.assign(__app.S(),{od:__app.OSL.ini()});document.querySelector('.mctl').style.display=''});d=await sim(.2)}
  // interruptor general del aparato de control, en su espalda
  {await ev(()=>{const g=__app.UNI.red.g.parent,q=g.getWorldPosition(new THREE.Vector3());__app.view(__app.UNI.g.rotation.y+Math.PI,.10,.40,q.x,q.y,q.z)});await w(400);const q=await P(...await ev(()=>__app.UNI.red.g.localToWorld(new THREE.Vector3(0,0,.0025)).toArray()));await p.mouse.click(...q);await w(500);d=await sim(9);ok('interruptor del aparato de control: sin tensiones, sin curva',(await S()).uo===0&&d.UA===0&&d.x[1]-d.x[0]<.2&&d.dy<.2&&d.fc<.4&&d.u[0]==='0',d);await p.mouse.click(...q);await w(500);d=await sim(14);ok('y al encenderlo, como estaba',(await S()).uo===1&&d.x[1]>5.8&&d.u[0]==='1',d)}
