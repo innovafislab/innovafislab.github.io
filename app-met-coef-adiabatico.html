@@ -1911,6 +1911,24 @@ let AYLB=false;const ayLibre=o=>{AYL.lib_=Object.assign({a:'',t:'',d:'',si:()=>A
 {const f=ayuda;ayuda=o=>{const R=f(o);if(o.L&&o.L.lib_){const g=AYU.bt.onclick;AYU.bt.onclick=()=>{g();if(AYU.on&&!PM()){AYLB=true;AYU.va('lib_');AYLB=false;AYU.va('ini')}}}return R}}
 // con una ventana de medir abierta, el recuadro no se queda encima de ella
 {const s=document.createElement('style');s.textContent='.card.meas .ayu>div{visibility:hidden!important}';document.head.append(s)}
+/* ================= el mueble de la mesa, gris cálido y con cajones, sin llamarlo desde a.js ================= */
+// Lo mismo que muebleMate(), para las prácticas con la pared de azulejo, y algo más cálido, porque su luz tira a fría: basta con ponerlo en mods. Va en un ámbito propio, así que no choca con fai_mueble.js ni con tfe_lab.js si luego se le pone el laboratorio detrás
+;(()=>{
+/* ================= el mueble de la mesa, con sus cajones ================= */
+// Para cuando la mesa se ve por delante. Es el mueble que pone tablero() en fis_sala2.js, sin el laboratorio de detrás: bajo el tablero, una baranda de tubo gris; debajo, algo metidos, los cajones, de 45 cm, con su rendija y su tirador redondeado. cajones() se llama una vez, antes del primer dibujo
+const cajones=()=>BANCO.traverse(q=>{const c=q.isMesh&&q.material.userData.o;if(!c||c.id!=='mueble'||c.fis)return;c.fis=1;const f=v=>v.toFixed(4),y0=SCN.edge?SCN.edge.t:.030;
+ c.frag=`{float y=-(vOP.y+${f(y0)}),x=vOP.x,w=max(gW,1e-5);vec4 a=texture2D(tN,vec2(vOP.x+vOP.z,vOP.y)*2.3);diffuseColor.rgb*=vec3(.96,.945,.915)*(.955+.08*a.g);
+float ba=1.-smoothstep(.046-w,.046+w,y),X=(x-(${f((TBL.x0+TBL.x1)/2)}))/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c),r=(y-.052)/.152,h=fract(r)*.152;
+// j: 0, en la rendija entre dos frentes (2,6 mm), con su grosor de verdad en cada dirección; de: solo por delante y por detrás, que los costados son lisos
+vec2 wj=max(fwidth(vec2(x,y)),vec2(1e-5)),jj=clamp((.0013-vec2(g,min(h,.152-h)))/wj+.5,0.,1.)*min(vec2(1.),.0026/wj);float j=1.-max(jj.x,jj.y),de=step(.5,abs(vON.z));if(y<.052||de<.5)j=1.;vec3 cj=diffuseColor.rgb*(1.-.78*(1.-j));
+float t1=de*(1.-smoothstep(.0048,.0048+w,length(vec2(max(abs(c)-.0632,0.),h-.046)))),t2=de*(1.-smoothstep(.050,.078,abs(c)))*smoothstep(.030,.052,h)*(1.-smoothstep(.054,.074,h));if(y>.052){cj*=1.-.38*t2;cj=mix(cj,vec3(.40,.41,.42)*(.62+1.30*smoothstep(.0515,.0425,h)),t1);}
+cj*=1.-.55*exp(-max(y-.046,0.)*26.);diffuseColor.rgb=mix(cj,vec3(.46,.47,.48)*(1.+.30*smoothstep(.020,.008,abs(y-.018))),ba);diffuseColor.rgb*=1.-.80*exp(-y*150.);}`});
+/* ================= el mueble de la mesa, gris cálido y mate ================= */
+// Para las prácticas con la luz del motor en las que se ve la mesa por delante: el mismo mueble que en Vibración de cuerdas, en vez del blanco, que deslumbraba. Va en mods detrás de fai_mueble.js, que pone los cajones; muebleMate() se llama una vez, al final de a.js. Los cajones, solo por delante (por detrás están las tomas de red) y en un número entero a lo ancho, para que ninguno quede cortado en la esquina
+// Con la luz de fis_env.js, lo mismo lo hace mate() (fis_mate.js)
+const muebleMate=(o={})=>{cajones();const f=v=>v.toFixed(4),w=TBL.x1-TBL.x0-(SCN.edge?.150:.068),n=Math.max(1,Math.round(w/.45)),h=f(w/n);BANCO.traverse(q=>{const m=q.isMesh&&q.material,c=m&&m.userData.o;if(!c||c.id!=='mueble')return;m.color.copy(lin(o.col||'#a9a7a3'));
+ for(const [a,b] of[['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['vec3(.40,.41,.42)','vec3(.34,.335,.325)'],['vec3(.46,.47,.48)','vec3(.40,.41,.42)'],['de=step(.5,abs(vON.z))','de=step(.5,vON.z)'],['if(y<.052||de<.5)j=1.;','if(y<.048||de<.5)j=1.;']]){if(!c.frag.includes(a))console.warn('mueble_mate: fai_mueble.js ha cambiado');c.frag=c.frag.replace(a,b)}})};
+muebleMate({col:'#a6a298'})})();
 /* ================= coeficiente adiabático: materiales ================= */
 // La misma app sirve a dos laboratorios: con ?lab=termo, la flecha vuelve a Termodinámica
 const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase();if(LABQ==='termo'){document.body.dataset.lab=LABQ;const b=document.querySelector('header a.back');if(b){b.href='laboratorios.html#termo';b.setAttribute('aria-label','Volver al Laboratorio de Termodinámica')}}
