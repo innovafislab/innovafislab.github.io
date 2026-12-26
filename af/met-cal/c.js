@@ -110,7 +110,9 @@ let LK='S';function cable(n){const l=c=>({p:c.p.clone().applyMatrix4(GL.matrixWo
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.pa);PV.sit(...L.pv);GK.position.set(L.k[0],0,L.k[1]);GK.updateMatrixWorld(true);GB.position.set(L.b[0],0,L.b[1]);GB.rotation.y=L.b[2];GB.updateMatrixWorld(true);if(!(AN&&AN.k==='hielo')){const p=V3(0,YPL,ZPL).applyMatrix4(GB.matrixWorld);GC.position.copy(p);GC.rotation.set(0,L.b[2]+.3,0)}GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];
  // clavija: enchufada en la espalda de la del voltímetro, y tumbada en la mesa
  PLI.b.copy(mul(SRC.W,SRC.cl.p[0].m));PLI.pb.setFromMatrixPosition(PLI.b);PLI.qb.setFromRotationMatrix(PLI.b);{const z=V3(Math.sin(L.c[2]),0,Math.cos(L.c[2])),y=V3(0,1,0),x=V3().crossVectors(y,z),m=new THREE.Matrix4().makeBasis(x,y,z).multiply(MX(0,0,0,0,0,112*DEG));PLI.pa.set(L.c[0],.0049,L.c[1]);PLI.qa.setFromRotationMatrix(m)}
- clavija(S.f===2&&!S.z?1:0);for(const n of['V1','V2','B1','B2'])cable(n);{const s=SRC.red();HR.set('N',...redA(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.060]]))}
+ clavija(S.f===2&&!S.z?1:0);for(const n of['V1','V2','B1','B2'])cable(n);
+ // el de red: la fuente está casi en el canto de la mesa, así que cuelga desde la propia clavija hasta la toma del mueble, que va entre el tirador de un cajón y la rendija (como redC, en emo_fle.js, que aquí puede no estar)
+ {const s=SRC.red(),p=s.p,z=TBL.z0,c=(TBL.x0+TBL.x1)/2,q=c+Math.round((p.x-.015-c)/.45)*.45,d=p.x-.015-q,x=q+(d<0?-1:1)*cl(Math.abs(d),.112,.180),e=tomaX(x),f=Math.min(z-.026,p.z-.034),u=(p.x+x)/2,m=.4*u+.6*x,g=(f+RZT-.0200)/2;HR.set('N',s,{p:V3(e,RYT+.0300,RZT-.0200),d:V3(0,1,0)},p.z-z>.030?[[u,.0036,z+.012],[m,-.020,f+.004],[(x+e)/2,-.060,g]]:[[u,p.y*.45,f+.006],[m,-.030,f],[(x+e)/2,-.068,g]],{k2:.02,s:.012,k:.010,toma:e})}
  for(const [o,k] of[[PA,'pa'],[PV,'pv']]){const p=hacia(o.W,0,0,.036);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}VIS.k='';if(!AN)pinta(true)}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.03,.50],T:[-.04,.59],P:[-.03,.40]};

@@ -1,0 +1,32 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>To interpret some intensity, duration and frequency curves of rainfall (IDF curves) and to obtain the parameters of one of them by measuring the rain of several events.</p>
+<h2>Theory</h2>
+<p>An IDF curve gives the mean intensity <i>I</i> of the heaviest rain to be expected once every <i>T</i> years, depending on how long the event lasts, <i>t</i>. The return period <i>T</i> expresses a statistical frequency: it does not mean that the event is repeated exactly every <i>T</i> years. In this experiment the model used is</p>
+<div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I of t equals a over t plus b to the c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
+<p>with <i>b</i> known. The rain accumulated in the event is</p>
+<div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P equals I times t over sixty"><i>P</i> = <i>It</i>/60</div>
+<p>with <i>P</i> in mm, <i>I</i> in mm/h and <i>t</i> in minutes. One millimetre of rain is one litre of water per square metre.</p>
+<p>If <i>y</i> = ln&nbsp;<i>I</i> is plotted against <i>x</i> = ln(<i>t</i> + <i>b</i>), the points are fitted to the straight line</p>
+<div class="eq" data-tex="y=mx+n" aria-label="y equals m times x plus n"><i>y</i> = <i>mx</i> + <i>n</i></div>
+<h2>What to do</h2>
+<p>The pump of the rain simulator takes the water of the beaker up to the dripper head, which lets it fall drop by drop, at a constant rate, into the mouth of the rain gauge. Inside, a tipping bucket tips every time it has received 0.2&nbsp;mm of rain, and the screen adds up the accumulated rain, <i>P</i>. The simulator stores the curves of the chart on the wall: for the return period and the duration you choose, it reproduces the rain of that event.</p>
+<p><b>Part 1. Interpretation.</b> The curves are on the chart hanging on the wall. Press «Chart» to move closer to it and read the intensities asked for in the questions of your group. The chart gives <i>I</i> in mm/min, and the worksheet asks for it in mm/h.</p>
+<p><b>Part 2. Data.</b> Set «Return <i>T</i>» to the period assigned to you by the teacher and do not change it. With «Duration <i>t</i>» choose ten durations between 5 and 60&nbsp;min. For each one, press «Start», wait for the rain to stop by itself and write down <i>t</i> and <i>P</i>. Use them to work out the mean intensity of each event. These ten measurements are the data asked for on the worksheet, unless the teacher has given you others.</p>
+<p>Write down <i>P</i> before going on: when «Start» is pressed again, the time and the rain go back to zero. With ×10 and ×60 time goes faster: at ×60, a one-hour event lasts one minute.</p>
+<p><b>Results.</b> Fit the straight line and obtain <i>a</i>, <i>c</i>, their errors, <i>R</i><sup>2</sup> and the residuals, as the worksheet says. Draw the curve <i>I</i>(<i>t</i>) you have obtained together with your data and compare it with that of the chart.</p>
+<h2>Table <small class="rw">(fill in on the worksheet)</small></h2>
+<table><tr><th>Measured</th><th><i>t</i> (min)</th><th><i>ε</i><sub><i>t</i></sub> (min)</th><th><i>I</i> (mm/h)</th><th><i>ε</i><sub><i>I</i></sub> (mm/h)</th><th><i>P</i> (mm)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>b</i> = 10&nbsp;min, and it is considered exact.</p>
+<p><i>P</i> is read on the screen, which goes up in steps of 0.2&nbsp;mm: that is its error. The mouth of the rain gauge has an area of 200&nbsp;cm², so each tip of the bucket is 4&nbsp;mL of water.</p>
+<p><i>t</i> is read on the same screen, which resolves 1&nbsp;s. Convert it to minutes. The error of <i>I</i> comes from those of <i>P</i> and <i>t</i>.</p>
+<p>On the chart, each small division is 0.1&nbsp;mm/min and 1&nbsp;min: the error of what you read is half a division.</p>
+<p>As in nature, the rain of each event is a little off the curve. That is why the points do not fall exactly on the straight line.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument (away from buttons and knobs), or on the chart, to see it close up. You can also turn the two knobs of the simulator, press its green button and turn it off with the «Red» (mains) key; when it is turned on again, the time and the rain are at zero. The loudspeaker turns the sound on or off.</p>
+<p>The orange button dyes the water blue so that it can be followed all the way, and opens a window in the body of the rain gauge to see what happens inside.</p>
+<p>In the pump, the tube does not move: the rollers roll over it, squash it against the casing and push the water trapped between one and the next. That is how they suck it from the beaker and take it up to the dripper head. In the rain gauge, the water goes down the funnel to one of the two cups of the tipping bucket and, when that cup has received 4&nbsp;mL, the bucket tips, empties it through the drain and starts filling the other one. At each tip, a magnet goes past a switch and the screen adds 0.2&nbsp;mm.</p>
+<p>With «Show help» on, point at an instrument or at one of its parts, and a box tells you what it is for in this experiment. On a phone, the first tap explains it and the second one uses the part.</p>
+<p class="note">Twin of the experiment: the water that falls is the water measured by the tipping bucket; everything is at its real size · CC BY-NC-SA 4.0</p>
+</template>

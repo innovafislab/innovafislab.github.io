@@ -12,4 +12,6 @@ float cif1(vec2 p,float g,vec2 a,vec2 b){vec2 c=clamp(p,vec2(.02,.005),vec2(ADV-
 #endif
 float cifT(vec2 q,float k,vec2 a,vec2 b){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),e=max(abs(a.y),abs(b.y))*.5;if(i<-.5||i>nd-.5||q.y<-e||q.y>1.+e)return 0.;float p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),g=mod(floor(k/dv+.001),10.);vec2 u=vec2(x-i*ADV,q.y);
  a*=.5;b*=.5;float s=(cif1(u-a*.5-b*.5,g,a,b)+cif1(u+a*.5-b*.5,g,a,b)+cif1(u-a*.5+b*.5,g,a,b)+cif1(u+a*.5+b*.5,g,a,b))*.25;return s*(2.1-1.1*s);}
+// un número de una regla: en un recuadro sale entero o no sale
+float cifE(vec2 q,float k,vec2 a,vec2 b){return cifT(q,k,a,b)*ent(q,(k<9.5?1.:(k<99.5?2.:3.))*ADV*.5,a,b);}
 `;

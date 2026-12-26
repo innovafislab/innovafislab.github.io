@@ -1,0 +1,30 @@
+<template id="guiaEN">
+<h2>Aim</h2>
+<p>Checking a thermometer means finding out how far its readings are off. Here a glass one is checked against a precision digital one, both placed in the same water, between 25 and 60&nbsp;°C, and the straight line that corrects the readings of the glass one is obtained. Along the way the three kinds of error of a measurement are told apart: scale, random and systematic.</p>
+<h2>Theory</h2>
+<p>The <b>scale error</b> depends on the instrument. If it has lines, it is half a division; if it is digital, one unit of the last digit.</p>
+<p>The <b>random error</b> is seen when the measurement is repeated: the readings scatter around their mean. The standard deviation of <i>n</i> readings is</p>
+<div class="eq" data-tex="s=\sqrt{\dfrac{\sum_i\left(x_i-\bar x\right)^2}{n-1}}" aria-label="s equals the square root of the sum of the squares of x sub i minus x mean, over n minus 1"><i>s</i> = [Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)²/(<i>n</i> − 1)]<sup>1/2</sup></div>
+<p>and the random error of their mean,</p>
+<div class="eq" data-tex="\varepsilon_{\mathrm{random}}=\dfrac{3\,s}{\sqrt n}" aria-label="epsilon random equals 3 s over square root of n"><i>ε</i><sub>random</sub> = 3<i>s</i>/√<i>n</i></div>
+<p>The error of the measurement is taken as the larger of the two, the scale one or the random one.</p>
+<p>The <b>systematic error</b> shifts all the readings the same way and does not decrease when they are repeated. It is discovered by comparing with a better instrument. If the glass thermometer reads <i>T</i><sub>v</sub> when the digital one reads <i>T</i>, the points are fitted to the straight line</p>
+<div class="eq" data-tex="T_{\mathrm v}=m\,T+b" aria-label="T sub v equals m times T plus b"><i>T</i><sub>v</sub> = <i>m T</i> + <i>b</i></div>
+<p>This is how the thermometers of weather stations are checked from time to time, so that the data of one and another can be compared.</p>
+<h2>What to do</h2>
+<p>The thermostat heats the water of the bath and stirs it, so that it is equally warm everywhere. A stopper holds the glass thermometer and the probe of the digital one together. The knob of the thermostat is only a guide: the temperature is read on the thermometers.</p>
+<p><b>Part 1. Readings at 25&nbsp;°C.</b> At the start, the water is at about 25&nbsp;°C. Read the two thermometers five times, letting about ten seconds go by between one reading and the next. With «Pause» you can read them without haste at the same instant. Work out the mean of each thermometer and its two errors, keep the larger one and check whether the two results are compatible.</p>
+<p><b>Part 2. Check between 25 and 60&nbsp;°C.</b> Raise the thermostat in steps of 5&nbsp;°C, up to 60&nbsp;°C. With ×10 and ×30 time goes faster. The orange light is on while the water is heating up and, when it reaches the temperature of the knob, it starts to flash. Then go back to ×1, wait half a minute, press «Pause» and read the two thermometers. The water takes a long time to cool down: to start again from the bottom, press «Change the water».</p>
+<p><b>Results.</b> Plot <i>T</i><sub>v</sub> against <i>T</i>, with their error bars, and fit the straight line. Work out the residuals and see whether a straight line is enough to correct the thermometer. Use it to correct the mean of <i>T</i><sub>v</sub> of part 1, propagate its error and compare it with that of the digital one.</p>
+<h2>Table <small class="rw">(fill in on the worksheet)</small></h2>
+<table><tr><th>Part 1</th><th><i>T</i><sub>v</sub> (°C)</th><th><i>T</i> (°C)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>5</td><td></td><td></td></tr><tr><td>Mean ± error</td><td></td><td></td></tr></table>
+<table><tr><th>Knob (°C)</th><th><i>T</i> ± <i>ε</i><sub>T</sub> (°C)</th><th><i>T</i><sub>v</sub> ± <i>ε</i><sub>Tv</sub> (°C)</th></tr><tr><td>25</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>60</td><td></td><td></td></tr></table>
+<h2>Data and errors</h2>
+<p><i>T</i> is read on the digital thermometer, which resolves 0.01&nbsp;°C. The last digits flicker, because the water that goes past the probe is not always equally warm. Compare the scale error with the random one before deciding which one to give. The instrument has just been calibrated and that is why it serves as the reference.</p>
+<p><i>T</i><sub>v</sub> is read on the glass thermometer, which has one division per degree: its scale error is half a division, 0.5&nbsp;°C. When the column ends between two lines, estimate the tenths by eye. The box shows it from the front, with the eye at the height of the column. Reading from above or from below would add another error.</p>
+<p>Do not round the intermediate calculations. At the end, first round the error, to one digit (to two if they form a number smaller than 25), and then the value, to the same decimal place.</p>
+<h2>View</h2>
+<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. The knob of the thermostat can also be turned by dragging it, or by tapping a number on its scale. Its green key turns it on and off, and the small selector sets the maximum temperature, 35, 50 or 65&nbsp;°C: above it, it stops heating and the red light comes on. On the digital thermometer the six keys work: on and off, maximum and minimum, hold the reading, measure from a zero, calibrate and light. The box of the thermometer is enlarged with the wheel, with two fingers or with a double click. The loudspeaker turns the sound on or off. The orange button shows how the pump moves the water around the bath and how the heat it takes when it goes past the heaters is spread.</p>
+<p>With «Show help» on, point at an instrument or at one of its parts, and a box tells you what it is for in this experiment. On a phone, the first tap explains it and the second one uses the part.</p>
+<p class="note">Twin of the experiment: the temperature comes from the heat balance of the water and each setup has a different glass thermometer; everything is at its real size · CC BY-NC-SA 4.0</p>
+</template>

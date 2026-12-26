@@ -102,7 +102,8 @@ const GR=new THREE.Group();SC.add(GR);const CRO=cronoA(GR,MX(0,0,0));
 const GP=new THREE.Group();SC.add(GP);const CVS=new Body(GP),CVE=clav(CVS,MX(0,0,0),'r',-112);CVS.add(cyl(.0019,-.0190,.0006,.0006,18,{cell:.004}),M.nik,AZ).add(lathe([[.0019,-.0165],[.0023,-.0120],[.0023,-.0070],[.0019,-.0025]],.0004,18),M.bra,AZ);CVS.done();
 /* ================= cables ================= */
 // Rojos, del + de la fuente al amperímetro y al voltímetro; azules, del amperímetro a la resistencia, de ella al − de la fuente y del voltímetro al −
-const HZ=haz(SC,{V1:['r',110],V2:['b',110]}),HM=haz(SC,{R:['r',110],B1:['b',120],B2:['b',130]},{mov:true}),HR=haz(SC,{N:['n',90]},{r:.0032});
-const RT={pa:mesaT(0,0,0,'CORRIENTE','I, en amperios',.100),pv:mesaT(0,0,0,'TENSIÓN','V, en voltios',.100)};
+const HZ=haz(SC,{V1:['r',110],V2:['b',110]},{R:0}),HM=haz(SC,{R:['r',110],B1:['b',120],B2:['b',130]},{mov:true,R:0}),HR=haz(SC,{N:['n',120]},{r:.0032}); // R: 0, ya van tendidos a mano; al de la red, si está emo_fle.js, no se le deja doblar más de lo que pide su grosor
+const rotL=s=>typeof LNG==='undefined'?s:{toString:()=>LNG.d(s)}; // rótulo de la mesa, en el idioma en que está la app
+const RT={pa:mesaT(0,0,0,rotL('CORRIENTE'),rotL('I, en amperios'),.100),pv:mesaT(0,0,0,rotL('TENSIÓN'),rotL('V, en voltios'),.100)};
 /* ================= lo que se mueve ================= */
 movil(...CRO.bt.map(b=>b.g),...BLT.map(b=>b.g));mueven();const MOV=[TAP,TAR,TER.B,CVS,HM.B]; // MOV: lo que cambia de sitio en las animaciones
