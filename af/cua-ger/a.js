@@ -89,7 +89,7 @@ const PLA=new Body(MOD),GEZ=.00125;{const FR4=mat('#a38750',.40,0,{grain:.000010
  // sonda de temperatura, en el canto de arriba del cristal, con sus dos hilos
  PLA.add(rbox(.0024,.0022,.0012,.0003,.004),M.wht,MX(-.0062,y0+.0060,GEZ+.0006));for(const [a,b] of[[-7,-6.7],[-5.1,-5.7]])PLA.add(tube([[mm(a),mm(52.5-65.6),GEZ+.0002],[mm(a+(b-a)*.4),mm(52.5-68),GEZ+.0009],[mm(b),y0+.0068,GEZ+.0007]],.00015,10,5),M.nik)}PLA.done();
 /* ================= el polímetro: tensión entre los extremos del cristal ================= */
-const POL=polim('TENSIÓN V','v'),MESA_R=new THREE.Group();SC.add(MESA_R);{const B=new Body(MESA_R);rotMesa(B,0,0,0,'TENSIÓN V','en la muestra','v');B.done()}
+const POL=polim('TENSIÓN V','v',{col:'ve'}),MESA_R=new THREE.Group();SC.add(MESA_R);{const B=new Body(MESA_R);rotMesa(B,0,0,0,'TENSIÓN V','en la muestra','v');B.done()}
 /* ================= clavijas y cables ================= */
 // Negros, los 12 V de alterna de la fuente al módulo, por detrás; rojo y azul, de los extremos del cristal al polímetro
 const CLV={},CBS={},CBP={S:[],T:[]},CBV={S:[],T:[]},PLF=new Body(FUE),PLM=new Body(MOD),PLP=new Body(POL.G);CLV.s12=clavA(PLF,FX(...GSK.s12),'k',-72);CLV.c12=clavA(PLF,FX(...GSK.c12),'k',-90);CLV.r1=clavA(PLM,B2(...MRE.r1,CUS-.0002),'k',-90);CLV.r2=clavA(PLM,B2(...MRE.r2,CUS-.0002),'k',-90);CLV.u1=clavA(PLM,F2(...MSK.u1,CUS-.0002),'r',-84);CLV.u2=clavA(PLM,F2(...MSK.u2,CUS-.0002),'b',-84);CLV.V=clavA(PLP,POL.jack('V'),'r',-72);CLV.C=clavA(PLP,POL.jack('COM'),'b',-104);for(const b of[PLF,PLM,PLP])b.done();

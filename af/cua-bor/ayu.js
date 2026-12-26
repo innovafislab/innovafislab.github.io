@@ -2,7 +2,7 @@
 // Los sitios, en milímetros y en el marco de cada pieza. Lo que es de vidrio (divisores, filtros, lente) no lo toca la mirada: lleva además un sitio que se atraviesa (es), que explica la pieza entera
 {const MUN=new THREE.Matrix4(),K=()=>['1','2','3'].map(n=>S['s'+n]),
  // qué se ve en cada pantalla. h: la luz pasa por el sitio de P3 (SC1). Devuelve mix (un marco corta el haz), ani (anillos), sin (los dos caminos sin interferir), uno (solo llega luz de uno) o nada
- est=h=>{const s=K(),w=[3.3,6.3,9.3],pa=i=>{const e=W2*1000;return Math.abs(s[i]-e)<w[i]*1.1||Math.abs(s[i]-55)<w[i]*1.1},st=i=>s[i]<W2*1000?1:s[i]>55?0:2; // 1: por el filtro; 0: por fuera del disco; 2: lo tapa el marco
+ est=h=>{if(!S.l)return 'nada';const s=K(),w=[3.3,6.3,9.3],pa=i=>{const e=W2*1000;return Math.abs(s[i]-e)<w[i]*1.1||Math.abs(s[i]-55)<w[i]*1.1},st=i=>s[i]<W2*1000?1:s[i]>55?0:2; // 1: por el filtro; 0: por fuera del disco; 2: lo tapa el marco
   if(pa(0)||pa(1)||h&&pa(2))return 'mix';const E=i=>{const q=st(i),a=S['t'+(i+1)]*DEG;return q===2?[0,0,0,0]:q?[Math.sin(a),0,Math.cos(a),0]:[1,0,0,1]};let A=E(0),B=E(1);
   if(h&&st(2)){if(st(2)===2)return 'nada';const c=[Math.sin(S.t3*DEG),Math.cos(S.t3*DEG)],pr=e=>{const a=e[0]*c[0]+e[2]*c[1],b=e[1]*c[0]+e[3]*c[1];return [a*c[0],b*c[0],a*c[1],b*c[1]]};A=pr(A);B=pr(B)}
   const I=e=>e.reduce((a,x)=>a+x*x,0),a=I(A),b=I(B),re=A.reduce((q,x,i)=>q+x*B[i],0),im=A[1]*B[0]-A[0]*B[1]+A[3]*B[2]-A[2]*B[3];if(a+b<.02)return 'nada';if(Math.min(a,b)<.02*Math.max(a,b))return 'uno';return 2*Math.hypot(re,im)/(a+b)>.12?'ani':'sin'},
@@ -28,6 +28,7 @@
 AYU=ayuda([
 {a:'Láser',g:LAS.g,L:[
  ['las',aB(-200,85,75,268,-212,-148),'Láser de helio-neón','Da luz coherente y de una sola longitud de onda, <i>λ</i>. Con la de una lámpara corriente no se formarían los anillos.','',{gen:1,de:()=>[LAS,LAB_L]}],
+ ['lla',aB(1000*(LASX+LASL/2)+.5,1000*(LASX+LASL/2)+37,1000*YB+1,1000*YB+27,1000*LASZ-15,1000*LASZ+15),'Llave del láser','Apaga y enciende el láser. Sin su luz no hay anillos en ninguna de las dos pantallas.','',{de:()=>LLB}],
  ['lav',{f:(x,y,z)=>z>-161&&z<-158&&x>-160&&x<-114&&y>172&&y<238,o:()=>[[-158.5,174.5],[-115,174.5],[-115,236],[-158.5,236]].map(p=>V3(p[0]/1000,p[1]/1000,LASZ+LASD/2+.0003)),n:50},'Aviso de seguridad','Nunca hay que mirar de frente al haz ni a su reflejo en un espejo.',''],
  ['lda',{f:(x,y,z)=>z>-161&&z<-158&&x>-38&&x<27&&y>176&&y<206,o:()=>[[-36,178],[25,178],[25,203],[-36,203]].map(p=>V3(p[0]/1000,p[1]/1000,LASZ+LASD/2+.0003)),n:42},'Longitud de onda del láser','Es el dato <i>λ</i> con el que se calcula <i>D</i> en la parte 2.','']]},
 esp('M1','Dirige el haz del láser hacia M2, a través de la lámina λ/4.','En el laboratorio se orienta con sus dos tornillos, hasta que el haz va siempre a la misma altura.'),

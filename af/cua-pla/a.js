@@ -5,7 +5,7 @@ const LAY={S:{fue:[-.262,-.180,.12],amp:[-.052,-.196,.06],m1:[.108,-.166,-.02],m
  T:{fue:[-.104,-.285,.04],amp:[.104,-.285,-.04],m1:[.112,.000,-.06],rh:[-.176,.232,.02],m2:[-.020,.014,.02],opt:[.040,.238,0],fil:[[-.150,.372],[-.088,.378],[-.026,.374],[.036,.380],[.098,.374]],rot:.128}};
 const LY=()=>LAY[TALL?'T':'S'];
 /* ================= aparatos comunes ================= */
-const FUE=fuenteIN(SC),AMP=ampliIN(SC,'am',1),RHE=reostatoIN(SC),M1=polim('SALIDA','sa'),M2=polim('TENSIÓN U','u');
+const FUE=fuenteIN(SC),AMP=ampliIN(SC,'am',1),RHE=reostatoIN(SC),M1=polim('SALIDA','sa',{col:'na'}),M2=polim('TENSIÓN U','u',{col:'ve'});
 /* ================= la lámpara y la célula fotoeléctrica ================= */
 // En el grupo OPT la luz va hacia +x, a la altura YAX. Medidas sacadas de una foto del laboratorio: las dos cajas son iguales, de 74 × 92 × 127 mm, con dos placas negras que llegan hasta la mesa, una tapa de chapa gris entre ellas y la base más estrecha. La lámpara, de filamento, máx. 12 V y 10 W, lleva las ranuras arriba, una barra gris en el costado y un tubo en el que encajan los filtros; la célula, su esquema en el costado, una pletina negra que la tapa y su tubo
 const OPT=new THREE.Group();SC.add(OPT);const YAX=.0815,LX=-.0600,CX=.0580,LBX=.0740,CBX=.0740,BZ=.0920,BAS=.0340,BZB=.0700,OPH=.1270,TLA=.0123,TCE=.0123; // BZB: ancho de la base; TLA y TCE: lo que sobresalen los tubos de la lámpara y de la célula

@@ -8,7 +8,7 @@ const PEA=.060,LAY={S:{ban:[-.020,-.200,0],amp:[-.470,-.150,.17],fue:[.440,-.130
  T:{ban:[-.138,.122,-Math.PI/2],amp:[-.100,-.272,.02],fue:[.126,-.222,-.02],m1:[.036,.040,.03],m2:[.156,.044,-.03],m3:[.040,.348,.03],caj:[.160,.232,0],rot:null}};
 const LY=()=>LAY[TALL?'T':'S'];
 /* ================= aparatos comunes ================= */
-const FUE=transIN(SC),AMP=ampliIN(SC),M1=polim('SALIDA','sa'),M2=polim('CORRIENTE I','i'),M3=polim('TENSIÓN V','v');
+const FUE=transIN(SC),AMP=ampliIN(SC),M1=polim('SALIDA','sa',{col:'am'}),M2=polim('CORRIENTE I','i',{col:'ve'}),M3=polim('TENSIÓN V','v',{col:'na'});
 /* ================= el banco, con la termopila y la bombilla ================= */
 // En el grupo BAN, x va a lo largo del banco: la termopila, en la división 10, mira a la bombilla, en la 40
 const BAN=new THREE.Group();SC.add(BAN);const XT=-.200,XL=.100,YAX=.262,AXP=MX(0,0,0,0,0,-Math.PI/2); // AXP lleva el eje y a +x

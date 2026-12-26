@@ -114,7 +114,7 @@ function estufaIN(par,id='es'){const g=new THREE.Group();par.add(g);const B=new 
  const vw=(m,o)=>vidMesh(g,new THREE.PlaneGeometry(.0580,.1100,3,5).applyMatrix4(m),cuVid({a:.03,e:.35,p:3,side:THREE.DoubleSide}),o);vw(MX(-W/2+.0010,HB+mm(wy),-D/2,0,-Math.PI/2),114);vw(MX(0,HB+mm(wy),-D+.0010,0,Math.PI),114);
  O.pon=(on,hot)=>{O.swB[0].g.visible=!on;O.swB[1].g.visible=!!on;O.sw.rotation.x=on?-.16:.16;O.led[0].g.visible=!hot;O.led[1].g.visible=!!hot};O.pon(1,0);return O}
 /* ================= los aparatos, en su sitio ================= */
-const UNI=controlIN(SC),EST=estufaIN(SC),OSC=osciIN(SC),M1=polim('TENSIÓN U_A_','ua');
+const UNI=controlIN(SC),EST=estufaIN(SC),OSC=osciIN(SC),M1=polim('TENSIÓN U_A_','ua',{col:'na'});
 const ROT=(()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);rotMesa(B,0,0,0,'TENSIÓN U_A_','entre los bornes A y K','ua');B.done();return g})();
 /* ================= clavijas y cables ================= */
 // Amarillo y azul: el filamento, de F y K del aparato de control a F y K del tubo. Rojo: el ánodo, A. Coaxial negro: el colector, E. Al osciloscopio, con adaptadores de conector coaxial a hembrillas de 4 mm: verde, U_X, al canal 1; negro, la masa común; naranja, U_Y, al canal 2. Rojo y negro: el polímetro, enchufado encima de A y de K

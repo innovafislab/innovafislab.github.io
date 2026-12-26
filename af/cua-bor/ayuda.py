@@ -1,5 +1,5 @@
 # Borrador cuántico: la ayuda. Es una página suelta, con un motor anterior al de las demás: aquí se le pone el módulo de la ayuda de las otras ocho (common/cua_ayu.js y common/fai_sil.js) con los cambios que necesita, y los textos de ayu.js
-# python3 ayuda.py entrada.html salida.html  (se puede repetir sobre una página que ya la tiene: se sustituye)
+# python3 ayuda.py entrada.html salida.html  (se puede repetir sobre una página que ya la tiene, como la publicada: se sustituye)
 import re,sys
 A=__file__.rsplit('/',1)[0]+'/';C=A+'../common/';ent,sal=sys.argv[1:3];s=open(ent).read()
 def E(a,b,n=1):
@@ -39,4 +39,6 @@ if 'var vu=0,sync=' not in s:
     E("else if(c<h)history.go(c-h)};","else if(c<h){vu=1;setTimeout(function(){if(vu){vu=0;sync()}},900);history.go(c-h)}};")
     E("var sync=function(){var c=n(),h=d();","var vu=0,sync=function(){if(vu)return;var c=n(),h=d();")
     E("addEventListener('popstate',function(e){var h=d()","addEventListener('popstate',function(e){if(vu){vu=0;e.stopImmediatePropagation();sync();return}var h=d()")
+# «Vista inicial» (y ↺, que la pulsa) devuelve también la regla de cerca a su tamaño
+if 'PIN.rz._z=1' not in s:E("$('#vwBtn').onclick=()=>{const v=fitV0();","$('#vwBtn').onclick=()=>{PIN.rz._z=1;PIN.rz._px=PIN.rz._py=0;const v=fitV0();")
 open(sal,'w').write(s);print(len(s))
