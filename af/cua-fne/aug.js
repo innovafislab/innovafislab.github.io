@@ -1,0 +1,18 @@
+/* ================= electrones y corriente (vista añadida: en el laboratorio no se ve) ================= */
+// Por los cables, la corriente que calienta el cátodo, tanto más viva cuanto mayor es el caldeo, y la pequeña corriente del tubo. El cilindro negro se vuelve transparente y deja ver el tubo entero: los electrones salen del cátodo, los atrae la rejilla de control y, más allá, cada vez que reúnen la energía de excitación del neón la ceden en un choque, en las capas donde el gas brilla, y vuelven a empezar. Los que llegan al ánodo con energía bastante para vencer la tensión de frenado alcanzan el colector.
+// Lo mismo, sobre el esquema del tubo que lleva impreso el aparato de control. Con la rampa, se dibuja para la tensión máxima
+const AUGR={ok:false,on:false,C:{},P:[]},TBZ=[-60,28.4,84,17.4]; // zona del esquema, en milímetros del frente: x, y, ancho y alto
+function augHaz(){const k=8,c=document.createElement('canvas');c.width=TBZ[2]*k;c.height=Math.round(TBZ[3]*k);AUGR.x=c.getContext('2d');const t=AUGR.t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;const q=AUGR.pl=new THREE.Mesh(new THREE.PlaneGeometry(mm(TBZ[2]),mm(TBZ[3])),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));q.applyMatrix4(unX(TBZ[0]+TBZ[2]/2,TBZ[1]+TBZ[3]/2,.0005));q.renderOrder=105;q.userData.noFit=true;q.raycast=()=>{};UNI.g.add(q);
+ for(let i=0;i<30;i++)AUGR.P.push({y:.12+.76*Math.random(),s:Math.random(),u:Math.random()});for(const k in CBC)AUGR.C[k]=COR.grupo(CBC[k],[['K','fi',1],['F','fi',-1],['A','an',-1],['E','co',-1]]);NEO.el=neElec(NEO.T);AUGR.ok=true}
+function augVe(){for(const k in AUGR.C)AUGR.C[k].visible=!!AUGR.on&&(k==='T')===TALL}
+function augPaso(dt){if(!AUGR.ok)return;const U=S.man?loU():hiU(),UG=S.uo?S.ug:0,e=emi(D.fc,UG),hot=e>.004&&U>0,I=fhI(U,0,D.fc,UEf()),fr=hot?fhK(U,UEf()).f*sst(0,2,U-UEf()):0,u=COR.u,ki=Math.min(1,D.fc/11),kn=hot?.15+.85*Math.min(1,I/90):0;
+ COR.pon('fi',u.fi.uP.value+ki*dt*1.1,ki>.02?.35+.6*ki:0);COR.pon('an',u.an.uP.value+kn*dt*.8,kn?.25+.6*kn:0);COR.pon('co',u.co.uP.value+kn*dt*.8,kn?.25+.6*kn:0);
+ const Z=hot?capas(U):[],n=hot?cl(.25+.55*Math.pow(e,.5),.12,1):0;NEO.el.pon(dt,{n,UG,U,Z,fr});
+ const x=AUGR.x,k=8,W=TBZ[2]*k,H=Math.round(TBZ[3]*k),X=v=>(v-TBZ[0])*k,xK=-52,xG=-41,xA=9.7,xE=19.9,xx=s=>s<0?xK+(xG-xK)*(1+s):xG+(xA-xG)*s; // s: −1, el cátodo; 0, la rejilla de control; 1, el ánodo
+ x.clearRect(0,0,W,H);const an=Math.max(2.2*k,Math.min(4.5*k,30*k/Math.max(1,Z.length)));for(const z of Z){const a=X(xx(z)),g=x.createLinearGradient(a-an,0,a+an,0);g.addColorStop(0,'rgba(255,110,20,0)');g.addColorStop(.5,'rgba(255,110,20,.66)');g.addColorStop(1,'rgba(255,110,20,0)');x.fillStyle=g;x.fillRect(a-an,.8*k,2*an,H-1.6*k)}
+ if(hot)for(let i=0;i<AUGR.P.length;i++){const p=AUGR.P[i];if(i>=AUGR.P.length*n)continue; // cada electrón acelera desde el último choque
+  const Q=[-1,...Z,1.0001];let s=p.s*2-1;const j=Math.max(0,Q.findIndex(z=>z>s)-1),V=q=>q<0?UG*(1+q):UG+(U-UG)*q,v=p.s<1?Math.sqrt(Math.max(.03,(V(s)-V(Q[j]))/19)):1;p.s+=(.07+.24*v)*dt*(p.s<1?1:1.1);s=p.s*2-1;
+  if(p.s>=1&&p.pass===undefined)p.pass=p.u<fr;if(p.s>(p.pass?1.22:1.05)){p.s=0;p.u=Math.random();p.y=.12+.76*Math.random();p.pass=undefined;s=-1}
+  const px=p.s<1?xx(s):xA+(xE-xA)*(p.s-1)/.2,a=Math.min(1,p.s*10,p.pass===false?(1.05-p.s)*20:(1.22-p.s)*12);x.globalAlpha=Math.max(0,a);x.fillStyle='#1f6fe0';x.beginPath();x.arc(X(px),1.6*k+(H-3.2*k)*p.y,5.4,0,7);x.fill()}
+ x.globalAlpha=1;AUGR.t.needsUpdate=true}
+function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.pl.visible=AUGR.on=NEO.el.g.visible=!!on;NEO.ver(!!on);augVe();if(on)augPaso(0)}

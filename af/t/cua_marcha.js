@@ -9,7 +9,9 @@ const V={
  ger:[['window._t=S.Tb;calef()','S.h===1&&S.Tb>_t+2',9],['calef()','S.h===0'],['window._s=D.sM;setI(2)','D.sM!==_s&&Math.abs(S.ip-2)<.06',3]],
  pla:[['setFil(0)','FIL[0].u===1&&FIL[3].u===0',5],['setN("u",1,0,12)','S.u===1',2]],
  ste:[['window._s=D.s.join();setK(3)','D.s.join()!==_s',4]],
- fra:[['window._s=D.s;setU("uf",7)','Math.abs(D.fc-7)<.3',20]]};
+ fra:[['window._s=D.s;setU("uf",7)','Math.abs(D.fc-7)<.3',20]],
+ frd:[['setU("uf",7)','Math.abs(D.fc-7)<.3',20],['window._k=JSON.stringify(D.R.xy.slice(0,60));setU("ux",40)','JSON.stringify(D.R.xy.slice(0,60))!==_k&&Math.max(...D.R.xy.map(p=>p[0]))<1.2',4],['bt("Modo")','S.man===1&&Math.max(...D.R.xy.map(p=>p[0]))-Math.min(...D.R.xy.map(p=>p[0]))<.2',4]],
+ fne:[['setU("uf",8.5)','Math.abs(D.fc-8.5)<.3',20],['window._k=D.key;setU("ug",3)','D.key!==_k',3],['bt("Modo")','S.man===1&&D.tr.length===1',4],['window.sl(0,40)','D.UA===40&&NEO.gas.m.visible',4]]};
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking','--no-first-run']});let mal=0;
 for(const q of process.argv.slice(2)){const a=q.replace('cua-',''),pg='_cua-'+a+'.html',p=await b.newPage({viewport:{width:1100,height:640}});p.on('pageerror',e=>{mal++;console.log('PAGEERR',e.message.slice(0,300))});
 await p.route('**/*',async r=>{const u=r.request().url();if(!u.startsWith('http://localhost'))return r.abort();if(u.endsWith(pg)){const q=await r.fetch();let t=await q.text();t=t.replace('window.__app=Object.assign({AFI,','window.__ev=c=>eval(c);window.__app=Object.assign({AFI,');return r.fulfill({response:q,body:t})}r.continue()});

@@ -1,0 +1,11 @@
+{
+ "n": 1,
+ "bb": [
+  15.0,
+  118.2,
+  72.56,
+  16.44
+ ],
+ "html": "<text x=\"15.0\" y=\"130.8\" class=\"m a\" style=\"font-size:14px\" data-eq=\"1\">ΔE <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> e ΔU</text>",
+ "blk": "cuantica"
+}

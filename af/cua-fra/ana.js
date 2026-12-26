@@ -4,7 +4,7 @@ const OSI={ph:.13,p1:-.21,p2:.15,in:.38,fo:-.17,nv:-.11,bv:1,v1:1,v2:1,t:20,md:0
 // la traza. En X-Y: en rampa, la curva entera entre la tensión mínima y la máxima; en manual, un punto. En la descarga, la corriente salta de un valor a otro
 // Al canal 1 llega la décima parte de la tensión de aceleración y al 2, la salida del amplificador; la rampa se repite TRA veces por segundo. Con el tiempo en el eje horizontal, la imagen solo se queda quieta si hay disparo: si no, corre (en AUTO) o no hay traza (en NORM)
 const TRA=50,haz=()=>{const o=S.os;return [Math.pow((o.in+1)/(OSI.in+1),1.6),1+5*Math.abs(o.fo-OSI.fo)]};
-function traza(f){D.td=.07;const o=S.os,j=D.des>0?(D.fl=.55+.9*rnd()):(D.fl=1),key=[S.uo,S.um,S.ux,S.man,S.gn,S.xs,S.ys,S.oo,UEf(),D.fc.toFixed(2),D.tb.toFixed(1),j.toFixed(2),D.ov].join('|');if(key===D.key&&!f&&!D.lib)return false;D.key=key;
+function traza(f){D.td=.07;const o=S.os,j=D.des>0?(D.fl=.55+.9*rnd()):(D.fl=1),key=[S.uo,S.um,S.ux,S.man,S.gn,S.xs,S.ys,S.oo,UEf(),S.ug,D.fc.toFixed(2),D.tb.toFixed(1),j.toFixed(2),D.ov].join('|');if(key===D.key&&!f&&!D.lib)return false;D.key=key;
  const T=D.tb,ub=UB(),a=loU(),n=S.man||!S.uo?0:Math.max(1,Math.round((hiU()-a)*10)),V=[[],[]];for(let i=0;i<=n;i++){const u=n?a+(hiU()-a)*i/n:a;V[0].push(u/10);V[1].push(uY(fhI(u,T,D.fc,UEf())*(u>ub?j:1)))}
  // cada canal, en divisiones: alterna (sin su valor medio), masa o continua; con el mando fino, algo menos sensible
  const can=(v,m,k,g)=>{const c=m?0:v.reduce((p,q)=>p+q,0)/v.length;return v.map(q=>m===1?0:(q-c)/k*g)},Y1=can(V[0],o.a1,VDV[S.xs],.4+.6*o.v1),Y2=can(V[1],o.a2,VDV[S.ys],(.4+.6*o.v2)*(o.inv?-1:1)),dx=(o.ph-OSI.ph)*6.5,d1=(o.p1-OSI.p1)*6,d2=(o.p2-OSI.p2)*6;let Q=[];D.lib=0;

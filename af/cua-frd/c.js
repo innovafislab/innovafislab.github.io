@@ -82,7 +82,7 @@ for(const [k,d] of[['mas',1],['men',-1]])KEYS[k]={grab(){pulT(d);let t=setTimeou
 tag(UNI.B,'uni');tag(UNI.Bb,'uni');tag(UNI.P,'uni');tag(EST.B,'est');tag(OSD.B,'osc');// las ventanas de la estufa: por ellas se ve el tubo
 for(const [k,m] of[['vt1',MX(-HO.W/2-.0006,HB+.138,-HO.D/2,0,-Math.PI/2)],['vt2',MX(0,HB+.138,-HO.D-.0010,0,Math.PI)]]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.058,.110),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={pick:true,k,noFit:true};EST.g.add(q)}
 for(const b of EST.swB)tag(b,'sw');for(const k of['mb','pb']){tag(UNI.bt[k].B,k);tocable(UNI.bt[k].g.parent,k,.0078)}for(const k of['mas','men']){tag(EST.bt[k].B,k);tocable(EST.bt[k].g.parent,k,.0082)}tocable(EST.sw,'sw',.0095);tag(UNI.red.B,'usw');tocable(UNI.red.g.parent,'usw',.0100);
-for(const [p,k] of[[OSD.P,'osp'],[UNI.P,'uni'],[EST.P,'est']]){p.userData.k=k;p.userData.pick=true}
+for(const [p,k] of[[OSD.P,'osp'],[UNI.P,'uni'],[EST.P,'est']]){p.userData.k=k;p.userData.pick=p.userData.vis=true}
 const HLG={uf:[UNI.k.uf.B],um:[UNI.k.um.B],ux:[UNI.k.ux.B],ue:[UNI.k.ue.B],ts:[EST.bt.mas.B,EST.bt.men.B]};
 
 /* ================= las dos pantallas azules, de cerca ================= */

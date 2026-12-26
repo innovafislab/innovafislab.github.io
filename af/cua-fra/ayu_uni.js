@@ -1,5 +1,5 @@
 /* ----- la ayuda del aparato de control ----- */
-// Los sitios, en milímetros, desde el centro del borde de abajo de su frente. o: los textos que cambian de un tubo a otro, {clave: [qué hace, contexto]}
+// Los sitios, en milímetros, desde el centro del borde de abajo de su frente. o: lo que cambia de un tubo a otro, {clave: [qué hace, contexto, opciones]}
 const ayUni=(o={})=>{const vo=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-','−')+' V',
  U=(k,h=78)=>aC(USK[k][0],USK[k][1],8.8,-1,h),UM=(k,t,d,c,p)=>[k,aC(UKN[k][0],UKN[k][1],13,-1,21),t,d,c,Object.assign({k:['u'+k,k],de:()=>UNI.k[k].B},p)];const G={a:'Aparato de control',g:UNI.g,m:unX(0,0),L:[
  ['uni',aB(-108,108,-10,156,-176,30),'Aparato de control','Da al tubo las tensiones que necesita, amplifica la corriente del colector y prepara las dos señales que van al osciloscopio.','',{gen:1,de:()=>[UNI.B,UNI.Bb,...Object.values(UNI.k).map(k=>k.B),UNI.asa]}],
@@ -20,4 +20,4 @@ const ayUni=(o={})=>{const vo=(v,n=1)=>v.toFixed(n).replace('.',',').replace('-'
  ['hX',U('X'),'Salida <i>U</i><sub>X</sub>','Da <i>U</i><sub>A</sub> dividida entre 10. Va al canal 1 del osciloscopio, el eje horizontal de la curva.','¿Por qué dividida? Los 80 V del aparato no cabrían en la pantalla.'],
  ['hN',U('N'),'Masa','Une el cero de tensión de este aparato con el del osciloscopio.',''],
  ['hY',U('Y'),'Salida <i>U</i><sub>Y</sub>','Da una tensión proporcional a la corriente del colector. Va al canal 2 del osciloscopio, el eje vertical de la curva.','Un osciloscopio solo mide tensiones. Por eso hay que convertir antes la corriente.']]};
- for(const q of G.L)if(o[q[0]])[q[3],q[4]]=o[q[0]];return G};
+ for(const q of G.L){const z=o[q[0]];if(z){q[3]=z[0];q[4]=z[1];if(z[2])q[5]=Object.assign(q[5]||{},z[2])}}return G};
