@@ -486,12 +486,12 @@
   "name": "mec-steiner",
   "lab": "mecanica",
   "view": [
-   0.04,
-   0.34,
-   0.8,
-   -0.01,
-   0.116,
-   0.015
+   0.35,
+   0.55,
+   0.8608,
+   -0.0121,
+   0.123,
+   0.0112
   ],
   "js": "__app.S().n=4;__app.S().t=4.181;__app.applyState();__app.D.e=0;__app.D.f=.30;__app.wSync();__app.LUZ.todo();window.__frz=true;",
   "wait": 1200,
@@ -500,7 +500,21 @@
    150,
    2790
   ],
-  "corner": "TR"
+  "corner": "TR",
+  "pat": [
+   [
+    "rayT(d*k,5.*k,.34,pt)*bor(r-(R-10.6),pr)",
+    "rayT(d*k,5.*k,.58,pt)*bor(r-(R-12.0),pr)"
+   ],
+   [
+    "m=box(az,1.05,wy)*bor(axx-(R-9.5),wx)",
+    "m=box(az,1.35,wy)*bor(axx-(R-12.0),wx)"
+   ],
+   [
+    "box(axx,1.25,wx)*bor(az-(p.y<0.?R-47.:R-13.),wy)",
+    "box(axx,1.45,wx)*bor(az-(p.y<0.?R-47.:R-13.),wy)"
+   ]
+  ]
  },
  "mec-poh": {
   "file": "app-mec-oscilaciones-forzadas.html",
