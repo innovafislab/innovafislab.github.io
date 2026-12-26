@@ -212,7 +212,9 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}#ay
 .sim3:has(>[role=alert])::before{content:none!important}
 html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 /* la copia oculta de cada ecuación (la que leen los lectores de pantalla) se queda dentro de la guía: si no, alarga la página y sale una segunda barra */
-.side{position:relative}.side .eq,.side .katex{position:relative}</style>
+.side{position:relative}.side .eq,.side .katex{position:relative}/* si un aparato queda debajo del panel, el panel se aclara para dejarlo ver; al llevar el puntero a él vuelve a su fondo */
+.mctl{transition:background-color .25s}.mctl .mmbtn{transition:opacity .25s}@media (hover:hover){.mctl.velo:not(:hover):not(:focus-within){background:rgba(255,255,255,.46);text-shadow:0 0 2px #fff,0 0 5px #fff}html.dk .mctl.velo:not(:hover):not(:focus-within){background:rgba(22,29,38,.46);text-shadow:0 0 2px #10161d,0 0 5px #10161d}.mctl.velo .mmbtn{text-shadow:none}.mctl.velo:not(:hover):not(:focus-within) .mmbtn{opacity:.72}}
+</style>
 <header><a class="back" href="laboratorios.html#cuantica" aria-label="Volver al Laboratorio de Física Cuántica">←</a><h1>Constante de Planck</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
@@ -1072,8 +1074,10 @@ const _cs=new THREE.Vector3();
 // ppm: píxeles por metro. En la vista normal depende de lo lejos que está cada pieza; en los recuadros, de su escala. Y primero se dibuja lo que está más cerca, para no pintar lo que luego queda tapado
 function cuNivel(cam,q){const pr=R3.getPixelRatio(),or=cam.isOrthographicCamera,H=q?q.h:box.clientHeight,po=or?q.w*pr/(cam.right-cam.left):0,k=H*pr/(2*Math.tan(cam.fov*Math.PI/360)),vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
  for(const m of CUB){if(!vis(m))continue;let p=po;if(!or){_cs.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld);const c=_cs.distanceTo(cam.position),d=Math.max(.05,c-m.geometry.boundingSphere.radius*.6);p=k/d;if(m.renderOrder<1&&m.renderOrder>=0&&!m.material.transparent)m.renderOrder=c*1e-3}const L=m.userData.lod,a=m.userData.niv;let n=0;for(let i=1;i<CULOD.length;i++)if(CULOD[i]*p<(i>a?1.35:1.55))n=i;m.userData.niv=n;m.geometry.setDrawRange(L[n][0],L[n][1])}}
+// lo que está a la vista pero fuera del encuadre de partida (la toma de la pared, por ejemplo) se compila antes de enseñar el montaje: si no, la primera vez que asomaba al girar, la imagen se paraba una décima de segundo
+const cuResto=()=>{const L=[];SC.traverseVisible(q=>{const m=q.material;if(m&&!Array.isArray(m)&&m.visible&&!R3.properties.get(m).currentProgram)L.push(q)});if(!L.length)return;SC.traverse=f=>L.forEach(f);try{R3.compile(SC,CAM)}catch(e){}finally{delete SC.traverse}};
 // la primera imagen completa: se quita el aviso de que se está preparando
-drawView=(f=>function(cam,q,...a){CUM.luzMesa();cuNivel(cam,q);f(cam,q,...a);if(!CUM.ya&&(BAKE.done||!HQ)){CUM.ya=true;requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('lista')))}})(drawView);
+drawView=(f=>function(cam,q,...a){CUM.luzMesa();cuNivel(cam,q);f(cam,q,...a);if(!CUM.ya&&(BAKE.done||!HQ)){CUM.ya=true;if(HQ)cuResto();requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('lista')))}})(drawView);
 // la mesa se rehace con las divisiones justas: el canto de goma y el mueble de debajo
 for(const b of BODIES.slice())if(b.g.parent===BANCO){const K=b.g.children.filter(q=>q.isMesh).map(q=>q.material),t=SCN.edge?SCN.edge.t:.030,W=TBL.x1-TBL.x0,D=TBL.z1-TBL.z0,st=SCN.edge?.075:.034,gm=K.find(m=>m.userData.o.id==='canto'),mb=K.find(m=>m.userData.o.id==='mueble');if(!gm||!mb)continue;
  // canto negro: el alma del tablero, debajo del milímetro blanco de encima (los lados que dan la espalda no se dibujan: de ellos solo se vería el filo, una raya a trozos); y el mueble blanco, con sus puertas (lo mismo que en lib_b.js). Los dos, con el sombreador ligero
@@ -1607,6 +1611,9 @@ function seLee(s,pos,n,r,u,T){const a=s.el.clientWidth;if(!a||s.g.classList.cont
 {const st=document.createElement('style');st.textContent='.pin.lect figure{transition:opacity .16s,visibility .16s}.pin.lect figure.sob{opacity:0;visibility:hidden!important;pointer-events:none}';document.head.append(st);
  insDraw=(f=>function(){if(!WIN&&LECT.length){const M=CAM.matrixWorld,r=V3().setFromMatrixColumn(M,0),u=V3().setFromMatrixColumn(M,1),n=V3().setFromMatrixColumn(M,2),T=Math.tan(CAM.fov*Math.PI/360);
   for(const s of LECT){const v=seLee(s,CAM.position,n,r,u,T);if(v!==s.on){s.on=v;s.g.classList.toggle('sob',v)}const h=s.g.parentNode.querySelector('figure.gra');s.el._off=v||!!h&&h!==s.g}}f()})(insDraw)}
+// Si al mover la vista queda un aparato debajo del panel de mandos, el panel se aclara y lo deja ver (.velo, en cua_css.html). Se mira con los puntos del encuadre, proyectados en la pantalla, y solo cuando cambia la vista
+{const v=V3(),M=new THREE.Matrix4();let y=null;insDraw=(f=>function(){f();const P=!PM()&&!WIN&&DESK.ready&&DESK.pts;if(P&&P===y&&M.equals(CAM.matrixWorldInverse))return;y=P;M.copy(CAM.matrixWorldInverse);let n=0;
+ if(P){const b=box.getBoundingClientRect(),q=mcBox.getBoundingClientRect(),W=b.width/2,H=b.height/2,x0=(q.left-b.left+4)/W-1,x1=(q.right-b.left-4)/W-1,y1=1-(q.top-b.top+4)/H,y0=1-(q.bottom-b.top-4)/H;for(const p of P){v.copy(p).project(CAM);if(v.z<1&&v.x>x0&&v.x<x1&&v.y>y0&&v.y<y1&&++n>2)break}}mcBox.classList.toggle('velo',n>2)})(insDraw)}
 // Las pantallas copiadas en las ventanitas se dibujan de nuevo con un punto por cada punto del monitor: la copia reducida del lienzo del aparato salía a escalones
 {const RO=typeof ResizeObserver==='undefined'?null:new ResizeObserver(E=>{for(const e of E){const d=e.target,b=e.devicePixelContentBoxSize&&e.devicePixelContentBoxSize[0];d._pt=b?[b.inlineSize,b.blockSize]:null;d._dis.copia(d)}});
  Disp.prototype.dom=function(cls){const d=document.createElement('canvas');d.width=this.c.width;d.height=this.c.height;d.style.aspectRatio=d.width+'/'+d.height;if(cls)d.className=cls;d._dis=this;this.D.push(d);this.copia(d);if(RO)try{RO.observe(d,{box:'device-pixel-content-box'})}catch(e){RO.observe(d)}return d};

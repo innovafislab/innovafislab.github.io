@@ -1012,7 +1012,7 @@ function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b
 
 /* ================= interfaz ================= */
 $('#augBtn').onclick=()=>setAug(!AUG.on);$('#luzBtn').onclick=()=>setDark(!dark);
-$('#vwBtn').onclick=()=>{const v=fitV0();zb=null;FOC=null;D0=v.dist;TG0.copy(v.tg);flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#vwBtn').onclick=()=>{PIN.rz._z=1;PIN.rz._px=PIN.rz._py=0;const v=fitV0();zb=null;FOC=null;D0=v.dist;TG0.copy(v.tg);flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
