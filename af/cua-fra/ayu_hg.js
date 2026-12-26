@@ -8,9 +8,13 @@ const ayHg=osc=>{const Y0=HTX.y0*1000,Y1=HTX.y1*1000,YK=HTX.yk*1000,YG=HTX.yg*10
   rej:['Rejilla','Acelera los electrones: está a la tensión <i>U</i><sub>A</sub>, positiva respecto al cátodo. Casi todos la atraviesan y siguen hacia el colector.','Está a unos 8 mm del cátodo. En ese camino, un electrón choca con muchísimos átomos.'],
   col:['Colector','Recoge los electrones que consiguen llegar. Su corriente, <i>I</i><sub>s</sub>, es la que se mide.','Está unos voltios más negativo que la rejilla. Los electrones que han dejado su energía en un choque no pueden con esa diferencia, y la corriente cae.'],
   vap:['Vapor de mercurio','Con sus átomos chocan los electrones. Si un electrón lleva menos energía que <i>E</i><sub>Hg</sub>, rebota y no la pierde; si llega a ella, se la puede dejar al átomo.','Por eso la corriente cae cada vez que los electrones tienen la energía justa para excitar un átomo.']},
- T={A:['Cable de la rejilla','Lleva al tubo la tensión <i>U</i><sub>A</sub>, que acelera los electrones.',''],
+ T={F:['Cable del filamento','Lleva al tubo la corriente que calienta el cátodo. Vuelve por el cable del cátodo.',''],
+  K:['Cable del cátodo','Une el cátodo con el cero de tensión del aparato de control. Por él vuelve también la corriente del filamento.',''],
+  A:['Cable de la rejilla','Lleva al tubo la tensión <i>U</i><sub>A</sub>, que acelera los electrones.',''],
   E:['Cable del colector','Trae la corriente del colector, <i>I</i><sub>s</sub>, de unos pocos nanoamperios.','Es coaxial: el hilo va por dentro de una malla unida a tierra, que lo protege de los ruidos eléctricos.'],
-  X:['Cable de <i>U</i><sub>X</sub>','Lleva al canal 1 del osciloscopio la tensión de aceleración dividida entre 10: es el eje horizontal de la curva.',''],Y:['Cable de <i>U</i><sub>Y</sub>','Lleva al canal 2 del osciloscopio la señal de la corriente del colector: es el eje vertical de la curva.','']};
+  X:['Cable de <i>U</i><sub>X</sub>','Lleva al canal 1 del osciloscopio la tensión de aceleración dividida entre 10: es el eje horizontal de la curva.',''],Y:['Cable de <i>U</i><sub>Y</sub>','Lleva al canal 2 del osciloscopio la señal de la corriente del colector: es el eje vertical de la curva.',''],
+  N:['Cable de masa','Une la masa del aparato de control con la del canal 1 del osciloscopio.','De esa misma salida va otro cable a la masa del canal 2, enchufado encima de este.'],
+  M:['Cable de masa','Une la masa del aparato de control con la del canal 2 del osciloscopio.','']};
 return ayuda([
 {a:'Estufa',g:EST.g,L:[
  ['est',aB(-93,93,-1,394,-176,34),'Estufa','Calienta el tubo hasta 175 °C para que haya vapor de mercurio, con cuyos átomos chocan los electrones.','La temperatura decide cuánto vapor hay. Con más, hay más choques y llega menos corriente; con menos, el tubo se descarga antes.',{gen:1,de:()=>[EST.B,...EST.swB]}],

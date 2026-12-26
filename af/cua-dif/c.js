@@ -52,7 +52,7 @@ function applyState(){D.kv=kvF();D.fi=S.on;D.lz=S.lz;FUE.k.g.rotation.z=FUE.ang(
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('L',128,132)&&n('ox',-3,3)&&n('oy',-3,3)&&n('gk',.99,1.01)))return;LAB={L:+x.L,ox:+x.ox,oy:+x.oy,gk:+x.gk,sd:+x.sd||0};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d,i=initState();S={on:s.on===0?0:1,kv:f(s.kv,0,KVM,KV0),x:f(s.x,...CXR,i.x),y:f(s.y,...CYR,i.y),s:f(s.s,...CSR,i.s),lz:s.lz?1:0}}
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.0,.36],T:[.62,.42],P:[.0,.33]};
+const VW={S:[-.125,.536],T:[.62,.42],P:[-.125,.42]}; // S: la vista que Rubén mandó en una foto (26 dic)
 const cerT=()=>[PSO.w(TUG,0,0,.02),.42,LD().hol[2]+(TALL?-.10:.12),.38],KEYS={fue:{dbl:()=>[PSO.w(FUE.g,0,.06,0),.44,LD().fue[2],.16]},fbt:{tap:red_,dbl:false},hol:{dbl:cerT},cal:{tap(){unToque(()=>{if(!MED.on)MED.show()})},dbl:()=>[CAL_T.localToWorld(V3(.078,.004,.002)),.34,-.04,.85]}};
 mando('kv',FUE.k,'fue',()=>FUE.ang(S.kv),a=>setKv(FUE.val(a)),.0230,.0140,150);
 tag(FUE.B,'fue');basculaK(FUE.sw,'fbt');tag(HOB,'hol');tag(TUB.B,'hol');tag(TUB.F,'hol');tag(CAL,'cal');{const m=new THREE.Mesh(new THREE.BoxGeometry(.197,.040,.016).translate(.0795,.006,.007),new THREE.MeshBasicMaterial({visible:false}));m.userData={pick:true,k:'cal',noFit:true};CAL.add(m)} // tumbado en la mesa es muy fino: una zona algo más ancha recoge los toques
@@ -70,6 +70,8 @@ const FNP=new THREE.Color(),vPan=(q,cx,cy,sx)=>frente(.30,()=>drawOrtho(q,enT(cx
 const vNon=(q,e={})=>{const z=e._z||1,r=nzRect(q.w,Math.max(1,q.h),S.s);frente(.80,()=>drawOrtho(q,enT(S.x+r.x+(e._px||0)*r.sx,S.y+r.y-(e._py||0)*r.sy,calZ()*1000),EJT.m,EJT.y,mm(r.sx/z),{near:.012,far:1.60,bg:FNP}))};
 // los anillos se ven en la propia pantalla del tubo, también en el móvil: no hay ventanitas, y solo se busca sitio para el panel
 ventanitas({el:document.createElement('div')});
+// en el ordenador, la vista de inicio es la de su foto: algo más lejos de lo que cabría; en una ventana baja, un poco menos, para que no salga pequeño
+fitV0=(f=>()=>{const r=f();if(r&&!PM()&&!TALL){r.dist*=1.13+.127*cl((box.clientHeight-560)/260,0,1);r.tg.x-=.0096;r.tg.z-=.0108}return r})(fitV0);
 /* ================= ventana de medida: los anillos y el calibre ================= */
 function lado(){const a=mcBox.getBoundingClientRect(),b=$('.left .card').getBoundingClientRect();MED.el.classList.toggle('pl',!PM()&&a.left+a.right<b.left+b.right)}
 const VO={w:150,h:112,cx:0,cy:11,lim:[-78,78,-66,80],z0:1,zm:14,

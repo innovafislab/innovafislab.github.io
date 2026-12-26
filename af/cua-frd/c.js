@@ -88,7 +88,7 @@ const HLG={uf:[UNI.k.uf.B],um:[UNI.k.um.B],ux:[UNI.k.ux.B],ue:[UNI.k.ue.B],ts:[E
 /* ================= las dos pantallas azules, de cerca ================= */
 // Solo las que no se leen a simple vista: la del aparato de control y la de la estufa. La del osciloscopio y la del polímetro se ven en los propios aparatos
 const fig=(t,el,k)=>{const g=document.createElement('figure'),c=document.createElement('figcaption');c.textContent=t;g.className=k;g.append(el,c);return g},FGU=fig('Control (V)',UNI.D.dom(),'fu'),FGE=fig('Estufa (°C)',EST.D.dom(),'fe'),PIN=mkPin('pinL','','Las pantallas del aparato de control y de la estufa, de cerca',{cls:'lect fix'});PIN.el.append(FGU,FGE);for(const [g,o] of[[FGU,UNI],[FGE,EST]])sobra(g.querySelector('canvas'),o.P);
-const VEN=ventanitas(PIN,{port:['viz','vfi'],movil:['vds'],tumb:['viz']});
+const VEN=ventanitas(PIN,{port:['viz','vfi','vcs'],movil:['vds'],tumb:['viz']});
 //@@FILE ../cua-fra/aug.js
 
 /* ================= panel ================= */
