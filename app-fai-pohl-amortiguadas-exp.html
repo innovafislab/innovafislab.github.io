@@ -278,7 +278,7 @@ const tr=mk('path',{fill:'none',stroke:'#1d5fa8','stroke-width':2});
 const zx=520,zy=262,zw=390,zh=86,PXD=60,zc=zx+zw/2;const zt=mk('text',{x:zx,y:zy-8,'font-size':15,fill:'#1b2430'});zt.textContent='Lupa: escala junto a la flecha (error de lectura ± 0,5 div)';
 mk('defs',{}).innerHTML=`<clipPath id="zcl"><rect x="${zx}" y="${zy}" width="${zw}" height="${zh}"/></clipPath>`;
 mk('rect',{x:zx,y:zy,width:zw,height:zh,fill:'#fff',stroke:'#9aa3ae'});const zs=mk('g',{'clip-path':'url(#zcl)'});
-mk('path',{d:`M${zc} ${zy} V${zy+zh}`,stroke:'#c0392b','stroke-width':2.5});
+mk('path',{d:`M${zc} ${zy} v50`,stroke:'#c0392b','stroke-width':2.5}); // llega hasta los números, sin taparlos
 function drawZoom(){let s='';const a=Math.floor(x-4),b=Math.ceil(x+4);for(let k=a;k<=b;k++){const dd=k,X=zc+(dd-x)*PXD,maj=true,big=dd%5==0;
  s+=`<path d="M${X.toFixed(1)} ${zy} v${big?40:maj?30:16}" stroke="#1b2430" stroke-width="${big?2.4:maj?1.6:1}"/>`;if(maj)s+=`<text x="${X.toFixed(1)}" y="${zy+zh-12}" font-size="${big?24:21}" font-weight="${big?700:500}" text-anchor="middle" fill="#1b2430">${Math.abs(dd)}</text>`}zs.innerHTML=s}
 function setV(nv){V=nv;document.querySelectorAll('.vb').forEach(b=>b.classList.toggle('on',+b.dataset.v==V));reset()}

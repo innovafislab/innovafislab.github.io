@@ -276,6 +276,7 @@ const tr=[mk('path',{fill:'none',stroke:'#1d5fa8','stroke-width':1.6}),mk('path'
 let a1=0,a2=0;
 function setM(){M=+$('#M').value;$('#Mv').textContent=M+' g';w2=Math.sqrt(w1*w1+c*M)}
 function start(m){mode=m;t=0;hist=[];SW.t=0;SW.on=(m==1||m==2);swShow();document.querySelectorAll('.md').forEach(x=>x.classList.toggle('on',+x.dataset.m==m));
+ tr[0].setAttribute('stroke-width',m<2?4.4:1.6); // en fase las dos curvas coinciden: la del 1, más gruesa, asoma a los lados de la del 2
  if(m==1){a1=A0;a2=0}else if(m==2){a1=0;a2=A0}else if(m==3){a1=A0/2;a2=A0/2}else{a1=0;a2=0}}
 function pos(){const u1=a1*Math.cos(w1*t),u2=a2*Math.cos(w2*t);return[u1+u2,u1-u2]}
 function draw(){const x=pos();const B=[0,1].map(i=>[ax[i]+x[i]*EX*S,TOP+S]);const K=[0,1].map(i=>[ax[i]+la*x[i]*EX*S,TOP+la*S]);

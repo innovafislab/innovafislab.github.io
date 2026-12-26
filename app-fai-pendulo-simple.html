@@ -1764,7 +1764,7 @@ function puertaN(B,D,o={}){B.add(G_PUN,MQ.pun);const F=(x,y,z=0)=>Mm(x,y,PN.d+z)
  // por dentro de los brazos, los dos agujeritos por los que pasa el haz
  for(const s of[-1,1])B.add(cyl(.00135,-.0003,.00004,.00002,18),MQ.pfo,mul(Mm(s*PN.g,0,0),MX(0,0,0,0,0,s*Math.PI/2))).add(ring(.00130,.00165,-.0002,.00012,.00008,20),MQ.pun,mul(Mm(s*PN.g,0,0),MX(0,0,0,0,0,s*Math.PI/2)));
  // la ventana, con el filtro 1,3 mm por detrás de la cara
- {const [x,y,w,h]=PN.pan;B.add(G('pan',[[.25,0],[0,-.25],[0,-1.4]]),MQ.pun,F(x,y));if(D){const q=dispMesh(B.g,mm(h*700/265),mm(h),dispMat(D.t),mul(...B.M,F(x,y,-1.3)));q.userData.k=o.k;q.userData.noFis=true}}
+ {const [x,y,w,h]=PN.pan;B.add(G('pan',[[.25,0],[0,-.25],[0,-1.4]]),MQ.pun,F(x,y));if(D){const q=dispMesh(B.g,mm(h*700/265),mm(h),dispMat(D.t),mul(...B.M,F(x,y,-1.3)));q.userData.k=o.k;q.userData.pick=q.userData.noFis=true}}
  // el pulsador de puesta a cero y el conmutador, con su tecla en una de las cuatro posiciones
  B.add(G('bot',[[.2,0],[0,-.2],[0,-2]],1),MQ.pfo,F(...PN.bot));(o.bot||B).add(G_PBN,MQ.psb,mul(F(...PN.bot),AZ));
  {const [x,y]=PN.con,u=23.8,C=o.sli||B;B.add(G('con',[[.15,0],[0,-.15],[0,-1.6]],1),MQ.pfo,F(x,y));C.add(rbox(.0050,.0021,.0030,.0003,.01,1),MQ.neg,F(u,y,-.3));for(let i=-1;i<2;i++)C.add(rbox(.0004,.0021,.0003,.0001,.01,1),MQ.neg,F(u+i*1.4,y,1.25))}
