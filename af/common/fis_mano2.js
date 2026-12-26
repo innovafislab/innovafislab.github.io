@@ -42,14 +42,14 @@ float q=dot(IR.rgb,vec3(.3333))/${((BAKE.E0[0]+BAKE.E0[1]+BAKE.E0[2])/3).toFixed
 IR.rgb=sqrt(IR.rgb*IR.rgb+vec3(.285,.285,.295)*vec3(.285,.285,.295)*${(((BAKE.E0[0]+BAKE.E0[1]+BAKE.E0[2])/3)**2).toFixed(4)});
 IR.rgb+=vF.z*textureLod(tEC,-a0,5.).rgb*vec3(.26,.09,.055);
 IR.a=mix(clamp(IR.a,0.,1.),1.,.25);}`,rad:'F0=vec3(mix(.030,.050,pU));radiance=mix(radiance,textureLod(tEC,mix(Rv,alMundo(pN0),.5),4.8).rgb*envMapIntensity,.30*(1.-pU))*mix(.36,.70,pU)*(1.-(1.-pU)*.80*pG*pG*pG);'});
-// la manga de una sudadera: puño de canalé, ajustado a la muñeca, y punto liso, que se desvanece antes del codo
-MF.tela=mat('#3f4654',.95,0,{uv:1,transparent:true,id:'tela',vhead:'varying float vMa;\n',vert:'vMa=1.-modelMatrix[0][3]*1e4;',head:'varying float vMa;\n',frag:`{float s=vUU.y,w=clamp((.0011/gW-.5)/1.5,0.,1.),w2=clamp((.00042/gW-.5)/1.5,0.,1.),pu=1.-smoothstep(.0716,.0726,s);vec4 m=tz(9.,.2),m2=tz(37.,.6);vec3 c=diffuseColor.rgb*(.90+.12*m.g+.10*m2.r);
+// la manga de una sudadera: puño de canalé, ajustado a la muñeca, y punto liso, que se desvanece antes del codo. SCN.jer: su color, si no es el azul marino; entonces va jaspeada, de hilo claro y oscuro
+MF.tela=mat(SCN.jer||'#3f4654',.95,0,{uv:1,transparent:true,id:'tela',vhead:'varying float vMa;\n',vert:'vMa=1.-modelMatrix[0][3]*1e4;',head:'varying float vMa;\nfloat jas(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(12.99,78.23)),dot(i+vec2(1.,0.),vec2(12.99,78.23)),dot(i+vec2(0.,1.),vec2(12.99,78.23)),dot(i+1.,vec2(12.99,78.23))))*43758.55);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}\n',frag:`{float s=vUU.y,w=clamp((.0011/gW-.5)/1.5,0.,1.),w2=clamp((.00042/gW-.5)/1.5,0.,1.),pu=1.-smoothstep(.0716,.0726,s);vec4 m=tz(9.,.2),m2=tz(37.,.6);vec3 c=diffuseColor.rgb*(.90+.12*m.g+.10*m2.r);${SCN.jer?'{float k1=clamp((.0010/gW-.35)/.9,0.,1.),k2=clamp((.0026/gW-.35)/.9,0.,1.);c*=1.+(jas(vec2(vUU.x*330.,s*1500.))-.5)*.46*k1+(jas(vec2(vUU.x*74.+3.1,s*980.))-.5)*.34*k2+(jas(vec2(vUU.x*31.,s*330.+7.7))-.5)*.16;}':''}
 float x=vUU.x*mix(150.,92.,pu),q=abs(fract(x*.5)-.5)*2.,ri=mix(1.,smoothstep(.96,.42,q),pu),cx=abs(fract(x)-.5),yy=s/mix(.00105,.00130,pu)+cx*1.5,st=1.-abs(fract(yy)-.5)*2.,bo=smoothstep(.5,.36,cx);
 float hh=w*.00052*ri+w2*.00016*st*bo;c*=mix(1.,mix(.60,1.04,ri),pu*mix(.75,1.,w));c*=mix(1.,.80+.26*st*bo,w2);
 if(w2>0.){float h=fract(sin(dot(vec2(floor(x),floor(yy)),vec2(12.9898,78.233)))*43758.5453);c*=1.+(h-.5)*.20*w2;}
 c*=1.-.45*exp(-pow((s-.0722)/.0007,2.))*w;
 normal=bumpN(normal,-vViewPosition,hh);float nv=clamp(dot(normalize(vViewPosition),normal),0.,1.);c*=1.+.70*pow(1.-nv,3.);
-diffuseColor=vec4(c,vMa*(1.-smoothstep(.125,.215,s)));}`});
+float fd=1.-smoothstep(.112,.213,s);diffuseColor=vec4(c,vMa*fd*mix(smoothstep(.05,.80,nv),1.,fd));}`});
 // q: una postura; en ella, w, e, n, la muñeca (m), hacia el codo y hacia el dorso; s: radio de la muñeca a las distancias t, en 48 direcciones
 const puno=q=>{const ns=48,nt=q.t.length,B=geoMano.bin(q.s,Uint8Array),W=V3(...q.w),e=V3(...q.e),b=V3(...q.n),a=b.clone().cross(e),n=96,mo=k=>(k%ns+ns)%ns,
   // la tela no se mete en los huecos

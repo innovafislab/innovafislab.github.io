@@ -1,4 +1,4 @@
-# atlas.py : la textura de la mano y de las uñas en una sola imagen: color a media resolución y relieve a resolución completa
+# atlas.py : la textura de la mano y de las uñas en una sola imagen: color a media resolución y relieve a resolución completa (/tmp/at0.npz). Después van piel.py, que la pinta, y expo.py
 import numpy as np,cv2,base64
 from mv import *
 W,H,X0,Y0=2048,1388,0,652          # la mano, tal cual, desde (X0, Y0) de la original; las uñas, reducidas, en una columna a la derecha
@@ -32,5 +32,5 @@ if __name__=='__main__':
     for q in(60,75,85):print('color q',q,len(cv2.imencode('.webp',c2,[cv2.IMWRITE_WEBP_QUALITY,q])[1]))
     for q in(35,50,65,80):print('relieve q',q,len(cv2.imencode('.webp',g8,[cv2.IMWRITE_WEBP_QUALITY,q])[1]))
     g2=cv2.resize(g8,(1536,1041),interpolation=cv2.INTER_AREA);print('relieve 1536 q65',len(cv2.imencode('.webp',g2,[cv2.IMWRITE_WEBP_QUALITY,65])[1]))
-    cv2.imwrite('/tmp/at_c.png',c2);cv2.imwrite('/tmp/at_h.png',g8);np.savez('/tmp/at.npz',c8=c8,g8=g8,rug=Q);G=cv2.cvtColor(g8,cv2.COLOR_GRAY2BGR);z=lambda x,y,w=260:cv2.resize(G[y:y+w,x:x+w],(620,620),interpolation=cv2.INTER_CUBIC);cv2.imwrite('/tmp/ry.png',np.hstack([z(1180,20),z(330,180),z(1000,520,400)]));cv2.imwrite('/tmp/rx.png',np.vstack([cv2.resize(c8,(1024,694),interpolation=cv2.INTER_AREA),cv2.cvtColor(cv2.resize(g8,(1024,694),interpolation=cv2.INTER_AREA),cv2.COLOR_GRAY2BGR)]))
+    cv2.imwrite('/tmp/at_c.png',c2);cv2.imwrite('/tmp/at_h.png',g8);np.savez('/tmp/at0.npz',c8=c8,g8=g8,rug=Q);G=cv2.cvtColor(g8,cv2.COLOR_GRAY2BGR);z=lambda x,y,w=260:cv2.resize(G[y:y+w,x:x+w],(620,620),interpolation=cv2.INTER_CUBIC);cv2.imwrite('/tmp/ry.png',np.hstack([z(1180,20),z(330,180),z(1000,520,400)]));cv2.imwrite('/tmp/rx.png',np.vstack([cv2.resize(c8,(1024,694),interpolation=cv2.INTER_AREA),cv2.cvtColor(cv2.resize(g8,(1024,694),interpolation=cv2.INTER_AREA),cv2.COLOR_GRAY2BGR)]))
     print('rugosidad',np.percentile(Q[k>0],[5,50,95]),'uñas',[round(float(np.median(Q[y+20:y+80,CX+30:CX+90])),2) for _,_,y in R])
