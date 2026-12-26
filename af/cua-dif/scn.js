@@ -1,5 +1,5 @@
 /* ================= la escena: mesa y luz ================= */
 //@@FILE cua_luz.js
-// HOX, HOZ, HOA: sitio y giro del soporte del tubo (la pantalla mira a quien mide, para verla de frente); FUX, FUZ, FUA: los de la fuente; CAQ: el calibre, tumbado en la mesa ([x, z, giro]; en el móvil de pie, delante del soporte, para que lo demás quepa más grande)
-const HOX=-.1050,HOZ=.0300,HOA=-.17,FUX=.1880,FUZ=-.0700,FUA=-.16,CAQ=()=>TALL?[-.1920,.1850,-.56]:[.0300,.1050,-.10];
-const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-.330,x1:.420,z0:-.340,z1:.420},ty:.10,tres:1280,piv:()=>[HOX,.145,HOZ,.30],pared:{t:[[-.72,.196]]}};
+// Dónde va cada cosa: la fuente, a la izquierda; el soporte del tubo, a la derecha, con la pantalla hacia quien mide; el calibre, tumbado en la mesa, delante. S: pantalla grande; T: móvil de pie. [x, z, giro]
+const LAD={S:{hol:[.1950,.0480,-.17],fue:[-.0980,-.0700,.16],cal:[-.1500,.1200,.07]},T:{hol:[.1800,.0420,.34],fue:[-.0900,-.0760,.20],cal:[.1180,.2300,.56]}},LD=()=>LAD[TALL?'T':'S'];
+const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-.330,x1:.420,z0:-.340,z1:.420},ty:.10,tres:1280,fm:[72,220],piv:()=>[LD().hol[0],.145,LD().hol[1],.30],pared:{t:[[-.72,.196]]}};

@@ -1,0 +1,8 @@
+[['ox',0],['oy',1]].forEach(([k,i])=>{mando(k,OSC.k[i],'osc',()=>-vdA(i?S.ys:S.xs)*DEG,a=>setV(i,cercaDe(a,10,vdA)),.0150,.0104)});
+// los demás mandos del osciloscopio: perillas, cursores (se arrastran, o un toque los lleva a la posición siguiente) y teclas. Los finos de los voltios, en el centro de cada mando, se arrastran y solo de cerca: de lejos se mueve el de los voltios, para no descalibrarlo sin querer
+for(const k in OSC.m)if(k!=='t')mando('w'+k,OSC.m[k],'osc',()=>-osA(k)*DEG,a=>setO(k,osF(k)?(cl(a,-135,135)+135)/270:cl(a,-135,135)/135),k[0]==='v'?.0066:.0074,1,135);
+mando('wt',OSC.m.t,'osc',()=>-osA('t')*DEG,a=>setO('t',cercaDe(a,21,tdA)),.0190,.0142,170);
+['v1','v2'].forEach((k,i)=>{const f=KEYS['w'+k],g=KEYS['o'+'xy'[i]],lejos=()=>dist>.62;KEYS['w'+k]={grab:h=>(lejos()?g:f).grab(h),dbl:g.dbl}});
+for(const k in OSC.c){const o=OSC.c[k],P=o.g.parent,z=new THREE.Mesh(new THREE.BoxGeometry(.0130,o.paso*(o.n-1)+.0090,.0100).translate(0,-o.paso*(o.n-1)/2,.0040),new THREE.MeshBasicMaterial({visible:false}));z.userData={pick:true,k:'w'+k,noFit:true};P.add(z);tag(o.B,'w'+k);
+ KEYS['w'+k]={grab(){const n=V3(0,0,1).transformDirection(P.matrixWorld),c=V3(0,0,.006).applyMatrix4(P.matrixWorld),y=()=>{const p=planePt(n,c);return p?P.worldToLocal(p.clone()).y:null},y0=y(),i0=S.os[k];let mv=false;if(y0===null)return null;return {move(){const b=y();if(b===null)return;if(Math.abs(b-y0)>.0012)mv=true;if(mv)setO(k,i0-(b-y0)/o.paso)},end(){if(!mv)unToque(()=>setO(k,(S.os[k]+1)%o.n))}}},dbl:KEYS.osc.dbl}}
+for(const k in OSC.t){KEYS['w'+k]={tap(){setO(k,1-S.os[k])},dbl:false};tag(OSC.t[k].B,'w'+k);tocable(OSC.t[k].g.parent,'w'+k,.0052,.009)}
