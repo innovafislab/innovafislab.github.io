@@ -15,7 +15,7 @@ let I=await todo(),copiadas=0;const V=[],crea=async c=>{if(I.some(x=>x.r===c))re
 D.forEach(([b,ps],i)=>ps.forEach(([n,f,c,o],k)=>V.push({b,n,c:b+'/'+c,o,v:{IFLBloque:b,IFLPractica:n,IFLOrden:(i+1)*100+k+1,IFLFicha:f}})));
 for(const [b] of D)await crea(b);
 // cada práctica tiene su carpeta, aunque su montaje sea el de otra asignatura: al crearla se copian las fotos que ya había en la otra. Así, soltar una foto encima de una tarjeta la mete siempre en esa práctica
-for(const q of V)if(await crea(q.c)&&q.o)for(const x of en(I,q.o)){await p(dir(x.FileRef,'File')+"/copyToUsingPath(DecodedUrl='"+enc(T+q.c+'/'+x.r.split('/').pop())+"',bOverWrite=false)");copiadas++}
+for(const q of V)if(await crea(q.c)&&q.o)for(const x of en(I,q.o)){await p("/_api/web/GetFileByServerRelativePath(decodedurl=@a)/copyToUsingPath(DecodedUrl=@b,bOverWrite=false)?@a='"+enc(x.FileRef)+"'&@b='"+enc(T+q.c+'/'+x.r.split('/').pop())+"'");copiadas++}
 I=await todo();let n=0;for(const x of I){const q=V.find(q=>x.r===q.c||x.r.startsWith(q.c+'/'));if(q&&Object.entries(q.v).some(([k,v])=>String(x[k]==null?'':x[k])!==String(v))){await pon(x.Id,q.v);n++}}
 // el mosaico de cada tarjeta sale de IFLFotos: los números (Id) de las fotos de su carpeta, por orden de nombre. Al volver a ejecutar esto entran las fotos nuevas; mientras tanto, la tarjeta pone «+1», «+2»…
 for(const q of V){const x=I.find(x=>x.r===q.c),f=en(I,q.c).map(x=>x.Id).slice(0,40).join(';');q.id=x.Id;if((x.IFLFotos||'')!==f){await pon(x.Id,{IFLFotos:f});n++}}
