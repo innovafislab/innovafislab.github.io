@@ -22,101 +22,11 @@
   }
  },
  "actions": {
-  "Fotos": {
+  "Actualizar_las_tarjetas": {
    "runAfter": {},
-   "type": "OpenApiConnection",
-   "inputs": {
-    "host": {
-     "connectionName": "shared_sharepointonline",
-     "operationId": "HttpRequest",
-     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
-    },
-    "parameters": {
-     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
-     "parameters/method": "GET",
-     "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileDirRef&$filter=FSObjType eq 0 and (File_x0020_Type eq 'jpg' or File_x0020_Type eq 'jpeg' or File_x0020_Type eq 'png' or File_x0020_Type eq 'webp' or File_x0020_Type eq 'heic' or File_x0020_Type eq 'gif')&$orderby=FileLeafRef&$top=4000",
-     "parameters/headers": {
-      "accept": "application/json;odata=nometadata"
-     }
-    },
-    "authentication": "@parameters('$authentication')"
-   }
-  },
-  "Tarjetas": {
-   "runAfter": {
-    "Fotos": [
-     "Succeeded"
-    ]
-   },
-   "type": "OpenApiConnection",
-   "inputs": {
-    "host": {
-     "connectionName": "shared_sharepointonline",
-     "operationId": "HttpRequest",
-     "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
-    },
-    "parameters": {
-     "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
-     "parameters/method": "GET",
-     "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileRef,IFLFotos&$filter=FSObjType eq 1 and IFLPractica ne null&$top=500",
-     "parameters/headers": {
-      "accept": "application/json;odata=nometadata"
-     }
-    },
-    "authentication": "@parameters('$authentication')"
-   }
-  },
-  "Indice": {
-   "runAfter": {
-    "Tarjetas": [
-     "Succeeded"
-    ]
-   },
-   "type": "Compose",
-   "inputs": {
-    "r": {
-     "f": "@body('Fotos')?['value']"
-    }
-   }
-  },
-  "Comparar": {
-   "runAfter": {
-    "Indice": [
-     "Succeeded"
-    ]
-   },
-   "type": "Select",
-   "inputs": {
-    "from": "@body('Tarjetas')?['value']",
-    "select": {
-     "Id": "@string(item()?['Id'])",
-     "antes": "@coalesce(item()?['IFLFotos'],'')",
-     "ahora": "@join(take(xpath(xml(outputs('Indice')),concat('/r/f[FileDirRef=\"',item()?['FileRef'],'\"]/Id/text()')),40),';')"
-    }
-   }
-  },
-  "Distintas": {
-   "runAfter": {
-    "Comparar": [
-     "Succeeded"
-    ]
-   },
-   "type": "Query",
-   "inputs": {
-    "from": "@body('Comparar')",
-    "where": "@not(equals(string(item()?['antes']),string(item()?['ahora'])))"
-   }
-  },
-  "Para_cada_una": {
-   "foreach": "@body('Distintas')",
-   "runAfter": {
-    "Distintas": [
-     "Succeeded"
-    ]
-   },
-   "type": "Foreach",
+   "type": "Scope",
    "actions": {
-    "Apuntar": {
+    "Sueltos": {
      "runAfter": {},
      "type": "OpenApiConnection",
      "inputs": {
@@ -127,15 +37,222 @@
       },
       "parameters": {
        "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
-       "parameters/method": "POST",
-       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items(@{items('Para_cada_una')?['Id']})/ValidateUpdateListItem",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=FileRef,FileDirRef&$filter=FSObjType eq 0 and IFLPractica ne null and File_x0020_Type ne 'jpg' and File_x0020_Type ne 'jpeg' and File_x0020_Type ne 'jfif' and File_x0020_Type ne 'png' and File_x0020_Type ne 'webp' and File_x0020_Type ne 'heic' and File_x0020_Type ne 'heif' and File_x0020_Type ne 'gif' and File_x0020_Type ne 'bmp' and File_x0020_Type ne 'tif' and File_x0020_Type ne 'tiff'&$top=200",
        "parameters/headers": {
-        "accept": "application/json;odata=nometadata",
-        "content-type": "application/json;odata=nometadata"
-       },
-       "parameters/body": "{\"formValues\":[{\"FieldName\":\"IFLFotos\",\"FieldValue\":\"@{items('Para_cada_una')?['ahora']}\"}],\"bNewDocumentUpdate\":true}"
+        "accept": "application/json;odata=nometadata"
+       }
       },
       "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Por_mover": {
+     "runAfter": {
+      "Sueltos": [
+       "Succeeded"
+      ]
+     },
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Sueltos')?['value']",
+      "where": "@equals(length(split(item()?['FileDirRef'],'/')),8)"
+     }
+    },
+    "Para_cada_suelto": {
+     "runAfter": {
+      "Por_mover": [
+       "Succeeded"
+      ]
+     },
+     "type": "Foreach",
+     "foreach": "@body('Por_mover')",
+     "actions": {
+      "Mover": {
+       "runAfter": {},
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+         "parameters/method": "POST",
+         "parameters/uri": "_api/SP.MoveCopyUtil.MoveFileByPath()",
+         "parameters/headers": {
+          "accept": "application/json;odata=nometadata",
+          "content-type": "application/json;odata=nometadata"
+         },
+         "parameters/body": "{\"srcPath\":{\"DecodedUrl\":\"https://urjc.sharepoint.com@{items('Para_cada_suelto')?['FileRef']}\"},\"destPath\":{\"DecodedUrl\":\"https://urjc.sharepoint.com@{replace(items('Para_cada_suelto')?['FileRef'],'/Documentos compartidos/General/Fotos de prácticas/','/OtrosDocumentos/')}\"},\"options\":{\"KeepBoth\":true,\"ShouldBypassSharedLocks\":true}}"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
+     }
+    },
+    "Fotos": {
+     "runAfter": {
+      "Para_cada_suelto": [
+       "Succeeded",
+       "Failed"
+      ]
+     },
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileDirRef&$filter=FSObjType eq 0 and (File_x0020_Type eq 'jpg' or File_x0020_Type eq 'jpeg' or File_x0020_Type eq 'jfif' or File_x0020_Type eq 'png' or File_x0020_Type eq 'webp' or File_x0020_Type eq 'heic' or File_x0020_Type eq 'heif' or File_x0020_Type eq 'gif' or File_x0020_Type eq 'bmp' or File_x0020_Type eq 'tif' or File_x0020_Type eq 'tiff')&$orderby=FileLeafRef&$top=4000",
+       "parameters/headers": {
+        "accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Otros": {
+     "runAfter": {
+      "Fotos": [
+       "Succeeded"
+      ]
+     },
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/lists/getbytitle('Otros documentos')/items?$select=FileDirRef,FileLeafRef,Orden,Title,Enlace&$filter=FSObjType eq 0 and Orden ne 999 and (Orden ne 998 or Title ne null)&$orderby=Orden,Id&$top=4000",
+       "parameters/headers": {
+        "accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Textos": {
+     "runAfter": {
+      "Otros": [
+       "Succeeded"
+      ]
+     },
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Otros')?['value']",
+      "select": {
+       "d": "@item()?['FileDirRef']",
+       "t": "@if(greaterOrEquals(coalesce(item()?['Orden'],0),998),if(empty(item()?['Enlace']),'',concat(replace(replace(item()?['Title'],'|','/'),'*','·'),'*',replace(trim(item()?['Enlace']),'|','%7C'))),item()?['FileLeafRef'])"
+      }
+     }
+    },
+    "Tarjetas": {
+     "runAfter": {
+      "Textos": [
+       "Succeeded"
+      ]
+     },
+     "type": "OpenApiConnection",
+     "inputs": {
+      "host": {
+       "connectionName": "shared_sharepointonline",
+       "operationId": "HttpRequest",
+       "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+      },
+      "parameters": {
+       "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+       "parameters/method": "GET",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileRef,IFLFotos,IFLOtros&$filter=FSObjType eq 1 and IFLPractica ne null&$top=500",
+       "parameters/headers": {
+        "accept": "application/json;odata=nometadata"
+       }
+      },
+      "authentication": "@parameters('$authentication')"
+     }
+    },
+    "Indice": {
+     "runAfter": {
+      "Tarjetas": [
+       "Succeeded"
+      ]
+     },
+     "type": "Compose",
+     "inputs": {
+      "r": {
+       "f": "@body('Fotos')?['value']",
+       "o": "@body('Textos')"
+      }
+     }
+    },
+    "Comparar": {
+     "runAfter": {
+      "Indice": [
+       "Succeeded"
+      ]
+     },
+     "type": "Select",
+     "inputs": {
+      "from": "@body('Tarjetas')?['value']",
+      "select": {
+       "Id": "@string(item()?['Id'])",
+       "antes": "@concat(coalesce(item()?['IFLFotos'],''),'|',coalesce(item()?['IFLOtros'],''))",
+       "fotos": "@join(take(xpath(xml(outputs('Indice')),concat('/r/f[FileDirRef=\"',item()?['FileRef'],'\"]/Id/text()')),40),';')",
+       "otros": "@join(xpath(xml(outputs('Indice')),concat('/r/o[d=\"',replace(item()?['FileRef'],'/Documentos compartidos/General/Fotos de prácticas/','/OtrosDocumentos/'),'\"]/t/text()')),'|')"
+      }
+     }
+    },
+    "Distintas": {
+     "runAfter": {
+      "Comparar": [
+       "Succeeded"
+      ]
+     },
+     "type": "Query",
+     "inputs": {
+      "from": "@body('Comparar')",
+      "where": "@not(equals(item()?['antes'],concat(item()?['fotos'],'|',item()?['otros'])))"
+     }
+    },
+    "Para_cada_una": {
+     "runAfter": {
+      "Distintas": [
+       "Succeeded"
+      ]
+     },
+     "type": "Foreach",
+     "foreach": "@body('Distintas')",
+     "actions": {
+      "Apuntar": {
+       "runAfter": {},
+       "type": "OpenApiConnection",
+       "inputs": {
+        "host": {
+         "connectionName": "shared_sharepointonline",
+         "operationId": "HttpRequest",
+         "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+        },
+        "parameters": {
+         "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
+         "parameters/method": "POST",
+         "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items(@{items('Para_cada_una')?['Id']})/ValidateUpdateListItem",
+         "parameters/headers": {
+          "accept": "application/json;odata=nometadata",
+          "content-type": "application/json;odata=nometadata"
+         },
+         "parameters/body": "{\"formValues\":[{\"FieldName\":\"IFLFotos\",\"FieldValue\":\"@{items('Para_cada_una')?['fotos']}\"},{\"FieldName\":\"IFLOtros\",\"FieldValue\":\"@{replace(replace(items('Para_cada_una')?['otros'],'\\','\\\\'),'\"','\\\"')}\"}],\"bNewDocumentUpdate\":true}"
+        },
+        "authentication": "@parameters('$authentication')"
+       }
+      }
      }
     }
    }
