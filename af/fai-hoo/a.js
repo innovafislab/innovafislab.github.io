@@ -3,7 +3,7 @@
 // Los muelles son los del laboratorio, de 10 y de 20 N/m (lo pidió el profesor el 24 dic 2026). La versión con código (app-fai-hooke-exp.html) los lleva 2,5 veces más blandos: con un código, aquí cada constante es la de allí por 2,5, y lo demás, igual. Sin código, 10 y 20 justos
 const HP=COD.ini('hooke');if(COD.c){HP.kr*=2.5;HP.kb*=2.5}else{HP.kr=10;HP.kb=20}
 // detrás, a casi un metro, la pared de baldosa blanca, y a los lados el laboratorio; y la sombra de lo que se mueve en la mesa, muy difuminada
-pared({k:1.02});mesaSuave();
+pared({k:1.02});mate();mesaSuave();
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
 // Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
 const HA=.5320,YRT=.5960,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();

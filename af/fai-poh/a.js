@@ -4,5 +4,5 @@ COD.q=()=>Object.assign({td:.64,z0:.325},COD.ini('pohl'));
 //@@FILE ../mec-poh/a.js
 // el motor no se conecta: sus dos cables, fuera
 for(const k of['mr','ma']){SC.remove(CAB[k].c.B.g,CAB[k].A,CAB[k].Z);CAB[k]={pon(){}}}
-// el mueble de la mesa, con sus cajones (fai_mueble.js)
-cajones();
+// el mueble de la mesa, con sus cajones, gris cálido (mueble_mate.js)
+muebleMate();

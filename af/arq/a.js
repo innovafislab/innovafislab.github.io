@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:70,k:1.05});
+salaH({az:70,k:1.05});mate();
 /* ================= las cinco esferas ================= */
 // Las del laboratorio (foto del 27 de febrero de 2024): macizas, de metal, con un taladro de lado a lado. R0, radio nominal (m); RAG, el del taladro, que va a lo largo de x. ESF[i]: {g: grupo con el origen en el centro, B}
 const R0=.0175,RAG=.0014,NE=5,ESN=['Aluminio','Hierro','Latón','Cobre','Plomo'],PW=.292,PD=.104,ESF=[],ESM=(()=>{

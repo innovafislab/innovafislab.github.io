@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('caida',600802605,'0HywbzMvCv2llQW/ghOL8Do6yeNRmgbFmMKrQhMFF4lnRX+N78xz8ChjR09kPbEVzagxeqZ1FTeKgzY=');
-sala({k:1.02});mesaSuave();
+sala({k:1.02});mate();mesaSuave();
 /* ================= la base, la columna con su regla y la plataforma de contacto ================= */
 // MO: el aparato; su origen, el eje de la columna, en la mesa
 const MO=new THREE.Group();SC.add(MO);const BAS=new Body(MO);baseC(BAS);AYZ.pon('col');columnaC(BAS);AYZ.pon('');cajaB(BAS,MX(.0890,mm(CAI.yb),0));

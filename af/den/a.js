@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:-150,k:1.05});
+salaH({az:-150,k:1.05});mate();
 /* ================= la cuba ================= */
 // La colocación es la de la foto de la ficha: la cuba, a lo largo de z; el termostato, sujeto en la pared del fondo, mirando al frente; el tubo con el líquido, en la esquina de delante, y la balanza al lado, con el brazo sobre él
 // Medidas (m): BCX, BCZ, centro; BHX y BHZ, mitades del hueco; BT, pared; BY0, fondo; BH, borde; YB, nivel del agua. TX: eje del tubo con el líquido, en z = 0; TRO y TRI, sus radios; TY0 y TH1, fondo y boca; YL, nivel del líquido

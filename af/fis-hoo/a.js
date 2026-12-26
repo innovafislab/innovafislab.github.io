@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('hooke',2075528252,'Q9SCID3g1VZf2/DhiE95+4VfszH2HNSzOxFjD1zq38/i2rtvQuU/iLhGH4BinTxd0H+NehOrzbACBbLZNAt5ynWZHio08fGT4Wmn0MAvi5/TY/ViqtnMfdg6jzB/NAlykXO01ghRoi0v5SyaGOkVIdO82OYmr2g79LLrAo+dfGcAm2g+9hDkQtj2NrfiplJWr3LIYVBQ1l83WQWJ6bUghfaCyj7yRG+w');
-pared({k:1.02});mesaSuave();
+pared({k:1.02});mate();mesaSuave();
 /* ================= soporte: pie negro de tres brazos, varilla y nuez con gancho ================= */
 // Del fondo de la V de la nuez, en el eje vertical del origen, cuelga el tubo. HA: altura de ese punto
 const HA=.5320,YRT=.5960,RX=-.0540,RZ=-.0265,AB=Math.atan2(RZ,-RX),SOP=new Body(SC);tripodeN(SOP,RX,RZ,AB+Math.PI);rodV(SOP,RX,RZ,.0100,YRT,.0050,MP.cro);nuezG(SOP,MX(RX,HA-NZG.y,RZ,0,AB));SOP.done();

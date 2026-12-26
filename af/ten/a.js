@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:45,k:1.05});
+salaH({az:45,k:1.05});mate();
 /* ================= el agitador magnético con calefacción ================= */
 // Medidas (m): YPL, cara de arriba de la placa; el vaso, en el origen. Frente: mando de temperatura, los dos interruptores verdes y mando del agitador, como en el real
 const YPL=.0960,PLA=new Body(SC),blu2=mat('#2e4473',.42,.05,{cloud:.10,scr:.30,wear:.60,wcol:'#9aa2ad',id:'azp',frag:'{float w=clamp((.0010/gW-.6)/1.6,0.,1.);if(w>0.){vec3 a=grd(58.,0.);float t=clamp(a.x*2.-.5,0.,1.);normal=incl(normal,a.yz*(t*(1.-t)*.00072*w));diffuseColor.rgb*=1.+(a.x-.5)*.10*w;}}'}),PKN=new THREE.Group(),PZF=.0950,PXT=-.0480,PYT=.0400,PMT=300;

@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKwPECkounVCOJUQQ0vbbDJpeb99l/t2AvQH1Y81kwir/tqccig+WYRFnU9ByambZpGoLROw/Sh+jKqWQZKp/eugJbukZTokf5Qhx5LBqwUr5aYA==');
-sala({az:-75,k:1.02});mesaSuave();
+sala({az:-75,k:1.02});mate();mesaSuave();
 /* ================= el mueble llega hasta el suelo ================= */
 // Zócalo oscuro, metido hacia dentro, y la sombra que deja alrededor. En las demás prácticas no se ve
 const YSU=-.800;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>o.userData.noFit=true);

@@ -4,7 +4,7 @@ const HP=COD.ini('cuerda');
 // La cuerda va según x, a la altura YC. XP: donde se apoya en la polea; X0: el vástago del vibrador, a la distancia L. AY: altura del eje de la polea; RCU, RGA: radio de la cuerda y de la circunferencia que describe su centro en la garganta; XE: el extremo de la mesa, con su canto de goma, contra el que se apoya la mordaza; ZH: el plano del portaplacas y de la mordaza, algo por delante del de la cuerda
 const YC=.1140,XP=.300,X0=XP-HP.L,RCU=COR.R,RGA=PLN.r,AY=YC-RGA,XE=TBL.x1+.0023,XRO=XE+mm(29),ZH=.0046;
 // la cuerda va en el borde de la mesa, y debajo se ve el mueble
-cajones();
+muebleMate();
 // la sombra del tablero sobre lo que hay debajo acaba donde acaba la mesa
 for(const b of BODIES)if(b.tapa)for(const q of b.casters){const P=q.geometry.attributes.position.array,a=TBL.x0+.02,k=(TBL.x1-.001-a)/1.1;for(let i=0;i<P.length;i+=3)P[i]=a+(P[i]+.55)*k;q.geometry.computeBoundingSphere();b.deforma(q)}
 // el canto que queda al otro lado baja solo lo justo para no asomar: en esta práctica se ve la esquina de la mesa, y tres milímetros se notan

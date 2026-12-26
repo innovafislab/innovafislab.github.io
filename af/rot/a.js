@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:-73,k:1.05,el:1.7});
+salaH({az:-73,k:1.05,el:1.7});mate();
 /* ================= la celda ================= */
 // Los aparatos son los del laboratorio. Las alturas y los diámetros, medidos sobre la foto del 14 de abril de 2026; las piezas, sobre la del cajón del 20 de septiembre de 2024. Las piezas de estos aparatos cuentan por separado en la comprobación física: ,fuente12( ,puertaF( ,tonelG( ,mordazaP( ,adapta( ,clav( ,cabo( ,cronoM(
 // Medidas interiores (m): A0, media anchura; HD, medio fondo; YB, fondo; YL, línea horizontal impresa (superficie en reposo), a 10 cm del fondo; YT, borde. YC: cara de abajo, por fuera

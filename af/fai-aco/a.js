@@ -2,7 +2,7 @@
 // Como en las fotos del 30 de octubre de 2026: dos bases grises con su varilla de acero y su nuez con gancho; de cada gancho cuelga, de un hilo, una pesa de latón de 50 g; otro hilo, atado a los dos a la misma altura, forma una uve de la que cuelga el portapesas. Las varillas son de 1 m porque los hilos miden unos 70 cm, como dice la ficha (en las fotos eran más cortos)
 const HP=COD.ini('acoplados'); // Lm: longitud medida con la cinta (m); Le y c: las que entran en la física
 // detrás, a casi un metro, la pared de baldosa blanca, y a los lados el laboratorio; y la sombra de lo que se mueve en la mesa, muy difuminada
-pared({k:1.02});mesaSuave();
+pared({k:1.02});mate();mesaSuave();
 /* ----- medidas ----- */
 // DG: separación de los puntos de suspensión; YS: su altura; LA: hilo, de ahí al nudo; LV: cada mitad de la uve, del nudo al gancho del portapesas; XV, ZV: sitio de las varillas (los hilos están en z = 0)
 const DG=.2235,YS=.8520,LA=.2650,LV=.1150,XV=.1900,YV=1.0040,AXG=Math.acos((XV-DG/2)/NG.x),ZV=-NG.x*Math.sin(AXG),YC=YS+NG.r-NG.y,MP5=.050;
