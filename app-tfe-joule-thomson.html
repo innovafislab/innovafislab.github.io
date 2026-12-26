@@ -2331,7 +2331,7 @@ let AUGON=false;function setAug(on){AUGON=!!on;const b=$('#augBtn');if(b){b.clas
 if($('#augBtn'))$('#augBtn').onclick=()=>setAug(!AUGON);
 try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
 /* ================= estado y física ================= */
-const PMX=104,GN=['CO₂','N₂'],TAUT=9,TAUP=1.3; // presión máxima (kPa); lo que tarda en estabilizarse la temperatura y la presión (s)
+const PMX=100,GN=['CO₂','N₂'],TAUT=9,TAUP=1.3; // presión máxima (kPa); lo que tarda en estabilizarse la temperatura y la presión (s)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: coeficiente de cada gas con ese disco poroso (K/kPa), temperatura del laboratorio (°C), diferencia entre las dos sondas (K), calibración del manómetro y presión de cada botella (bar)
 function newLab(){const u=()=>rnd()*2-1,T=21.2+rnd()*2.4,k=.975+u()*.012;return {mu:[.01112*k*(1-.0042*(T-20)),.00228*k*(1-.005*(T-20))],T,o:(rnd()<.5?-1:1)*(.02+.03*rnd()),k:1+u()*.012,pb:[57.3+1.32*(T-20)-1,130+rnd()*45]}}
 let LAB=newLab();const SESV=2;

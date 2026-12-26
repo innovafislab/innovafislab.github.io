@@ -258,7 +258,7 @@ function analyze() {
   const seg = Float64Array.from(V.subarray(good[0].i0, good[good.length - 1].i1 + 1)).sort();
   const dV = (seg[Math.floor(0.995 * (seg.length - 1))] - seg[Math.floor(0.005 * (seg.length - 1))]) * 1e6;
   if (!warn.length && Math.abs(dV / SWEPT_CM3 - 1) > 0.2)
-    warn.push(`La variación de volumen es de ${dV.toPrecision(3)} cm³ y debería ser de unos ${SWEPT_CM3} cm³ (volumen barrido del motor): revisa la escala del canal CH1`);
+    warn.push(`La variación de volumen es de ${dV.toPrecision(3).replace('.', ',')} cm³ y debería ser de unos ${SWEPT_CM3} cm³ (volumen barrido del motor): revisa la escala del canal CH1`);
 
   return { cycles, good, K: good.length, warn };
 }
@@ -301,7 +301,7 @@ function tickFormat(ticks, step) {
   const sc = Math.pow(10, e), st = step / sc;
   let d = Math.max(0, -Math.floor(Math.log10(st) + 1e-9));
   if (Math.abs(Math.round(st * Math.pow(10, d)) - st * Math.pow(10, d)) > 1e-6) d++;
-  return { labels: ticks.map(v => { const s = (v / sc).toFixed(d); return /^-0(\.0*)?$/.test(s) ? s.slice(1) : s; }), e };
+  return { labels: ticks.map(v => { let s = (v / sc).toFixed(d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return decComma ? s.replace('.', ',') : s; }), e };
 }
 
 function drawExp(ctx, x, y, e, fs, align) {
@@ -533,7 +533,7 @@ function buildTable() {
     <label>Decimal <select id="dec"><option value="c"${decComma ? ' selected' : ''}>coma (Excel en español)</option><option value="p"${decComma ? '' : ' selected'}>punto</option></select></label></div>
     <table><thead><tr><th>Ciclo k</th><th>W<sub>k</sub> (J)</th></tr></thead><tbody>${rows}</tbody></table>`;
   $('bCopy').onclick = copyTable;
-  $('dec').onchange = e => { decComma = e.target.value === 'c'; try { sessionStorage.setItem('stirling.dec', decComma ? 'c' : 'p'); } catch (er) {} buildTable(); };
+  $('dec').onchange = e => { decComma = e.target.value === 'c'; try { sessionStorage.setItem('stirling.dec', decComma ? 'c' : 'p'); } catch (er) {} redraw(); };
   box.querySelectorAll('tbody tr').forEach(tr => tr.onclick = () => selectCycle(+tr.dataset.k));
 }
 
