@@ -94,7 +94,8 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 /* ================= panel ================= */
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>ME.on&&S.md==='a'?{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s:.1,f:.1,g:()=>S.rx,w:setR}:{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:VMX,s:.01,f:.01,g:()=>S.v,w:setV,hl:'kv'});
-mcActs([{h:()=>'<span>Medir <i>c</i></span>',on:()=>medir('c'),act:()=>ME.on&&S.md==='c'},{h:()=>'<span>Medir 2<i>a</i></span>',on:()=>medir('a'),act:()=>ME.on&&S.md==='a'}]);
+// mientras se mide, el mismo botón es el que vuelve, y lo dice
+{const L=[['c','Medir <i>c</i>'],['a','Medir 2<i>a</i>']].map(([k,t])=>({k,h:()=>ME.on&&S.md===k?IB+'<span>Ver la rotación</span>':'<span>'+t+'</span>',on:()=>medir(k)})),R=mcActs(L);MC.push(()=>{R.classList.toggle('mid',ME.on);for(const o of L)o.el.parentNode.classList.toggle('vol',ME.on&&S.md===o.k)})} // mid y vol: en un móvil apaisado, mientras se mide solo queda el que vuelve (css.html)
 mcActs([{go:true,h:()=>S.st===1||S.st===2?IS+'<span>Parar</span>':S.on&&!D.par?IP+'<span>Contar vueltas</span>':'<span>Encender la fuente</span>',on:()=>{if(D.par){ME.hide();red(1)}else if(S.on||S.st===1||S.st===2)crono();else red(1)}}]);
 //@@FILE ayu.js
 const API={AYU,LQU,BLT,setV,setI,red,vef,cero,BRS,BRB,KN:()=>FU.V.g,FU,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,ME,RGL,setR,LQU,steady,cOf,ROT};
