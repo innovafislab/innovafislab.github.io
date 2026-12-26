@@ -1,4 +1,5 @@
 /* ================= estado y física ================= */
+Object.assign(SEG,{C:'adef',A:'abcefg',L:'def'}); // las letras de «CAL», para las pantallas de siete segmentos
 const G=9.81,NV0=200,RIT=100,LB=.1274,YAN=.0180; // vueltas que se dan de una vez; ritmo de la manivela (vueltas/min); largo de cinta libre entre las dos anillas (m)
 const PR_=[{M:5,d:0},{M:1,d:1}],CBA=4,CTE=4; // pesa (kg) y su dinamómetro; capacidades caloríficas de la cinta y de la sonda (J/K)
 const FS=.35,TI=[12,8,5],GL_=[.190,.115,.185],TPR=5; // parte del cilindro que se calienta primero, tiempo que tarda en igualarse (s), pérdidas (W/K) y retraso de la sonda (s)
