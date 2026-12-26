@@ -2256,6 +2256,8 @@ const G_MUEL=(N,R,r,sg=18,k=6)=>{const n=Math.round(N*sg),da=2*Math.PI*N/n,P=new
 const tuboM=(ri,R)=>{const f=v=>v.toFixed(5),ro=ri/R;return wetMat({side:THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{tN:{value:NOISE}},
  vertexShader:WVC.replace('varying vec3 vW,vL,vN;','varying vec3 vW,vL,vN;varying vec3 vA;').replace('void main(){','void main(){vA=mat3(modelMatrix)*vec3(0.,1.,0.);'),
  fragmentShader:PINTA(WETG+`varying vec3 vW,vL,vN;varying vec3 vA;uniform sampler2D tN;
+// lo que se ve desde p hacia d: si baja, el punto de la mesa al que llega, tomado de la imagen ya dibujada (bgAt hace lo mismo con más cuidado, y tarda el doble en compilarse)
+vec3 mesaAt(vec3 p,vec3 d,float l){vec3 f=tm(salaE(p,d,l));if(d.y>-.03||uOr>.5)return f;vec4 c=uVP*vec4(p-d*(p.y/d.y),1.);vec2 u=c.xy/max(c.w,1e-3)*.5+.5,e=min(u,1.-u);return mix(f,dec(TX0(tBg,clamp(u,vec2(.001),vec2(.999))).rgb),c.w>0.?smoothstep(-.02,0.,min(e.x,e.y)):0.);}
 float giro(vec2 a,vec2 b){return atan(a.x*b.y-a.y*b.x,dot(a,b));}
 // parte del intervalo [a, b] que cubre un punto de ancho w centrado en x
 float cubre(float x,float w,float a,float b){return clamp((min(x+w*.5,b)-max(x-w*.5,a))/w,0.,1.);}
@@ -2269,7 +2271,7 @@ float cubre(float x,float w,float a,float b){return clamp((min(x+w*.5,b)-max(x-w
  float de=3.14159-2.*asin(si)-2.*(asin(ab)-asin(st)),dw=w*2.*(1./(n*${f(ro)}*ci)+1./c-1./(n*ct));vec2 q2=vec2(-cos(de),sg*sin(de));
  // en los márgenes la mesa sale muy encogida: se promedian varias direcciones por punto, para que las rayas de la regla no queden a puntitos
  dw=clamp(dw,0.,1.2);int nt=int(clamp(ceil(dw/.05),1.,6.));if(k<=0.)nt=1;float l=clamp(log2(max(dw/float(nt),1e-3)*41.),0.,4.);vec3 m=vec3(0.);
- for(int i=0;i<nt;i++){float t=((float(i)+.5)/float(nt)-.5)*dw,ca=cos(t),sa=sin(t);vec2 q=vec2(ca*q2.x-sa*q2.y,sa*q2.x+ca*q2.y);vec3 D=normalize((v2*q.x+sd*q.y)*pl-A*s);m+=D.y<-.03&&uOr<.5?bgAt(vW,D,.30):tm(salaE(vW,D,l));}m/=float(nt);
+ for(int i=0;i<nt;i++){float t=((float(i)+.5)/float(nt)-.5)*dw,ca=cos(t),sa=sin(t);vec2 q=vec2(ca*q2.x-sa*q2.y,sa*q2.x+ca*q2.y);vec3 D=normalize((v2*q.x+sd*q.y)*pl-A*s);m+=mesaAt(vW,D,l);}m/=float(nt);
  // el reflejo de fuera; en el recuadro de la escala, solo en los márgenes, para no velar la lectura
  vec3 Rf=reflect(-V,N),r=tm(sua(salaE(vW,Rf,max(lR-1.,0.)))*Fo*1.25);if(uOr>.5)r*=smoothstep(.45,.62,ab);
  // la lámpara: sus dos bordes, en el corte; en el reflejo de fuera, entre dos valores de b; en el de dentro, entre dos ángulos
