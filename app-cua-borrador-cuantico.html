@@ -40,7 +40,7 @@ body.noside main{grid-template-columns:minmax(0,1fr)}body.noside .side{display:n
 .fbtn{flex:none;height:30px;display:flex;align-items:center;gap:6px;padding:0 11px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#17324d;font:600 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0000000f}
 .fbtn:hover{background:#fff}.fbtn[hidden]{display:none}.fbtn.warnb{color:var(--warn);border-color:#f1b8b3;background:#fff5f4}.fbtn.tog{background:#fff4e8;border-color:#f5821f;color:#7a3d06}.fbtn.tog:hover{background:#ffe9d2}.fbtn.tog svg{flex:none}.fbtn.tog circle{fill:#f5821f}.fbtn.tog.on{background:#f5821f;border-color:#f5821f;color:#fff}.fbtn.tog.on:hover{background:#ec7612}.fbtn.tog.on circle{fill:#fff}html.dk .fbtn.tog{background:#3a2412;border-color:#f5821f;color:#ffd9b5}html.dk .fbtn.tog.on{background:#f5821f;color:#fff}.fnote{align-self:center;font:500 12px/1.3 Inter,system-ui,sans-serif;color:var(--slate);background:rgba(255,255,255,.9);border-radius:10px;padding:4px 9px}.fnote[hidden]{display:none}html.dk .fnote{background:rgba(20,26,33,.9)}.fnote i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px;vertical-align:-1px}.fnote i:first-child{margin-left:0}
 html.dk .fbtn{background:var(--bg);color:var(--ink)}
-.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:20}.dlg[hidden]{display:none}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:70}.dlg[hidden]{display:none}
 .dlgc{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px 22px;max-width:420px;margin:16px;box-shadow:0 10px 40px #0004;font-size:16px}
 .dlgc p{margin:0 0 16px}.dlgb{display:flex;gap:10px;justify-content:flex-end}
 .hbtn.pri{background:#1d5fa8;border-color:#1d5fa8;color:#fff}
@@ -169,6 +169,8 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.acts .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts{max-width:380px;margin-left:auto!important;margin-right:auto!important}}
 .card.meas .ctls{visibility:hidden}
+/* si al mover la vista queda un aparato debajo del panel, el panel se aclara y lo deja ver; al ir a usarlo, vuelve */
+.mctl{transition:background-color .25s}.mctl .mmbtn{transition:opacity .25s}@media (hover:hover){.mctl.velo:not(:hover):not(:focus-within){background:rgba(255,255,255,.30)}html.dk .mctl.velo:not(:hover):not(:focus-within){background:rgba(22,29,38,.34)}.mctl.velo:not(:hover):not(:focus-within) .mmbtn{opacity:.62}}
 .calov.zmw{background:transparent;flex-direction:row;gap:12px;padding:8px 10px}.zmw .zl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .zmw .zi{flex:1;min-height:0;position:relative;border-radius:8px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 0 0 1px rgba(20,30,45,.35)}.zmw .zi.mv{cursor:grabbing}.zmw .zi.cur{cursor:ew-resize}
 .zmw .ch{padding-right:var(--zrp,0px)}
@@ -178,7 +180,7 @@ html.dk body:not(#_) .mctl .mmbtn.go{background:#2f6fa8!important;border-color:#
 .zmw .nz{margin:0;display:flex;flex-direction:column;gap:4px;min-height:0}.zmw .nz figcaption{font:600 14px/1.2 Inter,system-ui,sans-serif;color:var(--ink)}
 .zmw .nz .vnz{position:relative;left:auto;bottom:auto;width:auto;aspect-ratio:1.75;border-radius:4px;box-shadow:0 0 0 2px #c0392b}
 .zmw .mk{position:absolute;border:2px solid #c0392b;border-radius:4px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.55)}
-.zmw.pt .nz{justify-content:flex-end}
+@media (min-width:821px) and (min-height:521px){.zmw .nz{padding:var(--zrh,0px) 0 var(--zrb,0px)}.zmw .nz .vnz{aspect-ratio:auto;flex:1;min-height:0}}
 @media (max-width:820px) and (orientation:portrait){.zmw{padding:6px 8px 8px!important}.zmw .zg{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}.zmw .nz .vnz{aspect-ratio:2;margin:0 2px 2px}.zmw .nz figcaption{font-size:13.5px}}
 @media (orientation:landscape) and (max-height:520px){.zmw .zg{grid-template-columns:minmax(0,1fr) minmax(0,43%)}.zmw .nz .vnz{margin:0 2px}}
 html body:not(#_) .mctl .mrow.segs{flex-wrap:nowrap!important;gap:0!important;border:1px solid var(--fk-bd);border-radius:8px;overflow:hidden;box-shadow:var(--fk-sh)}
@@ -481,13 +483,17 @@ const LAS=new Body(SC);{const x0=LASX-LASL/2,x1=LASX+LASL/2;
  // piloto rojo en la tapa, llave y toma de red en el otro extremo
  LAS.add(ring(.0032,.0052,0,.0022,.0004,28),M.nik,MX(LASX+.004,YB+LASH/2,LASZ));
  LAS.push(MX(x1,YB+.014,LASZ,0,0,-Math.PI/2));LAS.add(ring(.0050,.0090,0,.0040,.0006,32),M.nik).add(cyl(.0051,0,.0032,.0004,24),M.nik);
- {const k=[[-1.2,0],[1.2,0],[1.2,10],[4,12],[8.5,16],[9.5,21],[8.5,26],[4,30],[-4,30],[-8.5,26],[-9.5,21],[-8.5,16],[-4,12],[-1.2,10]],h=new THREE.Path();h.absarc(0,mm(24.5),mm(2.4),0,Math.PI*2,true);LAS.add(sheet(k,.0019,.0003,[h]),M.nik,MX(0,.0030,-.00095,0,.5))}LAS.pop();
+ LAS.pop();
  LAS.add(lathe([[0,0],[.0062,0],[.0062,.0040],[.0044,.0050],[.0040,.0150],[.0034,.0160],[0,.0160]],.0005,24),M.pla,MX(x1,YB-.022,LASZ-.004,0,0,-Math.PI/2));
  footAt(LAS,MX(LASX-.070,YP,LASZ),Math.PI*.80,YB-LASH/2-YP);footAt(LAS,MX(LASX+.070,YP,LASZ),Math.PI*1.12,YB-LASH/2-YP);
  // tapón de la salida, colgado de su cordón y dejado sobre la tapa
  LAS.add(tube([[x0+.006,YB+LASH/2-.001,LASZ-.012],[x0+.005,YB+LASH/2+.016,LASZ-.013],[x0+.016,YB+LASH/2+.036,LASZ-.011],[x0+.038,YB+LASH/2+.040,LASZ-.005],[x0+.056,YB+LASH/2+.024,LASZ+.003],[x0+.060,YB+LASH/2+.0085,LASZ+.005]],.0011,60,8),M.pla);
  LAS.add(lathe([[0,.0002],[.0062,.0002],[.0066,.0010],[.0062,.0070],[.0024,.0088],[0,.0090]],.0007,28),M.pla,MX(x0+.060,YB+LASH/2,LASZ+.005));
 }LAS.done();
+// la llave de contacto, aparte: gira un cuarto de vuelta al apagar el láser. LLZ: donde se toca, algo mayor que la llave y que el piloto
+const LLA=new THREE.Group(),LLZ=[];{const g=new THREE.Group();g.position.set(LASX+LASL/2,YB+.014,LASZ);g.rotation.z=-Math.PI/2;SC.add(g);g.add(LLA);}
+const LLB=new Body(LLA);{const k=[[-1.2,0],[1.2,0],[1.2,10],[4,12],[8.5,16],[9.5,21],[8.5,26],[4,30],[-4,30],[-8.5,26],[-9.5,21],[-8.5,16],[-4,12],[-1.2,10]],h=new THREE.Path();h.absarc(0,mm(24.5),mm(2.4),0,Math.PI*2,true);LLB.add(sheet(k,.0019,.0003,[h]),M.nik,MX(0,.0030,-.00095))}LLB.done();
+for(const [x,y,w,h,d] of[[LASX+LASL/2+.018,YB+.014,.038,.026,.030],[LASX+.004,YB+LASH/2+.003,.026,.012,.026]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));m.position.set(x,y,LASZ);m.userData={pick:1,k:'lla',noFit:true};SC.add(m);LLZ.push(m)}
 // piloto encendido
 const LED=new THREE.Mesh(new THREE.SphereGeometry(.0031,20,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshBasicMaterial({color:lin('#ff3a26'),toneMapped:false}));LED.position.set(LASX+.004,YB+LASH/2+.0008,LASZ);LED.scale.y=.75;SC.add(LED);
 // rótulos del láser: aviso normalizado de radiación láser y características
@@ -573,17 +579,17 @@ const PX={p1:[0,.125,1],p2:[0,-.025,-1],p3:[.150,-.025,1]}; // sitio de cada pol
 const DZ={p1:165,p2:315,p3:465,m4:265,m3:215,b1:65,b2:415,s2:515},WD=.02; // camino, en mm, desde el foco de la lente hasta cada pieza, y apertura del haz: su radio es WD por el camino
 const POL={p1:makePol(0,.125,-1.4,mm(WD*DZ.p1)),p2:makePol(0,-.025,1.7,mm(WD*DZ.p2)),p3:makePol(.150,-.025,-1.5,mm(WD*DZ.p3))};
 // Lámina λ/4: una diapositiva blanca sujeta en un disco graduado, de cara a quien mira
-const QWP=(()=>{const g=new THREE.Group();g.position.set(-.250,YB,-.050);SC.add(g);const B=new Body(g),Q=glowSet(bm(-.250,.0012,1.6),'x');discBase(B,mDisc,.5);
+const QWP=(()=>{const g=new THREE.Group();g.position.set(-.250,YB,-.050);SC.add(g);const B=new Body(g),u=bm(-.250,.0012,1.6),Q=glowSet(u,'x');discBase(B,mDisc,.5);
  B.add(ring(.0140,.0262,-.0030,.0044,.0008,72),M.ano,AZ);const h=new THREE.Path();h.absarc(0,0,.0065,0,Math.PI*2,true);const c=[],R=3.5,H=25;for(const [sx,sy,a] of[[1,1,0],[-1,1,90],[-1,-1,180],[1,-1,270]])for(let k=0;k<=5;k++){const t=(a+18*k)*Math.PI/180;c.push([sx*(H-R)+R*Math.cos(t),sy*(H-R)+R*Math.sin(t)])}
  B.add(sheet(c,.0030,.0005,[h]),Q.wht,MX(0,0,.0052));for(const s of[-1,1]){B.add(rbox(.0050,.0340,.0050,.0008),M.pla,MX(s*.0262,-.006,.0066));B.add(rbox(.0100,.0035,.0050,.0008),M.pla,MX(s*.0215,-.0245,.0070))}
  B.add(cyl(.0066,.0060,.0068,.0001,32),Q.gls,AZ);
  const t=canvasTex(512,512,(x,w,h)=>{x.clearRect(0,0,w,h);x.fillStyle='#7f97a6';rr(x,96,26,320,84,6);x.fill();rr(x,96,402,320,84,6);x.fill();x.fillStyle='#14212b';x.textAlign='center';x.textBaseline='middle';x.font='700 54px '+FONT;x.fillText('LÁMINA',256,70);x.font='700 64px '+FONT;x.fillText('λ/4',256,446)});
- B.add(new THREE.PlaneGeometry(.048,.048),mat('#ffffff',.5,0,{map:t,transparent:true,depthWrite:false,nocast:true,order:3,id:'dec',polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),MX(0,0,.00828));B.done();return {g,B}})();
+ B.add(new THREE.PlaneGeometry(.048,.048),mat('#ffffff',.5,0,{map:t,transparent:true,depthWrite:false,nocast:true,order:3,id:'dec',polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),MX(0,0,.00828));B.done();return {g,B,u:u.uBm.value}})();
 // Lente de 20 mm de focal, en el centro de un disco liso
-const LENS=(()=>{const g=new THREE.Group();g.position.set(-.185,YB,.125);g.rotation.y=-Math.PI/2;SC.add(g);const B=new Body(g),Q=glowSet(bm(.125,.0016,1.8));discBase(B,mPlain,-1.7);
+const LENS=(()=>{const g=new THREE.Group();g.position.set(-.185,YB,.125);g.rotation.y=-Math.PI/2;SC.add(g);const B=new Body(g),u=bm(.125,.0016,1.8),Q=glowSet(u);discBase(B,mPlain,-1.7);
  B.add(ring(.0170,.0262,-.0040,.0048,.0008,72),M.ano,AZ).add(ring(.0118,.0176,-.0040,.0110,.0008,72,{mod:KN(48,.016),r0:.0172}),M.ano,AZ).add(ring(.0096,.0126,-.0020,.0088,.0005,48),M.nik,AZ);
  const s=[];for(let i=0;i<=8;i++){const a=i/8,q=.0098*(1-a);s.push([q,.0040+.0032*(1-(q/.0098)**2)])}
- B.add(lathe(s,.0001,40),Q.gls,AZ);B.done();return {g,B}})();
+ B.add(lathe(s,.0001,40),Q.gls,AZ);B.done();return {g,B,u:u.uBm.value}})();
 
 /* ================= pantallas ================= */
 // Chapa blanca de 150 × 150 mm cogida por abajo. Sobre ella se dibuja la luz que llega de los dos caminos (la física, más abajo).
@@ -603,7 +609,7 @@ float patron(vec2 p){float z=uG.x;vec4 E=vec4(.70711,0.,0.,.70711),A=pol(E,p*${D
 // Con la sala iluminada, la pantalla blanca se tiñe de rojo donde llega luz y sigue blanca en los anillos oscuros; a oscuras, brilla. El moteado es el de toda luz láser sobre una superficie mate.
 const PATE=`if(!isOrthographic&&abs(vON.z)>.7){vec2 e=75.-abs(vOP.xy*1000.),w=max(fwidth(e),vec2(1e-4)),l=clamp((max(vec2(.7),w*1.1)-e)/w+.5,0.,1.);gl_FragColor.rgb*=1.-.30*max(l.x,l.y)*(1.-uDm);}if(vON.z>.7){vec2 p=vOP.xy*1000.;p.x*=uR.z;float I=patron(p),I0=I;vec2 s=vOP.xy*1000.;float m=texture2D(tN,s*.021+uSd).r*texture2D(tN,s.yx*.033+uSd*1.7).r,m2=texture2D(tN,s*.006+uSd).g;I*=(.62+1.5*m)*(.90+.2*m2);
  if(uFr>.5&&uDm<.5){float J=max(0.,I0*(.80+.8*m)-.009*exp(-2.*dot(p,p)/(uG.y*uG.y)));vec3 c=vec3(.930,.920,.900)*(.97+.06*m2)*(1.-.10*dot(p,p)/4000.);
- float k=1.-exp(-J*11.);c=c*(1.-.985*k)+vec3(.86,.006,.014)*k;if(uCl.w>.5){vec2 q=p-uCl.xy;c*=1.-.50*(1.-smoothstep(-.6,2.6,calibre(q-vec2(1.3,-1.5),uCl.z)))-.22*(1.-smoothstep(0.,.7,calibre(q,uCl.z)));}gl_FragColor.rgb=c;}else{
+ float k=1.-exp(-J*11.*min(uR.w,1.));c=c*(1.-.985*k)+vec3(.86,.006,.014)*k;if(uCl.w>.5){vec2 q=p-uCl.xy;c*=1.-.50*(1.-smoothstep(-.6,2.6,calibre(q-vec2(1.3,-1.5),uCl.z)))-.22*(1.-smoothstep(0.,.7,calibre(q,uCl.z)));}gl_FragColor.rgb=c;}else{
  float k=1.-exp(-I*uR.w*14.);gl_FragColor.rgb=mix(gl_FragColor.rgb*(1.-.97*k)+vec3(.80,.006,.014)*k,gl_FragColor.rgb+vec3(1.5,.034,.060)*I*uR.w*1.7,uDm);}}`;
 function makeScreen(par,u,yb,knob){const B=new Body(par),m=mat('#f1f0ec',.62,0,{grain:.000012,gs:.018,cloud:.15,scr:.12,id:'scr',uniforms:u,head:PATT,end:PATE});B.add(rbox(.150,.150,.0020,.0006,.010),m,MX(0,0,-.0010));
  B.add(rbox(.026,.0150,.0100,.0012),M.ano,MX(0,-.0770,-.0010)).add(lathe([[0,.0040],[.0024,.0040],[.0024,.0070],[.0058,.0074],[.0066,.0084],[.0066,.0150],[.0056,.0160],[0,.0160]],.0005,40,{mod:KN(10,.09),r0:.0056}),M.pla,MX(0,-.0770,0,-Math.PI/2)).add(cyl(.005,-(YB-yb)+.044,-.0830,.0005,24),M.ano);
@@ -641,7 +647,7 @@ const STE='if(uFr>.5){vec3 c=acero(normal,vOP,-vViewPosition.xy)*(1.-gS);gl_Frag
 const mSt=(k,frag,id)=>mat(k>.95?'#8f9498':'#7f8488',.36,.80,{scr:.2,cloud:.25,id:'s'+k+(id||''),uniforms:Object.assign({},uD,CALU),head:NUMH+STH(k.toFixed(2)),frag:frag||'',end:STE}),stC=mSt(1),stD=mSt(.90),knM=mSt(.72);
 // regla: milímetros, medios centímetros y centímetros numerados; sombra de la corredera sobre ella
 const BEAM='{vec2 p=vOP.xy*1000.,fw=fwidth(p);float px=max(max(fw.x,fw.y),.0001);if(vON.z>.7&&p.y>-.01){float in1=step(-.2,p.x)*step(p.x,150.2),f1=clamp((1./px-1.5)/1.5,0.,1.),f5=clamp((5./px-1.5)/1.5,0.,1.),hw=max(.058,.52*px);'+
- 'float t=tick(p.x,1.,hw,px)*step(p.y,2.2)*f1;t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0)*f5);t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k)*clamp((HS/px-3.)/3.,0.,1.),un=cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6))*clamp((2.6/px-3.)/3.,0.,1.);gI=max(t,max(nk,un));'+
+ 'float t=tick(p.x,1.,hw,px)*step(p.y,2.2)*f1;t=max(t,tick(p.x,5.,hw,px)*step(p.y,3.0)*f5);t=max(t,tick(p.x,10.,hw*1.12,px)*step(p.y,3.8));t*=in1;const float HS=2.9;float k=floor(p.x/10.+.5),nk=step(-.5,k)*step(k,15.5)*num(vec2((p.x-10.*k)/HS,(p.y-4.5)/HS),k)*clamp((HS/px-3.)/3.,0.,1.),un=max(cm(vec2((p.x-154.)/2.6,(p.y-4.6)/2.6)),cm(vec2((p.x+9.6)/2.6,(p.y-4.6)/2.6)))*clamp((2.6/px-3.)/3.,0.,1.);gI=max(t,max(nk,un));'+
  'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012),gI);metalnessFactor*=1.-gI;roughnessFactor=mix(roughnessFactor,.6,gI);float a=uSl-'+CALR.g.toFixed(1)+',b=uSl+'+CALR.sw.toFixed(1)+';'+
  'gS=max(.40*(1.-smoothstep(0.,1.7,'+CALR.h.toFixed(1)+'-p.y))*step(a,p.x)*step(p.x,b+1.),.42*(1.-smoothstep(0.,2.2,p.x-b))*step(b,p.x));}}';
 // nonio: 21 rayas separadas 0,95 mm, numeradas de 0 a 10 cada dos
@@ -730,14 +736,15 @@ let LAB=newLab();
 const LAM=632.8e-6,OUT={p1:62,p2:67,p3:76},TM=.5; // longitud de onda (mm); recorrido de cada polarizador al apartarlo (mm), hasta dejar libre todo el haz; vueltas de cada tornillo a un lado y a otro
 const CXR=[-30,30],CYR=[-24,26],SR=[0,150]; // recorrido del calibre ante la pantalla y de su abertura (mm)
 // al abrir: láser encendido, P1 y P2 en el haz y paralelos, P3 apartado, y la pantalla SC1 a 30 cm del divisor: se ven los anillos
-function initState(){return {t1:0,t2:0,t3:45,s1:0,s2:0,s3:OUT.p3,d:300,mx:0,my:0,cx:-14,cy:-4,s:28}}
+// l: el láser, encendido (1) o apagado con su llave (0)
+function initState(){return {l:1,t1:0,t2:0,t3:45,s1:0,s2:0,s3:OUT.p3,d:300,mx:0,my:0,cx:-14,cy:-4,s:28}}
 let S=initState();
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 /*ses*/const SESK='ifl:ses:'+location.pathname,SESV=1; // al salir y volver a entrar en la misma sesión, la práctica sigue como se dejó
 function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB,k:dark?1:0}))}catch(e){}}
 function sesIni(){addEventListener('pagehide',sesPut);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});
  let o=null;try{o=JSON.parse(sessionStorage.getItem(SESK)||'null')}catch(e){}if(!o||o.v!==SESV||!o.S||!o.x||!(o.x.dl>10&&o.x.dl<14)||!(o.x.c>.5&&o.x.c<.7))return;const q=o.S,f=(k,a,b)=>cl(+q[k]||0,a,b);
- LAB={dl:o.x.dl,c:o.x.c,mx:cl(+o.x.mx||0,-.3,.3),my:cl(+o.x.my||0,-.3,.3),sd:+o.x.sd||0};S={t1:f('t1',-90,90),t2:f('t2',-90,90),t3:f('t3',-90,90),s1:f('s1',0,OUT.p1),s2:f('s2',0,OUT.p2),s3:f('s3',0,OUT.p3),d:f('d',DR[0],DR[1]),mx:f('mx',-TM,TM),my:f('my',-TM,TM),cx:f('cx',...CXR),cy:f('cy',...CYR),s:f('s',...SR)};applyState();if(o.k)setDark(true)}
+ LAB={dl:o.x.dl,c:o.x.c,mx:cl(+o.x.mx||0,-.3,.3),my:cl(+o.x.my||0,-.3,.3),sd:+o.x.sd||0};S={l:q.l===0?0:1,t1:f('t1',-90,90),t2:f('t2',-90,90),t3:f('t3',-90,90),s1:f('s1',0,OUT.p1),s2:f('s2',0,OUT.p2),s3:f('s3',0,OUT.p3),d:f('d',DR[0],DR[1]),mx:f('mx',-TM,TM),my:f('my',-TM,TM),cx:f('cx',...CXR),cy:f('cy',...CYR),s:f('s',...SR)};applyState();if(o.k)setDark(true)}
 /*ses-fin*/
 
 /* ================= física ================= */
@@ -747,8 +754,8 @@ const kap=z=>Math.PI*LAB.dl/(LAM*z*z); // rad/mm²
 const ringR=(n,z)=>Math.sqrt(2*Math.PI*(n-LAB.c)/kap(z)); // radio del n-ésimo máximo (mm), con P1 y P2 paralelos
 const DEG=Math.PI/180,RCG=.06; // RCG: lo que se desvía el centro de los anillos por vuelta de tornillo, en radianes: el ajuste es muy sensible
 const frac=(s,w)=>{const a=v=>.5*(1+Math.tanh(1.6*v/w)),e=W2*1000;return a(e-s)+1-a(55-s)}; // fracción del haz que deja pasar un polarizador apartado s: por su filtro o por fuera del disco
-function physSync(){const A=[S.t1*DEG,S.t2*DEG,S.t3*DEG];for(const [U,z,h] of[[U1,ZS1(),1],[U2,DZ.s2,0]]){U.uA.value.set(...A,h);U.uO.value.set(S.s1,S.s2,S.s3,h?1:-1);U.uG.value.set(z,WD*z,kap(z),2*Math.PI*LAB.c);U.uR.value.x=RCG*(LAB.mx+S.mx)*z;U.uR.value.y=RCG*(LAB.my+S.my)*z;U.uSd.value=LAB.sd}
- const f1=frac(S.s1,DZ.p1*WD),f2=frac(S.s2,DZ.p2*WD),g=dark?1:.8,k=(w,I)=>g*I*Math.min(1,.9+0*w);
+function physSync(){QWP.u.w=1.6*S.l;LENS.u.w=1.8*S.l;const A=[S.t1*DEG,S.t2*DEG,S.t3*DEG];for(const [U,z,h] of[[U1,ZS1(),1],[U2,DZ.s2,0]]){U.uA.value.set(...A,h);U.uO.value.set(S.s1,S.s2,S.s3,h?1:-1);U.uG.value.set(z,WD*z,kap(z),2*Math.PI*LAB.c);U.uR.value.w=S.l;U.uR.value.x=RCG*(LAB.mx+S.mx)*z;U.uR.value.y=RCG*(LAB.my+S.my)*z;U.uSd.value=LAB.sd}
+ const f1=frac(S.s1,DZ.p1*WD),f2=frac(S.s2,DZ.p2*WD),g=(dark?1:.8)*S.l,k=(w,I)=>g*I*Math.min(1,.9+0*w);
  for(const [p,I,s] of[['p1',.75,S.s1],['p2',.62,S.s2],['p3',.42*(f1+f2)/2,S.s3]])POL[p].u.w=k(0,I)*(s>8&&s<62?1.5:1);
  MI.M1.mir.u.uSp.value.set(37.4,37.4,1.3,.9*g);MI.M2.mir.u.uSp.value.set(37.4,37.4,1.5,.9*g);BS1.mir.u.uSp.value.set(29.6,40,2.0,1.0*g);
  MI.M3.mir.u.uSp.value.set(37.4,37.4,DZ.m3*WD,.42*g);MI.M4.mir.u.uSp.value.set(37.4,37.4,DZ.m4*WD,.36*g*f1);BS2.mir.u.uSp.value.set(29.6,40,DZ.b2*WD,.20*g*(f1+f2))}
@@ -759,7 +766,10 @@ function scrSync(){G1.position.x=RX0+mm(S.d);if(TAG1)TAG1.position.set(G1.positi
 function screwSync(){SCREW[0].g.parent.rotation.z=S.mx*2*Math.PI;SCREW[1].g.parent.rotation.z=S.my*2*Math.PI}
 // el calibre, en la mesa o ante la pantalla
 function calSync(){CSL.position.x=mm(S.s);CALU.uSl.value=S.s;U1.uCl.value.set(S.cx,20+S.cy,S.s,1);const on=!!(MEAS&&MEAS.on),par=on?CAL_M:CAL_T;if(CAL.parent!==par)par.add(CAL);if(on)CAL.position.set(mm(S.cx),mm(20+S.cy),0);else CAL.position.set(0,0,0)}
-function applyState(){polSync();scrSync();screwSync();calSync();physSync();mcSync();BAKE.request();invalidate()}
+// la llave del láser: con él apagado no llega luz a ninguna pieza
+const LEDC=[lin('#ff3a26'),lin('#4a100c')];function lasSync(){LLA.rotation.y=S.l?.5:.5-Math.PI/2;LED.material.color.copy(LEDC[S.l?0:1])}
+function setL(v){v=v?1:0;if(v===S.l)return;S.l=v;lasSync();physSync();mcSync();liveReq(0);invalidate()}
+function applyState(){lasSync();polSync();scrSync();screwSync();calSync();physSync();mcSync();BAKE.request();invalidate()}
 // al arrastrar una pieza, sus sombras se siguen con un cálculo más corto; cuando se para, se rehace entero
 let liveT=0;function liveReq(w){if(w){BAKE.request(w);return}BAKE.live=true;BAKE.request();clearTimeout(liveT);liveT=setTimeout(()=>{BAKE.live=false;BAKE.request()},260)}
 function setPol(k,t,s){const a='t'+k[1],b='s'+k[1];if(t!==null)t=cl(Math.round(t),-90,90);else t=S[a];if(s!==null)s=cl(Math.round(s*2)/2,0,OUT[k]);else s=S[b];if(t===S[a]&&s===S[b])return;const mv=s!==S[b];S[a]=t;S[b]=s;polSync();physSync();mcSync();liveReq(mv?0:220);invalidate()}
@@ -813,13 +823,17 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?(.10-c.y)/se:0;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null;
  if(DESK.ready)DESK.memo.set(key,{dist:d,tg:c.clone()});return {az:v.az,el:v.el,dist:d,tg:c}}
 function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
+// la vista inicial es la misma con SC1 en cualquier sitio de la regla, y en todos se ve entera
+// SCP: los puntos de SC1, contados desde su varilla; G1 no entra en DESK.pts, porque se mueve
+let SCP=null;const ptSC1=()=>SCP||(G1.userData.noFit=false,SCP=deskCorners(G1,[]).map(p=>p.setX(p.x-G1.position.x)),G1.userData.noFit=true,SCP);G1.userData.noFit=true;
+DESK.more=()=>DR.flatMap(d=>ptSC1().map(p=>V3(p.x+RX0+mm(d),p.y,p.z)));
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // El panel de mandos puede ir arriba o abajo, a la derecha: se queda el sitio que deja el montaje más grande
 function fitV0(){const v=V0();let best=null,bp=false;
  for(const p of(PM()?[false]:[false,true])){mcBox.classList.toggle('bt',p);const r=fitDesk(v);if(r&&(!best||r.dist<best.dist*(p&&!bp?.98:1)-1e-4)){best=r;bp=p}}
  PIN.rl.classList.toggle('pb',bp);
  mcBox.classList.toggle('bt',bp);return best||{az:v.az,el:v.el,dist:TALL?2.6:1.9,tg:V3(0,.12,.05)}}
-function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);FOC=null}
+function camReset(){const v=fitV0();az=v.az;el=v.el;dist=D0=v.dist;TG.copy(v.tg);TG0.copy(v.tg);FOC=null}
 function camSet(){CAM.position.set(TG.x+dist*Math.cos(el)*Math.sin(az),TG.y+dist*Math.sin(el),TG.z+dist*Math.cos(el)*Math.cos(az));CAM.lookAt(TG)}
 let PTS=1; // parte de los puntos que se dibujan: la elige mide()
 function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const ratio=Math.max(Math.min(1,window.devicePixelRatio||1),Math.min(window.devicePixelRatio||1,COARSE?2.5:2,Math.sqrt((COARSE?1750000:2600000)/(w*h)))*PTS);if(R3.getPixelRatio()!==ratio)R3.setPixelRatio(ratio);R3.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();invalidate()}
@@ -829,6 +843,11 @@ let touched=false;new ResizeObserver(()=>{size();if(box.clientWidth>50&&box.clie
 function pan(dx,dy){const k=2*dist*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  TG.x+=k*(-dx*ca-dy*se*sa);TG.y+=k*dy*ce;TG.z+=k*(dx*sa-dy*se*ca);TG.x=Math.max(-1.4,Math.min(1.4,TG.x));TG.y=Math.max(-.2,Math.min(.8,TG.y));TG.z=Math.max(-1.3,Math.min(.9,TG.z));invalidate()}
 function zAt(cx,cy,f){const b=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();const v=TG.clone().project(CAM);const sx=cx-b.left-(v.x+1)/2*box.clientWidth,sy=cy-b.top-(1-v.y)/2*box.clientHeight;pan(-(1-f)*sx,-(1-f)*sy)}
+// Acercar o alejar, con el punto (x, y) de la pantalla quieto. Al alejar, la cámara no pasa de LEJ veces la distancia de la vista inicial, para que el montaje no quede perdido en medio de la sala, y desde ahí la vista vuelve poco a poco a centrarse en él, como en las demás prácticas. TG0: el centro de la vista inicial
+const TG0=V3(),LEJ=1.4;
+function zoomA(x,y,nd){const f=nd/dist;if(f>1&&D0){const r=box.getBoundingClientRect();camSet();CAM.updateMatrixWorld();ndc.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(ndc,CAM);
+  const o=ray.ray.origin,d=ray.ray.direction,t=dist/Math.max(.2,d.dot(CAM.getWorldDirection(V3()))),B=o.clone().addScaledVector(d,t).sub(TG0),b=-t*d.dot(B),q=b*b-t*t*(B.lengthSq()-Math.pow(LEJ*D0,2));nd=Math.max(dist,Math.min(nd,q>0?dist*(Math.sqrt(q)-b)/(t*t):dist))}
+ nd=cl(nd,.05,7);zAt(x,y,nd/dist);dist=nd;if(f>1&&D0){camSet();TG.lerp(TG0,1-Math.pow(f,-1.6*sst(.8,1.3,CAM.position.distanceTo(TG0)/D0)))}}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 // Al acercar la vista a una pieza (rueda, dos dedos o doble clic) se recuerda cuál es, y se gira alrededor de ella; al alejarse o volver a la vista inicial se olvida. Se mira también un poco alrededor del puntero, por si pasa por un agujero o junto a una pieza fina. A una pieza pequeña se la rodea por su eje; a una grande, por el punto señalado
 let FOC=null,D0=0,focT=0;const FB=new THREE.Box3(),PVT=V3();
@@ -863,18 +882,18 @@ function drawNonio(el,br){const q=rectIn(el,br,0),r=nzRect(q.w,q.h,el._z||1,el._
 // la regla de la mesa, desde arriba, con el cursor de la pantalla SC1
 const GZ=30;function drawRule(el,br){const q=rectIn(el,br,0);if(q.w<30||q.h<14)return;const Z=el._z||1,hw=mm(GZ/Z),hh=hw*q.h/q.w,h1=mm(GZ)*q.h/q.w,x=G1.position.x+(el._px||0)*2*mm(GZ),z=RZ+RW/2+.0012-h1+(el._py||0)*2*h1;TCAM.left=-hw;TCAM.right=hw;TCAM.top=hh;TCAM.bottom=-hh;TCAM.near=.05;TCAM.far=.6;TCAM.updateProjectionMatrix();TCAM.up.set(0,0,-1);TCAM.position.set(x,.5,z);TCAM.lookAt(x,0,z);TCAM.updateMatrixWorld();vport(q);R3.render(SC,TCAM)}
 // recuadros de abajo: a la izquierda, la pantalla SC1 de frente y a oscuras, siempre a la vista mientras se mueven los polarizadores; a la derecha, solo con SC1 elegida, la regla de cerca
-const mkPin=(id,lab,txt)=>{const el=document.createElement(id==='pin'?'button':'div');if(id==='pin')el.type='button';el.id=id;el.setAttribute('aria-label',lab);el.innerHTML='<span>'+txt+'</span>'+(id==='pin'?'':'<div class="rz" role="img" aria-label="'+lab+'"></div>');box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());return el};
-const PIN={el:mkPin('pin','Pantalla SC1 vista de frente. Pulsa para medir los anillos','SC1'),rl:mkPin('pinr','La regla de cerca: el hilo rojo del cursor de SC1 marca la distancia d','Distancia <i>d</i>, en la regla')};PIN.el.onclick=()=>MEAS.show();PIN.rz=PIN.rl.querySelector('.rz');
+const mkPin=(id,lab,txt)=>{const el=document.createElement(id==='pin'?'button':'div');if(id==='pin')el.type='button';el.id=id;el.setAttribute('aria-label',lab);el.innerHTML='<span>'+txt+'</span>'+(id==='pin'?'':'<div class="rz" role="img" aria-label="'+lab+'"></div>');box.appendChild(el);for(const k of['pointerdown','dblclick'])el.addEventListener(k,e=>e.stopPropagation());el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});return el};
+const PIN={el:mkPin('pin','Pantalla SC1 vista de frente. Pulsa para medir los anillos','SC1'),rl:mkPin('pinr','La regla de cerca: el hilo rojo del cursor de SC1 marca la distancia d','Distancia <i>d</i>, en la regla (cm)')};PIN.el.onclick=()=>MEAS.show();PIN.rz=PIN.rl.querySelector('.rz');
 function insDraw(){const br=box.getBoundingClientRect(),ac=R3.autoClear,bg=SC.background,r0=uL.uRoom.value,c0=CALU.uRoom.value,d0=U1.uDm.value,vis=AUG.ok&&AUG.G.visible;if(vis)AUG.G.visible=false;
  R3.autoClear=false;R3.setScissorTest(true);SC.background=null;
- if(MEAS.on){R3.setClearColor(dark?DARK:CLARO,1);U1.uFr.value=CALU.uFr.value=1;CALU.uRoom.value=dark?.55:1;if(dark){uL.uRoom.value=.022;U1.uR.value.w=1.6}MEAS.draw(br);U1.uFr.value=CALU.uFr.value=0}
- else{R3.setClearColor(DARK,1);uL.uRoom.value=.014;U1.uDm.value=1;U1.uR.value.w=1.7;U1.uCl.value.w=0;drawFront(rectIn(PIN.el,br,1),0,0,50);U1.uCl.value.w=1;if(SEL==='sc1'){R3.setClearColor(dark?DARK:CLARO,1);uL.uRoom.value=dark?.45:1;drawRule(PIN.rz,br)}}
- uL.uRoom.value=r0;CALU.uRoom.value=c0;U1.uDm.value=d0;U1.uR.value.w=1;SC.background=bg;R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight);if(vis)AUG.G.visible=true}
+ if(MEAS.on){R3.setClearColor(dark?DARK:CLARO,1);U1.uFr.value=CALU.uFr.value=1;CALU.uRoom.value=dark?.55:1;if(dark){uL.uRoom.value=.022;U1.uR.value.w=1.6*S.l}MEAS.draw(br);U1.uFr.value=CALU.uFr.value=0}
+ else{R3.setClearColor(DARK,1);uL.uRoom.value=.014;U1.uDm.value=1;U1.uR.value.w=1.7*S.l;U1.uCl.value.w=0;drawFront(rectIn(PIN.el,br,1),0,0,50);U1.uCl.value.w=1;if(SEL==='sc1'){R3.setClearColor(dark?DARK:CLARO,1);uL.uRoom.value=dark?.45:1;drawRule(PIN.rz,br)}}
+ uL.uRoom.value=r0;CALU.uRoom.value=c0;U1.uDm.value=d0;U1.uR.value.w=S.l;SC.background=bg;R3.autoClear=ac;R3.setScissorTest(false);R3.setViewport(0,0,box.clientWidth,box.clientHeight);if(vis)AUG.G.visible=true}
 
 /* ================= interacción ================= */
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
-const tag=(o,k)=>o.traverse(q=>{if(q.isMesh)q.userData.k=k});for(const k in POL)tag(POL[k].g,k);SCREW.forEach((b,i)=>tag(b.g,'k'+i));tag(G1,'sc1');tag(CAL,'cal');tag(G2,'sc2');for(const k in MI)MI[k].g.children.forEach(q=>{if(!q.userData.k)q.traverse(m=>{if(m.isMesh&&!m.userData.k)m.userData.k=k})});tag(BS1.g,'BS1');tag(BS2.g,'BS2');tag(LENS.g,'lens');tag(QWP.g,'qwp');tag(LAS.g,'las');
-for(const b of BODIES)for(const q of b.casters)PICK.push(q);for(const g of[POL.p1.g,POL.p2.g,POL.p3.g,LENS.g,QWP.g,BS1.g,BS2.g])g.traverse(q=>{if(q.isMesh&&q.userData.k&&!PICK.includes(q)&&q.geometry.attributes.vid){q.userData.pick=1;PICK.push(q)}});
+const tag=(o,k)=>o.traverse(q=>{if(q.isMesh)q.userData.k=k});for(const k in POL)tag(POL[k].g,k);SCREW.forEach((b,i)=>tag(b.g,'k'+i));tag(G1,'sc1');tag(CAL,'cal');tag(G2,'sc2');for(const k in MI)MI[k].g.children.forEach(q=>{if(!q.userData.k)q.traverse(m=>{if(m.isMesh&&!m.userData.k)m.userData.k=k})});tag(BS1.g,'BS1');tag(BS2.g,'BS2');tag(LENS.g,'lens');tag(QWP.g,'qwp');tag(LAS.g,'las');tag(LLA,'lla');LED.userData.k='lla';
+for(const b of BODIES)for(const q of b.casters)PICK.push(q);for(const g of[POL.p1.g,POL.p2.g,POL.p3.g,LENS.g,QWP.g,BS1.g,BS2.g])g.traverse(q=>{if(q.isMesh&&q.userData.k&&!PICK.includes(q)&&q.geometry.attributes.vid){q.userData.pick=1;PICK.push(q)}});PICK.push(...LLZ);
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
 function pick(e){setRay(e);const h=ray.intersectObjects(PICK,false);return h.length?h[0]:null}
 const isPol=k=>k==='p1'||k==='p2'||k==='p3';
@@ -898,7 +917,7 @@ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.se
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';touched=true;box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
  if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
- if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0){const nd=Math.max(.05,Math.min(7,dist*pd0/d1));zAt(m1[0],m1[1],nd/dist);dist=nd}if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
+ if(mode==='pinch'&&PTR.size>=2){const d1=pdist(),m1=pmid();if(pd0>0&&d1>0)zoomA(m1[0],m1[1],dist*pd0/d1);if(pm0)pan(m1[0]-pm0[0],m1[1]-pm0[1]);pd0=d1;pm0=m1;return}
  if(!down){hover(e);return}
  const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>5)down.moved=true;
  if(mode==='rot'){setRay(e);const q=discAng(down.p);if(q){let a=q.a+down.off;a=((a+180)%360+360)%360-180;if(Math.abs(a)<=150)setPol(down.p,a,null)}return}
@@ -909,20 +928,21 @@ box.addEventListener('pointermove',e=>{
  else if(mode==='pan'){pan(e.clientX-(down.px??down.x),e.clientY-(down.py??down.y));down.px=e.clientX;down.py=e.clientY}});
 function endPtr(e){PTR.delete(e.pointerId);if(mode==='pinch'){if(PTR.size<2){mode=null;down=null}else{pd0=pdist();pm0=pmid()}return}
  if(down&&!down.moved&&down.k==='cal'&&e.type==='pointerup')MEAS.show(); // un toque en el calibre abre la ventana de medida
+ if(down&&!down.moved&&down.k==='lla'&&e.type==='pointerup')setL(!S.l); // y en la llave del láser, o en su piloto, lo apaga y lo enciende
  if(down&&!down.moved&&down.k&&down.tp!==undefined&&e.type==='pointerup')setPol(down.p,down.tp,null);
  mode=null;down=null;box.classList.remove('dragging')}
 ['pointerup','pointercancel'].forEach(k=>box.addEventListener(k,endPtr));
 // la rueda, sobre cualquier cosa, solo acerca o aleja la vista: las piezas se mueven arrastrándolas o con los mandos del panel
 box.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY<0&&performance.now()-focT>140)foco(e.clientX,e.clientY);focT=performance.now();
- const nd=Math.max(.05,Math.min(7,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012))));zAt(e.clientX,e.clientY,nd/dist);dist=nd;touched=true;invalidate()},{passive:false});
+ zoomA(e.clientX,e.clientY,dist*Math.exp(e.deltaY*(e.ctrlKey?.01:.0012)));touched=true;invalidate()},{passive:false});
 box.addEventListener('dblclick',e=>{const h=pick(e);if(!h)return;const k=h.object.userData.k,W=(o)=>o.getWorldPosition(V3());
  if(isPol(k)){zoomTo(k,W(POL[k].g),.34,-1.25,.16);return} // al disco, casi de frente a su escala
  if(k==='qwp'){zoomTo(k,W(QWP.g),.34,.50,.26);return}if(k==='lens'){zoomTo(k,W(LENS.g),.32,-1.1,.22);return}
  if(k==='sc1'){zoomTo(k,W(G1),.36,-.80,.42);return}if(k==='sc2'){zoomTo(k,W(G2),.36,-.10,.40);return}
- if(k==='k0'||k==='k1')return; // los tornillos de M4 se giran: dos pulsaciones seguidas en uno no acercan la vista
+ if(k==='lla')return;if(k==='k0'||k==='k1')return; // los tornillos de M4 se giran: dos pulsaciones seguidas en uno no acercan la vista
  if(MI[k]){const g=MI[k];zoomTo(k,W(g.g),.26,{M1:.25,M2:-1.05,M3:.2,M4:.55}[k],.42);return}
  if(k==='cal')return;zoomTo('pt',h.point,Math.max(.22,dist*.42))});
-function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('grab',!!(isPol(k)||k==='sc1'||k==='k0'||k==='k1'));box.classList.toggle('ptr',k==='cal')}
+function hover(e){const h=pick(e),k=h&&h.object.userData.k;box.classList.toggle('grab',!!(isPol(k)||k==='sc1'||k==='k0'||k==='k1'));box.classList.toggle('ptr',k==='cal'||k==='lla')}
 
 /* ================= resalte de la pieza elegida ================= */
 // Al elegir una pieza en el panel, se ilumina en azul durante un par de segundos, también lo que quede tapado por otra, para saber cuál se va a mover.
@@ -936,13 +956,15 @@ const HL=(()=>{const H={t0:0,k:null,on:false,L:new Map()},u={uA:{value:0},uC:{va
  H.step=now=>{if(!H.on)return false;if(!H.t0)H.t0=now;const t=(now-H.t0)/1000,T=1.9;if(t>=T){H.on=false;u.uA.value=0;for(const e of get(H.k))e.visible=false;return true}
   u.uA.value=Math.min(1,t/.12)*(1-Math.pow(Math.max(0,(t-1.2)/.7),1.5))*(.74+.26*Math.cos(2*Math.PI*t/.62));return true};return H})();
 
+// ¿Tapa el panel de mandos algún aparato? Se mira cuántos puntos del montaje caen debajo de él
+function velo(){let n=0;if(!PM()&&!MEAS.on&&DESK.pts){const b=box.getBoundingClientRect(),q=mcBox.getBoundingClientRect(),W=b.width/2,H=b.height/2,x0=(q.left-b.left+4)/W-1,x1=(q.right-b.left-4)/W-1,y1=1-(q.top-b.top+4)/H,y0=1-(q.bottom-b.top-4)/H,v=V3(),mira=p=>{v.copy(p).project(CAM);if(v.z<1&&v.x>x0&&v.x<x1&&v.y>y0&&v.y<y1)n++};for(const p of DESK.pts)mira(p);const w=V3();for(const p of ptSC1())mira(w.set(p.x+G1.position.x,p.y,p.z))}mcBox.classList.toggle('velo',n>2)}
 /* ================= bucle ================= */
 // La escena solo se vuelve a dibujar cuando cambia algo
 let LT=0,MKEY='',MPEND=false,MT=0,MTM=0;
 function loop(now){frame=0;if(document.hidden)return;
  if(fly){const u=ease(Math.min(1,(now-fly.t0)/fly.dur));az=fly.a.az+(((fly.b.az-fly.a.az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*u;el=fly.a.el+(fly.b.el-fly.a.el)*u;dist=fly.a.dist+(fly.b.dist-fly.a.dist)*u;TG.copy(fly.a.tg).lerp(fly.b.tg,u);if(u>=1)fly=null;dirty=true}
  const hl=HL.step(now);if(hl)dirty=true;const lit=BAKE.step(now);if(lit){dirty=true;const dt=now-LT;if(dt<400)BAKE.per=dt>38?Math.max(3,BAKE.per*.75):dt<21?Math.min(36,BAKE.per*1.2):BAKE.per}LT=now; // al mover una pieza, sus sombras se recalculan en unos pocos fotogramas; cuántas direcciones caben en cada uno depende del equipo
- if(dirty){dirty=false;augStep(now);camSet();CAM.updateMatrixWorld();if(!MEAS.on){SC.updateMatrixWorld(true);const k=CAM.position.x.toFixed(5)+CAM.position.y.toFixed(5)+CAM.position.z.toFixed(5)+dark+[S.t1,S.t2,S.t3,S.s1,S.s2,S.s3,S.d,S.mx,S.my]+BAKE.done+BAKE.k,mv=fly||down||now-MT<120;if(k!==MKEY||MPEND){MPEND=!!mv&&HQ;drawMirrors(CAM.position,!MPEND);MKEY=k;MT=now;if(MPEND){clearTimeout(MTM);MTM=setTimeout(invalidate,140)}}}R3.setClearColor(MEAS.on?PAG:SC.background,1);if(MEAS.on)R3.clear();else R3.render(SC,CAM);insDraw()}
+ if(dirty){dirty=false;augStep(now);camSet();CAM.updateMatrixWorld();if(!MEAS.on){SC.updateMatrixWorld(true);const k=CAM.position.x.toFixed(5)+CAM.position.y.toFixed(5)+CAM.position.z.toFixed(5)+dark+[S.l,S.t1,S.t2,S.t3,S.s1,S.s2,S.s3,S.d,S.mx,S.my]+BAKE.done+BAKE.k,mv=fly||down||now-MT<120;if(k!==MKEY||MPEND){MPEND=!!mv&&HQ;drawMirrors(CAM.position,!MPEND);MKEY=k;MT=now;if(MPEND){clearTimeout(MTM);MTM=setTimeout(invalidate,140)}}}R3.setClearColor(MEAS.on?PAG:SC.background,1);if(MEAS.on)R3.clear();else R3.render(SC,CAM);insDraw();velo()}
  if(lit||hl||AUG.on&&AUG.run&&!MEAS.on&&!fly)invalidate();
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0}else invalidate()});
@@ -985,16 +1007,16 @@ function augSync(){const L=[],p=(x,z)=>V3(x,YB,z),add=(a,b,E,c,op=1,of=0)=>{if(o
  while(AUG.seg.length<L.length)AUG.seg.push(augSeg('#fff',1));AUG.seg.forEach((s,i)=>{const q=L[i];s.m.visible=s.f.visible=!!q;if(!q)return;const u=s.u,[a,b,E,c,op,of]=q,d=b.clone().sub(a),l=d.length();d.divideScalar(l);u.uA.value.copy(a);u.uD.value.copy(d);u.uL.value=l;
   // la dirección horizontal del campo, igual que la ven los polarizadores: +z en los tramos que van hacia +x
   u.uH.value.set(-d.z,0,d.x);if(d.x<-.5)u.uH.value.set(0,0,1);u.uE.value.set(...E);u.uCol.value.set(c);u.uOp.value=op*.95;u.uOff.value=of*WAV})}
-function augStep(now){if(AUG.on&&!AUG.ok)buildAug();if(!AUG.ok)return;AUG.G.visible=AUG.on;AUG.run=AUG.on;if(!AUG.on){AUG.last=0;return}augSync();const dt=AUG.last?Math.min(.1,(now-AUG.last)/1000):0;AUG.last=now;AUG.t=(AUG.t+dt*.020)%(WAV*1000);for(const s of AUG.seg)s.u.uT.value=AUG.t%WAV}
+function augStep(now){if(AUG.on&&!AUG.ok)buildAug();if(!AUG.ok)return;AUG.G.visible=AUG.run=AUG.on&&!!S.l;if(!AUG.run){AUG.last=0;return}augSync();const dt=AUG.last?Math.min(.1,(now-AUG.last)/1000):0;AUG.last=now;AUG.t=(AUG.t+dt*.020)%(WAV*1000);for(const s of AUG.seg)s.u.uT.value=AUG.t%WAV}
 function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);invalidate()}
 
 /* ================= interfaz ================= */
 $('#augBtn').onclick=()=>setAug(!AUG.on);$('#luzBtn').onclick=()=>setDark(!dark);
-$('#vwBtn').onclick=()=>{const v=fitV0();zb=null;FOC=null;D0=v.dist;flyTo(v.tg,v.dist,v.az,v.el);touched=false};
+$('#vwBtn').onclick=()=>{const v=fitV0();zb=null;FOC=null;D0=v.dist;TG0.copy(v.tg);flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').hidden=true});
-$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();MEAS.home();selPart('p1');applyState();setAug(false);setDark(false)};
+$('#dlgYes').onclick=()=>{$('#dlg').hidden=true;S=initState();MEAS.home();selPart('p1');applyState();setAug(false);setDark(false);$('#vwBtn').onclick()};
 try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
 /* ================= ventana de medida: la pantalla SC1, de frente, con el calibre ================= */
 // El calibre se apoya en la pantalla, con la regla horizontal y las patas hacia abajo: se arrastra entero, o solo su corredera, hasta que el canto de cada pata queda en el centro de la banda luminosa del anillo, a un lado y a otro.
@@ -1025,8 +1047,8 @@ MEAS=(()=>{const card=$('.left .card'),o=document.createElement('div');o.classNa
   V.cx=dr.vx-(e.clientX-dr.x)/g.k;V.cy=dr.vy+(e.clientY-dr.y)/g.k;clampV();invalidate()});
  const up=e=>{P.delete(e.pointerId);if(!dr)return;if(dr.k==='pinch'){if(P.size<2)dr=null;return}dr=null;zi.classList.remove('mv')};zi.addEventListener('pointerup',up);zi.addEventListener('pointercancel',up);
  M.home=()=>{V.z=1;V.cx=3.5;V.cy=7;vn._z=1;vn._px=vn._py=0;invalidate()};zi.addEventListener('dblclick',e=>{const r=zi.getBoundingClientRect(),g=geo();if(!calAt(toMm(e.clientX-r.left,e.clientY-r.top,g),2/g.k))M.home()});
- // en el ordenador el panel de mandos sigue a la vista, en su esquina, sobre la columna del detalle; si está arriba, el título y «Cerrar» quedan a su izquierda
- function room(){const pc=card.getBoundingClientRect(),q=mcBox.getBoundingClientRect(),top=!PM()&&(q.top+q.bottom)/2<(pc.top+pc.bottom)/2;o.style.setProperty('--zrp',top?Math.round(pc.right-q.left)+'px':'0px');o.classList.toggle('pt',top)}
+ // en el ordenador el panel de mandos sigue a la vista, en su esquina, sobre la columna del detalle, que llena el resto; si está arriba, el título y «Cerrar» quedan a su izquierda
+ function room(){const pc=card.getBoundingClientRect(),q=mcBox.getBoundingClientRect(),top=!PM()&&(q.top+q.bottom)/2<(pc.top+pc.bottom)/2;o.style.setProperty('--zrp',top?Math.round(pc.right-q.left)+'px':'0px');const zg=o.querySelector('.zg').getBoundingClientRect(),al=v=>PM()?'0px':Math.max(0,Math.round(v+12))+'px';o.style.setProperty('--zrh',top?al(q.bottom-zg.top):'0px');o.style.setProperty('--zrb',top?'0px':al(zg.bottom-q.top));o.classList.toggle('pt',top)}
  M.show=()=>{if(M.on)return;M.on=true;M.was=SEL;selPart('cal');o.classList.add('on');card.classList.add('meas');room();clampV();calSync();mcSync();invalidate()};
  M.hide=()=>{if(!M.on)return;M.on=false;o.classList.remove('on');card.classList.remove('meas');if(SEL==='cal')selPart(M.was||'sc1');calSync();mcSync();invalidate()};
  // el recuadro rojo de la imagen marca lo que se ve en el detalle
@@ -1219,7 +1241,7 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
 // Los sitios, en milímetros y en el marco de cada pieza. Lo que es de vidrio (divisores, filtros, lente) no lo toca la mirada: lleva además un sitio que se atraviesa (es), que explica la pieza entera
 {const MUN=new THREE.Matrix4(),K=()=>['1','2','3'].map(n=>S['s'+n]),
  // qué se ve en cada pantalla. h: la luz pasa por el sitio de P3 (SC1). Devuelve mix (un marco corta el haz), ani (anillos), sin (los dos caminos sin interferir), uno (solo llega luz de uno) o nada
- est=h=>{const s=K(),w=[3.3,6.3,9.3],pa=i=>{const e=W2*1000;return Math.abs(s[i]-e)<w[i]*1.1||Math.abs(s[i]-55)<w[i]*1.1},st=i=>s[i]<W2*1000?1:s[i]>55?0:2; // 1: por el filtro; 0: por fuera del disco; 2: lo tapa el marco
+ est=h=>{if(!S.l)return 'nada';const s=K(),w=[3.3,6.3,9.3],pa=i=>{const e=W2*1000;return Math.abs(s[i]-e)<w[i]*1.1||Math.abs(s[i]-55)<w[i]*1.1},st=i=>s[i]<W2*1000?1:s[i]>55?0:2; // 1: por el filtro; 0: por fuera del disco; 2: lo tapa el marco
   if(pa(0)||pa(1)||h&&pa(2))return 'mix';const E=i=>{const q=st(i),a=S['t'+(i+1)]*DEG;return q===2?[0,0,0,0]:q?[Math.sin(a),0,Math.cos(a),0]:[1,0,0,1]};let A=E(0),B=E(1);
   if(h&&st(2)){if(st(2)===2)return 'nada';const c=[Math.sin(S.t3*DEG),Math.cos(S.t3*DEG)],pr=e=>{const a=e[0]*c[0]+e[2]*c[1],b=e[1]*c[0]+e[3]*c[1];return [a*c[0],b*c[0],a*c[1],b*c[1]]};A=pr(A);B=pr(B)}
   const I=e=>e.reduce((a,x)=>a+x*x,0),a=I(A),b=I(B),re=A.reduce((q,x,i)=>q+x*B[i],0),im=A[1]*B[0]-A[0]*B[1]+A[3]*B[2]-A[2]*B[3];if(a+b<.02)return 'nada';if(Math.min(a,b)<.02*Math.max(a,b))return 'uno';return 2*Math.hypot(re,im)/(a+b)>.12?'ani':'sin'},
@@ -1245,6 +1267,7 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
 AYU=ayuda([
 {a:'Láser',g:LAS.g,L:[
  ['las',aB(-200,85,75,268,-212,-148),'Láser de helio-neón','Da luz coherente y de una sola longitud de onda, <i>λ</i>. Con la de una lámpara corriente no se formarían los anillos.','',{gen:1,de:()=>[LAS,LAB_L]}],
+ ['lla',aB(1000*(LASX+LASL/2)+.5,1000*(LASX+LASL/2)+37,1000*YB+1,1000*YB+27,1000*LASZ-15,1000*LASZ+15),'Llave del láser','Apaga y enciende el láser. Sin su luz no hay anillos en ninguna de las dos pantallas.','',{de:()=>LLB}],
  ['lav',{f:(x,y,z)=>z>-161&&z<-158&&x>-160&&x<-114&&y>172&&y<238,o:()=>[[-158.5,174.5],[-115,174.5],[-115,236],[-158.5,236]].map(p=>V3(p[0]/1000,p[1]/1000,LASZ+LASD/2+.0003)),n:50},'Aviso de seguridad','Nunca hay que mirar de frente al haz ni a su reflejo en un espejo.',''],
  ['lda',{f:(x,y,z)=>z>-161&&z<-158&&x>-38&&x<27&&y>176&&y<206,o:()=>[[-36,178],[25,178],[25,203],[-36,203]].map(p=>V3(p[0]/1000,p[1]/1000,LASZ+LASD/2+.0003)),n:42},'Longitud de onda del láser','Es el dato <i>λ</i> con el que se calcula <i>D</i> en la parte 2.','']]},
 esp('M1','Dirige el haz del láser hacia M2, a través de la lámina λ/4.','En el laboratorio se orienta con sus dos tornillos, hasta que el haz va siempre a la misma altura.'),
