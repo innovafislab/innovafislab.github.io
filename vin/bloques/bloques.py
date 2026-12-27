@@ -2,10 +2,10 @@
 #   python3 bloques.py ver                     qué imagen lleva ahora cada bloque
 #   python3 bloques.py guarda <juego>          guarda las de ahora: <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
 #   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro
-#   python3 bloques.py foto <bloque> <foto> [k g [c s]]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>.webp y en su tarjeta. k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma; c: contraste (0, el de la foto); s: saturación (1, la de la foto)
+#   python3 bloques.py foto <bloque>[-n] <foto> [k g [c s]]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>[-n].webp y en su tarjeta (n, el número de la propuesta: con otro nombre, el navegador no enseña la que tenía guardada). k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma; c: contraste (0, el de la foto); s: saturación (1, la de la foto)
 #   python3 bloques.py limpia <bloque…>        la misma imagen, sin la fórmula
 # En index.html solo cambia el <div class="fig shot">…</div> de cada tarjeta; el orden, los textos y lo demás se quedan como estén.
-import glob,json,os,re,shutil,sys
+import filecmp,glob,json,os,re,shutil,sys
 W=os.environ.get('WEB','/home/claude/innovafislab.github.io')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/';P=W+'index.html'
 def trozos(s):
     o={}
@@ -29,16 +29,17 @@ def main(q,j=None,*L):
             for i in imgs(t):shutil.copy2(W+i,H+j+'/'+os.path.basename(i))
         json.dump(D,open(H+j+'.json','w',encoding='utf8'),ensure_ascii=False,indent=1);print('guardado',j,len(D),'bloques,',len(os.listdir(H+j)),'imágenes')
     elif q=='pone':
-        D=lee(j);O=[lee(os.path.basename(f)[:-5]) for f in glob.glob(H+'*.json') if os.path.basename(f) not in (j+'.json','tomas.json')]
+        D=lee(j);O=[lee(os.path.basename(f)[:-5]) for f in glob.glob(H+'*.json') if os.path.basename(f)!=j+'.json' and not os.path.basename(f).startswith('tomas')]
         L=[k for k in (L or [k for k in D if any(k in o and o[k]!=D[k] for o in O)] or D) if k in T]
         for t in (D[k] for k in L):
             for i in imgs(t):
-                if not os.path.exists(W+i):shutil.copy2(H+j+'/'+os.path.basename(i),W+i);print('  recuperada',i)
+                f=H+j+'/'+os.path.basename(i)
+                if os.path.exists(f) and not (os.path.exists(W+i) and filecmp.cmp(f,W+i,False)):shutil.copy2(f,W+i);print('  recuperada',i)
         cambia(s,{k:D[k] for k in L});print('puestas las de',j+':',', '.join(L))
     elif q=='foto':
         import numpy as np
         from PIL import Image,ImageFilter
-        im=Image.open(L[0]).convert('RGB');im=im if im.size==(960,600) else im.resize((960,600),Image.LANCZOS);S='img/vinetas/bloque-'+j+'.webp'
+        im=Image.open(L[0]).convert('RGB');im=im if im.size==(960,600) else im.resize((960,600),Image.LANCZOS);S='img/vinetas/bloque-'+j+'.webp';j=j.split('-')[0]
         if L[1:]:
             k,g,c,sa=map(float,(list(L[1:])+['0','1'][max(0,len(L)-3):])[:4]);I=np.asarray(im).astype(np.float32)/255;h,w=I.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);t=np.clip((np.hypot((x/w-.5)*1.7,(y/h-.52)*1.7)/1.2-.3)/.7,0,1)
             v=np.clip((I**2.2*(1-k*t*t*(3-2*t))[...,None])**(g/2.2),0,1);v=v+(v*v*(3-2*v)-v)*c;m=(v@np.array([.2126,.7152,.0722],np.float32))[...,None];v=m+(v-m)*sa;im=Image.fromarray(np.clip(np.rint(v*255+np.random.default_rng(1).uniform(-.5,.5,v.shape)),0,255).astype(np.uint8))
