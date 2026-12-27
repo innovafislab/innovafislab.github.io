@@ -17,8 +17,7 @@ Para rehacerla (carpeta de trabajo /home/claude/w/hand; mh/ es MakeHuman descomp
 6. posturas.py   las posturas para coger cada cosa (usa pose.py y coge2.py)
 7. manga.py      la manga (deja manga0.npz, que ya está aquí)
 8. exporta.py    lo junta todo en img/mano (compilar antes horno.c, que calcula la luz)
-9. elige2.py S y elige2.py T    cómo coge cada cosa en el montaje apaisado y en el vertical: cómoda, sin atravesar nada y dejando ver lo que hace; ponag.py lleva el resultado a cambio.js
-10. choca.py     comprueba, fotograma a fotograma, que la mano y la manga no se meten en los aparatos
+9. stefan/       cómo coge cada cosa en el montaje apaisado y en el vertical, la comprobación de que no se mete en nada y la manga entera (stefan/LEEME.txt)
 mira.py, lote.py, junta.py y vermanga.py son para verla con luz de verdad (Cycles) antes de llevarla a la web.
 
 Para usarla en otra práctica:

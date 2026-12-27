@@ -1,0 +1,14 @@
+EL BRAZO QUE HACE LOS CAMBIOS EN STEFAN-BOLTZMANN
+
+Qué es. La mano de ../LEEME.txt con el brazo entero: puño de punto y manga de bata hasta el hombro, la misma del motor de Stirling (../stirling/manga2.npz), alargada hasta 1,2 m. Entra por la derecha a lo largo del brazo, desde fuera de la imagen, y se va por donde vino, así que nunca se ve dónde acaba. En la página: common/cua_mano.js (la mano, objeto MANO) y cua-ste/cambio.js (lo que hace y en qué orden).
+
+Lo que va a la web (rama main, img/mano): cambio.bin (la jaula, los huesos, las posturas y su luz, de mano.bin; la manga y el puño, de stirling.bin; 448 kB), joven_c.webp y joven_n.webp (la piel joven, de ../pinta2.py, la misma que en Stirling). mano.bin, piel_c.webp y piel_n.webp son los de antes: siguen en la web porque app-cua-stefan-boltzmann.html los usa hasta que se vuelva a montar, y mano.bin hace falta para rehacer cambio.bin.
+
+Para rehacerlo (se trabaja en /home/claude/w/hand/ste, con ../pose.py, ../coge2.py y ../posturas.npz una carpeta más arriba; en mm: x, derecha; y, arriba; z, hacia nosotros):
+1. exp.js y escena.py       el montaje, sacado de la página en sus dos disposiciones (S, apaisada; T, vertical) y sus dos partes, como nubes de puntos → nube_S.npz, nube_T.npz
+2. agarra.py S|T [cuáles]   cómo coge cada cosa: cómodo, con el brazo por la derecha, sin meterse en nada y dejando ver lo que hace → agarres_S.json, agarres_T.json (el primero de cada lista es el que se usa). Los selectores se cogen por su barra y la resistencia por sus dos caras largas: ahí el giro de la pinza ya está dado
+3. ponag.py                 los lleva a cua-ste/cambio.js (AG)
+4. reg.js y choca.py S|T parte    el cambio entero, fotograma a fotograma, y cuánto se meten la mano y la manga en los aparatos. Ahora, como mucho 4,5 mm la yema de un dedo y 6 mm la tela, un instante
+5. manga_web.py carpeta/    cambio.bin (alisa el pliegue del codo, que de lejos parecía una mancha negra, y alarga la manga)
+
+Si se mueve un aparato de sitio, hay que rehacer desde el paso 1.
