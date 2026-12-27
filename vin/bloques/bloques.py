@@ -2,7 +2,7 @@
 #   python3 bloques.py ver                     qué imagen lleva ahora cada bloque
 #   python3 bloques.py guarda <juego>          guarda las de ahora: <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
 #   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro
-#   python3 bloques.py foto <bloque> <foto> [k g]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>.webp y en su tarjeta. k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma
+#   python3 bloques.py foto <bloque> <foto> [k g [c s]]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>.webp y en su tarjeta. k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma; c: contraste (0, el de la foto); s: saturación (1, la de la foto)
 #   python3 bloques.py limpia <bloque…>        la misma imagen, sin la fórmula
 # En index.html solo cambia el <div class="fig shot">…</div> de cada tarjeta; el orden, los textos y lo demás se quedan como estén.
 import glob,json,os,re,shutil,sys
@@ -40,8 +40,8 @@ def main(q,j=None,*L):
         from PIL import Image,ImageFilter
         im=Image.open(L[0]).convert('RGB');im=im if im.size==(960,600) else im.resize((960,600),Image.LANCZOS);S='img/vinetas/bloque-'+j+'.webp'
         if L[1:]:
-            k,g=map(float,L[1:]);I=np.asarray(im).astype(np.float32)/255;h,w=I.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);t=np.clip((np.hypot((x/w-.5)*1.7,(y/h-.52)*1.7)/1.2-.3)/.7,0,1)
-            v=(I**2.2*(1-k*t*t*(3-2*t))[...,None])**(g/2.2);im=Image.fromarray(np.clip(np.rint(v*255+np.random.default_rng(1).uniform(-.5,.5,v.shape)),0,255).astype(np.uint8))
+            k,g,c,sa=map(float,(list(L[1:])+['0','1'][max(0,len(L)-3):])[:4]);I=np.asarray(im).astype(np.float32)/255;h,w=I.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);t=np.clip((np.hypot((x/w-.5)*1.7,(y/h-.52)*1.7)/1.2-.3)/.7,0,1)
+            v=np.clip((I**2.2*(1-k*t*t*(3-2*t))[...,None])**(g/2.2),0,1);v=v+(v*v*(3-2*v)-v)*c;m=(v@np.array([.2126,.7152,.0722],np.float32))[...,None];v=m+(v-m)*sa;im=Image.fromarray(np.clip(np.rint(v*255+np.random.default_rng(1).uniform(-.5,.5,v.shape)),0,255).astype(np.uint8))
         im.filter(ImageFilter.UnsharpMask(.8,45,1)).save(W+S,'WEBP',quality=88,method=6);A=' alt="" width="960" height="600" loading="lazy" decoding="async">'
         cambia(s,{j:f'<div class="fig shot" aria-hidden="true"><span class="sh"><img class="lt" src="{S}"{A}<img class="dk" src="{S}"{A}</span></div>'});print(S,os.path.getsize(W+S)//1024,'KB')
     elif q=='limpia':
