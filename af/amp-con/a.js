@@ -1,5 +1,4 @@
-paredLab(); // la pared de azulejo, la del motor
-/* ================= el montaje ================= */
+paredLab();/* la pared de azulejo, la del motor */ /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,banco( ,portaplaca( ,bancoMM( )
 // Dos placas enfrentadas en el banco: la de la derecha no se mueve de su sitio y la de la izquierda va en un jinete que corre por los carriles. El polímetro de sobremesa mide la capacidad entre ellas
 const XI=.160; // cara interior de la placa fija, en el banco (frente a la marca de 46 cm)
@@ -22,3 +21,6 @@ const RT=mesaT(0,0,0,'CAPACIDAD','C_m, en nanofaradios');
 SOM.grupo(RGG);SOM.grupo(CAL,.0026);
 /* ================= lo que se mueve ================= */
 mueven(MG,...PLA.map(p=>p.g),MM.gp,RGG,CMV);
+/* ================= en la pared, una pizarra ================= */
+// Lo pidió el profesor el 27 dic 2026: a la derecha, la pared se veía sosa. Por qué una plancha entre las placas aumenta la capacidad (amp_piz.js)
+const PIZA=pizarraM(muroG(),dibCond);

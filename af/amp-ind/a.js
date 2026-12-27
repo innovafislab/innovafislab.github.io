@@ -1,8 +1,7 @@
-paredLab(); // la pared de azulejo, la del motor
-/* ================= el montaje ================= */
+paredLab();/* la pared de azulejo, la del motor */ /* ================= el montaje ================= */
 // (en la comprobación física, las piezas de estos aparatos cuentan por separado: ,sobremesa( ,generador( ,primaria( ,polimetro( ,solenoide( )
 // Detrás, en el banco elevado, el generador, el polímetro de sobremesa y las bobinas de inducción que no se usan; delante, en la mesa, la bobina de campo y los dos polímetros de mano
-banco({z:-.415,h:.195,xe:-.300});
+banco({z:-.415,h:.195,xe:-.250});
 // Circuito de la primaria (rojo y azul): el generador, el amperímetro y la bobina de campo. En la salida del generador, el polímetro de sobremesa mide la frecuencia. La bobina de inducción (amarillo y negro) va dentro de la de campo, y el voltímetro mide la tensión que aparece en ella
 // Las siete bobinas de inducción, en el orden de siempre: espiras, diámetro y longitud del devanado, grueso del hilo y corriente máxima
 SOL.splice(0,7,{n:300,d:.041,l:.160,w:.00050,i:'1,2 A'},{n:200,d:.041,l:.105,w:.00050,i:'1,2 A'},{n:100,d:.041,l:.053,w:.00050,i:'1,2 A'},{n:300,d:.033,l:.160,w:.00050,i:'1,2 A'},{n:300,d:.026,l:.160,w:.00050,i:'1,2 A'},{n:150,d:.026,l:.160,w:.00100,i:'4 A'},{n:75,d:.026,l:.160,w:.00100,i:'4 A'});

@@ -123,6 +123,13 @@ const vRegla=x=>()=>[hacia(BNC.W,x(),BO.e,.034),.40,BNC.g.rotation.y,.72];
 const KEYS={ban:{dbl:vRegla(()=>XI)},pln:{tap(h){const i=PLA.findIndex(p=>p.B.casters.includes(h.object));if(i<0)return;if(CM.on){if(S.m<14)mide_(S.m<7?i:7+i);return}setN(PLA[i].q>=.5?S.n-1:S.n+1)},dbl:false}, // un toque en la pila mete la siguiente; en las ya puestas, saca la última; dos seguidos, dos planchas
  ...CM.keys,mov:{grab(h){if(S.n||CM.on)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const I=new THREE.Matrix4().copy(BNC.W),bx=q=>q.clone().applyMatrix4(I).x;if(I.invert)I.invert();else I.getInverse(BNC.W);const o=DN+bx(p);return {move(){const q=planePt(n,h.point);if(q)setD(o-bx(q))},end(){mide()}}},dbl:vRegla(()=>XI-DN)}};
 tag(BNC.B,'ban');tag(MB,'mov');for(const p of PLA)tag(p.B,'pln');bmmK(MM,tecla,enciende);
+// de cerca, la pizarra entera, por debajo de los botones
+KEYS.piz={dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=PIZA.g.scale.x,c=PIZA.cen();c.y+=a>1?.018*k:0;return [c,Math.max(.31*k/(2*t*(a>1?.76:.9)),.53*k/(2*t*a*.92)),0,.12]},des:1};tocaM(PIZA.g,'piz');
+// a la derecha, en el trozo de pared que queda libre: donde se vea entera, sin nada delante y sin tocar los botones ni el panel. En un móvil de pie, encima de la placa fija
+// lo que no debe quedar delante: los aparatos enteros, la varilla de la placa fija, y los cables a trozos, porque el rectángulo de uno que cruza la mesa taparía media pared
+const delPiz=()=>{const W=[HV,HZ],caj=(L,r)=>[0,1].map(s=>['x','y','z'].map(q=>(s?Math.max:Math.min)(...L.map(p=>p[q]))+(s?r:-r))),L=altosM(.10).filter(b=>!W.some(h=>h.B===b));
+ L.push(caj([.25,.37].map(x=>hacia(BNC.W,x,BO.yc,BO.dz)),.014),caj([-1,1].flatMap(a=>[-1,1].map(b=>hacia(BNC.W,XI,BO.yc+a*SL/2,BO.dz+b*SL/2))),.022));for(const h of W)for(const c of Object.values(h.c))if(c){const P=c.getPoints(48);for(let i=0;i<48;i+=3)L.push(caj(P.slice(i,i+4),.006))}return L};
+viste(PIZA,{p:()=>[.545,.215],k:[.96,.44],r:[.40,.30],li:delPiz});
 const HLG={mov:[MB]};
 /* ================= lectura ================= */
 tag(RGL,'reg');
@@ -134,6 +141,6 @@ tag(RGL,'reg');
 {const n=document.createElement('div');n.className='npl';n.innerHTML='<span>Planchas entre las placas</span><div class="tabs" id="ntabs" role="tablist"></div>';const t=n.querySelector('.tabs');for(let i=0;i<=SHT.length;i++){const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.setAttribute('aria-label',i+(i===1?' plancha':' planchas'));q.textContent=i;q.onclick=()=>setN(i);t.appendChild(q);MC.push(()=>{const on=S.n===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})}document.querySelector('header h1').after(n)}
 MC.push(()=>mcBox.classList.toggle('vac',!CM.on&&S.n>0));mcSl(()=>CM.on?CM.sl():S.n?null:{l:()=>'Separación',n:'Separación de las placas',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'mov'});
 //@@FILE ayu.js
-const API={AYU,paso,SOM,TBL,mueve,pone,BNC,MM,MG,PLA,HZ,HV,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,PLF,CM,CMV,RGG,mide_,setR,grM,xbM,ybM,CEL};
+const API={AYU,PIZA,paso,SOM,TBL,mueve,pone,BNC,MM,MG,PLA,HZ,HV,solve,mide,setD,setN,tecla,enciende,layout,LAY,VIA,cable,DN:()=>DN,enSitio,PIL,PLF,CM,CMV,RGG,mide_,setR,grM,xbM,ybM,CEL};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({mm:h=>MM.tecla(h.point)!=='POW'});

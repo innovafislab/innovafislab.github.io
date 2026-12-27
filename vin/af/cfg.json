@@ -34,7 +34,7 @@
    0.05,
    -0.215
   ],
-  "js": "window.__frz=true;__app.S().n=3;__app.enSitio();__app.cable('V');__app.mide();",
+  "js": "window.__frz=true;__app.S().n=3;__app.enSitio();__app.cable('V');__app.mide();{const g=__app.PIZA.g;g.visible=true;g.scale.setScalar(.70);g.position.set(.449,.226,g.position.z);g.updateMatrixWorld(true);__app.BAKE.request()}",
   "wait": 700,
   "crop": [
    60,
@@ -117,10 +117,10 @@
   "view": [
    0,
    0.5,
-   1.553,
-   0.008,
+   1.691,
+   -0.015,
    0.05,
-   0.025
+   0.115
   ],
   "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
   "wait": 800,
@@ -1070,7 +1070,7 @@
    0.8,
    0.19,
    0.485,
-   0.0,
+   0,
    0.503,
    0.146
   ],
