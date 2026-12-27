@@ -1,0 +1,2 @@
+# par.sh PUERTO salida t… : fotogramas del recorrido en esa página
+P=$1; . /tmp/h.sh; O=$2; shift 2; ev 'MBA.carga().then(b=>{if(b)fijaMano();window.__mb=b});1' >/dev/null; sleep 4; L=""; for t in "$@"; do ev "if(S.p!==2){setP(2)}D.mo=$t;QMO=D.mo;ponMano(D.mo);saltaUi(D.mo<TMO.f);__app.inv();1" >/dev/null; cap /tmp/res/pp_$t.png "" 200 >/dev/null; L="$L /tmp/res/pp_$t.png"; done; python3 /home/claude/w/hand/junta.py $O 4 $L

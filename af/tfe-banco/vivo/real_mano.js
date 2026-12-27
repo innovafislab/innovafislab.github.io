@@ -1,0 +1,12 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const [,,pg='_t_sti.html',W='900',H='560']=process.argv,m=+W<900||+H<500;const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking','--no-first-run','--mute-audio']});
+const p=await b.newPage({viewport:{width:+W,height:+H},hasTouch:m,isMobile:m});p.setDefaultTimeout(110000);let e=[];p.on('pageerror',x=>e.push('ERR '+x.message));p.on('console',c=>{if(/error|warning/.test(c.type())&&!/Failed to load|ERR_|AudioContext|GPU stall|swiftshader|GL Driver/i.test(c.text()))e.push('CONS '+c.text().slice(0,220))});
+await p.route('**/*',async r=>{const u=r.request().url();if(!/^(http:\/\/localhost|data:|blob:)/.test(u))return r.abort();if(/\.html(\?|$)/.test(u)){const q=await r.fetch();let s=await q.text();s=s.replace(/window\.__app=Object\.assign\(\{/,'window.__ev=c=>eval(c);$&');return r.fulfill({response:q,body:s})}r.continue()});
+const t0=Date.now();await p.goto('http://localhost:8790/'+pg);await p.waitForFunction(()=>window.__ev&&window.__app&&__app.BAKE.done>0,null,{polling:200});console.log('lista la práctica',Date.now()-t0);
+await p.waitForFunction(()=>window.__ev('MBA.lista'),null,{polling:100,timeout:40000}).catch(()=>console.log('no llega la mano'));console.log('mano',Date.now()-t0,await p.evaluate(()=>__ev('JSON.stringify(MBA.t)')));
+const est=()=>p.evaluate(()=>__ev('JSON.stringify({p:S.p,mo:+D.mo.toFixed(2),sk:SKB?!SKB.hidden:0,ve:MBA.G.visible,gso:GSO.visible,gfr:GFR.visible,t:[TNG[0].g.rotation.y,TNG[1].g.rotation.y].map(v=>+v.toFixed(2))})'));
+const tab=n=>p.evaluate(n=>{const T=[...document.querySelectorAll('header button')].filter(b=>/carga/.test(b.textContent));T[n-1].click()},n);
+await tab(2);let t=Date.now();for(let i=0;i<40;i++){await p.waitForTimeout(600);const s=await est();console.log(((Date.now()-t)/1000).toFixed(1),s);if(/"sk":false/.test(s)&&i>1)break}
+await tab(1);await p.waitForTimeout(1500);console.log('vuelta',await est());await p.evaluate(()=>document.getElementById('skpBtn').click());await p.waitForTimeout(400);console.log('saltar',await est());
+await tab(2);await p.waitForTimeout(2500);console.log('ida',await est());await tab(1);await p.waitForTimeout(1200);console.log('me arrepiento',await est());
+console.log(e.length?[...new Set(e)].join(' | '):'sin errores');await b.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)});

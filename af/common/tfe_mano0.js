@@ -1,9 +1,0 @@
-/* ================= lo que pide fis_mano2.js para funcionar aquí ================= */
-// La mano de Física guarda sus dos materiales, la piel y la manga, en MF, que en Física define fis_apa.js
-const MF={};
-// Copiadas de fis_flu.js, para que aquí también valgan con el motor de siempre
-// menosLuz(cuerpo, …): la luz de lo que se mueve se calcula en todos sus puntos y en cada fotograma, y una pieza bien redondeada tiene muchos más puntos de los que hacen falta para eso. Por cada malla del cuerpo, 0 (en todos) o {S, Q}: S, los puntos en los que se calcula; Q, para cada punto de la malla, cuatro lugares de S, de los que toma la media (uno repetido pesa más). Su material tiene que pasar por luz4()
-const menosLuz=(B,...C)=>{const l=B.L,V0=l.V[0],P=[],N=[];let m=0;C.forEach((c,k)=>{const q=B.casters[k],g=q.geometry,v0=q.userData.v0,n=g.attributes.position.count,V=g.attributes.vid.array,S=c?c.S:Array.from({length:n},(_,i)=>i);for(const s of S)for(let e=0;e<3;e++){P.push(l.P[3*(v0+s)+e]);N.push(l.N[3*(v0+s)+e])}
-  for(let i=0;i<n;i++)V[i]=V0+m+(c?c.Q[4*i]:i);g.attributes.vid.needsUpdate=true;if(c)g.setAttribute('vi4',new THREE.BufferAttribute(Float32Array.from(c.Q,i=>V0+m+i),4));q.userData.b0=m;m+=S.length});
- Object.assign(l,{P:new Float32Array(P),N:new Float32Array(N),V:Float32Array.from({length:m},(_,i)=>V0+i),n:m,box:null});return B},
- luz4=m=>{const f=m.onBeforeCompile,k=m.customProgramCacheKey,a='vIr=texelFetch(tVA,ij,0);';m.onBeforeCompile=s=>{f(s);if(!s.vertexShader.includes(a)){console.warn('tfe_mano0: mat() ha cambiado');return}s.vertexShader=s.vertexShader.replace('attribute float vid;','attribute float vid;attribute vec4 vi4;').replace(a,`vIr=vec4(0.);for(int i=0;i<4;i++){int j=int(vi4[i]+.5);vIr+=.25*texelFetch(tVA,ivec2(j%${VTW},j/${VTW}),0);}`)};m.customProgramCacheKey=()=>k.call(m)+'|luz4';return m};

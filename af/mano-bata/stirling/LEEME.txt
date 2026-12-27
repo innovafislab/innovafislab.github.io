@@ -1,0 +1,21 @@
+LA MANO DEL MOTOR DE STIRLING: MONTA Y DESMONTA EL MEDIDOR DE PAR
+
+Qué es. La mano que, al pasar de «sin carga» a «con carga», mete la escala por delante hasta los tornillos negros (que se quedan en la placa), los aprieta uno a uno y pone el freno con su pesa; al volver, lo mismo al revés. Mano de MakeHuman (CC0), piel joven pintada punto a punto (../pinta2.py), puño de punto y manga de bata caída sobre el brazo. En la página: common/tfe_mano.js (la mano, objeto MBA) y tfe-stirling/mano.js (lo que hace y cuándo).
+
+Lo que va a la web (rama main, img/mano): stirling.bin (malla, puño, manga y los 570 fotogramas, 237 kB), joven_c.webp (color) y joven_n.webp (relieve y aspereza). Se piden cuando la práctica ya se ve; si no llegan, las piezas se colocan de golpe.
+
+Los ejes, en mm: x, derecha; y, arriba; z, hacia nosotros.
+
+Para rehacerla (se trabaja en /home/claude/w/hand/sti; antes hay que tener hechos los pasos 1 a 4 de ../LEEME.txt):
+1. exp.js (en la página, con /ev) y escena.py    el montaje, como nube de puntos y como malla
+2. agarra.py, pie.py, tor.py, pes*.py, cab.py    cómo coge cada pieza: el poste de la escala, los tornillos, la pesa
+3. posa.py y dedos.py                            las posturas definitivas → posas.pkl
+4. camino.py y ruta.py                           el movimiento, fotograma a fotograma → camino.pkl. ruta.py comprueba que no se mete en nada (corta.py, con Embree)
+5. manga2.py, mangaruta.py y puno.py             la manga (tela de Blender) → manga2.npz; que no toque nada en todo el camino; y el puño → puno.npz
+      manga definitiva: NT=112 NS=196 FR=1 BS=16 SH=-0.10 AP=40 GI=-35 PU=0 CA=4 GR=.6 python3 manga2.py
+6. python3 ../pinta2.py                          la piel → joven_c.png, joven_n.png, joven_r.png (medio minuto)
+7. python3 exporta_sti.py /home/claude/w/webrepo/img/mano/ --piel     lo junta todo (la carpeta, con la barra al final; sin --piel, solo el movimiento)
+cuadro.py salida t1,t2…    unos fotogramas con luz de verdad (Cycles), para verla antes de llevarla a la web
+
+Tiempos (s): 1,90 suelta la escala, ya en su sitio; de 2,3 a 6,2 aprieta los tornillos; 6,9 vuelve, fuera de la vista, con el freno; 8,43 lo suelta en el eje; 9,48 el final. Si cambian, van en TMO, TTD y TTI (tfe-stirling/mano.js).
+Si se cambia de sitio una pieza del medidor de par, la escala, los tornillos o el freno, hay que rehacer desde el paso 1.

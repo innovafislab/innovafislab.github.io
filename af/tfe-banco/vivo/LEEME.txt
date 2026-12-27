@@ -1,0 +1,10 @@
+PARA MIRAR UNA PRÁCTICA MIENTRAS SE CAMBIA (bloque de Termodinámica)
+
+vivo.js PUERTO página ancho alto [dk]   abre la página en un Chrome sin ventana y la deja abierta, con el tiempo parado. Se le pide por HTTP: /ev (evalúa lo que se le manda), /cap (captura), /ir (la vuelve a cargar), /vp (cambia el tamaño), /fin.
+h.sh          las órdenes cortas: ev, cap, ir, vp (P=puerto; 8791 si no se dice)
+re.sh         monta la página de prueba y la recarga;  car.sh, además, carga la mano
+zo.sh t salida az el dist x y z   el instante t del cambio de parte, visto de cerca (m y grados)
+tams2.sh salida "t1 t2…" 1920x956 1366x768:dk 390x844 …   una tira por tamaño de pantalla
+real_mano.js  la usa de verdad, con el tiempo corriendo: cambia de parte, salta y se arrepiente a la mitad; avisa si la página da algún error
+marcha.js     lo que dice la consola al abrirla
+Están pensados para correr desde /tmp (cópialos ahí). La página de prueba es _t_sti.html, en la carpeta de la web, y no se sube.
