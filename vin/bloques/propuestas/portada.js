@@ -1,0 +1,8 @@
+// node portada.js 'fisica:4,ampliacion:4,…' salida.png ancho alto dsf : la portada de verdad con esas propuestas puestas (solo en la captura; no toca ningún archivo de la web)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');const [Q,OUT,W='1280',H='900',D='1.5']=process.argv.slice(2);
+const N={circuitos:'cir-bloque-rc'},M={};for(const x of Q.split(',')){const [k,n]=x.split(':');M[(N[k]||'bloque-'+k)+'.webp']='P_'+k+'_'+n+'.png'}
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-background-networking','--no-first-run']});const p=await (await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:+D,colorScheme:'light'})).newPage();let n=0;
+await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='localhost')return r.abort();const f=M[u.pathname.split('/').pop()];if(f){n++;return r.fulfill({body:fs.readFileSync(f),contentType:'image/png'})}return r.continue()});
+await p.goto('http://localhost:8790/index.html');await p.waitForTimeout(800);
+const R=await p.evaluate(async()=>{const I=[...document.querySelectorAll('img')].filter(i=>/bloque-/.test(i.src)&&i.offsetWidth);I.forEach(i=>i.loading='eager');await Promise.all(I.map(i=>i.decode().catch(()=>0)));const g=I.map(i=>{const c=i.closest('a')||i.parentNode;return c.getBoundingClientRect()});const x0=Math.min(...g.map(r=>r.left)),x1=Math.max(...g.map(r=>r.right)),y0=Math.min(...g.map(r=>r.top)),y1=Math.max(...g.map(r=>r.bottom));return [x0+scrollX,y0+scrollY,x1-x0,y1-y0,I.length]});
+console.log(R,n);const m=18;await p.screenshot({path:OUT,fullPage:true,clip:{x:Math.max(0,R[0]-m),y:R[1]-m,width:R[2]+2*m,height:R[3]+2*m}});await b.close()})();
