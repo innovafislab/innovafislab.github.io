@@ -25,20 +25,3 @@ function dibPiscina(x,W,H,en){const P=PLU(x,29),N='#23262e',R='#bf3a2c',A='#2f74
  // la marca del nivel, con su duda
  P.raya([[D+3,n0],[D+17,n0]],1.8,R);P.flecha([[D+13,n0-5],[D+13.4,n0-14],[D+13,n0-23]],1.9,R,7);P.flecha([[D+13,n0+5],[D+12.6,n0+14],[D+13,n0+23]],1.9,R,7);P.letra('?',D+21,n0+8.5,30,R,{g:1.4});
  const T=en?['If he drops','the anchor…','does the','water go','up or','down?']:['Si tira','el ancla…','¿el agua','sube','o baja?'],h=en?16:17.5;P.letra(T[0],182,28,22,N,{w:100,g:.95});P.letra(T[1],192,50,22,N,{w:96,g:.95});T.slice(2).forEach((t,i)=>P.letra(t,207+4*i,(en?129:141)+i*(en?17:19.5),h,N,{w:84,g:.85}))}
-/* ----- un barco de papel, doblado con otra hoja cuadriculada ----- */
-// barcoM(O, x, z, giro): sobre la mesa, en el grupo O. 15 cm de punta a punta; el casco, abierto por el centro, y en medio el pico del doblez
-function barcoM(O,x,z,a){const B=O.C=new Body(O.g),M0=MX(x,.0004,z,0,a),L=.075,b=.043,w=.0235,w0=.0100,
- pa=mat('#ffffff',.90,0,{map:cuadT(),uv:false,id:'barco',dust:0,frag:'{float q=texture2D(tN,vOP.xy*31.+vOP.z*17.).r-.5;diffuseColor.rgb*=.965+.05*q;}'}),
- // una cara de papel: F(u, v), con u y v de 0 a 1; T(u, v), por dónde van los cuadros (m); por los dos lados, con la normal de cada uno
- cara=(F,T,n,m,s,m2=pa)=>{const P=[],U=[],I=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=F(i/n,j/m),t=T(i/n,j/m);P.push(...q);U.push(t[0]/.005,t[1]/.005)}for(let j=0;j<m;j++)for(let i=0;i<n;i++){const e=j*(n+1)+i,f=e+n+1;s>0?I.push(e,e+1,f,e+1,f+1,f):I.push(e,f,e+1,e+1,f,f+1)}const g=geo(P,new Float32Array(P.length),I,U);g.computeVertexNormals();
-  g.userData.rj=[[0,m+1,n+1,s>0?1:-1]];B.add(g,m2,M0);const h=g.clone(),N=h.attributes.normal.array,V=h.attributes.position.array,K=h.index.array;for(let i=0;i<V.length;i++){V[i]-=N[i]*.00028;N[i]=-N[i]}for(let i=0;i<K.length;i+=3){const e=K[i+1];K[i+1]=K[i+2];K[i+2]=e}h.userData={rj:[[0,m+1,n+1,s>0?-1:1]]};B.add(h,m2,M0)};
- for(const s of[1,-1]){
-  // el casco: del fondo, estrecho, al borde, más abierto por el centro y levantado en las puntas
-  const bor=u=>[u*L,.0345+.0125*Math.pow(Math.abs(u),2.1),s*w*(1-u*u)],fon=u=>[u*b,0,s*w0*(1-u*u)],F=(U,v)=>{const u=U*2-1,p=bor(u),q=fon(u),k=v+.045*Math.sin(Math.PI*v);return [q[0]+(p[0]-q[0])*v,q[1]+(p[1]-q[1])*v,q[2]+(p[2]-q[2])*k]};cara(F,(U,v)=>[(U*2-1)*(b+(L-b)*v),v*.036],28,5,s);
-  // la solapa: el papel va doble en la mitad de arriba, y su canto se nota
-  cara((U,v)=>{const p=F(U,.46+.54*v),n=.00042;return [p[0]*1.001,p[1]+.0001,p[2]+s*n*(1-Math.abs(U*2-1))]},(U,v)=>[(U*2-1)*(b+(L-b)*(.46+.54*v))+.0013,v*.0195+.002],28,3,s);
-  // el pico, de punta a escuadra: dos triángulos que se juntan arriba, con el doblez en medio. Dentro del casco se estrecha con él
-  {const h=.0655,an=v=>Math.min(h*(1-v),.0400+.0320*(.0085+h*v)/.0395);cara((U,v)=>{const u=U*2-1;return [u*an(v),.0085+h*v,s*(.0125*(1-Math.abs(u)*.96)*(1-v)+.0004)]},(U,v)=>{const u=(U*2-1)*an(v),q=h*v;return [(u+q)*.7071,(q-u)*.7071+.0011]},8,12,s)}}
- // el fondo
- cara((U,v)=>{const u=U*2-1;return [u*b,.0003,(v*2-1)*w0*(1-u*u)*.98]},(U,v)=>[(U*2-1)*b,(v*2-1)*w0],20,2,-1);
- B.done();return B}

@@ -41,9 +41,12 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={s:f('s',SMIN,SMAX,.50),r:
 const VW={S:[-.24,.23],T:[-.26,.25],P:[-.24,.19]};
 // el cronómetro, a la izquierda del aparato
 CRG.position.set(-.280,0,.045);CRG.rotation.y=.16;CRG.updateMatrixWorld(true);hilos();alim();
-function layout(){box.classList.toggle('alto',TALL);LUN.sit(.52,-.32,-.12);MAR.sit(.53,-.05,-.50);PLM.sit(.37,.06,.30);wSync()}
+function layout(){box.classList.toggle('alto',TALL);wSync()}
 const KEYS={pup:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0+q.y-y0)}}},dbl:()=>[PUP.localToWorld(V3(-.018,.012,.004)),.34,-.22,.16]},bol:{tap:soltar,des:1,dbl:()=>[BOL.getWorldPosition(V3()),.26,-.25,.30]},cro:{dbl:()=>[CRG.localToWorld(V3(0,.052,.030)),.44,CRG.rotation.y-.10,.42]},sen:{dbl:()=>[MO.localToWorld(V3(-.030,.046,0)),.32,-.30,.42]},reg:{dbl:()=>[MO.localToWorld(V3(0,Y0+D.s-.030,.016)),.34,-.02,.05]}};
-tag(PB,'pup');tag(BB,'bol');tag(CRN.B,'cro');for(const [k,f] of[['mar',()=>{if(!S.r)soltar();else TEC.toca(CRN.T.mar)}],['par',paro],['cer',cero],['mea',()=>memo(-1)],['meb',()=>memo(1)],['fua',()=>func(-1)],['fub',()=>func(1)]]){tag(CRN.T[k].B,k);teclaV(k,f,'cro')}CRN.D.userData.k='cro';tag(SEN,'sen');tag(BAS,'reg');for(const [b,k,f] of[[LUN.B,'lun',()=>[LUN.g.position.clone().add(V3(0,.085,0)),.40,.02,.16]],[MAR.M,'mar_',()=>[MAR.g.position.clone().add(V3(-.05,.01,-.02)),.42,-.12,.62]],[PLM.P,'plu',()=>[PLM.g.position.clone(),.30,-.10,.75]]]){tag(b,k);KEYS[k]={dbl:f}}
+tag(PB,'pup');tag(BB,'bol');tag(CRN.B,'cro');for(const [k,f] of[['mar',()=>{if(!S.r)soltar();else TEC.toca(CRN.T.mar)}],['par',paro],['cer',cero],['mea',()=>memo(-1)],['meb',()=>memo(1)],['fua',()=>func(-1)],['fub',()=>func(1)]]){tag(CRN.T[k].B,k);teclaV(k,f,'cro')}CRN.D.userData.k='cro';tag(SEN,'sen');tag(BAS,'reg');tag(BLO.B,'blo');
+// la libreta, a la derecha; si la ventana es tan estrecha que ahí no cabe, más atrás y más pequeña
+cabeH(BLO,t=>{const L=[],f=(z,k,a,b)=>{for(let x=a;x>b;x-=.015)L.push([x,z,-.18,k])};if(!t)f(-.10,1.2,.50,.35);for(const k of[1,.85,.72,.64])f(-.16,k,.50,.20);for(const k of[.85,.64])f(-.45,k,.42,-.12);return L},{gr:MO,ev:[[-.104,0,-.095,.146,.065,.095],[-.03,0,-.03,.03,1.14,.03]]});
+KEYS.blo={dbl:()=>BLO.vista()};
 const HLG={pup:[PB]};
 // el encuadre es el mismo con cualquier distancia: lo decide la columna, que no se mueve
 for(const g of[PUP,BOL,LIM.B.g,LAL.B.g])g.userData.noFit=true;

@@ -65,14 +65,16 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)
 const VW={S:[-.17,.22],T:[-.22,.24],P:[-.15,.18]};
 // en el móvil en vertical, el paño va delante y los recuadros, en la pared, a la derecha del dinamómetro: así el montaje llena la altura
 function layout(){const t=TALL;tiende(t?.066:.264,t?.168:.036,t?-.05:-.035);CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?1.42:-.10;CAL_T.position.set(t?-.112:.232,.0004,t?.262:-.108);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);
- // en el móvil de pie los recuadros taparían el bloc: solo queda el barco, a la izquierda
- BLO.g.visible=LAP.g.visible=!t;BLO.sit(.60,-.50,-.05);BAR.sit(...t?[-.205,-.50,.40]:[.345,-.375,.30]);LAP.sit(.66,-.33,.30);D.lay=1;CM.sync();if(D.h)wSync()}
+ D.lay=1;CM.sync();if(D.h)wSync()}
 // la probeta con su portapesas pide mucha más altura que el vaso: en la primera parte la vista está más cerca. Al cambiar de parte se acerca o se aleja despacio, si nadie la ha movido
 const encuadra=()=>{if(touched||!DESK.ready)return;DESK.pts=null;DESK.res=null;const v=fitV0();flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 // a través del vidrio también se coge lo que cuelga
 const dentroV=r=>h=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.k<4?D.z:D.z+hPila(enP2())/2,0))<r?lleva(h):null;
 const KEYS={arm:{grab:lleva,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:lleva,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:h=>D.k<4?dentroV(.018)(h):null,dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:h=>D.k===4?dentroV(.022)(h):null,dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:h=>D.k===4?lleva(h):null,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
-for(const b of[BLO.B,BAR.C,LAP.B])tag(b,'blo');KEYS.blo={dbl:()=>BLO.vista()};
+tag(BLO.B,'blo');
+// la libreta, a la derecha; en el móvil de pie ahí la taparían los recuadros, y va a la izquierda, más pequeña
+cabeH(BLO,t=>t?Array.from({length:12},(_,i)=>[-.205+i*.01,-.52,.02,.64]):[[.60,-.50,-.05]]);
+KEYS.blo={dbl:()=>BLO.vista()};
 for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:h=>i===D.k?lleva(h):null,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
 for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
 tag(AR,'arm');tag(DIN.B,'din');tag(DIN.S,'din');tag(PB,'por');for(const h of HILA)tag(h.B,'arm');
