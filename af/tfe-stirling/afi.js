@@ -13,7 +13,7 @@ const E0m=((BAKE.E0[0]+BAKE.E0[1]+BAKE.E0[2])/3),BR={
  goma:mat('#1d1e20',.50,0,{grain:.000010,gs:.0060,cloud:.16,scr:.10,dust:.035,id:'gma',frag:'{float s=texture2D(tN,vec2(vOP.x*52.,.4)).a-.5;diffuseColor.rgb*=1.+s*.20;}'}),
  ace:mat('#b4b1ab',.25,.95,{cloud:.12,scr:.10,dust:.01,id:'bra'}),
  osc:mat('#5d5548',.42,.80,{cloud:.35,scr:.15,id:'bro'}),
- hil:mat('#a9a7a2',.24,.94,{cloud:.10,id:'brh'}),rem:mat('#56534f',.36,.80,{cloud:.15,scr:.12,id:'brr'}),
+ hil:mat('#86817a',.31,.94,{cloud:.14,id:'brh'}),rem:mat('#56534f',.36,.80,{cloud:.15,scr:.12,id:'brr'}),
  ngr:null,ngv:mat('#17171a',.38,.10,{cloud:.10,id:'ngv'}),
  nyl:mat('#e9e8e2',.44,0,{cloud:.06,dust:.02,id:'nyl'}),
  col:mat('#7d6a3c',.35,0,{id:'cola'}),
@@ -30,6 +30,8 @@ const acaMec=()=>{
  // el plato: acero pulido, con cercos de alcohol y algo tostado cerca del mechero
  BR.ple=ACT('ple','#d6d1c6',.12,.05,.92,.25,{frag:`{vec2 q=(vOP.xz-vec2(${(AX+.1440).toFixed(4)},${ZC.toFixed(4)}))*1000.;float d=length(q),n=texture2D(tN,q*.013+.2).g,m=texture2D(tN,q*.041+.6).g,c=smoothstep(.50,.60,n*.6+m*.4)*.55+smoothstep(.02,.0,abs(n*.6+m*.4-.54))*.35;c*=1.-smoothstep(23.,31.,d);float t=1.-smoothstep(12.,21.,d+(m-.5)*9.);diffuseColor.rgb*=mix(vec3(1.),vec3(.80,.70,.55),c)*mix(vec3(1.),vec3(.50,.41,.30),t*.75);roughnessFactor=min(.7,roughnessFactor+.13*c+.10*t);}`});
  BR.tos=ACT('tos','#75675a',.38,.08,.78,.45,Object.assign({},{head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+`{vec2 q=(vOP.xz-vec2(${(AX+.1440).toFixed(4)},${ZC.toFixed(4)}))*1000.;float n=texture2D(tN,q*.021+.3).g,m=texture2D(tN,q*.063).r,d=length(vec2(max(abs(q.x)-6.,0.),max(abs(q.y)-2.3,0.))),h=1.-smoothstep(.6,6.4,d+(n-.5)*4.4+(m-.5)*2.0);h*=step(.7,vON.y);diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.14,1.12,1.12),vec3(.72,.55,.40),smoothstep(.30,.72,n*.7+m*.3)),vec3(.030,.025,.022),h*.93);metalnessFactor*=1.-.9*h;roughnessFactor=mix(roughnessFactor,.92,h);}`}));
+// el cuerpo del mechero: cromado, dorado y pardo por el calor hacia arriba, con cercos
+BR.crq=copiaST(ST.cro,'#dcd8ce',{id:'crq',frag:`{float y=(vOP.y-${(HB+.0092).toFixed(4)})*1000.,a=atan(vOP.z-(${ZC.toFixed(4)}),vOP.x-(${(AX+.1440).toFixed(4)}))*.15915,n=texture2D(tN,vec2(a*2.,y*.017)).g,m=texture2D(tN,vec2(a*5.+.3,y*.040+.2)).r,t=smoothstep(3.,17.,y+(n-.5)*13.),c=smoothstep(.52,.66,n*.55+m*.45);diffuseColor.rgb*=mix(vec3(1.),vec3(.78,.62,.40),.80*t)*mix(vec3(1.),vec3(.60,.47,.33),c*(.25+.60*t));roughnessFactor=min(.6,roughnessFactor+.05*t+.12*c*t);}`});
 BR.lam=copiaST(BR.ace,'#8d8378',{id:'lam',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+'{float t=smoothstep(.0235,.0272,vOP.y-'+(HB+.0092).toFixed(4)+');diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.33,.40),t);roughnessFactor=mix(roughnessFactor,.55,t);}'});
 BR.mec=mat('#1b1713',.97,0,{dust:0,id:'mecha',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+'{float y=(vOP.y-'+(HB+.0092).toFixed(4)+')*1000.,n=tz(210.,.1).r,m=tz(90.,.5).g;float c=smoothstep(24.2,26.4,y+(m-.5)*2.);diffuseColor.rgb=mix(vec3(.10,.078,.060),diffuseColor.rgb*.62,c)*(.50+.9*n);float g=smoothstep(27.0,28.6,y+(m-.5)*1.6)*smoothstep(.40,.66,n*.6+m*.4);totalEmissiveRadiance+=uFL*vec3(1.,.17,.03)*g*.06;}'});};
 BR.fun=mat('#6b4c38',.30,0,{cloud:.12,scr:.12,grain:.000004,gs:.004,id:'fun',frag:'diffuseColor.rgb*=.90+.18*tz(31.,.2).g;'});
