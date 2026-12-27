@@ -14,4 +14,4 @@ const GR=new THREE.Group();SC.add(GR);const CRO=cronoA(GR,MX(0,0,0));
 /* ----- lo que se mueve ----- */
 paredSuave(.55,.075);mesaSuave();movil(SWI.c);mueven();const MOV=[FA.f.B,FC.f.B,FA.T.B,FC.T.B,FA.T.ter.B,FC.T.ter.B,FCO.B,FCO.P,FCO.Q,CUC.B,CUC.Q,PRO.B,HL_.B]; // MOV: lo que cambia de sitio en las animaciones
 /* ----- en la pared: la misma idea, a escala de la Tierra ----- */
-const PIZA=pizarraM(muroG(),dibTierra);
+const PIZA=pizarronM(muroG(),dibTierra);

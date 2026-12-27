@@ -184,4 +184,4 @@ for(const k of['S','T']){const L=LAY[k],W=VIA[k],B=new Body(SC),O=CAB[k]={B,g:[]
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(CIL,KV,KBO,CAL);
 /* ----- en la pared ----- */
-const GLO=globoM(muroG());
+const LMN=laminaOsc(muroG());

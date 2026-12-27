@@ -27,5 +27,5 @@ ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fó
 // el oscilador, la barrera y la botella, a la vista desde el principio
 {const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});
  ayLibre({sol:true,z:[zEsf(0,YC,0,RM,GO),zCil('y',.112,.356,.0180,0,0,GO),zCil('y',0,.216,.0625,0,0,GB),zCaja(b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z,g)]})}
-ayApa('glo','Globo de aire caliente',[GLO.B,GLO.C],'El aire caliente sube. Y toda masa de aire que sube se expande y se enfría, casi 10 °C por kilómetro si no recibe calor. Ese valor depende de <i>γ</i>, lo que se mide en esta práctica.');
+ayApa('lmn','Lámina del oscilador',[LMN.B,LMN.C],'Las letras de la fórmula, en un dibujo: <i>m</i> y <i>r</i> son del cilindro; <i>V</i> y <i>p</i>, del aire que hay debajo, y <i>T</i> es lo que tarda en subir y bajar una vez. A la derecha, el equilibrio de fuerzas del que sale <i>p</i>.');
 ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});

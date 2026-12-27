@@ -74,7 +74,7 @@ const enT=(x,y,z)=>V3(x,y,z).applyMatrix4(TOR.matrixWorld),enC=(x,y,z)=>hacia(mu
 const vMan=()=>[enC(-.040,.075,0),.42,yC(),.14],KEYS={bom:{dbl:()=>[enC(0,.100,0),.58,yC(),.14]},plu:{dbl:()=>AUGON?[enT(0,.268,0),.44,yT()+.08,.40]:[enT(0,.300,0),.58,yT()+.10,.24]},cab:{dbl:()=>[enT(0,.530,0),.42,yT()+.2,.12]},cbz:{dbl:()=>[enC(BO.c[0]/1000,BO.c[1]/1000-.003,.018),.27,yC()+.10,.12]},vas:{dbl:()=>[enT(0,.090,0),.46,yT()-.1,.18]},bot:{tap:marcha,dbl:vMan,des:1},red:{tap:()=>setOn(!S.on),dbl:vMan,des:1},
  // la lámina, de frente; en apaisado, algo a la derecha de los botones y por debajo del panel
  lam:{dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LAM.k,ap=a>1,d=Math.max(.40*k/2/t/(ap?.86:1),.53*k/2/(t*a)),c=LAM.cen();if(ap)c.y+=.030*k;return [c,d,0,0]}}};
-KEYS.par={tap(){PAR.toca();invalidate()},dbl:()=>[PAR.cen(),.76*PAR.g.scale.x,0,.06]};tocaM(PAR.g,'par');
+KEYS.par={tap(){PAR.toca();invalidate()},dbl:()=>[PAR.cen(),.88,0,.06]};tocaM(PAR.g,'par');
 mandoK('mT',BOM.T,{get:()=>S.T,set:setT,p:1,r:1},vMan);mandoK('mD',BOM.D,{get:()=>S.d,set:setD,p:1,r:5},vMan);
 tag(BOM.B,'bom');for(const q of[BOM.rotor,...BOM.rds,...BOM.jau])tag(q,'cbz');tag(BOM.K,'bot');tag(BOM.R.B,'red');BOM.R.z.userData.k='red';BOM.R.B.mov=false;for(const b of[PLU.S,PLU.S0,PLU.S1,PLU.A,PLU.E,PLU.P,PLU.N,PLU.K,PLU.B])tag(b,'plu');tag(CAB_.B,'cab');tag(LAM.B,'lam');tag(VAS.K,'vas');
 {const z=new THREE.Mesh(new THREE.CylinderGeometry(LU.rv,LU.rv,LU.hv,20,1).translate(0,LU.hv/2,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k:'vas',pick:true,noFit:true,noFis:true};TOR.add(z)}
@@ -94,7 +94,7 @@ const IC={go:'<svg width="12" height="13" viewBox="0 0 12 13" aria-hidden="true"
 mcActs([{go:true,h:()=>S.f===1?IC.st+'<span>Parar</span>':IC.go+'<span>Empezar</span>',on:marcha},{h:()=>IC.la+'<span>Lámina</span>',on:verLam}]);
 S=initState();
 new ResizeObserver(()=>{if(box.clientWidth>50&&cualL()!==LK&&typeof BAKE!=='undefined'&&BAKE.done){relayout();if(!touched)camReset()}}).observe(box);
-viste(PAR,{p:()=>[.40,.42],k:[1,.6],r:[.13,.3],li:()=>altosM(.14)});
+viste(PAR,{p:()=>[.54,.47],k:[1,1],r:[.16,.12],li:()=>altosM(.14)});
 //@@FILE ayu.js
 const API={AYU,PAR,BO,TIN,setOn,vMan,LM,LV,LU,GOT,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,setT,setD,marcha,setVel,verLam,paso,lee,inten,caudal,TOR,PLU,VAS,CAB_,BOM,LAM,GLA,HTU,HPL,HRE,HIL,ABA,VW,iIDF,TRE,SO:()=>SO,PS:()=>PS,avanza(t){for(let i=0;i<t/HF&&S.f===1;i++)fisica(HF)}};
 // el doble clic acerca la vista también al paraguas, que además responde a un toque (motor/core.js, KEYS[k].dcl)

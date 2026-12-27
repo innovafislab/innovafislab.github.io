@@ -26,11 +26,11 @@ function simSettle(){phys();const r=S.run,n=S.n,m=S.mo;S.run=false;S.mo=0;Object
 const vt=n=>String(n%10000).padStart(4,'0'),vs=t=>t<9.9995?t.toFixed(3):t.toFixed(2),visor_=()=>S.mo?vs(OS.te===1?OS.t-OS.t1:S.tb):vt(S.n); // lo que enseña la barrera
 // la aguja del barómetro tiembla si se le da un golpecito al cristal, como se hace antes de leerlo
 const BGO={t:9};const aguja=()=>{AGU.rotation.z=-baroAng(LAB.p0)+(BGO.t<2.2?.050*Math.exp(-BGO.t/.34)*Math.sin(BGO.t*27):0)};
-function paso(dt){if(dt<=0)return true;const mc=CM.paso(dt),gl=GLO.paso(dt);
+function paso(dt){if(dt<=0)return true;const mc=CM.paso(dt),la=LMN.paso(dt);
  // con el cilindro fuera del tubo solo siguen la bomba y el cronómetro
  if(CM.on||CM.u[0]>0){OS.bq+=(S.b-OS.bq)*Math.min(1,dt/.7);if(S.run)S.t+=dt;CIL.position.copy(lugar(CM.u[0]));if(QTO&&CM.u[0]>.40){QTO=false;CM.ME.va()}}
  else{OS.acc+=Math.min(dt,.12);let n=0;while(OS.acc>=HSIM&&n<400){simStep(HSIM);OS.acc-=HSIM;n++}if(n>=400)OS.acc=0;CIL.position.set(0,YV+OS.y,0)}
- mandos();CNT.set(visor_());CRO.set(S.t);CRO.paso(dt);if(BGO.t<2.3){BGO.t+=dt;aguja()}if(AUGON)augStep(dt);return mc||gl||!CM.on||S.run||CRO.hora||AUGON||BGO.t<2.3}
+ mandos();CNT.set(visor_());CRO.set(S.t);CRO.paso(dt);if(BGO.t<2.3){BGO.t+=dt;aguja()}if(AUGON)augStep(dt);return mc||la||!CM.on||S.run||CRO.hora||AUGON||BGO.t<2.3}
 const sig=()=>{mandos();mcSync();invalidate()};
 const GIR=2.5*2*Math.PI; // el tornillo da dos vueltas y media de cerrado a abierto
 function setU(u){u=cl(u,0,1);if(u===S.u)return;S.u=u;sig()}
@@ -67,7 +67,8 @@ const KEYS={val:{grab(){const a=onVal();if(a===null)return null;let l=a;return {
  bom:{grab(){const n=V3(0,1,0).transformDirection(KBO.g0.matrixWorld),o=KBO.g0.getWorldPosition(V3()),an=()=>{const p=planePt(n,o);if(!p)return null;KBO.g0.worldToLocal(p);return Math.atan2(p.x,p.z)};let l=an(),v=S.b;if(l===null)return null;return {move(){const b=an();if(b===null)return;const d=Math.atan2(Math.sin(b-l),Math.cos(b-l));l=b;v=cl(v-d/GBO,0,1);setB(v)},end(){}}},tap(){bomba()},dbl:()=>[GP.position.clone().add(V3(0,.04,0)),.40,.05,.55],des:1},
  cero:{tap(){cero()},dbl:()=>vBar(),des:1},modo:{tap(){setMo(S.mo+1)},dbl:()=>vBar(),des:1},
  tub:{dbl:()=>CM.on?false:[V3(0,YV+.004,0).applyMatrix4(GO.matrixWorld),.34,-.10,.30]},fra:{dbl:()=>[V3(0,.085,0).applyMatrix4(GO.matrixWorld),.50,-.05,.28]},bar:{dbl:()=>vBar()},baro:{tap(){BGO.t=0;if(typeof SON==='object')SON.golpe('vidrio',{v:.06,r:.72,fc:1800,pos:BAH.getWorldPosition(V3())});invalidate()},dbl:()=>[BAH.getWorldPosition(V3()),.46,0,.04],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:()=>vCr(),des:1},...CM.keys,bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
-KEYS.glo={tap(){GLO.toca();invalidate()},dbl:()=>[GLO.cen(),.70*GLO.g.scale.x,0,.06]};tocaM(GLO.g,'glo');
+// de cerca, la lámina cabe entera; en apaisado, a la derecha de las lecturas ampliadas
+KEYS.lmn={tap(){LMN.toca();invalidate()},dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LMN.g.scale.x,d=Math.max(.37*k/2/t,.245*k/(2*t*a)),c=LMN.cen();return [c,d,0,.04]}};tocaM(LMN.g,'lmn');
 tag(CI,'tub');tag(BAR,'bar');tag(KV.B,'val');tag(BOT,'bot');tag(LLA.B,'bot');tag(BRO,'baro');tag(AGB,'baro');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(BOM,'bom');tag(KBO.B,'bom');for(const k of['cero','modo']){tag(GCT[k].B,k);GCT[k].z.userData.k=k}zonaV(GB,'bot',RBO+.001,0,.200);zonaV(GO,'fra',RM,0,.125);
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},()=>vCr());for(const b of[...CRO.bt.map(q=>q.B),GCT.cero.B,GCT.modo.B])b.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 {const z=(par,g,k,m)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)};z(GO,new THREE.CylinderGeometry(.0090,.0090,.135,14,1),'tub',MX(0,YV+.012,0));z(GB,new THREE.CylinderGeometry(.0110,.0110,.0260,14,1),'val',ladoZ(0,YBO,.1360))} // zonas algo mayores que la pieza, para cogerla con facilidad
@@ -99,8 +100,9 @@ mcSl(()=>CM.on?CM.sl():{l:()=>'Válvula',n:'Válvula de la botella',a:0,b:1,s:.0
 mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',on:crono,off:()=>CM.on&&!S.run},{h:()=>CM.on?IB+'<span class="lg">Ver el montaje</span><span class="sm">Montaje</span>':'<span>Medir <i>d</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
 const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
 mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);zoomTo('bar',...vBar())}}]);
-viste(GLO,{p:()=>LK()==='T'?[.16,.52]:[[.38,.46],[-.44,.44,.04]],k:[1,.52],r:[.13,.3],li:()=>altosM(.14)});
+// la lámina, a su tamaño: a la izquierda del barómetro o, si no hay sitio, a la derecha del montaje. Por delante solo pueden quedar el tubo de goma o la punta de una varilla. Si no cabe, algo menor
+viste(LMN,{p:()=>LK()==='T'?[.17,.52]:[[-.45,.42],[.42,.36,.012]],k:[1,.72],r:[.17,.3],yb:-.008,li:()=>{if(LK()==='T')return altosM(.14);const o=GO.position,b=GB.position;return [...BODIES.filter(q=>{for(let g=q.g;g;g=g.parent)if(g===GBA)return true;return false}),[[o.x-.080,0,o.z-.110],[o.x+.080,.330,o.z+.030]],[[o.x+.138,0,o.z-.112],[o.x+.162,.360,o.z-.092]],[[b.x-RBO,0,b.z-RBO],[b.x+RBO,.200,b.z+RBO]]]}});
 //@@FILE ayu.js
-const API={AYU,GLO,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
+const API={AYU,LMN,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({glo:1,val:0,baro:1,cro:1,bom:h=>h.object.parent===BOM.g});
+dclPon({lmn:1,val:0,baro:1,cro:1,bom:h=>h.object.parent===BOM.g});
