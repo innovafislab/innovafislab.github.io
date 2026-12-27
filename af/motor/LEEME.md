@@ -198,7 +198,7 @@ El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad�
 
 | Archivo | Qué es | Práctica de ejemplo |
 |---|---|---|
-| `gen.js` | generador de funciones digital, con sus cuatro botones, su mando y sus bornes. El de `af/mod` es otro (`af/mod/gen_n.js`), el de Física Aplicada a la Ingeniería | `af/fai-cue` |
+| `gen.js` | generador de funciones digital, con sus cuatro botones, su mando y sus bornes. El de `af/mod` y `af/fai-cue` es otro (`af/mod/gen_n.js`), el de Física Aplicada a la Ingeniería | `af/fai-rlc` |
 | `acu.js` | amplificador de baja frecuencia y contador digital | `af/vib` |
 | `caja.js` | caja azul de sobremesa, con la quinta parte de triángulos | `af/vib` |
 | `polea.js` | polea con su pinza (la de `af/mod` es la de `fai_vib.js`) | |

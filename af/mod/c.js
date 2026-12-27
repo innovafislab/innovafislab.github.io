@@ -1,10 +1,11 @@
 /* ================= estado y física ================= */
-const G=9.8,MAS=.0200,FMN=1,FMX=120,RXM=Math.round((XV2-X00)*1000); // masa que cuelga (kg), recorrido de la frecuencia (Hz) y lo más que se acerca a la polea el cero de la cinta (mm)
+// LAF: los valores de Física Aplicada a la Ingeniería, que hace la práctica con este mismo montaje (af/fai-cue/a.js). Aquí no hay
+const LFA=typeof LAF==='object'?LAF:null,G=LFA?LFA.g:9.8,MAS=.0200,FMN=1,FMX=120,RXM=Math.round((XV2-X00)*1000); // masa que cuelga (kg), recorrido de la frecuencia (Hz) y lo más que se acerca a la polea el cero de la cinta (mm)
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: densidad lineal de la cuerda (kg/m), rozamiento de la polea y anchura de las resonancias (Hz)
-function newLab(){return {mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.34+rnd()*.05}}
+function newLab(){return LFA?LFA.lab:{mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.34+rnd()*.05}}
 let LAB=newLab();const SESV=5;
 // Al abrir, la cuerda, de unos 64 cm, vibra con dos husos, cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
-const initState=()=>{const x=-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/L+.3)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
+const initState=()=>{const x=LFA&&LFA.x||-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/L+.3)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
 let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),C:new Float32Array(N0+1),Y:new Float32Array(N0+1),Z:new Float32Array(N0+1),t:0,ph:0,x:S.x,mx:0,qt:0,en:0};
 const cel=()=>Math.sqrt(MAS*G*LAB.p/LAB.mu),arm=n=>n*cel()/(2*(XP-S.x));
 // Las cuatro formas de la señal, todas con la misma altura, como suma de senos: [orden, amplitud, fase]
@@ -44,7 +45,7 @@ function boton(i){D['b'+i]=performance.now();setTimeout(()=>{wSync();invalidate(
 function red(v){if(S.on===v)return;S.on=v;if(v)S.dg=-1;reA();wSync();sig()}
 function applyState(){CTA.ext(0);CM.sync();reA();D.A.set(AT);D.C.set(CT);D.x=S.x;wSync();invalidate()}
 function reinicio(){S=initState();applyState();D.qt=.1;mcSync()}
-function sesLoad(s,x,f){if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.w<.4))return;LAB={mu:+x.mu,p:+x.p,w:+x.w};const e=(k,a,b,d)=>Math.round(f(k,a,b,d));S={x:f('x',XV1,XV2,-.340),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:e('a',0,100,85),dg:e('dg',-1,4,0),du:e('du',0,4,0),on:e('on',0,1,1),wv:e('wv',0,3,0),rx:f('rx',0,RXM),W:0}}
+function sesLoad(s,x,f){if(LFA){if(x.c!==LAB.c)return}else{if(!(x.mu>.6e-3&&x.mu<.8e-3&&x.p>.98&&x.p<=1&&x.w>.3&&x.w<.4))return;LAB={mu:+x.mu,p:+x.p,w:+x.w}}const e=(k,a,b,d)=>Math.round(f(k,a,b,d));S={x:f('x',XV1,XV2,-.340),f:Math.round(f('f',FMN,FMX,20)*10)/10,a:e('a',0,100,85),dg:e('dg',-1,4,0),du:e('du',0,4,0),on:e('on',0,1,1),wv:e('wv',0,3,0),rx:f('rx',0,RXM),W:0}}
 
 /* ================= la longitud de la cuerda, con la cinta métrica ================= */
 // Se mira desde arriba: el vástago, por un lado, y el eje de la polea, por el otro. Mientras se mide, el generador está apagado, para que la cuerda no se mueva; al cerrar vuelve a encenderse, si lo estaba
