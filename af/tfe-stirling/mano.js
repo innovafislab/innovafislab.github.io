@@ -32,7 +32,7 @@ let QMO=-1,ESPE=0,TSO=0;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo==
  const v=(z?1:-1.12)*dt;let m=cl(D.mo+v,0,TMO.f);ponMano(m);for(let k=0;k<7&&m!==z&&!(MBA.G.visible&&seVeMano(m));k++){m=cl(m+Math.max(-.045,Math.min(.045,v*1.5)),0,TMO.f);ponMano(m)}
  D.mo=QMO=m;saltaUi(m!==z);
  // el roce de la rosca, mientras los dedos giran un tornillo
- if(typeof SON==='object')[[TTD,1],[TTI,-1]].forEach(([L,x])=>{if(L.some(([p,q])=>m>p&&m<q)&&(TSO+=dt)>.07){TSO=0;SON.rosca(enG(PAX+x*XTR,HB+.008,PAZ+ZTR))}});
+ if(typeof SON==='object')[[TTD,1],[TTI,-1]].forEach(([L,x])=>{if(L.some(([p,q])=>m>p&&m<q)&&(TSO+=dt)>.075){TSO=0;SON.roce({f:[['bandpass',900+300*Math.random(),1.1]],v:.040,a:.012,d:.055,p:enG(PAX+x*XTR,HB+.008,PAZ+ZTR)})}});
  return true}
 // sin la mano: el montaje, ya como tiene que estar
 function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ESPE=0;ponMano(D.mo);saltaUi(false)}

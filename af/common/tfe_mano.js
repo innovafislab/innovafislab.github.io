@@ -72,9 +72,13 @@ mU=smoothstep(.46,.30,W.b);vec3 N=normal,Q=relN(N,-vViewPosition,vUU,s);
 // la luz que entra en la piel sale repartida: el rojo apenas nota las arrugas; el azul, del todo
 vec3 e0=textureLod(tEC,alMundo(N),5.5).rgb,k=vec3(textureLod(tEC,alMundo(normalize(mix(N,Q,.45))),5.5).r,textureLod(tEC,alMundo(normalize(mix(N,Q,.75))),5.5).g,textureLod(tEC,alMundo(Q),5.5).b);
 IR.rgb=mix(IR.rgb,vIs.rgb,vec3(.62,.34,.22)*(1.-.6*mU));IR.rgb*=clamp((k+.06)/(e0+.06),.45,1.7);
+// de muy cerca, el grano de la piel, que en la imagen no cabe
+float w=clamp((.00016/gW-.5)/1.5,0.,1.)*(1.-mU);if(w>0.){vec3 g=grd(70.,.1);Q=incl(Q,g.yz*.000020*w);A*=1.+(g.x-.5)*.10*w;}
 normal=Q;roughnessFactor=W.b;diffuseColor.rgb=A;}`,
    // el brillo de la piel son dos: el de la grasa y otro más ancho; el de la uña, uno solo y limpio
-   rad:`{float r2=min(1.,r*1.75);vec3 c=textureLod(tEC,mix(Rv,alMundo(normal),r2*r2),clamp(7.43+2.*log2(r2),0.,6.)).rgb*envMapIntensity;radiance=mix(radiance,c,.30*(1.-mU));F0=vec3(mix(.036,.050,mU));}`})),
+   rad:`{float r2=min(1.,r*1.75);vec3 c=textureLod(tEC,mix(Rv,alMundo(normal),r2*r2),clamp(7.43+2.*log2(r2),0.,6.)).rgb*envMapIntensity;radiance=mix(radiance,c,.30*(1.-mU));F0=vec3(mix(.036,.058,mU));
+// en la uña se reflejan los tubos del techo: dos tiras a 2,3 m sobre la mesa
+if(mU>.01&&Rv.y>.15){vec2 q=vWP.xz+Rv.xz*((2.3-vWP.y)/Rv.y),a=abs(q-vec2(-.50,1.10))-vec2(.80,.15),b=abs(q-vec2(-.50,.35))-vec2(.80,.15);float e=.05+1.1*r;radiance+=mU*(smoothstep(e,-e,max(a.x,a.y))+.8*smoothstep(e,-e,max(b.x,b.y)))*vec3(8.6,8.5,8.2);}}`})),
   // el jersey: punto de canalé, fino
   MJ=luzL(mat((typeof SCN!=='undefined'&&SCN.jer)||'#2e3648',.95,0,{uv:1,id:'mbaj',nocast:true,uniforms:U,vhead:VHU,vert:VSK,head:REL,frag:`{trama(uMa);float s=vUU.y,w=clamp((.0011/gW-.5)/1.5,0.,1.),w2=clamp((.00042/gW-.5)/1.5,0.,1.),x=vUU.x*140.,q=abs(fract(x*.5)-.5)*2.,ri=smoothstep(.96,.42,q),cx=abs(fract(x)-.5),yy=s/.00130+cx*1.5,st=1.-abs(fract(yy)-.5)*2.,bo=smoothstep(.5,.36,cx);
 diffuseColor.rgb*=mix(1.,mix(.55,1.05,ri),mix(.7,1.,w))*mix(1.,.80+.26*st*bo,w2);if(w2>0.){float h=fract(sin(dot(vec2(floor(x),floor(yy)),vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=1.+(h-.5)*.20*w2;}

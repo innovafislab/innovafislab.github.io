@@ -136,10 +136,10 @@ const XBO=[AX+.0520,AX+.1395],YBO=AY+.0264; // bocas: posición; altura de la qu
 /* ================= mechero de alcohol, dentro de su chimenea ================= */
 const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290; // centro; altura en la que se apoya; altura de la que sale la llama
 acaMec();{const B=MOT,m=MX(XBQ,0,ZC);B.push(m);
- B.add(lathe([[0,YU+.0001],[.0286,YU+.0001],[.0290,YU+.0006],[.0290,HB+.0084],[.0310,HB+.0086],[.0322,HB+.0092],[.0322,HB+.0104],[.0312,HB+.0109],[.0268,HB+.0109],[.0262,HB+.0092],[0,HB+.0092]],.0005,48,{cell:.012,fs:1}),ST.cro).add(ring(.0291,.0327,HB+.0083,HB+.0090,.0003,56),M.gom);
+ B.add(lathe([[0,YU+.0001],[.0286,YU+.0001],[.0290,YU+.0006],[.0290,HB+.0084],[.0310,HB+.0086],[.0322,HB+.0092],[.0322,HB+.0104],[.0312,HB+.0109],[.0268,HB+.0109],[.0262,HB+.0092],[0,HB+.0092]],.0005,48,{cell:.006,fs:1}),BR.ple).add(ring(.0291,.0327,HB+.0083,HB+.0090,.0003,56),M.gom);
  B.push(MX(0,YBQ,0));B.add(lathe([[0,.0002],[.0156,.0002],[.0162,.0008],[.0156,.0018],[.0136,.0024],[.0124,.0034],[.0126,.0052],[.0131,.0078],[.0131,.0096],[.0120,.0106],[.0120,.0124],[.0131,.0134],[.0132,.0168],[.0128,.0186],[.0112,.0197],[0,.0197]],.0009,40,{cell:.007,fs:2}),ST.cro);
  // capuchón de latón tostado, con la mecha plana entre dos láminas
- B.add(lathe([[.0114,.0180],[.0124,.0184],[.0127,.0192],[.0127,.0208],[.0121,.0222],[.0106,.0232],[.0070,.0237],[0,.0238]],.0010,52,{cell:.0016,fs:3}),BR.tos);
+ B.add(lathe([[.0116,.0177],[.0126,.0179],[.0129,.0184],[.0129,.0193],[.0126,.0196],[.0126,.0217],[.0121,.0229],[.0108,.0235],[.0060,.0237],[0,.0238]],.0006,60,{cell:.0014,fs:3}),BR.tos);
  for(const z of[-1,1])B.add(rbox(.0124,.0046,.0005,.0002,.0014),BR.lam,MX(0,.0246,z*.00235));for(const x of[-1,1])B.add(rbox(.0005,.0036,.0047,.0002,.0014),BR.lam,MX(x*.00600,.0241,0));
  // la mecha: cinta de algodón trenzado, carbonizada y deshilachada por arriba
  {const P=[],N=[],U=[],I=[],nx=44,L=[],hh=(x,z)=>.0283+.0007*Math.sin(x*900+z*400)+.0005*Math.sin(x*2300+1.7)-.0009*Math.pow(Math.abs(x)/.0055,4)-.0005*Math.pow(Math.abs(z)/.0016,2);
@@ -149,7 +149,7 @@ acaMec();{const B=MOT,m=MX(XBQ,0,ZC);B.push(m);
   strip(nx,S.length,I);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();L.push(geo(P,[...g.attributes.normal.array],I,U));
   for(let i=0;i<34;i++){const x=(rnd()-.5)*.0104,z=(rnd()-.5)*.0028,l=.0005+.0007*rnd(),g=.00018+.00020*rnd(),k=new THREE.CylinderGeometry(g*.3,g,l,4,1,true).translate(0,l/2,0).applyMatrix4(MX(x,hh(x,z)-.0005,z,(rnd()-.5)*1.5,0,(rnd()-.5)*1.7));L.push(k)}B.add(juntaG(L),BR.mec)}
  // ruedecilla que sube y baja la mecha
- B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),M.ste,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0392],[.0074,.0392],[.0079,.0397],[.0079,.0406],[.0074,.0411],[0,.0411]],.0003,48,{mod:KN(30,.03),r0:.0078}),M.nik,mul(MX(0,.0118,0),AXX));
+ B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),BR.lat,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0385],[.0066,.0385],[.0070,.0388],[.0074,.0388],[.0080,.0392],[.0080,.0407],[.0074,.0411],[.0070,.0411],[.0066,.0408],[0,.0408]],.0002,176,{mod:KN(44,.055),r0:.0078,cell:.0024}),BR.tue,mul(MX(0,.0118,0),AXX));
  B.pop();B.pop();}
 const CHI=[]; // las mallas de la chimenea
 {// chimenea: tubo de vidrio cortado en bisel, con una muesca para el eje de la ruedecilla y otra para que entre el aire
@@ -166,12 +166,12 @@ const uHO={value:1};{const hol=(f,side)=>conU(wetMat({side,depthWrite:false,blen
  // en el tubo: x, a lo largo; t, alrededor (0, arriba)
  const ft='float x=vL.x*1000.,t=atan(vL.z,vL.y),b=.5-.5*cos(t);vec2 q=vec2(x/92.,t*.15915);float n=texture2D(tN,q).g,m=texture2D(tN,q*3.+.37).g,r=texture2D(tN,q*vec2(2.,2.)+.11).r;float g=smoothstep(106.,133.,x+(n-.5)*22.+(m-.5)*7.+b*6.)*(1.-smoothstep(145.,160.,x+(n-.5)*20.+(m-.5)*6.-b*2.));'+
   // lo que ha saltado o se ha llevado un paño, y lo que quema la llama justo encima de ella
-  'float w=smoothstep(.59,.625,m*.75+n*.25+(r-.5)*.16)*smoothstep(.30,.70,b),y=length(vec2((x-144.)/10.,(3.1416-abs(t))*17./8.5));g*=1.-.86*w;g*=1.-.55*(1.-smoothstep(.45,1.25,y+.8*(m-.5)));a=min(pow(g,.78)*(.93+.35*(m-.5)+.10*(r-.5)),.95);k=mix(vec3(.36,.22,.11),vec3(.060,.048,.043),smoothstep(.12,.60,a));';
+  'float w=smoothstep(.59,.625,m*.75+n*.25+(r-.5)*.16)*smoothstep(.30,.70,b),y=length(vec2((x-144.)/10.,(3.1416-abs(t))*17./8.5));g*=1.-.95*w;g*=1.-.55*(1.-smoothstep(.45,1.25,y+.8*(m-.5)));a=min(pow(g,.80)*(.97+.35*(m-.5)+.10*(r-.5)),.97);k=mix(vec3(.30,.17,.075),vec3(.040,.032,.028),smoothstep(.20,.80,a));';
  const F=[[.0170,.1040],[.0170,.1440],[.0166,.1500],[.0150,.1560],[.0118,.1606],[.0070,.1634],[.0030,.1641]],x=XBO[1]-AX,G=juntaG([lathe(F.map(q=>[q[0]+.00006,q[1]+.00004]),.0030,48,{cell:.2,fs:2}).applyMatrix4(AXX)]),C=lathe([[.0065,.0157],[.0051,.0174],[.0036,.0194],[.0031,.0211],[.0032,.0225]],.0013,28,{cell:.05,fs:2}).applyMatrix4(MX(x,0,0)),fc='float h=(vL.y-.0156)/.0074,n=texture2D(tN,vec2(atan(vL.z,vL.x-'+x.toFixed(4)+')*.15915,h*.12)).g;a=clamp((1.-.80*h)*(.70+.7*n),0.,.93);k=mix(vec3(.36,.22,.11),vec3(.060,.048,.043),smoothstep(.12,.60,a));';
  const pon=(g,f,x0,o1,o2)=>[[THREE.BackSide,o1],[THREE.FrontSide,o2]].forEach(([l,o])=>{wetMesh(GM,g,hol(f,l),o).position.set(x0,AY,ZC)});pon(G,ft,AX,.6,9.4);pon(C,fc,AX,.6,9.4);
  // en la chimenea: motas en la parte alta y una banda a media altura
  const R=.0243,V=[],N=[],I=[],yT=b=>HB+.0565+.0310*(Math.cos(b)*.5+.5);for(let i=0;i<=64;i++){const b=i/32*Math.PI,c=Math.cos(b),s=Math.sin(b);V.push(R*c,HB+.0300-AY,R*s,R*c,yT(b)-AY,R*s);N.push(c,0,s,c,0,s);if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
- pon(geo(V,N,I),'float t=atan(vL.z,vL.x),y=(vL.y+'+(AY-HB).toFixed(4)+')*1000.,c=.5+.5*cos(t),T=57.+31.*c;vec2 q=vec2(t*.15915,y/152.);float s=texture2D(tN,q*4.).r*.60+texture2D(tN,q*7.+.4).r*.40,u=texture2D(tN,q*2.+.2).g,z=pow(c,2.)*smoothstep(46.,74.,y)*(.6+.4*smoothstep(T-24.,T-4.,y)),v=(1.-smoothstep(.5,4.,abs(y-45.-6.*(u-.5))))*.80*(1.-.75*c);float e=max(z,v),h=.80-.24*e*(.75+.5*u);a=smoothstep(h,h+.05,s)*step(.04,e)*.88;k=vec3(.085,.068,.058);',XBQ,.2,14.5)}
+ pon(geo(V,N,I),'float t=atan(vL.z,vL.x),y=(vL.y+'+(AY-HB).toFixed(4)+')*1000.,c=.5+.5*cos(t),T=57.+31.*c;vec2 q=vec2(t*.15915,y/152.);float s=texture2D(tN,q*4.).r*.60+texture2D(tN,q*7.+.4).r*.40,u=texture2D(tN,q*2.+.2).g,z=pow(c,2.)*smoothstep(46.,74.,y)*(.6+.4*smoothstep(T-24.,T-4.,y)),v=(1.-smoothstep(.3,3.4,abs(y-45.-6.*(u-.5))))*smoothstep(.45,.60,u)*1.05*(1.-.75*c);float e=max(z,v),h=.80-.24*e*(.75+.5*u);a=smoothstep(h,h+.05,s)*step(.04,e)*.88;k=vec3(.085,.068,.058);',XBQ,.2,14.5)}
 /* ----- la llama: sale de la mecha, se abre bajo el tubo y lo lame. uT: su tiempo; uA: cuánto arde ----- */
 const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uT:{value:0},uA:{value:1},tN:{value:NOISE}},vertexShader:'varying vec2 vP;void main(){vP=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.),u=modelViewMatrix*vec4(0.,1.,0.,0.);vec3 y=normalize(u.xyz),x=normalize(cross(y,vec3(0.,0.,1.)));c.xyz+=x*position.x+y*position.y;gl_Position=projectionMatrix*c;}',
  fragmentShader:`varying vec2 vP;uniform float uT,uA;uniform sampler2D tN;float ns(vec2 p){return texture2D(tN,p).r*.6+texture2D(tN,p*2.03+.37).r*.4;}
@@ -182,9 +182,9 @@ void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=2
  // abajo, violeta y casi transparente; hacia arriba, una lengua melocotón, sin borde, que se mueve de un lado a otro
  float vi=b*(.62-.44*smoothstep(.10,.80,h))+.30*smoothstep(0.,.22,e)*(1.-smoothstep(.22,.60,e))*smoothstep(-.12,.06,h)*(1.-smoothstep(.25,.85,h));
  float cx=2.4*sin(t*1.7+1.)+4.4*(ns(vec2(t*.21,.8))-.5),q=(x-cx*smoothstep(.05,.8,h))/(2.3+5.4*hh*hh),l=exp(-q*q)*smoothstep(.12,.74,h+.22*(f-.5))*b*(.78+.50*f);
- vec3 c=vec3(.30,.25,.68)*vi*.66+vec3(1.,.45,.24)*l*.80+vec3(1.,.76,.55)*l*l*.66;
+ vec3 c=vec3(.30,.25,.68)*vi*.66+vec3(1.,.42,.19)*l*.84+vec3(1.,.66,.34)*l*l*.42;
  // donde toca el vidrio se aplasta contra él
- float k=smoothstep(.76,.97,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(14.,3.5,abs(p.x-s*.5));c+=vec3(1.,.50,.27)*k*.34*(.55+.7*f)*b;
+ float k=smoothstep(.76,.97,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(14.,3.5,abs(p.x-s*.5));c+=vec3(1.,.44,.20)*k*.26*(.55+.7*f)*b;
  // tapa en parte lo que tiene detrás: si solo sumara luz, delante de algo blanco no se vería
  c=min(c*uA*1.05,vec3(1.));gl_FragColor=vec4(c,.62*max(c.r,max(c.g,c.b)));}`});
 const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GM.add(LLG);LLG.position.set(XBQ,YME-.0015,ZC);
