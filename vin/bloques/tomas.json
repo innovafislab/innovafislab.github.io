@@ -1,0 +1,108 @@
+[
+ {
+  "o": "/tmp/mac/fisica.png",
+  "a": "app-fis-rueda-maxwell.html",
+  "v": [
+   45.8,
+   10.9,
+   0.42,
+   0.022,
+   0.533,
+   0.118
+  ],
+  "fov": 30,
+  "R": 0.003,
+  "f": 0.39,
+  "js": "A.SC.traverse(q=>{const u=q.material&&q.material.uniforms;if(u&&u.uPw)u.uPw.value=0});A.CAL_T.visible=false;A.CRG.visible=false;A.soltar();for(let i=0;i<9000&&A.D.d<.300;i++)A.paso(.005);for(let i=0;i<200;i++)A.manos&&A.manos(.005);",
+  "bloque": "fisica",
+  "n": 320
+ },
+ {
+  "o": "/tmp/mac/termo.png",
+  "a": "app-tfe-motor-stirling.html",
+  "v": [
+   23,
+   7,
+   0.305,
+   0.03,
+   0.134,
+   0.165
+  ],
+  "fov": 30,
+  "R": 0.0035,
+  "f": 0.28,
+  "js": "for(let i=0;i<207;i++)A.paso(.02);",
+  "bloque": "termo",
+  "n": 512,
+  "kg": [
+   0.16,
+   1
+  ]
+ },
+ {
+  "o": "/tmp/mac/electromagnetismo.png",
+  "a": "app-emo-histeresis.html",
+  "v": [
+   -25,
+   6,
+   0.255,
+   -0.006,
+   0.083,
+   0.112
+  ],
+  "fov": 40,
+  "R": 0.003,
+  "f": 0.215,
+  "js": "",
+  "bloque": "electromagnetismo",
+  "n": 384,
+  "kg": [
+   0.16,
+   1
+  ]
+ },
+ {
+  "o": "/tmp/mac/faioi.png",
+  "a": "app-mec-giroscopo.html",
+  "v": [
+   -30,
+   8,
+   0.66,
+   -0.05,
+   0.206,
+   0
+  ],
+  "fov": 30,
+  "R": 0.0055,
+  "f": 0.64,
+  "js": "A.setPart(1);A.S().r=1;A.S().tr=.108;A.applyState();Object.assign(A.D,{e:5,T:6.43,k0:0,k1:0,w:58,a:.6,g:0,gt:0,c:1,ct:1,ph:-.36,pi:0});A.wSync();A.LUZ.todo();",
+  "bloque": "faioi",
+  "n": 320,
+  "kg": [
+   0.2,
+   1.06
+  ]
+ },
+ {
+  "o": "/tmp/mac/mecanica.png",
+  "a": "app-mec-momento-angular.html",
+  "v": [
+   -14,
+   31,
+   0.5,
+   0.006,
+   0.184,
+   0.032
+  ],
+  "fov": 30,
+  "R": 0.004,
+  "f": 0.41,
+  "js": "A.setF(62);A.soltar();for(let i=0;i<58;i++)A.paso(.02);{const B=new THREE.Box3(),C=new THREE.Vector3(),S=new THREE.Vector3(),L=[];A.SC.updateMatrixWorld(true);const m=g=>{B.setFromObject(g);B.getCenter(C);B.getSize(S)};for(const q of A.BODIES){const g=q.isObject3D?q:q.g||q.o;if(!g||!g.isObject3D)continue;m(g);if(C.x<-.2||(Math.abs(C.y)<.02&&C.z>0))L.push(g)}A.SC.traverse(g=>{if(!g.isMesh)return;m(g);if(Math.abs(C.y)<.002&&S.y<.002&&S.x>.2&&S.x<1)L.push(g)});L.forEach(g=>g.visible=false);A.BAKE.request()}",
+  "bloque": "mecanica",
+  "n": 320,
+  "kg": [
+   0.2,
+   1.06
+  ]
+ }
+]

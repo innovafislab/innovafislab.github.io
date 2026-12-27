@@ -1,9 +1,11 @@
 # Las imágenes de los bloques en la portada, por juegos, para poder ir y volver de uno a otro.
 #   python3 bloques.py ver                     qué imagen lleva ahora cada bloque
-#   python3 bloques.py guarda <juego>          guarda las de ahora en <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
-#   python3 bloques.py pone <juego> [bloque…]  las pone en index.html: todas, o solo las de los bloques que se digan (fisica, termo, faioi…)
+#   python3 bloques.py guarda <juego>          guarda las de ahora: <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
+#   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro
+#   python3 bloques.py foto <bloque> <foto> [k g]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>.webp y en su tarjeta. k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma
+#   python3 bloques.py limpia <bloque…>        la misma imagen, sin la fórmula
 # En index.html solo cambia el <div class="fig shot">…</div> de cada tarjeta; el orden, los textos y lo demás se quedan como estén.
-import json,os,re,shutil,sys
+import glob,json,os,re,shutil,sys
 W=os.environ.get('WEB','/home/claude/innovafislab.github.io')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/';P=W+'index.html'
 def trozos(s):
     o={}
@@ -12,6 +14,11 @@ def trozos(s):
         assert s[a:b].count('<div')==1,m.group(1);o[m.group(1)]=(a,b)
     return o
 def imgs(t):return list(dict.fromkeys(re.findall(r'src="([^"]+)"',t)))
+def cambia(s,D):
+    T=trozos(s);assert all(k in T for k in D),(list(D),list(T))
+    for k in sorted(D,key=lambda k:-T[k][0]):a,b=T[k];s=s[:a]+D[k]+s[b:]
+    open(P,'w',encoding='utf8').write(s)
+lee=lambda j:json.load(open(H+j+'.json',encoding='utf8'))
 def main(q,j=None,*L):
     s=open(P,encoding='utf8').read();T=trozos(s)
     if q=='ver':
@@ -22,10 +29,21 @@ def main(q,j=None,*L):
             for i in imgs(t):shutil.copy2(W+i,H+j+'/'+os.path.basename(i))
         json.dump(D,open(H+j+'.json','w',encoding='utf8'),ensure_ascii=False,indent=1);print('guardado',j,len(D),'bloques,',len(os.listdir(H+j)),'imágenes')
     elif q=='pone':
-        D=json.load(open(H+j+'.json',encoding='utf8'));L=L or [k for k in D if k in T];assert all(k in D and k in T for k in L),L
+        D=lee(j);O=[lee(os.path.basename(f)[:-5]) for f in glob.glob(H+'*.json') if os.path.basename(f) not in (j+'.json','tomas.json')]
+        L=[k for k in (L or [k for k in D if any(k in o and o[k]!=D[k] for o in O)] or D) if k in T]
         for t in (D[k] for k in L):
             for i in imgs(t):
                 if not os.path.exists(W+i):shutil.copy2(H+j+'/'+os.path.basename(i),W+i);print('  recuperada',i)
-        for k in sorted(L,key=lambda k:-T[k][0]):a,b=T[k];s=s[:a]+D[k]+s[b:]
-        open(P,'w',encoding='utf8').write(s);print('puestas las de',j+':',', '.join(L))
+        cambia(s,{k:D[k] for k in L});print('puestas las de',j+':',', '.join(L))
+    elif q=='foto':
+        import numpy as np
+        from PIL import Image,ImageFilter
+        im=Image.open(L[0]).convert('RGB');im=im if im.size==(960,600) else im.resize((960,600),Image.LANCZOS);S='img/vinetas/bloque-'+j+'.webp'
+        if L[1:]:
+            k,g=map(float,L[1:]);I=np.asarray(im).astype(np.float32)/255;h,w=I.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);t=np.clip((np.hypot((x/w-.5)*1.7,(y/h-.52)*1.7)/1.2-.3)/.7,0,1)
+            v=(I**2.2*(1-k*t*t*(3-2*t))[...,None])**(g/2.2);im=Image.fromarray(np.clip(np.rint(v*255+np.random.default_rng(1).uniform(-.5,.5,v.shape)),0,255).astype(np.uint8))
+        im.filter(ImageFilter.UnsharpMask(.8,45,1)).save(W+S,'WEBP',quality=88,method=6);A=' alt="" width="960" height="600" loading="lazy" decoding="async">'
+        cambia(s,{j:f'<div class="fig shot" aria-hidden="true"><span class="sh"><img class="lt" src="{S}"{A}<img class="dk" src="{S}"{A}</span></div>'});print(S,os.path.getsize(W+S)//1024,'KB')
+    elif q=='limpia':
+        cambia(s,{k:re.sub(r'<svg.*?</svg>','',s[slice(*T[k])],flags=re.S) for k in (j,)+L});print('sin fórmula:',j,*L)
 main(*sys.argv[1:])
