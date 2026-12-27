@@ -275,24 +275,24 @@
   "mas": 0
  },
  "circuito-rc": {
-  "file": "app-cir-rc.html",
+  "file": "app-cir-rc.html?lab=electromagnetismo",
   "h4": "Dinámica de circuitos RC",
   "name": "emo-circuito-rc",
   "lab": "electromagnetismo",
   "view": [
-   -0.1,
-   0.42,
-   0.636,
-   -0.002,
-   0.05,
-   0.104
+   -0.06,
+   0.45,
+   0.7816,
+   -0.0029,
+   0.0164,
+   0.0104
   ],
-  "js": "",
-  "wait": 600,
+  "js": "window.__frz=true;",
+  "wait": 900,
   "crop": [
-   30,
-   137,
-   2792
+   110,
+   142,
+   2560
   ],
   "corner": "BL",
   "eq": "τ <tspan class=\"eqs\">=</tspan> RC"
