@@ -1,4 +1,3 @@
-paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= curvas IDF: el montaje ================= */
 /* ----- pluviómetro en su trípode, con el vaso debajo y el cabezal de goteo encima ----- */
 const TOR=new THREE.Group();SC.add(TOR);const PLU=pluviometro(TOR),VAS=vasoLL(TOR),CAB_=cabezal(TOR);

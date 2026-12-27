@@ -57,7 +57,7 @@ function setR(v){v=cl(v,0,RXM);if(v===S.rx)return;const f=CM.dentro();S.rx=v;if(
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[0,.28],T:[0,.30],P:[0,.28]};
-function layout(){LABO.uFz.value.x=AZL[+TALL]/360;CM.sync()}
+function layout(){CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
 const KEYS={...CM.keys,dsp:{dbl:cerG,kz:'gen'},gen:{dbl:cerG},amp:{grab(h,e){const x0=e.clientX,y0=e.clientY,a0=S.a;return {move(q){setA(a0+((q.clientX-x0)-(q.clientY-y0))*.6)}}},dbl:false},sw:{tap(){red(S.on?0:1)},dbl:false},

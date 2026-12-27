@@ -1,4 +1,3 @@
-paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= irradiación solar: el montaje ================= */
 /* ----- foco, con su cable y su interruptor. La bombilla, a la altura del centro de las células ----- */
 const HC=DIS.t+CEL.y0+(CEL.b0+CEL.b1)/2,FCO=focoL(SC,{h:HC,t:0,hv:.292,a:.30}),SWI=interr(SC),HL_=haz(SC,{L:['n',130]},{r:.0030}),HR=haz(SC,{N:['n',190]},{r:.0030});

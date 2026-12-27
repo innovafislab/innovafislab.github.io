@@ -1,5 +1,5 @@
-/* ================= como fis_sala.js, pero con el laboratorio de fis_fondo2.js, que da la vuelta entera ================= */
-// En estas prácticas casi todo es de metal y muy alto: detrás del montaje se ve mucha sala, y el metal es lo que refleja. Por eso no valen ni la pared del motor, a un palmo de la mesa, ni su sala casi vacía. Aquí la sala es el laboratorio de Física: fis_env.js, lo que brilla en los metales y la luz; fis_fondo2.js, lo que se ve detrás, desenfocado, como lo vería una cámara enfocada en el montaje. Con la pared de baldosa detrás de la mesa: fis_pared.js.
+/* ================= la mesa y la película de las prácticas con el laboratorio alrededor ================= */
+// En estas prácticas casi todo es de metal y muy alto: detrás del montaje se ve mucha sala, y el metal es lo que refleja. Por eso no valen ni la pared del motor, a un palmo de la mesa, ni su sala casi vacía. Aquí la sala es un laboratorio: fis_env.js, lo que brilla en los metales y la luz; lab3d.js, lo que se ve alrededor, algo desenfocado, como lo vería una cámara enfocada en el montaje. Con la pared de baldosa detrás de la mesa: fis_pared.js.
 // Este archivo no cambia el motor: retoca los programas de las piezas antes de que se traduzcan.
 const PELI=Object.assign({ex:.90,sat:1.10,con:.20,reb:.55},SCN.peli||{}); // neu: 1, la curva neutra del motor (la de Electromagnetismo) en vez de la de película: blancos más limpios y colores más hondos
 // PEL: de luz a tono de pantalla, ya codificado. Una curva de película: las luces se apagan poco a poco hacia el blanco, los negros se cierran y los colores vivos siguen vivos en la sombra. Los rojos y los naranjas más vivos se apagan un poco, como en el motor: el plástico y la pintura de verdad nunca son un color puro
@@ -14,16 +14,9 @@ const peli=m=>{if(m.userData.pel||!m.onBeforeCompile)return m;m.userData.pel=tru
   .replace('ir=IR.rgb*(uRoom*.3183099)','ir=(IR.rgb+'+(o.plane?'0.':'(1.-ao)*Df*vec3('+E0V.map(v=>(v*PELI.reb).toFixed(3)).join(',')+')')+')*(uRoom*.3183099)');
   s.uniforms.uRfl=uRfl;s.fragmentShader='uniform float uRfl;\n'+t.replace(/\}\s*$/,'if(uRfl>0.)gl_FragColor*=exp(-max(vWP.y,0.)*uRfl);}')};m.customProgramCacheKey=()=>k.call(m)+'|pel2';return m};
 for(const m of MATS)peli(m);mat=(f=>function(...a){return peli(f(...a))})(mat);
-// sala({az,k,el}): el laboratorio detrás, en vez de la pared del motor. az: giro (grados); k: brillo; el: sube o baja el horizonte (grados)
-const DESF=.0016; // desenfoque de lo que está muy lejos (radianes): el radio del disco con el que se hizo la imagen del fondo
-const sala=(o={})=>{const t=new THREE.Texture(),u={tFo:{value:t},uFz:{value:new THREE.Vector3((o.az||0)/360,o.k??1,(o.el||0)/68)}};t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
- const m=FON.material;Object.assign(m.uniforms,u);m.fragmentShader='varying vec3 vD;uniform sampler2D tFo;uniform vec3 uFz;'+PEL+`
-// la imagen llega hasta 34° por debajo del horizonte. Más abajo, donde se mira desde arriba, el suelo: su última fila, cada vez más difuminada a lo ancho hasta quedar en su color medio; si solo se alargara, saldrían rayas que van todas a los pies de la cámara
-vec3 sueF(vec3 c,vec2 q,float y){float a=asin(clamp(-y,-1.,1.));if(a>.50){float e=.04+.10*smoothstep(.50,.80,a);vec3 s=vec3(0.),m=s;for(int i=0;i<16;i++){s+=texture2D(tFo,vec2(q.x+e*(float(i)-7.5)/7.5,.02)).rgb;m+=texture2D(tFo,vec2((float(i)+.5)/16.,.02)).rgb;}c=mix(mix(c,s/16.,smoothstep(.50,.62,a)),m/16.,smoothstep(.54,.86,a));}return c;}
-void main(){vec3 d=normalize(vD);vec2 q=vec2(atan(d.x,-d.z)*.1591549+.5+uFz.x,asin(clamp(d.y,-1.,1.))*.8425850+.5+uFz.z);vec3 c=texture2D(tFo,q).rgb;c=sueF(c,q,d.y);c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c))*1.6;float l=min(c.r,min(c.g,c.b));c*=1.+3.*smoothstep(1.2,1.6,l);
- if(isOrthographic)c=vec3(.62);
- gl_FragColor=vec4(tonS(c*uFz.y),1.);}`;m.needsUpdate=true;
- const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;if(typeof invalidate==='function')invalidate()};im.src=FONDO;tablero(o);return u};
+// sala({az, …}): el laboratorio alrededor de la mesa (lab3d.js). az: hacia qué lado de él se mira, en grados; lo demás, para tablero()
+const DESF=.0016; // desenfoque de lo que está muy lejos (radianes)
+const sala=(o={})=>{const u=LAB3.pon({lado:o.az||0,dx:o.dx,pre:PEL,liso:'tonS(vec3(.62))'});LAB3.vidrio(PEL);tablero(o);return u};
 /* ----- un cable que cae por detrás de la mesa ----- */
 // Los últimos puntos de su recorrido: va apoyado en el tablero, dobla el canto con un arco, pegado a él, y cuelga. x: por dónde pasa; z: el canto; r: radio del cable
 const porBorde=(x,z,r)=>{const R=.013,y=r+.0002,c=z+.0012,P=[[x,y,z+.060],[x,y,z+.028]];for(let i=0;i<5;i++){const a=i*Math.PI/8;P.push([x,y-R*(1-Math.cos(a)),c-R*Math.sin(a)])}for(const h of[.034,.090,.300,.640])P.push([x,-h,c-R-.0003]);return P};

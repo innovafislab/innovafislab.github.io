@@ -1,11 +1,9 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKwPECkounVCOJUQQ0vbbDJpeb99l/t2AvQH1Y81kwir/tqccig+WYRFnU9ByambZpGoLROw/Sh+jKqWQZKp/eugJbukZTokf5Qhx5LBqwUr5aYA==');
-{const u=sala({az:-75,k:1.02});mate();fondoS(u)}mesaSuave();
-/* ================= el mueble llega hasta el suelo ================= */
-// Zócalo oscuro, metido hacia dentro, y la sombra que deja alrededor. En las demás prácticas no se ve
-const YSU=-.800;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>{o.userData.noFit=true;o.renderOrder=820}); /* después de la mesa y del mueble, que lo tapan casi entero */
- const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:new THREE.Vector2(w/2-.075,d/2-.075)}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform vec2 h;void main(){vec2 q=abs(p)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.),a=.62*exp(-max(d,0.)*13.)+.20*exp(-max(d,0.)*3.2);a*=1.-smoothstep(.55,.85,max(q.x,q.y));gl_FragColor=vec4(.02,.022,.026,a);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(w+1.7,d+1.7),m);q.rotation.x=-Math.PI/2;q.position.set(cx,YSU+.0008,cz);q.raycast=()=>{};q.userData.noFit=true;q.renderOrder=-20;SC.add(q);RF.hide.push(q)} // antes que la orilla del tablero (−10), que no tapa lo transparente que se dibuja después
+sala({az:-75});mate();mesaSuave();
+// YSU: el suelo del laboratorio (lab3d.js), donde se para el portapesas
+const YSU=SCN.suelo;
 /* ================= el carril ================= */
 // MO: todo el montaje; su origen, el cero de la regla del carril, en la mesa. En él, x son milímetros de la regla
 const X0M=-.755,MO=new THREE.Group();MO.position.x=X0M;SC.add(MO);

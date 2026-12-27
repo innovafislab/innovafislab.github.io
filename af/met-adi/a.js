@@ -1,4 +1,3 @@
-paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= coeficiente adiabático: materiales ================= */
 // La misma app sirve a dos laboratorios: con ?lab=termo, la flecha vuelve a Termodinámica
 const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase();if(LABQ==='termo'){document.body.dataset.lab=LABQ;const b=document.querySelector('header a.back');if(b){b.href='laboratorios.html#termo';b.setAttribute('aria-label','Volver al Laboratorio de Termodinámica')}}

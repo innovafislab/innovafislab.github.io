@@ -16,16 +16,17 @@ else{t=(-b+sqrt(max(b*b-a*(dot(q,q)-R*R),0.)))/a;p=q+v.xy*t;float e=-v.z*t/H;g=v
  const TOM=TS.map(([x,y])=>{const B=new Body(SC);for(const s of[-1,1]){const m=MX(x+s*.0405,y,z);B.add(rbox(.0800,.0800,.0085,.0024,.02,3),to,mul(m,MX(0,0,.0042))).add(ring(.0200,.0232,0,.0026,.0006,48),to,mul(m,MX(0,0,.0084,Math.PI/2))).add(cyl(.0201,-.0040,.0004,.0001,40),to,mul(m,MX(0,0,.0084,Math.PI/2)))}B.done();return B.g});
  B.done();const g=B.g;g.userData.pared={z,t:TS};for(const G of[g,...TOM])G.traverse(e=>{e.userData.noFit=e.userData.noFis=true;e.raycast=()=>{};if(e.isMesh)e.renderOrder=e.material===pa?72:66});
  // uPk: 1, o menos, para oscurecer solo la pared en alguna vista
+ // lo que hay en la sala por delante de ella (una vitrina, una puerta) se funde con lo que se ve detrás de cada punto (LAB3.GL)
  // el sombreador de la baldosa: junta de 2,2 mm; cada una, de un tono algo distinto y con su propia caída, así que cada una refleja la sala a su manera; el canto, redondeado; y junto a la toma, su sombra
- const LZ='ivec2 lz(int i){return ivec2(i%'+VTW+',i/'+VTW+');}\n',mt=new THREE.ShaderMaterial({uniforms:{tVA:uL.tVA,tVB:uL.tVB,uMx:uL.uMx,uNm:uL.uNm,uRoom:uL.uRoom,tEC:EC,uBn:uEN.uBn,uPk:{value:1},uTo},
+ const LZ='ivec2 lz(int i){return ivec2(i%'+VTW+',i/'+VTW+');}\n',mt=new THREE.ShaderMaterial({uniforms:{tVA:uL.tVA,tVB:uL.tVB,uMx:uL.uMx,uNm:uL.uNm,uRoom:uL.uRoom,tEC:EC,uBn:uEN.uBn,uPk:{value:1},uTo,...LAB3.u},
   vertexShader:'attribute float vid;uniform sampler2D tVA,tVB;uniform float uMx,uNm;varying vec3 vP,vE,vF;/*F*/\n'+LZ+'void main(){vP=position;int i=int(vid+.5);vec4 I=texelFetch(tVA,lz(i),0)*uNm;if(uMx>0.)I=mix(I,texelFetch(tVB,lz(i),0),uMx);vE=max(I.rgb,0.);vF=vec3(0.);/*L*/gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying vec3 vP,vE,vF;uniform samplerCube tEC;uniform float uRoom,uPk;uniform vec2 uTo;uniform vec3 uBn;\n'+CUOSC+`void main(){vec2 w=max(fwidth(vP.xy),vec2(1e-5)),g=(vP.xy-vec2(${f(P.x)},${f(P.y)}))*5.,c=floor(g),q=g-c,e=min(q,1.-q)*.2,j=clamp((vec2(.0011)-e)/w+.5,0.,1.)*min(vec2(1.),vec2(.0022)/w+.10),r=clamp(1.-e*222.,0.,1.);float k=max(j.x,j.y),s=0.;
+  fragmentShader:'varying vec3 vP,vE,vF;uniform samplerCube tEC;uniform float uRoom,uPk;uniform vec2 uTo;uniform vec3 uBn;\n'+CUOSC+LAB3.GL+`void main(){vec2 w=max(fwidth(vP.xy),vec2(1e-5)),g=(vP.xy-vec2(${f(P.x)},${f(P.y)}))*5.,c=floor(g),q=g-c,e=min(q,1.-q)*.2,j=clamp((vec2(.0011)-e)/w+.5,0.,1.)*min(vec2(1.),vec2(.0022)/w+.10),r=clamp(1.-e*222.,0.,1.);float k=max(j.x,j.y),s=0.;
 vec3 h=fract(vec3(dot(c,vec2(.7548777,.5698403)),dot(c,vec2(.3819660,.8191725)),dot(c,vec2(.6180340,.2451223)))*vec3(1.,1.7,2.3)+c.x*c.y*.137),A=${v3(lin(COL).toArray().map(v=>v*.31831))}*(.975+.05*h.z)*(1.-.34*k),E=vE-uBn*1.5708*(1.-max(vP.y,0.)*inversesqrt(vP.y*vP.y+.0090));
 if(vP.y<0.){vec2 b=clamp(vec2(vP.x-(${f(TBL.x0)}),${f(TBL.x1)}-vP.x)*6.25+.625,0.,1.);E*=1.-b.x*b.y*(1.-smoothstep(-.20,.015,vP.y))*.75;}
 {vec2 b=max(abs(vP.xy-uTo+vec2(0.,.003))-vec2(.0800,.0390),0.);if(max(b.x,b.y)<.025)s=exp(-length(b)*182.)*.42;}
 vec3 v=normalize(vP-cameraPosition),n=normalize(vec3((h.xy-.5)*.016+sign(q-.5)*r*r*.30*clamp(.003/max(w.x,w.y),0.,1.),1.));float F=1.-clamp(-v.z,0.,1.);F*=F*F*F*F;F=.04+.80*F;
 vec3 L=(E*A*(1.-F)+textureLod(tEC,reflect(v,n),2.).rgb*(F*(1.-.7*k)))*(1.-s);
-gl_FragColor=vec4(cuT((cuOsc(L,uRoom,${f(.38*ra)})+vF*A*((1.-s)*uRoom*mix(${f(ra)},1.,smoothstep(.15,1.,uRoom))))*uPk),1.);}`});
+gl_FragColor=vec4(cuT((cuOsc(L,uRoom,${f(.38*ra)})+vF*A*((1.-s)*uRoom*mix(${f(ra)},1.,smoothstep(.15,1.,uRoom))))*uPk),1.);vec4 q3=lab3();gl_FragColor.rgb=gl_FragColor.rgb*(1.-q3.a)+q3.rgb;}`});
  // si en el montaje hay una lámpara (cua_foco.js), también le llega su luz
  mt.onBeforeCompile=s=>{if(!CUSH.foco())return;Object.assign(s.uniforms,FOCO.u);s.vertexShader=s.vertexShader.replace('/*F*/','uniform sampler2D tVF;uniform vec3 uFc;').replace('/*L*/','vF=uFc*texelFetch(tVF,lz(i),0).r;')};
  g.children.find(e=>e.isMesh&&e.material===pa).material=mt;

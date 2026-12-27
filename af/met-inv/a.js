@@ -1,4 +1,3 @@
-paredLab(); // la pared de azulejo, la del motor (amp_lad.js); a los lados y por detrás, el laboratorio
 /* ================= efecto invernadero: el montaje ================= */
 /* ----- los dos frascos, con su tapón y su termómetro ----- */
 const YTP=FRA.H-.0095,YBU=.1120,FRS=[['A',(x,w,h)=>aMano(x,'AIRE',5.6,7.0,11.8,{e:.5})],['C',(x,w,h)=>aMano(x,'CO2',6.4,6.0,12.6,{sub:true,e:.6})]].map(([id,t],i)=>{const g=new THREE.Group();SC.add(g);const f=frasco(g,{id,t}),T=taponT(g,{yb:YBU});T.g.position.y=YTP;T.g.rotation.set(i?-.010:.008,0,i?.012:-.010);return {id,g,f,T}}); // YTP: a qué altura queda la cara de abajo del tapón; YBU: lo que asoma el termómetro por debajo de él

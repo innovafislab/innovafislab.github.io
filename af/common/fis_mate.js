@@ -1,7 +1,7 @@
 /* ================= la mesa mate, con la luz de Física ================= */
 // Con la luz de fis_env.js y la película de fis_sala2.js el tablero salía de un azul claro y con brillo, que molestaba a la vista. mate() le da en la pantalla el azul y el poco brillo que tiene en Vibración de cuerdas y en Electromagnetismo, y al mueble de debajo, su gris cálido. Los aparatos, la luz y el fondo se quedan como están.
 // Se llama una vez en a.js, justo después de salaH(), sala() o pared(). Va en mods detrás de fis_sala2.js (y de salah.js o fis_pared.js).
-// El color va en luz y se corrige con la exposición de la película (PELI.ex), para que en todas salga el mismo. o.mu: el del mueble. Las mesas del laboratorio que se ven detrás ya van a juego en la foto (fis_fondo2.js)
+// El color va en luz y se corrige con la exposición de la película (PELI.ex), para que en todas salga el mismo. o.mu: el del mueble. Las mesas del laboratorio que se ven detrás (lab3d.js) ya van a juego
 const mate=(o={})=>{const K=1.02/PELI.ex,f=v=>v.toFixed(4),C=new THREE.Color(.1060*K,.1770*K,.2698*K),v0=lin(MESA.col).toArray().map(f).join(','),A=[.105,.169,.249].map(v=>v*K);
  // lo que la mesa manda a los metales, al vidrio y al agua, de su color nuevo. La luz que devuelve a los aparatos ya está contada, con el de antes, y se queda así: con menos, sus caras de abajo se oscurecían
  MESA.alb=A;MESA.esp=[.157,.118,.075];MESA.col='#'+C.clone().convertLinearToSRGB().getHexString();uEN.uBn.value.set(...A.map((a,i)=>a*E0V[i]/Math.PI));

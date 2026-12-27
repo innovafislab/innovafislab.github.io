@@ -153,8 +153,8 @@ BOT.forEach((b,i)=>{const m=MX(b.x,b.h,ZBO),y0=YF+.0520-b.h;BOB.push(m);
  for(const s of[-1,1]){const m=MX(xm+s*.2330,yA+.0220,0,Math.PI/2);BOB.add(cyl(.0040,ZBO-.0620,zc+.0190,.0006,16,{cell:.03}),M.nik,m).add(cyl(.0085,ZBO-.0580,ZBO-.0500,.0008,6),M.nik,m).add(cyl(.0100,zc+.0018,zc+.0034,.0003,22),M.nik,m);wingAt(BOB,mul(MX(xm+s*.2330,yA+.0220,zc+.0036),MX(0,0,0,Math.PI/2)),M.nik,.001)}}
 BOB.done();
 const CRB=wetMesh(GC,juntaG(WINB),glassMat({a:.018,e:.30,k:.9}),4);
-// suelo del laboratorio, solo alrededor del carro
-{const g=new THREE.PlaneGeometry(2.6,2.2,52,44).rotateX(-Math.PI/2).translate(0,YF,-.56),B=new Body(SC);B.add(g,mat('#8c8a84',.46,0,{transparent:true,depthWrite:false,nocast:true,id:'suelo',frag:'{if(vOP.z<'+ROOM.a[2].toFixed(4)+')discard;float r=length((vOP.xz-vec2(0.,-.60))/vec2(1.3,1.1));vec4 a=texture2D(tN,vOP.xz*1.7),b=texture2D(tN,vOP.xz*9.);diffuseColor.rgb*=.90+.10*a.g+.10*(b.r-.5);diffuseColor.a*=1.-smoothstep(.45,.95,r);}'}));B.done();B.g.traverse(q=>{q.userData.noFit=true;if(q.isMesh)q.renderOrder=-2})}
+// la sombra del carro en el suelo del laboratorio (lab3d.js)
+GC.add(LAB3.sombra(0,-.475,.40,.14,.62));
 
 /* ================= dos disposiciones, y los cables y la goma de cada una ================= */
 // a: aparato [x, z, giro]; t: medidor; b: el carro de las botellas; g: por dónde pasa la goma desde cada botella; c: los cables de las dos sondas; r: el de red
