@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('caida',600802605,'0HywbzMvCv2llQW/ghOL8Do6yeNRmgbFmMKrQhMFF4lnRX+N78xz8ChjR09kPbEVzagxeqZ1FTeKgzY=');
-sala({k:1.02});mate();mesaSuave();
+{const u=sala({k:1.02});mate();fondoS(u)}mesaSuave();
 /* ================= la base, la columna con su regla y la plataforma de contacto ================= */
 // MO: el aparato; su origen, el eje de la columna, en la mesa
 const MO=new THREE.Group();SC.add(MO);const BAS=new Body(MO);baseC(BAS);AYZ.pon('col');columnaC(BAS);AYZ.pon('');cajaB(BAS,MX(.0890,mm(CAI.yb),0));
@@ -43,3 +43,5 @@ function alim(){const m=mul(CRG.matrixWorld,CRN.ali),a=V3(0,0,.024).applyMatrix4
 const HIL=[[[-.0760,.0830,.0530],[-.1000,.0560,.0820],[-.1130,.0220,.1120],[-.1220,.0010,.1420],[-.1410,-.0010,.1660],[-.1660,.0040,.1770],[-.1870,.0230,.1680]],[[-.0720,.0880,-.0010],[-.1010,.0760,.0130],[-.1220,.0440,.0360],[-.1300,.0130,.0660],[-.1335,-.0010,.0930],[-.1390,-.0010,.1190],[-.1510,.0080,.1380],[-.1660,.0290,.1455]]],CIL={c:[.112,-.205],a:1.10,F:4.85*Math.PI,v:[]},ALX=-.320;
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUP,BOL,...TEC.L.map(q=>q.g),LIM.B.g);
+// se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
+BAKE.grupo=new Set([PB,AB,BB,LIM.B]);BAKE.zona={c:V3(-.091,.38,-.095),r:.63};sombraQ(PB);sombraQ(AB);leve(...TEC.L.map(q=>q.g));

@@ -24,7 +24,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vg=0;const h=Math.min(dt,.
  else if(D.f===2){D.w-=dt;if(D.w<.30)D.me[0]=1;if(D.w<=0&&D.me[2]>=1){D.f=3;D.u=0;D.d0=D.d}mv=true}
  else if(D.f===3){D.u=Math.min(1,D.u+dt/TVU);D.d=D.d0*(1+Math.cos(Math.PI*D.u))/2;if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=1}mv=true}
  else if(D.f===5){mv=true;if(D.pn<=0){D.f=0;D.L=null;D.me[0]=2;mcSync()}}
- D.v=(D.d-d0)/dt;if(TEC.paso(dt))mv=true;
+ D.v=(D.d-d0)/dt;tFl+=h*(S.l?LENTO:1);if(TEC.paso(dt))mv=true;
  if(CM.paso(dt))mv=true;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
@@ -36,15 +36,28 @@ function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;uCJ.uCc.value[0].x=X0M+CA
  const x=mm(10*D.g);if(PUE._x!==x){PUE._x=x;PUE.position.x=x;cables();COT._k=''}
  {const k=S.p+(D.f?'c':'r');if(COT._k!==k){COT._k=k;cota()}}
  hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=!CM.on;haz();if(AUGON)augStep()}
-// el hilo: tramo del carrito a la polea, el que cuelga y, cuando el portapesas ya está en el suelo, lo que sobra, que cae a su lado
+// el hilo: tramo del carrito a la polea y el que cuelga; con el portapesas en el suelo, los dos, flojos
 const tanP=p=>{const xe=mm(PLN.xe),ye=mm(PLN.ye),dx=xe-p.x,dy=p.y-ye,l=Math.hypot(dx,dy),a=Math.atan2(dy,-dx)-Math.acos(Math.min(1,RGA_/l));return Q2.set(xe+RGA_*Math.cos(a),ye+RGA_*Math.sin(a),0)};
 // del carrito a donde vaya: si la recta pasa por debajo del canto de la tapa, se dobla en él. fin(p) da el otro extremo visto desde p
 const QE=V3(),tira1=fin=>{const T=fin(Q1);QE.set(CAR.position.x+mm(NEW.Lc-.7),mm(NEW.yc+40.6)+HRN+.00003,0);const k=(QE.x-Q1.x)/(T.x-Q1.x),z=Q1.z+(T.z-Q1.z)*k,o=Q1.y+(T.y-Q1.y)*k<QE.y;QE.z=z;HL5.m.visible=o;if(o){HL1.pon(Q1,QE);HL5.pon(QE,fin(QE))}else HL1.pon(Q1,T)};
-function hilo(){const xe=mm(PLN.xe),ye=mm(PLN.ye),y=YP0-Math.min(D.d,PM_.Ds),so=Math.max(0,D.d-PM_.Ds),yg=y+mm(HPN);Q1.set(CAR.position.x+mm(NEW.xf)+.0021,mm(NEW.yh),0);RUE.g.rotation.z=-(D.hf?(D.gi):(D.gi=D.d/RGA_));HL3.m.visible=HL4.m.visible=!!D.hf;HAR.visible=!D.hf;
+//@@FILE flo.js
+// SOB: lo que se queda del lado del carrito (m); lo demás pasa por la polea. saH y saV: lo que hay debajo de cada tramo. En el carril, la tapa y la cara de delante del carrito, los dos parachoques, la cuña del tope y el fondo; abajo, el suelo, las dos pesas y su varilla
+const SOB=.024,FLH=new Floja(60,HLF,.8,1.85,.10),FLV=new Floja(96,HLZ,1,1.96,.45),RT=HRN+.0002;let tFl=0;
+const saH=(P,k)=>{let t=false;const cx=CAR.position.x+mm(NEW.xf),xc=CAR.position.x+mm(NEW.Lc)+RT,yt=mm(NEW.yc+40.6)+RT,xt=mm(TPN.x),b=mm(TBO),xe=mm(PLN.xe),ye=mm(PLN.ye);if(P[k]<xc&&P[k+1]<yt){if(xc-P[k]<yt-P[k+1])P[k]=xc;else P[k+1]=yt;t=true}
+ // la varilla a la que va atado, y la garganta de la polea
+ {const x=P[k]-cx,z=P[k+2],d=Math.hypot(x,z)||1e-9;if(d<.0021){P[k]=cx+x/d*.0021;P[k+2]=z/d*.0021}}if(P[k]>xe-.0126){const x=P[k]-xe,y=P[k+1]-ye,d=Math.hypot(x,y)||1e-9;if(d<RGA_){P[k]=xe+x/d*RGA_;P[k+1]=ye+y/d*RGA_;t=true}}
+ for(const [x0,y0] of[[xc,mm(NEW.yc+22)],[xt-b,mm(NEW.yl+30.25)]])if(P[k]>x0&&P[k]<x0+b){const y=P[k+1]-y0,z=P[k+2],d=Math.hypot(y,z)||1e-9,r=.0064+RT;if(d<r){P[k+1]=y0+y/d*r;P[k+2]=z/d*r;t=true}}
+ {const x=P[k]*1000-TPN.x;if(x>-.9&&x<45.5&&Math.abs(P[k+2])<.0108+RT){const h=mm(NEW.yl+(x<21?35:35-(x-21)*1.253))+RT;if(P[k+1]<h){if(P[k]-xt+.0009<h-P[k+1])P[k]=xt-.0009;else P[k+1]=h;t=true}}}
+ const z=Math.abs(P[k+2])*1000,s=mm(NEW.yl+(z<22.6?0:Math.min(3.5,(z-22.6)*.46)))+RT;if(P[k]<1.5155&&P[k+1]<s){P[k+1]=s;t=true}return t};
+const saV=(P,k)=>{let t=false;const s=YSU+RT,m=MAS.position,x=P[k]-m.x,z=P[k+2]-m.z,y=P[k+1]-m.y,d=Math.hypot(x,z)||1e-9,r=(y<.0062?.0140:y>.088?.0068:.0024)+RT;if(P[k+1]<s){P[k+1]=s;t=true}
+ if(y<.1015&&d<r){if(y<.0062&&.0062-y<r-d)P[k+1]=m.y+.0062;else{P[k]=m.x+x/d*r;P[k+2]=m.z+z/d*r}t=true}return t};
+function hilo(){const xe=mm(PLN.xe),ye=mm(PLN.ye),y=YP0-Math.min(D.d,PM_.Ds),so=Math.max(0,D.d-PM_.Ds),fl=so>.0004,sh=Math.min(.7*so,SOB),yg=y+mm(HPN);Q1.set(CAR.position.x+mm(NEW.xf)+.0021,mm(NEW.yh),0);const g=Q1.clone(),b=V3(xe,ye+RGA_,0);RUE.g.rotation.z=-(D.hf?(D.gi):(D.gi=(D.d-sh)/RGA_));HL3.m.visible=HL4.m.visible=!!D.hf;HAR.visible=!D.hf;
  if(!D.hf){tira1(tanP);Q1.set(xe+RGA_,ye,0);MAS.position.set(xe+RGA_,y,0)}
- else{const z=.0072;tira1(()=>Q2.set(mm(TPN.x+20.6),mm(NEW.yl+TPN.h)+.0005,z));Q1.set(xe+.00096,ye+.00087,z);HL3.pon(Q2,Q1);Q2.set(mm(PLN.xe+UBO.t/2)+.0003,mm(yUP+27)+.0004,z);HL4.pon(Q1,Q2);Q1.copy(Q2);MAS.position.set(Q2.x,y,z)}
- Q2.set(MAS.position.x,yg+(so>.002?.030:0),MAS.position.z);HL2.pon(Q1,Q2);HLZ.B.g.visible=so>.002;
- if(so>.002){const m=MAS.position,h=Math.min(so/2,.094),r=Math.max(0,so-.188)/(2*Math.PI),P=(a,b,c)=>[X0M+m.x+a,b,m.z+c],p=[P(0,yg+.030,0),P(.0014,yg+.022,.002),P(.0075,yg+.006,.006),P(.0190,yg-h*.45,.015),P(.0200,yg-h*.85,.018)];if(r>.002)for(let i=0;i<=10;i++){const a=i/10*2*Math.PI;p.push(P(.0210+r*Math.sin(a),yg-h,.018+r*(1-Math.cos(a))))}else p.push(P(.0170,yg-h,.017));p.push(P(.0110,yg-h*.80,.013),P(.0060,yg-h*.35,.007),P(.0012,yg-.004,.001),P(0,yg,0));HLZ.pon(p,{s:.0015})}}
+ else{const z=.0072;b.set(mm(TPN.x+20.6),mm(NEW.yl+TPN.h)+.0005,z);tira1(()=>Q2.copy(b));Q1.set(xe+.00096,ye+.00087,z);HL3.pon(b,Q1);Q2.set(mm(PLN.xe+UBO.t/2)+.0003,mm(yUP+27)+.0004,z);HL4.pon(Q1,Q2);Q1.copy(Q2);MAS.position.set(Q2.x,y,z)}
+ Q2.set(MAS.position.x,yg,MAS.position.z);HL2.pon(Q1,Q2);HLF.B.g.visible=HLZ.B.g.visible=fl;HL2.m.visible=!fl;
+ // flojo: los dos tramos, cada uno con lo que le toca de lo que sobra
+ if(fl){HL1.m.visible=HL5.m.visible=false;const n=!FLH.on;if(n){FLH.nace(g,b);FLV.nace(Q1,Q2)}if(n||tFl>0){FLH.paso(tFl,g,b,g.distanceTo(b)+sh,saH);FLV.paso(tFl,Q1,Q2,Q1.distanceTo(Q2)+so-sh,saV);FLH.pinta(X0M);FLV.pinta(X0M)}}
+ else{HL1.m.visible=true;FLH.on=FLV.on=false}tFl=0}
 // la sombra que deja en el suelo al acercarse a él
 const SMB=(()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{k:{value:0},r:{value:1}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform float k,r;void main(){float d=length(p),a=k*(1.-smoothstep(.0135-r*.5,.0150+r,d));gl_FragColor=vec4(.02,.022,.026,a);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(.24,.24),m);q.rotation.x=-Math.PI/2;q.position.y=YSU+.0012;q.raycast=()=>{};q.userData.noFit=true;q.renderOrder=-1;MO.add(q);RF.hide.push(q);return q})();
 const sombra=()=>{const m=MAS.position,h=Math.max(0,m.y-YSU);SMB.position.x=m.x;SMB.position.z=m.z;SMB.visible=h<.12;SMB.material.uniforms.k.value=.60*Math.exp(-h*26);SMB.material.uniforms.r.value=.004+h*.5};
@@ -76,7 +89,7 @@ for(const k in CRN.T){tag(CRN.T[k].B,k);teclaV(k,()=>mandoC(k),'cro')}
 tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag(DIS.C,'dis');tag(EMB.P,'dis');tag(CRN.B,'cro');for(const q of CRN.VM)q.userData.k='cro';tag(UPO,'pol');tag(RUE.B,'pol');tag(MB,'mas');tag(REG,'reg');tag(BQB,'cro');
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
-for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g])g.userData.noFit=true;
+for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g,HLF.B.g])g.userData.noFit=true;
 DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);return o};
 
 // La vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
@@ -115,7 +128,7 @@ const AVI=new THREE.Group();AVI.visible=false;AVI.userData.noFit=AVI.userData.no
 /* ================= las dos ventanas del cronómetro que miden y, a su derecha, la regla en la puerta ================= */
 const UPY=V3(0,1,0),FCL=new THREE.Color('#d9d8d2'),fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // desde arriba, sobre la regla, a la altura de la puerta; la raya roja marca su centro. Lo que pasa por encima no se dibuja
-const RAY=rayaR(MO,2),RZ1=rz('La regla del carril, a la altura de la puerta','r1'),PIN=mkPin('pinL','','La regla en la puerta y las dos lecturas del cronómetro',{cls:'lect fix',draw(br){const c0=V3(mm(10*D.g),mm(NEW.yr),mm(-41.7)),c=MO.localToWorld(c0.clone()),o=[COT,AG,HAZ].map(g=>[g,g.visible]),r=rectIn(RZ1,br,2),e=2*RAY.px(r,.0520),h=.0520*r.h/Math.max(1,r.w);for(const [g] of o)g.visible=false;RAY.pon(0,c0.x,c0.y+.0011,c0.z-h*.275,e,h*.45,-Math.PI/2);RAY.pon(1,c0.x,c0.y+.0011,c0.z+h*.35,e,h*.30,-Math.PI/2);RAY.g.visible=true;drawOrtho(r,c,V3(0,-1,0),V3(0,0,-1),.0520,{rep:2,near:.0022,far:.010,bg:FCL,e:['x',MO.localToWorld(V3(0,0,0))]});RAY.g.visible=false;for(const [g,v] of o)g.visible=v}});
+const RAY=rayaR(MO,2),RZ1=rz('La regla del carril, a la altura de la puerta','r1'),PIN=mkPin('pinL','','La regla en la puerta y las dos lecturas del cronómetro',{cls:'lect fix',draw(br){const c0=V3(mm(10*D.g),mm(NEW.yr),mm(-41.7)),c=MO.localToWorld(c0.clone()),o=[COT,AG,HAZ].map(g=>[g,g.visible]),r=rectIn(RZ1,br,2),e=2*RAY.px(r,.0520),h=.0520*r.h/Math.max(1,r.w);if(otraVez(r,[D.g]))return;for(const [g] of o)g.visible=false;RAY.pon(0,c0.x,c0.y+.0011,c0.z-h*.275,e,h*.45,-Math.PI/2);RAY.pon(1,c0.x,c0.y+.0011,c0.z+h*.35,e,h*.30,-Math.PI/2);RAY.g.visible=true;drawOrtho(r,c,V3(0,-1,0),V3(0,0,-1),.0520,{rep:2,near:.0022,far:.010,bg:FCL,e:['x',MO.localToWorld(V3(0,0,0))]});RAY.g.visible=false;for(const [g,v] of o)g.visible=v}});
 const F1=fig('Regla en la puerta (cm)',RZ1,'f1'),F2=document.createElement('div');F2.className='dos';F2.append(fig('<i>t</i> (s)',CRN.DD[2].dom(),'f2'),fig('Δ<i>t</i> (s)',CRN.DD[3].dom(),'f3'));PIN.el.append(F2,F1);
 
 /* ================= medir la anchura de la pantalla, con el calibre ================= */
@@ -138,7 +151,7 @@ const FDA=mcRow('datn');for(const [t,v] of[['<i>m</i><sub>1</sub>: <span>pesas</
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira; el de la regla no (rep: 2), porque solo él lleva la raya roja que dice dónde se lee
 //@@FILE ayu.js
-const API={AYU,MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
+const API={AYU,MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HLF,FLH,FLV,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
 LNG.mas({'Montaje en 3D: un carril de aluminio de metro y medio con una regla, por el que rueda un carrito. Un hilo lo une, por encima de una polea, a un portapesas que cuelga fuera de la mesa. Un disparador de cable sujeta el carrito; una pantalla negra que lleva detrás corta el haz de una puerta fotoeléctrica en forma de horquilla, que se corre a lo largo del carril. Un cronómetro digital de cuatro ventanas, con cifras rojas, mide el tiempo hasta el corte y lo que dura':'3D setup: an aluminium track a metre and a half long with a ruler, along which a cart rolls. A thread joins it, over a pulley, to a weight hanger that hangs off the table. A cable release holds the cart; a black flag at its back cuts the beam of a fork-type light gate, which slides along the track. A digital timer with four windows and red digits measures the time until the beam is cut and how long it lasts','Leyes de Newton':'Newton’s laws','haz y fuerzas':'beam and forces','Parte I: espacio y tiempo':'Part I: distance and time','Parte II: velocidad y tiempo':'Part II: velocity and time','Espacio':'Distance','Velocidad':'Velocity','Puerta':'Gate','Soltar':'Release','0,2×':'0.2×','Medir Δ':'Measure Δ','Volver':'Back','pesas':'weights','portapesas':'hanger','carrito':'cart','Regla en la puerta (cm)':'Ruler at the gate (cm)','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Posición de la puerta':'Position of the gate','Bajar: Posición de la puerta':'Down: Position of the gate','Subir: Posición de la puerta':'Up: Position of the gate','La regla en la puerta y las dos lecturas del cronómetro':'The ruler at the gate and the two timer readings','La regla del carril, a la altura de la puerta':'The track ruler, at the gate','Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the cart moves at one fifth of the speed and the timer still measures the real time'});LNG.ini();USO.ini('newton');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({car:1,dis:1});

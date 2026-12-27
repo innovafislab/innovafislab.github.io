@@ -30,12 +30,12 @@ function wSync(){const a=rad(D.al),c=Math.cos(a),s=Math.sin(a);PLA.rotation.z=a;
  {const x=PLI.uv*c-PLI.vv*s-PLI.xv,y=PLI.h+PLI.uv*s+PLI.vv*c-PLI.yv,t=Math.atan2(-x,y);VAR.rotation.z=t;MUP.rotation.z=t-a}
  D.u=UC0-D.x;CAR.g.position.x=D.u;for(const q of CAR.R)q.g.rotation.z=-(D.u-UC0)/mm(CRR.rw);D2.set(D.x);
  MO.updateMatrixWorld(true);PLA.getWorldQuaternion(QP);
- for(let i=0;i<NP;i++){const g=PES_[i].g,v=D.a[i],q=SPE[i];if(v<=0){g.position.copy(q.p);g.rotation.set(0,q.a,0);continue}
+ for(let i=0;i<NP;i++){const g=PES_[i].g,v=D.a[i],q=SPE[i];enG([PES_[i].B],v>0);if(v<=0){g.position.copy(q.p);g.rotation.set(0,q.a,0);continue}
   const w=CRR.P[i],b=CAR.g.localToWorld(VT.set(mm(w[0]),mm(CRR.h1-CRR.p)+.0001,mm(w[1]))).clone();if(v>=1){g.position.copy(b);g.quaternion.copy(QP);continue}
   // sube de la mesa hasta encima de su pozo y baja dentro de él
   const up=V3(0,1,0).applyQuaternion(QP),e=b.clone().addScaledVector(up,.034);QA.setFromEuler(new THREE.Euler(0,q.a,0));if(v<.72){const t=v/.72;g.position.copy(arco(q.p,e,t,.050));g.quaternion.copy(QA).slerp(QP,sst2(.25,1,t))}else{const t=(v-.72)/.28;g.position.copy(e).lerp(b,t*t);g.quaternion.copy(QP)}}
  // el dinamómetro de 5 N
- {const t=D.t5,o=CAR.g.localToWorld(VT.set(0,VC-mm(PLI.vl)+DT.g+D.x5,0)).clone(),q=QP.clone().multiply(Q5);if(t<=0){D5G.position.copy(REP.p);D5G.quaternion.copy(REP.q);D5.set(0)}else if(t>=1){D5G.position.copy(o);D5G.quaternion.copy(q);D5.set(D.x5)}
+ {const t=D.t5;enG(D5L,t>0);const o=CAR.g.localToWorld(VT.set(0,VC-mm(PLI.vl)+DT.g+D.x5,0)).clone(),q=QP.clone().multiply(Q5);if(t<=0){D5G.position.copy(REP.p);D5G.quaternion.copy(REP.q);D5.set(0)}else if(t>=1){D5G.position.copy(o);D5G.quaternion.copy(q);D5.set(D.x5)}
   else{const up=V3(0,1,0).applyQuaternion(q),e=o.clone().addScaledVector(up,-D.x5+.012*(1-sst2(.80,.94,t))),u=cl(t/.82,0,1);D5G.quaternion.copy(REP.q).slerp(q,sst2(.05,.85,u));D5G.position.copy(REP.p).lerp(e,sst2(0,1,u)).add(V3(0,.09*Math.sin(Math.PI*sst2(0,1,u))*(1-u),.05*Math.sin(Math.PI*u)));const k=v5();D5G.position.addScaledVector(up,k);D5.set(k)}
   // en el móvil de pie el montaje está más girado: a 45° no da en la varilla ni con el plano tumbado, y la manga no apunta a quien mira
   antebrazo(TALL?45:48+20*sst2(0,60,D.al));MAN.pon(PMA,1,sst2(.22,.60,t))}

@@ -27,7 +27,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vl=0;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const O_=V3(0,0,0),P_=V3();
-function wSync(){const L=largo(),y=PY-L;HILOS.pon();if(PUE._y!==y||PUE._t!==TALL){PUE._y=y;PUE._t=TALL;PUE.position.y=y;cables(y);SOB.pon(LMAX+HP.dL-L);uPu.value.set(0,y,0);BOL.position.y=-L;HI.pon(O_,P_.set(0,ENG-L,0))}PEN.rotation.x=-D.th;GMA.pon();PVG.modo(GA.e.m);LED.set(GA.bien?D.v.toFixed(3):GA.txt);lista();haz();if(AUGON)augStep()}
+function wSync(){const L=largo(),y=PY-L;HILOS.pon();if(PUE._y!==y||PUE._t!==TALL){PUE._y=y;PUE._t=TALL;PUE.position.y=y;BAKE.zona.c.y=y;cables(y);SOB.pon(LMAX+HP.dL-L);uPu.value.set(0,y,0);BOL.position.y=-L;HI.pon(O_,P_.set(0,ENG-L,0))}PEN.rotation.x=-D.th;GMA.pon();PVG.modo(GA.e.m);LED.set(GA.bien?D.v.toFixed(3):GA.txt);lista();haz();if(AUGON)augStep()}
 const sig=()=>{mcSync();wSync();invalidate()};
 // deja de oscilar: la mano sujeta la esfera y la lleva a su sitio; el contador y su memoria se borran
 function para(){if(D.f){D.w0=D.f===2?D.w:0;D.a0=D.th;D.f=3;D.u=0;GMA.coge(true)}S.r=0;S.pa=0;D.T=[];D.v=0;D.lc=null;D.h=0}

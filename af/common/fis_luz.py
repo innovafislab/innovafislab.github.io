@@ -8,7 +8,9 @@ Lo que cambia (nada de ello se nota en la imagen):
 4. L.som={P,I}: malla más ligera con la que un cuerpo da sombra. L.mu=[puntos que cambian de sitio], y L.mr=[el primero, el último]: en una mano, los de los dedos que se mueven.
 5. SCN.sinPared: detrás no está la pared de azulejo, y su sombra no se calcula.
 6. La sombra en la mesa de lo que pasa a más de 8 cm de ella, muy difuminada, se hace por turnos: en un fotograma, la de las luces principales; en el siguiente, la de ambiente, y se llevan a la mesa. Al pararse, todo.
-7. Un cuerpo con b.turno=0 o 1 (cada mano) recibe su luz en un fotograma de cada dos."""
+7. Un cuerpo con b.turno=0 o 1 (cada mano) recibe su luz en un fotograma de cada dos; y el que va en el grupo pero está quieto (la mano, mientras corre el carrito), en uno de cada seis.
+8. SCN.paredFija: a la pared de detrás, que está a un metro, no llega la sombra de lo que se mueve, y no hay que rehacerla en cada fotograma.
+9. b.leve: un cuerpo que se mueve un milímetro, como una tecla, conserva la luz que tenía."""
 import pathlib
 A = pathlib.Path(__file__).resolve().parent.parent
 t = (A/'motor'/'luz.js').read_text(encoding='utf8')
@@ -32,7 +34,7 @@ c("const pt=(f,v,tG)=>new THREE.ShaderMaterial(Object.assign({uniforms:Object.as
 c('cMat=pt(false,QUITA,gM),cFij=pt(false,QUITA,gF)', 'cFij=pt(false,QUITA,gF,1)')
 c('m:new THREE.Mesh(h,cMat),', '')
 c('for(const q of[D.z,D.r,D.m,D.f])', 'for(const q of[D.z,D.r,D.f])')
-c('sT.children[0].material,cMat,mMat', 'sT.children[0].material,mMat')
+c('sT.children[0].material,cMat,mMat', 'sT.children[0].material,cFij,mMat') # en el mismo sitio: mesaSuave (fis_vis.js) los busca por su número
 c(' m: recibe la sombra de otra pieza que se mueve; f:', ' f:')
 c('for(const f of Fs){f.m=new THREE.Mesh(mr([[f.v,f.n]]),cFij);f.m.frustumCulled=false;f.on=false;', '{const gt=trozos(Fs.map(f=>[f.v,f.n]),G4);G.push(gt);Z.mf=new THREE.Mesh(gt,cFij);Z.mf.frustumCulled=false}for(const f of Fs){')
 # los móviles parados: sus puntos, ya en la sala, en la misma imagen que los de lo fijo (gF), y un dibujo para todos
@@ -40,14 +42,14 @@ c('// Los móviles se reparten en dos:', '''const _n3=new THREE.Matrix3(),enSala
  // Los móviles se reparten en dos:''')
 c("for(const f of Fs)f.on=false;const Zs=Fs.filter(f=>f.z);", "const Zs=Fs.filter(f=>f.z);")
 c("for(const f of Fs)f.on=false;B.O=O.map(b=>{const d=puntos(b);esf(b);for(const e of[d.m,d.f])e.matrixWorld.copy(b.g.matrixWorld);return {c:_s.center.clone(),r:_s.radius,m:d.m,z:b.L.I.length?d.f:null,on:false}});", "B.O=O.map(b=>{const d=puntos(b);esf(b);d.f.matrixWorld.copy(b.g.matrixWorld);return {b,c:_s.center.clone(),r:_s.radius,z:b.L.I.length?d.f:null}});if(B.O.length){for(const b of O)enSala(b);if(B.O.m)B.O.m.geometry.dispose();const g=trozos(O.map(b=>[b.L.V[0],b.L.n]),gF.value.image.data);B.O.m=new THREE.Mesh(g,cFij);B.O.m.frustumCulled=false}")
-c("dibuja([...Fs,...O].filter(f=>{const h=JK.some(e=>llega(q,e.d,f.c,f.r)),d=h||f.on;f.on=h;return d}).map(f=>f.m),sv);dibuja(D.map(d=>d.r),sv);", "dibuja(O.m?[Z.mf,O.m]:[Z.mf],sv);++nf;{const v=D.filter((d,i)=>{const t=L[i].turno,s=t!==undefined&&Q.uTo.value<.5&&nf-d.nl===1&&(nf+t)%2;if(s)medias=true;else d.nl=nf;return !s});if(v.length)dibuja(v.map(d=>d.r),sv)}")
+c("dibuja([...Fs,...O].filter(f=>{const h=JK.some(e=>llega(q,e.d,f.c,f.r)),d=h||f.on;f.on=h;return d}).map(f=>f.m),sv);dibuja(D.map(d=>d.r),sv);", "dibuja(O.m?[Z.mf,O.m]:[Z.mf],sv);++nf;{const v=D.filter((d,i)=>{const b=L[i],t=b.turno,s=Q.uTo.value<.5&&(t!==undefined&&nf-d.nl===1&&(nf+t)%2||b.tr!==tR&&nf-d.nl<6);if(s)medias=true;else d.nl=nf;return !s});if(v.length)dibuja(v.map(d=>d.r),sv)}")
 c('Q.uCt.value.set(q.c.x,q.c.y,q.c.z,q.r);', 'Q.uCp.value.copy(Q.uCt.value);Q.uCt.value.set(q.c.x,q.c.y,q.c.z,q.r);')
 # 2. la zona
 c('if(!At.r){At.c.copy(q.c);At.r=q.r+.10}', 'if(!At.r){if(B.zona){At.c.copy(B.zona.c);At.r=Math.max(B.zona.r,q.c.distanceTo(At.c)+q.r+.02)}else{At.c.copy(q.c);At.r=q.r+.10}}')
 # 3. los que se mueven juntos
 c('let A=new Set(),tA=0;', 'let A=new Set(),tA=0,tU=-1e9,gA=false;')
 c('if(!M.length&&!B.sucio&&!gira)return;const nuevo=B.sucio||M.some(b=>!A.has(b)||!activo(b))||t-tA>1500&&[...A].some(b=>t-b.tm>1500);B.sucio=false;',
-  """const G=B.grupo,gm=!!G&&M.some(b=>G.has(b)),pre=!!G&&!gA&&!M.length&&!!B.done&&!RF.v&&t-tU>120; // gm: se mueve el grupo; pre: todo está quieto y se va a afinar la imagen (foto.js): es el momento de dejar preparada su luz
+  """for(const b of M)b.tr=t;tR=t;const G=B.grupo,gm=!!G&&M.some(b=>G.has(b)),pre=!!G&&!gA&&!M.length&&!!B.done&&!RF.v&&t-tU>120; // gm: se mueve el grupo; pre: todo está quieto y se va a afinar la imagen (foto.js): es el momento de dejar preparada su luz
   if(M.length)tU=t;if(!M.length&&!B.sucio&&!gira&&!pre)return;if(gm)for(const b of G)b.tm=t;
   const nuevo=B.sucio||pre||M.some(b=>!A.has(b))||M.length>0&&![...A].some(activo)||t-tA>1500&&[...A].some(b=>activo(b)&&t-b.tm>1500);B.sucio=false;""")
 c("A=new Set(BODIES.filter(b=>b.mov&&activo(b)&&t-(b.tm??-1e9)<1500));", """const va=b=>gm||pre?M.includes(b):t-(b.tm??-1e9)<1500;gA=!!G&&(gm||!BODIES.some(b=>b.mov&&activo(b)&&!G.has(b)&&va(b)));
@@ -60,8 +62,12 @@ c("if(un)gM.value=imG();const G=gM.value.image.data;for(let i=0;i<l.n;i++){const
 c("if(!un)filas(gM.value,l.V[0],l.n);return D}", "if(!un)filas(gM.value,l.V[0]+(mu?l.mr[0]:0),mu?l.mr[1]-l.mr[0]+1:l.n);return D}")
 # 6. la sombra de lo que está alto, por turnos
 c("return {c:bx.getCenter(V3()),r:bx.min.distanceTo(bx.max)/2+.006}}", "return {c:bx.getCenter(V3()),r:bx.min.distanceTo(bx.max)/2+.006,y:bx.min.y}}")
-c("const REC={},une4=", "let turno=0,falta=false,nf=0,medias=false;const REC={},une4=")
+c("const REC={},une4=", "let turno=0,falta=false,nf=0,medias=false,tR=0;const REC={},une4=")
 c("for(const P of PLA){uT_.value=LM[P.k+et].texture;uSi.value=0;let rc=null;", "const al=st===''&&!!q&&q.y>.08&&Q.uTo.value<.5&&!B.entera,par=al&&++turno%2;falta=al||medias;medias=false;for(const P of PLA){uT_.value=LM[P.k+et].texture;uSi.value=0;let rc=null;")
+# 9. lo que apenas se mueve
+c("if(!d)continue;anota(b);b.tm=t;", "if(!d)continue;anota(b);if(b.leve&&b.mov&&B.done)continue;b.tm=t;")
+# 8. la pared, sin la sombra de lo que se mueve: B.np cuenta las veces que cambia
+c("for(const P of PLA){uT_.value=LM[P.k+et].texture;uSi.value=0;let rc=null;if(q){", "for(const P of PLA){const fp=P.k==='p'&&SCN.paredFija;if(fp&&st===''){if(!B.entera)continue;B.np=(B.np||0)+1}uT_.value=LM[P.k+et].texture;uSi.value=0;let rc=null;if(q&&!fp){")
 c("x1=Math.min(x1,la+.08);z0=Math.max(z0,-.08);z1=Math.min(z1,lb+.08);if(x1>x0&&z1>z0){", "x1=Math.min(x1,la+.08);z0=Math.max(z0,-.08);z1=Math.min(z1,lb+.08);if(st===''&&q.y>.08){x0=z0=0;x1=la;z1=lb}if(x1>x0&&z1>z0){") # siempre la mesa entera: así valen las dos imágenes aunque sean de fotogramas distintos
 c("pinta(sO,LM[kk]);pinta(sO2,LM[kk+'2']);rc=", "if(!al||par)pinta(sO,LM[kk]);if(!al||!par)pinta(sO2,LM[kk+'2']);rc=")
 c("const T=LM[P.k+st],c=P.k+st,", "if(par){REC[P.k+st]=rc||[0,0,0,0];continue}const T=LM[P.k+st],c=P.k+st,")

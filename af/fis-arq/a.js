@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('arquimedes',151318301,'cy/42AWuIfmKPoJuFIgmz6v0T0E4GlgFF8ufATmHC1/yNzNCRCjQrkdzHBlC9UGLFqko6LEGNvQCoJLcVd3cCgmZTPNOYCS6rEQ49xd4utQBxlttgiF0plMI39+cGKf9x1yN1E2Hh0lRR60RAmD86/hpAto4VueVzIVGGHgyE0/SzAZFS7+yTbCacERhssOxN9WNwSUQ1diqTq+/pvtcFadJdsgmPVSnbglWOkPtPcOTravqfRp3cn04da2Uq20qkKswrrJ/MBj8/RcFaBts653QJlqUyuFmFgUeUDdY0jtrENpQnpAa/eM8z4fgKBR1B9MqFa4=');
-const SALA=sala({az:10,k:1.02});mate();mesaSuave();
+const SALA=sala({az:10,k:1.02});mate();fondoS(SALA);mesaSuave();
 /* ================= las cuatro esferas ================= */
 // R0, radio nominal (m): cada una se escala a su diámetro. Llevan un taladro de lado a lado por el que pasa el cordón, con un nudo por debajo
 const PW=.246,PD=.176; // lados del paño en el que descansa lo que no se está usando
@@ -68,3 +68,5 @@ tiende(.264,.036,-.035);
 const ESP=V3(.140,0,-.150);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(ARM,CAL,DIN.g,POS,VA.g,PR.g,...ESF.map(e=>e.g),...HILA.map(h=>h.g),...SUE.map(b=>b.g),...PEW.map(p=>p.g));
+// se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js). También lo que cuelga, que cambia (wSync)
+BAKE.grupo=new Set(bajo(ARM,DIN.g,...HILA.map(h=>h.g)));BAKE.zona={c:V3(-.075,.375,.055),r:.44};const ESL=ESF.map(e=>bajo(e.g)),POL=bajo(POS);sombraQ(DIN.B,.002);

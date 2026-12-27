@@ -1,10 +1,10 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKwPECkounVCOJUQQ0vbbDJpeb99l/t2AvQH1Y81kwir/tqccig+WYRFnU9ByambZpGoLROw/Sh+jKqWQZKp/eugJbukZTokf5Qhx5LBqwUr5aYA==');
-sala({az:-75,k:1.02});mate();mesaSuave();
+{const u=sala({az:-75,k:1.02});mate();fondoS(u)}mesaSuave();
 /* ================= el mueble llega hasta el suelo ================= */
 // Zócalo oscuro, metido hacia dentro, y la sombra que deja alrededor. En las demás prácticas no se ve
-const YSU=-.800;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>o.userData.noFit=true);
+const YSU=-.800;{const T=SCN.tbl,w=T.x1-T.x0,d=T.z1-T.z0,cx=(T.x0+T.x1)/2,cz=(T.z0+T.z1)/2,B=new Body(SC);B.add(rbox(w-.150,-YSU-.645,d-.150,.002,.11,1),mat('#2f3236',.55,0,{nocast:true,cloud:.2,dust:.10,id:'zoc',frag:'{float y=vOP.y+.65;if(y<0.)diffuseColor.rgb*=1.-.55*exp(y*22.);}'}),MX(cx,(YSU-.645)/2,cz));B.done();B.g.traverse(o=>{o.userData.noFit=true;o.renderOrder=820}); /* después de la mesa y del mueble, que lo tapan casi entero */
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:new THREE.Vector2(w/2-.075,d/2-.075)}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform vec2 h;void main(){vec2 q=abs(p)-h;float d=length(max(q,0.))+min(max(q.x,q.y),0.),a=.62*exp(-max(d,0.)*13.)+.20*exp(-max(d,0.)*3.2);a*=1.-smoothstep(.55,.85,max(q.x,q.y));gl_FragColor=vec4(.02,.022,.026,a);}'}),q=new THREE.Mesh(new THREE.PlaneGeometry(w+1.7,d+1.7),m);q.rotation.x=-Math.PI/2;q.position.set(cx,YSU+.0008,cz);q.raycast=()=>{};q.userData.noFit=true;q.renderOrder=-20;SC.add(q);RF.hide.push(q)} // antes que la orilla del tablero (−10), que no tapa lo transparente que se dibuja después
 /* ================= el carril ================= */
 // MO: todo el montaje; su origen, el cero de la regla del carril, en la mesa. En él, x son milímetros de la regla
@@ -67,9 +67,11 @@ function rutaP(i,xv){const s=sal(PUE.matrixWorld,CLP[i]),t=sal(TMG.matrixWorld,c
 const XVU=-.537;function cables(){PUE.updateMatrixWorld(true);LPU.forEach((L,i)=>{if(!LCP[i]){const x=PUE.position.x;PUE.position.x=.370;PUE.updateMatrixWorld(true);LCP[i]=larg(rutaP(i,XVU));PUE.position.x=x;PUE.updateMatrixWorld(true)}let a=PUE.position.x+X0M-1.0,b=PUE.position.x+X0M-.10;for(let k=0;k<13;k++){const m=(a+b)/2;if(larg(rutaP(i,m))>LCP[i])a=m;else b=m}L.x=b;L.c.pon(rutaP(i,b),{s:.004})})}
 /* ================= el hilo ================= */
 // Va del pie de la varilla del carrito a la garganta de la polea y, de ahí, al gancho del portapesas. Cerca de la polea se apoya en el canto de la tapa del carrito (HL5: de ahí a la polea)
-const HMT=hiloN(),HL1=hiloL(MO,HMT,HRN),HL2=hiloL(MO,HMT,HRN),HL3=hiloL(MO,HMT,HRN),HL4=hiloL(MO,HMT,HRN),HL5=hiloL(MO,HMT,HRN),RGA_=mm(PLN.r)+HRN,HAR=(()=>{const B=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:15},(_,i)=>{const a=i/14*92*DEG;return V3(RGA_*Math.cos(a),RGA_*Math.sin(a),0)})),24,HRN,8,false),HMT);B.position.copy(RUE.g.position);MO.add(B);return B})(),HLZ=new CabV(HMT,HRN,110,6);
+const HMT=hiloN(),HL1=hiloL(MO,HMT,HRN),HL2=hiloL(MO,HMT,HRN),HL3=hiloL(MO,HMT,HRN),HL4=hiloL(MO,HMT,HRN),HL5=hiloL(MO,HMT,HRN),RGA_=mm(PLN.r)+HRN,HAR=(()=>{const B=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:15},(_,i)=>{const a=i/14*92*DEG;return V3(RGA_*Math.cos(a),RGA_*Math.sin(a),0)})),24,HRN,8,false),HMT);B.position.copy(RUE.g.position);MO.add(B);return B})(),HLZ=new CabV(HMT,HRN,288,6),HLF=new CabV(HMT,HRN,180,6);
 const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD.done();
 /* ================= el calibre, en la mesa ================= */
 CAL_T.position.set(X0M+.560,.0004,.205);CAL_T.rotation.set(-Math.PI/2,0,.10);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,...LPU.map(o=>o.c.B.g));
+movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,HLF.B.g,...LPU.map(o=>o.c.B.g));
+// se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
+BAKE.grupo=new Set([CB,ATD,RUE.B,MB,HLZ.B,HLF.B,DIS.P,EMB.P,MIZ.B,MDE.B]);BAKE.zona={c:V3(-.195,-.14,.084),r:1.32};for(const b of[CB,RUE.B,MB])sombraQ(b);

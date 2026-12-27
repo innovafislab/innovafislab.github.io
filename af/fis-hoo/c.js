@@ -34,9 +34,9 @@ function wSync(){const s=D.tr,xx=s?0:D.x;
  for(let k=0;k<2;k++){const g=TUB[k].g,r=REP[k];let t=1;if(s)t=k===D.ok?cl((s-.12)/.46,0,1):1-cl((s-.42)/.46,0,1);else if(k===D.k)t=0;
   // al descolgarlo sube un poco y se aparta de la nuez hacia delante; después baja a la mesa y se tumba
   if(t<=0){g.position.copy(C0);g.quaternion.copy(Q0)}else if(t>=1){g.position.copy(r.p);g.quaternion.copy(r.q)}else{const u=sst2(0,1,t),f=sst2(0,.30,t);g.position.copy(C0).lerp(r.p,sst2(.12,1,t)).add(V3(.012*Math.sin(Math.PI*t),.010*Math.sin(Math.PI*f*.5)*(1-u)+.05*Math.sin(Math.PI*u),.050*Math.sin(Math.PI*t)));g.quaternion.copy(Q0).slerp(r.q,sst2(.18,.98,t))}
-  TUB[k].set(!s&&k===D.k?D.x:0)}
+  TUB[k].set(!s&&k===D.k?D.x:0);enG([TUB[k].S,TUB[k].MB],k===D.k)}
  {const C=V3(0,HA-HT.g-xx-POR.L,0),t=s?s<.5?cl(s/.22,0,1):1-cl((s-.80)/.20,0,1):0;POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.03))}
- for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const g=PEW[k][i].g,v=k===D.k&&!s?D.a[i]:0,q=SPE[k][i];if(v<=0){g.position.copy(q.p);g.rotation.y=q.a;continue}const c=POS.position.clone();c.y+=POR.h+i*(HPE[k]+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i];continue}
+ for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const g=PEW[k][i].g,v=k===D.k&&!s?D.a[i]:0,q=SPE[k][i];enG([PEW[k][i].B],v>0);if(v<=0){g.position.copy(q.p);g.rotation.y=q.a;continue}const c=POS.position.clone();c.y+=POR.h+i*(HPE[k]+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i];continue}
   const e=V3(Math.cos(GIR[i]),0,-Math.sin(GIR[i])),up=.0060,c1=c.clone().addScaledVector(e,-.036);c1.y+=up;if(v<.60){const w=v/.60;g.position.copy(arco(q.p,c1,w,.045));g.rotation.y=q.a+(GIR[i]-q.a)*ease(w)}else{g.rotation.y=GIR[i];const w=(v-.60)/.40,a=ease(cl(w/.68,0,1)),b=cl((w-.68)/.32,0,1);g.position.copy(c1).addScaledVector(e,.036*a);g.position.y=c1.y-up*b*b}}
  GMA.pon();CHR.set(CR.txt);if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};

@@ -212,6 +212,10 @@
   [
    "cuerpo@h\\d+",
    "el calibre, en la mano de quien mide"
+  ],
+  [
+   "mano@",
+   "la mano que mantiene apretado el pulsador, con su brazo en el aire"
   ]
  ]
 }

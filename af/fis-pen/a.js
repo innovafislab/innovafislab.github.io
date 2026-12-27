@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('pendulo',1539806946,'XqCB8myVG7fkDtKwngNrNQgX9B4k7GJKfx9c5ht0aMz6J0GJkFDESQ==');
-pared({k:1.02});mate();mesaSuave();
+{const u=pared({k:1.02});mate();fondoQ(u)}mesaSuave();
 /* ================= soporte: trípode azul marino, varilla de 12 mm, nuez gris y portaplacas ================= */
 // El hilo sale de las placas en (0, PY, 0) y la esfera oscila según z. El haz de la puerta va según x. RX, RZ: la varilla, a la derecha y algo por detrás, para que las dos varillas horizontales queden encima una de otra
 const PY=.9750,RS=.0125,RX=.1130,RZ=-NLZ,YRT=PY+HPL+.0560,SOP=new Body(SC);tripodeP(SOP,RX,RZ,-150*DEG);varilla(SOP,RX,RZ,.0200,YRT,.0060);
@@ -51,3 +51,5 @@ function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.0
 const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));aparta([MAN]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+// se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
+BAKE.grupo=new Set([BB,MAN.B]);BAKE.zona={c:V3(-.04,.157,.214),r:.36}; // va con la altura de la esfera (wSync)

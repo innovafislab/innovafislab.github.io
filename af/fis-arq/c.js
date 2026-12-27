@@ -37,12 +37,12 @@ function ponV(p){VA.g.position.copy(via(p,.056));PR.g.position.copy(via(1-p,-.04
 function wSync(){const h=D.h,s=D.tr,G0=V3(0,h-DT.g-D.x,0),cp=D.op!==D.tp;ARM.position.y=h;DIN.g.position.set(0,h,0);DIN.set(D.x);
  const u1=s?cl(s/(cp?.40:.72),0,1):0,u3=s?cl(cp?(s-.60)/.40:(s-.28)/.72,0,1):0,uv=s&&cp?cl((s-.30)/.36,0,1):0;ponV(cp&&s?(D.op?1-uv:uv):D.p);
  let nh=0;for(let i=0;i<NE;i++){const g=ESF[i].g;const r=rad(i),C=G0.clone();C.y-=LH+r;let t=null;if(!s){if(i===D.k)t=D.de}else if(i===D.ok&&D.ok!==D.tk)t=u1;else if(i===D.tk&&D.ok!==D.tk)t=1-u3;
-  if(t===null||t>=1){g.position.copy(SIT[i].c).y=PAN.y+r;g.quaternion.copy(SIT[i].q);SUE[i].g.visible=true;continue}
+  enG(ESL[i],t!==null&&t<1);if(t===null||t>=1){g.position.copy(SIT[i].c).y=PAN.y+r;g.quaternion.copy(SIT[i].q);SUE[i].g.visible=true;continue}
   g.position.copy(t>0?arco(C,SIT[i].c,t,.055):C);g.quaternion.copy(Q0).slerp(SIT[i].q,sst2(.80,1,t));const k=sst2(.84,.985,t);SUE[i].g.visible=k>.97;if(nh<2){const H=HILA[nh++].g;H.visible=k<=.97;H.position.copy(g.position).add(V3(0,r+LH*(1-.86*k),0));H.scale.set(1+3*k,1-.86*k,1+3*k)}}
  for(;nh<2;nh++)HILA[nh].g.visible=false;
  // portapesas y pesas
- {const C=G0.clone();C.y-=POR.L;let t=1;if(!s){if(D.k===4)t=0}else if(cp)t=D.ok===4?u1:1-u3;POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.030));}
- for(let i=0;i<NP;i++){const g=PEW[i].g,v=D.a[i],c=POS.position.clone();c.y+=POR.h+i*(HPE+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i]}else if(v<=0){g.position.copy(SPE[i].p);g.rotation.y=SPE[i].a}else{const e=V3(Math.cos(GIR[i]),0,-Math.sin(GIR[i])),up=.0065,c1=c.clone().addScaledVector(e,-.036);c1.y+=up;if(v<.60){const w=v/.60;g.position.copy(arco(SPE[i].p,c1,w,.045));g.rotation.y=SPE[i].a+(GIR[i]-SPE[i].a)*ease(w)}else{g.rotation.y=GIR[i];const w=(v-.60)/.40,a=ease(cl(w/.68,0,1)),b=cl((w-.68)/.32,0,1);g.position.copy(c1).addScaledVector(e,.036*a);g.position.y=c1.y-up*b*b}}}
+ {const C=G0.clone();C.y-=POR.L;let t=1;if(!s){if(D.k===4)t=0}else if(cp)t=D.ok===4?u1:1-u3;POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.030));enG(POL,t<1)}
+ for(let i=0;i<NP;i++){const g=PEW[i].g,v=D.a[i],c=POS.position.clone();enG([PEW[i].B],v>0&&BAKE.grupo.has(POL[0]));c.y+=POR.h+i*(HPE+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i]}else if(v<=0){g.position.copy(SPE[i].p);g.rotation.y=SPE[i].a}else{const e=V3(Math.cos(GIR[i]),0,-Math.sin(GIR[i])),up=.0065,c1=c.clone().addScaledVector(e,-.036);c1.y+=up;if(v<.60){const w=v/.60;g.position.copy(arco(SPE[i].p,c1,w,.045));g.rotation.y=SPE[i].a+(GIR[i]-SPE[i].a)*ease(w)}else{g.rotation.y=GIR[i];const w=(v-.60)/.40,a=ease(cl(w/.68,0,1)),b=cl((w-.68)/.32,0,1);g.position.copy(c1).addScaledVector(e,.036*a);g.position.y=c1.y-up*b*b}}}
  // agua: nivel, lo que hay dentro y rizado
  VA.W.u.uHl.value=D.y0;VA.W.visible=true;CAU.upd(D.y0);PR.W.u.uHl.value=D.y1;PR.W.visible=true;CAP.upd(D.y1);
  if(!s&&!D.de&&D.k<4)VA.W.u.uOb.value.set(0,D.z,0,rad(D.k));else VA.W.u.uOb.value.set(0,9,0,.001);
