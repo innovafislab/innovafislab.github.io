@@ -753,7 +753,8 @@
    150,
    2764
   ],
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 4
  },
  "cir-osc": {
   "file": "app-cir-osciloscopio.html",
@@ -1163,14 +1164,15 @@
    0.158,
    0
   ],
-  "js": "__app.setN(3);__app.setAl(27);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.setN(3);__app.setAl(27);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;{let g=null;__app.SC.traverse(o=>{if(o.isMesh&&o.userData.k==='blo')g=o.parent});g.position.x+=.047;g.position.z+=-.05;g.scale.setScalar(.86);g.updateMatrixWorld(true);__app.BAKE.request()}",
   "wait": 600,
   "crop": [
    44,
    150,
    2764
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 4
  },
  "met-con": {
   "file": "app-met-conveccion.html",
@@ -1235,7 +1237,8 @@
    44,
    150,
    2764
-  ]
+  ],
+  "desenf": 4
  },
  "met-ear": {
   "file": "app-met-earth.html",
@@ -1371,7 +1374,14 @@
   "h4": "Coeficiente adiabático de los gases",
   "name": "tfe-coeficiente-adiabatico",
   "lab": "termo",
-  "view": [-0.065, 0.275, 1.2573, 0.006, 0.2, -0.003],
+  "view": [
+   -0.065,
+   0.275,
+   1.2573,
+   0.006,
+   0.2,
+   -0.003
+  ],
   "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);__app.GCR.visible=false;{const k=__app.LAY.S.k;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
   "wait": 900,
   "crop": [
