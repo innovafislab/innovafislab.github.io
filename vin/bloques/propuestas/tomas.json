@@ -1,0 +1,498 @@
+[
+ {
+  "o": "/tmp/mac/fisica_1.png",
+  "a": "app-fis-rueda-maxwell.html",
+  "v": [
+   45.8,
+   9,
+   0.4,
+   0.022,
+   0.515,
+   0.11
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.36,
+  "js": "A.SC.traverse(q=>{const u=q.material&&q.material.uniforms;if(u&&u.uPw)u.uPw.value=0});A.CAL_T.visible=false;A.CRG.visible=false;A.soltar();for(let i=0;i<9000&&A.D.d<.300;i++)A.paso(.005);for(let i=0;i<200;i++)A.manos&&A.manos(.005);window.__frz=true;;A.view(0.79936,0.15708,0.4,0.022,0.515,0.11);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fisica_2.png",
+  "a": "app-fis-caida-libre.html",
+  "v": [
+   -36,
+   6,
+   0.4,
+   0.03,
+   0.178,
+   0
+  ],
+  "fov": 28,
+  "R": 0.0022,
+  "f": 0.43,
+  "js": "A.setS(.22);A.applyState();A.soltar();for(let i=0;i<4000&&A.D.t<.135;i++)A.paso(.001);window.__frz=true;;A.view(-0.62832,0.10472,0.4,0.03,0.178,0);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fisica_3.png",
+  "a": "app-fis-plano-inclinado.html",
+  "v": [
+   -20,
+   9,
+   0.47,
+   -0.105,
+   0.158,
+   -0.055
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.44,
+  "js": "A.setN(3);A.setAl(27);for(let i=0;i<400;i++)A.paso(.02);window.__frz=true;;A.view(-0.34907,0.15708,0.47,-0.105,0.158,-0.055);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/ampliacion_1.png",
+  "a": "app-amp-campo-magnetico.html",
+  "v": [
+   -38,
+   8,
+   0.76,
+   0.09,
+   0.235,
+   0.11
+  ],
+  "fov": 34,
+  "R": 0.004,
+  "f": 0.66,
+  "js": "window.__frz=true;A.LAB().g=[1,1];A.setCe(-(.018+A.LAB().off));A.AMM.ms=-1;A.TES.ya();A.mide();;A.view(-0.66323,0.13963,0.76,0.09,0.235,0.11);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/ampliacion_2.png",
+  "a": "app-amp-campo-electrico.html",
+  "v": [
+   -12,
+   6,
+   0.42,
+   -0.145,
+   0.255,
+   -0.24
+  ],
+  "fov": 34,
+  "R": 0.0025,
+  "f": 0.4,
+  "js": "window.__frz=true;;A.view(-0.20944,0.10472,0.42,-0.145,0.255,-0.24);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/ampliacion_3.png",
+  "a": "app-amp-induccion.html",
+  "v": [
+   -58,
+   9,
+   0.44,
+   -0.36,
+   0.115,
+   0.022
+  ],
+  "fov": 36,
+  "R": 0.003,
+  "f": 0.4,
+  "js": "window.__frz=true;A.LAB().g=[1,1];A.AMM.ms=A.VOL.ms=A.BMU.ms=-1;A.mide();;A.view(-1.01229,0.15708,0.44,-0.36,0.115,0.022);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fluidos_1.png",
+  "a": "app-flu-liquido-rotacion.html",
+  "v": [
+   10,
+   12,
+   0.34,
+   0.004,
+   0.268,
+   0
+  ],
+  "fov": 36,
+  "R": 0.0025,
+  "f": 0.31,
+  "js": "A.setV(8.6);A.steady();A.ROT.rotation.y=-.60;A.view(0.17453,0.20944,0.34,0.004,0.268,0);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.geometry&&o.geometry.attributes&&o.geometry.attributes.aC&&o.material.uniforms&&o.material.uniforms.uR)o.visible=false});A.ROT.rotation.y=.30;A.paso(0,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fluidos_2.png",
+  "a": "app-flu-viscosidad-agua.html",
+  "v": [
+   -16,
+   7,
+   0.28,
+   0.02,
+   0.268,
+   0
+  ],
+  "fov": 34,
+  "R": 0.0025,
+  "f": 0.26,
+  "js": "A.S().y=.26;A.recoger();for(let i=0;i<440;i++)A.paso(.05);window.__frz=true;;A.view(-0.27925,0.12217,0.28,0.02,0.268,0);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fluidos_3.png",
+  "a": "app-flu-ondas-sonoras.html",
+  "v": [
+   -30,
+   12,
+   0.5,
+   -0.17,
+   0.1,
+   0
+  ],
+  "fov": 36,
+  "R": 0.003,
+  "f": 0.44,
+  "js": "A.pestana(1);window.__frz=true;;A.view(-0.52360,0.20944,0.5,-0.17,0.1,0);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/termo_1.png",
+  "a": "app-tfe-joule-thomson.html",
+  "v": [
+   -20,
+   7,
+   0.36,
+   0.125,
+   0.15,
+   0.115
+  ],
+  "fov": 34,
+  "R": 0.0025,
+  "f": 0.33,
+  "js": "for(let i=0;i<30;i++)A.paso(.05);window.__frz=true;;A.view(-0.34907,0.12217,0.36,0.125,0.15,0.115);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/termo_2.png",
+  "a": "app-tfe-motor-stirling.html",
+  "v": [
+   23,
+   7,
+   0.305,
+   0.03,
+   0.134,
+   0.165
+  ],
+  "fov": 30,
+  "R": 0.0025,
+  "f": 0.28,
+  "js": "for(let i=0;i<207;i++)A.paso(.02);A.view(0.40143,0.12217,0.305,0.03,0.134,0.165);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/termo_3.png",
+  "a": "app-tfe-capacidad-gases.html",
+  "v": [
+   -10,
+   6,
+   0.52,
+   0.03,
+   0.205,
+   -0.13
+  ],
+  "fov": 32,
+  "R": 0.003,
+  "f": 0.48,
+  "js": "A.calienta(1);for(let i=0;i<105;i++)A.paso(.02);window.__frz=true;;A.view(-0.17453,0.10472,0.52,0.03,0.205,-0.13);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/meteo_2.png",
+  "a": "app-met-irradiacion-solar.html",
+  "v": [
+   12,
+   7,
+   0.78,
+   -0.135,
+   0.232,
+   -0.36
+  ],
+  "fov": 34,
+  "R": 0.004,
+  "f": 0.76,
+  "js": "window.__frz=true;A.setA(64);A.setD(.46);A.POL.set('DCV2');A.LXO.ya=true;A.paso(.05);A.CIAS.g.position.x=.385;A.CIAS.g.position.y=.425;A.CIAS.g.updateMatrixWorld(true);A.BAKE.request();;A.view(0.20944,0.12217,0.78,-0.135,0.232,-0.36);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/meteo_3.png",
+  "a": "app-met-invernadero.html",
+  "v": [
+   10,
+   6,
+   0.49,
+   0.035,
+   0.18,
+   0.03
+  ],
+  "fov": 30,
+  "R": 0.0035,
+  "f": 0.45,
+  "js": "A.view(0.17453,0.10472,0.49,0.035,0.18,0.03);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/cuantica_2.png",
+  "a": "app-cua-zeeman.html",
+  "v": [
+   44,
+   9,
+   0.7,
+   -0.09,
+   0.215,
+   -0.1
+  ],
+  "fov": 36,
+  "R": 0.004,
+  "f": 0.62,
+  "js": "A.setX(41.5);for(let i=0;i<120;i++)A.paso(.03,0);window.__frz=true;;A.view(0.76794,0.15708,0.7,-0.09,0.215,-0.1);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/cuantica_3.png",
+  "a": "app-cua-hidrogeno.html",
+  "v": [
+   -32,
+   10,
+   0.7,
+   0.01,
+   0.265,
+   0.05
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.66,
+  "js": "A.setTubo(1);for(let i=0;i<200;i++)A.paso(.03,0);A.setC(0,A.LAB().xt-A.posR(486.13));A.setC(1,A.LAB().xt+A.posR(486.13));window.__frz=true;;A.view(-0.55851,0.17453,0.7,0.01,0.265,0.05);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.S().lz=0;for(let i=0;i<160;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/electromagnetismo_1.png",
+  "a": "app-emo-esferas.html",
+  "v": [
+   -22,
+   5,
+   0.48,
+   0.02,
+   0.222,
+   0
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.46,
+  "js": "A.setV(10);A.quieta();A.S().Q[1]=70;A.S().Q[0]=0;A.view(-0.38397,0.08727,0.48,0.02,0.222,0);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.S().Q[1]=70;A.paso(.03);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/electromagnetismo_2.png",
+  "a": "app-emo-hall.html",
+  "v": [
+   -24,
+   10,
+   0.28,
+   0.018,
+   0.108,
+   0.075
+  ],
+  "fov": 36,
+  "R": 0.0022,
+  "f": 0.25,
+  "js": "A.view(-0.41888,0.17453,0.28,0.018,0.108,0.075);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/electromagnetismo_3.png",
+  "a": "app-emo-momento-espiras.html",
+  "v": [
+   -62,
+   5,
+   0.76,
+   0,
+   0.25,
+   -0.02
+  ],
+  "fov": 36,
+  "R": 0.004,
+  "f": 0.68,
+  "js": "A.view(-1.08210,0.08727,0.76,0,0.25,-0.02);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/circuitos_1.png",
+  "a": "app-cir-rc.html",
+  "v": [
+   -9,
+   4.5,
+   0.046,
+   0.1345,
+   0.0214,
+   0.152
+  ],
+  "fov": 46,
+  "R": 0.0005,
+  "f": 0.046,
+  "js": "A.HOJ.g.userData.noFit=false;window.__frz=true;;A.view(-0.15708,0.07854,0.046,0.1345,0.0214,0.152);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/circuitos_2.png",
+  "a": "app-cir-impedancias.html",
+  "v": [
+   -12,
+   9,
+   0.07,
+   0.146,
+   0.0185,
+   0.158
+  ],
+  "fov": 42,
+  "R": 0.0007,
+  "f": 0.067,
+  "js": "A.HOJ.g.userData.noFit=false;window.__frz=true;;A.view(-0.20944,0.15708,0.07,0.146,0.0185,0.158);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/circuitos_3.png",
+  "a": "app-cir-thevenin.html",
+  "v": [
+   -20,
+   12,
+   0.088,
+   0.068,
+   0.013,
+   0.115
+  ],
+  "fov": 42,
+  "R": 0.0008,
+  "f": 0.084,
+  "js": "A.setQ(0);for(let i=0;i<260;i++)A.paso(.03);window.__frz=true;;A.view(-0.34907,0.20944,0.088,0.068,0.013,0.115);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fai_1.png",
+  "a": "app-fai-rlc.html",
+  "v": [
+   4,
+   7,
+   0.125,
+   0.046,
+   0.04,
+   0.012
+  ],
+  "fov": 42,
+  "R": 0.001,
+  "f": 0.118,
+  "js": "A.setB(100);A.setPo(-.45);window.__frz=true;;A.view(0.06981,0.12217,0.125,0.046,0.04,0.012);A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fai_2.png",
+  "a": "app-fai-pohl-amortiguadas.html",
+  "v": [
+   -38,
+   4,
+   0.27,
+   0.09,
+   0.16,
+   0.012
+  ],
+  "fov": 36,
+  "R": 0.002,
+  "f": 0.245,
+  "js": "A.setPart(1);A.S().v=1;A.applyState();A.D.e=0;A.D.f=9.4;A.D.ct=9.39;A.wSync();A.LUZ.todo();window.__frz=true;;A.view(-0.66323,0.06981,0.27,0.09,0.16,0.012);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/fai_3.png",
+  "a": "app-fai-pendulo-simple.html",
+  "v": [
+   -35,
+   6,
+   0.52,
+   0.0,
+   0.31,
+   0.16
+  ],
+  "fov": 36,
+  "R": 0.003,
+  "f": 0.44,
+  "js": "A.para();A.setL(.70);A.setX(.25);for(let i=0;i<500;i++)A.paso(.02);window.__frz=true;;A.view(-0.61087,0.10472,0.52,0.0,0.31,0.16);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});A.SC.traverse(o=>{if(o.isSprite)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/faioi_1.png",
+  "a": "app-mec-giroscopo.html",
+  "v": [
+   62,
+   6,
+   0.6,
+   0.1,
+   0.235,
+   0
+  ],
+  "fov": 36,
+  "R": 0.004,
+  "f": 0.5,
+  "js": "A.setPart(1);A.S().r=1;A.S().tr=.108;A.applyState();Object.assign(A.D,{e:5,T:6.43,k0:0,k1:0,w:58,a:.6,g:0,gt:0,c:1,ct:1,ph:-.30,pi:0});A.wSync();A.LUZ.todo();window.__frz=true;;A.view(1.08210,0.10472,0.6,0.1,0.235,0);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/faioi_2.png",
+  "a": "app-fis-rueda-maxwell.html",
+  "v": [
+   -40,
+   5,
+   0.42,
+   0.0,
+   0.515,
+   0.09
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.39,
+  "js": "A.SC.traverse(q=>{const u=q.material&&q.material.uniforms;if(u&&u.uPw)u.uPw.value=0});A.CAL_T.visible=false;A.CRG.visible=false;A.soltar();for(let i=0;i<9000&&A.D.d<.300;i++)A.paso(.005);for(let i=0;i<200;i++)A.manos&&A.manos(.005);window.__frz=true;;A.view(-0.69813,0.08727,0.42,0.0,0.515,0.09);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/faioi_3.png",
+  "a": "app-mec-steiner.html",
+  "v": [
+   28,
+   16,
+   0.5,
+   0.03,
+   0.205,
+   0.035
+  ],
+  "fov": 36,
+  "R": 0.003,
+  "f": 0.46,
+  "js": "A.S().n=4;A.S().t=4.181;A.applyState();A.D.e=0;A.D.f=1.35;A.wSync();A.LUZ.todo();window.__frz=true;;A.view(0.48869,0.27925,0.5,0.03,0.205,0.035);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/mecanica_1.png",
+  "a": "app-mec-momento-angular.html",
+  "v": [
+   -14,
+   31,
+   0.5,
+   0.006,
+   0.184,
+   0.032
+  ],
+  "fov": 30,
+  "R": 0.003,
+  "f": 0.42,
+  "js": "A.setF(62);A.soltar();for(let i=0;i<58;i++)A.paso(.02);window.__frz=true;;{const B=new THREE.Box3(),C=new THREE.Vector3(),S=new THREE.Vector3(),L=[];A.SC.updateMatrixWorld(true);const m=g=>{B.setFromObject(g);B.getCenter(C);B.getSize(S)};for(const q of A.BODIES){const g=q.isObject3D?q:q.g||q.o;if(!g||!g.isObject3D)continue;m(g);if(C.x<-.2||(Math.abs(C.y)<.02&&C.z>0))L.push(g)}A.SC.traverse(g=>{if(!g.isMesh)return;m(g);if(Math.abs(C.y)<.002&&S.y<.002&&S.x>.2&&S.x<1)L.push(g)});L.forEach(g=>g.visible=false);A.BAKE.request()}A.view(-0.24435,0.54105,0.5,0.006,0.184,0.032);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/mecanica_2.png",
+  "a": "app-mec-oscilaciones-forzadas.html",
+  "v": [
+   -22,
+   7,
+   0.52,
+   0.1,
+   0.15,
+   0
+  ],
+  "fov": 34,
+  "R": 0.003,
+  "f": 0.49,
+  "js": "A.setPart(1);A.S().v=1;A.applyState();A.D.e=0;A.D.f=4.2;A.D.ct=1.91;A.wSync();A.LUZ.todo();window.__frz=true;;A.view(-0.38397,0.12217,0.52,0.1,0.15,0);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ },
+ {
+  "o": "/tmp/mac/mecanica_3.png",
+  "a": "app-mec-giroscopo.html",
+  "v": [
+   36,
+   9,
+   0.73,
+   0.075,
+   0.228,
+   0
+  ],
+  "fov": 36,
+  "R": 0.004,
+  "f": 0.61,
+  "js": "A.setPart(1);A.S().r=1;A.S().tr=.108;A.applyState();Object.assign(A.D,{e:5,T:6.43,k0:0,k1:0,w:58,a:.6,g:0,gt:0,c:1,ct:1,ph:-.30,pi:0});A.wSync();A.LUZ.todo();window.__frz=true;;A.view(0.62832,0.15708,0.73,0.075,0.228,0);{const d0=JSON.parse(JSON.stringify(A.D,(k,v)=>typeof v==='number'||typeof v==='boolean'||k===''?v:undefined));A.setAug(true);for(let i=0;i<70;i++)A.paso(.03,0);Object.assign(A.D,d0);A.wSync&&A.wSync();A.paso(1e-6,0)}A.SC.traverse(o=>{if(o.isSprite&&Math.abs(o.scale.x/o.scale.y-2)<.06)o.visible=false});"
+ }
+]
