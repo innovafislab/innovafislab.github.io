@@ -119,7 +119,12 @@ const IG='<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><g 
 mcTabs([[0,'CO₂'],[1,'N₂']],()=>S.g,gas,'Gas');
 mcSl(()=>({l:()=>'Presión',n:'Presión, con el tornillo del manorreductor',a:0,b:PMX,s:.1,f:1,g:()=>S.p,w:setP,hl:'re'+D.gc}));
 mcActs([{go:true,h:()=>IG+'<span>'+(S.vb&&S.vl?'Cerrar el gas':'Abrir el gas')+'</span>',on:()=>abre(!(S.vb&&S.vl))}]);
+/* ================= la hoja de la pared (common/tfe_hoja.js) ================= */
+// Se pone sola en el hueco que queda en la pared, junto al manómetro, donde no la tape nada. De cerca se mira algo desde arriba: a su altura, la cámara quedaría dentro del medidor
+KEYS.hoj={dbl(){const v=HOJ.cerca();v[3]=.30;return v}};tocaM(HOJ.g,'hoj');
+{const cj=(g,m,x0,x1,y0,y1,z0,z1)=>{g.updateWorldMatrix(true,false);const b=new THREE.Box3(),M=m?g.matrixWorld.clone().multiply(m):g.matrixWorld;for(let i=0;i<8;i++)b.expandByPoint(V3(i&1?x0:x1,i&2?y0:y1,i&4?z0:z1).applyMatrix4(M));return [b.min.toArray(),b.max.toArray()]};
+ viste(HOJ,{p:()=>TALL?[-.36,.42]:[-.365,.140],k:[1,.5],r:[.60,.30],yb:-.16,li:()=>[TME,cj(GA,0,XM-.040,XM+.036,YT,YM+.040,ZM-.030,ZM+.030),cj(GA,0,-XPL,XPL,0,YT+.030,-.05,.05),...BOT.flatMap(b=>[cj(GC,0,b.x-.075,b.x+.075,YF+.05,b.h+.140,ZBO-.075,ZBO+.075),cj(GC,b.v,-.032,.205,-.135,.104,-.038,.044)]),cj(GC,0,-.145,.145,.270,.310,-.60,-.55)]})}
 //@@FILE ayu.js
-const API={AYU,SON,GOL,D,GA,GT,GC,GOM,CAS,SER,LAY,DSM,setP,gas,abre,gira1,pulsaM,ajuste,registra,wSync,quieto,avanza,mide,PRE,GAS,DS,MV,BOT,BOTM};
+const API={AYU,HOJ,SON,GOL,D,GA,GT,GC,GOM,CAS,SER,LAY,DSM,setP,gas,abre,gira1,pulsaM,ajuste,registra,wSync,quieto,avanza,mide,PRE,GAS,DS,MV,BOT,BOTM};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({man:1,mh0:1,mh1:1});

@@ -14,6 +14,7 @@
  mna:{a:'apa',p:[GA],z:zCil('z',ZM-.0150,ZM+.0200,.0322,XM,YM,GA),t:'Manómetro',d:'Mide cuánto mayor es la presión del gas antes del disco que la de la sala: <i>P</i> = <i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>. Esa diferencia es la que hace expandirse al gas, y es lo que se cambia de una medida a otra.'},
  ga1:{a:'apa',sol:true,n:1,si:()=>AUGON,z:zCil('x',-.1235,-.0026,.0205,YT,0,GA),t:'Gas antes del disco',d:'Todavía no se ha expandido. Está a la presión <i>P</i><sub>1</sub> y a la temperatura '+T1+', con las moléculas más juntas que después del disco. A esa distancia se atraen un poco: por eso, al separarse, perderán velocidad.'},
  ga2:{a:'apa',sol:true,n:1,si:()=>AUGON,z:zCil('x',.0026,.1245,.0205,YT,0,GA),t:'Gas después del disco',d:'Ya se ha expandido: está a la presión de la sala y sus moléculas están más separadas. Para alejarse han gastado parte de su energía de movimiento, y por eso el gas está más frío. En un gas ideal, sin atracción entre ellas, la temperatura no cambiaría.'},
+ hoj:{a:'apa',p:[HOJ.g],si:()=>HOJ.si,t:'Esquema de la expansión',d:'Resume lo que pasa dentro del tubo de vidrio: el gas cruza el disco poroso, pasa de la presión <i>P</i><sub>1</sub> a la de la sala, <i>P</i><sub>2</sub>, y se enfría sin haber cedido calor. Haz doble clic para verlo de cerca.'},
  /* medidor */
  ds0:{a:'med',p:[GT],z:pm(DXD-.0480,DXD+.0480,DYD[0]-.0155,DYD[0]+.0155),i:()=>qP(0),t:PT_('Pantalla de arriba'),d:PD},
  ds1:{a:'med',p:[GT],z:pm(DXD-.0480,DXD+.0480,DYD[1]-.0155,DYD[1]+.0155),i:()=>qP(1),t:PT_('Pantalla de abajo'),d:PD},
