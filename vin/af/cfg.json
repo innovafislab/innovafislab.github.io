@@ -984,7 +984,7 @@
    0.28,
    1.172,
    0.068,
-   0.1616,
+   0.17,
    -0.0052
   ],
   "js": "window.__frz=true;{const k=__app.LAY.S.r;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
