@@ -26,9 +26,9 @@ function martilloM(O){const B=O.M=new Body(O.g),a=.0112,ac=mat('#a9acae',.30,.92
  {const P=[],q=11.0,c=2.4;for(let i=0;i<4;i++){const s=[[1,1],[-1,1],[-1,-1],[1,-1]][i],u=i%2?[0,1]:[1,0];P.push([s[0]*(q-(i%2?0:0)),s[1]*(q-c)],[s[0]*(q-c),s[1]*q]);if(i%2)P.push(P.splice(P.length-2,1)[0])}B.add(sheet(P,.0085,.0007),ac,mul(M,MX(0,-.0398,0,Math.PI/2)))}
  pz([[5.0,40.5],[2.3,55],[1.4,56.4],[-.6,56.4],[-1.5,55],[-4.2,40.5]],20.6,.7,ac);
  // el mango, de fresno, ovalado, algo más grueso al final; sale un poco por el otro lado, con su cuña
- {const L=.262,n=30,k=22,R=x=>{const u=x/L;return .0082+.0009*Math.sin(Math.PI*Math.min(1,u*1.25))-.0010*Math.exp(-Math.pow((u-.45)/.2,2))+.0032*sst(.55,.97,u)},P=[],N=[],I=[],S=[-.0142,-.0138];for(let i=0;i<=n;i++)S.push(.012+(L-.012)*i/n);S.push(L+.0016,L+.0024,L+.0025);
-  const rr=x=>x<-.0140?.0062:x<.012?.0070:x>L?[.0116,.0098,.00001][x>L+.00245?2:x>L+.002?1:0]:R(x);for(const x of S)for(let j=0;j<=k;j++){const f=j/k*Math.PI*2,r=rr(x),y=r*.84*Math.sin(f),z=r*1.22*Math.cos(f),ny=Math.sin(f)/.84,nz=Math.cos(f)/1.22,h=Math.hypot(ny,nz),e=x>L+.0022?1:x>L+.001?.7:x<-.0141?-1:0;P.push(-x,y,z);N.push(-e,ny/h*(1-Math.abs(e)),nz/h*(1-Math.abs(e)))}
-  for(let i=0;i<S.length-1;i++)for(let j=0;j<k;j++){const u=i*(k+1)+j,v=u+k+1;I.push(u,v,u+1,u+1,v,v+1)}const g=geo(P,N,I);g.computeVertexNormals();g.userData.rj=[[0,S.length,k+1,-1]];B.add(g,mat('#dcc39c',.56,0,{id:'man',wood:{ax:'x',s:1.2,k:1},dust:.04}),MX(0,a+.0002,0,0,0,.0030));
+ {const L=.262,n=30,k=22,R=x=>{const u=x/L;return .0082+.0009*Math.sin(Math.PI*Math.min(1,u*1.25))-.0010*Math.exp(-Math.pow((u-.45)/.2,2))+.0032*sst(.55,.97,u)},P=[],N=[],I=[],S=[-.01425,-.0142,-.0137];for(let i=0;i<=n;i++)S.push(.012+(L-.012)*i/n);S.push(L+.0016,L+.0024,L+.0025);
+  const rr=x=>x<-.01422?.00001:x<-.0140?.0064:x<.012?.0070:x>L?[.0116,.0098,.00001][x>L+.00245?2:x>L+.002?1:0]:R(x);for(const x of S)for(let j=0;j<=k;j++){const f=j/k*Math.PI*2,r=rr(x),y=r*.84*Math.sin(f),z=r*1.22*Math.cos(f),ny=Math.sin(f)/.84,nz=Math.cos(f)/1.22,h=Math.hypot(ny,nz),e=x>L+.0022?1:x>L+.001?.7:x<-.0141?-1:0;P.push(-x,y,z);N.push(-e,ny/h*(1-Math.abs(e)),nz/h*(1-Math.abs(e)))}
+  for(let i=0;i<S.length-1;i++)for(let j=0;j<k;j++){const u=i*(k+1)+j,v=u+k+1;I.push(u,u+1,v,u+1,v+1,v)}const g=geo(P,N,I);g.computeVertexNormals();g.userData.rj=[[0,S.length,k+1,1]];B.add(g,mat('#dcc39c',.56,0,{id:'man',wood:{ax:'x',s:1.2,k:1},dust:.04}),MX(0,a+.0002,0,0,0,.0030));
   B.add(rbox(.0012,.0022,.0110,.0002,.02),ac,MX(.0140,a+.0002,0))}
  B.done();return B}
 /* ----- la pluma ----- */

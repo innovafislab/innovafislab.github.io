@@ -37,8 +37,8 @@ function barcoM(O,x,z,a){const B=O.C=new Body(O.g),M0=MX(x,.0004,z,0,a),L=.075,b
   const bor=u=>[u*L,.0345+.0125*Math.pow(Math.abs(u),2.1),s*w*(1-u*u)],fon=u=>[u*b,0,s*w0*(1-u*u)],F=(U,v)=>{const u=U*2-1,p=bor(u),q=fon(u),k=v+.045*Math.sin(Math.PI*v);return [q[0]+(p[0]-q[0])*v,q[1]+(p[1]-q[1])*v,q[2]+(p[2]-q[2])*k]};cara(F,(U,v)=>[(U*2-1)*(b+(L-b)*v),v*.036],28,5,s);
   // la solapa: el papel va doble en la mitad de arriba, y su canto se nota
   cara((U,v)=>{const p=F(U,.46+.54*v),n=.00042;return [p[0]*1.001,p[1]+.0001,p[2]+s*n*(1-Math.abs(U*2-1))]},(U,v)=>[(U*2-1)*(b+(L-b)*(.46+.54*v))+.0013,v*.0195+.002],28,3,s);
-  // el pico: dos triángulos que se juntan arriba, con el doblez en medio
-  cara((U,v)=>{const u=U*2-1,k=1-v,z=s*(.0125*(1-Math.abs(u)*.96)*k+.0004);return [u*.051*k,.0085+.0735*v,z]},(U,v)=>{const u=(U*2-1)*.051*(1-v),q=.0735*v;return [(u+q)*.7071,(q-u)*.7071+.0011]},8,9,s)}
+  // el pico, de punta a escuadra: dos triángulos que se juntan arriba, con el doblez en medio. Dentro del casco se estrecha con él
+  {const h=.0655,an=v=>Math.min(h*(1-v),.0400+.0320*(.0085+h*v)/.0395);cara((U,v)=>{const u=U*2-1;return [u*an(v),.0085+h*v,s*(.0125*(1-Math.abs(u)*.96)*(1-v)+.0004)]},(U,v)=>{const u=(U*2-1)*an(v),q=h*v;return [(u+q)*.7071,(q-u)*.7071+.0011]},8,12,s)}}
  // el fondo
  cara((U,v)=>{const u=U*2-1;return [u*b,.0003,(v*2-1)*w0*(1-u*u)*.98]},(U,v)=>[(U*2-1)*b,(v*2-1)*w0],20,2,-1);
  B.done();return B}

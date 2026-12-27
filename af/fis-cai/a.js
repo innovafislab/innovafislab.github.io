@@ -28,10 +28,10 @@ function hilos(){CRG.updateMatrixWorld(true);MO.updateMatrixWorld(true);[LRO,LNE
 const LIL=1.98,gd=V3();let RUI=null;
 function rutaI(y,R){const c=CIL,[X,Z]=c.c,g=.0050,F=c.F,m=84,E=RCE.p.clone().setY(RCE.p.y+y).applyMatrix4(MO.matrixWorld),d=RCE.d.clone().transformDirection(MO.matrixWorld),t=E.y,p=[A3(E.clone().addScaledVector(d,-.003))],Q=(x,h,z)=>A3(V3(x,0,z).applyMatrix4(MO.matrixWorld).setY(h)),h2=Math.max(t-.075,t*.60);
  // rodea la esquina de la columna y cae por detrás de ella
- herm(p[0],[d.x*.034,d.y*.034,d.z*.034],Q(-.0268,t+.0050,-.0290),[.013,-.004,-.017],8,p);herm(p[8],[.022,-.007,-.029],Q(.0020,t-.0100,-.0400),[.038,-.024,-.004],10,p);herm(p[18],[.050,-.032,-.005],Q(.0300,h2,-.0560),[.020,-(t-h2)*.9,-.012],14,p);
- // vueltas: at(a), punto y sentido de la marcha en el ángulo a; giran hacia la derecha por delante y vuelven por detrás
- const at=a=>{const q=R-g*a/(2*Math.PI),k=c.a-a,C=Math.cos(k),S=Math.sin(k);return [X+q*C,Z+q*S,S,-C]},o0=p[p.length-1],u=at(0),w=Math.hypot(u[0]-o0[0],u[1]-o0[2]),k=w+.30*o0[1];
- herm(o0,[.020+.25*w,-1.7*o0[1],-.012-.10*w],[u[0],R_,u[1]],[u[2]*k,0,u[3]*k],34,p);for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],R_+.0048*sst(F-.9,F,a),q[1]])}
+ herm(p[0],[d.x*.034,d.y*.034,d.z*.034],Q(-.0268,t+.0050,-.0290),[.013,-.004,-.017],8,p);herm(p[8],[.022,-.007,-.029],Q(.0020,t-.0100,-.0400),[.038,-.024,-.004],10,p); // vueltas: at(a), punto y sentido de la marcha en el ángulo a; giran hacia la derecha por delante y vuelven por detrás
+ const at=a=>{const q=R-g*a/(2*Math.PI),k=c.a-a,C=Math.cos(k),S=Math.sin(k);return [X+q*C,Z+q*S,S,-C]},o0=Q(.0300,h2,-.0560),u=at(0),w=Math.hypot(u[0]-o0[0],u[1]-o0[2]),k=w+.30*o0[1],cae=[.020+.25*w,-1.7*o0[1],-.012-.10*w];
+ // los dos tramos llegan a o0 y salen de él en la misma dirección: si no, el cable hacía ahí un codo
+ herm(p[18],[.050,-.032,-.005],o0,cae.map(v=>v*(t-h2)*.9/(1.7*o0[1])),14,p);herm(o0,cae,[u[0],R_,u[1]],[u[2]*k,0,u[3]*k],34,p);for(let i=1;i<=m;i++){const a=F*i/m,q=at(a);p.push([q[0],R_+.0048*sst(F-.9,F,a),q[1]])}
  // de las vueltas al cronómetro, por detrás
  const f=at(F),o=p[p.length-1],G=RCT.p.clone().applyMatrix4(CRG.matrixWorld).addScaledVector(gd.copy(RCT.d).transformDirection(CRG.matrixWorld),-.003),T=G.clone().addScaledVector(gd,.010);let z=o,dz=[f[2],0,f[3]];
  for(const h of c.v){const l=Math.hypot(h[0]-z[0],h[1]-z[2]),e=[h[2],0,h[3]];herm(z,dz.map(v=>v*l),[h[0],R_,h[1]],e.map(v=>v*l),16,p);z=[h[0],R_,h[1]];dz=e}
