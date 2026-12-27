@@ -15,12 +15,13 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
   · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
-    (columna IFLDocs, puesta a mano en el equipo). «Fotos» lleva a la página de la práctica
-    (SitePages/Practicas/<número de su carpeta>.aspx), con «Volver» a la de su laboratorio, los otros documentos y todas las fotos.
+    (columna IFLDocs, puesta a mano en el equipo).
+  · «Fotos» y «Otros» llevan cada uno a su página, y arriba pone qué va en ella y qué va en la otra. (Al principio era la misma para los dos, y confundía: se entraba
+    en «Fotos» y lo primero era «Arrastra aquí un documento».) «Fotos» es solo para las del montaje, las que salen en las miniaturas: SitePages/Practicas/<número de su carpeta>.aspx.
   · «Otros» es el cajón de lo que no es ficha ni foto: el manual de un aparato, una referencia, un vídeo… No se pregunta de qué tipo es: se ve por el icono y el nombre.
-    Vacío, lleva a añadirlo a la página de la práctica, con la misma fila que la de arriba («Arrastra aquí un documento», «Añade un enlace»). Con algo dentro, dice cuántos hay
-    y abre la lista. Es otra biblioteca, «Otros documentos», con una carpeta por práctica. Un documento soltado encima de una tarjeta cae entre las fotos y pasa solo a «Otros».
-  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en la página de la práctica. En el mosaico entra sola en cinco minutos como mucho, igual que el número de «Otros»:
+    Vacío, lleva a añadirlo a su página (SitePages/Otros/<el mismo número>.aspx), con la misma fila que la de arriba («Arrastra aquí un documento», «Añade un enlace»). Con algo
+    dentro, dice cuántos hay y abre la lista, que acaba en «Añadir o quitar». Es otra biblioteca, «Otros documentos», con una carpeta por práctica. Un documento soltado encima de una tarjeta cae entre las fotos y pasa solo a «Otros».
+  · Una foto nueva sale como «+1» en su tarjeta y se ve ya en su página. En el mosaico entra sola en cinco minutos como mucho, igual que el número de «Otros»:
     los pone la tarea «Miniaturas de la página Profesores» de Power Automate, en la cuenta del propietario del equipo (miniaturas.json es una copia de cómo está hecha), que es
     también la que pasa a «Otros» un documento soltado en una tarjeta. Si se parase, las tarjetas dejarían de cambiar y todo lo demás seguiría igual: se ponen al día volviendo
     a ejecutar el guion.
