@@ -154,7 +154,7 @@ const GCR=new THREE.Group();SC.add(GCR);const CRO=cronoA(GCR,MX());
 
 /* ================= cada aparato en su sitio, y las gomas y los cables que los unen ================= */
 // [x, z, giro]: o, matraz y soporte (el tubo, siempre en el origen); b, botella; p, bomba; t, tubo secador; c, cronómetro; k, calibre; a, barómetro, [x, y] en la pared; e, giro del tubo acodado; l, hacia qué lado sale la llave. Una disposición apaisada (S) y otra para el móvil en vertical (T)
-const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1560,.3300],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG]},
+const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1260,.3080],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG]},
  T:{o:[.0550,.0000,36*DEG],b:[-.0900,.0200,10*DEG],e:47*DEG,l:1,p:[-.0950,-.1720,46*DEG],t:[-.1870,.0180,-79*DEG],a:[-.0350,.3750],c:[.1350,.1500,-8*DEG],k:[-.0450,.2600,4*DEG]}};
 const MLA=(L,k)=>MX(L[k][0],0,L[k][1],0,L[k][2]),PT=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
 const CAB={},gr=GOMR+.0002,tz0=SCN.tbl.z0,RYT=-.150,RZT=tz0+.028,ENCM=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'}),

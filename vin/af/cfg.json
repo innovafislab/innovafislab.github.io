@@ -652,11 +652,11 @@
   "name": "met-coef-adiabatico",
   "lab": "meteo",
   "view": [
-   -0.05,
-   0.26,
+   -0.065,
+   0.275,
    1.2573,
-   -0.0436,
-   0.1954,
+   0.0140,
+   0.2000,
    -0.003
   ],
   "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);__app.GCR.visible=false;{const k=__app.LAY.S.k;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
@@ -984,10 +984,10 @@
    0.28,
    1.172,
    0.068,
-   0.17,
+   0.1552,
    -0.0052
   ],
-  "js": "window.__frz=true;{const k=__app.LAY.S.r;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
+  "js": "window.__frz=true;{const k=__app.LAY.S.r;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}__app.PIZA.g.position.x-=.050;__app.PIZA.g.updateMatrixWorld(true);__app.BAKE.request();",
   "wait": 900,
   "crop": [
    90,

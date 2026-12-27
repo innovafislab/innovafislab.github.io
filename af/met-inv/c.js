@@ -95,7 +95,7 @@ function paso(dt){dt=Math.min(dt,.1);let mv=anima(dt),viv=false;const s=S,an=AN&
  for(const i of[0,1])if(Math.abs(s.h[i]-TD[i])>.018){TD[i]=s.h[i];FRS[i].T.ter.set(TD[i]);mv=true}
  if(CRO.paso(dt))mv=true;CRO.set(Math.min(5999.99,s.t));if(radStep(dt))mv=true;return mv?true:viv?2:false}
 /* ================= montaje ================= */
-function layout(){LK=TALL?'T':'S';PIZA.pon(TALL);const L=LAY[LK];sitios();SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];aparta(S&&S.f===4?1:0);tumba();tapon(S&&S.f===1?1:0);{const s=SWI.sal(1);HR.set('N',...redS(s))}if(S)pieza()}
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];sitios();SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];aparta(S&&S.f===4?1:0);tumba();tapon(S&&S.f===1?1:0);{const s=SWI.sal(1);HR.set('N',...redS(s))}if(S)pieza()}
 const redS=s=>{const L=LAY[LK];return redA(s,L.n,L.vn(s.p,s.d))};
 const pieza=()=>{CUC.K.visible=S.f===0;CUC.K.scale.set(1,1,1);PRO.set(S.f===0?10:0)};
 /* ================= vistas y piezas que se manejan ================= */
@@ -109,8 +109,8 @@ const KEYS={fra:{dbl:()=>[cen(FA.g,.12),.62,-.02,.26]},frc:{dbl:()=>[cen(FC.g,.1
 MC.push(()=>{if((AN&&!AN.toca?AN.k:'')!==D.an)estado()});tag(FA.f.B,'fra');tag(FC.f.B,'frc');for(const [f,k] of[[FA,'tta'],[FC,'ttc']]){tag(f.T.B,k);tag(f.T.ter.B,k)}for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');for(const b of[PET.B,CUC.B,CUC.Q])tag(b,'cuc');tag(PRO.B,'pro');tag(CRO.B,'cro');tag(CRO.L,'cro');cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run;S.av=0},cero(){S.t=0;S.av=0}},KEYS.cro.dbl);for(const b of CRO.bt)b.B.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 // el vidrio no es una pieza opaca: para tocar un frasco hay un cilindro que no se ve
 for(const [f,k] of[[FA,'fra'],[FC,'frc']]){const z=new THREE.Mesh(new THREE.CylinderGeometry(FRA.R,FRA.R,.160,20,1).translate(0,.080,0),new THREE.MeshBasicMaterial({visible:false}));z.userData={k,pick:true,noFit:true,noFis:true};f.g.add(z)}
-// la pizarra se mira por encima del montaje: entera o, con el móvil de pie, la parte del dibujo
-KEYS.piz={dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),c=PIZA.cen();if(TALL)c.set(.010,.455,c.z);return [c,TALL?Math.max(.62/(2*t*a),.90/(2*t)):Math.max(1.06/(2*t),1.34/(2*t*a)),0,TALL?.20:.22]}};tocaM(PIZA.g,'piz');
+// de cerca, la pizarra cabe entera; en apaisado, a la derecha de las lecturas ampliadas
+KEYS.piz={dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=PIZA.g.scale.x,f=a>1?.74:.92,d=Math.max(.38*k/2/t,.53*k/(2*t*a*f)),c=PIZA.cen();if(a>1)c.x-=d*t*a*(1-f)*.80;return [c,d,0,.16]}};tocaM(PIZA.g,'piz');
 const HLG={};
 /* ================= lo que se lee, de cerca ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -153,6 +153,7 @@ function augSync(on){sig()}
 const IC={ga:'<svg width="14" height="13" viewBox="0 0 14 13" aria-hidden="true"><circle cx="4" cy="8.800" r="2.600" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="9.600" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.500"/><circle cx="4.800" cy="2.200" r="1.100" fill="currentColor"/><circle cx="10.800" cy="10.800" r="1.100" fill="currentColor"/></svg>',ta:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M3 1.300 H10 L8.900 6.500 H4.100 Z" fill="currentColor"/><path d="M4.300 8 V12 M8.700 8 V12" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1 V6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M3.700 2.900 A4.500 4.500 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>',nu:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M10.900 6.500 A4.400 4.400 0 1 1 9.300 3.100 M9.600 .900 V3.500 H7" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'},RO=[['ga','Preparar el CO₂'],['ta','Tapar'],['on','Encender el foco'],['on','Apagar y separar'],['nu','Nuevo experimento']];
 mcTabs([[0,'Pausa'],[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso del tiempo').classList.add('vel');
 mcActs([{go:true,h:()=>{const [i,t]=RO[S.f===3&&S.de?4:S.f];return IC[i]+'<span>'+t+'</span>'},on:()=>ACC()(),off:()=>!!AN&&!AN.toca},{h:()=>'<span title="Avanza hasta la siguiente lectura">+30 s</span>',on:mas30,off:()=>!!AN&&!AN.toca||S.f===0||S.f===2}]);
+viste(PIZA,{p:()=>LK==='T'?[-.16,.46]:[-.27,.36],k:[1,.40],r:[.22,.3],li:()=>[FCO.B,FCO.P,FCO.Q,FA.T.ter.B,FC.T.ter.B,FA.T.B,FC.T.B,FA.f.B,FC.f.B]});
 S=initState();
 //@@FILE ayu.js
 const API={AYU,PIZA,CRO,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,preparar,tapar,encender,apagar,otra,mas30,setVel,AN:()=>AN,KL:()=>KL,FA,FC,FCO,SWI,LUZF,RES,PET,CUC,PRO,ESP,POS,VIN,CHO,HL_,HR,GR,aparta,tapon,tumba,cable,paso,estado,par_,UA:()=>UA,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};

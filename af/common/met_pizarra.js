@@ -1,5 +1,5 @@
 /* ================= pizarra pequeña con un dibujo a tiza (prácticas de Meteorología y Clima) ================= */
-// Usa met_muro.js. La tiza, el encerado y una pizarra de 44 × 21 cm: marco de pino, repisa con tizas y borrador. La usan Condensador (amp_piz.js), Péndulo simple y Ley de Hooke (fis_muro.js); la de Efecto invernadero, de tamaño real, está en met_pizarron.js. Se dibuja otra vez al cambiar de idioma
+// Usa met_muro.js. Marco de pino, repisa con tizas y borrador. El dibujo cuenta lo mismo que la práctica, a escala de la Tierra. Se dibuja otra vez al cambiar de idioma. La tiza y el encerado los usan también Condensador (amp_piz.js), Péndulo simple y Ley de Hooke (fis_muro.js)
 // letras de palo, como se escriben en la pizarra: trazos en una caja de alto 1; c: curva. El último número, lo que ocupa
 const TZL={A:[[[0,0],[.34,1],[.68,0]],[[.13,.36],[.57,.37]],.72],B:[[[.06,0],[.06,1]],['c',[.06,1],[.46,1.0],[.52,.74],[.38,.55],[.08,.53]],['c',[.08,.53],[.56,.53],[.64,.26],[.46,.02],[.06,0]],.68],C:[['c',[.62,.84],[.40,1.03],[.10,.84],[.02,.46],[.14,.10],[.42,-.03],[.64,.16]],.70],D:[[[.06,0],[.06,1]],['c',[.06,1],[.44,.96],[.66,.62],[.58,.18],[.30,0],[.06,0]],.72],E:[[[.56,1],[.06,1],[.06,0],[.58,0]],[[.06,.52],[.47,.53]],.64],F:[[[.56,1],[.06,1],[.06,0]],[[.06,.52],[.45,.53]],.60],G:[['c',[.62,.84],[.40,1.03],[.10,.84],[.02,.46],[.14,.10],[.42,-.03],[.62,.12],[.64,.42]],[[.38,.43],[.68,.43]],.74],H:[[[.06,0],[.06,1]],[[.60,0],[.60,1]],[[.06,.52],[.60,.53]],.70],I:[[[.06,0],[.06,1]],.16],J:[['c',[.48,1],[.48,.30],[.40,.02],[.18,-.03],[.02,.20]],.56],L:[[[.06,1],[.06,0],[.54,0]],.58],N:[[[.06,0],[.06,1],[.60,0],[.60,1]],.70],O:[['c',[.36,1.01],[.12,.86],[.03,.50],[.12,.13],[.36,-.01],[.60,.13],[.69,.50],[.60,.86],[.34,1.01]],.76],R:[[[.06,0],[.06,1]],['c',[.06,1],[.48,1.0],[.58,.75],[.46,.51],[.08,.48]],[[.27,.48],[.62,0]],.68],S:[['c',[.56,.87],[.34,1.02],[.08,.90],[.08,.66],[.34,.52],[.58,.36],[.56,.10],[.30,-.02],[.03,.14]],.64],T:[[[.02,1],[.68,1]],[[.35,1],[.35,0]],.70],U:[['c',[.06,1],[.06,.34],[.16,.04],[.34,-.02],[.52,.05],[.61,.34],[.61,1]],.70],V:[[[.02,1],[.32,0],[.64,1]],.68],Z:[[[.05,1],[.60,1],[.04,0],[.62,0]],.68],'!':[[[.08,1],[.08,.32]],[[.08,.03],[.09,.02]],.20],'¡':[[[.08,.68],[.08,0]],[[.08,.97],[.09,.98]],.20],2:[['c',[.05,.76],[.18,.98],[.42,.98],[.52,.74],[.34,.38],[.03,0]],[[.03,0],[.58,0]],.62],' ':[.36]};
 // Lienzo de la pizarra: W × H mm, k puntos por mm. Primero se apunta en una imagen aparte cuánta tiza deja cada trazo; después el grano de la pizarra decide dónde agarra: en el centro del trazo, casi siempre; en los bordes, a ratos
@@ -20,29 +20,66 @@ function tizaPz(x,W,H,k,s=99){const r=azM(s),c=document.createElement('canvas');
  O.texto=(t,X,Y,h,g,col,o={})=>{const w=O.ancho(t,h),gi=o.gi||0,c0=Math.cos(gi),s0=Math.sin(gi);let u=o.cen?-w/2:0;for(const q of t){const L=TZL[q]||TZL[' '],a=az(0,.030),k=h*az(1,.035),dy=az(0,h*.025);for(const T of L.slice(0,-1)){const cu=T[0]==='c',P=(cu?T.slice(1):T).map(([a_,b_])=>{const e=a_*k,f=b_*k+dy,m=e*Math.cos(a)-f*Math.sin(a),n=e*Math.sin(a)+f*Math.cos(a);return [X+(u+m)*c0+n*s0,Y+(u+m)*s0-n*c0]});cu?O.trazo(curT(P,1.0),g,col,o.a||1,{pul:.12}):O.trazo(P.flatMap((p,i)=>{if(!i)return [p];const b=P[i-1],n=Math.max(1,Math.ceil(Math.hypot(p[0]-b[0],p[1]-b[1])/1.4));return Array.from({length:n},(_,j)=>[b[0]+(p[0]-b[0])*(j+1)/n,b[1]+(p[1]-b[1])*(j+1)/n])}),g,col,o.a||1,{pul:.12})}u+=L.slice(-1)[0]*h+h*.13}return O};
  // borra un trozo (para que lo de detrás no se vea a través de lo de delante)
  O.quita=f=>{y.save();y.globalCompositeOperation='destination-out';y.fillStyle='#000';y.beginPath();f(y);y.fill('evenodd');y.restore();return O};
- // pasa lo apuntado a la pizarra. o.polvo: el trazo, con más granos sin tiza y sin puntos cuadrados de cerca
+ // pasa lo apuntado a la pizarra
  O.fin=(o={})=>{const w=c.width,h=c.height,I=y.getImageData(0,0,w,h),D=I.data,n=256,gr=(o.grano||.34)*k,e=1/gr;
   // polvo: alrededor de los trazos queda una bruma muy tenue
   {const q=document.createElement('canvas');q.width=Math.max(2,w>>5);q.height=Math.max(2,h>>5);const z=q.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(c,0,0,q.width,q.height);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=o.bruma??.16;x.imageSmoothingQuality='high';x.drawImage(q,0,0,w,h);x.restore()}
-  if(o.polvo)for(let j=0,i=3;j<h;j++){const f=j*e,j0=f|0,q=f-j0,v=j0%n*n,v1=(j0+1)%n*n,v2=((f*.31|0)+77)%n*n;for(let u=0;u<w;u++,i+=4){const a=D[i];if(!a)continue;const p=u*e,p0=p|0,z0=p-p0,k0=p0%n,k1=(p0+1)%n,g=(GTZ[v+k0]*(1-z0)+GTZ[v+k1]*z0)*(1-q)+(GTZ[v1+k0]*(1-z0)+GTZ[v1+k1]*z0)*q,m=GTZ[v2+((p*.31|0)+31)%n],Q=a/255,s=Q*1.13-(.75*g+.20*m)*1.03;if(s<=0){D[i]=0;continue}const z=Math.min(1,s/.34);D[i]=255*z*z*(3-2*z)*(.58+.16*Q+.20*(.5-GTZ[(j*3&255)*n+(u*3+j&255)]))}}
-  else for(let j=0,i=3;j<h;j++){const v=(j*e|0)%n*n,v2=((j*e*.31|0)+77)%n*n;for(let u=0;u<w;u++,i+=4){const a=D[i];if(!a)continue;const g=GTZ[v+(u*e|0)%n],m=GTZ[v2+((u*e*.31|0)+31)%n],q=a/255,s=q*1.22-(.60*g+.20*m)*.94;if(s<=0){D[i]=0;continue}const z=Math.min(1,s/.42);D[i]=255*z*z*(3-2*z)*(.66+.16*q+.16*(.5-g)*(1.25-q))}}
+  for(let j=0,i=3;j<h;j++){const v=(j*e|0)%n*n,v2=((j*e*.31|0)+77)%n*n;for(let u=0;u<w;u++,i+=4){const a=D[i];if(!a)continue;const g=GTZ[v+(u*e|0)%n],m=GTZ[v2+((u*e*.31|0)+31)%n],q=a/255,s=q*1.22-(.60*g+.20*m)*.94;if(s<=0){D[i]=0;continue}const z=Math.min(1,s/.42);D[i]=255*z*z*(3-2*z)*(.66+.16*q+.16*(.5-g)*(1.25-q))}}
   y.putImageData(I,0,0);x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0);x.restore();return O};
  return O}
-// la superficie: verde oscuro, con la bruma que deja el borrador en pasadas de lado a lado y restos de lo que hubo escrito. o.gran: para una grande, con las pasadas más anchas y sin borde; o.col, el color
-function pizFon(x,W,H,k,s=5,o={}){const r=azM(s),az=(v,d)=>v+d*(2*r()-1);x.save();x.setTransform(k,0,0,k,0,0);x.fillStyle=o.col||'#2b3b36';x.fillRect(0,0,W,H);x.lineCap='round';
- const e=o.gran?.085:.55,q=document.createElement('canvas');q.width=Math.ceil(W*e);q.height=Math.ceil(H*e);const z=q.getContext('2d');z.scale(e,e);z.lineCap=o.gran?'butt':'round';
- if(o.gran)for(let i=0,n=Math.round(W*H/2900);i<n;i++){const X=az(W/2,W*.55),Y=az(H/2,H*.54),L=az(150,90),a=az(-.10,.30),b=az(0,30),g=az(38,16);for(const [m,f] of[[1.25,.35],[.95,.40],[.6,.25]]){z.strokeStyle='rgba(222,232,222,'+((.010+.030*r())*f).toFixed(4)+')';z.lineWidth=g*m;const l=L*(.9+.1*m);z.beginPath();z.moveTo(X-l/2*Math.cos(a),Y-l/2*Math.sin(a));z.quadraticCurveTo(X,Y+b,X+l/2*Math.cos(a),Y+l/2*Math.sin(a));z.stroke()}}
- else for(let i=0;i<26;i++){const X=az(W/2,W*.55),Y=az(H/2,H*.52),L=az(120,70),a=az(-.12,.34),b=az(0,26);z.strokeStyle='rgba(226,232,224,'+(.020+.045*r()).toFixed(3)+')';z.lineWidth=az(34,16);z.beginPath();z.moveTo(X-L/2*Math.cos(a),Y-L/2*Math.sin(a));z.quadraticCurveTo(X,Y+b,X+L/2*Math.cos(a),Y+L/2*Math.sin(a));z.stroke()}
+// la superficie: verde oscuro, con la bruma que deja el borrador en pasadas de lado a lado y restos de lo que hubo escrito
+function pizFon(x,W,H,k,s=5){const r=azM(s),az=(v,d)=>v+d*(2*r()-1);x.save();x.setTransform(k,0,0,k,0,0);x.fillStyle='#2b3b36';x.fillRect(0,0,W,H);x.lineCap='round';
+ const q=document.createElement('canvas');q.width=Math.ceil(W*.55);q.height=Math.ceil(H*.55);const z=q.getContext('2d');z.scale(.55,.55);z.lineCap='round';for(let i=0;i<26;i++){const X=az(W/2,W*.55),Y=az(H/2,H*.52),L=az(120,70),a=az(-.12,.34),b=az(0,26);z.strokeStyle='rgba(226,232,224,'+(.020+.045*r()).toFixed(3)+')';z.lineWidth=az(34,16);z.beginPath();z.moveTo(X-L/2*Math.cos(a),Y-L/2*Math.sin(a));z.quadraticCurveTo(X,Y+b,X+L/2*Math.cos(a),Y+L/2*Math.sin(a));z.stroke()}
  // más polvo abajo y en las esquinas, donde el borrador no llega
  const g=z.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,'rgba(226,232,224,0)');g.addColorStop(1,'rgba(226,232,224,.085)');z.fillStyle=g;z.fillRect(0,0,W,H);
  x.imageSmoothingQuality='high';x.drawImage(q,0,0,W,H);
  // vetas finas del borrador
- for(let i=0,n=o.gran?Math.round(W*H/330):240;i<n;i++){const X=r()*W,Y=r()*H,a=az(-.10,.22),L=az(26,20);x.strokeStyle='rgba(230,236,228,'+(.010+.022*r()).toFixed(3)+')';x.lineWidth=.25+.5*r();x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+L*.5*Math.cos(a),Y+L*.5*Math.sin(a)+az(0,1.4),X+L*Math.cos(a),Y+L*Math.sin(a));x.stroke()}x.restore()}
-// los colores de las tizas
-const CTZ={b:'238,236,226',a:'240,216,122',r:'233,142,126',z:'158,194,218',v:'160,200,150'};
+ for(let i=0;i<240;i++){const X=r()*W,Y=r()*H,a=az(-.10,.22),L=az(26,20);x.strokeStyle='rgba(230,236,228,'+(.010+.022*r()).toFixed(3)+')';x.lineWidth=.25+.5*r();x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+L*.5*Math.cos(a),Y+L*.5*Math.sin(a)+az(0,1.4),X+L*Math.cos(a),Y+L*Math.sin(a));x.stroke()}x.restore()}
+/* ----- el dibujo ----- */
+// El dibujo: la luz del Sol atraviesa la atmósfera y calienta el suelo; el suelo emite infrarrojo; una molécula de CO₂ lo absorbe y lo vuelve a emitir, una parte hacia el espacio y otra de vuelta al suelo. Los mismos colores que «Visualizar radiación»: amarillo, la luz; rojo, el infrarrojo
+const PIZ={w:440,h:215},CTZ={b:'238,236,226',a:'240,216,122',r:'233,142,126',z:'158,194,218',v:'160,200,150'};
+function dibTierra(x,k,en=false){const {w:W,h:H}=PIZ,C=CTZ,T=(a,b)=>en?b:a;pizFon(x,W,H,k);
+ const O=tizaPz(x,W,H,k,12),{az}=O,yS=u=>197-30*Math.cos((u-214)/214*1.12)+0,yA=u=>yS(u)-92; // suelo y límite de la atmósfera
+ // cielo: una bruma azul, con la tiza de lado, más densa cerca del suelo
+ O.lado(y=>{y.moveTo(0,yA(0)+30);for(let u=0;u<=W;u+=8)y.lineTo(u,yA(u)+26);for(let u=W;u>=0;u-=8)y.lineTo(u,yS(u));y.closePath()},0,60,W,H,C.z,.085,{g:12,an:-.07});
+ O.lado(y=>{y.moveTo(0,yA(0));for(let u=0;u<=W;u+=8)y.lineTo(u,yA(u));for(let u=W;u>=0;u-=8)y.lineTo(u,yS(u)-28);y.closePath()},0,60,W,H,C.z,.055,{g:12,an:-.10});
+ // tierra a la izquierda y mar a la derecha
+ const xm=322;O.lado(y=>{y.moveTo(0,yS(0));for(let u=0;u<=xm;u+=6)y.lineTo(u,yS(u));y.lineTo(xm-10,H);y.lineTo(0,H);y.closePath()},0,150,xm,H,C.v,.30,{g:8,an:-.32});
+ O.lado(y=>{y.moveTo(xm,yS(xm)+5);for(let u=xm;u<=W;u+=6)y.lineTo(u,yS(u)+5);y.lineTo(W,H);y.lineTo(xm-10,H);y.closePath()},xm-10,150,W,H,C.z,.31,{g:8,an:.10});
+ O.trazo(Array.from({length:82},(_,i)=>[i*4,yS(i*4)+az(0,.25)]),3.1,C.v);O.trazo([[xm,yS(xm)],[xm+3,yS(xm)+4],[xm-3,H-14],[xm-10,H-2]],2.6,C.v);
+ // olas
+ {const P=[];for(let u=xm+4;u<=W;u+=1.4)P.push([u,yS(u)+5+1.6*Math.abs(Math.sin((u-xm)/8.2))]);O.trazo(P,2.6,C.z)}
+ for(const [a,b,c] of[[338,18,26],[380,26,22],[404,16,24]]){const P=[];for(let u=0;u<=c;u+=1.4)P.push([a+u,yS(a+u)+5+b*.55+1.3*Math.sin(u/3.6)]);O.trazo(P,1.8,C.b,.7)}
+ // límite de la atmósfera, a trazos
+ for(let u=6;u<W;u+=19){if(u>84&&u<96)continue;O.trazo([0,1,2,3].map(i=>[u+i*3.3,yA(u+i*3.3)]),1.9,C.z,.85)}
+ /* el Sol, con gafas de sol */
+ {const X=50,Y=46,R=26,len=(y,s)=>{const a=X+s*11.6;y.moveTo(a-9.4,Y-8.6);y.lineTo(a+9.4,Y-8.6);y.quadraticCurveTo(a+9.6,Y+4.4,a+1.4*s,Y+4.4);y.quadraticCurveTo(a-9.4,Y+4.2,a-9.4,Y-8.6);y.closePath()};
+  O.quita(y=>{y.arc(X,Y,R+2,0,7)});O.lado(y=>{y.arc(X,Y,R,0,7);y.closePath();len(y,-1);len(y,1)},X-R,Y-R,X+R,Y+R,C.a,.60,{g:6,an:-.75});O.aro(X,Y,R,2.9,C.a);
+  for(let i=0;i<14;i++){const a=i/14*6.2832+.05;if(a>.35&&a<1.15)continue;const l=i%2?9:14.5,c=Math.cos(a),s=Math.sin(a);O.recta(X+c*(R+6.5),Y+s*(R+6.5),X+c*(R+6.5+l),Y+s*(R+6.5+l),2.9,C.a)}
+  for(const s of[-1,1]){const a=X+s*11.6;O.trazo(curT([[a-9.4,Y-8.6],[a+9.4,Y-8.6]],1.2),2.3,C.b);O.curva([[a+9.4,Y-8.6],[a+8.0,Y+1.8],[a,Y+4.8],[a-8.0,Y+1.8],[a-9.4,Y-8.6]],2.0,C.b);O.recta(a-5.4,Y-1.0,a-1.8,Y-5.2,1.5,C.b,.8)}
+  O.recta(X-3,Y-7.4,X+3,Y-7.4,2.2,C.b);O.curva([[X-11,Y+11.6],[X-4,Y+16.6],[X+4.6,Y+16.4],[X+11.6,Y+10.4]],2.5,C.b)}
+ /* la luz del Sol, hasta el suelo */
+ {const d=[.66,.75],q=(x0,y0)=>{let l=20;while(y0+d[1]*l<yS(x0+d[0]*l)-4)l+=1;O.flecha(x0,y0,x0+d[0]*l,y0+d[1]*l,3.3,C.a)};q(72,79);q(92,63)}O.texto(T('LUZ DEL SOL','SUNLIGHT'),108,38,15.5,2.7,C.a);
+ /* una molécula de CO₂: dos oxígenos y un carbono, en línea */
+ const mol=(X,Y,a,s=1,f=1)=>{const c=Math.cos(a),e=Math.sin(a);for(const q of[-1,1]){const g=q*15.4*s;for(const d of[-1.9,1.9])O.recta(X+c*q*6.6*s-e*d*s,Y+e*q*6.6*s+c*d*s,X+c*q*8.4*s-e*d*s,Y+e*q*8.4*s+c*d*s,1.5*s,C.b,f);O.quita(y=>y.arc(X+c*g,Y+e*g,6.6*s,0,7));O.aro(X+c*g,Y+e*g,6.7*s,2.0*s,C.r,f);O.texto('O',X+c*g,Y+e*g+3.3*s,6.6*s,1.5*s,C.r,{cen:1,a:f})}O.quita(y=>y.arc(X,Y,6.0*s,0,7));O.aro(X,Y,6.1*s,2.0*s,C.b,f);O.texto('C',X,Y+3.3*s,6.6*s,1.5*s,C.b,{cen:1,a:f})};
+ const M=[268,103];mol(M[0],M[1],-.20,1.18);mol(156,99,.32,.80,.75);mol(346,126,-.14,.80,.75);mol(66,128,.10,.80,.75);
+ /* el infrarrojo: del suelo a la molécula, y de la molécula al espacio y otra vez al suelo */
+ O.onda(228,yS(228)-4,254,M[1]+13,3.9,11.6,2.9,C.r);O.onda(M[0]+6,M[1]-13,304,30,3.9,11.6,2.9,C.r);O.onda(M[0]+12,M[1]+13,306,yS(306)-5,3.9,11.6,2.9,C.r);
+ O.texto(T('INFRARROJO','INFRARED'),316,62,15.5,2.7,C.r);
+ {const w=O.ancho('CO',11.5);O.texto('CO',294,99,11.5,2.2,C.b);O.texto('2',294+w+2,102.4,7.2,1.8,C.b)}
+ /* un pingüino con sombrilla, en lo que queda de hielo */
+ {const X=394,Y=yS(394)+1;O.quita(y=>{y.moveTo(X-23,Y-1);y.lineTo(X+22,Y-3);y.lineTo(X+18,Y+8);y.lineTo(X-18,Y+8);y.closePath()});O.lado(y=>{y.moveTo(X-23,Y-1);y.lineTo(X+22,Y-3);y.lineTo(X+18,Y+8);y.lineTo(X-18,Y+8);y.closePath()},X-24,Y-6,X+24,Y+10,C.b,.62,{g:5,an:.1});O.trazo([[X-23,Y-1],[X-8,Y-3.4],[X+8,Y-1.8],[X+22,Y-3],[X+18,Y+8],[X-18,Y+8],[X-23,Y-1]],2.0,C.b);
+  const y0=Y-2.6;O.quita(y=>y.ellipse(X-2,y0-14.5,9,14.5,0,0,7));O.curva([[X-7,y0-.6],[X-11.6,y0-11],[X-9.6,y0-23],[X-2,y0-30],[X+5.4,y0-23.4],[X+7.6,y0-11],[X+3.2,y0-.6]],2.2,C.b);O.lado(y=>{y.moveTo(X-6,y0-1);y.quadraticCurveTo(X-9,y0-14,X-3.4,y0-20);y.quadraticCurveTo(X+4.4,y0-16,X+3.4,y0-1);y.closePath()},X-10,y0-22,X+6,y0,C.b,.72,{g:4,an:1.1});
+  O.recta(X-7.4,y0-.4,X-3.0,y0-.4,2.6,C.a);O.recta(X+.4,y0-.4,X+4.6,y0-.4,2.6,C.a);O.trazo(curT([[X-6.6,y0-23.8],[X-12.4,y0-22.2],[X-6.8,y0-20.8]],1),1.9,C.a);O.recta(X-4.6,y0-25,X-4.4,y0-25,1.9,C.b);
+  // ala que agarra la sombrilla
+  O.recta(X+5.6,y0-15,X+12.4,y0-19.4,2.2,C.b);O.recta(X+12.6,y0-8,X+9.0,y0-46,1.9,C.b);
+  const sx=X+8.8,sy=y0-46;O.quita(y=>{y.moveTo(sx-24,sy+7);y.quadraticCurveTo(sx-16,sy-13,sx,sy-13);y.quadraticCurveTo(sx+18,sy-13,sx+24,sy+4);y.closePath()});O.lado(y=>{for(const [a,b] of[[-24,-9.6],[4.6,15]]){y.moveTo(sx+a,sy+7-(a+24)/48*3);y.quadraticCurveTo(sx+a*.62,sy-12,sx-.6,sy-13);y.quadraticCurveTo(sx+b*.62,sy-12,sx+b,sy+7-(b+24)/48*3);y.closePath()}},sx-24,sy-14,sx+24,sy+8,C.r,.72,{g:4,an:.9});
+  O.curva([[sx-24,sy+7],[sx-15,sy-8.4],[sx,sy-13],[sx+16,sy-9.4],[sx+24,sy+4]],2.1,C.r);for(let i=0;i<4;i++){const a=-24+12*i,b=a+12,q=v=>sy+7-(v+24)/48*3;O.curva([[sx+a,q(a)],[sx+a+6,q(a+6)-2.8],[sx+b,q(b)]],1.9,C.r)}}
+ /* y el aviso de siempre */
+ {const X=333,Y=27,t=T('¡NO BORRAR!','DO NOT ERASE!'),h=10.5,w=O.ancho(t,h);O.texto(t,W-14-w,Y-1,h,2.0,C.b,{gi:-.035});const a=W-14-w-8,b=W-8,c=Y-h-5.5,d=Y+4.5;O.trazo(curT([[a,c+2.4],[a+(b-a)*.5,c+.4],[b,c-2.4],[b+.6,(c+d)/2],[b-.6,d-3.4],[a+(b-a)*.45,d-.2],[a-.6,d+1.6],[a-.2,(c+d)/2],[a+.4,c+1.6]],1.6),1.6,C.b,.8)}
+ O.fin()}
 /* ----- la pizarra ----- */
 // Origen: el centro del encerado, en la pared. dib(x, k, en): lo que hay dibujado; PIZ: lo que mide el encerado (mm)
-const PIZ={w:440,h:215};
 function pizarraM(par,dib){const G=new THREE.Group();par.add(G);const {w:w0,h:h0}=PIZ,W=w0/1000,H=h0/1000,a=20,e=.0150,k=COARSE?2.5:3.3,B=new Body(G),O={g:G,B},en=()=>typeof LNG!=='undefined'&&LNG.en(),
  pinta=x=>{dib(x,k,en());
   // el marco da un poco de sombra en el encerado, sobre todo arriba y a la izquierda

@@ -41,7 +41,7 @@ function laminaOsc(par){const G=new THREE.Group();par.add(G);const {w:W,h:H,e}=L
  const ma=mat('#a97f4e',.46,0,{wood:{ax:'x',s:1.3,k:.9},nocast:true,id:'lam3'});for(const s of[-1,1]){const y=ym+s*(H/2-.0010);C.add(rbox(W+.0140,.0140,.0060,.0026,.020,2),ma,MX(0,y,.0034)).add(rbox(W+.0140,.0140,.0052,.0014,.020,1),ma,MX(0,y,-.0030));for(const q of[-.090,0,.090])tornC(C,mul(MX(q,y,.0063),AZ),.0024,'ran',M.nik,q*9+s)}
  const co=lis('#b9ae93',.85);for(const s of[-1,1])C.add(cyl(.0007,0,.0060,.0002,8),M.nik,MX(s*xc,yc-.0010,.0002)).add(new THREE.TorusGeometry(.0028,.0007,8,18),M.nik,MX(s*xc,yc+.0070,.0002));
  C.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-xc,yc+.0090,0],[-xc*.5,(yc+.0090)/2,-.0010],[-.0040,-.0022,-.0026],[0,0,-.0030],[.0040,-.0022,-.0026],[xc*.5,(yc+.0090)/2,-.0010],[xc,yc+.0090,0]].map(q=>V3(...q)),false,'centripetal'),70,.0009,8,false),co);
- ganchoM(B,0,-.0022,zc-.0010);B.done();C.done();C.noda=true;O.C=C;noCu(G); // noda: no da sombra en el montaje; si contara entre lo que se mueve, la de las piezas pequeñas saldría basta
+ ganchoM(B,0,-.0022,zc-.0010);B.noda=C.noda=true;B.done();C.done();O.C=C;noCu(G); // noda: no da sombra en el montaje; si contara entre lo que se mueve, la de las piezas pequeñas saldría basta, y la del gancho se quedaría en la pared al cambiarla de sitio
  const X=W/2+.0070,Yb=ym-H/2-.0070;O.caja=[-X,X,Yb,yc+.0080,.0220];O.S=sombraMu(G,[-X-.05,X+.07,Yb-.07,.030],[{z:zc,d:(x,y)=>Math.abs(x)<W/2&&y<yc&&y>Yb?zc:0},{s:1,z:zc+.0060,n:4,d:(x,y)=>Math.abs(x)<X&&(Math.abs(y-ym-H/2)<.0070||Math.abs(y-ym+H/2)<.0070)?zc+.0060:0}],{c:.0050});
  O.toca=()=>{O.v+=O.v>0||!O.a?.42:-.42};
  // péndulo amortiguado que cuelga del gancho
