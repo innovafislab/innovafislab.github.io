@@ -7,9 +7,10 @@ Todo se hace desde la página: ningún botón acaba en la vista de carpetas de S
 Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint: carga la mitad de programas y se ve igual. Sin eso, o con «?env=Embedded», tarda más.
 
   · Arriba del todo, en todas las páginas, «Volver a la web» y el índice de los laboratorios.
-  · Debajo, en una sola fila: el horario de profesores, la guía de los polímetros, la carpeta de las fichas por curso, lo que se vaya añadiendo, «Arrastra aquí un documento»
+  · Debajo, en una sola fila y en este orden: las fichas de laboratorio por curso, los horarios de laboratorio, la guía de los polímetros, lo que se vaya añadiendo,
+    «Arrastra aquí un documento»
     y «Añade un enlace». Es la biblioteca «Documentos y enlaces» del sitio, aparte de los archivos del equipo. Un documento se añade arrastrándolo a esa fila; un enlace, en una
-    ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Para quitar algo: botón derecho, «Eliminar».
+    ventanita con el enlace y el nombre. El lápiz de un enlace lo cambia (así se pone el horario del curso siguiente). Si el nombre acaba con algo entre paréntesis, sale debajo, en pequeño. Para quitar algo: botón derecho, «Eliminar».
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
