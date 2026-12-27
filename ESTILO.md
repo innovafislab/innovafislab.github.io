@@ -20,7 +20,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 
 ## Pantalla grande (portátil)
 
-- Cabecera de una línea: flecha de volver, título, «Danos tu opinión» y «Ocultar guía». Si la práctica tiene partes, sus pestañas van en la cabecera, y la cabecera no se mueve al cambiar de pestaña.
+- Cabecera de una línea: flecha de volver, título, «Danos tu opinión», «Ficha» y «Ocultar guía». «Ficha» enseña la ficha de la práctica en el sitio de la guía (`lib/ficha.js`, común a todas; 27 dic 2026). Si la práctica tiene partes, sus pestañas van en la cabecera, y la cabecera no se mueve al cambiar de pestaña.
 - La escena ocupa todo lo que queda a la izquierda de la guía. La guía, siempre con el mismo ancho en todas las simulaciones, se puede ocultar.
 - Arriba a la izquierda de la escena, en este orden: «Vista inicial», el botón naranja de visualización y el de reinicio (↺).
 - Los mandos van en un panel pequeño dentro de la escena, en el rincón donde menos estorbe: 268 px de ancho, agrupados, sin título. Para hacerle sitio se desplaza el encuadre; nunca se achica el montaje.

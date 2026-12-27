@@ -37,6 +37,7 @@ Lee `ESTILO.md`: dice cómo se reparte la pantalla en portátil y en móvil, có
 5. Medirla como un alumno (guion `af/t/<práctica>_med.js`): lo que sale tiene que cuadrar con la teoría dentro del error.
 6. Viñeta: entrada en `vin/af/cfg.json` (con `lab`), `node vin/af/eq.js <práctica>`, `bash vin/af/prev.sh <práctica>`. El montaje entero: ningún elemento cortado, salvo que el profesor lo pida (25 dic 2026).
 7. `bash af/pub.sh <práctica> "<título>" "<qué cambia>"` publica en `main`. Después, `git add`, `commit` y `push` en `taller`.
+8. El botón «Ficha»: con la tarjeta ya en `laboratorios.html`, `python3 af/common/ficha.py` pone sus fichas en `lib/ficha.js`, que se sube también.
 
 `af/NOTES.md` tiene las notas del motor y los tropiezos ya resueltos. `af/common/fino.js` trae el detalle fino: hilo bobinado (`hiloMat`, `devanado`), cordón torcido (`cordMat`), roscas (`rosca`), tornillos (`tornC`) y manguera transparente (`mangT`). `af/common/phy.js`, los aparatos: cajas con su espalda (`cajaPH`, `espaldaPH`), mandos, conectores BNC, nueces, pinzas, dinamómetros. `af/common/osc.js`, el osciloscopio. `af/ond/a.js`, el portátil.
 
