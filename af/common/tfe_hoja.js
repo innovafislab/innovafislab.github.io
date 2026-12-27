@@ -1,5 +1,5 @@
 /* ================= la hoja de la pared, con el esquema de la expansión de Joule-Thomson hecho a mano ================= */
-// Lo pidió el profesor el 27 dic 2026: en el hueco de la pared, junto al manómetro, «una hoja con un esquema de lo que es la expansión de Joule-Thomson, como hecho a mano, pero que quede bonito». Papel A3 pegado al azulejo con cinta de carrocero: pluma y lápices de colores. Con la notación de la guía, y en el idioma de la página. Usa met_muro.js (azar, grano, sombra en la pared y el sitio en el que se pone)
+// Lo pidió el profesor el 27 dic 2026: en el hueco de la pared, junto al manómetro, «una hoja con un esquema de lo que es la expansión de Joule-Thomson, como hecho a mano, pero que quede bonito». Papel A3 pegado al azulejo por detrás, sin celo, que no le gusta: pluma y lápices de colores. Con la notación de la guía, y en el idioma de la página. Usa met_muro.js (azar, grano, sombra en la pared y el sitio en el que se pone)
 const HJT={w:420,h:297};
 // El dibujo, en milímetros y con la y hacia abajo; k: puntos por milímetro. Tres capas: el papel; el lápiz, que solo agarra en lo que sobresale del grano; y la tinta, que no cubre igual todo el trazo
 const dibJT=(x,k,en)=>{const {w:W,h:H}=HJT,r=azM(2311),az=(v,d)=>v+d*(2*r()-1),T=LETJ.t[en?'i':'e'],X_=LETJ.t.x,Q=LETJ.q,PI2=Math.PI*2,NA='226,104,34',AZ_='44,112,186',GR='96,98,108',TI='rgb(30,42,78)',
@@ -59,18 +59,13 @@ const dibJT=(x,k,en)=>{const {w:W,h:H}=HJT,r=azM(2311),az=(v,d)=>v+d*(2*r()-1),T
 /* ----- la hoja en la pared ----- */
 // desde detrás no se ve, como la propia pared (la de met_piezas.js)
 function cuelga(G,z=MURZ){const f=SC.onBeforeRender;SC.onBeforeRender=function(r,s,c,t){G.visible=!c.isPerspectiveCamera||c.position.z>z;f.call(this,r,s,c,t)}}
-// HOJ.g: el grupo, con la pared en z = 0 y el origen en el centro de la hoja. La cinta la sujeta por las esquinas de arriba; por abajo se separa algo de la pared, y más por la derecha. HOJ.cerca(): la vista en la que sale entera
+// HOJ.g: el grupo, con la pared en z = 0 y el origen en el centro de la hoja. Está pegada por arriba; por abajo se separa algo de la pared, y más por la derecha. HOJ.cerca(): la vista en la que sale entera
 const HOJ=(()=>{const W=HJT.w/1000,H=HJT.h/1000,k=COARSE?3:4.6,g=muroG(),G=new THREE.Group();g.add(G);const B=new Body(G),O={g:G,B},en=()=>LNG.en(),pinta=x=>dibJT(x,k,en()),
  t=canvasTex(Math.round(HJT.w*k),Math.round(HJT.h*k),pinta);t.minFilter=THREE.LinearMipMapLinearFilter;LNG.cambio.push(()=>{pinta(t.image.getContext('2d'));t.needsUpdate=true;invalidate()});
  const mx=v=>Math.max(0,v),alto=(u,v)=>.0014+.0085*Math.pow(mx(v),1.7)+.0100*mx((v-.60)/.40)**2*(mx((u-.62)/.38)**1.6+.45*mx((.28-u)/.28)**1.6)+.0007*Math.sin(u*5.5+v*3)*v,
   nx=40,ny=28,P=[],N=[],U=[],I=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny,e=.004,n=V3(-(alto(u+e,v)-alto(u-e,v))/(2*e*W),(alto(u,v+e)-alto(u,v-e))/(2*e*H),1).normalize();P.push((u-.5)*W,(.5-v)*H,alto(u,v));N.push(n.x,n.y,n.z);U.push(u,1-v)}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;I.push(a,b,a+1,a+1,b,b+1)}
  const f=geo(P,N,I,U);f.userData.rj=[[0,ny+1,nx+1,-1]];B.add(f,mat('#ffffff',.88,0,{map:t,nocast:true,id:'hoj'}));
  {const r=f.clone(),i=r.index.array;for(let a=0;a<i.length;a+=3){const b=i[a+1];i[a+1]=i[a+2];i[a+2]=b}const n=r.attributes.normal.array,p=r.attributes.position.array;for(let a=0;a<n.length;a++)n[a]=-n[a];for(let a=2;a<p.length;a+=3)p[a]-=.00015;r.userData={rj:[[0,ny+1,nx+1,1]]};B.add(r,mat('#e9e7e0',.9,0,{nocast:true,id:'hojr'}))}
- // la cinta: papel rizado, crema, rasgado a mano por las puntas; sigue el escalón del canto de la hoja
- const ci=mat('#dccb9c',.78,0,{nocast:true,id:'cic',uv:1,frag:'{float a=tz(260.,.2).r-.5,b=tz(38.,.4).g-.5,r=sin(vUU.y*760.+a*5.+b*7.);diffuseColor.rgb*=.96+.075*b+.040*a+.026*r;normal=bumpN(normal,-vViewPosition,(r*.00003+a*.00004)*clamp((.0009/gW-.4),0.,1.));}'}),r=azM(77);
- for(const [cx,cy,a,L] of[[-W/2+.0085,H/2-.0070,.80,.064],[W/2-.0100,H/2-.0075,-.71,.060]]){const A=.0190,m=26,n=5,p=[],q=[],w=[],v=[],c=Math.cos(a),s=Math.sin(a),d0=Array.from({length:n+1},()=>(r()-.5)*.0030),d1=Array.from({length:n+1},()=>(r()-.5)*.0030),
-   z=(X,Y)=>{const u=X/W+.5,h=.5-Y/H,o=Math.hypot(Math.max(0,Math.abs(X)-W/2),mx(Y-H/2));return o>0?.00025+.0014*Math.exp(-((mx(o-.0030)/.0024)**2)):alto(u,h)+.00022},S=(i,j)=>{const l=(j/m-.5)*L+(j===0?d0[i]:j===m?d1[i]:0),b=(i/n-.5)*A;return [cx+l*c-b*s,cy+l*s+b*c]};
-   for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const [X,Y]=S(i,j),e=.0006;p.push(X,Y,z(X,Y));const o=V3(-(z(X+e,Y)-z(X-e,Y))/(2*e),-(z(X,Y+e)-z(X,Y-e))/(2*e),1).normalize();q.push(o.x,o.y,o.z);w.push(i/n,j/m)}for(let j=0;j<m;j++)for(let i=0;i<n;i++){const o=j*(n+1)+i,y=o+n+1;v.push(o,y,o+1,o+1,y,y+1)}B.add(geo(p,q,v,w),ci)}
  B.done();noCu(G);O.caja=[-W/2-.012,W/2+.012,-H/2,H/2+.012,.026];
  O.S=sombraMu(G,[-W/2-.05,W/2+.06,-H/2-.07,H/2+.03],[{z:.0205,d:(x,y)=>{const u=x/W+.5,v=.5-y/H;return u<0||u>1||v<0||v>1?0:alto(u,v)}}],{c:.0050});
  O.cen=()=>V3(0,0,.006).applyMatrix4(G.matrixWorld);

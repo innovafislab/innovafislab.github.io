@@ -1371,14 +1371,7 @@
   "h4": "Coeficiente adiabático de los gases",
   "name": "tfe-coeficiente-adiabatico",
   "lab": "termo",
-  "view": [
-   -0.05,
-   0.26,
-   1.2573,
-   -0.0436,
-   0.1954,
-   -0.003
-  ],
+  "view": [-0.065, 0.275, 1.2573, 0.006, 0.2, -0.003],
   "js": "window.__frz=true;__app.OS.y=.014;__app.CIL.position.y=__app.YV+.014;__app.CNT.set('0126');__app.CRO.set(44.86);__app.GCR.visible=false;{const k=__app.LAY.S.k;__app.SC.traverse(o=>{if(o.position.x===k[0]&&o.position.z===k[1])o.visible=false})}",
   "wait": 900,
   "crop": [
