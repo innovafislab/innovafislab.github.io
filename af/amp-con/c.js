@@ -41,7 +41,8 @@ const COR_P=[[.0012,-.0010,.012],[-.0024,.0016,-.010],[.0016,.0024,.006],[-.0008
 function ponPila(){const A=sitP(PLF.a),B=sitP(PLF.k),e=ease(PLF.e),q=i=>A[i]+(B[i]-A[i])*e,L=LAY[LK],c=L.con,b=i=>c&&PLF.a*PLF.k===0&&A[0]!==B[0]?(1-e)*(1-e)*A[i]+2*e*(1-e)*c[i]+e*e*B[i]:q(i);PIL.position.set(b(0),PLF.e<1&&A[0]!==B[0]?L.bor[1]*Math.sin(Math.PI*e):0,b(1));PIL.rotation.y=q(2)}
 function pone(i){const p=PLA[i],a=PIL.rotation.y,c=COR_P[i],A=V3(c[0]-SXM*saleX(i),altura(i),c[1]+SZM*saleZ(i)).applyAxisAngle(V3(0,1,0),a).add(PIL.position),qa=QY(a+c[2]-Math.PI/2).multiply(QX),yb=BNC.g.rotation.y,x=XI-grosor(i)-p.t/2,z=rumbo(BNC.W,0,0,1),B=hacia(BNC.W,x,BO.yc,BO.dz),C=B.clone().addScaledVector(z,.345),qb=QY(yb);
  if(p.q<=0){p.g.position.copy(A);p.g.quaternion.copy(qa)}else if(p.q<FA){const e=suav(p.q/FA),s=Math.sin(Math.PI*e);p.g.position.copy(A).lerp(C,e).addScaledVector(z,(LAY[LK].arc||.07)*s);p.g.position.y+=.05*s;p.g.quaternion.copy(qa).slerp(qb,e)}
- else{const e=suav((p.q-FA)/(1-FA));p.g.position.copy(C).lerp(B,e);p.g.quaternion.copy(qb)}p.g.updateMatrixWorld(true)}
+ else{const e=suav((p.q-FA)/(1-FA));p.g.position.copy(C).lerp(B,e);p.g.quaternion.copy(qb)}p.g.updateMatrixWorld(true);VEC=true}
+let VEC=true; // se ha movido alguna: hay que mirar otra vez cuáles se tocan
 const enSitio=()=>{const n=enH();ponPila();PLA.forEach((p,i)=>{p.q=i<n?1:0;pone(i)});DN=gapNow();ponPlaca()};
 function mueve(dt){let an=false,vj=0;const N=PLA.length,n=enH(),vel=Math.min(2.2,.75+.25*PLA.reduce((a,p,i)=>a+(p.q!==(i<n?1:0)?1:0),0));
  for(let k=0;k<N;k++){const i=k,p=PLA[i],o=i<n?1:0;if(p.q===o)continue;an=true;vj=Math.max(vj,i+1);
@@ -57,12 +58,16 @@ function mueve(dt){let an=false,vj=0;const N=PLA.length,n=enH(),vel=Math.min(2.2
 const OVB=.075,ZBO=TBL.z1+OVB-SL/2,YV=V3(0,1,0),RRE=new THREE.Matrix4(),KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,grM=k=>(k<7?SHT[k]:grosor(k-6))*1000,
  // altura de la cara de abajo de lo que se mide, con la pila en el canto de la mesa
  ybM=k=>.0002+PLA.slice(k%7+1).reduce((a,p)=>a+p.t,0),xbM=()=>LAY[LK].bor[0]-SL/2-SXM,
- calM=k=>new THREE.Matrix4().makeBasis(YV,V3(-1,0,0),V3(0,0,1)).setPosition(xbM()-.022,ybM(k),TBL.z1+.024),
+ ZCA=TBL.z1+OVB-.0145,calM=k=>new THREE.Matrix4().makeBasis(YV,V3(-1,0,0),V3(0,0,1)).setPosition(xbM()-.017,ybM(k),ZCA), // cerca del canto de delante, para que se vea la lámina entre las dos bocas
+ // los dos extremos, ampliados: del borde de la plancha al pie de las cifras de la regla. En un recuadro más bajo (móvil) hay que abarcar algo más de ancho para que quepan
+ EXR=()=>{const e=$('#pinE .rz');return e&&e.clientWidth?e.clientHeight/e.clientWidth:.872},EXW=()=>Math.max(.0225,.0178/EXR()),
  // la regla, sobre la plancha 1, con el cero en su borde izquierdo (o corrida rx milímetros)
  regM=rx=>{const L=sitP(2),c=COR_P[0];return mul(MX(L[0],0,L[1],0,L[2]),MX(c[0],SHT.reduce((a,t)=>a+t+.0002,0)+.0007,c[1]+SZM,0,c[2]),MX(-SL/2+mm(rx),0,SL/2-.041,-Math.PI/2))},
- CM=calAqui({esp:.5,listo:k=>llega(k<14?1:2)&&PLA.every(p=>p.q===0),open(){auto=true},ir(){auto=true},P:[...Array(14).keys()].map(k=>({get q0(){return grM(k)+7},get a(){return grM(k)},get b(){return grM(k)+30},sal:V3(-.05,0,0),lo:()=>grM(k),m:()=>calM(k),v:()=>CAM.aspect>1?[V3(xbM()+.004,.030,TBL.z1+.026),Math.max(.36,.30/KV()),-.24,.27]:[V3(xbM()+.004,.036,TBL.z1+.026),.170/KV(),-.24,.27]})).concat([
+ CM=calAqui({esp:.5,listo:k=>llega(k<14?1:2)&&PLA.every(p=>p.q===0),open(){auto=true},ir(){auto=true},P:[...Array(14).keys()].map(k=>({get q0(){return grM(k)+7},get a(){return grM(k)},get b(){return grM(k)+30},sal:V3(-.05,0,0),lo:()=>grM(k),m:()=>calM(k),v:()=>CAM.aspect>1?[V3(xbM()+.058,.036,ZCA),Math.max(.240/KV(),.142*CAM.aspect/KV()),-.42,.22]:[V3(xbM()+.010,.030,ZCA),.150/KV(),-.34,.24]})).concat([
   {rg:{g:RGG,rest:()=>RRE,k:'reg',get sal(){return V3(0,LK==='T'?.11:.045,0)}},get sal(){return V3(0,LK==='T'?.11:.05,0)},m:()=>regM(S.rx),v(){const c=V3(SL/2,0,0).applyMatrix4(regM(0));return CAM.aspect>1?[c.add(V3(-.020,-.02,.018)),Math.max(.50,.44/KV()),sitP(2)[2]+COR_P[0][2],1.00]:[c.add(V3(0,-.02,.040)),.335/KV(),sitP(2)[2]+COR_P[0][2],1.10]},
-   sl:{l:()=>'Regla',n:'Posición de la regla',a:-9,b:4,s:.1,f:.5,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Borde derecho (cm)':'Borde izquierdo (cm)',c:()=>V3(i*SL-mm(S.rx),-.0062,.0005).applyMatrix4(RGG.matrixWorld),ancho:.0225,near:.03,far:.034}))}])});
+   sl:{l:()=>'Regla',n:'Posición de la regla',a:-9,b:4,s:.1,f:.5,g:()=>S.rx,w:setR},ex:[0,1].map(i=>({t:i?'Borde derecho (cm)':'Borde izquierdo (cm)',c:()=>V3(i*SL-mm(S.rx)+.0003,EXW()*EXR()/2-.01605,.0005).applyMatrix4(RGG.matrixWorld),get ancho(){return EXW()},near:.03,far:.034}))}])});
+$('#pinN').classList.add('vfd'); // el nonio ampliado, a la derecha: a la izquierda está el calibre
+{const bg=new THREE.Color('#7492ad');drawOrtho=(f=>(q,c,d,u,w,o)=>f(q,c,d,u,w,CALU.uFr.value?{...o,bg}:o))(drawOrtho)} // y por el hueco que dejan las bocas se ve la mesa, al fondo
 let auto=false; // auto: el calibre se cierra solo al llegar, hasta tocar
 function setR(v){v=cl(Math.round(v*10)/10,-9,4);if(v===S.rx)return;S.rx=v;CM.sync();sig()}
 // qué se mide: k, como S.m
@@ -96,6 +101,11 @@ function calVa(){const s=CM.s,m=CM.on&&S.m<14;if(s>=1){CV.s=1;return}
  CV.s=s;if(!CV.c)return;const e=ease(s),C=CV.c;CMV.position.copy(C.c.en(e));CMV.quaternion.copy(C.q0).slerp(C.q1,ease(cl((e-C.a)/(C.z-C.a),0,1)));CMV.updateMatrixWorld(true)}
 // ¿sigue el calibre, o la regla, donde se mide? En el móvil, la regla descansa en el camino de la pila: la pila espera a que esté posada, y si es la regla la que espera, lo hace en alto
 const pegado=()=>p2(CMV.position,calM(0).elements)<.05&&CMV.position.y<HCA-.012||(LK==='T'?!(CM.on&&S.m===14)&&RGG.position.y>.006:p2(RGG.position,regM(S.rx).elements)<.05&&RGG.position.y>.012),p2=(p,e)=>Math.hypot(p.x-e[12],p.z-e[14]);
+// lo que el calibre y la regla dejan en la lámina en la que se apoyan (su sombra), y lo que la lámina deja en el calibre (su reflejo)
+{const f=SC.onBeforeRender,M=new THREE.Matrix4();SC.onBeforeRender=function(r,s,c,t){const m=CM.on&&S.m<14&&CMV.matrixWorld.elements[1]>.999&&PLA[S.m%7].q<=0,k=m&&S.m<7?S.m:0,p=CMV.position,g=m?grM(S.m)/1000:0;
+ if(VEC){VEC=false;LAM.vecinas()}PLA.forEach((q,i)=>q.u.uCa.value.set(p.z+.00265,.00173,p.x+.041,m&&i===k?1+Math.max(0,mm(CALU.uSl.value)-g):0));CALU.uLm.value.set(xbM(),ybM(S.m)+g,TBL.z1+OVB,g);PLR.y=CM.on?PLA[0].g.position.y+PLA[0].t/2:0;
+ const h=RGG.position.y-PLA[0].g.position.y,u=PLA[0].u.uRg.value;if(CM.on&&S.m===14&&h<.0045){const e=M.copy(PLA[0].g.matrixWorld).invert().multiply(RGG.matrixWorld).elements;u.set(e[13]+e[1]*.150-e[5]*.014,e[14]+e[2]*.150-e[6]*.014,e[1],e[2])}else u.set(0,0,0,0);
+ f.call(this,r,s,c,t)}}
 /* ================= disposición y cables ================= */
 // sitio de cada cosa: [x, z, giro]; bor: dónde va la pila para medir el grosor, [x, lo que se levanta al ir]; lad: para medir el lado, si en el suyo no hay sitio; con: hacia dónde sale la pila, para no tropezar; arc: lo que se separan las planchas de las placas al subir (m). S: pantalla apaisada; T: móvil en vertical, en profundidad
 const LAY={S:{ban:[-.125,-.170,-.34],mm:[.300,.140,-.10],pil:[-.205,.150,-.08],bor:[-.225,.012],cal:[.036,.312,1.36],reg:[-.040,.374,1.49],red:[.480,[]],rot:[-.012,.026]},
@@ -109,7 +119,7 @@ const VIA={S:{V:{f(){const a=MG.position.x+.030,x=t=>a+.055+(.205-a-.055)*t;retu
 function cable(k){const v=VIA[LK][k]||{},a=k==='V'?enM(new THREE.Matrix4().copy(MG.matrixWorld),cM):BNC.sal(cF),b=MM.sal(MM.cl[k==='V'?'V':'COM']);(k==='V'?HV:HZ).set(k,a,b,v.f?v.f():v.v,v)}
 // en vertical, un poco de aire a los lados
 DESK.more=()=>LK==='T'?[V3(-.358,0,.31),V3(.380,0,.345)]:[];
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);ponPila();ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0004,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];BNC.sit(...L.ban);MM.sit(...L.mm);ponPila();ponPlaca();PLA.forEach((p,i)=>pone(i));CAL_T.position.set(L.cal[0],.0006,L.cal[1]);CAL_T.rotation.set(-Math.PI/2,L.cal[2],0,'YXZ');CAL_T.rotateY(.0066); // tumbado, descansa en la corredera, que es más gruesa, y en la punta de la regla
  cable('V');cable('G');HR.set('R',...redA(MM.red(),L.red[0],L.red[1]));RRE.compose(V3(L.reg[0],.0010,L.reg[1]),new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI/2,0,L.reg[2])),V3(1,1,1));CM.sync();SOM.sucio=true;const r=(x,z,e)=>{const p=hacia(MM.W,x,0,z);return [p.x,p.z,MM.g.rotation.y,e]};rotula(RT,(LK==='S'&&ANCHA()&&!PM()?[r(.235,-.030,1.35),r(.030,.197,1.2)]:[]).concat([r(...L.rot,1)]))}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={get S(){return [.04,ANCHA()?.38:.44]},T:[0,.60],P:[0,.40]};
@@ -136,7 +146,9 @@ tag(RGL,'reg');
 /* ================= qué se mide: una plancha, o varias juntas ================= */
 {const e=document.createElement('div');e.className='cms';e.innerHTML='<div class="tabs ju" role="group" aria-label="Qué se mide"></div><div class="tabs nu" role="group" aria-label="Plancha"></div>';CM.ME.el.appendChild(e);const J=e.firstChild,N=e.lastChild,bt=(p,t,l,on,go)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.textContent=t;if(l)b.setAttribute('aria-label',l);b.onclick=go;p.appendChild(b);MC.push(()=>{const v=on();if(b._on!==v){b._on=v;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}})};
  bt(J,'Una plancha','',()=>S.m<7,()=>mide_(S.m%7));bt(J,'Varias juntas','',()=>S.m>=7&&S.m<14,()=>mide_(7+Math.max(1,S.m%7)));SHT.forEach((_,i)=>bt(N,i+1,'Plancha '+(i+1),()=>S.m%7===i&&S.m<14,()=>mide_((S.m<7?0:7)+i)));MC.push(()=>{e.hidden=!(CM.on&&S.m<14)})}
-{const a=$('#mL'),b=$('#mG');a.onclick=()=>CM.on&&S.m===14?CM.hide():mide_(14);b.onclick=()=>CM.on&&S.m<14?CM.hide():mide_(S.m<14?S.m:0);MC.push(()=>{for(const [q,v] of[[a,CM.on&&S.m===14],[b,CM.on&&S.m<14]])if(q._on!==v){q._on=v;q.classList.toggle('on',v);q.setAttribute('aria-pressed',v)}})}
+{const a=$('#mL'),b=$('#mG');a.onclick=()=>CM.on&&S.m===14?CM.hide():mide_(14);b.onclick=()=>CM.on&&S.m<14?CM.hide():mide_(S.m<14?S.m:0);MC.push(()=>{for(const [q,v] of[[a,CM.on&&S.m===14],[b,CM.on&&S.m<14]])if(q._on!==v){q._on=v;q.classList.toggle('on',v);q.setAttribute('aria-pressed',v)}});
+ // en el móvil, mientras se mide, los dos dejan su sitio a los botones de la medida (css.html); para pasar de una a otra queda este, al final de ellos
+ const o=document.createElement('button');o.type='button';o.className='x otr';CM.ME.el.appendChild(o);o.onclick=()=>mide_(S.m<14?14:0);MC.push(()=>{const t=(S.m<14?a:b).innerHTML;if(o._t!==t)o.innerHTML=o._t=t})}
 /* ================= panel ================= */
 {const n=document.createElement('div');n.className='npl';n.innerHTML='<span>Planchas entre las placas</span><div class="tabs" id="ntabs" role="tablist"></div>';const t=n.querySelector('.tabs');for(let i=0;i<=SHT.length;i++){const q=document.createElement('button');q.type='button';q.className='tab';q.setAttribute('role','tab');q.setAttribute('aria-label',i+(i===1?' plancha':' planchas'));q.textContent=i;q.onclick=()=>setN(i);t.appendChild(q);MC.push(()=>{const on=S.n===i;if(q._on!==on){q._on=on;q.classList.toggle('on',on);q.setAttribute('aria-selected',on)}})}document.querySelector('header h1').after(n)}
 MC.push(()=>mcBox.classList.toggle('vac',!CM.on&&S.n>0));mcSl(()=>CM.on?CM.sl():S.n?null:{l:()=>'Separación',n:'Separación de las placas',a:DMIN,b:DMAX,s:.001,f:.005,g:()=>S.d,w:setD,hl:'mov'});

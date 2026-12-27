@@ -26,10 +26,10 @@ require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:D?860:process.env.ANCHA?6
  await sl(20);await w(200);ok('se abre con el deslizador',Math.abs((await S()).q-20)<.06,(await S()).q);await sl(0);await w(200);ok('y al cerrarlo hace tope en las planchas',Math.abs((await S()).q-15.1)<1e-9);
  {const a=await ev(()=>{const A=__app;A.SC.updateMatrixWorld(true);return A.scrP(new THREE.Vector3((A.S().q+4)/1000,-.020,.003).applyMatrix4(A.CMV.matrixWorld))});await drag(a,[a[0],a[1]-60]);ok('arrastrar la pata móvil abre el calibre',(await S()).q>16,(await S()).q)}
  // el lado, con la regla
- await p.click('#mL');ok('medir L: la regla, sobre la plancha 1',await mide()&&(await S()).m===14);ok('se ven los dos extremos',await p.locator('#pinE').isVisible()&&!(await p.locator('#pinN').isVisible())&&!(await p.locator('.cms').isVisible()));
+ await p.click(await p.isVisible('#mL')?'#mL':'.otr');ok('medir L: la regla, sobre la plancha 1',await mide()&&(await S()).m===14);ok('se ven los dos extremos',await p.locator('#pinE').isVisible()&&!(await p.locator('#pinN').isVisible())&&!(await p.locator('.cms').isVisible()));
  {const x=await ev(()=>{const A=__app;A.SC.updateMatrixWorld(true);const I=A.RGG.matrixWorld.clone();I.invert?I.invert():I.getInverse(A.RGG.matrixWorld);const g=A.PLA[0].g.matrixWorld;return [-1,1].map(q=>{const v=new THREE.Vector3(0,0,q*.1415).applyMatrix4(g).applyMatrix4(I);return +(v.x*1000).toFixed(2)}).sort((a,b)=>a-b)});ok('los bordes, en 0 y 28,30 cm de la regla',Math.abs(x[0])<.05&&Math.abs(x[1]-283)<.05,x)}
  await sl(-5);await w(200);ok('la regla se corre 5 mm',Math.abs((await S()).rx+5)<1e-9);
- if(D)await p.locator('.calov.esc .x').click();else await p.keyboard.press('Escape');ok('al cerrar, las siete vuelven entre las placas',await fin()&&(await S()).n===7);await w(800);ok('y la vista, a donde estaba',Math.abs((await ev(()=>__app.camState().dist))-c0)<.01);
+ if(D)await p.locator('.calov.esc .x:not(.otr)').click();else await p.keyboard.press('Escape');ok('al cerrar, las siete vuelven entre las placas',await fin()&&(await S()).n===7);await w(800);ok('y la vista, a donde estaba',Math.abs((await ev(()=>__app.camState().dist))-c0)<.01);
  await p.click('#mG');await w(400);await p.locator('#ntabs .tab').nth(0).click();ok('elegir planchas cierra la medida: fuera todas, y la placa donde estaba',await fin()&&(await S()).n===0);
  // teclas del polímetro
  if(D)await ev(()=>{const [t,d,a,e]=__app.MM.vista();__app.view(a,e,d,t.x,t.y,t.z)});await w(200);
