@@ -5,12 +5,12 @@
   "name": "emo-transformador",
   "lab": "electromagnetismo",
   "view": [
-   -0.08,
-   0.4,
-   1.117,
-   -0.017,
    0.05,
-   -0.009
+   0.44,
+   1.171,
+   -0.016,
+   0.05,
+   0.132
   ],
   "js": "__app.setPart(1);",
   "wait": 600,
@@ -19,7 +19,7 @@
    137,
    2792
   ],
-  "corner": "TR"
+  "corner": "BR"
  },
  "campo-terrestre": {
   "file": "app-emo-campo-terrestre.html",
@@ -50,12 +50,12 @@
   "name": "emo-inductancia",
   "lab": "electromagnetismo",
   "view": [
-   -0.05,
-   0.47,
-   1.03,
-   0.016,
+   -0.03,
+   0.6,
+   1.13,
+   0.019,
    0.05,
-   0.008
+   -0.028
   ],
   "js": "",
   "wait": 600,
@@ -72,12 +72,12 @@
   "name": "emo-carga-condensador",
   "lab": "electromagnetismo",
   "view": [
-   -0.16,
-   0.38,
-   1.076,
-   -0.023,
+   -0.1,
+   0.4,
+   1.053,
+   -0.056,
    0.05,
-   -0.138
+   -0.104
   ],
   "js": "window.__frz=true;__app.setC(1);__app.salta();(s=>{s.sw=0;s.run=1;s.t=42.58;s.vel=1;__app.salta();s.u=[0,2.83,0];__app.fisica(0);__app.paso(.02);__app.paso(.2)})(__app.S());0",
   "wait": 500,
@@ -163,12 +163,12 @@
   "name": "emo-hall",
   "lab": "electromagnetismo",
   "view": [
-   -0.22,
-   0.36,
-   1.414,
-   0.01,
+   -0.01,
+   0.47,
+   1.731,
+   -0.006,
    0.05,
-   -0.017
+   -0.016
   ],
   "js": "",
   "wait": 600,
@@ -178,7 +178,8 @@
    2792
   ],
   "corner": "BR",
-  "eq": "U<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan>B I <tspan font-family=\"KaTeX_Main\">/</tspan> d"
+  "eq": "U<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> R<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">H</tspan></tspan><tspan dy=\"-3.9\"> </tspan>B I <tspan font-family=\"KaTeX_Main\">/</tspan> d",
+  "mas": 1
  },
  "rlc": {
   "file": "app-emo-puente-rlc.html",
@@ -250,27 +251,28 @@
   "eq": "B<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.9\"> </tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> μ<tspan dy=\"3.9\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.9\"> </tspan>NI<tspan font-family=\"KaTeX_Main\">/</tspan><tspan font-family=\"KaTeX_Main\">2</tspan>R"
  },
  "induccion": {
-  "file": "app-amp-induccion.html",
+  "file": "app-emo-induccion.html",
   "h4": "Inducción electromagnética",
   "name": "emo-induccion",
   "lab": "electromagnetismo",
   "view": [
-   -0.1,
-   0.38,
-   1.593,
-   0.039,
+   0,
+   0.5,
+   1.691,
+   -0.015,
    0.05,
-   -0.046
+   0.115
   ],
-  "js": "",
-  "wait": 600,
+  "js": "window.__frz=true;__app.LAB().g=[1,1];__app.AMM.ms=__app.VOL.ms=__app.BMU.ms=-1;__app.mide();",
+  "wait": 800,
   "crop": [
-   30,
-   137,
-   2792
+   100,
+   205,
+   2600
   ],
-  "corner": "TR",
-  "eq": "ε <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">−</tspan>N dΦ<tspan font-family=\"KaTeX_Main\">/</tspan>dt"
+  "corner": "BC",
+  "eq": "ε <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan class=\"eqs\" font-family=\"KaTeX_Main\">−</tspan>N dΦ<tspan font-family=\"KaTeX_Main\">/</tspan>dt",
+  "mas": 0
  },
  "circuito-rc": {
   "file": "app-cir-rc.html",
