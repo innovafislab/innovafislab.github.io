@@ -1,32 +1,41 @@
+//@@FILE tfe_mano.js
 /* ================= la mano que pone y quita el medidor de par ================= */
-// Al pasar a «con carga», una mano trae primero la escala, cogida por su pie (el pulgar delante y los dedos detrás), y la deja en la placa; se va, vuelve con el freno, cogido por la pesa, y mete la pinza en el buje. Al volver a «sin carga» hace lo mismo al revés: es el mismo recorrido, andado hacia atrás, así que se puede cambiar de parte a mitad de camino.
-// Todo depende de D.mo, los segundos que lleva puesto el montaje: 0, sin medidor; TMO.f, con él. Posturas, de af/mano_fis (stirling.py); caminos, comprobados con ruta_st.py: ni los dedos ni las piezas tocan nada
-const MPI=mano(GM,MANO_PIE),MPS=mano(GM,MANO_PES);brazo(MPI,[.72,.36,.59]);brazo(MPS,[.80,.24,.55]);
-const OPI=V3(PAX,HB+.0418,PAZ-.0036),OPS=V3(AX,AY,ZC+ZB), // el centro de lo que se coge, con cada pieza en su sitio
- // a: la escala queda puesta; b y c: la mano la suelta y se va; d: llega con el freno; e: el freno queda puesto; g y f: lo suelta y se va
- TMO={a:1.75,b:1.90,c:2.75,d:2.70,e:4.15,g:4.32,f:5.15},DED=.22, // DED: lo que tardan los dedos en abrirse o cerrarse
- // un camino, en mm desde el sitio de la pieza; a partir del último punto sigue recto. (s): dónde está a s metros
- camino=P=>{const c=new THREE.CatmullRomCurve3(P.map(q=>V3(...q).multiplyScalar(.001)),false,'centripetal'),L=c.getLength(),d=c.getTangentAt(1),e=c.getPointAt(1);return s=>s<L?c.getPointAt(Math.max(0,s/L)):e.clone().addScaledVector(d,s-L)},
- // la escala: su base tiene las ranuras abiertas por delante, así que se deja detrás de los dos tornillos y se tira de ella hacia nosotros (DRA m) hasta que entran en ellas, por debajo de los pomos. Para quitarla, al revés: un poco hacia atrás, arriba y hacia nosotros
- DRA=.0105,CPI=(g=>s=>s<DRA?V3(0,0,-s):g(s-DRA))(camino([[0,0,-10.5],[0,5,-10.7],[0,12.6,-9.8],[0,17.4,-4],[2,21,10],[13,28,42],[42,40,100],[120,64,215]])),CPS=camino([[0,0,0],[0,0,14],[0,0,24],[2,2,36],[14,12,60],[45,30,110],[120,62,220]]), // por donde llegan la escala y el freno
- SPI=camino([[0,0,0],[4,0,2],[12,0,3.6],[17,0,5.2],[22,0,9],[30,1,18],[44,3,36],[75,9,60],[150,23,118]]),SPS=camino([[0,0,0],[4,0,10],[10,1,22],[20,6,40],[45,22,85]]), // por donde se va la mano
- LMO=[.6,.6,.6,.6],PMO=V3(),SMX=.90;
-// lo lejos que hay que ir por un camino para que ni la pieza ni la mano se vean desde donde está la cámara. c0: centro de lo que se lleva (m), r: su radio
-function fueraV(f,c0,r){camSet();CAM.updateMatrixWorld();const t=Math.tan(CAM.fov*Math.PI/360),v=PMO;for(let s=.12;s<SMX;s+=.02){v.copy(f(s)).add(c0).applyMatrix4(GM.matrixWorld).applyMatrix4(CAM.matrixWorldInverse);const z=-v.z;if(z<-r)return s;const h=Math.max(z,.01)*t,k=r*Math.sqrt(1+t*t);if(Math.abs(v.x)-k*1.15>h*CAM.aspect||Math.abs(v.y)-k*1.05>h)return s}return SMX}
-const C0P=V3(PAX-.040,HB+.080,PAZ),R0P=.112,C0F=V3(AX,AY+.022,ZC+ZB),R0F=.088,C0M=V3(PAX+.020,HB+.045,PAZ+.030),C0N=V3(AX+.020,AY-.050,ZC+ZB+.040),R0M=.075;
-const midMO=i=>LMO[i]=fueraV(...[[CPI,C0P,R0P],[SPI,C0M,R0M],[CPS,C0F,R0F],[SPS,C0N,R0M]][i]);
-// coloca las piezas y las manos en el instante mo
-function ponMano(mo){const T=TMO,q=x=>Math.pow(cl(x,0,1),2.2),qe=x=>x<.36?DRA*sst(0,.36,x):0,u=(a,b)=>cl((mo-a)/(b-a),0,1),y=S.p===2;
- // el final de cada camino se mide mientras aún no se ve lo que va por él
- if(!(mo>0&&mo<T.a))midMO(0);if(!(mo>T.b&&mo<T.c))midMO(1);if(!(mo>T.d&&mo<T.e))midMO(2);if(!(mo>T.g&&mo<T.f))midMO(3);
- const e1=1-u(0,T.a),s1=e1<.36?qe(e1):DRA+(LMO[0]-DRA)*Math.pow((e1-.36)/.64,2.2),s2=LMO[1]*q(u(T.b,T.c)),s3=LMO[2]*q(1-u(T.d,T.e)),s4=LMO[3]*q(u(T.g,T.f)),ve=(s,m)=>m>=SMX-.01?1-sst(.72*m,m,s):1;
- GSO.visible=mo>0;GFR.visible=mo>T.d;GSO.position.copy(CPI(s1));
- if(mo<T.e)GFR.position.copy(CPS(s3)).add(OPS);else GFR.position.copy(OPS);
- const a1=mo<T.b,a2=mo<T.g;MPI.pon(PMO.copy(a1?GSO.position:SPI(s2)).add(OPI),1-sst(T.a+.02,T.a+.02+DED,mo),mo>0&&mo<T.c?(a1?ve(s1,LMO[0]):ve(s2,LMO[1])):0);
- MPS.pon(PMO.copy(a2?CPS(mo<T.e?s3:0):SPS(s4)).add(OPS),1-sst(T.e+.02,T.e+.02+DED,mo),mo>T.d&&mo<T.f?(a2?ve(s3,LMO[2]):ve(s4,LMO[3])):0)}
+// Al pasar a «con carga», una mano trae la escala, cogida por su poste, la apoya en la placa por detrás de los dos tornillos y tira de ella hacia nosotros hasta que entran en las ranuras de su base; aprieta los tornillos, primero el de la derecha y luego el de la izquierda, y vuelve con el freno, cogido por la pesa, para meter la pinza en el buje. Al volver a «sin carga» hace lo mismo al revés: es el mismo recorrido, andado hacia atrás, así que se puede cambiar de parte a mitad de camino.
+// Todo depende de D.mo, los segundos que lleva puesto el montaje: 0, sin medidor; TMO.f, con él. El recorrido, fotograma a fotograma, viene en img/mano/stirling.bin; se ha hecho y comprobado con af/mano-bata/stirling: ni la mano ni las piezas tocan nada que no tengan que tocar
+const TMO={b:1.90,d:6.88,e:6.90,g:8.43,f:569/60}; // b: suelta la escala; d a e: la mano, fuera; g: suelta el freno; f: se ha ido
+const HPI=new THREE.Matrix4(),HPS=new THREE.Matrix4(),FR0=new THREE.Matrix4().setPosition(AX,AY,ZC+ZB),_mm=new THREE.Matrix4(),_mp=V3();GFR.position.set(AX,AY,ZC+ZB);
+// lo que hay que girar para poner cada pieza en la mano, como si fuera parte de ella: se sabe por la postura en la que la deja
+const fijaMano=()=>{const m=(q,o)=>o.compose(V3(...q.o),new THREE.Quaternion(q.q[1],q.q[2],q.q[3],q.q[0]),V3(1,1,1)).invert();m(MBA.cab.pie,HPI);m(MBA.cab.pes,HPS)},
+ lleva=(g,inv,m0)=>{_mm.multiplyMatrices(MBA.mano,inv);if(m0)_mm.multiply(m0);_mm.decompose(g.position,g.quaternion,_mp)},
+ // lo apretado que está un tornillo en el instante t: tres vueltas de dedos, cada una de poco más de un cuarto de giro
+ aprieta=(L,t)=>{let a=0;L.forEach(([p,q],i)=>{if(t>=q)a=(i+1)/L.length;else if(t>p){const s=(t-p)/(q-p);a=(i+s*s*s*(10-15*s+6*s*s))/L.length}});return a};
+const TTD=[[2.86,3.11],[3.27,3.52],[3.68,3.97]],TTI=[[4.80,5.05],[5.21,5.46],[5.62,5.91]]; // cuándo gira cada tornillo: el de la derecha y el de la izquierda
+// coloca las piezas, los tornillos y la mano en el instante mo
+function ponMano(mo){const T=TMO,hay=MBA.lista&&mo>0&&mo<T.f;GSO.visible=mo>0;GFR.visible=mo>T.e;
+ if(hay&&!(mo>T.d&&mo<T.e)){MBA.en(mo*60);MBA.ve(1)}else MBA.ve(0);
+ if(hay&&mo<T.b)lleva(GSO,HPI);else{GSO.position.set(0,0,0);GSO.quaternion.identity()}
+ if(hay&&mo>T.e&&mo<T.g)lleva(GFR,HPS,FR0);else{GFR.position.set(AX,AY,ZC+ZB);GFR.rotation.set(0,0,mo<T.g?0:GFR.rotation.z)}
+ ponTor(1,aprieta(TTD,mo));ponTor(0,aprieta(TTI,mo))}
 // el freno solo actúa cuando ya está en el buje y la mano lo ha soltado; fSue(): de 0, sujeto, a 1, suelto
-const PUESTO=()=>D.mo>=TMO.e+.10,fSue=()=>sst(TMO.e+.04,TMO.e+.24,D.mo);
-let QMO=-1;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo===z&&QMO===z)return false;if(D.mo===0||D.mo===TMO.f)for(let i=0;i<4;i++)midMO(i);D.mo=z?Math.min(z,D.mo+dt):Math.max(0,D.mo-dt*1.12);QMO=D.mo;ponMano(D.mo);return true}
+const PUESTO=()=>D.mo>=TMO.g,fSue=()=>sst(TMO.g,TMO.g+.22,D.mo);
+// ¿se ve la mano, su brazo o lo que lleva, desde donde está la cámara? Cuando no, el tiempo corre más deprisa: no hay por qué esperar a que llegue
+const seVeMano=mo=>{camSet();CAM.updateMatrixWorld();const L=MBA.bolas(),e=CAM.projectionMatrix.elements,v=_mp,ve=(x,y,z,r)=>{v.set(x,y,z).applyMatrix4(GM.matrixWorld).applyMatrix4(CAM.matrixWorldInverse);const d=-v.z;if(d<=r)return d>-r;return Math.abs(e[0]*v.x-e[8]*d)<d+1.06*r*e[0]&&Math.abs(e[5]*v.y-e[9]*d)<d+1.06*r*e[5]};if(!CAM.isPerspectiveCamera||e[15])return true;
+ for(const b of L)if(ve(b.c.x,b.c.y,b.c.z,b.r))return true;const c=mo<TMO.b?V3(PAX-.040,HB+.080,PAZ).applyMatrix4(GSO.matrix.compose(GSO.position,GSO.quaternion,GSO.scale)):mo>TMO.e&&mo<TMO.g?GFR.position.clone():null;return !!c&&ve(c.x,c.y,c.z,mo<TMO.b?.112:.100)};
+// botón para no esperar: solo está mientras la mano trabaja
+let SKB=null;const saltaUi=(v,esp)=>{if(!SKB){if(!v)return;const b=SKB=document.createElement('button');b.id='skpBtn';b.type='button';b.className='fbtn';b.innerHTML='Saltar<svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><path d="M1 1 L6 5 L1 9 Z M6.500 1 L11.500 5 L6.500 9 Z" fill="currentColor"/></svg>';b.title='Terminar el cambio sin esperar a la mano';b.hidden=true;b.onclick=()=>{monta();invalidate()};box.appendChild(b)}if(SKB.hidden===v){SKB.hidden=!v;if(v)ponSaltar()}SKB.classList.toggle('esp',!!esp)},
+ // a continuación del último botón de la fila o, si no cabe, debajo de ella: no mueve ningún otro
+ ponSaltar=()=>{const b=SKB,o=box.getBoundingClientRect(),L=[...document.querySelectorAll('.ctls .ctl>*')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);if(!L.length)return;const u=L[L.length-1],m=document.getElementById('mctl'),q=m&&m.getBoundingClientRect(),w=b.offsetWidth,hb=b.offsetHeight,fin=q&&q.width&&q.top<u.bottom&&q.bottom>u.top&&q.left>u.right?q.left:o.right;let x=u.right+7,y=u.top+(u.height-hb)/2;if(x+w>fin-6){x=L[0].left;y=Math.max(...L.map(r=>r.bottom))+7}b.style.left=(x-o.left)+'px';b.style.top=(y-o.top)+'px'};
+addEventListener('resize',()=>{if(SKB&&!SKB.hidden)setTimeout(ponSaltar,60)});
+let QMO=-1,ESPE=0,TSO=0;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo===z&&QMO===z){ESPE=0;return false}
+ // si aún está llegando (acaba de abrirse la práctica), se la espera un poco; si no va a venir, las piezas aparecen en su sitio
+ if(!MBA.lista){if(MBA.viene&&(ESPE+=dt)<6){saltaUi(true,true);return true}yaMano();return true}
+ const v=(z?1:-1.12)*dt;let m=cl(D.mo+v,0,TMO.f);ponMano(m);for(let k=0;k<7&&m!==z&&!(MBA.G.visible&&seVeMano(m));k++){m=cl(m+Math.max(-.045,Math.min(.045,v*1.5)),0,TMO.f);ponMano(m)}
+ D.mo=QMO=m;saltaUi(m!==z);
+ // el roce de la rosca, mientras los dedos giran un tornillo
+ if(typeof SON==='object')[[TTD,1],[TTI,-1]].forEach(([L,x])=>{if(L.some(([p,q])=>m>p&&m<q)&&(TSO+=dt)>.07){TSO=0;SON.rosca(enG(PAX+x*XTR,HB+.008,PAZ+ZTR))}});
+ return true}
 // sin la mano: el montaje, ya como tiene que estar
-function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ponMano(D.mo)}
-movil(GSO,GFR,GDS,MPI.g,MPS.g);
+function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ESPE=0;ponMano(D.mo);saltaUi(false)}
+movil(GSO,GFR,GDS,TNG[0].g,TNG[1].g);
+// se pide cuando la práctica ya está a la vista y no hay otra cosa que hacer
+{const f=()=>{if(!cv.classList.contains('ya')||document.hidden||window.__draw===false){setTimeout(f,700);return}setTimeout(()=>MBA.carga().then(b=>{if(b)fijaMano()}),500)};setTimeout(f,700)}
