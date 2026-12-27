@@ -1,6 +1,8 @@
 # piel.py : la piel de la mano, con lo que la de «Vitruvian» no trae: rojeces en los nudillos, las yemas y los pliegues, venas y tendones en el dorso, manchas pequeñas, pecas y vello fino
 # Se pinta entre atlas.py y expo.py: lee /tmp/at0.npz (color c8 y relieve g8) y escribe /tmp/at.npz. Todo se coloca en el espacio, sobre la mano extendida (mm: x, hacia el meñique; y, hacia los dedos; z, hacia el dorso), así que en las costuras de la imagen no hay saltos
 import numpy as np,cv2,sys
+# La mano es de alguien de 20 a 30 años (27 dic 2026). Con las venas en relieve, el vello, las pecas, las rojeces y las arrugas de la grabación tal cual, el profesor vio las de una persona de 60 o 70, «un poco creepy». Cuánto queda de cada cosa, sobre lo que hay calculado más abajo:
+J_=dict(vena=.17,venar=.06,tend=.26,bulto=.46,vello=.05,peca=.10,rojo=.86,mancha=.46,melan=.55,lento=.46,arruga=.40,fino=.56,oscuro=.46)
 from mv import *
 from atlas import coloca,W,H
 m=Mano(corte=.10);UV,_=coloca(m);w0=m.H['w'];ey=N(m.H[3][0]-w0);ez=-m.pal;ez=N(ez-ey*(ez@ey));ex=N(np.cross(ey,ez));ex=ex if (m.H[5][0]-w0)@ex>0 else -ex;B=np.stack([ex,ey,ez],1);L=lambda p:(np.asarray(p)-w0)@B*1000
@@ -109,7 +111,7 @@ for f in range(1,6):
 pa=sst(-.15,-.60,DO)*MA;roj+=pa*(.26+.42*G((-24,38,-14),(15,22,16))+.38*G((30,30,-10),(13,26,16))+.30*G((8,72,-8),(30,9,14)))   # las eminencias de la palma y la base de los dedos
 roj+=.35*G((-22,14,2),(16,14,16))*do
 n1,n2,n3,n4=ruido(1.5,1),ruido(4.2,2),ruido(11.,3,1),ruido(.75,4,1);m1,m2=ruido(2.6,5),ruido(14.,6,1)
-san=roj*.60+(.065*n1+.105*n2+.150*n3+.030*n4)*(.80+.30*np.clip(roj,0,1)+.35*pa);me_=mel*.45+.045*m1+.11*m2+.10*do*MA
+san=roj*.60*J_['rojo']+J_['mancha']*(.065*n1+.105*n2+.150*n3+.030*n4)*(.80+.30*np.clip(roj,0,1)+.35*pa);me_=J_['melan']*(mel*.45+.045*m1+.11*m2)+.05*do*MA
 # pecas, en el dorso
 pec=np.zeros_like(roj);iy,ix=np.where((K>0)&(DO>.35)&(MA>.4));s=rs.randint(0,len(iy),30)
 for i in s:
@@ -119,13 +121,13 @@ for c,r,a in(((-6,30),.62,.30),((27,20),.50,.24)):   # las dos manos llevan la m
 if __name__=='__main__':
     a=np.load('/tmp/at0.npz');c8=a['c8'][...,::-1].astype(np.float32)/255;g8=a['g8'].astype(np.float32)/255-.5
     # del color de antes, solo su variación lenta; el tono, de piel clara
-    C0=c8[:,:W];lum=cv2.GaussianBlur(C0,(0,0),5)/np.median(C0[K>0],axis=0);lum=1+(np.clip(lum,.80,1.18)-1)*.55
-    dor=np.array([.828,.666,.574],np.float32);pmt=np.array([.850,.690,.602],np.float32);b=sst(.60,-.65,DO)[...,None];C=(dor*(1-b)+pmt*b)*lum
+    C0=c8[:,:W];lum=cv2.GaussianBlur(C0,(0,0),5)/np.median(C0[K>0],axis=0);lum=1+(np.clip(lum,.80,1.18)-1)*.55*J_['lento']
+    dor=np.array([.866,.694,.580],np.float32);pmt=np.array([.884,.722,.622],np.float32);b=sst(.60,-.65,DO)[...,None];C=(dor*(1-b)+pmt*b)*lum
     sa=np.clip(san,-.55,1.25)[...,None];C*=np.exp(sa*np.array([-.022,-.135,-.118],np.float32));C*=np.exp(-np.clip(me_,-.4,1.2)[...,None]*np.array([.075,.120,.165],np.float32));C*=1+.045*np.clip(pal,0,1)[...,None]*np.array([.6,1.3,1.3],np.float32)
-    C*=np.exp(-vn[...,None]*np.array([.185,.092,.042],np.float32));C*=1+tn[...,None]*np.array([.018,.026,.016],np.float32);C*=1-pec[...,None]*np.array([.42,.52,.58],np.float32)
-    h=g8[:,:W];hu=cv2.GaussianBlur(np.maximum(-h,0),(0,0),1.3);C*=np.exp(-(np.clip(hu,0,.30)*(.22+.78*sst(-.10,.45,DO)))[...,None]*np.array([.32,.68,.74],np.float32))                # dentro de las arrugas, más oscura y más roja
-    p_=np.clip(pe,0,1)[...,None]*.52;C=C*(1-p_)+np.array([.30,.215,.160],np.float32)*p_
-    g=h*(1.02-.24*MA*np.clip(DO,0,1))+vr*.40+tn*.38+np.clip(bul,0,1)*.24+(.030*n4+.020*n1)*(1-.5*b[...,0]);g=np.clip(g,-.5,.5)
+    C*=np.exp(-J_['vena']*vn[...,None]*np.array([.185,.092,.042],np.float32));C*=1+J_['tend']*tn[...,None]*np.array([.018,.026,.016],np.float32);C*=1-J_['peca']*pec[...,None]*np.array([.42,.52,.58],np.float32)
+    h=g8[:,:W];h1=cv2.GaussianBlur(h,(0,0),2.2);h=(h-h1)*(1-(1-J_['fino'])*sst(-.45,.25,DO))+h1*(1-(1-J_['arruga'])*sst(-.45,.25,DO));hu=cv2.GaussianBlur(np.maximum(-h,0),(0,0),1.3);C*=np.exp(-(np.clip(hu,0,.30)*(.22+.78*sst(-.10,.45,DO)))[...,None]*J_['oscuro']*np.array([.32,.68,.74],np.float32))                # dentro de las arrugas, más oscura y más roja
+    p_=np.clip(pe,0,1)[...,None]*.52*J_['vello'];C=C*(1-p_)+np.array([.30,.215,.160],np.float32)*p_
+    g=h*(1.02-.24*MA*np.clip(DO,0,1))+vr*.40*J_['venar']+tn*.38*J_['tend']+np.clip(bul,0,1)*.24*J_['bulto']+(.030*n4+.020*n1)*(1-.5*b[...,0]);g=np.clip(g,-.5,.5)
     kf=cv2.GaussianBlur((cv2.dilate(K,np.ones((21,21),np.uint8))>0).astype(np.float32),(0,0),3);md=np.median(C[K>0],axis=0);C=C*kf[...,None]+md*(1-kf[...,None]);g=g*kf
     o8=a['c8'].copy();o8[:,:1826]=(np.clip(C,0,1)*255+.5).astype(np.uint8)[:,:1826,::-1];q8=a['g8'].copy();q8[:,:1826]=((g+.5)*255+.5).clip(0,255).astype(np.uint8)[:,:1826]
     np.savez('/tmp/at.npz',c8=o8,g8=q8,rug=a['rug']);cv2.imwrite('/tmp/piel_c.png',o8);cv2.imwrite('/tmp/piel_h.png',q8);cv2.imwrite('/tmp/piel_v.png',np.vstack([cv2.resize(o8,(1024,694),interpolation=cv2.INTER_AREA),cv2.cvtColor(cv2.resize(q8,(1024,694),interpolation=cv2.INTER_AREA),cv2.COLOR_GRAY2BGR)]));print('mediana',md.round(3),'vena máx',vn.max().round(2))

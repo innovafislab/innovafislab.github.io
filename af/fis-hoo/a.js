@@ -28,6 +28,8 @@ coloca(false);
 const MSA=V3(.925,0,.381),MAN=mano(SC,MANO_HOO).ejes(V3(0,1,0),MSA.clone().applyAxisAngle(V3(0,1,0),MANO_HOO.az));aparta([MAN]);
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAN.g,POS,CRG,...CRO.t.map(q=>q.g),...TUB.map(t=>t.g),...PEW.flat().map(p=>p.g));
+// la pizarra de la pared (fis_muro.js)
+const PIZA=pizarraG(muroG(),dibHooke);
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
 BAKE.grupo=new Set([PB,MAN.B]); // y el tubo que cuelga y las pesas que lleva, que cambian (wSync)
 BAKE.zona={c:V3(.10,.225,.125),r:.43};

@@ -51,5 +51,7 @@ function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.0
 const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));aparta([MAN]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+// la pizarra de la pared (fis_muro.js)
+const PIZA=pizarraG(muroG(),dibPendulo);
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
 BAKE.grupo=new Set([BB,MAN.B]);BAKE.zona={c:V3(-.04,.157,.214),r:.36}; // va con la altura de la esfera (wSync)

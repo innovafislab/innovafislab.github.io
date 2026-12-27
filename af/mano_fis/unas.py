@@ -101,7 +101,7 @@ def ruido(rs,h,w,sx,sy):
     "ruido suave de media 0 y desviación 1; sx, sy: tamaño de sus manchas, en píxeles"
     a=rs.randn(h+8,w+8).astype(np.float32);k=cv2.GaussianBlur(a,(0,0),sigmaX=max(sx,.3),sigmaY=max(sy,.3),borderType=cv2.BORDER_REFLECT)[4:-4,4:-4];return (k-k.mean())/(k.std()+1e-9)
 # por dedo: lúnula (alto, mm), largo del borde libre, manchas blancas (x, y, ancho, alto, cuánto)
-DET={1:dict(lu=3.3,fe=.95,man=[(1.9,1.4,.42,.30,.55),(-2.6,-1.6,.22,.16,.40)]),2:dict(lu=1.9,fe=.78,man=[(-1.5,.9,.30,.22,.55)]),3:dict(lu=1.7,fe=.88,man=[(1.1,2.6,.55,.13,.45),(-2.0,-.6,.18,.15,.35)]),4:dict(lu=1.1,fe=.72,man=[(.4,1.2,.20,.17,.45)]),5:dict(lu=.6,fe=.68,man=[])}
+DET={1:dict(lu=3.3,fe=.95,man=[(1.9,1.4,.30,.22,.30)]),2:dict(lu=1.9,fe=.78,man=[]),3:dict(lu=1.7,fe=.88,man=[(1.1,2.6,.34,.10,.25)]),4:dict(lu=1.1,fe=.72,man=[]),5:dict(lu=.6,fe=.68,man=[])}
 def pinta(u,b,gr,cr):
     """la imagen de la uña y de la piel que la rodea: color (sRGB, 0 a 1) y relieve (mm). gr, cr: relieve (mm) y color, con la media quitada, de un trozo de piel del dorso de la mano, para la que falta"""
     x,y=b['x'],b['y'];h,w=len(y),len(x);X,Y=np.meshgrid(x,y);rs=np.random.RandomState(40+u.f);dt=DET[u.f];S=lambda a:cv2.resize(a.astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC);R=lambda sx,sy=None:ruido(rs,h,w,sx*EPX,(sx if sy is None else sy)*EPX)
@@ -115,14 +115,14 @@ def pinta(u,b,gr,cr):
     v=d+.10*n1+.03*n2;ar=0
     for v0,s,a in((.62,.085,.034),(1.02,.07,.026),(1.50,.10,.040),(2.05,.08,.026),(2.75,.11,.036)):
         q=v0+.16*np.sin(ang*.62+v0*5+u.f)+.05*n1;ar=ar-a*np.exp(-((v-q)/s)**2)*np.clip(.55+.75*np.sin(ang*.9+v0*9+u.f*2)+.35*n3,0,1.2)
-    z+=ar*(.35+.65*pr)*sst(.25,.55,d)*(1-sst(3.4,4.6,d));z+=.010*np.sin(ang*13+3*n1)*np.exp(-((d-.75)/.55)**2)*(.4+.6*pr)
+    z+=.50*ar*(.35+.65*pr)*sst(.25,.55,d)*(1-sst(3.4,4.6,d));z+=.010*np.sin(ang*13+3*n1)*np.exp(-((d-.75)/.55)**2)*(.4+.6*pr)
     ro=np.exp(-((d-.55)/.75)**2)*(d>0);C*=1-ro[...,None]*np.array([.012,.070,.070])*(1+.35*n1[...,None]);C*=1-np.exp(-(np.maximum(d,0)/.13)**1.4)[...,None]*np.array([.16,.29,.31])*(1-.55*pr[...,None])
     # pellejito seco en la orilla de la cutícula
-    se=np.exp(-((d-.10)/.09)**2)*pr*np.clip(.35+.8*n2+.4*n1,0,1);C=C*(1-.38*se[...,None])+np.array([.90,.79,.73])*.38*se[...,None];z+=.022*se
+    se=.40*np.exp(-((d-.10)/.09)**2)*pr*np.clip(.35+.8*n2+.4*n1,0,1);C=C*(1-.38*se[...,None])+np.array([.90,.79,.73])*.38*se[...,None];z+=.022*se
     # ---------------- la uña
     D=-d;yf=u.ye-(1.75+.18*np.sin(u.f*2.1))*np.minimum(np.abs(X/(u.W*.92)),1)**3.4+.05*np.sin(X/u.W*5+u.f);fe=dt['fe']*(1+.16*np.sin(X*.8+u.f*1.9)+.08*np.sin(X*2.1+u.f))+.42*sst(.55,1.,np.abs(X)/u.W);f0=yf-fe+.075*R(.40,.40)+.035*n2
-    es=.6*R(.055,2.6)+.5*R(.13,4.)+.35*R(.35,6.)                                             # estrías, a lo largo
-    man=R(1.2,1.7);U=np.zeros((h,w,3))+np.array([.850,.655,.595]);U*=1+np.array([.010,.030,.034])*man[...,None]+np.array([.013,.016,.016])*es[...,None]
+    es=.36*(.6*R(.055,2.6)+.5*R(.13,4.)+.35*R(.35,6.))                                             # estrías, a lo largo
+    man=R(1.2,1.7);U=np.zeros((h,w,3))+np.array([.884,.690,.632]);U*=1+np.array([.010,.030,.034])*man[...,None]+np.array([.013,.016,.016])*es[...,None]
     U*=1-(sst(-1.5,u.ye-1.5,Y)*.9)[...,None]*np.array([.0,.030,.040]);U+=(np.exp(-(X/(u.W*.55))**2)*np.exp(-((Y+.5)/3.5)**2))[...,None]*np.array([.012,.018,.020])
     L=dt['lu'];q=((X-.15*u.W)/(u.W*.74))**2+((Y-u.yc+.35)/(L+.35))**2;lu=(1-sst(.62,1.12,q+.05*n1))*min(1,L/1.6);U=U*(1-.52*lu[...,None])+np.array([.905,.795,.745])*.52*lu[...,None]
     bn=np.exp(-((Y-f0+.32)/.26)**2);U*=1-bn[...,None]*np.array([.035,.115,.125])                 # la banda más oscura, antes del borde
@@ -130,11 +130,11 @@ def pinta(u,b,gr,cr):
     su=np.exp(-((Y-f0-.05)/.10)**2)*np.clip(.15+.55*R(.5,.4)+.7*sst(.55,.95,np.abs(X)/u.W),0,1);U*=1-su[...,None]*np.array([.20,.25,.30])           # lo que se queda debajo del borde
     for mx,my,a,b_,q in dt['man']:t=q*np.exp(-(((X-mx+.05*n1)/a)**2+((Y-my+.05*n2)/b_)**2)**1.4);U=U*(1-t[...,None])+np.array([.955,.885,.850])*t[...,None]
     # película de la cutícula: blanquecina, de borde roto
-    pe=pr*(1-sst(.02,.30,D-.34-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f)));U=U*(1-.34*pe[...,None])+np.array([.885,.765,.705])*.34*pe[...,None];U*=1-(np.exp(-((D-.36-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f))/.055)**2)*pr*.10)[...,None]
+    pe=pr*(1-sst(.02,.30,D-.34-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f)));U=U*(1-.22*pe[...,None])+np.array([.905,.785,.725])*.22*pe[...,None];U*=1-(np.exp(-((D-.36-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f))/.055)**2)*pr*.10)[...,None]
     # sombra junto a los pliegues
     U*=1-((np.exp(-(np.maximum(D,0)/.24)**1.1)*.40+.16*np.exp(-(np.maximum(D,0)/.9)**1.3))*(1-sst(u.y1-.6,u.y1+1.,Y)*.75)*(1-.45*pr))[...,None]*np.array([.80,1.05,1.08])
-    zu=.0060*es+.0040*R(.05,.9)+.012*R(1.1,2.4)+.0055*np.sin(Y*2.3+.5*np.sin(X*.7)+u.f)*(.5+.5*np.sin(Y*.8+1))+.020*pe+.004*R(.09,.09)
-    for _ in range(9):                                                                            # rayitas
+    zu=.0060*es+.0018*R(.05,.9)+.007*R(1.1,2.4)+.0055*np.sin(Y*2.3+.5*np.sin(X*.7)+u.f)*(.5+.5*np.sin(Y*.8+1))+.020*pe+.004*R(.09,.09)
+    for _ in range(3):                                                                            # rayitas
         a,c=rs.uniform(-.9,.9),rs.uniform(-u.W*.7,u.W*.7);yy=rs.uniform(u.yc+2,u.ye-1);l=rs.uniform(.6,2.2);t=(X-c)*np.cos(a)+(Y-yy)*np.sin(a);m=-(X-c)*np.sin(a)+(Y-yy)*np.cos(a);q=np.exp(-(m/.028)**2)*(1-sst(l*.4,l*.5,np.abs(t)));zu-=.010*q;U*=1+.03*q[...,None]
     zu-=.016*np.exp(-((Y-f0)/.10)**2);i=sst(-.035,.035,D)[...,None]
     return np.clip(C*(1-i)+U*i,0,1),(z*(1-i[...,0])+zu*i[...,0])
