@@ -15,14 +15,14 @@ WEB = sys.argv[1]
 # Así la gente queda repartida y las rayas salen por igual a los dos lados de cada uno, sin cortar ningún nombre. Después, nombre, apellidos, su página de la URJC, su foto y su cargo en el grupo
 EQUIPO = [
     (8, 'c', 5, 'Mattia Tommaso', 'Coccolo Bosio', 'mattiatommaso.coccolo', 'mattia-coccolo', ''),
-    (27, 'i', 4, 'Inés', 'Pérez Mariño', 'ines.perez', 'ines-perez', ''),
+    (29, 'i', 4, 'Rubén', 'Capeáns Rivas', 'ruben.capeans', 'ruben-capeans', 'Coordinador'),
     (24, 'c', 4, 'Alexandre', 'Wagemakers', 'alexandre.wagemakers', 'alexandre-wagemakers', ''),
-    (27, 'd', 4, 'David', 'Valle Fernández', 'david.valle', 'david-valle', ''),
+    (29, 'd', 4, 'David', 'Valle Fernández', 'david.valle', 'david-valle', ''),
     (39.6, 'c', 3, 'Alexandre', 'Rodríguez Nieto', 'alexandre.rodriguez', 'alexandre-rodriguez', ''),
-    (50, 'i', 2, 'Rubén', 'Capeáns Rivas', 'ruben.capeans', 'ruben-capeans', 'Coordinador'),
+    (50, 'i', 2, 'Juan Carlos', 'Vallejo Chavarino', 'juancarlos.vallejo', 'juancarlos-vallejo', ''),
     (50, 'd', 2, 'Rodrigo', 'Crespo Miguel', 'rodrigo.crespom', 'rodrigo-crespo', ''),
     (60.4, 'c', 1, 'Jesús Miguel', 'Seoane Sepúlveda', 'jesus.seoane', 'jesus-seoane', ''),
-    (75, 'i', 0, 'Juan Carlos', 'Vallejo Chavarino', 'juancarlos.vallejo', 'juancarlos-vallejo', ''),
+    (75, 'i', 0, 'Inés', 'Pérez Mariño', 'ines.perez', 'ines-perez', ''),
     (83.7, 'c', 0, 'Javier', 'Used Villuendas', 'javier.used', 'javier-used', ''),
     (75, 'd', 0, 'Oibar', 'Martínez Vílchez', 'oibar.vilchez', 'oibar-vilchez', ''),
 ]
