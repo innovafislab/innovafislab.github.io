@@ -1,7 +1,7 @@
 /* ================= materiales de esta práctica ================= */
 const ST={
- nav:mat('#25273f',.38,.03,{grain:.000075,gs:.0055,cloud:.16,scr:.20,wear:.22,wcol:'#5c6276',dust:.05,id:'nav'}), // chapa esmaltada azul marino, de grano fino
- nac:mat('#242640',.44,.02,{grain:.000040,gs:.0080,cloud:.18,scr:.22,wear:.25,wcol:'#5d6688',dust:.05,id:'nac'}), // caja del medidor y del sensor
+ nav:mat('#23253f',.46,.0,{grain:.000095,gs:.0050,cloud:.16,scr:.16,wear:.22,wcol:'#5c6276',dust:.018,envMapIntensity:.62,id:'nav'}), // chapa esmaltada azul marino, de grano fino
+ nac:mat('#23253f',.48,.0,{grain:.000050,gs:.0070,cloud:.18,scr:.18,wear:.25,wcol:'#5d6688',dust:.02,envMapIntensity:.66,id:'nac'}), // caja del medidor y del sensor
  pla:mat('#d9dcdd',.42,.10,{grain:.000014,gs:.016,cloud:.18,scr:.22,id:'spl'}),                                 // frente gris claro del sensor
  fre:mat('#eceff1',.44,0,{grain:.000012,gs:.016,cloud:.14,scr:.18,dust:.03,id:'pfr'}),                           // frente blanco del medidor
  tur:mat('#2f8f9c',.40,0,{cloud:.12,id:'tur'}),
@@ -11,12 +11,13 @@ const ST={
  hil:mat('#a29d95',.30,.90,{id:'htp'}),
  pvc:mat('#b8b298',.20,0,{grain:.000006,gs:.02,cloud:.15,id:'pvc',frag:'{float c=abs(dot(normalize(vViewPosition),normalize(vNormal)));diffuseColor.rgb*=mix(.42,1.06,smoothstep(.10,.75,c))*(1.-.26*smoothstep(.88,.99,c));}'}),
  // aluminio mecanizado: satinado, con la veta fina de la fresa
- alu:mat('#c8cbce',.36,.86,{cloud:.12,scr:.22,dust:.03,id:'alf',frag:'{vec3 n=abs(normalize(vON));vec2 u=n.y>.6?vOP.xz:n.x>.6?vOP.zy:vOP.xy;float w=clamp((.0007/max(length(fwidth(vOP)),1e-7)-.3)/1.4,0.,1.),v=texture2D(tN,vec2(u.x*3.1,u.y*150.)).a-.5,k=texture2D(tN,vec2(u.x*1.7+.4,u.y*61.)).a-.5;diffuseColor.rgb*=1.+(v*.13+k*.09)*w;roughnessFactor+=v*.10*w;}'})};
+ // aluminio fresado: la veta fina de la fresa estira los reflejos a través de ella, así que cada cara lleva sus bandas claras y oscuras
+ alu:(T=>mat('#b9bbbd',.27,.95,{cloud:.12,scr:.16,dust:.012,id:'alf',vhead:T.vhead,vert:'vAx=normalMatrix*vec3(0.,1.,0.);vRd=normalMatrix*vec3(0.,0.,1.);',head:T.head,rad:T.rad.replace('length(vOP.xz)','vOP.z'),after:T.after,frag:'{vec3 n=abs(normalize(vON));vec2 u=n.y>.6?vOP.xz:n.x>.6?vOP.zy:vOP.xy;float w=clamp((.0007/max(length(fwidth(vOP)),1e-7)-.3)/1.4,0.,1.),v=texture2D(tN,vec2(u.x*3.1,u.y*150.)).a-.5,k=texture2D(tN,vec2(u.x*1.7+.4,u.y*61.)).a-.5;diffuseColor.rgb*=(1.+(v*.16+k*.10)*w)*(.94+.12*tz(9.,.3).g);roughnessFactor+=v*.10*w;}'}))(TORN(.16,.24))};
 // el vidrio transparente toma poco color de lo que lo rodea. fl: luz de la llama que recogen el tubo y la chimenea
-const uFL={value:1},uFC={value:V3()},NEU='o=mix(vec3(dot(o,vec3(.30,.59,.11))),o,.36)*vec3(.98,1.,1.015);r=mix(vec3(dot(r,vec3(.30,.59,.11))),r,.42);',GLV=o=>glassMat(Object.assign({frag:NEU},o)),VMZ=(o={})=>GLV(Object.assign({a:.016,e:.86,p:1.6,k:1.2},o)),VMB=(o={})=>GLV(Object.assign({a:.010,e:.62,p:1.9,k:.8,side:THREE.BackSide},o)),VID=(par,g,n,o)=>{wetMesh(par,g,VMB(o),n-1);return wetMesh(par,g,VMZ(o),n)};
+const uFL={value:1},uFC={value:V3()},NEU='o=mix(vec3(dot(o,vec3(.30,.59,.11))),o,.16)*vec3(1.005,1.,.975);r=mix(vec3(dot(r,vec3(.30,.59,.11))),r,.22);',GLV=o=>{const m=glassMat(o),a='float t=sqrt(1.-F2);',b=m.fragmentShader;m.fragmentShader=o.solid?b.replace(/\}$/,'gl_FragColor.rgb=mix(vec3(dot(gl_FragColor.rgb,vec3(.30,.59,.11))),gl_FragColor.rgb,.25);}'):b.replace(a,(o.frag||NEU)+a);if(m.fragmentShader===b)console.warn('vidrio: glassMat ha cambiado');return m},VMZ=(o={})=>GLV(Object.assign({a:.016,e:.86,p:1.6,k:1.2},o)),VMB=(o={})=>GLV(Object.assign({a:.010,e:.62,p:1.9,k:.8,side:THREE.BackSide},o)),VID=(par,g,n,o)=>{wetMesh(par,g,VMB(o),n-1);return wetMesh(par,g,VMZ(o),n)};
 const conU=(m,u,f)=>{Object.assign(m.uniforms,u);m.fragmentShader=m.fragmentShader.replace('uniform vec3 uGc;','uniform vec3 uGc;'+f);return m};
 // el vidrio, cerca de la llama, lleva su luz por las paredes: un filo anaranjado en los cantos que la miran
-const LLV=NEU+'{vec3 lf=uFC-vW;float d=length(lf);float g=uFL*exp(-d/.030)*(.02+1.15*q)*smoothstep(-.4,.6,dot(N,lf)/d*sign(dot(vN,N)));r+=vec3(1.,.40,.10)*g*.95;}',VLL=(o={})=>conU(VMZ(Object.assign({},o,{frag:LLV})),{uFL,uFC},'uniform float uFL;uniform vec3 uFC;');
+const LLV=NEU+'{vec3 lf=uFC-vW;float d=length(lf);float g=uFL*exp(-d/.030)*(.02+1.15*q)*smoothstep(-.4,.6,dot(N,lf)/d*sign(dot(vN,N)));r+=vec3(1.,.40,.10)*g*.95;}',LLR='{vec3 lf=uFC-vW;float d=length(lf);float g=uFL*exp(-d/.030)*(.02+1.15*(1.-c)*(1.-c))*smoothstep(-.4,.6,dot(N,lf)/d);re+=vec3(1.,.40,.10)*g*.95;}',VLL=(o={})=>conU(VMZ(Object.assign({},o,{frag:LLV})),{uFL,uFC},'uniform float uFL;uniform vec3 uFC;');
 const TZ=(x,y,z)=>mul(MX(x,y,z),AZ),TX=(x,y,z)=>mul(MX(x,y,z),AXX); // coloca un torneado con su eje hacia el visitante (z) o hacia la derecha (x)
 // la luz de la llama sobre las piezas que la rodean
 const LLA={head:'uniform vec3 uFC;uniform float uFL;',uniforms:{uFL,uFC},frag:'{vec3 lf=uFC-vWP,nw=inverseTransformDirection(normal,viewMatrix);float d2=dot(lf,lf);IR.rgb+=uFL*vec3(1.,.40,.11)*max(0.,dot(nw,lf)/sqrt(d2))*.0016/(d2+.00012);}'};
@@ -24,6 +25,7 @@ function copiaST(m,h,o){const q=m.userData.o,k=Object.assign({},q,o);if(q.frag&&
 ST.cro=mat('#e2e3e4',.075,.97,{cloud:.12,scr:.25,dust:.02,id:'crl',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag,rad:'{vec3 R=inverseTransformDirection(reflect(-geometry.viewDir,geometry.normal),viewMatrix),d=uFC-vWP;float t=max(dot(d,R),0.);vec3 e=d-R*t;e.y*=.42;radiance+=uFL*vec3(5.2,2.1,.55)*exp(-dot(e,e)/.000030);}'});
 ST.nal=copiaST(ST.nav,'#25273f',Object.assign({id:'nal'},LLA));
 //@@FILE afi.js
+//@@FILE vid.js
 
 /* ================= el movimiento: ocho instantes de lo que dura cada imagen ================= */
 // A su velocidad real, el motor da más de quince vueltas por segundo: en cada imagen, las piezas aparecen movidas, como a simple vista o en una foto. Con la cámara lenta los ocho instantes coinciden y se ven nítidas.
@@ -73,17 +75,17 @@ rotulo(MOT,.0520,.0150,12,(x,w,h)=>{x.fillStyle='rgba(236,238,242,.92)';TXT(x,'M
  B.add(cyl(.0095,.0200,.0340,.0004,30,{cell:.006}),M.ano,TX(AX,AY,ZC));for(const x of[.0232,.0270,.0308])B.add(rbox(.0015,.0410,.0410,.0003,.008),al,MX(AX+x,AY,ZC));B.add(rbox(.0062,.0410,.0410,.0004,.008),al,MX(AX+.0361,AY,ZC)).add(rbox(.0044,.0410,.0410,.0004,.008),al,MX(AX+.0421,AY,ZC));
  B.add(cyl(.0120,.0389,.0402,.0002,30),M.gom,TX(AX,AY,ZC)).add(ring(.0162,.0190,.0441,.0456,.0004,44),M.gom,TX(AX,AY,ZC));
  for(const y of[-1,1])for(const z of[-1,1]){const Y=AY+y*.0176,Z=ZC+z*.0176;B.add(cyl(.00160,.0204,.0441,.0002,14,{cell:.006}),BR.ace,TX(AX,Y,Z)).add(ring(.0012,.0031,.0441,.0446,.0001,26),M_ARA,TX(AX,Y,Z)).add(ring(.0012,.0026,.0446,.0452,.0001,24),BR.osc,TX(AX,Y,Z));tornC(B,TX(AX+.0452,Y,Z),.00265,'cruz',BR.ace,y*1.3+z*.8)}
- // toma de presión: racor de latón y manguera hasta el sensor
- B.add(lathe([[0,HB+.0078],[.0030,HB+.0078],[.0030,HB+.0118],[.0022,HB+.0128],[.0022,HB+.0186],[0,HB+.0186]],.0004,22),M.bra,MX(AX-.0252,0,ZC+.0120));
+ // toma de presión: boquilla de latón, con sus dientes, y manguera hasta el sensor (vid.js)
+ B.add(lathe([[0,HB+.0078],[.0031,HB+.0078],[.0031,HB+.0106],[.0026,HB+.0112],[.0016,HB+.0114],[.0016,HB+.0130],[.0019,HB+.0132],[.0015,HB+.0156],[.0019,HB+.0158],[.0015,HB+.0182],[.0018,HB+.0184],[.0013,HB+.0208],[0,HB+.0209]],.00016,30,{cell:.0016}),BR.lad,MX(AX-.0245,0,ZC+.0005));
  // sensor de presión, volumen y giro: caja azul con el frente gris, detrás
  const zs=ZC-.0191;B.add(rbox(.0420,.0980,.0018,.0006,.012),ST.pla,MX(AX-.0005,HB+.0571,zs-.0009)).add(rbox(.0400,.0960,.0470,.0016,.012),ST.nac,MX(AX-.0005,HB+.0571,zs-.0253));
  rotulo(B,.0100,.0340,14,(x,w,h)=>{x.fillStyle='#22262b';x.save();x.translate(w/2+1.4,h-1);x.rotate(-Math.PI/2);TXT(x,'SENSOR p-V-n',0,0,3.6,'left',700);x.restore()},'sen',MX(AX-.0160,HB+.0830,zs+.0001));
  for(const y of[.0150,.1000])tornC(B,TZ(AX-.0180,HB+y,zs+.0002),.0016,'cruz',M.nik,y*70);
- B.add(ring(.0020,.0034,0,.0032,.0004,20),M.nik,TZ(AX-.0170,HB+.0490,zs));
- cableAt(B,[[AX-.0252,HB+.0168,ZC+.0120],[AX-.0252,HB+.0300,ZC+.0118],[AX-.0236,HB+.0420,ZC+.0060],[AX-.0190,HB+.0488,ZC-.0060],[AX-.0170,HB+.0490,ZC-.0140],[AX-.0170,HB+.0490,zs+.0010]],ST.pvc,.0029,{libre:true,s:.010})}
+ B.add(lathe([[0,0],[.0036,0],[.0036,.0014],[.0030,.0020],[.0016,.0022],[.0016,.0058],[.0012,.0062],[0,.0062]],.0002,26,{cell:.002}),BR.lad,mul(MX(AX-.0140,HB+.0380,zs,0,-.10),AZ))}
+{const X=AX,Y=HB,Z=ZC,P=[[-24.5,11.3,.5],[-24.6,15,.5],[-25.2,20,.6],[-24.6,25,.6],[-22.6,29.4,0],[-20,33,-2.2],[-17.5,35.8,-6],[-15.3,37.5,-10.6],[-14.3,38,-14.4],[-14,38,-17.2]].map(q=>[X+q[0]/1000,Y+q[1]/1000,Z+q[2]/1000]);wetMesh(GM,tuboT(P,.0028,110,24),tuboM(.0028,.0018,{n:1.53,ab:[18,34,125],ve:95,lu:[.93,.91,.80],L:.03,k:1.1,den:'float den(vec3 P,float r){return (smoothstep(0.,.004,.215-vS)+smoothstep(0.,.004,vS-.905))*smoothstep(.00185,.00170,r);}'}),6)}
 // lo que es de vidrio o metacrilato: cilindro de trabajo, conducto que lo une con el extremo frío y tapa de la caja
-VID(GM,ring(.0127,.0145,HB+.0148,AY-.0207,.0002,48,{cell:.05}).translate(AX,0,ZC),7);
-VID(GM,ring(.0029,.0042,HB+.0147,AY-.0206,.0002,22,{cell:.06}).translate(AX+.0240,0,ZC),7);
+wetMesh(GM,cilR(.0145,HB+.0149,AY-.0207,72).translate(AX,0,ZC),tuboM(.0145,.0127,{eje:[0,1,0],L:.05,k:1.25,y0:HB+.0148,uni:{uPY:GIR.uPY},den:`uniform float uPY[${KF+1}];float den(vec3 P,float r){float c=0.;for(int i=0;i<${KF};i++){float q=P.y-uPY[i],w=max(3e-4,abs(uPY[i+1]-uPY[i]));c+=clamp(q/w+.5,0.,1.)*clamp((.0300-q)/w+.5,0.,1.);}return c*${(1/8).toFixed(4)}*smoothstep(.0126,.0123,r);}`}),7);
+wetMesh(GM,cilR(.0042,HB+.0148,AY-.0206,40).translate(AX+.0240,0,ZC),tuboM(.0042,.0028,{eje:[0,1,0],L:.05,k:1.25,y0:HB+.0148}),7);
 wetMesh(GM,rbox(.0410,.0410,.0040,.0004,.05,1),GLV({a:.012,e:.50,p:2.0,k:.95,col:'#d5e2e6'}),8).position.set(AX,AY,ZC+.0186);edgeBox(GM,.0406,.0406,.0038,[AX,AY,ZC+.0186],GLV({a:.18,e:.95,p:.8,k:1.2,col:'#c3d3d8'}),.0009,7);
 
 /* ----- lo que gira: disco del cigüeñal, buje y volante. Son de revolución, así que solo cambian el dibujo de sus agujeros y la marca del volante ----- */
@@ -96,7 +98,7 @@ EJE.add(lathe([[0,.0208],[.0098,.0208],[.0102,.0212],[.0102,.0262],[.0097,.0266]
 EJE.add(lathe([[0,.0370],[.0098,.0370],[.0102,.0374],[.0102,.0398],[.0098,.0402],[RBU,.0402],[RBU,.0628],[RBU-.0004,.0632],[.0025,.0632],[.00215,.0629],[.00215,.0540],[0,.0540]],.00035,60,{cell:.0026,fs:2}),BUJ);EJE.done();
 const RV=.0705;{const c=RV-.0007,ca=juntaG([lathe([[c,.0370],[.0060,.0370]],.0001,72,{cell:.2}),lathe([[.0060,.0320],[c,.0320]],.0001,72,{cell:.2})]),bo=lathe([[c,.0320],[RV,.0327],[RV,.0363],[c,.0370]],.0003,108,{cell:.2});
  // las caras apenas se ven; el canto, esmerilado fino, es lo que dibuja el disco
- wetMesh(GE,ca,VMB({a:.004,e:.10,p:3.2,k:.5,col:'#cfdde2'}),2);wetMesh(GE,bo,VMB({a:.010,e:.55,p:1.5,k:.15,col:'#cfdde2'}),2);wetMesh(GE,ca,GLV({a:.008,e:.18,p:3.2,k:1.0,col:'#d3e0e4'}),12);wetMesh(GE,bo,GLV({a:.17,e:.80,p:1.3,k:.22,col:'#dfe9ec'}),13)}
+ wetMesh(GE,ca,VMB({a:.004,e:.10,p:3.2,k:.5,col:'#cfdde2'}),2);wetMesh(GE,bo,VMB({a:.30,e:.70,p:1.2,k:.20,col:'#d3d3dc'}),2);wetMesh(GE,ca,GLV({a:.008,e:.18,p:3.2,k:1.0,col:'#d3e0e4'}),12);wetMesh(GE,bo,GLV({a:.36,e:.86,p:1.15,k:.30,col:'#d3d3dc'}),13)}
 
 /* ----- lo que va y viene: émbolo de latón, su biela y el desplazador de vidrio ----- */
 const PH0=.0300,PB0=AY-CR-LW-.0080,PB1=PB0+2*CR; // alto del émbolo; altura de su base, en el punto más bajo y en el más alto
@@ -119,17 +121,15 @@ let DESP=null;const XD0=AX+.0590,LDS=.0870,RDS=.0147;const GDS=new THREE.Group()
 const gTapa=(n)=>[lathe([[.0016,.0016],[.0040,.0004],[RDS-.0040,0],[RDS-.0008,.0012],[RDS,.0050]],.0008,n,{cell:.05}).applyMatrix4(AXX),lathe([[RDS,LDS-.0130],[RDS-.0010,LDS-.0075],[RDS-.0040,LDS-.0030],[.0062,LDS-.0006],[0,LDS]],.0016,n,{cell:.05}).applyMatrix4(AXX)];
 {const g=juntaG([...gTapa(40),lathe([[RDS,.0050],[RDS,LDS-.0130]],.0001,40,{cell:.2}).applyMatrix4(AXX)]);DESP={g:[wetMesh(GDS,g,VMB({a:.014,e:.70,p:1.5,k:.8}),2),wetMesh(GDS,g,VMZ({a:.020,e:.86,p:1.45,k:1.2}),4)]};
  const B=new Body(GDS);B.add(cyl(.0014,-.0300,.0060,.0003,14,{cell:.02}),M.ste,AXX).add(cyl(.0030,-.0012,.0034,.0004,18),M.bra,AXX);B.done();DESP.v=B}
-{// a su velocidad: la pared que siempre está cubierta, quieta, y los extremos, movidos
- const w=wetMesh(GM,lathe([[RDS,.0130],[RDS,LDS-.0230]],.0001,40,{cell:.2}).applyMatrix4(AXX),VMZ({a:.014,e:.70,p:1.5,k:.9,side:THREE.DoubleSide}),3);w.position.set(XD0,AY,ZC);
- const gs=gTapa(18),n=gs.reduce((a,g)=>a+g.attributes.position.count,0),L=[],K=[];for(let i=0;i<KF;i++){L.push(...gs);for(let k=0;k<n;k++)K.push(i)}const G=juntaG(L);G.setAttribute('aK',new THREE.Float32BufferAttribute(K,1));
- const m=conU(GLV({a:.03,e:.95,p:1.1,k:1.3,side:THREE.DoubleSide,frag:NEU+'o*=uDW;r*=uDW;a*=uDW;'}),{uDW:GIR.uDW,uDX:GIR.uDX},'uniform float uDW;');m.vertexShader=m.vertexShader.replace('void main(){','attribute float aK;uniform float uDX['+(KF+1)+'];void main(){').replace('modelMatrix*vec4(position,1.)','modelMatrix*vec4(position.x+uDX[int(aK+.5)],position.yz,1.)');
- const q=wetMesh(GM,G,m,4);q.position.set(0,AY,ZC);q.frustumCulled=false;DESP.m=[w,q];w.visible=q.visible=false}
+{// a su velocidad: un casco que ocupa todo su recorrido. En cada punto se ve tanto como el rato que ha estado allí el desplazador mientras dura la imagen (como el émbolo), y las dos tapas dejan un velo por donde pasan
+ const m=conU(GLV({a:.014,e:.72,p:1.5,k:.95,side:THREE.DoubleSide,frag:NEU+`{float c=0.,d=0.;for(int i=0;i<${KF};i++){float x=vL.x-uDX[i]-(uDX[i+1]-uDX[i])*.5,w=max(6e-4,abs(uDX[i+1]-uDX[i])),y=x-${LDS.toFixed(4)};c+=clamp(x/w+.5,0.,1.)*clamp(.5-y/w,0.,1.);d+=(clamp((w*.5-abs(x))/4e-4+.5,0.,1.)+clamp((w*.5-abs(y))/4e-4+.5,0.,1.))/w;}c*=${(1/KF).toFixed(4)};d*=${(1/KF*.00034).toFixed(7)};o*=c;r*=c;a*=c;d=min(d,.30);o=o*(1.-d)+vec3(.80,.80,.785)*d;a=1.-(1.-a)*(1.-d);}`}),{uDX:GIR.uDX},'uniform float uDX['+(KF+1)+'];'),x0=AX+.0468,x1=AX+.0720+LDS, // el extremo derecho, redondeado como el del desplazador
+ q=wetMesh(GM,lathe([[RDS,x0],[RDS,x1-.0130],[RDS-.0010,x1-.0075],[RDS-.0040,x1-.0030],[.0062,x1-.0006],[0,x1]],.0016,48,{cell:.2,fs:2}).applyMatrix4(AXX),m,4);q.position.set(0,AY,ZC);q.frustumCulled=false;DESP.m=[q];q.visible=false}
 
 /* ----- tubo de vidrio con el extremo caliente redondeado, y sus dos bocas para los termopares ----- */
 const XBO=[AX+.0520,AX+.1395],YBO=AY+.0264; // bocas: posición; altura de la que sale el hilo
 {const F=[[.0170,.0444],[.0170,.1440],[.0166,.1500],[.0150,.1560],[.0118,.1606],[.0070,.1634],[0,.1642]],D=[[.0154,.0444],[.0154,.1440],[.0150,.1492],[.0134,.1546],[.0104,.1588],[.0060,.1615],[0,.1624]],cu=x=>lathe([[.0064,.0157],[.0050,.0174],[.0035,.0194],[.0030,.0211],[.0031,.0225],[.0037,.0233]],.0013,28,{cell:.05,fs:2}).applyMatrix4(MX(x-AX,0,0));
- const fu=lathe(F,.0030,56,{cell:.2,fs:2}).applyMatrix4(AXX),de=lathe(D,.0028,48,{cell:.2,fs:2}).applyMatrix4(AXX),S=juntaG([fu,...XBO.map(cu)]),pon=q=>q.position.set(AX,AY,ZC);
- pon(wetMesh(GM,S,VMB({a:.008,e:.60,p:1.9}),1));pon(wetMesh(GM,de,GLV({a:.006,e:.50,p:2.6,k:.6}),5));pon(wetMesh(GM,S,VLL({a:.014,e:.84,p:1.7,k:1.25}),9));
+ const fu=lathe(F,.0030,56,{cell:.2,fs:2}).applyMatrix4(AXX),fp=lathe(F.slice(1),.0030,56,{cell:.2,fs:2}).applyMatrix4(AXX),de=lathe(D.slice(1),.0028,48,{cell:.2,fs:2}).applyMatrix4(AXX),S=juntaG([fu,...XBO.map(cu)]),S1=juntaG([fp,...XBO.map(cu)]),pon=q=>q.position.set(AX,AY,ZC);
+ pon(wetMesh(GM,S,VMB({a:.008,e:.60,p:1.9}),1));pon(wetMesh(GM,de,GLV({a:.006,e:.50,p:2.6,k:.6}),5));pon(wetMesh(GM,S1,VLL({a:.014,e:.84,p:1.7,k:1.25}),9));pon(wetMesh(GM,cilR(.0170,.0444,.1440,72).applyMatrix4(AXX),tuboM(.0170,.0154,{eje:[1,0,0],tr:1,L:.07,k:1.25,uni:{uFL,uFC},den:'uniform float uFL;uniform vec3 uFC;',luz:LLR}),9));
  // tapones de latón mate, con su vástago dentro de la boca; el del extremo caliente está tostado
  XBO.forEach((x,i)=>{const q=i?BR.laq:BR.lat;MOT.add(cyl(.0013,AY+.0192,AY+.0236,.0003,16,{cell:.0014}),q,MX(x,0,ZC)).add(lathe([[0,AY+.0234],[.0034,AY+.0234],[.0038,AY+.0237],[.0038,AY+.0243],[.0036,AY+.0245],[.0038,AY+.0247],[.0038,AY+.0258],[.0034,AY+.0262],[.0010,AY+.0262],[.0008,YBO],[0,YBO]],.0002,44,{cell:.0016}),q,MX(x,0,ZC))})}
 
@@ -147,7 +147,7 @@ acaMec();{const B=MOT,m=MX(XBQ,0,ZC);B.push(m);
   const S=[[-1,.0232],[-1,.0245],[-1,.0258],[-1,0],[-.80,0],[-.50,0],[-.18,0],[.18,0],[.50,0],[.80,0],[1,0],[1,.0258],[1,.0245],[1,.0232]];
   for(let i=0;i<=nx;i++){const x=-.0055+.0110*i/nx,e=Math.min(1,Math.min(i,nx-i)/2.2),tr=1+.10*Math.sin(i*2.9);for(const [a,b] of S){const z=a*.0016*tr*(.55+.45*e),t=b?b:hh(x,z)-(a*a>.99?.0009:0)-(1-e)*.0012+(rnd()-.5)*.00060;P.push(x+(rnd()-.5)*.00022,t,z+(rnd()-.5)*.00022);U.push(i/nx,a)}}
   strip(nx,S.length,I);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();L.push(geo(P,[...g.attributes.normal.array],I,U));
-  for(let i=0;i<54;i++){const x=(rnd()-.5)*.0104,z=(rnd()-.5)*.0028,l=.0009+.0013*rnd(),g=.00016+.00016*rnd(),k=new THREE.CylinderGeometry(g*.3,g,l,4,1,true).translate(0,l/2,0).applyMatrix4(MX(x,hh(x,z)-.0005,z,(rnd()-.5)*1.5,0,(rnd()-.5)*1.7));L.push(k)}B.add(juntaG(L),BR.mec)}
+  for(let i=0;i<34;i++){const x=(rnd()-.5)*.0104,z=(rnd()-.5)*.0028,l=.0005+.0007*rnd(),g=.00018+.00020*rnd(),k=new THREE.CylinderGeometry(g*.3,g,l,4,1,true).translate(0,l/2,0).applyMatrix4(MX(x,hh(x,z)-.0005,z,(rnd()-.5)*1.5,0,(rnd()-.5)*1.7));L.push(k)}B.add(juntaG(L),BR.mec)}
  // ruedecilla que sube y baja la mecha
  B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),M.ste,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0392],[.0074,.0392],[.0079,.0397],[.0079,.0406],[.0074,.0411],[0,.0411]],.0003,48,{mod:KN(30,.03),r0:.0078}),M.nik,mul(MX(0,.0118,0),AXX));
  B.pop();B.pop();}
@@ -157,9 +157,9 @@ const CHI=[]; // las mallas de la chimenea
  const hay=b=>{for(const [c,w,h] of mu)if(Math.abs(b-c)<w-5e-5)return h;return 0},P=[],N=[],I=[],U=[];X.forEach((b,i)=>{const c=Math.cos(b),s=Math.sin(b);for(const y of[y0+hay(b),yT(b)]){P.push(R*c,y,R*s);N.push(c,0,s);U.push(b,y)}if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}});
  const g=geo(P,N,I,U),pon=q=>{q.position.set(XBQ,0,ZC);CHI.push(q);return q};pon(wetMesh(GM,g,VMB({a:.010,e:.62,p:1.8}),0));pon(wetMesh(GM,g,VLL({a:.018,e:.86,p:1.6,k:1.2}),14));
  // cantos pulidos: arriba, abajo y en las muescas
- const L=[],br=(p,n,cl)=>L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>V3(...q)),!!cl),n,.00075,5,!!cl));{const p=[];for(let i=0;i<72;i++){const b=i/72*2*Math.PI;p.push([R*Math.cos(b),yT(b),R*Math.sin(b)])}br(p,96,1)}
+ const L=[],br=(p,n,cl)=>L.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>V3(...q)),!!cl),n*2,.00058,8,!!cl));{const p=[];for(let i=0;i<72;i++){const b=i/72*2*Math.PI;p.push([R*Math.cos(b),yT(b),R*Math.sin(b)])}br(p,96,1)}
  for(const [a,b] of[[.13,1.77],[2.13,2*Math.PI-.13]]){const p=[];for(let i=0;i<=30;i++){const t=a+(b-a)*i/30;p.push([R*Math.cos(t),y0+.0007,R*Math.sin(t)])}br(p,40)}for(const [c,w,h] of mu){const e=b=>[R*Math.cos(b),0,R*Math.sin(b)],q=(b,y)=>{const v=e(b);v[1]=y;return v};br([q(c-w,y0+.0005),q(c-w,y0+h*.6),q(c-w,y0+h),q(c,y0+h+.0002),q(c+w,y0+h),q(c+w,y0+h*.6),q(c+w,y0+.0005)],22)}
- pon(wetMesh(GM,juntaG(L),GLV({a:.30,e:.95,p:.9,k:1.5,col:'#cfdcd9'}),15))}
+ pon(wetMesh(GM,juntaG(L),GLV({a:.16,e:.92,p:1.0,k:1.7,col:'#d8d6cc'}),15))}
 /* ----- hollín de otras veces: sobre el extremo caliente del tubo, por fuera, y motas en la chimenea. uHO: 1; con el aire a la vista se aclara, para que se vea dentro ----- */
 const uHO={value:1};{const hol=(f,side)=>conU(wetMat({side,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVS,uniforms:{uGc:{value:V3()},tN:{value:NOISE},uHO},
   fragmentShader:'varying vec3 vW,vL,vN;uniform vec3 uGc;uniform sampler2D tN;uniform float uHO;void main(){float a=0.;vec3 k=vec3(0.);'+f+'if(a<.004)discard;a*=uHO;vec3 N=normalize(vN);vec3 lf=uFC-vW;float d=length(lf);k*=.80+.55*max(N.y,0.);k+=vec3(.50,.20,.06)*uFL*exp(-d/.022)*(.35+.65*max(dot(N,lf)/d,0.));gl_FragColor=vec4(k*a,a);}'}),{uFL,uFC},'uniform float uFL;uniform vec3 uFC;');
@@ -168,7 +168,7 @@ const uHO={value:1};{const hol=(f,side)=>conU(wetMat({side,depthWrite:false,blen
   // lo que ha saltado o se ha llevado un paño, y lo que quema la llama justo encima de ella
   'float w=smoothstep(.59,.625,m*.75+n*.25+(r-.5)*.16)*smoothstep(.30,.70,b),y=length(vec2((x-144.)/10.,(3.1416-abs(t))*17./8.5));g*=1.-.86*w;g*=1.-.55*(1.-smoothstep(.45,1.25,y+.8*(m-.5)));a=min(pow(g,.78)*(.93+.35*(m-.5)+.10*(r-.5)),.95);k=mix(vec3(.36,.22,.11),vec3(.060,.048,.043),smoothstep(.12,.60,a));';
  const F=[[.0170,.1040],[.0170,.1440],[.0166,.1500],[.0150,.1560],[.0118,.1606],[.0070,.1634],[.0030,.1641]],x=XBO[1]-AX,G=juntaG([lathe(F.map(q=>[q[0]+.00006,q[1]+.00004]),.0030,48,{cell:.2,fs:2}).applyMatrix4(AXX)]),C=lathe([[.0065,.0157],[.0051,.0174],[.0036,.0194],[.0031,.0211],[.0032,.0225]],.0013,28,{cell:.05,fs:2}).applyMatrix4(MX(x,0,0)),fc='float h=(vL.y-.0156)/.0074,n=texture2D(tN,vec2(atan(vL.z,vL.x-'+x.toFixed(4)+')*.15915,h*.12)).g;a=clamp((1.-.80*h)*(.70+.7*n),0.,.93);k=mix(vec3(.36,.22,.11),vec3(.060,.048,.043),smoothstep(.12,.60,a));';
- const pon=(g,f,x0,o1,o2)=>[[THREE.BackSide,o1],[THREE.FrontSide,o2]].forEach(([l,o])=>{wetMesh(GM,g,hol(f,l),o).position.set(x0,AY,ZC)});pon(G,ft,AX,.6,8.6);pon(C,fc,AX,.6,8.6);
+ const pon=(g,f,x0,o1,o2)=>[[THREE.BackSide,o1],[THREE.FrontSide,o2]].forEach(([l,o])=>{wetMesh(GM,g,hol(f,l),o).position.set(x0,AY,ZC)});pon(G,ft,AX,.6,9.4);pon(C,fc,AX,.6,9.4);
  // en la chimenea: motas en la parte alta y una banda a media altura
  const R=.0243,V=[],N=[],I=[],yT=b=>HB+.0565+.0310*(Math.cos(b)*.5+.5);for(let i=0;i<=64;i++){const b=i/32*Math.PI,c=Math.cos(b),s=Math.sin(b);V.push(R*c,HB+.0300-AY,R*s,R*c,yT(b)-AY,R*s);N.push(c,0,s,c,0,s);if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
  pon(geo(V,N,I),'float t=atan(vL.z,vL.x),y=(vL.y+'+(AY-HB).toFixed(4)+')*1000.,c=.5+.5*cos(t),T=57.+31.*c;vec2 q=vec2(t*.15915,y/152.);float s=texture2D(tN,q*4.).r*.60+texture2D(tN,q*7.+.4).r*.40,u=texture2D(tN,q*2.+.2).g,z=pow(c,2.)*smoothstep(46.,74.,y)*(.6+.4*smoothstep(T-24.,T-4.,y)),v=(1.-smoothstep(.5,4.,abs(y-45.-6.*(u-.5))))*.80*(1.-.75*c);float e=max(z,v),h=.80-.24*e*(.75+.5*u);a=smoothstep(h,h+.05,s)*step(.04,e)*.88;k=vec3(.085,.068,.058);',XBQ,.2,14.5)}
@@ -177,16 +177,16 @@ const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped
  fragmentShader:`varying vec2 vP;uniform float uT,uA;uniform sampler2D tN;float ns(vec2 p){return texture2D(tN,p).r*.6+texture2D(tN,p*2.03+.37).r*.4;}
 void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=22.5*mix(.30,1.,uA),h=p.y/H,t=uT,hh=clamp(h,0.,1.2);
  // vaivén: despacio abajo, más arriba
- float s=(ns(vec2(h*.045-t*.36,.13))-.5)*9.*smoothstep(0.,1.,h)+(ns(vec2(h*.09-t*.80,.61))-.5)*3.6*hh,x=p.x-s,w=mix(6.4,5.6,smoothstep(0.,.30,h))+6.2*smoothstep(.35,1.02,h);
- float f=ns(vec2(p.x*.0075+.3,h*.060-t*.50)),e=1.-abs(x)/(w*(.90+.24*f)),b=smoothstep(0.,.42,e)*smoothstep(-.12,.06,h)*(1.-smoothstep(.95,1.06,h+.05*(1.-f)));
- // envoltura azulada, abajo y en los bordes; lengua anaranjada, que se mueve de un lado a otro
- float bor=smoothstep(.62,.06,e),az=b*(.34+.50*bor)*(1.-.62*smoothstep(.15,.90,h));
- float cx=3.0*sin(t*1.7+1.)+5.5*(ns(vec2(t*.21,.8))-.5),q=(x-cx*smoothstep(.05,.8,h))/(2.6+4.6*hh),l=exp(-q*q)*smoothstep(.04,.50,h+.22*(f-.5))*b*(.70+.55*f);
- vec3 c=vec3(.24,.27,.62)*az*.80+vec3(1.,.40,.06)*l*1.10+vec3(.98,.66,.26)*l*l*1.10+vec3(.42,.38,.26)*l*l*l*l;
+ float s=(ns(vec2(h*.045-t*.36,.13))-.5)*7.*smoothstep(0.,1.,h)+(ns(vec2(h*.09-t*.80,.61))-.5)*3.2*hh,x=p.x-s,u=smoothstep(.50,1.02,h),w=mix(5.9,4.9,smoothstep(0.,.35,h))+8.2*u*u;
+ float f=ns(vec2(p.x*.0075+.3,h*.060-t*.50)),e=1.-abs(x)/(w*(.92+.24*f)),b=smoothstep(0.,.80,e)*smoothstep(-.14,.08,h)*(1.-smoothstep(.96,1.07,h+.05*(1.-f)));
+ // abajo, violeta y casi transparente; hacia arriba, una lengua melocotón, sin borde, que se mueve de un lado a otro
+ float vi=b*(.62-.44*smoothstep(.10,.80,h))+.30*smoothstep(0.,.22,e)*(1.-smoothstep(.22,.60,e))*smoothstep(-.12,.06,h)*(1.-smoothstep(.25,.85,h));
+ float cx=2.4*sin(t*1.7+1.)+4.4*(ns(vec2(t*.21,.8))-.5),q=(x-cx*smoothstep(.05,.8,h))/(2.3+5.4*hh*hh),l=exp(-q*q)*smoothstep(.12,.74,h+.22*(f-.5))*b*(.78+.50*f);
+ vec3 c=vec3(.30,.25,.68)*vi*.66+vec3(1.,.45,.24)*l*.80+vec3(1.,.76,.55)*l*l*.66;
  // donde toca el vidrio se aplasta contra él
- float k=smoothstep(.78,.96,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(13.5,4.,abs(p.x-s*.5));c+=vec3(1.,.44,.09)*k*.50*(.55+.7*f)*b;
+ float k=smoothstep(.76,.97,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(14.,3.5,abs(p.x-s*.5));c+=vec3(1.,.50,.27)*k*.34*(.55+.7*f)*b;
  // tapa en parte lo que tiene detrás: si solo sumara luz, delante de algo blanco no se vería
- c=min(c*uA*1.10,vec3(1.));gl_FragColor=vec4(c,.72*max(c.r,max(c.g,c.b)));}`});
+ c=min(c*uA*1.05,vec3(1.));gl_FragColor=vec4(c,.62*max(c.r,max(c.g,c.b)));}`});
 const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GM.add(LLG);LLG.position.set(XBQ,YME-.0015,ZC);
 
 MOT.done();

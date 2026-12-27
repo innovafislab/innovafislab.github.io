@@ -9,25 +9,26 @@ RA=RA*${k.toFixed(2)}+s0*(.45+1.1*q0)*${f.toFixed(2)};}
 const ACT=(id,col,ro,ani,k,f,o={})=>{const T=TORN(ani,.20);return mat(col,ro,.95,Object.assign({id:'ac'+id,vhead:T.vhead,vert:T.vert,after:T.after,head:T.head+(o.head||''),rad:T.rad+ABAN(k,f),dust:.01,cloud:.10,scr:.10,uniforms:o.uniforms||{},frag:`{vec3 n=normalize(vON);float rr=length(vOP.xz),ca=step(.7,abs(n.y)),u=mix(vOP.y,rr,ca),w=clamp((.00026/max(fwidth(u),1e-7)-.3)/1.2,0.,1.),s=texture2D(tN,vec2(u*140.,.31)).a-.5,z=texture2D(tN,vec2(u*37.,.77)).a-.5;vec4 a=tz(17.,.1);diffuseColor.rgb*=.92+.12*a.g+(s*.22+z*.10)*w;roughnessFactor=clamp(roughnessFactor+(a.g-.5)*.10+z*.08,.06,.7);normal=bumpN(normal,-vViewPosition,(s+z)*w*.0000035);}`+(o.frag||'')},{}))};
 const E0m=((BAKE.E0[0]+BAKE.E0[1]+BAKE.E0[2])/3),BR={
  // poliacetal blanco: la luz entra un poco y vuelve a salir, así que en sombra no llega a verse oscuro
- pla:mat('#f1f1ee',.36,0,{grain:.0000035,gs:.0045,cloud:.05,scr:.05,dust:.012,id:'pom',frag:`{vec4 a=tz(21.,.3);diffuseColor.rgb*=.975+.045*a.g;float q=dot(IR.rgb,vec3(.3333))/${E0m.toFixed(4)};IR.rgb=sqrt(IR.rgb*IR.rgb+vec3(.300,.312,.318)*vec3(.300,.312,.318)*${(E0m*E0m).toFixed(4)});IR.a=mix(clamp(IR.a,0.,1.),1.,.30);}`}),
+ pla:mat('#d2cfc9',.30,0,{grain:.000003,gs:.0045,cloud:.06,scr:.05,dust:.010,id:'pom',frag:`{vec4 a=tz(21.,.3);diffuseColor.rgb*=.965+.06*a.g;float q=dot(IR.rgb,vec3(.3333))/${E0m.toFixed(4)};vec3 lo=vec3(.205,.200,.190)*${E0m.toFixed(4)};IR.rgb=sqrt(IR.rgb*IR.rgb+lo*lo)*mix(vec3(1.045,1.,.95),vec3(1.),smoothstep(.08,.55,q));IR.a=mix(clamp(IR.a,0.,1.),1.,.18);}`}),
  goma:mat('#1d1e20',.50,0,{grain:.000010,gs:.0060,cloud:.16,scr:.10,dust:.035,id:'gma',frag:'{float s=texture2D(tN,vec2(vOP.x*52.,.4)).a-.5;diffuseColor.rgb*=1.+s*.20;}'}),
  ace:mat('#b4b1ab',.25,.95,{cloud:.12,scr:.10,dust:.01,id:'bra'}),
  osc:mat('#5d5548',.42,.80,{cloud:.35,scr:.15,id:'bro'}),
  hil:mat('#a9a7a2',.24,.94,{cloud:.10,id:'brh'}),rem:mat('#56534f',.36,.80,{cloud:.15,scr:.12,id:'brr'}),
+ ngr:null,ngv:mat('#17171a',.38,.10,{cloud:.10,id:'ngv'}),
  nyl:mat('#e9e8e2',.44,0,{cloud:.06,dust:.02,id:'nyl'}),
  col:mat('#7d6a3c',.35,0,{id:'cola'}),
  
  // pesa: fundición pintada con bronce de plata. Grano de la arena, poros, la pintura algo más clara en lo que sobresale y el canto, gastado de cogerla
- pes:mat('#b3b5b4',.46,.34,{cloud:.10,scr:.08,dust:.010,wear:.55,wcol:'#d4d5d4',id:'pesa',frag:`{float w=clamp((.0011/gW-.5)/1.4,0.,1.),w2=clamp((.0004/gW-.4)/1.2,0.,1.);vec4 a=tz(11.,.1),b=tz(47.,.4);vec3 g=grd(64.,.2);
+ pes:mat('#a6a8a8',.42,.55,{cloud:.10,scr:.08,dust:.010,wear:.55,wcol:'#d4d5d4',id:'pesa',frag:`{float w=clamp((.0011/gW-.5)/1.4,0.,1.),w2=clamp((.0004/gW-.4)/1.2,0.,1.);vec4 a=tz(11.,.1),b=tz(47.,.4);vec3 g=grd(64.,.2);
 normal=incl(normal,g.yz*(.000030*w));if(w2>0.)normal=incl(normal,grd(190.,.6).yz*(.0000085*w2));
-float p=smoothstep(.785,.835,tz(26.,.7).r*.7+tz(9.,.2).r*.3)*(.35+.65*w),e=step(abs(normalize(vON).y),.6);
-diffuseColor.rgb*=(.89+.16*a.g+(g.x-.5)*.20*w+(b.g-.5)*.07)*mix(1.,.24,p);metalnessFactor*=1.-.7*p;roughnessFactor=clamp(roughnessFactor+(g.x-.5)*.16*w+.25*p+(a.g-.5)*.12,.22,.9);}`})};
-BR.tue=ACT('tue','#b3b0a9',.27,.10,.66,.80);// latón: mate y con pátina, el del extremo frío; tostado por la llama, el del caliente; y dorado, el de los casquillos de los termopares
+float p=smoothstep(.835,.885,tz(26.,.7).r*.7+tz(9.,.2).r*.3)*(.35+.65*w),e=step(abs(normalize(vON).y),.6);
+diffuseColor.rgb*=(.92+.12*a.g+(g.x-.5)*.11*w+(b.g-.5)*.05)*mix(1.,.34,p);metalnessFactor*=1.-.7*p;roughnessFactor=clamp(roughnessFactor+(g.x-.5)*.16*w+.25*p+(a.g-.5)*.12,.22,.9);}`})};
+BR.tue=ACT('tue','#b3b0a9',.27,.10,.66,.80);BR.ngr=ACT('ngr','#2b2b2e',.30,.10,.70,.34);// latón: mate y con pátina, el del extremo frío; tostado por la llama, el del caliente; y dorado, el de los casquillos de los termopares
 const LAT_=(id,c,r,k)=>ACT(id,c,r,.085,.80,k,{frag:'{vec4 u=tz(23.,.6);float o=smoothstep(.42,.74,u.g*.7+u.r*.3);diffuseColor.rgb*=mix(vec3(1.04),vec3(.66,.58,.50),o);roughnessFactor=min(.8,roughnessFactor+.16*o);}'});BR.lat=LAT_('lat','#b48c50',.36,.55);BR.laq=LAT_('laq','#7d5f42',.46,.35);BR.lad=ACT('lad','#d3a24a',.20,.06,.85,.5);
 // mechero: el capuchón, tostado y con hollín alrededor de la mecha; las láminas que la sujetan, azuladas por el calor, y la mecha, carbón con brasas en el borde mientras arde
 const acaMec=()=>{BR.tos=ACT('tos','#93714c',.34,.08,.78,.55,Object.assign({},{head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+`{vec2 q=(vOP.xz-vec2(${(AX+.1440).toFixed(4)},${ZC.toFixed(4)}))*1000.;float n=texture2D(tN,q*.021+.3).g,m=texture2D(tN,q*.063).r,d=length(vec2(max(abs(q.x)-6.,0.),max(abs(q.y)-2.3,0.))),h=1.-smoothstep(.2,4.6,d+(n-.5)*3.2+(m-.5)*1.6);h*=step(.7,vON.y);diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.10,1.04,1.),vec3(.70,.58,.50),smoothstep(.35,.7,n)),vec3(.030,.025,.022),h*.93);metalnessFactor*=1.-.9*h;roughnessFactor=mix(roughnessFactor,.92,h);}`}));
 BR.lam=copiaST(BR.ace,'#8d8378',{id:'lam',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+'{float t=smoothstep(.0235,.0272,vOP.y-'+(HB+.0092).toFixed(4)+');diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.33,.40),t);roughnessFactor=mix(roughnessFactor,.55,t);}'});
-BR.mec=mat('#1b1713',.97,0,{dust:0,id:'mecha',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+'{float y=(vOP.y-'+(HB+.0092).toFixed(4)+')*1000.,n=tz(210.,.1).r,m=tz(90.,.5).g;float c=smoothstep(24.2,26.4,y+(m-.5)*2.);diffuseColor.rgb=mix(vec3(.30,.22,.14),diffuseColor.rgb,c)*(.55+.9*n);float g=smoothstep(27.0,28.6,y+(m-.5)*1.6)*smoothstep(.40,.66,n*.6+m*.4);totalEmissiveRadiance+=uFL*vec3(1.,.20,.03)*g*.42;}'});};
+BR.mec=mat('#1b1713',.97,0,{dust:0,id:'mecha',head:LLA.head,uniforms:LLA.uniforms,frag:LLA.frag+'{float y=(vOP.y-'+(HB+.0092).toFixed(4)+')*1000.,n=tz(210.,.1).r,m=tz(90.,.5).g;float c=smoothstep(24.2,26.4,y+(m-.5)*2.);diffuseColor.rgb=mix(vec3(.16,.12,.085),diffuseColor.rgb,c)*(.55+.9*n);float g=smoothstep(27.0,28.6,y+(m-.5)*1.6)*smoothstep(.40,.66,n*.6+m*.4);totalEmissiveRadiance+=uFL*vec3(1.,.17,.03)*g*.15;}'});};
 BR.fun=mat('#6b4c38',.30,0,{cloud:.12,scr:.12,grain:.000004,gs:.004,id:'fun',frag:'diffuseColor.rgb*=.90+.18*tz(31.,.2).g;'});
 BR.cro=ACT('cro','#dededc',.13,.045,1,0);BR.alt=ACT('alt','#c0c2c3',.30,.085,.70,.70);
 /* ----- formas ----- */
