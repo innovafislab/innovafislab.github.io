@@ -13,7 +13,10 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
-    suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo (en el móvil, la foto entera en otra pestaña).
+    suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo, con las demás debajo.
+  · En el móvil hay otra entrada, SitePages/Movil/Inicio.aspx, y profesores.html elige según el tamaño de la pantalla: los documentos y un menú con los once laboratorios, todo en una
+    pantalla sin moverla. Cada laboratorio es una página (SitePages/Movil/<número de su carpeta>.aspx) con las prácticas en tarjetas bajas: una foto, el nombre y los mismos tres botones.
+    Al tocar la foto se abre un álbum con todas las de la práctica, una debajo de otra. Para subir algo se abre la carpeta en SharePoint, porque en el móvil no se puede arrastrar.
   · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
     (columna IFLDocs, puesta a mano en el equipo).
   · «Fotos» y «Otros» llevan cada uno a su página, y arriba pone qué va en ella y qué va en la otra. (Al principio era la misma para los dos, y confundía: se entraba
