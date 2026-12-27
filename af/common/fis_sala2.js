@@ -15,7 +15,7 @@ const peli=m=>{if(m.userData.pel||!m.onBeforeCompile)return m;m.userData.pel=tru
   s.uniforms.uRfl=uRfl;s.fragmentShader='uniform float uRfl;\n'+t.replace(/\}\s*$/,'if(uRfl>0.)gl_FragColor*=exp(-max(vWP.y,0.)*uRfl);}')};m.customProgramCacheKey=()=>k.call(m)+'|pel2';return m};
 for(const m of MATS)peli(m);mat=(f=>function(...a){return peli(f(...a))})(mat);
 // sala({az,k,el}): el laboratorio detrás, en vez de la pared del motor. az: giro (grados); k: brillo; el: sube o baja el horizonte (grados)
-const DESF=.0079; // desenfoque de lo que está muy lejos (radianes): el radio del disco con el que se hizo la imagen del fondo
+const DESF=.0016; // desenfoque de lo que está muy lejos (radianes): el radio del disco con el que se hizo la imagen del fondo
 const sala=(o={})=>{const t=new THREE.Texture(),u={tFo:{value:t},uFz:{value:new THREE.Vector3((o.az||0)/360,o.k??1,(o.el||0)/68)}};t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
  const m=FON.material;Object.assign(m.uniforms,u);m.fragmentShader='varying vec3 vD;uniform sampler2D tFo;uniform vec3 uFz;'+PEL+`
 // la imagen llega hasta 34° por debajo del horizonte. Más abajo, donde se mira desde arriba, el suelo: su última fila, cada vez más difuminada a lo ancho hasta quedar en su color medio; si solo se alargara, saldrían rayas que van todas a los pies de la cámara

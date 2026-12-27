@@ -1,4 +1,4 @@
-# mesas.py salida.exr ancho muestras lon0 lon1 lat0 lat1 : lo mismo que lab.py, pero solo los tableros de las mesas, en blanco, y todo lo demás en negro (lo que hay encima los tapa). Con la misma cámara y el mismo FOC, así que casa punto por punto. Sirve para oscurecerlos (junta_nit.py), como hace fis_mate.js con el fondo de siempre
+# mesas.py salida.exr ancho muestras lon0 lon1 lat0 lat1 : lo mismo que lab.py, pero solo los tableros de las mesas, en blanco, y todo lo demás en negro (lo que hay encima los tapa). Con la misma cámara y el mismo FOC, así que casa punto por punto. Sirve para oscurecerlos (junta.py)
 import sys,os
 AQ=os.path.dirname(os.path.abspath(__file__));src=open(AQ+'/lab.py',encoding='utf8').read().replace("exec(open(__file__.replace('lab.py','sala.py')).read())","_s=open(AQ+'/sala.py',encoding='utf8').read();exec(_s.replace('bpy.ops.render.render(write_still=True)','solo();bpy.ops.render.render(write_still=True)'))")
 def solo():
