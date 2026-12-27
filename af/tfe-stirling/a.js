@@ -98,9 +98,12 @@ const DISC=torneado('dis','#c9a368',.30,'vec3(.66,.55,.42)',{ani:.085,head:GLG,u
 EJE.add(lathe([[0,.0128],[.0168,.0128],[.0172,.0132],[.0172,.0156],[.0168,.0160],[0,.0160]],.0004,60,{cell:.004,fs:2}),DISC);
 EJE.add(lathe([[0,.0208],[.0098,.0208],[.0102,.0212],[.0102,.0262],[.0097,.0266],[.0097,.0270],[.0102,.0274],[.0102,.0316],[.0098,.0320],[0,.0320]],.0003,56,{cell:.0030}),BR.alt);
 EJE.add(lathe([[0,.0370],[.0098,.0370],[.0102,.0374],[.0102,.0398],[.0098,.0402],[RBU,.0402],[RBU,.0628],[RBU-.0004,.0632],[.0025,.0632],[.00215,.0629],[.00215,.0540],[0,.0540]],.00035,60,{cell:.0026,fs:2}),BUJ);EJE.done();
-const RV=.0705;{const c=RV-.0020,ca=juntaG([lathe([[c,.0370],[.0060,.0370]],.0001,72,{cell:.2}),lathe([[.0060,.0320],[c,.0320]],.0001,72,{cell:.2})]),bo=lathe([[c,.0320],[RV-.0007,.0326],[RV,.0333],[RV,.0357],[RV-.0007,.0364],[c,.0370]],.0002,120,{cell:.2});
+const RV=.0705;
+//@@FILE vol.js
+// El volante va en su grupo, y no está perfectamente a escuadra con el eje (VOI, en radianes): al girar cabecea un poco (postura())
+const GVO=new THREE.Group(),VOI=.007;GE.add(GVO);{const c=RV-.0020,ca=juntaG([lathe([[c,.0370],[.0060,.0370]],.0001,72,{cell:.2}),lathe([[.0060,.0320],[c,.0320]],.0001,72,{cell:.2})]),bo=lathe([[c,.0320],[RV-.0007,.0326],[RV,.0333],[RV,.0357],[RV-.0007,.0364],[c,.0370]],.0002,120,{cell:.2});
  // las caras apenas se ven; el canto, esmerilado fino, es lo que dibuja el disco
- wetMesh(GE,ca,VMB({a:.004,e:.10,p:3.2,k:.5,col:'#cfdde2'}),2);wetMesh(GE,bo,VMB({a:.34,e:.70,p:1.2,k:.20,col:'#b4b2bd'}),2);wetMesh(GE,ca,GLV({a:.008,e:.18,p:3.2,k:1.0,col:'#d3e0e4'}),12);wetMesh(GE,bo,GLV({a:.58,e:.90,p:1.15,k:.28,col:'#a3a1ac'}),13)}
+ wetMesh(GVO,ca,VMB({a:.004,e:.10,p:3.2,k:.5,col:'#cfdde2'}),2);wetMesh(GVO,bo,VMB({a:.34,e:.70,p:1.2,k:.20,col:'#b4b2bd'}),2);wetMesh(GVO,ca,conU(GLV({a:.008,e:.18,p:3.2,k:1.0,col:'#d3e0e4',frag:VOC}),VOU,VOG),12);wetMesh(GVO,bo,conU(GLV({a:.58,e:.90,p:1.15,k:.28,col:'#a3a1ac',frag:VOB}),VOU,VOG),13)}
 
 /* ----- lo que va y viene: émbolo de latón, su biela y el desplazador de vidrio ----- */
 const PH0=.0300,PB0=AY-CR-LW-.0080,PB1=PB0+2*CR; // alto del émbolo; altura de su base, en el punto más bajo y en el más alto
