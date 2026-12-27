@@ -10,7 +10,7 @@ const fija=(k,c)=>{const O=apa(k);O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0
 const suelta=(k,c)=>{const O=apa(k);O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);espiga(O.B,MX());O.B.done();O.cab=()=>O.sal(O.e);return O},QLC=suelta('sw','r'),QLI=suelta('cr','r'),QLT=suelta('plt','r'),QLP=suelta('plp','b'),QLN=suelta('pln','b');
 // los dos puentes blancos que ponen en paralelo los condensadores de 32 µF
 const PUS=[0,1].map(()=>{const O=apa('pu');O.B=new Cuerpo(O.g);puente(O.B,new THREE.Matrix4());O.B.done();return O});
-/* ================= la hoja con el esquema, pegada a la mesa (lo que lleva impreso, en esq.js) ================= */
+/* ================= la hoja con el esquema (lo que lleva impreso, en esq.js) ================= */
 let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= los cables ================= */
 // R1, de la fuente al contacto a; R2, del común a las resistencias; R3, de estas al polímetro; B1, del polímetro al condensador; B2, del condensador a la fuente; B3, de la fuente al contacto b

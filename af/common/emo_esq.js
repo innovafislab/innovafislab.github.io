@@ -1,5 +1,5 @@
 /* ================= esquemas del montaje, impresos en la hoja de la mesa: símbolos y letras ================= */
-// En milímetros de una hoja de 210 × 148,5 (hoja(), amp_hoj.js), con la y hacia abajo. CHO: los colores de los cables, los mismos que en la mesa. ESQ(x), en el esq.js de cada práctica, dibuja el suyo
+// En milímetros de una hoja de 210 × 148,5 (hoja(), emo_hoj.js), con la y hacia abajo. CHO: los colores de los cables, los mismos que en la mesa. ESQ(x), en el esq.js de cada práctica, dibuja el suyo
 const CHO={r:'#b8282d',b:'#1d5fa6',y:'#c09100',g:'#1f7f3c',k:'#1b1e21',c:'#c1713c',B:'#3558c4'};
 const dibE=x=>{const T=CHO.k,fo=(h,it)=>(it?'italic ':'')+h+'px KaTeX_'+(it?'Math':'Main')+',"Times New Roman",serif';x.textBaseline='alphabetic';x.lineCap='butt';x.lineJoin='miter';const q={
  // línea quebrada de color c y grueso w; punto de unión
