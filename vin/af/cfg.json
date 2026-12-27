@@ -789,7 +789,7 @@
    0.262,
    0
   ],
-  "js": "__app.setN(5);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;",
+  "js": "__app.setN(5);for(let i=0;i<400;i++)__app.paso(.02);window.__frz=true;{const g=__app.PIZA.g;g.position.x=-.03;g.position.y=.43;g.scale.setScalar(.75);g.updateMatrixWorld(true);__app.BAKE.request()}",
   "wait": 600,
   "crop": [
    44,
@@ -876,14 +876,14 @@
    0.48,
    0
   ],
-  "js": "__app.S().l=.8;__app.applyState();__app.fuera&&__app.fuera();__app.D.th=-.17;__app.paso(1e-5);window.__frz=true;",
+  "js": "__app.S().l=.8;__app.applyState();__app.fuera&&__app.fuera();__app.D.th=-.17;__app.paso(1e-5);window.__frz=true;{const g=__app.PIZA.g;g.position.x=-.27;g.position.y=.60;g.scale.setScalar(.95);g.updateMatrixWorld(true);__app.BAKE.request()}",
   "wait": 600,
   "crop": [
-   44,
-   150,
-   2764
+   104,
+   166,
+   2704
   ],
-  "corner": "TL"
+  "corner": "TR"
  },
  "fai-aco": {
   "file": "app-fai-pendulos-acoplados.html",

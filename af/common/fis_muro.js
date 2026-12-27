@@ -11,7 +11,7 @@ Object.assign(TZL,(()=>{const O=[[.30,1.01],[.10,.84],[.04,.50],[.10,.15],[.30,-
 const aRayas=(O,P,l,h,g,col,a)=>{let s=0;for(let i=1,T=[P[0]];i<P.length;i++){s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const on=s%(l+h)<l;if(on)T.push(P[i]);if((!on||i===P.length-1)&&T.length>1)O.trazo(T,g,col,a,{pul:.1});if(!on)T=[P[i]]}};
 const arcoT=(X,Y,rx,ry,a,b,n=40)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [X+rx*Math.cos(t),Y+ry*Math.sin(t)]});
 /* ----- el péndulo ----- */
-// Galileo, que cuenta con el pulso lo que tarda la lámpara de la catedral de Pisa; el péndulo de Foucault, y un astronauta con otro en la Luna. Arriba, una casualidad que no lo es del todo: con un péndulo que tardara justo un segundo en cada ida mediría un metro, si el metro se hubiera definido con él, como se propuso, y entonces g sería π²
+// Galileo, que cuenta con el pulso lo que tarda la lámpara de la catedral de Pisa; el péndulo de Foucault, y un astronauta con otro en la Luna. Arriba, «π² ≈ g, ¿CASUALIDAD?» se queda así, sin explicar y sin unidades: al profesor le gusta que sea enigmático, para que el alumno tenga curiosidad y lo busque (27 dic 2026). No lo es del todo: con un péndulo que tardara justo un segundo en cada ida mediría un metro, si el metro se hubiera definido con él, como se propuso, y entonces g sería π²
 const PZF={w:820,h:430};
 function dibPendulo(x,k,en){const {w:W,h:H}=PZF,C=CTZ,T=(a,b)=>en?b:a;pizFon(x,W,H,k,8);const O=tizaPz(x,W,H,k,31),{az}=O;
  O.texto('π² ≈ g',42,80,50,5.4,C.a);O.texto(T('¿CASUALIDAD?','COINCIDENCE?'),292,76,29,3.9,C.b);
