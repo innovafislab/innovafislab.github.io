@@ -67,7 +67,7 @@ function relevo(dt){if(cu===S.c&&pl===1&&us[cu]===1)return false;const p0=EXC.g.
 //@@FILE esq.js
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]; sit: el de cada solenoide cuando está de pie. S: pantalla apaisada; T: móvil en vertical, en profundidad
-const LAY={S:{osc:[-.186,-.175,.13],gen:[.106,-.215,-.03],caj:[-.250,.112,.06],exc:[.172,.095,.05],sit:[[.262,-.268,-.1],[.340,-.212,-.2],[.264,-.150,-.1],[.344,.028,-.2],[.270,.092,-.1],[.342,-.092,-.2],[.266,-.030,-.1]],ho:[[-.075,.200,.04,.45],[.565,-.150,-.05,.72]]},
+const LAY={S:{osc:[-.186,-.175,.13],gen:[.106,-.215,-.03],caj:[-.250,.112,.06],exc:[.172,.095,.05],sit:[[.262,-.268,-.1],[.340,-.212,-.2],[.264,-.150,-.1],[.344,.028,-.2],[.270,.092,-.1],[.342,-.092,-.2],[.266,-.030,-.1]],ho:[[-.034,-.036,.02,.49]]},
  T:{osc:[-.118,-.196,.07],gen:[.172,-.216,-.12],caj:[-.180,.050,.04],exc:[.216,.080,.05],sit:[[-.044,.366,.1],[.039,.372,0],[.288,.366,-.1],[-.132,.352,.1],[-.217,.344,.2],[.122,.366,0],[.205,.372,0]],ho:[[.345,-.225,-.08,.46]]}};
 let LK='';const K=k=>({R1:()=>[GEN.sal(GEN.cl.s),EXC.sal(EXC.cl.i)],R2:()=>[GEN.sal(GEN.cl.m),EXC.sal(EXC.cl.d)],Y1:()=>[CAJ.sal(CAJ.cl.ba),PLG[0].cab()],Y2:()=>[CAJ.sal(CAJ.cl.bb),PLG[1].cab()],B1:()=>[OSC.sal(OSC.cl.s),CAJ.sal(CAJ.cl.ob)],B2:()=>[OSC.sal(OSC.cl.m),CAJ.sal(CAJ.cl.oa)]})[k]();
 // cable corto entre dos clavijas: sale recto de cada una y se curva como un hilo algo rígido, sin bajar de la mesa. f: cuánto tira cada extremo (respecto a la distancia); s: lo que además cede por su peso (m)
