@@ -2123,13 +2123,13 @@ function condE(B,m,t,n=0,cla=0){const w=.0184,l=.0340,h=.0330,g=.0013;B.push(m);
  // paredes y tapa
  for(const s of[-1,1])B.add(rbox(g,h-.0040,l,.0003,.02),cxTra,MX(s*(w-g)/2,.0040+(h-.0040)/2,0)).add(rbox(w-2*g,h-.0040,g,.0003,.02),cxTra,MX(0,.0040+(h-.0040)/2,s*(l-g)/2));
  B.add(rbox(w,.0018,l,.0006,.01),cla?ME.bla:ME.neg,MX(0,h+.0006,0));rotulo(B,w-.0012,l-.0014,16,(x,W,H)=>{x.fillStyle=x.strokeStyle=cla?'#1f2124':'#f1f1ec';const c=W/2,d=H/2-2.2;x.lineWidth=1.15;x.beginPath();x.moveTo(c,2.0);x.lineTo(c,d-1.7);x.moveTo(c,d+1.7);x.lineTo(c,H-9.4);x.moveTo(c-5,d-1.7);x.lineTo(c+5,d-1.7);x.moveTo(c-5,d+1.7);x.lineTo(c+5,d+1.7);x.stroke();tx(x,t,c,H-3.0,4.9,'center',700)},'ce'+t.replace(/\W/g,''),MX(0,h+.00164,0,-Math.PI/2));B.pop();return B}
-/* ================= una hoja impresa, pegada a la mesa ================= */
-// Papel de imprimir que ha pasado por una carpeta: se dobló por la mitad, y la marca se nota; no asienta del todo en la mesa y una esquina se levanta. Dos trozos de cinta la sujetan por arriba. Lo impreso, en un lienzo: pinta(x, W, H), con las unidades en milímetros y la y hacia abajo
+/* ================= una hoja impresa, suelta en la mesa o sujeta en la pared ================= */
+// La de amp_hoj.js, sin celo (al profesor le parece «bastante cutre»). Papel de imprimir que ha pasado por una carpeta: se dobló por la mitad, y la marca se nota; no asienta del todo y tres esquinas se levantan un poco. En la mesa no la sujeta nada; en la pared, masilla por detrás, que no se ve. Lo impreso, en un lienzo: pinta(x, W, H), con las unidades en milímetros y la y hacia abajo
 // k: nombre para tocarla; w, h: medidas (m); K: puntos por milímetro. O.pinta(): la vuelve a imprimir; O.cambia(): la levanta un momento y la deja con lo nuevo (paso(dt) la mueve); O.sit(x, z, giro)
 const HOJ={mat:null};
 function hoja(k,{w,h,K=6.4,pinta}){const O=apa(k),k0=COARSE?.75:1,W=Math.round(w*1000*K*k0),H=Math.round(h*1000*K*k0),f=c=>{c.setTransform(K*k0,0,0,K*k0,0,0);c.fillStyle='#fdfdfb';c.fillRect(0,0,w*1000,h*1000);pinta(c,w*1000,h*1000);c.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,f);t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=ANI;FONTS.push(()=>{f(t.image.getContext('2d'));t.needsUpdate=true});
- // el relieve: dobladillo en medio, ondas muy suaves, y las esquinas de abajo, que se levantan
- const s5=u=>u*u*(3-2*u),alto=(u,v)=>{const a=(u-.5)*w,b=(v-.5)*h,d=Math.abs(a+.0015),pl=.0016*Math.exp(-d/.011)+.0004*Math.exp(-d/.045),e1=Math.max(0,Math.min(1,((u-.72)/.28+(v-.55)/.45-1.05)/.95)),e2=Math.max(0,Math.min(1,((.20-u)/.20+(v-.70)/.30-1.0)/1.0)),bo=.0007*s5(Math.max(0,(v-.80)/.20));return .00035+pl*(1-.8*Math.max(0,1-(v)/.10))+.0062*e1*e1+.0026*e2*e2+bo+.00025*(1+Math.sin(a*38+1.2)*Math.sin(b*31+.4))};
+ // el relieve: el doblez en medio, de arriba abajo, ondas muy suaves, y tres esquinas que se levantan: las dos de abajo y, menos, la de arriba a la izquierda
+ const s5=u=>u*u*(3-2*u),alto=(u,v)=>{const a=(u-.5)*w,b=(v-.5)*h,d=Math.abs(a+.0015),pl=.0016*Math.exp(-d/.011)+.0004*Math.exp(-d/.045),e1=Math.max(0,Math.min(1,((u-.72)/.28+(v-.55)/.45-1.05)/.95)),e2=Math.max(0,Math.min(1,((.20-u)/.20+(v-.70)/.30-1.0)/1.0)),e3=Math.max(0,Math.min(1,((.17-u)/.17+(.25-v)/.25-.95)/1.05)),bo=.0007*s5(Math.max(0,(v-.80)/.20));return .00035+pl+.0062*e1*e1+.0026*e2*e2+.0024*e3*e3+bo+.00025*(1+Math.sin(a*38+1.2)*Math.sin(b*31+.4))};
  const nx=44,ny=30,P=[],N=[],U=[],I=[],y=(u,v)=>alto(Math.min(1,Math.max(0,u)),Math.min(1,Math.max(0,v)));for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny,e=.004,dx=(y(u+e,v)-y(u-e,v))/(2*e*w),dz=(y(u,v+e)-y(u,v-e))/(2*e*h),n=V3(-dx,1,-dz).normalize();P.push((u-.5)*w,y(u,v),(v-.5)*h);N.push(n.x,n.y,n.z);U.push(u,1-v)}for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;I.push(a,b,a+1,a+1,b,b+1)}
  const g=geo(P,N,I,U),gr=new THREE.Group();O.g.add(gr);const B=O.B=new Cuerpo(gr);g.userData.rj=[[0,ny+1,nx+1,-1]];
  // papel: mate, con su fibra; la tinta, algo más lisa. Por la raya del doblez, el blanco se ha gastado un poco
@@ -2137,16 +2137,13 @@ function hoja(k,{w,h,K=6.4,pinta}){const O=apa(k),k0=COARSE?.75:1,W=Math.round(w
  B.add(g,pm);
  // el revés, que asoma por la esquina levantada
  {const r=g.clone(),i=r.index.array;for(let a=0;a<i.length;a+=3){const b=i[a+1];i[a+1]=i[a+2];i[a+2]=b}const n=r.attributes.normal.array;for(let a=0;a<n.length;a++)n[a]=-n[a];const p=r.attributes.position.array;for(let a=1;a<p.length;a+=3)p[a]-=.00012;r.userData={rj:[[0,ny+1,nx+1,1]]};B.add(r,mat('#efeee9',.88,0,{id:'hojr'}))}
- // cinta: transparente, con brillo, a caballo entre la hoja y la mesa
- const cm=mat('#e9e6da',.24,0,{transparent:true,depthWrite:false,nocast:true,order:3,id:'cin',frag:'{float n=tz(60.,.2).r-.5;normal=incl(normal,grd(31.,.1).yz*.0004);diffuseColor.a=.20+.05*n;}',end:'{float l=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));gl_FragColor.a=clamp(diffuseColor.a+l*.10,0.,.8);}'});
- for(const [u,a] of[[.17,-.10],[.80,.07]]){const L=.0390,A=.0150,n=10,p=[],q=[],v=[],ii=[],c=Math.cos(a),s=Math.sin(a);for(let j=0;j<=n;j++)for(let i=0;i<=1;i++){const b=(j/n-.5)*L,o=(i-.5)*A,x=(u-.5)*w+o*c+b*s,z=-h/2+b*c-o*s,U0=x/w+.5,V0=z/h+.5;p.push(x,V0>0?y(U0,V0)+.00016:Math.max(.00012,y(U0,0)*Math.exp(V0*h/.0022)+.00012),z);q.push(0,1,0);v.push(i,j/n)}for(let j=0;j<n;j++){const e=2*j;ii.push(e,e+2,e+1,e+1,e+2,e+3)}const G=geo(p,q,ii,v);G.computeVertexNormals();B.add(G,cm)}
  B.done();O.w=w;O.h=h;O.pinta=()=>{f(t.image.getContext('2d'));t.needsUpdate=true};
  let T=0,hecho=true;O.cambia=()=>{T=1;hecho=false};O.paso=dt=>{if(T<=0)return false;T=Math.max(0,T-dt/.34);const u=1-T,s=Math.sin(Math.PI*u);if(!hecho&&u>=.5){hecho=true;O.pinta()}gr.position.set(0,.012*s,.004*s);gr.rotation.set(-.05*s,0,.02*s);return true};
  // el mismo papel en otro tamaño (0.707: de A4 a A5), antes de colocarlo
  O.esc=1;O.tam=e=>{O.esc=e;O.g.scale.setScalar(e)};
  O.vista=()=>{const t=2*Math.tan(CAM.fov*DEG/2);return [hacia(O.W,0,.002,0),Math.max(h*1.18/t,w*1.07/(t*CAM.aspect))*O.esc,O.g.rotation.y,1.22]};return O}
 /* ================= la hoja de la mesa, de cerca ================= */
-// hojaV(): la vista en la que HOJA (hoja(), amp_hoj.js) sale entera y sin botones, panel ni recuadros encima. Mientras se mira, los recuadros de lectura se retiran. Con la ayuda (tfe_ayu.js) encendida, en una pantalla grande se le deja también sitio al bocadillo, en la columna del panel o en una franja; en un móvil no cabe: el texto de entrada se retira, y solo sale el de la hoja, si se toca. La clave de la hoja en KEYS es 'ho'. Va después de emo_ven.js
+// hojaV(): la vista en la que HOJA (hoja(), emo_hoj.js) sale entera y sin botones, panel ni recuadros encima. Mientras se mira, los recuadros de lectura se retiran. Con la ayuda (tfe_ayu.js) encendida, en una pantalla grande se le deja también sitio al bocadillo, en la columna del panel o en una franja; en un móvil no cabe: el texto de entrada se retira, y solo sale el de la hoja, si se toca. La clave de la hoja en KEYS es 'ho'. Va después de emo_ven.js
 const hojaCe=()=>!!zb&&zb.key==='ho'&&dclCerca(),
  hojaV=()=>{const P=[],pa=HOJA.g.rotation.x>1,a=pa?0:HOJA.g.rotation.y,e=pa?.03:1.22;for(const s of[-1,1])for(const t of[-1,1])P.push(hacia(HOJA.W,s*HOJA.w/2,0,t*HOJA.h/2));const c=!PM()&&AYU&&AYU.on&&box.querySelector('.ayu');let r=null;
   if(c){const W=box.clientWidth,H=box.clientHeight,b=box.getBoundingClientRect(),m=10,B=[...document.querySelectorAll('.ctls .ctl>*')].filter(q=>q.offsetParent).map(q=>q.getBoundingClientRect()),t=Math.max(0,...B.map(q=>q.bottom-b.top))+8,bx=Math.max(0,...B.map(q=>q.right-b.left))+7,q=mcBox.getBoundingClientRect(),x0=q.left-b.left,y0=q.top-b.top,y1=q.bottom-b.top,ar=(y0+y1)/2<H/2,L=[],F=[],an=c.style.width;
@@ -2161,7 +2158,7 @@ const hojaCe=()=>!!zb&&zb.key==='ho'&&dclCerca(),
  // al encender o apagar la ayuda con la hoja delante, se vuelve a encuadrar, para que ninguna tape a la otra
  addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ayuBtn'))setTimeout(()=>{if(!hojaCe()||PM())return;const v=hojaV();zb.tg.copy(v[0]);zb.d=v[1];FOC=v[0].clone();flyTo(...v)},0)},true)}
 /* ================= esquemas del montaje, impresos en la hoja de la mesa: símbolos y letras ================= */
-// En milímetros de una hoja de 210 × 148,5 (hoja(), amp_hoj.js), con la y hacia abajo. CHO: los colores de los cables, los mismos que en la mesa. ESQ(x), en el esq.js de cada práctica, dibuja el suyo
+// En milímetros de una hoja de 210 × 148,5 (hoja(), emo_hoj.js), con la y hacia abajo. CHO: los colores de los cables, los mismos que en la mesa. ESQ(x), en el esq.js de cada práctica, dibuja el suyo
 const CHO={r:'#b8282d',b:'#1d5fa6',y:'#c09100',g:'#1f7f3c',k:'#1b1e21',c:'#c1713c',B:'#3558c4'};
 const dibE=x=>{const T=CHO.k,fo=(h,it)=>(it?'italic ':'')+h+'px KaTeX_'+(it?'Math':'Main')+',"Times New Roman",serif';x.textBaseline='alphabetic';x.lineCap='butt';x.lineJoin='miter';const q={
  // línea quebrada de color c y grueso w; punto de unión
@@ -2517,7 +2514,7 @@ const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(
 const HZ=haz(SC,{R1:['r'],R2:['r'],Y1:['y'],Y2:['y'],B1:['b'],B2:['b']}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['R1','R2','Y1','Y2']);
 /* ================= rótulos en la mesa ================= */
 const RT={so:mesaT(0,0,0,'300 ESPIRAS','Ø 40 mm,  l = 160 mm',.150),caj:mesaT(0,0,0,'C = 1,47 nF','1 nF y 470 pF en paralelo',.140)};
-/* ================= la hoja con el esquema, pegada a la mesa (lo que lleva impreso, en esq.js) ================= */
+/* ================= la hoja con el esquema (lo que lleva impreso, en esq.js) ================= */
 let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= lo que no se ve: corriente por los cables y campos de las dos bobinas ================= */
 const AUG=new THREE.Group();EXC.g.add(AUG);AUG.visible=false;
