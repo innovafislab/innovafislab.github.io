@@ -10,25 +10,26 @@ En pantalla ancha se ve en perspectiva, desde la banda, y se ataca hacia la dere
 import sys
 WEB = sys.argv[1]
 
-# sitio en el campo: avance (0, la portería propia; 100, la contraria), banda (izquierda, centro o derecha, mirando a la portería contraria) y fila en el móvil, contando desde arriba.
+# Pantalla ancha: avance (0, la portería propia; 100, la contraria) y banda (izquierda, centro o derecha, mirando a la portería contraria).
 # El rombo del centro del campo va alrededor del círculo central: dos en la raya del medio y dos en los bordes del círculo; el delantero centro, en la raya del área.
-# Así la gente queda repartida y las rayas salen por igual a los dos lados de cada uno, sin cortar ningún nombre. Después, nombre, apellidos, su página de la URJC, su foto y su cargo en el grupo
+# Así la gente queda repartida y las rayas salen por igual a los dos lados de cada uno, sin cortar ningún nombre.
+# Móvil: sitio a lo ancho, en %, y altura de la foto, en px, en un campo de 398 de alto. Tiene que verse entero de un vistazo, sin mover la pantalla: por eso cada uno ocupa solo
+# 74 px (la foto y una línea con el nombre y el primer apellido) y los de los lados van a media altura entre los del centro. El pivote queda justo en el círculo central.
+# Después, nombre, primer apellido, segundo apellido, su página de la URJC, su foto y su cargo en el grupo
 EQUIPO = [
-    (8, 'c', 5, 'Mattia Tommaso', 'Coccolo Bosio', 'mattiatommaso.coccolo', 'mattia-coccolo', ''),
-    (29, 'i', 4, 'Rubén', 'Capeáns Rivas', 'ruben.capeans', 'ruben-capeans', 'Coordinador'),
-    (24, 'c', 4, 'Alexandre', 'Wagemakers', 'alexandre.wagemakers', 'alexandre-wagemakers', ''),
-    (29, 'd', 4, 'David', 'Valle Fernández', 'david.valle', 'david-valle', ''),
-    (39.6, 'c', 3, 'Alexandre', 'Rodríguez Nieto', 'alexandre.rodriguez', 'alexandre-rodriguez', ''),
-    (50, 'i', 2, 'Juan Carlos', 'Vallejo Chavarino', 'juancarlos.vallejo', 'juancarlos-vallejo', ''),
-    (50, 'd', 2, 'Rodrigo', 'Crespo Miguel', 'rodrigo.crespom', 'rodrigo-crespo', ''),
-    (60.4, 'c', 1, 'Jesús Miguel', 'Seoane Sepúlveda', 'jesus.seoane', 'jesus-seoane', ''),
-    (75, 'i', 0, 'Inés', 'Pérez Mariño', 'ines.perez', 'ines-perez', ''),
-    (83.7, 'c', 0, 'Javier', 'Used Villuendas', 'javier.used', 'javier-used', ''),
-    (75, 'd', 0, 'Oibar', 'Martínez Vílchez', 'oibar.vilchez', 'oibar-vilchez', ''),
+    (8, 'c', 50, 319, 'Mattia Tommaso', 'Coccolo', 'Bosio', 'mattiatommaso.coccolo', 'mattia-coccolo', ''),
+    (29, 'i', 17, 210, 'Rubén', 'Capeáns', 'Rivas', 'ruben.capeans', 'ruben-capeans', 'Coordinador'),
+    (24, 'c', 50, 245, 'Alexandre', 'Wagemakers', '', 'alexandre.wagemakers', 'alexandre-wagemakers', ''),
+    (29, 'd', 83, 210, 'David', 'Valle', 'Fernández', 'david.valle', 'david-valle', ''),
+    (39.6, 'c', 50, 171, 'Alexandre', 'Rodríguez', 'Nieto', 'alexandre.rodriguez', 'alexandre-rodriguez', ''),
+    (50, 'i', 20, 119, 'Juan Carlos', 'Vallejo', 'Chavarino', 'juancarlos.vallejo', 'juancarlos-vallejo', ''),
+    (50, 'd', 80, 119, 'Rodrigo', 'Crespo', 'Miguel', 'rodrigo.crespom', 'rodrigo-crespo', ''),
+    (60.4, 'c', 50, 87, 'Jesús Miguel', 'Seoane', 'Sepúlveda', 'jesus.seoane', 'jesus-seoane', ''),
+    (75, 'i', 16, 16, 'Inés', 'Pérez', 'Mariño', 'ines.perez', 'ines-perez', ''),
+    (83.7, 'c', 50, 10, 'Javier', 'Used', 'Villuendas', 'javier.used', 'javier-used', ''),
+    (75, 'd', 84, 16, 'Oibar', 'Martínez', 'Vílchez', 'oibar.vilchez', 'oibar-vilchez', ''),
 ]
 BANDA = {'i': 110, 'c': 269, 'd': 417}          # altura en el dibujo ancho del pie de la foto, según la banda
-FILA = [20, 150, 280, 421, 556, 690]            # en el móvil, la altura de cada fila, en px
-LADO = lambda b, fila: 50 if b == 'c' else (23 if fila == 2 else 17) if b == 'i' else (77 if fila == 2 else 83)   # y el sitio a lo ancho, en %: los interiores, algo más adentro
 
 # ---- el campo en perspectiva: 105 × 68 m, en un dibujo de 1184 × 500 ----
 W, H = 1184, 500
@@ -51,17 +52,16 @@ rayas = (R(0, 0, 105, 68) + linea([(x(52.5), y(0)), (x(52.5), y(68))]) + linea([
          + R(0, 13.84, 16.5, 54.16) + R(88.5, 13.84, 105, 54.16))
 ancho = '<svg class="ca" viewBox="0 0 %d %d" preserveAspectRatio="none" aria-hidden="true"><path class="ra" d="%s"/></svg>' % (W, H, rayas)
 
-# ---- el campo desde arriba, para el móvil: medidas en % del recuadro, y los círculos en píxeles, que así no se deforman ----
-estrecho = ('<svg class="cm" aria-hidden="true"><g class="ra"><rect x="1" y="1" style="width:calc(100% - 2px);height:calc(100% - 2px)"/><line x1="0" x2="100%" y1="50%" y2="50%"/><circle cx="50%" cy="50%" r="46"/>'
-            '<rect x="20%" y="1" width="60%" height="142"/><rect x="20%" y="100%" width="60%" height="142" class="ab"/></g></svg>')
+# ---- el campo desde arriba, para el móvil: a lo ancho, en % del recuadro; a lo alto, en px (398, y en la tableta todo eso por --k) ----
+estrecho = ('<svg class="cm" viewBox="0 0 100 398" preserveAspectRatio="none" aria-hidden="true"><path class="ra" d="M.2 .7H99.8V397.3H.2ZM.2 199H99.8M26 .7V38H74V.7M26 397.3V360H74V397.3"/></svg><i class="ci" aria-hidden="true"></i>')
 
 def avance(a, alto):
     """el sitio a lo ancho del dibujo de quien está al a % del campo, a esa altura"""
     return W / 2 + (a / 100 - .5) * CERCA * (1 - (ALTO_CERCA - alto) / A)
 ju = ''
-for a, b, fila, nom, ape, web, foto, cargo in EQUIPO:
-    ju += ('<a style="--x:%s%%;--y:%s%%;--u:%d%%;--v:%dpx" href="https://servicios.urjc.es/pdi/ver/%s" target="_blank" rel="noopener"><img src="img/equipo/%s.webp" alt="" width="176" height="176"><span class="no"><b>%s</b><span>%s</span>%s</span></a>'
-           % (n(avance(a, BANDA[b]) / W * 100), n(BANDA[b] / H * 100), LADO(b, fila), FILA[fila], web, foto, nom, ape, '<em>%s</em>' % cargo if cargo else ''))
+for a, b, u, v, nom, ape, ape2, web, foto, cargo in EQUIPO:
+    ju += ('<a style="--x:%s%%;--y:%s%%;--u:%d%%;--v:%d" href="https://servicios.urjc.es/pdi/ver/%s" target="_blank" rel="noopener"><img src="img/equipo/%s.webp" alt="" width="176" height="176"><span class="no"><b>%s</b><span> %s%s</span>%s</span></a>'
+           % (n(avance(a, BANDA[b]) / W * 100), n(BANDA[b] / H * 100), u, v, web, foto, nom, ape, ' <i>%s</i>' % ape2 if ape2 else '', '<em>%s</em>' % cargo if cargo else ''))
 bloque = '<!--once--><div class="once" role="group" aria-label="El equipo, colocado como una alineación de fútbol, en un 3-4-3">' + ancho + estrecho + ju + '</div><!--/once-->'
 if __name__ == '__main__':
     p = WEB + '/equipo.html'; s = open(p, encoding='utf-8', newline='').read()
