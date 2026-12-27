@@ -44,5 +44,5 @@ const HIL=[[[-.0760,.0830,.0530],[-.1000,.0560,.0820],[-.1130,.0220,.1120],[-.12
 movil(PUP,BOL,...TEC.L.map(q=>q.g),LIM.B.g);
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
 BAKE.grupo=new Set([PB,BB,LIM.B]);BAKE.zona={c:V3(-.091,.38,-.095),r:.63};sombraQ(PB);leve(...TEC.L.map(q=>q.g));
-/* ================= a la derecha, una libreta con la torre de Pisa ================= */
-const BLO=blocM('cai',{dib:dibPisa,tapa:'#3f5a4c'});
+/* ================= a la derecha, una hoja con el esquema y la ecuación ================= */
+const HOJ=hojaM('cai',{dib:dibCaida});

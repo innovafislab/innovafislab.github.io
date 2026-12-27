@@ -71,10 +71,10 @@ const encuadra=()=>{if(touched||!DESK.ready)return;DESK.pts=null;DESK.res=null;c
 // a través del vidrio también se coge lo que cuelga
 const dentroV=r=>h=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.k<4?D.z:D.z+hPila(enP2())/2,0))<r?lleva(h):null;
 const KEYS={arm:{grab:lleva,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:lleva,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:h=>D.k<4?dentroV(.018)(h):null,dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:h=>D.k===4?dentroV(.022)(h):null,dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:h=>D.k===4?lleva(h):null,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
-tag(BLO.B,'blo');
-// la libreta, a la derecha; en el móvil de pie ahí la taparían los recuadros, y va a la izquierda, más pequeña
-cabeH(BLO,t=>t?Array.from({length:12},(_,i)=>[-.205+i*.01,-.52,.02,.64]):[[.60,-.50,-.05]]);
-KEYS.blo={dbl:()=>BLO.vista()};
+tag(HOJ.B,'hoj');
+// la hoja, a la derecha, detrás del paño; en el móvil de pie ahí la taparían los recuadros, y va delante, a la izquierda, más pequeña
+cabeH(HOJ,t=>t?[[-.212,.124,-.04,.62]]:[1.2,1.05,.9].flatMap(k=>Array.from({length:10},(_,i)=>[.57-i*.015,-.34,-.42,k])));
+KEYS.hoj={dbl:()=>HOJ.vista()};
 for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:h=>i===D.k?lleva(h):null,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
 for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
 tag(AR,'arm');tag(DIN.B,'din');tag(DIN.S,'din');tag(PB,'por');for(const h of HILA)tag(h.B,'arm');
@@ -126,7 +126,7 @@ partes([['Esferas'],['Cilindros']],()=>S.p,setP);
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 //@@FILE ayu.js
-const API={AYU,HP,D,CM,rad,vol,pes,masa,moja,hDen,HF,esfera,setN,setP,sumerge,wSync,applyState,hMin,VPR,DIN,VA,PR,ESF,PEW,POS,HILA,SUE,SIT,SPE,SPO,ESP,quieto,pesOk,hPila,GR,RA,SPX,CAL_T};
+const API={AYU,HOJ,HP,D,CM,rad,vol,pes,masa,moja,hDen,HF,esfera,setN,setP,sumerge,wSync,applyState,hMin,VPR,DIN,VA,PR,ESF,PEW,POS,HILA,SUE,SIT,SPE,SPO,ESP,quieto,pesOk,hPila,GR,RA,SPX,CAL_T};
 LNG.mas({'Esfera':'Sphere','Montaje en 3D: un dinamómetro de 2 newton cuelga del brazo de un soporte con base azul de tres pies. En la primera parte sostiene una esfera de metal, colgada de un cordón, encima de un vaso con agua; en la segunda, un portapesas con pesas, encima de una probeta con agua. Al lado, sobre un paño blanco, las otras esferas y el calibre':'3D setup: a 2-newton spring scale hangs from the arm of a stand with a blue three-legged base. In the first part it holds a metal sphere, hung from a cord, above a beaker of water; in the second, a weight hanger with weights, above a measuring cylinder with water. Beside it, on a white cloth, the other spheres and the caliper','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','El dinamómetro y el recipiente, de cerca':'The spring scale and the container, close up','La escala del dinamómetro, junto al indicador rojo':'The scale of the spring scale, at the red pointer','La esfera y el vaso, de cerca':'The sphere and the beaker, close up','La probeta de cerca, a la altura del agua: la escala, el nivel y las pesas sumergidas':'The measuring cylinder close up, at the height of the water: the scale, the level and the submerged weights','Bajar: Pesas de 20 g':'Down: 20 g weights','Subir: Pesas de 20 g':'Up: 20 g weights','Principio de Arquímedes':'Archimedes’ principle','Esferas':'Spheres','Cilindros':'Cylinders','Aluminio':'Aluminium','Hierro':'Iron','Latón':'Brass','Plomo':'Lead','Sumergir':'Submerge','Sacar del agua':'Take out','Medir':'Measure','Pesas de 20 g':'20 g weights','Masa del cilindro (dato)':'Mass of the cylinder (data)','La esfera':'The sphere','Dinamómetro (N)':'Spring scale (N)','Probeta (mL)':'Graduated cylinder (mL)',', con el calibre':', with the caliper'});LNG.ini();USO.ini('arquimedes');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 for(let i=0;i<NE;i++)dclPon({['e'+i]:()=>!!S.p||S.e===i});

@@ -70,5 +70,5 @@ const ESP=V3(.140,0,-.150);
 movil(ARM,CAL,DIN.g,POS,VA.g,PR.g,...ESF.map(e=>e.g),...HILA.map(h=>h.g),...SUE.map(b=>b.g),...PEW.map(p=>p.g));
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js). También lo que cuelga, que cambia (wSync)
 BAKE.grupo=new Set(bajo(ARM,DIN.g,...HILA.map(h=>h.g)));BAKE.zona={c:V3(-.075,.375,.055),r:.44};const ESL=ESF.map(e=>bajo(e.g)),POL=bajo(POS);sombraQ(DIN.B,.002);
-/* ================= detrás, una libreta con el barco y el ancla ================= */
-const BLO=blocM('arq',{dib:dibPiscina,tapa:'#70403a'});
+/* ================= detrás, una hoja con el esquema y las ecuaciones ================= */
+const HOJ=hojaM('arq',{dib:dibEmpuje});
