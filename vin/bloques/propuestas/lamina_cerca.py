@@ -3,7 +3,7 @@ import sys,os
 from PIL import Image,ImageDraw,ImageFont
 import lamina as L0
 from lamina import F,V,W,M,G,CW,CH,S,HR,redondo,cabe
-N={'fisica':[('Rueda de Maxwell','el eje, con el hilo enrollado'),('Plano inclinado','la rueda del carrito y las fuerzas'),('Péndulo simple','la bola, con la tensión y el peso'),('Caída libre','la bola, junto a la regla'),('Caída libre','la Luna, el martillo y la pluma')],
+N={'fisica':[('Rueda de Maxwell','el eje, con el hilo enrollado'),('Plano inclinado','la rueda del carrito y las fuerzas'),('Péndulo simple','la bola, con la tensión y el peso'),('Caída libre','la bola, junto a la regla'),('Leyes de Newton','los cables del contador')],
 'ampliacion':[('Carga específica del electrón','el haz y el campo magnético'),('Inducción electromagnética','las bobinas de cobre'),('Campo eléctrico','el medidor de campo, de cerca'),('Resistencia interna de una pila','la pila, con la corriente'),('Campo magnético','el mando del polímetro')],
 'fluidos':[('Vaciado de un depósito','el chorro y su velocidad'),('Tensión superficial','el anillo y las fuerzas'),('Principio de Arquímedes','las bolas de metal'),('Modos normales de vibración','el vibrador que mueve la cuerda'),('Ondas sonoras','el diapasón y las pulsaciones')],
 'termo':[('Calor latente y calor específico','el hielo picado'),('Capacidad calorífica de los metales','el calor que entra en el cilindro'),('Ley de Stefan-Boltzmann','la bombilla y su radiación'),('Expansión de Joule-Thomson','el gas, a los dos lados del tapón'),('Motor de Stirling','la llama y el aire que calienta')],
