@@ -741,9 +741,9 @@
   "view": [
    -0.25,
    0.17,
-   1.43,
-   0.085,
-   0.358,
+   1.36,
+   0.115,
+   0.348,
    0
   ],
   "js": "__app.esfera(2);for(let i=0;i<300;i++)__app.paso(.05);__app.sumerge();for(let i=0;i<300;i++)__app.paso(.05);window.__frz=true;",
