@@ -1,7 +1,7 @@
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const cab=()=>CAB[TALL?'T':'S'].B,ST_=(a,b)=>()=>TALL?b:a,E_=(x,y,z)=>enG(x,y,z).toArray(),gv=(u0,u1,v0,v1,z=.0070)=>zCaja(pX(u0),pX(u1),pY(v1),pY(v0),-.0060,z,GV),MF=OS.F0,
  of=(x0,x1,y0,y1,z0=-.0030,z1=.0040)=>zCaja(x0/1000,x1/1000,y0/1000,y1/1000,z0,z1,OS.g,MF),ok=k=>{const [,x,y]=DO.K.find(q=>q[0]===k);return zCil('z',-.0010,.0160,.0086,x/1000,y/1000,OS.g,MF)},ot=(...K)=>K.map(k=>{const [,x,y,w,h]=DO.B.find(q=>q[0]===k);return of(x-w/2-.6,x+w/2+.6,y-h/2-.6,y+h/2+.6)}),
- cx=(x,y,w=10,h=10)=>of(x-w,x+w,y-h,y+h,-.0070,.0600),osc=()=>[OS.g],f2=()=>S.p===2,
+ cx=(x,y,w=10,h=10)=>of(x-w,x+w,y-h,y+h,-.0070,.0600),osc=()=>[OS.g],f2=()=>D.mo===TMO.f,
  // zona del aire que hay en cada sitio: se estira y se encoge con el desplazador y el émbolo. f(): de dónde a dónde llega en su eje
  gz=(e,f)=>()=>{const [a,b]=f(),l=Math.max(4e-4,b-a),m=new THREE.Matrix4();return e==='x'?MX(a,0,0).multiply(m.makeScale(l,1,1)):MX(0,a,0).multiply(m.makeScale(1,l,1))};
 ayuda({AP:{
@@ -27,10 +27,10 @@ L:{
  afr:{a:'mot',sol:true,n:1,si:()=>AUGON,z:zCil('x',0,1,.0154,AY,ZC,GM,gz('x',()=>[AX+.0452,AX+GAS.x])),t:'Aire del extremo frío',d:'Llega todavía caliente, en naranja y rojo, y las aletas le quitan el calor enseguida: se vuelve violeta y después azul. Al enfriarse baja la presión en todo el motor, y el émbolo puede volver.'},
  aem:{a:'mot',sol:true,n:1,si:()=>AUGON,z:zCil('y',0,1,.0124,AX,ZC,GM,gz('y',()=>[HB+.0152,GAS.y])),t:'Aire del émbolo',d:'Viene del extremo frío, y por eso está en azul. Empuja el émbolo cuando la presión es alta y vuelve al tubo cuando es baja, así que hacerlo volver cuesta menos trabajo del que dio. Esa diferencia es el trabajo de cada ciclo.'},
  /* freno (parte 2) */
- pin:{a:'fre',p:[GFR],si:f2,z:zCaja(-.0100,.0100,-.0315,.0215,-.0080,.0080,GFR),t:'Pinza',d:'Frena el eje, para que el motor haga trabajo contra ella. Ese trabajo acaba aquí, convertido en calor. Cuanto más aprieta, más despacio gira el motor.'},
+ pin:{a:'fre',p:[GFR],si:f2,z:zCaja(-.0102,.0102,-.0322,.0229,-.0085,.0085,GFR),t:'Pinza',d:'Frena el eje, para que el motor haga trabajo contra ella. Ese trabajo acaba aquí, convertido en calor. Cuanto más aprieta, más despacio gira el motor.'},
  tor:{a:'fre',p:['tor'],si:f2,t:'Tornillo del freno',d:'Con él se fija el par de cada medida: 0, 2, 4, 6 y 8·10<sup>−3</sup> N·m. Si se aprieta demasiado, el motor se para. Arrástralo para girarlo.'},
- psa:{a:'fre',p:[GFR],si:f2,z:zCaja(-.0155,.0155,-.0720,-.0405,-.0090,.0090,GFR),t:'Pesa',d:'Equilibra el par del motor. El eje intenta arrastrar la pinza, y la pesa, al inclinarse, tira de ella hacia la vertical. Cuanto mayor es el par, más se inclina, y así se mide.'},
- agu:{a:'fre',p:[GFR],si:f2,z:zCaja(-.0060,.0060,.0222,.0995,-.0080,.0040,GFR),t:'Aguja',d:'Señala el par de rozamiento, <i>M</i>, en milésimas de N·m. Tiembla porque el motor no tira igual en toda la vuelta: se anota el centro de ese temblor.'},
+ psa:{a:'fre',p:[GFR],si:f2,z:zCil('y',-.0570,-.0390,.0152,0,0,GFR),t:'Pesa',d:'Equilibra el par del motor. El eje intenta arrastrar la pinza, y la pesa, al inclinarse, tira de ella hacia la vertical. Cuanto mayor es el par, más se inclina, y así se mide.'},
+ agu:{a:'fre',p:[GFR],si:f2,z:zCaja(-.0078,.0078,.0231,.1042,-.0080,.0040,GFR),t:'Aguja',d:'Señala el par de rozamiento, <i>M</i>, en milésimas de N·m. Tiembla porque el motor no tira igual en toda la vuelta: se anota el centro de ese temblor.'},
  /* medidor */
  pn:{a:'med',z:gv(.150,.600,.095,.265),t:'Vueltas por minuto',d:'El giro del motor, <i>n</i>. En cada vuelta, el aire recorre un ciclo completo. Con <i>n</i> se sabe cuánto calor del mechero corresponde a cada ciclo y qué potencia da el motor. Varía un poco porque la llama no arde siempre igual.'},
  p1:{a:'med',z:gv(.150,.600,.295,.465),i:()=>S.dT?1:0,t:['Temperatura <i>T</i><sub>1</sub>','Diferencia Δ<i>T</i>'],d:['La temperatura del aire en el extremo caliente. Con ella y con la del extremo frío, <i>T</i><sub>2</sub>, se calcula el rendimiento de la máquina ideal, el mayor posible entre las dos.','La diferencia entre el extremo caliente y el frío. Cuanto mayor es, más trabajo hace el aire en cada ciclo. Para arrancar el motor hacen falta unos 20 °C.']},
@@ -53,10 +53,11 @@ L:{
  omu:{a:'osc',z:ok('m'),t:'Mando multifunción',d:'En esta práctica no hace falta.'},
  oru:{a:'osc',z:ot('run'),t:'Marcha',d:'Congela la pantalla, para ver el ciclo con calma, y la vuelve a poner en marcha.'},
  oau:{a:'osc',z:ot('auto'),t:'Auto',d:'Busca él solo unas escalas en las que quepan las señales. Sirve para volver a verlas enteras si se han salido de la pantalla.'},
- out:{a:'osc',z:ot('util'),t:'Utilidad',d:'Abre el menú en el que se pasa del ciclo (XY) a las dos señales frente al tiempo (YT).'},
+ oad:{a:'osc',z:ot('adq'),t:'Adquirir',d:'Abre el menú en el que se pasa del ciclo (XY) a las dos señales frente al tiempo (YT).'},
+ out:{a:'osc',z:ot('util'),t:'Utilidad',d:'Abre el menú del idioma y del sonido. En esta práctica no hace falta.'},
  ome:{a:'osc',z:ot('med'),t:'Medidas',d:'Quita y pone los valores que calcula el aparato. El periodo de las señales es lo que dura una vuelta del motor.'},
  oco:{a:'osc',z:ot('cop'),t:'Copiar',d:'Guarda el ciclo en la memoria USB, punto a punto, para calcular su área. Hace lo mismo que «Guardar en USB».'},
- ote:{a:'osc',z:ot('adq','cur','hor','mat','c0','c1','tme','for'),t:'Teclas de los menús',d:'Cada una abre su menú. En esta práctica basta con Utilidad, Marcha y Copiar.'},
+ ote:{a:'osc',z:ot('cur','hor','mat','c0','c1','tme','for'),t:'Teclas de los menús',d:'Cada una abre su menú. En esta práctica basta con Adquirir, Marcha y Copiar.'},
  osk:{a:'osc',z:DO.sk.map(y=>of(184.2,196.6,y-4,y+4)),t:'Teclas de la pantalla',d:'Cada una elige lo que la pantalla escribe a su lado.'},
  usb:{a:'osc',z:of(61.5,81,8.5,20.5,-.0060,.0420),t:'Memoria USB',d:'Aquí se guarda cada ciclo como una lista de puntos. Con ella, el programa calcula el área, que es el trabajo del aire en cada vuelta.'},
  /* cables */}})}
