@@ -1,7 +1,7 @@
 # Las imágenes de los bloques en la portada, por juegos, para poder ir y volver de uno a otro.
 #   python3 bloques.py ver                     qué imagen lleva ahora cada bloque
 #   python3 bloques.py guarda <juego>          guarda las de ahora: <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
-#   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro
+#   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro. Recupera las bloque-* tal como se guardaron; las que comparte con la tarjeta de una práctica se quedan como estén
 #   python3 bloques.py foto <bloque>[-n] <foto> [k g [c s]]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>[-n].webp y en su tarjeta (n, el número de la propuesta: con otro nombre, el navegador no enseña la que tenía guardada). k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma; c: contraste (0, el de la foto); s: saturación (1, la de la foto)
 #   python3 bloques.py limpia <bloque…>        la misma imagen, sin la fórmula
 # En index.html solo cambia el <div class="fig shot">…</div> de cada tarjeta; el orden, los textos y lo demás se quedan como estén.
@@ -34,7 +34,7 @@ def main(q,j=None,*L):
         for t in (D[k] for k in L):
             for i in imgs(t):
                 f=H+j+'/'+os.path.basename(i)
-                if os.path.exists(f) and not (os.path.exists(W+i) and filecmp.cmp(f,W+i,False)):shutil.copy2(f,W+i);print('  recuperada',i)
+                if os.path.exists(f) and (not os.path.exists(W+i) or 'bloque-' in i and not filecmp.cmp(f,W+i,False)):shutil.copy2(f,W+i);print('  recuperada',i)
         cambia(s,{k:D[k] for k in L});print('puestas las de',j+':',', '.join(L))
     elif q=='foto':
         import numpy as np
