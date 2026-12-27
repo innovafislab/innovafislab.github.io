@@ -1,8 +1,8 @@
 # une.py : los seis trozos de tr/ en una sola vuelta (4320x816), fundiendo los 2 grados que se pisan -> tr/pano.npy
 import sys;sys.argv=['','','']
 import ver,numpy as np,cv2,os
-TR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tr')
-PX=12;W=360*PX;S={a:ver.lee(TR+'/t%d.exr'%a) for a in(-180,-120,-60,0,60,120)};H=next(iter(S.values())).shape[0]
+TR=os.environ.get('D') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'tr') # D: otra carpeta con los trozos; PX: puntos por grado (18, el casi nítido de Maxwell, trozos_nit.sh)
+PX=int(os.environ.get('PX',12));W=360*PX;S={a:ver.lee(TR+'/t%d.exr'%a) for a in(-180,-120,-60,0,60,120)};H=next(iter(S.values())).shape[0]
 A=np.zeros((H,W,3));B=np.zeros((1,W,1));r=2*PX
 for a,i in S.items():
     n=i.shape[1];w=np.minimum(1,np.minimum((np.arange(n)+.5)/r,(n-np.arange(n)-.5)/r))[None,:,None];x=(np.arange(n)+(a-1+180)*PX)%W;np.add.at(A,(slice(None),x),i*w);np.add.at(B,(slice(None),x),w)

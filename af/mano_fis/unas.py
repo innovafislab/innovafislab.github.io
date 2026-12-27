@@ -116,7 +116,7 @@ def pinta(u,b,gr,cr):
     for v0,s,a in((.62,.085,.034),(1.02,.07,.026),(1.50,.10,.040),(2.05,.08,.026),(2.75,.11,.036)):
         q=v0+.16*np.sin(ang*.62+v0*5+u.f)+.05*n1;ar=ar-a*np.exp(-((v-q)/s)**2)*np.clip(.55+.75*np.sin(ang*.9+v0*9+u.f*2)+.35*n3,0,1.2)
     z+=.50*ar*(.35+.65*pr)*sst(.25,.55,d)*(1-sst(3.4,4.6,d));z+=.010*np.sin(ang*13+3*n1)*np.exp(-((d-.75)/.55)**2)*(.4+.6*pr)
-    ro=np.exp(-((d-.55)/.75)**2)*(d>0);C*=1-ro[...,None]*np.array([.012,.070,.070])*(1+.35*n1[...,None]);C*=1-np.exp(-(np.maximum(d,0)/.13)**1.4)[...,None]*np.array([.16,.29,.31])*(1-.55*pr[...,None])
+    ro=np.exp(-((d-.55)/.75)**2)*(d>0);C*=1-ro[...,None]*np.array([.012,.070,.070])*(1+.35*n1[...,None]);C*=1-np.exp(-(np.maximum(d,0)/.16)**1.4)[...,None]*np.array([.030,.085,.090])*(1-.55*pr[...,None])
     # pellejito seco en la orilla de la cutícula
     se=.40*np.exp(-((d-.10)/.09)**2)*pr*np.clip(.35+.8*n2+.4*n1,0,1);C=C*(1-.38*se[...,None])+np.array([.90,.79,.73])*.38*se[...,None];z+=.022*se
     # ---------------- la uña
@@ -127,12 +127,12 @@ def pinta(u,b,gr,cr):
     L=dt['lu'];q=((X-.15*u.W)/(u.W*.74))**2+((Y-u.yc+.35)/(L+.35))**2;lu=(1-sst(.62,1.12,q+.05*n1))*min(1,L/1.6);U=U*(1-.52*lu[...,None])+np.array([.905,.795,.745])*.52*lu[...,None]
     bn=np.exp(-((Y-f0+.32)/.26)**2);U*=1-bn[...,None]*np.array([.035,.115,.125])                 # la banda más oscura, antes del borde
     fr=sst(-.10,.16,Y-f0);U=U*(1-.90*fr[...,None])+(np.array([.865,.812,.742])*(1+.026*es[...,None]+.03*man[...,None])+np.array([.030,.036,.040])*sst(.15,.8,Y-f0)[...,None])*.90*fr[...,None]
-    su=np.exp(-((Y-f0-.05)/.10)**2)*np.clip(.15+.55*R(.5,.4)+.7*sst(.55,.95,np.abs(X)/u.W),0,1);U*=1-su[...,None]*np.array([.20,.25,.30])           # lo que se queda debajo del borde
+    su=np.exp(-((Y-f0-.05)/.10)**2)*np.clip(.15+.55*R(.5,.4)+.7*sst(.55,.95,np.abs(X)/u.W),0,1);U*=1-su[...,None]*np.array([.12,.16,.19])           # lo que se queda debajo del borde
     for mx,my,a,b_,q in dt['man']:t=q*np.exp(-(((X-mx+.05*n1)/a)**2+((Y-my+.05*n2)/b_)**2)**1.4);U=U*(1-t[...,None])+np.array([.955,.885,.850])*t[...,None]
     # película de la cutícula: blanquecina, de borde roto
     pe=pr*(1-sst(.02,.30,D-.34-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f)));U=U*(1-.22*pe[...,None])+np.array([.905,.785,.725])*.22*pe[...,None];U*=1-(np.exp(-((D-.36-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f))/.055)**2)*pr*.10)[...,None]
-    # sombra junto a los pliegues
-    U*=1-((np.exp(-(np.maximum(D,0)/.24)**1.1)*.40+.16*np.exp(-(np.maximum(D,0)/.9)**1.3))*(1-sst(u.y1-.6,u.y1+1.,Y)*.75)*(1-.45*pr))[...,None]*np.array([.80,1.05,1.08])
+    # junto a los pliegues, solo algo más rosada y apenas más oscura: con más sombra parecía una uña con el contorno pintado (el profesor, 27 dic 2026)
+    U*=1-((np.exp(-(np.maximum(D,0)/.30)**1.2)*.105+.055*np.exp(-(np.maximum(D,0)/1.0)**1.3))*(1-sst(u.y1-.6,u.y1+1.,Y)*.75)*(1-.45*pr))[...,None]*np.array([.42,1.00,.96])
     zu=.0060*es+.0018*R(.05,.9)+.007*R(1.1,2.4)+.0055*np.sin(Y*2.3+.5*np.sin(X*.7)+u.f)*(.5+.5*np.sin(Y*.8+1))+.020*pe+.004*R(.09,.09)
     for _ in range(3):                                                                            # rayitas
         a,c=rs.uniform(-.9,.9),rs.uniform(-u.W*.7,u.W*.7);yy=rs.uniform(u.yc+2,u.ye-1);l=rs.uniform(.6,2.2);t=(X-c)*np.cos(a)+(Y-yy)*np.sin(a);m=-(X-c)*np.sin(a)+(Y-yy)*np.cos(a);q=np.exp(-(m/.028)**2)*(1-sst(l*.4,l*.5,np.abs(t)));zu-=.010*q;U*=1+.03*q[...,None]

@@ -34,7 +34,8 @@ for v in VD:ventana_x(X1,-1,*v,per=(.30,.18,.62))
 # fuera: el cielo y, más abajo, árboles y la fachada de enfrente
 for s,x in((-1,X0-7),(1,X1+7)):
     a,b=sorted((x,x+s*.1));caja(CIE,a,b,-16,18,-2,9,0)
-ARB=[mat('arbol%d'%i,c,.9,var=.5,esc=5) for i,c in enumerate([(.050,.105,.030),(.095,.145,.040),(.035,.075,.028)])];LAD=mat('ladrillo',(.52,.38,.28),.9,var=.1)
+NIT=bool(os.environ.get('NIT')) # NIT=1: para verlo casi nítido (Maxwell, 27 dic 2026): lo de fuera, quemado por la luz, como en una foto hecha desde dentro
+ARB=[mat('arbol%d'%i,c,.9,var=.30 if NIT else .5,esc=9 if NIT else 5) for i,c in enumerate([(.17,.215,.135),(.23,.265,.175),(.135,.185,.120)] if NIT else [(.050,.105,.030),(.095,.145,.040),(.035,.075,.028)])];LAD=mat('ladrillo',(.52,.38,.28),.9,var=.1)
 def luce(M,e):
     N=M.node_tree.nodes;L=M.node_tree.links;B=N['Principled BSDF'];l=B.inputs['Base Color'].links;L.new(l[0].from_socket,B.inputs['Emission Color']);B.inputs['Emission Strength'].default_value=e
 for M in ARB:luce(M,9.)

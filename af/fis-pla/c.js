@@ -54,12 +54,14 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)
 const VW={S:[-.30,.27],T:[-.30,.34],P:[-.26,.22]};
 // en el móvil en vertical, el montaje va girado hacia la ventana, con el transportador casi de frente y el extremo que se levanta más cerca; las pesas y el dinamómetro de 5 N, delante
 function layout(){const t=TALL,b=t?-.62:.05;box.classList.toggle('vert',t);MO.rotation.y=b;MO.position.set(t?-.270:-.330,0,t?-.235:-.045);MO.updateMatrixWorld(true);const w=(x,z)=>{const q=MO.localToWorld(V3(mm(x),0,mm(z)));return [q.x,q.z]};
- Q5.setFromAxisAngle(V3(0,1,0),V0().az-b);coloca(t?[[...w(190,112),.3],[...w(226,126),-.5],[...w(262,110),.9],[...w(298,124),-.2]]:[[...w(138,128),.3],[...w(176,142),-.5],[...w(214,126),.9],[...w(252,140),-.2]],t?[...w(330,190),b+.10]:[...w(455,150),b+.05]);wSync()}
+ Q5.setFromAxisAngle(V3(0,1,0),V0().az-b);coloca(t?[[...w(190,112),.3],[...w(226,126),-.5],[...w(262,110),.9],[...w(298,124),-.2]]:[[...w(138,128),.3],[...w(176,142),-.5],[...w(214,126),.9],[...w(252,140),-.2]],t?[...w(330,190),b+.10]:[...w(455,150),b+.05]);wSync();
+ // el bloc, donde ningún recuadro lo tape, tampoco el del dinamómetro de 5 N. En el móvil de pie solo cabe uno más pequeño
+ BLO.g.scale.setScalar(t?.64:1);BLO.sit(...t?[-.175,-.68,-.24]:[-.245,-.58,-.20]);COL.g.visible=LAP.g.visible=!t;COL.sit(-.415,-.40,.35);LAP.sit(-.170,-.425,-.10)}
 const KEYS={pla:{grab(h){const o=PLA.getWorldPosition(V3()),n=V3(0,0,1).applyQuaternion(MO.getWorldQuaternion(new THREE.Quaternion())),p=planePt(n,h.point);if(!p)return null;const an=q=>{const v=MO.worldToLocal(q.clone());return Math.atan2(v.y-mm(PLI.h),v.x)/DEG},a0=an(p),l0=S.al;return {move(){const q=planePt(n,h.point);if(q)setAl(l0+an(q)-a0)}}},dbl:()=>[PLA.localToWorld(V3(.10,.02,.03)),.42,-.12,.20]},
  car:{grab(h){const n=EZ.clone().applyQuaternion(PLA.getWorldQuaternion(new THREE.Quaternion())),p=planePt(n,h.point);if(!p)return null;const u=q=>PLA.worldToLocal(q.clone()).x,u0=u(p),x0=D.x;return {move(){const q=planePt(n,h.point);if(q){D.g=cl(x0-(u(q)-u0),0,XT);invalidate()}},end:suelta}},dbl:()=>[CAR.g.localToWorld(V3(.01,.02,0)),.34,-.40,.45]},d2:{dbl:()=>[PLA.localToWorld(V3(mm(PLI.ud)-DT.z-D.x*.6,.034,0)),.34,-.15,.42]},d5:{tap(){setP(1)},dbl:()=>[D5G.localToWorld(V3(0,-DT.z-D.x5*.5*D.t5,0)),.34,-.22,.20]},tra:{dbl:()=>[MO.localToWorld(V3(.045,.070,.035)),.26,-.08,.10]}};
 for(let i=0;i<NP;i++){tag(PES_[i].B,'w'+i);KEYS['w'+i]={des:1,tap(){setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PES_[i].g.position.clone(),.24,-.2,.42]}}
 tag(PB,'pla');tag(PZ,'pla');tag(MB,'pla');tag(CAR.B,'car');for(const q of CAR.R)tag(q.B,'car');for(const [d,k,g] of[[D2,'d2',D2G],[D5,'d5',D5G]]){tag(d.B,k);tag(d.S,k);const q=new THREE.Mesh(new THREE.CylinderGeometry(DT.R+.001,DT.R+.001,DT.L,16,1).translate(0,-DT.T0-DT.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true};g.add(q)}
-tag(BAS,'tra');
+tag(BAS,'tra');for(const b of[BLO.B,COL.C,LAP.B])tag(b,'blo');KEYS.blo={dbl:()=>BLO.vista()};
 const HLG={pla:[PB],car:[CAR.B,...CAR.R.map(q=>q.B)]};
 // el encuadre es el mismo en las dos partes y con cualquier ángulo hasta AEN: con más, el dinamómetro de 2 N ya no llega a sostener el carro con sus cuatro pesas. Si el plano está más levantado, «Vista inicial» lo tiene en cuenta
 const AEN=38;for(const g of[PLA,VAR,D5G])g.userData.noFit=true;

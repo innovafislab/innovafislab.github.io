@@ -37,3 +37,6 @@ coloca([[.02,.13,.3],[.06,.145,-.5],[.10,.128,.9],[.14,.143,-.2]],[-.12,.19,.06]
 movil(PLA,VAR,D5G,...PES_.map(p=>p.g));
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js). También las pesas del carro y el dinamómetro de 5 N, enganchado (wSync)
 BAKE.grupo=new Set(bajo(PLA,VAR));BAKE.zona={c:V3(-.045,.262,-.08),r:.54};const D5L=bajo(D5G);for(const b of[PB,CAR.B,...CAR.R.map(q=>q.B)])sombraQ(b,.002);
+/* ================= detrás, un bloc con el collar de Stevin, y el collar ================= */
+const BLO=blocM('pla',{dib:dibStevin}),LAP=apaH('lap');{const B=LAP.B=new Body(LAP.g);lapizM(B,new THREE.Matrix4(),'#c23a2c','#a82f25');B.done()}
+const COL=apaH('col');collarM(COL,0,0,0);

@@ -77,7 +77,7 @@ function luzRueda(B){const pun=(me,oc)=>{const P=me.geometry.attributes.position
 
 /* ----- el hilo: cordón fino retorcido, de 0,58 mm ----- */
 // Como hiloM (de lejos nunca mide menos de un píxel), con los cabos retorcidos a la vista de cerca. uLg: metros que mide el tramo; vuelta: el que va enrollado, más oscuro entre vuelta y vuelta
-const HRR=.00029,HPS=.00060; // radio del hilo y distancia entre dos vueltas del eje
+const HRR=.00029,HPS=.00060,UMA=.11; // radio del hilo y distancia entre dos vueltas del eje
 function hiloT(o={}){const r=HRR,u={uPxH:{value:.001},uLg:{value:1}},m=new THREE.MeshStandardMaterial({color:lin(o.c||'#7b756c'),roughness:.68,metalness:.04,envMapIntensity:.92,transparent:!o.vuelta});m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader='uniform float uPxH,uLg;varying float vAl;varying vec2 vTw;\n'+s.vertexShader.replace('#include <project_vertex>','vTw=vec2(uv.x,uv.y*uLg);vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);vAl=1.;'+(o.vuelta?'':'{float R='+r.toFixed(6)+',q=projectionMatrix[3][3]>.5?R:max(R,uPxH*-mvPosition.z);vAl=min(1.,R/q*1.15);mvPosition.xyz+=normalize(normalMatrix*normal)*(q-R);}')+'gl_Position=projectionMatrix*mvPosition;');
   s.fragmentShader='varying float vAl;varying vec2 vTw;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','{float px=max(fwidth(vTw.y),1e-7),w=clamp((.00042/px-.8)/1.4,0.,1.),q=fract(vTw.x*3.-vTw.y/.00200)*2.-1.,h=sqrt(max(0.,1.-q*q*.94));diffuseColor.rgb*=mix(1.,.40+.82*h,w);'+(o.vuelta?'float a=.5+.5*cos(6.28318*vTw.x);diffuseColor.rgb*=.26+.74*a*a;':'')+'}').replace('#include <dithering_fragment>','gl_FragColor.a*=vAl;')};m.userData.u=u;m.onBeforeRender=()=>{};HILOS.push(u);return m}
@@ -85,11 +85,12 @@ function hiloT(o={}){const r=HRR,u={uPxH:{value:.001},uLg:{value:1}},m=new THREE
 function vueltasM(par,r,lado,x0,n,mt){const q=18,k=5,m=Math.ceil(n*q)+1,R=r+HRR,P=new Float32Array(3*m*(k+1)),N=new Float32Array(3*m*(k+1)),U=new Float32Array(2*m*(k+1)),I=[],J=[],K=[],t=HPS/(2*Math.PI),l=Math.hypot(t,R);
  for(let i=0;i<m;i++){const a=i/q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),x=lado*(x0+t*a),T=[lado*t/l,R*c/l,-R*s/l],n0=[0,s,c],b=[T[1]*n0[2]-T[2]*n0[1],T[2]*n0[0]-T[0]*n0[2],T[0]*n0[1]-T[1]*n0[0]];for(let j=0;j<=k;j++){const f=j/k*2*Math.PI,C=Math.cos(f),D=Math.sin(f),o=i*(k+1)+j;for(let e=0;e<3;e++){const w=C*n0[e]+D*b[e];N[3*o+e]=w;P[3*o+e]=[x,R*s,R*c][e]+HRR*w}U[2*o]=j/k;U[2*o+1]=a*l}}
  for(let i=0;i<m-1;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+1,c=a+k+1,d=c+1;I.push(a,b,c,b,d,c)}
- // de lejos: la mitad de anillos y tres lados; de muy lejos, un manguito liso con un anillo por vuelta (el lado de fuera del hilo)
+ // de lejos: la mitad de anillos y tres lados; de muy lejos, un manguito liso, por el lado de fuera del hilo, con el color medio de las vueltas (uv.x = UMA). Sus caras miran hacia fuera a los dos lados de la rueda: hasta el 27 dic 2026 las de un lado miraban hacia dentro, y el hilo enrollado desaparecía al alejarse
  for(let i=0;i+2<m;i+=2)for(const [j0,j1] of[[0,1],[1,k-1],[k-1,k]]){const a=i*(k+1)+j0,b=i*(k+1)+j1,c=(i+2)*(k+1)+j0,d=(i+2)*(k+1)+j1;J.push(a,b,c,b,d,c)}
- for(let i=0;i+q<m;i+=3){const a=i*(k+1),b=(i+3)*(k+1),c=(i+q)*(k+1),d=Math.min(i+q+3,m-1)*(k+1);K.push(a,b,c,b,d,c)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array([...I,...J,...K]),1));g.computeBoundingSphere();
- const L=[[0,I.length,6*k*q],[I.length,J.length,9*q],[I.length+J.length,K.length,2*q]],me=new THREE.Mesh(g,mt),w=V3();let v=n;par.add(me);
+ const M0=m*(k+1),W=A=>{const z=A.length/M0,o=new Float32Array(A.length+z*m);o.set(A);for(let i=0;i<m;i++)for(let e=0;e<z;e++)o[A.length+z*i+e]=A[z*i*(k+1)+e];return o},P2=W(P),N2=W(N),U2=W(U);for(let i=0;i<m;i++)U2[2*(M0+i)]=UMA;
+ for(let i=0;i+q+1<m;i++){const a=M0+i,b=a+1,c=a+q,d=c+1;if(lado>0)K.push(a,c,b,b,c,d);else K.push(a,b,c,b,d,c)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P2,3));g.setAttribute('normal',new THREE.BufferAttribute(N2,3));g.setAttribute('uv',new THREE.BufferAttribute(U2,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array([...I,...J,...K]),1));g.computeBoundingSphere();
+ const L=[[0,I.length,6*k*q],[I.length,J.length,9*q],[I.length+J.length,K.length,6*q]],me=new THREE.Mesh(g,mt),w=V3();let v=n;par.add(me);
  // cuántas vueltas se dibujan y con cuánto detalle, según lo que mide un píxel en cada vista
  me.onBeforeRender=(R_,s,cam)=>{let p=LODV.o;if(!cam.isOrthographicCamera)p=w.setFromMatrixPosition(me.matrixWorld).distanceTo(cam.position)*LODV.a;const e=L[p<.00022?0:p<.00042?1:2];let c=Math.round(v*e[2]/3)*3;if(e===L[2])c=Math.round((v-1)*e[2]/6)*6;g.setDrawRange(e[0],Math.max(0,Math.min(e[1],c)))};
  return {m:me,pon(x,s=1){v=Math.max(0,x);me.visible=v>.02;me.scale.y=s}}}

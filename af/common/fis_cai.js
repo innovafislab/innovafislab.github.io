@@ -1,11 +1,12 @@
-/* ================= caída libre: columna de aluminio con su regla, base de chapa, plataformas de contacto y del electroimán, abrazadera y cronómetro de mesa ================= */
+/* ================= caída libre: columna de aluminio con su regla, base de chapa, plataformas de contacto y del electroimán, con sus tornillos, y cronómetro de mesa ================= */
 // De las fotos del 20 de febrero de 2023 y del 7 de octubre de 2019 (01_Fisica/Caida_libre). Las medidas salen de ellas, con la cámara ajustada a la propia regla; la altura total, la bola y la trasera del cronómetro, del manual. Sin marcas y con los rótulos en español. Medidas en mm
 MF.cha=mat('#232326',.50,.08,{grain:.000028,gs:.022,cloud:.24,scr:.46,wear:.55,wcol:'#77777a',dust:.05,id:'cha'});        // chapa pintada de negro satinado
 MF.abz=mat('#1e5492',.50,0,{grain:.000022,gs:.020,cloud:.18,scr:.32,wear:.30,wcol:'#5b84b0',dust:.03,id:'abz'});          // plástico azul de las plataformas
 MF.elz=mat('#1e4f88',.62,0,{grain:.000040,gs:.024,cloud:.16,scr:.20,dust:.03,id:'elz'});                                  // carcasa del electroimán, más mate
 MF.acv=mat('#12703a',.13,0,{grain:.000003,gs:.03,cloud:.10,scr:.40,dust:.03,id:'acv'});                                   // metacrilato verde
 MF.acb=mat('#9fb233',.34,0,{grain:.000006,gs:.02,cloud:.20,id:'acb'});                                                    // su canto, más claro
-MF.znc=mat('#b6b7b8',.27,.94,{grain:.000010,gs:.012,cloud:.46,scr:.46,dust:.04,id:'znc'});MF.pal=mat('#b0b2b4',.20,.96,{grain:.000026,gs:.010,cloud:.40,scr:.34,dust:.03,id:'pal'});                                // acero cincado
+MF.znc=mat('#b6b7b8',.27,.94,{grain:.000010,gs:.012,cloud:.46,scr:.46,dust:.04,id:'znc'});                                        // acero cincado
+MF.tor=mat('#1b1c1f',.47,0,{grain:.000016,gs:.014,cloud:.26,scr:.34,wear:.42,wcol:'#5e6064',dust:.07,id:'tor'});             // plástico negro de los tornillos
 MF.dom=mat('#d3d3cf',.40,.85,{grain:.000130,gs:.034,cloud:.18,dust:.03,id:'dom'});                                        // tapa de aluminio
 MF.crj=mat('#434740',.50,.20,{grain:.000010,gs:.014,cloud:.16,scr:.26,dust:.04,id:'crj'});                                // caja del cronómetro, aluminio pintado de gris verdoso
 MF.crm=mat('#1d1d1f',.36,0,{grain:.000016,gs:.024,cloud:.20,scr:.30,wear:.28,wcol:'#5a5a5c',dust:.04,id:'crm'});          // sus dos costados de plástico
@@ -35,11 +36,12 @@ function baseC(B){B.add(G_BCH(),MF.cha);const m=MX(-.0600,.01094,.0499,-1.1363);
 /* ----- plataforma: la misma pieza de plástico abajo y arriba. Origen: el eje de la columna y su borde de abajo, el más bajo ----- */
 // Por la derecha, el borde de abajo queda 4 mm más alto: es la otra referencia, para la bola pequeña. am: 1, la de arriba, hueca por debajo
 // La pieza se corre 1,5 mm a la izquierda (dx): es lo que da la media de las dos fotos
-const PLd=-1.5,PX=(x0,x1,x2,x3)=>[x0,x1,x2,x3].map(x=>x+PLd),HCOL=()=>hueco([[-20.32,-20.32],[-20.32,20.32],[20.32,20.32],[20.32,-20.32]]),HCAM=()=>hueco(redon([[-73.8,-21.4],[-73.8,21.4],[-24.6,21.4],[-24.6,-21.4]],2,3));
+// ABT: por la derecha, el hueco de la columna se abre a los dos lados del taco central (HTUE), en el que va metida la tuerca del tornillo
+const ABT=[[20.32,18.8],[26.3,7.2],[20.32,7.2],[20.32,-7.2],[26.3,-7.2],[20.32,-18.8]],PLd=-1.5,PX=(x0,x1,x2,x3)=>[x0,x1,x2,x3].map(x=>x+PLd),HCOL=()=>hueco(redon([[-20.32,-20.32],[-20.32,20.32],[20.32,20.32],...ABT,[20.32,-20.32]],.35,2)),HTUE=()=>hueco([[22.6,-5.2],[22.6,5.2],[27.7,5.2],[27.7,-5.2]]),HCAM=()=>hueco(redon([[-73.8,-21.4],[-73.8,21.4],[-24.6,21.4],[-24.6,-21.4]],2,3));
 function platC(B,am){const u=MX(0,0,0,-Math.PI/2),f=(P,y0,y1,L=[],b=.0004)=>B.add(placaR(redon(P,.4,3),mm(y1-y0),b,L.map(q=>q()),2,.0085),MF.abz,mul(MX(0,mm(y0),0),u)),g=.02,c=20.32,[a,e,v,w]=PX(-76.4,3.5,22,31.5);
- f([[a,24,.8],[a,-24,.8],[v,-24,1.2],[w,-6,3],[w,6,3],[v,24,1.2]],4,16.5,am?[HCOL,HCAM]:[HCOL]);
+ f([[a,24,.8],[a,-24,.8],[v,-24,1.2],[w,-6,3],[w,6,3],[v,24,1.2]],4,16.5,am?[HCOL,HCAM,HTUE]:[HCOL,HTUE]);
  // por donde pasa la columna, la parte de abajo queda abierta a la derecha, y la de arriba, a la izquierda
- f([[a+g,24-g,.8],[a+g,-24+g,.8],[e,-24+g,.3],[e,-c,.2],[-c,-c,.2],[-c,c,.2],[e,c,.2],[e,24-g,.3]],0,9,am?[HCAM]:[]);f([[-c,24-g,.2],[-c,c,.2],[c,c,.2],[c,-c,.2],[-c,-c,.2],[-c,-24+g,.2],[v-g,-24+g,1.2],[w-g,-6,3],[w-g,6,3],[v-g,24-g,1.2]],10,18);
+ f([[a+g,24-g,.8],[a+g,-24+g,.8],[e,-24+g,.3],[e,-c,.2],[-c,-c,.2],[-c,c,.2],[e,c,.2],[e,24-g,.3]],0,9,am?[HCAM]:[]);f([[-c,24-g,.2],[-c,c,.2],[c,c,.2],...ABT.map(q=>[...q,.35]),[c,-c,.2],[-c,-c,.2],[-c,-24+g,.2],[v-g,-24+g,1.2],[w-g,-6,3],[w-g,6,3],[v-g,24-g,1.2]],10,18,[HTUE]);torNe(B);
  // tapa verde de metacrilato, encajada a la izquierda; el canto se ve más claro
  const ag=am?[()=>hoyo(CAI.xe,0,11.6,40)]:[],q=-20.6;if(am)f([[a+2.2,21.8,2],[a+2.2,-21.8,2],[-23.4,-21.8,2],[-23.4,21.8,2]],13.6,16.4,ag);
  B.add(placaR(redon([[a,24,.8],[a,-24,.8],[q,-24,.2],[q,24,.2]],.4,2),.0015,.00012,ag.map(o=>o()),1,.0085),MF.acv,mul(MX(0,.0165,0),u));
@@ -60,13 +62,12 @@ const rcaC=(B,m,mt=ME_N,do_=1.0)=>{const n=[[0,.0100],[.0048,.0100],[.0050,.0106
  for(let i=0;i<5;i++){const r=.0043-i*.00027;B.add(lathe([[.0020,-.0010],[r-.0003,-.0010],[r,-.0006],[r,.0006],[r-.0003,.0010],[.0020,.0010]],.00025,26),mt,mul(m,at(.07+i*.21),MX(0,0,0,.10*(i%2?1:-1))))}
  const e=mul(m,at(1));return {p:V3().setFromMatrixPosition(e),d:V3(0,1,0).transformDirection(e)}};
 
-/* ----- abrazadera: pletina de acero cincado en U que rodea la columna, con su tornillo de palomilla. Debajo de la plataforma, en sus mismas coordenadas ----- */
-function abraC(B){const u=MX(0,0,0,-Math.PI/2),P=[[0,-30.2,.6],[45.5,-30.2,9],[45.5,24.4,9],[-6,24.4,.6],[-6,20.3,.6],[41.3,20.3,5.2],[41.3,-26,5.2],[0,-26,.6]];
- B.add(placaR(redon(P,.6,6),.0117,.0008,[],2,.0085),MF.znc,mul(MX(0,-.0125,0),u)).add(rbox(.0240,.0060,.0040,.0006,.008),MF.znc,MX(.0130,.0009,-.02235)); // por detrás, la pletina sube y sujeta la plataforma
- const m=mul(MX(.0080,-.0073,0),AZ);B.add(rosca(.0024,.0030,.0192,.0372,.0010,{n:26,q:5}),MF.znc,m).add(lathe([[0,.01645],[.0085,.01645],[.0085,.0186],[.0050,.0198],[0,.0198]],.0004,44),MF.znc,m).add(ring(.0031,.0043,.0301,.0309,.0003,30),MF.znc,m);
- // palomilla de fundición: cuello y barra, más gruesa en el centro, con las puntas redondas
- const n=[];for(let i=0;i<=24;i++){const t=-1+i/12,u=Math.abs(t),r=.00405+.00070*Math.exp(-Math.pow(u/.26,2))-.00045*Math.exp(-Math.pow((u-.42)/.17,2));n.push([Math.max(0,r*Math.pow(Math.max(0,1-Math.pow(u,3.4)),.5)),t*.0166])}
- B.add(lathe([[0,.0366],[.0033,.0366],[.0035,.0480],[.0046,.0520],[.0050,.0560],[0,.0560]],.0014,34,{fs:4}),MF.pal,m).add(lathe(n,.0004,40,{fs:2,cell:.003}),MF.pal,mul(MX(.0080,-.0073,.0560),MX(0,0,0,0,0,Math.PI/2-.22)));return B}
+/* ----- tornillo que sujeta la plataforma: de plástico negro, para apretarlo con los dedos; ancho y delgado, con el canto estriado. Atraviesa el plástico azul por el centro del extremo de la derecha, se enrosca en una tuerca metida en él y aprieta contra la ranura de la columna. Lo llevan las dos plataformas -----
+   Lo pidió el profesor el 27 dic 2026: la abrazadera de acero con palomilla, que salía en la foto de 2019, no es la que tenemos. La forma, también de la foto del recambio del fabricante */
+function torNe(B){const m=mul(MX(0,.0110,0),MX(0,0,0,0,0,-Math.PI/2)),a=.0322; // a: dónde empieza la cabeza; de ahí al plástico se ve la rosca
+ B.add(rosca(.00245,.0030,.0202,a+.0010,.0010,{n:30,q:6}),MF.tor,m);
+ B.add(lathe([[0,a],[.0052,a],[.0052,a+.0014],[.0100,a+.0014],[.0112,a+.0022],[.0112,a+.0072],[.0101,a+.0082],[.0086,a+.0082],[.0080,a+.0074],[.0040,a+.0072],[0,a+.0072]],.00045,216,{fs:3,mod:KN(54,.052),r0:.0106}),MF.tor,m);
+ B.add(placaR(redon([0,1,2,3,4,5].map(k=>[5.774*Math.cos((30+60*k)*Math.PI/180),5.774*Math.sin((30+60*k)*Math.PI/180)]),.25,2),.0048,.00035,[hoyo(0,0,2.7,28)],1,.0085),MF.znc,MX(.02275,.0110,0,0,Math.PI/2));return B}
 
 /* ----- clavija apilable de 4 mm, con el cable por un lado. m: la hembrilla, con z hacia fuera; el cable sale por −y. CLS: de dónde sale ----- */
 const CLS=[0,-.0122,.0324],G_CLS=lathe([[0,.0014],[.0036,.0014],[.0046,.0024],[.0047,.0330],[.0041,.0342],[.0022,.0342],[.0022,.0300]],.0005,96,{mod:KN(26,.030),r0:.0046,cell:.006,fs:2});
