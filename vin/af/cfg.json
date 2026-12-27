@@ -19,7 +19,8 @@
    170,
    2780
   ],
-  "corner": "TC"
+  "corner": "TC",
+  "desenf": 2
  },
  "amp-con": {
   "file": "app-amp-condensador.html",
@@ -85,7 +86,8 @@
    250,
    2720
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "amp-esp": {
   "file": "app-amp-carga-especifica.html",
@@ -151,7 +153,8 @@
    140,
    2350
   ],
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "rot": {
   "file": "app-flu-liquido-rotacion.html",
@@ -173,7 +176,8 @@
    2792
   ],
   "eq": "c <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">−</tspan>ω<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan>a<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">/6</tspan>g",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "vac": {
   "file": "app-flu-vaciado-deposito.html",
@@ -195,7 +199,8 @@
    2792
   ],
   "eq": "v <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">√(</tspan><tspan font-family=\"KaTeX_Main\">2</tspan>α g y<tspan font-family=\"KaTeX_Main\">)</tspan>",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "vis": {
   "file": "app-flu-viscosidad-agua.html",
@@ -217,7 +222,8 @@
    2792
   ],
   "eq": "Q <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> πr<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">4</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">Δ</tspan>p<tspan font-family=\"KaTeX_Main\">/8</tspan>μl",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "dar": {
   "file": "app-flu-darcy-weisbach.html",
@@ -239,7 +245,8 @@
    2792
   ],
   "eq": "h<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> f L u<tspan dy=\"-5.3\" dx=\"0.6\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">2</tspan></tspan><tspan dy=\"5.3\"> </tspan><tspan font-family=\"KaTeX_Main\">/2</tspan>gD",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "arq": {
   "file": "app-flu-arquimedes.html",
@@ -261,7 +268,8 @@
    2792
   ],
   "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> w <tspan font-family=\"KaTeX_Main\">−</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">f</tspan><tspan dy=\"-3.4\"> </tspan>g V",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "ten": {
   "file": "app-flu-tension-superficial.html",
@@ -283,7 +291,8 @@
    2792
   ],
   "eq": "F <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">4</tspan>π R σ",
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "den": {
   "file": "app-flu-densidad-temperatura.html",
@@ -305,7 +314,8 @@
    2792
   ],
   "eq": "ρ <tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> ρ<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">[1 −</tspan> α<tspan font-family=\"KaTeX_Main\">(</tspan>T <tspan font-family=\"KaTeX_Main\">−</tspan> T<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\"><tspan font-family=\"KaTeX_Main\">0</tspan></tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">)]</tspan>",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "mod": {
   "file": "app-flu-modos-normales.html",
@@ -327,7 +337,8 @@
    2792
   ],
   "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">n</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">(</tspan>n<tspan font-family=\"KaTeX_Main\">/2</tspan>L<tspan font-family=\"KaTeX_Main\">) √(</tspan>T<tspan font-family=\"KaTeX_Main\">/</tspan>μ<tspan font-family=\"KaTeX_Main\">)</tspan>",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "vib": {
   "file": "app-flu-vibracion-cuerdas.html",
@@ -371,7 +382,8 @@
    2792
   ],
   "eq": "f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\">b</tspan><tspan dy=\"-3.4\"> </tspan><tspan class=\"eqs\" font-family=\"KaTeX_Main\">=</tspan> <tspan font-family=\"KaTeX_Main\">|</tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">1</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">− </tspan>f<tspan dy=\"3.4\" dx=\"0.3\" font-size=\"10.1\" font-family=\"KaTeX_Main\">2</tspan><tspan dy=\"-3.4\"> </tspan><tspan font-family=\"KaTeX_Main\">|</tspan>",
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "cua-ger": {
   "file": "app-cua-banda-germanio.html",
@@ -478,7 +490,8 @@
    138,
    2740
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "mec-ste": {
   "file": "app-mec-steiner.html",
@@ -580,7 +593,8 @@
    170,
    2320
   ],
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "cua-fra": {
   "file": "app-cua-franck-hertz.html",
@@ -623,7 +637,8 @@
    50,
    138,
    2740
-  ]
+  ],
+  "desenf": 2
  },
  "tfe-stirling": {
   "file": "app-tfe-motor-stirling.html",
@@ -687,7 +702,8 @@
    110,
    142,
    2560
-  ]
+  ],
+  "desenf": 2
  },
  "cir-rc-emo": {
   "file": "app-cir-rc.html?lab=electromagnetismo",
@@ -754,7 +770,7 @@
    2764
   ],
   "corner": "TR",
-  "desenf": 4
+  "desenf": 2
  },
  "cir-osc": {
   "file": "app-cir-osciloscopio.html",
@@ -819,7 +835,8 @@
    190,
    2560
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "cir-the": {
   "file": "app-cir-thevenin.html",
@@ -1082,7 +1099,8 @@
    150,
    2764
   ],
-  "corner": "BL"
+  "corner": "BL",
+  "desenf": 2
  },
  "fai-pen": {
   "file": "app-fai-pendulo-simple.html",
@@ -1172,7 +1190,7 @@
    2764
   ],
   "corner": "TL",
-  "desenf": 4
+  "desenf": 2
  },
  "met-con": {
   "file": "app-met-conveccion.html",
@@ -1194,7 +1212,8 @@
    190,
    2560
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "met-idf": {
   "file": "app-met-curvas-idf.html",
@@ -1238,7 +1257,7 @@
    150,
    2764
   ],
-  "desenf": 4
+  "desenf": 2
  },
  "met-ear": {
   "file": "app-met-earth.html",
@@ -1303,7 +1322,8 @@
    190,
    2560
   ],
-  "corner": "TR"
+  "corner": "TR",
+  "desenf": 2
  },
  "fis-new": {
   "file": "simulador-newton.html",
@@ -1325,7 +1345,8 @@
    150,
    2764
   ],
-  "corner": "TL"
+  "corner": "TL",
+  "desenf": 2
  },
  "met-cuaderno": {
   "file": "_met-cuaderno.html",

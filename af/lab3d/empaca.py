@@ -1,7 +1,7 @@
 # empaca.py [carpeta] : de lo que deja hornea.py (luz.npy, luz2.npy, trozos.json) al archivo que lleva la página, common/lab3d_d.js: la imagen, ya con los colores de la pantalla (webp), y las caras de la versión ligera
-# EX: exposición; CAL: calidad del webp; NI: cuánto se avivan los bordes. Con el mismo python que hornea.py
+# EX: exposición; CAL: calidad del webp; NI: cuánto se avivan los bordes; LUZ: cuánto se aclaran los tonos medios (0, nada). Con el mismo python que hornea.py
 import sys,os,json,base64,ctypes as Ct,glob
-A=sys.argv[1:];SAL=A[0] if A else '/home/claude/w/l3d';EX=float(os.environ.get('EX','1'));CAL=int(os.environ.get('CAL','78'));NI=float(os.environ.get('NI','.35'));DST=os.environ.get('DST')
+A=sys.argv[1:];SAL=A[0] if A else '/home/claude/w/l3d';EX=float(os.environ.get('EX','1'));CAL=int(os.environ.get('CAL','78'));NI=float(os.environ.get('NI','.35'));LUZ=float(os.environ.get('LUZ','.7'));DST=os.environ.get('DST')
 AQ=os.path.dirname(os.path.abspath(__file__));sys.argv=['x'];exec(compile(open(AQ+'/modelo.py',encoding='utf8').read(),'modelo.py','exec'),globals())
 import numpy as np,cv2
 J=json.load(open(SAL+'/trozos.json'));AN,ALT=J['an'],J['al'];MG=3
@@ -20,6 +20,8 @@ def ton(c,ex=.90,sat=1.10,con=.20):
     c=c*ex/.6;M=np.array([[.59719,.35458,.04823],[.07600,.90834,.01566],[.02840,.13383,.83777]]);c=c@M.T;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);M=np.array([[1.60475,-.53108,-.07367],[-.10208,1.10813,-.00605],[-.00327,-.07276,1.07602]]);c=np.clip(c@M.T,0,1);l=(c@np.array([.2126,.7152,.0722]))[...,None];c=np.maximum(l+(c-l)*sat,0);c=np.minimum(1.055*np.power(np.maximum(c,1e-9),.41667)-.055,1);c=np.maximum(c,0);return c+(c*c*(3-2*c)-c)*con
 c=np.maximum(a,0)*1.28*EX;l=c.min(2);t=np.clip((l-1.2)/.4,0,1);s=ton(c*(1+3*(t*t*(3-2*t)))[...,None]*1.02).astype(np.float32)
 s=np.clip(s+NI*(s-cv2.GaussianBlur(s,(0,0),1.0)),0,1)
+# luz de relleno: los frentes de los muebles y el suelo, más claros, sin quemar las paredes, que es lo que se ve detrás en las prácticas que miran hacia abajo. Los tableros azules, no: van a juego con el de la práctica
+z=np.clip((s[...,2]-s[...,0]-.03)/.09,0,1)[...,None];s=s+(1-z)*LUZ*s*(1-s)*(1-s**3)
 # alrededor de cada trozo, su propio borde, para que al reducir la imagen no se cuele el negro ni lo de al lado
 R=[tuple(p) for p in J['p']]+[tuple(J['f2'])];m=np.zeros(s.shape[:2],bool);z=np.full_like(s,.5)
 for x,y,w,h in R:
