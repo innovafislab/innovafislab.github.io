@@ -208,58 +208,48 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir la aceleración de la gravedad <i>g</i> con un líquido que gira. Cuando la celda da vueltas, el agua se hunde en el centro y sube por los lados: su superficie toma la forma de una parábola. Cuanto más deprisa gira, más baja el centro, y de esa relación sale <i>g</i>.</p>
+<p>Medir la aceleración de la gravedad <i>g</i> con la superficie de un líquido que gira.</p>
 <h2>Fundamento</h2>
-<p>Vista desde la celda, cada porción de agua de la superficie está en equilibrio bajo tres fuerzas: su peso, la fuerza centrífuga y la fuerza <i>R</i> del resto del líquido, que es perpendicular a la superficie. La forma que cumple esa condición en todos los puntos es</p>
-<div class="eq" data-tex="y=\dfrac{\omega^{2}}{2g}\left(x^{2}-\dfrac{a^{2}}{3}\right)" aria-label="y igual a omega al cuadrado partido por dos g, por x al cuadrado menos a al cuadrado partido por tres"><i>y</i> = (<i>ω</i>²/2<i>g</i>)(<i>x</i>² − <i>a</i>²/3)</div>
-<p>donde <i>ω</i> es la velocidad angular, <i>a</i> es la mitad de la anchura interior de la celda e <i>y</i> se mide desde la superficie del agua en reposo. El punto más bajo está en el eje, a la altura</p>
+<p>Al girar con velocidad angular <i>ω</i>, la superficie del agua toma la forma de una parábola. Respecto de la superficie en reposo, su punto más bajo queda a una altura</p>
 <div class="eq" data-tex="c=-\dfrac{1}{6}\,\dfrac{\omega^{2}a^{2}}{g}" aria-label="c igual a menos un sexto de omega al cuadrado por a al cuadrado partido por g"><i>c</i> = −<i>ω</i>²<i>a</i>²/(6<i>g</i>)</div>
+<p>donde <i>a</i> es la mitad de la anchura interior de la celda.</p>
 <h2>Qué hacer</h2>
-<p>Todo está montado y la celda ya gira. La mueve el motor, con la correa, y su velocidad se cambia con la tensión de la fuente: con el deslizador «Tensión» o girando el mando V del aparato. El agua lleva un poco de colorante azul para que se vea bien.</p>
-<p><b>La anchura de la celda.</b> Pulsa «Medir 2<i>a</i>». El motor se desconecta, la celda se para y la regla se apoya encima de ella. Muévela arrastrándola, o con «Regla», y lee la posición de los dos bordes interiores, que se ven bajo las divisiones; acerca la vista a cada uno para leerlo mejor. La diferencia entre las dos lecturas es 2<i>a</i>. Pulsa «Ver la rotación» y la celda vuelve a girar.</p>
-<p><b>El punto más bajo.</b> Pulsa «Medir <i>c</i>». La vista se pone delante de la celda, que se ve parada, como en una foto, aunque sigue girando. La línea horizontal marca la superficie del agua en reposo. La escala roja da la altura sobre el fondo, en centímetros, y la línea está en 10. Por tanto, <i>c</i> = 0 en la línea y <i>c</i> = −0,01&nbsp;m en la marca 9. Cambia la tensión hasta que el punto más bajo del agua llegue a esa marca y espera a que el agua se calme. Para volver al montaje, pulsa «Ver la rotación».</p>
-<p>Las tres parábolas negras son la forma de la superficie para tres velocidades: <i>ω</i>₀, 1,5&nbsp;<i>ω</i>₀ y 2&nbsp;<i>ω</i>₀. La tabla roja es la ecuación de <i>c</i> medida desde el fondo, con la letra <i>b</i> en lugar de <i>a</i>.</p>
-<p><b>El tiempo de 100 vueltas.</b> Pulsa «Contar vueltas». La barrera se pone a cero y el cronómetro arranca en cuanto pasa la tira roja y blanca pegada al canto de la celda; desde entonces, la barrera suma una vuelta cada vez que la tira corta su haz de luz. Cuando marque 100, pulsa «Parar»: los dos números se quedan fijos. Si te pasas, usa como <i>N</i> las vueltas que marque la barrera. Mide el tiempo tres veces.</p>
-<p>Haz lo mismo con las marcas 8, 7… hasta 1, es decir, hasta <i>c</i> = −0,09&nbsp;m. Las marcas 8 y 2 son círculos.</p>
-<p><b>Resultado.</b> Calcula <i>ω</i> y <i>ω</i>² con cada tiempo medio. Representa <i>c</i> frente a <i>ω</i>² y ajusta la recta <i>c</i> = <i>mω</i>² + <i>n</i>. Con el ajuste, obtén <i>g</i> y su error.</p>
-<h2>Tabla <small class="rw">(rellenar en la ficha)</small></h2>
-<table><tr><th><i>c</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>N</sub> ± <i>ε</i> (s), tres veces</th><th><i>t̄</i><sub>N</sub> ± <i>ε</i> (s)</th><th><i>ω</i> ± <i>ε</i> (rad/s)</th><th><i>ω</i>² ± <i>ε</i> (rad²/s²)</th></tr><tr><td>−0,01</td><td></td><td></td><td></td><td></td></tr><tr><td>−0,02</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>−0,09</td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>Celda.</b> Pulsa «Medir 2<i>a</i>» y lee en la regla la posición de sus dos bordes interiores.</p>
+<p><b>Punto más bajo.</b> Pulsa «Medir <i>c</i>». La superficie en reposo está en la marca 10 de la escala roja, en centímetros, así que la marca 9 es <i>c</i>&nbsp;=&nbsp;−0,01&nbsp;m. Cambia «Tensión» hasta que el punto más bajo llegue a la marca y espera a que el agua se calme.</p>
+<p><b>Velocidad.</b> Pulsa «Contar vueltas»: el cronómetro arranca solo. Pulsa «Parar» a las <i>N</i>&nbsp;=&nbsp;100 vueltas y anota el tiempo <i>t</i><sub>N</sub>. Hazlo tres veces y calcula la media <i>t̄</i><sub>N</sub>.</p>
+<p>Repítelo con las marcas 8, 7… hasta la 1.</p>
+<p><b>Resultado.</b> Calcula <i>ω</i> y <i>ω</i>². Representa <i>c</i> frente a <i>ω</i>², ajusta la recta <i>c</i>&nbsp;=&nbsp;<i>mω</i>²&nbsp;+&nbsp;<i>n</i> y obtén <i>g</i> con su error.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>c</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>N</sub> ± <i>ε</i> (s), 3&nbsp;veces</th><th><i>t̄</i><sub>N</sub> ± <i>ε</i> (s)</th><th><i>ω</i> ± <i>ε</i> (rad/s)</th><th><i>ω</i>² ± <i>ε</i> (rad²/s²)</th></tr><tr><td>−0,01</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>−0,09</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>El punto más bajo se lleva a ojo hasta una marca de la escala roja. Al hacerlo te puedes equivocar en 1&nbsp;mm: ese es el error de <i>c</i>.</p>
-<p>2<i>a</i> se lee en la regla. Cada borde se sitúa con un error de 1&nbsp;mm.</p>
-<p><i>t</i><sub>N</sub> se lee en el cronómetro, que aprecia 0,01&nbsp;s. Pero lo paras tú, y tardas en reaccionar una o dos décimas: ese es el error de cada medida, mucho mayor que la última cifra.</p>
-<p><i>N</i> la cuenta la barrera de luz y no tiene error.</p>
+<p>El error de <i>c</i> y el de cada lectura de la regla son 1&nbsp;mm.</p>
+<p>El error de cada tiempo es de una o dos décimas de segundo, porque el cronómetro lo paras tú. Si te pasas de 100 vueltas, usa las que marque el contador.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. El altavoz quita o pone el sonido. En la fuente, el mando V se gira arrastrándolo; el mando A pone un tope a la corriente, y si es menos de lo que pide el motor se enciende el piloto rojo y la celda gira más despacio. El interruptor está detrás. En la barrera, el pulsador blanco pone el contador a cero y el conmutador elige entre contar las vueltas o medir un tiempo: lo que tarda en pasar la tira, una vuelta o dos. El botón naranja dibuja las tres fuerzas en varios puntos del agua: el peso, en azul; la centrífuga, en naranja; y <i>R</i>, en verde. En el montaje muestra además la superficie completa que barre el agua al girar, un paraboloide.</p>
-<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en la práctica. En el móvil, el primer toque la explica y el segundo la usa.</p>
-<p class="note">Gemelo de la práctica: la superficie del agua, el motor y la barrera de luz siguen las ecuaciones del montaje real, con sus pequeñas variaciones; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>«Ver la rotación» vuelve al montaje.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the acceleration of gravity <i>g</i> with a rotating liquid. When the cell spins, the water sinks at the centre and climbs at the sides: its surface takes the shape of a parabola. The faster it spins, the lower the centre goes, and <i>g</i> comes from that relation.</p>
+<p>To measure the acceleration due to gravity <i>g</i> with the surface of a rotating liquid.</p>
 <h2>Theory</h2>
-<p>Seen from the cell, each portion of water at the surface is in equilibrium under three forces: its weight, the centrifugal force and the force <i>R</i> of the rest of the liquid, which is perpendicular to the surface. The shape that satisfies that condition at every point is</p>
-<div class="eq" data-tex="y=\dfrac{\omega^{2}}{2g}\left(x^{2}-\dfrac{a^{2}}{3}\right)" aria-label="y equals omega squared over two g, times x squared minus a squared over three"><i>y</i> = (<i>ω</i>²/2<i>g</i>)(<i>x</i>² − <i>a</i>²/3)</div>
-<p>where <i>ω</i> is the angular velocity, <i>a</i> is half the inner width of the cell and <i>y</i> is measured from the surface of the water at rest. The lowest point is on the axis, at the height</p>
+<p>When it turns with an angular velocity <i>ω</i>, the surface of the water takes the shape of a parabola. Relative to the surface at rest, its lowest point is at a height</p>
 <div class="eq" data-tex="c=-\dfrac{1}{6}\,\dfrac{\omega^{2}a^{2}}{g}" aria-label="c equals minus one sixth of omega squared times a squared over g"><i>c</i> = −<i>ω</i>²<i>a</i>²/(6<i>g</i>)</div>
+<p>where <i>a</i> is half the inner width of the cell.</p>
 <h2>What to do</h2>
-<p>Everything is set up and the cell is already spinning. It is driven by the motor, through the belt, and its speed is changed with the voltage of the source: with the «Voltage» slider or by turning the V knob of the instrument. The water has a little blue dye so that it can be seen clearly.</p>
-<p><b>The width of the cell.</b> Press «Measure 2<i>a</i>». The motor is switched off, the cell stops and the ruler is laid on top of it. Move it by dragging it, or with «Ruler», and read the position of the two inner edges, which can be seen under the divisions; bring the view closer to each one to read it better. The difference between the two readings is 2<i>a</i>. Press «See the rotation» and the cell spins again.</p>
-<p><b>The lowest point.</b> Press «Measure <i>c</i>». The view moves in front of the cell, which looks still, as in a photograph, although it is still spinning. The horizontal line marks the surface of the water at rest. The red scale gives the height above the bottom, in centimetres, and the line is at 10. So <i>c</i> = 0 at the line and <i>c</i> = −0.01&nbsp;m at mark 9. Change the voltage until the lowest point of the water reaches that mark and wait for the water to settle. To go back to the setup, press «See the rotation».</p>
-<p>The three black parabolas are the shape of the surface for three speeds: <i>ω</i>₀, 1.5&nbsp;<i>ω</i>₀ and 2&nbsp;<i>ω</i>₀. The red table is the equation for <i>c</i> measured from the bottom, with the letter <i>b</i> instead of <i>a</i>.</p>
-<p><b>The time of 100 turns.</b> Press «Count turns». The light barrier is reset and the stopwatch starts as soon as the red and white strip stuck to the edge of the cell goes by; from then on, the barrier adds one turn every time the strip cuts its beam of light. When it reads 100, press «Stop»: the two numbers are frozen. If you go past it, use as <i>N</i> the turns shown by the barrier. Measure the time three times.</p>
-<p>Do the same with marks 8, 7… down to 1, that is, down to <i>c</i> = −0.09&nbsp;m. Marks 8 and 2 are circles.</p>
-<p><b>Result.</b> Work out <i>ω</i> and <i>ω</i>² with each mean time. Plot <i>c</i> against <i>ω</i>² and fit the straight line <i>c</i> = <i>mω</i>² + <i>n</i>. From the fit, obtain <i>g</i> and its error.</p>
-<h2>Table <small class="rw">(fill in on the worksheet)</small></h2>
-<table><tr><th><i>c</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>N</sub> ± <i>ε</i> (s), three times</th><th><i>t̄</i><sub>N</sub> ± <i>ε</i> (s)</th><th><i>ω</i> ± <i>ε</i> (rad/s)</th><th><i>ω</i>² ± <i>ε</i> (rad²/s²)</th></tr><tr><td>−0.01</td><td></td><td></td><td></td><td></td></tr><tr><td>−0.02</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>−0.09</td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>Cell.</b> Press “Measure 2<i>a</i>” and read the position of its two inner edges on the ruler.</p>
+<p><b>Lowest point.</b> Press “Measure <i>c</i>”. The surface at rest is at mark 10 of the red scale, in centimetres, so mark 9 is <i>c</i>&nbsp;=&nbsp;−0.01&nbsp;m. Change “Voltage” until the lowest point reaches the mark and wait for the water to settle.</p>
+<p><b>Speed.</b> Press “Count turns”: the stopwatch starts by itself. Press “Stop” at <i>N</i>&nbsp;=&nbsp;100 turns and write down the time <i>t</i><sub>N</sub>. Do it three times and work out the mean <i>t̄</i><sub>N</sub>.</p>
+<p>Repeat it with marks 8, 7… down to 1.</p>
+<p><b>Result.</b> Work out <i>ω</i> and <i>ω</i>². Plot <i>c</i> against <i>ω</i>², fit the straight line <i>c</i>&nbsp;=&nbsp;<i>mω</i>²&nbsp;+&nbsp;<i>n</i> and obtain <i>g</i> with its error.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>c</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>N</sub> ± <i>ε</i> (s), 3&nbsp;times</th><th><i>t̄</i><sub>N</sub> ± <i>ε</i> (s)</th><th><i>ω</i> ± <i>ε</i> (rad/s)</th><th><i>ω</i>² ± <i>ε</i> (rad²/s²)</th></tr><tr><td>−0.01</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>−0.09</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The lowest point is taken by eye to a mark of the red scale. In doing so you may be wrong by 1&nbsp;mm: that is the error of <i>c</i>.</p>
-<p>2<i>a</i> is read on the ruler. Each edge is located with an error of 1&nbsp;mm.</p>
-<p><i>t</i><sub>N</sub> is read on the stopwatch, which resolves 0.01&nbsp;s. But you are the one who stops it, and it takes you one or two tenths of a second to react: that is the error of each measurement, much larger than the last digit.</p>
-<p><i>N</i> is counted by the light barrier and has no error.</p>
+<p>The error of <i>c</i> and that of each reading of the ruler are 1&nbsp;mm.</p>
+<p>The error of each time is one or two tenths of a second, because you stop the stopwatch yourself. If you go past 100 turns, use the ones shown by the counter.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. The loudspeaker turns the sound on or off. On the source, the V knob is turned by dragging it; the A knob sets a limit to the current, and if it is less than what the motor asks for, the red light comes on and the cell spins more slowly. The switch is at the back. On the barrier, the white push button resets the counter and the switch chooses between counting turns and measuring a time: that taken by the strip to go by, or by one turn or two. The orange button draws the three forces at several points of the water: the weight, in blue; the centrifugal force, in orange; and <i>R</i>, in green. In the setup it also shows the complete surface swept by the water as it spins, a paraboloid.</p>
-<p>With <b>«Show help»</b>, point at an instrument or at one of its parts and a box says what it is for in the experiment. On a phone, the first tap explains it and the second one uses it.</p>
-<p class="note">Twin of the experiment: the surface of the water, the motor and the light barrier follow the equations of the real setup, with their small variations; everything is at its real size · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>“See the rotation” goes back to the setup.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

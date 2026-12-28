@@ -215,76 +215,58 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir cuánta energía pierde el agua por rozamiento al recorrer una tubería lisa y obtener, para distintas velocidades, el factor de fricción de Darcy <i>f</i>. Con él se comprueba qué ecuación lo describe mejor según el número de Reynolds.</p>
+<p>Medir el factor de fricción de Darcy <i>f</i> de una tubería lisa y ver qué ecuación lo describe según el número de Reynolds.</p>
 <h2>Fundamento</h2>
-<p>El agua sube por cada tubo vertical hasta una altura que indica la presión que hay debajo. Como la tubería es horizontal y de sección constante, la velocidad <i>u</i> es la misma en toda ella, y lo que baja el agua entre el primer tubo y el último es la pérdida de carga:</p>
-<div class="eq" data-tex="h_f=h_1-h_2" aria-label="h f igual a h uno menos h dos"><i>h<sub>f</sub></i> = <i>h</i><sub>1</sub> − <i>h</i><sub>2</sub></div>
-<p>La ecuación de Darcy-Weisbach la relaciona con la velocidad:</p>
+<p>Por el rozamiento, el agua baja una altura <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub> entre el primer tubo vertical y el último:</p>
 <div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f igual a f por L u al cuadrado partido por dos g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
-<p>donde <i>L</i> es la distancia entre los dos tubos y <i>D</i>, el diámetro interior de la tubería. El régimen depende del número de Reynolds:</p>
+<p>donde <i>L</i> es la distancia entre los dos tubos, <i>D</i>, el diámetro interior de la tubería y <i>u</i>, la velocidad del agua. El número de Reynolds es</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re igual a ro u D partido por mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
-<p>Por debajo de unos 2100 es laminar, y la ley de Hagen-Poiseuille lleva a</p>
+<p>Por debajo de unos 2100, el régimen es laminar y se cumple la ley de Hagen-Poiseuille:</p>
 <div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f igual a 64 partido por Re"><i>f</i> = 64/<i>Re</i></div>
-<p>Por encima de unos 4000 es turbulento, y en una tubería lisa se cumple la ecuación de Blasius:</p>
+<p>Por encima de unos 4000, es turbulento y se cumple la ecuación de Blasius:</p>
 <div class="eq" data-tex="f=\dfrac{0{,}316}{\sqrt[4]{Re}}" aria-label="f igual a 0,316 partido por la raíz cuarta de Re"><i>f</i> = 0,316/<i>Re</i><sup>1/4</sup></div>
 <h2>Qué hacer</h2>
-<p>El agua ya está circulando: sale del depósito, recorre la tubería y cae en el fregadero.</p>
-<p><b>La tubería.</b> Pulsa «Medir <i>D</i> y <i>L</i>». El calibre mide el diámetro por dentro, con las orejas, en la boca de la salida: ábrelo con «Abertura», o arrastrando su parte móvil, hasta que las orejas topen con la pared, y lee el nonio, que el recuadro enseña ampliado. Para eso el grifo se cierra y el depósito baja a cámara rápida hasta que deja de salir agua; al acabar se vuelve a llenar. Para la distancia, la regla se acerca a los tubos: arrástrala, o usa «Regla», y lee en los dos recuadros dónde queda el centro del primer tubo y el del último.</p>
-<p><b>La altura del depósito.</b> Elige con «Nivel» la altura <i>H</i> del agua. En el laboratorio hay que regular el grifo con mucho cuidado hasta que el nivel se queda quieto; aquí el grifo se regula solo. Espera a que el nivel y las seis columnas dejen de moverse.</p>
-<p><b>Las columnas.</b> Lee <i>h</i><sub>1</sub> en el primer tubo y <i>h</i><sub>2</sub> en el último. Los recuadros de la esquina enseñan las dos de cerca, cada una junto a su escala, que tiene el cero en el eje de la tubería. Si el agua oscila un poco, toma el valor medio.</p>
-<p><b>El caudal.</b> Pulsa «Recoger agua»: el vaso, vacío, pasa bajo la salida y el cronómetro se pone en marcha. Cuando haya unos 700&nbsp;mL, pulsa «Parar» y lee el volumen <i>V</i> y el tiempo <i>t</i>. El caudal es <i>Q</i> = <i>V</i>/<i>t</i>.</p>
-<p>Repítelo con 11 alturas <i>H</i> diferentes, repartidas entre la más baja y la más alta.</p>
-<p><b>Resultado.</b> Calcula la velocidad <i>u</i> con el caudal y la sección de la tubería, después <i>Re</i> y, con la ecuación de Darcy-Weisbach, <i>f</i>. Representa <i>f</i> frente a <i>Re</i> y dibuja en la misma figura las dos ecuaciones, 64/<i>Re</i> y Blasius. Representa también ln&nbsp;<i>f</i> frente a ln&nbsp;<i>Re</i> y haz el ajuste lineal, ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>Re</i> + <i>b</i>, con los puntos que estén en el mismo régimen.</p>
+<p><b>Tubería.</b> Pulsa «Medir <i>D</i> y <i>L</i>» y mide <i>D</i> con el calibre, por dentro, y <i>L</i> con la regla.</p>
+<p><b>Una medida.</b> Elige la altura <i>H</i> del agua con «Nivel» y, cuando las columnas se paren, lee <i>h</i><sub>1</sub> y <i>h</i><sub>2</sub>. Pulsa «Recoger agua» y, cuando haya unos 700&nbsp;mL, «Parar». Lee el volumen <i>V</i> y el tiempo <i>t</i>: el caudal es <i>Q</i>&nbsp;=&nbsp;<i>V</i>/<i>t</i>.</p>
+<p>Repítela con 11 alturas <i>H</i>, repartidas entre la más baja y la más alta.</p>
+<p><b>Resultado.</b> Calcula <i>u</i>, <i>Re</i> y <i>f</i>. Representa <i>f</i> frente a <i>Re</i> junto con las dos ecuaciones. Representa después ln&nbsp;<i>f</i> frente a ln&nbsp;<i>Re</i> y ajusta una recta con los puntos del mismo régimen.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th></th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
-<table><tr><th></th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table><tr><th>&nbsp;</th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>11</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th>&nbsp;</th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>11</sub></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>μ</i> = 0,00100 ± 0,00005&nbsp;Pa·s, a 20&nbsp;°C; <i>ρ</i> = 998 ± 1&nbsp;kg/m³; <i>g</i> = 9,800 ± 0,001&nbsp;m/s².</p>
-<p><i>D</i> se lee en el calibre: su error es lo que aprecia el nonio, 0,05&nbsp;mm. Pesa mucho en el resultado, porque interviene en la velocidad y otra vez en <i>f</i>.</p>
-<p><i>L</i> es la diferencia de dos lecturas en la regla, cada una con un error de 1&nbsp;mm.</p>
-<p><i>h</i><sub>1</sub> y <i>h</i><sub>2</sub> se leen en las escalas del tablero, con una raya por milímetro: el error de cada una es 1&nbsp;mm. Con el agua baja, la pérdida de carga es de pocos milímetros y ese error es el que manda.</p>
-<p><i>V</i> se lee en el vaso, con una raya cada 20&nbsp;mL; a ojo se aprecia la mitad, 10&nbsp;mL. Cuanta más agua recojas, menos importa.</p>
-<p><i>t</i> se lee en el cronómetro, que aprecia 0,01&nbsp;s, pero poner y quitar el vaso justo a la vez que el cronómetro no sale perfecto: cuenta con una o dos décimas.</p>
+<p><i>μ</i>&nbsp;=&nbsp;0,00100&nbsp;±&nbsp;0,00005&nbsp;Pa·s, <i>ρ</i>&nbsp;=&nbsp;998&nbsp;±&nbsp;1&nbsp;kg/m³ y <i>g</i>&nbsp;=&nbsp;9,800&nbsp;±&nbsp;0,001&nbsp;m/s².</p>
+<p>El error de <i>D</i> es 0,05&nbsp;mm, lo que aprecia el nonio, y el de cada lectura de la regla y de las columnas, 1&nbsp;mm.</p>
+<p>El error de <i>V</i> es 10&nbsp;mL, media división del vaso, y el de <i>t</i>, una o dos décimas de segundo.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. El altavoz quita o pone el sonido. El mando verde del grifo también se gira arrastrándolo. Con el botón naranja se dibujan dos líneas: la naranja une lo que sube el agua en los seis tubos (la presión) y la azul le suma la energía del movimiento, <i>u</i>²/2<i>g</i>. Las dos bajan a la vez: esa bajada es la pérdida de carga.</p>
-<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en la práctica. En el móvil, el primer toque la explica y el segundo la usa.</p>
-<p class="note">Gemelo de la práctica: el agua sigue 64/<i>Re</i> en régimen laminar, Blasius en el turbulento y un paso gradual e inestable entre los dos; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure how much energy the water loses through friction as it goes along a smooth pipe and to obtain, for different speeds, the Darcy friction factor <i>f</i>. It is then checked which equation describes it best according to the Reynolds number.</p>
+<p>To measure the Darcy friction factor <i>f</i> of a smooth pipe and to see which equation describes it depending on the Reynolds number.</p>
 <h2>Theory</h2>
-<p>The water rises in each vertical tube to a height that shows the pressure below it. As the pipe is horizontal and has a constant cross-section, the speed <i>u</i> is the same all along it, and how far the water goes down between the first tube and the last one is the head loss:</p>
-<div class="eq" data-tex="h_f=h_1-h_2" aria-label="h f equals h one minus h two"><i>h<sub>f</sub></i> = <i>h</i><sub>1</sub> − <i>h</i><sub>2</sub></div>
-<p>The Darcy-Weisbach equation relates it to the speed:</p>
+<p>Because of friction, the water drops by a height <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub> between the first vertical tube and the last one:</p>
 <div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f equals f times L u squared over two g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
-<p>where <i>L</i> is the distance between the two tubes and <i>D</i>, the inner diameter of the pipe. The regime depends on the Reynolds number:</p>
+<p>where <i>L</i> is the distance between the two tubes, <i>D</i> is the inner diameter of the pipe and <i>u</i> is the speed of the water. The Reynolds number is</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re equals rho u D over mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
-<p>Below about 2100 it is laminar, and the Hagen-Poiseuille law leads to</p>
+<p>Below about 2100, the flow is laminar and follows the Hagen-Poiseuille law:</p>
 <div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f equals 64 over Re"><i>f</i> = 64/<i>Re</i></div>
-<p>Above about 4000 it is turbulent, and in a smooth pipe the Blasius equation holds:</p>
+<p>Above about 4000, it is turbulent and follows the Blasius equation:</p>
 <div class="eq" data-tex="f=\dfrac{0.316}{\sqrt[4]{Re}}" aria-label="f equals 0.316 over the fourth root of Re"><i>f</i> = 0.316/<i>Re</i><sup>1/4</sup></div>
 <h2>What to do</h2>
-<p>The water is already flowing: it leaves the tank, goes along the pipe and falls into the sink.</p>
-<p><b>The pipe.</b> Press «Measure <i>D</i> and <i>L</i>». The caliper measures the diameter from the inside, with its small jaws, at the mouth of the outlet: open it with «Opening», or by dragging its moving part, until the jaws touch the wall, and read the vernier, which the box shows enlarged. For this, the tap closes and the tank goes down in fast motion until no more water comes out; at the end it is filled again. For the distance, the ruler is brought close to the tubes: drag it, or use «Ruler», and read in the two boxes where the centre of the first tube and that of the last one are.</p>
-<p><b>The height of the tank.</b> Choose the height <i>H</i> of the water with «Level». In the laboratory the tap has to be adjusted very carefully until the level stays still; here the tap adjusts itself. Wait until the level and the six columns stop moving.</p>
-<p><b>The columns.</b> Read <i>h</i><sub>1</sub> in the first tube and <i>h</i><sub>2</sub> in the last one. The boxes in the corner show both close up, each one next to its scale, which has its zero at the axis of the pipe. If the water oscillates a little, take the mean value.</p>
-<p><b>The flow rate.</b> Press «Collect water»: the empty beaker moves under the outlet and the stopwatch starts. When there are about 700&nbsp;mL, press «Stop» and read the volume <i>V</i> and the time <i>t</i>. The flow rate is <i>Q</i> = <i>V</i>/<i>t</i>.</p>
-<p>Repeat it with 11 different heights <i>H</i>, spread between the lowest one and the highest one.</p>
-<p><b>Result.</b> Work out the speed <i>u</i> from the flow rate and the cross-section of the pipe, then <i>Re</i> and, with the Darcy-Weisbach equation, <i>f</i>. Plot <i>f</i> against <i>Re</i> and draw in the same figure the two equations, 64/<i>Re</i> and Blasius. Also plot ln&nbsp;<i>f</i> against ln&nbsp;<i>Re</i> and make the linear fit, ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>Re</i> + <i>b</i>, with the points that are in the same regime.</p>
-<h2>Tables <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th></th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
-<table><tr><th></th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>2</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<p><b>Pipe.</b> Press “Measure <i>D</i> and <i>L</i>” and measure <i>D</i> with the caliper, on the inside, and <i>L</i> with the ruler.</p>
+<p><b>One measurement.</b> Choose the height <i>H</i> of the water with “Level” and, when the columns stop, read <i>h</i><sub>1</sub> and <i>h</i><sub>2</sub>. Press “Collect water” and, when there are about 700&nbsp;mL, “Stop”. Read the volume <i>V</i> and the time <i>t</i>: the flow rate is <i>Q</i>&nbsp;=&nbsp;<i>V</i>/<i>t</i>.</p>
+<p>Repeat it with 11 heights <i>H</i>, spread between the lowest and the highest.</p>
+<p><b>Result.</b> Work out <i>u</i>, <i>Re</i> and <i>f</i>. Plot <i>f</i> against <i>Re</i> together with the two equations. Then plot ln&nbsp;<i>f</i> against ln&nbsp;<i>Re</i> and fit a straight line to the points in the same regime.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th>&nbsp;</th><th><i>h</i><sub>1</sub> ± <i>ε</i> (m)</th><th><i>h</i><sub>2</sub> ± <i>ε</i> (m)</th><th><i>h<sub>f</sub></i> ± <i>ε</i> (m)</th><th><i>V</i> ± <i>ε</i> (mL)</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Q</i> ± <i>ε</i> (m³/s)</th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>11</sub></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th>&nbsp;</th><th><i>u</i> ± <i>ε</i> (m/s)</th><th><i>Re</i> ± <i>ε</i></th><th><i>f</i> ± <i>ε</i></th></tr><tr><td><i>H</i><sub>1</sub></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td><i>H</i><sub>11</sub></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>μ</i> = 0.00100 ± 0.00005&nbsp;Pa·s, a 20&nbsp;°C; <i>ρ</i> = 998 ± 1&nbsp;kg/m³; <i>g</i> = 9.800 ± 0.001&nbsp;m/s².</p>
-<p><i>D</i> is read on the caliper: its error is what the vernier resolves, 0.05&nbsp;mm. It has a large effect on the result, because it appears in the speed and again in <i>f</i>.</p>
-<p><i>L</i> is the difference of two readings on the ruler, each with an error of 1&nbsp;mm.</p>
-<p><i>h</i><sub>1</sub> and <i>h</i><sub>2</sub> are read on the scales of the panel, with one line per millimetre: the error of each is 1&nbsp;mm. With the water low, the head loss is a few millimetres and that error is the dominant one.</p>
-<p><i>V</i> is read on the beaker, with a line every 20&nbsp;mL; by eye half of that can be told, 10&nbsp;mL. The more water you collect, the less it matters.</p>
-<p><i>t</i> is read on the stopwatch, which resolves 0.01&nbsp;s, but placing and removing the beaker exactly at the same time as the stopwatch is never perfect: allow for one or two tenths of a second.</p>
+<p><i>μ</i>&nbsp;=&nbsp;0.00100&nbsp;±&nbsp;0.00005&nbsp;Pa·s, <i>ρ</i>&nbsp;=&nbsp;998&nbsp;±&nbsp;1&nbsp;kg/m³ and <i>g</i>&nbsp;=&nbsp;9.800&nbsp;±&nbsp;0.001&nbsp;m/s².</p>
+<p>The error of <i>D</i> is 0.05&nbsp;mm, what the vernier resolves, and that of each reading of the ruler and of the columns, 1&nbsp;mm.</p>
+<p>The error of <i>V</i> is 10&nbsp;mL, half a division of the beaker, and that of <i>t</i>, one or two tenths of a second.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on a part (away from buttons and knobs) to see it close up. The loudspeaker turns the sound on or off. The green handle of the tap can also be turned by dragging it. The orange button draws two lines: the orange one joins the heights the water reaches in the six tubes (the pressure) and the blue one adds the energy of the motion to it, <i>u</i>²/2<i>g</i>. The two go down together: that drop is the head loss.</p>
-<p>With <b>«Show help»</b>, point at an instrument or at one of its parts and a box says what it is for in the experiment. On a phone, the first tap explains it and the second one uses it.</p>
-<p class="note">Twin of the experiment: the water follows 64/<i>Re</i> in the laminar regime, Blasius in the turbulent one and a gradual, unstable change between the two; everything is at its real size · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

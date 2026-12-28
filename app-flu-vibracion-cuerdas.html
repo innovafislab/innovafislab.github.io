@@ -212,64 +212,54 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir la densidad del metal de un hilo tenso a partir de la frecuencia con la que vibra. Primero se cambia la longitud del hilo, sin cambiar la tensión, y después la tensión, sin cambiar la longitud. En los dos casos se mide la frecuencia del modo fundamental con un detector de luz.</p>
+<p>Medir la densidad <i>ρ</i> del metal de un hilo tenso a partir de la frecuencia con que vibra.</p>
 <h2>Fundamento</h2>
-<p>Un hilo de longitud <i>l</i> con los extremos fijos, al pulsarlo en el centro, vibra sobre todo en su modo fundamental: un solo huso. Su frecuencia es</p>
+<p>Un hilo de longitud <i>l</i> con los extremos fijos, al pulsarlo en el centro, vibra en su modo fundamental con una frecuencia</p>
 <div class="eq" data-tex="f=\dfrac{1}{2l}\sqrt{\dfrac{T}{\rho S}}" aria-label="f igual a uno partido por dos l, por la raíz de T partido por ro S"><i>f</i> = (1/2<i>l</i>)√(<i>T</i>/<i>ρS</i>)</div>
-<p>donde <i>T</i> es la tensión, <i>ρ</i> la densidad del metal y <i>S</i> el área de la sección del hilo, que se calcula con su diámetro <i>φ</i>:</p>
-<div class="eq" data-tex="S=\dfrac{\pi\varphi^{2}}{4}" aria-label="S igual a pi fi al cuadrado partido por cuatro"><i>S</i> = <i>πφ</i>²/4</div>
-<p>Una bombilla, detrás del hilo, proyecta su sombra sobre la rendija de una fotocélula, que está delante, a la misma altura. Al vibrar, el hilo sube y baja y su sombra tapa y destapa la rendija; esa señal, amplificada, llega a la vez al contador, que da la frecuencia, y al osciloscopio, que dibuja cómo cambia con el tiempo.</p>
+<p>donde <i>T</i> es la tensión y <i>S</i>&nbsp;=&nbsp;π<i>φ</i>²/4, la sección del hilo, de diámetro <i>φ</i>.</p>
 <h2>Qué hacer</h2>
-<p>El hilo de constantán ya está tenso, apoyado en las dos cuñas, y acaba de vibrar: el contador enseña la frecuencia. <span class="lab-flu">Trabaja toda la práctica con el mismo hilo, constantán o cobre.</span><span class="lab-mec">Empieza con él; el de cobre hace falta al final.</span></p>
-<p><b>La tensión.</b> El hilo se tensa girando el botón del clavijero de la derecha, con «Tensión». Lee el dinamómetro en el borde del indicador rojo y ponlo en <i>T</i> = 20&nbsp;N. Déjalo fijo mientras cambias la longitud.</p>
-<p><b>La longitud.</b> Es la distancia entre las dos cuñas. Con «Cuñas» se separan o se juntan a la vez, sin que la fotocélula deje de quedar en el centro; también se pueden arrastrar de una en una. La arista de arriba de cada cuña, donde se apoya el hilo, señala su posición en la regla: <i>l</i> es la diferencia de las dos lecturas.</p>
-<p><b>La frecuencia.</b> Pulsa «Pulsar el hilo» o toca el hilo. El contador necesita un segundo para dar la lectura, en kilohercios (0.109 son 109&nbsp;Hz), y la renueva mientras el hilo vibre lo suficiente. Haz tres medidas en cada longitud, pulsando de nuevo cada vez.</p>
-<p><b>El osciloscopio.</b> Sirve para comprobar que el hilo vibra en su modo fundamental y que la lectura del contador es correcta. En horizontal, cada cuadro vale lo que señala el mando «TIEMPO/DIV», 5&nbsp;ms al abrir. Mide cuánto ocupan varios periodos seguidos, obtén el periodo y compara su inverso con la frecuencia del contador. Los mandos de tiempo y de voltios se giran arrastrándolos o tocando un número de su escala; con doble clic, el osciloscopio se ve de cerca.</p>
-<p>Repítelo con <i>l</i> desde 20&nbsp;cm hasta 60&nbsp;cm, de 5 en 5&nbsp;cm.</p>
-<p><b>Con otras tensiones.</b> Pon <i>l</i> = 40&nbsp;cm y no la cambies más. Mide la frecuencia, también tres veces, con <i>T</i> desde 6&nbsp;N hasta 20&nbsp;N, de 2 en 2&nbsp;N.<span class="lab-mec"> Repítelo con el hilo de cobre.</span></p>
-<p><b>Resultado.</b> Representa ln&nbsp;<i>f</i> frente a ln&nbsp;<i>l</i> y ajusta la recta ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>l</i> + <i>b</i>. Compara la pendiente con la que predice la ecuación y, a partir de la ordenada en el origen, obtén la densidad <i>ρ</i> y su error. Representa después <i>f</i> frente a √<i>T</i>, ajusta la recta <i>f</i>&nbsp;=&nbsp;<i>a</i>&nbsp;√<i>T</i>&nbsp;+&nbsp;<i>b</i> y, a partir de la pendiente, obtén otra vez <i>ρ</i> y su error.</p>
+<p class="lab-flu">Elige un hilo, constantán o cobre, y trabaja siempre con él.</p>
+<p class="lab-mec">Empieza con el hilo de constantán.</p>
+<p><b>Una medida.</b> Pulsa «Pulsar el hilo» y lee en el contador la frecuencia <i>f</i>, en kilohercios (0.109 son 109&nbsp;Hz). Hazla tres veces y calcula la media <i>f̄</i>.</p>
+<p><b><i>f</i> frente a <i>l</i>.</b> Con «Tensión», pon <i>T</i>&nbsp;=&nbsp;20&nbsp;N en el dinamómetro. Con «Cuñas», lleva <i>l</i> de 20 a 60&nbsp;cm, de 5 en 5&nbsp;cm: es la distancia en la regla entre las aristas de las dos cuñas.</p>
+<p class="lab-flu"><b><i>f</i> frente a <i>T</i>.</b> Con <i>l</i>&nbsp;=&nbsp;40&nbsp;cm, lleva <i>T</i> de 6 a 20&nbsp;N, de 2 en 2&nbsp;N.</p>
+<p class="lab-mec"><b><i>f</i> frente a <i>T</i>.</b> Con <i>l</i>&nbsp;=&nbsp;40&nbsp;cm, lleva <i>T</i> de 6 a 20&nbsp;N, de 2 en 2&nbsp;N. Repítelo con el hilo de cobre.</p>
+<p><b>Resultado.</b> Representa ln&nbsp;<i>f̄</i> frente a ln&nbsp;<i>l</i>, ajusta la recta ln&nbsp;<i>f̄</i>&nbsp;=&nbsp;<i>a</i>&nbsp;ln&nbsp;<i>l</i>&nbsp;+&nbsp;<i>b</i>, compara la pendiente con la que predice la ecuación y obtén <i>ρ</i> con su error. Representa después <i>f̄</i> frente a √<i>T</i>, ajusta una recta y obtén <i>ρ</i> otra vez.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th><i>f</i> media ± <i>ε</i> (Hz)</th><th>ln&nbsp;<i>f</i> ± <i>ε</i></th><th>ln&nbsp;<i>l</i> ± <i>ε</i></th></tr><tr><td>0,20</td><td></td><td></td><td></td><td></td></tr><tr><td>0,25</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>0,60</td><td></td><td></td><td></td><td></td></tr></table>
-<table><tr><th><i>T</i> ± <i>ε</i> (N)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th><i>f</i> media ± <i>ε</i> (Hz)</th><th>√<i>T</i> ± <i>ε</i> (N<sup>1/2</sup>)</th></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;veces</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th><th>ln&nbsp;<i>f̄</i> ± <i>ε</i></th><th>ln&nbsp;<i>l</i> ± <i>ε</i></th></tr><tr><td>0,20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>0,60</td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>T</i> ± <i>ε</i> (N)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;veces</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th><th>√<i>T</i> ± <i>ε</i> (N<sup>1/2</sup>)</th></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Diámetro del hilo: constantán, <i>φ</i> = 0,40 ± 0,01&nbsp;mm; cobre, <i>φ</i> = 0,50 ± 0,01&nbsp;mm.</p>
-<p><i>T</i> se lee en el dinamómetro, que tiene una raya por newton: su error es 1&nbsp;N, un 5&nbsp;% en 20&nbsp;N y un 17&nbsp;% en 6&nbsp;N. Junto con el del diámetro, es el que más pesa en <i>ρ</i>.</p>
-<p><i>l</i> es la diferencia de dos lecturas en la regla, cada una con un error de 1&nbsp;mm.</p>
-<p><i>f</i> se lee en el contador, que cuenta las oscilaciones durante un segundo: su error es 1&nbsp;Hz. Compáralo con lo que cambian las tres medidas entre sí.</p>
+<p>Constantán, <i>φ</i>&nbsp;=&nbsp;0,40&nbsp;±&nbsp;0,01&nbsp;mm. Cobre, <i>φ</i>&nbsp;=&nbsp;0,50&nbsp;±&nbsp;0,01&nbsp;mm.</p>
+<p>El error de <i>T</i> es 1&nbsp;N, una división del dinamómetro; el de cada lectura de la regla, 1&nbsp;mm, y el de <i>f</i>, 1&nbsp;Hz.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. El altavoz quita o pone el sonido. El botón del clavijero también se gira arrastrándolo, y todos los botones y mandos del osciloscopio, del amplificador y del contador se pueden tocar: si después algo no mide, ↺ lo deja todo como al abrir. El botón naranja pone el hilo a cámara lenta, y en el osciloscopio se ve el punto que va dibujando la señal a la vez que el hilo se mueve.</p>
-<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en la práctica. En el móvil, el primer toque la explica y el segundo la usa.</p>
-<p class="note">Gemelo de la práctica: la frecuencia lleva la pequeña corrección por la rigidez de un hilo real, y el hilo se dibuja algo más grueso de lo que es para que se vea · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>El osciloscopio dibuja la vibración: su periodo es el inverso de la frecuencia del contador.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the density of the metal of a taut wire from the frequency with which it vibrates. First the length of the wire is changed, without changing the tension, and then the tension, without changing the length. In both cases the frequency of the fundamental mode is measured with a light detector.</p>
+<p>To measure the density <i>ρ</i> of the metal of a taut wire from the frequency at which it vibrates.</p>
 <h2>Theory</h2>
-<p>A wire of length <i>l</i> with its ends fixed, when plucked at the centre, vibrates mainly in its fundamental mode: a single loop. Its frequency is</p>
+<p>A wire of length <i>l</i> with fixed ends, when plucked at the centre, vibrates in its fundamental mode with a frequency</p>
 <div class="eq" data-tex="f=\dfrac{1}{2l}\sqrt{\dfrac{T}{\rho S}}" aria-label="f equals one over two l, times the root of T over rho S"><i>f</i> = (1/2<i>l</i>)√(<i>T</i>/<i>ρS</i>)</div>
-<p>where <i>T</i> is the tension, <i>ρ</i> the density of the metal and <i>S</i> the area of the cross-section of the wire, which is worked out from its diameter <i>φ</i>:</p>
-<div class="eq" data-tex="S=\dfrac{\pi\varphi^{2}}{4}" aria-label="S equals pi phi squared over four"><i>S</i> = <i>πφ</i>²/4</div>
-<p>A light bulb, behind the wire, casts its shadow on the slit of a photocell, which is in front, at the same height. As it vibrates, the wire goes up and down and its shadow covers and uncovers the slit; that signal, amplified, reaches at the same time the counter, which gives the frequency, and the oscilloscope, which draws how it changes with time.</p>
+<p>where <i>T</i> is the tension and <i>S</i>&nbsp;=&nbsp;π<i>φ</i>²/4 is the cross-section of the wire, of diameter <i>φ</i>.</p>
 <h2>What to do</h2>
-<p>The constantan wire is already taut, resting on the two wedges, and has just vibrated: the counter shows the frequency. <span class="lab-flu">Work with the same wire during the whole experiment, constantan or copper.</span><span class="lab-mec">Start with it; the copper one is needed at the end.</span></p>
-<p><b>The tension.</b> The wire is tightened by turning the button of the tuning head on the right, with «Tension». Read the dynamometer at the edge of the red indicator and set it to <i>T</i> = 20&nbsp;N. Leave it fixed while you change the length.</p>
-<p><b>The length.</b> It is the distance between the two wedges. «Wedges» moves them apart or together at the same time, with the photocell always at the centre; they can also be dragged one at a time. The top edge of each wedge, where the wire rests, marks its position on the ruler: <i>l</i> is the difference of the two readings.</p>
-<p><b>The frequency.</b> Press «Pluck the wire» or tap the wire. The counter needs one second to give the reading, in kilohertz (0.109 is 109&nbsp;Hz), and renews it as long as the wire vibrates enough. Make three measurements at each length, plucking again each time.</p>
-<p><b>The oscilloscope.</b> It is used to check that the wire vibrates in its fundamental mode and that the reading of the counter is right. Horizontally, each square is worth what the «TIEMPO/DIV» (time/div) knob says, 5&nbsp;ms at the start. Measure how much several consecutive periods take up, obtain the period and compare its inverse with the frequency of the counter. The time and voltage knobs are turned by dragging them or by tapping a number on their scale; with a double click, the oscilloscope is seen close up.</p>
-<p>Repeat it with <i>l</i> from 20&nbsp;cm to 60&nbsp;cm, in steps of 5&nbsp;cm.</p>
-<p><b>With other tensions.</b> Set <i>l</i> = 40&nbsp;cm and do not change it again. Measure the frequency, also three times, with <i>T</i> from 6&nbsp;N to 20&nbsp;N, in steps of 2&nbsp;N.<span class="lab-mec"> Repeat it with the copper wire.</span></p>
-<p><b>Result.</b> Plot ln&nbsp;<i>f</i> against ln&nbsp;<i>l</i> and fit the straight line ln&nbsp;<i>f</i> = <i>a</i>&nbsp;ln&nbsp;<i>l</i> + <i>b</i>. Compare the slope with the one predicted by the equation and, from the intercept, obtain the density <i>ρ</i> and its error. Then plot <i>f</i> against √<i>T</i>, fit the straight line <i>f</i>&nbsp;=&nbsp;<i>a</i>&nbsp;√<i>T</i>&nbsp;+&nbsp;<i>b</i> and, from the slope, obtain <i>ρ</i> and its error again.</p>
-<h2>Tables <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th>mean <i>f</i> ± <i>ε</i> (Hz)</th><th>ln&nbsp;<i>f</i> ± <i>ε</i></th><th>ln&nbsp;<i>l</i> ± <i>ε</i></th></tr><tr><td>0.20</td><td></td><td></td><td></td><td></td></tr><tr><td>0.25</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>0.60</td><td></td><td></td><td></td><td></td></tr></table>
-<table><tr><th><i>T</i> ± <i>ε</i> (N)</th><th><i>f</i> ± <i>ε</i> (Hz)</th><th>mean <i>f</i> ± <i>ε</i> (Hz)</th><th>√<i>T</i> ± <i>ε</i> (N<sup>1/2</sup>)</th></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table>
+<p class="lab-flu">Choose one wire, constantan or copper, and always work with it.</p>
+<p class="lab-mec">Start with the constantan wire.</p>
+<p><b>One measurement.</b> Press “Pluck the wire” and read the frequency <i>f</i> on the counter, in kilohertz (0.109 is 109&nbsp;Hz). Do it three times and work out the mean <i>f̄</i>.</p>
+<p><b><i>f</i> against <i>l</i>.</b> With “Tension”, set <i>T</i>&nbsp;=&nbsp;20&nbsp;N on the dynamometer. With “Wedges”, take <i>l</i> from 20 to 60&nbsp;cm, in steps of 5&nbsp;cm: it is the distance on the ruler between the edges of the two wedges.</p>
+<p class="lab-flu"><b><i>f</i> against <i>T</i>.</b> With <i>l</i>&nbsp;=&nbsp;40&nbsp;cm, take <i>T</i> from 6 to 20&nbsp;N, in steps of 2&nbsp;N.</p>
+<p class="lab-mec"><b><i>f</i> against <i>T</i>.</b> With <i>l</i>&nbsp;=&nbsp;40&nbsp;cm, take <i>T</i> from 6 to 20&nbsp;N, in steps of 2&nbsp;N. Repeat it with the copper wire.</p>
+<p><b>Result.</b> Plot ln&nbsp;<i>f̄</i> against ln&nbsp;<i>l</i>, fit the straight line ln&nbsp;<i>f̄</i>&nbsp;=&nbsp;<i>a</i>&nbsp;ln&nbsp;<i>l</i>&nbsp;+&nbsp;<i>b</i>, compare the slope with the one predicted by the equation and obtain <i>ρ</i> with its error. Then plot <i>f̄</i> against √<i>T</i>, fit a straight line and obtain <i>ρ</i> again.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;times</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th><th>ln&nbsp;<i>f̄</i> ± <i>ε</i></th><th>ln&nbsp;<i>l</i> ± <i>ε</i></th></tr><tr><td>0.20</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>0.60</td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>T</i> ± <i>ε</i> (N)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;times</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th><th>√<i>T</i> ± <i>ε</i> (N<sup>1/2</sup>)</th></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>Diameter of the wire: constantan, <i>φ</i> = 0.40 ± 0.01&nbsp;mm; copper, <i>φ</i> = 0.50 ± 0.01&nbsp;mm.</p>
-<p><i>T</i> is read on the dynamometer, which has one line per newton: its error is 1&nbsp;N, 5&nbsp;% at 20&nbsp;N and 17&nbsp;% at 6&nbsp;N. Together with that of the diameter, it is the one that matters most in <i>ρ</i>.</p>
-<p><i>l</i> is the difference of two readings on the ruler, each with an error of 1&nbsp;mm.</p>
-<p><i>f</i> is read on the counter, which counts the oscillations for one second: its error is 1&nbsp;Hz. Compare it with how much the three measurements differ from one another.</p>
+<p>Constantan, <i>φ</i>&nbsp;=&nbsp;0.40&nbsp;±&nbsp;0.01&nbsp;mm. Copper, <i>φ</i>&nbsp;=&nbsp;0.50&nbsp;±&nbsp;0.01&nbsp;mm.</p>
+<p>The error of <i>T</i> is 1&nbsp;N, one division of the dynamometer; that of each reading of the ruler, 1&nbsp;mm, and that of <i>f</i>, 1&nbsp;Hz.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on a part (away from buttons and knobs) to see it close up. The loudspeaker turns the sound on or off. The button of the tuning head can also be turned by dragging it, and all the buttons and knobs of the oscilloscope, the amplifier and the counter can be touched: if something no longer measures afterwards, ↺ leaves everything as at the start. The orange button puts the wire in slow motion, and on the oscilloscope the point that draws the signal is seen while the wire moves.</p>
-<p>With <b>«Show help»</b>, point at an instrument or at one of its parts and a box says what it is for in the experiment. On a phone, the first tap explains it and the second one uses it.</p>
-<p class="note">Twin of the experiment: the frequency includes the small correction for the stiffness of a real wire, and the wire is drawn somewhat thicker than it is so that it can be seen · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>The oscilloscope draws the vibration: its period is the inverse of the frequency on the counter.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

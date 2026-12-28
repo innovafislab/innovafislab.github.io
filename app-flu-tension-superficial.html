@@ -211,70 +211,50 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir la tensión superficial <i>σ</i> del agua y ver cómo cambia con la temperatura. Se saca del agua un anillo metálico muy fino, que arrastra una película de agua, y se mide la fuerza justo cuando la película se rompe.</p>
+<p>Medir la tensión superficial <i>σ</i> del agua y ver cómo cambia con la temperatura.</p>
 <h2>Fundamento</h2>
-<p>La superficie de un líquido se comporta como una membrana estirada: para aumentar su área en <i>dS</i> hace falta un trabajo</p>
-<div class="eq" data-tex="dW=\sigma\,dS" aria-label="dW igual a sigma dS"><i>dW</i> = <i>σ dS</i></div>
-<p>La película que levanta el anillo, de radio <i>R</i>, tiene dos caras, una por fuera y otra por dentro. Cada una tira del anillo hacia abajo a lo largo de su perímetro, 2<i>πR</i>. En el momento en que se rompe, la fuerza que hace el dinamómetro es</p>
+<p>Al sacar del agua un anillo fino de radio <i>R</i>, este arrastra una película con dos caras, una por dentro y otra por fuera. Justo cuando se rompe, el dinamómetro hace una fuerza</p>
 <div class="eq" data-tex="F=4\pi R\,\sigma" aria-label="F igual a 4 pi R sigma"><i>F</i> = 4<i>πRσ</i></div>
-<p>Al calentar el agua, la tensión superficial disminuye de forma casi lineal:</p>
+<p>Al calentar el agua, <i>σ</i> disminuye de forma casi lineal:</p>
 <div class="eq" data-tex="\sigma=\sigma_0-\dfrac{k_\sigma}{v^{2/3}}\,(T-T_0)" aria-label="sigma igual a sigma cero menos k sigma partido por v elevado a dos tercios, por T menos T cero"><i>σ</i> = <i>σ</i><sub>0</sub> − (<i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>)(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>donde <i>σ</i><sub>0</sub> es su valor a la temperatura ambiente <i>T</i><sub>0</sub>, <i>v</i> es el volumen molar del líquido y <i>k<sub>σ</sub></i>, el coeficiente de Eötvös.</p>
+<p>donde <i>σ</i><sub>0</sub> es su valor a la temperatura ambiente <i>T</i><sub>0</sub>, <i>v</i>, el volumen molar del agua y <i>k<sub>σ</sub></i>, el coeficiente de Eötvös.</p>
 <h2>Qué hacer</h2>
-<p>El anillo cuelga del brazo de un dinamómetro de torsión y ya está tocando el agua. Su peso está compensado: sin película, con la rueda en 0, el brazo queda en el centro de la zona blanca.</p>
-<p><b>El anillo.</b> Pulsa «Medir 2<i>R</i>» y cierra el calibre con «Abertura», o arrastrando su parte móvil, hasta que las dos patas toquen el anillo. Lee el nonio.</p>
-<p><b>La fuerza.</b> Trabaja con dos mandos a la vez y ve despacio:</p>
-<p>1. Baja «Jeringuilla» para añadir agua hasta que el anillo quede dentro, y pon «Rueda» en 0.</p>
-<p>2. Saca agua poco a poco con «Jeringuilla». El anillo queda por encima del nivel y arrastra la película, que tira de él: el brazo baja.</p>
-<p>3. Sube «Rueda» para devolver el brazo a la zona blanca. Repite los dos pasos anteriores, siempre con el brazo en la zona blanca.</p>
-<p>4. Cerca del final, sube la rueda de 0,05 en 0,05&nbsp;mN con el botón +. Cuando la película se rompe, el brazo salta hacia arriba. Lee entonces <i>F</i> en la escala: es lo que marca la aguja.</p>
-<p>Los recuadros de la esquina enseñan de cerca la rueda, el brazo, el anillo y el termómetro. Para repetir la medida, vuelve a meter el anillo en el agua.</p>
-<p><b>La temperatura.</b> Mide primero a temperatura ambiente. Después sube «Placa» y repite la medida a distintas temperaturas, hasta unos 90&nbsp;°C; al llegar, baja la placa y sigue midiendo mientras el agua se enfría. La temperatura del agua se lee en el termómetro de vidrio, donde acaba la columna. El interruptor verde de la derecha pone en marcha el agitador, que mezcla el agua para que esté toda a la misma temperatura. Apágalo antes de medir: el agua en movimiento rompe la película antes de tiempo. Aquí el agua se calienta y se enfría mucho más deprisa que en el laboratorio, y se puede dejar la placa en una temperatura fija para medir con calma.</p>
-<p><b>Resultado.</b> Calcula <i>σ</i> en cada medida, represéntala frente a <i>T</i> − <i>T</i><sub>0</sub> y haz el ajuste lineal, <i>σ</i> = <i>a</i>(<i>T</i> − <i>T</i><sub>0</sub>) + <i>b</i>. Con él obtén <i>σ</i><sub>0</sub>, el coeficiente <i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>, el volumen molar y la temperatura crítica, que es aquella a la que la tensión superficial se anula.</p>
+<p><b>Anillo.</b> Pulsa «Medir 2<i>R</i>» y mide su diámetro con el calibre.</p>
+<p><b>Una medida.</b> Pon «Rueda» en 0 y baja «Jeringuilla», que añade agua, hasta que cubra el anillo. Súbela después poco a poco para sacar agua y, a la vez, sube «Rueda» para que el brazo siga en la zona blanca. Al final, sube la rueda de 0,05 en 0,05&nbsp;mN con +. Cuando la película se rompa, lee <i>F</i> en la escala.</p>
+<p><b>Temperatura.</b> Mide primero a temperatura ambiente. Sube «Placa» y mide a distintas temperaturas hasta unos 90&nbsp;°C; baja la placa y sigue midiendo mientras el agua se enfría. El agitador (interruptor verde) iguala la temperatura del agua: apágalo antes de medir.</p>
+<p><b>Resultado.</b> Calcula <i>σ</i>, represéntala frente a <i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub> y ajusta la recta <i>σ</i>&nbsp;=&nbsp;<i>a</i>(<i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub>)&nbsp;+&nbsp;<i>b</i>. Obtén <i>σ</i><sub>0</sub>, <i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>, el volumen molar y la temperatura crítica, a la que <i>σ</i> se anula.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>F</i> ± <i>ε</i> (mN)</th><th><i>σ</i> ± <i>ε</i> (N/m)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>F</i> ± <i>ε</i> (mN)</th><th><i>σ</i> ± <i>ε</i> (N/m)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>k<sub>σ</sub></i> = 2,1·10<sup>−7</sup>&nbsp;J/K.</p>
-<p>2<i>R</i> se lee en el calibre: su error es lo que aprecia el nonio, 0,05&nbsp;mm.</p>
-<p><i>F</i> se lee en la escala de la rueda, que tiene una raya cada 0,1&nbsp;mN: ese es el error del aparato. La película no se rompe siempre en el mismo punto, así que conviene repetir cada medida.</p>
-<p><i>T</i> se lee en el termómetro, que tiene una raya por grado: su error es 1&nbsp;°C. Si el agua se está calentando o enfriando, anota la temperatura en el momento de la rotura; el error es lo que cambia mientras lees.</p>
+<p><i>k<sub>σ</sub></i>&nbsp;=&nbsp;2,1·10<sup>−7</sup>&nbsp;J/K.</p>
+<p>El error de 2<i>R</i> es 0,05&nbsp;mm, lo que aprecia el nonio. El de <i>F</i> y el de <i>T</i> son una división de su escala, 0,1&nbsp;mN y 1&nbsp;°C.</p>
+<p>La película no se rompe siempre en el mismo punto: repite cada medida.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. El altavoz quita o pone el sonido. La rueda del dinamómetro también se gira arrastrándola, y un toque en la escala lleva la aguja hasta allí. Con el botón naranja se ven las fuerzas sobre el anillo: en negro, su peso; en azul, mientras hay película, la tensión superficial, que tira de él a lo largo de todo su perímetro; en naranja, la fuerza del hilo, que aguanta las dos. La rueda marca solo la de la película, porque el peso está compensado.</p>
-<p>Con <b>«Mostrar ayuda»</b>, pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en la práctica. En el móvil, el primer toque la explica y el segundo la usa.</p>
-<p class="note">Gemelo de la práctica: la tensión superficial sigue los valores del agua a cada temperatura, un poco menores por ser de grifo, y la película pesa algo, así que <i>σ</i> sale ligeramente alta, como en el laboratorio · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the surface tension <i>σ</i> of water and see how it changes with temperature. A very thin metal ring, which drags a film of water with it, is taken out of the water, and the force is measured just when the film breaks.</p>
+<p>To measure the surface tension <i>σ</i> of water and to see how it changes with temperature.</p>
 <h2>Theory</h2>
-<p>The surface of a liquid behaves like a stretched membrane: to increase its area by <i>dS</i> an amount of work is needed</p>
-<div class="eq" data-tex="dW=\sigma\,dS" aria-label="dW equals sigma dS"><i>dW</i> = <i>σ dS</i></div>
-<p>The film lifted by the ring, of radius <i>R</i>, has two faces, one outside and the other inside. Each one pulls the ring downwards along its perimeter, 2<i>πR</i>. At the moment it breaks, the force exerted by the dynamometer is</p>
+<p>When a thin ring of radius <i>R</i> is taken out of the water, it drags along a film with two faces, one inside and one outside. Just when it breaks, the dynamometer exerts a force</p>
 <div class="eq" data-tex="F=4\pi R\,\sigma" aria-label="F equals 4 pi R sigma"><i>F</i> = 4<i>πRσ</i></div>
-<p>When the water is heated, the surface tension decreases almost linearly:</p>
+<p>When the water is heated, <i>σ</i> decreases almost linearly:</p>
 <div class="eq" data-tex="\sigma=\sigma_0-\dfrac{k_\sigma}{v^{2/3}}\,(T-T_0)" aria-label="sigma equals sigma zero minus k sigma over v to the two thirds, times T minus T zero"><i>σ</i> = <i>σ</i><sub>0</sub> − (<i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>)(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>where <i>σ</i><sub>0</sub> is its value at room temperature <i>T</i><sub>0</sub>, <i>v</i> is the molar volume of the liquid and <i>k<sub>σ</sub></i>, the Eötvös coefficient.</p>
+<p>where <i>σ</i><sub>0</sub> is its value at the room temperature <i>T</i><sub>0</sub>, <i>v</i> is the molar volume of water and <i>k<sub>σ</sub></i> is the Eötvös coefficient.</p>
 <h2>What to do</h2>
-<p>The ring hangs from the arm of a torsion dynamometer and is already touching the water. Its weight is balanced: with no film, and with the wheel at 0, the arm is at the centre of the white zone.</p>
-<p><b>The ring.</b> Press «Measure 2<i>R</i>» and close the caliper with «Opening», or by dragging its moving part, until the two jaws touch the ring. Read the vernier.</p>
-<p><b>The force.</b> Work with two controls at once and go slowly:</p>
-<p>1. Lower «Syringe» to add water until the ring is inside it, and set «Wheel» to 0.</p>
-<p>2. Take water out little by little with «Syringe». The ring is left above the level and drags the film, which pulls it: the arm goes down.</p>
-<p>3. Raise «Wheel» to bring the arm back to the white zone. Repeat the two previous steps, always with the arm in the white zone.</p>
-<p>4. Near the end, raise the wheel in steps of 0.05&nbsp;mN with the + button. When the film breaks, the arm jumps upwards. Then read <i>F</i> on the scale: it is what the pointer shows.</p>
-<p>The boxes in the corner show the wheel, the arm, the ring and the thermometer close up. To repeat the measurement, put the ring back in the water.</p>
-<p><b>The temperature.</b> First measure at room temperature. Then raise «Hot plate» and repeat the measurement at different temperatures, up to about 90&nbsp;°C; once there, turn the plate down and keep measuring while the water cools. The temperature of the water is read on the glass thermometer, where the column ends. The green switch on the right starts the stirrer, which mixes the water so that all of it is at the same temperature. Turn it off before measuring: moving water breaks the film too soon. Here the water heats up and cools down much faster than in the laboratory, and the plate can be left at a fixed temperature so as to measure without haste.</p>
-<p><b>Result.</b> Work out <i>σ</i> in each measurement, plot it against <i>T</i> − <i>T</i><sub>0</sub> and make the linear fit, <i>σ</i> = <i>a</i>(<i>T</i> − <i>T</i><sub>0</sub>) + <i>b</i>. From it obtain <i>σ</i><sub>0</sub>, the coefficient <i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>, the molar volume and the critical temperature, which is the one at which the surface tension vanishes.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>F</i> ± <i>ε</i> (mN)</th><th><i>σ</i> ± <i>ε</i> (N/m)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+<p><b>Ring.</b> Press “Measure 2<i>R</i>” and measure its diameter with the caliper.</p>
+<p><b>One measurement.</b> Set “Wheel” to 0 and lower “Syringe”, which adds water, until it covers the ring. Then raise it little by little to take water out and, at the same time, turn up “Wheel” so that the arm stays in the white zone. At the end, turn up the wheel in steps of 0.05&nbsp;mN with +. When the film breaks, read <i>F</i> on the scale.</p>
+<p><b>Temperature.</b> Measure first at room temperature. Turn up “Hot plate” and measure at different temperatures up to about 90&nbsp;°C; turn the plate down and go on measuring while the water cools. The stirrer (green switch) evens out the temperature of the water: switch it off before measuring.</p>
+<p><b>Result.</b> Work out <i>σ</i>, plot it against <i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub> and fit the straight line <i>σ</i>&nbsp;=&nbsp;<i>a</i>(<i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub>)&nbsp;+&nbsp;<i>b</i>. Obtain <i>σ</i><sub>0</sub>, <i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>, the molar volume and the critical temperature, at which <i>σ</i> vanishes.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>F</i> ± <i>ε</i> (mN)</th><th><i>σ</i> ± <i>ε</i> (N/m)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>k<sub>σ</sub></i> = 2.1·10<sup>−7</sup>&nbsp;J/K.</p>
-<p>2<i>R</i> is read on the caliper: its error is what the vernier resolves, 0.05&nbsp;mm.</p>
-<p><i>F</i> is read on the scale of the wheel, which has a line every 0.1&nbsp;mN: that is the error of the instrument. The film does not always break at the same point, so it is best to repeat each measurement.</p>
-<p><i>T</i> is read on the thermometer, which has one line per degree: its error is 1&nbsp;°C. If the water is heating up or cooling down, write down the temperature at the moment of the break; the error is how much it changes while you read.</p>
+<p><i>k<sub>σ</sub></i>&nbsp;=&nbsp;2.1·10<sup>−7</sup>&nbsp;J/K.</p>
+<p>The error of 2<i>R</i> is 0.05&nbsp;mm, what the vernier resolves. Those of <i>F</i> and <i>T</i> are one division of their scale, 0.1&nbsp;mN and 1&nbsp;°C.</p>
+<p>The film does not always break at the same point: repeat each measurement.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on a part (away from buttons and knobs) to see it close up. The loudspeaker turns the sound on or off. The wheel of the dynamometer can also be turned by dragging it, and a tap on the scale takes the pointer there. With the orange button the forces on the ring are seen: in black, its weight; in blue, while there is a film, the surface tension, which pulls it along its whole perimeter; in orange, the force of the thread, which holds both. The wheel reads only that of the film, because the weight is balanced.</p>
-<p>With <b>«Show help»</b>, point at an instrument or at one of its parts and a box says what it is for in the experiment. On a phone, the first tap explains it and the second one uses it.</p>
-<p class="note">Twin of the experiment: the surface tension follows the values of water at each temperature, a little lower because it is tap water, and the film weighs something, so <i>σ</i> comes out slightly high, as in the laboratory · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
