@@ -1,20 +1,20 @@
 <!--exp-->
 <h2>El experimento</h2>
 //@@FILE esq.html
-<p>Por una barra de germanio, un semiconductor, pasa una corriente fija mientras se calienta. A diferencia de un metal, conduce mejor cuanto más caliente está, y la tensión entre sus extremos baja.</p>
-<p>La razón está en sus electrones. Casi todos están atados a los átomos, en la banda de valencia, y no conducen. Para moverse tienen que saltar a la de conducción, y para eso les falta una energía mínima, <i>E</i><sub>g</sub>: la anchura de la banda prohibida. El calor se la da, y cuanto más caliente, a más electrones.</p>
+<p>En un semiconductor como el germanio, los electrones de valencia están ligados a los átomos y no conducen. Para hacerlo tienen que pasar a la banda de conducción, separada de la de valencia por una energía <i>E</i><sub>g</sub>, la anchura de la banda prohibida. La agitación térmica se la da a algunos, y su número crece exponencialmente con la temperatura.</p>
+<p>Por eso el germanio, al contrario que un metal, conduce mejor cuanto más caliente está. En la práctica se calienta una barra por la que pasa una corriente constante y se mide la tensión entre sus extremos, que va bajando. Con ella se calcula la conductividad a cada temperatura, y de su variación se obtiene <i>E</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Objetivo</h2>
 <p>Medir la anchura de la banda prohibida del germanio, <i>E</i><sub>g</sub>, a partir de cómo crece su conductividad al calentarlo.</p>
 <h2>Fundamento</h2>
-<p>La conductividad <i>σ</i>, que dice lo bien que conduce la barra, crece con la temperatura <i>T</i>:</p>
+<p>La conductividad del germanio, <i>σ</i>, crece con la temperatura absoluta, <i>T</i>, según la ecuación</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma igual a sigma cero por la exponencial de menos E sub g partido por dos k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>donde <i>k</i> es la constante de Boltzmann y <i>σ</i><sub>0</sub>, una constante del material. <i>σ</i> se obtiene de la corriente <i>I</i> que recorre la barra y de la tensión <i>V</i> entre sus extremos:</p>
+<p>donde <i>k</i> es la constante de Boltzmann y <i>σ</i><sub>0</sub>, una constante del material. Se calcula con la corriente que recorre la barra, <i>I</i>, y la tensión entre sus extremos, <i>V</i>, mediante</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma igual a l por I partido por A por V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
 <p>donde <i>l</i> es la longitud de la barra, y <i>A</i>, el área de su sección.</p>
 <h2>Qué hacer</h2>
 <p><b>Corriente.</b> Con «Ver mA», ajusta «Corriente» a 5&nbsp;mA, y compruébala en cada medida.</p>
-<p><b>Calentamiento.</b> Pulsa «Ver °C» y anota la temperatura ambiente y la tensión <i>V</i>. Pulsa «Calentar la placa» y anota <i>V</i> cada 10&nbsp;°C, hasta 170&nbsp;°C: tarda unos cuatro minutos. Con «Selector», baja el alcance del polímetro en cuanto quepa la lectura.</p>
+<p><b>Calentamiento.</b> Pulsa «Ver °C» y anota la temperatura ambiente y la tensión <i>V</i>. Pulsa «Calentar la placa» y anota <i>V</i> cada 10&nbsp;°C, hasta 170&nbsp;°C, lo que lleva unos cuatro minutos. Con «Selector», baja el alcance del polímetro en cuanto quepa la lectura.</p>
 <p><b>Resultado.</b> Calcula <i>σ</i> y represéntala frente a 1/<i>T</i>, con <i>T</i> en kelvin. Representa después ln&nbsp;<i>σ</i> frente a 1/<i>T</i>, ajusta una recta y obtén <i>E</i><sub>g</sub> con su error. Indica qué magnitud da la ordenada en el origen.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>I</i> ± <i>ε</i> (mA)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>σ</i> ± <i>ε</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>

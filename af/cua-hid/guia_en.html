@@ -3,30 +3,29 @@
 <h2>The experiment</h2>
 <div class="pp pp1">
 //@@FILE esq_p1_en.html
-<p>The tube holds a gas connected to a high voltage, and it glows. Each gas gives out only a few colours, always the same ones: they are the lines of its spectrum.</p>
-<p>To separate them, the tube is seen through a diffraction grating, a thin sheet with a great many fine lines close together, which deflects each colour by a different angle. That is why its coloured lines are seen on both sides of the tube, as if they were on the ruler behind it.</p>
-<p>In this part the gas is mercury, whose lines are well known: they are used to measure the grating.</p>
+<p>In the tube, a high voltage excites the atoms of a gas. On returning to a lower energy level, each atom emits a photon whose energy is the difference between the two levels, and so the light only contains certain wavelengths, the lines of the spectrum of that gas.</p>
+<p>To measure them, the tube is seen through a diffraction grating. On going through it, the light only interferes constructively at an angle <i>α</i>, different for each wavelength, and each line is seen displaced to both sides of the tube, on the ruler behind it. In this part the gas is mercury, whose wavelengths are known precisely, and the grating is calibrated with them.</p>
 </div>
 <div class="pp pp2">
 //@@FILE esq_p2_en.html
-<p>The tube holds a gas connected to a high voltage, and it glows. Each gas gives out only a few colours, always the same ones: they are the lines of its spectrum.</p>
-<p>To separate them, the tube is seen through a diffraction grating, a thin sheet with a great many fine lines close together, which deflects each colour by a different angle. That is why its coloured lines are seen on both sides of the tube, as if they were on the ruler behind it.</p>
-<p>In this part the gas is hydrogen. Its lines appear when the electron of the atom goes from one energy level to a lower one.</p>
+<p>In the tube, a high voltage excites the atoms of a gas. On returning to a lower energy level, each atom emits a photon whose energy is the difference between the two levels, and so the light only contains certain wavelengths, the lines of the spectrum of that gas.</p>
+<p>To measure them, the tube is seen through a diffraction grating. On going through it, the light only interferes constructively at an angle <i>α</i>, different for each wavelength, and each line is seen displaced to both sides of the tube, on the ruler behind it. In this part the gas is hydrogen, and its visible lines are those of the Balmer series, the transitions that end at the level <i>n</i>&nbsp;=&nbsp;2.</p>
 </div>
 <!--/exp-->
 <h2>Aim</h2>
 <p class="pp pp1">To measure the separation <i>δ</i> between the lines of a diffraction grating with the lines of mercury, which are known.</p>
 <p class="pp pp2">To measure the Rydberg constant, <i>R</i><sub>H</sub>, with the visible lines of hydrogen.</p>
 <h2>Theory</h2>
-<p>The angle by which each colour is deflected, <i>α</i>, depends on its wavelength, <i>λ</i>, and on the separation between the lines of the grating, <i>δ</i>:</p>
+<p>The first maximum of each wavelength, <i>λ</i>, appears at an angle <i>α</i> that depends on the separation between the lines of the grating, <i>δ</i>, according to</p>
 <div class="eq" data-tex="\lambda=\delta\,\sin\alpha" aria-label="lambda equals delta times sine of alpha"><i>λ</i> = <i>δ</i> sin <i>α</i></div>
-<p>That angle comes from what is read on the ruler:</p>
+<p>The angle is obtained from the distances measured, since</p>
 <div class="eq" data-tex="\sin\alpha=\dfrac{l}{\sqrt{d^{2}+l^{2}}}" aria-label="sine of alpha equals l over the root of d squared plus l squared">sin <i>α</i> = <i>l</i>/√(<i>d</i>² + <i>l</i>²)</div>
 <p>where <i>l</i> is how far the line is from the tube and <i>d</i> is the distance from the grating to the ruler.</p>
-<p class="pp pp2">The visible lines of hydrogen (Balmer series) appear when the electron falls from a level <i>n</i> to level 2, and they follow</p>
+<p class="pp pp2">The lines of the Balmer series follow</p>
 <div class="pp pp2"><div class="eq" data-tex="\kappa=\dfrac{1}{\lambda}=R_{\mathrm{H}}\left(\dfrac{1}{2^{2}}-\dfrac{1}{n^{2}}\right)" aria-label="kappa equals one over lambda equals R sub H times, one quarter minus one over n squared"><i>κ</i> = 1/<i>λ</i> = <i>R</i><sub>H</sub>(1/2² − 1/<i>n</i>²)</div></div>
+<p class="pp pp2">where <i>κ</i> is the wavenumber, <i>R</i><sub>H</sub> is the Rydberg constant and <i>n</i> is the level the electron starts from.</p>
 <h2>What to do</h2>
-<p><b>One line.</b> Press “Look through the grating”: the lines are seen on both sides of the tube, better with “Light off”. Take the straight edge of one red marker to the one on the left (“Left marker”) and that of the other to the one on the right (“Right marker”), and read the ruler at both. <i>l</i> is half the difference.</p>
+<p><b>One line.</b> Press “Look through the grating” and you will see the lines on both sides of the tube, better with “Light off”. Take the straight edge of one red marker to the one on the left (“Left marker”) and that of the other to the one on the right (“Right marker”), and read the ruler at both. <i>l</i> is half the difference.</p>
 <p class="pp pp1">Write down <i>d</i> and measure <i>l</i> for the yellow, the green and the blue line. Work out <i>δ</i> with each one, and its mean with its error.</p>
 <p class="pp pp2">Measure <i>l</i> for H<sub>α</sub> (red), H<sub>β</sub> (blue-green) and H<sub>γ</sub> (violet), and work out their <i>λ</i> with the <i>δ</i> of part 1. The faint light between them is not measured.</p>
 <p class="pp pp2">Plot <i>κ</i> against 1/<i>n</i>², with <i>n</i>&nbsp;=&nbsp;3, 4 and 5, fit the straight line <i>κ</i>&nbsp;=&nbsp;<i>a</i>·<i>n</i><sup>−2</sup>&nbsp;+&nbsp;<i>b</i> and obtain <i>R</i><sub>H</sub> with its error.</p>

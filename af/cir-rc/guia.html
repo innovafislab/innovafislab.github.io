@@ -1,16 +1,22 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>Al conectar un condensador a una tensión <i>V</i><sub>0</sub> a través de una resistencia, la corriente es máxima al principio y disminuye a medida que el condensador se carga, porque su propia tensión se opone a la de la fuente. Por eso su tensión crece de forma exponencial hasta <i>V</i><sub>0</sub>. La rapidez la marca la constante de tiempo, <i>τ</i>, el tiempo en el que se completa el 63,2&nbsp;% de la carga.</p>
+<p>Un generador aplica una onda cuadrada, que carga y descarga el condensador una y otra vez, y el osciloscopio muestra la curva. Con ella se mide <i>τ</i>.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Medir la constante de tiempo <i>τ</i> con la que se carga un condensador a través de una resistencia.</p>
 <h2>Fundamento</h2>
-<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la del condensador crece hasta igualarla:</p>
+<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la del condensador, <i>V</i><sub>C</sub>, crece con el tiempo, <i>t</i>, según la ecuación</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C igual a V sub cero por uno menos e elevado a menos t partido por R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo: en <i>t</i>&nbsp;=&nbsp;<i>τ</i> se ha completado el 63,2&nbsp;% de la carga. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
+<p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final menos V sub C igual a incremento de V por e elevado a menos t partido por tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
 <p>donde Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
 <h2>Qué hacer</h2>
 <p>El circuito está en la hoja de la mesa («Esquema»). El canal&nbsp;1 mide la tensión del generador y el canal&nbsp;2, la del condensador, <i>V</i><sub>C</sub>.</p>
 <p><b>Curva de carga.</b> Haz que la subida de <i>V</i><sub>C</sub> ocupe casi toda la pantalla, con «Tiempo» y «CH2». Recórrela con el cursor <i>b</i> («Cursores») y anota el tiempo, <i>Tb</i>, y <i>V</i><sub>C</sub> en nueve puntos, más juntos al principio. Anota también <i>V</i><sub>i</sub> y <i>V</i><sub>f</sub>.</p>
 <p class="lemo">Haz lo mismo con la descarga. El tiempo es Δ<i>T</i>, con el cursor <i>a</i> donde baja la onda cuadrada.</p>
-<p><b>Método del 63,2&nbsp;%.</b> Lleva el cursor <i>b</i> al 63,2&nbsp;% de la subida: el tiempo es <i>τ</i>.</p>
+<p><b>Método del 63,2&nbsp;%.</b> Lleva el cursor <i>b</i> al 63,2&nbsp;% de la subida. El tiempo en ese punto es <i>τ</i>.</p>
 <p><b>Ajuste.</b> Representa ln(<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub>) frente a <i>t</i>, ajusta una recta y obtén <i>τ</i> con su error. Compara los dos valores de <i>τ</i> con <i>RC</i>.</p>
 <p>«Medir <i>V</i><sub>R</sub>» intercambia los dos componentes, para ver la tensión en la resistencia.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>

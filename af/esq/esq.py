@@ -77,6 +77,12 @@ def RE(x,y,t='',v=0,c=None,l=36,h=14,s=13,d=0):
 def ME_(x,y,t,c=NA,r=12.5,s=13):return C(x,y,r)+T(x,y+s*.36,t,c,s)
 def PI(x,y,v=1,c=None):return (L(x-13,y-4,x+13,y-4,c,1.8)+L(x-7,y+5,x+7,y+5,c,4)) if v else (L(x-4,y-13,x-4,y+13,c,1.8)+L(x+5,y-7,x+5,y+7,c,4))
 def AC(x,y,r=12.5,c=None):return C(x,y,r,c)+O(x-r*.6,x+r*.6,y,1,r*.36,c,1.6)
+# BO: bobina tumbada de x1 a x2 a la altura y (o de pie, de y1 a y2, con v=1: BO(x, y1, y2, v=1)); CN: condensador centrado en (x, y), en un cable horizontal o vertical (v); CU: generador de onda cuadrada
+def BO(a,b,c,n=4,v=0,col=None,w=1.8):
+    if v:r=(c-b)/n/2;return D('M%s %s'%(f(a),f(b))+('a%s %s 0 0 1 0 %s'%(f(r),f(r),f(2*r)))*n,col,w)
+    r=(c-a)/n/2;return D('M%s %s'%(f(a),f(b))+('a%s %s 0 0 1 %s 0'%(f(r),f(r),f(2*r)))*n,col,w)
+def CN(x,y,v=0,c=None):return (L(x-12,y-4,x+12,y-4,c,2.4)+L(x-12,y+4,x+12,y+4,c,2.4)) if v else (L(x-4,y-12,x-4,y+12,c,2.4)+L(x+4,y-12,x+4,y+12,c,2.4))
+def CU(x,y,r=12.5,c=None):return C(x,y,r,c)+P([(x-7,y+4),(x-7,y-4),(x,y-4),(x,y+4),(x+7,y+4),(x+7,y-4)],c,1.5)
 def ND(x,y,c=None):return Bc(x,y,2.6,c or 'currentColor')
 def G(o,x=0,y=0):return '<g transform="translate(%s %s)">%s</g>'%(f(x),f(y),o)
 def svg(w,h,o,t):return '<figure class="esq" style="margin:2px 0 14px"><svg viewBox="0 0 %s %s" role="img" aria-label="%s" style="display:block;width:100%%;max-width:%spx;height:auto;margin:0 auto" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>\n'%(f(w),f(h),html.escape(t,True),f(w*1.12),o)

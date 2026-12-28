@@ -1,10 +1,23 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_en.html
+<p>A circuit of sources and resistors, however complicated, behaves from two of its points, A and B, like a single voltage source, <i>V</i><sub>th</sub>, in series with a single resistance, <i>R</i><sub>th</sub>. This is Thévenin’s theorem, and it tells what current will flow through whatever is connected between A and B without solving the whole circuit each time.</p>
+<p>In this part the source and the six resistors are measured separately, so that the equivalent can be worked out by hand afterwards.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_en.html
+<p>A circuit of sources and resistors, however complicated, behaves from two of its points, A and B, like a single voltage source, <i>V</i><sub>th</sub>, in series with a single resistance, <i>R</i><sub>th</sub>. This is Thévenin’s theorem, and it tells what current will flow through whatever is connected between A and B without solving the whole circuit each time.</p>
+<p>In this part the assembled circuit is measured. <i>V</i><sub>th</sub> is the voltage between A and B in open circuit, and <i>R</i><sub>th</sub> is obtained with the current that flows when they are joined in short circuit.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To check that a circuit, seen from two of its points, is equivalent to a source <i>V</i><sub>th</sub> in series with a resistance <i>R</i><sub>th</sub>.</p>
 <h2>Theory</h2>
 <p>If a current <i>I</i> flows between points A and B of the circuit, the voltage between them is</p>
 <div class="eq" data-tex="V_{AB}=V_{\mathrm{th}}-R_{\mathrm{th}}\,I" aria-label="V sub A B equals V Thévenin minus R Thévenin times I"><i>V</i><sub>AB</sub> = <i>V</i><sub>th</sub> − <i>R</i><sub>th</sub>&thinsp;<i>I</i></div>
-<p>In open circuit (<i>I</i>&nbsp;=&nbsp;0), that voltage is <i>V</i><sub>th</sub>. In short circuit (<i>V</i><sub>AB</sub>&nbsp;=&nbsp;0) a current <i>I</i><sub>cc</sub> flows, which gives the resistance:</p>
+<p>In open circuit (<i>I</i>&nbsp;=&nbsp;0), that voltage is <i>V</i><sub>th</sub>. In short circuit (<i>V</i><sub>AB</sub>&nbsp;=&nbsp;0) a current <i>I</i><sub>cc</sub> flows, with which the resistance is worked out,</p>
 <div class="eq" data-tex="R_{\mathrm{th}}=\dfrac{V_{\mathrm{th}}}{I_{\mathrm{cc}}}" aria-label="R Thévenin equals V Thévenin over I of short circuit"><i>R</i><sub>th</sub> = <i>V</i><sub>th</sub>/<i>I</i><sub>cc</sub></div>
 <h2>What to do</h2>
 <p>The circuit is on the sheet on the table (“Diagram”).</p>
@@ -21,7 +34,7 @@
 <table class="pp pp2"><tr><th>&nbsp;</th><th>Measured ± <i>ε</i></th><th>Calculated</th></tr><tr><td><i>V</i><sub>th</sub> (V)</td><td></td><td></td></tr><tr><td><i>R</i><sub>th</sub> (Ω)</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p>The error of each reading is one unit of the last digit, which depends on the range.</p>
-<p class="pp pp1">The value given by the colour bands may differ from the real one by up to 5&nbsp;%: that is why they are measured.</p>
+<p class="pp pp1">The value given by the colour bands may differ from the real one by up to 5&nbsp;%, which is why they are measured.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>

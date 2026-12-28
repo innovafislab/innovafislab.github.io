@@ -1,12 +1,18 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>When the current through a coil changes, an electromotive force that opposes the change is induced in it. That is why, in alternating current, a coil limits the current, more so the higher the frequency, and makes it lag behind the voltage. In series with a resistor, the lag is between 0 and 90°.</p>
+<p>The joint effect is described by a complex number, the impedance, <i>Z</i>. Its modulus is the ratio of the rms voltage to the rms current, and its argument, the phase difference between them. They are measured on the oscilloscope by comparing the wave of the generator with that of the resistor, which is in phase with the current.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To measure the impedance of a coil and a resistor in series in alternating current and to compare it with the calculated one.</p>
 <h2>Theory</h2>
-<p>A resistor <i>R</i> and a coil <i>L</i> in series are equivalent to an impedance</p>
+<p>The impedance of a resistor <i>R</i> and a coil of inductance <i>L</i> in series is</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalent equals R plus i times L times omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>. Its modulus comes from the rms voltage of the generator, <i>V</i><sub>g</sub>, and from that of the resistor, <i>V</i><sub>R</sub>, which gives the current, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>:</p>
+<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, where <i>f</i> is the frequency. Its modulus comes from the rms voltage of the generator, <i>V</i><sub>g</sub>, and from that of the resistor, <i>V</i><sub>R</sub>, which gives the current, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, with</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="modulus of Z equivalent equals V sub g over I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>Its argument is the phase difference between the two voltages, which comes from the time Δ<i>t</i> by which the second one lags and from the period <i>T</i>:</p>
+<p>Its argument is the phase difference between the two voltages, which comes from the time Δ<i>t</i> by which the second one lags and from the period <i>T</i> with</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta phi equals two pi times delta t over T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
 <h2>What to do</h2>
 <p>The circuit is on the sheet on the table (“Diagram”). Channel&nbsp;1 measures <i>V</i><sub>g</sub> and channel&nbsp;2 measures <i>V</i><sub>R</sub>.</p>

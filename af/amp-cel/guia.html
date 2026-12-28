@@ -1,12 +1,14 @@
 <!--exp-->
 <h2>El experimento</h2>
-//@@FILE esq.html
-<p>Entre dos placas metálicas, una frente a otra, se pone una tensión, Δ<i>V</i>. En una se acumula carga positiva y en la otra, negativa, y entre las dos aparece un campo eléctrico, <i>E</i>: cualquier carga que hubiera allí sería empujada de una placa a la otra. El campo es igual en todos los puntos, y lo lee un medidor en el centro de una placa.</p>
 <div class="pp pp1">
-<p>En esta parte se sube la tensión sin mover las placas, y se ve cómo crece el campo.</p>
+//@@FILE esq.html
+<p>Al aplicar una tensión Δ<i>V</i> entre dos placas metálicas paralelas, estas se cargan con signos opuestos y entre ellas aparece un campo eléctrico, <i>E</i>, dirigido de la positiva a la negativa. Si la separación es pequeña frente al tamaño de las placas, el campo es uniforme, salvo cerca de los bordes. Lo mide un sensor situado en el centro de una de ellas.</p>
+<p>En esta parte se mide cómo varía el campo con la tensión, sin mover las placas.</p>
 </div>
 <div class="pp pp2">
-<p>En esta parte se separan las placas sin cambiar la tensión, y se ve cómo disminuye el campo.</p>
+//@@FILE esq.html
+<p>Al aplicar una tensión Δ<i>V</i> entre dos placas metálicas paralelas, estas se cargan con signos opuestos y entre ellas aparece un campo eléctrico, <i>E</i>, dirigido de la positiva a la negativa. Si la separación es pequeña frente al tamaño de las placas, el campo es uniforme, salvo cerca de los bordes. Lo mide un sensor situado en el centro de una de ellas.</p>
+<p>En esta parte se mide cómo varía el campo con la separación de las placas, sin cambiar la tensión.</p>
 </div>
 <!--/exp-->
 <h2>Objetivo</h2>
@@ -15,13 +17,13 @@
 <h2>Fundamento</h2>
 <p>Con las placas separadas una distancia <i>d</i>, el campo es</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Campo eléctrico entre las placas"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<p>El medidor no da el campo directamente, sino una tensión proporcional a él, <i>V</i><sub>salida</sub>, según la escala elegida (1, 10 o 100&nbsp;kV/m):</p>
+<p>El medidor no da el campo directamente, sino una tensión proporcional a él, <i>V</i><sub>salida</sub>, según la escala elegida (1, 10 o 100&nbsp;kV/m), de modo que</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{salida}}}{10\ \text{V}}\times\text{escala}" aria-label="Conversión de la tensión de salida en campo"><i>E</i> = (<i>V</i><sub>salida</sub> / 10 V) × escala</div>
 <h2>Qué hacer</h2>
 <p><b>Cero.</b> Antes de empezar, y cada vez que muevas la placa, pon Δ<i>V</i>&nbsp;=&nbsp;0 y la escala de 1&nbsp;kV/m, y gira «Cero» hasta que «SALIDA E» marque 0,00&nbsp;V.</p>
 <p class="pp pp1"><b>Medidas.</b> Con <i>d</i>&nbsp;=&nbsp;10&nbsp;cm, lleva Δ<i>V</i> de 0 a 150&nbsp;V, de 15 en 15&nbsp;V, con «Tensión Δ<i>V</i>». Cada vez, lee «SALIDA E» y calcula <i>E</i>.</p>
 <p class="pp pp2"><b>Medidas.</b> Con Δ<i>V</i>&nbsp;=&nbsp;150&nbsp;V, lleva <i>d</i> de 5 a 15&nbsp;cm, de 1 en 1&nbsp;cm, con «Separación <i>d</i>». Cada vez, lee «SALIDA E» y calcula <i>E</i>.</p>
-<p><b>Escala.</b> Usa la más baja en la que la salida no llegue a 10&nbsp;V: se cambia con «Escala».</p>
+<p><b>Escala.</b> Usa la más baja en la que la salida no llegue a 10&nbsp;V. Se cambia con «Escala».</p>
 <p class="pp pp1"><b>Resultado.</b> Representa <i>E</i> frente a Δ<i>V</i>, ajusta la recta <i>E</i>&nbsp;=&nbsp;<i>a</i> Δ<i>V</i>&nbsp;+&nbsp;<i>b</i> y compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
 <p class="pp pp2"><b>Resultado.</b> Representa ln <i>E</i> frente a ln <i>d</i>, ajusta la recta ln <i>E</i>&nbsp;=&nbsp;<i>a</i> ln <i>d</i>&nbsp;+&nbsp;<i>b</i> y compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
 <h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
@@ -29,10 +31,10 @@
 <table class="pp pp1"><tr><th>Δ<i>V</i> ± <i>ε</i> (V)</th><th><i>E</i> ± <i>ε</i> (kV/m)</th></tr><tr><td>0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>150</td><td></td></tr></table>
 <table class="pp pp2"><tr><th><i>d</i> ± <i>ε</i> (cm)</th><th>ln <i>d</i> ± <i>ε</i></th><th><i>E</i> ± <i>ε</i> (kV/m)</th><th>ln <i>E</i> ± <i>ε</i></th></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Δ<i>V</i> se lee en el polímetro «TENSIÓN ΔV»: su error es una unidad de la última cifra.</p>
-<p><i>d</i> se lee en la regla del banco, debajo de la cara interna de la placa móvil: su error es media división, 0,5&nbsp;mm.</p>
+<p>Δ<i>V</i> se lee en el polímetro «TENSIÓN ΔV», y su error es una unidad de la última cifra.</p>
+<p><i>d</i> se lee en la regla del banco, debajo de la cara interna de la placa móvil, y su error es media división, 0,5&nbsp;mm.</p>
 <p>El error de <i>E</i> es una unidad de la última cifra de «SALIDA E», pasada a campo con la escala.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
-<p>El mando de 0…12&nbsp;V de la fuente alimenta el medidor de campo: déjalo a tope.</p>
+<p>El mando de 0…12&nbsp;V de la fuente alimenta el medidor de campo. Déjalo a tope.</p>
 <p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>

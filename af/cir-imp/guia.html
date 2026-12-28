@@ -1,11 +1,17 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>Cuando la corriente que pasa por una bobina cambia, en ella se induce una fuerza electromotriz que se opone al cambio. Por eso, en corriente alterna, una bobina limita la corriente, más cuanto mayor es la frecuencia, y la retrasa respecto de la tensión. En serie con una resistencia, el retraso queda entre 0 y 90°.</p>
+<p>El efecto conjunto se describe con un número complejo, la impedancia, <i>Z</i>. Su módulo es el cociente entre la tensión y la corriente eficaces, y su argumento, el desfase entre las dos. Se miden en el osciloscopio comparando la onda del generador con la de la resistencia, que está en fase con la corriente.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Medir la impedancia de una bobina y una resistencia en serie en corriente alterna y compararla con la calculada.</p>
 <h2>Fundamento</h2>
-<p>Una resistencia <i>R</i> y una bobina <i>L</i> en serie equivalen a una impedancia</p>
+<p>La impedancia de una resistencia <i>R</i> y una bobina de inductancia <i>L</i> en serie es</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalente igual a R más i por L por omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>. Su módulo sale de la tensión eficaz del generador, <i>V</i><sub>g</sub>, y de la de la resistencia, <i>V</i><sub>R</sub>, que da la corriente, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>:</p>
+<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, con <i>f</i>, la frecuencia. Su módulo se obtiene de la tensión eficaz del generador, <i>V</i><sub>g</sub>, y de la de la resistencia, <i>V</i><sub>R</sub>, que da la corriente, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, con</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="módulo de Z equivalente igual a V sub g partido por I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>Su argumento es el desfase entre las dos tensiones, que sale del tiempo Δ<i>t</i> que la segunda va retrasada y del periodo <i>T</i>:</p>
+<p>Su argumento es el desfase entre las dos tensiones, que se obtiene del tiempo Δ<i>t</i> que la segunda va retrasada y del periodo <i>T</i> con</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta fi igual a dos pi por delta t partido por T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
 <h2>Qué hacer</h2>
 <p>El circuito está en la hoja de la mesa («Esquema»). El canal&nbsp;1 mide <i>V</i><sub>g</sub> y el canal&nbsp;2, <i>V</i><sub>R</sub>.</p>

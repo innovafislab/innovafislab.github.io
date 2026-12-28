@@ -1,16 +1,23 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>El osciloscopio representa cómo varía una tensión con el tiempo. Mide la señal de entrada a intervalos muy cortos y la dibuja en la pantalla de izquierda a derecha, un barrido tras otro. El disparo hace que cada barrido empiece en el mismo punto de la señal, y por eso, si es periódica, la imagen aparece quieta.</p>
+<p>La pantalla está dividida en una cuadrícula. La escala vertical (V/div) dice cuántos voltios vale cada cuadro de alto, y la horizontal (s/div), cuántos segundos vale de ancho. Con ellas se miden aquí la tensión y el periodo de la señal de un generador de funciones.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Aprender a manejar un osciloscopio y medir con él el periodo y la tensión de una señal.</p>
 <h2>Fundamento</h2>
-<p>El osciloscopio dibuja la tensión, en vertical, frente al tiempo, en horizontal. La escala dice cuánto vale cada cuadro: V/div y s/div. Del periodo <i>T</i> y de la tensión de pico a pico <i>V</i><sub>pp</sub> salen la frecuencia, la amplitud y, en una señal senoidal, el valor eficaz:</p>
+<p>Del periodo, <i>T</i>, y de la tensión de pico a pico, <i>V</i><sub>pp</sub>, que va de la cresta de abajo a la de arriba, se obtienen la frecuencia, <i>f</i>, la amplitud, <i>V</i><sub>p</sub>, y, en una señal senoidal, el valor eficaz, <i>V</i><sub>ef</sub>, con</p>
 <div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div>
 <div class="eq" data-tex="V_{\mathrm p}=\dfrac{V_{\mathrm{pp}}}{2}" aria-label="V sub p igual a V sub p p partido por dos"><i>V</i><sub>p</sub> = <i>V</i><sub>pp</sub>/2</div>
 <div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{V_{\mathrm p}}{\sqrt{2}}" aria-label="V eficaz igual a V sub p partido por la raíz de dos"><i>V</i><sub>ef</sub> = <i>V</i><sub>p</sub>/√2</div>
+<p>El valor eficaz es el de la tensión continua que daría la misma potencia.</p>
 <h2>Qué hacer</h2>
-<p><b>Escalas.</b> Con «Vertical» y «Horizontal», haz que la señal ocupe casi toda la altura y se vea un periodo entero.</p>
+<p><b>Escalas.</b> Con «Vertical» (V/div) y «Horizontal» (s/div), haz que la señal ocupe casi toda la altura y se vea un periodo entero.</p>
 <p><b>Disparo.</b> Deja «Nivel» dentro de la señal. Si queda fuera, la imagen no se está quieta.</p>
-<p><b>Periodo.</b> Con «Seno», pon <i>f</i>&nbsp;=&nbsp;50, 100, 500, 1000, 5000 y 10&nbsp;000&nbsp;Hz. En cada una, lleva los cursores de tiempo al principio y al final de un periodo: Δ<i>T</i> es <i>T</i>. Calcula <i>f</i> y compárala con la del generador.</p>
-<p><b>Tensión.</b> Con <i>f</i>&nbsp;=&nbsp;100&nbsp;Hz, pon cinco amplitudes entre 0,5 y 5&nbsp;V. En cada una, lleva los cursores de voltaje a la cresta de arriba y a la de abajo: Δ<i>V</i> es <i>V</i><sub>pp</sub>. Calcula <i>V</i><sub>p</sub> y <i>V</i><sub>ef</sub>.</p>
-<p>La tecla «Medidas» del osciloscopio da los mismos valores: úsala para comprobarlos.</p>
+<p><b>Periodo.</b> Con «Seno», pon <i>f</i>&nbsp;=&nbsp;50, 100, 500, 1000, 5000 y 10&nbsp;000&nbsp;Hz. En cada una, lleva los cursores de tiempo al principio y al final de un periodo. El valor de Δ<i>T</i> es <i>T</i>. Calcula <i>f</i> y compárala con la del generador.</p>
+<p><b>Tensión.</b> Con <i>f</i>&nbsp;=&nbsp;100&nbsp;Hz, pon cinco amplitudes entre 0,5 y 5&nbsp;V. En cada una, lleva los cursores de voltaje a la cresta de arriba y a la de abajo. El valor de Δ<i>V</i> es <i>V</i><sub>pp</sub>. Calcula <i>V</i><sub>p</sub> y <i>V</i><sub>ef</sub>.</p>
+<p>La tecla «Medidas» del osciloscopio da los mismos valores. Úsala para comprobarlos.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>f</i> del generador (Hz)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10&nbsp;000</td><td></td><td></td></tr></table>
 <table><tr><th><i>V</i><sub>pp</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>p</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>

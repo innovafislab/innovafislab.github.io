@@ -1,16 +1,22 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>Un circuito de fuentes y resistencias, visto desde dos de sus puntos, equivale a una fuente <i>V</i><sub>th</sub> en serie con una resistencia <i>R</i><sub>th</sub>, según el teorema de Thévenin. Si entre esos puntos se conecta una carga, <i>R</i><sub>e</sub>, la potencia que recibe es el producto de su tensión por su corriente. Con una carga muy pequeña la tensión es casi nula, y con una muy grande lo es la corriente.</p>
+<p>Entre los dos extremos, la potencia pasa por un máximo, que se alcanza cuando <i>R</i><sub>e</sub> es igual a <i>R</i><sub>th</sub>. Se comprueba variando la carga con una caja de décadas.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Comprobar que un circuito entrega la mayor potencia cuando la resistencia que se le conecta, <i>R</i><sub>e</sub>, es igual a su resistencia de Thévenin, <i>R</i><sub>th</sub>.</p>
 <h2>Fundamento</h2>
 <p>El circuito equivale a una fuente <i>V</i><sub>th</sub> en serie con una resistencia <i>R</i><sub>th</sub>. La potencia que recibe la resistencia <i>R</i><sub>e</sub> conectada a él es</p>
 <div class="eq" data-tex="P_s=R_e\,I^2=\dfrac{R_e\,V_{\mathrm{th}}^2}{(R_{\mathrm{th}}+R_e)^2}" aria-label="P sub s igual a R sub e por I al cuadrado, igual a R sub e por V de Thévenin al cuadrado partido por el cuadrado de la suma de R de Thévenin y R sub e"><i>P</i><sub>s</sub> = <i>R</i><sub>e</sub>&thinsp;<i>I</i>² = <i>R</i><sub>e</sub>&thinsp;<i>V</i><sub>th</sub>²/(<i>R</i><sub>th</sub> + <i>R</i><sub>e</sub>)²</div>
-<p>y es máxima cuando</p>
+<p>donde <i>I</i> es la corriente que pasa por ella. Es máxima cuando</p>
 <div class="eq" data-tex="R_e=R_{\mathrm{th}}" aria-label="R sub e igual a R de Thévenin"><i>R</i><sub>e</sub> = <i>R</i><sub>th</sub></div>
 <h2>Qué hacer</h2>
 <p>El circuito está en la hoja de la mesa («Esquema»). La caja de décadas hace de <i>R</i><sub>e</sub>.</p>
 <p><b>Thévenin.</b> Pon la fuente entre 5 y 15&nbsp;V con «Fuente» y no la muevas más. Con «Abierto», el voltímetro da <i>V</i><sub>th</sub>. Con «Corto», el amperímetro da <i>I</i><sub>cc</sub>. Calcula <i>R</i><sub>th</sub>&nbsp;=&nbsp;<i>V</i><sub>th</sub>/<i>I</i><sub>cc</sub>.</p>
 <p><b>Potencia.</b> Con «Carga», pon en la caja <i>R</i><sub>e</sub>&nbsp;=&nbsp;<i>x</i> <i>R</i><sub>th</sub> para los 21 valores de <i>x</i> de la ficha, de 0,1 a 10. Anota <i>R</i><sub>e</sub>, <i>V</i><sub>AB</sub> e <i>I</i>, y calcula <i>P</i><sub>s</sub>&nbsp;=&nbsp;<i>V</i><sub>AB</sub> <i>I</i>.</p>
 <p>Usa en cada polímetro el alcance más bajo en el que quepa la lectura.</p>
-<p>Representa <i>P</i><sub>s</sub> frente a <i>R</i><sub>e</sub>, con el eje horizontal logarítmico, y compara la resistencia del máximo con <i>R</i><sub>th</sub>.</p>
+<p><b>Resultado.</b> Representa <i>P</i><sub>s</sub> frente a <i>R</i><sub>e</sub>, con el eje horizontal logarítmico, y compara la resistencia del máximo con <i>R</i><sub>th</sub>.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>V</i><sub>th</sub> ± <i>ε</i> (V)</th><th><i>I</i><sub>cc</sub> ± <i>ε</i> (A)</th><th><i>R</i><sub>th</sub> ± <i>ε</i> (Ω)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
 <table><tr><th><i>x</i></th><th><i>x</i> <i>R</i><sub>th</sub> (Ω)</th><th><i>R</i><sub>e</sub> (Ω)</th><th><i>V</i><sub>AB</sub> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>P</i><sub>s</sub> ± <i>ε</i> (W)</th></tr><tr><td>0,1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>

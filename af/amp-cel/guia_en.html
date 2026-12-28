@@ -1,13 +1,15 @@
 <template id="guiaEN">
 <!--exp-->
 <h2>The experiment</h2>
-//@@FILE esq_en.html
-<p>A voltage, Δ<i>V</i>, is applied between two metal plates facing each other. Positive charge builds up on one and negative charge on the other, and an electric field, <i>E</i>, appears between them: any charge placed there would be pushed from one plate to the other. The field is the same at all points, and a meter reads it at the centre of one plate.</p>
 <div class="pp pp1">
-<p>In this part the voltage is raised without moving the plates, to see how the field grows.</p>
+//@@FILE esq_en.html
+<p>When a voltage Δ<i>V</i> is applied between two parallel metal plates, they charge with opposite signs and an electric field, <i>E</i>, appears between them, directed from the positive one to the negative one. If the separation is small compared with the size of the plates, the field is uniform, except near the edges. It is measured by a sensor placed at the centre of one of them.</p>
+<p>In this part, how the field changes with the voltage is measured, without moving the plates.</p>
 </div>
 <div class="pp pp2">
-<p>In this part the plates are moved apart without changing the voltage, to see how the field drops.</p>
+//@@FILE esq_en.html
+<p>When a voltage Δ<i>V</i> is applied between two parallel metal plates, they charge with opposite signs and an electric field, <i>E</i>, appears between them, directed from the positive one to the negative one. If the separation is small compared with the size of the plates, the field is uniform, except near the edges. It is measured by a sensor placed at the centre of one of them.</p>
+<p>In this part, how the field changes with the separation of the plates is measured, without changing the voltage.</p>
 </div>
 <!--/exp-->
 <h2>Aim</h2>
@@ -16,13 +18,13 @@
 <h2>Theory</h2>
 <p>With the plates a distance <i>d</i> apart, the field is</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Electric field between the plates"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<p>The meter does not give the field directly, but a voltage proportional to it, <i>V</i><sub>out</sub>, according to the scale chosen (1, 10 or 100&nbsp;kV/m):</p>
+<p>The meter does not give the field directly, but a voltage proportional to it, <i>V</i><sub>out</sub>, according to the scale chosen (1, 10 or 100&nbsp;kV/m), so that</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{out}}}{10\ \text{V}}\times\text{scale}" aria-label="Conversion of the output voltage into field"><i>E</i> = (<i>V</i><sub>out</sub> / 10 V) × scale</div>
 <h2>What to do</h2>
 <p><b>Zero.</b> Before starting, and every time you move the plate, set Δ<i>V</i>&nbsp;=&nbsp;0 and the 1&nbsp;kV/m scale, and turn “Zero” until “OUTPUT <i>E</i>” shows 0.00&nbsp;V.</p>
 <p class="pp pp1"><b>Measurements.</b> With <i>d</i>&nbsp;=&nbsp;10&nbsp;cm, take Δ<i>V</i> from 0 to 150&nbsp;V, in steps of 15&nbsp;V, with “Voltage Δ<i>V</i>”. Each time, read “OUTPUT <i>E</i>” and work out <i>E</i>.</p>
 <p class="pp pp2"><b>Measurements.</b> With Δ<i>V</i>&nbsp;=&nbsp;150&nbsp;V, take <i>d</i> from 5 to 15&nbsp;cm, in steps of 1&nbsp;cm, with “Separation <i>d</i>”. Each time, read “OUTPUT <i>E</i>” and work out <i>E</i>.</p>
-<p><b>Scale.</b> Use the lowest one in which the output does not reach 10&nbsp;V: it is changed with “Scale”.</p>
+<p><b>Scale.</b> Use the lowest one in which the output does not reach 10&nbsp;V. It is changed with “Scale”.</p>
 <p class="pp pp1"><b>Result.</b> Plot <i>E</i> against Δ<i>V</i>, fit the straight line <i>E</i>&nbsp;=&nbsp;<i>a</i> Δ<i>V</i>&nbsp;+&nbsp;<i>b</i> and compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
 <p class="pp pp2"><b>Result.</b> Plot ln <i>E</i> against ln <i>d</i>, fit the straight line ln <i>E</i>&nbsp;=&nbsp;<i>a</i> ln <i>d</i>&nbsp;+&nbsp;<i>b</i> and compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
 <h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
@@ -30,11 +32,11 @@
 <table class="pp pp1"><tr><th>Δ<i>V</i> ± <i>ε</i> (V)</th><th><i>E</i> ± <i>ε</i> (kV/m)</th></tr><tr><td>0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>150</td><td></td></tr></table>
 <table class="pp pp2"><tr><th><i>d</i> ± <i>ε</i> (cm)</th><th>ln <i>d</i> ± <i>ε</i></th><th><i>E</i> ± <i>ε</i> (kV/m)</th><th>ln <i>E</i> ± <i>ε</i></th></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>Δ<i>V</i> is read on the “VOLTAGE Δ<i>V</i>” multimeter: its error is one unit of the last digit.</p>
-<p><i>d</i> is read on the ruler of the bench, below the inner face of the movable plate: its error is half a division, 0.5&nbsp;mm.</p>
+<p>Δ<i>V</i> is read on the “VOLTAGE Δ<i>V</i>” multimeter, and its error is one unit of the last digit.</p>
+<p><i>d</i> is read on the ruler of the bench, below the inner face of the movable plate, and its error is half a division, 0.5&nbsp;mm.</p>
 <p>The error of <i>E</i> is one unit of the last digit of “OUTPUT <i>E</i>”, converted into field with the scale.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
-<p>The 0…12&nbsp;V knob of the power supply feeds the field meter: leave it at its maximum.</p>
+<p>The 0…12&nbsp;V knob of the power supply feeds the field meter. Leave it at its maximum.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>

@@ -2,18 +2,18 @@
 <h2>El experimento</h2>
 <div class="pp pp1">
 //@@FILE esq_p1.html
-<p>Un láser ilumina dos rendijas muy finas y muy juntas. De cada una sale luz en todas direcciones, y en la pantalla las dos se suman: donde llegan acompasadas se refuerzan, y donde no, se anulan. Por eso no se ven dos rayas, sino una fila de manchas brillantes separadas por zonas oscuras.</p>
-<p>La distancia entre las manchas depende de la longitud de onda de la luz: midiéndola con una regla se obtiene una longitud miles de veces menor que un milímetro.</p>
+<p>Un láser ilumina dos rendijas muy próximas, que por difracción se comportan como dos focos coherentes. En la pantalla se superponen las dos ondas. Hay un máximo donde la diferencia entre los dos caminos es un número entero de longitudes de onda, y un mínimo donde es un número semientero.</p>
+<p>Resulta una serie de máximos equidistantes, cuya separación es proporcional a la longitud de onda y a la distancia a la pantalla e inversamente proporcional a la distancia entre las rendijas. Midiéndola con una regla se obtiene la longitud de onda del láser, inferior a una milésima de milímetro.</p>
 </div>
 <div class="pp pp2">
 //@@FILE esq_p2.html
-<p>Un láser atraviesa un agujero de una fracción de milímetro. En la pantalla no se ve la sombra del agujero, sino una mancha brillante rodeada de anillos: es la difracción, que aparece cuando la luz pasa por algo muy pequeño.</p>
-<p>Cuanto menor es el agujero, más grandes son los anillos, y por eso midiendo uno se sabe el tamaño del agujero.</p>
+<p>Un láser atraviesa una abertura circular de unas décimas de milímetro. Según el principio de Huygens, cada punto de la abertura emite una onda secundaria, y todas ellas interfieren en la pantalla. El resultado es la figura de difracción de Airy, un disco central muy brillante rodeado de anillos cada vez más débiles.</p>
+<p>Cuanto menor es la abertura, más se abre la figura. Con una longitud de onda conocida, el radio de los anillos da el de la abertura.</p>
 </div>
 <div class="pp pp3">
 //@@FILE esq_p3.html
-<p>Un láser atraviesa una red de difracción: una placa con muchísimas líneas, todas a la misma distancia. La luz que pasa entre ellas solo se refuerza en unas pocas direcciones, y en la pantalla se ven puntos separados.</p>
-<p>Cuanto más juntas están las líneas, más se separan los puntos, y por eso midiéndolos se sabe la distancia entre líneas.</p>
+<p>Una red de difracción es una placa con muchas líneas paralelas, todas a la misma distancia. Las ondas que salen de las rendijas que quedan entre ellas interfieren, y solo se refuerzan en las direcciones en las que la diferencia de camino entre dos contiguas es un número entero de longitudes de onda. Por eso en la pantalla se ven máximos estrechos y separados.</p>
+<p>Cuanto más juntas están las líneas, mayores son esos ángulos. Con una longitud de onda conocida, la posición de los máximos da la distancia entre líneas.</p>
 </div>
 <!--/exp-->
 <h2>Objetivo</h2>
@@ -21,7 +21,7 @@
 <p class="pp pp2">Medir el radio <i>R</i> de una abertura circular con la difracción de un láser de longitud de onda conocida.</p>
 <p class="pp pp3">Medir la separación <i>d</i> entre las líneas de dos redes con la difracción de un láser de longitud de onda conocida.</p>
 <h2>Fundamento</h2>
-<p class="pp pp1">Con dos rendijas separadas una distancia <i>g</i> y la pantalla a una distancia <i>a</i> de ellas, el máximo de orden <i>n</i> queda a una distancia <i>d</i><sub>n</sub> del central:</p>
+<p class="pp pp1">Con dos rendijas separadas una distancia <i>g</i> y la pantalla a una distancia <i>a</i> de ellas, el máximo de orden <i>n</i> queda a una distancia <i>d</i><sub>n</sub> del central que cumple</p>
 <div class="pp pp1"><div class="eq" data-tex="n\lambda=\dfrac{g}{a}\,d_n" aria-label="n lambda igual a g partido por a, por d sub n"><i>nλ</i> = (<i>g</i>/<i>a</i>)·<i>d</i><sub>n</sub></div></div>
 <p class="pp pp2">En una abertura circular de radio <i>R</i>, el anillo de orden <i>n</i> se ve en una dirección <i>ϕ</i><sub>n</sub> que cumple</p>
 <div class="pp pp2"><div class="eq" data-tex="\operatorname{sen}\phi_n=\dfrac{k_n}{R}\,n\lambda" aria-label="seno de fi sub n igual a k sub n partido por R, por n lambda">sen <i>ϕ</i><sub>n</sub> = (<i>k</i><sub>n</sub>/<i>R</i>)·<i>nλ</i></div></div>
@@ -37,7 +37,7 @@
 <p class="pp pp1">Representa +<i>d</i><sub>n</sub> y −<i>d</i><sub>n</sub> frente a <i>n</i>, ajusta las dos rectas y obtén <i>λ</i>. Calcúlala también para cada <i>n</i>, con su media y su error, y compara los dos resultados.</p>
 <p class="pp pp2">Con varias distancias <i>a</i>, mide el radio <i>r</i><sub>n</sub> del mayor anillo que se vea con nitidez, brillante u oscuro, y anota su orden <i>n</i> y si es máximo o mínimo. Calcula cada vez <i>R</i> y, al final, su media con su error. Compáralo con el diámetro escrito en la placa.</p>
 <p class="pp pp3">Elige una red y mide <i>r</i><sub>n</sub> para varios órdenes. Calcula <i>d</i> con cada uno, su media con su error y las líneas que hay por milímetro. Repítelo con la otra red y compáralo con lo que pone en cada placa.</p>
-<p class="pp pp3">En alguna red hay máximos que casi no se ven: tenlo en cuenta al contar el orden <i>n</i>.</p>
+<p class="pp pp3">En alguna red hay máximos que casi no se ven. Tenlo en cuenta al contar el orden <i>n</i>.</p>
 <h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="pp pp2">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="pp pp3">Tabla <small class="rw">(rellenar en Word)</small></h2>
@@ -45,9 +45,9 @@
 <table class="pp pp2"><tr><th><i>a</i> ± <i>E</i><sub>a</sub> (mm)</th><th><i>n</i></th><th>máx/mín</th><th><i>r</i><sub>n</sub> ± <i>E</i><sub>r</sub> (mm)</th><th><i>R</i> ± <i>E</i><sub>R</sub> (mm)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>n</i></th><th><i>r</i><sub>n</sub> ± <i>E</i><sub>r</sub> (mm)</th><th><i>d</i> ± <i>E</i><sub>d</sub> (mm)</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>λ</i> está escrita en el costado del láser: haz doble clic en él.</p>
+<p><i>λ</i> está escrita en el costado del láser, que se ve de cerca con un doble clic.</p>
 <p class="pp pp1">El error de <i>a</i> y el de <i>d</i><sub>n</sub> es 1&nbsp;mm, la división de la escala.</p>
-<p class="pp pp2">El error de <i>a</i> es 1&nbsp;mm. Mide el diámetro del anillo y divídelo entre dos: el error de <i>r</i><sub>n</sub> es entonces 0,5&nbsp;mm.</p>
+<p class="pp pp2">El error de <i>a</i> es 1&nbsp;mm. Mide el diámetro del anillo y divídelo entre dos, con lo que el error de <i>r</i><sub>n</sub> es 0,5&nbsp;mm.</p>
 <p class="pp pp2">En <i>k</i><sub>n</sub>, <i>n</i>&nbsp;=&nbsp;1 son el máximo central y el primer anillo oscuro; <i>n</i>&nbsp;=&nbsp;2, el primer anillo brillante y el segundo oscuro, y así sucesivamente.</p>
 <table class="kt pp pp2"><tr><th><i>n</i></th><th><i>k</i><sub>n</sub> máx</th><th><i>k</i><sub>n</sub> mín</th></tr><tr><td>1</td><td>0,00</td><td>0,61</td></tr><tr><td>2</td><td>0,41</td><td>0,56</td></tr><tr><td>3</td><td>0,44</td><td>0,54</td></tr><tr><td>4</td><td>0,46</td><td>0,53</td></tr></table>
 <p class="pp pp3">El error de <i>a</i> y el de <i>r</i><sub>n</sub> es 1&nbsp;mm, la división de la escala.</p>

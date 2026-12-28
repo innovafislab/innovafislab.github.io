@@ -1,17 +1,23 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>When a capacitor is connected to a voltage <i>V</i><sub>0</sub> through a resistor, the current is largest at first and drops as the capacitor charges, because its own voltage opposes that of the source. That is why its voltage grows exponentially up to <i>V</i><sub>0</sub>. The time constant, <i>τ</i>, sets how fast, and it is the time in which 63.2&nbsp;% of the charge is completed.</p>
+<p>A generator applies a square wave, which charges and discharges the capacitor again and again, and the oscilloscope shows the curve. <i>τ</i> is measured with it.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To measure the time constant <i>τ</i> with which a capacitor charges through a resistor.</p>
 <h2>Theory</h2>
-<p>When a resistor <i>R</i> and a capacitor <i>C</i> in series are connected to a voltage <i>V</i><sub>0</sub>, that of the capacitor grows until it equals it:</p>
+<p>When a resistor <i>R</i> and a capacitor <i>C</i> in series are connected to a voltage <i>V</i><sub>0</sub>, that of the capacitor, <i>V</i><sub>C</sub>, grows with the time, <i>t</i>, according to</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C equals V sub zero times one minus e to the minus t over R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>The product <i>τ</i>&nbsp;=&nbsp;<i>RC</i> is the time constant: at <i>t</i>&nbsp;=&nbsp;<i>τ</i>, 63.2&nbsp;% of the charge has been completed. On the oscilloscope, the charge goes from an initial voltage <i>V</i><sub>i</sub> to a final one <i>V</i><sub>f</sub>, and what is left to finish is</p>
+<p>The product <i>τ</i>&nbsp;=&nbsp;<i>RC</i> is the time constant. On the oscilloscope, the charge goes from an initial voltage <i>V</i><sub>i</sub> to a final one <i>V</i><sub>f</sub>, and what is left to finish is</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final minus V sub C equals delta V times e to the minus t over tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
 <p>where Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
 <h2>What to do</h2>
 <p>The circuit is on the sheet on the table (“Diagram”). Channel&nbsp;1 measures the voltage of the generator and channel&nbsp;2 that of the capacitor, <i>V</i><sub>C</sub>.</p>
 <p><b>Charging curve.</b> Make the rise of <i>V</i><sub>C</sub> fill almost the whole screen, with “Time” and “CH2”. Follow it with cursor <i>b</i> (“Cursors”) and write down the time, <i>Tb</i>, and <i>V</i><sub>C</sub> at nine points, closer together at the start. Write down <i>V</i><sub>i</sub> and <i>V</i><sub>f</sub> as well.</p>
 <p class="lemo">Do the same with the discharge. The time is Δ<i>T</i>, with cursor <i>a</i> where the square wave drops.</p>
-<p><b>63.2&nbsp;% method.</b> Take cursor <i>b</i> to 63.2&nbsp;% of the rise: the time is <i>τ</i>.</p>
+<p><b>63.2&nbsp;% method.</b> Take cursor <i>b</i> to 63.2&nbsp;% of the rise. The time at that point is <i>τ</i>.</p>
 <p><b>Fit.</b> Plot ln(<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub>) against <i>t</i>, fit a straight line and obtain <i>τ</i> with its error. Compare the two values of <i>τ</i> with <i>RC</i>.</p>
 <p>“Measure <i>V</i><sub>R</sub>” swaps the two components, to see the voltage across the resistor.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>

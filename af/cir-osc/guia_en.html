@@ -1,17 +1,24 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>The oscilloscope represents how a voltage changes with time. It measures the input signal at very short intervals and draws it on the screen from left to right, one sweep after another. The trigger makes each sweep start at the same point of the signal, and so, if it is periodic, the image appears still.</p>
+<p>The screen is divided into a grid. The vertical scale (V/div) says how many volts each square is worth in height, and the horizontal one (s/div), how many seconds it is worth in width. Here the voltage and the period of the signal of a function generator are measured with them.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To learn how to use an oscilloscope and to measure the period and the voltage of a signal with it.</p>
 <h2>Theory</h2>
-<p>The oscilloscope draws the voltage, vertically, against time, horizontally. The scale says how much each square is worth: V/div and s/div. The period <i>T</i> and the peak-to-peak voltage <i>V</i><sub>pp</sub> give the frequency, the amplitude and, for a sine signal, the rms value:</p>
+<p>The period, <i>T</i>, and the peak-to-peak voltage, <i>V</i><sub>pp</sub>, which goes from the bottom crest to the top one, give the frequency, <i>f</i>, the amplitude, <i>V</i><sub>p</sub>, and, for a sine signal, the rms value, <i>V</i><sub>ef</sub>, with</p>
 <div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div>
 <div class="eq" data-tex="V_{\mathrm p}=\dfrac{V_{\mathrm{pp}}}{2}" aria-label="V sub p equals V sub p p over two"><i>V</i><sub>p</sub> = <i>V</i><sub>pp</sub>/2</div>
 <div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{V_{\mathrm p}}{\sqrt{2}}" aria-label="V rms equals V sub p over the root of two"><i>V</i><sub>ef</sub> = <i>V</i><sub>p</sub>/√2</div>
+<p>The rms value is that of the direct voltage that would give the same power.</p>
 <h2>What to do</h2>
-<p><b>Scales.</b> With “Vertical” and “Horizontal”, make the signal fill almost the whole height and show one full period.</p>
+<p><b>Scales.</b> With “Vertical” (V/div) and “Horizontal” (s/div), make the signal fill almost the whole height and show one full period.</p>
 <p><b>Trigger.</b> Keep “Level” within the signal. If it is outside, the image does not stay still.</p>
-<p><b>Period.</b> With “Sine”, set <i>f</i>&nbsp;=&nbsp;50, 100, 500, 1000, 5000 and 10&nbsp;000&nbsp;Hz. At each one, take the time cursors to the start and to the end of a period: Δ<i>T</i> is <i>T</i>. Work out <i>f</i> and compare it with that of the generator.</p>
-<p><b>Voltage.</b> With <i>f</i>&nbsp;=&nbsp;100&nbsp;Hz, set five amplitudes between 0.5 and 5&nbsp;V. At each one, take the voltage cursors to the top crest and to the bottom one: Δ<i>V</i> is <i>V</i><sub>pp</sub>. Work out <i>V</i><sub>p</sub> and <i>V</i><sub>ef</sub>.</p>
-<p>The “Medidas” (measurements) key of the oscilloscope gives the same values: use it to check them.</p>
+<p><b>Period.</b> With “Sine”, set <i>f</i>&nbsp;=&nbsp;50, 100, 500, 1000, 5000 and 10&nbsp;000&nbsp;Hz. At each one, take the time cursors to the start and to the end of a period. The value of Δ<i>T</i> is <i>T</i>. Work out <i>f</i> and compare it with that of the generator.</p>
+<p><b>Voltage.</b> With <i>f</i>&nbsp;=&nbsp;100&nbsp;Hz, set five amplitudes between 0.5 and 5&nbsp;V. At each one, take the voltage cursors to the top crest and to the bottom one. The value of Δ<i>V</i> is <i>V</i><sub>pp</sub>. Work out <i>V</i><sub>p</sub> and <i>V</i><sub>ef</sub>.</p>
+<p>The “Medidas” (measurements) key of the oscilloscope gives the same values. Use it to check them.</p>
 <h2>Tables <small class="rw">(fill in using Word)</small></h2>
 <table><tr><th><i>f</i> of the generator (Hz)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10&nbsp;000</td><td></td><td></td></tr></table>
 <table><tr><th><i>V</i><sub>pp</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>p</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
