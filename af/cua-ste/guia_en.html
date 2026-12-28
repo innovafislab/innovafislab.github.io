@@ -1,16 +1,30 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>The whole experiment consists in seeing how much the filament of a bulb radiates depending on how hot it is. Its temperature cannot be measured with a thermometer, but it is known from its resistance, which grows as it heats up.</p>
+<p>For that, the resistance of the cold filament has to be known first. A very small current, which does not heat it, is sent through it, and the voltage between its ends is measured.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>A current heats the filament of a bulb, which gets hotter than a thousand degrees and radiates: it gives out light and heat. In front of it there is a thermopile, a sensor that gives a higher voltage the more radiation it receives.</p>
+<p>As the current is raised, the filament gets hotter and radiates much more. Its temperature is known from its resistance, which is worked out with the voltage and the current.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p class="pp pp1">To measure the resistance at 0&nbsp;°C of the filament of a light bulb, <i>R</i><sub>0</sub>, which is needed to know its temperature in part 2.</p>
 <p class="pp pp2">To check that the power radiated by the filament of a light bulb grows with the fourth power of its temperature and to measure the Stefan-Boltzmann constant, <i>σ</i>.</p>
 <h2>Theory</h2>
-<p class="pp pp1">The temperature of the filament cannot be measured directly: it is worked out from its resistance, which depends on it, with <i>t</i> in °C, like this:</p>
+<p class="pp pp1">The resistance of the filament, <i>R</i>, depends on its temperature, <i>t</i>, in °C:</p>
 <div class="pp pp1"><div class="eq" data-tex="R=R_0\,(1+\alpha t+\beta t^{2})" aria-label="R equals R sub zero times, one plus alpha t plus beta t squared"><i>R</i> = <i>R</i><sub>0</sub> (1 + <i>αt</i> + <i>βt</i><sup>2</sup>)</div></div>
-<p class="pp pp1">If it is measured at the room temperature, <i>t</i><sub>amb</sub>,</p>
+<p class="pp pp1">where <i>R</i><sub>0</sub> is the resistance at 0&nbsp;°C, and <i>α</i> and <i>β</i> are two constants of tungsten, the metal of the filament. Measuring it at the room temperature, <i>t</i><sub>amb</sub>,</p>
 <div class="pp pp1"><div class="eq" data-tex="R_0=\dfrac{R(t_{\text{amb}})}{1+\alpha\,t_{\text{amb}}+\beta\,t_{\text{amb}}^{2}}" aria-label="R sub zero equals R of t ambient over, one plus alpha t ambient plus beta t ambient squared"><i>R</i><sub>0</sub> = <i>R</i>(<i>t</i><sub>amb</sub>) / (1 + <i>αt</i><sub>amb</sub> + <i>βt</i><sub>amb</sub><sup>2</sup>)</div></div>
 <p class="pp pp2">The thermopile gives a voltage proportional to the power radiated by the filament per unit area, <i>M</i><sub>e</sub>:</p>
 <div class="pp pp2"><div class="eq" data-tex="V_{\text{term}}=\gamma M_e=\gamma\,\sigma\,T^{4}" aria-label="V sub term equals gamma times M sub e, equals gamma times sigma times T to the fourth"><i>V</i><sub>term</sub> = <i>γ M</i><sub>e</sub> = <i>γ σ T</i><sup>4</sup></div></div>
-<p class="pp pp2">The temperature of the filament comes from its resistance, <i>R</i>, and from the <i>R</i><sub>0</sub> of part 1:</p>
+<p class="pp pp2">where <i>T</i> is the temperature of the filament, in kelvin, <i>σ</i> is the Stefan-Boltzmann constant and <i>γ</i> is a constant of the thermopile. The temperature comes from the resistance of the filament, <i>R</i>, and from its resistance at 0&nbsp;°C, <i>R</i><sub>0</sub>, which is measured in part 1:</p>
 <div class="pp pp2"><div class="eq" data-tex="\small T=273+\dfrac{\sqrt{\alpha^{2}+4\beta\,(R/R_0-1)}-\alpha}{2\beta}" aria-label="T equals 273 plus, over two beta, the root of alpha squared plus four beta times R over R sub zero minus one, minus alpha"><i>T</i> = 273 + [√(<i>α</i><sup>2</sup> + 4<i>β</i>(<i>R</i>/<i>R</i><sub>0</sub> − 1)) − <i>α</i>]/2<i>β</i></div></div>
+<p class="pp pp2">where <i>α</i> and <i>β</i> are two constants of tungsten, the metal of the filament.</p>
 <h2>What to do</h2>
 <p class="pp pp1">With “Source”, set the current <i>I</i> to 60, 100 and 140&nbsp;mA, so small that it does not heat the filament, and write down the voltage <i>V</i>. Work out <i>R</i>&nbsp;=&nbsp;<i>V</i>/<i>I</i> and its mean, and obtain <i>R</i><sub>0</sub> with its error.</p>
 <p class="pp pp2">With “Source”, take the voltage <i>V</i> of the lamp from 1 to 6&nbsp;V, in steps of 1&nbsp;V. At each step, wait for the readings to settle and write down <i>V</i>, <i>I</i> and the output of the amplifier, <i>V</i><sub>termA</sub>. Work out <i>V</i><sub>term</sub>&nbsp;=&nbsp;<i>V</i><sub>termA</sub>/10<sup>3</sup>, <i>R</i>&nbsp;=&nbsp;<i>V</i>/<i>I</i> and <i>T</i>.</p>

@@ -42,6 +42,9 @@ def F(x1,y1,x2,y2,c=None,w=2,s=8):
 def K(x1,y1,x2,y2,t='',c=NA,dx=0,dy=0,a='middle',s=13,w=1.5):
     g=math.atan2(y2-y1,x2-x1);k=5;o=L(x1+k*math.cos(g),y1+k*math.sin(g),x2-k*math.cos(g),y2-k*math.sin(g),c,w)+V(x1,y1,g+math.pi,c,7)+V(x2,y2,g,c,7)
     return o+(T((x1+x2)/2+dx,(y1+y2)/2+dy,t,c,s,a) if t else '')
+# cota de algo muy pequeño: dos flechas desde fuera, hacia (x1, y1) y (x2, y2), con el rótulo en (tx, ty)
+def Ke(x1,y1,x2,y2,t='',tx=0,ty=0,c=NA,l=13,a='middle',s=13):
+    g=math.atan2(y2-y1,x2-x1);u,v=math.cos(g),math.sin(g);return F(x1-l*u,y1-l*v,x1,y1,c,1.5,7)+F(x2+l*u,y2+l*v,x2,y2,c,1.5,7)+(T(tx,ty,t,c,s,a) if t else '')
 # muelle vertical u horizontal, de (x1, y1) a (x2, y2), con n espiras de ancho h
 def M(x1,y1,x2,y2,n=8,h=9,c=None,w=1.7):
     l=math.hypot(x2-x1,y2-y1);ux,uy=(x2-x1)/l,(y2-y1)/l;q=l*.10;p=[(x1,y1),(x1+ux*q,y1+uy*q)];s=(l-2*q)/(2*n)
@@ -59,10 +62,30 @@ def TE(x1,x2,y,c=GR):return B(x1,y-5,x2-x1,5,c,1.5,.55)
 def AP(x,y,w,h,t,c=None,fi='none',s=13):return R(x,y,w,h,c,1.7,fi,4)+T(x+w/2,y+h/2+s*.36,t,c,s)
 def G(o,x=0,y=0):return '<g transform="translate(%s %s)">%s</g>'%(f(x),f(y),o)
 def svg(w,h,o,t):return '<figure class="esq" style="margin:2px 0 14px"><svg viewBox="0 0 %s %s" role="img" aria-label="%s" style="display:block;width:100%%;max-width:%spx;height:auto;margin:0 auto" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>\n'%(f(w),f(h),html.escape(t,True),f(w*1.12),o)
+# Lo que cada archivo dice de su práctica: CAR, su carpeta; DIB, {nombre: función(en)}; EXP, los trozos de «El experimento», [(clase, dibujo, [párrafos en español], [en inglés])]: clase, la de la parte a la que corresponde ('p1', 'pp pp2'…), o nada si es para todas; dibujo, su nombre en DIB, o None
+INI,FIN='<!--exp-->','<!--/exp-->'
+def bloque(m,en):
+    o=INI+'\n<h2>'+('The experiment' if en else 'El experimento')+'</h2>\n'
+    for c,d,es,ing in m.EXP:
+        t=('' if d is None else '//@@FILE esq%s%s.html\n'%('_'+d if d else '','_en' if en else ''))+''.join('<p>%s</p>\n'%q for q in (ing if en else es))
+        o+='<div class="%s">\n%s</div>\n'%(c,t) if c else t
+    return o+FIN+'\n'
+def mete(s,b,desde=0):
+    import re
+    if INI in s[desde:]:
+        i=s.index(INI,desde);j=s.index(FIN,i)+len(FIN)+1;return s[:i]+b+s[j:]
+    i=re.compile('<h2').search(s,desde).start();return s[:i]+b+s[i:]
 if __name__=='__main__':
     H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);sys.modules['esq']=sys.modules['__main__'];import importlib
     for k in sys.argv[1:]:
-        m=importlib.import_module(k.replace('-','_'))
+        m=importlib.import_module(k.replace('-','_'));d='%s/../%s/'%(H,m.CAR)
         for n,fn in m.DIB.items():
-            for en in (0,1):
-                p='%s/../%s/esq%s%s.html'%(H,m.CAR if hasattr(m,'CAR') else k,'_'+n if n else '','_en' if en else '');open(p,'w',encoding='utf8').write(fn(en));print(os.path.normpath(p),os.path.getsize(p))
+            for en in (0,1):open(d+'esq%s%s.html'%('_'+n if n else '','_en' if en else ''),'w',encoding='utf8').write(fn(en))
+        if hasattr(m,'EXP'):
+            s=open(d+'guia.html',encoding='utf8').read()
+            if os.path.exists(d+'guia_en.html'):
+                e=open(d+'guia_en.html',encoding='utf8').read();open(d+'guia_en.html','w',encoding='utf8').write(mete(e,bloque(m,1)));s=mete(s,bloque(m,0))
+            else:
+                q=s.index('<template id="guiaEN"');a,b=s[:q],s[q:];s=mete(a,bloque(m,0))+mete(b,bloque(m,1))
+            open(d+'guia.html','w',encoding='utf8').write(s)
+        print(m.CAR,', '.join(m.DIB) or 'sin dibujo')
