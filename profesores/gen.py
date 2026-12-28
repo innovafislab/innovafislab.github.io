@@ -80,8 +80,7 @@ FOTOS = {('cuantica', 'Experimento de Franck-Hertz: mercurio'): BL['cuantica'] +
          ('fai', 'Péndulo simple'): 'Física/Péndulo simple', ('fai', 'Ley de Hooke: constante del muelle y periodo'): 'Física/Ley de Hooke',
          ('fai', 'Péndulo de Pohl I: oscilaciones amortiguadas'): BL['fai'] + '/Péndulo de Pohl', ('fai', 'Circuito RLC: oscilaciones amortiguadas y resistencia crítica'): BL['fai'] + '/Circuito RLC',
          ('fai', 'Péndulos acoplados: modos normales y batidos'): BL['fai'] + '/Péndulos acoplados',
-         ('faioi', 'Momento y momento angular I'): IO + 'Momento y momento angular', ('faioi', 'Momento y momento angular II'): IO + 'Momento y momento angular', ('faioi', 'Momento y momento angular III'): IO + 'Momento y momento angular',
-         ('faioi', 'Momento de inercia y conservación de la energía mecánica I'): MX, ('faioi', 'Momento de inercia y conservación de la energía mecánica II'): MX,
+         ('faioi', 'Momento de inercia y conservación de la energía mecánica'): IO + 'Momento de inercia y conservación de la energía mecánica I y II', # en la web eran dos tarjetas hasta el 28 dic 2026: la carpeta conserva aquel nombre
          ('mecanica', 'Momento y momento angular'): IO + 'Momento y momento angular', ('mecanica', 'Momento de inercia. Teorema de Steiner'): IO + 'Momento de inercia. Teorema de Steiner',
          ('mecanica', 'Oscilaciones forzadas'): BL['fai'] + '/Péndulo de Pohl', ('mecanica', 'Vibración de cuerdas'): 'Acústica y Fluidos/Vibración de cuerdas',
          ('mecanica', 'Conservación de la energía mecánica'): MX, ('mecanica', 'El giróscopo'): IO + 'El giróscopo'}
@@ -99,7 +98,7 @@ for k in list(FICHA) + list(FOTOS):
     if k not in usadas: sys.exit(f'SOBRA o ha cambiado de nombre: {k}')
 
 
-# varias prácticas seguidas con la misma ficha y las mismas fotos van en una sola tarjeta: «Momento y momento angular I, II y III», «Experimento de Franck-Hertz: mercurio y neón»
+# varias prácticas seguidas con la misma ficha y las mismas fotos van en una sola tarjeta: «Experimento de Franck-Hertz: mercurio y neón»
 def junta(ps):
     out = []
     for p, f, c in ps:
