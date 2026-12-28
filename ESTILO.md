@@ -96,14 +96,17 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 
 ## Guía
 
-Los apartados son siempre los mismos y en este orden: Objetivo, Fundamento, Qué hacer, Tabla, Datos y errores, Vista. Modelo: `af/vib/guia.html`.
+Es una guía rápida para hacer la práctica, no otra ficha. El profesor, el 28 dic 2026: «una guía rápida, como al grano para hacer la práctica […] con la idea, las fórmulas, las tablas que hay que rellenar, si hay algún error que haya que nombrar […]. Ya si el alumno quiere desarrollar más, que se vaya a la ficha».
 
-- Corta y al grano, alineada con la ficha: mismo procedimiento, mismas repeticiones, misma notación. Texto seguido, sin listas con viñetas.
-- Primero sitúa al alumno (qué se hace y para qué, también en cada parte) y luego dice cómo medir, nombrando los botones.
-- Cada símbolo, definido antes de usarlo. Una ecuación por línea, con aire, en KaTeX.
-- «Datos y errores» es concreto: qué magnitud, en qué aparato y de dónde sale su error (división de la escala, última cifra, nonio).
-- No se dice cómo se obtiene el resultado a partir de la pendiente o de la ordenada: eso lo deduce el alumno.
-- Sin guiones largos para incisos. Frases sencillas y completas.
+Los apartados son siempre los mismos y en este orden: Objetivo, Fundamento, Qué hacer, Tabla, Datos y errores, Vista. Modelos: `af/fis-cai/guia.html` (una parte) y `af/emo-ind/guia.html` (varias). Longitud: de 200 a 350 palabras a la vista en cada parte.
+
+- **Objetivo.** Una frase, y si hay partes, una por parte: qué se mide y a partir de qué.
+- **Fundamento.** La ley, su ecuación y qué es cada símbolo. Sin deducciones ni nada que ya cuente la ficha y no haga falta para medir. Cada símbolo, definido antes de usarlo. Una ecuación por línea, con aire, en KaTeX; en español, sen y tg.
+- **Qué hacer.** Párrafos cortos, con un título en negrita si hay varios pasos («Una medida.», «Resultado.»). El mismo procedimiento, intervalo, pasos y repeticiones que la ficha, nombrando los botones tal como están escritos. Acaba en qué se representa, qué recta se ajusta y qué se obtiene, sin decir cómo sale de la pendiente o de la ordenada: eso lo deduce el alumno.
+- **Tabla.** Las columnas de la ficha, con su unidad y «± ε» donde haga falta, y solo las filas primera, «…» y última. Las lecturas repetidas, «3 veces».
+- **Datos y errores.** Los datos que no se miden y, de cada medida, su error en pocas palabras y de dónde sale (división de la escala, última cifra, nonio). En los polímetros se dice «alcance».
+- **Vista.** La frase común («Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.») y, solo si hace falta, un aviso de manejo o de seguridad.
+- Texto seguido, sin viñetas ni guiones largos para incisos. Frases sencillas y completas. La versión inglesa dice lo mismo, frase por frase, con los botones como salen en inglés.
 
 ## En la web
 
