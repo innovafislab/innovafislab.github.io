@@ -9,6 +9,6 @@ const P9V=pila9({cp:[1,.0018,.0008,[-.42,.06,-.90],'r'],vp:[1,.0018,-.0008,[-.42
 /* ================= los cables ================= */
 const HZ=haz(SC,{C1:['r',120],C2:['y',90],C3:['y',120],C4:['b',170],V1:['r',90],V2:['k',90]}),COR=corrientes(HZ,['C1','C2','C3','C4']);
 /* ================= rótulos en la mesa ================= */
-const RT={vm:mesaT(0,0,0,'TENSIÓN ΔV','en bornes de la pila'),am:mesaT(0,0,0,'INTENSIDAD I','del circuito')};
+const RT={vm:mesaT(0,0,0,'TENSIÓN V','en bornes de la pila'),am:mesaT(0,0,0,'INTENSIDAD I','del circuito')};
 /* ================= lo que se mueve ================= */
 mueven(PT.g,P9V.g);
