@@ -140,9 +140,9 @@ function plaPaso(dt){const P=PLV;plaDib();
 LNGU.guias.push(plaLee);
 
 /* ================= panel ================= */
-mcTabs(FILT.map((F,i)=>[i,String(F.l)]),()=>S.fi,setFil,'Filtro, en nanómetros').classList.add('filt');
+{const w=mcRow('fil'),t=document.createElement('span'),R=mcTabs(FILT.map((F,i)=>[i,String(F.l)]),()=>S.fi,setFil,'Filtro, en nanómetros');t.className='flb';t.innerHTML='<span>Filtro</span> (nm)';R.classList.add('filt');w.append(t,R)}
 mcSl(()=>({l:()=>'Reóstato',n:'Cursor del reóstato',a:0,b:1,s:.0002,f:.0003,g:()=>S.rh,w:v=>setN('rh',v,0,1),hl:'reo'}));
-mcSl(()=>({l:()=>'Cero',n:'Cero del amplificador',a:-ZR,b:ZR,s:.0005,f:.001,g:()=>S.ze,w:v=>setN('ze',v,-ZR,ZR),hl:'ze'}));
+mcSl(()=>({l:()=>'Cero del amplificador',n:'Cero del amplificador',a:-ZR,b:ZR,s:.0005,f:.001,g:()=>S.ze,w:v=>setN('ze',v,-ZR,ZR),hl:'ze'}));
 mcActs([{go:true,h:()=>'<span>'+(S.sh?'Destapar la célula':'Tapar la célula')+'</span>',on:tapa}]);
 //@@FILE ayu.js
 const API={PLV:()=>PLV,AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,D,M1,M2,PDI,FIL,SHU,RHE,FUE,AMP,OPT,setN,setC,setM,setFil,tapa,red_,mide,pant,cellI,IKT:()=>IKT,wSync,GOL,CBC,lay:LAY};

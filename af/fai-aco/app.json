@@ -16,7 +16,7 @@
   "lab3d_d.js", "lab3d.js",
   "fis_sala2.js",
   "fis_pared.js", "fis_mate.js",
-  "fis_apa.js",
+  "fis_apa.js", "cinta.js",
   "fis_vis.js",
   "fis_mano2_d.js",
   "fis_mano2.js", "fai_mav.js",
@@ -25,5 +25,5 @@
  ],
  "aug": "Visualizar|fuerzas",
  "augsvg": "<svg width=\"22\" height=\"16\" viewBox=\"0 0 22 16\" aria-hidden=\"true\"><path d=\"M6 1 V9 M16 1 V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".55\"/><circle cx=\"6\" cy=\"10.500\" r=\"2\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"10.500\" r=\"2\" fill=\"currentColor\"/><path d=\"M8.300 14.500 H1.200 M3 12.700 L1.200 14.500 L3 16 M13.700 14.500 H20.800 M19 12.700 L20.800 14.500 L19 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.400\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"translate(0,-.8)\"/></svg>",
- "aria": "Montaje en 3D: dos soportes grises de tres pies con varillas de acero; de los ganchos de arriba cuelgan dos péndulos iguales, cada uno con un hilo y una pesa de latón; otro hilo une los dos péndulos en forma de V y de su centro cuelga un portapesas con pesas de ranura; delante, en la mesa, un cronómetro amarillo"
+ "aria": "Montaje en 3D: dos soportes grises de tres pies con varillas de acero; de los ganchos de arriba cuelgan dos péndulos iguales, cada uno con un hilo y una pesa de latón; otro hilo une los dos péndulos en forma de V y de su centro cuelga un portapesas con pesas de ranura; delante, en la mesa, un cronómetro amarillo y una cinta métrica"
 }

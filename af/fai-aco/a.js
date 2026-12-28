@@ -36,8 +36,11 @@ const CRG=GRU(),CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-3
 // los números de los péndulos, como serigrafiados en la mesa y alargados hacia el fondo, para que se lean desde delante
 const RNU=['1','2'].map(t=>{const f=(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(22,28,33,.92)';x.textAlign='center';x.textBaseline='alphabetic';x.font='800 236px '+FONT;x.fillText(t,W/2,H-38)},k=canvasTex(192,256,f);k.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(()=>{f(k.image.getContext('2d'),192,256);k.needsUpdate=true});
  const m=mat('#ffffff',.55,0,{map:k,transparent:true,opacity:.80,depthWrite:false,nocast:true,id:'mesaT',plane:'r'}),q=new THREE.Mesh(new THREE.PlaneGeometry(.036,.066).rotateX(-Math.PI/2),m);q.renderOrder=0;q.position.y=.0003;q.userData.noFit=q.userData.noFis=true;q.raycast=()=>{};SC.add(q);return q});
+/* ================= la cinta métrica, para medir L ================= */
+// Guardada, está en la mesa, a la izquierda (RRE: con la pantalla apaisada y en un móvil en vertical). Para medir, la caja se apoya en la mesa delante del péndulo 1 y la cinta, que es de acero y se aguanta sola, sube hasta el punto de suspensión (c.js). El canto de las rayas pasa a CDU de la recta que mide; CDN: lo que va por delante de los hilos
+const CDU=.0155,CDN=.0300,CTA=cinta(SC,{L:YS}),RGG=CTA.g,RRE=[[-.182,.150,.55],[-.176,.156,.55]].map(([x,z,a])=>mul(MX(x,CIN.b+.0002,z,0,a),MX(0,0,0,-Math.PI/2)));
 /* ================= las dos manos que los sueltan ================= */
 // Cada una coge su pesa por el canto, con la varilla entre los dedos, y llega desde fuera: la izquierda, a la del péndulo 1; la derecha, a la del 2. La postura es la de las pesas de la ley de Hooke, con los dedos ajustados a estas, algo más anchas (common/fai_apr.js)
 //@@FILE mano.js
 const MANS=[mano(SC,MANO_ACO,true).ejes(V3(0,1,0),V3(-.64,0,.768)),mano(SC,MANO_ACO).ejes(V3(0,1,0),V3(.64,0,.768))];aparta([MANS[0],true],[MANS[1]]);
-movil(...MANS.map(m=>m.g),CRG,...CRO.t.map(q=>q.g),...HA.map(o=>o.g),...HB.map(o=>o.g),...HV.map(o=>o.g),...NU.map(o=>o.g),...ORO.map(o=>o.g),POR.g,...PES.map(o=>o.g));
+movil(...MANS.map(m=>m.g),RGG,CRG,...CRO.t.map(q=>q.g),...HA.map(o=>o.g),...HB.map(o=>o.g),...HV.map(o=>o.g),...NU.map(o=>o.g),...ORO.map(o=>o.g),POR.g,...PES.map(o=>o.g));
