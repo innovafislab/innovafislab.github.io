@@ -115,7 +115,7 @@ function wSync(){const o=v(TALL),t=S.t;GP.visible=!t;GG.visible=!!t;
  for(let i=0;i<NS;i++){const q=DP[i],g=q.G;if(g.userData.fix)continue;g.position.copy(lleva(WR[i].clone().add(GBA.position),V3(0,YS,0),D.q[i]));
   const A0=!t&&i===D.cur?amp(D.a):0;q.set(AUGON?.0052*Math.min(1,A0)*Math.cos(D.sl):A0*VIS,AUGON)}
  for(const i of[0,1]){const z=t?amp(i?D.b:D.a):0;DG[i].set(AUGON?.0066*Math.min(1,z)*Math.cos(i?D.sb:D.sl):z*VIS*1.2,AUGON);AIR[i].g.visible=AUGON&&!!t;if(AIR[i].g.visible)AIR[i].set(.0125*Math.min(1,z)*Math.cos(i?D.sb:D.sl))}
- const pb=PB(o);PES.position.set(pb[0]+XPB-DG[1].u.value.x*flex(S.w)*(AUGON?1:0),YG+S.w*LAB.La,pb[1]);if(G.dirty&&(!D.viv||D.t-(D.tp||0)>.06||D.t<(D.tp||0))){D.tp=D.t;pantalla();G.dirty=false;if(WIN===PAN)PAN.sucio=true}}
+ const pb=PB(o);contacto();PES.position.set(pb[0]+XPB-DG[1].u.value.x*flex(S.w)*(AUGON?1:0),YG+S.w*LAB.La,pb[1]);if(G.dirty&&(!D.viv||D.t-(D.tp||0)>.06||D.t<(D.tp||0))){D.tp=D.t;pantalla();G.dirty=false;if(WIN===PAN)PAN.sucio=true}}
 const sig=()=>{mcSync();invalidate()};
 const FND=()=>{for(let i=0;i<NS;i++){DP[i].G.scale.set(LAB.b/BS,LAB.L[i]/LS[i],1);DP[i].u.value.y=LS[i];}for(const q of DG)q.G.scale.set(LAB.bl/.0080,LAB.La/LAl,1)};
 function diap(i){if(S.t||i===S.i)return;S.i=i;D.cur=i;D.mv=1;D.gp=false;if(D.seg.some(q=>q.hit)){D.from={p:MAZ.position.clone(),q:MAZ.quaternion.clone()};D.seg=[{fin:true,to:enMesa,d:.42,h:.04}];D.lt=0}D.a=[0,0];D.c=0;borra();sig()}

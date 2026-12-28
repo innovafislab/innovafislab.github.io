@@ -85,3 +85,13 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
 movil(MAZ,PES,CAL,...DP.map(d=>d.G));
 // la mesa, sin manchas de sombra
 mesaLisa();limpiaF();reflejoLigero();alcance();
+// La sombra de contacto del mazo y del calibre, apoyados en la mesa: la de lo que se mueve sale borrosa, y parecía que flotaban. CTO: el mazo, en dos trozos, el mango y la goma; de cada uno, sus dos extremos (x, altura y z, en la sala) y su radio. uCl: el calibre, su sitio y su giro; uCs: cuánto está abierto (mm) y si está en la mesa
+const CTO={a:[0,1].map(()=>new THREE.Vector4(9,9,9,0)),b:[0,1].map(()=>new THREE.Vector4(9,9,9,0))},uCl={value:new THREE.Vector4(9,9,0,0)},uCs={value:new THREE.Vector2(0,0)},VCT=V3();
+const contacto=()=>{const f=(i,x,z,r,k)=>{VCT.set(x,0,z).applyQuaternion(MAZ.quaternion).add(MAZ.position);CTO[k][i].set(VCT.x,VCT.y,VCT.z,r)};f(0,-LMZ+.012,0,.0100,'a');f(0,-LMZ+.080,0,.0062,'b');f(1,0,-.0040,.0132,'a');f(1,0,.0040,.0132,'b');CAL.updateWorldMatrix(true,false);const e=CAL.matrixWorld.elements;uCl.value.set(e[12],e[14],e[0],e[2]);uCs.value.set(CALU.uSl.value,Math.abs(e[9])>.97?Math.max(0,1-Math.max(0,e[13]-.0005)/.012)**2:0)};
+SC.traverse(q=>{const m=q.isMesh&&q.material,c=m&&m.userData.o;if(!c||c.plane!=='t'||c.cto)return;c.cto=1;const u={uKa:{value:CTO.a},uKb:{value:CTO.b},uCl,uCs};c.uniforms=Object.assign(c.uniforms||{},u);Object.assign(m.userData.u,u);c.head=(c.head||'')+`uniform vec4 uKa[2],uKb[2],uCl;uniform vec2 uCs;
+float rq(vec2 p,vec2 c,vec2 h){vec2 q=abs(p-c)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}
+float cq(vec2 p,vec2 a,vec2 b,float r,float s){vec2 e=b-a;float t=clamp(dot(p-a,e)/dot(e,e),0.,1.);return length(p-a-e*t)-mix(r,s,t);}
+`;c.frag+=`{vec2 p=vWP.xz,k=p-(uKa[0].xz+uKb[1].xz)*.5,l=uKa[0].xz-uKb[1].xz,g=p-uCl.xy;float ao=1.;
+ if(dot(k,k)<.25*dot(l,l)+.0126)for(int i=0;i<2;i++){vec2 e=uKb[i].xz-uKa[i].xz;float t=clamp(dot(p-uKa[i].xz,e)/max(dot(e,e),1e-9),0.,1.);vec4 c=mix(uKa[i],uKb[i],t);vec2 d=p-c.xz;ao*=1.-min(.97,.78*c.y*c.w/(dot(d,d)+c.y*c.y))*smoothstep(3.4,1.4,length(d)/max(c.w,1e-5));}
+ if(uCs.y>0.&&dot(g,g)<.05){vec2 z=vec2(g.x*uCl.z-g.y*uCl.w,-g.x*uCl.w-g.y*uCl.z)*1000.;float s=uCs.x,d=min(min(rq(z,vec2(79.5,7.5),vec2(92.5,7.5)),rq(z,vec2(s+19.2,5.7),vec2(20.8,13.6))),min(cq(z,vec2(-8.,-3.),vec2(-1.6,-38.2),4.6,1.5),cq(z,vec2(s+8.,-10.),vec2(s+1.6,-38.2),4.6,1.5)));d=max(d,0.);ao*=1.-uCs.y*(.5-.5*d/sqrt(d*d+9.))*.85;}
+ IR*=ao;}`});
