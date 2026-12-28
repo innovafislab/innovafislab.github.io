@@ -2467,7 +2467,7 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
 const HP=COD.ini('cuerda'),LAF={g:9.81,lab:{mu:HP.mu,p:1,w:Math.sqrt(HP.M*9.81/HP.mu)/(80*HP.L),c:COD.c||''},x:COD.c?.300-HP.L:0};
 /* ================= el laboratorio, detrás ================= */
 // detrás, una fila de mesas y la pizarra blanca
-salaH({az:174,jx:-.62});mate();
+salaH({az:174,jx:-.62,dx:.42});mate();
 /* ================= el generador de funciones ================= */
 // Caja de metal con dos costados de plástico y el frontal marfil. m: el centro de su base; el frontal mira a +z. FG: medidas del frontal impreso, en décimas de milímetro desde su esquina de arriba a la izquierda, tomadas de la foto; cl, lo que sobresale del frontal el origen de una clavija metida del todo (m). Devuelve los cuerpos que se mueven (kn, el mando; bt, las teclas), la pantalla y las matrices de sus bornes
 const FG={w:1440,h:580,y:.0500,z:.0672,cl:.0014,bt:[410,565,720,871],by:438,kn:[1258,186],bo:[[1168,449],[1349,449]],pan:[60,35,950,215]},fgP=(X,Y)=>[mm((X-FG.w/2)/10),FG.y+mm((FG.h/2-Y)/10)];
