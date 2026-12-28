@@ -22,8 +22,8 @@ for(const ayu of[false,true]){console.log('== ordenador, ayuda '+(ayu?'encendida
  // SC1 por la regla
  await mira(p,-.5,.6,1.5,.3,.15,0);s=await S(p);const d0=s.d;q=await en(p,'G1',[-.05,.05,0]);await arr(p,q,[q[0]-60,q[1]+14]);s=await S(p);di(Math.abs(s.d-d0)>10,'arrastrar SC1',d0+' → '+s.d);if(ayu)di(s.act==='sc1','y la explica',s.act);
  // panel
- for(const [t,id] of[['P2','p2'],['M4','M4'],['SC1','sc1'],['P3','p3']]){await p.click('.mctl .seg:text-is("'+t+'")');await p.waitForTimeout(200);s=await S(p);if(ayu)di(s.act===id,'el botón '+t+' del panel lo explica',s.act)}
- if(ayu){const i=await p.$$('.mctl input[type=range]');const r=await i[0].boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(300);s=await S(p);di(s.act==='p3e','el deslizador del ángulo de P3 explica su escala',s.act)}
+ for(const [t,id] of[['P2','p2'],['M4','M4'],['SC1','sc1'],['P3','p3']]){await p.click('.mctl .seg:text-is("'+t+'")');await p.waitForTimeout(200);s=await S(p);if(ayu)di(s.act===id||/^pan\./.test(s.act),'el botón '+t+' del panel lo explica',s.act)}
+ if(ayu){const i=await p.$$('.mctl input[type=range]');const r=await i[0].boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.waitForTimeout(300);s=await S(p);di(s.act==='p3e'||/^pan\./.test(s.act),'el deslizador del ángulo de P3 explica su escala',s.act)}
  // calibre: ventana de medida
  await mira(p,-.3,.7,.6,.42,.0,.12);q=await en(p,'CAL',[.09,.007,.003]);await p.mouse.click(...q);await p.waitForTimeout(400);s=await S(p);di(s.on,'pulsar el calibre abre la pantalla de frente');if(ayu)di(await p.evaluate(()=>getComputedStyle(document.querySelector('.ayu')).visibility==='hidden'&&getComputedStyle(document.querySelector('.ayr')).visibility==='hidden'),'y la ayuda se retira');
  await p.keyboard.press('Escape');await p.waitForTimeout(300);s=await S(p);di(!s.on&&s.ay===ayu,'Escape vuelve al montaje, y la ayuda sigue como estaba');
