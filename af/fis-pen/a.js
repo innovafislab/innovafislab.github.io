@@ -46,11 +46,14 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
  const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
 function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+/* ================= la cinta métrica, para medir la longitud ================= */
+// Guardada, está en la mesa (RRE: con la pantalla apaisada y en un móvil en vertical). Para medir, la caja se pone de pie en la mesa delante de la puerta y la cinta, que es de acero y se aguanta sola, sube hasta el punto de fijación (CEX: lo que sale). Las cifras miran a quien mide (CFI: su giro), y el canto de las rayas pasa a CDU del hilo. CDN: lo que va por delante. rme(e): su sitio cuando han salido e metros
+const CEX=PY-CIN.l-.0003,CTA=cinta(SC,{L:CEX}),RGG=CTA.g,CFI=-.35,CDU=.0145,CDN=.031,CNZ=V3(Math.sin(CFI),0,Math.cos(CFI)),CUX=V3(Math.cos(CFI),0,-Math.sin(CFI)),RRE=[[.270,.030,.5],[.180,.035,.5]].map(([x,z,a])=>mul(MX(x,CIN.b+.0002,z,0,a),MX(0,0,0,-Math.PI/2))),RMA=new THREE.Matrix4().makeBasis(V3(0,-1,0),CUX,CNZ),rme=e=>RMA.setPosition(V3(0,CIN.l+.0003+e,0).addScaledVector(CUX,-CDU).addScaledVector(CNZ,CDN));
 /* ================= la mano que la suelta ================= */
 // Coge la esfera por los lados, entre el pulgar y los dos primeros dedos, desde el lado del alumno y con los dedos apuntando al péndulo: caben entre las dos torres de la puerta y, al abrirse, la esfera sale entre ellos sin tocarlos
 const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));aparta([MAN]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+movil(PUE,BOL,MAN.g,RGG,...ALI.todo.map(o=>o.isObject3D?o:o.g));
 // la pizarra de la pared (fis_muro.js)
 const PIZA=pizarraG(muroG(),dibPendulo);
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)

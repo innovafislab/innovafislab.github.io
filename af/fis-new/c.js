@@ -106,7 +106,7 @@ const acota=(par,c)=>{const g=new THREE.Group();par.add(g);const ci=new THREE.Cy
 const pcota=(o,x0,x1,y,z,ya,yb,h)=>{const r=1e-5;o.g.position.set(mm(x0),mm(y),mm(z));const w=mm(x1-x0);o.l.position.x=h*.9;o.l.scale.set(Math.max(1e-6,w-1.8*h),r,r);o.a.position.x=w;o.a.scale.set(h,h*.22,h*.22);o.b.position.x=0;o.b.scale.set(-h,h*.22,h*.22);o.e.position.set(0,mm(ya-y),0);o.e.scale.set(r,mm(y-ya+4),r);o.f.position.set(w,mm(yb-y),0);o.f.scale.set(r,mm(y-yb+4),r)};
 // de un naranja vivo: sobre la mesa azul, en azul no se veía
 const AZC='#d9480f',CS=acota(COT,AZC),CD_=acota(COT,AZC),LS=letra('s',.029,AZC),LD=letra('Δs',.029,AZC);LD.center.set(.06,.42);COT.add(LS,LD);
-function cota(){const g=10*D.g,on=S.p===1&&D.f===0,y=240;pcota(CS,XF0,g,y,-74,NEW.yf+2,PHN.yb+UBO.h+2,.0125);LS.position.set(mm((XF0+g)/2),mm(y)+.004,mm(-74));CD_.g.visible=LD.visible=on;if(on){const w=DSP/2;pcota(CD_,XF0-w,XF0+w,NEW.yf+34,-96,NEW.yf+1,NEW.yf+1,.0100);LD.position.set(mm(XF0+w)+.012,mm(NEW.yf+34),-.096)}}
+function cota(){const g=10*D.g,on=D.f===0,y=240;pcota(CS,XF0,g,y,-74,NEW.yf+2,PHN.yb+UBO.h+2,.0125);LS.position.set(mm((XF0+g)/2),mm(y)+.004,mm(-74));CD_.g.visible=LD.visible=on;if(on){const w=DSP/2;pcota(CD_,XF0-w,XF0+w,NEW.yf+34,-96,NEW.yf+1,NEW.yf+1,.0100);LD.position.set(mm(XF0+w)+.012,mm(NEW.yf+34),-.096)}}
 
 /* ================= el haz de la puerta (vista añadida: en el laboratorio no se ve) ================= */
 // Cuando la pantalla lo corta, no llega al brazo de arriba
@@ -134,7 +134,7 @@ const F1=fig('Regla en la puerta (cm)',RZ1,'f1'),F2=document.createElement('div'
 /* ================= medir la anchura de la pantalla, con el calibre ================= */
 // La pantalla va tumbada, por detrás del carril: el calibre la abraza desde atrás, tumbado y con la cara rotulada hacia arriba, y se mira desde arriba. Solo con el carrito sujeto
 const FIL=Math.round(HP.ds*20000)/20,ZCA=-106,CM=calFis({lo:()=>FIL,ab:14,sal:V3(0,.050,0),
- m:()=>mul(CAR.matrixWorld,MX(mm(NEW.xf-FIL/2),mm(NEW.yf-NEW.yc)-.0015,mm(ZCA),-Math.PI/2)),via:()=>[MO.localToWorld(V3(.300,.330,.130)),MO.localToWorld(V3(.110,.300,-.060))],puede:()=>S.p&&libre(),toca:()=>SON.golpe('pesa',{v:.013,r:1.9,pos:CM.g.position}),
+ m:()=>mul(CAR.matrixWorld,MX(mm(NEW.xf-FIL/2),mm(NEW.yf-NEW.yc)-.0015,mm(ZCA),-Math.PI/2)),via:()=>[MO.localToWorld(V3(.300,.330,.130)),MO.localToWorld(V3(.110,.300,-.060))],puede:libre,toca:()=>SON.golpe('pesa',{v:.013,r:1.9,pos:CM.g.position}),
  v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,q=CAR.localToWorld(V3(mm(NEW.xf+10),mm(NEW.yf-NEW.yc),mm(-88)));return CAM.aspect>1?[q,Math.max(.30,.27/K),-.16,.92]:[q,.185/K,-.16,.92]},
  open(){USO.ev('calibre');sig()},close(){sig()}});
 Object.assign(KEYS,CM.keys);
@@ -143,7 +143,6 @@ Object.assign(KEYS,CM.keys);
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',fg_=v=>(v*1000).toFixed(1).replace('.',',')+' ± 0,1 g';
 const FSL=mcSl(()=>({l:()=>'<span>Puerta</span>',n:'Posición de la puerta',a:GMIN,b:GMAX,s:.01,f:.1,g:()=>S.g,w:setG,hl:'pue'}));MC.push(()=>{const b=!libre()||CM.on;if(FSL._b!==b){FSL._b=b;for(const q of FSL.querySelectorAll('input,button'))q.disabled=b;FSL.classList.toggle('off',b)}});
 const FAC=mcActs([{go:true,h:()=>'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar,off:()=>!libre()||CM.on},{h:()=>'<span>0,2×</span>',on:lenta,act:()=>S.l,off:()=>CM.on},{h:()=>CM.on?IB+'<span>Volver</span>':'<span>Medir Δ<i>s</i></span>',on:()=>CM.on?CM.hide():CM.show(),off:()=>!libre()}]);FAC.children[1].classList.add('len');FAC.children[2].classList.add('med');{const b=FAC.children[1].querySelector('button');b.title='Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real'}
-MC.push(()=>{FAC.children[2].style.display=S.p?'':'none'});
 // los datos que no se miden
 const FDA=mcRow('datn');for(const [t,v] of[['<i>m</i><sub>1</sub>: <span>pesas</span>',HP.mp1],['<i>m</i><sub>1</sub>: <span>portapesas</span>',HP.mh],['<i>m</i><sub>2</sub>: <span>carrito</span>',HP.m2]]){const d=document.createElement('div');d.className='mdat';d.innerHTML='<span>'+t+'</span><b>'+fg_(v)+'</b>';FDA.appendChild(d)}
 {const T=partes([['1','espacio<span class="pc"> y tiempo</span>'],['2','velocidad<span class="pc"> y tiempo</span>']],()=>S.p,setP);MC.push(()=>{const b=!libre();if(T._b!==b){T._b=b;for(const q of T.querySelectorAll('button'))q.disabled=b}})}
