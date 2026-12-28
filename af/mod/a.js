@@ -1,6 +1,6 @@
 /* ================= el laboratorio, detrás ================= */
 // detrás, una fila de mesas y la pizarra blanca
-salaH({az:174,jx:-.62});mate();
+salaH({az:174,jx:-.62,dx:.42});mate();
 //@@FILE gen_n.js
 /* ================= el montaje, como en las fotos del 21 de abril de 2023 ================= */
 // Los aparatos son los de la práctica de Física Aplicada a la Ingeniería (common/fai_vib.js). Aquí, además, el vibrador se desplaza por la mesa hasta dejar 0,600 m de cuerda, la longitud se mide con la cinta métrica y el generador tiene todos sus mandos
