@@ -1,7 +1,7 @@
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const cab=()=>CAB[TALL?'T':'S'].B,Y0F=FUN.y0,tb=(u0,u1,v0,v1,w0=-.0060,w1=.0060)=>zCaja(u0,u1,v0,v1,w0,w1,GM,TUB);
 const X={},RE=(q,e)=>({d:{es:'Deja quieta la lectura, para anotarla con calma: '+q+' solo se ve mientras se aprieta el pulsador.',en:'Holds the reading, so that it can be written down without haste: '+e+' is only seen while the push button is pressed.'}});
-ayPoM(X,'vol',VOL,'vol',['Vm',2,3],cab,{t3:RE('la tensión','the voltage')});ayPoM(X,'amp',AMP,'amp',['Az',1,2],cab,{t1:RE('la corriente','the current')});ayCrM(X,'cro');ayFuU(X,'fue',GF,cab);
+ayPoM(X,'vol',VOL,'vol',['Vm',2,3],cab,{t3:RE('la tensión','the voltage')});ayPoM(X,'amp',AMP,'amp',['Az',1,2],cab,{t1:RE('la corriente','the current')});ayCrM(X,'cro');ayFuU(X,'fue',GF,cab);ayFuT(X,'fue',GF,FUN.D,.0620,FUN.y0+.0400);
 [['Tecla «MODO»','“MODO” (mode) key','Cambia la pantalla de la derecha entre la temperatura y la humedad de la sala. Se deja en la temperatura.','Switches the display on the right between the temperature and the humidity of the room. It is left on the temperature.'],
  ['Tecla «MÁX / MÍN»','“MÁX / MÍN” (max / min) key','Enseña los valores más altos que ha medido y, con otro toque, los más bajos. Con el tercero vuelve a los de ahora, que son los que se anotan.','Shows the highest values it has measured and, with another press, the lowest. A third press goes back to the present ones, which are those to be written down.'],
  ['Tecla «UNIDAD»','“UNIDAD” (unit) key','Cambia las unidades: hPa y °C, o mmHg y °F. Se dejan hPa y °C.','Changes the units: hPa and °C, or mmHg and °F. They are left as hPa and °C.'],

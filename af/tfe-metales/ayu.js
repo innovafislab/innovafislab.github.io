@@ -5,7 +5,7 @@
  rsi=(a,b)=>({a,p:b,mat:MT.rsi,t:'Resistencia',d:'Fija la corriente que pasa por el calefactor y, con ella, el calor que da en cada segundo.'}),
  pri=(a,b)=>({a,p:b,z:zCil('x',CYR-.0014,CYR+.0010,.0034,.0412,0,b,MX(0,0,0,0,.44)),t:'Tornillo de la sonda',d:'Aprieta la sonda contra el metal para que tome su temperatura. Si quedara suelta, habría aire entre los dos, y la lectura llegaría con retraso.'}),
  BOR='Por aquí entra y sale la corriente del calefactor. El cable rojo va al borne unido a la lengüeta de metal, y el azul, al de la arandela blanca. No se pueden cambiar entre sí, porque el calefactor es un transistor.';
-const X={};ayPoM(X,'pol',POL,'pol',['TEM',1,2]);ayCrM(X,'cro');
+const X={};ayPoM(X,'pol',POL,'pol',['TEM',1,2]);ayCrM(X,'cro');ayFuT(X,'fue',GF,FBK.D,.0420,Y0F+.0380);
 X.ada=Object.assign({a:'pol',p:['tko'],n:1},AYD('Clavija de la sonda','Probe plug','Lleva los dos hilos de la sonda a los bornes µA mA °C y COM. Solo encaja en un sentido, porque los dos hilos son de metales distintos.','Takes the two wires of the probe to the µA mA °C and COM sockets. It only fits one way round, because the two wires are of different metals.'));
 X.fsa=Object.assign({a:'fue',p:[GF],z:[0,2].map(j=>zCil('z',.0004,.0560,.0086,FBK.bx[j],Y0F+FBK.by,GF))},AYD('Salidas − y +','− and + outputs','Del borne rojo, el +, sale la corriente que va al calefactor, y al azul, el −, vuelve.','The current that goes to the heater comes out of the red socket, +, and goes back to the blue one, −.'));
 ayuda({AP:{
