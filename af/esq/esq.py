@@ -3,7 +3,7 @@
 # El profesor, 28 dic 2026: «un pequeño dibujo que no ocupe mucho, y a lo mejor eso es mejor que un párrafo de explicaciones […] trazos limpios y sin adornos».
 # Medidas en puntos: la guía tiene unos 345 de ancho, así que un punto del dibujo es uno de la pantalla. Letra, 13; símbolos, 16. Los trazos y las letras toman el color del texto (currentColor); los colores valen con la página clara y con la oscura
 import math,sys,os,html
-AZ='#3f86c9';NA='#e8590c';RO='#d9363e';VE='#2f9e62';GR='#8b98a6';AM='#d99a00'; # azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
+AZ='#5583c4';NA='#23898a';RO='#c4625a';VE='#4f9160';GR='#8b98a6';AM='#c99a3c'; # azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
 f=lambda v:('%.1f'%v).rstrip('0').rstrip('.') if v%1 else '%d'%v
 def st(c=None,w=1.7,fi='none',d=None,op=None):
     return ' fill="%s" stroke="%s"%s%s%s'%(fi,c or 'currentColor',' stroke-width="%s"'%f(w) if w!=1 else '',' stroke-dasharray="%s"'%d if d else '',' opacity="%s"'%op if op else '')

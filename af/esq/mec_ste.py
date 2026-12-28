@@ -4,7 +4,7 @@ CAR='mec-ste'
 def d(en):
     t=lambda a,b:b if en else a;o='';X,Y,Rd=108,76,48;a=30
     # el eje no se mueve; el disco, con sus agujeros, gira a su alrededor. Debajo, el muelle
-    o+=GC('di',C(0,0,Rd,None,2.1,'rgba(63,134,201,.13)')+''.join(C(k*15,0,3.6,None,1.3) for k in (-2,-1,1,2))+Bc(0,0,3,'currentColor')+C(0,0,3.6,None,1.3),TR(X-a,Y))
+    o+=GC('di',C(0,0,Rd,None,2.1,'rgba(85,131,196,.13)')+''.join(C(k*15,0,3.6,None,1.3) for k in (-2,-1,1,2))+Bc(0,0,3,'currentColor')+C(0,0,3.6,None,1.3),TR(X-a,Y))
     o+=PA('mu','',AZ,1.7)+L(X+22,Y,X+60,Y+30,AZ,1.7)+Bc(X+60,Y+30,2.6,AZ)+C(X,Y,4.6,NA,2.4)+Bc(X,Y,1.9,NA)
     o+=T(X+22,Y-20,t('eje','axis'),NA,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),AZ,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),AZ,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14)+GC('ta',T(0,0,'_a_',NA,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5),TR(X-a,Y+20)))
     o+=T(X-14,Y+86,t('desde arriba','from above'),None,12.5)

@@ -2,7 +2,7 @@
 from mov import *
 from flu_mod import modos
 CAR='fai-cue'
-DIB={'':lambda en:modos(en,'_M_','mda',('Con casi todas las frecuencias, los empujes no llegan a favor, y la cuerda apenas se mueve.','At almost every frequency, the pushes do not arrive in the direction of the motion, and the string hardly moves.'))}
+DIB={'':lambda en:modos(en,'_M_','mda')}
 EXP=[('','',['Un vibrador mueve arriba y abajo un extremo de una cuerda tensa, con la frecuencia que se elige. Con casi todas las frecuencias, la cuerda apenas se mueve. Con unas pocas frecuencias, los empujes del vibrador llegan siempre a favor del movimiento, y la amplitud crece mucho. Es una resonancia.',
   'Esas frecuencias son las de los modos normales de la cuerda, las formas de oscilar en las que todos sus puntos llevan la misma frecuencia. La frecuencia de cada modo depende de la longitud de la cuerda, <i>L</i>, de su tensión, debida a la masa <i>M</i> que cuelga del otro extremo, y de su masa por unidad de longitud, <i>μ</i>. Por eso, midiendo las frecuencias se obtiene <i>μ</i>.'],
   ['A vibrator moves one end of a taut string up and down, at the chosen frequency. At almost every frequency, the string hardly moves. At a few frequencies, the pushes of the vibrator always arrive in the direction of the motion, and the amplitude grows a lot. This is a resonance.',

@@ -7,5 +7,5 @@ for(const p of[1,2,3,4])DIBG('.mo'+p,(s,P)=>{const E=DE(P),X=112,Y=82,R0=30,ca=[
  E.es.setAttribute('d',`M${DF(x1+7*n)} ${DF(y1+7*c)}L${DF(x2-7*n)} ${DF(y2-7*c)}`);DX(E.l1,x1,y1);DX(E.l2,x2,y2);DX(E.ti,x1-13*c-2,y1+14*n+4);E.es.setAttribute('stroke-width',(p===3?3+3*z:4).toFixed(1));
  E.ej.setAttribute('d',`M${X} ${Y}L${DF(X+44*c)} ${DF(Y-44*n)}`);DAR(E.an,X,Y,18,0,-a,5);DX(E.ta,X+27*Math.cos(g/2)+2,Y-27*Math.sin(g/2)+5);DV(E.ta,a>14?1:0);DFL(E.f1,x1,y1-8,x1,y1-8-f,9);DFL(E.f2,x2,y2+8,x2,y2+8+f,9);
  const T=n*f*r,TM={1:26*34,2:30*34,3:30*34,4:42/24*14*42}[p];DA(E.ba,{width:80*Math.abs(T)/TM});ca.forEach((e,i)=>e.setAttribute('opacity',p===2?(.5+.5*z).toFixed(2):1));
- const d=k===0?(dt?1-DSU(q/.5):0):k===1?DTR(q,.2,.6):1;DV(E.di,d);DFL(E.ff,302,56,302,56-10-26*Math.abs(T)/TM,9);DA(E.ff,{fill:'#e8590c',stroke:'#e8590c','stroke-width':2.4})}}});
+ const d=k===0?(dt?1-DSU(q/.5):0):k===1?DTR(q,.2,.6):1;DV(E.di,d);DFL(E.ff,302,56,302,56-10-26*Math.abs(T)/TM,9);DA(E.ff,{fill:'#23898a',stroke:'#23898a','stroke-width':2.4})}}});
 }

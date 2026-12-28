@@ -30,7 +30,7 @@ def hor(en):
       t('Con más corriente, la aguja se desvía más. Del ángulo %s se obtiene %s.','With more current, the needle turns further. The angle %s gives %s.')%(it('α'),'<sup>h</sup><i>B</i><sub>E</sub>')],1)
 def ver(en):
     t=lambda a,b:b if en else a;o='';X,Y,r=80,80,34
-    o+=C(X,Y,r,AZ,1.8,'rgba(63,134,201,.16)');li=''
+    o+=C(X,Y,r,AZ,1.8,'rgba(85,131,196,.16)');li=''
     for q in (1.35,1.95):
         for s in (-1,1):
             p=[(X+s*r*q*math.sin(u)**3,Y-r*q*math.sin(u)**2*math.cos(u)) for u in [math.radians(i) for i in range(4,177,4)] if q*math.sin(u)**2>=1.0];m=len(p)//2;li+=P(p,GR,1.5)+V(p[m][0],p[m][1]-3,-math.pi/2,GR,7)

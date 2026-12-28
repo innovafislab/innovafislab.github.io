@@ -1,7 +1,7 @@
 # Péndulo de Pohl: la rueda de cobre con su muelle espiral. Parte 1: oscila libre; 2: el electroimán la frena; 3: un motor la mueve. También lo usa fai_poh. Lo mueve common/cua_poh.js
 from mov import *
 CAR='mec-poh'
-CB='#b5651d'
+CB='#b08560'
 def rue(en,X=80,Y=76):
     o=''
     for i in range(-6,7):
@@ -9,7 +9,7 @@ def rue(en,X=80,Y=76):
     o+=GC('ru',C(0,0,48,CB,8,'none',None,.8)+''.join(L(19*math.cos(a),19*math.sin(a),44*math.cos(a),44*math.sin(a),CB,2.4,None,.8) for a in map(math.radians,(30,150)))+F(0,-24,0,-56,None,2.2,8),TR(X,Y,28))
     return o+PA('sp','',AZ,1.8)+Bc(X,Y,2.6,'currentColor')+PA('fu','',AZ,2.2,None,'','%s'%AZ)
 def iman(en,X=80,Y=76):
-    t=lambda a,b:b if en else a;return GC('im',R(X-15,Y+38,30,22,None,1.9,'rgba(63,134,201,.20)',2)+''.join(L(X-11+i*7.3,Y+38,X-14+i*7.3+5,Y+60,AZ,1.8) for i in range(4))+T(X,Y+76,t('electroimán','electromagnet'),AZ,12.5))
+    t=lambda a,b:b if en else a;return GC('im',R(X-15,Y+38,30,22,None,1.9,'rgba(85,131,196,.20)',2)+''.join(L(X-11+i*7.3,Y+38,X-14+i*7.3+5,Y+60,AZ,1.8) for i in range(4))+T(X,Y+76,t('electroimán','electromagnet'),AZ,12.5))
 def gra(x,y,w,h,yl):return F(x,y,x+w,y,None,1.5,7)+L(x,y-h,x,y+h*.9,None,1.5)+T(x+w-2,y+17,'_t_',None,13)+T(x-7,y-h+10,yl,None,14,'end')+PA('cv','',GR,1.5,'4 3')+PA('ev','',NA,1.5,'4 3')+PA('cu','',AZ,2.2)+'<circle class="pu" r="0" fill="%s"/>'%AZ
 CP=lambda en,k:FRA
 def p1(en,yl='_Φ_',k='po1'):
@@ -30,7 +30,7 @@ def p2(en,fa=0,k='po2'):
 def p3(en,k='po3'):
     t=lambda a,b:b if en else a;X,Y=66,76;o=rue(en,X,Y)+iman(en,X,Y)+T(X,Y+92,t('rueda de cobre','copper wheel'),CB,12.5)
     # el motor mueve el extremo del muelle con una varilla
-    o+=C(162,Y+34,14,None,1.8,'rgba(232,89,12,.16)')+Bc(162,Y+34,2.2,'currentColor')+PA('va','',None,1.8)+GC('ma',Bc(0,0,2.8,NA))+T(162,Y+66,t('motor, _Ω_','motor, _Ω_'),NA,12.5)
+    o+=C(162,Y+34,14,None,1.8,'rgba(35,137,138,.16)')+Bc(162,Y+34,2.2,'currentColor')+PA('va','',None,1.8)+GC('ma',Bc(0,0,2.8,NA))+T(162,Y+66,t('motor, _Ω_','motor, _Ω_'),NA,12.5)
     # la amplitud con cada frecuencia
     x,y=212,128;o+=F(x,y,x+126,y,None,1.5,7)+F(x,y,x,30,None,1.5,7)+T(x+118,y+17,'_Ω_',NA,14)+T(x+8,34,t('amplitud, _A_','amplitude, _A_'),NA,12.5,'start')+PA('re','',GR,1.5,'4 3')+L(x+58,y-3,x+58,y+3,None,1.5)+T(x+58,y+17,'_ω_~{0}',None,14)+''.join(GC('mr',L(0,0,0,0,NA,1)+Bc(0,0,3.6,NA),NV) for i in range(3))+PA('ln','',NA,1.2,'2 3')
     s=svg(344,174,o,t('Un motor mueve a un lado y a otro, con una frecuencia omega, el extremo del muelle espiral de una rueda de cobre, que frena un electroimán. A la derecha, la amplitud de la oscilación con cada frecuencia, máxima cerca de la frecuencia natural.','A motor moves to and fro, with a frequency omega, the end of the spiral spring of a copper wheel, which is braked by an electromagnet. On the right, the amplitude of the oscillation at each frequency, greatest near the natural frequency.'))

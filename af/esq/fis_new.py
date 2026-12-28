@@ -1,7 +1,7 @@
 # Leyes de Newton: un carrito del que tiran unas pesas, al soltarlo (tenue) y al llegar a la puerta. El hilo no se estira: las pesas bajan la misma distancia, s, que avanza el carrito. No se mueve: el profesor, 29 dic 2026, «no abuses del movimiento si no es necesario»
 from mov import *
 CAR='fis-new'
-def car(x,Y,en):return R(x,Y-31,56,20,AZ,1.8,'rgba(63,134,201,.22)',3)+C(x+13,Y-6,6,None,1.8)+C(x+43,Y-6,6,None,1.8)+B(x+3,Y-57,8,26,'currentColor',1)+T(x+34,Y-17,'_m_~{2}',None,13)
+def car(x,Y,en):return R(x,Y-31,56,20,AZ,1.8,'rgba(85,131,196,.22)',3)+C(x+13,Y-6,6,None,1.8)+C(x+43,Y-6,6,None,1.8)+B(x+3,Y-57,8,26,'currentColor',1)+T(x+34,Y-17,'_m_~{2}',None,13)
 def d(en,p):
     t=lambda a,b:b if en else a;Y,S,x0,xp,yp=100,66,16,236,108;x1=x0+S;xg=x0+7
     o=B(10,Y,xp-20,7,GR,2,.5)+''.join(L(16+12*i,Y+7,16+12*i,Y+(12 if i%5 else 15),GR,1) for i in range(int((xp-28)/12)+1))

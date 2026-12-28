@@ -1,10 +1,10 @@
 {
 //@@FILE cua_dib.js
-// El dibujo de la guía (af/esq/flu_vib.py): primero, el tirón que va y viene; luego, el modo fundamental como suma de dos ondas; al final, con menos longitud y con más tensión
-DIBG('.vib',(s,P)=>{const E=DE(P),Y=74,A=40;let h=0;return {T:[5.4,5.6,7.4],ini:[0,.05],pinta(k,q,dt){
- const a=k===2?DSU((q-.5)/1)*(1-DSU((q-3.4)/.8)):k===0&&dt?0:0,b=k===2?DSU((q-4.2)/1):k===0&&dt?1-DSU(q/.4):0,l=222-84*a,T=1+1.2*b,fr=222/l*Math.sqrt(T);h+=dt*fr*.62;const B=A+l,G=x=>{x=((x%(2*l))+2*l)%(2*l);const m=x>l?-1:1;if(x>l)x=2*l-x;return m*Math.exp(-(((x-l/2)/13)**2))*(x<30?x/30:l-x<30?(l-x)/30:1)};
- E.h2.setAttribute('d',`M${DF(B)} ${Y}H300`);DX(E.q2,B,Y);DCO(E.cl,A,Y+52,B,Y+52);DX(E.tl,(A+B)/2,Y+52);DFL(E.te,300,Y,318+14*(T-1),Y,9);DX(E.tt,311+7*(T-1),Y-10);DA(E.ba,{width:DCL(30*fr,0,78)});
- if(k===0){const d=q<.8?0:(q-.8)*132,z=q<.8?DSU(q/.6):1,u=x=>Y-26*z*.5*(G(x-A-d)+G(x-A+d));E.su.setAttribute('d',DCU(u,A,B,120));E.su2.setAttribute('d','');E.w1.setAttribute('d','');E.w2.setAttribute('d','');DV(E.fd,0);return}
- const p=2*Math.PI*h,n=Math.PI/l,c=Math.cos(p),o=k===1?1:0;E.su.setAttribute('d',DCU(x=>Y-25*c*Math.sin(n*(x-A)),A,B,50));E.su2.setAttribute('d',k===2||!dt?DCU(x=>Y+(dt?25*Math.sign(1):25*c)*Math.sin(n*(x-A)),A,B,50)+(dt?DCU(x=>Y-25*Math.sin(n*(x-A)),A,B,50):''):'');E.su2.setAttribute('opacity',k===2?.35:1);
- E.w1.setAttribute('d',o&&dt?DCU(x=>Y-12.5*Math.sin(n*(x-A)-p),A,B,60):'');E.w2.setAttribute('d',o&&dt?DCU(x=>Y-12.5*Math.sin(n*(x-A)+p),A,B,60):'');DV(E.fd,o&&dt?1:0)}}});
+// El dibujo de la guía (af/esq/flu_vib.py): el modo fundamental desde el principio; luego, con menos longitud y, con la de antes, con más tensión. Se queda quieto con el hilo arriba
+DIBG('.vib',(s,P)=>{const E=DE(P),Y=48,A=40;let h=0;return {T:[4.4,5.2,5.2],ini:[0,0],pinta(k,q,dt){
+ const a=k===1?DSU((q-.5)/1.1):k===2?1-DSU((q-.1)/.9):0,b=k===2?DSU((q-1.3)/1.1):k===0&&dt?1-DSU(q/.6):0,l=222-78*a,t=1+1.25*b,fr=222/l*Math.sqrt(t),B=A+l,n=Math.PI/l,z=k===2&&q>4.4?DSU((q-4.4)/.5):0;h+=dt*fr*.72*(1-z);
+ // al pararse, el hilo llega arriba, para que la viñeta final enseñe los dos extremos de la vibración
+ let c=Math.cos(2*Math.PI*h);c=c+(1-c)*z;
+ E.h2.setAttribute('d',`M${DF(B)} ${Y}H300`);DX(E.q2,B,Y);DCO(E.cl,A,Y+52,B,Y+52);DX(E.tl,(A+B)/2,Y+52);DFL(E.te,300,Y,318+13*(t-1),Y,9);DX(E.tt,309+6.5*(t-1),Y-10);DA(E.ba,{width:DCL(50*fr,0,118)});
+ E.su.setAttribute('d',DCU(x=>Y-24*c*Math.sin(n*(x-A)),A,B,50));E.su2.setAttribute('d',DCU(x=>Y+24*Math.sin(n*(x-A)),A,B,50)+DCU(x=>Y-24*Math.sin(n*(x-A)),A,B,50));E.su2.setAttribute('opacity',.45)}}});
 }

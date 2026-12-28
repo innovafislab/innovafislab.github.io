@@ -2,7 +2,7 @@
 # Hasta el 28 dic 2026 el dibujo solo tenía el tubo y los dos anillos: no se veían los planos de átomos, que son lo que se mide. Lo mueve af/cua-dif/ddb.js: .ele, los electrones; .ond, la onda de cada uno; .sbe, la flecha de la tensión; .red, los átomos, que giran; .f1 y .f2, las dos familias de planos y su cota; .t1 y .t2, sus nombres; .c1 y .c2, los rayos; .a1 y .a2, los dos trozos de cada anillo; .p1 y .p2, los puntos que lo pintan; .D1 y .D2, sus cotas
 from mov import *
 CAR='cua-dif'
-VI='#8b5cf6';AN='#6fe39a'
+VI='#7d6fb3';AN='#6fe39a'
 # en DDB (ddb.js), los mismos números: altura del haz, grafito, pantalla, centro de lo que se ve de frente, radios de los dos anillos, centro y radio de la lente
 Y,XG,XS,XC,R1,R2,XL,YL,RL=66,122,206,288,36,20.8,92,147,36
 xs=lambda h:XS+16*math.sqrt(1-(h/48)**2) # la pantalla es curva

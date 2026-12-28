@@ -4,7 +4,7 @@ CAR='mec-ang'
 X,Y,RX,RY=112,64,88,37          # centro del plato y semiejes
 pt=lambda g,k=1,dy=0:(X+RX*k*math.cos(math.radians(g)),Y+dy+RY*k*math.sin(math.radians(g)))
 def d(en,p):
-    t=lambda a,b:b if en else a;o=E(X,Y,RX,RY,None,1.8,'rgba(63,134,201,.14)')+GC('ra',''.join(Bc(*pt(g,.93),2.3,GR) for g in range(0,360,45)))
+    t=lambda a,b:b if en else a;o=E(X,Y,RX,RY,None,1.8,'rgba(85,131,196,.14)')+GC('ra',''.join(Bc(*pt(g,.93),2.3,GR) for g in range(0,360,45)))
     # el canal del eje, con su radio, y el hilo, que sale tangente por detrás y pasa por la polea
     r1,r2=28,28*RY/RX;h=6;yh=Y-h/2-r2;xp=246;rp=10
     o+=D('M%s %sv%sA%s %s 0 0 0 %s %sv%s'%(f(X-r1),f(Y-h),f(h),f(r1),f(r2),f(X+r1),f(Y),f(-h)),None,1.5,'rgba(139,152,166,.35)')+E(X,Y-h,r1,r2,None,1.5,'rgba(139,152,166,.20)')+L(X,Y-h,X,yh,None,1.7)+Bc(X,Y-h,2,'currentColor')+T(X-6,Y-h/2-2,'_r_',None,13,'end')

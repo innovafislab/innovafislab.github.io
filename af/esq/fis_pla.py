@@ -6,7 +6,7 @@ def d(en,p):
     t=lambda a,b:b if en else a;ca,sa=math.cos(A),math.sin(A);q=lambda u,v:(X0+u*ca-v*sa,Y0-u*sa-v*ca)
     LG=292;o=P([(X0,Y0),q(LG,0),(X0+LG*ca,Y0),(X0,Y0)],GR,1.7,'rgba(139,152,166,.13)',True)+D('M%s %sA36 36 0 0 0 %s %s'%(f(X0+36),f(Y0),f(X0+36*ca),f(Y0-36*sa)),None,1.5)+T(X0+48,Y0-8,'_α_',None,14)
     # todo lo del carro, en los ejes del plano: x, cuesta arriba; y, hacia dentro
-    c=R(-27,-28,54,18,AZ,1.8,'rgba(63,134,201,.22)',3)+C(-16,-6,6,None,1.8)+C(16,-6,6,None,1.8)+GC('do',B(-18,-42,36,13,AZ,2,.75))
+    c=R(-27,-28,54,18,AZ,1.8,'rgba(85,131,196,.22)',3)+C(-16,-6,6,None,1.8)+C(16,-6,6,None,1.8)+GC('do',B(-18,-42,36,13,AZ,2,.75))
     if p==1:di=L(27,-19,46,-19,None,1.4)+R(46,-26,92,14,None,1.6,'none',3)+''.join(L(56+12*i,-12,56+12*i,-17,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+L(138,-19,150,-19,None,1.4)+L(150,-28,150,-1,None,2.4)
     else:di=L(0,-28,0,-44,None,1.4)+R(-7,-114,14,70,None,1.6,'none',3)+''.join(L(7,-54-9*i,2,-54-9*i,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+L(0,-114,0,-122,None,1.4)
     x,y=q(118,0);o+='<g transform="translate(%s %s) rotate(-30)">'%(f(x),f(y))+GC('ca',c+GC('di',di))+'</g>'

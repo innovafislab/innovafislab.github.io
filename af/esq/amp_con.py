@@ -5,7 +5,7 @@ def d(en):
     t=lambda a,b:b if en else a;o='';x0,x1,YB=52,226,150
     o+=B(x0,YB,x1-x0,7,GR,1.5)+GC('ne',''.join(L(x0+8+14.6*i-3,YB+14,x0+8+14.6*i+3,YB+14,AZ,1.7) for i in range(12)))
     # las planchas, con sus moléculas orientadas
-    for j in range(3):o+=GC('pn',R(x0+4,-17,x1-x0-8,16,AZ,1.5,'rgba(63,134,201,.18)',2)+''.join(E(x0+18+19.6*i,-9,3.4,5.6,GR,1.1)+Bc(x0+18+19.6*i,-11.6,1.8,AZ)+Bc(x0+18+19.6*i,-6.4,1.8,RO) for i in range(8)),TR(0,YB-17*j))
+    for j in range(3):o+=GC('pn',R(x0+4,-17,x1-x0-8,16,AZ,1.5,'rgba(85,131,196,.18)',2)+''.join(E(x0+18+19.6*i,-9,3.4,5.6,GR,1.1)+Bc(x0+18+19.6*i,-11.6,1.8,AZ)+Bc(x0+18+19.6*i,-6.4,1.8,RO) for i in range(8)),TR(0,YB-17*j))
     o+=GC('su',B(x0,-7,x1-x0,7,GR,1.5)+GC('po',''.join(L(x0+8+14.6*i-3,-15,x0+8+14.6*i+3,-15,RO,1.7)+L(x0+8+14.6*i,-18,x0+8+14.6*i,-12,RO,1.7) for i in range(12))),TR(0,YB-17))
     o+=CO('dd',36,YB,36,YB-17)+GC('td',T(0,0,'_d_',NA,14,'end'),TR(29,YB-4))
     # el polímetro, y lo que marca

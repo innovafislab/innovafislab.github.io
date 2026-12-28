@@ -8,7 +8,7 @@ def d(en):
     o+=GC('ry',''.join(FL('ra',12,Y-39+13*i,X-6,Y-39+13*i,AM,1.9,7) for i in range(7)))+PA('pa','M%s %sL%s %s'%(f(X-l*math.cos(a)),f(Y+l*math.sin(a)),f(X+l*math.cos(a)),f(Y-l*math.sin(a))),None,5)
     o+=L(X+4,Y,X+48,Y,GR,1.3,'4 3')+PA('an','',NA,1.8)+GC('ta',T(0,0,'_α_',NA,16),TR(X+38,Y-9))+T(X-6,Y+62,t('panel','panel'),None,12.5)
     # la misma luz, al doble de distancia, en cuatro veces más superficie
-    x,y=190,75;o+=Bc(x,y,5,AM)+''.join(L(x+7*math.cos(q),y+7*math.sin(q),x+11*math.cos(q),y+11*math.sin(q),AM,1.6) for q in [math.radians(i) for i in range(100,270,34)])+PA('co','',AM,1)+PA('q1','',None,1.6,None,'','rgba(217,154,0,.20)')+PA('q2','',None,1.6,None,'','rgba(217,154,0,.20)')+PA('qm','',None,1.2)
+    x,y=190,75;o+=Bc(x,y,5,AM)+''.join(L(x+7*math.cos(q),y+7*math.sin(q),x+11*math.cos(q),y+11*math.sin(q),AM,1.6) for q in [math.radians(i) for i in range(100,270,34)])+PA('co','',AM,1)+PA('q1','',None,1.6,None,'','rgba(201,154,60,.20)')+PA('q2','',None,1.6,None,'','rgba(201,154,60,.20)')+PA('qm','',None,1.2)
     o+=CO('d1',x,138,x+56,138)+CO('d2',x+56,138,x+112,138)+GC('t1',T(x+28,133,'_d_',NA,14))+GC('t2',T(x+84,133,'_d_',NA,14))
     # la irradiación
     o+=T(150,163,t('irradiación','irradiance'),NA,12.5,'end')+B(158,152,120,13,GR,3,.18)+'<rect class="ba" x="158" y="152" width="77" height="13" rx="3" fill="%s"/>'%NA

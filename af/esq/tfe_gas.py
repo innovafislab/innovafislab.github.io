@@ -4,7 +4,7 @@ CAR='tfe-gases'
 def d(en):
     t=lambda a,b:b if en else a;o='';X=88
     # botella con tapón, filamento y tubo al manómetro; las moléculas del aire
-    o+=D('M%d 34V52C%d 62 %d 62 %d 78V134q0 5 5 5H%dq5 0 5 -5V78C%d 62 %d 62 %d 52V34'%(X-9,X-9,X-38,X-38,X+33,X+38,X+9,X+9),None,1.8,'rgba(63,134,201,.10)')+B(X-11,26,22,14,RO,2,.85)+GC('mo',''.join(Bc(0,0,2.6,AZ) for i in range(16)))
+    o+=D('M%d 34V52C%d 62 %d 62 %d 78V134q0 5 5 5H%dq5 0 5 -5V78C%d 62 %d 62 %d 52V34'%(X-9,X-9,X-38,X-38,X+33,X+38,X+9,X+9),None,1.8,'rgba(85,131,196,.10)')+B(X-11,26,22,14,RO,2,.85)+GC('mo',''.join(Bc(0,0,2.6,AZ) for i in range(16)))
     o+=PA('fi','M%d 118'%(X-16)+''.join('L%s %s'%(f(X-16+i*4),118+(6 if i%2 else -6)) for i in range(1,8))+'L%d 118'%(X+16),RO,2.2)+P([(X-16,118),(X-16,130),(26,130),(26,112)],RO,1.5)+P([(X+16,118),(X+16,134),(16,134),(16,112)],RO,1.5)+AP(3,84,36,28,'_U_, _I_',NA,'none',12)
     o+=D('M%d 26V16H166V56'%X,None,2.4)+C(166,74,18,None,1.8)+GC('ag',L(0,5,0,-12,NA,2.2),TR(166,76,-30))+Bc(166,80,2.2,NA)+T(166,108,t('manómetro','manometer'),None,12.5)
     o+=T(X,79,t('aire','air'),AZ,12.5)+T(X,155,t('filamento','filament'),RO,12.5)

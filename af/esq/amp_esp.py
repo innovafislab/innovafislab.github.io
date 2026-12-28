@@ -3,7 +3,7 @@
 from mov import *
 CAR='amp-esp'
 def d(en):
-    t=lambda a,b:b if en else a;o='';X,Y,RA=150,84,76;HZ='#7a5cff'
+    t=lambda a,b:b if en else a;o='';X,Y,RA=150,84,76;HZ='#7a6cc4'
     # campo hacia dentro del papel: con él, los electrones, de carga negativa, giran en ese sentido
     o+=GC('ca',''.join(C(x,y,4,AZ,1.1)+L(x-2.4,y-2.4,x+2.4,y+2.4,AZ,1.1)+L(x-2.4,y+2.4,x+2.4,y-2.4,AZ,1.1) for x,y in ((X-90+30*i,Y-60+30*j) for i in range(6) for j in range(5))),'opacity=".55"')
     o+=C(X,Y,RA,GR,1.8,'none')+PA('ha','',HZ,3)+GC('el',''.join(Bc(0,0,3,HZ) for i in range(9)))

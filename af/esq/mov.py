@@ -1,7 +1,7 @@
 # Lo común a los dibujos que se mueven, en todos los bloques (los mueve dib.js, en la carpeta de la práctica, con DIBG, de common/cua_dib.js). from mov import *
 # Los hizo el chat de Cuántica el 28 dic 2026, por encargo del profesor: «repasa todas, sobre todo la intro después de objetivo, que suele ser lo más flojo», «todas las de todos los bloques». El dibujo enseña lo que pasa y por qué, por casos, con una frase corta en cada uno; quieto, sin el .js, tiene que entenderse igual
 from esq import *
-VI='#8b5cf6'
+VI='#7d6fb3'
 # las frases, una por caso, una encima de otra, para que el alto no cambie nunca; k, la que se ve quieta
 def FRA(q,k=0):return '<div class="fra" style="display:grid;margin:6px 2px 2px;font-size:.95em;line-height:1.38;text-align:center">'+''.join('<span style="grid-area:1/1;visibility:%s">%s</span>'%('visible' if i==k else 'hidden',s) for i,s in enumerate(q))+'</div>'
 # un grupo y un trazo con su clase, para que el .js los encuentre; ex, otros atributos. No usar p1, p2… ni pp: en las páginas son las clases de las partes

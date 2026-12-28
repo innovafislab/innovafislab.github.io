@@ -4,7 +4,7 @@ CAR='mec-gir'
 def cae(en):
     t=lambda a,b:b if en else a;o='';X,Y,Rd,r=88,66,50,15;xh=X+r;yp=88;ys=176
     # disco con su tambor, y el hilo que sale del borde del tambor
-    o+=GC('di',C(0,0,Rd,None,2.4,'rgba(63,134,201,.13)').replace('<circle','<circle class="bo"')+''.join(C(37*math.cos(math.radians(g)),37*math.sin(math.radians(g)),5,None,1.4) for g in (0,120,240)),TR(X,Y))+C(X,Y,r,None,1.7,'rgba(139,152,166,.35)')+GC('dm',L(0,0,r*.72,-r*.69,None,1.3),TR(X,Y))+Bc(X,Y,2,'currentColor')+T(X-22,Y+5,'_r_',None,13)
+    o+=GC('di',C(0,0,Rd,None,2.4,'rgba(85,131,196,.13)').replace('<circle','<circle class="bo"')+''.join(C(37*math.cos(math.radians(g)),37*math.sin(math.radians(g)),5,None,1.4) for g in (0,120,240)),TR(X,Y))+C(X,Y,r,None,1.7,'rgba(139,152,166,.35)')+GC('dm',L(0,0,r*.72,-r*.69,None,1.3),TR(X,Y))+Bc(X,Y,2,'currentColor')+T(X-22,Y+5,'_r_',None,13)
     o+=PA('hi','M%s %sV%s'%(xh,Y,yp),None,1.4)+GC('pe',B(-11,0,22,18,NA,2)+T(0,13,'_m_','#fff',13),TR(xh,yp))+T(X-60,Y-36,t('disco','disc'),None,12.5)
     # la altura que cae, hasta el suelo
     o+=ME(40,196,ys)+L(xh+13,yp+18,176,yp+18,NA,1,'2 3')+K(170,yp+18,170,ys,'_h_',NA,11,5)
@@ -21,7 +21,7 @@ def pre(en):
     t=lambda a,b:b if en else a;o='';Xp,Y=112,74
     # pie y pivote; el eje, el disco, el contrapeso y la pesa los dibuja dib.js, en perspectiva
     o+=ME(Xp-34,Xp+34,160)+L(Xp,Y+17,Xp,160,None,2.6)+D('M%s %sL%s %sL%s %sZ'%(f(Xp),f(Y+2),f(Xp-8),f(Y+18),f(Xp+8),f(Y+18)),None,1.6)
-    o+=PA('ej','M26 88L206 58',None,2.6)+PA('ds','M37 86m-9 -34a9 34 0 1 0 .1 0Z',None,2,None,'','rgba(63,134,201,.18)')+Bc(0,0,3.4,AZ).replace('<circle','<circle class="mk"')+PA('co','',GR,1,None,'opacity=".9"',GR)
+    o+=PA('ej','M26 88L206 58',None,2.6)+PA('ds','M37 86m-9 -34a9 34 0 1 0 .1 0Z',None,2,None,'','rgba(85,131,196,.18)')+Bc(0,0,3.4,AZ).replace('<circle','<circle class="mk"')+PA('co','',GR,1,None,'opacity=".9"',GR)
     o+=FL('ml',60,84,100,76,VE,2.8,10)+GC('tl',T(0,0,'_L_',VE,15),TR(74,72))+GC('mp',L(0,0,0,24,None,1.4)+B(-10,24,20,18,NA,2)+T(0,37,'_m_','#fff',13),TR(200,60))
     o+=CO('cr',112,56,200,42)+GC('tr',T(0,0,'_r_*',NA,14),TR(156,42))+GC('td',T(0,0,t('disco','disc'),None,12.5),TR(34,136))+GC('tv',T(Xp+7,Y+36,t('pivote','pivot'),None,12.5,'start'))
     o+=GC('pc',PA('ap','',NA,2)+T(Xp+44,Y+62,'_ω_~{P}',NA,14,'start'))
