@@ -3107,6 +3107,7 @@ L:{
  ace:{a:'man',p:[GM],mat:[ACE,AC2],n:2,t:'Aceite',d:'Su extremo marca en la escala lo que ha subido la presión del aire. Al avanzar, le deja un poco más de sitio, y el volumen no es del todo constante. Por eso la fórmula lleva una corrección, con la constante <i>a</i> del manómetro.'},
  esl:{a:'man',p:[GM],z:tb(ESA-ESW/2,ESA+ESW/2,ESB-.0130,ESB+.0130,-.0070,-.0030),t:'Escala',d:'Da lo que sube la presión, Δ<i>p</i>, en milibares, con una raya cada 0,1 mbar. De las dos numeraciones vale la de abajo: es la del alcance que marca la ventanilla, 2 mbar.'},
  niv:{a:'man',p:[GM],z:zCaja(-.0650,-.0150,YPL+MH-.0330,YPL+MH-.0050,-.0120,.0145),t:'Nivel de burbuja',d:'Dice si el manómetro está bien nivelado. Si no, el tubo tendría otra inclinación, y la escala no daría bien la presión.'},
+ alc:Object.assign({a:'man',p:[GM],z:zCaja(.0365,.0525,YPL-.0245,YPL-.0100,.0070,.0120,GM)},AYD('Alcance','Range','Dice lo máximo que mide el manómetro con esta inclinación, 2 mbar. Por eso se lee la numeración de abajo de la escala.','It shows the most that the manometer measures at this inclination, 2 mbar. That is why the lower numbers of the scale are read.')),
  pom:{a:'man',p:['pom'],t:'Pomo',d:'En esta práctica no hace falta tocarlo. Fija la inclinación del manómetro, que está en su posición más sensible.'},
  boq:{a:'man',p:[GM],z:zCil('y',YPL+MH-.0010,YPL+MH+.0330,.0080,XNR,0),t:'Boca abierta',d:'Está abierta a la sala. Por eso el manómetro da lo que la presión de la botella supera a la del laboratorio, y no la presión total.'},
  /* fuente */
