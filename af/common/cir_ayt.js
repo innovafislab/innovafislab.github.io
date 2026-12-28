@@ -10,9 +10,9 @@ const ayPon=(a,L,T={})=>{const Y=new Set();for(const k in T){const n=k.split(' '
 const aySue=(id,B,T)=>{AYP[id]=Object.assign({B},ayTx(T))};
 // un cable: su haz, su nombre en él y su texto
 const ayCab=(id,H,k,T)=>{AYP[id]=Object.assign({H:()=>H,c:()=>H.c[k]},ayTx(T))};
-// con el botón naranja encendido, a cada texto se le añade lo que se ve
-const ayAu=(T,s)=>{const q=Object.assign({},ayTx(T)),D=[].concat(q.d),i=q.i;q.d=[...D,...D.map(t=>t+' '+s)];q.i=()=>(i?i():0)+(AUGON?D.length:0);return q};
-const AYCOR='Los destellos van hacia donde va la corriente, y más deprisa cuanta más pasa.';
+// con el botón naranja encendido, a cada texto se le añade lo que se ve; va(): si ahora se ve de verdad (por un cable sin corriente no hay destellos que explicar)
+const ayAu=(T,s,va)=>{const q=Object.assign({},ayTx(T)),D=[].concat(q.d),i=q.i;q.d=[...D,...D.map(t=>t+' '+s)];q.i=()=>(i?i():0)+(AUGON&&(!va||va())?D.length:0);return q};
+const AYCOR='Los destellos van en el sentido de la corriente, más deprisa cuanto mayor es.';
 /* ----- la fuente universal ----- */
 // el interruptor de la red, en la espalda de una caja azul (espaldaAZ, de emo_apa.js)
 const AYRED=(()=>{const H=.1680,D=.2000,y=(H*CJ.y1-.0098)*1000;return [48,y-7.4,-D*1000-6,72,y+7.4,-D*1000+1]})();
@@ -44,7 +44,7 @@ function ayPla(O,A,N,T){AYP.pla=Object.assign({gr:1,n:'Placa de inserción',t:'P
  for(const k in N){const q=N[k];L[k]={f:p=>{const u=hu(p);return u&&es(q,u)?q.ti?ayTir(...q.ti):q.c.map(c=>ayCol(c,q.h)):null}}}ayPon('pla',L,T)}
 /* ----- resistencias de carbón: lo que dicen sus anillos ----- */
 const AYCO=['negro','marrón','rojo','naranja','amarillo','verde','azul','violeta','gris','blanco'],ayOh=R=>R>=1000?String(R/1000).replace('.',',')+' kΩ':R+' Ω',ayMi=v=>String(v).replace(/\B(?=(\d{3})+$)/g,v>9999?' ':''),
- ayTa=R=>{const [a,b,e]=piBan(R);return 'Sus anillos, '+AYCO[a]+', '+AYCO[b]+' y '+AYCO[e]+', dicen '+ayMi(R)+' Ω.'};
+ ayTa=R=>{const [a,b,e]=piBan(R);return 'Sus anillos, '+AYCO[a]+', '+AYCO[b]+' y '+AYCO[e]+', indican '+ayMi(R)+' Ω.'};
 /* ----- la caja de décadas. S(r, puesto): lo que se dice de un interruptor de r ohmios ----- */
 function ayCaj(O,A,S,T){const X=i=>CDu(CD.bo[i]),Z=CDv(CD.vb),y=CD.yp,L={},R={};AYP.caj=Object.assign({gr:1,n:'Caja de décadas',t:'Caja de décadas',m:()=>O.W,B:()=>[O.B,O.S]},ayTx(A));
  O.J.forEach(([f,c],i)=>{const x=CDu(CD.u[c]),z=CDv(CD.v[f]),r=(f+1)*DEC[c],n=r>=1e6?r/1e6+' MΩ':r>=1e3?r/1e3+' kΩ':r+' Ω';L['i'+i]={b:[x-4.6,y-.4,z+3.6,x+4.6,y+6,z+16.4],v:()=>O.on[i]?'DENTRO':'FUERA',t:'Interruptor de '+n};R['i'+i]=S(n,()=>O.on[i])});
