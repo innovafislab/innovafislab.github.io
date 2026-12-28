@@ -86,7 +86,8 @@ function augSync(){wSync()}
 
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-mcSl(()=>({l:()=>'Vibrador',n:'Posición del vibrador',a:XV1*1000,b:XV2*1000,s:.5,f:.5,g:()=>S.x*1000,w:v=>setX(v/1000),hl:'vib'}));
+// Desplaza el vibrador, pero se llama por lo que cambia, la longitud (el profesor, 28 dic 2026). Por eso va en mm de cuerda: hacia la derecha y con +, más larga
+mcSl(()=>({l:()=>'Longitud',n:'Longitud de la cuerda',a:Math.round((XP-XV2)*1000),b:Math.round((XP-XV1)*1000),s:.5,f:.5,g:()=>(XP-S.x)*1000,w:v=>setX(XP-v/1000),hl:'vib'}));
 mcSl(()=>CM.on?CM.sl():{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
 mcSl(()=>CM.on?null:{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
