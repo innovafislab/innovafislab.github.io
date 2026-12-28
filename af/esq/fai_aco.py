@@ -4,10 +4,10 @@ CAR='fai-aco'
 def d(en):
     t=lambda a,b:b if en else a;Y=14;X1,X2=44,104;LG=98;o=TE(X1-24,X2+24,Y)
     for X in (X1,X2):o+=L(X,Y,X,Y+LG,GR,1,'3 3')
-    o+=PA('h1','',None,1.5)+PA('h2','',None,1.5)+PA('hm','',AZ,1.7)+GC('ms',B(-6,0,12,11,AZ,1.5)+T(0,25,'_M_',AZ,13))+GC('e1',Bc(0,0,8.5,NA)+T(0,24,'1',None,12.5))+GC('e2',Bc(0,0,8.5,NA)+T(0,24,'2',VE,12.5))
+    o+=PA('h1','',None,1.5)+PA('h2','',None,1.5)+PA('hm','',AZ,1.7)+GC('ms',B(-6,0,12,11,AZ,1.5)+T(0,25,'_M_',AZ,13))+GC('e1',Bc(0,0,8.5,NA)+T(0,24,'1',NA,12.5))+GC('e2',Bc(0,0,8.5,RO)+T(0,24,'2',RO,12.5))
     o+=K(146,Y,146,Y+LG,'_L_',NA,9,5)+L(132,Y+LG,142,Y+LG,NA,1,'2 3')
     # lo que hace cada uno, a lo largo del tiempo
-    for k,(y,n,c) in enumerate(((46,'1',None),(100,'2',VE))):o+=L(186,y,336,y,GR,1.1)+T(180,y+5,n,c,12.5,'end')+PA('g%d'%(k+1),'',c or 'currentColor',1.7)
+    for k,(y,n,c) in enumerate(((46,'1',NA),(100,'2',RO))):o+=L(186,y,336,y,GR,1.1)+T(180,y+5,n,c,12.5,'end')+PA('g%d'%(k+1),'',c or 'currentColor',1.7)
     o+=T(336,142,t('tiempo','time'),None,12.5,'end')+GC('w1',T(74,164,t('modo en fase, _ω_~{1}','in-phase mode, _ω_~{1}'),NA,13.5))+GC('w2',T(74,164,t('en oposición, _ω_~{2} > _ω_~{1}','in antiphase, _ω_~{2} > _ω_~{1}'),NA,13.5),NV)+GC('w3',T(74,164,t('batidos','beats'),NA,13.5),NV)
     o+=GC('tb',CO('cb',186,18,300,18)+GC('lb',T(0,0,'_T_~{b}',NA,13),TR(243,12)),NV)
     s=svg(344,172,o,t('Dos péndulos de longitud L, unidos por un hilo del que cuelga una masa M. En fase, los dos van hacia el mismo lado. En oposición, van hacia lados contrarios y oscilan más deprisa. Si se suelta uno solo, la oscilación pasa de uno a otro y vuelve cada Tb.','Two pendulums of length L, joined by a thread from which a mass M hangs. In phase, both go to the same side. In antiphase, they go to opposite sides and oscillate faster. If only one is released, the oscillation passes from one to the other and comes back every Tb.'))

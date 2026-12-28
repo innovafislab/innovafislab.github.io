@@ -9,7 +9,7 @@ def d(en):
     o+=L(X-10,42,X-10,106,RO,6)+R(X+8.5,20,7,82,None,1.3,'rgba(255,255,255,.55)',3.5)+PA('te','M%s 98V60'%(X+12),RO,3)+Bc(X+12,99,4.4,RO)+T(X+21,32,'_T_',RO,15,'start')
     o+=D('M50 66C70 66 64 34 %d 34V42'%(X-10),RO,1.7)+GC('fl',''.join(F(X-14,y,X-26,y,RO,1.4,5)+F(X-6,y,X+4,y,RO,1.4,5) for y in (76,92,108)))+T(X,152,t('calefactor','heater'),RO,12.5)
     # los átomos que hay en un kilogramo de cada metal, y lo que se calienta con el mismo calor
-    for k,(x,n,m,g,r,c,q) in enumerate(((158,6,6,11,3.6,GR,t('aluminio','aluminium')),(262,4,4,15,5.4,NA,t('cobre','copper')))):
+    for k,(x,n,m,g,r,c,q) in enumerate(((158,6,6,11,3.6,GR,t('aluminio','aluminium')),(262,4,4,15,5.4,'#b08560',t('cobre','copper')))):
         W,H_=n*g+6,m*g+6;o+=R(x,108-H_,W,H_,None,1.5,'none',3)+GC('a%d'%k,''.join(Bc(x+3+g*(i+.5),105-g*(j+.5),r,c,.9) for j in range(m) for i in range(n)))+T(x+W/2,126,q,c if k else None,12.5)
         o+=R(x+W+7,28,8,80,None,1.3,'none',4)+PA('t%d'%k,'M%s 104V%s'%(x+W+11,(80,48)[k]),RO,4)
     o+=T(252,16,t('átomos en 1 kg','atoms in 1 kg'),None,12.5)+GC('mq',T(252,150,t('el mismo calor','the same heat'),RO,12.5))

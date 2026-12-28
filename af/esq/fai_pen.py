@@ -4,7 +4,7 @@ CAR='fai-pen'
 def d(en):
     t=lambda a,b:b if en else a;Y=14;LG=96;o=''
     for k,(X,h) in enumerate(((66,'a'),(230,'b'))):
-        o+=TE(X-30,X+30,Y)+L(X,Y,X,Y+LG+12,GR,1.1,'4 3')+PA(h+'h','M%s %sL%s %s'%(X,Y,X,Y+LG),None,1.5)+GC(h+'e',Bc(0,0,8.5,NA),TR(X,Y+LG))
+        o+=TE(X-30,X+30,Y)+L(X,Y,X,Y+LG+12,GR,1.1,'4 3')+PA(h+'h','M%s %sL%s %s'%(X,Y,X,Y+LG),None,1.5)+GC(h+'e',Bc(0,0,8.5,(AZ,NA)[k]),TR(X,Y+LG))
         o+=FL(h+'p',X,Y+LG,X,Y+LG+38,RO,2.1,8)+FL(h+'c',X,Y+LG,X+10,Y+LG,VE,2.6,8)
     o+=FL('bq',230,Y+LG,240,Y+LG,GR,1.6,7,'stroke-dasharray="3 2.5"')
     o+=GC('tp',T(92,144,t('peso','weight'),RO,12.5,'start'))+GC('tc',T(145,60,t('componente','tangential'),VE,12.5)+T(145,75,t('tangencial','component'),VE,12.5))+GC('tq',T(296,58,t('si fuera','if it were'),GR,12.5)+T(296,73,t('proporcional','proportional'),GR,12.5),NV)

@@ -9,14 +9,14 @@ def d(en,p):
         a,b=x0+4+i*w,x0+4+(i+.5)*w;q=lambda y:a+(b-a)*(Y+34-y)/68
         o+=L(a,Y+34,b,Y-34,NA,2) if not 66<(a+b)/2<164 else L(a,Y+34,q(Y+25),Y+25,NA,2)+L(q(Y-25),Y-25,b,Y-34,NA,2)
     # el campo, en tres flechas que crecen, se anulan y cambian de sentido
-    o+=''.join(FL('fl',90,Y+dy,138,Y+dy,VE,2.4,8) for dy in (-15,0,15))+GC('tb',T(114,Y+50,'',VE,14))
+    o+=''.join(FL('fl',90,Y+dy,138,Y+dy,RO,2.4,8) for dy in (-15,0,15))+GC('tb',T(114,Y+50,'',RO,14))
     o+=GC('se',R(72,Y-20,86,40,GR,1.3,'none',4)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(76+i*6.4),Y+20,f(79.2+i*6.4),Y-20,AZ) for i in range(13)))
     # generador con su amperímetro, y voltímetro
     o+=P([(x0,Y+34),(x0,146),(43,146)],NA,1.6)+AC(56,146,13)+P([(69,146),(90,146)],NA,1.6)+ME_(103,146,'A',NA)+P([(116,146),(x1+6,146),(x1+6,Y+34)],NA,1.6)
     o+=P([(80,Y-20),(80,18),(102,18)],AZ,1.6)+ME_(115,18,'V',AZ)+P([(128,18),(150,18),(150,Y-20)],AZ,1.6)
     o+=T(160,17,t('bobina pequeña','small coil'),AZ,12.5,'start')+T(207,140,t('bobina grande','large coil'),NA,12.5,'end')+T(20,172,t('corriente alterna','alternating current'),None,12.5,'start')
     # lo que hacen el campo y la tensión con el tiempo
-    for y,k,n_,c in ((70,'gb',t('campo, _B_','field, _B_'),VE),(136,'gv',t('tensión, _V_','voltage, _V_'),AZ)):o+=L(238,y,336,y,GR,1.1)+PA(k,'',c,2)+T(238,y-27,n_,c,12.5,'start')
+    for y,k,n_,c in ((70,'gb',t('campo, _B_','field, _B_'),RO),(136,'gv',t('tensión, _V_','voltage, _V_'),AZ)):o+=L(238,y,336,y,GR,1.1)+PA(k,'',c,2)+T(238,y-27,n_,c,12.5,'start')
     s=svg(344,178,o,t('Una bobina pequeña dentro de otra grande. Por la grande pasa una corriente alterna, que crea un campo magnético que cambia. En la pequeña, un voltímetro mide la tensión que aparece.','A small coil inside a large one. An alternating current goes through the large one and creates a changing magnetic field. At the small one, a voltmeter measures the voltage that appears.'))
     u=[t('Con el doble de corriente, el campo es el doble, y la tensión inducida, también.','With twice the current, the field is twice as large, and so is the induced voltage.'),
        t('Con el doble de frecuencia, el campo cambia el doble de deprisa, y la tensión es el doble.','With twice the frequency, the field changes twice as fast, and the voltage is twice as large.'),

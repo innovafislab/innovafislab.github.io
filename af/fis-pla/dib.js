@@ -5,7 +5,7 @@
 // parte 1: la componente paralela del peso, la fuerza que la equilibra y, después, el doble de masa
 DIBG('.pl1',(s,P)=>{const E=DE(P),U=118;return {T:[4.8,4.8,5.4],ini:[0,1],pinta(k,q,dt){const m=k===2?1+DSU((q-.5)/1.2):k===0&&dt?2-DSU(q/.6):1,w=W*m,o=[U,19],a=k===0?DTR(q,.3,.8):1,b=k===0?DTR(q,1,1.6):1,c=k===0?0:k===1?DTR(q,.5,1.1):1,F=w*sa;
  DV(E.do,k===2?DTR(q,.2,.5):k===0&&dt?1-DTR(q,0,.4):0);DV(E.di,1);const g=116-F*(k===0?.35:k===1?DMZ(.35,1,c):1)*1.5;E.mu.setAttribute('d',DMU(135,-19,g,-19,9,7));E.ag.setAttribute('d',`M${DF(g)} -25V-13`);E.hi.setAttribute('d',`M46 -19H${DF(g)}`);
- const [x,y]=Q(...o);DFL(E.pe,x,y,x,y+w);DV(E.pe,a);DX(E.tp,x+4,y+w+13);DV(E.tp,a);fle(E.cc,o,[U-F*b,19]);DV(E.cc,b>.05?1:0);const [cx,cy]=Q(U-F,19);E.cx.setAttribute('d',`M${DF(cx)} ${DF(cy)}L${DF(x)} ${DF(y+w)}`);DV(E.cx,b);
+ const [x,y]=Q(...o);DFL(E.pe,x,y,x,y+w);DV(E.pe,a);DX(E.tp,x+17,y+w-3);DV(E.tp,a);fle(E.cc,o,[U-F*b,19]);DV(E.cc,b>.05?1:0);const [cx,cy]=Q(U-F,19);E.cx.setAttribute('d',`M${DF(cx)} ${DF(cy)}L${DF(x)} ${DF(y+w)}`);DV(E.cx,b);
  fle(E.fu,[U+34,44],[U+34+F*Math.max(c,.01)*1,44]);const [fx,fy]=Q(U+34+F/2,58);DX(E.tf,fx,fy+4);DV(E.fu,c);DV(E.tf,c)}}});
 // parte 2: el dinamómetro tira cada vez más, el plano aprieta menos y, al final, el carro se despega un poco
 DIBG('.pl2',(s,P)=>{const E=DE(P),U=118;return {T:[4.8,4.8,5],ini:[0,1],pinta(k,q,dt){const a=k===0?DTR(q,.3,.8):1,b=k===0?DTR(q,1,1.6):1,c=k===0?DTR(q,1.8,2.4):1,N=W*ca,z=k===0?(dt?1-DSU(q/.5):0):k===1?DSU((q-.4)/3.2):1,h=k===2?3*DSU((q-.3)/.8):k===0&&dt?3*(1-DSU(q/.4)):0,o=[U,19+h];

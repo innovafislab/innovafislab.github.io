@@ -21,6 +21,8 @@ const DF=v=>(+v).toFixed(1),DCL=(v,a,b)=>Math.max(a,Math.min(b,v)),DSU=v=>.5-.5*
 const DA=(e,o)=>{for(const k in o)e.setAttribute(k,typeof o[k]==='number'?+o[k].toFixed(2):o[k])},DV=(e,v)=>{v=+v;e.style.visibility=v>.01?'visible':'hidden';e.style.opacity=v.toFixed(2)},DX=(e,x,y,g)=>e.setAttribute('transform',`translate(${(+x).toFixed(2)} ${(+y).toFixed(2)})`+(g?` rotate(${DF(g)})`:''));
 // DE(P).x: el trozo de la clase x; DTE: cambia un texto; DN: un número con n decimales, con coma o con punto; DAS: cómo se asienta algo que cuelga o que se frena, de 0 a 1, con algún vaivén
 const DE=P=>new Proxy({},{get:(o,k)=>o[k]||(o[k]=P.e(k))}),DTE=(e,t)=>{if(e.textContent!==t)e.textContent=t},DN=(v,n)=>v.toFixed(n).replace('.',document.documentElement.lang==='en'?'.':','),DAS=(t,a=2.6,w=8)=>t<0?0:1-Math.exp(-a*t)*Math.cos(w*t);
+// DFA: lo que hay que añadir a un avance A, repartido por el último caso, para que una fase que va por h acabe en g (o en g más un múltiplo de m), y la viñeta final quede bien
+const DFA=(h,A,g,m=1)=>{const e=(h+A-g)/m;return(Math.round(e)-e)*m};
 // una punta; una flecha y una cota (FL y CO, en esq/mov.py): línea y puntas en un solo trazo. Si no caben, no se ven
 const DPU=(x,y,a,s)=>`M${DF(x)} ${DF(y)}L${DF(x-s*Math.cos(a+.42))} ${DF(y-s*Math.sin(a+.42))}L${DF(x-s*Math.cos(a-.42))} ${DF(y-s*Math.sin(a-.42))}Z`;
 const DFL=(e,x1,y1,x2,y2,s=8)=>{const l=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1),k=Math.min(s,l)*.8;e.setAttribute('d',l<1.5?'':`M${DF(x1)} ${DF(y1)}L${DF(x2-k*Math.cos(a))} ${DF(y2-k*Math.sin(a))}`+DPU(x2,y2,a,Math.min(s,l*1.1)))};

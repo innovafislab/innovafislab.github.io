@@ -6,7 +6,7 @@ def d(en,p):
     # la segunda bobina, con onda cuadrada
     o+=CU(18,Y+34,12.5)+P([(18,Y+21),(18,Y-14),(30,Y-14)],None,1.6)+P([(18,Y+47),(18,Y+62),(58,Y+62),(58,Y+14)],None,1.6)+R(30,Y-18,34,36,GR,1.3,'none',4)+GC('b2',''.join(L(34+i*5.2,Y+16,37+i*5.2,Y-16,None,1.9) for i in range(5)))+T(34,Y-46,t('segunda','second'),None,12.5)+T(34,Y-31,t('bobina','coil'),None,12.5)
     # el solenoide, con su campo, y el condensador, con su carga
-    o+=GC('so','<rect class="mr" x="78" y="%s" width="84" height="26" rx="3" fill="none" stroke="%s" stroke-width="1.3"/>'%(Y-13,GR)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(82+i*5.2),Y+12,f(85+i*5.2),Y-12,NA) for i in range(15)))+FL('fb',100,Y,140,Y,VE,3,9)+T(120,Y-24,'',NA,13)
+    o+=GC('so','<rect class="mr" x="78" y="%s" width="84" height="26" rx="3" fill="none" stroke="%s" stroke-width="1.3"/>'%(Y-13,GR)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(82+i*5.2),Y+12,f(85+i*5.2),Y-12,NA) for i in range(15)))+FL('fb',100,Y,140,Y,RO,3,9)+T(120,Y-24,'',NA,13)
     o+=P([(82,Y+20),(82,Y+62),(116,Y+62)],None,1.7)+CN(120,Y+62)+P([(124,Y+62),(158,Y+62),(158,Y+20)],None,1.7)+P([(82,Y+12),(82,Y+20)],None,1.7)+P([(158,Y+12),(158,Y+20)],None,1.7)+T(120,Y+88,'_C_~{tot}',None,13)+GC('io',''.join(Bc(0,0,2.8,AZ) for i in range(5)))
     o+=GC('qa',''.join(L(108,Y+54+8*i,113,Y+54+8*i,RO,1.6) for i in range(3)))+GC('qb',''.join(L(127,Y+54+8*i,132,Y+54+8*i,RO,1.6) for i in range(3)))
     o+=T(122,Y-(26 if p==3 else 22),t('solenoide, _N_ vueltas','solenoid, _N_ turns') if p==1 else t('solenoide, _l_','solenoid, _l_') if p==2 else t('solenoide, radio _r_','solenoid, radius _r_'),NA,12.5)

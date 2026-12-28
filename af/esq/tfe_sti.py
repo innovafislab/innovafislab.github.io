@@ -12,7 +12,7 @@ def mot(en,fr=0):
     # émbolo de potencia, debajo del volante, unido al extremo frío
     o+=P([(X-13,96),(X-13,142),(X+13,142),(X+13,96)],None,1.8)+GC('em',B(-11.5,0,23,12,NA,2),TR(X,112))+PA('b2','M%s 112V72'%X,None,2)+PA('mn','M0 0',None,1)+'<circle class="mu" cx="%s" cy="%s" r="3" fill="currentColor"/>'%(X+10,Y)+P([(X+13,137),(103,137),(103,75)],None,1.6)+P([(X+13,131),(97,131),(97,75)],None,1.6)
     # mechero
-    o+=D('M194 112C184 104 192 96 193 88C200 96 205 102 200 110C199 112 196 113 194 112Z',NA,1.4,'rgba(35,137,138,.55)')+R(185,116,22,15,None,1.6,'none',3)+T(196,41,'_T_~{1}',RO,15)+T(136,41,'_T_~{2}',AZ,15)+T(109,97,t('aletas','fins'),AZ,12.5,'start')+T(196,146,t('mechero','burner'),None,12.5)+T(0,109,t('volante','flywheel'),None,11 if en else 12,'start')
+    o+=D('M194 112C184 104 192 96 193 88C200 96 205 102 200 110C199 112 196 113 194 112Z',AM,1.4,'rgba(201,154,60,.45)')+R(185,116,22,15,None,1.6,'none',3)+T(196,41,'_T_~{1}',RO,15)+T(136,41,'_T_~{2}',AZ,15)+T(109,97,t('aletas','fins'),AZ,12.5,'start')+T(196,146,t('mechero','burner'),None,12.5)+T(0,109,t('volante','flywheel'),None,11 if en else 12,'start')
     if fr:o+=GC('fr',R(X-10,14,20,13,RO,1.8,'none',3)+L(X,27,X,31,RO,2)+T(X+17,25,'_M_',RO,15,'start')+T(X-15,25,t('freno','brake'),RO,12.5,'end'))
     return o
 def cic(en):
