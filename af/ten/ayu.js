@@ -1,5 +1,6 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const hP=()=>S.w&&D.s>.0004&&!CM.u[0];
+const X={ple:Object.assign({a:'pla',p:[LED]},AYD('Piloto','Light','Se enciende mientras la placa está calentando.','It lights up while the plate is heating.'))};
 ayuda({R:{Rueda:'esf',Brazo:'bra',Anillo:'ani',Termómetro:'ter'},AP:{
  din:{n:'Dinamómetro de torsión',p:[DIA,RUB,BRB,MAR],d:'Mide la fuerza <i>F</i> con la que el agua tira del anillo, de unos pocos milinewtons. Al girar la rueda, el brazo tira del anillo hacia arriba hasta igualar esa fuerza, y la aguja indica su valor.'},
  ani:{n:'Anillo',p:[ANB],d:'Al salir del agua arrastra una película de agua, que tira de él hacia abajo. La fuerza en el momento en que esa película se rompe es la que permite calcular la tensión superficial.'},
@@ -7,7 +8,7 @@ ayuda({R:{Rueda:'esf',Brazo:'bra',Anillo:'ani',Termómetro:'ter'},AP:{
  pla:{n:'Placa con agitador',p:[PLA,PKB,MGB,TEC[0].B,TEC[1].B],d:'Calienta el agua para repetir la medida a distintas temperaturas y ver cómo cambia la tensión superficial. Además puede remover el agua, para que toda esté a la misma temperatura.'},
  ter:{n:'Termómetro',p:[TER.g],d:'Mide la temperatura del agua en el momento en que se rompe la película. Hay que anotarla con cada fuerza, porque se representa la tensión superficial frente a la temperatura.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro del anillo, 2<i>R</i>. El radio interviene en la ecuación <i>F</i> = 4π<i>Rσ</i>, con la que se obtiene la tensión superficial. Tócalo para medir.'}},
-L:{
+L:{...X,
  rue:{a:'din',p:[RUB],t:'Rueda y aguja',d:'Con la rueda se aumenta la fuerza que sostiene el anillo a medida que la película tira más de él. Cerca de la rotura hay que girarla muy despacio, porque la aguja marca entonces la fuerza <i>F</i> que se busca.'},
  esf:{a:'din',p:[DIA],z:zCil('z',-.0145,.0110,RDI+.0005,0,0,DIA.g),t:'Escala',d:'En ella se lee la fuerza <i>F</i> que señala la aguja, de 0 a 10 mN, con una raya cada 0,1 mN. Al tocar un número, la aguja se coloca en él.'},
  bra:{a:'din',p:[BRB,MAR],t:'Brazo y zona blanca',d:'Indica si la fuerza de la rueda iguala a la del agua. La lectura solo vale con el brazo en el centro de la zona blanca. Si está por debajo hay que aumentar la fuerza, y si está por encima, disminuirla.'},

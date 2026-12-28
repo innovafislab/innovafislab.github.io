@@ -1,5 +1,7 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const gr=()=>!!S.t,pe=()=>!S.t,PXY=(x0,y0,x1,y1)=>{const f=(x,y)=>[(x/PW-.5)*.2840,(.5-y/PH)*.1775],[a,b]=f(x0,y0),[c,d]=f(x1,y1);return zCaja(a,c,d,b,-.002,.002,PSC)};
+const X={itl:Object.assign({a:'itf',p:[ITB],z:zCil('y',.0226,.0246,.0026,.0095,-.0210,ITF)},AYD('Piloto','Light','Está encendido mientras la interfaz está conectada al ordenador, del que recibe la corriente.','It is lit while the interface is connected to the computer, from which it gets its power.')),
+ pro:Object.assign({a:'pc',sol:true,z:PXY(0,0,1280,112)},AYD('Programa','Program','Graba el sonido sin parar y dibuja la señal y su espectro. En esta práctica no hace falta tocar sus menús.','It records the sound continuously and draws the signal and its spectrum. There is no need to touch its menus in this experiment.'))};
 ayuda({R:{Arco:'reg',Extremo:'reg'},AP:{
  dia:{n:'Diapasones'},
  caj:{n:'Caja de resonancia',p:()=>CAJ.map(c=>c.B),si:gr,d:'Refuerza el sonido del diapasón para que el sensor lo registre bien. El aire de su interior entra en resonancia, porque la caja mide aproximadamente una cuarta parte de la longitud de onda.'},
@@ -8,7 +10,7 @@ ayuda({R:{Arco:'reg',Extremo:'reg'},AP:{
  pc:{n:'Ordenador',p:[LPB,PSC],d:'Muestra en directo el sonido y su espectro. En él se lee la frecuencia de cada diapasón y se miden los batidos. Toca la pantalla para abrirla en grande.'},
  reg:{n:'Regla',p:[RGB],d:'Mide la longitud <i>L</i> de las barras del diapasón, de la que depende su frecuencia. Se lee en el fondo del arco y en el extremo de la barra, y <i>L</i> es la diferencia.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el grosor <i>b</i> de la barra en la dirección en la que vibra. Hace falta para obtener el módulo de Young a partir de las frecuencias. Tócalo para medir.'}},
-L:{
+L:{...X,
  dA:{a:'dia',p:[DG[0].B],si:gr,t:'Diapasón A',d:'Da una frecuencia cercana a 440 Hz. Cuando suena a la vez que el B se producen los batidos que se estudian en esta parte. Tócalo para golpearlo.'},
  dB:{a:'dia',p:[DG[1].B],si:gr,t:'Diapasón B',d:'Es igual que el A, pero la pesa baja un poco su frecuencia. Esa pequeña diferencia es la que produce los batidos cuando suenan los dos a la vez. Tócalo para golpearlo.'},
  pes:{a:'dia',p:[PEB],si:gr,n:1,t:'Pesa',d:'Sirve para cambiar la frecuencia del diapasón B y, con ella, la de los batidos. Cuanto más arriba está, más baja la frecuencia. Arrástrala.'},

@@ -4,6 +4,9 @@
  dCel='Contiene el agua que gira. Al girar, la superficie del agua toma la forma de una parábola, y de lo que desciende su punto más bajo, <i>c</i>, se obtiene <i>g</i>. Es muy estrecha para que la curva se vea de perfil. Tócala para medir <i>c</i>.',
  dBan='Corta el haz de la barrera de luz en cada vuelta, y así la barrera puede contar las vueltas de la celda.',
  para=k=>{const C=20*k*k,P=[];for(let i=0;i<=28;i++){const x=(i/14-1)*A0,y=.100+C/1000*(3*x*x/(A0*A0)-1);if(y<.290)P.push([x,YB+y,-HD])}return zHilo(P,.0016,ROT)},fl=j=>()=>ARR.filter((o,i)=>i%3===j).map(o=>o.g);
+const X=ayCrT({});ayF12v(X,'fue',FU,'prt','sw',['Es la que alimenta el motor.','It is the one that powers the motor.']);
+{const z=zCaja(-.0185,.0185,-.0390,-.0190,.0640,.1040,SC,MOM);X.mbo=Object.assign({a:'mot',p:[MOT],z,s:z},AYD('Bornes del motor','Sockets of the motor','Por ellos le llega la tensión continua de la fuente. Con los dos cables cambiados giraría al revés.','The DC voltage of the power supply reaches it through them. With the two leads swapped it would turn the other way.'))}
+{const z=s=>ayPfz(SC,PFM,s),q=(k,t,Z)=>{X[k]=Object.assign({a:'bar',p:[BAR],z:Z,s:Z},ayPE(t))};q('bdc',AYPF.dc,[z(PFS.mas),z(PFS.men)]);q('bsa',AYPF.sal,z(PFS.sal));q('bdi',AYPF.dis,z(PFS.dis))}
 ayuda({R:{Barrera:'bar',Cronómetro:'cro'},AP:{
  cel:{n:'Celda',sol:true,z:zCil('y',YC,YT+.007,A0+WL,0,0,SC),si:gir,d:dCel},
  ce2:{n:'Celda',p:[ROT],si:quie,d:dCel},
@@ -12,7 +15,7 @@ ayuda({R:{Barrera:'bar',Cronómetro:'cro'},AP:{
  fue:{n:'Fuente de alimentación',p:[FU.g],d:'Alimenta el motor con una tensión continua de entre 0 y 12 V. Sirve para elegir la velocidad de giro de la celda: a mayor tensión, el motor gira más deprisa y el agua desciende más en el centro.'},
  cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo que tarda la celda en dar 100 vueltas, del que se obtiene la velocidad angular <i>ω</i>. Se cuentan tantas para que el error al pulsar, de una o dos décimas de segundo, se reparta entre todas.'},
  reg:{n:'Regla',p:[RGL],d:'Mide la anchura interior de la celda, 2<i>a</i>, que interviene en la ecuación con la que se obtiene <i>g</i>. Al tocarla, el motor se para y la regla se coloca sobre la celda.'}},
-L:{
+L:{...X,
  lin:{a:'cel',sol:true,si:quie,z:zCaja(-A0,A0,YL-.0024,YL+.0024,-HD-.001,HD,ROT),t:'Nivel en reposo',d:'Marca la superficie del agua cuando la celda está parada. Es el origen desde el que se mide <i>c</i>, lo que desciende el punto más bajo del agua al girar.'},
  pab:{a:'cel',sol:true,si:quie,z:[1,1.5,2].map(para),t:'Parábolas',d:'Son la forma que tiene la superficie del agua a tres velocidades angulares: <i>ω</i>₀, 1,5 <i>ω</i>₀ y 2 <i>ω</i>₀. Permiten comprobar que el agua que gira forma una parábola, porque a esas velocidades coincide con ellas.'},
  esr:{a:'cel',sol:true,si:quie,n:1,z:zCaja(-.0045,.0105,YB,YB+.0960,-HD-.001,HD,ROT),t:'Escala roja',d:'Sirve para medir <i>c</i>. Da la altura sobre el fondo de la celda, en centímetros, y el nivel en reposo está en 10. Cuando el punto más bajo del agua llega a la marca 9, <i>c</i> = −1 cm.'},

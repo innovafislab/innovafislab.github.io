@@ -1,10 +1,11 @@
 /* ================= la ayuda: qué es cada cosa ================= */
+const X={son:Object.assign({a:'tmo',p:'son'},AYD('Interruptor','Switch','Enciende y apaga el termostato. Apagado, ni calienta el agua ni la mueve.','It switches the thermostat on and off. When it is off, it neither heats the water nor moves it.'))};
 ayuda({R:{'Regla de arriba':'rea','Regla de abajo':'reb',Fiel:'fie','T (':'ter'},AP:{
  bal:{n:'Balanza de Mohr',p:[BAL,BRB,JI[0].B,JI[1].B],d:'Mide la densidad del líquido a cada temperatura. El líquido empuja el flotador hacia arriba, y las pesas se mueven por el brazo hasta que este vuelve a quedar horizontal. Su posición da entonces la densidad.'},
  tub:{n:'Tubo con el líquido',sol:true,z:zCil('y',TY0,TH1,TRO,TX,0,SC),i:()=>D.lq,d:['Contiene el líquido cuya densidad se mide, ahora glicerol. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.','Contiene el líquido cuya densidad se mide, ahora agua. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.']},
  cub:{n:'Cuba',sol:true,z:zCaja(BCX-BHX-BT,BCX+BHX+BT,.001,BH,BCZ-BHZ-BT,BCZ+BHZ+BT,SC),d:'Es el baño de agua que calienta el tubo. Rodea el líquido que se estudia, para que cambie de temperatura poco a poco y por igual.'},
  tmo:{n:'Termostato',p:[TMO,TKB,LKB,TEC.B],d:'Lleva el agua de la cuba a la temperatura de cada medida y la mantiene constante, para que la densidad del líquido no cambie mientras se equilibra la balanza.'}},
-L:{
+L:{...X,
  flo:{a:'bal',p:[FLO],n:1,t:'Flotador',d:'Recibe el empuje del líquido, que es lo que mide la balanza: a mayor densidad, mayor empuje. Su peso no influye, porque se compensó antes con el flotador en el aire.'},
  reb:{a:'bal',p:[BRB],z:zCaja(-.0620,.2050,-.0032,.0086,-.002,.002,BRA),t:'Regla de la pesa mayor',d:'En ella se leen las unidades y las décimas de la densidad, en g/cm³. La pesa mayor se coloca siempre en una de sus muescas.'},
  rea:{a:'bal',p:[BRB],z:zCaja(-.0625,.1820,YF-.0032,YF+.0032,-.002,.002,BRA),t:'Regla de la pesa menor',d:'En ella se leen las centésimas y las milésimas de la densidad, en g/cm³. Se lee en el alambre de la pesa menor. Tiene una raya cada 0,001 g/cm³ y se aprecia media división.'},
