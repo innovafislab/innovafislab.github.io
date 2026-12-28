@@ -1,23 +1,22 @@
-# Calor latente (Meteorología y Termodinámica): mientras queda hielo, el calor lo funde; después, calienta el agua
-from esq import *
+# Calor latente (Meteorología y Termodinámica): mientras queda hielo, el calor lo funde y rompe los enlaces; después, calienta el agua. Lo mueve af/met-cal/dib.js
+from mov import *
 CAR='met-cal'
 def d(en):
-    t=lambda a,b:b if en else a;o='';w,h,y=92,92,40
-    for x,q in ((38,1),(214,0)):
-        o+=VA(x,y,w,h,64)
-        if q:
-            for a,b,g in ((x+16,y+36,12),(x+42,y+33,-16),(x+61,y+42,20),(x+27,y+52,-10)):o+='<g transform="rotate(%d %d %d)">%s</g>'%(g,a,b,R(a-7,b-7,14,14,None,1.4,'rgba(255,255,255,.75)',2))
-        # la resistencia, dentro del agua, con sus dos cables
-        o+=P([(x+10,y-14),(x+10,y+74)]+[(x+15+i*6.5,y+(68 if i%2==0 else 80)) for i in range(8)]+[(x+66,y+74),(x+66,y-14)],RO,2.1)
-        # el termómetro
-        k=20 if q else 52;e=x+w-13;o+=R(e-4,y-14,8,92,None,1.4,'none',4)+L(e,y+78,e,y+74-k,RO,3)+Bc(e,y+78,4.8,RO)
-        o+=T(e,19,'0 °C' if q else '_T_',RO,13 if q else 14)
-    o+=F(214+w+16,y+38,214+w+16,y+8,RO,2,8)+F(156,y+46,188,y+46,None,1.8,8)
-    o+=T(2,19,t('resistencia, _P_','resistor, _P_'),RO,13,'start')+T(214+38,19,'_P_',RO,14)
-    o+=T(38+w/2,y+h+19,t('el hielo se funde','the ice melts'),None,13)+T(214+w/2,y+h+19,t('el agua se calienta','the water warms up'),None,13)
-    return svg(344,162,o,t('Una resistencia calienta un vaso con hielo y agua. Mientras queda hielo, el termómetro marca 0 grados. Cuando todo el hielo se ha fundido, la temperatura del agua sube.','A resistor heats a beaker with ice and water. While there is ice left, the thermometer shows 0 degrees. When all the ice has melted, the temperature of the water rises.'))
+    t=lambda a,b:b if en else a;o='';x,y,w,h=8,44,92,90
+    o+=VA(x,y,w,h,64)+GC('hi',''.join('<g><rect x="-7" y="-7" width="14" height="14" rx="2" fill="rgba(255,255,255,.8)" stroke="currentColor" stroke-width="1.4"/></g>' for i in range(4)))
+    # la resistencia, con sus dos cables, y el termómetro
+    o+=P([(x+10,y-14),(x+10,y+74)]+[(x+15+i*6.5,y+(68 if i%2==0 else 80)) for i in range(8)]+[(x+66,y+74),(x+66,y-14)],RO,2.1)+T(x+38,y-20,t('resistencia, _P_','resistor, _P_'),RO,12.5)
+    e=x+w-13;o+=R(e-4,y-14,8,92,None,1.4,'none',4)+PA('te','M%s %sV%s'%(e,y+78,y+54),RO,3)+Bc(e,y+78,4.8,RO)
+    # las moléculas, de cerca
+    X,Y,r=158,86,42;o+='<defs><clipPath id="cal"><circle cx="%s" cy="%s" r="%s"/></clipPath></defs>'%(X,Y,r-1)+C(X,Y,r,GR,1.5,'rgba(63,134,201,.10)')+'<g clip-path="url(#cal)">'+PA('en','',None,1.5,None,'opacity=".7"')+GC('mo',''.join(Bc(0,0,4.6,AZ) for i in range(16)))+'</g>'+T(X,Y+r+17,t('moléculas','molecules'),None,12.5)+GC('ro',T(X,Y-r-9,t('enlaces rotos','broken bonds'),RO,12.5))
+    # la temperatura frente al tiempo
+    x,y=234,108;o+=F(x,y+14,x+104,y+14,None,1.5,7)+F(x,y+14,x,34,None,1.5,7)+T(x+98,y+31,'_t_',None,14)+T(x-7,44,'_T_',RO,14,'end')+T(x-6,y+4,'0 °C',RO,12,'end')+PA('cu','M%s %sH%sL%s 50'%(x,y,x+52,x+96),RO,2.4)+'<circle class="pu" r="0" fill="%s"/>'%RO+GC('t1',T(x+30,y-10,t('se funde','melts'),None,12))+GC('t2',T(x+66,58,t('se calienta','warms up'),None,12,'end'))
+    s=svg(344,160,o,t('Una resistencia calienta un vaso con hielo y agua. Mientras queda hielo, el termómetro marca 0 grados, y el calor rompe los enlaces entre las moléculas. Cuando todo el hielo se ha fundido, la temperatura del agua sube.','A resistor heats a beaker with ice and water. While there is ice left, the thermometer shows 0 degrees, and the heat breaks the bonds between the molecules. When all the ice has melted, the temperature of the water rises.'))
+    return FIG(s,'cal',[t('La resistencia da calor al hielo. Mientras queda hielo, la temperatura no cambia.','The resistor gives heat to the ice. While there is ice left, the temperature does not change.'),
+      t('Ese calor se gasta en romper los enlaces que unen las moléculas del hielo. Es el calor latente, %s.','That heat is spent on breaking the bonds that join the molecules of the ice. It is the latent heat, %s.')%it('L','f'),
+      t('Cuando todo se ha fundido, el calor agita más las moléculas, y la temperatura, %s, sube.','When it has all melted, the heat makes the molecules move more, and the temperature, %s, rises.')%it('T')],2)
 DIB={'':d}
-EXP=[('','',['Una resistencia eléctrica, de potencia constante <i>P</i>, calienta un recipiente con hielo a 0&nbsp;°C. Mientras queda hielo, el calor rompe los enlaces que mantienen unidas las moléculas en el sólido, y la temperatura no cambia. El calor necesario para fundir la unidad de masa es el calor latente de fusión, <i>L</i><sub>f</sub>.',
-  'Cuando todo el hielo se ha fundido, el calor aumenta la agitación de las moléculas del agua, y la temperatura, <i>T</i>, sube. El calor necesario para calentar un grado la unidad de masa es el calor específico del agua, <i>c</i>. El calor que da la resistencia se obtiene de su potencia y del tiempo que dura cada proceso.'],
-  ['An electric resistor, of constant power <i>P</i>, heats a container with ice at 0&nbsp;°C. While there is ice left, the heat breaks the bonds that hold the molecules together in the solid, and the temperature does not change. The heat needed to melt the unit of mass is the latent heat of fusion, <i>L</i><sub>f</sub>.',
-  'When all the ice has melted, the heat increases the agitation of the molecules of the water, and the temperature, <i>T</i>, rises. The heat needed to warm the unit of mass by one degree is the specific heat of water, <i>c</i>. The heat given by the resistor is obtained from its power and from the time each process lasts.'])]
+EXP=[('','',['Una resistencia eléctrica, de potencia constante <i>P</i>, calienta un recipiente con hielo a 0&nbsp;°C. Mientras queda hielo, el calor se emplea en fundirlo, y la temperatura no cambia. El calor necesario para fundir la unidad de masa es el calor latente de fusión, <i>L</i><sub>f</sub>.',
+  'Cuando todo el hielo se ha fundido, la temperatura del agua, <i>T</i>, empieza a subir. El calor necesario para calentar un grado la unidad de masa es el calor específico del agua, <i>c</i>. El calor que da la resistencia se obtiene de su potencia y del tiempo que dura cada proceso.'],
+  ['An electric resistor, of constant power <i>P</i>, heats a container with ice at 0&nbsp;°C. While there is ice left, the heat is used to melt it, and the temperature does not change. The heat needed to melt the unit of mass is the latent heat of fusion, <i>L</i><sub>f</sub>.',
+  'When all the ice has melted, the temperature of the water, <i>T</i>, starts to rise. The heat needed to warm the unit of mass by one degree is the specific heat of water, <i>c</i>. The heat given by the resistor is obtained from its power and from the time each process lasts.'])]

@@ -155,6 +155,7 @@ mcTabs([[0,'Pausa'],[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso de
 mcActs([{go:true,h:()=>{const [i,t]=RO[S.f===3&&S.de?4:S.f];return IC[i]+'<span>'+t+'</span>'},on:()=>ACC()(),off:()=>!!AN&&!AN.toca},{h:()=>'<span title="Avanza hasta la siguiente lectura">+30 s</span>',on:mas30,off:()=>!!AN&&!AN.toca||S.f===0||S.f===2}]);
 viste(PIZA,{p:()=>LK==='T'?[-.16,.46]:[-.27,.36],k:[1,.40],r:[.22,.3],li:()=>[FCO.B,FCO.P,FCO.Q,FA.T.ter.B,FC.T.ter.B,FA.T.B,FC.T.B,FA.f.B,FC.f.B]});
 S=initState();
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,PIZA,CRO,reini:reinicio,layout,D,LAY,LABF:()=>LAB,fisica,preparar,tapar,encender,apagar,otra,mas30,setVel,AN:()=>AN,KL:()=>KL,FA,FC,FCO,SWI,LUZF,RES,PET,CUC,PRO,ESP,POS,VIN,CHO,HL_,HR,GR,aparta,tapon,tumba,cable,paso,estado,par_,UA:()=>UA,avanza(t){for(let i=0;i<t/HF;i++)fisica(HF);S.t+=t}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

@@ -120,6 +120,7 @@ const IC={on:'<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"
 mcActs([{h:()=>IC.on+'<span>Foco</span>',on:foco_,act:()=>!!S.on},{h:()=>'<span>Fotómetro</span>',on:fotom,act:()=>!!S.f,off:()=>!!AN}]);
 polB([['Polímetro',POL,'<i>V</i>']],{h:()=>'<span title="Unidad del fotómetro">Unidad <small>'+S.u+'</small></span>',on(){tecla(S.u==='lx'?'fc':'lx')},off:()=>!S.lx});
 viste(CIAS,{p:()=>LK==='T'?[.10,.42]:[-.06,.36],k:[1,.55],li:()=>[FCO.B,FCO.P,FCO.Q,CELU.B],al:()=>{const [p,d]=LUZF.at();CIAS.S.lampara(p,d,LUZF.E*.838)}});
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,CIAS,reini:reinicio,layout,D,LAY,LABF:()=>LAB,setA,setD,foco_,fotom,tecla,setPol,AN:()=>AN,KL:()=>KL,FCO,SWI,LUZF,RES,CAR,CELU,DSC,RGL,POL,LXO,CBV,CBS,HL_,HR,RT,B2W,W2B,sensor,cables,pon,paso,voltios,celdaV,luzP,UF_:()=>UF_,VW,RAY};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

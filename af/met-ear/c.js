@@ -208,6 +208,7 @@ function ve(k){const q=DIAS[S.dia].s[k];if(!q)return;const g={lon:q[0],lat:q[1]}
 document.querySelectorAll('[data-ve]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ve(a.dataset.ve)}));
 // en la guía, solo lo del día elegido
 function guiaDia(){const d=DIAS[S.dia].d;document.querySelectorAll('.side [data-dia]').forEach(e=>{e.hidden=e.dataset.dia!==d})}
+//@@FILE dib.js
 //@@FILE ayu.js
 /* ================= arranque ================= */
 {const q=new URLSearchParams(location.search).get('lab'),b=document.querySelector('header a.back'),L={agua:0};if(b&&q&&L.hasOwnProperty(q))document.body.dataset.lab=q}

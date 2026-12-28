@@ -102,6 +102,7 @@ const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><p
 mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);zoomTo('bar',...vBar())}}]);
 // la lámina, a la derecha del montaje; si no cabe, a la izquierda del barómetro. El profesor pidió (27 dic 2026) que no la cruzara ninguna varilla y que tuviera aire alrededor, para no saturar: si no lo hay en ningún lado, no se pone
 viste(LMN,{p:()=>LK()==='T'?[.17,.50]:[-.46,.38],k:[.90,.66],r:[.16,.3],yb:-.008,ai:.026,hz:{x:[.44,.60],t:[[.86,.325],[.80,.310],[.74,.295],[.68,.280]]},li:()=>{if(LK()==='T')return altosM(.14);const o=GO.position,b=GB.position;return [CAB.S.B,...BODIES.filter(q=>{for(let g=q.g;g;g=g.parent)if(g===GBA)return true;return false}),[[o.x-.080,0,o.z-.110],[o.x+.080,.330,o.z+.030]],[[o.x+.138,0,o.z-.112],[o.x+.162,.360,o.z-.092]],[[o.x+.080,YB-.007,o.z+ZBR-.007],[o.x+.236,YB+.007,o.z+ZBR+.007]],[[o.x+.080,YP-.022,o.z-.130],[o.x+.206,YP+.022,o.z-.070]],[[b.x-RBO,0,b.z-RBO],[b.x+RBO,.200,b.z+RBO]]]}});
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,LMN,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
