@@ -243,54 +243,60 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p class="p1">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda de Maxwell a partir de su caída: cuanto mayor es, más despacio baja. Se mide cuánto tarda en bajar distintas distancias y, de cómo crece la distancia con el tiempo, se obtiene <i>I<sub>z</sub></i>.</p>
-<p class="p2">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda de Maxwell a partir de su velocidad de caída: cuanto mayor es, más despacio gana velocidad. Se mide la velocidad del eje al cruzar la puerta fotoeléctrica tras distintos tiempos de caída y, de cómo crece la velocidad con el tiempo, se obtiene <i>I<sub>z</sub></i>.</p>
+<p class="p1">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda a partir del tiempo que tarda en bajar.</p>
+<p class="p2">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda a partir de la velocidad que gana al bajar.</p>
 <h2>Fundamento</h2>
-<p>La rueda cuelga de dos hilos enrollados en su eje. Al soltarla, baja desenrollándolos con aceleración constante, mucho menor que <i>g</i>, porque además gira cada vez más deprisa:</p>
+<p class="p1">La rueda, de masa <i>m</i>, baja al desenrollarse los hilos de su eje, de radio <i>r</i>. En un tiempo <i>t</i> recorre una distancia</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2" aria-label="s igual a un medio de m g partido por m más I sub z partido por r al cuadrado, por t al cuadrado"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="p2">La rueda, de masa <i>m</i>, baja al desenrollarse los hilos de su eje, de radio <i>r</i>. Al cabo de un tiempo <i>t</i>, su velocidad es</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t" aria-label="v igual a m g partido por m más I sub z partido por r al cuadrado, por t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p>Aquí <i>s</i> es la distancia que baja el eje hasta la puerta fotoeléctrica; <i>t</i>, el tiempo desde que se suelta; <i>m</i>, la masa de la rueda; <i>r</i>, el radio del eje, la mitad de su diámetro φ; e <i>I<sub>z</sub></i>, el momento de inercia.</p>
 <h2>Qué hacer</h2>
-<p>Primero se mide el radio del eje, que entra en la fórmula. Pulsa «Medir φ» y lee el diámetro del eje en el nonio del calibre: lleva grabada su apreciación.</p>
-<p>Después se cronometra la caída. La distancia <i>s</i> se da como dato con su error. Para cinco distancias, pulsa «Soltar» cinco veces: el cronómetro se pone en marcha al soltar la rueda y se para solo cuando el eje corta el haz de la puerta. Anota cada <i>t</i> y calcula su media. Para repetir, pulsa «Volver a enrollar»: el eje se coge por sus dos topes y se hace girar, de modo que los dos hilos se enrollen a la vez y quede horizontal. No siempre se gira hacia el mismo lado: cada vez que la rueda llega abajo, el hilo pasa a enrollarse por el otro lado del eje, y hay que seguir hacia donde ya venga.<span class="p2"> Lee también Δ<i>t</i> en el contador de la puerta, que se ve de cerca en el recuadro: es el tiempo que tarda el eje en cruzar el haz, y la velocidad es <i>v</i> = φ/Δ<i>t</i>.</span></p>
-<p class="p1">Representa <i>s</i> frente a <i>t̄</i>² y ajusta la recta. Con el ajuste, obtén <i>I<sub>z</sub></i>.</p>
-<p class="p2">Representa <i>v</i> frente a <i>t̄</i> y ajusta la recta. Con el ajuste, obtén <i>I<sub>z</sub></i>.</p>
-<h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
-<table class="p1"><tr><th><i>s</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> (s)</th><th><i>t̄</i> (s)</th><th><i>t̄</i>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
-<table class="p2"><tr><th><i>s</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> (s)</th><th><i>t̄</i> (s)</th><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> (s)</th><th>Δ<i>t̄</i> (s)</th><th><i>v</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Pulsa «Medir φ» y lee el diámetro del eje en el calibre. Su radio es <i>r</i>&nbsp;=&nbsp;φ/2.</p>
+<p class="p1">Elige cinco distancias con «Distancia <i>s</i>»: su valor se da como dato. En cada una, pulsa «Soltar» cinco veces, anota <i>t</i>, que da el cronómetro, y calcula la media <i>t̄</i>.</p>
+<p class="p2">Elige cinco distancias con «Distancia <i>s</i>»: su valor se da como dato. En cada una, pulsa «Soltar» cinco veces y anota <i>t</i>, que da el cronómetro, y Δ<i>t</i>, que da el contador de la puerta: es lo que tarda el eje en cruzar el haz. Calcula las medias y la velocidad, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="p1">Representa <i>s</i> frente a <i>t̄</i>², ajusta una recta y obtén <i>I<sub>z</sub></i> con su error.</p>
+<p class="p2">Representa <i>v</i> frente a <i>t̄</i>, ajusta una recta y obtén <i>I<sub>z</sub></i> con su error.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>El diámetro φ del eje se mide con el calibre y el tiempo <i>t</i> se lee en el cronómetro<span class="p2">; Δ<i>t</i>, en el contador de la puerta</span>. El error de cada medida lo deduces de su aparato.</p>
-<p>Datos que no se miden: la distancia <i>s</i>, con su error; masa de la rueda <i>m</i> = (0,520 ± 0,001) kg; <i>g</i> = (9,80 ± 0,01) m/s².</p>
-<p>Los errores de las medias, de las magnitudes indirectas y de los ajustes también los calculas tú, como se explica en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
+<p class="p1">φ se lee en el calibre y <i>t</i>, en el cronómetro. El error de cada medida lo deduces de su aparato; el de <i>s</i> va con el dato.</p>
+<p class="p2">φ se lee en el calibre; <i>t</i>, en el cronómetro, y Δ<i>t</i>, en el contador de la puerta. El error de cada medida lo deduces de su aparato; el de <i>s</i> va con el dato.</p>
+<p><i>m</i>&nbsp;=&nbsp;0,520&nbsp;±&nbsp;0,001&nbsp;kg y <i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
+<p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. La distancia también se cambia arrastrando la puerta por la varilla. Los botones de la puerta y del cronómetro responden al pulsarlos y, al volver a soltar la rueda, quedan como los pide la práctica. El recuadro enseña la puerta de cerca, con su haz, que en el laboratorio no se ve: se distingue cómo lo corta el eje al pasar. Con «0,2×» la rueda va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real. El botón naranja muestra las fuerzas: en rojo, el peso de la rueda; en naranja, las tensiones de los dos hilos.</p>
-<p>Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas y un recuadro dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p class="note">Gemelo de la práctica: el eje y el momento de inercia dependen del código. Al llegar abajo, la rueda rebota y vuelve a subir · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>«0,2×» es la cámara lenta: el cronómetro sigue dando el tiempo real.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p class="p1">Measure the moment of inertia <i>I<sub>z</sub></i> of the Maxwell wheel from its fall: the larger it is, the more slowly the wheel goes down. The time it takes to fall different distances is measured and, from how the distance grows with time, one obtains <i>I<sub>z</sub></i>.</p>
-<p class="p2">Measure the moment of inertia <i>I<sub>z</sub></i> of the Maxwell wheel from its falling speed: the larger it is, the more slowly the wheel gains speed. The speed of the axle as it crosses the light gate is measured after different falling times and, from how the speed grows with time, one obtains <i>I<sub>z</sub></i>.</p>
-<h2>Background</h2>
-<p>The wheel hangs from two threads wound on its axle. When released, it descends unwinding them with constant acceleration, much smaller than <i>g</i>, because it also spins faster and faster:</p>
+<p class="p1">To measure the moment of inertia <i>I<sub>z</sub></i> of the wheel from the time it takes to come down.</p>
+<p class="p2">To measure the moment of inertia <i>I<sub>z</sub></i> of the wheel from the speed it gains as it comes down.</p>
+<h2>Theory</h2>
+<p class="p1">The wheel, of mass <i>m</i>, comes down as the threads unwind from its axle, of radius <i>r</i>. In a time <i>t</i> it covers a distance</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="p2">The wheel, of mass <i>m</i>, comes down as the threads unwind from its axle, of radius <i>r</i>. After a time <i>t</i>, its speed is</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p>Here <i>s</i> is the distance the axle descends to the light gate; <i>t</i>, the time since it is released; <i>m</i>, the mass of the wheel; <i>r</i>, the radius of the axle, half its diameter φ; and <i>I<sub>z</sub></i>, the moment of inertia.</p>
 <h2>What to do</h2>
-<p>First the radius of the axle, which enters the formula, is measured. Press “Measure φ” and read the axle diameter on the caliper vernier: its resolution is engraved on it.</p>
-<p>Then the fall is timed. The distance <i>s</i> is given as a datum with its error. For five distances, press “Release” five times: the stopwatch starts when the wheel is released and stops by itself when the axle cuts the light beam of the gate. Write down each <i>t</i> and calculate its mean. To repeat it, press «Wind up again»: the axle is held by its two end caps and turned, so that both threads wind at the same time and it stays horizontal. It is not always turned the same way: each time the wheel reaches the bottom, the thread starts winding on the other side of the axle, and it must be kept going the way it is already winding.<span class="p2"> Also read Δ<i>t</i> on the gate counter, seen close up in the inset: it is the time the axle takes to cross the beam, and the speed is <i>v</i> = φ/Δ<i>t</i>.</span></p>
-<p class="p1">Plot <i>s</i> against <i>t̄</i>² and fit the straight line. From the fit, obtain <i>I<sub>z</sub></i>.</p>
-<p class="p2">Plot <i>v</i> against <i>t̄</i> and fit the straight line. From the fit, obtain <i>I<sub>z</sub></i>.</p>
-<h2>Worksheet table <small class="rw">(fill in Word)</small></h2>
-<table class="p1"><tr><th><i>s</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> (s)</th><th><i>t̄</i> (s)</th><th><i>t̄</i>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
-<table class="p2"><tr><th><i>s</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> (s)</th><th><i>t̄</i> (s)</th><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> (s)</th><th>Δ<i>t̄</i> (s)</th><th><i>v</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Press “Measure φ” and read the diameter of the axle on the calliper. Its radius is <i>r</i>&nbsp;=&nbsp;φ/2.</p>
+<p class="p1">Choose five distances with “Distance <i>s</i>”: their value is given as data. At each one, press “Release” five times, write down <i>t</i>, given by the stopwatch, and work out the mean <i>t̄</i>.</p>
+<p class="p2">Choose five distances with “Distance <i>s</i>”: their value is given as data. At each one, press “Release” five times and write down <i>t</i>, given by the stopwatch, and Δ<i>t</i>, given by the counter of the light gate: it is the time the axle takes to cross the beam. Work out the means and the speed, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="p1">Plot <i>s</i> against <i>t̄</i>², fit a straight line and obtain <i>I<sub>z</sub></i> with its error.</p>
+<p class="p2">Plot <i>v</i> against <i>t̄</i>, fit a straight line and obtain <i>I<sub>z</sub></i> with its error.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The diameter φ of the axle is measured with the caliper and the time <i>t</i> is read on the stopwatch<span class="p2">; Δ<i>t</i>, on the gate counter</span>. You deduce the error of each measurement from its instrument.</p>
-<p>Data that are not measured: the distance <i>s</i>, with its error; mass of the wheel <i>m</i> = (0.520 ± 0.001) kg; <i>g</i> = (9.80 ± 0.01) m/s².</p>
-<p>You also calculate the errors of the means, of the indirect quantities and of the fits yourself, as explained in the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<p class="p1">φ is read on the calliper and <i>t</i> on the stopwatch. You work out the error of each measurement from its instrument; the error of <i>s</i> comes with the data.</p>
+<p class="p2">φ is read on the calliper, <i>t</i> on the stopwatch and Δ<i>t</i> on the counter of the light gate. You work out the error of each measurement from its instrument; the error of <i>s</i> comes with the data.</p>
+<p><i>m</i>&nbsp;=&nbsp;0.520&nbsp;±&nbsp;0.001&nbsp;kg and <i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
+<p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom in; double-click on a part (away from buttons and knobs) to see it close up. The distance can also be changed by dragging the gate along the rod. The buttons of the gate and the stopwatch respond when pressed and, when the wheel is released again, they go back to what the experiment needs. The inset shows the gate close up, with its beam, which cannot be seen in the laboratory: you can see how the axle cuts it as it passes. With “0.2×” the wheel moves at one fifth of the speed and the stopwatch still measures the real time. The orange button shows the forces: in red, the weight of the wheel; in orange, the tensions of the two threads.</p>
-<p>With “Show help”, point at a piece of equipment or one of its parts and a box tells you what it is for in this experiment. On a phone, the first tap explains it and the second one uses it.</p>
-<p class="note">Twin of the experiment: the axle and the moment of inertia depend on the code. On reaching the bottom, the wheel bounces and climbs back up · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>“0.2×” is the slow motion: the stopwatch still gives the real time.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
