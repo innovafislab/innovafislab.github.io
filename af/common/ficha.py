@@ -25,10 +25,10 @@ for u, q in M.items():
         w = []
         for h, F, _ in v:
             for f, r in F:
-                if len(v) > 1: r = 'Ficha '+h.split()[-1]      # Momento y momento angular I, II y III: tres tarjetas y una sola simulación
+                if len(v) > 1: r = 'Ficha P'+{'I': '1', 'II': '2', 'III': '3'}.get(h.split()[-1], h.split()[-1])      # Momento y momento angular I, II y III: tres tarjetas y una sola simulación
                 if f == 'meteo-guia-interpretacion.docx': r = 'Guía meteorológica'
                 w.append(re.sub(r'\.(docx|pdf)$', '', f)+'|'+r)
-        if w: o.append("%s:'%s%s'" % (lab, '*' if p in POR and len(w) == 2 else '', ','.join(w)))
+        if w: o.append("%s:'%s%s'" % (lab, '*' if p in POR and len(w) > 1 else '', ','.join(w)))
     if o: L.append((u, " '%s':{%s}" % (p, ','.join(o))))
 s = (C/'ficha_base.js').read_text(encoding='utf8').replace('/*F*/', ',\n'.join(x for _, x in L)); J = W/'lib'/'ficha.js'
 igual = J.exists() and J.read_text(encoding='utf8') == s

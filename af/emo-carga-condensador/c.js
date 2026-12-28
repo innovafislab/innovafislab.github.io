@@ -104,8 +104,8 @@ const PIN=mkPin('pinL','','Lo que marcan el polímetro y el cronómetro',{cls:'l
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});hojaFit(()=>LAY[LK].ho);
 DESK.more=()=>{const L=[];for(const [q,w] of[[RT.met,.120],[RT.rc,.138]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));for(const [x,z] of LAY[LK].pu)for(const s of[-1,1])L.push(V3(x+.018*s,.006,z+.010*s));for(const s of[-1,1])for(const t of[-1,1])L.push(hacia(HOJA.W,s*HOJA.w/2,0,t*HOJA.h/2));return L};
 /* ================= panel ================= */
-partes([['I','capacidad'],['II','resistencia'],['III','tensión']],()=>S.part,setPart);
-// un botón por condensador en la parte I y por número de resistencias en la II; en la III, la tensión de la fuente
+partes([['1','capacidad'],['2','resistencia'],['3','tensión']],()=>S.part,setPart);
+// un botón por condensador en la parte 1 y por número de resistencias en la 2; en la 3, la tensión de la fuente
 {const row=mcRow('segs cob');row.setAttribute('role','group');for(let j=0;j<4;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>S.part?setN(j+1):setC(j);row.appendChild(b);MC.push(()=>{const v=S.part===1||S.part===0&&j<3;if(b._v!==v){b._v=v;b.style.display=v?'':'none'}const t='<span>'+(S.part?(j+1)+' MΩ':NOC[j]+' µF')+'</span>',on=S.part?S.n===j+1:S.c===j;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
  MC.push(()=>{const v=S.part<2;if(row._v===v)return;row._v=v;row.style.display=v?'':'none';row.setAttribute('aria-label',S.part?'Resistencias en serie':'Condensador')})}
 {const r=mcSl(()=>S.part===2?{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:12,s:.05,f:.1,g:()=>S.V,w:setV,hl:'V'}:null).parentNode;MC.push(()=>{const v=S.part===2;if(r._v===v)return;r._v=v;r.style.display=v?'':'none'})}

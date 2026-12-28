@@ -1,4 +1,4 @@
-/* Botón «Ficha» de las simulaciones, a la izquierda de «Ocultar guía».
+/* Botón «Ficha» de las simulaciones, a la izquierda de «Ocultar guía rápida». Es el documento principal de la práctica: por eso va relleno y el de la guía, en blanco. Aquí se escriben también el rótulo de los dos y el aviso que abre la guía.
    Enseña la ficha de la práctica en el panel de la guía, en su mismo sitio y con su mismo ancho: el montaje no se mueve ni cambia de tamaño.
    Es uno para todas. Cada página lo carga con una línea en su <head>:  <script src="lib/ficha.js"></script>
    La lista F sale de laboratorios.html: si entra una práctica nueva, o cambian sus fichas, se rehace con af/common/ficha.py (rama taller). Lo de aquí se cambia en af/common/ficha_base.js. */
@@ -6,7 +6,8 @@
 'use strict';
 // página: { laboratorio: fichas }. Primero, el laboratorio de la práctica; después, los que la abren con ?lab=…
 // Cada ficha: archivo de fichas/ (sin .docx), «|» y su rótulo. «pdf/» delante, si es un PDF.
-// «*» delante de la lista: hay una ficha por parte de la práctica, y al cambiar de parte cambia la ficha.
+// La parte en marcha la dice <body data-part> (o data-ficha, si la página lo pone).
+// «*» delante de la lista: hay una ficha por parte de la práctica (Ficha P1, Ficha P2…); cada parte es una práctica distinta, y al cambiar de parte cambia la ficha.
 var F={
 /*F*/
 };
@@ -15,19 +16,24 @@ var lab=(location.search.match(/[?&]lab=([\w-]+)/)||[])[1],lista=e[lab]||e[Objec
 var DOC=lista.replace(/^\*/,'').split(',').map(function(s){var p=s.split('|'),f=/^pdf\//.test(p[0]);return {id:p[0].replace(/^pdf\//,''),pdf:f,rot:p[1]}});
 var MQ=matchMedia('(max-width:820px),(max-height:520px)'),movil=function(){return MQ.matches},en=function(){return H.lang==='en'};
 var EN={'Guion':'Lab script','Nueva ficha':'New worksheet','Anexo':'Appendix','Guía meteorológica':'Weather guide'},rot=function(t){return en()?EN[t]||t.replace(/^Ficha/,'Worksheet'):t};
-var ICO=function(f){return '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3.5" fill="'+(f?'#c4302b"/><text x="10" y="13.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text>':'#2b579a"/><path d="M4.6 6 L6.4 14 L8.3 14 L10 8.6 L11.7 14 L13.6 14 L15.4 6 L13.6 6 L12.6 11.2 L10.9 6 L9.1 6 L7.4 11.2 L6.4 6 Z" fill="#fff"/>')+'</svg>'};
+var ICO=function(f){return '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="3.5" fill="'+(f?'#c4302b"/><text x="10" y="13.4" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff" font-family="Arial,sans-serif">PDF</text>':'#2b579a" class="fr"/><path class="fw" d="M4.6 6 L6.4 14 L8.3 14 L10 8.6 L11.7 14 L13.6 14 L15.4 6 L13.6 6 L12.6 11.2 L10.9 6 L9.1 6 L7.4 11.2 L6.4 6 Z" fill="#fff"/>')+'</svg>'};
 var CSS=
-// el botón: en el ordenador, como el de la guía; en el móvil, solo el icono
-'.fibt{flex:none;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;font:600 14px/1.45 Inter,system-ui,sans-serif;white-space:nowrap;color:#2b579a!important;background:var(--bg,#fff);border:1px solid var(--line,#d5dbe2);border-radius:8px;padding:6px 12px;cursor:pointer}'
-+'.fibt svg{width:17px;height:17px;flex:none;display:block}.fibt:hover{background:var(--paper,#f4f6f8)}.fibt[aria-pressed=true]{background:#e4edf8;border-color:#8fb1da}'
-+'html.dk .fibt{color:#9cc3ea!important}html.dk .fibt[aria-pressed=true]{background:#1c2a3a;border-color:#4f7fb3}'
-+'.fibt.fia{font-size:clamp(12px,1.7vh,15px);line-height:1.4;padding:.25em .7em;border-color:#9fb0c2}header.filng .fibt{padding:0 .7em!important}'
+// el botón de la ficha, relleno (es el documento de la práctica); con la ficha a la vista, en blanco
+'html body .fibt{flex:none;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;font:600 14px/1.45 Inter,system-ui,sans-serif;white-space:nowrap;color:#fff!important;background:#2b579a;border:1px solid #2b579a;border-radius:8px;padding:6px 12px;cursor:pointer}'
++'.fibt svg{width:17px;height:17px;flex:none;display:block}.fibt .fr{fill:#fff}.fibt .fw{fill:#2b579a}html body .fibt:hover{background:#234a85}html body .fibt[aria-pressed=true]{background:#eaf1fa;color:#2b579a!important}.fibt[aria-pressed=true] .fr{fill:#2b579a}.fibt[aria-pressed=true] .fw{fill:#fff}'
++'html.dk body .fibt{background:#3667ad;border-color:#3667ad}html.dk .fibt .fw{fill:#3667ad}html.dk body .fibt:hover{background:#4175bf}html.dk body .fibt[aria-pressed=true]{background:#1c2a3a;border-color:#4f7fb3;color:#9cc3ea!important}'
++'html body .fibt.fia{font-size:clamp(12px,1.7vh,15px);line-height:1.4;padding:.25em .7em}header.filng .fibt{padding:0 .7em!important}'
+// el de la guía: «Ocultar guía rápida»; si no cabe, «Guía rápida»; en el móvil, en dos líneas
++'.gc{display:none;font-weight:inherit;text-transform:none}.gc b{font-weight:inherit}header.figc .gv{display:none}header.figc .gc{display:inline}body:not(.noside):not(.verficha) header.figc :is(#gbtn,.gbtn){background:#e9edf2;border-color:#9fb0c2}html.dk body:not(.noside):not(.verficha) header.figc :is(#gbtn,.gbtn){background:#26313d}'
 +'.fibt.fico{padding:6px 8px!important}.fibt.fico span{display:none}@media (max-width:1300px) and (min-width:821px){.fibt{padding:6px 10px}.fibt.fia{padding:.25em .7em}}'
-+'@media (max-width:820px),(max-height:520px){.fibt,.fibt.fia{width:32px;height:32px;padding:0!important;justify-content:center;border-color:#9fb0c2}.fibt.fia{height:30px}.fibt span{display:none}.fibt svg{width:20px;height:20px}'
-+'header.filng .gbtn{order:1}.fibt[aria-pressed=true]{background:#17324d!important;border-color:#17324d!important;color:#fff!important}.fibt[aria-pressed=true] svg{display:none}.fibt[aria-pressed=true]::before{content:"\\2715";font-size:14px;line-height:1}'
-+'html body:not(#_):not(#_) header.fimin :is(#gbtn,.gbtn){padding-left:6px!important;padding-right:6px!important}html body:not(#_):not(#_) header.fimin2 :is(#gbtn,.gbtn){font-size:0!important;gap:0!important;box-sizing:border-box;min-height:30px;padding:0 8px!important}header.fimin2 :is(#gbtn,.gbtn)::before{font-size:12px!important}'
++'@media (max-width:820px),(max-height:520px){html body .fibt,html body .fibt.fia{height:34px;padding:0 8px!important;gap:5px;justify-content:center;font-size:13px}html body .fibt.fia{height:30px}.fibt svg{width:18px;height:18px}html body .fibt.fip2{line-height:1.05;text-align:left;white-space:normal}.fibt.fip2 span{width:min-content}html body .fibt.fico{width:32px;padding:0!important}.fibt.fisi:not([aria-pressed=true]) svg{display:none}'
++'.gv{display:none!important}.gc{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.08;text-align:left}.gc b{display:block}html body:not(#_):not(#_) header :is(#gbtn,.gbtn):has(.gc){padding-top:3px!important;padding-bottom:3px!important;gap:5px}'
++'header.filng .gbtn{order:1}html body .fibt[aria-pressed=true]{background:#17324d!important;border-color:#17324d!important;color:#fff!important}.fibt[aria-pressed=true] svg{display:none}.fibt[aria-pressed=true]::before{content:"\\2715";font-size:14px;line-height:1;width:18px;text-align:center}'
++'html body:not(#_):not(#_) header.fimin :is(#gbtn,.gbtn){padding-left:6px!important;padding-right:6px!important}header.fimin :is(#gbtn,.gbtn):has(.gc)::before{display:none!important}body.guide:not(.verficha) header.fimin :is(#gbtn,.gbtn){position:relative}body.guide:not(.verficha) header.fimin :is(#gbtn,.gbtn):has(.gc)::before{display:grid!important;place-items:center;position:absolute;inset:0;margin:auto;font-size:14px}body.guide:not(.verficha) header.fimin .gc{visibility:hidden}'
 +'body.verficha.guide :is(#gbtn,.gbtn){background:var(--bg,#fff);color:var(--navy);border-color:#9fb0c2}body.verficha.guide :is(#gbtn,.gbtn)::before{content:"i";border:1.5px solid currentColor;font-style:italic;font-family:Georgia,serif}}'
-+'@media (orientation:landscape) and (max-height:520px){html body:not(#_) header .fibt:not(.fia){order:1;width:26px;height:30px;margin:0!important;border-color:transparent;background:none}}'
++'@media (orientation:landscape) and (max-height:520px){html body:not(#_) header .fibt:not(.fia){order:1;height:30px;margin:0!important}html body .fibt.fip2{white-space:nowrap}.fibt.fip2 span{width:auto}}'
+// el aviso que abre la guía
++'.side .fiav{margin:0 0 12px;padding:7px 11px;border-radius:8px;background:#eaf1fa;color:#24446b;font-size:.93em;line-height:1.4}.fiav button{font:inherit;font-weight:600;color:#1d5fa8;background:none;border:0;padding:0;margin:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer}html.dk .side .fiav{background:#1c2a3a;color:#c9d8e8}html.dk .fiav button{color:#9cc3ea}'
 // el panel: ocupa el sitio de la guía
 +'.fipan{display:none!important}body.verficha .fipan{display:flex!important;flex-direction:column;align-items:stretch!important;padding:0!important;overflow:hidden!important;color:var(--ink)}body.verficha .side:not(.fipan),body.verficha #guide:not(.fipan){display:none!important}'
 +'body .fipan.fipan>div{width:100%;max-width:none;margin:0}.fibar{flex:none;display:flex;align-items:center;gap:8px;min-height:38px;box-sizing:border-box;padding:5px 10px;border-bottom:1px solid var(--line,#e2e6eb);font:600 13px/1.25 Inter,system-ui,sans-serif;background:var(--bg,#fff)}'
@@ -60,7 +66,7 @@ function pon(){
  // con la ficha a la vista, el botón de la guía enseña la guía
  if(g)g.addEventListener('click',function(ev){if(!on||mio||movil()&&!ev.isTrusted)return;ev.stopImmediatePropagation();ev.preventDefault();fuera()},true);
  else B.classList.add('fisu');
- return true}
+ guia();return true}
 // las demás cosas de la cabecera llegan después: al acabar de cargar la página, otra vez al lado del botón de la guía
 function sitio(){
  var l=q('header .lng');if(!g){if(l&&l.previousElementSibling!==b)l.parentNode.insertBefore(b,l);
@@ -71,9 +77,19 @@ function sitio(){
  if(!movil()&&!g.offsetParent&&l&&l.offsetParent){cab.classList.add('filng');if(l.previousElementSibling!==b)l.parentNode.insertBefore(b,l)}
  else if(!cab.classList.contains('filng')&&g.previousElementSibling!==b)g.parentNode.insertBefore(b,g);
  if(g.id!=='gbtn')b.style.order=cab.classList.contains('filng')?'':getComputedStyle(g).order}
-function letra(){if(!b)return;var t=rot(DOC[0].pdf?DOC[0].rot:'Ficha');b.lastChild.textContent=t;var a=en()?'Show the '+t.toLowerCase()+' next to the experiment':'Ver '+(DOC[0].pdf?'el guion':'la ficha')+' junto al experimento';b.title=a;b.setAttribute('aria-label',a);if(barra)rotulos()}
-function guia(m){ // rótulo del botón de la guía
- if(!g||!g.offsetParent)return;if(movil()){if(g.id!=='gbtn')g.textContent=!on&&vista()?'Simulación':'Guía';return}var t=m?'Mostrar':'Ocultar',h=g.id==='gbtn'?'<span>'+t+' </span>guía':t+' guía';if(g._fi!==h||!/guía/.test(g.textContent)||g.textContent.indexOf(t)<0){g._fi=h;g.innerHTML=h}}
+function letra(){if(!b)return;var t=rot(sigue?DOC[cual].rot:DOC[0].pdf?DOC[0].rot:'Ficha');b.lastChild.textContent=t;b.classList.toggle('fip2',/ /.test(t));var a=en()?'Show the '+t.toLowerCase().replace(/ p(\d)$/,' of part $1')+' next to the experiment':'Ver '+(DOC[0].pdf?'el guion':'la ficha'+(sigue?' de la parte '+(cual+1):''))+' junto al experimento';b.title=a;b.setAttribute('aria-label',a);if(barra)rotulos();aviso()}
+// El de la guía: «Ocultar guía rápida» y «Mostrar guía rápida»; si no cabe, y en el móvil, «Guía rápida». Cada página pone el suyo («Ocultar guía»): se cambia en cuanto lo pone
+var QG=function(m){return en()?(m?'Show':'Hide')+' quick guide':(m?'Mostrar':'Ocultar')+' guía rápida'},QC=function(){return en()?'<b>Quick</b> <b>guide</b>':'<b>Guía</b> <b>rápida</b>'};
+function guia(){
+ if(!g)return;var h='<span class="gv">'+QG(on||!vista())+'</span><b class="gc">'+QC()+'</b>';
+ if(g._fi!==h||g.innerHTML!==h){g.innerHTML=h;g._fi=h}}
+// el aviso que abre la guía: es un atajo, y el documento de la práctica es la ficha. Si hay una por parte, cada parte es una práctica distinta
+function aviso(){
+ var s=q('.side:not(.fipan),#guide:not(.fipan)');if(!s||!b||s.closest('header'))return;var a=s.querySelector('.fiav');if(!a){var h=s.querySelector('h2,h3');if(!h)return;a=D.createElement('p');a.className='fiav';h.parentNode.insertBefore(a,h)}
+ var r=rot(sigue?DOC[cual].rot:DOC[0].pdf?DOC[0].rot:'Ficha'),f='<button type="button">'+r+'</button>',n=DOC.length,m=DOC[0].pdf,z=B.getAttribute('data-part')==='0',N2={2:['two','dos'],3:['three','tres']},x=en()?
+  (sigue?(z?'<b>There are '+N2[n][0]+' parts.</b> Each one':'<b>Part '+(cual+1)+' of '+n+'.</b> Each part')+' is a different experiment: do only the one assigned to you, and choose it above. The full document of this one is the '+f+'.':'A shortcut to start measuring. The full document of the experiment is the '+f+'.'):
+  (sigue?(z?'<b>Hay '+N2[n][1]+' partes.</b> Cada una':'<b>Parte '+(cual+1)+' de '+n+'.</b> Cada parte')+' es una práctica distinta: haz solo la que te toque y elígela arriba. El documento completo de esta es la '+f+'.':'Un atajo para empezar a medir. El documento completo de la práctica es '+(m?'el ':'la ')+f+'.');
+ if(a._x!==x){a._x=x;a.innerHTML=x;a.querySelector('button').onclick=function(){if(!on)abre()}}}
 
 /* ---------- el panel ---------- */
 function monta(){
@@ -99,7 +115,7 @@ function abre(){if(on)return;monta();antes=!vista();if(antes&&g)toca();if(!g)H.s
  on=true;B.classList.add('verficha');elige(cual);pinta()}
 function cierra(){if(!on)return;if(propia()&&paso()){history.back();return}var c=g&&(antes||movil());fuera();if(c&&vista())toca()}
 function fuera(){on=false;B.classList.remove('verficha');pinta()}
-function pinta(){b.setAttribute('aria-pressed',on?'true':'false');if(g)guia(on||B.classList.contains('noside'));guarda()}
+function pinta(){b.setAttribute('aria-pressed',on?'true':'false');guia();guarda()}
 function cabeza(){return q('header.snav')||q('header')}
 
 /* ---------- lo de dentro ---------- */
@@ -124,32 +140,33 @@ function amplia(W,d,m){ // la página se ensancha y se desplaza; el punto que se
 
 /* ---------- que quepa en la cabecera ---------- */
 function cabe(){
- if(!b||!cab)return;var h=q('header h1'),c=cab.classList,l=q('header .lng');c.remove('fimin','fimin2');b.classList.remove('fico');if(h)h.style.fontSize='';
+ if(!b||!cab)return;var h=q('header h1'),c=cab.classList,l=q('header .lng');c.remove('fimin');b.classList.remove('fico','fisi');if(h)h.style.fontSize='';
  if(!movil()){if(h)h.style.minWidth='';
-  // si no cabe todo, se encoge el título lo justo; después, el botón se queda en su icono; y si aún no basta, lo que ya hacía cada página (ap2 y ap3)
-  c.remove('ap2','ap3');b.style.display='none';var H1=cab.offsetHeight;b.style.display='';
+  // si no cabe todo, se encoge el título lo justo; después, el de la guía pierde el verbo; luego, lo que ya hacía cada página (ap2 y ap3); y lo último, la ficha en su icono
+  c.remove('ap2','ap3','figc');if(g)g.style.minWidth='';b.style.display='none';var H1=cab.offsetHeight;b.style.display='';
   var no1=function(){return l&&l.offsetParent&&l.getBoundingClientRect().right>innerWidth-7||cab.offsetHeight>H1+1};
-  if(h&&no1()){var F0=parseFloat(getComputedStyle(h).fontSize),F1=Math.min(F0,18.5);while(no1()&&F0>F1)h.style.fontSize=(F0-=.5)+'px';if(no1())b.classList.add('fico');['ap2','ap3'].forEach(function(k){if(no1()){h.style.fontSize='';c.add(k)}})}
+  if(h&&no1()){var F0=parseFloat(getComputedStyle(h).fontSize),F1=Math.min(F0,18.5);while(no1()&&F0>F1)h.style.fontSize=(F0-=.5)+'px';['figc','ap2','ap3'].forEach(function(k){if(no1()){if(k!=='figc')h.style.fontSize='';c.add(k)}});if(no1())b.classList.add('fico');F0=parseFloat(getComputedStyle(h).fontSize);while(no1()&&F0>14)h.style.fontSize=(F0-=.5)+'px'}
   if(ox)ox.takeRecords();
   // «Ocultar guía» y «Mostrar guía» no miden lo mismo: con el ancho de la mayor, lo que hay a su izquierda no se mueve al cambiar
-  if(g&&g.offsetParent){var s=getComputedStyle(g),x=D.createElement('canvas').getContext('2d');x.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var w=Math.max.apply(0,(en()?['Hide guide','Show guide']:['Ocultar guía','Mostrar guía']).map(function(t){return x.measureText(t).width}));g.style.boxSizing='border-box';g.style.minWidth=Math.ceil(w+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2)+'px'}
+  if(g&&g.offsetParent&&!c.contains('figc')){var s=getComputedStyle(g),x=D.createElement('canvas').getContext('2d');x.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var w=Math.max.apply(0,[QG(0),QG(1)].map(function(t){return x.measureText(t).width}));g.style.boxSizing='border-box';g.style.minWidth=Math.ceil(w+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2)+'px'}
   return}
- if(!g)return;
+ if(!g){if(l&&l.offsetParent&&b.getBoundingClientRect().right>l.getBoundingClientRect().left-5&&b.getBoundingClientRect().left<l.getBoundingClientRect().left)b.classList.add('fico');return}
  // en el móvil, la cabecera no puede ser más alta que sin el botón: el montaje se quedaría con menos sitio
- g.style.minWidth='';if(h)h.style.minWidth='';b.style.display='none';
+ c.remove('figc');g.style.minWidth='';if(h)h.style.minWidth='';b.style.display='none';
  var v=h&&h.offsetParent,alto=function(){return cab.getBoundingClientRect().height},filas=function(){var s=getComputedStyle(h);return Math.round(h.getBoundingClientRect().height/(parseFloat(s.lineHeight)||1.2*parseFloat(s.fontSize)))};
  var H0=alto(),c0=v&&h.scrollWidth>h.clientWidth+1,L0=v?filas():0,W0=v?h.clientWidth:0,m0=v?getComputedStyle(h).minWidth:'';b.style.display='';
  if(/%$/.test(m0))h.style.setProperty('min-width','calc('+m0+' - '+(b.offsetWidth+(parseFloat(getComputedStyle(cab).columnGap)||0))+'px)','important'); // el título cede su sitio al botón: las filas quedan como estaban
  var no=function(L){if(alto()>H0+.3)return true;if(!v)return false;var r=h.getBoundingClientRect(),k=cab.getBoundingClientRect();return (c0?h.clientWidth<Math.min(W0-1,110):h.scrollWidth>h.clientWidth+1||filas()>L)||r.top<k.top-.5||r.bottom>k.bottom+.5};
- // el título, con las mismas filas o, si no puede ser, en dos; la letra, un poco menor; después, menos margen en el botón de la guía; y lo último, su icono solo
+ // el título, con las mismas filas o, si no puede ser, en dos; la letra, un poco menor; después, la guía sin su icono, la ficha sin el suyo y, lo último, la ficha con su icono solo
  var va=function(L,m){if(!v)return !no(L);h.style.fontSize='';var f=parseFloat(getComputedStyle(h).fontSize);while(no(L)&&f>m)h.style.fontSize=(f-=.5)+'px';return !no(L)},dos=Math.max(2,L0);
- if(va(L0,14.5)||va(dos,14.5))return;c.add('fimin');if(va(L0,14)||va(dos,13))return;c.add('fimin2');va(L0,14)||va(dos,12)}
+ if(va(L0,14.5)||va(dos,14.5))return;c.add('fimin');if(va(L0,14)||va(dos,13.5))return;b.classList.add('fisi');if(va(L0,14)||va(dos,12.5))return;b.classList.remove('fisi');b.classList.add('fico');va(L0,14)||va(dos,12)}
 var ox; // la página vuelve a apretar la cabecera al cambiar de tamaño o de idioma: se repasa justo después
 
 function listo(){var vis=false;
  if(!pon())return;letra();sitio();
- var u=function(){if(on&&!vista())fuera();if(g&&g.id!=='gbtn'&&movil()&&vis!==vista()){vis=vista();cabe()}if(sigue){var p=+B.getAttribute('data-part')||0;if(p!==parte){parte=p;if(p>=1&&p<=DOC.length)elige(p-1)}}};u();new MutationObserver(u).observe(B,{attributes:true,attributeFilter:['class','data-part']});
- var rot2=function(){if(on)guia(true)};new MutationObserver(function(){letra();rot2();cabe();setTimeout(rot2,80)}).observe(H,{attributes:true,attributeFilter:['lang']});
+ var u=function(){if(on&&!vista())fuera();if(g&&g.id!=='gbtn'&&movil()&&vis!==vista()){vis=vista();guia();cabe()}if(sigue){var p=+(B.getAttribute('data-ficha')||B.getAttribute('data-part'))||0;if(p!==parte){parte=p;if(p>=1&&p<=DOC.length){elige(p-1);letra()}}else aviso()}};u();new MutationObserver(u).observe(B,{attributes:true,attributeFilter:['class','data-part','data-ficha']});
+ var rot2=function(){guia();aviso()};if(g){guia();new MutationObserver(guia).observe(g,{childList:true,characterData:true,subtree:true})}
+ var gs=q('.side:not(.fipan),#guide:not(.fipan)');if(gs)new MutationObserver(aviso).observe(gs,{childList:true});new MutationObserver(function(){letra();rot2();cabe();setTimeout(rot2,80)}).observe(H,{attributes:true,attributeFilter:['lang']});
  var c=function(){if(on)fuera()};if(MQ.addEventListener)MQ.addEventListener('change',c);else MQ.addListener(c);
  var otra=function(){sitio();cabe();if(on)rotulos()};addEventListener('resize',function(){requestAnimationFrame(otra)});new MutationObserver(function(M){if(M.some(function(m){return m.addedNodes.length&&m.addedNodes[0]!==b}))otra()}).observe(cab,{childList:true});ox=new MutationObserver(function(){if(!movil())cabe()});ox.observe(cab,{attributes:true,attributeFilter:['class']});cabe();if(D.fonts&&D.fonts.ready)D.fonts.ready.then(cabe);
  addEventListener('popstate',function(){if(!propia()||!on&&!(g&&vista()))return;fuera();if(g&&vista())toca()});

@@ -14,8 +14,8 @@
 AP.esf={n:'Esferas metálicas'};
 L.es={a:'esf',p:()=>ESM[S.sel].g,si:()=>!S.part,t:'Esfera que se mide',v:()=>S.sel?'<i>R</i> = 6 cm':'<i>R</i> = 1 cm',d:'Es el conductor cuya capacidad '+C+' se busca. Al ponerla a la tensión '+V2+' toma una carga '+Q+' = '+C+' '+V2+', y esa carga es lo que se mide. Su varilla es aislante, para que no se escape.'};
 L.eo={a:'esf',p:()=>ESM[1-S.sel].g,si:()=>!S.part,t:'La otra esfera',d:'Se mide igual, con las mismas tensiones. Al comparar las capacidades de las dos, de 1 cm y 6 cm de radio, se ve cómo depende '+C+' del tamaño. Al tocarla pasa a ser la que se mide.'};
-L.ep={a:'esf',p:ESM.map(o=>o.g),si:()=>!!S.part,t:'Esferas de la parte I',d:'En esta parte no se usan. Son los dos conductores cuya capacidad se mide en la parte I.'};
-ayAp(AP,L,'cav',{n:'Condensador esférico',p:[CAV.g],i:p,d:['Se usa en la parte II, en la que se mide su capacidad, como ahora la de las esferas. Lo forman una esfera pequeña y, alrededor, otra hueca hecha con dos hemisferios.','Es lo que se estudia: una esfera pequeña dentro de otra hueca, hecha con dos hemisferios. La de dentro, a la tensión '+V2+', hace que la de fuera, unida a tierra, tome una carga igual y de signo contrario.']});
+L.ep={a:'esf',p:ESM.map(o=>o.g),si:()=>!!S.part,t:'Esferas de la parte 1',d:'En esta parte no se usan. Son los dos conductores cuya capacidad se mide en la parte 1.'};
+ayAp(AP,L,'cav',{n:'Condensador esférico',p:[CAV.g],i:p,d:['Se usa en la parte 2, en la que se mide su capacidad, como ahora la de las esferas. Lo forman una esfera pequeña y, alrededor, otra hueca hecha con dos hemisferios.','Es lo que se estudia: una esfera pequeña dentro de otra hueca, hecha con dos hemisferios. La de dentro, a la tensión '+V2+', hace que la de fuera, unida a tierra, tome una carga igual y de signo contrario.']});
 L.pap={a:'cav',p:[CAV.g],z:zCil('y',HM.yc+HM.R-.0060,HM.yc+HM.R+.0650,.0110,0,0,()=>({matrixWorld:CAV.WT})),t:'Papel de aluminio',d:'Está unido a tierra y rodea el hilo que lleva la tensión a la esfera interior. Así la esfera exterior solo nota la carga de la interior, y no la del hilo.'};
 L.tub={a:'cav',p:[CAV.g],z:zCil('y',HM.yc+HM.R+.0650,HM.yt+.0200,.0110,0,0,()=>({matrixWorld:CAV.WT})),t:'Tubo con el hilo de cobre',d:'El hilo sostiene la esfera interior y le lleva la tensión '+V2+'. El tubo lo aísla de la esfera exterior, por la que pasa sin tocarla.'};
 /* ----- protección y clavijas que se llevan en la mano ----- */
@@ -35,7 +35,7 @@ ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Permite medir la carga de la esfera, que
 /* ----- polímetros ----- */
 ayPol(AP,L,MV1,{n:'Polímetro azul',i:p,d:['Mide '+V1+', la tensión a la salida del amplificador. Se anota junto a '+V2+', y con ella se calcula la carga que tenía la esfera.','Mide '+V1+', la tensión a la salida del amplificador, y con ella se calcula la carga. En esta parte sale negativa, porque la esfera exterior toma carga negativa.']},
  {sel:{d:'Va en V⎓. El alcance de 20 V vale para la esfera de 6 cm. Con la de 1 cm y con el condensador esférico, '+V1+' es menor, y en el de 2 V se lee una cifra más.'}});
-ayPol(AP,L,MV2,{n:'Polímetro naranja',i:p,d:['En esta parte no se usa: '+V2+' es de miles de voltios y lo dañaría. Se conecta en la parte II.','Mide '+V2+', la tensión de la esfera interior. Aprecia 1 V, mucho mejor que la pantalla de la fuente, pero no aguanta más de 1000 V.']});
+ayPol(AP,L,MV2,{n:'Polímetro naranja',i:p,d:['En esta parte no se usa: '+V2+' es de miles de voltios y lo dañaría. Se conecta en la parte 2.','Mide '+V2+', la tensión de la esfera interior. Aprecia 1 V, mucho mejor que la pantalla de la fuente, pero no aguanta más de 1000 V.']});
 /* ----- cables ----- */
 AP.cab={n:'Cables'};
 L.ch=Object.assign(ayCa(HZ,'H','G'),{a:'cab',t:'Cables de la alta tensión',d:'Llevan la tensión '+V2+' de la fuente a las resistencias de protección, y de ellas a la clavija verde.'});

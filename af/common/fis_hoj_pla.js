@@ -1,5 +1,5 @@
 /* ================= la hoja de Plano inclinado (fis_hoj.js) ================= */
-// El peso del carro, repartido en las dos fuerzas que se miden: F, paralela al plano, en la parte I, y N, perpendicular, en la parte II
+// El peso del carro, repartido en las dos fuerzas que se miden: F, paralela al plano, en la parte 1, y N, perpendicular, en la parte 2
 function dibPlano(x,W,H,en){const T=TIN(x),K=CTI,al=30*Math.PI/180,C=Math.cos(al),S=Math.sin(al),X=20,Y=190,L=196,q=(u,v)=>[X+u*C-v*S,Y-u*S-v*C];T.tit(en?'Inclined plane':'Plano inclinado',W);
  // el plano, con su ángulo
  T.ln(K.k,1.3,[[X,Y],q(L,0),[X+L*C,Y]],{z:1,f:'#dcdfe4'});T.ln(K.k,1.1,Array.from({length:17},(_,i)=>{const a=al*i/16;return [X+37*Math.cos(a),Y-37*Math.sin(a)]}),{cap:'butt'});T.fo([['α']],X+44,Y-6.5,17);

@@ -169,8 +169,8 @@ const HLG={gr:[GEN.R.B,GEN.M.B],ga:[GEN.A.B]};
 /* ================= el fusible de mA ================= */
 {const b=document.createElement('button');b.type='button';b.className='fbtn';b.id='fuseBtn';b.hidden=true;b.textContent='Fusible de mA fundido · Cambiar fusible';b.onclick=cambiaF;box.parentNode.appendChild(b)}
 /* ================= panel ================= */
-partes([['I','intensidad'],['II','frecuencia'],['III','espiras'],['IV','sección']],()=>S.part,setPart);
-// en las partes III y IV, la bobina de inducción: 100, 200 o 300 espiras, y 26, 33 o 41 mm de diámetro
+partes([['1','intensidad'],['2','frecuencia'],['3','espiras'],['4','sección']],()=>S.part,setPart);
+// en las partes 3 y 4, la bobina de inducción: 100, 200 o 300 espiras, y 26, 33 o 41 mm de diámetro
 {const L={2:[2,1,0],3:[4,3,0]},row=mcRow('segs bob');row.setAttribute('role','group');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>{const q=L[S.part];if(q)cambia(q[j])};row.appendChild(b);MC.push(()=>{const q=L[S.part];if(!q)return;const c=q[j],t=S.part===2?SOL[c].n+'<span class="lg"> '+LNG.t('espiras','turns')+'</span>':'Ø '+Math.round(SOL[c].d*1000)+' mm',on=E().c===c;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
  MC.push(()=>{const v=S.part>1;if(row._v===v)return;row._v=v;row.style.display=v?'':'none';row.nextElementSibling.style.display=v?'none':''});LNG.cambio.push(()=>{row.setAttribute('aria-label',LNG.t('Bobina de inducción','Induction coil'));mcSync()});row.setAttribute('aria-label',LNG.t('Bobina de inducción','Induction coil'))}
 mcSl(()=>({l:()=>'<span class="lg">Frecuencia </span><i>f</i>',n:'Frecuencia del generador',a:0,b:20000,s:50,f:10,g:()=>fG(),w:v=>setF(Math.max(1,v)),hl:'gr'}));

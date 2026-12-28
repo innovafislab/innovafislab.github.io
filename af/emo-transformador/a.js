@@ -1,5 +1,5 @@
 /* ================= el montaje de la ficha ================= */
-// Fuente, reóstato, amperímetro 1 y bobina primaria, en serie; las dos bobinas van en el mismo núcleo; el conmutador lleva al voltímetro la tensión de una bobina o de la otra; en la parte II el amperímetro 2 cierra el secundario
+// Fuente, reóstato, amperímetro 1 y bobina primaria, en serie; las dos bobinas van en el mismo núcleo; el conmutador lleva al voltímetro la tensión de una bobina o de la otra; en la parte 2 el amperímetro 2 cierra el secundario
 /* ----- fuente universal: se usa su salida de alterna, que se elige cambiando de toma el puente ----- */
 const SRC=fuente({k:'src',ac:1,cl:{a:['r',-120],b:['b',-75]}});SRC.V.pon(0);SRC.A.pon(0);
 /* ----- reóstato y polímetros ----- */

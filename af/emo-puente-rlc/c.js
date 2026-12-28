@@ -125,7 +125,7 @@ for(const k of['gen','gM','gR','gS','gA','cur','pue'])if(KEYS[k])KEYS[k].rec=1;s
 // el encuadre cuenta con todos los sitios de las cápsulas y con el puente entero
 DESK.more=()=>{const L=[];for(const t of['re','co'])for(const q of LAY[LK][t])for(const s of[-1,1])L.push(V3(q[0]+s*.018,.018,q[1]+.034));for(const x of[-1,1])for(const z of[-1,1])L.push(hacia(PTH.W,x*PH.L/2,PH.h,z*PH.D/2));return L};
 /* ================= panel ================= */
-partes([['I','resistencias'],['II','capacidades'],['III','autoinducciones']],()=>S.part,setPart);
+partes([['1','resistencias'],['2','capacidades'],['3','autoinducciones']],()=>S.part,setPart);
 // un botón por desconocida
 {const row=mcRow('segs cob');row.setAttribute('role','group');row.setAttribute('aria-label','Lo que se mide');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>setU(j);row.appendChild(b);MC.push(()=>{const t='<span><i>'+'RCL'[S.part]+'</i><sub>x</sub> '+(j+1)+'</span>',on=S.u[S.part]===j;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}}
 mcSl(()=>({l:()=>'Cursor',n:'Posición del cursor en el hilo',a:20,b:980,s:.5,f:.5,g:()=>S.x,w:v=>{D.xo=null;setX(v)},hl:'x'}));

@@ -103,7 +103,7 @@ ventanitas([]);hojaFit(()=>LAY[LK].ho);
 // el encuadre vale para los siete solenoides: cuenta con el más largo en su sitio y con todos los demás de pie
 DESK.more=()=>{const L=[],s=LAY[LK].sit;s.forEach((p,i)=>{for(const y of[0,soH(i)+SO.sh])for(const [a,b] of[[-1,0],[1,0],[0,1],[0,-1]])L.push(V3(p[0]+a*SO.R,y,p[1]+b*SO.R))});for(const [q,w] of[[RT.caj,.140],[RT.so,.150]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.36,0,.0130));return L};
 /* ================= panel ================= */
-partes([['I','número de vueltas'],['II','longitud'],['III','radio']],()=>S.part,setPart);
+partes([['1','número de vueltas'],['2','longitud'],['3','radio']],()=>S.part,setPart);
 // un botón por solenoide de la parte en marcha
 const TXC=[i=>'<i>N</i> = '+SOL[i].n,i=>'<i>l</i> = '+Math.round(SOL[i].l*1000)+' mm',i=>'<i>r</i> = '+Math.round(SOL[i].d*500)+' mm'];
 {const row=mcRow('segs cob');row.setAttribute('role','group');row.setAttribute('aria-label','Solenoide que se mide');for(let j=0;j<3;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>setC(PAR[S.part][j]);row.appendChild(b);MC.push(()=>{const i=PAR[S.part][j],t='<span>'+TXC[S.part](i)+'</span>',on=S.c===i;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}}

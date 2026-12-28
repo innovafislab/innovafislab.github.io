@@ -1,5 +1,5 @@
 /* ================= esquema del montaje, impreso en la hoja de la mesa (emo_esq.js) ================= */
-// Rojo y azul, el primario; amarillo y negro, lo que va al voltímetro; verde, el secundario cerrado con el amperímetro 2, solo en la parte II
+// Rojo y azul, el primario; amarillo y negro, lo que va al voltímetro; verde, el secundario cerrado con el amperímetro 2, solo en la parte 2
 ESQ=x=>{const q=dibE(x),T=CHO.k,p=S.part;q.titulo();
  q.cab('r',[22,54],[22,34],[32,34]);q.cab('r',[56,34],[66,34]);q.cab('r',[82,34],[104,34],[104,42]);q.cab('b',[104,86],[104,98],[22,98],[22,73]);
  if(p===1){q.cab('g',[132,38],[132,31],[184,31],[184,55]);q.cab('g',[184,71],[184,98],[132,98]);q.med(184,63,8.4,[['A','2',1]],'#2b9c57')}

@@ -43,7 +43,7 @@ function paso(dt){if(dt<=0)return true;let mv=puente(dt);if(TEC.paso(dt))mv=true
  if(D.pa){SNM.pon('motor',0);wSync();return mv}
  const ds=dt*VEL[S.r];
  if(D.con){D.ct+=ds;if(D.ct>=5999.99)D.ct=5999.99;mv=true}
- // al salir de la parte III, se gira a mano el disco del motor hasta que la flecha en reposo marca cero
+ // al salir de la parte 3, se gira a mano el disco del motor hasta que la flecha en reposo marca cero
  if(D.hm){if(Math.abs(D.om)<.02){if(D.h0===null){D.h0=D.ph;let d=(PH0-D.ph)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;D.hd=d;D.ht=0;D.om=0}D.ht+=dt;const u=Math.min(1,D.ht/(.15+.22*Math.abs(D.hd)));D.ph=D.h0+D.hd*ease(u);if(u>=1){D.ph=PH0;D.hm=0}}mv=true}
  if(D.e===2){D.T+=dt;const u=Math.min(1,D.T/D.Tr);D.f=D.f0+(D.to-D.f0)*ease(u);mv=true;if(u>=1&&(!D.sal||D.T>D.Tr+.16&&!D.hm)){D.f=D.to;D.e=0;D.T=0;if(D.sal)suelta();else sig()}}
  {const n=Math.max(1,Math.ceil(ds/.004)),h=ds/n,G=HP.x0+HP.kb*D.V*D.V,w2=W0*W0,ot=OMT(),ta=S.m?.45:.20;
@@ -118,7 +118,7 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */
 const IS='<svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><path d="M2.200 9.800 A5.600 5.600 0 0 1 11.600 4.600" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M12.600 1.700 V5.700 H8.600" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',IC='<svg width="14" height="15" viewBox="0 0 14 15" aria-hidden="true"><circle cx="7" cy="8.600" r="5.200" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M7 8.800 V5.700 M5.400 1.300 H8.600" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',IG='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.500 L9.500 6 L2 10.500 Z" fill="currentColor"/></svg>',IM='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 3.200 A5.300 5.300 0 1 0 10 3.200 M7 1.300 V6.300" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>';
-partes([['I','libres'],['II','amortiguadas'],['III','forzadas']],()=>S.p,setPart);
+partes([['1','libres'],['2','amortiguadas'],['3','forzadas']],()=>S.p,setPart);
 {const row=mcTabs([[0,'0 V'],[1,'4 V'],[2,'6 V'],[3,'8 V']],()=>S.v,i=>{ayVe('fre');setV(i)},'Tensión del freno'),l=document.createElement('span');l.className='lab';l.textContent='Freno';row.prepend(l)}
 const dv=v=>(v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',');
 mcSl(()=>S.p<2?{l:()=>'Desviación',n:'Desviación de la rueda',a:-FMX,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF,hl:'rue'}:{l:()=>'Motor',n:'Mando aproximado del motor',a:0,b:10,s:.05,f:.05,g:()=>S.g,w:v=>setG('g',v),hl:'mg'});

@@ -29,7 +29,7 @@ function setDial(i,id){if(S.d[i]===id)return;S.d[i]=id;POL[i].set(id);SON.dial(P
 // si no ha saltado, el botón solo se hunde un poco
 function rearma(){if(!S.trip){SRC.aprieta();SON.boton(SRC.g.position,.6);return}S.trip=0;tT=0;SRC.salta(0);SON.boton(SRC.g.position,1.1);mide();sig()}
 function setPart(p){if(p===S.part)return;const a=S.part===1,b=p===1;S.part=p;esquema(p);secu();COR.pon();if(a!==b)for(const q of[A2,NUC])b?SON.enchufa(q.g.position):SON.saca(q.g.position);mide();sig()}
-// en la parte II el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
+// en la parte 2 el secundario se cierra con el amperímetro 2; en las otras sus dos cables no están puestos
 function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb.visible=on;if(on){cable('G1');cable('G2')}else{const p=hacia(NUC.W,0,.0001,0);HZ.quita('G1',p);HZ.quita('G2',p)}}
 //@@FILE esq.js
 /* ================= disposición y cables ================= */
@@ -74,7 +74,7 @@ const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcap
 const FG=[repite(fig('<i>I</i><sub>1</sub>',A1.L.dom()),A1.L),repite(fig('Voltímetro',VM.L.dom()),VM.L),repite(fig('<i>I</i><sub>2</sub>',A2.L.dom()),A2.L)];PIN.el.append(...FG);MC.push(()=>{const v=S.part===1?'':'hidden';if(FG[2].style.visibility!==v)FG[2].style.visibility=v;const t=S.sw?'<i>V</i><sub>2</sub>':'<i>V</i><sub>1</sub>';if(FG[1]._t!==t){FG[1]._t=t;FG[1].lastChild.innerHTML=t}});
 ventanitas(PIN,{movil:['vfi']});hojaFit(()=>LAY[LK].ho);
 /* ================= panel ================= */
-partes([['I','tensiones'],['II','corrientes'],['III','espiras']],()=>S.part,setPart);
+partes([['1','tensiones'],['2','corrientes'],['3','espiras']],()=>S.part,setPart);
 mcTabs([[0,'Medir <i>V</i><sub>1</sub>'],[1,'Medir <i>V</i><sub>2</sub>']],()=>S.sw,setSw,'Conmutador del voltímetro');
 mcSl(()=>({l:()=>'Fuente',n:'Tensión de la fuente',a:0,b:6,s:1,f:1,g:()=>S.tap,w:setTap,hl:'sel'}));
 mcSl(()=>({l:()=>'Reóstato',n:'Cursor del reóstato',a:0,b:1,s:.001,f:.004,g:()=>S.rh,w:setRh,hl:'rhe'}));

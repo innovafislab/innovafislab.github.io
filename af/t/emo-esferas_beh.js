@@ -19,14 +19,14 @@ require('./base.js')({p:'_emo-esferas.html',w:1440,h:860},async({p,ev,S,w,drag,o
  await B('Encender').click();await w(900);await B('Poner a').click();await w(250);await B('Cargar').click();await w(5200);s=await S();ok('dos botones seguidos se cumplen uno detrás de otro',s.ul==='carga'&&Math.abs(s.Q[0]-11.65)<.4,[s.ul,s.Q]);
  // amplificador: ganancia, electrómetro o deriva baja
  await B('Apagar').click();await w(900);await haz('Medir');{const v=await V1();await ev(()=>__app.setGa(1));await w(1100);ok('amplificación 10',Math.abs(await V1()-10.6)<.01||Math.abs(await V1()-10*v)<.08,[v,await V1()]);await ev(()=>__app.setGa(0));await ev(()=>__app.setMo(1));await w(1500);ok('con la entrada de 10 kΩ el condensador se descarga',Math.abs(await V1())<.006,await V1());await ev(()=>__app.setMo(0))}
- // parte II
- await p.locator('.tab').nth(1).click();await w(900);ok('parte II: las piezas se cambian',(await ev(()=>!!__app.D.rel)));await B('Medir').click();ok('durante el cambio no se toca nada',!(await ev(()=>!!__app.D.mv)));await w(4200);ok('los hemisferios, en su sitio',(await ev(()=>__app.D.v===1&&!__app.D.rel)));s=await S();
+ // parte 2
+ await p.locator('.tab').nth(1).click();await w(900);ok('parte 2: las piezas se cambian',(await ev(()=>!!__app.D.rel)));await B('Medir').click();ok('durante el cambio no se toca nada',!(await ev(()=>!!__app.D.mv)));await w(4200);ok('los hemisferios, en su sitio',(await ev(()=>__app.D.v===1&&!__app.D.rel)));s=await S();
  if(!s.on)await B('Encender').click();await w(2200);{const l=await L();ok('el polímetro naranja marca 100 V',/\| ?( 99|100|101)\|/.test(l[2]),l)}
  await sl(500);await w(1600);await haz('Poner a');s=await S();ok('esfera exterior a tierra con 500 V: −1,65 nC',Math.abs(s.Q[2]+1.645)<.06,s.Q);ok('ahora, apagar',/Apagar/.test(await azul()));await B('Apagar').click();await w(1500);await haz('Medir');{const v=await V1();ok('V1 negativa, 0,16 V',Math.abs(v+.1645)<.012,v)}
  await B('Encender').click();await w(1500);await haz('Poner a');await haz('Medir');ok('si no se apaga la fuente, no llega carga al amplificador',Math.abs(await V1())<.012,await V1());
  // tocar una clavija
  {a=await ev(()=>{const A=__app;return A.scrP(new THREE.Vector3(0,0,.015).applyMatrix4(A.PZ.py.g.matrixWorld))});await p.mouse.click(...a);await w(300);ok('tocar la clavija de tierra la lleva a la esfera',(await ev(()=>__app.D.mv&&__app.D.mv.p))==='py');await w(2200)}
- await p.locator('.tab').nth(0).click();await w(5000);ok('y vuelta a la parte I',(await ev(()=>__app.D.v===0&&!__app.D.rel))&&(await S()).part===0);
+ await p.locator('.tab').nth(0).click();await w(5000);ok('y vuelta a la parte 1',(await ev(()=>__app.D.v===0&&!__app.D.rel))&&(await S()).part===0);
  // vista
  {const c0=await ev(()=>__app.camState().dist),t=()=>q('A.SAT.g',-.02,.120,.004);a=await t();await p.mouse.dblclick(...a);await w(1100);const c1=await ev(()=>__app.camState().dist);await p.mouse.dblclick(...await t());await w(1100);const c2=await ev(()=>__app.camState().dist);ok('doble clic acerca, y otro vuelve',c1<c0*.75&&Math.abs(c2-c0)<.02,[c0,c1,c2])}
  {const c0=await ev(()=>__app.camState());await drag([460,780],[600,770]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.dist-c0.dist)<.01&&Math.abs(c3.az-c0.az)<.001,[c0.dist,c3.dist])}

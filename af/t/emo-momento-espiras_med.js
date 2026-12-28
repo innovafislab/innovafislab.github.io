@@ -5,9 +5,9 @@
  const centra=(get,set,a,b)=>{for(let k=0;k<22;k++){const m=(a+b)/2;set(m);A.quieta();if(Math.abs(A.D.f)<.0034)break;if(A.D.f>0)b=m;else a=m}return A.D.f};
  const mideF=()=>{A.setOn(0);A.setT(0);const z=centra(()=>A.S().z,A.setZ,-1e-4,1e-4);A.setOn(1);const f=centra(()=>A.S().T,A.setT,0,3.1e-3*br);return {F:Math.round(A.S().T/br*1e3/.05)*.05,z,f}};
  const c0=A.CHB,fl=v=>+v.toFixed(2);R.inicial={T:fl(A.S().T/br*1e3),f:+A.D.f.toFixed(4),I:await leeI(A.MIE),Ip:await leeI(A.MIB)};
- // parte I
+ // parte 1
  {const X=[],F=[];A.setPart(0);A.salta();for(let a=0;a<=90;a+=15){A.setAn(a);A.salta();const r=mideF();X.push(Math.sin(a*Math.PI/180));F.push(fl(r.F))}const i=await leeI(A.MIE),j=await leeI(A.MIB),q=ajusta(X,F.map(f=>f*1e-3*br)),S=3*Math.PI/4*.12*.12;R.I={F,i,j,...q,c:+(q.a/(i*j*S)).toExponential(4),teor:+c0.toExponential(4)};R.I.err=+((R.I.c/c0-1)*100).toFixed(1)}
- // parte II
+ // parte 2
  {const X=[],F=[];A.setPart(1);A.setAn(90);A.salta();A.setOn(0);A.setT(0);centra(()=>0,A.setZ,-1e-4,1e-4);A.setOn(1);for(let k=1;k<=8;k++){A.setLb(k*.25);centra(()=>0,A.setT,0,3.1e-3*br);X.push(await leeI(A.MIB));F.push(fl(Math.round(A.S().T/br*1e3/.05)*.05))}const i=await leeI(A.MIE),q=ajusta(X,F.map(f=>f*1e-3*br));R.II={X,F,...q,teor:+(c0*i*3*Math.PI/4*.0144).toExponential(4)};R.II.err=+((q.a/R.II.teor-1)*100).toFixed(1);A.setLb(2)}
  // partes III y IV
  const serie=(p,E,x)=>{const X=[],F=[];A.setPart(p);A.salta();for(const e of E){A.setE(e);A.salta();const r=mideF();X.push(x(e));F.push(fl(r.F))}return {X,F,...ajusta(X,F.map(f=>f*1e-3*br))}};

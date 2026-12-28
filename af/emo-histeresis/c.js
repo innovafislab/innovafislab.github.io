@@ -96,7 +96,7 @@ const PIN=mkPin('pinL','','Lo que marcan el amperímetro y el teslámetro',{cls:
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 DESK.more=()=>{const L=[];for(const [q,w] of[[RT.mb,.115]])for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));return L};
 /* ================= panel ================= */
-partes([['I','núcleo macizo'],['II','núcleo laminado']],()=>D.pide??S.part,setPart);
+partes([['1','núcleo macizo'],['2','núcleo laminado']],()=>D.pide??S.part,setPart);
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.05,g:()=>S.i,w:setI,hl:'I'}));
 mcActs([{go:true,h:()=>'<span class="two">Invertir<br>cables</span>',on:invierte},{h:()=>S.on?'<span class="two">Apagar<br>fuente</span>':'<span class="two">Encender<br>fuente</span>',on(){setOn(!S.on)}}]);
 //@@FILE ayu.js

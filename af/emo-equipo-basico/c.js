@@ -124,7 +124,7 @@ const vent=f=>{FGG.hidden=f;FGF.hidden=!f};MC.push(()=>vent(S.part===2));
 ventanitas(PIC,{port:['vfi','vsi','vfd','viz'],movil:['vfd','vfi','vsd','vsi'],tumb:['vfi','vsi','vfd','vde']});{const f0=fitV0;fitV0=()=>{const p=S.part===2;if(p)vent(false);const r=f0();if(p)vent(true);return r}} // el encuadre, el mismo en las tres partes
 soloLejos();
 /* ================= panel ================= */
-partes([['I','frecuencia'],['II','tensión'],['III','fuente']],()=>S.part,setPart);
+partes([['1','frecuencia'],['2','tensión'],['3','fuente']],()=>S.part,setPart);
 // cuatro deslizadores, distintos en cada parte
 const porD=i=>capT()[i].replace(' ','&nbsp;')+'<small>/div</small>',sl=(l,n,k,a,b,s,f)=>({l:()=>l,n,a,b,s,f,g:()=>S[k],w:k==='td'?setTd:k==='vd'?setVd:v=>setM(k,v),hl:k}),pq=(a,b,g='')=>a+(g?'<span class="gq">'+g+'</span>':'')+'<span class="pq">'+b+'</span>',
  SLS=[[sl(pq('Frec','uencia','.'),'Rueda de la frecuencia del generador','fx',.095,1.1,.005,.001),Object.assign(sl('','Base de tiempos del osciloscopio','td',0,19,1,1),{l:()=>porD(0)}),sl(pq('Pos','ición','.')+' ↔','Posición horizontal del trazo','px',-5,5,.02,.02),sl(pq('Pos','ición','.')+' ↕','Posición vertical del trazo','py',-4,4,.02,.02)],

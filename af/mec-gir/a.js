@@ -27,7 +27,7 @@ const GK=(n,d)=>t=>1-d*Math.pow(Math.abs(Math.sin(t*n/2)),.6),GM={
  cel:mat('#e6e9e6',.12,0,{transparent:true,opacity:.26,nocast:true,depthWrite:false,order:4,side:THREE.DoubleSide,id:'gce'})};
 const HIM=hiloM({c:'#bd9c69',ro:.8,r:.00045});
 /* ================= la base, con sus dos soportes, y la varilla del pivote ================= */
-// GIR: todo el giróscopo, con el origen en la mesa, bajo el pivote. BAS: la base, que en la parte I está algo girada (RHO) para que la segunda varilla quede al lado del eje. DNZ: de una varilla a otra en la nuez
+// GIR: todo el giróscopo, con el origen en la mesa, bajo el pivote. BAS: la base, que en la parte 1 está algo girada (RHO) para que la segunda varilla quede al lado del eje. DNZ: de una varilla a otra en la nuez
 const DNZ=.0280,RHO=Math.asin(DNZ/.145),GIR=new THREE.Group();SC.add(GIR);const BAS=new THREE.Group();GIR.add(BAS);ayz('bas');const BB=new Body(BAS);
 BB.add(placaR(redon([[-95,0,2.6],[-95,25,3],[95,25,3],[95,0,2.6],[83,0,.4],[83,1.8,.4],[93.2,1.8,1],[93.2,23.2,1.4],[-93.2,23.2,1.4],[-93.2,1.8,1],[-83,1.8,.4],[-83,0,.4]],1,2),.2500,.0004,[],1,.046).applyMatrix4(MX(-.1975,.0001,0,0,Math.PI/2)),GM.azu);
 for(const [x,s] of[[0,1],[-.145,-1]]){const m=MX(x,0,0);BB.add(ring(.0052,.0122,.0248,.0550,.0014,48),GM.neg,m).add(cyl(.0053,.0246,.0262,.0001,20),M.blk2,m);
@@ -41,7 +41,7 @@ const G_NA=(()=>{const h=Math.PI/2,ar=(R,a,b,n)=>Array.from({length:n+1},(_,i)=>
  A=MX(0,0,0,h),B=mul(MX(.0280,0,0),MX(0,0,0,0,0,Math.PI));return [[v,A],[c,A],[v,B],[c,mul(B,MX(0,0,0,Math.PI),MX(0,0,0,Math.PI))]]})();
 function nuezA(B,m,a=0,b=0){B.push(m);for(const [g,q] of G_NA)B.add(g,GM.fun,q);for(const [q,g] of[[MX(0,0,0,0,0,Math.PI/2),a],[mul(MX(.0280,0,0),MX(0,0,0,0,0,-Math.PI/2)),b]]){B.push(q);B.add(lathe([[0,.0118],[.0063,.0118],[.0066,.0130],[.0066,.0232],[.0058,.0244],[0,.0244]],.0008,34),GM.fun).add(cyl(.0029,.0052,.0385,.0004,18,{cell:.0010}),M.nik)
   .add(lathe([[0,.0372],[.0092,.0372],[.0098,.0378],[.0098,.0412],[.0092,.0418],[0,.0418]],.0004,96,{mod:GK(56,.020),r0:.0094}),MQ.tof,MX(0,0,0,0,g));B.pop()}B.pop();return B}
-// VAR: la segunda varilla con la nuez; origen, el pie de la varilla. En la parte I va en el segundo soporte de la base y sujeta el eje; en la parte II se quita y queda echada en la mesa, apoyada en las cabezas de los tornillos
+// VAR: la segunda varilla con la nuez; origen, el pie de la varilla. En la parte 1 va en el segundo soporte de la base y sujeta el eje; en la parte 2 se quita y queda echada en la mesa, apoyada en las cabezas de los tornillos
 const VAR=new THREE.Group();SC.add(VAR);ayz('var');const VB=new Body(VAR);varilla(VB,0,0,0,.2640,.0050);nuezA(VB,MX(0,YE-.0262,0,0,Math.PI/2),.4,1.1);VB.done();
 /* ================= la cabeza: gira alrededor de la varilla ================= */
 // CAB: origen, el pivote. EJE: cabecea alrededor de z. EY: el mismo eje, con y a lo largo de él, para lo torneado. DIS: lo que gira con el disco
@@ -88,7 +88,7 @@ const PES=new THREE.Group();SC.add(PES);const PSB=new Body(PES);ayz('pes');{cons
  // pesas ranuradas: cilindros negros con una ranura hasta el centro
  const G=(h)=>{const q=[],R=12,w=1.7;for(let i=0;i<=52;i++){const a=(8.2+343.6*i/52)*DEG;q.push([R*Math.cos(a),R*Math.sin(a)])}q.push([.6,-w,.3]);for(let i=0;i<=8;i++){const a=(-90-180*i/8)*DEG;q.push([w*Math.cos(a),w*Math.sin(a)])}q.push([.6,w,.3]);return placaR(q,h,.0005,[],2,.010,38)};
  const A=G(.0142),B=G(.0030);PSB.add(A,GM.pes,MX(0,b+.0029,0,-Math.PI/2,.7)).add(B,GM.pes,MX(0,b+.0172,0,-Math.PI/2,2.9))}PSB.done();ayz('');
-/* ================= parte I: el suelo, el zócalo de la mesa y la regla vertical con su cursor ================= */
+/* ================= parte 1: el suelo, el zócalo de la mesa y la regla vertical con su cursor ================= */
 // El suelo solo se dibuja alrededor de la mesa y se funde con el de la sala. El terrazo de una baldosa de 40 cm se calcula una vez, en una imagen, y se gira de unas a otras. La sombra se calcula aquí mismo: la de la mesa, la del pie de la regla y la de la pesa, que se oscurece al acercarse. uP: x, z y altura de la base de la pesa
 const RGX=PX[0]+XHI-.0200,RGZ=PZE[0]+HP.r+.00045-.0120-.0080-.0071,uSU={uP:{value:new THREE.Vector3(0,9,0)}};
 const TSU=(()=>{const n=COARSE?512:1024,t=new THREE.WebGLRenderTarget(n,n,{format:THREE.RGBAFormat,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,generateMipmaps:true,depthBuffer:false,stencilBuffer:false}),m=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tN:{value:NOISE}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
@@ -121,7 +121,7 @@ const RGM=mat('#eeede8',.32,0,{cloud:.10,scr:.24,dust:.03,id:'grg',uniforms:uD,h
  // en cada centímetro, su número; los cientos, más grandes
  float k=floor(y/10.+.5),c=mod(k,10.),n1=step(.5,c)*step(.5,k)*step(k,99.5)*cifT(vec2(((k<9.5?14.4:16.2)-p.x)/4.8,(y-10.*k)/4.8+.5),10.*k,vec2(-ax.x,ax.y)/4.8,vec2(-ay.x,ay.y)/4.8),h=floor(y/100.+.5),n2=step(.5,h)*step(h,9.5)*cifT(vec2((26.0-p.x)/8.4,(y-100.*h)/8.4+.5),100.*h,vec2(-ax.x,ax.y)/8.4,vec2(-ay.x,ay.y)/8.4);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.019,.022),max(t,max(n1,n2)));}}`});
 ayz('reg');RB.add(placaR(redon([[-20,0],[20,0],[20,-2.2],[13.6,-7],[-20,-7]],.4,1),1.0030,.0003,[],1,.066,30).applyMatrix4(MX(0,.0002,0,-Math.PI/2)),RGM);rotulo(RB,.0140,.0080,20,(x,w,h)=>{x.fillStyle='#17191c';x.textAlign='center';x.textBaseline='middle';x.font='600 5.6px '+FONT;x.fillText('mm',w/2,h/2)},'rmm',MX(-.0070,.9760,.00712));RB.done();sinLod(RB);
-/* ================= parte II: la puerta fotoeléctrica, delante del disco, y su adaptador ================= */
+/* ================= parte 2: la puerta fotoeléctrica, delante del disco, y su adaptador ================= */
 // PTA: origen, la mesa, bajo el haz. El disco pasa entre los brazos; el haz queda justo por fuera de su borde. Para la precesión se aparta hacia delante
 const YH=.2100,ZH=Math.sqrt((HP.R+.0125)**2-(YE-YH)**2),ZF=.360,PTA=new THREE.Group();SC.add(PTA);const LED=ledDisp(),PFB=new Body(PTA),MPF=MX(0,YH,0);
 const PVG=puertaV(PTA,PFB,LED,MPF,{k:"pf"});PVG.modo(2);ayz('pf.dc');PFB.push(MPF);clavR(PFB,pfSock(PFS.mas),M.red);clavR(PFB,pfSock(PFS.men),M.pla);PFB.pop();ayz('pf.bas');varilla(PFB,0,0,.0300,YH-.0846);tonelG(PFB,0,0,2.2);PFB.done();
@@ -133,7 +133,7 @@ const tomaX=x=>{const c=(TBL.x0+TBL.x1)/2,h=RZT-TBL.z0+.0450;x=cl(x,TBL.x0+h,TBL
 const TOMM=new Map(),caeM=(k,x,par=SC)=>{const z=TBL.z0,e=tomaX(x),u=t=>x+(e-x)*t;let g=TOMM.get(k);if(!g){TOMM.set(k,g=new THREE.Group());g.userData.noFit=true;par.add(g);const T=new Body(g),q=z=>MX(0,RYT,RZT-z,0,Math.PI);T.add(rbox(.0700,.0800,.0090,.0030,.01,3),ENCM,q(.0045)).add(ring(.0195,.0228,0,.0030,.0006,40),ENCM,mul(q(.0088),AZ)).add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(.0094),AZ)).add(lathe([[0,.0100],[.0062,.0100],[.0062,.0210],[.0046,.0330],[0,.0330]],.0010,20),M.pla,MX(0,RYT,RZT-.0200)).done();T.noda=true;for(const c of T.casters)c.raycast=()=>{}}g.position.x=e;
  return [[x,.0010,z-.0020],[u(.05),-.0150,z-.0120],[u(.30),-.0470,z-.0110],[u(.70),-.0740,z+.0120],[e,-.0960,RZT-.0270],[e,RYT+.0300,RZT-.0200],[e,RYT+.0200,RZT-.0200]]};
 ayz('ada.cab');const ADP=new Body(SC),MAD=MX(.268,0,-.330,0,-.42),AD=adapta(ADP,MAD),ALI=new Alim(170,cabM);ADP.g.traverse(q=>q.userData.noFit=true);ayz('ada.red');SOMC.abre();cableAt(ADP,[AD.ac,AD.acd,[AD.acd[0]+.020,.0032,AD.acd[2]-.022],...caeM('ada',AD.acd[0]+.034,ADP.g)],cabM(ME_N),.0029);SOMC.cierra();ADP.done();
-// la sombra de los cables en la mesa: la del que va a la puerta se rehace al moverla (mec_som.js). Solo están en la parte II
+// la sombra de los cables en la mesa: la del que va a la puerta se rehace al moverla (mec_som.js). Solo están en la parte 2
 const SOE=SOMC.pon([SOMC.mesa(.170,TBL.x1-.002,TBL.z0+.001,-.300)],{paso:COARSE?.0011:.0007}),SOA=somV([SOMC.mesa(-.020,TBL.x1-.002,TBL.z0+.001,TBL.z1-.002)],[ALI.c,ALI.r,ALI.k],{paso:COARSE?.0016:.0011,dl:.3}),SOL=[...SOE,...SOA.capas];
 // el conector cuelga cerca de la mesa, algo tumbado hacia el adaptador; de su punta, el cable baja a la mesa y va hasta el adaptador, con las esquinas redondeadas (tende, de mec_som.js)
 function cables(x,z){PTA.position.set(x,0,z);PTA.updateMatrixWorld(true);const M0=mul(PTA.matrixWorld,MPF),c=[x-.0600,YH-.1130,z-.0700],d=V3(.24,-1,-.36).normalize(),l=CNL+.024,e=V3(AD.dcd[0]-AD.dc[0],0,AD.dcd[2]-AD.dc[2]).normalize(),E=AD.dcd,a=[c[0]+d.x*l,c[2]+d.z*l];

@@ -48,7 +48,7 @@ function coloca(){const u=ex,x=SALI*sst(0,.40,u),li=.2900*sst(.34,.52,u)*(1-sst(
  if(coloca.p!==x){coloca.p=x;PSO[0]=x;const p=hacia(HEL.W,x,0,0);SOA.sit(p.x,p.z,a);cable('S')}
  MAG.sit(q.x,q.z,a-f,li);MAG.incl(tau)}
 function setPart(p){if(p===S.part)return;const a=S.part;S.part=p;MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));
- // antes de tocar el montaje, la fuente se apaga; en la parte I vuelve a hacer falta encendida
+ // antes de tocar el montaje, la fuente se apaga; en la parte 1 vuelve a hacer falta encendida
  if(p&&S.on){S.on=0;SRC.pon(0);SON.boton(SRC.g.position,1.1)}TES.ya();rotT();mide();sig()}
 // el rótulo del teslámetro solo vale mientras la sonda está en el centro
 const rotT=()=>{RT.tes.visible=!S.part};
@@ -93,14 +93,14 @@ polK(A1,setDial);tag(HEL.B,'hel');tag(SOA.B,'soa');tag(SRC.B,'src');tag(TES.B,'t
 MF.forEach(([k,m],q)=>mandoK('sr'+k,SRC[k],{get:()=>AJ()[q],set:v=>setF(q,v),p:m/900,r:m/36},KEYS.src.dbl));tag(SRC.S,'srs');KEYS.srs={tap(){setOn(!S.on)},dbl:KEYS.src.dbl};mandoK('teR',TES.R,{get:()=>S.tr,set:setTr,p:1,r:1,mx:1},KEYS.tes.dbl);mandoK('teZ',TES.Z,{get:()=>S.z,set:setZ,p:1,r:1},KEYS.tes.dbl);KEYS.teZ.tap=undefined;KEYS.teZ.dcl=0;tag(TES.T,'teS');KEYS.teS={tap(){setAc(!S.ac)},dbl:KEYS.tes.dbl};
 // tocar el borne libre lleva allí la clavija
 for(const [j,v] of[['10A',0],['mA',1]]){const k='bj'+v,m=new THREE.Mesh(new THREE.CircleGeometry(.0085,24),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(mul(A1.F,MX(PO.J[j],PO.ys,.0030)));m.userData={pick:true,k,noFit:true};A1.g.add(m);KEYS[k]={tap(){setJk(v)},dbl:KEYS.a1.dbl}}
-// la brújula se gira arrastrando su pie, en las partes II y III
+// la brújula se gira arrastrando su pie, en las partes 2 y 3
 for(const b of[MAG.B,MAG.C,MAG.A])tag(b,'mag');KEYS.mag.grab=h=>{if(!S.part||ex!==1)return null;const n=V3(0,1,0),c=MAG.cen(),an=p=>Math.atan2(p.x-c.x,p.z-c.z),p=planePt(n,h.point);if(!p)return null;let a=an(p);return {move(){const q=planePt(n,h.point);if(!q)return;const b=an(q);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));a=b;setPhi(S.phi-d/DEG)}}};
 const HLG={u:[SRC.V.B],f:[SRC.Vf.B],l:[SRC.A.B],z:[TES.Z.B],mag:[MAG.B]};
 /* ================= lecturas: el amperímetro y, según la parte, el teslámetro o el círculo de la brújula visto de frente ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El círculo graduado de la brújula, visto de frente');
 const OB={near:.0095,far:.0095,bg:new THREE.Color(dk()?'#a9afb4':'#dfe1e0')},UP=V3(),DI=V3(),RI=V3();
 const PIN=mkPin('pinL','','Lecturas de los aparatos',{cls:'lect fix lcds'}),PIC=mkPin('pinC','','El círculo graduado de la brújula, de frente',{cls:'lect fix',draw(br){if(!S.part)return;DI.set(0,-1,0).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));UP.set(0,0,-1).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));if(rolX>0){RI.copy(DI).cross(UP);const a=rolX*Math.PI/2;UP.multiplyScalar(Math.cos(a)).addScaledVector(RI,Math.sin(a)).normalize()}const v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),MAG.cen(),DI,UP,.1310,OB);AUG.visible=v}});
-// en el móvil, el círculo ocupa el sitio del teslámetro, que en las partes II y III no se usa; en el portátil caben los dos
+// en el móvil, el círculo ocupa el sitio del teslámetro, que en las partes 2 y 3 no se usa; en el portátil caben los dos
 const FT=repite(fig('Teslámetro, en mT',TES.L.dom('led')),TES.L),FR=fig('Círculo de la brújula',RZ);let JU=null;PIN.el.append(repite(fig('Amperímetro',A1.L.dom()),A1.L));PIC.el.append(FR);
 const cualV=()=>{const a=!S.part;PIC.el.classList.toggle('no',a&&!JU);FR.style.visibility=a?'hidden':'';FT.style.visibility=JU&&!a?'hidden':''};MC.push(cualV);
 ventanitas([PIN,PIC],{port:[['vfi','viz'],['vsi','vsd','vfd']],movil:[['vfd'],['vfd']],tumb:[['vfi','viz'],['vfd','vsi','vsd']]});
@@ -108,7 +108,7 @@ fitV0=(f=>()=>{const m=PM();if(JU!==m){JU=m;(m?PIC:PIN).el.append(FT);PIC.el.cla
 // el encuadre vale para las tres partes: cuenta también con la sonda retirada y la brújula en el centro
 DESK.more=()=>{const L=[],y=HC.y;for(const x of[0,SALI]){for(const d of[0,.10,.20,.30,.42])L.push(hacia(HEL.W,x+d,y+.02,0));for(const v of[.05,.18,SOX.h])L.push(hacia(HEL.W,x+SOX.l+.021,v,SOX.zr))}for(const v of[.05,.29])L.push(hacia(HEL.W,0,v,ZPA-BR.pz));return L};
 /* ================= panel ================= */
-partes([['I','calibración'],['II','<span class="pc cp">componente </span>horizontal'],['III','<span class="pc cp">componente </span>vertical']],()=>S.part,setPart);
+partes([['1','calibración'],['2','<span class="pc cp">componente </span>horizontal'],['3','<span class="pc cp">componente </span>vertical']],()=>S.part,setPart);
 mcSl(()=>({l:()=>'Tensión',n:'Mando grueso de la tensión de la fuente',a:0,b:18,s:.01,f:.05,g:()=>AJ()[0],w:v=>setF(0,v),hl:'u'}));
 mcSl(()=>({l:()=>PM()&&!TALL?'Fino':'Ajuste fino',n:'Mando fino de la tensión de la fuente',a:0,b:1,s:.001,f:.005,g:()=>AJ()[1],w:v=>setF(1,v),hl:'f'}));
 mcSl(()=>({l:()=>'Corriente',n:'Límite de corriente de la fuente',a:0,b:5,s:.01,f:.05,g:()=>AJ()[2],w:v=>setF(2,v),hl:'l'}));

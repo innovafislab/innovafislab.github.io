@@ -31,7 +31,7 @@ ayuda({
 - `tr:[x,y,z]`, o una lista: de una malla que junta muchas piezas, solo la que pasa por ese punto. Un cable de un haz se señala con un punto cualquiera de su recorrido (`tr` puede ser una función, si el cable cambia). Si ya se sabe qué trozo es, `[malla, primer vértice, último]`.
 - `mat`: solo las mallas de ese material, o de esa lista.
 - `sol:true`: lo que no tiene cuerpo (un haz de luz, el aire, un campo). La forma es la de la propia zona. Para un hilo o un haz fino, `zHilo`, que se deja señalar aunque mida menos de un punto.
-- `si:()=>…`: solo existe a veces (con el botón naranja encendido, en la parte II…).
+- `si:()=>…`: solo existe a veces (con el botón naranja encendido, en la parte 2…).
 
 Lo que baja del tablero (una botella en el suelo, un cable que cae por detrás) solo se rodea donde la mesa no lo tapa.
 

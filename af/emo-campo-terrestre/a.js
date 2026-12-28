@@ -1,5 +1,5 @@
 /* ================= el montaje de las fotos ================= */
-// En serie: fuente, amperímetro y las dos bobinas de Helmholtz, unidas por sus bornes n.º 1. En la parte I la sonda Hall está en el centro de las bobinas y el magnetómetro espera detrás; en las otras dos, la sonda se retira hacia fuera y el magnetómetro ocupa su sitio
+// En serie: fuente, amperímetro y las dos bobinas de Helmholtz, unidas por sus bornes n.º 1. En la parte 1 la sonda Hall está en el centro de las bobinas y el magnetómetro espera detrás; en las otras dos, la sonda se retira hacia fuera y el magnetómetro ocupa su sitio
 const HEL=helmholtz('hel',{gra:1,cl:{i1:['y',-112],i2:['b',-68],d1:['y',-112],d2:['k',-68]}}),MAG=magnetometro('mag'),SOA=sondaAx('soa'),SRC=fuenteGW({k:'src',cl:{p:['r',-78],n:['b',-102]}}),TES=teslametro({k:'tes'});
 // amperímetro: la clavija que trae la corriente se puede poner en el borne de 10 A o en el de mA
 const A1=polimetro({k:'a1',col:'az',pos:'DCA10',cl:{COM:['k',-70]}});{const g=new THREE.Group();A1.g.add(g);const B=new Cuerpo(g);A1.JB=B;A1.jm=g;const e=clav(B,mul(A1.F,MX(PO.J['10A'],PO.ys,.0008)),'r',-110);B.done();

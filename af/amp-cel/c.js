@@ -83,7 +83,7 @@ const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcap
 const TR=62*DEG,PIN=mkPin('pinL','','La regla, de cerca',{cls:'lect fix lcds',draw(br){const v=CEL.q.visible,a=QP.q.visible,b=QN.q.visible;HG.visible=CEL.q.visible=QP.q.visible=QN.q.visible=false;const c=hacia(BNC.W,XI-S.d+.0040,BO.e+.0006,BO.zr-.0062),d=rumbo(BNC.W,0,-Math.sin(TR),-Math.cos(TR)),u=rumbo(BNC.W,0,Math.cos(TR),-Math.sin(TR));drawOrtho(rectIn(RZ,br,2),c,d,u,.0400,{near:.18,far:.03,e:['x',hacia(BNC.W,XI,0,0)]});HG.visible=true;CEL.q.visible=v;QP.q.visible=a;QN.q.visible=b}});
 PIN.el.append(fig('Separación <i>d</i>',RZ));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= panel ================= */
-partes([['I','tensión'],['II','separación']],()=>S.p,i=>{if(S.p===i)return;S.p=i;SON.tic();sig()});
+partes([['1','tensión'],['2','separación']],()=>S.p,i=>{if(S.p===i)return;S.p=i;SON.tic();sig()});
 mcSl(()=>({l:()=>'<span class="lg">Tensión </span>Δ<i>V</i>',n:'Tensión entre las placas',a:0,b:300,s:.5,f:.5,g:()=>S.u[2],w:v=>setU(2,v),hl:'v3'}));
 mcSl(()=>({l:()=>'<span class="lg">Separación </span><i>d</i>',n:'Separación de las placas',a:DMIN,b:DMAX,s:.0005,f:.0005,g:()=>S.d,w:setD,hl:'mov'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del medidor de campo',a:-330,b:330,s:1,f:1,g:()=>S.zero,w:setZero,hl:'fz'}));

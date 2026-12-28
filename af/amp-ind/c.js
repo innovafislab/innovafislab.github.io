@@ -169,7 +169,7 @@ const HLG={gr:[GEN.R.B,GEN.M.B],ga:[GEN.A.B]};
 /* ================= el fusible de mA ================= */
 {const b=document.createElement('button');b.type='button';b.className='fbtn';b.id='fuseBtn';b.hidden=true;b.textContent='Fusible de mA fundido · Cambiar fusible';b.onclick=cambiaF;box.parentNode.appendChild(b)}
 /* ================= panel ================= */
-partes([['I','intensidad'],['II','frecuencia']],()=>S.part,setPart);
+partes([['1','intensidad'],['2','frecuencia']],()=>S.part,setPart);
 mcSl(()=>({l:()=>'<span class="lg">Frecuencia </span><i>f</i>',n:'Frecuencia del generador',a:0,b:20000,s:50,f:10,g:()=>fG(),w:v=>setF(Math.max(1,v)),hl:'gr'}));
 mcSl(()=>({l:()=>'<span class="lg">Amplitud </span><i>U</i>',n:'Amplitud del generador',a:0,b:10,s:.01,f:.01,g:()=>E().u,w:setU,hl:'ga'}));
 polB([['Amperímetro',AMM,'Amper.'],['Voltímetro',VOL,'Volt.']]);

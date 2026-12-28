@@ -2,12 +2,12 @@
 // Lo que cambia de un laboratorio a otro y se conserva durante la sesión: calibración de la fuente, del polímetro y del amplificador; condensador, capacidades; cero del amplificador (V) y su deriva (V/s)
 function newLab(){const u=k=>1+(rnd()-.5)*2*k;return {gV:u(.008),gW:u(.004),gA:u(.004),kC:u(.006),c:[u(.012),u(.010),u(.012)],of:(rnd()<.5?-1:1)*(.0015+.0025*rnd()),dr:(rnd()-.5)*5e-5}}
 let LAB=newLab();const SESV=1;
-// al abrir, todo encendido y la esfera grande ya medida a 1 kV. part: 0, esferas; 1, condensador esférico; sel: esfera que se mide (0, la de 1 cm; 1, la de 6 cm); v: tensión de la fuente en la parte I (kV); w, en la II (V); on: encendida
+// al abrir, todo encendido y la esfera grande ya medida a 1 kV. part: 0, esferas; 1, condensador esférico; sel: esfera que se mide (0, la de 1 cm; 1, la de 6 cm); v: tensión de la fuente en la parte 1 (kV); w, en la 2 (V); on: encendida
 // Q: carga de cada esfera y de los hemisferios (nC); Qa: la que tiene el condensador del amplificador (nC); ul: lo último que se ha hecho; mo, ze, ga, tc: mandos del amplificador; d1, d2: selectores de los polímetros
 const initState=()=>({part:0,sel:1,v:1,w:100,on:1,Q:[0,0,0],Qa:0,ul:'n',mo:0,ze:0,ga:0,tc:1,d1:'DCV20',d2:'DCV1000',ini:1});let S=initState();
 const D={v:0,V0:0,tV:-1e9,y0:0,tY:-1e9,tl:0,rel:0,pide:null,con:'',fk:1,bo:0,mv:null,cola:'',ch:0};
 /* ================= física ================= */
-// CES: capacidad de cada conductor respecto de lo que lo rodea, en pF (esfera de 1 cm, esfera de 6 cm y los dos hemisferios juntos); CME: la parte que comparte con la alta tensión: el cable que ha quedado en la mesa o, en la parte II, la esfera interior. CCA: el condensador del amplificador (nF); TAF: lo que tarda en perderse la carga por los soportes (s)
+// CES: capacidad de cada conductor respecto de lo que lo rodea, en pF (esfera de 1 cm, esfera de 6 cm y los dos hemisferios juntos); CME: la parte que comparte con la alta tensión: el cable que ha quedado en la mesa o, en la parte 2, la esfera interior. CCA: el condensador del amplificador (nF); TAF: lo que tarda en perderse la carga por los soportes (s)
 const CES=[1.18,7.07,11.6],CME=[.016,.10,3.29],CCA=10,TAF=900,CS=k=>CES[k]*LAB.c[k],CM=k=>CME[k]*(k===2?LAB.c[2]:1);
 const Vpon=()=>D.rel||!S.on||D.se!==null?0:S.part?S.w*LAB.gW/1000:S.v*LAB.gV; // tensión que da la fuente (kV)
 const Vhv=()=>{const v=Vpon();return v+(D.V0-v)*Math.exp(-(performance.now()-D.tV)/190)},desdeV=()=>{D.V0=Vhv();D.tV=performance.now()}; // los condensadores de la fuente tardan un poco en vaciarse
@@ -57,7 +57,7 @@ const LAY={S:{sat:[.417,-.140,-.13],amp:[-.305,-.232,.14],m1:[-.185,.225,.06],cj
  // las clavijas del polímetro naranja y del papel de aluminio, echadas en la mesa junto a su aparato, mientras esperan
  LOC={pr:[.060,.080,1.3],pb:[.060,.160,1.3],pf:[-.030,.120,.656]};
 let LK='';
-// las posturas de las clavijas: r, echada; t, tocando la esfera k; c, enchufada (parte II)
+// las posturas de las clavijas: r, echada; t, tocando la esfera k; c, enchufada (parte 2)
 const cen=k=>k===2?CAV.cen():ESM[k].cen(),rad=(k,f)=>k===2?CAV.rd(f)+.0002:ESM[k].r;
 const POS={pg:{r:()=>tumba(...LAY[LK].pg),t:k=>toque(cen(k),rad(k,LAY[LK].fg),LAY[LK].fg),c:()=>{const p=CAV.top();return mul(MX(p.x,p.y-.0105,p.z),MX(0,0,0,Math.PI/2),MX(0,0,0,0,0,Math.PI/2))}},
  py:{r:()=>tumba(...LAY[LK].py),t:k=>toque(cen(k),rad(k,LAY[LK].fy),LAY[LK].fy)},pn:{r:()=>tumba(...LAY[LK].pn),t:k=>toque(cen(k),rad(k,LAY[LK].fn),LAY[LK].fn)},
@@ -67,7 +67,7 @@ const K=k=>({H:()=>[PZ.ph.cab(),CJA.sal(CJA.cl.d)],G:()=>[CJA.sal(CJA.cl.i),PZ.p
 const p3=q=>q.length===2?[q[0],.0021,q[1]]:q,mzL=(A,B,t,h=0)=>A.map((p,i)=>{const a=p3(p),b=p3(B[i]);return a.map((v,j)=>lerp(v,b[j],t)+(j===1?h*4*t*(1-t)*(i+1)/A.length:0))});
 // un trazado, con n puntos repartidos por igual; y uno del marco de un aparato, llevado a la mesa
 const nP=(L,n)=>{const c=new THREE.CatmullRomCurve3(L.map(q=>V3(...p3(q))),false,'centripetal');return Array.from({length:n},(_,i)=>{const q=c.getPointAt(n<2?0:i/(n-1));return [q.x,q.y,q.z]})},enO=(o,L)=>L.map(q=>{const v=hacia(o.W,...p3(q));return [v.x,v.y,v.z]});
-// por dónde pasa cada cable: [x, z] en la mesa, o [x, y, z]. r: con la clavija en la mesa; t[k]: con la clavija tocando la esfera k; c: enchufada, en la parte II; m: a medio camino; h: lo que se levanta el cable de una postura a la otra
+// por dónde pasa cada cable: [x, z] en la mesa, o [x, y, z]. r: con la clavija en la mesa; t[k]: con la clavija tocando la esfera k; c: enchufada, en la parte 2; m: a medio camino; h: lo que se levanta el cable de una postura a la otra
 const REP={V1:[[.060,.018],[.104,.004],[.146,.014],[.146,.046]],V2:[[.000,.056],[.028,.094],[.088,.098],[.138,.108]],F:[[.100,.160,.060],[.102,.050,.080],[.096,.112],[.060,.138],[.022,.137]]};
 const VIA={S:{H:()=>[[.478,-.026],[.450,.012],[.396,.010,.054],[.346,.036,.112]],J:()=>[[.440,-.058],[.425,-.063]],R1:()=>[[-.244,-.165],[-.250,-.060],[-.264,.090],[-.258,.233],[-.213,.268],[-.167,.262]],R2:()=>[[-.219,-.169],[-.238,-.060],[-.252,.088],[-.246,.223],[-.213,.255]],
   G:{r:[[.162,.020,.199],[.136,.200],[.122,.222],[.146,.250],[.146,.282],[.112,.282]],t:[[[.166,.018,.196],[.152,.0030,.186],[.160,.0095,.166],[.178,.030,.130],[.188,.080,.088],[.190,.128,.058]],[[.162,.020,.199],[.134,.0024,.196],[.116,.0085,.170],[.102,.045,.130],[.092,.105,.095],[.083,.160,.070]]],c:[[.168,.022,.192],[.152,.0085,.166],[.140,.055,.115],[.126,.135,.072],[.100,.225,.036],[.066,.295,.004]],h:.02},
@@ -86,7 +86,7 @@ function cable(k){const e=K(k);(k==='N'?HN:k==='F'||k==='V1'||k==='V2'?HP:HZ).se
 const PDE={G:'pg',Y:'py',N:'pn',V1:'pr',V2:'pb',F:'pf'},VEN={ph:[.10,.32],pr:[.80,.95],pb:[.84,.99],pf:[.72,.90],pg:[.74,.96]},vent=(a,b)=>cl((D.v-a)/(b-a),0,1),sPZ=p=>sst(0,1,vent(...VEN[p]));
 function viaDe(k){const V=VIA[LK][k],p=PDE[k];if(!p)return V();if(k==='F'||k==='V1'||k==='V2'){const s=sPZ(p);return s>=1?V:mzL(enO(k==='F'?CAV:MV2,nP(REP[k],V.length)),V,s,.10)}
  if(k==='G'&&D.v>0){const s=sPZ(p);if(s>0)return mzL(V.r,V.c,s,.04)}const m=D.mv;if(!m||m.p!==p)return V.r;const s=sst(0,1,m.s),B=V.t[quien()];return V.m?s<.5?mzL(V.r,V.m,2*s):mzL(V.m,B,2*s-1):mzL(V.r,B,s,V.h[quien()]??V.h)}
-/* ----- el cambio de montaje: v va de 0 (parte I) a 1 (parte II) y cada pieza se lleva por el aire a su sitio ----- */
+/* ----- el cambio de montaje: v va de 0 (parte 1) a 1 (parte 2) y cada pieza se lleva por el aire a su sitio ----- */
 const lleva=(O,A,B,t,h)=>{const s=sst(0,1,t),a=A[2]||0,b=B[2]||0;if(t<=0||t>=1){const P=t<=0?A:B;O.sit(P[0],P[1],P[2]||0,0);return}const C=new THREE.CatmullRomCurve3([V3(A[0],0,A[1]),V3(A[0],h*.7,A[1]),V3(lerp(A[0],B[0],.12),h,lerp(A[1],B[1],.12)),V3(lerp(A[0],B[0],.88),h,lerp(A[1],B[1],.88)),V3(B[0],h*.7,B[1]),V3(B[0],0,B[1])],false,'centripetal'),p=C.getPointAt(s);O.sit(p.x,p.z,lerp(a,b,s),Math.max(0,p.y))};
 function coloca(){const L=LAY[LK],es=i=>[L.es[i][0],L.es[i][1],L.es[i][2]||0],pe=i=>[L.pes[i][0],L.pes[i][1],L.es[i][2]||0];lleva(ESM[1],es(1),pe(1),vent(.02,.36),.24);lleva(ESM[0],es(0),pe(0),vent(.08,.42),.24);lleva(CAV,L.pca,L.cav,vent(.26,.68),.24);lleva(MV2,L.pm2,L.m2,vent(.52,.78),.20);
  for(const [k,o] of[['ph',{ea:1,h:.02}],['pr',{y:.13}],['pb',{y:.13}],['pf',{y:.04}],['pg',{}]]){const P=POS[k];PZ[k].pon(entre(P.r(),P.c(),vent(...VEN[k]),o))}for(const k of['py','pn'])PZ[k].pon(POS[k].r());RT.m2.visible=D.v>=1;ESM.forEach(o=>{o.g.userData.noFit=D.v>.5});for(const o of[CAV,MV2,PZ.pr,PZ.pb,PZ.pf,HP.B]){o.g.userData.noFit=D.v<.5;o.g.visible=D.v>0}ESM.forEach(o=>{o.g.visible=D.v<1})} // lo que no se usa no está en la mesa
@@ -145,11 +145,11 @@ RF.hide.push(ESM[1].B.casters.find(q=>q.material===efAc),CAV.H.casters.find(q=>q
 /* ================= lectura ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
 const PIN=mkPin('pinL','','Lo que marcan el amplificador y la tensión de la fuente',{cls:'lect fix lcds'}),F2=repite(fig('Fuente, <i>V</i><sub>2</sub> (kV)',SAT.L.dom()),SAT.L),F3=repite(fig('Fuente, <i>V</i><sub>2</sub>',MV2.L.dom()),MV2.L);PIN.el.append(repite(fig('Amplificador, <i>V</i><sub>1</sub>',MV1.L.dom()),MV1.L),F2,F3);
-// en la parte II, la tensión se lee en el polímetro naranja
+// en la parte 2, la tensión se lee en el polímetro naranja
 MC.push(()=>{const p=S.part;if(F2._p===p)return;F2._p=p;F2.style.display=p?'none':'';F3.style.display=p?'':'none'});
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});
 /* ================= panel ================= */
-partes([['I','esferas metálicas'],['II','condensador esférico']],()=>D.pide??S.part,setPart);
+partes([['1','esferas metálicas'],['2','condensador esférico']],()=>D.pide??S.part,setPart);
 const RSE=mcTabs([[0,'<i>R</i> = 1 cm'],[1,'<i>R</i> = 6 cm']],()=>S.sel,setSel,'Esfera que se mide');const RAC=mcActs([{h:()=>{const p=podP(S.d1);return '<span>Polímetro <small>'+p.sy+' '+p.lab+'</small></span>'},on(){zoomTo('mv1',...MV1.vista())}},{h:()=>'<span>Amplif<span class="pq">icador</span><span class="gq">.</span></span>',on(){zoomTo('amp',...AMP.vista())}}]);RAC.classList.add('rac');MC.push(()=>{const h=!!S.part;if(RSE._h!==h){RSE._h=h;RSE.style.display=h?'none':'';RAC.style.display=h?'':'none'}});
 mcSl(()=>S.part?{l:()=>'<span class="pq">Tensión </span><i>V</i><sub>2</sub>',n:'Tensión de la fuente, en voltios',a:0,b:1000,s:2,f:100,g:()=>S.w,w:setW,hl:'V'}:{l:()=>'<span class="pq">Tensión </span><i>V</i><sub>2</sub>',n:'Tensión de la fuente, en kilovoltios',a:0,b:10,s:.1,f:1,g:()=>S.v,w:setV,hl:'V'});
 // lo que toca hacer ahora, en azul

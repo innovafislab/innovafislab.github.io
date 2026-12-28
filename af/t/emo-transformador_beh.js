@@ -17,7 +17,7 @@ require('./base.js')({p:'_emo-transformador.html',w:1440,h:860},async({p,ev,S,w,
  // girar la vista con el fondo y con la rueda
  {const c0=await ev(()=>__app.camState());await drag([420,700],[520,690]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.mouse.move(420,700);await p.mouse.wheel(0,-300);await w(100);const c2=await ev(()=>__app.camState());ok('la rueda en la mesa acerca',c2.dist<c1.dist);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.dist-c0.dist)<.01&&Math.abs(c3.az-c0.az)<.001,[c0.dist,c3.dist,c0.az,c3.az])}
  // partes: en la II se cierra el secundario
- await p.locator('.tab').nth(1).click();await w(300);s=await S();const l2=await lee();ok('parte II: amperímetro 2 con corriente',s.part===1&&!/0\.00/.test(l2[2]),l2);ok('sus cables están puestos',await ev(()=>!!__app.HZ.c.G1&&!!__app.HZ.c.G2&&__app.A2.cb.visible));
+ await p.locator('.tab').nth(1).click();await w(300);s=await S();const l2=await lee();ok('parte 2: amperímetro 2 con corriente',s.part===1&&!/0\.00/.test(l2[2]),l2);ok('sus cables están puestos',await ev(()=>!!__app.HZ.c.G1&&!!__app.HZ.c.G2&&__app.A2.cb.visible));
  // el disyuntor salta con demasiada corriente y se rearma
  await ev(()=>{__app.setRh(0);__app.setN(0,1);__app.setTap(6)});await w(4200);s=await S();ok('más de 5 A: salta el disyuntor',s.trip===1,await ev(()=>__app.NOW()));ok('sin corriente',(await ev(()=>__app.NOW().I1))<1e-6);await p.locator('.mmbtn',{hasText:'Rearmar'}).click();await w(200);ok('rearmar',(await S()).trip===0);await ev(()=>{__app.setRh(.5);__app.setN(0,5);__app.setTap(2)});
  // naranja, sesión y reinicio
