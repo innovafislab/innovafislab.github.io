@@ -23,7 +23,7 @@ ayPar('bo_','bot','Botella','Suaviza el aire de la bomba, que llega a golpes. De
 ayPar('val','bot','Válvula','Con ella se ajusta la oscilación: el cilindro tiene que subir por encima del orificio lo mismo que baja por debajo. Con poco aire se hunde; con demasiado, sube más de lo que baja.',{p:[KV.B,LLA.B,BOT],z:[ayZ(-40,40,-12,45,93,150,GB)],v:()=>Math.round(S.u*100)+' %'});
 /* ----- el barómetro, el cronómetro y el calibre ----- */
 ayApa('baro','Barómetro',[BRO,AGB],'Mide la presión atmosférica, <i>p</i><sub>0</sub>, que entra en la fórmula: sobre el aire del matraz actúan ella y el peso del cilindro. Antes de leerla, dale un golpecito al cristal para que la aguja se asiente.');
-ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas porque al pulsar a mano se falla en unas décimas: repartido entre 300, ese error casi no cuenta.');
+ayCro(CRO,'Mide lo que tardan 300 oscilaciones, <i>t</i><sub>300</sub>. De ese tiempo sale el periodo. Se cronometran tantas para que el error al pulsar a mano se reparta entre todas.');
 ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fórmula, el radio está elevado a la cuarta potencia: su error relativo cuenta cuatro veces, y hay que medirlo con cuidado. Tócalo para medir.');
 // el oscilador, la barrera y la botella, a la vista desde el principio
 {const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});

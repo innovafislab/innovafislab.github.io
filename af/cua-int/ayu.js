@@ -31,12 +31,12 @@ AYU=ayuda([
 ...PL.map((q,k)=>({a:'En la mesa',g:PLT_[k].g,L:[['me'+k,aB(-4,4,-26,26,-26,26),q[0],q[3],'Al pulsarla pasa al portadiafragmas, y la que había vuelve a la mesa.',{k:'m'+k}]]})),
 {a:'Pantalla',g:PAN.g,L:[
  ['scr',aB(-36,60,-1,Y+152,-152,152),'Pantalla','En ella se forma la figura que se mide. Se arrastra a lo largo de la cinta, para cambiar la distancia <i>a</i>.','Al alejarla, la figura crece y se mide con menos error relativo, pero también se ve más débil.',{gen:1,de:PAN.B,k:'scr'}],
- ['pap',aB(-2.4,1.3,Y-150,Y+150,-150,150),'Papel milimetrado','Con él se mide la posición de los máximos o el radio de los anillos. Se ve de frente con «Ver la pantalla».','Su división más pequeña es de 1 mm, y de ella sale el error de la medida.'],
+ ['pap',aB(-2.4,1.3,Y-150,Y+150,-150,150),'Papel milimetrado','Con él se mide la posición de los máximos o el radio de los anillos. Se ve de frente con «Ver la pantalla».','Su división más pequeña es de 1 mm.'],
  fig('f0',0,'Máximos y mínimos','La distancia de cada máximo al central, <i>d</i><sub>n</sub>, es lo que se mide en la parte 1.','¿Por qué no brillan todos igual? Cada rendija, por su anchura, no envía la misma luz en todas las direcciones.'),
  fig('f1',1,'Disco central y anillos','Se mide el radio, <i>r</i><sub>n</sub>, del mayor anillo que se vea con nitidez, y se cuenta su orden, <i>n</i>.','El disco central es el máximo de orden 1, y el primer anillo oscuro, el mínimo de orden 1.'),
  fig('f2',2,'Máximos de la red','De cada uno se mide la distancia al central, <i>r</i><sub>n</sub>, y se cuenta su orden, <i>n</i>.','Algún máximo puede salir casi sin luz, por la anchura de las líneas. Aunque no se vea, hay que contarlo.')]},
 {a:'Cinta métrica',g:TPG,L:[
- ['cin',aB(-5,1656,-1,12,-11,11),'Cinta métrica','Mide la distancia <i>a</i>, de la placa a la pantalla. Se lee donde la corta la pantalla, y su error es de 1 mm.','',{n:120}],
+ ['cin',aB(-5,1656,-1,12,-11,11),'Cinta métrica','Mide la distancia <i>a</i>, de la placa a la pantalla. Se lee donde la corta la pantalla.','',{n:120}],
  ['cga',aB(-8,22,-1,12,-11,11),'Cero de la cinta','Está justo debajo de la placa, porque la distancia <i>a</i> se cuenta desde ella.','',{n:30}],
  ['cfr',aB(1653,1671,48,64.5,-7.2,7.2),'Freno de la cinta','Sujeta la cinta para que no se recoja sola mientras se mide.','',{cer:1.6}]]},
 {a:'Camino de la luz',g:new THREE.Matrix4(),m:MX(0,YAX,0,0,Math.PI/2),L:[

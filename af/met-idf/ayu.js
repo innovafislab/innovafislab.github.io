@@ -31,7 +31,7 @@
 {const P=PLU,g=P.P.g,z=(...b)=>ayZ(...b,g),T=[P.B,P.P,P.N,P.S,P.S0,P.S1,P.A,P.E,P.K,HPL.B];
  ayApa('plu','Pluviómetro de balancín',T,'Mide <i>P</i>, la lluvia que ha caído en el episodio. Con <i>P</i> y la duración se calcula la intensidad, que es lo que dan las curvas. Es como los de las estaciones meteorológicas. Con el botón naranja se ve por dentro.');
  ayPar('boc','plu','Boca','Recoge la lluvia que cae en 200 cm². Por eso 4 mL de agua son 0,2 mm de lluvia: es la altura que tendría esa agua repartida por toda la boca.',{p:[P.A]});
- ayPar('bal','plu','Balancín','El agua cae en una de sus dos cazoletas; con 4 mL, que son 0,2 mm de lluvia, vuelca y empieza a llenarse la otra. Por eso <i>P</i> sube de 0,2 en 0,2 mm, y ese es su error.',{p:[P.K],n:1});
+ ayPar('bal','plu','Balancín','El agua cae en una de sus dos cazoletas; con 4 mL, que son 0,2 mm de lluvia, vuelca y empieza a llenarse la otra. Por eso <i>P</i> sube de 0,2 en 0,2 mm.',{p:[P.K],n:1});
  ayPar('itm','plu','Interruptor magnético','Avisa al simulador de cada vuelco, y la pantalla suma 0,2 mm. Al pasar por delante el imán del balancín, dos láminas se tocan dentro y cierran el circuito.',{p:[P.N],z:z(-18,18,97,139,-37,-20),n:1});
  ayPar('top','plu','Topes','Fijan cuánta agua hace volcar el balancín: 4 mL. Si se movieran, cada vuelco ya no serían 0,2 mm, y todas las <i>P</i> saldrían mal hacia el mismo lado.',{p:[P.N],z:[z(-39,-29,39,88,-6,6),z(29,39,39,88,-6,6)],n:1});
  ayPar('niv','plu','Nivel de burbuja','Sirve para comprobar que el pluviómetro está horizontal. Inclinado, una cazoleta volcaría antes que la otra, y ya no todos los vuelcos serían de 0,2 mm.',{p:[P.P],z:z(35,56,19.6,27,33.5,54.5),n:2})}

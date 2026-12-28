@@ -4,14 +4,14 @@
 /* ----- los dos termómetros, juntos en su tapón ----- */
 {const c=(a,b)=>ayZ(-6,6,a,b,-6,6),Y=t=>TVI.y(t)*1000,p=[TVI.B];AYA.ter={n:'Termómetro de vidrio'}; // pasa por delante del agua en que está metido. Escala: donde se lee en esta práctica; en el resto sale el papel del termómetro
  ayPar('ter_','','Termómetro de vidrio','Es el que se pone a prueba: marca <i>T</i><sub>v</sub>. En la parte 1 se mira si su resultado es compatible con el del digital. En la parte 2, cuánto se desvía a cada temperatura, para poder corregirlo.',{p,n:1});
- ayPar('ter_esc','ter','Escala','Aquí se lee <i>T</i><sub>v</sub>. El error de escala es media división, 0,5 °C. Lee con el ojo a la altura de la columna: desde arriba o desde abajo se lee otro valor.',{p,z:c(Y(17),Y(64)),n:1});
+ ayPar('ter_esc','ter','Escala','Aquí se lee <i>T</i><sub>v</sub>. Lee con el ojo a la altura de la columna: desde arriba o desde abajo se lee otro valor.',{p,z:c(Y(17),Y(64)),n:1});
  ayPar('ter_dep','ter','Depósito','Está junto a la punta de la sonda digital, para que los dos termómetros midan lo mismo. Al calentarse, el líquido rojo se dilata y sube por el tubo.',{p,z:c(-1,15),n:1})}
 ayApa('son','Sonda del termómetro digital',[SOB,()=>CAB[TALL?'T':'S']],'Es la parte del termómetro digital que está en el agua, con la punta junto al depósito del de vidrio, para que los dos midan lo mismo. Dentro lleva un hilo de platino, que es el sensor.');
 ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos termómetros juntas y a la misma altura. Si estuvieran separadas, una parte de la diferencia entre ellos podría ser del agua, y no de los aparatos.');
 /* ----- el termómetro digital ----- */
 {const T=MX(0,.0107,0,TMI-Math.PI/2),z=(...b)=>ayZ(...b,DTE,T);
  ayApa('dig','Termómetro digital',[DTE,DTL,...Object.values(DTK).map(q=>q.B)],'Da <i>T</i>, la referencia: aprecia mucho más que el de vidrio y está recién calibrado. Si el de vidrio se aparta de él siempre hacia el mismo lado, ese es su error sistemático.');
- ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. El valor fluctúa con la temperatura del agua: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
+ ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El valor fluctúa con la temperatura del agua, y de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
  const V={enc:()=>S.dg?'encendido':'apagado',mm:()=>S.dg?['','máxima','mínima'][S.dm]:'',ret:()=>S.dr!==''?'retenido':'',cer:()=>S.dz!==''?'cero':''};
  for(const [k,c,u=1] of[['enc','on'],['mm','mm',0],['ret','ret'],['cer','cer',0],['cal','cal',0],['luz','luz']])ayTx('d'+k,'dig',AYG('h.'+c,u),Object.assign({p:'d'+k},V[k]?{v:V[k]}:{}));
  AYL.dret.d={es:'Deja quieta la lectura, para leer los dos termómetros en el mismo instante. Se suelta al pulsar otra vez.',en:'Holds the reading, so that the two thermometers can be read at the same instant. Pressing it again releases it.'};

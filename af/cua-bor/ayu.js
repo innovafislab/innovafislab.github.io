@@ -50,7 +50,7 @@ pol('p3','P3','Es el borrador. A 45° de los otros dos, deja vibrando en la mism
  ['cur',aB(-70,-8,-126,-114,-11,11),'Cursor de SC1','Su hilo rojo marca en la regla la distancia <i>d</i>.','Está justo debajo de la cara blanca de la pantalla.',{vol:1,sil:1,de:()=>IDX.g,n:28}]]},
 {a:'Pantalla SC2',g:G2,L:[
  ['sc2',aB(-76,76,-126,76,-36,36),'Pantalla SC2','Recibe la luz de los dos caminos sin que pase por P3. Al compararla con SC1 se ve qué hace P3.','',{gen:1,de:()=>SC2}],...MAN('f2',U2,0)]},
-{a:'Regla',g:RUL.g,L:[['reg',aB(92,629,79,83,-90,-62),'Regla','Mide la distancia <i>d</i>, de BS2 a SC1. Se lee bajo el hilo rojo del cursor, y su error es de 1 mm.','El cero está justo debajo de BS2.',{n:110}]]},
+{a:'Regla',g:RUL.g,L:[['reg',aB(92,629,79,83,-90,-62),'Regla','Mide la distancia <i>d</i>, de BS2 a SC1. Se lee bajo el hilo rojo del cursor.','El cero está justo debajo de BS2.',{n:110}]]},
 {a:'Calibre',g:CAL,L:[['cal',aB(-14,173,-41,35,-1,9),'Calibre','Mide el diámetro de los anillos, apoyado en SC1. Al pulsarlo se ve la pantalla de frente, con el calibre en su sitio.','Su nonio aprecia 0,05 mm.',{gen:1,de:()=>{const L=[];CAL.traverse(q=>{if(q.isMesh)L.push(q)});return L},n:90}]]},
 {a:'Placa óptica',g:CASE.g,L:[['pla',aB(-312,312,-1,80.6,-232,232),'Placa óptica','Sujeta las piezas del interferómetro, para que los dos caminos no cambien mientras se mide.','Si uno se alarga media longitud de onda, unos 0,3 µm, donde había luz deja de haberla.',{gen:1,de:()=>CASE}]]},
 {a:'Camino de la luz',g:MUN,m:MX(0,YB,0),L:[

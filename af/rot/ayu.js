@@ -13,7 +13,7 @@ ayuda({R:{Barrera:'bar',Cronómetro:'cro'},AP:{
  mot:{n:'Motor',p:[MOT,MPU],d:'Hace girar la celda por medio de la correa. Su velocidad depende de la tensión que recibe de la fuente, y al cambiarla se consigue que el agua descienda más o menos en el centro.'},
  bar:{n:'Barrera de luz',p:[BAR,PFB,PFK],d:'Cuenta las vueltas de la celda. Con el número de vueltas y el tiempo que mide el cronómetro se calcula la velocidad angular <i>ω</i>. Suma una vuelta cada vez que la tira de cinta corta su haz de luz.'},
  fue:{n:'Fuente de alimentación',p:[FU.g],d:'Alimenta el motor con una tensión continua de entre 0 y 12 V. Sirve para elegir la velocidad de giro de la celda: a mayor tensión, el motor gira más deprisa y el agua desciende más en el centro.'},
- cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo que tarda la celda en dar 100 vueltas, del que se obtiene la velocidad angular <i>ω</i>. Se cuentan tantas para que el error al pulsar, de una o dos décimas de segundo, se reparta entre todas.'},
+ cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo que tarda la celda en dar 100 vueltas, del que se obtiene la velocidad angular <i>ω</i>. Se cuentan tantas para que el error al pulsar se reparta entre todas.'},
  reg:{n:'Regla',p:[RGL],d:'Mide la anchura interior de la celda, 2<i>a</i>, que interviene en la ecuación con la que se obtiene <i>g</i>. Al tocarla, el motor se para y la regla se coloca sobre la celda.'}},
 L:{...X,
  lin:{a:'cel',sol:true,si:quie,z:zCaja(-A0,A0,YL-.0024,YL+.0024,-HD-.001,HD,ROT),t:'Nivel en reposo',d:'Marca la superficie del agua cuando la celda está parada. Es el origen desde el que se mide <i>c</i>, lo que desciende el punto más bajo del agua al girar.'},

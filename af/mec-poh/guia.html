@@ -2,19 +2,37 @@
 <p class="pp pp1">Medir la frecuencia natural <i>ω</i><sub>0</sub> de un péndulo de Pohl, una rueda de cobre que oscila unida a un muelle espiral.</p>
 <p class="pp pp2">Medir el coeficiente de amortiguamiento <i>ξ</i> de un péndulo de Pohl, una rueda que oscila y se frena con un electroimán.</p>
 <p class="pp pp3">Medir la curva de resonancia de un péndulo de Pohl, una rueda que oscila movida por un motor.</p>
+<!--exp-->
+<h2>El experimento</h2>
+<div class="pp pp1">
+//@@FILE esq_p1.html
+<p>Una rueda de cobre puede girar alrededor de su eje y está unida a un muelle espiral. Al desviar la rueda de su posición de equilibrio, el muelle tira de ella hacia el equilibrio con un momento de fuerza proporcional al ángulo girado. Por eso, al soltarla, la rueda oscila.</p>
+<p>En esta parte, la rueda oscila libremente, con un movimiento armónico simple. El periodo de la oscilación, <i>T</i><sub>0</sub>, depende de la rigidez del muelle y del momento de inercia de la rueda, pero no de la desviación inicial. Del periodo se obtiene la frecuencia natural, <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2.html
+<p>Una rueda de cobre puede girar alrededor de su eje y está unida a un muelle espiral. Al desviar la rueda de su posición de equilibrio, el muelle tira de ella hacia el equilibrio con un momento de fuerza proporcional al ángulo girado. Por eso, al soltarla, la rueda oscila.</p>
+<p>En esta parte, un electroimán crea un campo magnético en el borde de la rueda. El movimiento induce en el cobre corrientes de Foucault, y el campo ejerce sobre ellas una fuerza que frena la rueda, proporcional a la velocidad. La oscilación pierde energía, que se convierte en calor. Por eso la amplitud, <i>Φ</i>, disminuye de forma exponencial. El coeficiente de amortiguamiento, <i>ξ</i>, mide lo deprisa que disminuye.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3.html
+<p>Una rueda de cobre puede girar alrededor de su eje y está unida a un muelle espiral. Al desviar la rueda de su posición de equilibrio, el muelle tira de ella hacia el equilibrio con un momento de fuerza proporcional al ángulo girado. Por eso, al soltarla, la rueda oscila.</p>
+<p>En esta parte, un motor mueve a un lado y a otro un extremo del muelle, con una frecuencia <i>Ω</i>, y un electroimán frena la rueda. Al principio el movimiento es irregular, pero al cabo de un rato la rueda oscila con la misma frecuencia que el motor y con una amplitud constante, <i>A</i>. Esa amplitud es máxima cuando <i>Ω</i> es casi igual a la frecuencia natural de la rueda, <i>ω</i><sub>0</sub>, porque entonces el motor empuja siempre a favor del movimiento. Es la resonancia.</p>
+</div>
+<!--/exp-->
 <h2>Fundamento</h2>
 <p class="pp pp1">El muelle tira de la rueda con un momento proporcional al ángulo girado. Si no hay rozamiento, la rueda oscila con un periodo <i>T</i><sub>0</sub> y una frecuencia natural</p>
 <div class="pp pp1"><div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}" aria-label="omega sub cero igual a dos pi partido por T sub cero"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div></div>
 <p class="pp pp2">Las corrientes de Foucault que crea el electroimán en el cobre frenan la rueda con un momento proporcional a su velocidad. En los extremos de la oscilación, la amplitud es</p>
 <div class="pp pp2"><div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}" aria-label="valor absoluto de fi de t igual a fi sub cero por e elevado a menos xi t">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div></div>
-<p class="pp pp2">donde <i>Φ</i><sub>0</sub> es la desviación inicial y <i>ξ</i>, el coeficiente de amortiguamiento. La razón entre dos amplitudes separadas un periodo <i>T</i> es siempre la misma, la razón de amortiguamiento:</p>
+<p class="pp pp2">donde <i>Φ</i><sub>0</sub> es la desviación inicial y <i>ξ</i>, el coeficiente de amortiguamiento. La razón entre dos amplitudes separadas un periodo <i>T</i> es siempre la misma. Es la razón de amortiguamiento,</p>
 <div class="pp pp2"><div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}" aria-label="K igual a fi de t partido por fi de t más T, igual a e elevado a xi T"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div></div>
 <p class="pp pp3">El motor fuerza la oscilación con una frecuencia <i>Ω</i>. Pasado el transitorio, la rueda oscila con esa frecuencia y con una amplitud constante</p>
 <div class="pp pp3"><div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}" aria-label="A igual a f sub cero partido por la raíz de omega sub cero al cuadrado menos omega mayúscula al cuadrado, todo al cuadrado, más cuatro xi al cuadrado omega mayúscula al cuadrado"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div></div>
 <p class="pp pp3">donde <i>f</i><sub>0</sub> es la amplitud del forzamiento, <i>ω</i><sub>0</sub>, la frecuencia natural y <i>ξ</i>, el coeficiente de amortiguamiento. La amplitud es máxima, y hay resonancia, cuando la frecuencia del motor vale</p>
 <div class="pp pp3"><div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}" aria-label="omega mayúscula sub r igual a la raíz de omega sub cero al cuadrado menos dos xi al cuadrado"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div></div>
 <h2>Qué hacer</h2>
-<p class="pp pp1">Con el freno en «0&nbsp;V», pon una «Desviación» y pulsa «Soltar»: el cronómetro arranca solo. Cuenta veinte oscilaciones, pulsa «Paro» y anota <i>t</i><sub>20</sub>. Hazlo cinco veces.</p>
+<p class="pp pp1">Con el freno en «0&nbsp;V», pon una «Desviación» y pulsa «Soltar», y el cronómetro arrancará solo. Cuenta veinte oscilaciones, pulsa «Paro» y anota <i>t</i><sub>20</sub>. Hazlo cinco veces.</p>
 <p class="pp pp1">Con la media, calcula <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 y <i>ω</i><sub>0</sub> con sus errores.</p>
 <p class="pp pp2">Elige la tensión del freno («4&nbsp;V», «6&nbsp;V» u «8&nbsp;V»), pon una «Desviación» de unas 15 divisiones, que es <i>Φ</i><sub>0</sub>, y pulsa «Soltar». Lee la amplitud <i>Φ</i> en cada extremo, a un lado y al otro, cada <i>T</i><sub>0</sub>/2, hasta 14<i>T</i><sub>0</sub>/2. «Parar en los extremos» detiene la imagen en cada uno.</p>
 <p class="pp pp2">Representa <i>Φ</i> frente a <i>t</i> para las tres tensiones. Para 4&nbsp;V, representa también ln&nbsp;<i>Φ</i> frente a <i>t</i>, ajusta la recta ln&nbsp;<i>Φ</i>&nbsp;=&nbsp;<i>at</i>&nbsp;+&nbsp;<i>b</i> y obtén <i>ξ</i>, <i>K</i> y ln&nbsp;<i>K</i> con sus errores.</p>
@@ -30,9 +48,7 @@
 <table class="pp pp2"><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Φ</i> ± <i>ε</i> (div)</th><th>ln&nbsp;<i>Φ</i> ± <i>ε</i></th></tr><tr><td>0</td><td></td><td></td></tr><tr><td><i>T</i><sub>0</sub>/2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>14<i>T</i><sub>0</sub>/2</td><td></td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>T<sub>f</sub></i> ± <i>ε</i> (s)</th><th><i>Ω</i> ± <i>ε</i> (rad/s)</th><th><i>Φ<sup>i</sup></i> ± <i>ε</i> (div)</th><th><i>Φ<sup>d</sup></i> ± <i>ε</i> (div)</th><th><i>Φ</i> ± <i>ε</i> (div)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p class="pp pp1">El error de <i>t</i><sub>20</sub> es mayor que la última cifra del cronómetro, 0,01&nbsp;s, porque se para a mano: compáralo con lo que cambian las cinco medidas.</p>
-<p class="pp pp2"><i>Φ</i> se lee en la escala del aro, con una raya cada 0,2 divisiones. El error de los tiempos sale del de <i>T</i><sub>0</sub>, medido en la parte 1.</p>
-<p class="pp pp3"><i>Φ<sup>i</sup></i> y <i>Φ<sup>d</sup></i> se leen en la escala del aro, con una raya cada 0,2 divisiones. El error de manejar el cronómetro a mano se reparte entre las diez vueltas.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p>La barra espaciadora también pone en marcha y para el cronómetro.</p>
@@ -42,19 +58,37 @@
 <p class="pp pp1">To measure the natural frequency <i>ω</i><sub>0</sub> of a Pohl pendulum, a copper wheel that oscillates attached to a spiral spring.</p>
 <p class="pp pp2">To measure the damping coefficient <i>ξ</i> of a Pohl pendulum, a wheel that oscillates and is slowed down by an electromagnet.</p>
 <p class="pp pp3">To measure the resonance curve of a Pohl pendulum, a wheel that oscillates driven by a motor.</p>
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>A copper wheel can turn about its axle and is joined to a spiral spring. When the wheel is moved away from its equilibrium position, the spring pulls it back towards equilibrium with a torque proportional to the angle turned. That is why the wheel oscillates when it is released.</p>
+<p>In this part, the wheel oscillates freely, in simple harmonic motion. The period of the oscillation, <i>T</i><sub>0</sub>, depends on the stiffness of the spring and on the moment of inertia of the wheel, but not on the initial deflection. The period gives the natural frequency, <i>ω</i><sub>0</sub>.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>A copper wheel can turn about its axle and is joined to a spiral spring. When the wheel is moved away from its equilibrium position, the spring pulls it back towards equilibrium with a torque proportional to the angle turned. That is why the wheel oscillates when it is released.</p>
+<p>In this part, an electromagnet creates a magnetic field at the rim of the wheel. The motion induces eddy currents in the copper, and the field exerts on them a force that brakes the wheel, proportional to the speed. The oscillation loses energy, which becomes heat. That is why the amplitude, <i>Φ</i>, decreases exponentially. The damping coefficient, <i>ξ</i>, measures how fast it decreases.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3_en.html
+<p>A copper wheel can turn about its axle and is joined to a spiral spring. When the wheel is moved away from its equilibrium position, the spring pulls it back towards equilibrium with a torque proportional to the angle turned. That is why the wheel oscillates when it is released.</p>
+<p>In this part, a motor moves one end of the spring to and fro, with a frequency <i>Ω</i>, and an electromagnet brakes the wheel. At first the motion is irregular, but after a while the wheel oscillates with the same frequency as the motor and with a constant amplitude, <i>A</i>. That amplitude is greatest when <i>Ω</i> is almost equal to the natural frequency of the wheel, <i>ω</i><sub>0</sub>, because then the motor always pushes in the direction of the motion. This is resonance.</p>
+</div>
+<!--/exp-->
 <h2>Theory</h2>
 <p class="pp pp1">The spring pulls on the wheel with a torque proportional to the angle turned. If there is no friction, the wheel oscillates with a period <i>T</i><sub>0</sub> and a natural frequency</p>
 <div class="pp pp1"><div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div></div>
 <p class="pp pp2">The eddy currents that the electromagnet creates in the copper slow the wheel down with a torque proportional to its speed. At the turning points of the oscillation, the amplitude is</p>
 <div class="pp pp2"><div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div></div>
-<p class="pp pp2">where <i>Φ</i><sub>0</sub> is the initial deflection and <i>ξ</i> is the damping coefficient. The ratio of two amplitudes one period <i>T</i> apart is always the same, the damping ratio:</p>
+<p class="pp pp2">where <i>Φ</i><sub>0</sub> is the initial deflection and <i>ξ</i> is the damping coefficient. The ratio of two amplitudes one period <i>T</i> apart is always the same. This is the damping ratio,</p>
 <div class="pp pp2"><div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div></div>
 <p class="pp pp3">The motor drives the oscillation with a frequency <i>Ω</i>. Once the transient is over, the wheel oscillates with that frequency and with a constant amplitude</p>
 <div class="pp pp3"><div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div></div>
 <p class="pp pp3">where <i>f</i><sub>0</sub> is the amplitude of the driving, <i>ω</i><sub>0</sub> is the natural frequency and <i>ξ</i> is the damping coefficient. The amplitude is greatest, and there is resonance, when the frequency of the motor is</p>
 <div class="pp pp3"><div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div></div>
 <h2>What to do</h2>
-<p class="pp pp1">With the brake at “0&nbsp;V”, set a “Deflection” and press “Release”: the stopwatch starts by itself. Count twenty oscillations, press “Stop” and write down <i>t</i><sub>20</sub>. Do it five times.</p>
+<p class="pp pp1">With the brake at “0&nbsp;V”, set a “Deflection” and press “Release”, and the stopwatch will start by itself. Count twenty oscillations, press “Stop” and write down <i>t</i><sub>20</sub>. Do it five times.</p>
 <p class="pp pp1">With the mean, work out <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 and <i>ω</i><sub>0</sub> with their errors.</p>
 <p class="pp pp2">Choose the voltage of the brake (“4&nbsp;V”, “6&nbsp;V” or “8&nbsp;V”), set a “Deflection” of about 15 divisions, which is <i>Φ</i><sub>0</sub>, and press “Release”. Read the amplitude <i>Φ</i> at each turning point, on one side and the other, every <i>T</i><sub>0</sub>/2, up to 14<i>T</i><sub>0</sub>/2. “Stop at the turning points” freezes the image at each one.</p>
 <p class="pp pp2">Plot <i>Φ</i> against <i>t</i> for the three voltages. For 4&nbsp;V, also plot ln&nbsp;<i>Φ</i> against <i>t</i>, fit the straight line ln&nbsp;<i>Φ</i>&nbsp;=&nbsp;<i>at</i>&nbsp;+&nbsp;<i>b</i> and obtain <i>ξ</i>, <i>K</i> and ln&nbsp;<i>K</i> with their errors.</p>
@@ -70,9 +104,7 @@
 <table class="pp pp2"><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>Φ</i> ± <i>ε</i> (div)</th><th>ln&nbsp;<i>Φ</i> ± <i>ε</i></th></tr><tr><td>0</td><td></td><td></td></tr><tr><td><i>T</i><sub>0</sub>/2</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>14<i>T</i><sub>0</sub>/2</td><td></td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>T<sub>f</sub></i> ± <i>ε</i> (s)</th><th><i>Ω</i> ± <i>ε</i> (rad/s)</th><th><i>Φ<sup>i</sup></i> ± <i>ε</i> (div)</th><th><i>Φ<sup>d</sup></i> ± <i>ε</i> (div)</th><th><i>Φ</i> ± <i>ε</i> (div)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="pp pp1">The error of <i>t</i><sub>20</sub> is larger than the last digit of the stopwatch, 0.01&nbsp;s, because it is stopped by hand: compare it with how much the five measurements vary.</p>
-<p class="pp pp2"><i>Φ</i> is read on the scale of the ring, with a mark every 0.2 divisions. The error of the times comes from that of <i>T</i><sub>0</sub>, measured in part 1.</p>
-<p class="pp pp3"><i>Φ<sup>i</sup></i> and <i>Φ<sup>d</sup></i> are read on the scale of the ring, with a mark every 0.2 divisions. The error of working the stopwatch by hand is shared among the ten turns.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p>The space bar also starts and stops the stopwatch.</p>

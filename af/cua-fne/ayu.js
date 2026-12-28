@@ -36,6 +36,6 @@ ayUni({uf:['Calienta el filamento del cátodo. Se deja en unos 10 V: con más, s
 {a:'Esquema del tubo',g:UNI.g,m:unX(0,0),L:[['sX',aB(-58,22,29,45.5,-2,4),'Electrones','Son los puntos azules: salen despacio del cátodo y van cada vez más deprisa hacia el ánodo.','En las franjas naranjas tienen ya la energía justa para excitar un átomo de neón: se la dejan, y vuelven a empezar casi parados.',{si:()=>!!AUGR.on,con:1}]]},
 ayAna(),
 ayPol(M1,'ma',{t:'Polímetro',md:()=>S.d,tag:'p0',d:'Mide la tensión de aceleración, <i>U</i><sub>A</sub>, entre el ánodo y el cátodo. En manual, con él se anotan las tensiones de los máximos y los mínimos.',c:'En rampa la tensión cambia 50 veces por segundo, y la lectura no sirve.',
- s:['Se usa en 200 V de continua, con un error de 0,1 V. Por debajo de 20 V se puede pasar a ese alcance, que aprecia 0,01 V.',ayUNO]}),
+ s:['Se usa en 200 V de continua. Por debajo de 20 V se puede pasar a ese alcance, que da una cifra más.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].g,Object.keys(T).map(n=>['c'+n+k,CBC[k][n],...T[n]])))
 ],{pan:{'Tensión de aceleración mínima':'um','Tensión de aceleración máxima':'ux','Tensión de caldeo':'uf','Tensión de la rejilla':'ug','Tensión de frenado':'ue','Osciloscopio':'osc','Tubo':'mir','Modo':'mb','V ':'ma'}})}

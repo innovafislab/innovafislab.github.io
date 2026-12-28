@@ -6,7 +6,7 @@ ayuda({R:{h1:'re1',h2:'re1',Vaso:'vas',Cronómetro:'cro'},AP:{
  tue:{n:'Tubería',sol:true,z:zHilo([[X0,YA,0],[XE,YA,0]],.0060,SC),d:'Es el tramo en el que se estudia el rozamiento. Como es horizontal y de sección constante, la velocidad del agua no cambia, y la energía que se pierde por rozamiento aparece como una bajada de presión.'},
  vas:{n:'Vaso',sol:true,z:zCil('y',.0700,.1450,.0525,0,0,VAS),d:'Recoge el agua que sale durante un tiempo <i>t</i> para medir el caudal, <i>Q</i> = <i>V</i>/<i>t</i>. Con el caudal se calcula la velocidad <i>u</i> del agua en la tubería. Tócalo para empezar a recoger agua.'},
  gri:{n:'Mando del grifo',p:[GR.K],d:'Regula el agua que entra en el depósito para que el nivel elegido no cambie mientras se mide. Aquí se ajusta solo.'},
- cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo <i>t</i> durante el que cae agua en el vaso, para calcular el caudal. Conviene que sea largo, para que el error al pulsar, de una o dos décimas de segundo, influya poco.'},
+ cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo <i>t</i> durante el que cae agua en el vaso, para calcular el caudal. Conviene que sea largo, para que el error al pulsar influya poco.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro interior <i>D</i> de la tubería, necesario para calcular la velocidad del agua, el número de Reynolds y el factor de fricción. Tócalo para medir.'},
  reg:{n:'Regla',p:[RGL],d:'Mide la distancia <i>L</i> entre el primer tubo vertical y el último, que es la longitud de tubería en la que se produce la pérdida de carga medida. Tócala para medir.'}},
 L:{...X,...ayCal({}),

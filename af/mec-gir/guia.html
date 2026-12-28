@@ -1,19 +1,32 @@
 <h2>Objetivo</h2>
 <p class="pp pp1">Medir el momento de inercia <i>I<sub>p</sub></i> de un giróscopo con una pesa que, al caer, hace girar su disco.</p>
 <p class="pp pp2">Medir el momento de inercia <i>I<sub>p</sub></i> de un giróscopo con la precesión que produce una pesa colgada de su eje.</p>
+<!--exp-->
+<h2>El experimento</h2>
+<div class="pp pp1">
+//@@FILE esq_p1.html
+<p>Una pesa, de masa <i>m</i>, cuelga de un hilo enrollado en un tambor de radio <i>r</i>, que gira junto con el disco del giróscopo. Al soltar la pesa, el hilo tira del tambor y hace girar el disco. El cronómetro mide el tiempo que tarda la pesa en caer una altura <i>h</i>, hasta el suelo.</p>
+<p>La energía potencial que pierde la pesa se reparte entre la energía cinética del giro del disco y la de la propia pesa. Cuanto mayor es el momento de inercia del disco, <i>I<sub>p</sub></i>, más energía se lleva el giro y más despacio cae la pesa. Por eso, midiendo el tiempo de caída con distintas alturas se obtiene <i>I<sub>p</sub></i>.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2.html
+<p>Un disco gira deprisa, con velocidad angular <i>ω</i><sub>R</sub>, en un extremo de un eje horizontal que se apoya en un pivote. Un contrapeso equilibra el eje. El momento angular del disco, <i>L</i>, tiene la dirección del eje.</p>
+<p>Al colgar una pesa, de masa <i>m</i>, a una distancia <i>r</i>* del pivote, su peso ejerce un momento de fuerza perpendicular a <i>L</i>. Ese momento no cambia el módulo de <i>L</i>, sino su dirección. Por eso el eje no se vuelca y gira despacio en horizontal, con velocidad angular <i>ω</i><sub>P</sub>. Es la precesión, más lenta cuanto mayor es el momento angular del disco. Midiendo el periodo del giro del disco y el de la precesión se obtiene el momento de inercia, <i>I<sub>p</sub></i>.</p>
+</div>
+<!--/exp-->
 <h2>Fundamento</h2>
 <p class="pp pp1">Una pesa de masa <i>m</i> cuelga de un hilo enrollado en el tambor del disco, de radio <i>r</i>. Parte del reposo y hace girar el disco al caer. El tiempo <i>t</i> que tarda en bajar una altura <i>h</i> cumple</p>
 <div class="pp pp1"><div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h" aria-label="t al cuadrado igual a dos I sub p más dos m r al cuadrado, partido por m g r al cuadrado, por h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div></div>
-<p class="pp pp2">Con el disco girando a una velocidad angular <i>ω<sub>R</sub></i>, una pesa de masa <i>m</i> colgada a una distancia <i>r</i>&#42; del pivote no vuelca el eje: lo hace dar vueltas despacio en horizontal. Es la precesión, de velocidad angular</p>
+<p class="pp pp2">Con el disco girando a una velocidad angular <i>ω<sub>R</sub></i>, una pesa de masa <i>m</i> colgada a una distancia <i>r</i>&#42; del pivote no vuelca el eje, sino que lo hace dar vueltas despacio en horizontal. Es la precesión, de velocidad angular</p>
 <div class="pp pp2"><div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}" aria-label="omega sub P igual a m g r asterisco partido por I sub p omega sub R"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div></div>
 <p class="pp pp2">Si <i>t<sub>R</sub></i> es el periodo de rotación del disco y <i>t<sub>P</sub></i>, el tiempo de una vuelta de precesión,</p>
 <div class="pp pp2"><div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P" aria-label="uno partido por t sub R igual a m g r asterisco partido por cuatro pi al cuadrado, por uno partido por I sub p, por t sub P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div></div>
 <h2>Qué hacer</h2>
 <p class="pp pp1"><b>Piezas.</b> Pulsa «Medir piezas». Mide el diámetro del disco con la regla («<i>R</i>») y, con el calibre, su anchura («<i>d</i>») y el diámetro del tambor («<i>r</i>»).</p>
-<p class="pp pp1"><b>Tiempo.</b> Elige la altura con «Altura <i>h</i>» y pulsa «Soltar»: el cronómetro se para cuando la pesa llega al suelo. Mide <i>t</i> tres veces con cada altura, para ocho alturas, y calcula la media <i>t̄</i>.</p>
+<p class="pp pp1"><b>Tiempo.</b> Elige la altura con «Altura <i>h</i>» y pulsa «Soltar». El cronómetro se para cuando la pesa llega al suelo. Mide <i>t</i> tres veces con cada altura, para ocho alturas, y calcula la media <i>t̄</i>.</p>
 <p class="pp pp1"><b>Resultado.</b> Representa <i>t̄</i>² frente a <i>h</i>, ajusta una recta y obtén <i>I<sub>p</sub></i> con su error.</p>
-<p class="pp pp2"><b>Distancia.</b> Pulsa «Medir <i>r</i>&#42;» y lee en la regla las dos posiciones, la ranura de la pesa y el pasador del pivote: <i>r</i>&#42; es la diferencia.</p>
-<p class="pp pp2"><b>Una medida.</b> El disco ya gira. Pulsa «Medir <i>t<sub>R</sub></i>» y anota <i>t</i><sub>R1</sub>. Pulsa «Colgar la pesa»: el cronómetro mide la primera vuelta, <i>t<sub>P</sub></i>. Pulsa «Parar» en cuanto acabe, y otra vez «Medir <i>t<sub>R</sub></i>», que da <i>t</i><sub>R2</sub>. Calcula la media de los dos periodos, <i>t̄</i><sub>R</sub>.</p>
+<p class="pp pp2"><b>Distancia.</b> Pulsa «Medir <i>r</i>&#42;» y lee en la regla las dos posiciones, la ranura de la pesa y el pasador del pivote. La distancia <i>r</i>&#42; es la diferencia.</p>
+<p class="pp pp2"><b>Una medida.</b> El disco ya gira. Pulsa «Medir <i>t<sub>R</sub></i>» y anota <i>t</i><sub>R1</sub>. Pulsa «Colgar la pesa», y el cronómetro medirá la primera vuelta, <i>t<sub>P</sub></i>. Pulsa «Parar» en cuanto la vuelta acabe, y otra vez «Medir <i>t<sub>R</sub></i>», que da <i>t</i><sub>R2</sub>. Calcula la media de los dos periodos, <i>t̄</i><sub>R</sub>.</p>
 <p class="pp pp2">Repítela hasta tener ocho valores, ahora con «Soltar el eje». El disco se frena poco a poco, y cada medida es con una rotación más lenta. «Tirar de la cuerda» empieza de nuevo.</p>
 <p class="pp pp2"><b>Resultado.</b> Representa <i>t̄</i><sub>R</sub><sup>−1</sup> frente a <i>t<sub>P</sub></i>, ajusta una recta y obtén <i>I<sub>p</sub></i> con su error. Compáralo con el de la parte 1.</p>
 <h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
@@ -22,9 +35,7 @@
 <table class="pp pp2"><tr><th><i>t</i><sub>R1</sub> ± <i>ε</i> (s)</th><th><i>t</i><sub>R2</sub> ± <i>ε</i> (s)</th><th><i>t̄</i><sub>R</sub> ± <i>ε</i> (s)</th><th><i>t̄</i><sub>R</sub><sup>−1</sup> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>t<sub>P</sub></i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p>Pesa con su portapesas, <i>m</i>&nbsp;=&nbsp;70,0&nbsp;±&nbsp;0,1&nbsp;g; <i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
-<p class="pp pp1"><i>h</i> y el diámetro del disco se leen en reglas con una raya por milímetro. El error de las medidas del calibre es 0,05&nbsp;mm, lo que aprecia el nonio.</p>
-<p class="pp pp1">El error de <i>t</i> es mayor que la última cifra del cronómetro, 0,01&nbsp;s, porque se maneja a mano: compáralo con lo que cambian las tres medidas.</p>
-<p class="pp pp2">El error de <i>t<sub>R</sub></i> es 0,001&nbsp;s, una unidad de la última cifra. El de <i>t<sub>P</sub></i> es mayor que la última cifra del cronómetro, 0,01&nbsp;s, porque se maneja a mano. <i>r</i>&#42; se lee en una regla con una raya por milímetro.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p>Con «×4» la imagen va más deprisa, pero el cronómetro marca el tiempo de verdad.</p>
@@ -33,19 +44,32 @@
 <h2>Aim</h2>
 <p class="pp pp1">To measure the moment of inertia <i>I<sub>p</sub></i> of a gyroscope with a weight that makes its disc turn as it falls.</p>
 <p class="pp pp2">To measure the moment of inertia <i>I<sub>p</sub></i> of a gyroscope with the precession caused by a weight hanging from its axle.</p>
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>A weight, of mass <i>m</i>, hangs from a thread wound around a drum of radius <i>r</i>, which turns together with the disc of the gyroscope. When the weight is released, the thread pulls the drum and makes the disc turn. The stopwatch measures the time the weight takes to fall a height <i>h</i>, to the floor.</p>
+<p>The potential energy lost by the weight is shared between the kinetic energy of the spin of the disc and that of the weight itself. The greater the moment of inertia of the disc, <i>I<sub>p</sub></i>, the more energy goes into the spin and the more slowly the weight falls. That is why measuring the time of fall with different heights gives <i>I<sub>p</sub></i>.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>A disc spins fast, with angular velocity <i>ω</i><sub>R</sub>, at one end of a horizontal axle that rests on a pivot. A counterweight balances the axle. The angular momentum of the disc, <i>L</i>, has the direction of the axle.</p>
+<p>When a weight, of mass <i>m</i>, is hung at a distance <i>r</i>* from the pivot, gravity exerts on it a torque perpendicular to <i>L</i>. That torque does not change the magnitude of <i>L</i>, but its direction. That is why the axle does not tip over and turns slowly in the horizontal plane, with angular velocity <i>ω</i><sub>P</sub>. This is precession, slower the greater the angular momentum of the disc. Measuring the period of the spin of the disc and that of the precession gives the moment of inertia, <i>I<sub>p</sub></i>.</p>
+</div>
+<!--/exp-->
 <h2>Theory</h2>
 <p class="pp pp1">A weight of mass <i>m</i> hangs from a thread wound on the drum of the disc, of radius <i>r</i>. It starts from rest and makes the disc turn as it falls. The time <i>t</i> it takes to go down a height <i>h</i> follows</p>
 <div class="pp pp1"><div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div></div>
-<p class="pp pp2">With the disc turning at an angular velocity <i>ω<sub>R</sub></i>, a weight of mass <i>m</i> hanging at a distance <i>r</i>&#42; from the pivot does not tip the axle over: it makes it go round slowly in the horizontal plane. This is precession, with an angular velocity</p>
+<p class="pp pp2">With the disc turning at an angular velocity <i>ω<sub>R</sub></i>, a weight of mass <i>m</i> hanging at a distance <i>r</i>&#42; from the pivot does not tip the axle over, but makes it go round slowly in the horizontal plane. This is precession, with an angular velocity</p>
 <div class="pp pp2"><div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div></div>
 <p class="pp pp2">If <i>t<sub>R</sub></i> is the period of rotation of the disc and <i>t<sub>P</sub></i> is the time of one turn of precession,</p>
 <div class="pp pp2"><div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div></div>
 <h2>What to do</h2>
 <p class="pp pp1"><b>Parts.</b> Press “Measure parts”. Measure the diameter of the disc with the ruler (“<i>R</i>”) and, with the caliper, its width (“<i>d</i>”) and the diameter of the drum (“<i>r</i>”).</p>
-<p class="pp pp1"><b>Time.</b> Choose the height with “Height <i>h</i>” and press “Release”: the stopwatch stops when the weight reaches the floor. Measure <i>t</i> three times with each height, for eight heights, and work out the mean <i>t̄</i>.</p>
+<p class="pp pp1"><b>Time.</b> Choose the height with “Height <i>h</i>” and press “Release”. The stopwatch stops when the weight reaches the floor. Measure <i>t</i> three times with each height, for eight heights, and work out the mean <i>t̄</i>.</p>
 <p class="pp pp1"><b>Result.</b> Plot <i>t̄</i>² against <i>h</i>, fit a straight line and obtain <i>I<sub>p</sub></i> with its error.</p>
-<p class="pp pp2"><b>Distance.</b> Press “Measure <i>r</i>&#42;” and read the two positions on the ruler, the slot of the weight and the pin of the pivot: <i>r</i>&#42; is the difference.</p>
-<p class="pp pp2"><b>One measurement.</b> The disc is already turning. Press “Measure <i>t<sub>R</sub></i>” and write down <i>t</i><sub>R1</sub>. Press “Hang the weight”: the stopwatch measures the first turn, <i>t<sub>P</sub></i>. Press “Stop” as soon as it ends, and “Measure <i>t<sub>R</sub></i>” again, which gives <i>t</i><sub>R2</sub>. Work out the mean of the two periods, <i>t̄</i><sub>R</sub>.</p>
+<p class="pp pp2"><b>Distance.</b> Press “Measure <i>r</i>&#42;” and read the two positions on the ruler, the slot of the weight and the pin of the pivot. The distance <i>r</i>&#42; is the difference.</p>
+<p class="pp pp2"><b>One measurement.</b> The disc is already turning. Press “Measure <i>t<sub>R</sub></i>” and write down <i>t</i><sub>R1</sub>. Press “Hang the weight”, and the stopwatch will measure the first turn, <i>t<sub>P</sub></i>. Press “Stop” as soon as the turn ends, and “Measure <i>t<sub>R</sub></i>” again, which gives <i>t</i><sub>R2</sub>. Work out the mean of the two periods, <i>t̄</i><sub>R</sub>.</p>
 <p class="pp pp2">Repeat it until you have eight values, now with “Release the axle”. The disc slows down little by little, and each measurement is with a slower rotation. “Pull the cord” starts again.</p>
 <p class="pp pp2"><b>Result.</b> Plot <i>t̄</i><sub>R</sub><sup>−1</sup> against <i>t<sub>P</sub></i>, fit a straight line and obtain <i>I<sub>p</sub></i> with its error. Compare it with that of part 1.</p>
 <h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
@@ -54,9 +78,7 @@
 <table class="pp pp2"><tr><th><i>t</i><sub>R1</sub> ± <i>ε</i> (s)</th><th><i>t</i><sub>R2</sub> ± <i>ε</i> (s)</th><th><i>t̄</i><sub>R</sub> ± <i>ε</i> (s)</th><th><i>t̄</i><sub>R</sub><sup>−1</sup> ± <i>ε</i> (s<sup>−1</sup>)</th><th><i>t<sub>P</sub></i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p>Weight with its holder, <i>m</i>&nbsp;=&nbsp;70.0&nbsp;±&nbsp;0.1&nbsp;g; <i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
-<p class="pp pp1"><i>h</i> and the diameter of the disc are read on rulers with a mark every millimetre. The error of the caliper measurements is 0.05&nbsp;mm, what the vernier resolves.</p>
-<p class="pp pp1">The error of <i>t</i> is larger than the last digit of the stopwatch, 0.01&nbsp;s, because it is worked by hand: compare it with how much the three measurements vary.</p>
-<p class="pp pp2">The error of <i>t<sub>R</sub></i> is 0.001&nbsp;s, one unit of the last digit. That of <i>t<sub>P</sub></i> is larger than the last digit of the stopwatch, 0.01&nbsp;s, because it is worked by hand. <i>r</i>&#42; is read on a ruler with a mark every millimetre.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p>With “×4” the image goes faster, but the stopwatch shows the true time.</p>

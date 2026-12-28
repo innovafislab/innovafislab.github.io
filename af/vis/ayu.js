@@ -5,7 +5,7 @@ ayuda({R:{Altura:'dec',Probeta:'prb',Cronómetro:'cro'},AP:{
  tuf:{n:'Tubo fino',sol:true,z:zHilo([[0,0,0],[TL,0,0]],.0036,TUB),d:'Es donde se mide el efecto de la viscosidad. Como es muy estrecho, el rozamiento interno del agua la frena mucho. Su longitud <i>l</i> y su radio <i>r</i> intervienen en la ley de Hagen-Poiseuille. Tócalo para medir <i>l</i>.'},
  prb:{n:'Probeta',sol:true,z:[zCil('y',0,.0100,.0270,0,0,PRG),zCil('y',.0100,.1500,.0110,0,0,PRG)],d:'Recoge el agua que sale del tubo fino para medir el caudal, <i>Q</i> = <i>V</i>/<i>t</i>. El volumen <i>V</i> se lee en el punto más bajo de la superficie del agua, con una raya cada 0,5 mL.'},
  gri:{n:'Mando del grifo',p:[GR.K],d:'Sirve para subir el nivel del agua hasta la altura <i>h</i> de cada medida. Se cierra antes de recoger el agua, para que la presión no cambie mientras se mide el caudal.'},
- cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo <i>t</i> durante el que cae agua en la probeta, para calcular el caudal. Conviene que sea largo, para que el error al pulsar, de una o dos décimas de segundo, influya poco.'},
+ cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo <i>t</i> durante el que cae agua en la probeta, para calcular el caudal. Conviene que sea largo, para que el error al pulsar influya poco.'},
  reg:{n:'Regla',p:[RGL],d:'Mide la longitud <i>l</i> del tubo fino, que interviene en la ley de Hagen-Poiseuille. Para medirlo, el tubo se saca de su sitio y se coloca junto a la regla.'}},
 L:{...X,
  dec:{a:'dep',sol:true,z:AYT.cinta(TX,RO,YO,.430,.0092),t:'Cinta graduada',d:'Sirve para leer la altura <i>h</i> del agua, con la que se calcula la diferencia de presión entre los extremos del tubo fino. El cero está en el eje del tubo.'},

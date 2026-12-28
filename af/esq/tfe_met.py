@@ -1,4 +1,4 @@
-# Capacidad calorífica de los metales: el calefactor dentro del cilindro y la temperatura de cada metal
+# Capacidad calorífica de los metales: el calefactor dentro del cilindro y los átomos que hay en un kilogramo de cada metal
 from esq import *
 CAR='tfe-metales'
 def d(en):
@@ -10,12 +10,11 @@ def d(en):
     o+=D('M54 66C74 66 68 34 %d 34V42'%(X-10),RO,1.7)
     for y in (76,92,108):o+=F(X-14,y,X-26,y,RO,1.4,5)+F(X-6,y,X+5,y,RO,1.4,5)
     o+=T(X,152,t('calefactor','heater'),RO,13)
-    # las dos rectas
-    x,y=196,130;w=126;o+=F(x,y,x+w+12,y,None,1.6,7)+F(x,y,x,24,None,1.6,7)+T(x+w+8,y+17,'_t_',None,14)+T(x-7,34,'_T_',None,14,'end')
-    for k,c in ((.86,GR),(.60,NA)):
-        o+=P([(x,y-14),(x+w*.86,y-14-w*.86*k)],c,2.6)
-    o+=T(x+w*.52,y-14-w*.52*.86-12,t('aluminio','aluminium'),GR,13,'end')+T(x+w*.60,y-14-w*.60*.60+20,t('cobre','copper'),NA,13,'start')
-    return svg(344,160,o,t('Un calefactor metido en un cilindro de metal lo calienta y un termómetro mide su temperatura. A la derecha, la temperatura sube en línea recta con el tiempo, más deprisa en el de aluminio que en el de cobre.','A heater inside a metal cylinder heats it and a thermometer measures its temperature. On the right, the temperature rises in a straight line with time, faster in the aluminium one than in the copper one.'))
+    # los átomos que hay en un kilogramo de cada metal
+    for x,n,m,g,r,c,q in ((178,6,6,12,3.9,GR,t('aluminio','aluminium')),(271,4,4,15,5.6,NA,t('cobre','copper'))):
+        W,H=n*g+6,m*g+6;o+=R(x,118-H,W,H,None,1.5,'none',3)+''.join(Bc(x+3+g*(i+.5),118-3-g*(k+.5),r,c,.9) for i in range(n) for k in range(m) if not(n==6 and k==5 and i>3) )+T(x+W/2,136,q,c if c!=GR else None,13)
+    o+=T(258,24,t('átomos en 1 kg','atoms in 1 kg'),None,13)
+    return svg(344,160,o,t('Un calefactor metido en un cilindro de metal lo calienta y un termómetro mide su temperatura. A la derecha, un kilogramo de aluminio tiene más átomos que un kilogramo de cobre.','A heater inside a metal cylinder heats it and a thermometer measures its temperature. On the right, one kilogram of aluminium has more atoms than one kilogram of copper.'))
 DIB={'':d}
 EXP=[('','',['Un calefactor, metido en un cilindro de metal, lo calienta con una potencia constante. La temperatura del cilindro, <i>T</i>, sube casi en línea recta con el tiempo, más despacio cuanto mayores son su masa y su calor específico, <i>c</i>. El calor específico es el calor que necesita un kilogramo de metal para calentarse un grado.',
   'La práctica se hace con un cilindro de aluminio y otro de cobre. A temperatura ambiente, los átomos de casi todos los sólidos almacenan la misma energía, según la ley de Dulong y Petit. Los átomos de aluminio son más ligeros, así que un kilogramo tiene más átomos y necesita más calor. Por eso el calor específico del aluminio es mayor que el del cobre.'],

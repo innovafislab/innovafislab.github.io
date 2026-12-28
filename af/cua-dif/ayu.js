@@ -34,7 +34,7 @@ AYU=ayuda([
  ['bG',aB(13,29,-65.6,-51,-155,-98),...ayTN('Borne de la rejilla, G7','Grid socket, G7','Lleva la tensión a la rejilla, en los tubos que la tienen. Este no la tiene.','Takes the voltage to the grid, in tubes that have one. This one does not.',0)]]},
 {a:'Fuente de alta tensión',g:FUE.g,m:FR,L:[
  ['fue',aB(-124,124,-24,96,-226,24),'Fuente de alta tensión','Da la tensión <i>U</i><sub>A</sub> que acelera los electrones, de 0 a 5 kV, y los 6,3 V que calientan el filamento.','Da muy poca corriente, como mucho 2 mA. Aun así, en el laboratorio los cables se ponen y se quitan con la fuente apagada.',{gen:1,de:()=>[FUE.B,FUE.k.B]}],
- ['fD',aB(-24.5,22.5,47,74,-2,5),'Pantalla de la fuente','Aquí se lee <i>U</i><sub>A</sub>, en kilovoltios. Aprecia 0,01 kV, y ese es su error.','¿Qué energía gana un electrón con 1 kV? 1000 eV: de ahí viene el electronvoltio.',{v:kv}],
+ ['fD',aB(-24.5,22.5,47,74,-2,5),'Pantalla de la fuente','Aquí se lee <i>U</i><sub>A</sub>, en kilovoltios.','¿Qué energía gana un electrón con 1 kV? 1000 eV: de ahí viene el electronvoltio.',{v:kv}],
  ['kv',aC(EB.K[0],EB.K[1],21,-1,22),'Mando de la alta tensión','Fija <i>U</i><sub>A</sub>. Con cada valor de la tabla se miden los diámetros de los dos anillos.','¿Qué les pasa a los anillos al girarlo? Con más tensión los electrones van más deprisa, y su longitud de onda es más corta.',{k:'kv',de:()=>FUE.k.B,v:kv}],
  ['fF',aB(-19,17,21.5,39,-1,62),'Salida de 6,3 V','Calienta el filamento del tubo.','Es alterna: da igual qué cable va en cada borne.'],
  ['fT',aB(27.5,43.5,21.5,39,-1,62),'Toma de tierra','Unida al polo negativo, deja a cero voltios el cátodo y el filamento. Así solo hay alta tensión en el lado del ánodo.',''],

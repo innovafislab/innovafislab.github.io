@@ -46,6 +46,6 @@ ayFin(FUE,'fu',{k:{v:'kv',a:'ka'},u:()=>S.u,i:()=>S.i,d:'Alimenta la lámpara, c
 ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>S.d1,tag:'pa',d:'Mide la salida del amplificador, que da la corriente de la célula: 1 V son 10 nA. Hay que llevarlo a 0 con el reóstato.',c:'Cuando marca 0, ya no llega ningún electrón al ánodo, y la tensión del otro polímetro es <i>U</i><sub>0</sub>.',
  s:['Se usa en tensión continua, en el alcance de 20 V.','Si solo aparece un 1 a la izquierda, la lectura no cabe: se arregla subiendo <i>U</i>.']}),
 ayPol(M2,'mb',{a:'Polímetro «Tensión U»',t:'Polímetro «Tensión U»',md:()=>S.d2,tag:'pb',d:'Mide la tensión <i>U</i> entre el cátodo y el ánodo. Cuando el otro polímetro marca 0, lo que se lee aquí es <i>U</i><sub>0</sub>, que va a la tabla.',c:'',
- s:['Se usa en el alcance de 2 V de continua. Aprecia 0,001 V, y ese es el error de <i>U</i><sub>0</sub>.',ayUNO]}),
+ s:['Se usa en el alcance de 2 V de continua.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].g,Object.keys(T).map(n=>['c'+n+k,CBC[k][n],...T[n]])))
 ],{pan:{'Cursor del reóstato':'rhC','Cero del amplificador':'amZ','Tapar la célula':'shu','Destapar la célula':'shu','366':'fi0','405':'fi1','436':'fi2','546':'fi3','578':'fi4'}})}

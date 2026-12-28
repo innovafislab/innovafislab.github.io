@@ -34,7 +34,7 @@ ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Entre los bordes de la hoja solo hay uno
 /* ----- polímetros ----- */
 ayPol(AP,L,MIP,{n:'Polímetro naranja',d:'Mide '+I+', la corriente que recorre la hoja. En la primera serie se anota en cada medida; en la segunda sirve para comprobar que sigue en 10 A.'},
  {sel:{d:'Va en A⎓, corriente continua, en el alcance de 10 A. Con más corriente se fundiría su fusible.'}});
-ayPol(AP,L,MUV,{n:'Polímetro azul',d:'Mide '+U+', la tensión a la salida del amplificador, que es 10<sup>5</sup> veces la tensión Hall. La última cifra no se queda quieta: se anota el valor central, y lo que se aparta de él es el error.'},
+ayPol(AP,L,MUV,{n:'Polímetro azul',d:'Mide '+U+', la tensión a la salida del amplificador, que es 10<sup>5</sup> veces la tensión Hall. La última cifra no se queda quieta. Se anota el valor central y entre qué valores se mueve.'},
  {sel:{d:'Va en V⎓, tensión continua, en el alcance de 2 V, porque '+U+' es de décimas de voltio.'}});
 /* ----- cables ----- */
 AP.cab={n:'Cables'};

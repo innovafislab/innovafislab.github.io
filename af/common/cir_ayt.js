@@ -26,11 +26,11 @@ function ayFue(O,A,T){AYP.src=Object.assign({gr:1,n:'Fuente de alimentación',t:
   ti:{r:ayR(m(FF.t[0]),m(FF.t[1]),9.2,4),de:AYG('f.ti',0)},led:{r:ayR(cx,cy+31.1,3.6,4),de:AYG('f.led')},red:{b:AYRED,de:AYG('f.sw')}},T)}
 /* ----- un polímetro. a: su clave ----- */
 const AYPON=[-38,126.4,-.5,-26,133.2,4]; // su tecla de encendido
-const ayEr=O=>{const s=O.L.s;if(!s||s==='off')return '';const [,c,dp,,un]=s.split('|'),n=+dp<0?0:3-dp;return c.trim()==='1'&&+dp<0&&c[0]==='1'?'':'± '+Math.pow(10,-n).toFixed(n).replace('.',',')+' '+un}; // el error de la lectura: una unidad de su última cifra
-// lo que se dice de su pantalla: con una lectura, d y el error; si solo queda el 1 de la izquierda, f
-const ayLcd=(O,d,f)=>({i:()=>ayEr(O)||!O.L.s||O.L.s==='off'?0:1,d:[d+' Su error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',f]}),AYNO='En la pantalla solo queda un 1 a la izquierda: la medida no cabe en este alcance, y hay que girar el selector a uno mayor.';
+const ayCabe=O=>{const s=O.L.s;if(!s||s==='off')return false;const [,c,dp]=s.split('|');return !(c.trim()==='1'&&+dp<0&&c[0]==='1')}; // si la lectura cabe en el alcance (si no, solo queda el 1 de la izquierda)
+// lo que se dice de su pantalla: con una lectura, d; si no cabe, f. El error de la lectura no se dice: lo decide el alumno
+const ayLcd=(O,d,f)=>({i:()=>ayCabe(O)||!O.L.s||O.L.s==='off'?0:1,d:[d,f]}),AYNO='En la pantalla solo queda un 1 a la izquierda: la medida no cabe en este alcance, y hay que girar el selector a uno mayor.';
 function ayPol(a,O,A,T){AYP[a]=Object.assign({gr:1,m:()=>O.M,B:()=>[O.g]},ayTx(A));const J=PO.J,ys=PO.ys*1000,bo=(j,t)=>({b:ayC(J[j]*1000,ys,17,17,O.cl[j]?30:3),t}),L={
-  lcd:{b:ayC(0,152.6,74,39.2,1),v:()=>ayEr(O),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
+  lcd:{b:ayC(0,152.6,74,39.2,1),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
   b10:Object.assign(bo('10A','Borne de 10 A'),{de:AYG('p.10A',0)}),bmA:Object.assign(bo('mA','Borne mA'),{de:AYG('p.mA',0)}),bC:Object.assign(bo('COM','Borne COM'),{de:AYG('p.COM')}),bV:Object.assign(bo('V','Borne de tensiones y resistencias'),{de:AYG('p.V',0)}),on:{b:AYPON,de:AYG('p.on')}},fn=(podP(O.pos)||{}).fn;
  // los sectores del selector: cada función, con los alcances que tiene
  const g={};for(const q of POD)(g[q.fn]=g[q.fn]||[]).push(q);for(const f in g){const A=g[f],e=POD.st*.52*DEG;L['s'+f]={s:[PO.cx*1000,PO.cy*1000,16.8,35.6,A[0].an*DEG-e,A[A.length-1].an*DEG+e],de:AYG('p.'+f,f===fn?1:0)}}

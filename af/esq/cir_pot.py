@@ -5,10 +5,11 @@ def d(en):
     t=lambda a,b:b if en else a;o=''
     o+=R(6,18,96,128,GR,1.3,'none',6)+P([(28,80),(28,40),(46,40)])+RE(64,40,'')+P([(82,40),(148,40),(148,68)])+PI(28,85)+P([(28,93),(28,128),(148,128),(148,104)])+RE(148,86,'_R_~{e}',1,NA)+T(163,107,t('carga','load'),NA,13,'start')+T(64,62,'_R_~{th}',None,13)+T(46,92,'_V_~{th}',None,13,'start')
     o+=ND(116,40)+ND(116,128)+T(116,32,'A',None,12.5)+T(116,144,'B',None,12.5)+T(54,162,t('el circuito','the circuit'),None,13)
-    x,y=206,136;w=124;o+=F(x,y,x+w,y,None,1.6,7)+F(x,y,x,20,None,1.6,7)+T(x+w-2,y+17,'_R_~{e}',NA,13)+T(x-6,28,'_P_~{s}',None,13,'end')
-    g=lambda u:4*10**u/(1+10**u)**2
-    o+=P([(x+6+i*1.02,y-6-82*g(-1.05+2.1*i/104)) for i in range(0,105,2)],AZ,2.4);xm=x+6+52*1.02;o+=L(xm,y-88,xm,y,NA,1.2,'3 3')+Bc(xm,y-88,3.6,NA)+T(xm,y+17,'_R_~{th}',NA,13)+T(xm,y-97,t('máxima','maximum'),NA,13)
-    return svg(344,168,o,t('Un circuito, equivalente a una fuente con una resistencia Rth, con otra resistencia Re conectada entre A y B. A la derecha, la potencia que recibe Re según su valor: es máxima cuando vale Rth.','A circuit, equivalent to a source with a resistance Rth, with another resistor Re connected between A and B. On the right, the power received by Re depending on its value: it is maximum when it equals Rth.'))
+    # con una carga muy pequeña o muy grande, la tensión o la corriente es casi nula, y la potencia también
+    for y,n,a,b in ((24,t('_R_~{e} muy pequeña','very small _R_~{e}'),100,10),(104,t('_R_~{e} muy grande','very large _R_~{e}'),10,100)):
+        o+=T(218,y,n,NA,13,'start')
+        for i,(q,l,c) in enumerate((('_I_',a,AZ),('_V_',b,RO),('_P_~{s}',a*b/100,NA))):Y=y+12+i*16;o+=T(234,Y+9,q,None,13,'end')+B(240,Y,l,9,c,1.5,.9)
+    return svg(344,168,o,t('Un circuito, equivalente a una fuente con una resistencia Rth, con otra resistencia Re conectada entre A y B. A la derecha, con Re muy pequeña la corriente es grande y la tensión casi nula, y con Re muy grande, al revés. En los dos casos la potencia es pequeña.','A circuit, equivalent to a source with a resistance Rth, with another resistor Re connected between A and B. On the right, with a very small Re the current is large and the voltage almost zero, and with a very large Re, the other way round. In both cases the power is small.'))
 DIB={'':d}
 EXP=[('','',['Un circuito de fuentes y resistencias alimenta una resistencia de carga, <i>R</i><sub>e</sub>. Según el teorema de Thévenin, para la carga todo el circuito equivale a una fuente, <i>V</i><sub>th</sub>, en serie con una resistencia, <i>R</i><sub>th</sub>. En la práctica se cambia <i>R</i><sub>e</sub> y se mide la potencia que recibe la carga, <i>P</i><sub>s</sub>, que es el producto de su tensión y su corriente.',
   'Si <i>R</i><sub>e</sub> es muy pequeña, la tensión de la carga es casi nula. Si <i>R</i><sub>e</sub> es muy grande, la corriente es casi nula. En los dos casos la carga apenas recibe potencia, y entre ellos hay un máximo, que se alcanza cuando <i>R</i><sub>e</sub> es igual a <i>R</i><sub>th</sub>.'],

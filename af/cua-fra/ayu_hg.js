@@ -52,6 +52,6 @@ return ayuda([
 ayUni(),
 osc,
 ayPol(M1,'ma',{t:'Polímetro',md:()=>S.d,tag:'p0',d:'Mide la tensión de aceleración, <i>U</i><sub>A</sub>, entre la rejilla y el cátodo. En manual, con él se anotan las tensiones de los máximos y los mínimos.',c:'En rampa la tensión cambia 50 veces por segundo, y la lectura no sirve.',
- s:['Se usa en 200 V de continua, con un error de 0,1 V. Por debajo de 20 V se puede pasar a ese alcance, que aprecia 0,01 V.',ayUNO]}),
+ s:['Se usa en 200 V de continua. Por debajo de 20 V se puede pasar a ese alcance, que da una cifra más.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].g,Object.keys(T).map(n=>['c'+n+k,CBC[k][n],...T[n]])))
 ],{pan:{'Tensión de aceleración mínima':'um','Tensión de aceleración máxima':'ux','Tensión de caldeo':'uf','Tensión de frenado':'ue','Temperatura de la estufa':'tem','Osciloscopio':'osc','Modo':'mb','V ':'ma'}})};

@@ -12,7 +12,7 @@ AYU=ayuda([
  ['cal',aB(-26,26,-42,-10,-4,-1.2),'Calentador','Sube la temperatura de la muestra, desde la del laboratorio hasta 170 °C.','Es una pista de cobre en zigzag, justo detrás del cristal, que se calienta al pasar la corriente.',{n:36}]]},
 {a:'Módulo de medida',g:MOD,m:MX(0,0,MD/2),L:[
  ['mod',aB(-82,82,-54,54,-90,45),'Módulo de medida','Hace pasar la corriente <i>I</i> por la muestra, la calienta y mide su temperatura.','El hueco de abajo es para meter la placa entre los polos de un imán, en la práctica del efecto Hall.',{gen:1,de:()=>[MOB,KNI.B,KNU.B]}],
- ['mdd',aB(-77.5,-51,12,26.5,-2,3),'Pantalla del módulo','Aquí se leen dos de los datos de la tabla: la corriente <i>I</i>, en mA, y la temperatura <i>T</i>, en °C.','No tiene decimales: el error de cada una es de una unidad, 1 mA y 1 °C.',{v:()=>S.on?S.t?gr():mA():'apagada'}],
+ ['mdd',aB(-77.5,-51,12,26.5,-2,3),'Pantalla del módulo','Aquí se leen dos de los datos de la tabla: la corriente <i>I</i>, en mA, y la temperatura <i>T</i>, en °C.','Las dos se leen sin decimales.',{v:()=>S.on?S.t?gr():mA():'apagada'}],
  ['kip',aC(-58,-9.5,14,-1,20),'Mando de la corriente, <i>I</i><sub>p</sub>','Fija la corriente que atraviesa la muestra. Se pone en 5 mA y se comprueba en cada medida.','¿Por qué siempre la misma? Así, si la tensión cambia, es porque ha cambiado la conductividad del germanio.',{k:'kip',de:()=>KNI.B,v:mA}],
  ['kuc',aC(58,-9.5,14,-1,20),'Compensación, <i>U</i><sub>H</sub> comp.',ayNO,'Es para la del efecto Hall.',{k:'kuc',de:()=>KNU.B}],
  ['pdb',aC(58,19.5,7,-6,12),'Pulsador de la pantalla','Cambia lo que enseña la pantalla: la corriente, para ajustarla a 5 mA, o la temperatura, para medir. Hace lo mismo que «Ver mA» y «Ver °C».','',{k:'pdb'}],

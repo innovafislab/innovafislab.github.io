@@ -1,21 +1,21 @@
-# Gradiente térmico vertical: la temperatura del aire en los niveles de presión
+# Gradiente térmico vertical: el aire que sube desde el suelo caliente, por los niveles de presión, se expande y se enfría
 from esq import *
 CAR='met-ear'
 def d(en):
-    t=lambda a,b:b if en else a;o='';x,y,w,k=96,150,214,11.6
-    P_=((1000,.11,17),(850,1.46,9),(700,3.01,-1),(500,5.57,-16),(250,10.5,-50))
-    tx=lambda T_:x+34+(T_+52)*2.35
-    # el suelo y los niveles
-    o+=B(x-4,y,w+22,6,VE,1,.6)+F(x,y,x,8,None,1.6,7)+T(x+9,17,'_z_',None,14,'start')
-    for p,z,T_ in P_:
-        Y=y-z*k-1;o+=L(x,Y,x+w,Y,GR,1,'4 4')+T(x-8,Y+4 if p!=1000 else Y+3,'%d hPa'%p,None,12,'end')
-    a,b=(20-(-48))/10.5,0
-    o+=L(tx(19),y,tx(19-6.55*11.0),y-11.0*k,NA,2.2)+''.join(Bc(tx(T_),y-z*k-1,4,AZ) for p,z,T_ in P_)
-    # la pendiente
-    z1,z2=6.4,8.6;T1,T2=19-6.55*z1,19-6.55*z2;o+=L(tx(T1),y-z1*k,tx(T1),y-z2*k,None,1.4)+L(tx(T1),y-z2*k,tx(T2),y-z2*k,None,1.4)
-    o+=T(tx(T1)+7,y-(z1+z2)/2*k+5,'Γ',None,16,'start')
-    o+=T(x+w/2+30,y+22,t('temperatura','temperature'),AZ,13)+F(x+w/2+76,y+18,x+w/2+108,y+18,AZ,1.6,7)
-    return svg(344,178,o,t('Temperatura del aire en cinco niveles de presión, de 1000 hPa junto al suelo a 250 hPa. Los puntos se alinean en una recta que baja con la altura z. Su pendiente es el gradiente gamma.','Air temperature at five pressure levels, from 1000 hPa near the ground to 250 hPa. The points line up along a straight line that decreases with height z. Its slope is the lapse rate gamma.'))
+    t=lambda a,b:b if en else a;o='';x,y,w,k=84,152,236,12
+    o+=B(x-4,y,w+16,6,VE,1,.6)+F(x,y,x,10,None,1.6,7)+T(x+9,19,'_z_',None,14,'start')
+    for p,z in ((1000,.11),(850,1.46),(700,3.01),(500,5.57),(250,10.5)):
+        Y=y-z*k-1;o+=L(x,Y,x+w-(44 if p==250 else 0),Y,GR,1,'4 4')+T(x-8,Y+4 if p!=1000 else Y+3,'%d hPa'%p,None,12,'end')
+    # el Sol calienta el suelo
+    sx,sy=318,24;o+=Bc(sx,sy,9,AM)+''.join(L(sx+13*math.cos(a),sy+13*math.sin(a),sx+18*math.cos(a),sy+18*math.sin(a),AM,1.8) for a in [i*math.pi/4 for i in range(8)])
+    for q in (0,18):o+=F(316-q,50,308-q,y-5,AM,1.9,7)
+    # el aire sube, se expande y se enfría
+    X=150
+    for r,z,c in ((10,1.05,RO),(15.5,4.1,'#a06a86'),(22,8.3,AZ)):o+=C(X,y-z*k,r,c,1.9,c.replace('#','#')+'33')
+    o+=F(X,y-2.25*k,X,y-2.72*k,None,1.9,7)+F(X,y-5.65*k,X,y-6.25*k,None,1.9,7)
+    o+=T(X+30,y-8.3*k+4,t('más frío','colder'),AZ,13,'start')+T(X+30,y-4.1*k+4,t('se expande','it expands'),None,13,'start')+T(X+30,y-1.05*k+5,t('más caliente','warmer'),RO,13,'start')
+    o+=T(x+w/2+6,y+23,t('_T_ baja Γ grados por kilómetro','_T_ drops Γ degrees per kilometre'),None,13)
+    return svg(344,180,o,t('El Sol calienta el suelo, y el aire que está en contacto con él sube. Al subir por los niveles de presión, de 1000 a 250 hPa, el aire se expande y se enfría. La temperatura baja gamma grados en cada kilómetro.','The Sun heats the ground, and the air in contact with it rises. As it rises through the pressure levels, from 1000 to 250 hPa, the air expands and cools down. The temperature drops gamma degrees per kilometre.'))
 DIB={'':d}
 EXP=[('','',['El Sol calienta el suelo, y el suelo calienta el aire que está en contacto con él. Cuando ese aire sube, la presión disminuye, y el aire se expande y se enfría. Por eso, en la troposfera, la temperatura suele disminuir con la altura, <i>z</i>. El número de grados que baja la temperatura por kilómetro es el gradiente térmico vertical, <i>Γ</i>.',
   'En la práctica se consulta un modelo meteorológico, que da la temperatura del aire en varios niveles de presión, desde 1000&nbsp;hPa, junto al suelo, hasta 250&nbsp;hPa, a unos 10&nbsp;km. Con esas temperaturas se obtiene <i>Γ</i>, que indica si el aire que empieza a subir seguirá subiendo o volverá a bajar.'],

@@ -3,10 +3,10 @@
 {const V=ayV,VG=V('V','g'),VR=V('V','R'),Z=V('Z','eq'),D1='Δ'+V('V',1),D2='Δ'+V('V',2),DT='Δ<i>t</i>',R='<i>R</i>',L='<i>L</i>',pp=()=>S.p; // pp: 0, los dos componentes en el circuito; 1, la resistencia en el polímetro; 2, la bobina
 ayOsc(OS,()=>S.o,{i:()=>S.p?1:0,d:['Muestra a la vez dos tensiones: en amarillo, la del generador, '+VG+'; en azul, la de la resistencia, '+VR+', que está en fase con la corriente. Con sus amplitudes se calcula el módulo de '+Z+', y con el retraso de la azul, el argumento.','Ahora falta un componente y el circuito está abierto: lo que dibuja no es la medida. Al volver a «Circuito» muestra la tensión del generador, '+VG+', y la de la resistencia, '+VR+'.']},{
  pan:'Aquí se ve el efecto de la bobina: la onda azul, que está en fase con la corriente, va retrasada respecto a la amarilla. Arriba, a la derecha, está la frecuencia <i>f</i> que hay que anotar.',
- v0:'Elige cuántos voltios vale cada cuadro para la onda amarilla, '+VG+'. Conviene que ocupe casi toda la altura sin salirse, porque el error de '+D1+' es esta escala dividida entre 25.',
- v1:'Elige cuántos voltios vale cada cuadro para la onda azul, '+VR+'. Es más baja que la amarilla y admite una escala que la agrande más. El error de '+D2+' es esta escala dividida entre 25.',
+ v0:'Elige cuántos voltios vale cada cuadro para la onda amarilla, '+VG+'. Conviene que ocupe casi toda la altura sin salirse, para medirla mejor.',
+ v1:'Elige cuántos voltios vale cada cuadro para la onda azul, '+VR+'. Es más baja que la amarilla y admite una escala que la agrande más.',
  'y0 y1':['Posiciones verticales','Suben y bajan cada onda. Para medir '+DT+' las dos tienen que estar centradas en el eje: si no, los cruces con él no son los pasos por cero voltios. Al pulsarlas, vuelven al centro.'],
- hs:'Elige cuánto tiempo vale cada cuadro. Con poco más de un periodo en la pantalla, '+DT+' ocupa más cuadros y pesa menos su error, que es esta escala dividida entre 50.',
+ hs:'Elige cuánto tiempo vale cada cuadro. Con poco más de un periodo en la pantalla, '+DT+' ocupa más cuadros y se mide mejor.',
  'hp hor':'Corre las dos ondas a la vez hacia los lados. El retraso entre ellas no cambia: solo sirve para ver mejor los dos cruces que se miden.',
  tl:'Mantiene quieta la imagen: el osciloscopio empieza a dibujar cada vez que la onda del generador cruza este nivel, y todos los dibujos coinciden. Con las ondas quietas se puede medir el retraso entre ellas.',
  'm cur':['Cursores','Miden lo que va a la tabla. Dos líneas horizontales, en las dos crestas de una onda, dan '+D1+' o '+D2+'. Dos verticales, donde cada onda cruza el eje al subir, dan '+DT+'.'],
