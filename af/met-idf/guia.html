@@ -1,30 +1,22 @@
 <h2>Objetivo</h2>
-<p>Interpretar unas curvas de intensidad, duración y frecuencia de la lluvia (curvas IDF) y obtener los parámetros de una de ellas midiendo la lluvia de varios episodios.</p>
+<p>Interpretar unas curvas de intensidad, duración y frecuencia de la lluvia (curvas IDF) y obtener los parámetros de una de ellas.</p>
 <h2>Fundamento</h2>
-<p>Una curva IDF da la intensidad media <i>I</i> de la lluvia más fuerte que cabe esperar una vez cada <i>T</i> años, según lo que dure el episodio, <i>t</i>. El periodo de retorno <i>T</i> expresa una frecuencia estadística: no significa que el episodio se repita exactamente cada <i>T</i> años. En esta práctica se usa el modelo</p>
+<p>Una curva IDF da la intensidad media <i>I</i> de la lluvia más fuerte que cabe esperar una vez cada <i>T</i> años, el periodo de retorno, según lo que dure el episodio, <i>t</i>. Aquí se usa el modelo</p>
 <div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I de t igual a a partido por t más b elevado a c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
-<p>con <i>b</i> conocido. La lluvia acumulada en el episodio es</p>
+<p>con <i>b</i> conocido. Con <i>I</i> en mm/h y <i>t</i> en minutos, la lluvia acumulada, en mm, es</p>
 <div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P igual a I por t partido por sesenta"><i>P</i> = <i>It</i>/60</div>
-<p>con <i>P</i> en mm, <i>I</i> en mm/h y <i>t</i> en minutos. Un milímetro de lluvia es un litro de agua por metro cuadrado.</p>
-<p>Si se representa <i>y</i> = ln&nbsp;<i>I</i> frente a <i>x</i> = ln(<i>t</i> + <i>b</i>), los puntos se ajustan a la recta</p>
+<p>Si <i>x</i>&nbsp;=&nbsp;ln(<i>t</i>&nbsp;+&nbsp;<i>b</i>) e <i>y</i>&nbsp;=&nbsp;ln&nbsp;<i>I</i>, los puntos se ajustan a la recta</p>
 <div class="eq" data-tex="y=mx+n" aria-label="y igual a m por x más n"><i>y</i> = <i>mx</i> + <i>n</i></div>
 <h2>Qué hacer</h2>
-<p>La bomba del simulador de lluvia sube el agua del vaso al cabezal, que la deja caer gota a gota, a ritmo constante, en la boca del pluviómetro. Dentro, un balancín vuelca cada vez que ha recibido 0,2&nbsp;mm de lluvia, y la pantalla va sumando la lluvia acumulada, <i>P</i>. El simulador guarda las curvas de la lámina de la pared: para el periodo de retorno y la duración que elijas, reproduce la lluvia de ese episodio.</p>
-<p><b>Parte 1. Interpretación.</b> Las curvas están en la lámina colgada en la pared. Pulsa «Lámina» para acercarte a ella y lee las intensidades que pidan las preguntas de tu grupo. La lámina da <i>I</i> en mm/min, y la ficha la pide en mm/h.</p>
-<p><b>Parte 2. Datos.</b> Pon en «Retorno <i>T</i>» el periodo que te asigne el profesor y no lo cambies. Con «Duración <i>t</i>» elige diez duraciones entre 5 y 60&nbsp;min. Para cada una, pulsa «Empezar», espera a que la lluvia se pare sola y anota <i>t</i> y <i>P</i>. Con ellas, calcula la intensidad media de cada episodio. Estas diez medidas son los datos que pide la ficha, salvo que el profesor te haya dado otros.</p>
-<p>Anota <i>P</i> antes de seguir: al pulsar «Empezar» otra vez, el tiempo y la lluvia vuelven a cero. Con ×10 y ×60 el tiempo pasa más deprisa: a ×60, un episodio de una hora dura un minuto.</p>
-<p><b>Resultados.</b> Ajusta la recta y obtén <i>a</i>, <i>c</i>, sus errores, <i>R</i><sup>2</sup> y los residuos, como indica la ficha. Dibuja la curva <i>I</i>(<i>t</i>) que has obtenido junto a tus datos y compárala con la de la lámina.</p>
-<h2>Tabla <small class="rw">(rellenar en la ficha)</small></h2>
-<table><tr><th>Medida</th><th><i>t</i> (min)</th><th><i>ε</i><sub><i>t</i></sub> (min)</th><th><i>I</i> (mm/h)</th><th><i>ε</i><sub><i>I</i></sub> (mm/h)</th><th><i>P</i> (mm)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>Parte 1. Interpretación.</b> Pulsa «Lámina» y lee en las curvas las intensidades que pidan las preguntas de tu grupo. La lámina da <i>I</i> en mm/min y la ficha la pide en mm/h.</p>
+<p><b>Parte 2. Datos.</b> Pon en «Retorno <i>T</i>» el periodo que te asigne el profesor y no lo cambies. Elige diez valores de «Duración <i>t</i>» entre 5 y 60&nbsp;min. Con cada uno, pulsa «Empezar», espera a que la lluvia se pare sola y anota <i>t</i> y <i>P</i> («×10» y «×60» aceleran el tiempo).</p>
+<p><b>Resultado.</b> Calcula <i>I</i>, <i>x</i> e <i>y</i>, ajusta la recta y obtén <i>a</i> y <i>c</i> con sus errores, <i>R</i>² y los residuos. Dibuja la curva <i>I</i>(<i>t</i>) junto a tus datos y compárala con la de la lámina.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th>Medida</th><th><i>t</i> (min)</th><th><i>ε<sub>t</sub></i> (min)</th><th><i>I</i> (mm/h)</th><th><i>ε<sub>I</sub></i> (mm/h)</th><th><i>P</i> (mm)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<table><tr><th>Medida</th><th><i>x</i></th><th><i>ε<sub>x</sub></i></th><th><i>y</i></th><th><i>ε<sub>y</sub></i></th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>b</i> = 10&nbsp;min, y se considera exacto.</p>
-<p><i>P</i> se lee en la pantalla, que aumenta de 0,2 en 0,2&nbsp;mm: ese es su error. La boca del pluviómetro tiene 200&nbsp;cm², así que cada vuelco del balancín son 4&nbsp;mL de agua.</p>
-<p><i>t</i> se lee en la misma pantalla, que aprecia 1&nbsp;s. Pásalo a minutos. El error de <i>I</i> sale de los de <i>P</i> y <i>t</i>.</p>
-<p>En la lámina, cada división pequeña es de 0,1&nbsp;mm/min y de 1&nbsp;min: el error de lo que leas es media división.</p>
-<p>Como en la naturaleza, la lluvia de cada episodio se aparta un poco de la curva. Por eso los puntos no caen exactamente en la recta.</p>
+<p><i>b</i>&nbsp;=&nbsp;10&nbsp;min, exacto.</p>
+<p>El error de <i>P</i> es 0,2&nbsp;mm, lo que marca cada vuelco del balancín, y el de <i>t</i>, 1&nbsp;s. En la lámina es media división, 0,05&nbsp;mm/min y 0,5&nbsp;min.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos), o sobre la lámina, para verlo de cerca. También puedes girar los dos mandos del simulador, pulsar su botón verde y apagarlo con la tecla «Red»; al encenderlo de nuevo, el tiempo y la lluvia están a cero. El altavoz quita o pone el sonido.</p>
-<p>El botón naranja tiñe de azul el agua para seguirla en todo su recorrido, y abre una ventana en el cuerpo del pluviómetro para ver lo que pasa dentro.</p>
-<p>En la bomba, el tubo no se mueve: los rodillos ruedan sobre él, lo aplastan contra la carcasa y empujan el agua que queda encerrada entre uno y otro. Así la aspiran del vaso y la suben al cabezal. En el pluviómetro, el agua baja por el embudo a una de las dos cazoletas del balancín y, cuando esta recibe 4&nbsp;mL, el balancín vuelca, la vacía por el desagüe y empieza a llenar la otra. En cada vuelco, un imán pasa ante un interruptor y la pantalla suma 0,2&nbsp;mm.</p>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p class="note">Gemelo de la práctica: el agua que cae es la que mide el balancín; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
