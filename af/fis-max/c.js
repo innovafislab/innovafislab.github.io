@@ -1,8 +1,10 @@
 /* ================= estado y física ================= */
 // La rueda baja con aceleración constante A = g/(1 + I/(m r²)) mientras se desenrolla el hilo; abajo da media vuelta alrededor de su extremo y vuelve a subir enrollándolo por el otro lado, con nueve décimas de la velocidad. Son las mismas cuentas de la versión anterior
 const GR=9.80,ACE=GR/(1+HP.Iz/(HP.m*r*r)),FI=2*r,SMIN=.10,SMAX=.55,LAB={c:COD.c||''},SESV=1,gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+// Tres asignaturas hacen la práctica con este montaje. En Física y en Física Aplicada, IOI (?lab=faioi), cada parte tiene su ficha. En Mecánica Clásica (?lab=mecanica) la ficha es una, sin partes: en cada caída se miden los dos tiempos, como en la segunda (MEC). TRES: cada caída se repite tres veces, y no cinco. Lo que cambia en la guía, en css.html
+const DELAB=new URLSearchParams(location.search).get('lab'),MEC=DELAB==='mecanica',TRES=MEC||DELAB==='faioi';
 // p: parte (0, tiempo; 1, velocidad); s: distancia del deslizador (m); r: 1, suelta; pa: parada; l: cámara lenta
-const initState=()=>({p:0,s:.40,r:0,pa:0,l:0,m:0});let S=initState();
+const initState=()=>({p:MEC?1:0,s:.40,r:0,pa:0,l:0,m:0});let S=initState();
 // f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos; kg: qué parte del giro de verdad se ve mientras la enrollan
 const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0,kg:1},LENTO=.2;
 // Los mandos de la puerta y del cronómetro. Sin tocarlos, marcan lo que mide la práctica (D.ec: el adelanto o el retraso con el que se pone en marcha y se para el cronómetro en esta caída); al tocarlos, la puerta mide lo que pase a partir de entonces, en el modo que tenga su conmutador, y el cronómetro lo lleva quien lo pulsa. Al volver a empezar, todo vuelve a estar como lo pide la práctica
@@ -70,7 +72,8 @@ function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
-function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Math.round(f('p',0,1,0)):h,s:f('s',SMIN,SMAX,.40),r:0,pa:0,l:Math.round(f('l',0,1,0)),m:s.m?1:0}}
+// (al entrar con otro código, el montaje es nuevo, pero la parte sigue siendo la misma)
+function sesLoad(s,x,f){const h=parteH(),p=MEC?1:h<0?Math.round(f('p',0,1,0)):h;if((x.c||'')!==LAB.c){S.p=p;return}S={p,s:f('s',SMIN,SMAX,.40),r:0,pa:0,l:Math.round(f('l',0,1,0)),m:s.m?1:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.80,.29],T:[.80,.29],P:[.80,.29]},CRA=.66; // CRA: hacia dónde mira el cronómetro
@@ -124,8 +127,7 @@ const IP='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label=
 mcSl(()=>({l:()=>'<span>Distancia</span> <i>s</i>',n:'Distancia s',a:SMIN,b:SMAX,s:.0005,f:.001,g:()=>S.s,w:setS,hl:'pue'}));
 const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a enrollar</span>':'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar,off:()=>CM.on},{h:()=>S.pa?IC:IP,on:pausa,off:()=>!S.r||CM.on},{h:()=>'<span>0,2×</span>',on:lenta,act:()=>S.l,off:()=>CM.on}]);FAC.classList.add('a1');FAC.children[1].classList.add('ico');FAC.children[2].classList.add('len');{const b=FAC.children[2].querySelector('button');b.title='Cámara lenta: la rueda va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real'}
 const FA2=mcActs([{h:()=>CM.on?IB+'<span>Volver</span>':'<span>Medir φ</span>',on:()=>CM.on?CM.hide():CM.show()},{h:()=>S.m?IB+'<span>Volver</span>':'<span>Medir</span> <i>s</i>',on:medir,off:()=>CM.on}]);FA2.classList.add('a2');
-partes([['1','tiempo'],['2','velocidad']],()=>S.p,setP);
-{const f=()=>{const h=parteH();if(h>=0)setP(h)};f();addEventListener('hashchange',f)}
+if(!MEC){partes([['1','tiempo'],['2','velocidad']],()=>S.p,setP);const f=()=>{const h=parteH();if(h>=0)setP(h)};f();addEventListener('hashchange',f)}
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 //@@FILE ayu.js

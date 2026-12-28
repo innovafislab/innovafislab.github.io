@@ -1,6 +1,7 @@
 <h2>Objetivo</h2>
 <p class="p1">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda a partir del tiempo que tarda en bajar.</p>
 <p class="p2">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda a partir de la velocidad que gana al bajar.</p>
+<p class="mc">Medir el momento de inercia <i>I<sub>z</sub></i> de la rueda a partir del tiempo que tarda en bajar y de la velocidad que gana, y ver cómo su energía potencial se convierte en cinética de traslación y de rotación.</p>
 <!--exp-->
 <h2>El experimento</h2>
 <div class="p1">
@@ -13,28 +14,47 @@
 <p>La rueda cuelga de dos hilos enrollados en su eje. Su peso la hace bajar, y la tensión de los hilos, que actúa en el borde del eje, la hace girar. La energía potencial que pierde se convierte en cinética de traslación y de rotación.</p>
 <p>Como el eje es muy fino, casi toda es de rotación, y la rueda baja con una aceleración constante mucho menor que <i>g</i>, que depende de su momento de inercia, <i>I<sub>z</sub></i>. La velocidad que ha alcanzado, <i>v</i>, se obtiene de lo que tarda el eje en cruzar el haz de una puerta fotoeléctrica.</p>
 </div>
+<div class="mc">
+//@@FILE esq_p2.html
+<p>La rueda cuelga de dos hilos enrollados en su eje. Su peso la hace bajar, y la tensión de los hilos, que actúa en el borde del eje, la hace girar. La energía potencial que pierde se convierte en cinética de traslación y de rotación.</p>
+<p>Como el eje es muy fino, casi toda es de rotación, y la rueda baja con una aceleración constante mucho menor que <i>g</i>, que depende de su momento de inercia, <i>I<sub>z</sub></i>. Un cronómetro mide lo que tarda en bajar una distancia <i>s</i>, hasta que el eje corta el haz de una puerta fotoeléctrica. La velocidad que ha alcanzado, <i>v</i>, se obtiene de lo que tarda el eje en cruzarlo.</p>
+</div>
 <!--/exp-->
 <h2>Fundamento</h2>
 <p class="p1">En un tiempo <i>t</i>, la rueda baja una distancia</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2" aria-label="s igual a un medio de m g partido por m más I sub z partido por r al cuadrado, por t al cuadrado"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p class="p2">Al cabo de un tiempo <i>t</i>, la velocidad con la que baja la rueda es</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t" aria-label="v igual a m g partido por m más I sub z partido por r al cuadrado, por t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="mc">En un tiempo <i>t</i>, la rueda baja una distancia</p>
+<div class="mc"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2" aria-label="s igual a un medio de m g partido por m más I sub z partido por r al cuadrado, por t al cuadrado"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="mc">y alcanza una velocidad</p>
+<div class="mc"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t" aria-label="v igual a m g partido por m más I sub z partido por r al cuadrado, por t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p>donde <i>m</i> es la masa de la rueda, <i>r</i>, el radio de su eje, <i>I<sub>z</sub></i>, su momento de inercia, y <i>g</i>, la aceleración de la gravedad.</p>
+<p class="mc">Si las alturas se miden desde el punto de partida, su energía potencial y sus energías cinéticas, de rotación y de traslación, son</p>
+<div class="mc"><div class="eq" data-tex="E_p=-m\,g\,s" aria-label="E sub p igual a menos m g s"><i>E<sub>p</sub></i> = −<i>mgs</i></div><div class="eq" data-tex="E_r=\frac12\,I_z\,\frac{v^2}{r^2}" aria-label="E sub r igual a un medio de I sub z por v al cuadrado partido por r al cuadrado"><i>E<sub>r</sub></i> = ½ <i>I<sub>z</sub> v</i>²/<i>r</i>²</div><div class="eq" data-tex="E_t=\frac12\,m\,v^2" aria-label="E sub t igual a un medio de m por v al cuadrado"><i>E<sub>t</sub></i> = ½ <i>mv</i>²</div></div>
 <h2>Qué hacer</h2>
 <p><b>Eje.</b> Pulsa «Medir φ» y lee el diámetro del eje en el calibre. Su radio es <i>r</i>&nbsp;=&nbsp;φ/2.</p>
 <p><b>Distancia.</b> Elige cinco distancias con «Distancia <i>s</i>». En cada una, pulsa «Medir <i>s</i>» y lee en la regla, en milímetros, los dos cursores rojos, el de la salida del eje y el de la puerta. La distancia <i>s</i> es la diferencia entre las dos lecturas.</p>
-<p class="p1"><b>Tiempo.</b> En cada distancia, pulsa «Soltar» cinco veces, anota <i>t</i>, que da el cronómetro, y calcula la media <i>t̄</i>.</p>
-<p class="p2"><b>Velocidad.</b> En cada distancia, pulsa «Soltar» cinco veces y anota <i>t</i>, que da el cronómetro, y Δ<i>t</i>, que da el contador de la puerta y es lo que tarda el eje en cruzar el haz. Calcula las medias y la velocidad, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="p1"><b>Tiempo.</b> En cada distancia, pulsa «Soltar» <span class="x5">cinco</span><span class="x3">tres</span> veces, anota <i>t</i>, que da el cronómetro, y calcula la media <i>t̄</i>.</p>
+<p class="p2"><b>Velocidad.</b> En cada distancia, pulsa «Soltar» <span class="x5">cinco</span><span class="x3">tres</span> veces y anota <i>t</i>, que da el cronómetro, y Δ<i>t</i>, que da el contador de la puerta y es lo que tarda el eje en cruzar el haz. Calcula las medias y la velocidad, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
 <p class="p1"><b>Resultado.</b> Representa <i>s</i> frente a <i>t̄</i>², ajusta una recta y obtén <i>I<sub>z</sub></i> con su error.</p>
 <p class="p2"><b>Resultado.</b> Representa <i>v</i> frente a <i>t̄</i>, ajusta una recta y obtén <i>I<sub>z</sub></i> con su error.</p>
+<p class="mc"><b>Tiempos.</b> En cada distancia, pulsa «Soltar» tres veces y anota <i>t</i>, que da el cronómetro, y Δ<i>t</i>, que da el contador de la puerta y es lo que tarda el eje en cruzar el haz. Calcula las medias y la velocidad, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="mc"><b>Momento de inercia.</b> Representa <i>s</i> frente a <i>t̄</i>² y <i>v</i> frente a <i>t̄</i>, ajusta una recta en cada caso y obtén <i>I<sub>z</sub></i> con su error. Compara los dos valores.</p>
+<p class="mc"><b>Energías.</b> Con el valor de <i>I<sub>z</sub></i>, calcula <i>E<sub>p</sub></i>, <i>E<sub>r</sub></i> y <i>E<sub>t</sub></i> en cada distancia, represéntalas frente a <i>t̄</i> e indica qué tipo de curva sigue cada una.</p>
 <h2 class="p1">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="p2">Tablas <small class="rw">(rellenar en Word)</small></h2>
-<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
-<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
-<table class="p2"><tr><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<h2 class="mc">Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><span class="x5"><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub></span><span class="x3"><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><span class="x5"><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub></span><span class="x3"><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><span class="x5">Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub></span><span class="x3">Δ<i>t</i><sub>1</sub>, Δ<i>t</i><sub>2</sub>, Δ<i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="mc"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="mc"><tr><th>Δ<i>t</i><sub>1</sub>, Δ<i>t</i><sub>2</sub>, Δ<i>t</i><sub>3</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="mc"><tr><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>E<sub>p</sub></i> ± <i>ε</i> (J)</th><th><i>E<sub>r</sub></i> ± <i>ε</i> (J)</th><th><i>E<sub>t</sub></i> ± <i>ε</i> (J)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p class="p1">φ se lee en el calibre; <i>s</i>, en la regla, y <i>t</i>, en el cronómetro. El error de cada medida lo deduces de su aparato; el de <i>s</i>, de las dos lecturas que se restan.</p>
 <p class="p2">φ se lee en el calibre; <i>s</i>, en la regla; <i>t</i>, en el cronómetro, y Δ<i>t</i>, en el contador de la puerta. El error de cada medida lo deduces de su aparato; el de <i>s</i>, de las dos lecturas que se restan.</p>
+<p class="mc">φ se lee en el calibre; <i>s</i>, en la regla; <i>t</i>, en el cronómetro, y Δ<i>t</i>, en el contador de la puerta. El error de cada medida lo deduces de su aparato; el de <i>s</i>, de las dos lecturas que se restan.</p>
 <p><i>m</i>&nbsp;=&nbsp;0,520&nbsp;±&nbsp;0,001&nbsp;kg y <i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
 <p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
 <h2>Vista</h2>
@@ -45,6 +65,7 @@
 <h2>Aim</h2>
 <p class="p1">To measure the moment of inertia <i>I<sub>z</sub></i> of the wheel from the time it takes to come down.</p>
 <p class="p2">To measure the moment of inertia <i>I<sub>z</sub></i> of the wheel from the speed it gains as it comes down.</p>
+<p class="mc">To measure the moment of inertia <i>I<sub>z</sub></i> of the wheel from the time it takes to come down and from the speed it gains, and to see how its potential energy becomes kinetic energy of translation and of rotation.</p>
 <!--exp-->
 <h2>The experiment</h2>
 <div class="p1">
@@ -57,28 +78,47 @@
 <p>The wheel hangs from two threads wound around its axle. Its weight makes it go down, and the tension of the threads, which acts at the edge of the axle, makes it turn. The potential energy it loses becomes kinetic energy of translation and of rotation.</p>
 <p>As the axle is very thin, almost all of it is of rotation, and the wheel goes down with a constant acceleration much smaller than <i>g</i>, which depends on its moment of inertia, <i>I<sub>z</sub></i>. The speed it has reached, <i>v</i>, is obtained from the time the axle takes to cross the beam of a light gate.</p>
 </div>
+<div class="mc">
+//@@FILE esq_p2_en.html
+<p>The wheel hangs from two threads wound around its axle. Its weight makes it go down, and the tension of the threads, which acts at the edge of the axle, makes it turn. The potential energy it loses becomes kinetic energy of translation and of rotation.</p>
+<p>As the axle is very thin, almost all of it is of rotation, and the wheel goes down with a constant acceleration much smaller than <i>g</i>, which depends on its moment of inertia, <i>I<sub>z</sub></i>. A stopwatch measures how long it takes to go down a distance <i>s</i>, until the axle cuts the beam of a light gate. The speed it has reached, <i>v</i>, is obtained from the time the axle takes to cross it.</p>
+</div>
 <!--/exp-->
 <h2>Theory</h2>
 <p class="p1">In a time <i>t</i>, the wheel goes down a distance</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p class="p2">After a time <i>t</i>, the speed at which the wheel goes down is</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="mc">In a time <i>t</i>, the wheel goes down a distance</p>
+<div class="mc"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
+<p class="mc">and reaches a speed</p>
+<div class="mc"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p>where <i>m</i> is the mass of the wheel, <i>r</i> is the radius of its axle, <i>I<sub>z</sub></i> is its moment of inertia and <i>g</i> is the acceleration due to gravity.</p>
+<p class="mc">If heights are measured from the starting point, its potential energy and its kinetic energies, of rotation and of translation, are</p>
+<div class="mc"><div class="eq" data-tex="E_p=-m\,g\,s"><i>E<sub>p</sub></i> = −<i>mgs</i></div><div class="eq" data-tex="E_r=\frac12\,I_z\,\frac{v^2}{r^2}"><i>E<sub>r</sub></i> = ½ <i>I<sub>z</sub> v</i>²/<i>r</i>²</div><div class="eq" data-tex="E_t=\frac12\,m\,v^2"><i>E<sub>t</sub></i> = ½ <i>mv</i>²</div></div>
 <h2>What to do</h2>
 <p><b>Axle.</b> Press “Measure φ” and read the diameter of the axle on the caliper. Its radius is <i>r</i>&nbsp;=&nbsp;φ/2.</p>
 <p><b>Distance.</b> Choose five distances with “Distance <i>s</i>”. At each one, press “Measure <i>s</i>” and read on the ruler, in millimetres, the two red sliders, the one at the start of the axle and the one at the gate. The distance <i>s</i> is the difference between the two readings.</p>
-<p class="p1"><b>Time.</b> At each distance, press “Release” five times, write down <i>t</i>, given by the stopwatch, and work out the mean <i>t̄</i>.</p>
-<p class="p2"><b>Speed.</b> At each distance, press “Release” five times and write down <i>t</i>, given by the stopwatch, and Δ<i>t</i>, given by the counter of the light gate, which is the time the axle takes to cross the beam. Work out the means and the speed, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="p1"><b>Time.</b> At each distance, press “Release” <span class="x5">five</span><span class="x3">three</span> times, write down <i>t</i>, given by the stopwatch, and work out the mean <i>t̄</i>.</p>
+<p class="p2"><b>Speed.</b> At each distance, press “Release” <span class="x5">five</span><span class="x3">three</span> times and write down <i>t</i>, given by the stopwatch, and Δ<i>t</i>, given by the counter of the light gate, which is the time the axle takes to cross the beam. Work out the means and the speed, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
 <p class="p1"><b>Result.</b> Plot <i>s</i> against <i>t̄</i>², fit a straight line and obtain <i>I<sub>z</sub></i> with its error.</p>
 <p class="p2"><b>Result.</b> Plot <i>v</i> against <i>t̄</i>, fit a straight line and obtain <i>I<sub>z</sub></i> with its error.</p>
+<p class="mc"><b>Times.</b> At each distance, press “Release” three times and write down <i>t</i>, given by the stopwatch, and Δ<i>t</i>, given by the counter of the light gate, which is the time the axle takes to cross the beam. Work out the means and the speed, <i>v</i>&nbsp;=&nbsp;φ/Δ<i>t̄</i>.</p>
+<p class="mc"><b>Moment of inertia.</b> Plot <i>s</i> against <i>t̄</i>² and <i>v</i> against <i>t̄</i>, fit a straight line in each case and obtain <i>I<sub>z</sub></i> with its error. Compare the two values.</p>
+<p class="mc"><b>Energies.</b> With the value of <i>I<sub>z</sub></i>, work out <i>E<sub>p</sub></i>, <i>E<sub>r</sub></i> and <i>E<sub>t</sub></i> at each distance, plot them against <i>t̄</i> and say what type of curve each one follows.</p>
 <h2 class="p1">Table <small class="rw">(fill in using Word)</small></h2>
 <h2 class="p2">Tables <small class="rw">(fill in using Word)</small></h2>
-<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
-<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
-<table class="p2"><tr><th>Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<h2 class="mc">Tables <small class="rw">(fill in using Word)</small></h2>
+<table class="p1"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><span class="x5"><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub></span><span class="x3"><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><span class="x5"><i>t</i><sub>1</sub> … <i>t</i><sub>5</sub></span><span class="x3"><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><span class="x5">Δ<i>t</i><sub>1</sub> … Δ<i>t</i><sub>5</sub></span><span class="x3">Δ<i>t</i><sub>1</sub>, Δ<i>t</i><sub>2</sub>, Δ<i>t</i><sub>3</sub></span> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="mc"><tr><th><i>s</i> ± <i>ε</i> (m)</th><th><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, <i>t</i><sub>3</sub> ± <i>ε</i> (s)</th><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>t̄</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table class="mc"><tr><th>Δ<i>t</i><sub>1</sub>, Δ<i>t</i><sub>2</sub>, Δ<i>t</i><sub>3</sub> ± <i>ε</i> (s)</th><th>Δ<i>t̄</i> ± <i>ε</i> (s)</th><th><i>v</i> ± <i>ε</i> (m/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table class="mc"><tr><th><i>t̄</i> ± <i>ε</i> (s)</th><th><i>E<sub>p</sub></i> ± <i>ε</i> (J)</th><th><i>E<sub>r</sub></i> ± <i>ε</i> (J)</th><th><i>E<sub>t</sub></i> ± <i>ε</i> (J)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p class="p1">φ is read on the caliper, <i>s</i> on the ruler and <i>t</i> on the stopwatch. You work out the error of each measurement from its instrument; the error of <i>s</i>, from the two readings that are subtracted.</p>
 <p class="p2">φ is read on the caliper, <i>s</i> on the ruler, <i>t</i> on the stopwatch and Δ<i>t</i> on the counter of the light gate. You work out the error of each measurement from its instrument; the error of <i>s</i>, from the two readings that are subtracted.</p>
+<p class="mc">φ is read on the caliper, <i>s</i> on the ruler, <i>t</i> on the stopwatch and Δ<i>t</i> on the counter of the light gate. You work out the error of each measurement from its instrument; the error of <i>s</i>, from the two readings that are subtracted.</p>
 <p><i>m</i>&nbsp;=&nbsp;0.520&nbsp;±&nbsp;0.001&nbsp;kg and <i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
 <p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
 <h2>View</h2>

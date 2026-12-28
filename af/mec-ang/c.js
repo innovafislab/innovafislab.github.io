@@ -2,8 +2,10 @@
 const GR=9.80,DFI=15*DEG,TAU=2*Math.PI,FMN=45,FMX=230;
 // las pesas: el portapesas y cada pesa, de 1 g, con su pequeña diferencia
 const LAB=(()=>{const r=COD.r('pesas'),g=()=>.001*(1+(r()+r()+r()-1.5)*.0066);return {c:COD.c||'',p:Array.from({length:10},g)}})(),SESV=1;
-// g: canal del hilo (0 pequeño, 1 mediano, 2 grande); n: pesas de 1 g sobre el portapesas; f: ángulo de la puerta (grados); t, d: lo que marcan el cronómetro y el contador (s); q: abertura del calibre (mm). Lo que se mide con él (S.m, en medc.js) es el canal elegido
-const conM=o=>Object.defineProperty(o,'m',{get(){return this.g},set(v){this.g=v}}),initState=()=>conM({g:2,n:9,f:90,t:0,d:0,q:104});let S=initState();
+// En Física Aplicada, IOI (?lab=faioi), son tres prácticas con el mismo montaje, cada una con su ficha: van en tres partes, con sus pestañas. En Mecánica Clásica es una sola, sin partes. PAR(): 0, sin partes; 1, 2 o 3
+const IOI=new URLSearchParams(location.search).get('lab')==='faioi',PAR=()=>IOI?S.p+1:0;
+// p: parte (0, 1 o 2). g: canal del hilo (0 pequeño, 1 mediano, 2 grande); n: pesas de 1 g sobre el portapesas; f: ángulo de la puerta (grados); t, d: lo que marcan el cronómetro y el contador (s); q: abertura del calibre (mm). Lo que se mide con él (S.m, en medc.js) es el canal elegido
+const conM=o=>Object.defineProperty(o,'m',{get(){return this.g},set(v){this.g=v}}),initState=()=>conM({p:0,g:2,n:9,f:90,t:0,d:0,q:104});let S=initState();
 // e: 0, retenido; 1, girando; 2, parado contra el pasador tras una vuelta entera; 3, enrollando. th: ángulo girado; T: tiempo desde que se suelta; fh: el hilo, quitado para medir, de 0 a 1, con el portapesas en la mesa; go: soltar en cuanto esté puesto
 const D={e:0,th:0,T:0,w:0,a:0,pin:0,emb:0,ct:0,yt:GY[2],g:2,rb:0,ti:0,t1:0,mv:false,fh:0,go:0};
 const masa=n=>{let m=0;for(let i=0;i<=n;i++)m+=LAB.p[i];return m},acel=()=>{const r=RG[S.g],m=masa(S.n);return m*GR*r/(HP.I+m*r*r)},gau=()=>Math.sqrt(-2*Math.log(1-rnd()*.99999))*Math.cos(6.2831853*rnd());
@@ -42,8 +44,13 @@ function setF(v){v=cl(v,FMN,FMX);if(v===S.f)return;S.f=v;sig()}
 function canal(i){if(CM.on){CM.ir(i);return}if(i===S.g)return;S.g=i;if(D.th>1e-3||D.e)enrolla(0);D.mv=true;sig()}
 function setN(v){v=Math.round(cl(v,0,9));if(v===S.n)return;S.n=v;if(D.e===1||D.e===3)enrolla(0);SNM.toma('pesa',.05,{r:1.5});sig()}
 function applyState(){D.fh=D.go=0;D.e=0;D.th=0;D.T=0;D.w=0;D.pin=D.pz=0;D.rt=false;D.yt=GY[S.g];D.fa=null;GA.nuevo();GA.fin(S.d);CR.libre();D.cr.h=0;wSync();CM.sync();invalidate()}
-function reinicio(){if(CM.on)CM.hide();S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S=conM({g:Math.round(f('g',0,2,2)),n:Math.round(f('n',0,9,9)),f:f('f',FMN,FMX,90),t:f('t',0,99,0),d:f('d',0,9.99,0),q:f('q',30,112,104)})}
+function reinicio(){if(CM.on)CM.hide();const p=S.p;S=initState();S.p=p;applyState();mcSync()}
+// cada parte es otra ficha del mismo montaje: al pasar de una a otra no se mueve nada
+function setP(i){if(i===S.p)return;S.p=i;sig()}
+// #parte1, #parte2 y #parte3, en la dirección, abren cada parte
+const parteH=()=>{const m=/^#parte([123])$/.exec(location.hash);return m?+m[1]-1:-1};
+// (al entrar con otro código, el montaje es nuevo, pero la parte sigue siendo la misma)
+function sesLoad(s,x,f){const h=parteH(),p=h<0?Math.round(f('p',0,2,0)):h;if((x.c||'')!==LAB.c){S.p=p;return}S=conM({p,g:Math.round(f('g',0,2,2)),n:Math.round(f('n',0,9,9)),f:f('f',FMN,FMX,90),t:f('t',0,99,0),d:f('d',0,9.99,0),q:f('q',30,112,104)})}
 
 /* ================= medir el diámetro de cada canal, con el calibre (medc.js) ================= */
 // El hilo se quita y el portapesas se deja en la mesa (D.fh; wSync). El calibre pasa por fuera del plato, entra en el canal por detrás del eje y ahí se cierra
@@ -78,6 +85,7 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',IS='<svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><path d="M7.500 1 V6.500 M12 4.200 A5.300 5.300 0 1 1 3 4.200" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg>';
+if(IOI){partes([['1','ángulo'],['2','velocidad'],['3','aceleración']],()=>S.p,setP);const f=()=>{const h=parteH();if(h>=0)setP(h)};f();addEventListener('hashchange',f)}else delete document.body.dataset.part; // la plantilla abre en la parte 1
 mcTabs([[0,'Pequeño'],[1,'Mediano'],[2,'Grande']],()=>S.g,i=>{if(!CM.on&&i!==S.g)HL.show('eje');canal(i)},'Canal del hilo');
 mcSl(()=>CM.on?CM.sl():{l:()=>'Puerta',n:'Posición de la puerta fotoeléctrica',a:FMN,b:FMX,s:.1,f:.5,g:()=>S.f,w:setF,hl:'pf'});
 mcSl(()=>CM.on?null:{l:()=>'Pesas: '+S.n,n:'Pesas de un gramo en el portapesas',a:0,b:9,s:1,f:1,g:()=>S.n,w:setN,hl:'pes'});
@@ -88,7 +96,7 @@ RECU.on=true;
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
 //@@FILE ayu.js
-const API={AYU,AYZ,GA,CR,PV,TEC,LUZ,CAL_T,CRO,ALI,D,CM,HP,RG,setF,setN,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,applyState};
-LNG.mas({'Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','Nonio (0,05 mm)':'Vernier (0.05 mm)','Canal del hilo':'Groove of the thread','Abertura del calibre':'Opening of the caliper','Posición de la puerta fotoeléctrica':'Position of the light gate','Pesas de un gramo en el portapesas':'One-gram weights on the hanger','El nonio del calibre, ampliado':'The vernier of the caliper, enlarged','El nonio del calibre, de cerca':'The vernier of the caliper, close up','La escala del plato vista desde arriba; la línea roja marca el haz de la puerta':'The scale of the turntable seen from above; the red line marks the beam of the gate','El ángulo de la puerta, el contador y el cronómetro, de cerca':'The angle of the gate, the counter and the stopwatch, close up','Montaje en 3D: un plato blanco con sectores azules y escala en grados gira sobre unos rodamientos, en un trípode; un hilo enrollado en su eje pasa por una polea negra sujeta al canto de la mesa y sostiene un portapesas; un disparador con cable retiene la pantalla del borde del plato y, alrededor, se mueve una puerta fotoeléctrica con contador':'3D setup: a white turntable with blue sectors and a scale in degrees turns on ball bearings, on a tripod; a thread wound around its axle goes over a black pulley clamped to the edge of the table and holds a weight hanger; a cable release holds the screen on the rim of the turntable and, around it, a light gate with a counter can be moved'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();
+const API={PAR,setP,AYU,AYZ,GA,CR,PV,TEC,LUZ,CAL_T,CRO,ALI,D,CM,HP,RG,setF,setN,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,applyState};
+LNG.mas({'Parte':'Part',': ángulo':': angle',': velocidad':': velocity',': aceleración':': acceleration','Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','Nonio (0,05 mm)':'Vernier (0.05 mm)','Canal del hilo':'Groove of the thread','Abertura del calibre':'Opening of the caliper','Posición de la puerta fotoeléctrica':'Position of the light gate','Pesas de un gramo en el portapesas':'One-gram weights on the hanger','El nonio del calibre, ampliado':'The vernier of the caliper, enlarged','El nonio del calibre, de cerca':'The vernier of the caliper, close up','La escala del plato vista desde arriba; la línea roja marca el haz de la puerta':'The scale of the turntable seen from above; the red line marks the beam of the gate','El ángulo de la puerta, el contador y el cronómetro, de cerca':'The angle of the gate, the counter and the stopwatch, close up','Montaje en 3D: un plato blanco con sectores azules y escala en grados gira sobre unos rodamientos, en un trípode; un hilo enrollado en su eje pasa por una polea negra sujeta al canto de la mesa y sostiene un portapesas; un disparador con cable retiene la pantalla del borde del plato y, alrededor, se mueve una puerta fotoeléctrica con contador':'3D setup: a white turntable with blue sectors and a scale in degrees turns on ball bearings, on a tripod; a thread wound around its axle goes over a black pulley clamped to the edge of the table and holds a weight hanger; a cable release holds the screen on the rim of the turntable and, around it, a light gate with a counter can be moved'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({pla:1,dis:1});

@@ -1,4 +1,6 @@
 //@@FILE ../common/fis_css.html
+<style>/* la guía: .mc, lo de la ficha de Mecánica Clásica (?lab=mecanica), que es una sola y sin partes; .x5 y .x3, las veces que se repite cada caída: cinco en Física y tres en Física Aplicada (?lab=faioi) */
+body:not([data-lab="mecanica"]) .side .mc,body[data-lab="mecanica"] .side :is(.p1,.p2),body:not([data-lab="faioi"]) .side .x3,body[data-lab="faioi"] .side .x5{display:none!important}.side .mcx+h2{margin-top:0}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL figcaption i{font-style:italic}#pinL{align-items:flex-start}#pinL .rz{width:218px;height:290px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}
 #pinL .f2 canvas,#pinL .f3 canvas{box-sizing:border-box;width:218px!important;height:auto!important}
 @media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:148px;height:204px}#pinL .f2 canvas,#pinL .f3 canvas{width:148px!important}}

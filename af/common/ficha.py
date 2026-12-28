@@ -7,7 +7,7 @@ import re, html, sys, pathlib, collections
 C = pathlib.Path(__file__).parent; A = [a for a in sys.argv[1:] if not a.startswith('--')]; W = pathlib.Path(A[0] if A else '/home/claude/w/webrepo'); solo = '--comprueba' in sys.argv
 LIN = b'<script src="lib/ficha.js"></script>'
 # prácticas con una ficha por parte: al cambiar de parte cambia la ficha. (En Resistencia interna, no: la ficha 2 es de una fuente de 5 V, y la parte 2 de la app, de una pila de 9 V)
-POR = ['app-fis-rueda-maxwell', 'simulador-newton', 'app-fis-hooke', 'app-fis-plano-inclinado', 'app-fis-arquimedes', 'app-amp-ley-ohm-3d', 'app-amp-induccion', 'app-amp-campo-electrico']
+POR = ['app-fis-rueda-maxwell', 'simulador-newton', 'app-fis-hooke', 'app-fis-plano-inclinado', 'app-fis-arquimedes', 'app-mec-momento-angular', 'app-amp-ley-ohm-3d', 'app-amp-induccion', 'app-amp-campo-electrico']
 t = (W/'laboratorios.html').read_text(encoding='utf8')
 B = [(m.start(), m.group(1)) for m in re.finditer(r'<details[^>]*\bid="([^"]+)"', t)]
 tx = lambda s: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<svg.*?</svg>|<[^>]+>', '', s, flags=re.S))).strip()

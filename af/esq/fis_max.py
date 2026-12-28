@@ -23,4 +23,7 @@ B2='As the axle is very thin, almost all of it is of rotation, and the wheel goe
 EXP=[('p1','p1',[A,A2+'Un cronómetro mide lo que tarda en bajar una distancia <i>s</i>, hasta que el eje corta el haz de una puerta fotoeléctrica.'],
  [B_,B2+'A stopwatch measures how long it takes to go down a distance <i>s</i>, until the axle cuts the beam of a light gate.']),
  ('p2','p2',[A,A2+'La velocidad que ha alcanzado, <i>v</i>, se obtiene de lo que tarda el eje en cruzar el haz de una puerta fotoeléctrica.'],
- [B_,B2+'The speed it has reached, <i>v</i>, is obtained from the time the axle takes to cross the beam of a light gate.'])]
+ [B_,B2+'The speed it has reached, <i>v</i>, is obtained from the time the axle takes to cross the beam of a light gate.']),
+ # Mecánica Clásica (?lab=mecanica): una sola ficha, sin partes
+ ('mc','p2',[A,A2+'Un cronómetro mide lo que tarda en bajar una distancia <i>s</i>, hasta que el eje corta el haz de una puerta fotoeléctrica. La velocidad que ha alcanzado, <i>v</i>, se obtiene de lo que tarda el eje en cruzarlo.'],
+ [B_,B2+'A stopwatch measures how long it takes to go down a distance <i>s</i>, until the axle cuts the beam of a light gate. The speed it has reached, <i>v</i>, is obtained from the time the axle takes to cross it.'])]
