@@ -35,7 +35,7 @@ ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()
  op:['Salida','Da la tensión que se lee en el polímetro «Salida»: 1 V por cada 10 nA de la célula.','Llega hasta 10 V. Si se queda parada ahí, la corriente es demasiado grande: hay que subir <i>U</i>.']}),
 ayFin(FUE,'fu',{k:{v:'kv',a:'ka'},u:()=>S.u,i:()=>S.i,d:'Alimenta la lámpara, con 6 V de alterna, y el reóstato, con 3 V de continua. De esos 3 V sale la tensión que frena a los electrones.',c:'Las dos salidas son independientes: al cambiar la continua, la luz de la lámpara sigue igual.',
  f6:['Salida de 6 V','Enciende la lámpara. Es de tensión alterna.',''],
- f12:['Salida de 12 V',ayNO,''],
+ f12:ayTN('Salida de 12 V','12 V output','Con el borne 0, da una tensión alterna fija, de 12 V.','With the 0 socket, it gives a fixed alternating voltage of 12 V.',0),
  fp:['Polo positivo','Va a un extremo del reóstato y a la masa del amplificador. Es el punto desde el que se mide <i>U</i>.',''],
  fn:['Polo negativo','Va al otro extremo del reóstato. De aquí sale la tensión negativa que frena a los electrones.',''],
  kv:['Se deja en 3 V, como pide la ficha: es la mayor tensión que podrá dar el reóstato.','¿Por qué no más? El mismo movimiento del cursor cambiaría más <i>U</i>, y costaría encontrar el cero de corriente.'],

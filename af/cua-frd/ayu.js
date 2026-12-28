@@ -11,6 +11,7 @@ const ayDig=()=>{const K=k=>OD.K.find(q=>q[0]===k),B=k=>OD.B.find(q=>q[0]===k),X
  XYC=()=>XYV()&&!!D.R&&[0,1].every(i=>c_(i).on&&c_(i).ac===0&&!c_(i).inv),EX={},
  ext=()=>{const k=[S.uo,OSE.per,OSE.a,OSE.b,OSE.Y[300],OSE.Y[599],...[0,1].map(i=>c_(i).v+','+c_(i).p)].join();if(EX.k!==k){EX.k=k;const Y=OSE.Y,n=Y.length-1,g=i=>(OSE.a+(OSE.b-OSE.a)*i/n)/10/OSL.V[c_(0).v]+c_(0).p+4;EX.L=D.des>0||n<20?[]:ayEXT(Y,Math.max(4,Math.round(.8*n/Math.max(1,OSE.b-OSE.a))),.09*OSL.V[c_(1).v]).map(([i,s])=>[g(i),Y[i]/OSL.V[c_(1).v]+c_(1).p+4,s])}return EX.L},
  sX='Se cambia con el mando de escala del canal ',aX='. El símbolo que lleva al lado es el acoplamiento, y se deja en continua (CC).',pX='Se cambia con el mando de posición del canal ',eX='. Con un número entero, el cero cae en una línea y las divisiones se cuentan mejor.',nX=' En la gráfica XY no influye.',
+ ayT=(t,k)=>[t,ayNO,ayGN(k,0)[2]],
  ch=(i,u,o)=>['c'+(i+1),aC(OD.ch[i][0],OD.ch[i][1],16.5,-3,120),'Entrada del canal '+(i+1),o,'El adaptador la reparte en dos bornes: el rojo es la señal, y el negro, la masa.'],
  cm='El acoplamiento se deja en CC, para que pase la señal entera. En CA se perdería el cero, y no se podrían leer las tensiones.';
 return {a:'Osciloscopio',g:OSD.g,m:ODF,L:[
@@ -51,11 +52,12 @@ return {a:'Osciloscopio',g:OSD.g,m:ODF,L:[
  R('y0','Posición del canal 1','Mueve la curva de lado. Sirve para poner el cero de <i>U</i><sub>X</sub> en una línea de la gráfica y contar las divisiones desde ella.','Al apretar el mando, el cero vuelve al centro.'),
  R('y1','Posición del canal 2','Sube y baja la curva. Sirve para poner el cero de <i>U</i><sub>Y</sub> en una línea de la gráfica y contar las divisiones desde ella.','Al apretar el mando, el cero vuelve al centro.'),
  R('hs','Tiempo por división','Cambia el tiempo que vale cada división en la gráfica de arriba, la de las señales frente al tiempo.',''),R('hp','Posición horizontal','Mueve de lado la gráfica de arriba, la de las señales frente al tiempo.',''),
- R('tl','Nivel del disparo',ayNO,''),R('m','Mando multifunción','Al apretarlo se quita el menú de la pantalla.',''),
+ R('tl',...ayT('Nivel del disparo','o.tl')),R('m',...ayTN('Mando multifunción','Multifunction knob','Al apretarlo se quita el menú de la pantalla. Al girarlo cambia el valor elegido en el menú y mueve los cursores.','Pressing it removes the menu from the screen. Turning it changes the value chosen in the menu and moves the cursors.')),
  T('adq','Adquirir','Abre el menú en el que se pone el modo XY, que dibuja un canal frente al otro. Es el que se usa en esta práctica.','El menú sale a la derecha de la pantalla, y sus opciones se cambian con las cinco teclas que tiene al lado.'),
  T('run','Marcha','Para la medida y la pone otra vez en marcha. Con ella parada, la curva se queda quieta y se lee mejor.','',{v:()=>S.od.run?'en marcha':'parada'}),
  T('c0','Canal 1','Abre el menú del canal 1.',cm),T('c1','Canal 2','Abre el menú del canal 2.',cm),
- T('auto','Auto',ayNO,'Elige las escalas por su cuenta.'),...[['util','Utilidad'],['med','Medidas'],['cur','Cursores'],['hor','Horizontal'],['mat','Matemáticas'],['tme','Menú del disparo'],['for','Forzar el disparo'],['cop','Copiar']].map(([k,t])=>T(k,t,ayNO,'')),
+ T('auto','Auto',ayNO,'Elige las escalas por su cuenta.'),...[['util','Utilidad'],['med','Medidas'],['cur','Cursores'],['hor','Horizontal'],['mat','Matemáticas'],['tme','Menú del disparo'],['for','Forzar el disparo'],['cop','Copiar']].map(([k,t])=>T(k,...ayT(t,'o.'+k))),
+ ['kon',aB(OD.on[0]-9.4,OD.on[0]+9.4,OD.on[1]-5.4,OD.on[1]+5.4,-4,9),...ayGN('o.on'),{k:'kon',de:()=>OSD.t.on.B}],['kus',aB(63.6,79,10.4,18.8,-11,4),...ayT('Conector USB','o.usb'),{con:1}],['kca',aB(290.6,298,3.4,20.4,-3,7),...ayT('Salida para probar la sonda','o.cal')],
  ['kS',aB(170,186.5,OD.sk[4]-5,OD.sk[0]+5,-3,9),'Teclas del menú','Cambian las opciones del menú que esté abierto: cada una, la que tiene a su lado en la pantalla.','',{k:OD.sk.map((_,i)=>'ks'+i),de:()=>OD.sk.map((_,i)=>OSD.t['s'+i].B),n:24}],
  ch(0,'X','Recibe <i>U</i><sub>X</sub>, la tensión de aceleración dividida entre 10.'),ch(1,'Y','Recibe <i>U</i><sub>Y</sub>, la señal de la corriente del colector.')]}};
 AYU=ayHg(ayDig());

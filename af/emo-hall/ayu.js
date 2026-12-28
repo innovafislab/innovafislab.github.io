@@ -9,12 +9,16 @@ AP.ima={n:'Electroimán',p:[IMA.g],d:'Crea el campo '+B+' que atraviesa la hoja.
 L.cob={a:'ima',p:[COB.g],t:'Bobinas del electroimán',d:'Con su corriente se elige el campo '+B+'. Son dos, de 300 espiras y en serie. En la primera serie de medidas su corriente no se cambia; en la segunda se va cambiando.'};
 AP.sop={n:'Sonda Hall',p:[SOP.g],d:'Mide el campo '+B+' justo al lado de la hoja de cinc. También funciona por efecto Hall, pero con un semiconductor, en el que la tensión es mucho mayor que en un metal.'};
 AP.te={n:'Teslámetro',p:[TES.g],d:'Da el campo '+B+' que mide la sonda, en militeslas. En la primera serie se anota una vez, porque no cambia; en la segunda, en cada medida.'};
+ayTeF(L,'te',TES);
 /* ----- fuentes ----- */
 {const e=ayEn(()=>mul(SRP.W,SRP.F)),P=(j,r)=>ayO(e,F2[j][0]*1e3,F2[j][1]*1e3,r,24),M_=j=>ayR(e,F2[j][0]*1e3,F2[j][1]*1e3,F2.w*1e3+2,F2.h*1e3+2,9);
  AP.srp={n:'Fuente de la placa',p:[SRP.g],d:'Da la corriente '+I+' que recorre la hoja de cinc. Es una fuente grande porque hacen falta muchos amperios: en un metal la tensión Hall es muy pequeña, y crece con '+I+'.'};
  L.pA={a:'srp',p:['srp','pA'],z:P('A',24),t:'Mando de la corriente',d:'Con él se elige '+I+'. En la primera serie se va de 1 A a 10 A; en la segunda se deja en 10 A, que es lo máximo que admite el polímetro naranja.'};
  L.pV={a:'srp',p:['srp','pV'],z:P('V',24),t:'Mando de la tensión',d:'En la práctica no se toca. Está lo bastante alto para que la corriente la fije el otro mando.'};
- L.pg={a:'srp',z:[M_('mV'),M_('mA')],t:'Agujas de la fuente',d:'Solo orientan. La corriente que se anota es la del polímetro naranja, que da centésimas de amperio.'}}
+ L.pg={a:'srp',z:[M_('mV'),M_('mA')],t:'Agujas de la fuente',d:'Solo orientan. La corriente que se anota es la del polímetro naranja, que da centésimas de amperio.'};
+ L.srp_bo={a:'srp',z:['p','n'].map(j=>ayO(e,F2[j][0]*1e3,F2[j][1]*1e3,9.2,40)),...AYT('Salida de continua','Direct current output','Del borne rojo, el positivo, sale la corriente que va a la placa, y al azul vuelve.','The current that goes to the plate comes out of the red socket, the positive one, and returns to the blue one.')};
+ L.srp_cv={a:'srp',z:['lV','lA'].map(j=>ayO(e,F2[j][0]*1e3,F2[j][1]*1e3,3.6,5)),...AYT('Pilotos de los dos mandos','Lights of the two knobs','Dicen cuál de los dos manda. Si luce el del amperímetro, la fuente mantiene la corriente elegida; si luce el del voltímetro, la tensión.','They tell which of the two is in charge. If the ammeter one is lit, the power supply keeps the chosen current; if the voltmeter one is, the voltage.')};
+ L.srp_led={a:'srp',z:ayO(e,F2.pi[0]*1e3,F2.pi[1]*1e3,4,5),...AYG('f.led')};L.srp_red={a:'srp',z:ayRed(e,F2.D,F2.H,.1100),...AYG('f.sw')}}
 ayFue(AP,L,SRB,{ap:{n:'Fuente de las bobinas',d:'Da la corriente de las dos bobinas del electroimán, y con ella se elige el campo '+B+'. «Quitar campo» la apaga, para ajustar la compensación de la placa.'},
  A:{p:['srb','bA'],t:'Mando de la corriente',d:'Con él se cambia el campo '+B+'. Esta corriente no hace falta anotarla, porque el campo se mide directamente con la sonda.'},
  V:{p:['srb','bV'],t:'Mando de la tensión',d:'En la práctica no se toca. Está lo bastante alto para que la corriente la fije el otro mando.'},

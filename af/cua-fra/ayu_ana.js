@@ -5,7 +5,8 @@ const ayAna=()=>{const vd=i=>VDT[i]+(i<6?' V':' mV'),td=i=>{if(i>19)return 'X-Y'
  // mandos del osciloscopio: u, v, posición en la foto de frente
  oc=(u,v,r,z=18)=>{const [x,y]=ocU(u,v);return aC(x*1000,y*1000,r,-3,z)},ob=(u0,u1,v0,v1,z=16)=>{const a=ocU(u0,v0),b=ocU(u1,v1);return aB(a[0]*1000,b[0]*1000,a[1]*1000,b[1]*1000,-3,z)},
  OM=(k,u,v,r,t,d,c,p)=>['w'+k,oc(u,v,r),t,d,c,Object.assign({k:'w'+k,de:()=>OSC.m[k].B},p)],OK=(k,b,B,t,d,c,p)=>['w'+k,b,t,d,c,Object.assign({k:'w'+k,con:!(p&&p.de)},p)],
- xy='Es para dibujar una señal frente al tiempo, y aquí se dibuja un canal frente al otro.',
+ // lo que hace lo que aquí no se usa: casi todo es para dibujar una señal frente al tiempo
+ xT=(t,te,k,d,de)=>k?[t,ayNO,ayGN(k,0)[2]]:ayTN(t,te,d,de,0),
  // la pantalla: un centímetro por división, y la retícula, de 10 × 8, en el centro del cristal. XY: se lee como dice el texto, con los dos canales en continua y calibrados
  pega=()=>{const o=S.os;if(!S.oo)return ['el osciloscopio está apagado','the oscilloscope is off'];if(o.x10)return ['la tecla × 10 está apretada','the × 10 key is pressed'];for(const i of[1,2]){if(o['a'+i]!==2)return ['el acoplamiento del canal '+i+' no está en DC','the coupling of channel '+i+' is not on DC'];if(o['v'+i]<=.995)return ['el mando fino del canal '+i+' no está en CAL','the fine knob of channel '+i+' is not on CAL']}return null},
  [cx0,cy0]=OC.S,XY=()=>!!S.oo&&S.os.t>19&&!S.os.x10&&S.os.a1===2&&S.os.a2===2&&S.os.v1>.995&&S.os.v2>.995&&D.tr.length>0,EX={},
@@ -27,12 +28,15 @@ const ayAna=()=>{const vd=i=>VDT[i]+(i<6?' V':' mV'),td=i=>{if(i>19)return 'X-Y'
  OK('x10',ob(147,158,35.5,43),0,'Tecla × 10','Se deja suelta. Apretada, estira la curva diez veces en horizontal, y las divisiones ya no valen lo que dice el mando.','',{de:()=>OSC.t.x10.B,v:()=>S.os.x10?'apretada':'suelta'}),
  OK('inv',ob(216.5,227.5,86.5,94.5),0,'Invertir el canal 2','Se deja suelta. Apretada, la curva sale cabeza abajo.','',{de:()=>OSC.t.inv.B,v:()=>S.os.inv?'apretada':'suelta'}),
  ...[['a1',155,169,'1'],['a2',232,246,'2']].map(([k,a,b,n])=>OK(k,ob(a,b,91,106),0,'Acoplamiento del canal '+n,'Se deja en DC, para que pase la señal entera. En AC se perdería el cero, y no se podrían leer las tensiones.','',{v:()=>['AC','GND','DC'][S.os[k]]})),
- OM('bv',167.6,30,8,'Barrido variable',ayNO,xy),OM('nv',229.2,32,8,'Nivel del disparo',ayNO,xy),OM('p1',171.6,69,8,'Posición del canal 1',ayNO,xy),
- OK('md',ob(239,254,0,20),0,'Modo de disparo',ayNO,xy),OK('fu',ob(261,277,0,20),0,'Fuente del disparo',ayNO,xy),
- OK('alt',ob(223.5,234.5,.5,8.5),0,'Disparo alterno',ayNO,xy,{de:()=>OSC.t.alt.B}),OK('pe',ob(240,250.5,34.5,42.5),0,'Pendiente del disparo',ayNO,xy,{de:()=>OSC.t.pe.B}),
- OK('mv',ob(188,205,81.5,101.5),0,'Modo vertical',ayNO,xy),OK('cho',ob(174.5,185.5,86.5,94.5),0,'Alternado o troceado',ayNO,xy,{de:()=>OSC.t.cho.B}),
+ OM('bv',167.6,30,8,...xT('Barrido variable','Variable sweep','','Cambia poco a poco el tiempo que vale cada división, cuando se dibuja una señal frente al tiempo. En X-Y no hace nada.','Changes gradually the time that each division is worth, when a signal is drawn against time. On X-Y it does nothing.')),OM('nv',229.2,32,8,...xT('Nivel del disparo','','a.niv')),
+ OM('p1',171.6,69,8,...xT('Posición del canal 1','Position of channel 1','','Sube y baja la señal del canal 1, cuando se dibuja frente al tiempo. En X-Y, la curva se mueve de lado con el mando de la posición horizontal.','Moves the signal of channel 1 up and down, when it is drawn against time. On X-Y, the curve moves sideways with the horizontal position knob.')),
+ OK('md',ob(239,254,0,20),0,...xT('Modo de disparo','','a.mod')),OK('fu',ob(261,277,0,20),0,...xT('Fuente del disparo','','a.fue')),
+ OK('alt',ob(223.5,234.5,.5,8.5),0,...xT('Disparo alterno','','a.alt'),{de:()=>OSC.t.alt.B}),OK('pe',ob(240,250.5,34.5,42.5),0,...xT('Pendiente del disparo','','a.pen'),{de:()=>OSC.t.pe.B}),
+ OK('mv',ob(188,205,81.5,101.5),0,...xT('Modo vertical','Vertical mode','','Elige qué se dibuja frente al tiempo: el canal 1, el 2, los dos a la vez o su suma. En X-Y no hace nada.','Chooses what is drawn against time: channel 1, channel 2, both at once or their sum. On X-Y it does nothing.')),
+ OK('cho',ob(174.5,185.5,86.5,94.5),0,...xT('Alternado o troceado','Alternate or chopped','','Con dos señales frente al tiempo, las dibuja una detrás de otra (ALT) o las dos a trocitos (CHOP), que va mejor si son lentas.','With two signals against time, it draws one after the other (ALT), or both in small pieces (CHOP), which works better if they are slow.'),{de:()=>OSC.t.cho.B}),
+ ['wgi',oc(46.4,111,3.6,6),...ayGN('a.rot')],['wle',oc(89.6,111.4,3.6,6),...ayGN('a.led')],['won',ob(100,115.8,99,109.6,12),...ayGN('a.on'),{de:()=>OSC.btn.B}],['weq',oc(185.3,64.2,4,4),...ayGN('a.bal')],['wer',oc(215.8,64.2,4,4),...ayGN('a.bal')],
  ['c1',aC(OCB[0][0]*1000,OCB[0][1]*1000,13.5,-3,120),'Entrada del canal 1','Recibe <i>U</i><sub>X</sub>, la tensión de aceleración dividida entre 10.',''],
  ['c2',aC(OCB[1][0]*1000,OCB[1][1]*1000,13.5,-3,120),'Entrada del canal 2','Recibe <i>U</i><sub>Y</sub>, la señal de la corriente del colector.',''],
- ['c3',aC(OCB[2][0]*1000,OCB[2][1]*1000,9,-3,16),'Entrada externa',ayNO,''],
- ['cma',oc(214.6,107.6,8,22),'Borne de masa',ayNO,''],
- ['cal',ob(-20,-7,105,115,8),'Señal de prueba',ayNO,'']]}};
+ ['c3',aC(OCB[2][0]*1000,OCB[2][1]*1000,9,-3,16),...xT('Entrada externa','','a.ext')],
+ ['cma',oc(214.6,107.6,8,22),...xT('Borne de masa','','a.tie')],
+ ['cal',ob(-20,-7,105,115,8),...xT('Señal de prueba','','a.cal')]]}};

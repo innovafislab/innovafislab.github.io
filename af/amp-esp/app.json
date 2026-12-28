@@ -31,7 +31,7 @@
   "amp_cer.js",
   "amp_vel.js",
   "tfe_ayu.js",
-  "amp_ayt.js",
+  "ayu_gen.js", "amp_ayt.js",
   "mueble_va.js"
  ],
  "aug": "Ver corriente|y campo",

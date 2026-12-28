@@ -2,7 +2,9 @@
 {const Ri='<i>R</i><sub>i</sub>',Re='<i>R</i><sub>e</sub>',I='<i>I</i>',V='Δ<i>V</i>',ep='<i>ε</i>',
  // un reóstato: el aparato y los dos bornes por los que pasa la corriente
  reo=(k,O,n,d)=>{const q=O.q,b=j=>zCil('z',-q.hu-.0004,-q.hu+(O.cl[j]?.0400:.0060),.0096,q[j][0],q[j][1],O.g);return {AP:{[k]:{n,p:[O.g],d}},L:{
-  [k+'bo']:{a:k,p:[O.B],z:[b('c'),b('e')],t:'Conexión',d:'La corriente entra por el borne del cursor y sale por el de un extremo del hilo, de modo que solo recorre el tramo que queda entre los dos. El tercer borne, el de tierra, no se usa.'}}}},
+  [k+'bo']:{a:k,p:[O.B],z:[b('c'),b('e')],t:'Conexión',d:'La corriente entra por el borne del cursor y sale por el de un extremo del hilo, de modo que solo recorre el tramo que queda entre los dos. El tercer borne, el de tierra, no se usa.'},
+  [k+'cu']:Object.assign({a:k,p:[k+'c']},AYT('Cursor','Slider','Toca el hilo en un punto y elige cuánto entra en el circuito. Al arrastrarlo cambia la resistencia y, con ella, la intensidad.','It touches the wire at one point and chooses how much of it is in the circuit. Dragging it changes the resistance and, with it, the current.')),
+  [k+'ti']:Object.assign({a:k,p:[O.B],z:b('t')},AYT('Borne de tierra','Earth socket','Va unido a la carcasa de metal, para conectarla a tierra.','It is joined to the metal case, to connect it to earth.',0))}}},
  // una pinza de cocodrilo, desde donde muerde hasta donde sale su cable
  pin=(O,...N)=>N.map(k=>{const e=O.cl[k];return zHilo([e.p.clone().addScaledVector(e.d,-PZL-.0015).toArray(),e.p.toArray()],.0090,O.g)}),mpi=[PIM.qui,M.blk2,...['r','b','k'].map(c=>CLC[c][0])],
  pi=j=>({a:'pil',p:[PIL[j].B],mat:mpi,z:pin(PIL[j],'vp','vn'),si:()=>S.bat===j,t:'Pinzas del voltímetro',d:'Van directamente en los bornes de la pila. Así, la tensión que se pierde en los cables y en los contactos del circuito no entra en la medida.'}),

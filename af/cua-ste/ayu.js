@@ -24,7 +24,7 @@ AYU=ayuda([
  ['fcc',aB(-88,-70,14,52,-1,62),'Salida de continua','Se usa en la parte 1, con la resistencia de 100 Ω.',''],
  ['fca',aB(-62.5,-44.5,14,52,-1,62),'Salida de alterna','Se usa en la parte 2, para dar a la bombilla varios amperios.','¿Da igual que sea alterna? Para calentar, sí: los polímetros dan el valor eficaz, el de la continua que calentaría lo mismo.'],
  ['ffi',aB(39,83,14,52,-1,6),'Salidas fijas',ayNO,'Dan siempre 6 V y 12 V, y aquí la tensión tiene que poder cambiarse.'],
- ['fpe',aC(TSK.pe[0],TSK.pe[1],8.5,-1,6),'Toma de tierra',ayNO,''],
+ ['fpe',aC(TSK.pe[0],TSK.pe[1],8.5,-1,6),...ayGN('f.ti',0)],['fle',aC(-65,99.8,4.4,-3,6),...ayGN('f.led')],ayRED('f',RIG,TR.D),
  ['fbt',aC(TBR[0],TBR[1],11,-4,18),'Fusible automático','Corta la corriente de la bombilla si pasa de 6 A durante un rato. Después se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «6» que lleva escrito es su corriente, en amperios.',{k:'fbt',de:()=>FUE.btn.B}],
  ['fbf',{f:(x,y,z)=>z>-4&&z<18&&Math.abs(y-72.8)<10&&TBF.some(q=>Math.abs(x-q[0])<10),o:()=>TBF.flatMap(q=>[0,1,2,3,4,5,6,7].map(i=>V3((q[0]+8*Math.cos(i*Math.PI/4))/1000,(q[1]+8*Math.sin(i*Math.PI/4))/1000,.006))),n:14},'Fusibles automáticos',ayNO,'Son los de las dos salidas fijas, que están libres.',{k:['fi0','fi1']}]]},
 ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
@@ -38,10 +38,10 @@ ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()
  op:['Salida','Da la tensión de la termopila ya multiplicada. Va al polímetro «Salida».','Llega hasta 10 V. Si se queda parada ahí, la amplificación es demasiado grande.']}),
 ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>DIA(0),tag:'p0',d:'Mide la salida del amplificador, que es la tensión de la termopila, <i>V</i><sub>term</sub>, multiplicada por mil: la medida de lo que radia el filamento.',c:'Tarda unos segundos en llegar a su valor, porque las uniones de la termopila se calientan poco a poco.',
  s:['Se usa en tensión continua, en el menor alcance en el que quepa la lectura.',ayUNO]}),
-ayPol(M2,'mb',{a:'Polímetro «Corriente I»',t:'Polímetro «Corriente I»',md:()=>DIA(1),tag:'p1',d:'Mide la corriente <i>I</i> del filamento. Está en serie con él: toda la corriente pasa por el polímetro.',c:'Con <i>V</i> e <i>I</i> se calcula la resistencia del filamento.',
+ayPol(M2,'mb',{fn:['DCA','ACA'],a:'Polímetro «Corriente I»',t:'Polímetro «Corriente I»',md:()=>DIA(1),tag:'p1',d:'Mide la corriente <i>I</i> del filamento. Está en serie con él: toda la corriente pasa por el polímetro.',c:'Con <i>V</i> e <i>I</i> se calcula la resistencia del filamento.',
  s:['En la parte 1 se usa en 200 mA de continua, y en la parte 2, en 10 A de alterna.','El alcance tiene que corresponder al borne en el que está el cable.'],
  A:['Bornes de corriente','Por aquí entra la corriente: en la parte 1, por el de mA, y en la parte 2, por el de 10 A.','En la parte 2 pasan varios amperios, y el fusible del borne de mA se fundiría.']}),
-ayPol(M3,'mc',{a:'Polímetro «Tensión V»',t:'Polímetro «Tensión V»',md:()=>DIA(2),tag:'p2',d:'Mide la tensión <i>V</i> de la bombilla.',c:'Dividida entre la corriente da la resistencia del filamento, y con ella, su temperatura.',
+ayPol(M3,'mc',{fn:['DCV','ACV'],a:'Polímetro «Tensión V»',t:'Polímetro «Tensión V»',md:()=>DIA(2),tag:'p2',d:'Mide la tensión <i>V</i> de la bombilla.',c:'Dividida entre la corriente da la resistencia del filamento, y con ella, su temperatura.',
  s:['En la parte 1 se usa en 200 mV de continua, y en la parte 2, en 20 V de alterna.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].c,Object.keys(T).map(n=>['c'+n+k,CBC[k][0][n],...T[n]])))
 ],{pan:{'Mando de la fuente':'kf','Salida':'ma','I ':'mb','V ':'mc'}})}

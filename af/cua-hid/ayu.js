@@ -21,7 +21,8 @@ AYU=ayuda([
  ['fK',aC(AT.K[0],AT.K[1],32,-1,21),'Mando de la tensión','Cambia la tensión del tubo. Se deja en 5 kV.','Con más tensión las rayas brillan más, pero no se mueven: su posición depende de los átomos y de la red.',{k:'kv',de:()=>FAT.k.B}],
  ['fS',aC(AT.P[0],AT.P[1],17,-1,16),'Conmutador de la pantalla','Elige entre qué dos bornes mide la pantalla. Se deja entre los dos de los extremos, que son los del tubo.','',{k:'sp',de:()=>FAT.s.B}],
  ['fB',aB(54,82,17,114,-1,62),'Bornes de la alta tensión','El tubo se conecta entre el de arriba y el de abajo, que dan toda la tensión. Con el del centro tendría solo la mitad.',''],
- ['fT',aC(-.5,29.5,9,-1,5),'Toma de tierra',ayNO,'']]},
+ ['fT',aC(-.5,29.5,9,-1,5),...ayGN('f.ti',0)],
+ ['fL',{f:(x,y,z)=>z>-3&&z<5&&Math.abs(x-33.2)<3.6&&AT.S[1].some(v=>Math.abs(y-v)<3.6),o:()=>AT.S[1].flatMap(v=>[0,1,2,3,4,5,6,7].map(i=>V3((33.2+2.2*Math.cos(i*Math.PI/4))/1000,(v+2.2*Math.sin(i*Math.PI/4))/1000,.0010))),n:9},...ayTN('Pilotos de los bornes','Socket lights','Lucen los de los dos bornes entre los que mide la pantalla.','Those of the two sockets between which the display measures are lit.')],ayRED('f',RIG,AT.D)]},
 {a:'Camino de la luz',g:new THREE.Matrix4(),L:[
  ['ha1',Object.assign(aC(0,yt,6,(ZT+.018)*1000,(ZS+.494)*1000),{con:1}),'Luz del tubo','Llega a la red con todas sus longitudes de onda mezcladas.','El tubo emite luz en todas direcciones. Aquí se dibuja solo la que llega a la red.',{vol:1,si:()=>AUGON&&D.i>0,n:9}],
  ['ha2',Object.assign(aB(-95,95,yt-6,yt+6,(ZS+.508)*1000,(ZS+.660)*1000),{con:1}),'Luz difractada','Una parte sigue recta y el resto se desvía a los dos lados. Cada longitud de onda sale con su ángulo, <i>α</i>.','Son las direcciones en las que las ondas de todas las líneas de la red llegan en fase.',{vol:1,si:()=>AUGON&&D.i>0,n:30}]]},

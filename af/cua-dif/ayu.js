@@ -31,7 +31,7 @@ AYU=ayuda([
  ['bF',aB(-29,-13,-65.6,-38,-155,-98),'Bornes del filamento, F3 y F4','Por ellos entran los 6,3 V que calientan el filamento.','Es un circuito aparte del de la alta tensión.'],
  ['bC',aB(-29,-13,-80,-65.6,-155,-98),'Borne del cátodo, C5','Une el cátodo con el polo negativo de la fuente. Por aquí entran los electrones que luego forman el haz.',''],
  ['bA',aB(13,29,-88,-65.6,-155,-98),'Borne del ánodo, A1','Lleva al ánodo la tensión <i>U</i><sub>A</sub>. Por aquí salen los electrones, de vuelta a la fuente.',''],
- ['bG',aB(13,29,-65.6,-51,-155,-98),'Borne de la rejilla, G7',ayNO,'Este tubo no tiene rejilla.']]},
+ ['bG',aB(13,29,-65.6,-51,-155,-98),...ayTN('Borne de la rejilla, G7','Grid socket, G7','Lleva la tensión a la rejilla, en los tubos que la tienen. Este no la tiene.','Takes the voltage to the grid, in tubes that have one. This one does not.',0)]]},
 {a:'Fuente de alta tensión',g:FUE.g,m:FR,L:[
  ['fue',aB(-124,124,-24,96,-226,24),'Fuente de alta tensión','Da la tensión <i>U</i><sub>A</sub> que acelera los electrones, de 0 a 5 kV, y los 6,3 V que calientan el filamento.','Da muy poca corriente, como mucho 2 mA. Aun así, en el laboratorio los cables se ponen y se quitan con la fuente apagada.',{gen:1,de:()=>[FUE.B,FUE.k.B]}],
  ['fD',aB(-24.5,22.5,47,74,-2,5),'Pantalla de la fuente','Aquí se lee <i>U</i><sub>A</sub>, en kilovoltios. Aprecia 0,01 kV, y ese es su error.','¿Qué energía gana un electrón con 1 kV? 1000 eV: de ahí viene el electronvoltio.',{v:kv}],
@@ -39,7 +39,8 @@ AYU=ayuda([
  ['fF',aB(-19,17,21.5,39,-1,62),'Salida de 6,3 V','Calienta el filamento del tubo.','Es alterna: da igual qué cable va en cada borne.'],
  ['fT',aB(27.5,43.5,21.5,39,-1,62),'Toma de tierra','Unida al polo negativo, deja a cero voltios el cátodo y el filamento. Así solo hay alta tensión en el lado del ánodo.',''],
  ['fN',aB(77,93,21.5,39,-1,92),'Polo negativo','Va al cátodo del tubo: de aquí salen los electrones del haz. El cable amarillo lo une a tierra.',''],
- ['fP',aB(77,93,52,69,-1,62),'Polo positivo','Va al ánodo del tubo. Recoge los electrones que vuelven de él, y así se cierra el circuito.','']]},
+ ['fP',aB(77,93,52,69,-1,62),'Polo positivo','Va al ánodo del tubo. Recoge los electrones que vuelven de él, y así se cierra el circuito.',''],
+ ['fW',aB(EBR[0]*1000+42-13,EBR[0]*1000+42+13,EBR[1]*1000-10,EBR[1]*1000+10,(-EB.D-EB.z)*1000-12,(-EB.D-EB.z)*1000+4),...ayGN('f.sw'),{n:20}]]},
 {a:'Cables',L:[
  ['cR',aT(CBV.ro),'Cable del ánodo','Lleva al ánodo la alta tensión. Por él vuelven a la fuente los electrones que han llegado a la pantalla.','Son muy pocos: la corriente es de una o dos décimas de miliamperio.'],
  ['cA',aT(CBV.az),'Cable del cátodo','Une el polo negativo con el cátodo. Por él van los electrones de la fuente al tubo.',''],

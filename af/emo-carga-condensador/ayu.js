@@ -20,6 +20,7 @@ ayPol(AP,L,MET,{n:'Polímetro',d:'Mide la corriente '+I+' que carga o descarga e
  {sel:{d:'Va en A⎓, en el alcance de 20 µA, el más pequeño. Vale para todas las medidas, porque la corriente nunca pasa de 10 µA.'},
   cn:{t:'Conexión en serie',d:'En la carga, la corriente entra por mA y sale por COM. En la descarga va al revés, y por eso la lectura es negativa.'}});
 AP.cro={n:'Cronómetro',p:[CRO.g],d:'Da el tiempo '+ayS('t')+' que lleva cargándose el condensador. «Cargar» lo pone en marcha desde cero a la vez que mueve el conmutador, para que '+ayS('t')+' = 0 sea justo el comienzo de la carga.'};
+ayCro(L,'cro',CRO);
 /* ----- cables ----- */
 AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'R1','R2','R3'),{a:'cab',t:'Cables rojos',d:'Llevan la corriente de la fuente al conmutador, de ahí a las resistencias y de estas al polímetro. Todo está en serie, así que '+I+' es la misma en todo el circuito.'});

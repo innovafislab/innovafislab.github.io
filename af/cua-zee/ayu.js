@@ -24,14 +24,18 @@ LEN(LE2,'le2','Lente de 300 mm','Forma la imagen de los anillos. Cada anillo es 
  ['pom',aB(-14,16,-120,102,-76,76),'Polarizador',POT,'Para ponerlo en el banco, púlsalo o usa «Poner polarizador».',{gen:1,de:()=>[POB.B,POB.K],k:'pom',si:()=>lib()&&!S.pol}]]},
 LEN(LE3,'le3','Lente de 50 mm','Hace de lupa: a través de ella, la cámara ve los anillos que forma la lente de 300 mm.',''),
 {a:'Cámara',g:CAZ.g,L:[['cam',aB(-54,38,-120,34,-34,34),'Cámara','Toma la imagen de los anillos y la envía al ordenador, para medir en ella los radios.','',{gen:1,de:CAZ.B}]]},
-{a:'Fuente',g:PSU.g,m:zfM,L:[['fue',aB(-120,120,-14,190,-262,60),'Fuente de la lámpara','Alimenta la lámpara de cadmio. No hay nada que ajustar en ella.','',{gen:1,de:PSU.B}]]},
-{a:'Ordenador',g:ORD.p,L:[['ord',aB(-68,68,-1,46,-132,30),'Ordenador','Recibe la imagen de la cámara. Su programa dibuja el círculo con el que se miden los radios.','',{gen:1,de:ORD.C}]]},
+{a:'Fuente',g:PSU.g,m:zfM,L:[['fue',aB(-120,120,-14,190,-262,60),'Fuente de la lámpara','Alimenta la lámpara de cadmio. No hay nada que ajustar en ella.','',{gen:1,de:PSU.B}],
+ ['zfS',aB(ZF.S[0]-10,ZF.S[0]+10,ZF.S[1]-21,ZF.S[1]+21,CUZ*1000-1,46),...ayTN('Salida para la lámpara','Lamp output','Aquí se enchufa el cable de la lámpara. Le da la tensión que necesita para encenderse y, después, limita su corriente.','The lamp cable is plugged in here. It gives the lamp the voltage it needs to light up and then limits its current.')],
+ ['zfL',aC(0,124.4,6,CUZ*1000-2,6),...ayGN('f.led')],ayRED('zf',RIG,ZF.D)]},
+{a:'Ordenador',g:ORD.p,L:[['ord',aB(-68,68,-1,46,-132,30),'Ordenador','Recibe la imagen de la cámara. Su programa dibuja el círculo con el que se miden los radios.','',{gen:1,de:ORD.C}],
+ ['orb',aC(40,MPC.Y*1000+(MPC.H*1000-3)/2,8,-3,5),...ayTN('Botón del ordenador','Computer button','Enciende y apaga el ordenador. Al empezar ya está encendido.','Switches the computer on and off. It is already on at the start.')]]},
 {a:'Monitor',g:ORD.g,L:[
  ['mon',aB(-275,275,-1,492,-150,24),'Monitor','Enseña en directo lo que ve la cámara. Con «Medir anillos» se abre en grande, para medir los radios.','',{gen:1,de:ORD.B,k:'mon'}],
+ ['mob',aB(MOP.w*500-28,MOP.w*500-4,-MOP.h*500-11,-MOP.h*500-5,-6,5),...ayTN('Botón del monitor','Monitor button','Enciende y apaga el monitor. Al empezar ya está encendido, y el piloto de al lado lo dice.','Switches the monitor on and off. It is already on at the start, as the light next to it shows.'),{m:ORD.m,n:12}],
  ['ani',aB((PAI.x-PAI.w/2)*1000,(PAI.x+PAI.w/2)*1000,PAI.y*1000-PAI.w*500*RING.FH/RING.FW,PAI.y*1000+PAI.w*500*RING.FH/RING.FW,-4,3),'Anillos','Con campo, cada anillo sale desdoblado en tres. En estos tríos se miden los radios: <i>r</i><sub>p,a</sub>, el del central, y <i>r</i><sub>p,b</sub>, el de un vecino.','Cuanto mayor es el campo, más se separan los tres.',{m:ORD.m,con:1,si:()=>!!ve()}]]},
 {a:'Banco óptico',g:BAN,L:[
  ['ban',aB(-501,501,-1,150,-118,118),'Banco óptico','Mantiene alineadas la lámpara, las lentes, el interferómetro y la cámara.','En esta práctica todo está ya en su sitio: solo se mueven las piezas polares y el polarizador.',{gen:1,de:BAB}],
- ['reg',aB(-500,500,69.5,72.4,25,38),'Regla del banco',ayNO,'',{n:150}]]},
+ ['reg',aB(-500,500,69.5,72.4,25,38),...ayTN('Regla del banco','Bench scale','Da la posición de cada pieza a lo largo del banco.','Gives the position of each part along the bench.',0),{n:150}]]},
 {a:'Campo y luz',g:MX(XIM,ZYA,0),L:[['lin',Object.assign(aB(-14,14,-14,14,-25,25),{con:1}),'Campo magnético','Va de una pieza polar a la otra, con la lámpara en medio. Las líneas se marcan más cuanto mayor es.','La luz que llega a la cámara sale perpendicular a él. Por eso se ven los tres anillos de cada trío.',{vol:1,tras:1,n:24,si:()=>!!AUGON}]]},
 {a:'Campo y luz',g:EJ,L:[
  ['lu1',Object.assign(aC(0,0,12,184,366),{con:1}),'Luz de la lámpara','Lleva todas las líneas del cadmio. De ellas, el filtro del interferómetro deja pasar solo la roja.','',{vol:1,n:30,si:()=>!!AUGON}],

@@ -11,6 +11,7 @@ L.p1=Object.assign(ayCa(HZ,'P1'),{a:'cob',t:'Cable entre las dos bobinas',d:'Las
 /* ----- sonda y teslámetro ----- */
 AP.prb={n:'Sonda Hall',p:[PRB.g],d:'Mide el campo '+B+'. Va en el entrehierro porque dentro del hierro no se puede meter. Como ese hueco es muy estrecho, el campo que lo cruza es casi el mismo que hay dentro del núcleo.'};
 AP.te={n:'Teslámetro',p:[TES.g],d:'Da el campo '+B+' que mide la sonda, en militeslas y con su signo. Se anota junto a la corriente '+I+' en cada punto del ciclo.'};
+ayTeF(L,'te',TES);
 /* ----- fuente ----- */
 ayF12(AP,L,SRB,{ap:{n:'Fuente de alimentación',p:[SRB.g,...CPS.map(o=>o.g)],d:'Da la corriente '+I+' de las bobinas. En cada serie se cambia siempre en el mismo sentido: si se vuelve atrás, aunque sea un poco, el hierro sigue otro camino y el ciclo ya no vale.'},
  A:{t:'Mando de la corriente',d:'Con él se recorre el ciclo: '+I+' baja de 2 A a 0 y vuelve a subir hasta 2 A, de 0,2 A en 0,2 A. Al empezar cada subida se va más despacio, porque ahí es donde '+B+' cambia de signo.'},
