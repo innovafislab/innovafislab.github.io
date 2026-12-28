@@ -1,18 +1,34 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>In the oscilloscope, a beam of electrons sweeps the screen from left to right at constant speed, and the voltage being measured deflects it vertically. The bright dot thus draws how the voltage changes with time. In this part the period, <i>T</i>, of the wave of a function generator is measured.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>In the oscilloscope, a beam of electrons sweeps the screen from left to right at constant speed, and the voltage being measured deflects it vertically. The bright dot thus draws how the voltage changes with time. In this part the voltage of that wave is measured.</p>
+<p>A multimeter does not give the peak voltage but the rms one, which is that of the direct voltage that would dissipate the same power in a resistor.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3_en.html
+<p>A direct-voltage source keeps the chosen voltage between its terminals even if the current drawn by the circuit changes, up to a maximum. The coarse knob changes it quickly and the fine one adjusts it. A multimeter connected in parallel measures the voltage it gives.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To learn how to use an oscilloscope, a function generator, a direct voltage source and a multimeter.</p>
 <h2>Theory</h2>
-<p class="pp pp1">The oscilloscope draws the voltage against time. Horizontally, each division is worth what the TIEMPO/DIV knob indicates. The period <i>T</i> gives the frequency:</p>
+<p class="pp pp1">Horizontally, each division of the screen is worth what the TIEMPO/DIV knob indicates. The period, <i>T</i>, gives the frequency, <i>f</i>, with the equation</p>
 <div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div></div>
-<p class="pp pp2">Vertically, each division of the screen is worth what the VOLTIOS/DIV knob indicates. The peak voltage, <i>V</i><sub>P</sub>, is half the peak-to-peak one, <i>V</i><sub>PP</sub>, and what a multimeter measures in alternating current is the rms voltage, <i>V</i><sub>ef</sub>:</p>
+<p class="pp pp2">Vertically, each division of the screen is worth what the VOLTIOS/DIV knob indicates. The peak voltage, <i>V</i><sub>P</sub>, is half the peak-to-peak one, <i>V</i><sub>PP</sub>, and what a multimeter measures in alternating current is the rms voltage, <i>V</i><sub>ef</sub>, that is,</p>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P equals V sub P P over two"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P equals square root of two times V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
 <p class="pp pp3">The source has two outputs that can be set from 0 to 20&nbsp;V, <i>A</i> and <i>B</i>, each with a coarse knob and a fine one, and a fixed one of about 5&nbsp;V. Its screen shows the voltage of <i>A</i> on the left and that of <i>B</i> on the right.</p>
 <h2>What to do</h2>
 <p class="pp pp1">Set the generator to 50, 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> and 10<sup>4</sup>&nbsp;Hz, with “<i>f</i>&nbsp;÷&nbsp;10”, “<i>f</i>&nbsp;×&nbsp;10” and “Frequency”.</p>
-<p class="pp pp1">Each time, choose the time scale in which one period takes up as much of the screen as possible (“Enlarge screen”). Count its divisions and multiply them by what each one is worth: that is <i>T</i>. Work out <i>f</i> with its error and compare it with that of the generator.</p>
-<p class="pp pp2">With 100&nbsp;Hz, measure in four cases: with “Amplitude” at its maximum, at the centre, at the centre with one “−20&nbsp;dB” button pressed and at its maximum with both.</p>
-<p class="pp pp2">Each time, choose the voltage scale in which the wave takes up as much of the screen as possible (“Enlarge screen”). Count the divisions between the minimum and the maximum and multiply them by what each one is worth: that is <i>V</i><sub>PP</sub>. Work out <i>V</i><sub>P</sub> and <i>V</i><sub>ef</sub>, with their errors, and compare <i>V</i><sub>ef</sub> with that of the multimeter.</p>
+<p class="pp pp1">Each time, choose the time scale in which one period takes up as much of the screen as possible (“Enlarge screen”). Count its divisions and multiply them by what each one is worth to obtain <i>T</i>. Work out <i>f</i> with its error and compare it with that of the generator.</p>
+<p class="pp pp2">With 100&nbsp;Hz, measure in four cases, with “Amplitude” at its maximum, at the centre, at the centre with one “−20&nbsp;dB” button pressed and at its maximum with both.</p>
+<p class="pp pp2">Each time, choose the voltage scale in which the wave takes up as much of the screen as possible (“Enlarge screen”). Count the divisions between the minimum and the maximum and multiply them by what each one is worth to obtain <i>V</i><sub>PP</sub>. Work out <i>V</i><sub>P</sub> and <i>V</i><sub>ef</sub>, with their errors, and compare <i>V</i><sub>ef</sub> with that of the multimeter.</p>
 <p class="pp pp3">Before connecting anything to a source, its voltage must be turned down to the minimum. Press “Switch off outputs”, turn down “<i>B</i>&nbsp;coarse”, press “Switch on outputs”, turn up “<i>B</i>&nbsp;coarse” to nearly 5&nbsp;V and adjust “<i>B</i>&nbsp;fine” until the multimeter shows 5.00&nbsp;V.</p>
 <p class="pp pp3">Try other voltages and compare the source with the multimeter. “Source&nbsp;<i>B</i> in mA” shows the current, almost zero because the multimeter has a large resistance.</p>
 <h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
@@ -21,8 +37,8 @@
 <table class="pp pp2"><tr><th>Generator</th><th><i>V</i><sub>PP</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>P</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>Maximum</td><td></td><td></td><td></td></tr><tr><td>Centre</td><td></td><td></td><td></td></tr><tr><td>Centre, one button</td><td></td><td></td><td></td></tr><tr><td>Maximum, both</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p class="pp pp1">The error of the reading on the screen is 0.2 divisions times what each one is worth. That of the generator, one unit of the last digit.</p>
-<p class="pp pp2">The error of the reading on the screen is 0.2 divisions times what each one is worth. That of the multimeter, one unit of the last digit: use the lowest range that fits the reading (“V” button).</p>
-<p class="pp pp3">The error is one unit of the last digit: 0.1&nbsp;V on the source and 0.01&nbsp;V on the multimeter, on the 20&nbsp;V range.</p>
+<p class="pp pp2">The error of the reading on the screen is 0.2 divisions times what each one is worth. That of the multimeter, one unit of the last digit. Use the lowest range that fits the reading (“V” button).</p>
+<p class="pp pp3">The error is one unit of the last digit, that is, 0.1&nbsp;V on the source and 0.01&nbsp;V on the multimeter, on the 20&nbsp;V range.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p>With “Show help”, point at a control and you will see what it is for.</p>

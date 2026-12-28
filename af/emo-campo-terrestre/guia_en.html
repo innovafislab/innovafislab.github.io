@@ -1,11 +1,29 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical one, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.</p>
+<p>In part&nbsp;2 it will be compared with the field of two Helmholtz coils, which is uniform at their centre and proportional to the current, <i>I</i>. In this part that proportion is measured with a Hall probe.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical one, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.</p>
+<p>The needle of a compass lines up with the total field. The coils add a known one, perpendicular to <sup>h</sup><i>B</i><sub>E</sub>, and the needle turns away from the north by an angle <i>α</i>, larger the larger the current.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3_en.html
+<p>The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical one, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.</p>
+<p>If the needle can turn in the vertical plane that runs from north to south, it lines up with the field and tilts by an angle <i>θ</i> below the horizontal. With it and with <sup>h</sup><i>B</i><sub>E</sub>, <sup>v</sup><i>B</i><sub>E</sub> is worked out.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To measure the horizontal and vertical components of the Earth’s magnetic field in the laboratory.</p>
 <h2>Theory</h2>
 <p class="pp pp1">Two Helmholtz coils carrying a current <i>I</i> create at their centre a horizontal field</p>
 <div class="pp pp1"><div class="eq" data-tex="B_H=K\,I" aria-label="B sub H equals K times I"><i>B</i><sub>H</sub> = <i>K I</i></div></div>
 <p class="pp pp1">where the constant <i>K</i> depends on the coils.</p>
-<p class="pp pp2">The compass points along the sum of the field of the coils, <i>K I</i>, and the horizontal component of the Earth’s, <sup>h</sup><i>B</i><sub>E</sub>, perpendicular to it. It turns away from the north by an angle <i>α</i>:</p>
+<p class="pp pp2">The compass points along the sum of the field of the coils, <i>K I</i>, and the horizontal component of the Earth’s, <sup>h</sup><i>B</i><sub>E</sub>, perpendicular to it. It turns away from the north by an angle <i>α</i> that satisfies</p>
 <div class="pp pp2"><div class="eq" data-tex="K\,I={}^{h}\!B_E\,\operatorname{tan}\alpha" aria-label="K times I equals the horizontal component of B sub E times tangent of alpha"><i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>α</i></div></div>
 <p class="pp pp3">Free to move in a vertical plane, the needle lines up with the Earth’s field, tilted at an angle <i>θ</i> to the horizontal. Its vertical component is</p>
 <div class="pp pp3"><div class="eq" data-tex="{}^{v}\!B_E={}^{h}\!B_E\,\operatorname{tan}\theta" aria-label="vertical component of B sub E equals its horizontal component times tangent of theta"><sup>v</sup><i>B</i><sub>E</sub> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>θ</i></div></div>
@@ -13,7 +31,7 @@
 <p class="pp pp1"><b>Calibrating the coils.</b> Press “Switch off source” and set the teslameter to zero with “Zero”. Switch it on and, with “Voltage” and “Fine tuning”, take <i>I</i> from 0.25 to 2&nbsp;A, in steps of 0.25&nbsp;A. Each time, wait for the reading to settle and write down <i>I</i> and <i>B</i><sub>H</sub>.</p>
 <p class="pp pp1">Plot <i>B</i><sub>H</sub> against <i>I</i>, fit a straight line and obtain <i>K</i> with its error.</p>
 <p class="pp pp2"><b>Horizontal component.</b> Wait for the needle to stop and turn “Compass” until it is at zero. Press “Switch on source” and lower the current very slowly, with “Voltage” and “Fine tuning”, so that the deflection goes from 80° to 10°, in steps of 10°. Write down <i>I</i> each time.</p>
-<p class="pp pp2">Below 0.2&nbsp;A, press “mA socket”: the ammeter gives more digits. No more than 200&nbsp;mA may go through that socket.</p>
+<p class="pp pp2">Below 0.2&nbsp;A, press “mA socket”, with which the ammeter gives more digits. No more than 200&nbsp;mA may go through that socket.</p>
 <p class="pp pp2">Plot <i>K I</i> against tan&nbsp;<i>α</i>, fit a straight line and obtain <sup>h</sup><i>B</i><sub>E</sub> with its error.</p>
 <p class="pp pp3"><b>Vertical component.</b> Wait for the needle to stop and read <i>θ</i>, which is counted from the zero of the circle.</p>
 <p class="pp pp3">Work out <sup>v</sup><i>B</i><sub>E</sub> and the total field of the Earth, <i>B</i><sub>E</sub>, and compare them with the values expected in Madrid.</p>
@@ -24,8 +42,8 @@
 <table class="pp pp2"><tr><th><i>α</i> ± <i>ε</i> (°)</th><th><i>I</i> ± <i>ε</i> (A)</th><th>tan&nbsp;<i>α</i> ± <i>ε</i></th><th><i>K I</i> ± <i>ε</i> (mT)</th></tr><tr><td>80</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>θ</i> ± <i>ε</i> (°)</th><th><sup>v</sup><i>B</i><sub>E</sub> ± <i>ε</i> (mT)</th><th><i>B</i><sub>E</sub> ± <i>ε</i> (mT)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="pp pp1">The error of each reading is one unit of the last digit: 0.01&nbsp;A on the ammeter and 0.01&nbsp;mT on the teslameter.</p>
-<p class="pp pp2">The error of <i>I</i> is one unit of the last digit: 0.01&nbsp;A at the 10&nbsp;A socket and 0.1&nbsp;mA at the mA socket (200&nbsp;mA range). That of <i>α</i> is 1°, half a division of the circle.</p>
+<p class="pp pp1">The error of each reading is one unit of the last digit, that is, 0.01&nbsp;A on the ammeter and 0.01&nbsp;mT on the teslameter.</p>
+<p class="pp pp2">The error of <i>I</i> is one unit of the last digit, that is, 0.01&nbsp;A at the 10&nbsp;A socket and 0.1&nbsp;mA at the mA socket (200&nbsp;mA range). That of <i>α</i> is 1°, half a division of the circle.</p>
 <p class="pp pp3">The error of <i>θ</i> is 1°, half a division of the circle.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>

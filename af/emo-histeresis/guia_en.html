@@ -1,9 +1,15 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>Iron is divided into domains, regions with all their atoms magnetised in the same direction. The field of the coils lines them up and the total field, <i>B</i>, is multiplied. When the current is removed not all of them return to their initial orientation, and a remanent field is left. That is why <i>B</i> depends on what has happened to the iron before. This is hysteresis.</p>
+<p>In a full cycle, <i>B</i> against the excitation of the coils, <i>H</i>, draws a closed curve. Its area is the energy lost as heat per unit volume.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p class="pp pp1">To measure the hysteresis loop of a solid iron core and to obtain from it its saturation, remanent and coercive fields and the energy it loses in each cycle.</p>
 <p class="pp pp2">To measure the hysteresis loop of a laminated iron core and to obtain from it its saturation, remanent and coercive fields and the energy it loses in each cycle.</p>
 <h2>Theory</h2>
-<p>In iron, the field <i>B</i> is not proportional to the excitation <i>H</i> created by the coils: it also depends on what has happened to the iron before. <i>H</i> comes from the current <i>I</i>, the turns of the two coils and the mean length of the core, <i>l</i>:</p>
+<p>The excitation <i>H</i> is obtained from the current <i>I</i>, the turns of the two coils, <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>, and the mean length of the core, <i>l</i>, with the equation</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H times l equals N sub one times I plus N sub two times I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
 <p>In a full cycle, <i>B</i> against <i>H</i> draws a closed curve, and the energy lost is</p>
 <div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U equals the volume times the closed integral of H differential of B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
@@ -12,15 +18,15 @@
 <p>Turn up “Current” to 2&nbsp;A, to saturate the core, without writing anything down.</p>
 <p>Now measure the four series of the cycle, writing down <i>I</i> and <i>B</i> every 0.2&nbsp;A. Go down to 0. Press “Swap wires” and go up to 2&nbsp;A. Go down to 0. Press “Swap wires” again and go up to 2&nbsp;A.</p>
 <p>At the start of each rise, write them down every 0.05&nbsp;A until <i>B</i> changes sign.</p>
-<p>In each series, <i>I</i> always changes in the same direction: if you go past a value, do not go back, because the iron would follow another path.</p>
+<p>In each series, <i>I</i> always changes in the same direction. If you go past a value, do not go back, because the iron would follow another path.</p>
 <p>Work out <i>H</i> and plot <i>B</i> against <i>H</i>. Obtain <i>B</i><sub>s</sub> (saturation), <i>B</i><sub>r</sub> (what is left with <i>H</i>&nbsp;=&nbsp;0), <i>H</i><sub>c</sub> (the one that cancels <i>B</i>) and <i>U</i>. Work out as well the power that would be lost with an alternating current of 50&nbsp;Hz that saturated the core.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>
 <table><tr><th>Series</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, down</td><td></td><td></td><td></td></tr><tr><td>2, up (wires swapped)</td><td></td><td></td><td></td></tr><tr><td>3, down</td><td></td><td></td><td></td></tr><tr><td>4, up</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="pp pp1">Solid core: cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and <i>l</i>&nbsp;=&nbsp;36.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
-<p class="pp pp2">Laminated core: cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and <i>l</i>&nbsp;=&nbsp;35.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
+<p class="pp pp1">The solid core has a cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and a mean length <i>l</i>&nbsp;=&nbsp;36.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
+<p class="pp pp2">The laminated core has a cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and a mean length <i>l</i>&nbsp;=&nbsp;35.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
 <p><i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600 turns. Air gap, <i>d</i>&nbsp;=&nbsp;2.0&nbsp;±&nbsp;0.1&nbsp;mm.</p>
-<p>The error of each reading is one unit of the last digit: 0.01&nbsp;A on the ammeter and 0.1&nbsp;mT on the teslameter (1&nbsp;mT above 200&nbsp;mT).</p>
+<p>The error of each reading is one unit of the last digit, that is, 0.01&nbsp;A on the ammeter and 0.1&nbsp;mT on the teslameter (1&nbsp;mT above 200&nbsp;mT).</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>

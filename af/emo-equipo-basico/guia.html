@@ -1,17 +1,33 @@
+<!--exp-->
+<h2>El experimento</h2>
+<div class="pp pp1">
+//@@FILE esq_p1.html
+<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide lo desvía en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte se mide el periodo, <i>T</i>, de la onda de un generador de funciones.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2.html
+<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide lo desvía en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte se mide la tensión de esa onda.</p>
+<p>Un polímetro no da la tensión de pico, sino la eficaz, que es la de la tensión continua que disiparía la misma potencia en una resistencia.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3.html
+<p>Una fuente de tensión continua mantiene entre sus bornes la tensión que se elige, aunque cambie la corriente que le pide el circuito, hasta un máximo. El mando grueso la cambia deprisa y el fino la ajusta. Un polímetro conectado en paralelo mide la tensión que da.</p>
+</div>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Aprender a manejar un osciloscopio, un generador de funciones, una fuente de tensión continua y un polímetro.</p>
 <h2>Fundamento</h2>
-<p class="pp pp1">El osciloscopio dibuja la tensión frente al tiempo. En horizontal, cada división vale lo que señala el mando TIEMPO/DIV. Del periodo <i>T</i> sale la frecuencia:</p>
+<p class="pp pp1">En horizontal, cada división de la pantalla vale lo que señala el mando TIEMPO/DIV. Del periodo, <i>T</i>, se obtiene la frecuencia, <i>f</i>, con la ecuación</p>
 <div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div></div>
-<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la de pico a pico, <i>V</i><sub>PP</sub>, y la que mide un polímetro en alterna es la eficaz, <i>V</i><sub>ef</sub>:</p>
+<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la de pico a pico, <i>V</i><sub>PP</sub>, y la que mide un polímetro en alterna es la eficaz, <i>V</i><sub>ef</sub>, es decir,</p>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P igual a V sub P P partido por dos"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P igual a raíz cuadrada de dos por V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
 <p class="pp pp3">La fuente tiene dos salidas que se regulan de 0 a 20&nbsp;V, <i>A</i> y <i>B</i>, cada una con un mando grueso y otro fino, y una fija de unos 5&nbsp;V. Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha.</p>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Pon en el generador 50, 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> y 10<sup>4</sup>&nbsp;Hz, con «<i>f</i>&nbsp;÷&nbsp;10», «<i>f</i>&nbsp;×&nbsp;10» y «Frecuencia».</p>
-<p class="pp pp1">Cada vez, elige la escala de tiempo en la que un periodo ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta sus divisiones y multiplícalas por lo que vale cada una: es <i>T</i>. Calcula <i>f</i> con su error y compárala con la del generador.</p>
-<p class="pp pp2">Con 100&nbsp;Hz, mide en cuatro casos: con «Amplitud» al máximo, en el centro, en el centro con un botón «−20&nbsp;dB» pulsado y al máximo con los dos.</p>
-<p class="pp pp2">Cada vez, elige la escala de tensión en la que la onda ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta las divisiones entre el mínimo y el máximo y multiplícalas por lo que vale cada una: es <i>V</i><sub>PP</sub>. Calcula <i>V</i><sub>P</sub> y <i>V</i><sub>ef</sub>, con sus errores, y compara <i>V</i><sub>ef</sub> con la del polímetro.</p>
+<p class="pp pp1">Cada vez, elige la escala de tiempo en la que un periodo ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta sus divisiones y multiplícalas por lo que vale cada una para obtener <i>T</i>. Calcula <i>f</i> con su error y compárala con la del generador.</p>
+<p class="pp pp2">Con 100&nbsp;Hz, mide en cuatro casos, con «Amplitud» al máximo, en el centro, en el centro con un botón «−20&nbsp;dB» pulsado y al máximo con los dos.</p>
+<p class="pp pp2">Cada vez, elige la escala de tensión en la que la onda ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta las divisiones entre el mínimo y el máximo y multiplícalas por lo que vale cada una para obtener <i>V</i><sub>PP</sub>. Calcula <i>V</i><sub>P</sub> y <i>V</i><sub>ef</sub>, con sus errores, y compara <i>V</i><sub>ef</sub> con la del polímetro.</p>
 <p class="pp pp3">Antes de conectar algo a una fuente hay que bajar su tensión al mínimo. Pulsa «Apagar salidas», baja «<i>B</i>&nbsp;grueso», pulsa «Encender salidas», sube «<i>B</i>&nbsp;grueso» hasta cerca de 5&nbsp;V y ajusta «<i>B</i>&nbsp;fino» hasta que el polímetro marque 5,00&nbsp;V.</p>
 <p class="pp pp3">Prueba otras tensiones y compara la fuente con el polímetro. «Fuente&nbsp;<i>B</i> en mA» enseña la intensidad, casi nula porque el polímetro tiene mucha resistencia.</p>
 <h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
@@ -20,8 +36,8 @@
 <table class="pp pp2"><tr><th>Generador</th><th><i>V</i><sub>PP</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>P</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>Máximo</td><td></td><td></td><td></td></tr><tr><td>Centro</td><td></td><td></td><td></td></tr><tr><td>Centro, un botón</td><td></td><td></td><td></td></tr><tr><td>Máximo, los dos</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p class="pp pp1">El error de la lectura en la pantalla es 0,2 divisiones por lo que vale cada una. El del generador, una unidad de la última cifra.</p>
-<p class="pp pp2">El error de la lectura en la pantalla es 0,2 divisiones por lo que vale cada una. El del polímetro, una unidad de la última cifra: usa el alcance más bajo en el que quepa la lectura (botón «V»).</p>
-<p class="pp pp3">El error es una unidad de la última cifra: 0,1&nbsp;V en la fuente y 0,01&nbsp;V en el polímetro, en el alcance de 20&nbsp;V.</p>
+<p class="pp pp2">El error de la lectura en la pantalla es 0,2 divisiones por lo que vale cada una. El del polímetro, una unidad de la última cifra. Usa el alcance más bajo en el que quepa la lectura (botón «V»).</p>
+<p class="pp pp3">El error es una unidad de la última cifra, es decir, 0,1&nbsp;V en la fuente y 0,01&nbsp;V en el polímetro, en el alcance de 20&nbsp;V.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p>Con «Mostrar ayuda», señala un mando y verás para qué sirve.</p>

@@ -1,3 +1,20 @@
+<!--exp-->
+<h2>El experimento</h2>
+<div class="pp pp1">
+//@@FILE esq_p1.html
+<p>La corriente alterna del primario crea un flujo magnético variable, y el núcleo de hierro lo lleva hasta el secundario. Según la ley de Faraday, en cada espira de los dos se induce la misma tensión. Las tensiones son por eso proporcionales al número de espiras, <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>.</p>
+<p>Una pequeña parte del flujo se escapa del hierro, y por eso la tensión de salida es algo menor que la de un transformador ideal.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2.html
+<p>La corriente alterna del primario crea un flujo magnético variable, y el núcleo de hierro lo lleva hasta el secundario. Según la ley de Faraday, en cada espira de los dos se induce la misma tensión. Si no hubiera pérdidas, la potencia de salida sería igual a la de entrada, y las corrientes, inversamente proporcionales al número de espiras, <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3.html
+<p>La corriente alterna del primario crea un flujo magnético variable, y el núcleo de hierro lo lleva hasta el secundario. Según la ley de Faraday, en cada espira de los dos se induce la misma tensión. Al poner más espiras en el secundario, <i>N</i><sub>2</sub>, la tensión de salida crece en la misma proporción.</p>
+<p>Una pequeña parte del flujo se escapa del hierro, y por eso la tensión de salida es algo menor que la de un transformador ideal.</p>
+</div>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p class="pp pp1">Medir el coeficiente de acoplamiento <i>f</i> de un transformador con la tensión de salida frente a la de entrada.</p>
 <p class="pp pp2">Medir el coeficiente de acoplamiento <i>f</i> de un transformador con la corriente de salida frente a la de entrada.</p>
@@ -7,10 +24,10 @@
 <div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a f por N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
 <p class="pp pp2">En un transformador con <i>N</i><sub>1</sub> espiras en el primario y <i>N</i><sub>2</sub> en el secundario, la corriente de salida es</p>
 <div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a uno partido por f, por N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
-<p>donde <i>f</i> es el coeficiente de acoplamiento: en el transformador ideal vale 1, y en el real, menos, porque se pierde parte del flujo magnético.</p>
+<p>donde <i>f</i> es el coeficiente de acoplamiento, que vale 1 en el transformador ideal y menos en el real.</p>
 <h2>Qué hacer</h2>
 <p>El circuito está en la hoja de la mesa («Ver el esquema»).</p>
-<p class="pp pp1">Con <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, lleva <i>V</i><sub>1</sub> de 1 a 10&nbsp;V, de 0,5 en 0,5&nbsp;V: «Fuente» da los saltos grandes y «Reóstato», el ajuste. Anota <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>, que lee el mismo voltímetro con «Medir <i>V</i><sub>1</sub>» y «Medir <i>V</i><sub>2</sub>».</p>
+<p class="pp pp1">Con <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, lleva <i>V</i><sub>1</sub> de 1 a 10&nbsp;V, de 0,5 en 0,5&nbsp;V. «Fuente» da los saltos grandes y «Reóstato», el ajuste. Anota <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>, que lee el mismo voltímetro con «Medir <i>V</i><sub>1</sub>» y «Medir <i>V</i><sub>2</sub>».</p>
 <p class="pp pp1">Representa <i>V</i><sub>2</sub> frente a <i>V</i><sub>1</sub>, ajusta la recta <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>&nbsp;<i>V</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i> y obtén <i>f</i> con su error.</p>
 <p class="pp pp2">Con <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, cambia <i>I</i><sub>1</sub> con «Fuente» y «Reóstato» y anota <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> en unos diez puntos, sin pasar de 5&nbsp;A.</p>
 <p class="pp pp2">Representa <i>I</i><sub>2</sub> frente a <i>I</i><sub>1</sub>, ajusta la recta <i>I</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>′&nbsp;<i>I</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i>′ y obtén <i>f</i> con su error. Compáralo con el que dan las tensiones.</p>
@@ -23,9 +40,9 @@
 <table class="pp pp2"><tr><th><i>I</i><sub>1</sub> ± <i>ε</i> (A)</th><th><i>I</i><sub>2</sub> ± <i>ε</i> (A)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p class="pp pp1">El error de <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub> es una unidad de la última cifra: 0,01&nbsp;V en el alcance de 20&nbsp;V∼.</p>
-<p class="pp pp2">El error de <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> es una unidad de la última cifra: 0,01&nbsp;A.</p>
-<p class="pp pp3">El error de <i>V</i><sub>2</sub> es una unidad de la última cifra: 0,001&nbsp;V en el alcance de 2&nbsp;V∼. Las espiras se toman sin error.</p>
+<p class="pp pp1">El error de <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub> es una unidad de la última cifra, es decir, 0,01&nbsp;V en el alcance de 20&nbsp;V∼.</p>
+<p class="pp pp2">El error de <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> es una unidad de la última cifra, es decir, 0,01&nbsp;A.</p>
+<p class="pp pp3">El error de <i>V</i><sub>2</sub> es una unidad de la última cifra, es decir, 0,001&nbsp;V en el alcance de 2&nbsp;V∼. Las espiras se toman sin error.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p class="pp pp2">Si salta el disyuntor de la fuente, sube el reóstato y pulsa «Rearmar».</p>

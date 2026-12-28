@@ -1,4 +1,21 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>The alternating current of the primary creates a changing magnetic flux, and the iron core takes it to the secondary. According to Faraday’s law, the same voltage is induced in each turn of both. The voltages are therefore proportional to the number of turns, <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>.</p>
+<p>A small part of the flux escapes from the iron, and so the output voltage is somewhat lower than that of an ideal transformer.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>The alternating current of the primary creates a changing magnetic flux, and the iron core takes it to the secondary. According to Faraday’s law, the same voltage is induced in each turn of both. If there were no losses, the output power would be equal to the input one, and the currents, inversely proportional to the number of turns, <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>.</p>
+</div>
+<div class="pp pp3">
+//@@FILE esq_p3_en.html
+<p>The alternating current of the primary creates a changing magnetic flux, and the iron core takes it to the secondary. According to Faraday’s law, the same voltage is induced in each turn of both. With more turns in the secondary, <i>N</i><sub>2</sub>, the output voltage grows in the same proportion.</p>
+<p>A small part of the flux escapes from the iron, and so the output voltage is somewhat lower than that of an ideal transformer.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p class="pp pp1">To measure the coupling coefficient <i>f</i> of a transformer with the output voltage against the input one.</p>
 <p class="pp pp2">To measure the coupling coefficient <i>f</i> of a transformer with the output current against the input one.</p>
@@ -8,10 +25,10 @@
 <div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals f times N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
 <p class="pp pp2">In a transformer with <i>N</i><sub>1</sub> turns in the primary and <i>N</i><sub>2</sub> in the secondary, the output current is</p>
 <div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals one over f, times N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
-<p>where <i>f</i> is the coupling coefficient: it is 1 in the ideal transformer and less in the real one, because part of the magnetic flux is lost.</p>
+<p>where <i>f</i> is the coupling coefficient, which is 1 in the ideal transformer and less in the real one.</p>
 <h2>What to do</h2>
 <p>The circuit is on the sheet on the table (“See the diagram”).</p>
-<p class="pp pp1">With <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, take <i>V</i><sub>1</sub> from 1 to 10&nbsp;V, in steps of 0.5&nbsp;V: “Source” makes the large jumps and “Rheostat” the adjustment. Write down <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub>, which the same voltmeter reads with “Measure <i>V</i><sub>1</sub>” and “Measure <i>V</i><sub>2</sub>”.</p>
+<p class="pp pp1">With <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, take <i>V</i><sub>1</sub> from 1 to 10&nbsp;V, in steps of 0.5&nbsp;V. “Source” makes the large jumps and “Rheostat” the adjustment. Write down <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub>, which the same voltmeter reads with “Measure <i>V</i><sub>1</sub>” and “Measure <i>V</i><sub>2</sub>”.</p>
 <p class="pp pp1">Plot <i>V</i><sub>2</sub> against <i>V</i><sub>1</sub>, fit the straight line <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>&nbsp;<i>V</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i> and obtain <i>f</i> with its error.</p>
 <p class="pp pp2">With <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, change <i>I</i><sub>1</sub> with “Source” and “Rheostat” and write down <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> at about ten points, without going over 5&nbsp;A.</p>
 <p class="pp pp2">Plot <i>I</i><sub>2</sub> against <i>I</i><sub>1</sub>, fit the straight line <i>I</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>′&nbsp;<i>I</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i>′ and obtain <i>f</i> with its error. Compare it with the one given by the voltages.</p>
@@ -24,9 +41,9 @@
 <table class="pp pp2"><tr><th><i>I</i><sub>1</sub> ± <i>ε</i> (A)</th><th><i>I</i><sub>2</sub> ± <i>ε</i> (A)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="pp pp1">The error of <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub> is one unit of the last digit: 0.01&nbsp;V on the 20&nbsp;V∼ range.</p>
-<p class="pp pp2">The error of <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> is one unit of the last digit: 0.01&nbsp;A.</p>
-<p class="pp pp3">The error of <i>V</i><sub>2</sub> is one unit of the last digit: 0.001&nbsp;V on the 2&nbsp;V∼ range. The turns are taken as having no error.</p>
+<p class="pp pp1">The error of <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub> is one unit of the last digit, that is, 0.01&nbsp;V on the 20&nbsp;V∼ range.</p>
+<p class="pp pp2">The error of <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> is one unit of the last digit, that is, 0.01&nbsp;A.</p>
+<p class="pp pp3">The error of <i>V</i><sub>2</sub> is one unit of the last digit, that is, 0.001&nbsp;V on the 2&nbsp;V∼ range. The turns are taken as having no error.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="pp pp2">If the circuit breaker of the source trips, turn up the rheostat and press “Rearm”.</p>

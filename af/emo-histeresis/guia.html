@@ -1,8 +1,14 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>El hierro está dividido en dominios, regiones con todos sus átomos imanados en la misma dirección. El campo de las bobinas los orienta y el campo total, <i>B</i>, se multiplica. Al quitar la corriente no todos vuelven a su orientación inicial y queda un campo remanente. Por eso <i>B</i> depende de lo que le haya pasado antes al hierro. Es la histéresis.</p>
+<p>En un ciclo completo, <i>B</i> frente a la excitación de las bobinas, <i>H</i>, dibuja una curva cerrada. Su área es la energía que se pierde en forma de calor por unidad de volumen.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p class="pp pp1">Medir el ciclo de histéresis de un núcleo de hierro macizo y obtener de él sus campos de saturación, remanente y coercitivo y la energía que pierde en cada ciclo.</p>
 <p class="pp pp2">Medir el ciclo de histéresis de un núcleo de hierro laminado y obtener de él sus campos de saturación, remanente y coercitivo y la energía que pierde en cada ciclo.</p>
 <h2>Fundamento</h2>
-<p>En el hierro, el campo <i>B</i> no es proporcional a la excitación <i>H</i> que crean las bobinas: depende también de lo que le haya pasado antes. <i>H</i> sale de la corriente <i>I</i>, de las espiras de las dos bobinas y de la longitud media del núcleo, <i>l</i>:</p>
+<p>La excitación <i>H</i> se obtiene de la corriente <i>I</i>, de las espiras de las dos bobinas, <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>, y de la longitud media del núcleo, <i>l</i>, con la ecuación</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H por l igual a N sub uno por I más N sub dos por I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
 <p>En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada, y la energía que se pierde es</p>
 <div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U igual al volumen por la integral cerrada de H diferencial de B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
@@ -11,15 +17,15 @@
 <p>Sube «Corriente» hasta 2&nbsp;A, para saturar el núcleo, sin anotar nada.</p>
 <p>Mide ahora las cuatro series del ciclo, anotando <i>I</i> y <i>B</i> cada 0,2&nbsp;A. Baja hasta 0. Pulsa «Invertir cables» y sube hasta 2&nbsp;A. Baja hasta 0. Pulsa otra vez «Invertir cables» y sube hasta 2&nbsp;A.</p>
 <p>Al empezar cada subida, anota cada 0,05&nbsp;A hasta que <i>B</i> cambie de signo.</p>
-<p>En cada serie, <i>I</i> cambia siempre en el mismo sentido: si te pasas de un valor, no vuelvas atrás, porque el hierro seguiría otro camino.</p>
+<p>En cada serie, <i>I</i> cambia siempre en el mismo sentido. Si te pasas de un valor, no vuelvas atrás, porque el hierro seguiría otro camino.</p>
 <p>Calcula <i>H</i> y representa <i>B</i> frente a <i>H</i>. Obtén <i>B</i><sub>s</sub> (saturación), <i>B</i><sub>r</sub> (el que queda con <i>H</i>&nbsp;=&nbsp;0), <i>H</i><sub>c</sub> (el que anula <i>B</i>) y <i>U</i>. Calcula también la potencia que se perdería con una corriente alterna de 50&nbsp;Hz que saturara el núcleo.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th>Serie</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, bajada</td><td></td><td></td><td></td></tr><tr><td>2, subida (cables invertidos)</td><td></td><td></td><td></td></tr><tr><td>3, bajada</td><td></td><td></td><td></td></tr><tr><td>4, subida</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p class="pp pp1">Núcleo macizo: sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y <i>l</i>&nbsp;=&nbsp;36,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
-<p class="pp pp2">Núcleo laminado: sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y <i>l</i>&nbsp;=&nbsp;35,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
+<p class="pp pp1">El núcleo macizo tiene una sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y una longitud media <i>l</i>&nbsp;=&nbsp;36,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
+<p class="pp pp2">El núcleo laminado tiene una sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y una longitud media <i>l</i>&nbsp;=&nbsp;35,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
 <p><i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600 espiras. Entrehierro, <i>d</i>&nbsp;=&nbsp;2,0&nbsp;±&nbsp;0,1&nbsp;mm.</p>
-<p>El error de cada lectura es una unidad de la última cifra: 0,01&nbsp;A en el amperímetro y 0,1&nbsp;mT en el teslámetro (1&nbsp;mT por encima de 200&nbsp;mT).</p>
+<p>El error de cada lectura es una unidad de la última cifra, es decir, 0,01&nbsp;A en el amperímetro y 0,1&nbsp;mT en el teslámetro (1&nbsp;mT por encima de 200&nbsp;mT).</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
