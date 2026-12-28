@@ -212,66 +212,54 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Comprobar que la luz deja de interferir cuando se puede saber por qué camino ha ido, y que la interferencia vuelve si esa información se borra. Un haz láser se divide en dos caminos que después se juntan en una pantalla, donde dibujan anillos. En la primera parte se ve qué pasa con los anillos al poner polarizadores en los caminos. En la segunda se miden los anillos, y de ellos sale la diferencia de longitud Δ<i class="ele">l</i> entre los dos caminos.</p>
+<p>Comprobar que la luz deja de interferir cuando se puede saber por qué camino ha ido, y que vuelve a hacerlo si esa información se borra. Medir la diferencia de longitud entre los dos caminos, Δ<i class="ele">l</i>.</p>
 <h2>Fundamento</h2>
-<p>El primer divisor de haz, BS1, manda la mitad de la luz por cada camino. El segundo, BS2, vuelve a juntarlos. Si las dos ondas vibran en la misma dirección, en cada punto de la pantalla se refuerzan o se anulan según su diferencia de fase <i>kδ</i>:</p>
+<p>Un divisor de haz, BS1, manda la mitad de la luz por cada camino, y otro, BS2, los junta en la pantalla. Si las dos ondas vibran en la misma dirección, interfieren y se ven anillos, según su diferencia de fase <i>kδ</i>:</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}\,\bigl(1+\cos k\delta\bigr)" aria-label="módulo de psi al cuadrado igual a módulo de A al cuadrado por uno más coseno de k delta">|<i>ψ</i>|² = |<i>A</i>|²(1 + cos <i>kδ</i>)</div>
-<p>Si vibran en direcciones perpendiculares no interfieren: la polarización dice por qué camino ha ido cada fotón, y la luz de los dos caminos solo se suma:</p>
+<p>Si vibran en direcciones perpendiculares, la polarización dice por qué camino ha ido cada fotón, y no interfieren:</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}" aria-label="módulo de psi al cuadrado igual a módulo de A al cuadrado">|<i>ψ</i>|² = |<i>A</i>|²</div>
-<p>Un tercer polarizador, a 45° de los otros dos y puesto después de BS2, deja las dos ondas en la misma dirección. Ya no se puede saber el camino, y los anillos reaparecen.</p>
-<p>Los dos caminos nunca miden exactamente lo mismo. Su diferencia de longitud, Δ<i class="ele">l</i>, se relaciona con la apertura angular de los anillos brillantes, <i>B</i><sub>n</sub>&nbsp;=&nbsp;sen&nbsp;<i>θ</i><sub>n</sub>, contados desde el centro:</p>
+<p>Un tercer polarizador, a 45° de los otros dos y puesto después de BS2, borra esa información, y los anillos reaparecen.</p>
+<p>La apertura angular de los anillos brillantes, <i>B</i><sub>n</sub>&nbsp;=&nbsp;sen&nbsp;<i>θ</i><sub>n</sub>, da la diferencia entre los caminos:</p>
 <div class="eq" data-tex="B_{n+1}^{2}-B_{n}^{2}=\dfrac{2\lambda}{\Delta l}" aria-label="B sub n más uno al cuadrado menos B sub n al cuadrado igual a dos lambda partido por delta l"><i>B</i><sub>n+1</sub>² − <i>B</i><sub>n</sub>² = 2<i>λ</i>/Δ<i class="ele">l</i></div>
 <h2>Qué hacer</h2>
-<p>Todo está montado y encendido. P1 y P2 están en su camino, paralelos, y P3, apartado: en las dos pantallas se ven los anillos. El recuadro de la esquina muestra SC1 de frente. En el panel elige una pieza (P1, P2, P3, el espejo M4 o la pantalla SC1) y muévela con sus mandos, o hazlo directamente en el montaje.</p>
-<p><b>Parte 1. Los anillos y los polarizadores.</b> El ángulo de cada polarizador se lee en su disco, bajo el hilo rojo de la palanca. Haz una captura de la pantalla en cada caso.</p>
-<p>Con P1 y P2 en el mismo ángulo, observa el dibujo de las dos pantallas.</p>
-<p>Gira P2 hasta que quede perpendicular a P1. ¿Qué ha pasado con los anillos?</p>
-<p>Mete P3 en el haz con «Apartar», a 45° de los otros dos. Compara ahora SC1 con SC2, a la que la luz llega sin pasar por P3.</p>
-<p>Para el patrón mixto, saca P3, deja P1 y P2 paralelos y aparta uno de ellos poco a poco, hasta que su marco tape medio haz: media mancha tendrá anillos y la otra media no.</p>
-<p><b>Parte 2. Tamaño de los anillos.</b> Deja P1 y P2 paralelos y P3 fuera. Con los dos tornillos del espejo M4, lleva el centro de los anillos al centro de la mancha.</p>
-<p>Elige SC1 y coloca la pantalla con «Distancia». Lee <i>d</i> en la regla, cuyo cero está bajo BS2: la marca el hilo rojo del cursor que lleva la pantalla, que se ve de cerca abajo.</p>
-<p>Pulsa «Medir anillos»: la pantalla se ve de frente, con el calibre apoyado en ella. Arrastra el calibre, o usa «Calibre», hasta que el canto de la pata fija quede en el centro de la banda roja del primer anillo, por la izquierda. Arrastra después la corredera, o usa «Abertura», hasta que el canto de la otra pata quede en el centro de la misma banda, por la derecha. La abertura es el diámetro: léela en la regla y en el nonio, que se ve ampliado aparte. Su mitad es la distancia <i>r</i><sub>1</sub> del centro al máximo. Haz lo mismo con el segundo anillo y el tercero, y repite todo con otras tres distancias, bien repartidas a lo largo de la regla.</p>
-<p><b>Resultado.</b> Representa <i>r</i><sub>n</sub> frente a <i>d</i> y ajusta una recta a cada anillo, <i>r</i><sub>n</sub> = <i>B</i>·<i>d</i> + <i>A</i>. Con cada ajuste, obtén la apertura angular <i>B</i><sub>n</sub> del anillo. Con los anillos 1 y 2, y después con el 2 y el 3, obtén Δ<i class="ele">l</i> con su error. Promedia los dos valores.</p>
+<p>Elige en el panel una pieza (los polarizadores P1, P2 y P3, el espejo M4 o la pantalla SC1) y muévela con sus mandos.</p>
+<p><b>Parte 1. Polarizadores.</b> Haz una captura de la pantalla en cada caso. Primero, con P1 y P2 en el mismo ángulo. Después, con P2 perpendicular a P1. Luego, con P3 en el haz («Apartar») y a 45° de los dos: compara SC1 con SC2, adonde la luz llega sin pasar por P3. Por último, con P3 fuera, P1 y P2 paralelos y uno de ellos apartado hasta tapar medio haz.</p>
+<p><b>Parte 2. Anillos.</b> Con P1 y P2 paralelos y P3 fuera, lleva el centro de los anillos al de la mancha con los tornillos de M4. Elige SC1, colócala con «Distancia» y lee <i>d</i> en la regla. Pulsa «Medir anillos» y mide con el calibre el diámetro de los tres primeros, por el centro de su banda roja. <i>r</i><sub>n</sub> es la mitad.</p>
+<p>Repítelo con otras tres distancias, bien repartidas.</p>
+<p><b>Resultado.</b> Representa <i>r</i><sub>n</sub> frente a <i>d</i>, ajusta a cada anillo la recta <i>r</i><sub>n</sub>&nbsp;=&nbsp;<i>B</i>·<i>d</i>&nbsp;+&nbsp;<i>A</i> y obtén su apertura <i>B</i><sub>n</sub>. Con los anillos 1 y 2, y después con el 2 y el 3, obtén Δ<i class="ele">l</i> con su error, y promedia los dos valores.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>d</i><sub>i</sub> ± <i>ε</i> (cm)</th><th><i>r</i><sub>1</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>2</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>3</sub> ± <i>ε</i> (mm)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>d</i><sub>i</sub> ± <i>ε</i> (cm)</th><th><i>r</i><sub>1</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>2</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>3</sub> ± <i>ε</i> (mm)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>λ</i> = 632,8&nbsp;nm, la del láser de He-Ne.</p>
-<p><i>d</i> se lee en la regla, bajo el hilo rojo: su error es el de una división, 1&nbsp;mm.</p>
-<p><i>r</i><sub>n</sub> es la mitad del diámetro que da el calibre, que aprecia 0,05&nbsp;mm. Pero el anillo es una banda ancha y su centro no se sitúa con esa finura. Mueve una pata a un lado y a otro del centro de la banda hasta notar que ya no está centrada: la mitad de ese recorrido es el error del diámetro, y la mitad de este, el de <i>r</i><sub>n</sub>.</p>
+<p><i>λ</i>&nbsp;=&nbsp;632,8&nbsp;nm.</p>
+<p>El error de <i>d</i> es 1&nbsp;mm, una división de la regla. El calibre aprecia 0,05&nbsp;mm, pero el anillo es una banda ancha: el error de su diámetro es lo que dudas al colocar las patas en el centro, y el de <i>r</i><sub>n</sub>, la mitad.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza para verla de cerca. Los discos y los tornillos de M4 también se giran arrastrándolos; los polarizadores se apartan arrastrando su pie, y la pantalla SC1, arrastrándola. «A oscuras» apaga la luz de la sala. El botón naranja muestra el campo eléctrico de la luz: en naranja, la que va por un camino; en azul, la que va por el otro.</p>
-<p class="note">Gemelo de la práctica: el dibujo de las pantallas se calcula sumando, en cada punto, las dos ondas que salen de la lente, con su polarización; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To check that light stops interfering when it is possible to know which path it has taken, and that the interference comes back if that information is erased. A laser beam is split into two paths that later join on a screen, where they draw rings. In the first part it is seen what happens to the rings when polarisers are placed in the paths. In the second one the rings are measured, and the difference in length Δ<i class="ele">l</i> between the two paths comes from them.</p>
+<p>To check that light stops interfering when it is possible to know which path it has taken, and that it does so again if that information is erased. To measure the difference in length between the two paths, Δ<i class="ele">l</i>.</p>
 <h2>Theory</h2>
-<p>The first beam splitter, BS1, sends half of the light along each path. The second one, BS2, joins them again. If the two waves vibrate in the same direction, at each point of the screen they reinforce or cancel each other depending on their phase difference <i>kδ</i>:</p>
+<p>One beam splitter, BS1, sends half of the light along each path, and another, BS2, brings them together on the screen. If the two waves vibrate in the same direction, they interfere and rings are seen, depending on their phase difference <i>kδ</i>:</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}\,\bigl(1+\cos k\delta\bigr)" aria-label="modulus of psi squared equals modulus of A squared times one plus cosine of k delta">|<i>ψ</i>|² = |<i>A</i>|²(1 + cos <i>kδ</i>)</div>
-<p>If they vibrate in perpendicular directions they do not interfere: the polarisation tells which path each photon has taken, and the light of the two paths is simply added:</p>
+<p>If they vibrate in perpendicular directions, the polarisation tells which path each photon has taken, and they do not interfere:</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}" aria-label="modulus of psi squared equals modulus of A squared">|<i>ψ</i>|² = |<i>A</i>|²</div>
-<p>A third polariser, at 45° to the other two and placed after BS2, leaves the two waves in the same direction. The path can no longer be known, and the rings reappear.</p>
-<p>The two paths are never exactly the same length. Their difference in length, Δ<i class="ele">l</i>, is related to the angular aperture of the bright rings, <i>B</i><sub>n</sub>&nbsp;=&nbsp;sin&nbsp;<i>θ</i><sub>n</sub>, counted from the centre:</p>
+<p>A third polariser, at 45° to the other two and placed after BS2, erases that information, and the rings reappear.</p>
+<p>The angular aperture of the bright rings, <i>B</i><sub>n</sub>&nbsp;=&nbsp;sin&nbsp;<i>θ</i><sub>n</sub>, gives the difference between the paths:</p>
 <div class="eq" data-tex="B_{n+1}^{2}-B_{n}^{2}=\dfrac{2\lambda}{\Delta l}" aria-label="B sub n plus one squared minus B sub n squared equals two lambda over delta l"><i>B</i><sub>n+1</sub>² − <i>B</i><sub>n</sub>² = 2<i>λ</i>/Δ<i class="ele">l</i></div>
 <h2>What to do</h2>
-<p>Everything is set up and switched on. P1 and P2 are in their paths, parallel, and P3, moved aside: the rings are seen on both screens. The box in the corner shows SC1 from the front. On the panel choose a part (P1, P2, P3, the mirror M4 or the screen SC1) and move it with its controls, or do it directly in the setup.</p>
-<p><b>Part 1. The rings and the polarisers.</b> The angle of each polariser is read on its disc, under the red line of the lever. Take a screenshot in each case.</p>
-<p>With P1 and P2 at the same angle, look at the pattern on the two screens.</p>
-<p>Turn P2 until it is perpendicular to P1. What has happened to the rings?</p>
-<p>Put P3 into the beam with «Move aside», at 45° to the other two. Now compare SC1 with SC2, which the light reaches without going through P3.</p>
-<p>For the mixed pattern, take P3 out, leave P1 and P2 parallel and move one of them aside little by little, until its frame covers half the beam: half of the spot will have rings and the other half will not.</p>
-<p><b>Part 2. Size of the rings.</b> Leave P1 and P2 parallel and P3 out. With the two screws of the mirror M4, take the centre of the rings to the centre of the spot.</p>
-<p>Choose SC1 and place the screen with «Distance». Read <i>d</i> on the ruler, whose zero is below BS2: it is marked by the red line of the slider under the screen, which is seen close up at the bottom.</p>
-<p>Press «Measure rings»: the screen is seen from the front, with the caliper resting on it. Drag the caliper, or use «Caliper», until the edge of the fixed jaw is at the centre of the red band of the first ring, on the left. Then drag the moving part, or use «Opening», until the edge of the other jaw is at the centre of the same band, on the right. The opening is the diameter: read it on the ruler and on the vernier, which is shown enlarged separately. Half of it is the distance <i>r</i><sub>1</sub> from the centre to the maximum. Do the same with the second and third rings, and repeat everything with another three distances, well spread along the ruler.</p>
-<p><b>Result.</b> Plot <i>r</i><sub>n</sub> against <i>d</i> and fit a straight line to each ring, <i>r</i><sub>n</sub> = <i>B</i>·<i>d</i> + <i>A</i>. With each fit, obtain the angular aperture <i>B</i><sub>n</sub> of the ring. With rings 1 and 2, and then with rings 2 and 3, obtain Δ<i class="ele">l</i> with its error. Take the mean of the two values.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>d</i><sub>i</sub> ± <i>ε</i> (cm)</th><th><i>r</i><sub>1</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>2</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>3</sub> ± <i>ε</i> (mm)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+<p>Choose a part on the panel (the polarisers P1, P2 and P3, the mirror M4 or the screen SC1) and move it with its controls.</p>
+<p><b>Part 1. Polarisers.</b> Take a screenshot in each case. First, with P1 and P2 at the same angle. After that, with P2 perpendicular to P1. Then, with P3 in the beam (“Move aside”) and at 45° to both: compare SC1 with SC2, where the light arrives without going through P3. Finally, with P3 out, P1 and P2 parallel and one of them moved aside until it covers half of the beam.</p>
+<p><b>Part 2. Rings.</b> With P1 and P2 parallel and P3 out, take the centre of the rings to that of the spot with the screws of M4. Choose SC1, place it with “Distance” and read <i>d</i> on the ruler. Press “Measure rings” and use the caliper to measure the diameter of the first three, through the centre of their red band. <i>r</i><sub>n</sub> is half of it.</p>
+<p>Repeat it with another three distances, well spread.</p>
+<p><b>Result.</b> Plot <i>r</i><sub>n</sub> against <i>d</i>, fit to each ring the straight line <i>r</i><sub>n</sub>&nbsp;=&nbsp;<i>B</i>·<i>d</i>&nbsp;+&nbsp;<i>A</i> and obtain its aperture <i>B</i><sub>n</sub>. With rings 1 and 2, and then with 2 and 3, obtain Δ<i class="ele">l</i> with its error, and average the two values.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>d</i><sub>i</sub> ± <i>ε</i> (cm)</th><th><i>r</i><sub>1</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>2</sub> ± <i>ε</i> (mm)</th><th><i>r</i><sub>3</sub> ± <i>ε</i> (mm)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>λ</i> = 632.8&nbsp;nm, that of the He-Ne laser.</p>
-<p><i>d</i> is read on the ruler, under the red line: its error is that of one division, 1&nbsp;mm.</p>
-<p><i>r</i><sub>n</sub> is half the diameter given by the caliper, which resolves 0.05&nbsp;mm. But the ring is a wide band and its centre cannot be located that finely. Move one jaw to one side and the other of the centre of the band until you notice that it is no longer centred: half of that distance is the error of the diameter, and half of the latter, that of <i>r</i><sub>n</sub>.</p>
+<p><i>λ</i>&nbsp;=&nbsp;632.8&nbsp;nm.</p>
+<p>The error of <i>d</i> is 1&nbsp;mm, one division of the ruler. The caliper resolves 0.05&nbsp;mm, but the ring is a wide band: the error of its diameter is how unsure you are when placing the jaws at the centre, and that of <i>r</i><sub>n</sub> is half of it.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on a part to see it close up. The discs and the screws of M4 can also be turned by dragging them; the polarisers are moved aside by dragging their foot, and the screen SC1, by dragging it. «In the dark» turns off the light of the room. The orange button shows the electric field of the light: in orange, the light that goes along one path; in blue, the light that goes along the other.</p>
-<p class="note">Twin of the experiment: the pattern on the screens is calculated by adding, at each point, the two waves that come out of the lens, with their polarisation; everything is at its real size · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

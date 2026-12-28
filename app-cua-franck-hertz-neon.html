@@ -243,56 +243,54 @@ html body:not(#_) .mctl .mrow.acts .msel:nth-child(1){flex:1.42 1 0!important}ht
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Comprobar que los átomos de neón solo absorben energía en cantidades fijas y medir esa energía de excitación, <i>E</i><sub>Ne</sub>. Se aceleran electrones a través del gas y se mide la corriente que llega al colector, que cae cada vez que los electrones tienen la energía justa para excitar un átomo. Primero se registra la curva entera en el osciloscopio y después se miden con el polímetro las tensiones de sus máximos y mínimos.</p>
+<p>Comprobar que los átomos de neón solo absorben energía en cantidades fijas y medir esa energía de excitación, <i>E</i><sub>Ne</sub>.</p>
 <h2>Fundamento</h2>
-<p>Los electrones acelerados por <i>U</i><sub>A</sub> ceden su energía al neón en saltos de <i>E</i><sub>Ne</sub>: la corriente <i>I</i><sub>s</sub> cae cada vez que <i>U</i><sub>A</sub> aumenta en</p>
+<p>Una tensión <i>U</i><sub>A</sub> acelera electrones a través del gas. La corriente que llega al colector, <i>I</i><sub>s</sub>, cae cada vez que los electrones tienen la energía justa para excitar un átomo, es decir, cada vez que <i>U</i><sub>A</sub> aumenta en</p>
 <div class="eq" data-tex="\Delta U_A=\dfrac{E_{\mathrm{Ne}}}{e}" aria-label="La separación en U sub A es E sub Ne partido por e"><i>ΔU</i><sub>A</sub> = <i>E</i><sub>Ne</sub> / <i>e</i></div>
-<p>donde <i>e</i> es la carga del electrón. El osciloscopio dibuja <i>I</i><sub>s</sub> frente a <i>U</i><sub>A</sub>: el canal 1 recibe la tensión <i>U</i><sub>X</sub> y el canal 2, la tensión <i>U</i><sub>Y</sub>, con</p>
+<p>donde <i>e</i> es la carga del electrón. El osciloscopio dibuja <i>I</i><sub>s</sub> frente a <i>U</i><sub>A</sub> con las tensiones de sus dos canales, <i>U</i><sub>X</sub> y <i>U</i><sub>Y</sub>:</p>
 <div class="eq" data-tex="U_A=10\,U_X" aria-label="U sub A igual a diez por U sub X"><i>U</i><sub>A</sub> = 10 <i>U</i><sub>X</sub></div>
 <div class="eq" data-tex="I_s=12\ \dfrac{\mathrm{nA}}{\mathrm{V}}\;U_Y" aria-label="I sub s igual a doce nanoamperios por voltio por U sub Y"><i>I</i><sub>s</sub> = 12&nbsp;nA/V · <i>U</i><sub>Y</sub></div>
-<p>Los átomos excitados devuelven parte de esa energía como luz naranja. Por eso dentro del tubo se ven capas luminosas, donde los electrones alcanzan la energía <i>E</i><sub>Ne</sub>: una en el primer mínimo, dos en el segundo, y así sucesivamente.</p>
+<p>Los átomos excitados devuelven parte de esa energía como luz naranja, y en el tubo se ven capas luminosas: una en el primer mínimo, dos en el segundo, y así sucesivamente.</p>
 <h2>Qué hacer</h2>
-<p>Todo está montado y encendido: caldeo <i>U</i><sub>F</sub> = 10&nbsp;V, rejilla <i>U</i><sub>G</sub> = 5&nbsp;V, frenado <i>U</i><sub>e</sub> = 7,5&nbsp;V, rampa de 0 a 80&nbsp;V y amplificación al máximo. No hay estufa, porque el neón ya es un gas. El pulsador + / − del frenado no se usa.</p>
-<p><b>Curva.</b> Primero se registra la curva completa, para ver dónde están sus máximos y mínimos. Acércate con «Osciloscopio», lee en su pantalla muchos puntos (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>) y pásalos a <i>U</i><sub>A</sub> e <i>I</i><sub>s</sub>. Con el mando VOLTIOS/DIV de cada canal, haz que la curva llene la pantalla. El frenado <i>U</i><sub>e</sub>, lo menor posible, marca mejor los mínimos. Con más caldeo <i>U</i><sub>F</sub> o más tensión en la rejilla, <i>U</i><sub>G</sub>, la curva crece; si se dispara y el tubo brilla también junto al cátodo, hay demasiado caldeo: bájalo.</p>
-<p><b>Máximos y mínimos.</b> En la retícula las tensiones no se leen con precisión, así que los máximos y mínimos se miden con el polímetro. Pulsa «Modo: rampa» para pasar a manual: en la pantalla queda un punto. Mueve <i>U</i><sub>mín</sub> despacio y anota la tensión del polímetro cada vez que el punto pasa por un máximo o por un mínimo. Con «Tubo» se ve por la mirilla cómo aparecen las capas de luz y cómo bajan al subir la tensión.</p>
+<p><b>Ajustes.</b> Caldeo <i>U</i><sub>F</sub>&nbsp;=&nbsp;10&nbsp;V, rejilla <i>U</i><sub>G</sub>&nbsp;=&nbsp;5&nbsp;V, frenado <i>U</i><sub>e</sub>&nbsp;=&nbsp;7,5&nbsp;V, rampa de 0 a 80&nbsp;V y amplificación al máximo. Ya están puestos.</p>
+<p><b>Curva.</b> Pulsa «Osciloscopio» y, con el mando VOLTIOS/DIV de cada canal, haz que la curva llene la pantalla. Lee muchos puntos (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>) y pásalos a <i>U</i><sub>A</sub> e <i>I</i><sub>s</sub>. Un frenado <i>U</i><sub>e</sub> pequeño marca mejor los mínimos. Si la corriente se dispara, baja el caldeo <i>U</i><sub>F</sub>.</p>
+<p><b>Máximos y mínimos.</b> Pulsa «Modo: rampa» para pasar a manual: en la pantalla queda un punto. Sube «<i>U</i><sub>mín</sub>» despacio y anota <i>U</i><sub>A</sub> en el polímetro cada vez que el punto pase por un máximo o por un mínimo. Con «Tubo» se ve cómo aparecen las capas de luz.</p>
 <p><b>Resultado.</b> Calcula las diferencias entre mínimos sucesivos y entre máximos sucesivos y, con su media, <i>E</i><sub>Ne</sub> y su error.</p>
-<h2>Tablas de la ficha <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>I</i><sub>s</sub> ± <i>ε</i> (nA)</th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
-<table><tr><th><i>n</i><sub>mín/máx</sub></th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>I</i><sub>s</sub> ± <i>ε</i> (nA)</th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
+<table><tr><th><i>n</i><sub>mín/máx</sub></th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>U</i><sub>X</sub> y <i>U</i><sub>Y</sub>: divisiones contadas desde la esquina de abajo a la izquierda de la retícula, por los voltios por división de su canal. Cada división tiene cinco partes: el error es una, 0,2 divisiones.</p>
-<p><i>U</i><sub>A</sub> en manual: polímetro en el alcance de 200&nbsp;V, error 0,1&nbsp;V (en el de 20&nbsp;V, 0,01&nbsp;V).</p>
-<p><i>e</i> = 1,602·10<sup>−19</sup> C; para la longitud de onda, <i>h</i> = 6,626·10<sup>−34</sup> J·s y <i>c</i> = 2,998·10<sup>8</sup> m/s.</p>
+<p><i>U</i><sub>X</sub> y <i>U</i><sub>Y</sub> son las divisiones contadas desde la esquina de abajo a la izquierda de la pantalla por los voltios por división de su canal. Su error es 0,2 divisiones.</p>
+<p>El error de <i>U</i><sub>A</sub> en el polímetro es 0,1&nbsp;V en el alcance de 200&nbsp;V y 0,01&nbsp;V en el de 20&nbsp;V.</p>
+<p><i>e</i>&nbsp;=&nbsp;1,602·10<sup>−19</sup>&nbsp;C. Para la longitud de onda, <i>h</i>&nbsp;=&nbsp;6,626·10<sup>−34</sup>&nbsp;J·s y <i>c</i>&nbsp;=&nbsp;2,998·10<sup>8</sup>&nbsp;m/s.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. Los mandos de los aparatos se giran arrastrándolos. «Visualizar electrones y corriente» vuelve transparente el cilindro negro y los muestra dentro del tubo.</p>
-<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica para qué sirve cada cosa en esta práctica. Basta con poner el ratón encima, o tocarla en el móvil. De cerca, con «Osciloscopio», explica también lo que se lee en su pantalla y lo que vale cada división.</p>
-<p class="note">Gemelo de la práctica con el tubo de neón: la curva depende del caldeo, de la tensión de la rejilla de control y de la de frenado · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To check that neon atoms only absorb energy in fixed amounts and to measure that excitation energy, <i>E</i><sub>Ne</sub>. Electrons are accelerated through the gas and the current that reaches the collector is measured; it drops each time the electrons have just the energy needed to excite an atom. First the whole curve is recorded on the oscilloscope and then the voltages of its maxima and minima are measured with the multimeter.</p>
+<p>To check that neon atoms only absorb energy in fixed amounts and to measure that excitation energy, <i>E</i><sub>Ne</sub>.</p>
 <h2>Theory</h2>
-<p>The electrons accelerated by <i>U</i><sub>A</sub> give their energy to the neon in steps of <i>E</i><sub>Ne</sub>: the current <i>I</i><sub>s</sub> drops each time <i>U</i><sub>A</sub> increases by</p>
+<p>A voltage <i>U</i><sub>A</sub> accelerates electrons through the gas. The current that reaches the collector, <i>I</i><sub>s</sub>, drops each time the electrons have just enough energy to excite an atom, that is, each time <i>U</i><sub>A</sub> increases by</p>
 <div class="eq" data-tex="\Delta U_A=\dfrac{E_{\mathrm{Ne}}}{e}" aria-label="The spacing in U sub A is E sub Ne over e"><i>ΔU</i><sub>A</sub> = <i>E</i><sub>Ne</sub> / <i>e</i></div>
-<p>where <i>e</i> is the charge of the electron. The oscilloscope draws <i>I</i><sub>s</sub> against <i>U</i><sub>A</sub>: channel 1 receives the voltage <i>U</i><sub>X</sub> and channel 2, the voltage <i>U</i><sub>Y</sub>, with</p>
+<p>where <i>e</i> is the charge of the electron. The oscilloscope draws <i>I</i><sub>s</sub> against <i>U</i><sub>A</sub> with the voltages of its two channels, <i>U</i><sub>X</sub> and <i>U</i><sub>Y</sub>:</p>
 <div class="eq" data-tex="U_A=10\,U_X" aria-label="U sub A equals ten times U sub X"><i>U</i><sub>A</sub> = 10 <i>U</i><sub>X</sub></div>
 <div class="eq" data-tex="I_s=12\ \dfrac{\mathrm{nA}}{\mathrm{V}}\;U_Y" aria-label="I sub s equals twelve nanoamperes per volt times U sub Y"><i>I</i><sub>s</sub> = 12&nbsp;nA/V · <i>U</i><sub>Y</sub></div>
-<p>The excited atoms give back part of that energy as orange light. That is why glowing layers are seen inside the tube, where the electrons reach the energy <i>E</i><sub>Ne</sub>: one at the first minimum, two at the second, and so on.</p>
+<p>The excited atoms give back part of that energy as orange light, and luminous layers are seen in the tube: one at the first minimum, two at the second, and so on.</p>
 <h2>What to do</h2>
-<p>Everything is set up and switched on: filament heating <i>U</i><sub>F</sub> = 10&nbsp;V, grid <i>U</i><sub>G</sub> = 5&nbsp;V, retarding voltage <i>U</i><sub>e</sub> = 7.5&nbsp;V, ramp from 0 to 80&nbsp;V and amplification at its maximum. There is no oven, because neon is already a gas. The + / − push button of the retarding voltage is not used.</p>
-<p><b>Curve.</b> First the complete curve is recorded, to see where its maxima and minima are. Move closer with «Oscilloscope», read many points (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>) on its screen and convert them to <i>U</i><sub>A</sub> and <i>I</i><sub>s</sub>. With the VOLTIOS/DIV (volts/div) knob of each channel, make the curve fill the screen. The retarding voltage <i>U</i><sub>e</sub>, as low as possible, makes the minima clearer. With more heating <i>U</i><sub>F</sub> or a higher grid voltage, <i>U</i><sub>G</sub>, the curve grows; if it shoots up and the tube also glows next to the cathode, there is too much heating: lower it.</p>
-<p><b>Maxima and minima.</b> The voltages cannot be read accurately on the graticule, so the maxima and minima are measured with the multimeter. Press «Mode: ramp» to go to manual: a dot is left on the screen. Move <i>U</i><sub>min</sub> slowly and write down the voltage of the multimeter each time the dot goes through a maximum or a minimum. With «Tube» you can see through the window how the layers of light appear and how they move down as the voltage rises.</p>
-<p><b>Result.</b> Work out the differences between successive minima and between successive maxima and, from their mean, <i>E</i><sub>Ne</sub> and its error.</p>
-<h2>Tables on the worksheet <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>I</i><sub>s</sub> ± <i>ε</i> (nA)</th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
-<table><tr><th><i>n</i><sub>min/max</sub></th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td></td><td></td></tr><tr><td>…</td><td></td></tr></table>
+<p><b>Settings.</b> Heating <i>U</i><sub>F</sub>&nbsp;=&nbsp;10&nbsp;V, grid <i>U</i><sub>G</sub>&nbsp;=&nbsp;5&nbsp;V, retarding voltage <i>U</i><sub>e</sub>&nbsp;=&nbsp;7.5&nbsp;V, ramp from 0 to 80&nbsp;V and amplification at its maximum. They are already set.</p>
+<p><b>Curve.</b> Press “Oscilloscope” and, with the VOLTIOS/DIV knob of each channel, make the curve fill the screen. Read many points (<i>U</i><sub>X</sub>, <i>U</i><sub>Y</sub>) and convert them to <i>U</i><sub>A</sub> and <i>I</i><sub>s</sub>. A small retarding voltage <i>U</i><sub>e</sub> shows the minima better. If the current shoots up, turn down the heating <i>U</i><sub>F</sub>.</p>
+<p><b>Maxima and minima.</b> Press “Mode: ramp” to change to manual: a dot is left on the screen. Turn up “<i>U</i><sub>min</sub>” slowly and write down <i>U</i><sub>A</sub> from the multimeter each time the dot goes through a maximum or a minimum. With “Tube” you can see how the layers of light appear.</p>
+<p><b>Result.</b> Work out the differences between successive minima and between successive maxima and, with their mean, <i>E</i><sub>Ne</sub> and its error.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>I</i><sub>s</sub> ± <i>ε</i> (nA)</th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
+<table><tr><th><i>n</i><sub>min/max</sub></th><th><i>U</i><sub>A</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>U</i><sub>X</sub> and <i>U</i><sub>Y</sub>: divisions counted from the bottom left corner of the graticule, times the volts per division of their channel. Each division has five parts: the error is one of them, 0.2 divisions.</p>
-<p><i>U</i><sub>A</sub> in manual: multimeter on the 200&nbsp;V range, error 0.1&nbsp;V (on the 20&nbsp;V one, 0.01&nbsp;V).</p>
-<p><i>e</i> = 1.602·10<sup>−19</sup> C; for the wavelength, <i>h</i> = 6.626·10<sup>−34</sup> J·s and <i>c</i> = 2.998·10<sup>8</sup> m/s.</p>
+<p><i>U</i><sub>X</sub> and <i>U</i><sub>Y</sub> are the divisions counted from the bottom left corner of the screen times the volts per division of their channel. Their error is 0.2 divisions.</p>
+<p>The error of <i>U</i><sub>A</sub> on the multimeter is 0.1&nbsp;V on the 200&nbsp;V range and 0.01&nbsp;V on the 20&nbsp;V one.</p>
+<p><i>e</i>&nbsp;=&nbsp;1.602·10<sup>−19</sup>&nbsp;C. For the wavelength, <i>h</i>&nbsp;=&nbsp;6.626·10<sup>−34</sup>&nbsp;J·s and <i>c</i>&nbsp;=&nbsp;2.998·10<sup>8</sup>&nbsp;m/s.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. The knobs of the instruments are turned by dragging them. «Show electrons and current» makes the black cylinder transparent and shows them inside the tube.</p>
-<p>«Show help», the speech bubble with a question mark, explains what each thing is for in this experiment. Just point at it, or tap it on a phone. Close up, with «Oscilloscope», it also explains what is read on its screen and what each division is worth.</p>
-<p class="note">Twin of the experiment with the neon tube: the curve depends on the filament heating, on the voltage of the control grid and on the retarding voltage · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

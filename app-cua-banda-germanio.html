@@ -231,54 +231,46 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir la anchura <i>E</i><sub>g</sub> de la banda prohibida del germanio. Para ello se mide cómo crece su conductividad al calentarlo desde la temperatura ambiente hasta 170&nbsp;°C: cuanto mayor es <i>E</i><sub>g</sub>, más deprisa crece.</p>
+<p>Medir la anchura de la banda prohibida del germanio, <i>E</i><sub>g</sub>, a partir de cómo crece su conductividad al calentarlo.</p>
 <h2>Fundamento</h2>
-<p>En el germanio sin dopar, la agitación térmica pasa electrones de la banda de valencia a la de conducción, y cada uno deja un hueco. Cuanto más alta es la temperatura <i>T</i>, más portadores hay y mayor es la conductividad <i>σ</i>:</p>
+<p>Cuanto más alta es la temperatura <i>T</i>, más electrones pasan de la banda de valencia a la de conducción, y la conductividad <i>σ</i> crece:</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma igual a sigma cero por la exponencial de menos E sub g partido por dos k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>donde <i>k</i> es la constante de Boltzmann y <i>σ</i><sub>0</sub> es una constante del material. La conductividad se obtiene de la corriente <i>I</i> que recorre la muestra y de la tensión <i>V</i> entre sus extremos:</p>
+<p>donde <i>k</i> es la constante de Boltzmann y <i>σ</i><sub>0</sub>, una constante del material. <i>σ</i> se obtiene de la corriente <i>I</i> que recorre la muestra y de la tensión <i>V</i> entre sus extremos:</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma igual a l por I partido por A por V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
-<p>con <i>l</i> la longitud de la muestra y <i>A</i> el área de su sección.</p>
+<p>con <i>l</i>, la longitud de la muestra, y <i>A</i>, el área de su sección.</p>
 <h2>Qué hacer</h2>
-<p>Todo está montado y encendido. La fuente alimenta el módulo negro con 12&nbsp;V de alterna. El módulo da la corriente a la muestra de germanio, que es la plaquita oscura del centro de la placa amarilla, y la calienta. En su pantalla se lee la corriente o la temperatura, y el polímetro mide la tensión <i>V</i>.</p>
-<p><b>La corriente.</b> Tiene que ser casi la misma en toda la medida, unos 5&nbsp;mA. Con «Ver mA» elegido, mueve «Corriente» hasta leer 5&nbsp;mA en el módulo. Compruébala en cada medida.</p>
-<p><b>El calentamiento.</b> Pulsa «Ver °C» y anota la temperatura ambiente y la tensión. Después pulsa «Calentar la placa» y anota <i>V</i> cada 10&nbsp;°C, hasta 170&nbsp;°C; ahí la calefacción se corta sola. Tarda unos cuatro minutos. Mientras la placa se enfría puedes repetir las medidas.</p>
-<p><b>El polímetro.</b> La tensión baja mucho al calentar. Para no perder cifras, con «Selector» pasa del alcance de 20&nbsp;V al de 2&nbsp;V y al de 200&nbsp;mV en cuanto quepa la lectura. Si la pantalla enseña solo un 1, la tensión no cabe en ese alcance.</p>
-<p><b>Resultado.</b> Calcula <i>σ</i> a cada temperatura y represéntala frente a 1/<i>T</i>, con <i>T</i> en kelvin. Ajusta después ln&nbsp;<i>σ</i> frente a 1/<i>T</i> a una recta. Con el ajuste, calcula <i>E</i><sub>g</sub> y su error, e indica qué magnitud física da la ordenada en el origen.</p>
+<p><b>Corriente.</b> Con «Ver mA», ajusta «Corriente» a 5&nbsp;mA, y compruébala en cada medida.</p>
+<p><b>Calentamiento.</b> Pulsa «Ver °C» y anota la temperatura ambiente y la tensión <i>V</i>. Pulsa «Calentar la placa» y anota <i>V</i> cada 10&nbsp;°C, hasta 170&nbsp;°C: tarda unos cuatro minutos. Con «Selector», baja el alcance del polímetro en cuanto quepa la lectura.</p>
+<p><b>Resultado.</b> Calcula <i>σ</i> y represéntala frente a 1/<i>T</i>, con <i>T</i> en kelvin. Representa después ln&nbsp;<i>σ</i> frente a 1/<i>T</i>, ajusta una recta y obtén <i>E</i><sub>g</sub> con su error. Indica qué magnitud da la ordenada en el origen.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>T</i> (°C)</th><th><i>I</i> (mA)</th><th><i>V</i> (V)</th><th><i>σ</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
+<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>I</i> ± <i>ε</i> (mA)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>σ</i> ± <i>ε</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Muestra: <i>l</i> = 20&nbsp;mm y <i>A</i> = 10&nbsp;mm × 1&nbsp;mm. Constante de Boltzmann: <i>k</i> = 1,381·10<sup>−23</sup>&nbsp;J·K<sup>−1</sup>.</p>
-<p><i>T</i> e <i>I</i> se leen en la pantalla del módulo, que no da decimales: su error es 1&nbsp;°C y 1&nbsp;mA.</p>
-<p><i>V</i> se lee en el polímetro, en tensión continua. Su error es una unidad de la última cifra: 0,01&nbsp;V en el alcance de 20&nbsp;V, 0,001&nbsp;V en el de 2&nbsp;V y 0,1&nbsp;mV en el de 200&nbsp;mV.</p>
+<p><i>l</i>&nbsp;=&nbsp;20&nbsp;mm, <i>A</i>&nbsp;=&nbsp;10&nbsp;mm × 1&nbsp;mm y <i>k</i>&nbsp;=&nbsp;1,381·10<sup>−23</sup>&nbsp;J·K<sup>−1</sup>.</p>
+<p>El error de <i>T</i> es 1&nbsp;°C, el de <i>I</i>, 1&nbsp;mA y el de <i>V</i>, una unidad de la última cifra del alcance que uses.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) o sobre la placa para verlos de cerca. En los propios aparatos, los mandos se giran arrastrándolos y los pulsadores se tocan: el mando <i>I</i><sub>p</sub> es el de la corriente, «Pantalla» cambia de mA a °C y el de la calefacción está detrás del módulo. Los bornes <i>U</i><sub>H</sub> son para medir el efecto Hall y aquí no se usan. «Visualizar portadores y corriente» enseña los electrones (puntos claros) y los huecos (aros naranjas) dentro del germanio, el calor de la placa y la corriente de la fuente.</p>
-<p>«Mostrar ayuda», el bocadillo con un signo de interrogación, explica para qué sirve cada cosa en esta práctica. Basta con poner el ratón encima, o tocarla en el móvil.</p>
-<p class="note">Gemelo de la práctica: germanio casi intrínseco, con un resto de impurezas y la resistencia de sus contactos; la placa se calienta y se enfría con su inercia · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the width <i>E</i><sub>g</sub> of the band gap of germanium. To do so, the growth of its conductivity is measured as it is heated from room temperature to 170&nbsp;°C: the larger <i>E</i><sub>g</sub> is, the faster it grows.</p>
+<p>To measure the width of the band gap of germanium, <i>E</i><sub>g</sub>, from how its conductivity grows as it is heated.</p>
 <h2>Theory</h2>
-<p>In undoped germanium, thermal agitation takes electrons from the valence band to the conduction band, and each one leaves a hole. The higher the temperature <i>T</i>, the more carriers there are and the higher the conductivity <i>σ</i>:</p>
+<p>The higher the temperature <i>T</i>, the more electrons go from the valence band to the conduction band, and the conductivity <i>σ</i> grows:</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma equals sigma zero times the exponential of minus E sub g over two k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>where <i>k</i> is the Boltzmann constant and <i>σ</i><sub>0</sub> is a constant of the material. The conductivity is obtained from the current <i>I</i> that flows through the sample and the voltage <i>V</i> between its ends:</p>
+<p>where <i>k</i> is Boltzmann’s constant and <i>σ</i><sub>0</sub> is a constant of the material. <i>σ</i> is obtained from the current <i>I</i> through the sample and the voltage <i>V</i> between its ends:</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma equals l times I over A times V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
-<p>with <i>l</i> the length of the sample and <i>A</i> the area of its cross-section.</p>
+<p>where <i>l</i> is the length of the sample and <i>A</i> is the area of its cross-section.</p>
 <h2>What to do</h2>
-<p>Everything is set up and switched on. The source feeds the black module with 12&nbsp;V alternating. The module gives the current to the germanium sample, which is the small dark plate in the middle of the yellow board, and heats it. The current or the temperature is read on its display, and the multimeter measures the voltage <i>V</i>.</p>
-<p><b>The current.</b> It has to be almost the same during the whole measurement, about 5&nbsp;mA. With «See mA» chosen, move «Current» until the module reads 5&nbsp;mA. Check it in each measurement.</p>
-<p><b>The heating.</b> Press «See °C» and write down the room temperature and the voltage. Then press «Heat the board» and write down <i>V</i> every 10&nbsp;°C, up to 170&nbsp;°C; there the heating cuts off by itself. It takes about four minutes. While the board cools down you can repeat the measurements.</p>
-<p><b>The multimeter.</b> The voltage drops a lot on heating. So as not to lose digits, use «Selector» to go from the 20&nbsp;V range to the 2&nbsp;V one and to the 200&nbsp;mV one as soon as the reading fits. If the display only shows a 1, the voltage does not fit on that range.</p>
-<p><b>Result.</b> Work out <i>σ</i> at each temperature and plot it against 1/<i>T</i>, with <i>T</i> in kelvins. Then fit ln&nbsp;<i>σ</i> against 1/<i>T</i> to a straight line. With the fit, work out <i>E</i><sub>g</sub> and its error, and say which physical quantity the intercept gives.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>T</i> (°C)</th><th><i>I</i> (mA)</th><th><i>V</i> (V)</th><th><i>σ</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
+<p><b>Current.</b> With “See mA”, set “Current” to 5&nbsp;mA, and check it at each measurement.</p>
+<p><b>Heating.</b> Press “See °C” and write down the room temperature and the voltage <i>V</i>. Press “Heat the board” and write down <i>V</i> every 10&nbsp;°C, up to 170&nbsp;°C: it takes about four minutes. With “Selector”, lower the range of the multimeter as soon as the reading fits.</p>
+<p><b>Result.</b> Work out <i>σ</i> and plot it against 1/<i>T</i>, with <i>T</i> in kelvin. Then plot ln&nbsp;<i>σ</i> against 1/<i>T</i>, fit a straight line and obtain <i>E</i><sub>g</sub> with its error. Say what quantity the intercept gives.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>T</i> ± <i>ε</i> (°C)</th><th><i>I</i> ± <i>ε</i> (mA)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>σ</i> ± <i>ε</i> (Ω<sup>−1</sup>·m<sup>−1</sup>)</th></tr><tr><td>20</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>170</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>Sample: <i>l</i> = 20&nbsp;mm and <i>A</i> = 10&nbsp;mm × 1&nbsp;mm. Boltzmann constant: <i>k</i> = 1.381·10<sup>−23</sup>&nbsp;J·K<sup>−1</sup>.</p>
-<p><i>T</i> and <i>I</i> are read on the display of the module, which gives no decimals: their error is 1&nbsp;°C and 1&nbsp;mA.</p>
-<p><i>V</i> is read on the multimeter, on direct voltage. Its error is one unit of the last digit: 0.01&nbsp;V on the 20&nbsp;V range, 0.001&nbsp;V on the 2&nbsp;V one and 0.1&nbsp;mV on the 200&nbsp;mV one.</p>
+<p><i>l</i>&nbsp;=&nbsp;20&nbsp;mm, <i>A</i>&nbsp;=&nbsp;10&nbsp;mm × 1&nbsp;mm and <i>k</i>&nbsp;=&nbsp;1.381·10<sup>−23</sup>&nbsp;J·K<sup>−1</sup>.</p>
+<p>The error of <i>T</i> is 1&nbsp;°C, that of <i>I</i>, 1&nbsp;mA and that of <i>V</i>, one unit of the last digit of the range you use.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument (away from buttons and knobs) or on the board to see them close up. On the instruments themselves, the knobs are turned by dragging them and the push buttons are tapped: the <i>I</i><sub>p</sub> knob is that of the current, «Pantalla» (display) switches from mA to °C and the one for the heating is behind the module. The <i>U</i><sub>H</sub> sockets are for measuring the Hall effect and are not used here. «Show carriers and current» shows the electrons (light dots) and the holes (orange rings) inside the germanium, the heat of the board and the current of the source.</p>
-<p>«Show help», the speech bubble with a question mark, explains what each thing is for in this experiment. Just point at it, or tap it on a phone.</p>
-<p class="note">Twin of the experiment: almost intrinsic germanium, with a trace of impurities and the resistance of its contacts; the board heats up and cools down with its own inertia · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
