@@ -213,66 +213,46 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir el calor latente de fusión del hielo, <i>L</i><sub>f</sub>, y el calor específico del agua líquida, <i>c</i>. Una resistencia eléctrica calienta hielo picado dentro de un vaso aislado. Mientras el hielo se funde, la temperatura no cambia; cuando se ha fundido todo, el agua se calienta. Se mide la temperatura en función del tiempo.</p>
+<p>Medir el calor latente de fusión del hielo, <i>L</i><sub>f</sub>, y el calor específico del agua líquida, <i>c</i>.</p>
 <h2>Fundamento</h2>
-<p>Una resistencia por la que pasa una corriente <i>I</i>, con una tensión <i>V</i> entre sus bornes, cede calor con una potencia</p>
-<div class="eq" data-tex="P=V\,I" aria-label="P igual a V por I"><i>P</i> = <i>V I</i></div>
-<p>Durante la fusión, el calor no eleva la temperatura: separa las moléculas del hielo. Si la fusión de una masa <i>m</i> dura Δ<i>t</i><sub>fus</sub>, el calor latente es</p>
+<p>Una resistencia con una tensión <i>V</i> y una corriente <i>I</i> cede calor con una potencia <i>P</i>&nbsp;=&nbsp;<i>VI</i>. Mientras el hielo se funde, la temperatura no cambia. Si la fusión de una masa <i>m</i> dura Δ<i>t</i><sub>fus</sub>, el calor latente es</p>
 <div class="eq" data-tex="L_{\mathrm f}=\dfrac{P\,\Delta t_{\mathrm{fus}}}{m}" aria-label="L sub f igual a P por incremento de t de fusión partido por m"><i>L</i><sub>f</sub> = <i>P</i> Δ<i>t</i><sub>fus</sub>/<i>m</i></div>
-<p>Después, todo el calor va al agua, cuya temperatura sube en Δ<i>T</i> durante un tiempo Δ<i>t</i>:</p>
+<p>Después, el agua se calienta: su temperatura sube en Δ<i>T</i> durante un tiempo Δ<i>t</i>, y</p>
 <div class="eq" data-tex="P\,\Delta t=m\,c\,\Delta T" aria-label="P por incremento de t igual a m por c por incremento de T"><i>P</i> Δ<i>t</i> = <i>m c</i> Δ<i>T</i></div>
 <h2>Qué hacer</h2>
-<p>Al abrir la práctica hay una porción de hielo fundiéndose, para que veas cómo funciona. Pulsa «Nuevo hielo» para empezar la tuya.</p>
-<p>El calorímetro son dos vasos de vidrio, uno dentro de otro, con fieltro entre ellos. Por la tapa de espuma pasan el termómetro, el agitador y las dos varillas que llevan la corriente a la resistencia, un hilo enrollado en espiral que queda cerca del fondo, siempre bajo el agua. El polímetro de la izquierda mide la tensión; el de la derecha, en serie con la resistencia, la corriente.</p>
-<p><b>Masa.</b> El hielo picado está en la balanza, puesta a cero con el vaso vacío. Anota <i>m</i>.</p>
-<p><b>Potencia.</b> Fija la tensión de la fuente con el deslizador o girando su mando «V»; 12&nbsp;V es un buen valor. El mando «A» limita la corriente: déjalo al máximo.</p>
-<p><b>Fusión.</b> Pulsa «Echar el hielo» y, enseguida, «Conectar»: la clavija roja entra en la fuente y el cronómetro arranca. Anota <i>V</i> e <i>I</i>. Toma la temperatura cada dos o tres minutos. Antes de cada lectura pulsa «Agitar»: con la mezcla quieta, el agua que rodea el termómetro no está a la misma temperatura que el resto.</p>
-<p>La fusión dura unos 25&nbsp;minutos. Con ×10 y ×30 el tiempo pasa más deprisa y el cronómetro cuenta el tiempo real de la práctica. Con «Pausa» puedes leer con calma.</p>
-<p><b>Calentamiento.</b> Cuando la temperatura empiece a subir, mídela más a menudo, cada medio minuto, hasta que el agua esté cerca de la temperatura ambiente.</p>
-<p><b>Resultados.</b> Representa <i>T</i> en función de <i>t</i> y señala el tramo de la fusión. Con su duración, calcula <i>L</i><sub>f</sub>. Con los puntos del calentamiento, contando el tiempo desde que empieza, representa Δ<i>T</i> en función de <i>t</i>, ajusta la recta Δ<i>T</i> = <i>at</i> + <i>b</i> y calcula <i>c</i>.</p>
-<h2><span class="lab-met">Tabla <small class="rw">(rellenar en la ficha)</small></span><span class="lab-tfe">Tabla <small class="rw">(para anotar las medidas)</small></span></h2>
-<table><tr><th>Medida</th><th><i>t</i> (s)</th><th><i>T</i> (°C)</th><th>Observaciones</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr></table>
+<p>Pulsa «Nuevo hielo» y anota la masa <i>m</i> en la balanza. Fija la tensión con «Tensión»: 12&nbsp;V es un buen valor.</p>
+<p><b>Fusión.</b> Pulsa «Echar el hielo» y, enseguida, «Conectar»: el cronómetro arranca. Anota <i>V</i> e <i>I</i>. Cada dos o tres minutos, pulsa «Agitar» y lee la temperatura <i>T</i>. La fusión dura unos 25&nbsp;minutos («×10» y «×30» aceleran el tiempo).</p>
+<p><b>Calentamiento.</b> Cuando <i>T</i> empiece a subir, mídela cada medio minuto, hasta que el agua esté cerca de la temperatura ambiente.</p>
+<p><b>Resultado.</b> Representa <i>T</i> frente a <i>t</i>, señala el tramo de la fusión y calcula <i>L</i><sub>f</sub> con su error. Con los puntos del calentamiento, contando el tiempo desde que empieza, representa Δ<i>T</i> frente a <i>t</i>, ajusta la recta Δ<i>T</i>&nbsp;=&nbsp;<i>at</i>&nbsp;+&nbsp;<i>b</i> y obtén <i>c</i> con su error.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th>Medida</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (°C)</th><th>Observaciones</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>m</i> se lee en la balanza, que aprecia 0,1&nbsp;g: ese es su error.</p>
-<p><i>V</i> e <i>I</i> se leen en los polímetros, que aprecian 0,01&nbsp;V y 0,01&nbsp;A en las escalas de 20&nbsp;V y 10&nbsp;A. La última cifra baila un poco: toma como error una unidad de esa cifra, o lo que veas que oscila.</p>
-<p><i>T</i> se lee en el termómetro, que tiene una división por grado: su error es media división, 0,5&nbsp;°C.</p>
-<p><i>t</i> se lee en el cronómetro, que marca minutos, segundos y, más pequeñas, centésimas. En la duración de la fusión pesa más otra cosa: no saber con exactitud cuándo se funde el último trozo. Toma como error la mitad del tiempo entre las dos lecturas que rodean ese instante.</p>
-<p>El calorímetro no es perfecto: por la tapa y el fieltro entra algo de calor de la sala, y el vaso, la resistencia y el termómetro también se calientan. Tenlo en cuenta al comparar con los valores de referencia.</p>
+<p>El error de <i>m</i> es 0,1&nbsp;g; el de <i>V</i>, 0,01&nbsp;V; el de <i>I</i>, 0,01&nbsp;A, y el de <i>T</i>, 0,5&nbsp;°C, media división del termómetro.</p>
+<p>El error de la duración de la fusión es la mitad del tiempo entre las dos lecturas que rodean su final.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. Los aparatos se manejan como los de verdad: los mandos y el interruptor de la fuente, la rueda y las teclas de los polímetros, las de la balanza y los pulsadores del cronómetro. También se puede echar el hielo tocando su vaso, conectar y desconectar tocando la clavija roja y agitar tocando el agitador. El recuadro del termómetro se amplía con la rueda, con dos dedos o con doble clic. El altavoz quita o pone el sonido. El botón naranja deja ver el interior del calorímetro, la corriente por los cables y el calor que sale de la resistencia.</p>
-<p>Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice para qué sirve en la práctica.</p>
-<p class="note">Gemelo de la práctica: la temperatura sale del balance de calor entre la resistencia, el hielo, el agua, el vaso y la sala; todo está a su tamaño real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the latent heat of fusion of ice, <i>L</i><sub>f</sub>, and the specific heat of liquid water, <i>c</i>. An electric resistor heats crushed ice inside an insulated glass. While the ice melts, the temperature does not change; when all of it has melted, the water heats up. The temperature is measured as a function of time.</p>
+<p>To measure the latent heat of fusion of ice, <i>L</i><sub>f</sub>, and the specific heat of liquid water, <i>c</i>.</p>
 <h2>Theory</h2>
-<p>A resistor carrying a current <i>I</i>, with a voltage <i>V</i> between its terminals, gives off heat with a power</p>
-<div class="eq" data-tex="P=V\,I" aria-label="P equals V times I"><i>P</i> = <i>V I</i></div>
-<p>During the melting, the heat does not raise the temperature: it separates the molecules of the ice. If the melting of a mass <i>m</i> lasts Δ<i>t</i><sub>fus</sub>, the latent heat is</p>
+<p>A resistor with a voltage <i>V</i> and a current <i>I</i> gives off heat with a power <i>P</i>&nbsp;=&nbsp;<i>VI</i>. While the ice melts, the temperature does not change. If the melting of a mass <i>m</i> lasts Δ<i>t</i><sub>fus</sub>, the latent heat is</p>
 <div class="eq" data-tex="L_{\mathrm f}=\dfrac{P\,\Delta t_{\mathrm{fus}}}{m}" aria-label="L sub f equals P times delta t of melting over m"><i>L</i><sub>f</sub> = <i>P</i> Δ<i>t</i><sub>fus</sub>/<i>m</i></div>
-<p>After that, all the heat goes to the water, whose temperature rises by Δ<i>T</i> during a time Δ<i>t</i>:</p>
+<p>After that, the water heats up: its temperature rises by Δ<i>T</i> during a time Δ<i>t</i>, and</p>
 <div class="eq" data-tex="P\,\Delta t=m\,c\,\Delta T" aria-label="P times delta t equals m times c times delta T"><i>P</i> Δ<i>t</i> = <i>m c</i> Δ<i>T</i></div>
 <h2>What to do</h2>
-<p>At the start of the experiment there is a portion of ice melting, so that you can see how it works. Press «New ice» to start your own.</p>
-<p>The calorimeter is two glasses, one inside the other, with felt between them. The thermometer, the stirrer and the two rods that take the current to the resistor go through the foam lid; the resistor is a wire wound in a spiral close to the bottom, always under the water. The multimeter on the left measures the voltage; the one on the right, in series with the resistor, the current.</p>
-<p><b>Mass.</b> The crushed ice is on the balance, which was set to zero with the empty glass. Write down <i>m</i>.</p>
-<p><b>Power.</b> Set the voltage of the source with the slider or by turning its «V» knob; 12&nbsp;V is a good value. The «A» knob limits the current: leave it at its maximum.</p>
-<p><b>Melting.</b> Press «Add the ice» and, straight away, «Connect»: the red plug goes into the source and the stopwatch starts. Write down <i>V</i> and <i>I</i>. Take the temperature every two or three minutes. Before each reading press «Stir»: with the mixture still, the water around the thermometer is not at the same temperature as the rest.</p>
-<p>The melting lasts about 25&nbsp;minutes. With ×10 and ×30 time goes faster and the stopwatch counts the real time of the experiment. With «Pause» you can read without haste.</p>
-<p><b>Heating.</b> When the temperature starts to rise, measure it more often, every half minute, until the water is close to room temperature.</p>
-<p><b>Results.</b> Plot <i>T</i> as a function of <i>t</i> and mark the stretch of the melting. Use its duration to work out <i>L</i><sub>f</sub>. With the points of the heating, counting the time from when it begins, plot Δ<i>T</i> as a function of <i>t</i>, fit the straight line Δ<i>T</i> = <i>at</i> + <i>b</i> and work out <i>c</i>.</p>
-<h2><span class="lab-met">Table <small class="rw">(fill in on the worksheet)</small></span><span class="lab-tfe">Table <small class="rw">(to write down the measurements)</small></span></h2>
-<table><tr><th>Measured</th><th><i>t</i> (s)</th><th><i>T</i> (°C)</th><th>Remarks</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr></table>
+<p>Press “New ice” and write down the mass <i>m</i> from the balance. Set the voltage with “Voltage”: 12&nbsp;V is a good value.</p>
+<p><b>Melting.</b> Press “Add the ice” and, straight after, “Connect”: the stopwatch starts. Write down <i>V</i> and <i>I</i>. Every two or three minutes, press “Stir” and read the temperature <i>T</i>. The melting lasts about 25&nbsp;minutes (“×10” and “×30” speed up time).</p>
+<p><b>Heating.</b> When <i>T</i> starts to rise, measure it every half a minute, until the water is close to room temperature.</p>
+<p><b>Result.</b> Plot <i>T</i> against <i>t</i>, mark the stretch of the melting and work out <i>L</i><sub>f</sub> with its error. With the points of the heating, counting the time from when it starts, plot Δ<i>T</i> against <i>t</i>, fit the straight line Δ<i>T</i>&nbsp;=&nbsp;<i>at</i>&nbsp;+&nbsp;<i>b</i> and obtain <i>c</i> with its error.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th>Measurement</th><th><i>t</i> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (°C)</th><th>Remarks</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>m</i> is read on the balance, which resolves 0.1&nbsp;g: that is its error.</p>
-<p><i>V</i> and <i>I</i> are read on the multimeters, which resolve 0.01&nbsp;V and 0.01&nbsp;A on the 20&nbsp;V and 10&nbsp;A scales. The last digit flickers a little: take as the error one unit of that digit, or however much you see it oscillate.</p>
-<p><i>T</i> is read on the thermometer, which has one division per degree: its error is half a division, 0.5&nbsp;°C.</p>
-<p><i>t</i> is read on the stopwatch, which shows minutes, seconds and, in smaller digits, hundredths. In the duration of the melting something else matters more: not knowing exactly when the last piece melts. Take as the error half the time between the two readings on either side of that instant.</p>
-<p>The calorimeter is not perfect: some heat from the room comes in through the lid and the felt, and the glass, the resistor and the thermometer also heat up. Bear it in mind when comparing with the reference values.</p>
+<p>The error of <i>m</i> is 0.1&nbsp;g; that of <i>V</i>, 0.01&nbsp;V; that of <i>I</i>, 0.01&nbsp;A, and that of <i>T</i>, 0.5&nbsp;°C, half a division of the thermometer.</p>
+<p>The error of the duration of the melting is half the time between the two readings on either side of its end.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. The instruments are used like the real ones: the knobs and the switch of the source, the wheel and the keys of the multimeters, those of the balance and the buttons of the stopwatch. You can also add the ice by tapping its glass, connect and disconnect by tapping the red plug and stir by tapping the stirrer. The box of the thermometer is enlarged with the wheel, with two fingers or with a double click. The loudspeaker turns the sound on or off. The orange button shows the inside of the calorimeter, the current along the wires and the heat that comes out of the resistor.</p>
-<p>With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment.</p>
-<p class="note">Twin of the experiment: the temperature comes from the heat balance between the resistor, the ice, the water, the glass and the room; everything is at its real size · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
