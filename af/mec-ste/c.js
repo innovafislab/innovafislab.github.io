@@ -93,6 +93,7 @@ mcActs([{go:true,h:()=>MED.on?IB+'<span>Volver</span>':IS+'<span>Soltar</span>',
 /* ================= sonido ================= */
 // El disco gira sobre buenos rodamientos y el muelle se abre y se cierra sin rozar: no se oyen. Suenan el pulsador y el conmutador de la puerta, y el disco al apoyarlo
 SNM.vol=1.7;SNM.ini();
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,AYZ,GA,PV,TEC,aCero,modoP,LUZ,D,MED,V,HP,AH,RD,setF,setX,agujero,verQ,soltar,medT,lleva,wSync,LED,SNM,ISZ,applyState,DIS,ROT,POM,PTA,RGG,MUE,EST,ALI};
 LNG.guias.push(()=>{for(const e of document.querySelectorAll('.mdat'))e.textContent=Math.round(HP.m*1000)});
