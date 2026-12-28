@@ -100,6 +100,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const n=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b;if(!(x.v===1&&['gT','gV','gA','k1','k2','gM','gF'].every(k=>n(x[k],.95,1.05))))return;LAB={v:1,gT:x.gT,gV:x.gV,gA:x.gA,k1:x.k1,k2:x.k2,gM:x.gM,gF:x.gF};const o=initState(),LI={rg:[0,7,1],fx:[.095,1.1],am:[0,1],a1:[0,1,1],a2:[0,1,1],td:[0,19,1],vd:[0,11,1],px:[-5,5],py:[-4,4],fu:[0,2,1],of:[-5,5],on:[0,1,1],le:[-1,1],nt:[0,1,1],in:[0,10],fo:[0,10],ft:[1,2.5],fv:[1,2.5],ca:[0,20],fa:[-.5,.5],cb:[0,20],fb:[-.5,.5],ma:[0,1,1],mb:[0,1,1],ou:[0,1,1]},lee=(de,k,df)=>{if(k==='dm')return de&&podP(de[k])?de[k]:df;const [a,b,e]=LI[k],v=de&&n(de[k],a,b)?de[k]:df;return e?Math.round(v):v};
  S=o;S.part=Math.round(f('part',0,2,0));S.q=PAR().map((q,i)=>{const de=Array.isArray(s.q)?s.q[i]:null,r={};for(const k of PK)r[k]=lee(de,k,q[k]);return r});for(const k in LI)S[k]=lee(s,k,PK.includes(k)?S.q[S.part][k]:o[k]);S.dm=lee(s,'dm',S.q[S.part].dm)}
 /* ================= piezas que se manejan ================= */
+//@@FILE dib.js
 //@@FILE ayu.js
 // lo que mueve el panel de mandos lo explica también la ayuda
 setTd=avisa(setTd,()=>'oT');setVd=avisa(setVd,()=>'oV');setM=avisa(setM,k=>({fx:'gF',am:'gA',of:'gO',px:'oX',py:'oY',le:'oL',in:'oI',fo:'oE',ft:'oTf',fv:'oVf',ca:'fA',fa:'fa',cb:'fB',fb:'fb'})[k]);setB=avisa(setB,k=>'t'+k);setRg=avisa(setRg,d=>d>0?'tup':'tdn');setFu=avisa(setFu,()=>'tfu');setDm=avisa(setDm,()=>'muls');

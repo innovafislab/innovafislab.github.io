@@ -1,26 +1,26 @@
-# Transformador: el núcleo, los dos devanados, el flujo y lo que se mide
-from esq import *
+# Transformador: el flujo que va y viene por el hierro y lo que se induce en el secundario. Lo mueve af/emo-transformador/dib.js
+from mov import *
 CAR='emo-transformador'
 def d(en,p):
-    t=lambda a,b:b if en else a;o='';x0,y0,x1,y1,g=112,20,232,132,22
-    o+=D('M%d %dH%dV%dH%dZM%d %dH%dV%dH%dZ'%(x0,y0,x1,y1,x0,x0+g,y0+g,x1-g,y1-g,x0+g),None,1.7,'rgba(139,152,166,.30)').replace('<path','<path fill-rule="evenodd"')
-    # el flujo, que circula por el hierro y cambia de sentido
-    xm=(x0+x1)/2;o+=K(xm-26,y0+g/2,xm+26,y0+g/2,'',AZ,0,0,'middle',13,1.9)+K(xm-26,y1-g/2,xm+26,y1-g/2,'',AZ,0,0,'middle',13,1.9)+T(xm,(y0+y1)/2+5,t('flujo','flux'),AZ,13)
-    n1,n2=8,(8 if p!=3 else 5)
-    for i in range(n1):y=y0+g+8+i*7.6;o+=L(x0-5,y+3,x0+g+5,y-3,NA,2.3)
-    for i in range(n2):y=y0+g+8+(8-n2)*3.8+i*7.6;o+=L(x1-g-5,y+3,x1+5,y-3,RO,2.3)
-    ya,yb=y0+g+11,y0+g+8+7*7.6+3;yc,yd=ya+(8-n2)*3.8,yb-(8-n2)*3.8
-    # primario: generador y medida
-    o+=P([(x0-5,ya),(x0-5,ya)])
-    if p==2:
-        o+=P([(x0-5,ya),(76,ya)],NA,1.6)+ME_(63,ya,'A',NA)+P([(50,ya),(26,ya),(26,69)],NA,1.6)+AC(26,82)+P([(26,95),(26,yb),(x0-5,yb)],NA,1.6)+T(63,ya-20,'_I_~{1}',NA,14)
-        o+=P([(x1+5,yc),(318,yc),(318,69)],RO,1.6)+ME_(318,82,'A',NA)+P([(318,95),(318,yd),(x1+5,yd)],RO,1.6)+T(318,yc-9,'_I_~{2}',NA,14)
-    else:
-        o+=P([(x0-5,ya),(22,ya),(22,69)],NA,1.6)+AC(22,82)+P([(22,95),(22,yb),(x0-5,yb)],NA,1.6)+P([(66,ya),(66,69)],None,1.5)+ME_(66,82,'V',NA)+P([(66,95),(66,yb)],None,1.5)+ND(66,ya)+ND(66,yb)+T(66,ya-10,'_V_~{1}',NA,14)
-        o+=P([(x1+5,yc),(262,yc),(262,ya),(300,ya),(300,69)],RO,1.6)+ME_(300,82,'V',NA)+P([(300,95),(300,yb),(262,yb),(262,yd),(x1+5,yd)],RO,1.6)+T(300,ya-10,'_V_~{2}',NA,14)
-    o+=T(xm,13,t('núcleo de hierro','iron core'),None,13)
-    o+=T(x0-8,y1+16,t('primario, _N_~{1}','primary, _N_~{1}'),NA,13)+T(x1+10,y1+16,t('secundario, _N_~{2}','secondary, _N_~{2}'),RO,13)
-    return svg(344,158,o,t('Un núcleo de hierro con dos bobinas. La primaria, de N1 espiras, está conectada a un generador de corriente alterna; la secundaria, de N2 espiras, a un '+('amperímetro.' if p==2 else 'voltímetro.')+' El flujo magnético circula por el hierro de una a otra.','An iron core with two coils. The primary, of N1 turns, is connected to an alternating-current generator; the secondary, of N2 turns, to '+('an ammeter.' if p==2 else 'a voltmeter.')+' The magnetic flux flows through the iron from one to the other.'))
+    t=lambda a,b:b if en else a;o='';x0,y0,x1,y1,g=66,22,178,128,20
+    o+=D('M%d %dH%dV%dH%dZM%d %dH%dV%dH%dZ'%(x0,y0,x1,y1,x0,x0+g,y0+g,x1-g,y1-g,x0+g),None,1.7,'rgba(139,152,166,.30)').replace('<path','<path fill-rule="evenodd"');xm=(x0+x1)/2
+    o+=FL('fa',xm-20,y0+g/2,xm+20,y0+g/2,AZ,2.4,8)+FL('fb',xm+20,y1-g/2,xm-20,y1-g/2,AZ,2.4,8)+T(xm,(y0+y1)/2+4,t('flujo','flux'),AZ,12.5)+T(xm,14,t('núcleo de hierro','iron core'),None,12.5)
+    n2=8 if p!=3 else 8
+    for i in range(8):y=y0+g+6+i*7.6;o+=L(x0-5,y+3,x0+g+5,y-3,NA,2.3)
+    o+=GC('se',''.join('<path class="es" d="M%s %sL%s %s" stroke="%s" stroke-width="2.3" fill="none"/>'%(x1-g-5,f(y0+g+9+i*7.6),x1+5,f(y0+g+3+i*7.6),RO) for i in range(8)))
+    ya,yb=y0+g+9,y0+g+62.2;yc=(ya+yb)/2
+    if p==2:o+=P([(x0-5,ya),(20,ya),(20,yc-12.5)],NA,1.6)+AC(20,yc)+P([(20,yc+12.5),(20,yb),(x0-5,yb)],NA,1.6)+P([(x1+5,ya),(212,ya),(212,yc-12.5)],RO,1.6)+ME_(212,yc,'A',NA)+P([(212,yc+12.5),(212,yb),(x1+5,yb)],RO,1.6)
+    else:o+=P([(x0-5,ya),(20,ya),(20,yc-12.5)],NA,1.6)+AC(20,yc)+P([(20,yc+12.5),(20,yb),(x0-5,yb)],NA,1.6)+P([(x1+5,ya),(212,ya),(212,yc-12.5)],RO,1.6)+ME_(212,yc,'V',NA)+P([(212,yc+12.5),(212,yb),(x1+5,yb)],RO,1.6)
+    o+=T(46,y1+16,t('primario, _N_~{1}','primary, _N_~{1}'),NA,12.5)+GC('n2',T(186,y1+16,t('secundario, _N_~{2}','secondary, _N_~{2}'),RO,12.5))
+    # lo que se mide en cada bobina
+    v='I' if p==2 else 'V'
+    for y,k,c,n in ((58,'g1',NA,1),(120,'g2',RO,2)):o+=L(246,y,336,y,GR,1.1)+PA(k,'',c,2.1)+T(246,y-25,'_%s_~{%d}'%(v,n),c,14,'start')
+    s=svg(344,152,o,t('Un núcleo de hierro con dos bobinas. La primaria, de N1 espiras, está conectada a un generador de corriente alterna; la secundaria, de N2 espiras, a un '+('amperímetro.' if p==2 else 'voltímetro.')+' El flujo magnético circula por el hierro de una a otra.','An iron core with two coils. The primary, of N1 turns, is connected to an alternating-current generator; the secondary, of N2 turns, to '+('an ammeter.' if p==2 else 'a voltmeter.')+' The magnetic flux flows through the iron from one to the other.'))
+    u=[t('Con las mismas espiras en las dos bobinas, la tensión de salida es casi igual a la de entrada.','With the same turns in both coils, the output voltage is almost equal to the input one.'),
+       t('Con las mismas espiras en las dos bobinas, la corriente de salida es casi igual a la de entrada.','With the same turns in both coils, the output current is almost equal to the input one.'),
+       t('Con la mitad de espiras en el secundario, la tensión de salida es la mitad.','With half the turns in the secondary, the output voltage is half as large.')]
+    return FIG(s,'tr%d'%p,[t('La corriente alterna del primario crea en el hierro un flujo magnético que va y viene.','The alternating current of the primary creates in the iron a magnetic flux that goes back and forth.'),
+      t('El hierro lleva ese flujo al secundario, y en cada una de sus espiras se induce la misma tensión.','The iron takes that flux to the secondary, and the same voltage is induced in each of its turns.'),u[p-1]],2)
 DIB={'p%d'%p:(lambda p:lambda en:d(en,p))(p) for p in (1,2,3)}
 EXP=[('pp pp1','p1',['Un transformador tiene dos bobinas sobre un mismo núcleo de hierro, el primario y el secundario. La corriente alterna del primario crea un flujo magnético variable, y el núcleo lo lleva hasta el secundario. Si todo el flujo atraviesa las dos bobinas, en todas las espiras se induce la misma tensión, según la ley de Faraday. Por eso la tensión de cada bobina, <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>, es proporcional a su número de espiras, <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>.',
   'En un transformador real, una pequeña parte del flujo se escapa del hierro, y la tensión de salida es algo menor.'],

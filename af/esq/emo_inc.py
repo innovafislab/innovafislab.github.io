@@ -1,31 +1,33 @@
-# Inductancia de solenoides: la bobina excitadora, el circuito LC y la oscilación amortiguada
-from esq import *
+# Inductancia de solenoides: la energía pasa del solenoide al condensador y vuelve; en el último caso, lo que cambia en cada parte. Lo mueve af/emo-inductancia/dib.js
+from mov import *
 CAR='emo-inductancia'
-def d(en):
-    t=lambda a,b:b if en else a;o='';Y=62
-    # excitadora con onda cuadrada
-    o+=CU(20,Y+36,12.5)+P([(20,Y+23),(20,Y-14),(34,Y-14)],None,1.6)+P([(20,Y+49),(20,Y+60),(66,Y+60),(66,Y+14)],None,1.6)
-    o+=R(34,Y-18,38,36,GR,1.3,'none',4)+''.join(L(38+i*5.4,Y+16,41+i*5.4,Y-16,None,1.9) for i in range(6))
-    # solenoide, con r y l
-    o+=R(80,Y-12,88,24,GR,1.3,'none',3)+''.join(L(84+i*5.4,Y+11,87+i*5.4,Y-11,NA,2) for i in range(15))
-    o+=K(82,Y-25,166,Y-25,'_l_',NA,0,-6)+T(124,Y+27,t('solenoide','solenoid'),NA,13)+T(124,Y+42,t('_N_ vueltas','_N_ turns'),NA,13)+T(41,Y-38,t('segunda','second'),None,13)+T(41,Y-23,t('bobina','coil'),None,13)
-    # condensador
-    o+=P([(84,Y+12),(84,Y+60),(120,Y+60)],None,1.7)+CN(124,Y+60)+P([(128,Y+60),(166,Y+60),(166,Y+12)],None,1.7)+T(124,Y+88,'_C_~{tot}',None,13)
+def d(en,p):
+    t=lambda a,b:b if en else a;o='';Y=70
+    # la segunda bobina, con onda cuadrada
+    o+=CU(18,Y+34,12.5)+P([(18,Y+21),(18,Y-14),(30,Y-14)],None,1.6)+P([(18,Y+47),(18,Y+62),(58,Y+62),(58,Y+14)],None,1.6)+R(30,Y-18,34,36,GR,1.3,'none',4)+GC('b2',''.join(L(34+i*5.2,Y+16,37+i*5.2,Y-16,None,1.9) for i in range(5)))+T(34,Y-46,t('segunda','second'),None,12.5)+T(34,Y-31,t('bobina','coil'),None,12.5)
+    # el solenoide, con su campo, y el condensador, con su carga
+    o+=GC('so','<rect class="mr" x="78" y="%s" width="84" height="26" rx="3" fill="none" stroke="%s" stroke-width="1.3"/>'%(Y-13,GR)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(82+i*5.2),Y+12,f(85+i*5.2),Y-12,NA) for i in range(15)))+FL('fb',100,Y,140,Y,VE,3,9)+T(120,Y-24,'',NA,13)
+    o+=P([(82,Y+20),(82,Y+62),(116,Y+62)],None,1.7)+CN(120,Y+62)+P([(124,Y+62),(158,Y+62),(158,Y+20)],None,1.7)+P([(82,Y+12),(82,Y+20)],None,1.7)+P([(158,Y+12),(158,Y+20)],None,1.7)+T(120,Y+88,'_C_~{tot}',None,13)+GC('io',''.join(Bc(0,0,2.8,AZ) for i in range(5)))
+    o+=GC('qa',''.join(L(108,Y+54+8*i,113,Y+54+8*i,RO,1.6) for i in range(3)))+GC('qb',''.join(L(127,Y+54+8*i,132,Y+54+8*i,RO,1.6) for i in range(3)))
+    o+=T(122,Y-(26 if p==3 else 22),t('solenoide, _N_ vueltas','solenoid, _N_ turns') if p==1 else t('solenoide, _l_','solenoid, _l_') if p==2 else t('solenoide, radio _r_','solenoid, radius _r_'),NA,12.5)
     # la oscilación
-    x,y=196,Y+22;w=132;o+=F(x,y,x+w+10,y,None,1.5,7)+F(x,y+46,x,y-60,None,1.5,7)+T(x+w+6,y+17,'_t_',None,14)+T(x+8,y-54,'_V_',None,14,'start')
-    p=26;f1=lambda u:44*math.exp(-u/62)*math.sin(2*math.pi*u/p);o+=P([(x+u*.5,y-f1(u*.5)) for u in range(0,int(w*2)+1)],AZ,2)
-    a,b=x+p*.25+p,x+p*.25+2*p;o+=L(a,y-34,a,y-52,NA,1,'2 3')+L(b,y-24,b,y-52,NA,1,'2 3')+K(a,y-47,b,y-47,'',NA)+T(b+7,y-42,'_T_',NA,15,'start')
-    return svg(344,156,o,t('Una bobina alimentada con una onda cuadrada excita un solenoide de N vueltas y longitud l, que forma un circuito con un condensador. A la derecha, su tensión oscila con periodo T, cada vez con menos amplitud.','A coil fed with a square wave excites a solenoid of N turns and length l, which forms a circuit with a capacitor. On the right, its voltage oscillates with period T, with less and less amplitude.'))
-DIB={'':d}
+    x,y=196,Y+22;w=132;o+=F(x,y,x+w+10,y,None,1.5,7)+F(x,y+46,x,y-60,None,1.5,7)+T(x+w+6,y+17,'_t_',None,14)+T(x-6,y-52,'_V_',None,14,'end')+PA('cv','',GR,1.5,'4 3')+PA('cu','',AZ,2.1)+'<circle class="pu" r="0" fill="%s"/>'%AZ+GC('gt',CO('ct',x,y-47,x+30,y-47)+GC('lt',T(0,0,'_T_',NA,14)))
+    s=svg(344,162,o,t('Una bobina alimentada con una onda cuadrada excita un solenoide de N vueltas y longitud l, que forma un circuito con un condensador. A la derecha, su tensión oscila con periodo T, cada vez con menos amplitud.','A coil fed with a square wave excites a solenoid of N turns and length l, which forms a circuit with a capacitor. On the right, its voltage oscillates with period T, with less and less amplitude.'))
+    u=[t('Con el doble de vueltas, la inductancia es mucho mayor, y la oscilación, más lenta.','With twice the turns, the inductance is much greater, and the oscillation, slower.'),
+       t('Con las mismas vueltas en más longitud, la inductancia es menor, y la oscilación, más rápida.','With the same turns over a greater length, the inductance is smaller, and the oscillation, faster.'),
+       t('Con más radio, la inductancia es mayor, y la oscilación, más lenta.','With a larger radius, the inductance is greater, and the oscillation, slower.')]
+    return FIG(s,'ic%d'%p,[t('En cada salto de la onda, la segunda bobina da un impulso al circuito, que se pone a oscilar.','At each jump of the wave, the second coil gives the circuit a push, and it starts to oscillate.'),
+      t('La energía pasa del campo magnético del solenoide al eléctrico del condensador, y vuelve.','The energy goes from the magnetic field of the solenoid to the electric field of the capacitor, and back.'),u[p-1]],1)
+DIB={'':lambda en:d(en,1),'p2':lambda en:d(en,2),'p3':lambda en:d(en,3)}
 EXP=[('pp pp1','',['Un solenoide almacena energía en su campo magnético, y un condensador, en su campo eléctrico. Si se conectan, la energía pasa del solenoide al condensador y vuelve, una y otra vez, y el circuito oscila. El periodo de la oscilación, <i>T</i>, depende de la inductancia del solenoide, <i>L</i>, y de la capacidad del condensador, <i>C</i><sub>tot</sub>.',
   'En la práctica, una segunda bobina, alimentada con una onda cuadrada, da un impulso al circuito en cada salto de la onda. El osciloscopio muestra las oscilaciones, que se amortiguan, y en ellas se mide <i>T</i>. En esta parte se comparan tres solenoides con distinto número de vueltas, <i>N</i>.'],
   ['A solenoid stores energy in its magnetic field, and a capacitor, in its electric field. If they are connected, the energy goes from the solenoid to the capacitor and back, over and over again, and the circuit oscillates. The period of the oscillation, <i>T</i>, depends on the inductance of the solenoid, <i>L</i>, and on the capacitance of the capacitor, <i>C</i><sub>tot</sub>.',
   'In the experiment, a second coil, fed with a square wave, gives the circuit a push at each jump of the wave. The oscilloscope shows the oscillations, which are damped, and <i>T</i> is measured on them. In this part three solenoids with different numbers of turns, <i>N</i>, are compared.']),
- ('pp pp2','',['Un solenoide almacena energía en su campo magnético, y un condensador, en su campo eléctrico. Si se conectan, la energía pasa del solenoide al condensador y vuelve, una y otra vez, y el circuito oscila. El periodo de la oscilación, <i>T</i>, depende de la inductancia del solenoide, <i>L</i>, y de la capacidad del condensador, <i>C</i><sub>tot</sub>.',
+ ('pp pp2','p2',['Un solenoide almacena energía en su campo magnético, y un condensador, en su campo eléctrico. Si se conectan, la energía pasa del solenoide al condensador y vuelve, una y otra vez, y el circuito oscila. El periodo de la oscilación, <i>T</i>, depende de la inductancia del solenoide, <i>L</i>, y de la capacidad del condensador, <i>C</i><sub>tot</sub>.',
   'En la práctica, una segunda bobina, alimentada con una onda cuadrada, da un impulso al circuito en cada salto de la onda. El osciloscopio muestra las oscilaciones, que se amortiguan, y en ellas se mide <i>T</i>. En esta parte se comparan tres solenoides de distinta longitud, <i>l</i>.'],
   ['A solenoid stores energy in its magnetic field, and a capacitor, in its electric field. If they are connected, the energy goes from the solenoid to the capacitor and back, over and over again, and the circuit oscillates. The period of the oscillation, <i>T</i>, depends on the inductance of the solenoid, <i>L</i>, and on the capacitance of the capacitor, <i>C</i><sub>tot</sub>.',
   'In the experiment, a second coil, fed with a square wave, gives the circuit a push at each jump of the wave. The oscilloscope shows the oscillations, which are damped, and <i>T</i> is measured on them. In this part three solenoids of different lengths, <i>l</i>, are compared.']),
- ('pp pp3','',['Un solenoide almacena energía en su campo magnético, y un condensador, en su campo eléctrico. Si se conectan, la energía pasa del solenoide al condensador y vuelve, una y otra vez, y el circuito oscila. El periodo de la oscilación, <i>T</i>, depende de la inductancia del solenoide, <i>L</i>, y de la capacidad del condensador, <i>C</i><sub>tot</sub>.',
+ ('pp pp3','p3',['Un solenoide almacena energía en su campo magnético, y un condensador, en su campo eléctrico. Si se conectan, la energía pasa del solenoide al condensador y vuelve, una y otra vez, y el circuito oscila. El periodo de la oscilación, <i>T</i>, depende de la inductancia del solenoide, <i>L</i>, y de la capacidad del condensador, <i>C</i><sub>tot</sub>.',
   'En la práctica, una segunda bobina, alimentada con una onda cuadrada, da un impulso al circuito en cada salto de la onda. El osciloscopio muestra las oscilaciones, que se amortiguan, y en ellas se mide <i>T</i>. En esta parte se comparan tres solenoides de distinto radio, <i>r</i>.'],
   ['A solenoid stores energy in its magnetic field, and a capacitor, in its electric field. If they are connected, the energy goes from the solenoid to the capacitor and back, over and over again, and the circuit oscillates. The period of the oscillation, <i>T</i>, depends on the inductance of the solenoid, <i>L</i>, and on the capacitance of the capacitor, <i>C</i><sub>tot</sub>.',
   'In the experiment, a second coil, fed with a square wave, gives the circuit a push at each jump of the wave. The oscilloscope shows the oscillations, which are damped, and <i>T</i> is measured on them. In this part three solenoids of different radii, <i>r</i>, are compared.'])]

@@ -82,5 +82,6 @@ mcSl(()=>({l:()=>'<i>N</i><sub>1</sub> = '+TAPV[S.n[0]],n:'Espiras del primario'
 mcSl(()=>({l:()=>'<i>N</i><sub>2</sub> = '+TAPV[S.n[1]],n:'Espiras del secundario',a:1,b:7,s:1,f:1,g:()=>S.n[1],w:v=>setN(1,v),hl:'n1'}));
 // el último botón enseña el esquema; si ha saltado el disyuntor, rearma
 const BRE={h:()=>S.trip?'Rearmar':zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){if(S.trip)return rearma();zoomTo('ho',...hojaV());mcSync()}};polB([['A<sub>1</sub>',A1],['V',VM],['A<sub>2</sub>',A2]],BRE);MC.push(()=>{const t=!!S.trip;if(BRE._t!==t){BRE._t=t;BRE.el.classList.toggle('go',t)}});
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,HOJA,SRC,RHE,A1,A2,VM,NUC,SWB,CLB,HZ,COR,solve,mide,setTap,setRh,setN,setSw,setDial,setPart,rearma,NOW:()=>NOW,cable,VIA,LAY,layout};

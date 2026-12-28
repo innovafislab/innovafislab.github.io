@@ -99,5 +99,6 @@ DESK.more=()=>{const L=[];for(const [q,w] of[[RT.mb,.115]])for(const x of[-1,1])
 partes([['1','núcleo macizo'],['2','núcleo laminado']],()=>D.pide??S.part,setPart);
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.05,g:()=>S.i,w:setI,hl:'I'}));
 mcActs([{go:true,h:()=>'<span class="two">Invertir<br>cables</span>',on:invierte},{h:()=>S.on?'<span class="two">Apagar<br>fuente</span>':'<span class="two">Encender<br>fuente</span>',on(){setOn(!S.on)}}]);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,PIE,NUH,COB,PRB,TES,SRB,MIB,CPS,HZ,HR,HS,COR,D,MOV,HNU,imana,Ib,Bent,Bya,quieta,actua,setI,setV,setOn,setDb,setPart,invierte,cable,cableS,VIA,LAY,layout,coloca,espera,mide,LFL,salta(){for(const q of MOV)if(q.u<1){q.u=1;q.pon();}for(const k of['A1','A3'])cable(k);if(D.rel){const b=D.rel.b;espera(D.rel.a,LAY[LK].es);coloca(b,0);D.k=b;D.rel=null;D.I=0;for(const k of['A2','P1','A3'])cable(k);cableS()}COR.pon();actua();quieta();TES.ya();mide();mcSync();invalidate()},pasa(t,h=.04){for(let q=0;q<t;q+=h)paso(h);invalidate()},paso};
