@@ -1,22 +1,24 @@
+<!--exp-->
 <h2>El experimento</h2>
 //@@FILE esq.html
-<p>Una lámpara de cadmio está entre los dos polos de un imán. Su luz roja atraviesa una lámina de cuarzo, rebota muchas veces entre sus dos caras y solo sale con fuerza en algunas direcciones: por eso la cámara ve anillos de luz.</p>
-<p>Al acercar los polos, el campo magnético crece, y los átomos de cadmio, que emitían un solo rojo, emiten tres casi iguales. Cada uno forma sus propios anillos, y donde había uno aparece un trío. Es el efecto Zeeman.</p>
+<p>La línea roja del cadmio (643,8&nbsp;nm) se emite cuando un electrón del átomo pasa del nivel <sup>1</sup>D<sub>2</sub> al <sup>1</sup>P<sub>1</sub>. Un campo magnético, <i>B</i>, actúa sobre el momento magnético de la órbita y desdobla cada nivel en varios, separados una energía <i>μ</i><sub>B</sub><i>B</i>. Las transiciones permitidas entre ellos (Δ<i>m</i>&nbsp;=&nbsp;0,&nbsp;±1) tienen solo tres energías distintas, y por eso la línea se divide en tres. En esto consiste el efecto Zeeman.</p>
+<p>Las tres difieren en una centésima de nanómetro. Para separarlas, la luz se refleja muchas veces dentro de una lámina de cuarzo, un interferómetro de Fabry-Perot, y solo sale en los ángulos en los que interfiere constructivamente. Cada uno de esos ángulos se ve como un anillo y depende de la longitud de onda, de modo que al aplicar el campo aparecen tres anillos donde había uno.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
-<p>Medir cuánto se separan los anillos al cambiar el campo y obtener de ahí el magnetón de Bohr, <i>μ</i><sub>B</sub>, que dice cuánto cambia la energía de un átomo con el campo.</p>
+<p>Medir el desdoblamiento de la línea roja del cadmio con varios campos y obtener de él el magnetón de Bohr, <i>μ</i><sub>B</sub>.</p>
 <h2>Fundamento</h2>
-<p>El anillo central de cada trío es el del rojo que había sin campo. La luz de los otros dos tiene un poco más y un poco menos de energía. Con un campo <i>B</i>, esa diferencia es</p>
+<p>El anillo central de cada triplete corresponde a la línea que había sin campo (Δ<i>m</i>&nbsp;=&nbsp;0), y los otros dos, a las transiciones con Δ<i>m</i>&nbsp;=&nbsp;±1. Su energía se diferencia de la del central en</p>
 <div class="eq" data-tex="\Delta E=\mu_B\,B" aria-label="Delta E igual a mu sub B por B">Δ<i>E</i> = <i>μ</i><sub>B</sub><i>B</i></div>
-<p>A una diferencia de energía le corresponde otra de frecuencia, Δ<i>E</i>&nbsp;=&nbsp;<i>h</i>&nbsp;Δ<i>ν</i>, donde <i>h</i> es la constante de Planck. Y Δ<i>ν</i> sale del tamaño de los anillos:</p>
+<p>que equivale a una diferencia de frecuencia Δ<i>ν</i>&nbsp;=&nbsp;Δ<i>E</i>/<i>h</i>, donde <i>h</i> es la constante de Planck. Esta se obtiene del tamaño de los anillos:</p>
 <div class="eq" data-tex="\Delta\nu=\dfrac{c}{2\mu t}\,\dfrac{\delta}{\Delta}" aria-label="Delta nu igual a c partido por dos mu t, por delta partido por Delta">Δ<i>ν</i> = (<i>c</i>/2<i>μt</i>)·(<i>δ</i>/Δ)</div>
-<p>donde <i>c</i> es la velocidad de la luz, y <i>t</i> y <i>μ</i>, el espesor y el índice de refracción de la lámina. <i>δ</i> dice cuánto se separan los anillos de un mismo trío, y Δ, cuánto distan dos tríos seguidos. Los dos se calculan con los radios al cuadrado:</p>
+<p>donde <i>c</i> es la velocidad de la luz, y <i>t</i> y <i>μ</i>, el espesor y el índice de refracción de la lámina. <i>δ</i> es la separación entre dos anillos del mismo triplete, y Δ, la que hay entre dos órdenes de interferencia consecutivos, medidas las dos en el cuadrado de los radios:</p>
 <div class="eq" data-tex="\delta=\left|r_{p,a}^{2}-r_{p,b}^{2}\right|" aria-label="delta igual al valor absoluto de r sub p a al cuadrado menos r sub p b al cuadrado"><i>δ</i> = |<i>r</i><sub>p,a</sub>² − <i>r</i><sub>p,b</sub>²|</div>
 <div class="eq" data-tex="\Delta=r_{p+1,a}^{2}-r_{p,a}^{2}" aria-label="Delta igual a r sub p más uno a al cuadrado menos r sub p a al cuadrado">Δ = <i>r</i><sub>p+1,a</sub>² − <i>r</i><sub>p,a</sub>²</div>
-<p>Aquí <i>r</i> es el radio de un anillo; <i>p</i>, el número del trío, contado desde el centro; <i>a</i>, su anillo central, y <i>b</i>, uno de los dos vecinos. Δ se calcula también con <i>b</i>, y de <i>δ</i> y de Δ se usa el promedio de todos los tríos.</p>
+<p>donde <i>r</i> es el radio de un anillo; <i>p</i>, el orden del triplete, contado desde el centro; <i>a</i>, su anillo central, y <i>b</i>, uno de los otros dos. Δ se calcula también con <i>b</i>, y de <i>δ</i> y de Δ se usa el promedio de todos los órdenes.</p>
 <h2>Qué hacer</h2>
 <p><b>Campo.</b> Elige con «Imán» cinco posiciones de los polos, entre unos 40 y 51&nbsp;mm. Lee cada una en la escala con nonio del imán y busca en la curva de calibración, más abajo, qué campo <i>B</i> le corresponde.</p>
-<p><b>Radios.</b> En cada posición, pulsa «Medir anillos» y arrastra la cruz hasta que el círculo quede concéntrico con los anillos. Lleva después el círculo al anillo central y a uno de sus vecinos, siempre el de fuera o siempre el de dentro, en los cuatro primeros tríos.</p>
-<p>«Poner polarizador» ayuda a saber qué anillo es cuál: a 0° solo se ven los dos de los lados y a 90°, solo el central.</p>
+<p><b>Radios.</b> En cada posición, pulsa «Medir anillos» y arrastra la cruz hasta que el círculo quede concéntrico con los anillos. Lleva después el círculo al anillo central y a uno de sus vecinos, siempre el de fuera o siempre el de dentro, en los cuatro primeros tripletes.</p>
+<p>«Poner polarizador» ayuda a identificarlos: a 0° solo se ven las líneas <i>σ</i> (Δ<i>m</i>&nbsp;=&nbsp;±1), los anillos de los lados, y a 90°, solo la <i>π</i> (Δ<i>m</i>&nbsp;=&nbsp;0), el central.</p>
 <p><b>Resultado.</b> Para cada campo, calcula Δ, <i>δ</i>, Δ<i>ν</i> y Δ<i>E</i>&nbsp;=&nbsp;<i>h</i>&nbsp;Δ<i>ν</i>. Representa Δ<i>E</i> frente a <i>B</i>, ajusta la recta Δ<i>E</i>&nbsp;=&nbsp;<i>aB</i>&nbsp;+&nbsp;<i>b</i> y obtén <i>μ</i><sub>B</sub> con su error.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th>Anillos</th><th><i>d</i><sub>1</sub> (mm)</th><th>…</th><th><i>d</i><sub>5</sub> (mm)</th></tr><tr><td><i>r</i><sub>4,a</sub> ± <i>ε</i> (m)</td><td></td><td></td><td></td></tr><tr><td><i>r</i><sub>4,b</sub> ± <i>ε</i> (m)</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td><i>r</i><sub>1,b</sub> ± <i>ε</i> (m)</td><td></td><td></td><td></td></tr></table>
