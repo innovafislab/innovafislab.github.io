@@ -103,9 +103,10 @@ mcSl(()=>({l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:KVM,s:.01,f:.01,g:()
 const conV=f=>v=>{if(!MED.on)MED.show();f(v)};
 mcSl(()=>({l:()=>'Calibre',n:'Posición del calibre',a:CXR[0],b:CXR[1],s:.1,f:.1,g:()=>S.x,w:conV(v=>setCal(v,S.y,S.s))}));
 mcSl(()=>({l:()=>'Abertura',n:'Abertura del calibre',a:CSR[0],b:CSR[1],s:.05,f:.05,g:()=>S.s,w:conV(v=>setCal(S.x,S.y,v))}));
-const ICA='<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true"><path d="M1 1.500h13M1 4.500h13M3 4.500v7.500M9 4.500v7.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- IL='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M4.500 9.600c0-1.300-1.900-2.200-1.900-4.700a3.900 3.900 0 0 1 7.800 0c0 2.500-1.900 3.400-1.900 4.700z" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/><path d="M4.700 11.400h3.600M5.300 13h2.400" stroke="currentColor" stroke-width="1.200" stroke-linecap="round"/></svg>';
-mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':ICA+'<span>Medir anillos</span>',on:()=>MED.on?MED.hide():MED.show()},{h:()=>IL+'<span>'+(S.lz?'Apagar la luz':'Encender la luz')+'</span>',on:()=>setLz(!S.lz)}]);
+const ICA='<svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true"><path d="M1 1.500h13M1 4.500h13M3 4.500v7.500M9 4.500v7.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':ICA+'<span>Medir anillos</span>',on:()=>MED.on?MED.hide():MED.show()}]);
+//@@FILE luz_btn.js
+luzBtn(()=>S.lz,setLz);
 SALA.engancha();
 //@@FILE ayu.js
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,GOL,SALA,FOCO,D,MED,VL,FUE,HOL,TUG,TUB,CAL,EDU,HZ,setKv,setCal,setLz,ringD,coneOf,lumOf,lamPm,DHK,wSync,calZ,nzRect,LAB:()=>LAB};

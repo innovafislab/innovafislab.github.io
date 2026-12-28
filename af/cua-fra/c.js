@@ -80,7 +80,7 @@ const VEN=ventanitas(PIN,{port:['viz','vfi'],movil:['vds'],tumb:['viz']});
 
 //@@FILE ../cua-fra/aug.js
 
-const FHN=3.76,FHL=false,fhE=()=>D.fc<3?0:Math.exp(.45*(D.fc-8)),fhA=()=>cl(.78*Math.exp((D.tb-175)*.022),.25,1); // lo que cambia de un tubo a otro en el dibujo de la guía (fhz.js)
+const FHN=3.76,FHL=false,fhE=()=>D.fc<3?0:Math.exp(.45*(D.fc-8)); // lo que cambia de un tubo a otro en el dibujo de la guía (fhz.js)
 //@@FILE ../cua-fra/fhz.js
 
 /* ================= panel ================= */

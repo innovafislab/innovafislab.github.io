@@ -13,7 +13,7 @@ require('./base.js')({p:'_cua-int.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  // la llave del láser
  await ev(()=>__app.view(-2.0,.25,.30,-1.03,.27,0));await w(300);{const k=await P(-.920-.1078-.030,.280,0);await p.mouse.click(...k);await w(500);d=await sim(.3);ok('la llave apaga el láser',(await S()).on===0&&d.I===0,d.I);await p.mouse.click(...await P(-.920-.1078-.030,.280,0));await w(200);d=await sim(.5);const i0=d.I;d=await sim(2);ok('y lo enciende, con su retardo',i0===0&&d.I===1&&(await S()).on===1,[i0,d.I])}
  // la luz del laboratorio
- await gb('Apagar la luz').click();d=await sim(1);ok('apagar la luz',(await S()).lz===0&&d.r<.2&&await gb('Encender la luz').isVisible(),d.r);await gb('Encender la luz').click();d=await sim(1);ok('encenderla',(await S()).lz===1&&d.r>.99,d.r);
+ await p.locator('.lzb:visible').first().click();d=await sim(1);ok('apagar la luz',(await S()).lz===0&&d.r<.2&&await p.locator('.lzb:visible').first().isVisible(),d.r);await p.locator('.lzb:visible').first().click();d=await sim(1);ok('encenderla',(await S()).lz===1&&d.r>.99,d.r);
  // vistas de cerca: doble clic y vuelta
  await ev(()=>__app.refit());await w(300);{const c0=await ev(()=>__app.camState().dist),k=await P(-.92,.30,.024);await p.mouse.dblclick(...k);await w(1200);const c1=await ev(()=>__app.camState().dist);ok('doble clic en el láser: de cerca',c1<c0*.5,[c0,c1]);await p.mouse.dblclick(...await P(-.92,.285,.024));await w(1200);const c2=await ev(()=>__app.camState().dist);ok('otro doble clic: vuelta',Math.abs(c2-c0)<.02,[c0,c2])}
  // la ventana de la pantalla
@@ -23,6 +23,6 @@ require('./base.js')({p:'_cua-int.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  await ev(()=>__app.refit());await w(300);await p.mouse.click(...await P(-.25,0,.24));await w(120);ok('golpe en la mesa',await ev(()=>__app.GOL.t<2),await ev(()=>__app.GOL.t));
  await rueda('la pantalla',await P(-.48+.7,.33,.05),'a');
  // sesión, vista añadida y reinicio
- await gb('0,1 / 0,5').click();await gb('Apagar la luz').click();await sim(1);const g=await S(),L=await ev(()=>__app.LAB());await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.a===g.a&&s.i===2&&s.lz===0&&s.p===g.p&&(await ev(()=>__app.LAB())).cx===L.cx,s);
+ await gb('0,1 / 0,5').click();await p.locator('.lzb:visible').first().click();await sim(1);const g=await S(),L=await ev(()=>__app.LAB());await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.a===g.a&&s.i===2&&s.lz===0&&s.p===g.p&&(await ev(()=>__app.LAB())).cx===L.cx,s);
  await p.click('#augBtn');for(const t of['abertura','redes','rendijas']){await p.locator('button',{hasText:t}).first().click();await w(250)}ok('naranja sin errores',await ev(()=>__app.S().p===0));await p.click('#augBtn');await p.click('#rstBtn');await p.click('#dlgYes');await w(500);d=await sim(1);s=await S();ok('reinicio',s.a===1000&&s.i===1&&s.p===0&&s.lz===1&&s.on===1&&d.lz===1,s);
 });
