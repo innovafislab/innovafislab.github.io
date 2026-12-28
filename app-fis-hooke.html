@@ -201,7 +201,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 .fbtn.snd{min-width:36px;padding-left:9px!important;padding-right:9px!important;display:inline-flex;align-items:center;justify-content:center}.snd .no{display:none}.snd.mudo .no{display:inline}.snd.mudo .si{display:none}.snd.mudo{opacity:.62}
 </style>
 <style>body[data-part="1"] .side .p2,body[data-part="2"] .side .p1{display:none!important}
-.tab .pc{display:none}@media (max-width:1090px),(max-height:520px){.tab .pl{display:none}.tab .pc{display:inline}}
+@media (min-width:821px) and (max-width:1090px),(max-height:520px){.tab .pr{display:none}}@media (max-width:820px){.tab .pc{display:none}}
 @media (orientation:landscape) and (max-height:520px){html body:not(#_) header #ptabs{flex-direction:row!important}html body:not(#_) header #ptabs .tab{width:auto!important;flex:1 1 0!important}}
 .side table th{font-weight:600}.side .note a{color:inherit}
 /* dato que acompaña al botón principal */
@@ -216,12 +216,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 /* algún navegador pinta en negro las esquinas redondeadas del lienzo; y las ecuaciones de la guía sacaban otra barra de desplazamiento */
 #cv{border-radius:inherit}.side{position:relative}.side .eq{position:relative}</style>
 <style>#pinL figcaption{line-height:18px;height:18px}#pinL{align-items:flex-end}#pinL .rz{width:138px;height:calc(100vh - 326px);max-height:640px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}
-#pinL .f2{cursor:pointer}#pinL .f2 canvas{height:46px!important;width:auto!important;display:block;border-radius:6px}
+#pinL .fr2{display:flex;align-items:flex-end;gap:6px}#pinL .f2,#pinL .f4{cursor:pointer}#pinL .f2 canvas,#pinL .f4 canvas{height:46px!important;width:auto!important;display:block;border-radius:6px}
 #pinL .cnt{min-width:74px;height:46px;box-sizing:border-box;display:grid;place-items:center;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:700 25px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgba(20,30,45,.16)}
-@media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:96px;height:min(30vh,270px)}#pinL .f2 canvas,#pinL .cnt{height:34px!important}#pinL .cnt{min-width:58px;font-size:19px}}
-@media (min-width:1500px) and (min-height:800px){#pinL .rz{width:172px;height:calc(100vh - 346px);max-height:790px}#pinL .f2 canvas,#pinL .cnt{height:56px!important}#pinL .cnt{min-width:88px;font-size:30px}}
-html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0}.mctl .msel.ico .mmbtn{padding:0!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 118px!important}.mctl .mrow.acts .msel:first-child .mmbtn{padding:0 5px!important}.mctl .mrow.acts .mdat{flex:0 1 96px}body[data-part="1"] .mctl .mrow.acts .mdat{flex:1 1 auto}
-@media (orientation:landscape) and (max-height:520px){.mctl .mrow.acts .msel:first-child svg{display:none}.mctl .mrow.acts .mdat,body[data-part="1"] .mctl .mrow.acts .mdat{flex:1 1 100%}html body:not(#_) header #ptabs .tab{flex:1 1 auto!important;padding-left:4px!important;padding-right:4px!important}}
+@media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:96px;height:min(30vh,270px)}#pinL .f2 canvas,#pinL .f4 canvas,#pinL .cnt{height:34px!important}#pinL .cnt{min-width:58px;font-size:19px}}
+@media (min-width:1500px) and (min-height:800px){#pinL .rz{width:172px;height:calc(100vh - 346px);max-height:790px}#pinL .f2 canvas,#pinL .f4 canvas,#pinL .cnt{height:56px!important}#pinL .cnt{min-width:88px;font-size:30px}}
+html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0}.mctl .msel.ico .mmbtn{padding:0!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 118px!important}.mctl .mrow.acts .msel:first-child .mmbtn{padding:0 5px!important}html body:not(#_) .mctl .mrow.acts .msel:nth-child(3){flex:0 0 86px!important}body[data-part="1"]:not(#_) .mctl .mrow.acts .msel:nth-child(3){flex:1 1 100%!important}
+@media (orientation:landscape) and (max-height:520px){.mctl .mrow.acts .msel:first-child svg{display:none}html body:not(#_) .mctl .mrow.acts .msel:nth-child(3){flex:1 1 100%!important}html body:not(#_) header #ptabs .tab{flex:1 1 auto!important;padding-left:4px!important;padding-right:4px!important}}
 .mctl .mmbtn i{font-style:italic}
 @media (orientation:landscape) and (max-height:520px){#pinL .rz{height:calc(100vh - 212px)}}
 /* móvil de pie y corto: con los tres recuadros de la segunda parte, el de la escala tapaba el otro tubo */
@@ -232,7 +232,7 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <header><a class="back" href="laboratorios.html#fisica" aria-label="Volver al Laboratorio de Física">←</a><h1>Ley de Hooke</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
-<div class="sim3" id="v3" aria-label="Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; un disco rojo marca lo que se alarga el muelle, y de su gancho cuelga un portapesas con pesas. En la mesa, el otro tubo, el resto de las pesas y un cronómetro amarillo"><canvas id="cv"></canvas></div>
+<div class="sim3" id="v3" aria-label="Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; un disco rojo marca lo que se alarga el muelle, y de su gancho cuelga un portapesas con pesas. En la mesa, una balanza de bolsillo, el otro tubo, el resto de las pesas y un cronómetro amarillo"><canvas id="cv"></canvas></div>
 <div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="18" height="17" viewBox="0 0 18 17" aria-hidden="true"><path d="M6 15.800 V9.800 M6 7.200 V1.200 M4 13.800 L6 16 L8 13.800 M4 3.200 L6 1 L8 3.200" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.500 1 l2 1.500 l-4 2 l4 2 l-4 2 l4 2 l-4 2 l2 1.500 v2" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>fuerzas</span></button><button class="fbtn snd" id="sndBtn" type="button" aria-pressed="true" aria-label="Sonido" title="Sonido"><svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true"><path d="M1.500 5.600 H4.300 L8.300 2.200 V13.800 L4.300 10.400 H1.500 Z" fill="currentColor" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round"/><path class="si" d="M11.300 5.300 a3.900 3.900 0 0 1 0 5.400 M13.700 3 a7.200 7.200 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/><path class="no" d="M11.700 5.700 L16.300 10.300 M16.300 5.700 L11.700 10.300" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
@@ -245,18 +245,20 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p class="p2">Una masa <i>m</i> colgada del muelle oscila con un periodo</p>
 <div class="p2"><div class="eq" data-tex="T=2\pi\sqrt{\frac{m}{k}}" aria-label="T igual a dos pi por la raíz de m partido por k"><i>T</i> = 2π√(<i>m</i>/<i>k</i>)</div></div>
 <h2>Qué hacer</h2>
-<p>Elige el muelle, rojo o azul, y añade las 8&nbsp;pesas una a una. La masa <i>m</i> de todo lo que cuelga se da como dato.</p>
-<p class="p1">Con cada masa, lee <i>x</i> en la escala: lo marca el canto del disco rojo.</p>
-<p class="p1">Representa <i>F</i> frente a <i>x</i>, ajusta una recta y obtén <i>k</i> con su error.</p>
-<p class="p2">Con cada masa, pulsa «Bajar y soltar»: el cronómetro arranca solo. Tócalo para pararlo cuando el contador llegue a 30&nbsp;oscilaciones y anota <i>t</i><sub>30</sub>. Hazlo tres veces y calcula la media <i>t̂</i><sub>30</sub>. El periodo es <i>T</i>&nbsp;=&nbsp;<i>t̂</i><sub>30</sub>/30.</p>
-<p class="p2">Representa <i>T</i>² frente a <i>m</i>, ajusta una recta y obtén <i>k</i> con su error.</p>
+<p>Elige el muelle, rojo o azul. Empieza con el portapesas solo y añade las 8&nbsp;pesas de una en una: son nueve medidas.</p>
+<p><b>Masa.</b> Pulsa «Pesar» y lee en la balanza la masa <i>m</i> del portapesas con sus pesas. Con el muelle libre, el disco rojo tiene que marcar 0.</p>
+<p class="p1"><b>Alargamiento.</b> Pulsa «Colgar» y lee <i>x</i> en la escala: lo marca el canto del disco rojo.</p>
+<p class="p1"><b>Resultado.</b> Calcula <i>F</i>&nbsp;=&nbsp;<i>mg</i>, represéntala frente a <i>x</i>, ajusta una recta y obtén <i>k</i> con su error.</p>
+<p class="p2"><b>Periodo.</b> Pulsa «Colgar» y, después, «Bajar y soltar»: el cronómetro arranca solo. Tócalo para pararlo cuando el contador llegue a 30&nbsp;oscilaciones y anota <i>t</i><sub>30</sub>. Hazlo tres veces y calcula la media <i>t̂</i><sub>30</sub>. El periodo es <i>T</i>&nbsp;=&nbsp;<i>t̂</i><sub>30</sub>/30.</p>
+<p class="p2"><b>Resultado.</b> Representa <i>T</i>² frente a <i>m</i>, ajusta una recta y obtén <i>k</i> con su error.</p>
 <h2 class="p1">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="p2">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table class="p1"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>F</i> ± <i>ε</i> (N)</th><th><i>x</i> ± <i>ε</i> (cm)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <table class="p2"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>t</i><sub>30</sub> ± <i>ε</i> (s), 3&nbsp;veces</th><th><i>t̂</i><sub>30</sub> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p class="p1"><i>x</i> se lee en la escala, y su error lo deduces de ella. El de <i>m</i> va con el dato. <i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
-<p class="p2"><i>t</i><sub>30</sub> se lee en el cronómetro, y su error lo deduces de él. El de <i>m</i> va con el dato.</p>
+<p class="p1"><i>m</i> se lee en la balanza y <i>x</i>, en la escala. El error de cada medida lo deduces de su aparato.</p>
+<p class="p1"><i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
+<p class="p2"><i>m</i> se lee en la balanza y <i>t</i><sub>30</sub>, en el cronómetro. El error de cada medida lo deduces de su aparato.</p>
 <p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
@@ -271,18 +273,20 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p class="p2">A mass <i>m</i> hanging from the spring oscillates with a period</p>
 <div class="p2"><div class="eq" data-tex="T=2\pi\sqrt{\frac{m}{k}}"><i>T</i> = 2π√(<i>m</i>/<i>k</i>)</div></div>
 <h2>What to do</h2>
-<p>Choose the spring, red or blue, and add the 8&nbsp;weights one by one. The mass <i>m</i> of everything that hangs is given as data.</p>
-<p class="p1">With each mass, read <i>x</i> on the scale: the edge of the red disc marks it.</p>
-<p class="p1">Plot <i>F</i> against <i>x</i>, fit a straight line and obtain <i>k</i> with its error.</p>
-<p class="p2">With each mass, press “Pull and release”: the stopwatch starts by itself. Tap it to stop it when the counter reaches 30&nbsp;oscillations and write down <i>t</i><sub>30</sub>. Do it three times and work out the mean <i>t̂</i><sub>30</sub>. The period is <i>T</i>&nbsp;=&nbsp;<i>t̂</i><sub>30</sub>/30.</p>
-<p class="p2">Plot <i>T</i>² against <i>m</i>, fit a straight line and obtain <i>k</i> with its error.</p>
+<p>Choose the spring, red or blue. Start with the hanger alone and add the 8&nbsp;weights one by one: that makes nine measurements.</p>
+<p><b>Mass.</b> Press “Weigh” and read on the balance the mass <i>m</i> of the hanger with its weights. With the spring free, the red disc must read 0.</p>
+<p class="p1"><b>Extension.</b> Press “Hang” and read <i>x</i> on the scale: the edge of the red disc marks it.</p>
+<p class="p1"><b>Result.</b> Work out <i>F</i>&nbsp;=&nbsp;<i>mg</i>, plot it against <i>x</i>, fit a straight line and obtain <i>k</i> with its error.</p>
+<p class="p2"><b>Period.</b> Press “Hang” and then “Pull and release”: the stopwatch starts by itself. Tap it to stop it when the counter reaches 30&nbsp;oscillations and write down <i>t</i><sub>30</sub>. Do it three times and work out the mean <i>t̂</i><sub>30</sub>. The period is <i>T</i>&nbsp;=&nbsp;<i>t̂</i><sub>30</sub>/30.</p>
+<p class="p2"><b>Result.</b> Plot <i>T</i>² against <i>m</i>, fit a straight line and obtain <i>k</i> with its error.</p>
 <h2 class="p1">Table <small class="rw">(fill in using Word)</small></h2>
 <h2 class="p2">Table <small class="rw">(fill in using Word)</small></h2>
 <table class="p1"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>F</i> ± <i>ε</i> (N)</th><th><i>x</i> ± <i>ε</i> (cm)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <table class="p2"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>t</i><sub>30</sub> ± <i>ε</i> (s), 3&nbsp;times</th><th><i>t̂</i><sub>30</sub> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="p1"><i>x</i> is read on the scale, and you work out its error from it. The error of <i>m</i> comes with the data. <i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
-<p class="p2"><i>t</i><sub>30</sub> is read on the stopwatch, and you work out its error from it. The error of <i>m</i> comes with the data.</p>
+<p class="p1"><i>m</i> is read on the balance and <i>x</i> on the scale. You work out the error of each measurement from its instrument.</p>
+<p class="p1"><i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
+<p class="p2"><i>m</i> is read on the balance and <i>t</i><sub>30</sub> on the stopwatch. You work out the error of each measurement from its instrument.</p>
 <p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
@@ -1894,8 +1898,8 @@ const LNG=(()=>{const D={'Vista inicial':'Initial view','Volver a la configuraci
  new MutationObserver(M=>{if(ocupado||l!=='en')return;ocupado=true;for(const m of M){if(m.type==='childList')m.addedNodes.forEach(anda);else if(m.type==='characterData')txt(m.target);else atr(m.target)}ocupado=false}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
  const L={en:()=>l==='en',t:(a,b)=>l==='en'?b:a,mas(o){Object.assign(D,o)},ini(){pon(l)},guias:[],cambio:[]};return L})();
 /* ================= partes de la práctica, en la cabecera ================= */
-// L: [[rótulo, rótulo corto para el móvil]…]; cur(): la parte en marcha (0…); go(i). En la guía, .p1 y .p2 son los trozos de cada parte
-function partes(L,cur,go){const n=document.createElement('div');n.className='tabs';n.id='ptabs';n.setAttribute('role','tablist');L.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span class="pl">'+t[0]+'</span><span class="pc">'+(t[1]||t[0])+'</span>';b.onclick=()=>go(i);n.appendChild(b);MC.push(()=>{const on=cur()===i;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);const p=()=>{const k=String(cur()+1);if(document.body.dataset.part!==k)document.body.dataset.part=k};p();MC.push(p);return n}
+// L: [[número, nombre]…]; cur(): la parte en marcha (0…); go(i). En la guía, .p1 y .p2 son los trozos de cada parte
+function partes(L,cur,go){const n=document.createElement('div');n.className='tabs'+(L.length<3?' t2':'');n.id='ptabs';n.setAttribute('role','tablist');L.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span class="pl">Parte </span>'+t[0]+'<span class="pr">: '+t[1]+'</span>';b.onclick=()=>go(i);n.appendChild(b);MC.push(()=>{const on=cur()===i;if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)}})});document.querySelector('header h1').after(n);const p=()=>{const k=String(cur()+1);if(document.body.dataset.part!==k)document.body.dataset.part=k};p();MC.push(p);return n}
 /* ================= recuento de uso ================= */
 // Las mismas señales anónimas que ya daban las apps de este bloque (app/<práctica>/<qué>): cuántas veces se usa cada cosa. USO.ini(práctica) al arrancar; USO.ev('sumergir') en el botón
 const USO=(()=>{const L={},U={p:'',ini(p){U.p=p;try{if(COD.c&&new URLSearchParams(location.search).get('c')&&!sessionStorage.getItem('gcC'+p)){sessionStorage.setItem('gcC'+p,'1');setTimeout(()=>U.ev('con-codigo'),4000)}}catch(e){}let t=0;document.addEventListener('input',e=>{if(!e.target||e.target.type!=='range')return;clearTimeout(t);t=setTimeout(()=>U.ev('ajuste'),4000)},true)},
@@ -2415,6 +2419,26 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  // muelle: sus espiras se separan al estirarse, con el alambre siempre redondo
  const y0=-T-.0286,mg=G_MUEL(34,.0041,.00036),q=new Body(g);q.add(mg.g(y0,z0+.0180),MF.mue);q.done();const ms=q.casters[0];ms.frustumCulled=false;let ux=0;
  const O={g,sl,B,S,MB:q,E:Z,set(x){sl.position.y=-x;if(Math.abs(x-ux)>2e-6){ux=x;const a=ms.geometry.attributes.position;mg.pon(a.array,y0,z0+.0180-x);a.needsUpdate=true;q.deforma(ms)}}};return O}
+/* ================= balanza de laboratorio, de bolsillo (la de Calor latente, met-cal/a.js, para las demás prácticas) ================= */
+// balL(par): 127 × 106 × 19 mm, con el plato de acero. Origen: el centro, en la mesa; +z, hacia las teclas. Aprecia 0,1 g. Devuelve g, su grupo; B, su cuerpo; D, su pantalla («cifras|unidad»; vacío, apagada); pl, la malla de la pantalla; T, las cuatro teclas (encendido, unidades, piezas y tara), con su grupo g, su cuerpo B y su zona z; plato(): el centro del plato, en la escena
+// balM(b, e): lo que hace. e(): su estado, {o: encendida; u: unidad (0, g; 1, oz; 2, ct); t: lo descontado (g); z: lo que pesa cada pieza (g), o 0}. pon(W): lo que hay en el plato (g); tecla(i): pulsa una
+const BAL_U=[['g',1,1],['oz',1/28.3495,3],['ct',5,1]],balE=()=>({o:1,u:0,t:0,z:0}),
+balL=(()=>{let C=null;const con=(w,d,r,n=6)=>{const o=[];[[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([x,y],k)=>{for(let i=0;i<=n;i++){const a=(k+i/n)*Math.PI/2;o.push(new THREE.Vector2((x*(w/2-r)+r*Math.cos(a))/1000,(y*(d/2-r)+r*Math.sin(a))/1000))}});return o},
+ ext=(q,t,b,n=4)=>crease(new THREE.ExtrudeGeometry(new THREE.Shape(q),{depth:t-2*b,steps:Math.max(1,Math.round(t/.014)),bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:n,curveSegments:8}).translate(0,0,b)),
+ pin=(x,w,h,t)=>{const [s,U]=t.split('|'),g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8a9572');g.addColorStop(1,'#97a27d');x.fillStyle=g;x.fillRect(0,0,w,h);const k=2.35;if(!U)return;seg7Text(x,452-seg7W(s)*k,38,s,k,lcdInk,lcdOff);x.fillStyle=lcdInk;x.textBaseline='alphabetic';x.textAlign='left';x.font='700 '+(U==='g'?62:46)+'px '+FONT;x.fillText(U,U==='g'?474:462,160)};
+ return par=>{C=C||{bal:mat('#aeb1b8',.40,.38,{grain:.000016,gs:.006,cloud:.16,scr:.22,wear:.25,wcol:'#d3d5d8',id:'bl1'}),bab:mat('#a2a5ac',.36,.38,{grain:.000010,gs:.006,cloud:.12,scr:.18,id:'bl2'}),lbd:mat('#17191b',.30,0,{scr:.2,id:'bl4'}),
+   pla:mat('#b4b1a8',.27,.92,{cloud:.14,scr:.35,dust:.035,id:'bl3',frag:'{vec4 a=tz(6.,.3),b=tz(31.,.7);float r=length(vOP.xz-vec2(.004,-.013)),an=smoothstep(.0030,.0004,abs(r-.0310-.004*(a.r-.5)))*smoothstep(.35,.70,b.g);roughnessFactor*=.90+.30*a.g+.55*an;diffuseColor.rgb*=1.+.07*an-.05*a.r;}'})}; // plato de acero, con algún cerco
+  const G=new THREE.Group(),YP=.0206,ZP=-.0110,F=MX(0,0,0,-Math.PI/2);par.add(G);const B=new Body(G),O={g:G,B,T:[],YP,ZP,D:new Disp(560,200,pin)};
+  for(const x of[-1,1])for(const z of[-1,1])B.add(cyl(.0050,.0001,.0022,.0006,18),M.gom,MX(x*.043,0,z*.053));
+  B.add(ext(con(106,127,9),.0150,.0030,4),C.bal,mul(MX(0,.0018,0),F)).add(rbox(.0920,.0040,.0920,.0010,.012),M.pla,MX(0,.0180,ZP)).add(ext(con(100,100,6.5),.0016,.0006,3),C.pla,mul(MX(0,YP-.0016,ZP),F));
+  // hueco de la pantalla y teclas
+  B.add(ext(con(37,14.6,2.2),.0008,.0003,2),C.lbd,mul(MX(0,.0164,.0527),F));for(const [x,z,t] of[[-.0415,.0525,0],[-.0285,.0520,1],[.0285,.0520,2],[.0415,.0525,3]]){B.add(ring(.0043,.0051,.0160,.01695,.0002,34),C.lbd,MX(x,0,z));const g=new THREE.Group();G.add(g);const b=new Body(g);b.add(lathe([[0,.0160],[.0044,.0160],[.0044,.0174],[.0038,.0179],[0,.0179]],.0005,34),C.bab,MX(x,0,z));
+   rotulo(b,.0080,.0080,30,(c,w,h)=>{c.strokeStyle=c.fillStyle='rgba(70,72,80,.85)';c.lineWidth=.5;if(t===0){c.beginPath();c.arc(4,4.2,1.7,-.95,4.09);c.stroke();c.beginPath();c.moveTo(4,1.8);c.lineTo(4,4);c.stroke()}else{c.font='600 '+(t===2?2.5:3.7)+'px '+FONT;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(['','M','PCS','T'][t],4,t===2?4.9:5.3)}},'blb'+t,MX(x,.01796,z,-Math.PI/2));b.done();b.mov=false;const zo=new THREE.Mesh(new THREE.CylinderGeometry(.0062,.0062,.006,16).translate(x,.0200,z),new THREE.MeshBasicMaterial({visible:false}));zo.userData={pick:true,k:'blt'+t,noFit:true,noFis:true};G.add(zo);O.T.push({g,B:b,z:zo})}
+  B.done();O.pl=dispMesh(G,.0318,.01136,dispMat(O.D.t),MX(0,.01735,.0527,-Math.PI/2));O.pl.userData.noFit=true;O.plato=()=>V3(0,YP,ZP).applyMatrix4(G.matrixWorld);return O}})(),
+balM=(b,e)=>{let W=0;const pinta=()=>{const s=e();if(!s.o)return b.D.set('');if(s.z>0)return b.D.set(String(Math.max(0,Math.round((W-s.t)/s.z)))+'|pzs');const [u,k,d]=BAL_U[s.u];let t=((W-s.t)*k).toFixed(d);if(!+t)t=(0).toFixed(d);return b.D.set(t.replace('.',',')+'|'+u)};
+ return {pinta,W:()=>W,pon(w){W=w;return pinta()},tecla(i){const s=e(),q=b.T[i];q.g.position.y=-.0010;setTimeout(()=>{q.g.position.y=0;invalidate()},130);if(i===0){s.o=s.o?0:1;s.t=0;s.z=0}else if(s.o){if(i===1){s.z=0;s.u=(s.u+1)%3}else if(i===2)s.z=s.z?0:(W-s.t)/25>.02?(W-s.t)/25:0;else s.t=W}pinta()}}},
+// lo guardado en la sesión, comprobado
+balS=s=>{const d=balE(),n=(v,a,b,z)=>{v=+v;return isFinite(v)?cl(v,a,b):z};return s?{o:s.o?1:0,u:Math.round(n(s.u,0,2,0)),t:n(s.t,-999,999,0),z:n(s.z,0,99,0)}:d};
 /* ================= recuadro en perspectiva ================= */
 // Como drawOrtho (motor/core.js), pero con una cámara de verdad: una segunda vista, de cerca, de una parte del montaje. ojo, tg: dónde está la cámara y a dónde mira; fov: su ángulo, en vertical (grados). Se amplía igual que los demás recuadros. o.antes, o.luego: lo que se enseña solo en esa vista
 const PCAM=new THREE.PerspectiveCamera(20,1,.03,8);
@@ -3022,6 +3046,10 @@ const AYP=(k,u,s)=>{const q=AYG(k,u);return {t:[q.t.es,q.t.en],d:[q.d.es+(s?' '+
   pon('vbo','vib',AYD('Bornes','Sockets','Por ellos llega a la bobina del vibrador la corriente del generador.','The current of the generator reaches the coil of the vibrator through them.'),{p:[VBO],z:VBN.bor.map(m=>c(VIB,mul(m,MX(0,0,-.0080))))},1);
   pon('vfu','vib',AYD('Portafusibles','Fuse holder','Guarda el fusible que protege la bobina del vibrador: con más de 1 A se funde y corta la corriente. No es un mando.','It holds the fuse that protects the coil of the vibrator: with more than 1 A it blows and cuts off the current. It is not a knob.'),{p:[VBO],z:zCil('z',-.0010,.0155,.0088,0,0,VIB,mul(MX(0,0,0,0,.25),MX(0,.0505,.0462)))});
   Object.assign(L.blo,{p:[VBO],z:zCaja(-.0072,.0072,.0590,.0666,.0420,.0580,VIB,MX(0,0,0,0,.07)),s:zCaja(-.0110,.0110,.0570,.0700,.0440,.0620,VIB,MX(0,0,0,0,.07))});return L};
+/* ================= la ayuda de la balanza (bal_lab.js), en parejas [español, inglés]: para Física, Mecánica y FAI, detrás de ayu_par.js ================= */
+// ayBal(b): su pantalla y sus cuatro teclas (blt0…3). El texto de la balanza entera lo pone cada práctica, porque dice qué se pesa y para qué
+const ayBal=(b,a='bal')=>({bpa:{a,p:[b.pl,b.B],z:zCaja(-.0190,.0190,.0155,.0185,.0445,.0605,b.g),t:['Pantalla de la balanza','Balance display'],d:['Da la masa en gramos. Su error es una unidad de la última cifra.','It gives the mass in grams. Its error is one unit of the last digit.']},
+ blt0:{a,p:'blt0',...AYP('b.on')},blt1:{a,p:'blt1',...AYP('b.uni',undefined,['En la práctica se deja en gramos.','In this experiment it is left in grams.'])},blt2:{a,p:'blt2',...AYP('b.pcs',undefined,['En esta práctica no se usa.','It is not used in this experiment.'])},blt3:{a,p:'blt3',...AYP('b.tar',undefined,['Aquí no hace falta, porque en el plato no hay ningún recipiente.','It is not needed here, because there is no container on the pan.'])}});
 /* ================= la ayuda, en las prácticas del Laboratorio de Física ================= */
 // Une los textos del ayu.js de cada práctica con sus piezas y se los da a ayuda() (tfe_ayu.js), que pone el botón, el aro y el recuadro.
 // Lo que pidió el profesor el 25 de diciembre de 2026: cada texto dice, lo primero, qué papel tiene eso en la práctica (qué se mide con él, para qué hace falta ese dato, cuándo se usa); de qué está hecho o cómo funciona, al final y solo si ayuda a entender la medida; y de lo evidente (la mesa, un pie, un cable de la red) no se dice nada. Prueba: si el texto valiera igual en otra práctica, está sin hacer
@@ -3057,6 +3085,9 @@ const NP=8,HPE=[.010,.020].map(m=>m/8550/(Math.PI*PES.R*PES.R-PES.w*(PES.R+PES.w
 const GIR=[.5,2.9,-1.2,1.9,-2.6,.1,2.2,-.6],PEW=[0,1].map(k=>Array.from({length:NP},()=>{const g=new THREE.Group();SC.add(g);const B=new Body(g);pesaR(B,MX(0,0,0),HPE[k],k?'20 g':'10 g');B.done();return {g,B}}));
 /* ================= cronómetro ================= */
 const CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(MX(),[[4,36],[11,43],[26,47],[46,41],[60,27],[73,20],[86,26],[88,40],[75,52],[52,60],[26,62],[5,56],[-5,46],[-4,36]]);CRG.add(CRO.B.g);
+/* ================= balanza: en ella se pesa todo lo que se cuelga ================= */
+// No cuenta en el encuadre: el montaje no se achica por ella
+const BAL=balL(SC);BAL.g.userData.noFit=true;
 /* ================= dónde espera cada cosa ================= */
 // tubos tumbados, con la escala hacia arriba y algo hacia delante, apoyados en las alas de sus tapones: centro (x, z) y giro; pesas, en pilas de cuatro algo descolocadas; portapesas, de pie mientras se cambia de tubo. coloca() lo reparte por la mesa según la pantalla
 const REP=[{p:V3(),q:new THREE.Quaternion()},{p:V3(),q:new THREE.Quaternion()}],SPE=[0,1].map(()=>Array.from({length:NP},()=>({p:V3(),a:0}))),SPO=V3();
@@ -3064,8 +3095,8 @@ function tumba(k,x,z,a){const d=V3(Math.cos(a),0,-Math.sin(a)),Y=d.clone().negat
 const DES=[[0,0,.4],[.0007,-.0005,2.3],[-.0004,.0006,-1.1],[.0005,.0004,1.5],[0,0,-2.4],[-.0006,.0003,.9],[.0005,-.0006,2.9],[-.0002,.0005,-.5]];
 // S4: [pila de 10 g, pila de 10 g, pila de 20 g, pila de 20 g], cada una [x, z]
 function pilas(S4){for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const j=NP-1-i,c=S4[2*k+(j>>2)],n=j&3,q=DES[j],o=SPE[k][i];o.p.set(c[0]+q[0],.0002+n*(HPE[k]+.00002),c[1]+q[1]);o.a=q[2]+k}}
-function coloca(t){if(t){tumba(0,.012,.205,.05);tumba(1,.020,.245,-.03);pilas([[.082,.090],[.118,.104],[.150,.076],[.158,.128]]);SPO.set(.070,.0002,.135);CRG.position.set(-.105,0,.128);CRG.rotation.y=.10}
- else{tumba(0,.262,-.105,.03);tumba(1,.270,-.058,-.05);pilas([[.112,.052],[.148,.064],[.132,.010],[.172,.018]]);SPO.set(.085,.0002,.085);CRG.position.set(.252,0,.058);CRG.rotation.y=-.12}}
+function coloca(t){if(t){tumba(0,.012,.230,.05);tumba(1,.020,.264,-.03);pilas([[.024,.112],[.058,.098],[.048,.142],[.086,.128]]);SPO.set(.070,.0002,.060);CRG.position.set(.142,0,.150);CRG.rotation.y=-.10;BAL.g.position.set(-.122,0,.143);BAL.g.rotation.y=.10}
+ else{tumba(0,.262,-.105,.03);tumba(1,.270,-.058,-.05);pilas([[.112,.052],[.148,.064],[.132,.010],[.172,.018]]);SPO.set(.085,.0002,.085);CRG.position.set(.252,0,.058);CRG.rotation.y=-.12;BAL.g.position.set(-.246,0,-.020);BAL.g.rotation.y=.14}}
 coloca(false);
 /* ================= la mano que baja las pesas y las suelta ================= */
 // Las coge por abajo, el pulgar delante y el índice y el corazón detrás, y llega desde arriba y por la derecha: con todas las pesas, el portapesas queda a pocos centímetros de la mesa. Al irse sigue la dirección a la que apuntan los dedos: la varilla sale entre ellos. Postura, de af/mano_fis (todas.py)
@@ -3482,10 +3513,11 @@ const CAM_={},cam=(k,v)=>{const a=CAM_[k];CAM_[k]=v;return a!==undefined&&a!==v?
 // El muelle cumple la ley de Hooke, mg = kx; suelto, oscila con ω² = k/(m + m0), porque también se mueve parte de su propia masa (m0)
 const GR=9.80,LAB={c:COD.c||''},SESV=1,kM=k=>k?HP.kb:HP.kr,m0=k=>k?HP.m0b:HP.m0r,masa=(k,n)=>{let m=HP.mp;for(let i=0;i<n;i++)m+=(k?2:1)*HP.w[i];return m},alarga=(k,n)=>masa(k,n)*GR/kM(k),amp=(k,n)=>Math.min(.012,.75*alarga(k,n)),hPila=(k,n)=>POR.h+n*HPE[k];
 // amp: lo que se baja la masa antes de soltarla, 12 mm; con poco peso, menos (tres cuartos de lo que alarga el muelle), para que al subir el muelle siga estirado: en reposo sus espiras ya se tocan. El periodo no depende de ella
-// p: parte (0, alargamiento; 1, periodo); k: muelle (0, rojo; 1, azul); n: pesas; r: 0, en reposo; 1, la mano la coge y la baja; 2, oscilando; pa: parado
-const initState=()=>({p:0,k:0,n:3,r:0,pa:0});let S=initState();
-// k: el tubo que cuelga; x: alargamiento; y: lo que se aparta del equilibrio al oscilar; tr: cambio de tubo en marcha (0…1); a[i]: por dónde va la pesa i (0, en la mesa; 1, en el portapesas); ct: cronómetro (s) y on: si corre; cnt: oscilaciones; lo: bajada de la mano; fi: lo que lleva abajo antes de soltar; st: la mano la para (0…1), desde y0 y con v0; cx: centro del recuadro de la escala
-const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:[0,0,0,0,0,0,0,0],ct:0,on:false,cnt:0,lo:0,fi:0,st:0,y0:0,v0:0,cx:0,t:0,bo:0};
+// p: parte (0, alargamiento; 1, periodo); k: muelle (0, rojo; 1, azul); n: pesas; r: 0, en reposo; 1, la mano la coge y la baja; 2, oscilando; pa: parado; b: el portapesas con sus pesas, en la balanza (1) o colgado (0); ba: la balanza (bal_lab.js)
+const initState=()=>({p:0,k:0,n:3,r:0,pa:0,b:0,ba:balE()});let S=initState();
+// k: el tubo que cuelga; x: alargamiento; y: lo que se aparta del equilibrio al oscilar; tr: cambio de tubo en marcha (0…1); a[i]: por dónde va la pesa i (0, en la mesa; 1, en el portapesas); ct: cronómetro (s) y on: si corre; cnt: oscilaciones; lo: bajada de la mano; fi: lo que lleva abajo antes de soltar; st: la mano la para (0…1), desde y0 y con v0; cx: centro del recuadro de la escala; b: el paso del gancho a la balanza (0, colgado; 1, en el plato); w: lo que nota la balanza (g)
+const D={k:0,x:0,v:0,y:0,tr:0,ok:0,a:[0,0,0,0,0,0,0,0],ct:0,on:false,cnt:0,lo:0,fi:0,st:0,y0:0,v0:0,cx:0,t:0,bo:0,b:0,w:0};
+const BALM=balM(BAL,()=>S.ba);
 // Los tres pulsadores del cronómetro: marcha y paro, parcial o a cero, y modo, que enseña la hora. Mide la oscilación hasta que se toca: desde entonces lo lleva quien lo pulsa, hasta la siguiente medida
 const CR=cronoV(CRO,'cr',()=>[D.ct,D.on]);
 // la mano: coge por abajo lo que cuelga, a la altura de la base del portapesas
@@ -3494,28 +3526,33 @@ const enP=()=>D.a.reduce((s,v)=>s+(v>=1?1:0),0),quieto=()=>!D.tr&&D.k===S.k,pesO
 function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(D.bo>0){D.bo=Math.max(0,D.bo-dt/.16);mv=true}if(TEC.paso(dt))mv=true;
  if(S.pa){wSync();return mv}
  if(CR.paso(dt))mv=true;
+ // a la balanza y de vuelta, con las pesas que lleve. Al descolgarlo, el muelle queda libre; al colgarlo, vuelve a estirarse
+ {const q=S.b?1:0;if(D.b!==q&&!D.tr){if(D.b===1-q)camino(q?D.x:0);D.b=q?Math.min(1,D.b+dt/1.5):Math.max(0,D.b-dt/1.5);D.fr=1;mv=true;if(D.b===q)mcSync()}
+  const w=D.b===1?masa(D.k,enP())*1000:0;if(D.w!==w){D.w+=(w-D.w)*Math.min(1,dt*9);if(Math.abs(D.w-w)<.012)D.w=w;mv=true}if(BALM.pon(D.w))mv=true}
  // cambio de tubo: primero se quitan las pesas; después, el portapesas a la mesa y los tubos se cambian el sitio
  const tn=D.tr||D.k!==S.k?0:S.n,vp=dt/(D.k!==S.k?.42:.62),so=D.k!==S.k?.72:.62;
  if(!D.tr)for(let i=0;i<NP;i++){const on=i<tn,v=D.a[i];if(on&&v<1&&(i===0||D.a[i-1]>=(v>0?0:1-so))){const w=Math.min(1,v+vp);D.a[i]=i>0&&w>=1&&D.a[i-1]<1?.9999:w;mv=true}else if(!on&&v>0&&(i===NP-1||D.a[i+1]<=(v<1?1:so))){D.a[i]=Math.max(0,v-vp);mv=true}}
  if(!D.tr&&D.k!==S.k&&D.a.every(v=>v===0)){D.tr=1e-6;D.ok=D.k}
  if(D.tr){D.tr+=dt/2.1;mv=true;if(D.tr>=.5&&D.k===D.ok)D.k=1-D.ok;if(D.tr>=1){D.tr=0;D.x=0;D.v=0;mcSync()}}
- else{const n=Math.max(1,Math.ceil(dt/.0025)),h=dt/n,m=masa(D.k,enP()),K=kM(D.k),xe=m*GR/K,me=m+m0(D.k),om2=K/me;
+ else{const n=Math.max(1,Math.ceil(dt/.0025)),h=dt/n,m=D.b>0?0:masa(D.k,enP()),K=kM(D.k),xe=m*GR/K,me=m+m0(D.k),om2=K/me;
   if(D.st){const u=D.st=Math.min(1,D.st+dt/.30),c=1-u;D.x=xe+D.y0*c*c*(1+2*u)+D.v0*.30*u*c*c;D.v=0;mv=true;if(u>=1){D.st=0;if(S.r!==1)GMA.suelta()}}
   else if(S.r===1&&GMA.cogida){if(!D.lo)D.y0=D.x;D.lo=Math.min(1,D.lo+dt/.34);if(D.lo>=1)D.fi+=dt;D.x=D.y0+(xe+amp(D.k,enP())-D.y0)*ease(D.lo);D.v=0;mv=true;if(D.fi>=.08){S.r=2;D.y=amp(D.k,enP());D.v=0;D.cnt=0;D.ct=0;D.on=true;D.bo=1;GMA.suelta()}}
   else if(S.r===2){// de un extremo a otro sin perder amplitud; cuenta una oscilación cada vez que vuelve al punto más bajo
    for(let i=0;i<n;i++){const vn=D.v-om2*D.y*h,yn=D.y+vn*h;if(D.v>0&&vn<=0)D.cnt++;D.v=vn;D.y=yn}D.x=xe+D.y;if(D.on)D.ct+=dt;mv=true}
-  else{if(S.r===1){D.fr=1;mv=true;if(pesOk())GMA.coge()}const z=D.fr?.55:.13,c=2*z*Math.sqrt(K*me);for(let i=0;i<n;i++){D.v+=(m*GR-K*D.x-c*D.v)/me*h;D.x+=D.v*h;if(D.x<0){D.x=0;D.v=0}}if(Math.abs(D.v)<3e-4&&Math.abs(D.x-xe)<4e-6){D.x=xe;D.v=0;D.fr=0}else mv=true}
+  else{if(S.r===1){D.fr=1;mv=true;if(pesOk()&&!D.b)GMA.coge()}const z=D.fr?.55:.13,c=2*z*Math.sqrt(K*me);for(let i=0;i<n;i++){D.v+=(m*GR-K*D.x-c*D.v)/me*h;D.x+=D.v*h;if(D.x<0){D.x=0;D.v=0}}if(Math.abs(D.v)<3e-4&&Math.abs(D.x-xe)<4e-6){D.x=xe;D.v=0;D.fr=0}else mv=true}
   const cx=S.r?xe:D.x;if(Math.abs(cx-D.cx)>1e-6){D.cx+=(cx-D.cx)*(S.r?1:Math.min(1,dt*9));if(Math.abs(cx-D.cx)<2e-5)D.cx=cx;mv=true}}
  if(GMA.paso(dt))mv=true;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const arco=(a,b,t,al)=>{const s=ease(t);return a.clone().lerp(b,s).add(V3(0,al*Math.sin(Math.PI*s),0))},Q0=new THREE.Quaternion(),EJY=V3(0,1,0),sst2=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)},C0=V3(0,HA,0);
+// del gancho del muelle, que está x0 más abajo que en reposo, al plato de la balanza: sube lo justo para descolgarse, sale hacia delante y pasa por delante del soporte
+let PBC=null;function camino(x0){BAL.g.updateMatrixWorld(true);const a=V3(0,HA-HT.g-x0-POR.L,0),b=BAL.plato(),s=Math.sign(b.x),y=Math.max(a.y+.012,.085);PBC=new THREE.CatmullRomCurve3([a,a.clone().add(V3(0,.007,.003)),V3(s*.012,y,.050),V3(b.x*.55,(y+b.y+.070)/2,Math.max(.075,b.z+.03)),V3(b.x-s*.006,b.y+.045,b.z+.008),b],false,'centripetal')}
 function wSync(){const s=D.tr,xx=s?0:D.x;
  for(let k=0;k<2;k++){const g=TUB[k].g,r=REP[k];let t=1;if(s)t=k===D.ok?cl((s-.12)/.46,0,1):1-cl((s-.42)/.46,0,1);else if(k===D.k)t=0;
   // al descolgarlo sube un poco y se aparta de la nuez hacia delante; después baja a la mesa y se tumba
   if(t<=0){g.position.copy(C0);g.quaternion.copy(Q0)}else if(t>=1){g.position.copy(r.p);g.quaternion.copy(r.q)}else{const u=sst2(0,1,t),f=sst2(0,.30,t);g.position.copy(C0).lerp(r.p,sst2(.12,1,t)).add(V3(.012*Math.sin(Math.PI*t),.010*Math.sin(Math.PI*f*.5)*(1-u)+.05*Math.sin(Math.PI*u),.050*Math.sin(Math.PI*t)));g.quaternion.copy(Q0).slerp(r.q,sst2(.18,.98,t))}
   TUB[k].set(!s&&k===D.k?D.x:0);enG([TUB[k].S,TUB[k].MB],k===D.k)}
- {const C=V3(0,HA-HT.g-xx-POR.L,0),t=s?s<.5?cl(s/.22,0,1):1-cl((s-.80)/.20,0,1):0;POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.03))}
+ {const C=V3(0,HA-HT.g-xx-POR.L,0),t=s?s<.5?cl(s/.22,0,1):1-cl((s-.80)/.20,0,1):0;if(D.b>0)PBC.getPointAt(ease(D.b),POS.position);else POS.position.copy(t<=0?C:t>=1?SPO:arco(C,SPO,t,.03))}
  for(let k=0;k<2;k++)for(let i=0;i<NP;i++){const g=PEW[k][i].g,v=k===D.k&&!s?D.a[i]:0,q=SPE[k][i];enG([PEW[k][i].B],v>0);if(v<=0){g.position.copy(q.p);g.rotation.y=q.a;continue}const c=POS.position.clone();c.y+=POR.h+i*(HPE[k]+.00002);if(v>=1){g.position.copy(c);g.rotation.y=GIR[i];continue}
   const e=V3(Math.cos(GIR[i]),0,-Math.sin(GIR[i])),up=.0060,c1=c.clone().addScaledVector(e,-.036);c1.y+=up;if(v<.60){const w=v/.60;g.position.copy(arco(q.p,c1,w,.045));g.rotation.y=q.a+(GIR[i]-q.a)*ease(w)}else{g.rotation.y=GIR[i];const w=(v-.60)/.40,a=ease(cl(w/.68,0,1)),b=cl((w-.68)/.32,0,1);g.position.copy(c1).addScaledVector(e,.036*a);g.position.y=c1.y-up*b*b}}
  GMA.pon();CHR.set(CR.txt);if(AUGON)augStep()}
@@ -3525,34 +3562,36 @@ function para(h){if(S.r===2){if(h){D.st=1e-6;D.y0=D.y;D.v0=D.v;GMA.coge(true)}el
 function setN(v){v=Math.round(cl(v,0,NP));if(v===S.n)return;para();S.n=v;sig()}
 function setK(k){if(k===S.k)return;para();S.k=k;sig()}
 function setP(i){if(i===S.p)return;para();S.p=i;USO.ev('parte-'+(i+1));sig()}
-function soltar(){if(S.r)para(true);else{CR.libre();S.pa=0;S.r=1;D.lo=D.fi=0;USO.ev('soltar')}sig()}
+function soltar(){if(S.b||D.b)return;if(S.r)para(true);else{CR.libre();S.pa=0;S.r=1;D.lo=D.fi=0;USO.ev('soltar')}sig()}
+// el portapesas, con lo que lleve, a la balanza; y de vuelta al muelle
+function pesar(){if(D.tr||D.k!==S.k)return;if(S.r)para();S.b=S.b?0:1;USO.ev(S.b?'pesar':'colgar');sig()}
 function pausa(){if(S.r!==2)return;S.pa=S.pa?0:1;sig()}
 // el cronómetro se para y sigue al tocarlo, o con la barra espaciadora
 function crono(){if(!S.p||S.r!==2||CR.e.a||CR.e.h){CR.toca(0);return}SNM.tecla();TEC.toca(CRO.t[0]);S.pa=0;D.on=!D.on;D.bo=1;sig()}
 addEventListener('keydown',e=>{if(e.code!=='Space'||!S.p||e.target.closest&&e.target.closest('input,select,textarea,.gate.on'))return;e.preventDefault();if(e.target.blur)e.target.blur();if(!e.repeat)crono()});
 // lleva todo a su sitio de una vez
-function applyState(){D.tr=0;D.k=S.k;S.r=0;S.pa=0;D.a=D.a.map((_,i)=>i<S.n?1:0);D.x=D.cx=alarga(S.k,S.n);D.v=D.y=D.lo=D.fi=D.st=0;D.fr=0;D.cnt=0;D.ct=0;D.on=false;CR.libre();GMA.fuera();wSync();invalidate()}
+function applyState(){D.tr=0;D.k=S.k;S.r=0;S.pa=0;D.a=D.a.map((_,i)=>i<S.n?1:0);D.b=S.b;if(S.b)camino(0);D.x=D.cx=S.b?0:alarga(S.k,S.n);D.w=S.b?masa(S.k,S.n)*1000:0;BALM.pon(D.w);D.v=D.y=D.lo=D.fi=D.st=0;D.fr=0;D.cnt=0;D.ct=0;D.on=false;CR.libre();GMA.fuera();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)),k:Math.round(f('k',0,1,0)),n:Math.round(f('n',0,NP,3)),r:0,pa:0}}
+function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)),k:Math.round(f('k',0,1,0)),n:Math.round(f('n',0,NP,3)),r:0,pa:0,b:s.b?1:0,ba:balS(s.ba)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.20],T:[-.20,.24],P:[-.16,.16]};
-function layout(){const t=TALL;coloca(t);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
-const KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},chr:{tap:crono,des:1,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
+function layout(){const t=TALL;coloca(t);if(D.b>0)camino(0);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
+const vBal=()=>[BAL.g.position.clone().add(V3(0,.03,.01)),.36,BAL.g.rotation.y,.75],KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{tap:pesar,des:1,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},bal:{tap:pesar,des:1,dbl:vBal},chr:{tap:crono,des:1,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
 for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={des:1,tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
  for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={des:1,tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
  // el plástico no se señala: un cilindro invisible hace de tubo
  const q=new THREE.Mesh(new THREE.CylinderGeometry(HT.R+.001,HT.R+.001,.222,16,1).translate(0,-.160,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'t'+k,pick:true,noFit:true,noFis:true};TUB[k].g.add(q)}
 for(let i=0;i<3;i++)teclaV('cr'+i,i?()=>CR.toca(i):crono,'chr');
-tag(SOP,'sop');tag(PB,'por');
-const HLG={t0:[TUB[0].B,TUB[0].S],t1:[TUB[1].B,TUB[1].S],por:[PB],chr:[CRO.B]};
+tag(SOP,'sop');tag(PB,'por');tag(BAL.B,'bal');BAL.pl.userData={k:'bal',pick:true,noFit:true};BAL.T.forEach((q,i)=>{tag(q.B,'blt'+i);KEYS['blt'+i]={tap(){SON.golpe('tecla',{v:.05,r:1.3,pos:BAL.g.position});BALM.tecla(i);sig()},des:1,dbl:vBal}});
+const HLG={bal:[BAL.B],t0:[TUB[0].B,TUB[0].S],t1:[TUB[1].B,TUB[1].S],por:[PB],chr:[CRO.B]};
 // el encuadre es el mismo en las dos partes y con cualquier muelle: cuenta con lo más bajo que llega el portapesas
 DESK.more=()=>[V3(RX-.016,YRT+.004,RZ),V3(RX+.016,YRT+.004,RZ),V3(.013,HA-HT.g-.125-POR.L,0),V3(-.013,HA-HT.g-.125-POR.L,0)];
 
 /* ================= la escala, el cronómetro y las oscilaciones, a la izquierda ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 const RZ1=rz('La escala del tubo, junto al disco rojo','r1'),PIN=mkPin('pinL','','La escala y el cronómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,HA-HT.z-D.cx,0),FZ,UPY,.0268,{near:.016,far:.016,bg:CLARO,e:['y',HA-HT.z]});AG.visible=AUGON}});
-const CNT_=document.createElement('div');CNT_.className='cnt';CNT_.setAttribute('role','status');const F2=fig('Cronómetro',CHR.dom(),'f2'),F3=fig('Oscilaciones',CNT_,'f3');F2.onclick=crono;PIN.el.append(fig('<i>x</i> (cm)',RZ1),F2,F3);
+const CNT_=document.createElement('div');CNT_.className='cnt';CNT_.setAttribute('role','status');const F2=fig('Cronómetro',CHR.dom(),'f2'),F3=fig('Oscilaciones',CNT_,'f3');const F4=fig('Balanza',BAL.D.dom(),'f4');F2.onclick=crono;F4.onclick=pesar;const FR2=document.createElement('div');FR2.className='fr2';FR2.append(F2,F3);PIN.el.append(fig('<i>x</i> (cm)',RZ1),FR2,F4);
 MC.push(()=>{const p=S.p;if(PIN._p===p)return;PIN._p=p;F2.style.display=F3.style.display=p?'':'none';invalidate()});
 {const f=()=>{const t=String(D.cnt);if(CNT_._t!==t)CNT_.textContent=CNT_._t=t},w=CHR.set.bind(CHR);CHR.set=s=>{f();return w(s)};f()}
 
@@ -3564,36 +3603,36 @@ function augStep(){if(D.tr){A_W.visible=A_T.visible=false;return}const k=.075,q=
 function augSync(on){AG.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */
-const IA='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M2 1.600 H11 M6.500 3.800 V11.800 M3.200 8.700 L6.500 12.100 L9.800 8.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',IP='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Parar"><path d="M2.800 1.500 V10.500 M8.200 1.500 V10.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',IC='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Continuar"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>',fm=v=>(v*1000).toFixed(1).replace('.',',');
+const IA='<svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M2 1.600 H11 M6.500 3.800 V11.800 M3.200 8.700 L6.500 12.100 L9.800 8.700" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',IP='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Parar"><path d="M2.800 1.500 V10.500 M8.200 1.500 V10.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',IC='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Continuar"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>',IB='<svg width="16" height="13" viewBox="0 0 16 13" aria-hidden="true"><path d="M2.500 5.500 H13.500 M8 5.500 V7.500 M2.700 7.500 H13.300 L14.300 12 H1.700 Z M6 9.800 H10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>',IG='<svg width="11" height="14" viewBox="0 0 11 14" aria-hidden="true"><path d="M5.500 1 V4.200 C5.500 5.600 8.900 6.300 8.900 9.100 A3.500 3.500 0 1 1 2 9.300" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>';
 const FMU=mcTabs([[0,'Muelle rojo'],[1,'Muelle azul']],()=>S.k,k=>{if(k!==S.k)HL.show('t'+k);setK(k)},'Muelle');
 const FNP=mcSl(()=>({l:()=>'Pesas de '+(S.k?20:10)+' g',n:'Pesas',a:0,b:NP,s:1,f:1,g:()=>S.n,w:setN})).parentNode;
-const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a empezar</span>':IA+'<span>Bajar y soltar</span>',on:soltar,off:()=>!S.r&&(D.tr>0||D.k!==S.k)},{h:()=>S.pa?IC:IP,on:pausa,off:()=>S.r!==2}]);FAC.children[1].classList.add('ico');
-const FMA=document.createElement('div');FMA.className='mdat';FMA.innerHTML='<span>Masa <i>m</i> (dato)</span><b></b>';FAC.appendChild(FMA);{const b=FMA.querySelector('b');MC.push(()=>{const t=fm(masa(S.k,S.n))+' ± 0,1 g';if(b._t!==t)b.textContent=b._t=t})}
+const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a empezar</span>':IA+'<span>Bajar y soltar</span>',on:soltar,off:()=>!S.r&&(D.tr>0||D.k!==S.k||S.b>0||D.b>0)},{h:()=>S.pa?IC:IP,on:pausa,off:()=>S.r!==2},{h:()=>S.b?IG+'<span>Colgar</span>':IB+'<span>Pesar</span>',on:pesar,off:()=>D.tr>0||D.k!==S.k}]);FAC.children[1].classList.add('ico');
 MC.push(()=>{const p=S.p;if(FAC._p===p)return;FAC._p=p;FAC.children[0].style.display=FAC.children[1].style.display=p?'':'none';deskLayout()});
-partes([['Parte I: alargamiento','Alargamiento'],['Parte II: periodo','Periodo']],()=>S.p,setP);
+partes([['1','alargamiento'],['2','periodo']],()=>S.p,setP);
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 // la pizarra: dónde se cuelga en cada ventana, sin meterse detrás del tubo ni de la varilla, y cómo se ve de cerca (fis_muro.js)
 KEYS.piz={dbl:PIZA.cerca};tocaM(PIZA.g,'piz');viste(PIZA,{p:[[.66,.44],[-.62,.44,.03]],k:[1,.36],r:[.45,.36],li:()=>[[[RX-.008,0,RZ-.008],[RX+.008,YRT,RZ+.008]],[[-.030,.02,-.03],[.030,HA+.03,.03]],[[RX-.05,HA-.05,-.05],[.03,YRT,.05]],[[-.16,0,-.14],[.10,.07,.14]]]});
 /* ================= la ayuda: para qué sirve cada cosa en esta práctica (fis_ayu.js) ================= */
 {const P=()=>S.p,K=()=>D.k,NO=['En esta parte no se usa.','It is not used in this part.'];
-ayF({mue:['Muelle','Spring'],pes:['Pesas y portapesas','Weights and hanger'],chr:['Cronómetro','Stopwatch'],fue:['Fuerzas','Forces'],piz:['Pizarra','Blackboard']},{
+ayF({mue:['Muelle','Spring'],pes:['Pesas y portapesas','Weights and hanger'],bal:['Balanza','Balance'],chr:['Cronómetro','Stopwatch'],fue:['Fuerzas','Forces'],piz:['Pizarra','Blackboard']},{
  piz:{todo:1,p:[PIZA.B,PIZA.C],d:['Hooke anunció su ley en clave, para que nadie se le adelantara: ordenando las letras sale «ut tensio, sic vis», como el alargamiento, así la fuerza. Es lo que muestran los tres muelles: con el doble de peso, el doble de alargamiento. El óvalo está vacío porque no se conserva ningún retrato seguro de él.','Hooke announced his law in code, so that nobody would get ahead of him: put in order, the letters read “ut tensio, sic vis”, as the extension, so the force. That is what the three springs show: twice the weight, twice the extension. The oval is empty because no portrait known for certain to be his has survived.']},
  mue:{todo:1,p:()=>TUB[D.k].g,i:P,d:[['Va dentro de un tubo, que lo guía y lleva la escala. Se quiere medir su constante <i>k</i>, la fuerza necesaria por unidad de alargamiento: se cuelgan pesas crecientes y se lee el alargamiento con cada una.','It is inside a tube, which guides it and carries the scale. We want to measure its constant <i>k</i>, the force needed per unit of extension: increasing weights are hung and the extension is read with each one.'],['Va dentro de un tubo, que lo guía. Su constante <i>k</i> se mide ahora por otro método: se cuelga una masa, se deja oscilar y se mide el periodo, que depende de <i>k</i> y de la masa.','It is inside a tube, which guides it. Its constant <i>k</i> is now measured by another method: a mass is hung, it is left to oscillate and the period, which depends on <i>k</i> and on the mass, is measured.']]},
  esc:{a:'mue',p:()=>TUB[D.k].g,z:zCaja(-.0105,.0105,-HT.z-HT.s-.002,-HT.z+.012,0,.0112,()=>TUB[D.k].g),i:P,t:['Escala','Scale'],d:[['Da el alargamiento <i>x</i>, en centímetros, que señala el canto del disco rojo. El cero corresponde al muelle sin nada colgado, así que <i>x</i> se lee directamente.','It gives the extension <i>x</i>, in centimetres, marked by the rim of the red disc. The zero corresponds to the spring with nothing hanging, so <i>x</i> is read directly.'],NO]},
  otr:{a:'mue',p:()=>TUB[1-D.k].g,i:K,t:[['Muelle azul','Blue spring'],['Muelle rojo','Red spring']],d:[['Su constante es mayor que la del rojo, y por eso se mide con pesas de 20 g. Tócalo para colgarlo y medirla.','Its constant is larger than that of the red one, so it is measured with 20 g weights. Tap it to hang it and measure it.'],['Su constante es menor que la del azul, y por eso se mide con pesas de 10 g. Tócalo para colgarlo y medirla.','Its constant is smaller than that of the blue one, so it is measured with 10 g weights. Tap it to hang it and measure it.']]},
  pes:{a:'pes',p:()=>PEW[D.k].map(p=>p.B),i:P,t:['Pesas','Weights'],d:[['Su peso es la fuerza <i>F</i> que estira el muelle. Se añaden de una en una, hasta ocho, y se lee el alargamiento con cada una, para comprobar que los dos son proporcionales.','Their weight is the force <i>F</i> that stretches the spring. They are added one by one, up to eight, and the extension is read with each one, to check that the two are proportional.'],['Forman la masa <i>m</i> que oscila. Se añaden de una en una y con cada masa se mide el periodo, para ver cómo depende de ella.','They make up the mass <i>m</i> that oscillates. They are added one by one and the period is measured with each mass, to see how it depends on it.']]},
  pe2:{a:'pes',p:()=>PEW[1-D.k].map(p=>p.B),i:K,t:[['Pesas de 20 g','20 g weights'],['Pesas de 10 g','10 g weights']],d:[['Son las del muelle azul, que tiene una constante mayor. Con ellas, el alargamiento del rojo se saldría de la escala.','They are those of the blue spring, which has a larger constant. With them, the extension of the red one would go off the scale.'],['Son las del muelle rojo, que tiene una constante menor. Con ellas, los alargamientos del azul serían menores y su error relativo, mayor.','They are those of the red spring, which has a smaller constant. With them, the extensions of the blue one would be smaller and their relative error, larger.']]},
- por:{a:'pes',p:[PB],i:P,t:['Portapesas','Weight hanger'],d:[['Sostiene las pesas. También estira el muelle con su peso, y por eso su masa está incluida en la <i>m</i> que se da como dato.','It holds the weights. It also stretches the spring with its weight, so its mass is included in the <i>m</i> given as a datum.'],['Sostiene las pesas y oscila con ellas, y por eso su masa está incluida en la <i>m</i> que se da como dato.','It holds the weights and oscillates with them, so its mass is included in the <i>m</i> given as a datum.']]},
+ por:{a:'pes',p:[PB],i:P,t:['Portapesas','Weight hanger'],d:[['Sostiene las pesas. También estira el muelle con su peso, y por eso cuenta como una pesa más y se pesa con ellas. Tócalo para llevarlo a la balanza, y otra vez para colgarlo.','It holds the weights. It also stretches the spring with its weight, so it counts as one more weight and is weighed with them. Tap it to take it to the balance, and again to hang it.'],['Sostiene las pesas y oscila con ellas, y por eso cuenta como una pesa más y se pesa con ellas. Tócalo para llevarlo a la balanza, y otra vez para colgarlo.','It holds the weights and oscillates with them, so it counts as one more weight and is weighed with them. Tap it to take it to the balance, and again to hang it.']]},
+ bal:{todo:1,p:[BAL.g],i:P,d:[['Mide la masa <i>m</i> de lo que se cuelga en cada paso, el portapesas con sus pesas. Con ella se calcula la fuerza que estira el muelle, <i>F</i> = <i>mg</i>.','It measures the mass <i>m</i> of what is hung at each step, the hanger with its weights. With it the force that stretches the spring is calculated, <i>F</i> = <i>mg</i>.'],['Mide la masa <i>m</i> que oscila en cada paso, el portapesas con sus pesas. Se necesita para ver cómo depende de ella el periodo.','It measures the mass <i>m</i> that oscillates at each step, the hanger with its weights. It is needed to see how the period depends on it.']]},...ayBal(BAL),
  chr:{todo:1,p:[CRG],i:P,d:[NO,['Mide el tiempo <i>t</i><sub>30</sub> de 30 oscilaciones, con el que se calcula el periodo. Se toman 30, y no una, para que influya menos el error de pararlo a mano. Se para tocándolo o con la barra espaciadora.','It measures the time <i>t</i><sub>30</sub> of 30 oscillations, with which the period is calculated. Thirty are taken, and not one, so that the error of stopping it by hand has less influence. It is stopped by tapping it or with the space bar.']]},
  tue:{a:'mue',p:()=>TUB[D.k].g,z:zCaja(-.0092,.0092,-HT.T0+.0004,-HT.T0+.0062,-.0092,.0092,()=>TUB[D.k].g),i:P,t:['Tuerca del cero','Zero nut'],d:[['Se usa antes de empezar, para que el disco rojo marque 0 cuando no cuelga nada. Así el alargamiento <i>x</i> se lee directamente.','It is used before starting, so that the red disc reads 0 when nothing is hanging. That way the extension <i>x</i> is read directly.'],NO]},
  cr0:{a:'chr',p:'cr0',s:AYB(AYK('cr0')),...AYP('c.mar')},cr1:{a:'chr',p:'cr1',s:AYB(AYK('cr1')),...AYP('c.cer')},cr2:{a:'chr',p:'cr2',s:AYB(AYK('cr2')),...AYP('c.mod',0)},
  fp:{a:'fue',...ayFle(A_W),i:P,t:['Peso','Weight'],d:[['El peso de todo lo que cuelga, <i>F</i> = <i>mg</i>. Es la fuerza que estira el muelle, y aumenta con cada pesa que se añade.','The weight of everything hanging, <i>F</i> = <i>mg</i>. It is the force that stretches the spring, and it increases with each weight added.'],['El peso de todo lo que cuelga, <i>mg</i>. No cambia durante la oscilación: lo que cambia es la fuerza del muelle.','The weight of everything hanging, <i>mg</i>. It does not change during the oscillation: what changes is the force of the spring.']]},
  ft:{a:'fue',...ayFle(A_T),i:P,t:['Fuerza del muelle','Force of the spring'],d:[['Es proporcional al alargamiento, <i>F</i> = <i>kx</i>. En equilibrio es igual al peso, y por eso basta conocer la masa para saber con qué fuerza se ha estirado el muelle.','It is proportional to the extension, <i>F</i> = <i>kx</i>. In equilibrium it equals the weight, so knowing the mass is enough to know the force that has stretched the spring.'],['Es proporcional al alargamiento: mayor que el peso por debajo de la posición de equilibrio y menor por encima. Esa diferencia es la fuerza recuperadora que produce la oscilación.','It is proportional to the extension: larger than the weight below the equilibrium position and smaller above it. That difference is the restoring force that produces the oscillation.']]}})}
-const API={PIZA,AYU,CR,TEC,HP,D,MAN,GMA,kM,m0,masa,alarga,setN,setK,setP,soltar,pausa,crono,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR};
-LNG.mas({'Pesas':'Weights','Muelle':'Spring','Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; un disco rojo marca lo que se alarga el muelle, y de su gancho cuelga un portapesas con pesas. En la mesa, el otro tubo, el resto de las pesas y un cronómetro amarillo':'3D setup: from the clamp of a stand with a black base hangs a transparent tube with a spring inside and a scale in centimetres; a red disc shows how much the spring stretches, and from its hook hangs a weight hanger with weights. On the table, the other tube, the rest of the weights and a yellow stopwatch','La escala del tubo, junto al disco rojo':'The scale of the tube, at the red disc','La escala y el cronómetro, de cerca':'The scale and the stopwatch, close up','Bajar: Pesas':'Down: Weights','Subir: Pesas':'Up: Weights','Ley de Hooke':'Hooke’s law','Parte I: alargamiento':'Part I: extension','Parte II: periodo':'Part II: period','Alargamiento':'Extension','Periodo':'Period','Muelle rojo':'Red spring','Muelle azul':'Blue spring','Pesas de 10 g':'10 g weights','Pesas de 20 g':'20 g weights','Bajar y soltar':'Pull and release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','Masa':'Mass','(dato)':'(data)','(cm)':'(cm)','Oscilaciones':'Oscillations'});LNG.ini();USO.ini('hooke');
+const API={BAL,BALM,pesar,PBC:()=>PBC,PIZA,AYU,CR,TEC,HP,D,MAN,GMA,kM,m0,masa,alarga,setN,setK,setP,soltar,pausa,crono,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR};
+LNG.mas({'Parte':'Part','Pesas':'Weights','Muelle':'Spring','Montaje en 3D: de la nuez de un soporte de pie negro cuelga un tubo transparente con un muelle dentro y una escala en centímetros; un disco rojo marca lo que se alarga el muelle, y de su gancho cuelga un portapesas con pesas. En la mesa, una balanza de bolsillo, el otro tubo, el resto de las pesas y un cronómetro amarillo':'3D setup: from the clamp of a stand with a black base hangs a transparent tube with a spring inside and a scale in centimetres; a red disc shows how much the spring stretches, and from its hook hangs a weight hanger with weights. On the table, a pocket balance, the other tube, the rest of the weights and a yellow stopwatch','La escala del tubo, junto al disco rojo':'The scale of the tube, at the red disc','La escala y el cronómetro, de cerca':'The scale and the stopwatch, close up','Bajar: Pesas':'Down: Weights','Subir: Pesas':'Up: Weights','Ley de Hooke':'Hooke’s law',': alargamiento':': extension',': periodo':': period','Alargamiento':'Extension','Periodo':'Period','Muelle rojo':'Red spring','Muelle azul':'Blue spring','Pesas de 10 g':'10 g weights','Pesas de 20 g':'20 g weights','Bajar y soltar':'Pull and release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','Pesar':'Weigh','Colgar':'Hang','Balanza':'Balance','(cm)':'(cm)','Oscilaciones':'Oscillations'});LNG.ini();USO.ini('hooke');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({chr:1,t0:()=>S.k===0,t1:()=>S.k===1});
+dclPon({chr:1,por:1,bal:1,t0:()=>S.k===0,t1:()=>S.k===1});
 /* ================= los sonidos de la práctica ================= */
 // Solo lo que se oye: el toque de una pesa al caer sobre la de abajo o al dejarla en la mesa, y el del tubo al colgarlo. Los pulsadores del cronómetro hacen un clic muy flojo. El muelle y la mano no hacen ruido
 // Grabaciones de dominio público (Kenney, CC0), con af/oido/mues.py
@@ -3605,6 +3644,7 @@ muestras(MUESTRAS);
 clicT=()=>SON.golpe('tecla',{v:.05,r:1.15,pos:CRG.position});
 const pMe=V3(.14,0,.04),pNu=V3(0,HA,0),kP=[0,0,0,0,0,0,0,0];
 function sonar(){for(let i=0;i<NP;i++){const v=D.a[i],o=kP[i];if(v>=1&&o<1&&o>0)SON.golpe('pesa',{v:.030+.012*D.k,r:(D.k?1.55:1.85)-.03*i,pos:POS.position});if(v<=0&&o>0)SON.golpe('tabla',{v:.040+.015*D.k,r:D.k?1.25:1.45,pos:pMe});kP[i]=v}
+ {const b=D.b<=0?0:D.b>=1?2:1;if(cam('ba',b)){if(b===2)SON.golpe('tabla',{v:.045,r:1.25,pos:BAL.g.position});else if(!b)SON.golpe('pesa',{v:.026,r:1.45,pos:pNu})}}
  const s=D.tr,k=s<=0?0:s<.22?1:s<.58?2:s<.88?3:4;if(cam('tr',k)){if(k===2)SON.golpe('tabla',{v:.040,r:1.35,pos:SPO});else if(k===3)SON.golpe('tabla',{v:.060,r:.95,pos:REP[D.ok].p});else if(k===4)SON.golpe('pesa',{v:.028,r:1.45,pos:pNu})}}
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
