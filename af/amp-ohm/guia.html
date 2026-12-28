@@ -1,24 +1,43 @@
+<!--exp-->
+<h2>El experimento</h2>
+<div class="p0">
+//@@FILE esq_p0.html
+<p>En esta parte montas tú el circuito: una fuente hace pasar corriente por dos resistencias. En serie, una detrás de otra, por las dos pasa la misma corriente y la tensión se reparte. En paralelo, una al lado de otra, las dos tienen la misma tensión y la corriente se reparte.</p>
+<p>El amperímetro mide la corriente: va metido en el circuito, para que pase por él. El voltímetro mide la tensión entre dos puntos: se conecta a los dos.</p>
+</div>
+<div class="p1 pm">
+//@@FILE esq_p1.html
+<p>Una fuente hace pasar corriente por dos resistencias puestas en serie, una detrás de otra. Si se sube la tensión, la corriente crece en la misma proporción: es la ley de Ohm. La corriente no tiene otro camino, y por eso es la misma en las dos; la tensión se reparte entre ellas.</p>
+<p>El amperímetro mide la corriente: va metido en el circuito, para que pase por él. El voltímetro mide la tensión entre dos puntos: se conecta a los dos.</p>
+</div>
+<div class="p2 pm">
+//@@FILE esq_p2.html
+<p>Una fuente hace pasar corriente por dos resistencias puestas en paralelo, una al lado de otra. Si se sube la tensión, la corriente crece en la misma proporción: es la ley de Ohm. Las dos están conectadas a los mismos puntos, y por eso tienen la misma tensión; la corriente se reparte entre ellas.</p>
+<p>El amperímetro mide la corriente: va metido en el circuito, para que pase por él. El voltímetro mide la tensión entre dos puntos: se conecta a los dos.</p>
+</div>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p class="p0">Comprobar la ley de Ohm y la regla de la asociación de dos resistencias, montando tú el circuito.</p>
 <p class="p1 pm">Comprobar la ley de Ohm y la regla de la asociación de dos resistencias en serie.</p>
 <p class="p2 pm">Comprobar la ley de Ohm y la regla de la asociación de dos resistencias en paralelo.</p>
 <h2>Fundamento</h2>
-<p>La tensión entre los extremos de una resistencia es proporcional a la intensidad que la atraviesa:</p>
+<p>La tensión entre los extremos de una resistencia, <i>V</i>, es proporcional a la intensidad de la corriente que la atraviesa, <i>I</i>:</p>
 <div class="eq" data-tex="V=R\,I" aria-label="V igual a R por I"><i>V</i> = <i>R</i> <i>I</i></div>
-<p class="p0">En serie, por las dos pasa la misma intensidad y las tensiones se suman:</p>
+<p>donde <i>R</i> es el valor de la resistencia.</p>
+<p class="p0">En serie se suman las tensiones, y las dos equivalen a una sola resistencia de valor</p>
 <div class="p0"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
-<p class="p0">En paralelo, las dos tienen la misma tensión y las intensidades se suman:</p>
+<p class="p0">En paralelo se suman las intensidades, y las dos equivalen a una sola resistencia de valor</p>
 <div class="p0"><div class="eq" data-tex="\frac{1}{R_{eq}}=\frac{1}{R_3}+\frac{1}{R_4}"></div></div>
-<p class="p1 pm">En serie, por las dos pasa la misma intensidad y las tensiones se suman:</p>
+<p class="p1 pm">En serie se suman las tensiones, y las dos equivalen a una sola resistencia de valor</p>
 <div class="p1 pm"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
-<p class="p2 pm">En paralelo, las dos tienen la misma tensión y las intensidades se suman:</p>
+<p class="p2 pm">En paralelo se suman las intensidades, y las dos equivalen a una sola resistencia de valor</p>
 <div class="p2 pm"><div class="eq" data-tex="\frac{1}{R_{eq}}=\frac{1}{R_3}+\frac{1}{R_4}"></div></div>
 <h2>Qué hacer</h2>
-<p class="p0">Elige en la cabecera serie o paralelo: la hoja de la mesa dibuja el circuito que hay que montar. Arrastra cada resistencia a la placa (un toque la gira) y cada clavija a su borne, donde caben hasta tres. La flecha curva deshace la última acción.</p>
-<p class="p0">Al cerrar el circuito, los polímetros ya miden. Toma las medidas como en la parte&nbsp;1 (serie) o en la parte&nbsp;2 (paralelo).</p>
-<p class="p1 pm">Con «Tensión fuente», pon varias tensiones, sin pasar de 120&nbsp;mA. En cada una, anota <i>I</i>, en el amperímetro, y tres tensiones: la de la asociación, la de R<sub>1</sub> y la de R<sub>2</sub>. En la cabecera eliges cuál mide el voltímetro.</p>
-<p class="p2 pm">Con «Tensión fuente», pon varias tensiones, sin pasar de 120&nbsp;mA. En cada una, anota <i>V</i>, en el voltímetro, y tres intensidades: la de la asociación, la de R<sub>3</sub> y la de R<sub>4</sub>. En la cabecera eliges cuál mide el amperímetro.</p>
-<p>Representa las tres rectas <i>V</i>(<i>I</i>) en una misma gráfica y ajusta cada una. Obtén las resistencias con su error y comprueba la regla de la asociación.</p>
+<p class="p0"><b>Montaje.</b> Elige en la cabecera serie o paralelo: la hoja de la mesa dibuja el circuito que hay que montar. Arrastra cada resistencia a la placa (un toque la gira) y cada clavija a su borne, donde caben hasta tres. La flecha curva deshace la última acción.</p>
+<p class="p0"><b>Medidas.</b> Al cerrar el circuito, los polímetros ya miden. Toma las medidas como en la parte&nbsp;1 (serie) o en la parte&nbsp;2 (paralelo).</p>
+<p class="p1 pm"><b>Medidas.</b> Con «Tensión fuente», pon varias tensiones, sin pasar de 120&nbsp;mA. En cada una, anota <i>I</i>, en el amperímetro, y tres tensiones: la de la asociación, la de R<sub>1</sub> y la de R<sub>2</sub>. En la cabecera eliges cuál mide el voltímetro.</p>
+<p class="p2 pm"><b>Medidas.</b> Con «Tensión fuente», pon varias tensiones, sin pasar de 120&nbsp;mA. En cada una, anota <i>V</i>, en el voltímetro, y tres intensidades: la de la asociación, la de R<sub>3</sub> y la de R<sub>4</sub>. En la cabecera eliges cuál mide el amperímetro.</p>
+<p><b>Resultado.</b> Representa las tres rectas <i>V</i>(<i>I</i>) en una misma gráfica y ajusta cada una. Obtén las resistencias con su error y comprueba la regla de la asociación.</p>
 <h2 class="p0">Tablas <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="p1 pm">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="p2 pm">Tabla <small class="rw">(rellenar en Word)</small></h2>

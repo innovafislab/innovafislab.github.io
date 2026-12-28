@@ -1,25 +1,44 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="p0">
+//@@FILE esq_p0_en.html
+<p>In this part you build the circuit yourself: a supply sends current through two resistors. In series, one after the other, the same current goes through both and the voltage is shared. In parallel, side by side, both have the same voltage and the current is shared.</p>
+<p>The ammeter measures the current: it goes in the circuit, so that the current passes through it. The voltmeter measures the voltage between two points: it is connected to both.</p>
+</div>
+<div class="p1 pm">
+//@@FILE esq_p1_en.html
+<p>A supply sends current through two resistors in series, one after the other. If the voltage is raised, the current grows in the same proportion: it is Ohm’s law. The current has no other way to go, so it is the same in both; the voltage is shared between them.</p>
+<p>The ammeter measures the current: it goes in the circuit, so that the current passes through it. The voltmeter measures the voltage between two points: it is connected to both.</p>
+</div>
+<div class="p2 pm">
+//@@FILE esq_p2_en.html
+<p>A supply sends current through two resistors in parallel, side by side. If the voltage is raised, the current grows in the same proportion: it is Ohm’s law. Both are connected to the same points, so they have the same voltage; the current is shared between them.</p>
+<p>The ammeter measures the current: it goes in the circuit, so that the current passes through it. The voltmeter measures the voltage between two points: it is connected to both.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p class="p0">To check Ohm’s law and the rule for combining two resistors, building the circuit yourself.</p>
 <p class="p1 pm">To check Ohm’s law and the rule for combining two resistors in series.</p>
 <p class="p2 pm">To check Ohm’s law and the rule for combining two resistors in parallel.</p>
 <h2>Theory</h2>
-<p>The voltage across a resistor is proportional to the current through it:</p>
+<p>The voltage across a resistor, <i>V</i>, is proportional to the current through it, <i>I</i>:</p>
 <div class="eq" data-tex="V=R\,I" aria-label="V equals R times I"><i>V</i> = <i>R</i> <i>I</i></div>
-<p class="p0">In series, the same current goes through both and the voltages add up:</p>
+<p>where <i>R</i> is the value of the resistor.</p>
+<p class="p0">In series the voltages add up, and the two are equivalent to a single resistor of value</p>
 <div class="p0"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
-<p class="p0">In parallel, both have the same voltage and the currents add up:</p>
+<p class="p0">In parallel the currents add up, and the two are equivalent to a single resistor of value</p>
 <div class="p0"><div class="eq" data-tex="\frac{1}{R_{eq}}=\frac{1}{R_3}+\frac{1}{R_4}"></div></div>
-<p class="p1 pm">In series, the same current goes through both and the voltages add up:</p>
+<p class="p1 pm">In series the voltages add up, and the two are equivalent to a single resistor of value</p>
 <div class="p1 pm"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
-<p class="p2 pm">In parallel, both have the same voltage and the currents add up:</p>
+<p class="p2 pm">In parallel the currents add up, and the two are equivalent to a single resistor of value</p>
 <div class="p2 pm"><div class="eq" data-tex="\frac{1}{R_{eq}}=\frac{1}{R_3}+\frac{1}{R_4}"></div></div>
 <h2>What to do</h2>
-<p class="p0">Choose series or parallel in the header: the sheet on the table draws the circuit to build. Drag each resistor to the board (a tap turns it) and each plug to its socket, which takes up to three. The curved arrow undoes the last action.</p>
-<p class="p0">Once the circuit is closed, the multimeters are already measuring. Take the measurements as in part&nbsp;1 (series) or in part&nbsp;2 (parallel).</p>
-<p class="p1 pm">With “Voltage source”, set several voltages, without going over 120&nbsp;mA. At each one, write down <i>I</i>, on the ammeter, and three voltages: that of the combination, that of R<sub>1</sub> and that of R<sub>2</sub>. In the header you choose which one the voltmeter measures.</p>
-<p class="p2 pm">With “Voltage source”, set several voltages, without going over 120&nbsp;mA. At each one, write down <i>V</i>, on the voltmeter, and three currents: that of the combination, that of R<sub>3</sub> and that of R<sub>4</sub>. In the header you choose which one the ammeter measures.</p>
-<p>Plot the three straight lines <i>V</i>(<i>I</i>) on the same graph and fit each one. Obtain the resistances with their errors and check the rule for the combination.</p>
+<p class="p0"><b>Building.</b> Choose series or parallel in the header: the sheet on the table draws the circuit to build. Drag each resistor to the board (a tap turns it) and each plug to its socket, which takes up to three. The curved arrow undoes the last action.</p>
+<p class="p0"><b>Measurements.</b> Once the circuit is closed, the multimeters are already measuring. Take the measurements as in part&nbsp;1 (series) or in part&nbsp;2 (parallel).</p>
+<p class="p1 pm"><b>Measurements.</b> With “Voltage source”, set several voltages, without going over 120&nbsp;mA. At each one, write down <i>I</i>, on the ammeter, and three voltages: that of the combination, that of R<sub>1</sub> and that of R<sub>2</sub>. In the header you choose which one the voltmeter measures.</p>
+<p class="p2 pm"><b>Measurements.</b> With “Voltage source”, set several voltages, without going over 120&nbsp;mA. At each one, write down <i>V</i>, on the voltmeter, and three currents: that of the combination, that of R<sub>3</sub> and that of R<sub>4</sub>. In the header you choose which one the ammeter measures.</p>
+<p><b>Result.</b> Plot the three straight lines <i>V</i>(<i>I</i>) on the same graph and fit each one. Obtain the resistances with their errors and check the rule for the combination.</p>
 <h2 class="p0">Tables <small class="rw">(fill in using Word)</small></h2>
 <h2 class="p1 pm">Table <small class="rw">(fill in using Word)</small></h2>
 <h2 class="p2 pm">Table <small class="rw">(fill in using Word)</small></h2>

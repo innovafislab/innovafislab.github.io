@@ -1,32 +1,19 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>A battery with nothing connected gives its full voltage, the electromotive force, <i>ε</i>. But when it gives current, the voltage between its terminals drops, because the battery itself opposes the current going through it. It is as if it had a small resistance inside: the internal resistance, <i>R</i><sub>i</sub>.</p>
+<p>To measure it, it is connected to two rheostats, resistances that can be varied, to see how much the voltage drops as the current grows.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To measure the electromotive force <i>ε</i> and the internal resistance <i>R</i><sub>i</sub> of a battery.</p>
 <h2>Theory</h2>
-<p>When the battery supplies a current <i>I</i>, the voltage between its terminals drops:</p>
+<p>When the battery supplies a current <i>I</i>, the voltage between its terminals, Δ<i>V</i>, is the electromotive force minus what is lost in the internal resistance:</p>
 <div class="eq" data-tex="\Delta V=\varepsilon-I\,R_i" aria-label="Voltage across the terminals of the battery">Δ<i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
 <h2>What to do</h2>
 <p>Choose the battery in the header: the flat one (4.5&nbsp;V) or the 9&nbsp;V one.</p>
-<svg class="esq" viewBox="0 0 350 186" role="img" aria-label="Diagram of the setup: battery with electromotive force and internal resistance, voltmeter in parallel with the battery, and in series the 100 Ω and 10 Ω rheostats and the ammeter">
-<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-<rect x="8" y="10" width="106" height="166" stroke-dasharray="5 4" stroke-width="1"/>
-<path d="M46 96 V40 H58 M96 40 H172 M46 108 V158 H328 V113 M328 87 V40 H300 M258 40 H238 M196 40 H172 V87 M172 113 V158"/>
-<path d="M28 96 H64"/><path d="M38 106 H54" stroke-width="4.5"/>
-<rect x="58" y="31" width="38" height="18"/><rect x="196" y="31" width="42" height="18"/><rect x="258" y="31" width="42" height="18"/>
-<circle cx="172" cy="100" r="13"/><circle cx="328" cy="100" r="13"/>
-<path d="M201 55 L232 26 M263 55 L294 26"/>
-</g>
-<g fill="currentColor" stroke="none">
-<circle cx="128" cy="40" r="3"/><circle cx="128" cy="158" r="3"/>
-<path d="M235.500 22.800 L226.200 26.400 L231.200 31.800 Z M297.500 22.800 L288.200 26.400 L293.200 31.800 Z M157 40 L147 35.600 V44.400 Z"/>
-<g font-family="KaTeX_Math,'Times New Roman',serif" font-style="italic" font-size="15" text-anchor="middle">
-<text x="15" y="106" text-anchor="start">ε</text><text x="77" y="24">R<tspan font-size="10" dy="3">i</tspan></text><text x="150" y="29">I</text>
-<text x="172" y="105.500">V</text><text x="328" y="105.500">A</text><text x="141" y="105">ΔV</text>
-</g>
-<g font-family="KaTeX_Main,'Times New Roman',serif" font-size="13" text-anchor="middle">
-<text x="217" y="72">100 Ω</text><text x="279" y="72">10 Ω</text><text x="128" y="58" font-size="15">+</text><text x="128" y="148" font-size="15">−</text><text x="61" y="170" font-size="11.500">battery</text>
-</g></g></svg>
-<p>With the rheostats, the 100&nbsp;Ω one for the coarse adjustment and the 10&nbsp;Ω one for the fine adjustment, take <i>I</i> from 0.1 to 1&nbsp;A, in steps of 0.1&nbsp;A. Each time, write down <i>I</i> on the ammeter and <i>V</i> on the voltmeter.</p>
-<p>Plot <i>V</i> against <i>I</i>, fit a straight line and obtain <i>ε</i> and <i>R</i><sub>i</sub> with their errors.</p>
+<p><b>Measurements.</b> With the rheostats, the 100&nbsp;Ω one for the coarse adjustment and the 10&nbsp;Ω one for the fine adjustment, take <i>I</i> from 0.1 to 1&nbsp;A, in steps of 0.1&nbsp;A. Each time, write down <i>I</i> on the ammeter and <i>V</i> on the voltmeter.</p>
+<p><b>Result.</b> Plot <i>V</i> against <i>I</i>, fit a straight line and obtain <i>ε</i> and <i>R</i><sub>i</sub> with their errors.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>
 <table><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th></tr><tr><td>0.1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>1.0</td><td></td></tr></table>
 <h2>Data and errors</h2>

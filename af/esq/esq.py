@@ -71,6 +71,13 @@ def VA(x,y,w,h,ag):return B(x+1,y+h-ag,w-2,ag-1,AZ,2,.28)+L(x+1,y+h-ag,x+w-1,y+h
 # arco con punta, de centro (x, y) y radio r, del ángulo a1 al a2 en grados (0, a la derecha; crece hacia abajo)
 def AR(x,y,r,a1,a2,c=None,w=2,s=7):
     p,q=math.radians(a1),math.radians(a2);k=1 if a2>a1 else -1;e=q-k*s*.7/r;return D('M%s %sA%s %s 0 %d %d %s %s'%(f(x+r*math.cos(p)),f(y+r*math.sin(p)),f(r),f(r),abs(a2-a1)>180,k>0,f(x+r*math.cos(e)),f(y+r*math.sin(e))),c,w)+V(x+r*math.cos(q),y+r*math.sin(q),q+k*(math.pi/2-.5*s/r),c,s)
+# circuitos. RE: resistencia, un rectángulo centrado en (x, y), tumbado o de pie (v), con su rótulo; ME_: medidor, un círculo con su letra; PI: pila o fuente continua en un cable vertical (v) u horizontal; AC: generador de alterna; ND: nudo
+def RE(x,y,t='',v=0,c=None,l=36,h=14,s=13,d=0):
+    w,k=(h,l) if v else (l,h);return R(x-w/2,y-k/2,w,k,c,1.7,'none',1.5)+(T(x+(k*0+h/2+8 if v else 0),y+(5 if v else -h/2-6+d),t,c,s,'start' if v else 'middle') if t else '')
+def ME_(x,y,t,c=NA,r=12.5,s=13):return C(x,y,r)+T(x,y+s*.36,t,c,s)
+def PI(x,y,v=1,c=None):return (L(x-13,y-4,x+13,y-4,c,1.8)+L(x-7,y+5,x+7,y+5,c,4)) if v else (L(x-4,y-13,x-4,y+13,c,1.8)+L(x+5,y-7,x+5,y+7,c,4))
+def AC(x,y,r=12.5,c=None):return C(x,y,r,c)+O(x-r*.6,x+r*.6,y,1,r*.36,c,1.6)
+def ND(x,y,c=None):return Bc(x,y,2.6,c or 'currentColor')
 def G(o,x=0,y=0):return '<g transform="translate(%s %s)">%s</g>'%(f(x),f(y),o)
 def svg(w,h,o,t):return '<figure class="esq" style="margin:2px 0 14px"><svg viewBox="0 0 %s %s" role="img" aria-label="%s" style="display:block;width:100%%;max-width:%spx;height:auto;margin:0 auto" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>\n'%(f(w),f(h),html.escape(t,True),f(w*1.12),o)
 # Lo que cada archivo dice de su práctica: CAR, su carpeta; DIB, {nombre: función(en)}; EXP, los trozos de «El experimento», [(clase, dibujo, [párrafos en español], [en inglés])]: clase, la de la parte a la que corresponde ('p1', 'pp pp2'…), o nada si es para todas; dibujo, su nombre en DIB, o None
