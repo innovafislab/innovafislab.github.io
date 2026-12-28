@@ -180,6 +180,7 @@ KEYS.piz={dbl:()=>{const b=box.getBoundingClientRect(),q=PIZA.g.scale.x,W=.530*q
  // el recuadro del osciloscopio: la pizarra va a su derecha o por encima, donde salga más grande
  for(const e of F){l=Math.max(l,e.right-b.left+12);s=Math.max(s,b.bottom-e.top+10)}const m=(l,s)=>Math.max(W/(b.width-l-10),H/(b.height-a-s)),A=m(l,10),C=m(10,s),[x,y]=A<C?[l,10]:[10,s],M=Math.min(A,C),c=PIZA.cen();c.x-=(x-10)/2*M;c.y+=(a-y)/2*M;return [c,M*b.height/2/Math.tan(CAM.fov*Math.PI/360),0,.10]},des:1};tocaM(PIZA.g,'piz');
 viste(PIZA,{p:()=>TALL?[0,.50]:[.02,.42],k:[.82,.40],r:[.50,.34],li:()=>delPiz()});
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={PIZA,AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,GBQ,GCH,GEN,GRC,BAL,CRO,MEC,ENC,LAB_:()=>LAB,AN:()=>AN,TR:()=>TR,setU,setP,setVel,guarda,impulsa,mechero,calibrar,enciende,apaga,pesar,reinicio,anima,avanza,sitios,pone,ponB,ponE,pantalla,lenta,fisica,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

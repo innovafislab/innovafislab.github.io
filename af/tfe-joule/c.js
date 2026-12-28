@@ -124,6 +124,7 @@ mcActs([{go:true,h:()=>IG+'<span>'+(S.vb&&S.vl?'Cerrar el gas':'Abrir el gas')+'
 KEYS.hoj={dbl(){const v=HOJ.cerca();v[3]=.30;return v}};tocaM(HOJ.g,'hoj');
 {const cj=(g,m,x0,x1,y0,y1,z0,z1)=>{g.updateWorldMatrix(true,false);const b=new THREE.Box3(),M=m?g.matrixWorld.clone().multiply(m):g.matrixWorld;for(let i=0;i<8;i++)b.expandByPoint(V3(i&1?x0:x1,i&2?y0:y1,i&4?z0:z1).applyMatrix4(M));return [b.min.toArray(),b.max.toArray()]};
  viste(HOJ,{p:()=>TALL?[-.36,.42]:[-.365,.140],k:[1,.5],r:[.60,.30],yb:-.16,li:()=>[TME,cj(GA,0,XM-.040,XM+.036,YT,YM+.040,ZM-.030,ZM+.030),cj(GA,0,-XPL,XPL,0,YT+.030,-.05,.05),...BOT.flatMap(b=>[cj(GC,0,b.x-.075,b.x+.075,YF+.05,b.h+.140,ZBO-.075,ZBO+.075),cj(GC,b.v,-.032,.205,-.135,.104,-.038,.044)]),cj(GC,0,-.145,.145,.270,.310,-.60,-.55)]})}
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,HOJ,SON,GOL,D,GA,GT,GC,GOM,CAS,SER,LAY,DSM,setP,gas,abre,gira1,pulsaM,ajuste,registra,wSync,quieto,avanza,mide,PRE,GAS,DS,MV,BOT,BOTM};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

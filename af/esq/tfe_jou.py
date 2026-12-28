@@ -1,28 +1,27 @@
-# Joule-Thomson: el gas que atraviesa un disco poroso, se expande y se enfría
-from esq import *
-import random
+# Joule-Thomson: el gas que atraviesa un disco poroso y se expande; dos moléculas que se atraen, de cerca, y lo que se enfría cada gas. Lo mueve af/tfe-joule/dib.js
+from mov import *
 CAR='tfe-joule'
 def d(en):
-    t=lambda a,b:b if en else a;o='';x0,x1,y0,h=46,300,52,52;xm=(x0+x1)/2;random.seed(5)
-    o+=L(x0,y0,x1,y0,None,1.9)+L(x0,y0+h,x1,y0+h,None,1.9)+R(xm-9,y0,18,h,None,1.4,'rgba(139,152,166,.45)',0)
+    t=lambda a,b:b if en else a;o='';x0,x1,y0,h=46,300,40,46;xm=(x0+x1)/2
+    o+=L(x0,y0,x1,y0,None,1.9)+L(x0,y0+h,x1,y0+h,None,1.9)+R(xm-9,y0,18,h,None,1.4,'rgba(139,152,166,.45)',0)+GC('mo',''.join(Bc(0,0,2.5,RO) for i in range(46)))
     for i in range(5):
-        for j in range(8):
+        for j in range(7):
             if (i+j)%2:o+=Bc(xm-6.4+i*3.2,y0+4+j*6.4,1.1,'currentColor')
-    # moléculas: muchas y juntas; pocas y separadas
-    def pon(a,b,n,dm,c):
-        L_=[];k=0
-        while len(L_)<n and k<9000:
-            k+=1;p=(random.uniform(a,b),random.uniform(y0+6,y0+h-6))
-            if all(math.hypot(p[0]-q[0],p[1]-q[1])>dm for q in L_):L_.append(p)
-        return ''.join(Bc(x,y,2.6,c) for x,y in L_)
-    o+=pon(x0+8,xm-14,46,8.6,RO)+pon(xm+14,x1-8,20,15,AZ)
     o+=F(8,y0+h/2,x0-6,y0+h/2,None,2.4,9)+F(x1+6,y0+h/2,x1+38,y0+h/2,None,2.4,9)
-    # presiones y temperaturas
-    for X,c,p,q in ((x0+44,RO,'_P_~{1}, _T_~{1}',None),(x1-44,AZ,'_P_~{2}, _T_~{2}',None)):o+=T(X+(8 if c==RO else -4),y0-13,p,c,15)
-    o+=T(xm,y0-13,t('disco poroso','porous disc'),None,12.5)+T(x0+54,y0+h+20,t('más presión','higher pressure'),RO,13)+T(x1-50,y0+h+20,t('más frío','colder'),AZ,13)
-    return svg(344,134,o,t('Un gas a la presión P1 y la temperatura T1 atraviesa un disco poroso. Al otro lado, a menos presión, sus moléculas están más separadas y la temperatura T2 es menor.','A gas at pressure P1 and temperature T1 goes through a porous disc. On the other side, at a lower pressure, its molecules are further apart and the temperature T2 is lower.'))
+    for x,c,p in ((x0+52,RO,'_P_~{1}, _T_~{1}'),(x1-48,AZ,'_P_~{2}, _T_~{2}')):o+=T(x,y0-12,p,c,15)
+    o+=T(xm,y0-12,t('disco poroso','porous disc'),None,12.5)
+    # dos moléculas que se separan, y cada vez van más despacio
+    y=128;o+=R(14,y-25,164,50,GR,1.3,'none',6)+GC('pr',''.join(FL('v%d'%i,0,0,10,0,None,1.9,7)+FL('f%d'%i,0,0,10,0,VE,1.9,7)+Bc(0,0,5,RO).replace('<circle','<circle class="m%d"'%i) for i in (0,1)))+T(96,y+42,t('dos moléculas, de cerca','two molecules, close up'),None,12.5)+GC('at',T(96,y-10,t('se atraen','they attract'),VE,12))
+    # lo que se enfría cada gas
+    for i,(n,w) in enumerate((('N₂',22),('CO₂',88))):
+        yy=108+24*i;o+=T(226,yy+12,n,None,13,'end')+B(234,yy,96,15,GR,3,.18)+'<rect class="b%d" x="234" y="%s" width="%s" height="15" rx="3" fill="%s"/>'%(i,yy,w,AZ)
+    o+=T(270,y+42,t('lo que se enfrían','how much they cool'),AZ,12.5)
+    s=svg(344,176,o,t('Un gas a la presión P1 y la temperatura T1 atraviesa un disco poroso. Al otro lado, a menos presión, sus moléculas están más separadas y la temperatura T2 es menor. El CO2 se enfría más que el N2.','A gas at pressure P1 and temperature T1 goes through a porous disc. On the other side, at a lower pressure, its molecules are further apart and the temperature T2 is lower. CO2 cools more than N2.'))
+    return FIG(s,'jou',[t('El gas atraviesa el disco poroso y se expande. Sus moléculas quedan más separadas.','The gas goes through the porous disc and expands. Its molecules are left farther apart.'),
+      t('En un gas real, las moléculas se atraen. Al separarse van más despacio, y el gas se enfría.','In a real gas, the molecules attract each other. As they move apart they slow down, and the gas cools.'),
+      t('En el CO₂ se atraen más que en el N₂. Por eso el CO₂ se enfría más.','In CO₂ they attract each other more than in N₂. That is why CO₂ cools more.')],1)
 DIB={'':d}
 EXP=[('','',['Un gas a presión, <i>P</i><sub>1</sub>, atraviesa un disco poroso, se expande hasta la presión del laboratorio, <i>P</i><sub>2</sub>, y sale más frío. Es el efecto Joule-Thomson. En la práctica se mide la diferencia de temperatura entre los dos lados del disco con varias presiones.',
-  'El gas apenas intercambia calor al expandirse, y su entalpía no cambia. En un gas ideal, la temperatura tampoco cambiaría. En un gas real, las moléculas se atraen, y al separarse gastan parte de su energía cinética en vencer esa atracción. Por eso el efecto es mayor en el CO₂, cuyas moléculas se atraen más, que en el N₂.'],
+  'El gas apenas intercambia calor al expandirse, y su entalpía no cambia. En un gas ideal, la temperatura tampoco cambiaría. En un gas real, las moléculas gastan parte de su energía cinética en vencer la atracción entre ellas, y el gas se enfría.'],
   ['A gas under pressure, <i>P</i><sub>1</sub>, goes through a porous disc, expands to the pressure of the laboratory, <i>P</i><sub>2</sub>, and comes out colder. This is the Joule-Thomson effect. In the experiment, the temperature difference between the two sides of the disc is measured with several pressures.',
-  'The gas hardly exchanges heat as it expands, and its enthalpy does not change. In an ideal gas, the temperature would not change either. In a real gas, the molecules attract each other, and as they move apart they spend part of their kinetic energy on overcoming that attraction. That is why the effect is larger in CO₂, whose molecules attract each other more, than in N₂.'])]
+  'The gas hardly exchanges heat as it expands, and its enthalpy does not change. In an ideal gas, the temperature would not change either. In a real gas, the molecules spend part of their kinetic energy on overcoming the attraction between them, and the gas cools.'])]
