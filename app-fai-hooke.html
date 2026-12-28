@@ -3319,15 +3319,19 @@ limpio();RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro 
 const API={BAL,BALM,pesar,CR,TEC,MAN,GMA,HP,D,S:()=>S,kM,m0,masa,alarga,amp,setN,setK,soltar,pausa,crono,acero,para,wSync,applyState,TUB,PEW,POS,REP,SPE,SPO,CRG,CRO,quieto,pesOk,enP,HA,GR,HT,XMX,POR,PAR:COD.PAR};
 /*dib-ini*/{
 /* ================= los dibujos de la guía que se mueven ================= */
-// Lo común a todos, en todos los bloques: se mueven solo mientras se ven, también en los ordenadores que llevan quitadas las animaciones de Windows, y vuelven a empezar al cambiar de idioma o de parte.
-// DIBG(clase, hace): por cada figura de esa clase que haya en la guía, hace(s, P) devuelve lo suyo: T, lo que dura cada caso, en segundos; pinta(k, q, dt), que dibuja el caso k cuando lleva q segundos; e ini, [caso, tiempo] con el que se enseña quieto. En .fra, dentro de la figura, van las frases, una por caso, una encima de otra. P.caso(k) salta a un caso; P.e(c) y P.l(c), el primero o todos los trozos de la clase c.
+// Lo común a todos, en todos los bloques: se mueven solo mientras se ven, también en los ordenadores que llevan quitadas las animaciones de Windows.
+// El profesor, 29 dic 2026: «lo de que se mueve continuamente puede despistar la lectura […] al cabo de 2 iteraciones o así, páralo». Cada dibujo da dos vueltas y se queda quieto al final del caso que lo resume, el que la figura trae a la vista en .fra. Al pulsarlo, se repite. Lo que se entiende con un esquema no se mueve: no lleva DIBG
+// DIBG(clase, hace): por cada figura de esa clase que haya en la guía, hace(s, P) devuelve lo suyo: T, lo que dura cada caso, en segundos; pinta(k, q, dt), que dibuja el caso k cuando lleva q segundos; e ini, [caso, tiempo] con el que empieza. En .fra, dentro de la figura, van las frases, una por caso, una encima de otra. P.caso(k) salta a un caso; P.e(c) y P.l(c), el primero o todos los trozos de la clase c.
 // Un dibujo que no va por casos (T sin poner) recibe pinta(0, q, dt) sin parar, y puede leer el estado de la práctica.
 const DIBV=[];
-function DIBG(sel,hace){let A=[];const f=()=>{for(const P of A){cancelAnimationFrame(P.r);P.o.disconnect();DIBV.splice(DIBV.indexOf(P),1)}
- A=[...document.querySelectorAll('#side '+sel)].map(s=>{const P={s,k:0,q:0,r:0,t:0,ve:false,F:[...s.querySelectorAll('.fra>span')],e:k=>s.querySelector('.'+k),l:k=>[...s.querySelectorAll('.'+k)]};Object.assign(P,hace(s,P));const [k0,q0]=P.ini||[0,0];
-  P.caso=(k,q=0)=>{P.k=k;P.q=q;if(P.T)P.F.forEach((e,i)=>e.style.visibility=i===k?'visible':'hidden');P.pinta(k,q,0)};P.caso(k0,q0);
-  const va=now=>{if(!P.ve)return;P.r=requestAnimationFrame(va);const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;P.q+=dt;if(P.T&&P.q>=P.T[P.k])P.caso((P.k+1)%P.T.length);else P.pinta(P.k,P.q,dt)};
-  P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve)return;P.ve=v;P.t=0;if(v){P.caso(k0,q0);P.r=requestAnimationFrame(va)}else cancelAnimationFrame(P.r)});P.o.observe(s);DIBV.push(P);return P})};
+function DIBG(sel,hace){let A=[];const H=[],f=()=>{for(const P of A){cancelAnimationFrame(P.r);P.o.disconnect();DIBV.splice(DIBV.indexOf(P),1)}
+ A=[...document.querySelectorAll('#side '+sel)].map((s,j)=>{const P={s,k:0,q:0,r:0,t:0,n:0,fin:0,ve:false,F:[...s.querySelectorAll('.fra>span')],e:k=>s.querySelector('.'+k),l:k=>[...s.querySelectorAll('.'+k)]},kf=+(s.dataset.kf??=Math.max(0,P.F.findIndex(e=>e.style.visibility==='visible')));Object.assign(P,hace(s,P));const [k0,q0]=P.ini||[0,0];
+  P.caso=(k,q=0,dt=0)=>{P.k=k;P.q=q;if(P.T)P.F.forEach((e,i)=>e.style.visibility=i===k?'visible':'hidden');P.pinta(k,q,dt)};
+  // la vuelta n: 0, la primera; 1, la segunda, que acaba con el caso kf
+  const va=now=>{if(!P.ve||P.fin)return;P.r=requestAnimationFrame(va);const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;P.q+=dt;if(!P.T||P.q<P.T[P.k])return P.pinta(P.k,P.q,dt);if(P.n&&P.k===kf){P.fin=H[j]=1;P.q=P.T[kf]-.001;return P.pinta(kf,P.q,dt)}const k=(P.k+1)%P.T.length;if(!k)P.n++;P.caso(k,0,dt)},anda=()=>{cancelAnimationFrame(P.r);P.t=0;P.r=requestAnimationFrame(va)};
+  if(P.T&&H[j]){P.fin=1;P.caso(kf,0);for(let q=.05;q<P.T[kf];q+=.05)P.pinta(kf,q,.05)}else P.caso(k0,q0);
+  if(P.T){s.style.cursor='pointer';s.title=document.documentElement.lang==='en'?'Click to see it again':'Pulsa para verlo otra vez';s.onclick=()=>{P.fin=H[j]=P.n=0;P.caso(k0,q0);anda()}}
+  P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve)return;P.ve=v;v?anda():cancelAnimationFrame(P.r)});P.o.observe(s);DIBV.push(P);return P})};
  const L=typeof LNGU!=='undefined'?LNGU:typeof LNG!=='undefined'?LNG:null;if(L)L.guias.push(f);f()}
 // Lo que usan casi todos. DF: un número con un decimal; DCL: entre a y b; DSU: de 0 a 1 suave; DTR: de 0 a 1 entre dos momentos; DMZ: de a a b
 const DF=v=>(+v).toFixed(1),DCL=(v,a,b)=>Math.max(a,Math.min(b,v)),DSU=v=>.5-.5*Math.cos(Math.PI*DCL(v,0,1)),DTR=(q,a,b)=>DCL((q-a)/(b-a),0,1),DMZ=(a,b,v)=>a+(b-a)*v;
@@ -3342,6 +3346,10 @@ const DCO=(e,x1,y1,x2,y2,s=7)=>{const l=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-
 // un arco con punta, de centro (x, y) y radio r, del ángulo a al b, en grados (0, a la derecha; crece hacia abajo); un espiral de n vueltas, del radio a al b, desde el ángulo g, en radianes
 const DAR=(e,x,y,r,a,b,s=7)=>{const p=a*Math.PI/180,q=b*Math.PI/180,k=b>a?1:-1,l=Math.abs(q-p)*r;if(l<3)return e.setAttribute('d','');const z=Math.min(s,l*.8),m=q-k*z*.7/r;e.setAttribute('d',`M${DF(x+r*Math.cos(p))} ${DF(y+r*Math.sin(p))}A${r} ${r} 0 ${Math.abs(q-p)>Math.PI?1:0} ${k>0?1:0} ${DF(x+r*Math.cos(m))} ${DF(y+r*Math.sin(m))}`+DPU(x+r*Math.cos(q),y+r*Math.sin(q),q+k*(Math.PI/2-.5*z/r),z))};
 const DSP=(x,y,a,b,n,g)=>{const N=Math.ceil(Math.abs(n)*22);let d='';for(let i=0;i<=N;i++){const r=a+(b-a)*i/N,h=g+2*Math.PI*n*i/N;d+=(i?'L':'M')+DF(x+r*Math.cos(h))+' '+DF(y+r*Math.sin(h))}return d};
+// un camino de puntos: DCA(p)(q), el sitio que está a una distancia q del principio, dando la vuelta al acabar (.l, lo que mide); DCO_(grupo, camino, f), sus puntos repartidos por él, corridos f. DBU(n): una memoria de n segundos, para dibujar lo que ha hecho algo hasta ahora: .p(t, v) apunta, .d(x0, x1, y, h) da la curva, con ahora en x1
+const DCA=p=>{const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const T=L[L.length-1],g=q=>{q=((q%T)+T)%T;let i=1;while(i<L.length-1&&L[i]<q)i++;const w=(q-L[i-1])/(L[i]-L[i-1]||1);return[p[i-1][0]+(p[i][0]-p[i-1][0])*w,p[i-1][1]+(p[i][1]-p[i-1][1])*w]};g.l=T;return g};
+const DCO_=(e,g,f,o=1)=>{const c=e.children,n=c.length;for(let i=0;i<n;i++)DX(c[i],...g(f+g.l*i/n));DV(e,o)};
+const DBU=n=>{let a=[];return{p(t,v){a.push([t,v]);while(a.length&&a[0][0]<t-n)a.shift()},x(){a=[]},d(x0,x1,y,h){const t=a.length?a[a.length-1][0]:0;return a.length<2?'':'M'+a.map(p=>DF(x1-(t-p[0])/n*(x1-x0))+' '+DF(y-h*p[1])).join('L')}}};
 // un trozo de onda entre dos puntos: n, los periodos que caben; a, la amplitud; h, la fase, en vueltas, con la que sale; [i, j], el trozo que se dibuja, de 0 a 1
 function DONDA(x1,y1,x2,y2,n,a,h,i=0,j=1){const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l,N=Math.max(2,Math.ceil(n*(j-i)*14));let d='';for(let m=0;m<=N;m++){const w=i+(j-i)*m/N,s=w*l,z=a*Math.min(1,s/5,(l-s)/5+.001)*Math.sin(2*Math.PI*(n*w-h));d+=(m?'L':'M')+DF(x1+u*s-v*z)+' '+DF(y1+v*s+u*z)}return d}
 // un muelle de (x1, y1) a (x2, y2), con n espiras de ancho h; una curva, con y=f(x) de x1 a x2 en n trozos
