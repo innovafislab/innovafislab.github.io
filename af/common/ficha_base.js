@@ -142,11 +142,12 @@ function salta(){
  var ve=function(){W.scrollTo(0,t?t.getBoundingClientRect().top+W.pageYOffset-10:0)},no=function(){if(o)o.disconnect();o=null};ve();
  if(t&&W.ResizeObserver){o=new W.ResizeObserver(ve);o.observe(d.body);['wheel','touchstart','pointerdown','keydown'].forEach(function(k){d.addEventListener(k,no,{once:true,passive:true})});setTimeout(no,6000)}}
 // La tabla de la ficha es la que tiene las mismas letras en la cabecera que la de la guía. Si no hay ninguna que se parezca, la que toque por orden; si la ficha no trae tablas, el apartado de resultados (y, si hay partes, el de esa parte); y si tampoco, el principio
+var PAL={measurement:'medida',reading:'lectura',mean:'media',colour:'color',line:'linea',rings:'anillos',series:'serie',sphere:'esfera',cylinder:'cilindro',generator:'generador',remarks:'observaciones'}; // con la guía en inglés: las fichas están en español
 function letras(t,n,col){ // las de sus n primeras filas y, con col, también las de la primera columna: sin errores, unidades, acentos ni paréntesis
  var s=[],C=[];[].forEach.call(t.rows,function(r,i){if(i<n)C.push.apply(C,r.cells);else if(col&&r.cells[0])C.push(r.cells[0])});
  C.forEach(function(c){c=c.cloneNode(true);[].forEach.call(c.querySelectorAll('.katex-mathml'),function(k){k.remove()});
   c.textContent.normalize('NFKD').replace(/\s|[\u0300-\u036f\u200b\u2061^ˉ¯‾ˆ˙]/g,'').replace(/ϵ/g,'ε').replace(/ϕ/g,'φ').replace(/∆/g,'Δ').replace(/\(?±.*$/,'').split(/,|:|\.\.\./).forEach(function(x){
-   x=x.replace(/\./g,'').replace(/^(.+?)=.*$/,'$1');var m=x.match(/^(.+?)\(([^()]*)\)$/);if(m&&!/(ln|tg|sin|cos)$/i.test(m[1]))x=m[1];x=x.replace(/[()]/g,'');if(/^[a-z]{3}/i.test(x))x=x.toLowerCase();if(x&&x.charAt(0)!=='ε')s.push(x)})});return s}
+   x=x.replace(/\./g,'').replace(/^(.+?)=.*$/,'$1');var m=x.match(/^(.+?)\(([^()]*)\)$/);if(m&&!/(ln|tg|sin|cos)$/i.test(m[1]))x=m[1];x=x.replace(/[()]/g,'');if(/^[a-z]{3}/i.test(x)){x=x.toLowerCase();x=PAL[x]||x}if(x&&x.charAt(0)!=='ε')s.push(x)})});return s}
 function busca(d,T,k){
  var hu=function(t){return [].filter.call(t.querySelectorAll('td,th'),function(c){return !c.textContent.trim()}).length},X=[].filter.call(d.querySelectorAll('table'),function(t){return hu(t)>1&&!t.parentElement.closest('table')}),r=null,M=0;
  [0,1].some(function(col){return T.some(function(g){var G=letras(g,1,col),S=X.map(function(t){return letras(t,2,col)}),j=-1,m=0;if(!G.length)return false;
