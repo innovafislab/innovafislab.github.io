@@ -234,126 +234,62 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Aprender a manejar el equipo básico del laboratorio: un osciloscopio, un generador de funciones, una fuente de tensión continua y un polímetro. Con el osciloscopio se miden el periodo y la tensión de una señal alterna, y se comparan con lo que indican el generador y el polímetro.</p>
+<p>Aprender a manejar un osciloscopio, un generador de funciones, una fuente de tensión continua y un polímetro.</p>
 <h2>Fundamento</h2>
-<p class="pp pp1 pp2">El generador da una tensión alterna senoidal y el osciloscopio la dibuja: en horizontal, el tiempo; en vertical, la tensión. Cada cuadro de la pantalla es una división, y vale lo que señala su mando: TIEMPO/DIV en horizontal y VOLTIOS/DIV en vertical.</p>
-<div class="pp pp1">
-<p>El periodo <i>T</i> es el tiempo que tarda la señal en repetirse. Con él se calcula la frecuencia <i>f</i>:</p>
-<div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div>
-</div>
-<div class="pp pp2">
-<p>La tensión de pico a pico <i>V</i><sub>PP</sub> es la que hay entre el mínimo y el máximo de la onda. La tensión de pico <i>V</i><sub>P</sub>, desde el centro hasta el máximo, es la mitad:</p>
-<div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P igual a V sub P P partido por dos"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div>
-<p>La tensión eficaz <i>V</i><sub>ef</sub> es la que mide un polímetro en alterna. Si la señal es senoidal, cumple</p>
-<div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P igual a raíz cuadrada de dos por V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div>
-</div>
-<div class="pp pp3">
-<p>La fuente tiene tres salidas de tensión continua, independientes. Las de los lados, <i>A</i> y <i>B</i>, se regulan de 0 a 20&nbsp;V con dos mandos, uno grueso y otro fino. La del centro es fija, de unos 5&nbsp;V.</p>
-<p>Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha. Con el botón de cada lado se pasa de la tensión, en voltios, a la intensidad, en miliamperios.</p>
-</div>
+<p class="pp pp1">El osciloscopio dibuja la tensión frente al tiempo. En horizontal, cada división vale lo que señala el mando TIEMPO/DIV. Del periodo <i>T</i> sale la frecuencia:</p>
+<div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div></div>
+<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la de pico a pico, <i>V</i><sub>PP</sub>, y la que mide un polímetro en alterna es la eficaz, <i>V</i><sub>ef</sub>:</p>
+<div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P igual a V sub P P partido por dos"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
+<div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P igual a raíz cuadrada de dos por V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
+<p class="pp pp3">La fuente tiene dos salidas que se regulan de 0 a 20&nbsp;V, <i>A</i> y <i>B</i>, cada una con un mando grueso y otro fino, y una fija de unos 5&nbsp;V. Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha.</p>
 <h2>Qué hacer</h2>
-<div class="pp pp1">
-<p>El montaje ya está hecho y encendido: la salida del generador, de 50&nbsp;Hz, está conectada al canal I del osciloscopio y al polímetro. Para saber qué es un mando y para qué sirve, pulsa el botón naranja, «Mostrar ayuda», y pon el ratón sobre él (en el móvil, tócalo).</p>
-<p><b>Parte I: frecuencia.</b> Con el deslizador del tiempo por división (al empezar, «5&nbsp;ms/div»), elige la escala en la que un periodo ocupe lo más posible de la pantalla sin salirse. Haz doble clic en la pantalla, o pulsa «Ampliar pantalla», y, con «Posición ↔», lleva un punto en el que la onda corte la línea central a una línea vertical de la retícula. Cuenta las divisiones que hay hasta que la onda se repite y multiplícalas por lo que vale cada una.</p>
-<p>Repite la medida con 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> y 10<sup>4</sup>&nbsp;Hz. Cada vez que se pulsan «<i>f</i>&nbsp;÷&nbsp;10» y «<i>f</i>&nbsp;×&nbsp;10», la frecuencia se divide o se multiplica por 10; con «Frecuencia» se ajusta. La pantalla del generador indica su valor.</p>
-<p><b>Resultado.</b> Calcula cada frecuencia con su error y compárala con la que indica el generador.</p>
-</div>
-<div class="pp pp2">
-<p>El montaje es el mismo. El generador da ahora 100&nbsp;Hz, con «Amplitud» al máximo.</p>
-<p><b>Parte II: tensión.</b> Con el deslizador de los voltios por división, elige la escala en la que la onda ocupe lo más posible de la pantalla sin salirse. Haz doble clic en la pantalla, o pulsa «Ampliar pantalla». Con «Posición ↕», lleva los mínimos a una línea horizontal de la retícula y, con «Posición ↔», un máximo a la línea vertical del centro, que tiene marcas más finas. Cuenta las divisiones que hay entre el mínimo y el máximo y multiplícalas por lo que vale cada una.</p>
-<p>Repite la medida con «Amplitud» en el centro; con «Amplitud» en el centro y un botón «−20&nbsp;dB» pulsado, que divide la señal por 10; y con «Amplitud» al máximo y los dos botones pulsados.</p>
-<p><b>Resultado.</b> Calcula <i>V</i><sub>P</sub> y <i>V</i><sub>ef</sub> con sus errores y compara <i>V</i><sub>ef</sub> con lo que marca el polímetro en cada caso.</p>
-</div>
-<div class="pp pp3">
-<p>El polímetro está conectado ahora a la salida <i>B</i> de la fuente y mide tensión continua. Esta parte no lleva tabla: sirve para aprender a manejar la fuente.</p>
-<p><b>Parte III: fuente.</b> Antes de conectar un circuito a una fuente hay que bajar su tensión al mínimo, y después se sube hasta la que se necesita. Pulsa «Apagar salidas», baja «<i>B</i>&nbsp;grueso» al mínimo y pulsa «Encender salidas». Sube «<i>B</i>&nbsp;grueso» hasta cerca de 5&nbsp;V y ajusta con «<i>B</i>&nbsp;fino» hasta que el polímetro marque 5,00&nbsp;V.</p>
-<p>Prueba con otras tensiones y compara lo que marcan la fuente y el polímetro. «Fuente&nbsp;B en mA» enseña la intensidad: es casi nula, porque la resistencia del polímetro es muy grande.</p>
-</div>
-<div class="pp pp1 pp2">
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-</div>
-<table class="pp pp1"><tr><th>Generador (Hz)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>100</td><td></td><td></td></tr><tr><td>500</td><td></td><td></td></tr><tr><td>10<sup>3</sup></td><td></td><td></td></tr><tr><td>5·10<sup>3</sup></td><td></td><td></td></tr><tr><td>10<sup>4</sup></td><td></td><td></td></tr></table>
+<p class="pp pp1">Pon en el generador 50, 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> y 10<sup>4</sup>&nbsp;Hz, con «<i>f</i>&nbsp;÷&nbsp;10», «<i>f</i>&nbsp;×&nbsp;10» y «Frecuencia».</p>
+<p class="pp pp1">Cada vez, elige la escala de tiempo en la que un periodo ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta sus divisiones y multiplícalas por lo que vale cada una: es <i>T</i>. Calcula <i>f</i> con su error y compárala con la del generador.</p>
+<p class="pp pp2">Con 100&nbsp;Hz, mide en cuatro casos: con «Amplitud» al máximo, en el centro, en el centro con un botón «−20&nbsp;dB» pulsado y al máximo con los dos.</p>
+<p class="pp pp2">Cada vez, elige la escala de tensión en la que la onda ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta las divisiones entre el mínimo y el máximo y multiplícalas por lo que vale cada una: es <i>V</i><sub>PP</sub>. Calcula <i>V</i><sub>P</sub> y <i>V</i><sub>ef</sub>, con sus errores, y compara <i>V</i><sub>ef</sub> con la del polímetro.</p>
+<p class="pp pp3">Antes de conectar algo a una fuente hay que bajar su tensión al mínimo. Pulsa «Apagar salidas», baja «<i>B</i>&nbsp;grueso», pulsa «Encender salidas», sube «<i>B</i>&nbsp;grueso» hasta cerca de 5&nbsp;V y ajusta «<i>B</i>&nbsp;fino» hasta que el polímetro marque 5,00&nbsp;V.</p>
+<p class="pp pp3">Prueba otras tensiones y compara la fuente con el polímetro. «Fuente&nbsp;<i>B</i> en mA» enseña la intensidad, casi nula porque el polímetro tiene mucha resistencia.</p>
+<h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<h2 class="pp pp2">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th>Generador (Hz)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10<sup>4</sup></td><td></td><td></td></tr></table>
 <table class="pp pp2"><tr><th>Generador</th><th><i>V</i><sub>PP</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>P</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>Máximo</td><td></td><td></td><td></td></tr><tr><td>Centro</td><td></td><td></td><td></td></tr><tr><td>Centro, un botón</td><td></td><td></td><td></td></tr><tr><td>Máximo, los dos</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<div class="pp pp1">
-<p><b>Periodo.</b> Se lee en la pantalla del osciloscopio. La línea central tiene cinco marcas en cada división, así que el error de la lectura es 0,2 divisiones multiplicado por lo que vale cada una. Con 2&nbsp;ms por división, por ejemplo, es 0,4&nbsp;ms.</p>
-<p><b>Frecuencia del generador.</b> Su error es una unidad de la última cifra de su pantalla.</p>
-</div>
-<div class="pp pp2">
-<p><b>Tensión de pico a pico.</b> Se lee en la pantalla del osciloscopio. La línea vertical del centro tiene cinco marcas en cada división, así que el error de la lectura es 0,2 divisiones multiplicado por lo que vale cada una. Con 5&nbsp;V por división, por ejemplo, es 1&nbsp;V.</p>
-<p><b>Tensión eficaz.</b> La que marca el polímetro tiene un error de una unidad de su última cifra. Toca el botón «V» para acercarte a él y girar su selector: elige siempre la escala más pequeña en la que quepa la lectura.</p>
-</div>
-<p class="pp pp1 pp2">Los dos mandos del osciloscopio llevan un ajuste fino, el de la tapa roja. Tiene que estar en CAL, como en el montaje: si no, la escala no vale lo que indica el mando, y en el deslizador aparece delante el signo &gt;.</p>
-<div class="pp pp3">
-<p><b>Tensión de la fuente.</b> El error de su pantalla es una unidad de la última cifra: 0,1&nbsp;V.</p>
-<p><b>Tensión en el polímetro.</b> Su error también es una unidad de la última cifra: en la escala de 20&nbsp;V, 0,01&nbsp;V.</p>
-</div>
+<p class="pp pp1">El error de la lectura en la pantalla es 0,2 divisiones por lo que vale cada una. El del generador, una unidad de la última cifra.</p>
+<p class="pp pp2">El error de la lectura en la pantalla es 0,2 divisiones por lo que vale cada una. El del polímetro, una unidad de la última cifra: usa la escala más pequeña en la que quepa la medida (botón «V»).</p>
+<p class="pp pp3">El error es una unidad de la última cifra: 0,1&nbsp;V en la fuente y 0,01&nbsp;V en el polímetro, en la escala de 20&nbsp;V.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato, donde no haya teclas ni mandos, para verlo de cerca. Responden todas las teclas y todos los mandos, también los que en esta práctica no hacen falta. Todos los mandos se manejan también en los propios aparatos: se giran arrastrándolos o tocando un número de su escala, y las teclas se pulsan.</p>
-<p>Con la tecla AT/NORM sin pulsar, el osciloscopio deja quieta la onda por sí solo. Si se pulsa, hay que girar NIVEL hasta que aparezca, quieta.</p>
-<p>La ayuda se pone y se quita con el botón naranja, «Mostrar ayuda». Marca el mando, la tecla o el conector que se señala y dice qué papel tiene en la práctica. El mando sigue funcionando, así que se ve su efecto a la vez.</p>
-<p class="note">Gemelo de la práctica: base de tiempos, sensibilidad, atenuadores y polímetro, cada uno con su tolerancia · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>Con «Mostrar ayuda», señala un mando y verás para qué sirve.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To learn how to use the basic equipment of the laboratory: an oscilloscope, a function generator, a direct voltage source and a multimeter. The period and the voltage of an alternating signal are measured with the oscilloscope, and compared with what the generator and the multimeter show.</p>
+<p>To learn how to use an oscilloscope, a function generator, a direct voltage source and a multimeter.</p>
 <h2>Theory</h2>
-<p class="pp pp1 pp2">The generator gives a sinusoidal alternating voltage and the oscilloscope draws it: horizontally, the time; vertically, the voltage. Each square of the screen is one division, and it is worth what its knob says: TIEMPO/DIV (time/div) horizontally and VOLTIOS/DIV (volts/div) vertically.</p>
-<div class="pp pp1">
-<p>The period <i>T</i> is the time the signal takes to repeat itself. It is used to work out the frequency <i>f</i>:</p>
-<div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div>
-</div>
-<div class="pp pp2">
-<p>The peak-to-peak voltage <i>V</i><sub>PP</sub> is the one between the minimum and the maximum of the wave. The peak voltage <i>V</i><sub>P</sub>, from the centre to the maximum, is half of it:</p>
-<div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P equals V sub P P over two"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div>
-<p>The rms voltage <i>V</i><sub>ef</sub> is the one a multimeter measures in alternating current. If the signal is sinusoidal, it satisfies</p>
-<div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P equals square root of two times V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div>
-</div>
-<div class="pp pp3">
-<p>The source has three independent direct voltage outputs. Those at the sides, <i>A</i> and <i>B</i>, are controlled from 0 to 20&nbsp;V with two knobs, a coarse one and a fine one. The central one is fixed, at about 5&nbsp;V.</p>
-<p>Its screen shows the voltage of <i>A</i>, on the left, and that of <i>B</i>, on the right. The button on each side switches from the voltage, in volts, to the current, in milliamperes.</p>
-</div>
+<p class="pp pp1">The oscilloscope draws the voltage against time. Horizontally, each division is worth what the TIEMPO/DIV knob indicates. The period <i>T</i> gives the frequency:</p>
+<div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div></div>
+<p class="pp pp2">Vertically, each division of the screen is worth what the VOLTIOS/DIV knob indicates. The peak voltage, <i>V</i><sub>P</sub>, is half the peak-to-peak one, <i>V</i><sub>PP</sub>, and what a multimeter measures in alternating current is the rms voltage, <i>V</i><sub>ef</sub>:</p>
+<div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P equals V sub P P over two"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
+<div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P equals square root of two times V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
+<p class="pp pp3">The source has two outputs that can be set from 0 to 20&nbsp;V, <i>A</i> and <i>B</i>, each with a coarse knob and a fine one, and a fixed one of about 5&nbsp;V. Its screen shows the voltage of <i>A</i> on the left and that of <i>B</i> on the right.</p>
 <h2>What to do</h2>
-<div class="pp pp1">
-<p>The setup is already made and switched on: the output of the generator, at 50&nbsp;Hz, is connected to channel I of the oscilloscope and to the multimeter. To find out what a control is and what it is for, press the orange button, «Show help», and point at it (on a phone, tap it).</p>
-<p><b>Part I: frequency.</b> With the slider of the time per division (at the start, «5&nbsp;ms/div»), choose the scale on which one period takes up as much of the screen as possible without leaving it. Double-click on the screen, or press «Enlarge screen», and, with «Position ↔», take a point where the wave crosses the central line to a vertical line of the grid. Count the divisions until the wave repeats itself and multiply them by what each one is worth.</p>
-<p>Repeat the measurement with 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> and 10<sup>4</sup>&nbsp;Hz. Each time «<i>f</i>&nbsp;÷&nbsp;10» and «<i>f</i>&nbsp;×&nbsp;10» are pressed, the frequency is divided or multiplied by 10; «Frequency» adjusts it. The screen of the generator shows its value.</p>
-<p><b>Result.</b> Work out each frequency with its error and compare it with the one shown by the generator.</p>
-</div>
-<div class="pp pp2">
-<p>The setup is the same. The generator now gives 100&nbsp;Hz, with «Amplitude» at its maximum.</p>
-<p><b>Part II: voltage.</b> With the slider of the volts per division, choose the scale on which the wave takes up as much of the screen as possible without leaving it. Double-click on the screen, or press «Enlarge screen». With «Position ↕», take the minima to a horizontal line of the grid and, with «Position ↔», a maximum to the central vertical line, which has finer marks. Count the divisions between the minimum and the maximum and multiply them by what each one is worth.</p>
-<p>Repeat the measurement with «Amplitude» at the centre; with «Amplitude» at the centre and one «−20&nbsp;dB» button pressed, which divides the signal by 10; and with «Amplitude» at its maximum and both buttons pressed.</p>
-<p><b>Result.</b> Work out <i>V</i><sub>P</sub> and <i>V</i><sub>ef</sub> with their errors and compare <i>V</i><sub>ef</sub> with what the multimeter reads in each case.</p>
-</div>
-<div class="pp pp3">
-<p>The multimeter is now connected to output <i>B</i> of the source and measures direct voltage. This part has no table: it is for learning how to use the source.</p>
-<p><b>Part III: source.</b> Before connecting a circuit to a source, its voltage has to be lowered to the minimum, and then it is raised to the one needed. Press «Switch off outputs», lower «<i>B</i>&nbsp;coarse» to the minimum and press «Switch on outputs». Raise «<i>B</i>&nbsp;coarse» until it is close to 5&nbsp;V and adjust with «<i>B</i>&nbsp;fine» until the multimeter reads 5.00&nbsp;V.</p>
-<p>Try other voltages and compare what the source and the multimeter read. «Source&nbsp;B in mA» shows the current: it is almost zero, because the resistance of the multimeter is very large.</p>
-</div>
-<div class="pp pp1 pp2">
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-</div>
-<table class="pp pp1"><tr><th>Generator (Hz)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>100</td><td></td><td></td></tr><tr><td>500</td><td></td><td></td></tr><tr><td>10<sup>3</sup></td><td></td><td></td></tr><tr><td>5·10<sup>3</sup></td><td></td><td></td></tr><tr><td>10<sup>4</sup></td><td></td><td></td></tr></table>
+<p class="pp pp1">Set the generator to 50, 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> and 10<sup>4</sup>&nbsp;Hz, with “<i>f</i>&nbsp;÷&nbsp;10”, “<i>f</i>&nbsp;×&nbsp;10” and “Frequency”.</p>
+<p class="pp pp1">Each time, choose the time scale in which one period takes up as much of the screen as possible (“Enlarge screen”). Count its divisions and multiply them by what each one is worth: that is <i>T</i>. Work out <i>f</i> with its error and compare it with that of the generator.</p>
+<p class="pp pp2">With 100&nbsp;Hz, measure in four cases: with “Amplitude” at its maximum, at the centre, at the centre with one “−20&nbsp;dB” button pressed and at its maximum with both.</p>
+<p class="pp pp2">Each time, choose the voltage scale in which the wave takes up as much of the screen as possible (“Enlarge screen”). Count the divisions between the minimum and the maximum and multiply them by what each one is worth: that is <i>V</i><sub>PP</sub>. Work out <i>V</i><sub>P</sub> and <i>V</i><sub>ef</sub>, with their errors, and compare <i>V</i><sub>ef</sub> with that of the multimeter.</p>
+<p class="pp pp3">Before connecting anything to a source, its voltage must be turned down to the minimum. Press “Switch off outputs”, turn down “<i>B</i>&nbsp;coarse”, press “Switch on outputs”, turn up “<i>B</i>&nbsp;coarse” to nearly 5&nbsp;V and adjust “<i>B</i>&nbsp;fine” until the multimeter shows 5.00&nbsp;V.</p>
+<p class="pp pp3">Try other voltages and compare the source with the multimeter. “Source&nbsp;<i>B</i> in mA” shows the current, almost zero because the multimeter has a large resistance.</p>
+<h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
+<h2 class="pp pp2">Table <small class="rw">(fill in using Word)</small></h2>
+<table class="pp pp1"><tr><th>Generator (Hz)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10<sup>4</sup></td><td></td><td></td></tr></table>
 <table class="pp pp2"><tr><th>Generator</th><th><i>V</i><sub>PP</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>P</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>Maximum</td><td></td><td></td><td></td></tr><tr><td>Centre</td><td></td><td></td><td></td></tr><tr><td>Centre, one button</td><td></td><td></td><td></td></tr><tr><td>Maximum, both</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<div class="pp pp1">
-<p><b>Period.</b> It is read on the screen of the oscilloscope. The central line has five marks in each division, so the error of the reading is 0.2 divisions multiplied by what each one is worth. With 2&nbsp;ms per division, for example, it is 0.4&nbsp;ms.</p>
-<p><b>Frequency of the generator.</b> Its error is one unit of the last digit of its screen.</p>
-</div>
-<div class="pp pp2">
-<p><b>Peak-to-peak voltage.</b> It is read on the screen of the oscilloscope. The central vertical line has five marks in each division, so the error of the reading is 0.2 divisions multiplied by what each one is worth. With 5&nbsp;V per division, for example, it is 1&nbsp;V.</p>
-<p><b>Rms voltage.</b> The one read on the multimeter has an error of one unit of its last digit. Tap the «V» button to move closer to it and turn its selector: always choose the smallest scale that can hold the reading.</p>
-</div>
-<p class="pp pp1 pp2">The two knobs of the oscilloscope have a fine adjustment, the one with the red cap. It has to be on CAL, as in the setup: if not, the scale is not worth what the knob says, and the sign &gt; appears in front in the slider.</p>
-<div class="pp pp3">
-<p><b>Voltage of the source.</b> The error of its screen is one unit of the last digit: 0.1&nbsp;V.</p>
-<p><b>Voltage on the multimeter.</b> Its error is also one unit of the last digit: on the 20&nbsp;V scale, 0.01&nbsp;V.</p>
-</div>
+<p class="pp pp1">The error of the reading on the screen is 0.2 divisions times what each one is worth. That of the generator, one unit of the last digit.</p>
+<p class="pp pp2">The error of the reading on the screen is 0.2 divisions times what each one is worth. That of the multimeter, one unit of the last digit: use the lowest scale that fits the measurement (“V” button).</p>
+<p class="pp pp3">The error is one unit of the last digit: 0.1&nbsp;V on the source and 0.01&nbsp;V on the multimeter, on the 20&nbsp;V scale.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also those that are not needed in this experiment. All the controls can also be used on the instruments themselves: the knobs are turned by dragging them or by tapping a number on their scale, and the keys are pressed.</p>
-<p>With the AT/NORM key not pressed, the oscilloscope keeps the wave still by itself. If it is pressed, NIVEL (level) has to be turned until the wave appears, still.</p>
-<p>The help is turned on and off with the orange button, «Show help». It marks the knob, key or connector pointed at and says what it is for in the experiment. The control keeps working, so its effect is seen at the same time.</p>
-<p class="note">Twin of the experiment: time base, sensitivity, attenuators and multimeter, each with its own tolerance · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>With “Show help”, point at a control and you will see what it is for.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

@@ -227,60 +227,50 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir la tensión Hall en una hoja de cinc, primero en función de la corriente que la recorre y después en función del campo magnético, y obtener el coeficiente de Hall del cinc.</p>
+<p>Medir la tensión Hall en una hoja de cinc y obtener el coeficiente de Hall del cinc.</p>
 <h2>Fundamento</h2>
-<p>Una corriente <i>I</i> recorre una banda metálica de espesor <i>d</i>, colocada perpendicularmente a un campo magnético <b><i>B</i></b>. Sobre cada portador de carga <i>q</i> y velocidad <b><i>v</i></b> actúa la fuerza de Lorentz</p>
-<div class="eq" data-tex="\vec F=q\left(\vec v\times\vec B\right)" aria-label="vector F igual a q por, abre paréntesis, vector v por vector B, cierra paréntesis"><b><i>F</i></b> = <i>q</i>(<b><i>v</i></b> × <b><i>B</i></b>)</div>
-<p>que lo empuja hacia uno de los bordes de la banda. La carga acumulada crea entre los dos bordes una diferencia de potencial, la tensión Hall:</p>
+<p>Una corriente <i>I</i> recorre una hoja de espesor <i>d</i>, perpendicular a un campo magnético <i>B</i>. El campo empuja los portadores de carga hacia un borde y entre los dos bordes aparece la tensión Hall:</p>
 <div class="eq" data-tex="U_H=\frac{R_H\,B\,I}{d}" aria-label="U sub H igual a R sub H por B por I entre d"><i>U</i><sub>H</sub> = <i>R</i><sub>H</sub> <i>B I</i> / <i>d</i></div>
-<p>donde <i>R</i><sub>H</sub> es el coeficiente de Hall del metal. Su signo es el de los portadores de carga: negativo si son electrones (efecto Hall normal) y positivo si son huecos (efecto Hall anómalo).</p>
+<p>donde <i>R</i><sub>H</sub> es el coeficiente de Hall, negativo si los portadores son electrones y positivo si son huecos.</p>
 <h2>Qué hacer</h2>
-<p>El montaje ya está hecho y encendido. Su esquema está en la hoja de papel, y se lee de cerca con «Ver el esquema». La fuente grande da la corriente <i>I</i> de la placa, que se lee en el polímetro naranja. La otra fuente da la corriente de las dos bobinas, que crean el campo <i>B</i> en el entrehierro; lo mide el teslámetro, con su sonda junto a la hoja de cinc.</p>
-<p>Entre los bordes de la hoja solo hay unos microvoltios. El amplificador los multiplica por 10<sup>5</sup>, y el polímetro azul marca la tensión <i>U</i> a su salida.</p>
-<p><b>Antes de medir.</b> Los contactos de los dos bordes no están exactamente uno enfrente del otro. Por eso, aunque no haya campo, queda entre ellos una tensión proporcional a <i>I</i>, que se anula con el potenciómetro de la placa. Pulsa «Quitar campo» y, con la placa a 10&nbsp;A, mueve «Compensación» hasta que <i>U</i> sea cero. Pulsa después «Poner campo».</p>
-<p><b><i>U</i><sub>H</sub> frente a <i>I</i>.</b> Ajusta «Corriente bobinas» para que <i>B</i> esté cerca de 0,25&nbsp;T y anota su valor. Cambia «Corriente placa» y anota <i>I</i> y <i>U</i> en diez medidas, de 1&nbsp;A a 10&nbsp;A.</p>
-<p><b><i>U</i><sub>H</sub> frente a <i>B</i>.</b> Deja la placa a 10&nbsp;A. Cambia «Corriente bobinas» y anota <i>B</i> y <i>U</i> en diez medidas, hasta el campo más alto.</p>
-<p><b>Resultado.</b> Calcula <i>U</i><sub>H</sub>&nbsp;=&nbsp;<i>U</i>/10<sup>5</sup> en cada medida. Representa <i>U</i><sub>H</sub> frente a <i>I</i> y <i>U</i><sub>H</sub> frente a <i>B</i>, ajusta una recta a cada serie y obtén de cada una el coeficiente <i>R</i><sub>H</sub> del cinc.</p>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>1,00</td><td></td><td></td></tr><tr><td>2,00</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10,00</td><td></td><td></td></tr></table>
-<table><tr><th><i>B</i> ± <i>ε</i> (T)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>0,030</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>0,350</td><td></td><td></td></tr></table>
+<p>El circuito está en la hoja de la mesa («Ver el esquema»). El polímetro naranja mide <i>I</i>; el teslámetro, <i>B</i>, y el polímetro azul, <i>U</i>, que es la tensión Hall amplificada 10<sup>5</sup> veces.</p>
+<p><b>Compensación.</b> Pulsa «Quitar campo» y, con la placa a 10&nbsp;A, mueve «Compensación» hasta que <i>U</i>&nbsp;=&nbsp;0. Pulsa «Poner campo».</p>
+<p><b><i>U</i><sub>H</sub> frente a <i>I</i>.</b> Con «Corriente bobinas», pon <i>B</i> cerca de 0,25&nbsp;T. Con «Corriente placa», lleva <i>I</i> de 1 a 10&nbsp;A y anota <i>I</i> y <i>U</i> en diez medidas.</p>
+<p><b><i>U</i><sub>H</sub> frente a <i>B</i>.</b> Con la placa a 10&nbsp;A, sube «Corriente bobinas» y anota <i>B</i> y <i>U</i> en diez medidas.</p>
+<p><b>Resultado.</b> Calcula <i>U</i><sub>H</sub>&nbsp;=&nbsp;<i>U</i>/10<sup>5</sup>. Representa <i>U</i><sub>H</sub> frente a <i>I</i> y frente a <i>B</i>, ajusta una recta en cada caso y obtén <i>R</i><sub>H</sub> con su error.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>1,00</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10,00</td><td></td><td></td></tr></table>
+<table><tr><th><i>B</i> ± <i>ε</i> (T)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>I</i> se lee en el polímetro naranja, en el alcance de 10&nbsp;A: su error es una unidad de la última cifra, 0,01&nbsp;A.</p>
-<p><i>B</i> se lee en el teslámetro, en militeslas. Su error es una unidad de la última cifra: 0,1&nbsp;mT hasta 200&nbsp;mT y 1&nbsp;mT por encima.</p>
-<p><i>U</i> se lee en el polímetro azul, en el alcance de 2&nbsp;V. Con tanta amplificación, la última cifra no se queda quieta: anota el valor central y toma como error lo que se aparta de él. El error de <i>U</i><sub>H</sub> es 10<sup>5</sup> veces menor.</p>
-<p>El espesor de la hoja es <i>d</i>&nbsp;=&nbsp;25&nbsp;µm. Por el polímetro naranja no deben pasar más de 10&nbsp;A.</p>
-<p>El cable rojo de la entrada del amplificador va al borde de arriba de la hoja, y el azul, al de abajo: si <i>U</i> es positiva, el borde de arriba está a mayor potencial.</p>
+<p><i>d</i>&nbsp;=&nbsp;25&nbsp;µm.</p>
+<p>El error de <i>I</i> y el de <i>B</i> son una unidad de la última cifra: 0,01&nbsp;A, y 0,1&nbsp;mT (1&nbsp;mT por encima de 200&nbsp;mT).</p>
+<p><i>U</i> no se queda quieta: anota el valor central y toma como error lo que se aparta de él.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato, donde no haya teclas ni mandos, para verlo de cerca, y sobre la placa para ver el entrehierro. Responden todas las teclas y todos los mandos, también el interruptor de red que las fuentes y el amplificador llevan detrás. Los mandos de las fuentes y del amplificador, el potenciómetro de la placa y los selectores de los polímetros se giran arrastrándolos o tocando un número de su escala. Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué papel tiene en la práctica. El altavoz quita o pone el sonido. El botón naranja enseña el sentido de la corriente, el campo <b><i>B</i></b> que cruza la hoja y la carga acumulada en sus bordes.</p>
-<p class="note">Gemelo de la práctica: tensión Hall del cinc, con la tensión que queda por la posición de los contactos, el campo remanente del hierro y el ruido del amplificador · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the Hall voltage in a sheet of zinc, first as a function of the current through it and then as a function of the magnetic field, and to obtain the Hall coefficient of zinc.</p>
+<p>To measure the Hall voltage in a zinc foil and to obtain the Hall coefficient of zinc.</p>
 <h2>Theory</h2>
-<p>A current <i>I</i> flows along a metal strip of thickness <i>d</i>, placed perpendicular to a magnetic field <b><i>B</i></b>. Each charge carrier <i>q</i> with velocity <b><i>v</i></b> is acted on by the Lorentz force</p>
-<div class="eq" data-tex="\vec F=q\left(\vec v\times\vec B\right)" aria-label="vector F equals q times, open bracket, vector v times vector B, close bracket"><b><i>F</i></b> = <i>q</i>(<b><i>v</i></b> × <b><i>B</i></b>)</div>
-<p>which pushes it towards one of the edges of the strip. The charge that builds up creates between the two edges a potential difference, the Hall voltage:</p>
+<p>A current <i>I</i> flows along a foil of thickness <i>d</i>, perpendicular to a magnetic field <i>B</i>. The field pushes the charge carriers towards one edge, and the Hall voltage appears between the two edges:</p>
 <div class="eq" data-tex="U_H=\frac{R_H\,B\,I}{d}" aria-label="U sub H equals R sub H times B times I over d"><i>U</i><sub>H</sub> = <i>R</i><sub>H</sub> <i>B I</i> / <i>d</i></div>
-<p>where <i>R</i><sub>H</sub> is the Hall coefficient of the metal. Its sign is that of the charge carriers: negative if they are electrons (normal Hall effect) and positive if they are holes (anomalous Hall effect).</p>
+<p>where <i>R</i><sub>H</sub> is the Hall coefficient, negative if the carriers are electrons and positive if they are holes.</p>
 <h2>What to do</h2>
-<p>The setup is already made and switched on. Its diagram is on the sheet of paper, and it is read close up with «See the diagram». The large source gives the current <i>I</i> of the plate, which is read on the orange multimeter. The other source gives the current of the two coils, which create the field <i>B</i> in the air gap; it is measured by the teslameter, with its probe next to the zinc sheet.</p>
-<p>Between the edges of the sheet there are only a few microvolts. The amplifier multiplies them by 10<sup>5</sup>, and the blue multimeter shows the voltage <i>U</i> at its output.</p>
-<p><b>Before measuring.</b> The contacts of the two edges are not exactly opposite each other. That is why, even with no field, there is a voltage between them proportional to <i>I</i>, which is cancelled with the potentiometer of the plate. Press «Remove field» and, with the plate at 10&nbsp;A, move «Compensation» until <i>U</i> is zero. Then press «Apply field».</p>
-<p><b><i>U</i><sub>H</sub> against <i>I</i>.</b> Adjust «Coil current» so that <i>B</i> is close to 0.25&nbsp;T and write down its value. Change «Plate current» and write down <i>I</i> and <i>U</i> in ten measurements, from 1&nbsp;A to 10&nbsp;A.</p>
-<p><b><i>U</i><sub>H</sub> against <i>B</i>.</b> Leave the plate at 10&nbsp;A. Change «Coil current» and write down <i>B</i> and <i>U</i> in ten measurements, up to the highest field.</p>
-<p><b>Result.</b> Work out <i>U</i><sub>H</sub>&nbsp;=&nbsp;<i>U</i>/10<sup>5</sup> in each measurement. Plot <i>U</i><sub>H</sub> against <i>I</i> and <i>U</i><sub>H</sub> against <i>B</i>, fit a straight line to each series and obtain from each one the coefficient <i>R</i><sub>H</sub> of zinc.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>1.00</td><td></td><td></td></tr><tr><td>2.00</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10.00</td><td></td><td></td></tr></table>
-<table><tr><th><i>B</i> ± <i>ε</i> (T)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>0.030</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>0.350</td><td></td><td></td></tr></table>
+<p>The circuit is on the sheet on the table (“See the diagram”). The orange multimeter measures <i>I</i>, the teslameter measures <i>B</i> and the blue multimeter measures <i>U</i>, which is the Hall voltage amplified 10<sup>5</sup> times.</p>
+<p><b>Compensation.</b> Press “Remove field” and, with the plate at 10&nbsp;A, move “Compensation” until <i>U</i>&nbsp;=&nbsp;0. Press “Apply field”.</p>
+<p><b><i>U</i><sub>H</sub> against <i>I</i>.</b> With “Coil current”, set <i>B</i> to nearly 0.25&nbsp;T. With “Plate current”, take <i>I</i> from 1 to 10&nbsp;A and write down <i>I</i> and <i>U</i> in ten measurements.</p>
+<p><b><i>U</i><sub>H</sub> against <i>B</i>.</b> With the plate at 10&nbsp;A, turn up “Coil current” and write down <i>B</i> and <i>U</i> in ten measurements.</p>
+<p><b>Result.</b> Work out <i>U</i><sub>H</sub>&nbsp;=&nbsp;<i>U</i>/10<sup>5</sup>. Plot <i>U</i><sub>H</sub> against <i>I</i> and against <i>B</i>, fit a straight line in each case and obtain <i>R</i><sub>H</sub> with its error.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>I</i> ± <i>ε</i> (A)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>1.00</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10.00</td><td></td><td></td></tr></table>
+<table><tr><th><i>B</i> ± <i>ε</i> (T)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>U</i><sub>H</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>I</i> is read on the orange multimeter, on the 10&nbsp;A range: its error is one unit of the last digit, 0.01&nbsp;A.</p>
-<p><i>B</i> is read on the teslameter, in milliteslas. Its error is one unit of the last digit: 0.1&nbsp;mT up to 200&nbsp;mT and 1&nbsp;mT above that.</p>
-<p><i>U</i> is read on the blue multimeter, on the 2&nbsp;V range. With so much amplification, the last digit does not stay still: write down the central value and take as the error how far it moves away from it. The error of <i>U</i><sub>H</sub> is 10<sup>5</sup> times smaller.</p>
-<p>The thickness of the sheet is <i>d</i>&nbsp;=&nbsp;25&nbsp;µm. No more than 10&nbsp;A should go through the orange multimeter.</p>
-<p>The red wire of the input of the amplifier goes to the top edge of the sheet, and the blue one, to the bottom one: if <i>U</i> is positive, the top edge is at a higher potential.</p>
+<p><i>d</i>&nbsp;=&nbsp;25&nbsp;µm.</p>
+<p>The error of <i>I</i> and that of <i>B</i> are one unit of the last digit: 0.01&nbsp;A, and 0.1&nbsp;mT (1&nbsp;mT above 200&nbsp;mT).</p>
+<p><i>U</i> does not stay still: write down the central value and take as its error how far it moves from it.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up, and on the plate to see the air gap. All the keys and all the knobs respond, also the mains switch at the back of the sources and of the amplifier. The knobs of the sources and of the amplifier, the potentiometer of the plate and the selectors of the multimeters are turned by dragging them or by tapping a number on their scale. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows the direction of the current, the field <b><i>B</i></b> that goes through the sheet and the charge that builds up at its edges.</p>
-<p class="note">Twin of the experiment: Hall voltage of zinc, with the voltage left by the position of the contacts, the remanent field of the iron and the noise of the amplifier · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

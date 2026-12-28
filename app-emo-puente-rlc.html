@@ -233,122 +233,76 @@ html.dk .oye{background:#161d25;border-color:#27313c;color:#c4ced8}html.dk .oye 
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir resistencias, capacidades y autoinducciones desconocidas con un puente de Wheatstone de corriente alterna, comparándolas con otras conocidas.</p>
+<p class="pp pp1">Medir resistencias desconocidas con un puente de Wheatstone de corriente alterna, comparándolas con una conocida.</p>
+<p class="pp pp2">Medir capacidades desconocidas con un puente de Wheatstone de corriente alterna, comparándolas con una conocida.</p>
+<p class="pp pp3">Medir autoinducciones desconocidas con un puente de Wheatstone de corriente alterna, comparándolas con una conocida.</p>
 <h2>Fundamento</h2>
-<p>Un puente de medida compara un componente desconocido con otro conocido. No da directamente su valor, sino cuántas veces es mayor uno que el otro.</p>
-<p>Un generador de corriente alterna alimenta dos ramas en paralelo. Una es un hilo uniforme de longitud <i>l</i>, que el cursor divide en dos tramos, de resistencias <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>. La otra son dos impedancias en serie: la desconocida, <i>Z</i><sub>3</sub>, y la conocida, <i>Z</i><sub>4</sub>. Los auriculares unen el cursor con el punto en que se juntan las dos impedancias.</p>
-<p>Cuando por los auriculares no pasa corriente, el puente está equilibrado y se cumple</p>
+<p>El cursor divide un hilo de longitud <i>l</i> en dos tramos, <i>x</i> y <i>l</i>&nbsp;−&nbsp;<i>x</i>, de resistencias <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>. Cuando por los auriculares no pasa corriente, el puente está equilibrado:</p>
 <div class="eq" data-tex="\dfrac{R_1}{R_2}=\dfrac{Z_3}{Z_4}" aria-label="R sub 1 partido por R sub 2 igual a Z sub 3 partido por Z sub 4"><i>R</i><sub>1</sub>/<i>R</i><sub>2</sub> = <i>Z</i><sub>3</sub>/<i>Z</i><sub>4</sub></div>
-<p>La resistencia de cada tramo de hilo es proporcional a su longitud. Si <i>x</i> es la posición del cursor en el equilibrio, los dos tramos miden <i>x</i> y <i>l</i>&nbsp;−&nbsp;<i>x</i>.</p>
-<div class="pp pp1">
-<p>Con dos resistencias, la desconocida <i>R</i><sub>x</sub> y la conocida <i>R</i>:</p>
-<div class="eq" data-tex="R_x=R\,\dfrac{x}{l-x}" aria-label="R sub x igual a R por x partido por l menos x"><i>R</i><sub>x</sub> = <i>R</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div>
-</div>
-<div class="pp pp2">
-<p>La impedancia de un condensador es inversamente proporcional a su capacidad. Con dos condensadores, el desconocido <i>C</i><sub>x</sub> y el conocido <i>C</i>:</p>
-<div class="eq" data-tex="C_x=C\,\dfrac{l-x}{x}" aria-label="C sub x igual a C por l menos x partido por x"><i>C</i><sub>x</sub> = <i>C</i> (<i>l</i> − <i>x</i>)/<i>x</i></div>
-</div>
-<div class="pp pp3">
-<p>La impedancia de una bobina es proporcional a su autoinducción si su resistencia es despreciable. Con dos bobinas, la desconocida <i>L</i><sub>x</sub> y la conocida <i>L</i>:</p>
-<div class="eq" data-tex="L_x=L\,\dfrac{x}{l-x}" aria-label="L sub x igual a L por x partido por l menos x"><i>L</i><sub>x</sub> = <i>L</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div>
-</div>
+<p>donde <i>Z</i><sub>3</sub> es la impedancia desconocida y <i>Z</i><sub>4</sub>, la conocida. De ahí sale</p>
+<div class="pp pp1"><div class="eq" data-tex="R_x=R\,\dfrac{x}{l-x}" aria-label="R sub x igual a R por x partido por l menos x"><i>R</i><sub>x</sub> = <i>R</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div></div>
+<div class="pp pp2"><div class="eq" data-tex="C_x=C\,\dfrac{l-x}{x}" aria-label="C sub x igual a C por l menos x partido por x"><i>C</i><sub>x</sub> = <i>C</i> (<i>l</i> − <i>x</i>)/<i>x</i></div></div>
+<div class="pp pp3"><div class="eq" data-tex="L_x=L\,\dfrac{x}{l-x}" aria-label="L sub x igual a L por x partido por l menos x"><i>L</i><sub>x</sub> = <i>L</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div></div>
 <h2>Qué hacer</h2>
-<p>El montaje ya está hecho y encendido. Su esquema está en la hoja de la mesa, y se lee de cerca con «Ver el esquema». El generador da una onda senoidal de 4&nbsp;V y 2&nbsp;kHz, y ese es el tono que se oye en los auriculares.</p>
-<div class="pp pp1">
-<p><b>Parte I: resistencias.</b> En la caja de conexiones, la resistencia de la etiqueta blanca es la desconocida, y la de la etiqueta negra, la conocida. Las bobinas azules y los condensadores que hay en la mesa se usan en las otras dos partes.</p>
-<p>Desliza el cursor por el hilo, arrastrándolo o con «Cursor». El tono se debilita al acercarse al equilibrio. Ve despacio hasta que deje de oírse y anota esa posición, <i>x</i><sub>1</sub>; sigue en el mismo sentido hasta que vuelva a oírse y anota <i>x</i><sub>2</sub>. El equilibrio está en el punto medio, <i>x</i>.</p>
-<p>Pulsa «<i>R</i><sub>x</sub>&nbsp;2» y «<i>R</i><sub>x</sub>&nbsp;3» para cambiar la resistencia desconocida y repite la medida.</p>
-<p><b>Resultado.</b> Calcula cada <i>R</i><sub>x</sub> con su error y compárala con el valor que indican sus bandas de colores.</p>
-</div>
-<div class="pp pp2">
-<p><b>Parte II: capacidades.</b> En la caja de conexiones, el condensador de la etiqueta blanca es el desconocido, y el de la etiqueta negra, el conocido.</p>
-<p>Desliza el cursor por el hilo, arrastrándolo o con «Cursor». Anota la posición en la que el tono deja de oírse, <i>x</i><sub>1</sub>, y aquella en la que vuelve a oírse, <i>x</i><sub>2</sub>. El equilibrio está en el punto medio, <i>x</i>. Por estos condensadores pasa muy poca corriente: el tono es más débil que con las resistencias y el intervalo en silencio, más ancho.</p>
-<p>Pulsa «<i>C</i><sub>x</sub>&nbsp;2» y «<i>C</i><sub>x</sub>&nbsp;3» para cambiar el condensador desconocido y repite la medida.</p>
-<p><b>Resultado.</b> Calcula cada <i>C</i><sub>x</sub> con su error y compárala con el valor que lleva impreso el condensador.</p>
-</div>
-<div class="pp pp3">
-<p><b>Parte III: autoinducciones.</b> La bobina de 15&nbsp;mH es la conocida. La desconocida es la que está conectada con los otros dos cables negros.</p>
-<p>Desliza el cursor por el hilo, arrastrándolo o con «Cursor». Las bobinas también tienen resistencia, y por eso el puente no llega a equilibrarse del todo: el tono pasa por un mínimo, pero puede que no desaparezca. Anota una posición a cada lado del mínimo en las que el tono se oiga igual de fuerte, <i>x</i><sub>1</sub> y <i>x</i><sub>2</sub>, lo más juntas que puedas. El mínimo está en el punto medio, <i>x</i>.</p>
-<p>Pulsa «<i>L</i><sub>x</sub>&nbsp;2» y «<i>L</i><sub>x</sub>&nbsp;3» para cambiar la bobina desconocida y repite la medida.</p>
-<p><b>Resultado.</b> Calcula cada <i>L</i><sub>x</sub> con su error y comprueba si las tres son proporcionales al cuadrado del número de espiras, que está escrito en cada bobina.</p>
-</div>
-<p><b>Para leer bien la posición.</b> En el recuadro se ve la escala bajo la raya roja del cursor; «Ampliar la escala» lo agranda. Arrastrando la escala dentro del recuadro, o con − y +, el cursor se mueve muy poco a poco.</p>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table class="pp pp1"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>R</i><sub>x</sub> ± <i>ε</i> (Ω)</th></tr><tr><td><i>R</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
-<table class="pp pp2"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>C</i><sub>x</sub> ± <i>ε</i> (nF)</th></tr><tr><td><i>C</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
-<table class="pp pp3"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>L</i><sub>x</sub> ± <i>ε</i> (mH)</th></tr><tr><td><i>L</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
+<p>El circuito está en la hoja de la mesa («Ver el esquema»).</p>
+<p class="pp pp1 pp2">Mueve «Cursor» despacio. Anota la posición <i>x</i><sub>1</sub> en la que el tono deja de oírse y, siguiendo en el mismo sentido, la posición <i>x</i><sub>2</sub> en la que vuelve a oírse. El equilibrio, <i>x</i>, está en el punto medio.</p>
+<p class="pp pp3">Mueve «Cursor» despacio. Las bobinas tienen algo de resistencia, y el tono pasa por un mínimo sin llegar a desaparecer. Anota una posición a cada lado en las que se oiga igual, <i>x</i><sub>1</sub> y <i>x</i><sub>2</sub>, lo más juntas que puedas. El mínimo, <i>x</i>, está en el punto medio.</p>
+<p class="pp pp1">Hazlo con las tres resistencias. Calcula cada <i>R</i><sub>x</sub> con su error y compárala con el valor de sus bandas de colores.</p>
+<p class="pp pp2">Hazlo con los tres condensadores. Calcula cada <i>C</i><sub>x</sub> con su error y compárala con el valor que lleva impreso.</p>
+<p class="pp pp3">Hazlo con las tres bobinas. Calcula cada <i>L</i><sub>x</sub> con su error y comprueba si son proporcionales al cuadrado del número de espiras, que está escrito en cada una.</p>
+<h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<h2 class="pp pp2">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<h2 class="pp pp3">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>R</i><sub>x</sub> ± <i>ε</i> (Ω)</th></tr><tr><td><i>R</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>C</i><sub>x</sub> ± <i>ε</i> (nF)</th></tr><tr><td><i>C</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>L</i><sub>x</sub> ± <i>ε</i> (mH)</th></tr><tr><td><i>L</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>El error de <i>x</i> es la mitad de la distancia entre <i>x</i><sub>1</sub> y <i>x</i><sub>2</sub>. Como la escala tiene divisiones de 1&nbsp;mm, nunca es menor que media división, 0,05&nbsp;cm.</p>
-<p>La longitud del hilo es <i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm.</p>
-<p class="pp pp1">La resistencia conocida es <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
-<p class="pp pp1">Bandas de colores: las dos primeras son dos cifras y la tercera, el número de ceros que las siguen, en ohmios. Negro, 0; marrón, 1; rojo, 2; naranja, 3; amarillo, 4; verde, 5; azul, 6; violeta, 7; gris, 8; blanco, 9. La banda dorada indica una tolerancia del 5&nbsp;%.</p>
-<p class="pp pp2">La capacidad conocida es <i>C</i>&nbsp;=&nbsp;1,00&nbsp;±&nbsp;0,01&nbsp;nF.</p>
-<p class="pp pp2">El valor impreso en cada condensador son tres cifras: las dos primeras, y tantos ceros como indica la tercera, en picofaradios. Tiene una tolerancia del 5&nbsp;%.</p>
-<p class="pp pp3">La autoinducción conocida es <i>L</i>&nbsp;=&nbsp;15,0&nbsp;±&nbsp;0,2&nbsp;mH. Esa bobina tiene una resistencia de 6&nbsp;Ω, pequeña comparada con su impedancia.</p>
+<p class="pp pp1"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
+<p class="pp pp2"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>C</i>&nbsp;=&nbsp;1,00&nbsp;±&nbsp;0,01&nbsp;nF.</p>
+<p class="pp pp3"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>L</i>&nbsp;=&nbsp;15,0&nbsp;±&nbsp;0,2&nbsp;mH.</p>
+<p>El error de <i>x</i> es la mitad de la distancia entre <i>x</i><sub>1</sub> y <i>x</i><sub>2</sub>, y nunca menos de media división, 0,05&nbsp;cm.</p>
+<p class="pp pp1">Las bandas de colores dan dos cifras y el número de ceros que las siguen, en ohmios: negro, 0; marrón, 1; rojo, 2; naranja, 3; amarillo, 4; verde, 5; azul, 6; violeta, 7; gris, 8; blanco, 9.</p>
+<p class="pp pp2">El valor impreso son dos cifras y el número de ceros que las siguen, en picofaradios.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato, donde no haya teclas ni mandos, para verlo de cerca. Responden todas las teclas y todos los mandos, también el interruptor de red que el generador lleva detrás. Al tocar la escala, el cursor va a ese punto; al tocar una cápsula o una bobina de las que esperan, pasa al circuito. Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué papel tiene en la práctica. Los mandos del generador se giran arrastrándolos o tocando un número de su escala: con otra frecuencia cambia el tono, pero no la posición de equilibrio.</p>
-<p>Las barras de «Lo que se oye» indican lo fuerte que suena el tono, por si el ordenador no tiene sonido. El altavoz lo quita o lo pone.</p>
-<p>El botón naranja enseña, a cámara lenta, la corriente alterna por los cables y por el hilo. La del cable amarillo es la que pasa por los auriculares: se anula en el equilibrio.</p>
-<p class="note">Gemelo de la práctica: impedancias con la tolerancia de cada componente, resistencia de las bobinas, impedancia de los auriculares y nivel mínimo que se oye · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>«Ampliar la escala» ayuda a leer la posición. Si no tienes sonido, las barras de «Lo que se oye» indican lo fuerte que suena el tono.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure unknown resistances, capacitances and inductances with an alternating current Wheatstone bridge, by comparing them with known ones.</p>
+<p class="pp pp1">To measure unknown resistances with an alternating current Wheatstone bridge, comparing them with a known one.</p>
+<p class="pp pp2">To measure unknown capacitances with an alternating current Wheatstone bridge, comparing them with a known one.</p>
+<p class="pp pp3">To measure unknown inductances with an alternating current Wheatstone bridge, comparing them with a known one.</p>
 <h2>Theory</h2>
-<p>A measuring bridge compares an unknown component with a known one. It does not give its value directly, but how many times larger one is than the other.</p>
-<p>An alternating current generator feeds two branches in parallel. One is a uniform wire of length <i>l</i>, which the slider divides into two stretches, of resistances <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>. The other is two impedances in series: the unknown one, <i>Z</i><sub>3</sub>, and the known one, <i>Z</i><sub>4</sub>. The headphones join the slider to the point where the two impedances meet.</p>
-<p>When no current flows through the headphones, the bridge is balanced and</p>
+<p>The slider divides a wire of length <i>l</i> into two stretches, <i>x</i> and <i>l</i>&nbsp;−&nbsp;<i>x</i>, of resistances <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>. When no current flows through the headphones, the bridge is balanced:</p>
 <div class="eq" data-tex="\dfrac{R_1}{R_2}=\dfrac{Z_3}{Z_4}" aria-label="R sub 1 over R sub 2 equals Z sub 3 over Z sub 4"><i>R</i><sub>1</sub>/<i>R</i><sub>2</sub> = <i>Z</i><sub>3</sub>/<i>Z</i><sub>4</sub></div>
-<p>The resistance of each stretch of wire is proportional to its length. If <i>x</i> is the position of the slider at balance, the two stretches measure <i>x</i> and <i>l</i>&nbsp;−&nbsp;<i>x</i>.</p>
-<div class="pp pp1">
-<p>With two resistors, the unknown one <i>R</i><sub>x</sub> and the known one <i>R</i>:</p>
-<div class="eq" data-tex="R_x=R\,\dfrac{x}{l-x}" aria-label="R sub x equals R times x over l minus x"><i>R</i><sub>x</sub> = <i>R</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div>
-</div>
-<div class="pp pp2">
-<p>The impedance of a capacitor is inversely proportional to its capacitance. With two capacitors, the unknown one <i>C</i><sub>x</sub> and the known one <i>C</i>:</p>
-<div class="eq" data-tex="C_x=C\,\dfrac{l-x}{x}" aria-label="C sub x equals C times l minus x over x"><i>C</i><sub>x</sub> = <i>C</i> (<i>l</i> − <i>x</i>)/<i>x</i></div>
-</div>
-<div class="pp pp3">
-<p>The impedance of a coil is proportional to its inductance if its resistance is negligible. With two coils, the unknown one <i>L</i><sub>x</sub> and the known one <i>L</i>:</p>
-<div class="eq" data-tex="L_x=L\,\dfrac{x}{l-x}" aria-label="L sub x equals L times x over l minus x"><i>L</i><sub>x</sub> = <i>L</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div>
-</div>
+<p>where <i>Z</i><sub>3</sub> is the unknown impedance and <i>Z</i><sub>4</sub> the known one. From this,</p>
+<div class="pp pp1"><div class="eq" data-tex="R_x=R\,\dfrac{x}{l-x}" aria-label="R sub x equals R times x over l minus x"><i>R</i><sub>x</sub> = <i>R</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div></div>
+<div class="pp pp2"><div class="eq" data-tex="C_x=C\,\dfrac{l-x}{x}" aria-label="C sub x equals C times l minus x over x"><i>C</i><sub>x</sub> = <i>C</i> (<i>l</i> − <i>x</i>)/<i>x</i></div></div>
+<div class="pp pp3"><div class="eq" data-tex="L_x=L\,\dfrac{x}{l-x}" aria-label="L sub x equals L times x over l minus x"><i>L</i><sub>x</sub> = <i>L</i> <i>x</i>/(<i>l</i> − <i>x</i>)</div></div>
 <h2>What to do</h2>
-<p>The setup is already made and switched on. Its diagram is on the sheet on the table, and it is read close up with «See the diagram». The generator gives a sine wave of 4&nbsp;V and 2&nbsp;kHz, and that is the tone heard in the headphones.</p>
-<div class="pp pp1">
-<p><b>Part I: resistances.</b> In the connection box, the resistor with the white label is the unknown one, and the one with the black label, the known one. The blue coils and the capacitors on the table are used in the other two parts.</p>
-<p>Slide the slider along the wire, by dragging it or with «Slider». The tone gets weaker as balance is approached. Go slowly until it can no longer be heard and write down that position, <i>x</i><sub>1</sub>; carry on in the same direction until it is heard again and write down <i>x</i><sub>2</sub>. The balance is at the midpoint, <i>x</i>.</p>
-<p>Press «<i>R</i><sub>x</sub>&nbsp;2» and «<i>R</i><sub>x</sub>&nbsp;3» to change the unknown resistor and repeat the measurement.</p>
-<p><b>Result.</b> Work out each <i>R</i><sub>x</sub> with its error and compare it with the value given by its coloured bands.</p>
-</div>
-<div class="pp pp2">
-<p><b>Part II: capacitances.</b> In the connection box, the capacitor with the white label is the unknown one, and the one with the black label, the known one.</p>
-<p>Slide the slider along the wire, by dragging it or with «Slider». Write down the position where the tone can no longer be heard, <i>x</i><sub>1</sub>, and the one where it is heard again, <i>x</i><sub>2</sub>. The balance is at the midpoint, <i>x</i>. Very little current flows through these capacitors: the tone is weaker than with the resistors and the silent interval, wider.</p>
-<p>Press «<i>C</i><sub>x</sub>&nbsp;2» and «<i>C</i><sub>x</sub>&nbsp;3» to change the unknown capacitor and repeat the measurement.</p>
-<p><b>Result.</b> Work out each <i>C</i><sub>x</sub> with its error and compare it with the value printed on the capacitor.</p>
-</div>
-<div class="pp pp3">
-<p><b>Part III: inductances.</b> The 15&nbsp;mH coil is the known one. The unknown one is the one connected with the other two black wires.</p>
-<p>Slide the slider along the wire, by dragging it or with «Slider». The coils also have resistance, and that is why the bridge never balances completely: the tone goes through a minimum, but it may not disappear. Write down one position on each side of the minimum where the tone is heard equally loud, <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>, as close together as you can. The minimum is at the midpoint, <i>x</i>.</p>
-<p>Press «<i>L</i><sub>x</sub>&nbsp;2» and «<i>L</i><sub>x</sub>&nbsp;3» to change the unknown coil and repeat the measurement.</p>
-<p><b>Result.</b> Work out each <i>L</i><sub>x</sub> with its error and check whether the three are proportional to the square of the number of turns, which is written on each coil.</p>
-</div>
-<p><b>To read the position well.</b> The box shows the scale under the red line of the slider; «Enlarge the scale» makes it bigger. Dragging the scale inside the box, or with − and +, the slider moves very little by little.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table class="pp pp1"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>R</i><sub>x</sub> ± <i>ε</i> (Ω)</th></tr><tr><td><i>R</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
-<table class="pp pp2"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>C</i><sub>x</sub> ± <i>ε</i> (nF)</th></tr><tr><td><i>C</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
-<table class="pp pp3"><tr><th></th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>L</i><sub>x</sub> ± <i>ε</i> (mH)</th></tr><tr><td><i>L</i><sub>x</sub> 1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub> 2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub> 3</td><td></td><td></td><td></td><td></td></tr></table>
+<p>The circuit is on the sheet on the table (“See the diagram”).</p>
+<p class="pp pp1 pp2">Move “Slider” slowly. Write down the position <i>x</i><sub>1</sub> where the tone stops being heard and, going on in the same direction, the position <i>x</i><sub>2</sub> where it is heard again. The balance, <i>x</i>, is at the midpoint.</p>
+<p class="pp pp3">Move “Slider” slowly. The coils have some resistance, and the tone goes through a minimum without disappearing. Write down one position on each side where it sounds the same, <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>, as close together as you can. The minimum, <i>x</i>, is at the midpoint.</p>
+<p class="pp pp1">Do it with the three resistors. Work out each <i>R</i><sub>x</sub> with its error and compare it with the value given by its colour bands.</p>
+<p class="pp pp2">Do it with the three capacitors. Work out each <i>C</i><sub>x</sub> with its error and compare it with the value printed on it.</p>
+<p class="pp pp3">Do it with the three coils. Work out each <i>L</i><sub>x</sub> with its error and check whether they are proportional to the square of the number of turns, which is written on each one.</p>
+<h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
+<h2 class="pp pp2">Table <small class="rw">(fill in using Word)</small></h2>
+<h2 class="pp pp3">Table <small class="rw">(fill in using Word)</small></h2>
+<table class="pp pp1"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>R</i><sub>x</sub> ± <i>ε</i> (Ω)</th></tr><tr><td><i>R</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>R</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp2"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>C</i><sub>x</sub> ± <i>ε</i> (nF)</th></tr><tr><td><i>C</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>C</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
+<table class="pp pp3"><tr><th>&nbsp;</th><th><i>x</i><sub>1</sub> (cm)</th><th><i>x</i><sub>2</sub> (cm)</th><th><i>x</i> ± <i>ε</i> (cm)</th><th><i>L</i><sub>x</sub> ± <i>ε</i> (mH)</th></tr><tr><td><i>L</i><sub>x</sub>&nbsp;1</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub>&nbsp;2</td><td></td><td></td><td></td><td></td></tr><tr><td><i>L</i><sub>x</sub>&nbsp;3</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The error of <i>x</i> is half the distance between <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>. As the scale has divisions of 1&nbsp;mm, it is never less than half a division, 0.05&nbsp;cm.</p>
-<p>The length of the wire is <i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm.</p>
-<p class="pp pp1">The known resistance is <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
-<p class="pp pp1">Coloured bands: the first two are two digits and the third one, the number of zeros that follow them, in ohms. Black, 0; brown, 1; red, 2; orange, 3; yellow, 4; green, 5; blue, 6; violet, 7; grey, 8; white, 9. The gold band indicates a tolerance of 5&nbsp;%.</p>
-<p class="pp pp2">The known capacitance is <i>C</i>&nbsp;=&nbsp;1.00&nbsp;±&nbsp;0.01&nbsp;nF.</p>
-<p class="pp pp2">The value printed on each capacitor has three digits: the first two, and as many zeros as the third one says, in picofarads. It has a tolerance of 5&nbsp;%.</p>
-<p class="pp pp3">The known inductance is <i>L</i>&nbsp;=&nbsp;15.0&nbsp;±&nbsp;0.2&nbsp;mH. That coil has a resistance of 6&nbsp;Ω, small compared with its impedance.</p>
+<p class="pp pp1"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
+<p class="pp pp2"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>C</i>&nbsp;=&nbsp;1.00&nbsp;±&nbsp;0.01&nbsp;nF.</p>
+<p class="pp pp3"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>L</i>&nbsp;=&nbsp;15.0&nbsp;±&nbsp;0.2&nbsp;mH.</p>
+<p>The error of <i>x</i> is half the distance between <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>, and never less than half a division, 0.05&nbsp;cm.</p>
+<p class="pp pp1">The colour bands give two digits and the number of zeros after them, in ohms: black, 0; brown, 1; red, 2; orange, 3; yellow, 4; green, 5; blue, 6; violet, 7; grey, 8; white, 9.</p>
+<p class="pp pp2">The printed value is two digits and the number of zeros after them, in picofarads.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the generator. When the scale is tapped, the slider goes to that point; when one of the capsules or coils that are waiting is tapped, it moves to the circuit. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The knobs of the generator are turned by dragging them or by tapping a number on their scale: with another frequency the tone changes, but not the position of balance.</p>
-<p>The bars of «What is heard» show how loud the tone is, in case the computer has no sound. The loudspeaker turns it off or on.</p>
-<p>The orange button shows, in slow motion, the alternating current along the connecting wires and along the wire of the bridge. That of the yellow wire is the one that goes through the headphones: it vanishes at balance.</p>
-<p class="note">Twin of the experiment: impedances with the tolerance of each component, resistance of the coils, impedance of the headphones and lowest level that can be heard · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>“Enlarge the scale” helps you to read the position. If you have no sound, the bars in “What is heard” show how loud the tone is.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

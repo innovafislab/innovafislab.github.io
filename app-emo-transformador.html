@@ -222,78 +222,70 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Estudiar cómo transforma un transformador la tensión y la corriente, y medir su coeficiente de acoplamiento <i>f</i>, que dice cuánto se aleja del ideal. Se mide la tensión de salida frente a la de entrada, la corriente de salida frente a la de entrada y, por último, la tensión de salida frente al número de espiras del secundario.</p>
+<p class="pp pp1">Medir el coeficiente de acoplamiento <i>f</i> de un transformador con la tensión de salida frente a la de entrada.</p>
+<p class="pp pp2">Medir el coeficiente de acoplamiento <i>f</i> de un transformador con la corriente de salida frente a la de entrada.</p>
+<p class="pp pp3">Ver cómo cambia la tensión de salida de un transformador con el número de espiras del secundario.</p>
 <h2>Fundamento</h2>
-<p>Una tensión alterna <i>V</i><sub>1</sub> aplicada a la bobina primaria, de <i>N</i><sub>1</sub> espiras, crea en el núcleo de hierro un flujo magnético variable, que induce en la bobina secundaria, de <i>N</i><sub>2</sub> espiras, una tensión <i>V</i><sub>2</sub>. Con <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub>, las corrientes de cada bobina, en el transformador ideal se cumple</p>
-<div class="eq" data-tex="V_2=\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
-<div class="eq" data-tex="I_2=\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
-<p>En el transformador real se pierde parte del flujo magnético, y las dos relaciones se escriben con el coeficiente de acoplamiento <i>f</i>:</p>
-<div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a f por N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
-<div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a uno partido por f, por N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
+<p class="pp pp1 pp pp3">En un transformador con <i>N</i><sub>1</sub> espiras en el primario y <i>N</i><sub>2</sub> en el secundario, la tensión de salida es</p>
+<div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a f por N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
+<p class="pp pp2">En un transformador con <i>N</i><sub>1</sub> espiras en el primario y <i>N</i><sub>2</sub> en el secundario, la corriente de salida es</p>
+<div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a uno partido por f, por N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
+<p>donde <i>f</i> es el coeficiente de acoplamiento: en el transformador ideal vale 1, y en el real, menos, porque se pierde parte del flujo magnético.</p>
 <h2>Qué hacer</h2>
-<div class="pp pp1">
-<p>El montaje ya está hecho y encendido. Su esquema está en la hoja de papel, y se lee de cerca con «Ver el esquema». La fuente de alterna alimenta el primario, que es la bobina de la izquierda, a través del reóstato y del amperímetro A<sub>1</sub>. El secundario está abierto. Un solo voltímetro mide las dos tensiones: con «Medir <i>V</i><sub>1</sub>» y «Medir <i>V</i><sub>2</sub>» se mueve el conmutador de la caja azul.</p>
-<p><b>Parte I: tensiones.</b> Se compara la tensión del secundario con la del primario, para obtener <i>f</i> a partir de las tensiones. Con <i>N</i><sub>1</sub> = 84 y <i>N</i><sub>2</sub> = 84, lleva <i>V</i><sub>1</sub> de 1 a 10&nbsp;V en pasos de 0,5&nbsp;V: «Fuente» cambia de toma el puente negro y «Reóstato» ajusta el valor. En cada paso anota <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>.</p>
-<p><b>Resultado.</b> Representa <i>V</i><sub>2</sub> frente a <i>V</i><sub>1</sub> y ajusta la recta <i>V</i><sub>2</sub> = <i>a&nbsp;V</i><sub>1</sub> + <i>b</i>, con su coeficiente de correlación <i>r</i>. Compara el ajuste con la ecuación del transformador real y calcula el coeficiente de acoplamiento.</p>
-</div>
-<div class="pp pp2">
-<p><b>Parte II: corrientes.</b> Se comparan las dos corrientes, para obtener <i>f</i> de otra forma. El secundario se cierra ahora con el amperímetro A<sub>2</sub>, el de los cables verdes, que mide <i>I</i><sub>2</sub>; A<sub>1</sub> mide <i>I</i><sub>1</sub>.</p>
-<p>Con <i>N</i><sub>1</sub> = 84 y <i>N</i><sub>2</sub> = 84, cambia <i>I</i><sub>1</sub> con «Fuente» y «Reóstato», y anota a la vez <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> en unos diez puntos. No pases de 5&nbsp;A: salta el disyuntor de la fuente. Si salta, sube el reóstato y pulsa «Rearmar».</p>
-<p><b>Resultado.</b> Representa <i>I</i><sub>2</sub> frente a <i>I</i><sub>1</sub> y ajusta la recta <i>I</i><sub>2</sub> = <i>a′&nbsp;I</i><sub>1</sub> + <i>b′</i>, con su coeficiente de correlación <i>r′</i>. Calcula de nuevo el coeficiente de acoplamiento y compáralo con el que dan las tensiones.</p>
-</div>
-<div class="pp pp3">
-<p><b>Parte III: número de espiras.</b> Con la tensión del primario fija, se cambia el número de espiras del secundario, que vuelve a estar abierto, para ver cómo cambia su tensión.</p>
-<p>Pon <i>N</i><sub>1</sub> = 28 con su deslizador, que lleva las clavijas a dos hembrillas con 28 espiras entre ellas; pasa el voltímetro al alcance de 2&nbsp;V∼ (pulsa «V» y toca el número en su selector) y lleva <i>V</i><sub>1</sub> a 0,2&nbsp;V con la fuente en 2&nbsp;V y el reóstato. Mide <i>V</i><sub>2</sub> para <i>N</i><sub>2</sub> = 14, 28, 42, 70, 84, 112 y 140 espiras.</p>
-<p><b>Resultado.</b> Representa <i>V</i><sub>2</sub> frente a <i>N</i><sub>2</sub> y ajusta la recta <i>V</i><sub>2</sub> = <i>a″&nbsp;N</i><sub>2</sub> + <i>b″</i>, con su coeficiente de correlación <i>r″</i>. Compara la pendiente con la que predice la ecuación del transformador.</p>
-</div>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table class="pp pp1"><tr><th><i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>1,0</td><td></td></tr><tr><td>1,5</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10,0</td><td></td></tr></table>
+<p>El circuito está en la hoja de la mesa («Ver el esquema»).</p>
+<p class="pp pp1">Con <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, lleva <i>V</i><sub>1</sub> de 1 a 10&nbsp;V, de 0,5 en 0,5&nbsp;V: «Fuente» da los saltos grandes y «Reóstato», el ajuste. Anota <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub>, que lee el mismo voltímetro con «Medir <i>V</i><sub>1</sub>» y «Medir <i>V</i><sub>2</sub>».</p>
+<p class="pp pp1">Representa <i>V</i><sub>2</sub> frente a <i>V</i><sub>1</sub>, ajusta la recta <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>&nbsp;<i>V</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i> y obtén <i>f</i> con su error.</p>
+<p class="pp pp2">Con <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, cambia <i>I</i><sub>1</sub> con «Fuente» y «Reóstato» y anota <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> en unos diez puntos, sin pasar de 5&nbsp;A.</p>
+<p class="pp pp2">Representa <i>I</i><sub>2</sub> frente a <i>I</i><sub>1</sub>, ajusta la recta <i>I</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>′&nbsp;<i>I</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i>′ y obtén <i>f</i> con su error. Compáralo con el que dan las tensiones.</p>
+<p class="pp pp3">Pon <i>N</i><sub>1</sub>&nbsp;=&nbsp;28 y el voltímetro («V») en la escala de 2&nbsp;V∼. Con «Fuente» y «Reóstato», lleva <i>V</i><sub>1</sub> a 0,2&nbsp;V. Mide <i>V</i><sub>2</sub> para <i>N</i><sub>2</sub>&nbsp;=&nbsp;14, 28, 42, 70, 84, 112 y 140.</p>
+<p class="pp pp3">Representa <i>V</i><sub>2</sub> frente a <i>N</i><sub>2</sub>, ajusta la recta <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>″&nbsp;<i>N</i><sub>2</sub>&nbsp;+&nbsp;<i>b</i>″ y compara la pendiente con la que predice la ecuación.</p>
+<h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<h2 class="pp pp2">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<h2 class="pp pp3">Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th><i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>1,0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10,0</td><td></td></tr></table>
 <table class="pp pp2"><tr><th><i>I</i><sub>1</sub> ± <i>ε</i> (A)</th><th><i>I</i><sub>2</sub> ± <i>ε</i> (A)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
-<table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>28</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>V</i><sub>1</sub> y <i>V</i><sub>2</sub> se leen en el voltímetro. Su error es una unidad de la última cifra: 0,01&nbsp;V en el alcance de 20&nbsp;V∼ y 0,001&nbsp;V en el de 2&nbsp;V∼.</p>
-<p><i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> se leen en los dos amperímetros, en el alcance de 10&nbsp;A∼: su error es 0,01&nbsp;A.</p>
-<p>Cada bobina tiene 140 espiras y seis hembrillas. De abajo arriba, entre cada dos seguidas hay 14, 28, 42, 28 y 28 espiras, como está impreso a su lado; se usan las que quedan entre las dos hembrillas conectadas, y su número no tiene error. El reóstato es de 10&nbsp;Ω y admite 5,7&nbsp;A.</p>
+<p class="pp pp1">El error de <i>V</i><sub>1</sub> y <i>V</i><sub>2</sub> es una unidad de la última cifra: 0,01&nbsp;V en la escala de 20&nbsp;V∼.</p>
+<p class="pp pp2">El error de <i>I</i><sub>1</sub> e <i>I</i><sub>2</sub> es una unidad de la última cifra: 0,01&nbsp;A.</p>
+<p class="pp pp3">El error de <i>V</i><sub>2</sub> es una unidad de la última cifra: 0,001&nbsp;V en la escala de 2&nbsp;V∼. Las espiras se toman sin error.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato, donde no haya teclas ni mandos, para verlo de cerca. Responden todas las teclas y todos los mandos, también el interruptor de red que la fuente lleva detrás. El puente de la fuente y los selectores de los polímetros se cambian arrastrándolos o tocando un número de su escala; el cursor del reóstato se arrastra. Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué papel tiene en la práctica. El altavoz quita o pone el sonido. Los botones «A<sub>1</sub>», «V» y «A<sub>2</sub>» acercan la vista a cada polímetro. El botón naranja enseña la corriente por los cables y el flujo magnético dentro del núcleo, que cambian de sentido a la vez, mucho más despacio que los 50&nbsp;Hz reales.</p>
-<p class="note">Gemelo de la práctica: el núcleo se satura, y cada bobina tiene resistencia y pierde algo de flujo, como en uno real · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="pp pp2">Si salta el disyuntor de la fuente, sube el reóstato y pulsa «Rearmar».</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To study how a transformer transforms the voltage and the current, and to measure its coupling coefficient <i>f</i>, which says how far it is from the ideal one. The output voltage is measured against the input voltage, the output current against the input current and, finally, the output voltage against the number of turns of the secondary.</p>
+<p class="pp pp1">To measure the coupling coefficient <i>f</i> of a transformer with the output voltage against the input one.</p>
+<p class="pp pp2">To measure the coupling coefficient <i>f</i> of a transformer with the output current against the input one.</p>
+<p class="pp pp3">To see how the output voltage of a transformer changes with the number of turns of the secondary.</p>
 <h2>Theory</h2>
-<p>An alternating voltage <i>V</i><sub>1</sub> applied to the primary coil, with <i>N</i><sub>1</sub> turns, creates in the iron core a changing magnetic flux, which induces in the secondary coil, with <i>N</i><sub>2</sub> turns, a voltage <i>V</i><sub>2</sub>. With <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> the currents of each coil, in the ideal transformer</p>
-<div class="eq" data-tex="V_2=\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
-<div class="eq" data-tex="I_2=\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
-<p>In the real transformer part of the magnetic flux is lost, and the two relations are written with the coupling coefficient <i>f</i>:</p>
-<div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals f times N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div>
-<div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals one over f, times N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div>
+<p class="pp pp1 pp pp3">In a transformer with <i>N</i><sub>1</sub> turns in the primary and <i>N</i><sub>2</sub> in the secondary, the output voltage is</p>
+<div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals f times N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
+<p class="pp pp2">In a transformer with <i>N</i><sub>1</sub> turns in the primary and <i>N</i><sub>2</sub> in the secondary, the output current is</p>
+<div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals one over f, times N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
+<p>where <i>f</i> is the coupling coefficient: it is 1 in the ideal transformer and less in the real one, because part of the magnetic flux is lost.</p>
 <h2>What to do</h2>
-<div class="pp pp1">
-<p>The setup is already made and switched on. Its diagram is on the sheet of paper, and it is read close up with «See the diagram». The alternating source feeds the primary, which is the coil on the left, through the rheostat and the ammeter A<sub>1</sub>. The secondary is open. A single voltmeter measures the two voltages: «Measure <i>V</i><sub>1</sub>» and «Measure <i>V</i><sub>2</sub>» move the switch of the blue box.</p>
-<p><b>Part I: voltages.</b> The voltage of the secondary is compared with that of the primary, to obtain <i>f</i> from the voltages. With <i>N</i><sub>1</sub> = 84 and <i>N</i><sub>2</sub> = 84, take <i>V</i><sub>1</sub> from 1 to 10&nbsp;V in steps of 0.5&nbsp;V: «Source» moves the black link to another tap and «Rheostat» adjusts the value. At each step write down <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub>.</p>
-<p><b>Result.</b> Plot <i>V</i><sub>2</sub> against <i>V</i><sub>1</sub> and fit the straight line <i>V</i><sub>2</sub> = <i>a&nbsp;V</i><sub>1</sub> + <i>b</i>, with its correlation coefficient <i>r</i>. Compare the fit with the equation of the real transformer and work out the coupling coefficient.</p>
-</div>
-<div class="pp pp2">
-<p><b>Part II: currents.</b> The two currents are compared, to obtain <i>f</i> in another way. The secondary is now closed with the ammeter A<sub>2</sub>, the one with the green wires, which measures <i>I</i><sub>2</sub>; A<sub>1</sub> measures <i>I</i><sub>1</sub>.</p>
-<p>With <i>N</i><sub>1</sub> = 84 and <i>N</i><sub>2</sub> = 84, change <i>I</i><sub>1</sub> with «Source» and «Rheostat», and write down <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> at the same time for about ten points. Do not go above 5&nbsp;A: the breaker of the source trips. If it trips, turn the rheostat up and press «Rearm».</p>
-<p><b>Result.</b> Plot <i>I</i><sub>2</sub> against <i>I</i><sub>1</sub> and fit the straight line <i>I</i><sub>2</sub> = <i>a′&nbsp;I</i><sub>1</sub> + <i>b′</i>, with its correlation coefficient <i>r′</i>. Work out the coupling coefficient again and compare it with the one given by the voltages.</p>
-</div>
-<div class="pp pp3">
-<p><b>Part III: number of turns.</b> With the voltage of the primary fixed, the number of turns of the secondary, which is open again, is changed, to see how its voltage changes.</p>
-<p>Set <i>N</i><sub>1</sub> = 28 with its slider, which takes the plugs to two sockets with 28 turns between them; change the voltmeter to the 2&nbsp;V∼ range (press «V» and tap the number on its selector) and take <i>V</i><sub>1</sub> to 0.2&nbsp;V with the source at 2&nbsp;V and the rheostat. Measure <i>V</i><sub>2</sub> for <i>N</i><sub>2</sub> = 14, 28, 42, 70, 84, 112 and 140 turns.</p>
-<p><b>Result.</b> Plot <i>V</i><sub>2</sub> against <i>N</i><sub>2</sub> and fit the straight line <i>V</i><sub>2</sub> = <i>a″&nbsp;N</i><sub>2</sub> + <i>b″</i>, with its correlation coefficient <i>r″</i>. Compare the slope with the one predicted by the equation of the transformer.</p>
-</div>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table class="pp pp1"><tr><th><i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>1.0</td><td></td></tr><tr><td>1.5</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10.0</td><td></td></tr></table>
+<p>The circuit is on the sheet on the table (“See the diagram”).</p>
+<p class="pp pp1">With <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, take <i>V</i><sub>1</sub> from 1 to 10&nbsp;V, in steps of 0.5&nbsp;V: “Source” makes the large jumps and “Rheostat” the adjustment. Write down <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub>, which the same voltmeter reads with “Measure <i>V</i><sub>1</sub>” and “Measure <i>V</i><sub>2</sub>”.</p>
+<p class="pp pp1">Plot <i>V</i><sub>2</sub> against <i>V</i><sub>1</sub>, fit the straight line <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>&nbsp;<i>V</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i> and obtain <i>f</i> with its error.</p>
+<p class="pp pp2">With <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;84, change <i>I</i><sub>1</sub> with “Source” and “Rheostat” and write down <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> at about ten points, without going over 5&nbsp;A.</p>
+<p class="pp pp2">Plot <i>I</i><sub>2</sub> against <i>I</i><sub>1</sub>, fit the straight line <i>I</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>′&nbsp;<i>I</i><sub>1</sub>&nbsp;+&nbsp;<i>b</i>′ and obtain <i>f</i> with its error. Compare it with the one given by the voltages.</p>
+<p class="pp pp3">Set <i>N</i><sub>1</sub>&nbsp;=&nbsp;28 and the voltmeter (“V”) to the 2&nbsp;V∼ scale. With “Source” and “Rheostat”, take <i>V</i><sub>1</sub> to 0.2&nbsp;V. Measure <i>V</i><sub>2</sub> for <i>N</i><sub>2</sub>&nbsp;=&nbsp;14, 28, 42, 70, 84, 112 and 140.</p>
+<p class="pp pp3">Plot <i>V</i><sub>2</sub> against <i>N</i><sub>2</sub>, fit the straight line <i>V</i><sub>2</sub>&nbsp;=&nbsp;<i>a</i>″&nbsp;<i>N</i><sub>2</sub>&nbsp;+&nbsp;<i>b</i>″ and compare the slope with the one predicted by the equation.</p>
+<h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
+<h2 class="pp pp2">Table <small class="rw">(fill in using Word)</small></h2>
+<h2 class="pp pp3">Table <small class="rw">(fill in using Word)</small></h2>
+<table class="pp pp1"><tr><th><i>V</i><sub>1</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>1.0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>10.0</td><td></td></tr></table>
 <table class="pp pp2"><tr><th><i>I</i><sub>1</sub> ± <i>ε</i> (A)</th><th><i>I</i><sub>2</sub> ± <i>ε</i> (A)</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>…</td><td></td></tr></table>
-<table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>28</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
+<table class="pp pp3"><tr><th><i>N</i><sub>2</sub></th><th><i>V</i><sub>2</sub> ± <i>ε</i> (V)</th></tr><tr><td>14</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>140</td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>V</i><sub>1</sub> and <i>V</i><sub>2</sub> are read on the voltmeter. Their error is one unit of the last digit: 0.01&nbsp;V on the 20&nbsp;V∼ range and 0.001&nbsp;V on the 2&nbsp;V∼ one.</p>
-<p><i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> are read on the two ammeters, on the 10&nbsp;A∼ range: their error is 0.01&nbsp;A.</p>
-<p>Each coil has 140 turns and six sockets. From bottom to top, between each one and the next there are 14, 28, 42, 28 and 28 turns, as printed beside them; the turns used are those between the two sockets connected, and their number has no error. The rheostat is of 10&nbsp;Ω and can take 5.7&nbsp;A.</p>
+<p class="pp pp1">The error of <i>V</i><sub>1</sub> and <i>V</i><sub>2</sub> is one unit of the last digit: 0.01&nbsp;V on the 20&nbsp;V∼ scale.</p>
+<p class="pp pp2">The error of <i>I</i><sub>1</sub> and <i>I</i><sub>2</sub> is one unit of the last digit: 0.01&nbsp;A.</p>
+<p class="pp pp3">The error of <i>V</i><sub>2</sub> is one unit of the last digit: 0.001&nbsp;V on the 2&nbsp;V∼ scale. The turns are taken as having no error.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the source. The link of the source and the selectors of the multimeters are changed by dragging them or by tapping a number on their scale; the slider of the rheostat is dragged. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The «A<sub>1</sub>», «V» and «A<sub>2</sub>» buttons bring the view closer to each multimeter. The orange button shows the current along the wires and the magnetic flux inside the core, which change direction at the same time, much more slowly than the real 50&nbsp;Hz.</p>
-<p class="note">Twin of the experiment: the core saturates, and each coil has resistance and loses some flux, as in a real one · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="pp pp2">If the circuit breaker of the source trips, turn up the rheostat and press “Rearm”.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

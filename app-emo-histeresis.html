@@ -223,76 +223,56 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Medir el ciclo de histéresis de dos núcleos de hierro, uno macizo y otro laminado, y obtener de cada uno su campo de saturación, su campo remanente, su campo coercitivo y la energía que se pierde en cada ciclo.</p>
+<p class="pp pp1">Medir el ciclo de histéresis de un núcleo de hierro macizo y obtener de él sus campos de saturación, remanente y coercitivo y la energía que pierde en cada ciclo.</p>
+<p class="pp pp2">Medir el ciclo de histéresis de un núcleo de hierro laminado y obtener de él sus campos de saturación, remanente y coercitivo y la energía que pierde en cada ciclo.</p>
 <h2>Fundamento</h2>
-<p>La corriente de las bobinas crea en el núcleo una excitación magnética <b><i>H</i></b>. El hierro responde con su propia imanación <b><i>M</i></b>, y el campo magnético dentro del núcleo es</p>
-<div class="eq" data-tex="\vec B=\mu_0\left(\vec H+\vec M\right)" aria-label="vector B igual a mu sub cero por, abre paréntesis, vector H más vector M, cierra paréntesis"><b><i>B</i></b> = <i>μ</i><sub>0</sub>(<b><i>H</i></b> + <b><i>M</i></b>)</div>
-<p>La relación entre <i>B</i> y <i>H</i> no es una recta y depende de lo que le haya pasado antes al hierro. Al aumentar <i>H</i>, <i>B</i> crece cada vez más despacio hacia el campo de saturación, <i>B</i><sub>s</sub>. Al volver a <i>H</i>&nbsp;=&nbsp;0, el núcleo conserva un campo remanente, <i>B</i><sub>r</sub>. Para anularlo hay que aplicar una excitación en sentido contrario, el campo coercitivo, <i>H</i><sub>c</sub>.</p>
-<p>En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada. La energía que se pierde en cada ciclo es</p>
-<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U igual al volumen por la integral cerrada de H diferencial de B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
-<p>donde Vol es el volumen del núcleo. <i>H</i> se obtiene de la corriente <i>I</i> con la ley de Ampère:</p>
+<p>En el hierro, el campo <i>B</i> no es proporcional a la excitación <i>H</i> que crean las bobinas: depende también de lo que le haya pasado antes. <i>H</i> sale de la corriente <i>I</i>, de las espiras de las dos bobinas y de la longitud media del núcleo, <i>l</i>:</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H por l igual a N sub uno por I más N sub dos por I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
-<p>donde <i>l</i> es la longitud media del circuito magnético, y <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>, las espiras de las dos bobinas, que están en serie.</p>
+<p>En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada, y la energía que se pierde es</p>
+<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U igual al volumen por la integral cerrada de H diferencial de B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
+<p>donde Vol es el volumen del núcleo.</p>
 <h2>Qué hacer</h2>
-<p>El montaje ya está hecho y encendido. La misma corriente <i>I</i> pasa por el amperímetro y por las dos bobinas. La sonda Hall está en el entrehierro, entre la rama derecha del núcleo y el yugo que lo cierra, y el teslámetro marca allí el campo <i>B</i>.</p>
-<p><b>Una serie.</b> «Corriente» cambia <i>I</i>; con sus signos − y +, de 0,05&nbsp;A en 0,05&nbsp;A. En cada serie, <i>I</i> tiene que cambiar siempre en el mismo sentido: si te pasas de un valor no vuelvas atrás, porque el hierro seguiría otro camino. «Invertir cables» cambia de borne las dos clavijas de la fuente, y la corriente pasa a ir en sentido contrario.</p>
-<div class="pp pp1">
-<p><b>Parte I: núcleo macizo.</b> Sube <i>I</i> hasta 2&nbsp;A para saturar el núcleo. Esta primera subida no forma parte del ciclo.</p>
-<p>Mide ahora las cuatro series del ciclo. Baja <i>I</i> hasta 0, anotando <i>I</i> y <i>B</i> cada 0,2&nbsp;A. Pulsa «Invertir cables» y sube hasta 2&nbsp;A en sentido contrario. Baja otra vez hasta 0. Pulsa de nuevo «Invertir cables» y sube hasta 2&nbsp;A.</p>
-<p>Al empezar cada subida anota más puntos, cada 0,05&nbsp;A, hasta que <i>B</i> haya cambiado de signo.</p>
-</div>
-<div class="pp pp2">
-<p><b>Parte II: núcleo laminado.</b> El otro núcleo está hecho de chapas finas. Al pasar a esta parte, la corriente baja a 0 y los núcleos se cambian.</p>
-<p>Sube <i>I</i> hasta 2&nbsp;A y mide las mismas cuatro series: bajada a 0, subida con los cables invertidos, bajada a 0 y subida con los cables como al principio. Al empezar cada subida anota más puntos, cada 0,05&nbsp;A.</p>
-</div>
-<p><b>Resultado.</b> Calcula <i>H</i> en cada medida y representa <i>B</i> frente a <i>H</i> para los dos núcleos. Obtén de cada curva <i>B</i><sub>s</sub>, <i>B</i><sub>r</sub>, <i>H</i><sub>c</sub> y la energía <i>U</i> que se pierde en cada ciclo; el área se puede calcular con la función polyarea de Matlab o contando cuadros en papel milimetrado.</p>
-<p>Calcula también la potencia que se perdería por histéresis en cada núcleo con una corriente alterna de 50&nbsp;Hz que llegara a saturarlo.</p>
+<p>Sube «Corriente» hasta 2&nbsp;A, para saturar el núcleo, sin anotar nada.</p>
+<p>Mide ahora las cuatro series del ciclo, anotando <i>I</i> y <i>B</i> cada 0,2&nbsp;A. Baja hasta 0. Pulsa «Invertir cables» y sube hasta 2&nbsp;A. Baja hasta 0. Pulsa otra vez «Invertir cables» y sube hasta 2&nbsp;A.</p>
+<p>Al empezar cada subida, anota cada 0,05&nbsp;A hasta que <i>B</i> cambie de signo.</p>
+<p>En cada serie, <i>I</i> cambia siempre en el mismo sentido: si te pasas de un valor, no vuelvas atrás, porque el hierro seguiría otro camino.</p>
+<p>Calcula <i>H</i> y representa <i>B</i> frente a <i>H</i>. Obtén <i>B</i><sub>s</sub> (saturación), <i>B</i><sub>r</sub> (el que queda con <i>H</i>&nbsp;=&nbsp;0), <i>H</i><sub>c</sub> (el que anula <i>B</i>) y <i>U</i>. Calcula también la potencia que se perdería con una corriente alterna de 50&nbsp;Hz que saturara el núcleo.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th>Serie</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, bajada</td><td>2,00</td><td></td><td></td></tr><tr><td></td><td>1,80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>2, subida, cables invertidos</td><td>−0,05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>3, bajada</td><td>−1,80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>4, subida</td><td>0,05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr></table>
+<table><tr><th>Serie</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, bajada</td><td></td><td></td><td></td></tr><tr><td>2, subida (cables invertidos)</td><td></td><td></td><td></td></tr><tr><td>3, bajada</td><td></td><td></td><td></td></tr><tr><td>4, subida</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>I</i> se lee en el amperímetro, en el alcance de 10&nbsp;A: su error es una unidad de la última cifra, 0,01&nbsp;A.</p>
-<p><i>B</i> se lee en el teslámetro, en militeslas. Su error es una unidad de la última cifra: 0,1&nbsp;mT hasta 200&nbsp;mT y 1&nbsp;mT por encima.</p>
-<table><tr><th>Núcleo</th><th><i>S</i> (cm<sup>2</sup>)</th><th><i>l</i> (cm)</th></tr><tr><td>Macizo</td><td>9,0 ± 0,1</td><td>36,4 ± 0,2</td></tr><tr><td>Laminado</td><td>9,0 ± 0,1</td><td>35,4 ± 0,2</td></tr></table>
-<p><i>S</i> es la sección del núcleo. Cada bobina tiene 600 espiras, <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600, y el entrehierro, el grueso de la sonda, <i>d</i>&nbsp;=&nbsp;2,0&nbsp;±&nbsp;0,1&nbsp;mm. Por las bobinas no deben pasar más de 2&nbsp;A.</p>
+<p class="pp pp1">Núcleo macizo: sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y <i>l</i>&nbsp;=&nbsp;36,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
+<p class="pp pp2">Núcleo laminado: sección <i>S</i>&nbsp;=&nbsp;9,0&nbsp;±&nbsp;0,1&nbsp;cm² y <i>l</i>&nbsp;=&nbsp;35,4&nbsp;±&nbsp;0,2&nbsp;cm.</p>
+<p><i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600 espiras. Entrehierro, <i>d</i>&nbsp;=&nbsp;2,0&nbsp;±&nbsp;0,1&nbsp;mm.</p>
+<p>El error de cada lectura es una unidad de la última cifra: 0,01&nbsp;A en el amperímetro y 0,1&nbsp;mT en el teslámetro (1&nbsp;mT por encima de 200&nbsp;mT).</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato, donde no haya teclas ni mandos, para verlo de cerca. Responden todas las teclas y todos los mandos, también el interruptor de red que la fuente lleva detrás. Los mandos de la fuente y el selector del polímetro se giran arrastrándolos o tocando un número de su escala. Tocar las clavijas de la fuente las cambia de borne, y tocar el núcleo que espera en la mesa lo pone en el montaje. Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué papel tiene en la práctica. El altavoz quita o pone el sonido. El botón naranja enseña la corriente por los cables y el campo <b><i>B</i></b> dentro del núcleo.</p>
-<p class="note">Gemelo de la práctica: imanación con saturación e histéresis, distinta en cada hierro, y con el entrehierro de la sonda · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the hysteresis loop of two iron cores, one solid and one laminated, and to obtain for each one its saturation field, its remanent field, its coercive field and the energy lost in each cycle.</p>
+<p class="pp pp1">To measure the hysteresis loop of a solid iron core and to obtain from it its saturation, remanent and coercive fields and the energy it loses in each cycle.</p>
+<p class="pp pp2">To measure the hysteresis loop of a laminated iron core and to obtain from it its saturation, remanent and coercive fields and the energy it loses in each cycle.</p>
 <h2>Theory</h2>
-<p>The current of the coils creates in the core a magnetising field <b><i>H</i></b>. The iron responds with its own magnetisation <b><i>M</i></b>, and the magnetic field inside the core is</p>
-<div class="eq" data-tex="\vec B=\mu_0\left(\vec H+\vec M\right)" aria-label="vector B equals mu sub zero times, open bracket, vector H plus vector M, close bracket"><b><i>B</i></b> = <i>μ</i><sub>0</sub>(<b><i>H</i></b> + <b><i>M</i></b>)</div>
-<p>The relation between <i>B</i> and <i>H</i> is not a straight line and depends on what has happened to the iron before. As <i>H</i> increases, <i>B</i> grows more and more slowly towards the saturation field, <i>B</i><sub>s</sub>. On returning to <i>H</i>&nbsp;=&nbsp;0, the core keeps a remanent field, <i>B</i><sub>r</sub>. To cancel it, a magnetising field in the opposite direction has to be applied, the coercive field, <i>H</i><sub>c</sub>.</p>
-<p>In a complete cycle, <i>B</i> against <i>H</i> draws a closed curve. The energy lost in each cycle is</p>
-<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U equals the volume times the closed integral of H differential of B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
-<p>where Vol is the volume of the core. <i>H</i> is obtained from the current <i>I</i> with Ampère's law:</p>
+<p>In iron, the field <i>B</i> is not proportional to the excitation <i>H</i> created by the coils: it also depends on what has happened to the iron before. <i>H</i> comes from the current <i>I</i>, the turns of the two coils and the mean length of the core, <i>l</i>:</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H times l equals N sub one times I plus N sub two times I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
-<p>where <i>l</i> is the mean length of the magnetic circuit, and <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>, the turns of the two coils, which are in series.</p>
+<p>In a full cycle, <i>B</i> against <i>H</i> draws a closed curve, and the energy lost is</p>
+<div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U equals the volume times the closed integral of H differential of B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
+<p>where Vol is the volume of the core.</p>
 <h2>What to do</h2>
-<p>The setup is already made and switched on. The same current <i>I</i> goes through the ammeter and through the two coils. The Hall probe is in the air gap, between the right arm of the core and the yoke that closes it, and the teslameter shows the field <i>B</i> there.</p>
-<p><b>One series.</b> «Current» changes <i>I</i>; with its − and + signs, in steps of 0.05&nbsp;A. In each series, <i>I</i> always has to change in the same direction: if you go past a value do not go back, because the iron would follow another path. «Swap wires» moves the two plugs of the source to the other terminal, and the current then goes in the opposite direction.</p>
-<div class="pp pp1">
-<p><b>Part I: solid core.</b> Raise <i>I</i> to 2&nbsp;A to saturate the core. This first rise is not part of the cycle.</p>
-<p>Now measure the four series of the cycle. Lower <i>I</i> to 0, writing down <i>I</i> and <i>B</i> every 0.2&nbsp;A. Press «Swap wires» and raise it to 2&nbsp;A in the opposite direction. Lower it again to 0. Press «Swap wires» again and raise it to 2&nbsp;A.</p>
-<p>At the beginning of each rise write down more points, every 0.05&nbsp;A, until <i>B</i> has changed sign.</p>
-</div>
-<div class="pp pp2">
-<p><b>Part II: laminated core.</b> The other core is made of thin sheets. On going to this part, the current drops to 0 and the cores are exchanged.</p>
-<p>Raise <i>I</i> to 2&nbsp;A and measure the same four series: down to 0, up with the wires swapped, down to 0 and up with the wires as at the beginning. At the beginning of each rise write down more points, every 0.05&nbsp;A.</p>
-</div>
-<p><b>Result.</b> Work out <i>H</i> in each measurement and plot <i>B</i> against <i>H</i> for the two cores. From each curve obtain <i>B</i><sub>s</sub>, <i>B</i><sub>r</sub>, <i>H</i><sub>c</sub> and the energy <i>U</i> lost in each cycle; the area can be worked out with the polyarea function of Matlab or by counting squares on graph paper.</p>
-<p>Also work out the power that would be lost through hysteresis in each core with an alternating current of 50&nbsp;Hz strong enough to saturate it.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th>Series</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, down</td><td>2.00</td><td></td><td></td></tr><tr><td></td><td>1.80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>2, up, wires swapped</td><td>−0.05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>3, down</td><td>−1.80</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr><tr><td>4, up</td><td>0.05</td><td></td><td></td></tr><tr><td></td><td>…</td><td></td><td></td></tr></table>
+<p>Turn up “Current” to 2&nbsp;A, to saturate the core, without writing anything down.</p>
+<p>Now measure the four series of the cycle, writing down <i>I</i> and <i>B</i> every 0.2&nbsp;A. Go down to 0. Press “Swap wires” and go up to 2&nbsp;A. Go down to 0. Press “Swap wires” again and go up to 2&nbsp;A.</p>
+<p>At the start of each rise, write them down every 0.05&nbsp;A until <i>B</i> changes sign.</p>
+<p>In each series, <i>I</i> always changes in the same direction: if you go past a value, do not go back, because the iron would follow another path.</p>
+<p>Work out <i>H</i> and plot <i>B</i> against <i>H</i>. Obtain <i>B</i><sub>s</sub> (saturation), <i>B</i><sub>r</sub> (what is left with <i>H</i>&nbsp;=&nbsp;0), <i>H</i><sub>c</sub> (the one that cancels <i>B</i>) and <i>U</i>. Work out as well the power that would be lost with an alternating current of 50&nbsp;Hz that saturated the core.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th>Series</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>H</i> ± <i>ε</i> (A/m)</th><th><i>B</i> ± <i>ε</i> (T)</th></tr><tr><td>1, down</td><td></td><td></td><td></td></tr><tr><td>2, up (wires swapped)</td><td></td><td></td><td></td></tr><tr><td>3, down</td><td></td><td></td><td></td></tr><tr><td>4, up</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>I</i> is read on the ammeter, on the 10&nbsp;A range: its error is one unit of the last digit, 0.01&nbsp;A.</p>
-<p><i>B</i> is read on the teslameter, in milliteslas. Its error is one unit of the last digit: 0.1&nbsp;mT up to 200&nbsp;mT and 1&nbsp;mT above that.</p>
-<table><tr><th>Core</th><th><i>S</i> (cm<sup>2</sup>)</th><th><i>l</i> (cm)</th></tr><tr><td>Solid</td><td>9.0 ± 0.1</td><td>36.4 ± 0.2</td></tr><tr><td>Laminated</td><td>9.0 ± 0.1</td><td>35.4 ± 0.2</td></tr></table>
-<p><i>S</i> is the cross-section of the core. Each coil has 600 turns, <i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600, and the air gap is the thickness of the probe, <i>d</i>&nbsp;=&nbsp;2.0&nbsp;±&nbsp;0.1&nbsp;mm. No more than 2&nbsp;A should go through the coils.</p>
+<p class="pp pp1">Solid core: cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and <i>l</i>&nbsp;=&nbsp;36.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
+<p class="pp pp2">Laminated core: cross-section <i>S</i>&nbsp;=&nbsp;9.0&nbsp;±&nbsp;0.1&nbsp;cm² and <i>l</i>&nbsp;=&nbsp;35.4&nbsp;±&nbsp;0.2&nbsp;cm.</p>
+<p><i>N</i><sub>1</sub>&nbsp;=&nbsp;<i>N</i><sub>2</sub>&nbsp;=&nbsp;600 turns. Air gap, <i>d</i>&nbsp;=&nbsp;2.0&nbsp;±&nbsp;0.1&nbsp;mm.</p>
+<p>The error of each reading is one unit of the last digit: 0.01&nbsp;A on the ammeter and 0.1&nbsp;mT on the teslameter (1&nbsp;mT above 200&nbsp;mT).</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument, away from keys and knobs, to see it close up. All the keys and all the knobs respond, also the mains switch at the back of the source. The knobs of the source and the selector of the multimeter are turned by dragging them or by tapping a number on their scale. Tapping the plugs of the source moves them to the other terminal, and tapping the core that waits on the table puts it in the setup. With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. The loudspeaker turns the sound on or off. The orange button shows the current along the wires and the field <b><i>B</i></b> inside the core.</p>
-<p class="note">Twin of the experiment: magnetisation with saturation and hysteresis, different in each iron, and with the air gap of the probe · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
