@@ -1,19 +1,13 @@
 # Interferencias y difracción: las ondas que salen de las rendijas, de la abertura o de la red, y lo que se ve en la pantalla
 # El profesor, 28 dic 2026, 22:55, de las guías de Cuántica: «repasa todas, sobre todo la intro después de objetivo, que suele ser lo más flojo». Los dibujos de antes solo tenían el montaje: no se veía por qué hay máximos.
 # Los mueve af/cua-int/idb.js. p1: .on1 y .on2, las dos ondas; .mas, lo que un camino tiene de más, y .mar, su rótulo; .per, la raya que lo marca; .pun, el punto al que llegan; .cd, la cota de d. p2: .hue, los dos trozos de la placa; .arc, las ondas que salen; .con, los bordes de la luz; .air, la figura; .cr y .c2, las cotas. p3: .ray, las ondas; .mas, lo que cada una tiene de más; .per; .dir, la dirección; .ang, el ángulo; .cr, la cota. .fre, los frentes del láser; .fra, las frases
-from esq import *
+from mov import *
 CAR='cua-int'
 RJ='#ff5a50';LU='#e0413f'
-FRA=lambda q,k:'<div class="fra" style="display:grid;margin:6px 2px 2px;font-size:.95em;line-height:1.38;text-align:center">'+''.join('<span style="grid-area:1/1;visibility:%s">%s</span>'%('visible' if i==k else 'hidden',s) for i,s in enumerate(q))+'</div>'
-g=lambda k,q,ex='':'<g class="%s"%s>%s</g>'%(k,ex,q)
-pa=lambda k,d,c,w,ex='',ds=None:'<path class="%s" d="%s"%s%s/>'%(k,d,st(c,w,'none',ds),ex)
-def onda(x1,y1,x2,y2,n,a,h=0,i=0,j=1):
-    l=math.hypot(x2-x1,y2-y1);u,v=(x2-x1)/l,(y2-y1)/l;N=max(2,math.ceil(n*(j-i)*14));p=[]
-    for m in range(N+1):
-        w=i+(j-i)*m/N;s=w*l;z=a*min(1,s/5,(l-s)/5+.001)*math.sin(2*math.pi*(n*w-h));p.append('%s %s'%(f(x1+u*s-v*z),f(y1+v*s+u*z)))
-    return 'M'+'L'.join(p)
-def cierra(s,k,fr,ini):
-    i=s.index('<svg ');return '<figure class="esq idb %s" style="margin:2px 0 14px">'%k+s[i:s.index('</svg>')+6]+FRA(fr,ini)+'</figure>\n'
+g=lambda k,q,ex='':GC(k,q,ex.strip())
+pa=lambda k,d,c,w,ex='',ds=None:PA(k,d,c,w,ds,ex.strip())
+onda=ON
+cierra=lambda s,k,fr,ini:FIG(s,'idb '+k,fr,ini)
 # ---------- doble rendija. Los mismos números, en IDA (idb.js): centro, placa, pantalla, media separación de las rendijas, separación de los máximos y longitud de onda
 Y,XB,XS,G2,DM,LO=90,88,264,40,30,12.7
 def p1(en):

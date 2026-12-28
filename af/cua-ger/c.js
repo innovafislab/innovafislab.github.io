@@ -100,6 +100,7 @@ const PDO=PDI.map((p,i)=>i).sort((a,b)=>PDI[a].an-PDI[b].an);
 mcSl(()=>({l:()=>'Selector',n:'Selector del polímetro',a:0,b:PDI.length-1,s:1,f:1,g:()=>PDO.indexOf(S.md),w:v=>setM(PDO[Math.round(v)]),hl:'pol'}));
 mcTabs([[0,'Ver mA'],[1,'Ver °C']],()=>S.t,pantalla,'Lo que enseña la pantalla del módulo');
 mcActs([{go:true,h:()=>IT+'<span>'+(S.h?'Dejar de calentar':'Calentar la placa')+'</span>',on:calef}]);
+//@@FILE gdb.js
 //@@FILE ayu.js
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,D,POL,PDI,setI,setM,pantalla,calef,red_,sigG,wSync,MOD,PLA,GOL,calor,electr,pant};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
