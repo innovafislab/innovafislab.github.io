@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
 // La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
-const AYA={pen:['Péndulo','Pendulum'],pue:['Puerta fotoeléctrica','Light gate'],fue:['Fuerzas','Forces']};
+const AYA={pen:['Péndulo','Pendulum'],cin:['Cinta métrica','Tape measure'],reg:['Regla','Ruler'],pue:['Puerta fotoeléctrica','Light gate'],fue:['Fuerzas','Forces']};
 const AYX={
  bol:['pen',
   'Esfera',
@@ -17,6 +17,16 @@ const AYX={
   'Dos placas sujetan el hilo y fijan el punto alrededor del que gira el péndulo, desde el que se mide la longitud <i>L</i>. El hilo sobrante se recoge a un lado y no cuenta en esa longitud.',
   'Point of suspension',
   'Two plates grip the thread and fix the point about which the pendulum turns, from which the length <i>L</i> is measured. The spare thread is gathered to one side and does not count in that length.'],
+ cin:['',
+  'Cinta métrica',
+  'Mide la longitud <i>L</i> del péndulo, desde el punto donde se fija el hilo, que es el cero de la cinta, hasta el centro de la esfera. Con «Medir <i>L</i>» la esfera se deja en reposo, para que el hilo quede vertical. Sus divisiones son de 1 mm.',
+  'Tape measure',
+  'It measures the length <i>L</i> of the pendulum, from the point where the thread is fixed, which is the zero of the tape, to the centre of the sphere. With “Measure <i>L</i>” the sphere is left at rest, so that the thread hangs vertically. Its divisions are 1 mm.'],
+ reg:['',
+  'Regla',
+  'Mide la separación <i>x</i> desde la que se suelta la esfera. Con «Medir <i>x</i>» se sujeta horizontal, con el cero en la vertical del punto de suspensión, y se lee a la altura del centro de la esfera. Sus divisiones son de 1 mm.',
+  'Ruler',
+  'It measures the displacement <i>x</i> from which the sphere is released. With “Measure <i>x</i>” it is held horizontally, with its zero on the vertical through the point of suspension, and is read level with the centre of the sphere. Its divisions are 1 mm.'],
  pue:['',
   'Puerta fotoeléctrica',
   'Mide el periodo sin el error de parar un cronómetro a mano. La esfera corta un haz de luz entre sus dos brazos cada vez que pasa por el punto más bajo, y el contador mide el tiempo entre esos cortes.',
@@ -39,9 +49,9 @@ const AYX={
   'It selects what the gate measures. Here, the last position: one complete oscillation. As the sphere passes twice through the lowest point in each one, the time goes from the first cut of the beam to the third.'],
  ang:['fue',
   'Amplitud <i>θ</i><sub>0</sub> y separación <i>x</i>',
-  '<i>θ</i><sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. No se mide directamente: se mide la separación horizontal <i>x</i> y se calcula con sen <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i>.',
+  '<i>θ</i><sub>0</sub> es el ángulo del hilo con la vertical al soltar la esfera. Se calcula con sen <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i> a partir de la separación horizontal <i>x</i>, que se mide con la regla.',
   'Amplitude <i>θ</i><sub>0</sub> and displacement <i>x</i>',
-  '<i>θ</i><sub>0</sub> is the angle of the thread with the vertical when the sphere is released. It is not measured directly: the horizontal displacement <i>x</i> is measured and it is calculated with sin <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i>.'],
+  '<i>θ</i><sub>0</sub> is the angle of the thread with the vertical when the sphere is released. It is calculated with sin <i>θ</i><sub>0</sub> = <i>x</i>/<i>L</i> from the horizontal displacement <i>x</i>, which is measured with the ruler.'],
  fpe:['fue',
   'Peso',
   'Es constante y vertical. Su componente perpendicular al hilo devuelve la esfera hacia el punto más bajo: es la fuerza recuperadora que produce la oscilación.',
@@ -55,7 +65,7 @@ const AYX={
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. De la puerta, en milímetros y en su marco (PUE) ----- */
 {const L={},G=(...b)=>ayC(...b,PUE),Y0=V3(0,-1,0),qH=new THREE.Quaternion(),vF=()=>AG.visible&&!GEOM.g.visible,
- AP={pue:ayA('pue',{p:[PUE]}),pen:ayA('pen'),fue:ayA('fue')};
+ AP={pue:ayA('pue',{p:[PUE]}),pen:ayA('pen'),fue:ayA('fue'),cin:ayA('cin',{p:[CTA.T,CTA.H,CTA.K]}),reg:ayA('reg',{p:[REG]})};
  // el punto de suspensión: las placas y, a un lado, el hilo sobrante
  L.pla=ayP('pla',{p:[SOP],z:zCaja(-.030,.012,PY-.004,PY+.052,-.027,.027,SC)});L.sob=ayP('pla',{p:[SOB.B||SOB],n:1});
  // el hilo: de donde asoma a la esfera
@@ -67,4 +77,4 @@ const AYX={
  {const z=k=>zCaja(-.0080,.0080,-.0080,.0080,-.0006,.0500,PUE,pnSock(PNS[k]));L.pdc=Object.assign(ayQ('pue',AYPF.dc),{z:[z('mas'),z('men')]});L.psa=Object.assign(ayQ('pue',AYPF.sal),{z:z('sal')});L.pdi=Object.assign(ayQ('pue',AYPF.dis),{z:z('dis')})}
 
  L.ang=ayP('ang',{p:[GEOM.g],si:()=>AG.visible&&GEOM.g.visible});L.fpe=ayP('fpe',{p:[A_W],si:vF});L.ften=ayP('ften',{p:[A_T],si:vF});
- ayuda({R:{'La puerta':'haz','The gate':'haz',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}
+ ayuda({R:{'La puerta':'haz','The gate':'haz','Cinta métrica':'cin','Tape measure':'cin',Regla:'reg',Ruler:'reg',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}

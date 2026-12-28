@@ -50,8 +50,17 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
  const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
 function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.0825,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+/* ================= la cinta métrica, para medir L ================= */
+// Como en el péndulo de Física. Guardada, está en la mesa (RRE: con la pantalla apaisada y en un móvil en vertical). Para medir, la caja se pone de pie en la mesa delante de la puerta y la cinta, que es de acero y se aguanta sola, sube hasta el punto de fijación (CEX: lo que sale). Las cifras miran a quien mide (CFI: su giro), y el canto de las rayas pasa a CDU del hilo. CDN: lo que va por delante. rme(e): su sitio cuando han salido e metros
+const CEX=PY-CIN.l-.0003,CTA=cinta(SC,{L:CEX}),RGG=CTA.g,CFI=-.35,CDU=.0145,CDN=.031,CNZ=V3(Math.sin(CFI),0,Math.cos(CFI)),CUX=V3(Math.cos(CFI),0,-Math.sin(CFI)),RRE=[[.270,.030,.5],[.180,.035,.5]].map(([x,z,a])=>mul(MX(x,CIN.b+.0002,z,0,a),MX(0,0,0,-Math.PI/2))),RMA=new THREE.Matrix4().makeBasis(V3(0,-1,0),CUX,CNZ),rme=e=>RMA.setPosition(V3(0,CIN.l+.0003+e,0).addScaledVector(CUX,-CDU).addScaledVector(CNZ,CDN));
+/* ================= la regla, para medir x ================= */
+// De 30 cm y horizontal, como en la ficha: el canto graduado, a la altura del centro de la esfera, y el cero, en la vertical del punto de fijación. Va por fuera de la puerta (XRG) y sus cifras miran a quien mide. La otra mano la sujeta por el extremo, en ZRG. RGW, RGT: su ancho (mm) y su grueso (m). Guardada, está tumbada en la mesa, detrás y a la izquierda (RRG: con la pantalla apaisada y en un móvil en vertical). rre(y): su sitio, con el canto a la altura y
+const RGW=26.7,RGT=.0018,XRG=-.0885,ZRG=.2900,REG=new THREE.Group();SC.add(REG);const RGB=reglaP(REG,300,RGW,RGT),RRG=[[-.250,-.455],[-.230,-.300]].map(([x,z])=>mul(MX(x,.0002,z,0,.05),MX(0,0,0,-Math.PI/2))),RGA=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)),rre=y=>RGA.setPosition(XRG,y,0);
 /* ================= la mano que la suelta ================= */
 // La mano y su postura son las del Laboratorio de Física: coge la esfera entre el pulgar y los dos primeros dedos, desde el lado del alumno y con los dedos apuntando al péndulo; cabe entre los brazos de la puerta y, al abrirse, la esfera sale entre ellos. EJM: el eje de la pieza y el antebrazo, con el hilo vertical
-const EJM=[V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az))],MAN=mano(SC,MANO_PEN);aparta([MAN]);
+const EJM=[V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az))],MAN=mano(SC,MANO_PEN);
+//@@FILE ../fai-aco/mano.js
+// la otra, la izquierda, sujeta la regla por los dos cantos: el pulgar, por arriba, y los dedos, por debajo. La postura es la de las pesas de los péndulos acoplados, que son igual de anchas
+const MAR=mano(SC,MANO_ACO,true).ejes(V3(-1,0,0),V3(0,0,1));aparta([MAN],[MAR,true]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+movil(PUE,BOL,MAN.g,RGG,REG,MAR.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));

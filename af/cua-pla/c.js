@@ -114,11 +114,11 @@ function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=
 
 /* ----- el dibujo de la guía, en movimiento ----- */
 // El profesor, 28 dic 2026, 17:10: «una especie de esquema móvil en el tiempo, donde se vean electrones que llegan al otro lado y otros que no son capaces de llegar. Y además que al variar los sliders también varíe esa ilustración».
-// Cada fotón que llega al cátodo arranca un electrón. El electrón sale con más o menos energía, hasta la máxima que permite el filtro, y la tensión lo va frenando; son los mismos valores con los que se calcula la corriente. El que llega al ánodo sigue por el cable hasta el cátodo, y el que no llega se vuelve por el vacío. Solo se mueve mientras se ve.
+// Cada fotón que llega al cátodo arranca un electrón. El electrón sale con más o menos energía, hasta la máxima que permite el filtro, y la tensión lo va frenando; son los mismos valores con los que se calcula la corriente. El que llega al ánodo sigue por el cable hasta el cátodo, y el que no llega se vuelve por el vacío. Solo se mueve mientras se ve, y también en los ordenadores que llevan quitadas las animaciones de Windows, como el portátil del profesor: ahí se quedaba quieto.
 // Medidas del dibujo (af/esq/cua_pla.py): k y a, cátodo y ánodo; y, altura del haz; yb, extremo de las placas; yc, el cable. v: velocidad con 1 eV; f, w: la de los fotones y la del cable; n: fotones por segundo; c: el color de cada filtro, que se lea con la página clara y con la oscura
 const PLD={k:304,a:170,y:46,yb:114,yc:166,v:165,f:150,w:95,n:4.2,c:['#7a45e6','#9257ee','#3f78f2','#23a455','#d39c00'],si:'#e8590c',no:'#8b98a6'};
 let PLV=null,plaR=0;const saleE=()=>{plaR=(plaR+.618034)%1;return 1-.92*Math.pow(plaR,1.3)}; // la energía con que sale cada electrón, respecto de la máxima
-function plaLee(){if(PLV){cancelAnimationFrame(PLV.r);PLV.o.disconnect();PLV=null}const s=document.querySelector('#side .pla');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function plaLee(){if(PLV){cancelAnimationFrame(PLV.r);PLV.o.disconnect();PLV=null}const s=document.querySelector('#side .pla');if(!s)return;
  const q=k=>[...s.querySelectorAll('.'+k)],P=PLV={s,mov:q('mov')[0],fil:q('fil')[0],luz:q('luz')[0],tap:q('tap')[0],lam:q('lam')[0],ele:q('ele')[0],sig:q('sig'),F:[],E:[],ac:0,t:0,r:0,ve:false,c:'',g:''};q('est').forEach(e=>e.style.display='none');
  P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve||P!==PLV)return;P.ve=v;P.t=0;if(v)P.r=requestAnimationFrame(plaMueve);else cancelAnimationFrame(P.r)});P.o.observe(s);for(let i=0;i<220;i++)plaPaso(.02)}
 // lo que no se mueve solo: el color del filtro, la lámpara, la tapa y los signos de la tensión

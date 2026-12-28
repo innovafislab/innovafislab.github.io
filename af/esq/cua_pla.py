@@ -7,6 +7,7 @@ CAR='cua-pla'
 # cátodo, ánodo, altura del haz, extremos de las dos placas y altura del cable: los mismos números, en PLD (c.js)
 XK,XA,YL,YK,YA,YB,YC=304,170,46,30,60,114,166
 VDE='#23a455' # el filtro que está puesto al abrir, el verde de 546 nm
+NO='#8b98a6' # los electrones que no llegan: el mismo gris que en movimiento (PLD.no, en c.js)
 def d(en):
     t=lambda a,b:b if en else a;o='';g=lambda k,q:'<g class="%s">%s</g>'%(k,q)
     # lámpara y filtro
@@ -26,9 +27,9 @@ def d(en):
         # v: velocidad de salida, en longitudes de la célula por unidad de tiempo; a: frenado
         te=(v-math.sqrt(v*v-2*a))/a if v*v>2*a else 2*v/a;return [(XK-5-(XK-XA-9)*(v*u-a*u*u/2),YL+6+(y1-YL-6)*u/te) for u in (te*i/n for i in range(n+1))]
     q=''
-    for v,y1,k in ((1.6,82,1),(1.02,106,0)):
-        p=tray(v,1.0,y1);q+=P(p[:-2],NA,1.8);x,y=p[-1];u,w=p[-3];q+=V(x,y,math.atan2(y-w,x-u),NA,7)
-    q+=Bc(XK-8,YL+7,3.6,NA)+T(226,57,t('rápido','fast'),NA,12.5)+T(222,99,t('lento','slow'),NA,12.5)+V(XA,150,math.pi/2,NA,8)+V(XK,142,-math.pi/2,NA,8)
+    for v,y1,k in ((1.02,106,NO),(1.6,82,NA)):
+        p=tray(v,1.0,y1);q+=P(p[:-2],k,1.8);x,y=p[-1];u,w=p[-3];q+=V(x,y,math.atan2(y-w,x-u),k,7)
+    q+=Bc(XK-8,YL+7,3.6,NA)+T(226,57,t('rápido','fast'),NA,12.5)+T(222,99,t('lento','slow'),NO,12.5)+V(XA,150,math.pi/2,NA,8)+V(XK,142,-math.pi/2,NA,8)
     o+=g('est',q)+g('mov','')+g('ele',T(XA-9,158,t('electrones','electrons'),NA,12.5,'end'))
     # el medidor, encima de los electrones que pasan por el cable
     o+=C(262,YC,13,None,1.7,'var(--bg,none)')+T(262,YC+5,'_I_',None,13)
