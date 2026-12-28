@@ -211,60 +211,46 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Un calefactor eléctrico, sujeto a la tapa de un cilindro de metal, lo calienta por efecto Joule. Se mide cómo sube la temperatura con el tiempo y se obtiene el calor específico del aluminio y del cobre.</p>
+<p>Medir el calor específico <i>c</i> del aluminio y del cobre calentando un cilindro de cada metal con un calefactor eléctrico.</p>
 <h2>Fundamento</h2>
-<p>Si por el calefactor pasa una corriente <i>I</i> con una tensión <i>V</i> entre sus bornes, disipa una potencia</p>
-<div class="eq" data-tex="P=I\,V" aria-label="P igual a I por V"><i>P</i> = <i>I</i> <i>V</i></div>
-<p>En un tiempo Δ<i>t</i> le da al cilindro un calor <i>Q</i> = <i>I</i> <i>V</i> Δ<i>t</i>. Si no se pierde nada hacia el aire, ese calor es el que eleva su temperatura en Δ<i>T</i>,</p>
+<p>Con una corriente <i>I</i> y una tensión <i>V</i>, el calefactor da al cilindro en un tiempo Δ<i>t</i> un calor <i>IV</i>&nbsp;Δ<i>t</i>. Si no se pierde nada hacia el aire, su temperatura sube en Δ<i>T</i>:</p>
 <div class="eq" data-tex="I\,V\,\Delta t=c\,m\,\Delta T" aria-label="I por V por incremento de t igual a c por m por incremento de T"><i>I</i> <i>V</i> Δ<i>t</i> = <i>c</i> <i>m</i> Δ<i>T</i></div>
-<p>donde <i>m</i> es la masa del cilindro y <i>c</i>, el calor específico del metal.</p>
+<p>donde <i>m</i> es la masa del cilindro.</p>
 <h2>Qué hacer</h2>
-<p>El cilindro de aluminio ya está conectado a la fuente, que le da 12&nbsp;V, y se está calentando. Su calefactor es un transistor y tiene polaridad: el cable rojo, del +, va al borne unido a su lengüeta de metal, y el azul, del −, al de la arandela blanca. En el agujero central entra la sonda de un termopar, una varilla de acero con mango, y el polímetro, puesto en °C, enseña la temperatura.</p>
-<p><b>La corriente.</b> Comprueba que la fuente marca 12,0&nbsp;V y anota la corriente <i>I</i>. La tensión se cambia con «Tensión» o girando los mandos de la fuente.</p>
-<p><b>Las medidas.</b> Pulsa «Empezar de cero»: el cilindro vuelve a estar frío, la fuente se enciende y el cronómetro arranca. Los primeros segundos la temperatura apenas cambia, porque el calor tarda en llegar de la tapa a la sonda. En cuanto suba con regularidad, elige una temperatura de partida y anota el tiempo. Desde ahí, apunta lo que marca el cronómetro cada vez que la temperatura suba 2&nbsp;°C, hasta llegar a unos 50&nbsp;°C.</p>
-<p>Con el aluminio se tardan unos ocho minutos, y con el cobre, once. «×5» y «×15» hacen pasar el tiempo más deprisa en todo el montaje, también en el cronómetro, y «Pausa» lo detiene mientras escribes.</p>
-<p>Pulsa «Cobre» para conectar el otro cilindro y repite las medidas. Mira de nuevo la corriente al terminar cada una: ¿sigue siendo la del principio?</p>
-<p><b>Resultado.</b> Resta a cada tiempo y a cada temperatura los de partida. Representa Δ<i>t</i> frente a Δ<i>T</i> para cada metal y ajusta la recta Δ<i>t</i> = <i>a</i>Δ<i>T</i> + <i>b</i>. A partir del ajuste, obtén el calor específico <i>c</i> de cada uno y compáralo con el valor tabulado.</p>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th>Δ<i>T</i> ± <i>ε</i> (°C)</th><th>Aluminio: Δ<i>t</i> ± <i>ε</i> (s)</th><th>Cobre: Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>2,0</td><td></td><td></td></tr><tr><td>4,0</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
-<table><tr><th>Metal</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s/°C)</th><th><i>b</i> ± <i>ε</i> (s)</th><th><i>r</i></th><th><i>c</i> ± <i>ε</i> (J/kg·°C)</th></tr><tr><td>Aluminio</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Cobre</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>Una serie.</b> Con la fuente a 12,0&nbsp;V, pulsa «Empezar de cero»: el cronómetro arranca. Anota la corriente <i>I</i>. Cuando la temperatura suba con regularidad, anota la de partida y su tiempo y, desde ahí, el tiempo cada 2&nbsp;°C, hasta unos 50&nbsp;°C.</p>
+<p>El aluminio tarda unos ocho minutos y el cobre, once. «×5» y «×15» aceleran el tiempo, también el del cronómetro, y «Pausa» lo detiene para anotar.</p>
+<p>Pulsa «Cobre» y repítela. Mira si la corriente sigue siendo la del principio al terminar cada una.</p>
+<p><b>Resultado.</b> Resta a cada tiempo y a cada temperatura los de partida. Representa Δ<i>t</i> frente a Δ<i>T</i>, ajusta la recta Δ<i>t</i>&nbsp;=&nbsp;<i>a</i>&nbsp;Δ<i>T</i>&nbsp;+&nbsp;<i>b</i> y obtén <i>c</i> con su error. Compáralo con el valor tabulado.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th>Δ<i>T</i> ± <i>ε</i> (°C)</th><th>Aluminio: Δ<i>t</i> ± <i>ε</i> (s)</th><th>Cobre: Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>2,0</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table><tr><th>Metal</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s/°C)</th><th><i>b</i> ± <i>ε</i> (s)</th><th><i>r</i></th><th><i>c</i> ± <i>ε</i> (J/kg·°C)</th></tr><tr><td>Al</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Cu</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Masas de los cilindros: <i>m</i><sub>Al</sub> = 226,4&nbsp;±&nbsp;0,1&nbsp;g y <i>m</i><sub>Cu</sub> = 748,6&nbsp;±&nbsp;0,1&nbsp;g.</p>
-<p><i>I</i> y <i>V</i> se leen en las pantallas de la fuente, que dan centésimas de amperio y décimas de voltio: sus errores son 0,01&nbsp;A y 0,1&nbsp;V.</p>
-<p><i>T</i> se lee en el polímetro, que da décimas: su error es 0,1&nbsp;°C.</p>
-<p><i>t</i> se lee en el cronómetro. Aunque dé centésimas, quien manda es el termómetro, que tarda unos dos segundos en subir una décima: ese es el error de cada tiempo.</p>
+<p><i>m</i><sub>Al</sub>&nbsp;=&nbsp;226,4&nbsp;±&nbsp;0,1&nbsp;g y <i>m</i><sub>Cu</sub>&nbsp;=&nbsp;748,6&nbsp;±&nbsp;0,1&nbsp;g.</p>
+<p>El error de <i>I</i> es 0,01&nbsp;A, el de <i>V</i>, 0,1&nbsp;V y el de <i>T</i>, 0,1&nbsp;°C: una unidad de la última cifra. El de cada tiempo, unos 2&nbsp;s, lo que tarda el termómetro en subir una décima.</p>
 <h2>Vista</h2>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca, y otro para volver. Los tres mandos de la fuente giran al arrastrarlos o al tocar una raya de su escala: el que limita la corriente, y el fino y el grueso de la tensión. El botón «ENCENDIDO» la enciende y la apaga. En el cronómetro, el botón de la derecha lo para y lo pone en marcha, y el de la izquierda congela la lectura sin parar la cuenta. También funcionan las teclas y la rueda del polímetro. Para conectar el otro cilindro, basta con tocarlo. «Visualizar el calor» enseña la corriente que circula por los cables y el calor que sale del calefactor y se reparte por el metal. El altavoz quita o pone el sonido.</p>
-<p class="note">Gemelo de la práctica: el cilindro pierde algo de calor hacia el aire y la resistencia del calefactor cambia un poco al calentarse, como en el laboratorio · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>An electric heater, fixed to the lid of a metal cylinder, heats it by the Joule effect. The rise of the temperature with time is measured, and from it comes the specific heat of aluminium and of copper.</p>
+<p>To measure the specific heat <i>c</i> of aluminium and of copper by heating a cylinder of each metal with an electric heater.</p>
 <h2>Theory</h2>
-<p>If a current <i>I</i> flows through the heater with a voltage <i>V</i> between its terminals, it dissipates a power</p>
-<div class="eq" data-tex="P=I\,V" aria-label="P equals I times V"><i>P</i> = <i>I</i> <i>V</i></div>
-<p>In a time Δ<i>t</i> it gives the cylinder a heat <i>Q</i> = <i>I</i> <i>V</i> Δ<i>t</i>. If nothing is lost to the air, that heat is what raises its temperature by Δ<i>T</i>,</p>
+<p>With a current <i>I</i> and a voltage <i>V</i>, the heater gives the cylinder in a time Δ<i>t</i> a heat <i>IV</i>&nbsp;Δ<i>t</i>. If nothing is lost to the air, its temperature rises by Δ<i>T</i>:</p>
 <div class="eq" data-tex="I\,V\,\Delta t=c\,m\,\Delta T" aria-label="I times V times delta t equals c times m times delta T"><i>I</i> <i>V</i> Δ<i>t</i> = <i>c</i> <i>m</i> Δ<i>T</i></div>
-<p>where <i>m</i> is the mass of the cylinder and <i>c</i>, the specific heat of the metal.</p>
+<p>where <i>m</i> is the mass of the cylinder.</p>
 <h2>What to do</h2>
-<p>The aluminium cylinder is already connected to the source, which gives it 12&nbsp;V, and it is heating up. Its heater is a transistor and has polarity: the red wire, from the +, goes to the terminal joined to its metal tab, and the blue one, from the −, to the one with the white washer. The probe of a thermocouple, a steel rod with a handle, goes into the central hole, and the multimeter, set to °C, shows the temperature.</p>
-<p><b>The current.</b> Check that the source reads 12.0&nbsp;V and write down the current <i>I</i>. The voltage is changed with «Voltage» or by turning the knobs of the source.</p>
-<p><b>The measurements.</b> Press «Start from zero»: the cylinder is cold again, the source is turned on and the stopwatch starts. For the first few seconds the temperature hardly changes, because the heat takes a while to get from the lid to the probe. As soon as it rises steadily, choose a starting temperature and write down the time. From there on, write down what the stopwatch reads each time the temperature rises by 2&nbsp;°C, until it reaches about 50&nbsp;°C.</p>
-<p>With aluminium it takes about eight minutes, and with copper, eleven. «×5» and «×15» make time go faster in the whole setup, the stopwatch included, and «Pause» stops it while you are writing.</p>
-<p>Press «Copper» to connect the other cylinder and repeat the measurements. Look at the current again at the end of each one: is it still the same as at the start?</p>
-<p><b>Result.</b> Subtract the starting values from each time and each temperature. Plot Δ<i>t</i> against Δ<i>T</i> for each metal and fit the straight line Δ<i>t</i> = <i>a</i>Δ<i>T</i> + <i>b</i>. From the fit, obtain the specific heat <i>c</i> of each one and compare it with the tabulated value.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th>Δ<i>T</i> ± <i>ε</i> (°C)</th><th>Aluminium: Δ<i>t</i> ± <i>ε</i> (s)</th><th>Copper: Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>2.0</td><td></td><td></td></tr><tr><td>4.0</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
-<table><tr><th>Metal</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s/°C)</th><th><i>b</i> ± <i>ε</i> (s)</th><th><i>r</i></th><th><i>c</i> ± <i>ε</i> (J/kg·°C)</th></tr><tr><td>Aluminium</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Copper</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>One series.</b> With the source at 12.0&nbsp;V, press “Start from zero”: the stopwatch starts. Write down the current <i>I</i>. When the temperature rises steadily, write down the starting one and its time and, from there, the time every 2&nbsp;°C, up to about 50&nbsp;°C.</p>
+<p>Aluminium takes about eight minutes and copper, eleven. “×5” and “×15” speed up time, also that of the stopwatch, and “Pause” stops it so that you can write.</p>
+<p>Press “Copper” and repeat it. Check whether the current is still the one at the start when each one ends.</p>
+<p><b>Result.</b> Subtract the starting values from each time and each temperature. Plot Δ<i>t</i> against Δ<i>T</i>, fit the straight line Δ<i>t</i>&nbsp;=&nbsp;<i>a</i>&nbsp;Δ<i>T</i>&nbsp;+&nbsp;<i>b</i> and obtain <i>c</i> with its error. Compare it with the tabulated value.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th>Δ<i>T</i> ± <i>ε</i> (°C)</th><th>Aluminium: Δ<i>t</i> ± <i>ε</i> (s)</th><th>Copper: Δ<i>t</i> ± <i>ε</i> (s)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>2.0</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table><tr><th>Metal</th><th><i>I</i> ± <i>ε</i> (A)</th><th><i>V</i> ± <i>ε</i> (V)</th><th><i>a</i> ± <i>ε</i> (s/°C)</th><th><i>b</i> ± <i>ε</i> (s)</th><th><i>r</i></th><th><i>c</i> ± <i>ε</i> (J/kg·°C)</th></tr><tr><td>Al</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Cu</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>Masses of the cylinders: <i>m</i><sub>Al</sub> = 226.4&nbsp;±&nbsp;0.1&nbsp;g and <i>m</i><sub>Cu</sub> = 748.6&nbsp;±&nbsp;0.1&nbsp;g.</p>
-<p><i>I</i> and <i>V</i> are read on the displays of the source, which give hundredths of an ampere and tenths of a volt: their errors are 0.01&nbsp;A and 0.1&nbsp;V.</p>
-<p><i>T</i> is read on the multimeter, which gives tenths: its error is 0.1&nbsp;°C.</p>
-<p><i>t</i> is read on the stopwatch. Although the stopwatch gives hundredths, it is the thermometer that decides, because it takes about two seconds to rise by a tenth: that is the error of each time.</p>
+<p><i>m</i><sub>Al</sub>&nbsp;=&nbsp;226.4&nbsp;±&nbsp;0.1&nbsp;g and <i>m</i><sub>Cu</sub>&nbsp;=&nbsp;748.6&nbsp;±&nbsp;0.1&nbsp;g.</p>
+<p>The error of <i>I</i> is 0.01&nbsp;A, that of <i>V</i>, 0.1&nbsp;V and that of <i>T</i>, 0.1&nbsp;°C: one unit of the last digit. That of each time, about 2&nbsp;s, what the thermometer takes to rise by one tenth.</p>
 <h2>View</h2>
-<p>With «Show help» on, point at an instrument or at one of its parts, and a box tells you what it is for in this experiment. On a phone, the first tap explains it and the second one uses the part.</p>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on a part (away from buttons and knobs) to see it close up, and another one to go back. The three knobs of the source turn when you drag them or tap a line of their scale: the one that limits the current, and the fine and coarse ones of the voltage. The «ENCENDIDO» (on) button turns it on and off. On the stopwatch, the button on the right stops it and starts it, and the one on the left freezes the reading without stopping the count. The keys and the dial of the multimeter work too. To connect the other cylinder, just tap it. «Show the heat» shows the current that flows through the wires and the heat that comes out of the heater and spreads through the metal. The loudspeaker turns the sound on or off.</p>
-<p class="note">Twin of the experiment: the cylinder loses some heat to the air and the resistance of the heater changes a little as it heats up, as in the laboratory · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

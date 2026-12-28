@@ -217,66 +217,52 @@ html body:not(#_) .mctl .mmbtn .nv{font-weight:500;opacity:.92}.mmbtn.hold{touch
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Un filamento calienta el aire encerrado en una botella y su presión sube. Con ese aumento de presión y la energía eléctrica que se ha gastado se obtiene la capacidad calorífica molar del aire a volumen constante, <i>C<sub>V</sub></i>.</p>
+<p>Medir la capacidad calorífica molar del aire a volumen constante, <i>C<sub>V</sub></i>, calentándolo dentro de una botella.</p>
 <h2>Fundamento</h2>
-<p>Con una tensión <i>U</i> y una corriente <i>I</i>, el filamento le da al aire en un tiempo Δ<i>t</i> el calor</p>
-<div class="eq" data-tex="\Delta Q=U\,I\,\Delta t" aria-label="incremento de Q igual a U por I por incremento de t">Δ<i>Q</i> = <i>U</i> <i>I</i> Δ<i>t</i></div>
-<p>El aire se calienta y su presión sube Δ<i>p</i>. Al medirla, el aceite del manómetro se aparta y deja al gas un poco más de volumen, Δ<i>V</i> = <i>a</i> Δ<i>p</i>, donde <i>a</i> es una constante del manómetro. Si se tiene en cuenta esa corrección,</p>
+<p>Con una tensión <i>U</i> y una corriente <i>I</i>, un filamento da al aire en un tiempo Δ<i>t</i> un calor <i>UI</i>&nbsp;Δ<i>t</i>, y su presión sube Δ<i>p</i>. Como el aceite del manómetro se aparta un poco al medirla, hay que hacer una corrección:</p>
 <div class="eq" data-tex="C_V=\dfrac{p_0V_0}{T_0}\left(\dfrac{U\,I\,\Delta t}{(a\,p+V)\,\Delta p}-\dfrac{a\,p}{a\,p+V}\right)" aria-label="C sub V igual a p cero por V cero entre T cero, por la diferencia entre U I incremento de t partido por a p más V por incremento de p, y a p partido por a p más V"><i>C<sub>V</sub></i> = (<i>p</i><sub>0</sub><i>V</i><sub>0</sub>/<i>T</i><sub>0</sub>) [<i>U</i> <i>I</i> Δ<i>t</i> / ((<i>a</i> <i>p</i> + <i>V</i>) Δ<i>p</i>) − <i>a</i> <i>p</i> / (<i>a</i> <i>p</i> + <i>V</i>)]</div>
-<p><i>V</i> es el volumen de la botella; <i>p</i>, la presión atmosférica del laboratorio, y <i>V</i><sub>0</sub>, el volumen que ocupa un mol de gas a la presión <i>p</i><sub>0</sub> y la temperatura <i>T</i><sub>0</sub>.</p>
+<p>donde <i>V</i> es el volumen de la botella, <i>p</i>, la presión del laboratorio, <i>a</i>, la constante del manómetro y <i>V</i><sub>0</sub>, el volumen de un mol de gas a la presión <i>p</i><sub>0</sub> y la temperatura <i>T</i><sub>0</sub>.</p>
 <h2>Qué hacer</h2>
-<p>Está todo montado y encendido. Mientras mantienes pulsado «Calentar» pasa corriente por el filamento. El cronómetro va en la otra mano: se pone en marcha a la vez que aprietas y se para cuando sueltas.</p>
-<p>El manómetro da la presión en milibares, y 1&nbsp;mbar es 1&nbsp;hPa. Su ventanilla marca un alcance de 2&nbsp;mbar, así que en la escala vale la numeración de abajo.</p>
-<p><b>Antes de empezar.</b> Anota la presión <i>p</i> y la temperatura <i>T</i> del laboratorio, que da la estación, y elige con «Tensión» un valor entre 5 y 10&nbsp;V. El mando V de la fuente tiene una raya por voltio. A partir de unos 11&nbsp;V la corriente se sale de la escala de 200&nbsp;mA y el amperímetro marca solo un 1.</p>
-<p><b>Cada medida.</b> Con la llave cerrada y el aceite en el cero, mantén pulsado «Calentar» entre 1 y 3&nbsp;s, sin que Δ<i>p</i> pase de 1&nbsp;hPa. Mientras lo pulsas, lee <i>U</i> en el polímetro naranja e <i>I</i> en el azul. En cuanto lo sueltes, lee Δ<i>p</i> en la escala del manómetro, donde acaba el aceite rojo, y Δ<i>t</i> en el cronómetro. El recuadro enseña esa escala ampliada.</p>
-<p><b>Entre una medida y otra.</b> Pulsa «Abrir la llave» para que la botella vuelva a la presión del laboratorio. Espera unos 5&nbsp;s a que el aire se enfríe y pulsa «Cerrar la llave». Si el aceite no se queda en el cero, ábrela otra vez.</p>
-<p><b>Cuántas medidas.</b> Haz 10, con tiempos distintos. Después repite la tabla con otras dos tensiones.</p>
-<p><b>Resultado.</b> Para cada tensión, representa Δ<i>p</i> frente a Δ<i>t</i> y ajusta la recta Δ<i>p</i> = <i>m</i>Δ<i>t</i> + <i>n</i>, con su coeficiente de correlación <i>r</i>. Calcula <i>C<sub>V</sub></i> con cada gráfica y la media de los tres valores, con su error. Discute si corresponde a los grados de libertad que esperas para las moléculas del aire.</p>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th>Laboratorio</th><th><i>p</i> ± <i>ε</i> (hPa)</th><th><i>T</i> ± <i>ε</i> (°C)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
-<table><tr><th>Δ<i>p</i> ± <i>ε</i> (hPa)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>… 10 filas</td><td></td><td></td><td></td></tr></table>
-<table><tr><th>Tensión</th><th><i>m</i> ± <i>ε</i> (hPa/s)</th><th><i>n</i> ± <i>ε</i> (hPa)</th><th><i>r</i></th><th><i>C<sub>V</sub></i> ± <i>ε</i> (J/mol·K)</th></tr><tr><td>1.ª</td><td></td><td></td><td></td><td></td></tr><tr><td>2.ª</td><td></td><td></td><td></td><td></td></tr><tr><td>3.ª</td><td></td><td></td><td></td><td></td></tr></table>
+<p>Anota la presión <i>p</i> y la temperatura <i>T</i> del laboratorio, que da la estación, y elige con «Tensión» un valor entre 5 y 10&nbsp;V.</p>
+<p><b>Una medida.</b> Con la llave cerrada y el aceite en el cero, mantén pulsado «Calentar» entre 1 y 3&nbsp;s, sin que Δ<i>p</i> pase de 1&nbsp;hPa. Mientras tanto, lee <i>U</i> en el polímetro naranja e <i>I</i> en el azul. Al soltar, lee Δ<i>p</i> en el manómetro y Δ<i>t</i> en el cronómetro.</p>
+<p>Antes de la siguiente, pulsa «Abrir la llave», espera unos 5&nbsp;s a que el aire se enfríe y pulsa «Cerrar la llave».</p>
+<p>Haz diez medidas con tiempos distintos y repite la tabla con otras dos tensiones.</p>
+<p><b>Resultado.</b> Para cada tensión, representa Δ<i>p</i> frente a Δ<i>t</i>, ajusta la recta Δ<i>p</i>&nbsp;=&nbsp;<i>m</i>&nbsp;Δ<i>t</i>&nbsp;+&nbsp;<i>n</i> y obtén <i>C<sub>V</sub></i>. Calcula la media de los tres valores con su error y discute si corresponde a los grados de libertad que esperas para las moléculas del aire.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>p</i> ± <i>ε</i> (hPa)</th><th><i>T</i> ± <i>ε</i> (°C)</th></tr><tr><td>&nbsp;</td><td></td></tr></table>
+<table><tr><th>Δ<i>p</i> ± <i>ε</i> (hPa)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table><tr><th>Tensión</th><th><i>m</i> ± <i>ε</i> (hPa/s)</th><th><i>n</i> ± <i>ε</i> (hPa)</th><th><i>r</i></th><th><i>C<sub>V</sub></i> ± <i>ε</i> (J/mol·K)</th></tr><tr><td>1.ª</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>3.ª</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>V</i> = 10,0&nbsp;±&nbsp;0,1&nbsp;L. Constante del manómetro: <i>a</i> = 0,855&nbsp;cm³/hPa. Gas en condiciones normales: <i>p</i><sub>0</sub> = 1013&nbsp;hPa, <i>T</i><sub>0</sub> = 273,2&nbsp;K y <i>V</i><sub>0</sub> = 22,414&nbsp;L/mol.</p>
-<p>Δ<i>p</i> se lee en la escala del manómetro, que tiene una raya cada 0,1&nbsp;mbar, es decir, cada 0,1&nbsp;hPa. Como entre dos rayas se puede estimar el valor, su error es media división, 0,05&nbsp;hPa.</p>
-<p>Δ<i>t</i> se lee en el cronómetro, que da centésimas de segundo. El pulsador y el cronómetro se aprietan con las dos manos y no coinciden del todo, así que su error es mayor, 0,1&nbsp;s.</p>
-<p><i>U</i> e <i>I</i> se leen en los polímetros. Su error es una unidad de la última cifra: 0,01&nbsp;V y 0,1&nbsp;mA.</p>
-<p><i>p</i> y <i>T</i> se leen en la estación: 1&nbsp;hPa y 0,1&nbsp;°C.</p>
+<p><i>V</i>&nbsp;=&nbsp;10,0&nbsp;±&nbsp;0,1&nbsp;L, <i>a</i>&nbsp;=&nbsp;0,855&nbsp;cm³/hPa, <i>p</i><sub>0</sub>&nbsp;=&nbsp;1013&nbsp;hPa, <i>T</i><sub>0</sub>&nbsp;=&nbsp;273,2&nbsp;K y <i>V</i><sub>0</sub>&nbsp;=&nbsp;22,414&nbsp;L/mol.</p>
+<p>El error de Δ<i>p</i> es 0,05&nbsp;hPa, media división del manómetro. En su escala vale la numeración de abajo, y 1&nbsp;mbar es 1&nbsp;hPa.</p>
+<p>El error de Δ<i>t</i> es 0,1&nbsp;s, porque el pulsador y el cronómetro se aprietan a la vez con las dos manos. El de las demás lecturas es una unidad de la última cifra.</p>
 <h2>Vista</h2>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato o sobre una de sus piezas, y un recuadro te dice para qué sirve en esta práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca, y otro para volver. En la escena también puedes mantener apretado el botón blanco del pulsador, tocar la llave de vidrio, girar los mandos de la fuente y usar las teclas y las ruedas de los polímetros, la estación y el cronómetro. Si la rueda del amperímetro no está en una escala de mA, el circuito queda abierto y el filamento no calienta. «Visualizar el gas» enseña las moléculas del aire (en naranja, las que el filamento acelera) y la carga que recorre el circuito. El altavoz quita o pone el sonido, y si tocas la mesa, tiembla todo el montaje.</p>
-<p class="note">Gemelo de la práctica: el filamento tarda un momento en ceder su calor, el aire se enfría contra el vidrio y el aceite se mueve con algo de retraso, como en el laboratorio. Solo va más deprisa el enfriamiento con la llave abierta · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>A filament heats the air enclosed in a bottle and its pressure rises. From that increase in pressure and the electrical energy spent comes the molar heat capacity of the air at constant volume, <i>C<sub>V</sub></i>.</p>
+<p>To measure the molar heat capacity of air at constant volume, <i>C<sub>V</sub></i>, by heating it inside a bottle.</p>
 <h2>Theory</h2>
-<p>With a voltage <i>U</i> and a current <i>I</i>, in a time Δ<i>t</i> the filament gives the air the heat</p>
-<div class="eq" data-tex="\Delta Q=U\,I\,\Delta t" aria-label="delta Q equals U times I times delta t">Δ<i>Q</i> = <i>U</i> <i>I</i> Δ<i>t</i></div>
-<p>The air heats up and its pressure rises by Δ<i>p</i>. When it is measured, the oil of the manometer moves aside and leaves the gas a little more volume, Δ<i>V</i> = <i>a</i> Δ<i>p</i>, where <i>a</i> is a constant of the manometer. If that correction is taken into account,</p>
+<p>With a voltage <i>U</i> and a current <i>I</i>, a filament gives the air in a time Δ<i>t</i> a heat <i>UI</i>&nbsp;Δ<i>t</i>, and its pressure rises by Δ<i>p</i>. As the oil of the manometer moves aside a little when measuring it, a correction is needed:</p>
 <div class="eq" data-tex="C_V=\dfrac{p_0V_0}{T_0}\left(\dfrac{U\,I\,\Delta t}{(a\,p+V)\,\Delta p}-\dfrac{a\,p}{a\,p+V}\right)" aria-label="C sub V equals p zero times V zero over T zero, times the difference between U I delta t over a p plus V times delta p, and a p over a p plus V"><i>C<sub>V</sub></i> = (<i>p</i><sub>0</sub><i>V</i><sub>0</sub>/<i>T</i><sub>0</sub>) [<i>U</i> <i>I</i> Δ<i>t</i> / ((<i>a</i> <i>p</i> + <i>V</i>) Δ<i>p</i>) − <i>a</i> <i>p</i> / (<i>a</i> <i>p</i> + <i>V</i>)]</div>
-<p><i>V</i> is the volume of the bottle; <i>p</i>, the atmospheric pressure of the laboratory, and <i>V</i><sub>0</sub>, the volume taken up by one mole of gas at the pressure <i>p</i><sub>0</sub> and the temperature <i>T</i><sub>0</sub>.</p>
+<p>where <i>V</i> is the volume of the bottle, <i>p</i> is the pressure of the laboratory, <i>a</i> is the constant of the manometer and <i>V</i><sub>0</sub> is the volume of one mole of gas at the pressure <i>p</i><sub>0</sub> and the temperature <i>T</i><sub>0</sub>.</p>
 <h2>What to do</h2>
-<p>Everything is set up and switched on. While you keep «Heat» pressed, current flows through the filament. The stopwatch goes in the other hand: it is started at the same time as you press and stopped when you let go.</p>
-<p>The manometer gives the pressure in millibars, and 1&nbsp;mbar is 1&nbsp;hPa. Its small window shows a range of 2&nbsp;mbar, so on the scale the lower numbers are the valid ones.</p>
-<p><b>Before you start.</b> Write down the pressure <i>p</i> and the temperature <i>T</i> of the laboratory, given by the weather station, and choose with «Voltage» a value between 5 and 10&nbsp;V. The V knob of the source has one line per volt. From about 11&nbsp;V on, the current goes off the 200&nbsp;mA scale and the ammeter only shows a 1.</p>
-<p><b>Each measurement.</b> With the stopcock closed and the oil at zero, keep «Heat» pressed for between 1 and 3&nbsp;s, without letting Δ<i>p</i> go above 1&nbsp;hPa. While you are pressing it, read <i>U</i> on the orange multimeter and <i>I</i> on the blue one. As soon as you let go, read Δ<i>p</i> on the scale of the manometer, where the red oil ends, and Δ<i>t</i> on the stopwatch. The box shows that scale enlarged.</p>
-<p><b>Between one measurement and the next.</b> Press «Open the stopcock» so that the bottle goes back to the pressure of the laboratory. Wait about 5&nbsp;s for the air to cool down and press «Close the stopcock». If the oil does not stay at zero, open it again.</p>
-<p><b>How many measurements.</b> Take 10, with different times. Then repeat the table with another two voltages.</p>
-<p><b>Result.</b> For each voltage, plot Δ<i>p</i> against Δ<i>t</i> and fit the straight line Δ<i>p</i> = <i>m</i>Δ<i>t</i> + <i>n</i>, with its correlation coefficient <i>r</i>. Work out <i>C<sub>V</sub></i> with each graph and the mean of the three values, with its error. Discuss whether it corresponds to the degrees of freedom you expect for the molecules of the air.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th>Laboratory</th><th><i>p</i> ± <i>ε</i> (hPa)</th><th><i>T</i> ± <i>ε</i> (°C)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
-<table><tr><th>Δ<i>p</i> ± <i>ε</i> (hPa)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>… 10 rows</td><td></td><td></td><td></td></tr></table>
-<table><tr><th>Voltage</th><th><i>m</i> ± <i>ε</i> (hPa/s)</th><th><i>n</i> ± <i>ε</i> (hPa)</th><th><i>r</i></th><th><i>C<sub>V</sub></i> ± <i>ε</i> (J/mol·K)</th></tr><tr><td>1.ª</td><td></td><td></td><td></td><td></td></tr><tr><td>2.ª</td><td></td><td></td><td></td><td></td></tr><tr><td>3.ª</td><td></td><td></td><td></td><td></td></tr></table>
+<p>Write down the pressure <i>p</i> and the temperature <i>T</i> of the laboratory, given by the weather station, and choose with “Voltage” a value between 5 and 10&nbsp;V.</p>
+<p><b>One measurement.</b> With the stopcock closed and the oil at zero, keep “Heat” pressed for between 1 and 3&nbsp;s, without Δ<i>p</i> going over 1&nbsp;hPa. Meanwhile, read <i>U</i> on the orange multimeter and <i>I</i> on the blue one. When you let go, read Δ<i>p</i> on the manometer and Δ<i>t</i> on the stopwatch.</p>
+<p>Before the next one, press “Open the stopcock”, wait about 5&nbsp;s for the air to cool and press “Close the stopcock”.</p>
+<p>Take ten measurements with different times and repeat the table with another two voltages.</p>
+<p><b>Result.</b> For each voltage, plot Δ<i>p</i> against Δ<i>t</i>, fit the straight line Δ<i>p</i>&nbsp;=&nbsp;<i>m</i>&nbsp;Δ<i>t</i>&nbsp;+&nbsp;<i>n</i> and obtain <i>C<sub>V</sub></i>. Work out the mean of the three values with its error and discuss whether it corresponds to the degrees of freedom you expect for the molecules of air.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>p</i> ± <i>ε</i> (hPa)</th><th><i>T</i> ± <i>ε</i> (°C)</th></tr><tr><td>&nbsp;</td><td></td></tr></table>
+<table><tr><th>Δ<i>p</i> ± <i>ε</i> (hPa)</th><th>Δ<i>t</i> ± <i>ε</i> (s)</th><th><i>U</i> ± <i>ε</i> (V)</th><th><i>I</i> ± <i>ε</i> (mA)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
+<table><tr><th>Voltage</th><th><i>m</i> ± <i>ε</i> (hPa/s)</th><th><i>n</i> ± <i>ε</i> (hPa)</th><th><i>r</i></th><th><i>C<sub>V</sub></i> ± <i>ε</i> (J/mol·K)</th></tr><tr><td>1st</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>3rd</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>V</i> = 10.0&nbsp;±&nbsp;0.1&nbsp;L. Constant of the manometer: <i>a</i> = 0.855&nbsp;cm³/hPa. Gas at standard conditions: <i>p</i><sub>0</sub> = 1013&nbsp;hPa, <i>T</i><sub>0</sub> = 273.2&nbsp;K and <i>V</i><sub>0</sub> = 22.414&nbsp;L/mol.</p>
-<p>Δ<i>p</i> is read on the scale of the manometer, which has one line every 0.1&nbsp;mbar, that is, every 0.1&nbsp;hPa. As the value can be estimated between two lines, its error is half a division, 0.05&nbsp;hPa.</p>
-<p>Δ<i>t</i> is read on the stopwatch, which gives hundredths of a second. The push button and the stopwatch are pressed with both hands and do not quite coincide, so its error is larger, 0.1&nbsp;s.</p>
-<p><i>U</i> and <i>I</i> are read on the multimeters. Their error is one unit of the last digit: 0.01&nbsp;V and 0.1&nbsp;mA.</p>
-<p><i>p</i> and <i>T</i> are read on the weather station: 1&nbsp;hPa and 0.1&nbsp;°C.</p>
+<p><i>V</i>&nbsp;=&nbsp;10.0&nbsp;±&nbsp;0.1&nbsp;L, <i>a</i>&nbsp;=&nbsp;0.855&nbsp;cm³/hPa, <i>p</i><sub>0</sub>&nbsp;=&nbsp;1013&nbsp;hPa, <i>T</i><sub>0</sub>&nbsp;=&nbsp;273.2&nbsp;K and <i>V</i><sub>0</sub>&nbsp;=&nbsp;22.414&nbsp;L/mol.</p>
+<p>The error of Δ<i>p</i> is 0.05&nbsp;hPa, half a division of the manometer. On its scale, use the lower numbers; 1&nbsp;mbar is 1&nbsp;hPa.</p>
+<p>The error of Δ<i>t</i> is 0.1&nbsp;s, because the push button and the stopwatch are pressed at once with both hands. That of the other readings is one unit of the last digit.</p>
 <h2>View</h2>
-<p>With «Show help» on, point at an instrument or at one of its parts, and a box tells you what it is for in this experiment. On a phone, the first tap explains it and the second one uses the part.</p>
-<p>Drag to rotate; wheel or two fingers to zoom; double click on an instrument (away from buttons and knobs) to see it close up, and another one to go back. In the scene you can also keep the white button of the push button pressed, tap the glass stopcock, turn the knobs of the source and use the keys and the dials of the multimeters, the weather station and the stopwatch. If the dial of the ammeter is not on a mA scale, the circuit is left open and the filament does not heat. «Show the gas» shows the molecules of the air (in orange, those speeded up by the filament) and the charge that goes round the circuit. The speaker turns the sound off or on, and if you tap the table, the whole setup shakes.</p>
-<p class="note">Twin of the experiment: the filament takes a moment to give off its heat, the air cools down against the glass and the oil moves with some delay, as in the laboratory. Only the cooling with the stopcock open goes faster · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
