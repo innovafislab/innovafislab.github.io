@@ -5,7 +5,7 @@ const TR={W:.230,H:.168,D:.236,Y:.0120},TSK={dp:[-79,42.6],dn:[-79,23.4],a1:[-53
 const TRA=v=>v<1?-165+39*v:-145.5+19.5*v,TRV=a=>a<-126?(a+165)/39:(a+145.5)/19.5;
 function transIN(par,id='tr'){const g=new THREE.Group();par.add(g);const B=new Body(g),O={g,B,M:trM,sk:k=>trX(...TSK[k])},{W,H,D}=TR;B.push(trM);cajaIN(B,W,H,D);O.red=espaldaIN(B,W,H,D,RIG,['Fuente de alimentación','variable','230 V ~'],'e'+id,{par:g,F:trM,fus:-1});
  for(const k in TSK)if(k!=='pe')sockIN(B,MX(mm(TSK[k][0]),mm(TSK[k][1]),CUZ),k==='dp'?CU.roj:k==='dn'?M.blu:CU.neg);
- {const m=MX(mm(TSK.pe[0]),mm(TSK.pe[1]),CUZ);B.add(ring(.0043,.0060,-.0004,.0012,.0004,30),M.yel,mul(m,AZ)).add(ring(.0021,.0034,-.0004,.0004,.0002,22),M.gre,mul(m,AZ)).add(cyl(.0045,-.0006,.00012,.0001,24),M.blk2,mul(m,AZ))}
+ sockPE(B,MX(mm(TSK.pe[0]),mm(TSK.pe[1]),CUZ));
  // fusibles automáticos: casquillo negro con su botón; los tres se hunden al pulsarlos. El interruptor está detrás
  const cas=[[0,-.0002],[.0076,-.0002],[.0076,.0022],[.0066,.0034],[.0050,.0036],[.0048,.0030],[0,.0030]];for(const p of[TBR,...TBF])B.add(lathe(cas,.0006,38),CU.neg,mul(MX(mm(p[0]),mm(p[1]),CUZ),AZ));
  // patas

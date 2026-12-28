@@ -38,7 +38,7 @@ const G_ATC=lathe([[.0074,.0002],[.0122,.0002],[.0122,.0192],[.0108,.0210],[.007
 function altaIN(par,id='at'){const g=new THREE.Group();par.add(g);const B=new Body(g),{W,H,D}=AT,O={g,B,M:atM,sk:i=>atX(AT.S[0],AT.S[1][i])};B.push(atM);cajaIN(B,W,H,D);O.red=espaldaIN(B,W,H,D,RIG,['Fuente de alta tensión','230 V ~  50/60 Hz','20 VA'],'e'+id,{par:g,F:atM,fus:1});
  for(const s of[-1,1])for(const z of[-.0230,-D+.0250])B.add(lathe([[0,-AT.Y+.0002],[.0095,-AT.Y+.0002],[.0110,-AT.Y+.0020],[.0110,.0010],[0,.0010]],.0010,30),M.gom,MX(s*(W/2-.0240),0,z));
  for(const y of AT.S[1]){const m=mul(MX(mm(AT.S[0]),mm(y),CUZ),AZ);B.add(G_ATC,CU.neg,m).add(discoIN(.0076,.0030,24),M.blk2,m)}
- {const m=mul(MX(-.0005,.0295,CUZ),AZ);B.add(ring(.0044,.0070,-.0004,.0014,.0004,34),M.yel,m).add(ring(.0021,.0036,-.0004,.0006,.0002,22),M.gre,m).add(cyl(.0046,-.0006,.00012,.0001,24),M.blk2,m)}
+ sockPE(B,MX(-.0005,.0295,CUZ));
  // ventana de la pantalla: una placa negra de esquinas redondas y, encima, su cristal
  {const [x,y]=AT.D7;B.add(cuExt(cuRR(-38.6,-16.2,38.6,16.2,2.2,4),.0010,.0003,2,[],.03),CU.neg,MX(mm(x),mm(y),CUZ-.0002))}
  cuRot(B,.216,.154,8,(x,w,h)=>{const T='#22262b',X=v=>w/2+v,Y=v=>h-(v-7),t=(s,a,b,z,al='center',q=600)=>{x.fillStyle=T;cuT(x,s,X(a),Y(b),z,al,q)},L=(p,g=.55)=>{x.lineWidth=g;x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(X(a),Y(b)):x.moveTo(X(a),Y(b)));x.stroke()},dot=(a,b,r=1.25)=>{x.fillStyle=T;x.beginPath();x.arc(X(a),Y(b),r,0,7);x.fill()};x.strokeStyle=T;x.lineJoin='miter';

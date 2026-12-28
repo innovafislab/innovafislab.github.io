@@ -22,7 +22,7 @@ const dibJT=(x,k,en)=>{const {w:W,h:H}=HJT,r=azM(2311),az=(v,d)=>v+d*(2*r()-1),T
   delta=(X,Y,h,g)=>{pluma([[X+h*.40,Y-h],[X+h*.02,Y-h*.02],[X+h*.80,Y],[X+h*.42,Y-h*.98]],g,{pul:.12});return X+h*.86},
   mu=(X,Y,h,g)=>{curva([[X+h*.16,Y-h*.62],[X+h*.10,Y-h*.20],[X+h*.01,Y+h*.34]],g,{pul:.05});curva([[X+h*.15,Y-h*.40],[X+h*.17,Y-h*.06],[X+h*.36,Y-h*.02],[X+h*.52,Y-h*.30],[X+h*.55,Y-h*.62]],g,{pul:.05});curva([[X+h*.55,Y-h*.62],[X+h*.52,Y-h*.14],[X+h*.62,Y-h*.0],[X+h*.72,Y-h*.10]],g,{pul:.05});return X+h*.76};
  /* el tubo: x0 a x1; yc, su eje; hi, medio hueco; he, hasta fuera del aislante; el disco, de d0 a d1 */
- const x0=50,x1=370,yc=131,hi=25,he=34,d0=196,d1=222,caja=(a,b,c,d)=>y=>y.rect(a,b,c-a,d-b);
+ const x0=50,x1=370,yc=123,hi=25,he=34,d0=196,d1=222,caja=(a,b,c,d)=>y=>y.rect(a,b,c-a,d-b);
  lapiz(caja(x0+1,yc-hi+1,d0-1,yc+hi-1),[x0,yc-hi,d0,yc+hi],NA,.25,{an:-.55,p:1.30,g:1.6});lapiz(caja(d1+1,yc-hi+1,x1-1,yc+hi-1),[d1,yc-hi,x1,yc+hi],AZ_,.22,{an:-.55,p:1.30,g:1.6});
  for(const s of[-1,1]){const a=Math.min(yc+s*hi,yc+s*he),b=Math.max(yc+s*hi,yc+s*he);for(let u=x0+1;u<x1-4;u+=5.4*az(1,.10))pluma([[u,b-.8],[u+6.5+az(0,.5),a+.8]],.42,{pul:.10,col:'rgb(92,94,106)'});
   pluma([[x0-1,yc+s*hi],[x1+1,yc+s*hi]],1.05);pluma([[x0-1,yc+s*he],[x1+1,yc+s*he]],1.05);for(const u of[x0-1,x1+1])pluma([[u,yc+s*hi],[u,yc+s*he]],.95,{pul:.1})}
@@ -38,16 +38,16 @@ const dibJT=(x,k,en)=>{const {w:W,h:H}=HJT,r=azM(2311),az=(v,d)=>v+d*(2*r()-1),T
  /* título, subrayado con lápiz */
  {const w=letra(T.ti,W/2,43,30.5,{cen:true,gi:-.004})/2;for(const [a,b,c] of[[0,52,2.1],[5,55.4,1.3]]){L.strokeStyle='rgba('+NA+',.80)';const n=60;for(let i=0;i<n;i++){const u=W/2-w+a+(2*w-2*a)*i/n,v=W/2-w+a+(2*w-2*a)*(i+1)/n,f=t=>b+.9*Math.sin(t*.021+b)+.25*Math.sin(t*.11);L.lineWidth=c*az(1,.12);L.beginPath();L.moveTo(u,f(u));L.lineTo(v,f(v));L.stroke()}}}
  /* los nombres de las dos cosas que hacen falta: el disco y las paredes */
- {const w=letra(T.di,173,81,18.5,{cen:true});flecha([[173+w/2+4,76.5],[173+w/2+11,79],[(d0+d1)/2+1,90],[(d0+d1)/2,yc-hi-.6]],.85,5)}
- {const w=letra(T.ca,314,81,18.5,{cen:true});flecha([[314-w*.10,85.5],[314-w*.10+2,89.5],[314-w*.10+1,yc-he-1.6]],.85,4.4)}
- /* debajo de cada lado, su presión y su temperatura; en medio, lo que no cambia */
+ {const w=letra(T.di,173,73,18.5,{cen:true});flecha([[173+w/2+4,68.5],[173+w/2+11,71],[(d0+d1)/2+1,82],[(d0+d1)/2,yc-hi-.6]],.85,5)}
+ {const w=letra(T.ca,314,73,18.5,{cen:true});flecha([[314-w*.10,77.5],[314-w*.10+2,81.5],[314-w*.10+1,yc-he-1.6]],.85,4.4)}
+ /* debajo de cada lado, su presión y su temperatura, y cuál es mayor; en medio, lo que no cambia */
  const par=(c,n,X,Y,e)=>{let u=sub('P',n,X,Y,e);u+=letra(X_[','],u+e*.02,Y,e)*1.0+e*.16;return sub('T',n,u,Y,e)},mide=e=>e/Q*((X_.P[0]+X_.T[0]+2*.6*X_['1'][0])*.98+X_[','][0])+e*.18;
- for(const [n,X,t] of[['1',104,T.p1],['2',321,T.p2]]){par(0,n,X-mide(33)/2,197,33);letra(t,X,216,16.5,{cen:true})}
- {const e=24,w=e/Q*(2*X_.H[0]+1.2*X_['1'][0]+X_['='][0])+e*.24;let u=sub('H','1',210-w/2,195,e);u+=e*.12;u+=letra(X_['='],u,195,e)+e*.12;sub('H','2',u,195,e);letra(T.en,210,213,14.5,{cen:true})}
- /* por qué se enfría: al alejarse, las moléculas tiran unas de otras */
- {const Y=256;for(const X of[36,86]){L.save();lapiz(y=>y.arc(X,Y,7.2,0,7),[X-7.5,Y-7.5,X+7.5,Y+7.5],AZ_,.72,{p:1.0,g:1.3});L.restore();aro(X,Y,7.2,1.0)}const o={col:'rgb(214,92,28)',pul:.1};flecha([[46,Y+.3],[50.5,Y-.2],[57.5,Y]],1.35,4.8,o);flecha([[76,Y-.3],[71.5,Y+.2],[64.5,Y]],1.35,4.8,o);const e=Math.min(18,166*Q/Math.max(T.m1[0],T.m2[0]));letra(T.m1,101,252,e);letra(T.m2,101,270,e)}
+ for(const [n,X,t,q] of[['1',104,T.p1,T.q1],['2',321,T.p2,T.q2]]){par(0,n,X-mide(33)/2,187,33);letra(t,X,203.5,16.5,{cen:true});letra(q,X,217,16.5,{cen:true})}
+ {const e=24,w=e/Q*(2*X_.H[0]+1.2*X_['1'][0]+X_['='][0])+e*.24;let u=sub('H','1',210-w/2,186,e);u+=e*.12;u+=letra(X_['='],u,186,e)+e*.12;sub('H','2',u,186,e);letra(T.en,210,203,15,{cen:true})}
+ /* por qué se enfría: al alejarse, las moléculas tiran unas de otras. El profesor (28 dic 2026) no entendía la frase de antes, «al separarse, las moléculas se frenan, porque se atraen»: faltaba decir qué las separa (el gas se expande), por qué eso las frena (como la Tierra a una piedra que sube) y qué tiene que ver con la temperatura */
+ {const Y=255,a=29,b=67;for(const X of[a,b]){L.save();lapiz(y=>y.arc(X,Y,7.2,0,7),[X-7.5,Y-7.5,X+7.5,Y+7.5],AZ_,.72,{p:1.0,g:1.3});L.restore();aro(X,Y,7.2,1.0)}const o={col:'rgb(214,92,28)',pul:.1},m=(a+b)/2;flecha([[a+9.4,Y+.3],[a+13,Y-.2],[m-1.8,Y]],1.35,4.6,o);flecha([[b-9.4,Y-.3],[b-13,Y+.2],[m+1.8,Y]],1.35,4.6,o);const M=[T.m1,T.m2,T.m3,T.m4],e=Math.min(15.6,189*Q/Math.max(...M.map(t=>t[0])));M.forEach((t,i)=>letra(t,81,237+13*i,e))}
  /* la ley, en un recuadro */
- {const a=277,b=237,c=404,d=276,q=5;lapiz(y=>y.rect(a+2,b+2,c-a-4,d-b-4),[a,b,c,d],'250,206,70',.40,{an:-.35,p:2.0,g:2.2});pluma([[a+q,b],[c-q,b-.6]],1.15);curva([[c-q-1,b-.6],[c-1,b+1.4],[c,b+q+1]],1.15,{pul:.05});pluma([[c,b+q],[c+.4,d-q]],1.15);curva([[c+.4,d-q-1],[c-1,d-1.2],[c-q-1,d]],1.15,{pul:.05});pluma([[c-q,d],[a+q,d+.5]],1.15);curva([[a+q+1,d+.5],[a+1.2,d-1],[a,d-q-1]],1.15,{pul:.05});pluma([[a,d-q],[a-.3,b+q]],1.15);curva([[a-.3,b+q+1],[a+1,b+1.2],[a+q+2,b]],1.15,{pul:.05});
+ {const a=281,b=237,c=408,d=276,q=5;lapiz(y=>y.rect(a+2,b+2,c-a-4,d-b-4),[a,b,c,d],'250,206,70',.40,{an:-.35,p:2.0,g:2.2});pluma([[a+q,b],[c-q,b-.6]],1.15);curva([[c-q-1,b-.6],[c-1,b+1.4],[c,b+q+1]],1.15,{pul:.05});pluma([[c,b+q],[c+.4,d-q]],1.15);curva([[c+.4,d-q-1],[c-1,d-1.2],[c-q-1,d]],1.15,{pul:.05});pluma([[c-q,d],[a+q,d+.5]],1.15);curva([[a+q+1,d+.5],[a+1.2,d-1],[a,d-q-1]],1.15,{pul:.05});pluma([[a,d-q],[a-.3,b+q]],1.15);curva([[a-.3,b+q+1],[a+1,b+1.2],[a+q+2,b]],1.15,{pul:.05});
   const Y=265,e=27,h=e*.62;let u=delta(a+7.5,Y,h,1.75)+.6;u+=letra(X_.T,u,Y,e)+e*.14;u+=letra(X_['='],u,Y,e)+e*.16;u=mu(u,Y,h*.98,1.75)+.4;for(const c_ of 'JK')u+=letra(X_[c_],u,Y+e*.17,e*.58)*.98;u=delta(u+e*.24,Y,h,1.75)+.6;letra(X_.P,u,Y,e)}
  /* el papel, y encima el lápiz y la tinta */
  const w=x.canvas.width,h=x.canvas.height,n=256,D=x.createImageData(w,h),d=D.data,A=L.getImageData(0,0,w,h).data,B=P.getImageData(0,0,w,h).data,e=1/(.30*k);

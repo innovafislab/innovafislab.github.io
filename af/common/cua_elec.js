@@ -115,7 +115,7 @@ function fuenteEB(par,id='eb'){const g=new THREE.Group();par.add(g);const B=new 
  {const b=x=>-(EB.y*1000-(27+x)*Math.sin(EB.t))/Math.cos(EB.t)+.05;for(const s of[-1,1]){B.add(cuExt(cuMata([[-8,b(-8)],[-2.4,b(-2.4)],[0,b(0)+3.4],[2.4,b(2.4)],[8,b(8)],[9,-2],[9,4],[-9,4],[-9,-2]],.8),.0080,.0009,1,[],.012,28),CU.azf,mul(MX(s*(W/2-.0052)-.0040,0,-.0270),MX(0,0,0,0,Math.PI/2))).add(cyl(.0026,-.0046,.0046,.0005,18),M.nik,mul(MX(s*(W/2-.0052),.0010,-.0270),MX(0,0,0,0,0,Math.PI/2)))}
   for(const s of[-1,1])B.add(lathe([[0,-.0024],[.0056,-.0024],[.0062,-.0014],[.0062,.0014],[0,.0014]],.0006,24),M.gom,MX(s*(W/2-.0200),0,-D+.0200))}
  // bornes: los del filamento, el de tierra y los de la alta tensión
- for(const [k,c] of[['f1',CU.neg],['f2',CU.neg],['n',M.blu],['p',M.red]])sockIN(B,MX(mm(EB.S[k][0]),mm(EB.S[k][1]),EB.z),c);{const m=mul(MX(mm(EB.S.t[0]),mm(EB.S.t[1]),EB.z),AZ);B.add(ring(.0043,.0066,-.0004,.0016,.0004,32),M.yel,m).add(ring(.0021,.0036,-.0004,.0006,.0002,22),M.gre,m).add(cyl(.0045,-.0006,.00012,.0001,22),M.blk2,m)}
+ for(const [k,c] of[['f1',CU.neg],['f2',CU.neg],['n',M.blu],['p',M.red]])sockIN(B,MX(mm(EB.S[k][0]),mm(EB.S[k][1]),EB.z),c);sockPE(B,MX(mm(EB.S.t[0]),mm(EB.S.t[1]),EB.z));
  // cerco de la pantalla
  {const [x,y]=EB.D7;B.add(cuExt(cuRR(-23.5,-13,23.5,13,4.4,6),.0020,.0007,2,[cuRR(-21.2,-10.7,21.2,10.7,2,4).reverse()],.03),CU.gfu,MX(mm(x),mm(y),EB.z-.0004)).add(rbox(.0440,.0230,.0010,.0002,.02),M.blk2,MX(mm(x),mm(y),EB.z+.0000))}
  cuRot(B,.216,.066,9,(x,a,b)=>{const T='#25282d',X=v=>a/2+v,Y=v=>b-(v-12),t=(s,u,v,z,al='center',q=600)=>{x.fillStyle=T;cuT(x,s,X(u),Y(v),z,al,q)};

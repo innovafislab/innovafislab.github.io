@@ -6,8 +6,8 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.basePen import decomposeQuadraticSegment
 from fontTools.pens.qu2cuPen import Qu2CuPen
 D=sys.argv[1]
-F={'e':[('ti','Expansión de Joule-Thomson','b'),('di','disco poroso','f'),('ca','no entra ni sale calor','f'),('p1','más presión','f'),('p2','menos presión, más frío','f'),('en','misma entalpía','f'),('m1','al separarse, las moléculas','f'),('m2','se frenan, porque se atraen','f'),('ga','gas','f')],
-   'i':[('ti','Joule-Thomson expansion','b'),('di','porous disc','f'),('ca','no heat goes in or out','f'),('p1','higher pressure','f'),('p2','lower pressure, colder','f'),('en','same enthalpy','f'),('m1','as they move apart, the molecules','f'),('m2','slow down: they attract each other','f'),('ga','gas','f')],
+F={'e':[('ti','Expansión de Joule-Thomson','b'),('di','disco poroso','f'),('ca','no entra ni sale calor','f'),('p1','mayor presión','f'),('q1','mayor temperatura','f'),('p2','menor presión','f'),('q2','menor temperatura','f'),('en','misma entalpía','f'),('m1','Al expandirse, las moléculas se alejan.','f'),('m2','Como se atraen, alejarse las frena,','f'),('m3','igual que a una piedra que sube.','f'),('m4','Más lentas: menos temperatura.','f'),('ga','gas','f')],
+   'i':[('ti','Joule-Thomson expansion','b'),('di','porous disc','f'),('ca','no heat goes in or out','f'),('p1','higher pressure','f'),('q1','higher temperature','f'),('p2','lower pressure','f'),('q2','lower temperature','f'),('en','same enthalpy','f'),('m1','As it expands, its molecules move apart.','f'),('m2','They attract each other, so this slows','f'),('m3','them down, like a stone thrown upwards.','f'),('m4','Slower: lower temperature.','f'),('ga','gas','f')],
    'x':[(c,c,'b') for c in 'PTHJK12=,']}
 Q=400 # partes de la altura de la letra en que se redondea
 fo={}

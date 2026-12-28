@@ -25,6 +25,7 @@
    "da": "osciDig,DO,osIni,osPasa,osPinta,osMandos,OSV,OST,osT,osU,osVx,osTx,osTe,osEst,osMsg,osMnu,OSC,OSN,cabo,cabC,hacia,rumbo,enM"
   },
   "tfe_osc.js",
+  "met_muro.js", "met_pizarra.js",
   "tfe_ayu.js"
  ],
  "aug": "Visualizar|el aire",

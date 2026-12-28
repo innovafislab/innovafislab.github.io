@@ -158,7 +158,14 @@ partes([['1','sin carga'],['2','con carga']],()=>S.p-1,i=>setP(i+1));
 mcActs([{go:true,h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]);
 mcActs([{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa},{h:()=>IC.fue+'<span>'+(S.fu?'Apagar':'Encender')+'</span>',on:mechero}]);
 mcSl(()=>({l:()=>'Freno',n:'Tornillo del freno',a:0,b:1,s:.001,f:.004,g:()=>S.u,w:setU,hl:'tor'})).parentNode.classList.add('sfr');
+/* ================= la pizarra de la pared (piz.js) ================= */
+// De cerca, entera y por debajo de los botones. Se cuelga sola en el hueco que dejan el medidor y el osciloscopio, por encima de los cables, sin nada delante
+const delPiz=()=>{const Q=CAB[TALL?'T':'S'].B,L=altosM(.10).filter(b=>b!==Q),P=Q.L.P,n=Q.L.n,M=Q.g.matrixWorld,w=V3(),C={};Q.g.updateWorldMatrix(true,false);for(let i=0;i<n;i+=7){w.set(P[3*i],P[3*i+1],P[3*i+2]).applyMatrix4(M);if(w.y<.09)continue;const k=Math.floor(w.x/.03)+'_'+Math.floor(w.z/.05),b=C[k]=C[k]||[[9,9,9],[-9,-9,-9]];['x','y','z'].forEach((q,j)=>{b[0][j]=Math.min(b[0][j],w[q]);b[1][j]=Math.max(b[1][j],w[q])})}return L.concat(Object.values(C))};
+KEYS.piz={dbl:()=>{const b=box.getBoundingClientRect(),q=PIZA.g.scale.x,W=.530*q,H=.305*q,V=(L,f)=>L.filter(e=>e&&e.offsetParent).map(e=>e.getBoundingClientRect()).filter(f||(()=>true)),ar=V([...document.querySelectorAll('.ctls .ctl>*'),mcBox],r=>r.top>=b.top-2&&r.top<b.top+60),F=V(PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])),a=Math.max(10,...ar.map(e=>e.bottom-b.top+10));let l=10,s=10;
+ // el recuadro del osciloscopio: la pizarra va a su derecha o por encima, donde salga más grande
+ for(const e of F){l=Math.max(l,e.right-b.left+12);s=Math.max(s,b.bottom-e.top+10)}const m=(l,s)=>Math.max(W/(b.width-l-10),H/(b.height-a-s)),A=m(l,10),C=m(10,s),[x,y]=A<C?[l,10]:[10,s],M=Math.min(A,C),c=PIZA.cen();c.x-=(x-10)/2*M;c.y+=(a-y)/2*M;return [c,M*b.height/2/Math.tan(CAM.fov*Math.PI/360),0,.10]},des:1};tocaM(PIZA.g,'piz');
+viste(PIZA,{p:()=>TALL?[0,.50]:[.02,.42],k:[.82,.40],r:[.50,.34],li:()=>delPiz()});
 //@@FILE ayu.js
-const API={AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
+const API={PIZA,AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({tor:0,osc:h=>{const p=h.point.clone().applyMatrix4(mul(OS.W,OS.F0).invert()),q=OS.en(h.point);return !(Math.abs(p.x-.0248)<.0105&&Math.abs(p.y-.0133)<.0065)&&(!q||q[0]==='p')}});
