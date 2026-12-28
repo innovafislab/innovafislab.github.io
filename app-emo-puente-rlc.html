@@ -278,9 +278,9 @@ html.dk .oye{background:#161d25;border-color:#27313c;color:#c4ced8}html.dk .oye 
 <p class="pp pp1"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
 <p class="pp pp2"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>C</i>&nbsp;=&nbsp;1,00&nbsp;±&nbsp;0,01&nbsp;nF.</p>
 <p class="pp pp3"><i>l</i>&nbsp;=&nbsp;100,0&nbsp;±&nbsp;0,1&nbsp;cm y <i>L</i>&nbsp;=&nbsp;15,0&nbsp;±&nbsp;0,2&nbsp;mH.</p>
-<p>El error de <i>x</i> es la mitad de la distancia entre <i>x</i><sub>1</sub> y <i>x</i><sub>2</sub>, y nunca menos de media división, 0,05&nbsp;cm.</p>
 <p class="pp pp1">Las bandas de colores dan dos cifras y el número de ceros que las siguen, en ohmios. Los colores valen negro, 0; marrón, 1; rojo, 2; naranja, 3; amarillo, 4; verde, 5; azul, 6; violeta, 7; gris, 8; blanco, 9.</p>
 <p class="pp pp2">El valor impreso son dos cifras y el número de ceros que las siguen, en picofaradios.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p>«Ampliar la escala» ayuda a leer la posición. Si no tienes sonido, las barras de «Lo que se oye» indican lo fuerte que suena el tono.</p>
@@ -332,9 +332,9 @@ html.dk .oye{background:#161d25;border-color:#27313c;color:#c4ced8}html.dk .oye 
 <p class="pp pp1"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;10&nbsp;Ω.</p>
 <p class="pp pp2"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>C</i>&nbsp;=&nbsp;1.00&nbsp;±&nbsp;0.01&nbsp;nF.</p>
 <p class="pp pp3"><i>l</i>&nbsp;=&nbsp;100.0&nbsp;±&nbsp;0.1&nbsp;cm and <i>L</i>&nbsp;=&nbsp;15.0&nbsp;±&nbsp;0.2&nbsp;mH.</p>
-<p>The error of <i>x</i> is half the distance between <i>x</i><sub>1</sub> and <i>x</i><sub>2</sub>, and never less than half a division, 0.05&nbsp;cm.</p>
 <p class="pp pp1">The colour bands give two digits and the number of zeros after them, in ohms. The colours are worth black, 0; brown, 1; red, 2; orange, 3; yellow, 4; green, 5; blue, 6; violet, 7; grey, 8; white, 9.</p>
 <p class="pp pp2">The printed value is two digits and the number of zeros after them, in picofarads.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p>“Enlarge the scale” helps you to read the position. If you have no sound, the bars in “What is heard” show how loud the tone is.</p>
@@ -2371,7 +2371,7 @@ const AYG=(()=>{const T={
  'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
  'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
  'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
- 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Las cifras que da dependen del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. The digits it gives depend on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
  'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
  'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
  'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
@@ -2478,7 +2478,7 @@ const AYG=(()=>{const T={
  'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
  'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
  /* ----- teslámetro ----- */
- 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas.','The field is read here, in milliteslas.'],
  't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
  't.S':['Campo alterno o continuo','Alternating or direct field','Elige si se mide un campo que cambia con el tiempo, el alterno, o uno constante, el continuo. El de una corriente continua se mide en campo continuo.','Chooses whether to measure a field that changes with time, the alternating one, or a constant one, the direct one. That of a direct current is measured as a direct field.'],
  't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],
@@ -2574,7 +2574,7 @@ function ayAmp(AP,L,O,q){const k=O.k,e=ayEn(()=>mul(O.W,O.F)),x=v=>v-CPQ.w*500,y
 function ayTes(L,a,O,ya=''){const e=ayEn(()=>mul(O.W,O.F)),P=(j,r,z1=20)=>ayO(e,TE[j][0]*1e3,TE[j][1]*1e3,r,z1),Z={pan:[ayR(e,TE.dis[0]*1e3,TE.dis[1]*1e3,TE.dis[2]*1e3+5,TE.dis[3]*1e3+5,4)],R:[P('rng',22)],S:[ayR(e,TE.sw[0]*1e3,TE.sw[1]*1e3,14,22,12)],Z:[P('zer',19)],son:[P('son',10,40)],nu:[ayR(e,TE.nu[0]*1e3,TE.nu[1]*1e3,15,12.4,3)],sr:[41,23].map(y=>ayO(e,58.5,y,9.4,4)),sw:[ayRed(e)]},no={nu:0,sr:0};
  for(const j in Z)if(!ya.split(' ').includes(j))L[a+'_'+j]=Object.assign({a,p:[O.g],z:Z[j]},AYG('t.'+j,no[j]??1))}
 // Teslámetro pequeño O (teslaF, emo_his.js): cambia solo de alcance y no tiene mandos; se explican la pantalla y las dos clavijas
-function ayTeF(L,a,O){const e=ayEn(()=>mul(O.W,O.F)),m=v=>v*1e3;L[a+'_pan']={a,p:[O.g],z:ayR(e,m(TF.dis[0]),m(TF.dis[1]),57,24,4),...AYD('Pantalla','Display','Aquí se lee el campo, en militeslas. Da décimas hasta 200 mT, y desde ahí, unidades enteras: su error es una unidad de la última cifra.','The field is read here, in milliteslas. It gives tenths up to 200 mT and whole units from there on: its error is one unit of the last digit.')};
+function ayTeF(L,a,O){const e=ayEn(()=>mul(O.W,O.F)),m=v=>v*1e3;L[a+'_pan']={a,p:[O.g],z:ayR(e,m(TF.dis[0]),m(TF.dis[1]),57,24,4),...AYD('Pantalla','Display','Aquí se lee el campo, en militeslas. Da décimas hasta 200 mT, y desde ahí, unidades enteras.','The field is read here, in milliteslas. It gives tenths up to 200 mT and whole units from there on.')};
  L[a+'_son']={a,p:[O.g],z:ayO(e,m(TF.son[0]),m(TF.son[1]),10,46),...AYG('t.son')};L[a+'_ali']={a,p:[O.g],z:[ayO(e,m(TF.pw[0]),m(TF.pw[1]),6.5,15),ayR(e,m(TF.pw[0]),m(TF.pw[1])-10,11,20,15)],...AYD('Alimentación','Power supply','Por aquí le llegan los 12 V con los que funciona.','The 12 V it works with come in here.')}}
 // Los tres botones del cronómetro de mano O (emo_cro.js)
 const ayCro=(L,a,O)=>{Object.assign(L,{[a+'_mar']:Object.assign({a,p:[O.bt[1].B],s:AYB(O.bt[1].B)},AYG('c.mar')),[a+'_cer']:Object.assign({a,p:[O.bt[0].B],s:AYB(O.bt[0].B)},AYG('c.cer')),[a+'_mod']:Object.assign({a,p:[O.g],z:zCaja(-.0105,.0105,.0030,.0140,-.0450,-.0340,O.g),s:zCaja(-.0120,.0120,.0020,.0210,-.0480,-.0290,O.g)},AYG('c.mod'))})};

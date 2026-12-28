@@ -270,10 +270,8 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <table class="p1"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>F</i> ± <i>ε</i> (N)</th><th><i>x</i> ± <i>ε</i> (cm)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <table class="p2"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>t</i><sub>30</sub> ± <i>ε</i> (s), 3&nbsp;veces</th><th><i>t̂</i><sub>30</sub> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p class="p1"><i>m</i> se lee en la balanza y <i>x</i>, en la escala. El error de cada medida lo deduces de su aparato.</p>
 <p class="p1"><i>g</i>&nbsp;=&nbsp;9,80&nbsp;±&nbsp;0,01&nbsp;m/s².</p>
-<p class="p2"><i>m</i> se lee en la balanza y <i>t</i><sub>30</sub>, en el cronómetro. El error de cada medida lo deduces de su aparato.</p>
-<p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir. La <a href="errores.html" target="_blank" rel="noopener">página de errores</a> explica los tipos de error, las medias, la propagación y los ajustes.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
@@ -312,10 +310,8 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <table class="p1"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>F</i> ± <i>ε</i> (N)</th><th><i>x</i> ± <i>ε</i> (cm)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <table class="p2"><tr><th><i>m</i> ± <i>ε</i> (g)</th><th><i>t</i><sub>30</sub> ± <i>ε</i> (s), 3&nbsp;times</th><th><i>t̂</i><sub>30</sub> ± <i>ε</i> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p class="p1"><i>m</i> is read on the balance and <i>x</i> on the scale. You work out the error of each measurement from its instrument.</p>
 <p class="p1"><i>g</i>&nbsp;=&nbsp;9.80&nbsp;±&nbsp;0.01&nbsp;m/s².</p>
-<p class="p2"><i>m</i> is read on the balance and <i>t</i><sub>30</sub> on the stopwatch. You work out the error of each measurement from its instrument.</p>
-<p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure. The <a href="errores.html" target="_blank" rel="noopener">errors page</a> explains the types of error, means, propagation and fits.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
@@ -2906,7 +2902,7 @@ const AYG=(()=>{const T={
  'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
  'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
  'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
- 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Las cifras que da dependen del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. The digits it gives depend on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
  'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
  'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
  'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
@@ -3013,7 +3009,7 @@ const AYG=(()=>{const T={
  'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
  'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
  /* ----- teslámetro ----- */
- 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas.','The field is read here, in milliteslas.'],
  't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
  't.S':['Campo alterno o continuo','Alternating or direct field','Elige si se mide un campo que cambia con el tiempo, el alterno, o uno constante, el continuo. El de una corriente continua se mide en campo continuo.','Chooses whether to measure a field that changes with time, the alternating one, or a constant one, the direct one. That of a direct current is measured as a direct field.'],
  't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],
@@ -3086,7 +3082,7 @@ const AYP=(k,u,s)=>{const q=AYG(k,u);return {t:[q.t.es,q.t.en],d:[q.d.es+(s?' '+
   Object.assign(L.blo,{p:[VBO],z:zCaja(-.0072,.0072,.0590,.0666,.0420,.0580,VIB,MX(0,0,0,0,.07)),s:zCaja(-.0110,.0110,.0570,.0700,.0440,.0620,VIB,MX(0,0,0,0,.07))});return L};
 /* ================= la ayuda de la balanza (bal_lab.js), en parejas [español, inglés]: para Física, Mecánica y FAI, detrás de ayu_par.js ================= */
 // ayBal(b): su pantalla y sus cuatro teclas (blt0…3). El texto de la balanza entera lo pone cada práctica, porque dice qué se pesa y para qué
-const ayBal=(b,a='bal')=>({bpa:{a,p:[b.pl,b.B],z:zCaja(-.0190,.0190,.0155,.0185,.0445,.0605,b.g),t:['Pantalla de la balanza','Balance display'],d:['Da la masa en gramos. Su error es una unidad de la última cifra.','It gives the mass in grams. Its error is one unit of the last digit.']},
+const ayBal=(b,a='bal')=>({bpa:{a,p:[b.pl,b.B],z:zCaja(-.0190,.0190,.0155,.0185,.0445,.0605,b.g),t:['Pantalla de la balanza','Balance display'],d:['Da la masa en gramos.','It gives the mass in grams.']},
  blt0:{a,p:'blt0',...AYP('b.on')},blt1:{a,p:'blt1',...AYP('b.uni',undefined,['En la práctica se deja en gramos.','In this experiment it is left in grams.'])},blt2:{a,p:'blt2',...AYP('b.pcs',undefined,['En esta práctica no se usa.','It is not used in this experiment.'])},blt3:{a,p:'blt3',...AYP('b.tar',undefined,['Aquí no hace falta, porque en el plato no hay ningún recipiente.','It is not needed here, because there is no container on the pan.'])}});
 /* ================= la ayuda, en las prácticas del Laboratorio de Física ================= */
 // Une los textos del ayu.js de cada práctica con sus piezas y se los da a ayuda() (tfe_ayu.js), que pone el botón, el aro y el recuadro.

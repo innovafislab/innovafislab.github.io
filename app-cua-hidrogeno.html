@@ -282,7 +282,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <table class="pp pp2"><tr><th>Línea</th><th><i>l</i> ± <i>ε</i> (mm)</th><th><i>λ</i> ± <i>ε</i> (nm)</th></tr><tr><td>H<sub>α</sub></td><td></td><td></td></tr><tr><td>H<sub>β</sub></td><td></td><td></td></tr><tr><td>H<sub>γ</sub></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p><i>d</i> se lee en la regla de madera, donde la corta el canto del disco de la red que mira al tubo.</p>
-<p>El error de <i>d</i> y el de la posición de cada cursor es 1&nbsp;mm, la división de la regla.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p>En el laboratorio, baja la tensión a cero antes de tocar el montaje o de cambiar el tubo.</p>
@@ -324,7 +324,7 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <table class="pp pp2"><tr><th>Line</th><th><i>l</i> ± <i>ε</i> (mm)</th><th><i>λ</i> ± <i>ε</i> (nm)</th></tr><tr><td>H<sub>α</sub></td><td></td><td></td></tr><tr><td>H<sub>β</sub></td><td></td><td></td></tr><tr><td>H<sub>γ</sub></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p><i>d</i> is read on the wooden ruler, where it is cut by the edge of the grating disc that faces the tube.</p>
-<p>The error of <i>d</i> and that of the position of each marker is 1&nbsp;mm, the division of the ruler.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p>In the laboratory, turn the voltage down to zero before touching the setup or changing the tube.</p>
@@ -2192,7 +2192,7 @@ const AYG=(()=>{const T={
  'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
  'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
  'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
- 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Las cifras que da dependen del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. The digits it gives depend on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
  'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
  'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
  'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
@@ -2299,7 +2299,7 @@ const AYG=(()=>{const T={
  'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
  'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
  /* ----- teslámetro ----- */
- 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas.','The field is read here, in milliteslas.'],
  't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
  't.S':['Campo alterno o continuo','Alternating or direct field','Elige si se mide un campo que cambia con el tiempo, el alterno, o uno constante, el continuo. El de una corriente continua se mide en campo continuo.','Chooses whether to measure a field that changes with time, the alternating one, or a constant one, the direct one. That of a direct current is measured as a direct field.'],
  't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],

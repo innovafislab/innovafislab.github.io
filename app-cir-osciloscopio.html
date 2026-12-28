@@ -256,7 +256,7 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <table><tr><th><i>f</i> del generador (Hz)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10&nbsp;000</td><td></td><td></td></tr></table>
 <table><tr><th><i>V</i><sub>pp</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>p</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>El error de cada cursor de tiempo es la escala horizontal entre 50, y el de cada cursor de voltaje, la vertical entre 25. Los dos errores pesan menos cuantos más cuadros ocupa lo que mides.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
@@ -285,7 +285,7 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <table><tr><th><i>f</i> of the generator (Hz)</th><th><i>T</i> ± <i>ε</i> (ms)</th><th><i>f</i> ± <i>ε</i> (Hz)</th></tr><tr><td>50</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>10&nbsp;000</td><td></td><td></td></tr></table>
 <table><tr><th><i>V</i><sub>pp</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>p</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>ef</sub> ± <i>ε</i> (V)</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The error of each time cursor is the horizontal scale divided by 50, and that of each voltage cursor, the vertical one divided by 25. Both errors matter less the more squares your measurement covers.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
@@ -2556,7 +2556,7 @@ const AYG=(()=>{const T={
  'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
  'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
  'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
- 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Las cifras que da dependen del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. The digits it gives depend on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
  'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
  'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
  'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
@@ -2663,7 +2663,7 @@ const AYG=(()=>{const T={
  'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
  'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
  /* ----- teslámetro ----- */
- 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas.','The field is read here, in milliteslas.'],
  't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
  't.S':['Campo alterno o continuo','Alternating or direct field','Elige si se mide un campo que cambia con el tiempo, el alterno, o uno constante, el continuo. El de una corriente continua se mide en campo continuo.','Chooses whether to measure a field that changes with time, the alternating one, or a constant one, the direct one. That of a direct current is measured as a direct field.'],
  't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],
@@ -2725,11 +2725,11 @@ function ayFue(O,A,T){AYP.src=Object.assign({gr:1,n:'Fuente de alimentación',t:
   ti:{r:ayR(m(FF.t[0]),m(FF.t[1]),9.2,4),de:AYG('f.ti',0)},led:{r:ayR(cx,cy+31.1,3.6,4),de:AYG('f.led')},red:{b:AYRED,de:AYG('f.sw')}},T)}
 /* ----- un polímetro. a: su clave ----- */
 const AYPON=[-38,126.4,-.5,-26,133.2,4]; // su tecla de encendido
-const ayEr=O=>{const s=O.L.s;if(!s||s==='off')return '';const [,c,dp,,un]=s.split('|'),n=+dp<0?0:3-dp;return c.trim()==='1'&&+dp<0&&c[0]==='1'?'':'± '+Math.pow(10,-n).toFixed(n).replace('.',',')+' '+un}; // el error de la lectura: una unidad de su última cifra
-// lo que se dice de su pantalla: con una lectura, d y el error; si solo queda el 1 de la izquierda, f
-const ayLcd=(O,d,f)=>({i:()=>ayEr(O)||!O.L.s||O.L.s==='off'?0:1,d:[d+' Su error es una unidad de la última cifra y depende del alcance: arriba, a la derecha, el de ahora.',f]}),AYNO='En la pantalla solo queda un 1 a la izquierda: la medida no cabe en este alcance, y hay que girar el selector a uno mayor.';
+const ayCabe=O=>{const s=O.L.s;if(!s||s==='off')return false;const [,c,dp]=s.split('|');return !(c.trim()==='1'&&+dp<0&&c[0]==='1')}; // si la lectura cabe en el alcance (si no, solo queda el 1 de la izquierda)
+// lo que se dice de su pantalla: con una lectura, d; si no cabe, f. El error de la lectura no se dice: lo decide el alumno
+const ayLcd=(O,d,f)=>({i:()=>ayCabe(O)||!O.L.s||O.L.s==='off'?0:1,d:[d,f]}),AYNO='En la pantalla solo queda un 1 a la izquierda: la medida no cabe en este alcance, y hay que girar el selector a uno mayor.';
 function ayPol(a,O,A,T){AYP[a]=Object.assign({gr:1,m:()=>O.M,B:()=>[O.g]},ayTx(A));const J=PO.J,ys=PO.ys*1000,bo=(j,t)=>({b:ayC(J[j]*1000,ys,17,17,O.cl[j]?30:3),t}),L={
-  lcd:{b:ayC(0,152.6,74,39.2,1),v:()=>ayEr(O),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
+  lcd:{b:ayC(0,152.6,74,39.2,1),t:'Pantalla'},sel:{r:ayR(PO.cx*1000,PO.cy*1000,16,14),v:()=>{const q=podP(O.pos);return q.sy+' '+q.lab},t:'Selector'},
   b10:Object.assign(bo('10A','Borne de 10 A'),{de:AYG('p.10A',0)}),bmA:Object.assign(bo('mA','Borne mA'),{de:AYG('p.mA',0)}),bC:Object.assign(bo('COM','Borne COM'),{de:AYG('p.COM')}),bV:Object.assign(bo('V','Borne de tensiones y resistencias'),{de:AYG('p.V',0)}),on:{b:AYPON,de:AYG('p.on')}},fn=(podP(O.pos)||{}).fn;
  // los sectores del selector: cada función, con los alcances que tiene
  const g={};for(const q of POD)(g[q.fn]=g[q.fn]||[]).push(q);for(const f in g){const A=g[f],e=POD.st*.52*DEG;L['s'+f]={s:[PO.cx*1000,PO.cy*1000,16.8,35.6,A[0].an*DEG-e,A[A.length-1].an*DEG+e],de:AYG('p.'+f,f===fn?1:0)}}

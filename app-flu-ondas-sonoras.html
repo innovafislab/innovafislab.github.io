@@ -240,7 +240,7 @@ html body:not(#_) .mctl .mrow.segs.r7 .seg{flex:1 1 0;padding:0!important}
 <table><tr><th>Diapasón</th><th><i>L</i> ± <i>ε</i> (m)</th><th><i>L</i><sup>−2</sup> ± <i>ε</i> (m<sup>−2</sup>)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;veces</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p><i>ρ</i>&nbsp;=&nbsp;7800&nbsp;±&nbsp;100&nbsp;kg/m³ en el acero, y entre 2660 y 2840&nbsp;kg/m³ en las aleaciones de aluminio.</p>
-<p>El error de <i>b</i> es 0,05&nbsp;mm, lo que aprecia el nonio; el de cada lectura de la regla, 1&nbsp;mm, y el de <i>f</i>, 0,5&nbsp;Hz.</p>
+<p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
 <p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
@@ -270,7 +270,7 @@ html body:not(#_) .mctl .mrow.segs.r7 .seg{flex:1 1 0;padding:0!important}
 <table><tr><th>Tuning fork</th><th><i>L</i> ± <i>ε</i> (m)</th><th><i>L</i><sup>−2</sup> ± <i>ε</i> (m<sup>−2</sup>)</th><th><i>f</i> ± <i>ε</i> (Hz), 3&nbsp;times</th><th><i>f̄</i> ± <i>ε</i> (Hz)</th></tr><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p><i>ρ</i>&nbsp;=&nbsp;7800&nbsp;±&nbsp;100&nbsp;kg/m³ in steel, and between 2660 and 2840&nbsp;kg/m³ in aluminium alloys.</p>
-<p>The error of <i>b</i> is 0.05&nbsp;mm, what the vernier resolves; that of each reading of the ruler, 1&nbsp;mm, and that of <i>f</i>, 0.5&nbsp;Hz.</p>
+<p>You work out the error of each measurement yourself, from the instrument and the way you measure.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
 <p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
@@ -1745,7 +1745,7 @@ const AYG=(()=>{const T={
  'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
  'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
  'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
- 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Las cifras que da dependen del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. The digits it gives depend on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
  'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
  'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
  'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
@@ -1852,7 +1852,7 @@ const AYG=(()=>{const T={
  'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
  'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
  /* ----- teslámetro ----- */
- 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas.','The field is read here, in milliteslas.'],
  't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
  't.S':['Campo alterno o continuo','Alternating or direct field','Elige si se mide un campo que cambia con el tiempo, el alterno, o uno constante, el continuo. El de una corriente continua se mide en campo continuo.','Chooses whether to measure a field that changes with time, the alternating one, or a constant one, the direct one. That of a direct current is measured as a direct field.'],
  't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],
@@ -1889,7 +1889,7 @@ const AYG=(()=>{const T={
 /* ================= las partes del calibre y el freno de la cinta métrica, en la ayuda ================= */
 // Detrás de ayu_gen.js. Vale para los tres calibres: motor/cal.js, mec_cal.js y amp_cal.js. De lejos se señala el aparato entero, que dice qué se mide con él en la práctica; de cerca, también sus partes
 // ayCalT: los textos, en parejas [español, inglés]. ayCalZ(): dónde están, en metros, en los ejes de la regla (CAL) o de la corredera (CSL). ayCalC(): si se ve de cerca (100 mm del calibre ocupan más de 220 puntos, o casi media pantalla en el móvil)
-const ayCalT={non:[['Nonio','Vernier scale'],['Da las partes de milímetro: se busca la raya del nonio que coincide con una de la regla. Aprecia 0,05 mm, que es el error de la medida.','It gives the fractions of a millimetre: look for the vernier line that matches one of the main scale. It resolves 0.05 mm, which is the error of the measurement.']],
+const ayCalT={non:[['Nonio','Vernier scale'],['Da las partes de milímetro: se busca la raya del nonio que coincide con una de la regla. Aprecia 0,05 mm.','It gives the fractions of a millimetre: look for the vernier line that matches one of the main scale. It resolves 0.05 mm.']],
  tor:[['Tornillo de fijación','Locking screw'],['Apretado, sujeta la parte móvil, para que la medida no cambie al separar el calibre de la pieza.','When tightened, it holds the sliding part, so that the measurement does not change when the caliper is taken away from the piece.']],
  rue:[['Apoyo del pulgar','Thumb rest'],['Con el pulgar en él se abre y se cierra el calibre poco a poco, sin apretar la pieza.','With the thumb on it, the caliper is opened and closed little by little, without squeezing the piece.']],
  int:[['Bocas para interiores','Inside jaws'],['Miden por dentro, como el diámetro de un tubo o de un agujero: se abren hasta que tocan las paredes.','They measure the inside, such as the diameter of a tube or of a hole: they are opened until they touch the walls.']],
