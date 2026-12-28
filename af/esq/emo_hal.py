@@ -7,7 +7,7 @@ def d(en):
     o+=Ke(x0+w,y0+h+7,x0+w+14,y0+h-4,'_d_',x0+w+26,y0+h+15,NA,10)
     o+=GC('ca',''.join(C(x,y,5.4,AZ,1.3)+L(x-3.8,y-3.8,x+3.8,y+3.8,AZ,1.3)+L(x-3.8,y+3.8,x+3.8,y-3.8,AZ,1.3) for x in (x0+20,x0+63,x0+106,x0+149) for y in (y0+22,y0+52))+T(x0+128,y0+h/2+6,'_B_',AZ,15))
     o+=F(18,y0+h/2,x0-6,y0+h/2,NA,2.4,9)+T(36,y0+h/2-9,'_I_',NA,15)+F(x0+w+20,y0+h/2,x0+w+56,y0+h/2,NA,2.4,9)
-    o+='<defs><clipPath id="hal"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath></defs><g clip-path="url(#hal)">'%(x0+1,y0+1,w-2,h-2)+GC('po',''.join(Bc(0,0,3.6,RO) for i in range(12)))+'</g>'
+    o+='<defs><clipPath id="hal"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath></defs><g clip-path="url(#hal)">'%(x0+1,y0+1,w-2,h-2)+GC('po',''.join(Bc(0,0,3.6,RO) for i in range(17)))+'</g>'
     o+=GC('ac',''.join(Bc(x0+11+i*21.2,y0+6,3.3,RO) for i in range(8)))+GC('fa',''.join(L(x0+11+i*21.2-3.2,y0+h-6,x0+11+i*21.2+3.2,y0+h-6,AZ,1.9) for i in range(8)))
     # las dos fuerzas sobre un portador
     X=x0+84;o+=GC('fz',Bc(X,y0+h/2,4.4,RO)+F(X,y0+h/2,X,y0+h/2-25,VE,2.3,8)+F(X,y0+h/2,X,y0+h/2+25,VI,2.3,8))
