@@ -98,6 +98,7 @@ mcTabs(HIL.map((h,i)=>[i,h.n]),()=>S.h,hilo,'Hilo');
 mcSl(()=>({l:()=>'Tensión',n:'Tensión del hilo, con el clavijero',a:TMN,b:TMX2,s:.5,f:.5,g:()=>S.T,w:setT,hl:'pal'}));
 mcSl(()=>({l:()=>'Cuñas',n:'Separación de las cuñas',a:LMN*1000,b:LMX*1000,s:1,f:1,g:()=>lon()*1000,w:v=>setL(v/1000),hl:'cun'}));
 mcActs([{go:true,h:()=>IP+'<span>Pulsar el hilo</span>',on:pulsa}]);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,DSC,CA,BOM_,FOT,LAM,HS,PIZ,PDE,CGI,AMP,CON,DEDO,SDE,GT,dedo,suelta,D,OSC,setO,setT,setL,setX,hilo,pulsa,frec,lon,wSync,HIL,HI};
 setTimeout(()=>{if(D.A===0&&window.__draw!==false)pulsa()},900);

@@ -97,6 +97,7 @@ mcSl(()=>ME.on&&S.md==='a'?{l:()=>'Regla',n:'Posición de la regla',a:-40,b:40,s
 // mientras se mide, el mismo botón es el que vuelve, y lo dice
 {const L=[['c','Medir <i>c</i>'],['a','Medir 2<i>a</i>']].map(([k,t])=>({k,h:()=>ME.on&&S.md===k?IB+'<span>Ver la rotación</span>':'<span>'+t+'</span>',on:()=>medir(k)})),R=mcActs(L);MC.push(()=>{R.classList.toggle('mid',ME.on);for(const o of L)o.el.parentNode.classList.toggle('vol',ME.on&&S.md===o.k)})} // mid y vol: en un móvil apaisado, mientras se mide solo queda el que vuelve (css.html)
 mcActs([{go:true,h:()=>S.st===1||S.st===2?IS+'<span>Parar</span>':S.on&&!D.par?IP+'<span>Contar vueltas</span>':'<span>Encender la fuente</span>',on:()=>{if(D.par){ME.hide();red(1)}else if(S.on||S.st===1||S.st===2)crono();else red(1)}}]);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,LQU,BLT,setV,setI,red,vef,cero,BRS,BRB,KN:()=>FU.V.g,FU,corta,FLG,BAR,BAR0:()=>({x:HP[0],z:HP[1],y0:HB[0],y1:HB[1]}),D,setV,crono,medir,FR,ME,RGL,setR,LQU,steady,cOf,ROT};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
