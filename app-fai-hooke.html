@@ -239,53 +239,47 @@ html body:not(#_) .mctl .msl>span{width:8em!important;min-width:8em!important}
 <aside class="side card" id="side">
 <p class="codeg"></p>
 <h2>Objetivo</h2>
-<p>Medir el periodo con el que oscila una masa colgada de un muelle, para varias masas, y obtener de él la constante elástica <i>k</i> del muelle y la masa adicional <i>m</i><sub>0</sub> que oscila con las pesas.</p>
+<p>Medir la constante elástica <i>k</i> de un muelle y la masa adicional <i>m</i><sub>0</sub> que oscila con las pesas, a partir del periodo.</p>
 <h2>Fundamento</h2>
-<p>Un muelle alargado una distancia <i>x</i> tira hacia atrás con una fuerza proporcional a <i>x</i>, que es la ley de Hooke:</p>
-<div class="eq" data-tex="F=-k\,x" aria-label="F igual a menos k por x"><i>F</i> = −<i>kx</i></div>
-<p>Si se le cuelga una masa <i>m</i>, se baja un poco y se suelta, la masa oscila arriba y abajo. El periodo es</p>
+<p>Una masa <i>m</i> colgada de un muelle, si se baja un poco y se suelta, oscila con un periodo</p>
 <div class="eq" data-tex="T=2\pi\sqrt{\dfrac{m+m_0}{k}}" aria-label="T igual a dos pi por la raíz de m más m sub cero, partido por k"><i>T</i> = 2π√((<i>m</i> + <i>m</i><sub>0</sub>)/<i>k</i>)</div>
-<p>donde <i>m</i><sub>0</sub> es la masa adicional que se mueve con las pesas: la de la varilla del índice y una parte de la del propio muelle. Cuanto mayor es la masa, más despacio oscila. El periodo no depende de cuánto se baje la masa al principio.</p>
+<p>donde <i>m</i><sub>0</sub> es la masa adicional que se mueve con las pesas: la de la varilla del índice y una parte de la del muelle.</p>
 <h2>Qué hacer</h2>
-<p>Elige un muelle y anota cuál es. Con el rojo las pesas son de 10&nbsp;g y con el azul, de 20&nbsp;g. El portapesas cuenta como una masa más: empieza con él solo y ve añadiendo las cinco pesas de una en una, hasta tener seis valores de <i>m</i>. La masa colgada, portapesas más pesas, está medida con la báscula y escrita en el panel.</p>
-<p>Para cada masa, pulsa «Bajar y soltar». La mano baja la masa un centímetro, o algo menos si pesa poco, para que el muelle no se afloje al subir, y la suelta. En ese momento el cronómetro se pone en marcha solo, y el contador suma una oscilación cada vez que la masa vuelve al punto más bajo. Cuando llegue a 20, pulsa «Paro» y anota el tiempo <i>t</i><sub>20</sub>. Se miden veinte oscilaciones, y no una, para que pese poco el error al parar el cronómetro.</p>
-<p>Repite la medida tres veces con cada masa: «Volver a empezar» deja la masa en reposo y el cronómetro a cero. Con la media de los tres tiempos, calcula <i>T</i>&nbsp;=&nbsp;<i>t</i><sub>20</sub>/20 y <i>T</i>².</p>
-<p>El cronómetro también se pone en marcha y se para con la barra espaciadora o tocándolo. «Pausa» detiene a la vez la masa y el cronómetro.</p>
-<p><b>Resultado.</b> Representa <i>T</i>² frente a <i>m</i>, con sus barras de error, y ajusta por mínimos cuadrados la recta <i>T</i>²&nbsp;=&nbsp;<i>B&nbsp;m</i>&nbsp;+&nbsp;<i>A</i>, con su coeficiente de correlación <i>r</i>. A partir del ajuste, obtén <i>k</i> y <i>m</i><sub>0</sub> con sus errores.</p>
-<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>m</i> (kg)</th><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th><i>t</i><sub>20,3</sub> (s)</th><th><i>T</i> (s)</th><th><i>T</i>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Elige el muelle, rojo o azul, y anota cuál es. Empieza con el portapesas solo y añade las cinco pesas de una en una: son seis valores de <i>m</i>, que están escritos en el panel.</p>
+<p>Con cada masa, pulsa «Bajar y soltar»: el cronómetro arranca solo. Pulsa «Paro» cuando el contador llegue a 20&nbsp;oscilaciones y anota <i>t</i><sub>20</sub>. Hazlo tres veces. Con la media, el periodo es <i>T</i>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20.</p>
+<p>Representa <i>T</i>² frente a <i>m</i>, ajusta la recta <i>T</i>²&nbsp;=&nbsp;<i>B&nbsp;m</i>&nbsp;+&nbsp;<i>A</i> y obtén <i>k</i> y <i>m</i><sub>0</sub> con sus errores.</p>
+<h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>m</i> (kg)</th><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th><i>t</i><sub>20,3</sub> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <table><tr><th><i>B</i> (s²/kg)</th><th><i>A</i> (s²)</th><th><i>r</i></th><th><i>k</i> ± <i>ε</i> (N/m)</th><th><i>m</i><sub>0</sub> ± <i>ε</i> (kg)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>La masa se mide con la báscula, que da décimas de gramo: su error es 0,1&nbsp;g. Los tiempos se leen en el cronómetro, que da centésimas de segundo: el error de cada lectura es 0,01&nbsp;s. Al pararlo a mano se comete otro mayor, que se nota en lo que cambian las tres medidas entre sí.</p>
-<p>Los errores de las medias, de <i>T</i>, de <i>T</i>² y del ajuste se calculan como se explica en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
+<p>El error de <i>m</i> es 0,1&nbsp;g y el de cada tiempo, 0,01&nbsp;s. Al parar el cronómetro a mano se comete otro mayor: compáralo con lo que cambian las tres medidas.</p>
+<p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre una pieza (donde no haya botones ni mandos) para verla de cerca. Las pesas también se ponen y se quitan tocándolas, y el muelle se cambia tocando el tubo que está en la mesa. Los tres pulsadores del cronómetro funcionan: marcha y paro, parcial o puesta a cero, y modo, que enseña la hora. El altavoz quita o pone el sonido. «Visualizar fuerzas» enseña lo que en el laboratorio no se ve: en rojo, el peso de lo que cuelga; en naranja, la fuerza con la que tira el muelle. Con el muelle azul están dibujadas a la mitad de escala. Con «Mostrar ayuda», pon el ratón sobre un aparato o sobre una de sus partes (en el móvil, tócala) y un recuadro dice para qué sirve en la práctica.</p>
-<p class="note">Gemelo de la práctica: los muelles y las pesas dependen del código · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>La barra espaciadora también pone en marcha y para el cronómetro.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <p class="codeg"></p>
 <h2>Aim</h2>
-<p>To measure the period with which a mass hanging from a spring oscillates, for several masses, and to obtain from it the elastic constant <i>k</i> of the spring and the additional mass <i>m</i><sub>0</sub> that oscillates with the weights.</p>
+<p>To measure the spring constant <i>k</i> of a spring and the additional mass <i>m</i><sub>0</sub> that oscillates with the weights, from the period.</p>
 <h2>Theory</h2>
-<p>A spring stretched a distance <i>x</i> pulls back with a force proportional to <i>x</i>, which is Hooke’s law:</p>
-<div class="eq" data-tex="F=-k\,x" aria-label="F equals minus k times x"><i>F</i> = −<i>kx</i></div>
-<p>If a mass <i>m</i> is hung from it, pulled down a little and released, the mass oscillates up and down. The period is</p>
+<p>A mass <i>m</i> hanging from a spring, if it is pulled down a little and released, oscillates with a period</p>
 <div class="eq" data-tex="T=2\pi\sqrt{\dfrac{m+m_0}{k}}" aria-label="T equals two pi times the square root of m plus m sub zero, over k"><i>T</i> = 2π√((<i>m</i> + <i>m</i><sub>0</sub>)/<i>k</i>)</div>
-<p>where <i>m</i><sub>0</sub> is the additional mass that moves with the weights: that of the pointer rod and part of that of the spring itself. The larger the mass, the more slowly it oscillates. The period does not depend on how far the mass is pulled down at the start.</p>
+<p>where <i>m</i><sub>0</sub> is the additional mass that moves with the weights: that of the rod of the pointer and part of that of the spring.</p>
 <h2>What to do</h2>
-<p>Choose a spring and write down which one it is. With the red one the weights are of 10&nbsp;g and with the blue one, of 20&nbsp;g. The hanger counts as one more mass: start with it alone and add the five weights one by one, until you have six values of <i>m</i>. The hanging mass, hanger plus weights, has been measured with the scales and is written on the panel.</p>
-<p>For each mass, press «Pull down and release». The mass is pulled down one centimetre, or a little less if it is light, so that the spring does not go slack on the way up, and is released. At that moment the stopwatch starts by itself, and the counter adds one oscillation each time the mass returns to its lowest point. When it reaches 20, press «Stop» and write down the time <i>t</i><sub>20</sub>. Twenty oscillations are measured, rather than one, so that the error in stopping the stopwatch matters little.</p>
-<p>Take the measurement three times with each mass: «Start again» leaves the mass at rest and the stopwatch at zero. With the mean of the three times, calculate <i>T</i>&nbsp;=&nbsp;<i>t</i><sub>20</sub>/20 and <i>T</i>².</p>
-<p>The stopwatch can also be started and stopped with the space bar or by touching it. «Pause» stops the mass and the stopwatch at the same time.</p>
-<p><b>Result.</b> Plot <i>T</i>² against <i>m</i>, with error bars, and fit the line <i>T</i>²&nbsp;=&nbsp;<i>B&nbsp;m</i>&nbsp;+&nbsp;<i>A</i> by least squares, with its correlation coefficient <i>r</i>. From the fit, find <i>k</i> and <i>m</i><sub>0</sub> with their errors.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>m</i> (kg)</th><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th><i>t</i><sub>20,3</sub> (s)</th><th><i>T</i> (s)</th><th><i>T</i>² (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Choose the spring, red or blue, and write down which one it is. Start with the weight holder alone and add the five weights one by one: these are six values of <i>m</i>, which are written on the panel.</p>
+<p>With each mass, press “Pull down and release”: the stopwatch starts by itself. Press “Stop” when the counter reaches 20&nbsp;oscillations and write down <i>t</i><sub>20</sub>. Do it three times. With the mean, the period is <i>T</i>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20.</p>
+<p>Plot <i>T</i>² against <i>m</i>, fit the straight line <i>T</i>²&nbsp;=&nbsp;<i>B&nbsp;m</i>&nbsp;+&nbsp;<i>A</i> and obtain <i>k</i> and <i>m</i><sub>0</sub> with their errors.</p>
+<h2>Tables <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>m</i> (kg)</th><th><i>t</i><sub>20,1</sub> (s)</th><th><i>t</i><sub>20,2</sub> (s)</th><th><i>t</i><sub>20,3</sub> (s)</th><th><i>T</i> ± <i>ε</i> (s)</th><th><i>T</i>² ± <i>ε</i> (s²)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <table><tr><th><i>B</i> (s²/kg)</th><th><i>A</i> (s²)</th><th><i>r</i></th><th><i>k</i> ± <i>ε</i> (N/m)</th><th><i>m</i><sub>0</sub> ± <i>ε</i> (kg)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The mass is measured with the scales, which show tenths of a gram: its error is 0.1&nbsp;g. Times are read on the stopwatch, which shows hundredths of a second: the error of each reading is 0.01&nbsp;s. Stopping it by hand gives a larger one, which shows in how much the three measurements differ from each other.</p>
-<p>The errors of the means, of <i>T</i>, of <i>T</i>² and of the fit are worked out as explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
+<p>The error of <i>m</i> is 0.1&nbsp;g and that of each time, 0.01&nbsp;s. Stopping the stopwatch by hand adds a larger one: compare it with how much the three measurements vary.</p>
+<p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double-click a part (away from buttons and knobs) to see it close up. The weights can also be put on and taken off by touching them, and the spring is changed by touching the tube that lies on the table. The three buttons of the stopwatch work: start and stop, lap or reset, and mode, which shows the time of day. The loudspeaker turns the sound on or off. «Show forces» shows what cannot be seen in the laboratory: in red, the weight of what hangs; in orange, the force with which the spring pulls. With the blue spring they are drawn at half scale. With «Show help», point at a piece of equipment or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment.</p>
-<p class="note">Twin of the experiment: the springs and the weights depend on the code · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>The space bar also starts and stops the stopwatch.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
