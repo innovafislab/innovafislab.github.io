@@ -45,6 +45,7 @@ const CXT=[{lab:'Forma de la onda',L:[[0,'Seno'],[1,ogR('Cuadrada','Cuadr.')],[2
 mcCx(()=>CXT[S.tb]);
 const DEF=[[DE.f,DE.a],[DE.e(0),DE.p(0)],[DE.t,DE.x],[DE.l,null],[DE.c(0),DE.c(1)]];for(const i of[0,1])mcSl(()=>DEF[S.tb][i]);
 mcActs(BAN.act);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,HN,HR,fase:v=>{fL=v},nuevo(){LAB=newLab();SIG=null;adq()},OS,GE,SUE,BIF,HG,HS,HP,HM,EXI,LAY,VIA,layout,cables,adq,cambia,MO,MG,OSE,osLee,osMide,TR:()=>TR,grande:()=>PAN_O.grande(),OST,OSV,osT};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
