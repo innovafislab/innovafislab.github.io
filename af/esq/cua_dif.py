@@ -1,5 +1,5 @@
 # Difracción de electrones: un haz atraviesa grafito y en la pantalla del tubo salen dos anillos
-# Hasta el 28 dic 2026 el dibujo solo tenía el tubo y los dos anillos: no se veían los planos de átomos, que son lo que se mide. Lo mueve af/cua-dif/ddb.js: .ele, los electrones; .ond, la onda de cada uno; .sub, la flecha de la tensión; .red, los átomos, que giran; .f1 y .f2, las dos familias de planos y su cota; .t1 y .t2, sus nombres; .c1 y .c2, los rayos; .a1 y .a2, los dos trozos de cada anillo; .p1 y .p2, los puntos que lo pintan; .D1 y .D2, sus cotas
+# Hasta el 28 dic 2026 el dibujo solo tenía el tubo y los dos anillos: no se veían los planos de átomos, que son lo que se mide. Lo mueve af/cua-dif/ddb.js: .ele, los electrones; .ond, la onda de cada uno; .sbe, la flecha de la tensión; .red, los átomos, que giran; .f1 y .f2, las dos familias de planos y su cota; .t1 y .t2, sus nombres; .c1 y .c2, los rayos; .a1 y .a2, los dos trozos de cada anillo; .p1 y .p2, los puntos que lo pintan; .D1 y .D2, sus cotas
 from mov import *
 CAR='cua-dif'
 VI='#8b5cf6';AN='#6fe39a'
@@ -12,7 +12,7 @@ def d(en):
     o+=D('M20 %sh112q18 0 28 -12q18 -18 38 -18h8a16 48 0 0 1 0 96h-8q-20 0 -38 -18q-10 -12 -28 -12h-112q-8 0 -8 -8v-20q0 -8 8 -8Z'%(Y-18),GR,1.6)
     o+=P([(30,Y-10),(36,Y-5),(30,Y),(36,Y+5),(30,Y+10)],RO,2)+T(35,Y+33,t('filamento','filament'),None,12.5)
     o+=L(72,Y-13,72,Y-5,None,3.4)+L(72,Y+5,72,Y+13,None,3.4)
-    o+=P([(33,Y-14),(33,28),(48,28)],None,1.5)+P([(72,Y-14),(72,28),(58,28)],None,1.5)+L(49,20,49,36,None,1.7)+L(56,24,56,32,None,4)+T(52,14,'_U_~{A}',NA,13)+GC('sub',F(70,15,70,3,NA,1.8,7),'style="visibility:hidden"')
+    o+=P([(33,Y-14),(33,28),(48,28)],None,1.5)+P([(72,Y-14),(72,28),(58,28)],None,1.5)+L(49,20,49,36,None,1.7)+L(56,24,56,32,None,4)+T(52,14,'_U_~{A}',NA,13)+GC('sbe',F(70,15,70,3,NA,1.8,7),'style="visibility:hidden"')
     o+=GC('ele',''.join(Bc(x,Y,2.4,AZ) for x in (42,51,64)))+PA('ond',ON(76,Y,117,Y,5,4),AZ,1.8)
     o+=B(XG-3,Y-13,6,26,'currentColor',1)+L(XG,6,XG,Y-17,NA,1,'2 3')+L(XS+16,6,XS+16,Y-22,NA,1,'2 3')+K(XG,9,XS+16,9,'')+T(XS+25,13.5,'_L_',NA,13)
     # del grafito a la pantalla
@@ -21,7 +21,7 @@ def d(en):
     # la pantalla, de frente
     o+=C(XC,Y,46,GR,1,'#10201a')+Bc(XC,Y,4,'#d9ffe6')+T(XC,14,t('en la pantalla','on the screen'),None,12.5)
     for k,r in ((1,R1),(2,R2)):
-        o+=PA('a%d'%k,'M%s %sA%s %s 0 0 1 %s %sA%s %s 0 0 1 %s %s'%(XC,f(Y-r),r,r,XC,f(Y+r),r,r,XC,f(Y-r)),AN,3.4)+GC('p%d'%k,Bc(0,0,4.2,'#eafff1')+Bc(0,0,4.2,'#eafff1'),'style="visibility:hidden"')
+        o+=PA('a%d'%k,'M%s %sA%s %s 0 0 1 %s %sA%s %s 0 0 1 %s %s'%(XC,f(Y-r),r,r,XC,f(Y+r),r,r,XC,f(Y-r)),AN,3.4)+GC('pz%d'%k,Bc(0,0,4.2,'#eafff1')+Bc(0,0,4.2,'#eafff1'),'style="visibility:hidden"')
     for k,r,y,c in ((1,R1,127,NA),(2,R2,155,VI)):
         o+=GC('D%d'%k,L(XC-r,Y+3,XC-r,y+4,c,1,'2 3')+L(XC+r,Y+3,XC+r,y+4,c,1,'2 3')+K(XC-r,y,XC+r,y,'',c)+T(XC,y+17,'_D_~{%d}'%k,c,13))
     # la lente: los átomos del grafito. a, 246 pm, son 28 puntos; hay átomos en filas a 123 pm, y las cadenas en zigzag están a 213 pm

@@ -9,9 +9,9 @@ DIBG('.ddb',(s,P)=>{const E={};for(const k of['sub','ond','red','f1','f2','t1','
  return {T:[4.6,5.4,5.4,5.2],ini:[0,1],pinta(k,q,dt){const v=k===3?DSU((q-.4)/1.8):k===0?1-DSU(q/.6):0,e=1-.24*v,u=1+.3*v;h+=dt*1.6*u;w+=dt*.75*u;
   const g=180*DSU((q-.4)/2.9),n=k===0?1-DTR(q,0,.6):1;
   // electrones: del filamento al ánodo, cada vez más deprisa
-  el.forEach((c,i)=>{const t=(w+i/3)%1;c.setAttribute('cx',DF(38+38*t*t));c.setAttribute('opacity',DF(Math.min(1,t*6,(1-t)*8)))});E.ond.setAttribute('d',DONDA(77,G.y,117,G.y,5/e,4,h));ver(E.sub,k===3?DTR(q,.2,.6):0);
+  el.forEach((c,i)=>{const t=(w+i/3)%1;c.setAttribute('cx',DF(38+38*t*t));c.setAttribute('opacity',DF(Math.min(1,t*6,(1-t)*8)))});E.ond.setAttribute('d',DONDA(77,G.y,117,G.y,5/e,4,h));ver(E.sbe,k===3?DTR(q,.2,.6):0);
   E.red.setAttribute('transform',`translate(${G.x} ${G.l}) rotate(${DF(k===1||k===2?g:0)})`);
   const a=k===1?1:0,b=k===2?1:0,z=DTR(q,0,.35),y=DTR(q,3.3,3.7);ver(E.f1,a?z:k===2?1-z:0);ver(E.f2,b?z:k===3?1-z:0);ver(E.t1,a?z:0);ver(E.t2,b?z:0);
   anillo(0,k===1?g:180,k===0?1:e);anillo(1,k===2?g:180,k===0?1:e);
   // lo que ya está pintado se queda; al volver a empezar se apaga poco a poco
-  const A=k===1?1:n,B=k<1?n:k===1?0:1;ver(E.a1,A);ver(E.a2,B);ver(E.p1,a&&g<180?z:0);ver(E.p2,b&&g<180?z:0);ver(E.c1,(k===1?z:n)*(k===2?1-.65*z:k===3?.35+.65*z:1));ver(E.c2,k===2?z:B);ver(E.D1,k===1?y:n*(k===2?1-.6*z:k===3?.4+.6*z:1));ver(E.D2,k===2?y:B)}}})}
+  const A=k===1?1:n,B=k<1?n:k===1?0:1;ver(E.a1,A);ver(E.a2,B);ver(E.pz1,a&&g<180?z:0);ver(E.pz2,b&&g<180?z:0);ver(E.c1,(k===1?z:n)*(k===2?1-.65*z:k===3?.35+.65*z:1));ver(E.c2,k===2?z:B);ver(E.D1,k===1?y:n*(k===2?1-.6*z:k===3?.4+.6*z:1));ver(E.D2,k===2?y:B)}}})}
