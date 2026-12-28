@@ -1,0 +1,9 @@
+// boc.js página id AnchoxAlto salida.png [zoom]: la ayuda de una cosa, con la página entera y la de verdad (con el dibujo en marcha)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const [pg,ids,t,out,lang]=process.argv.slice(2),[w,h]=t.split('x').map(Number),mob=w<900||h<500;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog','--disable-background-networking']});
+const p=await b.newPage({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,deviceScaleFactor:mob?2:1});p.setDefaultTimeout(100000);await p.addInitScript(()=>{window.__draw=false});await p.route('**/*',r=>/^(http:\/\/localhost|data:|blob:)/.test(r.request().url())?r.continue():r.abort());
+await p.goto('http://localhost:8790/'+pg+'.html'+(lang?'?lang='+lang:''));await p.waitForFunction(()=>window.__app&&(!__app.HQ||__app.BAKE.done>0&&!__app.BAKE.busy),null,{polling:300}).catch(()=>console.log('sin luz'));
+await p.evaluate(()=>{const A=__app;window.__fr=()=>new Promise(r=>{window.__draw=true;A.inv();let k=0;const f=()=>{if(++k>2){window.__draw=false;r()}else requestAnimationFrame(f)};requestAnimationFrame(f)});A.AYU.pon(true)});await p.evaluate(()=>__fr());
+for(const id of ids.split(',')){const r=await p.evaluate(id=>{const Y=__app.AYU;Y.va('ini');Y.va(id);const c=document.querySelector('.ayu'),e=c.querySelector('.v'),q=c.getBoundingClientRect(),R=Y.box.getBoundingClientRect();return {bocadillo:[q.x,q.y,q.width,q.height].map(Math.round),escena:[R.x,R.y,R.width,R.height].map(Math.round),dentro:[e.scrollHeight,e.clientHeight,c.scrollHeight,c.clientHeight],html:c.innerHTML.slice(0,400)}},id);console.log(id,JSON.stringify(r));await p.waitForTimeout(400);await p.screenshot({path:out.replace('.png','_'+id+'.png')})}
+await b.close()})().catch(e=>{console.log('FALLO',e.message);process.exit(1)});
