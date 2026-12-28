@@ -6,6 +6,7 @@ from esq import *
 # KM: separación con el campo más alto (1,2 T); K0: la del dibujo tal como sale, con el imán en 44 mm
 KM=16;B0=.372;K0=KM*B0
 MAS,CEN,MEN='#fb6868','#dc1f1f','#980f0f' # más energía, la de sin campo y menos energía. Los tres, rojos de verdad, claro, medio y oscuro (el profesor, 28 dic 2026, 16:07: «tonos, pero de rojo, no otro color», ni naranja ni violeta)
+# el pie, una frase por renglón cuando no caben las dos en uno
 def zee(en):
     t=lambda a,b:b if en else a;o='';ye,yp,k=66,150,K0;X0,X1=73,151
     n2=lambda v:('%.2f'%v).rstrip('0').rstrip('.')
@@ -23,26 +24,27 @@ def zee(en):
     # la separación entre dos niveles
     o+='<g data-z="-2">'+F(158,ye-2*k-11,158,ye-2*k,None,1.5,7)+'</g><g data-z="-1">'+F(158,ye-k+11,158,ye-k,None,1.5,7)+'</g><g data-z="-1.5">'+T(165,ye-1.5*k+5,'_μ_~{B}_B_~{ext}',None,13,'start',True)+'</g>'
     # la lámina: los tres colores entran juntos, se reflejan muchas veces y cada uno sale con un ángulo
-    x0,x1=186,204;o+=B(x0,74,x1-x0,56,AZ,1,.20)+L(x0,74,x0,130,None,2.4)+L(x1,74,x1,130,None,2.4)
-    for q,c in ((-1.5,MAS),(0,CEN),(1.5,MEN)):o+=L(162,124+q,x0-1,117+q,c,1.6)
+    x0,x1=183,201;o+=B(x0,74,x1-x0,56,AZ,1,.20)+L(x0,74,x0,130,None,2.4)+L(x1,74,x1,130,None,2.4)
+    for q,c in ((-1.5,MAS),(0,CEN),(1.5,MEN)):o+=L(159,124+q,x0-1,117+q,c,1.6)
     p=[(x0+1,117)];y=117
     for i in range(5):y-=4.2;p.append((x1-1 if i%2==0 else x0+1,y))
     o+=P(p,CEN,1.2);ex,ey=x1,p[-1][1]
     for g,c in ((1,MAS),(0,CEN),(-1,MEN)):
         a=math.radians(-20-g*24*B0);o+='<g data-g="%d" data-c="%s %s" transform="rotate(%s %s %s)">'%(g,f(ex),n2(ey),n2(-20-g*24*B0),f(ex),n2(ey))+F(ex+1,ey,ex+24,ey,c,1.5,5.5)+'</g>'
     # los anillos: media imagen sin campo y media con él. Los de un triplete distan lo mismo en r²; más energía, anillo más grande
-    X,Y,W=285,97,57;o+='<clipPath id="zi"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath><clipPath id="zd"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath>'%(X-W,Y-W,W,2*W,X,Y-W,W,2*W)
+    X,Y,W=283.6,97,59;o+='<clipPath id="zi"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath><clipPath id="zd"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath>'%(X-W,Y-W,W,2*W,X,Y-W,W,2*W)
     o+=R(X-W,Y-W,2*W,2*W,GR,1,'#170f12',3)
-    r=[26.5,46.5];o+='<g clip-path="url(#zi)">'+''.join(C(X,Y,q,CEN,2.8) for q in r)+'</g><g clip-path="url(#zd)">'
+    r=[27.4,48.1];o+='<g clip-path="url(#zi)">'+''.join(C(X,Y,q,CEN,2.8) for q in r)+'</g><g clip-path="url(#zd)">'
     for q in r:
-        for g,c in ((-1,MEN),(1,MAS),(0,CEN)):o+=C(X,Y,math.sqrt(q*q+g*580*B0),c,2).replace('/>',' data-q="%s %d" data-p="%d"/>'%(n2(q*q),g*580,abs(g)))
+        for g,c in ((-1,MEN),(1,MAS),(0,CEN)):o+=C(X,Y,math.sqrt(q*q+g*621*B0),c,2).replace('/>',' data-q="%s %d" data-p="%d"/>'%(n2(q*q),g*621,abs(g)))
     o+='</g>'+L(X,Y-W,X,Y+W,'#fff',1,None,.7)
     # con y sin campo, arriba, encima de cada columna (el profesor, 28 dic 2026, 14:30: «si está arriba […] se va a ver mejor», y «B ext»; 16:17, en azul las dos, como el campo en «Visualizar campo», y μB·Bext, en negro y en negrita); qué es cada dibujo, debajo
-    for x in (38,X-W/2-1):o+=T(x,17,'_B_~{ext} = 0',AZ,13,'middle',True)
-    for x in (113,X+W/2+3):o+=T(x,17,'_B_~{ext} ≠ 0',AZ,13,'middle',True)
-    o+=T(88,186,t('niveles de energía','energy levels'),None,12.5)+T(196,186,'Fabry-Perot',None,12.5)+T(X,186,t('lo que se ve','what is seen'),None,12.5)
+    # una raya entre los dos rótulos (el profesor, 28 dic 2026, 20:08: «separar por una barra vertical […] porque si no parece que están muy juntas»); en la imagen es la misma que separa sus dos mitades
+    o+=T(38,17,'_B_~{ext} = 0',AZ,13,'middle',True)+L(75.7,4,75.7,23,GR,1.3)+T(113,17,'_B_~{ext} ≠ 0',AZ,13,'middle',True)
+    o+=T(X-8,17,'_B_~{ext} = 0',AZ,13,'end',True)+L(X,4,X,Y-W,GR,1.3)+T(X+8,17,'_B_~{ext} ≠ 0',AZ,13,'start',True)
+    o+=T(88,186,t('niveles de energía','energy levels'),None,12.5)+T(193,186,'Fabry-Perot',None,12.5)+T(X,186,t('lo que se ve','what is seen'),None,12.5)
     q=svg(344,191,o,t('Niveles de energía del cadmio. Sin campo hay una transición, de 1D2 a 1P1; con campo, el de arriba se desdobla en cinco y el de abajo en tres, y las nueve transiciones permitidas tienen solo tres energías. La luz se refleja dentro de una lámina y forma anillos: sin campo, uno por orden; con campo, tres, más separados cuanto mayor es el campo.','Energy levels of cadmium. With no field there is one transition, from 1D2 to 1P1; with field, the upper one splits into five and the lower one into three, and the nine allowed transitions have only three energies. The light is reflected inside a plate and forms rings: with no field, one per order; with field, three, further apart the stronger the field.'))
-    return q.replace('<svg ','<svg class="zee" data-k="%s" data-m="%s" '%(n2(K0),KM),1).replace('</figure>','<figcaption style="text-align:center;font-size:.88em;line-height:1.4;opacity:.8;margin:4px 0 0">'+t('Un tono de rojo para cada energía. Al mover el imán, el dibujo cambia con él.','One shade of red for each energy. As the magnet is moved, the drawing changes with it.')+'</figcaption></figure>')
+    return q.replace('<svg ','<svg class="zee" data-k="%s" data-m="%s" '%(n2(K0),KM),1).replace('</figure>','<figcaption style="text-align:center;font-size:.88em;line-height:1.4;opacity:.8;margin:4px 0 0">'+' '.join('<span style="display:inline-block">%s</span>'%q for q in t(('Un tono de rojo para cada energía.','Al mover el imán, el dibujo cambia con él.'),('One shade of red for each energy.','As the magnet is moved, the drawing changes with it.')))+'</figcaption></figure>')
 DIB={'':zee}
 CAR='cua-zee'
 EXP=[('','',['La línea roja del cadmio (643,8&nbsp;nm) se emite cuando un electrón del átomo pasa del nivel <sup>1</sup>D<sub>2</sub> al <sup>1</sup>P<sub>1</sub>. Un campo magnético externo, <i>B</i><sub>ext</sub>, actúa sobre su momento magnético orbital y desdobla cada nivel en varios, separados una energía <i>μ</i><sub>B</sub><i>B</i><sub>ext</sub>. Las nueve transiciones permitidas entre ellos (Δ<i>m</i>&nbsp;=&nbsp;0,&nbsp;±1) solo tienen tres energías distintas, y la línea se divide en tres. Es el efecto Zeeman.',
