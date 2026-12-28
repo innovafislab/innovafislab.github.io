@@ -24,7 +24,8 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.t+=dt;if(D.bo>0){D.bo=Math
  if(!D.tr&&D.k!==S.k&&D.a.every(v=>v===0)){D.tr=1e-6;D.ok=D.k}
  if(D.tr){D.tr+=dt/2.1;mv=true;if(D.tr>=.5&&D.k===D.ok)D.k=1-D.ok;if(D.tr>=1){D.tr=0;D.x=0;D.v=0;mcSync()}}
  else{const n=Math.max(1,Math.ceil(dt/.0025)),h=dt/n,m=D.b>0?0:masa(D.k,enP()),K=kM(D.k),xe=m*GR/K,me=m+m0(D.k),om2=K/me;
-  if(D.st){const u=D.st=Math.min(1,D.st+dt/.30),c=1-u;D.x=xe+D.y0*c*c*(1+2*u)+D.v0*.30*u*c*c;D.v=0;mv=true;if(u>=1){D.st=0;if(S.r!==1)GMA.suelta()}}
+  if(D.ti){D.x+=(D.xt-D.x)*Math.min(1,dt*28);D.v=0;mv=true}
+  else if(D.st){const u=D.st=Math.min(1,D.st+dt/.30),c=1-u;D.x=xe+D.y0*c*c*(1+2*u)+D.v0*.30*u*c*c;D.v=0;mv=true;if(u>=1){D.st=0;if(S.r!==1)GMA.suelta()}}
   else if(S.r===1&&GMA.cogida){if(!D.lo)D.y0=D.x;D.lo=Math.min(1,D.lo+dt/.34);if(D.lo>=1)D.fi+=dt;D.x=D.y0+(xe+amp(D.k,enP())-D.y0)*ease(D.lo);D.v=0;mv=true;if(D.fi>=.08){S.r=2;D.y=amp(D.k,enP());D.v=0;D.cnt=0;D.ct=0;D.on=true;D.bo=1;GMA.suelta()}}
   else if(S.r===2){// de un extremo a otro sin perder amplitud; cuenta una oscilación cada vez que vuelve al punto más bajo
    for(let i=0;i<n;i++){const vn=D.v-om2*D.y*h,yn=D.y+vn*h;if(D.v>0&&vn<=0)D.cnt++;D.v=vn;D.y=yn}D.x=xe+D.y;if(D.on)D.ct+=dt;mv=true}
@@ -54,6 +55,9 @@ function setP(i){if(i===S.p)return;para();S.p=i;USO.ev('parte-'+(i+1));sig()}
 function soltar(){if(S.b||D.b)return;if(S.r)para(true);else{CR.libre();S.pa=0;S.r=1;D.lo=D.fi=0;USO.ev('soltar')}sig()}
 // el portapesas, con lo que lleve, a la balanza; y de vuelta al muelle
 function pesar(){if(D.tr||D.k!==S.k)return;if(S.r)para();S.b=S.b?0:1;USO.ev(S.b?'pesar':'colgar');sig()}
+// tirar hacia abajo de lo que cuelga, con el dedo o el ratón, y soltarlo: lo mismo que hace la mano de «Bajar y soltar», y como mucho hasta donde llega ella. ti: lo tiene cogido; xt: hasta dónde lo lleva; en la parte 1, al soltarlo oscila hasta que se para
+function tira(h){if(D.tr||D.k!==S.k||S.b||D.b||!pesOk())return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;if(S.r)para();D.st=0;GMA.suelta();S.pa=0;const y0=p.y,xe=alarga(D.k,enP()),a=amp(D.k,enP());D.ti=1;D.xt=xe;sig();
+ return {move(){const q=planePt(n,h.point);if(q){D.xt=xe+cl(y0-q.y,0,a);invalidate()}},end(){D.ti=0;D.v=0;D.fr=0;const y=D.x-xe;if(S.p&&y>.002){S.r=2;D.y=y;D.cnt=0;D.ct=0;D.on=true;D.bo=1;CR.libre();USO.ev('soltar')}sig()}}}
 function pausa(){if(S.r!==2)return;S.pa=S.pa?0:1;sig()}
 // el cronómetro se para y sigue al tocarlo, o con la barra espaciadora
 function crono(){if(!S.p||S.r!==2||CR.e.a||CR.e.h){CR.toca(0);return}SNM.tecla();TEC.toca(CRO.t[0]);S.pa=0;D.on=!D.on;D.bo=1;sig()}
@@ -66,9 +70,11 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.20],T:[-.20,.24],P:[-.16,.16]};
 function layout(){const t=TALL;coloca(t);if(D.b>0)camino(0);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);if(D.x)wSync()}
-const vBal=()=>[BAL.g.position.clone().add(V3(0,.03,.01)),.36,BAL.g.rotation.y,.75],KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},por:{tap:pesar,des:1,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},bal:{tap:pesar,des:1,dbl:vBal},chr:{tap:crono,des:1,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
-for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={des:1,tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
- for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={des:1,tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
+// se tira del gancho, del portapesas, de las pesas o de su alrededor (gesto.js); de lado, gira la vista
+const TIR=porGesto({v:tira});zonaG(SC,'tir',()=>D.b||D.tr?null:[POS.position.y-.008,HA-HT.yb]);
+const vBal=()=>[BAL.g.position.clone().add(V3(0,.03,.01)),.36,BAL.g.rotation.y,.75],KEYS={sop:{dbl:()=>[V3(-.02,HA,-.01),.26,-.35,.18]},tir:{grab:TIR,dbl:()=>KEYS.por.dbl()},por:{tap:pesar,grab:TIR,des:1,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]},bal:{tap:pesar,des:1,dbl:vBal},chr:{tap:crono,des:1,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
+for(let k=0;k<2;k++){tag(TUB[k].B,'t'+k);tag(TUB[k].S,'t'+k);KEYS['t'+k]={des:1,grab:(h,e)=>k===D.k?TIR(h,e):null,tap(){if(k!==S.k)setK(k)},dbl:()=>k===D.k&&!D.tr?[V3(0,HA-HT.z-D.x*.6,0),.30,-.05,.06]:[TUB[k].g.localToWorld(V3(0,-.16,0)),.34,-.05,.75]};
+ for(let i=0;i<NP;i++){tag(PEW[k][i].B,'w'+k+i);KEYS['w'+k+i]={des:1,grab:(h,e)=>k===D.k&&D.a[i]>=1?TIR(h,e):null,tap(){if(k===S.k)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[k][i].g.position.clone(),.24,-.12,.42]}}
  // el plástico no se señala: un cilindro invisible hace de tubo
  const q=new THREE.Mesh(new THREE.CylinderGeometry(HT.R+.001,HT.R+.001,.222,16,1).translate(0,-.160,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'t'+k,pick:true,noFit:true,noFis:true};TUB[k].g.add(q)}
 for(let i=0;i<3;i++)teclaV('cr'+i,i?()=>CR.toca(i):crono,'chr');

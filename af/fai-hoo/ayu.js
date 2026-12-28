@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
 // La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
-const AYA={tub:['Muelle','Spring'],mas:['Masa colgada','Hanging mass'],fue:['Fuerzas','Forces']};
+const AYA={tub:['Muelle','Spring'],mas:['Masa colgada','Hanging mass'],bal:['Balanza','Balance'],fue:['Fuerzas','Forces']};
 const AYX={
  mue:['tub',
   'Muelle',
@@ -45,6 +45,11 @@ const AYX={
   'Sostiene las pesas y oscila con ellas, y por eso su masa está incluida en <i>m</i>. La primera medida se hace con el portapesas solo.',
   'Weight hanger',
   'It holds the weights and oscillates with them, so its mass is included in <i>m</i>. The first measurement is made with the hanger alone.'],
+ bal:['',
+  'Balanza',
+  'Mide la masa <i>m</i> que oscila en cada paso, el portapesas con sus pesas. Se necesita para ver cómo depende de ella el periodo.',
+  'Balance',
+  'It measures the mass <i>m</i> that oscillates at each step, the hanger with its weights. It is needed to see how the period depends on it.'],
  cro:['',
   'Cronómetro',
   'Mide el tiempo <i>t</i><sub>20</sub> de veinte oscilaciones, con el que se calcula el periodo. Se toman veinte, y no una, para que influya menos el error de pararlo a mano. Se para tocándolo o con la barra espaciadora.',
@@ -63,13 +68,14 @@ const AYX={
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. D.k: el tubo que cuelga ----- */
 {const L={},vF=()=>AG.visible&&!D.tr,
- AP={tub:ayA('mue',{p:()=>TUB[D.k].g}),mas:ayA('mas'),cro:ayCro(CRO),fue:ayA('fue')};
+ AP={tub:ayA('mue',{p:()=>TUB[D.k].g}),mas:ayA('mas'),bal:ayA('bal',{p:[BAL.g]}),cro:ayCro(CRO),fue:ayA('fue')};
  L.ind=ayP('ind',{p:()=>TUB[D.k].S});L.esc=ayP('esc',{p:()=>TUB[D.k].E});
  // el que espera en la mesa: el rojo o el azul
  L.otr=ayP('otr',{p:()=>TUB[1-D.k].g,i:()=>1-D.k});
  L.por=ayP('por',{p:[PB]});
  // los dos juegos de pesas: el del muelle que cuelga y el otro
  PEW.forEach((f,k)=>{const a=AYX.pes,b=AYX.pe2;L['pe'+k]={a:'mas',p:f.map(q=>q.B),i:()=>k===D.k?0:1,t:ayT([a[1],b[1][k]],[a[3],b[3][k]]),d:ayD([a[2],b[2][k]],[a[4],b[4][k]]),v:()=>k?'20 g':'10 g'}});
+ for(const [k,q] of Object.entries(ayBal(BAL)))L[k]=Object.assign(q,{t:ayD(...q.t),d:ayD(...q.d)});
  ayCrB(L);L.tue=Object.assign({a:'tub',p:()=>TUB[D.k].g,z:zCaja(-.0092,.0092,-HT.T0+.0004,-HT.T0+.0062,-.0092,.0092,()=>TUB[D.k].g)},AYD('Tuerca del cero','Zero nut','Ajusta el cero de la escala cuando no cuelga nada. En esta práctica no hace falta: lo que se mide es el periodo.','It adjusts the zero of the scale when nothing is hanging. It is not needed in this experiment: what is measured is the period.'));
  L.fpe=ayP('fpe',{p:[A_W],si:vF});L.fmu=ayP('fmu',{p:[A_T],si:vF});
- ayuda({R:{Cronómetro:'cro',Stopwatch:'cro',Oscila:'cro',Oscilla:'cro'},AP,L,ini:AYINI});ayE(['fpe','fmu'])}
+ ayuda({R:{Cronómetro:'cro',Stopwatch:'cro',Balanza:'bal',Balance:'bal',Oscila:'cro',Oscilla:'cro'},AP,L,ini:AYINI});ayE(['fpe','fmu'])}

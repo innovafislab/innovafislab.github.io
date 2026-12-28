@@ -12,7 +12,7 @@
   "phy.js",
   "tfe_canto.js",
   "mec_cal.js",
-  "medc.js",
+  "medc.js", "gesto.js",
   "mec_cod.js",
   "mec_mues.js",
   "mec_son.js",

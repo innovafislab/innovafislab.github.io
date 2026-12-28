@@ -67,4 +67,4 @@ const AYX={
  {const z=k=>zCaja(-.0080,.0080,-.0080,.0080,-.0006,.0500,PUE,pnSock(PNS[k]));L.pdc=Object.assign(ayQ('pue',AYPF.dc),{z:[z('mas'),z('men')]});L.psa=Object.assign(ayQ('pue',AYPF.sal),{z:z('sal')});L.pdi=Object.assign(ayQ('pue',AYPF.dis),{z:z('dis')})}
 
  L.ang=ayP('ang',{p:[GEOM.g],si:()=>AG.visible&&GEOM.g.visible});L.fpe=ayP('fpe',{p:[A_W],si:vF});L.ften=ayP('ften',{p:[A_T],si:vF});
- ayuda({R:{'La puerta':'haz','The gate':'haz',Contador:'lcd',Counter:'lcd',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}
+ ayuda({R:{'La puerta':'haz','The gate':'haz',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}
