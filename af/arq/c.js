@@ -57,10 +57,14 @@ for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;
 tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
 const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B,CUE[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];
 
-/* ================= la escala, de cerca ================= */
+/* ================= la escala y la esfera, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),PIN=mkPin('pinL','','El dinamómetro, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});AG.visible=AUGON}});
-PIN.el.append(fig('Dinamómetro (N)',RZ1));
+// El vaso se ve como en el montaje, un poco desde arriba, y más de cerca: ahí se ve cómo entra la esfera en el agua y si la cubre del todo. Va debajo de la escala; en el móvil de pie, suelto, en el hueco que queda a la derecha del dinamómetro (pinV), y así el montaje no se hace más pequeño
+const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),[RZ2,RZ3]=[0,1].map(()=>rz('La esfera y el vaso, de cerca','r2')),
+ verV=(r,br)=>{if(r.offsetParent)drawPers(rectIn(r,br),V3(-.055,.150,.430),V3(-.001,.0635,0),19.6,{antes(){SOP.g.visible=false},luego(){SOP.g.visible=true}})},
+ PIN=mkPin('pinL','','El dinamómetro y el vaso, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});verV(RZ2,br);AG.visible=AUGON}}),
+ PIV=mkPin('pinV','','El vaso, de cerca',{cls:'lect fix',zone:false,draw(br){AG.visible=false;verV(RZ3,br);AG.visible=AUGON}});
+PIN.el.append(fig('Dinamómetro (N)',RZ1),fig('La esfera',RZ2));PIV.el.append(fig('La esfera',RZ3));
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas sobre la esfera (vista añadida: en el laboratorio no se ve) ================= */

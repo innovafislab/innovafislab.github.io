@@ -1,9 +1,10 @@
 /* ================= la ayuda: qué es cada cosa ================= */
 {const di=()=>DIN[D.d],dg=()=>di().g;
-ayuda({R:{Dinamómetro:'des'},AP:{
+ayuda({R:{Dinamómetro:'des','La esfera':'vas'},AP:{
  din:{n:'Dinamómetro',p:()=>[dg()],d:'Mide la fuerza con la que sostiene la esfera: el peso <i>w</i> cuando está en el aire y el peso aparente <i>F</i> cuando está dentro del agua. La diferencia es el empuje, del que se obtiene la densidad del agua.'},
  esf:{n:'Esferas'},
  bra:{n:'Brazo',p:[AR],d:'Sirve para sumergir la esfera. Al leer <i>F</i>, el agua tiene que cubrirla del todo, y la esfera no debe tocar el fondo, porque el vaso sostendría parte del peso. Arrástralo, o usa «Altura».'},
+ vas:{n:'Vaso con agua',p:VA.g.children.filter(q=>!(q.isMesh&&q.geometry.type==='PlaneGeometry')),d:'Contiene el agua cuya densidad se quiere medir. La esfera debe quedar cubierta del todo y sin tocar el fondo ni las paredes: si se apoyara, el dinamómetro marcaría menos y el empuje parecería mayor.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro <i>D</i> de cada esfera, con el que se calcula su volumen. El volumen hace falta para obtener la densidad del agua a partir del empuje. Tócalo para medir.'}},
 L:{...ayCal({}),
  ...Object.fromEntries(ESN.map((n,i)=>['es'+i,{a:'esf',p:[ESF[i].B],t:'Esfera de '+n.toLowerCase(),d:'Es uno de los cinco cuerpos que se pesan en el aire y dentro del agua. Las esferas tienen el mismo volumen y distinto peso, para comprobar que el empuje no depende del peso. Toca una para colgarla.'}])),

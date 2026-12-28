@@ -25,6 +25,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 - Arriba a la izquierda de la escena, en este orden: «Vista inicial», el botón naranja de visualización y el de reinicio (↺).
 - Los mandos van en un panel pequeño dentro de la escena, en el rincón donde menos estorbe: 268 px de ancho, agrupados, sin título. Para hacerle sitio se desplaza el encuadre; nunca se achica el montaje.
 - Los recuadros de lectura son ampliaciones de lo que hay que leer (regla, dinamómetro, termómetro) y pantallas de los aparatos, cada uno con su rótulo corto y su unidad. Si el montaje es ancho, van en fila abajo a la izquierda; si es alto, en columna en el lado izquierdo, para que el aparato se vea más cerca (pedido de Rubén, 23 dic 2026). Se amplían a su vez con la rueda o con dos dedos.
+- También lleva recuadro lo que no se lee, pero hay que mirar de cerca para hacer bien la medida: en los dos Arquímedes, el vaso, para ver cómo entra la esfera en el agua y si la cubre del todo. En el de Acústica y Fluidos se quitó el 24 de diciembre de 2026, el profesor lo echó en falta en el móvil el 28 y ha vuelto. En el móvil de pie, si junto al montaje queda un hueco sobre el fondo, el recuadro va ahí, suelto (`zone:false`, `#pinV` en `af/arq`), y el montaje no se hace más pequeño.
 - Nada tapa el montaje en la vista inicial: ni botones, ni panel, ni recuadros.
 
 ## Móvil en vertical
