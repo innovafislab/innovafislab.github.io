@@ -5,6 +5,9 @@
  rsi=(a,b)=>({a,p:b,mat:MT.rsi,t:'Resistencia',d:'Fija la corriente que pasa por el calefactor y, con ella, el calor que da en cada segundo.'}),
  pri=(a,b)=>({a,p:b,z:zCil('x',CYR-.0014,CYR+.0010,.0034,.0412,0,b,MX(0,0,0,0,.44)),t:'Tornillo de la sonda',d:'Aprieta la sonda contra el metal para que tome su temperatura. Si quedara suelta, habría aire entre los dos, y la lectura llegaría con retraso.'}),
  BOR='Por aquí entra y sale la corriente del calefactor. El cable rojo va al borne unido a la lengüeta de metal, y el azul, al de la arandela blanca. No se pueden cambiar entre sí, porque el calefactor es un transistor.';
+const X={};ayPoM(X,'pol',POL,'pol',['TEM',1,2]);ayCrM(X,'cro');
+X.ada=Object.assign({a:'pol',p:['tko'],n:1},AYD('Clavija de la sonda','Probe plug','Lleva los dos hilos de la sonda a los bornes µA mA °C y COM. Solo encaja en un sentido, porque los dos hilos son de metales distintos.','Takes the two wires of the probe to the µA mA °C and COM sockets. It only fits one way round, because the two wires are of different metals.'));
+X.fsa=Object.assign({a:'fue',p:[GF],z:[0,2].map(j=>zCil('z',.0004,.0560,.0086,FBK.bx[j],Y0F+FBK.by,GF))},AYD('Salidas − y +','− and + outputs','Del borne rojo, el +, sale la corriente que va al calefactor, y al azul, el −, vuelve.','The current that goes to the heater comes out of the red socket, +, and goes back to the blue one, −.'));
 ayuda({AP:{
  fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo: <i>P</i> = <i>I V</i>.'},
  cic:{n:'Cilindro conectado'},
@@ -27,10 +30,11 @@ L:{
  mf:{a:'fue',p:['mf'],t:'Ajuste fino',d:'Cambia la tensión muy poco a poco, para dejarla en 12,0 V.'},
  mv:{a:'fue',p:['mv'],t:'Mando de la tensión',d:'Fija la tensión del calefactor y, con ella, el calor que recibe el cilindro en cada segundo. Tiene que ser la misma durante toda la medida.'},
  int:{a:'fue',p:['int'],t:'Encendido',d:'Enciende y apaga la fuente, y con ella el calefactor. Al apagarla, la temperatura aún sube unos segundos: sigue llegando al centro el calor que ya había entrado por la tapa.'},
- tie:{a:'fue',p:[GF],z:zCil('z',.0004,.0170,.0078,FBK.bx[1],Y0F+FBK.by,GF),t:'Tierra',d:'En esta práctica no se usa.'},
+ tie:Object.assign({a:'fue',p:[GF],z:zCil('z',.0004,.0170,.0078,FBK.bx[1],Y0F+FBK.by,GF)},AYG('f.ti',0)),
  /* polímetro */
  polk:{a:'pol',p:['polk'],t:'Rueda',d:'Tiene que estar en °C. En cualquier otra posición, el polímetro deja de leer la sonda.'},
- polt0:{a:'pol',p:[0,1,2,3,4,5].map(i=>'polt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura para anotarla. Las demás no se usan en esta práctica.'},
  /* con «Visualizar el calor» */
  clr:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0010,CYH-.0004,CYR-.0004,0,0,GC),t:'Calor dentro del metal',d:'Entra por la tapa, donde está el calefactor, y se reparte por el metal tan deprisa que toda la pieza está casi a la misma temperatura. Por eso basta con medirla en el centro.'},
- cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal: se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'}}})}
+ cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal: se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'},
+ /* las teclas, los bornes y los pulsadores */
+ ...X}})}

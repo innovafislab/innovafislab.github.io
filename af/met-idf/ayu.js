@@ -15,6 +15,8 @@
  ayPar('mD','bom','Duración','Elige cuánto dura el episodio. Cada duración da un punto de tu curva: hacen falta diez, entre 5 y 60 min, bien repartidas para que la recta del ajuste quede clara.',{p:'mD'});
  ayPar('bot','bom','Empezar y parar','Empieza el episodio desde cero, y para solo al cumplirse la duración. Si lo paras antes, esa medida no vale: su intensidad es la de un episodio más largo.',{p:'bot'});
  ayPar('red','bom','Interruptor de la red','En la práctica se deja encendido. Si se apaga en mitad de un episodio, se borran el tiempo y la lluvia, y hay que repetir esa medida.',{p:'red',v:aySN(()=>S.on)});
+ ayTx('bo_pl','bom',AYD('Entrada del pluviómetro','Rain gauge input','Por aquí llega la señal del pluviómetro: un impulso por cada vuelco del balancín, que suma 0,2 mm.','The signal from the rain gauge comes in here: one pulse for each tip of the bucket, which adds 0.2 mm.'),{p:[BOM.B],z:z(BO.plu[0]-10,BO.plu[0]+10,BO.plu[1]-10,BO.plu[1]+10,-2,40)});
+ ayTx('bo_le','bom',AYD('Piloto del episodio','Event light','Está encendido mientras llueve. Al apagarse, ya se pueden anotar el tiempo y la lluvia.','It is lit while it is raining. When it goes out, the time and the rain can be written down.'),{p:[BOM.g],z:z(BO.B[0]+15.5,BO.B[0]+24.5,BO.B[1]+5.5,BO.B[1]+14.5,-2,5)});
  // la cabeza de la bomba
  AYA.per={n:'Bomba peristáltica'};
  ayPar('cbz','','Bomba peristáltica','Fija la intensidad de la lluvia: cuanto más deprisa gira, más agua sube al cabezal cada minuto. El simulador ajusta su velocidad según <i>T</i> y <i>t</i>, y por eso cambia al elegir otra duración.',{p:[BOM.B,BOM.rotor],z:z(cx-44.5,cx+44.5,cy-55.5,cy+45.5,1,45)});

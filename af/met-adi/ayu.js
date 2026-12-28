@@ -12,7 +12,8 @@ AYA.osc={n:'Oscilador'};
 /* ----- la barrera de luz ----- */
 {const z=(...b)=>ayZ(...b,GO);ayApa('bar','Barrera de luz',[BAR,GCT],'Cuenta las oscilaciones sin tocar el cilindro: suma una cada vez que corta su rayo de luz. Al llegar a 300 se para el cronómetro. Si el cilindro oscila poco, no corta el rayo, y deja de contar.');
  ayPar('cero','bar','Cero','Pone la cuenta a cero, para empezar otra tanda de 300 oscilaciones.',{p:'cero'});
- ayPar('modo','bar','Conmutador','En esta práctica se usa para contar. En las otras posiciones mide tiempos: lo que dura un corte del rayo, o lo que pasa entre dos o tres cortes.',{p:'modo',v:()=>['contar','un corte','dos cortes','tres cortes'][S.mo]})}
+ ayPar('modo','bar','Conmutador','En esta práctica se usa para contar. En las otras posiciones mide tiempos: lo que dura un corte del rayo, o lo que pasa entre dos o tres cortes.',{p:'modo',v:()=>['contar','un corte','dos cortes','tres cortes'][S.mo]});
+ ayTx('bar_al','bar',AYD('Alimentación','Power supply','Por estas dos clavijas le llegan los 5 V con los que funciona: la roja es el positivo, y la azul, el negativo.','These two plugs bring it the 5 V it works with: the red one is the positive, and the blue one, the negative.'),{p:[BAR],z:PLB.map(x=>z(x*1000-8,x*1000+8,YB*1000-52,YB*1000-13.4,ZPL*1000-7,ZPL*1000+7))})}
 /* ----- el aire: bomba, tubo secador, botella y gomas ----- */
 ayApa('bom','Bomba de aire',[BOM,KBO],'Da el aire que mantiene oscilando el cilindro. Antes de llegar al matraz, ese aire pasa por el tubo secador y por la botella.');
 ayPar('reg','bom','Regulador','Regula el aire que da la bomba. La oscilación se ajusta mejor con la válvula de la botella. Con un toque, la bomba se apaga o se enciende.',{p:[KBO],v:()=>Math.round(S.b*100)+' %'});

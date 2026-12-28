@@ -1,5 +1,6 @@
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const di=()=>DG[PR_[S.p].d],ot=()=>DG[1-PR_[S.p].d],pq=()=>S.p;
+const X={};ayTeP(X,'ter',['te0','te1','te2','te3','te4','te5']);ayCrM(X,'cro',CGR);
 ayuda({AP:{
  rot:{n:'Aparato de rozamiento',p:[BAS],d:'Aquí se convierte trabajo en calor. Al girar la manivela, el cilindro roza con la cinta, que está quieta, y se calienta. Se comparan el trabajo de rozamiento, <i>W</i>, y el calor que recibe el cilindro, <i>Q</i>: si se cumple el primer principio, son iguales.'},
  din:{n:'Dinamómetro',p:()=>di().g,d:'Mide <i>F</i><sub>D</sub>, la fuerza con la que sujeta la cinta por arriba. Restada del peso de la pesa da la fuerza de rozamiento, con la que se calcula el trabajo. Al girar marca mucho menos que con la manivela quieta: el rozamiento sostiene casi todo el peso.'},
@@ -20,7 +21,8 @@ L:{
  pe:{a:'pes',p:()=>[PES[S.p].g,COR[S.p]],i:pq,t:'La pesa que cuelga',d:['Tira de la cinta con su peso, <i>F</i><sub>G</sub> = 49 N, y la aprieta contra el cilindro para que roce. Mientras giras ni sube ni baja: el trabajo no se gasta en levantarla, y todo acaba en el rozamiento.','Tira de la cinta con su peso, <i>F</i><sub>G</sub> = 9,8 N, y la aprieta contra el cilindro para que roce. Mientras giras ni sube ni baja: el trabajo no se gasta en levantarla, y todo acaba en el rozamiento.']},
  pio:{a:'pes',p:()=>PES[1-S.p].g,i:pq,t:'La otra pesa',d:['Es de 1 kg, y se usa con el cilindro de aluminio. Tócala para colgarla, con su dinamómetro.','Es de 5 kg, y se usa con los dos cilindros de latón. Tócala para colgarla, con su dinamómetro.']},
  son:{a:'ter',p:[SOB],t:'Sonda',d:'Toma la temperatura en el centro del cilindro. Está quieta, y el cilindro gira a su alrededor. Tarda unos segundos en seguir al metal.'},
- te1:{a:'ter',p:['te0','te1','te2','te3','te4','te5'],t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura para anotarla. Las demás no se usan en esta práctica.'},
  fg:{a:'fue',p:[A_G.g],si:()=>AUGON,t:'<i>F</i><sub>G</sub>, el peso',d:'El peso de la pesa, que tira de la cinta hacia abajo. No cambia en toda la medida.'},
  fr:{a:'fue',p:[A_R.g],si:()=>AUGON,t:'<i>F</i><sub>R</sub>, el rozamiento',d:'La que hace el cilindro sobre la cinta al girar, hacia arriba. Con la misma fuerza, la cinta frena al cilindro: contra ella se hace el trabajo que se convierte en calor. Con la manivela quieta no hay.'},
- fd:{a:'fue',p:[A_D.g],si:()=>AUGON,t:'<i>F</i><sub>D</sub>, la del dinamómetro',d:'La que hace el dinamómetro sobre la cinta, hacia arriba. Es lo que le falta al rozamiento para sostener la pesa.'}}})}
+ fd:{a:'fue',p:[A_D.g],si:()=>AUGON,t:'<i>F</i><sub>D</sub>, la del dinamómetro',d:'La que hace el dinamómetro sobre la cinta, hacia arriba. Es lo que le falta al rozamiento para sostener la pesa.'},
+ /* las teclas y los pulsadores */
+ ...X}})}

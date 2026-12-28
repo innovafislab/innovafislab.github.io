@@ -12,7 +12,10 @@ ayApa('tap','Tapón con dos agujeros',[TAB],'Mantiene las puntas de los dos term
 {const T=MX(0,.0107,0,TMI-Math.PI/2),z=(...b)=>ayZ(...b,DTE,T);
  ayApa('dig','Termómetro digital',[DTE,DTL,...Object.values(DTK).map(q=>q.B)],'Da <i>T</i>, la referencia: aprecia mucho más que el de vidrio y está recién calibrado. Si el de vidrio se aparta de él siempre hacia el mismo lado, ese es su error sistemático.');
  ayPar('pan','dig','Pantalla','Aquí se lee <i>T</i>. El error de escala es una unidad de la última cifra, 0,01 °C. El valor fluctúa con la temperatura del agua: de ahí sale el error aleatorio.',{p:[DTE,DTL],z:z(-28.5,28.5,92,124,.2,4)});
- ayPar('dte','dig','Teclas','Solo hace falta «Retener», que deja fijo el número para leer los dos termómetros en el mismo instante. «Cero» y «Calib.» cambian la lectura: no se usan.',{p:Object.keys(DTK).map(k=>'d'+k),v:()=>!S.dg?'apagado':S.dr!==''?'retenido':S.dm?['','máxima','mínima'][S.dm]:S.dz!==''?'cero':''})}
+ const V={enc:()=>S.dg?'encendido':'apagado',mm:()=>S.dg?['','máxima','mínima'][S.dm]:'',ret:()=>S.dr!==''?'retenido':'',cer:()=>S.dz!==''?'cero':''};
+ for(const [k,c,u=1] of[['enc','on'],['mm','mm',0],['ret','ret'],['cer','cer',0],['cal','cal',0],['luz','luz']])ayTx('d'+k,'dig',AYG('h.'+c,u),Object.assign({p:'d'+k},V[k]?{v:V[k]}:{}));
+ AYL.dret.d={es:'Deja quieta la lectura, para leer los dos termómetros en el mismo instante. Se suelta al pulsar otra vez.',en:'Holds the reading, so that the two thermometers can be read at the same instant. Pressing it again releases it.'};
+ ayTx('din','dig',AYD('Entrada de la sonda','Probe input','Aquí se enchufa el cable de la sonda, la parte del termómetro que está en el agua.','The cable of the probe, the part of the thermometer that is in the water, is plugged in here.'),{z:z(6,22,142,171,-22,-6)})}
 /* ----- la cuba ----- */
 {const x=BCX*1000,z=BCZ*1000,a=BHX*1000,b=BHZ*1000,t=BT*1000;
  ayPar('cub','','Cuba con agua','Los dos termómetros tienen que medir la misma temperatura: por eso están en la misma agua. Son unos cinco litros, que cambian de temperatura despacio y dan tiempo a leer los dos.',{sol:true,n:-3,z:ayZ(x-a-t,x+a+t,0,150,z-b-t,z+b+t)});

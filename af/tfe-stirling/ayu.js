@@ -4,6 +4,11 @@
  cx=(x,y,w=10,h=10)=>of(x-w,x+w,y-h,y+h,-.0070,.0600),osc=()=>[OS.g],f2=()=>D.mo===TMO.f,
  // zona del aire que hay en cada sitio: se estira y se encoge con el desplazador y el émbolo. f(): de dónde a dónde llega en su eje
  gz=(e,f)=>()=>{const [a,b]=f(),l=Math.max(4e-4,b-a),m=new THREE.Matrix4();return e==='x'?MX(a,0,0).multiply(m.makeScale(l,1,1)):MX(0,a,0).multiply(m.makeScale(1,l,1))};
+// lo demás del osciloscopio y del medidor
+const X={},gm=(id,...q)=>{X[id]=Object.assign({a:'med'},...q)};ayOsD(X,'osc',of,ot,'util med adq cop auto run');X.omu=Object.assign({a:'osc',z:ok('m')},AYG('o.m',0));
+gm('mt',{z:gv(.160,.370,.880,.965,.0420)},AYD('Entradas de los termopares','Thermocouple inputs','Aquí llegan los dos termopares del motor: el del extremo caliente, a la izquierda, y el del frío, a la derecha.','The two thermocouples of the motor come in here: that of the hot end, on the left, and that of the cold end, on the right.'));
+gm('ms',{z:gv(.505,.625,.875,.970,.0420)},AYD('Entrada del sensor','Sensor input','Trae del motor la presión del aire y el ángulo del eje, del que salen el volumen y las vueltas por minuto.','Brings from the motor the pressure of the air and the angle of the shaft, which gives the volume and the revolutions per minute.'));
+gm('ml',{z:[.352,.428].map(v=>gv(.106,.138,v-.017,v+.017,.0040))},AYD('Luces de la pantalla de en medio','Lights of the middle display','Dicen qué enseña esa pantalla: la temperatura del extremo caliente, <i>T</i><sub>1</sub>, o la diferencia con el frío, Δ<i>T</i>.','They tell what that display shows: the temperature of the hot end, <i>T</i><sub>1</sub>, or the difference from the cold end, Δ<i>T</i>.'));
 ayuda({AP:{
  mot:{n:'Motor de Stirling',p:[GM],d:'Convierte en trabajo parte del calor del mechero. El aire encerrado dentro va y viene entre un extremo caliente y otro frío: al calentarse empuja el émbolo, y al enfriarse lo deja volver. Cada vuelta es un ciclo, y se mide el trabajo que hace el aire en él.'},
  fre:{n:'Freno y medidor de par',p:[GES,PES,GFR],si:f2,d:'Hace que el motor entregue trabajo, y lo mide. La pinza roza con el eje, y la aguja marca el par de ese rozamiento, <i>M</i>. Con él se calcula el trabajo que da el motor en cada vuelta, que se compara con el que hace el aire.'},
@@ -51,14 +56,13 @@ L:{
  ohs:{a:'osc',z:ok('hs'),t:'Tiempo por cuadro',d:'Fija cuánto tiempo vale cada cuadro en las señales de arriba. Al ciclo no le afecta, porque en él no hay eje de tiempo.'},
  ohp:{a:'osc',z:ok('hp'),t:'Posición horizontal',d:'Corre las señales de arriba a un lado o a otro. Al ciclo no le afecta.'},
  otl:{a:'osc',z:ok('tl'),t:'Nivel de disparo',d:'En esta práctica ya está ajustado. Hace que las señales de arriba empiecen siempre en el mismo punto, y así se ven quietas.'},
- omu:{a:'osc',z:ok('m'),t:'Mando multifunción',d:'En esta práctica no hace falta.'},
  oru:{a:'osc',z:ot('run'),t:'Marcha',d:'Congela la pantalla, para ver el ciclo con calma, y la vuelve a poner en marcha.'},
  oau:{a:'osc',z:ot('auto'),t:'Auto',d:'Busca él solo unas escalas en las que quepan las señales. Sirve para volver a verlas enteras si se han salido de la pantalla.'},
  oad:{a:'osc',z:ot('adq'),t:'Adquirir',d:'Abre el menú en el que se pasa del ciclo (XY) a las dos señales frente al tiempo (YT).'},
  out:{a:'osc',z:ot('util'),t:'Utilidad',d:'Abre el menú del idioma y del sonido. En esta práctica no hace falta.'},
  ome:{a:'osc',z:ot('med'),t:'Medidas',d:'Quita y pone los valores que calcula el aparato. El periodo de las señales es lo que dura una vuelta del motor.'},
  oco:{a:'osc',z:ot('cop'),t:'Copiar',d:'Guarda el ciclo en la memoria USB, punto a punto, para calcular su área. Hace lo mismo que «Guardar en USB».'},
- ote:{a:'osc',z:ot('cur','hor','mat','c0','c1','tme','for'),t:'Teclas de los menús',d:'Cada una abre su menú. En esta práctica basta con Adquirir, Marcha y Copiar.'},
  osk:{a:'osc',z:DO.sk.map(y=>of(184.2,196.6,y-4,y+4)),t:'Teclas de la pantalla',d:'Cada una elige lo que la pantalla escribe a su lado.'},
  usb:{a:'osc',z:of(61.5,81,8.5,20.5,-.0060,.0420),t:'Memoria USB',d:'Aquí se guarda cada ciclo como una lista de puntos. Con ella, el programa calcula el área, que es el trabajo del aire en cada vuelta.'},
- /* cables */}})}
+ /* lo demás del osciloscopio y del medidor */
+ ...X}})}

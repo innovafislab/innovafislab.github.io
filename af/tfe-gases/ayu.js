@@ -1,5 +1,11 @@
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const cab=()=>CAB[TALL?'T':'S'].B,Y0F=FUN.y0,tb=(u0,u1,v0,v1,w0=-.0060,w1=.0060)=>zCaja(u0,u1,v0,v1,w0,w1,GM,TUB);
+const X={},RE=(q,e)=>({d:{es:'Deja quieta la lectura, para anotarla con calma: '+q+' solo se ve mientras se aprieta el pulsador.',en:'Holds the reading, so that it can be written down without haste: '+e+' is only seen while the push button is pressed.'}});
+ayPoM(X,'vol',VOL,'vol',['Vm',2,3],cab,{t3:RE('la tensión','the voltage')});ayPoM(X,'amp',AMP,'amp',['Az',1,2],cab,{t1:RE('la corriente','the current')});ayCrM(X,'cro');ayFuU(X,'fue',GF,cab);
+[['Tecla «MODO»','“MODO” (mode) key','Cambia la pantalla de la derecha entre la temperatura y la humedad de la sala. Se deja en la temperatura.','Switches the display on the right between the temperature and the humidity of the room. It is left on the temperature.'],
+ ['Tecla «MÁX / MÍN»','“MÁX / MÍN” (max / min) key','Enseña los valores más altos que ha medido y, con otro toque, los más bajos. Con el tercero vuelve a los de ahora, que son los que se anotan.','Shows the highest values it has measured and, with another press, the lowest. A third press goes back to the present ones, which are those to be written down.'],
+ ['Tecla «UNIDAD»','“UNIDAD” (unit) key','Cambia las unidades: hPa y °C, o mmHg y °F. Se dejan hPa y °C.','Changes the units: hPa and °C, or mmHg and °F. They are left as hPa and °C.'],
+ ['Tecla «LUZ»','“LUZ” (light) key','Ilumina la pantalla, para leerla con poca luz.','Lights up the display, to read it in dim light.']].forEach((q,i)=>{X['e'+i]=Object.assign({a:'est',p:['e'+i]},AYD(...q))});
 ayuda({AP:{
  bot:{n:'Botella de 10 litros',p:[GB],d:'Guarda el aire cuya capacidad calorífica se mide. Como está cerrada, el aire se calienta casi a volumen constante: suben su temperatura y su presión. Es de 10 litros para que tarde en perder el calor por las paredes.'},
  man:{n:'Manómetro inclinado',p:[GM,GTR],d:'Mide cuánto sube la presión del aire al calentarlo, Δ<i>p</i>. Con ella y con el calor que ha dado el filamento se calcula la capacidad calorífica, <i>C</i><sub>V</sub>. Está inclinado para poder leer subidas muy pequeñas, de una décima de milibar.'},
@@ -27,14 +33,12 @@ L:{
  /* fuente */
  mv:{a:'fue',p:['mv'],t:'Tensión',d:'Fija la tensión del filamento, entre 5 y 10 V. Con más tensión da más calor en cada segundo, y la presión sube más deprisa. Con cada tensión se rellena una tabla.'},
  ma:{a:'fue',p:['ma'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Es la mayor corriente que deja pasar la fuente, y el filamento pide mucha menos.'},
- ms:{a:'fue',p:['ms'],t:'Selector de la salida alterna',d:'En esta práctica no se usa. Elige la tensión de la salida alterna.'},
+ ms:{a:'fue',p:[GF,'ms'],z:zCil('z',FUN.zp-.0010,FUN.zp+.0240,FUN.R+.0070,FUN.cx,FUN.y0+FUN.cy,GF),t:'Selector de la salida alterna',d:'En esta práctica no se usa. El puente negro une la toma del centro con una de las siete de alrededor, y así elige la tensión de la salida alterna, de 2 a 15 V.'},
  /* estación */
  epr:{a:'est',p:[EST.G],z:zCaja(-.0560,-.0040,.0225,.0715,.0010,.0030,EST.G),t:'Presión de la sala',d:'<i>p</i>, la presión del laboratorio, que entra en la fórmula de la capacidad calorífica. Es menor que los 1013 hPa del nivel del mar porque estamos a unos 650 m de altura, y hay menos aire encima.'},
  ete:{a:'est',p:[EST.G],z:zCaja(-.0040,.0560,.0225,.0715,.0010,.0030,EST.G),t:'Temperatura de la sala',d:'<i>T</i>, la temperatura del laboratorio. Es también la del aire de la botella antes de cada medida, si se le ha dejado enfriar.'},
- e0:{a:'est',p:['e0','e1','e2','e3'],t:'Teclas',d:'En esta práctica no hace falta tocarlas. La presión se lee en hPa, y la temperatura, en °C.'},
  /* polímetros */
- volk:{a:'vol',p:['volk'],t:'Rueda',d:'Tiene que estar en la V con una raya recta, la de tensión continua, que es la que da la fuente.'},
- volt0:{a:'vol',p:[0,1,2,3,4,5].map(i=>'volt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura: la tensión solo se ve mientras se aprieta el pulsador. Las demás no se usan en esta práctica.'},
+ volk:{a:'vol',p:['volk'],t:'Rueda',d:'Tiene que estar en V. Al encenderlo, el polímetro mide tensión continua, que es la que da la fuente; con la tecla azul pasa a alterna.'},
  ampk:{a:'amp',p:['ampk'],t:'Rueda',d:'Tiene que estar en corriente continua, en 200 mA. Si al calentar marca solo un 1, la corriente no cabe en esa escala, y hay que bajar la tensión. Fuera de las escalas de mA el circuito queda abierto.'},
- ampt1:{a:'amp',p:[0,1,2,3].map(i=>'ampt'+i),t:'Teclas',d:'La única que puede hacer falta es «Retener», que deja quieta la lectura: la corriente solo se ve mientras se aprieta el pulsador. Las demás no se usan en esta práctica.'},
- /* cables */}})}
+ /* las teclas, los bornes y los pilotos */
+ ...X}})}
