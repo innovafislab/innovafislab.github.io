@@ -2857,7 +2857,7 @@ function DONDA(x1,y1,x2,y2,n,a,h,i=0,j=1){const l=Math.hypot(x2-x1,y2-y1),u=(x2-
 const DMU=(x1,y1,x2,y2,n=8,h=9)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l,q=Math.min(6,l*.1),s=(l-2*q)/(2*n);let d=`M${DF(x1)} ${DF(y1)}L${DF(x1+u*q)} ${DF(y1+v*q)}`;for(let i=0;i<2*n;i++){const e=h/2*(i%2?1:-1),w=q+s*(i+.5);d+=`L${DF(x1+u*w-v*e)} ${DF(y1+v*w+u*e)}`}return d+`L${DF(x2-u*q)} ${DF(y2-v*q)}L${DF(x2)} ${DF(y2)}`};
 const DCU=(f,x1,x2,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;d+=(i?'L':'M')+DF(x)+' '+DF(f(x))}return d};
 // El dibujo de la guía (af/esq/flu_ten.py): el anillo sube, la película se estira y tira cada vez más, hasta que se rompe; en caliente se rompe antes. y, la altura del anillo; F, la fuerza, de 0 a 1
-DIBG('.ten',(s,P)=>{const E=DE(P),X=82,mo=[...E.mo.children].map((e,i)=>({e,x:217+26*(i%5),y:61+26*(i/5|0)}));let h=0;return {T:[5,5,4.6,6.4],ini:[1,4],pinta(k,q,dt){h+=dt;
+DIBG('.ten',(s,P)=>{const E=DE(P),X=82,mo=[...E.mo.children].map((e,i)=>({e,x:217+26*(i%5),y:61+26*(i/5|0)}));let h=0;return {T:[5,5,4.6,6.4],ini:[0,1],pinta(k,q,dt){h+=dt;
  // caliente: c. El anillo sube de y=110, tocando el agua, a 78
  const c=k===3?DTR(q,0,.6):k===0&&dt?1-DTR(q,0,.6):0,M=k===3?.7:1;let y,F,r=0;
  if(k===0){y=110;F=.05}else if(k===1){const u=DSU((q-.6)/3.4);y=110-26*u;F=.05+.8*u}else if(k===2){const u=DTR(q,.2,1.4);r=q>1.4?1:0;y=r?78-10*DAS(q-1.4,3,9):84-6*u;F=r?.05:.85+.15*u}else{const u=q<.7?0:DTR(q,.7,3.6);r=q>3.6?1:0;y=q<.7?DMZ(68,110,DSU(q/.7)):r?87-10*DAS(q-3.6,3,9):110-23*u;F=r||q<.7?.05:.05+.65*u}
