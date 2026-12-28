@@ -12,7 +12,7 @@ def dib(en,L_,gas):
     q,c=L_[-1];o+=L(Rx,Ry-4,X+q,60,c,1.5,'5 4')
     # el tubo, la red y el ojo
     o+=Bc(X,Y+4,6.5,gas)+F(X,Y+14,X,Ry-8,gas,2.2,8)+L(Rx-30,Ry,Rx+30,Ry,None,3.2)+''.join(L(Rx-26+4*i,Ry-4,Rx-26+4*i,Ry+4,None,1) for i in range(14))
-    o+=T(X-12,86,t('tubo','tube'),None,13,'end')+T(Rx+38,Ry+5,t('red','grating'),None,13,'start')
+    o+=T(X-12,86,t('lámpara','lamp'),None,13,'end')+T(Rx+38,Ry+5,t('red','grating'),None,13,'start')
     o+=D('M%s %sq18 -14 36 0q-18 14 -36 0Z'%(Rx-18,Ry+22),None,1.6)+Bc(Rx,Ry+22,4,'currentColor')
     # l y α
     o+=K(X,19,X+q,19,'_l_',NA,0,-5)
@@ -21,9 +21,11 @@ def dib(en,L_,gas):
     o+=K(70,64,70,150,'_d_',NA,-10,5)+L(76,150,138,150,NA,1,'2 3')
     return svg(344,186,o,t('Visto desde arriba: un tubo que brilla, con una regla detrás. A través de una red de difracción se ven rayas de color a los dos lados del tubo, a una distancia l de él.','Seen from above: a glowing tube with a ruler behind it. Through a diffraction grating, coloured lines are seen on both sides of the tube, at a distance l from it.'))
 DIB={'p1':lambda en:dib(en,[(66,'#4a63d8'),(84,'#2f9e62'),(91,'#d99a00')],'#7fa6c9'),'p2':lambda en:dib(en,[(65,'#7a4fd0'),(74,'#2a93b8'),(102,'#d9363e')],'#d8639a')}
-A1='Una alta tensión excita los átomos del gas del tubo. Al volver a un nivel más bajo, cada uno emite un fotón cuya energía es la diferencia entre los dos niveles, y por eso la luz solo contiene unas longitudes de onda, las rayas del espectro del gas.'
-A2='Una red de difracción las separa. La luz que la atraviesa se refuerza en un ángulo <i>α</i> distinto para cada longitud de onda, y cada raya se ve desplazada sobre la regla. '
-B1='A high voltage excites the atoms of the gas in the tube. On returning to a lower level, each one emits a photon whose energy is the difference between the two levels, and so the light only contains certain wavelengths, the lines of the spectrum of the gas.'
-B2='A diffraction grating separates them. The light that goes through it is reinforced at an angle <i>α</i> different for each wavelength, and each line is seen displaced on the ruler. '
-EXP=[('pp pp1','p1',[A1,A2+'Las del mercurio se conocen con precisión, y con ellas se calibra la red.'],[B1,B2+'Those of mercury are known precisely, and the grating is calibrated with them.']),
- ('pp pp2','p2',[A1,A2+'Las visibles del hidrógeno son las de la serie de Balmer, las transiciones que terminan en el nivel <i>n</i>&nbsp;=&nbsp;2.'],[B1,B2+'The visible ones of hydrogen are those of the Balmer series, the transitions that end at the level <i>n</i>&nbsp;=&nbsp;2.'])]
+EXP=[('pp pp1','p1',['Una alta tensión excita los átomos del gas de una lámpara. Cuando un átomo vuelve a un nivel más bajo, emite un fotón con una energía igual a la diferencia entre los dos niveles. Por eso la luz de la lámpara solo contiene unas pocas longitudes de onda, las rayas del espectro del gas.',
+  'La luz se observa a través de una red de difracción, que desvía cada longitud de onda un ángulo distinto, <i>α</i>, y sobre una regla se mide la posición de cada raya. En esta parte la lámpara es de mercurio. Sus longitudes de onda se conocen con precisión, y con ellas se obtiene la separación entre las líneas de la red.'],
+  ['A high voltage excites the atoms of the gas in a lamp. When an atom returns to a lower level, it emits a photon with an energy equal to the difference between the two levels. That is why the light of the lamp only contains a few wavelengths, the lines of the spectrum of the gas.',
+  'The light is observed through a diffraction grating, which deviates each wavelength by a different angle, <i>α</i>, and the position of each line is measured on a ruler. In this part the lamp is a mercury one. Its wavelengths are known precisely, and with them the separation between the rulings of the grating is obtained.']),
+ ('pp pp2','p2',['Una alta tensión excita los átomos del gas de una lámpara. Cuando un átomo vuelve a un nivel más bajo, emite un fotón con una energía igual a la diferencia entre los dos niveles. Por eso la luz de la lámpara solo contiene unas pocas longitudes de onda, las rayas del espectro del gas.',
+  'La luz se observa a través de una red de difracción, que desvía cada longitud de onda un ángulo distinto, <i>α</i>, y sobre una regla se mide la posición de cada raya. En esta parte la lámpara es de hidrógeno. Sus rayas visibles forman la serie de Balmer, las transiciones que terminan en el nivel <i>n</i>&nbsp;=&nbsp;2.'],
+  ['A high voltage excites the atoms of the gas in a lamp. When an atom returns to a lower level, it emits a photon with an energy equal to the difference between the two levels. That is why the light of the lamp only contains a few wavelengths, the lines of the spectrum of the gas.',
+  'The light is observed through a diffraction grating, which deviates each wavelength by a different angle, <i>α</i>, and the position of each line is measured on a ruler. In this part the lamp is a hydrogen one. Its visible lines form the Balmer series, the transitions that end at the level <i>n</i>&nbsp;=&nbsp;2.'])]

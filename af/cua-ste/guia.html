@@ -1,27 +1,27 @@
+<h2>Objetivo</h2>
+<p class="pp pp1">Medir la resistencia a 0&nbsp;°C del filamento de una bombilla, <i>R</i><sub>0</sub>, que hace falta para saber su temperatura en la parte 2.</p>
+<p class="pp pp2">Comprobar que la potencia que radia el filamento de una bombilla crece con la cuarta potencia de su temperatura y medir la constante de Stefan-Boltzmann, <i>σ</i>.</p>
 <!--exp-->
 <h2>El experimento</h2>
 <div class="pp pp1">
 //@@FILE esq_p1.html
 <p>Todo cuerpo emite radiación térmica, y la potencia que emite por unidad de superficie crece con la cuarta potencia de su temperatura absoluta. Es la ley de Stefan-Boltzmann, que aquí se comprueba con el filamento de wolframio de una bombilla.</p>
-<p>La temperatura del filamento se deduce de su resistencia, que aumenta al calentarse. Para eso hay que conocer la resistencia en frío, que en esta parte se mide con corrientes tan pequeñas que no lo calientan.</p>
+<p>La temperatura del filamento se deduce de su resistencia, que aumenta al calentarse. Para eso hay que conocer antes la resistencia del filamento en frío. En esta parte se mide con corrientes tan pequeñas que no llegan a calentar el filamento.</p>
 </div>
 <div class="pp pp2">
 //@@FILE esq_p2.html
 <p>Todo cuerpo emite radiación térmica, y la potencia que emite por unidad de superficie crece con la cuarta potencia de su temperatura absoluta. Es la ley de Stefan-Boltzmann, que aquí se comprueba con el filamento de wolframio de una bombilla.</p>
-<p>Una corriente lo calienta hasta unos 1500&nbsp;K. Frente a él, una termopila, un conjunto de termopares en serie, da una tensión proporcional a la radiación que recibe. La temperatura se deduce de la resistencia del filamento, que aumenta al calentarse.</p>
+<p>Una corriente calienta el filamento hasta unos 1500&nbsp;K, y la temperatura se deduce de su resistencia, que aumenta al calentarse. Frente a la bombilla, una termopila, un conjunto de termopares en serie, da una tensión proporcional a la radiación que recibe.</p>
 </div>
 <!--/exp-->
-<h2>Objetivo</h2>
-<p class="pp pp1">Medir la resistencia a 0&nbsp;°C del filamento de una bombilla, <i>R</i><sub>0</sub>, que hace falta para saber su temperatura en la parte 2.</p>
-<p class="pp pp2">Comprobar que la potencia que radia el filamento de una bombilla crece con la cuarta potencia de su temperatura y medir la constante de Stefan-Boltzmann, <i>σ</i>.</p>
 <h2>Fundamento</h2>
 <p class="pp pp1">La resistencia del filamento, <i>R</i>, depende de su temperatura en grados Celsius, <i>t</i>, según la ecuación</p>
 <div class="pp pp1"><div class="eq" data-tex="R=R_0\,(1+\alpha t+\beta t^{2})" aria-label="R igual a R sub cero por, uno más alfa t más beta t al cuadrado"><i>R</i> = <i>R</i><sub>0</sub> (1 + <i>αt</i> + <i>βt</i><sup>2</sup>)</div></div>
-<p class="pp pp1">donde <i>R</i><sub>0</sub> es la resistencia a 0&nbsp;°C, y <i>α</i> y <i>β</i>, dos constantes del wolframio, el metal del filamento. Midiéndola a la temperatura ambiente, <i>t</i><sub>amb</sub>,</p>
+<p class="pp pp1">donde <i>R</i><sub>0</sub> es la resistencia a 0&nbsp;°C, y <i>α</i> y <i>β</i>, dos constantes del wolframio, el metal del filamento. Si la resistencia se mide a la temperatura ambiente, <i>t</i><sub>amb</sub>,</p>
 <div class="pp pp1"><div class="eq" data-tex="R_0=\dfrac{R(t_{\text{amb}})}{1+\alpha\,t_{\text{amb}}+\beta\,t_{\text{amb}}^{2}}" aria-label="R sub cero igual a R de t ambiente partido por, uno más alfa t ambiente más beta t ambiente al cuadrado"><i>R</i><sub>0</sub> = <i>R</i>(<i>t</i><sub>amb</sub>) / (1 + <i>αt</i><sub>amb</sub> + <i>βt</i><sub>amb</sub><sup>2</sup>)</div></div>
 <p class="pp pp2">La termopila da una tensión proporcional a la potencia que emite el filamento por unidad de superficie, <i>M</i><sub>e</sub>, de modo que</p>
 <div class="pp pp2"><div class="eq" data-tex="V_{\text{term}}=\gamma M_e=\gamma\,\sigma\,T^{4}" aria-label="V sub term igual a gamma por M sub e, igual a gamma por sigma por T a la cuarta"><i>V</i><sub>term</sub> = <i>γ M</i><sub>e</sub> = <i>γ σ T</i><sup>4</sup></div></div>
-<p class="pp pp2">donde <i>T</i> es la temperatura del filamento, en kelvin, <i>σ</i>, la constante de Stefan-Boltzmann, y <i>γ</i>, una constante de la termopila. La temperatura se calcula con la resistencia del filamento, <i>R</i>, y la que tiene a 0&nbsp;°C, <i>R</i><sub>0</sub>, medida en la parte 1, mediante la ecuación</p>
+<p class="pp pp2">donde <i>T</i> es la temperatura del filamento, en kelvin, <i>σ</i>, la constante de Stefan-Boltzmann, y <i>γ</i>, una constante de la termopila. La temperatura se calcula con la resistencia del filamento, <i>R</i>, y con su resistencia a 0&nbsp;°C, <i>R</i><sub>0</sub>, medida en la parte 1, mediante la ecuación</p>
 <div class="pp pp2"><div class="eq" data-tex="\small T=273+\dfrac{\sqrt{\alpha^{2}+4\beta\,(R/R_0-1)}-\alpha}{2\beta}" aria-label="T igual a 273 más, partido por dos beta, la raíz de alfa al cuadrado más cuatro beta por R entre R sub cero menos uno, menos alfa"><i>T</i> = 273 + [√(<i>α</i><sup>2</sup> + 4<i>β</i>(<i>R</i>/<i>R</i><sub>0</sub> − 1)) − <i>α</i>]/2<i>β</i></div></div>
 <p class="pp pp2">donde <i>α</i> y <i>β</i> son dos constantes del wolframio, el metal del filamento.</p>
 <h2>Qué hacer</h2>

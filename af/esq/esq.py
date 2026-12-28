@@ -94,11 +94,12 @@ def bloque(m,en):
         t=('' if d is None else '//@@FILE esq%s%s.html\n'%('_'+d if d else '','_en' if en else ''))+''.join('<p>%s</p>\n'%q for q in (ing if en else es))
         o+='<div class="%s">\n%s</div>\n'%(c,t) if c else t
     return o+FIN+'\n'
+# «El experimento» va entre «Objetivo» y «Fundamento» (el profesor, 28 dic 2026, 16:28: «habría que poner el objetivo antes que el experimento. Igual es mejor para entender qué estamos haciendo»)
 def mete(s,b,desde=0):
     import re
     if INI in s[desde:]:
-        i=s.index(INI,desde);j=s.index(FIN,i)+len(FIN)+1;return s[:i]+b+s[j:]
-    i=re.compile('<h2').search(s,desde).start();return s[:i]+b+s[i:]
+        i=s.index(INI,desde);j=s.index(FIN,i)+len(FIN)+1;s=s[:i]+s[j:]
+    i=re.compile('<h2[^>]*>(Fundamento|Theory)').search(s,desde).start();return s[:i]+b+s[i:]
 if __name__=='__main__':
     H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);sys.modules['esq']=sys.modules['__main__'];import importlib
     for k in sys.argv[1:]:

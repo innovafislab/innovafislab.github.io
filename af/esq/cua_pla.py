@@ -2,21 +2,25 @@
 from esq import *
 CAR='cua-pla'
 def d(en):
-    t=lambda a,b:b if en else a;o='';az='#3f6fd0'
+    # El profesor, 28 dic 2026, 16:26 y 16:27: «la gran mayoría de gente no sabe cuál es el cátodo y cuál es el ánodo»; «los electrones, ¿cómo van? ¿Por el aire o cómo? ¿O por un cable?»; «si los frena no llegan al ánodo. ¿Dónde los frena?». Por eso la célula lleva escrito que está al vacío, el ánodo es negativo, un electrón rápido llega y otro lento se vuelve, y en el cable se ve por dónde regresan
+    t=lambda a,b:b if en else a;o='';az='#3f6fd0';A,K_=170,304;y0=154
     # lámpara y filtro
-    o+=Bc(26,60,11,AM)+''.join(L(26+16*math.cos(a),60+16*math.sin(a),26+21*math.cos(a),60+21*math.sin(a),AM,1.8) for a in [k*math.pi/4 for k in range(1,8)])
-    o+=T(26,102,t('lámpara','lamp'))+B(84,34,8,52,az,2,.85)+T(88,102,t('filtro','filter'))+F(50,60,82,60,AM,2.2,7)
+    o+=Bc(24,46,11,AM)+''.join(L(24+16*math.cos(a),46+16*math.sin(a),24+21*math.cos(a),46+21*math.sin(a),AM,1.8) for a in [k*math.pi/4 for k in range(1,8)])
+    o+=T(26,88,t('lámpara','lamp'))+B(80,20,8,52,az,2,.85)+T(86,88,t('filtro','filter'))+F(48,46,78,46,AM,2.2,7)
     # la célula: la luz pasa por encima del ánodo y da en el cátodo, y los electrones salen de la misma cara
-    o+=R(146,22,166,104,GR,1.6,'none',26)+F(94,60,288,60,az,2.4,8)+L(292,42,292,110,None,4.5)+L(172,74,172,110,None,3)
-    for y,x in ((86,184),(100,236)):o+=Bc(280,y,3.6,NA)+F(274,y,x,y,NA,1.8,6.5)
-    o+=T(230,78,t('electrones','electrons'),NA)+T(186,50,t('luz','light'),az)
-    # el circuito: la tensión que frena y el medidor de corriente
-    o+=P([(292,110),(292,152),(269,152)])+C(256,152,13)+T(256,157,'_I_',None,13)+P([(243,152),(222,152)])+P([(210,152),(172,152),(172,110)])
-    o+=L(222,141,222,163,None,1.8)+L(210,146,210,158,None,4)
-    o+=T(216,180,'_U_',AZ,14)+T(100,148,t('la tensión _U_','the voltage _U_'),AZ)+T(100,165,t('los frena','slows them'),AZ)
-    return svg(344,186,o,t('La luz de una lámpara pasa por un filtro de color y llega a una célula: arranca electrones de una placa, que van hacia la otra. Una tensión U los frena, y un medidor da la corriente I.','The light of a lamp goes through a colour filter and reaches a photocell: it knocks electrons out of one plate, which go to the other. A voltage U slows them down, and a meter gives the current I.'))
+    o+=R(136,10,196,116,GR,1.6,'none',26)+F(90,46,K_-5,46,az,2.4,8)+T(113,39,t('luz','light'),az)+T(236,30,t('vacío','vacuum'),GR)
+    o+=L(K_,34,K_,106,None,4.5)+L(A,64,A,106,None,3.5)+T(A+7,120,t('ánodo','anode'),None,13,'start')+T(K_-7,120,t('cátodo','cathode'),None,13,'end')
+    o+=T(A-13,90,'−',AZ,18,'middle',True)+T(K_+14,90,'+',AZ,17,'middle',True)
+    # un electrón rápido, que llega, y otro lento, que se vuelve
+    o+=Bc(K_-9,71,3.6,NA)+F(K_-15,71,A+5,71,NA,1.8,7)+T(228,64,t('rápido','fast'),NA,12.5)
+    o+=Bc(K_-9,88,3.6,NA)+D('M%s 88H238a6.500 6.500 0 0 0 0 13H%s'%(f(K_-15),f(K_-16)),NA,1.8)+V(K_-9,101,0,NA,7)+T(226,99,t('lento','slow'),NA,12.5,'end')
+    # el circuito: por el cable vuelven los electrones; la tensión que los frena y el medidor de corriente
+    o+=P([(K_,106),(K_,y0),(275,y0)])+C(262,y0,13)+T(262,y0+5,'_I_',None,13)+P([(249,y0),(222,y0)])+P([(210,y0),(A,y0),(A,106)])
+    o+=L(222,y0-11,222,y0+11,None,1.8)+L(210,y0-6,210,y0+6,None,4)+T(216,y0+27,'_U_',AZ,14)
+    o+=V(A,142,math.pi/2,NA,8)+V(K_,132,-math.pi/2,NA,8)+T(A-9,146,t('electrones','electrons'),NA,12.5,'end')
+    return svg(344,186,o,t('La luz de una lámpara pasa por un filtro de color y llega al cátodo de una célula al vacío, del que arranca electrones. Los rápidos llegan al ánodo, que una tensión U hace negativo, y vuelven al cátodo por el cable, donde un medidor da la corriente I. Los lentos se vuelven antes de llegar.','The light of a lamp goes through a colour filter and reaches the cathode of an evacuated cell, from which it pulls out electrons. The fast ones reach the anode, which a voltage U makes negative, and return to the cathode along the wire, where a meter gives the current I. The slow ones turn back before arriving.'))
 DIB={'':d}
-EXP=[('','',['Un filtro deja pasar una sola frecuencia, <i>f</i>, de la luz de una lámpara, que incide en el cátodo de una célula fotoeléctrica. Cada fotón tiene una energía <i>hf</i>, donde <i>h</i> es la constante de Planck, y la cede a un electrón del metal, que gasta una parte en salir, la función de trabajo, y conserva el resto como energía cinética. Es el efecto fotoeléctrico.',
- 'Los electrones que llegan al ánodo forman una corriente. Una tensión que los frena la reduce, y la anula cuando no llegan ni los más rápidos. Esa tensión de frenado mide su energía cinética máxima.'],
- ['A filter lets through a single frequency, <i>f</i>, of the light of a lamp, which falls on the cathode of a photocell. Each photon has an energy <i>hf</i>, where <i>h</i> is Planck’s constant, and gives it to an electron of the metal, which spends part of it in getting out, the work function, and keeps the rest as kinetic energy. This is the photoelectric effect.',
- 'The electrons that reach the anode form a current. A voltage that slows them down reduces it, and cancels it when not even the fastest ones arrive. That stopping voltage measures their maximum kinetic energy.'])]
+EXP=[('','',['El experimento consiste en arrancar electrones de un metal con luz, el efecto fotoeléctrico. Un filtro deja pasar una sola frecuencia, <i>f</i>, de la luz de una lámpara, que llega al cátodo de una célula al vacío. Cada fotón cede a un electrón del cátodo su energía, <i>hf</i>, donde <i>h</i> es la constante de Planck. El electrón gasta una parte en salir del metal, la función de trabajo, y conserva el resto como energía cinética.',
+  'Los electrones cruzan el vacío hasta el ánodo y vuelven al cátodo por el cable, donde se mide una corriente, <i>I</i>. Una tensión, <i>U</i>, hace negativo el ánodo, que repele los electrones. Los más lentos se dan la vuelta antes de llegar y la corriente disminuye, hasta que con cierta tensión no llega ninguno. Esa tensión de frenado mide la energía cinética de los más rápidos, que aumenta con la frecuencia de la luz.'],
+  ['The experiment consists in pulling electrons out of a metal with light, the photoelectric effect. A filter lets through a single frequency, <i>f</i>, of the light of a lamp, which reaches the cathode of an evacuated cell. Each photon gives an electron of the cathode its energy, <i>hf</i>, where <i>h</i> is Planck’s constant. The electron spends a part on getting out of the metal, the work function, and keeps the rest as kinetic energy.',
+  'The electrons cross the vacuum to the anode and return to the cathode along the wire, where a current, <i>I</i>, is measured. A voltage, <i>U</i>, makes the anode negative, and the anode repels the electrons. The slowest ones turn back before arriving and the current decreases, until at a certain voltage none arrive. That stopping voltage measures the kinetic energy of the fastest ones, which increases with the frequency of the light.'])]
