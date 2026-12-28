@@ -11,7 +11,7 @@ L.cy=Object.assign(ayCa(HZ,'Y1','Y2'),{a:'cir',t:'Cables amarillos',d:'Unen el s
 AP.ind={n:'Lo que lo pone a oscilar'};
 L.exc={a:'ind',p:[EXC.g],t:'Bobina de excitación',d:'Cuando su corriente cambia de golpe, cambia también su campo magnético, y eso induce en el solenoide la fem que lo pone a oscilar. No hay ningún cable entre los dos circuitos: solo los une ese campo.'};
 L.cr=Object.assign(ayCa(HZ,'R1','R2'),{a:'ind',t:'Cables rojos',d:'Llevan la onda cuadrada del generador a la bobina de excitación. Es otro circuito, aparte del amarillo: solo sirve para darle un impulso cada vez que la tensión cambia de signo.'});
-ayGen(AP,L,GEN,{ap:{n:'Generador de funciones',d:'Da una onda cuadrada a la bobina de excitación. En cada cambio de signo, el circuito del solenoide recibe un impulso y queda oscilando a su propio ritmo, que no depende del generador.'},
+ayGen(AP,L,GEN,{ap:{n:'Generador de funciones',d:'Da una onda cuadrada a la bobina de excitación. En cada cambio de signo, el circuito del solenoide recibe un impulso y queda oscilando con su propia frecuencia, que no depende del generador.'},
  fr:{t:'Frecuencia',d:'Los dos mandos fijan cada cuánto llega un impulso. Se deja en unos 500 Hz, para que la oscilación tenga tiempo de apagarse antes del siguiente. No cambia el periodo '+T+' que se mide.'},
  on:{t:'Forma de la onda',v:()=>['senoidal','triangular','cuadrada'][S.gs],d:'Tiene que ser la cuadrada: su cambio brusco es lo que da el impulso. Con las otras dos la corriente cambia poco a poco, y el circuito no queda oscilando.'},
  am:{t:'Amplitud',d:'Hace el impulso más o menos fuerte. La oscilación sale más alta o más baja en la pantalla, pero su periodo no cambia.'}});

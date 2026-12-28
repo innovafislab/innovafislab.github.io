@@ -17,7 +17,7 @@ const ayHg=osc=>{const Y0=HTX.y0*1000,Y1=HTX.y1*1000,YK=HTX.yk*1000,YG=HTX.yg*10
   M:['Cable de masa','Une la masa del aparato de control con la del canal 2 del osciloscopio.','']};
 return ayuda([
 {a:'Estufa',g:EST.g,L:[
- ['est',aB(-93,93,-1,394,-176,34),'Estufa','Calienta el tubo hasta 175 °C para que haya vapor de mercurio, con cuyos átomos chocan los electrones.','La temperatura decide cuánto vapor hay. Con más, hay más choques y llega menos corriente; con menos, el tubo se descarga antes.',{gen:1,de:()=>[EST.B,...EST.swB]}],
+ ['est',aB(-93,93,-1,394,-176,34),'Estufa','Calienta el tubo hasta 175 °C para que haya vapor de mercurio, con cuyos átomos chocan los electrones.','De la temperatura depende cuánto vapor hay. Con más, hay más choques y llega menos corriente; con menos, el tubo se descarga antes.',{gen:1,de:()=>[EST.B,...EST.swB]}],
  ['pin',aB(34,58,ht-1,ht+27,-68,-52),'Pinza del termómetro',ayNO,'Es para comprobar la temperatura con un termómetro.',{n:20}],
  ['v1',aB(-92.5,-88,hb+83,hb+193,-111.5,-53.5),'Ventana','Por ella se ve el tubo, con el cátodo al rojo. Un doble clic acerca la vista.','',{vol:1,con:1,k:'vt1'}],
  ['v2',aB(-29,29,hb+83,hb+193,-168,-163),'Ventana','Por ella se ve el tubo, con el cátodo al rojo. Un doble clic acerca la vista.','',{vol:1,con:1,k:'vt2'}],
@@ -48,7 +48,7 @@ return ayuda([
  ['rej',aC(0,0,12.6,YG-.6,YG+.7),...PT.rej,{vol:1,n:9}],
  ['col',aC(0,0,9,YE-.8,YE+17),...PT.col,{vol:1,n:13}],
  ['cue',aC(0,0,5.2,Y1-.5,Y1+36),'Cuello de cerámica','Aísla el hilo del colector. El vidrio muy caliente conduce un poco, y esa corriente se sumaría a la que se mide.','',{vol:1}],
- ['gho',aC(0,0,14.6,Y0-.5,Y0+4),'Gotas de mercurio','De aquí sale el vapor que llena el tubo al calentarlo.','La cantidad de vapor la decide el punto más frío del tubo. Por eso va entero dentro de la estufa.',{vol:1,n:12}]]},
+ ['gho',aC(0,0,14.6,Y0-.5,Y0+4),'Gotas de mercurio','De aquí sale el vapor que llena el tubo al calentarlo.','La cantidad de vapor depende del punto más frío del tubo. Por eso va entero dentro de la estufa.',{vol:1,n:12}]]},
 ayUni(),
 osc,
 ayPol(M1,'ma',{t:'Polímetro',md:()=>S.d,tag:'p0',d:'Mide la tensión de aceleración, <i>U</i><sub>A</sub>, entre la rejilla y el cátodo. En manual, con él se anotan las tensiones de los máximos y los mínimos.',c:'En rampa la tensión cambia 50 veces por segundo, y la lectura no sirve.',

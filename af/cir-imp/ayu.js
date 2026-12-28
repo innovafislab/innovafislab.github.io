@@ -32,7 +32,7 @@ ayPol('pol',PM_,{n:'Polímetro',i:pp,t:['Medida de '+R+' y '+L,'Óhmetro','Medid
  'bV bC':['Bornes de las dos pinzas','El componente que se mide se conecta entre los dos. El polímetro hace pasar por él su propia corriente para medirlo: por eso hay que sacarlo antes del circuito.']});
 /* ----- la placa ----- */
 ayPla(PLA,{t:'Placa con el circuito',i:pp,d:['Aquí están en serie la bobina y la resistencia. Las dos juntas equivalen a una sola impedancia, '+Z+', que es lo que se quiere medir.','El circuito está abierto: la resistencia se está midiendo sola, entre las dos pinzas verdes del polímetro.','El circuito está abierto: la bobina se está midiendo sola, entre las dos pinzas verdes del polímetro.']},{e:{c:[NUD[0]],h:'f'},u:{c:[NUD[1]],h:'f'},m:{c:[NUD[2]],h:'f'}},{
- e:['Entrada del circuito','Aquí entra la corriente del generador. La tensión entre este punto y la masa es la de la bobina y la resistencia juntas, '+VG+': la que ve el canal 1.'],
+ e:['Entrada del circuito','Aquí entra la corriente del generador. La tensión entre este punto y la masa es la de la bobina y la resistencia juntas, '+VG+': la que mide el canal 1.'],
  u:['Unión de la bobina y la resistencia','Aquí toca la sonda azul. La tensión entre este punto y la masa es la de la resistencia, '+VR+', que está en fase con la corriente.'],
  m:['Masa','Son los 0 V: las dos tensiones se miden respecto a este punto. Aquí se juntan la vuelta del generador y las dos pinzas de masa de las sondas.'],
  col:'Sus cinco agujeros están unidos por dentro: lo que se enchufa en una misma columna es el mismo punto del circuito. Este circuito solo necesita tres.'});

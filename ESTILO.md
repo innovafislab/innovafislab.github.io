@@ -113,6 +113,7 @@ Los apartados son siempre los mismos y en este orden: Objetivo, Fundamento, Qué
 Con el botón encendido, lo que se señala queda rodeado por un aro y un recuadro dice qué papel tiene en la práctica. Cómo se pone y cómo se comprueba: `af/common/tfe_ayu.md`.
 
 - Primero, para qué sirve en esa práctica; cómo es por dentro, solo si explica algo del experimento. Lo evidente (un cable, un soporte, la mesa) no lleva texto.
+- Cada frase tiene que ser verdad y tener sentido dicha en clase: primero, lo que esa cosa hace físicamente; después, cómo se aprovecha en la práctica. Así, una resistencia «se opone al paso de la corriente» y, «como el osciloscopio solo mide tensiones, se mide la de la resistencia y se divide entre *R*»; no «sirve para ver la corriente». Sin aparatos que «ven», «notan», «piden» o «mandan», y sin frases a medias («Para *R*.»). El profesor, el 28 dic 2026: «Imagínate que voy a clase y digo […] ¿para qué sirve una resistencia? Para ver la corriente. […] Ese tipo de frases, cuidado».
 - Cada botón, mando, piloto, interruptor y borne de un aparato lleva el suyo, se use o no. El profesor, el 28 dic 2026: «todos los botones de los aparatos estar explicados y saber su función cuál es». Si no se usa, se dice.
 - El mismo mando dice lo mismo en todos los bloques: `common/ayu_gen.js`.
 - Hasta unos 240 caracteres, en frases cortas y sin guiones largos, en español y en inglés.

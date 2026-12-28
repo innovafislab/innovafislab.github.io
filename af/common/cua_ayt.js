@@ -31,7 +31,7 @@ const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id+'W',aB((RIP[0]-.0125)*1000,(RIP[0]+.0125)*1000,(RIP[1]+RIS-.0090)*1000,(RIP[1]+RIS+.0090)*1000,-IN.D*1000-10,-IN.D*1000+4),...ayTN('Interruptor de red','Mains switch','Enciende y apaga el amplificador. Está detrás, junto al cable de la red.','Switches the amplifier on and off. It is at the back, next to the mains cable.'),{n:20}],
  [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op]]});
 // el botón negro del frente de las fuentes: no es el interruptor. n: lo que lleva escrito
-const ayFus=n=>['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
+const ayFus=n=>['Fusible automático','Desconecta la fuente si la corriente es demasiado grande. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
 // fuente regulada pequeña (fuenteIN, de cua_in.js). q: d, c: el aparato entero; f6, f12, fp, fn: textos de sus salidas; kv, ka: [texto, contexto] de los dos mandos; u(), i(): lo que marcan; k: claves de los mandos
 const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
  [id,aB(-100,100,-10,165,-140,24),'Fuente de alimentación',q.d,q.c,{gen:1,de:()=>[F.B,F.btn.B,F.k[0].B,F.k[1].B]}],

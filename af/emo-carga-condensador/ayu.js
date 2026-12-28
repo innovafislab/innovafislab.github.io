@@ -8,7 +8,7 @@ ayF12(AP,L,SRC,{ap:{n:'Fuente de alimentación',p:[SRC.g,QSP.g,QS2.g,QS3.g],d:'C
  ac:{t:'Tomas de alterna',d:'En la práctica no se usan. Con una tensión alterna, el condensador se cargaría y se descargaría sin parar, y no se vería la curva.'}});
 /* ----- conmutador y resistencias ----- */
 AP.sw={n:'Conmutador',p:[SWB.g,QSA.g,QSB.g,QLC.g],v:()=>S.sw?'en b, descarga':'en a, carga',d:'Decide si el condensador se carga o se descarga. En <strong>a</strong>, la fuente está en el circuito y lo carga. En <strong>b</strong>, la fuente queda fuera, y el condensador se descarga por las mismas resistencias.'};
-AP.cr={n:'Resistencias',p:[CRB.g,QLI.g],v:()=>R+' = '+S.n+' MΩ',d:'La corriente tiene que atravesarlas para llegar al condensador. Son de 1 MΩ, un valor muy grande, para que la carga dure bastantes segundos y dé tiempo a anotar '+I+'.'};
+AP.cr={n:'Resistencias',p:[CRB.g,QLI.g],v:()=>R+' = '+S.n+' MΩ',d:'Limitan la corriente con la que se carga y se descarga el condensador. Son de 1 MΩ, un valor muy grande, para que la carga dure bastantes segundos y dé tiempo a anotar '+I+'.'};
 L.plt={a:'cr',p:['plt'],t:'Clavija que elige '+R,d:'Decide cuántas resistencias recorre la corriente: una, dos, tres o las cuatro, en serie. En la parte 1 se usan las cuatro; en la 2 se va cambiando, para ver cómo influye '+R+'; en la 3 se usan dos.'};
 /* ----- condensadores ----- */
 const cla=c=>()=>(c?S.c>0:!S.c)?[QLP.g,QLN.g]:[];
@@ -25,6 +25,6 @@ ayCro(L,'cro',CRO);
 AP.cab={n:'Cables'};
 L.c1=Object.assign(ayCa(HZ,'R1','R2','R3'),{a:'cab',t:'Cables rojos',d:'Llevan la corriente de la fuente al conmutador, de ahí a las resistencias y de estas al polímetro. Todo está en serie, así que '+I+' es la misma en todo el circuito.'});
 L.c2=Object.assign(ayCa(HZ,'B1','B2'),{a:'cab',t:'Cables azules del condensador',d:'Unen el condensador con el polímetro y con el borne negativo de la fuente. Por ellos pasa la corriente tanto en la carga como en la descarga.'});
-L.c3=Object.assign(ayCa(HZ,'B3'),{a:'cab',t:'Cable azul de la descarga',d:'Solo lleva corriente en la descarga, con el conmutador en <strong>b</strong>. Cierra el circuito sin pasar por la fuente, y así el condensador se vacía por las resistencias.'});
+L.c3=Object.assign(ayCa(HZ,'B3'),{a:'cab',t:'Cable azul de la descarga',d:'Solo lleva corriente en la descarga, con el conmutador en <strong>b</strong>. Cierra el circuito sin pasar por la fuente, y así el condensador se descarga a través de las resistencias.'});
 ayHoja(HOJA);ayAp(AP,L,'esq',{n:'Esquema del montaje',p:[HOJA.g],d:'Es el circuito que está montado en la mesa, con cada cable de su color y en el mismo orden: a la izquierda, la fuente y el conmutador; abajo, las resistencias; a la derecha, el polímetro, y arriba, el condensador. Debajo, lo que cambia en esta parte. Con «Ver el esquema» se lee de cerca.'});
 ayPon({AP,L,ini:ayIni('Con este montaje se ve cómo se carga y se descarga un condensador, y de qué depende lo que tarda. La fuente lo carga a través de las resistencias, y el polímetro mide la corriente, que va disminuyendo. Con el conmutador en <strong>b</strong>, se descarga por ellas.')})}

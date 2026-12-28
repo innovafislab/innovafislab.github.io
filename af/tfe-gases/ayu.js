@@ -33,7 +33,7 @@ L:{
  boq:{a:'man',p:[GM],z:zCil('y',YPL+MH-.0010,YPL+MH+.0330,.0080,XNR,0),t:'Boca abierta',d:'Está abierta a la sala. Por eso el manómetro da lo que la presión de la botella supera a la del laboratorio, y no la presión total.'},
  /* fuente */
  mv:{a:'fue',p:['mv'],t:'Tensión',d:'Fija la tensión del filamento, entre 5 y 10 V. Con más tensión da más calor en cada segundo, y la presión sube más deprisa. Con cada tensión se rellena una tabla.'},
- ma:{a:'fue',p:['ma'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Es la mayor corriente que deja pasar la fuente, y el filamento pide mucha menos.'},
+ ma:{a:'fue',p:['ma'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Es la mayor corriente que deja pasar la fuente, y la del filamento es mucho menor.'},
  ms:{a:'fue',p:[GF,'ms'],z:zCil('z',FUN.zp-.0010,FUN.zp+.0240,FUN.R+.0070,FUN.cx,FUN.y0+FUN.cy,GF),t:'Selector de la salida alterna',d:'En esta práctica no se usa. El puente negro une la toma del centro con una de las siete de alrededor, y así elige la tensión de la salida alterna, de 2 a 15 V.'},
  /* estación */
  epr:{a:'est',p:[EST.G],z:zCaja(-.0560,-.0040,.0225,.0715,.0010,.0030,EST.G),t:'Presión de la sala',d:'<i>p</i>, la presión del laboratorio, que entra en la fórmula de la capacidad calorífica. Es menor que los 1013 hPa del nivel del mar porque estamos a unos 650 m de altura, y hay menos aire encima.'},

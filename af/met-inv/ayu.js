@@ -23,7 +23,7 @@ ayPar('swi','foc','Interruptor','Al encender el foco empieza el calentamiento, y
 ayPar('luz','foc','Luz del foco','En amarillo, lo que emite el foco. Llega por igual a los dos frascos: la parte que absorben el vidrio, el termómetro y el gas es la que los calienta.',{sol:true,z:zCil('z',.010,.090,.080,0,0,FCO.H),si:()=>AUGON&&S.on&&S.f!==4});
 /* ----- el bicarbonato y el vinagre ----- */
 ayApa('bic','Bicarbonato',[PET.g,CUC.B,CUC.Q],'De aquí sale el CO₂ que se estudia: el gas se forma al juntarlo con el vinagre dentro del frasco. Con media cucharada sobra, porque lo que se acaba antes es el vinagre.');
-ayPar('pro','','Vinagre','Son 10 mL, y deciden cuánto CO₂ se forma: unos 200 mL de gas. De un experimento a otro no sale exactamente la misma cantidad, y por eso cada uno se analiza aparte.',{sol:true,z:[zCil('y',-.001,.0150,.0215,0,0,PRO.g),zCil('y',.0150,.1400,.0090,0,0,PRO.g)]});
+ayPar('pro','','Vinagre','Son 10 mL, y de ellos depende cuánto CO₂ se forma: unos 200 mL de gas. De un experimento a otro no sale exactamente la misma cantidad, y por eso cada uno se analiza aparte.',{sol:true,z:[zCil('y',-.001,.0150,.0215,0,0,PRO.g),zCil('y',.0150,.1400,.0090,0,0,PRO.g)]});
 /* ----- la pizarra de la pared ----- */
 ayApa('piz','Pizarra',[PIZA.B,PIZA.C],'Lo que imitan los frascos, a escala de la Tierra: el suelo, calentado por el Sol, emite infrarrojo; el CO₂ absorbe una parte, y la atmósfera emite a su vez hacia el espacio y hacia el suelo, que así se enfría menos.');
 /* ----- el cronómetro ----- */
