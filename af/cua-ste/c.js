@@ -112,6 +112,7 @@ mcSl(()=>({l:()=>'Fuente',n:'Mando de la fuente',a:0,b:FUE.max,s:.01,f:.01,g:KNB
 //@@FILE luz_btn.js
 luzBtn(()=>S.lz,setLz);SALA.engancha();
 {const b=$('#brkBtn');b.onclick=rearma;MC.push(()=>{if(b.hidden!==!S.tr)b.hidden=!S.tr})}
+//@@FILE sdb.js
 //@@FILE ayu.js
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,FOCO,LUCES,D,M1,M2,M3,PDI,pdi,FUE,AMP,BAN,TER,LAM,CAJ,RES,setK,setN,setC,setM,setP,setLz,SALA,rearma,fis,lee,luzL,wSync,GOL,CBC,CLV,lay:LAY,XT,XL,YAX,LAB:()=>LAB,S:()=>S,rfil,MANO,MT:()=>MT,DIAL0,AG};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
