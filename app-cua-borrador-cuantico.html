@@ -208,7 +208,7 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
 <div class="sim3" id="v3" aria-label="Montaje en 3D: interferómetro de Mach-Zehnder sobre una placa óptica, con láser, espejos, divisores de haz, tres polarizadores y dos pantallas; una regla y un calibre"><canvas id="cv"></canvas></div>
-<div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><path d="M1.5 6 C3.5 -.8 5.5 -.8 7.5 6 S11.500 12.800 13.500 6 S17.500 -.8 19.500 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.300 3 L22.500 6 L19.300 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>la luz</span></button><button class="fbtn" id="luzBtn" type="button" aria-pressed="false"><svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M4.300 11.300 C4.300 9.500 1.700 8.600 1.700 5.700 A4.800 4.800 0 0 1 11.300 5.700 C11.300 8.600 8.700 9.500 8.700 11.300 Z M4.700 13.300 H8.300 M5.500 15 H7.500" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A oscuras</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
+<div class="ctls"><div class="ctl"><button class="fbtn" id="vwBtn" type="button">Vista inicial</button><button class="fbtn tog" id="augBtn" type="button" aria-pressed="false"><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><path d="M1.5 6 C3.5 -.8 5.5 -.8 7.5 6 S11.500 12.800 13.500 6 S17.500 -.8 19.500 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.300 3 L22.500 6 L19.300 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="two">Visualizar<br>la luz</span></button></div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
@@ -901,7 +901,8 @@ function setM4(x,y){x=cl(Math.round(x*200)/200,-TM,TM);y=cl(Math.round(y*200)/20
 function setCal(cx,cy,s){cx=cl(cx,...CXR);cy=cl(cy,...CYR);s=cl(s,...SR);if(cx===S.cx&&cy===S.cy&&s===S.s)return;S.cx=cx;S.cy=cy;S.s=s;calSync();mcSync();invalidate()}
 // luz de la sala
 function bgSync(){SALA.uK.value=(dark?.16:1)*(dk()?.62:1)}
-function setDark(v){dark=!!v;uL.uRoom.value=dark?.075:1;CALU.uRoom.value=dark?.075:1;U1.uDm.value=U2.uDm.value=dark?1:0;bgSync();physSync();const b=$('#luzBtn');if(b){b.classList.toggle('on',dark);b.setAttribute('aria-pressed',dark)}invalidate()}
+let LUZP=null; // pone al día el botón de la luz
+function setDark(v){dark=!!v;uL.uRoom.value=dark?.075:1;CALU.uRoom.value=dark?.075:1;U1.uDm.value=U2.uDm.value=dark?1:0;bgSync();physSync();if(LUZP)LUZP();invalidate()}
 bgSync();
 function applyLayout(){layTags(TALL?-Math.PI/2:0);scrSync();SC.updateMatrixWorld(true);DESK.pts=null;DESK.res=null;invalidate()}
 /* ================= cámara ================= */
@@ -1134,7 +1135,7 @@ function augStep(now){if(AUG.on&&!AUG.ok)buildAug();if(!AUG.ok)return;AUG.G.visi
 function setAug(on){AUG.on=on;const b=$('#augBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);invalidate()}
 
 /* ================= interfaz ================= */
-$('#augBtn').onclick=()=>setAug(!AUG.on);$('#luzBtn').onclick=()=>setDark(!dark);
+$('#augBtn').onclick=()=>setAug(!AUG.on);
 $('#vwBtn').onclick=()=>{PIN.rz._z=1;PIN.rz._px=PIN.rz._py=0;const v=fitV0();zb=null;FOC=null;D0=v.dist;TG0.copy(v.tg);flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 $('#rstBtn').onclick=()=>{$('#dlg').hidden=false};$('#dlgNo').onclick=()=>{$('#dlg').hidden=true};
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').hidden=true});
@@ -1430,6 +1431,20 @@ pol('p3','P3','Es el borrador. A 45° de los otros dos, deja vibrando en la mism
 TALL=TALL0();applyLayout();size();applyState();camReset();deskReady();sesIni();BAKE.init();if(!navigator.webdriver)(async()=>{while(HQ&&!BAKE.done)await new Promise(r=>setTimeout(r,250));await mide()})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{DIG.draw();invalidate()});
 LNG.ini();
+/*luz_btn.js*/
+/* ================= el botón de la luz del laboratorio, siempre en el mismo sitio ================= */
+// El profesor, 28 dic 2026, 20:07: «revisa todas las prácticas donde haya que apagar la luz, que el botón de apagar la luz esté en el mismo sitio. Porque a veces está arriba, a veces está abajo […] que esté siempre en el mismo lugar para que sea algo intuitivo cuando se hacen varias prácticas».
+// Arriba, con los demás botones del laboratorio. En el ordenador, detrás de «Mostrar ayuda» y con su nombre; en el móvil, solo la bombilla, delante de la ayuda, siempre a la misma distancia del borde derecho. Con la vista de medir abierta (ventana, en core.js), al lado de «Cerrar». La lleva también la página del borrador cuántico (cua-bor/luz.py).
+// luzBtn(lz, pon): lz(), si la luz está encendida; pon(v), la enciende (1) o la apaga (0). Se llama después de mcActs y antes de ayu.js; lo que explica «Mostrar ayuda» va en AYU.pan, con el rótulo «Apagar la luz»
+function luzBtn(lz,pon){const B=[],hace=c=>{const b=document.createElement('button');b.type='button';b.className=c;b.innerHTML='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M4.3 11.3 C4.3 9.5 1.7 8.6 1.7 5.7 A4.8 4.8 0 0 1 11.3 5.7 C11.3 8.6 8.7 9.5 8.7 11.3 Z M4.7 13.3 H8.3 M5.5 15 H7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lzt"><span></span><span></span></span>';b.onclick=()=>pon(lz()?0:1);B.push(b);return b},
+  b=hace('fbtn lzb');b.id='luzBtn';for(const w of document.querySelectorAll('.calov.zmw .ch .x'))w.parentNode.insertBefore(hace('lzb lzw'),w);
+ {const s=document.createElement('style');s.textContent='.lzb svg{flex:none}.lzt{display:inline-grid;font-size:.84em;line-height:1.14;text-align:left;white-space:nowrap}.lzt>span{grid-area:1/1}.lzb.corta .lzt{display:none}#luzBtn.corta{padding-left:7px;padding-right:7px;justify-content:center;min-width:29px}@media(max-width:380px){#luzBtn.corta{min-width:27px;padding-left:6px;padding-right:6px}}html body .fbtn#luzBtn.on.on.on.on{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;color:var(--fk-pi)!important;border-color:var(--fk-p2)!important}#luzBtn.aym{outline:2.8px solid #f5821f;outline-offset:1px}.lzw{font:inherit;font-size:.9em;font-weight:600;display:inline-flex;align-items:center;gap:7px;border:1px solid #9fb0c2;background:var(--bg);color:var(--navy);border-radius:8px;padding:.3em .8em;cursor:pointer}.lzw .lzt{font-size:1em}.lzw br{display:none}.lzw.on{background:linear-gradient(var(--fk-p1),var(--fk-p2));color:var(--fk-pi);border-color:var(--fk-p2)}';document.head.append(s)}
+ // los dos rótulos van uno encima de otro, y se ve el que toca: el botón mide siempre lo mismo
+ const pinta=()=>{const L=!!lz(),T=LNG.en()?['Turn the <br>light off','Turn the <br>light on']:['Apagar <br>la luz','Encender <br>la luz'],t=T[L?0:1].replace('<br>','');for(const q of B){[...q.querySelectorAll('.lzt>span')].forEach((e,i)=>{if(e._t!==T[i]){e._t=T[i];e.innerHTML=T[i]}e.style.visibility=(i===0)===L?'':'hidden'});q.classList.toggle('on',!L);q.setAttribute('aria-pressed',String(!L));q.setAttribute('aria-label',t);q.title=t}},
+  sitio=()=>{const m=PM(),a=$('#ayuBtn'),r=$('#rstBtn');if(m){const q=a&&a.nextElementSibling===r?a:r;if(q.previousElementSibling!==b)q.parentNode.insertBefore(b,q)}else{const q=a||$('#augBtn')||$('#vwBtn');if(q.nextElementSibling!==b)q.parentNode.insertBefore(b,q.nextSibling)}for(const q of B)q.classList.toggle('corta',m);if(m||!b.offsetParent)return;
+   const Y=[...b.parentNode.children].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()),y0=Math.min(...Y.map(q=>q.top));b.classList.toggle('corta',Y.some(q=>q.top>y0+q.height*.7))};
+ sitio();pinta();MC.push(pinta);LNG.cambio.push(()=>setTimeout(pinta,0));fitV0=(f=>()=>{sitio();return f()})(fitV0);addEventListener('resize',()=>{sitio();setTimeout(sitio,0)});queueMicrotask(()=>{sitio();pinta()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sitio);return pinta}
+LUZP=luzBtn(()=>!dark,v=>setDark(!v));/*fin luz_btn.js*/
 window.__bc={AYU:()=>AYU,HL,IDX,VW,R3,SC,CAM,BAKE,BODIES,POL,MI,BS1,BS2,LENS,QWP,LAS,G1,G2,SC1,SC2,CAL,RUL,SCREW,MEAS,AUG,PIN,DESK,U1,U2,setAug,setDark,S:()=>S,LAB:()=>LAB,ringR,kap,ZS1,setPol,setD,setM4,setCal,selPart,SEL:()=>SEL,TALL:()=>TALL,NV:()=>NV,MIRR,uL,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate()},flyTo,V0,HQ,
  foc:()=>FOC,refit:()=>{touched=false;fly=null;zb=null;DESK.pts=null;DESK.res=null;camReset();invalidate()},scrP:p=>{camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]},setLab:o=>{Object.assign(LAB,o);physSync();invalidate()}};
 }
