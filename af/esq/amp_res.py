@@ -3,7 +3,7 @@ from mov import *
 CAR='amp-res'
 def d(en,k):
     t=lambda a,b:b if en else a;o=R(4,16,88,134,GR,1.3,'none',6)
-    o+=P([(28,84),(28,36),(44,36)])+RE(60,36,'',0,None,32)+P([(76,36),(110,36)])+PI(28,89)+P([(28,97),(28,134),(252,134),(252,100)])+T(60,59,'_R_~{i}',NA,14)+T(46,94,'_ε_',NA,15)+T(48,167,(t('adaptador de 5 V','5 V adapter') if k else t('pila','battery')),None,12.5)
+    o+=P([(28,84),(28,36),(44,36)])+RE(60,36,'',0,None,32)+P([(76,36),(110,36)])+PI(28,89)+P([(28,97),(28,134),(252,134),(252,100)])+T(60,59,'_R_~{i}',NA,14)+T(46,94,'_ε_',NA,15)+T(55 if k else 48,167,(t('adaptador de 5 V','5 V adapter') if k else t('pila','battery')),None,12.5)
     # el interruptor, el voltímetro, los reóstatos y el amperímetro
     o+=GC('sw',L(110,36,128,36,None,1.8))+Bc(110,36,2.4,'currentColor')+Bc(128,36,2.4,'currentColor')+P([(128,36),(176,36)])+RE(196,36,'',0,None,40)+GC('fl',F(-16,16,16,-16,None,1.5,7),TR(196,36))+T(196,69,t('reóstatos','rheostats'),None,12.5)+P([(216,36),(252,36),(252,74)])+ME_(252,87,'A',NA)
     o+=ND(101,36)+ND(101,134)+P([(101,36),(101,72)])+ME_(101,85,'V',NA)+P([(101,98),(101,134)])+T(101,26,'+',None,14)+T(101,150,'−',None,14)+GC('io',''.join(Bc(0,0,2.8,AZ) for i in range(9)))

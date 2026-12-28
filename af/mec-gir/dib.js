@@ -12,8 +12,8 @@ DIBG('.gi2',(s,P)=>{const E=DE(P),X=112,Y=74,se=.3,ce=Math.sqrt(1-se*se),R=33,J=
  const pd=g=>J(-76*c+R*Math.sin(g)*n,-76*n-R*Math.sin(g)*c,R*Math.cos(g));let d='';for(let i=0;i<40;i++){const v=pd(i*Math.PI/20);d+=(i?'L':'M')+DF(v[0])+' '+DF(v[1])}E.ds.setAttribute('d',d+'Z');const v=pd(w);DA(E.mk,{cx:v[0],cy:v[1]});
  let e='';for(const g of[0,1]){const r=9;for(let i=0;i<=20;i++){const z=i*Math.PI/10,p=J((46+g*12)*c+r*Math.sin(z)*n,(46+g*12)*n-r*Math.sin(z)*c,r*Math.cos(z));e+=(i?'L':'M')+DF(p[0])+' '+DF(p[1])}}E.co.setAttribute('d',e);E.co.setAttribute('fill-opacity','.55');
  const l0=A(-58),l1=A(-58+L);DFL(E.ml,l0[0],l0[1]-9,l1[0],l1[1]-9,10);DX(E.tl,(l0[0]+l1[0])/2,(l0[1]+l1[1])/2-17);const pw=A(88);DX(E.mp,pw[0],pw[1]);DV(E.mp,k===0?(dt?1-DTR(q,0,.4):0):k===1?DTR(q,.1,.5):1);
- const c0=A(0),c1=A(88),z=k===1?DTR(q,.6,1)*(1-DTR(q,4.8,5.2)):0;DCO(E.cr,c0[0],c0[1]-24,c1[0],c1[1]-24);DX(E.tr,(c0[0]+c1[0])/2,(c0[1]+c1[1])/2-31);DV(E.cr,z);DV(E.tr,z);const pc=A(-76);DX(E.td,pc[0],pc[1]+R+15);DV(E.td,k===0?1:0);DV(E.tv,k<2?1:0);
+ const c0=A(0),c1=A(88),z=k===1?DTR(q,.6,1)*(1-DTR(q,4.8,5.2)):0;DCO(E.cr,c0[0],c0[1]-24,c1[0],c1[1]-24);DX(E.tr,(c0[0]+c1[0])/2,(c0[1]+c1[1])/2-31);DV(E.cr,z);DV(E.tr,z);const pc=A(-76);DX(E.td,pc[0],pc[1]+R+15);{const w=k===3?DTR(q,6.8,7.2):0;DV(E.td,k===0?1:w);DV(E.tv,k<2?1:w)}
  DV(E.pc,k>1?1:0);{let g='';for(let i=0;i<=24;i++){const a=(200+140*i/24)*Math.PI/180;g+=(i?'L':'M')+DF(X+36*Math.cos(a)*1)+' '+DF(134-10*Math.sin(a))}const a=340*Math.PI/180,x=X+36*Math.cos(a),y=134-10*Math.sin(a);E.ap.setAttribute('d',g+DPU(x+1,y-1,Math.atan2(-10*Math.cos(a),-36*Math.sin(a)),8));E.ap.setAttribute('fill','none')}
  // desde arriba
- const x=284,y=84,xx=x+L*1.3*c,yy=y-L*1.3*n;DFL(E.l1,x,y,xx,yy,10);DX(E.t1,x+L*.65*c+11*n,y-L*.65*n+11*c);DV(E.l0,0);DV(E.mo,k?1:0);DFL(E.mo,xx,yy,xx-26*n,yy-26*c,8);DV(E.tm,k===1?1:0);DX(E.tm,Math.min(338,xx-26*n+22),yy-26*c-6)}}});
+ const x=284,y=84,xx=x+L*.86*c,yy=y-L*.86*n;DFL(E.l1,x,y,xx,yy,10);DX(E.t1,x+L*.43*c+13*n,y-L*.43*n+13*c);DV(E.l0,0);DV(E.mo,k?1:0);DFL(E.mo,xx,yy,xx-26*n,yy-26*c,8);DV(E.tm,k===1?1:k===3?DTR(q,6.8,7.2):0);DX(E.tm,Math.min(338,xx-26*n+22),yy-26*c-6)}}});
 }
