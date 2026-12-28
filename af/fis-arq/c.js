@@ -72,13 +72,13 @@ const encuadra=()=>{if(touched||!DESK.ready)return;DESK.pts=null;DESK.res=null;c
 // se coge de cualquier sitio de lo que cuelga, o de su alrededor (gesto.js), también a través del vidrio. Solo con un gesto de arriba abajo: de lado, gira la vista
 const LLE=porGesto({v:lleva}),dentroV=k=>(h,e)=>D.k===4===k&&!D.tr&&ray.ray.distanceToPoint(V3(0,D.k<4?D.z:D.z+hPila(enP2())/2,0))<DED?LLE(h,e):null;
 zonaG(ARM,'arm',()=>D.tr||D.de>0?null:[D.z-D.h-(D.k<4?rad(D.k)+.006:.004),.022]);
-const KEYS={arm:{grab:LLE,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:LLE,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:dentroV(false),dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:dentroV(true),dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:(h,e)=>D.k===4?LLE(h,e):null,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
+const KEYS={arm:{grab:LLE,mar:1,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:LLE,mar:1,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:dentroV(false),dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:dentroV(true),dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:(h,e)=>D.k===4?LLE(h,e):null,mar:()=>D.k===4,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
 tag(HOJ.B,'hoj');
 // la hoja, a la derecha, detrás del paño; en el móvil de pie ahí la taparían los recuadros, y va delante, a la izquierda, más pequeña
 cabeH(HOJ,t=>t?[[-.212,.124,-.04,.62]]:[1.2,1.05,.9].flatMap(k=>Array.from({length:10},(_,i)=>[.57-i*.015,-.34,-.42,k])));
 KEYS.hoj={dbl:()=>HOJ.vista()};
-for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:(h,e)=>i===D.k?LLE(h,e):null,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
-for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={grab:(h,e)=>D.k===4&&D.a[i]>=1?LLE(h,e):null,des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
+for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:(h,e)=>i===D.k?LLE(h,e):null,mar:()=>i===D.k,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
+for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={grab:(h,e)=>D.k===4&&D.a[i]>=1?LLE(h,e):null,mar:()=>D.k===4&&D.a[i]>=1,des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
 tag(AR,'arm');tag(DIN.B,'din');tag(DIN.S,'din');tag(PB,'por');for(const h of HILA)tag(h.B,'arm');
 // el vidrio no se señala: unos cilindros invisibles hacen de vaso, de probeta y de tubo del dinamómetro
 for(const [par,r,h,y,k] of[[VA.g,VRI,VH,0,'vas'],[PR.g,PR.ro,PR.h,0,'pro'],[DIN.g,DT.R+.001,DT.L,-DT.T0-DT.L,'din']]){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,18,1).translate(0,y+h/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)}

@@ -50,9 +50,9 @@ function layout(){}
 const subir=h=>{if(D.tr||D.e!==S.e||D.d!==S.d)return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.h-p.y;return {move(){const q=planePt(n,h.point);if(q)setH(q.y+o)},end(){}}};
 // se coge de cualquier sitio de lo que cuelga, o de su alrededor (gesto.js). Solo con un gesto de arriba abajo: de lado, gira la vista
 const SUB=porGesto({v:subir});zonaG(ARM,'arm',()=>D.tr||D.e!==S.e||D.d!==S.d?null:[D.z-D.h-rad(D.e)-.006,.022]);
-const KEYS={arm:{grab:SUB,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{grab:(h,e)=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.z,0))<DED?SUB(h,e):null,dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
-for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:(h,e)=>D.e===i?SUB(h,e):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
-for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:(h,e)=>D.d===i?SUB(h,e):null,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
+const KEYS={arm:{grab:SUB,mar:1,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{grab:(h,e)=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.z,0))<DED?SUB(h,e):null,dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
+for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:(h,e)=>D.e===i?SUB(h,e):null,mar:()=>D.e===i,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
+for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:(h,e)=>D.d===i?SUB(h,e):null,mar:()=>D.d===i,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
 for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||[V3(.24,.03,.02),.36,.0,.62]}}
 tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
 const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B,CUE[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];

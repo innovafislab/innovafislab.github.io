@@ -49,9 +49,9 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={l:med_(f('l',LMIN,LMAX,LM
 const VW={S:[-.66,.35],T:[-.60,.30],P:[-.62,.30]};
 function layout(){const t=TALL;coloca(t);box.classList.toggle('alto',t);PUE._y=null;wSync()}
 // la puerta y la esfera suben y bajan juntas, y con ellas cambia la longitud
-const sLar=h=>{const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},KEYS={pue:{grab:porGesto({v:sLar}),dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},
+const sLar=h=>{const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},KEYS={pue:{grab:porGesto({v:sLar}),mar:1,dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},
  // la esfera se aparta arrastrándola por el plano en el que oscila; con un toque se suelta
- bol:{des:1,tap:soltar,grab:porGesto({v:sLar,h(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}}}),dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
+ bol:{des:1,mar:1,tap:soltar,grab:porGesto({v:sLar,h(h){const n=V3(1,0,0),p=planePt(n,V3(0,0,0));if(!p)return null;const z0=p.z,x0=Math.abs(D.f===2?D.l*Math.sin(D.th):xef());return {move(){const q=planePt(n,V3(0,0,0));if(q)setX(x0+q.z-z0)}}}}),dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},
  sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');

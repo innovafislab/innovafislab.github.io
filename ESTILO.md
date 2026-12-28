@@ -51,6 +51,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 - Doble clic en un aparato, donde no haya nada que pulsar ni girar, lo acerca; otro doble clic vuelve a la vista anterior. Dos pulsaciones seguidas en una tecla o en un mando son dos pulsaciones y no mueven la vista.
 - La rueda del ratón hace zoom siempre, también encima de un mando. Rubén lo pidió para todo Acústica y Fluidos el 23 de diciembre de 2026 por la tarde («quieres hacer zoom sobre algo y en vez de hacer zoom estás moviendo el dial»). El 25 de diciembre lo pidió para todas las prácticas y todos los aparatos: «el scroll del ratón nunca debe mover los diales de los aparatos o multímetros». Los diales solo se mueven pinchando y arrastrando, con el ratón o con el dedo. En los bloques publicados antes con la rueda en los mandos, se quita.
 - Un dial se mueve con su deslizador, arrastrándolo o tocando un número de su escala.
+- Lo que se arrastra y es fino o pequeño (el brazo del que cuelga un dinamómetro, su gancho, una pesa) se coge también un poco por encima, por debajo y al lado, con el ratón y con el dedo: «si uno no lo hace justo en el gancho, no baja» (28 de diciembre de 2026). Es `mar:1` en `KEYS`; cómo funciona, en `af/motor/LEEME.md` («Manejo»).
 - Tocar un cable por cualquier punto coge uno de sus extremos.
 
 ## Mandos

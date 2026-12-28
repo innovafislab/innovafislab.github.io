@@ -158,7 +158,7 @@ let MDAQ=null;function medirAqui(o){const e=document.createElement('div'),W={on:
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide();else if(MDAQ)MDAQ.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques; dcl: ver «el doble clic», más abajo
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; mar: se coge también un poco al lado (junto, más abajo); dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques; dcl: ver «el doble clic», más abajo
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
@@ -168,13 +168,16 @@ function toca(){let v=null,l=0;for(const h of ray.intersectObjects(PICK,false)){
 function pick(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);return toca()}
 const PL=new THREE.Plane(),PQ=V3();
 const planePt=(n,p)=>{PL.setFromNormalAndCoplanarPoint(n,p);return ray.ray.intersectPlane(PL,PQ)?PQ.clone():null};
+// KEYS[k].mar: lo que se arrastra y es fino o pequeño (una varilla, un gancho, una pesa) se coge también un poco al lado, para no tener que acertarle: a 18 puntos con el ratón y a 28 con el dedo, por lo que diga mar (1, o una función, si solo vale a veces). No, si ahí mismo hay algo que ya se arrastra o si a la pieza la tapa otra. Un toque sin mover sigue siendo de lo que hay justo debajo
+function junto(e,h){const L=[];for(const q of PICK){const K=KEYS[q.userData.k],m=K&&(typeof K.mar==='function'?K.mar():K.mar);if(m)L.push([q,+m])}if(!L.length)return null;const R=e.pointerType==='touch'?28:18;let v=null;
+ for(let j=1;j<5&&!v;j++)for(let i=0;i<8&&!v;i++){const a=i*Math.PI/4,r=R*j/4,O=L.filter(q=>q[1]>=j/4).map(q=>q[0]);setRay({clientX:e.clientX+r*Math.cos(a),clientY:e.clientY+r*Math.sin(a)});v=ray.intersectObjects(O,false).find(g=>{let o=g.object;while(o&&o.visible)o=o.parent;return !o&&!(h&&g.distance>h.distance+.02)})}setRay(e);return v||null}
 let mode=null,down=null;const PTR=new Map();let pd0=0,pm0=null;
 const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
 box.addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
  if(PTR.size>=2){if(down&&down.d&&down.d.end)down.d.end();mode='pinch';touched=true;pd0=pdist();pm0=pmid();foco(...pm0);return}
  down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;dclToma(k,h,e);
- if(left&&K&&K.grab){const d=K.grab(h,e);if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
+ if(left){let d=K&&K.grab?K.grab(h,e):null;if(!d){const g=junto(e,h);if(g)d=KEYS[g.object.userData.k].grab(g,e)}if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';if(mode==='pan'){const p=h?h.point:enMesa_(e.clientX,e.clientY);if(p)ancla(p)}box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
  if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
@@ -206,7 +209,7 @@ const DCL=[],dclSi=(k,h)=>{const K=k&&KEYS[k];return !K||(K.dcl===undefined?!K.t
 const dclPon=o=>{for(const k in o)if(KEYS[k])KEYS[k].dcl=o[k]};
 box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30)){DSH=null;return}
  const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(K.kz||k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
-function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
+let JUN=[0,false];function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k],t=performance.now();let g=!!(K&&K.grab);if(!K||!K.grab&&!K.tap){if(t-JUN[0]>60)JUN=[t,!!junto(e,h)];g=JUN[1]}box.classList.toggle('grab',g);box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
 // Al elegir algo en el panel, la pieza que se va a mover se ilumina en azul un par de segundos, aunque la tape otra. HLG[k]: sus cuerpos
