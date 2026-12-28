@@ -118,9 +118,10 @@ BOT.done();
 /* ================= bomba de aire ================= */
 // Cuña de plástico gris azulado sobre una base negra. Origen: el centro de su base; la goma sale por el extremo bajo (−x) y el cable, por el alto. El disco verdoso regula el aire
 const GP=new THREE.Group(),KBO=new THREE.Group();SC.add(GP);const BOM=new Body(GP),YSA=.0205,ZSA=.0170;
-{const W=.0680;BOM.add(extR(redon([[-62,9.5],[-64,33],[-57,40],[36,58],[50,58],[61,49],[63,40],[62,9.5]],[1.5,3,4,8,8,7,5,1.5],5),W,.0032,5).translate(0,0,-W/2),GS.pum).add(rbox(.1300,.0090,.0710,.0030,.012,2),M.gom,MX(0,.0053,0));
+{const W=.0680,CB=redon([[-62,9.5],[-64,33],[-57,40],[36,58],[50,58],[61,49],[63,40],[62,9.5]],[1.5,3,4,8,8,7,5,1.5],5);BOM.add(extR(CB,W,.0032,5).translate(0,0,-W/2),GS.pum).add(rbox(.1300,.0090,.0710,.0030,.012,2),M.gom,MX(0,.0053,0));
  // junta entre las dos partes, nervios del extremo bajo, tornillos y disco del extremo alto
- for(let i=0;i<5;i++)BOM.add(rbox(.0170,.0012,.0024,.0005,.008),M.blk2,MX(-.0535,.0408+.0008,-.0170+i*.0052,0,0,.19)).add(rbox(.0012,.0070,.0024,.0005,.008),M.blk2,MX(-.0632,.0335,-.0170+i*.0052,0,0,-.45));
+ // (los nervios siguen el canto de la caja: bajan por la rampa y doblan por delante)
+ {const T=[[-63.66,29],...CB.filter(p=>p[1]>29.5&&p[0]<-47),[-46,42.13]],N=T.map((p,i)=>{const a=T[Math.max(0,i-1)],b=T[Math.min(T.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [(a[1]-b[1])/l,(b[0]-a[0])/l]}),f=d=>T.map((p,i)=>[p[0]+d*N[i][0],p[1]+d*N[i][1]]),G=extR([...f(.8),...f(-.7).reverse()],.0024,.0004,2);for(let i=0;i<5;i++)BOM.add(G,M.blk2,MX(0,0,-.0182+i*.0052))}
  const t=Math.atan2(18,93),q=mul(MX(.0300,.0562,0,0,0,t),MX(0,0,0));BOM.add(ring(.0140,.0168,-.0010,.0016,.0006,56),GS.pum,q);
  // el disco es el regulador: se gira, y una muesca dice dónde está
  {const g0=new THREE.Group();GP.add(g0);g0.applyMatrix4(q);g0.add(KBO);const b=new Body(KBO);b.add(lathe([[0,-.0010],[.0138,-.0010],[.0138,.0004],[.0118,.0013],[0,.0021]],.0008,56),GS.dis).add(rbox(.0016,.0010,.0070,.0003,.006),M.blk2,MX(0,.0016,-.0078));b.done();KBO.B=b;const z=new THREE.Mesh(new THREE.CylinderGeometry(.0165,.0165,.008,24),new THREE.MeshBasicMaterial({visible:false}));z.position.y=.003;z.userData={pick:true,k:'bom',noFit:true,noFis:true};g0.add(z);KBO.g0=g0}

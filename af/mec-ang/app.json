@@ -28,7 +28,7 @@
   "velo.js",
   "ayt.js",
   "tfe_ayu.js",
-  "ayu_gen.js", "ayu_par.js", "mec_ayt.js",
+  "ayu_gen.js", "ayu_cal.js", "ayu_par.js", "mec_ayt.js",
   "mec_ayu.js", "lab3d_d.js", "lab3d.js", "tfe_lab.js"
  ],
  "aug": "Visualizar|momentos",

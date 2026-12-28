@@ -8,7 +8,7 @@ ayuda({AP:{
  cro:{n:'Cronómetro',p:[CGR],d:'Dice en qué momento se toma cada temperatura: durante 4 minutos antes de girar, los 2 que dura el giro y otros 6 después. Las de antes y las de después sirven para descontar el calor que el cilindro intercambia con el aire mientras tanto.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro del cilindro, 2<i>r</i>. En cada vuelta, la cinta recorre todo su contorno: esa distancia hace falta para calcular el trabajo de rozamiento. Tócalo para medir.'},
  pes:{n:'Pesas'},fue:{n:'Fuerzas sobre la cinta'}},
-L:{
+L:{...ayCal({}),
  man:{a:'rot',p:[MAB,PUB,'man'],t:'Manivela',d:'Con ella se hace el trabajo que calienta el cilindro. En cada medida se dan 200 vueltas, y se cuentan: el doble de vueltas es el doble de trabajo y el doble de calor. Arrastra el mango para girarla.'},
  eje:{a:'rot',p:[EJE],t:'Casquillo de plástico',d:'Une el cilindro con el eje y evita que el calor se escape hacia la manivela. Así se queda en el cilindro, que es donde se mide. Por eso es de plástico, que conduce el calor cientos de veces peor que el metal.'},
  cil:{a:'rot',p:()=>CIL[S.c].B,i:()=>S.c===2?1:0,t:'Cilindro',d:['Es lo que se calienta. El trabajo de rozamiento se convierte en calor en su superficie, donde roza la cinta, y en unos segundos se reparte por todo el metal. Es de latón macizo.','Es lo que se calienta: el trabajo de rozamiento se convierte en calor en su superficie, donde roza la cinta. Es de aluminio. Pesa mucho menos que el de latón del mismo tamaño, pero cada gramo necesita más calor para subir un grado.']},

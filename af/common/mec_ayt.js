@@ -9,5 +9,5 @@ function ayPuerta(m,o){AYA.pf=['Puerta fotoeléctrica','Light gate'];AYA.ada=['A
  ayPon('ada',{ada:{t:AYA.ada,d:['Alimenta la puerta fotoeléctrica.','It powers the light gate.']}});
  ayPon('pf',{'pf.dc':AYPF.dc,'pf.sal':AYPF.sal,'pf.dis':AYPF.dis})}
 // el cronómetro, el calibre y el trípode del aparato a. d: el texto; i(): cuál toca, si depende de la parte
-const ayCrono=(d,i)=>{AYA.cr=['Cronómetro','Stopwatch'];ayPon('cr',{cr:{t:AYA.cr,d,i},'cr.mar':{...AYP('c.mar'),so:{p:'cr0',d:AYB(AYK('cr0'))}},'cr.cer':{...AYP('c.cer'),so:{p:'cr1',d:AYB(AYK('cr1'))}},'cr.mod':{...AYP('c.mod',0),so:{p:'cr2',d:AYB(AYK('cr2'))}}})},ayCalibre=d=>{AYA.cal=['Calibre','Caliper'];ayPon('cal',{cal:{t:AYA.cal,d}})},
+const ayCrono=(d,i)=>{AYA.cr=['Cronómetro','Stopwatch'];ayPon('cr',{cr:{t:AYA.cr,d,i},'cr.mar':{...AYP('c.mar'),so:{p:'cr0',d:AYB(AYK('cr0'))}},'cr.cer':{...AYP('c.cer'),so:{p:'cr1',d:AYB(AYK('cr1'))}},'cr.mod':{...AYP('c.mod',0),so:{p:'cr2',d:AYB(AYK('cr2'))}}})},ayCalibre=d=>{AYA.cal=['Calibre','Caliper'];ayPon('cal',{cal:{t:AYA.cal,d},...Object.fromEntries(Object.keys(ayCalT).map(k=>['cal.'+k,{t:ayCalT[k][0],d:ayCalT[k][1],so:{si:ayCalC}}]))})},
  ayTripode=(a,d)=>ayPon(a,{tri:{t:['Trípode','Tripod'],d}});

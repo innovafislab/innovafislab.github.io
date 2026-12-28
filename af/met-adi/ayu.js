@@ -29,4 +29,5 @@ ayApa('cal','Calibre',[CAL],'Mide el diámetro del cilindro, <i>d</i>. En la fó
 {const g=BAR.g||BAR,b=new THREE.Box3();g.traverse(q=>{if(q.isMesh&&q.geometry.attributes.position){q.geometry.computeBoundingBox();b.union(q.geometry.boundingBox)}});
  ayLibre({sol:true,z:[zEsf(0,YC,0,RM,GO),zCil('y',.112,.356,.0180,0,0,GO),zCil('y',0,.216,.0625,0,0,GB),zCaja(b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z,g)]})}
 ayApa('lmn','Lámina del oscilador',[LMN.B,LMN.C],'Las letras de la fórmula, en un dibujo: <i>m</i> y <i>r</i> son del cilindro; <i>V</i> y <i>p</i>, del aire que hay debajo, y <i>T</i> es lo que tarda en subir y bajar una vez. A la derecha, el equilibrio de fuerzas del que sale <i>p</i>.');
+ayCal(AYL);
 ayuda({R:{'Contador':'bar','Cronómetro':'cro'},AP:AYA,L:AYL});

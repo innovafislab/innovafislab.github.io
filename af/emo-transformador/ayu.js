@@ -14,6 +14,8 @@ ayFue(AP,L,SRC,{ap:{n:'Fuente de alimentación',d:'Da la tensión alterna que re
 /* ----- reóstato ----- */
 AP.rhe={n:'Reóstato',p:[RHE.g],d:'Está en serie con el primario y se queda con parte de la tensión de la fuente. Con él se ajusta el valor exacto de '+V1+', en las partes I y III, y el de '+I1+', en la II, entre una toma de la fuente y la siguiente.'};
 L.rhc={a:'rhe',p:['rhec'],t:'Cursor',d:'Al llevarlo hacia el fondo, la corriente recorre más hilo: hay más resistencia, y bajan '+I1+' y '+V1+'. Antes de pasar a una toma mayor de la fuente conviene tenerlo al fondo.'};
+{const e=ayEn(()=>RHE.W);L.rhb={a:'rhe',p:[RHE.g],z:[ayO(e,REP.w[0]*1e3,REP.w[1]*1e3,9,36,-7),ayO(e,REP.e[0]*1e3,REP.e[1]*1e3,9,36,-7)],...AYD('Bornes','Terminals','Uno está unido a un extremo del hilo y el otro, al cursor: la corriente solo recorre el hilo que hay entre los dos.','One is joined to an end of the wire and the other, to the slider: the current only flows through the wire between the two.')};
+ L.rht={a:'rhe',p:[RHE.g],z:ayO(e,REP.t[0]*1e3,REP.t[1]*1e3,9,14,-7),...AYD('Borne de tierra','Earth terminal','Está unido a la caja de metal, para poder conectarla a tierra.','It is joined to the metal case, so that it can be connected to earth.',0)}}
 /* ----- polímetros ----- */
 ayPol(AP,L,A1,{n:'Amperímetro '+A1_,i:()=>S.part===1?1:0,d:['Mide '+I1+', la corriente del primario. En esta parte solo sirve para vigilar que no pase de 5 A, porque lo que se anota son las tensiones. En la II se compara con '+I2+'.','Mide '+I1+', la corriente del primario. Se anota a la vez que '+I2+', para ver cómo cambia la corriente de una bobina a otra. Si pasa de 5 A, salta la protección de la fuente.']},
  {sel:{d:'Va en A∼, corriente alterna: así da el valor eficaz, que es el que se anota. En A⎓ marcaría cero, porque el valor medio de una corriente alterna es cero.'},
@@ -24,6 +26,8 @@ ayPol(AP,L,VM,{n:'Voltímetro',i:()=>S.part===1?1:0,d:['Mide '+V1+' o '+V2+', se
 ayPol(AP,L,A2,{n:'Amperímetro '+A2_,i:()=>S.part===1?1:0,d:['En esta parte no se usa: el secundario está abierto, y por él no pasa corriente. En la II cierra su circuito y mide '+I2+'.','Cierra el circuito del secundario y mide su corriente, '+I2+'. Sin él no habría '+I2+': en las partes I y III el secundario está abierto y solo tiene tensión.']});
 /* ----- conmutador ----- */
 AP.sw={n:'Conmutador',p:[SWB.g],d:'Lleva al voltímetro la tensión de una bobina o de la otra, sin soltar cables. En cada paso de la parte I se lee '+V1+', se cambia y se lee '+V2+', sin tocar la fuente ni el reóstato.'};
+{const c=(k,z)=>zCaja(CM[k]-.0088,CM[k]+.0088,CM.h-.0008,CM.h+.0460,z-.0088,z+.0088,SWB.g);L.swe={a:'sw',p:[SWB.g],z:['i1','i2','i3','i4'].map(k=>c(k,CM.zb)),...AYD('Entradas','Inputs','Por aquí llegan las dos tensiones: la del primario, a las tomas V<sub>1</sub>, y la del secundario, a las V<sub>2</sub>.','The two voltages come in here: that of the primary, at the V<sub>1</sub> sockets, and that of the secondary, at the V<sub>2</sub> ones.')};
+ L.sws={a:'sw',p:[SWB.g],z:['ca','cb'].map(k=>c(k,CM.zf)),...AYD('Salida «VOLTÍMETRO»','“VOLTÍMETRO” (voltmeter) output','Da al polímetro la tensión que eligen los mandos.','It gives the multimeter the voltage chosen with the knobs.')}}
 L.swp={a:'sw',p:['swp'],t:'Mandos del conmutador',v:()=>S.sw?V2:V1,d:'Giran los dos a la vez. A la izquierda, el voltímetro mide '+V1+', la tensión del primario; a la derecha, '+V2+', la del secundario.'};
 /* ----- cables ----- */
 AP.cab={n:'Cables'};

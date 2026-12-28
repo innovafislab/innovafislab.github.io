@@ -5,7 +5,7 @@ ayuda({R:{Dinamómetro:'des'},AP:{
  esf:{n:'Esferas'},
  bra:{n:'Brazo',p:[AR],d:'Sirve para sumergir la esfera. Al leer <i>F</i>, el agua tiene que cubrirla del todo, y la esfera no debe tocar el fondo, porque el vaso sostendría parte del peso. Arrástralo, o usa «Altura».'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro <i>D</i> de cada esfera, con el que se calcula su volumen. El volumen hace falta para obtener la densidad del agua a partir del empuje. Tócalo para medir.'}},
-L:{
+L:{...ayCal({}),
  ...Object.fromEntries(ESN.map((n,i)=>['es'+i,{a:'esf',p:[ESF[i].B],t:'Esfera de '+n.toLowerCase(),d:'Es uno de los cinco cuerpos que se pesan en el aire y dentro del agua. Las esferas tienen el mismo volumen y distinto peso, para comprobar que el empuje no depende del peso. Toca una para colgarla.'}])),
  des:{a:'din',sol:true,z:zCil('y',-DR.z-.1010,-DR.z+.0020,.0082,0,0,dg),i:()=>D.d,t:'Escala',d:['Da la fuerza, <i>w</i> o <i>F</i>, en el borde del indicador rojo. Llega hasta 1 N, con una raya cada 0,01 N, y ese es el error de la lectura.','Da la fuerza, <i>w</i> o <i>F</i>, en el borde del indicador rojo. Llega hasta 2 N, con una raya cada 0,02 N, y ese es el error de la lectura.','Da la fuerza, <i>w</i> o <i>F</i>, en el borde del indicador rojo. Llega hasta 5 N, con una raya cada 0,05 N, y ese es el error de la lectura.']},
  dce:{a:'din',p:()=>[di().B],z:zCaja(-.008,.008,-DR.T0-.0004,-DR.T0+.0050,-.008,.008,dg),t:'Tuerca del cero',d:'Se usa antes de empezar, para que el indicador marque 0 cuando no cuelga nada. Así <i>w</i> y <i>F</i> se leen directamente en la escala.'},

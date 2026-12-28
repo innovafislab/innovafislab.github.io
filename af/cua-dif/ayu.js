@@ -46,5 +46,10 @@ AYU=ayuda([
  ['cA',aT(CBV.az),'Cable del cátodo','Une el polo negativo con el cátodo. Por él van los electrones de la fuente al tubo.',''],
  ['cT',aT(CBV.ti),'Cable de tierra','Une el polo negativo con la toma de tierra. Así el cátodo y el filamento quedan a cero voltios.','Sin él los anillos saldrían igual, pero el montaje sería menos seguro.']]},
 {a:'Calibre',g:CAL,L:[
- ['cal',aB(-14,196,-42,34,-2,10),'Calibre','Con él se mide el diámetro de cada anillo. Se apoya en el vidrio, y el canto de cada pata se lleva al centro de la banda luminosa. «Medir anillos» lo coloca ante la pantalla.','Aprecia 0,05 mm, mucho menos que el ancho de la banda. Lo que limita la medida es situar su centro.',{gen:1,k:'cal',de:()=>PICK.filter(q=>q.userData.k==='cal'&&!q.userData.pick)}]]}
+ ['cal',aB(-14,196,-42,34,-2,10),'Calibre','Con él se mide el diámetro de cada anillo. Se apoya en el vidrio, y el canto de cada pata se lleva al centro de la banda luminosa. «Medir anillos» lo coloca ante la pantalla.','Aprecia 0,05 mm, mucho menos que el ancho de la banda. Lo que limita la medida es situar su centro.',{gen:1,k:'cal',de:()=>PICK.filter(q=>q.userData.k==='cal'&&!q.userData.pick)}],
+ ['cal_non',aB(-1.9,35,-8,.3,-.5,4.6),'Nonio','Da las partes de milímetro: se busca la raya del nonio que coincide con una de la regla. Aprecia 0,05 mm.','',{g:CSL,cer:2.4}],
+ ['cal_tor',aB(16,24,19.2,24,-2,6.2),'Tornillo de fijación','Apretado, sujeta la parte móvil, para que la medida no cambie al separar el calibre de la pieza.','',{g:CSL,cer:2.4}],
+ ['cal_rue',aB(23.2,32.8,-15.2,-8.1,-.5,4.6),'Apoyo del pulgar','Con el pulgar en él se abre y se cierra el calibre poco a poco, sin apretar la pieza.','',{g:CSL,cer:2.4}],
+ ['cal_int',aB(-6.5,.5,19.2,33.6,-1,5.2),'Bocas para interiores','Miden por dentro, como el diámetro de un tubo o de un agujero: se abren hasta que tocan las paredes.','',{g:CSL,cer:2.4}],
+ ['cal_pro',aB(172.2,240,5.5,9.5,-1,3),'Varilla de profundidad','Asoma por el extremo de la regla lo mismo que se abren las bocas, y así mide la profundidad de un hueco.','',{g:CAL,cer:2.4}]]}
 ],{pan:{'Tensión':'kv','Calibre':'cal','Posición del calibre':'cal','Abertura':'cal','Medir anillos':'cal'}})}

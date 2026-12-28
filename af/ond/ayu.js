@@ -10,7 +10,7 @@ ayuda({R:{Arco:'reg',Extremo:'reg'},AP:{
  pc:{n:'Ordenador',p:[LPB,PSC],d:'Muestra en directo el sonido y su espectro. En él se lee la frecuencia de cada diapasón y se miden los batidos. Toca la pantalla para abrirla en grande.'},
  reg:{n:'Regla',p:[RGB],d:'Mide la longitud <i>L</i> de las barras del diapasón, de la que depende su frecuencia. Se lee en el fondo del arco y en el extremo de la barra, y <i>L</i> es la diferencia.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el grosor <i>b</i> de la barra en la dirección en la que vibra. Hace falta para obtener el módulo de Young a partir de las frecuencias. Tócalo para medir.'}},
-L:{...X,
+L:{...X,...ayCal({}),
  dA:{a:'dia',p:[DG[0].B],si:gr,t:'Diapasón A',d:'Da una frecuencia cercana a 440 Hz. Cuando suena a la vez que el B se producen los batidos que se estudian en esta parte. Tócalo para golpearlo.'},
  dB:{a:'dia',p:[DG[1].B],si:gr,t:'Diapasón B',d:'Es igual que el A, pero la pesa baja un poco su frecuencia. Esa pequeña diferencia es la que produce los batidos cuando suenan los dos a la vez. Tócalo para golpearlo.'},
  pes:{a:'dia',p:[PEB],si:gr,n:1,t:'Pesa',d:'Sirve para cambiar la frecuencia del diapasón B y, con ella, la de los batidos. Cuanto más arriba está, más baja la frecuencia. Arrástrala.'},

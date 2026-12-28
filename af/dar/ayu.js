@@ -9,7 +9,7 @@ ayuda({R:{h1:'re1',h2:'re1',Vaso:'vas',Cronómetro:'cro'},AP:{
  cro:{n:'Cronómetro',p:[STW.B],d:'Mide el tiempo <i>t</i> durante el que cae agua en el vaso, para calcular el caudal. Conviene que sea largo, para que el error al pulsar, de una o dos décimas de segundo, influya poco.'},
  cal:{n:'Calibre',p:[CAL],d:'Mide el diámetro interior <i>D</i> de la tubería, necesario para calcular la velocidad del agua, el número de Reynolds y el factor de fricción. Tócalo para medir.'},
  reg:{n:'Regla',p:[RGL],d:'Mide la distancia <i>L</i> entre el primer tubo vertical y el último, que es la longitud de tubería en la que se produce la pérdida de carga medida. Tócala para medir.'}},
-L:{...X,
+L:{...X,...ayCal({}),
  dec:{a:'dep',sol:true,z:AYT.cinta(TX,RO,YA,.450,.0082),t:'Cinta graduada',d:'Sirve para leer la altura <i>H</i> del agua en el depósito y repartir las medidas entre la más baja y la más alta. El cero está en el eje de la tubería.'},
  col:{a:'tue',sol:true,z:COL.map(q=>zCil('y',YA+.0060,YA+.0055+HC,.0043,q.x,0,SC)),t:'Tubos verticales',d:'Indican la presión en seis puntos de la tubería: cuanto mayor es, más alto sube el agua. La diferencia entre el primero y el último, <i>h</i><sub>1</sub> − <i>h</i><sub>2</sub>, es la pérdida de carga con la que se calcula <i>f</i>.'},
  re1:{a:'tue',p:[TBA],z:[X1-.0162,X6+.0162].map(x=>zCaja(x-.0116,x+.0116,-.018,.450,.0001,.0060,TBA.g)),t:'Escalas',d:'Sirven para leer las alturas <i>h</i><sub>1</sub> y <i>h</i><sub>2</sub> del agua en el primer tubo y en el último, de las que sale la pérdida de carga. Se lee el punto más bajo de la superficie del agua.'},
