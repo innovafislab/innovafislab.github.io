@@ -7,7 +7,7 @@ ayF12(AP,L,SRC,{ap:{n:'Fuente de alimentación',p:[SRC.g,QSP.g,QS2.g,QS3.g],d:'C
  bo:{t:'Salida de continua',d:'Del borne rojo sale la corriente de carga, hacia el contacto <strong>a</strong> del conmutador. Al azul vuelve; en la descarga, ese borne solo sirve de unión entre los dos cables azules, y la fuente no interviene.'},
  ac:{t:'Tomas de alterna',d:'En la práctica no se usan. Con una tensión alterna, el condensador se cargaría y se descargaría sin parar, y no se vería la curva.'}});
 /* ----- conmutador y resistencias ----- */
-AP.sw={n:'Conmutador',p:[SWB.g,QSA.g,QSB.g,QLC.g],v:()=>S.sw?'en b, descarga':'en a, carga',d:'Decide si el condensador se carga o se descarga. En <strong>a</strong>, la fuente está en el circuito y lo carga. En <strong>b</strong>, la fuente queda fuera, y el condensador se descarga por las mismas resistencias.'};
+AP.sw={n:'Conmutador',p:[SWB.g,QSA.g,QSB.g,QLC.g],v:()=>S.sw?'en b, descarga':'en a, carga',d:'Elige si el condensador se carga o se descarga. En <strong>a</strong>, la fuente está en el circuito y lo carga. En <strong>b</strong>, la fuente queda fuera, y el condensador se descarga por las mismas resistencias.'};
 AP.cr={n:'Resistencias',p:[CRB.g,QLI.g],v:()=>R+' = '+S.n+' MΩ',d:'Limitan la corriente con la que se carga y se descarga el condensador. Son de 1 MΩ, un valor muy grande, para que la carga dure bastantes segundos y dé tiempo a anotar '+I+'.'};
 L.plt={a:'cr',p:['plt'],t:'Clavija que elige '+R,d:'Decide cuántas resistencias recorre la corriente: una, dos, tres o las cuatro, en serie. En la parte 1 se usan las cuatro; en la 2 se va cambiando, para ver cómo influye '+R+'; en la 3 se usan dos.'};
 /* ----- condensadores ----- */
