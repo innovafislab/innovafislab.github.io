@@ -236,74 +236,54 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Estudiar cómo se carga un condensador a través de una resistencia y medir la constante de tiempo <i>τ</i> del circuito, que dice lo rápido que se carga. Se mide de dos formas: con el tiempo que tarda en completar el 63,2&nbsp;% de la carga y con el ajuste de toda la curva.</p>
+<p>Medir la constante de tiempo <i>τ</i> con la que se carga un condensador a través de una resistencia.</p>
 <h2>Fundamento</h2>
-<p>Una resistencia <i>R</i> y un condensador <i>C</i> en serie se conectan a una tensión <i>V</i><sub>0</sub>. Al principio el condensador está descargado y toda la tensión cae en la resistencia. A medida que el condensador se carga, pasa cada vez menos corriente:</p>
-<div class="eq" data-tex="i=\dfrac{V_0}{R}\,e^{-t/RC}" aria-label="i igual a V sub cero partido por R, por e elevado a menos t partido por R C"><i>i</i> = (<i>V</i><sub>0</sub>/<i>R</i>) e<sup>−<i>t</i>/<i>RC</i></sup></div>
-<p>La tensión en la resistencia, <i>V</i><sub>R</sub> = <i>R&thinsp;i</i>, baja hasta cero, y la del condensador sube hasta <i>V</i><sub>0</sub>:</p>
-<div class="eq" data-tex="V_R=V_0\,e^{-t/RC}" aria-label="V sub R igual a V sub cero por e elevado a menos t partido por R C"><i>V</i><sub>R</sub> = <i>V</i><sub>0</sub> e<sup>−<i>t</i>/<i>RC</i></sup></div>
+<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la del condensador crece hasta igualarla:</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C igual a V sub cero por uno menos e elevado a menos t partido por R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>El producto</p>
-<div class="eq" data-tex="\tau=RC" aria-label="tau igual a R C"><i>τ</i> = <i>RC</i></div>
-<p>es la constante de tiempo: en <i>t</i> = <i>τ</i> el condensador ha completado el 63,2&nbsp;% de la carga.</p>
-<p>Para verlo en el osciloscopio, la carga se tiene que repetir muchas veces por segundo. Por eso se usa una onda cuadrada, que cambia de signo cada medio periodo: el condensador no empieza en cero, sino en una tensión inicial <i>V</i><sub>i</sub>, y acaba en la final, <i>V</i><sub>f</sub>. La tensión <i>V</i><sub>0</sub> de las ecuaciones es entonces la diferencia</p>
-<div class="eq" data-tex="\Delta V=V_{\mathrm f}-V_{\mathrm i}" aria-label="incremento de V igual a V final menos V inicial">Δ<i>V</i> = <i>V</i><sub>f</sub> − <i>V</i><sub>i</sub></div>
-<p>y lo que le falta al condensador para terminar de cargarse es</p>
+<p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo: en <i>t</i>&nbsp;=&nbsp;<i>τ</i> se ha completado el 63,2&nbsp;% de la carga. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final menos V sub C igual a incremento de V por e elevado a menos t partido por tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
+<p>donde Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
 <h2>Qué hacer</h2>
-<p>El montaje está hecho y encendido. Su esquema está en la hoja de la mesa, y el botón «Esquema» la acerca. El generador da una onda cuadrada de 50&nbsp;Hz y 1&nbsp;V de amplitud, que en su pantalla son 2&nbsp;Vpp, de pico a pico. En la placa de inserción están en serie la resistencia, de 1&nbsp;kΩ, y el condensador, de 1&nbsp;µF: la pinza roja lleva la tensión a la resistencia y la negra cierra el circuito en el condensador. Los agujeros de una misma columna están unidos por dentro, así que las pinzas y las sondas se enganchan en hilos cortos metidos en esas columnas.</p>
-<p><b>Las sondas.</b> La de aro amarillo lleva la tensión del generador al canal&nbsp;1 (CH1) y la de aro azul, la del condensador al canal&nbsp;2 (CH2). Las pinzas pequeñas son la masa de cada sonda, y van al mismo punto que la pinza negra.</p>
-<p><b>La imagen.</b> Con «Tiempo», «CH1» y «CH2» se cambian la escala y la posición. Haz que la subida de <i>V</i><sub>C</sub> ocupe la mayor parte posible de la pantalla. «Parar» la deja fija para leerla con calma, y «Autoajuste» sirve para volver a empezar si se pierde la señal.</p>
-<p><b>Parte 1: curva de carga.</b> Los cursores están en modo seguimiento: cada uno marca el punto de la curva por el que pasa. Pon el <i>a</i> donde empieza la subida y mueve el <i>b</i> por la curva, con «Cursores» o arrastrándolo en la pantalla ampliada. El tiempo <i>Tb</i> se cuenta desde que la onda cuadrada sube. Anota <i>t</i> y <i>V</i><sub>C</sub> en nueve puntos, más juntos al principio, donde la curva cambia deprisa. Anota también <i>V</i><sub>i</sub> y <i>V</i><sub>f</sub>, la tensión cuando la curva ya es horizontal.</p>
-<p class="lemo">Haz lo mismo con la descarga, la bajada que viene después, contando el tiempo desde que la onda cuadrada baja: es Δ<i>T</i>, con el cursor <i>a</i> en ese punto.</p>
-<p><b>Parte 2: método del 63,2&nbsp;%.</b> Calcula la tensión que corresponde al 63,2&nbsp;% de la subida, lleva hasta ella el cursor <i>b</i> y lee el tiempo: es <i>τ</i>.</p>
-<p><b>Tensión en la resistencia.</b> «Medir <i>V</i><sub>R</sub>» cambia de sitio la resistencia y el condensador, sin tocar nada más. Hace falta porque el generador y el osciloscopio tienen la masa en común, y el canal&nbsp;2 solo puede medir el componente que está unido a ella. La corriente no cambia. Dibuja la curva y compárala con la ecuación.</p>
-<p><b>Resultado.</b> Representa ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) frente a <i>t</i> y ajusta la recta ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) = <i>a&nbsp;t</i> + <i>b</i> por mínimos cuadrados. Compárala con la última ecuación y obtén <i>τ</i> con su error. Compara los dos valores de <i>τ</i> con el producto <i>RC</i>.</p>
+<p>El circuito está en la hoja de la mesa («Esquema»). El canal&nbsp;1 mide la tensión del generador y el canal&nbsp;2, la del condensador, <i>V</i><sub>C</sub>.</p>
+<p><b>Curva de carga.</b> Haz que la subida de <i>V</i><sub>C</sub> ocupe casi toda la pantalla, con «Tiempo» y «CH2». Recórrela con el cursor <i>b</i> («Cursores») y anota el tiempo, <i>Tb</i>, y <i>V</i><sub>C</sub> en nueve puntos, más juntos al principio. Anota también <i>V</i><sub>i</sub> y <i>V</i><sub>f</sub>.</p>
+<p class="lemo">Haz lo mismo con la descarga. El tiempo es Δ<i>T</i>, con el cursor <i>a</i> donde baja la onda cuadrada.</p>
+<p><b>Método del 63,2&nbsp;%.</b> Lleva el cursor <i>b</i> al 63,2&nbsp;% de la subida: el tiempo es <i>τ</i>.</p>
+<p><b>Ajuste.</b> Representa ln(<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub>) frente a <i>t</i>, ajusta una recta y obtén <i>τ</i> con su error. Compara los dos valores de <i>τ</i> con <i>RC</i>.</p>
+<p>«Medir <i>V</i><sub>R</sub>» intercambia los dos componentes, para ver la tensión en la resistencia.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>t</i> ± <i>ε</i> (ms)</th><th><i>V</i><sub>C</sub> ± <i>ε</i> (V)</th><th>ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<table><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>V</i><sub>C</sub> ± <i>ε</i> (V)</th><th>ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) ± <i>ε</i></th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>La resistencia lleva los anillos marrón, negro, rojo y dorado: <i>R</i> = 1000 ± 50&nbsp;Ω. El condensador lleva el código 105&nbsp;K, 10&nbsp;·&nbsp;10<sup>5</sup>&nbsp;pF con una tolerancia del 10&nbsp;%: <i>C</i> = 1,0 ± 0,1&nbsp;µF.</p>
-<p><i>t</i> se lee con el cursor, que avanza de punto en punto de la pantalla, y en cada cuadro hay 50: su error es la escala de tiempo dividida entre 50, 0,02&nbsp;ms con 1&nbsp;ms por cuadro.</p>
-<p><i>V</i><sub>C</sub> se lee donde el cursor corta la curva. El osciloscopio reparte cada cuadro en 25 escalones, así que su error es la escala de voltios dividida entre 25, 0,02&nbsp;V con 500&nbsp;mV por cuadro. Cuando la curva ya casi no sube, ese error pesa mucho en el logaritmo: no uses para el ajuste los puntos en los que <i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> sea menor que unas cinco veces él.</p>
+<p><i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;50&nbsp;Ω y <i>C</i>&nbsp;=&nbsp;1,0&nbsp;±&nbsp;0,1&nbsp;µF.</p>
+<p>El error de <i>t</i> es la escala horizontal entre 50, y el de <i>V</i><sub>C</sub>, la vertical entre 25. No uses en el ajuste los puntos en los que <i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub> sea menor que unas cinco veces ese error.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; doble clic sobre un aparato (donde no haya botones ni mandos) para verlo de cerca. Todas las teclas y las ruedas del osciloscopio y del generador funcionan como en los de verdad, también las que la práctica no usa; las ruedas se giran arrastrándolas alrededor de su centro. Doble clic en la pantalla ampliada la hace más grande. El altavoz quita o pone el sonido. El botón naranja enseña la corriente y la carga del condensador a cámara lenta, y en la pantalla, el punto que se está dibujando.</p>
-<p>Con «Mostrar ayuda», pon el ratón sobre un aparato o una de sus piezas (en el móvil, tócala) y un recuadro dice qué papel tiene en la práctica. De cerca se distinguen más, por ejemplo cada columna de la placa.</p>
-<p class="note">Gemelo de la práctica: el generador tiene 50&nbsp;Ω de resistencia de salida, y por eso el canal&nbsp;1 no sube de golpe del todo. Los valores reales de <i>R</i> y de <i>C</i> cambian de un montaje a otro, dentro de su tolerancia · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>Si pierdes la señal, «Autoajuste» la recupera.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To study how a capacitor charges through a resistor and to measure the time constant <i>τ</i> of the circuit, which tells how fast it charges. It is measured in two ways: with the time it takes to complete 63.2&nbsp;% of the charge and with a fit of the whole curve.</p>
+<p>To measure the time constant <i>τ</i> with which a capacitor charges through a resistor.</p>
 <h2>Theory</h2>
-<p>A resistor <i>R</i> and a capacitor <i>C</i> in series are connected to a voltage <i>V</i><sub>0</sub>. At first the capacitor is discharged and all the voltage drops across the resistor. As the capacitor charges, less and less current flows:</p>
-<div class="eq" data-tex="i=\dfrac{V_0}{R}\,e^{-t/RC}" aria-label="i equals V sub zero over R, times e to the minus t over R C"><i>i</i> = (<i>V</i><sub>0</sub>/<i>R</i>) e<sup>−<i>t</i>/<i>RC</i></sup></div>
-<p>The voltage across the resistor, <i>V</i><sub>R</sub> = <i>R&thinsp;i</i>, falls to zero, and that across the capacitor rises to <i>V</i><sub>0</sub>:</p>
-<div class="eq" data-tex="V_R=V_0\,e^{-t/RC}" aria-label="V sub R equals V sub zero times e to the minus t over R C"><i>V</i><sub>R</sub> = <i>V</i><sub>0</sub> e<sup>−<i>t</i>/<i>RC</i></sup></div>
+<p>When a resistor <i>R</i> and a capacitor <i>C</i> in series are connected to a voltage <i>V</i><sub>0</sub>, that of the capacitor grows until it equals it:</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C equals V sub zero times one minus e to the minus t over R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>The product</p>
-<div class="eq" data-tex="\tau=RC" aria-label="tau equals R C"><i>τ</i> = <i>RC</i></div>
-<p>is the time constant: at <i>t</i> = <i>τ</i> the capacitor has completed 63.2&nbsp;% of the charge.</p>
-<p>To see it on the oscilloscope, the charging has to be repeated many times per second. That is why a square wave is used, which changes sign every half period: the capacitor does not start at zero, but at an initial voltage <i>V</i><sub>i</sub>, and ends at the final one, <i>V</i><sub>f</sub>. The voltage <i>V</i><sub>0</sub> in the equations is then the difference</p>
-<div class="eq" data-tex="\Delta V=V_{\mathrm f}-V_{\mathrm i}" aria-label="delta V equals V final minus V initial">Δ<i>V</i> = <i>V</i><sub>f</sub> − <i>V</i><sub>i</sub></div>
-<p>and what the capacitor still lacks to finish charging is</p>
+<p>The product <i>τ</i>&nbsp;=&nbsp;<i>RC</i> is the time constant: at <i>t</i>&nbsp;=&nbsp;<i>τ</i>, 63.2&nbsp;% of the charge has been completed. On the oscilloscope, the charge goes from an initial voltage <i>V</i><sub>i</sub> to a final one <i>V</i><sub>f</sub>, and what is left to finish is</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final minus V sub C equals delta V times e to the minus t over tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
+<p>where Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
 <h2>What to do</h2>
-<p>The circuit is ready and switched on. Its diagram is on the sheet on the table, and the «Diagram» button brings it closer. The generator gives a square wave of 50&nbsp;Hz and 1&nbsp;V amplitude, which its screen shows as 2&nbsp;Vpp, peak to peak. On the breadboard, the 1&nbsp;kΩ resistor and the 1&nbsp;µF capacitor are in series: the red clip takes the voltage to the resistor and the black one closes the circuit at the capacitor. The holes of one column are joined inside, so the clips and the probes are hooked onto short wires pushed into those columns.</p>
-<p><b>The probes.</b> The one with the yellow ring takes the generator voltage to channel&nbsp;1 (CH1) and the one with the blue ring, the capacitor voltage to channel&nbsp;2 (CH2). The small clips are the ground of each probe, and they go to the same point as the black clip.</p>
-<p><b>The image.</b> «Time», «CH1» and «CH2» change the scale and the position. Make the rise of <i>V</i><sub>C</sub> fill as much of the screen as possible. «Freeze» holds it still, to read it calmly, and «Autoset» is there to start again if the signal is lost.</p>
-<p><b>Part 1: charging curve.</b> The cursors are in tracking mode: each one marks the point of the curve it passes through. Put <i>a</i> where the rise begins and move <i>b</i> along the curve, with «Cursors» or by dragging it on the enlarged screen. The time <i>Tb</i> is counted from the moment the square wave rises. Write down <i>t</i> and <i>V</i><sub>C</sub> at nine points, closer together at the beginning, where the curve changes quickly. Also write down <i>V</i><sub>i</sub> and <i>V</i><sub>f</sub>, the voltage when the curve is already flat.</p>
-<p class="lemo">Do the same with the discharge, the fall that comes next, counting the time from the moment the square wave falls: it is Δ<i>T</i>, with cursor <i>a</i> at that point.</p>
-<p><b>Part 2: 63.2&nbsp;% method.</b> Work out the voltage that corresponds to 63.2&nbsp;% of the rise, take cursor <i>b</i> to it and read the time: it is <i>τ</i>.</p>
-<p><b>Voltage across the resistor.</b> «Measure <i>V</i><sub>R</sub>» swaps the resistor and the capacitor, without touching anything else. It is needed because the generator and the oscilloscope share the same ground, and channel&nbsp;2 can only measure the component that is joined to it. The current does not change. Draw the curve and compare it with the equation.</p>
-<p><b>Result.</b> Plot ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) against <i>t</i> and fit the line ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) = <i>a&nbsp;t</i> + <i>b</i> by least squares. Compare it with the last equation and obtain <i>τ</i> with its error. Compare the two values of <i>τ</i> with the product <i>RC</i>.</p>
-<h2>Table <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>t</i> ± <i>ε</i> (ms)</th><th><i>V</i><sub>C</sub> ± <i>ε</i> (V)</th><th>ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>)</th></tr><tr><td>0</td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
+<p>The circuit is on the sheet on the table (“Diagram”). Channel&nbsp;1 measures the voltage of the generator and channel&nbsp;2 that of the capacitor, <i>V</i><sub>C</sub>.</p>
+<p><b>Charging curve.</b> Make the rise of <i>V</i><sub>C</sub> fill almost the whole screen, with “Time” and “CH2”. Follow it with cursor <i>b</i> (“Cursors”) and write down the time, <i>Tb</i>, and <i>V</i><sub>C</sub> at nine points, closer together at the start. Write down <i>V</i><sub>i</sub> and <i>V</i><sub>f</sub> as well.</p>
+<p class="lemo">Do the same with the discharge. The time is Δ<i>T</i>, with cursor <i>a</i> where the square wave drops.</p>
+<p><b>63.2&nbsp;% method.</b> Take cursor <i>b</i> to 63.2&nbsp;% of the rise: the time is <i>τ</i>.</p>
+<p><b>Fit.</b> Plot ln(<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub>) against <i>t</i>, fit a straight line and obtain <i>τ</i> with its error. Compare the two values of <i>τ</i> with <i>RC</i>.</p>
+<p>“Measure <i>V</i><sub>R</sub>” swaps the two components, to see the voltage across the resistor.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>V</i><sub>C</sub> ± <i>ε</i> (V)</th><th>ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) ± <i>ε</i></th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>The resistor has brown, black, red and gold bands: <i>R</i> = 1000 ± 50&nbsp;Ω. The capacitor has the code 105&nbsp;K, 10&nbsp;·&nbsp;10<sup>5</sup>&nbsp;pF with a tolerance of 10&nbsp;%: <i>C</i> = 1.0 ± 0.1&nbsp;µF.</p>
-<p><i>t</i> is read with the cursor, which moves from dot to dot of the screen, and there are 50 in each square: its error is the time scale divided by 50, 0.02&nbsp;ms with 1&nbsp;ms per square.</p>
-<p><i>V</i><sub>C</sub> is read where the cursor cuts the curve. The oscilloscope divides each square into 25 steps, so its error is the voltage scale divided by 25, 0.02&nbsp;V with 500&nbsp;mV per square. When the curve hardly rises any more, that error weighs a lot in the logarithm: do not use for the fit the points where <i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> is less than about five times that error.</p>
+<p><i>R</i>&nbsp;=&nbsp;1000&nbsp;±&nbsp;50&nbsp;Ω and <i>C</i>&nbsp;=&nbsp;1.0&nbsp;±&nbsp;0.1&nbsp;µF.</p>
+<p>The error of <i>t</i> is the horizontal scale divided by 50, and that of <i>V</i><sub>C</sub>, the vertical one divided by 25. In the fit, do not use the points where <i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub> is less than about five times that error.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; double-click an instrument (away from buttons and knobs) to see it close up. All the keys and knobs of the oscilloscope and of the generator work like the real ones, also those the experiment does not use; the knobs are turned by dragging them around their centre. Double-clicking the enlarged screen makes it bigger. The loudspeaker turns the sound on or off. The orange button shows the current and the charge of the capacitor in slow motion and, on the screen, the point that is being drawn.</p>
-<p>With «Show help», point at an instrument or at one of its parts (on a phone, tap it) and a box says what it is for in the experiment. Close up, more of them can be told apart, for example each column of the breadboard.</p>
-<p class="note">Twin of the experiment: the generator has an output resistance of 50&nbsp;Ω, and that is why channel&nbsp;1 does not rise all at once. The real values of <i>R</i> and <i>C</i> change from one setup to another, within their tolerance · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>If you lose the signal, “Autoset” brings it back.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
