@@ -68,7 +68,7 @@ const XVU=-.537;function cables(){PUE.updateMatrixWorld(true);LPU.forEach((L,i)=
 const HMT=hiloN(),HL1=hiloL(MO,HMT,HRN),HL2=hiloL(MO,HMT,HRN),HL3=hiloL(MO,HMT,HRN),HL4=hiloL(MO,HMT,HRN),HL5=hiloL(MO,HMT,HRN),RGA_=mm(PLN.r)+HRN,HAR=(()=>{const B=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({length:15},(_,i)=>{const a=i/14*92*DEG;return V3(RGA_*Math.cos(a),RGA_*Math.sin(a),0)})),24,HRN,8,false),HMT);B.position.copy(RUE.g.position);MO.add(B);return B})(),HLZ=new CabV(HMT,HRN,288,6),HLF=new CabV(HMT,HRN,180,6);
 const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD.done();
 /* ================= el calibre, en la mesa ================= */
-CAL_T.position.set(X0M+.560,.0004,.205);CAL_T.rotation.set(-Math.PI/2,0,.10);
+CAL_T.position.set(X0M+.560,.0004,.178);CAL_T.rotation.set(-Math.PI/2,0,.10);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,HLF.B.g,...LPU.map(o=>o.c.B.g));
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
