@@ -89,8 +89,8 @@ FOCO.at=()=>V3(XIM,ZYA,0);FOCO.rs=.0035;FOCO.luz(.42,.72,.84);LAM.luz.color.setR
 /* ================= lo que se oye ================= */
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),vol:()=>V3(XIM,.162,.12),ord:()=>PSO.w(ORD.g,0,.25,0),pcb:()=>PSO.w(ORD.bot.pcb.g),mob:()=>PSO.w(ORD.bot.mob.g),pol:()=>S.pol?V3(XPO,ZYA,0):V3(LY().pot[0],0,LY().pot[1])};
 // el husillo del imán y el aro del polarizador van engrasados: apenas un soplo
-SON.capa('hus',{f:[['lowpass',1500]],g:.025,p:()=>PSO.vol()});SON.capa('pal',{f:[['lowpass',2200]],g:.028,p:()=>PSO.pol()});
-SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.7)),.85+.35*Math.min(1,D.v/.6),.09);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.7)),.9+.3*Math.min(1,D.va/30),.08)});
+SON.capa('hus',{f:[['lowpass',480],['lowpass',700]],g:.010,p:()=>PSO.vol()});SON.capa('pal',{f:[['lowpass',520],['lowpass',800]],g:.011,p:()=>PSO.pol()}); // un soplo grave y muy tenue, sin nada por encima de 1 kHz, que suena a roce (el profesor, 28 dic 2026, 16:09: «parece que roza algo con algo, no es así, es un ruido mucho más sutil»)
+SON.cada(dt=>{D.v*=Math.exp(-dt/.07);SON.pon('hus',Math.min(1,Math.pow(D.v/.30,.7)),.9+.2*Math.min(1,D.v/.6),.16);D.va*=Math.exp(-dt/.07);SON.pon('pal',Math.min(1,Math.pow(D.va/14,.7)),.9+.2*Math.min(1,D.va/30),.14)});
 // el polarizador, al ponerlo o quitarlo: el vástago entra o sale de su columna, el tornillo aprieta y el disco se posa en la madera
 const sVas=(s=.16,k=1)=>SON.roce({f:1400,v:.022*k,a:.03,s,d:.09,p:V3(XPO,ZYA-.07,0)}),sTope=(k=1)=>SON.metal(V3(XPO,ZYA-.07,0),.36*k,1.05),sMesa=(k=1)=>SON.madera(V3(LY().pot[0],0,LY().pot[1]),.62*k,.82);
 function sPol(on){if(on){sMesa(.5);sVas();setTimeout(sTope,170)}else{sVas();setTimeout(sMesa,300)}}
