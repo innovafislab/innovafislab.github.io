@@ -1,7 +1,7 @@
 {
 //@@FILE cua_dib.js
 // El dibujo de la guía (af/esq/tfe_gas.py): z, lo caliente que está el aire, de 0 a 1; las moléculas van más deprisa y la presión, con ella
-DIBG('.gas',(s,P)=>{const E=DE(P),X0=53,X1=123,Y0=88,Y1=137,X=228,Y=124,mo=[...E.mo.children].map((e,i)=>({e,x:X0+(X1-X0)*((i*.7549+.1)%1),y:Y0+(Y1-Y0)*((i*.5698+.2)%1),a:i*2.4+.3}));return {T:[5.4,6],ini:[1,3],pinta(k,q,dt){
+DIBG('.gas',(s,P)=>{const E=DE(P),X0=53,X1=123,Y0=88,Y1=137,X=228,Y=124,mo=[...E.mo.children].map((e,i)=>({e,x:X0+(X1-X0)*((i*.7549+.1)%1),y:Y0+(Y1-Y0)*((i*.5698+.2)%1),a:i*2.4+.3}));return {T:[5.4,6],ini:[0,.6],pinta(k,q,dt){
  const t=k?5.4+q:q-.6,b=k===0&&q<.6&&dt?.6*(1-DSU(q/.6)):0,z=t<1?b:t<3.8?(t-1)/2.8:.62+.38*Math.exp(-(t-3.8)/2.2),v=24+46*z,on=t>1&&t<3.8;
  for(const o of mo){let vx=Math.cos(o.a),vy=Math.sin(o.a);o.x+=dt*v*vx;o.y+=dt*v*vy;if(o.x<X0||o.x>X1){vx=-vx;o.x=DCL(o.x,X0,X1)}if(o.y<Y0||o.y>Y1){vy=-vy;o.y=DCL(o.y,Y0,Y1)}o.a=Math.atan2(vy,vx);DX(o.e,o.x,o.y)}
  E.fi.setAttribute('stroke-opacity',on?1:.4);E.fi.setAttribute('stroke-width',on?2.8:2);DX(E.ag,166,76,-60+105*z);

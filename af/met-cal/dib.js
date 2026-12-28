@@ -1,7 +1,7 @@
 {
 //@@FILE cua_dib.js
 // El dibujo de la guía (af/esq/met_cal.py): f, la parte del hielo que ya se ha fundido; u, lo que se ha calentado después el agua
-DIBG('.cal',(s,P)=>{const E=DE(P),X=158,Y=86,hi=[...E.hi.children],HI=[[24,80,12],[50,77,-16],[69,86,20],[35,96,-10]],mo=[...E.mo.children].map((e,i)=>{const c=i%4,r=i>>2;return {e,x:X-28.5+19*c,y:Y-28.5+19*r,u:((3-r)*2.2+c+((i*7)%5)*.5)/11.5,i}});let h=0;return {T:[6.2,6,6],ini:[1,3],pinta(k,q,dt){h+=dt;
+DIBG('.cal',(s,P)=>{const E=DE(P),X=158,Y=86,hi=[...E.hi.children],HI=[[24,80,12],[50,77,-16],[69,86,20],[35,96,-10]],mo=[...E.mo.children].map((e,i)=>{const c=i%4,r=i>>2;return {e,x:X-28.5+19*c,y:Y-28.5+19*r,u:((3-r)*2.2+c+((i*7)%5)*.5)/11.5,i}});let h=0;return {T:[6.2,6,6],ini:[0,.7],pinta(k,q,dt){h+=dt;
  const b=k===0&&dt&&q<.7?1-DSU(q/.7):0,f=k===0?Math.max(b,.42*DCL((q-.9)/5,0,1)):k===1?.42+.58*DCL(q/4.8,0,1):1,u=k===2?DCL((q-.3)/4.6,0,1):b;
  hi.forEach((e,i)=>{const g=Math.sqrt(DCL(1-(f*1.25-i*.08),0,1));e.setAttribute('transform',`translate(${HI[i][0]} ${HI[i][1]+(1-g)*6}) rotate(${HI[i][2]}) scale(${g.toFixed(2)})`);DV(e,g>.12?1:0)});E.te.setAttribute('d',`M87 122V${DF(98-40*u)}`);
  // las moléculas: las que ya están sueltas se mueven más, y más deprisa cuanto más caliente

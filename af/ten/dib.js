@@ -1,7 +1,7 @@
 {
 //@@FILE cua_dib.js
 // El dibujo de la guía (af/esq/flu_ten.py): el anillo sube, la película se estira y tira cada vez más, hasta que se rompe; en caliente se rompe antes. y, la altura del anillo; F, la fuerza, de 0 a 1
-DIBG('.ten',(s,P)=>{const E=DE(P),X=82,mo=[...E.mo.children].map((e,i)=>({e,x:217+26*(i%5),y:61+26*(i/5|0)}));let h=0;return {T:[5,5,4.6,6.4],ini:[1,4],pinta(k,q,dt){h+=dt;
+DIBG('.ten',(s,P)=>{const E=DE(P),X=82,mo=[...E.mo.children].map((e,i)=>({e,x:217+26*(i%5),y:61+26*(i/5|0)}));let h=0;return {T:[5,5,4.6,6.4],ini:[0,1],pinta(k,q,dt){h+=dt;
  // caliente: c. El anillo sube de y=110, tocando el agua, a 78
  const c=k===3?DTR(q,0,.6):k===0&&dt?1-DTR(q,0,.6):0,M=k===3?.7:1;let y,F,r=0;
  if(k===0){y=110;F=.05}else if(k===1){const u=DSU((q-.6)/3.4);y=110-26*u;F=.05+.8*u}else if(k===2){const u=DTR(q,.2,1.4);r=q>1.4?1:0;y=r?78-10*DAS(q-1.4,3,9):84-6*u;F=r?.05:.85+.15*u}else{const u=q<.7?0:DTR(q,.7,3.6);r=q>3.6?1:0;y=q<.7?DMZ(68,110,DSU(q/.7)):r?87-10*DAS(q-3.6,3,9):110-23*u;F=r||q<.7?.05:.05+.65*u}
