@@ -1599,6 +1599,16 @@ const calAqui=o=>{const n=o.P.length,C={on:false,u:Array(n).fill(0),P:o.P},QR=18
  if(HCAL){const R0=rz('El nonio del calibre, ampliado'),PN=mkPin('pinN','','El nonio del calibre, de cerca',{cls:'lect fix',draw(br){if(!C.on||cur().rg)return;const q=rectIn(R0,br);if(q.w<20)return;const r=nzRect(q.w,q.h,CALU.uSl.value);sinAug(()=>{CALU.uFr.value=1;drawOrtho(q,V3(mm(r.x),mm(r.y),.0032).applyMatrix4(CMV.matrixWorld),eje(CMV,2).negate(),eje(CMV,1),mm(r.sx),{near:.012,far:.0050,bg:CLARO});CALU.uFr.value=0})}});PN.el.append(fig('Nonio (0,05 mm)',R0))}
  if(o.P.some(q=>q.rg)){const E=[rz('Un extremo, junto a la regla, ampliado','r1'),rz('El otro extremo, junto a la regla, ampliado','r2')];F=E.map(e=>fig('',e));const PE=mkPin('pinE','','Los dos extremos, junto a la regla, de cerca',{cls:'lect fix',draw(br){const P=C.dentro()&&cur();if(!P||!P.rg)return;sinAug(()=>P.ex.forEach((x,i)=>{const q=rectIn(E[i],br);if(q.w<20)return;drawOrtho(q,x.c(),eje(P.rg.g,2).negate(),eje(P.rg.g,1),x.ancho,{near:x.near||.03,far:x.far||.012,bg:CLARO})}))}});PE.el.append(...F)}
  for(const I of IN)pon(I,pose(I.rest()));if(HCAL)calSet(QR);return C};
+/* ================= lo que se arrastra solo en una dirección ================= */
+// El profesor, 28 dic 2026: «quiero pinchar para rotar y […] estoy pinchando encima de la puerta fotoeléctrica y entonces directamente me recoge la cuerda […] para mover la puerta tiene que haber un movimiento claro vertical»; y de lo que cuelga: «el alumno de primeras no sabe dónde tiene que pinchar […] que la zona de pinchaje del dedo sea más amplia».
+// porGesto({v, h}): un grab (KEYS) que espera a ver hacia dónde va el gesto. v(h, e) coge la pieza si va de arriba abajo; h(h, e), si va de lado. Si nadie recoge ese gesto, gira la vista, como en cualquier otro sitio, y la pieza ni se entera. Se decide a los 9 puntos con el dedo y a los 5 con el ratón
+const porGesto=({v,h:l})=>(h,e)=>{const x=e.clientX,y=e.clientY,t=e.pointerType==='touch'?9:5;let d=null;return {move(q){if(d){d.move(q);return}const a=Math.abs(q.clientX-x),b=Math.abs(q.clientY-y);if(Math.hypot(a,b)<t)return;
+  const f=v&&b>(l?1:1.5)*a?v:l&&a>(v?1:1.5)*b?l:null;if(f){setRay(e);d=f(h,e);setRay(q);if(d){d.move(q);return}}
+  mode='orbit';down.d=null;down.x=q.clientX;down.y=q.clientY;touched=true},end(){if(d&&d.end)d.end()}}},
+// DED: lo que se separa del eje, para el dedo o para el ratón (m)
+DED=matchMedia('(pointer:coarse)').matches?.034:.018,
+// zonaG(par, k, lim, r): alrededor de lo que cuelga, un cilindro invisible en el eje vertical de par, para que se coja también sin acertarle justo. lim(): desde qué altura hasta cuál (en los ejes de par), o nada, si ahora no hay qué coger. Lo que hay dentro se toca igual que antes
+zonaG=(par,k,lim,r=DED)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,14,1),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true,vid:2*r};q.raycast=function(R,l){const v=lim();if(!v)return;q.scale.y=Math.max(1e-3,v[1]-v[0]);q.position.y=(v[0]+v[1])/2;q.updateMatrixWorld(true);THREE.Mesh.prototype.raycast.call(q,R,l)};par.add(q);return q};
 /* ================= superficies limpias y flechas (prácticas del Laboratorio de Física) ================= */
 // limpio(): los defectos de una superficie de verdad, con mesura. Con manchas de brillo, rayas y polvo, una pieza negra a contraluz parecía nevada o llena de grasa, y el aluminio, mármol. Aquí quedan el grano y un resto casi imperceptible. Se llama al final del montaje, antes de dibujar nada
 const limpio=()=>{for(const m of MATS){const o=m.userData.o||{},u=m.userData.u;if(!u||o.plane||/^(canto|mueble)$/.test(o.id||''))continue;const g=u.uGr.value,c=m.color,L=.2126*c.r+.7152*c.g+.0722*c.b,me=m.metalness>.5;
@@ -2533,9 +2543,11 @@ const VW={S:[-.18,.36],T:[-.24,.42],P:[-.16,.32]};
 function layout(){}
 // lo que cuelga se sube y se baja arrastrándolo
 const subir=h=>{if(D.tr||D.e!==S.e||D.d!==S.d)return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.h-p.y;return {move(){const q=planePt(n,h.point);if(q)setH(q.y+o)},end(){}}};
-const KEYS={arm:{grab:subir,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
-for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:h=>D.e===i?subir(h):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
-for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:h=>D.d===i?subir(h):null,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
+// se coge de cualquier sitio de lo que cuelga, o de su alrededor (gesto.js). Solo con un gesto de arriba abajo: de lado, gira la vista
+const SUB=porGesto({v:subir});zonaG(ARM,'arm',()=>D.tr||D.e!==S.e||D.d!==S.d?null:[D.z-D.h-rad(D.e)-.006,.022]);
+const KEYS={arm:{grab:SUB,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{grab:(h,e)=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.z,0))<DED?SUB(h,e):null,dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
+for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:(h,e)=>D.e===i?SUB(h,e):null,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
+for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:(h,e)=>D.d===i?SUB(h,e):null,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
 for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||[V3(.24,.03,.02),.36,.0,.62]}}
 tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
 const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B,CUE[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];

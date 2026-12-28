@@ -1898,6 +1898,16 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  // muelle: sus espiras se separan al estirarse, con el alambre siempre redondo
  const y0=-T-.0286,mg=G_MUEL(34,.0041,.00036),q=new Body(g);q.add(mg.g(y0,z0+.0180),MF.mue);q.done();const ms=q.casters[0];ms.frustumCulled=false;let ux=0;
  const O={g,sl,B,S,MB:q,E:Z,set(x){sl.position.y=-x;if(Math.abs(x-ux)>2e-6){ux=x;const a=ms.geometry.attributes.position;mg.pon(a.array,y0,z0+.0180-x);a.needsUpdate=true;q.deforma(ms)}}};return O}
+/* ================= lo que se arrastra solo en una dirección ================= */
+// El profesor, 28 dic 2026: «quiero pinchar para rotar y […] estoy pinchando encima de la puerta fotoeléctrica y entonces directamente me recoge la cuerda […] para mover la puerta tiene que haber un movimiento claro vertical»; y de lo que cuelga: «el alumno de primeras no sabe dónde tiene que pinchar […] que la zona de pinchaje del dedo sea más amplia».
+// porGesto({v, h}): un grab (KEYS) que espera a ver hacia dónde va el gesto. v(h, e) coge la pieza si va de arriba abajo; h(h, e), si va de lado. Si nadie recoge ese gesto, gira la vista, como en cualquier otro sitio, y la pieza ni se entera. Se decide a los 9 puntos con el dedo y a los 5 con el ratón
+const porGesto=({v,h:l})=>(h,e)=>{const x=e.clientX,y=e.clientY,t=e.pointerType==='touch'?9:5;let d=null;return {move(q){if(d){d.move(q);return}const a=Math.abs(q.clientX-x),b=Math.abs(q.clientY-y);if(Math.hypot(a,b)<t)return;
+  const f=v&&b>(l?1:1.5)*a?v:l&&a>(v?1:1.5)*b?l:null;if(f){setRay(e);d=f(h,e);setRay(q);if(d){d.move(q);return}}
+  mode='orbit';down.d=null;down.x=q.clientX;down.y=q.clientY;touched=true},end(){if(d&&d.end)d.end()}}},
+// DED: lo que se separa del eje, para el dedo o para el ratón (m)
+DED=matchMedia('(pointer:coarse)').matches?.034:.018,
+// zonaG(par, k, lim, r): alrededor de lo que cuelga, un cilindro invisible en el eje vertical de par, para que se coja también sin acertarle justo. lim(): desde qué altura hasta cuál (en los ejes de par), o nada, si ahora no hay qué coger. Lo que hay dentro se toca igual que antes
+zonaG=(par,k,lim,r=DED)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,14,1),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true,vid:2*r};q.raycast=function(R,l){const v=lim();if(!v)return;q.scale.y=Math.max(1e-3,v[1]-v[0]);q.position.y=(v[0]+v[1])/2;q.updateMatrixWorld(true);THREE.Mesh.prototype.raycast.call(q,R,l)};par.add(q);return q};
 /* ================= recuadro en perspectiva ================= */
 // Como drawOrtho (motor/core.js), pero con una cámara de verdad: una segunda vista, de cerca, de una parte del montaje. ojo, tg: dónde está la cámara y a dónde mira; fov: su ángulo, en vertical (grados). Se amplía igual que los demás recuadros. o.antes, o.luego: lo que se enseña solo en esa vista
 const PCAM=new THREE.PerspectiveCamera(20,1,.03,8);
@@ -2989,14 +2999,16 @@ function layout(){const t=TALL;tiende(t?.066:.264,t?.168:.036,t?-.05:-.035);CAL_
 // la probeta con su portapesas pide mucha más altura que el vaso: en la primera parte la vista está más cerca. Al cambiar de parte se acerca o se aleja despacio, si nadie la ha movido
 const encuadra=()=>{if(touched||!DESK.ready)return;DESK.pts=null;DESK.res=null;const v=fitV0();flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 // a través del vidrio también se coge lo que cuelga
-const dentroV=r=>h=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.k<4?D.z:D.z+hPila(enP2())/2,0))<r?lleva(h):null;
-const KEYS={arm:{grab:lleva,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:lleva,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:h=>D.k<4?dentroV(.018)(h):null,dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:h=>D.k===4?dentroV(.022)(h):null,dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:h=>D.k===4?lleva(h):null,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
+// se coge de cualquier sitio de lo que cuelga, o de su alrededor (gesto.js), también a través del vidrio. Solo con un gesto de arriba abajo: de lado, gira la vista
+const LLE=porGesto({v:lleva}),dentroV=k=>(h,e)=>D.k===4===k&&!D.tr&&ray.ray.distanceToPoint(V3(0,D.k<4?D.z:D.z+hPila(enP2())/2,0))<DED?LLE(h,e):null;
+zonaG(ARM,'arm',()=>D.tr||D.de>0?null:[D.z-D.h-(D.k<4?rad(D.k)+.006:.004),.022]);
+const KEYS={arm:{grab:LLE,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},din:{grab:LLE,dbl:()=>[V3(0,D.h-DT.z-D.x*.6,0),.30,-.05,.06]},vas:{grab:dentroV(false),dbl:()=>[VA.g.position.clone().add(V3(0,.070,0)),.36,-.10,.22]},pro:{grab:dentroV(true),dbl:()=>[PR.g.position.clone().add(V3(0,.135,0)),.44,-.10,.14]},por:{grab:(h,e)=>D.k===4?LLE(h,e):null,dbl:()=>[POS.position.clone().add(V3(0,.045,0)),.30,-.10,.16]}};
 tag(HOJ.B,'hoj');
 // la hoja, a la derecha, detrás del paño; en el móvil de pie ahí la taparían los recuadros, y va delante, a la izquierda, más pequeña
 cabeH(HOJ,t=>t?[[-.212,.124,-.04,.62]]:[1.2,1.05,.9].flatMap(k=>Array.from({length:10},(_,i)=>[.57-i*.015,-.34,-.42,k])));
 KEYS.hoj={dbl:()=>HOJ.vista()};
-for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:h=>i===D.k?lleva(h):null,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
-for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
+for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(SUE[i],'e'+i);KEYS['e'+i]={grab:(h,e)=>i===D.k?LLE(h,e):null,des:1,tap(){if(!S.p)esfera(i)},dbl:()=>[ESF[i].g.position.clone(),.24,-.12,.42]}}
+for(let i=0;i<NP;i++){tag(PEW[i].B,'w'+i);KEYS['w'+i]={grab:(h,e)=>D.k===4&&D.a[i]>=1?LLE(h,e):null,des:1,tap(){if(S.p)setN(i<S.n?S.n-1:S.n+1)},dbl:()=>[PEW[i].g.position.clone(),.24,-.12,.42]}}
 tag(AR,'arm');tag(DIN.B,'din');tag(DIN.S,'din');tag(PB,'por');for(const h of HILA)tag(h.B,'arm');
 // el vidrio no se señala: unos cilindros invisibles hacen de vaso, de probeta y de tubo del dinamómetro
 for(const [par,r,h,y,k] of[[VA.g,VRI,VH,0,'vas'],[PR.g,PR.ro,PR.h,0,'pro'],[DIN.g,DT.R+.001,DT.L,-DT.T0-DT.L,'din']]){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,18,1).translate(0,y+h/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)}

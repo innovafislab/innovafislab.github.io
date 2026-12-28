@@ -2017,6 +2017,16 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  // muelle: sus espiras se separan al estirarse, con el alambre siempre redondo
  const y0=-T-.0286,mg=G_MUEL(34,.0041,.00036),q=new Body(g);q.add(mg.g(y0,z0+.0180),MF.mue);q.done();const ms=q.casters[0];ms.frustumCulled=false;let ux=0;
  const O={g,sl,B,S,MB:q,E:Z,set(x){sl.position.y=-x;if(Math.abs(x-ux)>2e-6){ux=x;const a=ms.geometry.attributes.position;mg.pon(a.array,y0,z0+.0180-x);a.needsUpdate=true;q.deforma(ms)}}};return O}
+/* ================= lo que se arrastra solo en una dirección ================= */
+// El profesor, 28 dic 2026: «quiero pinchar para rotar y […] estoy pinchando encima de la puerta fotoeléctrica y entonces directamente me recoge la cuerda […] para mover la puerta tiene que haber un movimiento claro vertical»; y de lo que cuelga: «el alumno de primeras no sabe dónde tiene que pinchar […] que la zona de pinchaje del dedo sea más amplia».
+// porGesto({v, h}): un grab (KEYS) que espera a ver hacia dónde va el gesto. v(h, e) coge la pieza si va de arriba abajo; h(h, e), si va de lado. Si nadie recoge ese gesto, gira la vista, como en cualquier otro sitio, y la pieza ni se entera. Se decide a los 9 puntos con el dedo y a los 5 con el ratón
+const porGesto=({v,h:l})=>(h,e)=>{const x=e.clientX,y=e.clientY,t=e.pointerType==='touch'?9:5;let d=null;return {move(q){if(d){d.move(q);return}const a=Math.abs(q.clientX-x),b=Math.abs(q.clientY-y);if(Math.hypot(a,b)<t)return;
+  const f=v&&b>(l?1:1.5)*a?v:l&&a>(v?1:1.5)*b?l:null;if(f){setRay(e);d=f(h,e);setRay(q);if(d){d.move(q);return}}
+  mode='orbit';down.d=null;down.x=q.clientX;down.y=q.clientY;touched=true},end(){if(d&&d.end)d.end()}}},
+// DED: lo que se separa del eje, para el dedo o para el ratón (m)
+DED=matchMedia('(pointer:coarse)').matches?.034:.018,
+// zonaG(par, k, lim, r): alrededor de lo que cuelga, un cilindro invisible en el eje vertical de par, para que se coja también sin acertarle justo. lim(): desde qué altura hasta cuál (en los ejes de par), o nada, si ahora no hay qué coger. Lo que hay dentro se toca igual que antes
+zonaG=(par,k,lim,r=DED)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,14,1),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true,vid:2*r};q.raycast=function(R,l){const v=lim();if(!v)return;q.scale.y=Math.max(1e-3,v[1]-v[0]);q.position.y=(v[0]+v[1])/2;q.updateMatrixWorld(true);THREE.Mesh.prototype.raycast.call(q,R,l)};par.add(q);return q};
 /* ================= recuadro en perspectiva ================= */
 // Como drawOrtho (motor/core.js), pero con una cámara de verdad: una segunda vista, de cerca, de una parte del montaje. ojo, tg: dónde está la cámara y a dónde mira; fov: su ángulo, en vertical (grados). Se amplía igual que los demás recuadros. o.antes, o.luego: lo que se enseña solo en esa vista
 const PCAM=new THREE.PerspectiveCamera(20,1,.03,8);
@@ -3118,7 +3128,7 @@ const VW={S:[-.24,.23],T:[-.26,.25],P:[-.24,.19]};
 // el cronómetro, a la izquierda del aparato
 CRG.position.set(-.280,0,.045);CRG.rotation.y=.16;CRG.updateMatrixWorld(true);hilos();alim();
 function layout(){box.classList.toggle('alto',TALL);wSync()}
-const KEYS={pup:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0+q.y-y0)}}},dbl:()=>[PUP.localToWorld(V3(-.018,.012,.004)),.34,-.22,.16]},bol:{tap:soltar,des:1,dbl:()=>[BOL.getWorldPosition(V3()),.26,-.25,.30]},cro:{dbl:()=>[CRG.localToWorld(V3(0,.052,.030)),.44,CRG.rotation.y-.10,.42]},sen:{dbl:()=>[MO.localToWorld(V3(-.030,.046,0)),.32,-.30,.42]},reg:{dbl:()=>[MO.localToWorld(V3(0,Y0+D.s-.030,.016)),.34,-.02,.05]}};
+const KEYS={pup:{grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0+q.y-y0)}}}}),dbl:()=>[PUP.localToWorld(V3(-.018,.012,.004)),.34,-.22,.16]},bol:{tap:soltar,des:1,dbl:()=>[BOL.getWorldPosition(V3()),.26,-.25,.30]},cro:{dbl:()=>[CRG.localToWorld(V3(0,.052,.030)),.44,CRG.rotation.y-.10,.42]},sen:{dbl:()=>[MO.localToWorld(V3(-.030,.046,0)),.32,-.30,.42]},reg:{dbl:()=>[MO.localToWorld(V3(0,Y0+D.s-.030,.016)),.34,-.02,.05]}};
 tag(PB,'pup');tag(BB,'bol');tag(CRN.B,'cro');for(const [k,f] of[['mar',()=>{if(!S.r)soltar();else TEC.toca(CRN.T.mar)}],['par',paro],['cer',cero],['mea',()=>memo(-1)],['meb',()=>memo(1)],['fua',()=>func(-1)],['fub',()=>func(1)]]){tag(CRN.T[k].B,k);teclaV(k,f,'cro')}CRN.D.userData.k='cro';tag(SEN,'sen');tag(BAS,'reg');tag(HOJ.B,'hoj');
 // la hoja, a la derecha, en A3, porque esta mesa se ve de lejos; si la ventana es tan estrecha que ahí no cabe, más pequeña y más atrás
 cabeH(HOJ,t=>{const L=[],f=(z,k,a,b)=>{for(let x=a;x>b;x-=.015)L.push([x,z,-.32,k])};f(-.05,1.41,.52,.36);for(const k of[1.41,1.2,1])f(-.13,k,.52,.24);for(const k of[1,.8])f(-.45,k,.42,-.12);return L},{gr:MO,ev:[[-.104,0,-.095,.146,.065,.095],[-.03,0,-.03,.03,1.14,.03]]});
