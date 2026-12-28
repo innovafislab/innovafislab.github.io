@@ -43,8 +43,7 @@ El profesor, el 25 de diciembre de 2026, viendo la balanza de Calor latente y el
 
 - Lo primero, el papel de la cosa en esa práctica: qué se mide o se consigue con ella y para qué se usa ese dato, o qué le pasa ahí al gas, al hielo o al aire, qué proceso es y qué consecuencia tiene.
 - De qué está hecha o cómo es por dentro, al final, y solo si explica algo del experimento (el fieltro que aísla, el vidrio que no deja pasar el calor). De un aparato que podría ser otro (balanza, polímetro, cronómetro, fuente), nunca.
-- Un cronómetro, un calibre, una balanza o un polímetro llevan una sola explicación. Las teclas, juntas: cuál puede hacer falta y que las demás no se usan. Lo que no se toca en la práctica se dice de entrada.
-- Sin texto lo que se ve a simple vista: cables, mangueras, soportes, pilotos, interruptores, la mesa.
+- Sin texto lo que se ve a simple vista: cables, mangueras, soportes, la mesa. Los botones, mandos, pilotos, interruptores y bornes de un aparato, sí: todos, uno a uno (véase «Los mandos de los aparatos»).
 - Cada texto se entiende solo: los símbolos (*T*₁, Δ*p*) se nombran ahí mismo, y son los de la ficha. Tono universitario, sin comparaciones de andar por casa.
 - Prueba rápida: si el texto valdría igual en otra práctica, está sin hacer.
 - `d` puede ser una lista, con `i:()=>…`, que dice cuál toca (latón o aluminio, encendido o apagado, lo que enseña una pantalla); `t`, también. `v:()=>…` pone a la derecha un valor vivo; solo si no se lee ya en el aparato.
@@ -52,8 +51,25 @@ El profesor, el 25 de diciembre de 2026, viendo la balanza de Calor latente y el
 - Hasta unos 240 caracteres: el recuadro mide lo que el más largo. Frases cortas, sin guiones largos, sin listas, sin adelantar resultados ni decir cómo se saca la magnitud de la recta.
 - `pr:1` en un aparato: pasa por delante de lo que lo rodea, como `n:1` en una parte (un termómetro metido en un vaso).
 
+## Los mandos de los aparatos
+
+El profesor, el 28 de diciembre de 2026, a las 02:56: «sobre todo donde hay aparatos, ¿vale? Pues generadores, osciloscopios, lo que sea, no todos los botones se describen en la ayuda […]. Entonces el alumno, el que sea curioso, lo que sea, pues yo creo que deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es». Así que cada botón, tecla, mando, interruptor (también el de detrás), piloto y borne de un aparato tiene su propio texto, se use o no en la práctica.
+
+- Lo que se usa lo explica la práctica, con su papel en ella. Lo demás sale de los textos comunes, para que el mismo mando diga lo mismo en todos los bloques; si no se usa, el texto acaba en «En esta práctica no se usa.».
+- `common/ayu_gen.js`, detrás de `tfe_ayu.js` en `mods`: `AYG(clave, u)` da el título y el texto, en los dos idiomas (`u=0`, no se usa). Claves: `p.` polímetros, `f.` fuentes, `g.` generadores de aguja, `o.` osciloscopio digital, `d.` generador digital, `a.` osciloscopio analógico, `t.` teslámetro, `c.` cronómetro de mano, `h.` termómetro de precisión, `b.` balanza. `AYD(título, title, texto, text, u)`, para un texto suelto. `AYS`, la escala de un selector, función por función. `AYK('cr0')`, las mallas de una clave de `KEYS`, y `AYB(…)`, su caja agrandada, para `s`: un botón medio hundido se señala también en su rótulo.
+- `common/ayu_par.js`, detrás del anterior: los mismos textos en parejas (`AYP`), los tres bornes de detrás de la barrera de luz, la fuente universal, el rectificador, el amperímetro, el motor y el freno de `mec_ele.js`, y el generador y el vibrador de cuerdas.
+- Dónde está cada mando lo sabe el módulo de cada bloque: `cir_ayt.js` y `cir_ayo.js`, `emo_ayt.js`, `amp_ayt.js`, `cua_ayt.js`, `tfe_ayt.js`, `met_ayt.js`, `fis_ayu.js`, `mec_ayt.js`, `fai_ayt.js` y `flu_ayt.js`.
+- Una clave de `L` no puede llamarse como una de `AP`: la pisa, y ese aparato se queda sin texto sin que nada avise. `vivos.js` lo dice.
+- Estos nombres ya son globales en unas páginas o en otras: `AYT`, `AYX`, `AYG`, `AYD`, `AYK`, `AYB`, `AYS`, `AYP`, `AYPF`. Antes de poner otro, buscarlo en `af/`.
+
 ## Cómo se comprueba
 
 `node tfe-banco/ayuda.js <app> [1366x768 393x714…] [--foto carpeta] [--naranja] [--js "__app.setP(2)"]`, con la página montada en `webrepo/_<app>.html` y el servidor en el puerto 8790. Señala cada cosa con el ratón (o el dedo) y dice si sale la que toca, si no se alcanza, si el recuadro la tapa o se sale, y qué mallas del montaje quedan sin explicar. Con `--foto` deja una imagen de cada una, y `python3 tfe-banco/hojas.py carpeta 1366x768 salida 620 3 4` las junta en hojas para mirarlas.
+
+Los mandos, con la página publicada (o la que se va a publicar) en `webrepo/` y el mismo servidor:
+
+- `node tfe-banco/mandos.js salida <página> [aparato…]` hace una foto de frente de cada aparato con el aro de todo lo que se explica de él. Lo que queda sin aro no está explicado. Con `AZ=180`, por detrás.
+- `node tfe-banco/vivos.js <página>…` dice qué mandos que se pueden tocar no tienen texto propio, y qué claves se pisan. En Mecánica y en los textos con `tr` da avisos de más.
+- `node tfe-banco/textos.js <página>…` dice qué queda sin traducir y qué textos pasan de largo; con `OUT=archivo.json`, los guarda todos.
 
 Si algo no cabe aquí, se dice en `BLOQUES.md` y se añade; el archivo es de Termodinámica.
