@@ -23,7 +23,7 @@ body = '\n'.join([incluye(R(M/'css.html'), M), R(D/'css.html'),
  '<main><section class="left"><div class="card">',
  '<div class="sim3" id="v3" aria-label="'+cfg['aria']+'"><canvas id="cv"></canvas></div>',
  '<div class="ctls"><div class="ctl">'+btn+'</div><div class="ctl"><button class="vbtn" id="rstBtn" type="button" aria-label="Volver a la configuración inicial" title="Volver a la configuración inicial">↺</button></div></div>',
- '</div><div class="mctl" id="mctl"></div></section>', '<aside class="side card" id="side">', R(D/'guia.html'), '</aside></main>'])
+ '</div><div class="mctl" id="mctl"></div></section>', '<aside class="side card" id="side">', incluye(R(D/'guia.html'), D), '</aside></main>'])
 core = incluye(R(M/'core.js'), M); i = core.index('/* ================= sesión:'); comun = core[i:]
 js = incluye(R(D/'c.js'), D)
 js = cambia(js, '//@@COMUN sesion y mandos', comun+'\n'+incluye(R(M/'son.js'), M)+'\n'+incluye(R(D/'s.js'), D))

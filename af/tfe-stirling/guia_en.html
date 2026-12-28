@@ -1,21 +1,34 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+<div class="pp pp1">
+//@@FILE esq_p1_en.html
+<p>A burner heats one end of a tube, at temperature <i>T</i><sub>1</sub>, and the fins cool the other, at <i>T</i><sub>2</sub>. The air inside goes from one to the other, expands when it is hot and is compressed when it is cold. Since its pressure is higher when hot, in each turn it gives more work than it receives, and moves the flywheel.</p>
+<p>That difference, <i>W<sub>pV</sub></i>, is the area enclosed by the cycle in a diagram of pressure, <i>p</i>, and volume, <i>V</i>. The efficiency is the fraction of the heat of the burner that becomes work.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2_en.html
+<p>A burner heats one end of a tube, at temperature <i>T</i><sub>1</sub>, and the fins cool the other, at <i>T</i><sub>2</sub>. The air inside goes from one to the other, expands when it is hot and is compressed when it is cold. Since its pressure is higher when hot, in each turn it gives more work than it receives, and moves the flywheel.</p>
+<p>A brake that presses the axle with a torque <i>M</i> measures the useful work, <i>W<sub>m</sub></i>. It is less than that of the air, <i>W<sub>pV</sub></i>, because friction inside the engine takes a part of it, <i>W<sub>r</sub></i>.</p>
+</div>
+<!--/exp-->
 <h2>Aim</h2>
 <p class="pp pp1">To measure the work done by the air in each cycle of a Stirling engine without load, and the efficiency of the engine.</p>
 <p class="pp pp2">To measure the work delivered by a Stirling engine against a brake and the work lost to friction inside it.</p>
 <h2>Theory</h2>
-<p>The burner heats one end of the tube and the fins cool the other. The air goes from one to the other, expands and is compressed, and moves the piston and the flywheel. On the diagram of pressure <i>p</i> and volume <i>V</i>, the area enclosed by its cycle is the work it does in one turn:</p>
+<p>The work done by the air in one turn is the area of its cycle on the diagram of pressure, <i>p</i>, and volume, <i>V</i>, that is,</p>
 <div class="eq" data-tex="W_{pV}=\oint p\,\mathrm{d}V" aria-label="W sub p V equals the closed integral of p times the differential of V"><i>W<sub>pV</sub></i> = ∮ <i>p</i> d<i>V</i></div>
 <p class="pp pp1">The burner uses up a mass Δ<i>m</i> of ethanol in a time <i>t</i><sub>total</sub>. With the heat of combustion <i>h</i> and the engine at <i>n</i> turns per minute, the heat it receives in each cycle is</p>
 <div class="pp pp1"><div class="eq" data-tex="Q_H=\Delta m\,h\;\dfrac{60/n}{t_\mathrm{total}}" aria-label="Q sub H equals delta m times h, times 60 over n, over t total"><i>Q<sub>H</sub></i> = Δ<i>m</i> <i>h</i> (60/<i>n</i>)/<i>t</i><sub>total</sub></div></div>
 <p class="pp pp2">The brake grips the axle with a torque <i>M</i>, and in each turn the engine does against it a work</p>
 <div class="pp pp2"><div class="eq" data-tex="W_m=2\pi M" aria-label="W sub m equals 2 pi M"><i>W<sub>m</sub></i> = 2π<i>M</i></div></div>
-<p class="pp pp2">What is missing up to <i>W<sub>pV</sub></i> is lost inside the engine, and depends linearly on the turning speed <i>n</i>:</p>
+<p class="pp pp2">What is missing up to <i>W<sub>pV</sub></i> is lost inside the engine, and depends linearly on the turning speed, <i>n</i>, according to the equation</p>
 <div class="pp pp2"><div class="eq" data-tex="W_r=W_{pV}-W_m=k\,n+c" aria-label="W sub r equals W sub p V minus W sub m, equals k n plus c"><i>W<sub>r</sub></i> = <i>W<sub>pV</sub></i> − <i>W<sub>m</sub></i> = <i>k n</i> + <i>c</i></div></div>
 <h2>What to do</h2>
-<p class="pp pp1"><b>Before lighting.</b> Press “Calibrate”: the meter is set to zero, with the engine cold and the piston down. Write down the initial mass of the burner from the balance.</p>
-<p class="pp pp1"><b>Start.</b> Press “Light”: the burner catches fire, the stopwatch starts and the flame is placed under the tube. When <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> reaches about 20&nbsp;°C, press “Push” and wait for the turning speed <i>n</i> to settle (“×10” and “×30” speed up time).</p>
-<p class="pp pp1"><b>One measurement.</b> Write down from the meter <i>n</i> and the temperatures <i>T</i><sub>1</sub>, of the hot end, and <i>T</i><sub>2</sub>, of the cold one. Press “Save to USB”: a file with the signals of the oscilloscope is downloaded. Open it with the <a href="app-tfe-area-stirling.html">program for the area of the cycle</a>, which gives <i>W<sub>pV</sub></i>. Do it three times.</p>
-<p class="pp pp1"><b>At the end.</b> When the burner has been lit for at least half an hour, press “Put out”: the stopwatch stops at <i>t</i><sub>total</sub>. Press “Weigh” and write down the final mass.</p>
+<p class="pp pp1"><b>Before lighting.</b> Press “Calibrate”, which sets the meter to zero with the engine cold and the piston down. Write down the initial mass of the burner from the balance.</p>
+<p class="pp pp1"><b>Start.</b> Press “Light”. The burner catches fire, the stopwatch starts and the flame is placed under the tube. When <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> reaches about 20&nbsp;°C, press “Push” and wait for the turning speed <i>n</i> to settle (“×10” and “×30” speed up time).</p>
+<p class="pp pp1"><b>One measurement.</b> Write down from the meter <i>n</i> and the temperatures <i>T</i><sub>1</sub>, of the hot end, and <i>T</i><sub>2</sub>, of the cold one. Press “Save to USB”, and a file with the signals of the oscilloscope will be downloaded. Open it with the <a href="app-tfe-area-stirling.html">program for the area of the cycle</a>, which gives <i>W<sub>pV</sub></i>. Do it three times.</p>
+<p class="pp pp1"><b>At the end.</b> When the burner has been lit for at least half an hour, press “Put out”, and the stopwatch will stop at <i>t</i><sub>total</sub>. Press “Weigh” and write down the final mass.</p>
 <p class="pp pp1"><b>Result.</b> Work out the mean of <i>W<sub>pV</sub></i> with its error, the mass used up Δ<i>m</i>, <i>Q<sub>H</sub></i> and the efficiency of the engine. Compare it with that of an ideal engine working between <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub>.</p>
 <p class="pp pp2"><b>Start.</b> If the engine is stopped, press “Calibrate”, “Light” and, when <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> reaches about 20&nbsp;°C, “Push”. Wait for the turning speed <i>n</i> to settle (“×10” and “×30” speed up time).</p>
 <p class="pp pp2"><b>One measurement.</b> Choose the torque with “Brake”, wait for <i>n</i> to settle and write down <i>M</i>, <i>n</i> and the temperatures <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub>. Press “Save to USB” and open the file with the <a href="app-tfe-area-stirling.html">program for the area of the cycle</a>, which gives <i>W<sub>pV</sub></i>.</p>
@@ -29,7 +42,7 @@
 <h2>Data and errors</h2>
 <p>On the oscilloscope, 1&nbsp;V is 2.4&nbsp;cm³ of volume (CH1) and 329&nbsp;hPa of pressure (CH2).</p>
 <p class="pp pp1"><i>h</i>&nbsp;=&nbsp;30&nbsp;637&nbsp;kJ/kg. The error of each weighing is 0.1&nbsp;g, and that of <i>t</i><sub>total</sub>, 1&nbsp;s.</p>
-<p>The error of <i>n</i>, <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub> is one unit of the last digit: 1&nbsp;min<sup>−1</sup>, 1&nbsp;°C and 0.1&nbsp;°C.</p>
+<p>The error of <i>n</i>, <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub> is one unit of the last digit, that is, 1&nbsp;min<sup>−1</sup>, 1&nbsp;°C and 0.1&nbsp;°C.</p>
 <p class="pp pp2">The error of <i>M</i> is 0.5·10<sup>−3</sup>&nbsp;N·m, half a division of the scale.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>

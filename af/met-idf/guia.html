@@ -1,9 +1,15 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>Las lluvias muy intensas duran poco, y cuanto más dura un episodio, menor es su intensidad media, <i>I</i>. Una curva IDF resume las lluvias de muchos años en un lugar. Para cada duración, <i>t</i>, da la intensidad que se alcanza o se supera, de media, una vez cada <i>T</i> años, el periodo de retorno. Se usan para dimensionar presas, puentes o alcantarillas.</p>
+<p>Un pluviómetro recoge la lluvia y la mide con un balancín, que vuelca cada 0,2&nbsp;mm. Un milímetro es un litro por metro cuadrado.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Interpretar unas curvas de intensidad, duración y frecuencia de la lluvia (curvas IDF) y obtener los parámetros de una de ellas.</p>
 <h2>Fundamento</h2>
-<p>Una curva IDF da la intensidad media <i>I</i> de la lluvia más fuerte que cabe esperar una vez cada <i>T</i> años, el periodo de retorno, según lo que dure el episodio, <i>t</i>. Aquí se usa el modelo</p>
+<p>Para un periodo de retorno fijo, la intensidad media depende de la duración según el modelo</p>
 <div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I de t igual a a partido por t más b elevado a c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
-<p>con <i>b</i> conocido. Con <i>I</i> en mm/h y <i>t</i> en minutos, la lluvia acumulada, en mm, es</p>
+<p>donde <i>a</i>, <i>b</i> y <i>c</i> son los parámetros de la curva, con <i>b</i> conocido. Con <i>I</i> en mm/h y <i>t</i> en minutos, la lluvia acumulada, en mm, es</p>
 <div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P igual a I por t partido por sesenta"><i>P</i> = <i>It</i>/60</div>
 <p>Si <i>x</i>&nbsp;=&nbsp;ln(<i>t</i>&nbsp;+&nbsp;<i>b</i>) e <i>y</i>&nbsp;=&nbsp;ln&nbsp;<i>I</i>, los puntos se ajustan a la recta</p>
 <div class="eq" data-tex="y=mx+n" aria-label="y igual a m por x más n"><i>y</i> = <i>mx</i> + <i>n</i></div>

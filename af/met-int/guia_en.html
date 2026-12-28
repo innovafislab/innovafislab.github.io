@@ -1,8 +1,14 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>Two thermometers in the same bath should read the same. If one is always off towards the same side, it has a systematic error, which does not disappear even if the measurement is repeated. It is found by comparing it with a better one, and the straight line that relates the two readings, <i>T</i><sub>v</sub> and <i>T</i>, is used to correct it.</p>
+<p>The random error, on the other hand, makes the readings spread on both sides of a value, and it is reduced by averaging several of them.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To check a glass thermometer against a precision digital one, between 25 and 60&nbsp;°C, and to obtain the straight line that corrects its readings.</p>
 <h2>Theory</h2>
-<p>The scale error of a reading is half a division, if the instrument has marks, or one unit of the last digit, if it is digital. The random error comes from how much <i>n</i> readings scatter, that is, from their standard deviation <i>s</i>:</p>
+<p>The scale error of a reading is half a division, if the instrument has marks, or one unit of the last digit, if it is digital. The random error comes from how much <i>n</i> readings scatter, that is, from their standard deviation, <i>s</i>, according to the equations</p>
 <div class="eq" data-tex="s=\sqrt{\dfrac{\sum_i\left(x_i-\bar x\right)^2}{n-1}}" aria-label="s equals the square root of the sum of the squares of x sub i minus x mean, over n minus 1"><i>s</i> = [Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)²/(<i>n</i> − 1)]<sup>1/2</sup></div>
 <div class="eq" data-tex="\varepsilon_{\mathrm{random}}=\dfrac{3\,s}{\sqrt n}" aria-label="epsilon random equals 3 s over square root of n"><i>ε</i><sub>random</sub> = 3<i>s</i>/√<i>n</i></div>
 <p>The larger of the two is taken as the error. The systematic error, on the other hand, shifts all the readings to the same side and is found by comparing with a better instrument. If the glass thermometer reads <i>T</i><sub>v</sub> when the digital one reads <i>T</i>,</p>
@@ -17,7 +23,7 @@
 <table><tr><th>&nbsp;</th><th>Scale (°C)</th><th><i>s</i> (°C)</th><th>Random (°C)</th><th>Mean ± <i>ε</i> (°C)</th></tr><tr><td>Glass</td><td></td><td></td><td></td><td></td></tr><tr><td>Digital</td><td></td><td></td><td></td><td></td></tr></table>
 <table><tr><th>Knob (°C)</th><th><i>T</i> (°C)</th><th><i>ε<sub>T</sub></i> (°C)</th><th><i>T</i><sub>v</sub> (°C)</th><th><i>ε</i><sub>Tv</sub> (°C)</th><th><i>r</i> (°C)</th></tr><tr><td>25</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>60</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>T</i> is read on the digital thermometer, which resolves 0.01&nbsp;°C, and <i>T</i><sub>v</sub> on the glass one, which has one mark per degree: its scale error is 0.5&nbsp;°C.</p>
+<p><i>T</i> is read on the digital thermometer, which resolves 0.01&nbsp;°C, and <i>T</i><sub>v</sub> on the glass one, which has one mark per degree, so its scale error is 0.5&nbsp;°C.</p>
 <p>Round only at the end. First, the error, to one digit (to two if they form a number smaller than 25); then, the value, to the same decimal place.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>

@@ -1,20 +1,33 @@
+<!--exp-->
+<h2>El experimento</h2>
+<div class="pp pp1">
+//@@FILE esq_p1.html
+<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y las aletas enfrían el otro, a <i>T</i><sub>2</sub>. El aire del interior pasa de uno a otro, se expande cuando está caliente y se comprime cuando está frío. Como caliente tiene más presión, en cada vuelta da más trabajo del que recibe, y mueve el volante.</p>
+<p>Esa diferencia, <i>W<sub>pV</sub></i>, es el área que encierra el ciclo en un diagrama de presión, <i>p</i>, y volumen, <i>V</i>. El rendimiento es la fracción del calor del mechero que se convierte en trabajo.</p>
+</div>
+<div class="pp pp2">
+//@@FILE esq_p2.html
+<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y las aletas enfrían el otro, a <i>T</i><sub>2</sub>. El aire del interior pasa de uno a otro, se expande cuando está caliente y se comprime cuando está frío. Como caliente tiene más presión, en cada vuelta da más trabajo del que recibe, y mueve el volante.</p>
+<p>Un freno que aprieta el eje con un par <i>M</i> mide el trabajo útil, <i>W<sub>m</sub></i>. Es menor que el del aire, <i>W<sub>pV</sub></i>, porque el rozamiento dentro del motor se lleva una parte, <i>W<sub>r</sub></i>.</p>
+</div>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p class="pp pp1">Medir el trabajo que hace el aire en cada ciclo de un motor de Stirling sin carga, y el rendimiento del motor.</p>
 <p class="pp pp2">Medir el trabajo que entrega un motor de Stirling contra un freno y el que se pierde por rozamiento dentro de él.</p>
 <h2>Fundamento</h2>
-<p>El mechero calienta un extremo del tubo y las aletas enfrían el otro. El aire pasa de uno a otro, se expande y se comprime, y mueve el émbolo y el volante. En el diagrama de presión <i>p</i> y volumen <i>V</i>, el área que encierra su ciclo es el trabajo que hace en una vuelta:</p>
+<p>El trabajo que hace el aire en una vuelta es el área de su ciclo en el diagrama de presión, <i>p</i>, y volumen, <i>V</i>, es decir,</p>
 <div class="eq" data-tex="W_{pV}=\oint p\,\mathrm{d}V" aria-label="W sub p V igual a la integral cerrada de p por diferencial de V"><i>W<sub>pV</sub></i> = ∮ <i>p</i> d<i>V</i></div>
 <p class="pp pp1">El mechero gasta una masa Δ<i>m</i> de etanol en un tiempo <i>t</i><sub>total</sub>. Con el calor de combustión <i>h</i> y el motor a <i>n</i> vueltas por minuto, el calor que recibe en cada ciclo es</p>
 <div class="pp pp1"><div class="eq" data-tex="Q_H=\Delta m\,h\;\dfrac{60/n}{t_\mathrm{total}}" aria-label="Q sub H igual a incremento de m por h, por 60 entre n, partido por t total"><i>Q<sub>H</sub></i> = Δ<i>m</i> <i>h</i> (60/<i>n</i>)/<i>t</i><sub>total</sub></div></div>
 <p class="pp pp2">El freno aprieta el eje con un par <i>M</i>, y en cada vuelta el motor hace contra él un trabajo</p>
 <div class="pp pp2"><div class="eq" data-tex="W_m=2\pi M" aria-label="W sub m igual a 2 pi M"><i>W<sub>m</sub></i> = 2π<i>M</i></div></div>
-<p class="pp pp2">Lo que falta hasta <i>W<sub>pV</sub></i> se pierde dentro del motor, y depende linealmente del giro <i>n</i>:</p>
+<p class="pp pp2">Lo que falta hasta <i>W<sub>pV</sub></i> se pierde dentro del motor, y depende linealmente del giro, <i>n</i>, según la ecuación</p>
 <div class="pp pp2"><div class="eq" data-tex="W_r=W_{pV}-W_m=k\,n+c" aria-label="W sub r igual a W sub p V menos W sub m, igual a k n más c"><i>W<sub>r</sub></i> = <i>W<sub>pV</sub></i> − <i>W<sub>m</sub></i> = <i>k n</i> + <i>c</i></div></div>
 <h2>Qué hacer</h2>
-<p class="pp pp1"><b>Antes de encender.</b> Pulsa «Calibrar»: el medidor se pone a cero, con el motor frío y el émbolo abajo. Anota en la balanza la masa inicial del mechero.</p>
-<p class="pp pp1"><b>Arranque.</b> Pulsa «Encender»: el mechero prende, arranca el cronómetro y la llama se pone bajo el tubo. Cuando <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> llegue a unos 20&nbsp;°C, pulsa «Impulsar» y espera a que el giro <i>n</i> se estabilice («×10» y «×30» aceleran el tiempo).</p>
-<p class="pp pp1"><b>Una medida.</b> Anota en el medidor <i>n</i> y las temperaturas <i>T</i><sub>1</sub>, del extremo caliente, y <i>T</i><sub>2</sub>, del frío. Pulsa «Guardar en USB»: se descarga un archivo con las señales del osciloscopio. Ábrelo con el <a href="app-tfe-area-stirling.html">programa del área del ciclo</a>, que da <i>W<sub>pV</sub></i>. Hazla tres veces.</p>
-<p class="pp pp1"><b>Al terminar.</b> Cuando el mechero haya ardido al menos media hora, pulsa «Apagar»: el cronómetro se para en <i>t</i><sub>total</sub>. Pulsa «Pesar» y anota la masa final.</p>
+<p class="pp pp1"><b>Antes de encender.</b> Pulsa «Calibrar», que pone a cero el medidor con el motor frío y el émbolo abajo. Anota en la balanza la masa inicial del mechero.</p>
+<p class="pp pp1"><b>Arranque.</b> Pulsa «Encender». El mechero prende, arranca el cronómetro y la llama se pone bajo el tubo. Cuando <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> llegue a unos 20&nbsp;°C, pulsa «Impulsar» y espera a que el giro <i>n</i> se estabilice («×10» y «×30» aceleran el tiempo).</p>
+<p class="pp pp1"><b>Una medida.</b> Anota en el medidor <i>n</i> y las temperaturas <i>T</i><sub>1</sub>, del extremo caliente, y <i>T</i><sub>2</sub>, del frío. Pulsa «Guardar en USB», y se descargará un archivo con las señales del osciloscopio. Ábrelo con el <a href="app-tfe-area-stirling.html">programa del área del ciclo</a>, que da <i>W<sub>pV</sub></i>. Hazla tres veces.</p>
+<p class="pp pp1"><b>Al terminar.</b> Cuando el mechero haya ardido al menos media hora, pulsa «Apagar», y el cronómetro se parará en <i>t</i><sub>total</sub>. Pulsa «Pesar» y anota la masa final.</p>
 <p class="pp pp1"><b>Resultado.</b> Calcula la media de <i>W<sub>pV</sub></i> con su error, la masa gastada Δ<i>m</i>, <i>Q<sub>H</sub></i> y el rendimiento del motor. Compáralo con el de una máquina ideal que trabajase entre <i>T</i><sub>1</sub> y <i>T</i><sub>2</sub>.</p>
 <p class="pp pp2"><b>Arranque.</b> Si el motor está parado, pulsa «Calibrar», «Encender» y, cuando <i>T</i><sub>1</sub>&nbsp;−&nbsp;<i>T</i><sub>2</sub> llegue a unos 20&nbsp;°C, «Impulsar». Espera a que el giro <i>n</i> se estabilice («×10» y «×30» aceleran el tiempo).</p>
 <p class="pp pp2"><b>Una medida.</b> Elige el par con «Freno», espera a que <i>n</i> se estabilice y anota <i>M</i>, <i>n</i> y las temperaturas <i>T</i><sub>1</sub> y <i>T</i><sub>2</sub>. Pulsa «Guardar en USB» y abre el archivo con el <a href="app-tfe-area-stirling.html">programa del área del ciclo</a>, que da <i>W<sub>pV</sub></i>.</p>
@@ -28,7 +41,7 @@
 <h2>Datos y errores</h2>
 <p>En el osciloscopio, 1&nbsp;V son 2,4&nbsp;cm³ de volumen (CH1) y 329&nbsp;hPa de presión (CH2).</p>
 <p class="pp pp1"><i>h</i>&nbsp;=&nbsp;30&nbsp;637&nbsp;kJ/kg. El error de cada pesada es 0,1&nbsp;g, y el de <i>t</i><sub>total</sub>, 1&nbsp;s.</p>
-<p>El error de <i>n</i>, <i>T</i><sub>1</sub> y <i>T</i><sub>2</sub> es una unidad de la última cifra: 1&nbsp;min<sup>−1</sup>, 1&nbsp;°C y 0,1&nbsp;°C.</p>
+<p>El error de <i>n</i>, <i>T</i><sub>1</sub> y <i>T</i><sub>2</sub> es una unidad de la última cifra, es decir, 1&nbsp;min<sup>−1</sup>, 1&nbsp;°C y 0,1&nbsp;°C.</p>
 <p class="pp pp2">El error de <i>M</i> es 0,5·10<sup>−3</sup>&nbsp;N·m, media división de la escala.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>

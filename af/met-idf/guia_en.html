@@ -1,10 +1,16 @@
 <template id="guiaEN">
+<!--exp-->
+<h2>The experiment</h2>
+//@@FILE esq_en.html
+<p>Very intense rain does not last long, and the longer an episode lasts, the lower its mean intensity, <i>I</i>. An IDF curve sums up the rain of many years at a place. For each duration, <i>t</i>, it gives the intensity that is reached or exceeded, on average, once every <i>T</i> years, the return period. They are used to size dams, bridges or sewers.</p>
+<p>A rain gauge collects the rain and measures it with a rocker, which tips every 0.2&nbsp;mm. One millimetre is one litre per square metre.</p>
+<!--/exp-->
 <h2>Aim</h2>
 <p>To interpret some rainfall intensity, duration and frequency curves (IDF curves) and to obtain the parameters of one of them.</p>
 <h2>Theory</h2>
-<p>An IDF curve gives the mean intensity <i>I</i> of the heaviest rain to be expected once every <i>T</i> years, the return period, depending on how long the event lasts, <i>t</i>. The model used here is</p>
+<p>For a fixed return period, the mean intensity depends on the duration according to the model</p>
 <div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I of t equals a over t plus b to the c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
-<p>with <i>b</i> known. With <i>I</i> in mm/h and <i>t</i> in minutes, the accumulated rain, in mm, is</p>
+<p>where <i>a</i>, <i>b</i> and <i>c</i> are the parameters of the curve, with <i>b</i> known. With <i>I</i> in mm/h and <i>t</i> in minutes, the accumulated rain, in mm, is</p>
 <div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P equals I times t over sixty"><i>P</i> = <i>It</i>/60</div>
 <p>If <i>x</i>&nbsp;=&nbsp;ln(<i>t</i>&nbsp;+&nbsp;<i>b</i>) and <i>y</i>&nbsp;=&nbsp;ln&nbsp;<i>I</i>, the points fit the straight line</p>
 <div class="eq" data-tex="y=mx+n" aria-label="y equals m times x plus n"><i>y</i> = <i>mx</i> + <i>n</i></div>

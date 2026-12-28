@@ -1,7 +1,13 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>Dos termómetros en el mismo baño deberían marcar lo mismo. Si uno se desvía siempre hacia el mismo lado, tiene un error sistemático, que no desaparece aunque se repita la medida. Se descubre comparándolo con otro mejor, y la recta que relaciona las dos lecturas, <i>T</i><sub>v</sub> y <i>T</i>, sirve para corregirlo.</p>
+<p>El error aleatorio, en cambio, hace que las lecturas se repartan a los dos lados de un valor, y se reduce al hacer la media de varias.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Contrastar un termómetro de vidrio con otro digital de precisión, entre 25 y 60&nbsp;°C, y obtener la recta que corrige sus lecturas.</p>
 <h2>Fundamento</h2>
-<p>El error de escala de una lectura es media división, si el aparato tiene rayas, o una unidad de la última cifra, si es digital. El error aleatorio sale de lo que se dispersan <i>n</i> lecturas, es decir, de su desviación típica <i>s</i>:</p>
+<p>El error de escala de una lectura es media división, si el aparato tiene rayas, o una unidad de la última cifra, si es digital. El error aleatorio sale de lo que se dispersan <i>n</i> lecturas, es decir, de su desviación típica, <i>s</i>, según las ecuaciones</p>
 <div class="eq" data-tex="s=\sqrt{\dfrac{\sum_i\left(x_i-\bar x\right)^2}{n-1}}" aria-label="s igual a la raíz cuadrada de la suma de los cuadrados de x sub i menos x media, partida por n menos 1"><i>s</i> = [Σ(<i>x<sub>i</sub></i> − <i>x̄</i>)²/(<i>n</i> − 1)]<sup>1/2</sup></div>
 <div class="eq" data-tex="\varepsilon_{\mathrm{aleatorio}}=\dfrac{3\,s}{\sqrt n}" aria-label="épsilon aleatorio igual a 3 s partido por raíz de n"><i>ε</i><sub>aleatorio</sub> = 3<i>s</i>/√<i>n</i></div>
 <p>Como error se toma el mayor de los dos. El error sistemático, en cambio, desvía todas las lecturas hacia el mismo lado y se descubre comparando con un aparato mejor. Si el termómetro de vidrio marca <i>T</i><sub>v</sub> cuando el digital marca <i>T</i>,</p>
@@ -16,7 +22,7 @@
 <table><tr><th>&nbsp;</th><th>Escala (°C)</th><th><i>s</i> (°C)</th><th>Aleatorio (°C)</th><th>Media ± <i>ε</i> (°C)</th></tr><tr><td>Vidrio</td><td></td><td></td><td></td><td></td></tr><tr><td>Digital</td><td></td><td></td><td></td><td></td></tr></table>
 <table><tr><th>Mando (°C)</th><th><i>T</i> (°C)</th><th><i>ε<sub>T</sub></i> (°C)</th><th><i>T</i><sub>v</sub> (°C)</th><th><i>ε</i><sub>Tv</sub> (°C)</th><th><i>r</i> (°C)</th></tr><tr><td>25</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>60</td><td></td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>T</i> se lee en el termómetro digital, que aprecia 0,01&nbsp;°C, y <i>T</i><sub>v</sub>, en el de vidrio, que tiene una raya por grado: su error de escala es 0,5&nbsp;°C.</p>
+<p><i>T</i> se lee en el termómetro digital, que aprecia 0,01&nbsp;°C, y <i>T</i><sub>v</sub>, en el de vidrio, que tiene una raya por grado, y por eso su error de escala es 0,5&nbsp;°C.</p>
 <p>Redondea solo al final. Primero, el error, a una cifra (a dos si forman un número menor que 25); después, el valor, hasta la misma posición decimal.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
