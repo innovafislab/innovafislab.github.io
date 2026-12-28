@@ -132,6 +132,7 @@ mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IO+'<span>Mirar por 
 //@@FILE luz_btn.js
 luzBtn(()=>S.lz,setLz);
 SALA.engancha();
+//@@FILE hdb.js
 //@@FILE ayu.js
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,LUCES,GOL,SALA,D,MED,VL,FAT,TUB,TUS,CUR,RED,RGL,LUZ,HZ,UR,RAY,setKv,setSp,setC,setTubo,setLz,red_,posR,luce,wSync,monta,ZS,ZT,YT,YR,CMN,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
