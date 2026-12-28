@@ -234,70 +234,42 @@ html #pinN .rz{width:430px;height:124px}@media (min-width:1500px) and (min-heigh
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Estudiar cómo depende la capacidad de un condensador de placas paralelas de la distancia entre ellas y medir la permitividad <i>ε</i> del material que las separa. Se mete entre las placas un número creciente de planchas de ese material, se mide la capacidad en cada caso y, de cómo disminuye con la distancia, se obtiene <i>ε</i>.</p>
+<p>Medir la permitividad <i>ε</i> de un material a partir de la capacidad de un condensador de placas paralelas.</p>
 <h2>Fundamento</h2>
-<p>La capacidad de un condensador de placas paralelas de superficie <i>S</i>, separadas una distancia <i>d</i> por un material de permitividad <i>ε</i>, es <i>C</i> = <i>εS</i>/<i>d</i>. El polímetro mide además la capacidad residual <i>C</i><sub>0</sub> de los cables y del montaje, así que la capacidad medida <i>C</i><sub>m</sub> cumple:</p>
+<p>La capacidad <i>C</i><sub>m</sub> que marca el polímetro incluye la residual <i>C</i><sub>0</sub> de los cables. Con las placas, de superficie <i>S</i>, separadas una distancia <i>d</i> por el material,</p>
 <div class="eq" data-tex="C_m-C_0=\dfrac{\varepsilon\,S}{d}" aria-label="C sub m menos C sub cero igual a épsilon por S entre d"><i>C</i><sub>m</sub> − <i>C</i><sub>0</sub> = <i>εS</i>/<i>d</i></div>
 <h2>Qué hacer</h2>
-<p>El montaje está hecho y el polímetro, encendido y midiendo capacidad, con las placas separadas todo lo que da el banco y sin planchas entre ellas.</p>
-<p><b>Capacidad residual.</b> Los cables y el montaje suman una capacidad propia que hay que restar a todas las medidas. Con las placas así, lo más separadas posible, anota la lectura: es <i>C</i><sub>0</sub>.</p>
-<p><b>Superficie.</b> Pulsa «Medir <i>L</i>» y lee en la regla el lado <i>L</i> de una plancha, que es también el de las placas. Con él calcula <i>S</i> = <i>L</i>².</p>
-<p><b>Grosor.</b> La distancia entre las placas será el grosor de las planchas que haya entre ellas, así que hay que medirlas. Pulsa «Medir grosor» y lee el calibre: puedes medirlas de una en una y sumar, o medir juntas las que vayas a poner.</p>
-<p><b>Capacidad frente a distancia.</b> Mete una plancha entre las placas, luego dos, y así hasta siete. Las placas se aprietan contra las planchas, de modo que <i>d</i> es el grosor total de las que haya puestas. Para cada caso anota <i>d</i> y <i>C</i><sub>m</sub>.</p>
-<p><b>Resultado.</b> Representa ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) frente a ln <i>d</i> y ajusta la recta. Con el ajuste, obtén la permitividad <i>ε</i> del material de las planchas.</p>
-<h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>d</i></th><th><i>ε</i><sub>d</sub></th><th><i>C</i><sub>m</sub></th><th><i>ε</i><sub>Cm</sub></th><th>ln(<i>C</i><sub>m</sub>−<i>C</i><sub>0</sub>)</th><th><i>ε</i><sub>ln C</sub></th><th>ln <i>d</i></th><th><i>ε</i><sub>ln d</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Con las placas separadas al máximo y sin planchas, como al abrir, anota <i>C</i><sub>0</sub>.</p>
+<p>Pulsa «Medir <i>L</i>» y lee en la regla el lado de una plancha, que es igual al de las placas: <i>S</i>&nbsp;=&nbsp;<i>L</i>². Pulsa «Medir grosor» y lee en el calibre el grosor de las planchas.</p>
+<p>En la cabecera, elige de 1 a 7 planchas entre las placas. En cada caso, anota <i>C</i><sub>m</sub> y la distancia <i>d</i>, que es el grosor total de las que hay puestas.</p>
+<p>Representa ln(<i>C</i><sub>m</sub>&nbsp;−&nbsp;<i>C</i><sub>0</sub>) frente a ln <i>d</i>, ajusta una recta y obtén <i>ε</i> con su error.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table><tr><th><i>d</i> ± <i>ε</i><sub>d</sub> (mm)</th><th><i>C</i><sub>m</sub> ± <i>ε</i><sub>Cm</sub> (nF)</th><th>ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) ± <i>ε</i><sub>ln C</sub></th><th>ln <i>d</i> ± <i>ε</i><sub>ln d</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>C</i><sub>m</sub> y <i>C</i><sub>0</sub> se leen en el polímetro, en nanofaradios; su error es una unidad de la última cifra, 0,001 nF.</p>
-<p>El lado <i>L</i> se lee en la regla; su error es la mitad de la división más pequeña de la regla.</p>
-<p>El grosor de cada plancha se lee en el nonio del calibre, que lleva grabada su apreciación. Cada plancha lleva su número en una esquina y se meten siempre por orden.</p>
-<p>Si has medido las planchas de una en una, <i>d</i> es la suma de sus grosores, y su error, el que resulta de esa suma. Si las has medido juntas, <i>d</i> se lee de una vez y su error es el del nonio.</p>
-<h2>Cómo se usa</h2>
-<p>Planchas: elige cuántas hay entre las placas con el selector de la cabecera. También puedes tocar la pila de la mesa para meter la siguiente, o las que ya están puestas para sacar la última.</p>
-<p>Placa móvil: sin planchas, arrástrala a lo largo del banco para cambiar la separación. Con doble clic en una placa la vista se pone de canto a ella y su cara interior señala en la regla del banco dónde está; la distancia entre las dos es la resta de las dos lecturas.</p>
-<p>Regla: con «Medir <i>L</i>», la plancha 1 sale de la pila y la regla se apoya en ella. Los dos recuadros enseñan, ampliados, sus bordes junto a la regla, que se puede correr arrastrándola o con el deslizador.</p>
-<p>Calibre: con «Medir grosor», la pila va al borde de la mesa y el calibre se cierra sobre lo que elijas. En «Una plancha», sobre la del número marcado; en «Varias juntas», sobre las primeras, hasta ese número. El recuadro enseña el nonio ampliado; con doble clic en él se ve más grande.</p>
-<p>Si hay planchas entre las placas, salen para medirlas y vuelven a su sitio al terminar. «Cerrar» devuelve al montaje.</p>
-<p>Polímetro: se enciende con POWER. Para medir capacidad debe estar en la función ⊣⊢, la cuarta tecla de la fila de abajo, como está al abrir; elige la escala él solo. Los dos cables son azules: uno va del borne V Ω ⊣⊢ a la placa móvil y el otro, del COM a la placa fija.</p>
-<p>Panel de mandos: sin planchas, el deslizador «Separación» mueve la placa móvil, y los signos − y + la mueven paso a paso. Con planchas puestas no se usa.</p>
+<p><i>C</i><sub>0</sub> y <i>C</i><sub>m</sub> se leen en el polímetro: su error es una unidad de la última cifra, 0,001&nbsp;nF.</p>
+<p><i>L</i> se lee en la regla: su error es media división. El grosor se lee en el calibre, que lleva grabada su apreciación; si sumas varios grosores, suma también sus errores.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; botón derecho o dos dedos para desplazar. Con doble clic, donde no haya botones ni mandos, te acercas a un aparato y con otro vuelves. El altavoz quita o pone el sonido.</p>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato, o sobre una de sus piezas, y un recuadro te dice para qué sirve en la práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p>El botón naranja enseña las cargas que el polímetro pone en las placas al medir y el campo eléctrico que crean entre ellas. Cuanto más juntas están las placas, más carga guardan.</p>
-<p class="note">Gemelo de la práctica: placas y planchas a escala, capacidad residual de los cables y efecto de borde · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To study how the capacitance of a parallel-plate capacitor depends on the distance between the plates and to measure the permittivity <i>ε</i> of the material that separates them. A growing number of sheets of that material is placed between the plates, the capacitance is measured in each case and, from how it decreases with the distance, <i>ε</i> is obtained.</p>
+<p>To measure the permittivity <i>ε</i> of a material from the capacitance of a parallel-plate capacitor.</p>
 <h2>Theory</h2>
-<p>The capacitance of a capacitor with parallel plates of area <i>S</i>, a distance <i>d</i> apart and separated by a material of permittivity <i>ε</i>, is <i>C</i> = <i>εS</i>/<i>d</i>. The multimeter also measures the residual capacitance <i>C</i><sub>0</sub> of the wires and of the setup, so the measured capacitance <i>C</i><sub>m</sub> satisfies:</p>
+<p>The capacitance <i>C</i><sub>m</sub> shown by the multimeter includes the residual one <i>C</i><sub>0</sub> of the leads. With the plates, of area <i>S</i>, a distance <i>d</i> apart and the material between them,</p>
 <div class="eq" data-tex="C_m-C_0=\dfrac{\varepsilon\,S}{d}" aria-label="C sub m minus C sub zero equals epsilon times S over d"><i>C</i><sub>m</sub> − <i>C</i><sub>0</sub> = <i>εS</i>/<i>d</i></div>
 <h2>What to do</h2>
-<p>The setup is ready and the multimeter is on and measuring capacitance, with the plates as far apart as the bench allows and no sheets between them.</p>
-<p><b>Residual capacitance.</b> The wires and the setup add a capacitance of their own that has to be subtracted from all the measurements. With the plates like this, as far apart as possible, write down the reading: it is <i>C</i><sub>0</sub>.</p>
-<p><b>Area.</b> Press «Measure <i>L</i>» and read on the ruler the side <i>L</i> of a sheet, which is also that of the plates. Use it to work out <i>S</i> = <i>L</i>².</p>
-<p><b>Thickness.</b> The distance between the plates will be the thickness of the sheets between them, so they have to be measured. Press «Measure thickness» and read the caliper: you can measure them one by one and add them up, or measure together the ones you are going to use.</p>
-<p><b>Capacitance against distance.</b> Put one sheet between the plates, then two, and so on up to seven. The plates are pressed against the sheets, so <i>d</i> is the total thickness of those in place. For each case write down <i>d</i> and <i>C</i><sub>m</sub>.</p>
-<p><b>Result.</b> Plot ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) against ln <i>d</i> and fit the straight line. From the fit, obtain the permittivity <i>ε</i> of the material of the sheets.</p>
-<h2>Table of the worksheet <small class="rw">(fill in in Word)</small></h2>
-<table><tr><th><i>d</i></th><th><i>ε</i><sub>d</sub></th><th><i>C</i><sub>m</sub></th><th><i>ε</i><sub>Cm</sub></th><th>ln(<i>C</i><sub>m</sub>−<i>C</i><sub>0</sub>)</th><th><i>ε</i><sub>ln C</sub></th><th>ln <i>d</i></th><th><i>ε</i><sub>ln d</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>With the plates as far apart as possible and no sheets, as at the start, write down <i>C</i><sub>0</sub>.</p>
+<p>Press “Measure <i>L</i>” and read on the ruler the side of a sheet, which is the same as that of the plates: <i>S</i>&nbsp;=&nbsp;<i>L</i>². Press “Measure thickness” and read the thickness of the sheets on the calliper.</p>
+<p>In the header, choose from 1 to 7 sheets between the plates. Each time, write down <i>C</i><sub>m</sub> and the distance <i>d</i>, which is the total thickness of the sheets in place.</p>
+<p>Plot ln(<i>C</i><sub>m</sub>&nbsp;−&nbsp;<i>C</i><sub>0</sub>) against ln <i>d</i>, fit a straight line and obtain <i>ε</i> with its error.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table><tr><th><i>d</i> ± <i>ε</i><sub>d</sub> (mm)</th><th><i>C</i><sub>m</sub> ± <i>ε</i><sub>Cm</sub> (nF)</th><th>ln(<i>C</i><sub>m</sub> − <i>C</i><sub>0</sub>) ± <i>ε</i><sub>ln C</sub></th><th>ln <i>d</i> ± <i>ε</i><sub>ln d</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>C</i><sub>m</sub> and <i>C</i><sub>0</sub> are read on the multimeter, in nanofarads; their error is one unit of the last digit, 0.001 nF.</p>
-<p>The side <i>L</i> is read on the ruler; its error is half the smallest division of the ruler.</p>
-<p>The thickness of each sheet is read on the vernier of the caliper, which has its resolution engraved on it. Each sheet has its number in a corner, and they always go in in order.</p>
-<p>If you have measured the sheets one by one, <i>d</i> is the sum of their thicknesses, and its error, the one that results from that sum. If you have measured them together, <i>d</i> is read in one go and its error is that of the vernier.</p>
-<h2>How it is used</h2>
-<p>Sheets: choose how many there are between the plates with the selector in the header. You can also tap the pile on the table to put the next one in, or the ones already in place to take the last one out.</p>
-<p>Movable plate: with no sheets, drag it along the bench to change the separation. With a double click on a plate the view is placed edge-on to it, and its inner face marks its position on the ruler of the bench; the distance between the two is the difference between the two readings.</p>
-<p>Ruler: with «Measure <i>L</i>», sheet 1 comes out of the pile and the ruler is laid on it. The two boxes show, enlarged, its edges next to the ruler, which can be shifted by dragging it or with the slider.</p>
-<p>Caliper: with «Measure thickness», the pile goes to the edge of the table and the caliper closes on whatever you choose. In «One sheet», on the one with the number marked; in «Several together», on the first ones, up to that number. The box shows the vernier enlarged; with a double click on it, it is seen larger.</p>
-<p>If there are sheets between the plates, they come out to be measured and go back to their place at the end. «Close» returns to the setup.</p>
-<p>Multimeter: it is switched on with POWER. To measure capacitance it must be on the ⊣⊢ function, the fourth key of the bottom row, as it is at the start; it chooses the range by itself. The two wires are blue: one goes from the V Ω ⊣⊢ socket to the movable plate and the other, from COM to the fixed plate.</p>
-<p>Control panel: with no sheets, the «Separation» slider moves the movable plate, and the − and + signs move it step by step. With sheets in place it is not used.</p>
+<p><i>C</i><sub>0</sub> and <i>C</i><sub>m</sub> are read on the multimeter: their error is one unit of the last digit, 0.001&nbsp;nF.</p>
+<p><i>L</i> is read on the ruler: its error is half a division. The thickness is read on the calliper, which has its resolution engraved; if you add several thicknesses, add their errors too.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; right button or two fingers to move. With a double click, away from buttons and knobs, you move closer to an instrument, and with another one you go back. The loudspeaker turns the sound on or off.</p>
-<p>With «Show help» on, point at an instrument, or at one of its parts, and a box tells you what it is for in the experiment. On a phone, the first tap explains it and the second one uses the part.</p>
-<p>The orange button shows the charges that the multimeter puts on the plates when it measures and the electric field they create between them. The closer the plates are, the more charge they hold.</p>
-<p class="note">Twin of the experiment: plates and sheets to scale, residual capacitance of the wires and edge effect · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>

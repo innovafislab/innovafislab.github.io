@@ -227,86 +227,58 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .m
 </div><div class="mctl" id="mctl"></div></section>
 <aside class="side card" id="side">
 <h2>Objetivo</h2>
-<p>Estudiar el campo eléctrico entre las placas de un condensador plano y comprobar que es uniforme y vale Δ<i>V</i>/<i>d</i>. Se mide el campo con un medidor <span class="pp pp1">al cambiar la tensión entre las placas, con su separación fija</span><span class="pp pp2">al cambiar la separación entre las placas, con la tensión fija</span>, y se compara lo medido con lo que predice la teoría.</p>
+<p class="pp pp1">Comprobar cómo crece el campo eléctrico entre las placas de un condensador plano con la tensión entre ellas.</p>
+<p class="pp pp2">Comprobar cómo disminuye el campo eléctrico entre las placas de un condensador plano al separarlas.</p>
 <h2>Fundamento</h2>
-<p>Entre las placas de un condensador plano, separadas una distancia <i>d</i> y con una diferencia de potencial Δ<i>V</i>, el campo eléctrico es uniforme y perpendicular a las placas:</p>
+<p>Entre las placas, separadas una distancia <i>d</i> y con una tensión Δ<i>V</i>, el campo es uniforme:</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Campo eléctrico entre las placas"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<h2>Qué hacer</h2>
-<p>Todo está montado y encendido, con Δ<i>V</i> = 150&nbsp;V y <i>d</i> = 10&nbsp;cm. La fuente da la tensión Δ<i>V</i> entre las placas, que mide el polímetro «TENSIÓN ΔV». El medidor de campo, atornillado a la placa fija, da una salida proporcional al campo, que se lee en el polímetro «SALIDA E».</p>
-<p><b>Cero.</b> El medidor marca siempre un pequeño valor aunque no haya campo, y ese valor cambia al mover la placa: si no se quita, se suma a todas las medidas. Antes de cada serie, y cada vez que muevas la placa, ajusta el cero como se explica en «Cómo se lee el campo».</p>
-<p class="pp pp1"><b>Tensión.</b> Para ver cómo crece el campo con la tensión, deja <i>d</i> = 10&nbsp;cm y mide <i>E</i> para Δ<i>V</i> de 0 a 150&nbsp;V, de 15 en 15&nbsp;V.</p>
-<p class="pp pp2"><b>Separación.</b> Para ver cómo disminuye el campo al separar las placas, deja Δ<i>V</i> = 150&nbsp;V y mide <i>E</i> para <i>d</i> de 5 a 15&nbsp;cm, de 1 en 1&nbsp;cm. La placa móvil se desplaza arrastrándola o con el deslizador «Separación <i>d</i>».</p>
-<p class="pp pp1"><b>Resultado.</b> Representa <i>E</i> frente a Δ<i>V</i> y ajusta la recta <i>E</i> = <i>a</i> Δ<i>V</i> + <i>b</i>. Compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
-<p class="pp pp2"><b>Resultado.</b> Representa ln <i>E</i> frente a ln <i>d</i> y ajusta la recta ln <i>E</i> = <i>a</i> ln <i>d</i> + <i>b</i>. Compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
-<h2>Cómo se lee el campo</h2>
-<p>El medidor no muestra el campo: da una tensión de salida entre 0 y 10 V, proporcional al campo, que se lee en el polímetro «SALIDA E». La escala elegida fija a qué campo corresponden esos 10 V: 1, 10 o 100 kV/m. Se cambia con el pulsador «Escala» del medidor, y un piloto verde indica cuál está activa.</p>
+<p>El medidor de campo da una tensión de salida proporcional a él, según la escala elegida (1, 10 o 100&nbsp;kV/m):</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{salida}}}{10\ \text{V}}\times\text{escala}" aria-label="Conversión de la tensión de salida en campo"><i>E</i> = (<i>V</i><sub>salida</sub> / 10 V) × escala</div>
-<p>Por ejemplo, una salida de 7,35 V es un campo de 0,735 kV/m en la escala 1, de 7,35 kV/m en la escala 10 y de 73,5 kV/m en la escala 100.</p>
-<p>Elige siempre la escala más baja posible, porque es la que da más cifras. Si la salida llega a 10 V, el medidor está saturado y esa lectura no vale: pulsa «Escala» para pasar a la siguiente.</p>
-<p>Ajuste de cero: con Δ<i>V</i> = 0 el campo es nulo y la salida debería ser 0 V, pero el medidor siempre marca un pequeño valor, que cambia al mover la placa. Para quitarlo, pon Δ<i>V</i> = 0, selecciona la escala de 1 kV/m y gira la ruedecilla «Cero» hasta que «SALIDA E» marque 0,00 V. Si no lo haces, todas las medidas llevan sumado ese error.</p>
-<h2>Tabla de la ficha <small class="rw">(rellenar en Word)</small></h2>
-<table class="pp pp1"><tr><th>Δ<i>V</i></th><th><i>ε</i><sub>ΔV</sub></th><th><i>E</i></th><th><i>ε</i><sub>E</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
-<table class="pp pp2"><tr><th><i>d</i></th><th><i>ε</i><sub>d</sub></th><th>ln <i>d</i></th><th><i>E</i></th><th><i>ε</i><sub>E</sub></th><th>ln <i>E</i></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Qué hacer</h2>
+<p><b>Cero.</b> Antes de empezar, y cada vez que muevas la placa, pon Δ<i>V</i>&nbsp;=&nbsp;0 y la escala de 1&nbsp;kV/m, y gira «Cero» hasta que «SALIDA E» marque 0,00&nbsp;V.</p>
+<p class="pp pp1"><b>Medidas.</b> Con <i>d</i>&nbsp;=&nbsp;10&nbsp;cm, lleva Δ<i>V</i> de 0 a 150&nbsp;V, de 15 en 15&nbsp;V, con «Tensión Δ<i>V</i>». Cada vez, lee «SALIDA E» y calcula <i>E</i>.</p>
+<p class="pp pp2"><b>Medidas.</b> Con Δ<i>V</i>&nbsp;=&nbsp;150&nbsp;V, lleva <i>d</i> de 5 a 15&nbsp;cm, de 1 en 1&nbsp;cm, con «Separación <i>d</i>». Cada vez, lee «SALIDA E» y calcula <i>E</i>.</p>
+<p>Usa la escala más baja en la que la salida no llegue a 10&nbsp;V: se cambia con «Escala».</p>
+<p class="pp pp1">Representa <i>E</i> frente a Δ<i>V</i>, ajusta la recta <i>E</i>&nbsp;=&nbsp;<i>a</i> Δ<i>V</i>&nbsp;+&nbsp;<i>b</i> y compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
+<p class="pp pp2">Representa ln <i>E</i> frente a ln <i>d</i>, ajusta la recta ln <i>E</i>&nbsp;=&nbsp;<i>a</i> ln <i>d</i>&nbsp;+&nbsp;<i>b</i> y compara <i>a</i> y <i>b</i> con los valores que predice la teoría.</p>
+<h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
+<table class="pp pp1"><tr><th>Δ<i>V</i> ± <i>ε</i> (V)</th><th><i>E</i> ± <i>ε</i> (kV/m)</th></tr><tr><td>0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>150</td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>d</i> ± <i>ε</i> (cm)</th><th>ln <i>d</i> ± <i>ε</i></th><th><i>E</i> ± <i>ε</i> (kV/m)</th><th>ln <i>E</i> ± <i>ε</i></th></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p>Δ<i>V</i> se lee en el polímetro «TENSIÓN ΔV»; su error es una unidad de la última cifra.</p>
-<p>La distancia <i>d</i> entre las caras internas de las placas se lee en la regla del banco, justo debajo de la cara interna de la placa móvil; su error es la mitad de una división, 0,5 mm. El cero de la regla está en la cara interna de la placa fija.</p>
-<p><i>E</i> se obtiene de la lectura del polímetro «SALIDA E». Su error es una unidad de la última cifra de esa lectura, convertida a campo con la escala del medidor: depende de la escala que uses.</p>
-<h2>Cómo está montado</h2>
-<p>Las conexiones son las del montaje real.</p>
-<p>Tensión entre las placas: el cable rojo va del borne + de 0…300 V de la fuente al borne VΩ del polímetro «TENSIÓN ΔV». Sobre esa clavija se enchufa la resistencia de 10 MΩ, y de su otro extremo sale el cable rojo de la placa móvil. El cable azul va del borne − al COM de ese polímetro y, con otra clavija puesta encima, sigue hasta la varilla del medidor de campo, que queda a tierra y, con ella, la placa fija.</p>
-<p>Medidor de campo: los cables amarillo (+) y negro (−) lo alimentan desde la primera salida de la fuente, con su mando a tope. Los cables rojo (+) y azul (⊥) llevan su salida de ±10 V a los bornes VΩ y COM del polímetro «SALIDA E».</p>
-<h2>Cómo se usa</h2>
-<p>Fuente: el mando de 0…300 V fija la tensión Δ<i>V</i> entre las placas. Gíralo arrastrándolo o toca un número de su escala; para ajustar fino hasta leer en el polímetro el valor que buscas, los signos − y + del panel. La rueda del ratón solo acerca o aleja la vista, también encima de un mando. El mando de 0…12 V alimenta el medidor de campo y debe quedarse a tope; si lo bajas, el medidor deja de funcionar y sus aspas se paran. El de 0…50 V no se usa. El interruptor de red está detrás, sobre el enchufe.</p>
-<p>Medidor de campo: sus mandos y sus bornes están en la cara del extremo derecho. Con doble clic sobre el medidor la vista se coloca delante de ella. El pulsador «Escala» pasa a la escala siguiente cada vez que se pulsa (1, 10, 100 y de nuevo 1 kV/m). La ruedecilla «Cero» se gira arrastrando alrededor de ella o con el deslizador «Cero» del panel.</p>
-<p>Placa móvil: arrastra la placa de la izquierda, o su soporte, a lo largo del banco. El recuadro «Separación <i>d</i>» enseña la regla con el ojo puesto en el plano de la placa: la cara interna es el borde de la derecha. Con la rueda (o dos dedos) se amplía el recuadro. Con doble clic sobre la placa la vista se pone de canto a ella, junto a la regla.</p>
-<p>Polímetros: se encienden y se apagan con su tecla roja. Ya están en tensión continua (V⎓): 200 V el de la izquierda y 20 V el de la derecha. El selector se gira arrastrándolo o tocando un número. RETENER deja fija la lectura, con una H en la pantalla, y LUZ la ilumina.</p>
-<p>Panel de mandos: «Tensión Δ<i>V</i>» gira el mando de 0…300 V de la fuente, «Separación <i>d</i>» mueve la placa móvil y «Cero» gira la ruedecilla del medidor. Los signos − y + los mueven paso a paso. El botón «Escala» hace lo mismo que el pulsador del medidor y dice qué escala está activa. Los botones de los polímetros acercan la vista a cada uno; con otro toque, vuelve.</p>
+<p>Δ<i>V</i> se lee en el polímetro «TENSIÓN ΔV»: su error es una unidad de la última cifra.</p>
+<p><i>d</i> se lee en la regla del banco, debajo de la cara interna de la placa móvil: su error es media división, 0,5&nbsp;mm.</p>
+<p>El error de <i>E</i> es una unidad de la última cifra de «SALIDA E», pasada a campo con la escala.</p>
 <h2>Vista</h2>
-<p>Arrastra para girar; rueda o dos dedos para acercar; botón derecho o dos dedos para desplazar. Con doble clic, donde no haya botones ni mandos, te acercas a un aparato y con otro vuelves. El altavoz quita o pone el sonido.</p>
-<p>Con «Mostrar ayuda» encendido, pon el ratón sobre un aparato, o sobre una de sus piezas, y un recuadro te dice para qué sirve en la práctica. En el móvil, el primer toque lo explica y el segundo usa la pieza.</p>
-<p>El botón naranja enseña las cargas de las placas y las líneas del campo, que van de la placa con tensión (+) a la que está unida a tierra (−). Son rectas y paralelas porque el campo es uniforme, y solo se curvan un poco junto a los bordes. Hay más líneas, y más marcadas, cuanto mayor es el campo: aumentan al subir Δ<i>V</i> o al acercar las placas.</p>
-<p class="note">Gemelo de la práctica: condensador de placas de 283 mm de lado, medidor de campo con tres escalas y polímetros digitales · CC BY-NC-SA 4.0</p>
+<p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
+<p>El mando de 0…12&nbsp;V de la fuente alimenta el medidor de campo: déjalo a tope.</p>
+<p class="note">Gemelo de la práctica · CC BY-NC-SA 4.0</p>
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To study the electric field between the plates of a parallel-plate capacitor and to check that it is uniform and equal to Δ<i>V</i>/<i>d</i>. The field is measured with a field meter <span class="pp pp1">as the voltage between the plates changes, with their separation fixed</span><span class="pp pp2">as the separation between the plates changes, with the voltage fixed</span>, and what is measured is compared with what the theory predicts.</p>
+<p class="pp pp1">To check how the electric field between the plates of a parallel-plate capacitor grows with the voltage between them.</p>
+<p class="pp pp2">To check how the electric field between the plates of a parallel-plate capacitor falls as they are moved apart.</p>
 <h2>Theory</h2>
-<p>Between the plates of a parallel-plate capacitor, a distance <i>d</i> apart and with a potential difference Δ<i>V</i>, the electric field is uniform and perpendicular to the plates:</p>
+<p>Between the plates, a distance <i>d</i> apart and with a voltage Δ<i>V</i>, the field is uniform:</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Electric field between the plates"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<h2>What to do</h2>
-<p>Everything is set up and switched on, with Δ<i>V</i> = 150&nbsp;V and <i>d</i> = 10&nbsp;cm. The source provides the voltage Δ<i>V</i> between the plates, which is measured by the «VOLTAGE ΔV» multimeter. The field meter, screwed to the fixed plate, gives an output proportional to the field, which is read on the «OUTPUT E» multimeter.</p>
-<p><b>Zero.</b> The meter always reads a small value even when there is no field, and that value changes when the plate is moved: if it is not removed, it is added to all the measurements. Before each series, and every time you move the plate, adjust the zero as explained in «How to read the field».</p>
-<p class="pp pp1"><b>Voltage.</b> To see how the field grows with the voltage, leave <i>d</i> = 10&nbsp;cm and measure <i>E</i> for Δ<i>V</i> from 0 to 150&nbsp;V, in steps of 15&nbsp;V.</p>
-<p class="pp pp2"><b>Separation.</b> To see how the field decreases as the plates are moved apart, leave Δ<i>V</i> = 150&nbsp;V and measure <i>E</i> for <i>d</i> from 5 to 15&nbsp;cm, in steps of 1&nbsp;cm. The movable plate is shifted by dragging it or with the «Separation <i>d</i>» slider.</p>
-<p class="pp pp1"><b>Result.</b> Plot <i>E</i> against Δ<i>V</i> and fit the straight line <i>E</i> = <i>a</i> Δ<i>V</i> + <i>b</i>. Compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
-<p class="pp pp2"><b>Result.</b> Plot ln <i>E</i> against ln <i>d</i> and fit the straight line ln <i>E</i> = <i>a</i> ln <i>d</i> + <i>b</i>. Compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
-<h2>How to read the field</h2>
-<p>The meter does not show the field: it gives an output voltage between 0 and 10 V, proportional to the field, which is read on the «OUTPUT E» multimeter. The scale chosen sets the field that those 10 V correspond to: 1, 10 or 100 kV/m. It is changed with the «Escala» (scale) push button of the meter, and a green light shows which one is active.</p>
+<p>The field meter gives an output voltage proportional to it, according to the scale chosen (1, 10 or 100&nbsp;kV/m):</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{out}}}{10\ \text{V}}\times\text{scale}" aria-label="Conversion of the output voltage into field"><i>E</i> = (<i>V</i><sub>out</sub> / 10 V) × scale</div>
-<p>For example, an output of 7.35 V is a field of 0.735 kV/m on scale 1, of 7.35 kV/m on scale 10 and of 73.5 kV/m on scale 100.</p>
-<p>Always choose the lowest possible scale, because it is the one that gives most digits. If the output reaches 10 V, the meter is saturated and that reading is not valid: press «Escala» to go to the next one.</p>
-<p>Zero adjustment: with Δ<i>V</i> = 0 the field is zero and the output should be 0 V, but the meter always reads a small value, which changes when the plate is moved. To remove it, set Δ<i>V</i> = 0, select the 1 kV/m scale and turn the «Cero» (zero) thumbwheel until «OUTPUT E» reads 0.00 V. If you do not, all the measurements carry that error added to them.</p>
-<h2>Table of the worksheet <small class="rw">(fill in in Word)</small></h2>
-<table class="pp pp1"><tr><th>Δ<i>V</i></th><th><i>ε</i><sub>ΔV</sub></th><th><i>E</i></th><th><i>ε</i><sub>E</sub></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
-<table class="pp pp2"><tr><th><i>d</i></th><th><i>ε</i><sub>d</sub></th><th>ln <i>d</i></th><th><i>E</i></th><th><i>ε</i><sub>E</sub></th><th>ln <i>E</i></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>What to do</h2>
+<p><b>Zero.</b> Before starting, and every time you move the plate, set Δ<i>V</i>&nbsp;=&nbsp;0 and the 1&nbsp;kV/m scale, and turn “Zero” until “OUTPUT <i>E</i>” shows 0.00&nbsp;V.</p>
+<p class="pp pp1"><b>Measurements.</b> With <i>d</i>&nbsp;=&nbsp;10&nbsp;cm, take Δ<i>V</i> from 0 to 150&nbsp;V, in steps of 15&nbsp;V, with “Voltage Δ<i>V</i>”. Each time, read “OUTPUT <i>E</i>” and work out <i>E</i>.</p>
+<p class="pp pp2"><b>Measurements.</b> With Δ<i>V</i>&nbsp;=&nbsp;150&nbsp;V, take <i>d</i> from 5 to 15&nbsp;cm, in steps of 1&nbsp;cm, with “Separation <i>d</i>”. Each time, read “OUTPUT <i>E</i>” and work out <i>E</i>.</p>
+<p>Use the lowest scale in which the output does not reach 10&nbsp;V: it is changed with “Scale”.</p>
+<p class="pp pp1">Plot <i>E</i> against Δ<i>V</i>, fit the straight line <i>E</i>&nbsp;=&nbsp;<i>a</i> Δ<i>V</i>&nbsp;+&nbsp;<i>b</i> and compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
+<p class="pp pp2">Plot ln <i>E</i> against ln <i>d</i>, fit the straight line ln <i>E</i>&nbsp;=&nbsp;<i>a</i> ln <i>d</i>&nbsp;+&nbsp;<i>b</i> and compare <i>a</i> and <i>b</i> with the values predicted by the theory.</p>
+<h2>Table <small class="rw">(fill in using Word)</small></h2>
+<table class="pp pp1"><tr><th>Δ<i>V</i> ± <i>ε</i> (V)</th><th><i>E</i> ± <i>ε</i> (kV/m)</th></tr><tr><td>0</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>150</td><td></td></tr></table>
+<table class="pp pp2"><tr><th><i>d</i> ± <i>ε</i> (cm)</th><th>ln <i>d</i> ± <i>ε</i></th><th><i>E</i> ± <i>ε</i> (kV/m)</th><th>ln <i>E</i> ± <i>ε</i></th></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p>Δ<i>V</i> is read on the «VOLTAGE ΔV» multimeter; its error is one unit of the last digit.</p>
-<p>The distance <i>d</i> between the inner faces of the plates is read on the ruler of the bench, just below the inner face of the movable plate; its error is half a division, 0.5 mm. The zero of the ruler is at the inner face of the fixed plate.</p>
-<p><i>E</i> is obtained from the reading of the «OUTPUT E» multimeter. Its error is one unit of the last digit of that reading, converted to field with the scale of the meter: it depends on the scale you use.</p>
-<h2>How it is set up</h2>
-<p>The connections are those of the real setup.</p>
-<p>Voltage between the plates: the red wire goes from the + terminal of 0…300 V of the source to the VΩ socket of the «VOLTAGE ΔV» multimeter. The 10 MΩ resistor is plugged onto that plug, and the red wire of the movable plate comes out of its other end. The blue wire goes from the − terminal to the COM of that multimeter and, with another plug on top, continues to the rod of the field meter, which is earthed and, with it, the fixed plate.</p>
-<p>Field meter: the yellow (+) and black (−) wires feed it from the first output of the source, with its knob turned right up. The red (+) and blue (⊥) wires take its ±10 V output to the VΩ and COM sockets of the «OUTPUT E» multimeter.</p>
-<h2>How it is used</h2>
-<p>Source: the 0…300 V knob sets the voltage Δ<i>V</i> between the plates. Turn it by dragging, or tap a number on its scale; for fine adjustment, until the multimeter reads the value you want, the − and + signs of the panel. The mouse wheel only moves the view closer or farther, also over a knob. The 0…12 V knob feeds the field meter and must stay right up; if you turn it down, the meter stops working and its vanes stop. The 0…50 V one is not used. The mains switch is at the back, above the plug.</p>
-<p>Field meter: its controls and its terminals are on the face at its right-hand end. With a double click on the meter the view moves in front of it. The «Escala» push button goes to the next scale every time it is pressed (1, 10, 100 and again 1 kV/m). The «Cero» thumbwheel is turned by dragging around it or with the «Zero» slider of the panel.</p>
-<p>Movable plate: drag the plate on the left, or its support, along the bench. The «Separation <i>d</i>» box shows the ruler with the eye in the plane of the plate: the inner face is the edge on the right. The wheel (or two fingers) enlarges the box. With a double click on the plate the view is placed edge-on to it, next to the ruler.</p>
-<p>Multimeters: they are switched on and off with their red key. They are already on direct voltage (V⎓): 200 V the one on the left and 20 V the one on the right. The selector is turned by dragging it or by tapping a number. RETENER (hold) freezes the reading, with an H on the screen, and LUZ (light) lights it up.</p>
-<p>Control panel: «Voltage Δ<i>V</i>» turns the 0…300 V knob of the source, «Separation <i>d</i>» moves the movable plate and «Zero» turns the thumbwheel of the meter. The − and + signs move them step by step. The «Scale» button does the same as the push button of the meter and says which scale is active. The buttons of the multimeters bring the view closer to each one; another tap takes you back.</p>
+<p>Δ<i>V</i> is read on the “VOLTAGE Δ<i>V</i>” multimeter: its error is one unit of the last digit.</p>
+<p><i>d</i> is read on the ruler of the bench, below the inner face of the movable plate: its error is half a division, 0.5&nbsp;mm.</p>
+<p>The error of <i>E</i> is one unit of the last digit of “OUTPUT <i>E</i>”, converted into field with the scale.</p>
 <h2>View</h2>
-<p>Drag to rotate; wheel or two fingers to zoom; right button or two fingers to move. With a double click, away from buttons and knobs, you move closer to an instrument, and with another one you go back. The loudspeaker turns the sound on or off.</p>
-<p>With «Show help» on, point at an instrument, or at one of its parts, and a box tells you what it is for in the experiment. On a phone, the first tap explains it and the second one uses the part.</p>
-<p>The orange button shows the charges of the plates and the field lines, which go from the plate at a voltage (+) to the earthed one (−). They are straight and parallel because the field is uniform, and they only bend a little near the edges. There are more lines, and stronger ones, the greater the field: they increase when Δ<i>V</i> is raised or the plates are brought closer.</p>
-<p class="note">Twin of the experiment: parallel-plate capacitor with sides of 283 mm, field meter with three scales and digital multimeters · CC BY-NC-SA 4.0</p>
+<p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
+<p>The 0…12&nbsp;V knob of the power supply feeds the field meter: leave it at its maximum.</p>
+<p class="note">Twin of the experiment · CC BY-NC-SA 4.0</p>
 </template>
 </aside></main>
 <div class="dlg" id="dlg" hidden><div class="dlgc" role="dialog" aria-modal="true"><p>¿Quieres volver a la configuración inicial?</p><div class="dlgb"><button class="hbtn" id="dlgNo" type="button">Cancelar</button><button class="hbtn pri" id="dlgYes" type="button">Sí, empezar de nuevo</button></div></div></div>
