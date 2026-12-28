@@ -1,22 +1,35 @@
 <h2>Objetivo</h2>
-<p>Medir la fuerza electromotriz <i>ε</i> y la resistencia interna <i>R</i><sub>i</sub> de una pila.</p>
+<p class="p1">Medir la fuerza electromotriz <i>ε</i> y la resistencia interna <i>R</i><sub>i</sub> de una pila de 4,5&nbsp;V.</p>
+<p class="p2">Medir la fuerza electromotriz <i>ε</i> y la resistencia interna <i>R</i><sub>i</sub> de una fuente de tensión, un adaptador de 5&nbsp;V.</p>
 <!--exp-->
 <h2>El experimento</h2>
-//@@FILE esq.html
+<div class="p1">
+//@@FILE esq_p1.html
 <p>Las reacciones químicas de una pila mantienen una tensión entre sus bornes. Cuando la pila no da corriente, esa tensión es su fuerza electromotriz, <i>ε</i>. Cuando la pila da una corriente, <i>I</i>, la tensión entre los bornes es menor, porque una parte cae dentro de la pila, cuyo electrolito y cuyos electrodos también tienen resistencia. Es la resistencia interna, <i>R</i><sub>i</sub>.</p>
 <p>En la práctica se cambia la corriente con dos reóstatos, que son resistencias variables, y se mide cada vez la tensión entre los bornes, <i>V</i>. Con esas medidas se obtienen <i>ε</i> y <i>R</i><sub>i</sub>.</p>
+</div>
+<div class="p2">
+//@@FILE esq_p2.html
+<p>Un adaptador de 5&nbsp;V, como el de un ordenador portátil, convierte la tensión alterna de la red en una tensión continua. Cuando el adaptador no da corriente, la tensión entre sus dos clavijas es su fuerza electromotriz, <i>ε</i>. Cuando el adaptador da una corriente, <i>I</i>, la tensión entre las clavijas es menor, porque una parte cae en sus componentes y en su cable, que también tienen resistencia. Es la resistencia interna, <i>R</i><sub>i</sub>.</p>
+<p>En la práctica se cambia la corriente con dos reóstatos, que son resistencias variables, y se mide cada vez la tensión entre las clavijas, <i>V</i>. Con esas medidas se obtienen <i>ε</i> y <i>R</i><sub>i</sub>.</p>
+</div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Cuando la pila da una intensidad <i>I</i>, la tensión entre sus bornes, <i>V</i>, es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
-<div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Tensión en bornes de la pila"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
+<p class="p1">Cuando la pila da una intensidad <i>I</i>, la tensión entre sus bornes, <i>V</i>, es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
+<p class="p2">Cuando el adaptador da una intensidad <i>I</i>, la tensión entre sus clavijas, <i>V</i>, es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
+<div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Tensión entre los bornes"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
 <h2>Qué hacer</h2>
-<p>Al abrir, la pila ya da corriente. Los dos reóstatos y el amperímetro están en serie con ella, y el voltímetro mide la tensión entre sus bornes, <i>V</i>. La pila, de petaca o de 9&nbsp;V, se elige en la cabecera.</p>
-<p><b>1. Ajusta la intensidad.</b> Al mover los reóstatos cambia la resistencia del circuito y, con ella, la intensidad que da la pila, <i>I</i>. Acércate primero con el de 100&nbsp;Ω, que la cambia mucho, y afina después con el de 10&nbsp;Ω, hasta leer <i>I</i>&nbsp;=&nbsp;0,1&nbsp;A en el amperímetro.</p>
+<p class="p1">Al abrir, la pila ya da corriente. Los dos reóstatos y el amperímetro están en serie con ella, y el voltímetro mide la tensión entre sus bornes, <i>V</i>.</p>
+<p class="p2">Al abrir, el adaptador ya da corriente. Sus dos clavijas están enchufadas en el voltímetro, que mide la tensión entre ellas, <i>V</i>. De esas clavijas salen también los cables del circuito, con los dos reóstatos y el amperímetro en serie.</p>
+<p><b>1. Ajusta la intensidad.</b> Al mover los reóstatos cambia la resistencia del circuito y, con ella, la intensidad de la corriente, <i>I</i>. Acércate primero con el de 100&nbsp;Ω, que la cambia mucho, y afina después con el de 10&nbsp;Ω, hasta leer <i>I</i>&nbsp;=&nbsp;0,1&nbsp;A en el amperímetro.</p>
 <p><b>2. Anota <i>I</i> y <i>V</i>.</b> <i>V</i> se lee en el voltímetro.</p>
-<p><b>3. Repite con otras intensidades,</b> hasta 1&nbsp;A, de 0,1 en 0,1&nbsp;A. Cuanta más corriente da la pila, menor es la tensión entre sus bornes.</p>
-<p><b>4. Calcula <i>ε</i> y <i>R</i><sub>i</sub>.</b> Representa <i>V</i> frente a <i>I</i>, ajusta una recta y obtén <i>ε</i> y <i>R</i><sub>i</sub> con sus errores.</p>
+<p class="p1"><b>3. Repite con otras intensidades,</b> hasta 1&nbsp;A, de 0,1 en 0,1&nbsp;A. Cuanta más corriente da la pila, menor es la tensión entre sus bornes.</p>
+<p class="p2"><b>3. Repite con otras intensidades,</b> hasta 1&nbsp;A, de 0,1 en 0,1&nbsp;A. Cuanta más corriente da el adaptador, menor es la tensión entre sus clavijas. La tensión baja muy poco en cada paso, una o dos centésimas de voltio, así que anota todas sus cifras.</p>
+<p class="p1"><b>4. Calcula <i>ε</i> y <i>R</i><sub>i</sub>.</b> Representa <i>V</i> frente a <i>I</i>, ajusta una recta y obtén <i>ε</i> y <i>R</i><sub>i</sub> con sus errores. Calcula también la potencia que da la pila en cada medida, <i>P</i>&nbsp;=&nbsp;<i>V I</i>.</p>
+<p class="p2"><b>4. Calcula <i>ε</i> y <i>R</i><sub>i</sub>.</b> Representa <i>V</i> frente a <i>I</i>, ajusta una recta y obtén <i>ε</i> y <i>R</i><sub>i</sub> con sus errores.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
-<table><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th></tr><tr><td>0,1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>1,0</td><td></td></tr></table>
+<table class="p1"><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th><th><i>P</i> ± <i>ε</i><sub>P</sub> (W)</th></tr><tr><td>0,1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>1,0</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th></tr><tr><td>0,1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>1,0</td><td></td></tr></table>
 <h2>Datos y errores</h2>
 <p>El error de cada medida lo deduces tú, a partir del aparato y de la forma de medir. La <a href="errores.html" target="_blank" rel="noopener">página de errores</a> explica los tipos de error, las medias, la propagación y los ajustes.</p>
 <h2>Vista</h2>

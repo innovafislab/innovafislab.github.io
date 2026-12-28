@@ -38,3 +38,9 @@ L:{
  cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal: se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'},
  /* las teclas, los bornes y los pulsadores */
  ...X}})}
+// los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
+AYU.pan([
+[[],"Cilindro","Elige el metal que se mide. Los cables del calefactor y la sonda pasan a ese cilindro. Con cada uno se hace una serie entera.","Cylinder","It chooses the metal to be measured. The cables of the heater and the probe go to that cylinder. A whole series is taken with each one.",{seg:0,ref:"ci1"}],
+["Tensión de la fuente","Tensión del calefactor","Cambia la tensión del calefactor y, con ella, el calor que da al cilindro en cada segundo. Se deja en 12,0 V, y no se toca en toda la serie, para que ese calor no cambie.","Voltage of the heater","It changes the voltage of the heater and, with it, the heat it gives to the cylinder each second. It is left at 12.0 V and is not touched during the whole series, so that this heat does not change.",{ref:"mv"}],
+[[],"Paso del tiempo","Detiene el tiempo, para leer con calma, o hace que todo vaya 5 o 15 veces más deprisa, también el cronómetro. Las medidas son las mismas.","Speed of time","It stops time, to read calmly, or makes everything go 5 or 15 times faster, including the stopwatch. The measurements are the same.",{seg:1,ref:"cro"}],
+["Empezar de cero","Empezar de cero","Pone el cilindro a la temperatura del laboratorio y arranca a la vez el calefactor y el cronómetro. Se pulsa al empezar cada serie.","Start from zero","It puts the cylinder at the temperature of the laboratory and starts the heater and the stopwatch at the same time. It is pressed at the start of each series.",{ref:"cro"}]]);

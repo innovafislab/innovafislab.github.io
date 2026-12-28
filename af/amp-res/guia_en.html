@@ -1,23 +1,36 @@
 <template id="guiaEN">
 <h2>Aim</h2>
-<p>To measure the electromotive force <i>ε</i> and the internal resistance <i>R</i><sub>i</sub> of a battery.</p>
+<p class="p1">To measure the electromotive force <i>ε</i> and the internal resistance <i>R</i><sub>i</sub> of a 4.5&nbsp;V battery.</p>
+<p class="p2">To measure the electromotive force <i>ε</i> and the internal resistance <i>R</i><sub>i</sub> of a voltage source, a 5&nbsp;V adapter.</p>
 <!--exp-->
 <h2>The experiment</h2>
-//@@FILE esq_en.html
+<div class="p1">
+//@@FILE esq_p1_en.html
 <p>The chemical reactions of a battery maintain a voltage between its terminals. When the battery supplies no current, that voltage is its electromotive force, <i>ε</i>. When the battery supplies a current, <i>I</i>, the voltage between the terminals is lower, because a part of it drops inside the battery, whose electrolyte and electrodes also have resistance. This is the internal resistance, <i>R</i><sub>i</sub>.</p>
 <p>In the experiment, the current is changed with two rheostats, which are variable resistors, and each time the voltage between the terminals, <i>V</i>, is measured. Those measurements give <i>ε</i> and <i>R</i><sub>i</sub>.</p>
+</div>
+<div class="p2">
+//@@FILE esq_p2_en.html
+<p>A 5&nbsp;V adapter, like the one of a laptop, converts the alternating voltage of the mains into a direct voltage. When the adapter supplies no current, the voltage between its two plugs is its electromotive force, <i>ε</i>. When the adapter supplies a current, <i>I</i>, the voltage between the plugs is lower, because a part of it drops in its components and in its cable, which also have resistance. This is the internal resistance, <i>R</i><sub>i</sub>.</p>
+<p>In the experiment, the current is changed with two rheostats, which are variable resistors, and each time the voltage between the plugs, <i>V</i>, is measured. Those measurements give <i>ε</i> and <i>R</i><sub>i</sub>.</p>
+</div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>When the battery supplies a current <i>I</i>, the voltage between its terminals, <i>V</i>, is the electromotive force minus the voltage drop in the internal resistance,</p>
-<div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Voltage across the terminals of the battery"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
+<p class="p1">When the battery supplies a current <i>I</i>, the voltage between its terminals, <i>V</i>, is the electromotive force minus the voltage drop in the internal resistance,</p>
+<p class="p2">When the adapter supplies a current <i>I</i>, the voltage between its plugs, <i>V</i>, is the electromotive force minus the voltage drop in the internal resistance,</p>
+<div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Voltage between the terminals"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
 <h2>What to do</h2>
-<p>On opening, the battery is already supplying current. The two rheostats and the ammeter are in series with it, and the voltmeter measures the voltage between its terminals, <i>V</i>. The battery, a 4.5&nbsp;V one or a 9&nbsp;V one, is chosen in the header.</p>
-<p><b>1. Adjust the current.</b> Moving the rheostats changes the resistance of the circuit and, with it, the current supplied by the battery, <i>I</i>. Get close first with the 100&nbsp;Ω one, which changes it a lot, and then fine-tune with the 10&nbsp;Ω one, until the ammeter reads <i>I</i>&nbsp;=&nbsp;0.1&nbsp;A.</p>
+<p class="p1">On opening, the battery is already supplying current. The two rheostats and the ammeter are in series with it, and the voltmeter measures the voltage between its terminals, <i>V</i>.</p>
+<p class="p2">On opening, the adapter is already supplying current. Its two plugs are in the sockets of the voltmeter, which measures the voltage between them, <i>V</i>. The wires of the circuit also start from those plugs, with the two rheostats and the ammeter in series.</p>
+<p><b>1. Adjust the current.</b> Moving the rheostats changes the resistance of the circuit and, with it, the current, <i>I</i>. Get close first with the 100&nbsp;Ω one, which changes it a lot, and then fine-tune with the 10&nbsp;Ω one, until the ammeter reads <i>I</i>&nbsp;=&nbsp;0.1&nbsp;A.</p>
 <p><b>2. Write down <i>I</i> and <i>V</i>.</b> <i>V</i> is read on the voltmeter.</p>
-<p><b>3. Repeat with other currents,</b> up to 1&nbsp;A, in steps of 0.1&nbsp;A. The more current the battery supplies, the lower the voltage between its terminals.</p>
-<p><b>4. Work out <i>ε</i> and <i>R</i><sub>i</sub>.</b> Plot <i>V</i> against <i>I</i>, fit a straight line and obtain <i>ε</i> and <i>R</i><sub>i</sub> with their errors.</p>
+<p class="p1"><b>3. Repeat with other currents,</b> up to 1&nbsp;A, in steps of 0.1&nbsp;A. The more current the battery supplies, the lower the voltage between its terminals.</p>
+<p class="p2"><b>3. Repeat with other currents,</b> up to 1&nbsp;A, in steps of 0.1&nbsp;A. The more current the adapter supplies, the lower the voltage between its plugs. The voltage falls very little in each step, by one or two hundredths of a volt, so write down all its digits.</p>
+<p class="p1"><b>4. Work out <i>ε</i> and <i>R</i><sub>i</sub>.</b> Plot <i>V</i> against <i>I</i>, fit a straight line and obtain <i>ε</i> and <i>R</i><sub>i</sub> with their errors. Also work out the power supplied by the battery in each measurement, <i>P</i>&nbsp;=&nbsp;<i>V I</i>.</p>
+<p class="p2"><b>4. Work out <i>ε</i> and <i>R</i><sub>i</sub>.</b> Plot <i>V</i> against <i>I</i>, fit a straight line and obtain <i>ε</i> and <i>R</i><sub>i</sub> with their errors.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>
-<table><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th></tr><tr><td>0.1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>1.0</td><td></td></tr></table>
+<table class="p1"><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th><th><i>P</i> ± <i>ε</i><sub>P</sub> (W)</th></tr><tr><td>0.1</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr><tr><td>1.0</td><td></td><td></td></tr></table>
+<table class="p2"><tr><th><i>I</i> ± <i>ε</i><sub>I</sub> (A)</th><th><i>V</i> ± <i>ε</i><sub>V</sub> (V)</th></tr><tr><td>0.1</td><td></td></tr><tr><td>…</td><td></td></tr><tr><td>1.0</td><td></td></tr></table>
 <h2>Data and errors</h2>
 <p>You work out the error of each measurement yourself, from the instrument and the way you measure. The <a href="errores.html" target="_blank" rel="noopener">errors page</a> explains the types of error, means, propagation and fits.</p>
 <h2>View</h2>

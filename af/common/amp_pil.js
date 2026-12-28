@@ -1,5 +1,5 @@
 /* ================= pilas y pinzas de cocodrilo ================= */
-// Pila de petaca (3LR12, 62 × 22 × 67 mm), como la de la foto: vaso plateado, tapa negra y dos lengüetas, la corta (+) y la larga (−). Pila de 9 V (6LR61, 26,5 × 17,5 × 48,5 mm), con sus dos bornes de corchete. Sin marcas
+// Pila de petaca (3LR12, 62 × 22 × 67 mm), como la de la foto: vaso plateado, tapa negra y dos lengüetas, la corta (+) y la larga (−). Sin marcas
 const PIM={tap:mat('#1d1c1b',.46,0,{grain:.000030,gs:.014,cloud:.22,scr:.30,id:'pit'}),len:mat('#ab9d7c',.36,.92,{cloud:.45,scr:.70,id:'pil'}),
  qui:mat('#c4c6c4',.26,.92,{cloud:.35,scr:.40,id:'piq'})};
 // vaso de contorno out (mm, cerrado) y alto h (m), con los cantos redondeados f; el dibujo da la vuelta entera, empezando por el centro de la espalda
@@ -54,10 +54,3 @@ function petaca(cl_){let vu=false;const O=apa('pil'),B=O.B=new Cuerpo(O.g),{h,ht
  const yb=ht-.0006,T={};rotulo(B,.0560,.0170,14,(x,A,C)=>{x.fillStyle='rgba(206,206,198,.62)';tx(x,'+',A/2+14.6,C/2+1.8,5.0,'center',700);tx(x,'−',A/2-14.6,C/2+1.8,5.0,'center',700)},'pis',MX(0,yb+.00012,0,-Math.PI/2));
  for(const s of[1,-1]){const [x0,an,cu,l]=PTC.tab[s],q=T[s]=tira(x0,yb,an,cu,l,w,.00045);B.add(q.g,PIM.len).add(rbox(.0021,.0010,w+.0016,.0003,.01),M.blk2,MX(x0,yb-.0003,0))}
  O.cl={};for(const [k,[s,q,d,c]] of Object.entries(cl_))O.cl[k]=pinzaCo(B,T[s].at(q),V3(...d),T[s].nor(q),c);B.done();return O}
-/* ----- pila de 9 V ----- */
-const P9={w:26.5,d:17.5,h:.0455};
-function pila9(cl){let vu=false;const O=apa('pil9'),B=O.B=new Cuerpo(O.g),{w,d,h}=P9,G=vaso3(cuadro(w,d,2.2),h,.0007),K=12,W=Math.round(G.per*K),H=Math.round(h*1000*K),dib=x=>{x.setTransform(1,0,0,1,0,0);x.fillStyle='#2b2d30';x.fillRect(0,0,W,H);x.fillStyle='#2a6f86';x.fillRect(0,0,W,H*.27);x.fillStyle='#b9bdbe';x.fillRect(0,H*.27,W,.5*K);x.setTransform(K,0,0,K,W/2,0);x.fillStyle='#e8e7df';for(const u of vu?[-G.per/2,G.per/2]:[0]){tx(x,'9 V',u,28.6,12.5,'center',800);tx(x,'ALCALINA',u,34.4,2.9,'center',700);tx(x,'6LR61',u,38.4,2.7,'center',600);tx(x,'+',u+(vu?-6.4:6.4),8.6,6.0,'center',700);tx(x,'−',u-(vu?-6.4:6.4),8.6,6.0,'center',700)}x.fillStyle='#a9aeb0';for(const u of[-1,1])['No recargar.','No arrojar al fuego.'].forEach((t,i)=>tx(x,t,u*(w/2+d/2),24+2.6*i,1.55,'center',500));x.setTransform(1,0,0,1,0,0)},t=canvasTex(W,H,dib),re=()=>{dib(t.image.getContext('2d'));t.needsUpdate=true};t.minFilter=THREE.LinearMipMapLinearFilter;FONTS.push(re);O.vuelta=v=>{if(v!==vu){vu=v;re()}};
- B.add(G,mat('#ffffff',.36,.20,{map:t,grain:.000010,gs:.02,cloud:.25,scr:.45,id:'pil9'})).add(rbox(.0238,.0012,.0148,.0005,.006),PIM.tap,MX(0,h+.0003,0));
- // corchetes: el macho es el positivo y la hembra, de seis pétalos, el negativo
- const y=h+.0008;B.add(lathe([[.0036,0],[.0036,.0004],[.0026,.0010],[.0025,.0018],[.0029,.0026],[.0029,.0032],[.0022,.0037],[0,.0037]],.0004,30),PIM.qui,MX(.00635,y,0)).add(lathe([[.0050,0],[.0050,.0004],[.0043,.0009],[.0045,.0024],[.0041,.0034],[.0033,.0034],[.0030,.0026],[.0030,.0004],[0,.0004]],.0004,48,{mod:t=>1-.05*Math.pow(Math.abs(Math.cos(t*3)),.5),r0:.0031}),PIM.qui,MX(-.00635,y,0));
- O.cl={};for(const [k,[s,dy,dz,q,c]] of Object.entries(cl))O.cl[k]=pinzaCo(B,V3(s*.00635,y+dy,dz),V3(...q),V3(-q[2]*s,0,q[0]*s),c,s>0?.0024:.0040);B.done();return O}
