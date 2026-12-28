@@ -324,7 +324,7 @@ const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa azul de canto negro y, detrás, el laboratorio ================= */
 // Como en el laboratorio: la mesa acaba por delante justo detrás del cilindro y, por la derecha, junto al cojinete; el cilindro, la manivela y la pesa quedan fuera de ella
 const ZF=-.0790,TH=.034,X1=.1015;
-const SCN={tbl:{x0:-1.15,x1:X1,z0:-.62,z1:ZF},edge:{z:ZF,t:TH},ty:.10,piv:[-.01,.0,-.06,.40],tall:430,lab:{az:-140}};
+const SCN={tbl:{x0:-1.15,x1:X1,z0:-.62,z1:ZF},edge:{z:ZF,t:TH},ty:.10,piv:[-.01,.0,-.06,.40],tall:430,lab:{az:-140,dx:.7}};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();

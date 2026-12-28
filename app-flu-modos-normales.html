@@ -2427,7 +2427,7 @@ const mate=(o={})=>{const K=1.02/PELI.ex,f=v=>v.toFixed(4),C=new THREE.Color(.10
    for(const [a,b] of[['vec3(.55,.515,.445)','vec3('+(o.mu||'.545,.506,.424')+')'],['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['if(y<.052)j=1.;','if(y<.048)j=1.;']]){if(!c.frag.includes(a))console.warn('fis_mate: tablero() ha cambiado');c.frag=c.frag.replace(a,b)}}}); // y la rendija de arriba, entera: a medias salía a trozos
 };
 // detrás, una fila de mesas y la pizarra blanca
-salaH({az:174,jx:-.62,dx:.42});mate();
+salaH({az:174,jx:-.62,dx:.7});mate();
 /* ================= el generador de funciones ================= */
 // Caja de metal con dos costados de plástico y el frontal marfil. m: el centro de su base; el frontal mira a +z. FG: medidas del frontal impreso, en décimas de milímetro desde su esquina de arriba a la izquierda, tomadas de la foto; cl, lo que sobresale del frontal el origen de una clavija metida del todo (m). Devuelve los cuerpos que se mueven (kn, el mando; bt, las teclas), la pantalla y las matrices de sus bornes
 const FG={w:1440,h:580,y:.0500,z:.0672,cl:.0014,bt:[410,565,720,871],by:438,kn:[1258,186],bo:[[1168,449],[1349,449]],pan:[60,35,950,215]},fgP=(X,Y)=>[mm((X-FG.w/2)/10),FG.y+mm((FG.h/2-Y)/10)];
