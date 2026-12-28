@@ -108,6 +108,15 @@ Los apartados son siempre los mismos y en este orden: Objetivo, Fundamento, Qué
 - **Vista.** La frase común («Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.») y, solo si hace falta, un aviso de manejo o de seguridad.
 - Texto seguido, sin viñetas ni guiones largos para incisos. Frases sencillas y completas. La versión inglesa dice lo mismo, frase por frase, con los botones como salen en inglés.
 
+## Mostrar ayuda
+
+Con el botón encendido, lo que se señala queda rodeado por un aro y un recuadro dice qué papel tiene en la práctica. Cómo se pone y cómo se comprueba: `af/common/tfe_ayu.md`.
+
+- Primero, para qué sirve en esa práctica; cómo es por dentro, solo si explica algo del experimento. Lo evidente (un cable, un soporte, la mesa) no lleva texto.
+- Cada botón, mando, piloto, interruptor y borne de un aparato lleva el suyo, se use o no. El profesor, el 28 dic 2026: «todos los botones de los aparatos estar explicados y saber su función cuál es». Si no se usa, se dice.
+- El mismo mando dice lo mismo en todos los bloques: `common/ayu_gen.js`.
+- Hasta unos 240 caracteres, en frases cortas y sin guiones largos, en español y en inglés.
+
 ## En la web
 
 - La tarjeta de la práctica lleva una captura real de su simulación, recortada cerca de lo que la identifica, en claro y en oscuro, con la ecuación fundamental encima.
