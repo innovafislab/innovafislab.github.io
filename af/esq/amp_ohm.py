@@ -1,38 +1,42 @@
-# Ley de Ohm: dos resistencias en serie y en paralelo
-from esq import *
+# Ley de Ohm: dos resistencias en serie y en paralelo, con la corriente que las recorre. Lo mueve af/amp-ohm/dib.js
+from mov import *
 CAR='amp-ohm'
+io=lambda k,n:GC(k,''.join(Bc(0,0,2.8,AZ) for i in range(n)))
 def serie(en):
     t=lambda a,b:b if en else a
     # fuente a la izquierda; amperímetro arriba; R1 y R2 en la rama de la derecha
-    o=P([(40,84),(40,28),(88,28)])+ME_(101,28,'A',NA)+P([(114,28),(190,28),(190,42)])+RE(190,60,'_R_~{1}',1)+P([(190,78),(190,92)])+RE(190,110,'_R_~{2}',1)+P([(190,128),(190,146),(40,146),(40,97)])+PI(40,89)
-    o+=ND(190,36)+ND(190,137)+P([(190,36),(264,36),(264,74)],None,1.4)+ME_(264,87,'V',NA)+P([(264,100),(264,137),(190,137)],None,1.4)
-    return o+F(150,28,170,28,AZ,2,8)+T(160,20,'_I_',AZ,13)+T(101,11,t('amperímetro','ammeter'),NA,12.5)+T(264,153,t('voltímetro','voltmeter'),NA,12.5)
+    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NA)+P([(104,30),(180,30),(180,42)])+RE(180,60,'',1)+P([(180,78),(180,92)])+RE(180,110,'',1)+P([(180,128),(180,148),(30,148),(30,99)])+PI(30,91)+T(196,65,'_R_~{1}',None,13,'start')+T(196,115,'_R_~{2}',None,13,'start')
+    o+=ND(180,36)+ND(180,138)+P([(180,36),(250,36),(250,74)],None,1.4)+ME_(250,87,'V',NA)+P([(250,100),(250,138),(180,138)],None,1.4)+io('io',9)
+    o+=T(91,11,t('amperímetro','ammeter'),NA,12.5)+T(244,154,t('voltímetro','voltmeter'),NA,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
+    # las tensiones, una encima de otra
+    x=296;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,NA,x,NA)+GC('t1',T(x+30,0,'_V_~{1}',NA,13,'start'))+GC('t2',T(x+30,0,'_V_~{2}',NA,13,'start'))+T(x+13,28,'_V_',NA,14)
+    s=svg(344,160,o,t('Circuito con dos resistencias en serie: por las dos pasa la misma corriente, y la tensión total es la suma de sus tensiones. Un amperímetro en el circuito y un voltímetro entre los extremos de las dos.','Circuit with two resistors in series: the same current flows through both, and the total voltage is the sum of their voltages. An ammeter in the circuit and a voltmeter between the ends of both.'))
+    return FIG(s,'os1',[t('La corriente no tiene otro camino, así que por las dos resistencias pasa la misma.','The current has no other path, so the same one flows through both resistors.'),
+      t('La tensión de la fuente se reparte entre las dos. La total, %s, es la suma de %s y %s.','The voltage of the supply is shared between the two. The total, %s, is the sum of %s and %s.')%(it('V'),it('V','1'),it('V','2')),
+      t('Con el doble de tensión pasa el doble de corriente. Es la ley de Ohm.','With twice the voltage, twice the current flows. This is Ohm’s law.')],1)
 def para(en):
     t=lambda a,b:b if en else a
-    o=P([(40,84),(40,28),(88,28)])+ME_(101,28,'A',NA)+P([(114,28),(250,28)])+P([(172,28),(172,68)])+P([(250,28),(250,68)])+RE(172,86,'_R_~{3}',1)+RE(250,86,'_R_~{4}',1)+P([(172,104),(172,146)])+P([(250,104),(250,146)])+P([(250,146),(40,146),(40,97)])+PI(40,89)
-    o+=ND(172,28)+ND(172,146)+P([(250,28),(312,28),(312,74)],None,1.4)+ND(250,28)+ND(250,146)+ME_(312,87,'V',NA)+P([(312,100),(312,146),(250,146)],None,1.4)
-    return o+F(148,28,166,28,AZ,2,8)+T(157,20,'_I_',AZ,13)+T(101,11,t('amperímetro','ammeter'),NA,12.5)+T(311,162,t('voltímetro','voltmeter'),NA,12.5)+F(172,42,172,60,AZ,1.8,7)+F(250,42,250,60,AZ,1.8,7)
-def p1(en):
-    t=lambda a,b:b if en else a
-    return svg(330,166,serie(en)+T(56,114,t('fuente','supply'),None,13,'start'),t('Circuito con dos resistencias en serie: fuente, amperímetro en el circuito y voltímetro entre los extremos de las dos.','Circuit with two resistors in series: supply, ammeter in the circuit and voltmeter between the ends of both.'))
-def p2(en):
-    t=lambda a,b:b if en else a
-    return svg(344,168,para(en)+T(56,114,t('fuente','supply'),None,13,'start'),t('Circuito con dos resistencias en paralelo: la corriente se reparte entre las dos y el voltímetro mide la tensión común.','Circuit with two resistors in parallel: the current is shared between both and the voltmeter measures the common voltage.'))
+    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NA)+P([(104,30),(222,30)])+P([(150,30),(150,70)])+P([(222,30),(222,70)])+RE(150,88,'',1)+RE(222,88,'',1)+P([(150,106),(150,148)])+P([(222,106),(222,148)])+P([(222,148),(30,148),(30,99)])+PI(30,91)+T(137,93,'_R_~{3}',None,13,'end')+T(209,93,'_R_~{4}',None,13,'end')
+    o+=ND(150,30)+ND(150,148)+P([(222,30),(272,30),(272,75)],None,1.4)+ND(222,30)+ND(222,148)+ME_(272,88,'V',NA)+P([(272,101),(272,148),(222,148)],None,1.4)+io('i3',6)+io('i4',7)
+    o+=T(91,11,t('amperímetro','ammeter'),NA,12.5)+T(268,164,t('voltímetro','voltmeter'),NA,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
+    x=306;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,AZ,x,AZ)+GC('t1',T(x+13,0,'_I_~{3}','#fff',13))+GC('t2',T(x+13,0,'_I_~{4}','#fff',13))+T(x+13,28,'_I_',AZ,14)
+    s=svg(344,168,o,t('Circuito con dos resistencias en paralelo: la corriente se reparte entre las dos, y el voltímetro mide la tensión común.','Circuit with two resistors in parallel: the current is shared between both, and the voltmeter measures the common voltage.'))
+    return FIG(s,'os2',[t('Las dos están conectadas a los mismos puntos, así que tienen la misma tensión, %s.','Both are connected to the same points, so they have the same voltage, %s.')%it('V'),
+      t('La corriente se reparte, más por la resistencia menor. La total, %s, es la suma de %s e %s.','The current is shared, more through the smaller resistor. The total, %s, is the sum of %s and %s.')%(it('I'),it('I','3'),it('I','4')),
+      t('Con el doble de tensión pasa el doble de corriente por cada una. Es la ley de Ohm.','With twice the voltage, twice the current flows through each one. This is Ohm’s law.')],1)
 def p0(en):
     t=lambda a,b:b if en else a;o=''
-    def ser(x):return P([(x,62),(x,30),(x+34,30)])+RE(x+52,30,'_R_~{1}')+L(x+70,30,x+84,30)+RE(x+102,30,'_R_~{2}')+P([(x+120,30),(x+136,30),(x+136,112),(x,112),(x,75)])+PI(x,67)
-    def par(x):return P([(x,62),(x,30),(x+108,30)])+P([(x+50,30),(x+50,52)])+P([(x+108,30),(x+108,52)])+RE(x+50,70,'_R_~{3}',1)+RE(x+108,70,'_R_~{4}',1)+P([(x+50,88),(x+50,112)])+P([(x+108,88),(x+108,112),(x,112),(x,75)])+ND(x+50,30)+ND(x+50,112)+PI(x,67)
-    return svg(344,140,ser(18)+par(196)+T(86,134,t('en serie','in series'))+T(250,134,t('en paralelo','in parallel')),t('A la izquierda, dos resistencias en serie, una detrás de otra. A la derecha, dos en paralelo, una al lado de otra.','On the left, two resistors in series, one after the other. On the right, two in parallel, side by side.'))
-DIB={'p0':p0,'p1':p1,'p2':p2}
-EXP=[('p0','p0',['La intensidad de la corriente que atraviesa un conductor óhmico, <i>I</i>, es proporcional a la tensión entre sus extremos, <i>V</i>. El cociente entre la tensión y la intensidad es la resistencia del conductor, <i>R</i>. Es la ley de Ohm.',
-  'En esta parte montas tú el circuito, con dos resistencias. Si están en serie, <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>, la intensidad es la misma en las dos y sus tensiones se suman. Si están en paralelo, <i>R</i><sub>3</sub> y <i>R</i><sub>4</sub>, la tensión es la misma en las dos y sus intensidades se suman. El amperímetro se intercala en el circuito, para que toda la corriente pase por él, y el voltímetro se conecta a los dos puntos entre los que se quiere medir la tensión.'],
-  ['The current that flows through an ohmic conductor, <i>I</i>, is proportional to the voltage between its ends, <i>V</i>. The ratio of the voltage to the current is the resistance of the conductor, <i>R</i>. This is Ohm’s law.',
-  'In this part you build the circuit yourself, with two resistors. If they are in series, <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>, the current is the same in both and their voltages add up. If they are in parallel, <i>R</i><sub>3</sub> and <i>R</i><sub>4</sub>, the voltage is the same across both and their currents add up. The ammeter is inserted in the circuit, so that all the current goes through it, and the voltmeter is connected to the two points between which the voltage is to be measured.']),
- ('p1 pm','p1',['La intensidad de la corriente que atraviesa un conductor óhmico, <i>I</i>, es proporcional a la tensión entre sus extremos, <i>V</i>. El cociente entre la tensión y la intensidad es la resistencia del conductor, <i>R</i>. Es la ley de Ohm.',
-  'En esta parte, una fuente alimenta dos resistencias en serie, <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>. Por las dos pasa la misma intensidad, porque la corriente no tiene otro camino, y la tensión total es la suma de sus tensiones. El amperímetro se intercala en el circuito, para que toda la corriente pase por él, y el voltímetro se conecta a los dos puntos entre los que se quiere medir la tensión.'],
-  ['The current that flows through an ohmic conductor, <i>I</i>, is proportional to the voltage between its ends, <i>V</i>. The ratio of the voltage to the current is the resistance of the conductor, <i>R</i>. This is Ohm’s law.',
-  'In this part, a source feeds two resistors in series, <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>. The same current flows through both, because the current has no other path, and the total voltage is the sum of their voltages. The ammeter is inserted in the circuit, so that all the current goes through it, and the voltmeter is connected to the two points between which the voltage is to be measured.']),
- ('p2 pm','p2',['La intensidad de la corriente que atraviesa un conductor óhmico, <i>I</i>, es proporcional a la tensión entre sus extremos, <i>V</i>. El cociente entre la tensión y la intensidad es la resistencia del conductor, <i>R</i>. Es la ley de Ohm.',
-  'En esta parte, una fuente alimenta dos resistencias en paralelo, <i>R</i><sub>3</sub> y <i>R</i><sub>4</sub>. Las dos tienen la misma tensión, porque están conectadas a los mismos puntos, y la intensidad total es la suma de sus intensidades, porque la carga se conserva. El amperímetro se intercala en el circuito, para que toda la corriente pase por él, y el voltímetro se conecta a los dos puntos entre los que se quiere medir la tensión.'],
-  ['The current that flows through an ohmic conductor, <i>I</i>, is proportional to the voltage between its ends, <i>V</i>. The ratio of the voltage to the current is the resistance of the conductor, <i>R</i>. This is Ohm’s law.',
-  'In this part, a source feeds two resistors in parallel, <i>R</i><sub>3</sub> and <i>R</i><sub>4</sub>. Both have the same voltage, because they are connected to the same points, and the total current is the sum of their currents, because charge is conserved. The ammeter is inserted in the circuit, so that all the current goes through it, and the voltmeter is connected to the two points between which the voltage is to be measured.'])]
+    x=18;o+=P([(x,62),(x,30),(x+34,30)])+RE(x+52,30,'_R_~{1}')+L(x+70,30,x+84,30)+RE(x+102,30,'_R_~{2}')+P([(x+120,30),(x+136,30),(x+136,112),(x,112),(x,75)])+PI(x,67)+io('ia',8)
+    x=196;o+=P([(x,62),(x,30),(x+108,30)])+P([(x+50,30),(x+50,52)])+P([(x+108,30),(x+108,52)])+RE(x+50,70,'_R_~{3}',1)+RE(x+108,70,'_R_~{4}',1)+P([(x+50,88),(x+50,112)])+P([(x+108,88),(x+108,112),(x,112),(x,75)])+ND(x+50,30)+ND(x+50,112)+PI(x,67)+io('i3',5)+io('i4',7)
+    s=svg(344,140,o+T(86,134,t('en serie','in series'))+T(250,134,t('en paralelo','in parallel')),t('A la izquierda, dos resistencias en serie, una detrás de otra. A la derecha, dos en paralelo, una al lado de otra.','On the left, two resistors in series, one after the other. On the right, two in parallel, side by side.'))
+    return FIG(s,'os0',[t('En serie, por las dos resistencias pasa la misma corriente, y sus tensiones se suman.','In series, the same current flows through both resistors, and their voltages add up.'),
+      t('En paralelo, las dos tienen la misma tensión, y sus corrientes se suman.','In parallel, both have the same voltage, and their currents add up.')],0)
+DIB={'p0':p0,'p1':serie,'p2':para}
+A1,I1='La intensidad de la corriente que atraviesa un conductor óhmico, <i>I</i>, es proporcional a la tensión entre sus extremos, <i>V</i>. El cociente entre la tensión y la intensidad es la resistencia del conductor, <i>R</i>. Es la ley de Ohm.','The current that flows through an ohmic conductor, <i>I</i>, is proportional to the voltage between its ends, <i>V</i>. The ratio of the voltage to the current is the resistance of the conductor, <i>R</i>. This is Ohm’s law.'
+AV=' El amperímetro se intercala en el circuito, para que toda la corriente pase por él, y el voltímetro se conecta a los dos puntos entre los que se quiere medir la tensión.',' The ammeter is inserted in the circuit, so that all the current goes through it, and the voltmeter is connected to the two points between which the voltage is to be measured.'
+EXP=[('p0','p0',[A1,'En esta parte montas tú el circuito, con dos resistencias en serie, <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>, o en paralelo, <i>R</i><sub>3</sub> y <i>R</i><sub>4</sub>.'+AV[0]],
+  [I1,'In this part you build the circuit yourself, with two resistors in series, <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>, or in parallel, <i>R</i><sub>3</sub> and <i>R</i><sub>4</sub>.'+AV[1]]),
+ ('p1 pm','p1',[A1,'En esta parte, una fuente alimenta dos resistencias en serie, <i>R</i><sub>1</sub> y <i>R</i><sub>2</sub>.'+AV[0]],
+  [I1,'In this part, a source feeds two resistors in series, <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>.'+AV[1]]),
+ ('p2 pm','p2',[A1,'En esta parte, una fuente alimenta dos resistencias en paralelo, <i>R</i><sub>3</sub> y <i>R</i><sub>4</sub>.'+AV[0]],
+  [I1,'In this part, a source feeds two resistors in parallel, <i>R</i><sub>3</sub> and <i>R</i><sub>4</sub>.'+AV[1]])]

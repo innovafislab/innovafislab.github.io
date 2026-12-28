@@ -61,6 +61,7 @@ const HLG={ra:[RA.C],rb:[RB.C]};
 mcSl(()=>({l:()=>'<span class="lg">Reóstato </span>100 Ω',n:'Cursor del reóstato de 100 Ω',a:0,b:1,s:.002,f:.005,g:()=>S.u[0],w:v=>setU(0,v),hl:'ra'}));
 mcSl(()=>({l:()=>'<span class="lg">Reóstato </span>10 Ω',n:'Cursor del reóstato de 10 Ω',a:0,b:1,s:.002,f:.005,g:()=>S.u[1],w:v=>setU(1,v),hl:'rb'}));
 polB([['Voltímetro',VM,'V'],['Amperímetro',AM,'A']]);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,VM,AM,RA,RB,PT,ADA,HOR,HA,HR,HZ,COR,solve,mide,setBat,setU,setDial,enciende,NOW:()=>NOW,cable,VIA,LAY,layout};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
