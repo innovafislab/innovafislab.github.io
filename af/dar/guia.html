@@ -1,17 +1,23 @@
+<!--exp-->
+<h2>El experimento</h2>
+//@@FILE esq.html
+<p>El agua de un depósito recorre una tubería horizontal y roza con ella. El rozamiento gasta parte de su energía, y la presión disminuye a lo largo del tubo, como muestran las columnas de agua, cada vez más bajas.</p>
+<p>Lo que se pierde depende del factor de fricción, <i>f</i>, y este, de cómo avanza el agua, en capas que no se mezclan si va despacio (régimen laminar) o con remolinos si va deprisa (régimen turbulento). El número de Reynolds, <i>Re</i>, que compara su inercia con su viscosidad, dice en cuál está.</p>
+<!--/exp-->
 <h2>Objetivo</h2>
 <p>Medir el factor de fricción de Darcy <i>f</i> de una tubería lisa y ver qué ecuación lo describe según el número de Reynolds.</p>
 <h2>Fundamento</h2>
-<p>Por el rozamiento, el agua baja una altura <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub> entre el primer tubo vertical y el último:</p>
+<p>Entre el primer tubo vertical y el último, el agua baja una altura <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub>, que cumple la ecuación de Darcy-Weisbach,</p>
 <div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f igual a f por L u al cuadrado partido por dos g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
 <p>donde <i>L</i> es la distancia entre los dos tubos, <i>D</i>, el diámetro interior de la tubería y <i>u</i>, la velocidad del agua. El número de Reynolds es</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re igual a ro u D partido por mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
-<p>Por debajo de unos 2100, el régimen es laminar y se cumple la ley de Hagen-Poiseuille:</p>
+<p>Por debajo de unos 2100, el régimen es laminar y se cumple la ley de Hagen-Poiseuille,</p>
 <div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f igual a 64 partido por Re"><i>f</i> = 64/<i>Re</i></div>
-<p>Por encima de unos 4000, es turbulento y se cumple la ecuación de Blasius:</p>
+<p>Por encima de unos 4000, es turbulento y se cumple la ecuación de Blasius,</p>
 <div class="eq" data-tex="f=\dfrac{0{,}316}{\sqrt[4]{Re}}" aria-label="f igual a 0,316 partido por la raíz cuarta de Re"><i>f</i> = 0,316/<i>Re</i><sup>1/4</sup></div>
 <h2>Qué hacer</h2>
 <p><b>Tubería.</b> Pulsa «Medir <i>D</i> y <i>L</i>» y mide <i>D</i> con el calibre, por dentro, y <i>L</i> con la regla.</p>
-<p><b>Una medida.</b> Elige la altura <i>H</i> del agua con «Nivel» y, cuando las columnas se paren, lee <i>h</i><sub>1</sub> y <i>h</i><sub>2</sub>. Pulsa «Recoger agua» y, cuando haya unos 700&nbsp;mL, «Parar». Lee el volumen <i>V</i> y el tiempo <i>t</i>: el caudal es <i>Q</i>&nbsp;=&nbsp;<i>V</i>/<i>t</i>.</p>
+<p><b>Una medida.</b> Elige la altura <i>H</i> del agua con «Nivel» y, cuando las columnas se paren, lee <i>h</i><sub>1</sub> y <i>h</i><sub>2</sub>. Pulsa «Recoger agua» y, cuando haya unos 700&nbsp;mL, «Parar». Lee el volumen <i>V</i> y el tiempo <i>t</i>. El caudal es <i>Q</i>&nbsp;=&nbsp;<i>V</i>/<i>t</i>.</p>
 <p>Repítela con 11 alturas <i>H</i>, repartidas entre la más baja y la más alta.</p>
 <p><b>Resultado.</b> Calcula <i>u</i>, <i>Re</i> y <i>f</i>. Representa <i>f</i> frente a <i>Re</i> junto con las dos ecuaciones. Representa después ln&nbsp;<i>f</i> frente a ln&nbsp;<i>Re</i> y ajusta una recta con los puntos del mismo régimen.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
