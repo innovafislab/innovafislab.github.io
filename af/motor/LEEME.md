@@ -43,6 +43,19 @@ Desde el 25 de diciembre, las diez prácticas de Acústica y Fluidos están sobr
 - Los latones, azules y rojos que iban bien con la sala antigua salen aquí demasiado vivos: hay que rebajarlos.
 - `node af/t/med.js <práctica>` y `corre.sh` no cambian. Al añadir líneas a `a.js`, `python3 af/f/corre_lineas.py <práctica> <n> [desde]` (desde `af/f`) corre los números de las dos listas, y `python3 fis.py <práctica>` las vuelve a comprobar sin repetir las capturas.
 
+## Un escalón más de realismo (`af/ond-nueva`, 28 dic 2026; en prueba)
+
+Hecho mirando la foto real de la ficha y una imagen trazada con Blender de la misma escena. Lo que delataba a la práctica eran, por este orden, los materiales, la luz pareja y las sombras de contacto. Nada de arañazos, abolladuras ni suciedad: al profesor le parece «decadente».
+
+- **Texturas que se pintan al abrir (`mad.js`, `horno`).** No se descarga ninguna imagen: la tarjeta las pinta una vez y luego se leen como una foto. `HORNO` las pide con los demás programas (`pre.js`) y las pinta antes de la primera imagen. El ruido sale de una textura pequeña (`BLAN`), una lectura por punto: con ruido calculado, cada programa se alargaba demasiado. Cómo se repite una textura se dice **antes** de pintarla (`rep`): después no hace caso, y el borde salía estirado en rayas.
+- **Madera.** Anillos alrededor de una médula que serpentea, fibras de tres tamaños y poros (`anillos`, `fibras`, `poros`). `cajaM`, una caja entera en una sola imagen; `torneada`, una pieza de torno por su perfil; `taco`, un bloque.
+- **Metal rectificado (`rectificado`, `enCaja`).** El reflejo, corrido a lo ancho de las rayas (cinco lecturas), y lo que la pieza tiene debajo, visto en ella (`debajo`, `tapaR`).
+- **Luz (`env.js`, con `luz_ond.py`).** El panorama de siempre, con los ventanales hacia el fondo: un lado claro, otro en sombra, y las sombras hacia quien mira.
+- **Planos con luz propia (`BAKE.plano`, en `luz.js`).** La tapa de una caja o el trozo de mesa del montaje, con su propia imagen de luz, más fina. Se llama en `a.js`, antes de arrancar. Si no se usa, el motor hace lo mismo que antes.
+- **El tablero (`tableroR`).** Moteado fino, la luz que le devuelven las piezas claras y rojas (`REB`) y la sombra de contacto de lo que se puede mover (`CTO`, `uCl`), calculada con una fórmula: la otra, la de lo que se mueve, sale borrosa. La luz devuelta se anula en el contacto; si no, queda un filo oscuro alrededor.
+- `sombraFina`: con la luz de lado, lo alto y fino dejaba en la mesa un abanico de rayas; las muestras se giran en cada punto.
+- **Lo que pesa y lo que cuesta.** Unos 11 kB más de descarga (comprimida). En la máquina de pruebas, sin tarjeta gráfica: lo mismo por imagen con todo quieto, y alrededor de un 10 % más con algo en marcha. **En el portátil del profesor y en un móvil está sin medir.**
+
 ## La sala del motor (`env.js`, `eng.js`)
 
 Es la que sale si la práctica no trae la suya.

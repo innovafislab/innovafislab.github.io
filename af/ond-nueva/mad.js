@@ -29,7 +29,7 @@ vec4 clara(vec3 p,float px){vec3 a=anillos(p,vec2(-61.,17.),2.3,px);float f=fibr
  float d=.115*a.x*(.55+.9*a.y)+.155*(f-.5)+.050*(v-.5)+.12*(m-.5)+.10*po;vec3 c=vec3(.745,.585,.365)*exp(-d*vec3(.80,1.05,1.55));c*=1.+.05*(vn(vec3(p.x*.006,p.yz*.05)+4.)-.5);return vec4(c,.62-.55*po-.22*(1.-f)-.10*a.x);}
 // la misma madera, teñida: el tinte entra más en la fibra abierta, y el barniz lo deja hondo
 vec4 roja(vec3 p,float px){vec3 a=anillos(p,vec2(-47.,-12.),2.6,px);float f=fibras(p+vec3(40.,3.,9.)),po=poros(p.xz+vec2(17.,p.y*3.),.46,vec2(6.4,.42)),m=fb(vec3(p.x*.022,p.yz*.055)+2.),v=vn(vec3(p.x*.05,p.yz*.55)+11.);
- float d=.62+.40*a.x*(.35+.9*a.y)+.62*(f-.5)+.30*(v-.5)+.62*(m-.5)+.42*po;return vec4(vec3(.385,.130,.103)*exp(-d*vec3(.74,1.34,1.26)),.60-.45*po-.25*(1.-f)-.12*a.x);}
+ float d=.62+.40*a.x*(.35+.9*a.y)+.62*(f-.5)+.30*(v-.5)+.62*(m-.5)+.42*po;return vec4(vec3(.368,.126,.101)*exp(-d*vec3(.74,1.34,1.26)),.60-.45*po-.25*(1.-f)-.12*a.x);}
 vec4 pinta(vec2 g){float px=1./${KM.toFixed(1)};vec2 m=g*px-1.;vec4 c;if(m.y<89.){c=clara(vec3(m.x,0.,m.y-44.),px);}else if(m.y<145.){c=roja(vec3(m.x,30.,m.y-91.),px);}else c=roja(vec3(m.x+300.,-20.,m.y-147.),px);return vec4(sqrt(c.rgb),clamp(c.a,0.,1.));}`):null;
 // Qué trozo de la imagen toca a cada cara. q: el punto, en mm, en coordenadas de la caja; Y: altura desde su fondo. La tapa, clara, lleva un filete rojo alrededor, el canto de la chapa; los costados llegan rojos hasta tres milímetros del fondo, donde asoma la tabla de abajo
 const cajaM=lt=>TCJ?mat('#ffffff',.40,0,{id:'caja',dust:.016,uniforms:{tCJ:{value:TCJ},tLp:lt},head:'uniform sampler2D tCJ,tLp;\n#define KJ vec2('+(1/182).toFixed(8)+','+(1/200).toFixed(8)+')\n',
@@ -58,13 +58,13 @@ const torneada=(id,P,o)=>{if(!HQ)return mat(o.hex,.4,0,{id});const R=Math.max(..
  float t=(u.x-.5)*6.2831853;vec3 p=vec3(y,r*cos(t),r*sin(t));float px=${(L*1000/tb).toFixed(4)};vec3 a=anillos(p,vec2(${(o.med||[-22,9]).join('.,')}.),${(o.an||2.1).toFixed(2)},px);float f=fibras(p),po=poros(vec2(p.x,t*r+90.),${(o.po??.3).toFixed(2)},vec2(3.4,.40)),m=fb(vec3(p.x*.03,p.yz*.09));
  // en la testa (caras que miran a lo largo de la fibra) el barniz oscurece más
  float d=${(o.ka??.30).toFixed(3)}*a.x*(.5+.9*a.y)+${(o.kf??.34).toFixed(3)}*(f-.5)+.22*(m-.5)+${(o.kp??.16).toFixed(3)}*po;return vec4(sqrt(vec3(${lin(o.hex).toArray().map(x=>x.toFixed(4)).join(',')})*exp(-d*vec3(.75,1.10,1.55))),clamp(.6-.4*po-.2*(1.-f),0.,1.));}`,{PF:{value:V.map(q=>V3(...q.map(x=>x*1000)))}},THREE.RepeatWrapping);
- const OP=o.ax==='x'?'vec3(-vOP.y,vOP.x,vOP.z)':'vOP';return mat('#ffffff',o.ro??.24,0,Object.assign(o.caja?enCaja({},o.caja):{},{id,dust:o.dust??.012,uniforms:Object.assign({tTo:{value:t}},o.caja),head:'uniform sampler2D tTo;\n'+(o.caja?'uniform vec4 uCa,uCh;uniform vec3 uCc;\n':''),frag:`{vec3 Q=${OP};float r=length(Q.xz),v=(Q.y+${k.toFixed(3)}*(${R.toFixed(5)}-r)-(${v0.toFixed(5)}))*${(1/L).toFixed(5)};// el ángulo salta de −π a π: las pendientes, medidas aparte
+ const OP=o.ax==='x'?'vec3(-vOP.y,vOP.x,vOP.z)':'vOP';return mat('#ffffff',o.ro??.24,0,Object.assign(o.caja?enCaja({},o.caja):{},{id,dust:o.dust??.012,uniforms:Object.assign({tTo:{value:t}},o.caja),head:'uniform sampler2D tTo;\n'+(o.caja&&CORTO?'uniform vec4 uCa,uCh;uniform vec3 uCc;\n':''),frag:`{vec3 Q=${OP};float r=length(Q.xz),v=(Q.y+${k.toFixed(3)}*(${R.toFixed(5)}-r)-(${v0.toFixed(5)}))*${(1/L).toFixed(5)};// el ángulo salta de −π a π: las pendientes, medidas aparte
  float e=gW/max(r*6.2831853,1e-4);vec2 u=vec2(atan(Q.z,Q.x)*.15915494+.5,v);vec4 T=textureGrad(tTo,u,vec2(e,0.),vec2(0.,gW*${(1/L).toFixed(4)}));diffuseColor.rgb=T.rgb*T.rgb;
  // marcas del torno, casi borradas por el barniz
  float l=clamp((.00042/gW-.6)/1.4,0.,1.);roughnessFactor=clamp(roughnessFactor+(.55-T.a)*.16+(tz(9.,0.).g-.5)*.10,.10,.8);if(l>0.)normal=bumpN(normal,-vViewPosition,(sin(Q.y*9500.+tz(3.,0.).r*3.)*.0000011+T.a*.000012)*l);}`}))};
 /* ----- aluminio y acero rectificados a lo largo ----- */
 // La muela deja rayas finísimas a lo largo de la barra: el reflejo se corre a lo ancho y casi nada a lo largo. enCaja(o, u): además refleja la tapa de la caja que tiene debajo
-const rectificado=(o={})=>({
+const rectificado=(o={})=>!CORTO?{}:({
  frag:`{float h=clamp((.00050/gW-.5)/1.5,0.,1.);vec3 p=vOP;float s=abs(vON.x)>abs(vON.z)?p.z:p.x+p.z*.37;vec2 u=vec2(p.y*2.6,s*61.);float a=texture2D(tN,u).a,b=texture2D(tN,vec2(p.y*7.3+.3,s*171.)).a,g=tz(5.,0.).g;
  diffuseColor.rgb*=.93+.09*(a-.5)+(b-.5)*.12*h+(g-.5)*.05;roughnessFactor=clamp(roughnessFactor+(a-.5)*.12+(g-.5)*.12,.12,.7);}`,
  rad:`if(!isOrthographic){vec3 T_=normalize(normalMatrix*vec3(0.,1.,0.)),B_=normalize(cross(normal,T_)+1e-5);float rs=max(r*.62,.10),lo=clamp(7.43+2.*log2(rs),0.,6.);vec3 S=vec3(0.);
@@ -75,7 +75,7 @@ const rectificado=(o={})=>({
 // Lo que tiene debajo, visto en el metal o en el barniz: un rectángulo claro. uCa: centro (x, z) y dirección larga (coseno, seno), en la sala; uCh: su altura, medio largo y medio ancho (m), y cuánto se ve; uCc: su color
 const YTC=.0590,LSU=(E0V[1]/Math.PI*.80).toFixed(4),tapaR=`if(!isOrthographic&&Rv.y<-.01&&uCh.w>0.&&vWP.y>uCh.x-.0002){float t=(vWP.y-uCh.x)/-Rv.y;vec2 e=vWP.xz+Rv.xz*t-uCa.xy,z=abs(vec2(e.x*uCa.z-e.y*uCa.w,e.x*uCa.w+e.y*uCa.z));float bl=.0016+t*r*.55,k=(1.-smoothstep(uCh.y-bl,uCh.y+bl,z.x))*(1.-smoothstep(uCh.z-bl,uCh.z+bl,z.y))*uCh.w;radiance=mix(radiance,uCc*(${LSU}*mix(so,1.,.4)*uRoom*(1.-.45*exp(-t*150.))),k);}`,
  debajo=(h,l,a,c)=>({uCa:{value:new THREE.Vector4(9,9,1,0)},uCh:{value:new THREE.Vector4(h,l,a,1)},uCc:{value:lin(c)}}),
- enCaja=(o,u)=>Object.assign({},o,{head:(o.head||'')+'uniform vec4 uCa,uCh;uniform vec3 uCc;\n',uniforms:Object.assign({},o.uniforms,u),after:(o.after||'')+tapaR});
+ enCaja=(o,u)=>!CORTO?o:Object.assign({},o,{head:(o.head||'')+'uniform vec4 uCa,uCh;uniform vec3 uCc;\n',uniforms:Object.assign({},o.uniforms,u),after:(o.after||'')+tapaR});
 /* ----- el tablero: laminado de laboratorio ----- */
 // Azul liso de lejos; de cerca, un moteado muy fino en dos tonos y la piel apenas granulada. Lo que un paño deja al pasar solo se nota en el brillo. pie: el trozo de mesa en el que está el montaje, con la luz calculada más fina (BAKE.plano)
 const TME=HQ?horno(1024,1024,`vec4 pinta(vec2 g){vec2 m=g*.25,i=floor(g);
@@ -96,7 +96,7 @@ float cq(vec2 p,vec2 a,vec2 b,float r,float s){vec2 e=b-a;float t=clamp(dot(p-a,
  const i=c.frag.indexOf('}'),j=c.frag.indexOf('clamp(roughnessFactor+l.b,.24,.8);}');if(j<0){console.warn('tableroR: el tablero ha cambiado');return}
  c.after=(c.after||'').replace(/radiance\*=([\d.]+);/,(t,v)=>'radiance*='+(v*(o.br??.74)).toFixed(4)+';');
  c.frag=`{vec2 p=vWP.xz;float w=max(fwidth(p.x)+fwidth(p.y),1e-6)*.5;vec2 u=(p-uDe.xy)*uDe.zw,e=min(u,1.-u);float k=smoothstep(0.,.07,min(e.x,e.y));if(k>0.)IR=mix(IR,max(textureLod(tDe,u,0.),vec4(0.)),k);
- for(int i=0;i<${NRB};i++){vec2 g=p-uRa[i].xy,z=vec2(g.x*uRa[i].z-g.y*uRa[i].w,g.x*uRa[i].w+g.y*uRa[i].z),q=max(abs(z)-uRb[i].xy,0.);float d2=dot(q,q);if(d2<.0324){float d=sqrt(d2);vec2 n=d>1e-5?q*sign(z)/d:vec2(0.);n=vec2(n.x*uRa[i].z+n.y*uRa[i].w,-n.x*uRa[i].w+n.y*uRa[i].z);vec2 a=max(n,0.),b=max(-n,0.);a*=a;b*=b;IR.rgb+=uRc[i]*((.5-.5*d/sqrt(d2+uRb[i].z*uRb[i].z))*smoothstep(.18,.10,d)*(b.x*${LUP[0].toFixed(3)}+a.x*${LUP[1].toFixed(3)}+a.y*${LUP[2].toFixed(3)}+b.y*${LUP[3].toFixed(3)}));}}
+ for(int i=0;i<${NRB};i++){vec2 g=p-uRa[i].xy,z=vec2(g.x*uRa[i].z-g.y*uRa[i].w,g.x*uRa[i].w+g.y*uRa[i].z),q=max(abs(z)-uRb[i].xy,0.);float d2=dot(q,q);if(d2<.0324){float d=sqrt(d2);vec2 n=d>1e-5?q*sign(z)/d:vec2(0.);n=vec2(n.x*uRa[i].z+n.y*uRa[i].w,-n.x*uRa[i].w+n.y*uRa[i].z);vec2 a=max(n,0.),b=max(-n,0.);a*=a;b*=b;IR.rgb+=uRc[i]*((.5-.5*d/sqrt(d2+uRb[i].z*uRb[i].z))*(d/(d+.22*uRb[i].z))*1.15*smoothstep(.18,.10,d)*(b.x*${LUP[0].toFixed(3)}+a.x*${LUP[1].toFixed(3)}+a.y*${LUP[2].toFixed(3)}+b.y*${LUP[3].toFixed(3)}));}}
  {float ao=1.;for(int i=0;i<${NCT};i++){vec2 e=uKb[i].xz-uKa[i].xz;float t=clamp(dot(p-uKa[i].xz,e)/max(dot(e,e),1e-9),0.,1.);vec4 c=mix(uKa[i],uKb[i],t);vec2 d=p-c.xz;ao*=1.-min(.97,.78*c.y*c.w/(dot(d,d)+c.y*c.y))*smoothstep(3.4,1.4,length(d)/max(c.w,1e-5));}
  vec2 g=p-uCl.xy;if(uCs.y>0.&&dot(g,g)<.05){vec2 z=vec2(g.x*uCl.z-g.y*uCl.w,-g.x*uCl.w-g.y*uCl.z)*1000.;float s=uCs.x,d=min(min(rq(z,vec2(79.5,7.5),vec2(92.5,7.5)),rq(z,vec2(s+19.2,5.7),vec2(20.8,13.6))),min(cq(z,vec2(-8.,-3.),vec2(-1.6,-38.2),4.6,1.5),cq(z,vec2(s+8.,-10.),vec2(s+1.6,-38.2),4.6,1.5)));d=max(d,0.);ao*=1.-uCs.y*(.5-.5*d/sqrt(d*d+9.))*.85;}
  IR*=ao;}

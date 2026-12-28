@@ -52,7 +52,7 @@ const rotulo=(g,t,w,h,m,c,f)=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,
 // clavija con el pasacables a anillos: entra hacia −z y el cable le sale por +z, a CLV
 const CLV=.0270;function clavija(B,m,w=.0140,h=.0110){B.push(m);B.add(rbox(w,h,.0170,.0018,.006,2),mBe,MX(0,0,.0085)).add(lathe([[0,.0160],[.0040,.0160],[.0036,.0200],[.0029,CLV],[0,CLV]],.0006,22),mBe,MX(0,0,0,Math.PI/2));for(let i=0;i<4;i++)B.add(ring(.0024,.0043-.0003*i,.0184+.0020*i,.0195+.0020*i,.0003,22),mBe,MX(0,0,0,Math.PI/2));B.pop()}
 const MIC=new THREE.Group();SC.add(MIC);const MIB=new Body(MIC),AXZ=MX(0,.0128,0,-Math.PI/2);{const y=.0118; // AXZ: el eje y de la pieza, hacia −z
- MIB.add(rbox(.0310,.0228,.0560,.0021,.008,3),mat('#dfdfda',.47,0,PLB({id:'blj',frag:'{float d=abs(vOP.y-.0142);diffuseColor.rgb*=1.-.80*(1.-smoothstep(.00012,.00032,d));}'})),MX(0,y,0)); // la raya es la junta de las dos mitades de la caja
+ MIB.add(rbox(.0310,.0228,.0560,.0021,.008,3),mat('#dfdfda',.47,0,PLB({id:'blj',frag:'{float d=abs(vOP.y-.0142),w=max(gW,1e-6);diffuseColor.rgb*=1.-.80*clamp((.00022-d)/w+.5,0.,1.)*min(1.,.00044/w);}'})),MX(0,y,0)); // la raya es la junta de las dos mitades de la caja
  MIB.add(lathe([[0,.0270],[.0096,.0270],[.0088,.0296],[.0082,.0300],[.0080,.0440],[.0068,.0460],[.0058,.0460],[.0058,.0448],[0,.0448]],.0006,40),mBla,AXZ).add(cyl(.0057,.0440,.0452,.0002,30),mat('#4a4d50',.6,.3,{id:'rej',frag:'{vec2 p=fract(vOP.xy*1000./1.5)-.5;diffuseColor.rgb*=1.-.85*(1.-smoothstep(.20,.32,length(p)));}'}),AXZ);
  MIB.add(rbox(.0180,.0140,.0050,.0012,.006),mBla,MX(0,YEJ,.0295))}MIB.done();
 rotulo(MIC,'SONIDO',.0250,.0060,MX(0,.02325,-.0050,0,-Math.PI/2),'#c0302b',.86);
@@ -86,6 +86,6 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAZ,PES,CAL,...DP.map(d=>d.G));
 // el trozo de mesa en el que está todo, con la luz más fina
-tableroR(BAKE.plano({g:SC,o:[-.43,0,-.41],a:[.86,0,0],b:[0,0,.67],res:COARSE?760:1150}));
+tableroR(BAKE.plano({g:SC,o:[-.43,0,-.41],a:[.86,0,0],b:[0,0,.67],res:COARSE?720:950}));
 // la mesa, sin manchas de sombra
-mesaLisa();sombraFina();limpiaF();reflejoLigero();alcance();
+mesaLisa();sombraFina(11);limpiaF();reflejoLigero();alcance();

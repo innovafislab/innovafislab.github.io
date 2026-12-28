@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Luz de la prueba de realismo de Ondas sonoras: el panorama del laboratorio (common/fis_env.js), con los ventanales corridos hacia el fondo y la luz más de lado. Uso, desde esta carpeta: python3 luz_ond.py env.js z0=-3.2 nb=2 wo=.12 win=3.2 amb=.55 lam=.8"""
+"""Luz de la prueba de realismo de Ondas sonoras: el panorama del laboratorio (common/fis_env.js), con los ventanales corridos hacia el fondo y la luz más de lado. Uso, desde esta carpeta: python3 luz_ond.py env.js z0=-3.2 nb=2 wo=.12 win=2.7 amb=.64 lam=.8"""
 import sys,re,json,base64,numpy as np,cv2
 from pathlib import Path
 A_=dict(win=1.0,amb=1.0,tec=1.0,z0=-2.6,esc=1,lam=1.0,q=88,nb=0,wo=1.0);A_.update({k:float(v) for k,v in (a.split('=') for a in sys.argv[2:])})
