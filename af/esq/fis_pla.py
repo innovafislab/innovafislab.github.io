@@ -1,33 +1,30 @@
-# Plano inclinado: parte 1, la fuerza que sujeta el carro; parte 2, la que lo aprieta contra el plano
-from esq import *
+# Plano inclinado: parte 1, la fuerza que sujeta el carro; parte 2, la que lo aprieta contra el plano. Lo mueve af/fis-pla/dib.js
+from mov import *
 CAR='fis-pla'
+A=math.radians(30);X0,Y0=16,176
 def d(en,p):
-    t=lambda a,b:b if en else a;o='';A=math.radians(27);ca,sa=math.cos(A),math.sin(A);X0,Y0=16,166
-    # u: a lo largo del plano, desde abajo; v: perpendicular, hacia fuera
-    q=lambda u,v:(X0+u*ca-v*sa,Y0-u*sa-v*ca)
-    LG=300;o+=P([(X0,Y0),q(LG,0),(X0+LG*ca,Y0),(X0,Y0)],GR,1.7,'rgba(139,152,166,.13)',True)
-    o+=D('M%s %sA36 36 0 0 0 %s %s'%(f(X0+36),f(Y0),f(X0+36*ca),f(Y0-36*sa)),None,1.5)+T(X0+48,Y0-7,'_α_',None,14)
-    u=112
-    rot=lambda s,uu,vv:'<g transform="translate(%s %s) rotate(%s)">%s</g>'%(f(q(uu,vv)[0]),f(q(uu,vv)[1]),f(-math.degrees(A)),s)
-    o+=rot(R(-27,-28,54,18,AZ,1.8,'rgba(63,134,201,.22)',3)+C(-16,-6,6,None,1.8)+C(16,-6,6,None,1.8),u,0)
-    G0=q(u,19)
-    if p==1:
-        # dinamómetro a lo largo del plano
-        o+=rot(L(27,-19,48,-19,None,1.4)+R(48,-26,92,14,None,1.6,'none',3)+''.join(L(58+13*i,-12,58+13*i,-17,GR,1) for i in range(7))+L(78,-25,78,-13,RO,3)+L(78,-19,48,-19,None,1.3)+L(140,-19,150,-19,None,1.4)+L(150,-28,150,-1,None,2.4),u,0)
-        a,b=q(u+36,46),q(u+80,46);o+=F(a[0],a[1],b[0],b[1],NA,2.4,9)+T(b[0]+2,b[1]-7,'_F_',NA,14)
-        o+=rot(T(96,17,t('dinamómetro','dynamometer'),None,13),u,0)
-    else:
-        o+=rot(L(0,-28,0,-44,None,1.4)+R(-7,-112,14,68,None,1.6,'none',3)+''.join(L(7,-54-9*i,2,-54-9*i,GR,1) for i in range(7))+L(-6,-78,6,-78,RO,3)+L(0,-78,0,-44,None,1.3)+L(0,-112,0,-120,None,1.4),u,0)
-        a,b=q(u-24,48),q(u-24,96);o+=F(a[0],a[1],b[0],b[1],VE,2.4,9)+T(b[0]-10,b[1]+8,'_N_',VE,14)
-        o+=T(q(u,86)[0]+18,q(u,86)[1]+2,t('dinamómetro','dynamometer'),None,13,'start')
-    # el peso, con sus dos partes
-    W=62;x,y=G0;o+=F(x,y,x,y+W,RO,2.4,9)+(T(x+9,y+W-2,'_mg_',RO,13,'start') if p==1 else T(x-7,y+W-12,'_mg_',RO,13,'end'))
-    pu=(x-W*sa*ca,y+W*sa*sa);pv=(x+W*ca*sa,y+W*ca*ca)
-    if p==1:o+=F(x,y,pu[0],pu[1],NA,2.2,8)+L(pu[0],pu[1],x,y+W,GR,1.1,'3 3')
-    else:o+=F(x,y,pv[0],pv[1],VE,2.2,8)+L(pv[0],pv[1],x,y+W,GR,1.1,'3 3')
-    return svg(344,176,o,t('Un carro en un plano de ángulo alfa. '+('Un dinamómetro lo sujeta con una fuerza F a lo largo del plano, igual a la parte del peso que tira de él cuesta abajo.' if p==1 else 'Un dinamómetro tira de él en perpendicular al plano con una fuerza N, igual a la parte del peso que lo aprieta contra el plano.'),'A cart on a plane at an angle alpha. '+('A dynamometer holds it with a force F along the plane, equal to the part of the weight that pulls it downhill.' if p==1 else 'A dynamometer pulls it perpendicular to the plane with a force N, equal to the part of the weight that presses it against the plane.')))
+    t=lambda a,b:b if en else a;ca,sa=math.cos(A),math.sin(A);q=lambda u,v:(X0+u*ca-v*sa,Y0-u*sa-v*ca)
+    LG=292;o=P([(X0,Y0),q(LG,0),(X0+LG*ca,Y0),(X0,Y0)],GR,1.7,'rgba(139,152,166,.13)',True)+D('M%s %sA36 36 0 0 0 %s %s'%(f(X0+36),f(Y0),f(X0+36*ca),f(Y0-36*sa)),None,1.5)+T(X0+48,Y0-8,'_α_',None,14)
+    # todo lo del carro, en los ejes del plano: x, cuesta arriba; y, hacia dentro
+    c=R(-27,-28,54,18,AZ,1.8,'rgba(63,134,201,.22)',3)+C(-16,-6,6,None,1.8)+C(16,-6,6,None,1.8)+GC('do',B(-18,-42,36,13,AZ,2,.75))
+    if p==1:di=L(27,-19,46,-19,None,1.4)+R(46,-26,92,14,None,1.6,'none',3)+''.join(L(56+12*i,-12,56+12*i,-17,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+L(138,-19,150,-19,None,1.4)+L(150,-28,150,-1,None,2.4)
+    else:di=L(0,-28,0,-44,None,1.4)+R(-7,-114,14,70,None,1.6,'none',3)+''.join(L(7,-54-9*i,2,-54-9*i,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+L(0,-114,0,-122,None,1.4)
+    x,y=q(118,0);o+='<g transform="translate(%s %s) rotate(-30)">'%(f(x),f(y))+GC('ca',c+GC('di',di))+'</g>'
+    o+=PA('cx','',GR,1.1,'3 3')+FL('pe',x,y,x,y+40,RO,2.4,8)+GC('tp',T(0,0,'_mg_',RO,13),TR(x,y+54))+(FL('cc',x,y,x,y+9,NA,2.6,8)+FL('fu',x,y,x,y+9,NA,2.6,8)+GC('tf',T(0,0,'_F_',NA,15),TR(x,y)) if p==1 else FL('cc',x,y,x,y+9,VE,2.6,8)+FL('fu',x,y,x,y+9,VE,2.6,8)+GC('tf',T(0,0,'_N_',VE,15),TR(x,y)))
+    o+=T(212,134,t('dinamómetro','dynamometer'),None,12.5) if p==1 else T(96,24,t('dinamómetro','dynamometer'),None,12.5,'start')
+    s=svg(344,190,o,t('Un carro en un plano de ángulo alfa. '+('Un dinamómetro lo sujeta con una fuerza F a lo largo del plano, igual a la parte del peso que tira de él cuesta abajo.' if p==1 else 'Un dinamómetro tira de él en perpendicular al plano con una fuerza N, igual a la parte del peso que lo aprieta contra el plano.'),'A cart on a plane at an angle alpha. '+('A dynamometer holds it with a force F along the plane, equal to the part of the weight that pulls it downhill.' if p==1 else 'A dynamometer pulls it perpendicular to the plane with a force N, equal to the part of the weight that presses it against the plane.')))
+    return FIG(s,'pl%d'%p,[t('El peso del carro tiene una componente paralela al plano, que tira de él cuesta abajo.','The weight of the cart has a component parallel to the plane, which pulls it downhill.'),
+      t('El dinamómetro sujeta el carro con una fuerza igual y opuesta, y la marca. Es %s.','The dynamometer holds the cart with an equal and opposite force, and reads it. It is %s.')%it('F'),
+      t('Con el mismo ángulo y el doble de masa, la fuerza %s es también el doble.','With the same angle and twice the mass, the force %s is also twice as large.')%it('F')] if p==1 else
+     [t('Una componente del peso aprieta el carro contra el plano, que responde con la normal, %s.','A component of the weight presses the cart against the plane, which responds with the normal force, %s.')%it('N'),
+      t('El dinamómetro tira del carro en perpendicular, y el plano aprieta cada vez menos.','The dynamometer pulls the cart perpendicular to the plane, which pushes less and less.'),
+      t('Justo cuando el carro deja de apoyarse, el dinamómetro hace toda la fuerza y marca %s.','Just when the cart stops resting on the plane, the dynamometer exerts all the force and reads %s.')%it('N')],1)
 DIB={'p1':lambda en:d(en,1),'p2':lambda en:d(en,2)}
-EXP=[('p1','p1',['Un carro se apoya en un plano inclinado un ángulo <i>α</i>. El peso del carro tiene una componente perpendicular al plano, que la reacción del plano equilibra, y otra paralela, que haría rodar el carro cuesta abajo. Un dinamómetro paralelo al plano mantiene el carro en reposo y marca esa componente paralela, <i>F</i>. Con el ángulo fijo, <i>F</i> es proporcional a la masa del carro, y de esa proporción se obtiene <i>g</i>.'],
-  ['A cart rests on a plane inclined at an angle <i>α</i>. The weight of the cart has a component perpendicular to the plane, which the reaction of the plane balances, and another one parallel to it, which would make the cart roll downhill. A dynamometer parallel to the plane keeps the cart at rest and reads that parallel component, <i>F</i>. With the angle fixed, <i>F</i> is proportional to the mass of the cart, and that proportion gives <i>g</i>.']),
- ('p2','p2',['Un carro se apoya en un plano inclinado un ángulo <i>α</i>. La componente de su peso perpendicular al plano aprieta el carro contra el plano, que responde con una fuerza igual y opuesta, la normal, <i>N</i>. Para medir la normal, un dinamómetro tira del carro en perpendicular al plano hasta que el carro deja de apoyarse. En ese momento el dinamómetro hace la fuerza que hacía el plano, y marca <i>N</i>. Con el ángulo fijo, <i>N</i> es proporcional a la masa del carro, y de esa proporción se obtiene <i>g</i>.'],
-  ['A cart rests on a plane inclined at an angle <i>α</i>. The component of its weight perpendicular to the plane presses the cart against the plane, which responds with an equal and opposite force, the normal force, <i>N</i>. To measure the normal force, a dynamometer pulls the cart perpendicular to the plane until the cart stops resting on it. At that moment the dynamometer exerts the force that the plane was exerting, and it reads <i>N</i>. With the angle fixed, <i>N</i> is proportional to the mass of the cart, and that proportion gives <i>g</i>.'])]
+EXP=[('p1','p1',['Un carro se apoya en un plano inclinado un ángulo <i>α</i>. El plano equilibra la componente de su peso perpendicular a él, pero no la paralela, que haría rodar el carro cuesta abajo. Un dinamómetro paralelo al plano mantiene el carro en reposo y marca esa componente, <i>F</i>.',
+  'Con el ángulo fijo, <i>F</i> es proporcional a la masa del carro, y de esa proporción se obtiene <i>g</i>.'],
+  ['A cart rests on a plane inclined at an angle <i>α</i>. The plane balances the component of its weight perpendicular to it, but not the parallel one, which would make the cart roll downhill. A dynamometer parallel to the plane keeps the cart at rest and reads that component, <i>F</i>.',
+  'With the angle fixed, <i>F</i> is proportional to the mass of the cart, and that proportion gives <i>g</i>.']),
+ ('p2','p2',['Un carro se apoya en un plano inclinado un ángulo <i>α</i>. La componente de su peso perpendicular al plano aprieta el carro contra el plano, que responde con una fuerza igual y opuesta, la normal, <i>N</i>.',
+  'Para medir la normal, un dinamómetro tira del carro en perpendicular al plano hasta que el carro deja de apoyarse. En ese momento el dinamómetro hace la fuerza que hacía el plano, y marca <i>N</i>. Con el ángulo fijo, <i>N</i> es proporcional a la masa del carro, y de esa proporción se obtiene <i>g</i>.'],
+  ['A cart rests on a plane inclined at an angle <i>α</i>. The component of its weight perpendicular to the plane presses the cart against the plane, which responds with an equal and opposite force, the normal force, <i>N</i>.',
+  'To measure the normal force, a dynamometer pulls the cart perpendicular to the plane until the cart stops resting on it. At that moment the dynamometer exerts the force that the plane was exerting, and it reads <i>N</i>. With the angle fixed, <i>N</i> is proportional to the mass of the cart, and that proportion gives <i>g</i>.'])]

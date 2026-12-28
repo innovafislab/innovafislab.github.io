@@ -1,23 +1,26 @@
-# Caída libre: la bola cae del electroimán al sensor, y el cronómetro mide lo que tarda
-from esq import *
+# Caída libre: la bola cae del electroimán al sensor, y el cronómetro mide lo que tarda. Lo mueve af/fis-cai/dib.js
+from mov import *
 CAR='fis-cai'
 def d(en):
-    t=lambda a,b:b if en else a;o='';X=150;Y0,Y1=34,148
-    # columna con su regla
-    o+=R(X+22,14,13,146,GR,1.6,'none',2)+''.join(L(X+22,Y1-9.5*i,X+(27 if i%5 else 30),Y1-9.5*i,GR,1) for i in range(13))+B(X-6,160,60,5,GR,1.5,.55)
-    # electroimán y sensor
-    o+=B(X-14,Y0-15,36,12,AZ,2,.9)+B(X-14,Y1,36,7,AZ,2,.9)
-    # la bola a intervalos de tiempo iguales
-    for k in range(6):
-        y=Y0+(Y1-Y0-7)*(k/5)**2;o+=Bc(X,y+1,5.5,NA,.95 if k in(0,) else .28+.13*k)
-    o+=T(X-22,Y0-6,t('electroimán','electromagnet'),None,13,'end')+T(X-22,Y1+8,t('sensor','sensor'),None,13,'end')
-    o+=K(X+56,Y0-3,X+56,Y1,'_s_',NA,11,5)+L(X+37,Y0-3,X+50,Y0-3,NA,1,'2 3')+L(X+37,Y1,X+50,Y1,NA,1,'2 3')
+    t=lambda a,b:b if en else a;o='';X=136;Y0,Y1=30,150
+    # columna con su regla, electroimán y sensor
+    o+=R(X+22,8,13,154,GR,1.6,'none',2)+''.join(L(X+22,Y1-10*i,X+(27 if i%5 else 30),Y1-10*i,GR,1) for i in range(13))+B(X-6,162,60,5,GR,1.5,.55)
+    o+=GC('im',B(X-14,Y0-19,36,12,AZ,2))+B(X-14,Y1+6,36,7,AZ,2,.9)
+    # la bola, y dónde estaba a intervalos de tiempo iguales
+    o+=''.join(GC('e%d'%i,Bc(0,0,5.5,NA,.35),TR(X,Y0+(Y1-Y0)*(i/4)**2)) for i in range(4))+GC('bo',Bc(0,0,6,NA),TR(X,Y1))
+    o+=''.join(FL('v%d'%i,X-14,Y0+(Y1-Y0)*(i/4)**2-5.5*i-2,X-14,Y0+(Y1-Y0)*(i/4)**2,AZ,2,7) for i in range(1,5))+GC('tv',T(X-24,Y0+62,t('velocidad','speed'),AZ,12.5,'end'))
+    o+=T(X-22,Y0-9,t('electroimán','electromagnet'),None,12.5,'end')+T(X-22,Y1+14,t('sensor','sensor'),None,12.5,'end')
+    o+=K(X+56,Y0,X+56,Y1,'_s_',NA,11,5)+L(X+37,Y0,X+50,Y0,NA,1,'2 3')+L(X+37,Y1,X+50,Y1,NA,1,'2 3')
+    # la mitad de tiempo, la cuarta parte de la distancia
+    o+=GC('cu',K(X-20,Y0,X-20,Y0+30,'',NA)+T(X-28,Y0+19,t('_s_/4 en _t_/2','_s_/4 in _t_/2'),NA,13,'end')+K(X-104,Y0,X-104,Y1,'',NA)+T(X-96,Y0+86,t('_s_ en _t_','_s_ in _t_'),NA,13,'start'),NV)
     # el cronómetro, con sus dos cables
-    o+=AP(246,72,94,34,t('cronómetro _t_','stopwatch _t_'),NA)+D('M%s %sC%s 8 300 20 301 72'%(X+22,Y0-9,X+90),None,1.3)+D('M%s %sC%s 160 300 156 301 106'%(X+22,Y1+4,X+90),None,1.3)
-    o+=T(340,22,t('empieza','starts'),None,13,'end')+T(340,168,t('se para','stops'),None,13,'end')
-    return svg(344,172,o,t('Una bola cae desde un electroimán hasta un sensor, una distancia s. El cronómetro empieza al soltarla y se para cuando golpea el sensor. La bola, dibujada a intervalos de tiempo iguales, recorre cada vez más.','A ball falls from an electromagnet to a sensor, a distance s. The timer starts when it is released and stops when it hits the sensor. The ball, drawn at equal time intervals, covers more each time.'))
+    o+=R(240,70,98,38,NA,1.7,'none',4)+GC('cr',T(289,95,'0,404 s' if not en else '0.404 s',NA,16))+T(300,126,t('cronómetro, _t_','stopwatch, _t_'),None,12.5)+D('M%s %sC%s 6 262 16 262 70'%(X+22,Y0-13,X+80),None,1.3)+D('M%s %sC%s 164 246 152 246 108'%(X+22,Y1+9,X+70),None,1.3)
+    s=svg(344,170,o,t('Una bola cae desde un electroimán hasta un sensor, una distancia s. El cronómetro empieza al soltarla y se para cuando golpea el sensor. La bola, dibujada a intervalos de tiempo iguales, recorre cada vez más.','A ball falls from an electromagnet to a sensor, a distance s. The timer starts when it is released and stops when it hits the sensor. The ball, drawn at equal time intervals, covers more each time.'))
+    return FIG(s,'cai',[t('Al apagar el electroimán, la bola cae. El cronómetro cuenta hasta que golpea el sensor.','When the electromagnet is turned off, the ball falls. The stopwatch counts until it hits the sensor.'),
+      t('Solo actúa su peso, que es constante, y la velocidad crece lo mismo en tiempos iguales.','Only its weight acts, which is constant, and the speed grows by the same amount in equal times.'),
+      t('En la mitad de tiempo solo cae la cuarta parte. La distancia crece con el cuadrado del tiempo.','In half the time it only falls a quarter. The distance grows with the square of the time.')],0)
 DIB={'':d}
-EXP=[('','',['Un electroimán sujeta una bola de acero. Al cortar la corriente del electroimán, la bola cae y el cronómetro arranca. Cuando la bola golpea un sensor, situado a una distancia <i>s</i> por debajo, el cronómetro se para y da el tiempo de caída, <i>t</i>. La medida se repite con distintas distancias.',
-  'El aire apenas frena una bola pequeña y densa, así que la única fuerza que cuenta durante la caída es su peso, que es constante y proporcional a la masa. Por eso la aceleración es constante e igual para todos los cuerpos. Es la aceleración de la gravedad, <i>g</i>, y se obtiene de <i>s</i> y <i>t</i>, porque la distancia crece con el cuadrado del tiempo.'],
-  ['An electromagnet holds a steel ball. When the current of the electromagnet is cut, the ball falls and the stopwatch starts. When the ball hits a sensor, a distance <i>s</i> below, the stopwatch stops and gives the time of fall, <i>t</i>. The measurement is repeated with different distances.',
-  'Air hardly slows down a small, dense ball, so the only force that counts during the fall is its weight, which is constant and proportional to the mass. That is why the acceleration is constant and the same for all bodies. It is the acceleration due to gravity, <i>g</i>, and it is obtained from <i>s</i> and <i>t</i>, because the distance grows with the square of the time.'])]
+EXP=[('','',['El aire apenas frena una bola pequeña y densa, así que la única fuerza que cuenta mientras cae es su peso, que es constante y proporcional a la masa. Por eso la aceleración es constante e igual para todos los cuerpos. Es la aceleración de la gravedad, <i>g</i>.',
+  'En la práctica, un electroimán suelta una bola de acero a una distancia <i>s</i> de un sensor, y un cronómetro da el tiempo de caída, <i>t</i>. La medida se repite con distintas distancias. Como la distancia crece con el cuadrado del tiempo, de <i>s</i> y <i>t</i> se obtiene <i>g</i>.'],
+  ['Air hardly slows down a small, dense ball, so the only force that counts while it falls is its weight, which is constant and proportional to the mass. That is why the acceleration is constant and the same for all bodies. It is the acceleration due to gravity, <i>g</i>.',
+  'In the experiment, an electromagnet releases a steel ball at a distance <i>s</i> from a sensor, and a stopwatch gives the time of fall, <i>t</i>. The measurement is repeated with different distances. As the distance grows with the square of the time, <i>s</i> and <i>t</i> give <i>g</i>.'])]
