@@ -91,5 +91,6 @@ mcSl(()=>({l:()=>'Longitud',n:'Longitud de la cuerda',a:Math.round((XP-XV2)*1000
 mcSl(()=>CM.on?CM.sl():{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
 mcSl(()=>CM.on?null:{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
+//@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,D,CM,CTA,X00,ESA,XV1,XV2,PEG,RXM,CBK,yNudo,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};

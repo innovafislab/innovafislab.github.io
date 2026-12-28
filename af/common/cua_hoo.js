@@ -1,0 +1,9 @@
+// Una masa que cuelga de un muelle y oscila, con su posición dibujada a la derecha. DHO(clase, m0): con m0, un caso más, el de lo que se mueve con la pesa. Lo usan Física (fis-hoo) y Física Aplicada (fai-hoo); el dibujo, oscila() de af/esq/fis_hoo.py
+function DHO(sel,m0){DIBG(sel,(s,P)=>{const E=DE(P),X=62,Y=98,A=28,V=42,T0=1.45,T1=T0*Math.SQRT2,G=150,D=172,Z=m0?3:2,TT=m0?[5.2,4.4,4.8,6.8]:[5.2,4.4,6.8];let ph=0;
+ // se baja la masa en 0,7 s, se suelta y oscila; en los casos de en medio sigue oscilando igual
+ const Tq=TT.slice(0,Z),ini=k=>Tq.slice(0,k).reduce((a,b)=>a+b,0),y=(k,q)=>k===Z?(q<.7?DMZ(y(Z-1,TT[Z-1]),A,DSU(q/.7)):A*Math.cos(2*Math.PI*(q-.7)/T1)):k?A*Math.cos(2*Math.PI*(q+ini(k)-.7)/T0):q<.7?DMZ(y(Z,TT[Z]),A,DSU(q/.7)):A*Math.cos(2*Math.PI*(q-.7)/T0),cu=(T,t)=>DCU(x=>Y+A*Math.cos(2*Math.PI*(x-G)/V/T),G,G+Math.min(D,V*t),80);
+ return {T:TT,ini:[0,.7],pinta(k,q,dt){const h=y(k,q),z=k===Z?DSU(q/.6):k===0?1-DSU(q/.6):0,M=1+.3*z,T=k===Z?T1:T0,t=k&&k<Z?9:q-.7;E.mu.setAttribute('d',DMU(X,16,X,Y+h-12*M,8,15));DX(E.ma,X,Y+h);DA(E.cj,{x:-14*M,y:-12*M,width:28*M,height:24*M});DV(E.m1,k===Z?0:1);DV(E.m2,k===Z?1:0);
+ DFL(E.fu,X+28,Y+h,X+28,Y+h-h*.95);DX(E.tf,X+35,Y+h*.5+4);DV(E.tf,k===0&&Math.abs(h)>12?1:0);DV(E.fu,k<2&&k<Z?1:0);
+ E.cu.setAttribute('d',t>0?cu(T,t):'');E.cv.setAttribute('d',k===Z?cu(T0,9):'');DA(E.pu,{cx:G+V*Math.max(0,t),cy:Y+h,r:t>0&&V*t<D?3.6:0});
+ const c=k===1?DTR(q,0,.4):k===Z?DTR(q,.7+T1+.2,.7+T1+.6):0;DCO(E.ct,G,48,G+V*T,48);DX(E.lt,G+V*T/2,42);DV(E.ct,c);DV(E.lt,c);
+ if(m0){const a=Y+h-12*M;E.id.setAttribute('d',`M${X-10} ${DF(a-6)}H${X+10}`);const w=k===2?DTR(q,0,.4):0,b=a-3,u=16+(b-16)*.6,m=(b+u)/2,x=X-15;E.ll.setAttribute('d',`M${x} ${DF(u)}q-6 0 -6 6V${DF(m-6)}q0 6 -6 6q6 0 6 6V${DF(b-6)}q0 6 6 6`);DX(E.t0,x-15,m+5);DV(E.ll,w);DV(E.t0,w)}}}})}

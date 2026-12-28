@@ -12,16 +12,17 @@ def est(en):
     return FIG(s,'hke',[t('Sin pesas, los tres muelles iguales miden lo mismo.','Without weights, the three equal springs have the same length.'),
       t('Con un peso, el muelle se alarga hasta que su fuerza, %s, equilibra ese peso.','With a weight, the spring stretches until its force, %s, balances that weight.')%it('F'),
       t('Con el doble de peso se alarga el doble. La fuerza es proporcional al alargamiento, %s.','With twice the weight it stretches twice as much. The force is proportional to the extension, %s.')%it('x')],2)
-def osc(en):
-    t=lambda a,b:b if en else a;X=62;o=TE(26,98,16)+PA('mu',MU(X,16,X,86,8,15),AZ,1.8)
+def oscila(en,k='hko',m0=0):
+    t=lambda a,b:b if en else a;X=62;o=TE(26,98,16)+PA('mu',MU(X,16,X,86,8,15),AZ,1.8)+(PA('id','',RO,2.6)+PA('ll','',NA,1.6)+GC('t0',T(0,0,'_m_~{0}',NA,14,'end')) if m0 else '')
     o+=L(26,98,322,98,GR,1.1,'3 3')+GC('ma','<rect class="cj" x="-14" y="-12" width="28" height="24" rx="2" fill="%s"/>'%NA+GC('m1',T(0,5,'_m_','#fff',13))+GC('m2',T(0,5,'2_m_','#fff',13),NV),TR(X,98))+FL('fu',X+28,98,X+28,120,AZ,2.2,8)+GC('tf',T(0,0,t('fuerza','force'),AZ,12.5,'start'),TR(X+35,116))
     # la posición frente al tiempo
     o+=F(150,98,334,98,None,1.5,7)+L(150,54,150,142,None,1.5)+T(332,115,'_t_',None,13)+PA('cv','',GR,1.6,'4 3')+PA('cu','',AZ,2.2)+Bc(150,98,0,AZ).replace('<circle','<circle class="pu"')
     o+=CO('ct',150,48,215,48)+GC('lt',T(0,0,'_T_',NA,13),TR(182,42))
     s=svg(344,152,o,t('Una masa m cuelga de un muelle y oscila arriba y abajo. A la derecha, su posición a lo largo del tiempo: se repite cada T.','A mass m hangs from a spring and oscillates up and down. On the right, its position over time: it repeats every T.'))
-    return FIG(s,'hko',[t('El muelle tira de la masa hacia el equilibrio, con más fuerza cuanto más lejos está.','The spring pulls the mass towards equilibrium, harder the farther away it is.'),
-      t('La masa pasa de largo, vuelve y repite el mismo movimiento cada periodo, %s.','The mass overshoots, comes back and repeats the same motion every period, %s.')%it('T'),
+    return FIG(s,k,[t('El muelle tira de la masa hacia el equilibrio, con más fuerza cuanto más lejos está.','The spring pulls the mass towards equilibrium, harder the farther away it is.'),
+      t('La masa pasa de largo, vuelve y repite el mismo movimiento cada periodo, %s.','The mass overshoots, comes back and repeats the same motion every period, %s.')%it('T')]+([t('Con la pesa se mueven también el índice y una parte del muelle, la masa adicional, %s.','The pointer and a part of the spring, the additional mass %s, also move with the weight.')%it('m','0')] if m0 else [])+[
       t('Con más masa, el movimiento es más lento, y el periodo, mayor.','With more mass, the motion is slower, and the period, longer.')],0)
+def osc(en):return oscila(en)
 DIB={'p1':est,'p2':osc}
 EXP=[('p1','p1',['Un muelle estirado ejerce una fuerza recuperadora, <i>F</i>, proporcional a su alargamiento, <i>x</i>, siempre que no se supere su límite elástico. Es la ley de Hooke. La constante de proporcionalidad, <i>k</i>, mide la rigidez del muelle, es decir, la fuerza necesaria por unidad de alargamiento.',
   'En la práctica se cuelgan varias masas del muelle, una cada vez, y se mide lo que se alarga con cada una, para comprobar la ley y obtener <i>k</i>.'],
