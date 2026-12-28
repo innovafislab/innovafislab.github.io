@@ -60,6 +60,17 @@ def ME(x1,x2,y,c=GR):return B(x1,y,x2-x1,5,c,1.5,.55)
 def TE(x1,x2,y,c=GR):return B(x1,y-5,x2-x1,5,c,1.5,.55)
 # aparato con pantalla: caja con su lectura
 def AP(x,y,w,h,t,c=None,fi='none',s=13):return R(x,y,w,h,c,1.7,fi,4)+T(x+w/2,y+h/2+s*.36,t,c,s)
+# puerta fotoeléctrica de canto: una caja con su haz, un punto rojo en (x, y)
+def PU(x,y,w=26,h=20):return R(x-w/2,y-h/2,w,h,None,1.7,'none',3)+Bc(x,y,2.6,RO)
+# dinamómetro vertical: gancho de arriba en (x, y), tubo de alto h, con el disco rojo a la fracción q; el gancho de abajo queda en y+h+16+q*10
+def DN(x,y,h,q,c=RO):
+    a=y+7;o=L(x,y,x,a)+R(x-7,a,14,h,None,1.6,'none',3)+''.join(L(x+7,a+6+i*(h-12)/6,x+2,a+6+i*(h-12)/6,GR,1) for i in range(7));yq=a+6+q*(h-12)
+    return o+M(x,a+3,x,yq,6,8,GR,1.2)+L(x-6,yq,x+6,yq,c,3)+L(x,yq,x,a+h+9,None,1.3)
+# vaso con agua: esquina de arriba a la izquierda, ancho, alto y altura del agua
+def VA(x,y,w,h,ag):return B(x+1,y+h-ag,w-2,ag-1,AZ,2,.28)+L(x+1,y+h-ag,x+w-1,y+h-ag,AZ,1.6)+D('M%s %sV%sq0 4 4 4h%sq4 0 4 -4V%s'%(f(x),f(y),f(y+h-4),f(w-8),f(y)),None,1.7)
+# arco con punta, de centro (x, y) y radio r, del ángulo a1 al a2 en grados (0, a la derecha; crece hacia abajo)
+def AR(x,y,r,a1,a2,c=None,w=2,s=7):
+    p,q=math.radians(a1),math.radians(a2);k=1 if a2>a1 else -1;e=q-k*s*.7/r;return D('M%s %sA%s %s 0 %d %d %s %s'%(f(x+r*math.cos(p)),f(y+r*math.sin(p)),f(r),f(r),abs(a2-a1)>180,k>0,f(x+r*math.cos(e)),f(y+r*math.sin(e))),c,w)+V(x+r*math.cos(q),y+r*math.sin(q),q+k*(math.pi/2-.5*s/r),c,s)
 def G(o,x=0,y=0):return '<g transform="translate(%s %s)">%s</g>'%(f(x),f(y),o)
 def svg(w,h,o,t):return '<figure class="esq" style="margin:2px 0 14px"><svg viewBox="0 0 %s %s" role="img" aria-label="%s" style="display:block;width:100%%;max-width:%spx;height:auto;margin:0 auto" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>\n'%(f(w),f(h),html.escape(t,True),f(w*1.12),o)
 # Lo que cada archivo dice de su práctica: CAR, su carpeta; DIB, {nombre: función(en)}; EXP, los trozos de «El experimento», [(clase, dibujo, [párrafos en español], [en inglés])]: clase, la de la parte a la que corresponde ('p1', 'pp pp2'…), o nada si es para todas; dibujo, su nombre en DIB, o None
