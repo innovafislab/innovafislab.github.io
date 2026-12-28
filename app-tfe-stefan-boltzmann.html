@@ -2354,17 +2354,142 @@ let AYU=null;function ayuda(G,o={}){const SV='http://www.w3.org/2000/svg',Z=[],I
  const pone=x=>{on=!!x;document.body.classList.toggle('ayuda',on);bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on);sv.classList.toggle('on',on);clearTimeout(th);clearTimeout(tm);if(on){pos=null;act='';NO['']=NO['']||document.createElement('i');va(null)}else{if(act)NO[act].classList.remove('v');act=null;PT=null;ca.classList.remove('on');pi.classList.remove('on');for(const q of[a1,a2,kq,...KK])q.setAttribute('d','')}invalidate()};
  bt.onclick=()=>pone(!on);addEventListener('keydown',e=>{if(e.key==='Escape'&&on&&!WIN&&$('#dlg').hidden)pone(false)},true); // antes que los demás: con una ventana abierta, Escape solo cierra la ventana
  return {va,pon:pone,que:(x,y,t=0)=>{const z=que(x,y,t);return z&&z.id},Z,ID,px,M:M_,pf,hay,coloca,get on(){return on},get act(){return act},get pos(){return pos},get aro(){return PT},el:ca}}
+/* ================= la ayuda: qué hace cada mando de los aparatos corrientes ================= */
+// El profesor, el 28 dic 2026: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es». Aquí está lo que hace cada tecla, cada borne y cada piloto de los aparatos que salen en muchas prácticas, en los dos idiomas y con las mismas palabras en todos los bloques. La práctica pone su propio texto en lo que se usa en ella; lo demás sale de aquí
+// AYG(clave, u): {t, d}. u: 0, añade que en esta práctica no se usa; 2, que es la que se usa; sin u, no dice nada
+const AYG=(()=>{const T={
+ /* ----- polímetros ----- */
+ 'p.on':['Encendido','Power','Enciende y apaga el polímetro. Al empezar ya está encendido.','Switches the multimeter on and off. It is already on at the start.'],
+ 'p.ret':['Retener','Hold','Deja fijo el número de la pantalla, para anotarlo con calma. Se quita al pulsar otra vez: mientras está puesto, la lectura no cambia aunque cambie la medida.','Freezes the number on the display, so that it can be written down without haste. Pressing it again releases it: while it is on, the reading does not change even if the measurement does.'],
+ 'p.luz':['Luz','Light','Ilumina la pantalla, para leerla con poca luz. No cambia la medida.','Lights up the display, to read it in dim light. It does not change the measurement.'],
+ 'p.pan':['Pantalla','Display','Aquí se lee la medida. Su error es una unidad de la última cifra, y depende del alcance. Si solo queda un 1 a la izquierda, no cabe, y hay que subir de alcance.','The measurement is read here. Its error is one unit of the last digit, and depends on the range. If only a 1 is left on the left, it does not fit, and a higher range has to be used.'],
+ 'p.sel':['Selector','Selector','Elige qué se mide y con qué alcance. Conviene el más bajo en el que quepa la lectura, porque da más cifras.','Chooses what is measured and with which range. The lowest one that fits the reading is best, because it gives more digits.'],
+ 'p.10A':['Borne de 10 A','10 A socket','Por él entra la corriente que se mide cuando es grande, de hasta 10 A, con el selector en un alcance de 10.','The current being measured goes in through it when it is large, up to 10 A, with the selector on a range of 10.'],
+ 'p.mA':['Borne mA','mA socket','Por él entra la corriente que se mide cuando no pasa de 200 mA. Lo protege un fusible, que se funde si pasa más.','The current being measured goes in through it when it is no more than 200 mA. A fuse protects it, and blows if more flows.'],
+ 'p.COM':['Borne COM','COM socket','Es el común: uno de los dos cables va siempre aquí, se mida lo que se mida. Las tensiones se dan respecto a él.','It is the common one: one of the two leads always goes here, whatever is measured. Voltages are given with respect to it.'],
+ 'p.V':['Borne V·Ω','V·Ω socket','Aquí va el otro cable para medir tensiones, resistencias y capacidades. Apenas entra corriente por él, porque el polímetro tiene dentro una resistencia muy grande.','The other lead goes here to measure voltages, resistances and capacitances. Hardly any current goes in, because the multimeter has a very large resistance inside.'],
+ 'p.DCV':['Tensión continua, V⎓','Direct voltage, V⎓','Mide tensiones que no cambian de sentido, como la de una pila. Se conecta en paralelo, con V·Ω y COM. El número de cada posición es lo máximo que puede medir.','Measures voltages that do not change direction, such as that of a battery. It is connected in parallel, with V·Ω and COM. The number at each position is the most it can measure.'],
+ 'p.ACV':['Tensión alterna, V∼','Alternating voltage, V∼','Mide el valor eficaz de una tensión que cambia de sentido, como la de la red o la de un generador. Se conecta en paralelo, con V·Ω y COM.','Measures the rms value of a voltage that changes direction, such as the mains or that of a generator. It is connected in parallel, with V·Ω and COM.'],
+ 'p.DCA':['Intensidad continua, A⎓','Direct current, A⎓','Mide una corriente que va siempre en el mismo sentido. Se conecta en serie: la corriente entra por mA, o por 10 A si es grande, y sale por COM.','Measures a current that always flows in the same direction. It is connected in series: the current goes in through mA, or through 10 A if it is large, and comes out through COM.'],
+ 'p.ACA':['Intensidad alterna, A∼','Alternating current, A∼','Mide el valor eficaz de una corriente que cambia de sentido. Se conecta en serie: la corriente entra por mA, o por 10 A si es grande, y sale por COM.','Measures the rms value of a current that changes direction. It is connected in series: the current goes in through mA, or through 10 A if it is large, and comes out through COM.'],
+ 'p.OHM':['Resistencia, Ω','Resistance, Ω','Mide una resistencia suelta: el polímetro hace pasar por ella una corriente pequeña y conocida. Si está conectada a una fuente, el valor no es válido.','Measures a loose resistor: the multimeter makes a small, known current flow through it. If it is connected to a source, the value is not valid.'],
+ 'p.CAP':['Capacidad, F','Capacitance, F','Mide la capacidad de un condensador suelto y descargado.','Measures the capacitance of a loose, discharged capacitor.'],
+ 'p.IND':['Autoinducción, L','Inductance, L','Mide la autoinducción de una bobina suelta.','Measures the inductance of a loose coil.'],
+ 'p.DIO':['Continuidad y diodos','Continuity and diodes','Dice si dos puntos están unidos, y entonces suena, o si un diodo deja pasar la corriente.','Tells whether two points are joined, and then it beeps, or whether a diode lets the current through.'],
+ 'p.FRE':['Frecuencia, Hz','Frequency, Hz','Mide cuántas veces por segundo se repite una señal alterna.','Measures how many times per second an alternating signal repeats itself.'],
+ 'p.TEM':['Temperatura, °C','Temperature, °C','Mide la temperatura con un termopar, una sonda que se enchufa en los bornes.','Measures the temperature with a thermocouple, a probe that is plugged into the sockets.'],
+ 'p.HFE':['Transistores, hFE','Transistors, hFE','Mide cuántas veces multiplica la corriente un transistor, que se enchufa con un adaptador.','Measures how many times a transistor multiplies the current; it is plugged in with an adapter.'],
+ 'p.mm':['Máximo y mínimo','Maximum and minimum','Guarda la lectura más alta y la más baja desde que se pulsa.','Stores the highest and the lowest reading since it was pressed.'],
+ 'p.aut':['Alcance automático o manual','Automatic or manual range','En automático, el polímetro elige solo el alcance; en manual, se queda en el que hay.','In automatic, the multimeter chooses the range by itself; in manual, it stays on the present one.'],
+ 'p.fus':['Fusible','Fuse','Protege los bornes de intensidad: si pasa demasiada corriente, se funde, y hay que cambiarlo por otro igual.','Protects the current sockets: if too much current flows, it blows, and it has to be replaced by an identical one.'],
+ /* ----- fuentes ----- */
+ 'f.led':['Piloto de encendido','Power light','Está encendido mientras la fuente está en marcha.','It is lit while the power supply is on.'],
+ 'f.sw':['Interruptor de red','Mains switch','Enciende y apaga la fuente. Está detrás, junto al cable de la red.','Switches the power supply on and off. It is at the back, next to the mains cable.'],
+ 'f.ti':['Toma de tierra','Earth socket','Está unida a la tierra de la instalación eléctrica. Sirve para fijar en 0 V un punto del circuito.','It is joined to the earth of the electrical installation. It is used to fix a point of the circuit at 0 V.'],
+ 'f.V':['Mando de la tensión','Voltage knob','Elige la tensión de la salida de continua. Su escala solo orienta.','Chooses the voltage of the direct current output. Its scale is only a guide.'],
+ 'f.A':['Límite de corriente','Current limit','Fija la corriente más alta que la fuente deja pasar.','Sets the highest current that the power supply lets through.'],
+ 'f.dc':['Salida de continua','Direct current output','Da la tensión que se ajusta con los mandos. La corriente sale por el borne rojo, el +, y vuelve por el azul, el −.','Gives the voltage set with the knobs. The current comes out through the red socket, +, and goes back through the blue one, −.'],
+ 'f.lim':['Piloto del límite de corriente','Current limit light','Se enciende cuando la corriente llega al límite que fija su mando. Entonces la fuente mantiene la corriente y baja la tensión.','It lights up when the current reaches the limit set by its knob. The power supply then keeps the current and lowers the voltage.'],
+ /* ----- generadores ----- */
+ 'g.led':['Piloto de encendido','Power light','Está encendido mientras el generador está en marcha.','It is lit while the generator is on.'],
+ 'g.sw':['Interruptor de red','Mains switch','Enciende y apaga el generador. Está detrás, junto al cable de la red.','Switches the generator on and off. It is at the back, next to the mains cable.'],
+ 'g.niv':['Nivel de continua','Direct current level','Suma a la señal una tensión continua, que la sube o la baja entera.','Adds a direct voltage to the signal, which moves it all up or down.'],
+ 'g.bnc':['Salida coaxial','Coaxial output','Es la misma salida que la de los dos bornes de al lado, para un cable coaxial.','It is the same output as that of the two sockets next to it, for a coaxial cable.'],
+ /* ----- osciloscopio digital ----- */
+ 'o.on':['Encendido','Power','Enciende y apaga el osciloscopio. Al empezar ya está encendido.','Switches the oscilloscope on and off. It is already on at the start.'],
+ 'o.usb':['Conector USB','USB port','Para una memoria en la que guardar las pantallas y los datos.','For a USB stick on which to save the screens and the data.'],
+ 'o.util':['Tecla «Utilidad»','“Utilidad” (utility) key','Abre los ajustes del aparato, como el idioma de los menús o el sonido de las teclas. No cambia la medida.','Opens the settings of the instrument, such as the language of the menus or the sound of the keys. It does not change the measurement.'],
+ 'o.mat':['Tecla «MAT»','“MAT” (math) key','Dibuja una señal más, calculada con las de los dos canales: su suma o su diferencia.','Draws one more signal, calculated from those of the two channels: their sum or their difference.'],
+ 'o.cop':['Tecla «Copiar»','“Copiar” (copy) key','Guarda la imagen de la pantalla en una memoria USB, en el conector de abajo a la izquierda.','Saves the image of the screen on a USB stick, in the port at the bottom left.'],
+ 'o.hor':['Tecla «HOR»','“HOR” key','Centra otra vez la onda en la pantalla, a lo ancho.','Centres the wave on the screen again, across its width.'],
+ 'o.tme':['Menú del disparo','Trigger menu','Elige con qué canal empieza cada dibujo y si empieza cuando la onda sube o cuando baja.','Chooses which channel starts each drawing, and whether it starts when the wave rises or when it falls.'],
+ 'o.for':['Forzar el disparo','Force trigger','Obliga a dibujar aunque la onda no cruce el nivel de disparo. Solo hace falta si en el menú del disparo está puesto el modo normal.','Forces a drawing even if the wave does not cross the trigger level. It is only needed if the normal mode is set in the trigger menu.'],
+ 'o.med':['Tecla «Medidas»','“Medidas” (measure) key','El osciloscopio calcula solo el periodo, la frecuencia y las tensiones de la señal, y las escribe en la pantalla.','The oscilloscope works out by itself the period, the frequency and the voltages of the signal, and writes them on the screen.'],
+ 'o.cur':['Tecla «Cursores»','“Cursores” (cursors) key','Pone en la pantalla dos líneas que se mueven con la rueda multifunción, para medir el tiempo o la tensión que hay entre ellas.','Puts two lines on the screen, moved with the multifunction knob, to measure the time or the voltage between them.'],
+ 'o.adq':['Tecla «Adquirir»','“Adquirir” (acquire) key','Elige cómo toma los datos: con el promedio de varias pasadas se limpia el ruido. También pone el modo XY.','Chooses how the data are taken: averaging several sweeps cleans up the noise. It also sets the XY mode.'],
+ 'o.auto':['Tecla «Auto»','“Auto” key','Elige solo las escalas y el disparo, para que se vea la señal.','Chooses the scales and the trigger by itself, so that the signal can be seen.'],
+ 'o.run':['Tecla «Marcha»','“Marcha” (run) key','Para la medida y la pone otra vez en marcha. En rojo, la imagen se queda fija.','Stops the measurement and starts it again. In red, the image stays still.'],
+ 'o.tl':['Nivel de disparo','Trigger level','Elige a qué tensión de la onda empieza cada dibujo. Si queda fuera de la onda, la imagen no se está quieta.','Chooses at which voltage of the wave each drawing starts. If it is outside the wave, the image does not stay still.'],
+ 'o.m':['Rueda multifunción','Multifunction knob','Mueve los cursores y cambia el valor elegido en el menú. Al apretarla se quita el menú.','Moves the cursors and changes the value chosen in the menu. Pressing it removes the menu.'],
+ 'o.cal':['Salida para probar la sonda','Probe test output','Da una onda cuadrada conocida, de 5 V, para comprobar que la sonda funciona bien.','Gives a known square wave, of 5 V, to check that the probe works well.'],
+ /* ----- generador digital ----- */
+ 'd.on':['Encendido','Power','Enciende y apaga el generador. Al empezar ya está encendido.','Switches the generator on and off. It is already on at the start.'],
+ 'd.mod':['Tecla «MOD»','“MOD” (modulation) key','Modula la señal: hace que su frecuencia cambie sola entre dos valores, o que salga a pulsos o a ráfagas.','Modulates the signal: it makes its frequency change by itself between two values, or come out in pulses or in bursts.'],
+ 'd.sis':['Tecla «SIS»','“SIS” (system) key','Abre los ajustes del aparato, como el brillo de la pantalla.','Opens the settings of the instrument, such as the brightness of the screen.'],
+ 'd.med':['Tecla «MED»','“MED” (measure) key','Convierte el aparato en un frecuencímetro: mide la frecuencia de la señal que entra por ENTRADA.','Turns the instrument into a frequency meter: it measures the frequency of the signal that goes in through ENTRADA (input).'],
+ 'd.ok':['Tecla «OK»','“OK” key','Da o corta la señal en las dos salidas a la vez, y cierra el menú que esté abierto.','Turns the signal of both outputs on or off at once, and closes the menu that is open.'],
+ 'd.c2':['Salida del canal 2','Channel 2 output','Da una segunda señal, que se enciende con la tecla CH2.','Gives a second signal, which is turned on with the CH2 key.'],
+ 'd.ent':['Conector ENTRADA','“ENTRADA” (input) connector','Por aquí entra la señal cuya frecuencia se mide con la tecla MED.','The signal whose frequency is measured with the MED key goes in here.'],
+ 'd.s0':['Tecla FREC','“FREC” (frequency) key','Elige la frecuencia. Después se cambia con la rueda.','Selects the frequency. It is then changed with the knob.'],
+ 'd.s1':['Tecla AMPL','“AMPL” (amplitude) key','Elige la amplitud, medida de pico a pico. Después se cambia con la rueda.','Selects the amplitude, measured from peak to peak. It is then changed with the knob.'],
+ 'd.s2':['Tecla DESPL','“DESPL” (offset) key','Elige el desplazamiento: una tensión continua que sube o baja la señal entera.','Selects the offset: a direct voltage that moves the whole signal up or down.'],
+ 'd.s3':['Tecla CICLO','“CICLO” (duty cycle) key','Elige qué parte de cada periodo está arriba una onda cuadrada.','Selects for what part of each period a square wave is high.'],
+ 'd.s4':['Tecla FASE','“FASE” (phase) key','Elige el retraso entre las señales de los dos canales.','Selects the delay between the signals of the two channels.'],
+ /* ----- osciloscopio analógico ----- */
+ 'a.on':['Encendido','Power','Enciende y apaga el osciloscopio. Al empezar ya está encendido.','Switches the oscilloscope on and off. It is already on at the start.'],
+ 'a.led':['Piloto de encendido','Power light','Está encendido mientras el osciloscopio está en marcha.','It is lit while the oscilloscope is on.'],
+ 'a.bri':['Brillo del trazo','Trace brightness','Se pone el justo para ver bien la onda: si es demasiado, el trazo engorda y se mide peor.','Just enough is set to see the wave well: if there is too much, the trace thickens and the measurement is worse.'],
+ 'a.foc':['Enfoque','Focus','Afina el trazo todo lo posible, para ver bien en qué marca de la pantalla cae.','Makes the trace as thin as possible, to see clearly which mark of the screen it falls on.'],
+ 'a.rot':['Rotación del trazo','Trace rotation','Es un ajuste con destornillador: pone horizontal la línea que se ve cuando no hay señal. Se deja como está.','It is a screwdriver adjustment: it levels the line seen when there is no signal. It is left as it is.'],
+ 'a.cal':['Salida CAL','“CAL” output','Da una onda cuadrada conocida, para comprobar que las escalas están bien.','Gives a known square wave, to check that the scales are right.'],
+ 'a.X':['Posición horizontal','Horizontal position','Mueve la onda hacia los lados, para llevar un punto a una línea vertical y contar divisiones desde ella.','Moves the wave sideways, to take a point to a vertical line and count divisions from it.'],
+ 'a.x10':['Ampliación × 10','× 10 magnification','Se deja sin pulsar. Pulsada, estira la onda diez veces a lo ancho, y cada división vale diez veces menos tiempo que lo que marca TIEMPO/DIV.','It is left released. Pressed, it stretches the wave ten times sideways, and each division is worth ten times less time than TIEMPO/DIV (time/div) shows.'],
+ 'a.bar':['Ajuste fino del tiempo','Fine time adjustment','Tiene que estar en CAL: solo así cada división vale lo que marca TIEMPO/DIV. Fuera de ahí, la onda se encoge y no se puede medir.','It has to be at CAL: only then is each division worth what TIEMPO/DIV (time/div) shows. Away from there the wave shrinks and cannot be measured.'],
+ 'a.T':['Tiempo por división','Time per division','Fija cuánto tiempo vale cada división a lo ancho.','Sets how much time each division is worth across the screen.'],
+ 'a.alt':['Disparo alterno','Alternate trigger','Con dos señales en la pantalla, cada una marca su propio comienzo, y así se quedan quietas las dos.','With two signals on the screen, each one marks its own start, so that both stay still.'],
+ 'a.mod':['Modo de disparo','Trigger mode','Dice cuándo empieza cada dibujo. En AUTO siempre hay trazo; en NORM, solo si la onda pasa por el nivel. TV-V y TV-H son para señales de televisión.','Tells when each drawing starts. On AUTO there is always a trace; on NORM, only if the wave crosses the level. TV-V and TV-H are for television signals.'],
+ 'a.fue':['Fuente del disparo','Trigger source','Elige qué señal marca el comienzo de cada dibujo: la del canal 1, la del 2, la de la red eléctrica (RED) o la que entre por EXT.','Chooses which signal marks the start of each drawing: that of channel 1, that of 2, that of the mains (RED) or the one that goes in through EXT.'],
+ 'a.niv':['Nivel del disparo','Trigger level','Elige a qué tensión de la onda empieza cada dibujo. Si la imagen no se está quieta, se gira hasta que se pare.','Chooses at which voltage of the wave each drawing starts. If the image does not stay still, it is turned until it stops.'],
+ 'a.pen':['Pendiente del disparo','Trigger slope','Elige si el dibujo empieza cuando la onda sube (+) o cuando baja (−).','Chooses whether the drawing starts when the wave rises (+) or when it falls (−).'],
+ 'a.ext':['Entrada de disparo exterior','External trigger input','Por aquí entra otra señal, para que sea ella la que marque el comienzo de cada dibujo.','Another signal goes in here, so that it is the one that marks the start of each drawing.'],
+ 'a.V':['Voltios por división','Volts per division','Fija cuántos voltios vale cada división a lo alto. El mando de dentro, VAR., tiene que estar en CAL.','Sets how many volts each division is worth up the screen. The inner knob, VAR., has to be at CAL.'],
+ 'a.V2':['Voltios por división del canal 2','Volts per division of channel 2','Fija cuántos voltios vale cada división a lo alto para la segunda señal.','Sets how many volts each division is worth up the screen for the second signal.'],
+ 'a.Y':['Posición vertical','Vertical position','Sube o baja la onda, para llevar una cresta a una línea y contar divisiones desde ella.','Moves the wave up or down, to take a crest to a line and count divisions from it.'],
+ 'a.Y2':['Posición vertical del canal 2','Vertical position of channel 2','Sube o baja la segunda señal.','Moves the second signal up or down.'],
+ 'a.bal':['Equilibrio de los canales','Channel balance','Son ajustes con destornillador, para que la onda no suba ni baje al cambiar VOLTIOS/DIV. Se dejan como están.','They are screwdriver adjustments, so that the wave does not move up or down when VOLTIOS/DIV (volts/div) is changed. They are left as they are.'],
+ 'a.can':['Qué se dibuja','What is drawn','Elige el canal 1, el 2, los dos a la vez (DUAL) o su suma. Con una sola señal se deja en su canal.','Chooses channel 1, channel 2, both at once (DUAL) or their sum (SUMA). With a single signal it is left on its channel.'],
+ 'a.tro':['Alternado o troceado','Alternate or chopped','Con dos señales, dibuja primero una y luego la otra (ALT.) o las dos a trocitos (TROC.), que va mejor si son lentas.','With two signals, it draws first one and then the other (ALT.), or both in small pieces (TROC.), which works better if they are slow.'],
+ 'a.inv':['Invertir el canal 2','Invert channel 2','Da la vuelta a la señal del canal 2. Con SUMA se obtiene así la diferencia de las dos.','Turns the signal of channel 2 upside down. With SUMA (add), the difference of the two is obtained in this way.'],
+ 'a.ent':['Acoplamiento de la entrada','Input coupling','En CC pasa la señal entera; en CA, solo la parte que cambia; en MASA no pasa nada, y se ve dónde están los 0 V.','On CC (DC) the whole signal goes in; on CA (AC), only the part that changes; on MASA (ground) nothing does, and it shows where 0 V is.'],
+ 'a.en2':['Acoplamiento del canal 2','Channel 2 coupling','Hace con la segunda señal lo mismo que el del canal 1 con la primera: CA, MASA o CC.','It does with the second signal the same as the channel 1 one with the first: CA (AC), MASA (ground) or CC (DC).'],
+ 'a.c2':['Entrada del canal 2','Channel 2 input','Es para una segunda señal.','It is for a second signal.'],
+ 'a.tie':['Borne de masa','Ground socket','Está unido a la caja del osciloscopio, a 0 V.','It is joined to the case of the oscilloscope, at 0 V.'],
+ /* ----- teslámetro ----- */
+ 't.pan':['Pantalla','Display','Aquí se lee el campo, en militeslas. Su error es una unidad de la última cifra.','The field is read here, in milliteslas. Its error is one unit of the last digit.'],
+ 't.R':['Alcance','Range','Elige el campo más alto que se puede medir: 20, 200 o 2000 mT. Conviene el más bajo en el que quepa, porque da más cifras.','Chooses the highest field that can be measured: 20, 200 or 2000 mT. The lowest one that fits is best, because it gives more digits.'],
+ 't.S':['Campo alterno o continuo','Alternating or direct field','Dice si el campo que se mide cambia con el tiempo o no. El de una corriente continua se mide en campo continuo.','Tells whether the field being measured changes with time or not. That of a direct current is measured as a direct field.'],
+ 't.Z':['Mando del cero','Zero knob','Lleva la pantalla a cero antes de medir, sin campo, para que después solo se lea el que se quiere medir.','Takes the display to zero before measuring, without a field, so that only the field to be measured is read afterwards.'],
+ 't.son':['Entrada de la sonda','Probe input','Aquí se enchufa la sonda Hall, que le da la señal del campo.','The Hall probe is plugged in here, and gives it the signal of the field.'],
+ 't.nu':['Cámara de cero','Zero chamber','Es un hueco al que no llega el campo de fuera: al meter en él la punta de la sonda se ajusta el cero sin apagar nada.','It is a hollow that the outside field does not reach: putting the tip of the probe in it, the zero is set without switching anything off.'],
+ 't.sr':['Salida para un registrador','Recorder output','Da una tensión proporcional al campo, para llevarla a un registrador o a un ordenador.','Gives a voltage proportional to the field, to take it to a recorder or to a computer.'],
+ 't.sw':['Interruptor de red','Mains switch','Enciende y apaga el teslámetro. Está detrás, junto al cable de la red.','Switches the teslameter on and off. It is at the back, next to the mains cable.'],
+ /* ----- cronómetro de mano ----- */
+ 'c.mar':['Botón MARCHA/PARO','START/STOP button (“MARCHA/PARO”)','Pone en marcha el cronómetro y lo para.','Starts the stopwatch and stops it.'],
+ 'c.cer':['Botón PARCIAL/A CERO','LAP/RESET button (“PARCIAL/A CERO”)','Parado, lo pone a cero. En marcha, deja fijo un tiempo parcial mientras sigue contando por dentro.','Stopped, it resets it to zero. Running, it freezes a lap time while it goes on counting inside.'],
+ 'c.mod':['Botón MODO','MODE button (“MODO”)','Cambia lo que enseña: el cronómetro, la fecha o la hora.','Changes what it shows: the stopwatch, the date or the time.']},
+ NO=[' En esta práctica no se usa.',' It is not used in this experiment.'],SI=[' Es la que se usa en esta práctica.',' It is the one used in this experiment.'];
+ return (k,u=1)=>{const q=T[k];if(!q)throw Error('ayuda: no hay '+k);const s=u===0?NO:u===2?SI:['',''];return {t:{es:q[0],en:q[1]},d:{es:q[2]+s[0],en:q[3]+s[1]}}}})(),
+ // un texto suelto, en los dos idiomas: título, texto y, si no se usa en la práctica, u = 0
+ AYT=(t,te,d,de,u=1)=>({t:{es:t,en:te},d:{es:d+(u?'':' En esta práctica no se usa.'),en:de+(u?'':' It is not used in this experiment.')}});
 /* ================= la ayuda: los sitios de los aparatos que salen en varias prácticas ================= */
-// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más. Lo que se ve a simple vista (pilotos, interruptores, entradas de la red, soportes) no se explica, y de lo que no se usa solo se dice eso
-const ayNO='En esta práctica no se usa.';
+// Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más
+// Desde el 28 dic 2026 (el profesor: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»), todo mando, borne y piloto tiene su texto. De lo que no se usa se dice primero eso (ayNO) y después qué hace
+const ayNO='En esta práctica no se usa.',ayUSA='Es la que se usa en esta práctica.';
+// los textos comunes, de ayu_gen.js, como los pide ayuda(): [título, texto, contexto]; apuntan su inglés en el diccionario. ayTN, uno propio, en los dos idiomas. u: 0, no se usa; 2, es la que se usa
+const ayTN=(()=>{const D={},en=(a,b)=>{const k=a.replace(/\s+/g,' ').trim();if(!(k in D)){D[k]=b;LNGU.mas({[k]:b})}};en(ayNO,'It is not used in this experiment.');en(ayUSA,'It is the one used in this experiment.');return (t,te,d,de,u=1)=>{en(t,te);en(d,de);return u===1?[t,d,'']:[t,u?ayUSA:ayNO,d]}})(),ayGN=(k,u=1)=>{const q=AYG(k);return ayTN(q.t.es,q.t.en,q.d.es,q.d.en,u)};
+// el interruptor de la red, en la espalda de una caja índigo (espaldaIN, cua_aparatos.js). q: su toma, RIG o RIP; D: el fondo de la caja (m); de: la tecla; k: su clave
+const ayRED=(id,q,D,t='f.sw',p)=>[id+'W',aB((q[0]-.0125)*1000,(q[0]+.0125)*1000,(q[1]+RIS-.0090)*1000,(q[1]+RIS+.0090)*1000,-D*1000-10,-D*1000+4),...ayGN(t),Object.assign({n:20},p)];
 // cables: g, el grupo en el que están (cada disposición tiene el suyo); L: [[clave, curva, título, texto, contexto]…]
 const ayCab=(g,L,a='Cables')=>({a,g,L:L.filter(q=>q[1]).map(([id,c,...q])=>[id,aT(c),...q])});
-// polímetro (tfe_polc.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan
+// polímetro (tfe_polc.js). q: a: nombre; t, d, c: título, texto y contexto del aparato entero; s: [texto, contexto] de su selector; md(): posición del selector; tag: su clave en KEYS; A: [título, texto, contexto] de los bornes de corriente, si se usan; fn: las funciones que se usan (si no, la que tiene puesta). La pantalla la explica el propio aparato
 const ayUNO='Si solo aparece un 1 a la izquierda, la lectura no cabe en ese alcance.';
-const ayPol=(O,id,q)=>({a:q.a||'Polímetro',g:O.G,m:O.T,L:[
+const ayPol=(O,id,q)=>{const F=q.fn||[PDI[q.md()].fn],G={},ea=POD.st*.42,B=(j,u)=>[id+'B'+j,aB(PO.J[j]*1000-9,PO.J[j]*1000+9,14.5,32.5,36,u?100:44),...ayGN('p.'+j,u)];for(const p of POD)(G[p.fn]=G[p.fn]||[]).push(p.an);
+ // cada función del selector, con sus alcances: un arco del frente, de 17,6 a 35,5 mm del centro del mando
+ const S=f=>{const a=G[f][0]-ea,b=G[f][G[f].length-1]+ea,m=(a+b)/2,h=(b-a)/2;return [id+'F'+f,{f:(x,y,z)=>{const r=Math.hypot(x,y-93);if(r<17.6||r>35.5||z<33||z>43)return false;const d=Math.atan2(x,y-93)/DEG-m;return Math.abs(d-360*Math.round(d/360))<h},o:()=>[18.4,35].flatMap(r=>Array.from({length:9},(_,i)=>{const t=(a+(b-a)*i/8)*DEG;return V3(r*Math.sin(t)/1000,(93+r*Math.cos(t))/1000,.0393)})),n:Math.sqrt(h*2*DEG*(35.5*35.5-17.6*17.6)/2)},...ayGN('p.'+f,F.includes(f)?2:0),{con:1}]};
+ return {a:q.a||'Polímetro',g:O.G,m:O.T,L:[
  [id,aB(-48,48,-3,194,-101,46),q.t||'Polímetro',q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
- [id+'S',aC(0,93,35,36,58),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>PDI[q.md()].al}],
- ...(q.A?[[id+'A',aB(-38,-1,14.5,32.5,36,100),...q.A]]:[])]});
+ [id+'S',aC(0,93,35,36,58),'Selector',...q.s,{k:q.tag?q.tag+'s':0,de:()=>O.KB,v:()=>PDI[q.md()].al}],...Object.keys(G).map(S),
+ [id+'E',aB(-38.2,-25.8,126,133.6,37,45),...ayGN('p.on'),{n:9}],...(q.A?[[id+'A',aB(-38,-1,14.5,32.5,36,100),...q.A]]:[B('10A',0),B('mA',0)]),B('COM',1),B('V',F.some(f=>f==='DCV'||f==='ACV')?1:0)]}};
 const aySup=n=>String(n).replace(/\d/g,q=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
 // amplificador de medida (ampliIN, de cua_in.js). q: d, c: el aparato entero; mo(), ga(), ta(): posiciones de sus conmutadores; mc, ze, gc, tc: [texto, contexto] de cada mando; in, gn, op: [título, texto, contexto] de sus bornes; k: claves de los mandos
 const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
@@ -2375,6 +2500,8 @@ const ayAmp=(A,id,q)=>({a:'Amplificador de medida',g:A.g,m:inX(0,0),L:[
  [id+'T',aC(AMA.tau[0],AMA.tau[1],16,-1,20),'Constante de tiempo',...q.tc,{k:q.k.tau,de:()=>A.k.tau.B,v:()=>['0 s','0,1 s','0,3 s','1 s','3 s'][q.ta()]}],
  [id+'P',aC(ABT[0],ABT[1],9,-6,12),'Descarga de la entrada',ayNO,'Solo actúa en el modo «Electrómetro»: quita la carga que haya quedado en la entrada.'],
  [id+'B',aC(ASK.bnc[0],ASK.bnc[1],10,-1,16),'Entrada coaxial',ayNO,'Es la entrada del modo «Electrómetro».'],
+ [id+'L',{f:(x,y,z)=>z>-3&&z<6&&Math.abs(y-40)<3.4&&[-69,-31].some(a=>Math.abs(x-a)<3.4),o:()=>[-69,-31].flatMap(a=>[0,1,2,3,4,5,6,7].map(i=>V3((a+2.4*Math.cos(i*Math.PI/4))/1000,(40+2.4*Math.sin(i*Math.PI/4))/1000,.0012))),n:6},...ayTN('Pilotos de la entrada','Input lights','Dicen qué entrada se usa: la coaxial, en el modo «Electrómetro», o la de los dos bornes, en «Baja deriva».','They tell which input is in use: the coaxial one, in the “Electrómetro” (electrometer) mode, or that of the two sockets, in “Baja deriva” (low drift).')],
+ [id+'W',aB((RIP[0]-.0125)*1000,(RIP[0]+.0125)*1000,(RIP[1]+RIS-.0090)*1000,(RIP[1]+RIS+.0090)*1000,-IN.D*1000-10,-IN.D*1000+4),...ayTN('Interruptor de red','Mains switch','Enciende y apaga el amplificador. Está detrás, junto al cable de la red.','Switches the amplifier on and off. It is at the back, next to the mains cable.'),{n:20}],
  [id+'I',aC(ASK.in[0],ASK.in[1],8.6,-1,64),...q.in],[id+'N',aC(ASK.gnd[0],ASK.gnd[1],8.6,-1,64),...q.gn],[id+'O',aB(39,75.5,18.4,35.6,-1,64),...q.op]]});
 // el botón negro del frente de las fuentes: no es el interruptor. n: lo que lleva escrito
 const ayFus=n=>['Fusible automático','Desconecta la fuente si se le pide demasiada corriente. Cuando se enfría, se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «'+n+'» que lleva escrito es su corriente, en amperios.'];
@@ -2384,12 +2511,12 @@ const ayFin=(F,id,q)=>({a:'Fuente de alimentación',g:F.g,m:inX(0,0),L:[
  [id+'6',aB(-79.6,-42.4,18.4,35.6,-1,62),...q.f6],[id+'2',aC(-31,27,8.6,-1,62),...q.f12],[id+'p',aC(30.5,27,8.6,-1,94),...q.fp],[id+'n',aC(50,27,8.6,-1,62),...q.fn],
  [id+'V',aC(FMA[0][0],FMA[0][1],17,-1,20),'Mando de la tensión',...q.kv,{k:q.k.v,de:()=>F.k[0].B,v:()=>q.u().toFixed(2).replace('.',',')+' V'}],
  [id+'A',aC(FMA[1][0],FMA[1][1],17,-1,20),'Límite de corriente',...q.ka,{k:q.k.a,de:()=>F.k[1].B,v:()=>q.i().toFixed(2).replace('.',',')+' A'}],
- [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus('0.3')]]});
+ [id+'E',aC(FBO[0],FBO[1],10,-1,16),...ayFus('0.3')],[id+'L',aC(-70.4,113.4,3.6,-3,6),...ayGN('f.led')],[id+'M',aC(65.5,109.8,3.6,-3,6),...ayGN('f.lim')],ayRED(id,RIP,IN.D)]});
 // reóstato de cursor (reostatoIN). q: d, c: el aparato entero; cu: [texto, contexto] del cursor; e, w, f: sus bornes; k: su clave
 const ayRhe=(R,id,q)=>[{a:'Reóstato',g:R.g,L:[
  [id,aB(-50,50,-1,156,-404,4),'Reóstato',q.d,q.c,{gen:1,de:()=>[R.B,R.C],k:q.k}],
  [id+'E',aC(-5,27,10,-8,66),...q.e],[id+'W',aC(10,123.5,10,-8,66),...q.w],[id+'F',aC(-5,27,10,-470,-396),...q.f],
- [id+'T',aC(29,27,9,-8,20),'Toma de tierra',ayNO,'']]},
+ [id+'T',aC(29,27,9,-8,20),...ayTN('Toma de tierra','Earth socket','Une a tierra la caja del reóstato, por seguridad.','Joins the case of the rheostat to earth, for safety.',0)]]},
  {a:'Reóstato',g:R.cg,L:[[id+'C',aB(-25,25,151.5,174,-26,26),'Cursor',...q.cu,{k:q.k+'c',de:()=>R.C}]]}];
 // La práctica es la de cua-ste; aquí solo cambian la mesa y la pared. Es siempre la del laboratorio de Termodinámica
 document.body.dataset.lab='termo';
@@ -2932,11 +3059,7 @@ function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;augVe(on);if(on
 partes([['1','<i>R</i><sub>0</sub>'],['2','radiación']],()=>S.p,setP);LUCES.def(()=>[0,1],()=>MT?MT.p:S.p,monta);
 mcSl(()=>({l:()=>'Fuente',n:'Mando de la fuente',a:0,b:FUE.max,s:.01,f:.01,g:KNB,w:setK,hl:'kf'}));mcMet([['Salida',M1,()=>DIA(0)],['<i>I</i>',M2,()=>DIA(1)],['<i>V</i>',M3,()=>DIA(2)]]);
 {const b=$('#brkBtn');b.onclick=rearma;MC.push(()=>{if(b.hidden!==!S.tr)b.hidden=!S.tr})}
-{ // los sitios de los polímetros de colores (tfe_polc.js); los textos son los de cua-ste
-const ayPol=(O,id,q)=>({a:q.a,g:O.G,m:O.T,L:[
- [id,aB(-48,48,-3,194,-101,46),q.t,q.d,q.c,{gen:1,de:()=>[O.B,O.KB]}],
- [id+'S',aC(0,93,35,36,58),'Selector',...q.s,{k:q.tag+'s',de:()=>O.KB,v:()=>PDI[q.md()].al}],
- ...(q.A?[[id+'A',aB(-38,-1,14.5,32.5,36,100),...q.A]]:[])]});
+{ // los textos son los de cua-ste
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 // Los sitios, en milímetros. BAN: el banco, con x a lo largo; TER y LAM: la termopila y la bombilla, cada una en su jinete, con el eje de la luz a la altura YAX. CIR(): 0, la parte 1; 1, la parte 2
 {const y0=YAX*1000,aX=(x,y=YAX)=>MX(x/1000,y,0,0,Math.PI/2),yb=YBU*1000,p1=()=>CIR()===0,
@@ -2963,7 +3086,7 @@ AYU=ayuda([
  ['fcc',aB(-88,-70,14,52,-1,62),'Salida de continua','Se usa en la parte 1, con la resistencia de 100 Ω.',''],
  ['fca',aB(-62.5,-44.5,14,52,-1,62),'Salida de alterna','Se usa en la parte 2, para dar a la bombilla varios amperios.','¿Da igual que sea alterna? Para calentar, sí: los polímetros dan el valor eficaz, el de la continua que calentaría lo mismo.'],
  ['ffi',aB(39,83,14,52,-1,6),'Salidas fijas',ayNO,'Dan siempre 6 V y 12 V, y aquí la tensión tiene que poder cambiarse.'],
- ['fpe',aC(TSK.pe[0],TSK.pe[1],8.5,-1,6),'Toma de tierra',ayNO,''],
+ ['fpe',aC(TSK.pe[0],TSK.pe[1],8.5,-1,6),...ayGN('f.ti',0)],['fle',aC(-65,99.8,4.4,-3,6),...ayGN('f.led')],ayRED('f',RIG,TR.D),
  ['fbt',aC(TBR[0],TBR[1],11,-4,18),'Fusible automático','Corta la corriente de la bombilla si pasa de 6 A durante un rato. Después se aprieta para conectarla otra vez.','No es el botón de encendido: el interruptor está detrás, junto al cable de la red. El «6» que lleva escrito es su corriente, en amperios.',{k:'fbt',de:()=>FUE.btn.B}],
  ['fbf',{f:(x,y,z)=>z>-4&&z<18&&Math.abs(y-72.8)<10&&TBF.some(q=>Math.abs(x-q[0])<10),o:()=>TBF.flatMap(q=>[0,1,2,3,4,5,6,7].map(i=>V3((q[0]+8*Math.cos(i*Math.PI/4))/1000,(q[1]+8*Math.sin(i*Math.PI/4))/1000,.006))),n:14},'Fusibles automáticos',ayNO,'Son los de las dos salidas fijas, que están libres.',{k:['fi0','fi1']}]]},
 ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()=>S.ga,ta:()=>S.ta,
@@ -2977,10 +3100,10 @@ ayAmp(AMP,'am',{k:{mode:'kmo',zero:'kze',gain:'kga',tau:'kta'},mo:()=>S.mo,ga:()
  op:['Salida','Da la tensión de la termopila ya multiplicada. Va al polímetro «Salida».','Llega hasta 10 V. Si se queda parada ahí, la amplificación es demasiado grande.']}),
 ayPol(M1,'ma',{a:'Polímetro «Salida»',t:'Polímetro «Salida»',md:()=>DIA(0),tag:'p0',d:'Mide la salida del amplificador, que es la tensión de la termopila, <i>V</i><sub>term</sub>, multiplicada por mil: la medida de lo que radia el filamento.',c:'Tarda unos segundos en llegar a su valor, porque las uniones de la termopila se calientan poco a poco.',
  s:['Se usa en tensión continua, en el menor alcance en el que quepa la lectura.',ayUNO]}),
-ayPol(M2,'mb',{a:'Polímetro «Corriente I»',t:'Polímetro «Corriente I»',md:()=>DIA(1),tag:'p1',d:'Mide la corriente <i>I</i> del filamento. Está en serie con él: toda la corriente pasa por el polímetro.',c:'Con <i>V</i> e <i>I</i> se calcula la resistencia del filamento.',
+ayPol(M2,'mb',{fn:['DCA','ACA'],a:'Polímetro «Corriente I»',t:'Polímetro «Corriente I»',md:()=>DIA(1),tag:'p1',d:'Mide la corriente <i>I</i> del filamento. Está en serie con él: toda la corriente pasa por el polímetro.',c:'Con <i>V</i> e <i>I</i> se calcula la resistencia del filamento.',
  s:['En la parte 1 se usa en 200 mA de continua, y en la parte 2, en 10 A de alterna.','El alcance tiene que corresponder al borne en el que está el cable.'],
  A:['Bornes de corriente','Por aquí entra la corriente: en la parte 1, por el de mA, y en la parte 2, por el de 10 A.','En la parte 2 pasan varios amperios, y el fusible del borne de mA se fundiría.']}),
-ayPol(M3,'mc',{a:'Polímetro «Tensión V»',t:'Polímetro «Tensión V»',md:()=>DIA(2),tag:'p2',d:'Mide la tensión <i>V</i> de la bombilla.',c:'Dividida entre la corriente da la resistencia del filamento, y con ella, su temperatura.',
+ayPol(M3,'mc',{fn:['DCV','ACV'],a:'Polímetro «Tensión V»',t:'Polímetro «Tensión V»',md:()=>DIA(2),tag:'p2',d:'Mide la tensión <i>V</i> de la bombilla.',c:'Dividida entre la corriente da la resistencia del filamento, y con ella, su temperatura.',
  s:['En la parte 1 se usa en 200 mV de continua, y en la parte 2, en 20 V de alterna.',ayUNO]}),
 ...['S','T'].map(k=>ayCab(CBS[k].c,Object.keys(T).map(n=>['c'+n+k,CBC[k][0][n],...T[n]])))
 ],{pan:{'Mando de la fuente':'kf','Salida':'ma','I ':'mb','V ':'mc'}})}
