@@ -4,25 +4,25 @@
 <h2>El experimento</h2>
 <div class="pp pp1">
 //@@FILE esq_p1.html
-<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide lo desvía en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte se mide el periodo, <i>T</i>, de la onda de un generador de funciones.</p>
+<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide desvía el haz en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte, un generador de funciones produce una onda, y en la pantalla se mide su periodo, <i>T</i>.</p>
 </div>
 <div class="pp pp2">
 //@@FILE esq_p2.html
-<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide lo desvía en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte se mide la tensión de esa onda.</p>
-<p>Un polímetro no da la tensión de pico, sino la eficaz, que es la de la tensión continua que disiparía la misma potencia en una resistencia.</p>
+<p>En el osciloscopio, un haz de electrones recorre la pantalla de izquierda a derecha a velocidad constante, y la tensión que se mide desvía el haz en vertical. El punto luminoso dibuja así cómo varía la tensión con el tiempo. En esta parte se mide la tensión de la onda de un generador, primero en el osciloscopio y después en un polímetro.</p>
+<p>En la pantalla del osciloscopio se mide la tensión de pico a pico, <i>V</i><sub>PP</sub>, que es el doble de la tensión de pico, <i>V</i><sub>P</sub>. El polímetro da la tensión eficaz, <i>V</i><sub>ef</sub>, que es la tensión continua que disiparía la misma potencia en una resistencia.</p>
 </div>
 <div class="pp pp3">
 //@@FILE esq_p3.html
-<p>Una fuente de tensión continua mantiene entre sus bornes la tensión que se elige, aunque cambie la corriente que le pide el circuito, hasta un máximo. El mando grueso la cambia deprisa y el fino la ajusta. Un polímetro conectado en paralelo mide la tensión que da.</p>
+<p>Una fuente de tensión continua mantiene entre sus bornes la tensión que se elige con dos mandos, el grueso, que la cambia deprisa, y el fino, que la ajusta. La tensión se mantiene aunque cambie la corriente que pide el circuito, siempre que no pase de un máximo. En esta parte, un polímetro conectado a los dos bornes mide esa tensión, y se compara con la que indica la fuente.</p>
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
 <p class="pp pp1">En horizontal, cada división de la pantalla vale lo que señala el mando TIEMPO/DIV. Del periodo, <i>T</i>, se obtiene la frecuencia, <i>f</i>, con la ecuación</p>
 <div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div></div>
-<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la de pico a pico, <i>V</i><sub>PP</sub>, y la que mide un polímetro en alterna es la eficaz, <i>V</i><sub>ef</sub>, es decir,</p>
+<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la tensión de pico a pico, <i>V</i><sub>PP</sub>. Un polímetro en alterna mide la tensión eficaz, <i>V</i><sub>ef</sub>. Las tres cumplen</p>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P igual a V sub P P partido por dos"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P igual a raíz cuadrada de dos por V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
-<p class="pp pp3">La fuente tiene dos salidas que se regulan de 0 a 20&nbsp;V, <i>A</i> y <i>B</i>, cada una con un mando grueso y otro fino, y una fija de unos 5&nbsp;V. Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha.</p>
+<p class="pp pp3">La fuente tiene dos salidas que se regulan de 0 a 20&nbsp;V, <i>A</i> y <i>B</i>, cada una con un mando grueso y otro fino, y otra salida fija de unos 5&nbsp;V. Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha.</p>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Pon en el generador 50, 100, 500, 10<sup>3</sup>, 5·10<sup>3</sup> y 10<sup>4</sup>&nbsp;Hz, con «<i>f</i>&nbsp;÷&nbsp;10», «<i>f</i>&nbsp;×&nbsp;10» y «Frecuencia».</p>
 <p class="pp pp1">Cada vez, elige la escala de tiempo en la que un periodo ocupe lo más posible de la pantalla («Ampliar pantalla»). Cuenta sus divisiones y multiplícalas por lo que vale cada una para obtener <i>T</i>. Calcula <i>f</i> con su error y compárala con la del generador.</p>

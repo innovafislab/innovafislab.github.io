@@ -3,21 +3,21 @@
 <!--exp-->
 <h2>El experimento</h2>
 //@@FILE esq.html
-<p>Cuando cambia la corriente de una bobina, en ella se induce una fuerza electromotriz que se opone al cambio. Por eso, en alterna, la limita, más cuanto mayor es la frecuencia, y la retrasa respecto de la tensión, entre 0 y 90° si está en serie con una resistencia.</p>
-<p>Las dos cosas se describen con un número complejo, la impedancia, <i>Z</i>. Su módulo es el cociente entre la tensión y la corriente, y su argumento, el desfase entre ellas. La tensión de la resistencia está en fase con la corriente.</p>
+<p>Un generador de tensión alterna, <i>V</i><sub>g</sub>, alimenta una bobina, <i>L</i>, y una resistencia, <i>R</i>, en serie. Cuando cambia la corriente, se induce en la bobina una fuerza electromotriz que se opone al cambio. Por eso la bobina limita la corriente y la retrasa respecto de la tensión, más cuanto mayor es la frecuencia. El desfase está entre 0 y 90°.</p>
+<p>Los dos efectos se describen con un solo número complejo, la impedancia, <i>Z</i>. Su módulo es el cociente entre la tensión y la corriente, y su argumento es el desfase. El osciloscopio no mide corrientes, y por eso se observa la tensión de la resistencia, <i>V</i><sub>R</sub>, que está en fase con la corriente y se retrasa un tiempo Δ<i>t</i> respecto de <i>V</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
 <p>La impedancia de una resistencia <i>R</i> y una bobina de inductancia <i>L</i> en serie es</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalente igual a R más i por L por omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, con <i>f</i>, la frecuencia. Su módulo se obtiene de la tensión eficaz del generador, <i>V</i><sub>g</sub>, y de la de la resistencia, <i>V</i><sub>R</sub>, que da la corriente, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, con</p>
+<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, con <i>f</i>, la frecuencia. El módulo de la impedancia se obtiene de la tensión eficaz del generador, <i>V</i><sub>g</sub>, y de la corriente, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, donde <i>V</i><sub>R</sub> es la tensión eficaz de la resistencia, con</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="módulo de Z equivalente igual a V sub g partido por I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>Su argumento es el desfase entre las dos tensiones, que se obtiene del tiempo Δ<i>t</i> que la segunda va retrasada y del periodo <i>T</i> con</p>
+<p>El argumento de la impedancia es el desfase entre <i>V</i><sub>g</sub> y <i>V</i><sub>R</sub>, que se obtiene del tiempo que se retrasa <i>V</i><sub>R</sub>, Δ<i>t</i>, y del periodo, <i>T</i>, con</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta fi igual a dos pi por delta t partido por T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
 <h2>Qué hacer</h2>
 <p>El circuito está en la hoja de la mesa («Esquema»). El canal&nbsp;1 mide <i>V</i><sub>g</sub> y el canal&nbsp;2, <i>V</i><sub>R</sub>.</p>
-<p><b>Componentes.</b> Con «Medir <i>R</i>» y «Medir <i>L</i>», mide cada uno en el polímetro, en el alcance más bajo en el que quepa. Vuelve a «Circuito».</p>
-<p><b>Tensiones.</b> Con «CH1» y «CH2», haz que cada onda ocupe casi toda la altura. Con «Δ<i>V</i><sub>1</sub>» y «Δ<i>V</i><sub>2</sub>», lleva los cursores al máximo y al mínimo de cada una. La tensión eficaz es Δ<i>V</i> entre 2√2.</p>
-<p><b>Desfase.</b> Con «Δ<i>t</i>», pon un cursor donde la onda del canal&nbsp;1 cruza el eje al subir y el otro donde lo cruza después la del canal&nbsp;2. Anota Δ<i>t</i> y la frecuencia <i>f</i>, que está arriba, a la derecha de la pantalla.</p>
+<p><b>Componentes.</b> Con «Medir <i>R</i>» y «Medir <i>L</i>», mide la resistencia y la bobina en el polímetro, en el alcance más bajo en el que quepa la lectura. Vuelve a «Circuito».</p>
+<p><b>Tensiones.</b> Con «CH1» y «CH2», haz que cada onda ocupe casi toda la altura. Con «Δ<i>V</i><sub>1</sub>» y «Δ<i>V</i><sub>2</sub>», lleva los cursores al máximo y al mínimo de cada onda. La tensión eficaz es Δ<i>V</i> entre 2√2.</p>
+<p><b>Desfase.</b> Con «Δ<i>t</i>», pon un cursor donde la onda del canal&nbsp;1 cruza el eje al subir y el otro cursor donde lo cruza después la onda del canal&nbsp;2. Anota Δ<i>t</i> y la frecuencia <i>f</i>, que está arriba, a la derecha de la pantalla.</p>
 <p><b>Resultado.</b> Calcula |<i>Z</i><sub>eq</sub>| y arg&nbsp;<i>Z</i><sub>eq</sub> con sus errores y compáralos con los que da la primera ecuación, con <i>R</i>, <i>L</i> y <i>f</i> medidos. Haz una captura con las dos ondas; «Parar» fija la imagen.</p>
 <h2>Tablas <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>f</i> ± <i>ε</i> (Hz)</th><th><i>V</i><sub>g</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>R</sub> ± <i>ε</i> (V)</th><th><i>R</i> ± <i>ε</i> (Ω)</th><th><i>L</i> ± <i>ε</i> (H)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>

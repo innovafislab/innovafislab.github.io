@@ -7,7 +7,7 @@ def cal(en):
     for X in (xa,xb):
         for q in (-4,0,4):o+=E(X+q,Y,13,50,NA,2)
     for y in (Y-26,Y,Y+26):o+=F(xa+20,y,xb-(24 if y!=Y else 48),y,AZ,2.2,8)
-    o+=T((xa+xb)/2,Y-34,'_B_~{H}',AZ,14)
+    o+=T((xa+xb)/2,Y-34,'_B_~{H}',AZ,14)+T((xa+xb)/2,13,t('bobinas de Helmholtz','Helmholtz coils'),NA,13)
     # la sonda, hasta el centro, con su teslámetro
     xs=(xa+xb)/2+4;o+=L(xs+4,Y,226,Y,None,3.4)+Bc(xs+1,Y,3.4,RO)+D('M226 %sC246 %s 262 %s 262 98'%(Y,Y,Y+4),None,1.6)+AP(226,98,72,28,'mT',None,'none',13)+T(262,144,t('teslámetro','teslameter'),None,13)+T(214,Y-10,t('sonda','probe'),None,13)
     # la corriente, igual en las dos
@@ -20,7 +20,7 @@ def hor(en):
     o+=C(X,Y,40,None,1.6)+''.join(L(X+40*math.sin(math.radians(i)),Y-40*math.cos(math.radians(i)),X+35*math.sin(math.radians(i)),Y-35*math.cos(math.radians(i)),None,1.2) for i in range(0,360,30))+T(X,Y-46,'N',None,13,'middle',True)
     s,c=math.sin(a),math.cos(a);n=lambda r,w:(X+r*s+w*c,Y-r*c+w*s)
     o+='<path d="M%s %sL%s %sL%s %sZ" fill="%s"/>'%(*map(f,n(33,0)+n(0,4)+n(0,-4)),RO)+'<path d="M%s %sL%s %sL%s %sZ" fill="%s"/>'%(*map(f,n(-33,0)+n(0,4)+n(0,-4)),GR)+Bc(X,Y,2.6,'currentColor')
-    o+=T(X,Y+66,t('desde arriba','from above'),None,13)
+    o+=T(X,Y+66,t('desde arriba','from above'),None,13)+T(22,Y+62,t('bobina','coil'),NA,13)+T(162,Y+62,t('bobina','coil'),NA,13)
     # la suma de los dos campos
     x,y=214,132;h=62;k=h*math.tan(a);o+=F(x,y,x,y-h,AZ,2.4,9)+F(x,y-h,x+k,y-h,NA,2.4,9)+F(x,y,x+k,y-h,RO,2.6,10)
     o+=T(x-6,y-h/2+4,'^{h}_B_~{E}',AZ,14,'end')+T(x+k/2,y-h-9,'_K I_',NA,14)+AR(x,y,26,-90,-90+54,None,1.5,6)+T(x+18,y-31,'_α_',None,15)+T(x+k*.62+14,y-h*.36+4,t('aguja','needle'),RO,13,'start')
@@ -42,11 +42,15 @@ def ver(en):
     o+=T(X,Y+68,t('campo terrestre','Earth’s field'),None,13)
     return svg(344,156,o,t('A la izquierda, la Tierra con las líneas de su campo magnético, que en el hemisferio norte entran hacia abajo. A la derecha, el campo en el laboratorio, inclinado un ángulo theta bajo la horizontal, con sus componentes horizontal y vertical.','On the left, the Earth with the lines of its magnetic field, which point downwards in the northern hemisphere. On the right, the field in the laboratory, tilted an angle theta below the horizontal, with its horizontal and vertical components.'))
 DIB={'p1':cal,'p2':hor,'p3':ver}
-A='El campo magnético terrestre es parecido al de un imán, y en Madrid apunta hacia el norte y hacia abajo. Para medirlo se obtienen por separado su componente horizontal, <sup>h</sup><i>B</i><sub>E</sub>, y la vertical, <sup>v</sup><i>B</i><sub>E</sub>.'
-B_='The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical one, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.'
-EXP=[('pp pp1','p1',[A,'En la parte&nbsp;2 se comparará con el campo de dos bobinas de Helmholtz, que es uniforme en su centro y proporcional a la corriente, <i>I</i>. En esta parte se mide esa proporción con una sonda Hall.'],
- [B_,'In part&nbsp;2 it will be compared with the field of two Helmholtz coils, which is uniform at their centre and proportional to the current, <i>I</i>. In this part that proportion is measured with a Hall probe.']),
- ('pp pp2','p2',[A,'La aguja de una brújula se orienta según el campo total. Las bobinas añaden uno conocido, perpendicular a <sup>h</sup><i>B</i><sub>E</sub>, y la aguja se desvía del norte un ángulo <i>α</i>, tanto mayor cuanto mayor es la corriente.'],
- [B_,'The needle of a compass lines up with the total field. The coils add a known one, perpendicular to <sup>h</sup><i>B</i><sub>E</sub>, and the needle turns away from the north by an angle <i>α</i>, larger the larger the current.']),
- ('pp pp3','p3',[A,'Si la aguja puede girar en el plano vertical que va de norte a sur, se alinea con el campo y se inclina un ángulo <i>θ</i> bajo la horizontal. Con él y con <sup>h</sup><i>B</i><sub>E</sub> se calcula <sup>v</sup><i>B</i><sub>E</sub>.'],
- [B_,'If the needle can turn in the vertical plane that runs from north to south, it lines up with the field and tilts by an angle <i>θ</i> below the horizontal. With it and with <sup>h</sup><i>B</i><sub>E</sub>, <sup>v</sup><i>B</i><sub>E</sub> is worked out.'])]
+EXP=[('pp pp1','p1',['El campo magnético terrestre es parecido al de un imán, y en Madrid apunta hacia el norte y hacia abajo. Para medirlo se obtienen por separado su componente horizontal, <sup>h</sup><i>B</i><sub>E</sub>, y su componente vertical, <sup>v</sup><i>B</i><sub>E</sub>.',
+  'En la parte 2, la componente horizontal se compara con un campo conocido, el de dos bobinas de Helmholtz. Ese campo, <i>B</i><sub>H</sub>, es uniforme en el centro de las bobinas y proporcional a su corriente, <i>I</i>. En esta parte, una sonda Hall mide <i>B</i><sub>H</sub> con varias corrientes, para obtener la constante de proporcionalidad.'],
+  ['The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical component, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.',
+  'In part 2, the horizontal component is compared with a known field, that of two Helmholtz coils. That field, <i>B</i><sub>H</sub>, is uniform at the centre of the coils and proportional to their current, <i>I</i>. In this part, a Hall probe measures <i>B</i><sub>H</sub> with several currents, to obtain the constant of proportionality.']),
+ ('pp pp2','p2',['El campo magnético terrestre es parecido al de un imán, y en Madrid apunta hacia el norte y hacia abajo. Para medirlo se obtienen por separado su componente horizontal, <sup>h</sup><i>B</i><sub>E</sub>, y su componente vertical, <sup>v</sup><i>B</i><sub>E</sub>.',
+  'Una brújula señala el norte, que es la dirección de <sup>h</sup><i>B</i><sub>E</sub>. Dos bobinas de Helmholtz añaden un campo horizontal conocido, <i>K</i>&nbsp;<i>I</i>, perpendicular a <sup>h</sup><i>B</i><sub>E</sub>. La aguja se orienta entonces según la suma de los dos campos, y se desvía del norte un ángulo <i>α</i>. Con ese ángulo y con la corriente de las bobinas, <i>I</i>, se obtiene <sup>h</sup><i>B</i><sub>E</sub>.'],
+  ['The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical component, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.',
+  'A compass points north, which is the direction of <sup>h</sup><i>B</i><sub>E</sub>. Two Helmholtz coils add a known horizontal field, <i>K</i>&nbsp;<i>I</i>, perpendicular to <sup>h</sup><i>B</i><sub>E</sub>. The needle then lines up with the sum of the two fields, and turns away from north by an angle <i>α</i>. That angle and the current of the coils, <i>I</i>, give <sup>h</sup><i>B</i><sub>E</sub>.']),
+ ('pp pp3','p3',['El campo magnético terrestre es parecido al de un imán, y en Madrid apunta hacia el norte y hacia abajo. Para medirlo se obtienen por separado su componente horizontal, <sup>h</sup><i>B</i><sub>E</sub>, y su componente vertical, <sup>v</sup><i>B</i><sub>E</sub>.',
+  'Una aguja que gira en un plano vertical, orientado de norte a sur, se alinea con el campo terrestre, <i>B</i><sub>E</sub>, y se inclina un ángulo <i>θ</i> bajo la horizontal. Con ese ángulo y con <sup>h</sup><i>B</i><sub>E</sub>, que se midió en la parte 2, se calcula <sup>v</sup><i>B</i><sub>E</sub>.'],
+  ['The Earth’s magnetic field is similar to that of a magnet, and in Madrid it points north and downwards. To measure it, its horizontal component, <sup>h</sup><i>B</i><sub>E</sub>, and its vertical component, <sup>v</sup><i>B</i><sub>E</sub>, are obtained separately.',
+  'A needle that turns in a vertical plane, oriented from north to south, lines up with the Earth’s field, <i>B</i><sub>E</sub>, and tilts by an angle <i>θ</i> below the horizontal. That angle and <sup>h</sup><i>B</i><sub>E</sub>, which was measured in part 2, give <sup>v</sup><i>B</i><sub>E</sub>.'])]

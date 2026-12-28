@@ -4,21 +4,21 @@
 <!--exp-->
 <h2>The experiment</h2>
 //@@FILE esq_en.html
-<p>When the current of a coil changes, an electromotive force that opposes the change is induced in it. That is why, in alternating current, the coil limits it, more so the higher the frequency, and makes it lag behind the voltage, between 0 and 90° if it is in series with a resistor.</p>
-<p>Both things are described by a complex number, the impedance, <i>Z</i>. Its modulus is the ratio of the voltage to the current, and its argument, the phase difference between them. The voltage of the resistor is in phase with the current.</p>
+<p>An alternating voltage generator, <i>V</i><sub>g</sub>, feeds a coil, <i>L</i>, and a resistor, <i>R</i>, in series. When the current changes, an electromotive force that opposes the change is induced in the coil. That is why the coil limits the current and delays it with respect to the voltage, more so the higher the frequency. The phase difference is between 0 and 90°.</p>
+<p>The two effects are described with a single complex number, the impedance, <i>Z</i>. Its modulus is the ratio of the voltage to the current, and its argument is the phase difference. The oscilloscope does not measure currents, so the voltage of the resistor, <i>V</i><sub>R</sub>, is observed instead. It is in phase with the current and lags a time Δ<i>t</i> behind <i>V</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Theory</h2>
 <p>The impedance of a resistor <i>R</i> and a coil of inductance <i>L</i> in series is</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalent equals R plus i times L times omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, where <i>f</i> is the frequency. Its modulus comes from the rms voltage of the generator, <i>V</i><sub>g</sub>, and from that of the resistor, <i>V</i><sub>R</sub>, which gives the current, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, with</p>
+<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, where <i>f</i> is the frequency. The modulus of the impedance comes from the rms voltage of the generator, <i>V</i><sub>g</sub>, and from the current, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, where <i>V</i><sub>R</sub> is the rms voltage of the resistor, with</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="modulus of Z equivalent equals V sub g over I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>Its argument is the phase difference between the two voltages, which comes from the time Δ<i>t</i> by which the second one lags and from the period <i>T</i> with</p>
+<p>The argument of the impedance is the phase difference between <i>V</i><sub>g</sub> and <i>V</i><sub>R</sub>, which comes from the time by which <i>V</i><sub>R</sub> lags, Δ<i>t</i>, and from the period, <i>T</i>, with</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta phi equals two pi times delta t over T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
 <h2>What to do</h2>
 <p>The circuit is on the sheet on the table (“Diagram”). Channel&nbsp;1 measures <i>V</i><sub>g</sub> and channel&nbsp;2 measures <i>V</i><sub>R</sub>.</p>
-<p><b>Components.</b> With “Measure <i>R</i>” and “Measure <i>L</i>”, measure each one with the multimeter, on the lowest range that fits it. Go back to “Circuit”.</p>
-<p><b>Voltages.</b> With “CH1” and “CH2”, make each wave fill almost the whole height. With “Δ<i>V</i><sub>1</sub>” and “Δ<i>V</i><sub>2</sub>”, take the cursors to the maximum and to the minimum of each one. The rms voltage is Δ<i>V</i> divided by 2√2.</p>
-<p><b>Phase difference.</b> With “Δ<i>t</i>”, put one cursor where the wave of channel&nbsp;1 crosses the axis going up and the other where that of channel&nbsp;2 crosses it next. Write down Δ<i>t</i> and the frequency <i>f</i>, at the top right of the screen.</p>
+<p><b>Components.</b> With “Measure <i>R</i>” and “Measure <i>L</i>”, measure the resistor and the coil with the multimeter, on the lowest range that fits the reading. Go back to “Circuit”.</p>
+<p><b>Voltages.</b> With “CH1” and “CH2”, make each wave fill almost the whole height. With “Δ<i>V</i><sub>1</sub>” and “Δ<i>V</i><sub>2</sub>”, take the cursors to the maximum and to the minimum of each wave. The rms voltage is Δ<i>V</i> divided by 2√2.</p>
+<p><b>Phase difference.</b> With “Δ<i>t</i>”, put one cursor where the wave of channel&nbsp;1 crosses the axis going up and the other cursor where the wave of channel&nbsp;2 crosses it next. Write down Δ<i>t</i> and the frequency <i>f</i>, at the top right of the screen.</p>
 <p><b>Result.</b> Work out |<i>Z</i><sub>eq</sub>| and arg&nbsp;<i>Z</i><sub>eq</sub> with their errors and compare them with those given by the first equation, with the measured <i>R</i>, <i>L</i> and <i>f</i>. Take a screenshot with the two waves; “Freeze” holds the image.</p>
 <h2>Tables <small class="rw">(fill in using Word)</small></h2>
 <table><tr><th><i>f</i> ± <i>ε</i> (Hz)</th><th><i>V</i><sub>g</sub> ± <i>ε</i> (V)</th><th><i>V</i><sub>R</sub> ± <i>ε</i> (V)</th><th><i>R</i> ± <i>ε</i> (Ω)</th><th><i>L</i> ± <i>ε</i> (H)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>

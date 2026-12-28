@@ -13,12 +13,12 @@ def d(en):
     r=38;cx,cy=X,Y-2;o+=C(cx,cy,r,'#7a5cff',3)+V(cx-r,cy-4,-math.pi/2,'#7a5cff',10)
     o+=B(cx+2,cy+r-7,24,14,'currentColor',2)
     o+=L(cx,cy,cx+r*.707,cy-r*.707,NA,1.5)+V(cx+r*.707,cy-r*.707,-math.pi/4,NA,7)+Bc(cx,cy,2,NA)+T(cx+4,cy-20,'_R_',NA,14)
-    o+=T(66,164,t('cañón de electrones','electron gun'),None,13)+L(128,158,cx+4,cy+r+6,None,1.2)
+    o+=T(X+60,Y-48,t('ampolla','bulb'),GR,13,'start')+T(66,164,t('cañón de electrones','electron gun'),None,13)+L(128,158,cx+4,cy+r+6,None,1.2)
     o+=T(332,164,t('campo magnético','magnetic field'),AZ,13,'end')
     o+=T(cx-r-8,cy+22,t('haz','beam'),'#7a5cff',13,'end')
     return svg(344,170,o,t('Dentro de una ampolla de vidrio, un cañón lanza electrones, y un campo magnético los hace girar en una circunferencia de radio R.','Inside a glass bulb, a gun fires electrons, and a magnetic field makes them go round a circle of radius R.'))
 DIB={'':d}
-EXP=[('','',['Un cañón emite electrones, acelerados por una tensión <i>V</i>, dentro de una ampolla con gas a baja presión. A su paso excitan los átomos del gas, que emiten luz, y así se ve el haz.',
- 'Dos bobinas de Helmholtz con una corriente <i>I</i> crean un campo magnético uniforme y perpendicular al haz. La fuerza de Lorentz es siempre perpendicular a la velocidad, de modo que no cambia su módulo, pero curva la trayectoria hasta cerrarla en una circunferencia de radio <i>R</i>.'],
- ['A gun emits electrons, accelerated by a voltage <i>V</i>, inside a bulb with gas at low pressure. As they pass they excite the atoms of the gas, which emit light, and so the beam is seen.',
- 'Two Helmholtz coils with a current <i>I</i> create a uniform magnetic field perpendicular to the beam. The Lorentz force is always perpendicular to the velocity, so it does not change its magnitude, but it bends the path until it closes into a circle of radius <i>R</i>.'])]
+EXP=[('','',['Dentro de una ampolla con gas a baja presión, un cañón lanza un haz de electrones, acelerados por una tensión, <i>V</i>. Los electrones excitan a su paso los átomos del gas, que emiten luz, y así se ve el haz.',
+  'Dos bobinas de Helmholtz, por las que pasa una corriente, <i>I</i>, crean un campo magnético uniforme y perpendicular al haz. El campo ejerce sobre los electrones la fuerza de Lorentz, siempre perpendicular a su velocidad. Por eso la fuerza no cambia el módulo de la velocidad, pero curva la trayectoria hasta cerrarla en una circunferencia. Su radio, <i>R</i>, depende de la carga específica del electrón, <i>q/m</i>, que es lo que se quiere medir.'],
+  ['Inside a bulb with gas at low pressure, a gun fires a beam of electrons, accelerated by a voltage, <i>V</i>. As they pass, the electrons excite the atoms of the gas, which emit light, and so the beam can be seen.',
+  'Two Helmholtz coils, carrying a current, <i>I</i>, create a uniform magnetic field perpendicular to the beam. The field exerts on the electrons the Lorentz force, always perpendicular to their velocity. That is why the force does not change the magnitude of the velocity, but bends the path until it closes into a circle. Its radius, <i>R</i>, depends on the charge-to-mass ratio of the electron, <i>q/m</i>, which is what is to be measured.'])]

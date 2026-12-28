@@ -3,11 +3,11 @@
 <!--exp-->
 <h2>El experimento</h2>
 //@@FILE esq.html
-<p>Al conectar un condensador a una tensión <i>V</i><sub>0</sub> a través de una resistencia, la corriente disminuye a medida que se carga, porque su propia tensión se opone a la de la fuente. Por eso su tensión crece de forma exponencial hasta <i>V</i><sub>0</sub>. En un tiempo igual a la constante de tiempo, <i>τ</i>, completa el 63,2&nbsp;% de la carga.</p>
-<p>Un generador de onda cuadrada lo carga y descarga una y otra vez, y el osciloscopio muestra la curva.</p>
+<p>Una fuente de tensión <i>V</i><sub>0</sub> carga un condensador, <i>C</i>, a través de una resistencia, <i>R</i>. A medida que el condensador se carga, su tensión, <i>V<sub>C</sub></i>, se opone a la de la fuente, y la corriente disminuye. Por eso <i>V<sub>C</sub></i> crece cada vez más despacio, de forma exponencial, hasta <i>V</i><sub>0</sub>. En un tiempo igual a la constante de tiempo, <i>τ</i>, la tensión del condensador llega al 63,2&nbsp;% de <i>V</i><sub>0</sub>.</p>
+<p>En la práctica, un generador de onda cuadrada hace de fuente, y carga y descarga el condensador una y otra vez. El osciloscopio muestra la curva de <i>V<sub>C</sub></i>, de la que se obtiene <i>τ</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la del condensador, <i>V</i><sub>C</sub>, crece con el tiempo, <i>t</i>, según la ecuación</p>
+<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la tensión del condensador, <i>V</i><sub>C</sub>, crece con el tiempo, <i>t</i>, según la ecuación</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C igual a V sub cero por uno menos e elevado a menos t partido por R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
 <p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final menos V sub C igual a incremento de V por e elevado a menos t partido por tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
@@ -18,7 +18,7 @@
 <p class="lemo">Haz lo mismo con la descarga. El tiempo es Δ<i>T</i>, con el cursor <i>a</i> donde baja la onda cuadrada.</p>
 <p><b>Método del 63,2&nbsp;%.</b> Lleva el cursor <i>b</i> al 63,2&nbsp;% de la subida. El tiempo en ese punto es <i>τ</i>.</p>
 <p><b>Ajuste.</b> Representa ln(<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>C</sub>) frente a <i>t</i>, ajusta una recta y obtén <i>τ</i> con su error. Compara los dos valores de <i>τ</i> con <i>RC</i>.</p>
-<p>«Medir <i>V</i><sub>R</sub>» intercambia los dos componentes, para ver la tensión en la resistencia.</p>
+<p>Al terminar puedes ver la tensión en la resistencia con «Medir <i>V</i><sub>R</sub>», que intercambia los dos componentes.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>t</i> ± <i>ε</i> (s)</th><th><i>V</i><sub>C</sub> ± <i>ε</i> (V)</th><th>ln(<i>V</i><sub>f</sub> − <i>V</i><sub>C</sub>) ± <i>ε</i></th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td>…</td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>

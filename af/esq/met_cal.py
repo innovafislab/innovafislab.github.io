@@ -8,13 +8,13 @@ def d(en):
     # resistencia, con su tensión y su corriente
     o+=P([(x+14,y-8),(x+14,y+74),(x+20,y+68),(x+27,y+80),(x+34,y+68),(x+41,y+80),(x+48,y+68),(x+55,y+80),(x+61,y+74),(x+61,y-8)],RO,2.2)
     o+=AP(8,14,44,28,'_P_ = _VI_',RO,'none',11.5)+P([(52,22),(x+14,22),(x+14,y-8)],RO,1.5)+P([(52,34),(58,34),(58,14),(x+61,14),(x+61,y-8)],RO,1.5)
-    o+=T(x+w/2,y+h+18,t('hielo y agua','ice and water'),None,13)
+    o+=T(x+w/2,y+h+18,t('hielo y agua','ice and water'),None,13)+T(33,57,t('resistencia','resistor'),RO,12)
     # la temperatura
     X,Y=214,112;W=112;o+=F(X,Y+14,X,18,None,1.6,7)+F(X,Y,X+W+10,Y,None,1.6,7)+T(X-6,28,'_T_',None,14,'end')+T(X+W+6,Y+17,'_t_',None,14)+T(X-6,Y+5,'0 °C',None,13,'end')
     c=62;o+=L(X,Y,X+c,Y,AZ,3.4)+L(X+c,Y,X+W-6,Y-72,NA,2.6)+K(X,Y+22,X+c,Y+22,'Δ_t_~{fus}',AZ,0,18)+T(X+c/2,Y-9,t('fusión','melting'),AZ,13)+T(X+7,Y-68,t('calentamiento','heating'),NA,13,'start')
     return svg(344,161,o,t('Una resistencia calienta hielo dentro de un recipiente. A la derecha, la temperatura en función del tiempo: se queda en 0 grados mientras el hielo se funde y después sube en línea recta.','A resistor heats ice inside a container. On the right, the temperature against time: it stays at 0 degrees while the ice melts and then rises in a straight line.'))
 DIB={'':d}
-EXP=[('','',['Una resistencia eléctrica da calor a un recipiente con hielo a 0&nbsp;°C, con una potencia constante, <i>P</i>. Mientras queda hielo, el calor se gasta en romper los enlaces que mantienen unidas las moléculas en el sólido, y la temperatura no cambia. Ese calor por unidad de masa es el calor latente de fusión.',
- 'Cuando se ha fundido todo, el calor aumenta la agitación de las moléculas del agua y su temperatura, <i>T</i>, sube. Lo deprisa que lo hace depende de su calor específico.'],
- ['An electric resistor gives heat to a container with ice at 0&nbsp;°C, with a constant power, <i>P</i>. While there is ice left, the heat is spent on breaking the bonds that hold the molecules together in the solid, and the temperature does not change. That heat per unit mass is the latent heat of fusion.',
- 'When it has all melted, the heat increases the agitation of the molecules of the water and its temperature, <i>T</i>, rises. How quickly it does so depends on its specific heat.'])]
+EXP=[('','',['Una resistencia eléctrica, de potencia constante <i>P</i>, calienta un recipiente con hielo a 0&nbsp;°C. Mientras queda hielo, el calor rompe los enlaces que mantienen unidas las moléculas en el sólido, y la temperatura no cambia. El calor necesario para fundir la unidad de masa es el calor latente de fusión, <i>L</i><sub>f</sub>.',
+  'Cuando todo el hielo se ha fundido, el calor aumenta la agitación de las moléculas del agua, y la temperatura, <i>T</i>, sube. El calor necesario para calentar un grado la unidad de masa es el calor específico del agua, <i>c</i>. El calor que da la resistencia se obtiene de su potencia y del tiempo que dura cada proceso.'],
+  ['An electric resistor, of constant power <i>P</i>, heats a container with ice at 0&nbsp;°C. While there is ice left, the heat breaks the bonds that hold the molecules together in the solid, and the temperature does not change. The heat needed to melt the unit of mass is the latent heat of fusion, <i>L</i><sub>f</sub>.',
+  'When all the ice has melted, the heat increases the agitation of the molecules of the water, and the temperature, <i>T</i>, rises. The heat needed to warm the unit of mass by one degree is the specific heat of water, <i>c</i>. The heat given by the resistor is obtained from its power and from the time each process lasts.'])]

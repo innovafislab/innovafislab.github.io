@@ -5,23 +5,23 @@
 <h2>El experimento</h2>
 <div class="pp pp1">
 //@@FILE esq_p1.html
-<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y las aletas enfrían el otro, a <i>T</i><sub>2</sub>. El aire del interior pasa de uno a otro, se expande cuando está caliente y se comprime cuando está frío. Como caliente tiene más presión, en cada vuelta da más trabajo del que recibe, y mueve el volante.</p>
-<p>Esa diferencia, <i>W<sub>pV</sub></i>, es el área que encierra el ciclo en un diagrama de presión, <i>p</i>, y volumen, <i>V</i>. El rendimiento es la fracción del calor del mechero que se convierte en trabajo.</p>
+<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y unas aletas enfrían el otro extremo, a <i>T</i><sub>2</sub>. El aire encerrado pasa de un extremo al otro, se expande cuando está caliente y se comprime cuando está frío. El aire caliente tiene más presión, así que en cada vuelta da más trabajo al expandirse del que recibe al comprimirse, y mueve el volante.</p>
+<p>La diferencia entre los dos trabajos es el trabajo neto del aire en cada vuelta, <i>W<sub>pV</sub></i>, que es también el área que encierra la curva de la presión del aire, <i>p</i>, frente a su volumen, <i>V</i>. El rendimiento del motor es la parte del calor del mechero que se convierte en trabajo.</p>
 </div>
 <div class="pp pp2">
 //@@FILE esq_p2.html
-<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y las aletas enfrían el otro, a <i>T</i><sub>2</sub>. El aire del interior pasa de uno a otro, se expande cuando está caliente y se comprime cuando está frío. Como caliente tiene más presión, en cada vuelta da más trabajo del que recibe, y mueve el volante.</p>
-<p>Un freno que aprieta el eje con un par <i>M</i> mide el trabajo útil, <i>W<sub>m</sub></i>. Es menor que el del aire, <i>W<sub>pV</sub></i>, porque el rozamiento dentro del motor se lleva una parte, <i>W<sub>r</sub></i>.</p>
+<p>Un mechero calienta un extremo de un tubo, a la temperatura <i>T</i><sub>1</sub>, y unas aletas enfrían el otro extremo, a <i>T</i><sub>2</sub>. El aire encerrado pasa de un extremo al otro, se expande cuando está caliente y se comprime cuando está frío. El aire caliente tiene más presión, así que en cada vuelta da más trabajo al expandirse del que recibe al comprimirse, y mueve el volante.</p>
+<p>En esta parte, un freno aprieta el eje con un par, <i>M</i>, que sirve para medir el trabajo útil del motor, <i>W<sub>m</sub></i>. El trabajo útil es menor que el trabajo neto del aire, <i>W<sub>pV</sub></i>, porque una parte, <i>W<sub>r</sub></i>, se pierde en el rozamiento dentro del motor.</p>
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
 <p>El trabajo que hace el aire en una vuelta es el área de su ciclo en el diagrama de presión, <i>p</i>, y volumen, <i>V</i>, es decir,</p>
 <div class="eq" data-tex="W_{pV}=\oint p\,\mathrm{d}V" aria-label="W sub p V igual a la integral cerrada de p por diferencial de V"><i>W<sub>pV</sub></i> = ∮ <i>p</i> d<i>V</i></div>
-<p class="pp pp1">El mechero gasta una masa Δ<i>m</i> de etanol en un tiempo <i>t</i><sub>total</sub>. Con el calor de combustión <i>h</i> y el motor a <i>n</i> vueltas por minuto, el calor que recibe en cada ciclo es</p>
+<p class="pp pp1">El mechero gasta una masa Δ<i>m</i> de etanol en un tiempo <i>t</i><sub>total</sub>. Con el calor de combustión <i>h</i> y el motor a <i>n</i> vueltas por minuto, el calor que recibe el motor en cada ciclo es</p>
 <div class="pp pp1"><div class="eq" data-tex="Q_H=\Delta m\,h\;\dfrac{60/n}{t_\mathrm{total}}" aria-label="Q sub H igual a incremento de m por h, por 60 entre n, partido por t total"><i>Q<sub>H</sub></i> = Δ<i>m</i> <i>h</i> (60/<i>n</i>)/<i>t</i><sub>total</sub></div></div>
 <p class="pp pp2">El freno aprieta el eje con un par <i>M</i>, y en cada vuelta el motor hace contra él un trabajo</p>
 <div class="pp pp2"><div class="eq" data-tex="W_m=2\pi M" aria-label="W sub m igual a 2 pi M"><i>W<sub>m</sub></i> = 2π<i>M</i></div></div>
-<p class="pp pp2">Lo que falta hasta <i>W<sub>pV</sub></i> se pierde dentro del motor, y depende linealmente del giro, <i>n</i>, según la ecuación</p>
+<p class="pp pp2">El resto del trabajo del aire, <i>W<sub>r</sub></i>, se pierde en el rozamiento, y depende linealmente de la velocidad de giro, <i>n</i>, según la ecuación</p>
 <div class="pp pp2"><div class="eq" data-tex="W_r=W_{pV}-W_m=k\,n+c" aria-label="W sub r igual a W sub p V menos W sub m, igual a k n más c"><i>W<sub>r</sub></i> = <i>W<sub>pV</sub></i> − <i>W<sub>m</sub></i> = <i>k n</i> + <i>c</i></div></div>
 <h2>Qué hacer</h2>
 <p class="pp pp1"><b>Antes de encender.</b> Pulsa «Calibrar», que pone a cero el medidor con el motor frío y el émbolo abajo. Anota en la balanza la masa inicial del mechero.</p>
