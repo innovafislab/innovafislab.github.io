@@ -142,6 +142,7 @@ const IP='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><re
 mcActs([{go:1,h:()=>MED.on?IB+'<span>Ver el montaje</span>':IP+'<span>Ver la pantalla</span>',on:()=>MED.on?MED.hide():MED.show()}]);
 //@@FILE luz_btn.js
 luzBtn(()=>S.lz,setLz);
+//@@FILE idb.js
 //@@FILE ayu.js
 const API={AYU:()=>AYU,fitDesk,SON,CUM,CUB,CUV,LUCES,GOL,D,MED,VL,PAN,LAS,PLE,POR,PLH,PLT_,LEH,LET,MCH,uP,HZ,setA,setK,setP,setPar,setOn,setLz,centre,orders,haz,wSync,luzSala,XE,XB,YAX,TAP,PARES,REDES,LAB:()=>LAB};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra

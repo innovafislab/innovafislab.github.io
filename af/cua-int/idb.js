@@ -1,0 +1,28 @@
+/* ----- los dibujos de la guía, en movimiento ----- */
+// Los de antes solo tenían el montaje, y no se veía por qué hay máximos (el profesor, 28 dic 2026, 22:55: «repasa todas, sobre todo la intro después de objetivo»). Los números, en af/esq/cua_int.py; lo común a todos los dibujos, en common/cua_dib.js.
+// Doble rendija: las dos ondas van hasta un punto de la pantalla, que pasa del centro al primer mínimo y a los dos primeros máximos. En naranja, lo que un camino tiene de más. m: esa diferencia, en longitudes de onda
+{const G={y:90,b:88,s:264,g:40,d:30,l:12.7,M:[0,.5,1,2]},ata=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+DIBG('.idp1',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','pu','pun','cd','cdl','cdp','cdt','fre'])E[k]=P.e(k);const x0=[...E.fre.children].map(()=>0);let h=0;
+ return {T:[4.4,4.8,4.8,5],ini:[2,1.6],pinta(k,q,dt){h+=dt*.8;const m0=G.M[(k+3)%4],m=k===2&&q>=1.6&&!dt?1:m0+(G.M[k]-m0)*DSU(q/1.5),y=G.y-G.d*m,r1=Math.hypot(G.s-G.b,y-G.y+G.g),n=r1/G.l,n2=n+m,j=m/n2,X=G.b+(G.s-G.b)*j,Y=G.y+G.g+(y-G.y-G.g)*j;
+  E.on1.setAttribute('d',DONDA(G.b,G.y-G.g,G.s,y,n,4,h));E.on2.setAttribute('d',DONDA(G.b,G.y+G.g,G.s,y,n2,4,h,j,1));const hay=m>.04;ata(E.mas,{d:hay?DONDA(G.b,G.y+G.g,G.s,y,n2,4,h,0,j):'',opacity:hay?1:0});ata(E.per,{d:`M${G.b} ${G.y-G.g}L${DF(X)} ${DF(Y)}`,opacity:hay?1:0});
+  const z=DTR(q,1.3,1.6);ata(E.mar,{transform:`translate(${DF(X+5)} ${G.y+G.g+14})`,opacity:k?z:0});[...E.mar.children].forEach((e,i)=>e.style.visibility=i===k-1?'visible':'hidden');
+  E.pu.setAttribute('transform',`translate(${G.s} ${DF(y)})`);E.pun.setAttribute('fill-opacity',(Math.cos(Math.PI*m)**2).toFixed(2));
+  ata(E.cd,{opacity:k>1?z:0});E.cdl.setAttribute('d',`M${G.s+48} ${G.y-5}V${DF(Math.min(G.y-5,y+5))}`);E.cdp.setAttribute('transform',`translate(${G.s+48} ${DF(y)})`);E.cdt.setAttribute('transform',`translate(${G.s+54} ${DF((G.y+y)/2)})`);E.cdt.children[0].style.visibility=k<3?'visible':'hidden';E.cdt.children[1].style.visibility=k===3?'visible':'hidden';
+  [...E.fre.children].forEach((e,i)=>e.setAttribute('transform',`translate(${DF(G.l*(h%1)-4)} 0)`))}}});
+// Abertura: cambia de tamaño, y con ella lo que se abre la luz y la figura. R: los radios de los tres casos; w: dónde queda la primera zona oscura con el primero
+const A={y:90,b:92,s:206,c:286,l:12.7,R:[6,4,9],w:48*.61/1.33,q:48*.82/1.33,g:48*2.15/1.33};
+DIBG('.idp2',(s,P)=>{const E={};for(const k of['arc','con','hue','c2','c3','air','cr','fre'])E[k]=P.e(k);let h=0;
+ return {T:[4.6,4.6,4.6],ini:[0,1.6],pinta(k,q,dt){h+=dt*.8;const R0=A.R[(k+2)%3],R=!dt&&!k?A.R[0]:R0+(A.R[k]-R0)*DSU(q/1.5),e=A.R[0]/R,w=A.w*e,sl=(w-R)/(A.s-A.b),xc=A.b-R/sl;let d='';
+  for(let i=0;i<9;i++){const x=A.b+A.l*(i+h%1);if(x>A.s-2)break;const y=R+sl*(x-A.b),r=DF(Math.hypot(x-xc,y));if(x-A.b>3)d+=`M${DF(x)} ${DF(A.y-y)}A${r} ${r} 0 0 1 ${DF(x)} ${DF(A.y+y)}`}
+  E.arc.setAttribute('d',d);E.con.setAttribute('d',`M${A.b} ${DF(A.y-R)}L${A.s-2} ${DF(A.y-w)}M${A.b} ${DF(A.y+R)}L${A.s-2} ${DF(A.y+w)}`);E.hue.children[0].setAttribute('d',`M${A.b} ${A.y-66}L${A.b} ${DF(A.y-R-1.9)}`);E.hue.children[1].setAttribute('d',`M${A.b} ${DF(A.y+R+1.9)}L${A.b} ${A.y+66}`);
+  E.c2.setAttribute('transform',`translate(0 ${DF(A.R[0]-R)})`);E.c3.setAttribute('transform',`translate(0 ${DF(R-A.R[0])})`);E.air.setAttribute('r',DF(A.g*e));const c=E.cr.children,z=A.q*e;c[0].setAttribute('d',`M${A.c} ${A.y}H${DF(A.c+z-4)}`);c[1].setAttribute('transform',`translate(${DF(z-A.q)} 0)`);c[3].setAttribute('transform',`translate(${DF((z-A.q)/2)} 0)`);
+  [...E.fre.children].forEach(e=>e.setAttribute('transform',`translate(${DF(A.l*(h%1)-4)} 0)`))}}});
+// Red: la onda de cada hueco en una misma dirección, que va del máximo central a una dirección intermedia y a los dos primeros máximos. m: lo que cada onda recorre de más que la de al lado, en longitudes de onda
+const N={y:100,b:80,d:34,l:11,L:92,m:210,p:294,D:37,M:[0,.5,1,2]};
+DIBG('.idp3',(s,P)=>{const E={};for(const k of['per','mar','dir','ang','anl','cr','crl','crp','crt','sen','fre'])E[k]=P.e(k);const R=P.l('ray'),S=P.l('mas');let h=0;
+ return {T:[4.4,4.8,5.4,5],ini:[2,1.6],pinta(k,q,dt){h+=dt*.8;const m0=N.M[(k+3)%4],m=!dt&&k===2?1:m0+(N.M[k]-m0)*DSU(q/1.5),t=Math.asin(m*N.l/N.d),c=Math.cos(t),v=Math.sin(t);
+  R.forEach((e,i)=>{const y=N.y+N.d*(i-1.5),l=Math.min(N.L,(y-11)/Math.max(v,1e-3)),n=l/N.l,j=i*m/n,x2=N.b+l*c,y2=y-l*v;e.setAttribute('d',DONDA(N.b,y,x2,y2,n,3.2,h,j,1));S[i].setAttribute('d',i&&m>.03?DONDA(N.b,y,x2,y2,n,3.2,h,0,j):'')});
+  const e=3*m*N.l,z=DTR(q,1.3,1.6);ata(E.per,{d:`M${N.b} ${N.y-1.5*N.d}L${DF(N.b+e*c)} ${DF(N.y+1.5*N.d-e*v)}`,opacity:m>.03?1:0});ata(E.mar,{opacity:k>1?z:0,transform:`translate(${N.b+(k<3?3:6)} ${N.y-N.d/2+(k<3?17:9)})`});[...E.mar.children].forEach((e,i)=>e.style.visibility=i===k-2?'visible':'hidden');
+  const a=Math.atan2(N.D*m,N.p-N.m),T=Math.tan(a);ata(E.dir,{d:`M${N.m+5} ${DF(N.y-5*T)}L${N.p-3} ${DF(N.y-(N.p-N.m-3)*T)}`});ata(E.ang,{d:`M${N.m+34} ${N.y}A34 34 0 0 0 ${DF(N.m+34*Math.cos(a))} ${DF(N.y-34*Math.sin(a))}`,opacity:m>.15?1:0});ata(E.anl,{opacity:m>.6?1:0,transform:`translate(${DF(N.m+39)} ${DF(N.y-3-(m>1?(m-1)*8:0))})`});
+  const y=N.y-N.D*m;ata(E.cr,{opacity:k>1?z:0});E.crl.setAttribute('d',`M${N.p+31} ${N.y-5}V${DF(Math.min(N.y-5,y+5))}`);E.crp.setAttribute('transform',`translate(${N.p+31} ${DF(y)})`);E.crt.setAttribute('transform',`translate(${N.p+35} ${DF((N.y+y)/2)})`);E.crt.children[0].style.visibility=k<3?'visible':'hidden';E.crt.children[1].style.visibility=k===3?'visible':'hidden';ata(E.sen,{cy:DF(y),opacity:k===1?0:DTR(q,1.2,1.5)});
+  [...E.fre.children].forEach(e=>e.setAttribute('transform',`translate(${DF(N.l*(h%1)-2)} 0)`))}}})}
