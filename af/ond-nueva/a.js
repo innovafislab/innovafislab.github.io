@@ -33,7 +33,7 @@ BAS.add(new THREE.PlaneGeometry(.1980,.0160),mat('#ffffff',.6,0,{map:canvasTex(1
 const CW=.0880,CH=.0540,CL=.1800,CT=.0050,CY=.0050,XB=.2350,YG=CY+CH+.0480;
 // el taco donde entra el pie: base redonda, garganta y campana, barnizado; su perfil, desde el borde de abajo
 const Y1C=CY+CH,PIE=[[.0162,Y1C-.0002],[.0170,Y1C+.0010],[.0171,Y1C+.0046],[.0163,Y1C+.0062],[.0148,Y1C+.0071],[.0141,Y1C+.0088],[.0137,Y1C+.0130],[.0128,Y1C+.0175],[.0113,Y1C+.0209],[.0090,Y1C+.0232],[.0062,Y1C+.0243],[.0044,Y1C+.0243]];
-const CAJ=[0,1].map(i=>{const g=new THREE.Group();GG.add(g);const B=new Body(g),y0=CY,y1=CY+CH,h=y1-CT-y0-.0030+.0003,LT=BAKE.plano({g,o:[-CW/2,y1,-CL/2],a:[CW,0,0],b:[0,0,CL],res:COARSE?900:1500}),mCaja=cajaM(LT.u);
+const CAJ=[0,1].map(i=>{const g=new THREE.Group();GG.add(g);const B=new Body(g),y0=CY,y1=CY+CH,h=y1-CT-y0-.0030+.0003,LT=BAKE.plano({g,o:[-CW/2,y1,-CL/2],a:[CW,0,0],b:[0,0,CL],res:COARSE?900:1500,cm:.45}),mCaja=cajaM(LT.u);
  B.add(rbox(CW,CT,CL,.0007,.012,2),mCaja,MX(0,y1-CT/2,0)).add(rbox(CW-.0012,.0030,CL-.0012,.0004,.012),mCaja,MX(0,y0+.0015,0));
  for(const s of[-1,1])B.add(rbox(CT,h,CL-.0002,.0005,.012),mCaja,MX(s*(CW/2-CT/2-.0001),y0+.0030+h/2-.00015,0));B.add(rbox(CW-2*CT+.0002,h,CT,.0003,.012),mCaja,MX(0,y0+.0030+h/2-.00015,-CL/2+CT/2+.0001));
  for(const s of[-1,1])for(const z of[-1,1])B.add(cyl(.0065,.0001,CY+.0004,.0008,18),M.gom,MX(s*(CW/2-.012),0,z*(CL/2-.014)));
@@ -86,6 +86,6 @@ CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=.03;
 // lo que se mueve: su sombra se calcula en cada fotograma
 movil(MAZ,PES,CAL,...DP.map(d=>d.G));
 // el trozo de mesa en el que está todo, con la luz más fina
-tableroR(BAKE.plano({g:SC,o:[-.43,0,-.41],a:[.86,0,0],b:[0,0,.67],res:COARSE?720:950}));
+tableroR(BAKE.plano({g:SC,o:[-.43,0,-.41],a:[.86,0,0],b:[0,0,.80],res:COARSE?680:860,cubre:1,suma:rebote()}));
 // la mesa, sin manchas de sombra
 mesaLisa();sombraFina(11);limpiaF();reflejoLigero();alcance();
