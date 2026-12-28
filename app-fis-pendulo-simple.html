@@ -224,8 +224,8 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (orientation:landscape) and (max-height:350px) and (max-width:735px){.sim3 #pinL.col,.sim3 #pinL{width:200px}#pinL .rz{width:96px}#pinL .f2 canvas{height:35px!important}#pinL .lst{width:96px;padding:3px 7px}}
 @media (min-width:1500px) and (min-height:800px){#pinL .rz{width:236px;height:260px}#pinL .f2 canvas{height:87px!important}#pinL .lst{width:236px;font-size:17px}#pinL .lst div{height:24px;line-height:24px}}
 @media (max-width:820px) and (orientation:portrait){.sim3.alto #pinL.col,.sim3.alto #pinL{align-items:flex-end!important;right:9px;top:52px}}
-html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0}.mctl .msel.ico .mmbtn{padding:0!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 104px!important}.mctl .mrow.acts .msel:first-child .mmbtn{padding:0 5px!important}.mctl .mrow.acts .mdat{flex:1 1 auto}
-@media (orientation:landscape) and (max-height:520px){.mctl .mrow.acts .msel:first-child svg{display:none}.mctl .mrow.acts .mdat{flex:1 1 100%}}
+html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0}.mctl .msel.ico .mmbtn{padding:0!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 104px!important}.mctl .mrow.acts .msel:first-child .mmbtn{padding:0 5px!important}html body:not(#_) .mctl .mrow.acts .msel:nth-child(3){flex:0 0 110px!important}.mctl .mrow.acts .msel:nth-child(3) .mmbtn{padding:0 4px!important}
+@media (orientation:landscape) and (max-height:520px){.mctl .mrow.acts .msel:first-child svg{display:none}html body:not(#_) .mctl .mrow.acts .msel:nth-child(3){flex:1 1 100%!important}}
 .mctl .mdat i,.mctl .msl i{font-style:italic}</style>
 <header><a class="back" href="laboratorios.html#fisica" aria-label="Volver al Laboratorio de Física">←</a><h1>Péndulo simple</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
@@ -240,13 +240,14 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p>Si la oscilación es pequeña, el periodo <i>T</i> solo depende de la longitud <i>l</i>, medida hasta el centro de la esfera:</p>
 <div class="eq" data-tex="T=2\pi\sqrt{\frac{l}{g}}" aria-label="T igual a dos pi por la raíz de l partido por g"><i>T</i> = 2π√(<i>l</i>/<i>g</i>)</div>
 <h2>Qué hacer</h2>
-<p>Con «Longitud <i>l</i>», lleva el péndulo de 20 a 80&nbsp;cm, de 10 en 10&nbsp;cm. El valor exacto de <i>l</i> se da como dato.</p>
-<p>En cada longitud, pulsa «Soltar», anota los cinco periodos que guarda el contador de la puerta y calcula su media <i>T̂</i>.</p>
-<p>Representa ln <i>T̂</i> frente a ln <i>l</i>, ajusta una recta y obtén <i>g</i> con su error.</p>
+<p>Con «Longitud <i>l</i>», lleva el péndulo de 20 a 80&nbsp;cm, de 10 en 10&nbsp;cm: son siete longitudes.</p>
+<p><b>Longitud.</b> Pulsa «Medir <i>l</i>». La cinta tiene el cero en el punto donde se fija el hilo: lee <i>l</i> a la altura del centro de la esfera.</p>
+<p><b>Periodo.</b> Pulsa «Soltar», anota los cinco periodos que guarda el contador de la puerta y calcula su media <i>T̂</i>.</p>
+<p><b>Resultado.</b> Representa ln <i>T̂</i> frente a ln <i>l</i>, ajusta una recta y obtén <i>g</i> con su error.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
 <table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>T</i><sub>1</sub> … <i>T</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>T̂</i> ± <i>ε</i> (s)</th><th>ln <i>T̂</i> ± <i>ε</i></th><th>ln <i>l</i> ± <i>ε</i></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Datos y errores</h2>
-<p><i>T</i> se lee en el contador de la puerta, y su error lo deduces de él. El de <i>l</i> va con el dato.</p>
+<p><i>l</i> se lee en la cinta métrica y <i>T</i>, en el contador de la puerta. El error de cada medida lo deduces de su aparato.</p>
 <p>Medias, propagación de errores y ajustes, en la <a href="errores.html" target="_blank" rel="noopener">página de errores</a>.</p>
 <h2>Vista</h2>
 <p>Arrastra para girar, usa la rueda o dos dedos para acercar y haz doble clic en un aparato para verlo de cerca. ↺ lo deja todo como al abrir.</p>
@@ -258,13 +259,14 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 <p>If the swing is small, the period <i>T</i> depends only on the length <i>l</i>, measured to the centre of the sphere:</p>
 <div class="eq" data-tex="T=2\pi\sqrt{\frac{l}{g}}"><i>T</i> = 2π√(<i>l</i>/<i>g</i>)</div>
 <h2>What to do</h2>
-<p>With “Length <i>l</i>”, set the pendulum from 20 to 80&nbsp;cm, in steps of 10&nbsp;cm. The exact value of <i>l</i> is given as data.</p>
-<p>At each length, press “Release”, write down the five periods that the counter of the light gate stores and work out their mean <i>T̂</i>.</p>
-<p>Plot ln <i>T̂</i> against ln <i>l</i>, fit a straight line and obtain <i>g</i> with its error.</p>
+<p>With “Length <i>l</i>”, set the pendulum from 20 to 80&nbsp;cm, in steps of 10&nbsp;cm: that makes seven lengths.</p>
+<p><b>Length.</b> Press “Measure <i>l</i>”. The tape has its zero at the point where the string is fixed: read <i>l</i> level with the centre of the sphere.</p>
+<p><b>Period.</b> Press “Release”, write down the five periods that the counter of the light gate stores and work out their mean <i>T̂</i>.</p>
+<p><b>Result.</b> Plot ln <i>T̂</i> against ln <i>l</i>, fit a straight line and obtain <i>g</i> with its error.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>
 <table><tr><th><i>l</i> ± <i>ε</i> (m)</th><th><i>T</i><sub>1</sub> … <i>T</i><sub>5</sub> ± <i>ε</i> (s)</th><th><i>T̂</i> ± <i>ε</i> (s)</th><th>ln <i>T̂</i> ± <i>ε</i></th><th>ln <i>l</i> ± <i>ε</i></th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>…</td><td></td><td></td><td></td><td></td></tr></table>
 <h2>Data and errors</h2>
-<p><i>T</i> is read on the counter of the light gate, and you work out its error from it. The error of <i>l</i> comes with the data.</p>
+<p><i>l</i> is read on the tape measure and <i>T</i> on the counter of the light gate. You work out the error of each measurement from its instrument.</p>
 <p>Means, error propagation and fits are explained on the <a href="errores.html" target="_blank" rel="noopener">errors page</a>.</p>
 <h2>View</h2>
 <p>Drag to rotate, use the wheel or two fingers to zoom in, and double-click an instrument to see it close up. ↺ puts everything back as it was at the start.</p>
@@ -2293,6 +2295,27 @@ function dinaT(par,o){const g=new THREE.Group(),sl=new THREE.Group();par.add(g);
  // muelle: sus espiras se separan al estirarse, con el alambre siempre redondo
  const y0=-T-.0286,mg=G_MUEL(34,.0041,.00036),q=new Body(g);q.add(mg.g(y0,z0+.0180),MF.mue);q.done();const ms=q.casters[0];ms.frustumCulled=false;let ux=0;
  const O={g,sl,B,S,MB:q,E:Z,set(x){sl.position.y=-x;if(Math.abs(x-ux)>2e-6){ux=x;const a=ms.geometry.attributes.position;mg.pon(a.array,y0,z0+.0180-x);a.needsUpdate=true;q.deforma(ms)}}};return O}
+/* ================= cinta métrica ================= */
+// cinta(par, o): cinta métrica de acero, de las de caja, sin marca. Origen: el cero, en el canto de arriba de la cinta; x, a lo largo de ella; y, a través (la cinta va de 0 a −CIN.W); z, hacia la cara de los números. La caja está en el otro extremo y descansa en z = −CIN.b. o.L: lo más que se saca (m).
+// Devuelve {g, T (la cinta), K (la caja), e (m que hay fuera), ext(e)}
+const CIN={W:.0160,s:.0015,b:.0042,e0:.0016,l:.0640};
+function cinta(par,o={}){const L=o.L||.90,{W,s,b}=CIN,g=new THREE.Group(),gT=new THREE.Group(),gK=new THREE.Group();par.add(g);g.add(gT,gK);const uE={value:1},T=new Body(gT),H=new Body(g),K=new Body(gK),O={g,T,K,H,e:0};
+ // la cinta, curvada a lo ancho: los cantos, algo más altos que el centro. Al sacarla se estira toda la malla, pero las rayas no: uE deshace el estirón
+ {const nx=Math.round(L/.009),ny=8,t=.00022,P=[],N=[],I=[];for(const [d,k] of[[0,1],[-t,-1]]){const o=P.length/3;for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const v=j/ny*2-1,z=-s*(1-v*v),q=-s*2*v/(W/2)*-1,n=Math.hypot(q,1);P.push(i/nx*L,-W*j/ny,z+d);N.push(0,k*q/n*1,k/n)}for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=o+i*(ny+1)+j,c=a+ny+1;k>0?I.push(a,a+1,c,a+1,c+1,c):I.push(a,c,a+1,a+1,c,c+1)}}
+  // los dos cantos
+  for(const [y,k] of[[0,1],[-W,-1]]){const o=P.length/3;for(let i=0;i<=nx;i++)for(const z of[0,-t]){P.push(i/nx*L,y,z);N.push(0,k,0)}for(let i=0;i<nx;i++){const a=o+2*i;k>0?I.push(a,a+2,a+1,a+1,a+2,a+3):I.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  T.add(geo(P,N,I),mat('#e2b420',.36,0,{cloud:.12,scr:.25,id:'cin'+L,uniforms:Object.assign({},uD,{uE}),head:GLSL_NUM+'uniform float uE;',frag:`if(vON.z>.5){vec2 p=vec2(vOP.x*uE*1000.,-vOP.y*1000.),fw=max(fwidth(p),vec2(1e-4));float px=fw.x,q=${(W*1000).toFixed(1)}-p.y,in1=step(-.1,p.x);
+ float t=max(tick(p.x,1.,.082,px)*(step(p.y,3.1)+step(q,2.0)),max(tick(p.x,5.,.095,px)*(step(p.y,4.5)+step(q,2.9)),tick(p.x,10.,.115,px)*(step(p.y,5.9)+step(q,3.4))));
+ float k=floor(p.x/10.+.5),d=step(mod(k+.5,10.),1.),n=step(.5,k)*num(vec2((p.x-10.*k)/4.6,(9.3-p.y)/4.6),k,dFdx(p)*vec2(1.,-1.)/4.6,dFdy(p)*vec2(1.,-1.)/4.6)*ver(4.6,fw);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016),max(t,n*(1.-d))*in1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.020,.012),n*d*in1);}`})).done()}
+ // el gancho del extremo, con sus dos remaches: su cara de dentro es el cero
+ H.add(rbox(.0125,.0118,.0008,.0003,.01),M.nik,MX(.0056,-W/2,-s+.0006)).add(rbox(.0009,.0126,.0092,.0003,.01),M.nik,MX(-.00045,-W/2,.0004));for(const y of[-.0028,.0028])H.add(lathe([[0,.0009],[.0015,.0009],[.0015,.0013],[.0009,.0018],[0,.0018]],.0003,16),M.bra,mul(MX(.0082,-W/2+y,-s),AZ));H.done();
+ // la caja: goma negra por los cantos y plástico amarillo a los lados; arriba, el freno
+ const arc=(cx,cz,r,a0,a1,n=9)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return [cx+r*Math.cos(a),cz+r*Math.sin(a)]}),pf=(q,r1,r2,r3)=>{const x0=q,x1=CIN.l*1000-q,z0=-b*1000+q,z1=58-q,h=Math.PI/2;return [...arc(x1-r2,z0+r2,r2,-h,0),...arc(x1-r2-2,z1-r2-2,r2+2,0,h),...arc(x0+r1,z1-r1,r1,h,2*h,12),...arc(x0+r3,z0+r3,r3,2*h,3*h,5)]};
+ const pon=(q,t,c,...r)=>K.add(sheet(pf(q,...r),t,c),q?mat('#d9a916',.34,0,{cloud:.15,scr:.3,id:'cia'}):mat('#1b1c1e',.72,0,{grain:.00004,gs:.012,cloud:.2,wear:.25,wcol:'#4a4c50',id:'cin'}),mul(MX(0,-W/2+t/2,0),MX(0,0,0,Math.PI/2)));pon(0,.0260,.0016,20,9,3);pon(6.5,.0296,.0012,15,6,3);
+ K.add(cyl(.0150,-.0153,.0153,.0004,48),mat('#232427',.5,0,{cloud:.2,id:'cid'}),MX(.0330,-W/2,.0265));for(const s of[-1,1])rotulo(K,.0240,.0140,16,(x,w,h)=>{x.fillStyle='#f1f1ec';x.textAlign='center';x.textBaseline='middle';x.font='800 9px '+FONT;x.fillText('3 m',w/2,h/2+.4)},'c3'+s,mul(MX(.0330,-W/2+s*.01545,.0265),MX(0,0,0,s<0?Math.PI/2:-Math.PI/2,s<0?0:Math.PI)));
+ K.add(rbox(.0190,.0120,.0075,.0022,.01),M.red,MX(.0066,-W/2,.0514,0,-Math.PI/4));K.done();
+ O.ext=e=>{e=Math.max(CIN.e0,Math.min(L,e));if(e===O.e)return false;O.e=e;gT.scale.x=e/L;uE.value=e/L;gK.position.x=e;return true};O.ext(CIN.e0);return O}
 /* ================= recuadro en perspectiva ================= */
 // Como drawOrtho (motor/core.js), pero con una cámara de verdad: una segunda vista, de cerca, de una parte del montaje. ojo, tg: dónde está la cámara y a dónde mira; fov: su ángulo, en vertical (grados). Se amplía igual que los demás recuadros. o.antes, o.luego: lo que se enseña solo en esa vista
 const PCAM=new THREE.PerspectiveCamera(20,1,.03,8);
@@ -2929,11 +2952,14 @@ function vueltas(e,d,h,r){const {A,s}=ADA_,iz=s<0,X=iz?-.158:.286,Z=iz?-.268:-.2
  const o=p[p.length-1],f=at(F),z=Math.hypot(D[0]-o[0],D[2]-o[2]),n=[G[0]-D[0],G[1]-D[1],G[2]-D[2]],l=Math.hypot(...n);herm(o,[f[2]*z,.004,f[3]*z],D,n.map(x=>x/l*z*.8),12,p);p.push(G);return p}
 function cables(y){PUE.updateMatrixWorld(true);const s=ADA_.s,ys=y-.079,h=sst(.070,.200,ys),cy=ys-.040-.052*h,fi=incl(cy),co=Math.sin(fi),si=Math.cos(fi),u=(s<0?V3(-.42,0,-.91):V3(.30,0,-.954)).normalize(),c=[-.0600+(s<0?-.012:.004)*(1-h),cy,-.076-.026*(1-h)],d=V3(u.x*si,-co,u.z*si),e=[c[0]+d.x*CNP,c[1]+d.y*CNP,c[2]+d.z*CNP],LC=s<0?1.32:1.56;
  let a=.022,b=.120;for(let i=0;i<14;i++){const m=(a+b)/2;if(larg(vueltas(e,d,u,m))<LC)a=m;else b=m}RUTA=vueltas(e,d,u,a);ALI.pon(PUE.matrixWorld,c,d,[])}
+/* ================= la cinta métrica, para medir la longitud ================= */
+// Guardada, está en la mesa (RRE: con la pantalla apaisada y en un móvil en vertical). Para medir, la caja se pone de pie en la mesa delante de la puerta y la cinta, que es de acero y se aguanta sola, sube hasta el punto de fijación (CEX: lo que sale). Las cifras miran a quien mide (CFI: su giro), y el canto de las rayas pasa a CDU del hilo. CDN: lo que va por delante. rme(e): su sitio cuando han salido e metros
+const CEX=PY-CIN.l-.0003,CTA=cinta(SC,{L:CEX}),RGG=CTA.g,CFI=-.35,CDU=.0145,CDN=.031,CNZ=V3(Math.sin(CFI),0,Math.cos(CFI)),CUX=V3(Math.cos(CFI),0,-Math.sin(CFI)),RRE=[[.270,.030,.5],[.180,.035,.5]].map(([x,z,a])=>mul(MX(x,CIN.b+.0002,z,0,a),MX(0,0,0,-Math.PI/2))),RMA=new THREE.Matrix4().makeBasis(V3(0,-1,0),CUX,CNZ),rme=e=>RMA.setPosition(V3(0,CIN.l+.0003+e,0).addScaledVector(CUX,-CDU).addScaledVector(CNZ,CDN));
 /* ================= la mano que la suelta ================= */
 // Coge la esfera por los lados, entre el pulgar y los dos primeros dedos, desde el lado del alumno y con los dedos apuntando al péndulo: caben entre las dos torres de la puerta y, al abrirse, la esfera sale entre ellos sin tocarlos
 const MAN=mano(SC,MANO_PEN).ejes(V3(0,1,0),V3(Math.sin(MANO_PEN.az),0,Math.cos(MANO_PEN.az)));aparta([MAN]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
-movil(PUE,BOL,MAN.g,...ALI.todo.map(o=>o.isObject3D?o:o.g));
+movil(PUE,BOL,MAN.g,RGG,...ALI.todo.map(o=>o.isObject3D?o:o.g));
 // la pizarra de la pared (fis_muro.js)
 const PIZA=pizarraG(muroG(),dibPendulo);
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
@@ -3238,10 +3264,10 @@ try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset
 /* ================= estado y física ================= */
 // Péndulo ideal: θ'' = −(g/l) sen θ, sin rozamiento, soltado siempre desde el mismo ángulo, pequeño. El contador mide de una pasada por el haz a la siguiente en el mismo sentido: una oscilación completa
 const GR=HP.g,TH0=.12,LMIN=.2,LMAX=.8,LAB={c:COD.c||''},SESV=1,gauss=s=>{let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
-// l: lo que marca el deslizador (m); la longitud del péndulo es l + HP.dL. r: 0, en reposo; 1, en marcha; pa: parado
-const initState=()=>({l:LMAX,r:0,pa:0});let S=initState();
-// l: por dónde va la puerta (sigue al deslizador); f: 0, colgada en reposo; 1, la mano la aparta; 2, oscila; 3, la mano la para; th, w: ángulo y velocidad; t: tiempo desde que se suelta; lc: última pasada; T: los cinco primeros periodos; v: lo que marca el contador (s); co: la esfera corta el haz
-const D={l:LMAX,f:0,th:0,w:0,u:0,a0:0,w0:0,h:0,t:0,lc:null,T:[],v:0,vl:0,co:false};
+// l: lo que marca el deslizador (m); la longitud del péndulo es l + HP.dL. r: 0, en reposo; 1, en marcha; pa: parado; c: la cinta, junto al hilo (1) o en la mesa (0)
+const initState=()=>({l:LMAX,r:0,pa:0,c:0});let S=initState();
+// l: por dónde va la puerta (sigue al deslizador); f: 0, colgada en reposo; 1, la mano la aparta; 2, oscila; 3, la mano la para; th, w: ángulo y velocidad; t: tiempo desde que se suelta; lc: última pasada; T: los cinco primeros periodos; v: lo que marca el contador (s); co: la esfera corta el haz; c: el camino de la cinta, de la mesa (0) al hilo (1)
+const D={l:LMAX,f:0,th:0,w:0,u:0,a0:0,w0:0,h:0,t:0,lc:null,T:[],v:0,vl:0,co:false,c:0};
 // Los mandos de la puerta. En la cuarta posición del conmutador, la de esta práctica, mide oscilaciones completas; en las otras tres cuenta cortes o mide otros tiempos. «Retorno a cero» borra la lectura y la memoria. Al soltar otra vez, vuelve sola a la de la práctica
 const GA=contador('pf',3);
 function aCero(){TEC.toca(PVG.t);SNM.tecla();GA.cero();D.T=[];D.v=0;D.lc=null;sig()}
@@ -3253,11 +3279,16 @@ function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=d
   else if(D.th<0&&b>=0){const tc=D.t-h*b/(b-D.th);if(D.lc!==null){const T=Math.round((tc-D.lc+gauss(.0008))*1000)/1000;D.v=T;if(D.T.length<5)D.T=[...D.T,T]}D.lc=tc}D.th=b}}
 /* ----- la mano, que aparta la esfera, la suelta y, si oscila, la para ----- */
 const PMN=V3(),GMA=guion(MAN,D,()=>PMN.set(0,PY-largo()*Math.cos(D.th),largo()*Math.sin(D.th)),V3(0,0,1));
+/* ----- la cinta: la caja va a su sitio, delante de la puerta, y allí sube la cinta; al guardarla, al revés ----- */
+const cPo=m=>{const p=V3(),q=new THREE.Quaternion(),s=V3();m.decompose(p,q,s);return {p,q}},enC=()=>S.c&&D.c>=1&&CTA.e>=CEX-1e-6;
+function cPon(){if(D.c>=1)rme(CTA.e).decompose(RGG.position,RGG.quaternion,RGG.scale);else if(D.c<=0)RRE[+TALL].decompose(RGG.position,RGG.quaternion,RGG.scale);else{const a=cPo(RRE[+TALL]),b=cPo(rme(CTA.e)),s=ease(D.c);RGG.position.copy(ruta([a.p,a.p.clone().add(V3(0,.09,0)),b.p.clone().addScaledVector(CNZ,.07).add(V3(0,.09,0)),b.p.clone().add(V3(0,.012,0)).addScaledVector(CNZ,.008),b.p],s));RGG.quaternion.copy(a.q).slerp(b.q,ease(cl((s-.12)/.7,0,1)))}RGG.updateMatrixWorld(true)}
+function cPaso(dt){let mv=false;if(D.c>=1){const v=enC();if(CTA.ext(CTA.e+cl((S.c?CEX:CIN.e0)-CTA.e,-dt*1.7,dt*1.3))){mv=true;cPon();if(v!==enC())mcSync()}}
+ if(S.c?D.c<1:D.c>0&&CTA.e<=CIN.e0+1e-6){D.c=cl(D.c+(S.c?dt:-dt)/.95,0,1);cPon();mv=true}return mv}
 function paso(dt){if(dt<=0)return true;let mv=false;D.vl=0;
  if(D.l!==S.l){const d=S.l-D.l,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.0006,Math.min(1.6*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.l=Math.abs(d)<=.0006?S.l:D.l+q;D.vl=q/dt;mv=true}
- if(TEC.paso(dt))mv=true;
+ if(TEC.paso(dt))mv=true;if(cPaso(dt))mv=true;
  if(S.pa){wSync();return mv}
- if(D.f===1){mv=true;if(D.l===S.l){GMA.coge();if(GMA.cogida)D.u=Math.min(1,D.u+dt/.62);D.th=D.a0+(TH0-D.a0)*ease(D.u);if(D.u>=1){D.h+=dt;if(D.h>=.14){D.f=2;D.th=TH0;D.w=0;D.t=0;D.lc=null;GMA.suelta()}}}}
+ if(D.f===1){mv=true;if(D.l===S.l&&!D.c){GMA.coge();if(GMA.cogida)D.u=Math.min(1,D.u+dt/.62);D.th=D.a0+(TH0-D.a0)*ease(D.u);if(D.u>=1){D.h+=dt;if(D.h>=.14){D.f=2;D.th=TH0;D.w=0;D.t=0;D.lc=null;GMA.suelta()}}}}
  else if(D.f===2){oscila(dt);mv=true}
  else if(D.f===3){D.u=Math.min(1,D.u+dt/.42);const u=D.u,c=1-u;D.th=D.a0*c*c*(1+2*u)+D.w0*.42*u*c*c;mv=true;if(u>=1){D.f=0;D.th=0;D.w=0;GMA.suelta()}}
  if(GMA.paso(dt))mv=true;
@@ -3269,23 +3300,25 @@ const sig=()=>{mcSync();wSync();invalidate()};
 // deja de oscilar: la mano sujeta la esfera y la lleva a su sitio; el contador y su memoria se borran
 function para(){if(D.f){D.w0=D.f===2?D.w:0;D.a0=D.th;D.f=3;D.u=0;GMA.coge(true)}S.r=0;S.pa=0;D.T=[];D.v=0;D.lc=null;D.h=0}
 function setL(v){v=cl(v,LMIN,LMAX);if(v===S.l)return;para();S.l=v;sig()}
-function soltar(){if(S.r)para();else{GA.nuevo();S.pa=0;S.r=1;D.f=1;D.u=0;D.h=0;D.a0=D.th;USO.ev('soltar')}sig()}
+// medir l: la cinta, al hilo o a la mesa. Si oscila, antes se para; y al soltar la esfera, la cinta se guarda sola
+function medir(){if(S.r)para();S.c=S.c?0:1;if(S.c)USO.ev('medir');sig()}
+function soltar(){if(S.r)para();else{GA.nuevo();S.c=0;S.pa=0;S.r=1;D.f=1;D.u=0;D.h=0;D.a0=D.th;USO.ev('soltar')}sig()}
 function pausa(){if(!S.r)return;S.pa=S.pa?0:1;sig()}
-function applyState(){D.l=S.l;S.r=0;S.pa=0;D.f=0;GMA.fuera();D.th=D.w=D.v=0;D.T=[];D.lc=null;GA.nuevo();PUE._y=null;wSync();invalidate()}
+function applyState(){D.l=S.l;D.c=S.c;CTA.ext(S.c?CEX:CIN.e0);cPon();S.r=0;S.pa=0;D.f=0;GMA.fuera();D.th=D.w=D.v=0;D.T=[];D.lc=null;GA.nuevo();PUE._y=null;wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={l:f('l',LMIN,LMAX,LMAX),r:0,pa:0}}
+function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={l:f('l',LMIN,LMAX,LMAX),r:0,pa:0,c:s.c?1:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.66,.35],T:[-.60,.30],P:[-.62,.30]};
-function layout(){const t=TALL;coloca(t);box.classList.toggle('alto',t);PUE._y=null;wSync()}
-const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},bol:{tap:soltar,des:1,dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]}};
+function layout(){const t=TALL;coloca(t);cPon();box.classList.toggle('alto',t);PUE._y=null;wSync()}
+const KEYS={pue:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},bol:{tap:soltar,des:1,dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]},cin:{tap:medir,des:1,dbl:()=>S.c?[V3(-.008,PUE.position.y,0),.20,CFI,.04]:[RGG.position.clone().add(V3(.02,.02,0)),.30,-.3,.5]}};for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(.021,12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
-const HLG={pue:[PB],bol:[BB]};
+const HLG={pue:[PB],bol:[BB],cin:[CTA.T,CTA.H,CTA.K]};
 // el encuadre es el mismo con cualquier longitud: cuenta con la puerta y la esfera en los dos extremos
-for(const g of[PUE,PEN,...ALI.todo.map(o=>o.isObject3D?o:o.g)])g.userData.noFit=true;
-DESK.more=()=>{const o=[];for(const l of[LMIN,LMAX]){const L=l+HP.dL,y=PY-L;for(const z of[-.013,.013])o.push(V3(-.087,y+.013,z),V3(-.087,y-.096,z),V3(.185,y+YV,z));for(const s of[-1,1])o.push(V3(0,PY-L*Math.cos(TH0)-RS,s*(L*Math.sin(TH0)+RS)))}for(const s of[-.018,.018])o.push(V3(RX+s,YRT+.004,RZ));return o};
+for(const g of[PUE,PEN,RGG,...ALI.todo.map(o=>o.isObject3D?o:o.g)])g.userData.noFit=true;
+DESK.more=()=>{const o=[];for(const l of[LMIN,LMAX]){const L=l+HP.dL,y=PY-L;for(const z of[-.013,.013])o.push(V3(-.087,y+.013,z),V3(-.087,y-.096,z),V3(.185,y+YV,z));for(const s of[-1,1])o.push(V3(0,PY-L*Math.cos(TH0)-RS,s*(L*Math.sin(TH0)+RS)))}for(const s of[-.018,.018])o.push(V3(RX+s,YRT+.004,RZ));for(const s of[-.037,.006])o.push(V3().addScaledVector(CUX,s).addScaledVector(CNZ,CDN+.054));return o};
 
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q};
@@ -3296,10 +3329,10 @@ function haz(){const z=largo()*Math.sin(D.th),y=largo()*(1-Math.cos(D.th)),r=RS*
 
 /* ================= la puerta de cerca, su contador y su memoria, a la izquierda ================= */
 const fig=(t,el,c)=>{const g=document.createElement('figure');g.className=c||'';g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-const RZ1=rz('La puerta fotoeléctrica de cerca, con la esfera entre sus brazos y el haz en rojo','r1'),OJO=V3(-.255,.170,.455),PIN=mkPin('pinL','','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca',{cls:'lect fix',draw(br){const y=PUE.position.y;drawPers(rectIn(RZ1,br),V3(OJO.x,y+OJO.y,OJO.z),V3(-.002,y-.034,0),20.5,{antes(){AG.visible=false;HAZ.visible=true},luego(){AG.visible=HAZ.visible=AUGON}})}});
+const RZ1=rz('La puerta fotoeléctrica de cerca, con la esfera entre sus brazos y el haz en rojo','r1'),OJO=V3(-.255,.170,.455),PIN=mkPin('pinL','','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca',{cls:'lect fix',draw(br){const y=PUE.position.y;if(enC()){AG.visible=false;const q=rectIn(RZ1,br);drawOrtho(q,V3(0,y,0).addScaledVector(CUX,-.0092),CNZ.clone().negate(),V3(0,1,0),.0470,{near:CDN+.006,far:.0135,bg:CLARO});AG.visible=AUGON;return}drawPers(rectIn(RZ1,br),V3(OJO.x,y+OJO.y,OJO.z),V3(-.002,y-.034,0),20.5,{antes(){AG.visible=false;HAZ.visible=true},luego(){AG.visible=HAZ.visible=AUGON}})}});
 const LST=document.createElement('div');LST.className='lst';LST.setAttribute('role','status');LST.innerHTML=[1,2,3,4,5].map(i=>'<div><span><i>T</i><sub>'+i+'</sub></span><b>–</b></div>').join('');const LSB=[...LST.querySelectorAll('b')];
 function lista(){if(LST._t===D.T)return;LST._t=D.T;LSB.forEach((b,i)=>{const t=i<D.T.length?D.T[i].toFixed(3).replace('.',','):'–';if(b.textContent!==t)b.textContent=t})}
-PIN.el.append(fig('La puerta, de cerca',RZ1,'f1'),fig('Contador (s)',LED.dom(),'f2'),fig('Periodos <i>T</i> (s)',LST,'f3'));
+const F1=fig('La puerta, de cerca',RZ1,'f1');MC.push(()=>{const c=enC();if(F1._c===c)return;F1._c=c;F1.querySelector('figcaption').innerHTML=c?'<span>Cinta métrica</span> (cm)':'<span>La puerta, de cerca</span>';invalidate()});PIN.el.append(F1,fig('Contador (s)',LED.dom(),'f2'),fig('Periodos <i>T</i> (s)',LST,'f3'));
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // Roja, el peso de la esfera; naranja, la tensión del hilo, m(g cos θ + l ω²)
@@ -3310,20 +3343,19 @@ function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
 
 /* ================= panel ================= */
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Parar"><path d="M2.800 1.500 V10.500 M8.200 1.500 V10.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',IC='<svg width="11" height="12" viewBox="0 0 11 12" role="img" aria-label="Continuar"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>';
-const datL=()=>(Math.round((S.l+HP.dL)*2000)/20).toFixed(2).replace('.',',')+' ± 0,05 cm';
 mcSl(()=>({l:()=>'<span>Longitud</span> <i>l</i>',n:'Longitud l',a:LMIN,b:LMAX,s:.0005,f:.001,g:()=>S.l,w:setL,hl:'pue'}));
-const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a empezar</span>':'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar},{h:()=>S.pa?IC:IP,on:pausa,off:()=>!S.r}]);FAC.children[1].classList.add('ico');
-const FMA=document.createElement('div');FMA.className='mdat';FMA.innerHTML='<span><span>Longitud</span> <i>l</i> <span>(dato)</span></span><b></b>';FAC.appendChild(FMA);{const b=FMA.querySelector('b');MC.push(()=>{const t=datL();if(b._t!==t)b.textContent=b._t=t})}
+const FAC=mcActs([{go:true,h:()=>S.r?'<span>Volver a empezar</span>':'<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 L10 6 L2 10.800 Z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg><span>Soltar</span>',on:soltar},{h:()=>S.pa?IC:IP,on:pausa,off:()=>!S.r},{h:()=>S.c?'<span>Guardar cinta</span>':'<span>Medir</span> <i>l</i>',on:medir}]);FAC.children[1].classList.add('ico');
 limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 // la pizarra: dónde se cuelga en cada ventana, sin meterse detrás del hilo ni de la varilla, y cómo se ve de cerca (fis_muro.js)
 KEYS.piz={dbl:PIZA.cerca};tocaM(PIZA.g,'piz');viste(PIZA,{p:[[-.60,.66],[.62,.62,.03]],k:[1,.36],r:[.45,.36],li:()=>[[[-.006,.14,-.02],[.006,PY,.02]],[[RX-.012,0,RZ-.012],[RX+.012,YRT,RZ+.012]],[[-.06,PY-.05,-.05],[RX+.05,YRT,.05]],[[-.12,0,-.12],[.22,.26,.12]]]});
 /* ================= la ayuda: para qué sirve cada cosa en esta práctica (fis_ayu.js) ================= */
-ayF({pen:['Péndulo','Pendulum'],pue:['Puerta fotoeléctrica','Light gate'],fue:['Fuerzas','Forces'],piz:['Pizarra','Blackboard']},{
+ayF({pen:['Péndulo','Pendulum'],cin:['Cinta métrica','Tape measure'],pue:['Puerta fotoeléctrica','Light gate'],fue:['Fuerzas','Forces'],piz:['Pizarra','Blackboard']},{
  piz:{todo:1,p:[PIZA.B,PIZA.C],d:['Tres péndulos con historia: de Galileo se cuenta que midió con su pulso las oscilaciones de una lámpara; el de Foucault mostró que la Tierra gira, y en la Luna oscilaría más despacio. Lo de π² no es del todo casual: en 1791 se pensó en definir el metro como la longitud del péndulo que tarda un segundo en ir y otro en volver. Con ese metro, <i>g</i> valdría justo π² m/s².','Three pendulums with a story: Galileo is said to have timed the swings of a lamp with his own pulse; Foucault’s showed that the Earth turns, and on the Moon it would swing more slowly. The π² is not entirely a coincidence: in 1791 the metre was nearly defined as the length of the pendulum that takes one second each way. With that metre, <i>g</i> would be exactly π² m/s².']},
  bol:{a:'pen',p:[BB],t:['Esfera','Sphere'],d:['Es la masa que oscila, y la longitud <i>l</i> del péndulo se mide hasta su centro. Es pequeña y densa para que el montaje se aproxime a un péndulo simple: toda la masa en un punto y un rozamiento con el aire despreciable.','This is the oscillating mass, and the length <i>l</i> of the pendulum is measured to its centre. It is small and dense so that the setup is close to a simple pendulum: all the mass at one point and negligible air resistance.']},
  hil:{a:'pen',n:aNF,sol:true,z:ayHil(HI),t:['Hilo','String'],d:['Su longitud <i>l</i> es la magnitud que se varía: con cada una se mide el periodo <i>T</i>, y de cómo cambia <i>T</i> con <i>l</i> se obtiene <i>g</i>. Es ligero y apenas se estira, para que <i>l</i> no varíe durante la oscilación.','Its length <i>l</i> is the quantity that is varied: the period <i>T</i> is measured for each one, and from how <i>T</i> changes with <i>l</i> one obtains <i>g</i>. It is light and hardly stretches, so that <i>l</i> does not vary during the oscillation.']},
- pla:{a:'pen',m:['pla'],mas:[SOB.B],t:['Portaplacas','Plate holder'],d:['Sujeta el hilo entre dos placas y fija así el punto de suspensión, desde el que se mide la longitud <i>l</i>. El hilo sobrante se recoge a un lado y no cuenta en esa longitud.','It grips the string between two plates and so fixes the point of suspension, from which the length <i>l</i> is measured. The spare string is gathered to one side and does not count in that length.']},
+ pla:{a:'pen',m:['pla'],mas:[SOB.B],t:['Portaplacas','Plate holder'],d:['Sujeta el hilo entre dos placas y fija así el punto desde el que se mide la longitud <i>l</i>. El hilo sobrante se recoge a un lado y no cuenta en esa longitud.','It grips the string between two plates and so fixes the point from which the length <i>l</i> is measured. The spare string is gathered to one side and does not count in that length.']},
+ cin:{todo:1,p:[CTA.T,CTA.H,CTA.K],d:['Mide la longitud <i>l</i> del péndulo. Con «Medir <i>l</i>» se pone de pie junto al hilo, con el cero a la altura del punto de fijación, y se lee a la altura del centro de la esfera. Sus divisiones son de 1 mm, y de ellas sale el error de <i>l</i>.','It measures the length <i>l</i> of the pendulum. With “Measure <i>l</i>” it stands next to the string, with its zero level with the fixing point, and is read level with the centre of the sphere. Its divisions are 1 mm, and the error of <i>l</i> comes from them.']},
  pue:{todo:1,p:[PUE],d:['Mide el periodo <i>T</i>. La esfera corta un haz de luz entre sus dos brazos cada vez que pasa por el punto más bajo, y el contador mide el tiempo entre esos cortes, sin el error de quien pulsa un cronómetro a mano.','It measures the period <i>T</i>. The sphere cuts a beam of light between its two arms every time it passes through the lowest point, and the counter measures the time between those cuts, without the error of someone pressing a stopwatch by hand.']},
  haz:{a:'pue',n:aNF,sol:true,z:zHilo([[-.0338,0,0],[.0338,0,0]],.0022,PUE),t:['Haz de luz','Light beam'],d:['Va de un brazo al otro de la puerta, a la altura de la esfera en reposo. Cada vez que la esfera lo corta, el contador registra su paso por el punto más bajo. Es infrarrojo y no se ve: aquí lo dibuja el botón naranja.','It goes from one arm of the gate to the other, level with the sphere at rest. Each time the sphere cuts it, the counter records its passage through the lowest point. It is infrared and cannot be seen: here the orange button draws it.']},
  led:{a:'pue',m:['pf.led'],t:['Lectura de <i>T</i>','Reading of <i>T</i>'],d:['Muestra el periodo de cada oscilación, en segundos. Con cada longitud se anotan cinco, que quedan en la lista, y se usa su media para reducir el error.','It shows the period of each oscillation, in seconds. Five are written down for each length, which stay in the list, and their mean is used to reduce the error.']},
@@ -3332,10 +3364,10 @@ ayF({pen:['Péndulo','Pendulum'],pue:['Puerta fotoeléctrica','Light gate'],fue:
  pdc:{a:'pue',...AYPF.dc,z:[PFS.mas,PFS.men].map(s=>ayPfz(PUE,null,s))},psa:{a:'pue',...AYPF.sal,z:ayPfz(PUE,null,PFS.sal)},pdi:{a:'pue',...AYPF.dis,z:ayPfz(PUE,null,PFS.dis)},
  fp:{a:'fue',...ayFle(A_W),t:['Peso','Weight'],d:['Es constante y vertical. Su componente perpendicular al hilo devuelve la esfera hacia el punto más bajo: es la fuerza recuperadora que produce la oscilación.','It is constant and vertical. Its component perpendicular to the string returns the sphere towards the lowest point: it is the restoring force that produces the oscillation.']},
  ft:{a:'fue',...ayFle(A_T),t:['Tensión del hilo','Tension of the string'],d:['Obliga a la esfera a moverse por un arco de radio <i>l</i>. Es siempre perpendicular al movimiento, así que no cambia la rapidez de la esfera.','It makes the sphere move along an arc of radius <i>l</i>. It is always perpendicular to the motion, so it does not change the speed of the sphere.']}});
-const API={AYU,GA,TEC,PVG,aCero,modoP,HP,D,GR,TH0,RS,PY,LMIN,LMAX,largo,corta,quieto,setL,soltar,pausa,para,wSync,applyState,PUE,PEN,BOL,PB,BB,SOP,SOB,PIZA,MAN,ALI,ADPS,LED,HAZ,cables,datL};
-LNG.mas({'Montaje en 3D: de un portaplacas sujeto a un soporte alto cuelga de un hilo una esfera de acero; la esfera oscila entre los brazos de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas, sujeta a la misma varilla y enchufada a su adaptador':'3D setup: from a plate holder on a tall stand a steel sphere hangs by a thread; the sphere swings between the arms of a black U-shaped light gate with a counter with red digits, clamped to the same rod and plugged into its adapter','La puerta fotoeléctrica de cerca, con la esfera entre sus brazos y el haz en rojo':'The light gate close up, with the sphere between its arms and the beam in red','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca':'The light gate, its counter and the periods it stores, close up','Longitud l':'Length l','Bajar: Longitud l':'Down: Length l','Subir: Longitud l':'Up: Length l','Péndulo simple':'Simple pendulum','haz y fuerzas':'beam and forces','Longitud':'Length','(dato)':'(data)','Soltar':'Release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','La puerta, de cerca':'The gate, close up','Contador (s)':'Counter (s)','Periodos':'Periods'});LNG.ini();USO.ini('pendulo');
+const API={AYU,GA,TEC,PVG,aCero,modoP,HP,D,GR,TH0,RS,PY,LMIN,LMAX,largo,corta,quieto,setL,soltar,pausa,para,wSync,applyState,PUE,PEN,BOL,PB,BB,SOP,SOB,PIZA,MAN,ALI,ADPS,LED,HAZ,cables,CTA,RGG,RRE,medir,enC,cPon};
+LNG.mas({'Montaje en 3D: de un portaplacas sujeto a un soporte alto cuelga de un hilo una esfera de acero; la esfera oscila entre los brazos de una puerta fotoeléctrica negra, en forma de U, con un contador de cifras rojas, sujeta a la misma varilla y enchufada a su adaptador':'3D setup: from a plate holder on a tall stand a steel sphere hangs by a thread; the sphere swings between the arms of a black U-shaped light gate with a counter with red digits, clamped to the same rod and plugged into its adapter','La puerta fotoeléctrica de cerca, con la esfera entre sus brazos y el haz en rojo':'The light gate close up, with the sphere between its arms and the beam in red','La puerta fotoeléctrica, su contador y los periodos que guarda, de cerca':'The light gate, its counter and the periods it stores, close up','Longitud l':'Length l','Bajar: Longitud l':'Down: Length l','Subir: Longitud l':'Up: Length l','Péndulo simple':'Simple pendulum','haz y fuerzas':'beam and forces','Longitud':'Length','Medir':'Measure','Guardar cinta':'Put tape away','Cinta métrica':'Tape measure','Soltar':'Release','Volver a empezar':'Start again','Parar':'Pause','Continuar':'Continue','La puerta, de cerca':'The gate, close up','Contador (s)':'Counter (s)','Periodos':'Periods'});LNG.ini();USO.ini('pendulo');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({bol:1});
+dclPon({bol:1,cin:1});
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
 // La primera vez que se abre una práctica, la tarjeta gráfica tiene que traducir varias decenas de programas, uno por material. Pedidos uno detrás de otro, según van haciendo falta, son de uno a dos segundos con la página parada. Aquí se piden juntos los que hacen falta para la primera imagen y se espera sin bloquear nada; los demás (piezas que aún no se ven, ventanas de medida), después, poco a poco, para que tampoco se note la primera vez que salen. En las visitas siguientes el navegador ya los tiene guardados
