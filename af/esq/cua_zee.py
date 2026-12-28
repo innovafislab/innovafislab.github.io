@@ -5,7 +5,7 @@ from esq import *
 #   data-z="c1 c2" (línea) o "c" (lo demás): cuánto baja cada extremo, o la pieza entera, por cada punto que crece la separación entre dos niveles, k; data-q="a b": radio de un anillo, raíz de a + b·(B/Bmáx); data-g="±1": rayo que gira hacia un lado o hacia el otro; data-p: 0, la línea central; 1, las otras dos, para que el polarizador las apague
 # KM: separación con el campo más alto (1,2 T); K0: la del dibujo tal como sale, con el imán en 44 mm
 KM=16;B0=.372;K0=KM*B0
-MAS,CEN,MEN='#ff8f55','#ea3a35','#a3123c' # más energía, la de sin campo y menos energía
+MAS,CEN,MEN='#fb6868','#dc1f1f','#980f0f' # más energía, la de sin campo y menos energía. Los tres, rojos de verdad, claro, medio y oscuro (el profesor, 28 dic 2026, 16:07: «tonos, pero de rojo, no otro color», ni naranja, que es el de B ext, ni violeta)
 def zee(en):
     t=lambda a,b:b if en else a;o='';ye,yp,k=66,150,K0;X0,X1=73,151
     n2=lambda v:('%.2f'%v).rstrip('0').rstrip('.')
