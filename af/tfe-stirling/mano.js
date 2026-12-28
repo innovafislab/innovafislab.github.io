@@ -26,16 +26,17 @@ let SKB=null;const saltaUi=(v,esp)=>{if(!SKB){if(!v)return;const b=SKB=document.
  // a continuación del último botón de la fila o, si no cabe, debajo de ella: no mueve ningún otro
  ponSaltar=()=>{const b=SKB,o=box.getBoundingClientRect(),L=[...document.querySelectorAll('.ctls .ctl>*')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);if(!L.length)return;const u=L[L.length-1],m=document.getElementById('mctl'),q=m&&m.getBoundingClientRect(),w=b.offsetWidth,hb=b.offsetHeight,fin=q&&q.width&&q.top<u.bottom&&q.bottom>u.top&&q.left>u.right?q.left:o.right;let x=u.right+7,y=u.top+(u.height-hb)/2;if(x+w>fin-6){x=L[0].left;y=Math.max(...L.map(r=>r.bottom))+7}b.style.left=(x-o.left)+'px';b.style.top=(y-o.top)+'px'};
 addEventListener('resize',()=>{if(SKB&&!SKB.hidden)setTimeout(ponSaltar,60)});
-let QMO=-1,ESPE=0,TSO=0;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo===z&&QMO===z){ESPE=0;return false}
+// Espera a que el mechero esté quieto, para no pasar por él
+let QMO=-1,ESPE=0,TSO=0;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo===z&&QMO===z){ESPE=0;return false}if(AN&&!(D.mo>0&&D.mo<TMO.f))return true;
  // si aún está llegando (acaba de abrirse la práctica), se la espera un poco; si no va a venir, las piezas aparecen en su sitio
  if(!MBA.lista){if(MBA.viene&&(ESPE+=dt)<6){saltaUi(true,true);return true}yaMano();return true}
  const v=(z?1:-1.12)*dt;let m=cl(D.mo+v,0,TMO.f);ponMano(m);for(let k=0;k<7&&m!==z&&!(MBA.G.visible&&seVeMano(m));k++){m=cl(m+Math.max(-.045,Math.min(.045,v*1.5)),0,TMO.f);ponMano(m)}
- D.mo=QMO=m;saltaUi(m!==z);
+ D.mo=QMO=m;saltaUi(m!==z);if(m===z)mcSync();
  // el roce de la rosca, mientras los dedos giran un tornillo
  if(typeof SON==='object')[[TTD,1],[TTI,-1]].forEach(([L,x])=>{if(L.some(([p,q])=>m>p&&m<q)&&(TSO+=dt)>.075){TSO=0;SON.roce({f:[['bandpass',900+300*Math.random(),1.1]],v:.040,a:.012,d:.055,p:enG(PAX+x*XTR,HB+.008,PAZ+ZTR)})}});
  return true}
 // sin la mano: el montaje, ya como tiene que estar
-function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ESPE=0;ponMano(D.mo);saltaUi(false)}
+function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ESPE=0;ponMano(D.mo);saltaUi(false);mcSync()}
 movil(GSO,GFR,GDS,TNG[0].g,TNG[1].g);
 // se pide cuando la práctica ya está a la vista y no hay otra cosa que hacer
 {const f=()=>{if(!cv.classList.contains('ya')||document.hidden||window.__draw===false){setTimeout(f,700);return}setTimeout(()=>MBA.carga().then(b=>{if(b)fijaMano()}),500)};setTimeout(f,700)}

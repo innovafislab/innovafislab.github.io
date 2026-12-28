@@ -1,10 +1,10 @@
 /* ================= estado y física ================= */
-Object.assign(SEG,{C:'adef',A:'abcefg',L:'def'}); // las letras de «CAL», para las pantallas de siete segmentos
+Object.assign(SEG,{C:'adef',A:'abcefg',L:'def',O:'abcdef',T:'defg'}); // las letras de «CAL» y «OT», para las pantallas de siete segmentos
 // Modelo de tipo Schmidt del motor: el desplazador reparte el aire entre el extremo caliente y el frío con 90° de adelanto sobre el émbolo; V va de 32 a 44 cm³. Ajustado al motor del laboratorio y a la tabla del fabricante: sin carga, unas 945 min⁻¹ con T1 ≈ 150 °C y T2 ≈ 54 °C, y la presión oscila unos 570 hPa, 130° por delante del volumen: unos 0,40 J por ciclo. Al frenar, T1 sube, T2 baja, el ciclo crece algo, el rozamiento por ciclo baja linealmente con n y el motor se para con unos 22·10⁻³ N·m
 const PHY={VD:24,Vhd:2,Vcd:2,Vr:4,om:.25,kap:.15,eps:3.72,nL:255,q:3,c:.157,I:4e-4,NP:120,push:40,gu:.42},MMX=.025,DPI=2*Math.PI,SLW=80; // SLW: lo que frena la imagen la cámara lenta
-// Lo que cambia de un montaje a otro y se conserva durante la sesión: temperatura (°C) y presión (hPa) del laboratorio, trabajo del ciclo, rozamiento y temperatura del foco caliente respecto de los de referencia
-function newLab(){const u=a=>(rnd()-.5)*2*a;return {Ta:21.4+2*rnd(),p:936+12*rnd(),kw:1+u(.010),kf:1+u(.025),dT:u(1.5)}}
-let LAB=newLab();const SESV=2;
+// Lo que cambia de un montaje a otro y se conserva durante la sesión: temperatura (°C) y presión (hPa) del laboratorio, trabajo del ciclo, rozamiento y temperatura del foco caliente respecto de los de referencia; lo que pesa el mechero lleno (g) y el alcohol que gasta (g/s): unos 12 g en media hora
+function newLab(){const u=a=>(rnd()-.5)*2*a;return {Ta:21.4+2*rnd(),p:936+12*rnd(),kw:1+u(.010),kf:1+u(.025),dT:u(1.5),m0:208+14*rnd(),cq:.00672*(1+u(.03))}}
+let LAB=newLab();const SESV=3;
 const T1SS=n=>150+LAB.dT+.07*(945-n)-4*Math.exp(-n/120),T2SS=n=>38+20*(1-Math.exp(-n/600));
 // un ciclo a n vueltas por minuto con temperaturas T1 y T2 (°C): presión (hPa) en NP puntos del giro; p = p0 + a·dp, donde p0 solo depende de V y no encierra área. El aire del extremo caliente está bastante más caliente que el termopar (eps), y más cuanto más despacio gira
 const CY={p0:new Float64Array(PHY.NP),dp:new Float64Array(PHY.NP),W:0};
@@ -15,20 +15,21 @@ function ciclo(T1,T2,n){const H=PHY,N=H.NP,p0=CY.p0,dp=CY.dp,Tc=T2+273.15,Th=Tc+
 PHY.k=(()=>{const L=LAB;LAB={Ta:22,p:945,kw:1,kf:1,dT:0};const w=ciclo(T1SS(945),T2SS(945),945);LAB=L;return (w-PHY.c)/945})(); // sin carga, el rozamiento se lleva todo el trabajo del ciclo a 945 min⁻¹
 const pAt=(t,a)=>{const N=PHY.NP,u=((t/DPI)%1+1)%1*N,i=Math.floor(u)%N,j=(i+1)%N,f=u-Math.floor(u);return CY.p0[i]*(1-f)+CY.p0[j]*f+a*(CY.dp[i]*(1-f)+CY.dp[j]*f)},vAt=t=>32+6*(1-Math.cos(t));
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)/.7071};
-// p: parte (1, sin carga; 2, con carga); u: tornillo del freno (0 a 1); dT: la pantalla de en medio da ΔT; fu: mechero encendido; len: cámara lenta; k: archivos guardados
+// p: parte (1, sin carga; 2, con carga); u: tornillo del freno (0 a 1); dT: la pantalla de en medio da ΔT; len: cámara lenta; k: archivos guardados
+// cal: calibración del medidor (0, sin hacer; 1, la de temperatura; 2, las dos); b: dónde está el mechero (0, en la balanza; 1, bajo el tubo); fu: encendido; m: lo que pesa (g); ba: la balanza (bal_lab.js); t, cro, pa: cronómetro (s), en marcha, y tiempo parcial si lo enseña; hora: enseña la hora; vel: a cuántas veces lo real va el tiempo; Z: temperaturas y giro, para la sesión
 // o: el osciloscopio, con CH1 a 1 V por cuadro y CH2 a 0,5 V, los dos en alterna, 20 ms por cuadro y la pantalla partida del modo XY; sm: medidas apagadas
-const osI=()=>Object.assign(osIni({c:[{on:1,v:7,p:1,ac:1,inv:0},{on:1,v:6,p:-1,ac:1,inv:0}],t:osT(.02),x:0}),{xy:1,off:0,sm:0}),initState=()=>({p:1,u:0,dT:false,fu:true,len:false,k:0,o:osI()});
+const osI=()=>Object.assign(osIni({c:[{on:1,v:7,p:1,ac:1,inv:0},{on:1,v:6,p:-1,ac:1,inv:0}],t:osT(.02),x:0}),{xy:1,off:0,sm:0}),initState=()=>({p:1,u:0,dT:false,len:false,k:0,o:osI(),cal:0,b:0,fu:false,m:LAB.m0,ba:balE(),t:0,cro:0,pa:null,hora:0,vel:1,Z:null});
 let S=initState();
-// lo que se mueve: th, giro; w, velocidad (rad/s); T1, T2; a, fl: derivas lentas del ciclo y de la llama; im: impulso que se le está dando; tv: giro que se dibuja; ph: inclinación del freno; ll: cuánto arde la llama; vt: tiempo de la imagen
-const D={th:0,w:0,T1:22,T2:22,a:1,fl:0,im:0,tv:.4,t0:.4,ph:0,phv:0,ll:1,vt:0,mo:0,sl:0,tn:9,ts:9,tz:9,n:0,uu:0,av:null,led:0,Mb:0};
-const nrev=()=>D.w*30/Math.PI,Mset=()=>S.p===2&&PUESTO()?MMX*S.u:0;
+// lo que se mueve: th, giro; w, velocidad (rad/s); T1, T2; a, fl: derivas lentas del ciclo y de la llama; im: impulso que se le está dando; tv: giro que se dibuja; ph: inclinación del freno; ll, lf: cuánto arden la llama del mechero y la del encendedor, y le, si este está encendido; vt: tiempo de la imagen; tc, q0 a q2, z0 a z2: cronómetro, lo que les queda a sus pulsadores y lo hundidos que están
+const D={th:0,w:0,T1:22,T2:22,a:1,fl:0,im:0,tv:.4,t0:.4,ph:0,phv:0,ll:0,lf:0,le:0,vt:0,mo:0,sl:0,tn:9,ts:9,tz:9,n:0,uu:0,av:null,led:0,Mb:0,tc:9,q0:0,q1:0,q2:0,z0:0,z1:0,z2:0};
+const nrev=()=>D.w*30/Math.PI,CAL_=()=>S.fu&&S.b===1,Mset=()=>S.p===2&&PUESTO()?MMX*S.u:0;
 function fisica(dt){const n=nrev(),M=Mset();D.a+=-(D.a-1)/4*dt+.002*Math.sqrt(dt/2)*gauss();D.fl+=-D.fl/8*dt+.4*Math.sqrt(dt/4)*gauss();
  // mientras se calienta, la pared va por delante de lo que marca el termopar
- const s1=S.fu?T1SS(n)+D.fl:LAB.Ta,s2=S.fu?T2SS(n):LAB.Ta+(D.T1-LAB.Ta)*.12,ad=S.fu?PHY.gu*Math.max(0,140-D.T1):0;ciclo(D.T1+ad,D.T2,n);
+ const f=CAL_(),s1=f?T1SS(n)+D.fl:LAB.Ta,s2=f?T2SS(n):LAB.Ta+(D.T1-LAB.Ta)*.12,ad=f?PHY.gu*Math.max(0,140-D.T1):0;ciclo(D.T1+ad,D.T2,n);
  const Wp=CY.W*D.a,Wr=(PHY.c+PHY.k*n)*LAB.kf,Mb=M*Math.tanh(D.w/3),q=(Wp-Wr)/DPI-Mb;if(D.im>0){D.im-=dt;D.w=Math.max(D.w,PHY.push*(1-Math.max(0,D.im)/.32))}else if(D.w<.6&&q<=0)D.w=0;else D.w=Math.max(0,D.w+q/PHY.I*dt);
- D.th=(D.th+D.w*dt)%(DPI*1000);D.T1+=(s1-D.T1)/(S.fu?30:38)*dt;D.T2+=(s2-D.T2)/32*dt;D.Mb=Mb}
-// en régimen, con el freno en M (N·m)
-function regimen(){const p=S.p,f=S.fu,m=D.mo;S.fu=true;D.mo=S.p===2?TMO.f:0;D.w=945*Math.PI/30;D.T1=T1SS(945);D.T2=T2SS(945);for(let i=0;i<5200;i++){D.a=1;D.fl=0;fisica(.05)}S.fu=f;S.p=p;D.mo=m}
+ D.th=(D.th+D.w*dt)%(DPI*1000);D.T1+=(s1-D.T1)/(f?30:38)*dt;D.T2+=(s2-D.T2)/32*dt;D.Mb=Mb}
+// pasan dt segundos en el montaje: mientras arde, el mechero pierde alcohol. El cronómetro no pasa de 99:59,99; en ese tiempo se gastarían unos 40 g, todo el que lleva
+function avanza(dt){const h=dt>.1?.05:.02;for(let q=dt;q>1e-6;q-=h)fisica(Math.min(q,h));if(S.fu&&LAB.m0-S.m<LAB.cq*5999.99)S.m-=LAB.cq*dt;if(S.cro)S.t=Math.min(5999.99,S.t+dt)}
 /* ----- archivo que guarda el osciloscopio: 10 000 muestras, una cada 100 µs, de CH1 (volumen, 1 V = 2,4 cm³) y CH2 (presión, 1 V = 329 hPa), con los dos canales en alterna: oscilan en torno a cero, y eso no cambia el área del ciclo ----- */
 function archivo(sello){const N=10000,dt=1e-4,w=D.w,f=w/DPI,q=(v,l)=>(Math.round(v/l)*l).toFixed(2);let t=D.th%DPI,a=D.a*(1+.008*gauss()),c0=Math.floor(t/DPI);
  const L=['Save Time: '+sello,'Model: 2CH digital oscilloscope','Units:(mV)','CH1: volumen V (1 V = 2,4 cm3)   CH2: presion p (1 V = 329 hPa)','Frequency: F='+f.toFixed(2)+'Hz','Period: T='+(f>0?(1000/f).toFixed(2):'?')+'ms','Time interval : 100.00000uS','Data points: '+N,'Number\tTime(ms)\tCH1_Voltage(mV)\tTime(ms)\tCH2_Voltage(mV)'];
@@ -59,51 +60,57 @@ function freno(dt){const f=Math.asin(cl(D.Mb/MMX,0,1)),w0=11,z=.35;for(let q=dt;
 let LPH=-9;function mueveFreno(dt){if(!PUESTO()&&LPH===0)return false;const f=(freno(dt)+GOL.y(3.2,2.2,.016))*fSue();if(Math.abs(f-LPH)<4e-4)return false;const a=LPH;LPH=f;ponFreno(f);return true}
 function tuerca(){ponTuerca(S.u*22+GOL.y(9,6,.02))}
 /* ----- pantallas del medidor ----- */
-function pantallas(dt){D.tn+=dt;D.ts+=dt;const n=nrev();if(D.tn>=.48){D.tn=0;const p4=s=>String(s).padStart(4,' ');DN.set(p4(Math.round(n+(n>5?(rnd()-.5)*2.4:0))));DT1.set(D.cal>0?' CAL':p4(Math.round(S.dT?D.T1-D.T2:D.T1)));const t=D.T2.toFixed(1);DT2.set(t.length<5?' '.repeat(5-t.length)+t:t);PIL[0].visible=!S.dT;PIL[1].visible=S.dT}
+function pantallas(dt){D.tn+=dt;D.ts+=dt;const n=nrev();if(D.tn>=.48){D.tn=0;const p4=s=>String(s).padStart(4,' '),si=S.cal===2;DN.set(si?p4(Math.round(n+(n>5?(rnd()-.5)*2.4:0))):'    ');DT1.set(!si?S.cal?'  OT':' CAL':D.cal>0?' CAL':p4(Math.round(S.dT?D.T1-D.T2:D.T1)));const t=si?D.T2.toFixed(1):'';DT2.set(t.length<5?' '.repeat(5-t.length)+t:t);PIL[0].visible=si&&!S.dT;PIL[1].visible=si&&S.dT}
  if(D.ts>=(S.len?.06:.18)&&(D.w>.5||D.ts<8)){D.ts=D.w>.5?0:9;S.o.run?adq():pinta()}}
 /* ----- cada imagen ----- */
-function paso(dt){if(dt<=0)return true;if(dt>.25)dt=.25;for(let q=dt;q>1e-6;q-=.02)fisica(Math.min(q,.02));if(D.cal>0)D.cal-=dt;
+function paso(dt){if(dt<=0)return true;if(dt>.25)dt=.25;const an=anima(dt);avanza(dt*(an?1:S.vel));S.Z=[D.T1,D.T2,D.w];if(D.cal>0)D.cal-=dt;
  // la cámara lenta entra y sale poco a poco
  const s=S.len?1:0;D.sl+=cl(s-D.sl,-dt*1.6,dt*1.6);const fr=Math.pow(SLW,-D.sl);D.vt+=dt;D.vf=(D.vf||0)+dt*Math.max(fr,.10);
  const dg=D.w*dt*fr;D.tv+=dg;if(D.tv>1e4)D.tv-=DPI*Math.floor(D.tv/DPI);const t1=D.tv,ex=Math.min(dg,DPI*.98);if(dg>1e-7||NIT===null)postura(t1-ex,t1);
- // llama
+ // llamas
  const ll=S.fu?1:0;if(D.ll!==ll){D.ll=cl(D.ll+(ll?dt*3.2:-dt*4.5),0,1);uFL.value=D.ll;LLG.visible=D.ll>.003}LLM.uniforms.uT.value=D.vf;LLM.uniforms.uA.value=D.ll;
+ if(D.lf!==D.le){D.lf=cl(D.lf+(D.le?dt*9:-dt*9),0,1);LLE.visible=D.lf>.003;LLE.material.uniforms.uA.value=D.lf}LLE.material.uniforms.uT.value=D.vf+3;
+ const cr=crono(dt);
  GOL.paso(dt);mueveMano(dt);mueveFreno(dt);if(GOL.t<2.2)tuerca();for(const b of BOT){const q=b.t>0?1:0;b.t=Math.max(0,b.t-dt);b.z+=cl(q-b.z,-dt*16,dt*22);b.g.position.z=-.0022*b.z}
  pantallas(dt);suena(dt);aireStep(dt);if(D.led>0){D.led-=dt;LEU.visible=D.led>0&&Math.sin(D.led*38)>0}
- return D.w>0||D.mo!==(S.p===2?TMO.f:0)||D.ll>0||D.T1>LAB.Ta+.5||AUGON||GOL.t<4}
+ return !!(an||cr||D.w>0||D.mo!==(S.p===2?TMO.f:0)||D.ll>0||D.lf>0||D.cal>0||D.T1>LAB.Ta+.5||AUGON||GOL.t<4)}
 const sig=()=>{mcSync();invalidate()};
 // piloto de la memoria USB
 const LEU=new THREE.Mesh(new THREE.SphereGeometry(.0011,10,8),new THREE.MeshBasicMaterial({color:'#5dff6a',toneMapped:false}));LEU.applyMatrix4(mul(OS.F0,MX(.0713,.0189,.0300)));LEU.visible=false;LEU.userData.noFit=true;OS.g.add(LEU);
 /* ----- lo que se puede hacer ----- */
 const enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GM.matrixWorld);
 function impulsa(){if(D.im<=0&&D.w<PHY.push)D.im=.32;SON.empuja(enG(AX,AY,ZC));sig()}
-function mechero(){S.fu=!S.fu;S.fu?SON.prende(enG(XBQ,YME,ZC)):SON.apaga(enG(XBQ,YME,ZC));sig()}
+function setVel(v){S.vel=v;SON.tecla(null,.35);sig()}
 function pantalla(){S.dT=!S.dT;D.tn=9;boton(0);sig()}
-// los pulsadores del medidor se hunden. Los de calibrar solo valen con el motor frío y el émbolo abajo: en marcha, el aparato avisa y sigue con la calibración que tenía
+// los pulsadores del medidor se hunden
 function boton(i){BOT[i].t=.12;SON.boton(V3(0,0,0).applyMatrix4(BOT[i].g.matrixWorld))}
-function calibra(i){boton(i);D.cal=1.1;D.tn=9;sig()}
+//@@FILE pro.js
 let tuU=0;function setU(u){u=cl(Math.round(u*1000)/1000,0,1);if(u===S.u||S.p!==2)return;S.u=u;tuerca();D.tu=true;if(Math.abs(u-tuU)>=.010){tuU=u;SON.rosca(enG(AX-.03,AY+.015,ZC+ZB))}sig()}
 function guarda(){S.k=(S.k||0)+1;const d=new Date(),z=v=>String(v).padStart(2,'0'),n='stirling_'+z(S.k)+'.txt',s=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());D.led=2.2;SON.tecla(OS.cen(),1);SON.pita(OS.cen());if(!S.o.off)MO.men('Guardado en USB: '+n,2600);bajar(n,archivo(s));sig()}
 function bajar(n,t){try{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){}}
 function lenta(on){S.len=!!on;D.ts=9;S.la=false;lenUi();sig()}
 const lenB=$('#lenBtn'),lenUi=()=>{lenB.classList.toggle('on',S.len);lenB.setAttribute('aria-pressed',S.len)};lenB.onclick=()=>lenta(!S.len);
-function setP(p){if(p===S.p)return;S.p=p;invalidate();sig()} // las piezas las pone y las quita la mano (mano.js)
-GOL.L.push(k=>{SON.mesa(k);SON.cristal(enG(XBQ,HB+.03,ZC),.20*k,.62)});
+// las piezas las pone y las quita la mano (mano.js). En el móvil, con el mechero en la balanza, el brazo pasaría por él: entonces aparecen ya puestas
+function setP(p){if(p===S.p)return;S.p=p;if(TALL&&!S.b)fundido(()=>{yaMano();SC.updateMatrixWorld(true);BAKE.request()});sig()}
+GOL.L.push(k=>{SON.mesa(k);SON.cristal(enB(0,HB+.03,0),.20*k,.62)});
 
 /* ================= todo en su sitio ================= */
 const VW={S:[0,.40],T:[0,.56],P:[0,.40]};
 // el medidor de par (escala y freno) solo está en la parte 2
 function monta(){yaMano();LPH=-9;ponFreno(S.p===2?Math.max(0,D.ph):0);tuerca()}
 // la vista de partida es la misma en las dos partes: cuenta siempre con el medidor puesto
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(enG(x,y,z));for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;q(AX+.103*Math.sin(a),AY+.103*Math.cos(a),PAZ)}q(AX-.037,AY+.103,PAZ);q(AX-.037,AY+.0755,PAZ);for(const s of[-1,1])q(PAX+s*.044,HB,PAZ+.0130);q(PAX,HB+.066,PAZ+.0106);for(const x of[-.044,.034])q(AX+x,AY+YTO,ZC+ZB);for(const x of[-.0147,.0147])q(AX+x,AY-.0552,ZC+ZB+.0147);return o};
-function coloca(){const L=LY();for(const [g,q] of[[GM,L.e],[GV,L.v]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}OS.sit(...L.o);for(const k in CAB)CAB[k].B.g.visible=k===(TALL?'T':'S');monta();postura(D.tv,D.tv)}
-function layout(){coloca();SC.updateMatrixWorld(true);uFC.value.copy(enG(XBQ,YME+.0080,ZC))}
-function applyState(){D.ll=S.fu?1:0;uFL.value=D.ll;LLG.visible=!!S.fu;D.sl=S.len?1:0;D.tn=D.ts=9;NIT=null;coloca();pantallas(0);adq();lenUi();invalidate()}
-function reinicio(){S=initState();Object.assign(D,{ph:0,phv:0,im:0,tv:.4,led:0});D.cal=0;TR=null;regimen();if(AUGON)setAug(false);applyState();mcSync()}
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(enG(x,y,z));for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;q(AX+.103*Math.sin(a),AY+.103*Math.cos(a),PAZ)}q(AX-.037,AY+.103,PAZ);q(AX-.037,AY+.0755,PAZ);for(const s of[-1,1])q(PAX+s*.044,HB,PAZ+.0130);q(PAX,HB+.066,PAZ+.0106);for(const x of[-.044,.034])q(AX+x,AY+YTO,ZC+ZB);for(const x of[-.0147,.0147])q(AX+x,AY-.0552,ZC+ZB+.0147);if(TALL)for(const x of[-.053,.053])for(const z of[-.063,.063])o.push(V3(x,.020,z).applyMatrix4(BAL.g.matrixWorld));return o}; // y, en vertical, con la balanza
+function coloca(){const L=LY();for(const [g,q] of[[GM,L.e],[GV,L.v]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}OS.sit(...L.o);for(const [g,q] of[[BAL.g,L.b],[GRC,L.c]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}for(const k in CAB)CAB[k].B.g.visible=k===(TALL?'T':'S');monta();postura(D.tv,D.tv)}
+function layout(){coloca();SC.updateMatrixWorld(true);if(AN&&AN.k!=='cal')sitios();else pone()}
+function applyState(){D.ll=S.fu?1:0;uFL.value=D.ll;LLG.visible=!!S.fu;D.lf=0;D.sl=S.len?1:0;D.tn=D.ts=D.tc=9;NIT=null;coloca();SC.updateMatrixWorld(true);pone();pantallas(0);crono(0);adq();lenUi();invalidate()}
+// el motor, frío y parado
+const frio=()=>Object.assign(D,{T1:LAB.Ta,T2:LAB.Ta,w:0,th:.4,tv:.4,a:1,fl:0,im:0,ph:0,phv:0,led:0,cal:0});
+function reinicio(){S=initState();frio();TR=null;if(AUGON)setAug(false);applyState();mcSync()}
 // lo guardado del osciloscopio, comprobado
 function osS(q){const d=osI(),n=(v,a,b,z)=>{v=+v;return isFinite(v)?cl(v,a,b):z};if(!q||!Array.isArray(q.c))return d;d.c=d.c.map((c,i)=>{const e=q.c[i]||{};return {on:e.on?1:0,v:Math.round(n(e.v,0,9,c.v)),p:n(e.p,-4,4,c.p),ac:Math.round(n(e.ac,0,2,1)),inv:e.inv?1:0}});if(!d.c[0].on&&!d.c[1].on)d.c[0].on=1;d.t=Math.round(n(q.t,osT(1e-3),osT(.5),d.t));d.x=n(q.x,-7.6,7.6,0);if(q.tr)d.tr={s:q.tr.s?1:0,l:n(q.tr.l,-20,20,0),e:q.tr.e?1:0,m:q.tr.m?1:0};d.xy=q.xy?1:0;d.sm=q.sm?1:0;d.ma=Math.round(n(q.ma,0,2,0));return d}
-function sesLoad(s,x,f){if(!(x.Ta>18&&x.Ta<26&&x.p>920&&x.p<960&&Math.abs(x.kw-1)<.02&&Math.abs(x.kf-1)<.05&&Math.abs(x.dT)<3))return;LAB={Ta:+x.Ta,p:+x.p,kw:+x.kw,kf:+x.kf,dT:+x.dT};S={p:s.p===2?2:1,u:f('u',0,1,0),dT:!!s.dT,fu:true,len:!!s.len,k:Math.round(f('k',0,99,0)),o:osS(s.o)};regimen();D.ph=Math.asin(cl(D.Mb/MMX,0,1))}
-regimen();
+function sesLoad(s,x,f){if(!(x.Ta>18&&x.Ta<26&&x.p>920&&x.p<960&&Math.abs(x.kw-1)<.02&&Math.abs(x.kf-1)<.05&&Math.abs(x.dT)<3&&x.m0>205&&x.m0<225&&Math.abs(x.cq/.00672-1)<.05))return;LAB={Ta:+x.Ta,p:+x.p,kw:+x.kw,kf:+x.kf,dT:+x.dT,m0:+x.m0,cq:+x.cq};const fu=!!s.fu;S={p:s.p===2?2:1,u:f('u',0,1,0),dT:!!s.dT,len:!!s.len,k:Math.round(f('k',0,99,0)),o:osS(s.o),cal:Math.round(f('cal',0,2,0)),b:fu||s.b?1:0,fu,m:f('m',LAB.m0-41,LAB.m0,LAB.m0),ba:balS(s.ba),t:f('t',0,5999.99,0),cro:s.cro?1:0,pa:null,hora:0,vel:[1,10,30].includes(s.vel)?s.vel:1,Z:null};
+ frio();if(Array.isArray(s.Z)&&s.Z.length===3&&s.Z.every(isFinite)){D.T1=cl(s.Z[0],10,220);D.T2=cl(s.Z[1],10,90);D.w=cl(s.Z[2],0,130)}if(S.p===2){D.mo=TMO.f;for(let i=0;i<20;i++)fisica(.02);D.ph=Math.asin(cl(D.Mb/MMX,0,1))}}
+frio();
 
 //@@FILE gas.js
 // cada imagen: el aire avanza lo que ha avanzado el motor. A su velocidad real no se podría seguir: al ponerlo a la vista, el motor va a cámara lenta, y al quitarlo vuelve a como estaba
@@ -129,34 +136,42 @@ SON.capa('roz',{r:'b',f:[['bandpass',2500,1.2],['highpass',1100]],g:.045,p:()=>e
 SON.empuja=p=>SON.goma(p,.4);
 SON.prende=p=>{for(const t of[0,.05])SON.roce({f:[['bandpass',4200,1.4]],v:.07,a:.001,d:.022,p,t});SON.roce({r:'r',f:[['lowpass',620]],v:.16,a:.035,d:.22,p,t:.10})};
 SON.apaga=p=>{SON.metal(p,.30,1.25);SON.roce({r:'r',f:[['bandpass',760,.6]],v:.10,a:.006,d:.14,p})};
+SON.pitido=(p,v)=>SON.golpe([[4096,.055,.10],[8192,.010,.07]],v,p);
 SON.rosca=p=>{SON.roce({f:[['bandpass',3500,3]],v:.075,a:.001,d:.012,p});SON.golpe([[1850,.010,.022],[2900,.006,.014]],1,p)};
 SON.pita=p=>SON.golpe([[2740,.060,.14],[5480,.008,.09]],1,p,.03);
 let sT=9;function suena(dt){const f=1-D.sl,v=cl(D.w/99,0,1.15);sT+=dt;if(sT<.07)return;sT=0;SON.marcha('mot',f*f*Math.pow(v,.8),Math.max(.05,D.w/98.96),.06);SON.pon('roz',f*v*cl(D.Mb/.008,0,2.2)*(.7+.3*Math.sin(D.vt*31)),.9+.2*v,.03)}
 
 /* ================= piezas que se manejan ================= */
 function scr(p){camSet();CAM.updateMatrixWorld();const w=p.clone().project(CAM),b=cv.getBoundingClientRect();return [b.left+(w.x+1)/2*b.width,b.top+(1-w.y)/2*b.height]}
-const vis=(f,d,a=0,e=.30)=>()=>[f(),d,a,e],enV=(u,v,z=0)=>V3(pX(u),pY(v),z).applyMatrix4(GV.matrixWorld),TOC=xyTocar(OS,{o:()=>S.o,E:()=>OSE,al(q,p){q==='muesca'?SON.muesca(p):q==='rele'?SON.rele(p):SON.tecla(p,.9)},cam:camO,copia:guarda}),KEYS={vol:{tap:impulsa,dbl:vis(()=>enG(AX,AY,ZC+.03),.36,-.06,.12)},mot:{dbl:vis(()=>enG(AX+.045,AY-.018,ZC),.50,-.10,.22)},mec:{tap:mechero,dbl:vis(()=>enG(XBQ,HB+.045,ZC),.26,-.05,.20)},esc:{dbl:vis(()=>enG(AX+(TALL?.040:.002),AY+.052,ZC+ZES),.30,0,.06)},med:{dbl:()=>[V3(0,.120,0).applyMatrix4(GV.matrixWorld),.52,LY().v[2],.08]},pan:{tap:pantalla,dbl:false},ca0:{tap(){calibra(1)},dbl:false},ca1:{tap(){calibra(2)},dbl:false},osc:TOC};MO=OS.toca;
+const vis=(f,d,a=0,e=.30)=>()=>[f(),d,a,e],vBa=()=>[BAL.g.position.clone().add(V3(0,.02,.01)),.42,BAL.g.rotation.y,.85],vCr=()=>[GRC.position.clone().add(V3(0,.02,0)),.30,GRC.rotation.y,.90],enV=(u,v,z=0)=>V3(pX(u),pY(v),z).applyMatrix4(GV.matrixWorld),TOC=xyTocar(OS,{o:()=>S.o,E:()=>OSE,al(q,p){q==='muesca'?SON.muesca(p):q==='rele'?SON.rele(p):SON.tecla(p,.9)},cam:camO,copia:guarda}),KEYS={vol:{tap:impulsa,dbl:vis(()=>enG(AX,AY,ZC+.03),.36,-.06,.12)},mot:{dbl:vis(()=>enG(AX+.045,AY-.018,ZC),.50,-.10,.22)},mec:{tap:mechero,dbl:vis(()=>enB(0,HB+.045,0),.26,-.05,.20),des:1},bal:{dbl:vBa},cro:{dbl:vCr},crd:{tap:cronoD,dbl:vCr,des:1},cri:{tap:cronoI,dbl:vCr,des:1},crm:{tap:cronoM,dbl:vCr,des:1},enc:{dbl:vis(()=>GEN.position.clone().add(V3(0,.01,0)),.24,-.05,.60)},esc:{dbl:vis(()=>enG(AX+(TALL?.040:.002),AY+.052,ZC+ZES),.30,0,.06)},med:{dbl:()=>[V3(0,.120,0).applyMatrix4(GV.matrixWorld),.52,LY().v[2],.08]},pan:{tap:pantalla,dbl:false},ca0:{tap(){calibra(1)},dbl:false},ca1:{tap(){calibra(2)},dbl:false},osc:TOC};MO=OS.toca;
 const caja3=(par,m,g,k)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={pick:true,k,noFit:true};par.add(q);return q};
 for(const [b,k] of[[MOT,'mot'],[EJE,'vol'],[PVN.B,'med'],[OS.B,'osc'],[OS.R.B,'osc'],[FRE,'esc'],[CAB_,'esc'],[MAG,'esc'],[BES,'esc'],[PES,'esc'],[TUE,'tor'],[BOT[0].B,'pan'],[BOT[1].B,'ca0'],[BOT[2].B,'ca1']])tag(b,k);for(const q of PVN.d)q.userData={k:'med',pick:true,noFit:true};
-caja3(GE,MX(0,.0345,0),new THREE.CylinderGeometry(RV,RV,.006,40),'vol');caja3(GM,MX(XBQ,HB+.034,ZC),new THREE.CylinderGeometry(.0245,.0245,.066,24),'mec');caja3(GM,MX(AX+.100,AY,ZC,0,0,Math.PI/2),new THREE.CylinderGeometry(.017,.017,.120,20),'mot');
+caja3(GE,MX(0,.0345,0),new THREE.CylinderGeometry(RV,RV,.006,40),'vol');caja3(GBQ,MX(0,HB+.034,0),new THREE.CylinderGeometry(.0245,.0245,.066,24),'mec');caja3(GM,MX(AX+.100,AY,ZC,0,0,Math.PI/2),new THREE.CylinderGeometry(.017,.017,.120,20),'mot');
+tag(MEC,'mec');tag(ENC,'enc');tag(BAL.B,'bal');BAL.pl.userData={k:'bal',pick:true,noFit:true};BAL.T.forEach((q,i)=>{tag(q.B,'blt'+i);KEYS['blt'+i]={tap(){SON.tecla(BAL.g.position,.7);BALM.tecla(i);sig()},dbl:vBa,des:1}});
+tag(CRO.B,'cro');CRO.d.userData={k:'cro',pick:true,noFit:true};['crd','cri','crm'].forEach((k,i)=>tag(MVC.L[i],k));
 PUL.forEach(([u,v],i)=>caja3(GV,MX(pX(u),pY(v),.003),new THREE.BoxGeometry(.018,.018,.010),['pan','ca0','ca1'][i]));
 {const g=()=>S.u,c=()=>scr(enG(AX,AY,ZC+ZB));KEYS.tor={dbl:KEYS.esc.dbl,grab(h,e){const x0=e.clientX,y0=e.clientY,u0=g();return {move(q){setU(u0+((q.clientX-x0)-(q.clientY-y0))*.0022)},end(){}}}};caja3(GTU,new THREE.Matrix4(),new THREE.SphereGeometry(.0110,14,10),'tor')}
 const HLG={tor:[...TUE.casters]};
 
 /* ================= lecturas, de cerca ================= */
 const fig=(t,el,c)=>{const g=document.createElement('figure');if(c)g.className=c;g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
+const CRD=CHR.dom(),BAR=BAL.D.dom();
 const ROS=rz('Pantalla del osciloscopio','ros'),RPA=rz('Escala del medidor de par','rpa'),OSD_=document.createElement('div');OSD_.className='din';OSD_.appendChild(OS.D.dom('dos'));ROS.appendChild(OSD_);
 const anPA=(v,w,h)=>Math.max(.058+.0125*cl((v-.95)/.3,0,1),.0236*w/Math.max(1,h));
 mkPin('pinL','','La pantalla del osciloscopio y la escala del par, de cerca',{cls:'lect',draw(br){const Z=ROS._rz;if(Z){const t='scale('+Z.z+') translate('+(-Z.x*100)+'%,'+(-Z.y*100)+'%)';if(OSD_._t!==t){OSD_._t=t;OSD_.style.transform=t}}if(S.p!==2)return;
  // la tira de la escala se queda quieta mientras la aguja está en ella; si se acerca al borde, la sigue; al final de la escala se abre para que quepan el 20 y el 25
  const q=rectIn(RPA,br),f=D.ph;D.fv=Math.min(1.25,cl(D.fv??.22,Math.max(.22,f-.22),Math.max(.22,f+.10)));const v=D.fv,R=.0891;drawOrtho(q,V3(R*Math.sin(v),R*Math.cos(v),0).applyMatrix4(GES.matrixWorld),V3(0,0,-1),V3(Math.sin(v),Math.cos(v),0),anPA(v,q.w,q.h),{near:.012,far:.0012,bg:CLARO})}}).el.append(fig('Osciloscopio',ROS,'fos'),fig('Par <i>M</i> (10<sup>−3</sup> N·m)',RPA,'fpa'));
-sobra(ROS,()=>[OS.pt(92.5,79),OS.nor(),.155]);sobra(RPA,()=>{const v=D.fv??.22,R=.0891;return [V3(R*Math.sin(v),R*Math.cos(v),0).applyMatrix4(GES.matrixWorld),V3(0,0,1),anPA(v,RPA.clientWidth,RPA.clientHeight)]});
+// el cronómetro y la balanza, en la otra esquina: así no estorban al motor
+mkPin('pinR','','El cronómetro y la balanza, de cerca',{cls:'lect fix'}).el.append(fig('Cronómetro',CRD),fig('Balanza',BAR));
+sobra(ROS,()=>[OS.pt(92.5,79),OS.nor(),.155]);sobra(RPA,()=>{const v=D.fv??.22,R=.0891;return [V3(R*Math.sin(v),R*Math.cos(v),0).applyMatrix4(GES.matrixWorld),V3(0,0,1),anPA(v,RPA.clientWidth,RPA.clientHeight)]});sobra(CRD,CRO.d);sobra(BAR,BAL.pl);
 
 /* ================= panel ================= */
-const IC={usb:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.500 1.500 V9.500 M4.300 6.600 L7.500 9.800 L10.700 6.600 M2 13 H13" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',fue:'<svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 1 C6.500 4 10.500 5.500 10.500 9.500 A4.500 4.500 0 0 1 1.500 9.500 C1.500 7.500 2.800 6.700 3.400 5 C4.400 5.700 4.700 6.600 4.700 7.300 C5.800 5.800 6.300 3.500 6 1 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></svg>',gir:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.800 7.500 A5.300 5.300 0 1 1 10.500 3.100 M10.900 .8 V3.500 H8.200" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const IC={cal:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.300" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M7 .800 V4 M7 10 V13.200 M.800 7 H4 M10 7 H13.200" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',bal:'<svg width="16" height="13" viewBox="0 0 16 13" aria-hidden="true"><path d="M2.500 5.500 H13.500 M8 5.500 V7.500 M2.700 7.500 H13.300 L14.300 12 H1.700 Z M6 9.800 H10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>',usb:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.500 1.500 V9.500 M4.300 6.600 L7.500 9.800 L10.700 6.600 M2 13 H13" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',fue:'<svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 1 C6.500 4 10.500 5.500 10.500 9.500 A4.500 4.500 0 0 1 1.500 9.500 C1.500 7.500 2.800 6.700 3.400 5 C4.400 5.700 4.700 6.600 4.700 7.300 C5.800 5.800 6.300 3.500 6 1 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></svg>',gir:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.800 7.500 A5.300 5.300 0 1 1 10.500 3.100 M10.900 .8 V3.500 H8.200" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 partes([['1','sin carga'],['2','con carga']],()=>S.p-1,i=>setP(i+1));
-mcActs([{go:true,h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]);
-mcActs([{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa},{h:()=>IC.fue+'<span>'+(S.fu?'Apagar':'Encender')+'</span>',on:mechero}]);
+// el botón azul es siempre el paso siguiente: calibrar el medidor, encender el mechero, apagarlo y pesarlo
+const PASO=()=>S.cal<2?0:S.fu?2:S.b?3:1;
+mcActs([{go:true,h:()=>[IC.cal+'<span>Calibrar</span>',IC.fue+'<span>Encender</span>',IC.fue+'<span>Apagar</span>',IC.bal+'<span>Pesar</span>'][PASO()],on:()=>[calibrar,enciende,apaga,pesar][PASO()](),off:()=>!!AN||!S.fu&&S.cal===2&&D.mo!==(S.p===2?TMO.f:0)},{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa,off:()=>!!AN&&AN.k==='cal'}]);
+{const f=document.createElement('div'),v=mcTabs([[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso del tiempo');f.className='fil2';v.classList.add('vel');v.before(f);f.append(v,mcActs([{h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]))}
 mcSl(()=>({l:()=>'Freno',n:'Tornillo del freno',a:0,b:1,s:.001,f:.004,g:()=>S.u,w:setU,hl:'tor'})).parentNode.classList.add('sfr');
 /* ================= la pizarra de la pared (piz.js) ================= */
 // De cerca, entera y por debajo de los botones. Se cuelga sola en el hueco que dejan el medidor y el osciloscopio, por encima de los cables, sin nada delante
@@ -166,6 +181,6 @@ KEYS.piz={dbl:()=>{const b=box.getBoundingClientRect(),q=PIZA.g.scale.x,W=.530*q
  for(const e of F){l=Math.max(l,e.right-b.left+12);s=Math.max(s,b.bottom-e.top+10)}const m=(l,s)=>Math.max(W/(b.width-l-10),H/(b.height-a-s)),A=m(l,10),C=m(10,s),[x,y]=A<C?[l,10]:[10,s],M=Math.min(A,C),c=PIZA.cen();c.x-=(x-10)/2*M;c.y+=(a-y)/2*M;return [c,M*b.height/2/Math.tan(CAM.fov*Math.PI/360),0,.10]},des:1};tocaM(PIZA.g,'piz');
 viste(PIZA,{p:()=>TALL?[0,.50]:[.02,.42],k:[.82,.40],r:[.50,.34],li:()=>delPiz()});
 //@@FILE ayu.js
-const API={PIZA,AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,TR:()=>TR,setU,setP,guarda,impulsa,mechero,pantalla,lenta,fisica,regimen,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
+const API={PIZA,AYU,SON,GOL,D,CY,LAY,CAB,GIR,GM,GV,OS,OSE,GFR,DESP,LLG,LLM,GBQ,GCH,GEN,GRC,BAL,CRO,MEC,ENC,LAB_:()=>LAB,AN:()=>AN,TR:()=>TR,setU,setP,setVel,guarda,impulsa,mechero,calibrar,enciende,apaga,pesar,reinicio,anima,avanza,sitios,pone,ponB,ponE,pantalla,lenta,fisica,postura,archivo,ciclo,coloca,scr,enG,nrev,DN,DT1,DT2,pAt,vAt,adq};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({tor:0,osc:h=>{const p=h.point.clone().applyMatrix4(mul(OS.W,OS.F0).invert()),q=OS.en(h.point);return !(Math.abs(p.x-.0248)<.0105&&Math.abs(p.y-.0133)<.0065)&&(!q||q[0]==='p')}});
+dclPon({tor:0,mec:1,osc:h=>{const p=h.point.clone().applyMatrix4(mul(OS.W,OS.F0).invert()),q=OS.en(h.point);return !(Math.abs(p.x-.0248)<.0105&&Math.abs(p.y-.0133)<.0065)&&(!q||q[0]==='p')}});

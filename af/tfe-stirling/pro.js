@@ -1,0 +1,54 @@
+/* ================= los pasos de la práctica: calibrar, pesar el mechero, encenderlo, apagarlo y volver a pesarlo ================= */
+// AN: lo que se está moviendo. cal: se calibra el medidor; enc: el mechero baja de la balanza, se enciende y va a su hueco, bajo el tubo; pes: vuelve a la balanza. El mechero y el encendedor solo cuentan como móviles mientras se mueven, y la animación espera a que la luz de lo quieto se rehaga sin ellos: así ninguno deja atrás su sombra
+let AN=null;
+// un doble clic solo acerca la vista: al deshacer sus dos toques, el motor devuelve S y D a como estaban, y con D.an se quita la animación que hubiera empezado el primero
+Object.defineProperty(D,'an',{enumerable:true,get:()=>AN?AN.k:'',set:v=>{if(AN&&v!==AN.k)applyState()}});
+const enB=(x,y,z)=>V3(x,y,z).applyMatrix4(GBQ.matrixWorld),PCR=()=>V3(0,.030,0).applyMatrix4(GRC.matrixWorld),BALM=balM(BAL,()=>S.ba),SUE=[MEC,ENC],
+ sueltas=on=>{for(const b of SUE){b.mov=on;if(!on)b.w=null}if(HQ&&on)BAKE.re=BAKE.want=true;else if(HQ)BAKE.request();invalidate()},
+ lista=(o,dt)=>{if(!o.esp)return true;o.w=(o.w||0)+dt;if((BAKE.busy||BAKE.want)&&o.w<1.5)return false;o.esp=false;return true};
+// los tres sitios del mechero: p, el plato de la balanza; e, la mesa, junto al motor, donde se enciende; h, su hueco de la placa
+const SIB={p:V3(),e:V3(),h:V3(),a:V3()},_qb=V3();
+function sitios(){const L=LY();SIB.p.copy(BAL.plato());SIB.p.y+=.0002-YPB;SIB.e.set(L.q[0],.0002-YPB,L.q[1]);SIB.h.copy(enG(XBQ,0,ZC));viaH(.34,SIB.a)}
+const ponB=p=>{GBQ.position.copy(p);GBQ.updateMatrixWorld(true);uFC.value.copy(enB(0,YME+.0080,0));LLM.uniforms.uS.value=1-sst(.004,.030,Math.hypot(p.x-SIB.h.x,p.z-SIB.h.z))},
+ // de la balanza a la mesa; de la mesa al hueco, en el que entra por la derecha, deslizándose sobre su fondo, que está más alto que la mesa; y, al salir de él, a la balanza. u: de 0 a 1
+ viaP=u=>{_qb.lerpVectors(SIB.p,SIB.e,sst(.10,.94,u));_qb.y=SIB.p.y+(SIB.e.y-SIB.p.y)*sst(.25,1,u)+.045*Math.sin(Math.PI*sst(0,1,u));return _qb},
+ viaV=u=>{_qb.lerpVectors(SIB.a,SIB.p,sst(.08,.94,u));_qb.y=SIB.a.y+(SIB.p.y-SIB.a.y)*sst(.2,1,u)+.040*Math.sin(Math.PI*sst(0,1,u));return _qb};
+function viaH(u,q=_qb){q.lerpVectors(SIB.e,SIB.h,sst(.26,1,u));q.y=SIB.e.y+(SIB.h.y+.0007-SIB.e.y)*sst(0,.34,u)-.0007*sst(.94,1,u);return q}
+// el encendedor. s: de 0, tumbado en la mesa, a 1, con la llama en la mecha. Llega por la derecha y casi tumbado, para no tocar la ruedecilla
+const EPO={a:V3(),b:V3(),qa:new THREE.Quaternion(),qb:new THREE.Quaternion()};
+function ponE(s){const L=LY().l,E=EPO;E.qa.setFromRotationMatrix(MX(0,0,0,-Math.PI/2,L[2]));E.a.set(L[0],.0060,L[1]);
+ if(s>0){const d=V3(Math.cos(.72),0,Math.sin(.72)),u=V3(0,1,0),c=Math.cos(1.48),n=Math.sin(1.48),x=d.clone().multiplyScalar(c).addScaledVector(u,n),y=d.clone().multiplyScalar(-n).addScaledVector(u,c);E.qb.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,V3().crossVectors(x,y)));
+  E.b.copy(SIB.e).add(V3(0,YBQ+.0309,0)).addScaledVector(d,.0050).sub(ENB.clone().applyQuaternion(E.qb));GEN.position.lerpVectors(E.a,E.b,s);const a=Math.sin(Math.PI*s);GEN.position.y+=.055*Math.pow(a,1.4);GEN.position.x+=L[3]*a;GEN.quaternion.copy(E.qa).slerp(E.qb,s)}else{GEN.position.copy(E.a);GEN.quaternion.copy(E.qa)}
+ GEN.updateMatrixWorld(true);LLE.position.copy(ENB).applyMatrix4(GEN.matrixWorld);LLE.position.y-=.0016}
+// cada cosa en su sitio, sin nada a medias
+function pone(){AN=null;sitios();GCH.position.y=0;ponB(S.b?SIB.h:SIB.p);ponE(0);D.le=0;LLE.visible=false;BALM.pon(S.b?0:S.m);sueltas(false)}
+/* ----- cronómetro: i, el pulsador: 0, marcha y paro; 1, parcial y a cero; 2, la hora ----- */
+const horaTxt=()=>{const d=new Date(),z=v=>String(v).padStart(2,'0');return z(d.getHours())+':'+z(d.getMinutes())+','+z(d.getSeconds())},cronoTxt=()=>S.hora?horaTxt():chrTxt(S.pa??S.t),
+ pulsaC=(i,v)=>{D['q'+i]=.13;D.tc=9;SON.tecla(PCR(),.45);SON.pitido(PCR(),v);sig()};
+function cronoD(){S.hora=0;S.cro=S.cro?0:1;S.pa=null;pulsaC(0,1)}
+function cronoI(){S.hora=0;if(S.pa!==null)S.pa=null;else if(S.cro)S.pa=S.t;else S.t=0;pulsaC(1,.8)}
+function cronoM(){S.hora=S.hora?0:1;pulsaC(2,.8)}
+function crono(dt){let m=false;D.tc+=dt;if(D.tc>=.030){D.tc=0;if(CHR.set(cronoTxt()))m=true}for(let i=0;i<3;i++){const q='q'+i,z='z'+i,d=(D[q]>0?1:0)-D[z];D[q]=Math.max(0,D[q]-dt);if(d){D[z]+=cl(d,-dt*22,dt*22);MVC.gira(i,0,-.0014*D[z]);m=true}}return m||S.cro&&S.pa===null&&!S.hora||D.q0+D.q1+D.q2>0}
+/* ----- los pasos ----- */
+// El medidor, al encenderse, pide que se calibre con el motor frío: primero la diferencia de temperaturas, y entonces enseña OT; después, con el émbolo en su punto más bajo, el volumen
+function calibra(i){if(AN)return;if(S.cal===2){boton(i);D.cal=1.1;D.tn=9}else if(i===1){boton(1);S.cal=1;D.tn=9}else if(S.cal===1){AN={k:'cal',t:.45}}else boton(2);sig()}
+function calibrar(luego){if(AN||S.cal===2)return;AN={k:'cal',t:S.cal?.45:0,luego};sig()}
+function enciende(){if(AN||S.fu||S.b)return;if(S.cal<2){calibrar('enc');return}AN={k:'enc',t:0,esp:true};sueltas(true);sig()}
+function apaga(){if(AN||!S.fu)return;S.fu=false;SON.apaga(enB(0,YME,0));if(S.cro&&!S.hora){S.cro=0;S.pa=null;pulsaC(0,1)}sig()}
+function pesar(){if(AN||S.fu||!S.b)return;AN={k:'pes',t:0,esp:true};sueltas(true);sig()}
+const mechero=()=>S.fu?apaga():S.b?pesar():enciende();
+function anima(dt){const o=AN;if(!o)return false;if(!lista(o,dt))return true;const t0=o.t,t=o.t+=dt,pasa=x=>t0<x&&t>=x;
+ if(o.k==='cal'){if(S.cal===0&&t>=.10){boton(1);S.cal=1;D.tn=9;mcSync()}
+  // el volante se lleva con la mano hasta que el émbolo queda abajo del todo
+  if(o.a===undefined&&t>=.70){o.a=D.tv%DPI;o.d=DPI*Math.ceil((o.a+1.4)/DPI)-o.a;D.w=D.im=0;SON.empuja(enG(AX,AY,ZC))}if(o.a!==undefined&&t<1.95){D.tv=D.th=o.a+o.d*sst(.70,1.80,t);postura(D.tv,D.tv)}
+  if(pasa(2.10)){D.tv=D.th=0;postura(0,0);boton(2);S.cal=2;D.tn=9;mcSync()}if(t>=2.40){AN=null;sig();if(o.luego)enciende()}}
+ else if(o.k==='enc'){
+  // sube de la balanza y se posa en la mesa; se levanta la chimenea, se acerca el encendedor y prende la mecha: en ese instante arranca el cronómetro
+  ponB(t<.85?viaP(t/.85):t<2.96?SIB.e:viaH(cl((t-2.96)/1.13,0,1)));GCH.position.y=.060*(sst(.78,1.14,t)-sst(2.50,2.90,t));ponE(sst(.74,1.40,t)-sst(2.10,2.76,t));BALM.pon(t<.07?S.m:0);
+  if(pasa(.05))SON.cristal(enB(0,HB,0),.10,.7);if(pasa(.82))SON.cristal(enB(0,HB,0),.22,.62);if(pasa(1.44)){D.le=1;SON.prende(LLE.position)}
+  if(pasa(1.86)){S.fu=true;S.t=0;S.hora=0;S.pa=null;S.cro=1;pulsaC(0,1)}if(pasa(2.10))D.le=0;if(pasa(2.88))SON.cristal(enB(0,HB,0),.20,.9);if(pasa(3.96))SON.metal(enB(0,HB,0),.16,.8);
+  if(t>=4.12){S.b=1;pone();sig()}}
+ else{ponB(t<.95?viaH(1-.66*sst(0,.95,t)):viaV(cl((t-.95)/.95,0,1)));
+  // al posarlo, la balanza tarda un momento en quedarse quieta
+  BALM.pon(t<1.80?0:t<1.90?S.m*.63:t<2.02?S.m+.9:t<2.14?S.m-.3:S.m);if(pasa(.06))SON.metal(enB(0,HB,0),.12,.8);if(pasa(1.82))SON.cristal(enB(0,HB,0),.20,.62);if(t>=2.30){S.b=0;pone();sig()}}
+ return true}
