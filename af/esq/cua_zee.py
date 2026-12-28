@@ -5,7 +5,7 @@ from esq import *
 #   data-z="c1 c2" (línea) o "c" (lo demás): cuánto baja cada extremo, o la pieza entera, por cada punto que crece la separación entre dos niveles, k; data-q="a b": radio de un anillo, raíz de a + b·(B/Bmáx); data-g="±1": rayo que gira hacia un lado o hacia el otro; data-p: 0, la línea central; 1, las otras dos, para que el polarizador las apague
 # KM: separación con el campo más alto (1,2 T); K0: la del dibujo tal como sale, con el imán en 44 mm
 KM=16;B0=.372;K0=KM*B0
-MAS,CEN,MEN='#fb6868','#dc1f1f','#980f0f' # más energía, la de sin campo y menos energía. Los tres, rojos de verdad, claro, medio y oscuro (el profesor, 28 dic 2026, 16:07: «tonos, pero de rojo, no otro color», ni naranja, que es el de B ext, ni violeta)
+MAS,CEN,MEN='#fb6868','#dc1f1f','#980f0f' # más energía, la de sin campo y menos energía. Los tres, rojos de verdad, claro, medio y oscuro (el profesor, 28 dic 2026, 16:07: «tonos, pero de rojo, no otro color», ni naranja ni violeta)
 def zee(en):
     t=lambda a,b:b if en else a;o='';ye,yp,k=66,150,K0;X0,X1=73,151
     n2=lambda v:('%.2f'%v).rstrip('0').rstrip('.')
@@ -21,7 +21,7 @@ def zee(en):
         for j,m in enumerate((1,0,-1)):
             x=79.5+i*27+j*5.8;y1,y2=ye-(m+d)*k,yp-m*k;o+=li(x,y1,x,y2-4.4,c,1.6,'%d %d'%(-(m+d),-m))+V(x,y2,math.pi/2,c,5.5).replace('/>',' data-z="%d"/>'%-m)
     # la separación entre dos niveles
-    o+='<g data-z="-2">'+F(158,ye-2*k-11,158,ye-2*k,NA,1.5,7)+'</g><g data-z="-1">'+F(158,ye-k+11,158,ye-k,NA,1.5,7)+'</g><g data-z="-1.5">'+T(165,ye-1.5*k+5,'_μ_~{B}_B_~{ext}',NA,13,'start')+'</g>'
+    o+='<g data-z="-2">'+F(158,ye-2*k-11,158,ye-2*k,None,1.5,7)+'</g><g data-z="-1">'+F(158,ye-k+11,158,ye-k,None,1.5,7)+'</g><g data-z="-1.5">'+T(165,ye-1.5*k+5,'_μ_~{B}_B_~{ext}',None,13,'start',True)+'</g>'
     # la lámina: los tres colores entran juntos, se reflejan muchas veces y cada uno sale con un ángulo
     x0,x1=186,204;o+=B(x0,74,x1-x0,56,AZ,1,.20)+L(x0,74,x0,130,None,2.4)+L(x1,74,x1,130,None,2.4)
     for q,c in ((-1.5,MAS),(0,CEN),(1.5,MEN)):o+=L(162,124+q,x0-1,117+q,c,1.6)
@@ -37,9 +37,9 @@ def zee(en):
     for q in r:
         for g,c in ((-1,MEN),(1,MAS),(0,CEN)):o+=C(X,Y,math.sqrt(q*q+g*580*B0),c,2).replace('/>',' data-q="%s %d" data-p="%d"/>'%(n2(q*q),g*580,abs(g)))
     o+='</g>'+L(X,Y-W,X,Y+W,'#fff',1,None,.7)
-    # con y sin campo, arriba, encima de cada columna (el profesor, 28 dic 2026, 14:30: «si está arriba […] se va a ver mejor», y «B ext»); qué es cada dibujo, debajo
+    # con y sin campo, arriba, encima de cada columna (el profesor, 28 dic 2026, 14:30: «si está arriba […] se va a ver mejor», y «B ext»; 16:17, en azul las dos, como el campo en «Visualizar campo», y μB·Bext, en negro y en negrita); qué es cada dibujo, debajo
     for x in (38,X-W/2-1):o+=T(x,17,'_B_~{ext} = 0',AZ,13,'middle',True)
-    for x in (113,X+W/2+3):o+=T(x,17,'_B_~{ext} ≠ 0',NA,13,'middle',True)
+    for x in (113,X+W/2+3):o+=T(x,17,'_B_~{ext} ≠ 0',AZ,13,'middle',True)
     o+=T(88,186,t('niveles de energía','energy levels'),None,12.5)+T(196,186,'Fabry-Perot',None,12.5)+T(X,186,t('lo que se ve','what is seen'),None,12.5)
     q=svg(344,191,o,t('Niveles de energía del cadmio. Sin campo hay una transición, de 1D2 a 1P1; con campo, el de arriba se desdobla en cinco y el de abajo en tres, y las nueve transiciones permitidas tienen solo tres energías. La luz se refleja dentro de una lámina y forma anillos: sin campo, uno por orden; con campo, tres, más separados cuanto mayor es el campo.','Energy levels of cadmium. With no field there is one transition, from 1D2 to 1P1; with field, the upper one splits into five and the lower one into three, and the nine allowed transitions have only three energies. The light is reflected inside a plate and forms rings: with no field, one per order; with field, three, further apart the stronger the field.'))
     return q.replace('<svg ','<svg class="zee" data-k="%s" data-m="%s" '%(n2(K0),KM),1).replace('</figure>','<figcaption style="text-align:center;font-size:.88em;line-height:1.4;opacity:.8;margin:4px 0 0">'+t('Un tono de rojo para cada energía. Al mover el imán, el dibujo cambia con él.','One shade of red for each energy. As the magnet is moved, the drawing changes with it.')+'</figcaption></figure>')
