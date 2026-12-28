@@ -14,7 +14,7 @@ m=open(C+'cua_ayu.js').read().replace('LNGU','LNG') # esta página lleva su prop
 def R(a,b,n=1):
     global m
     assert m.count(a)==n,(m.count(a),a[:120]);m=m.replace(a,b)
-m,k=re.subn(r'\bWIN\b','MEAS.on',m);assert k==6,k # la ventana de medida
+m,k=re.subn(r'\bWIN\b','MEAS.on',m);assert k==7,k # la ventana de medida
 R("mode==='obj'","/^(rot|slide|screw|scr)$/.test(mode)") # mandos y piezas que se arrastran
 R('unToque=(f=>g=>{if(solo){solo=false;return}f(g)})(unToque);','') # aquí, lo que hace un toque está en endPtr, que mira down.k
 R("on&&el.closest('.pin.lect')?","on&&PM()&&(el===PIN.el||el===PIN.rz)?") # en el móvil, sin recuadros
