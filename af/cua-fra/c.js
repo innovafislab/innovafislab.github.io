@@ -80,13 +80,16 @@ const VEN=ventanitas(PIN,{port:['viz','vfi'],movil:['vds'],tumb:['viz']});
 
 //@@FILE ../cua-fra/aug.js
 
+const FHN=3.76,FHL=false,fhE=()=>D.fc<3?0:Math.exp(.45*(D.fc-8)),fhA=()=>cl(.78*Math.exp((D.tb-175)*.022),.25,1); // lo que cambia de un tubo a otro en el dibujo de la guía (fhz.js)
+//@@FILE ../cua-fra/fhz.js
+
 /* ================= panel ================= */
 const sl=(k,t,n,b,hl)=>mcSl(()=>({l:()=>t,n,a:0,b,s:.1,f:.1,g:()=>S[k],w:v=>setU(k,v),hl}));
 sl('um','<i>U</i><sub>mín</sub>','Tensión de aceleración mínima',80,'um');sl('ux','<i>U</i><sub>máx</sub>','Tensión de aceleración máxima',80,'ux');sl('uf','Caldeo <i>U</i><sub>F</sub>','Tensión de caldeo',12,'uf');sl('ue','Frenado <i>U</i><sub>e</sub>','Tensión de frenado',12,'ue');mcSl(()=>({l:()=>'Estufa',n:'Temperatura de la estufa',a:TMIN,b:TMAX,s:1,f:1,g:()=>S.ts,w:setTs,hl:'ts'}));
 {const IO='<span>Osciloscopio</span>';
  mcActs([{h:()=>IO,go:true,on:()=>{const v=vOsc();zoomTo('osc',V3(...v[0]),v[1],v[2],v[3]);mcSync()}},{h:()=>'<span>Modo: '+(S.man?'manual':'rampa')+'</span>',act:()=>!!S.man,on:()=>setMan(!S.man)},{h:()=>'<span><i>V</i> <small>'+PDI[S.d].al+'</small></span>',on:()=>{const a=M1.cerca(PM()&&TALL?1.02:1.12);zoomTo('p0',a[0],a[1],a[2],a[3])}}])}
 //@@FILE ayu.js
-const API={AYU:()=>AYU,SON,CUM,CUB,CUV,D,M1,PDI,pdi,UNI,EST,OSC,setU,setV,setMan,setPe,setTs,setUo,setOh,setOo,setO,OSI,setM,fis,lee,traza,luces,wSync,GOL,CBC,CLV,lay:LAY,LAB:()=>LAB,nOf,fhI,vOsc,VEN,mide:()=>{fis(1e-4);lee();traza(true);wSync()}};
+const API={FHV:()=>FHV,fhzPaso,fhzLee,AYU:()=>AYU,SON,CUM,CUB,CUV,D,M1,PDI,pdi,UNI,EST,OSC,setU,setV,setMan,setPe,setTs,setUo,setOh,setOo,setO,OSI,setM,fis,lee,traza,luces,wSync,GOL,CBC,CLV,lay:LAY,LAB:()=>LAB,nOf,fhI,vOsc,VEN,mide:()=>{fis(1e-4);lee();traza(true);wSync()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr|mas|men)$/.test(k))KEYS[k].dcl=0;
 queueMicrotask(()=>LNGU.ini()); // cuando todo está en su sitio, la app en el idioma elegido (cua_lng.js)

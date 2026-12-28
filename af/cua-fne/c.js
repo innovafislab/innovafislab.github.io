@@ -72,13 +72,16 @@ const VEN=ventanitas(PIN,{port:['viz','vfi','vcs'],movil:['vis'],tumb:['viz']});
 
 //@@FILE aug.js
 
+const FHN=4.3,FHL=true,fhE=()=>{const e=emi(D.fc,S.ug);return e<.004?0:Math.sqrt(e)},fhA=()=>.78; // lo que cambia de un tubo a otro en el dibujo de la guía (fhz.js)
+//@@FILE ../cua-fra/fhz.js
+
 /* ================= panel ================= */
 const sl=(k,t,n,b,hl)=>mcSl(()=>({l:()=>t,n,a:0,b,s:.1,f:.1,g:()=>S[k],w:v=>setU(k,v),hl}));
 sl('um','<i>U</i><sub>mín</sub>','Tensión de aceleración mínima',80,'um');sl('ux','<i>U</i><sub>máx</sub>','Tensión de aceleración máxima',80,'ux');sl('uf','Caldeo <i>U</i><sub>F</sub>','Tensión de caldeo',12,'uf');sl('ug','Rejilla <i>U</i><sub>G</sub>','Tensión de la rejilla de control',12,'ug');sl('ue','Frenado <i>U</i><sub>e</sub>','Tensión de frenado',12,'ue');
 {const IO='<span>Osciloscopio</span>';
  mcActs([{h:()=>IO,go:true,on:()=>{const v=vOsc();zoomTo('osc',V3(...v[0]),v[1],v[2],v[3]);mcSync()}},{h:()=>'<span>Tubo</span>',on:()=>{const v=KEYS.nv.dbl();zoomTo('nv',v[0],v[1],v[2],v[3]);mcSync()}},{h:()=>'<span>Modo: '+(S.man?'manual':'rampa')+'</span>',act:()=>!!S.man,on:()=>setMan(!S.man)},{h:()=>'<span><i>V</i> <small>'+PDI[S.d].al+'</small></span>',on:()=>{const a=M1.cerca(PM()&&TALL?1.02:1.12);zoomTo('p0',a[0],a[1],a[2],a[3])}}])}
 //@@FILE ayu.js
-const API={AYU:()=>AYU,SON,CUM,CUB,CUV,D,M1,PDI,pdi,UNI,NEO,OSC,setU,setV,setMan,setPe,setUo,setOo,setO,OSI,setM,fis,lee,traza,luces,wSync,GOL,CBC,CLV,lay:LAY,LAB:()=>LAB,nOf,uN,fhI,emi,capas,perfil,vOsc,VEN,mide:()=>{fis(1e-4);lee();traza(true);wSync()}};
+const API={FHV:()=>FHV,fhzPaso,fhzLee,AYU:()=>AYU,SON,CUM,CUB,CUV,D,M1,PDI,pdi,UNI,NEO,OSC,setU,setV,setMan,setPe,setUo,setOo,setO,OSI,setM,fis,lee,traza,luces,wSync,GOL,CBC,CLV,lay:LAY,LAB:()=>LAB,nOf,uN,fhI,emi,capas,perfil,vOsc,VEN,mide:()=>{fis(1e-4);lee();traza(true);wSync()}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 for(const k in KEYS)if(KEYS[k].grab&&!KEYS[k].tap&&!/^(cu\d|pol|scr)$/.test(k))KEYS[k].dcl=0;
 queueMicrotask(()=>LNGU.ini()); // cuando todo está en su sitio, la app en el idioma elegido (cua_lng.js)
