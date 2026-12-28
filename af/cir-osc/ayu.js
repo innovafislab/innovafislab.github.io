@@ -11,13 +11,13 @@ ayOsc(OS,()=>S.o,'Es el aparato que se aprende a manejar. Dibuja cómo cambia co
  tme:'Elige si el dibujo empieza cuando la tensión sube o cuando baja. Cambia el punto de la onda por el que se empieza a dibujar; el periodo y la amplitud son los mismos.',
  for:'No hace falta en esta práctica. Obliga a dibujar aunque la onda no cruce el nivel de disparo, y solo se usa si en el menú del disparo está puesto el modo normal.',
  'm cur':['Cursores','Con ellos se mide. La tecla enciende dos líneas y la rueda las mueve: en la parte 1, una al principio y otra al final de un periodo; en la parte 2, una en cada cresta. Debajo sale la diferencia, Δ'+T+' o Δ<i>V</i>.'],
- med:'El osciloscopio calcula solo el periodo, la frecuencia, '+VPP+' y el valor eficaz. En esta práctica sirve para comprobar lo que se ha medido antes con los cursores.',
- auto:'Elige solo las escalas y el disparo. Sirve para recuperar la onda cuando se pierde; después hay que afinar las escalas a mano para medir bien.',
+ med:'El osciloscopio calcula automáticamente el periodo, la frecuencia, '+VPP+' y el valor eficaz. En esta práctica sirve para comprobar lo que se ha medido antes con los cursores.',
+ auto:'Elige automáticamente las escalas y el disparo. Sirve para recuperar la onda cuando se pierde; después hay que afinar las escalas a mano para medir bien.',
  run:'En rojo, la imagen se queda fija y los cursores se colocan con calma. En verde vuelve a medir. Si se cambia algo en el generador, tiene que estar en verde para verlo.',
  adq:'Elige cómo toma los datos. Con el promedio de varias pasadas se limpia el ruido, y las crestas se miden mejor.',
  c0:'Enciende y apaga el canal en el que está la señal, y abre su menú. Se deja en CC, para ver la tensión entera: en CA se pierde la parte que no cambia con el tiempo.',
  'v1 y1 c1 ch2':{t:'Canal 2',v:null,d:'No se usa en esta práctica: sirve para ver una segunda señal a la vez, y aquí solo hay una, la del canal 1.'},
- sk:'Cada una cambia la casilla que tiene al lado en la pantalla. Con ellas se elige, por ejemplo, si los cursores miden tiempo o tensión, o qué medidas hace solo el aparato.',
+ sk:'Cada una cambia la casilla que tiene al lado en la pantalla. Con ellas se elige, por ejemplo, si los cursores miden tiempo o tensión, o qué medidas hace automáticamente el aparato.',
  ch1:'Aquí llega la señal que se mide, por la sonda. Su resistencia es de 1 MΩ: por ella pasa tan poca corriente que la tensión no cambia al medirla.',
  cal:'No se usa en esta práctica. Da una onda cuadrada conocida, de 5 V, para comprobar que la sonda funciona bien.'},{li2:1});
 ayGen(GE,()=>S.g,'Da la señal que se mide, con una frecuencia y una amplitud conocidas. Así se puede comparar lo que se mide en el osciloscopio con lo que se ha puesto aquí.',{
