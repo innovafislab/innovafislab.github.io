@@ -1,0 +1,68 @@
+# Los dibujos de las guías rápidas. Cada práctica tiene aquí su archivo, <carpeta>.py, con una función por dibujo; esto son las piezas con que se hacen.
+# python3 af/esq/esq.py carpeta… : escribe af/<carpeta>/esq.html y esq_en.html (o esq_<nombre>.html si hay varios), que la guía incluye con //@@FILE
+# El profesor, 28 dic 2026: «un pequeño dibujo que no ocupe mucho, y a lo mejor eso es mejor que un párrafo de explicaciones […] trazos limpios y sin adornos».
+# Medidas en puntos: la guía tiene unos 345 de ancho, así que un punto del dibujo es uno de la pantalla. Letra, 13; símbolos, 16. Los trazos y las letras toman el color del texto (currentColor); los colores valen con la página clara y con la oscura
+import math,sys,os,html
+AZ='#3f86c9';NA='#e8590c';RO='#d9363e';VE='#2f9e62';GR='#8b98a6';AM='#d99a00'; # azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
+f=lambda v:('%.1f'%v).rstrip('0').rstrip('.') if v%1 else '%d'%v
+def st(c=None,w=1.7,fi='none',d=None,op=None):
+    return ' fill="%s" stroke="%s"%s%s%s'%(fi,c or 'currentColor',' stroke-width="%s"'%f(w) if w!=1 else '',' stroke-dasharray="%s"'%d if d else '',' opacity="%s"'%op if op else '')
+def L(x1,y1,x2,y2,c=None,w=1.7,d=None,op=None):return '<path d="M%s %sL%s %s"%s/>'%(f(x1),f(y1),f(x2),f(y2),st(c,w,'none',d,op))
+def P(ps,c=None,w=1.7,fi='none',z=False,d=None,op=None):return '<path d="M'+'L'.join('%s %s'%(f(x),f(y)) for x,y in ps)+('Z' if z else '')+'"%s/>'%st(c,w,fi,d,op)
+def D(d,c=None,w=1.7,fi='none',ds=None,op=None):return '<path d="%s"%s/>'%(d,st(c,w,fi,ds,op))
+def R(x,y,w,h,c=None,g=1.7,fi='none',r=2,op=None):return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s"%s/>'%(f(x),f(y),f(w),f(h),f(r),st(c,g,fi,None,op))
+def C(x,y,r,c=None,w=1.7,fi='none',d=None,op=None):return '<circle cx="%s" cy="%s" r="%s"%s/>'%(f(x),f(y),f(r),st(c,w,fi,d,op))
+def E(x,y,a,b,c=None,w=1.7,fi='none',d=None,op=None):return '<ellipse cx="%s" cy="%s" rx="%s" ry="%s"%s/>'%(f(x),f(y),f(a),f(b),st(c,w,fi,d,op))
+# relleno sin borde
+def B(x,y,w,h,c,r=2,op=None):return '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"%s/>'%(f(x),f(y),f(w),f(h),f(r),c,' opacity="%s"'%op if op else '')
+def Bc(x,y,r,c,op=None):return '<circle cx="%s" cy="%s" r="%s" fill="%s"%s/>'%(f(x),f(y),f(r),c,' opacity="%s"'%op if op else '')
+# texto. Entre _ _, cursiva de fórmula; ^{…} y ~{…}, superíndice y subíndice
+def T(x,y,t,c=None,s=13,a='middle',b=False):
+    o='';i=0;it=False
+    def sp(q,ex=''):
+        return '<tspan%s%s>%s</tspan>'%(' font-family="KaTeX_Math,Times New Roman,serif" font-style="italic" font-size="%s"'%f(s*1.2) if it else '',ex,html.escape(q)) if it or ex else html.escape(q)
+    buf='';dy=0
+    while i<len(t):
+        if t[i]=='_':
+            if buf:o+=sp(buf);buf=''
+            it=not it;i+=1;continue
+        if t[i] in '^~' and t[i+1:i+2]=='{':
+            if buf:o+=sp(buf);buf=''
+            j=t.index('}',i);q=t[i+2:j];k=-.36*s if t[i]=='^' else .26*s;o+='<tspan dy="%s" font-size="%s">%s</tspan><tspan dy="%s">\u200b</tspan>'%(f(k),f(s*.76),html.escape(q),f(-k));i=j+1;continue
+        buf+=t[i];i+=1
+    if buf:o+=sp(buf)
+    return '<text x="%s" y="%s" font-size="%s"%s%s fill="%s">%s</text>'%(f(x),f(y),f(s),' text-anchor="%s"'%a if a!='start' else '',' font-weight="600"' if b else '',c or 'currentColor',o)
+# punta de flecha en (x, y), hacia el ángulo a (rad)
+def V(x,y,a,c=None,s=7):
+    q=lambda d:(x-s*math.cos(a+d),y-s*math.sin(a+d));p1,p2=q(.42),q(-.42);return '<path d="M%s %sL%s %sL%s %sZ" fill="%s"/>'%(f(x),f(y),f(p1[0]),f(p1[1]),f(p2[0]),f(p2[1]),c or 'currentColor')
+# flecha
+def F(x1,y1,x2,y2,c=None,w=2,s=8):
+    a=math.atan2(y2-y1,x2-x1);k=s*.8;return L(x1,y1,x2-k*math.cos(a),y2-k*math.sin(a),c,w)+V(x2,y2,a,c,s)
+# cota: segmento con dos puntas. t: su rótulo, en (dx, dy) desde el centro
+def K(x1,y1,x2,y2,t='',c=NA,dx=0,dy=0,a='middle',s=13,w=1.5):
+    g=math.atan2(y2-y1,x2-x1);k=5;o=L(x1+k*math.cos(g),y1+k*math.sin(g),x2-k*math.cos(g),y2-k*math.sin(g),c,w)+V(x1,y1,g+math.pi,c,7)+V(x2,y2,g,c,7)
+    return o+(T((x1+x2)/2+dx,(y1+y2)/2+dy,t,c,s,a) if t else '')
+# muelle vertical u horizontal, de (x1, y1) a (x2, y2), con n espiras de ancho h
+def M(x1,y1,x2,y2,n=8,h=9,c=None,w=1.7):
+    l=math.hypot(x2-x1,y2-y1);ux,uy=(x2-x1)/l,(y2-y1)/l;q=l*.10;p=[(x1,y1),(x1+ux*q,y1+uy*q)];s=(l-2*q)/(2*n)
+    for i in range(2*n):
+        e=h/2*(1 if i%2 else -1);u=q+s*(i+.5);p.append((x1+ux*u-uy*e,y1+uy*u+ux*e))
+    return P(p+[(x2-ux*q,y2-uy*q),(x2,y2)],c,w)
+# onda: de x1 a x2 a la altura y, con n periodos y amplitud a
+def O(x1,x2,y,n,a,c=None,w=1.7,f0=0):
+    N=int(n*16);return P([(x1+(x2-x1)*i/N,y-a*math.sin(2*math.pi*n*i/N+f0)) for i in range(N+1)],c,w)
+# suelo o mesa: una línea con su grueso
+def ME(x1,x2,y,c=GR):return B(x1,y,x2-x1,5,c,1.5,.55)
+# techo o soporte del que cuelga algo
+def TE(x1,x2,y,c=GR):return B(x1,y-5,x2-x1,5,c,1.5,.55)
+# aparato con pantalla: caja con su lectura
+def AP(x,y,w,h,t,c=None,fi='none',s=13):return R(x,y,w,h,c,1.7,fi,4)+T(x+w/2,y+h/2+s*.36,t,c,s)
+def G(o,x=0,y=0):return '<g transform="translate(%s %s)">%s</g>'%(f(x),f(y),o)
+def svg(w,h,o,t):return '<figure class="esq" style="margin:2px 0 14px"><svg viewBox="0 0 %s %s" role="img" aria-label="%s" style="display:block;width:100%%;max-width:%spx;height:auto;margin:0 auto" stroke-linecap="round" stroke-linejoin="round">%s</svg></figure>\n'%(f(w),f(h),html.escape(t,True),f(w*1.12),o)
+if __name__=='__main__':
+    H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);sys.modules['esq']=sys.modules['__main__'];import importlib
+    for k in sys.argv[1:]:
+        m=importlib.import_module(k.replace('-','_'))
+        for n,fn in m.DIB.items():
+            for en in (0,1):
+                p='%s/../%s/esq%s%s.html'%(H,m.CAR if hasattr(m,'CAR') else k,'_'+n if n else '','_en' if en else '');open(p,'w',encoding='utf8').write(fn(en));print(os.path.normpath(p),os.path.getsize(p))
