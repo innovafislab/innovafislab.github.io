@@ -16,7 +16,7 @@
   "mec_piezas.js",
   "mec_m2.js",
   "tfe_ayu.js",
-  "mec_ayt.js",
+  "ayu_gen.js", "ayu_par.js", "mec_ayt.js",
   "mec_ayu.js", "lab3d_d.js", "lab3d.js", "tfe_lab.js"
  ],
  "aug": "Visualizar|ejes",

@@ -70,4 +70,4 @@ const AYX={
  for(const i of[0,1]){const x=i?.160:-.160,g=(i?1:-1)*DG/2;L['gan'+i]=ayP('gan',{p:[i?SOD:SOI],z:zCaja(g-.030,g+.030,YS-.012,YS+.022,-.030,.020,SC),s:zCaja(x-.075,x+.075,YC-.035,YC+.035,ZV-.025,ZV+.045,SC)});L['nud'+i]=ayP('nud',{n:2,sol:true,z:zEsf(0,0,0,.0065,NU[i].g)});
   L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:()=>vF()&&S.m>1});L['equ'+i]=ayP('equ',{sol:true,z:zHilo([[0,-.075,0],[0,.075,0]],.0008,EQL[i]),si:vF})}
  L.uve=ayP('uve',{sol:true,z:HV.map(h=>ayH(LV,h.g))});L.mas=ayP('mas',{p:[POR.B,...PES.map(q=>q.B)],v:()=>S.M+' g'});L.lon=ayP('lon',{p:[COT.g],si:vF});
- ayuda({R:{Péndulo:'pen',Pendulum:'pen',Cronómetro:'cro',Stopwatch:'cro'},AP,L,ini:AYINI});ayE(['lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i])])}
+ ayCrB(L);ayuda({R:{Péndulo:'pen',Pendulum:'pen',Cronómetro:'cro',Stopwatch:'cro'},AP,L,ini:AYINI});ayE(['lon',...[0,1].flatMap(i=>['pso'+i,'fhi'+i])])}

@@ -4,14 +4,17 @@
 // Delante de tfe_ayu.js va motor/ayt.js, de Acústica y Fluidos: i() en los aparatos enteros, el primer toque que solo explica también en lo que se arrastra, y los recuadros de lectura (R)
 const ayD=(a,b)=>({es:a,en:b}),ayA=(k,o={})=>{const t=AYX[k];return Object.assign(t?{n:ayD(t[1],t[3]),d:ayD(t[2],t[4])}:{n:ayD(...AYA[k])},o)},ayT=(t,te)=>Array.isArray(t)?t.map((x,i)=>ayD(x,te[i])):ayD(t,te),ayP=(k,o={})=>{const [a,t,d,te,de]=AYX[k];return Object.assign({a:a||null,t:ayT(t,te),d:ayD(d,de)},o)},
  // una pieza viva (emo_viv.js), por el nombre de su aparato y el suyo: sus trozos dentro de la malla, por uno de los vértices de cada uno
- ayV=(k,a,n,o)=>{const v=PVIV.find(q=>q.k===a&&q.n===n);return ayP(k,Object.assign({p:[v.B],tr:v.P.map(q=>{const A=q.me.geometry.attributes.position.array,i=3*q.a;return [A[i],A[i+1],A[i+2]]})},o))},
+ ayVs=(a,...N)=>{const V=N.map(n=>PVIV.find(q=>q.k===a&&q.n===n));return {p:V.map(v=>v.B),tr:V.flatMap(v=>v.P.map(q=>{const A=q.me.geometry.attributes.position.array,i=3*q.a;return [A[i],A[i+1],A[i+2]]}))}},ayV=(k,a,n,o)=>ayP(k,Object.assign(ayVs(a,n),o)),
+ // lo mismo, con un texto de ayu_gen.js (AYG, AYD): q, el texto; N, los nombres de sus piezas. ayQ: uno en parejas (ayu_par.js); so, su sitio
+ ayVG=(q,a,...N)=>Object.assign({a},q,ayVs(a,...N)),ayQ=(a,q)=>Object.assign({a,t:ayD(...q.t),d:ayD(...q.d)},q.so&&{p:q.so.p},q.so&&q.so.z&&{z:q.so.z},q.so&&q.so.d&&{s:q.so.d}),
  // un trozo de una malla que junta muchos, por su primer vértice i
  ayI=(k,B,me,i,o)=>ayP(k,Object.assign({p:[B],tr:()=>{const A=me.geometry.attributes.position.array;return [A[3*i],A[3*i+1],A[3*i+2]]}},o)),
  // una caja en milímetros, en los ejes de en
  ayC=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(...[x0,x1,y0,y1,z0,z1].map(v=>v/1000),en,m),
  // un hilo recto, de su origen hacia abajo, en los ejes de g
  ayH=(L,g)=>zHilo([[0,0,0],[0,-L,0]],.0007,g),
- // el cronómetro, entero: caja, pantalla y pulsadores. Lleva una sola explicación
+ // el cronómetro, entero: caja, pantalla y pulsadores. ayCrB(L): sus tres pulsadores, que se señalan también en su rótulo (fai_cro.js)
+ ayCrB=L=>['c.mar','c.cer','c.mod'].forEach((c,i)=>{L['cro_'+i]=Object.assign({a:'cro',p:'cr'+i,s:AYB(AYK('cr'+i),.0010,.0030)},AYG(c,i>1?0:1))}),
  ayCro=(O,o)=>ayA('cro',Object.assign({p:[O.B,O.d,...O.t.map(q=>q.g)]},o)),
  AYINI={es:['Pon el ratón sobre un aparato, o sobre una de sus partes, y aquí verás para qué sirve en la práctica. Todo sigue funcionando.','Toca un aparato, o una de sus partes, y aquí verás para qué sirve en la práctica. Otro toque lo usa.'],
   en:['Point at a piece of equipment, or at one of its parts, and you will see here what it is for in the experiment. Everything keeps working.','Tap a piece of equipment, or one of its parts, and you will see here what it is for in the experiment. Tap it again to use it.']};

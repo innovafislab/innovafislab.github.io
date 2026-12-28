@@ -9,7 +9,7 @@ function ayPoM(L,a,O,k,us,cab,q={}){const N=O.n===7,g=O.G,[f,...J]=us,Q={},b=(i,
  else AYS(Q,a,k+'f',g,null,0,.0855,.0246,.0350,PBP.map((c,i)=>[{L:'IND',C:'CAP',D:'DIO','Ω':'OHM',V:'Vm',Hz:'FRE',A:'Az'}[c[1]],-156+12*i]),12,f,{Az:'p.Az',Vm:'p.Vz'});
  ayPt(L,a,Q)}
 // cronómetro amarillo (tfe_uni.js): crd, cri y crm son las claves de sus tres pulsadores. g: su grupo, si los pulsadores van en la misma pieza que la caja
-const ayCrM=(L,a,g)=>{const b=(s,k)=>g?{p:[g],z:s?zCaja(-.0100,.0100,-.0060,.0060,-.0046,.0046,g,MX(s*.0255,.0088,-.0246,0,-s*.886)):zCaja(-.0072,.0072,.0050,.0136,-.0382,-.0322,g)}:{p:[k]};ayPt(L,a,{[a+'_m']:Object.assign(b(1,'crd'),AYG('c.mar')),[a+'_c']:Object.assign(b(-1,'cri'),AYG('c.cer')),[a+'_o']:Object.assign(b(0,'crm'),AYG('c.mod'))})};
+const ayCrM=(L,a,g)=>{const b=(s,k)=>g?{p:[g],s:s?zCaja(-.0140,.0140,-.0110,.0110,-.0091,.0091,g,MX(s*.0255,.0088,-.0246,0,-s*.886)):zCaja(-.0115,.0115,.0020,.0210,-.0425,-.0275,g),z:s?zCaja(-.0100,.0100,-.0060,.0060,-.0046,.0046,g,MX(s*.0255,.0088,-.0246,0,-s*.886)):zCaja(-.0072,.0072,.0050,.0136,-.0382,-.0322,g)}:{p:[k],s:AYB(AYK(k))};ayPt(L,a,{[a+'_m']:Object.assign(b(1,'crd'),AYG('c.mar')),[a+'_c']:Object.assign(b(-1,'cri'),AYG('c.cer')),[a+'_o']:Object.assign(b(0,'crm'),AYG('c.mod'))})};
 // fuente universal (tfe_uni.js). g: su grupo; cab: sus clavijas; fus: la clave del disyuntor; ms: la del selector
 function ayFuU(L,a,g,cab,fus='fus',ms='ms'){const F=FUN,z=(x,y,r,z1=.0070)=>zCil('z',F.zp-.0012,F.zp+z1,r,x,F.y0+y,g),p=[g].concat(cab||[]);
  ayPt(L,a,{[a+'_dc']:Object.assign({p,z:[F.jp,F.jn].map(q=>z(...q,.0092,.0600))},AYG('f.dc')),[a+'_ti']:Object.assign({p:[g],z:z(...F.jt,.0088)},AYG('f.ti',0)),

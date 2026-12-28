@@ -92,9 +92,9 @@ const AYX={
 hu.si();
 ayuda({R:{Generador:'pan',Generator:'pan'},ini:AYINI,AP:{
  gen:ayA('gen',{p:[GNG]}),vib:ayA('vib',{p:[VBO,EJB]}),cue:ayA('cue',{sol:true,si:hu.si,z:hu.z,i:()=>{hu.si();return AUGON?1:0}}),pol:ayA('pol',{p:[PSO,POL]}),pes:ayA('pes',{p:[PEB]}),cin:ayA('cin',{p:[CTA.K,CTA.H,CTA.T]})},
-L:{
+L:ayCuerda({
  nod:ayP('nod',{sol:true,si:an,n:1,z:par.map(i=>zCaja(-.0085,.0085,-.0090,.0090,-.006,.006,null,nd(i)))}),
  vie:ayP('vie',{sol:true,si:an,n:1,z:imp.map(i=>zCaja(-.0100,.0100,-.0240,.0240,-.006,.006,null,nd(i)))}),
  pan:ayP('pan',{p:[DGM]}),b01:ayP('b01',{p:[BTB[0],BTB[1]]}),b2:ayP('b2',{p:[BTB[2]]}),b3:ayP('b3',{p:[BTB[3]]}),amp:ayP('amp',{p:[KNB]}),
- vas:ayP('vas',{p:[EJB]}),blo:ayP('blo',{p:[VBO],z:zCaja(-.0180,.0040,.0600,.0672,.0470,.0600,VIB,new THREE.Matrix4().makeRotationY(VGI))}),
- eje:ayP('eje',{p:[POL],z:zCil('z',-.030,.030,.0052,0,0,PLG)})}})}
+ vas:ayP('vas',{p:[EJB]}),blo:ayP('blo'),
+ eje:ayP('eje',{p:[POL],z:zCil('z',-.030,.030,.0052,0,0,PLG)})})})}

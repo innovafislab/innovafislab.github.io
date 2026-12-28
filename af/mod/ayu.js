@@ -10,7 +10,7 @@ ayuda({R:{Generador:'pan'},AP:{
  pol:{n:'Polea',p:[PSO,POL],d:'Es el otro extremo fijo de la cuerda, donde se reflejan las ondas. Además dobla la cuerda hacia abajo, para que el peso que cuelga la tense.'},
  pes:{n:'Portapesas y pesa',p:[PEB],d:'Dan a la cuerda la tensión <i>T</i> = <i>mg</i>, con <i>m</i> = 20 g. La tensión interviene en la frecuencia de los modos y hace falta para calcular la densidad lineal de la cuerda. Al acercar el vibrador a la polea bajan, y al alejarlo suben, pero la tensión no cambia.'},
  cin:{n:'Cinta métrica',p:[CTA.K,CTA.H,CTA.T],d:'Mide la longitud <i>L</i> de la cuerda que vibra, del vástago al eje de la polea. De ella dependen las frecuencias de los modos. Al tocarla, el generador se apaga para poder medir.'}},
-L:{
+L:ayCuerda({
  nod:{a:'cue',sol:true,si:an,n:1,z:par.map(i=>zCaja(-.0085,.0085,-.0090,.0090,-.006,.006,null,nd(i))),t:'Nodo',d:'Punto de la cuerda que no se mueve, porque en él la onda que va y la que vuelve se anulan siempre. Los nodos separan los husos, que hay que contar para saber el número de modo <i>n</i>.'},
  vie:{a:'cue',sol:true,si:an,n:1,z:imp.map(i=>zCaja(-.0100,.0100,-.0240,.0240,-.006,.006,null,nd(i))),t:'Vientre',d:'Punto en el que la cuerda vibra con más amplitud. Es donde mejor se aprecia si se ha llegado al máximo cuando se busca la frecuencia de un modo.'},
  pan:{a:'gen',p:[DGM],t:'Pantalla',d:'Muestra la frecuencia con la que se hace vibrar la cuerda, en hercios. Cuando la amplitud es máxima, la lectura es la frecuencia de un modo. La cifra que brilla más es la que cambian los botones.'},
@@ -19,5 +19,5 @@ L:{
  b3:{a:'gen',p:[BTB[3]],t:'Onda',d:'Cambia la forma de la señal. Para excitar un solo modo se usa la senoidal, que contiene una única frecuencia. La triangular, la de diente de sierra y la cuadrada contienen varias.'},
  amp:{a:'gen',p:[KNB],t:'Amplitud',d:'Regula la amplitud con la que vibra la cuerda. Conviene subirla si los husos no se distinguen bien. No cambia las frecuencias de los modos.'},
  vas:{a:'vib',p:[EJB],t:'Vástago',d:'Es el extremo de la cuerda que mueve el vibrador. Se desplaza tan poco que se puede considerar fijo, y por eso la longitud <i>L</i> se mide desde él.'},
- blo:{a:'vib',p:[VBO],z:zCaja(-.0180,.0040,.0600,.0672,.0470,.0600,VIB,new THREE.Matrix4().makeRotationY(VGI)),t:'Palanca de bloqueo',d:'Bloquea el vástago mientras se ata la cuerda, para no dañar el vibrador. Durante la práctica tiene que estar en «Libre», porque si no la cuerda no vibra.'},
- eje:{a:'pol',p:[POL],z:zCil('z',-.030,.030,.0052,0,0,PLG),t:'Eje de la polea',d:'Señala dónde acaba la parte de la cuerda que vibra, que es el punto en el que toca la polea, justo encima del eje. La longitud <i>L</i> se mide hasta aquí.'}}})}
+ blo:{a:'vib',t:'Palanca de bloqueo',d:'Bloquea el vástago mientras se ata la cuerda, para no dañar el vibrador. Durante la práctica tiene que estar en «Libre», porque si no la cuerda no vibra.'},
+ eje:{a:'pol',p:[POL],z:zCil('z',-.030,.030,.0052,0,0,PLG),t:'Eje de la polea',d:'Señala dónde acaba la parte de la cuerda que vibra, que es el punto en el que toca la polea, justo encima del eje. La longitud <i>L</i> se mide hasta aquí.'}})})}

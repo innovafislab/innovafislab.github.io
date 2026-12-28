@@ -32,11 +32,6 @@ const AYX={
   'Fija la tensión a la que empieza cada barrido. Como todos empiezan en el mismo punto de la curva, la imagen queda quieta y se puede medir en ella.',
   'Trigger level',
   'It sets the voltage at which each sweep starts. As all of them start at the same point of the curve, the image stays still and can be measured.'],
- tec:['osc',
-  'Teclas del osciloscopio',
-  '«Marcha/Paro» detiene la imagen, para medir con calma, y «Autoajuste» recupera las escalas de partida. Las demás no se usan en esta práctica.',
-  'Oscilloscope keys',
-  '“Marcha/Paro” (run/stop) freezes the image, to measure at ease, and “Autoajuste” (autoset) recovers the initial scales. The others are not used in this experiment.'],
  en1:['osc',
   'Entrada del canal 1',
   'Recibe la tensión del condensador. Su capacidad, de 20 pF, queda en paralelo con la del condensador, y por eso en los cálculos se usa la suma, <i>C</i><sub>T</sub> = <i>C</i> + 20 pF.',
@@ -47,11 +42,6 @@ const AYX={
   'Aplica al circuito una onda cuadrada. Tras cada salto, la tensión del condensador oscila hasta llegar a su nuevo valor. A 100 Hz, la oscilación se amortigua del todo antes del salto siguiente.',
   'Signal generator',
   'It applies a square wave to the circuit. After each step, the voltage of the capacitor oscillates until it reaches its new value. At 100 Hz, the oscillation is fully damped before the next step.'],
- gma:['gen',
-  'Mandos del generador',
-  'Eligen la forma y la frecuencia de la señal. En esta práctica ya están ajustados, en onda cuadrada de 100 Hz, y no hace falta cambiarlos.',
-  'Generator controls',
-  'They select the shape and the frequency of the signal. In this experiment they are already set, to a 100 Hz square wave, and there is no need to change them.'],
  gsa:['gen',
   'Salida del generador',
   'Su resistencia interna, <i>R</i><sub>g</sub> = 50 Ω, queda en serie con el circuito. Se suma a la de la caja y a la de la bobina en la resistencia total, <i>R</i><sub>T</sub> = <i>R</i> + <i>R</i><sub>L</sub> + <i>R</i><sub>g</sub>.',
@@ -107,15 +97,43 @@ const AYX={
 {const L={},ver=c=>{const A=HZ.me.geometry.attributes.position.array,i=3*HZ.r[c].o;return [A[i],A[i+1],A[i+2]]};
  /* osciloscopio: los mandos que se usan, las teclas y la entrada del canal 1, con su clavija puesta */
  L.oV=ayP('oV',{p:[OSC.V.B],v:()=>fV(OVD[S.vd]).replace('mV',' mV')});L.oT=ayP('oT',{p:[OSC.T.B],v:()=>OTD[S.td]+' µs'});L.oY=ayP('oY',{p:[OSC.Y.B]});L.oX=ayP('oX',{p:[OSC.X.B]});
- L.niv=ayV('niv','osc','d');for(const n of['marcha','auto','ch1','ch2','y2','v2','util','medir','adq','cur','hor','mat','menu','forzar','copiar','m','f1','f2','f3','f4','f5'])L['tec_'+n]=ayV('tec','osc',n);
- L.en1=ayP('en1',{p:[EX.Bo]});
+ L.niv=ayV('niv','osc','d');L.en1=ayP('en1',{p:[EX.Bo]});
+ // las demás teclas, una a una, también las que no se usan (el profesor, 28 dic 2026): los textos que valen para cualquier práctica salen de ayu_gen.js
+ {const t=(k,q,...N)=>{L['tec_'+k]=ayVG(q,'osc',...(N.length?N:[k]))},z=(k,q,...b)=>{L['osc_'+k]=Object.assign({a:'osc',z:ayC(...b,OSC.g)},q)};
+  t('marcha',AYD('Tecla «Marcha/Paro»','“Marcha/Paro” (run/stop) key','Detiene la imagen, para medir con calma, y la pone otra vez en marcha. En rojo, la imagen se queda quieta.','It freezes the image, to measure at ease, and sets it going again. In red, the image stays still.'));
+  t('auto',AYD('Tecla «Autoajuste»','“Autoajuste” (autoset) key','Elige solo las escalas y el disparo, para que se vea la señal. Aquí recupera los que había al empezar.','It chooses the scales and the trigger by itself, so that the signal can be seen. Here it recovers those there were at the start.'));
+  t('ch1',AYD('Tecla «CH1»','“CH1” key','Quita y pone la curva del canal 1, que es la que se mide.','It removes the curve of channel 1, which is the one measured, and puts it back.'));
+  t('ch2',AYD('Tecla «CH2»','“CH2” key','Pone y quita la línea del canal 2.','It shows and hides the line of channel 2.',0));
+  t('y2',AYD('Posición vertical del canal 2','Vertical position of channel 2','Sube y baja la línea del canal 2.','It moves the line of channel 2 up and down.',0));
+  t('v2',AYD('Voltios por cuadro del canal 2','Volts per square of channel 2','Elige la tensión que corresponde a cada cuadro en el canal 2.','It selects the voltage of each square in channel 2.',0));
+  t('medir',AYD('Tecla «Medir»','“Medir” (measure) key','El osciloscopio calcula solo el periodo, la frecuencia y las tensiones, y las escribe en la pantalla. En esta práctica no se usa: se mide contando cuadros.','The oscilloscope works out by itself the period, the frequency and the voltages, and writes them on the screen. It is not used in this experiment: the measurements are made by counting squares.'));
+  t('hor',AYD('Tecla «HOR»','“HOR” key','Amplía a lo ancho una parte de la imagen, en una segunda ventana.','It enlarges part of the image across its width, in a second window.',0));
+  t('util',AYG('o.util'));t('adq',AYG('o.adq',0));t('cur',AYG('o.cur',0));t('mat',AYG('o.mat',0));t('menu',AYG('o.tme',0));t('forzar',AYG('o.for',0));t('copiar',AYG('o.cop',0));t('m',AYG('o.m',0));t('on',AYG('o.on'));
+  t('fs',AYD('Teclas del menú','Menu keys','Eligen lo que la pantalla enseña a su lado cuando hay un menú abierto.','They select what the screen shows next to them when a menu is open.',0),'f1','f2','f3','f4','f5');
+  z('en2',AYD('Entrada del canal 2','Channel 2 input','Es para ver una segunda señal a la vez.','It is for viewing a second signal at the same time.',0),6.4,27.6,11.5,32.7,-10,9);z('usb',AYG('o.usb',0),-86.4,-70.6,18.2,26.6,-8,2);z('cal',AYG('o.cal',0),138.8,147,7.6,25.4,-5,3)}
  /* generador */
- for(const n of['man','izq','der','onda','mod','sist','med','ok','f1','f2','f3','f4','f5'])L['gma_'+n]=ayV('gma','gen',n);L.gsa=ayP('gsa',{p:[EX.Bg]});
+ L.gsa=ayP('gsa',{p:[EX.Bg]});
+ {const t=(k,q,...N)=>{L['gma_'+k]=ayVG(q,'gen',...(N.length?N:[k]))},z=(k,q,...B)=>{L['gen_'+k]=Object.assign({a:'gen',z:B.map(b=>ayC(...b,GEN.g))},q)},[e1,,e3]=GN.bn,by=GN.by;
+  t('man',AYD('Rueda','Knob','Cambia la cifra elegida con las flechas, y con ella la frecuencia. En esta práctica se deja en 100 Hz.','It changes the digit selected with the arrows, and with it the frequency. In this experiment it is left at 100 Hz.'));
+  t('fle',AYD('Flechas','Arrows','Eligen qué cifra de la frecuencia cambia la rueda: la que sale en naranja en la pantalla.','They select which digit of the frequency the knob changes: the one shown in orange on the screen.'),'izq','der');
+  t('onda',AYD('Tecla «ONDA»','“ONDA” (waveform) key','Elige la forma de la señal: senoidal, cuadrada, triangular… En esta práctica es cuadrada, y ya está puesta.','It selects the shape of the signal: sine, square, triangular… In this experiment it is square, and it is already set.'));
+  t('sist',AYD('Tecla «SIST»','“SIST” (system) key','Abre los ajustes del aparato, como el brillo de la pantalla.','It opens the settings of the instrument, such as the brightness of the screen.'));
+  t('med',AYD('Tecla «MED»','“MED” (measure) key','Convierte el aparato en un frecuencímetro: mide la frecuencia de la señal que entra por «Entrada ext.».','It turns the instrument into a frequency meter: it measures the frequency of the signal that goes in through “Entrada ext.” (external input).',0));
+  t('ch1',AYD('Tecla «CH1»','“CH1” key','Da o corta la señal del canal 1, que es la del circuito. La luz verde del conector dice si está puesta.','It turns the signal of channel 1, the one for the circuit, on or off. The green light of the connector shows whether it is on.'));
+  t('ch2',AYD('Tecla «CH2»','“CH2” key','Da o corta la señal del canal 2.','It turns the signal of channel 2 on or off.',0));
+  t('mod',AYG('d.mod',0));t('ok',AYG('d.ok'));t('on',AYG('d.on'));t('f1',AYG('d.s0'));t('f2',AYG('d.s1'));t('f4',AYG('d.s3',0));t('f5',AYG('d.s4',0));
+  t('f3',AYD('Tecla OFFS','“OFFS” (offset) key','Elige el desplazamiento: una tensión continua que sube o baja la señal entera.','It selects the offset: a direct voltage that moves the whole signal up or down.',0));
+  z('ent',AYD('Conector «Entrada ext.»','“Entrada ext.” (external input) connector','Por aquí entra la señal cuya frecuencia se mide con la tecla MED.','The signal whose frequency is measured with the MED key goes in here.',0),[e1-8.6,e1+8.6,by-8.6,by+8.6,-5,14]);z('c2',AYG('d.c2',0),[e3-8.6,e3+8.6,by-8.6,by+8.6,-5,14]);
+  z('atr',AYD('Conectores de detrás','Connectors at the back','La toma de 5 V, con la que funciona; un USB, para manejarlo desde un ordenador, y otro con señales digitales, TTL.','The 5 V inlet it runs on; a USB port, to control it from a computer, and another connector with digital signals, TTL.'),[3,15.5,9.5,24.5,-200,-173],[21.5,36,10,23.5,-184,-173],[42,64,10,23,-184,-173])}
  /* caja de resistencias, con sus 28 interruptores */
  {const me=CAJ.S.casters[0],nv=me.geometry.attributes.position.count/28,va=(f,c)=>{const v=(f+1)*DEC[c];return v>=1e6?v/1e6+' MΩ':v>=1e3?v/1e3+' kΩ':v+' Ω'};CAJ.J.forEach(([f,c],i)=>{const t=va(f,c);L['int_'+i]=ayI('int',CAJ.S,me,i*nv,{t:ayD('Interruptor de '+t,t+' switch'),v:()=>S.r[i]?'DENTRO':'FUERA'})})}
+ {const z=(u,h)=>ayC(CDu(u)-7,CDu(u)+7,29.6,h,CDv(CD.vb)-7,CDv(CD.vb)+7,CAJ.g),[n,t,r]=CD.bo;
+  L.caj_bo=Object.assign({a:'caj',p:[CAJ.B],z:[z(n,53),z(r,53)],s:[z(n,76),z(r,76)]},AYD('Bornes negro y rojo','Black and red terminals','Son los dos extremos de la resistencia. Con ellos la caja queda en serie con los demás componentes.','They are the two ends of the resistance. With them the box is in series with the other components.'));
+  L.caj_ti=Object.assign({a:'caj',p:[CAJ.B],z:z(t,53)},AYD('Borne blanco','White terminal','Es una toma de tierra: no forma parte de la resistencia.','It is an earth terminal: it is not part of the resistance.',0))}
  /* placa, con la bobina y el condensador */
  const mC=MX(EX.xC.x,mm(16.2),0,0,-Math.PI/2);L.bob=ayP('bob',{p:[EX.Bp],z:zCil('y',-.0005,.0125,.0052,0,0,EX.Bp,EX.bo),v:()=>'10 mH'});L.con=ayP('con',{p:[EX.Bp],z:ayC(-3.6,3.6,-1.6,6,-2,2,EX.Bp,mC),v:()=>(LNG.en()?String(HP.CL):f1(HP.CL))+' nF'});
  /* sonda, con su cable y su pinza de masa */
+ L.x10=Object.assign({a:'son',p:[SDA.B],z:zCaja(-.0034,.0034,.0056,.0098,-.1098,-.0900,SDA.g,SDA.e.m)},AYD('Conmutador × 1 y × 10','× 1 and × 10 switch','Elige si al osciloscopio llega la tensión entera, × 1, o la décima parte, × 10. En esta práctica llega entera: lo que se lee en la pantalla es la tensión del condensador.','It selects whether the full voltage reaches the oscilloscope, × 1, or a tenth of it, × 10. In this experiment it arrives in full: what is read on the screen is the voltage of the capacitor.'));
  L.mas=ayI('mas',HZ.B,HZ.me,HZ.r.ma.o);L.cso=ayI('son',HZ.B,HZ.me,HZ.r.so.o);
  /* con el botón naranja */
  L.cam=ayP('cam',{p:LFB.map(l=>l.G),si:()=>AUG.visible});

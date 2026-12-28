@@ -70,5 +70,6 @@ const AYX={
  L.por=ayP('por',{p:[PB]});
  // los dos juegos de pesas: el del muelle que cuelga y el otro
  PEW.forEach((f,k)=>{const a=AYX.pes,b=AYX.pe2;L['pe'+k]={a:'mas',p:f.map(q=>q.B),i:()=>k===D.k?0:1,t:ayT([a[1],b[1][k]],[a[3],b[3][k]]),d:ayD([a[2],b[2][k]],[a[4],b[4][k]]),v:()=>k?'20 g':'10 g'}});
+ ayCrB(L);L.tue=Object.assign({a:'tub',p:()=>TUB[D.k].g,z:zCaja(-.0092,.0092,-HT.T0+.0004,-HT.T0+.0062,-.0092,.0092,()=>TUB[D.k].g)},AYD('Tuerca del cero','Zero nut','Ajusta el cero de la escala cuando no cuelga nada. En esta práctica no hace falta: lo que se mide es el periodo.','It adjusts the zero of the scale when nothing is hanging. It is not needed in this experiment: what is measured is the period.'));
  L.fpe=ayP('fpe',{p:[A_W],si:vF});L.fmu=ayP('fmu',{p:[A_T],si:vF});
  ayuda({R:{Cronómetro:'cro',Stopwatch:'cro',Oscila:'cro',Oscilla:'cro'},AP,L,ini:AYINI});ayE(['fpe','fmu'])}

@@ -62,5 +62,9 @@ const AYX={
  L.hil=ayP('hil',{sol:true,z:zHilo([[0,0,0],[0,-1,0]],.0015,PEN,()=>{const p=BOL.position,l=p.length();return new THREE.Matrix4().compose(V3(0,0,0),qH.setFromUnitVectors(Y0,V3(p.x/l,p.y/l,p.z/l)),V3(l,l,l))})});
  L.bol=ayP('bol',{p:[BB]});
  L.haz=ayP('haz',{sol:true,z:G(-35,35,-2,2,-2,2)});L.lcd=ayP('lcd',{p:[PUE],z:G(-75,-42.2,-33.5,-18.6,-14,20)});L.mod=ayP('mod',{p:['pfm']});
+ // el pulsador y, por detrás, los bornes, con sus clavijas
+ L.pfr=Object.assign({a:'pue',p:'pfr'},AYD('Pulsador «A cero»','“A cero” (reset) button','Borra la lectura y deja la puerta lista para otra medida. En la simulación borra también la lista de periodos.','It clears the reading and leaves the gate ready for another measurement. In the simulation it also clears the list of periods.'));
+ {const z=k=>zCaja(-.0080,.0080,-.0080,.0080,-.0006,.0500,PUE,pnSock(PNS[k]));L.pdc=Object.assign(ayQ('pue',AYPF.dc),{z:[z('mas'),z('men')]});L.psa=Object.assign(ayQ('pue',AYPF.sal),{z:z('sal')});L.pdi=Object.assign(ayQ('pue',AYPF.dis),{z:z('dis')})}
+
  L.ang=ayP('ang',{p:[GEOM.g],si:()=>AG.visible&&GEOM.g.visible});L.fpe=ayP('fpe',{p:[A_W],si:vF});L.ften=ayP('ften',{p:[A_T],si:vF});
  ayuda({R:{'La puerta':'haz','The gate':'haz',Contador:'lcd',Counter:'lcd',Periodos:'lcd',Periods:'lcd'},AP,L,ini:AYINI});ayE(['ang','fpe','ften'])}

@@ -119,6 +119,10 @@ const AYX={
  L.rue=ayP('rue',{p:[RB],i});L.fle=ayP('fle',{p:[RB],z:ayC(-7,7,68,111,0,4,ROT),i});L.aro=ayP('aro',{p:[AB],i});L.mue=ayP('mue',{p:[MUE.B]});L.fne=ayP('fne',{p:[LB],z:P(-7,7,42.9,64,2.5,6)});
  L.bie=ayP('mot',{p:[DCB,BIB]});
  L.sel=ayP('sel',{p:[FUE.B],z:zCil('z',-.002,.014,.031,X(cx),Y(cy),FUE.g,FUE.F),i});L.pue=ayP('pue',{p:[FUE.PB]});
+ /* los mandos, los bornes y los pilotos: los que no se usan, también */
+ {const X=Object.assign(ayEle.fu(FUE),ayEle.re(REC),ayEle.am(AMP),ayEle.mo(PB,SB,EJ,0)),A={fu:'fue',re:'rec',am:'amp',mo:'mot',fr:'fre'};for(const k in X)L[k.replace('.','_')]=ayQ(A[k.slice(0,2)],X[k])}
+ L.fu_v=Object.assign({a:'fue',p:[FUE.kv.b]},AYG('f.V',0));L.fu_a=Object.assign({a:'fue',p:[FUE.ka.b]},AYG('f.A',0));ayCrB(L);
+ L.mg=Object.assign({a:'mot',p:'mg'},AYD('Mando aproximado','Coarse knob','Cambia mucho la frecuencia del motor.','It changes the frequency of the motor a lot.',0));L.mh=Object.assign({a:'mot',p:'mh'},AYD('Mando fino','Fine knob','Cambia muy poco la frecuencia del motor, para ajustarla con más precisión.','It changes the frequency of the motor very slightly, to set it more precisely.',0));
  /* con el botón naranja */
  L.fmu=ayP('fmu',{p:[F_M.m],si:vF});L.vel=ayP('vel',{p:[F_W.m],si:vF});L.cor=ayP('cor',{p:[F_E.m],si:()=>vF()&&D.V>0});L.mfr=ayP('mfr',{p:[F_B.m],si:()=>vF()&&D.V>0});
  ayuda({R:{Flecha:'aro',Pointer:'aro',Cronómetro:'cro',Stopwatch:'cro'},AP,L,ini:AYINI});ayE(['fmu','vel','cor','mfr'],true)}
