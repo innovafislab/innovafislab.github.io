@@ -6,6 +6,8 @@ const OSW=.300,OSH=.140,OSD=.270,OSI=.24,OSY=(()=>.0080*Math.cos(OSI)+(.250+.007
 const TDA=i=>(-150+20*i)*DEG,VDA=i=>(-135+30*i)*DEG,OCT=[.1210,.0620],OCV=[[.0156,.0545],[.0510,.0545]],OBN=[[.0156,.0185],[.0510,.0185],[.0835,.0185]]; // centros del mando de tiempo y de los de voltios, y conectores (m)
 // mandos pequeños: su sitio en el frente y su radio; van de −1 a 1. Conmutadores: su sitio y cuántas posiciones tienen. OS0: cómo está todo al abrir
 const OSG_={int:[-.0100,.1130,.0042],foc:[-.0100,.0880,.0042],rot:[-.0100,.0640,.0034],p1:[.0156,.1130,.0042],p2:[.0510,.1130,.0042],niv:[.0835,.1130,.0042],ret:[.1090,.1130,.0042],ph:[.1330,.1130,.0042]},OSD_={mod:[.0156,.0890,3],fue:[.0510,.0890,3],pen:[.0835,.0890,2],aco:[.0835,.0680,2],mdt:[.0835,.0460,2],c1:[.0156,.0335,2],c2:[.0510,.0335,2]};
+// dónde queda, a lo largo de su ranura, el botón del conmutador k en el sitio i (m; con decimales, entre dos)
+const osdX=(k,i)=>(OSD_[k][2]===3?i-1:2*i-1)*.0028;
 const OS0={on:1,int:.21,foc:-.17,rot:.04,p1:0,p2:0,niv:0,ret:-.25,ph:0,v2:3,mod:0,fue:0,pen:0,aco:0,mdt:0,c1:1,c2:1};
 const tdTxt=i=>TDT[i].replace(/^\./,'0,')+(i<9?' ms':' µs'),vdTxt=i=>VDT[i].replace(/^\./,'0,')+(i<6?' V':' mV');
 // la pantalla: s es «trazo|…»; f(x, w, h, s) lo dibuja sobre la retícula
@@ -62,8 +64,8 @@ function osciloscopioV(xo,zo,pant,yo=0){const uOl={value:1},MO=mul(MX(xo,OSY+yo,
  const gir=(c,r,h,rf)=>{const g=new THREE.Group(),g0=new THREE.Group();SC.add(g0);g0.applyMatrix4(O.Q(...c));g0.add(g);const b=new Body(g);perilla(b,MX(0,0,0),r,h,rf);b.done();return {g,b,g0,c}};O.T=gir(OCT,.0112,.0160,.0160);O.V=gir(OCV[0],.0066,.0140,.0092);O.V2=gir(OCV[1],.0066,.0140,.0092);
  const viva=(x,y,z,f)=>{const g=new THREE.Group(),g0=new THREE.Group();SC.add(g0);g0.applyMatrix4(O.Q(x,y,z));g0.add(g);const b=new Body(g);f(b);b.done();return {g,b,g0,c:[x,y]}};O.G={};O.S={};
  for(const k in OSG_)O.G[k]=viva(OSG_[k][0],OSG_[k][1],Z,b=>mando(b,OSG_[k][2]));for(const k in OSD_)O.S[k]=viva(OSD_[k][0],OSD_[k][1],Z+.0030,b=>b.add(rbox(.0034,.0036,.0056,.0006,.006),mk));O.E=viva(-.0100,.0230,Z+.0020,b=>b.add(rbox(.0072,.0072,.0046,.0008,.006),mk));
- // s: como OS0
- O.os=s=>{for(const k in OSG_)O.G[k].g.rotation.z=-135*s[k]*DEG;for(const k in OSD_)O.S[k].g.position.x=(OSD_[k][2]===3?s[k]-1:2*s[k]-1)*.0028;O.V2.g.rotation.z=-VDA(s.v2);O.E.g.position.z=s.on?-.0016:0;uOl.value=s.on?1:0};
+ // s: como OS0. O.S[k].x: por dónde va un conmutador, si se está arrastrando o acaba de encajar
+ O.os=s=>{for(const k in OSG_)O.G[k].g.rotation.z=-135*s[k]*DEG;for(const k in OSD_)O.S[k].g.position.x=osdX(k,O.S[k].x??s[k]);O.V2.g.rotation.z=-VDA(s.v2);O.E.g.position.z=s.on?-.0016:0;uOl.value=s.on?1:0};
  // la luz que llega a una chapa inclinada como el frente, sin nada delante
  {const N=V3(0,0,1).transformDirection(MO),e=[0,0,0];for(const q of BAKE.J||[{d:V3(0,1,0),c:BAKE.E0}]){const c=q.d.dot(N);if(c>0)for(let i=0;i<3;i++)e[i]+=q.c[i]*c}const l=(e[0]+e[1]+e[2])/3;uOp.value.set(...e.map((v,i)=>(v*.35+l*[1.01,1,.965][i]*.65)));uOm.value.copy(MO);if(uOm.value.invert)uOm.value.invert();else uOm.value.getInverse(MO)}
  O.pon=(i,j)=>{O.T.g.rotation.z=-TDA(i);O.V.g.rotation.z=-VDA(j)};
@@ -89,6 +91,10 @@ function trazaV(x,X,Y,s){const [A,p,f,td,vd,a,b,ph,G,dc,o,lu]=JSON.parse(s);if(!
 // KEYS de todos sus mandos. g(): lo elegido (como OS0); s(k, v): lo cambia; dbl: la vista de cerca
 function oscMandos(O,g,s,dbl){const pon=(k,b,K)=>{KEYS['o_'+k]=Object.assign({des:1,dbl},K);tag(b,'o_'+k)},caja=(x,y,w,h,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.006),new THREE.MeshBasicMaterial({visible:false}));m.applyMatrix4(O.Q(x,y,.0010));m.userData={pick:true,k:'o_'+k,noFit:true};SC.add(m)};
  for(const k in OSG_){const [x,y]=OSG_[k],q=mando('o_'+k,{m:O.Q(x,y,.0078),R:.0066,r:9,a0:-135,a1:135,v0:-1,v1:1,g:()=>g()[k],s:v=>s(k,Math.round(v*200)/200)});pon(k,O.G[k].b,{grab:q.grab})}
- for(const k in OSD_){pon(k,O.S[k].b,{tap(){s(k,(g()[k]+1)%OSD_[k][2])}});caja(OSD_[k][0],OSD_[k][1],.0115,.0080,k)}
+ // los conmutadores se cogen por el botón y corren por su ranura (desliza.js). Se tocan la ranura y sus rótulos, que van debajo o, en las entradas, encima; y el botón, con una zona algo mayor que él, que se mueve con él. A: los que acaban de encajar solos
+ const A=new Set(),va=k=>{const q=O.S[k];if(q.x===undefined)q.x=g()[k];A.add(k);invalidate()};for(const k in OSD_){const [x,y,n]=OSD_[k],q=O.S[k],P=[...Array(n)].map((_,i)=>[osdX(k,i),0]),M=O.Q(x,y).multiply(MX(0,0,.0013)),zo=(e,p)=>{e.userData={pick:true,k:'o_'+k,noFit:true};p.add(e);return e},mt=new THREE.MeshBasicMaterial({visible:false}),z=ranuraG(P,.0062,.0072,k[0]==='c'?[0,0,0,.0024]:[0,0,.0026,0]);
+  zo(new THREE.Mesh(z,mt),SC).applyMatrix4(M);const bo=zo(new THREE.Mesh(new THREE.BoxGeometry(.0058,.0062,.0064),mt),q.g);
+  pon(k,q.b,desliza({P,F:()=>M,h:.0045,r:.0024,bot:e=>e===bo||q.b.casters.includes(e),x:()=>q.x??g()[k],pinta(v){q.x=v;q.g.position.x=osdX(k,v)},i:()=>g()[k],pon:i=>s(k,i),coge(){A.delete(k);q.x=q.x??g()[k]},suelta:()=>va(k),va(i){q.x=q.x??g()[k];s(k,i);va(k)}}))}
+ paso=(f=>(dt,now)=>{const r=f(dt,now);if(!A.size)return r;for(const k of A){const q=O.S[k],o=g()[k],d=o-q.x,m=16*dt;if(Math.abs(d)<=m){q.x=undefined;A.delete(k)}else q.x+=Math.sign(d)*m;q.g.position.x=osdX(k,q.x??o)}return true})(paso);
  pon('on',O.E.b,{tap(){s('on',g().on?0:1)}});caja(-.0100,.0230,.0110,.0110,'on');
  const c=OCV[1],q=mando('o_v2',{m:O.Q(c[0],c[1],.0010),R:.0158,r:.0095,a0:-135,a1:135,v0:0,v1:9,sn:1,g:()=>g().v2,s:v=>s('v2',Math.round(v))});pon('v2',O.V2.b,{grab:q.grab,tap:q.tap})}
