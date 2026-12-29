@@ -1,9 +1,9 @@
 # Interferencias y difracción: las ondas que salen de las rendijas, de la abertura o de la red, y lo que se ve en la pantalla
 # El profesor, 28 dic 2026, 22:55, de las guías de Cuántica: «repasa todas, sobre todo la intro después de objetivo, que suele ser lo más flojo». Los dibujos de antes solo tenían el montaje: no se veía por qué hay máximos.
-# Los mueve af/cua-int/idb.js. p1: .on1 y .on2, las dos ondas; .mas, lo que un camino tiene de más, y .mar, su rótulo; .per, la raya que lo marca; .pun, el punto al que llegan; .cd, la cota de d. p2: .hue, los dos trozos de la placa; .arc, las ondas que salen; .con, los bordes de la luz; .air, la figura; .cr y .c2, las cotas. p3: .ray, las ondas; .mas, lo que cada una tiene de más; .per; .dir, la dirección; .ang, el ángulo; .cr, la cota. .fre, los frentes del láser; .fra, las frases
+# Los mueve af/cua-int/idb.js. p1: .on1 y .on2, las dos ondas; .mas, lo que un camino tiene de más, y .mar, su rótulo; .per, la raya que lo marca; .pun, el punto al que llegan; .cd, la cota de d. p2: lo mismo, y .hue, los dos trozos de la placa; .ray, lo que llega de los demás puntos de la abertura; .pu y .pf, el punto, de lado y de frente; .vu, la vuelta que da; .air, la figura; .cr, .c2 y .c3, las cotas. p3: .ray, las ondas; .mas, lo que cada una tiene de más; .per; .dir, la dirección; .ang, el ángulo; .cr, la cota. .fre, los frentes del láser; .fra, las frases
 from mov import *
 CAR='cua-int'
-RJ='#ff5a50';LU='#e0413f'
+RJ='#ff6a5e';LU='#cf554d'
 g=lambda k,q,ex='':GC(k,q,ex.strip())
 pa=lambda k,d,c,w,ex='',ds=None:PA(k,d,c,w,ds,ex.strip())
 onda=ON
@@ -33,33 +33,42 @@ def p1(en):
      t('Más arriba, un camino mide media longitud de onda más. Las ondas llegan en oposición y se anulan.','Higher up, one path is half a wavelength longer. The waves arrive in opposition and cancel out.'),
      t(f'Con una longitud de onda de diferencia vuelven a llegar en fase. Es el máximo {N(1)}.',f'With a difference of one wavelength they arrive in phase again. It is the maximum {N(1)}.'),
      t(f'Con dos longitudes de onda más está el máximo {N(2)}. Los máximos están igual de separados.',f'With two wavelengths more there is the maximum {N(2)}. The maxima are equally spaced.')],2)
-# ---------- abertura. IDB: centro, placa, pantalla, centro de la figura, radio de la abertura y de la figura en el dibujo quieto
+# ---------- abertura. IDB: centro, placa, pantalla y centro de la figura; radio de la abertura en el dibujo quieto y longitud de onda
+# El profesor, 29 dic 2026, 00:59, del dibujo de antes, que solo enseñaba cómo se abre la luz: «yo no entiendo por qué se forman los anillos. No me queda del todo claro». Ahora se siguen las ondas de las dos mitades de la abertura hasta un punto de la pantalla, y ese punto da la vuelta alrededor del centro: lo que pasa a una distancia pasa en todas las direcciones
 def airy(u):
     # intensidad de Airy, u = r R/(λ a): (2 J1(x)/x)², con x = 2πu
     x=2*math.pi*u
     if x<1e-6:return 1
     n=400;J=sum(math.cos((i+.5)*math.pi/n-x*math.sin((i+.5)*math.pi/n)) for i in range(n))/n;return (2*J/x)**2
 UM=2.15 # hasta dónde llega el degradado, en unidades de λa/R
+XB2,XS2,XC2=84,198,284
+# a qué distancia del centro queda el punto en el que los dos caminos se diferencian en m longitudes de onda, con las dos ondas separadas R (en el centro de cada mitad)
+def alt(m,R):h=m*LO/2;return h*math.sqrt(1+(XS2-XB2)**2/(R*R/4-h*h))
 def p2(en):
-    t=lambda a,b:b if en else a;o='';XB,XS,XC,R0=92,206,286,6
-    o+=T(3,Y-12,t('láser','laser'),None,12.5,'start')+F(3,Y,27,Y,LU,2.4,8)+g('fre',''.join(L(38+LO*i,Y-40,38+LO*i,Y+40,LU,1.5,None,.6) for i in range(2)))
-    o+=g('hue',L(XB,Y-66,XB,Y-R0,None,3.8)+L(XB,Y+R0,XB,Y+66,None,3.8))+T(XB,12,t('abertura','aperture'),None,12.5)+L(XS,Y-66,XS,Y+66,None,3)+T(XS,12,t('pantalla','screen'),None,12.5)
-    # la luz se abre hasta la primera zona oscura, que en la pantalla está a W0 del centro
-    W0=48*.61/1.33;sl=(W0-R0)/(XS-XB);xc=XB-R0/sl;d=''
-    for k in range(1,9):
-        x=XB+LO*k;w=R0+sl*(x-XB);d+='M%s %sA%s %s 0 0 1 %s %s'%(f(x),f(Y-w),f(math.hypot(x-xc,w)),f(math.hypot(x-xc,w)),f(x),f(Y+w))
-    o+=pa('arc',d,LU,1.5,' opacity=".75"')+pa('con','M%s %sL%s %sM%s %sL%s %s'%(XB,Y-R0,XS-2,f(Y-W0),XB,Y+R0,XS-2,f(Y+W0)),LU,1.2,' opacity=".8"','4 4')
-    o+=g('c2',F(XB-9,Y-R0-12,XB-9,Y-R0,NA,1.5,7))+g('c3',F(XB-9,Y+R0+12,XB-9,Y+R0,NA,1.5,7))+T(XB-15,Y+44,'2_R_',NA,12.5)+K(XB,170,XS,170,'_a_',NA,0,-6)
-    s='';n=60
+    t=lambda a,b:b if en else a;o='';XB,XS,XC=XB2,XS2,XC2;R=20;y=alt(.5,R)
+    o+=T(3,Y-12,t('láser','laser'),None,12.5,'start')+F(3,Y,27,Y,LU,2.4,8)+g('fre',''.join(L(38+LO*i,Y-44,38+LO*i,Y+44,LU,1.5,None,.6) for i in range(2)))
+    o+=g('hue',L(XB,Y-66,XB,Y-R-1.9,None,3.8)+L(XB,Y+R+1.9,XB,Y+66,None,3.8))+T(XB,12,t('abertura','aperture'),None,12.5)+L(XS,Y-66,XS,Y+66,None,3)+T(XS,12,t('pantalla','screen'),None,12.5)
+    # las ondas de las dos mitades, hasta un punto de la pantalla; en el otro color, lo que un camino tiene de más
+    r2=math.hypot(XS-XB,y+R/2);n1=math.hypot(XS-XB,y-R/2)/LO;n2=n1+.5;q=.5/n2;yP=Y-y;x=lambda w:XB+(XS-XB)*w;yy=lambda w:Y+R/2+(yP-Y-R/2)*w
+    o+=g('ray',''.join(L(XB,Y+R*(i-2.5)/3,XS,yP,LU,1,None,.28) for i in range(6)))+pa('on1',onda(XB,Y-R/2,XS,yP,n1,3.4),LU,1.7)+pa('on2',onda(XB,Y+R/2,XS,yP,n2,3.4,0,q,1),LU,1.7)+pa('per','M%s %sL%s %s'%(XB,f(Y-R/2),f(x(q)),f(yy(q))),NA,1.2,'','3 3')+pa('mas',onda(XB,Y+R/2,XS,yP,n2,3.4,0,0,q),NA,2.8)
+    o+=g('mar',T(0,0,'_λ_/2',NA,13,'start'),TR(XB+7,Y+R+15))+g('cd',L(XS+4,Y,XC,Y,GR,1,'2 4'))
+    o+=T(XB-10,Y+61,'2_R_',NA,12.5,'end')+g('c2',F(XB-10,Y-42,XB-10,Y-30,NA,1.5,7),TR(0,10))+g('c3',F(XB-10,Y+42,XB-10,Y+30,NA,1.5,7),TR(0,-10))+K(XB,172,XS,172,'_a_',NA,0,-6)
+    # la pantalla, de frente, a la misma escala; en ella, el mismo punto
+    s='';n=80
     for i in range(n+1):
-        u=UM*i/n;I=min(1,airy(u)*1.0)**.42;I=I if u<UM*.97 else 0;s+='<stop offset="%s" stop-color="%s" stop-opacity="%s"/>'%(f(100*i/n)+'%',RJ,f(round(I,2)) if I>=.03 else 0)
-    o+='<defs><radialGradient id="idg2" class="air" gradientUnits="userSpaceOnUse" cx="%s" cy="%s" r="%s">%s</radialGradient></defs>'%(XC,Y,48*UM/1.33,s)+B(XC-56,Y-56,112,112,'#1a1213',3)+'<rect x="%s" y="%s" width="112" height="112" rx="3" fill="url(#idg2)"/>'%(XC-56,Y-56)
-    q=48*.82/1.33;o+=g('cr',L(XC,Y,XC+q-4,Y,'#ffd9c8',1.5)+V(XC+q,Y,0,'#ffd9c8',7)+Bc(XC,Y,1.8,'#ffd9c8')+T(XC+q/2+1,Y-6,'_r_~{n}','#ffd9c8',12.5),'')
-    o+=T(XC,Y+72,t('lo que se ve','what is seen'),None,12.5)
-    s=svg(344,176,o,t('Un láser atraviesa una abertura circular de radio R. La luz se abre, y en la pantalla, a una distancia a, se ve un disco brillante rodeado de anillos.','A laser goes through a circular aperture of radius R. The light spreads, and on the screen, at a distance a, a bright disc surrounded by rings is seen.'))
-    return cierra(s,'idp2',[t('En los anillos oscuros se anulan las ondas que llegan de los distintos puntos de la abertura.','In the dark rings, the waves that arrive from the different points of the aperture cancel out.'),
-     t('Con una abertura más pequeña, la luz se abre más y los anillos son más grandes.','With a smaller aperture, the light spreads more and the rings are larger.'),
-     t('Con una abertura más grande, la luz casi no se abre y los anillos son más pequeños.','With a larger aperture, the light hardly spreads and the rings are smaller.')],0)
+        u=UM*i/n;I=min(1,airy(u)*1.0)**.31;I=I if u<UM*.97 else 0;s+='<stop offset="%s" stop-color="%s" stop-opacity="%s"/>'%(f(100*i/n)+'%',RJ,f(round(I,2)) if I>=.03 else 0)
+    o+='<defs><radialGradient id="idg2" class="air" gradientUnits="userSpaceOnUse" cx="%s" cy="%s" r="%s">%s</radialGradient></defs>'%(XC,Y,f(y*UM/.61),s)+B(XC-56,Y-56,112,112,'#1a1213',3)+'<rect x="%s" y="%s" width="112" height="112" rx="3" fill="url(#idg2)"/>'%(XC-56,Y-56)
+    o+=PA('vu','M%s %sA%s %s 0 1 1 %s %s'%(XC,f(yP),f(y),f(y),f(XC-.01),f(yP)),'#ffd9c8',1.3,'3 3')+PA('hz','M%s %sH%s'%(XS+6,f(yP),XC-7),GR,1,'2 4')
+    o+=g('cr','<path class="crl" d="M%s %sH%s" fill="none" stroke="#ffd9c8" stroke-width="1.5"/>'%(XC,Y,f(XC+y-5))+g('crp',V(0,0,0,'#ffd9c8',7),TR(XC+y,Y))+Bc(XC,Y,1.8,'#ffd9c8')+g('crt',T(0,0,'_r_~{n}','#ffd9c8',12.5),TR(XC+y/2+1,Y-6)))
+    pto=lambda k,X,Y_:g(k,Bc(0,0,5,'#1a1213')+'<circle class="pun" r="5" fill="%s" fill-opacity="0" stroke="currentColor" stroke-width="1.6"/>'%RJ,TR(X,Y_))
+    o+=pto('pu',XS,yP)+pto('pf',XC,yP).replace('stroke="currentColor"','stroke="#fff"')
+    o+=T(XC,Y+72,t('la pantalla, de frente','the screen, from the front'),None,12.5)
+    s=svg(344,178,o,t('Un láser atraviesa una abertura circular de radio R. A cada punto de la pantalla, a una distancia a, llegan las ondas de todos los puntos de la abertura. En el centro llegan en fase y hay un disco brillante. A cierta distancia, las de una mitad se anulan con las de la otra, en todas las direcciones, y se ve un anillo oscuro.','A laser goes through a circular aperture of radius R. The waves of all the points of the aperture reach each point of the screen, at a distance a. At the centre they arrive in phase and there is a bright disc. At a certain distance, those of one half cancel out those of the other, in every direction, and a dark ring is seen.'))
+    return cierra(s,'idp2',[t('En el centro, las ondas de toda la abertura llegan en fase. Se ve un disco brillante.','At the centre, the waves of the whole aperture arrive in phase. A bright disc is seen.'),
+     t('Más lejos, las de una mitad de la abertura llegan en oposición con las de la otra y se anulan.','Farther out, those of one half of the aperture arrive in opposition with those of the other and cancel out.'),
+     t('Como la abertura es redonda, pasa lo mismo en todas las direcciones. Es un anillo oscuro.','As the aperture is round, the same happens in every direction. It is a dark ring.'),
+     t('Aún más lejos se anulan solo en parte. Es un anillo brillante, más débil que el disco.','Farther still they only cancel out in part. It is a bright ring, fainter than the disc.'),
+     t('Con una abertura más pequeña se anulan más lejos del centro, y los anillos son más grandes.','With a smaller aperture they cancel out farther from the centre, and the rings are larger.')],4)
 # ---------- red. IDC: centro, placa, separación de las líneas, longitud de onda; y, a la derecha, el montaje: placa, pantalla y separación de los máximos
 YR3,XR,DR,LR,LL,XM,XP,DP=100,80,34,11,92,210,294,37
 def p3(en):
@@ -91,10 +100,10 @@ EXP=[('pp pp1','p1',['Un láser ilumina dos rendijas muy próximas, separadas un
   'Las ondas llegan en fase donde los dos caminos se diferencian en un número entero de longitudes de onda. De la distancia de cada máximo al central, <i>d<sub>n</sub></i>, que se mide en la pantalla, se obtiene la longitud de onda del láser, que es menor que una milésima de milímetro.'],
   ['A laser lights two very close slits, a distance <i>g</i> apart. On going through each slit the light spreads, that is, it is diffracted, and the waves that come out of the two overlap on the screen. Where they arrive in phase they reinforce each other and there is a maximum of light. Where they arrive in opposition they cancel out and it stays dark. That is interference.',
   'The waves arrive in phase where the two paths differ by a whole number of wavelengths. The distance from each maximum to the central one, <i>d<sub>n</sub></i>, which is measured on the screen, gives the wavelength of the laser, which is smaller than a thousandth of a millimetre.']),
- ('pp pp2','p2',['Un láser atraviesa una abertura circular de unas décimas de milímetro. La luz no sigue recta, sino que se abre, es decir, se difracta. Según el principio de Huygens, cada punto de la abertura emite una onda, y en la pantalla se superponen todas. En el centro llegan en fase y hay un disco muy brillante. A su alrededor se alternan anillos oscuros, donde las ondas se anulan entre sí, y anillos brillantes cada vez más débiles.',
-  'Cuanto menor es la abertura, más se abre la luz y más grande es la figura. Por eso, del radio de un anillo, <i>r<sub>n</sub></i>, y de la distancia a la pantalla, <i>a</i>, se obtiene el radio de la abertura, <i>R</i>.'],
-  ['A laser goes through a circular aperture a few tenths of a millimetre wide. The light does not continue straight, but spreads, that is, it is diffracted. According to Huygens’ principle, each point of the aperture emits a wave, and all of them overlap on the screen. At the centre they arrive in phase and there is a very bright disc. Around it, dark rings, where the waves cancel each other out, alternate with fainter and fainter bright rings.',
-  'The smaller the aperture, the more the light spreads and the larger the pattern. That is why the radius of a ring, <i>r<sub>n</sub></i>, and the distance to the screen, <i>a</i>, give the radius of the aperture, <i>R</i>.']),
+ ('pp pp2','p2',['Un láser atraviesa una abertura circular de unas décimas de milímetro. La luz se abre al pasar, es decir, se difracta, porque cada punto de la abertura emite una onda (principio de Huygens), y en la pantalla se superponen todas. En el centro llegan en fase y se refuerzan, y se ve un disco muy brillante. A cierta distancia del centro, las ondas de una mitad de la abertura llegan en oposición con las de la otra mitad y se anulan. Como la abertura es redonda, ocurre lo mismo en todas las direcciones, y se ve un anillo oscuro. Más lejos se anulan solo en parte, y se ve un anillo brillante.',
+  'Cuanto menor es la abertura, más lejos del centro se anulan las ondas y más grandes son los anillos. Por eso, del radio de un anillo, <i>r<sub>n</sub></i>, y de la distancia a la pantalla, <i>a</i>, se obtiene el radio de la abertura, <i>R</i>.'],
+  ['A laser goes through a circular aperture a few tenths of a millimetre wide. The light spreads on going through it, that is, it is diffracted, because each point of the aperture emits a wave (Huygens’ principle), and all of them overlap on the screen. At the centre they arrive in phase and reinforce each other, and a very bright disc is seen. At a certain distance from the centre, the waves of one half of the aperture arrive in opposition with those of the other half and cancel out. As the aperture is round, the same happens in every direction, and a dark ring is seen. Farther out they only cancel out in part, and a bright ring is seen.',
+  'The smaller the aperture, the farther from the centre the waves cancel out and the larger the rings are. That is why the radius of a ring, <i>r<sub>n</sub></i>, and the distance to the screen, <i>a</i>, give the radius of the aperture, <i>R</i>.']),
  ('pp pp3','p3',['Una red de difracción es una placa con muchas líneas paralelas, separadas una distancia <i>d</i>. La luz del láser pasa por los huecos que hay entre ellas, y de cada hueco sale una onda. En casi todas las direcciones, las ondas de unos huecos se anulan con las de otros. Solo se refuerzan todas a la vez donde cada onda recorre un número entero de longitudes de onda más que la del hueco de al lado. Por eso se ven unos pocos puntos estrechos y muy separados, los máximos.',
   'Cuanto más juntas están las líneas de la red, más separados están los máximos. De la distancia de cada máximo al central, <i>r<sub>n</sub></i>, se obtiene la separación entre las líneas, <i>d</i>.'],
   ['A diffraction grating is a plate with many parallel lines, a distance <i>d</i> apart. The light of the laser goes through the gaps between them, and a wave comes out of each gap. In almost every direction, the waves of some gaps cancel out those of others. They only all reinforce each other at once where each wave travels a whole number of wavelengths more than that of the next gap. That is why a few narrow and widely separated points are seen, the maxima.',

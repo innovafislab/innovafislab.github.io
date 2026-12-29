@@ -9,13 +9,20 @@ DIBG('.idp1',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','pu
   E.pu.setAttribute('transform',`translate(${G.s} ${DF(y)})`);E.pun.setAttribute('fill-opacity',(Math.cos(Math.PI*m)**2).toFixed(2));
   ata(E.cd,{opacity:k>1?z:0});E.cdl.setAttribute('d',`M${G.s+48} ${G.y-5}V${DF(Math.min(G.y-5,y+5))}`);E.cdp.setAttribute('transform',`translate(${G.s+48} ${DF(y)})`);E.cdt.setAttribute('transform',`translate(${G.s+54} ${DF((G.y+y)/2)})`);E.cdt.children[0].style.visibility=k<3?'visible':'hidden';E.cdt.children[1].style.visibility=k===3?'visible':'hidden';
   [...E.fre.children].forEach((e,i)=>e.setAttribute('transform',`translate(${DF(G.l*(h%1)-4)} 0)`))}}});
-// Abertura: cambia de tamaño, y con ella lo que se abre la luz y la figura. R: los radios de los tres casos; w: dónde queda la primera zona oscura con el primero
-const A={y:90,b:92,s:206,c:286,l:12.7,R:[6,4,9],w:48*.61/1.33,q:48*.82/1.33,g:48*2.15/1.33};
-DIBG('.idp2',(s,P)=>{const E={};for(const k of['arc','con','hue','c2','c3','air','cr','fre'])E[k]=P.e(k);let h=0;
- return {T:[4.6,4.6,4.6],ini:[0,1.6],pinta(k,q,dt){h+=dt*.8;const R0=A.R[(k+2)%3],R=!dt&&!k?A.R[0]:R0+(A.R[k]-R0)*DSU(q/1.5),e=A.R[0]/R,w=A.w*e,sl=(w-R)/(A.s-A.b),xc=A.b-R/sl;let d='';
-  for(let i=0;i<9;i++){const x=A.b+A.l*(i+h%1);if(x>A.s-2)break;const y=R+sl*(x-A.b),r=DF(Math.hypot(x-xc,y));if(x-A.b>3)d+=`M${DF(x)} ${DF(A.y-y)}A${r} ${r} 0 0 1 ${DF(x)} ${DF(A.y+y)}`}
-  E.arc.setAttribute('d',d);E.con.setAttribute('d',`M${A.b} ${DF(A.y-R)}L${A.s-2} ${DF(A.y-w)}M${A.b} ${DF(A.y+R)}L${A.s-2} ${DF(A.y+w)}`);E.hue.children[0].setAttribute('d',`M${A.b} ${A.y-66}L${A.b} ${DF(A.y-R-1.9)}`);E.hue.children[1].setAttribute('d',`M${A.b} ${DF(A.y+R+1.9)}L${A.b} ${A.y+66}`);
-  E.c2.setAttribute('transform',`translate(0 ${DF(A.R[0]-R)})`);E.c3.setAttribute('transform',`translate(0 ${DF(R-A.R[0])})`);E.air.setAttribute('r',DF(A.g*e));const c=E.cr.children,z=A.q*e;c[0].setAttribute('d',`M${A.c} ${A.y}H${DF(A.c+z-4)}`);c[1].setAttribute('transform',`translate(${DF(z-A.q)} 0)`);c[3].setAttribute('transform',`translate(${DF((z-A.q)/2)} 0)`);
+// Abertura: las ondas del centro de cada mitad, hasta un punto de la pantalla a una altura y del centro. Ese punto pasa del centro al primer anillo oscuro, donde se anulan, da la vuelta, sigue hasta el anillo brillante y vuelve al oscuro con una abertura más pequeña. f: lo que lleva de vuelta; la figura de la derecha está a la misma escala
+const A={y:90,b:84,s:198,c:284,l:12.7,R:[30,30,30,30,20]},alt=(m,R)=>{const h=m*A.l/2;return h*Math.sqrt(1+(A.s-A.b)**2/(R*R/4-h*h))};
+DIBG('.idp2',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','ray','hue','c2','c3','air','cr','crl','crp','crt','pu','pf','vu','hz','fre'])E[k]=P.e(k);let h=0;const BR=1.34;
+ return {T:[4.4,4.8,4.6,5.6,5.4],ini:[0,0],pinta(k,q,dt){h+=dt*.8;const z=DSU((q-.3)/1.2),v=k===0&&dt?DSU(q/1.1):1,R=k===4?DMZ(30,20,z):k===0?DMZ(20,30,v):30,y1=alt(.5,R),y=k===0?y1*(1-v):k===1?y1*z:k===2?y1:k===3?DMZ(1,BR,z)*y1:DMZ(BR,1,z)*y1;
+  // los dos caminos y lo que uno tiene de más
+  const p=A.y-y,r1=Math.hypot(A.s-A.b,y-R/2),r2=Math.hypot(A.s-A.b,y+R/2),n=r1/A.l,m=(r2-r1)/A.l,n2=n+m,j=m/n2,X=A.b+(A.s-A.b)*j,Y=A.y+R/2+(p-A.y-R/2)*j,hay=m>.04;
+  E.on1.setAttribute('d',DONDA(A.b,A.y-R/2,A.s,p,n,3.4,h));E.on2.setAttribute('d',DONDA(A.b,A.y+R/2,A.s,p,n2,3.4,h,j,1));ata(E.mas,{d:hay?DONDA(A.b,A.y+R/2,A.s,p,n2,3.4,h,0,j):'',opacity:hay?1:0});ata(E.per,{d:`M${A.b} ${DF(A.y-R/2)}L${DF(X)} ${DF(Y)}`,opacity:hay?1:0});
+  const o=k===1||k===4?DTR(q,1.4,1.7):k===2?1:k===3?1-DTR(q,.2,.5):0;ata(E.mar,{opacity:o,transform:`translate(${A.b+7} ${DF(A.y+R+(R<25?15:13))})`});[...E.ray.children].forEach((e,i)=>e.setAttribute('d',`M${A.b} ${DF(A.y+R*(i-2.5)/3)}L${A.s} ${DF(p)}`));
+  E.hue.children[0].setAttribute('d',`M${A.b} ${A.y-66}L${A.b} ${DF(A.y-R-1.9)}`);E.hue.children[1].setAttribute('d',`M${A.b} ${DF(A.y+R+1.9)}L${A.b} ${A.y+66}`);E.c2.setAttribute('transform',`translate(0 ${DF(30-R)})`);E.c3.setAttribute('transform',`translate(0 ${DF(R-30)})`);
+  // la figura, y el punto que da la vuelta
+  E.air.setAttribute('r',DF(y1*2.15/.61));const f=k===2?DSU((q-.4)/3.2):k===3?DSU((q-1.6)/3):0,a=2*Math.PI*f,I=Math.max(Math.cos(Math.PI*m)**2,m>.55?.42*DTR(m,.55,.66):0);ata(E.pu,{transform:`translate(${A.s} ${DF(p)})`});ata(E.pf,{transform:`translate(${DF(A.c+y*Math.sin(a))} ${DF(A.y-y*Math.cos(a))})`});for(const e of[E.pu,E.pf])e.children[1].setAttribute('fill-opacity',I.toFixed(2));
+  // la vuelta que lleva dada; con la abertura pequeña queda dibujada, con el radio del anillo
+  const w=k===4?1:f,zz=k===3?DSU((q-.1)/.5):0;E.vu.setAttribute('d',w<.01||y<2?'':w>.995?`M${A.c} ${DF(A.y-y)}A${DF(y)} ${DF(y)} 0 1 1 ${A.c-.01} ${DF(A.y-y)}`:`M${A.c} ${DF(A.y-y)}A${DF(y)} ${DF(y)} 0 ${w>.5?1:0} 1 ${DF(A.c+y*Math.sin(a))} ${DF(A.y-y*Math.cos(a))}`);
+  ata(E.hz,{d:`M${A.s+6} ${DF(p)}H${A.c-7}`,opacity:f>.02&&f<.98?0:.9});const cz=k===4?DTR(q,1.6,2):0;ata(E.cr,{opacity:cz});E.crl.setAttribute('d',`M${A.c} ${A.y}H${DF(A.c+y-5)}`);E.crp.setAttribute('transform',`translate(${DF(A.c+y)} ${A.y})`);E.crt.setAttribute('transform',`translate(${DF(A.c+y/2+1)} ${A.y-6})`);
   [...E.fre.children].forEach(e=>e.setAttribute('transform',`translate(${DF(A.l*(h%1)-4)} 0)`))}}});
 // Red: la onda de cada hueco en una misma dirección, que va del máximo central a una dirección intermedia y a los dos primeros máximos. m: lo que cada onda recorre de más que la de al lado, en longitudes de onda
 const N={y:100,b:80,d:34,l:11,L:92,m:210,p:294,D:37,M:[0,.5,1,2]};
