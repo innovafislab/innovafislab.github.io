@@ -23,7 +23,7 @@ def pre(en):
     o+=ME(Xp-34,Xp+34,160)+L(Xp,Y+17,Xp,160,None,2.6)+D('M%s %sL%s %sL%s %sZ'%(f(Xp),f(Y+2),f(Xp-8),f(Y+18),f(Xp+8),f(Y+18)),None,1.6)
     o+=PA('ej','M26 88L206 58',None,2.6)+PA('ds','M37 86m-9 -34a9 34 0 1 0 .1 0Z',None,2,None,'','rgba(85,131,196,.18)')+Bc(0,0,3.4,AZ).replace('<circle','<circle class="mk"')+PA('co','',GR,1,None,'opacity=".9"',GR)
     o+=FL('ml',60,84,100,76,VE,2.8,10)+GC('tl',T(0,0,'_L_',VE,15),TR(74,72))+GC('mp',L(0,0,0,24,None,1.4)+B(-10,24,20,18,NA,2)+T(0,37,'_m_','#fff',13),TR(200,60))
-    o+=CO('cr',112,56,200,42)+GC('tr',T(0,0,'_r_*',NA,14),TR(156,42))+GC('td',T(0,0,t('disco','disc'),None,12.5),TR(34,136))+GC('tv',T(Xp+7,Y+36,t('pivote','pivot'),None,12.5,'start'))
+    o+=CO('cr',112,56,200,42)+GC('tr',T(0,0,'_r_*',NA,14),TR(156,42))+GC('td',T(0,0,t('disco','disc'),None,12.5),TR(34,136))+GC('tv',T(Xp+7,Y+36,t('pivote','pivot'),None,12.5,'start'))+GC('tk',T(0,0,t('contrapeso','counterweight'),None,12.5),TR(166,62))
     o+=GC('pc',PA('ap','',NA,2)+T(Xp+44,Y+62,'_ω_~{P}',NA,14,'start'))
     # desde arriba: el momento del peso, perpendicular a L, lo hace girar
     x,y=284,84;o+=C(x,y,46,GR,1,'none','3 4')+Bc(x,y,2.8,'currentColor')+FL('l0',x,y,x+46,y,VE,1.6,8,'opacity=".4"')+FL('l1',x,y,x+44,y-13,VE,2.8,10)+GC('t1',T(0,5,'_L_',VE,15),TR(x+16,y+14))+FL('mo',x+44,y-13,x+36,y-40,RO,2.4,8)+GC('tm',T(0,0,t('momento','torque'),RO,12.5,'end').replace('<text ','<text style="paint-order:stroke;stroke:var(--bg,#fff);stroke-width:4px" '),TR(x+46,y-52))
