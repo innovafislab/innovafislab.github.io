@@ -139,7 +139,7 @@ const XBO=[AX+.0520,AX+.1395],YBO=AY+.0264; // bocas: posición; altura de la qu
 
 /* ================= mechero de alcohol, dentro de su chimenea ================= */
 // Va en su propio grupo, porque se pesa y se enciende fuera del motor. Origen: el eje del mechero, a la altura de la mesa cuando está en su hueco de la placa. XBQ: dónde queda ese eje, en la placa; YBQ, YME: altura en la que se apoya y de la que sale la llama; YPB: lo que hay que restar a la altura de una superficie para posarlo en ella
-const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290,YPB=YU+.0001,GBQ=new THREE.Group(),GCH=new THREE.Group(),MEC=new Body(GBQ);SC.add(GBQ);GBQ.add(GCH); // GCH: la chimenea, que se levanta para encenderlo
+const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290,YPB=YU+.0001,GBQ=new THREE.Group(),GCH=new THREE.Group(),GRU=new THREE.Group(),MEC=new Body(GBQ);SC.add(GBQ);GBQ.add(GCH,GRU);GRU.position.y=YBQ+.0118;const RUE=new Body(GRU); // GCH: la chimenea, que se levanta para encenderlo
 acaMec();{const B=MEC,m=MX(0,0,0);B.push(m);
  B.add(lathe([[0,YU+.0001],[.0286,YU+.0001],[.0290,YU+.0006],[.0290,HB+.0084],[.0310,HB+.0086],[.0322,HB+.0092],[.0322,HB+.0104],[.0312,HB+.0109],[.0268,HB+.0109],[.0262,HB+.0092],[0,HB+.0092]],.0005,48,{cell:.006,fs:1}),BR.ple).add(ring(.0291,.0327,HB+.0083,HB+.0090,.0003,56),M.gom);
  B.push(MX(0,YBQ,0));B.add(lathe([[0,.0002],[.0156,.0002],[.0162,.0008],[.0156,.0018],[.0136,.0024],[.0124,.0034],[.0126,.0052],[.0131,.0078],[.0131,.0096],[.0120,.0106],[.0120,.0124],[.0131,.0134],[.0132,.0168],[.0128,.0186],[.0112,.0197],[0,.0197]],.0009,48,{cell:.0024,fs:2}),BR.crq);
@@ -153,8 +153,8 @@ acaMec();{const B=MEC,m=MX(0,0,0);B.push(m);
   for(let i=0;i<=nx;i++){const x=-.0055+.0110*i/nx,e=Math.min(1,Math.min(i,nx-i)/2.2),tr=1+.10*Math.sin(i*2.9);for(const [a,b] of S){const z=a*.0016*tr*(.55+.45*e),t=b?b:hh(x,z)-(a*a>.99?.0009:0)-(1-e)*.0012+(rnd()-.5)*.00060;P.push(x+(rnd()-.5)*.00022,t,z+(rnd()-.5)*.00022);U.push(i/nx,a)}}
   strip(nx,S.length,I);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();L.push(geo(P,[...g.attributes.normal.array],I,U));
   for(let i=0;i<34;i++){const x=(rnd()-.5)*.0104,z=(rnd()-.5)*.0028,l=.0005+.0007*rnd(),g=.00018+.00020*rnd(),k=new THREE.CylinderGeometry(g*.3,g,l,4,1,true).translate(0,l/2,0).applyMatrix4(MX(x,hh(x,z)-.0005,z,(rnd()-.5)*1.5,0,(rnd()-.5)*1.7));L.push(k)}B.add(juntaG(L),BR.mec)}
- // ruedecilla que sube y baja la mecha
- B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),BR.lat,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0385],[.0066,.0385],[.0070,.0388],[.0074,.0388],[.0080,.0392],[.0080,.0407],[.0074,.0411],[.0070,.0411],[.0066,.0408],[0,.0408]],.0002,176,{mod:KN(44,.055),r0:.0078,cell:.0024}),BR.tue,mul(MX(0,.0118,0),AXX));
+ // ruedecilla que sube y baja la mecha: va aparte, porque la gira la mano (mano.js)
+ RUE.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),BR.lat,AXX).add(lathe([[0,.0385],[.0066,.0385],[.0070,.0388],[.0074,.0388],[.0080,.0392],[.0080,.0407],[.0074,.0411],[.0070,.0411],[.0066,.0408],[0,.0408]],.0002,176,{mod:KN(44,.055),r0:.0078,cell:.0024}),BR.tue,AXX).done();
  B.pop();B.pop();B.done()}
 const CHI=[]; // las mallas de la chimenea
 {// chimenea: tubo de vidrio cortado en bisel, con una muesca para el eje de la ruedecilla y otra para que entre el aire
@@ -239,8 +239,8 @@ const OS=osciDig({k:'osc',trazo:(x,w,h,s)=>xyPinta(x,w,h,s),mas(B,O){B.push(O.F0
 
 /* ================= dos disposiciones y sus cables ================= */
 // S: apaisado; T: vertical, para el móvil. e, motor; v, medidor; o, osciloscopio: [x, z, giro]. Cada aparato, en su sitio, sin que ninguno tape a otro: el medidor, a la izquierda; el motor, en medio y delante; el osciloscopio, a la derecha
-// b, la balanza; c, el cronómetro; l, el encendedor, y lo que se abre hacia la derecha en su camino; q, el sitio donde se enciende el mechero [x, z]: todo, fuera de por donde pasa el brazo que pone el medidor de par (mano.js)
-const LAY={S:{e:[.0300,.1650,0],v:[-.3120,-.0550,.36],o:[.3190,-.0560,-.36],b:[.3300,.2350,-.12],c:[-.1860,.1130,.10],l:[.2660,.0670,1.36,.055],q:[.2160,.1470]},T:{e:[.0150,.2600,0],v:[-.1830,-.1500,.32],o:[.1390,-.1390,-.24],b:[.2060,.3600,-.08],c:[-.2050,.2500,.08],l:[.2480,.1500,1.36,.035],q:[.2010,.2420]}},CAB={};
+// b, la balanza; c, el cronómetro; l, el encendedor (dónde está su base y cuánto se gira); q, el sitio donde se enciende el mechero [x, z], y h, donde se deja la chimenea mientras tanto: todo, fuera de por donde pasa el brazo que pone el medidor de par (mano.js)
+const LAY={S:{e:[.0300,.1650,0],v:[-.3120,-.0550,.36],o:[.3190,-.0560,-.36],b:[.3300,.2350,-.12],c:[-.1860,.1130,.10],l:[.3960,.0830,-1.536],q:[.2160,.1470],h:[.2960,.0420]},T:{e:[.0150,.2600,0],v:[-.1830,-.1500,.32],o:[.1390,-.1390,-.24],b:[.2060,.3600,-.08],c:[-.2050,.2500,.08],l:[.2700,.0720,-1.396],q:[.2010,.2420],h:[.1600,.0150]}},CAB={};
 const MLA=q=>MX(q[0],0,q[1],0,q[2]);
 for(const k of['S','T']){const L=LAY[k],B=new Body(SC),S=k==='S',mE=MLA(L.e),mV=MLA(L.v),mO=MLA(L.o),E=(x,y,z)=>V3(x,y,z).applyMatrix4(mE),A3=p=>[p.x,p.y,p.z],r=.0024,rt=.0021,
   sal=(M_,m,l=0)=>{const q=mul(M_,m);return {p:V3(0,0,l).applyMatrix4(q),d:V3(0,0,1).transformDirection(q)}},VV=(u,l)=>sal(mV,MX(pX(u),pY(.9225),-.0022),l),OO=i=>sal(mO,mul(OS.F0,MX(DO.ch[i][0]/1000,DO.ch[i][1]/1000,-.0062)),.0390);

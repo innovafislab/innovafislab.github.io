@@ -1,0 +1,21 @@
+LA MANO QUE MANEJA EL MECHERO Y EL VOLANTE DEL MOTOR DE STIRLING
+
+Qué es. En app-tfe-motor-stirling.html, la mano hace los pasos de los botones: lleva el mechero a la balanza («Pesar»), lo enciende («Encender»: quita la chimenea, que está fría, prende la mecha con el encendedor, vuelve a poner la chimenea y mete el mechero en su hueco), da el impulso al volante («Impulsar»), baja la mecha con su ruedecilla («Apagar») y lo lleva otra vez a la balanza. El profesor: «que cogen el mechero por la parte de abajo plateada, no por el cristal ese cortado en oblicuo, porque ese cristal va a estar caliente».
+
+En la página: common/tfe_mano.js (la mano, objeto MBA; MBA.fija(x, q, o) la pone en cualquier postura) y tfe-stirling/mano.js (AGM, cómo coge cada cosa, y MEH, los trabajos). A diferencia del medidor de par, no hay fotogramas guardados: el camino se calcula al vuelo, porque los sitios cambian con la pantalla (LAY, en a.js). La piel es la de la fuente de Stefan-Boltzmann de Cuántica (piel_c.webp y piel_n.webp), la que más le gusta. Es la misma malla que ../stirling.
+
+Los ejes, en mm: x, derecha; y, arriba; z, hacia nosotros. En los del mechero, y=0 es su base (en la página, GBQ, 17,1 mm más abajo).
+
+De dónde salen las posturas (python3 en esta carpeta; hacen falta numpy, scipy, embreex y PIL):
+1. mano.py            la mano de img/mano/stirling.bin, movida igual que en la página
+2. coge.py            ajusta y ajusta2: buscan la postura en la que las yemas tocan donde deben, el resto no se mete en nada y la muñeca va cómoda para un brazo que llega de donde se diga
+3. g_base.py, bas2.py, g_chi.py, g_rue.py, g_lig.py, g_vol.py   cada cosa: la base, la chimenea, la ruedecilla, el encendedor y el volante. lig5.py, desde dónde se prende para que se vea la llama
+4. abre.py, abre2.py  las mismas, con los dedos abiertos  →  agarres.pkl y vol.pkl
+5. saca_ag.py         escribe AGM, para pegarlo en mano.js
+6. sit1.py            dónde se dejan el encendedor y la chimenea sin que la mano toque nada (LAY: l y h)
+
+Comprobarlo, si se cambia algo:
+  node exp.js 1280 590 S1.json página 1     las mallas del montaje (S1, apaisado; T1, móvil alto, 390 780; con 2, la parte 2)
+  SOLO=1 REC=1 node acc.js salida 1280 590 página enc "[14]"     graba un trabajo (pe0, enc, enc1, imp, apa, pes); sin SOLO ni REC, lo fotografía
+  python3 choque.py salida.json S1.json     dice cuándo y dónde se mete la mano, la manga o lo que lleva en algo. De 1 a 3 mm, donde agarra, es lo que se aplasta la yema. «mano en motor −12» es un aviso falso (la placa es de chapa); para eso, plac.py
+  python3 mira.py salida.json S1.json foto.png 1.5,3     un instante, desde cuatro lados

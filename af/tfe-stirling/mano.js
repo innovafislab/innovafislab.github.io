@@ -22,7 +22,7 @@ const PUESTO=()=>D.mo>=TMO.g,fSue=()=>sst(TMO.g,TMO.g+.22,D.mo);
 const seVeMano=mo=>{camSet();CAM.updateMatrixWorld();const L=MBA.bolas(),e=CAM.projectionMatrix.elements,v=_mp,ve=(x,y,z,r)=>{v.set(x,y,z).applyMatrix4(GM.matrixWorld).applyMatrix4(CAM.matrixWorldInverse);const d=-v.z;if(d<=r)return d>-r;return Math.abs(e[0]*v.x-e[8]*d)<d+1.06*r*e[0]&&Math.abs(e[5]*v.y-e[9]*d)<d+1.06*r*e[5]};if(!CAM.isPerspectiveCamera||e[15])return true;
  for(const b of L)if(ve(b.c.x,b.c.y,b.c.z,b.r))return true;const c=mo<TMO.b?V3(PAX-.040,HB+.080,PAZ).applyMatrix4(GSO.matrix.compose(GSO.position,GSO.quaternion,GSO.scale)):mo>TMO.e&&mo<TMO.g?GFR.position.clone():null;return !!c&&ve(c.x,c.y,c.z,mo<TMO.b?.112:.100)};
 // botón para no esperar: solo está mientras la mano trabaja
-let SKB=null;const saltaUi=(v,esp)=>{if(!SKB){if(!v)return;const b=SKB=document.createElement('button');b.id='skpBtn';b.type='button';b.className='fbtn';b.innerHTML='Saltar<svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><path d="M1 1 L6 5 L1 9 Z M6.500 1 L11.500 5 L6.500 9 Z" fill="currentColor"/></svg>';b.title='Terminar el cambio sin esperar a la mano';b.hidden=true;b.onclick=()=>{monta();invalidate()};box.appendChild(b)}if(SKB.hidden===v){SKB.hidden=!v;if(v)ponSaltar()}SKB.classList.toggle('esp',!!esp)},
+let SKB=null;const saltaUi=(v,esp)=>{if(!SKB){if(!v)return;const b=SKB=document.createElement('button');b.id='skpBtn';b.type='button';b.className='fbtn';b.innerHTML='Saltar<svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><path d="M1 1 L6 5 L1 9 Z M6.500 1 L11.500 5 L6.500 9 Z" fill="currentColor"/></svg>';b.title='Terminar sin esperar a la mano';b.hidden=true;b.onclick=()=>{if(AN&&AN.salta)AN.salta();else monta();invalidate()};box.appendChild(b)}if(SKB.hidden===v){SKB.hidden=!v;if(v)ponSaltar()}SKB.classList.toggle('esp',!!esp)},
  // a continuación del último botón de la fila o, si no cabe, debajo de ella: no mueve ningún otro
  ponSaltar=()=>{const b=SKB,o=box.getBoundingClientRect(),L=[...document.querySelectorAll('.ctls .ctl>*')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);if(!L.length)return;const u=L[L.length-1],m=document.getElementById('mctl'),q=m&&m.getBoundingClientRect(),w=b.offsetWidth,hb=b.offsetHeight,fin=q&&q.width&&q.top<u.bottom&&q.bottom>u.top&&q.left>u.right?q.left:o.right;let x=u.right+7,y=u.top+(u.height-hb)/2;if(x+w>fin-6){x=L[0].left;y=Math.max(...L.map(r=>r.bottom))+7}b.style.left=(x-o.left)+'px';b.style.top=(y-o.top)+'px'};
 addEventListener('resize',()=>{if(SKB&&!SKB.hidden)setTimeout(ponSaltar,60)});
@@ -37,6 +37,75 @@ let QMO=-1,ESPE=0,TSO=0;function mueveMano(dt){const z=S.p===2?TMO.f:0;if(D.mo==
  return true}
 // sin la mano: el montaje, ya como tiene que estar
 function yaMano(){D.mo=S.p===2?TMO.f:0;QMO=D.mo;ESPE=0;ponMano(D.mo);saltaUi(false);mcSync()}
-movil(GSO,GFR,GDS,TNG[0].g,TNG[1].g);
+movil(GSO,GFR,GDS,TNG[0].g,TNG[1].g,GRU);
 // se pide cuando la práctica ya está a la vista y no hay otra cosa que hacer
 {const f=()=>{if(!cv.classList.contains('ya')||document.hidden||window.__draw===false){setTimeout(f,700);return}setTimeout(()=>MBA.carga().then(b=>{if(b)fijaMano()}),500)};setTimeout(f,700)}
+/* ================= la mano que maneja el mechero y el volante ================= */
+// El profesor, 29 dic 2026: «hay que encender el mechero y cuando se le da a impulsar hay que darle un poco al volante con la mano […] para que vean cómo se hace, dónde hay que tocar […] que cogen el mechero por la parte de abajo plateada, no por el cristal ese cortado en oblicuo, porque ese cristal va a estar caliente». La chimenea solo la toca antes de encender, cuando está fría. Sin la mano (si aún no ha llegado), los mismos pasos se hacen solos, como antes (pro.js).
+// AGM: cómo coge cada cosa, en los ejes de la pieza (metros y grados). x y xa: los 21 ángulos de los dedos, con la pieza cogida y abiertos; q, o y oa: giro y sitio de la muñeca; e: hacia dónde va el brazo, de la muñeca al codo. Salen de af/mano-bata/mechero, que busca la postura en la que las yemas tocan donde deben y el resto de la mano no toca nada
+const AGM={bas:{x:[41.6,-11,-6,0,48,26.4,-17.3,1.1,-22,12.7,8,55,0,22.4,-1.3,73.7,6.7,21,-3,71.5,4.1],xa:[33.3,-11,-6,0,44.7,32.2,-20.4,-2,-22,1.2,1.9,77.7,0.2,3.9,0,86.8,3,3.8,0,83.8,2.2],q:[0.7218,-0.3153,0.2299,-0.5716],o:[0.0821,0.0973,0.0798],oa:[0.0845,0.0984,0.0802],e:[0.551,0.421,0.721]},
+ chi:{x:[26.4,-11,23.7,8.1,40.5,16.9,-28.3,1.2,-10.6,34.2,8,20.8,0,40.2,-3,35.8,5,42.2,-7,40.8,7],xa:[19.6,-11,20.8,7.7,37.6,21.3,-30.1,-1.3,-11.6,24.8,7.8,25.2,1.6,30.8,-3,40.2,6.6,32.8,-7,45.2,8.6],q:[0.7431,-0.3731,0.0565,-0.5527],o:[0.0988,0.1378,0.0554],oa:[0.0992,0.1386,0.055],e:[0.623,0.342,0.704]},
+ rue:{x:[55.7,-5.2,9.9,0,48,13.4,-36.2,11.2,-22,50,-2,70,34,51.2,-0.2,72.7,35.2,52.3,-0.4,73.8,36.2],xa:[49.3,-6.8,8.8,0,45.5,16.9,-38,8.9,-22,50,-2,70,34,51.2,-0.2,72.7,35.2,52.3,-0.4,73.8,36.2],q:[0.7204,-0.3785,0.1981,-0.5463],o:[0.1323,0.1021,0.0654],oa:[0.1328,0.1022,0.0653],e:[0.499,0.339,0.798]},
+ lig:{x:[22,-10.8,39.7,0.2,23.3,-10.3,-9.8,-5.2,-21.8,14.8,6.7,71.7,0.2,15.8,0,73.8,1.2,16.8,-0.1,74.8,2.2],xa:[14.9,-10.9,36.6,0.1,17.8,-9.9,-11.1,-6.3,-21.8,5.4,7.9,72,0,6.4,0,74,1,7.4,0,75,2],q:[-0.5284,0.849,0.003,0.002],o:[0.0886,-0.0133,-0.0673],oa:[0.0885,-0.0132,-0.0676],e:[0.877,-0.102,-0.469]},
+ vol:{x:[-16,-11,-2.9,2.5,14,6,-8,12,14,58,-2,74,38,59,0,76,39,60,0,77,40],q:[-0.3449,-0.188,0.6185,0.6805],o:[0.0638,0.0585,0.1408],e:[0.499,0.12,0.858]}};
+const MEH=(()=>{let AC=0;const X_=V3(1,0,0),Z_=V3(0,0,1),E0=V3(-.079,-.998,-.046).normalize(),REL_=[16,2,16,6,2,2,-6,6,2,20,-1,20,8,26,-3,35,13,28,-7,40,15],MU0=[-12,0],qg=()=>new THREE.Quaternion(),
+ // de: por dónde llega y por dónde se va, sin tocar lo que hay al lado (en la escena)
+ DE={bas:[.060,.045,0],chi:[.130,.030,0],rue:[.060,.035,.010],lig:[.010,.070,.020],vol:[.020,-.004,.060]},ELM=V3(.516,.438,.736).normalize(),ELZ=V3(.766,.407,.498).normalize(),ERM=V3(.50,.48,.72).normalize(); // hacia dónde va el brazo al coger el encendedor de la mesa, al prender y al girar la ruedecilla con el mechero en la mesa (más alto, para pasar por encima de la balanza)
+ for(const k in AGM){const g=AGM[k];g.q=qg().set(...g.q);g.oa=V3(...(g.oa||g.o));g.o=V3(...g.o);g.e=V3(...g.e).normalize();g.xa=g.xa||g.x;g.de=V3(...DE[k])}AGM.vol.oa.z+=.012;AGM.lig.al=.0030; // al: lo que sube la mano mientras cierra los dedos, para que las puntas no rocen la mesa
+ const mj=u=>{u=cl(u,0,1);return u*u*u*(10+u*(6*u-15))},tr=(a,b,u)=>mj((u-a)/(b-a)),ls=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),cu=(P,t)=>{const w=1-t;return V3().addScaledVector(P[0],w*w*w).addScaledVector(P[1],3*w*w*t).addScaledVector(P[2],3*w*t*t).addScaledVector(P[3],t*t*t)},
+  // hacia dónde mira el antebrazo, con la mano en q y la muñeca en m [doblar, ladear]; y al revés
+  qmu=m=>qg().setFromAxisAngle(Z_,m[1]*DEG).multiply(qg().setFromAxisAngle(X_,m[0]*DEG)),ante=(q,m)=>q.clone().multiply(qmu(m)),manq=(F,m)=>F.clone().multiply(qmu(m).invert()),
+  // la muñeca que hace falta para que el brazo vaya hacia e; si no da más de sí, el que se mueve es el codo
+  mun=(q,e)=>{const v=e.clone().applyQuaternion(q.clone().invert()),d=cl(-Math.asin(cl(v.z,-.99,.99))/DEG-2.64,-52,45),y=E0.y*Math.cos(d*DEG)-E0.z*Math.sin(d*DEG);let l=(Math.atan2(v.y,v.x)-Math.atan2(y,E0.x))/DEG;l-=360*Math.round(l/360);return [d,cl(l,-26,30)]},
+  // el brazo, por donde no esté la cámara: AC, hacia dónde queda (rad, desde el frente hacia la derecha) al empezar el trabajo. De frente no cambia nada
+  lib=e=>{const a=Math.atan2(e.x,e.z);let s=a-AC;s-=DPI*Math.round(s/DPI);const k=.62-Math.abs(s);if(k<=0)return e;const d=(s<0?-1:1)*Math.min(k,.6),c=Math.cos(d),n=Math.sin(d);return V3(e.x*c+e.z*n,e.y,e.z*c-e.x*n)},
+  // la mano en lo que coge: W, dónde está la pieza; ab: cuánto tiene abiertos los dedos
+  en=(W,g,ab=0,e=g.e)=>{const q=qg().setFromRotationMatrix(W).multiply(g.q);const o=g.o.clone().lerp(g.oa,ab).applyMatrix4(W);if(g.al)o.y+=g.al*Math.sin(Math.PI*ab);return {q,o,mu:mun(q,lib(e)),x:ls(g.x,g.xa,ab),de:g.de}},
+  X=new Float64Array(24),Gi=new THREE.Matrix4(),Gq=qg(),
+  dibuja=(H,al)=>{if(!H||al<.004){MBA.ve(0);return}Gi.copy(GM.matrixWorld).invert();Gq.setFromRotationMatrix(Gi).multiply(H.q);for(let i=0;i<21;i++)X[i]=H.x[i];X[21]=H.mu[0];X[22]=H.mu[1];MBA.fija(X,Gq,H.o.clone().applyMatrix4(Gi));MBA.ve(al)},
+  // por dónde entra y sale: a lo largo del brazo, hasta que deja de verse. Da [cuánto se aparta, si así queda fuera de la imagen]
+  lejos=(p,e)=>{camSet();CAM.updateMatrixWorld();const F=new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse)),B=new THREE.Sphere(V3(),.12);let d=.28;for(;d<.90;d+=.04){B.center.copy(p).addScaledVector(e,d-.08);if(!F.intersectsSphere(B))break}return [e.clone().multiplyScalar(d),d<.90]};
+ // un trabajo: k, su nombre (AN.k); va haciendo los tramos uno detrás de otro
+ function nuevo(k){const L=[];let H=null,al=0,fu=true;{const c=CAM.position,p=enB(0,0,0);AC=Math.atan2(c.x-p.x,c.z-p.z)}const o={k,H:()=>H,
+  pon(h){H=h},seg(T,f,ini,fi){L.push({T,f,ini,fi})},
+  // hasta donde diga Z(), por el aire: se aparta de lo que deja y llega por donde toca. La primera vez viene de fuera de la imagen
+  va(Z,T){let a,b,P,Fa,Fb,vi,pr;const g={T:1,f:u=>{const t=mj(u),q=pr?tr(.08,.92,u):tr(.20,.82,u),mu=ls(a.mu,b.mu,q),F=Fa.clone().slerp(Fb,q);H={q:manq(F,mu),mu,o:cu(P,t),x:ls(a.x,b.x,tr(pr?.10:.24,pr?.85:.80,u)),de:b.de};if(pr)al=vi?tr(0,.12,u):tr(0,.42,u)},
+   ini(){b=Z();Fb=ante(b.q,b.mu);pr=fu;fu=false;if(pr){const [v,f]=lejos(b.o,E0.clone().applyQuaternion(Fb));vi=f;a={o:b.o.clone().add(v),mu:MU0,x:ls(b.x,REL_,.6)};Fa=Fb;P=[a.o,a.o.clone().addScaledVector(v,-.42),b.o.clone().add(b.de),b.o]}else{a=H;Fa=ante(a.q,a.mu);P=[a.o,a.o.clone().add(a.de),b.o.clone().add(b.de),b.o]}const l=a.o.distanceTo(b.o);g.T=T||(pr?.30+.42*l:cl(.38+.75*l,.44,.72))}};L.push(g)},
+  coge(W,g,e,T=.10){o.seg(T,u=>{H=en(W(),g,1-mj(u),e)})},suelta(W,g,e,T=.09){o.seg(T,u=>{H=en(W(),g,mj(u),e)})},
+  // antes de mover nada, que la luz de lo que se queda quieto esté ya hecha sin ello
+  espera(){let t=0;L.push({T:.01,f(){},hold:dt=>(BAKE.busy||BAKE.want)&&(t+=dt)<1.5})},
+  // se va por donde vino
+  sale(){let a,F,P,vi;const g={T:1,f:u=>{const t=u*u*(2-u),mu=ls(a.mu,MU0,tr(.1,.8,u));H={q:manq(F,mu),mu,o:cu(P,t),x:ls(a.x,REL_,tr(.40,1,u)),de:a.de};al=1-tr(vi?.90:.45,1,u)},ini(){a=H;F=ante(a.q,a.mu);const [v,f]=lejos(a.o,E0.clone().applyQuaternion(F));vi=f;P=[a.o,a.o.clone().add(a.de),a.o.clone().addScaledVector(v,.45).addScaledVector(a.de,.7),a.o.clone().add(v)];g.T=.28+.40*v.length()},fi(){al=0;H=null}};L.push(g)},
+  paso(dt){let d=Math.min(dt,.05)*(k==='enc'?1.14:1),g;while((g=L[0])){if(!g.on){g.on=1;g.t=0;if(g.ini)g.ini()}if(g.hold&&g.hold(dt))break;g.t+=d;if(g.t<g.T){g.f(g.t/g.T,g.t);break}d=g.t-g.T;g.f(1,g.T);if(g.fi)g.fi();L.shift()}if(L.length){dibuja(H,al);if(SKB.hidden)saltaUi(true)}else o.salta();return true}};AN=o;saltaUi(true);return o}
+ const B=()=>GBQ.matrixWorld,C=()=>GCH.matrixWorld,J=()=>GEN.matrixWorld,_c=V3(),
+  // la chimenea, de su sitio (0) a la mesa (1): sube hasta librar la mecha, va por el aire y baja
+  ponC=u=>{const h=LY().h;GCH.position.set((h[0]-SIB.e.x)*sst(.20,.82,u),.064*sst(0,.36,u)-(.0640+HB+.0093+SIB.e.y-.0002)*sst(.60,1,u),(h[1]-SIB.e.z)*sst(.20,.82,u));GCH.updateMatrixWorld(true)},
+  // la mano y la ruedecilla, giradas b radianes alrededor de su eje
+  Wr=b=>{const c=enB(0,YBQ+.0118,0);return new THREE.Matrix4().makeTranslation(c.x,c.y,c.z).multiply(new THREE.Matrix4().makeRotationX(b)).multiply(new THREE.Matrix4().makeTranslation(-c.x,-c.y,-c.z)).multiply(B())};
+ // gira la ruedecilla en dos veces. s: 1, sube la mecha; −1, la baja. al acabar, f()
+ function gira(o,s,pasa){const A=.34,g=AGM.rue,e=s>0?ERM:g.e;let r0;o.va(()=>en(Wr(-A*s),g,1,e));for(let j=0;j<2;j++){if(j)o.seg(.17,u=>{o.pon(en(Wr(A*s*(1-2*mj(u))),g,Math.sin(Math.PI*u)**.5,e))});else o.coge(()=>Wr(-A*s),g,e);o.seg(.36,u=>{const m=mj(u),p=(j+m)/2;GRU.rotation.x=r0+2*A*s*m;uMe.value=MEB*(s>0?1-p:p);o.pon(en(Wr(A*s*(2*m-1)),g,0,e));if(pasa)pasa(p)},()=>{r0=GRU.rotation.x;SON.rosca(enB(.040,YBQ+.0118,0))})}o.suelta(()=>Wr(A*s),g,e)}
+ // coge el mechero por la base, lo lleva por donde diga f(u) y lo suelta
+ function lleva(o,T,f,ini,fi){const g=AGM.bas;o.va(()=>en(B(),g,1));o.coge(B,g);o.espera();o.seg(T,(u,t)=>{f(u,t);o.pon(en(B(),g))},ini,fi);o.suelta(B,g)}
+ const cri=(v,t)=>()=>SON.cristal(enB(0,HB,0),v,t);
+ return {
+  // encender: sin la chimenea, que está fría; después se vuelve a poner, y el mechero va a su hueco
+  enc(){const b0=S.b,g=AGM.chi,l=AGM.lig,o=nuevo('enc');sueltas(true);if(b0!==2)lleva(o,b0?.95:.90,u=>{ponB(b0?viaH(1-u):viaP(u));if(!b0)BALM.pon(u<.08?S.m:0)},cri(.10,.7),cri(.22,.62));if(uMe.value>0)gira(o,1);
+   o.va(()=>en(C(),g,1));o.coge(C,g);if(b0===2)o.espera();o.seg(.86,u=>{ponC(u);o.pon(en(C(),g))},cri(.08,1.1),cri(.16,1));o.suelta(C,g);
+   o.va(()=>en(J(),l,1,ELM));o.coge(J,l,ELM);const eL=u=>ELM.clone().lerp(ELZ,u).normalize();o.seg(.74,u=>{ponE(mj(u));o.pon(en(J(),l,0,eL(mj(u))))});
+   // la rueda del encendedor, con el pulgar; la mecha prende un momento después, y en ese instante arranca el cronómetro
+   let c=0;o.seg(.66,(u,t)=>{const h=en(J(),l,0,ELZ),k=Math.sin(Math.PI*cl(t/.16,0,1));h.x[4]+=5*k;h.x[8]+=16*k;o.pon(h);if(c===0&&t>.09){c=1;D.le=1;SON.prende(LLE.position)}if(c===1&&t>.50){c=2;prende()}},null,()=>{D.le=0});
+   o.seg(.72,u=>{ponE(1-mj(u));o.pon(en(J(),l,0,eL(1-mj(u))))});o.suelta(J,l,ELM);
+   o.va(()=>en(C(),g,1));o.coge(C,g);o.seg(.86,u=>{ponC(1-u);o.pon(en(C(),g))},cri(.08,1.1),cri(.18,.9));o.suelta(C,g);
+   lleva(o,1.05,u=>ponB(viaH(u)),null,()=>SON.metal(enB(0,HB,0),.16,.8));o.sale();o.salta=()=>{if(!S.fu)prende();S.b=1;pone();sig()}},
+  // pesarlo: de la mesa, lleno, o de su hueco, ya apagado, a la balanza
+  pesa(){const b0=S.b,o=nuevo(b0===2?'pe0':'pes');let q=0;sueltas(true);lleva(o,b0===2?.95:1.75,u=>{ponB(b0===2?viaP(1-u):u<.48?viaH(1-.66*sst(0,.48,u)):viaV((u-.48)/.52));BALM.pon(0)},b0===2?cri(.10,.7):()=>SON.metal(enB(0,HB,0),.12,.8),cri(.20,.62));
+   o.sale();const p=o.paso;let s=0;o.paso=dt=>{const r=p(dt);if(AN===o&&enP()){s+=dt;BALM.pon(s<.10?S.m*.63:s<.22?S.m+.9:s<.34?S.m-.3:S.m)}return r};o.salta=()=>{S.b=0;pone();sig()}},
+  // apagarlo: con la ruedecilla se baja la mecha, y la llama se queda sin alcohol
+  apa(){const o=nuevo('apa');gira(o,-1,p=>{D.fk=1-.75*sst(.20,.90,p);if(p>.90&&S.fu)extingue()});o.sale();o.salta=()=>{if(S.fu)extingue();GRU.rotation.x%=DPI;uMe.value=MEB;AN=null;MBA.ve(0);saltaUi(false);sig()}},
+  // dar el impulso: la punta del índice, en la cara del disco, cerca del borde, lo lleva en el sentido de las agujas del reloj. Con el medidor puesto, el recorrido es más corto, para no tocar la aguja
+  imp(){const o=nuevo('imp'),g=AGM.vol,W=()=>new THREE.Matrix4().makeTranslation(AX,AY,ZC+.0345).premultiply(GM.matrixWorld),r=.062,a0=62*DEG,a1=(S.p===2?33:9)*DEG,t1=Math.sqrt((a0-a1)/62.5),v=125*t1*r,c=a=>V3(-r*Math.sin(a),r*Math.cos(a),0),con=d=>{const h=en(W(),g);h.o.add(d);return h};
+   o.va(()=>en(W(),g,1));o.coge(W,g,g.e,.12);o.seg(t1,u=>{o.pon(con(c(a0-(a0-a1)*u*u).sub(c(a0))))},()=>{D.im=.32;SON.empuja(enG(AX,AY,ZC))});
+   const p1=c(a1).sub(c(a0)),d1=V3(Math.cos(a1),Math.sin(a1),0),Tf=.12;o.seg(.24,(u,t)=>{const q=Math.min(t,Tf);o.pon(con(p1.clone().addScaledVector(d1,v*(q-q*q/(2*Tf))).add(V3(0,0,.055*sst(0,.75,u)))))});o.sale();o.salta=()=>{AN=null;MBA.ve(0);saltaUi(false);sig()}},
+  hay:()=>MBA.lista}})();
+// lo que baja la mecha al apagar el mechero (m), y si está el mechero posado en el plato de la balanza
+const MEB=.0034,enP=()=>GBQ.position.distanceTo(SIB.p)<1e-4;

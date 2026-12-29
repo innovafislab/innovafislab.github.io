@@ -2,7 +2,7 @@ LA MANO DEL MOTOR DE STIRLING: MONTA Y DESMONTA EL MEDIDOR DE PAR
 
 Qué es. La mano que, al pasar de «sin carga» a «con carga», mete la escala por delante hasta los tornillos negros (que se quedan en la placa), los aprieta uno a uno y pone el freno con su pesa; al volver, lo mismo al revés. Mano de MakeHuman (CC0), piel joven pintada punto a punto (../pinta2.py), puño de punto y manga de bata caída sobre el brazo. En la página: common/tfe_mano.js (la mano, objeto MBA) y tfe-stirling/mano.js (lo que hace y cuándo).
 
-Lo que va a la web (rama main, img/mano): stirling.bin (malla, puño, manga y los 570 fotogramas, 237 kB), joven_c.webp (color) y joven_n.webp (relieve y aspereza). Se piden cuando la práctica ya se ve; si no llegan, las piezas se colocan de golpe.
+Lo que va a la web (rama main, img/mano): stirling.bin (malla, puño, manga y los 570 fotogramas, 237 kB), joven_c.webp (color) y joven_n.webp (relieve y aspereza). Desde el 29 dic, la página usa piel_c.webp y piel_n.webp, la piel con venas y tendones de la fuente de Stefan-Boltzmann, que es la que más le gusta al profesor; las dos valen para la misma malla. La misma mano maneja también el mechero y el volante: ../mechero/LEEME.txt. Se piden cuando la práctica ya se ve; si no llegan, las piezas se colocan de golpe.
 
 Los ejes, en mm: x, derecha; y, arriba; z, hacia nosotros.
 
