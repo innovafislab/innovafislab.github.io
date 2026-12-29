@@ -1,3 +1,5 @@
+/*dib-ini*/{
+//@@FILE cua_dib.js
 /* ----- los dibujos de la guía, en movimiento ----- */
 // Los de antes solo tenían el montaje, y no se veía por qué hay máximos (el profesor, 28 dic 2026, 22:55: «repasa todas, sobre todo la intro después de objetivo»). Los números, en af/esq/cua_int.py; lo común a todos los dibujos, en common/cua_dib.js.
 // Doble rendija: las dos ondas van hasta un punto de la pantalla, que pasa del centro al primer mínimo y a los dos primeros máximos. En naranja, lo que un camino tiene de más. m: esa diferencia, en longitudes de onda
@@ -33,3 +35,4 @@ DIBG('.idp3',(s,P)=>{const E={};for(const k of['per','mar','dir','ang','anl','cr
   const a=Math.atan2(N.D*m,N.p-N.m),T=Math.tan(a);ata(E.dir,{d:`M${N.m+5} ${DF(N.y-5*T)}L${N.p-3} ${DF(N.y-(N.p-N.m-3)*T)}`});ata(E.ang,{d:`M${N.m+34} ${N.y}A34 34 0 0 0 ${DF(N.m+34*Math.cos(a))} ${DF(N.y-34*Math.sin(a))}`,opacity:m>.15?1:0});ata(E.anl,{opacity:m>.6?1:0,transform:`translate(${DF(N.m+39)} ${DF(N.y-3-(m>1?(m-1)*8:0))})`});
   const y=N.y-N.D*m;ata(E.cr,{opacity:k>1?z:0});E.crl.setAttribute('d',`M${N.p+31} ${N.y-5}V${DF(Math.min(N.y-5,y+5))}`);E.crp.setAttribute('transform',`translate(${N.p+31} ${DF(y)})`);E.crt.setAttribute('transform',`translate(${N.p+35} ${DF((N.y+y)/2)})`);E.crt.children[0].style.visibility=k<3?'visible':'hidden';E.crt.children[1].style.visibility=k===3?'visible':'hidden';ata(E.sen,{cy:DF(y),opacity:k===1?0:DTR(q,1.2,1.5)});
   [...E.fre.children].forEach(e=>e.setAttribute('transform',`translate(${DF(N.l*(h%1)-2)} 0)`))}}})}
+}/*dib-fin*/

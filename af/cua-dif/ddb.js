@@ -1,3 +1,5 @@
+/*dib-ini*/{
+//@@FILE cua_dib.js
 /* ----- el dibujo de la guía, en movimiento ----- */
 // Los electrones salen del filamento, se aceleran y siguen como ondas hasta el grafito. Cada familia de planos da dos puntos en la pantalla, perpendiculares a los planos; al girar el cristal, los puntos giran con él y pintan el anillo. Los números, en af/esq/cua_dif.py; lo común, en common/cua_dib.js
 {const G={y:66,g:122,s:206,c:288,R:[36,20.8],x:92,l:147},xs=h=>G.s+16*Math.sqrt(1-(h/48)**2),ver=(e,v)=>{e.style.visibility=v>.01?'visible':'hidden';e.style.opacity=v.toFixed(2)};
@@ -15,3 +17,4 @@ DIBG('.ddb',(s,P)=>{const E={};for(const k of['sbe','ond','red','f1','f2','t1','
   anillo(0,k===1?g:180,k===0?1:e);anillo(1,k===2?g:180,k===0?1:e);
   // lo que ya está pintado se queda; al volver a empezar se apaga poco a poco
   const A=k===1?1:n,B=k<1?n:k===1?0:1;ver(E.a1,A);ver(E.a2,B);ver(E.pz1,a&&g<180?z:0);ver(E.pz2,b&&g<180?z:0);ver(E.c1,(k===1?z:n)*(k===2?1-.65*z:k===3?.35+.65*z:1));ver(E.c2,k===2?z:B);ver(E.D1,k===1?y:n*(k===2?1-.6*z:k===3?.4+.6*z:1));ver(E.D2,k===2?y:B)}}})}
+}/*dib-fin*/

@@ -1,3 +1,5 @@
+/*dib-ini*/{
+//@@FILE cua_dib.js
 /* ----- los dibujos de la guía, en movimiento ----- */
 // Parte 1: el filamento por dentro. En frío los átomos vibran poco; con una corriente grande el filamento se calienta, vibran más y los electrones pasan peor. Parte 2: la temperatura sube al doble, y la radiación y la tensión de la termopila, dieciséis veces. Los números, en af/esq/cua_ste.py; lo común, en common/cua_dib.js
 {const col=(z,A=[166,58,36],B=[255,150,30])=>'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*z)).join()+')';
@@ -9,3 +11,4 @@ DIBG('.sdp1',(s,P)=>{const fil=P.e('fil'),hal=P.e('hal'),rot=P.e('rot').children
 DIBG('.sdp2',(s,P)=>{const E={};for(const k of['fil','hal','col','vte','x1','x2'])E[k]=P.e(k);const rad=[...P.e('rad').children],Y=[52,74,96];let h=0;
  return {T:[5,5.4],ini:[0,1.4],pinta(k,q,dt){const z=k?DSU((q-.5)/2.2):1-DSU(q/1.3),t=!dt&&!k?.5:.5+.5*z,p=t**4;h+=dt*1.5;E.col.setAttribute('d',`M11 124V${DF(124-90*t)}`);E.vte.setAttribute('d',`M290 124V${DF(124-92*p)}`);E.fil.setAttribute('stroke',col(2*t-1));E.hal.setAttribute('opacity',(.08+.5*p).toFixed(2));
   rad.forEach((e,i)=>e.setAttribute('d',DONDA(116,Y[i],190,Y[i],3.2,1.7*Math.sqrt(16*p),h+i*.13)));const v=k?DTR(q,2.7,3.1):1-DTR(q,0,.35);for(const e of[E.x1,E.x2]){e.style.opacity=(!dt&&!k?0:v).toFixed(2)}}}})}
+}/*dib-fin*/

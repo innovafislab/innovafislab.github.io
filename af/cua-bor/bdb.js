@@ -1,3 +1,5 @@
+/*dib-ini*/{
+//@@FILE cua_dib.js
 /* ----- el dibujo de la guía, en movimiento ----- */
 // Un fotón tras otro. En BS1 pasa a estar en los dos caminos; cada polarizador le pone su marca, y en BS2 se juntan. Con las dos marcas distintas se sabe por dónde ha ido, y no hay anillos; P3 deja una sola, y vuelven. En la pantalla cada fotón es un punto: el primero, solo; después, muchos. Los números, en af/esq/cua_bor.py; lo común, en common/cua_dib.js
 {const G={a:134,b:56,x:88,X:196,s:256,cx:304,cy:56,h:36},A=42,B=G.X-G.x+G.a-G.b,C=G.s-G.X,V=150,N=1300;
@@ -13,3 +15,4 @@ DIBG('.bdb',(s,P)=>{const E={};for(const k of['f0','f1','f2','po2','po3','pts','
   else{const r=d-A-B,p=k===2&&r>228-G.X;pon(E.f0,G.X+r,G.b,1);pon(E.f1,0,0,0);pon(E.f2,0,0,0);ver(m[0],!p);ver(m[1],!p);m[1].setAttribute('transform',k?'rotate(90)':'');ver(m[2],p)}
   // la pantalla: lo de antes se apaga; el primer fotón deja un punto, y después se juntan muchos
   const pr=q<.55&&dt,n=pr?N:!dt?(k?0:N):q<.6+W?0:Math.round(1+(N-1)*DTR(q,.7+W,2.9+W)**1.6),c=pr?PAT[(k+2)%3]:PAT[k],id=c*1000+n;if(id!==np){np=id;E.pts.setAttribute('d',n?PT[c].slice(0,n).join(''):'')}E.pts.setAttribute('opacity',pr?(1-q/.55).toFixed(2):1);E.pts.setAttribute('stroke-width',n===1?4:1.5)}}})}
+}/*dib-fin*/
