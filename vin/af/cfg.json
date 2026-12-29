@@ -653,7 +653,7 @@
    0.085,
    0.02
   ],
-  "js": "{const A=__app,s=A.S();Object.assign(s,{cal:2,b:1,fu:true,cro:1,t:1260.4});for(let i=0;i<4000;i++)A.avanza(.05);A.impulsa();for(let i=0;i<4000;i++)A.avanza(.05);A.pone();for(let i=0;i<200;i++)A.paso(.02);window.__frz=true}",
+  "js": "{const A=__app,s=A.S();Object.assign(s,{cal:2,b:1,fu:true,cro:1,t:1260.4});for(let i=0;i<4000;i++)A.avanza(.05);A.D.im=.32;for(let i=0;i<4000;i++)A.avanza(.05);A.pone();for(let i=0;i<200;i++)A.paso(.02);window.__frz=true}",
   "wait": 900,
   "crop": [
    150,
