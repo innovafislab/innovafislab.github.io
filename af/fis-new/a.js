@@ -69,6 +69,8 @@ const HMT=hiloN(),HL1=hiloL(MO,HMT,HRN),HL2=hiloL(MO,HMT,HRN),HL3=hiloL(MO,HMT,H
 const ATD=new Body(CAR);lazoN(ATD,MX(mm(NEW.xf),mm(NEW.yh-NEW.yc),0),.00185);ATD.done();
 /* ================= el calibre, en la mesa ================= */
 CAL_T.position.set(X0M+.560,.0004,.178);CAL_T.rotation.set(-Math.PI/2,0,.10);
+// y el calibre, de acero satinado: con parte del color repartida por igual, como la pintura, parecía de plástico gris
+CAL.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(o&&/^s[\d.]/.test(o.id||'')){m.color.multiplyScalar(.78);m.metalness=.97;m.roughness=.33}});
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,HLF.B.g,...LPU.map(o=>o.c.B.g));
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)

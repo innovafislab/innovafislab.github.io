@@ -1,22 +1,34 @@
 /* ================= leyes de Newton: carril de aluminio con su carrito, disparador de cable, puerta de horquilla, polea, tope, portapesas y cronómetro de cuatro ventanas ================= */
 // Del montaje del 25 de septiembre de 2024 (01_Fisica/Leyes_de_Newton); el cronómetro, de las fotos del 12 de marzo de 2025 (20_Instrumentos). Las medidas salen de ellas, con la cámara ajustada a la regla del carril en cuatro fotos. Sin marcas y con los rótulos en español. Medidas en mm
-// aluminio anodizado del carril y del carrito. Lo que hace que un perfil extruido parezca metal, tomado de las fotos: la cara de arriba, casi blanca; los costados, que solo ven la mesa, mucho más oscuros y azulados; las ranuras, más aún; una línea de luz en el filo de cada nervio; y la veta de la matriz, que alarga los reflejos de través. uv.x: lo hundido que queda, que recibe menos luz. En los recuadros y en la ventana del calibre, con luz pareja
-// uCJ: lo que se refleja en la cara de arriba del carril, en cajas [centro y mitad de cada lado, color]: el carrito, la puerta y el tope. Solo lo lleva el carril (MF.anr)
-const uCJ={uCc:{value:Array.from({length:3},()=>new THREE.Vector3(0,-9,0))},uCh:{value:Array.from({length:3},()=>new THREE.Vector3(.01,.01,.01))},uCk:{value:Array.from({length:3},()=>new THREE.Vector3())}};
-const ANOD=(id,ref)=>mat('#e2e2e1',.30,.95,{uv:true,grain:.0000025,gs:.009,cloud:.015,dust:.004,id,uniforms:ref?uCJ:undefined,head:ref?'uniform vec3 uCc[3],uCh[3],uCk[3];':'',
- frag:`float vF=clamp((.00075/gW-.45)/1.4,0.,1.),vL=vF>0.?textureLod(tN,vec2(vOP.x*.21+.3,(vON.y>.6?vOP.z:vOP.y)*61.),gL+5.93).a-.5:0.,vM=textureLod(tN,vec2(vOP.x*.07+.1,(vOP.z+vOP.y)*13.),gL+3.70).g-.5;
-IR.a=mix(IR.a,1.,.65);diffuseColor.rgb*=(1.-.62*vUU.x)*(1.+.075*vL*vF+.045*vM);
-if(isOrthographic){totalEmissiveRadiance=diffuseColor.rgb*(.50+.45*clamp(vON.y,0.,1.));diffuseColor.rgb=vec3(0.);metalnessFactor=0.;}`,
- rad:`if(!isOrthographic){vec3 eX=normalize((viewMatrix*vec4(1.,0.,0.,0.)).xyz),bN=cross(eX,normal);float t=.24+vL*vF*.06;radiance=radiance*.44+(radi(V,normalize(normal+bN*t),.26)+radi(V,normalize(normal-bN*t),.26))*.28;`+(ref?`
-if(vON.y>.6&&vWP.y>.0950){vec3 o=vWP,d=Rv;for(int i=0;i<3;i++){vec3 q=(uCc[i]-o)/(d+mix(vec3(-1e-4),vec3(1e-4),step(vec3(0.),d))),e=uCh[i]/max(abs(d),vec3(1e-4)),t0=q-e,t1=q+e;float a=max(max(t0.x,t0.z),0.),b=min(t1.x,t1.z),l=.022+.30*a,y=o.y+d.y*a-uCc[i].y,k=smoothstep(-l,l,(b-a)*length(d.xz)-.5*l)*(1.-smoothstep(uCh[i].y-l,uCh[i].y+l*1.4,y))*exp(-a*4.5);radiance=mix(radiance,uCk[i],k*.42);}}`:'')+`}`,
- after:`if(!isOrthographic){float ny=vON.y,ar=exp(-pow((ny-.74)/.19,2.))*(1.-.7*vUU.x);radiance*=mix(vec3(.435,.470,.515),vec3(1.42,1.375,1.345),smoothstep(.12,.86,ny));radiance+=vec3(1.,.985,.955)*(ar*1.15*uRoom);}`});
-MF.anc=ANOD('anc');MF.anr=ANOD('anr',true);
+// Aluminio anodizado del carril y del carrito: satinado y casi mate, como en las fotos. Lo que brilla se lee de la tabla de fis_new_al.js (uv.x: el sitio del punto en el contorno), con la luz de este laboratorio y los rebotes en las ranuras ya contados; lo que se reparte por igual, y con ello las sombras, sale de la luz de la página.
+// Encima, lo que tiene una barra extruida de verdad, sin que llegue a parecer gastada: un grano muy fino, las líneas de la matriz, que no es recta del todo y alguna mota.
+// uCJ: lo que se refleja en la cara de arriba, en cajas [centro, mitad de cada lado, luz]. En el carril: el carrito, su parachoques, la puerta, el tope y el cronómetro. En el carrito, el bloque del disparador y la puerta
+const cajasN=n=>({uCc:{value:Array.from({length:n},()=>new THREE.Vector3(0,-9,0))},uCh:{value:Array.from({length:n},()=>new THREE.Vector3(.01,.01,.01))},uCk:{value:Array.from({length:n},()=>new THREE.Vector3())}}),uCJ=cajasN(5),uCB=cajasN(2);
+// la tabla, como un volumen: contorno, desde dónde se mira en la sección y cuánto a lo largo
+const tablaN=([S,im])=>{const t=new THREE.DataTexture3D(new Uint16Array(4).fill(THREE.DataUtils.toHalfFloat(.6)),1,1,1),{P,F,X}=ALD,I=new Image();t.format=THREE.RGBAFormat;t.type=THREE.HalfFloatType;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+ I.onload=()=>{const c=document.createElement('canvas');c.width=S;c.height=P*F;const x=c.getContext('2d');x.drawImage(I,0,0);const b=x.getImageData(0,0,S,P*F).data,o=new Uint16Array(4*S*P*F),h=Uint16Array.from({length:256},(_,i)=>THREE.DataUtils.toHalfFloat(X*(i/255)**2)),u=THREE.DataUtils.toHalfFloat(1);for(let f=0,q=0;f<F;f++)for(let k=0;k<P;k++){let e=4*S*(f*P+(f%2?P-1-k:k));for(let s=0;s<S;s++,e+=4,q+=4){o[q]=h[b[e]];o[q+1]=h[b[e+1]];o[q+2]=h[b[e+2]];o[q+3]=u}}t.image={data:o,width:S,height:P,depth:F};t.needsUpdate=true;if(typeof invalidate==='function')invalidate()};I.src='data:image/webp;base64,'+im;return {value:t}};
+// d: su tabla; o.cj: lo que se refleja en él; o.A y o.dif, lo que refleja y qué parte por igual; o.tubo: un tubo a lo largo de x, con el ángulo como sitio en la tabla
+const ANOD=(id,d,o={})=>{const cj=o.cj,n=cj?cj.uCc.value.length:0,r=Math.PI/180,f=v=>v.toFixed(5),A='vec3('+(o.A||ALD.A).map(f).join(',')+')',D=f(o.dif??ALD.dif);return mat('#e2e2e1',.36,.9,{uv:!o.tubo,id,uniforms:CORTO?Object.assign({tAl:tablaN(d)},cj):undefined,
+ head:CORTO?'uniform highp sampler3D tAl;\n'+(n?`uniform vec3 uCc[${n}],uCh[${n}],uCk[${n}];\n#define SX ${f(.5/ALD.at)}\n#define SZ ${f(.5/ALD.ab)}\nfloat cuA(float x){return .5+.5*x/sqrt(1.+x*x);}\n`:''):'',
+ end:CORTO?`if(isOrthographic)gl_FragColor.rgb=diffuse*(.50+.45*clamp(vON.y,0.,1.));else{
+float q=vOP.y+vOP.z*1.31,vF=clamp((.00075/gW-.45)/1.4,0.,1.);vec3 w=alMundo(V);
+vec2 on=vec2(textureLod(tN,vec2(vOP.x*1.3+.1,q*2.1+.3),1.).g,textureLod(tN,vec2(vOP.x*1.1+.6,q*1.7+.8),1.).g)-.5;
+vec3 k=vec3(${o.tubo?`(atan(vON.y,vON.z)*.15915494+.5)*${f((d[0]-1)/d[0])}+${f(.5/d[0])}`:`vUU.x+(textureLod(tN,vec2(vOP.x*3.1,.7),0.).g-.5)*${f(.6/d[0])}`},(atan(w.y,w.z)+${f(-ALD.p[0]*r)}+on.x*.045)*${f((ALD.P-1)/((ALD.p[1]-ALD.p[0])*r)/ALD.P)}+${f(.5/ALD.P)},(asin(clamp(w.x,-1.,1.))+${f(-ALD.f[0]*r)}+on.y*.030)*${f((ALD.F-1)/((ALD.f[1]-ALD.f[0])*r)/ALD.F)}+${f(.5/ALD.F)}),L=textureLod(tAl,k,0.).rgb;
+`+(n?`// lo que tapa una caja: el ángulo que ocupa en la sección y a lo largo, sobre el reparto del brillo (de través, el doble de ancho)
+if(vON.y>.3&&vOP.y>.030){float pn=atan(vON.y,vON.z),pr=2.*pn-atan(w.y,w.z),fr=-asin(clamp(w.x,-1.,1.)),R=.47+.5*pow(1.-clamp(dot(vON,w),0.,1.),5.),N=cuA((pn+1.5708-pr)*SZ)-cuA((pn-1.5708-pr)*SZ);
+for(int i=0;i<${n};i++){vec3 c=uCc[i]-vWP,h=uCh[i];if(abs(c.x)>h.x+.6)continue;vec2 Z=vec2(c.z-h.z,c.z+h.z),Y=max(vec2(c.y-h.y,c.y+h.y),vec2(2e-4));vec4 q4=atan(Y.xyxy,Z.xxyy);float p0=min(min(q4.x,q4.y),min(q4.z,q4.w)),p1=max(max(q4.x,q4.y),max(q4.z,q4.w)),ps=clamp(pr,p0+.03*(p1-p0),p1-.03*(p1-p0));
+vec2 d=vec2(cos(ps),sin(ps)),a=Z/(abs(d.x)<1e-4?1e-4:d.x),b=Y/d.y;float r0=max(max(min(a.x,a.y),b.x),1e-4),r1=max(min(max(a.x,a.y),b.y),r0),x0=c.x-h.x,x1=c.x+h.x;
+L=mix(L,uCk[i]*R*mix(1.,.3,smoothstep(-.014,.014,h.x-abs(c.x))),clamp((cuA((p1-pr)*SZ)-cuA((p0-pr)*SZ))/max(N,.05),0.,1.)*(cuA((atan(x1,x1>0.?r0:r1)-fr)*SX)-cuA((atan(x0,x0>0.?r1:r0)-fr)*SX)));}}
+`:'')+`// el grano del anodizado, las líneas de la matriz y, en alguna zona, una raya fina o una mota
+float g=tz(31.,.2).r-.5,vL=vF>0.?textureLod(tN,vec2(vOP.x*.21+.3,q*61.),gL+5.93).a-.5:0.,vM=textureLod(tN,vec2(vOP.x*.07+.1,q*13.),gL+3.70).a-.5,s=1.+.10*g+.020*vL*vF+.010*vM;
+if(gW<.0007){float k=1.-smoothstep(.00035,.0007,gW);s+=k*.085*tz(17.,.31).b*smoothstep(.56,.70,textureLod(tN,vec2(vOP.x*2.7+.2,q*4.),0.).g);vec2 u=vec2(vOP.x,q)*46.,c=floor(u),h=fract(sin(vec2(dot(c,vec2(127.1,311.7)),dot(c,vec2(269.5,183.3))))*43758.5453);float r=length((u-c-.2-.6*h)/vec2(1.,1.31))/46.,e=.00006+.00010*fract(h.x*7.3);s-=k*.5*step(.90,fract(h.y*13.7))*(1.-smoothstep(e,e+max(gW,.00006),r));}
+gl_FragColor.rgb=(L*uRoom+${A}*(${D}*.3183*uRoom)*(IR.rgb+(1.-ao)*${A}*vec3(${E0V.map(v=>f(v*.35)).join(',')})))*s;}`:''})};
+MF.anc=ANOD('anc',ALD.co,{cj:uCB});MF.anr=ANOD('anr',ALD.ca,{cj:uCJ});MF.tua=ANOD('tua',ALD.tu,{A:ALD.tuA,dif:ALD.tuD,tubo:true}); // y el tubo de los parachoques
 MF.tac=mat('#424a78',.52,0,{grain:.000020,gs:.020,cloud:.10,scr:.32,wear:.34,wcol:'#7580b8',dust:.045,id:'tac'});            // plástico azul violeta de las tapas
 MF.hor=mat('#1b1c1e',.42,.02,{grain:.000024,gs:.016,cloud:.22,scr:.36,wear:.26,wcol:'#5c5d60',dust:.055,id:'hor'});         // plástico negro de la puerta y de la polea
 MF.pib=mat('#20232d',.46,.04,{grain:.000060,gs:.012,cloud:.22,scr:.30,wear:.42,wcol:'#6c7080',dust:.07,id:'pib'});          // acero pintado de azul muy oscuro: barra de los pies y placa del soporte
 MF.pom=mat('#1a1a1c',.40,0,{grain:.000018,gs:.016,cloud:.20,scr:.24,wear:.20,wcol:'#4c4c4e',dust:.05,id:'pom'});            // pomos
 MF.blq=mat('#b4b1a9',.40,.80,{grain:.000010,gs:.010,cloud:.20,scr:.46,dust:.03,id:'blq'});                                     // aluminio satinado del disparador
-MF.tua=mat('#dededb',.24,.94,{brush:1,cloud:.12,scr:.30,dust:.015,id:'tua',after:`radiance=mix(radiance,vec3(${E0V.map(v=>(v*.255).toFixed(3))})*(uRoom*(.45+.55*so)),.85*(1.-smoothstep(-.45,.10,Rv.y)));`}); // tubo de aluminio de los parachoques: por debajo refleja el carril, casi blanco
 MF.crk=mat('#a07d5c',.82,0,{dust:.015,id:'crk',frag:'{float w=clamp((.0008/gW-.4)/1.4,0.,1.);vec4 a=tz(150.,0.),b=tz(46.,.4),c=tz(17.,.2);float m=smoothstep(.61,.70,b.r*.62+a.g*.38);diffuseColor.rgb*=mix(1.,.80+.40*a.r,w)*(.86+.28*c.g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.048,.026),m*.80*mix(.45,1.,w));}'}); // corcho de tapón, con sus poros
 MF.ton=mat('#c9c7bf',.45,0,{grain:.000018,gs:.022,cloud:.18,scr:.30,wear:.22,wcol:'#e2e0d9',dust:.04,id:'ton'});            // plástico gris claro del tope
 MF.pes=mat('#201f1e',.36,.18,{grain:.000016,gs:.016,cloud:.26,scr:.34,wear:.36,wcol:'#6b6257',dust:.03,id:'pes'});           // pesas ranuradas, negras
@@ -35,8 +47,8 @@ const NEW={H:55,yr:98.6,yl:96,L0:-15.5,L1:1515.5,e:15.5,Lc:130,yc:100.3,xf:65,yf
 
 /* ----- sección del carril y del carrito: la misma extrusión. [z, y, radio] ----- */
 const SEC_=(regla,hueca)=>{const d=[[52.2,0,.6],[52.2,15,.7],[46.2,15,.2],[43.2,17.6,2.2],[43.2,23.8,2.2],[46.2,26.4,.2],[52.2,26.4,.7],[52.2,39.2,.8],[41.6,39.2,.3],[41.6,44.3,.7],[30.2,44.3,1.6],[22.6,41,1.6],[-22.6,41,1.6],[-30.2,44.5,1.6]],r=regla?[[-36.1,44.5,.15],[-36.1,43.6,.1],[-47.2,43.6,.1],[-47.2,44.5,.15]]:[],t=[[-52.2,44.5,.8],[-52.2,26.4,.7],[-46.2,26.4,.2],[-43.2,23.8,2.2],[-43.2,17.6,2.2],[-46.2,15,.2],[-52.2,15,.7],[-52.2,0,.6]];return [...d,...r,...t,...(hueca?[[-38,0,.3],[-38,33,.5],[38,33,.5],[38,0,.3]]:[])]};
-// lo que se apaga el fondo de las ranuras y de los rincones de la sección: ahí la luz calculada en los vértices se queda corta
-const hundeN=G=>{const p=G.attributes.position,u=G.attributes.uv,q=(a,b,x)=>sst(a,b,x);for(let i=0;i<p.count;i++){const y=p.getY(i)*1000,z=Math.abs(p.getZ(i)*1000),f=p.getZ(i)>0;let k=0;if(y>14.5&&y<27)k=.66*q(52.4,45.5,z)*(1-.25*q(15,20.7,26.4-Math.abs(y-20.7)));if(f&&z>41.3&&y>38.9&&y<44.5)k=Math.max(k,.40*q(45.5,41.6,z)*q(44.6,40.5,y));if(z<31&&y>40.7)k=Math.max(k,.10*Math.exp(-Math.pow((z-22.6)/1.7,2)));u.setX(i,k)}return G};
+// la barra: los puntos de secAL() (fis_new_al.js) a lo largo de x, por las estaciones X. uv.x: su sitio en la tabla de reflejos. Los extremos no se cierran: los cubren las tapas
+const barraN=(S,X)=>{const {Q,n}=secAL(S),m=Q.length,P=[],N=[],U=[],I=[];for(const x of X)for(const q of Q){P.push(mm(x),mm(q[1]),mm(q[0]));N.push(0,q[3],q[2]);U.push((q[4]+.5)/(n+1),0)}for(let i=0;i<X.length-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1;I.push(a,c,b,b,c,d)}return geo(P,N,I,U)};
 /* ----- tapa de los extremos. Su grueso va de x = 0 a x = e ----- */
 const G_CAPN=(()=>{const d=[[52.6,-.2,1],[52.6,14.6,1],[48.6,14.6,.6],[43,16.9,2.8],[43,24.5,2.8],[48.6,26.8,.6],[52.6,26.8,1],[52.6,45,1.2],[30.4,45,1.5],[21.5,40.6,2]],P=[...d,...d.slice().reverse().map(p=>[-p[0],p[1],p[2]])];return placaR(redon(P,.5,3),mm(NEW.e),.0009,[-36,36].map(z=>hoyo(z,21,3.9,30)),3,.0085).applyMatrix4(MX(0,0,0,0,Math.PI/2))})();
 // s: 1, la cara de fuera es la de +x; −1, la de −x. sin: sin la hembrilla del centro
@@ -65,11 +77,11 @@ const pomoN=(B,x,z)=>B.add(lathe([[0,.0001],[.0062,.0001],[.0062,.0034],[0,.0034
 const PIN_X=46,PIE_X=1262;
 function piesN(B){const h=NEW.H;B.add(rbox(.0230,.0330,.2400,.0016,.011,2),MF.pib,Mm(PIN_X,h-16.6,0));for(const s of[-1,1]){pomoN(B,PIN_X,s*107);tornC(B,MX(mm(PIN_X),mm(h-16.6),s*.1201,s*Math.PI/2),.0030,'cruz',M.nik,s)}
  B.add(lathe([[0,.0290],[.0066,.0290],[.0075,.0340],[.0150,.0440],[.0166,.0480],[.0166,mm(h-.05)],[0,mm(h-.05)]],.0010,48,{fs:3,cell:.006}),MF.pib,Mm(PIE_X,0,0));pomoN(B,PIE_X,0);B.add(cyl(.0052,.0235,.0300,.0004,20),MF.pib,Mm(PIE_X,0,0));return B}
-function carrilN(B){const {H,L0,e}=NEW;B.add(hundeN(perfilX(SEC_(1),pasosX(0,1500,12),{cell:.0040,fs:2})),MF.anr,Mm(0,H,0));tapaN(B,Mm(L0,H,0),-1);tapaN(B,Mm(1500,H,0),1);return piesN(B)}
+function carrilN(B){const {H,L0,e}=NEW;B.add(barraN(SEC_(1),pasosX(0,1500,12)),MF.anr,Mm(0,H,0));tapaN(B,Mm(L0,H,0),-1);tapaN(B,Mm(1500,H,0),1);return piesN(B)}
 
 /* ----- carrito: el mismo perfil con sus dos tapas, la varilla de las pesas, el parachoques, las cuatro ruedas y la pantalla. Origen: su extremo de la izquierda, a la altura de su cara de abajo ----- */
 // ds: anchura de la pantalla (mm), la que da el código del montaje
-function carritoN(B,ds){const {e,Lc,yc,yl,xf,yf,zf}=NEW;B.add(hundeN(perfilX(SEC_(0,1),pasosX(e,Lc-e,8.3),{cell:.0036,fs:3})),MF.anc);tapaN(B,Mm(0,0,0),-1);tapaN(B,Mm(Lc-e,0,0),1,1);
+function carritoN(B,ds){const {e,Lc,yc,yl,xf,yf,zf}=NEW;B.add(barraN(SEC_(0,1),pasosX(e,Lc-e,8.3)),MF.anc);tapaN(B,Mm(0,0,0),-1);tapaN(B,Mm(Lc-e,0,0),1,1);
  B.add(lathe([[0,.0330],[.00185,.0330],[.00185,mm(NEW.yt-yc)],[0,mm(NEW.yt-yc)]],.0006,24,{cell:.012}),MF.vga,Mm(xf,0,0)).add(ring(.0019,.0030,.0409,.0416,.0002,26),M.nik,Mm(xf,0,0));
  parachN(B,mul(Mm(Lc,27,0),AXX));
  // ruedas: apenas asoman, dentro del hueco de abajo
