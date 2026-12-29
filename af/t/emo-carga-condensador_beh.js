@@ -31,6 +31,6 @@ require('./base.js')({p:'_emo-carga-condensador.html',w:1440,h:860},async({p,ev,
  // vista
  {const c0=await ev(()=>__app.camState());await drag([520,690],[620,680]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.dist-c0.dist)<.01&&Math.abs(c3.az-c0.az)<.001,[c0.dist,c3.dist])}
  await p.click('#augBtn');await w(400);ok('naranja encendido',await p.locator('#augBtn').evaluate(e=>e.classList.contains('on')));{const v=await ev(()=>__app.COR.L.R2.q.visible!==undefined);ok('corriente dibujable',v)}await p.click('#augBtn');await w(200);
- await bt(0).click();await w(300);const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('la sesión se conserva',g.part===s.part&&g.c===s.c&&g.n===s.n&&g.V===s.V&&g.vel===s.vel&&Math.abs(g.t-s.t)<.3,[g,s]);
+ await bt(0).click();await w(300);const g=await S();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);s=await S();ok('la sesión se conserva',g.part===s.part&&g.c===s.c&&g.n===s.n&&g.V===s.V&&g.vel===s.vel&&Math.abs(g.t-s.t)<.3,[g,s]);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.part===0&&s.on===1&&s.c===0&&s.n===4&&s.vel===1&&s.t<1,s);ok('botón del sonido',await p.locator('#sndBtn').isVisible());
 });

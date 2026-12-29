@@ -29,7 +29,7 @@ require('./base.js')({p:'_met-cal.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  q=await ev(()=>__app.GP.localToWorld(new THREE.Vector3(0,0,.018)).toArray());await toca(...q);await w(200);await p.waitForFunction(()=>!__app.AN()&&__app.S().f===2,null,{timeout:20000}).catch(()=>{});ok('tocar la clavija la enchufa',(await S()).f===2);
  q=await ev(()=>__app.GR.position.toArray());await toca(q[0],.018,q[2]);await w(200);ok('tocar el cronómetro lo para',!(await S()).run);
  // la sesión se conserva
- await ev(()=>{__app.S().vel=0});s=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);await w(400);r=await S();ok('al volver a entrar, como estaba',r.f===2&&Math.abs(r.i-s.i)<1e-4&&Math.abs(r.m-s.m)<1e-9&&r.vel===0,[r.f,r.i,s.i]);
+ await ev(()=>{__app.S().vel=0});s=await S();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);await w(400);r=await S();ok('al volver a entrar, como estaba',r.f===2&&Math.abs(r.i-s.i)<1e-4&&Math.abs(r.m-s.m)<1e-9&&r.vel===0,[r.f,r.i,s.i]);
  await p.locator('#rstBtn').click();await p.locator('#dlgYes').click();await w(400);r=await S();ok('reiniciar vuelve al principio',r.f===2&&r.vel===1&&r.t>239&&r.t<250,r.t);
  // aparatos: fuente, polímetros, balanza y cronómetro
  const K=k=>ev(k=>{__app.KEYS[k].tap({});return new Promise(r=>setTimeout(r,180))},k),lcd=o=>ev(o=>__app[o].L.s,o),bal=()=>ev(()=>__app.BAD.s);
@@ -44,7 +44,7 @@ require('./base.js')({p:'_met-cal.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  // la clavija y el vaso responden en cualquier momento
  await ev(()=>{const s=__app.S();s.vel=1;s.run=true});const an=()=>p.waitForFunction(()=>!__app.AN(),null,{timeout:20000});
  await K('clp');await an();await w(200);q=await ev(()=>{const a=__app,s=a.S();return [s.f,s.z,a.D.I,a.D.V,s.run,s.t]});ok('sacar la clavija a mitad: sin corriente, y el cronómetro sigue',q[0]===2&&q[1]===1&&q[2]===0&&q[3]===12&&q[4],q);
- await w(500);ok('el tiempo sigue corriendo',(await S()).t>q[5]);await ev(()=>{__app.S().vel=0});await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);await w(400);q=await ev(()=>[__app.S().z,__app.D.I]);ok('al volver a entrar sigue sacada',q[0]===1&&q[1]===0,q);
+ await w(500);ok('el tiempo sigue corriendo',(await S()).t>q[5]);await ev(()=>{__app.S().vel=0});await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app&&__app.BAKE.done>0);await w(400);q=await ev(()=>[__app.S().z,__app.D.I]);ok('al volver a entrar sigue sacada',q[0]===1&&q[1]===0,q);
  await K('clp');await an();await w(200);q=await ev(()=>[__app.S().z,__app.D.I,__app.S().f]);ok('meterla otra vez: vuelve la corriente',q[0]===0&&q[1]>1.6&&q[2]===2,q);
  await K('clp');await an();await btn('Nuevo hielo').click();await an();await w(150);q=await ev(()=>[__app.S().f,__app.S().z,__app.D.I]);ok('nuevo hielo con la clavija sacada',q[0]===0&&!q[1]&&q[2]===0,q);
  await p.locator('#rstBtn').click();await p.locator('#dlgYes').click();await w(400);q=[await bal()];await ev(()=>__app.KEYS.cub.tap({}));let mx=0;for(let k=0;k<12;k++){await w(70);mx=Math.max(mx,parseFloat((await bal()).replace(',','.')))}await w(300);ok('apretar el vaso vacío: la balanza marca de más y vuelve',mx>15&&(await bal())===q[0],[mx,await bal()]);

@@ -23,6 +23,6 @@ require('./base.js')({p:'_cua-int.html',w:1300,h:800},async({p,ev,S,P,w,drag,ok,
  await ev(()=>__app.refit());await w(300);await p.mouse.click(...await P(-.25,0,.24));await w(120);ok('golpe en la mesa',await ev(()=>__app.GOL.t<2),await ev(()=>__app.GOL.t));
  await rueda('la pantalla',await P(-.48+.7,.33,.05),'a');
  // sesión, vista añadida y reinicio
- await gb('0,1 / 0,5').click();await p.locator('.lzb:visible').first().click();await sim(1);const g=await S(),L=await ev(()=>__app.LAB());await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.a===g.a&&s.i===2&&s.lz===0&&s.p===g.p&&(await ev(()=>__app.LAB())).cx===L.cx,s);
+ await gb('0,1 / 0,5').click();await p.locator('.lzb:visible').first().click();await sim(1);const g=await S(),L=await ev(()=>__app.LAB());await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);s=await S();ok('sesión',s.a===g.a&&s.i===2&&s.lz===0&&s.p===g.p&&(await ev(()=>__app.LAB())).cx===L.cx,s);
  await p.click('#augBtn');for(const t of['abertura','redes','rendijas']){await p.locator('button',{hasText:t}).first().click();await w(250)}ok('naranja sin errores',await ev(()=>__app.S().p===0));await p.click('#augBtn');await p.click('#rstBtn');await p.click('#dlgYes');await w(500);d=await sim(1);s=await S();ok('reinicio',s.a===1000&&s.i===1&&s.p===0&&s.lz===1&&s.on===1&&d.lz===1,s);
 });

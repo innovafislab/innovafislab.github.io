@@ -13,5 +13,5 @@ else require('./base.js')({p:PG,w:D?430:1280,h:D?860:590,touch:D},async({p,ev,S,
  // guía y ayuda de cada parte
  for(let i=0;i<4;i++){await parte(i);const g=await ev(()=>{const s=document.querySelector('.side');return [...s.querySelectorAll('.p1,.p2,.p3,.p4')].filter(e=>getComputedStyle(e).display!=='none').every(e=>e.classList.contains('p'+document.body.dataset.part))&&!/undefined|NaN/.test(s.textContent)});ok('la guía enseña solo lo de la parte '+(i+1),g)}
  // la sesión guarda la parte y la bobina
- await parte(3);await pul(seg().nth(1));await quieto();await p.reload();await p.waitForFunction(()=>window.__app,null,{timeout:90000});await w(1200);const s=await S();ok('al volver a entrar, la misma parte y la misma bobina',s.part===3&&s.e[3].c===3,[s.part,s.e.map(e=>e.c)]);
+ await parte(3);await pul(seg().nth(1));await quieto();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app,null,{timeout:90000});await w(1200);const s=await S();ok('al volver a entrar, la misma parte y la misma bobina',s.part===3&&s.e[3].c===3,[s.part,s.e.map(e=>e.c)]);
 });

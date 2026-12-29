@@ -34,6 +34,6 @@ require('./base.js')({p:'_mod.html'},async T=>{const {p,ev,S,P,w,drag,ok,rueda}=
  ok('la cinta no se deforma al sacarla',await ev(()=>{const A=__app.CTA;const s=new THREE.Vector3().setFromMatrixScale(A.T.g.matrixWorld).x,k=new THREE.Vector3().setFromMatrixPosition(A.K.g.matrixWorld).distanceTo(new THREE.Vector3().setFromMatrixPosition(A.g.matrixWorld));return Math.abs(s*.83-A.e)<1e-6&&Math.abs(k-A.e)<1e-6}));
  await p.goBack();await w(500);x=await X();ok('atrás: se recoge y el generador vuelve a encenderse',!x.on&&x.g===1&&x.e<await ev(()=>__app.ESA(__app.S().rx)),x);await w(2500);x=await X();ok('la cinta, encima de la canaleta',x.s===1&&x.e<.002&&Math.abs(x.z[1]-.1164)<.001,x);ok('sin salir de la práctica',p.url().includes(process.env.P||'_mod'));
  await T.toca('cin');await w(300);ok('tocar la cinta abre la medida',await ev(()=>__app.CM.on));await p.goBack();await w(2500)}
- const g=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.f===g.f&&s.a===g.a&&s.x===g.x&&s.wv===g.wv,s);
+ const g=await S();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',s.f===g.f&&s.a===g.a&&s.x===g.x&&s.wv===g.wv,s);
  await p.click('#augBtn');await w(400);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.a===85&&Math.abs(s.x+.340)<1e-9&&s.dg===0&&s.wv===0,s);
 });

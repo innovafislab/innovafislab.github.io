@@ -79,7 +79,7 @@ De las que no están en el taller se puede leer el código en el propio HTML.
 ## Al abrir y al volver
 
 - Al abrirla, todo está ya montado, encendido y midiendo algo. No hay que encender ni ajustar nada antes.
-- Al salir y volver a entrar en la misma sesión se conserva lo último.
+- Al salir y volver a entrar en la misma sesión se conserva lo último. Al actualizar la página en el navegador, la práctica empieza de cero, como con ↺, con los mismos aparatos. El profesor, 29 dic 2026, del Motor de Stirling, que se abría ya calibrado: «si me salgo para atrás y vuelvo a entrar vale, pero si le doy al botón de arriba del explorador de actualizar […] sí debería volver a empezar». Lo hace `sesIni` (`core.js`), sin poner nada en la práctica, y se comprueba con `node af/t/sesion.js página.html`.
 
 ## Luz, fluidez y sonido
 

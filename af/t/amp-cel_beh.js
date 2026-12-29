@@ -38,6 +38,6 @@ require('./base.js')({p:'_amp-cel.html',w:1440,h:process.env.ANCHA?680:860},asyn
  // partes, vista, sesión y reinicio
  await p.locator('#ptabs .tab').nth(1).click();await w(150);ok('parte 2',(await S()).p===1&&await ev(()=>document.body.dataset.part==='2'));
  {const c0=await ev(()=>__app.camState());const yb=await ev(()=>innerHeight-50);await drag([720,yb],[820,yb-10]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-c0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-c0.az)<.01&&Math.abs(c3.dist-c0.dist)<.01)}
- await sl(1,.0745);await w(150);await p.reload();await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',Math.abs(s.d-.0745)<1e-9&&s.p===1&&s.u[2]===150,s);
+ await sl(1,.0745);await w(150);await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',Math.abs(s.d-.0745)<1e-9&&s.p===1&&s.u[2]===150,s);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(400);s=await S();ok('reinicio: valores del principio, en la misma parte',s.d===.1&&s.rng===1&&s.zero===0&&s.u[2]===150&&s.p===1,s);await p.click('#sndBtn');ok('sonido quitado',await p.locator('#sndBtn').evaluate(e=>e.classList.contains('mudo')));await p.click('#sndBtn');
 });

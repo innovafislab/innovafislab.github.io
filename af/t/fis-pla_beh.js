@@ -23,7 +23,7 @@ require('./base.js')({p:'_fis-pla.html'},async({p,ev,S,P,w,drag,ok,rueda})=>{let
  await p.locator('[role=tab]').nth(0).click();await paso(3);D=await dd();ok('de vuelta a la parte 1, el de 5 N queda otra vez en la mesa',D.t5===0&&D.d5[1]<.02&&!D.laz&&D.q,D);
  q=await ev(()=>{const g=__app.D5G;g.updateMatrixWorld(true);return __app.scrP(g.localToWorld(new THREE.Vector3(0,-.16,.004)))});await p.mouse.click(...q);await paso(3);ok('tocarlo también lo engancha',(await S()).p===1&&(await dd()).t5===1);
  // sesión, visualizar y reinicio
- await desl(0,33.5);await desl(1,3);await paso(4);const b=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();D=await dd();ok('sesión: la misma parte, el mismo ángulo y las mismas pesas',s.al===b.al&&s.p===1&&s.n===3&&D.q,[b,s]);
+ await desl(0,33.5);await desl(1,3);await paso(4);const b=await S();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);s=await S();D=await dd();ok('sesión: la misma parte, el mismo ángulo y las mismas pesas',s.al===b.al&&s.p===1&&s.n===3&&D.q,[b,s]);
  await p.click('#augBtn');await w(200);ok('con el botón naranja se ven las fuerzas',await ev(()=>__app.AG&&__app.AG.visible));
  {const f=await ev(()=>{const A=__app,L=o=>o.children[0].scale.y+o.children[1].scale.y,a=[A.A_P,A.A_F,A.A_N].map(L),r=A.rad(A.D.al);return [a[1]/a[0]-Math.sin(r),a[2]/a[0]-Math.cos(r)]});ok('las flechas guardan la proporción: F = P sen α, N = P cos α',f.every(v=>Math.abs(v)<1e-6),f)}
  await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio: la misma parte, a 20° y sin pesas',s.al===20&&s.p===1&&s.n===0&&!(await ev(()=>__app.AG.visible)),s);await paso(2);

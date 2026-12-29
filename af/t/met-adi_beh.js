@@ -26,7 +26,7 @@ require('./base.js')({p:'_met-adi.html'},async T=>{const {p,ev,S,P,w,drag,rueda,
  // rueda
  await rueda('el matraz',await P(.02,.07,.05),['u','q']);await rueda('la válvula',await ev(()=>{const o=__app.GB.position;return __app.scrP(new THREE.Vector3(o.x,.03,o.z+.13))}),['u']);
  // sesión, reinicio y Termodinámica
- const b=await S(),l=await lab();await ev(()=>{const g=__app.R3.getContext();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4))});await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app);s=await S();ok('sesión: vuelve el mismo montaje, con la válvula y el calibre como estaban',Math.abs(s.u-b.u)<1e-4&&Math.abs(s.q-b.q)<1e-3&&JSON.stringify(await lab())===JSON.stringify(l),[s,b]);
+ const b=await S(),l=await lab();await ev(()=>{const g=__app.R3.getContext();g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4))});await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);s=await S();ok('sesión: vuelve el mismo montaje, con la válvula y el calibre como estaban',Math.abs(s.u-b.u)<1e-4&&Math.abs(s.q-b.q)<1e-3&&JSON.stringify(await lab())===JSON.stringify(l),[s,b]);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(400);s=await S();ok('reinicio',s.u===.45&&!s.run&&s.t===0,s);
  await p.goto('http://localhost:8790/_met-adi.html?lab=termo',{waitUntil:'load'});await p.waitForFunction(()=>window.__app);q=await ev(()=>[document.body.dataset.lab,[...document.querySelectorAll('a')].map(a=>a.getAttribute('href')).filter(h=>/laboratorios/.test(h||''))]);ok('desde Termodinámica, la flecha vuelve a Termodinámica',q[0]==='termo'&&q[1].some(h=>/#termo$/.test(h)),q);
 });

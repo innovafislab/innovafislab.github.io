@@ -660,10 +660,17 @@
   });
   setInterval(function () { if (lastRd && !st.hold) renderLCD(lastRd, true); }, 450);
 
-  // lo hecho se conserva al salir y volver a entrar, mientras no se cierre la pestaña
+  // ¿se ha pulsado «actualizar» en el navegador? Si es el móvil el que había quitado la página de la memoria, no llegó a cerrarse (falta la señal k) y no cuenta
+  function actualizada(k) {
+    var r = false, s = function (v) { return function () { try { sessionStorage.setItem(k, v); } catch (e) {} }; };
+    try { var n = performance.getEntriesByType("navigation")[0]; r = sessionStorage.getItem(k) === "1" && (n ? n.type === "reload" : performance.navigation.type === 1); } catch (e) {}
+    addEventListener("pagehide", s("1")); addEventListener("pageshow", s("0")); return r;
+  }
+  // lo hecho se conserva al salir y volver a entrar, mientras no se cierre la pestaña; si se actualiza la página, se empieza de cero
   var CLAVE = "multimetro", RB = ["red", "black"];
   function guarda() { try { sessionStorage.setItem(CLAVE, JSON.stringify({ st: st, done: done, cur: cur, f: fuseMsg, l: RB.map(function (k) { return [leads[k].plug.jack, leads[k].probe.pad]; }) })); } catch (e) {} }
   function recupera() {
+    if (actualizada(CLAVE + ":f")) return;
     try {
       var q = JSON.parse(sessionStorage.getItem(CLAVE)); if (!q) return;
       Object.keys(st).forEach(function (k) { if (typeof q.st[k] === typeof st[k]) st[k] = q.st[k]; }); st.hold = false; done = q.done || {}; cur = q.cur || 0; fuseMsg = q.f || null; knAt = st.dial;

@@ -27,5 +27,5 @@ require('./base.js')({p:'_met-int.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  // circulación
  await p.locator('#augBtn').click();await w(700);ok('botón naranja: se ve la circulación',await ev(()=>__app.CIR.q.visible&&__app.CIR.m.uniforms.uA.value>.5));await p.locator('#augBtn').click();await w(700);ok('y se quita',!(await ev(()=>__app.CIR.q.visible)));
  // sesión y reinicio
- await ev(()=>{__app.setP(33);__app.avanza(700)});await w(900);a=await S();lab=await L();await p.reload({waitUntil:'load'});await w(700);b=await S();ok('al volver, todo sigue como estaba',b.P===33&&cer(b.T,a.T,.3)&&b.vel===1,[a,b]);ok('y con el mismo termómetro',JSON.stringify(lab)===JSON.stringify(await L()));
+ await ev(()=>{__app.setP(33);__app.avanza(700)});await w(900);a=await S();lab=await L();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await w(700);b=await S();ok('al volver, todo sigue como estaba',b.P===33&&cer(b.T,a.T,.3)&&b.vel===1,[a,b]);ok('y con el mismo termómetro',JSON.stringify(lab)===JSON.stringify(await L()));
  await p.locator('#rstBtn').click();await w(200);await p.locator('#dlgYes,#dlgSi').first().click();await w(500);s=await S();ok('reiniciar vuelve al principio',s.P===25&&s.vel===1&&cer(s.T,25+(await L()).k,.2),s)});

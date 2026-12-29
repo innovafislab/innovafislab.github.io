@@ -206,8 +206,14 @@
     b.addEventListener("click", function (e) { if (!e.detail) nudge(q[1]); });
   });
 
-  // al volver a entrar, la última medida
-  try { var q0 = parseFloat(sessionStorage.getItem("calibre")); if (q0 >= PMIN && q0 <= PMAX) $("slide").value = q0; } catch (e) {}
+  // ¿se ha pulsado «actualizar» en el navegador? Si es el móvil el que había quitado la página de la memoria, no llegó a cerrarse (falta la señal k) y no cuenta
+  function actualizada(k) {
+    var r = false, s = function (v) { return function () { try { sessionStorage.setItem(k, v); } catch (e) {} }; };
+    try { var n = performance.getEntriesByType("navigation")[0]; r = sessionStorage.getItem(k) === "1" && (n ? n.type === "reload" : performance.navigation.type === 1); } catch (e) {}
+    addEventListener("pagehide", s("1")); addEventListener("pageshow", s("0")); return r;
+  }
+  // al volver a entrar, la última medida; si se ha actualizado la página, desde el principio
+  if (!actualizada("calibre:f")) try { var q0 = parseFloat(sessionStorage.getItem("calibre")); if (q0 >= PMIN && q0 <= PMAX) $("slide").value = q0; } catch (e) {}
   disp();
   /* ---- acercarse: la rueda, el panel táctil o dos dedos, en el calibre y en el detalle ---- */
   var OZ = {

@@ -41,6 +41,6 @@ require('./base.js')({p:'_amp-con.html',w:D?430:1440,h:D?860:process.env.ANCHA?6
  // naranja, vista, sesión y reinicio
  await p.click('#augBtn');await w(300);ok('naranja: campo y cargas',await ev(()=>__app.CEL.q.visible));await p.click('#augBtn');await w(200);ok('naranja apagado',await ev(()=>!__app.CEL.q.visible));
  {const a0=await ev(()=>__app.camState());const yb=await ev(()=>innerHeight-50);await drag(D?[60,690]:[760,yb],D?[150,680]:[860,yb-10]);const c1=await ev(()=>__app.camState());ok('arrastrar la mesa gira la vista',Math.abs(c1.az-a0.az)>.2);await p.click('#vwBtn');await w(900);const c3=await ev(()=>__app.camState());ok('vista inicial',Math.abs(c3.az-a0.az)<.01&&Math.abs(c3.dist-a0.dist)<.01)}
- await p.locator('#ntabs .tab').nth(4).click();await fin();await p.reload();await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',s.n===4&&Math.abs((await ev(()=>__app.DN()))-.0120)<1e-9,s);
+ await p.locator('#ntabs .tab').nth(4).click();await fin();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app);await w(500);s=await S();ok('al volver a entrar sigue como estaba',s.n===4&&Math.abs((await ev(()=>__app.DN()))-.0120)<1e-9,s);
  await p.click('#rstBtn');await p.click('#dlgYes');await w(400);s=await S();ok('reinicio',s.n===0&&s.d===.36&&s.bm.fn==='CAP',s);await p.click('#sndBtn');ok('sonido quitado',await p.locator('#sndBtn').evaluate(e=>e.classList.contains('mudo')));await p.click('#sndBtn');
 });

@@ -11,7 +11,7 @@ require('./base.js')({p:'_vis.html'},async T=>{const {p,ev,S,P,w,drag,ok,rueda}=
  await p.goBack();await w(700);x=await X();ok('atrás deja de medir: el tubo vuelve a su sitio antes de que entre agua',!x.on&&x.as===1&&x.y===y1,x);await w(5200);x=await X();ok('y queda como estaba',!x.as&&!x.u[0]&&Math.abs(x.y-y1)<1e-3&&x.x[1]>.17,x);ok('sin salir de la práctica',await ev(()=>location.pathname.includes('vis')));
  await T.toca('reg');await w(300);x=await X();ok('tocar la regla abre la medida',x.on,x);await p.goBack();await w(6500);
  await T.toca('chr');await w(400);ok('tocar el cronómetro pone a recoger',(await S()).st===1);await T.toca('chr');await w(500);ok('y otra vez lo para',(await S()).st===2)}
- const a=await S();await p.reload({waitUntil:'load'});await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',Math.abs(s.y-a.y)<.002&&s.V===a.V&&s.rx===a.rx,[s.y,s.V]);
+ const a=await S();await (u=>p.goto('about:blank').then(()=>p.goto(u,{waitUntil:'load'})))(p.url());await p.waitForFunction(()=>window.__app&&(__app.BAKE.done>0||!__app.HQ));s=await S();ok('sesión',Math.abs(s.y-a.y)<.002&&s.V===a.V&&s.rx===a.rx,[s.y,s.V]);
  await p.mouse.click(...await P(.2204,.05,.074));await w(300);ok('tocar la probeta la pone a recoger',(await S()).st===1);
  await p.click('#augBtn');await w(100);await p.click('#rstBtn');await p.click('#dlgYes');await w(300);s=await S();ok('reinicio',s.st===0&&s.V===0&&Math.abs(s.y-.1535)<1e-3,s.y);
 });
