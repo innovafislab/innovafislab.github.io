@@ -215,7 +215,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 @media (min-width:821px) and (max-width:1200px) and (min-height:521px){header{gap:8px 10px;padding:8px 12px}.tabs:not(.t2) .pl{display:none}header h1{font-size:clamp(17px,1.9vw,22px)}header .tabs .tab{padding:5px 9px;font-size:13px}header .encb .encl{display:none}}
 @media (min-width:821px) and (max-width:1000px) and (min-height:521px){.tab .pr{display:none}header .tabs .tab{min-width:34px}}
 body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important}</style>
-<style>@media (min-height:521px){.mctl .mrow.acts .mmbtn span{text-align:center;line-height:1.08}.mctl .mrow.acts .mmbtn small{display:block}}</style>
+<style>@media (min-height:521px){.mctl .mrow.acts .mmbtn span{text-align:center;line-height:1.08}.mctl .mrow.acts .mmbtn small{display:block}}
+/* a pantalla completa, los mandos van al lado de los símbolos de la ficha y de la guía, no debajo: así el montaje sale igual de grande y los rótulos no cambian de sitio */
+@media (min-width:821px) and (min-height:521px){html body.pcom:not(.pcl) .left>.mctl:not(.bt){margin:0 76px 0 0}}</style>
 <header><a class="back" href="laboratorios.html#electromagnetismo" aria-label="Volver al Laboratorio de Electromagnetismo">←</a><h1>Transformador</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
