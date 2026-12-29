@@ -39,7 +39,7 @@ SUB=np.arange(0,nb,1) # los puntos en los que se mira si la mano se mete en algo
 def coloca(X,R,o,I=None):
     M=huesos(X);I=SUB if I is None else I;Z=(W[I][:,:,None,None]*M[BO[I]]).sum(1);V=np.einsum('nij,nj->ni',Z[:,:,:3],P[I])+Z[:,:,3];return V@R.T+o,M
 # contactos: [(dedo, t, a, f(p) -> (distancia con signo a la superficie, normal hacia fuera), {'p': punto o None, 'wp':…, 'wn':…})]
-def ajusta(cont,sdf,e,R0,o0,x0=P0,rm=(0,)*8,we=1.,holg=.6,wx=.42,f=None,wf=2.,it=80,libre=(),wsdf=.9,mu0=(-14,2),smu=(16,9),wR=0.,wo=0.):
+def ajusta(cont,sdf,e,R0,o0,x0=P0,rm=(0,)*8,we=1.,holg=.6,wx=.42,f=None,wf=2.,it=80,libre=(),wsdf=.9,mu0=(-14,2),smu=(16,9),wR=0.,wo=0.,mas=None): # mas(R, o): otras condiciones, como el giro del antebrazo (anat.py)
     x0=np.asarray(x0,float);r0=RO.from_matrix(R0)
     no=np.ones(nb,bool)
     for fd,_ in libre: # puntos que pueden tocar: las últimas falanges que agarran
@@ -56,6 +56,7 @@ def ajusta(cont,sdf,e,R0,o0,x0=P0,rm=(0,)*8,we=1.,holg=.6,wx=.42,f=None,wf=2.,it
         out+=list((x-x0)/SG*wx)
         if wR:out+=list(v[13:16]*wR)
         if wo:out+=list((o-o0)*wo)
+        if mas:out+=list(mas(R,o))
         return np.array(out)
     v0=np.r_[np.clip(x0,LO+.1,HI-.1),0,0,0,o0];lo=np.r_[LO,-3,-3,-3,np.asarray(o0)-400];hi=np.r_[HI,3,3,3,np.asarray(o0)+400]
     s=least_squares(res,v0,bounds=(lo,hi),max_nfev=it,x_scale=np.r_[np.full(13,10.),.3,.3,.3,20,20,20]);v=s.x;x=v[:13];R=(RO.from_rotvec(v[13:16])*r0).as_matrix();o=v[16:19];mu=muneca(R,e);X=X24(x,(mu[0],mu[1],0),rm);V,M=coloca(X,R,o);d=sdf(V)

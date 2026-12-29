@@ -33,22 +33,25 @@ class Cosa:
         q,i=s.K.query(V,k=1,distance_upper_bound=m);r=np.full(len(V),float(m));k=np.isfinite(q);D=((V[k]-s.p[i[k]])*s.n[i[k]]).sum(1);g=np.sign(D);r[k]=g*q[k];return r
 def mat(e):return np.array(e).reshape(4,4).T
 def main(mov,esc,paso=2):
-    F=json.load(open(mov));R,G=carga(esc);LS=['otro','motor','medidor','oscil','balanza','crono','freno'];MB=mat(R['M']['GBQ']);MG=mat(R['M']['GEN'])
+    F=json.load(open(mov));R,G=carga(esc);LS=['otro','motor','medidor','oscil','balanza','crono'];MB=mat(R['M']['GBQ']);MG=mat(R['M']['GEN'])
     lejos=lambda p:(p[:,1]<330)&(p[:,0]>-330)&(p[:,0]<520)&(p[:,2]>-190)&(p[:,2]<520)
     est={k:Cosa(malla(G[k]),1.6,lejos) for k in LS if k in G};mesa=np.array([[[-400,0,-300],[-400,0,600],[700,0,600]],[[-400,0,-300],[700,0,600],[700,0,-300]]],float);est['mesa']=Cosa(mesa,4)
     loc=lambda t,M:((t.reshape(-1,3)/1000-M[:3,3])@M[:3,:3]*1000).reshape(-1,3,3)
     tb,tc,te=loc(malla(G['mechero']),MB),loc(malla(G['chimenea']),MB),loc(malla(G['encendedor']),MG);mb,ch,en=Cosa(tb,1.),Cosa(tc,.9),Cosa(te,.9)
     def ma(t):
         V=t.reshape(-1,3);return V,aris(np.arange(len(V)).reshape(-1,3))
+    EJ=np.array([-46.,110,0]);fre=Cosa(malla(G['freno']),1.) if G.get('freno') else None
     (Vb,Ab),(Vc,Ac),(Ve,Ae)=ma(tb),ma(tc),ma(te);AH,AS,AC=aris(TQ),aris(TS),aris(TC);out=[]
     for j in range(0,len(F),paso):
-        x,qo,b,c,gp,gq,ru,tv=F[j];b,c,gp=[np.array(v)*1000 for v in(b,c,gp)];Rg=RO.from_quat(gq).as_matrix();r=dict(t=round(j/60,2))
+        x,qo,b,c,gp,gq,ru,tv=F[j][:8];fz=F[j][8] if len(F[j])>8 else 0.;Rf=RO.from_euler('z',fz).as_matrix();b,c,gp=[np.array(v)*1000 for v in(b,c,gp)];Rg=RO.from_quat(gq).as_matrix();r=dict(t=round(j/60,2))
         def con(n,V,A,sal=()):
             for k,o in est.items():
                 if k not in sal:
                     d,p=o.mete(V,A)
                     if d<0:r[(n,k)]=(d,p)
-            for k,o,f in(('mechero',mb,lambda V:V-b),('chimenea',ch,lambda V:V-b-c),('encendedor',en,lambda V:(V-gp)@Rg)):
+            for k,o,f in(('mechero',mb,lambda V:V-b),('chimenea',ch,lambda V:V-b-c),('encendedor',en,lambda V:(V-gp)@Rg),('freno',fre,lambda V:(V-EJ)@Rf+EJ)):
+                if o is None:continue
+               
                 if k not in sal:
                     d,p=o.mete(f(V),A)
                     if d<0:r[(n,k)]=(d,p)

@@ -1,6 +1,6 @@
 LA MANO QUE MANEJA EL MECHERO Y EL VOLANTE DEL MOTOR DE STIRLING
 
-Qué es. En app-tfe-motor-stirling.html, la mano hace los pasos de los botones: lleva el mechero a la balanza («Pesar»), lo enciende («Encender»: quita la chimenea, que está fría, prende la mecha con el encendedor, vuelve a poner la chimenea y mete el mechero en su hueco), da el impulso al volante («Impulsar»), baja la mecha con su ruedecilla («Apagar») y lo lleva otra vez a la balanza. El profesor: «que cogen el mechero por la parte de abajo plateada, no por el cristal ese cortado en oblicuo, porque ese cristal va a estar caliente».
+Qué es. En app-tfe-motor-stirling.html, la mano hace los pasos de los botones: lleva el mechero a la balanza («Pesar»), lo enciende («Encender»: quita la chimenea, que está fría, prende la mecha con el encendedor, vuelve a poner la chimenea y mete el mechero en su hueco), da el impulso al volante («Impulsar»), lo saca de su hueco cogido por la base y le sopla a la llama («Apagar») y lo lleva otra vez a la balanza. También calibra el medidor («Calibrar») y gira la rueda del freno. El profesor: «que cogen el mechero por la parte de abajo plateada, no por el cristal ese cortado en oblicuo, porque ese cristal va a estar caliente».
 
 En la página: common/tfe_mano.js (la mano, objeto MBA; MBA.fija(x, q, o) la pone en cualquier postura) y tfe-stirling/mano.js (AGM, cómo coge cada cosa, y MEH, los trabajos). A diferencia del medidor de par, no hay fotogramas guardados: el camino se calcula al vuelo, porque los sitios cambian con la pantalla (LAY, en a.js). La piel es la de la fuente de Stefan-Boltzmann de Cuántica (piel_c.webp y piel_n.webp), la que más le gusta. Es la misma malla que ../stirling.
 
@@ -14,8 +14,20 @@ De dónde salen las posturas (python3 en esta carpeta; hacen falta numpy, scipy,
 5. saca_ag.py         escribe AGM, para pegarlo en mano.js
 6. sit1.py            dónde se dejan el encendedor y la chimenea sin que la mano toque nada (LAY: l y h)
 
+CALIBRAR Y EL FRENO (29 dic 2026, 12:00). El profesor: «con la mano, mueves el volante de metacrilato para que la posición del émbolo sea la adecuada […] y cómo la propia mano pulsa los botones de calibración»; «no hay que bajar la mecha, sino soplar […] se retira primero el quemador hacia afuera, cogiéndolo por la base»; y del freno, «los deditos de la mano girando la rosca […] que se vea un poco el freno, que se entienda bien que se gira la rueda».
+- El orden de calibrar es el del guion: ΔT, émbolo abajo, V.
+- Los pulsadores: g_pul.py, g_pul2.py, g_pul3.py  →  pul3.pkl
+- El canto del volante, por varios sitios: g_can.py, g_can3.py … g_can6.py  →  can6.pkl. El pulgar por delante y los demás por detrás, con el brazo por encima. Con el freno puesto solo cabe a un lado (de 151° a 126°) y lo lleva en tres pasadas; más arriba, el pulgar roza la escala
+- La tuerca del freno: g_tor.py … g_tor6.py buscan el agarre; g_tor7.py saca la tabla (seis inclinaciones del freno por tres momentos de la pasada), con la tuerca siempre a la vista desde las dos vistas iniciales; g_tor8.py mira las posturas intermedias. De ahí sale tor7.pkl. apoya.py acerca el pulgar hasta que toca de verdad  →  tor9.pkl
+- saca_ag2.py escribe las tablas pul, can y tor de AGM. A las de can les faltan 0,9 mm menos en z, que se quitaron a mano para que el pulgar apoye
+- anat.py: si un brazo derecho puede ponerse así (giro del antebrazo)
+- Ojo: coge.py mide con la malla de base, que tiene pocos puntos: en una pieza pequeña, la yema puede quedar a 1 o 2 mm sin que se note. Para eso están denso.py (la piel como se dibuja), roza.py y hunde.py
+
 Comprobarlo, si se cambia algo:
   node exp.js 1280 590 S1.json página 1     las mallas del montaje (S1, apaisado; T1, móvil alto, 390 780; con 2, la parte 2)
-  SOLO=1 REC=1 node acc.js salida 1280 590 página enc "[14]"     graba un trabajo (pe0, enc, enc1, imp, apa, pes); sin SOLO ni REC, lo fotografía
+  SOLO=1 REC=1 node acc.js salida 1280 640 página enc 14 [parte]     graba un trabajo (cal, cal1, pe0, enc, imp, apa, pes, tor); sin SOLO ni REC, lo fotografía en los tiempos que se le den (0.5,0.3,…)
+  node uso.js página 1280 640 es     la práctica entera pulsando sus botones, con interrupciones; SINMANO=1, como si la mano no llegara a cargarse
+  node toque.js página 1280 640      lo que se toca en la escena: pulsadores, mechero y rueda del freno
+  python3 donde.py salida.json S2.json 2.1 motor,freno     en un instante, con qué pieza se cruza y qué dedo es
   python3 choque.py salida.json S1.json     dice cuándo y dónde se mete la mano, la manga o lo que lleva en algo. De 1 a 3 mm, donde agarra, es lo que se aplasta la yema. «mano en motor −12» es un aviso falso (la placa es de chapa); para eso, plac.py
   python3 mira.py salida.json S1.json foto.png 1.5,3     un instante, desde cuatro lados

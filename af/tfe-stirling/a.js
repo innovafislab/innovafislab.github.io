@@ -139,7 +139,7 @@ const XBO=[AX+.0520,AX+.1395],YBO=AY+.0264; // bocas: posición; altura de la qu
 
 /* ================= mechero de alcohol, dentro de su chimenea ================= */
 // Va en su propio grupo, porque se pesa y se enciende fuera del motor. Origen: el eje del mechero, a la altura de la mesa cuando está en su hueco de la placa. XBQ: dónde queda ese eje, en la placa; YBQ, YME: altura en la que se apoya y de la que sale la llama; YPB: lo que hay que restar a la altura de una superficie para posarlo en ella
-const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290,YPB=YU+.0001,GBQ=new THREE.Group(),GCH=new THREE.Group(),GRU=new THREE.Group(),MEC=new Body(GBQ);SC.add(GBQ);GBQ.add(GCH,GRU);GRU.position.y=YBQ+.0118;const RUE=new Body(GRU); // GCH: la chimenea, que se levanta para encenderlo
+const XBQ=AX+.1440,YBQ=HB+.0092,YME=YBQ+.0290,YPB=YU+.0001,GBQ=new THREE.Group(),GCH=new THREE.Group(),MEC=new Body(GBQ);SC.add(GBQ);GBQ.add(GCH); // GCH: la chimenea, que se levanta para encenderlo
 acaMec();{const B=MEC,m=MX(0,0,0);B.push(m);
  B.add(lathe([[0,YU+.0001],[.0286,YU+.0001],[.0290,YU+.0006],[.0290,HB+.0084],[.0310,HB+.0086],[.0322,HB+.0092],[.0322,HB+.0104],[.0312,HB+.0109],[.0268,HB+.0109],[.0262,HB+.0092],[0,HB+.0092]],.0005,48,{cell:.006,fs:1}),BR.ple).add(ring(.0291,.0327,HB+.0083,HB+.0090,.0003,56),M.gom);
  B.push(MX(0,YBQ,0));B.add(lathe([[0,.0002],[.0156,.0002],[.0162,.0008],[.0156,.0018],[.0136,.0024],[.0124,.0034],[.0126,.0052],[.0131,.0078],[.0131,.0096],[.0120,.0106],[.0120,.0124],[.0131,.0134],[.0132,.0168],[.0128,.0186],[.0112,.0197],[0,.0197]],.0009,48,{cell:.0024,fs:2}),BR.crq);
@@ -153,8 +153,8 @@ acaMec();{const B=MEC,m=MX(0,0,0);B.push(m);
   for(let i=0;i<=nx;i++){const x=-.0055+.0110*i/nx,e=Math.min(1,Math.min(i,nx-i)/2.2),tr=1+.10*Math.sin(i*2.9);for(const [a,b] of S){const z=a*.0016*tr*(.55+.45*e),t=b?b:hh(x,z)-(a*a>.99?.0009:0)-(1-e)*.0012+(rnd()-.5)*.00060;P.push(x+(rnd()-.5)*.00022,t,z+(rnd()-.5)*.00022);U.push(i/nx,a)}}
   strip(nx,S.length,I);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();L.push(geo(P,[...g.attributes.normal.array],I,U));
   for(let i=0;i<34;i++){const x=(rnd()-.5)*.0104,z=(rnd()-.5)*.0028,l=.0005+.0007*rnd(),g=.00018+.00020*rnd(),k=new THREE.CylinderGeometry(g*.3,g,l,4,1,true).translate(0,l/2,0).applyMatrix4(MX(x,hh(x,z)-.0005,z,(rnd()-.5)*1.5,0,(rnd()-.5)*1.7));L.push(k)}B.add(juntaG(L),BR.mec)}
- // ruedecilla que sube y baja la mecha: va aparte, porque la gira la mano (mano.js)
- RUE.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),BR.lat,AXX).add(lathe([[0,.0385],[.0066,.0385],[.0070,.0388],[.0074,.0388],[.0080,.0392],[.0080,.0407],[.0074,.0411],[.0070,.0411],[.0066,.0408],[0,.0408]],.0002,176,{mod:KN(44,.055),r0:.0078,cell:.0024}),BR.tue,AXX).done();
+ // ruedecilla que sube y baja la mecha
+ B.add(cyl(.0011,.0110,.0400,.0003,12,{cell:.01}),BR.lat,mul(MX(0,.0118,0),AXX)).add(lathe([[0,.0385],[.0066,.0385],[.0070,.0388],[.0074,.0388],[.0080,.0392],[.0080,.0407],[.0074,.0411],[.0070,.0411],[.0066,.0408],[0,.0408]],.0002,176,{mod:KN(44,.055),r0:.0078,cell:.0024}),BR.tue,mul(MX(0,.0118,0),AXX));
  B.pop();B.pop();B.done()}
 const CHI=[]; // las mallas de la chimenea
 {// chimenea: tubo de vidrio cortado en bisel, con una muesca para el eje de la ruedecilla y otra para que entre el aire
@@ -177,12 +177,12 @@ const uHO={value:1};{const hol=(f,side)=>conU(wetMat({side,depthWrite:false,blen
  // en la chimenea: motas en la parte alta y una banda a media altura
  const R=.0243,V=[],N=[],I=[],yT=b=>HB+.0565+.0310*(Math.cos(b)*.5+.5);for(let i=0;i<=64;i++){const b=i/32*Math.PI,c=Math.cos(b),s=Math.sin(b);V.push(R*c,HB+.0300-AY,R*s,R*c,yT(b)-AY,R*s);N.push(c,0,s,c,0,s);if(i){const a=2*i-2;I.push(a,a+1,a+2,a+1,a+3,a+2)}}
  pon(geo(V,N,I),'float t=atan(vL.z,vL.x),y=(vL.y+'+(AY-HB).toFixed(4)+')*1000.,c=.5+.5*cos(t),T=57.+31.*c;vec2 q=vec2(t*.15915,y/152.);float s=texture2D(tN,q*vec2(4.,5.6)).r*.60+texture2D(tN,q*vec2(7.,10.)+.4).r*.40,u=texture2D(tN,q*2.+.2).g,z=pow(c,1.4)*smoothstep(36.,66.,y+9.*(u-.5))*(.55+.45*smoothstep(T-26.,T-4.,y)),v=(1.-smoothstep(.3,3.8,abs(y-45.-6.*(u-.5))))*smoothstep(.40,.58,u)*1.05*(1.-.75*c);float e=max(z,v),h=.80-.285*e*(.72+.56*u),mo=smoothstep(h,h+.055,s)*step(.04,e);a=max(mo*(.62+.40*u),.17*z*(.35+1.3*u));k=mix(vec3(.24,.17,.11),vec3(.078,.060,.050),mo);',0,.2,14.5,GCH,0)}
-/* ----- la llama: sale de la mecha, se abre bajo el tubo y lo lame. uT: su tiempo; uA: cuánto arde; uS: 1, bajo el tubo; 0, al aire, donde acaba en punta ----- */
-const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uT:{value:0},uA:{value:1},uS:{value:1},uZ:{value:1},tN:{value:NOISE}},vertexShader:'varying vec2 vP;uniform float uZ;void main(){vP=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vec3 y=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),x=normalize(cross(y,vec3(0.,0.,1.)));c.xyz+=(x*position.x+y*position.y)*uZ;gl_Position=projectionMatrix*c;}',
- fragmentShader:`varying vec2 vP;uniform float uT,uA,uS;uniform sampler2D tN;float ns(vec2 p){return texture2D(tN,p).r*.6+texture2D(tN,p*2.03+.37).r*.4;}
+/* ----- la llama: sale de la mecha, se abre bajo el tubo y lo lame. uT: su tiempo; uA: cuánto arde; uS: 1, bajo el tubo; 0, al aire, donde acaba en punta; uB: el soplo que la apaga, de 0 a 1, que viene de la izquierda y de delante, por donde el vidrio es más bajo: la tumba y la hace temblar ----- */
+const LLM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{uT:{value:0},uA:{value:1},uS:{value:1},uB:{value:0},uZ:{value:1},tN:{value:NOISE}},vertexShader:'varying vec2 vP;uniform float uZ,uB,uT;void main(){vP=uv;vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vec3 y=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),x=normalize(cross(y,vec3(0.,0.,1.)));c.xyz+=(x*position.x+y*position.y)*uZ;float h=clamp(position.y/.0225,0.,1.25);c.xyz+=(viewMatrix*vec4(.0150,-.0062,-.0080,0.)).xyz*pow(h,1.5)*uB*(.86+.20*sin(uT*47.-h*3.)+.13*sin(uT*83.+1.-h*5.));gl_Position=projectionMatrix*c;}',
+ fragmentShader:`varying vec2 vP;uniform float uT,uA,uS,uB;uniform sampler2D tN;float ns(vec2 p){return texture2D(tN,p).r*.6+texture2D(tN,p*2.03+.37).r*.4;}
 void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=22.5*mix(.30,1.,uA),h=p.y/H,t=uT,hh=clamp(h,0.,1.2);
  // vaivén: despacio abajo, más arriba
- float s=(ns(vec2(h*.045-t*.36,.13))-.5)*7.*smoothstep(0.,1.,h)+(ns(vec2(h*.09-t*.80,.61))-.5)*3.2*hh,x=p.x-s,u=smoothstep(.50,1.02,h),w=mix(5.9*sqrt(max(0.,1.-.93*hh*hh))*(1.-.18*hh),mix(5.9,4.9,smoothstep(0.,.35,h))+8.2*u*u,uS);
+ float s=(ns(vec2(h*.045-t*.36,.13))-.5)*7.*smoothstep(0.,1.,h)+(ns(vec2(h*.09-t*.80,.61))-.5)*3.2*hh+(ns(vec2(h*.16-t*2.6,.37))-.5)*9.*hh*uB,x=p.x-s,u=smoothstep(.50,1.02,h),w=mix(5.9*sqrt(max(0.,1.-.93*hh*hh))*(1.-.18*hh),mix(5.9,4.9,smoothstep(0.,.35,h))+8.2*u*u,uS);
  float f=ns(vec2(p.x*.0075+.3,h*.060-t*.50)),e=1.-abs(x)/(w*(.92+.24*f)),b=smoothstep(0.,.80,e)*smoothstep(-.14,.08,h)*(1.-smoothstep(.96,1.07,h+.05*(1.-f)));
  // abajo, violeta y casi transparente; hacia arriba, una lengua melocotón, sin borde, que se mueve de un lado a otro
  float vi=b*(.62-.44*smoothstep(.10,.80,h))+.30*smoothstep(0.,.22,e)*(1.-smoothstep(.22,.60,e))*smoothstep(-.12,.06,h)*(1.-smoothstep(.25,.85,h));
@@ -192,7 +192,7 @@ void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=2
  float k=smoothstep(.76,.97,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(14.,3.5,abs(p.x-s*.5));c+=vec3(1.,.44,.20)*k*.26*(.55+.7*f)*b*uS;
  // tapa en parte lo que tiene detrás: si solo sumara luz, delante de algo blanco no se vería
  c=min(c*uA*1.05,vec3(1.));gl_FragColor=vec4(c,.62*max(c.r,max(c.g,c.b)));}`});
-const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GBQ.add(LLG);LLG.position.set(0,YME-.0015,0);
+const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031,1,10).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GBQ.add(LLG);LLG.position.set(0,YME-.0015,0);
 
 MOT.done();
 
