@@ -216,7 +216,8 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 @media (min-width:821px) and (max-width:1000px) and (min-height:521px){.tab .pr{display:none}header .tabs .tab{min-width:34px}}
 body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important}</style>
 <style id="act">.mctl .mmbtn .two{display:inline-block;line-height:1.04;font-size:.88em}.mctl .mrow.acts .mmbtn{padding-left:4px;padding-right:4px}.segs.vel .seg{font-size:12.5px;padding-left:4px;padding-right:4px}.mctl .mrow.cob .seg{white-space:nowrap}
-@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 46%!important}html body:not(#_) .mctl .mrow.cob .seg{font-size:11.5px!important;padding:0 1px!important}}</style>
+@media (orientation:landscape) and (max-height:520px){html body:not(#_) .mctl .mrow.acts .msel{flex:1 1 46%!important}html body:not(#_) .mctl .mrow.cob .seg{font-size:11.5px!important;padding:0 1px!important}}
+/* la fila de la tensión (parte 3) ocupa lo mismo que la de las otras dos partes */html body:not(#_) .mctl .mrow.ten3{margin-bottom:2px!important}@media (min-width:821px) and (min-height:521px){html body:not(#_) .mctl .mrow.ten3{min-height:22px!important;align-items:center}}</style>
 <header><a class="back" href="laboratorios.html#electromagnetismo" aria-label="Volver al Laboratorio de Electromagnetismo">←</a><h1>Curva de carga de un condensador</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
@@ -3156,7 +3157,7 @@ partes([['1','capacidad'],['2','resistencia'],['3','tensión']],()=>S.part,setPa
 // un botón por condensador en la parte 1 y por número de resistencias en la 2; en la 3, la tensión de la fuente
 {const row=mcRow('segs cob');row.setAttribute('role','group');for(let j=0;j<4;j++){const b=document.createElement('button');b.type='button';b.className='mmbtn seg';b.onclick=()=>S.part?setN(j+1):setC(j);row.appendChild(b);MC.push(()=>{const v=S.part===1||S.part===0&&j<3;if(b._v!==v){b._v=v;b.style.display=v?'':'none'}const t='<span>'+(S.part?(j+1)+' MΩ':NOC[j]+' µF')+'</span>',on=S.part?S.n===j+1:S.c===j;if(b._t!==t){b._t=t;b.innerHTML=t}if(b._on!==on){b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}})}
  MC.push(()=>{const v=S.part<2;if(row._v===v)return;row._v=v;row.style.display=v?'':'none';row.setAttribute('aria-label',S.part?'Resistencias en serie':'Condensador')})}
-{const r=mcSl(()=>S.part===2?{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:12,s:.05,f:.1,g:()=>S.V,w:setV,hl:'V'}:null).parentNode;MC.push(()=>{const v=S.part===2;if(r._v===v)return;r._v=v;r.style.display=v?'':'none'})}
+{const r=mcSl(()=>S.part===2?{l:()=>'Tensión',n:'Tensión de la fuente',a:0,b:12,s:.05,f:.1,g:()=>S.V,w:setV,hl:'V'}:null).parentNode;r.classList.add('ten3');MC.push(()=>{const v=S.part===2;if(r._v===v)return;r._v=v;r.style.display=v?'':'none'})}
 mcTabs([[0,'Pausa'],[1,'×1'],[5,'×5'],[15,'×15']],()=>S.vel,setVel,'Paso del tiempo').classList.add('vel');
 mcActs([{go:true,h:()=>S.sw?'<span>Cargar</span>':'<span>Descargar</span>',on:conmuta},{h:()=>{const p=podP(MET.pos);return '<span class="two">Polímetro<br><small>'+p.sy+' '+p.lab+'</small></span>'},on(){zoomTo('a1',...MET.vista())}},{h:()=>zb&&zb.key==='ho'?'<span class="two">Volver al<br>montaje</span>':'<span class="two">Ver el<br>esquema</span>',on(){zoomTo('ho',...hojaV());mcSync()}}]);
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
