@@ -60,4 +60,4 @@ def fhz(en,gas,luz=False):
     N='<b style="display:inline-block;width:1.42em;height:1.42em;line-height:1.42em;border-radius:50%%;background:%s;color:#fff;margin-right:.4em">%d</b>'
     fr=''.join('<span style="grid-area:1/1;visibility:%s">'%('visible' if i==1 else 'hidden')+N%(AZ,i+1)+a+' <b style="display:block;color:var(--fhc,#3f6cb0)">'+b+'</b></span>' for i,(a,b) in enumerate(FR))
     i1=s1.index('<svg ');s1=s1[i1:s1.index('</svg>')+6];s2=s2[s2.index('<svg '):s2.index('</svg>')+6]
-    return '<figure class="esq fhz" style="margin:2px 0 14px"><style>html.dk .fhz{--fhc:#69a8e4}</style>'+s1+'<div class="fra" style="display:grid;margin:8px 4px 2px;font-size:.95em;line-height:1.38;text-align:center">'+fr+'</div>'+s2+'</figure>\n'
+    return '<figure class="esq fhz" style="margin:2px 0 14px"><style>html.dk .fhz{--fhc:#69a8e4}</style>'+s1+'<div class="fra" style="'+FRN+'">'+fr+'</div>'+s2+'</figure>\n'
