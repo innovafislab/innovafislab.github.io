@@ -4,7 +4,7 @@ CAR='fai-aco'
 def d(en):
     t=lambda a,b:b if en else a;Y=14;X1,X2=44,104;LG=98;o=TE(X1-24,X2+24,Y)
     for X in (X1,X2):o+=L(X,Y,X,Y+LG,GR,1,'3 3')
-    o+=PA('h1','',None,1.5)+PA('h2','',None,1.5)+PA('hm','',AZ,1.7)+GC('ms',B(-6,0,12,11,AZ,1.5)+T(0,25,'_M_',AZ,13))+GC('e1',Bc(0,0,8.5,NA)+T(0,24,'1',NA,12.5))+GC('e2',Bc(0,0,8.5,RO)+T(0,24,'2',RO,12.5))
+    o+=PA('h1','',None,1.5)+PA('h2','',None,1.5)+PA('hm','',AZ,1.7)+GC('ms',B(-9,0,18,16,AZ,2)+T(0,12.5,'_M_','#fff',12))+GC('e1',Bc(0,0,8.5,NA)+T(0,24,'1',NA,12.5))+GC('e2',Bc(0,0,8.5,RO)+T(0,24,'2',RO,12.5))
     o+=K(146,Y,146,Y+LG,'_L_',NA,9,5)+L(132,Y+LG,142,Y+LG,NA,1,'2 3')
     # lo que hace cada uno, a lo largo del tiempo
     for k,(y,n,c) in enumerate(((46,'1',NA),(100,'2',RO))):o+=L(186,y,336,y,GR,1.1)+T(180,y+5,n,c,12.5,'end')+PA('g%d'%(k+1),'',c or 'currentColor',1.7)

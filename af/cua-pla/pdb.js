@@ -7,15 +7,15 @@ DBOTO=DBOT}
 // Se mueve unos segundos y se para (el profesor, 29 dic 2026; common/cua_dib.js); al cambiar un mando vuelve a moverse otros pocos, y una flechita lo repite. Parado, si unos electrones llegan y otros no, enseña el esquema quieto (.est), con el camino de uno rápido y el de uno lento; si no, se queda como estaba. TV, TM: lo que se mueve al abrir y al tocar algo; qu, lo que le queda
 // Medidas del dibujo (af/esq/cua_pla.py): k y a, cátodo y ánodo; y, altura del haz; yb, extremo de las placas; yc, el cable. v: velocidad con 1 eV; f, w: la de los fotones y la del cable; n: fotones por segundo; c: el color de cada filtro, que se lea con la página clara y con la oscura
 const PLD={k:304,a:170,y:46,yb:114,yc:166,v:165,f:150,w:95,n:4.2,c:['#7a45e6','#9257ee','#3f78f2','#23a455','#d39c00'],si:'#5583c4',no:'#8b98a6'};
-const PLT={TV:15,TM:8};var PLV=null,PLF=0,plaR=0;const saleE=()=>{plaR=(plaR+.618034)%1;return 1-.92*Math.pow(plaR,1.3)}; // la energía con que sale cada electrón, respecto de la máxima
+const PLTM={TV:15,TM:8};var PLV=null,PLF=0,plaR=0;const saleE=()=>{plaR=(plaR+.618034)%1;return 1-.92*Math.pow(plaR,1.3)}; // la energía con que sale cada electrón, respecto de la máxima
 function plaLee(){if(PLV){cancelAnimationFrame(PLV.r);PLV.o.disconnect();PLV=null}const s=document.querySelector('#side .pla');if(!s)return;
- const q=k=>[...s.querySelectorAll('.'+k)],P=PLV={s,mov:q('mov')[0],fil:q('fil')[0],luz:q('luz')[0],tap:q('tap')[0],lam:q('lam')[0],ele:q('ele')[0],sig:q('sig'),F:[],E:[],ac:0,t:0,r:0,ve:false,c:'',g:'',qu:PLF?0:PLT.TV,est:q('est')};P.fl=DBOTO(s.closest('figure'),()=>plaVa(PLT.TM));plaQuieto(0);
+ const q=k=>[...s.querySelectorAll('.'+k)],P=PLV={s,mov:q('mov')[0],fil:q('fil')[0],luz:q('luz')[0],tap:q('tap')[0],lam:q('lam')[0],ele:q('ele')[0],sig:q('sig'),F:[],E:[],ac:0,t:0,r:0,ve:false,c:'',g:'',qu:PLF?0:PLTM.TV,est:q('est')};P.fl=DBOTO(s.closest('figure'),()=>plaVa(PLTM.TM));plaQuieto(0);
  P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve||P!==PLV)return;P.ve=v;P.t=0;if(v)P.r=requestAnimationFrame(plaMueve);else cancelAnimationFrame(P.r)});P.o.observe(s);for(let i=0;i<220;i++)plaPaso(.02);if(PLF)plaQuieto(1)}
 // q: 1, se para; 0, se mueve
 function plaQuieto(q){const P=PLV,U=Math.max(0,D.U+D.vn),e=q&&S.on&&!S.sh&&!vuela()&&U>.02&&U<UZ[S.fi]*.98;P.est.forEach(x=>x.style.display=e?'':'none');P.mov.style.display=e?'none':'';P.fl.v(q);PLF=q}
 function plaVa(t){const P=PLV;if(!P)return;P.qu=Math.max(P.qu,t);if(PLF){plaQuieto(0);cancelAnimationFrame(P.r);P.t=0;if(P.ve)P.r=requestAnimationFrame(plaMueve)}}
 // lo llama wSync: si ha cambiado algo de lo que enseña el dibujo, se mueve otra vez
-function plaMira(){const P=PLV;if(P&&PLF&&plaG()!==P.g)plaVa(PLT.TM)}
+function plaMira(){const P=PLV;if(P&&PLF&&plaG()!==P.g)plaVa(PLTM.TM)}
 function plaG(){const f=v=>v.toFixed(2);return [S.fi,S.on,f(D.shu||0),f(Math.max(0,D.U+D.vn)),f(FIL[S.fi].u)].join()}
 // lo que no se mueve solo: el color del filtro, la lámpara, la tapa y los signos de la tensión
 function plaDib(){const P=PLV;if(!P)return;const U=Math.max(0,D.U+D.vn),f=v=>v.toFixed(2),g=plaG();if(g===P.g)return;P.g=g;const c=PLD.c[S.fi];if(c!==P.c){P.c=c;for(const e of[...P.fil.children,...P.luz.children])e.setAttribute('fill',c);for(const e of P.est[0].children)for(const k of['stroke','fill'])if(e.getAttribute(k)&&e.getAttribute(k)!=='none')e.setAttribute(k,c)}

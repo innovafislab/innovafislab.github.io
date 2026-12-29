@@ -1,33 +1,43 @@
-# Momento y momento angular: el plato visto un poco desde arriba, con el hilo que sale de su canal, la polea, la masa que cuelga y la puerta; en el último caso, lo que se comprueba en cada parte. Lo mueve af/mec-ang/dib.js
+# Momento y momento angular: el plato visto desde arriba, con el hilo que sale tangente de su canal, la polea, la masa que cuelga y la puerta; a la derecha, la gráfica de lo que se comprueba en cada parte, que se dibuja a la vez que gira. Lo mueve af/mec-ang/dib.js
+# El profesor, 29 dic 2026, 01:23, del dibujo de antes, en perspectiva y con dos barras: «es mejorable». De frente se ve el giro y se ve el ángulo de verdad, y la gráfica dice cómo crece. Con las franjas azules del plato del laboratorio, y la puerta, la polea y la pantalla en el lado en que están en la mesa
 from mov import *
 CAR='mec-ang'
-X,Y,RX,RY=112,64,88,37          # centro del plato y semiejes
-pt=lambda g,k=1,dy=0:(X+RX*k*math.cos(math.radians(g)),Y+dy+RY*k*math.sin(math.radians(g)))
+# los mismos números, en dib.js: centro y radio del plato, radio del canal, polea, sitio de la masa, principio y ángulo girado
+X,Y,R0,RC,XP,RP,Y0,G0,FI=80,92,62,15,184,9,96,80,130
+pt=lambda g,r:(X+r*math.cos(math.radians(g)),Y+r*math.sin(math.radians(g)))
+def pan(g,k='',ex=''):
+    q=[pt(g-7,R0-3),pt(g+7,R0-3),pt(g+7,R0+9),pt(g-7,R0+9)];return '<path%s d="M%sZ" fill="currentColor"%s/>'%(' class="%s"'%k if k else '','L'.join('%s %s'%(f(x),f(y)) for x,y in q),ex)
 def d(en,p):
-    t=lambda a,b:b if en else a;o=E(X,Y,RX,RY,None,1.8,'rgba(85,131,196,.14)')+GC('ra',''.join(Bc(*pt(g,.93),2.3,GR) for g in range(0,360,45)))
-    # el canal del eje, con su radio, y el hilo, que sale tangente por detrás y pasa por la polea
-    r1,r2=28,28*RY/RX;h=6;yh=Y-h/2-r2;xp=246;rp=10
-    o+=D('M%s %sv%sA%s %s 0 0 0 %s %sv%s'%(f(X-r1),f(Y-h),f(h),f(r1),f(r2),f(X+r1),f(Y),f(-h)),None,1.5,'rgba(139,152,166,.35)')+E(X,Y-h,r1,r2,None,1.5,'rgba(139,152,166,.20)')+L(X,Y-h,X,yh,None,1.7)+Bc(X,Y-h,2,'currentColor')+T(X-6,Y-h/2-2,'_r_',None,13,'end')
-    o+=L(X,yh,xp,yh,None,1.3)+FL('fh',X,yh,X+40,yh,RO,2.5,9)+C(xp,yh+rp,rp,None,1.8)+Bc(xp,yh+rp,1.8,'currentColor')+PA('hi','M%s %sV78'%(f(xp+rp),f(yh+rp)),None,1.3)
-    o+=GC('ma',B(-11,0,22,22,NA,2)+T(0,16,'_m_','#fff',14)+GC('m2',B(-11,22,22,22,NA,2)+L(-11,22,11,22,'#fff',1)+T(0,38,'_m_','#fff',14),NV)+GC('pe',FL('fp',0,24,0,46,RO,2.5,9)+T(8,42,t('peso','weight'),RO,12.5,'start')),TR(xp+rp,70))
-    o+=T(X,Y-RY-6,t('plato','turntable'),None,12.5)+T(X,Y+r2+12,t('canal','groove'),None,12)+T(208,yh-7,t('hilo','thread'),None,12.5)+T(xp+1,yh-7,t('polea','pulley'),None,12.5,'start')
-    # la puerta, el ángulo que gira la pantalla hasta su haz y la pantalla
-    x=pt(180,1.075)[0];o+=P([(x+9,Y-17),(x-9,Y-17),(x-9,Y+17),(x+9,Y+17)],None,2.2)+PA('hz','M%s %sV%s'%(f(x),Y-14,Y+14),RO,1.8,'3 2.5')+T(x-10,Y-26,t('puerta','gate'),None,12.5,'start')
-    a,b=pt(84,.80),pt(174,.80);o+=D('M%s %sA%s %s 0 0 1 %s %s'%(f(a[0]),f(a[1]),f(RX*.80),f(RY*.80),f(b[0]),f(b[1])),NA,1.6)+V(b[0],b[1],math.radians(-84),NA,7)+T(X-46,Y+17,'_φ_',NA,14)
-    a,b=[pt(g) for g in (66,84)];c,e=[pt(g,1.16) for g in (84,66)];o+='<path class="pn" d="M%s %sL%s %sL%s %sL%s %sZ" fill="currentColor"/>'%tuple(f(v) for q in (a,b,c,e) for v in q)+GC('tn',T(0,0,t('pantalla','screen'),None,12.5,'start'),TR(pt(66,1.16)[0]+8,pt(75,1.16)[1]+8))
-    o+=GC('mr',''.join(Bc(*pt(84+96*(j/4)**2,1.0),3,NA) for j in range(5)),NV)
-    # dos magnitudes, a la vez
-    q={1:(t('tiempo, _t_','time, _t_'),t('ángulo, _φ_','angle, _φ_')),2:(t('tiempo, _t_','time, _t_'),t('velocidad, _ω_','velocity, _ω_')),3:(t('momento','torque'),t('aceleración, _α_','acceleration, _α_'))}[p]
-    for j,(k,c) in enumerate((('b1',GR),('b2',AZ))):y=128+18*j;o+=T(106,y+11,q[j],c if j else None,12.5,'end')+B(112,y,120,13,GR,3,.18)+'<rect class="%s" x="112" y="%s" width="60" height="13" rx="3" fill="%s"/>'%(k,y,c)
-    if p<3:o+=GC('tk',L(172,125,172,144,None,1.6)+L(142 if p==1 else 172,143,142 if p==1 else 172,162,None,1.6),NV)
-    s=svg(344,176,o,t('Un plato horizontal, visto un poco desde arriba. Un hilo enrollado en un canal de su eje, de radio r, sale en horizontal, pasa por una polea y sostiene una masa m. El plato gira, y la pantalla de su borde recorre un ángulo fi hasta una puerta fotoeléctrica.','A horizontal turntable, seen slightly from above. A thread wound around a groove of its axle, of radius r, leaves horizontally, goes over a pulley and holds a mass m. The turntable turns, and the screen on its rim goes through an angle phi up to a light gate.'))
-    u=[t('La pantalla corta el haz de la puerta. El cronómetro mide el tiempo que ha pasado, %s.','The screen cuts the beam of the gate. The stopwatch measures the time that has passed, %s.')%it('t'),
-       t('La pantalla corta el haz de la puerta. El tiempo que tarda en cruzarlo da la velocidad, %s.','The screen cuts the beam of the gate. The time it takes to cross it gives the velocity, %s.')%it('ω'),
-       t('Con los dos tiempos que da la puerta se calcula la aceleración angular, %s.','The two times given by the gate are used to work out the angular acceleration, %s.')%it('α')][p-1]
-    v=[t('Gira cada vez más deprisa. En el doble de tiempo, el ángulo, %s, es cuatro veces mayor.','It turns faster and faster. In twice the time, the angle, %s, is four times as large.')%it('φ'),
-       t('La aceleración es constante. En el doble de tiempo, la velocidad, %s, es el doble.','The acceleration is constant. In twice the time, the velocity, %s, is twice as large.')%it('ω'),
-       t('Con el doble de masa, el momento es el doble, y la aceleración, %s, también.','With twice the mass, the torque is twice as large, and so is the acceleration, %s.')%it('α')][p-1]
-    return FIG(s,'an%d'%p,[t('El peso tira del hilo, y el hilo hace girar el plato con un momento de fuerza constante.','The weight pulls the thread, and the thread turns the turntable with a constant torque.'),u,v],0)
+    t=lambda a,b:b if en else a;yt=Y-RC;xh=XP+RP;ym=Y0+RC*math.radians(FI);o=''
+    # la puerta, con su haz de canto; el plato, con lo que lleva girado
+    gx,gy=pt(G0+FI,R0+4);o+=R(gx-13,gy-10,26,20,None,1.7,'none',3)+T(gx-1,gy-20,t('puerta','gate'),None,12.5)
+    o+=C(X,Y,R0,None,1.8,'rgba(85,131,196,.12)')+PA('se','','none',1,None,'opacity=".14"',NA)+GC('ra','<path d="%s" fill="%s" opacity=".32"/>'%(''.join('M%s %sL%s %sA44 44 0 0 1 %s %sL%s %sA20 20 0 0 0 %s %sZ'%tuple(f(v) for q in (pt(g-7,20),pt(g-7,44),pt(g+7,44),pt(g+7,20),pt(g-7,20)) for v in q) for g in range(0,360,30)),AZ))
+    a,b=pt(G0,53),pt(G0+FI,53);o+=D('M%s %sA53 53 0 0 1 %s %s'%(f(a[0]),f(a[1]),f(b[0]),f(b[1])),NA,1.5)+V(b[0],b[1],math.radians(G0+FI+90-4),NA,7)+T(8,Y+8,'_φ_',NA,16)
+    o+=GC('mr',''.join(pan(G0+FI*(j/4)**2) for j in range(5)),'opacity=".2"')+pan(G0+FI,'pn')+Bc(gx,gy,2.8,RO).replace('<circle','<circle class="hz"')+T(pt(G0,R0+13)[0]+14,pt(G0,R0+13)[1]+3,t('pantalla','screen'),None,12.5,'start')
+    # el canal, con su radio, el hilo, que sale tangente, la polea y la masa
+    o+=C(X,Y,RC,None,1.4,'rgba(139,152,166,.35)')+L(X,Y,X,yt,None,1.6)+Bc(X,Y,2.2,'currentColor')+T(X-4,Y-3,'_r_',None,13,'end')
+    o+=L(X,yt,XP,yt,None,1.4)+C(XP,yt+RP,RP,None,1.7)+Bc(XP,yt+RP,1.8,'currentColor')+PA('hi','M%s %sV%s'%(xh,yt+RP,f(ym)),None,1.4)+FL('fh',X,yt,X+(36 if p<3 else 52),yt,RO,2.6,9)
+    o+=GC('ma',B(-11,0,22,20,NA,2)+T(0,15,'_m_','#fff',14)+GC('m2',B(-11,20,22,20,NA,2)+L(-11,20,11,20,'#fff',1)+T(0,35,'_m_','#fff',14),'' if p==3 else NV),TR(xh,ym))
+    o+=T(159,yt-7,t('hilo','thread'),None,12.5)+T(XP+9,yt-7,t('polea','pulley'),None,12.5)+T(X+10,14,t('el plato, desde arriba','the turntable, from above'),None,12.5)
+    # la gráfica: ángulo o velocidad con el tiempo, o aceleración con el momento
+    x,y,w,h=238,140,92,84;q=[t('ángulo, _φ_','angle, _φ_'),t('velocidad, _ω_','velocity, _ω_'),t('aceleración, _α_','acceleration, _α_')][p-1]
+    o+=F(x,y,x+w+13,y,None,1.5,7)+F(x,y,x,y-h-16,None,1.5,7)+T(x+6,y-h-9,q,AZ if p<3 else AZ,12.5,'start')
+    if p<3:
+        n=2 if p==1 else 1;fr=(1/2)**n;o+=T(x+w+13,y+33,t('tiempo','time'),None,12.5,'end')+PA('cu',CV(lambda u:y-h*((u-x)/w)**n,x,x+w,40),AZ,2.3)+'<circle class="pu" cx="%s" cy="%s" r="4" fill="%s"/>'%(x+w,y-h,AZ)
+        o+=GC('ct',P([(x,y-h),(x+w,y-h),(x+w,y)],NA,1.2,d='3 3')+T(x+w,y+17,'_t_',NA,14)+T(x-5,y-h+5,'_φ_' if p==1 else '_ω_',NA,14,'end'))
+        o+=GC('cm',P([(x,y-h*fr),(x+w/2,y-h*fr),(x+w/2,y)],NA,1.2,d='3 3')+T(x+w/2,y+17,'_t_/2',NA,13)+T(x-5,y-h*fr+5,'_φ_/4' if p==1 else '_ω_/2',NA,13,'end'))
+    else:
+        o+=T(x+w+13,y+33,t('momento, _M~{z}_'.replace('_M~{z}_','_M_~{z}'),'torque, _M_~{z}'),None,12.5,'end')+PA('cu','M%s %sL%s %s'%(x,y,x+w,y-h),AZ,1.6,'5 4')
+        o+=GC('cm',P([(x,y-h/2),(x+w/2,y-h/2),(x+w/2,y)],NA,1.2,d='3 3')+Bc(x+w/2,y-h/2,4,AZ)+T(x+w/2,y+16,'_mgr_',NA,12.5))
+        o+=GC('ct',P([(x,y-h),(x+w,y-h),(x+w,y)],NA,1.2,d='3 3')+Bc(x+w,y-h,4,AZ)+T(x+w-4,y+16,'2_mgr_',NA,12.5))
+    s=svg(344,178,o,t('Un plato horizontal, visto desde arriba. Un hilo enrollado en un canal de su eje, de radio r, sale tangente, pasa por una polea y sostiene una masa m. El plato gira, y la pantalla de su borde recorre un ángulo fi hasta una puerta fotoeléctrica. A la derecha, la gráfica de lo que se mide.','A horizontal turntable, seen from above. A thread wound around a groove of its axle, of radius r, leaves along the tangent, goes over a pulley and holds a mass m. The turntable turns, and the screen on its rim goes through an angle phi up to a light gate. On the right, the graph of what is measured.'))
+    u=[t('Gira cada vez más deprisa. El cronómetro mide el tiempo hasta que la pantalla corta el haz, %s.','It turns faster and faster. The stopwatch measures the time until the screen cuts the beam, %s.')%it('t'),
+       t('Gira cada vez más deprisa. Lo que tarda la pantalla en cruzar el haz da la velocidad, %s.','It turns faster and faster. The time the screen takes to cross the beam gives the velocity, %s.')%it('ω'),
+       t('Gira cada vez más deprisa. Con los dos tiempos que da la puerta se calcula la aceleración, %s.','It turns faster and faster. The two times given by the gate give the acceleration, %s.')%it('α')][p-1]
+    v=[t('En el doble de tiempo, el ángulo, %s, es cuatro veces mayor. La aceleración es constante.','In twice the time, the angle, %s, is four times as large. The acceleration is constant.')%it('φ'),
+       t('En el doble de tiempo, la velocidad, %s, es el doble. La aceleración es constante.','In twice the time, the velocity, %s, is twice as large. The acceleration is constant.')%it('ω'),
+       t('Con el doble de masa, el momento de la fuerza es el doble, y la aceleración, %s, también.','With twice the mass, the torque is twice as large, and so is the acceleration, %s.')%it('α')][p-1]
+    return FIG(s,'an%d'%p,[t('El peso de la masa tira del hilo, y el hilo hace girar el plato con un momento constante.','The weight of the mass pulls the thread, and the thread turns the turntable with a constant torque.'),u,v],2)
 DIB={'':lambda en:d(en,1),'p2':lambda en:d(en,2),'p3':lambda en:d(en,3)}
 A='Un plato horizontal gira casi sin rozamiento alrededor de un eje vertical. En un canal del eje, de radio <i>r</i>, está enrollado un hilo que pasa por una polea y sostiene una masa, <i>m</i>. El hilo ejerce sobre el plato un momento de fuerza constante. Por eso el plato gira con una aceleración angular constante, <i>α</i>, que depende de su momento de inercia, <i>I<sub>z</sub></i>.'
 B_='A horizontal turntable turns with hardly any friction around a vertical axle. A thread wound around a groove of the axle, of radius <i>r</i>, goes over a pulley and holds a mass, <i>m</i>. The thread exerts a constant torque on the turntable. That is why the turntable turns with a constant angular acceleration, <i>α</i>, which depends on its moment of inertia, <i>I<sub>z</sub></i>.'
