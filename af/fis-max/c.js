@@ -10,7 +10,7 @@ const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ec
 // Los mandos de la puerta y del cronómetro. Sin tocarlos, marcan lo que mide la práctica (D.ec: el adelanto o el retraso con el que se pone en marcha y se para el cronómetro en esta caída); al tocarlos, la puerta mide lo que pase a partir de entonces, en el modo que tenga su conmutador, y el cronómetro lo lleva quien lo pulsa. Al volver a empezar, todo vuelve a estar como lo pide la práctica
 const GA=contador('pf',1),CR=cronoV(CRO,'cr',()=>[D.ma?Math.max(0,D.tc+D.ec):D.tc,!!D.ma]),libres=()=>{GA.nuevo();CR.libre();D.re=0};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();D.re=1;GA.cero();sig()}
-function modoP(){SNM.tecla();D.re=1;GA.modo((GA.e.m+1)%PVG.n);sig()}
+function modoP(i=(GA.e.m+1)%PVG.n){SNM.tecla();D.re=1;GA.modo(i);sig()}
 const quieto=()=>D.f===0&&D.s===S.s;
 // por qué lado del eje se enrolla ahora el hilo: 1, por delante; −1, por detrás. Cambia cada vez que la rueda llega abajo, porque sigue girando en el mismo sentido
 const LADO=()=>(D.nb+D.ld)%2?-1:1;
@@ -82,7 +82,7 @@ function layout(){const t=TALL;CRG.position.set(t?.296:.342,0,t?-.126:-.050);CRG
 // de cerca, el aparato queda en medio del hueco que dejan los recuadros, que van en una columna a la derecha. v: [punto al que se mira, distancia, giro, elevación]
 const alLado=v=>{const b=box.getBoundingClientRect(),p=PIN.el.getBoundingClientRect(),x=p.left-b.left;if(p.width<20||x<b.width*.5||p.height<b.height*.4)return v;const s=(b.width-x)*v[1]*Math.tan(CAM.fov*Math.PI/360)/b.height;v[0].x+=Math.cos(v[2])*s;v[0].z-=Math.sin(v[2])*s;return v};
 const KEYS={pue:{mar:1,grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0-(q.y-y0))}}}}),dbl:()=>alLado([PUE.localToWorld(V3(.090,.010,-.002)),.46,.62,.50])},rue:{tap:soltar,des:1,dbl:()=>alLado([W.getWorldPosition(V3()),.36,.74,.20])},sop:{dbl:()=>alLado([MO.localToWorld(V3(XM,TOP-.01,ZB)),.44,.62,.10])},chr:{dbl:()=>alLado([CRG.position.clone().add(V3(0,.010,0)),.24,CRA,1.0])}};
-for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}for(let i=0;i<3;i++)teclaV('cr'+i,()=>CR.toca(i),'chr');
+for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}Object.assign(KEYS.pfm,puertaK(PVG,PUE,MP_,()=>GA.e.m,modoP,KEYS.pue.grab));for(let i=0;i<3;i++)teclaV('cr'+i,()=>CR.toca(i),'chr');
 tag(PB,'pue');tag(CUB,'pue');tag(RUB,'rue');tag(BAR,'sop');
 const HLG={pue:[PB,CUB],rue:[RUB]};
 // el encuadre es el mismo con cualquier distancia: cuenta con la puerta en los dos extremos, con los brazos de quien la sujeta y, salvo en el móvil en vertical, con el cronómetro y el calibre: ahí quedan debajo de los recuadros, y contar con ellos achicaba el montaje

@@ -7,7 +7,7 @@
  "mods": [
   "phy.js",
   "fis_viv.js",
-  "mec_viv.js",
+  "desliza.js", "puerta_des.js", "mec_viv.js",
   "mec_piezas.js",
   "fai_mal.js",
   "fai_pue.js",

@@ -39,7 +39,8 @@ const GBO=1.5*Math.PI;let BAN=1;
 function setB(b){b=cl(b,0,1);if(b<.02)b=0;if(b===S.b)return;S.b=b;sig()}
 const bomba=()=>{if(S.b>0){BAN=S.b;setB(0)}else setB(BAN>.05?BAN:1)};
 // barrera: «Cero» y conmutador
-const MOY=[.0060,.0020,-.0020,-.0060],mandos=()=>{KV.rotation.z=S.u*GIR;KBO.rotation.y=-S.b*GBO;GCT.modo.g.position.y=MOY[S.mo]}; // cada mando, donde dice el estado
+const MOY=[.0060,.0020,-.0020,-.0060],mandos=()=>{KV.rotation.z=S.u*GIR;KBO.rotation.y=-S.b*GBO;KMO.pon(S.mo)}, // cada mando, donde dice el estado
+ KMO=deslizaG({P:MOY.map(y=>[0,y]),F:()=>GCT.modo.g.parent.matrixWorld.clone().multiply(MX(0,0,.0007)),h:.0019,r:.0025,bot:q=>GCT.modo.B.casters.includes(q),lee:()=>S.mo,cambia:i=>setMo(i),corre(x){const i=Math.min(2,Math.floor(x));GCT.modo.g.position.y=MOY[i]+(MOY[i+1]-MOY[i])*(x-i)}}); // el conmutador se coge y se arrastra (desliza.js)
 function cero(){S.n=0;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;GCT.cero.g.position.z=-.0016;setTimeout(()=>{GCT.cero.g.position.z=0;invalidate()},150);sig()}
 function setMo(m){m=(m+4)%4;if(m===S.mo)return;S.mo=m;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;sig()}
 // «Empezar» pone a cero el contador y el cronómetro y lo arranca; el mismo botón lo para
@@ -69,7 +70,7 @@ const onVal=()=>{const n=V3(0,0,1).transformDirection(KV.parent.matrixWorld),o=K
 const KEYS={val:{grab(){const a=onVal();if(a===null)return null;let l=a;return {move(){const b=onVal();if(b===null)return;let d=b-l;d=Math.atan2(Math.sin(d),Math.cos(d));l=b;setU(S.u+d/GIR)},end(){}}},dbl:()=>[KV.getWorldPosition(V3()),.24,.25,.42]},
  // el regulador: arrastrándolo en círculo, o con un toque
  bom:{grab(){const n=V3(0,1,0).transformDirection(KBO.g0.matrixWorld),o=KBO.g0.getWorldPosition(V3()),an=()=>{const p=planePt(n,o);if(!p)return null;KBO.g0.worldToLocal(p);return Math.atan2(p.x,p.z)};let l=an(),v=S.b;if(l===null)return null;return {move(){const b=an();if(b===null)return;const d=Math.atan2(Math.sin(b-l),Math.cos(b-l));l=b;v=cl(v-d/GBO,0,1);setB(v)},end(){}}},tap(){bomba()},dbl:()=>[GP.position.clone().add(V3(0,.04,0)),.40,.05,.55],des:1},
- cero:{tap(){cero()},dbl:()=>vBar(),des:1},modo:{tap(){setMo(S.mo+1)},dbl:()=>vBar(),des:1},
+ cero:{tap(){cero()},dbl:()=>vBar(),des:1},modo:{grab:KMO.grab,tap:KMO.tap,mar:KMO.mar,cor:KMO.cor,dbl:()=>vBar(),des:1},
  tub:{dbl:()=>CM.on||PSR.on?false:[V3(0,YV+.004,0).applyMatrix4(GO.matrixWorld),.34,-.10,.30]},fra:{dbl:()=>[V3(0,.085,0).applyMatrix4(GO.matrixWorld),.50,-.05,.28]},bar:{dbl:()=>vBar()},baro:{tap(){BGO.t=0;if(typeof SON==='object')SON.golpe('vidrio',{v:.06,r:.72,fc:1800,pos:BAH.getWorldPosition(V3())});invalidate()},dbl:()=>[BAH.getWorldPosition(V3()),.46,0,.04],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:()=>vCr(),des:1},...CM.keys,...PSR.keys,bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
 // de cerca, la lámina cabe entera; en apaisado, a la derecha de las lecturas ampliadas
 KEYS.lmn={tap(){LMN.toca();invalidate()},dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LMN.g.scale.x,d=Math.max(.37*k/2/t,.245*k/(2*t*a)),c=LMN.cen();return [c,d,0,.04]}};tocaM(LMN.g,'lmn');

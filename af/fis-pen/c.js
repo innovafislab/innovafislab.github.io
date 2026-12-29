@@ -8,7 +8,7 @@ const D={l:LMAX,f:0,th:0,w:0,u:0,a0:0,w0:0,h:0,t:0,lc:null,T:[],v:0,vl:0,co:fals
 // Los mandos de la puerta. En la cuarta posición del conmutador, la de esta práctica, mide oscilaciones completas; en las otras tres cuenta cortes o mide otros tiempos. «Retorno a cero» borra la lectura y la memoria. Al soltar otra vez, vuelve sola a la de la práctica
 const GA=contador('pf',3);
 function aCero(){TEC.toca(PVG.t);SNM.tecla();GA.cero();D.T=[];D.v=0;D.lc=null;sig()}
-function modoP(){SNM.tecla();GA.modo((GA.e.m+1)%PVG.n);D.T=[];D.v=0;D.lc=null;sig()}
+function modoP(i=(GA.e.m+1)%PVG.n){SNM.tecla();GA.modo(i);D.T=[];D.v=0;D.lc=null;sig()}
 const largo=()=>D.l+HP.dL,corta=()=>Math.abs(largo()*Math.sin(D.th))<RS,quieto=()=>D.f===0&&D.l===S.l;
 function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=dt/n,f=a=>-GR/L*Math.sin(a);
  for(let i=0;i<n;i++){const k1=D.w,l1=f(D.th),k2=D.w+h/2*l1,l2=f(D.th+h/2*k1),k3=D.w+h/2*l2,l3=f(D.th+h/2*k2),k4=D.w+h*l3,l4=f(D.th+h*k3),b=D.th+h/6*(k1+2*k2+2*k3+k4);D.w+=h/6*(l1+2*l2+2*l3+l4);D.t+=h;
@@ -55,6 +55,7 @@ function layout(){const t=TALL;coloca(t);cPon();box.classList.toggle('alto',t);P
 // la puerta y la esfera suben y bajan juntas, y con ellas cambia la longitud
 const sLar=h=>{const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.l;return {move(){const q=planePt(n,h.point);if(q)setL(l0-(q.y-y0))}}},KEYS={pue:{grab:porGesto({v:sLar}),mar:1,dbl:()=>[V3(0,PUE.position.y-.035,0),.44,-.42,.36]},bol:{tap:soltar,grab:porGesto({v:sLar,h:lleva}),mar:1,des:1,dbl:()=>[V3(0,PUE.position.y+.004,0),.17,-.40,.20]},sop:{dbl:()=>[V3(.030,PY+.012,0),.36,-.55,.10]},cin:{tap:medir,des:1,dbl:()=>S.c?[V3(-.008,PUE.position.y,0),.20,CFI,.04]:[RGG.position.clone().add(V3(.02,.02,0)),.30,-.3,.5]}};for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
+Object.assign(KEYS.pfm,puertaK(PVG,PUE,new THREE.Matrix4(),()=>GA.e.m,modoP,KEYS.pue.grab)); // el selector de la puerta corre por su ranura; de arriba abajo, se mueve la puerta
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(Math.min(.030,Math.max(.021,DED)),12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
 const HLG={pue:[PB],bol:[BB],cin:[CTA.T,CTA.H,CTA.K]};

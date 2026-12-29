@@ -30,7 +30,7 @@ function tirar(){SNM.abre();if(D.e>=10||D.e===4&&!equ())return;if(D.e===4){Objec
 function medir(){SNM.abre();if(D.e!==0)return;D.go=0;D.gt=1;if(!GA.bien)GA.modo(GA.der);GA.cero();D.ar=1;D.tm=0;D.t1=-1;S.tr=0;sig()}
 // el pulsador de la puerta y su conmutador
 function aCero(){SNM.abre();TEC.toca(PVG.t);SNM.tecla(1.2);GA.cero();S.tr=0;D.tm=0;D.t1=-1;D.ar=GA.bien&&D.e===0&&D.g===1&&D.w>.5?1:0;sig()}
-function modoP(){SNM.abre();SNM.tecla(1.2);GA.modo((GA.e.m+1)%PVG.n);D.tm=0;D.t1=-1;S.tr=0;D.ar=GA.bien&&D.e===0&&D.g===1&&D.w>.5?1:0;sig()}
+function modoP(i=(GA.e.m+1)%PVG.n){SNM.abre();SNM.tecla(1.2);GA.modo(i);D.tm=0;D.t1=-1;S.tr=0;D.ar=GA.bien&&D.e===0&&D.g===1&&D.w>.5?1:0;sig()}
 function colgar(){SNM.abre();if(D.e===4){tirar();return}if(D.e===5){vuelve();return}if(D.e)return;if(lento()){tirar();return}D.gt=0;D.ct=1;D.go=1;D.ar=0;S.tp=0;sig()}
 function suelta2(){D.e=5;D.go=0;D.T=0;D.ph=0;D.np=0;D.vt=0;S.tp=0;D.k0=gau()*.05;D.k1=gau()*.05;CR.libre();sig()}
 function vuelve(){D.e=6;D.T=0;let d=(TAU-D.ph%TAU)%TAU;if(d>Math.PI)d-=TAU;D.p0=D.ph;D.pd=d;D.Tr=.35+.42*Math.abs(d);if(!D.vt)S.tp=0;sig()}
@@ -119,7 +119,7 @@ SCN.ty=-.19;function layout(){MCT().decompose(CAL_T.position,CAL_T.quaternion,CA
 const agH=o=>({mar:1,grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p||S.p||D.e===3)return null;let y=p.y,v=S.h;return {move(){const q=planePt(n,h.point);if(!q)return;v+=q.y-y;y=q.y;setH(v)},end(){}}}}),dbl:o});
 const KEYS={pes:Object.assign(agH(()=>[PES.position.clone().add(V3(.02,-.09,0)),.34,-.30,.14]),{tap(){if(S.p&&D.e!==4)principal()}}),reg:{dbl:()=>[V3(RGX-.02,-H0+S.h,RGZ),.40,-.10,.10]},
  dis:{dbl:()=>[PV(XD,0,0),.62,S.p?.55:.45,.18]},tam:{dbl:()=>[PV(XHI,0,0),.30,-.60,.16]},cab:{dbl:()=>[PV(0,-.01,0),.36,-.20,.14]},eje:{dbl:()=>[PV(-.14,0,0),.42,-.30,.18]},cnt:{mar:()=>D.e===4&&!CM.on?1:0,grab:porGesto({h(h){const n=V3(0,Math.sin(el),Math.cos(az)*Math.cos(el));if(D.e!==4||CM.on||n.length()<.3)return null;n.normalize();const p=planePt(n,h.point);if(!p)return null;let x=p.x,v=S.cx;return {move(){const q=planePt(n,h.point);if(!q)return;v=cl(v+(q.x-x)*1000,CXA,CXB);x=q.x;setCx(v)},end(){}}}}),dbl:()=>[PV(XCO+mm(S.cx),0,0),.34,-.45,.20]},bas:{dbl:()=>[V3(PX[S.p]-.07,.03,PZE[S.p]),.55,-.30,.45]},var:{dbl:()=>S.p?[V3(-.28,.01,-.355),.42,-.30,.60]:[PV(-.142,-.01,.01),.32,-.40,.18]},
- pfr:{tap:aCero,des:1,dbl:()=>KEYS.pf.dbl()},pfm:{tap:modoP,des:1,dbl:()=>KEYS.pf.dbl()},cr0:{tap(){CR.toca(0)},des:1,dbl:()=>KEYS.chr.dbl()},cr1:{tap(){CR.toca(1)},des:1,dbl:()=>KEYS.chr.dbl()},cr2:{tap(){CR.toca(2)},des:1,dbl:()=>KEYS.chr.dbl()},
+ pfr:{tap:aCero,des:1,dbl:()=>KEYS.pf.dbl()},pfm:{...puertaK(PVG,PTA,MPF,()=>GA.e.m,modoP),des:1,dbl:()=>KEYS.pf.dbl()},cr0:{tap(){CR.toca(0)},des:1,dbl:()=>KEYS.chr.dbl()},cr1:{tap(){CR.toca(1)},des:1,dbl:()=>KEYS.chr.dbl()},cr2:{tap(){CR.toca(2)},des:1,dbl:()=>KEYS.chr.dbl()},
  pf:{tap:()=>medir(),des:1,dbl:()=>[V3(PTA.position.x,YH-.03,PTA.position.z),.44,-.10,.16]},chr:{dbl:()=>[CRO.B.g.position.clone().add(V3(0,.01,0)),.24,0,.95]},...CM.keys};
 // el calibre solo se usa en la parte 1: en la 2, el disco no para de girar, y tocarlo no hace nada
 for(const k of['cal','csl']){const q=CM.keys[k];KEYS[k]=Object.assign({},q,{tap(){if(!S.p)q.tap()},dbl:()=>S.p?[CAL_T.position.clone().add(V3(TALL?0:.06,.01,TALL?-.06:0)),.42,TALL?.2:-.1,.80]:q.dbl()})}

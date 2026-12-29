@@ -38,8 +38,9 @@ function beltSync(q){const u=BLT.u,t=D.t,a=D.w/30;D.fb=q===undefined?D.phi:D.fb+
 function setV(v){v=cl(Math.round(v*100)/100,0,VMX);if(v===S.v)return;S.v=v;knobSync();mcSync();invalidate()}
 function setI(v){v=cl(Math.round(v*100)/100,0,2);if(v===S.im)return;S.im=v;knobSync();mcSync();invalidate()}
 function red(v){if(S.on===v)return;S.on=v;knobSync();mcSync();invalidate()}
-function knobSync(){FU.V.pon(S.v);FU.A.pon(S.im);FU.pon(S.on&&!D.par?1:0);FU.lim(lim()&&!D.par?1:0);BRS.position.x=S.pm*.0046}
-// la barrera: «Retorno a cero» y el conmutador, que pasa a la posición siguiente. D.z: puesta a cero después de «Parar», que deja quieta la cuenta; desde ahí vuelve a contar
+const PVB={n:4,k:'bco',S:PFK,sg:BRS,modo(i){BRS.position.x=i*.0046}}; // el conmutador de la barrera, para puertaK (puerta_des.js)
+function knobSync(){FU.V.pon(S.v);FU.A.pon(S.im);FU.pon(S.on&&!D.par?1:0);FU.lim(lim()&&!D.par?1:0);PVB.modo(S.pm)}
+// la barrera: «Retorno a cero» y el conmutador, que se arrastra de una posición a otra. D.z: puesta a cero después de «Parar», que deja quieta la cuenta; desde ahí vuelve a contar
 function cero(){S.n=0;S.pv=-1;D.pk=0;D.z=1;CNT.set(vt())}
 function pulsa(g,d){g.position.z=-d;invalidate();setTimeout(()=>{g.position.z=0;invalidate()},150);D.pu=(D.pu||0)+1}
 // «Empezar» pone la barrera a cero y deja el cronómetro listo: arranca con el siguiente paso de la banderita
@@ -55,7 +56,7 @@ function layout(){}
 const kMan=(K,k,mx,pon,st)=>({grab(h){const n=K.N(),p=planePt(n,h.point);if(!p)return null;let a=K.ang(p)[0],v=S[k];return {move(){const q=planePt(n,h.point);if(!q)return;const b=K.ang(q)[0];let d=b-a;if(d>180)d-=360;if(d<-180)d+=360;a=b;v=cl(v+d/(K.a1-K.a0)*mx,0,mx);pon(v)}}},
  tap(h){const [a,d]=K.ang(h.point);if(d>.0100&&a>K.a0-12&&a<K.a1+12)pon(Math.round(K.va(cl(a,K.a0,K.a1))*st)/st)},des:1,dbl:()=>{const n=K.N();return [K.g.getWorldPosition(V3()),.30,Math.atan2(n.x,n.z),Math.asin(n.y)+.10]}});
 tag(FU.V.B,'kv');FU.V.d.userData.k='kv';tag(FU.A.B,'ka');FU.A.d.userData.k='ka';FU.bot[0].e.userData.k='prt';tag(FU.bot[0].B,'prt');tag(FU.SW,'sw');tag(PFB,'bre');tag(PFK,'bco');
-const KEYS={kv:kMan(FU.V,'v',VMX,setV,5),ka:kMan(FU.A,'im',2,setI,10),prt:{tap(){pulsa(FU.bot[0].g,FU.bot[0].d)},dbl:false},sw:{tap(){if(D.par){ME.hide();red(1)}else red(S.on?0:1)},dbl:false},bre:{tap(){pulsa(BRB,.0024);cero()},dbl:false},bco:{tap(){S.pm=(S.pm+1)%4;cero();knobSync();D.pu=(D.pu||0)+1;mcSync();invalidate()},dbl:false},cel:{tap(){if(!ME.on)medir('c')},dbl:false},reg:{grab(h){if(D.rg<1)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const o=S.rx-p.x*1000;return {move(){const q=planePt(n,h.point);if(q)setR(q.x*1000+o)}}},tap(){if(!ME.on)medir('a')},dbl:()=>D.rg<1?null:[V3(S.rx/1000,YTA,-.004),.16,0,.95]},...CR.keys(()=>[V3(-.052,.012,-.158),.155,-.06,.95]),bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
+const KEYS={kv:kMan(FU.V,'v',VMX,setV,5),ka:kMan(FU.A,'im',2,setI,10),prt:{tap(){pulsa(FU.bot[0].g,FU.bot[0].d)},dbl:false},sw:{tap(){if(D.par){ME.hide();red(1)}else red(S.on?0:1)},dbl:false},bre:{tap(){pulsa(BRB,.0024);cero()},dbl:false},bco:{...puertaK(PVB,BRG,new THREE.Matrix4(),()=>S.pm,i=>{S.pm=i;cero();knobSync();D.pu=(D.pu||0)+1;mcSync();invalidate()}),dbl:false},cel:{tap(){if(!ME.on)medir('c')},dbl:false},reg:{grab(h){if(D.rg<1)return null;const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;const o=S.rx-p.x*1000;return {move(){const q=planePt(n,h.point);if(q)setR(q.x*1000+o)}}},tap(){if(!ME.on)medir('a')},dbl:()=>D.rg<1?null:[V3(S.rx/1000,YTA,-.004),.16,0,.95]},...CR.keys(()=>[V3(-.052,.012,-.158),.155,-.06,.95]),bar:{dbl:()=>[V3(HP[0]-.036,FLY,HP[1]-.010),.46,-.20,.14]},
  fu:{dbl:()=>Math.cos(az-PSR)<-.15?FU.detras():FU.vista()},mot:{dbl:()=>[V3(XM-.004,YM-.012,-.004),.34,-.62,.34]},coj:{dbl:()=>[V3(0,YB-.080,0),.34,-.30,.36]}};
 tag(MOT,'mot');tag(MPU,'mot');tag(COJ,'coj');tag(PUL,'coj');tag(CEL,'coj');for(const q of FU.B.casters)q.userData.k='fu';
 tag(BAR,'bar');tag(RGL,'reg');

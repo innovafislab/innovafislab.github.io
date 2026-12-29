@@ -10,7 +10,7 @@ const D={l:LMAX,x:XMIN,f:0,th:0,w:0,u:0,a0:0,w0:0,ep:0,tm:0,h:0,t:0,lc:null,T:[]
 // Los mandos de la puerta. En la cuarta posición del conmutador, la de esta práctica, mide oscilaciones completas; en las otras tres cuenta cortes o mide otros tiempos. «A cero» borra la lectura y la memoria. Al soltar otra vez, vuelve sola a la de la práctica
 const GA=contador('pf',3),borra=()=>{D.T=[];D.v=0;D.lc=null};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();GA.cero();borra();sig()}
-function modoP(){SNM.tecla();GA.modo((GA.e.m+1)%PVG.n);borra();sig()}
+function modoP(i=(GA.e.m+1)%PVG.n){SNM.tecla();GA.modo(i);borra();sig()}
 const largo=()=>D.l,quieto=()=>D.f===0&&D.l===S.l&&D.x===xef();
 function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=dt/n,f=a=>-GR/L*Math.sin(a);
  for(let i=0;i<n;i++){const k1=D.w,l1=f(D.th),k2=D.w+h/2*l1,l2=f(D.th+h/2*k1),k3=D.w+h/2*l2,l3=f(D.th+h/2*k2),k4=D.w+h*l3,l4=f(D.th+h*k3),b=D.th+h/6*(k1+2*k2+2*k3+k4);D.w+=h/6*(l1+2*l2+2*l3+l4);D.t+=h;
@@ -74,6 +74,7 @@ const sLar=h=>{const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!
  reg:{tap:()=>medir(2),des:1,dbl:()=>D.k?[V3(XRG,PY-D.l*Math.cos(D.th),D.l*Math.sin(D.th)),.24,-1.35,.12]:[REG.position.clone().add(V3(-.01,.0,.15)),.42,-.8,.7]}};
 for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');tag(RGB,'reg');
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
+Object.assign(KEYS.pfm,puertaK(PVG,PUE,new THREE.Matrix4(),()=>GA.e.m,modoP,KEYS.pue.grab)); // el selector de la puerta corre por su ranura; de arriba abajo, se mueve la puerta
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(Math.min(.030,Math.max(.021,DED)),12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
 const HLG={pue:[PB],bol:[BB],cin:[CTA.T,CTA.H,CTA.K],reg:[RGB]};

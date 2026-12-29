@@ -17,7 +17,7 @@ function lleva(s){D.e=2;D.T=0;D.f0=D.f;D.w=0;D.sal=s;D.Tr=.26+.30*Math.abs(D.f-S
 function medT(){SNM.abre();if(D.e===3)return;TEC.toca(PV.t);SNM.tecla(1.2);if(!GA.bien)GA.modo(GA.der);arma();sig()}
 const arma=()=>{GA.cero();D.arm=true;D.n=0;D.tt=0;S.t=0};
 // el conmutador de la puerta y su pulsador
-function modoP(){SNM.abre();SNM.tecla(1.2);GA.modo((GA.e.m+1)%PV.n);if(GA.bien)arma();sig()}
+function modoP(i=(GA.e.m+1)%PV.n){SNM.abre();SNM.tecla(1.2);GA.modo(i);if(GA.bien)arma();sig()}
 function aCero(){SNM.abre();TEC.toca(PV.t);SNM.tecla(1.2);if(GA.bien&&D.e!==3)arma();else GA.cero();sig()}
 function setF(v){v=cl(v,AMN,AMX);if(D.e===3){S.f=v;sig();return}S.f=v;D.e=0;D.w=0;D.f=v*DEG;sig()}
 /* ----- cambio de agujero: el disco se para, se afloja la tuerca, se levanta, se corre hasta el otro agujero mientras la puerta va detrás de la lengüeta, y se vuelve a apretar ----- */
@@ -50,7 +50,7 @@ const VW={S:[.36,.54],T:[0,.58],P:[-.10,.54]};
 function layout(){ADX=TALL?.125:0;ADP.g.position.x=ADX;D.x=null;wSync()}
 const KEYS={dis:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point),r=p&&Math.hypot(p.x-AX,p.z);if(!p||r<.02||D.e===3)return null;const an=q=>Math.atan2(-q.z,q.x-AX);let a=an(p),f=D.f,on=false;
   return {move(){const q=planePt(n,h.point);if(!q)return;if(!on){if(!down||!down.moved)return;on=true;a=an(q);f=D.f;D.e=0;D.w=0}const b=an(q),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f=cl(f+d,-AMX*DEG,AMX*DEG);D.f=f;D.w=0;S.f=Math.max(AMN,Math.abs(f)/DEG);sig()},end(){if(!on)return;if(Math.abs(D.f)>3*DEG)suelta();else{D.f=0;sig()}}}},dbl:()=>[V3(AX-D.a*Math.cos(D.f)*.5,YD,D.a*Math.sin(D.f)*.5),.52,-.10,.60]},
- pfr:{tap:aCero,des:1,dbl:()=>KEYS.pf.dbl()},pfm:{tap:modoP,des:1,dbl:()=>KEYS.pf.dbl()},pf:{tap:medT,des:1,dbl:()=>[V3(BX(D.a)-.030,YH+.015,.01),.40,-.12,.20]},mue:{dbl:()=>[V3(AX+.012,YM,0),.25,-.35,.30]},pom:{dbl:()=>[V3(AX,YD+.006,0),.19,-.2,.42]},reg:{tap(){MED.show()},dbl:false}};
+ pfr:{tap:aCero,des:1,dbl:()=>KEYS.pf.dbl()},pfm:{...puertaK(PV,PTA,MPF,()=>GA.e.m,modoP),des:1,dbl:()=>KEYS.pf.dbl()},pf:{tap:medT,des:1,dbl:()=>[V3(BX(D.a)-.030,YH+.015,.01),.40,-.12,.20]},mue:{dbl:()=>[V3(AX+.012,YM,0),.25,-.35,.30]},pom:{dbl:()=>[V3(AX,YD+.006,0),.19,-.2,.42]},reg:{tap(){MED.show()},dbl:false}};
 tag(DB,'dis');DB.g.traverse(q=>{if(q.isMesh){q.userData.pick=true;q.userData.k='dis'}});tag(LEN,'dis');tag(PFB,'pf');tag(MUE.B,'mue');tag(EST,'mue');tag(EJE,'mue');tag(PMB,'pom');tag(RGB,'reg');
 const HLG={dis:[DB],pf:[PFB],reg:[RGB]};
 // el disco oscila por delante y por detrás del eje: el encuadre lo tiene en cuenta
