@@ -169,6 +169,7 @@ const RGO=.0070,clampG=(B,m)=>{B.add(ring(RGO+.0001,RGO+.0009,-.0045,.0045,.0003
 // la goma: de la boquilla del manorreductor (i: qué botella) a la de entrada del serpentín
 const GOM=LAY.map(o=>BOT.map((b,i)=>{const B=new Body(SC),A=MAA(o),n=mul(MCC(o),b.n),q=(x,y,z)=>EN(A,x,y,z),bx=XBA,bz=-ZBA,P=[EN(n,0,.0305,0),EN(n,0,.0420,0),EN(n,0,.0640,0),...o.g[i],q(bx+.0480,.0350,bz-.0400),q(bx+.0440,.1150,bz-.0300),q(bx+.0280,.1960,bz-.0160),q(bx+.0080,.2180,bz-.0040),q(bx+.0004,.1900,bz),q(bx,.1560,bz),q(bx,YSH+.0200,bz),q(bx,YSH+.0034,bz)],c=relaja(new PathM(P,RGO+.0002),RGO,{s:.030}),L=c.getLength();
  B.add(new THREE.TubeGeometry(c,Math.min(300,Math.round(L/.0045)),RGO,14,false),JT.gom);clampG(B,mul(n,MX(0,.0480,0)));clampG(B,mul(A,MX(bx,YSH+.0125,bz,0,2.4)));B.done();B.cu=c;return B}));
+//@@FILE goma.js
 // los cables de las sondas, de silicona
 const CAS=LAY.map(o=>{const B=new Body(SC),A=MAA(o),T=mul(MTT(o),PMT),r=.0021;for(const i of[0,1]){const s=i?1:-1,z=.0017+DINL;cableAt(B,[EN(A,s*(XSO+.0060),YT,0),EN(A,s*(XSO+.0150),YT-.0004,0),EN(A,s*(XSO+.0330),YT-.0100,.0030),EN(A,s*(XSO+.0480),YT-.0420,.0090),...o.c[i],EN(T,DIN[i],YDI-.0060,z+.0300),EN(T,DIN[i],YDI,z+.0080),EN(T,DIN[i],YDI,z-.0020)],JT.sil,r)}B.done();return B});
 // cable de red del medidor: cruza la mesa, cae por detrás y se enchufa en la toma que lleva el propio mueble

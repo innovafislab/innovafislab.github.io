@@ -13,6 +13,7 @@
   "tfe_son.js",
   "tfe_piezas.js",
   "met_muro.js", "tfe_hoja_l.js", "tfe_hoja.js",
+  "pan_fijo.js",
   "tfe_ayu.js","ayu_gen.js"
  ],
  "aug": "Visualizar|el gas",
