@@ -47,7 +47,7 @@ function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.
  OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
 function wSync(){FUE.pon(S.on,D.lim);AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.ae?S.mo:-1);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
- const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});}
+ const o=S.on?1:0;if(LUZ.on!==o){LUZ.on=o;LUZ.a.color.set(o?0xffffff:0x15120f);LUZ.b.color.set(o?0xffffff:0x2a2926)}uFE.forEach((u,i)=>{u.value=o*sst(.86,1,FIL[i].u)*.75});plaMira()}
 /* ================= lo que se oye ================= */
 // los pulsadores, los conmutadores y los filtros tienen su golpe; la corredera de la célula y la escobilla del reóstato apenas se oyen al moverse
 const PSO={w:(g,x=0,y=0,z=0)=>V3(x,y,z).applyMatrix4(g.matrixWorld),fue:()=>PSO.w(FUE.g,0,.08,0),amp:()=>PSO.w(AMP.g,0,.08,0),m1:()=>PSO.w(M1.G,0,.08,0),m2:()=>PSO.w(M2.G,0,.08,0),reo:()=>PSO.w(RHE.cg,0,.15,0),cel:()=>PSO.w(OPT,.02,.08,.03),fil:i=>FIL[i].g.position.clone()};
@@ -112,32 +112,7 @@ function augPaso(dt){if(!AUGR.ok)return;const lamp=S.on,pu=FIL[S.fi].u===1,luz=l
  AUGR.ph+=dt*2*Math.PI*.55;const kd=Math.min(1,Math.sqrt(D.Vs/RREO/.0091)),kp=Math.sign(D.I)*Math.min(1,Math.pow(Math.abs(D.I)/480,.38)),u=AUGR.u;u.ac.uP.value=.85*Math.cos(AUGR.ph);u.ac.uA.value=lamp?.9:0;u.dc.uP.value+=kd*dt*1.4;u.dc.uA.value=kd>1e-3?.35+.6*kd:0;u.ph.uP.value+=kp*dt*1.1;u.ph.uA.value=Math.abs(kp)>1e-3?.3+.65*Math.abs(kp):0;AUGR.C.S.visible=!TALL;AUGR.C.T.visible=TALL}
 function augSync(on){if(on&&!AUGR.ok)augHaz();if(!AUGR.ok)return;AUGR.G.visible=AUGR.C.S.visible=AUGR.C.T.visible=on;if(on)augPaso(0)}
 
-/* ----- el dibujo de la guía, en movimiento ----- */
-// El profesor, 28 dic 2026, 17:10: «una especie de esquema móvil en el tiempo, donde se vean electrones que llegan al otro lado y otros que no son capaces de llegar. Y además que al variar los sliders también varíe esa ilustración».
-// Cada fotón que llega al cátodo arranca un electrón. El electrón sale con más o menos energía, hasta la máxima que permite el filtro, y la tensión lo va frenando; son los mismos valores con los que se calcula la corriente. El que llega al ánodo sigue por el cable hasta el cátodo, y el que no llega se vuelve por el vacío. Solo se mueve mientras se ve, y también en los ordenadores que llevan quitadas las animaciones de Windows, como el portátil del profesor: ahí se quedaba quieto.
-// Medidas del dibujo (af/esq/cua_pla.py): k y a, cátodo y ánodo; y, altura del haz; yb, extremo de las placas; yc, el cable. v: velocidad con 1 eV; f, w: la de los fotones y la del cable; n: fotones por segundo; c: el color de cada filtro, que se lea con la página clara y con la oscura
-const PLD={k:304,a:170,y:46,yb:114,yc:166,v:165,f:150,w:95,n:4.2,c:['#7a45e6','#9257ee','#3f78f2','#23a455','#d39c00'],si:'#e8590c',no:'#8b98a6'};
-let PLV=null,plaR=0;const saleE=()=>{plaR=(plaR+.618034)%1;return 1-.92*Math.pow(plaR,1.3)}; // la energía con que sale cada electrón, respecto de la máxima
-function plaLee(){if(PLV){cancelAnimationFrame(PLV.r);PLV.o.disconnect();PLV=null}const s=document.querySelector('#side .pla');if(!s)return;
- const q=k=>[...s.querySelectorAll('.'+k)],P=PLV={s,mov:q('mov')[0],fil:q('fil')[0],luz:q('luz')[0],tap:q('tap')[0],lam:q('lam')[0],ele:q('ele')[0],sig:q('sig'),F:[],E:[],ac:0,t:0,r:0,ve:false,c:'',g:''};q('est').forEach(e=>e.style.display='none');
- P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve||P!==PLV)return;P.ve=v;P.t=0;if(v)P.r=requestAnimationFrame(plaMueve);else cancelAnimationFrame(P.r)});P.o.observe(s);for(let i=0;i<220;i++)plaPaso(.02)}
-// lo que no se mueve solo: el color del filtro, la lámpara, la tapa y los signos de la tensión
-function plaDib(){const P=PLV;if(!P)return;const U=Math.max(0,D.U+D.vn),f=v=>v.toFixed(2),g=[S.fi,S.on,f(D.shu||0),f(U),f(FIL[S.fi].u)].join();if(g===P.g)return;P.g=g;const c=PLD.c[S.fi];if(c!==P.c){P.c=c;for(const e of[...P.fil.children,...P.luz.children])e.setAttribute('fill',c)}
- P.fil.setAttribute('opacity',f(FIL[S.fi].u));P.lam.setAttribute('opacity',S.on?1:.35);P.tap.setAttribute('opacity',f(D.shu||0));P.sig.forEach((e,i)=>e.setAttribute('opacity',f(cl(U/.55-i,0,1))))}
-function plaMas(t,o,A){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in o)e.setAttribute(k,o[k]);PLV.mov.append(e);A.e=e;return A}
-function plaMueve(now){const P=PLV;if(!P||!P.ve)return;P.r=requestAnimationFrame(plaMueve);const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(dt)plaPaso(dt)}
-function plaPaso(dt){const P=PLV;plaDib();
- const G=PLD,x0=G.k-6,x1=G.a+5,Ld=x0-x1,Em=UZ[S.fi],U=Math.max(0,D.U+D.vn),a=Math.max(2,G.v*G.v*U/(2*Ld)),f=v=>v.toFixed(1);
- // fotones: un trozo de onda, más apretada cuanto mayor es la frecuencia
- P.ele.setAttribute('opacity',P.E.some(o=>o.p>=0)?1:.35);P.ac+=S.on&&!vuela()?G.n*dt:0;if(P.ac>=1){P.ac-=1;const L=FILT[S.fi].l/76,l=20;let d='';for(let i=0;i<=40;i++){const x=-l/2+l*i/40;d+=(i?'L':'M')+f(x)+' '+(3.7*Math.sin(Math.PI*i/40)*Math.sin(2*Math.PI*x/L)).toFixed(2)}P.F.push(plaMas('path',{d,fill:'none',stroke:PLD.c[S.fi],'stroke-width':1.8},{x:102,E:Em}))}
- P.F=P.F.filter(o=>{const b=o.x+10;o.x+=G.f*dt;const c=o.x+10,tapa=S.sh&&b<=131&&c>131;if(tapa||c>=G.k-3){o.e.remove();if(!tapa&&o.E>0){const q=saleE();P.E.push(plaMas('circle',{r:3.5,fill:G.no},{x:x0,y:G.y+8*(plaR-.5),v:G.v*Math.sqrt(o.E*q),yT:72+36*((plaR*7.3)%1),yR:0,c:0,p:-1}))}return false}o.e.setAttribute('transform','translate('+f(o.x)+' '+G.y+')');return true});
- P.E=P.E.filter(o=>{let x,y,s=1;if(o.p<0){o.v-=a*dt;o.x-=o.v*dt;const d=x0-o.x,q=Ld-d;s=o.v>0&&o.v*o.v>2*a*q?1:0;if(o.v>0&&!s)o.yR=G.y+14+44*Math.min(1,(d+o.v*o.v/(2*a))/Ld);
-   const t=s?2*q/(o.v+Math.sqrt(Math.max(0,o.v*o.v-2*a*q))):(o.v+Math.sqrt(o.v*o.v+2*a*Math.max(0,d)))/a;o.y+=((s?o.yT:o.yR)-o.y)*Math.min(1,dt/Math.max(t,dt));x=o.x;y=o.y;
-   if(q<=0){o.p=0;o.y0=y}else if(o.v<0&&d<=0){o.e.remove();return false}}
-  // por el cable: baja por el ánodo, cruza la pila y el medidor y sube por el cátodo
-  if(o.p>=0){o.p+=G.w*dt;const A=G.yc-o.y0,B=G.k-G.a;x=o.p<A?G.a:Math.min(G.k,G.a+o.p-A);y=o.p<A?o.y0+o.p:Math.min(G.yc,G.yc-(o.p-A-B));if(y<G.yb-16){o.e.remove();return false}}
-  o.e.setAttribute('cx',f(x));o.e.setAttribute('cy',f(y));if(s!==o.c){o.c=s;o.e.setAttribute('fill',s?G.si:G.no)}return true})}
-LNGU.guias.push(plaLee);
+//@@FILE pdb.js
 
 /* ================= panel ================= */
 {const w=mcRow('fil'),t=document.createElement('span'),R=mcTabs(FILT.map((F,i)=>[i,String(F.l)]),()=>S.fi,setFil,'Filtro, en nanómetros');t.className='flb';t.innerHTML='<span>Filtro</span> (nm)';R.classList.add('filt');w.append(t,R)}

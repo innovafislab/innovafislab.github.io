@@ -13,7 +13,7 @@ Q0=85 # la distancia de la primera raya al tubo; las demás, en su proporción
 tg=lambda l:math.tan(math.asin(l/DEL))
 # por gas: escala (puntos por eV), niveles y transiciones: (nivel de salida, nivel de llegada, x, color sobre la página, color sobre la tira, longitud de onda, rótulo)
 GAS={'H':dict(S=38.4,N=[('_n_ = 5',2.8558),('_n_ = 4',2.5499),('_n_ = 3',1.8885),('_n_ = 2',0)],F='_n_ = 1',tub='#ffa3cf',
-  T=[(2,3,72,'#c4625a','#ff5148',656.28,'H_~{α}'),(1,3,98,'#1f93b5','#41d3ea',486.13,'H_~{β}'),(0,3,124,'#7a4fd0','#a37bff',434.05,'H_~{γ}')]),
+  T=[(2,3,72,'#cf4a43','#ff5148',656.28,'H_~{α}'),(1,3,98,'#1f93b5','#41d3ea',486.13,'H_~{β}'),(0,3,124,'#7a4fd0','#a37bff',434.05,'H_~{γ}')]),
  'Hg':dict(S=28,N=[('8,85',3.965),('7,73',2.844),('6,70',1.817),('5,46',.574),('4,89',0)],F='0',tub='#cfe6ff',
   T=[(0,2,74,'#c99a3c','#ffd23a',578.0,''),(1,3,99,'#4f9160','#4be07f',546.07,''),(1,4,124,'#4a63d8','#6f8dff',435.83,'')])}
 def dib(en,gas):

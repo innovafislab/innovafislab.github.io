@@ -28,13 +28,13 @@ def fhz(en,gas,luz=False):
     # el tubo
     o+=R(12,46,290,56,GR,1.6,'none',18)+P([(25,59),(32,64.5),(24,70),(32,75.5),(24,81),(31,88)],RO,2.2)
     o+=''.join(L(XG,a,XG,b,None,2.6) for a,b in ((51,56),(61,66),(82,87),(92,97)))+L(XC,54,XC,94,None,3.8)+L(XC,YE,XM-13,YE,None,1.6)
-    a=ATO[9];o+=g('ato',''.join(C(x,y,RA,GR,1.4) for x,y in ATO))+g('ele',Bc(250,YE,RE,AZ))+g('est',Bc(a[0],a[1],RA,NA))
+    a=ATO[9];o+=g('ato',''.join(C(x,y,RA,GR,1.4) for x,y in ATO))+g('ele',Bc(250,YE,RE,AZ))+g('est',Bc(a[0],a[1],RA,RO))
     o+=C(XM,YE,13,None,1.7,'var(--bg,none)')+'<circle class="med" cx="%d" cy="%d" r="12" fill="%s" opacity="0"/>'%(XM,YE,AZ)+T(XM,YE+4,'_I_~{s}',None,12)
     y=118;o+=T(35,y,t('filamento','filament'),None,12.5)+T(133,y,t('átomos de '+gas,gas+' atoms'),None,12.5)+T(XG-8,y,an,None,12.5)+T(XC+4,y,t('colector','collector'),None,12.5)
     # la energía del electrón, debajo de donde está
-    o+=L(XG,YB-EH-1,XG,YB,GR,1.2,'5 4')+L(XC,YB-EH-1,XC,YB,GR,1.2,'5 4')+L(XK,YB-EH,XC+18,YB-EH,NA,1.4,'6 4')
-    o+=F(XK,YB,XK,YB-EH-17,None,1.5,7)+L(XK,YB,XC+18,YB,None,1.5)+T(XK+8,YB-EH-7,t('energía del electrón','electron energy'),None,12.5,'start')+T(XC+18,YB-EH-7,t('energía de excitación','excitation energy'),NA,12.5,'end')
-    p=tra(1);o+='<path class="tra" d="M'+'L'.join('%s %s'%(f(x),f(y)) for x,y in p)+'"%s/>'%st(NA,2.4)+'<circle class="pen" cx="%s" cy="%s" r="4" fill="%s"/>'%(f(p[-1][0]),f(p[-1][1]),NA)
+    o+=L(XG,YB-EH-1,XG,YB,GR,1.2,'5 4')+L(XC,YB-EH-1,XC,YB,GR,1.2,'5 4')+L(XK,YB-EH,XC+18,YB-EH,RO,1.4,'6 4')
+    o+=F(XK,YB,XK,YB-EH-17,None,1.5,7)+L(XK,YB,XC+18,YB,None,1.5)+T(XK+8,YB-EH-7,t('energía del electrón','electron energy'),None,12.5,'start')+T(XC+18,YB-EH-7,t('energía de excitación','excitation energy'),RO,12.5,'end')
+    p=tra(1);o+='<path class="tra" d="M'+'L'.join('%s %s'%(f(x),f(y)) for x,y in p)+'"%s/>'%st(RO,2.4)+'<circle class="pen" cx="%s" cy="%s" r="4" fill="%s"/>'%(f(p[-1][0]),f(p[-1][1]),RO)
     s1=svg(344,YB+4,o,t('Un electrón que suelta un filamento se acelera con la tensión UA entre átomos de %s. Su energía crece por el camino. Si alcanza la energía de excitación, la cede a un átomo y vuelve a cero. Detrás %s, la tensión Ue lo frena, y solo llega al colector si conserva energía.'%(gas,'del ánodo' if luz else 'de la rejilla'),'An electron released by a filament is accelerated by the voltage UA among %s atoms. Its energy grows on the way. If it reaches the excitation energy, the electron gives it to an atom and goes back to zero. Behind the %s, the voltage Ue slows it down, and it only reaches the collector if it keeps some energy.'%(gas,'anode' if luz else 'grid')))
     # la curva, con los cuatro casos
     X,Y,K1=30,98,90.3;o=F(X,Y,X+306,Y,None,1.6,7)+F(X,Y,X,14,None,1.6,7)+T(X+306,Y+17,t('tensión _U_~{A}','voltage _U_~{A}'),None,13,'end')+T(X+8,21,t('corriente _I_~{s}','current _I_~{s}'),None,13,'start')
@@ -58,6 +58,6 @@ def fhz(en,gas,luz=False):
         (t('Con más tensión, el electrón excita un átomo a mitad de camino y vuelve a ganar energía. Llega al colector.','With more voltage, the electron excites an atom halfway and gains energy again. It arrives at the collector.'),t('La corriente vuelve a subir.','The current rises again.')),
         (t(f'Con más tensión todavía, el electrón excita un segundo átomo justo antes {aa}. Se queda sin energía y no llega al colector.',f'With even more voltage, the electron excites a second atom just before {aa}. It is left without energy and does not arrive at the collector.'),t('La corriente vuelve a caer.','The current drops again.'))]
     N='<b style="display:inline-block;width:1.42em;height:1.42em;line-height:1.42em;border-radius:50%%;background:%s;color:#fff;margin-right:.4em">%d</b>'
-    fr=''.join('<span style="grid-area:1/1;visibility:%s">'%('visible' if i==1 else 'hidden')+N%(AZ,i+1)+a+' <b style="display:block;color:var(--fhc,#2f7ac0)">'+b+'</b></span>' for i,(a,b) in enumerate(FR))
+    fr=''.join('<span style="grid-area:1/1;visibility:%s">'%('visible' if i==1 else 'hidden')+N%(AZ,i+1)+a+' <b style="display:block;color:var(--fhc,#3f6cb0)">'+b+'</b></span>' for i,(a,b) in enumerate(FR))
     i1=s1.index('<svg ');s1=s1[i1:s1.index('</svg>')+6];s2=s2[s2.index('<svg '):s2.index('</svg>')+6]
     return '<figure class="esq fhz" style="margin:2px 0 14px"><style>html.dk .fhz{--fhc:#69a8e4}</style>'+s1+'<div class="fra" style="display:grid;margin:8px 4px 2px;font-size:.95em;line-height:1.38;text-align:center">'+fr+'</div>'+s2+'</figure>\n'
