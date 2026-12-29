@@ -63,6 +63,24 @@ El profesor, el 28 de diciembre de 2026, a las 02:56: «sobre todo donde hay apa
 - Una clave de `L` no puede llamarse como una de `AP`: la pisa, y ese aparato se queda sin texto sin que nada avise. `vivos.js` lo dice.
 - Estos nombres ya son globales en unas páginas o en otras: `AYT`, `AYX`, `AYG`, `AYD`, `AYK`, `AYB`, `AYS`, `AYP`, `AYPF`. Antes de poner otro, buscarlo en `af/`.
 
+## Los mandos del panel
+
+El profesor, el 28 de diciembre de 2026, a las 19:05, de la constante de Planck: «el mostrar ayuda debería también coger a los sliders que pongo ahí abajo e incluso a las casillas. Si yo lo selecciono, me debería indicar qué estoy haciendo». Al señalar un deslizador, una casilla o un botón (o al tocarlo, en el móvil) se rodea el mando, y también la pieza que mueve, y el recuadro dice qué se cambia y para qué. En el móvil, el primer toque en un botón solo lo explica; un deslizador se explica y se mueve a la vez.
+
+Va al final de `ayu.js`, después de `ayuda({…})`:
+
+```js
+AYU.pan([
+ // rótulos, título, texto, título en inglés, texto en inglés, {ref, seg, sel}
+ [["Cero"],"Cero","Ajusta el amplificador para que marque 0 con la célula tapada…","Zero","It adjusts the amplifier…",{ref:"ampZ"}],
+ [["Señal"],"…","…","…","…",{seg:1,ref:"gen"}]]);
+```
+
+- Rótulos: cómo empieza lo que pone en el mando, o su nombre para lectores de pantalla (`aria-label`, el `n` de `mcSl`), entero. En inglés se traducen con el diccionario de la práctica; si el rótulo lleva etiquetas dentro («Medir *R*»), hay que poner también el inglés. Gana la primera entrada que coincida, así que los rótulos cortos, al final.
+- `ref`: la clave de la pieza que mueve (de `AP` o de `L`). `seg`: el número de la fila de casillas, para explicarla entera. `sel`: el selector de un mando que está fuera del panel (en la cabecera).
+- Si a un mando se le cambia el nombre, hay que cambiarlo también aquí.
+- En `cua_ayu.js` y en `emo_ayu.js` (Manejo del equipo básico) funciona igual. Un módulo que cambie `HL.show` tiene que llamar al anterior (`f(clave)`), y no a `AYU.va`: si no, al mover un deslizador con el dedo, el texto de la pieza tapa el del mando (pasaba en `cir_ayu.js`).
+
 ## Cómo se comprueba
 
 `node tfe-banco/ayuda.js <app> [1366x768 393x714…] [--foto carpeta] [--naranja] [--js "__app.setP(2)"]`, con la página montada en `webrepo/_<app>.html` y el servidor en el puerto 8790. Señala cada cosa con el ratón (o el dedo) y dice si sale la que toca, si no se alcanza, si el recuadro la tapa o se sale, y qué mallas del montaje quedan sin explicar. Con `--foto` deja una imagen de cada una, y `python3 tfe-banco/hojas.py carpeta 1366x768 salida 620 3 4` las junta en hojas para mirarlas.
