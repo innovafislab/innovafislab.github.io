@@ -5,7 +5,7 @@
  "labn": "Termodinámica y Física Estadística",
  "mods": [
   "phy.js",
-  "cal.js",
+  "cal.js", "medc.js",
   "tfe_m2.js", "tfe_canto.js", "lab3d_d.js", "lab3d.js", "fai_mueble.js", "tfe_lab.js",
   "tfe_met.js",
   "tfe_vivo.js",
