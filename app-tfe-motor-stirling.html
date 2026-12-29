@@ -3775,7 +3775,7 @@ const MEH=(()=>{let AC=0;const X_=V3(1,0,0),Z_=V3(0,0,1),E0=V3(-.079,-.998,-.046
   // el brazo, por donde no esté la cámara: AC, hacia dónde queda (rad, desde el frente hacia la derecha) al empezar el trabajo. De frente no cambia nada
   lib=e=>{const a=Math.atan2(e.x,e.z);let s=a-AC;s-=DPI*Math.round(s/DPI);const k=.62-Math.abs(s);if(k<=0)return e;const d=(s<0?-1:1)*Math.min(k,.6),c=Math.cos(d),n=Math.sin(d);return V3(e.x*c+e.z*n,e.y,e.z*c-e.x*n)},
   // la mano en lo que coge: W, dónde está la pieza; ab: cuánto tiene abiertos los dedos
-  en=(W,g,ab=0,e=g.e)=>{const q=qg().setFromRotationMatrix(W).multiply(g.q);const o=g.o.clone().lerp(g.oa,ab).applyMatrix4(W);if(g.al)o.y+=g.al*Math.sin(Math.PI*ab);return {q,o,mu:mun(q,lib(e)),x:ls(g.x,g.xa,ab),de:g.de}},
+  en=(W,g,ab=0,e=g.e)=>{const q=qg().setFromRotationMatrix(W).multiply(g.q),o=g.o.clone().lerp(g.oa,ab).applyMatrix4(W);if(g.al)o.y+=g.al*Math.sin(Math.PI*ab);return {q,o,mu:mun(q,lib(e)),x:ls(g.x,g.xa,ab),de:g.de}},
   X=new Float64Array(24),Gi=new THREE.Matrix4(),Gq=qg(),
   dibuja=(H,al)=>{if(!H||al<.004){MBA.ve(0);return}Gi.copy(GM.matrixWorld).invert();Gq.setFromRotationMatrix(Gi).multiply(H.q);for(let i=0;i<21;i++)X[i]=H.x[i];X[21]=H.mu[0];X[22]=H.mu[1];MBA.fija(X,Gq,H.o.clone().applyMatrix4(Gi));MBA.ve(al)},
   // por dónde entra y sale: a lo largo del brazo, hasta que deja de verse. Da [cuánto se aparta, si así queda fuera de la imagen]
@@ -3792,12 +3792,12 @@ const MEH=(()=>{let AC=0;const X_=V3(1,0,0),Z_=V3(0,0,1),E0=V3(-.079,-.998,-.046
   // se va por donde vino
   sale(){let a,F,P,vi;const g={T:1,f:u=>{const t=u*u*(2-u),mu=ls(a.mu,MU0,tr(.1,.8,u));H={q:manq(F,mu),mu,o:cu(P,t),x:ls(a.x,REL_,tr(.40,1,u)),de:a.de};al=1-tr(vi?.90:.45,1,u)},ini(){a=H;F=ante(a.q,a.mu);const [v,f]=lejos(a.o,E0.clone().applyQuaternion(F));vi=f;P=[a.o,a.o.clone().add(a.de),a.o.clone().addScaledVector(v,.45).addScaledVector(a.de,.7),a.o.clone().add(v)];g.T=.28+.40*v.length()},fi(){al=0;H=null}};L.push(g)},
   paso(dt){let d=Math.min(dt,.05)*(k==='enc'?1.14:1),g;while((g=L[0])){if(!g.on){g.on=1;g.t=0;if(g.ini)g.ini()}if(g.hold&&g.hold(dt))break;g.t+=d;if(g.t<g.T){g.f(g.t/g.T,g.t);break}d=g.t-g.T;g.f(1,g.T);if(g.fi)g.fi();L.shift()}if(L.length){dibuja(H,al);if(SKB.hidden)saltaUi(true)}else o.salta();return true}};AN=o;saltaUi(true);return o}
- const B=()=>GBQ.matrixWorld,C=()=>GCH.matrixWorld,J=()=>GEN.matrixWorld,_c=V3(),
+ const B=()=>GBQ.matrixWorld,C=()=>GCH.matrixWorld,J=()=>GEN.matrixWorld,
   // la chimenea, de su sitio (0) a la mesa (1): sube hasta librar la mecha, va por el aire y baja
   ponC=u=>{const h=LY().h;GCH.position.set((h[0]-SIB.e.x)*sst(.20,.82,u),.064*sst(0,.36,u)-(.0640+HB+.0093+SIB.e.y-.0002)*sst(.60,1,u),(h[1]-SIB.e.z)*sst(.20,.82,u));GCH.updateMatrixWorld(true)},
   // la mano y la ruedecilla, giradas b radianes alrededor de su eje
   Wr=b=>{const c=enB(0,YBQ+.0118,0);return new THREE.Matrix4().makeTranslation(c.x,c.y,c.z).multiply(new THREE.Matrix4().makeRotationX(b)).multiply(new THREE.Matrix4().makeTranslation(-c.x,-c.y,-c.z)).multiply(B())};
- // gira la ruedecilla en dos veces. s: 1, sube la mecha; −1, la baja. al acabar, f()
+ // gira la ruedecilla en dos veces. s: 1, sube la mecha; −1, la baja. pasa(p): lo que va de giro, de 0 a 1
  function gira(o,s,pasa){const A=.34,g=AGM.rue,e=s>0?ERM:g.e;let r0;o.va(()=>en(Wr(-A*s),g,1,e));for(let j=0;j<2;j++){if(j)o.seg(.17,u=>{o.pon(en(Wr(A*s*(1-2*mj(u))),g,Math.sin(Math.PI*u)**.5,e))});else o.coge(()=>Wr(-A*s),g,e);o.seg(.36,u=>{const m=mj(u),p=(j+m)/2;GRU.rotation.x=r0+2*A*s*m;uMe.value=MEB*(s>0?1-p:p);o.pon(en(Wr(A*s*(2*m-1)),g,0,e));if(pasa)pasa(p)},()=>{r0=GRU.rotation.x;SON.rosca(enB(.040,YBQ+.0118,0))})}o.suelta(()=>Wr(A*s),g,e)}
  // coge el mechero por la base, lo lleva por donde diga f(u) y lo suelta
  function lleva(o,T,f,ini,fi){const g=AGM.bas;o.va(()=>en(B(),g,1));o.coge(B,g);o.espera();o.seg(T,(u,t)=>{f(u,t);o.pon(en(B(),g))},ini,fi);o.suelta(B,g)}
@@ -3813,7 +3813,7 @@ const MEH=(()=>{let AC=0;const X_=V3(1,0,0),Z_=V3(0,0,1),E0=V3(-.079,-.998,-.046
    o.va(()=>en(C(),g,1));o.coge(C,g);o.seg(.86,u=>{ponC(1-u);o.pon(en(C(),g))},cri(.08,1.1),cri(.18,.9));o.suelta(C,g);
    lleva(o,1.05,u=>ponB(viaH(u)),null,()=>SON.metal(enB(0,HB,0),.16,.8));o.sale();o.salta=()=>{if(!S.fu)prende();S.b=1;pone();sig()}},
   // pesarlo: de la mesa, lleno, o de su hueco, ya apagado, a la balanza
-  pesa(){const b0=S.b,o=nuevo(b0===2?'pe0':'pes');let q=0;sueltas(true);lleva(o,b0===2?.95:1.75,u=>{ponB(b0===2?viaP(1-u):u<.48?viaH(1-.66*sst(0,.48,u)):viaV((u-.48)/.52));BALM.pon(0)},b0===2?cri(.10,.7):()=>SON.metal(enB(0,HB,0),.12,.8),cri(.20,.62));
+  pesa(){const b0=S.b,o=nuevo(b0===2?'pe0':'pes');sueltas(true);lleva(o,b0===2?.95:1.75,u=>{ponB(b0===2?viaP(1-u):u<.48?viaH(1-.66*sst(0,.48,u)):viaV((u-.48)/.52));BALM.pon(0)},b0===2?cri(.10,.7):()=>SON.metal(enB(0,HB,0),.12,.8),cri(.20,.62));
    o.sale();const p=o.paso;let s=0;o.paso=dt=>{const r=p(dt);if(AN===o&&enP()){s+=dt;BALM.pon(s<.10?S.m*.63:s<.22?S.m+.9:s<.34?S.m-.3:S.m)}return r};o.salta=()=>{S.b=0;pone();sig()}},
   // apagarlo: con la ruedecilla se baja la mecha, y la llama se queda sin alcohol
   apa(){const o=nuevo('apa');gira(o,-1,p=>{D.fk=1-.75*sst(.20,.90,p);if(p>.90&&S.fu)extingue()});o.sale();o.salta=()=>{if(S.fu)extingue();GRU.rotation.x%=DPI;uMe.value=MEB;AN=null;MBA.ve(0);saltaUi(false);sig()}},
