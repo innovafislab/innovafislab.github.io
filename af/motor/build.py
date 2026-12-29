@@ -17,14 +17,14 @@ def scan(txt):
 F = lambda p: scan(p.read_text(encoding='utf8'))
 head = [h.replace('<title>Campo magnético de una bobina · INNOVA-FIS-LAB</title>', '<title>'+T+' · INNOVA-FIS-LAB</title>') for h in L(1, 144)]
 assert any('<title>'+T in h for h in head)
-tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace('var N={"ampliacion": "Ampliación de Física"},l=\'ampliacion\'', 'var N='+json.dumps({LAB: LABN}, ensure_ascii=False)+',l=\''+LAB+'\'') for t in L(1244, len(B))]
+tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace("l='ampliacion';try{var q=", "l='"+LAB+"';try{var q=") for t in L(1244, len(B))]
 # al cerrar una capa se deshace su paso del historial, y eso tarda un poco: si mientras tanto cambiaba otra clase de la página, se deshacían dos y se salía de la práctica. Ahora se espera a que termine (vu)
 HS = [("else if(c<h)history.go(c-h)};", "else if(c<h){vu=1;setTimeout(function(){if(vu){vu=0;sync()}},900);history.go(c-h)}};"), ("var sync=function(){var c=n(),h=d();", "var vu=0,sync=function(){if(vu)return;var c=n(),h=d();"), ("addEventListener('popstate',function(e){var h=d()", "addEventListener('popstate',function(e){if(vu){vu=0;e.stopImmediatePropagation();sync();return}var h=d()")]
 HS.append(('No se ha podido iniciar la vista 3D. Abre este HTML en un navegador con WebGL activado.', 'Este navegador no puede dibujar la práctica en 3D. Prueba con Chrome, Edge, Firefox o Safari actualizados, o desde otro ordenador.'))
 for a, b in HS:
     assert sum(t.count(a) for t in tail) == 1, a
     tail = [t.replace(a, b) for t in tail]
-assert any("'"+T+"'" in t for t in tail) and any('"'+LAB+'"' in t for t in tail)
+assert any("'"+T+"'" in t for t in tail) and any("l='"+LAB+"';try{var q=" in t for t in tail)
 # en inglés: si la carpeta de la práctica tiene en.js y guia_en.html (los trae en_trae.py), entra el selector ES | EN de lng.js
 EN = (D/'en.js').exists() and (D/'guia_en.html').exists()
 AUG = cfg.get('aug'); two = lambda s: '<span class="two">'+s.replace('|', '<br>')+'</span>'

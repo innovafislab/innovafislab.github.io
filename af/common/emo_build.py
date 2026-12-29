@@ -19,8 +19,8 @@ def cambia(ls, a, b, n=1):
     t = '\n'.join(ls); assert t.count(a) == n, (a[:60], t.count(a)); return t.replace(a, b).split('\n')
 head = [h.replace('<title>Campo magnético de una bobina · INNOVA-FIS-LAB</title>', '<title>'+T+' · INNOVA-FIS-LAB</title>') for h in L(1, 144)]
 assert any('<title>'+T in h for h in head)
-tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace('var N={"ampliacion": "Ampliación de Física"},l=\'ampliacion\'', 'var N='+json.dumps({LAB: LABN}, ensure_ascii=False)+',l=\''+LAB+'\'') for t in L(1244, len(B))]
-assert any("'"+T+"'" in t for t in tail) and any('"'+LAB+'"' in t for t in tail)
+tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace("l='ampliacion';try{var q=", "l='"+LAB+"';try{var q=") for t in L(1244, len(B))]
+assert any("'"+T+"'" in t for t in tail) and any("l='"+LAB+"';try{var q=" in t for t in tail)
 # «atrás», al cerrar algo: mientras hay un paso atrás en camino, no se pide otro; si no, la página se salía de la práctica (como en motor/build.py)
 for a_, b_ in eval(re.search(r'^HS = (\[.*\])$', (M2/'build.py').read_text(encoding='utf8'), re.M).group(1)): tail = cambia(tail, a_, b_)
 # en inglés: con en.js y guia_en.html en la carpeta de la práctica (los trae en_trae.py), entra el selector ES | EN de motor/lng.js, como en motor/build.py
