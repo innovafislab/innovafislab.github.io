@@ -1467,6 +1467,38 @@ let clicT=()=>{};
 const SNM={abre(){},tecla(){clicT()}};
 // doble clic en una tecla: acerca el aparato, no la tecla
 const teclaV=(k,f,de)=>{KEYS[k]={tap(){f();invalidate()},des:1,dbl:()=>{const d=KEYS[de].dbl;return typeof d==='function'?d():d}}};
+/* ================= conmutadores deslizantes: se cogen y se arrastran ================= */
+// Un botón que corre por una ranura y se queda en uno de sus sitios: el acoplamiento, el modo, la fuente del disparo… El profesor (29 dic 2026), de los que solo cambiaban con un toque: «pincho con el ratón sobre el deslizador y lo intento deslizar hacia abajo y lo que hace es rotar […]. Tengo que pinchar siempre sobre la misma zona, aunque el deslizador esté abajo»; de los que se arrastran: «lo pinchas y lo agarras»
+// Se coge por el botón, o un poco al lado, y va con el puntero, encajando en cada sitio. Un toque lo lleva al sitio de la ranura, o al rótulo, que se toca; en el centro del propio botón, al de al lado. Ni un arrastre ni un toque mueven la vista
+// desliza(o): lo que va en KEYS[k] (grab, tap y mar; y cor, para la prueba t/desliza.js). o: P, sus sitios, [x, y] en metros, en el marco de F(), una matriz de la escena con el cero de z en la cara del panel y z hacia fuera; h, a qué altura queda la cara de delante del botón; r, su medio largo a lo largo de la ranura; bot(q): si la malla tocada, q, es la del botón
+//  x(): por dónde va (0 es el primer sitio; con decimales, entre dos); pinta(x): lo pone ahí; i(): en qué sitio está; pon(i): encaja en otro, suena y hace lo suyo; coge(): se acaba de coger; suelta(i0): se deja, y acaba de encajar solo (i0, en qué sitio estaba al cogerlo); va(i): un toque lo lleva a i
+function desliza(o){const P=o.P,n=P.length,a=P[0],z=P[n-1],l=Math.hypot(z[0]-a[0],z[1]-a[1]),u=[(z[0]-a[0])/l,(z[1]-a[1])/l],s=P.map(p=>(p[0]-a[0])*u[0]+(p[1]-a[1])*u[1]);let d=1,ya=false,ult=null; // s: a qué distancia del primer sitio está cada uno (m); d: hacia dónde va con un toque; ya: el arrastre ya lo ha cambiado, así que no cuenta además como un toque; ult: dónde se ha pulsado
+ const en=x=>{const i=Math.min(n-2,Math.floor(x));return s[i]+(s[i+1]-s[i])*(x-i)},de=m=>{m=cl(m,0,l);let i=0;while(i<n-2&&m>s[i+1])i++;return i+(m-s[i])/(s[i+1]-s[i])}, // de sitio, con decimales, a metros, y al revés
+  lar=p=>{const q=p.clone().applyMatrix4(new THREE.Matrix4().copy(o.F()).invert());return (q.x-a[0])*u[0]+(q.y-a[1])*u[1]}, // lo que hay del primer sitio a un punto de la escena, a lo largo de la ranura
+  px=p=>2*CAM.position.distanceTo(p)*Math.tan(CAM.fov*Math.PI/360)/box.clientHeight, // metros por punto de la imagen, ahí
+  pun=(z=o.h)=>{const M=o.F(),p=planePt(V3(0,0,1).transformDirection(M),V3(0,0,z).applyMatrix4(M));return p&&lar(p)}; // lo mismo, al puntero, a la altura de la cara del botón o a la que se diga
+ // un poco al lado: solo si ya se ve lo bastante grande para manejarlo, y nunca encima de algo que se pulsa
+ return {cor:o,mar:()=>l/(n-1)<4*px(V3().setFromMatrixPosition(o.F()))?0:.5,grab(h,e){const m0=pun(),K=down&&down.h!==h&&KEYS[down.k];if(m0===null||K&&K.tap)return null;
+   // si se pulsa en el botón o casi, se coge por donde se ha pulsado; en otro sitio de la ranura, viene al puntero
+   const cerca=(e.pointerType==='touch'?14:8)*px(h.point),c=o.bot(h.object)||Math.abs(m0-en(o.x()))<Math.max(cerca,o.r)?en(o.x())-m0:0,i0=o.i();ya=false;ult=o.bot(h.object)?m0:pun(0);if(o.coge)o.coge();
+   return {move(){const m=pun();if(m===null)return;const x=de(m+c),i=Math.round(x),t=x-i;if(i!==o.i())o.pon(i);o.pinta(i+t*(.4+2.4*t*t));invalidate()},end(){ya=o.i()!==i0;o.suelta(i0);invalidate();setTimeout(()=>{ya=false;ult=null},0)}}}, // el toque, si lo hay, llega a la vez
+  tap(h){const m=ult??(h?lar(h.point):null);ult=null;if(ya){ya=false;return}let i=m===null?o.i():Math.round(de(m));if(i===o.i()){if(i+d<0||i+d>=n)d=-d;i+=d}o.va(i);invalidate()}}}
+// la zona que se toca: la ranura entera, de w × h alrededor de cada sitio, y lo que se diga a cada lado, para que entren los rótulos (m: [izquierda, derecha, abajo, arriba]). Va en la cara del panel; el botón lleva otra, algo mayor que él, que se mueve con él: así lo que se toca es lo que se ve
+const ranuraG=(P,w,h,m=[])=>{const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),x0=Math.min(...X)-w/2-(m[0]||0),x1=Math.max(...X)+w/2+(m[1]||0),y0=Math.min(...Y)-h/2-(m[2]||0),y1=Math.max(...Y)+h/2+(m[3]||0);return new THREE.PlaneGeometry(x1-x0,y1-y0).translate((x0+x1)/2,(y0+y1)/2,0)};
+// deslizaG(o): lo mismo, cuando el botón cuelga de su propio grupo y basta con correr el grupo. o: P, F, h, r y bot, como en desliza; lee(), en qué sitio dice el estado que está; cambia(i), lo pone en otro (suena y hace lo suyo); corre(x), lleva el botón al sitio x, con decimales
+//  Devuelve lo que va en KEYS[k] y pon(i): lo que hay que llamar al poner al día la escena, en vez de correr el botón, para que no lo devuelva a su sitio mientras se arrastra o acaba de encajar
+function deslizaG(o){let x,f=0,t0=0;const anda=t=>{f=0;if(x===undefined)return;const i=o.lee(),d=i-x,q=16*cl((t-t0)/1000,0,.05);t0=t;if(Math.abs(d)<=q)x=undefined;else x+=Math.sign(d)*q;o.corre(x??i);invalidate();if(x!==undefined)f=requestAnimationFrame(anda)},
+  coge=()=>{if(f)cancelAnimationFrame(f);f=0;x=x??o.lee()},suelta=()=>{x=x??o.lee();if(!f){t0=performance.now();f=requestAnimationFrame(anda)}};
+ return Object.assign(desliza(Object.assign({},o,{x:()=>x??o.lee(),pinta(v){x=v;o.corre(v)},i:o.lee,pon:o.cambia,coge,suelta,va(i){x=x??o.lee();o.cambia(i);suelta()}})),{pon:i=>o.corre(x??i)})}
+/* ================= el selector de modo de la puerta fotoeléctrica se coge y se arrastra ================= */
+// Va detrás de desliza.js y de la puerta (mec_piezas.js o fai_pue.js). El profesor, 29 dic 2026, de los deslizadores: «lo pinchas y lo agarras»
+// puertaK(PV, par, M, lee, cambia, otro): lo que va en KEYS.pfm. PV: lo que devuelve puertaV o puertaNV (su botón, S, corre a lo largo de x; k, su clave, si no es pfm); par: el grupo del que cuelga la puerta; M: su sitio en él; lee(): en qué modo está; cambia(i): lo pone en otro. otro: el grab de la puerta, si también se arrastra: el gesto que va a lo largo de la ranura mueve el botón, y el que va de través, la puerta
+function puertaK(PV,par,M,lee,cambia,otro){const G=PV.sel||{x0:36-(PV.n-1)/2*4.6,p:4.6,y:-70.5,z:PF.d,w:6.2,h:4.6,a:3.4,s:.6},P=[...Array(PV.n)].map((_,i)=>[mm(G.x0+i*G.p),mm(G.y)]),L=M.clone().multiply(Mm(0,0,G.z+G.s)),mt=new THREE.MeshBasicMaterial({visible:false}),pon=(g,m,p)=>{const q=new THREE.Mesh(g,mt);q.applyMatrix4(m);q.userData={k:PV.k||'pfm',pick:true,noFit:true,noFis:true};p.add(q);return q};
+ pon(ranuraG(P,mm(G.w+2.6),mm(G.h+3.0)),L,par);const bo=pon(new THREE.BoxGeometry(mm(G.w+2.4),mm(G.h+2.4),mm(G.a+.8)),M.clone().multiply(Mm(G.x0,G.y,G.z+G.a/2-.1)),PV.sg),m0=PV.modo,
+  K=deslizaG({P,F:()=>par.matrixWorld.clone().multiply(L),h:mm(G.a-G.s),r:mm(G.w)/2,bot:q=>q===bo||PV.S.casters.includes(q),lee,cambia,corre:x=>m0.call(PV,x)}),g0=K.grab;PV.modo=K.pon;
+ if(otro)K.grab=(h,e)=>{const X=e.clientX,Y=e.clientY,F=par.matrixWorld.clone().multiply(L),en=p=>{const v=V3(p[0],p[1],0).applyMatrix4(F).project(CAM);return [v.x*box.clientWidth/2,-v.y*box.clientHeight/2]},a=en(P[0]),b=en(P[PV.n-1]),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,t=Math.max(3,Math.min(e.pointerType==='touch'?9:5,.6*l/(PV.n-1)));let d=null; // t: lo que se espera a ver hacia dónde va, en puntos; menos de un sitio de la ranura
+  return {move(q){if(d){d.move(q);return}const x=q.clientX-X,y=q.clientY-Y,n=Math.hypot(x,y);if(n<t)return;const f=Math.abs(x*(b[0]-a[0])+y*(b[1]-a[1]))/l>.72*n?g0:otro;setRay(e);d=f(h,e);setRay(q);if(d)d.move(q)},end(){if(d&&d.end)d.end()}}};
+ return {grab:K.grab,tap:K.tap,mar:K.mar,cor:K.cor}}
 /* ================= teclas, pulsadores y conmutadores que responden ================= */
 // Todo lo que en un aparato de verdad se puede pulsar, aquí también, sirva o no para la práctica.
 // TEC.nueva(par, dir, rec): una tecla que cuelga de par y se hunde rec metros hacia dir; se construye en su cuerpo B. TEC.toca(q): se hunde y vuelve sola. TEC.paso(dt): true si alguna se mueve
@@ -1826,10 +1858,10 @@ function puertaN(B,D,o={}){B.add(G_PUN,MQ.pun);const F=(x,y,z=0)=>Mm(x,y,PN.d+z)
  {const m=mul(R(PNS.dis[0],PNS.dis[1]),AZ);B.add(ring(.0046,.0074,-.0002,.0012,.0004,40),M.nik,m).add(ring(.0040,.0062,.0011,.0030,.0004,6),M.nik,m).add(ring(.00405,.0048,.0020,.0125,.0004,34),M.nik,m).add(cyl(.0041,.0020,.0050,.0003,24),MQ.pfo,m).add(cyl(.0023,.0040,.0100,.0004,22),MH_PF,m).add(ring(.0005,.0009,.0090,.0102,.0002,14),MQ.lat,m);for(const s of[-1,1])B.add(cyl(.0010,0,.0011,.0002,12),M.nik,mul(R(PNS.dis[0]+s*4.7,PNS.dis[1],8.6),MX(0,0,0,0,0,-s*Math.PI/2)))}
  rotulo(B,.1240,.0070,12,(x,w,h)=>{const P=X=>w/2-X-20,y=h/2;x.fillStyle=x.strokeStyle='#e4e2dd';x.textAlign='center';x.textBaseline='alphabetic';x.font='700 5.3px '+FONT;x.fillText('+5 V',P(PNS.mas[0]),y+1.9);x.fillText('Impulsos',P(PNS.sal[0]+1.6),y+1.9);x.fillText('Disparo',P(PNS.dis[0]),y+1.9);const X=P(PNS.men[0]);x.lineWidth=.62;x.beginPath();x.moveTo(X,y-3.1);x.lineTo(X,y+1);x.moveTo(X-2.5,y+1);x.lineTo(X+2.5,y+1);for(const s of[-2.3,0,2.3]){x.moveTo(X+s,y+1);x.lineTo(X+s-1.3,y+2.8)}x.stroke()},'pnd',mul(R(-20,-70.6,.10)));
  return B}
-// La puerta con el pulsador y el conmutador sueltos, para que se muevan (detrás de mec_viv.js). par: el grupo del que cuelga. Devuelve el pulsador (t, de TEC), los cuerpos y modo(i), que pone el conmutador en la posición i. Sus nombres para KEYS: pfr, el pulsador; pfm, el conmutador. Alrededor de cada uno, una caja invisible algo mayor, para acertar con el dedo
+// La puerta con el pulsador y el conmutador sueltos, para que se muevan (detrás de mec_viv.js). par: el grupo del que cuelga. Devuelve el pulsador (t, de TEC), los cuerpos y modo(i), que pone el conmutador en la posición i. Sus nombres para KEYS: pfr, el pulsador; pfm, el conmutador, que se coge y se arrastra con puerta_des.js. Alrededor del pulsador, una caja invisible algo mayor, para acertar con el dedo
 function puertaNV(par,B,D,o={}){const t=TEC.nueva(par,V3(0,0,-1),.0024),sg=new THREE.Group();par.add(sg);const S=new Body(sg);puertaN(B,D,Object.assign({},o,{bot:t.B,sli:S}));t.B.done();S.done();for(const q of t.B.casters)q.userData.k='pfr';for(const q of S.casters)q.userData.k='pfm';
- for(const [k,x,y,w,h] of[['pfr',PN.bot[0],PN.bot[1],.016,.016],['pfm',PN.con[0],PN.con[1],.022,.010]]){const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,.006),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(Mm(x,y,PN.d+2));q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)}
- return {t,S,sg,n:4,modo(i){sg.position.x=.00295*i}}}
+ for(const [k,x,y,w,h] of[['pfr',PN.bot[0],PN.bot[1],.016,.016]]){const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,.006),new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(Mm(x,y,PN.d+2));q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)}
+ return {t,S,sg,n:4,sel:{x0:23.8,p:2.95,y:-69,z:PN.d,w:5,h:2.1,a:1.2,s:.4},modo(i){sg.position.x=.00295*i}}} // sel: el sitio y el tamaño del conmutador (mm), para puertaK (puerta_des.js)
 // los cables de su alimentación: como Alim, desde estos bornes
 class AlimN extends Alim{pon(M,c,d,p,s=.012){const D=d.clone().normalize(),q=(h,z)=>V3(0,0,z).applyMatrix4(mul(M,pnClav(h))),a=q(PNS.mas,CLR-.002),b=q(PNS.men,CLR-.002),a1=q(PNS.mas,CLR+.012),b1=q(PNS.men,CLR+.012),n=a.clone().sub(b).addScaledVector(D,-a.clone().sub(b).dot(D)).normalize(),A=v=>[v.x,v.y,v.z],C=V3(...c);
   this.g.position.copy(C);this.g.quaternion.setFromUnitVectors(V3(0,1,0),D);this.g.updateMatrixWorld(true);
@@ -3082,7 +3114,7 @@ const D={l:LMAX,x:XMIN,f:0,th:0,w:0,u:0,a0:0,w0:0,ep:0,tm:0,h:0,t:0,lc:null,T:[]
 // Los mandos de la puerta. En la cuarta posición del conmutador, la de esta práctica, mide oscilaciones completas; en las otras tres cuenta cortes o mide otros tiempos. «A cero» borra la lectura y la memoria. Al soltar otra vez, vuelve sola a la de la práctica
 const GA=contador('pf',3),borra=()=>{D.T=[];D.v=0;D.lc=null};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();GA.cero();borra();sig()}
-function modoP(){SNM.tecla();GA.modo((GA.e.m+1)%PVG.n);borra();sig()}
+function modoP(i=(GA.e.m+1)%PVG.n){SNM.tecla();GA.modo(i);borra();sig()}
 const largo=()=>D.l,quieto=()=>D.f===0&&D.l===S.l&&D.x===xef();
 function oscila(dt){const L=S.l+HP.dL,n=Math.max(1,Math.ceil(dt/.0025-1e-9)),h=dt/n,f=a=>-GR/L*Math.sin(a);
  for(let i=0;i<n;i++){const k1=D.w,l1=f(D.th),k2=D.w+h/2*l1,l2=f(D.th+h/2*k1),k3=D.w+h/2*l2,l3=f(D.th+h/2*k2),k4=D.w+h*l3,l4=f(D.th+h*k3),b=D.th+h/6*(k1+2*k2+2*k3+k4);D.w+=h/6*(l1+2*l2+2*l3+l4);D.t+=h;
@@ -3146,6 +3178,7 @@ const sLar=h=>{const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!
  reg:{tap:()=>medir(2),des:1,dbl:()=>D.k?[V3(XRG,PY-D.l*Math.cos(D.th),D.l*Math.sin(D.th)),.24,-1.35,.12]:[REG.position.clone().add(V3(-.01,.0,.15)),.42,-.8,.7]}};
 for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');tag(RGB,'reg');
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}
+Object.assign(KEYS.pfm,puertaK(PVG,PUE,new THREE.Matrix4(),()=>GA.e.m,modoP,KEYS.pue.grab)); // el selector de la puerta corre por su ranura; de arriba abajo, se mueve la puerta
 tag(PB,'pue');tag(BB,'bol');tag(SOP,'sop');
 {const q=new THREE.Mesh(new THREE.SphereGeometry(Math.min(.030,Math.max(.021,DED)),12,8),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'bol',pick:true,noFit:true,noFis:true};BOL.add(q)}
 const HLG={pue:[PB],bol:[BB],cin:[CTA.T,CTA.H,CTA.K],reg:[RGB]};
