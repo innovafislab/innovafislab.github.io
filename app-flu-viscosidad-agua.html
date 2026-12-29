@@ -201,7 +201,8 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </style>
 <style>.ele{font:italic 400 1.22em/1 KaTeX_Math,"Times New Roman",serif}#pinL{align-items:flex-end}#pinL .rz{width:112px;height:104px;border:2px solid #fff;border-radius:6px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL .rz{border-color:#27313c}
 @media (max-width:820px),(max-height:520px){#pinL{gap:5px}#pinL .rz{width:94px;height:88px}#pinL canvas{height:30px!important}}
-@media (min-width:1500px) and (min-height:800px){#pinL .rz{width:150px;height:138px}}</style>
+@media (min-width:1500px) and (min-height:800px){#pinL .rz{width:150px;height:138px}}
+@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.dosb .msel:has(:disabled){display:none}}</style>
 <header><a class="back" href="laboratorios.html#fluidos" aria-label="Volver al Laboratorio de Acústica y Fluidos">←</a><h1>Viscosidad del agua</h1>
 <span class="sp"></span><button class="hbtn" id="gbtn" type="button"><span>Ocultar </span>guía</button></header>
 <main><section class="left"><div class="card">
@@ -2978,9 +2979,8 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 /* ================= panel ================= */
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Grifo',n:'Abertura del grifo',a:0,b:1,s:.01,f:.02,g:()=>S.g,w:setG,hl:'gri'});
-const R1=mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recoger agua</span>',on(){HL.show('prb');recoger()}}]);
-mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i class="ele">l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
-MC.push(()=>{const o=CM.on;if(R1._o===o)return;R1._o=o;R1.style.display=o?'none':'';R1.nextSibling.firstChild.style.display=o?'none':''});
+mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recoger agua</span>',on(){HL.show('prb');recoger()},off:()=>CM.on}]);
+mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v,off:()=>CM.on},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i class="ele">l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]).classList.add('dosb');
 /* ================= la ayuda: qué es cada cosa ================= */
 const X=ayCrT({});
 ayuda({R:{Altura:'dec',Probeta:'prb',Cronómetro:'cro'},AP:{

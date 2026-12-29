@@ -1811,6 +1811,12 @@ const alcance=()=>{const V=BAKE.J.slice(0,COARSE?3:5),H=new WeakSet(),me=new Wea
  const llega=(m,f,d)=>{let a=0,b=2;for(const x of X){const v=-d[x],h=(m.max[x]-m.min[x]+f.max[x]-f.min[x])/2+.012,c=(m.max[x]+m.min[x]-f.max[x]-f.min[x])/2;for(const s of[1,-1]){const p=s*v-.05,q=h-s*c;if(p>1e-9)b=Math.min(b,q/p);else if(p<-1e-9)a=Math.max(a,q/p);else if(q<0)return false}if(a>b)return false}return true};
  const pon=f=>{const q=f.m;if(H.has(q))return;H.add(q);Object.defineProperty(q,'visible',{configurable:true,set(){},get(){if(R3.getRenderTarget()!==LM.v)return true;const e=me.get(q)||me.set(q,{n:-1,v:true,y:true}).get(q);if(e.n!==n){e.n=n;const F=q.__f;let k=false;if(F){if(F.b)caja(F.b,A);else A.min.copy(F.c).subScalar(F.r),A.max.copy(F.c).addScalar(F.r);k=moviles().some(m=>V.some(j=>llega(m,A,j.d)))}else k=true;e.v=k||e.y;e.y=k}return e.v}})};
  const m=BAKE.mueve;BAKE.mueve=()=>{n++;m();for(const L of[BAKE.Zs,BAKE.O])if(L)for(const f of L)if(f.m){f.m.__f=f;pon(f)}}};
+/* ================= el panel de mandos no cambia de alto ni de sitio al pasar a medir ================= */
+// En el móvil, si el panel encoge, la escena crece y todo salta. Por eso la fila que no toca en ese momento no se quita: se queda en su sitio, apagada
+// <span data-l="Seguir" data-e="Freeze">Parar</span>: un rótulo que cambia ocupa siempre lo que el más largo de los suyos (data-l; en inglés, data-e), y así ni el botón ni los de al lado cambian de ancho
+// apaga(fila, cuándo): fila, la de mcTabs o la de mcSl (su parentNode); cuándo(), si está apagada. Los botones de mcActs llevan su propio «off». Se comprueba con t/botones.js
+const apaga=(r,f)=>MC.push(()=>{const o=!!f();if(r._ap===o)return;r._ap=o;r.classList.toggle('apa',o);for(const b of r.querySelectorAll('button,input'))b.disabled=o});
+{const e=document.createElement('style');e.textContent='.mctl .mrow.apa{opacity:.42}html body:not(#_) .mctl .mrow.apa .mmbtn:disabled{opacity:1}.mctl .mrow.apa button,.mctl .mrow.apa input{cursor:default!important}.mctl [data-l]{display:inline-grid;justify-items:center}.mctl [data-l]::after{content:attr(data-l);height:0;visibility:hidden;white-space:nowrap}html[lang=en] .mctl [data-l]::after{content:attr(data-e)}';document.head.append(e)}
 /* ================= la ayuda de lo que se repite ================= */
 // Para los ayu.js de Acústica y Fluidos. Qué se explica (el profesor, 25 de diciembre de 2026): el papel que tiene cada cosa en la práctica, qué se mide o se cambia con ella y para qué, con los símbolos de la ficha; cómo está hecha, solo si ayuda y al final. Un aparato de medida, una sola explicación. Lo que se ve a simple vista (un chorro, una manguera, un soporte, un cable) no se explica
 // cinta graduada pegada a un depósito. x: su eje; R, radio de fuera; y0, el cero de la cinta; m, hasta dónde llega; w, la mitad de su ancho (m)
@@ -2774,9 +2780,8 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Jeringuilla',n:'Agua sacada con la jeringuilla',a:0,b:VMX,s:.5,f:.5,g:()=>S.V,w:setV,hl:'jer'});
-const LR=mcSl(()=>CM.on?null:{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'}),LP=mcSl(()=>CM.on?null:{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:v=>{if(!S.h&&v>=20)S.h=1;setP(v)},hl:'kpl'});
+for(const o of[{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'},{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:v=>{if(!S.h&&v>=20)S.h=1;setP(v)},hl:'kpl'}])apaga(mcSl(()=>o).parentNode,()=>CM.on);
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir 2<i>R</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
-MC.push(()=>{const o=CM.on;if(LR._o===o)return;LR._o=o;LR.parentNode.style.display=LP.parentNode.style.display=o?'none':''});
 /* ================= la ayuda: qué es cada cosa ================= */
 {const hP=()=>S.w&&D.s>.0004&&!CM.u[0];
 const X={ple:Object.assign({a:'pla',p:[LED]},AYD('Piloto','Light','Se enciende mientras la placa está calentando.','It lights up while the plate is heating.'))};

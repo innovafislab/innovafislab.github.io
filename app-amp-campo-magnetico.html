@@ -1344,6 +1344,12 @@ function caustica(o){const n=o.n||112,kh=Math.hypot(KEYL[0],KEYL[2]),LS=o.h*kh/K
   for(let p=0;p<2;p++){const a=p?B:A,b=p?A:B;for(let j=0;j<n;j++)for(let i=0;i<n;i++){let s=0,k=0;for(let v=-1;v<=1;v++)for(let u=-1;u<=1;u++){const x=i+u,y=j+v;if(x<0||y<0||x>=n||y>=n)continue;const e=(u?1:2)*(v?1:2);s+=a[y*n+x]*e;k+=e}b[j*n+i]=s/k}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=ox-S+(i+.5)*c,z=oz-S+(j+.5)*c,r=Math.hypot(x,z),am=1-.22*(1-sst(RO*.9,RO*1.5,r)),k=Math.min(3.6,sh*A[j*n+i]/W+(1-sh)*am),v=Math.min(255,Math.pow(k,.4545)*127.5),o=4*(j*n+i);D[o]=D[o+1]=v;D[o+2]=Math.min(255,v*1.004);D[o+3]=255}t.needsUpdate=true}
  return {m:q,upd(v,force){if(!HQ)return;meta=v;if(force){clearTimeout(tm);tm=0;ini(v);while(fila<L.length*n)traza(L[Math.floor(fila/n)],fila++%n);fin()}else if(!tm&&Math.abs(v-last)>=.0012){ini(v);tm=setTimeout(anda,0)}}}}
+/* ================= el panel de mandos no cambia de alto ni de sitio al pasar a medir ================= */
+// En el móvil, si el panel encoge, la escena crece y todo salta. Por eso la fila que no toca en ese momento no se quita: se queda en su sitio, apagada
+// <span data-l="Seguir" data-e="Freeze">Parar</span>: un rótulo que cambia ocupa siempre lo que el más largo de los suyos (data-l; en inglés, data-e), y así ni el botón ni los de al lado cambian de ancho
+// apaga(fila, cuándo): fila, la de mcTabs o la de mcSl (su parentNode); cuándo(), si está apagada. Los botones de mcActs llevan su propio «off». Se comprueba con t/botones.js
+const apaga=(r,f)=>MC.push(()=>{const o=!!f();if(r._ap===o)return;r._ap=o;r.classList.toggle('apa',o);for(const b of r.querySelectorAll('button,input'))b.disabled=o});
+{const e=document.createElement('style');e.textContent='.mctl .mrow.apa{opacity:.42}html body:not(#_) .mctl .mrow.apa .mmbtn:disabled{opacity:1}.mctl .mrow.apa button,.mctl .mrow.apa input{cursor:default!important}.mctl [data-l]{display:inline-grid;justify-items:center}.mctl [data-l]::after{content:attr(data-l);height:0;visibility:hidden;white-space:nowrap}html[lang=en] .mctl [data-l]::after{content:attr(data-e)}';document.head.append(e)}
 /* ================= acabado del bloque de Ampliación: superficies limpias y sombras más claras ================= */
 // El motor calcula la luz que llega a cada punto (IR: rgb, luz; a, cuánto cielo ve). En una sala de verdad, entre un aparato y otro y dentro de un tubo llega además la que rebota de las paredes, del techo y de los propios aparatos: LUZR le añade una parte de la luz de una mesa despejada (E0V), más donde menos cielo se ve. Así no quedan rincones negros ni manchas, sin subir el contraste ni la luz de lo que ya está bien iluminado
 // Y las superficies van limpias: menos polvo en las caras de arriba (de lado, en los plásticos negros, parecía nieve), menos brillo a manchas (parecía grasa) y menos roces
@@ -3450,7 +3456,7 @@ mcSl(()=>({l:()=>'<i>z</i> = '+cmT(S.p.z),n:'Posición z de la sonda',a:0,b:RJ.z
 mcSl(()=>({l:()=>'<i>ρ</i> = '+cmT(S.p.r),n:'Posición ρ de la sonda',a:0,b:RJ.r,s:PSTEP,f:PSTEP,g:()=>S.p.r,w:v=>setP(S.p.z,v,true),hl:'so'}));
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.01,g:()=>S.u[1],w:v=>setU(1,v),hl:'fa'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del teslámetro',a:-.5,b:.5,s:.002,f:.01,g:()=>S.ce,w:setCe,hl:'ce'}));
-mcActs([{h:()=>'<span>Girar<span class="lg"> la sonda</span></span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span><span class="lg">Medir </span>2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span>'+(S.on?'Apagar':'Encender')+'<span class="lg"> fuente</span></span>',on:enchufa}]);
+mcActs([{h:()=>'<span>Girar<span class="lg"> la sonda</span></span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span><span class="lg">Medir </span>2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span><span data-l="Encender" data-e="Turn off">'+(S.on?'Apagar':'Encender')+'</span><span class="lg"> fuente</span></span>',on:enchufa}]);
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const I='<i>I</i>',Bz='<i>B</i><sub>z</sub>',Br='<i>B</i><sub>ρ</sub>',z_='<i>z</i>',ro='<i>ρ</i>',Z=(...q)=>zCaja(...q,TES.g,TES.F),t=(z,T,d)=>({a:'tes',p:[TES.g],z,t:T,d});
 ayuda(ayU({AP:{bob:{n:'Bobina'},cab:{n:'Cables'},
