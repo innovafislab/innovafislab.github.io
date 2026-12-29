@@ -12,5 +12,7 @@ const HZ=haz(SC,{A1:['r'],A2:['r',150],P1:['k',150],A3:['b',210]}),HR=haz(SC,{M1
 const RT={mb:mesaT(0,0,0,'CORRIENTE','I, por las dos bobinas',.115),te:mesaT(0,0,0,'CAMPO MAGNÉTICO','B, en el entrehierro',.130)};
 /* ================= lo que no se ve: el campo dentro del núcleo ================= */
 const FLU=new THREE.Group();PIE.g.add(FLU);FLU.visible=false;
+/* ================= para medir el núcleo: el calibre (cal.js) ================= */
+CMV.userData.noFit=CAL_T.userData.noFit=true;
 /* ================= lo que se mueve ================= */
-mueven(...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g),HZ.B.g,HS.B.g);const FIJA=()=>[...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)
+mueven(CMV,...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g),HZ.B.g,HS.B.g);const FIJA=()=>[CMV,...NUH.flatMap(n=>[n.U.g,n.Y.g]),COB.g,PRB.b,...CPS.map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)
