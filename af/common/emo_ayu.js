@@ -82,7 +82,7 @@ let AYU=null;function ayuda({AP,L,de,alias=q=>q,ini,recuerda}){const SV='http://
  // de cerca: [x0, y0, x1, y1, su sitio], lo que le queda libre al aparato con el bocadillo al lado del panel (en una franja, con el aparato debajo) o debajo del panel (con el aparato a su izquierda)
  HUE.h=()=>{if(!on||PM())return null;const {W,H,t,p,m}=marco();if(!p)return null;const R=[],ab=p[1]+p[3]/2<H/2,x=p[0]-m-9;for(const w of[x,560,480,420,360].filter((w,i)=>w>=300&&w<=x&&(i||w<=640))){const h=mide(w);if(ab)R.push([8,Math.max(t+h+8,p[1]+p[3]+10),W-8,H-8,[m,t,w,h]]);else R.push([8,t,W-8,Math.min(p[1]-10,H-m-h-8),[m,H-m-h,w,h]])}
   for(const w of[420,380,340,320,300,Math.round(p[2])]){if(w<p[2]-1||w>W*.5)continue;const h=mide(w),y=ab?p[1]+p[3]+9:p[1]-9-h;if(y<(ab?0:t)||y+h>H-m+1)continue;R.push([8,t,p[0]+p[2]-w-10,H-8,[p[0]+p[2]-w,y,w,h]])}return R.length?R:null};
- if(recuerda){const K='ayuda '+location.pathname;let q=null;try{q=sessionStorage.getItem(K)}catch(e){}recuerda=()=>{try{sessionStorage.setItem(K,on?'1':'0')}catch(e){}};if(q==='1')setTimeout(()=>setAug(true),0)}
+ if(recuerda){const K='ayuda '+location.pathname;let q=null;try{if(SES0&&SES0.r)sessionStorage.removeItem(K);q=sessionStorage.getItem(K)}catch(e){}recuerda=()=>{try{sessionStorage.setItem(K,on?'1':'0')}catch(e){}};if(q==='1')setTimeout(()=>setAug(true),0)}
  return AYU={pan,mando,PL,I,va:id=>va(KID.get(id)||id),
   // un mando que se mueve desde el panel: en una pantalla grande se explica; en el móvil, el bocadillo se quita, para que se vea lo que pasa
   panel(id){if(PE)return;if(!PM())va(KID.get(id)||id);else if(!down&&act!=='ini')va('ini')},

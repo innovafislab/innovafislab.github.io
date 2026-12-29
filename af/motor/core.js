@@ -236,10 +236,15 @@ function loop(now){frame=0;if(document.hidden||ESPERA_)return;
  if(an||lit||hl||BAKE.want&&!BAKE.busy&&HQ)invalidate();else if(VIV&&!frame)frame=requestAnimationFrame(loop);
  if(fly&&!frame)frame=requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;RUN=VIV=false}else invalidate()});
-/* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó ================= */
-const SESK='ifl:ses:'+location.pathname;
-function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB}))}catch(e){}}
-function sesIni(f){addEventListener('pagehide',sesPut);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});let o=null;try{o=JSON.parse(sessionStorage.getItem(SESK)||'null')}catch(e){}if(o&&o.v===SESV&&o.S&&o.x)f(o.S,o.x,(k,a,b,d=0)=>{const v=+o.S[k];return isFinite(v)?cl(v,a,b):d})}
+/* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó; al actualizar la página en el navegador, empieza de cero ================= */
+// SESF: 1, la página se ha cerrado. Se queda en 0 si es ella la que se recarga al perder la imagen (window.__sola) o si el móvil la ha quitado de la memoria mientras se miraba otra cosa: ahí el alumno no ha pedido empezar. Lo que se dejó hace más de tres horas es de otra sesión: también de cero
+const SESK='ifl:ses:'+location.pathname;let SESF=0;
+const SES0=(()=>{try{const o=JSON.parse(sessionStorage.getItem(SESK)||'null'),n=performance.getEntriesByType('navigation')[0];if(o)o.r=!(Date.now()-o.t<108e5)||!!o.f&&(n?n.type==='reload':performance.navigation.type===1);return o}catch(e){return null}})(); // lo guardado; r: hay que empezar de cero
+function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB,f:SESF,t:Date.now()}))}catch(e){}}
+function sesIni(f){addEventListener('pagehide',()=>{SESF=window.__sola?0:1;sesPut()});addEventListener('pageshow',()=>{SESF=0});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});
+ const o=SES0,pon=s=>f(s,o.x,(k,a,b,d=0)=>{const v=+s[k];return isFinite(v)?cl(v,a,b):d});if(!o||o.v!==SESV||!o.S||!o.x)return;if(!o.r)return pon(o.S);
+ // de cero, pero con los mismos aparatos (LAB), como con ↺: lo que ya se hubiera apuntado sigue valiendo. Dos veces, porque el estado de partida puede depender de ellos (la temperatura de la sala)
+ const ini=()=>pon(JSON.parse(JSON.stringify(S)));ini();if(typeof initState==='function'){S=initState();ini()}}
 
 /* ================= mandos: en el ordenador, en un panel pequeño en una esquina; en el móvil, bajo la escena ================= */
 const MC=[],mcBox=$('#mctl');
