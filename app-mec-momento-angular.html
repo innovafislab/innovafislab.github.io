@@ -1722,7 +1722,7 @@ const SNM=(()=>{let c=null,m=null,nb=null,ab=false,VO=.9;const V={},Q={},TM={};l
    const n=Math.round(c.sampleRate*3.1);nb=c.createBuffer(1,n,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const f=2000;for(let i=0;i<f;i++){const u=i/f;d[i]=d[i]*u+d[n-f+i]*(1-u)} // el final empalma con el principio
    for(const k in V)Q[k]=V[k].hacer(c,m);for(const k in V)if(V[k].v!==undefined)Q[k](V[k].v)}
   if(c.state==='suspended')c.resume();ab=true;nivel()};
- for(const e of['pointerdown','keydown'])addEventListener(e,()=>abre(),{capture:true,passive:true});
+ for(const e of['pointerdown','keydown'])addEventListener(e,()=>abre(),{capture:true,passive:true});/* al abrir la página: el navegador deja sonar sin tocar nada si se llega desde otra página de la web; si no, suena al primer toque (el profesor, 29 dic 2026) */setTimeout(abre,900);
  document.addEventListener('visibilitychange',()=>{if(!c)return;nivel();if(document.hidden)setTimeout(()=>{if(document.hidden&&c)c.suspend()},250);else if(ab&&!mu)c.resume()});addEventListener('pagehide',()=>{if(c)c.suspend()});
  const ui=()=>{const b=$('#sndBtn');if(!b)return;b.classList.toggle('mudo',mu);b.setAttribute('aria-pressed',!mu)};
  const R={abre,voz(k,f){V[k]={hacer:f};if(c)Q[k]=f(c,m)},pon(k,v){if(!V[k]||V[k].v===v)return;V[k].v=v;if(c&&Q[k])Q[k](v)},

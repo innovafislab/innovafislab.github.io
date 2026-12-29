@@ -1485,7 +1485,7 @@ const SON=(()=>{const K='ifl:son',rn=Math.random;let c=null,M=null,SE=null,on=tr
   mesa(v=1){this.toca('mesa',1.5*v,null);this.toca('madera',1.0*v,null,{k:.70});for(let i=0;i<3;i++)this.toca(['metal','vidrio','sel'][i],(.010+.020*rn())*v,null,{t:.018+.05*i+.04*rn(),k:1.1+.5*rn()})},
   pasa(){on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}if(on)abre();else if(c)c.suspend().catch(()=>{});ui();return on}};
  const ui=()=>{const b=$('#sndBtn');if(!b)return;b.classList.toggle('mudo',!on);b.setAttribute('aria-pressed',on);b.title=on?'Quitar el sonido':'Activar el sonido';b.setAttribute('aria-label',b.title)};O.ui=ui;
- for(const e of['pointerdown','keydown','touchend'])addEventListener(e,abre,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(!c)return;if(document.hidden)c.suspend().catch(()=>{});else if(on)c.resume().catch(()=>{})});
+ for(const e of['pointerdown','keydown','touchend'])addEventListener(e,abre,{capture:true,passive:true});/* al abrir la página: el navegador deja sonar sin tocar nada si se llega desde otra página de la web; si no, suena al primer toque (el profesor, 29 dic 2026) */setTimeout(abre,900);document.addEventListener('visibilitychange',()=>{if(!c){if(!document.hidden)setTimeout(abre,900);return}if(document.hidden)c.suspend().catch(()=>{});else if(on)c.resume().catch(()=>{})});
  {const b=$('#sndBtn');if(b)b.onclick=()=>O.pasa();ui()}setInterval(()=>O.tic(),60);return O})();
 GOL.L.push(k=>SON.mesa(k));
 /* ================= aparatos que comparten las prácticas de Física Cuántica ================= */

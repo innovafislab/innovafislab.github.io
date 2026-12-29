@@ -2922,7 +2922,7 @@ const SON=(()=>{const SR=44100,TAU=2*Math.PI;let c=null,sal=null,eco=null,bus=nu
   tonos(pos,n,o={}){return voz(pos,d=>{const L=[];for(let i=0;i<n;i++){const g=G(0,d),s=c.createOscillator();s.connect(g);s.start();L.push([s.frequency,g.gain])}return q=>{L.forEach(([f,g],i)=>{const e=q[i];if(e&&e[1]>1e-4){pon(f,e[0],o.sf||.012);pon(g,e[1],o.s||.012)}else pon(g,0,.012)});return q.some(e=>e&&e[1]>1e-4)}})},
   crono:pos=>{SON.golpe(GR.boton?'boton':'plastico',{v:.22,pos});SON.golpe('pitido',{v:.055,pos,az:0,t:.012})},
   tic(){const t=performance.now(),dt=T0?Math.min(.2,(t-T0)/1000):0;T0=t;if(document.hidden)return;const on=suena();if(on)for(const v of V)v.sit();if(typeof sonar==='function')sonar(dt,on)}};
- for(const e of['pointerdown','pointerup','touchend','keydown','click'])document.addEventListener(e,()=>SON.abre(),{capture:true,passive:true});
+ for(const e of['pointerdown','pointerup','touchend','keydown','click'])document.addEventListener(e,()=>SON.abre(),{capture:true,passive:true});/* al abrir la página: el navegador deja sonar sin tocar nada si se llega desde otra página de la web; si no, suena al primer toque (el profesor, 29 dic 2026) */setTimeout(()=>SON.abre(),900);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)SON.calla();else if(c)SON.abre()});addEventListener('pagehide',()=>SON.calla());
  // llegando desde otra página de la web, donde ya se ha pulsado algo, el navegador deja sonar desde el principio; si no, habrá que esperar al primer toque
  setTimeout(()=>{if(!mudo&&!document.hidden)SON.abre()},700);
