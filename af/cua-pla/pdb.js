@@ -1,6 +1,6 @@
-/*dib-ini*/var DBOTO;{
+/*dib-ini*/var DBOTO,DIBYO;{
 //@@FILE cua_dib.js
-DBOTO=DBOT}
+DBOTO=DBOT;DIBYO=DIBY}
 /* ----- el dibujo de la guía, en movimiento ----- */
 // El profesor, 28 dic 2026, 17:10: «una especie de esquema móvil en el tiempo, donde se vean electrones que llegan al otro lado y otros que no son capaces de llegar. Y además que al variar los sliders también varíe esa ilustración».
 // Cada fotón que llega al cátodo arranca un electrón. El electrón sale con más o menos energía, hasta la máxima que permite el filtro, y la tensión lo va frenando; son los mismos valores con los que se calcula la corriente. El que llega al ánodo sigue por el cable hasta el cátodo, y el que no llega se vuelve por el vacío. Solo se mueve mientras se ve, y también en los ordenadores que llevan quitadas las animaciones de Windows, como el portátil del profesor: ahí se quedaba quieto.
@@ -21,7 +21,7 @@ function plaG(){const f=v=>v.toFixed(2);return [S.fi,S.on,f(D.shu||0),f(Math.max
 function plaDib(){const P=PLV;if(!P)return;const U=Math.max(0,D.U+D.vn),f=v=>v.toFixed(2),g=plaG();if(g===P.g)return;P.g=g;const c=PLD.c[S.fi];if(c!==P.c){P.c=c;for(const e of[...P.fil.children,...P.luz.children])e.setAttribute('fill',c);for(const e of P.est[0].children)for(const k of['stroke','fill'])if(e.getAttribute(k)&&e.getAttribute(k)!=='none')e.setAttribute(k,c)}
  P.fil.setAttribute('opacity',f(FIL[S.fi].u));P.lam.setAttribute('opacity',S.on?1:.35);P.tap.setAttribute('opacity',f(D.shu||0));P.sig.forEach((e,i)=>e.setAttribute('opacity',f(cl(U/.55-i,0,1))))}
 function plaMas(t,o,A){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in o)e.setAttribute(k,o[k]);PLV.mov.append(e);A.e=e;return A}
-function plaMueve(now){const P=PLV;if(!P||!P.ve)return;P.r=requestAnimationFrame(plaMueve);const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;plaPaso(dt);P.qu-=dt;if(P.qu<=0){cancelAnimationFrame(P.r);P.qu=0;plaQuieto(1)}}
+function plaMueve(now){const P=PLV;if(!P||!P.ve)return;P.r=requestAnimationFrame(plaMueve);if(!DIBYO.v){P.t=0;return}const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;plaPaso(dt);P.qu-=dt;if(P.qu<=0){cancelAnimationFrame(P.r);P.qu=0;plaQuieto(1)}}
 function plaPaso(dt){const P=PLV;plaDib();
  const G=PLD,x0=G.k-6,x1=G.a+5,Ld=x0-x1,Em=UZ[S.fi],U=Math.max(0,D.U+D.vn),a=Math.max(2,G.v*G.v*U/(2*Ld)),f=v=>v.toFixed(1);
  // fotones: un trozo de onda, más apretada cuanto mayor es la frecuencia

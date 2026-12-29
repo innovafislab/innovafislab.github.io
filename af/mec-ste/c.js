@@ -46,7 +46,7 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={n:Math.round(f('n',0,4,0)),f:f('f',AMN,AMX,60),t:f('t',0,9.999,0),q:Math.round(f('q',0,4,0)),x:f('x',-15,40,0)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.36,.42],T:[0,.50],P:[-.10,.46]};
+const VW={S:[.36,.54],T:[0,.58],P:[-.10,.54]};
 function layout(){ADX=TALL?.125:0;ADP.g.position.x=ADX;D.x=null;wSync()}
 const KEYS={dis:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point),r=p&&Math.hypot(p.x-AX,p.z);if(!p||r<.02||D.e===3)return null;const an=q=>Math.atan2(-q.z,q.x-AX);let a=an(p),f=D.f,on=false;
   return {move(){const q=planePt(n,h.point);if(!q)return;if(!on){if(!down||!down.moved)return;on=true;a=an(q);f=D.f;D.e=0;D.w=0}const b=an(q),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f=cl(f+d,-AMX*DEG,AMX*DEG);D.f=f;D.w=0;S.f=Math.max(AMN,Math.abs(f)/DEG);sig()},end(){if(!on)return;if(Math.abs(D.f)>3*DEG)suelta();else{D.f=0;sig()}}}},dbl:()=>[V3(AX-D.a*Math.cos(D.f)*.5,YD,D.a*Math.sin(D.f)*.5),.52,-.10,.60]},

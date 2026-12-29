@@ -1,6 +1,6 @@
-/*dib-ini*/var DBOTO;{
+/*dib-ini*/var DBOTO,DIBYO;{
 //@@FILE cua_dib.js
-DBOTO=DBOT}
+DBOTO=DBOT;DIBYO=DIBY}
 /* ----- el dibujo de la guía, en movimiento ----- */
 // El profesor, 28 dic 2026, 19:59: «el experimento de Franck-Hertz es una muy buena candidata para que la imagen que pones en la guía se pueda animar. Creo que la explicación se podría entender mejor». 22:06, de la segunda versión: «sigo sin entenderlo.. explicame por aqui la figura». Lo usan cua-fra, cua-frd y cua-fne.
 // Un solo electrón cada vez, y cuatro casos seguidos, cada uno con su tensión fija, a la que baja una raya: el primer máximo de la curva, el primer mínimo, el segundo máximo y el segundo mínimo. El electrón sale del filamento, su energía se dibuja debajo de él según avanza, y si llega a la de excitación la cede a un átomo, que se queda encendido. Al acabar, se queda quieto un momento para poder mirarlo. Tocar un número de la curva lleva a ese caso.
@@ -30,6 +30,6 @@ function fhzPaso(dt){const P=FHV,G=FHD,[N,X]=G.C[P.k],va=f=>{P.f=f;P.q=0};P.q+=d
  const w=u(G.tc),n=(P.k+1)%4,Q=P.Q,x=i=>+P.N[i].children[0].getAttribute('cx'),h=.5-.5*Math.cos(Math.PI*w),xx=x(P.k)+(x(n)-x(P.k))*h,j=Math.max(1,Q.findIndex(p=>p[0]>=xx)),[a,b]=[Q[j-1],Q[j]],c=(xx-a[0])/(b[0]-a[0]||1);
  P.pun.setAttribute('opacity',1);P.pun.setAttribute('cx',xx.toFixed(1));P.pun.setAttribute('cy',(a[1]+(b[1]-a[1])*c).toFixed(1));P.ver.setAttribute('d',`M${xx.toFixed(1)} ${(a[1]+(b[1]-a[1])*c+4).toFixed(1)}V98`);const z=(1-w).toFixed(2);P.tra.setAttribute('opacity',z);if(P.k%2===0){P.med.setAttribute('opacity',(.38*(1-w)).toFixed(2));P.pen.setAttribute('opacity',z)}for(const i of X)P.A[i].e.setAttribute('opacity',Math.max(.35,1-w).toFixed(2));
  {const e=P.N[P.k];e.children[0].setAttribute('fill','var(--bg,#fff)');e.children[1].setAttribute('fill','currentColor')}if(w>=1){if(!n)P.n=1;fhzCaso(n)}}
-function fhzMueve(now){const P=FHV;if(!P||!P.ve||P.fin)return;P.r=requestAnimationFrame(fhzMueve);const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(dt)fhzPaso(dt)}
+function fhzMueve(now){const P=FHV;if(!P||!P.ve||P.fin)return;P.r=requestAnimationFrame(fhzMueve);if(!DIBYO.v){P.t=0;return}const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(dt)fhzPaso(dt)}
 LNGU.guias.push(fhzLee);
 /*dib-fin*/

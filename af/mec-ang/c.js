@@ -59,7 +59,7 @@ const DCM=i=>2000*RG[i],YJ=PATA-9,KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.asp
  v:()=>CAM.aspect>1.9?[V3(-.034,YD+.010,-.036),.43,0,1.10]:CAM.aspect>1?[V3(.018,YD+.010,-.062),Math.max(.40,.30/KV()),0,1.08]:[V3(.026,YD+.010,-.010),.225/KV(),0,1.22]}))});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.08,.35],T:[0,.48],P:[-.08,.35]};
+const VW={S:[-.08,.62],T:[0,.62],P:[-.08,.56]};
 function layout(){}
 const KEYS={pf:{grab(h){const n=V3(0,1,0),p=planePt(n,h.point);if(!p)return null;let a=Math.atan2(p.z,p.x),f=S.f;return {move(){const q=planePt(n,h.point);if(!q)return;const b=Math.atan2(q.z,q.x),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f+=d/DEG;setF(f)},end(){}}},dbl:()=>[pol(RH+.02,A0+S.f*DEG,YH-.01),.42,Math.PI/2-(A0+S.f*DEG)+Math.PI-.75,.25]},
  pfr:{tap(){SNM.abre();SNM.tecla();TEC.toca(PV.t);GA.cero();if(D.e!==1)S.d=0;sig()},des:1,dbl:()=>KEYS.pf.dbl()},pfm:{tap(){SNM.abre();SNM.tecla(1.2);GA.modo((GA.e.m+1)%PV.n);if(GA.bien&&D.e!==1)GA.fin(S.d);sig()},des:1,dbl:()=>KEYS.pf.dbl()},cr0:{tap(){CR.toca(0)},des:1,dbl:()=>KEYS.chr.dbl()},cr1:{tap(){CR.toca(1)},des:1,dbl:()=>KEYS.chr.dbl()},cr2:{tap(){CR.toca(2)},des:1,dbl:()=>KEYS.chr.dbl()},

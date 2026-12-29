@@ -9,7 +9,7 @@ const pol=(r,a,y=0)=>V3(AX+r*Math.cos(a),y,-r*Math.sin(a));
 const ROT=new THREE.Group();SC.add(ROT);ROT.position.set(AX,0,0);const DIS=new THREE.Group();ROT.add(DIS);DIS.position.y=YD;
 const XH=[-4,-3,-2,-1,0,1,2,3,4].map(i=>Math.sign(i)*AH[Math.abs(i)]),RHO=.0030;
 // uPo: altura de la tuerca sobre el disco (m); el hueco oscuro que deja a su alrededor es lo que tapa un círculo a esa altura
-const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),after:'radiance*=.80;',head:'uniform float uPo;'+GLSL_NUM+TIN,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
+const uPo={value:.0018},DM=mat('#c6c5c0',.62,0,{nocast:true,id:'dst',uniforms:Object.assign({uPo},uD),after:'radiance*=.35;',head:'uniform float uPo;'+GLSL_NUM+TIN,frag:`{vec2 g=vWP.xz-vec2(${AX.toFixed(4)},0.);float r=dot(g,g),h=uPo*uPo,s=h+r+.000231;IR.rgb*=1.-.27*(1.-(h+r-.000231)/sqrt(max(s*s-.000924*r,1e-14)));}
 {vec2 p=vOP.xz*1000.,ax=dFdx(p),ay=dFdy(p);float r=length(p),R=${(RD*1000).toFixed(3)},d=atan(p.y,p.x)*57.29578,k=.01745329*max(r,1.);vec2 er=p/max(r,1.),et=vec2(-er.y,er.x);float pr=max(length(vec2(dot(er,ax),dot(er,ay))),1e-4),pt=max(length(vec2(dot(et,ax),dot(et,ay))),1e-4),wx=max(length(vec2(ax.x,ay.x)),1e-4),wy=max(length(vec2(ax.y,ay.y)),1e-4),e1=bor(R-.8-r,pr);
  float t=rayT(d*k,5.*k,.34,pt)*bor(r-(R-10.6),pr);t=min(1.,t*(1.5-.5*t));
  float az=abs(p.y),axx=abs(p.x),m=box(az,1.05,wy)*bor(axx-(R-9.5),wx);m=max(m,box(axx,1.25,wx)*bor(az-(p.y<0.?R-47.:R-13.),wy));t=max(t,m)*e1;
@@ -19,7 +19,7 @@ const uPo={value:.0018},DM=mat('#f5f5f2',.42,0,{nocast:true,id:'dst',uniforms:Ob
  diffuseColor.rgb*=.985+.022*u1.g-.030*w;roughnessFactor=clamp(roughnessFactor*(.95+.10*u1.g)-.05*w,.08,1.);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.016,.017,.020)*(1.+.5*u3.r),t);roughnessFactor=mix(roughnessFactor,.45,t);}`}),DB=new Body(DIS);ayz('dsc');
 {const n=170,R=RD-.0007;
- DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#eceae4',.46,0,{cloud:.10,scr:.14,dust:.02,id:'dsc',frag:'if(vON.y<-.7){float r=length(vWP.xz-vec2('+AX.toFixed(4)+',0.));IR=mix(IR,vec4('+MLU.e0+'*vec3(.31,.33,.36)*(1.-.34*exp(-r/.030)),.5),.86);}'});
+ DB.add(tapaR(R,n,.010,XH.map(x=>[x,RHO+.0004])).rotateX(-Math.PI/2),DM);const pl=mat('#c1bfb9',.60,0,{cloud:.10,scr:.14,dust:.02,id:'dsc',frag:'if(vON.y<-.7){float r=length(vWP.xz-vec2('+AX.toFixed(4)+',0.));IR=mix(IR,vec4('+MLU.e0+'*vec3(.31,.33,.36)*(1.-.34*exp(-r/.030)),.5),.86);}'});
  DB.add(tapaR(R,n,.015,XH.map(x=>[x,RHO+.0004])).rotateX(Math.PI/2).translate(0,-TD,0),pl).add(lathe([[RD-.0016,-TD],[RD,-TD],[RD,-.00001],[RD-.0016,-.00001]],.0007,n,{cell:.003,fs:2}),pl);
  for(const x of XH)DB.add(lathe([[RHO+.0004,0],[RHO,-.0004],[RHO,-TD+.0004],[RHO+.0004,-TD]],.0001,32),pl,MX(x,0,0))}DB.done();
 // la lengüeta que corta el haz: tira de cartulina blanca pegada con cinta adhesiva en la línea de los agujeros
