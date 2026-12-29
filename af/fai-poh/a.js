@@ -1,5 +1,5 @@
 /* ================= el montaje: el mismo péndulo que en Mecánica Clásica (af/mec-poh/a.js) ================= */
-// Los valores salen del código de FAI: T0, periodo propio (s); g0, g4, g6 y g8, ritmo de amortiguamiento con cada tensión del freno (1/s); i4, i6, i8, corriente del freno (A). td y z0 colocan el disco del motor, que aquí no se usa: está girado hasta que la flecha en reposo marca cero
+// Los valores salen del código de FAI: T0, periodo propio (s); g0, g4, g6 y g8, ritmo de amortiguamiento con cada tensión del freno (1/s); i4, i6, i8, corriente del freno (A). td y z0 colocan el disco del motor, que aquí solo se gira a mano, para que la flecha, en reposo, marque cero
 COD.q=()=>Object.assign({td:.64,z0:.325},COD.ini('pohl'));
 //@@FILE ../mec-poh/a.js
 // el cable de red baja hasta el suelo por detrás del mueble (en Mecánica entra en una toma)

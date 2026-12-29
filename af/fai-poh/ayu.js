@@ -37,9 +37,9 @@ const AYX={
    'It gives the maxima <i>x<sub>n</sub></i>, in divisions. Each small mark is 0.2. The window shows the area of the white pointer enlarged.']],
  fne:['pen',
   'Flecha negra',
-  'Indica la posición de equilibrio de la rueda, el cero de la escala. Solo se desplaza si el motor mueve el extremo exterior del muelle, y en esta práctica está parado.',
+  'Indica dónde está el extremo exterior del muelle, que es la posición en la que la rueda queda en reposo. Antes de medir se lleva al cero de la escala, con el disco del motor.',
   'Black pointer',
-  'It indicates the equilibrium position of the wheel, the zero of the scale. It only shifts if the motor moves the outer end of the spring, and in this experiment the motor is stopped.'],
+  'It indicates where the outer end of the spring is, which is the position in which the wheel comes to rest. Before measuring it is brought to the zero of the scale, with the disc of the motor.'],
  fre:['',
   'Freno electromagnético',
   ['En esta parte no actúa, porque no recibe corriente. El pequeño amortiguamiento que queda se debe al rozamiento del eje y del aire.',
@@ -47,11 +47,16 @@ const AYX={
   'Electromagnetic brake',
   ['It does not act in this part, because it receives no current. The small damping that remains is due to friction in the axle and in the air.',
    'It damps the oscillation. It is an electromagnet: the larger the current it receives, the stronger its field and the larger the damping rate <i>γ</i>.']],
+ dic:['mot',
+  'Disco del motor',
+  'Al girarlo a mano mueve, con la biela y el balancín, el extremo exterior del muelle, y así se lleva al cero de la escala la posición de reposo de la rueda. Arrástralo para girarlo.',
+  'Disc of the motor',
+  'When turned by hand it moves, through the connecting rod and the lever, the outer end of the spring, and so the rest position of the wheel is brought to the zero of the scale. Drag it to turn it.'],
  mot:['',
   'Motor',
-  'En esta práctica no se usa. Sirve para forzar la oscilación de la rueda, moviendo el extremo exterior del muelle, y estudiar la resonancia.',
+  'Sirve para forzar la oscilación de la rueda y estudiar la resonancia. En esta práctica está parado, y solo se gira a mano su disco, para ajustar el cero de la flecha.',
   'Motor',
-  'It is not used in this experiment. It serves to force the oscillation of the wheel, by moving the outer end of the spring, and to study resonance.'],
+  'It serves to force the oscillation of the wheel and to study resonance. In this experiment it is stopped, and only its disc is turned by hand, to set the zero of the pointer.'],
  fue:['',
   'Fuente de alimentación',
   ['Alimenta el freno. En esta parte no se usa: el puente negro está en la mesa y el freno no recibe corriente.',
@@ -117,7 +122,7 @@ const AYX={
 {const L={},P=(...b)=>ayC(...b,EJ),X=FU.x,Y=FU.y,[cx,cy]=FU.c,vF=()=>AG.visible,i=()=>S.p,
  AP={pen:ayA('pen',{p:[SB,AB,RB,LB,MUE.B],i}),fre:ayA('fre',{p:[SB],z:P(-24.2,24.2,-127.9,-62,-62,48),i}),mot:ayA('mot',{p:[PB,DCB,'mh','mg'],z:P(158,337,-127.9,-20,-62,62)}),fue:ayA('fue',{p:[FUE.B,FUE.kv.b,FUE.ka.b,FUE.SWB],i}),rec:ayA('rec',{p:[REC.B],i}),amp:ayA('amp',{p:[AMP.B,AMP.N],i}),cro:ayCro(CRO,{i})};
  L.rue=ayP('rue',{p:[RB],i});L.fle=ayP('fle',{p:[RB],z:ayC(-7,7,68,111,0,4,ROT),i});L.aro=ayP('aro',{p:[AB],i});L.mue=ayP('mue',{p:[MUE.B]});L.fne=ayP('fne',{p:[LB],z:P(-7,7,42.9,64,2.5,6)});
- L.bie=ayP('mot',{p:[DCB,BIB]});
+ L.bie=ayP('mot',{p:[BIB]});L.dic=ayP('dic',{p:[DCB]});
  L.sel=ayP('sel',{p:[FUE.B],z:zCil('z',-.002,.014,.031,X(cx),Y(cy),FUE.g,FUE.F),i});L.pue=ayP('pue',{p:[FUE.PB]});
  /* los mandos, los bornes y los pilotos: los que no se usan, también */
  {const X=Object.assign(ayEle.fu(FUE),ayEle.re(REC),ayEle.am(AMP),ayEle.mo(PB,SB,EJ,0)),A={fu:'fue',re:'rec',am:'amp',mo:'mot',fr:'fre'};for(const k in X)L[k.replace('.','_')]=ayQ(A[k.slice(0,2)],X[k])}
@@ -130,6 +135,8 @@ const AYX={
 AYU.pan([
 [[],"Tensión del freno","Elige la tensión del electroimán que frena la rueda. Cuanto mayor es, más intensas son las corrientes de Foucault en el cobre y antes se para la rueda. En la parte A se deja en 0 V.","Voltage of the brake","It chooses the voltage of the electromagnet that brakes the wheel. The higher it is, the stronger the eddy currents in the copper and the sooner the wheel stops. In part A it is left at 0 V.",{seg:0,ref:"fre"}],
 [["Desviación de la rueda", "Deflection"],"Desviación inicial","Gira la rueda con la mano y la sujeta. La flecha blanca marca en la escala lo que se ha girado, y desde ahí se suelta. En la parte B, esa posición es el primer máximo, <i>x</i><sub>0</sub>.","Initial deflection","It turns the wheel by hand and holds it. The white pointer shows on the scale how much it has been turned, and it is released from there. In part B, that position is the first maximum, <i>x</i><sub>0</sub>.",{ref:"fle"}],
+["Ajustar el cero","Ajustar el cero","Deja la rueda en reposo, para ver si la flecha blanca marca 0. Si no lo marca, se gira el disco del motor, que mueve el extremo exterior del muelle y, con él, la posición de equilibrio de la rueda.","Set the zero","It leaves the wheel at rest, to see whether the white pointer reads 0. If it does not, the disc of the motor is turned, which moves the outer end of the spring and, with it, the equilibrium position of the wheel.",{ref:"fle"}],
+["Giro del disco del motor","Disco del motor","Gira a mano el disco del motor. La flecha blanca se desplaza con él, hasta que marca el cero de la escala.","Disc of the motor","It turns the disc of the motor by hand. The white pointer moves with it, until it reads the zero of the scale.",{ref:"dic"}],
 ["Parar en los máximos","Parar en los máximos","Detiene la imagen y el cronómetro cada vez que la flecha llega a un máximo a la derecha, para leer su posición sin prisa. «Continuar» los lleva al máximo siguiente. En el laboratorio, la lectura se hace al vuelo.","Stop at the maxima","It stops the image and the stopwatch each time the pointer reaches a maximum on the right, to read its position without haste. “Continue” takes them to the next maximum. In the laboratory, the reading is made on the fly.",{ref:"fle"}],
 [[],"Velocidad de la imagen","Hace que todo vaya cuatro veces más despacio, para leer la escala, o cuatro veces más deprisa, para no esperar. El cronómetro va al mismo ritmo, así que las medidas son las mismas.","Speed of the image","It makes everything go four times slower, to read the scale, or four times faster, so as not to wait. The stopwatch goes at the same pace, so the measurements are the same.",{seg:1,ref:"cro"}],
 ["Soltar","Soltar la rueda","Suelta la rueda desde la desviación elegida, y el cronómetro arranca desde cero en ese instante.","Release the wheel","It releases the wheel from the chosen deflection, and the stopwatch starts from zero at that instant.",{ref:"rue"}],
