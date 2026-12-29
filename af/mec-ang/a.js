@@ -71,5 +71,9 @@ const TAU_=2*Math.PI;
 /* ================= cronómetro y calibre, en la mesa ================= */
 const CRO=cronoM(MX(.2720,0,.0740,0,-.22),[[13,31],[21,39],[33,34],[40,18],[42,-6],[37,-30],[20,-45],[-8,-49],[-33,-37],[-42,-12],[-41,14],[-32,33],[-20,39],[-12,33]]);
 CAL_T.applyMatrix4(mul(MX(-.0300,.0004,.0905,0,-.035),MX(0,0,0,-Math.PI/2)));
+/* ================= la balanza, detrás, a la derecha, por fuera de donde llega la puerta ================= */
+ayz('bal');const BAL=balL(SC);ayz('');BAL.g.position.set(.3020,0,-.3000);BAL.g.rotation.y=.09;BAL.g.userData.noFit=true;
+// el lazo del hilo, de donde se descuelga el portapesas
+const LZO=new THREE.Mesh(new THREE.TorusGeometry(.0023,.00028,6,22),HIM);LZO.visible=false;LZO.userData.noFit=true;SC.add(LZO);
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[PTA,ROT,PES.g,POL,...ALI.todo,DIS.p,EMB.g,CAL,...CRO.t.map(q=>q.g)])LUZ.movil(o);LUZ.pared();muebleMate();mesaLisa();revela();reflejoLigero();alcance();
