@@ -454,12 +454,12 @@
   "name": "mec-momento-angular",
   "lab": "mecanica",
   "view": [
-   -0.12,
-   0.3,
+   -0.1,
+   0.55,
    1.2,
    0.045,
-   0.078,
-   0.02
+   0.124,
+   0.03
   ],
   "js": "__app.setF(62);__app.soltar();for(let i=0;i<58;i++)__app.paso(.02);window.__frz=true;",
   "wait": 900,
@@ -932,19 +932,19 @@
   "name": "mec-giroscopo",
   "lab": "mecanica",
   "view": [
-   0.2,
-   0.27,
-   1.3,
-   -0.1,
-   0.116,
-   0.03
+   -0.52,
+   0.16,
+   0.9,
+   -0.03,
+   0.183,
+   0.0
   ],
   "js": "__app.setPart(1);__app.S().r=1;__app.S().tr=.108;__app.applyState();Object.assign(__app.D,{e:5,T:6.43,k0:0,k1:0,w:58,a:.6,g:0,gt:0,c:1,ct:1,ph:-.30,pi:0});__app.wSync();__app.LUZ.todo();window.__frz=true;",
   "wait": 1500,
   "crop": [
    30,
-   150,
-   2790
+   237,
+   2499
   ],
   "corner": "TL"
  },
