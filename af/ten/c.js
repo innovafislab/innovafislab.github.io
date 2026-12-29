@@ -82,9 +82,8 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Jeringuilla',n:'Agua sacada con la jeringuilla',a:0,b:VMX,s:.5,f:.5,g:()=>S.V,w:setV,hl:'jer'});
-const LR=mcSl(()=>CM.on?null:{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'}),LP=mcSl(()=>CM.on?null:{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:v=>{if(!S.h&&v>=20)S.h=1;setP(v)},hl:'kpl'});
+for(const o of[{l:()=>'Rueda',n:'Rueda del dinamómetro',a:0,b:FMX,s:.05,f:.05,g:()=>S.F,w:setF,hl:'rue'},{l:()=>'Placa',n:'Temperatura de la placa',a:19,b:TPX,s:1,f:1,g:()=>S.P||19,w:v=>{if(!S.h&&v>=20)S.h=1;setP(v)},hl:'kpl'}])apaga(mcSl(()=>o).parentNode,()=>CM.on);
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir 2<i>R</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
-MC.push(()=>{const o=CM.on;if(LR._o===o)return;LR._o=o;LR.parentNode.style.display=LP.parentNode.style.display=o?'none':''});
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,VAC,D,CM,CMV,LAB:()=>LAB,ANL,XMR,ZMR,setV,setF,setP,FM,niv,sigA,wSync,ZA,FIL,AGU,DIA};

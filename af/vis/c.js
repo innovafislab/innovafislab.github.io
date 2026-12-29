@@ -81,9 +81,8 @@ function augSync(on){AG.visible=on;if(on)augStep()}
 /* ================= panel ================= */
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Grifo',n:'Abertura del grifo',a:0,b:1,s:.01,f:.02,g:()=>S.g,w:setG,hl:'gri'});
-const R1=mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recoger agua</span>',on(){HL.show('prb');recoger()}}]);
-mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i class="ele">l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
-MC.push(()=>{const o=CM.on;if(R1._o===o)return;R1._o=o;R1.style.display=o?'none':'';R1.nextSibling.firstChild.style.display=o?'none':''});
+mcActs([{go:true,h:()=>S.st===1?IS+'<span>Parar</span>':IP+'<span>Recoger agua</span>',on(){HL.show('prb');recoger()},off:()=>CM.on}]);
+mcActs([{h:()=>S.v?'<span>Cerrar llave</span>':'<span>Vaciar</span>',on(){HL.show('vlv');vaciar()},act:()=>S.v,off:()=>CM.on},{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i class="ele">l</i></span>',on:()=>CM.on?CM.hide():CM.show()}]).classList.add('dosb');
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,A2,JD,POOL,PBN,D,CM,RGG,TUB,XT0,YMN,setR,setG,recoger,vaciar,caudal,wSync,PR,PRG,GOT};

@@ -137,7 +137,7 @@ mcSl(()=>({l:()=>'<i>z</i> = '+cmT(S.p.z),n:'Posición z de la sonda',a:0,b:RJ.z
 mcSl(()=>({l:()=>'<i>ρ</i> = '+cmT(S.p.r),n:'Posición ρ de la sonda',a:0,b:RJ.r,s:PSTEP,f:PSTEP,g:()=>S.p.r,w:v=>setP(S.p.z,v,true),hl:'so'}));
 mcSl(()=>({l:()=>'Corriente',n:'Corriente de la fuente',a:0,b:2,s:.01,f:.01,g:()=>S.u[1],w:v=>setU(1,v),hl:'fa'}));
 mcSl(()=>({l:()=>'Cero',n:'Cero del teslámetro',a:-.5,b:.5,s:.002,f:.01,g:()=>S.ce,w:setCe,hl:'ce'}));
-mcActs([{h:()=>'<span>Girar<span class="lg"> la sonda</span></span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span><span class="lg">Medir </span>2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span>'+(S.on?'Apagar':'Encender')+'<span class="lg"> fuente</span></span>',on:enchufa}]);
+mcActs([{h:()=>'<span>Girar<span class="lg"> la sonda</span></span>',on:()=>setOri(S.ori?0:1)},{h:()=>'<span><span class="lg">Medir </span>2<i>R</i></span>',on:()=>mide2R(!MR.on),act:()=>MR.on},{h:()=>'<span><span data-l="Encender" data-e="Turn off">'+(S.on?'Apagar':'Encender')+'</span><span class="lg"> fuente</span></span>',on:enchufa}]);
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,MR,mide2R,ponRegla,mueveRegla,CBO,COR,PRE,SV,K,BOB,SNO,REG,TES,FU,AMM,CUA,HZ,HS,HR,RT,LAY,VIA,MK,coilB,corr,tesla,mide,setP,setOri,setU,enchufa,setTr,setAc,setCe,setDial,enciende,enchufaT,layout,cable,giro,giraLibre,ponSonda,pasa(t,h=.016){quieto=true;for(let q=0;q<t-1e-9;q+=h)paso(h,"pasa");invalidate()},sigue(){quieto=false;invalidate()}};

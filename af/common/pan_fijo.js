@@ -1,0 +1,6 @@
+/* ================= el panel de mandos no cambia de alto ni de sitio al pasar a medir ================= */
+// En el móvil, si el panel encoge, la escena crece y todo salta. Por eso la fila que no toca en ese momento no se quita: se queda en su sitio, apagada
+// <span data-l="Seguir" data-e="Freeze">Parar</span>: un rótulo que cambia ocupa siempre lo que el más largo de los suyos (data-l; en inglés, data-e), y así ni el botón ni los de al lado cambian de ancho
+// apaga(fila, cuándo): fila, la de mcTabs o la de mcSl (su parentNode); cuándo(), si está apagada. Los botones de mcActs llevan su propio «off». Se comprueba con t/botones.js
+const apaga=(r,f)=>MC.push(()=>{const o=!!f();if(r._ap===o)return;r._ap=o;r.classList.toggle('apa',o);for(const b of r.querySelectorAll('button,input'))b.disabled=o});
+{const e=document.createElement('style');e.textContent='.mctl .mrow.apa{opacity:.42}html body:not(#_) .mctl .mrow.apa .mmbtn:disabled{opacity:1}.mctl .mrow.apa button,.mctl .mrow.apa input{cursor:default!important}.mctl [data-l]{display:inline-grid;justify-items:center}.mctl [data-l]::after{content:attr(data-l);height:0;visibility:hidden;white-space:nowrap}html[lang=en] .mctl [data-l]::after{content:attr(data-e)}';document.head.append(e)}

@@ -172,10 +172,10 @@ const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><pa
 const RT=mcTabs([[0,'7 pequeños'],[1,'2 grandes']],()=>S.t,t=>pestana(t),'Diapasones');
 const R7=mcTabs(DP.map((d,i)=>[i,String(i+1)]),()=>S.i,i=>{HL.show('p'+i);diap(i)},'Diapasón que se mide');R7.classList.add('r7');
 const SL=mcSl(()=>CM.on?CM.sl():PAN.on?{l:()=>'Zoom',n:'Zoom del tiempo',a:0,b:100,s:1,f:4,g:()=>Math.log(2/(G.vt[1]-G.vt[0]))/Math.log(2/.008)*100,w:x=>{const s=2*Math.pow(.004,x/100),w=G.vt,c=G.ct!==null&&G.ct>w[0]&&G.ct<w[1]?G.ct:(w[0]+w[1])/2;G.zvt(s/(w[1]-w[0]),c)}}:S.t?{l:()=>'Pesa',n:'Altura de la pesa en la barra',a:12,b:96.5,s:.5,f:.5,g:()=>S.w*100,w:x=>setW(x/100),hl:'pes'}:null).parentNode;SL.classList.add('rsl');
-const AC=[{h:()=>S.t?'<span>Golpear A</span>':'<span>Golpear</span>',on:()=>golpea(S.t?'A':'S'),go:true},{h:()=>'<span>Golpear B</span>',on:()=>golpea('B'),go:true},{h:()=>'<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><circle cx="5.500" cy="5.500" r="4.600" fill="#d2352b"/></svg><span>Grabar</span>',on:graba,off:()=>!D.viv||D.rec}];const RA=mcActs(AC);RA.classList.add('gol');
-const AB=[{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>b</i></span>',on:()=>CM.on?CM.hide():CM.show()},{h:()=>PAN.on?IB+'<span>Ver el montaje</span>':'<span>Pantalla</span>',on:()=>PAN.on?PAN.hide():PAN.show()}],RB=mcActs(AB);
+const AC=[{h:()=>S.t?'<span>Golpear A</span>':'<span>Golpear</span>',on:()=>golpea(S.t?'A':'S'),go:true,off:()=>CM.on},{h:()=>'<span>Golpear B</span>',on:()=>golpea('B'),go:true,off:()=>CM.on},{h:()=>'<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><circle cx="5.500" cy="5.500" r="4.600" fill="#d2352b"/></svg><span>Grabar</span>',on:graba,off:()=>CM.on||!D.viv||D.rec}];const RA=mcActs(AC);RA.classList.add('gol');
+const AB=[{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir <i>b</i></span>',on:()=>CM.on?CM.hide():CM.show(),off:()=>PAN.on},{h:()=>PAN.on?IB+'<span>Ver el montaje</span>':'<span>Pantalla</span>',on:()=>PAN.on?PAN.hide():PAN.show(),off:()=>CM.on}],RB=mcActs(AB);RB.classList.add('dosb');apaga(RT,en);
 const vis=(e,on)=>{const d=on?'':'none';if(e._d!==d){e._d=d;e.style.display=d}};
-MC.push(()=>{const w=en();vis(RT,!w);vis(R7,!w&&!S.t);vis(SL,w||!!S.t);vis(RA,!CM.on);vis(AC[1].el.parentNode,!!S.t);vis(AB[0].el.parentNode,!PAN.on);vis(AB[1].el.parentNode,!CM.on)});
+MC.push(()=>{const w=en();vis(R7,!w&&!S.t);vis(SL,w||!!S.t);vis(AC[1].el.parentNode,!!S.t)});
 FONTS.push(()=>{G.dirty=true;wSync()});
 //@@FILE dib.js
 //@@FILE ayu.js

@@ -84,7 +84,7 @@ const R1=mcTabs(ESN.map((n,i)=>[i,n]),()=>CM.on?S.m:S.e,i=>{if(!CM.on&&i!==S.e)H
 R1.classList.add('s5');
 mcSl(()=>CM.on?CM.sl():{l:()=>'Altura',n:'Altura del dinamómetro',a:0,b:100,s:.5,f:.5,g:()=>(S.h-HLOW)/(HTOP-HLOW)*100,w:v=>setH(HLOW+v/100*(HTOP-HLOW)),hl:'arm'});
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':'<span>Medir diámetros</span>',on:()=>CM.on?CM.hide():CM.show()}]);
-MC.push(()=>{const o=CM.on;if(R0b._o===o)return;R0b._o=o;R0b.style.display=o?'none':''});
+apaga(R0b,()=>CM.on);
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,VAC,rad,D,CM,CMV,WHB:i=>WH[i].toArray(),LAB:()=>LAB,setH,esfera,dinam,pes,vol,nivel,DIN,ESF,CUE,wSync,HTOP,HLOW,LRE,applyState};
