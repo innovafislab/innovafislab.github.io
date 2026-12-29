@@ -15,7 +15,7 @@ def d(en):
     t=lambda a,b:b if en else a;o='';q=11
     # el haz: entra por abajo a la izquierda y se parte en dos caminos
     o+=R(3,Y1-13,43,26,None,1.7,'none',4)+T(24.5,Y1+4.5,t('láser','laser'),None,12.5)+L(46,Y1,X1,Y1,RO,2,None,.6)
-    o+=P([(X1,Y1),(X2,Y1),(X2,Y2)],NA,2,op=.6)+P([(X1,Y1),(X1,Y2),(X2,Y2)],AZ,2,op=.6)+L(X2,Y2,XS,Y2,RO,2,None,.6)
+    o+=P([(X1,Y1),(X2,Y1),(X2,Y2)],AM,2,op=.75)+P([(X1,Y1),(X1,Y2),(X2,Y2)],AZ,2,op=.6)+L(X2,Y2,XS,Y2,RO,2,None,.6)
     # divisores y espejos, a 45 grados
     o+=L(X1-q,Y1+q,X1+q,Y1-q,None,2.2,'4 2.5')+L(X2-q,Y2+q,X2+q,Y2-q,None,2.2,'4 2.5')+L(X1-q,Y2+q,X1+q,Y2-q,None,4)+L(X2-q,Y1+q,X2+q,Y1-q,None,4)
     o+=T(X1-2,Y1+27,'BS1',None,12.5)+T(X2+2,Y2-17,'BS2',None,12.5)+T(X1-6,Y2-17,t('espejo M3','mirror M3'),None,12.5)+T(X2+4,Y1+27,'M4',None,12.5)
@@ -27,7 +27,7 @@ def d(en):
     o+=GC('rot',''.join('<g%s>%s</g>'%('' if i==0 else ' style="visibility:hidden"',T(XV,111,a,None,12.5)+(T(XV,128,b,None,12.5) if b else '')) for i,(a,b) in enumerate((('P1 ∥ P2',''),('P1 ⊥ P2',''),('P1 ⊥ P2',t('y P3 a 45°','and P3 at 45°'))))))
     # el fotón
     fo=lambda k,c,b,ex='':GC(k,b+Bc(0,0,4.4,c),'opacity="0"'+ex)
-    o+=fo('f1',NA,GC('mk',L(0,-10,0,10,NA,2.6)))+fo('f2',AZ,GC('mk',L(0,-10,0,10,AZ,2.6)))+fo('f0',RO,GC('m1',L(0,-10,0,10,NA,2.6))+GC('m2',L(0,-10,0,10,AZ,2.6))+GC('m3',L(-7,7,7,-7,RO,2.6)))
+    o+=fo('f1',AM,GC('mk',L(0,-10,0,10,AM,2.6)))+fo('f2',AZ,GC('mk',L(0,-10,0,10,AZ,2.6)))+fo('f0',RO,GC('m1',L(0,-10,0,10,AM,2.6))+GC('m2',L(0,-10,0,10,AZ,2.6))+GC('m3',L(-7,7,7,-7,RO,2.6)))
     s=svg(344,166,o,t('Visto desde arriba: la luz de un láser se reparte en BS1 entre dos caminos, cada uno con un espejo y un polarizador, se junta en BS2 y llega a la pantalla. Con P1 y P2 paralelos se ven anillos; perpendiculares, una mancha sin anillos; si además se pone P3 a 45 grados, los anillos vuelven.','Seen from above: the light of a laser is shared at BS1 between two paths, each with a mirror and a polariser, is brought together at BS2 and reaches the screen. With P1 and P2 parallel, rings are seen; perpendicular, a spot without rings; if P3 is also placed at 45 degrees, the rings come back.'))
     return FIG(s,'bdb',[t('Cada fotón está en una superposición de los dos caminos, y muchos fotones dibujan anillos.','Each photon is in a superposition of the two paths, and many photons draw rings.'),
       t('Con P1 y P2 perpendiculares, la polarización revela el camino, y los anillos desaparecen.','With P1 and P2 perpendicular, the polarisation reveals the path, and the rings disappear.'),

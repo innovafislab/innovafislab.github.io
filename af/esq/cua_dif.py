@@ -1,5 +1,5 @@
 # Difracción de electrones: un haz atraviesa grafito y en la pantalla del tubo salen dos anillos
-# Hasta el 28 dic 2026 el dibujo solo tenía el tubo y los dos anillos: no se veían los planos de átomos, que son lo que se mide. Lo mueve af/cua-dif/ddb.js: .ele, los electrones; .ond, la onda de cada uno; .sbe, la flecha de la tensión; .red, los átomos, que giran; .f1 y .f2, las dos familias de planos y su cota; .t1 y .t2, sus nombres; .c1 y .c2, los rayos; .a1 y .a2, los dos trozos de cada anillo; .p1 y .p2, los puntos que lo pintan; .D1 y .D2, sus cotas
+# Hasta el 28 dic 2026 el dibujo solo tenía el tubo y los dos anillos: no se veían los planos de átomos, que son lo que se mide. Lo mueve af/cua-dif/ddb.js: .ele, los electrones; .ond, la onda de cada uno; .sbe, la flecha de la tensión; .red, los átomos, que giran; .f1 y .f2, las dos familias de planos y su cota; .t1 y .t2, sus nombres; .t3, los dos, en la viñeta final; .c1 y .c2, los rayos; .a1 y .a2, los dos trozos de cada anillo; .p1 y .p2, los puntos que lo pintan; .D1 y .D2, sus cotas
 from mov import *
 CAR='cua-dif'
 VI='#7d6fb3';AN='#6fe39a'
@@ -39,6 +39,7 @@ def d(en):
     o+='<defs><clipPath id="ddl"><circle cx="%s" cy="%s" r="%s"/></clipPath></defs><g clip-path="url(#ddl)"><g class="red" transform="translate(%s %s)" fill="currentColor">%s%s%s</g></g>'%(XL,YL,RL,XL,YL,q,GC('f1',f1),GC('f2',f2,'style="visibility:hidden"'))+C(XL,YL,RL,GR,1.6)
     x=XL+RL+9;o+=T(x,YL-13,t('átomos del grafito','graphite atoms'),None,12.5,'start')
     for k,c in ((1,NA),(2,VI)):o+=GC('t%d'%k,T(x,YL+5,t('planos separados','planes separated by'),c,12.5,'start')+T(x,YL+22,t('una distancia ','a distance ')+'_d_~{%d}'%k,c,12.5,'start'),'' if k==1 else 'style="visibility:hidden"')
+    o+=GC('t3',T(x,YL+5,'_d_~{1}, '+t('el anillo de fuera','the outer ring'),NA,12.5,'start')+T(x,YL+22,'_d_~{2}, '+t('el de dentro','the inner one'),VI,12.5,'start'),'style="visibility:hidden"')
     s=svg(344,186,o,t('Dentro de un tubo sin aire, un filamento suelta electrones, una tensión los acelera y atraviesan una lámina de grafito. En la pantalla dibujan dos anillos. Los planos de átomos separados una distancia d1 dan el anillo de fuera, de diámetro D1, y los separados una distancia d2, mayor, el de dentro, de diámetro D2.','Inside a tube without air, a filament releases electrons, a voltage accelerates them and they go through a graphite foil. On the screen they draw two rings. The planes of atoms a distance d1 apart give the outer ring, of diameter D1, and those a larger distance d2 apart, the inner one, of diameter D2.'))
     i=lambda a,b:'<i>%s</i><sub>%s</sub>'%(a,b)
     return FIG(s,'ddb',[t('La tensión %s acelera los electrones, y cada uno viaja como una onda hacia el grafito.','The voltage %s accelerates the electrons, and each one travels as a wave towards the graphite.')%i('U','A'),

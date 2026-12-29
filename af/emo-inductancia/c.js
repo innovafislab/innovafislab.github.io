@@ -48,7 +48,7 @@ function setC(i){if(i===S.c)return;S.c=i;if(!PAR[S.part].includes(i)){const p=PA
 // cada parte se abre con la onda entera en la pantalla: la sensibilidad mayor en la que cabe
 function encaja(){const E=FIS[S.c].M*S.ga/L1;if(S.gs===2&&E)for(let i=9;i>5;i--){const a=E/OVD[i];if(3*a+S.py<4.05&&S.py-a>-4.05){if(i!==S.vd){S.vd=i;OSC.V.pon(i)}return}}}
 function setPart(p){if(p===S.part)return;S.part=p;esquema(p);if(!PAR[p].includes(S.c)){S.c=PAR[p][0];rotulos()}encaja();sig()}
-const rotulos=()=>{const q=SOL[S.c];RT.so.pon(q.n+' ESPIRAS','Ø '+Math.round(q.d*1000)+' mm,  l = '+Math.round(q.l*1000)+' mm')};
+const rotulos=()=>{const q=SOL[S.c];RT.so.pon('SOLENOIDE, '+q.n+' ESPIRAS','Ø '+Math.round(q.d*1000)+' mm,  l = '+Math.round(q.l*1000)+' mm')};
 /* ----- el relevo de los solenoides: primero salen las clavijas; después, el que estaba vuelve a su sitio y el nuevo ocupa el suyo, llevados por encima de los demás; al final se enchufan las clavijas ----- */
 let cu=S.c,pl=1;const us=SOL.map((_,i)=>+(i===cu)),QY=V3(0,1,0),Q0=new THREE.Quaternion(),Q1=new THREE.Quaternion(),MB=new THREE.Matrix4(),VC=V3(),V1=V3(),TIE=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(-1,0,0),V3(0,-1,0)); // de pie → tumbado, con las hembrillas hacia −x
 const pon=(O,m)=>{m.decompose(O.g.position,O.g.quaternion,O.g.scale);O.g.updateMatrixWorld(true);O.W.copy(O.g.matrixWorld)};
@@ -76,7 +76,7 @@ const VIA={S:{R1:()=>[[.138,-.148],[.118,-.112],[.107,-.064],[.106,-.012],[.113,
 function cable(k){const e=K(k);HZ.set(k,...e,VIA[LK][k](e),{k:.014})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['osc',OSC],['gen',GEN],['caj',CAJ],['exc',EXC]])o.sit(...L[k]);hojaA(L.ho);SOL.forEach((_,i)=>pose(i,us[i]));clavijas();for(const k of['R1','R2','B1','B2'])cable(k);
  {const s=OSC.red(),t=GEN.red();HR.set('M1',...redC(s,s.p.x-.020,[[s.p.x-.008,s.p.z-.090]]));HR.set('M2',...redC(t,t.p.x+.020,[[t.p.x+.008,t.p.z-.090]]))}COR.pon();
- {const p=TALL?hacia(EXC.W,-EXB.L/2-.1720,0,-.1120):hacia(EXC.W,-EXB.L/2-.0950,0,.0640);RT.so.position.set(p.x,.0003,p.z);RT.so.rotation.y=EXC.g.rotation.y;const q=hacia(CAJ.W,0,0,CX6.d/2+.0230);RT.caj.position.set(q.x,.0003,q.z);RT.caj.rotation.y=CAJ.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
+ {const p=TALL?hacia(EXC.W,-EXB.L/2-.1720,0,-.1120):hacia(EXC.W,-EXB.L/2-.0950,0,.0640);RT.so.position.set(p.x,.0003,p.z);RT.so.rotation.y=EXC.g.rotation.y;const e=TALL?hacia(EXC.W,.0800,0,.0180):hacia(EXC.W,0,0,.0640);RT.exc.position.set(e.x,.0003,e.z);RT.exc.rotation.y=EXC.g.rotation.y;const q=hacia(CAJ.W,0,0,CX6.d/2+.0230);RT.caj.position.set(q.x,.0003,q.z);RT.caj.rotation.y=CAJ.g.rotation.y;for(const k in RT)RT[k].updateMatrixWorld(true)}}
 /* ================= vistas ================= */
 const VW={S:[-.02,.54],T:[.02,.62],P:[-.02,.56]};
 function applyState(){OSC.T.pon(S.td);OSC.V.pon(S.vd);OSC.X.pon(S.px);OSC.Y.pon(S.py);GEN.M.pon(S.gm);GEN.R.pon(S.gr);GEN.S.pon(S.gs);GEN.A.pon(S.ga);GEN.led(S.on);vivPon(GEN.B,'red',S.on,1);cu=S.c;pl=1;us.fill(0);us[cu]=1;if(LK){SOL.forEach((_,i)=>pose(i,us[i]));clavijas();COR.pon()}rotulos();esquema(S.part,1);oscSync();invalidate()}

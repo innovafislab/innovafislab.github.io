@@ -28,7 +28,7 @@ def p2(en):
     o+=B(6,30,10,94,GR,3,.22)+PA('col','M11 124V79',RO,10,None,'style="stroke-linecap:butt"')+T(12,141,'_T_',RO,13)+GC('x1',T(21,40,'×2',RO,13,'start'))
     X=74;o+='<circle class="hal" cx="%s" cy="72" r="21" fill="%s" opacity=".12"/>'%(X,AM)+C(X,74,30,GR,1.6)
     o+=PA('fil','M%s 124V84L%s 66L%s 78L%s 66L%s 78L%s 66L%s 84V124'%(X-12,X-8,X-4,X,X+4,X+8,X+12),FR,2.6)+T(X,141,t('filamento','filament'),None,12.5)
-    o+=GC('rad',''.join(O(116,186,y,3,3.4,NA,1.8) for y in (52,74,96)))+''.join(V(196,y,0,NA,8) for y in (52,74,96))+T(152,30,t('radiación','radiation'),NA,12.5)
+    o+=GC('rad',''.join(O(116,186,y,3,3.4,RO,1.8) for y in (52,74,96)))+''.join(V(196,y,0,RO,8) for y in (52,74,96))+T(152,30,t('radiación','radiation'),RO,12.5)
     o+=R(202,44,30,60,None,1.8,'none',4)+B(202,56,6,36,'currentColor',1)+T(217,122,t('termopila','thermopile'),None,12.5)
     o+=L(232,74,276,74)+B(278,30,24,94,GR,3,.22)+PA('vte','M290 124V118.2',NA,24,None,'style="stroke-linecap:butt"')+T(292,141,'_V_~{term}',NA,13)+GC('x2',T(307,40,'×16',NA,13,'start'))
     s=svg(344,148,o,t('El filamento caliente de una bombilla, a temperatura T, radia, y una termopila que recibe esa radiación da una tensión. Si la temperatura absoluta se duplica, la tensión se multiplica por dieciséis.','The hot filament of a bulb, at temperature T, radiates, and a thermopile that receives that radiation gives a voltage. If the absolute temperature doubles, the voltage is multiplied by sixteen.'))
