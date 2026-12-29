@@ -12,7 +12,7 @@ function plaLee(){if(PLV){cancelAnimationFrame(PLV.r);PLV.o.disconnect();PLV=nul
  const q=k=>[...s.querySelectorAll('.'+k)],P=PLV={s,mov:q('mov')[0],fil:q('fil')[0],luz:q('luz')[0],tap:q('tap')[0],lam:q('lam')[0],ele:q('ele')[0],sig:q('sig'),F:[],E:[],ac:0,t:0,r:0,ve:false,c:'',g:'',qu:PLF?0:PLTM.TV,est:q('est')};P.fl=DBOTO(s.closest('figure'),()=>plaVa(PLTM.TM));plaQuieto(0);
  P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve||P!==PLV)return;P.ve=v;P.t=0;if(v)P.r=requestAnimationFrame(plaMueve);else cancelAnimationFrame(P.r)});P.o.observe(s);for(let i=0;i<220;i++)plaPaso(.02);if(PLF)plaQuieto(1)}
 // q: 1, se para; 0, se mueve
-function plaQuieto(q){const P=PLV,U=Math.max(0,D.U+D.vn),e=q&&S.on&&!S.sh&&!vuela()&&U>.02&&U<UZ[S.fi]*.98;P.est.forEach(x=>x.style.display=e?'':'none');P.mov.style.display=e?'none':'';P.fl.v(q);PLF=q}
+function plaQuieto(q){const P=PLV,U=Math.max(0,D.U+D.vn),e=q&&S.on&&!S.sh&&!vuela()&&U>.02&&U<UZ[S.fi]*.98;P.est.forEach(x=>x.style.display=e?'':'none');P.mov.style.display=e?'none':'';if(e)P.ele.setAttribute('opacity',1);P.fl.v(q);PLF=q}
 function plaVa(t){const P=PLV;if(!P)return;P.qu=Math.max(P.qu,t);if(PLF){plaQuieto(0);cancelAnimationFrame(P.r);P.t=0;if(P.ve)P.r=requestAnimationFrame(plaMueve)}}
 // lo llama wSync: si ha cambiado algo de lo que enseña el dibujo, se mueve otra vez
 function plaMira(){const P=PLV;if(P&&PLF&&plaG()!==P.g)plaVa(PLTM.TM)}
