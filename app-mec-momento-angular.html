@@ -1684,7 +1684,7 @@ const calAqui=o=>{const n=o.P.length,C={on:false,u:Array(n).fill(0),P:o.P},QR=18
  for(const I of IN)pon(I,pose(I.rest()));if(HCAL)calSet(QR);return C};
 /* ================= pesar en la propia escena, con la balanza de bolsillo (bal_lab.js) ================= */
 // pesAqui(o): lo que se pesa deja su sitio y va al plato de la balanza, y la cámara se acerca a ella; al cerrar, vuelve. Como calAqui (medc.js): se cierra con su botón, con «atrás», con Escape o con «Vista inicial»
-// o.b: la balanza (balL); o.vista(): [punto, distancia, giro, altura]; o.W(): la masa de lo que hay en el plato (g); o.dur: segundos del camino (1,3); o.d: cifras de más (1, si aprecia 0,01 g); o.listo(): si ya puede salir; o.open(), o.close(): lo que cambia en el montaje; o.llega(q): al dejarlo en el plato (1) o en su sitio (0)
+// o.b: la balanza (balL); o.vista(): [punto, distancia, giro, altura]; o.W(): la masa de lo que hay en el plato (g); o.dur: segundos del camino (1,3); o.d: cifras de más (1, si aprecia 0,01 g); o.listo(): si ya puede salir; o.open(), o.close(): lo que cambia en el montaje; o.llega(q): al dejarlo en el plato (1) o en su sitio (0); o.tecla(): el ruido de una tecla, si no es el de siempre
 // Devuelve P: on; u: por dónde va, de 0 (en su sitio) a 1 (en el plato); paso(dt): true mientras algo se mueva; show(), hide(); fuera(): lo lleva todo a su sitio de una vez; keys: las de la balanza (bal) y sus teclas (blt0…3)
 // Mientras se pesa, los recuadros de lectura se retiran, como al medir con el calibre
 {const e=document.createElement('style');e.textContent='.card.medp .pin.fix,.card.medp .pin.on{display:none}';document.head.append(e)}
@@ -1694,7 +1694,7 @@ const pesAqui=o=>{const E=balE(),M=balM(o.b,()=>E,o.d||0),P={on:false,u:0,e:E,M}
  P.paso=dt=>{let mv=false;const t=P.on?1:0;if(P.u!==t){mv=true;if(P.u>0||!t||!o.listo||o.listo()){P.u=cl(P.u+(t?dt:-dt)/(o.dur||1.3),0,1);if(P.u===t&&o.llega)o.llega(t)}}
   const W=P.u===1?o.W():0;if(w!==W){w+=(W-w)*Math.min(1,dt*9);if(Math.abs(w-W)<.004)w=W;mv=true}if(M.pon(w))mv=true;return mv};
  tag(o.b.B,'bal');o.b.pl.userData={k:'bal',pick:true,noFit:true};P.keys={bal:{tap(){P.on?P.hide():P.show()},des:1,dbl:o.vista}};
- o.b.T.forEach((q,i)=>{tag(q.B,'blt'+i);P.keys['blt'+i]={tap(){if(typeof SNM==='object')SNM.tecla();else if(typeof SON==='object')SON.golpe('tecla',{v:.05,r:1.3,pos:o.b.g.position});M.tecla(i);sig()},des:1,dbl:o.vista}});
+ o.b.T.forEach((q,i)=>{tag(q.B,'blt'+i);P.keys['blt'+i]={tap(){if(o.tecla)o.tecla();else if(typeof SNM==='object')SNM.tecla();else if(typeof SON==='object')SON.golpe('tecla',{v:.05,r:1.3,pos:o.b.g.position});M.tecla(i);sig()},des:1,dbl:o.vista}});
  M.pon(0);return P};
 /* ================= código del montaje e idioma (prácticas de Mecánica Clásica) ================= */
 // COD: con el mismo código salen siempre los mismos valores del montaje. Se escribe con el botón de la cabecera o llega en la dirección (?c=…) y vale ocho horas para todas las prácticas. COD.q(práctica, datos): los valores; COD.r(clave): números al azar propios de ese código
@@ -3199,7 +3199,7 @@ SNM.voz('giro',vozSoplo(.8,1100));SNM.vol=1.7;SNM.ini();
 RECU.on=true;
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
-{
+/*dib-ini*/{
 /* ================= los dibujos de la guía que se mueven ================= */
 // Lo común a todos, en todos los bloques: se mueven solo mientras se ven, también en los ordenadores que llevan quitadas las animaciones de Windows.
 // El profesor, 29 dic 2026: «lo de que se mueve continuamente puede despistar la lectura […] al cabo de 2 iteraciones o así, páralo». Y después: «yo solo haría la reproducción un par de veces y luego […] una viñeta final parada, que sería la que pondríamos de esquema estático, y […] una flechita de play […] muy sutil». Cada dibujo da dos vueltas y se queda quieto al final del último caso; esa imagen tiene que valer de esquema. Lo que se entiende con un esquema no se mueve: no lleva DIBG
@@ -3256,7 +3256,7 @@ for(const p of[1,2,3])DIBG('.an'+p,(s,P)=>{const E=DE(P),X=80,Y=92,R=62,RC=15,G0
  // la gráfica
  if(p<3){const z=k===1&&b?0:1,U=b?(k===1?0:0):u;E.cu.setAttribute('d',U<.01?'':DCU(x=>gy-h*((x-gx)/w)**n,gx,gx+w*U,40));DA(E.pu,{cx:gx+w*U,cy:gy-h*U**n,r:q>1.1&&u<1||u>=1?4:0});DV(E.ct,k?DTR(q,1.1+T0,1.5+T0):0);DV(E.cm,k===2?DTR(q,1.5+T0,1.9+T0):0)}
  else{DV(E.cm,k===1?DTR(q,1.1+T0,1.5+T0):k===2?1:dt?1-DTR(q,0,.4):0);DV(E.ct,k===2?DTR(q,1.1+T0,1.5+T0):k===0&&dt?1-DTR(q,0,.4):0);DV(E.cu,k===2?DTR(q,1.6+T0,2.1+T0):k===0&&dt?1-DTR(q,0,.4):0)}}}});
-}
+}/*dib-fin*/
 /* ================= la ayuda: qué papel tiene en la práctica cada cosa del montaje ================= */
 // el formato y cómo se escribe, en mec_ayt.js. Lo que cambia de una parte a otra (PAR(), en c.js) lleva cuatro textos: el de Mecánica Clásica, sin partes, y los de las partes 1, 2 y 3 de Física Aplicada (IOI)
 ayPuerta(()=>GA.e.m,{modos:[['cuenta cortes','counts cuts'],['lo que dura un corte','length of one cut'],['de un corte al siguiente','from one cut to the next']],
