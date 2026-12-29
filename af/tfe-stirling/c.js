@@ -16,9 +16,9 @@ PHY.k=(()=>{const L=LAB;LAB={Ta:22,p:945,kw:1,kf:1,dT:0};const w=ciclo(T1SS(945)
 const pAt=(t,a)=>{const N=PHY.NP,u=((t/DPI)%1+1)%1*N,i=Math.floor(u)%N,j=(i+1)%N,f=u-Math.floor(u);return CY.p0[i]*(1-f)+CY.p0[j]*f+a*(CY.dp[i]*(1-f)+CY.dp[j]*f)},vAt=t=>32+6*(1-Math.cos(t));
 const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return (u-3)/.7071};
 // p: parte (1, sin carga; 2, con carga); u: tornillo del freno (0 a 1); dT: la pantalla de en medio da ΔT; len: cámara lenta; k: archivos guardados
-// cal: calibración del medidor (0, sin hacer; 1, la de temperatura; 2, las dos); b: dónde está el mechero (0, en la balanza; 1, bajo el tubo); fu: encendido; m: lo que pesa (g); ba: la balanza (bal_lab.js); t, cro, pa: cronómetro (s), en marcha, y tiempo parcial si lo enseña; hora: enseña la hora; vel: a cuántas veces lo real va el tiempo; Z: temperaturas y giro, para la sesión
+// cal: calibración del medidor (0, sin hacer; 1, la de temperatura; 2, las dos); b: dónde está el mechero (0, en la balanza; 1, bajo el tubo; 2, en la mesa, sin pesar todavía); fu: encendido; m: lo que pesa (g); ba: la balanza (bal_lab.js); t, cro, pa: cronómetro (s), en marcha, y tiempo parcial si lo enseña; hora: enseña la hora; vel: a cuántas veces lo real va el tiempo; Z: temperaturas y giro, para la sesión
 // o: el osciloscopio, con CH1 a 1 V por cuadro y CH2 a 0,5 V, los dos en alterna, 20 ms por cuadro y la pantalla partida del modo XY; sm: medidas apagadas
-const osI=()=>Object.assign(osIni({c:[{on:1,v:7,p:1,ac:1,inv:0},{on:1,v:6,p:-1,ac:1,inv:0}],t:osT(.02),x:0}),{xy:1,off:0,sm:0}),initState=()=>({p:1,u:0,dT:false,len:false,k:0,o:osI(),cal:0,b:0,fu:false,m:LAB.m0,ba:balE(),t:0,cro:0,pa:null,hora:0,vel:1,Z:null});
+const osI=()=>Object.assign(osIni({c:[{on:1,v:7,p:1,ac:1,inv:0},{on:1,v:6,p:-1,ac:1,inv:0}],t:osT(.02),x:0}),{xy:1,off:0,sm:0}),initState=()=>({p:1,u:0,dT:false,len:false,k:0,o:osI(),cal:0,b:2,fu:false,m:LAB.m0,ba:balE(),t:0,cro:0,pa:null,hora:0,vel:1,Z:null});
 let S=initState();
 // lo que se mueve: th, giro; w, velocidad (rad/s); T1, T2; a, fl: derivas lentas del ciclo y de la llama; im: impulso que se le está dando; tv: giro que se dibuja; ph: inclinación del freno; ll, lf: cuánto arden la llama del mechero y la del encendedor, y le, si este está encendido; vt: tiempo de la imagen; tc, q0 a q2, z0 a z2: cronómetro, lo que les queda a sus pulsadores y lo hundidos que están
 const D={th:0,w:0,T1:22,T2:22,a:1,fl:0,im:0,tv:.4,t0:.4,ph:0,phv:0,ll:0,lf:0,le:0,vt:0,mo:0,sl:0,tn:9,ts:9,tz:9,n:0,uu:0,av:null,led:0,Mb:0,tc:9,q0:0,q1:0,q2:0,z0:0,z1:0,z2:0};
@@ -72,7 +72,7 @@ function paso(dt){if(dt<=0)return true;if(dt>.25)dt=.25;const an=anima(dt);avanz
  if(D.lf!==D.le){D.lf=cl(D.lf+(D.le?dt*9:-dt*9),0,1);LLE.visible=D.lf>.003;LLE.material.uniforms.uA.value=D.lf}LLE.material.uniforms.uT.value=D.vf+3;
  const cr=crono(dt);
  GOL.paso(dt);mueveMano(dt);mueveFreno(dt);if(GOL.t<2.2)tuerca();for(const b of BOT){const q=b.t>0?1:0;b.t=Math.max(0,b.t-dt);b.z+=cl(q-b.z,-dt*16,dt*22);b.g.position.z=-.0022*b.z}
- pantallas(dt);suena(dt);aireStep(dt);if(D.led>0){D.led-=dt;LEU.visible=D.led>0&&Math.sin(D.led*38)>0}
+ pantallas(dt);suena(dt);aireStep(dt);{const q=PASO()+(CALE()?.5:0);if(q!==D.qp){D.qp=q;mcSync()}}if(D.led>0){D.led-=dt;LEU.visible=D.led>0&&Math.sin(D.led*38)>0}
  return !!(an||cr||D.w>0||D.mo!==(S.p===2?TMO.f:0)||D.ll>0||D.lf>0||D.cal>0||D.T1>LAB.Ta+.5||AUGON||GOL.t<4)}
 const sig=()=>{mcSync();invalidate()};
 // piloto de la memoria USB
@@ -91,7 +91,7 @@ function bajar(n,t){try{const a=document.createElement('a'),u=URL.createObjectUR
 function lenta(on){S.len=!!on;D.ts=9;S.la=false;lenUi();sig()}
 const lenB=$('#lenBtn'),lenUi=()=>{lenB.classList.toggle('on',S.len);lenB.setAttribute('aria-pressed',S.len)};lenB.onclick=()=>lenta(!S.len);
 // las piezas las pone y las quita la mano (mano.js). En el móvil, con el mechero en la balanza, el brazo pasaría por él: entonces aparecen ya puestas
-function setP(p){if(p===S.p)return;S.p=p;if(TALL&&!S.b)fundido(()=>{yaMano();SC.updateMatrixWorld(true);BAKE.request()});sig()}
+function setP(p){if(p===S.p)return;S.p=p;if(TALL&&S.b!==1)fundido(()=>{yaMano();SC.updateMatrixWorld(true);BAKE.request()});sig()}
 GOL.L.push(k=>{SON.mesa(k);SON.cristal(enB(0,HB+.03,0),.20*k,.62)});
 
 /* ================= todo en su sitio ================= */
@@ -108,7 +108,7 @@ const frio=()=>Object.assign(D,{T1:LAB.Ta,T2:LAB.Ta,w:0,th:.4,tv:.4,a:1,fl:0,im:
 function reinicio(){S=initState();frio();TR=null;if(AUGON)setAug(false);applyState();mcSync()}
 // lo guardado del osciloscopio, comprobado
 function osS(q){const d=osI(),n=(v,a,b,z)=>{v=+v;return isFinite(v)?cl(v,a,b):z};if(!q||!Array.isArray(q.c))return d;d.c=d.c.map((c,i)=>{const e=q.c[i]||{};return {on:e.on?1:0,v:Math.round(n(e.v,0,9,c.v)),p:n(e.p,-4,4,c.p),ac:Math.round(n(e.ac,0,2,1)),inv:e.inv?1:0}});if(!d.c[0].on&&!d.c[1].on)d.c[0].on=1;d.t=Math.round(n(q.t,osT(1e-3),osT(.5),d.t));d.x=n(q.x,-7.6,7.6,0);if(q.tr)d.tr={s:q.tr.s?1:0,l:n(q.tr.l,-20,20,0),e:q.tr.e?1:0,m:q.tr.m?1:0};d.xy=q.xy?1:0;d.sm=q.sm?1:0;d.ma=Math.round(n(q.ma,0,2,0));return d}
-function sesLoad(s,x,f){if(!(x.Ta>18&&x.Ta<26&&x.p>920&&x.p<960&&Math.abs(x.kw-1)<.02&&Math.abs(x.kf-1)<.05&&Math.abs(x.dT)<3&&x.m0>205&&x.m0<225&&Math.abs(x.cq/.00672-1)<.05))return;LAB={Ta:+x.Ta,p:+x.p,kw:+x.kw,kf:+x.kf,dT:+x.dT,m0:+x.m0,cq:+x.cq};const fu=!!s.fu;S={p:s.p===2?2:1,u:f('u',0,1,0),dT:!!s.dT,len:!!s.len,k:Math.round(f('k',0,99,0)),o:osS(s.o),cal:Math.round(f('cal',0,2,0)),b:fu||s.b?1:0,fu,m:f('m',LAB.m0-41,LAB.m0,LAB.m0),ba:balS(s.ba),t:f('t',0,5999.99,0),cro:s.cro?1:0,pa:null,hora:0,vel:[1,10,30].includes(s.vel)?s.vel:1,Z:null};
+function sesLoad(s,x,f){if(!(x.Ta>18&&x.Ta<26&&x.p>920&&x.p<960&&Math.abs(x.kw-1)<.02&&Math.abs(x.kf-1)<.05&&Math.abs(x.dT)<3&&x.m0>205&&x.m0<225&&Math.abs(x.cq/.00672-1)<.05))return;LAB={Ta:+x.Ta,p:+x.p,kw:+x.kw,kf:+x.kf,dT:+x.dT,m0:+x.m0,cq:+x.cq};const fu=!!s.fu;S={p:s.p===2?2:1,u:f('u',0,1,0),dT:!!s.dT,len:!!s.len,k:Math.round(f('k',0,99,0)),o:osS(s.o),cal:Math.round(f('cal',0,2,0)),b:fu?1:[0,1,2].includes(s.b)?s.b:0,fu,m:f('m',LAB.m0-41,LAB.m0,LAB.m0),ba:balS(s.ba),t:f('t',0,5999.99,0),cro:s.cro?1:0,pa:null,hora:0,vel:[1,10,30].includes(s.vel)?s.vel:1,Z:null};
  frio();if(Array.isArray(s.Z)&&s.Z.length===3&&s.Z.every(isFinite)){D.T1=cl(s.Z[0],10,220);D.T2=cl(s.Z[1],10,90);D.w=cl(s.Z[2],0,130)}if(S.p===2){D.mo=TMO.f;for(let i=0;i<20;i++)fisica(.02);D.ph=Math.asin(cl(D.Mb/MMX,0,1))}}
 frio();
 
@@ -166,11 +166,19 @@ mkPin('pinR','','El cronómetro y la balanza, de cerca',{cls:'lect fix'}).el.app
 sobra(ROS,()=>[OS.pt(92.5,79),OS.nor(),.155]);sobra(RPA,()=>{const v=D.fv??.22,R=.0891;return [V3(R*Math.sin(v),R*Math.cos(v),0).applyMatrix4(GES.matrixWorld),V3(0,0,1),anPA(v,RPA.clientWidth,RPA.clientHeight)]});sobra(CRD,CRO.d);sobra(BAR,BAL.pl);
 
 /* ================= panel ================= */
-const IC={cal:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.300" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M7 .800 V4 M7 10 V13.200 M.800 7 H4 M10 7 H13.200" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>',bal:'<svg width="16" height="13" viewBox="0 0 16 13" aria-hidden="true"><path d="M2.500 5.500 H13.500 M8 5.500 V7.500 M2.700 7.500 H13.300 L14.300 12 H1.700 Z M6 9.800 H10" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>',usb:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.500 1.500 V9.500 M4.300 6.600 L7.500 9.800 L10.700 6.600 M2 13 H13" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',fue:'<svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 1 C6.500 4 10.500 5.500 10.500 9.500 A4.500 4.500 0 0 1 1.500 9.500 C1.500 7.500 2.800 6.700 3.400 5 C4.400 5.700 4.700 6.600 4.700 7.300 C5.800 5.800 6.300 3.500 6 1 Z" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linejoin="round"/></svg>',gir:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.800 7.500 A5.300 5.300 0 1 1 10.500 3.100 M10.900 .8 V3.500 H8.200" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const IC={ya:'<svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M1.300 4.800 L3.700 7.200 L8.700 1.600" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>',usb:'<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M7.500 1.500 V9.500 M4.300 6.600 L7.500 9.800 L10.700 6.600 M2 13 H13" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 partes([['1','sin carga'],['2','con carga']],()=>S.p-1,i=>setP(i+1));
-// el botón azul es siempre el paso siguiente: calibrar el medidor, encender el mechero, apagarlo y pesarlo
-const PASO=()=>S.cal<2?0:S.fu?2:S.b?3:1;
-mcActs([{go:true,h:()=>[IC.cal+'<span>Calibrar</span>',IC.fue+'<span>Encender</span>',IC.fue+'<span>Apagar</span>',IC.bal+'<span>Pesar</span>'][PASO()],on:()=>[calibrar,enciende,apaga,pesar][PASO()](),off:()=>!!AN||!S.fu&&S.cal===2&&D.mo!==(S.p===2?TMO.f:0)},{h:()=>IC.gir+'<span>Impulsar</span>',on:impulsa,off:()=>!!AN&&AN.k==='cal'}]);
+// Los pasos de la práctica, en orden y a la vista: calibrar, pesar, encender e impulsar; y, al acabar de medir, apagar y volver a pesar. El profesor, 29 dic 2026: «el tercero debería ser impulsar […] Debería estar clara esa secuencia. Y […] lo de apagar y pesar al final, pues se hace al final […] Entre medio se pueden hacer muchas medidas»
+// En azul, solo el que toca; los hechos llevan una marca, y los que aún no tocan están apagados. Con el motor en marcha no hay ninguno en azul: es cuando se mide. En la parte 2 no hace falta pesar
+// PASO: el que toca (−1, ninguno). CALE: aún se está calentando el tubo, y el motor no arrancaría
+const CALE=()=>S.fu&&D.w<=20&&D.T1-D.T2<20,PASO=()=>AN?{cal:0,pe0:1,enc:2,pes:5}[AN.k]:S.cal<2?0:S.fu?D.w>20?-1:3:S.p===2?2:S.b===2?1:S.b===1?5:S.m<LAB.m0?-1:2,GASTA=()=>S.m<LAB.m0,MANO_=()=>D.mo!==(S.p===2?TMO.f:0),
+ // qué está hecho y qué no se puede hacer todavía
+ HECHO=[()=>S.cal===2,()=>S.b!==2,()=>S.fu||S.p===1&&GASTA(),()=>S.fu&&D.w>20,()=>GASTA()&&!S.fu,()=>GASTA()&&!S.fu&&!S.b],
+ NOPU=[()=>S.cal===2,()=>S.b!==2||S.cal<2,()=>S.fu||S.cal<2||S.p===1&&S.b>0||MANO_(),()=>!S.fu||CALE(),()=>!S.fu,()=>S.fu||S.b!==1],
+ PASR=mcActs([['Calibrar',calibrar],['Pesar',pesar,'Pesar el mechero lleno'],['Encender',enciende],['Impulsar',impulsa],['Apagar',apaga],['Pesar',pesar,'Pesar el mechero al acabar']].map(([t,f],i)=>({h:()=>(HECHO[i]()&&PASO()!==i?IC.ya:'')+'<span>'+(i===3&&PASO()===3&&CALE()?'Calentando':t)+'</span>',on:()=>f(),off:()=>!!AN||NOPU[i]()})));
+PASR.classList.add('pas');[...PASR.children].forEach((d,i)=>{const b=d.firstChild;if(i===1||i===5){d.classList.add('pz');b.setAttribute('aria-label',i===1?'Pesar el mechero lleno':'Pesar el mechero al acabar')}
+ // en el móvil apaisado solo caben dos: el que toca y el que viene detrás
+ MC.push(()=>{const q=PASO(),L=S.p===2?[0,2,3,4]:[0,1,2,3,4,5],k=q<0?S.fu?3:2:q,j=Math.min(L.indexOf(k),L.length-2);b.classList.toggle('go',q===i);b.classList.toggle('hecho',HECHO[i]()&&q!==i);d.classList.toggle('ve',L[j]===i||L[j+1]===i)})});
 {const f=document.createElement('div'),v=mcTabs([[1,'×1'],[10,'×10'],[30,'×30']],()=>S.vel,setVel,'Paso del tiempo');f.className='fil2';v.classList.add('vel');v.before(f);f.append(v,mcActs([{h:()=>IC.usb+'<span>Guardar en USB</span>',on:guarda}]))}
 mcSl(()=>({l:()=>'Freno',n:'Tornillo del freno',a:0,b:1,s:.001,f:.004,g:()=>S.u,w:setU,hl:'tor'})).parentNode.classList.add('sfr');
 /* ================= la pizarra de la pared (piz.js) ================= */
