@@ -1,0 +1,5 @@
+// La pantalla del osciloscopio: DOS(1, clase), el punto dibuja la onda y se mide el periodo; DOS(2, clase), la tensión. Lo usan Equipo básico (emo-equipo-basico) y Osciloscopio (cir-osc); el dibujo, en af/esq/emo_equ.py
+function DOS(p,sel){DIBG(sel,(s,P)=>{const E=DE(P);if(p===1){const X=62,Y=71,K=21,A=2*K,T=6*K,W=10*K,y=x=>Y-A*Math.sin(2*Math.PI*(x-X-K)/T);return {T:[6.4,6.4],ini:[0,.2],pinta(k,q,dt){
+  const v=k===0?1.9:1.1,u=(q/v)%1,n=Math.floor(q/v);E.cu.setAttribute('d',k===0?DCU(y,X,X+W*u,90):DCU(y,X,X+W,120));E.cv.setAttribute('d',k===0&&(n||q<.05&&dt)?DCU(y,X,X+W,120):'');DA(E.pu,{cx:X+W*u,cy:y(X+W*u),r:k===0?4.4:0});
+  const c=k===1?DCL((q-.6)*2.2,0,6):0;[...E.dv.children].forEach(e=>DA(e,{width:K*Math.floor(c)}));DV(E.dv,c>=1&&c<6?1:0);DV(E.ct,k===1?DTR(q,3.3,3.7):0)}}}
+ const X=78,Y=68,K=20,A=2*K,W=10*K;let h=0;return {T:[5,5.4],ini:[0,1],pinta(k,q,dt){h+=dt*0;E.cu.setAttribute('d',DCU(x=>Y-A*Math.sin(2*Math.PI*(x-X-K)/(5*K)),X,X+W,120));DV(E.vp,k===0?DTR(q,.4,.9):1);if(P.e('vq')){DV(E.vq,k===0?DTR(q,1.8,2.3):1);DV(E.ve,k===1?DTR(q,.4,.9):0)}}}})}

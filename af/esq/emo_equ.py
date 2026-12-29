@@ -1,4 +1,4 @@
-# Equipo básico: la pantalla del osciloscopio, para medir un periodo y una tensión, y la fuente con el polímetro. Las dos primeras, también en cir_osc. Lo mueven common/cua_osc.js y af/emo-equipo-basico/dib.js
+# Equipo básico: la pantalla del osciloscopio, para medir un periodo y una tensión, y la fuente con el polímetro. Las dos primeras, también en cir_osc. Lo mueven common/dib_osc.js y af/emo-equipo-basico/dib.js
 from mov import *
 CAR='emo-equipo-basico'
 def pan(x0,y0,k):
