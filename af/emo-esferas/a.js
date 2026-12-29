@@ -1,10 +1,11 @@
 /* ================= el montaje de la ficha ================= */
 // La fuente de alta tensión, con su polo negativo unido a tierra, da la tensión a través de dos resistencias de 10 MΩ. Tres clavijas se llevan en la mano: la verde, a la alta tensión; la amarilla y verde, a tierra; la negra, a la entrada del amplificador, que tiene un condensador de 10 nF en paralelo
-const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',te:1,cl:{oa:['r',-104],ob:['r',-76]}});
-const MV1=polimetro({k:'mv1',col:'az',pos:'DCV20',cl:{V:['r',-56],COM:['r',-124]}}),MV2=polimetro({k:'mv2',col:'na',pos:'DCV1000',cl:{V:['r',-56],COM:['b',-124]}});
+const SAT=fuenteAT({k:'sat',cl:{J0:[2,'r',-150,0],Y0:[2,'t',-62,1],J1:['t','r',-60,0]}}),AMP=amplificador({k:'amp',te:2,cl:{oa:['r',-104],ob:['r',-76]}});
+const CC=condS('cca'),MV1=polimetro({k:'mv1',col:'az',pos:'DCV20'}),MV2=polimetro({k:'mv2',col:'na',pos:'DCV1000',cl:{V:['r',-56],COM:['b',-124]}});
 const CJA=cajaR10('cja',{i:[0,'g',200],d:[5,'y',48]}),ESM=[0,1].map(i=>esferaM('es'+i,i)),CAV=cavendish('cav');
-// clavijas sueltas: pg, la verde; py, la de tierra; pn, la negra; ph, la amarilla de la alta tensión; pr y pb, las del polímetro naranja; pf, la del papel de aluminio
-const PZ={};for(const [k,c] of[['pg','g'],['py','t'],['pn','k'],['ph','y'],['pr','r'],['pb','b'],['pf','t']])PZ[k]=puntaS(k,c,0);
+// clavijas sueltas: pg, la verde; py, la de tierra; pn, la negra; ph, la amarilla de la alta tensión; pr y pb, las del polímetro naranja; pf, la del papel de aluminio; a1 y a2, las del polímetro azul, que se sueltan para medir en él el condensador (CC)
+MV1.cl={V:1,COM:1};
+const PZ={};for(const [k,c] of[['pg','g'],['py','t'],['pn','k'],['ph','y'],['pr','r'],['pb','b'],['pf','t'],['a1','r'],['a2','r']])PZ[k]=puntaS(k,c,0);
 /* ================= los cables ================= */
 // H, de la fuente a las resistencias; G, de las resistencias a la clavija verde; J, el puente entre el polo negativo y la tierra; Y, el cable de tierra; F, del papel de aluminio a la tierra; R1 y R2, del amplificador al polímetro azul; V1 y V2, del polímetro naranja a la fuente; N, el coaxial
 const HZ=haz(SC,{H:['y',130],G:['g',170],J:['r',90],Y:['t',190],R1:['r',110],R2:['r',110]}),HP=haz(SC,{F:['t',190],V1:['r',120],V2:['b',120]}),HN=haz(SC,{N:['n',210]},{r:.0026}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['G','Y']),CON=corrientes(HN,['N'],{r:.0026});
@@ -27,4 +28,4 @@ const LTE=letra(AUG,'E',[0,0,0],.034,COL_E);
 const CHI=(()=>{const t=canvasTex(64,64,(x,W,H)=>{const g=x.createRadialGradient(32,32,1,32,32,31);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(222,214,255,.95)');g.addColorStop(.45,'rgba(140,130,255,.35)');g.addColorStop(1,'rgba(110,100,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}),q=augN(new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false})));q.renderOrder=15;q.visible=false;SC.add(q);return q})();
 /* ================= lo que se mueve ================= */
 // las esferas, los hemisferios y el polímetro naranja solo se mueven al cambiar de parte: mientras están quietos cuentan como fijos, que da una luz más limpia
-mueven(...Object.values(PZ).map(o=>o.g),HZ.B.g,HP.B.g,HN.B.g);const FIJA=()=>[...ESM.map(o=>o.g),CAV.g,MV2.g,...Object.values(PZ).map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)
+mueven(CC.g,...Object.values(PZ).map(o=>o.g),HZ.B.g,HP.B.g,HN.B.g);const FIJA=()=>[...ESM.map(o=>o.g),CAV.g,MV2.g,CC.g,...Object.values(PZ).map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)
