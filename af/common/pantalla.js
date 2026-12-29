@@ -33,17 +33,17 @@ function ya(){if(P===null)return;var v=P;P=null;clearTimeout(T);pon(v)}
 function sola(){if(P!==null){var v=P;P=null;clearTimeout(T);pon(v,1)}else if(on)pon(true,1)}
 function cambia(){
  var v=P===null?!on:!P,r=v?H.requestFullscreen||H.webkitRequestFullscreen:D.exitFullscreen||D.webkitExitFullscreen,p;P=v;clearTimeout(T);
- if(!r||v===!!fs()){sola();return}
- T=setTimeout(sola,700);try{p=v?r.call(H,{navigationUI:'hide'}):r.call(D);if(p&&p.catch)p.catch(v?sola:ya)}catch(e){v?sola():ya()}}
+ if(!r||v===!!fs()||v&&D.fullscreenEnabled===false){sola();return}
+ T=setTimeout(sola,v?2500:700);try{p=v?r.call(H,{navigationUI:'hide'}):r.call(D);if(p&&p.catch)p.catch(v?sola:ya)}catch(e){v?sola():ya()}}
 // al salir, espera a que la ventana tenga otra vez su tamaño (an × al: el de la pantalla completa), para que el montaje no se encuadre antes en una que no es la suya
 function hecho(){
- if(fs()){if(P!==null)ya();return}
+ if(fs()){if(P!==null)ya();B.classList.remove('pcs');return}
  if(!on){P=null;clearTimeout(T);return}
  P=false;clearTimeout(T);if(innerWidth!==an||innerHeight!==al)ya();else T=setTimeout(ya,300)}
 function listo(){
  if(b)return;B=D.body;V=D.getElementById('vwBtn');C=V&&V.closest('.left>.card');var c=V&&V.closest('.ctls');if(!C||!c)return;
  b=D.createElement('button');b.type='button';b.className='fbtn pcb';b.onclick=cambia;pinta();c.insertBefore(b,c.lastElementChild);sitio();
- D.addEventListener('fullscreenchange',hecho);D.addEventListener('webkitfullscreenchange',hecho);
+ D.addEventListener('fullscreenchange',hecho);D.addEventListener('webkitfullscreenchange',hecho);D.addEventListener('webkitfullscreenerror',function(){if(P)sola()});
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&on&&!fs()&&!e.defaultPrevented)pon(false)});
  new MutationObserver(pinta).observe(H,{attributes:true,attributeFilter:['lang']});
  if(window.ResizeObserver)new ResizeObserver(sitio).observe(c);addEventListener('resize',function(){if(P!==null){ya();return}if(on){an=Math.max(an,innerWidth);al=Math.max(al,innerHeight)}sitio()})}
