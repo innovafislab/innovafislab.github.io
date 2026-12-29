@@ -61,7 +61,7 @@ body:not([data-lab="electromagnetismo"]) .lab-emo{display:none!important}body[da
 .mfbar{display:none}
 .msel .mmbtn{flex:none;height:30px;padding:0 10px;font:inherit;border:1px solid #1d5fa8;border-radius:8px;background:#eef4fb;color:#17324d;cursor:pointer;white-space:nowrap}.msel .mmbtn:active{background:#dbe8f6}.msel .mval{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}html.dk .msel .mmbtn{background:#1c2a3a;border-color:#7fb2e5;color:#cfe2f6}
 body.mfocus .sim3{position:fixed;left:0;right:0;bottom:0;top:58px;z-index:60;background:var(--paper)}body.mfocus .ctls{display:none}body.mfocus .mfbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:61;align-items:center;gap:10px;padding:10px 12px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:var(--ink);height:58px;box-sizing:border-box;background:var(--paper)}body.mfocus .mfbar span{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--slate)}</style>
-<style id="enccss">/* «Encuesta»: el mismo botón que en las apps del Laboratorio de Física, a la izquierda del botón de la guía */
+<style id="enccss">/* «Encuesta»: el mismo botón que en las apps del Laboratorio de Física, detrás del título y de las partes */
 .encl{display:none}
 .encb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:0 6px 0 0;border:1px solid #d5dbe2;border-radius:50%;background:#fff;color:#1d5fa8;cursor:pointer;font:inherit;align-self:center}
 .encb:hover,.encb.on{background:#eef4fb}
@@ -141,7 +141,7 @@ html body:not(#_) .card #sch{top:46px!important;left:10px!important;right:auto!i
 html body:not(#_) .card:has(#sch) .ctls .ctl:last-child{position:absolute!important;left:var(--vbl,150px)!important;top:var(--vbt,46px)!important;flex-direction:row!important}
 html body.guide:not(#_) .side{left:4px!important;top:4px!important;bottom:4px!important;right:169px!important;border:1px solid var(--line)!important;border-radius:10px!important}
 }
-</style><script src="lib/ficha.js"></script><style id="ayucss">/* la ayuda (cua_ayu.js): el aro y el recuadro, con el aspecto de emo_css.html; al encenderla, un renglón que dice cómo se usa */
+</style><script src="lib/ficha.js"></script><script src="lib/pantalla.js"></script><style id="ayucss">/* la ayuda (cua_ayu.js): el aro y el recuadro, con el aspecto de emo_css.html; al encenderla, un renglón que dice cómo se usa */
 .ayr{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s}.ayr.on{opacity:1}.ayr path{fill:none;stroke-linejoin:round;stroke-linecap:round}.ayr path.h{stroke:rgba(255,255,255,.88);stroke-width:5.6}.ayr path.c{stroke:#f5821f;stroke-width:2.8}.ayr path.k{stroke-width:inherit}.ayr path.q{stroke:#000}
 .ayu{position:absolute;z-index:2;box-sizing:border-box;display:grid;padding:10px 15px 13px;border:1.6px solid #f5821f;border-radius:13px;background:#fff;box-shadow:0 6px 20px rgba(20,30,45,.20);color:var(--ink);font:400 14.5px/1.4 Inter,system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .16s;pointer-events:none}.ayu.on{opacity:1;visibility:visible}.ayu>div{grid-area:1/1;visibility:hidden}.ayu.on>div.v{visibility:visible}.ayu.uno>div:not(.v){display:none}
 .ayu .ap{display:flex;align-items:baseline;gap:14px;margin:0 0 3px;white-space:nowrap}.ayu .ap b{flex:0 1 auto;font-size:16.5px;font-weight:700;line-height:1.25;color:var(--navy);white-space:normal}.ayu .ap span{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--slate)}.ayu .ap em{margin-left:auto;font-style:normal;font-weight:700;color:#b4530a;font-variant-numeric:tabular-nums}.ayu .ap em:empty{display:none}.ayu p{margin:0;text-wrap:pretty}.ayu p.cx{margin-top:5px}.ayu b.q{font-weight:650;color:var(--navy)}html.dk .ayu,html.dk .ayi{background:#161d26}html.dk .ayu .ap em{color:#ffb978}
@@ -941,7 +941,7 @@ function deskCorners(root,out){root.updateMatrixWorld(true);const M=new THREE.Ma
 function deskZones(br){const Z=[],W=br.width,H=br.height,m=9,add=els=>{let l=1e9,r=-1e9,t=1e9,b=-1e9;for(const e of els){if(!e)continue;const q=e.getBoundingClientRect();if(!q.width||!q.height)continue;l=Math.min(l,q.left);r=Math.max(r,q.right);t=Math.min(t,q.top);b=Math.max(b,q.bottom)}if(r<l)return;
   const sx=(l+r)/2-br.left<W/2?-1:1,sy=(t+b)/2-br.top<H/2?1:-1,ex=sx<0?-((r+m-br.left)/W*2-1):(l-m-br.left)/W*2-1,ey=sy>0?1-(b+m-br.top)/H*2:(t-m-br.top)/H*2-1;Z.push({sx,sy,ex:Math.max(.03,ex),ey:Math.max(.03,ey)});
   if(ex<(PM()?0:-.16))Z.push({sx:-sx,sy,ex:.03,ey:Math.max(.03,ey)})}; // un grupo de botones que pasa del centro (en el móvil) reserva toda su franja: nada del montaje queda bajo él; en el ordenador, solo si pasa bastante
- {const a=[...document.querySelectorAll('.ctls .ctl:first-child>*:not([hidden])')],b=[...document.querySelectorAll('.ctls .ctl:last-child>*')];if(PM()){add(a);add(b)}else add(a.concat(b))}if(!PM())add([mcBox]);add([PIN.el]);return Z}
+ {const a=[...document.querySelectorAll('.ctls .ctl:first-child>*:not([hidden])')],b=[...document.querySelectorAll('.ctls .ctl:last-child>*')];if(PM()){add(a);add(b)}else add(a.concat(b))}if(!PM())add([mcBox]);add([document.querySelector('.pcb')]);add([PIN.el]);return Z}
 function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;if(W<50||H<50)return null;
  if(!DESK.pts){const all=deskCorners(SC,[]);if(DESK.ready)DESK.pts=all;var P0=all}else P0=DESK.pts;
  const ZN=deskZones(br),key=[W,H,v.az,v.el,P0.length,DESK.extra.length].concat(ZN.map(z=>[z.sx,z.sy,z.ex.toFixed(4),z.ey.toFixed(4)].join(':'))).join('|');if(DESK.pts!==DESK.src){DESK.src=DESK.pts;DESK.memo.clear()}const old=DESK.ready&&DESK.memo.get(key);if(old)return {az:v.az,el:v.el,dist:old.dist,tg:old.tg.clone()};
@@ -960,7 +960,7 @@ function fitDesk(v){const br=box.getBoundingClientRect(),W=br.width,H=br.height;
  bw=mid(w=>need(bu,w),bw,(b1-b0)/2);bu=mid(u=>need(u,bw),bu,(a1-a0)/2);let d=Math.min(dT,need(bu,bw));
  const c=new THREE.Vector3(bu*ca-bw*se*sa,bw*ce,-bu*sa-bw*se*ca),s=se>.15?(.10-c.y)/se:0;c.x+=s*ce*sa;c.y+=s*se;c.z+=s*ce*ca;d-=s;if(!(d>.2))return null;
  if(DESK.ready)DESK.memo.set(key,{dist:d,tg:c.clone()});return {az:v.az,el:v.el,dist:d,tg:c}}
-function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
+function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px');if(window.pcSitio)pcSitio()}
 // la vista inicial es la misma con SC1 en cualquier sitio de la regla, y en todos se ve entera
 // SCP: los puntos de SC1, contados desde su varilla; G1 no entra en DESK.pts, porque se mueve
 let SCP=null;const ptSC1=()=>SCP||(G1.userData.noFit=false,SCP=deskCorners(G1,[]).map(p=>p.setX(p.x-G1.position.x)),G1.userData.noFit=true,SCP);G1.userData.noFit=true;
@@ -1567,10 +1567,10 @@ arrancar().catch(e=>{console.error(e);const mensaje=document.createElement('p');
 </script>
 <script id="encjs">(function(){var U='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=6sSEXw03nkuDDHVvi_G1H7N6FL5UzotOnymiv5m_m_ZUMVUzWjZKTThFUlRZTUtZRVNSVU9CVjE5Si4u&r452649a0eda44d5e95ced692b5b9aabf='+encodeURIComponent('"'+'Borrador cuántico'+'"')+'&r4772696e3e1b4ba7b88604be5c5fc57b='+encodeURIComponent('"'+(function(){var N={"cuantica": "Física Cuántica"},l='cuantica';try{var o=JSON.parse(sessionStorage.getItem('labScroll')||'null');if(o&&N[o.lab]&&Date.now()-o.t<36e5)l=o.lab}catch(e){}return N[l]})()+'"');
 
-var g=document.getElementById('gbtn');if(!g)return; // en la cabecera, a la izquierda del botón de la guía
+var g=document.getElementById('gbtn');if(!g)return; // en la cabecera, detrás del título y de las partes
 var e=document.createElement('button');e.type='button';e.className='encb';e.title='Valora esta app';e.setAttribute('aria-label','Valora esta app');
 e.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H10l-4.5 3.5V16H4z"/><circle cx="8.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r="1.15" fill="currentColor" stroke="none"/></svg><span class="encl">Encuesta</span>';
-g.parentNode.insertBefore(e,g);var hd=g.parentNode;function cmp(){e.classList.remove('cmp');if(hd.scrollWidth>hd.clientWidth+1)e.classList.add('cmp')}cmp();addEventListener('resize',cmp);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cmp); // si la cabecera no cabe, solo el icono
+var hd=g.parentNode;hd.insertBefore(e,hd.querySelector(".sp")||g);function cmp(){e.classList.remove('cmp');var s=hd.querySelector('.sp');if(hd.scrollWidth>hd.clientWidth+1||s&&!s.offsetWidth&&matchMedia('(min-width:821px) and (min-height:521px)').matches)e.classList.add('cmp')}cmp();addEventListener('resize',cmp);if(window.ResizeObserver&&hd.querySelector('.sp'))new ResizeObserver(function(){requestAnimationFrame(cmp)}).observe(hd.querySelector('.sp'));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cmp); // si la cabecera no cabe sin encoger el título, solo el icono
 var b=document.createElement('div');b.className='enc';b.innerHTML='<span>¿Te ha servido esta app?</span><a href="'+U+'" target="_blank" rel="noopener">Encuesta (20 s)</a><button type="button" aria-label="Cerrar">×</button>';document.body.appendChild(b);
 function place(){var r=e.getBoundingClientRect(),w=b.offsetWidth,x=Math.max(8,Math.min(r.left,innerWidth-w-8));b.style.left=x+'px';b.style.top=(r.bottom+8)+'px'}
 function off(){b.classList.remove('on');e.classList.remove('on')}
@@ -1589,7 +1589,7 @@ addEventListener('resize',function(){if(b.classList.contains('on'))place()})})()
   [function(){var e=q('#dlg');return e&&!e.hidden},function(){ck('#dlgNo')}],
   [function(){return q('.calov.on')},function(){ck('.calov.on .x')}],
   [function(){var e=q('#nwDetail');return e&&!e.hidden},function(){ck('#nwClose')}],
-  [function(){return B.classList.contains('guide')},function(){ck('#gbtn,header .gbtn')}]];
+  [function(){return B.classList.contains('guide')},function(){ck('#gbtn,header .gbtn')}],[function(){return B.classList.contains('pcs')},function(){ck('.pcb')}]];
  var n=function(){for(var c=0,i=0;i<L.length;i++)if(L[i][0]())c++;return c},top=function(){for(var i=0;i<L.length;i++)if(L[i][0]())return L[i]},
   d=function(){try{return (history.state&&history.state.capas)||0}catch(e){return 0}};
  // cada capa abierta añade un paso al historial; al cerrarla con su botón, se deshace
