@@ -64,7 +64,8 @@ const VIA={S:{P1:()=>[[-.240,.180],[-.145,.265],[-.025,.300],[.074,.284]],P2:()=
 function cable(k){const [a,b]=K(k),v=VIA[LK][k];(k==='S'?HS:HZ).set(k,a,b,v&&v(),{})}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['hel',HEL],['src',SRC],['a1',A1],['tes',TES]])o.sit(...L[k]);HI.copy(HEL.W).invert();QH.setFromRotationMatrix(HI);coloca.p=null;coloca();for(const k of['P1','P2','PU','P3'])cable(k);
  {const s=SRC.red(),t=TES.red();HR.set('R1',...redC(s,s.p.x-.030,[[s.p.x-.012,s.p.z-.090]]));HR.set('R2',...(LK==='T'?redA(t,.420,[[.345,-.372],[.398,-.392],[.420,-.450],[.424,-.600],[.420,-.860]]):redA(t,.600,[[.522,.030,-.132],[.553,.0034,-.146],[.585,-.182],[.598,-.262]])))}COR.pon();COD.pon();
- for(const [k,o,d] of[['a1',A1,.028],['tes',TES,.052]]){const p=hacia(o.W,0,0,d);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
+ // los rótulos, delante de su aparato; el del teslámetro, si ahí lo taparía el panel, pegado a él o más a la izquierda (emo_rot.js)
+ rotSit([[[[RT.a1,A1,0,.028]]],[[0,.052],[-.050,.004,.88],[-.050,.004,.80],[-.090,.064,.80]].map(q=>[[RT.tes,TES,...q]])])}
 /* ================= vistas ================= */
 const VW={S:[-.06,.52],T:[-.02,.60],P:[-.06,.52]};
 function applyState(){MF.forEach(([k],i)=>SRC[k].pon(AJ()[i]));SRC.pon(S.on);A1.set(S.d);A1.jm.position.x=S.jk?A1.jx:0;TES.R.pon(S.tr);TES.Z.pon(S.z);TES.sw(S.ac);TES.ya();ex=S.part?1:0;tau=S.part===2?Math.PI/2:0;rolX=S.part===2?1:0;if(LK){coloca.p=null;coloca();cable('P1');COR.pon()}mide();SRC.ya();reposa();rotT();invalidate()}

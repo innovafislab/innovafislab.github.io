@@ -35,7 +35,7 @@ function secu(){const on=S.part===1;CLB[1].G2.visible=CLB[1].Z2.visible=on;A2.cb
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical, en profundidad; M: móvil en vertical con el recuadro casi cuadrado, más juntos. El transformador, en el centro; nada tapa nada (emo-banco/tapado.js). ho: los sitios de la hoja (hojaA, emo_esq.js); en S, un folio casi entero, detrás, entre el transformador y el amperímetro 2
 const LAY={S:{src:[-.200,-.265,.09],rhe:[-.390,-.075,.10],a1:[-.215,.145,.09],nuc:[.022,-.050,0],sw:[.012,.180,0],vm:[.172,.215,-.07],a2:[.412,-.045,-.26],ho:[[.255,-.297,-.03,.95]]},T:{rhe:[-.150,-.265,.03],src:[.118,-.340,-.04],nuc:[-.022,-.045,0],a1:[-.196,.100,.08],a2:[.204,-.010,-.12],sw:[-.045,.172,0],vm:[.100,.285,-.05],ho:[[-.203,.292,.06,.62],[-.143,.318,.05,.47],[.340,-.060,-.06,.48],[-.158,.305,.05,.36]]},M:{rhe:[-.252,-.100,.05],src:[-.080,-.300,.03],nuc:[.112,-.095,0],a1:[-.113,.094,.05],a2:[.268,-.172,-.12],sw:[.036,.140,0],vm:[.212,.202,-.07],ho:[[-.181,.244,.06,.57],[-.200,.236,.06,.50]]}},cualD=()=>TALL?'T':PM()&&innerHeight>innerWidth?'M':'S';
-const RTP={a1:[0,.026],a2:[.001,.022],vm:[0,.026]},RTM={a1:[0,.026],a2:[.001,.022],vm:[-.038,.026]};
+const RTS={S:{a1:[[0,.026]],a2:[[.001,.022]],vm:[[0,.026],[-.030,.026]]},T:{a1:[[0,.026],[.018,.066,.88]],a2:[[.012,.022],[.009,.022,.88]],vm:[[0,.026],[-.024,.086]]},M:{a1:[[0,.026,.88]],a2:[[.001,.022,.88]],vm:[[-.038,.026,.88]]}};
 let LK='';
 const K=k=>({P1:()=>[SRC.sal(SRC.cl.a),RHE.sal(RHE.cl.w)],P2:()=>[RHE.sal(RHE.cl.e),A1.sal(A1.cl['10A'])],P3:()=>[A1.sal(A1.cl.COM),CLB[0].sal('ta')],P4:()=>[CLB[0].sal('ba'),SRC.sal(SRC.cl.b)],Y1:()=>[CLB[0].sal('tb'),SWB.sal(SWB.cl.i1)],K1:()=>[CLB[0].sal('bb'),SWB.sal(SWB.cl.i3)],Y2:()=>[CLB[1].sal('ta'),SWB.sal(SWB.cl.i2)],K2:()=>[CLB[1].sal('ba'),SWB.sal(SWB.cl.i4)],YV:()=>[SWB.sal(SWB.cl.ca),VM.sal(VM.cl.V)],KV:()=>[SWB.sal(SWB.cl.cb),VM.sal(VM.cl.COM)],G1:()=>[CLB[1].sal('tb'),A2.sal(A2.cl['10A'])],G2:()=>[CLB[1].sal('bb'),A2.sal(A2.cl.COM)]})[k]();
 const VIA={S:{},T:{},M:{P1:{v:[[-.060,-.200],[-.105,-.130],[-.160,-.106],[-.184,-.058],[-.204,-.012]]},P3:{v:[[-.076,.140],[-.045,.122],[-.032,.064],[-.018,.004]]}}}; // por dónde pasa en la mesa un cable que, si no, rozaría algo
@@ -44,7 +44,7 @@ const ARC={Y1:[.62,.004,.62],K1:[.62,.004,.62],Y2:[.62,.004,.62],K2:[.84,.004,.8
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,ARC[k]?arcoC(a,b,...ARC[k]):v.v,v)}
 function cablesB(s){for(const k of s?['Y2','K2','G1','G2']:['P3','Y1','P4','K1'])if(k[0]!=='G'||S.part===1)cable(k);COR.pon()}
 function layout(){LK=cualD();const L=LAY[LK];for(const [k,o] of[['src',SRC],['rhe',RHE],['a1',A1],['nuc',NUC],['sw',SWB],['vm',VM],['a2',A2]])o.sit(...L[k]);hojaA(L.ho);CLB.forEach((c,i)=>c.pon(S.n[i]));for(const k of['P1','P2','P3','P4','Y1','K1','Y2','K2','YV','KV'])cable(k);secu();COR.pon();{const s=SRC.red();HR.set('R',...redC(s,s.p.x-.015,[[s.p.x-.006,s.p.z-.090]]))}
- for(const [k,o] of[['a1',A1],['a2',A2],['vm',VM]]){const m=LK==='M',q=(m?RTM:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].scale.setScalar(m?.88:1);RT[k].rotation.y=o.g.rotation.y}}
+ rotSit([['a1',A1],['a2',A2],['vm',VM]].map(([k,o])=>RTS[LK][k].map(q=>[[RT[k],o,...q]])))}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[0,.58],T:[-.02,.60],P:[0,.58]};
 // al tumbar o levantar el móvil, la disposición que toca
