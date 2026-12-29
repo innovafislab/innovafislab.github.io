@@ -36,7 +36,7 @@ gl_FragColor=vec4(cuT((cuOsc(L,uRoom,${f(.38*ra)})+vF*A*((1.-s)*uRoom*mix(${f(ra
  let sit=-1,fV=null;const entera=(v,[x,y],o,c)=>{const b=box.getBoundingClientRect(),C=new THREE.PerspectiveCamera(CAM.fov,b.width/b.height,.01,20),e=Math.cos(v.el)*v.dist;let l=1e9,r=-1e9,t=1e9,d=-1e9;C.position.set(v.tg.x+e*Math.sin(v.az),v.tg.y+v.dist*Math.sin(v.el),v.tg.z+e*Math.cos(v.az));C.lookAt(v.tg);C.updateMatrixWorld();
   for(const i of[-.0805,.0805])for(const j of[-.0400,.0400]){const p=V3(x+i,y+j,z+.0085).project(C),X=b.left+(p.x+1)/2*b.width,Y=b.top+(1-p.y)/2*b.height;l=Math.min(l,X);r=Math.max(r,X);t=Math.min(t,Y);d=Math.max(d,Y)}
   return r<b.left||l>b.right||d<b.top||t>b.bottom?2:l>=b.left+c&&r<=b.right-c&&t>=b.top+c&&d<=b.bottom-c&&!o.some(q=>q.left<r+c&&q.right>l-c&&q.top<d+c&&q.bottom>t-c)?1:0},
-  estorbos=()=>[...document.querySelectorAll('.ctls .ctl>*'),mcBox,...PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])].filter(q=>q&&q.offsetParent).map(q=>q.getBoundingClientRect()),
+  estorbos=()=>[...document.querySelectorAll('.ctls .ctl>*,.pcb'),mcBox,...PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])].filter(q=>q&&q.offsetParent).map(q=>q.getBoundingClientRect()),
   sitia=v=>{const o=estorbos(),n0=P.t.length,E=TS.map((t,i)=>(TALL&&P.tv?i<n0:i>=n0)?0:entera(v,t,o,i===sit?1:7)),n=E[sit]===1?sit:E.indexOf(1)>=0?E.indexOf(1):E.indexOf(2);if(n===sit)return;sit=n;uTo.value.set(...(TS[n]||[99,99]));invalidate()};
  camReset=(f=>()=>{if(fitV0!==fV){const q=fitV0;fitV0=fV=()=>{const v=q();sitia(v);return v}}f()})(camReset);
  return {g,z,mt,TOM,sit:()=>sit,ent:(x,y,c=7)=>entera(fitV0(),[x,y],estorbos(),c)}})();

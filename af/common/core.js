@@ -7,7 +7,7 @@ let frame=0,dirty=true;function invalidate(){dirty=true;if(!frame&&!document.hid
 /* El encuadre de partida se calcula con lo que de verdad se ve (cada pieza del montaje) y deja libres las esquinas de los botones, del panel y de los recuadros: el montaje sale lo más grande que cabe. */
 const DESK={pts:null,src:null,memo:new Map(),extra:[],more:null,ready:false,res:null},PINS=[];
 //@@FILE fit.js
-function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px')}
+function deskLayout(){const c=document.querySelector('.ctls');if(c)c.style.setProperty('--mcw',(PM()?0:mcBox.offsetWidth+50)+'px');if(window.pcSitio)pcSitio()}
 function deskReady(){DESK.ready=true;DESK.pts=null;DESK.res=null;const go=()=>{deskLayout();DESK.res=null;if(!touched)camReset()};go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('resize',deskLayout)}
 // el panel de mandos puede ir arriba o abajo, a la derecha: se queda el sitio que deja el montaje más grande
 function fitV0(){const v=V0();let best=null,bp=false;

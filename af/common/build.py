@@ -22,6 +22,10 @@ F = lambda p: scan(p.read_text(encoding='utf8'))
 head = [h.replace('<title>Campo magnético de una bobina · INNOVA-FIS-LAB</title>', '<title>'+T+' · INNOVA-FIS-LAB</title>') for h in L(1, 144)]
 assert any('<title>'+T in h for h in head)
 tail = [t.replace("encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')").replace('var N={"ampliacion": "Ampliación de Física"},l=\'ampliacion\'', 'var N='+json.dumps({LAB: LABN}, ensure_ascii=False)+',l=\''+LAB+'\'') for t in L(1244, len(B))]
+# al cerrar una capa se deshace su paso del historial, y eso tarda un poco: si mientras tanto cambiaba otra clase de la página, se deshacían dos y se salía de la práctica. Se espera a que termine (vu), como en motor/build.py
+for a, b in [("else if(c<h)history.go(c-h)};", "else if(c<h){vu=1;setTimeout(function(){if(vu){vu=0;sync()}},900);history.go(c-h)}};"), ("var sync=function(){var c=n(),h=d();", "var vu=0,sync=function(){if(vu)return;var c=n(),h=d();"), ("addEventListener('popstate',function(e){var h=d()", "addEventListener('popstate',function(e){if(vu){vu=0;e.stopImmediatePropagation();sync();return}var h=d()")]:
+    assert sum(t.count(a) for t in tail) == 1, a
+    tail = [t.replace(a, b) for t in tail]
 assert any("'"+T+"'" in t for t in tail) and any('"'+LAB+'"' in t for t in tail)
 AUG = cfg.get('aug'); two = lambda s: '<span class="two">'+s.replace('|', '<br>')+'</span>'
 btn = lambda: '<button class="fbtn" id="vwBtn" type="button">Vista inicial</button>'+('<button class="fbtn tog" id="augBtn" type="button" aria-pressed="false">'+cfg.get('augsvg','')+(two(AUG) if '|' in AUG else '<span>'+AUG+'</span>')+'</button>' if AUG else '')+cfg.get('btns','')

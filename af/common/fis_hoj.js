@@ -32,7 +32,7 @@ function apaH(k){const g=new THREE.Group();g.userData.noFit=true;SC.add(g);retur
 function cabeH(O,L,{ev=[],gr=SC,mas}={}){let t=null;const v=V3(),pone=q=>{O.g.scale.setScalar(q[3]||1);O.sit(q[0],q[1],q[2]||0)},M=6,caja=(a,b,c,d,e,f)=>[a,d].flatMap(x=>[b,e].flatMap(y=>[c,f].map(z=>V3(x,y,z)))),
  busca=()=>{if(!DESK.ready||t===TALL)return;t=TALL;const b=box.getBoundingClientRect(),W=b.width,H=b.height;camSet();CAM.updateMatrixWorld(true);
   const px=P=>{const r=[1e9,1e9,-1e9,-1e9];for(const p of P){v.copy(p).project(CAM);const X=(v.x+1)/2*W,Y=(1-v.y)/2*H;r[0]=Math.min(r[0],X);r[1]=Math.min(r[1],Y);r[2]=Math.max(r[2],X);r[3]=Math.max(r[3],Y)}return r},
-   V=[...document.querySelectorAll('.ctls .ctl>*'),...(PM()?[]:[mcBox]),...PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top]}).concat(mas?mas():[],ev.map(c=>px(caja(...c).map(p=>gr.localToWorld(p))))),
+   V=[...document.querySelectorAll('.ctls .ctl>*,.pcb'),...(PM()?[]:[mcBox]),...PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])].filter(e=>e.offsetParent).map(e=>{const r=e.getBoundingClientRect();return [r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top]}).concat(mas?mas():[],ev.map(c=>px(caja(...c).map(p=>gr.localToWorld(p))))),
    C=caja(-O.w/2,.004,-O.h/2,O.w/2,.004,O.h/2);
   const S=L(TALL),bien=q=>{pone(q);const r=px(C.map(c=>O.g.localToWorld(c.clone())));return r[0]>M&&r[1]>M&&r[2]<W-M&&r[3]<H-M&&!V.some(k=>k[0]-M<r[2]&&k[2]+M>r[0]&&k[1]-M<r[3]&&k[3]+M>r[1])};
   if(!S.some(bien))pone(S[S.length-1]);if(BAKE.done){BAKE.request();BAKE.nuevo=false}invalidate()};
