@@ -14,7 +14,7 @@ if(sitioDePracticas){
 :root{--bg:#fff;--paper:#f6f7f9;--ink:#1b2430;--slate:#4a5566;--line:#d9dee5;--b:#1d5fa8;--navy:#17324d;--warn:#b3261e}
 html.dk{--bg:#0f141a;--paper:#161d26;--ink:#e3e8ee;--slate:#9aa5b2;--line:#27313c;--navy:#9cc3ea;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+html,body{margin:0;height:100%;overscroll-behavior-y:none;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif} /* en el móvil, arrastrar hacia abajo no recarga la página sin querer */
 header{display:flex;align-items:center;gap:10px 14px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:nowrap;white-space:nowrap}
 header .back{font-size:24px;font-weight:600;color:var(--navy);text-decoration:none;width:38px;height:38px;display:grid;place-items:center;border-radius:8px}
 header .back:hover{background:var(--paper)}
@@ -567,7 +567,7 @@ const TIE=(()=>{const g=GL,T={ok:HQ,n:0};if(!g)return T;
  // al lienzo de la página, con n trazos de viento encima (d: x0, y0, x1, y1 en puntos de la página, opacidad)
  T.pinta=(k,d,n,gr=1)=>{const w=Math.round(CM.w*k),h=Math.round(CM.h*k);lis(pp);g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,w,h);g.disable(g.BLEND);g.useProgram(pp.p);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,TX.tFb.t);g.uniform1i(U(pp,'t'),0);g.bindVertexArray(vT);g.drawArrays(g.TRIANGLES,0,3);
   if(n){lis(pv);g.bindBuffer(g.ARRAY_BUFFER,bV);g.bufferSubData(g.ARRAY_BUFFER,0,d,0,n*5);g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.useProgram(pv.p);g.uniform2f(U(pv,'uV'),w,h);g.uniform1f(U(pv,'uKp'),k);g.bindVertexArray(vV);for(const [r,q] of[[1.25*k*gr,[.02,.05,.10,.38]],[.62*k*gr,[1,1,1,.95]]]){g.uniform1f(U(pv,'uG'),r);g.uniform4f(U(pv,'uK'),...q);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,n)}g.disable(g.BLEND)}g.bindVertexArray(null)};
- const KH=g.getExtension('KHR_parallel_shader_compile');T.lista=P=>!KH||!!P.ok||g.getProgramParameter(P.p,KH.COMPLETION_STATUS_KHR);T.prepara=n=>{gra(n)};T.listo=n=>[...(n==='sat'||n==='ecl'?['nu',n]:[n]).map(gra),pc,pv,pp].every(T.lista);cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>location.reload());T.px=()=>{const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)};return T})();
+ const KH=g.getExtension('KHR_parallel_shader_compile');T.lista=P=>!KH||!!P.ok||g.getProgramParameter(P.p,KH.COMPLETION_STATUS_KHR);T.prepara=n=>{gra(n)};T.listo=n=>[...(n==='sat'||n==='ecl'?['nu',n]:[n]).map(gra),pc,pv,pp].every(T.lista);cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{window.__sola=1;location.reload()});T.px=()=>{const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)};return T})();
 /* ================= el día de hoy ================= */
 // Nada de esto está guardado en la página. Al abrirla se leen las imágenes de las últimas 24 horas en EUMETSAT y los mapas en la NOAA, que dejan hacerlo desde cualquier web, y se convierten en lo mismo que llevan los demás días: la opacidad de las nubes a cada hora y un mapa cada tres horas
 const VIVO=(()=>{const EUM='https://view.eumetsat.int/geoserver/',AWS='https://noaa-gfs-bdp-pds.s3.amazonaws.com/',HO=36e5,N='hoy/',GEO='mtg_fd:rgb_geocolour',IRM='mumi:worldcloudmap_ir108',NAT='mumi:wideareacoverage_rgb_natural';
@@ -902,10 +902,15 @@ function reinicio(){PL=false;FU=0;S=nuevo();guiaDia();lee();mcSync()}
 function applyState(){lee();mcSync()}
 function augSync(){lee()}
 function sesLoad(s,x,f){PL=false;S=Object.assign(nuevo(),{dia:Math.round(f('dia',0,DIAS.length-1,0)),capa:CAPAS[s.capa]?s.capa:'sat',niv:Math.round(f('niv',0,5,0)),hora:f('hora',0,26,24),lo:f('lo',-180,180,-3.7),la:f('la',-90,90,40.4)});const p=PASOH();S.hora=VV(S.dia)?24:Math.round(S.hora/p)*p%24;VUELVE=f('ms',0,9e15,0);DV=S.dia;HT=S.hora;guiaDia()}
-/* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó ================= */
-const SESK='ifl:ses:'+location.pathname;
-function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB}))}catch(e){}}
-function sesIni(f){addEventListener('pagehide',sesPut);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});let o=null;try{o=JSON.parse(sessionStorage.getItem(SESK)||'null')}catch(e){}if(o&&o.v===SESV&&o.S&&o.x)f(o.S,o.x,(k,a,b,d=0)=>{const v=+o.S[k];return isFinite(v)?cl(v,a,b):d})}
+/* ================= sesión: al salir y volver a entrar, la práctica sigue como se dejó; al actualizar la página en el navegador, empieza de cero ================= */
+// SESF: 1, la página se ha cerrado. Se queda en 0 si es ella la que se recarga al perder la imagen (window.__sola) o si el móvil la ha quitado de la memoria mientras se miraba otra cosa: ahí el alumno no ha pedido empezar. Lo que se dejó hace más de tres horas es de otra sesión: también de cero
+const SESK='ifl:ses:'+location.pathname;let SESF=0;
+const SES0=(()=>{try{const o=JSON.parse(sessionStorage.getItem(SESK)||'null'),n=performance.getEntriesByType('navigation')[0];if(o)o.r=!(Date.now()-o.t<108e5)||!!o.f&&(n?n.type==='reload':performance.navigation.type===1);return o}catch(e){return null}})(); // lo guardado; r: hay que empezar de cero
+function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB,f:SESF,t:Date.now()}))}catch(e){}}
+function sesIni(f){addEventListener('pagehide',()=>{SESF=window.__sola?0:1;sesPut()});addEventListener('pageshow',()=>{SESF=0});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});
+ const o=SES0,pon=s=>f(s,o.x,(k,a,b,d=0)=>{const v=+s[k];return isFinite(v)?cl(v,a,b):d});if(!o||o.v!==SESV||!o.S||!o.x)return;if(!o.r)return pon(o.S);
+ // de cero, como con ↺: el estado de partida con los mismos aparatos (LAB), y así lo que ya se hubiera apuntado sigue valiendo. Los aparatos los recupera f; la parte es la que diga la dirección (#parte2)
+ const q=JSON.parse(JSON.stringify(S));pon(q);if(typeof initState==='function'){S=initState();if(/^#parte\d/.test(location.hash))S.p=q.p}}
 
 /* ================= mandos: en el ordenador, en un panel pequeño en una esquina; en el móvil, bajo la escena ================= */
 const MC=[],mcBox=$('#mctl');

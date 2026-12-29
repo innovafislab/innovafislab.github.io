@@ -7,7 +7,7 @@
 <style>
   :root { --ink:#1b2430; --mut:#5b6676; --line:#e2e6eb; --paper:#f6f7f9; --navy:#17324d;
     --blue:#1f63b0; --blue-dk:#184f8e; --or:#c46f00; --or-ink:#8f5200; --or-soft:#fdf3e3; }
-  html, body { margin:0; height:100%; background:var(--paper); color:var(--ink);
+  html, body { margin:0; height:100%; overscroll-behavior-y:none; background:var(--paper); color:var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
   body { display:flex; flex-direction:column; }
   header { display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; background:#fff;
@@ -672,7 +672,14 @@ cvB.addEventListener('pointermove', e => { const k = nearestPoint(e); if (k !== 
 cvB.addEventListener('pointerleave', () => { if (hoverK >= 0) { hoverK = -1; drawAreas(); } });
 
 new ResizeObserver(() => redraw()).observe(document.querySelector('main'));
-// al volver a la app en la misma sesión se recupera lo último: archivo y separador decimal
+// ¿se ha pulsado «actualizar» en el navegador? Si es el móvil el que había quitado la página de la memoria, no llegó a cerrarse (falta la señal k) y no cuenta
+function actualizada(k) {
+  var r = false, s = function (v) { return function () { try { sessionStorage.setItem(k, v); } catch (e) {} }; };
+  try { var n = performance.getEntriesByType('navigation')[0]; r = sessionStorage.getItem(k) === '1' && (n ? n.type === 'reload' : performance.navigation.type === 1); } catch (e) {}
+  addEventListener('pagehide', s('1')); addEventListener('pageshow', s('0')); return r;
+}
+// al volver a la app en la misma sesión se recupera lo último: archivo y separador decimal; si se ha actualizado la página, se empieza de cero
+if (actualizada('stirling.f')) try { sessionStorage.removeItem('stirling.dec'); sessionStorage.removeItem('stirling.file'); } catch (e) {}
 try { if (sessionStorage.getItem('stirling.dec') === 'p') decComma = false; } catch (e) {}
 redraw();
 try { const f = JSON.parse(sessionStorage.getItem('stirling.file') || 'null'); if (f) loadText(f.text, f.name); } catch (e) {}

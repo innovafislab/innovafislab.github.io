@@ -18,6 +18,7 @@
 :root{--bg:#fff;--paper:#f4f6f9;--ink:#1b2430;--slate:#5b6676;--line:#dfe4ea;--navy:#17365c;--acc:#1f4e79;--acc-ink:#163a5c;--acc-soft:#eaf1f8;--ok:#1f7a4d;--ok-soft:#e6f4ec;--warn:#8a5200;--warn-soft:#fdf3e3;--bad:#b3261e;--bad-soft:#fbe9e7;--pnl:rgba(255,255,255,.95);--az:#0b5cad;--rj:#c4281c;color-scheme:light}
 html.dk{--bg:#0f141a;--paper:#0b0f14;--ink:#e3e8ee;--slate:#a3aebb;--line:#27313c;--navy:#e3e8ee;--acc:#3b78b0;--acc-ink:#8fbde8;--acc-soft:#16212d;--ok:#6fcf9b;--ok-soft:#14261d;--warn:#ecb35e;--warn-soft:#2a2013;--bad:#f28b83;--bad-soft:#2c1715;--pnl:rgba(20,27,35,.95);--az:#7db8f0;--rj:#ff9a8e;color-scheme:dark}
 *{box-sizing:border-box}
+html,body{overscroll-behavior-y:none} /* en el móvil, arrastrar hacia abajo no recarga la página sin querer */
 html{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:"InterT","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
@@ -335,8 +336,14 @@ html.dk #slide::-webkit-slider-runnable-track{background:#7c8794}html.dk #slide:
     b.addEventListener("click", function (e) { if (!e.detail) nudge(q[1]); });
   });
 
-  // al volver a entrar, la última medida
-  try { var q0 = parseFloat(sessionStorage.getItem("calibre")); if (q0 >= PMIN && q0 <= PMAX) $("slide").value = q0; } catch (e) {}
+  // ¿se ha pulsado «actualizar» en el navegador? Si es el móvil el que había quitado la página de la memoria, no llegó a cerrarse (falta la señal k) y no cuenta
+  function actualizada(k) {
+    var r = false, s = function (v) { return function () { try { sessionStorage.setItem(k, v); } catch (e) {} }; };
+    try { var n = performance.getEntriesByType("navigation")[0]; r = sessionStorage.getItem(k) === "1" && (n ? n.type === "reload" : performance.navigation.type === 1); } catch (e) {}
+    addEventListener("pagehide", s("1")); addEventListener("pageshow", s("0")); return r;
+  }
+  // al volver a entrar, la última medida; si se ha actualizado la página, desde el principio
+  if (!actualizada("calibre:f")) try { var q0 = parseFloat(sessionStorage.getItem("calibre")); if (q0 >= PMIN && q0 <= PMAX) $("slide").value = q0; } catch (e) {}
   disp();
   /* ---- acercarse: la rueda, el panel táctil o dos dedos, en el calibre y en el detalle ---- */
   var OZ = {

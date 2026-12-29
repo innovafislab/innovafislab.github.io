@@ -4161,8 +4161,8 @@ const SES0=(()=>{try{const o=JSON.parse(sessionStorage.getItem(SESK)||'null'),n=
 function sesPut(){try{sessionStorage.setItem(SESK,JSON.stringify({v:SESV,S,x:LAB,f:SESF,t:Date.now()}))}catch(e){}}
 function sesIni(f){addEventListener('pagehide',()=>{SESF=window.__sola?0:1;sesPut()});addEventListener('pageshow',()=>{SESF=0});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesPut()});
  const o=SES0,pon=s=>f(s,o.x,(k,a,b,d=0)=>{const v=+s[k];return isFinite(v)?cl(v,a,b):d});if(!o||o.v!==SESV||!o.S||!o.x)return;if(!o.r)return pon(o.S);
- // de cero, pero con los mismos aparatos (LAB), como con ↺: lo que ya se hubiera apuntado sigue valiendo. Dos veces, porque el estado de partida puede depender de ellos (la temperatura de la sala)
- const ini=()=>pon(JSON.parse(JSON.stringify(S)));ini();if(typeof initState==='function'){S=initState();ini()}}
+ // de cero, como con ↺: el estado de partida con los mismos aparatos (LAB), y así lo que ya se hubiera apuntado sigue valiendo. Los aparatos los recupera f; la parte es la que diga la dirección (#parte2)
+ const q=JSON.parse(JSON.stringify(S));pon(q);if(typeof initState==='function'){S=initState();if(/^#parte\d/.test(location.hash))S.p=q.p}}
 
 /* ================= mandos: en el ordenador, en un panel pequeño en una esquina; en el móvil, bajo la escena ================= */
 const MC=[],mcBox=$('#mctl');
