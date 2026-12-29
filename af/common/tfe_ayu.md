@@ -89,6 +89,7 @@ Los mandos, con la página publicada (o la que se va a publicar) en `webrepo/` y
 
 - `node tfe-banco/mandos.js salida <página> [aparato…]` hace una foto de frente de cada aparato con el aro de todo lo que se explica de él. Lo que queda sin aro no está explicado. Con `AZ=180`, por detrás.
 - `node tfe-banco/vivos.js <página>…` dice qué mandos que se pueden tocar no tienen texto propio, y qué claves se pisan. En Mecánica y en los textos con `tr` da avisos de más.
+- `node tfe-banco/panel.js <página>…` recorre todas las partes y casillas y dice qué mando del panel no tiene texto en `AYU.pan`, en los dos idiomas, y qué texto no usa ningún mando. `node tfe-banco/dedo.js <página>…` toca cada deslizador con el dedo y comprueba que se queda explicado el mando, y no la pieza.
 - `node tfe-banco/textos.js <página>…` dice qué queda sin traducir y qué textos pasan de largo; con `OUT=archivo.json`, los guarda todos.
 
 Si algo no cabe aquí, se dice en `BLOQUES.md` y se añade; el archivo es de Termodinámica.
