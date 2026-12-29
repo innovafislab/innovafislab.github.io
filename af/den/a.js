@@ -70,6 +70,8 @@ const HIL=new THREE.Mesh(new THREE.CylinderGeometry(.00018,.00018,1,6,1).transla
 // El del tubo, con medios grados, se apoya en el fondo y en la boca; el de la cuba, en el fondo y en el borde de la izquierda
 const apoya=(t,a,b)=>{const A=V3(...a),d=V3(...b).sub(A).normalize();t.g.position.copy(A);t.g.quaternion.setFromUnitVectors(V3(0,1,0),d);t.g.traverse(q=>{if(q.isMesh&&q.layers.mask===64){const o=q.renderOrder;l0(q,o<2?4:6)}});return t};
 const TER=apoya(termo(SC,{t0:10,t1:60,u:1.4,y0:.1300,p:[.5,5,10],H:1.7}),[TX+.0045,TY0+.0024,.0150],[TX+.0040,TH1,.0153]),TEB=apoya(termo(SC,{t0:0,t1:100,u:1.0,y0:.1500}),[BCX-BHX+.0220,BY0+.0002,-.150],[BCX-BHX+.0046,BH,-.150]);
+// el vidrio del tubo, del flotador y de los termómetros, también por encima del agua de la cuba
+{const L=[];for(const g of[TUG,FLO,TER.g,TEB.g])g.traverse(q=>{if(q.isMesh&&q.layers.mask===1&&q.material.isShaderMaterial&&!LIQ.children.includes(q))L.push(q)});L.forEach(asoma)}
 
 /* ================= la balanza de Mohr ================= */
 // Como la de la foto: pie de tres brazos con un tornillo de nivelar, columna que se estrecha hacia arriba y cuna con los extremos hacia arriba. El brazo lleva dos reglas, cada una con su pesa corredera: la de abajo, con una muesca cada 0,1 g/cm³; la de arriba, continua.
