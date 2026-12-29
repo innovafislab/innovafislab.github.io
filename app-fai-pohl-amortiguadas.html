@@ -152,6 +152,7 @@ html body:not(#_) .mctl .mmbtn.act{background:linear-gradient(var(--fk-p1),var(-
 .mctl .msl i{font-style:italic}
 html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:5px!important}
 @media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.acts .mmbtn{height:34px;font-size:13.5px!important;border-radius:9px}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:7px!important}}
+@media (max-height:520px) and (orientation:landscape){.mctl .mrow.acts.mid .msel:not(.vol){display:none}}
 @media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.acts{max-width:420px;margin-left:auto!important;margin-right:auto!important}}
 html body:not(#_) .mctl .mrow.segs{flex-wrap:nowrap!important;gap:0!important;border:1px solid var(--fk-bd);border-radius:8px;overflow:hidden;box-shadow:var(--fk-sh)}
 html body:not(#_) .mctl .mrow.segs .seg{flex:1 1 0;min-width:0!important;height:24px;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:600 12px/1 Inter,system-ui,sans-serif!important;text-align:center;cursor:pointer;color:var(--fk-ink)!important;background:linear-gradient(var(--fk-b1),var(--fk-b2))!important}
@@ -211,8 +212,8 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 @media (min-width:1500px) and (min-height:800px){#pinL .rz{width:244px;height:190px}}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex-grow:1.25!important}
 @media (max-height:520px) and (orientation:landscape){.mctl .segs .lab{padding:0 5px 0 6px;font-size:12px}html body:not(#_) .mctl .mrow.segs .seg{font-size:11.5px!important}html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:1 1 100%!important}html body:not(#_) .mctl .mrow.acts .mmbtn{font-size:12.5px!important}}</style>
 <style>/* «Parar en los máximos»: un interruptor, como en Mecánica */
-html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 100%;width:100%;height:24px;padding:0 7px!important;font:600 12px/1 Inter,system-ui,sans-serif!important;border:1px solid var(--fk-bd)!important;border-radius:7px!important;color:var(--fk-ink)!important;background:linear-gradient(var(--fk-b1),var(--fk-b2))!important;box-shadow:var(--fk-sh)!important;cursor:pointer;white-space:nowrap}html body:not(#_) .mctl .mrow.pmx .mmbtn:hover{background:var(--fk-bh)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn.act{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;color:var(--fk-pi)!important;border-color:var(--fk-p2)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn:disabled{opacity:.42;cursor:default}
-@media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.pmx .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px!important}}@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.pmx .mmbtn{font-size:12.5px!important}}@media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.pmx{margin-bottom:4px!important}}
+html body:not(#_) .mctl .mrow.pmx{flex-wrap:nowrap!important;gap:6px}html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 auto;width:auto;min-width:0;height:24px;padding:0 5px!important;font:600 12px/1 Inter,system-ui,sans-serif!important;border:1px solid var(--fk-bd)!important;border-radius:7px!important;color:var(--fk-ink)!important;background:linear-gradient(var(--fk-b1),var(--fk-b2))!important;box-shadow:var(--fk-sh)!important;cursor:pointer;white-space:nowrap}html body:not(#_) .mctl .mrow.pmx .mmbtn:hover{background:var(--fk-bh)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn.act{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;color:var(--fk-pi)!important;border-color:var(--fk-p2)!important}html body:not(#_) .mctl .mrow.pmx .mmbtn:disabled{opacity:.42;cursor:default}
+@media (max-width:820px),(max-height:520px){html body:not(#_) .mctl .mrow.pmx .mmbtn{height:32px;font-size:13.5px!important;border-radius:9px!important}}@media (max-height:520px) and (orientation:landscape){html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 0;font-size:11px!important;line-height:1.05!important;letter-spacing:-.01em;white-space:normal!important;padding:0 2px!important}html body:not(#_) .mctl .mrow.pmx .mmbtn:last-child{flex-grow:1.45}}@media (max-width:820px) and (orientation:portrait){html body:not(#_) .mctl .mrow.pmx{margin-bottom:4px!important}}
 /* móvil tumbado con las barras del navegador a la vista: los renglones más juntos, para que quepan todos los mandos */
 @media (max-height:350px) and (orientation:landscape){html body:not(#_) .mctl .mrow{margin-bottom:3px!important;gap:4px!important}html body:not(#_) .mctl .msl{row-gap:0!important;min-height:35px!important}html body:not(#_) .mctl .msl span{line-height:14px!important}html body:not(#_) .mctl .mrow.acts:not(:first-child){margin-top:3px!important}html body:not(#_) .mctl .mrow.acts .mmbtn{height:30px!important}html body:not(#_) .mctl .mrow.segs .seg{height:26px!important}html body:not(#_) .mctl .mrow.pmx .mmbtn{height:26px!important}}</style>
 <header><a class="back" href="laboratorios.html#fai" aria-label="Volver al Laboratorio de Física Aplicada a la Ingeniería">←</a><h1>Péndulo de Pohl: oscilaciones amortiguadas</h1>
@@ -253,15 +254,17 @@ html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 100%;width:100%;height:24px;pa
 <div class="pp pp2"><div class="eq" data-tex="Q=\dfrac{\omega_0}{\gamma}" aria-label="Q igual a omega sub cero partido por gamma"><i>Q</i> = <i>ω</i><sub>0</sub>/<i>γ</i></div></div>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, el freno está en «0&nbsp;V», y la rueda oscila movida por el muelle, casi sin perder amplitud.</p>
-<p class="pp pp1"><b>1. Desvía la rueda.</b> Con «Desviación», gírala hasta 15 divisiones. La flecha blanca marca la desviación en la escala.</p>
-<p class="pp pp1"><b>2. Cronometra veinte oscilaciones.</b> Pulsa «Soltar», y el cronómetro arrancará solo. Cuenta veinte oscilaciones completas, pulsa «Paro» y anota el tiempo, <i>t</i><sub>20</sub>. Hazlo cinco veces. Se miden veinte para que el error al parar el cronómetro se reparta entre todas.</p>
-<p class="pp pp1"><b>3. Calcula <i>ω</i><sub>0</sub>.</b> Con la media, obtén <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 y <i>ω</i><sub>0</sub> con sus errores.</p>
+<p class="pp pp1"><b>1. Ajusta el cero.</b> Pulsa «Ajustar el cero», y la rueda se queda en reposo. Con «Disco», gira el disco del motor hasta que la flecha blanca marque 0. El disco mueve el extremo exterior del muelle, y con él se desplaza la posición de equilibrio de la rueda.</p>
+<p class="pp pp1"><b>2. Desvía la rueda.</b> Con «Desviación», gírala hasta 15 divisiones. La flecha blanca marca la desviación en la escala.</p>
+<p class="pp pp1"><b>3. Cronometra veinte oscilaciones.</b> Pulsa «Soltar», y el cronómetro arrancará solo. Cuenta veinte oscilaciones completas, pulsa «Paro» y anota el tiempo, <i>t</i><sub>20</sub>. Hazlo cinco veces. Se miden veinte para que el error al parar el cronómetro se reparta entre todas.</p>
+<p class="pp pp1"><b>4. Calcula <i>ω</i><sub>0</sub>.</b> Con la media, obtén <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 y <i>ω</i><sub>0</sub> con sus errores.</p>
 <p class="pp pp2">Al abrir esta parte, el electroimán del freno está encendido, a 4&nbsp;V, y la rueda pierde amplitud en cada oscilación.</p>
-<p class="pp pp2"><b>1. Prepara la medida.</b> Deja el freno en «4&nbsp;V» y pulsa «Parar en los máximos». Así la imagen se detiene cada vez que la flecha llega a un máximo a la derecha.</p>
-<p class="pp pp2"><b>2. Suelta la rueda.</b> Con «Desviación», gírala 15 divisiones a la derecha, que es <i>x</i><sub>0</sub>, y pulsa «Soltar».</p>
-<p class="pp pp2"><b>3. Lee los máximos.</b> En cada parada, anota la posición de la flecha, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, y pulsa «Continuar» para pasar al siguiente. Sigue hasta <i>x</i><sub>9</sub> o hasta que sean menores que 1 división.</p>
-<p class="pp pp2"><b>4. Repite con «6&nbsp;V» y «8&nbsp;V».</b> Cuanto mayor es la tensión, antes se para la rueda.</p>
-<p class="pp pp2"><b>5. Calcula <i>δ</i>, <i>γ</i> y <i>Q</i>.</b> Representa ln&nbsp;<i>x<sub>n</sub></i> frente a <i>n</i> para las tres tensiones, ajusta una recta a cada serie y obtén <i>δ</i>, <i>γ</i> y <i>Q</i> con sus errores.</p>
+<p class="pp pp2"><b>1. Comprueba el cero.</b> Pulsa «Ajustar el cero». Si la flecha blanca, en reposo, no marca 0, gira el disco del motor con «Disco» hasta que lo marque. Con el cero desplazado, todos los máximos salen desplazados.</p>
+<p class="pp pp2"><b>2. Prepara la medida.</b> Deja el freno en «4&nbsp;V» y pulsa «Parar en los máximos». Así la imagen se detiene cada vez que la flecha llega a un máximo a la derecha.</p>
+<p class="pp pp2"><b>3. Suelta la rueda.</b> Con «Desviación», gírala 15 divisiones a la derecha, que es <i>x</i><sub>0</sub>, y pulsa «Soltar».</p>
+<p class="pp pp2"><b>4. Lee los máximos.</b> En cada parada, anota la posición de la flecha, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, y pulsa «Continuar» para pasar al siguiente. Sigue hasta <i>x</i><sub>9</sub> o hasta que sean menores que 1 división.</p>
+<p class="pp pp2"><b>5. Repite con «6&nbsp;V» y «8&nbsp;V».</b> Cuanto mayor es la tensión, antes se para la rueda.</p>
+<p class="pp pp2"><b>6. Calcula <i>δ</i>, <i>γ</i> y <i>Q</i>.</b> Representa ln&nbsp;<i>x<sub>n</sub></i> frente a <i>n</i> para las tres tensiones, ajusta una recta a cada serie y obtén <i>δ</i>, <i>γ</i> y <i>Q</i> con sus errores.</p>
 <h2 class="pp pp1">Tabla <small class="rw">(rellenar en Word)</small></h2>
 <h2 class="pp pp2">Tablas <small class="rw">(rellenar en Word)</small></h2>
 <table class="pp pp1"><tr><th><i>t</i><sub>20,1</sub> (s)</th><th>…</th><th><i>t</i><sub>20,5</sub> (s)</th><th><i>T</i><sub>0</sub> ± <i>ε</i> (s)</th><th><i>ω</i><sub>0</sub> ± <i>ε</i> (rad/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
@@ -305,15 +308,17 @@ html body:not(#_) .mctl .mrow.pmx .mmbtn{flex:1 1 100%;width:100%;height:24px;pa
 <div class="pp pp2"><div class="eq" data-tex="Q=\dfrac{\omega_0}{\gamma}" aria-label="Q equals omega sub zero over gamma"><i>Q</i> = <i>ω</i><sub>0</sub>/<i>γ</i></div></div>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the brake is at “0&nbsp;V”, and the wheel oscillates moved by the spring, almost without losing amplitude.</p>
-<p class="pp pp1"><b>1. Deflect the wheel.</b> With “Deflection”, turn it to 15 divisions. The white pointer shows the deflection on the scale.</p>
-<p class="pp pp1"><b>2. Time twenty oscillations.</b> Press “Release”, and the stopwatch will start by itself. Count twenty complete oscillations, press “Stop” and write down the time, <i>t</i><sub>20</sub>. Do it five times. Twenty are measured so that the error in stopping the stopwatch is shared among all of them.</p>
-<p class="pp pp1"><b>3. Work out <i>ω</i><sub>0</sub>.</b> With the mean, obtain <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 and <i>ω</i><sub>0</sub> with their errors.</p>
+<p class="pp pp1"><b>1. Set the zero.</b> Press “Set the zero”, and the wheel comes to rest. With “Disc”, turn the disc of the motor until the white pointer reads 0. The disc moves the outer end of the spring, and the equilibrium position of the wheel moves with it.</p>
+<p class="pp pp1"><b>2. Deflect the wheel.</b> With “Deflection”, turn it to 15 divisions. The white pointer shows the deflection on the scale.</p>
+<p class="pp pp1"><b>3. Time twenty oscillations.</b> Press “Release”, and the stopwatch will start by itself. Count twenty complete oscillations, press “Stop” and write down the time, <i>t</i><sub>20</sub>. Do it five times. Twenty are measured so that the error in stopping the stopwatch is shared among all of them.</p>
+<p class="pp pp1"><b>4. Work out <i>ω</i><sub>0</sub>.</b> With the mean, obtain <i>T</i><sub>0</sub>&nbsp;=&nbsp;<i>t̄</i><sub>20</sub>/20 and <i>ω</i><sub>0</sub> with their errors.</p>
 <p class="pp pp2">On opening this part, the electromagnet of the brake is on, at 4&nbsp;V, and the wheel loses amplitude in each oscillation.</p>
-<p class="pp pp2"><b>1. Prepare the measurement.</b> Leave the brake at “4&nbsp;V” and press “Stop at the maxima”. That way the image stops each time the pointer reaches a maximum on the right.</p>
-<p class="pp pp2"><b>2. Release the wheel.</b> With “Deflection”, turn it 15 divisions to the right, which is <i>x</i><sub>0</sub>, and press “Release”.</p>
-<p class="pp pp2"><b>3. Read the maxima.</b> At each stop, write down the position of the pointer, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, and press “Continue” to go on to the next one. Carry on up to <i>x</i><sub>9</sub> or until they are less than 1 division.</p>
-<p class="pp pp2"><b>4. Repeat with “6&nbsp;V” and “8&nbsp;V”.</b> The higher the voltage, the sooner the wheel stops.</p>
-<p class="pp pp2"><b>5. Work out <i>δ</i>, <i>γ</i> and <i>Q</i>.</b> Plot ln&nbsp;<i>x<sub>n</sub></i> against <i>n</i> for the three voltages, fit a straight line to each series and obtain <i>δ</i>, <i>γ</i> and <i>Q</i> with their errors.</p>
+<p class="pp pp2"><b>1. Check the zero.</b> Press “Set the zero”. If the white pointer, at rest, does not read 0, turn the disc of the motor with “Disc” until it does. With the zero displaced, all the maxima come out displaced.</p>
+<p class="pp pp2"><b>2. Prepare the measurement.</b> Leave the brake at “4&nbsp;V” and press “Stop at the maxima”. That way the image stops each time the pointer reaches a maximum on the right.</p>
+<p class="pp pp2"><b>3. Release the wheel.</b> With “Deflection”, turn it 15 divisions to the right, which is <i>x</i><sub>0</sub>, and press “Release”.</p>
+<p class="pp pp2"><b>4. Read the maxima.</b> At each stop, write down the position of the pointer, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>…, and press “Continue” to go on to the next one. Carry on up to <i>x</i><sub>9</sub> or until they are less than 1 division.</p>
+<p class="pp pp2"><b>5. Repeat with “6&nbsp;V” and “8&nbsp;V”.</b> The higher the voltage, the sooner the wheel stops.</p>
+<p class="pp pp2"><b>6. Work out <i>δ</i>, <i>γ</i> and <i>Q</i>.</b> Plot ln&nbsp;<i>x<sub>n</sub></i> against <i>n</i> for the three voltages, fit a straight line to each series and obtain <i>δ</i>, <i>γ</i> and <i>Q</i> with their errors.</p>
 <h2 class="pp pp1">Table <small class="rw">(fill in using Word)</small></h2>
 <h2 class="pp pp2">Tables <small class="rw">(fill in using Word)</small></h2>
 <table class="pp pp1"><tr><th><i>t</i><sub>20,1</sub> (s)</th><th>…</th><th><i>t</i><sub>20,5</sub> (s)</th><th><i>T</i><sub>0</sub> ± <i>ε</i> (s)</th><th><i>ω</i><sub>0</sub> ± <i>ε</i> (rad/s)</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
@@ -336,6 +341,8 @@ const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 const SCN={tbl:{x0:-.58,x1:.58,z0:-.47,z1:.33},edge:{z:.33,t:.036},ty:.12,piv:[.02,0,.03,.34],tall:0};
+// con la pantalla de pie, la fuente va detrás del péndulo, a la derecha: la mesa es 13 cm más honda para que quepa entera
+if(innerHeight>innerWidth)SCN.tbl.z0=-.60;
 // con la pantalla de pie, la fuente va detrás del péndulo, a la derecha: la mesa es 13 cm más honda para que quepa entera sin tocar la pared
 if(innerHeight>innerWidth)SCN.tbl.z0=-.60;
 /* ================= renderizador ================= */
@@ -457,7 +464,7 @@ const BAKE=(()=>{const B={busy:false,want:false,nuevo:false,done:0,k:0,per:COARS
    const k=M.reduce((s,q)=>s+lum(q.c)*q.d.dot(c),0)/W;return {d:c,c:a.map(x=>x*k),o,t:1.25*Math.sqrt(v)+.55*t}}).filter(q=>lum(q.c)>0)};
  const NU=COARSE?7:12,ND=COARSE?2:4,J=[...resume(D.filter(q=>q.d.y>0),NU),...resume(D.filter(q=>q.d.y<0),ND)],NM=J.length,NC=Math.ceil(Math.sqrt(NM)),TS=COARSE?384:512,NK=COARSE?3:5;J.sort((a,b)=>lum(b.c)*Math.max(.02,b.d.y)-lum(a.c)*Math.max(.02,a.d.y));B.J=J;const JK=J.slice(0,NK); // NK: las que dan las sombras que se distinguen (y las únicas que una pieza que se mueve quita a las demás: cMat); las otras son luz de ambiente y se calculan con menos muestras
  // orden barajado, para que cada tanda tenga un poco de todo
- D.forEach((q,i)=>q.s=(i*.7548776)%1);D.sort((a,b)=>a.s-b.s);B.N=D.length;
+ D.forEach((q,i)=>q.s=(i*.7548776)%1);D.sort((a,b)=>a.s-b.s);B.N=D.length;B.D=D;
  const prof=(w,h)=>{const r=new THREE.WebGLRenderTarget(w,h,{format:THREE.RedFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,stencilBuffer:false,generateMipmaps:false});r.depthTexture=new THREE.DepthTexture(w,h,THREE.UnsignedIntType);r.depthTexture.minFilter=r.depthTexture.magFilter=THREE.NearestFilter;return r},hf=(w,h,f)=>new THREE.WebGLRenderTarget(w,h,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:f,magFilter:f,depthBuffer:false,stencilBuffer:false,generateMipmaps:false});
  const SZ=1024,dt=prof(SZ,SZ),LC=new THREE.OrthographicCamera(-1,1,1,-1,.01,4),zMat=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}),C0=new THREE.Camera(),mira=(c,d,R,a,b)=>{LC.left=LC.bottom=-R;LC.right=LC.top=R;LC.near=0;LC.far=a+b;LC.position.copy(c).addScaledVector(d,a);LC.up.set(Math.abs(d.y)>.9?1:0,Math.abs(d.y)>.9?0:1,0);LC.lookAt(V3().copy(c).addScaledVector(d,a-1));LC.updateProjectionMatrix();LC.updateMatrixWorld()}; // cámara en la dirección d: ve lo que hay a menos de R del eje, desde a por delante de c hasta b por detrás
  const nueva=(...o)=>{const s=new THREE.Scene();s.autoUpdate=false;for(const q of o){q.frustumCulled=false;q.matrixAutoUpdate=false;s.add(q)}return s},cuad=m=>nueva(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m)),MD={depthTest:false,depthWrite:false,toneMapped:false},VQ='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',SUMA=Object.assign({blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,transparent:true},MD),pinta=(s,rt)=>{R3.setRenderTarget(rt);R3.render(s,C0)};
@@ -551,7 +558,7 @@ void luz(vec3 p,vec3 n,out vec4 E,out vec4 W){E=W=vec4(0.);vec3 q=p+n*.0010;for(
  // Los móviles se reparten en dos: los que se están moviendo (A), que se recalculan en cada fotograma, y los demás, cuya luz se calcula solo cuando cambia el reparto
  let A=new Set(),tA=0;const activo=b=>b.vis&&!b.fuera;
  function mirar(t){const M=[];for(const b of BODIES){if(!b.w)continue;b.g.updateWorldMatrix(true,false);const v=seVe(b.g),m=b.g.matrixWorld.elements,w=b.w;let d=v!==b.vis;if(v&&!d)for(let i=0;i<16;i++)if(Math.abs(m[i]-w[i])>(i===13&&b.vib||2e-6)){d=true;break}if(!d)continue;anota(b);b.tm=t;if(!b.mov){b.mov=true;B.re=B.want=true;if(window.__movil)window.__movil(BODIES.indexOf(b))}M.push(b)}return M}
- const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1};
+ const anota=b=>{(b.w||(b.w=new Float32Array(16))).set(b.g.matrixWorld.elements);b.vis=seVe(b.g);esf(b);b.fuera=_s.center.y>1||!!b.noda};
  // B.viejo: hay puntos que miran hacia el otro lado con la luz sin poner al día; si nada se mueve pero la cámara sí, se ponen
  // Hasta que la luz se ha calculado una vez, lo sumado solo está a la vista dentro de B.step (en): si algo ya se mueve al abrir y la imagen aparece antes de acabar la cuenta (un equipo lento, boot.js), rehacer la luz desde fuera tomaría el mapa vacío y la escena saldría negra
  const cP=V3();let en=false;
@@ -844,11 +851,14 @@ float gl1(vec2 p,float g,vec2 a,vec2 b){vec2 c=clamp(p,vec2(.015,.005),vec2(ADV-
 float glyph(vec2 q,float g,vec2 dx,vec2 dy){vec2 a=dx*.5,b=dy*.5;dx*=.25;dy*=.25;float s=(gl1(q-dx-dy,g,a,b)+gl1(q+dx-dy,g,a,b)+gl1(q-dx+dy,g,a,b)+gl1(q+dx+dy,g,a,b))*.25;return s*(1.75-.75*s);}
 // una cifra suelta: donde q salta de una cifra a otra, lo que cambia de un punto a otro no vale para elegir el nivel
 float glyph(vec2 q,float g){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return glyph(q,g,dx,dy);}
+// en un recuadro, un número que el borde cortaría no se dibuja: aparece cuando cabe entero. a: la mitad de su ancho
+uniform vec4 uIW;float ent(vec2 q,float a,vec2 dx,vec2 dy){float D=dx.x*dy.y-dy.x*dx.y,m=1e3;if(uIW.z<1.||abs(D)<1e-12)return 1.;for(int i=0;i<4;i++){vec2 c=vec2(i<2?-a:a,i==0||i==2?0.:1.)-q,p=gl_FragCoord.xy-uIW.xy+vec2(c.x*dy.y-c.y*dy.x,dx.x*c.y-dx.y*c.x)/D;m=min(m,min(min(p.x,p.y),min(uIW.z-p.x,uIW.w-p.y)));}return clamp(m*1.5,0.,1.);}
 // un número centrado en q = 0. dx, dy: lo que cambia q de un píxel al siguiente; hay que darlas si q salta de un número a otro a mitad de una cifra
-float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||abs(q.y-.5)>.5+max(.15,.5*max(abs(dx.y),abs(dy.y))))return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy);}
+float num(vec2 q,float k,vec2 dx,vec2 dy){float nd=k<9.5?1.:(k<99.5?2.:3.),x=q.x+nd*ADV*.5,i=floor(x/ADV),p=nd-1.-i,dv=p<.5?1.:(p<1.5?10.:100.),dg=mod(floor(k/dv+.001),10.);if(i<-.5||i>nd-.5||abs(q.y-.5)>.5+max(.15,.5*max(abs(dx.y),abs(dy.y))))return 0.;return glyph(vec2(x-i*ADV,q.y),dg,dx,dy)*ent(q,nd*ADV*.5,dx,dy);}
 float num(vec2 q,float k){vec2 dx=dFdx(q),dy=dFdy(q);if(max(dot(dx,dx),dot(dy,dy))>.12)dx=dy=vec2(0.);return num(q,k,dx,dy);}
-float cm(vec2 q){vec2 dx=dFdx(q),dy=dFdy(q);return q.y<-.15||q.y>1.15?0.:glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy);}`;
-const uD={tD:{value:DIG}};
+float cm(vec2 q,vec2 dx,vec2 dy){return q.y<-.15||q.y>1.15?0.:(glyph(q,10.,dx,dy)+glyph(q-vec2(ADV,0.),11.,dx,dy))*ent(q-vec2(ADV,0.),ADV,dx,dy);}
+float cm(vec2 q){return cm(q,dFdx(q),dFdy(q));}`;
+const uD={tD:{value:DIG},uIW:{value:new THREE.Vector4()}}; // uIW: el sitio y el tamaño, en puntos, del recuadro que se está dibujando
 const FONTS=[()=>DIG.draw()]; // lo que hay que volver a dibujar cuando llega la tipografía
 
 /* ================= cifras de siete segmentos ================= */
@@ -925,7 +935,7 @@ function relaja(c,r,o){const L=c.getLength(),n=Math.min(420,Math.max(24,Math.rou
  // el tablero es un obstáculo: lo que quede dentro sale por la cara más cercana (la de arriba o el canto)
  const fuera=p=>{if(o.libre||p.y>=e||p.y<-.028||(h&&p.x>h[0]&&p.x<h[1]&&p.z>h[2]&&p.z<h[3]))return;const u=e-p.y,a=p.z-(TBL.z0-.0012-e),b=zt+e-p.z,c=p.x-(TBL.x0-.0022-e),d=TBL.x1+.0022+e-p.x,k=Math.min(a,b,c,d);if(k<=0)return;if(u<=k)p.y=e;else if(k===a)p.z-=a;else if(k===b)p.z+=b;else if(k===c)p.x-=c;else p.x+=d};
  for(let k=0;k<K;k++){let a=q[0].clone();for(let i=1;i<m-1;i++){const b=q[i].clone(),t=.5*w[i];q[i].x+=((a.x+q[i+1].x)/2-b.x)*t;q[i].y+=((a.y+q[i+1].y)/2-b.y)*t;q[i].z+=((a.z+q[i+1].z)/2-b.z)*t;if(w[i]>0){fuera(q[i]);if(SCN.fuera&&!o.libre)SCN.fuera(q[i],r)}a=b}}
- return new THREE.CatmullRomCurve3(q)}
+ const C=new THREE.CatmullRomCurve3(q);if(SCN.cab)SCN.cab.push({c:C,r});return C} // SCN.cab: la lista en la que se apuntan los cables, para hacer su sombra (somc.js)
 const cableAt=(B,p,mt,r=.0021,o={})=>{const c=relaja(new PathM(p,o.libre?0:r+.0001),r,o),L=c.getLength();return B.add(conTapas(new THREE.TubeGeometry(c,Math.min(420,Math.max(40,Math.round(L/(o.paso||.0052)))),r,o.lados||9,false),o.hueca),mt)}; // o: hueca, parte hueca del radio, si es una manguera; paso y lados, para una gruesa y muy curva
 
 // puntos de un cable que va de una clavija a otra tendido en la mesa: sale recto de las dos y la curva es suave. p, q: puntos de salida; d, e: hacia dónde sale en cada uno; k: lo que se abre la curva; r: altura en la mesa; h: metros que tarda en bajar
@@ -1267,10 +1277,10 @@ function drawView(cam,q,mk=1,wk=64,seg=false,ss=1,sy=ss){const H=box.clientHeigh
  if(pal){if(!seg){BAKE.mueve();reflejo()}if(uL.uDz.value.y>0)lejania(cam);LODV.a=2*Math.tan(CAM.fov*Math.PI/360)/h;LODV.k=seg?1.2:1.6}
  cam.updateMatrixWorld();WET.u.uOr.value=cam.isOrthographicCamera?1:0;WET.u.uCm.value.setFromMatrixPosition(cam.matrixWorld);cam.getWorldDirection(WET.u.uVd.value);
  if(!WET.cp)calcas();const rt=HQ?salaDe(pal?'g':q.sala||'r0',w,h):null,bg=SC.background,ac=R3.autoClear;if(rt){R3.setRenderTarget(rt);R3.autoClear=true}
- cam.layers.mask=mk;R3.render(SC,cam);
+ cam.layers.mask=mk;if(!pal)uD.uIW.value.set(rt?0:Math.floor(q.x*pr),rt?0:Math.floor((H-q.y-q.h)*pr),w,h);R3.render(SC,cam);
  if(WET.n){let T=rt&&rt.texture;if(!rt){const X=pal?0:Math.floor(q.x*pr),Y=pal?0:Math.floor((H-q.y-q.h)*pr),k=pal?'t1':'t2';T=WET[k];if(!T||T.image.width!==w||T.image.height!==h){if(T)T.dispose();T=WET[k]=copiaTex(w,h)}_db.set(X,Y);R3.copyFramebufferToTexture(_db,T)}
   WET.u.tBg.value=T;WET.u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);SC.background=null;R3.autoClear=false;cam.layers.mask=wk;R3.render(SC,cam);SC.background=bg}
- R3.autoClear=ac;cam.layers.mask=L0;if(rt)R3.setRenderTarget(null);return rt&&rt.texture}
+ R3.autoClear=ac;cam.layers.mask=L0;uD.uIW.value.set(0,0,0,0);if(rt)R3.setRenderTarget(null);return rt&&rt.texture}
 
 /* ================= la cámara: reflejo en el tablero, nitidez y grano ================= */
 // El tablero laminado refleja un poco el montaje: se dibuja pequeño, visto desde debajo de la mesa, y el material de la mesa lo toma ya difuminado; en movimiento, en uno de cada dos fotogramas (RF.v=0 obliga a rehacerlo)
@@ -1550,7 +1560,7 @@ const COD=(()=>{const PARS={
 .gate{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;background:rgba(20,28,38,.42);backdrop-filter:blur(3px);padding:16px}.gate.on{display:grid;grid-template-columns:minmax(0,420px);justify-content:center;align-content:safe center}.gcard{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,30,45,.22);padding:20px 22px;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:1.45}.gcard h2{margin:0;font-size:1.25em;color:var(--navy)}.gcard p{margin:0;color:var(--slate)}.gcard input{font:600 1.35em/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.22em;text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}.gcard .gno{border:0;background:none;color:#1d5fa8;font:600 .95em/1.2 inherit;cursor:pointer;padding:4px}html.dk .gcard .gno{color:#7fb2e5}.gcard .gms:empty{display:none}.gcard .gms{color:#b3372c}html.dk .gcard .gms{color:#ef7a72}
 @media (max-width:820px),(max-height:520px){header .cdb,header .lng{display:none!important}.mcx{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 8px}.mcx .hbtn{padding:5px 10px;font-size:13px}}`;document.head.appendChild(st);
   const G=document.createElement('div');G.className='gate';G.innerHTML='<form class="gcard" autocomplete="off"><h2>Código del montaje</h2><p>Si tu profesor te ha dado un código, escríbelo aquí. Con él, el montaje pasa a ser el tuyo.</p><input aria-label="Código" inputmode="numeric" maxlength="8" placeholder="······"><button class="hbtn pri" type="submit">Empezar con código</button><button class="gno" type="button">Seguir sin código</button><p class="gms" role="alert"></p></form>';document.body.appendChild(G);
-  const F=G.querySelector('form'),I=G.querySelector('input'),ir=q=>{const u=new URL(location.href);u.search=q;location.href=u.href};show=on=>{G.classList.toggle('on',on);if(on){I.value=c||'';G.querySelector('.gms').textContent='';setTimeout(()=>I.focus(),50)}};
+  const F=G.querySelector('form'),I=G.querySelector('input'),ir=q=>{const u=new URL(location.href),l=u.searchParams.get('lab');u.search=q;if(l)u.searchParams.set('lab',l);if(u.href===location.href)location.reload();else location.href=u.href};show=on=>{G.classList.toggle('on',on);if(on){I.value=c||'';G.querySelector('.gms').textContent='';setTimeout(()=>I.focus(),50)}};
   F.onsubmit=e=>{e.preventDefault();const q=lim(I.value);if(!ok(q)){G.querySelector('.gms').textContent='Ese código no es válido. Revisa que lo has copiado bien: son 6 cifras.';return}pon(q);ir('?c='+q)};G.querySelector('.gno').onclick=()=>{pon(null);if(c)ir('');else show(false)};G.onclick=e=>{if(e.target===G)show(false)};addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
   $('#gbtn').before(boton());return this.PAR(pr,c||'100000')}}})();
 // LNG: la app en español o en inglés, con el mismo selector que el resto de la web. La guía inglesa va en <template id="guiaEN"> dentro de guia.html; los rótulos de botones y ventanas, en un diccionario: LNG.mas({...}). Lo que está escrito en los aparatos no se traduce. LNG.guias: funciones que rellenan la guía cada vez que se pone; LNG.cambio: las que hay que llamar al cambiar de idioma. Al final de c.js, LNG.ini()
@@ -1561,7 +1571,7 @@ const LNG=(()=>{const D={'Vista inicial':'Initial view','Volver a la configuraci
  const atr=e=>{if(!vale(e))return;for(const a of AT){if(!e.hasAttribute(a))continue;const o=(B.get(e)||{})[a];if(l==='en'){const q=e.getAttribute(a);if(o&&q===o[1])continue;const t=tr(lim(q));if(t!==undefined){B.set(e,Object.assign(B.get(e)||{},{[a]:[q,t]}));e.setAttribute(a,t)}}else if(o&&e.getAttribute(a)===o[1])e.setAttribute(a,o[0])}};
  const anda=r=>{if(r.nodeType===3)return txt(r);if(r.nodeType!==1)return;atr(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())n.nodeType===3?txt(n):atr(n)};
  const boton=()=>{const b=document.createElement('button');b.type='button';b.className='lng';b.setAttribute('aria-label','Español / English');b.innerHTML='<b>ES</b><span>|</span><b>EN</b>';b.onclick=()=>pon(l==='en'?'es':'en',true);return b};
- const guia=k=>{const en=k==='en'&&EN;side.innerHTML=en?EN:ES;const r=document.createElement('div');r.className='mcx';r.append(COD.boton());if(EN)r.append(boton());side.prepend(r);side.scrollTop=0;
+ const guia=k=>{const en=k==='en'&&EN;side.innerHTML=en?EN:ES;const r=document.createElement('div');r.className='mcx';r.append(COD.boton());if(EN)r.append(boton());if(en)anda(r);side.prepend(r);side.scrollTop=0;
   for(const e of side.querySelectorAll('.codeg'))e.innerHTML=COD.c?(en?'You are using the code <b>'+COD.c+'</b>. Write it as well at the top of the worksheet, in “Código de la simulación”. The values of the setup depend on the code, so take all the measurements of this experiment with it.':'Estás usando el código <b>'+COD.c+'</b>. Escríbelo también en la cabecera de la ficha, en «Código de la simulación». Los valores del montaje dependen del código, así que haz todas las medidas de esta práctica con él.'):en?'If your teacher has given you a code, press “Use code” and the setup will become yours.':'Si tu profesor te ha dado un código, pulsa «Usar código» y el montaje pasará a ser el tuyo.';
   for(const f of L.guias)f();if(window.katex)side.querySelectorAll('.eq[data-tex]').forEach(e=>{try{katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false})}catch(_){}})};
  const pon=(k,g)=>{l=k;if(g)try{localStorage.setItem('lang',k)}catch(e){}ocupado=true;document.documentElement.lang=k;document.title=k==='en'?lim(ti.replace(/^[^·]*/,m=>(D[lim(m)]||lim(m))+' ')):ti;guia(k);anda(document.body);document.querySelectorAll('.lng').forEach(b=>{b.firstChild.classList.toggle('on',k==='es');b.lastChild.classList.toggle('on',k==='en')});ocupado=false;for(const f of L.cambio)f();if(g)try{dispatchEvent(new Event('resize'))}catch(e){}};
@@ -1766,7 +1776,7 @@ const palaG=(B,m,a=0)=>B.add(cyl(.0060,-.0008,.0060,.0008,26),MQ.gri,m).add(G_PA
 // mordaza de mesa en C, de fundición: el lomo queda por fuera del canto y lleva la varilla, que aprieta una palomilla; por debajo, un husillo con su anilla la sujeta al tablero. zf, canto de la mesa; th, grosor del tablero; ZMO, del canto a la varilla
 const ZMO=.0192,G_MOR=placaR(redon([[-2.3,.25,1.5],[52,.25,1.5],[52,11,3],[43,20,4],[-25.5,23.5,3],[-36,12,3.5],[-36,-79,3.5],[-22,-94,4],[40,-94,4],[50,-86,3],[50,-75,2],[9,-72,3],[-2.3,-62,5]],2,4),.0300,.0021,[],2,.017,40).applyMatrix4(MX(-.0150,0,0,0,Math.PI/2));
 function mordazaP(B,x,zf,th){const az0=ayz('');ayz(az0.startsWith('mor')?az0:'mor');B.push(MX(x,0,zf));B.add(G_MOR,MQ.nav);
- const y=-th*1000-.15;{const G=rosca(.0040,.0050,-.1080,mm(y-8),.0018,{n:16,q:4}),I=G.index.array,O=new Uint32Array(0);/* de lejos, la rosca no se distingue: queda el husillo */B.add(G,M.nik,Mm(0,0,-25))}B.add(cyl(.0040,-.1080,mm(y-6),.0005,18,{cell:.03}),M.nik,Mm(0,0,-25)).add(lathe([[0,mm(y-9.5)],[.0064,mm(y-9.5)],[.0072,mm(y-5)],[.0125,mm(y-3.2)],[.0125,mm(y)],[0,mm(y)]],.0008,34),MQ.gri,Mm(0,0,-25));
+ const y=-th*1000-.15;B.add(rosca(.0040,.0050,-.1080,mm(y-8),.0018,{n:16,q:4}),M.nik,Mm(0,0,-25));B.add(cyl(.0040,-.1080,mm(y-6),.0005,18,{cell:.03}),M.nik,Mm(0,0,-25)).add(lathe([[0,mm(y-9.5)],[.0064,mm(y-9.5)],[.0072,mm(y-5)],[.0125,mm(y-3.2)],[.0125,mm(y)],[0,mm(y)]],.0008,34),MQ.gri,Mm(0,0,-25));
  B.add(lathe([[0,-.1125],[.0054,-.1125],[.0054,-.1060],[0,-.1060]],.0007,22),M.nik,Mm(0,0,-25));{const p=[];for(let i=0;i<=36;i++){const a=i/36*2*Math.PI,r=11+2.6*Math.cos(3*a);p.push([mm(r*Math.sin(a)),mm(-124.2+r*Math.cos(a)),0])}B.add(tube(p,.0021,72,10),M.nik,Mm(0,0,-25,0,.55))}
  B.add(cyl(.0062,.0355,.0378,.0006,26),MQ.gri,mul(Mm(0,-24,0),AZ)).add(cyl(.0032,.0370,.0470,.0004,18,{cell:.0010}),M.nik,mul(Mm(0,-24,0),AZ));palaG(B,mul(Mm(0,-24,46.6),AZ),-.62);B.pop();ayz(az0);return B}
 /* ----- trípode de fundición esmaltada con tres brazos achaflanados y pies regulables; a: hacia dónde va el primero (x hacia z); TRH: altura de su cara de arriba ----- */
@@ -1862,10 +1872,10 @@ const traza=(()=>{let A=new Float64Array(0),B=A,W=A,O=A;const pide=m=>{if(W.leng
     if(y<e&&y>=-.028){const f=z-z0,g=z1-z,h=x-x0,l=x1-x,d=Math.min(f,g,h,l);if(d>0){if(e-y<=d)y=e;else if(d===f)z-=f;else if(d===g)z+=g;else if(d===h)x-=h;else x+=l}}if(o.cajas)for(const b of o.cajas){const f=x-b[0]+e,g=b[1]+e-x,h=b[2]+e-y,l=z-b[3]+e,s=b[4]+e-z,d=Math.min(f,g,h,l,s);if(d>0){if(d===h)y+=h;else if(d===l)z-=l;else if(d===s)z+=s;else if(d===f)x-=f;else x+=g}}A[a]=x;A[a+1]=y;A[a+2]=z}}
   reparte(A,M,n,R);return R}})();
 class CabV{constructor(mt,r,n=130,k=8){this.r=r;this.n=n;this.k=k;this.B=new Body(SC);const G=new THREE.TubeGeometry(new THREE.LineCurve3(V3(0,0,0),V3(.1,0,0)),n,r,k,false);
-  // de lejos: uno de cada a anillos y uno de cada b puntos de cada anillo
+  // de lejos: uno de cada a anillos y uno de cada b puntos de cada anillo (todos: con la mitad, el cable adelgazaba de golpe)
   G.userData.lo=[[2,1],[3,1],[4,1],[5,1]].map(([a,b])=>{const A=[],J=[],O=[];for(let i=0;i<n;i+=a)A.push(i);A.push(n);for(let j=0;j<k;j+=b)J.push(j);J.push(k);for(let i=1;i<A.length;i++)for(let j=1;j<J.length;j++){const q=(u,v)=>u*(k+1)+v,x=q(A[i-1],J[j-1]),y=q(A[i],J[j-1]),z=q(A[i],J[j]),w=q(A[i-1],J[j]);O.push(x,y,w,y,z,w)}return new Uint32Array(O)});
-  this.B.add(G,mt).done();this.m=this.B.casters[0];this.m.userData.cab=k+1;this.cs=Array.from({length:k+1},(_,j)=>[Math.sin(j/k*2*Math.PI),-Math.cos(j/k*2*Math.PI)])}
- pon(p,o={}){const n=this.n,k=this.k,r=this.r,C=traza(p,r,n,o),g=this.m.geometry,P=g.attributes.position.array,N=g.attributes.normal.array;let ax=0,ay=0,az=0,e=0;
+  this.B.add(G,mt).done();this.m=this.B.casters[0]||this.B.g.children[0];this.m.userData.cab=k+1;this.cs=Array.from({length:k+1},(_,j)=>[Math.sin(j/k*2*Math.PI),-Math.cos(j/k*2*Math.PI)])}
+ pon(p,o={}){const n=this.n,k=this.k,r=this.r,C=this.C=traza(p,r,n,o),g=this.m.geometry,P=g.attributes.position.array,N=g.attributes.normal.array;let ax=0,ay=0,az=0,e=0;
   for(let i=0;i<=n;i++){const a=3*Math.max(0,i-1),b=3*Math.min(n,i+1);let tx=C[b]-C[a],ty=C[b+1]-C[a+1],tz=C[b+2]-C[a+2],l=1/(Math.hypot(tx,ty,tz)||1);tx*=l;ty*=l;tz*=l;if(!i){if(Math.abs(ty)>.9)ax=1;else ay=1}const d=ax*tx+ay*ty+az*tz;ax-=d*tx;ay-=d*ty;az-=d*tz;l=1/(Math.hypot(ax,ay,az)||1);ax*=l;ay*=l;az*=l;const bx=ty*az-tz*ay,by=tz*ax-tx*az,bz=tx*ay-ty*ax;
    for(let j=0;j<=k;j++){const [s,w]=this.cs[j],x=w*ax+s*bx,y=w*ay+s*by,z=w*az+s*bz;N[e]=x;P[e++]=C[3*i]+r*x;N[e]=y;P[e++]=C[3*i+1]+r*y;N[e]=z;P[e++]=C[3*i+2]+r*z}}
   g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;g.boundingBox=g.boundingSphere=null;{const S=[],q=Math.ceil(n/8);for(let i=0;i<n;i+=q){const a=3*i,b=3*Math.min(n,i+q);S.push((C[a]+C[b])/2,(C[a+1]+C[b+1])/2,(C[a+2]+C[b+2])/2,Math.hypot(C[a]-C[b],C[a+1]-C[b+1],C[a+2]-C[b+2])/2+r)}g.userData.sp=S}
@@ -1874,8 +1884,8 @@ class CabV{constructor(mt,r,n=130,k=8){this.r=r;this.n=n;this.k=k;this.B=new Bod
 // los puntos de un segundo cable que va pegado al primero, a una distancia g a su derecha
 const paralelo=(P,g)=>{const N=P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],x=b[0]-a[0],z=b[2]-a[2],l=Math.hypot(x,z);return l>1.2*Math.abs(b[1]-a[1])&&l>1e-6?[-z/l,x/l]:null});/* donde cuelga, el lado del primer tramo tendido que venga después */let u=null;for(let i=N.length-1;i>=0;i--)if(N[i])u=N[i];else if(u)N[i]=u;for(let i=1;i<N.length;i++)N[i]=N[i]||N[i-1];return P.map((p,i)=>[p[0]+N[i][0]*g,p[1],p[2]+N[i][1]*g])};
 /* ----- los cables de alimentación de una puerta: los dos hilos cortos, el conector que cuelga y el cable hasta el adaptador ----- */
-// pon(M, c, d, p): M, matriz de la puerta; c, dónde empieza el conector; d, hacia dónde apunta; p: puntos del cable desde el conector hasta el adaptador
-class Alim{constructor(n=140){this.r=new CabV(M.red,.0011,54,6);this.k=new CabV(M.gom,.0011,54,6);this.c=new CabV(ME_N,.0019,n,8);this.g=new THREE.Group();SC.add(this.g);const b=this.b=new Body(this.g);conec(b);b.done()}
+// f: el material de cada cable a partir del suyo (cabM, de mec_som.js, si su sombra va aparte). pon(M, c, d, p): M, matriz de la puerta; c, dónde empieza el conector; d, hacia dónde apunta; p: puntos del cable desde el conector hasta el adaptador
+class Alim{constructor(n=140,f=m=>m){this.r=new CabV(f(M.red),.0011,54,6);this.k=new CabV(f(M.gom),.0011,54,6);this.c=new CabV(f(ME_N),.0019,n,8);this.g=new THREE.Group();SC.add(this.g);const b=this.b=new Body(this.g);conec(b);b.done()}
  pon(M,c,d,p,s=.012){const D=d.clone().normalize(),q=(h,z)=>V3(0,0,z).applyMatrix4(mul(M,pfSock(h))),a=q(PFS.mas,CLR-.002),b=q(PFS.men,CLR-.002),a1=q(PFS.mas,CLR+.012),b1=q(PFS.men,CLR+.012),n=a.clone().sub(b).addScaledVector(D,-a.clone().sub(b).dot(D)).normalize(),A=v=>[v.x,v.y,v.z],C=V3(...c);
   this.g.position.copy(C);this.g.quaternion.setFromUnitVectors(V3(0,1,0),D);this.g.updateMatrixWorld(true);
   for(const [w,x,x1,e] of[[this.r,a,a1,1],[this.k,b,b1,-1]])w.pon([A(x),A(x1),A(C.clone().addScaledVector(D,-.022).addScaledVector(n,e*.0030)),A(C.clone().addScaledVector(D,-.006).addScaledVector(n,e*.0014)),A(C.clone().addScaledVector(D,.002).addScaledVector(n,e*.0013))],{s:.006});
@@ -2018,6 +2028,11 @@ float ba=1.-smoothstep(.046-w,.046+w,y),X=(x-(${f((TBL.x0+TBL.x1)/2)}))/.45+.5,c
 vec2 wj=max(fwidth(vec2(x,y)),vec2(1e-5)),jj=clamp((.0013-vec2(g,min(h,.152-h)))/wj+.5,0.,1.)*min(vec2(1.),.0026/wj);float j=1.-max(jj.x,jj.y),de=step(.5,abs(vON.z));if(y<.052||de<.5)j=1.;vec3 cj=diffuseColor.rgb*(1.-.78*(1.-j));
 float t1=de*(1.-smoothstep(.0048,.0048+w,length(vec2(max(abs(c)-.0632,0.),h-.046)))),t2=de*(1.-smoothstep(.050,.078,abs(c)))*smoothstep(.030,.052,h)*(1.-smoothstep(.054,.074,h));if(y>.052){cj*=1.-.38*t2;cj=mix(cj,vec3(.40,.41,.42)*(.62+1.30*smoothstep(.0515,.0425,h)),t1);}
 cj*=1.-.55*exp(-max(y-.046,0.)*26.);diffuseColor.rgb=mix(cj,vec3(.46,.47,.48)*(1.+.30*smoothstep(.020,.008,abs(y-.018))),ba);diffuseColor.rgb*=1.-.80*exp(-y*150.);}`});
+/* ================= el mueble de la mesa, gris cálido y mate ================= */
+// Para las prácticas con la luz del motor en las que se ve la mesa por delante: el mismo mueble que en Vibración de cuerdas, en vez del blanco, que deslumbraba. Va en mods detrás de fai_mueble.js, que pone los cajones; muebleMate() se llama una vez, al final de a.js. Los cajones, solo por delante (por detrás están las tomas de red) y en un número entero a lo ancho, para que ninguno quede cortado en la esquina
+// Con la luz de fis_env.js, lo mismo lo hace mate() (fis_mate.js)
+const muebleMate=(o={})=>{cajones();const f=v=>v.toFixed(4),w=TBL.x1-TBL.x0-(SCN.edge?.150:.068),n=Math.max(1,Math.round(w/.45)),h=f(w/n);BANCO.traverse(q=>{const m=q.isMesh&&q.material,c=m&&m.userData.o;if(!c||c.id!=='mueble')return;m.color.copy(lin(o.col||'#a9a7a3'));
+ for(const [a,b] of[['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['vec3(.40,.41,.42)','vec3(.34,.335,.325)'],['vec3(.46,.47,.48)','vec3(.40,.41,.42)'],['de=step(.5,abs(vON.z))','de=step(.5,vON.z)'],['if(y<.052||de<.5)j=1.;','if(y<.048||de<.5)j=1.;']]){if(!c.frag.includes(a))console.warn('mueble_mate: fai_mueble.js ha cambiado');c.frag=c.frag.replace(a,b)}})};
 /* ================= alejarse hasta ver el montaje entero ================= */
 // El motor deja alejar la vista 1,4 veces la distancia inicial y la centra donde la vista inicial, que está pensada para su ángulo. Desde otro lado, un montaje ancho puede necesitar más y tener el centro en otro sitio: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro. Es lo mismo que en leyes de Newton (Física)
 zoomA=((z,k,v)=>(x,y,nd)=>{if(!(D0&&nd>dist&&nd>.95*D0))return z(x,y,nd);const q=[az.toFixed(2),el.toFixed(2),box.clientWidth,box.clientHeight].join();if(q!==k){k=q;v=fitDesk({az,el})}if(!v)return z(x,y,nd);const d=D0,t=TG0.clone();D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg);z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);
@@ -2041,19 +2056,19 @@ const AYT={cinta:(x,R,y0,m,w)=>zCaja(-w,w,y0-.004,y0+m+.002,R-.004,R+.0015,SC,MX
 // primero(e): si el toque e va a ser de los que solo explican. Para lo que actúa nada más tocarlo: su grab devuelve entonces null
 AYT.primero=e=>!!AYU&&AYU.on&&e.pointerType==='touch'&&AYU.que(e.clientX,e.clientY,12,true)!==AYU.act;
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
-// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se senala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
+// Un botón a mayores, «Mostrar ayuda», al lado del naranja. Encendido, lo que se señala con el ratón (o se toca, en el móvil) queda rodeado por un aro que sigue su contorno, y un recuadro dice qué papel tiene en la práctica y qué pasa ahí. Vale para cualquier cosa de la escena y para los dos motores. Cómo se escribe y cómo se comprueba: tfe_ayu.md
 // Zonas, en metros: para explicar una parte de un aparato hecho de una pieza, o algo que no tiene cuerpo (un haz, el aire de dentro). en: en qué ejes están (un Body, un grupo, una malla o una función que lo devuelve; si no se dice, los de la primera pieza); m: una matriz a mayores
 const zCaja=(x0,x1,y0,y1,z0,z1,en,m)=>({f:'caja',q:[Math.min(x0,x1),Math.max(x0,x1),Math.min(y0,y1),Math.max(y0,y1),Math.min(z0,z1),Math.max(z0,z1)],en,m}),
  zCil=(eje,a,b,r,u=0,v=0,en,m)=>({f:'cil',eje,a:Math.min(a,b),b:Math.max(a,b),r,u,v,en,m}), // eje 'x', 'y' o 'z', de a a b; u, v: su centro en las otras dos coordenadas, en orden
  zEsf=(x,y,z,r,en,m)=>({f:'esf',q:[x,y,z],r,en,m}),zHilo=(P,r,en,m)=>({f:'hilo',P,r,en,m}); // P: puntos por los que pasa
-// de cada malla de un Body, dónde empieza cada una de las piezas que se le añadieron: para senalar una sola (un cable de un haz, un tornillo)
+// de cada malla de un Body, dónde empieza cada una de las piezas que se le añadieron: para señalar una sola (un cable de un haz, un tornillo)
 {const d=Body.prototype.done;Body.prototype.done=function(){const C=[...this.m].map(([m,L])=>[m,L.map(g=>g.attributes.position.count)]),r=d.call(this);for(const q of this.g.children){const c=q.isMesh&&!q.userData.tz&&C.find(e=>e[0]===q.material);if(c){let a=0;q.userData.tz=[0,...c[1].map(n=>a+=n)]}}return r}}
 let AYU=null;
 function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e},SV='http://www.w3.org/2000/svg',tac=matchMedia('(hover:none)').matches,DE={es:['Mostrar|ayuda','Mostrar u ocultar la ayuda','Ayuda',['Pon el ratón sobre un aparato, o sobre una de sus piezas, y aquí verás para qué sirve en esta práctica.','Toca un aparato, o una de sus piezas, y aquí verás para qué sirve en esta práctica.']],en:['Show|help','Show or hide the help','Help',['Point at any piece of equipment, or at one of its parts, and you will see here what it is for in this experiment.','Tap any piece of equipment, or one of its parts, and you will see here what it is for in this experiment.']]};
  const ALT=new Map();const MU_=[];let on=false,act='ini',lng='es',NO={},FO=null,MK=null,cam=null,pos=null,th=0,tm=0,H0=null,OC=null,TOD=null;
  // la lista de lo que se explica: cada aparato, entero, y sus partes
  const I={ini:{}};for(const a in AP)if(AP[a].d)I[a]={a,gen:true,t:AP[a].n,d:AP[a].d,p:AP[a].p,z:AP[a].z,sol:AP[a].sol,si:AP[a].si,i:AP[a].i,v:AP[a].v,n:AP[a].pr};for(const k in L){const q=I[k]=Object.assign({},L[k]);if(!q.p&&!q.sol)q.p=(AP[q.a]||{}).p||SC}for(const a in AP)if(I[a]&&!I[a].p&&!I[a].sol)I[a].p=AP[a].z?SC:Object.values(L).filter(q=>q.a===a&&!q.sol&&q.p).map(q=>q.p);
- // z puede ser una función: recibe el punto senalado, en los ejes de la pieza, y devuelve la zona que le toca (una fila de agujeros, una división) o nada
+ // z puede ser una función: recibe el punto señalado, en los ejes de la pieza, y devuelve la zona que le toca (una fila de agujeros, una división) o nada
  for(const k in I){const q=I[k];q.id=k;q.zf=typeof q.z==='function'?q.z:null;q.Z=q.z&&!q.zf?[].concat(q.z):[];q.S=q.s?[].concat(q.s):null}
  const idi=()=>document.documentElement.lang==='en'?'en':'es',tx=q=>q&&typeof q==='object'&&!Array.isArray(q)?q[lng]??q.es:q,
   nb=t=>t.replace(/(\d) (?=(?:°C|K|mm|cm|m|kg|g|N|V|mV|A|mA|W|J|s|min|h|mbar|bar|hPa|Pa|L|ml|Hz|kHz|%|Ω|vueltas|turns)(?![\wáéíóúñ]))/g,'$1\u00a0');
@@ -2161,7 +2176,7 @@ function ayuda(o){const AP=o.AP,L=o.L||{},$d=(t,c)=>{const e=document.createElem
   centro=q=>{const c=V3();if(q.sol||q.Z.length&&q.Z[0].f!=='hilo'){const z=q.Z[0];if(z.f==='caja')c.set((z.q[0]+z.q[1])/2,(z.q[2]+z.q[3])/2,(z.q[4]+z.q[5])/2);else if(z.f==='cil'){const [k,i,j]=EJ[z.eje];c.setComponent(k,(z.a+z.b)/2);c.setComponent(i,z.u);c.setComponent(j,z.v)}else if(z.f==='esf')c.set(...z.q);else c.set(...z.P[z.P.length>>1]);return c.applyMatrix4(MZ(z,q,MB))}
    const e=de(q).find(seve)||de(q)[0];if(!e)return c;if(!e.geometry.boundingSphere)e.geometry.computeBoundingSphere();return c.copy(e.geometry.boundingSphere.center).applyMatrix4(e.matrixWorld)};
  /* ----- qué hay en un punto de la imagen ----- */
- // El rayo atraviesa lo transparente hasta lo primero que no lo es, así que lo de dentro de un vidrio también se puede senalar; lo que se ve detrás, a través de él, no. De todo lo que encuentra gana lo más pequeño, y el aparato entero es lo último
+ // El rayo atraviesa lo transparente hasta lo primero que no lo es, así que lo de dentro de un vidrio también se puede señalar; lo que se ve detrás, a través de él, no. De todo lo que encuentra gana lo más pequeño, y el aparato entero es lo último
  const opaca=q=>{const m=q.material;return m.visible!==false&&!m.transparent&&!(m.opacity<1)&&!(m.userData.o&&(m.userData.o.nocast||m.userData.o.trans))},nd=new THREE.Vector2(),RA=(()=>{const r=new THREE.Raycaster();r.layers.enableAll();return r})(),
   tam=q=>{if(q.tam)return q.tam;let s=0;const Z=q.S||q.Z;if(Z.length)for(const z of Z){if(z.f==='caja')s+=Math.hypot(z.q[1]-z.q[0],z.q[3]-z.q[2],z.q[5]-z.q[4]);else if(z.f==='cil')s+=Math.hypot(z.b-z.a,2*z.r);else if(z.f==='esf')s+=2*z.r;else for(let i=1;i<z.P.length;i++)s+=.35*Math.hypot(...z.P[i].map((v,k)=>v-z.P[i-1][k]))}else if(q.tr)for(const [e,a,b] of sueltos(q)){const A=e.geometry.attributes.position.array,n=[1e9,1e9,1e9],x=[-1e9,-1e9,-1e9];for(let i=3*a;i<3*b;i++){n[i%3]=Math.min(n[i%3],A[i]);x[i%3]=Math.max(x[i%3],A[i])}s+=Math.hypot(x[0]-n[0],x[1]-n[1],x[2]-n[2])}else{const B=new THREE.Box3();for(const e of de(q))if(e.material.visible!==false){if(!e.geometry.boundingBox)e.geometry.computeBoundingBox();B.union(MB1.copy(e.geometry.boundingBox).applyMatrix4(e.matrixWorld))}s=B.isEmpty()?1:B.min.distanceTo(B.max)}if(q.gen)s*=1e3;if(!q.vi)q.tam=s;return s},MB1=new THREE.Box3(),
   toca1=(X,Y,e)=>{const b=box.getBoundingClientRect(),W=b.width,H=b.height;nd.set((X-b.left)/W*2-1,1-(Y-b.top)/H*2);RA.setFromCamera(nd,CAM);const O=RA.ray.origin,d=RA.ray.direction,C=[];let li=1e9,a1=null;
@@ -2501,7 +2516,7 @@ const LAB3=(()=>{const D=LAB3D,[X0,X1,Y0,Y1,ZT]=D.sala,f=v=>v.toFixed(4),ES=new 
  if(SCN.lab&&!CU||W){const CAJ=typeof cajones==='function';if(CAJ)cajones();
   BANCO.traverse(q=>{const m=q.isMesh&&q.material,o=m&&m.userData.o;if(!o||o.id!=='mueble')return;m.color.copy(lin('#a69f93'));if(CAJ)o.frag=o.frag.replace('vec3(.40,.41,.42)','vec3(.27,.28,.29)').replace('vec3(.46,.47,.48)','vec3(.22,.225,.23)')})}} // el larguero y los tiradores, de un aluminio menos claro: con la luz de estas prácticas salían blancos
 /* ================= el montaje: el mismo péndulo que en Mecánica Clásica (af/mec-poh/a.js) ================= */
-// Los valores salen del código de FAI: T0, periodo propio (s); g0, g4, g6 y g8, ritmo de amortiguamiento con cada tensión del freno (1/s); i4, i6, i8, corriente del freno (A). td y z0 colocan el disco del motor, que aquí no se usa: está girado hasta que la flecha en reposo marca cero
+// Los valores salen del código de FAI: T0, periodo propio (s); g0, g4, g6 y g8, ritmo de amortiguamiento con cada tensión del freno (1/s); i4, i6, i8, corriente del freno (A). td y z0 colocan el disco del motor, que aquí solo se gira a mano, para que la flecha, en reposo, marque cero
 COD.q=()=>Object.assign({td:.64,z0:.325},COD.ini('pohl'));
 /* ================= medidas y valores del montaje ================= */
 // Los aparatos del laboratorio de la URJC, medidos en sus fotos: el péndulo de Pohl, con su freno magnético y su motor, en una tabla de haya; la fuente universal, el rectificador, el amperímetro y el cronómetro. Conectados como dice la ficha.
@@ -2614,43 +2629,40 @@ ayz('');PB.done();AB.done();SB.done();
 const FUE=fuenteU(SC),REC=rectif(SC),AMP=amperim(SC),CRG=new THREE.Group();SC.add(CRG);const CRO=cronoM(MX(),[[13,31],[22,39],[35,33],[43,14],[44,-10],[36,-33],[14,-46],[-14,-47],[-35,-34],[-43,-10],[-42,14],[-33,33],[-20,39],[-12,33]]);CRG.add(CRO.B.g);
 /* ----- los cables ----- */
 // de la continua al motor (mr, ma), de la alterna al rectificador (a1, a2), del rectificador al freno (br) y, pasando por el amperímetro, de vuelta (bb, ab); red: el de la corriente
-const caN=(n,...a)=>{ayz(n);const c=new Cabo(...a);ayz('');return c},CAB={mr:caN('cab.mot',M.red),ma:caN('cab.mot',M.blu),a1:caN('cab.alt',M.yel,M.yel,90),a2:caN('cab.alt',M.yel,M.yel,90),br:caN('cab.fre',M.red),bb:caN('cab.fre',M.blu),ab:caN('cab.fre',M.blu,M.blu,90)};ayz('fu.red');const CRE=new CabV(M.cab,.0032,80);ayz('');
+// El cable de red no se queda cortado en el aire: entra en una toma del propio mueble, debajo de donde cae, como en Cuántica, Termodinámica y Electromagnetismo. RYT: altura del centro de las tomas; RZT: la cara de atrás del mueble
+const RYT=-.150,RZT=TBL.z0+(SCN.edge?.069:.028),ENCM=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'});
+// dónde va la toma de un cable que cae en x: debajo, salvo que se salga del mueble o pise la junta de dos puertas
+const tomaX=x=>{const c=(TBL.x0+TBL.x1)/2,h=RZT-TBL.z0+.0450;x=cl(x,TBL.x0+h,TBL.x1-h);const j=c+(Math.round((x-c)/.46-.5)+.5)*.46,d=x-j;return Math.abs(d)<.046?j+(d<0?-.046:.046):x};
+// caeM(k, x, par): el último tramo del cable k, que llega al canto en x; pone su toma, con la clavija, en par. La toma no da sombra en el cálculo de la luz, porque el mueble tiene muy pocos puntos y le saldría una mancha, ni cuenta para el encuadre
+const TOMM=new Map(),caeM=(k,x,par=SC)=>{const z=TBL.z0,e=tomaX(x),u=t=>x+(e-x)*t;let g=TOMM.get(k);if(!g){TOMM.set(k,g=new THREE.Group());g.userData.noFit=true;par.add(g);const T=new Body(g),q=z=>MX(0,RYT,RZT-z,0,Math.PI);T.add(rbox(.0700,.0800,.0090,.0030,.01,3),ENCM,q(.0045)).add(ring(.0195,.0228,0,.0030,.0006,40),ENCM,mul(q(.0088),AZ)).add(lathe([[0,0],[.0188,0],[.0188,.0060],[.0170,.0150],[.0150,.0260],[0,.0270]],.0020,40),M.pla,mul(q(.0094),AZ)).add(lathe([[0,.0100],[.0062,.0100],[.0062,.0210],[.0046,.0330],[0,.0330]],.0010,20),M.pla,MX(0,RYT,RZT-.0200)).done();T.noda=true;for(const c of T.casters)c.raycast=()=>{}}g.position.x=e;
+ return [[x,.0010,z-.0020],[u(.05),-.0150,z-.0120],[u(.30),-.0470,z-.0110],[u(.70),-.0740,z+.0120],[e,-.0960,RZT-.0270],[e,RYT+.0300,RZT-.0200],[e,RYT+.0200,RZT-.0200]]};
+// cada cable, con el material de su clavija, pero con la sombra aparte (mec_som.js, si está)
+const cbM=typeof cabM==='function'?cabM:m=>m,caN=(n,m,k)=>{ayz(n);const c=new Cabo(cbM(m),m,k);ayz('');return c},CAB={mr:caN('cab.mot',M.red),ma:caN('cab.mot',M.blu),a1:caN('cab.alt',M.yel,90),a2:caN('cab.alt',M.yel,90),br:caN('cab.fre',M.red),bb:caN('cab.fre',M.blu),ab:caN('cab.fre',M.blu,90)};ayz('fu.red');const CRE=new CabV(cbM(M.cab),.0032,80);ayz('');
+// colaR(x): el último tramo del cable de red, desde el canto de la mesa. FAI, que usa este mismo montaje, lo lleva al suelo
+let colaR=x=>caeM('fu',x);
 // PQM: dónde queda el puente cuando se deja en la mesa, delante de la fuente
 const PQM=new THREE.Matrix4();
-function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E=EJ.matrixWorld,R=REC.g.matrixWorld,A=AMP.g.matrixWorld,px=PEN.position.x,pz=PEN.position.z,X=v=>px+mm(v),Z=v=>pz+mm(v),fx=FUE.g.position.x,fz=FUE.g.position.z,ax=AMP.g.position.x,az=AMP.g.position.z,zb=Z(-64),zf=Z(76),xi=X(TAB[0]),xd=X(TAB[1]),yb=YA-mm(HB)+r+.0004,tb=[[xi,xd,YA-mm(HB),zb,zf]],
+// Con el móvil de pie, la fuente queda detrás del péndulo y los demás aparatos, delante: por dónde va cada cable. En las demás pantallas los tiende tiende() (c.js)
+function cablea(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E=EJ.matrixWorld,R=REC.g.matrixWorld,A=AMP.g.matrixWorld,px=PEN.position.x,pz=PEN.position.z,X=v=>px+mm(v),Z=v=>pz+mm(v),fx=FUE.g.position.x,fz=FUE.g.position.z,zb=Z(-64),zf=Z(76),xi=X(TAB[0]),xd=X(TAB[1]),yb=YA-mm(HB)+r+.0004,tb=[[xi,xd,YA-mm(HB),zb,zf]],
  // los puntos de la mesa: [x, z] o [x, z, altura]
- U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),{cajas:tb,...o}),rj=mul(F,FUE.mt('rj')),nz=mul(F,FUE.mt('az')),t1=mul(F,FUE.mt('a1')),t2=mul(F,FUE.mt('a2')),fr=mul(E,PB.BRN[0]),fa=mul(E,PB.BRN[1]),mr=mul(E,PB.MOT[0]),ma=mul(E,PB.MOT[1]),
- // los dos tramos finales hasta la placa del freno: el rojo, por dentro; el azul, por fuera
- zr=[[X(-86),zb-.0060],[X(-52),zb-.0170],[X(-30),zb-.0300,.0055]],za=[[X(-90),zb-.0130],[X(-54),zb-.0310],[X(-22),zb-.0440],[X(-2),zb-.0400,.0065]];
- if(TALL){
-  U(CAB.mr,rj,mr,[],{ga:.55,gb:-1.10,s:.012});U(CAB.ma,nz,ma,[],{ga:-.45,gb:.60,s:.012});
-  U(CAB.a2,t1,mul(R,REC.s.a1),[[fx+.098,fz+.0420,.014],[xd-.012,fz+.0560],[xd+.012,zb-.0120],[xd+.0145,Z(6)],[xd+.0110,zf+.0020],[xd+.0020,zf+.0190,.022]],{ga:1.25,gb:-2.40});
-  U(CAB.a1,t2,mul(R,REC.s.a2),[[fx+.074,fz+.0320,.012],[fx+.100,fz+.0330],[xd-.008,fz+.0480],[xd+.0195,zb-.0140],[xd+.0220,Z(10)],[xd+.0215,zf+.0500],[xd+.0120,zf+.0880,.016]],{ga:.45,gb:-2.70});
-  // al freno, por encima de la tabla: entre el péndulo y el motor, por debajo de la biela
-  U(CAB.br,mul(R,REC.s.ma),fr,[[REC.g.position.x-.0628,REC.g.position.z-.012,.030],[REC.g.position.x-.0636,REC.g.position.z-.034,.006],[REC.g.position.x-.066,zf+.0240],[X(178),zf+.0110,.006],[X(158),zf+.0056,.0190],[X(149),zf+.0010,yb+.0010],[X(137),Z(58),yb],[X(130),Z(22),yb],[X(127),Z(-28),yb],[X(121),Z(-52),yb],[X(117),Z(-61),yb+.0010],[X(114),zb-.0050,yb-.0004],[X(107),zb-.0130,.0100],[X(84),zb-.0270],[X(46),zb-.0410],[X(10),zb-.0445],[X(-7),zb-.0390,.0060]],{ga:-1.27,gb:.20});
-  U(CAB.bb,mul(A,AMP.s.a),fa,[[X(92),zf+.0190,.050],[X(106),zf+.0040,.0275],[X(120),Z(58),yb],[X(121),Z(22),yb],[X(118),Z(-28),yb],[X(112),Z(-52),yb],[X(108),Z(-61),yb+.0010],[X(104),zb-.0050,yb-.0004],[X(97),zb-.0118,.0100],[X(76),zb-.0195],[X(50),zb-.0285],[X(32),zb-.0305,.0050]],{ga:2.6,gb:.20});
-  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.9,gb:-1.9,s:.008});
-  PQM.copy(MX(.335-fx,.0065,-.150-fz,0,.25))}
- else{
-  U(CAB.mr,rj,mr,[[fx-.036,fz+.060,.012],[fx+.004,fz+.0700],[fx+.070,fz+.0500],[X(-150),zb-.0290],[X(-70),zb-.0480],[X(-20),zb-.0590],[X(40),zb-.0560],[X(110),zb-.0400],[X(152),zb-.0250,.006]],{ga:.62,gb:1.15});
-  U(CAB.ma,nz,ma,[[fx-.042,fz+.068,.008],[fx+.004,fz+.0775],[fx+.070,fz+.0575],[X(-150),zb-.0215],[X(-70),zb-.0405],[X(-20),zb-.0515],[X(40),zb-.0485],[X(112),zb-.0325],[X(160),zb-.0195,.004]],{ga:.35,gb:.60});
-  U(CAB.br,mul(R,REC.s.ma),fr,[[xi-.0098,Z(74),.012],[xi-.0098,Z(44)],[xi-.0100,Z(-20)],[xi-.0098,Z(-48)],[xi-.0066,zb-.0050],[xi+.0070,zb-.0088],[xi+.028,zb-.0068],...zr],{ga:2.1,gb:-.20});
-  U(CAB.bb,mul(A,AMP.s.a),fa,[[ax-.028,az-.106,.016],[ax+.012,az-.110],[fx+.030,fz+.0880],[fx+.074,fz+.0620],[xi+.002,zb-.0160],[xi+.030,zb-.0140],...za],{ga:Math.PI,gb:-.20});
-  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.35,gb:3.9,s:.008});
-  U(CAB.a1,t2,mul(R,REC.s.a1),[],{ga:-.30,gb:2.95,s:.02});U(CAB.a2,t1,mul(R,REC.s.a2),[],{ga:.72,gb:3.4,s:.02});
-  PQM.copy(MX(.008,.0065,.036,0,.35))}
- PQM.multiply(MX(0,0,0,0,0,Math.PI/2));
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.075])[2]],[x,.0032,(e([0,0,.09])[2]+z0)/2],[x,.0032,z0+.030],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
+ U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),{cajas:tb,...o}),rj=mul(F,FUE.mt('rj')),nz=mul(F,FUE.mt('az')),t1=mul(F,FUE.mt('a1')),t2=mul(F,FUE.mt('a2')),fr=mul(E,PB.BRN[0]),fa=mul(E,PB.BRN[1]),mr=mul(E,PB.MOT[0]),ma=mul(E,PB.MOT[1]),rx=REC.g.position.x,rz=REC.g.position.z,zm=(fz+rz)/2;
+ U(CAB.mr,rj,mr,[],{ga:.55,gb:-1.10,s:.012});U(CAB.ma,nz,ma,[],{ga:-.45,gb:.60,s:.012});
+ // la alterna: el cable de la hembrilla de abajo, por dentro, al borne de atrás del rectificador; el de la de arriba, por fuera, al de delante. Así no se cruzan ni pasan por encima de la caja
+ U(CAB.a1,t2,mul(R,REC.s.a1),[[fx+.0580,fz+.0640,.0090],[fx+.0660,fz+.1040],[fx+.0800,zm-.0800],[rx+.0340,zm],[rx+.0390,zm+.0850],[rx+.0450,rz-.1080,.0110]],{ga:.10,gb:-1.62});
+ U(CAB.a2,t1,mul(R,REC.s.a2),[[fx+.0960,fz+.0560,.0090],[fx+.1030,fz+.1000],[fx+.1080,zm-.0800],[rx+.0600,zm],[rx+.0640,zm+.0800],[rx+.0715,rz-.0560],[rx+.0750,rz-.0100,.0110]],{ga:1.15,gb:-2.85});
+ // al freno, por encima de la tabla: entre el péndulo y el motor, por debajo de la biela
+ U(CAB.br,mul(R,REC.s.ma),fr,[[REC.g.position.x-.0628,REC.g.position.z-.012,.030],[REC.g.position.x-.0636,REC.g.position.z-.034,.006],[REC.g.position.x-.066,zf+.0240],[X(178),zf+.0110,.006],[X(158),zf+.0056,.0190],[X(149),zf+.0010,yb+.0010],[X(137),Z(58),yb],[X(130),Z(22),yb],[X(127),Z(-28),yb],[X(121),Z(-52),yb],[X(117),Z(-61),yb+.0010],[X(114),zb-.0050,yb-.0004],[X(107),zb-.0130,.0100],[X(84),zb-.0270],[X(46),zb-.0410],[X(10),zb-.0445],[X(-7),zb-.0390,.0060]],{ga:-1.27,gb:.20});
+ U(CAB.bb,mul(A,AMP.s.a),fa,[[X(92),zf+.0190,.050],[X(106),zf+.0040,.0275],[X(120),Z(58),yb],[X(121),Z(22),yb],[X(118),Z(-28),yb],[X(112),Z(-52),yb],[X(108),Z(-61),yb+.0010],[X(104),zb-.0050,yb-.0004],[X(97),zb-.0118,.0100],[X(76),zb-.0195],[X(50),zb-.0285],[X(32),zb-.0305,.0050]],{ga:2.6,gb:.20});
+ U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[],{ga:1.9,gb:-1.9,s:.008});
+ PQM.copy(MX(.335-fx,.0065,-.150-fz,0,.25)).multiply(MX(0,0,0,0,0,Math.PI/2));
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],...colaR(x)],{s:.013})}
 /* ================= lo que se mueve: su sombra va con ello ================= */
 for(const o of[ROT,LEV,MUE.g,DIC,BIE,FUE.PO,AMP.ag])LUZ.movil(o);for(const k of MAN)LUZ.movil(k.g);LUZ.movil(FUE.kv.g);LUZ.pared();
+// el cable de red baja hasta el suelo por detrás del mueble (en Mecánica entra en una toma)
+colaR=x=>[[x,.0010,TBL.z0-.0020],[x,-.0150,TBL.z0-.0115],[x,-.0700,TBL.z0-.0130],[x,-.3000,TBL.z0-.0135],[x,-.6480,TBL.z0-.0135]];
 // el motor no se conecta: sus dos cables, fuera
 for(const k of['mr','ma']){SC.remove(CAB[k].c.B.g,CAB[k].A,CAB[k].Z);CAB[k]={pon(){}}}
-// el mueble de la mesa, con sus cajones (fai_mueble.js)
-/* ================= el mueble de la mesa, gris cálido y mate ================= */
-// Para las prácticas con la luz del motor en las que se ve la mesa por delante: el mismo mueble que en Vibración de cuerdas, en vez del blanco, que deslumbraba. Va en mods detrás de fai_mueble.js, que pone los cajones; muebleMate() se llama una vez, al final de a.js. Los cajones, solo por delante (por detrás están las tomas de red) y en un número entero a lo ancho, para que ninguno quede cortado en la esquina
-// Con la luz de fis_env.js, lo mismo lo hace mate() (fis_mate.js)
-const muebleMate=(o={})=>{cajones();const f=v=>v.toFixed(4),w=TBL.x1-TBL.x0-(SCN.edge?.150:.068),n=Math.max(1,Math.round(w/.45)),h=f(w/n);BANCO.traverse(q=>{const m=q.isMesh&&q.material,c=m&&m.userData.o;if(!c||c.id!=='mueble')return;m.color.copy(lin(o.col||'#a9a7a3'));
- for(const [a,b] of[['/.45+.5,c=(fract(X)-.5)*.45,g=.225-abs(c)','/'+h+'+'+f(n/2)+',c=(fract(X)-.5)*'+h+',g='+h+'*.5-abs(c)'],['vec3(.40,.41,.42)','vec3(.34,.335,.325)'],['vec3(.46,.47,.48)','vec3(.40,.41,.42)'],['de=step(.5,abs(vON.z))','de=step(.5,vON.z)'],['if(y<.052||de<.5)j=1.;','if(y<.048||de<.5)j=1.;']]){if(!c.frag.includes(a))console.warn('mueble_mate: fai_mueble.js ha cambiado');c.frag=c.frag.replace(a,b)}})};
+// el mueble de la mesa, con sus cajones, gris cálido (mueble_mate.js)
 muebleMate();
 
 /* ================= cámara ================= */
@@ -2741,7 +2753,7 @@ const PVT=V3();function pivote(){camSet();CAM.updateMatrixWorld();if(FOC&&D0&&di
  const q=SCN.piv?(typeof SCN.piv==='function'?SCN.piv():SCN.piv):[0,0,0,.2],v=V3();let b=1e9;for(let i=0;i<=12;i++){v.set(q[0],q[2]+(q[3]-q[2])*i/12,q[1]);const w=v.clone().project(CAM),d=Math.hypot(w.x,w.y*.8);if(w.z<1&&Math.abs(w.x)<.62&&Math.abs(w.y)<.8&&d<b){b=d;PVT.copy(v)}}if(b<1e8)return;
  ndc.set(0,0);ray.setFromCamera(ndc,CAM);const h=toca();if(h){PVT.copy(h.point);return}if(ray.ray.direction.y<-.02){const t=-ray.ray.origin.y/ray.ray.direction.y;if(t<dist*1.6){PVT.copy(ray.ray.origin).addScaledVector(ray.ray.direction,t);return}}PVT.copy(TG)}
 const camB=()=>{const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);return [V3(ca,0,-sa),V3(-se*sa,ce,-se*ca),V3(ce*sa,se,ce*ca)]};
-function gira(da,de){const o=PVT.clone().sub(TG),k=camB().map(e=>e.dot(o));az+=da;el=cl(el+de,.02,1.45);const n=camB();TG.copy(PVT);n.forEach((e,i)=>TG.addScaledVector(e,-k[i]));invalidate(true)}
+function gira(da,de){const o=PVT.clone().sub(TG),k=camB().map(e=>e.dot(o));az+=da;el=cl(el+de,MDAQ&&MDAQ.em||.02,1.45);const n=camB();TG.copy(PVT);n.forEach((e,i)=>TG.addScaledVector(e,-k[i]));invalidate(true)}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let fly=null;function flyTo(tg,d,a,e){touched=true;fly={t0:performance.now(),dur:650,a:{az,el,dist,tg:TG.clone()},b:{az:a===undefined?az:a,el:e===undefined?el:e,dist:d,tg:tg.clone()}};invalidate(true)}
 // doble clic: acerca; otro doble clic sobre lo mismo devuelve la vista anterior
@@ -2779,7 +2791,7 @@ const RECU=(()=>{const L=[],p=V3(),d=V3(),w=V3(),q=V3(),R={on:false,L,k:0},de=el
   w.copy(s.c).project(CAM);if(Math.abs(w.x)>.94||Math.abs(w.y)>.94)return false;const e=document.elementFromPoint(br.left+(w.x+1)/2*br.width,br.top+(1-w.y)/2*br.height);if(e&&e!==cv&&e!==box&&!s.g.contains(e))return false;
   const n=performance.now();if(n-s.t>150){s.t=n;ray.set(CAM.position,p.divideScalar(l));ray.near=0;ray.far=Math.max(.01,l-s.e);const h=toca();ray.far=Infinity;s.li=!h||!!h.object.userData.vid}else R.k="";return s.li};
  R.mira=()=>{const k=[az,el,dist,TG.x,TG.y,TG.z,VRS,box.clientWidth,box.clientHeight].join();if(k===R.k)return false;R.k=k;if(!R.ini){R.ini=true;for(const c of box.querySelectorAll('.pin.lect figure canvas'))if(c._dsp&&!c._rep)SC.traverse(o=>{if(!c._rep&&o.isMesh&&o.material.map===c._dsp.t)R.disp(c,o)})}let m=false;const br=box.getBoundingClientRect();
-  for(const s of L){const v=ve(s,br);if(v===s.on)continue;s.on=v;const h=s.g.parentNode.querySelector('figure.gra');s.g.classList.toggle('sob',v);s.el._off=v||!!h&&h!==s.g;m=true}return m};return R})();
+  for(const s of L){const v=ve(s,br);if(v===s.on)continue;s.on=v;s.g.classList.toggle('sob',v);s.el._off=v||s.g.style.visibility==='hidden';m=true}return m};return R})();
 function insDraw(){if(RECU.on&&!WIN&&RECU.mira())INS.v=-1;if(HQ&&!WIN&&INS.v===VRS&&!(INS.f&&!RUN)){for(const r of INS.L)AFI.pega(r);return}INS.P=RUN&&!WIN&&INS.v>=0?INS.L:[];INS.L=[];INS.f=false;INS.n++;INS.v=WIN?-1:VRS;const br=box.getBoundingClientRect();if(WIN){if(WIN.draw)WIN.draw(br);return}
  for(const p of PINS)if(p.draw&&p.el.offsetParent){if(!p.zr){p.zr=true;for(const e of p.el.querySelectorAll('.rz'))detalle(e,p.el)}p.draw(br)}
  if(RUN)INS.f=true}
@@ -2791,7 +2803,15 @@ function detalle(el,pin){const Z=el._rz={z:1,x:0,y:0},P=new Map(),fg=el.closest(
  el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!P.size){mv=0;dn=[e.clientX,e.clientY]}abre(e)});
  addEventListener('pointerdown',e=>{if(P.size===1&&!P.has(e.pointerId)&&e.pointerType==='touch'){e.stopPropagation();e.preventDefault();abre(e)}},true);
  addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;e.stopPropagation();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>=2){const [d,x,y]=dos();if(d0>0)zp(x,y,cl(Z.z*d/d0,1,10));d0=d;ap();return}if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)mv=9;if(Z.z>1){Z.x-=(e.clientX-o[0])/el.clientWidth/Z.z;Z.y-=(e.clientY-o[1])/el.clientHeight/Z.z;ap()}},true);
- const gran=()=>{const on=!fg.classList.contains('gra');for(const f of pin.querySelectorAll('figure')){f.style.visibility=on&&f!==fg?'hidden':'';for(const q of f.querySelectorAll('.rz'))q._off=on&&f!==fg||f.classList.contains('sob')}if(on){const w=el.offsetWidth,h=el.offsetHeight,k=Math.min((box.clientWidth-26)/w,(box.clientHeight*.64)/h,3.2);fg.style.cssText+=';position:absolute;left:0;'+(pin.classList.contains('col')?'top':'bottom')+':0;z-index:4';el.style.setProperty('width',Math.round(w*k)+'px','important');el.style.setProperty('height',Math.round(h*k)+'px','important')}else{fg.style.position=fg.style.left=fg.style.top=fg.style.bottom=fg.style.zIndex='';el.style.width=el.style.height='';if(pin.classList.contains('col'))columna(true);Z.z=1;Z.x=Z.y=0}fg.classList.toggle('gra',on);ap()};
+ // El recuadro ampliado se abre junto a los demás, sin taparlos, ni a ellos ni al panel, y entero dentro de la escena: en el hueco en el que cabe más grande, el más cercano a su sitio, que se le guarda (hu). Si no hay hueco (en un móvil), se retiran los que tape
+ let hu=null,G0=null;const sitio=()=>{const B=box.getBoundingClientRect(),Q=pin.getBoundingClientRect(),[w,h,c]=G0,a=hu.getBoundingClientRect(),FG=PINS.flatMap(p=>[...p.el.querySelectorAll('figure')]).filter(f=>f!==fg),O=[...FG,mcBox].filter(f=>f.offsetParent).map(f=>f.getBoundingClientRect()),km=Math.min(.64*B.height/h,3.2),kn=Math.min(1.5,km*.9),X0=B.left+10,X1=B.right-10,Y0=B.top+50,Y1=B.bottom-10;let m=null;
+  const pr=(x0,y0,x1,y1,l)=>{const k=Math.min(km,(x1-x0)/w,(y1-y0-c)/h);if(!l&&(k<kn||O.some(r=>r.right>x0+1&&r.left<x1-1&&r.bottom>y0+1&&r.top<y1-1)))return;const W=w*k,H=h*k+c,x=cl(a.left,x0,x1-W),y=cl(a.top,y0,y1-H),s=k-.003*Math.hypot(x+W/2-a.left-a.width/2,y+H/2-a.top-a.height/2);if(!m||s>m.s)m={s,k,x,y,W,H}};
+  for(const x0 of[X0,...O.map(r=>r.right+8)])for(const y0 of[Y0,...O.map(r=>r.bottom+8)])for(const x1 of[X1,...O.map(r=>r.left-8)])for(const y1 of[Y1,...O.map(r=>r.top-8)])if(x1-x0>w&&y1-y0>h+c)pr(x0,y0,x1,y1);
+  if(!m)pr(X0,Y0,X1,Y1,true);
+  for(const f of FG){const r=f.getBoundingClientRect(),t=r.right>m.x&&r.left<m.x+m.W&&r.bottom>m.y&&r.top<m.y+m.H;f.style.visibility=t?'hidden':'';for(const q of f.querySelectorAll('.rz'))q._off=t||f.classList.contains('sob')}
+  Object.assign(fg.style,{position:'absolute',left:Math.round(m.x-Q.left)+'px',top:Math.round(m.y-Q.top)+'px',zIndex:4});el.style.setProperty('width',Math.round(w*m.k)+'px','important');el.style.setProperty('height',Math.round(h*m.k)+'px','important')};
+ const gran=()=>{const on=!fg.classList.contains('gra');if(on){G0=[el.offsetWidth,el.offsetHeight,fg.offsetHeight-el.offsetHeight];hu=document.createElement('div');hu.style.cssText='flex:none;visibility:hidden;width:'+fg.offsetWidth+'px;height:'+fg.offsetHeight+'px';fg.before(hu);fg.style.position='absolute';sitio()}else{hu.remove();hu=null;for(const f of PINS.flatMap(p=>[...p.el.querySelectorAll('figure')])){f.style.visibility='';for(const q of f.querySelectorAll('.rz'))q._off=f.classList.contains('sob')}fg.style.position=fg.style.left=fg.style.top=fg.style.zIndex='';el.style.width=el.style.height='';if(pin.classList.contains('col'))columna(true);Z.z=1;Z.x=Z.y=0}fg.classList.toggle('gra',on);ap()};
+ new ResizeObserver(()=>{if(hu)sitio()}).observe(box);
  el._ini=()=>{if(fg.classList.contains('gra'))gran();else if(Z.z>1){Z.z=1;ap()}};
  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);d0=0;if(e.type==='pointerup'&&!P.size&&mv<5){const t=e.timeStamp;if(t-t0<380){t0=0;gran()}else t0=t}};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);el.addEventListener('dblclick',e=>e.stopPropagation())}
 // Imagen ampliable: v.cx, v.cy (centro) y v.z (aumento) en las unidades de o; rueda o dos dedos amplían donde está el puntero; al arrastrar el fondo se desplaza. o.hit(m, tol, dedo): qué hay en ese punto; devuelve {move(m), cur, tap()} o nada
@@ -2839,7 +2859,7 @@ let MDAQ=null;function medirAqui(o){const e=document.createElement('div'),W={on:
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dlg').hidden)$('#dlg').hidden=true;else if(WIN)WIN.hide();else if(MDAQ)MDAQ.hide()}});
 
 /* ================= interacción ================= */
-// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques; dcl: ver «el doble clic», más abajo
+// KEYS[k]: qué se puede hacer con la pieza k. cur: puntero; grab(h, e): empieza a arrastrarla y devuelve {move(e), end()}; tap(h): un toque; mar: se coge también un poco al lado (junto, más abajo); dbl: [punto, distancia, giro, altura] de la vista de cerca; des: el doble clic deshace los dos toques; dcl: ver «el doble clic», más abajo
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),PICK=[];ray.layers.set(0);
 function pickList(){PICK.length=0;for(const b of BODIES)for(const q of b.casters)if(q.layers.mask&1)PICK.push(q);SC.traverse(q=>{if(q.isMesh&&q.userData.pick)PICK.push(q)})}
 function setRay(e){const b=cv.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);camSet();CAM.updateMatrixWorld();ray.setFromCamera(ndc,CAM)}
@@ -2849,13 +2869,16 @@ function toca(){let v=null,l=0;for(const h of ray.intersectObjects(PICK,false)){
 function pick(e){if(window.__draw===false)SC.updateMatrixWorld();setRay(e);return toca()}
 const PL=new THREE.Plane(),PQ=V3();
 const planePt=(n,p)=>{PL.setFromNormalAndCoplanarPoint(n,p);return ray.ray.intersectPlane(PL,PQ)?PQ.clone():null};
+// KEYS[k].mar: lo que se arrastra y es fino o pequeño (una varilla, un gancho, una pesa) se coge también un poco al lado, para no tener que acertarle: a 18 puntos con el ratón y a 28 con el dedo, por lo que diga mar (1, o una función, si solo vale a veces). No, si ahí mismo hay algo que ya se arrastra o si a la pieza la tapa otra. Un toque sin mover sigue siendo de lo que hay justo debajo
+function junto(e,h){const L=[];for(const q of PICK){const K=KEYS[q.userData.k],m=K&&(typeof K.mar==='function'?K.mar():K.mar);if(m)L.push([q,+m])}if(!L.length)return null;const R=e.pointerType==='touch'?28:18;let v=null;
+ for(let j=1;j<5&&!v;j++)for(let i=0;i<8&&!v;i++){const a=i*Math.PI/4,r=R*j/4,O=L.filter(q=>q[1]>=j/4).map(q=>q[0]);setRay({clientX:e.clientX+r*Math.cos(a),clientY:e.clientY+r*Math.sin(a)});v=ray.intersectObjects(O,false).find(g=>{let o=g.object;while(o&&o.visible)o=o.parent;return !o&&!(h&&g.distance>h.distance+.02)})}setRay(e);return v||null}
 let mode=null,down=null;const PTR=new Map();let pd0=0,pm0=null;
 const pdist=()=>{const p=[...PTR.values()];return Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])},pmid=()=>{const p=[...PTR.values()];return [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]};
 box.addEventListener('contextmenu',e=>e.preventDefault());
 box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);PTR.set(e.pointerId,[e.clientX,e.clientY]);
  if(PTR.size>=2){if(down&&down.d&&down.d.end)down.d.end();mode='pinch';touched=true;pd0=pdist();pm0=pmid();foco(...pm0);return}
  down={x:e.clientX,y:e.clientY,moved:false,k:null};const h=pick(e),k=h&&h.object.userData.k,left=e.button===0&&!e.shiftKey,K=k&&KEYS[k];down.k=k;down.h=h;dclToma(k,h,e);
- if(left&&K&&K.grab){const d=K.grab(h,e);if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
+ if(left){let d=K&&K.grab?K.grab(h,e):null;if(!d){const g=junto(e,h);if(g)d=KEYS[g.object.userData.k].grab(g,e)}if(d){mode='obj';down.d=d;box.classList.add('dragging');return}}
  mode=(e.button===2||e.shiftKey)?'pan':'orbit';if(mode==='pan'){const p=h?h.point:enMesa_(e.clientX,e.clientY);if(p)ancla(p)}box.classList.add('dragging')});
 box.addEventListener('pointermove',e=>{
  if(PTR.has(e.pointerId))PTR.set(e.pointerId,[e.clientX,e.clientY]);
@@ -2886,8 +2909,8 @@ const DCL=[],dclSi=(k,h)=>{const K=k&&KEYS[k];return !K||(K.dcl===undefined?!K.t
 // dclPon({k: dcl…}): para varias piezas a la vez
 const dclPon=o=>{for(const k in o)if(KEYS[k])KEYS[k].dcl=o[k]};
 box.addEventListener('dblclick',e=>{const [a,b]=DCL.splice(0);if(a&&!a[0]||b&&(!b[0]||Math.hypot(a[1]-b[1],a[2]-b[2])>30)){DSH=null;return}
- const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
-function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k];box.classList.toggle('grab',!!(K&&K.grab));box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
+ const d=DSH&&performance.now()-DSH.t<900&&Math.hypot(e.clientX-DSH.x,e.clientY-DSH.y)<9?DSH:null;DSH=null;if(d)deshaz(d);const h=d||pick(e);if(!h){if(zb)zoomTo(zb.key,zb.tg,zb.d,az,el);return}const k=d?d.k:h.object.userData.k,K=KEYS[k];if(K&&K.dbl===false)return;if(K&&K.dbl){const a=typeof K.dbl==='function'?K.dbl():K.dbl;if(!a)return;zoomTo(K.kz||k,a[0].isVector3?a[0]:V3(...a[0]),a[1],a[2],a[3]);return}const H=SCN.hole,P=h.point,fr=H&&P.y<-.004&&P.x>H[0]&&P.x<H[1]&&P.z>H[2]&&P.z<H[3];fr?zoomTo('pt',V3(P.x,Math.max(P.y,-.05),P.z),Math.max(.32,dist*.42),az,Math.max(el,.80)):zoomTo('pt',P,Math.max(.22,dist*.42))}); // lo que está dentro del fregadero se mira desde arriba: si no, la cámara quedaba metida en el canto de la mesa
+let JUN=[0,false];function hover(e){const h=pick(e),K=h&&KEYS[h.object.userData.k],t=performance.now();let g=!!(K&&K.grab);if(!K||!K.grab&&!K.tap){if(t-JUN[0]>60)JUN=[t,!!junto(e,h)];g=JUN[1]}box.classList.toggle('grab',g);box.classList.toggle('ptr',!!(K&&K.tap&&!K.grab))}
 
 /* ================= resalte de la pieza elegida ================= */
 // Al elegir algo en el panel, la pieza que se va a mover se ilumina en azul un par de segundos, aunque la tape otra. HLG[k]: sus cuerpos
@@ -2929,7 +2952,7 @@ function mcTabs(L,cur,go,lab){const row=mcRow('segs');row.setAttribute('role','g
 function mcSl(C){const l=document.createElement('div'),s=document.createElement('span'),i=document.createElement('input'),bt=(t,q)=>{const b=document.createElement('button');b.type='button';b.className='mst';b.textContent=t;let T=0;const go=()=>{const c=C();if(c)c.w(cl(c.g()+q*c.f,c.a,c.b))},off=()=>{clearTimeout(T);clearInterval(T);T=0};
   b.onclick=e=>{if(!e.detail)go()};b.addEventListener('pointerdown',e=>{if(e.button)return;go();off();T=setTimeout(()=>{T=setInterval(go,70)},420)});for(const k of['pointerup','pointerleave','pointercancel'])b.addEventListener(k,off);b.addEventListener('contextmenu',e=>e.preventDefault());return b},m=bt('−',-1),p=bt('+',1);
  l.className='msl';i.type='range';l.append(s,m,i,p);mcRow().appendChild(l);i.oninput=()=>{const c=C();if(c)c.w(+i.value)};const hl=()=>{const c=C();if(c&&c.hl&&!WIN)HL.show(c.hl)};for(const q of[i,m,p])q.addEventListener('pointerdown',hl);let was=null;
- MC.push(()=>{const c=C();l.style.visibility=c?'':'hidden';if(!c)return;if(was!==c.n){was=c.n;i.min=c.a;i.max=c.b;i.step=c.s;i.setAttribute('aria-label',c.n);m.setAttribute('aria-label','Bajar: '+c.n);p.setAttribute('aria-label','Subir: '+c.n);i.value=c.g()}const v=c.g();if(Math.abs(+i.value-v)>c.s*.51)i.value=v;const t=c.l();if(l._t!==t){l._t=t;s.innerHTML=t}});return l}
+ MC.push(()=>{const c=C();l.style.visibility=c?'':'hidden';if(!c)return;const k=c.n+' '+c.a+' '+c.b;if(was!==k){was=k;i.min=c.a;i.max=c.b;i.step=c.s;i.setAttribute('aria-label',c.n);m.setAttribute('aria-label','Bajar: '+c.n);p.setAttribute('aria-label','Subir: '+c.n);i.value=c.g()}const v=c.g();if(Math.abs(+i.value-v)>c.s*.51)i.value=v;const t=c.l();if(l._t!==t){l._t=t;s.innerHTML=t}});return l}
 // fila de botones: [{h(): contenido, on(): acción, go: principal, act(): pulsado, off(): apagado}]
 function mcActs(L){const row=mcRow('acts');for(const o of L){const b=document.createElement('button'),d=document.createElement('div');b.type='button';b.className='mmbtn'+(o.go?' go':'');d.className='msel';d.appendChild(b);row.appendChild(d);b.onclick=o.on;MC.push(()=>{const t=o.h();if(b._t!==t){b._t=t;b.innerHTML=t}if(o.act){const a=!!o.act();if(b._a!==a){b._a=a;b.classList.toggle('act',a)}}if(o.off){const f=!!o.off();if(b.disabled!==f)b.disabled=f}});o.el=b}return row}
 $('#gbtn').onclick=()=>{if(PM()){document.documentElement.style.setProperty('--gtop',$('header').getBoundingClientRect().bottom+'px');document.body.classList.toggle('guide');return}const h=document.body.classList.toggle('noside');$('#gbtn').innerHTML='<span>'+(h?'Mostrar':'Ocultar')+' </span>guía'};
@@ -2942,16 +2965,16 @@ let AUGON=false;function setAug(on){AUGON=!!on;const b=$('#augBtn');if(b){b.clas
 if($('#augBtn'))$('#augBtn').onclick=()=>setAug(!AUGON);
 try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
 /* ================= estado y física ================= */
-// La posición de la flecha va en divisiones de la escala, positiva a la derecha. x'' = −ω0²x − γx', con el periodo propio T0 y el ritmo de amortiguamiento γ de cada tensión del freno que da el código, los mismos que en la simulación con código
-const TAU=2*Math.PI,W0=TAU/HP.T0,VB=[0,4,6,8,2,10,12,15],PSE=[1,1,2,3,0,4,5,6],GAM={0:HP.g0,4:HP.g4,6:HP.g6,8:HP.g8},IFR={0:0,4:HP.i4,6:HP.i6,8:HP.i8},FMX=16,TOP=18.75,PH0=Math.acos(HP.z0/HP.td),VEL=[.25,1,4];
+// La posición de la flecha va en divisiones de la escala, positiva a la derecha. x'' = −ω0²(x − xe) − γx', con xe la posición de equilibrio, que se lleva a cero girando a mano el disco del motor (PH0, el giro con el que lo es: xe = z0 − td·cos(ph)), el periodo propio T0 y el ritmo de amortiguamiento γ de cada tensión del freno que da el código, los mismos que en la simulación con código
+const TAU=2*Math.PI,W0=TAU/HP.T0,VB=[0,4,6,8,2,10,12,15],PSE=[1,1,2,3,0,4,5,6],GAM={0:HP.g0,4:HP.g4,6:HP.g6,8:HP.g8},IFR={0:0,4:HP.i4,6:HP.i6,8:HP.i8},FMX=16,TOP=18.75,PH0=Math.acos(HP.z0/HP.td),VEL=[.25,1,4],ZI=1.25,norA=a=>{a%=TAU;return a>Math.PI?a-TAU:a<-Math.PI?a+TAU:a};
 // las otras tensiones del selector (2, 10, 12 y 15 V) no son de la práctica, pero también se pueden enchufar: la corriente, proporcional a la tensión, y el freno, al cuadrado de la corriente, como en las tres del código
 {const a=(4*HP.i4+6*HP.i6+8*HP.i8)/116,Q=[[HP.i4,HP.g4],[HP.i6,HP.g6],[HP.i8,HP.g8]],k=Q.reduce((t,[i,g])=>t+(g-HP.g0)*i*i,0)/Q.reduce((t,[i])=>t+i**4,0);for(const v of[2,10,12,15]){IFR[v]=a*v;GAM[v]=HP.g0+k*IFR[v]**2}}
 const LAB={c:COD.c||''},SESV=2;
-// p: parte (0, A; 1, B); v: tensión del freno (0: el puente, fuera; 1, 2, 3: 4, 6 y 8 V; de 4 a 7: 2, 10, 12 y 15 V); PSE: en qué hembrilla del selector queda el puente con cada una; f: divisiones que se desvía la rueda; r: velocidad de la imagen; x: parar en los máximos. Lo que aquí no se conecta también se puede tocar: u, i, los mandos de la continua de la fuente; o, su interruptor; g, h, los mandos del motor
-const initState=()=>({p:0,v:0,f:15,r:1,x:0,u:0,i:0,o:1,g:2.6,h:5});let S=initState();
-// e: 0, la rueda sujeta con la mano; 1, suelta; 2, la mano la lleva a D.to. f, w: posición y velocidad de la rueda; V: tensión del freno; ia, iw: aguja del amperímetro; ct, con: cronómetro y si corre; pa: imagen parada; pi, pq, pu: el puente del selector: posición, sacado (0 a 1) y dejado en la mesa (0 a 1)
-const D={e:0,f:0,w:0,T:0,to:0,f0:0,Tr:1,V:0,ia:0,iw:0,ct:0,con:false,pa:false,pi:1,pq:1,pu:1,q:[],qt:0,q0:0};
-const sig=()=>{mcSync();invalidate()};
+// p: parte (0, A; 1, B); v: tensión del freno (0: el puente, fuera; 1, 2, 3: 4, 6 y 8 V; de 4 a 7: 2, 10, 12 y 15 V); PSE: en qué hembrilla del selector queda el puente con cada una; f: divisiones que se desvía la rueda; r: velocidad de la imagen; x: parar en los máximos. Lo que aquí no se conecta también se puede tocar: u, i, los mandos de la continua de la fuente; o, su interruptor; g, h, los mandos del motor. z: lo que está girado el disco del motor, desde el sitio en que la flecha marca cero (rad): ZI, al abrir
+const initState=()=>({p:0,v:0,f:15,r:1,x:0,u:0,i:0,o:1,g:2.6,h:5,z:ZI});let S=initState();
+// e: 0, la rueda sujeta con la mano; 1, suelta; 2, la mano la lleva a D.to. f, w: posición y velocidad de la rueda; V: tensión del freno; ia, iw: aguja del amperímetro; ct, con: cronómetro y si corre; pa: imagen parada; pi, pq, pu: el puente del selector: posición, sacado (0 a 1) y dejado en la mesa (0 a 1); aj: se está ajustando el cero, con la rueda en reposo
+const D={aj:0,e:0,f:0,w:0,T:0,to:0,f0:0,Tr:1,V:0,ia:0,iw:0,ct:0,con:false,pa:false,pi:1,pq:1,pu:1,q:[],qt:0,q0:0};
+const sig=()=>{mcSync();invalidate()},xeq=()=>HP.z0-HP.td*Math.cos(PH0+S.z);
 // el puente, al entrar y salir de sus hembrillas
 // los toques, blandos y sin agudos: una clavija que entra o sale, una tecla y el interruptor de la fuente
 // Los toques de esta práctica, de dominio público (CC0). Lo escribe common/fai_mue.py; no se toca a mano
@@ -2959,10 +2982,13 @@ Object.assign(MUEM,{"boton":"AAAAAAAAAAAAAP//AAAAAQECAgMDAgH//fz7/P4BBQkNERQWGBo
 const clavija=(d,k,en=1)=>SNM.toma(en?'entra':'sale',.14*k,{en:d});SNM.tecla=(k=1)=>SNM.toma('boton',.068*k);
 // soltar la rueda desde donde la tiene la mano: arranca el cronómetro
 function suelta(){D.e=1;D.w=0;D.ct=0;D.con=true;CR.libre();sig()}
-function lleva(to,s){D.e=2;D.T=0;D.f0=D.f;D.w=0;D.to=to;D.sal=s;D.pa=false;D.Tr=.22+.035*Math.abs(D.f-to);sig()}
-function soltar(){SNM.abre();if(D.e===0&&!D.pa&&Math.abs(D.f-S.f)<.01){suelta();return}lleva(S.f,true)}
+function lleva(to,s){D.e=2;D.T=0;D.f0=D.f;D.w=0;D.to=to;D.sal=s;if(s)D.aj=0;D.pa=false;D.Tr=.22+.035*Math.abs(D.f-to);sig()}
+function soltar(){SNM.abre();if(D.e===0&&!D.aj&&!D.pa&&Math.abs(D.f-S.f)<.01){suelta();return}lleva(S.f,true)}
 function seguir(){SNM.abre();D.pa=false;sig()}
-function setF(v){v=cl(v,-FMX,FMX);S.f=v;D.e=0;D.w=0;D.f=v;D.pa=false;D.ct=0;D.con=false;sig()}
+function setF(v){v=cl(v,-FMX,FMX);S.f=v;D.aj=0;D.e=0;D.w=0;D.f=v;D.pa=false;D.ct=0;D.con=false;sig()}
+// el cero: la mano deja la rueda en reposo y el disco del motor se gira hasta que la flecha marca cero. Al soltar la rueda, o con el mismo botón, se acaba
+function ajusta(v=!D.aj){SNM.abre();D.aj=v?1:0;if(v){D.con=false;D.ct=0;CR.libre();lleva(xeq(),false)}sig()}
+function setZ(v){S.z=norA(v);const x=xeq();if(D.e===2)D.to=x;else{D.e=0;D.w=0;D.f=x}sig()}
 // el cronómetro, con sus tres pulsadores vivos; se pone en marcha y se para también al tocarlo, con la barra espaciadora y con los botones del panel
 const CR=cronoF(CRO,{t:()=>D.ct,run:()=>D.con,marcha(){D.con=!D.con},cero(){D.ct=0}}),crono=()=>CR.toca(0),acero=()=>CR.cero();
 // los mandos y el interruptor de la fuente, y los mandos del motor
@@ -2980,7 +3006,7 @@ function puente(dt){let mv=false;while(D.q.length&&dt>=0){const [k,to,T]=D.q[0];
 /* ----- una parte de la práctica ----- */
 function setPart(i){if(i===S.p)return;SNM.abre();S.p=i;S.o=1;const v=i?1:0;if(S.v!==v){S.v=v;plan()}D.pa=false;D.ct=0;D.con=false;CR.libre();lleva(S.f,true);sig()}
 // un paso de la rueda, con la solución exacta; G, γ/2
-function rot1(h,G,w2){const wd=Math.sqrt(w2-G*G),c=Math.cos(wd*h),s=Math.sin(wd*h)/wd,g=Math.exp(-G*h),x=D.f,v=D.w;D.f=g*(x*c+(v+G*x)*s);D.w=g*(v*c-(G*v+w2*x)*s)}
+function rot1(h,x0,G,w2){const wd=Math.sqrt(w2-G*G),c=Math.cos(wd*h),s=Math.sin(wd*h)/wd,g=Math.exp(-G*h),x=D.f-x0,v=D.w;D.f=x0+g*(x*c+(v+G*x)*s);D.w=g*(v*c-(G*v+w2*x)*s)}
 function paso(dt){if(dt<=0)return true;let mv=puente(dt);if(CR.paso(dt))mv=true;
  // aguja del amperímetro: se pasa un poco y se asienta
  {const I=IFR[D.V],n=Math.ceil(dt/.01),h=dt/n;for(let i=0;i<n;i++){D.iw+=h*(95*(I-D.ia)-11.5*D.iw);D.ia+=h*D.iw}if(Math.abs(I-D.ia)>2e-4||Math.abs(D.iw)>1e-3)mv=true;else{D.ia=I;D.iw=0}}
@@ -2988,18 +3014,18 @@ function paso(dt){if(dt<=0)return true;let mv=puente(dt);if(CR.paso(dt))mv=true;
  const ds=dt*VEL[S.r];
  if(D.con){D.ct+=ds;if(D.ct>=5999.99)D.ct=5999.99;mv=true}
  if(D.e===2){D.T+=dt;const u=Math.min(1,D.T/D.Tr);D.f=D.f0+(D.to-D.f0)*ease(u);mv=true;if(u>=1&&(!D.sal||D.T>D.Tr+.16)){D.f=D.to;D.e=0;D.T=0;if(D.sal)suelta();else sig()}}
- if(D.e===1){const n=Math.max(1,Math.ceil(ds/.004)),h=ds/n,G=GAM[D.V]/2,w2=W0*W0;for(let i=0;i<n;i++){const f=D.f,w=D.w;rot1(h,G,w2);
+ if(D.e===1){const n=Math.max(1,Math.ceil(ds/.004)),h=ds/n,G=GAM[D.V]/2,w2=W0*W0,xe=xeq();for(let i=0;i<n;i++){const f=D.f,w=D.w;rot1(h,xe,G,w2);
    // al cambiar de sentido: con «Parar en los máximos», la imagen se detiene en los de la derecha
    if(w*D.w<0){const u=w/(w-D.w);if(S.x&&S.p===1&&w>0&&D.f>.045){D.f=f+w*u*h*.5;D.w=0;if(D.con)D.ct-=(n-i-u)*h;D.pa=true;break}}}
-  if(Math.abs(D.f)<.012&&Math.abs(D.w)<.05){D.f=0;D.w=0}else mv=true}
+  if(Math.abs(D.f-xe)<.012&&Math.abs(D.w)<.05){D.f=xe;D.w=0}else mv=true}
  if(D.pa)mcSync();wSync();return mv}
 /* ================= todo en su sitio ================= */
-// el disco del motor, la biela y el balancín no se mueven: se colocan una vez
-{DIC.rotation.z=PH0;LEV.rotation.z=0;const P=MO.x+EX*Math.cos(PH0),Q=MO.y+EX*Math.sin(PH0);BIE.position.set(0,mm(-BR),BZ);BIE.rotation.z=Math.atan2(Q+BR,P)}
-function wSync(){const f=D.f*DV;ROT.rotation.z=-f;MUE.set(f,0);MAN[0].set(S.h);MAN[1].set(S.g);FUE.set(S.u,S.i);FUE.int(S.o);FUE.puente(D.pi,D.pq,PQM,D.pu,TALL?.12:.05);AMP.set(D.ia);CHR.set(CR.txt);if(AUGON)augStep()}
-function applyState(){D.q=[];CR.libre();D.V=S.o?VB[S.v]:0;D.pi=PSE[S.v];D.pq=D.pu=S.v?0:1;D.ia=IFR[D.V];D.iw=0;D.pa=false;D.ct=0;D.con=true;D.e=1;D.T=0;D.f=S.f;D.w=0;wSync();invalidate()}
+function wSync(){const f=D.f*DV,a=xeq()*DV,ph=PH0+S.z;ROT.rotation.z=-f;LEV.rotation.z=-a;MUE.set(f,a);DIC.rotation.z=ph;
+ {const X=-BR*Math.sin(a),Y=-BR*Math.cos(a),P=MO.x+EX*Math.cos(ph),Q=MO.y+EX*Math.sin(ph);BIE.position.set(mm(X),mm(Y),BZ);BIE.rotation.z=Math.atan2(Q-Y,P-X)}
+ MAN[0].set(S.h);MAN[1].set(S.g);FUE.set(S.u,S.i);FUE.int(S.o);FUE.puente(D.pi,D.pq,PQM,D.pu,TALL?.12:.05);AMP.set(D.ia);CHR.set(CR.txt);if(AUGON)augStep()}
+function applyState(){D.q=[];D.aj=0;CR.libre();D.V=S.o?VB[S.v]:0;D.pi=PSE[S.v];D.pq=D.pu=S.v?0:1;D.ia=IFR[D.V];D.iw=0;D.pa=false;D.ct=0;D.con=true;D.e=1;D.T=0;D.f=S.f;D.w=0;wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
-function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const p=Math.round(f('p',0,1,0));S={p,v:Math.round(f('v',0,7,p)),f:f('f',-FMX,FMX,15),r:Math.round(f('r',0,2,1)),x:Math.round(f('x',0,1,0)),u:f('u',0,18,0),i:f('i',0,5,0),o:Math.round(f('o',0,1,1)),g:f('g',0,10,2.6),h:f('h',0,10,5)}}
+function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const p=Math.round(f('p',0,1,0));S={p,v:Math.round(f('v',0,7,p)),f:f('f',-FMX,FMX,15),r:Math.round(f('r',0,2,1)),x:Math.round(f('x',0,1,0)),u:f('u',0,18,0),i:f('i',0,5,0),o:Math.round(f('o',0,1,1)),g:f('g',0,10,2.6),h:f('h',0,10,5),z:f('z',-Math.PI,Math.PI,ZI)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.08,.40],T:[0,.50],P:[-.02,.50]};
@@ -3018,25 +3044,27 @@ function tiende(){SC.updateMatrixWorld(true);const r=.0019,F=FUE.g.matrixWorld,E
  U(CAB.bb,mul(A,AMP.s.a),fa,[[ax-.020,az-.1040,.016],[ax+.022,az-.1200],[ax+.0800,az-.1240],[rx-.0450,(fz+rz)/2+.0250,.0070],[rx+.0040,(fz+rz)/2-.0085,.0070],[rx+.0440,zb-.0060],[xi+.002,zb-.0170],[xi+.030,zb-.0150],...za],{ga:3.05,gb:-.20});
  U(CAB.ab,mul(A,AMP.s.c),mul(R,REC.s.me),[[ax+.0690,az-.0520],[ax+.0830,az-.0100],[ax+.0880,rz+.0520]],{ga:2.35,gb:-.95,s:.012});
  PQM.copy(MX(.018,.0065,.031,0,.35)).multiply(MX(0,0,0,0,0,Math.PI/2));
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),z0=SCN.tbl.z0,q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],...colaR(x)],{s:.013})}
 // En vertical, los del freno son los de Mecánica (cablea). La alterna y la red van aquí: el cable de la hembrilla de abajo, por dentro, al borne de atrás del rectificador; el de la de arriba, por fuera, al de delante. Así no se cruzan ni pasan por encima de la caja
 function tiendeT(){const r=.0019,F=FUE.g.matrixWorld,R=REC.g.matrixWorld,z0=TBL.z0,fx=FUE.g.position.x,fz=FUE.g.position.z,rx=REC.g.position.x,rz=REC.g.position.z,zm=(fz+rz)/2,U=(c,a,b,L,o)=>c.pon(a,b,L.map(([x,z,y])=>[x,y??r,z]),o);
  U(CAB.a1,mul(F,FUE.mt('a2')),mul(R,REC.s.a1),[[fx+.0580,fz+.0640,.0090],[fx+.0660,fz+.1040],[fx+.0800,zm-.0800],[rx+.0340,zm],[rx+.0390,zm+.0850],[rx+.0450,rz-.1080,.0110]],{ga:.10,gb:-1.62});
  U(CAB.a2,mul(F,FUE.mt('a1')),mul(R,REC.s.a2),[[fx+.0960,fz+.0560,.0090],[fx+.1030,fz+.1000],[fx+.1080,zm-.0800],[rx+.0600,zm],[rx+.0640,zm+.0800],[rx+.0715,rz-.0560],[rx+.0750,rz-.0100,.0110]],{ga:1.15,gb:-2.85});
- const m=mul(F,FUE.B.RED),e=p=>enM(m,p),q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],[x,.0010,z0-.0020],[x,-.0150,z0-.0115],[x,-.0700,z0-.0130],[x,-.3000,z0-.0135],[x,-.6480,z0-.0135]],{s:.013})}
+ const m=mul(F,FUE.B.RED),e=p=>enM(m,p),q=e([0,0,0]),x=q[0]-.030;CRE.pon([e([0,0,.038]),e([0,-.001,.050]),[q[0]-.004,.030,e([0,0,.066])[2]],...colaR(x)],{s:.013})}
 function layout(){const p=(g,x,z,r=0)=>{g.position.set(x,0,z);g.rotation.y=r};if(TALL){p(PEN,-.098,-.045);p(FUE.g,.192,Math.max(-.325,TBL.z0+.275));p(REC.g,.242,.182,-Math.PI/2);p(AMP.g,.092,.210);p(CRG,-.165,.202,-.12)}else{p(PEN,.095,0);p(FUE.g,-.262,-.205);p(REC.g,-.156,.118);p(AMP.g,-.310,.128);p(CRG,.300,.172,-.16);tiende();wSync();return}cablea();tiendeT();wSync()}
 const W3=(x,y,z=0)=>V3(PEN.position.x+mm(x),YA+mm(y),PEN.position.z+mm(z)),ZN=V3(0,0,1);
 // hembrilla del selector que hay en un punto de la fuente (−1, ninguna)
 const henS=h=>{const p=h.point.clone().applyMatrix4(mul(FUE.g.matrixWorld,FUE.F).invert()),x=(p.x*1000+105)-FU.c[0],y=(p.y*1000-11.2)-FU.c[1],r=Math.hypot(x,y);if(p.z<-.004||r<12||r>31)return -1;const i=Math.round((Math.atan2(x,y)/DEG+135)/45);return i>=0&&i<7?i:-1};
 const KEYS={rue:{grab(h){const p=planePt(ZN,h.point),o=W3(0,0);if(!p||Math.hypot(p.x-o.x,p.y-o.y)<.018)return null;const an=q=>Math.atan2(q.x-o.x,q.y-o.y);let a=an(p),f=D.f,on=false;
-  return {move(){const q=planePt(ZN,h.point);if(!q)return;if(!on){if(!down||!down.moved)return;on=true;a=an(q);f=D.f;D.e=0;D.w=0;D.pa=false;D.ct=0;D.con=false}const b=an(q),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f=cl(f+d/DV,-FMX,FMX);D.f=f;D.w=0;S.f=Math.round(f*10)/10;sig()},end(){if(!on)return;if(Math.abs(D.f)>.4){D.f=S.f;suelta()}else{D.f=0;sig()}}}},dbl:()=>[W3(0,60),.42,.02,.16]},
+  return {move(){const q=planePt(ZN,h.point);if(!q)return;if(!on){if(!down||!down.moved)return;on=true;a=an(q);f=D.f;D.aj=0;D.e=0;D.w=0;D.pa=false;D.ct=0;D.con=false}const b=an(q),d=Math.atan2(Math.sin(b-a),Math.cos(b-a));a=b;f=cl(f+d/DV,-FMX,FMX);D.f=f;D.w=0;S.f=Math.round(f*10)/10;sig()},end(){if(!on)return;if(Math.abs(D.f)>.4){D.f=S.f;suelta()}else{D.f=0;sig()}}}},dbl:()=>[W3(0,60),.42,.02,.16]},
  aro:{dbl:()=>{const f=D.f*DV;return [W3(105*Math.sin(f),105*Math.cos(f)),.26,0,.06]}},sop:{dbl:()=>[W3(0,-70,15),.36,.30,.20]},mot:{dbl(){const h=ray.intersectObjects(PB.casters,false)[0],x=h&&(h.point.x-PEN.position.x)*1000;return h&&x<150?[h.point.clone(),.40,.05,.35]:[W3(240,-98,10),.36,.30,.50]}},mue:{dbl:()=>[W3(0,10,10),.26,.22,.18]},
+ // el disco del motor se gira a mano para ajustar el cero
+ dic:{grab(h){const p=planePt(ZN,h.point),o=W3(MO.x,MO.y);if(!p||Math.hypot(p.x-o.x,p.y-o.y)<.006)return null;const an=q=>Math.atan2(q.y-o.y,q.x-o.x);let a=an(p);return {move(){const q=planePt(ZN,h.point);if(!q||!down||!down.moved)return;if(!D.aj)ajusta(1);const b=an(q);setZ(S.z+Math.atan2(Math.sin(b-a),Math.cos(b-a)));a=b}}},dbl:()=>[W3(240,-98,10),.36,.30,.50]},
  fsw:{tap(){enciende()},des:1,dbl:()=>[FUE.g.position.clone().add(V3(-.05,.10,-.235)),.34,Math.PI-.15,.20]},
  fue:{des:1,tap(h){const i=henS(h);if(i>=0)setV([4,1,2,3,5,6,7][i])},dbl:()=>[FUE.g.position.clone().add(V3(0,.115,0)),.50,.02,.18]},
  pue:{des:1,tap(){setV(S.v?0:1)},dbl:()=>D.pu>.5?[V3(0,0,0).setFromMatrixPosition(FUE.PR.matrixWorld),.20,.05,.55]:[FUE.g.position.clone().add(V3(.054,.13,0)),.26,.02,.14]},rec:{dbl:()=>[REC.g.position.clone().add(V3(0,.04,0)),.30,.05,.80]},amp:{dbl:()=>[AMP.g.position.clone().add(V3(0,.05,-.02)),.30,.02,.95]},chr:{des:1,tap:crono,dbl:()=>[CRG.position.clone().add(V3(0,.01,0)),.24,0,1.0]}};
-tag(PB,'mot');tag(AB,'aro');tag(SB,'sop');tag(RB,'rue');tag(LB,'sop');tag(MUE.B,'mue');tag(DCB,'mot');tag(BIB,'mot');tag(FUE.B,'fue');tag(FUE.SWB,'fsw');tag(FUE.PB,'pue');tag(REC.B,'rec');tag(AMP.B,'amp');tag(AMP.N,'amp');
+tag(PB,'mot');tag(AB,'aro');tag(SB,'sop');tag(RB,'rue');tag(LB,'sop');tag(MUE.B,'mue');tag(DCB,'dic');tag(BIB,'mot');tag(FUE.B,'fue');tag(FUE.SWB,'fsw');tag(FUE.PB,'pue');tag(REC.B,'rec');tag(AMP.B,'amp');tag(AMP.N,'amp');
 CR.teclas();
-const HLG={rue:[RB]};
+const HLG={dic:[DCB],rue:[RB]};
 // mandos del motor: se giran arrastrando alrededor o tocando su escala; la rueda del ratón solo acerca la vista
 [['h',0],['g',1]].forEach(([s,i])=>{const K=MAN[i],k='m'+s,n=()=>V3(Math.sin(RAM),Math.cos(RAM),0),I=new THREE.Matrix4(),an=p=>{I.copy(K.g0.matrixWorld).invert();const q=p.clone().applyMatrix4(I);return [Math.atan2(q.x,q.y)/DEG,Math.hypot(q.x,q.y)]},va=a=>cl((a+135)/27,0,10),di=new THREE.Mesh(new THREE.CircleGeometry(.0162,36),new THREE.MeshBasicMaterial({visible:false}));di.position.z=.0030;di.userData={k,pick:true,noFit:true,noFis:true};K.g0.add(di);tag(K.B,k);
  KEYS[k]={grab(h){const p=planePt(n(),h.point);if(!p)return null;let a=an(p)[0],u=-135+27*S[s];return {move(){const q=planePt(n(),h.point);if(!q)return;const b=an(q)[0],d=((b-a)%360+540)%360-180;a=b;u=cl(u+d,-135,135);setG(s,va(u))}}},tap(h){const [a,r]=an(h.point);if(r>.0110&&Math.abs(a)<147)setG(s,Math.round(va(cl(a,-135,135))*10)/10)},dbl:()=>[W3(288,-78,-11),.26,.55,.70]}});
@@ -3062,7 +3090,7 @@ const tubF=(c,n,k,I0)=>{const nv=(n+1)*(k+1),P=new Float32Array(3*nv),M=new Floa
 const PTA=[[2.2,-.075],[2.75,-.055],[2.82,-.01],[2.70,.05],[1.45,.52],[.42,.93],[.001,1]],curva=(c,R,r)=>{const N=30,T=tubF(c,N+PTA.length,16);return Object.assign((a,l)=>{const s=Math.abs(l)*R;T.m.visible=s>.0025;if(!T.m.visible)return;const h=Math.min(.0145,s*.62),z=h/.0145,q=Math.sign(l),L=s-h,e=i=>i<=N?L*i/N:L+h*PTA[i-N-1][1],w=i=>i<=N?r*(.55+.45*z)*Math.min(1,.55+i/3):r*z*PTA[i-N-1][0];
  T.pon(i=>{const f=a+q*e(i)/R;return [R*Math.sin(f),R*Math.cos(f),q>0?-f:Math.PI-f]},w,i=>e(i)/s,e)},{m:T.m})};
 const F_M=curva('#27a567',.0845,.0017),F_W=curva('#7a5be0',.0640,.0017),F_B=curva('#f2a01e',.1010,.0017),NR=7,F_E=(()=>{const n=3,k=8,I=[];for(let d=0;d<2*NR;d++)for(let i=0;i<n;i++)for(let j=0;j<k;j++){const a=(d*(n+1)+i)*(k+1)+j,b=a+k+1;I.push(a,a+1,b,b,a+1,b+1)}return tubF('#ffc531',2*NR*(n+1)-1,k,I)})();let FAS=0,FTL=0;
-function augStep(){const f=D.f*DV,w=D.e===1?D.w:0,G=(GAM[D.V]-GAM[0])/2;F_M(f,-D.f*.052);F_W(f+(w>=0?.02:-.02),w*.0165);F_B(Math.PI,-G*2*w*.022);
+function augStep(){const f=D.f*DV,w=D.e===1?D.w:0,G=(GAM[D.V]-GAM[0])/2;F_M(f,-(D.f-xeq())*.052);F_W(f+(w>=0?.02:-.02),w*.0165);F_B(Math.PI,-G*2*w*.022);
  // remolinos: van tanto más deprisa cuanto mayores son la velocidad y la corriente del freno
  const v=w*D.V/8,now=performance.now(),dt=Math.min(.05,(now-FTL)/1000);FTL=now;if(!D.pa&&!window.__frz)FAS=(FAS+v*.020*dt*60/60*VEL[S.r]*2.4)%1;const o=Math.min(1,Math.abs(v)/6);F_E.m.visible=o>.02;F_E.m.userData.u.a.value=o;
  if(F_E.m.visible)F_E.pon(i=>{const d=Math.floor(i/4),L=d<NR?-1:1,t=TAU*((d%NR)/NR+L*FAS+(i%4)/3*.62/NR),x=L*.0118+.0088*Math.cos(t),y=-.0845+.0088*Math.sin(t)*1.05;return [x,y,Math.atan2(Math.cos(t)*1.05,-Math.sin(t))]},()=>.00075)}
@@ -3073,8 +3101,8 @@ const IS='<svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true"><pa
 $('header h1').innerHTML='Péndulo de Pohl<span class="lgt">: oscilaciones amortiguadas</span>';
 partes([['A','periodo propio'],['B','con freno']],()=>S.p,setPart);
 {const row=mcTabs([[0,'0 V'],[1,'4 V'],[2,'6 V'],[3,'8 V']],()=>S.v,setV,'Tensión del freno'),l=document.createElement('span');l.className='lab';l.textContent='Freno';row.prepend(l)}
-mcSl(()=>({l:()=>'Desviación',n:'Desviación de la rueda, en divisiones',a:-FMX,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF,hl:'rue'}));
-{const r=mcRow('pmx'),b=document.createElement('button');b.type='button';b.className='mmbtn';b.textContent='Parar en los máximos';b.onclick=setX;r.appendChild(b);MC.push(()=>{b.disabled=S.p!==1;const a=!!S.x&&S.p===1;b.classList.toggle('act',a);b.setAttribute('aria-pressed',a)})}
+mcSl(()=>D.aj?{l:()=>'Disco',n:'Giro del disco del motor',a:-180,b:180,s:1,f:1,g:()=>Math.round(S.z/DEG),w:v=>setZ(v*DEG),hl:'dic'}:{l:()=>'Desviación',n:'Desviación de la rueda, en divisiones',a:-FMX,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF,hl:'rue'});
+{const r=mcRow('pmx'),bo=(x,f)=>{const b=document.createElement('button');b.type='button';b.className='mmbtn';b.textContent=x;b.onclick=f;r.appendChild(b);return b},c=bo('Ajustar el cero',()=>ajusta()),b=bo('Parar en los máximos',setX);MC.push(()=>{c.classList.toggle('act',!!D.aj);c.setAttribute('aria-pressed',!!D.aj);b.disabled=S.p!==1;const a=!!S.x&&S.p===1;b.classList.toggle('act',a);b.setAttribute('aria-pressed',a)})}
 {const row=mcTabs([[0,'×¼'],[1,'×1'],[2,'×4']],()=>S.r,setR,'Velocidad de la imagen'),l=document.createElement('span');l.className='lab';l.textContent='Velocidad';row.prepend(l)}
 mcActs([{go:true,h:()=>D.pa?IG+'<span>Continuar</span>':IS+'<span>Soltar</span>',on:()=>D.pa?seguir():soltar()},{h:()=>IC+(D.con?'<span>Paro</span>':'<span>Marcha</span>'),on:crono},{h:()=>'<span>A cero</span>',on:acero}]);
 addEventListener('keydown',e=>{if(e.code!=='Space'||e.target.closest('input[type=text],input:not([type]),select,textarea,.gate')||WIN)return;e.preventDefault();if(e.target.blur)e.target.blur();if(!e.repeat)crono()});
@@ -3091,13 +3119,18 @@ SNM.vol=1.8;SNM.ini();
 mesaLisa();revela();reflejoLigero();alcance();MQ.haya.color.copy(lin('#d6b48b'));RECU.on=true;
 // con doble clic, cualquier pieza solo se acerca: lo que haya hecho al tocarla se deshace
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
-const API={TEC,setU,setI,setG,enciende,CR,tiende,AB,SB,LUZ,D,HP,W0,GAM,IFR,S:()=>S,setF,setV,setPart,soltar,seguir,crono,acero,setR,setX,wSync,SNM,applyState,ROT,LEV,MUE,DIC,BIE,FUE,REC,AMP,CRO,MAN,CAB,PB,PEN,EJ,CRE,cablea,FNDC:FND};
+const API={TEC,setU,setI,setG,enciende,CR,tiende,AB,SB,LUZ,D,HP,W0,GAM,IFR,S:()=>S,setF,setZ,ajusta,xeq,setV,setPart,soltar,seguir,crono,acero,setR,setX,wSync,SNM,applyState,ROT,LEV,MUE,DIC,BIE,FUE,REC,AMP,CRO,MAN,CAB,PB,PEN,EJ,CRE,cablea,FNDC:FND};
+LNG.mas({'Péndulo de Pohl: oscilaciones amortiguadas':'Pohl’s pendulum: damped oscillations','Péndulo de Pohl':'Pohl’s pendulum',': oscilaciones amortiguadas':': damped oscillations','Parte':'Part',': periodo propio':': natural period',': con freno':': with the brake','Parte A':'Part A','Parte B':'Part B','Freno':'Brake','Tensión del freno':'Voltage of the brake','Desviación':'Deflection','Desviación de la rueda, en divisiones':'Deflection of the wheel, in divisions','Parar en los máximos':'Stop at the maxima','Ajustar el cero':'Set the zero','Disco':'Disc','Giro del disco del motor':'Rotation of the disc of the motor','Velocidad de la imagen':'Speed of the image','Flecha':'Pointer','La punta de la flecha blanca, sobre la escala del aro':'The tip of the white pointer, on the scale of the ring','La flecha blanca sobre la escala y el cronómetro, de cerca':'The white pointer on the scale and the stopwatch, close up','Montaje en 3D: un péndulo de torsión con una rueda de cobre que oscila dentro de un aro negro con escala, unida a un muelle espiral; abajo, un freno magnético entre cuyos polos pasa el borde de la rueda; a la izquierda, la fuente de alimentación, el rectificador y el amperímetro que alimentan el freno, y delante, el cronómetro. El motor, a la derecha, no se usa':'3D setup: a torsion pendulum with a copper wheel that oscillates inside a black ring with a scale, attached to a spiral spring; below, a magnetic brake with the rim of the wheel passing between its poles; on the left, the power supply, the rectifier and the ammeter that feed the brake, and in front, the stopwatch. The motor, on the right, is not used'});LNG.ini();
+// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
+dclPon({chr:1,fue:h=>henS(h)<0});
 /*dib-ini*/{
 /* ================= los dibujos de la guía que se mueven ================= */
 // Lo común a todos, en todos los bloques: se mueven solo mientras se ven, también en los ordenadores que llevan quitadas las animaciones de Windows.
 // El profesor, 29 dic 2026: «lo de que se mueve continuamente puede despistar la lectura […] al cabo de 2 iteraciones o así, páralo». Y después: «yo solo haría la reproducción un par de veces y luego […] una viñeta final parada, que sería la que pondríamos de esquema estático, y […] una flechita de play […] muy sutil». Cada dibujo da dos vueltas y se queda quieto al final del último caso; esa imagen tiene que valer de esquema. Lo que se entiende con un esquema no se mueve: no lleva DIBG
-// DIBG(clase, hace): por cada figura de esa clase que haya en la guía, hace(s, P) devuelve lo suyo: T, lo que dura cada caso, en segundos; pinta(k, q, dt), que dibuja el caso k cuando lleva q segundos; e ini, [caso, tiempo] con el que empieza. En .fra, dentro de la figura, van las frases, una por caso, una encima de otra. P.caso(k) salta a un caso; P.e(c) y P.l(c), el primero o todos los trozos de la clase c.
+// DIBG(clase, hace): por cada figura de esa clase que haya en la guía, hace(s, P) devuelve lo suyo: T, lo que dura cada caso, en segundos; pinta(k, q, dt), que dibuja el caso k cuando lleva q segundos; e ini, [caso, tiempo] con el que empieza. En .fra, dentro de la figura, van las frases, una por caso, una encima de otra. P.caso(k) salta a un caso; P.va(k) sigue desde ese caso, hasta el final de la vuelta; P.n, 1 en la última vuelta; P.e(c) y P.l(c), el primero o todos los trozos de la clase c.
 // Un dibujo que no va por casos (T sin poner) recibe pinta(0, q, dt) sin parar, y puede leer el estado de la práctica.
+// DBOT(s, f): la flechita de la figura s, que al pulsarla hace f. .v(1 o 0): se ve o no. La usan también los dibujos que llevan su propia cuenta (Franck-Hertz, Planck)
+const DBOT=(s,f)=>{s.querySelectorAll('.dibp').forEach(e=>e.remove());const B=document.createElement('button');B.type='button';B.className='dibp';B.title=document.documentElement.lang==='en'?'Play again':'Ver otra vez';B.setAttribute('aria-label',B.title);B.style.cssText='position:absolute;right:-2px;top:-34px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation;transition:opacity .4s';B.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;flex:none;margin:0;display:block"><circle cx="12" cy="12" r="11.5" fill="#5583c4" fill-opacity=".12"/><path d="M10 8.6V15.4L15.6 12Z" fill="#5583c4" stroke="#5583c4" stroke-width="1.6" stroke-linejoin="round"/></svg>';B.onclick=f;s.style.position='relative';s.append(B);return{b:B,v(v){B.style.opacity=v;B.style.pointerEvents=v?'auto':'none';B.tabIndex=v?0:-1}}};
 // DIBY.v: 1 en cuanto la página va fluida; hasta entonces, el dibujo espera quieto en su primera imagen. El profesor, 29 dic 2026: «a veces va pillado. Es como que está cargando el montaje […] y da mala imagen […] que vaya a golpes al principio, a tirones». Hace falta que el montaje se vea ya (la clase lista, que ponen los dos motores) y quince fotogramas seguidos sin retrasos; lo que se admite crece poco a poco, para que arranque también en un ordenador lento. No carga nada ni retrasa el montaje
 const DIBY={v:0};{let t=0,n=0,w=0,l=0;const m=now=>{const d=t?now-t:1e3;t=now;w+=Math.min(d,100);l=l||w>4e3||document.querySelector('.lista');n=l&&d<34+w/80?n+1:0;if(n>14||w>9e3)DIBY.v=1;else requestAnimationFrame(m)};requestAnimationFrame(m)}
 const DIBV=[];
@@ -3106,10 +3139,9 @@ function DIBG(sel,hace){let A=[];const H=[],f=()=>{for(const P of A){cancelAnima
   P.caso=(k,q=0,dt=0)=>{P.k=k;P.q=q;if(P.T)P.F.forEach((e,i)=>e.style.visibility=i===k?'visible':'hidden');P.pinta(k,q,dt)};
   // la vuelta n: 0, la primera; 1, la segunda, la última. kf, el último caso
   const va=now=>{if(!P.ve||P.fin)return;P.r=requestAnimationFrame(va);if(!DIBY.v){P.t=0;return}const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;P.q+=dt;if(!P.T||P.q<P.T[P.k])return P.pinta(P.k,P.q,dt);if(P.n&&P.k===kf){P.fin=H[j]=1;P.bt(1);P.q=P.T[kf]-.001;return P.pinta(kf,P.q,dt)}const k=(P.k+1)%P.T.length;if(!k)P.n++;P.caso(k,0,dt)},anda=()=>{cancelAnimationFrame(P.r);P.t=0;P.r=requestAnimationFrame(va)};
-  if(P.T&&H[j]){P.fin=1;P.caso(kf,0);for(let q=.05;q<P.T[kf];q+=.05)P.pinta(kf,q,.05)}else P.caso(k0,q0);
+  if(P.T&&H[j]){P.fin=P.n=1;P.caso(kf,0);for(let q=.05;q<P.T[kf];q+=.05)P.pinta(kf,q,.05)}else P.caso(k0,q0);
   // la flechita: sale al pararse, arriba a la derecha, a la altura del título, y da otra vuelta. El profesor: «que se vea bien, pero que sea bonito […] sutil, no quiero que la gente tenga la sensación de que es un vídeo»
-  if(P.T){s.querySelectorAll('.dibp').forEach(e=>e.remove());const B=P.b=document.createElement('button');B.type='button';B.className='dibp';B.title=document.documentElement.lang==='en'?'Play again':'Ver otra vez';B.setAttribute('aria-label',B.title);B.style.cssText='position:absolute;right:-2px;top:-34px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;touch-action:manipulation;transition:opacity .4s';B.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;flex:none;margin:0;display:block"><circle cx="12" cy="12" r="11.500" fill="#5583c4" fill-opacity=".12"/><path d="M10 8.600V15.400L15.600 12Z" fill="#5583c4" stroke="#5583c4" stroke-width="1.600" stroke-linejoin="round"/></svg>';
-   P.bt=v=>{B.style.opacity=v;B.style.pointerEvents=v?'auto':'none';B.tabIndex=v?0:-1};P.bt(P.fin?1:0);B.onclick=()=>{P.fin=H[j]=0;P.n=1;P.bt(0);P.caso(k0,q0);anda()};s.style.position='relative';s.append(B)}
+  P.va=(k,q=0)=>{P.fin=H[j]=0;P.n=1;P.bt(0);P.caso(k,q);anda()};if(P.T){const b=DBOT(s,()=>P.va(k0,q0));P.b=b.b;P.bt=b.v;P.bt(P.fin?1:0)}
   P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve)return;P.ve=v;v?anda():cancelAnimationFrame(P.r)});P.o.observe(s);DIBV.push(P);return P})};
  const L=typeof LNGU!=='undefined'?LNGU:typeof LNG!=='undefined'?LNG:null;if(L)L.guias.push(f);f()}
 // Lo que usan casi todos. DF: un número con un decimal; DCL: entre a y b; DSU: de 0 a 1 suave; DTR: de 0 a 1 entre dos momentos; DMZ: de a a b
@@ -3155,9 +3187,6 @@ function DPO(p,sel){DIBG(sel,(s,P)=>{const E=DE(P),X=p===3?66:80,Y=76,T0=1.5,GX=
 // Los dibujos de la guía, en af/esq/mec_poh.py
 DPO(1,'.pf1');DPO(2,'.pf2');
 }/*dib-fin*/
-LNG.mas({'Péndulo de Pohl: oscilaciones amortiguadas':'Pohl’s pendulum: damped oscillations','Péndulo de Pohl':'Pohl’s pendulum',': oscilaciones amortiguadas':': damped oscillations','Parte':'Part',': periodo propio':': natural period',': con freno':': with the brake','Parte A':'Part A','Parte B':'Part B','Freno':'Brake','Tensión del freno':'Voltage of the brake','Desviación':'Deflection','Desviación de la rueda, en divisiones':'Deflection of the wheel, in divisions','Parar en los máximos':'Stop at the maxima','Velocidad de la imagen':'Speed of the image','Flecha':'Pointer','La punta de la flecha blanca, sobre la escala del aro':'The tip of the white pointer, on the scale of the ring','La flecha blanca sobre la escala y el cronómetro, de cerca':'The white pointer on the scale and the stopwatch, close up','Montaje en 3D: un péndulo de torsión con una rueda de cobre que oscila dentro de un aro negro con escala, unida a un muelle espiral; abajo, un freno magnético entre cuyos polos pasa el borde de la rueda; a la izquierda, la fuente de alimentación, el rectificador y el amperímetro que alimentan el freno, y delante, el cronómetro. El motor, a la derecha, no se usa':'3D setup: a torsion pendulum with a copper wheel that oscillates inside a black ring with a scale, attached to a spiral spring; below, a magnetic brake with the rim of the wheel passing between its poles; on the left, the power supply, the rectifier and the ammeter that feed the brake, and in front, the stopwatch. The motor, on the right, is not used'});LNG.ini();
-// El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
-dclPon({chr:1,fue:h=>henS(h)<0});
 /* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
 // La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
 const AYA={pen:['Péndulo de Pohl','Pohl’s pendulum'],fue:['Fuente de alimentación','Power supply'],fre:['Freno electromagnético','Electromagnetic brake']};
@@ -3197,9 +3226,9 @@ const AYX={
    'It gives the maxima <i>x<sub>n</sub></i>, in divisions. Each small mark is 0.2. The window shows the area of the white pointer enlarged.']],
  fne:['pen',
   'Flecha negra',
-  'Indica la posición de equilibrio de la rueda, el cero de la escala. Solo se desplaza si el motor mueve el extremo exterior del muelle, y en esta práctica está parado.',
+  'Indica dónde está el extremo exterior del muelle, que es la posición en la que la rueda queda en reposo. Antes de medir se lleva al cero de la escala, con el disco del motor.',
   'Black pointer',
-  'It indicates the equilibrium position of the wheel, the zero of the scale. It only shifts if the motor moves the outer end of the spring, and in this experiment the motor is stopped.'],
+  'It indicates where the outer end of the spring is, which is the position in which the wheel comes to rest. Before measuring it is brought to the zero of the scale, with the disc of the motor.'],
  fre:['',
   'Freno electromagnético',
   ['En esta parte no actúa, porque no recibe corriente. El pequeño amortiguamiento que queda se debe al rozamiento del eje y del aire.',
@@ -3207,11 +3236,16 @@ const AYX={
   'Electromagnetic brake',
   ['It does not act in this part, because it receives no current. The small damping that remains is due to friction in the axle and in the air.',
    'It damps the oscillation. It is an electromagnet: the larger the current it receives, the stronger its field and the larger the damping rate <i>γ</i>.']],
+ dic:['mot',
+  'Disco del motor',
+  'Al girarlo a mano mueve, con la biela y el balancín, el extremo exterior del muelle, y así se lleva al cero de la escala la posición de reposo de la rueda. Arrástralo para girarlo.',
+  'Disc of the motor',
+  'When turned by hand it moves, through the connecting rod and the lever, the outer end of the spring, and so the rest position of the wheel is brought to the zero of the scale. Drag it to turn it.'],
  mot:['',
   'Motor',
-  'En esta práctica no se usa. Sirve para forzar la oscilación de la rueda, moviendo el extremo exterior del muelle, y estudiar la resonancia.',
+  'Sirve para forzar la oscilación de la rueda y estudiar la resonancia. En esta práctica está parado, y solo se gira a mano su disco, para ajustar el cero de la flecha.',
   'Motor',
-  'It is not used in this experiment. It serves to force the oscillation of the wheel, by moving the outer end of the spring, and to study resonance.'],
+  'It serves to force the oscillation of the wheel and to study resonance. In this experiment it is stopped, and only its disc is turned by hand, to set the zero of the pointer.'],
  fue:['',
   'Fuente de alimentación',
   ['Alimenta el freno. En esta parte no se usa: el puente negro está en la mesa y el freno no recibe corriente.',
@@ -3303,7 +3337,7 @@ const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].con
 {const L={},P=(...b)=>ayC(...b,EJ),X=FU.x,Y=FU.y,[cx,cy]=FU.c,vF=()=>AG.visible,i=()=>S.p,
  AP={pen:ayA('pen',{p:[SB,AB,RB,LB,MUE.B],i}),fre:ayA('fre',{p:[SB],z:P(-24.2,24.2,-127.9,-62,-62,48),i}),mot:ayA('mot',{p:[PB,DCB,'mh','mg'],z:P(158,337,-127.9,-20,-62,62)}),fue:ayA('fue',{p:[FUE.B,FUE.kv.b,FUE.ka.b,FUE.SWB],i}),rec:ayA('rec',{p:[REC.B],i}),amp:ayA('amp',{p:[AMP.B,AMP.N],i}),cro:ayCro(CRO,{i})};
  L.rue=ayP('rue',{p:[RB],i});L.fle=ayP('fle',{p:[RB],z:ayC(-7,7,68,111,0,4,ROT),i});L.aro=ayP('aro',{p:[AB],i});L.mue=ayP('mue',{p:[MUE.B]});L.fne=ayP('fne',{p:[LB],z:P(-7,7,42.9,64,2.5,6)});
- L.bie=ayP('mot',{p:[DCB,BIB]});
+ L.bie=ayP('mot',{p:[BIB]});L.dic=ayP('dic',{p:[DCB]});
  L.sel=ayP('sel',{p:[FUE.B],z:zCil('z',-.002,.014,.031,X(cx),Y(cy),FUE.g,FUE.F),i});L.pue=ayP('pue',{p:[FUE.PB]});
  /* los mandos, los bornes y los pilotos: los que no se usan, también */
  {const X=Object.assign(ayEle.fu(FUE),ayEle.re(REC),ayEle.am(AMP),ayEle.mo(PB,SB,EJ,0)),A={fu:'fue',re:'rec',am:'amp',mo:'mot',fr:'fre'};for(const k in X)L[k.replace('.','_')]=ayQ(A[k.slice(0,2)],X[k])}
@@ -3316,6 +3350,8 @@ const ayE=(K,vi)=>{for(const k of K){const q=AYU.I[k],R=[];for(const e of [].con
 AYU.pan([
 [[],"Tensión del freno","Elige la tensión del electroimán que frena la rueda. Cuanto mayor es, más intensas son las corrientes de Foucault en el cobre y antes se para la rueda. En la parte A se deja en 0 V.","Voltage of the brake","It chooses the voltage of the electromagnet that brakes the wheel. The higher it is, the stronger the eddy currents in the copper and the sooner the wheel stops. In part A it is left at 0 V.",{seg:0,ref:"fre"}],
 [["Desviación de la rueda", "Deflection"],"Desviación inicial","Gira la rueda con la mano y la sujeta. La flecha blanca marca en la escala lo que se ha girado, y desde ahí se suelta. En la parte B, esa posición es el primer máximo, <i>x</i><sub>0</sub>.","Initial deflection","It turns the wheel by hand and holds it. The white pointer shows on the scale how much it has been turned, and it is released from there. In part B, that position is the first maximum, <i>x</i><sub>0</sub>.",{ref:"fle"}],
+["Ajustar el cero","Ajustar el cero","Deja la rueda en reposo, para ver si la flecha blanca marca 0. Si no lo marca, se gira el disco del motor, que mueve el extremo exterior del muelle y, con él, la posición de equilibrio de la rueda.","Set the zero","It leaves the wheel at rest, to see whether the white pointer reads 0. If it does not, the disc of the motor is turned, which moves the outer end of the spring and, with it, the equilibrium position of the wheel.",{ref:"fle"}],
+["Giro del disco del motor","Disco del motor","Gira a mano el disco del motor. La flecha blanca se desplaza con él, hasta que marca el cero de la escala.","Disc of the motor","It turns the disc of the motor by hand. The white pointer moves with it, until it reads the zero of the scale.",{ref:"dic"}],
 ["Parar en los máximos","Parar en los máximos","Detiene la imagen y el cronómetro cada vez que la flecha llega a un máximo a la derecha, para leer su posición sin prisa. «Continuar» los lleva al máximo siguiente. En el laboratorio, la lectura se hace al vuelo.","Stop at the maxima","It stops the image and the stopwatch each time the pointer reaches a maximum on the right, to read its position without haste. “Continue” takes them to the next maximum. In the laboratory, the reading is made on the fly.",{ref:"fle"}],
 [[],"Velocidad de la imagen","Hace que todo vaya cuatro veces más despacio, para leer la escala, o cuatro veces más deprisa, para no esperar. El cronómetro va al mismo ritmo, así que las medidas son las mismas.","Speed of the image","It makes everything go four times slower, to read the scale, or four times faster, so as not to wait. The stopwatch goes at the same pace, so the measurements are the same.",{seg:1,ref:"cro"}],
 ["Soltar","Soltar la rueda","Suelta la rueda desde la desviación elegida, y el cronómetro arranca desde cero en ese instante.","Release the wheel","It releases the wheel from the chosen deflection, and the stopwatch starts from zero at that instant.",{ref:"rue"}],
