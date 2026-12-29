@@ -11,7 +11,7 @@
   "phy.js",
   "tfe_canto.js", "lab3d_d.js", "lab3d.js", "fai_mueble.js", "tfe_lab.js",
   "cal.js",
-  "medc.js",
+  "medc.js", "bal_lab.js", "pesc.js",
   "met_piezas.js",
   "met_sombra.js",
   "met_tinta.js",

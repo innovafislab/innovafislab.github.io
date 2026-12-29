@@ -26,11 +26,11 @@ function simSettle(){phys();const r=S.run,n=S.n,m=S.mo;S.run=false;S.mo=0;Object
 const vt=n=>String(n%10000).padStart(4,'0'),vs=t=>t<9.9995?t.toFixed(3):t.toFixed(2),visor_=()=>S.mo?vs(OS.te===1?OS.t-OS.t1:S.tb):vt(S.n); // lo que enseña la barrera
 // la aguja del barómetro tiembla si se le da un golpecito al cristal, como se hace antes de leerlo
 const BGO={t:9};const aguja=()=>{AGU.rotation.z=-baroAng(LAB.p0)+(BGO.t<2.2?.050*Math.exp(-BGO.t/.34)*Math.sin(BGO.t*27):0)};
-function paso(dt){if(dt<=0)return true;const mc=CM.paso(dt),la=LMN.paso(dt);
+function paso(dt){if(dt<=0)return true;const mc=CM.paso(dt)|PSR.paso(dt),la=LMN.paso(dt);
  // con el cilindro fuera del tubo solo siguen la bomba y el cronómetro
- if(CM.on||CM.u[0]>0){OS.bq+=(S.b-OS.bq)*Math.min(1,dt/.7);if(S.run)S.t+=dt;CIL.position.copy(lugar(CM.u[0]));if(QTO&&CM.u[0]>.40){QTO=false;CM.ME.va()}}
+ if(fuera()){OS.bq+=(S.b-OS.bq)*Math.min(1,dt/.7);if(S.run)S.t+=dt;ponCil();if(QTO&&Math.max(CM.u[0],PSR.u)>.40){QTO=false;(PSR.on?PSR:CM).ME.va()}}
  else{OS.acc+=Math.min(dt,.12);let n=0;while(OS.acc>=HSIM&&n<400){simStep(HSIM);OS.acc-=HSIM;n++}if(n>=400)OS.acc=0;CIL.position.set(0,YV+OS.y,0)}
- mandos();CNT.set(visor_());CRO.set(S.t);CRO.paso(dt);if(BGO.t<2.3){BGO.t+=dt;aguja()}if(AUGON)augStep(dt);return mc||la||!CM.on||S.run||CRO.hora||AUGON||BGO.t<2.3}
+ mandos();CNT.set(visor_());CRO.set(S.t);CRO.paso(dt);if(BGO.t<2.3){BGO.t+=dt;aguja()}if(AUGON)augStep(dt);return !!mc||la||!CM.on&&!PSR.on||S.run||CRO.hora||AUGON||BGO.t<2.3}
 const sig=()=>{mandos();mcSync();invalidate()};
 const GIR=2.5*2*Math.PI; // el tornillo da dos vueltas y media de cerrado a abierto
 function setU(u){u=cl(u,0,1);if(u===S.u)return;S.u=u;sig()}
@@ -44,20 +44,24 @@ function cero(){S.n=0;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;GCT.cero.g.
 function setMo(m){m=(m+4)%4;if(m===S.mo)return;S.mo=m;S.tb=0;OS.te=0;OS.blk=OS.y<=YHZ&&OS.y+LCI>=YHZ;sig()}
 // «Empezar» pone a cero el contador y el cronómetro y lo arranca; el mismo botón lo para
 function crono(){CRO.pulsa(1);if(S.run)S.run=false;else{CRO.par=null;CRO.hora=false;setMo(0);cero();S.t=0;S.run=true}sig()}
-function applyState(){CI.g.scale.set(LAB.d/11.9,1,LAB.d/11.9);mandos();BGO.t=9;aguja();simSettle();CIL.position.set(0,YV+OS.y,0);CNT.set(visor_());CRO.par=null;CRO.hora=false;CRO.set(S.t);CM.sync();mcSync();invalidate()}
+function applyState(){CI.g.scale.set(LAB.d/11.9,1,LAB.d/11.9);mandos();BGO.t=9;aguja();simSettle();CIL.position.set(0,YV+OS.y,0);CNT.set(visor_());CRO.par=null;CRO.hora=false;CRO.set(S.t);PSR.fuera();CM.sync();mcSync();invalidate()}
 function reinicio(){S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.p0>9e4&&x.p0<1e5&&x.d>11.8&&x.d<11.98&&x.m>.0045&&x.m<.0047&&x.V>1.1e-3&&x.V<1.2e-3&&x.av>3e-7&&x.av<4e-7))return;LAB={p0:+x.p0,d:+x.d,m:+x.m,V:+x.V,av:+x.av};S={u:f('u',0,1,.45),b:f('b',0,1,1),n:Math.round(f('n',0,9999)),mo:Math.round(f('mo',0,3,0)),tb:f('tb',0,999,0),run:false,t:f('t',0,5999),q:f('q',LAB.d,40,22)}}
 
 /* ================= el diámetro del cilindro, con el calibre ================= */
 // El cilindro sale del tubo por la boca, que es por donde lo saca el aire si se tapa el orificio, y queda de pie en la mesa, entre las patas del calibre. Mientras está fuera nada oscila; al cerrar vuelve a entrar y sigue como estaba. QTO: la vista espera a que se le vea salir antes de seguirlo hasta la mesa
-let QTO=false;const SIM=()=>TALL?[-.0390,.2850]:[-.0100,.1950],CM=calAqui({esp:1.25,open(){QTO=true},close(){QTO=false},P:[{q0:22,a:11,b:40,sal:V3(0,.040,0),lo:()=>LAB.d,m(){const [x,z]=SIM();return MX(x-mm(LAB.d/2),.0004,z-.0300,-Math.PI/2)},v(){if(QTO)return fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el]:[TG.clone(),dist,az,el];const [x,z]=SIM(),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1.5?[V3(x+.002,.004,z-.030),.200,-.05,1.00]:CAM.aspect>1?[V3(x+.012,.004,z-.043),Math.max(.176,.150/K),-.05,1.00]:[V3(x+.018,.004,z-.038),.104/K,-.06,1.00]}}]});
-// dónde está el cilindro con el avance u, de 0, en el tubo, a 1, en la mesa. Dentro del tubo sube recto; después, por el aire
-const lugar=u=>{const [x,z]=SIM(),b=GO.worldToLocal(V3(x,.0002,z)),y=YV+OS.y;return ruta([V3(0,y,0),V3(0,YT-.012,0),V3(0,YT+.014,0),V3(0,YT+.048,0),V3(b.x*.55,YT*.86,b.z*.55),V3(b.x,.075,b.z),b],ease(u))};
+let QTO=false;const quieta=()=>fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el]:[TG.clone(),dist,az,el],SIM=()=>TALL?[-.1000,.2850]:[-.0100,.1950],CM=calAqui({esp:1.25,listo:()=>!PSR.u,open(){QTO=true},close(){QTO=false},P:[{q0:22,a:11,b:40,sal:V3(0,.040,0),lo:()=>LAB.d,m(){const [x,z]=SIM();return MX(x-mm(LAB.d/2),.0004,z-.0300,-Math.PI/2)},v(){if(QTO)return quieta();const [x,z]=SIM(),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1.5?[V3(x+.002,.004,z-.030),.200,-.05,1.00]:CAM.aspect>1?[V3(x+.012,.004,z-.043),Math.max(.176,.150/K),-.05,1.00]:[V3(x+.018,.004,z-.038),.104/K,-.06,1.00]}}]});
+// dónde está el cilindro con el avance u, de 0, en el tubo, a 1, en el punto q (la mesa o el plato de la balanza). Dentro del tubo sube recto; después, por el aire
+const lugar=(u,q)=>{const b=GO.worldToLocal(q||V3(SIM()[0],.0002,SIM()[1])),y=YV+OS.y;return ruta([V3(0,y,0),V3(0,YT-.012,0),V3(0,YT+.014,0),V3(0,YT+.048,0),V3(b.x*.55,YT*.86,b.z*.55),V3(b.x,b.y+.075,b.z),b],ease(u))};
+/* ================= la masa del cilindro, en la balanza ================= */
+// Como con el calibre: sale del tubo, va al plato y, al cerrar, vuelve a entrar y sigue como estaba. fuera(): el cilindro no está en el tubo; ponCil(): lo deja donde le toca
+const PSR=pesAqui({b:BAL,d:1,dur:1.45,W:()=>LAB.m*1000,listo:()=>!CM.u[0],open(){QTO=true},close(){QTO=false},tecla(){if(typeof SON==='object')SON.golpe('boton',{v:.18,r:1.12,pos:BAL.g.position})},
+ vista:()=>QTO?quieta():[BAL.plato().add(V3(0,.012,.020)),CAM.aspect>1?.37:.35/Math.min(1,CAM.aspect/.75),TALL?-.10:-.24,.66]}),fuera=()=>CM.on||PSR.on||CM.u[0]>0||PSR.u>0,ponCil=()=>CIL.position.copy(PSR.u>0?lugar(PSR.u,BAL.plato()):lugar(CM.u[0]));
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.05,.34],T:[.02,.50],P:[-.05,.32]};
 const LK=()=>TALL?'T':'S';
-function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);CM.sync();if(CM.u[0]>0)CIL.position.copy(lugar(CM.u[0]))}
+function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);BAL.g.position.set(L.w[0],0,L.w[1]);BAL.g.rotation.y=L.w[2];for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);CM.sync();if(CM.u[0]>0||PSR.u>0)ponCil()}
 // la cara de la barrera se lee desde el otro lado del tubo, por encima
 const vBar=()=>[V3(0,YB,-.040).applyMatrix4(GO.matrixWorld),.33,Math.PI+GO.rotation.y-.10,.92],vCr=()=>[GCR.position.clone().add(V3(0,.015,0)),.28,LAY[LK()].c[2],.95];
 // el tornillo de la válvula: se gira arrastrándolo en círculo
@@ -66,13 +70,13 @@ const KEYS={val:{grab(){const a=onVal();if(a===null)return null;let l=a;return {
  // el regulador: arrastrándolo en círculo, o con un toque
  bom:{grab(){const n=V3(0,1,0).transformDirection(KBO.g0.matrixWorld),o=KBO.g0.getWorldPosition(V3()),an=()=>{const p=planePt(n,o);if(!p)return null;KBO.g0.worldToLocal(p);return Math.atan2(p.x,p.z)};let l=an(),v=S.b;if(l===null)return null;return {move(){const b=an();if(b===null)return;const d=Math.atan2(Math.sin(b-l),Math.cos(b-l));l=b;v=cl(v-d/GBO,0,1);setB(v)},end(){}}},tap(){bomba()},dbl:()=>[GP.position.clone().add(V3(0,.04,0)),.40,.05,.55],des:1},
  cero:{tap(){cero()},dbl:()=>vBar(),des:1},modo:{tap(){setMo(S.mo+1)},dbl:()=>vBar(),des:1},
- tub:{dbl:()=>CM.on?false:[V3(0,YV+.004,0).applyMatrix4(GO.matrixWorld),.34,-.10,.30]},fra:{dbl:()=>[V3(0,.085,0).applyMatrix4(GO.matrixWorld),.50,-.05,.28]},bar:{dbl:()=>vBar()},baro:{tap(){BGO.t=0;if(typeof SON==='object')SON.golpe('vidrio',{v:.06,r:.72,fc:1800,pos:BAH.getWorldPosition(V3())});invalidate()},dbl:()=>[BAH.getWorldPosition(V3()),.46,0,.04],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:()=>vCr(),des:1},...CM.keys,bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
+ tub:{dbl:()=>CM.on||PSR.on?false:[V3(0,YV+.004,0).applyMatrix4(GO.matrixWorld),.34,-.10,.30]},fra:{dbl:()=>[V3(0,.085,0).applyMatrix4(GO.matrixWorld),.50,-.05,.28]},bar:{dbl:()=>vBar()},baro:{tap(){BGO.t=0;if(typeof SON==='object')SON.golpe('vidrio',{v:.06,r:.72,fc:1800,pos:BAH.getWorldPosition(V3())});invalidate()},dbl:()=>[BAH.getWorldPosition(V3()),.46,0,.04],des:1},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:()=>vCr(),des:1},...CM.keys,...PSR.keys,bot:{dbl:()=>[GB.position.clone().add(V3(0,.12,0)),.62,-.1,.32]}};
 // de cerca, la lámina cabe entera; en apaisado, a la derecha de las lecturas ampliadas
 KEYS.lmn={tap(){LMN.toca();invalidate()},dbl:()=>{const a=box.clientWidth/box.clientHeight,t=Math.tan(CAM.fov*Math.PI/360),k=LMN.g.scale.x,d=Math.max(.37*k/2/t,.245*k/(2*t*a)),c=LMN.cen();return [c,d,0,.04]}};tocaM(LMN.g,'lmn');
 tag(CI,'tub');tag(BAR,'bar');tag(KV.B,'val');tag(BOT,'bot');tag(LLA.B,'bot');tag(BRO,'baro');tag(AGB,'baro');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(BOM,'bom');tag(KBO.B,'bom');for(const k of['cero','modo']){tag(GCT[k].B,k);GCT[k].z.userData.k=k}zonaV(GB,'bot',RBO+.001,0,.200);zonaV(GO,'fra',RM,0,.125);
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},()=>vCr());for(const b of[...CRO.bt.map(q=>q.B),GCT.cero.B,GCT.modo.B])b.mov=false; // ceden un milímetro: no hace falta rehacer su luz
 {const z=(par,g,k,m)=>{const q=new THREE.Mesh(g,new THREE.MeshBasicMaterial({visible:false}));q.applyMatrix4(m);q.userData={k,pick:true,noFit:true,noFis:true};par.add(q)};z(GO,new THREE.CylinderGeometry(.0090,.0090,.135,14,1),'tub',MX(0,YV+.012,0));z(GB,new THREE.CylinderGeometry(.0110,.0110,.0260,14,1),'val',ladoZ(0,YBO,.1360))} // zonas algo mayores que la pieza, para cogerla con facilidad
-const HLG={val:[KV.B],cro:[CRO.B]};
+const HLG={val:[KV.B],cro:[CRO.B],bal:[BAL.B]};
 
 /* ================= lo que se lee, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
@@ -90,20 +94,20 @@ const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;SC.add(AG);co
  for(const k in CAB)CAB[k].A=CAB[k].g.map(c=>{const L=c.getLength(),g=new THREE.TubeGeometry(c,Math.min(320,Math.round(L/.0040)),GOMR+.0001,14,false),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*L);const q=new THREE.Mesh(g,AU.air);q.frustumCulled=false;q.renderOrder=8;q.userData.noFit=true;AG.add(q);return q});
  AU.sop=[0,1,2,3,4,5].map(()=>{const q=new THREE.Mesh(new THREE.SphereGeometry(.0024,12,8),new THREE.MeshBasicMaterial({color:cold,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));q.userData.noFit=true;q.layers.set(6);q.renderOrder=9;AG.add(q);return q})}
 const ORI=V3(TR1*Math.sin(.62),YV+.0040,TR1*Math.cos(.62)),ORD=V3(Math.sin(.62),0,Math.cos(.62));
-function augStep(dt){const k=LK();for(const j in CAB)for(const q of CAB[j].A)q.visible=j===k;AU.ph=(AU.ph+dt*OS.q/(Math.PI*.0035*.0035)*1.6)%.05;AU.air.uniforms.uS.value=AU.ph;AU.air.uniforms.uA.value=S.u<=0?0:.35+.45*Math.min(1,OS.q/2.4e-6);const fu=CM.u[0]>0;AU.gas.uniforms.uD.value=fu?0:cl((OS.p-PH.peq)/520,-1,1);AU.col.scale.y=Math.max(.001,YV+OS.y-AU.col.position.y);const Qv=fu?0:OS.Qv;
+function augStep(dt){const k=LK();for(const j in CAB)for(const q of CAB[j].A)q.visible=j===k;AU.ph=(AU.ph+dt*OS.q/(Math.PI*.0035*.0035)*1.6)%.05;AU.air.uniforms.uS.value=AU.ph;AU.air.uniforms.uA.value=S.u<=0?0:.35+.45*Math.min(1,OS.q/2.4e-6);const fu=CM.u[0]>0||PSR.u>0;AU.gas.uniforms.uD.value=fu?0:cl((OS.p-PH.peq)/520,-1,1);AU.col.scale.y=Math.max(.001,YV+OS.y-AU.col.position.y);const Qv=fu?0:OS.Qv;
  AU.qv+=(Qv-AU.qv)*Math.min(1,dt*(Qv>AU.qv?40:9));AU.pp=(AU.pp+dt*2.6)%1;const f=Math.min(1,AU.qv/4.5e-6),n=AU.sop.length;AU.sop.forEach((q,i)=>{const u=(AU.pp+i/n)%1;q.position.copy(ORI).addScaledVector(ORD,.002+u*.034);q.position.y+=u*u*.006;q.position.applyMatrix4(GO.matrixWorld);q.scale.setScalar(.6+1.5*u);q.material.opacity=f*.55*(1-u)*Math.min(1,u*10)})}
 function augSync(on){AG.visible=on;if(on)augStep(0)}
 
 /* ================= panel ================= */
 const IP='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.200 9.600 6 2 10.800Z" fill="currentColor"/></svg>',IS='<svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1.200" y="1.700" width="8.600" height="8.600" rx="1" fill="currentColor"/></svg>',IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 mcSl(()=>CM.on?CM.sl():{l:()=>'Válvula',n:'Válvula de la botella',a:0,b:1,s:.001,f:.005,g:()=>S.u,w:setU,hl:'val'});
-mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',on:crono,off:()=>CM.on&&!S.run},{h:()=>CM.on?IB+'<span class="lg">Ver el montaje</span><span class="sm">Montaje</span>':'<span>Medir <i>d</i></span>',on:()=>CM.on?CM.hide():CM.show()}]);
+mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',on:crono,off:()=>(CM.on||PSR.on)&&!S.run},{h:()=>CM.on?IB+'<span>Volver</span>':'<span>Medir <i>d</i></span>',on:()=>CM.on?CM.hide():CM.show()},{h:()=>PSR.on?IB+'<span>Volver</span>':'<span>Pesar</span>',on:()=>PSR.on?PSR.hide():PSR.show()}]);
 const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
-mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);zoomTo('bar',...vBar())}}]);
+mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);if(PSR.on)PSR.hide(false);zoomTo('bar',...vBar())}}]);
 // la lámina, a la derecha del montaje; si no cabe, a la izquierda del barómetro. El profesor pidió (27 dic 2026) que no la cruzara ninguna varilla y que tuviera aire alrededor, para no saturar: si no lo hay en ningún lado, no se pone
 viste(LMN,{p:()=>LK()==='T'?[.17,.50]:[-.46,.38],k:[.90,.66],r:[.16,.3],yb:-.008,ai:.026,hz:{x:[.44,.60],t:[[.86,.325],[.80,.310],[.74,.295],[.68,.280]]},li:()=>{if(LK()==='T')return altosM(.14);const o=GO.position,b=GB.position;return [CAB.S.B,...BODIES.filter(q=>{for(let g=q.g;g;g=g.parent)if(g===GBA)return true;return false}),[[o.x-.080,0,o.z-.110],[o.x+.080,.330,o.z+.030]],[[o.x+.138,0,o.z-.112],[o.x+.162,.360,o.z-.092]],[[o.x+.080,YB-.007,o.z+ZBR-.007],[o.x+.236,YB+.007,o.z+ZBR+.007]],[[o.x+.080,YP-.022,o.z-.130],[o.x+.206,YP+.022,o.z-.070]],[[b.x-RBO,0,b.z-RBO],[b.x+RBO,.200,b.z+RBO]]]}});
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={AYU,LMN,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
+const API={AYU,LMN,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,PSR,BAL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({lmn:1,val:0,baro:1,cro:1,bom:h=>h.object.parent===BOM.g});
