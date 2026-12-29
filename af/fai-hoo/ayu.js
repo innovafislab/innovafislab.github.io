@@ -9,9 +9,9 @@ const AYX={
   'We want to measure its elastic constant <i>k</i>, the force it exerts per unit of extension. It is obtained from the period with which the hanging mass oscillates. The tube guides it so that the oscillation is vertical.'],
  ind:['tub',
   'Varilla con el índice',
-  'Une el muelle con el portapesas y oscila con ellos. Su masa no está incluida en <i>m</i>: forma parte de la masa adicional <i>m</i><sub>0</sub>, que se obtiene en la práctica junto con <i>k</i>.',
+  'Une el muelle con el portapesas y oscila con ellos. Su masa no está incluida en <i>m</i>, sino que forma parte de la masa adicional <i>m</i><sub>0</sub>, que se obtiene en la práctica junto con <i>k</i>.',
   'Rod with the pointer',
-  'It joins the spring to the weight hanger and oscillates with them. Its mass is not included in <i>m</i>: it is part of the additional mass <i>m</i><sub>0</sub>, which is obtained in the experiment together with <i>k</i>.'],
+  'It joins the spring to the weight hanger and oscillates with them. Its mass is not included in <i>m</i>, but it is part of the additional mass <i>m</i><sub>0</sub>, which is obtained in the experiment together with <i>k</i>.'],
  esc:['tub',
   'Escala',
   'Da el alargamiento del muelle, en centímetros. En esta práctica no se usa, porque la constante <i>k</i> se obtiene del periodo y no del alargamiento.',
@@ -57,14 +57,14 @@ const AYX={
   'It measures the time <i>t</i><sub>20</sub> of twenty oscillations, from which the period is calculated. Twenty are taken, and not one, to reduce the effect of stopping it by hand. Tap it or press the space bar to stop it.'],
  fpe:['fue',
   'Peso',
-  'Es el de las pesas y el portapesas, <i>mg</i>. No cambia durante la oscilación: lo que cambia es la fuerza del muelle.',
+  'Es el de las pesas y el portapesas, <i>mg</i>. No cambia durante la oscilación. Lo que cambia es la fuerza del muelle.',
   'Weight',
-  'It is that of the weights and the hanger, <i>mg</i>. It does not change during the oscillation: what changes is the force of the spring.'],
+  'It is that of the weights and the hanger, <i>mg</i>. It does not change during the oscillation. What changes is the force of the spring.'],
  fmu:['fue',
   'Fuerza del muelle',
-  'Es proporcional al alargamiento: mayor que el peso por debajo de la posición de equilibrio y menor por encima. Esa diferencia es la fuerza recuperadora que produce la oscilación.',
+  'Es proporcional al alargamiento, y es mayor que el peso por debajo de la posición de equilibrio y menor por encima. Esa diferencia es la fuerza recuperadora que produce la oscilación.',
   'Force of the spring',
-  'It is proportional to the extension: larger than the weight below the equilibrium position and smaller above it. That difference is the restoring force that produces the oscillation.']};
+  'It is proportional to the extension, and it is larger than the weight below the equilibrium position and smaller above it. That difference is the restoring force that produces the oscillation.']};
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. D.k: el tubo que cuelga ----- */
 {const L={},vF=()=>AG.visible&&!D.tr,
@@ -76,7 +76,7 @@ const AYX={
  // los dos juegos de pesas: el del muelle que cuelga y el otro
  PEW.forEach((f,k)=>{const a=AYX.pes,b=AYX.pe2;L['pe'+k]={a:'mas',p:f.map(q=>q.B),i:()=>k===D.k?0:1,t:ayT([a[1],b[1][k]],[a[3],b[3][k]]),d:ayD([a[2],b[2][k]],[a[4],b[4][k]]),v:()=>k?'20 g':'10 g'}});
  for(const [k,q] of Object.entries(ayBal(BAL)))L[k]=Object.assign(q,{t:ayD(...q.t),d:ayD(...q.d)});
- ayCrB(L);L.tue=Object.assign({a:'tub',p:()=>TUB[D.k].g,z:zCaja(-.0092,.0092,-HT.T0+.0004,-HT.T0+.0062,-.0092,.0092,()=>TUB[D.k].g)},AYD('Tuerca del cero','Zero nut','Ajusta el cero de la escala cuando no cuelga nada. En esta práctica no hace falta: lo que se mide es el periodo.','It adjusts the zero of the scale when nothing is hanging. It is not needed in this experiment: what is measured is the period.'));
+ ayCrB(L);L.tue=Object.assign({a:'tub',p:()=>TUB[D.k].g,z:zCaja(-.0092,.0092,-HT.T0+.0004,-HT.T0+.0062,-.0092,.0092,()=>TUB[D.k].g)},AYD('Tuerca del cero','Zero nut','Ajusta el cero de la escala cuando no cuelga nada. En esta práctica no hace falta, porque lo que se mide es el periodo.','It adjusts the zero of the scale when nothing is hanging. It is not needed in this experiment, because what is measured is the period.'));
  L.fpe=ayP('fpe',{p:[A_W],si:vF});L.fmu=ayP('fmu',{p:[A_T],si:vF});
  ayuda({R:{Cronómetro:'cro',Stopwatch:'cro',Balanza:'bal',Balance:'bal',Oscila:'cro',Oscilla:'cro'},AP,L,ini:AYINI});ayE(['fpe','fmu'])}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué

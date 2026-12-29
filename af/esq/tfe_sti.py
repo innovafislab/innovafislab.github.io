@@ -2,6 +2,8 @@
 # Las dos bielas van a la misma muñequilla del volante: como un cilindro está tumbado y el otro de pie, el desplazador va un cuarto de vuelta por delante del émbolo
 from mov import *
 CAR='tfe-stirling'
+# a la izquierda hacen falta diez puntos más, para los nombres del volante y del émbolo
+ANC=lambda s:s.replace('viewBox="0 0 344 154"','viewBox="-10 0 354 154"').replace('max-width:344px','max-width:354px')
 def mot(en,fr=0):
     t=lambda a,b:b if en else a;o='';X,Y=58,62
     # volante, con su muñequilla
@@ -12,14 +14,14 @@ def mot(en,fr=0):
     # émbolo de potencia, debajo del volante, unido al extremo frío
     o+=P([(X-13,96),(X-13,142),(X+13,142),(X+13,96)],None,1.8)+GC('em',B(-11.5,0,23,12,NA,2),TR(X,112))+PA('b2','M%s 112V72'%X,None,2)+PA('mn','M0 0',None,1)+'<circle class="mu" cx="%s" cy="%s" r="3" fill="currentColor"/>'%(X+10,Y)+P([(X+13,137),(103,137),(103,75)],None,1.6)+P([(X+13,131),(97,131),(97,75)],None,1.6)
     # mechero
-    o+=D('M194 112C184 104 192 96 193 88C200 96 205 102 200 110C199 112 196 113 194 112Z',AM,1.4,'rgba(201,154,60,.45)')+R(185,116,22,15,None,1.6,'none',3)+T(196,41,'_T_~{1}',RO,15)+T(136,41,'_T_~{2}',AZ,15)+T(109,97,t('aletas','fins'),AZ,12.5,'start')+T(196,146,t('mechero','burner'),None,12.5)+T(0,109,t('volante','flywheel'),None,11 if en else 12,'start')
+    o+=D('M194 112C184 104 192 96 193 88C200 96 205 102 200 110C199 112 196 113 194 112Z',AM,1.4,'rgba(201,154,60,.45)')+R(185,116,22,15,None,1.6,'none',3)+T(196,41,'_T_~{1}',RO,15)+T(136,41,'_T_~{2}',AZ,15)+T(109,97,t('aletas','fins'),AZ,12.5,'start')+T(196,146,t('mechero','burner'),None,12.5)+T(-10,98,t('volante','flywheel'),None,12,'start')+T(39,134,t('émbolo','piston'),NA,12,'end')
     if fr:o+=GC('fr',R(X-10,14,20,13,RO,1.8,'none',3)+L(X,27,X,31,RO,2)+T(X+17,25,'_M_',RO,15,'start')+T(X-15,25,t('freno','brake'),RO,12.5,'end'))
     return o
 def cic(en):
     t=lambda a,b:b if en else a;o=mot(en);x,y=246,130;o+=F(x,y,x+90,y,None,1.6,7)+F(x,y,x,20,None,1.6,7)+T(x+86,y+17,'_V_',None,14)+T(x-7,30,'_p_',None,14,'end')
     o+=PA('are','','none',1,None,'opacity=".18"',NA)+PA('cu','',NA,2.4)+'<circle class="pu" r="0" fill="%s"/>'%NA+GC('tw',T(x+50,y-76,'_W_~{pV}',NA,15,'start'))
     s=svg(344,154,o,t('Un motor de Stirling. El mechero calienta un extremo del tubo, a la temperatura T1, y las aletas enfrían el otro, a T2. El émbolo mueve el volante. A la derecha, la presión y el volumen del aire recorren una curva cerrada, cuya área es el trabajo de cada vuelta.','A Stirling engine. The burner heats one end of the tube, at temperature T1, and the fins cool the other, at T2. The piston moves the flywheel. On the right, the pressure and the volume of the air follow a closed curve, whose area is the work of each turn.'))
-    return FIG(s,'st1',[t('Con el aire en el extremo caliente, la presión es alta. El aire se expande y empuja el émbolo.','With the air at the hot end, the pressure is high. The air expands and pushes the piston.'),
+    return FIG(ANC(s),'st1',[t('Con el aire en el extremo caliente, la presión es alta. El aire se expande y empuja el émbolo.','With the air at the hot end, the pressure is high. The air expands and pushes the piston.'),
       t('Con el aire en el extremo frío, la presión es baja. Comprimirlo cuesta menos trabajo.','With the air at the cold end, the pressure is low. Compressing it takes less work.'),
       t('La diferencia es el trabajo neto de cada vuelta, %s, que es el área de la curva.','The difference is the net work of each turn, %s, which is the area of the curve.')%it('W','pV')],2)
 def fre(en):
@@ -28,7 +30,7 @@ def fre(en):
     o+=R(x,18,34,120,NA,1.6,'none',2)+'<rect class="ba" x="%s" y="18" width="34" height="120" rx="2" fill="%s" opacity=".85"/>'%(x,NA)+GC('ta',T(x+17,82,'_W_~{pV}','#fff',13))
     o+=GC('g1','<rect class="bm" x="%s" y="18" width="34" height="78" rx="2" fill="%s" opacity=".9"/>'%(x+66,VE)+T(x+83,61,'_W_~{m}','#fff',13))+GC('g2','<rect class="br" x="%s" y="98" width="34" height="40" rx="2" fill="%s" opacity=".9"/>'%(x+66,GR)+T(x+83,122,'_W_~{r}','#fff',13))+F(x+39,78,x+61,78,None,1.6,7)
     s=svg(344,154,o,t('Un motor de Stirling con un freno en el eje, que aprieta con un par M. A la derecha, el trabajo del aire en cada vuelta, WpV, se reparte entre el que recibe el freno, Wm, y el que se pierde por rozamiento, Wr.','A Stirling engine with a brake on the axle, which presses with a torque M. On the right, the work of the air in each turn, WpV, is shared between what the brake receives, Wm, and what is lost to friction, Wr.'))
-    return FIG(s,'st2',[t('En cada vuelta, el aire da un trabajo neto, %s, que mueve el motor.','In each turn, the air gives a net work, %s, which moves the engine.')%it('W','pV'),
+    return FIG(ANC(s),'st2',[t('En cada vuelta, el aire da un trabajo neto, %s, que mueve el motor.','In each turn, the air gives a net work, %s, which moves the engine.')%it('W','pV'),
       t('Un freno aprieta el eje con un par, %s. Con él se mide el trabajo útil, %s.','A brake presses on the axle with a torque, %s. It is used to measure the useful work, %s.')%(it('M'),it('W','m')),
       t('El trabajo útil es menor, porque una parte, %s, se pierde en el rozamiento del motor.','The useful work is smaller, because a part, %s, is lost to friction in the engine.')%it('W','r')],2)
 DIB={'p1':cic,'p2':fre}

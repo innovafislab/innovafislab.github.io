@@ -17,13 +17,13 @@ AYU=ayuda([
  ['llv',aB(-145,-104,-12,12,-12,12),...ayTN('Llave del láser','Laser key','Enciende y apaga el láser. Es una llave para que nadie pueda encenderlo sin permiso.','Switches the laser on and off. It is a key so that nobody can switch it on without permission.'),{k:'llv',de:()=>LLB,n:16}],
  ['lpi',aB(-7.5,7.5,20,32,-7.5,7.5),...ayTN('Piloto del láser','Laser light','Está encendido mientras el láser está en marcha, aunque el haz no se vea.','It is lit while the laser is on, even if the beam cannot be seen.'),{n:9}]]},
 {a:'Banco óptico',g:BAN,L:[
- ['ban',aB(-305,305,-1,112,-62,62),'Banco óptico','Mantiene en línea el láser, la lente y la placa, para que el haz pase por el centro.','En esta práctica sus piezas no se mueven: lo que cambia es la distancia a la pantalla.',{gen:1,de:BAB}],
+ ['ban',aB(-305,305,-1,112,-62,62),'Banco óptico','Mantiene en línea el láser, la lente y la placa, para que el haz pase por el centro.','En esta práctica sus piezas no se mueven. Lo que cambia es la distancia a la pantalla.',{gen:1,de:BAB}],
  ['reg',aB(-300,300,42,57,30,46),...ayTN('Regla del banco','Bench scale','Da la posición de cada pieza en el banco. La distancia que hace falta, <i>a</i>, se mide con la cinta métrica.','Gives the position of each part on the bench. The distance needed, <i>a</i>, is measured with the tape measure.',0),{n:60}]]},
 {a:'Portalentes',g:PLE,L:[['len',aB(-13,7,-184,62,-62,62),'Portalentes','Lleva la lente de la parte 2. En las partes 1 y 3 está vacío, y el haz pasa sin cambiar.','',{gen:1,de:LEB}]]},
 {a:'Portalentes',g:LEH.g,m:MX(0,0,0,-Math.PI/2),L:[['leh',aC(0,0,28,-11,20),'Lente','Ensancha el haz, para que ilumine entera la abertura. Solo se usa en la parte 2.','El haz sale del láser casi tan estrecho como la abertura. La lente lo junta en un punto, a 10 mm, y a partir de ahí se abre.']]},
 {a:'En la mesa',g:LET.g,m:MX(0,0,0,-Math.PI/2),L:[['let',aC(0,0,28,-11,20),'Lente','Se usa en la parte 2, para ensanchar el haz y que ilumine entera la abertura.','']]},
 {a:'Portadiafragmas',g:POR,L:[
- ['por',aB(-9,20,-184,90,-62,62),'Portadiafragmas','Sujeta en el haz la placa que se estudia en cada parte: las dobles rendijas, la abertura o una de las redes.','La distancia <i>a</i> se cuenta desde aquí hasta la pantalla.',{gen:1,de:POB}],
+ ['por',aB(-9,20,-184,90,-62,62),'Portadiafragmas','Sujeta en el haz la placa que se estudia en cada parte, que lleva las dobles rendijas, la abertura o una de las redes.','La distancia <i>a</i> se cuenta desde aquí hasta la pantalla.',{gen:1,de:POB}],
  ['par',aB(-2.4,1.6,-6.5,12.5,-2.2,2.2),'Rendijas iluminadas','El haz ilumina solo un par, el elegido en el panel. De cada rendija sale una onda, y las dos se superponen en la pantalla.','Donde llegan en fase hay un máximo, y donde llegan en oposición de fase, un mínimo.',{si:()=>S.p===0,con:1}],
  ['abe',aB(-2.4,1.6,-2.6,2.6,-2.6,2.6),'Abertura','Al pasar por ella, la luz se difracta. En la pantalla no sale una mancha del tamaño del agujero, sino un disco rodeado de anillos.','Cuanto más pequeña es la abertura, más grandes son los anillos.',{si:()=>S.p===1,con:1}],
  ['rie',aB(-2.4,1.6,-3,3,-3,3),'Zona iluminada de la red','El haz ilumina varias líneas a la vez. Solo hay un máximo en las direcciones en las que las ondas de todas llegan en fase.','Son los ángulos <i>θ</i><sub>n</sub> de la fórmula.',{si:()=>S.p===2,con:1}]]},
@@ -40,8 +40,8 @@ AYU=ayuda([
  ['cga',aB(-8,22,-1,12,-11,11),'Cero de la cinta','Está justo debajo de la placa, porque la distancia <i>a</i> se cuenta desde ella.','',{n:30}],
  ['cfr',aB(1653,1671,48,64.5,-7.2,7.2),'Freno de la cinta','Sujeta la cinta para que no se recoja sola mientras se mide.','',{cer:1.6}]]},
 {a:'Camino de la luz',g:new THREE.Matrix4(),m:MX(0,YAX,0,0,Math.PI/2),L:[
- ['ha1',Object.assign(aC(0,0,5,(XLA+.112)*1000,EX-3),{con:1}),'Haz del láser','Es el camino de la luz hasta la placa. En la parte 2, la lente lo ensancha.','En el laboratorio no se ve en el aire: aquí se dibuja para poder seguirlo.',{vol:1,si:()=>AUGON&&LZ(),n:9}],
- ['ha2',Object.assign(aC(0,0,14,EX+14,EX+396),{con:1}),'Luz difractada','Es la luz que va de la placa a cada máximo. Cuanta más luz lleva, más intensa está dibujada.','En las partes 2 y 3, su ángulo con el haz es el de las fórmulas: <i>ϕ</i><sub>n</sub> o <i>θ</i><sub>n</sub>.',{vol:1,si:()=>AUGON&&LZ(),n:13}]]}
+ ['ha1',Object.assign(aC(0,0,5,(XLA+.112)*1000,EX-3),{con:1}),'Haz del láser','Es el camino de la luz hasta la placa. En la parte 2, la lente lo ensancha.','En el laboratorio no se ve en el aire. Aquí se dibuja para poder seguirlo.',{vol:1,si:()=>AUGON&&LZ(),n:9}],
+ ['ha2',Object.assign(aC(0,0,14,EX+14,EX+396),{con:1}),'Luz difractada','Es la luz que va de la placa a cada máximo. Cuanta más luz lleva, más intensa está dibujada.','En las partes 2 y 3, su ángulo con el haz es el de las fórmulas, <i>ϕ</i><sub>n</sub> o <i>θ</i><sub>n</sub>.',{vol:1,si:()=>AUGON&&LZ(),n:13}]]}
 ],{pan:{'Distancia de la pantalla':'scr','Ver la pantalla':'pap'}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([

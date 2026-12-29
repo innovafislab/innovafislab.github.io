@@ -49,9 +49,9 @@ const AYX={
   'Its internal resistance, <i>R</i><sub>g</sub> = 50 Ω, is in series with the circuit. It adds to that of the box and that of the coil in the total resistance, <i>R</i><sub>T</sub> = <i>R</i> + <i>R</i><sub>L</sub> + <i>R</i><sub>g</sub>.'],
  caj:['',
   'Caja de resistencias',
-  'Es la resistencia <i>R</i> que se varía. Hace el papel del rozamiento en un oscilador mecánico: al aumentarla crece el ritmo de amortiguamiento <i>γ</i>, hasta que con la resistencia crítica <i>R</i><sub>c</sub> ya no hay oscilaciones.',
+  'Es la resistencia <i>R</i> que se varía. Hace el papel del rozamiento en un oscilador mecánico. Al aumentarla crece el ritmo de amortiguamiento <i>γ</i>, hasta que con la resistencia crítica <i>R</i><sub>c</sub> ya no hay oscilaciones.',
   'Resistance box',
-  'It is the resistance <i>R</i> that is varied. It plays the role of friction in a mechanical oscillator: as it increases so does the damping rate <i>γ</i>, until with the critical resistance <i>R</i><sub>c</sub> there are no oscillations.'],
+  'It is the resistance <i>R</i> that is varied. It plays the role of friction in a mechanical oscillator. As it increases so does the damping rate <i>γ</i>, until with the critical resistance <i>R</i><sub>c</sub> there are no oscillations.'],
  int:['caj',
   'Interruptor',
   'Abajo (DENTRO), suma su valor a <i>R</i>. Arriba (FUERA), su resistencia queda en cortocircuito y no cuenta.',
@@ -59,9 +59,9 @@ const AYX={
   'Down (DENTRO, in), it adds its value to <i>R</i>. Up (FUERA, out), its resistance is short-circuited and does not count.'],
  bob:['pla',
   'Bobina',
-  'Su inductancia <i>L</i> hace el papel de la masa en un oscilador mecánico: se opone a los cambios de la corriente, y por eso la tensión sobrepasa su valor final. Su hilo añade además la resistencia <i>R</i><sub>L</sub>.',
+  'Su inductancia <i>L</i> hace el papel de la masa en un oscilador mecánico. Se opone a los cambios de la corriente, y por eso la tensión sobrepasa su valor final. Su hilo añade además la resistencia <i>R</i><sub>L</sub>.',
   'Coil',
-  'Its inductance <i>L</i> plays the role of the mass in a mechanical oscillator: it opposes changes in the current, so the voltage overshoots its final value. Its wire also adds the resistance <i>R</i><sub>L</sub>.'],
+  'Its inductance <i>L</i> plays the role of the mass in a mechanical oscillator. It opposes changes in the current, so the voltage overshoots its final value. Its wire also adds the resistance <i>R</i><sub>L</sub>.'],
  con:['pla',
   'Condensador',
   'Su tensión es la que se mide en el osciloscopio. 1/<i>C</i> hace el papel de la constante del muelle en un oscilador mecánico. En cada oscilación, la energía pasa de él a la bobina y vuelve.',
@@ -69,9 +69,9 @@ const AYX={
   'Its voltage is the one measured on the oscilloscope. 1/<i>C</i> plays the role of the spring constant in a mechanical oscillator. In each oscillation, the energy passes from it to the coil and back.'],
  pla:['',
   'Placa de conexiones',
-  'Une los componentes sin soldaduras. Los cinco agujeros de cada media columna están conectados por dentro: dos terminales insertados en la misma quedan unidos.',
+  'Une los componentes sin soldaduras. Los cinco agujeros de cada media columna están conectados por dentro, así que dos terminales insertados en la misma quedan unidos.',
   'Breadboard',
-  'It joins the components without soldering. The five holes of each half column are connected inside: two leads inserted in the same one are joined.'],
+  'It joins the components without soldering. The five holes of each half column are connected inside, so two leads inserted in the same one are joined.'],
  son:['',
   'Sonda',
   'Lleva al osciloscopio la tensión del condensador. El gancho está en su unión con la bobina, y la pinza de masa, en el otro terminal.',
@@ -79,9 +79,9 @@ const AYX={
   'It takes the voltage of the capacitor to the oscilloscope. The hook is at its junction with the coil, and the ground clip, at the other terminal.'],
  mas:['son',
   'Pinza de masa',
-  'Es la referencia de la medida. Tiene que estar en el terminal del condensador unido a la masa del generador: los dos aparatos comparten la tierra, y en otro punto cortocircuitaría parte del circuito.',
+  'Es la referencia de la medida. Tiene que estar en el terminal del condensador unido a la masa del generador, porque los dos aparatos comparten la tierra, y en otro punto cortocircuitaría parte del circuito.',
   'Ground clip',
-  'It is the reference of the measurement. It must be on the capacitor terminal joined to the ground of the generator: both instruments share the earth, and elsewhere it would short-circuit part of the circuit.'],
+  'It is the reference of the measurement. It must be on the capacitor terminal joined to the ground of the generator, because both instruments share the earth, and elsewhere it would short-circuit part of the circuit.'],
  cir:['',
   'Conexiones del circuito',
   'El generador, la caja, la bobina y el condensador están en serie, así que por todos pasa la misma corriente. El cable negro cierra el circuito.',
@@ -106,7 +106,7 @@ const AYX={
   t('ch2',AYD('Tecla «CH2»','“CH2” key','Pone y quita la línea del canal 2.','It shows and hides the line of channel 2.',0));
   t('y2',AYD('Posición vertical del canal 2','Vertical position of channel 2','Sube y baja la línea del canal 2.','It moves the line of channel 2 up and down.',0));
   t('v2',AYD('Voltios por cuadro del canal 2','Volts per square of channel 2','Elige la tensión que corresponde a cada cuadro en el canal 2.','It selects the voltage of each square in channel 2.',0));
-  t('medir',AYD('Tecla «Medir»','“Medir” (measure) key','El osciloscopio calcula automáticamente el periodo, la frecuencia y las tensiones, y las escribe en la pantalla. En esta práctica no se usa: se mide contando cuadros.','The oscilloscope works out by itself the period, the frequency and the voltages, and writes them on the screen. It is not used in this experiment: the measurements are made by counting squares.'));
+  t('medir',AYD('Tecla «Medir»','“Medir” (measure) key','El osciloscopio calcula automáticamente el periodo, la frecuencia y las tensiones, y las escribe en la pantalla. En esta práctica no se usa, porque se mide contando cuadros.','The oscilloscope works out by itself the period, the frequency and the voltages, and writes them on the screen. It is not used in this experiment, because the measurements are made by counting squares.'));
   t('hor',AYD('Tecla «HOR»','“HOR” key','Amplía a lo ancho una parte de la imagen, en una segunda ventana.','It enlarges part of the image across its width, in a second window.',0));
   t('util',AYG('o.util'));t('adq',AYG('o.adq',0));t('cur',AYG('o.cur',0));t('mat',AYG('o.mat',0));t('menu',AYG('o.tme',0));t('forzar',AYG('o.for',0));t('copiar',AYG('o.cop',0));t('m',AYG('o.m',0));t('on',AYG('o.on'));
   t('fs',AYD('Teclas del menú','Menu keys','Eligen lo que la pantalla enseña a su lado cuando hay un menú abierto.','They select what the screen shows next to them when a menu is open.',0),'f1','f2','f3','f4','f5');
@@ -115,25 +115,25 @@ const AYX={
  L.gsa=ayP('gsa',{p:[EX.Bg]});
  {const t=(k,q,...N)=>{L['gma_'+k]=ayVG(q,'gen',...(N.length?N:[k]))},z=(k,q,...B)=>{L['gen_'+k]=Object.assign({a:'gen',z:B.map(b=>ayC(...b,GEN.g))},q)},[e1,,e3]=GN.bn,by=GN.by;
   t('man',AYD('Rueda','Knob','Cambia la cifra elegida con las flechas, y con ella la frecuencia. En esta práctica se deja en 100 Hz.','It changes the digit selected with the arrows, and with it the frequency. In this experiment it is left at 100 Hz.'));
-  t('fle',AYD('Flechas','Arrows','Eligen qué cifra de la frecuencia cambia la rueda: la que sale en naranja en la pantalla.','They select which digit of the frequency the knob changes: the one shown in orange on the screen.'),'izq','der');
-  t('onda',AYD('Tecla «ONDA»','“ONDA” (waveform) key','Elige la forma de la señal: senoidal, cuadrada, triangular… En esta práctica es cuadrada, y ya está puesta.','It selects the shape of the signal: sine, square, triangular… In this experiment it is square, and it is already set.'));
+  t('fle',AYD('Flechas','Arrows','Eligen qué cifra de la frecuencia cambia la rueda, que es la que sale en naranja en la pantalla.','They select which digit of the frequency the knob changes, which is the one shown in orange on the screen.'),'izq','der');
+  t('onda',AYD('Tecla «ONDA»','“ONDA” (waveform) key','Elige la forma de la señal, senoidal, cuadrada, triangular… En esta práctica es cuadrada, y ya está puesta.','It selects the shape of the signal, sine, square, triangular… In this experiment it is square, and it is already set.'));
   t('sist',AYD('Tecla «SIST»','“SIST” (system) key','Abre los ajustes del aparato, como el brillo de la pantalla.','It opens the settings of the instrument, such as the brightness of the screen.'));
-  t('med',AYD('Tecla «MED»','“MED” (measure) key','Convierte el aparato en un frecuencímetro: mide la frecuencia de la señal que entra por «Entrada ext.».','It turns the instrument into a frequency meter: it measures the frequency of the signal that goes in through “Entrada ext.” (external input).',0));
+  t('med',AYD('Tecla «MED»','“MED” (measure) key','Convierte el aparato en un frecuencímetro, que mide la frecuencia de la señal que entra por «Entrada ext.».','It turns the instrument into a frequency meter, which measures the frequency of the signal that goes in through “Entrada ext.” (external input).',0));
   t('ch1',AYD('Tecla «CH1»','“CH1” key','Da o corta la señal del canal 1, que es la del circuito. La luz verde del conector dice si está puesta.','It turns the signal of channel 1, the one for the circuit, on or off. The green light of the connector shows whether it is on.'));
   t('ch2',AYD('Tecla «CH2»','“CH2” key','Da o corta la señal del canal 2.','It turns the signal of channel 2 on or off.',0));
   t('mod',AYG('d.mod',0));t('ok',AYG('d.ok'));t('on',AYG('d.on'));t('f1',AYG('d.s0'));t('f2',AYG('d.s1'));t('f4',AYG('d.s3',0));t('f5',AYG('d.s4',0));
-  t('f3',AYD('Tecla OFFS','“OFFS” (offset) key','Elige el desplazamiento: una tensión continua que sube o baja la señal entera.','It selects the offset: a direct voltage that moves the whole signal up or down.',0));
+  t('f3',AYD('Tecla OFFS','“OFFS” (offset) key','Elige el desplazamiento, una tensión continua que sube o baja la señal entera.','It selects the offset, a direct voltage that moves the whole signal up or down.',0));
   z('ent',AYD('Conector «Entrada ext.»','“Entrada ext.” (external input) connector','Por aquí entra la señal cuya frecuencia se mide con la tecla MED.','The signal whose frequency is measured with the MED key goes in here.',0),[e1-8.6,e1+8.6,by-8.6,by+8.6,-5,14]);z('c2',AYG('d.c2',0),[e3-8.6,e3+8.6,by-8.6,by+8.6,-5,14]);
   z('atr',AYD('Conectores de detrás','Connectors at the back','La toma de 5 V, con la que funciona; un USB, para manejarlo desde un ordenador, y otro con señales digitales, TTL.','The 5 V inlet it runs on; a USB port, to control it from a computer, and another connector with digital signals, TTL.'),[3,15.5,9.5,24.5,-200,-173],[21.5,36,10,23.5,-184,-173],[42,64,10,23,-184,-173])}
  /* caja de resistencias, con sus 28 interruptores */
  {const me=CAJ.S.casters[0],nv=me.geometry.attributes.position.count/28,va=(f,c)=>{const v=(f+1)*DEC[c];return v>=1e6?v/1e6+' MΩ':v>=1e3?v/1e3+' kΩ':v+' Ω'};CAJ.J.forEach(([f,c],i)=>{const t=va(f,c);L['int_'+i]=ayI('int',CAJ.S,me,i*nv,{t:ayD('Interruptor de '+t,t+' switch'),v:()=>S.r[i]?'DENTRO':'FUERA'})})}
  {const z=(u,h)=>ayC(CDu(u)-7,CDu(u)+7,29.6,h,CDv(CD.vb)-7,CDv(CD.vb)+7,CAJ.g),[n,t,r]=CD.bo;
   L.caj_bo=Object.assign({a:'caj',p:[CAJ.B],z:[z(n,53),z(r,53)],s:[z(n,76),z(r,76)]},AYD('Bornes negro y rojo','Black and red terminals','Son los dos extremos de la resistencia. Con ellos la caja queda en serie con los demás componentes.','They are the two ends of the resistance. With them the box is in series with the other components.'));
-  L.caj_ti=Object.assign({a:'caj',p:[CAJ.B],z:z(t,53)},AYD('Borne blanco','White terminal','Es una toma de tierra: no forma parte de la resistencia.','It is an earth terminal: it is not part of the resistance.',0))}
+  L.caj_ti=Object.assign({a:'caj',p:[CAJ.B],z:z(t,53)},AYD('Borne blanco','White terminal','Es una toma de tierra, y no forma parte de la resistencia.','It is an earth terminal, and it is not part of the resistance.',0))}
  /* placa, con la bobina y el condensador */
  const mC=MX(EX.xC.x,mm(16.2),0,0,-Math.PI/2);L.bob=ayP('bob',{p:[EX.Bp],z:zCil('y',-.0005,.0125,.0052,0,0,EX.Bp,EX.bo),v:()=>'10 mH'});L.con=ayP('con',{p:[EX.Bp],z:ayC(-3.6,3.6,-1.6,6,-2,2,EX.Bp,mC),v:()=>(LNG.en()?String(HP.CL):f1(HP.CL))+' nF'});
  /* sonda, con su cable y su pinza de masa */
- L.x10=Object.assign({a:'son',p:[SDA.B],z:zCaja(-.0034,.0034,.0056,.0098,-.1098,-.0900,SDA.g,SDA.e.m)},AYD('Conmutador × 1 y × 10','× 1 and × 10 switch','Elige si al osciloscopio llega la tensión entera, × 1, o la décima parte, × 10. En esta práctica llega entera: lo que se lee en la pantalla es la tensión del condensador.','It selects whether the full voltage reaches the oscilloscope, × 1, or a tenth of it, × 10. In this experiment it arrives in full: what is read on the screen is the voltage of the capacitor.'));
+ L.x10=Object.assign({a:'son',p:[SDA.B],z:zCaja(-.0034,.0034,.0056,.0098,-.1098,-.0900,SDA.g,SDA.e.m)},AYD('Conmutador × 1 y × 10','× 1 and × 10 switch','Elige si al osciloscopio llega la tensión entera, × 1, o la décima parte, × 10. En esta práctica llega entera, así que lo que se lee en la pantalla es la tensión del condensador.','It selects whether the full voltage reaches the oscilloscope, × 1, or a tenth of it, × 10. In this experiment it arrives in full, so what is read on the screen is the voltage of the capacitor.'));
  L.mas=ayI('mas',HZ.B,HZ.me,HZ.r.ma.o);L.cso=ayI('son',HZ.B,HZ.me,HZ.r.so.o);
  /* con el botón naranja */
  L.cam=ayP('cam',{p:LFB.map(l=>l.G),si:()=>AUG.visible});

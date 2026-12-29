@@ -123,6 +123,7 @@ Con el botón encendido, lo que se señala queda rodeado por un aro y un recuadr
 - El mismo mando dice lo mismo en todos los bloques: `common/ayu_gen.js`.
 - Cada deslizador, casilla y botón del panel lleva también el suyo, que dice qué se cambia con él y para qué. Va en `AYU.pan([…])`, al final de `ayu.js` (el formato, en `af/common/tfe_ayu.md`). El profesor, el 28 dic 2026: «el mostrar ayuda debería también coger a los sliders que pongo ahí abajo e incluso a las casillas. Si yo lo selecciono, me debería indicar qué estoy haciendo». Se busca por el rótulo: si a un mando se le cambia el nombre, hay que cambiarlo también ahí.
 - Hasta unos 240 caracteres, en frases cortas y sin guiones largos, en español y en inglés.
+- Sin dos puntos, salvo que hagan falta de verdad. El profesor, el 28 dic 2026: «esto es muy de IA, evita los 2 puntos». La segunda mitad va con «porque», «así que», «que» o «y», o en otra frase, y así se ve qué relación tiene con la primera. `node af/t/dospuntos.js` dice cuáles quedan. Lo mismo vale para las guías.
 
 ## En la web
 

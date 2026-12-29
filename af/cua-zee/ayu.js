@@ -15,14 +15,14 @@ AYU=ayuda([
 {a:'Lámpara',g:LAM.F,L:[['lam',aB(-104,61,-86,43,-27,27),'Lámpara de cadmio','Da la luz que se estudia, la línea roja del cadmio. Está dentro del campo magnético, que la desdobla en tres.','En el campo, los átomos de cadmio emiten esa línea con tres energías muy próximas. Eso es el efecto Zeeman.',{gen:1,de:LAM.B}]]},
 LEN(LE1,'le1','Lente de 50 mm','Recoge la luz de la lámpara. Junto con la lente de entrada del interferómetro, la convierte en un haz casi paralelo.',''),
 {a:'Interferómetro',g:FAB.g,L:[
- ['fab',aB(-37,92,-120,36,-36,36),'Interferómetro de Fabry-Perot','Convierte las diferencias de energía de la luz, que son muy pequeñas, en algo que se puede medir: el radio de los anillos.','Dentro, la luz se refleja muchas veces entre las dos caras espejadas de una lámina de cuarzo. Solo sale en los ángulos en los que todas las ondas llegan en fase.',{gen:1,de:FAB.B}],
+ ['fab',aB(-37,92,-120,36,-36,36),'Interferómetro de Fabry-Perot','Convierte las diferencias de energía de la luz, que son muy pequeñas, en algo que se puede medir, el radio de los anillos.','Dentro, la luz se refleja muchas veces entre las dos caras espejadas de una lámina de cuarzo. Solo sale en los ángulos en los que todas las ondas llegan en fase.',{gen:1,de:FAB.B}],
  ['fil',aB(3.5,8.6,13,34,12,33),'Filtro rojo','Deja pasar la línea roja del cadmio, de 643,8 nm, y quita las demás.','',{con:1}],
  ['eta',aB(-36,-26,-17,17,-17,17),'Lámina de cuarzo','Es la pieza que forma los anillos. Su espesor, <i>t</i>, y su índice de refracción, <i>μ</i>, están en la fórmula de Δ<i>ν</i>.','',{con:1}]]},
 LEN(LE2,'le2','Lente de 300 mm','Forma la imagen de los anillos. Cada anillo es la luz que sale del interferómetro con un mismo ángulo.',''),
 {a:'Polarizador',g:POB.g,L:[
  ['pol',aB(-14,16,-120,102,-76,76),'Polarizador',POT,'La luz del anillo central está polarizada en la dirección del campo. La de los otros dos, en la perpendicular.',{gen:1,de:()=>[POB.B,POB.K],k:'pol',si:()=>lib()&&!!S.pol,v:()=>Math.round(S.ang)+'°'}],
  ['pom',aB(-14,16,-120,102,-76,76),'Polarizador',POT,'Para ponerlo en el banco, púlsalo o usa «Poner polarizador».',{gen:1,de:()=>[POB.B,POB.K],k:'pom',si:()=>lib()&&!S.pol}]]},
-LEN(LE3,'le3','Lente de 50 mm','Hace de lupa: a través de ella, la cámara ve los anillos que forma la lente de 300 mm.',''),
+LEN(LE3,'le3','Lente de 50 mm','Hace de lupa. A través de ella, la cámara ve los anillos que forma la lente de 300 mm.',''),
 {a:'Cámara',g:CAZ.g,L:[['cam',aB(-54,38,-120,34,-34,34),'Cámara','Toma la imagen de los anillos y la envía al ordenador, para medir en ella los radios.','',{gen:1,de:CAZ.B}]]},
 {a:'Fuente',g:PSU.g,m:zfM,L:[['fue',aB(-120,120,-14,190,-262,60),'Fuente de la lámpara','Alimenta la lámpara de cadmio. No hay nada que ajustar en ella.','',{gen:1,de:PSU.B}],
  ['zfS',aB(ZF.S[0]-10,ZF.S[0]+10,ZF.S[1]-21,ZF.S[1]+21,CUZ*1000-1,46),...ayTN('Salida para la lámpara','Lamp output','Aquí se enchufa el cable de la lámpara. Le da la tensión que necesita para encenderse y, después, limita su corriente.','The lamp cable is plugged in here. It gives the lamp the voltage it needs to light up and then limits its current.')],
@@ -32,15 +32,15 @@ LEN(LE3,'le3','Lente de 50 mm','Hace de lupa: a través de ella, la cámara ve l
 {a:'Monitor',g:ORD.g,L:[
  ['mon',aB(-275,275,-1,492,-150,24),'Monitor','Enseña en directo lo que ve la cámara. Con «Medir anillos» se abre en grande, para medir los radios.','',{gen:1,de:ORD.B,k:'mon'}],
  ['mob',aB(MOP.w*500-28,MOP.w*500-4,-MOP.h*500-11,-MOP.h*500-5,-6,5),...ayTN('Botón del monitor','Monitor button','Enciende y apaga el monitor. Al empezar ya está encendido, y el piloto de al lado lo dice.','Switches the monitor on and off. It is already on at the start, as the light next to it shows.'),{m:ORD.m,n:12}],
- ['ani',aB((PAI.x-PAI.w/2)*1000,(PAI.x+PAI.w/2)*1000,PAI.y*1000-PAI.w*500*RING.FH/RING.FW,PAI.y*1000+PAI.w*500*RING.FH/RING.FW,-4,3),'Anillos','Con campo, cada anillo sale desdoblado en tres. En estos tríos se miden los radios: <i>r</i><sub>p,a</sub>, el del central, y <i>r</i><sub>p,b</sub>, el de un vecino.','Cuanto mayor es el campo, más se separan los tres.',{m:ORD.m,con:1,si:()=>!!ve()}]]},
+ ['ani',aB((PAI.x-PAI.w/2)*1000,(PAI.x+PAI.w/2)*1000,PAI.y*1000-PAI.w*500*RING.FH/RING.FW,PAI.y*1000+PAI.w*500*RING.FH/RING.FW,-4,3),'Anillos','Con campo, cada anillo sale desdoblado en tres. En estos tríos se miden los radios, <i>r</i><sub>p,a</sub>, el del central, y <i>r</i><sub>p,b</sub>, el de un vecino.','Cuanto mayor es el campo, más se separan los tres.',{m:ORD.m,con:1,si:()=>!!ve()}]]},
 {a:'Banco óptico',g:BAN,L:[
- ['ban',aB(-501,501,-1,150,-118,118),'Banco óptico','Mantiene alineadas la lámpara, las lentes, el interferómetro y la cámara.','En esta práctica todo está ya en su sitio: solo se mueven las piezas polares y el polarizador.',{gen:1,de:BAB}],
+ ['ban',aB(-501,501,-1,150,-118,118),'Banco óptico','Mantiene alineadas la lámpara, las lentes, el interferómetro y la cámara.','En esta práctica todo está ya en su sitio, y solo se mueven las piezas polares y el polarizador.',{gen:1,de:BAB}],
  ['reg',aB(-500,500,69.5,72.4,25,38),...ayTN('Regla del banco','Bench scale','Da la posición de cada pieza a lo largo del banco.','Gives the position of each part along the bench.',0),{n:150}]]},
 {a:'Campo y luz',g:MX(XIM,ZYA,0),L:[['lin',Object.assign(aB(-14,14,-14,14,-25,25),{con:1}),'Campo magnético','Va de una pieza polar a la otra, con la lámpara en medio. Las líneas se marcan más cuanto mayor es.','La luz que llega a la cámara sale perpendicular a él. Por eso se ven los tres anillos de cada trío.',{vol:1,tras:1,n:24,si:()=>!!AUGON}]]},
 {a:'Campo y luz',g:EJ,L:[
  ['lu1',Object.assign(aC(0,0,12,184,366),{con:1}),'Luz de la lámpara','Lleva todas las líneas del cadmio. De ellas, el filtro del interferómetro deja pasar solo la roja.','',{vol:1,n:30,si:()=>!!AUGON}],
  ['lu2',Object.assign(aC(0,0,14,-372,50),{con:1}),'Luz roja','Es solo la línea roja del cadmio, la que se estudia. Sale del interferómetro en los ángulos que dan los anillos.','',{vol:1,n:32,si:()=>!!AUGON}],
- ['img',Object.assign(aC(0,0,14.6,-383,-375),{con:1}),'Imagen de los anillos','La forma aquí la lente de 300 mm, y la cámara la mira a través de la última lente.','En el laboratorio no se ve en el aire: aquí se dibuja para saber dónde está.',{vol:1,n:20,si:()=>!!AUGON}]]}
+ ['img',Object.assign(aC(0,0,14.6,-383,-375),{con:1}),'Imagen de los anillos','La forma aquí la lente de 300 mm, y la cámara la mira a través de la última lente.','En el laboratorio no se ve en el aire. Aquí se dibuja para saber dónde está.',{vol:1,n:20,si:()=>!!AUGON}]]}
 ],{pan:{'Posición de las piezas polares':'vol','Ángulo del polarizador':()=>S.pol?'pol':'pom','Medir anillos':'ani','Poner polarizador':'pom','Quitar polarizador':'pol'}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([

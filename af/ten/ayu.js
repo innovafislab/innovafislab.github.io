@@ -21,7 +21,7 @@ L:{...X,...ayCal({}),
  sag:{a:'pla',p:[TEC[1].B],t:'Interruptor del agitador',d:'Pone en marcha el agitador que remueve el agua. Hay que apagarlo antes de medir la fuerza, porque el agua en movimiento rompe la película antes de tiempo.'},
  fpe:{a:'ani',p:[A_W.g],si:()=>AUGON,n:1,t:'El peso del anillo',d:'Tira del anillo hacia abajo, pero no forma parte de la fuerza que se lee, porque se compensó antes de empezar con el botón del cero.'},
  fhi:{a:'ani',p:[A_T.g],si:()=>AUGON,n:1,t:'La fuerza del hilo',d:'Es la fuerza con la que el brazo sostiene el anillo. Equilibra el peso del anillo y la fuerza de la película, que es la que se quiere medir.'},
- fsu:{a:'ani',p:()=>A_S.map(o=>o.g),si:()=>AUGON&&!!S.w,n:1,t:'La tensión superficial',d:'Es la fuerza que se quiere medir: la que ejerce la película sobre el anillo, hacia abajo y a lo largo de todo su perímetro.'}}})}
+ fsu:{a:'ani',p:()=>A_S.map(o=>o.g),si:()=>AUGON&&!!S.w,n:1,t:'La tensión superficial',d:'Es la fuerza que se quiere medir, la que ejerce la película sobre el anillo, hacia abajo y a lo largo de todo su perímetro.'}}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([
 ["Agua sacada con la jeringuilla","Jeringuilla","Al subir, saca agua del vaso, y al bajar, la devuelve. Así cambia el nivel sin mover el anillo. Cuando el nivel baja, el anillo va saliendo del agua y la película se estira hasta que se rompe.","Syringe","When raised, it takes water out of the beaker, and when lowered, it returns it. That way the level changes without moving the ring. When the level goes down, the ring comes out of the water and the film stretches until it breaks.",{ref:"jer"}],

@@ -12,7 +12,7 @@ AP.te={n:'Teslámetro',p:[TES.g],d:'Da el campo '+B+' que mide la sonda, en mili
 ayTeF(L,'te',TES);
 /* ----- fuentes ----- */
 {const e=ayEn(()=>mul(SRP.W,SRP.F)),P=(j,r)=>ayO(e,F2[j][0]*1e3,F2[j][1]*1e3,r,24),M_=j=>ayR(e,F2[j][0]*1e3,F2[j][1]*1e3,F2.w*1e3+2,F2.h*1e3+2,9);
- AP.srp={n:'Fuente de la placa',p:[SRP.g],d:'Da la corriente '+I+' que recorre la hoja de cinc. Es una fuente grande porque hacen falta muchos amperios: en un metal la tensión Hall es muy pequeña, y crece con '+I+'.'};
+ AP.srp={n:'Fuente de la placa',p:[SRP.g],d:'Da la corriente '+I+' que recorre la hoja de cinc. Es una fuente grande porque hacen falta muchos amperios. En un metal la tensión Hall es muy pequeña, y crece con '+I+'.'};
  L.pA={a:'srp',p:['srp','pA'],z:P('A',24),t:'Mando de la corriente',d:'Con él se elige '+I+'. En la primera serie se va de 1 A a 10 A; en la segunda se deja en 10 A, que es lo máximo que admite el polímetro naranja.'};
  L.pV={a:'srp',p:['srp','pV'],z:P('V',24),t:'Mando de la tensión',d:'En la práctica no se toca. Está lo bastante alto para que la corriente la fije el otro mando.'};
  L.pg={a:'srp',z:[M_('mV'),M_('mA')],t:'Agujas de la fuente',d:'Solo orientan. La corriente que se anota es la del polímetro naranja, que da centésimas de amperio.'};
@@ -22,13 +22,13 @@ ayTeF(L,'te',TES);
 ayFue(AP,L,SRB,{ap:{n:'Fuente de las bobinas',d:'Da la corriente de las dos bobinas del electroimán, y con ella se elige el campo '+B+'. «Quitar campo» la apaga, para ajustar la compensación de la placa.'},
  A:{p:['srb','bA'],t:'Mando de la corriente',d:'Con él se cambia el campo '+B+'. Esta corriente no hace falta anotarla, porque el campo se mide directamente con la sonda.'},
  V:{p:['srb','bV'],t:'Mando de la tensión',d:'En la práctica no se toca. Está lo bastante alto para que la corriente la fije el otro mando.'},
- ac:{t:'Salida de alterna',d:'En la práctica no se usa: el campo tiene que ser constante mientras se mide.'}});
+ ac:{t:'Salida de alterna',d:'En la práctica no se usa, porque el campo tiene que ser constante mientras se mide.'}});
 /* ----- amplificador ----- */
 ayAmp(AP,L,AMP,{ap:{n:'Amplificador',d:'Entre los bordes de la hoja solo hay unos microvoltios, demasiado poco para un polímetro. El amplificador multiplica esa tensión por 10<sup>5</sup>, y por eso '+UH+' = '+U+'/10<sup>5</sup>.'},
- ent:{t:'Entrada',d:'Aquí llegan los cables de los dos bordes de la hoja: rojo el de arriba y azul el de abajo. Si '+U+' sale positiva, el borde de arriba está a mayor potencial, y de ahí se deduce el signo de las cargas que se mueven.'},
+ ent:{t:'Entrada',d:'Aquí llegan los cables de los dos bordes de la hoja, rojo el de arriba y azul el de abajo. Si '+U+' sale positiva, el borde de arriba está a mayor potencial, y de ahí se deduce el signo de las cargas que se mueven.'},
  ga:{t:'Amplificación',v:()=>'× 10<sup>'+S.ga+'</sup>',d:'Es el número por el que multiplica la tensión. Va en 10<sup>5</sup>, el máximo, y tiene que quedarse ahí en todas las medidas.'},
- mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en deriva baja, para que el cero no se mueva mientras se mide: con tensiones tan pequeñas, el más leve cambio se nota.'},
- ze:{t:'Cero',d:'Lleva a cero la salida cuando en la entrada no hay tensión. En la práctica no hace falta tocarlo: la tensión que sobra se quita con el potenciómetro de la placa.'},
+ mo:{t:'Electrómetro o deriva baja',v:()=>S.mo?'deriva baja':'electrómetro',d:'Va en deriva baja, para que el cero no se mueva mientras se mide, porque con tensiones tan pequeñas, el más leve cambio se nota.'},
+ ze:{t:'Cero',d:'Lleva a cero la salida cuando en la entrada no hay tensión. En la práctica no hace falta tocarlo, porque la tensión que sobra se quita con el potenciómetro de la placa.'},
  tc:{t:'Constante de tiempo',d:'La salida viene a ser la media de la tensión durante ese tiempo. Cuanto mayor es, menos tiembla la última cifra, pero más hay que esperar tras cada cambio.'},
  bo:{t:'Botón blanco',d:'Descarga la entrada cuando el amplificador mide cargas, en la posición de electrómetro. Aquí mide una tensión, y no se usa.'}});
 /* ----- polímetros ----- */
@@ -38,12 +38,12 @@ ayPol(AP,L,MUV,{n:'Polímetro azul',d:'Mide '+U+', la tensión a la salida del a
  {sel:{d:'Va en V⎓, tensión continua, en el alcance de 2 V, porque '+U+' es de décimas de voltio.'}});
 /* ----- cables ----- */
 AP.cab={n:'Cables'};
-L.c1=Object.assign(ayCa(HZ,'P1','P2','P3'),{a:'cab',t:'Circuito de la placa',d:'Por aquí pasa '+I+': de la fuente grande al polímetro naranja, a la hoja de cinc y de vuelta.'});
+L.c1=Object.assign(ayCa(HZ,'P1','P2','P3'),{a:'cab',t:'Circuito de la placa',d:'Por aquí pasa '+I+', de la fuente grande al polímetro naranja, a la hoja de cinc y de vuelta.'});
 L.c2=Object.assign(ayCa(HZ,'C1','C2','C3'),{a:'cab',t:'Circuito de las bobinas',d:'Lleva la corriente de las dos bobinas, que crea el campo. No tiene ninguna unión con el circuito de la placa.'});
-L.c3=Object.assign(ayCa(HZ,'H1','H2'),{a:'cab',t:'Cables de la tensión Hall',d:'Unen los bordes de arriba y de abajo de la hoja con el amplificador. Por ellos casi no pasa corriente: solo llevan la tensión que hay entre los dos.'});
+L.c3=Object.assign(ayCa(HZ,'H1','H2'),{a:'cab',t:'Cables de la tensión Hall',d:'Unen los bordes de arriba y de abajo de la hoja con el amplificador. Por ellos casi no pasa corriente, y solo llevan la tensión que hay entre los dos.'});
 L.c4=Object.assign(ayCa(HZ,'U1','U2'),{a:'cab',t:'Salida del amplificador',d:'Llevan al polímetro azul la tensión '+U+', ya multiplicada por 10<sup>5</sup>.'});
 /* ----- la hoja ----- */
-ayHoja(HOJA,.12);ayAp(AP,L,'esq',{n:'Esquema del montaje',p:[HOJA.g],d:'Son los circuitos que están montados en la mesa, con cada cable de su color: el de la corriente '+I+', que recorre la hoja de cinc; el que lleva la tensión de sus bordes al amplificador y al polímetro azul; y, abajo, el de las bobinas, que crean el campo. Con «Ver el esquema» se lee de cerca.'});
+ayHoja(HOJA,.12);ayAp(AP,L,'esq',{n:'Esquema del montaje',p:[HOJA.g],d:'Son los circuitos que están montados en la mesa, con cada cable de su color. Son el de la corriente '+I+', que recorre la hoja de cinc; el que lleva la tensión de sus bordes al amplificador y al polímetro azul; y, abajo, el de las bobinas, que crean el campo. Con «Ver el esquema» se lee de cerca.'});
 ayPon({AP,L,ini:ayIni('Con este montaje se mide la tensión Hall en un metal. Una corriente recorre una hoja de cinc metida en un campo magnético; el campo desvía las cargas hacia un borde, y entre los dos bordes aparece una tensión muy pequeña, que se amplifica y se mide.')})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([

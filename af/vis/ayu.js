@@ -10,7 +10,7 @@ ayuda({R:{Altura:'dec',Probeta:'prb',Cronómetro:'cro'},AP:{
 L:{...X,
  dec:{a:'dep',sol:true,z:AYT.cinta(TX,RO,YO,.430,.0092),t:'Cinta graduada',d:'Sirve para leer la altura <i>h</i> del agua, con la que se calcula la diferencia de presión entre los extremos del tubo fino. El cero está en el eje del tubo.'},
  lla:{a:'dep',p:[VLV,PAB],t:'Llave de vaciado',d:'Deja salir agua del depósito para bajar el nivel hasta la altura <i>h</i> con la que se quiere medir. Tócala para abrirla o cerrarla.'},
- lup:{a:'tuf',sol:true,n:1,si:()=>AUGON&&AG.visible,z:zCil('x',-AL/2,AL/2,AR,0,0,AG),t:'Dentro del tubo, ampliado',d:'Así se mueve el agua dentro del tubo fino: en capas que resbalan unas sobre otras. La que toca el vidrio está quieta y la del centro es la más rápida. El rozamiento entre ellas es la viscosidad que se quiere medir.'}}});
+ lup:{a:'tuf',sol:true,n:1,si:()=>AUGON&&AG.visible,z:zCil('x',-AL/2,AL/2,AR,0,0,AG),t:'Dentro del tubo, ampliado',d:'Así se mueve el agua dentro del tubo fino, en capas que resbalan unas sobre otras. La que toca el vidrio está quieta y la del centro es la más rápida. El rozamiento entre ellas es la viscosidad que se quiere medir.'}}});
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([
 ["Abertura del grifo","Grifo","Abre más o menos el grifo que llena el depósito, para subir el nivel hasta la altura <i>h</i> de cada medida. Se cierra antes de recoger el agua, para que la presión no cambie mientras se mide.","Tap","It opens the tap that fills the tank more or less, to raise the level to the height <i>h</i> of each measurement. It is closed before collecting the water, so that the pressure does not change during the measurement.",{ref:"gri"}],

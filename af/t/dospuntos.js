@@ -1,0 +1,10 @@
+// node af/t/dospuntos.js : textos de «Mostrar ayuda» (ayu*.js, *_ayt.js y el inglés de en.js) que llevan dos puntos. El profesor los quiere solo cuando hacen falta. Los que son el nombre de un mando del panel (Espiras) y los avisos de las propias pruebas no cuentan
+const fs=require('fs'),path=require('path');let ac;for(const p of['acorn','/opt/npm-tools/node_modules/acorn'])try{ac=require(p);break}catch(e){}if(!ac){console.log('falta acorn');process.exit(1)}
+const T=path.join(__dirname,'..')+'/',VALE=/^(ayuda: no hay |Corriente de (la espira|las bobinas): límite de su fuente)/,M=new Map(),pon=(k,f)=>{if(!M.has(k))M.set(k,new Set());M.get(k).add(f)};
+const lee=c=>{c=c.split('\n').map(l=>/^\/\/@@/.test(l)?'':l).join('\n');for(const w of[c,'(()=>{const _=['+c+']})','(async()=>{'+c+'\n})','({'+c+'})'])try{return ac.parse(w,{ecmaVersion:'latest',allowReturnOutsideFunction:true})}catch(e){}return null};
+for(const d of fs.readdirSync(T)){if(!fs.statSync(T+d).isDirectory()||/^(t|esq|emo-banco|tfe-banco)$/.test(d))continue;for(const f of fs.readdirSync(T+d)){if(!/\.js$/.test(f)||!/ayu|ayt/i.test(f)&&f!=='en.js')continue;const a=lee(fs.readFileSync(T+d+'/'+f,'utf8'));if(!a){console.log('no se lee',d+'/'+f);continue}
+ const cu=s=>(s.match(/:(\s|&nbsp;|$)/g)||[]).length,rec=n=>{if(!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(rec);return}
+  if(f==='en.js'){if(n.type==='Property'&&n.value.type==='Literal'&&typeof n.value.value==='string'){const k=String(n.key.value??n.key.name),v=n.value.value;if(cu(v)>cu(k))pon(v,d+'/'+f)}}
+  else{const s=n.type==='Literal'&&typeof n.value==='string'?n.value:n.type==='TemplateElement'?n.value.cooked:null;if(s&&s.length>=12&&/[a-záéíóú]{2}[^:]{0,40}:(\s|$)/i.test(s)&&!VALE.test(s)&&!/[{};]\s*[a-z-]+:|^\s*[.#a-z-]+\{|http|style=|=>/.test(s))pon(s,d+'/'+f)}
+  for(const k in n)if(k!=='type')rec(n[k])};rec(a)}}
+for(const [s,F] of M)console.log([...F].join(' '),'·',s.length>220?'…'+s.slice(Math.max(0,s.search(/:(\s|&nbsp;|$)/)-90),s.search(/:(\s|&nbsp;|$)/)+90)+'…':s);console.log(M.size?M.size+' con dos puntos':'ninguno con dos puntos');

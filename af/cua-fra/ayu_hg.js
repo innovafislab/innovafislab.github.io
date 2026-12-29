@@ -4,15 +4,15 @@
 const ayHg=osc=>{const Y0=HTX.y0*1000,Y1=HTX.y1*1000,YK=HTX.yk*1000,YG=HTX.yg*1000,YE=HTX.ye*1000,ZT=HTX.z*1000,TV=MX(HTX.x,0,HTX.z,-Math.PI/2),hb=HB*1000,ht=HT*1000,f=HO.F*1000,
  E_=(k,h=62)=>aC(HSK[k][0],-HSK[k][1],14.5,-1,h),
  // las piezas del tubo se explican igual en el esquema de la placa que en el propio tubo
- PT={cat:['Cátodo','Emite los electrones. Un filamento lo calienta por dentro, y el calor los arranca: es el efecto termoiónico.','Cuanto más caliente está, más electrones salen y mayor es la corriente. Se regula con el caldeo, <i>U</i><sub>F</sub>.'],
-  rej:['Rejilla','Acelera los electrones: está a la tensión <i>U</i><sub>A</sub>, positiva respecto al cátodo. Casi todos la atraviesan y siguen hacia el colector.','Está a unos 8 mm del cátodo. En ese camino, un electrón choca con muchísimos átomos.'],
+ PT={cat:['Cátodo','Emite los electrones. Un filamento lo calienta por dentro, y el calor los arranca. Es el efecto termoiónico.','Cuanto más caliente está, más electrones salen y mayor es la corriente. Se regula con el caldeo, <i>U</i><sub>F</sub>.'],
+  rej:['Rejilla','Acelera los electrones, porque está a la tensión <i>U</i><sub>A</sub>, positiva respecto al cátodo. Casi todos la atraviesan y siguen hacia el colector.','Está a unos 8 mm del cátodo. En ese camino, un electrón choca con muchísimos átomos.'],
   col:['Colector','Recoge los electrones que consiguen llegar. Su corriente, <i>I</i><sub>s</sub>, es la que se mide.','Está unos voltios más negativo que la rejilla. Los electrones que han dejado su energía en un choque no pueden con esa diferencia, y la corriente cae.'],
   vap:['Vapor de mercurio','Con sus átomos chocan los electrones. Si un electrón lleva menos energía que <i>E</i><sub>Hg</sub>, rebota y no la pierde; si llega a ella, se la puede dejar al átomo.','Por eso la corriente cae cada vez que los electrones tienen la energía justa para excitar un átomo.']},
  T={F:['Cable del filamento','Lleva al tubo la corriente que calienta el cátodo. Vuelve por el cable del cátodo.',''],
   K:['Cable del cátodo','Une el cátodo con el cero de tensión del aparato de control. Por él vuelve también la corriente del filamento.',''],
   A:['Cable de la rejilla','Lleva al tubo la tensión <i>U</i><sub>A</sub>, que acelera los electrones.',''],
-  E:['Cable del colector','Trae la corriente del colector, <i>I</i><sub>s</sub>, de unos pocos nanoamperios.','Es coaxial: el hilo va por dentro de una malla unida a tierra, que lo protege de los ruidos eléctricos.'],
-  X:['Cable de <i>U</i><sub>X</sub>','Lleva al canal 1 del osciloscopio la tensión de aceleración dividida entre 10: es el eje horizontal de la curva.',''],Y:['Cable de <i>U</i><sub>Y</sub>','Lleva al canal 2 del osciloscopio la señal de la corriente del colector: es el eje vertical de la curva.',''],
+  E:['Cable del colector','Trae la corriente del colector, <i>I</i><sub>s</sub>, de unos pocos nanoamperios.','Es coaxial. El hilo va por dentro de una malla unida a tierra, que lo protege de los ruidos eléctricos.'],
+  X:['Cable de <i>U</i><sub>X</sub>','Lleva al canal 1 del osciloscopio la tensión de aceleración dividida entre 10, que es el eje horizontal de la curva.',''],Y:['Cable de <i>U</i><sub>Y</sub>','Lleva al canal 2 del osciloscopio la señal de la corriente del colector, que es el eje vertical de la curva.',''],
   N:['Cable de masa','Une la masa del aparato de control con la del canal 1 del osciloscopio.','De esa misma salida va otro cable a la masa del canal 2, enchufado encima de este.'],
   M:['Cable de masa','Une la masa del aparato de control con la del canal 2 del osciloscopio.','']};
 return ayuda([
@@ -29,19 +29,19 @@ return ayuda([
  ['tle',aC(-38,f+35,4.4,-5,4),...ayTN('Piloto «Calienta»','“Calienta” (heating) light','Está encendido mientras la resistencia calienta. Se enciende y se apaga solo, para mantener la temperatura.','It is lit while the heating element is on. It goes on and off by itself, to keep the temperature.')],
  ['taj',aC(-38,f+17.8,3.4,-5,3),...ayTN('Ajuste del termostato','Thermostat adjustment','Por este agujero se llega con un destornillador al ajuste de la temperatura que mide la estufa. Se deja como está.','Through this hole a screwdriver reaches the adjustment of the temperature measured by the oven. It is left as it is.')]]},
 {a:'Placa del tubo',g:EST.g,m:MX(0,HT-.0030,HZ),L:[
- ['pla',aB(-85,85,-240,5,-3,9),'Placa del tubo','Sujeta el tubo dentro de la estufa y lleva sus conexiones a los cuatro bornes de delante.','Cada cable une dos bornes con la misma letra: uno de esta placa y otro del aparato de control.'],
+ ['pla',aB(-85,85,-240,5,-3,9),'Placa del tubo','Sujeta el tubo dentro de la estufa y lleva sus conexiones a los cuatro bornes de delante.','Cada cable une dos bornes con la misma letra, uno de esta placa y otro del aparato de control.'],
  ['bE',E_('E',66),'Borne del colector, E','Por aquí sale la corriente del colector, <i>I</i><sub>s</sub>, la que se mide.','Son unos pocos nanoamperios. Por eso su cable lleva una malla, que lo protege de los ruidos eléctricos.'],
  ['bA',E_('A'),'Borne de la rejilla, A','Lleva a la rejilla la tensión <i>U</i><sub>A</sub>, que acelera los electrones.','Detrás hay una resistencia que protege el tubo si se descarga.'],
  ['bF',E_('F'),'Borne del filamento, F','Por aquí entra la corriente que calienta el cátodo. Vuelve por el borne K.',''],
- ['bK',E_('K'),'Borne del cátodo, K','Es el cero de las tensiones del tubo: <i>U</i><sub>A</sub> se cuenta desde aquí.','']]},
+ ['bK',E_('K'),'Borne del cátodo, K','Es el cero de las tensiones del tubo, y <i>U</i><sub>A</sub> se cuenta desde aquí.','']]},
 {a:'Esquema del tubo',g:EST.g,m:MX(0,HT-.0030,HZ),L:[
  ['sE',aB(-15,15,-113,-99,-2,4),...PT.col,{con:1}],
  ['sG',aB(-23,31,-126,-113.5,-2,4),...PT.rej,{con:1}],
  ['sH',aB(-41,-12,-138,-123,-2,4),...PT.vap,{con:1}],
  ['sK',aB(-17,17,-176,-139,-2,4),...PT.cat,{con:1}],
- ['sX',aB(-17,17,-141,-107,-2,4),'Electrones','Son los puntos naranjas: salen despacio del cátodo y van cada vez más deprisa hacia la rejilla.','En las franjas violetas tienen ya la energía justa para excitar un átomo de mercurio: se la dejan, y vuelven a empezar casi parados.',{si:()=>!!AUGR.on,con:1}]]},
+ ['sX',aB(-17,17,-141,-107,-2,4),'Electrones','Son los puntos naranjas, que salen despacio del cátodo y van cada vez más deprisa hacia la rejilla.','En las franjas violetas tienen ya la energía justa para excitar un átomo de mercurio. Se la dejan, y vuelven a empezar casi parados.',{si:()=>!!AUGR.on,con:1}]]},
 {a:'Tubo de Franck-Hertz',g:EST.g,m:TV,L:[
- ['tub',Object.assign(aC(0,0,16.5,Y0-1,Y1+2),{con:1}),'Tubo de Franck-Hertz','En él ocurre el experimento: los electrones van del cátodo a la rejilla a través del vapor de mercurio, y los que la pasan llegan al colector.','No tiene aire, para que los electrones solo choquen con átomos de mercurio.',{vol:1}],
+ ['tub',Object.assign(aC(0,0,16.5,Y0-1,Y1+2),{con:1}),'Tubo de Franck-Hertz','En él ocurre el experimento. Los electrones van del cátodo a la rejilla a través del vapor de mercurio, y los que la pasan llegan al colector.','No tiene aire, para que los electrones solo choquen con átomos de mercurio.',{vol:1}],
  ['cat',aC(0,0,8.4,YK-27,YK),...PT.cat,{vol:1}],
  ['vap',Object.assign(aC(0,0,12,YK+.3,YG-.6),{con:1}),...PT.vap,{vol:1,n:17,si:()=>!AUGR.on}],
  ['ele',Object.assign(aC(0,0,12,YK+.3,YG-.6),{con:1}),'Electrones y átomos','Los puntos naranjas son electrones, y los grises, átomos de mercurio. Un destello violeta es un choque en el que un electrón deja su energía a un átomo.','El átomo la devuelve enseguida como luz ultravioleta, que no se ve.',{vol:1,n:17,si:()=>!!AUGR.on}],

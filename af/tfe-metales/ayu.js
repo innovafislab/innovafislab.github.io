@@ -12,10 +12,10 @@ X.bpa={a:'bal',p:[BAL.pl,BAL.B],z:zCaja(-.0190,.0190,.0155,.0185,.0445,.0605,BAL
 [['on'],['uni',' En la práctica se deja en gramos.',' In this experiment it is left in grams.'],['pcs',' En esta práctica no se usa.',' It is not used in this experiment.'],['tar',' Aquí no hace falta, porque en el plato no hay ningún recipiente.',' It is not needed here, because there is no container on the pan.']].forEach(([c,a='',b=''],i)=>{const q=AYG('b.'+c);X['blt'+i]={a:'bal',p:['blt'+i],t:q.t,d:{es:q.d.es+a,en:q.d.en+b}}});
 ayuda({AP:{
  bal:{n:'Balanza',p:[BAL.g],d:'Mide la masa de cada cilindro, <i>m</i>, antes de empezar. Con ella y con lo que tarda en calentarse se calcula el calor específico. Aprecia 0,1 g. Se usa con «Pesar».'},
- fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo: <i>P</i> = <i>I V</i>.'},
+ fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo, <i>P</i> = <i>I V</i>.'},
  cic:{n:'Cilindro conectado'},
  cid:{n:'El otro cilindro'},
- pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro: da la temperatura del centro del cilindro. Cada vez que sube 2 °C se anota el tiempo. Lo que tarda en subirlos depende de la masa del cilindro y de su calor específico.'},
+ pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro. Da la temperatura del centro del cilindro. Cada vez que sube 2 °C se anota el tiempo. Lo que tarda en subirlos depende de la masa del cilindro y de su calor específico.'},
  cro:{n:'Cronómetro',p:[GR],d:'Mide el tiempo que lleva calentándose el cilindro, y se anota cada vez que la temperatura sube 2 °C. «Empezar de cero» lo pone en marcha a la vez que el calefactor. Con «×5» y «×15» corre más deprisa, como todo lo demás.'}},
 L:{
  ci0:{a:'cic',p:c0,i:q,t:['Aluminio','Cobre'],d:['Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa menos de la tercera parte que el de cobre, que es del mismo tamaño.','Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa más del triple que el de aluminio, que es del mismo tamaño.']},
@@ -23,22 +23,22 @@ L:{
  ca0:cal('cic',c0),ca1:cal('cid',c1),rs0:rsi('cic',c0),rs1:rsi('cid',c1),pr0:pri('cic',c0),pr1:pri('cid',c1),
  bo0:{a:'cic',p:()=>[CLA,c0()],z:HEM.map(([x,z])=>zCaja(x-.0110,x+.0062,CYH+.0006,YHE+.0320,z-.0066,z+.0066,GC)),t:'Bornes del calefactor',d:BOR},
  bo1:{a:'cid',p:c1,z:HEM.map(([x,z])=>zCil('y',CYH+.0003,YHE+.0010,.0070,x,z,c1)),t:'Bornes del calefactor',d:BOR},
- son:{a:'cic',p:[SONB],t:'Sonda',d:'Mide la temperatura en el centro del cilindro, que es la que da el polímetro. Al principio apenas cambia, porque el calor tarda unos segundos en llegar desde la tapa. Es un termopar: su tensión crece con la temperatura.'},
+ son:{a:'cic',p:[SONB],t:'Sonda',d:'Mide la temperatura en el centro del cilindro, que es la que da el polímetro. Al principio apenas cambia, porque el calor tarda unos segundos en llegar desde la tapa. Es un termopar, y su tensión crece con la temperatura.'},
  agu:{a:'cid',sol:true,z:zCil('y',CYH-.0010,CYH+.0004,.0030,0,0,c1),t:'Agujero para la sonda',d:'Aquí entra la sonda cuando se mide este cilindro. Llega hasta el centro, para tomar la temperatura de dentro y no la de la superficie, que está en contacto con el aire.'},
  /* fuente */
  dia:{a:'fue',p:[GF],z:zCaja(-.0655,-.0010,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Corriente',d:'<i>I</i>, la corriente del calefactor. Multiplicada por la tensión da el calor que recibe el cilindro en cada segundo. Conviene mirarla al principio y al final de la medida, por si ha cambiado.'},
- div:{a:'fue',p:[GF],z:zCaja(.0010,.0655,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Tensión',d:'<i>V</i>, la tensión que recibe el calefactor: los cables son gruesos y cortos, y en ellos no se pierde casi nada. Multiplicada por la corriente da el calor que recibe el cilindro en cada segundo. Tiene que marcar 12,0 V durante toda la medida.'},
- luz:{a:'fue',p:[GF],z:[[-.0372,-.0212],[.0222,.0382]].map(([a,b])=>zCaja(a,b,YP-.0180,YP-.0098,.0004,.0030,GF)),t:'Luces CC y CV',d:'Durante la medida tiene que lucir CV: la fuente mantiene fija la tensión. Si luce CC, la corriente ha llegado a su límite, la tensión baja y el cilindro recibe menos calor.'},
- mi:{a:'fue',p:['mi'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Limita la corriente de la fuente: por debajo de la que necesita el calefactor, cerca de 1 A, la tensión caería.'},
+ div:{a:'fue',p:[GF],z:zCaja(.0010,.0655,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Tensión',d:'<i>V</i>, la tensión que recibe el calefactor. Los cables son gruesos y cortos, y en ellos no se pierde casi nada. Multiplicada por la corriente da el calor que recibe el cilindro en cada segundo. Tiene que marcar 12,0 V durante toda la medida.'},
+ luz:{a:'fue',p:[GF],z:[[-.0372,-.0212],[.0222,.0382]].map(([a,b])=>zCaja(a,b,YP-.0180,YP-.0098,.0004,.0030,GF)),t:'Luces CC y CV',d:'Durante la medida tiene que lucir CV, que indica que la fuente mantiene fija la tensión. Si luce CC, la corriente ha llegado a su límite, la tensión baja y el cilindro recibe menos calor.'},
+ mi:{a:'fue',p:['mi'],t:'Límite de corriente',d:'En esta práctica no hace falta tocarlo. Limita la corriente de la fuente. Por debajo de la que necesita el calefactor, cerca de 1 A, la tensión caería.'},
  mf:{a:'fue',p:['mf'],t:'Ajuste fino',d:'Cambia la tensión muy poco a poco, para dejarla en 12,0 V.'},
  mv:{a:'fue',p:['mv'],t:'Mando de la tensión',d:'Fija la tensión del calefactor y, con ella, el calor que recibe el cilindro en cada segundo. Tiene que ser la misma durante toda la medida.'},
- int:{a:'fue',p:['int'],t:'Encendido',d:'Enciende y apaga la fuente, y con ella el calefactor. Al apagarla, la temperatura aún sube unos segundos: sigue llegando al centro el calor que ya había entrado por la tapa.'},
+ int:{a:'fue',p:['int'],t:'Encendido',d:'Enciende y apaga la fuente, y con ella el calefactor. Al apagarla, la temperatura aún sube unos segundos, porque sigue llegando al centro el calor que ya había entrado por la tapa.'},
  tie:Object.assign({a:'fue',p:[GF],z:zCil('z',.0004,.0170,.0078,FBK.bx[1],Y0F+FBK.by,GF)},AYG('f.ti',0)),
  /* polímetro */
  polk:{a:'pol',p:['polk'],t:'Rueda',d:'Tiene que estar en °C. En cualquier otra posición, el polímetro deja de leer la sonda.'},
  /* con «Visualizar el calor» */
  clr:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0010,CYH-.0004,CYR-.0004,0,0,GC),t:'Calor dentro del metal',d:'Entra por la tapa, donde está el calefactor, y se reparte por el metal tan deprisa que toda la pieza está casi a la misma temperatura. Por eso basta con medirla en el centro.'},
- cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal: se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'},
+ cle:{a:'cic',sol:true,si:()=>AUGON,z:zCil('y',.0100,.0880,.0350,0,0,GC),t:'Calor que se pierde',d:'Una parte del calor no se queda en el metal. Se la lleva el aire que lo toca, y es mayor cuanto más caliente está la pieza. Por eso las medidas acaban hacia los 50 °C.'},
  /* las teclas, los bornes y los pulsadores */
  ...X}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué

@@ -9,7 +9,7 @@
  // la mancha de luz de una pantalla: r, su radio (mm)
  man=(id,U,h,q,t,d,c)=>{const r=()=>U.uG.value.y*1.12;return [id,{f:(x,y,z)=>z>-1&&z<1.5&&Math.hypot(x,y)<r(),o:()=>Array.from({length:28},(_,i)=>V3(r()*Math.cos(i*Math.PI/14)/1000,r()*Math.sin(i*Math.PI/14)/1000,.0002)),n:30},t,d,c,{si:()=>est(h)===q}]},
  MAN=(id,U,h)=>[
-  man(id+'a',U,h,'ani','Anillos','En los rojos, las ondas de los dos caminos llegan en fase y se refuerzan. Entre ellos llegan en oposición de fase y se restan.',h?'En la parte 2 se miden los tres primeros anillos rojos: sus radios son <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> y <i>r</i><sub>3</sub>.':'¿Y si los fotones pasaran de uno en uno? Se formarían los mismos anillos, punto a punto.'),
+  man(id+'a',U,h,'ani','Anillos','En los rojos, las ondas de los dos caminos llegan en fase y se refuerzan. Entre ellos llegan en oposición de fase y se restan.',h?'En la parte 2 se miden los tres primeros anillos rojos, y sus radios son <i>r</i><sub>1</sub>, <i>r</i><sub>2</sub> y <i>r</i><sub>3</sub>.':'¿Y si los fotones pasaran de uno en uno? Se formarían los mismos anillos, punto a punto.'),
   man(id+'s',U,h,'sin','Mancha sin anillos','La luz de los dos caminos se suma, pero no interfiere, porque vibra en direcciones perpendiculares.',''),
   man(id+'u',U,h,'uno','Luz de un solo camino','La del otro camino no llega, así que no hay con qué interferir.',''),
   man(id+'m',U,h,'mix','Patrón mixto','El borde de un polarizador corta el haz. A un lado de ese borde se ven los anillos, y al otro no.','')],
@@ -37,7 +37,7 @@ esp('M1','Dirige el haz del láser hacia M2, a través de la lámina λ/4.','En 
 esp('M2','Dirige el haz hacia la lente y hacia el primer divisor, BS1.',''),
 {a:'Lente',g:LENS.g,L:[
  ['lens',aB(-56,56,-126,56,-36,36),'Lente','Abre el haz, para que en las pantallas haya una mancha grande, en la que se distingan los anillos.','Su focal es de 20 mm. La luz se abre desde su foco, y por eso los anillos crecen al alejar la pantalla.',{gen:1,de:()=>LENS.B}],['lensv',aC(0,0,12,-2,8),'','','',{vol:1,es:'lens',con:1}]]},
-div('BS1',BS1,'Reparte la luz entre los dos caminos: la mitad lo atraviesa y va hacia P1 y M4, y la otra mitad se refleja hacia M3 y P2.','Cada fotón tiene la misma probabilidad de atravesarlo que de reflejarse.'),
+div('BS1',BS1,'Reparte la luz entre los dos caminos. La mitad lo atraviesa y va hacia P1 y M4, y la otra mitad se refleja hacia M3 y P2.','Cada fotón tiene la misma probabilidad de atravesarlo que de reflejarse.'),
 pol('p1','P1','Deja la luz de su camino vibrando en una sola dirección, la que marca su palanca. Si P2 está en otro ángulo, la polarización dice por qué camino ha ido la luz.','Para el patrón mixto se aparta, arrastrando su pie, hasta que el marco tapa medio haz.'),
 esp('M4','Envía hacia BS2 la luz que ha pasado por P1. Con sus dos tornillos se lleva el centro de los anillos al centro de la mancha.','Basta un giro muy pequeño, porque los anillos dependen de la dirección con la que se juntan las dos ondas.'),
 ...SCREW.map((B,i)=>({a:'Espejo M4',g:B.g,L:[['k'+i,aC(0,0,9,-50,-10),'Tornillo '+(i+1)+' de M4',i?'Mueve los anillos hacia arriba o hacia abajo.':'Mueve los anillos hacia un lado o hacia el otro.','Con los dos se lleva el centro de los anillos al centro de la mancha.',{k:'k'+i,de:()=>B}]]})),
