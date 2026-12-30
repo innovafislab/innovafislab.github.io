@@ -9,7 +9,9 @@
 <script>
 (function(){var movil=Math.min(screen.width,screen.height)<600; // en el móvil hay una página aparte, hecha para esa pantalla
 var u="https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab/SitePages/"+(movil?"Movil/Inicio":"Profesores")+".aspx?env=WebView";
-window.IR=u;location.replace(u)})();
+window.IR=u;location.replace(u);
+// SharePoint tarda unos segundos en contestar: mientras tanto solo se ve «Abriendo Profesores…». El texto y el botón salen si a los ocho segundos seguimos aquí
+var h=document.documentElement;h.className="ya";setTimeout(function(){h.className=""},8000)})();
 </script>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#17324d;background:#f6f8fa}
@@ -18,11 +20,15 @@ h1{font-size:1.6rem;margin:0 0 10px}
 p{margin:0 0 20px;color:#4a5b6c}
 a.b{display:inline-block;padding:9px 20px;border-radius:999px;background:#17324d;color:#fff;font-weight:600;text-decoration:none}
 a.v{display:block;margin-top:18px;color:#2b5797}
+.abre{display:none}
+.ya .abre{display:block}
+.ya .abre~*{display:none}
 @media (prefers-color-scheme:dark){body{background:#0f141a;color:#e3e8ee}p{color:#9aa5b2}a.b{background:#8fbde8;color:#0f141a}a.v{color:#8fbde8}}
 </style>
 </head>
 <body>
 <main>
+<p class="abre" role="status">Abriendo Profesores…</p>
 <h1>Profesores</h1>
 <p>Esta sección es para el profesorado de los laboratorios de Física. Se abre con la cuenta de la URJC.</p>
 <a class="b" id="ir" href="https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab/">Entrar</a>
