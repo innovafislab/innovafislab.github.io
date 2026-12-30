@@ -20,7 +20,7 @@ def pon(mod,s):
     s=s[:p[0][0]]+v[0]+s[p[0][1]:p[1][0]]+v[1]+s[p[1][1]:]
     otro=[f for f in sorted(os.listdir(d)) if f.endswith('.js') and f!='dib.js' and lee(d+f).startswith('/*dib-ini*/')]
     if otro and not os.path.exists(d+'dib.js'): # lo que mueve el dibujo va en otro archivo, dentro de c.js (sdb.js, en Stefan-Boltzmann): se cambia en su sitio
-        assert len(otro)==1 and len(re.findall(r'/\*dib-ini\*/',s))==1,otro;q=junta(d+otro[0],d);q=q[:q.index('/*dib-fin*/')+len('/*dib-fin*/')];s=re.sub(r'/\*dib-ini\*/.*?/\*dib-fin\*/',lambda _:q,s,flags=re.S);return s
+        assert len(otro)==1 and len(re.findall(r'/\*dib-ini\*/',s))==1,otro;q=junta(d+otro[0],d);q=q[:q.index('/*dib-fin*/')+len('/*dib-fin*/')];q=q if 'LNGU' in s else q.replace('LNGU','LNG');s=re.sub(r'/\*dib-ini\*/.*?/\*dib-fin\*/',lambda _:q,s,flags=re.S);return s
     s=re.sub(r'/\*dib-ini\*/.*?/\*dib-fin\*/\n','',s,flags=re.S)
     if os.path.exists(d+'dib.js'):
         q=[x.start() for x in re.finditer(r'^.*\bLNG\.ini\(\);',s,flags=re.M) if not s[x.start():x.end()].lstrip().startswith('//')];assert len(q)==1,len(q)

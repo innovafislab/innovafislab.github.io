@@ -26,7 +26,7 @@ def zee(en):
     # la separación entre dos niveles
     z1+='<g data-z="-2">'+F(158,ye-2*k-11,158,ye-2*k,None,1.5,7)+'</g><g data-z="-1">'+F(158,ye-k+11,158,ye-k,None,1.5,7)+'</g><g data-z="-1.5">'+T(165,ye-1.5*k+5,'_μ_~{B}_B_~{ext}',None,13,'start',True)+'</g>'
     # la lámina: los tres colores entran juntos, se reflejan muchas veces y cada uno sale con un ángulo
-    x0,x1=183,201;o+=B(x0,74,x1-x0,56,AZ,1,.20)+L(x0,74,x0,130,None,2.4)+L(x1,74,x1,130,None,2.4)
+    x0,x1=183,201;o+=B(x0,74,x1-x0,56,GR,1,.25)+L(x0,74,x0,130,None,2.4)+L(x1,74,x1,130,None,2.4)
     for h_,(q,c) in enumerate(((-1.5,MAS),(0,CEN),(1.5,MEN))):o+=ho(L(159,124+q,x0-1,117+q,c,1.6),h_)
     p=[(x0+1,117)];y=117
     for i in range(5):y-=4.2;p.append((x1-1 if i%2==0 else x0+1,y))
@@ -44,11 +44,11 @@ def zee(en):
     # una raya entre los dos rótulos (el profesor, 28 dic 2026, 20:08: «separar por una barra vertical […] porque si no parece que están muy juntas»); en la imagen es la misma que separa sus dos mitades
     z0+=T(38,17,'_B_~{ext} = 0',AZ,13,'middle',True)+T(X-8,17,'_B_~{ext} = 0',AZ,13,'end',True);z1+=T(113,17,'_B_~{ext} ≠ 0',AZ,13,'middle',True)+T(X+8,17,'_B_~{ext} ≠ 0',AZ,13,'start',True)
     o+=L(75.7,4,75.7,23,GR,1.3)+L(X,4,X,Y-W,GR,1.3)+GC('zi',z0)+GC('zd',z1)
-    o+=T(88,186,t('niveles de energía','energy levels'),None,12.5)+T(193,186,'Fabry-Perot',None,12.5)+T(X,186,t('lo que se ve','what is seen'),None,12.5)
+    o+=T(88,186,t('niveles de energía','energy levels'),None,12.5)+T(187,186,'Fabry-Perot',None,12.5)+T(X,186,t('en la cámara','camera image'),None,12.5)
     q=svg(344,191,o,t('Niveles de energía del cadmio. Sin campo hay una transición, de 1D2 a 1P1; con campo, el de arriba se desdobla en cinco y el de abajo en tres, y las nueve transiciones permitidas tienen solo tres energías. La luz se refleja dentro de una lámina y forma anillos: sin campo, uno por orden; con campo, tres, más separados cuanto mayor es el campo.','Energy levels of cadmium. With no field there is one transition, from 1D2 to 1P1; with field, the upper one splits into five and the lower one into three, and the nine allowed transitions have only three energies. The light is reflected inside a plate and forms rings: with no field, one per order; with field, three, further apart the stronger the field.'))
-    return FIG(q.replace('<svg ','<svg class="zee" data-k="%s" data-m="%s" '%(n2(K0),KM),1),'zef',[t('Sin campo, la luz tiene una sola energía y forma anillos sencillos.','With no field, the light has a single energy and forms single rings.'),
+    return FIG(q.replace('<svg ','<svg class="zee" data-k="%s" data-m="%s" '%(n2(K0),KM),1),'zef',[t('Sin campo magnético, la luz del cadmio tiene una sola energía y forma anillos sencillos.','With no magnetic field, the light of cadmium has a single energy and forms single rings.'),
       t('Al crecer el campo, cada nivel se separa en varios, y la luz pasa a tener tres energías.','As the field grows, each level splits into several, and the light comes to have three energies.'),
-      t('Cada energía sale de la lámina con un ángulo distinto y forma su propio anillo.','Each energy comes out of the plate at a different angle and forms its own ring.'),
+      t('Cada energía sale de la lámina de Fabry-Perot con un ángulo distinto y forma su propio anillo.','Each energy comes out of the Fabry-Perot plate at a different angle and forms its own ring.'),
       t('Un tono de rojo para cada energía. Al mover el imán, el dibujo cambia con él.','One shade of red for each energy. As the magnet is moved, the drawing changes with it.')],3)
 DIB={'':zee}
 CAR='cua-zee'

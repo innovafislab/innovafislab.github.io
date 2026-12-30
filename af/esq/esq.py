@@ -108,7 +108,7 @@ if __name__=='__main__':
         m=importlib.import_module(k.replace('-','_'));d='%s/../%s/'%(H,m.CAR)
         for n,fn in m.DIB.items():
             for en in (0,1):open(d+'esq%s%s.html'%('_'+n if n else '','_en' if en else ''),'w',encoding='utf8').write(fn(en))
-        if hasattr(m,'EXP'):
+        if hasattr(m,'EXP') and os.path.exists(d+'guia.html'): # el borrador cuántico no la tiene: su guía va en la propia página (cua-bor/guia.py, o pon.py)
             s=open(d+'guia.html',encoding='utf8').read()
             if os.path.exists(d+'guia_en.html'):
                 e=open(d+'guia_en.html',encoding='utf8').read();open(d+'guia_en.html','w',encoding='utf8').write(mete(e,bloque(m,1)));s=mete(s,bloque(m,0))

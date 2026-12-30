@@ -17,7 +17,7 @@ def d(en):
     o+=R(136,10,196,128,GR,1.6,'none',26)+g('est',F(90,YL,XK-4,YL,VDE,2.4,8))+g('luz',T(113,34,t('luz','light'),VDE))+T(236,29,t('vacío','vacuum'),GR)
     # el circuito: por el cable vuelven los electrones; la tensión que los frena y el medidor de corriente
     o+=P([(XK,YB),(XK,YC),(275,YC)])+P([(249,YC),(222,YC)])+P([(210,YC),(XA,YC),(XA,YB)])
-    o+=L(222,YC-11,222,YC+11,None,1.8)+L(210,YC-6,210,YC+6,None,4)+T(216,YC+27,'_U_',NA,14)
+    o+=L(222,YC-11,222,YC+11,None,1.8)+L(210,YC-6,210,YC+6,None,4)+T(204,YC+27,t('tensión, _U_','voltage, _U_'),NA,12.5)+T(290,YC+27,t('corriente, _I_','current, _I_'),None,12.5)
     o+=L(XK,YK,XK,YB,None,4.5)+L(XA,YA,XA,YB,None,3.5)+T(XA+7,131,t('ánodo','anode'),None,13,'start')+T(XK-7,131,t('cátodo','cathode'),None,13,'end')
     # la tensión: cuanto mayor es, más signos
     o+=''.join('<g class="sig"%s>'%('' if k==1 else ' opacity="0"')+T(XA-13,y,'−',NA,17,'middle',True)+T(XK+14,y,'+',NA,16,'middle',True)+'</g>' for k,y in ((1,93),(2,77),(3,109),(4,125)))
