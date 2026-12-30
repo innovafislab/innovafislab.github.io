@@ -1,28 +1,28 @@
 # Ley de Ohm: dos resistencias en serie y en paralelo, con la corriente que las recorre. Lo mueve af/amp-ohm/dib.js
 from mov import *
 CAR='amp-ohm'
-io=lambda k,n:GC(k,''.join(Bc(0,0,2.8,AZ) for i in range(n)))
+io=lambda k,n:GC(k,''.join(Bc(0,0,2.8,NJ) for i in range(n)))
 def serie(en):
     t=lambda a,b:b if en else a
     # fuente a la izquierda; amperímetro arriba; R1 y R2 en la rama de la derecha
-    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NA)+P([(104,30),(180,30),(180,42)])+RE(180,60,'',1)+P([(180,78),(180,92)])+RE(180,110,'',1)+P([(180,128),(180,148),(30,148),(30,99)])+PI(30,91)+T(196,65,'_R_~{1}',None,13,'start')+T(196,115,'_R_~{2}',None,13,'start')
-    o+=ND(180,36)+ND(180,138)+P([(180,36),(250,36),(250,74)],None,1.4)+ME_(250,87,'V',NA)+P([(250,100),(250,138),(180,138)],None,1.4)+io('io',9)
-    o+=T(91,11,t('amperímetro','ammeter'),NA,12.5)+T(244,154,t('voltímetro','voltmeter'),NA,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
+    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NJ)+P([(104,30),(180,30),(180,42)])+RE(180,60,'',1)+P([(180,78),(180,92)])+RE(180,110,'',1)+P([(180,128),(180,148),(30,148),(30,99)])+PI(30,91)+T(196,65,'_R_~{1}',None,13,'start')+T(196,115,'_R_~{2}',None,13,'start')
+    o+=ND(180,36)+ND(180,138)+P([(180,36),(250,36),(250,74)],None,1.4)+ME_(250,87,'V',AZ)+P([(250,100),(250,138),(180,138)],None,1.4)+io('io',9)
+    o+=T(91,11,t('amperímetro','ammeter'),NJ,12.5)+T(244,154,t('voltímetro','voltmeter'),AZ,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
     # las tensiones, una encima de otra
-    x=296;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,NA,x,NA)+GC('t1',T(x+30,0,'_V_~{1}',NA,13,'start'))+GC('t2',T(x+30,0,'_V_~{2}',NA,13,'start'))+T(x+13,28,'_V_',NA,14)
+    x=296;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,AZ,x,AZ)+GC('t1',T(x+30,0,'_V_~{1}',AZ,13,'start'))+GC('t2',T(x+30,0,'_V_~{2}',AZ,13,'start'))+T(x+13,28,'_V_',AZ,14)+T(43,24,'_I_',NJ,14)
     s=svg(344,160,o,t('Circuito con dos resistencias en serie: por las dos pasa la misma corriente, y la tensión total es la suma de sus tensiones. Un amperímetro en el circuito y un voltímetro entre los extremos de las dos.','Circuit with two resistors in series: the same current flows through both, and the total voltage is the sum of their voltages. An ammeter in the circuit and a voltmeter between the ends of both.'))
-    return FIG(s,'os1',[t('La corriente no tiene otro camino, así que por las dos resistencias pasa la misma.','The current has no other path, so the same one flows through both resistors.'),
-      t('La tensión de la fuente se reparte entre las dos. La total, %s, es la suma de %s y %s.','The voltage of the supply is shared between the two. The total, %s, is the sum of %s and %s.')%(it('V'),it('V','1'),it('V','2')),
+    return FIG(s,'os1',[t('La corriente, %s, no tiene otro camino, así que por las dos resistencias pasa la misma.','The current, %s, has no other path, so the same one flows through both resistors.')%it('I'),
+      t('La tensión de la fuente se reparte, más en la resistencia mayor, %s. La total, %s, es la suma de %s y %s.','The voltage of the supply is shared, more across the larger resistor, %s. The total, %s, is the sum of %s and %s.')%(it('R','2'),it('V'),it('V','1'),it('V','2')),
       t('Con el doble de tensión pasa el doble de corriente. Es la ley de Ohm.','With twice the voltage, twice the current flows. This is Ohm’s law.')],1)
 def para(en):
     t=lambda a,b:b if en else a
-    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NA)+P([(104,30),(222,30)])+P([(150,30),(150,70)])+P([(222,30),(222,70)])+RE(150,88,'',1)+RE(222,88,'',1)+P([(150,106),(150,148)])+P([(222,106),(222,148)])+P([(222,148),(30,148),(30,99)])+PI(30,91)+T(137,93,'_R_~{3}',None,13,'end')+T(209,93,'_R_~{4}',None,13,'end')
-    o+=ND(150,30)+ND(150,148)+P([(222,30),(272,30),(272,75)],None,1.4)+ND(222,30)+ND(222,148)+ME_(272,88,'V',NA)+P([(272,101),(272,148),(222,148)],None,1.4)+io('i3',6)+io('i4',7)
-    o+=T(91,11,t('amperímetro','ammeter'),NA,12.5)+T(268,164,t('voltímetro','voltmeter'),NA,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
-    x=306;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,AZ,x,AZ)+GC('t1',T(x+13,0,'_I_~{3}','#fff',13))+GC('t2',T(x+13,0,'_I_~{4}','#fff',13))+T(x+13,28,'_I_',AZ,14)
+    o=P([(30,86),(30,30),(78,30)])+ME_(91,30,'A',NJ)+P([(104,30),(222,30)])+P([(150,30),(150,70)])+P([(222,30),(222,70)])+RE(150,88,'',1)+RE(222,88,'',1)+P([(150,106),(150,148)])+P([(222,106),(222,148)])+P([(222,148),(30,148),(30,99)])+PI(30,91)+T(137,93,'_R_~{3}',None,13,'end')+T(209,93,'_R_~{4}',None,13,'end')
+    o+=ND(150,30)+ND(150,148)+P([(222,30),(272,30),(272,75)],None,1.4)+ND(222,30)+ND(222,148)+ME_(272,88,'V',AZ)+P([(272,101),(272,148),(222,148)],None,1.4)+io('i3',6)+io('i4',7)
+    o+=T(91,11,t('amperímetro','ammeter'),NJ,12.5)+T(268,164,t('voltímetro','voltmeter'),AZ,12.5)+T(46,116,t('fuente','supply'),None,12.5,'start')
+    x=314;o+=B(x,36,26,102,GR,3,.18)+'<rect class="b1" x="%s" y="104" width="26" height="34" fill="%s"/><rect class="b2" x="%s" y="87" width="26" height="17" fill="%s" opacity=".55"/>'%(x,NJ,x,NJ)+GC('t1',T(x-4,0,'_I_~{3}',NJ,13,'end'))+GC('t2',T(x-4,0,'_I_~{4}',NJ,13,'end'))+T(x+13,28,'_I_',NJ,14)+T(43,24,'_I_',NJ,14)
     s=svg(344,168,o,t('Circuito con dos resistencias en paralelo: la corriente se reparte entre las dos, y el voltímetro mide la tensión común.','Circuit with two resistors in parallel: the current is shared between both, and the voltmeter measures the common voltage.'))
-    return FIG(s,'os2',[t('Las dos están conectadas a los mismos puntos, así que tienen la misma tensión, %s.','Both are connected to the same points, so they have the same voltage, %s.')%it('V'),
-      t('La corriente se reparte, más por la resistencia menor. La total, %s, es la suma de %s e %s.','The current is shared, more through the smaller resistor. The total, %s, is the sum of %s and %s.')%(it('I'),it('I','3'),it('I','4')),
+    return FIG(s,'os2',[t('Las dos resistencias están conectadas a los mismos puntos, así que tienen la misma tensión, %s.','Both resistors are connected to the same points, so they have the same voltage, %s.')%it('V'),
+      t('La corriente se reparte, más por la resistencia menor, %s. La total, %s, es la suma de %s e %s.','The current is shared, more through the smaller resistor, %s. The total, %s, is the sum of %s and %s.')%(it('R','3'),it('I'),it('I','3'),it('I','4')),
       t('Con el doble de tensión pasa el doble de corriente por cada una. Es la ley de Ohm.','With twice the voltage, twice the current flows through each one. This is Ohm’s law.')],1)
 def p0(en):
     t=lambda a,b:b if en else a;o=''
