@@ -10,6 +10,11 @@ def GC(k,q,ex=''):return '<g class="%s"%s>%s</g>'%(k,(' '+ex if ex else ''),q)
 def PA(k,d='',c=None,w=1.7,ds=None,ex='',fi='none'):return '<path class="%s" d="%s"%s%s/>'%(k,d,st(c,w,fi,ds),(' '+ex if ex else ''))
 TR=lambda x,y,g=None:'transform="translate(%s %s)%s"'%(f(x),f(y),' rotate(%s)'%f(g) if g else '')
 NV='style="visibility:hidden"' # lo que quieto no se ve
+# una carga con su signo dentro, positiva (roja) o negativa (pizarra), como las que se ven en los montajes; y el campo magnético que entra en el papel
+def QC(x,y,g=1,r=5):k=r*.52;return Bc(x,y,r,RO if g>0 else PZ)+L(x-k,y,x+k,y,'#fff',1.5)+(L(x,y-k,x,y+k,'#fff',1.5) if g>0 else '')
+def BE(x,y,r=5):k=r*.62;return C(x,y,r,AZ,1.4)+L(x-k,y-k,x+k,y+k,AZ,1.4)+L(x-k,y+k,x+k,y-k,AZ,1.4)
+# el mismo signo, dentro de una frase
+BEf='<svg viewBox="0 0 12 12" style="width:.92em;height:.92em;vertical-align:-.1em" stroke-linecap="round" aria-hidden="true">'+BE(6,6)+'</svg>'
 # flecha y cota en un solo trazo con su clase (las mueven DFL y DCO)
 def pun(x,y,a,s):return 'M%s %sL%s %sL%s %sZ'%tuple(f(v) for v in (x,y,x-s*math.cos(a+.42),y-s*math.sin(a+.42),x-s*math.cos(a-.42),y-s*math.sin(a-.42)))
 def FL(k,x1,y1,x2,y2,c=None,w=2,s=8,ex=''):

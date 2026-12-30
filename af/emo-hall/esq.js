@@ -8,7 +8,7 @@ ESQ=x=>{const q=dibE(x),T=CHO.k;q.titulo();
  // la hoja, con sus contactos: uno arriba y dos abajo, con el potenciómetro entre ellos
  q.rec(66,46,60,28,0,'#dfe3e6',T,1.2);for(const a of[78,96,114])for(const b of[52.6,68.2])q.aspa(a,b);q.fl('#b3420c',1.6,73,60.4,92,60.4,5);q.le([['I']],98,63.8,11.5,'c','#b3420c');q.le([['B']],113.5,64,11.5,'c',CHO.B);
  q.ln(T,1.4,[90,74],[90,82.6],[92,82.6]);q.ln(T,1.4,[102,74],[102,82.6],[100,82.6]);q.rec(91,80,10,5.2,0,'#fdfdfb');q.fl(CHO.b,1.8,96,93,96,85.4,4.6);for(const [a,b] of[[96,46],[90,74],[102,74],[66,60],[126,60]])q.dot(a,b,T,1.6);
- q.fue(20,76,9,'cc');q.med(42,60,8,[['A',0,1]],'#d9622b');q.tt(LNG.t(['fuente','de la placa'],['source of','the plate']),32,75,'left');q.tt(LNG.t('hoja de cinc','zinc sheet'),99,43.2,'left',6.4);q.tt(LNG.t('compensación','compensation'),85.5,92.6,'right');
+ q.fue(20,76,9,'cc');q.med(42,60,8,[['A',0,1]],'#d9622b');q.tt(LNG.t(['fuente','de la hoja'],['source of','the foil']),32,75,'left');q.tt(LNG.t('hoja de zinc','zinc foil'),99,43.2,'left',6.4);q.tt(LNG.t('compensación','compensation'),85.5,92.6,'right');
  // teslámetro, con su sonda junto a la hoja
  q.ln(T,1.5,[59,32],[74,32],[74,44]);q.rec(72.4,43.4,3.2,10,.8,'#33363b',T,.4);q.rec(10,25.5,49,13,2,'#f4f4f0');q.tt(LNG.t('teslámetro','teslameter'),34.5,34.8);
  q.rec(143,45,29,35,2,'#f4f4f0');q.le([['× 10',0,1,'5']],157.5,66,11,'c');q.tt(LNG.t('amplificador','amplifier'),155,41.6,'left');q.med(194,62.5,8.6,[['V',0,1]],'#2b6cb8');q.le([['U']],179,66.4,11.5,'c');

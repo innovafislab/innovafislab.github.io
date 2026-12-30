@@ -93,13 +93,13 @@ mandoK('po',PLA.P,{get:()=>S.p,set:setP,p:.002,r:.1},KEYS.pla.dbl);
 const HLG={I:[SRP.A.B],B:[SRB.A.B],P:[PLA.P.B]};
 /* ================= lectura ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g};
-const PIN=mkPin('pinL','','Lo que marcan los tres aparatos de medida',{cls:'lect fix lcds'});PIN.el.append(repite(fig('Placa, <i>I</i>',MIP.L.dom()),MIP.L),repite(fig('Campo <i>B</i> (mT)',TES.L.dom()),TES.L),repite(fig('Amplificador, <i>U</i>',MUV.L.dom()),MUV.L));
+const PIN=mkPin('pinL','','Lo que marcan los tres aparatos de medida',{cls:'lect fix lcds'});PIN.el.append(repite(fig('Hoja, <i>I</i>',MIP.L.dom()),MIP.L),repite(fig('Campo <i>B</i> (mT)',TES.L.dom()),TES.L),repite(fig('Amplificador, <i>U</i>',MUV.L.dom()),MUV.L));
 ventanitas(PIN,{port:['vfi','viz','vsd','vde'],movil:['vsi','vfi','viz','vsd'],tumb:['vfi','vsi','viz','vsd']});hojaFit(()=>LAY[LK].ho);
 DESK.more=()=>{const L=[];if(!TALL)for(const x of[TBL.x0+.010,TBL.x1-.010])for(const [y,z] of[[.02,BAN.f],[BAN.y,BAN.f-.01]])L.push(V3(x,y,z));for(const [q,w] of[[RT.mi,.115],[RT.mu,.130]])if(q.visible)for(const x of[-1,1])L.push(hacia(q.matrixWorld,x*w*.42,0,.0130));return L};
 /* ================= panel ================= */
-mcSl(()=>({l:()=>'<span class="pq">Corriente placa</span><span class="gq">Placa</span>',n:'Corriente de la placa',a:0,b:10,s:.05,f:.5,g:()=>S.i,w:setI,hl:'I'}));
+mcSl(()=>({l:()=>'<span class="pq">Corriente hoja</span><span class="gq">Hoja</span>',n:'Corriente de la hoja',a:0,b:10,s:.05,f:.5,g:()=>S.i,w:setI,hl:'I'}));
 mcSl(()=>({l:()=>'<span class="pq">Corriente bobinas</span><span class="gq">Bobinas</span>',n:'Corriente de las bobinas',a:0,b:5,s:.01,f:.05,g:()=>S.b,w:setB,hl:'B'}));
-mcSl(()=>({l:()=>'Comp<span class="pq">ensación</span><span class="gq">.</span>',n:'Potenciómetro de la placa',a:-1,b:1,s:.0005,f:.001,g:()=>S.p,w:setP,hl:'P'}));
+mcSl(()=>({l:()=>'Comp<span class="pq">ensación</span><span class="gq">.</span>',n:'Potenciómetro de compensación',a:-1,b:1,s:.0005,f:.001,g:()=>S.p,w:setP,hl:'P'}));
 mcActs([{go:true,h:()=>S.on?'Quitar campo':'Poner campo',on(){setOn(!S.on)}},{h:()=>zb&&zb.key==='ho'?'Volver al montaje':'Ver el esquema',on(){zoomTo('ho',...hojaV());mcSync()}}]);
 //@@FILE dib.js
 //@@FILE ayu.js

@@ -1,8 +1,9 @@
 {
 //@@FILE cua_dib.js
-// El dibujo de la guía (af/esq/emo_hal.py): los portadores avanzan; con el campo se desvían hasta que la carga de los bordes equilibra la fuerza, y entonces vuelven a ir rectos
-DIBG('.hal',(s,P)=>{const E=DE(P),X=70,Y=38,W=170,H=72,po=[...E.po.children].map((e,i)=>{const y=15+(i*7%17)/16*(H-30)+2.5*Math.sin(i*5.3);return{e,x:(i+.5)/17*W+3.5*Math.sin(i*4.1),y,y0:y}});return {T:[4,6,5.4],ini:[0,1],pinta(k,q,dt){
- // c: la carga acumulada, de 0 a 1; mientras falta, los portadores se desvían
- const c=k===0?(dt?1-DSU(q/.6):0):k===1?DTR(q,.6,5.6):1,b=k?1:dt?1-DTR(q,0,.5):0,d=k===1&&q>.4?(1-c)*22:0;for(const o of po){o.x+=dt*44;if(o.x>0)o.y-=dt*d*(1+o.x/W);if(o.x>W+4||o.y<6){o.x-=W+8;o.y=o.y0}DX(o.e,X+o.x,Y+o.y)}
- DV(E.ca,b);[...E.ac.children].forEach((e,i)=>DV(e,DTR(c,[4,1,6,0,3,7,2,5][i]/8,[4,1,6,0,3,7,2,5][i]/8+.12)));[...E.fa.children].forEach((e,i)=>DV(e,DTR(c,[4,1,6,0,3,7,2,5][i]/8,[4,1,6,0,3,7,2,5][i]/8+.12)));DV(E.fz,k===2?DTR(q,.3,.8):0);DX(E.ag,172,138,-45*0+(c*42))}}});
+// El dibujo de la guía (af/esq/emo_hal.py): las cargas avanzan; con el campo se desvían hacia el borde superior hasta que el campo eléctrico que crean equilibra la fuerza magnética, y entonces vuelven a ir rectas
+DIBG('.hal',(s,P)=>{const E=DE(P),X=62,Y=46,W=186,H=78,M=Y+H/2,G=62,po=P.l('po'),or=[4,1,6,0,3,7,2,5];let f=0;return {T:[4,6.4,5.6],ini:[0,1],pinta(k,q,dt){
+ // c: la carga acumulada en los bordes, de 0 a 1; f: lo que ha avanzado la corriente. En el último caso acaba con la carga que lleva las fuerzas en el centro
+ const c=k===0?0:k===1?DTR(q,.8,6):1,b=k===0?(dt?1-DTR(q,0,.4):0):k===1?DTR(q,0,.6):1;f=k===2?31+G*(q-5.6)/1.4:f+dt*G/1.4;
+ po.forEach((e,i)=>{const x=((f+G*i)%W+W)%W,s=k===1?DTR(q,.4,.9)*(1-c)*92*(x/W)**1.7:0,y=Math.max(Y+7,M-s);DX(e,X+x,y);DV(e,y>Y+16?1:DTR(y,Y+7,Y+16))});
+ DV(E.fm,b);DV(E.tm,b);DFL(E.fe,0,5,0,5+18*c,7);DV(E.te,DTR(c,.35,.6));DV(E.ca,b);DV(E.ee,c);DV(E.uh,c);for(const [g,n] of[['ac',0],['fa',1]])[...E[g].children].forEach((e,i)=>{const j=i/3|0,r=or[j]/8;DV(e,DTR(c,r*.9,r*.9+.1))})}}});
 }

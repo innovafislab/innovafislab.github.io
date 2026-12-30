@@ -12,7 +12,7 @@ const MIP=polimetro({k:'mi',tumb:1,col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM
 const HZ=haz(SC,{P1:['r',190],P2:['r',170],P3:['b',150],C1:['y',150],C2:['y',130],C3:['k'],H1:['r',110],H2:['b',110],U1:['r',190],U2:['b',190]}),HR=haz(SC,{M1:['n',110],M2:['n',110],M3:['n',110],M4:['n',110]},{r:.0032}),HS=haz(SC,{S1:['n',180]},{r:.0024});
 const CIP=['P1','P2','P3'],CIB=['C1','C2','C3'],COR=corrientes(HZ,[...CIP,...CIB]);
 /* ================= rótulos en la mesa ================= */
-const RT={mi:mesaT(0,0,0,'CORRIENTE','I, por la placa',.115),mu:mesaT(0,0,0,'TENSIÓN','a la salida del amplificador',.130)};
+const RT={mi:mesaT(0,0,0,'CORRIENTE','I, por la hoja de zinc',.115),mu:mesaT(0,0,0,'TENSIÓN','a la salida del amplificador',.130)};
 /* ================= la hoja con el esquema (lo que lleva impreso, en esq.js) ================= */
 let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás
 /* ================= lo que no se ve: la corriente de la hoja, la carga de sus bordes y el campo ================= */
@@ -25,6 +25,6 @@ const LFL=[-.0085,-.0028,.0028,.0085].map((o,j)=>{const x=HI.ex+o,y0=HI.b0+HI.a/
 // corriente de la hoja: cinco hilos a lo largo de la cinta, de la toma de delante a la de la varilla
 const HJ={c:{}},HJN=['j0','j1','j2','j3','j4'],COJ=corrientes(HJ,HJN,{r:.00085}),CAH=new THREE.Group();PLA.g.add(CAH);CAH.visible=false;for(const n of HJN){const e=COJ.L[n];e.m.depthTest=false;e.q.renderOrder=11}
 const hojaC=()=>{HJN.forEach((n,i)=>{const y=(i-2)*.0048,P=[.0680,.0400,.0200,0,-.0200,-.0400,-.0680].map(z=>hacia(PLA.W,.0014,y*(Math.abs(z)>.06?.55:1),z)),c=new THREE.CatmullRomCurve3(P);c.L=c.getLength();HJ.c[n]=c});COJ.pon()};
-// signos en los bordes de la hoja: su número sigue a la tensión Hall
-const CAS=[1,-1].map(s=>{const o=cargas(CAH,[0,-2,2,-1,1,-3,3].map(i=>[.0016,s*.0150,i*.0056]),s,.0056);o.q.material.depthTest=false;o.q.renderOrder=16;return o}),LTI=letra(CAH,'I',[.0020,.0200,.0660],.026,'#b45309');
+// signos en los bordes de la hoja: su número sigue a la tensión Hall. Los negativos, de color pizarra, como en el dibujo de la guía, porque el azul es el del campo magnético
+const CAS=[1,-1].map(s=>{const o=cargas(CAH,[0,-2,2,-1,1,-3,3].map(i=>[.0016,s*.0150,i*.0056]),s,.0056);o.q.material.depthTest=false;o.q.renderOrder=16;if(s<0)o.q.material.fragmentShader=o.q.material.fragmentShader.replace('vec3(.10,.37,.85)','vec3(.20,.25,.31)');return o}),LTI=letra(CAH,'I',[.0020,.0200,.0660],.026,'#b45309');
 mueven();
