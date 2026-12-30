@@ -1,8 +1,8 @@
 // péndulos acoplados de FAI: la práctica entera, medida como un alumno. Los tiempos se leen en la pantalla del cronómetro; al pararlo a mano se falla unas centésimas
 require('./base.js')({p:'_fai-aco.html',w:1440,h:860},async({p,U,ev,w,ok})=>{
  const g=()=>{let u=0;for(let i=0;i<12;i++)u+=Math.random();return u-6},med=L=>L.reduce((a,b)=>a+b)/L.length,sig=L=>{const m=med(L);return Math.sqrt(L.reduce((a,b)=>a+(b-m)**2,0)/(L.length-1)/L.length)},aju=(x,y)=>{const n=x.length,X=med(x),Y=med(y),B=x.reduce((s,q,i)=>s+(q-X)*(y[i]-Y),0)/x.reduce((s,q)=>s+(q-X)**2,0),A=Y-B*X,r=x.reduce((s,q,i)=>s+(q-X)*(y[i]-Y),0)/Math.sqrt(x.reduce((s,q)=>s+(q-X)**2,0)*y.reduce((s,q)=>s+(q-Y)**2,0)),sr=Math.sqrt(y.reduce((s,q,i)=>s+(q-A-B*x[i])**2,0)/(n-2)),sx=x.reduce((s,q)=>s+(q-X)**2,0);return {A,B,r,eB:sr/Math.sqrt(sx),eA:sr*Math.sqrt(1/n+X*X/sx)}};
- // t10: se sueltan, se cuentan diez máximos de la pesa 1 a la derecha y se para; er: lo que se falla (s)
- const t10=(m,er)=>ev(([m,er])=>{const A=__app,D=A.D,h=.01;A.soltar(m);for(let i=0;i<2e4&&!(D.e===1&&!D.es);i++)A.paso(h);let n=0,a=D.x[0],b=a,tm=0;for(let i=0;i<1e5&&n<10;i++){A.paso(h);const c=D.x[0];if(b>a&&b>=c&&b>.012&&D.t>.5){n++;tm=D.t-h}a=b;b=c}
+ // t10: se sueltan, se cuentan diez llegadas de la pesa 1 a la izquierda, de donde salió, y se para; er: lo que se falla (s)
+ const t10=(m,er)=>ev(([m,er])=>{const A=__app,D=A.D,h=.01;A.soltar(m);for(let i=0;i<2e4&&!(D.e===1&&!D.es);i++)A.paso(h);let n=0,a=-D.x[0],b=a,tm=0;for(let i=0;i<1e5&&n<10;i++){A.paso(h);const c=-D.x[0];if(b>a&&b>=c&&b>.012&&D.t>.5){n++;tm=D.t-h}a=b;b=c}
    // el máximo se ve pasar; la mano para el cronómetro er segundos después (o antes: se deshace)
    const t=tm+er;if(t>D.t)while(D.t<t-1e-9)A.paso(Math.min(h,t-D.t));else{D.ct+=t-D.t;D.t=t}A.crono();return [Math.round(D.ct*100)/100,D.con]},[m,er]);
  const masa=M=>ev(M=>{const A=__app,D=A.D;A.setM(M);for(let i=0;i<4000&&!(A.puestas()&&!D.e&&Math.abs(D.Me*1000-M)<1e-4);i++)A.paso(.01);return [D.Me,D.pi.length]},M);

@@ -1,18 +1,20 @@
 /* ================= estado y física: la misma que la simulación con código ================= */
-// Los dos modos normales: en fase, con la frecuencia w1; en oposición, con w2, que crece con la masa M del centro (g). x: separación de cada pesa de su sitio (m), positiva hacia la derecha
-const G9=9.81,W1=Math.sqrt(G9/HP.Le),A0=.02,W2=M=>Math.sqrt(W1*W1+HP.c*M),AMP_={1:[A0,0],2:[0,A0],3:[A0/2,A0/2]},xde=(m,M,t)=>{const a=AMP_[m][0]*Math.cos(W1*t),b=AMP_[m][1]*Math.cos(W2(M)*t);return [a+b,a-b]};
+// Los dos modos normales: en fase, con la frecuencia w1; en oposición, con w2, que crece con la masa M del centro (g). x: separación de cada pesa de su sitio (m), positiva hacia la derecha. A0: desde dónde se sueltan, a unos 2 cm, como dice la ficha, y hacia la izquierda: en oposición, el 1 a la izquierda y el 2 a la derecha
+const G9=9.81,W1=Math.sqrt(G9/HP.Le),A0=-.02,W2=M=>Math.sqrt(W1*W1+HP.c*M),AMP_={1:[A0,0],2:[0,A0],3:[A0/2,A0/2]},xde=(m,M,t)=>{const a=AMP_[m][0]*Math.cos(W1*t),b=AMP_[m][1]*Math.cos(W2(M)*t);return [a+b,a-b]};
 const LAB={c:COD.c||''},SESV=1;
 // m: cómo se sueltan (1, en fase; 2, en oposición; 3, solo el 1); M: masa del centro, con el portapesas (g); v: 1, oscilando; 0, en reposo; c: 1, la cinta, midiendo L; 0, en la mesa
 const initState=()=>({m:1,M:30,v:1,c:0});let S=initState();
-// e: 0, en reposo; 1, sueltos; 2, las manos los llevan, cada una el suyo, desde x0 y con la velocidad v0. os: cómo y con qué masa oscilan, mientras van sueltos; vx: su velocidad. t: segundos desde que se soltaron; x: separaciones; ct, con: cronómetro y si corre; pa: todo parado; es: cómo hay que soltarlos cuando la mano acabe con las pesas
+// e: 0, en reposo; 1, sueltos; 2, las manos los llevan, cada una el suyo: f: 0, al punto de equilibrio; 1, de ahí a donde los sueltan (to). Cada tramo dura Tr, y salen de x0 con la velocidad v0. os: cómo y con qué masa oscilan, mientras van sueltos; vx: su velocidad. t: segundos desde que se soltaron; x: separaciones; ct, con: cronómetro y si corre; pa: todo parado; es: cómo hay que soltarlos cuando la mano acabe con las pesas
 // c: el camino de la cinta, de la mesa (0) a donde mide (1). pi: pesas puestas en el portapesas, de abajo arriba; mo: la que se está moviendo; Me: masa que ya cuelga (kg)
-const D={e:0,t:0,x:[0,0],x0:[0,0],v0:[0,0],os:null,vx:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0,c:0};
+const D={e:0,f:0,t:0,x:[0,0],x0:[0,0],v0:[0,0],os:null,vx:[0,0],T:0,Tr:.45,to:null,ct:0,con:false,pa:false,es:0,pi:[0],mo:null,Me:.030,pMe:0,c:0};
 const PUE=()=>{const q=[0];if(S.M===50||S.M===60)q.push(1);if(S.M===40||S.M===60)q.push(2);return q},puestas=()=>!D.mo&&(q=>q.length===D.pi.length&&q.every(i=>D.pi.includes(i)))(PUE()),mPi=()=>.010+D.pi.reduce((s,i)=>s+PES[i].m/1000,0);
 const sig=()=>{mcSync();invalidate()};
-// Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va por donde tiene los dedos abiertos: así ninguno cruza la pesa ni su varilla. Se apartan deprisa (VMN): la de un lado tiene detrás la pesa que acaba de soltar
-const VMN=2.2,GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.52:-.52,.50,.70)));
-// Las manos cogen las dos pesas, las llevan a su sitio de salida (o al reposo) y, al llegar, las sueltan a la vez. Si ya se movían, las paran sin tirones
-function lleva(to,s){if(D.e!==2)for(const g of GMA)g.coge(D.e===1);D.e=2;D.T=0;D.to=to;D.es=s}
+// Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va por donde tiene los dedos abiertos: así ninguno cruza la pesa ni su varilla. Al soltarlas en fase se apartan deprisa (VMN), porque la del 2 tiene detrás la pesa que acaba de soltar; en los otros dos casos la pesa se va hacia el otro lado, y se ve cómo se abren los dedos
+const VMN=()=>S.m===1?2.2:1.2,GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.52:-.52,.50,.70)));
+// Las manos cogen las dos pesas, las paran sin tirones en su punto de equilibrio y se quedan ahí un momento (TQ, s). Desde él, despacio (TS), las llevan a donde las van a soltar: en fase, las dos hacia el mismo lado; en oposición, se abren; con «Solo el 1», una lo lleva y la otra sujeta el 2 en su sitio. Esperan (TE) y las sueltan a la vez.
+// El profesor, 30 dic 2026: «partiendo del punto de equilibrio, que se vea que se abren las dos manos […]; no sé si es que se hace muy rápido o no se aprecia bien». Antes iban derechas de donde estuvieran, en 0,4 s
+const TQ=.50,TS=1.10,TE=.50;
+function lleva(to,s){if(D.e!==2)for(const g of GMA)g.coge();D.e=2;D.f=0;D.T=0;D.to=to;D.es=s}
 const oscila=dt=>{const a=D.x;D.t+=dt;D.x=xde(D.os[0],D.os[1],D.t);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt)};
 function soltar(m=S.m){S.m=m;S.v=1;D.pa=false;D.ct=0;D.con=false;CR.libre();S.c=0;if(D.c)D.es=1;else if(puestas())lleva(xde(m,S.M,0),1);else{D.es=1;if(D.e!==2)lleva([0,0],0),D.es=1}sig()}
 function suelta(){D.e=1;D.t=0;D.os=[S.m,S.M];D.x=xde(S.m,S.M,0);D.es=0;D.ct=0;D.con=S.m<3;CR.libre();for(const g of GMA)g.suelta()}
@@ -31,11 +33,12 @@ function pesasT(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(
 function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesasT(dt),re=false;if(cPaso(dt))mv=true;if(!D.pa){
  if(D.con){D.ct=Math.min(5999.99,D.ct+dt);re=true}
  if(D.e===2){mv=true;if(!GMA.every(g=>g.cogida)){if(D.os)oscila(dt)} // hasta que las manos llegan, siguen como iban
-  else{if(!D.T){D.x0=D.x.slice();D.v0=D.os?D.vx:[0,0];D.os=null;D.Tr=.20+9*Math.max(Math.abs(D.to[0]-D.x[0]),Math.abs(D.to[1]-D.x[1]))}
-   D.T+=dt;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>D.to[i]+(D.x0[i]-D.to[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);if(u>=1){D.x=D.to.slice();if(D.es&&(D.to[0]||D.to[1])){if(D.T>D.Tr+.14)suelta()}else{D.e=0;for(const g of GMA)g.suelta()}mcSync()}}}
+  else{const a=D.x,q=D.f?D.to:[0,0];if(!D.T){D.x0=a.slice();D.v0=D.vx;D.os=null;const m=Math.max(Math.abs(a[0]),Math.abs(a[1]));D.Tr=D.f?TS:m>1e-5?.25+11*m:.001}
+   D.T+=dt;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>q[i]+(D.x0[i]-q[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt);
+   if(u>=1){D.x=q.slice();D.vx=[0,0];if(!D.es||!D.to[0]&&!D.to[1]){D.e=0;for(const g of GMA)g.suelta();mcSync()}else if(D.T>D.Tr+(D.f?TE:TQ)){D.T=0;if(D.f)suelta(),mcSync();else D.f=1}}}}
  else if(D.e===1){oscila(dt);mv=true}
  if(!D.e&&D.es&&!D.c&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true;
- GMA.forEach((g,i)=>{if(g.paso(D[i?'mb':'ma'][0]===2?dt*VMN:dt))mv=true})}
+ GMA.forEach((g,i)=>{if(g.paso(D[i?'mb':'ma'][0]===2?dt*VMN():dt))mv=true})}
  if(CR.paso(dt))re=true;CHR.set(CR.txt);if(mv)wSync();return mv||re}
 /* ================= todo en su sitio ================= */
 // Dónde quedan los nudos: con las dos pesas a una distancia dada de su sitio, los hilos se colocan de modo que el conjunto queda lo más bajo posible (los nudos no pesan). Ángulos de los hilos de arriba, por el método de Newton, desde los del fotograma anterior
@@ -65,7 +68,7 @@ function pone(p,j,q){const n=D.pi.indexOf(j),b=n<0?D.pi:D.pi.slice(0,n);let y=-P
  const e=V3(Math.cos(p.a),0,-Math.sin(p.a)),up=.0075,c=T.clone().addScaledVector(e,-.036);c.y+=up;
  if(q<.58){const s=ease(q/.58);p.g.position.copy(p.s).lerp(c,s);p.g.position.y=p.s.y+(c.y-p.s.y)*ease(Math.min(1,q/.44));p.g.position.z+=.030*Math.sin(Math.PI*s);p.g.quaternion.setFromAxisAngle(EY_,p.sa+(p.a-p.sa)*s)}
  else{const w=(q-.58)/.42,a=ease(cl(w/.66,0,1)),d=cl((w-.66)/.34,0,1);p.g.position.copy(c).addScaledVector(e,.036*a);p.g.position.y=c.y-up*d*d;p.g.quaternion.copy(QB)}}
-function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;D.e=0;D.x=[0,0];D.os=null;D.ct=0;D.con=false;CR.libre();if(S.v)S.c=0;D.c=S.c;CTA.ext(S.c?cRec().ex:CIN.e0);cPon();for(const g of GMA)g.fuera();K_.a=[equil(D.Me)[0],-equil(D.Me)[0]];if(S.v)suelta();CHR.set(CR.txt);wSync();invalidate()}
+function applyState(){D.pi=PUE();D.mo=null;D.Me=mPi();D.pMe=0;D.pa=false;D.es=0;D.e=0;D.x=[0,0];D.vx=[0,0];D.os=null;D.ct=0;D.con=false;CR.libre();if(S.v)S.c=0;D.c=S.c;CTA.ext(S.c?cRec().ex:CIN.e0);cPon();for(const g of GMA)g.fuera();K_.a=[equil(D.Me)[0],-equil(D.Me)[0]];if(S.v)suelta();CHR.set(CR.txt);wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={m:Math.round(f('m',1,3,1)),M:cl(Math.round(f('M',30,60,30)/10)*10,30,60),v:Math.round(f('v',0,1,1)),c:s.c?1:0}}
 /* ================= vistas y piezas que se manejan ================= */
