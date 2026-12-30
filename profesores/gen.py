@@ -13,9 +13,11 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
-    suelta encima entra en ella. Al pulsar una miniatura, la foto se abre encima de la página y ocupa casi toda la ventana, con flechas para pasar a las demás y sus miniaturas a la derecha (si hay más de tres, el «+3» lo abre por la cuarta).
-    Al pulsar la foto se amplía la parte que se ha pulsado, y se mueve con la rueda o con dos dedos. Se cierra pulsando fuera. En la página de fotos de cada práctica se abre igual, pero de una en una y sin flechas: allí cada foto es un archivo y SharePoint no le dice cuáles son las demás.
-    (El profesor, 30 dic 2026: «lo que quiero yo es ver las fotos más en grande, poder hacer zoom sobre una foto […] que se pueda ir a la siguiente sin tener que andar cerrándola».) En el móvil no cambia: allí ya se veían grandes y se amplían con los dedos.
+    suelta encima entra en ella. Al pulsar una miniatura se abre visor.html, en la web del grupo y en otra pestaña, con todas las fotos de la práctica:
+    se amplía con la rueda, se mueve arrastrando, tiene flechas y miniaturas, y su ✕ (o Escape) cierra la pestaña y deja la página donde estaba. Si hay más de tres fotos, el «+3» lo abre por la cuarta. En la página de fotos de cada práctica
+    se abre igual, pero de una en una: allí cada foto es un archivo suelto y SharePoint no dice cuáles son las demás. (El profesor, 30 dic 2026: «me parece mucho más ágil si se puede ampliar con el scroll y además mover con la mano […] una X arriba».)
+    El visor no lleva ninguna foto ni lista: se le dice en la dirección cuáles pedir, y las pide a SharePoint con la cuenta de quien mira. Tiene que estar en la web porque SharePoint no admite programas en sus páginas; hecho solo con
+    sus «tarjetas» se probó el mismo día, y ni se podía mover con la mano ni poner una ✕. En el móvil no cambia: allí ya se veían grandes y se amplían con los dedos.
   · En el móvil hay otra entrada, SitePages/Movil/Inicio.aspx, y profesores.html elige según el tamaño de la pantalla: los documentos y un menú con los once laboratorios, todo en una
     pantalla sin moverla. Cada laboratorio es una página (SitePages/Movil/<número de su carpeta>.aspx) con las prácticas en tarjetas bajas: una foto, el nombre y los mismos tres botones.
     Las fotos de cada práctica tienen su propia página (SitePages/Movil/F<número de su carpeta>.aspx), con el aspecto de una ventana: arriba, siempre a la vista, el nombre y una cruz;
