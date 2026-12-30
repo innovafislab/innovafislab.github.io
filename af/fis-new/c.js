@@ -99,8 +99,8 @@ tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g,HLF.B.g])g.userData.noFit=true;
-// de frente cuentan también la mano y lo que se ve de su manga
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-385,y,z);return o};
+// de frente cuentan también la mano, sin su manga, y otro tanto de aire al otro lado: así el carril queda en el centro (el profesor, 30 dic 2026: «que la parte de la mano no le des tanto espacio»)
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(TALL?1550:1710,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-225,y,z);return o};
 
 // En el móvil de pie, la vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
 zoomA=(z=>(x,y,nd)=>{const d=D0,t=TG0.clone(),v=nd>dist&&D0?fitDesk({az,el}):null;if(v){D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg)}z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);

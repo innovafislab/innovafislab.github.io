@@ -166,10 +166,10 @@ function bloqueN(par){const g=new THREE.Group(),p=new THREE.Group();par.add(g);g
  return {g,p,B,P,enc:s=>mul(Mm(s*w/2,2,0,0,s*Math.PI/2),Mm(0,0,1.6)),cab:Mm(xc,h/2+18.4,0),var:[xv,h/2]}}
 
 /* ----- canaleta de enchufes de la mesa: sobre ella está el cronómetro, como en la foto del 25 de septiembre de 2024 ----- */
-// Caja de PVC gris claro con su tapa a presión, a lo largo de toda la mesa. Origen: el centro de su planta, en la mesa; x, a lo largo; +z, hacia quien mira. CANA: altura y distancia a la cara de delante
+// Caja de PVC casi blanco, más claro que el aluminio del carril (el profesor, 30 dic 2026), con su tapa a presión, a lo largo de toda la mesa. Origen: el centro de su planta, en la mesa; x, a lo largo; +z, hacia quien mira. CANA: altura y distancia a la cara de delante
 const CANA={h:112,z:78};
-MF.can=mat('#a7a8a5',.42,0,{grain:.000012,gs:.016,cloud:.05,scr:.06,dust:.02,id:'can',frag:'{float w=max(fwidth(vWP.x),1e-5),d=min(abs(vWP.x-.610),abs(vWP.x+.985)),k=clamp((.00035-d)/w+.5,0.,1.)*min(1.,.0009/w+.2)*step(.0850,vWP.y);diffuseColor.rgb*=1.-.55*k;}'}); // con la junta entre dos tramos de tapa
-MF.enl=mat('#cfcecb',.34,0,{grain:.000008,gs:.02,cloud:.05,scr:.08,dust:.02,id:'enl'});
+MF.can=mat('#c6c7c4',.42,0,{grain:.000012,gs:.016,cloud:.05,scr:.06,dust:.02,id:'can',frag:'{float w=max(fwidth(vWP.x),1e-5),d=min(abs(vWP.x-.610),abs(vWP.x+.985)),k=clamp((.00035-d)/w+.5,0.,1.)*min(1.,.0009/w+.2)*step(.0850,vWP.y);diffuseColor.rgb*=1.-.55*k;}'}); // con la junta entre dos tramos de tapa
+MF.enl=mat('#dedddb',.34,0,{grain:.000008,gs:.02,cloud:.05,scr:.08,dust:.02,id:'enl'});
 function canalN(B,m,x0,x1){const d=[[78,0,.6],[78,83,.8],[75.5,84,.3],[75.5,86,.3],[80.5,87,1],[80.5,101,8],[71,112,8],[42,112,.4],[41.6,111.4,.1],[40.4,111.4,.1],[40,112,.4]],S=[...d,...d.slice().reverse().map(p=>[-p[0],p[1],p[2]])];B.push(m).add(perfilX(S,pasosX(x0,x1,40),{cell:.012,fs:4}),MF.can);
  for(const [x,s] of[[x0,-1],[x1,1]])B.add(placaR(redon([[-81.5,0,1],[81.5,0,1],[81.5,101,9],[71.5,113,9],[-71.5,113,9],[-81.5,101,9]],1,5),.0026,.0008,[],2,.02),MF.can,MX(mm(x)+(s<0?-.0026:0),0,0,0,Math.PI/2));B.pop();return B}
 // doble enchufe. Origen: el centro de su marco, en la cara de la canaleta; +z, hacia fuera. ENX: del centro a cada toma; ENZ: la cara de la placa
