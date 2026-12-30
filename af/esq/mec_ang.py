@@ -10,7 +10,7 @@ def pan(g,k='',ex=''):
 def d(en,p):
     t=lambda a,b:b if en else a;yt=Y-RC;xh=XP+RP;ym=Y0+RC*math.radians(FI);o=''
     # la puerta, con su haz de canto; el plato, con lo que lleva girado
-    gx,gy=pt(G0+FI,R0+4);o+=R(gx-13,gy-10,26,20,None,1.7,'none',3)+T(gx,gy-32,t('puerta','gate'),None,12)+T(gx,gy-18,t('y su haz','and beam'),RO,12)
+    gx,gy=pt(G0+FI,R0+4);o+=R(gx-13,gy-10,26,20,None,1.7,'none',3)+T(gx,gy-32,t('puerta','gate'),None,12)+T(gx,gy-18,t('y su haz','beam'),RO,12)
     o+=C(X,Y,R0,None,1.8,'rgba(85,131,196,.12)')+PA('se','','none',1,None,'opacity=".14"',NA)+GC('ra','<path d="%s" fill="%s" opacity=".32"/>'%(''.join('M%s %sL%s %sA44 44 0 0 1 %s %sL%s %sA20 20 0 0 0 %s %sZ'%tuple(f(v) for q in (pt(g-7,20),pt(g-7,44),pt(g+7,44),pt(g+7,20),pt(g-7,20)) for v in q) for g in range(0,360,30)),AZ))
     a,b=pt(G0,53),pt(G0+FI,53);o+=D('M%s %sA53 53 0 0 1 %s %s'%(f(a[0]),f(a[1]),f(b[0]),f(b[1])),NA,1.5)+V(b[0],b[1],math.radians(G0+FI+90-4),NA,7)+T(8,Y+8,'_φ_',NA,16)
     o+=GC('mr',''.join(pan(G0+FI*(j/4)**2) for j in range(5)),'opacity=".2"')+pan(G0+FI,'pn')+Bc(gx,gy,2.8,RO).replace('<circle','<circle class="hz"')+T(pt(G0,R0+13)[0]+14,pt(G0,R0+13)[1]+3,t('pantalla','screen'),None,12.5,'start')

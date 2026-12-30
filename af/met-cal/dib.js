@@ -7,5 +7,5 @@ DIBG('.cal',(s,P)=>{const E=DE(P),X=158,Y=86,hi=[...E.hi.children],HI=[[24,80,12
  // las moléculas: las que ya están sueltas se mueven más, y más deprisa cuanto más caliente
  for(const o of mo){const l=DTR(f,o.u*.94,o.u*.94+.06);o.l=l;const a=.9+(5.5+5*u)*l,w=(5+3*(o.i%3))*(1+.9*u);o.X=o.x+a*Math.sin(h*w*.6+o.i*2.1);o.Y=o.y+a*Math.cos(h*w*.5+o.i*1.3);DA(o.e,{cx:o.X,cy:o.Y})}
  let d='';for(const o of mo)for(const j of[o.i%4<3?o.i+1:-1,o.i<12?o.i+4:-1])if(j>0&&o.l<.3&&mo[j].l<.3)d+=`M${DF(o.X)} ${DF(o.Y)}L${DF(mo[j].X)} ${DF(mo[j].Y)}`;E.en.setAttribute('d',d);DV(E.ro,k===1?DTR(q,.5,.9):0);
- const x=u>0&&!b?286+44*u:234+52*f,y=108-58*(b?0:u);E.cu.setAttribute('d',b?'':`M234 108H${DF(Math.min(286,234+52*f))}`+(u>0?`L${DF(x)} ${DF(y)}`:''));DA(E.pu,{cx:x,cy:y,r:b?0:4});DV(E.t1,b?0:DTR(f,.5,.7));DV(E.t2,k===2?DTR(u,.5,.7):0)}}});
+ const x=u>0&&!b?286+44*u:234+52*f,y=108-58*(b?0:u);E.cu.setAttribute('d',b?'':`M234 108H${DF(Math.min(286,234+52*f))}`+(u>0?`L${DF(x)} ${DF(y)}`:''));DA(E.pu,{cx:x,cy:y,r:b?0:4});DV(E.t1,b?0:DTR(f,.5,.7));DV(E.t2,k===2?DTR(u,.5,.7):0);DV(E.b1,f<.97?1:0);DV(E.b2,f<.97?0:1)}}});
 }

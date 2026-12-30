@@ -7,15 +7,15 @@ def d(en):
     # matraz con su tubo; en la pared de la derecha del tubo, el orificio
     o+=Bc(X,Y,r-2,AZ).replace('<circle','<circle class="ai" opacity=".22"')+GC('mo',''.join(Bc(0,0,2.1,AZ) for i in range(16)))+PA('mu','',AZ,1.8,None,NV)
     o+=D('M%s 12V%sA%s %s 0 1 0 %s %sV52'%(f(X-h),f(yb),r,r,f(X+h),f(yb)),None,1.8,'none')+L(X+h,42,X+h,12,None,1.8)
-    o+=GC('ci',B(-h+1.5,-8.5,2*h-3,17,NA,2),TR(X,48))+K(X-h-13,26,X-h-13,72,'',NA)+T(X-h-22,53,t('cilindro, _m_','cylinder, _m_'),None,12.5,'end')
+    o+=GC('ci',B(-h+1.5,-8.5,2*h-3,17,NA,2),TR(X,48))+T(X-h-9,53,t('cilindro, _m_','cylinder, _m_'),NA,12.5,'end')+L(X+h+1,50,X+h+9,60,GR,1)+T(X+h+7,72,t('orificio','hole'),None,12.5,'start')+GC('tm',T(X-r-9,Y+20,t('aire, como','air, like'),AZ,12.5,'end')+T(X-r-9,Y+35,t('un muelle','a spring'),AZ,12.5,'end'),NV)
     o+=GC('es',F(X+h+3,48,X+h+26,43,AZ,2,7)+T(X+h+30,38,t('aire que','air that'),AZ,12.5,'start')+T(X+h+30,53,t('escapa','escapes'),AZ,12.5,'start'))
-    o+=F(X-r-44,Y,X-r-3,Y,AZ,2.2,8)+T(X-r-24,Y-9,t('aire','air'),AZ,12.5)+T(X,Y+r+16,'_p_, _V_',None,14)
+    o+=F(X-r-44,Y,X-r-3,Y,AZ,2.2,8)+T(X-r-24,Y-9,t('aire','air'),AZ,12.5)+T(X,Y+r+17,t('aire del matraz, _p_, _V_','air in the flask, _p_, _V_'),None,12.5)
     # su altura, con el periodo
-    x,y=222,92;w=108;p=36;o+=F(x,y,x+w+10,y,None,1.5,7)+L(x,y+36,x,y-36,None,1.5)+T(x+w+7,y+17,'_t_',None,14)+T(x+8,y-30,t('altura','height'),None,12.5,'start')+PA('cu',CV(lambda u:y-22*math.sin(2*math.pi*(u-x)/p),x,x+w,90),NA,2.2)+'<circle class="pu" r="0" fill="%s"/>'%NA
-    o+=GC('gt',K(x+p*1.25,y+40,x+p*2.25,y+40,'',NA)+T(x+p*1.75,y+57,'_T_',NA,15)+L(x+p*1.25,y-20,x+p*1.25,y+44,NA,1,'2 3')+L(x+p*2.25,y-20,x+p*2.25,y+44,NA,1,'2 3'))
+    x,y=222,92;w=108;p=36;o+=F(x,y,x+w+10,y,None,1.5,7)+L(x,y+36,x,y-36,None,1.5)+T(x+w+7,y+17,'_t_',None,14)+T(x+8,y-31,t('altura del cilindro','cylinder height'),NA,12.5,'start')+PA('cu',CV(lambda u:y-22*math.sin(2*math.pi*(u-x)/p),x,x+w,90),NA,2.2)+'<circle class="pu" r="0" fill="%s"/>'%NA
+    o+=GC('gt',K(x+p*1.25,y+40,x+p*2.25,y+40,'',None)+T(x+p*1.75,y+57,'_T_',None,15)+L(x+p*1.25,y-20,x+p*1.25,y+44,GR,1,'2 3')+L(x+p*2.25,y-20,x+p*2.25,y+44,GR,1,'2 3'))
     s=svg(344,172,o,t('Un cilindro de masa m oscila en el tubo de un matraz lleno de aire. El aire entra por un lado y escapa por un orificio del tubo cuando el cilindro sube. A la derecha, la altura del cilindro a lo largo del tiempo, con periodo T.','A cylinder of mass m oscillates in the tube of a flask full of air. The air comes in on one side and escapes through a hole in the tube when the cylinder rises. On the right, the height of the cylinder over time, with period T.'))
-    return FIG(s,'adi',[t('El aire empuja el cilindro. Al pasar el orificio, el aire escapa, la presión baja y el cilindro cae.','The air pushes the cylinder. Past the hole, the air escapes, the pressure drops and the cylinder falls.'),
-      t('Al caer comprime el aire del matraz, que lo devuelve hacia arriba, como un muelle.','As it falls it compresses the air in the flask, which pushes it back up, like a spring.'),
+    return FIG(s,'adi',[t('El aire que entra sube el cilindro. Al destapar el orificio, escapa aire, la presión baja y el cilindro cae.','The air coming in lifts the cylinder. Past the hole, air escapes, the pressure drops and the cylinder falls.'),
+      t('Al caer, el cilindro comprime el aire del matraz, que lo devuelve hacia arriba, como un muelle.','As it falls, the cylinder compresses the air in the flask, which pushes it back up, like a spring.'),
       t('Es tan rápido que el aire no intercambia calor. La rigidez de ese muelle depende de %s, y da el periodo, %s.','It is so fast that no heat is exchanged. The stiffness of the spring depends on %s, and gives the period, %s.')%(it('γ'),it('T'))],0)
 DIB={'':d}
 EXP=[('','',['Un cilindro, de masa <i>m</i>, tapa casi sin rozarlo el tubo de un matraz al que llega aire. El cilindro oscila sin pararse, porque en cada subida deja salir por un orificio el aire que ha entrado, y el aire del matraz hace de muelle.',
