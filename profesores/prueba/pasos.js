@@ -1,5 +1,5 @@
 module.exports=async({p,st,foto,pide,W,H})=>{
- const c=await p.evaluate(()=>[...document.querySelectorAll('#g>div')].map(d=>[...d.querySelectorAll('[data-custom-card-path]')].map(e=>{const r=e.parentElement.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height].map(Math.round)}).slice(0,4)));
+ const c=await p.evaluate(()=>[...document.querySelectorAll('#g>div')].map(d=>[...d.querySelectorAll('[data-custom-card-path]')].map(e=>{const r=e.parentElement.parentElement.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height].map(Math.round)}).slice(0,4)));
  console.log(JSON.stringify(c.slice(0,3)));await foto('0');
  await p.mouse.click(c[0][0][0],c[0][0][1]);await foto('1');console.log('abre',await st());
  const A=.82*W,Y=8+.97*H*.46+28;await p.mouse.click(A-16-28,Y);await foto('2');console.log('›',await st());
