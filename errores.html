@@ -123,7 +123,7 @@ h2,h3{margin:0;font-weight:400}
 }
 @media (max-width:920px){
 .esc{grid-template-columns:calc(var(--q)*3) minmax(0,1fr);column-gap:0}
-.esc>.cab,.esc>p{display:none}.esc>.ren:nth-child(3n+1){grid-column:1/-1}.esc>.fle{margin-bottom:var(--q)}
+.esc>:nth-child(3n+1){grid-column:1/-1}.esc>.fle{margin-bottom:var(--q)}.esc>.cab:nth-child(3){margin-bottom:var(--q)}
 }
 @media (max-width:700px){
 :root{--q:16px;--t1:2.2}
@@ -280,7 +280,8 @@ html.dk .xlf:hover svg path{fill:#a4f0c4}
       <div class="ren"><span data-tex="\dfrac{3s}{\sqrt{5}} = 0{,}0041\ \text{s}"></span><span data-tex="t = (0{,}451 \pm 0{,}004)\ \text{s}" data-res></span></div></div>
   </div></div>
   <div class="marg m2"><p class="when"><b class="na">Medidas sueltas.</b> Cada medida se reparte alrededor del valor verdadero según una campana de Gauss cuya anchura es la desviación típica <span data-tex="s"></span> (curva naranja). Entre <span data-tex="-3s"></span> y <span data-tex="+3s"></span> cae el 99,7 % de las medidas: por eso se usa el factor 3. Esta dispersión no disminuye por tomar más medidas.</p>
-    <p class="when"><b class="az">La media.</b> Imagina que la práctica se repite muchas veces, cada vez con <span data-tex="n"></span> medidas, y en cada repetición se calcula la media. Esas medias no salen todas iguales, pero varían mucho menos que las medidas sueltas: se reparten según otra campana de Gauss, centrada en el mismo valor y de anchura <span data-tex="s/\sqrt n"></span> (curva azul). El 99,7 % de esas medias cae dentro de <span data-tex="\pm 3s/\sqrt n"></span>, y ese es el error de la media, <span data-tex="\varepsilon_{\bar t}=3s/\sqrt n"></span>. Si sale menor que la resolución del aparato, se toma la resolución.</p></div>
+    <p class="when"><b class="az">La media.</b> Imagina que la práctica se repite muchas veces, cada vez con <span data-tex="n"></span> medidas, y en cada repetición se calcula la media. Esas medias no salen todas iguales, pero varían mucho menos que las medidas sueltas: se reparten según otra campana de Gauss, centrada en el mismo valor y de anchura <span data-tex="s/\sqrt n"></span> (curva azul). El 99,7 % de esas medias cae dentro de <span data-tex="\pm 3s/\sqrt n"></span>, y ese es el error de la media, <span data-tex="\varepsilon_{\bar t}=3s/\sqrt n"></span>.</p>
+    <p class="when"><b>Entre el error de la media y el error directo de cada medida, el del aparato, se toma siempre el más grande.</b></p></div>
   <div class="cuad"><div class="gau"><div class="fg" data-fig="gauss" data-c="43" role="img" aria-label="Dos campanas de Gauss: la de las medidas sueltas, ancha, y la de las medias, más estrecha"><span class="mt" aria-hidden="true">medidas sueltas: anchura</span><span class="mt" aria-hidden="true">medias de 5 medidas: anchura</span><span class="mt" aria-hidden="true">las cinco medidas</span></div>
     <div class="vid"><button type="button" class="vthumb" data-src="videos/errores-media.mp4" aria-label="Ver el vídeo: error de una media en Excel"><span class="fg" data-fig="video" data-c="13" data-xl><span class="mt">Error de una media</span><span class="mt">PROMEDIO · DESVEST.M</span></span></button><span class="tvc">Cómo se hace en Excel (vídeo)</span></div></div></div>
 </section>
@@ -310,7 +311,8 @@ html.dk .xlf:hover svg path{fill:#a4f0c4}
   <div class="marg"><h2><button type="button" class="ab" aria-expanded="false"><span class="mano t2">Cómo se escribe el resultado</span><span class="che" aria-hidden="true"></span></button></h2>
     <p class="when sd">Redondeo del error y del valor, y notación científica.</p>
     <p class="when den">El error se redondea a una sola cifra significativa y el valor se redondea a esa misma posición. Si el número es muy grande o muy pequeño, mejor usar notación científica (expresado en potencias de 10), con la misma potencia para el valor y el error.</p></div>
-  <div class="cuad mues" aria-hidden="true"><div class="ren"><span data-tex="9{,}8146 \pm 0{,}\cifra{1}372"></span><span class="fle"></span><span data-tex="(9{,}8 \pm 0{,}1)" data-res></span></div></div>
+  <div class="cuad mues" aria-hidden="true"><div class="esc"><p class="cab mano">Dato en bruto</p><p></p><p class="cab mano">Cómo se escribe</p>
+    <div class="ren"><span data-tex="g = 9{,}8146 \pm 0{,}\cifra{1}372\ \text{m/s}^2"></span></div><div class="fle"><span class="mt">→</span></div><div class="ren"><span data-tex="g = (9{,}8 \pm 0{,}1)\ \text{m/s}^2"></span></div></div></div>
   <div class="cuad"><div class="esc" role="table">
     <p class="cab mano" role="columnheader">Dato en bruto</p><p role="cell"></p><p class="cab mano" role="columnheader">Cómo se escribe</p>
     <div class="ren" role="cell"><span data-tex="g = 9{,}8146 \pm 0{,}\cifra{1}372\ \text{m/s}^2"></span></div><div class="fle" role="cell"><span class="mt">→</span></div><div class="ren" role="cell"><span data-tex="g = (9{,}8 \pm 0{,}1)\ \text{m/s}^2"></span></div>
