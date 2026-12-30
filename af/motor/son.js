@@ -82,6 +82,14 @@ const SON=(()=>{const SR=44100,TAU=2*Math.PI;let c=null,sal=null,eco=null,bus=nu
      if(f<=0)u[0]=Math.exp((x-1.39)*.5);else if(f>=2)u[2]=1;else{const i=f<1?0:1,z=(f-i)*Math.PI/2;u[i]=Math.cos(z);u[i+1]=Math.sin(z)}
      g.forEach((e,i)=>pon(e.gain,Math.round(u[i]*k*1e3)/1e3,.05));const rt=1+dr*.15;s.forEach(e=>pon(e.playbackRate,Math.round(rt*200)/200,.2));
      if(q.L!==undefined){const f=343/(4*(Math.max(.004,q.L)+.6*(q.a||.03)));pon(r1.frequency,Math.round(f),.08);pon(r2.frequency,Math.round(Math.min(9000,3*f)),.08);pon(r1.gain,o.g1??10);pon(r2.gain,(o.g1??10)*.5)}else{pon(r1.gain,0);pon(r2.gain,0)}return 1}})},
+  // un vaso que se llena de agua: trocitos de dos grabaciones de un vaso bajo el grifo (MUE.vaso1, de vacío a medio; MUE.vaso2, de medio a lleno; common/flu_mue.py), sacados al azar de donde el aire que queda encima del agua resonaba como el de este vaso, y ajustados a su tono, que sube con el nivel. set(caudal (mL/s), velocidad al llegar (m/s), aire que queda (m), radio (m), fuerza)
+  vaso(pos){return voz(pos,d=>{const g=G(0,d),H=.25,cur=f=>Float32Array.from({length:65},(_,i)=>f(i/64)),SEN=cur(x=>Math.sin(Math.PI*x)),SUB=cur(x=>x<.05?Math.sin(10*Math.PI*x):x<.5?1:Math.sin(Math.PI*x)),U=[];let t=0;
+    const trozo=(f,t,sb)=>{const n=rn()<cl((f-880)/270,0,1)?'vaso2':'vaso1',a=GR[n][0],T=MUE[n][2],m=a.duration-a.o0-.72,fr=p=>{const i=cl(p/.5,0,T.length-1.001),j=Math.floor(i);return T[j]+(T[j+1]-T[j])*(i-j)};let b=0,e=-99;
+     // de treinta sitios al azar, uno que no se haya oído hace poco y que haya que estirar poco
+     for(let i=0;i<30;i++){const p=rn()*m,w=Math.min(.6,...U.map(u=>u[0]===n?Math.abs(u[1]-p):9))-2.5*Math.abs(Math.log(f/fr(p+H)));if(w>e){e=w;b=p}}
+     const s=c.createBufferSource(),q=G(0,g);s.buffer=a;s.playbackRate.value=cl(f/fr(b+H),.8,1.25);s.connect(q);q.gain.setValueCurveAtTime(sb?SUB:SEN,t,2*H);s.start(t,a.o0+b);s.stop(t+2*H+.02);s.onended=()=>q.disconnect();U.push([n,b]);if(U.length>7)U.shift()};
+    return (Q,v,L,a,k=1)=>{const on=Q>.02&&GR.vaso1&&GR.vaso2;pon(g.gain,on?Math.round(k*Math.pow(Q/38,.45)*Math.pow(v/2,.5)*1e3)/1e3:0,on?.02:.04);if(!on){t=0;return 0}
+     const h=c.currentTime,f=Math.min(2200,343/(4*(Math.max(.004,L)+.6*a)));let sb=t<h;if(sb)t=h+.005;while(t<h+.55){trozo(f,t,sb);sb=false;t+=H}return 1}})},
   // aire o agua con turbulencia: ruido alrededor de f. set(nivel, f)
   soplo(pos,o={}){return voz(pos,d=>{const g=G(0,d),f=F('bandpass',o.f||1000,o.q||.7,g);lazo(o.bl?'bl':'ro',f);return (v,q)=>{pon(g.gain,Math.round(v*1e4)/1e4,o.s||.03);if(q)pon(f.frequency,Math.round(q),.05);return v>1e-5}})},
   // algo que gira o vibra: golpecitos que hacen resonar la carcasa (R: [frecuencia, Q, fuerza]…) y un siseo que sube y baja en cada vuelta. n: golpes por vuelta (6 o 2). set(vueltas por segundo, fuerza, siseo)
