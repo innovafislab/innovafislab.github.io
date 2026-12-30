@@ -36,11 +36,11 @@ AYU=ayuda([
  fig('f1',1,'Disco central y anillos','Se mide el radio, <i>r</i><sub>n</sub>, del mayor anillo que se vea con nitidez, y se cuenta su orden, <i>n</i>.','El disco central es el máximo de orden 1, y el primer anillo oscuro, el mínimo de orden 1.'),
  fig('f2',2,'Máximos de la red','De cada uno se mide la distancia al central, <i>r</i><sub>n</sub>, y se cuenta su orden, <i>n</i>.','Algún máximo puede salir casi sin luz, por la anchura de las líneas. Aunque no se vea, hay que contarlo.')]},
 {a:'Cinta métrica',g:TPG,L:[
- ['cin',aB(-5,1656,-1,12,-11,11),'Cinta métrica','Mide la distancia <i>a</i>, de la placa a la pantalla. Se lee donde la corta la pantalla.','',{n:120}],
- ['cga',aB(-8,22,-1,12,-11,11),'Cero de la cinta','Está justo debajo de la placa, porque la distancia <i>a</i> se cuenta desde ella.','',{n:30}],
+ ['cin',aB(-5,1656,-1,12,-11,11),'Cinta métrica','Mide la distancia <i>a</i>, de la placa que ilumina el láser a la pantalla. Se lee donde la corta la pantalla.','',{n:120}],
+ ['cga',aB(-8,22,-1,12,-11,11),'Cero de la cinta','Está justo debajo de la placa que ilumina el láser, porque la distancia <i>a</i> se cuenta desde ella.','',{n:30}],
  ['cfr',aB(1653,1671,48,64.5,-7.2,7.2),'Freno de la cinta','Sujeta la cinta para que no se recoja sola mientras se mide.','',{cer:1.6}]]},
 {a:'Camino de la luz',g:new THREE.Matrix4(),m:MX(0,YAX,0,0,Math.PI/2),L:[
- ['ha1',Object.assign(aC(0,0,5,(XLA+.112)*1000,EX-3),{con:1}),'Haz del láser','Es el camino de la luz hasta la placa. En la parte 2, la lente lo ensancha.','En el laboratorio no se ve en el aire. Aquí se dibuja para poder seguirlo.',{vol:1,si:()=>AUGON&&LZ(),n:9}],
+ ['ha1',Object.assign(aC(0,0,5,(XLA+.112)*1000,EX-3),{con:1}),'Haz del láser','Es el camino de la luz desde el láser hasta la placa que ilumina. En la parte 2, la lente lo ensancha.','En el laboratorio no se ve en el aire. Aquí se dibuja para poder seguirlo.',{vol:1,si:()=>AUGON&&LZ(),n:9}],
  ['ha2',Object.assign(aC(0,0,14,EX+14,EX+396),{con:1}),'Luz difractada','Es la luz que va de la placa a cada máximo. Cuanta más luz lleva, más intensa está dibujada.','En las partes 2 y 3, su ángulo con el haz es el de las fórmulas, <i>ϕ</i><sub>n</sub> o <i>θ</i><sub>n</sub>.',{vol:1,si:()=>AUGON&&LZ(),n:13}]]}
 ],{pan:{'Distancia de la pantalla':'scr','Ver la pantalla':'pap'}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué

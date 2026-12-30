@@ -27,7 +27,7 @@ L.cy=Object.assign(ayCa(HY,'Y1'),{t:'Cable amarillo',d:'Une el cursor con los au
 /* ----- la hoja ----- */
 ayHoja(HOJA);
 ayAp(AP,L,'hoj',{n:'Esquema del montaje',p:[HOJA.g],i:p,d:['la resistencia que se mide y la conocida','el condensador que se mide y el conocido','la bobina que se mide y la conocida'].map(t=>'Es el circuito que está montado en la mesa, con cada cable de su color. Abajo, el hilo con el cursor; arriba, '+t+'; entre los dos, los auriculares. Con «Ver el esquema» se lee de cerca.')});
-ayPon({AP,L,ini:ayIni('Con este montaje se averigua el valor de una resistencia, un condensador o una bobina comparándolo con otro conocido. Se mueve el cursor por el hilo hasta que en los auriculares deja de oírse el tono. Esa posición, '+x_+', da el valor que se busca. El esquema está en la hoja de la mesa.')})}
+ayPon({AP,L,ini:ayIni('Con este montaje se averigua el valor de una resistencia, un condensador o una bobina comparándolo con otro conocido. Se mueve el cursor por el hilo metálico hasta que en los auriculares deja de oírse el tono. Esa posición, '+x_+', da el valor que se busca. El esquema está en la hoja de la mesa.')})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([
 [[],"Lo que se mide","Pasa al circuito una de las tres resistencias desconocidas. En la parte 2 son condensadores, y en la 3, bobinas. Con cada una hay que buscar otra vez el equilibrio del puente.","What is measured","It puts one of the three unknown resistors into the circuit. In part 2 they are capacitors, and in part 3, coils. With each one the balance of the bridge has to be found again.",{seg:0,ref:"inc"}],

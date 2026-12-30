@@ -1,7 +1,7 @@
 /* ================= la ayuda de este bloque ================= */
 // Los sitios de las partes de los aparatos están en cir_ayt.js y cir_ayo.js, y los textos, en el ayu.js de cada práctica: los aparatos y las piezas sueltas, en AYP, y sus partes, en AYL. Aquí se pasan a la ayuda común a todos los bloques (tfe_ayu.js), que pone el botón, el aro y el recuadro
 // hl: {lo que mueve el panel (su clave en HLG): lo que se explica entonces}; mas: qué más se distingue al acercar la vista
-function ayCir(hl={},mas='las columnas de la placa'){const AP={},L={},k=.001,en=m=>()=>({matrixWorld:m()}),
+function ayCir(hl={},mas='las columnas de la placa en la que está el circuito'){const AP={},L={},k=.001,en=m=>()=>({matrixWorld:m()}),
  // cuántos puntos de la imagen mide ahora un milímetro, en el centro de una pieza
  ppmm=p=>box.clientHeight/(2*Math.tan(CAM.fov*DEG/2))/Math.max(.02,p.distanceTo(CAM.position))*k,
  // los sitios, de milímetros a las zonas de la ayuda común

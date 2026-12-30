@@ -13,9 +13,9 @@ AYA.frs={n:'Los dos frascos'};
  ayPar('inf','frs','Radiación infrarroja','En rojo, la que emiten los frascos, más cuanto más calientes están. Es una de las formas en que pierden calor al apagar el foco. La Tierra también la emite.',{sol:true,n:-1,z:[a,c].map(g=>zCil('y',0,.175,.085,0,0,g)),si:()=>AUGON})}
 /* ----- los termómetros. Pasan por delante del vidrio. Escala: donde se lee en esta práctica; en el resto sale el papel del termómetro ----- */
 for(const [id,f,n,q] of[['tea',FA,'Termómetro del aire','del frasco que solo tiene aire'],['tec',FC,'Termómetro del CO₂','del frasco con CO₂']]){const p=[f.T.ter.B],Y=t=>f.T.ter.y(t)*1000,c=(a,b)=>ayZ(-6,6,a,b,-6,6);AYA[id]={n};
- ayPar(id+'_','',n,'Da la temperatura '+q+'. Léelo a la vez que el otro. Primero, antes de tocar nada, para anotar <i>T</i><sub>0</sub>, y después, cada vez que lo pida el cronómetro.',{p,n:1});
+ ayPar(id+'_','',n,'Da la temperatura '+q+'. Léelo a la vez que el del otro frasco. Primero, antes de tocar nada, para anotar <i>T</i><sub>0</sub>, y después, cada vez que lo pida el cronómetro.',{p,n:1});
  ayPar(id+'_esc',id,'Escala','Lee los dos termómetros igual, con el ojo a la altura de la columna, porque si no, los dos frascos no se pueden comparar.',{p,z:c(Y(15),Y(55)),n:1});
- ayPar(id+'_dep',id,'Depósito','Mientras le da la luz del foco, marca algo más que el gas. Al apagarlo tarda uno o dos minutos en seguirlo, así que cuenta con ello al elegir el intervalo del ajuste.',{p,z:c(-1,15),n:1})}
+ ayPar(id+'_dep',id,'Depósito del termómetro','Es la punta del termómetro. Mientras le da la luz del foco, marca algo más que la temperatura del gas. Al apagar el foco tarda uno o dos minutos en seguirla, así que cuenta con ello al elegir el intervalo del ajuste.',{p,z:c(-1,15),n:1})}
 /* ----- el foco ----- */
 ayApa('foc','Foco',[FCO.B,FCO.Q,FCO.P,HL_.B,HR.B],'Hace de Sol, porque calienta los dos frascos a la vez y con la misma luz, y por eso están a la misma distancia. Para estudiar el enfriamiento se apaga y se aparta.');
 ayPar('foc_bom','foc','Bombilla','Da luz visible y, sobre todo, radiación infrarroja, que no se ve, pero calienta. Las dos llegan por igual a los dos frascos.',{p:[FCO.B],mat:[FOM.bom,FOM.esp]});

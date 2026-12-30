@@ -12,18 +12,18 @@ X.bpa={a:'bal',p:[BAL.pl,BAL.B],z:zCaja(-.0190,.0190,.0155,.0185,.0445,.0605,BAL
 [['on'],['uni',' En la práctica se deja en gramos.',' In this experiment it is left in grams.'],['pcs',' En esta práctica no se usa.',' It is not used in this experiment.'],['tar',' Aquí no hace falta, porque en el plato no hay ningún recipiente.',' It is not needed here, because there is no container on the pan.']].forEach(([c,a='',b=''],i)=>{const q=AYG('b.'+c);X['blt'+i]={a:'bal',p:['blt'+i],t:q.t,d:{es:q.d.es+a,en:q.d.en+b}}});
 ayuda({AP:{
  bal:{n:'Balanza',p:[BAL.g],d:'Mide la masa de cada cilindro, <i>m</i>, antes de empezar. Con ella y con lo que tarda en calentarse se calcula el calor específico. Aprecia 0,1 g. Se usa con «Pesar».'},
- fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo, <i>P</i> = <i>I V</i>.'},
+ fue:{n:'Fuente de alimentación',p:[GF],d:'Da la corriente del calefactor que calienta el cilindro de metal. Con la tensión y la corriente que marca se sabe cuánto calor recibe el metal en cada segundo, <i>P</i> = <i>I V</i>.'},
  cic:{n:'Cilindro conectado'},
  cid:{n:'El otro cilindro'},
- pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro. Da la temperatura del centro del cilindro. Cada vez que sube 2 °C se anota el tiempo. Lo que tarda en subirlos depende de la masa del cilindro y de su calor específico.'},
- cro:{n:'Cronómetro',p:[GR],d:'Mide el tiempo que lleva calentándose el cilindro, y se anota cada vez que la temperatura sube 2 °C. «Empezar de cero» lo pone en marcha a la vez que el calefactor. Con «×5» y «×15» corre más deprisa, como todo lo demás.'}},
+ pol:{n:'Polímetro',p:[GP],d:'Aquí hace de termómetro. Da la temperatura del centro del cilindro de metal. Cada vez que sube 2 °C se anota el tiempo. Lo que tarda en subirlos depende de la masa del cilindro y de su calor específico.'},
+ cro:{n:'Cronómetro',p:[GR],d:'Mide el tiempo que lleva calentándose el cilindro de metal, y se anota cada vez que la temperatura sube 2 °C. «Empezar de cero» lo pone en marcha a la vez que el calefactor. Con «×5» y «×15» corre más deprisa, como todo lo demás.'}},
 L:{
  ci0:{a:'cic',p:c0,i:q,t:['Aluminio','Cobre'],d:['Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa menos de la tercera parte que el de cobre, que es del mismo tamaño.','Es el metal cuyo calor específico se mide. Recibe el mismo calor en cada segundo, y se mira cuánto tarda en calentarse. Pesa más del triple que el de aluminio, que es del mismo tamaño.']},
  ci1:{a:'cid',p:c1,i:q,t:['Cobre','Aluminio'],d:['Es para la otra medida. Tiene el mismo tamaño que el de aluminio, pero pesa más del triple. Tócalo, y los cables y la sonda pasan a él.','Es para la otra medida. Tiene el mismo tamaño que el de cobre, pero pesa menos de la tercera parte. Tócalo, y los cables y la sonda pasan a él.']},
  ca0:cal('cic',c0),ca1:cal('cid',c1),rs0:rsi('cic',c0),rs1:rsi('cid',c1),pr0:pri('cic',c0),pr1:pri('cid',c1),
  bo0:{a:'cic',p:()=>[CLA,c0()],z:HEM.map(([x,z])=>zCaja(x-.0110,x+.0062,CYH+.0006,YHE+.0320,z-.0066,z+.0066,GC)),t:'Bornes del calefactor',d:BOR},
  bo1:{a:'cid',p:c1,z:HEM.map(([x,z])=>zCil('y',CYH+.0003,YHE+.0010,.0070,x,z,c1)),t:'Bornes del calefactor',d:BOR},
- son:{a:'cic',p:[SONB],t:'Sonda',d:'Mide la temperatura en el centro del cilindro, que es la que da el polímetro. Al principio apenas cambia, porque el calor tarda unos segundos en llegar desde la tapa. Es un termopar, y su tensión crece con la temperatura.'},
+ son:{a:'cic',p:[SONB],t:'Sonda',d:'Mide la temperatura en el centro del cilindro de metal, que es la que da el polímetro. Al principio apenas cambia, porque el calor tarda unos segundos en llegar desde la tapa. Es un termopar, y su tensión crece con la temperatura.'},
  agu:{a:'cid',sol:true,z:zCil('y',CYH-.0010,CYH+.0004,.0030,0,0,c1),t:'Agujero para la sonda',d:'Aquí entra la sonda cuando se mide este cilindro. Llega hasta el centro, para tomar la temperatura de dentro y no la de la superficie, que está en contacto con el aire.'},
  /* fuente */
  dia:{a:'fue',p:[GF],z:zCaja(-.0655,-.0010,YP-.0096,YP+.0182,.0004,.0030,GF),t:'Corriente',d:'<i>I</i>, la corriente del calefactor. Multiplicada por la tensión da el calor que recibe el cilindro en cada segundo. Conviene mirarla al principio y al final de la medida, por si ha cambiado.'},

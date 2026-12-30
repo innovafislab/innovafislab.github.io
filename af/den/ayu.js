@@ -3,7 +3,7 @@ const X={son:Object.assign({a:'tmo',p:'son'},AYD('Interruptor','Switch','Enciend
 ayuda({R:{'Regla de arriba':'rea','Regla de abajo':'reb',Fiel:'fie','T (':'ter'},AP:{
  bal:{n:'Balanza de Mohr',p:[BAL,BRB,JI[0].B,JI[1].B],d:'Mide la densidad del líquido a cada temperatura. El líquido empuja el flotador hacia arriba, y las pesas se mueven por el brazo hasta que este vuelve a quedar horizontal. Su posición da entonces la densidad.'},
  tub:{n:'Tubo con el líquido',sol:true,z:zCil('y',TY0,TH1,TRO,TX,0,SC),i:()=>D.lq,d:['Contiene el líquido cuya densidad se mide, ahora glicerol. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.','Contiene el líquido cuya densidad se mide, ahora agua. Está dentro de la cuba para cambiar su temperatura y obtener cuánto se dilata.']},
- cub:{n:'Cuba',sol:true,z:zCaja(BCX-BHX-BT,BCX+BHX+BT,.001,BH,BCZ-BHZ-BT,BCZ+BHZ+BT,SC),d:'Es el baño de agua que calienta el tubo. Rodea el líquido que se estudia, para que cambie de temperatura poco a poco y por igual.'},
+ cub:{n:'Cuba',sol:true,z:zCaja(BCX-BHX-BT,BCX+BHX+BT,.001,BH,BCZ-BHZ-BT,BCZ+BHZ+BT,SC),d:'Es el baño de agua que calienta el tubo con el líquido que se estudia. Lo rodea, para que cambie de temperatura poco a poco y por igual.'},
  tmo:{n:'Termostato',p:[TMO,TKB,LKB,TEC.B],d:'Lleva el agua de la cuba a la temperatura de cada medida y la mantiene constante, para que la densidad del líquido no cambie mientras se equilibra la balanza.'}},
 L:{...X,
  flo:{a:'bal',p:[FLO],n:1,t:'Flotador',d:'Recibe el empuje del líquido, que es lo que mide la balanza. A mayor densidad, mayor empuje. Su peso no influye, porque se compensó antes con el flotador en el aire.'},

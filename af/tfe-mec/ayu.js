@@ -22,8 +22,8 @@ L:{...ayCal({}),
  pio:{a:'pes',p:()=>PES[1-S.p].g,i:pq,t:'La otra pesa',d:['Es de 1 kg, y se usa con el cilindro de aluminio. Tócala para colgarla, con su dinamómetro.','Es de 5 kg, y se usa con los dos cilindros de latón. Tócala para colgarla, con su dinamómetro.']},
  son:{a:'ter',p:[SOB],t:'Sonda',d:'Toma la temperatura en el centro del cilindro. Está quieta, y el cilindro gira a su alrededor. Tarda unos segundos en seguir al metal.'},
  fg:{a:'fue',p:[A_G.g],si:()=>AUGON,t:'<i>F</i><sub>G</sub>, el peso',d:'El peso de la pesa, que tira de la cinta hacia abajo. No cambia en toda la medida.'},
- fr:{a:'fue',p:[A_R.g],si:()=>AUGON,t:'<i>F</i><sub>R</sub>, el rozamiento',d:'La que hace el cilindro sobre la cinta al girar, hacia arriba. Con la misma fuerza, la cinta frena al cilindro, y contra ella se hace el trabajo que se convierte en calor. Con la manivela quieta no hay.'},
- fd:{a:'fue',p:[A_D.g],si:()=>AUGON,t:'<i>F</i><sub>D</sub>, la del dinamómetro',d:'La que hace el dinamómetro sobre la cinta, hacia arriba. Es lo que le falta al rozamiento para sostener la pesa.'},
+ fr:{a:'fue',p:[A_R.g],si:()=>AUGON,t:'<i>F</i><sub>R</sub>, el rozamiento',d:'Es la fuerza que hace el cilindro sobre la cinta al girar, hacia arriba. Con la misma fuerza, la cinta frena al cilindro, y contra ella se hace el trabajo que se convierte en calor. Con la manivela quieta no hay.'},
+ fd:{a:'fue',p:[A_D.g],si:()=>AUGON,t:'<i>F</i><sub>D</sub>, la del dinamómetro',d:'Es la fuerza que hace el dinamómetro sobre la cinta, hacia arriba. Es lo que le falta al rozamiento para sostener la pesa.'},
  /* las teclas y los pulsadores */
  ...X}})}
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
