@@ -6,7 +6,7 @@ def d(en):
     # el eje no se mueve; el disco, con sus agujeros, gira a su alrededor. Debajo, el muelle
     o+=GC('di',C(0,0,Rd,None,2.1,'rgba(85,131,196,.13)')+''.join(C(k*15,0,3.6,None,1.3) for k in (-2,-1,1,2))+Bc(0,0,3,'currentColor')+C(0,0,3.6,None,1.3),TR(X-a,Y))
     o+=PA('mu','',AZ,1.7)+L(X+22,Y,X+60,Y+30,AZ,1.7)+Bc(X+60,Y+30,2.6,AZ)+C(X,Y,4.6,NA,2.4)+Bc(X,Y,1.9,NA)
-    o+=T(X+15,Y-21,t('eje','axis'),NA,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),AZ,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),AZ,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14)+GC('ta',T(0,0,'_a_',NA,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5),TR(X-a,Y+20)))
+    o+=T(X+19,Y-21,t('eje','axis'),NA,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),AZ,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),AZ,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14)+GC('ta',T(0,0,'_a_',NA,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5,'end'),TR(X-a+9,Y+21)))
     o+=T(X-14,Y+86,t('desde arriba','from above'),None,12.5)
     # el ángulo frente al tiempo
     x,y=214,78;W=114;o+=F(x,y,x+W+10,y,None,1.5,7)+L(x,y-44,x,y+44,None,1.5)+T(x+W+6,y+17,'_t_',None,13)+T(x+8,y-38,t('ángulo','angle'),None,12.5,'start')+PA('cv','',GR,1.6,'4 3')+PA('cu','',AZ,2.2)+'<circle class="pu" r="0" fill="%s"/>'%AZ+GC('gt',CO('ct',x,y+52,x+50,y+52)+GC('tt',T(0,17,'_T_',NA,14),TR(x+30,y+52)))

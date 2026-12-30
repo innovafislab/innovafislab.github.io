@@ -3,12 +3,12 @@
 # El profesor, 28 dic 2026: «un pequeño dibujo que no ocupe mucho, y a lo mejor eso es mejor que un párrafo de explicaciones […] trazos limpios y sin adornos».
 # Medidas en puntos: la guía tiene unos 345 de ancho, así que un punto del dibujo es uno de la pantalla. Letra, 13; símbolos, 16. Los trazos y las letras toman el color del texto (currentColor); los colores valen con la página clara y con la oscura
 import math,sys,os,html
-AZ='#5583c4';NA='#23898a';RO='#c4625a';VE='#4f9160';GR='#8b98a6';AM='#c99a3c'; # azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
+AZ='#5583c4';NA='#23898a';RO='#c4625a';VE='#4f9160';GR='#8b98a6';AM='#b5862a';MT='#d3dae1';HA='style="filter:drop-shadow(0 0 1px var(--bg,#fff)) drop-shadow(0 0 1px var(--bg,#fff)) drop-shadow(0 0 1px var(--bg,#fff))"'; # MT, un cuerpo de metal, claro: encima se dibujan flechas, y sobre un color fuerte no se ven; HA, un halo del color del papel, para lo que pasa por encima de otra cosa; azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
 f=lambda v:('%.1f'%v).rstrip('0').rstrip('.') if v%1 else '%d'%v
 def st(c=None,w=1.7,fi='none',d=None,op=None):
     return ' fill="%s" stroke="%s"%s%s%s'%(fi,c or 'currentColor',' stroke-width="%s"'%f(w) if w!=1 else '',' stroke-dasharray="%s"'%d if d else '',' opacity="%s"'%op if op else '')
-# la frase de cada caso, con aspecto de pie de figura: azul pizarra y algo más pequeña que el texto. El profesor, 29 dic 2026: «para que se vea visualmente que es un caption, no forma parte del texto de explicación»; la probó en Steiner y le gustó
-FRN='display:grid;margin:8px 4px 4px;font-size:.88em;line-height:1.42;text-align:center;font-weight:500;color:#4f6f95;color:color-mix(in srgb,currentColor 40%,#5583c4)'
+# las frases, con aspecto de pie de figura: azul pizarra y algo más pequeña que el texto. El profesor, 29 dic 2026: «para que se vea visualmente que es un caption, no forma parte del texto de explicación»; la probó en Steiner y le gustó
+FRN='display:grid;row-gap:5px;margin:10px 2px 6px;font-size:.88em;line-height:1.42;font-weight:500;color:#4f6f95;color:color-mix(in srgb,currentColor 40%,#5583c4)'
 def L(x1,y1,x2,y2,c=None,w=1.7,d=None,op=None):return '<path d="M%s %sL%s %s"%s/>'%(f(x1),f(y1),f(x2),f(y2),st(c,w,'none',d,op))
 def P(ps,c=None,w=1.7,fi='none',z=False,d=None,op=None):return '<path d="M'+'L'.join('%s %s'%(f(x),f(y)) for x,y in ps)+('Z' if z else '')+'"%s/>'%st(c,w,fi,d,op)
 def D(d,c=None,w=1.7,fi='none',ds=None,op=None):return '<path d="%s"%s/>'%(d,st(c,w,fi,ds,op))

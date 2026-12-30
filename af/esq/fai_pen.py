@@ -4,10 +4,10 @@ CAR='fai-pen'
 def d(en):
     t=lambda a,b:b if en else a;Y=14;LG=96;o=''
     for k,(X,h) in enumerate(((66,'a'),(230,'b'))):
-        o+=TE(X-30,X+30,Y)+L(X,Y,X,Y+LG+12,GR,1.1,'4 3')+PA(h+'h','M%s %sL%s %s'%(X,Y,X,Y+LG),None,1.5)+GC(h+'e',Bc(0,0,8.5,(AZ,NA)[k]),TR(X,Y+LG))
+        o+=TE(X-30,X+30,Y)+L(X,Y,X,Y+LG+12,GR,1.1,'4 3')+PA(h+'h','M%s %sL%s %s'%(X,Y,X,Y+LG),None,1.5)+GC(h+'e',C(0,0,7.8,(AZ,NA)[k],2,('#dfe8f5','#d7ebeb')[k]),TR(X,Y+LG))
         o+=FL(h+'p',X,Y+LG,X,Y+LG+38,RO,2.1,8)+FL(h+'c',X,Y+LG,X+10,Y+LG,VE,2.6,8)
     o+=FL('bq',230,Y+LG,240,Y+LG,GR,1.6,7,'stroke-dasharray="3 2.5"')
-    o+=GC('tp',T(92,144,t('peso','weight'),RO,12.5,'start'))+GC('tc',T(145,60,t('componente','tangential'),VE,12.5)+T(145,75,t('tangencial','component'),VE,12.5))+GC('tq',T(296,58,t('si fuera','if it were'),GR,12.5)+T(296,73,t('proporcional','proportional'),GR,12.5),NV)
+    o+=GC('tp',T(92,144,t('peso','weight'),RO,12.5,'start'))+GC('tc',T(127,30,t('componente','tangential'),VE,12.5)+T(127,45,t('tangencial','component'),VE,12.5))+GC('tq',T(296,58,t('si fuera','if it were'),GR,12.5)+T(296,73,t('proporcional','proportional'),GR,12.5),NV)
     o+=PA('an','',NA,1.6)+GC('ta',T(0,0,'_θ_~{0}',NA,14),TR(212,66))
     # cada vuelta completa, una marca
     o+=T(66,166,t('ángulo pequeño','small angle'),None,12.5)+T(230,166,t('ángulo grande','large angle'),None,12.5)

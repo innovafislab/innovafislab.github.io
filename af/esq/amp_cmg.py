@@ -7,7 +7,7 @@ def d(en):
     o+=''.join(D('M%s %sA20 48 0 0 1 %s %s'%(f(X+q),Y+48,f(X+q),Y-48),NA,2,op=.55) for q in (-4,0,4))
     o+=GC('lin',''.join(D(q,AZ,1.3,op=.7) for q in ('M%s %sC%s %s %s %s %s %s'%(X,Y-24,X+34,Y-24,X+62,Y-36,X+74,Y-62),'M%s %sC%s %s %s %s %s %s'%(X,Y+24,X+34,Y+24,X+62,Y+36,X+74,Y+62),'M%s %sC%s %s %s %s %s %s'%(X,Y-24,X-26,Y-24,X-46,Y-34,X-56,Y-56),'M%s %sC%s %s %s %s %s %s'%(X,Y+24,X-26,Y+24,X-46,Y+34,X-56,Y+56)))+L(8,Y,326,Y,AZ,1.2,'5 4',.6))
     o+=''.join(D('M%s %sA20 48 0 0 1 %s %s'%(f(X+q),Y-48,f(X+q),Y+48),NA,2.2) for q in (-4,0,4))+GC('io',''.join(Bc(0,0,2.9,NA) for i in range(6)))
-    o+=L(X,Y,X,Y-46,None,1.4)+T(X+9,Y-26,'_R_',None,14)+FL('bz',X,Y,X+44,Y,AZ,3,9)+GC('tb',T(0,0,'_B_~{z}',AZ,14),TR(X+30,Y-9))
+    o+=L(X,Y,X,Y-46,None,1.4)+'<g %s>'%HA+T(X-4,Y-20,'_R_',None,13,'end')+'</g>'+FL('bz',X,Y,X+44,Y,AZ,3,9)+GC('tb',T(0,0,'_B_~{z}',AZ,14),TR(X+30,Y-9))
     # la sonda
     o+=GC('so',L(0,0,26,0,None,4)+Bc(0,0,3.4,RO)+T(20,18,t('sonda','probe'),None,12.5),TR(X,Y))
     # el campo a lo largo del eje, a la misma escala

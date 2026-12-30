@@ -8,9 +8,9 @@ def d(en):
     # tubo, con el agua y sus velocidades
     o+=B(x0,y0,x1-x0,y1-y0,AZ,1,.22)+L(x0,y0,x1,y0,None,2)+L(x0,y1,x1,y1,None,2)+GC('pa',''.join(Bc(0,0,2.4,AZ) for i in range(24)))
     xv=122;V_=50;o+=PA('pe',P([(xv+V_*(1-(i/12)**2),ya+17*i/12) for i in range(-12,13)]).split('"')[1],RO,1.6)+L(xv,y0,xv,y1,RO,1.2)+''.join(FL('fv',xv,ya+17*i/12,xv+V_*(1-(i/12)**2),ya+17*i/12,RO,1.7,6) for i in (-9,-4.5,0,4.5,9))
-    o+=T(xv+26,y0-9,t('velocidad','velocity'),RO,12.5)+K(x1-18,ya,x1-18,y1,'',NA)+T(x1-26,ya+14,'_r_',NA,13,'end')+L(x1-42,ya,x1-8,ya,GR,1.2,'4 3')
+    o+=T(xv+26,y0-9,t('velocidad','velocity'),RO,12.5)+K(x1-18,ya,x1-18,y1,'',NA)+'<g %s>'%HA+T(x1-26,ya+14,'_r_',NA,13,'end')+'</g>'+L(x1-42,ya,x1-8,ya,GR,1.2,'4 3')
     o+=K(x0,y1+13,x1,y1+13,'',NA)+T(x1-14,y1+29,'_l_',NA,13)
-    o+=CO('ch',16,32,16,ya)+GC('th',T(-9,5,'_h_',NA,13,'end'),TR(16,68))+PA('lh','M12 32H30',NA,1,'3 3')+L(12,ya,x0,ya,NA,1,'3 3')
+    o+=CO('ch',16,32,16,ya)+GC('th',T(-7,5,'_h_',NA,13,'end'),TR(16,68))+PA('lh','M12 32H30',NA,1,'3 3')+L(12,ya,x0,ya,NA,1,'3 3')
     # lo que se recoge
     o+=GC('go',''.join(Bc(0,0,2.4,AZ) for i in range(8)))+'<rect class="av" x="%s" y="160" width="32" height="14" fill="%s" opacity=".28"/>'%(x1+13,AZ)+PA('nv','M%s 160H%s'%(x1+13,x1+45),AZ,1.6)+D('M%s 134V171q0 4 4 4h26q4 0 4 -4V134'%(x1+12),None,1.7)
     o+=T(52,166,t('caudal, _Q_','flow rate, _Q_'),NA,12.5)+B(98,155,140,13,GR,3,.18)+'<rect class="ba" x="98" y="155" width="126" height="13" rx="3" fill="%s"/>'%NA

@@ -12,7 +12,7 @@ def d(en,p):
     o+=L(128,Y-14,128,Y-4,AMC,2)+L(128,Y+4,128,Y+14,AMC,2)+CN(128,Y,1)+PA('ca','M128 %sH152M128 %sH152'%(Y-14,Y+14),AMC,2)+ND(128,Y-14)+ND(128,Y+14)+GC('io',''.join(Bc(0,0,2.7,AZ) for i in range(4)))
     o+=GC('qa','')+GC('qb','')+T(131,110,t('condensadores','capacitors'),None,12.5)+T(131,126,'_C_~{tot}',None,13)
     # el solenoide, con su campo
-    o+=GC('so','<rect class="mr" x="154" y="%s" width="72" height="26" rx="3" fill="none" stroke="%s" stroke-width="1.3"/>'%(Y-13,GR)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(158+i*4.4),Y+12,f(160.5+i*4.4),Y-12,NA) for i in range(15))+PA('br','M152 %sV%s'%(Y-22,Y+22),GR,3.4))+FL('fb',170,Y,210,Y,VI,2.8,9)
+    o+=GC('so','<rect class="mr" x="154" y="%s" width="72" height="26" rx="3" fill="none" stroke="%s" stroke-width="1.3"/>'%(Y-13,GR)+''.join('<path class="vu" d="M%s %sL%s %s" stroke="%s" stroke-width="2" fill="none"/>'%(f(158+i*4.4),Y+12,f(160.5+i*4.4),Y-12,NA) for i in range(15))+PA('br','M152 %sV%s'%(Y-22,Y+22),GR,3.4))+FL('fb',170,Y,210,Y,VI,2.8,9,HA)
     o+=GC('ts',T(190,18,t('solenoide,','solenoid,'),NA,12.5)+T(190,33,(t('_N_ vueltas','_N_ turns'),t('longitud _l_','length _l_'),t('radio _r_','radius _r_'))[p-1],NA,12.5))
     # la bobina de excitación, con los cables rojos y el generador
     o+=R(232,Y-22,30,44,GR,1.4,'none',4)+GC('b2',''.join(L(236.5+i*4.6,Y+19,239+i*4.6,Y-19,None,1.8) for i in range(5)))+P([(252,Y-22),(252,26),(300,26),(300,Y-12.5)],RO,2)+P([(252,Y+22),(252,100),(300,100),(300,Y+12.5)],RO,2)+CU(300,Y,12.5)

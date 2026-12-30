@@ -5,11 +5,11 @@ import math as _m
 def esfera(en,k,P_='P',F_='F'):
     t=lambda a,b:b if en else a;X=70;o=TE(X-40,X+40,8)+PA('hl','M%s 8V8'%X,None,1.4)
     # el dinamómetro, con la esfera, que baja; el vaso
-    o+=GC('di',L(0,0,0,11)+R(-7,11,14,56,None,1.6,'none',3)+''.join(L(7,17+i*7.4,2,17+i*7.4,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+GC('es',Bc(0,0,12,NA,.95)),TR(X,8))
+    o+=GC('di',L(0,0,0,11)+R(-7,11,14,56,None,1.6,'none',3)+''.join(L(7,17+i*7.4,2,17+i*7.4,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+GC('es',Bc(0,0,12,MT)+C(0,0,12,GR,1.6)),TR(X,8))
     o+=PA('agu','',AZ,1,None,'opacity=".28" stroke="none" fill="%s"'%AZ).replace('fill="none" stroke="%s" opacity'%AZ,'opacity')+PA('niv','',AZ,1.7)+D('M%s 118V182q0 4 4 4h64q4 0 4 -4V118'%(X-36),None,1.7)
     o+=GC('lp',T(X-20,46,'_%s_'%P_,NA,15,'end'))+GC('lf',T(X-20,46,'_%s_'%F_,NA,15,'end'),NV)
     # de cerca: la esfera, el agua y lo que aprieta en cada punto
-    cx,cy,r=258,92,65;o+='<defs><clipPath id="arl"><circle cx="%s" cy="%s" r="%s"/></clipPath></defs>'%(cx,cy,r)+'<g clip-path="url(#arl)">'+'<rect class="agl" x="%s" y="%s" width="%s" height="%s" fill="%s" opacity=".24"/>'%(cx-r,cy-r,2*r,2*r,AZ)+'</g>'+C(cx,cy,r,GR,1.5)+Bc(cx,cy,22,NA,.9)
+    cx,cy,r=258,92,65;o+='<defs><clipPath id="arl"><circle cx="%s" cy="%s" r="%s"/></clipPath></defs>'%(cx,cy,r)+'<g clip-path="url(#arl)">'+'<rect class="agl" x="%s" y="%s" width="%s" height="%s" fill="%s" opacity=".24"/>'%(cx-r,cy-r,2*r,2*r,AZ)+'</g>'+C(cx,cy,r,GR,1.5)+Bc(cx,cy,22,MT)+C(cx,cy,22,GR,1.8)
     for i in range(12):
         a=2*_m.pi*i/12;h=8+7*(1+_m.sin(a));x,y=cx+24.5*_m.cos(a),cy+24.5*_m.sin(a);o+=FL('pr',x+h*_m.cos(a),y+h*_m.sin(a),x,y,AZ,1.9,6)
     o+=FL('pe',cx,cy,cx,cy+44,RO,2.6,9)+GC('tp',T(cx+9,cy+40,'_%s_'%P_,RO,15,'start'))+FL('em',cx,cy,cx,cy-24,AZ,2.6,9)+GC('te',T(cx+8,cy-27,t('empuje','buoyancy'),AZ,12,'start'))
@@ -21,7 +21,7 @@ def esfera(en,k,P_='P',F_='F'):
 def p1(en):return esfera(en,'ar1')
 def p2(en):
     t=lambda a,b:b if en else a;X=112;o=TE(X-34,X+34,8)+PA('hl','M%s 8V8'%X,None,1.4)
-    o+=GC('di',L(0,0,0,9)+R(-7,9,14,42,None,1.6,'none',3)+''.join(L(7,14+i*6.4,2,14+i*6.4,GR,1) for i in range(6))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+GC('ps',''.join(B(-10,11*i,20,10,NA,1.5,.95) for i in range(4))),TR(X,8))
+    o+=GC('di',L(0,0,0,9)+R(-7,9,14,42,None,1.6,'none',3)+''.join(L(7,14+i*6.4,2,14+i*6.4,GR,1) for i in range(6))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+GC('ps',''.join(R(-10,11*i,20,10,GR,1.3,MT,1.5) for i in range(4))),TR(X,8))
     o+=PA('agu','',AZ,1)+PA('niv','',AZ,1.7)+D('M%s 74V188q0 4 4 4h40q4 0 4 -4V74'%(X-24),None,1.7)+L(X-34,193,X+34,193,None,2.4)+''.join(L(X+24,86+12*i,X+16,86+12*i,GR,1) for i in range(9))
     o+=L(X-34,140,X-24,140,NA,1.5)+T(X-37,145,'_V_~{0}',NA,13,'end')+GC('vf',L(-34,0,-24,0,NA,1.5)+T(-37,5,'_V_~{f}',NA,13,'end'),TR(X,120))+CO('dv',X+34,140,X+34,120)+GC('tv',T(0,5,'_V_',NA,13,'start'),TR(X+41,130))+GC('lf',T(X-14,38,'_F_',NA,15,'end'))
     # las dos magnitudes, que crecen a la vez
