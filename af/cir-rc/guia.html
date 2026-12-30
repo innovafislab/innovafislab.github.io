@@ -7,11 +7,12 @@
 <p>En la práctica, un generador de onda cuadrada hace de fuente, y carga y descarga el condensador una y otra vez. El osciloscopio muestra la curva de <i>V<sub>C</sub></i>, de la que se obtiene <i>τ</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la tensión del condensador, <i>V</i><sub>C</sub>, crece con el tiempo, <i>t</i>, según la ecuación</p>
+<p>Cuando un condensador se carga a través de una resistencia, su tensión crece con el tiempo, según la ecuación</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C igual a V sub cero por uno menos e elevado a menos t partido por R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
+<dl class="ley"><div><dt class="eq" data-tex="V_C"><i>V</i><sub>C</sub></dt><dd>tensión del condensador</dd></div><div><dt class="eq" data-tex="V_0"><i>V</i><sub>0</sub></dt><dd>tensión que se aplica al circuito</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>valor de la resistencia</dd></div><div><dt class="eq" data-tex="C"><i>C</i></dt><dd>capacidad del condensador</dd></div></dl>
+<p>En el osciloscopio, la carga va de una tensión inicial a otra final, y lo que falta para terminar es</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final menos V sub C igual a incremento de V por e elevado a menos t partido por tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
-<p>donde Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="\tau"><i>τ</i></dt><dd>constante de tiempo, el producto <i>RC</i> <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="V_{\mathrm f}"><i>V</i><sub>f</sub></dt><dd>tensión final</dd></div><div><dt class="eq" data-tex="\Delta V">Δ<i>V</i></dt><dd><i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>, con <i>V</i><sub>i</sub>, la tensión inicial</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el generador da una onda cuadrada de 50&nbsp;Hz, que carga y descarga el condensador. El canal 1, en amarillo, mide la tensión del generador, y el canal 2, en azul, la del condensador, <i>V</i><sub>C</sub>. El circuito está en la hoja de la mesa («Esquema»).</p>
 <p><b>1. Agranda la subida.</b> Con «Tiempo» y «CH2», elige las escalas con las que la subida de <i>V</i><sub>C</sub> ocupa casi toda la pantalla, para leerla mejor.</p>
