@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -219,12 +219,15 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p>Ese aire se comprime y se expande tan deprisa que no intercambia calor. La rigidez del muelle depende entonces del coeficiente adiabático del aire, <i>γ</i>, y por eso <i>γ</i> se obtiene del periodo de la oscilación, <i>T</i>. Con <i>γ</i> se calculan los grados de libertad, <i>ν</i>, entre los que las moléculas reparten la energía.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Con un cilindro de masa <i>m</i> y radio <i>r</i> y un matraz de volumen <i>V</i>, el coeficiente adiabático es</p>
+<p>El coeficiente adiabático se obtiene del periodo con el que oscila el cilindro,</p>
 <div class="eq" data-tex="\gamma=\dfrac{4\,m\,V}{T^{2}\,p\,r^{4}}" aria-label="gamma igual a cuatro m V partido por T al cuadrado, por p, por r a la cuarta"><i>γ</i> = 4<i>mV</i>/(<i>T</i>²<i>p</i> <i>r</i>⁴)</div>
-<p>donde <i>p</i> es la presión del gas, la suma de la presión atmosférica, <i>p</i><sub>0</sub>, y la presión que sostiene el cilindro, es decir,</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="\gamma"><i>γ</i></dt><dd>coeficiente adiabático del aire <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa del cilindro</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del cilindro</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volumen del matraz</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la oscilación</dd></div><div><dt class="eq" data-tex="p"><i>p</i></dt><dd>presión del gas</dd></div></dl>
+<p>La presión del gas es la suma de la presión atmosférica y la que sostiene el cilindro, es decir,</p>
 <div class="eq" data-tex="p=p_0+\dfrac{m\,g}{\pi r^{2}}" aria-label="p igual a p sub cero más m g partido por pi r al cuadrado"><i>p</i> = <i>p</i><sub>0</sub> + <i>mg</i>/(π<i>r</i>²)</div>
-<p>El número de grados de libertad activos es</p>
+<dl class="ley"><div><dt class="eq" data-tex="p_0"><i>p</i><sub>0</sub></dt><dd>presión atmosférica</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p>Con el coeficiente adiabático se obtienen los grados de libertad que tienen activos las moléculas,</p>
 <div class="eq" data-tex="\nu=\dfrac{2}{\gamma-1}" aria-label="nu igual a dos partido por gamma menos uno"><i>ν</i> = 2/(<i>γ</i> − 1)</div>
+<dl class="ley"><div><dt class="eq" data-tex="\nu"><i>ν</i></dt><dd>número de grados de libertad activos <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, la bomba ya empuja aire al matraz, y el cilindro oscila en el tubo. Una barrera de luz cuenta las oscilaciones.</p>
 <p><b>1. Ajusta la oscilación.</b> «Válvula» cambia el aire que llega al matraz. Muévela hasta que el cilindro oscile de forma estable y suba por encima del orificio del tubo lo mismo que baja por debajo.</p>
@@ -251,12 +254,15 @@ body:not([data-lab="termo"]) .lab-tfe,body[data-lab="termo"] .lab-met{display:no
 <p>That air is compressed and expands so quickly that it does not exchange heat. The stiffness of the spring then depends on the adiabatic coefficient of air, <i>γ</i>, and so <i>γ</i> is obtained from the period of the oscillation, <i>T</i>. With <i>γ</i>, the degrees of freedom, <i>ν</i>, among which the molecules share the energy are worked out.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>With a cylinder of mass <i>m</i> and radius <i>r</i> and a flask of volume <i>V</i>, the adiabatic coefficient is</p>
+<p>The adiabatic coefficient is obtained from the period with which the cylinder oscillates,</p>
 <div class="eq" data-tex="\gamma=\dfrac{4\,m\,V}{T^{2}\,p\,r^{4}}" aria-label="gamma equals four m V over T squared, times p, times r to the fourth"><i>γ</i> = 4<i>mV</i>/(<i>T</i>²<i>p</i> <i>r</i>⁴)</div>
-<p>where <i>p</i> is the pressure of the gas, the sum of the atmospheric pressure, <i>p</i><sub>0</sub>, and the pressure that holds up the cylinder, that is,</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="\gamma"><i>γ</i></dt><dd>adiabatic coefficient of air <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the cylinder</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the cylinder</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volume of the flask</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the oscillation</dd></div><div><dt class="eq" data-tex="p"><i>p</i></dt><dd>pressure of the gas</dd></div></dl>
+<p>The pressure of the gas is the sum of the atmospheric pressure and the pressure that holds up the cylinder, that is,</p>
 <div class="eq" data-tex="p=p_0+\dfrac{m\,g}{\pi r^{2}}" aria-label="p equals p sub zero plus m g over pi r squared"><i>p</i> = <i>p</i><sub>0</sub> + <i>mg</i>/(π<i>r</i>²)</div>
-<p>The number of active degrees of freedom is</p>
+<dl class="ley"><div><dt class="eq" data-tex="p_0"><i>p</i><sub>0</sub></dt><dd>atmospheric pressure</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p>The adiabatic coefficient gives the degrees of freedom that the molecules have active,</p>
 <div class="eq" data-tex="\nu=\dfrac{2}{\gamma-1}" aria-label="nu equals two over gamma minus one"><i>ν</i> = 2/(<i>γ</i> − 1)</div>
+<dl class="ley"><div><dt class="eq" data-tex="\nu"><i>ν</i></dt><dd>number of active degrees of freedom <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the pump is already pushing air into the flask, and the cylinder oscillates in the tube. A light barrier counts the oscillations.</p>
 <p><b>1. Adjust the oscillation.</b> “Valve” changes the air that reaches the flask. Move it until the cylinder oscillates steadily and rises above the hole of the tube as much as it falls below it.</p>

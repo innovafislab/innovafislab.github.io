@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -218,9 +218,10 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>El experimento consiste en medir en los dos casos el coeficiente de convección, <i>h</i>, que es la potencia que cede cada metro cuadrado de placa por cada grado de diferencia con el aire.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Una placa de área <i>A</i>, a la temperatura <i>T</i><sub>s</sub>, cede por convección al aire, que está a <i>T</i><sub>∞</sub>, una potencia</p>
+<p>Una placa caliente cede calor al aire por convección, según la ley de enfriamiento de Newton,</p>
 <div class="eq" data-tex="Q=hA\,(T_s-T_\infty)=hA\,\Delta T" aria-label="Q igual a h por A por, abre paréntesis, T sub s menos T sub infinito, igual a h por A por incremento de T"><i>Q</i> = <i>hA</i>(<i>T</i><sub>s</sub> − <i>T</i><sub>∞</sub>) = <i>hA</i>Δ<i>T</i></div>
-<p>Es la ley de enfriamiento de Newton. Cuando la temperatura de la placa deja de cambiar, esa potencia es la que da el calefactor.</p>
+<dl class="ley c2" style="--ls:2.25em"><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>potencia que cede la placa</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>coeficiente de convección <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>área de la placa</dd></div><div><dt class="eq" data-tex="T_s"><i>T</i><sub>s</sub></dt><dd>temperatura de la placa</dd></div><div><dt class="eq" data-tex="T_\infty"><i>T</i><sub>∞</sub></dt><dd>temperatura del aire</dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>diferencia entre las dos</dd></div></dl>
+<p>Cuando la temperatura de la placa deja de cambiar, esa potencia es la que da el calefactor.</p>
 <h2>Qué hacer</h2>
 <p>Al abrir, la placa ya está caliente, y el ventilador, parado. La pantalla da la temperatura del aire, <i>T</i><sub>1</sub>&nbsp;=&nbsp;<i>T</i><sub>∞</sub>, la de la placa, <i>T</i><sub>2</sub>&nbsp;=&nbsp;<i>T</i><sub>s</sub>, la potencia del calefactor, <i>P</i>, y la velocidad del aire, <i>v</i>.</p>
 <p><b>1. Elige una potencia.</b> Para la convección natural, deja «Ventilador» a cero y usa nueve potencias entre 0,4 y 6,5&nbsp;W, con «Calefactor».</p>
@@ -248,9 +249,10 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>The experiment consists in measuring in the two cases the convection coefficient, <i>h</i>, which is the power given by each square metre of plate for each degree of difference with the air.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>A plate of area <i>A</i>, at the temperature <i>T</i><sub>s</sub>, gives off by convection to the air, which is at <i>T</i><sub>∞</sub>, a power</p>
+<p>A hot plate gives off heat to the air by convection, according to Newton’s law of cooling,</p>
 <div class="eq" data-tex="Q=hA\,(T_s-T_\infty)=hA\,\Delta T" aria-label="Q equals h times A times, open bracket, T sub s minus T sub infinity, equals h times A times delta T"><i>Q</i> = <i>hA</i>(<i>T</i><sub>s</sub> − <i>T</i><sub>∞</sub>) = <i>hA</i>Δ<i>T</i></div>
-<p>This is Newton’s law of cooling. When the temperature of the plate stops changing, that power is the one given by the heater.</p>
+<dl class="ley c2" style="--ls:2.25em"><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>power given off by the plate</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>convection coefficient <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>area of the plate</dd></div><div><dt class="eq" data-tex="T_s"><i>T</i><sub>s</sub></dt><dd>temperature of the plate</dd></div><div><dt class="eq" data-tex="T_\infty"><i>T</i><sub>∞</sub></dt><dd>temperature of the air</dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>difference between the two</dd></div></dl>
+<p>When the temperature of the plate stops changing, that power is the one given by the heater.</p>
 <h2>What to do</h2>
 <p>On opening, the plate is already hot, and the fan, stopped. The display gives the temperature of the air, <i>T</i><sub>1</sub>&nbsp;=&nbsp;<i>T</i><sub>∞</sub>, that of the plate, <i>T</i><sub>2</sub>&nbsp;=&nbsp;<i>T</i><sub>s</sub>, the power of the heater, <i>P</i>, and the speed of the air, <i>v</i>.</p>
 <p><b>1. Choose a power.</b> For natural convection, leave “Fan” at zero and use nine powers between 0.4 and 6.5&nbsp;W, with “Heater”.</p>

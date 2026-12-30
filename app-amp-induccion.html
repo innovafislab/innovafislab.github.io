@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -241,9 +241,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La tensión eficaz que se induce en la bobina pequeña, la secundaria, es</p>
+<p>La corriente alterna de la bobina grande, la primaria, induce en la pequeña, la secundaria, una tensión</p>
 <div class="eq" data-tex="V_{ef}=\mu_0\,n_1\,N_2\,A_2\,2\pi f\,I_{ef}" aria-label="Tensión eficaz inducida"><i>V</i><sub>ef</sub> = μ<sub>0</sub> <i>n</i><sub>1</sub> <i>N</i><sub>2</sub> <i>A</i><sub>2</sub> 2π<i>f I</i><sub>ef</sub></div>
-<p>donde <i>n</i><sub>1</sub> son las espiras por metro de la bobina primaria; <i>N</i><sub>2</sub> y <i>A</i><sub>2</sub>&nbsp;=&nbsp;π<i>D</i><sub>2</sub>²/4, las espiras y la sección de la bobina secundaria, y <i>f</i> e <i>I</i><sub>ef</sub>, la frecuencia y la intensidad eficaz de la corriente.</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>tensión eficaz inducida en la bobina secundaria</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>permeabilidad magnética del vacío <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="n_1"><i>n</i><sub>1</sub></dt><dd>espiras por metro de la bobina primaria</dd></div><div><dt class="eq" data-tex="N_2"><i>N</i><sub>2</sub></dt><dd>espiras de la bobina secundaria</dd></div><div><dt class="eq" data-tex="A_2"><i>A</i><sub>2</sub></dt><dd>sección de la bobina secundaria, π<i>D</i><sub>2</sub>²/4, con <i>D</i><sub>2</sub>, su diámetro</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frecuencia de la corriente</dd></div><div><dt class="eq" data-tex="I_{ef}"><i>I</i><sub>ef</sub></dt><dd>intensidad eficaz de la corriente de la primaria</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, la bobina grande, la primaria, lleva corriente alterna, y dentro tiene una bobina pequeña, la secundaria. El amperímetro mide la intensidad de la primaria, <i>I</i><sub>ef</sub>, y el voltímetro, la tensión que se induce en la secundaria, <i>V</i><sub>ef</sub>. El polímetro de sobremesa mide la frecuencia, <i>f</i>.</p>
 <p><b>1. Anota los datos de las bobinas.</b> En la etiqueta de la primaria están sus espiras por metro, <i>n</i><sub>1</sub>. En la mesa están escritas las espiras de la secundaria, <i>N</i><sub>2</sub>, y su diámetro, <i>D</i><sub>2</sub>. Para usar otra secundaria, tócala.</p>
@@ -282,9 +282,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The rms voltage induced in the small coil, the secondary, is</p>
+<p>The alternating current of the large coil, the primary, induces in the small one, the secondary, a voltage</p>
 <div class="eq" data-tex="V_{ef}=\mu_0\,n_1\,N_2\,A_2\,2\pi f\,I_{ef}" aria-label="Induced rms voltage"><i>V</i><sub>ef</sub> = μ<sub>0</sub> <i>n</i><sub>1</sub> <i>N</i><sub>2</sub> <i>A</i><sub>2</sub> 2π<i>f I</i><sub>ef</sub></div>
-<p>where <i>n</i><sub>1</sub> is the number of turns per metre of the primary coil; <i>N</i><sub>2</sub> and <i>A</i><sub>2</sub>&nbsp;=&nbsp;π<i>D</i><sub>2</sub>²/4 are the turns and the cross-section of the secondary coil, and <i>f</i> and <i>I</i><sub>ef</sub> are the frequency and the rms value of the current.</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>rms voltage induced in the secondary coil</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>magnetic permeability of free space <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="n_1"><i>n</i><sub>1</sub></dt><dd>turns per metre of the primary coil</dd></div><div><dt class="eq" data-tex="N_2"><i>N</i><sub>2</sub></dt><dd>turns of the secondary coil</dd></div><div><dt class="eq" data-tex="A_2"><i>A</i><sub>2</sub></dt><dd>cross-section of the secondary coil, π<i>D</i><sub>2</sub>²/4, where <i>D</i><sub>2</sub> is its diameter</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frequency of the current</dd></div><div><dt class="eq" data-tex="I_{ef}"><i>I</i><sub>ef</sub></dt><dd>rms current of the primary coil</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the large coil, the primary, carries an alternating current, and it has a small coil inside, the secondary. The ammeter measures the current of the primary, <i>I</i><sub>ef</sub>, and the voltmeter, the voltage induced in the secondary, <i>V</i><sub>ef</sub>. The bench multimeter measures the frequency, <i>f</i>.</p>
 <p><b>1. Write down the data of the coils.</b> The label of the primary gives its turns per metre, <i>n</i><sub>1</sub>. The turns of the secondary, <i>N</i><sub>2</sub>, and its diameter, <i>D</i><sub>2</sub>, are written on the table. To use another secondary, touch it.</p>

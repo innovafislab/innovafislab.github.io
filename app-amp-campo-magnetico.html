@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -237,8 +237,9 @@ html body:not(#_) #pinR{left:10px;right:10px;bottom:10px;top:auto;justify-conten
 <p>En la práctica, una sonda Hall conectada a un teslámetro mide el campo en el eje, a distintas distancias del centro, <i>z</i>. Con esas medidas se obtiene la permeabilidad del vacío, <i>μ</i><sub>0</sub>, la constante que relaciona la corriente con el campo que crea.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Una bobina de radio <i>R</i> y <i>N</i> vueltas, por la que pasa una corriente <i>I</i>, crea en su eje, a una distancia <i>z</i> de su centro, un campo</p>
+<p>Una bobina por la que pasa una corriente crea en su eje un campo</p>
 <div class="eq" data-tex="B_z(z)=\dfrac{\mu_0\,N\,I\,R^2}{2}\;\dfrac{1}{\left(z^2+R^2\right)^{3/2}}" aria-label="B sub z igual a mu cero por N por I por R al cuadrado, partido por dos, por uno partido por z cuadrado más R cuadrado elevado a tres medios"><i>B</i><sub>z</sub> = <i>μ</i><sub>0</sub><i>NIR</i>²/2 · (<i>z</i>² + <i>R</i>²)<sup>−3/2</sup></div>
+<dl class="ley c2"><div><dt class="eq" data-tex="B_z"><i>B</i><sub>z</sub></dt><dd>campo magnético en el eje</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>permeabilidad magnética del vacío <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="N"><i>N</i></dt><dd>vueltas de la bobina</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>intensidad de la corriente</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radio de la bobina</dd></div><div><dt class="eq" data-tex="z"><i>z</i></dt><dd>distancia al centro de la bobina</dd></div></dl>
 <p class="lab-emo">Fuera del eje, a una distancia <i>ρ</i> de él, el campo tiene además una componente perpendicular, <i>B</i><sub>ρ</sub>.</p>
 <h2>Qué hacer</h2>
 <p>Al abrir, la bobina lleva corriente, y la sonda está a lo largo de su eje, con la punta en el centro. La sonda solo mide el campo que va en la dirección de su varilla, y el teslámetro da el valor.</p>
@@ -272,8 +273,9 @@ html body:not(#_) #pinR{left:10px;right:10px;bottom:10px;top:auto;justify-conten
 <p>In the experiment, a Hall probe connected to a teslameter measures the field on the axis, at different distances from the centre, <i>z</i>. Those measurements give the permeability of free space, <i>μ</i><sub>0</sub>, the constant that relates the current to the field it creates.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>A coil of radius <i>R</i> and <i>N</i> turns, carrying a current <i>I</i>, creates on its axis, at a distance <i>z</i> from its centre, a field</p>
+<p>A coil carrying a current creates on its axis a field</p>
 <div class="eq" data-tex="B_z(z)=\dfrac{\mu_0\,N\,I\,R^2}{2}\;\dfrac{1}{\left(z^2+R^2\right)^{3/2}}" aria-label="B sub z equals mu zero times N times I times R squared, over two, times one over z squared plus R squared to the three halves"><i>B</i><sub>z</sub> = <i>μ</i><sub>0</sub><i>NIR</i>²/2 · (<i>z</i>² + <i>R</i>²)<sup>−3/2</sup></div>
+<dl class="ley c2"><div><dt class="eq" data-tex="B_z"><i>B</i><sub>z</sub></dt><dd>magnetic field on the axis</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>magnetic permeability of free space <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="N"><i>N</i></dt><dd>turns of the coil</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radius of the coil</dd></div><div><dt class="eq" data-tex="z"><i>z</i></dt><dd>distance to the centre of the coil</dd></div></dl>
 <p class="lab-emo">Off the axis, at a distance <i>ρ</i> from it, the field also has a perpendicular component, <i>B</i><sub>ρ</sub>.</p>
 <h2>What to do</h2>
 <p>On opening, the coil carries a current, and the probe lies along its axis, with the tip at the centre. The probe only measures the field in the direction of its rod, and the teslameter gives the value.</p>

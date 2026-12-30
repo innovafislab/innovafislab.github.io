@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -237,12 +237,15 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important;gap:6px}html body:no
 <p>Si se suelta un solo péndulo, los dos modos se suman. Como sus frecuencias son distintas, la oscilación pasa de un péndulo al otro y vuelve cada cierto tiempo, <i>T</i><sub>b</sub>. Son los batidos.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Del hilo que une los dos péndulos, de longitud <i>L</i>, cuelga una masa <i>M</i>. Si se sueltan hacia el mismo lado (en fase), oscilan con una frecuencia angular</p>
+<p>Una masa cuelga del hilo que une los dos péndulos. Si se sueltan hacia el mismo lado (en fase), oscilan con una frecuencia angular</p>
 <div class="eq" data-tex="\omega_1\simeq\sqrt{\dfrac{g}{L}}" aria-label="omega sub uno, casi igual a la raíz de g partido por L"><i>ω</i><sub>1</sub> ≃ √(<i>g</i>/<i>L</i>)</div>
+<dl class="ley"><div><dt class="eq" data-tex="\omega_1"><i>ω</i><sub>1</sub></dt><dd>frecuencia angular en fase <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>longitud de los péndulos</dd></div></dl>
 <p>Si los péndulos se sueltan hacia lados opuestos (en oposición), el hilo hace de muelle entre los dos, y oscilan más deprisa, con una frecuencia</p>
 <div class="eq" data-tex="\omega_2^2=\omega_1^2+c\,M" aria-label="omega sub dos al cuadrado igual a omega sub uno al cuadrado más c por M"><i>ω</i><sub>2</sub>² = <i>ω</i><sub>1</sub>² + <i>c M</i></div>
-<p>donde <i>c</i> es una constante del montaje. Si se suelta un solo péndulo, la oscilación pasa de uno a otro y vuelve. Son los batidos. El tiempo entre dos paradas seguidas del mismo péndulo es</p>
+<dl class="ley"><div><dt class="eq" data-tex="\omega_2"><i>ω</i><sub>2</sub></dt><dd>frecuencia angular en oposición <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>constante del montaje</dd></div><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>masa que cuelga del hilo</dd></div></dl>
+<p>Si se suelta un solo péndulo, la oscilación pasa de uno a otro y vuelve. Son los batidos, de periodo</p>
 <div class="eq" data-tex="T_b=\dfrac{2\pi}{\omega_2-\omega_1}" aria-label="T sub b igual a dos pi partido por omega sub dos menos omega sub uno"><i>T</i><sub>b</sub> = 2π/(<i>ω</i><sub>2</sub> − <i>ω</i><sub>1</sub>)</div>
+<dl class="ley"><div><dt class="eq" data-tex="T_b"><i>T</i><sub>b</sub></dt><dd>tiempo entre dos paradas seguidas del mismo péndulo</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, los dos péndulos oscilan en fase, con <i>M</i>&nbsp;=&nbsp;30&nbsp;g, y el cronómetro está en marcha.</p>
 <p><b>1. Mide la longitud.</b> Pulsa «Medir <i>L</i>». Los péndulos se dejan en reposo, y la cinta se pone junto al 1, con el cero en el punto de suspensión. Lee <i>L</i> a la altura del centro de la pesa dorada.</p>
@@ -274,12 +277,15 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important;gap:6px}html body:no
 <p>If only one pendulum is released, the two modes add up. As their frequencies are different, the oscillation passes from one pendulum to the other and comes back after a certain time, <i>T</i><sub>b</sub>. These are the beats.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>From the thread that joins the two pendulums, of length <i>L</i>, hangs a mass <i>M</i>. If they are released towards the same side (in phase), they oscillate with an angular frequency</p>
+<p>A mass hangs from the thread that joins the two pendulums. If they are released towards the same side (in phase), they oscillate with an angular frequency</p>
 <div class="eq" data-tex="\omega_1\simeq\sqrt{\dfrac{g}{L}}" aria-label="omega sub one, almost equal to the square root of g over L"><i>ω</i><sub>1</sub> ≃ √(<i>g</i>/<i>L</i>)</div>
+<dl class="ley"><div><dt class="eq" data-tex="\omega_1"><i>ω</i><sub>1</sub></dt><dd>angular frequency in phase <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>length of the pendulums</dd></div></dl>
 <p>If the pendulums are released towards opposite sides (in antiphase), the thread acts as a spring between the two, and they oscillate faster, with a frequency</p>
 <div class="eq" data-tex="\omega_2^2=\omega_1^2+c\,M" aria-label="omega sub two squared equals omega sub one squared plus c times M"><i>ω</i><sub>2</sub>² = <i>ω</i><sub>1</sub>² + <i>c M</i></div>
-<p>where <i>c</i> is a constant of the setup. If only one pendulum is released, the oscillation passes from one to the other and back. These are the beats. The time between two consecutive stops of the same pendulum is</p>
+<dl class="ley"><div><dt class="eq" data-tex="\omega_2"><i>ω</i><sub>2</sub></dt><dd>angular frequency in antiphase <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>constant of the setup</dd></div><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>mass hanging from the thread</dd></div></dl>
+<p>If only one pendulum is released, the oscillation passes from one to the other and back. These are the beats, with a period</p>
 <div class="eq" data-tex="T_b=\dfrac{2\pi}{\omega_2-\omega_1}" aria-label="T sub b equals two pi over omega sub two minus omega sub one"><i>T</i><sub>b</sub> = 2π/(<i>ω</i><sub>2</sub> − <i>ω</i><sub>1</sub>)</div>
+<dl class="ley"><div><dt class="eq" data-tex="T_b"><i>T</i><sub>b</sub></dt><dd>time between two consecutive stops of the same pendulum</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the two pendulums oscillate in phase, with <i>M</i>&nbsp;=&nbsp;30&nbsp;g, and the stopwatch is running.</p>
 <p><b>1. Measure the length.</b> Press “Measure <i>L</i>”. The pendulums are left at rest, and the tape is placed next to number 1, with its zero at the point of suspension. Read <i>L</i> level with the centre of the golden weight.</p>

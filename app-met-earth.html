@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -257,10 +257,12 @@ html body:not(#_) .mctl .mrow.capas .seg{position:relative;display:flex;flex-dir
 <p>En la práctica se consulta un modelo meteorológico, que da la temperatura del aire en varios niveles de presión, desde 1000&nbsp;hPa, junto al suelo, hasta 250&nbsp;hPa, a unos 10&nbsp;km. Con esas temperaturas se obtiene <i>Γ</i>, que indica si el aire que empieza a subir seguirá subiendo o volverá a bajar.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>En la troposfera, la temperatura del aire suele disminuir con la altura <i>z</i>. El gradiente térmico vertical es</p>
+<p>En la troposfera, la temperatura del aire suele disminuir con la altura. El gradiente térmico vertical es</p>
 <div class="eq" data-tex="\Gamma=-\dfrac{dT}{dz}" aria-label="gamma igual a menos la derivada de T respecto de z"><i>Γ</i> = −<i>dT</i>/<i>dz</i></div>
-<p>y es positivo cuando el aire se enfría al subir. Los puntos se ajustan, aproximadamente, a la recta</p>
+<dl class="ley"><div><dt class="eq" data-tex="\Gamma">Γ</dt><dd>gradiente térmico vertical, positivo si la temperatura disminuye con la altura <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperatura del aire</dd></div><div><dt class="eq" data-tex="z"><i>z</i></dt><dd>altura</dd></div></dl>
+<p>Los puntos se ajustan, aproximadamente, a la recta</p>
 <div class="eq" data-tex="T(z)=az+b" aria-label="T de z igual a a por z más b"><i>T</i>(<i>z</i>) = <i>az</i> + <i>b</i></div>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="a,b"><i>a</i>,<i>b</i></dt><dd>pendiente y ordenada en el origen</dd></div></dl>
 <p><i>Γ</i> se compara con lo que se enfría una masa de aire al subir, 9,8&nbsp;K/km si el aire está seco y de 4 a 7&nbsp;K/km si está saturado de vapor.</p>
 <h2>Qué hacer</h2>
 <p data-dia="hoy">Se ve la atmósfera de hoy, que es con la que se hace la práctica. Debajo de «Hoy» hay otros cinco días que se recuerdan por algo, una DANA, una ola de calor, un huracán, una borrasca y un eclipse.</p>
@@ -292,10 +294,12 @@ html body:not(#_) .mctl .mrow.capas .seg{position:relative;display:flex;flex-dir
 <p>In the exercise, a weather model is consulted, which gives the air temperature at several pressure levels, from 1000&nbsp;hPa, near the ground, to 250&nbsp;hPa, at about 10&nbsp;km. Those temperatures give <i>Γ</i>, which tells whether air that starts to rise will keep rising or come back down.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>In the troposphere, the temperature of the air usually decreases with height <i>z</i>. The vertical temperature gradient is</p>
+<p>In the troposphere, the temperature of the air usually decreases with height. The vertical temperature gradient is</p>
 <div class="eq" data-tex="\Gamma=-\dfrac{dT}{dz}" aria-label="gamma equals minus the derivative of T with respect to z"><i>Γ</i> = −<i>dT</i>/<i>dz</i></div>
-<p>and it is positive when the air gets colder as it rises. The points fit, approximately, the straight line</p>
+<dl class="ley"><div><dt class="eq" data-tex="\Gamma">Γ</dt><dd>vertical temperature gradient, positive if the temperature decreases with height <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperature of the air</dd></div><div><dt class="eq" data-tex="z"><i>z</i></dt><dd>height</dd></div></dl>
+<p>The points fit, approximately, the straight line</p>
 <div class="eq" data-tex="T(z)=az+b" aria-label="T of z equals a times z plus b"><i>T</i>(<i>z</i>) = <i>az</i> + <i>b</i></div>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="a,b"><i>a</i>,<i>b</i></dt><dd>slope and intercept</dd></div></dl>
 <p><i>Γ</i> is compared with how much a parcel of air cools as it rises, 9.8&nbsp;K/km if the air is dry and from 4 to 7&nbsp;K/km if it is saturated with vapour.</p>
 <h2>What to do</h2>
 <p data-dia="hoy">You are seeing today’s atmosphere, which is the one used in the experiment. Below “Today” there are another five days, each remembered for something, a cut-off low, a heat wave, a hurricane, a storm and an eclipse.</p>

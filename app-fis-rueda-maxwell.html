@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -269,15 +269,17 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="p1">En un tiempo <i>t</i>, la rueda baja una distancia</p>
+<p class="p1">La rueda sale del reposo y baja una distancia</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2" aria-label="s igual a un medio de m g partido por m más I sub z partido por r al cuadrado, por t al cuadrado"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p class="p2">Al cabo de un tiempo <i>t</i>, la velocidad con la que baja la rueda es</p>
+<dl class="ley c2 p1"><div><dt class="eq" data-tex="s"><i>s</i></dt><dd>distancia que baja la rueda</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo que tarda en bajarla</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>momento de inercia de la rueda <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa de la rueda</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del eje de la rueda</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p class="p2">La rueda sale del reposo y alcanza al bajar una velocidad</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t" aria-label="v igual a m g partido por m más I sub z partido por r al cuadrado, por t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p class="mc">En un tiempo <i>t</i>, la rueda baja una distancia</p>
+<dl class="ley c2 p2"><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>velocidad con la que baja la rueda</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo que lleva bajando</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>momento de inercia de la rueda <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa de la rueda</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del eje de la rueda</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p class="mc">La rueda sale del reposo y baja una distancia</p>
 <div class="mc"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2" aria-label="s igual a un medio de m g partido por m más I sub z partido por r al cuadrado, por t al cuadrado"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p class="mc">y alcanza una velocidad</p>
 <div class="mc"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t" aria-label="v igual a m g partido por m más I sub z partido por r al cuadrado, por t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p>donde <i>m</i> es la masa de la rueda, <i>r</i>, el radio de su eje, <i>I<sub>z</sub></i>, su momento de inercia, y <i>g</i>, la aceleración de la gravedad.</p>
+<dl class="ley c2 mc"><div><dt class="eq" data-tex="s"><i>s</i></dt><dd>distancia que baja la rueda</dd></div><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>velocidad con la que baja la rueda</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo que lleva bajando</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>momento de inercia de la rueda <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa de la rueda</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del eje de la rueda</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
 <p class="mc">Si las alturas se miden desde el punto de partida, su energía potencial y sus energías cinéticas, de rotación y de traslación, son</p>
 <div class="mc"><div class="eq" data-tex="E_p=-m\,g\,s" aria-label="E sub p igual a menos m g s"><i>E<sub>p</sub></i> = −<i>mgs</i></div><div class="eq" data-tex="E_r=\frac12\,I_z\,\frac{v^2}{r^2}" aria-label="E sub r igual a un medio de I sub z por v al cuadrado partido por r al cuadrado"><i>E<sub>r</sub></i> = ½ <i>I<sub>z</sub> v</i>²/<i>r</i>²</div><div class="eq" data-tex="E_t=\frac12\,m\,v^2" aria-label="E sub t igual a un medio de m por v al cuadrado"><i>E<sub>t</sub></i> = ½ <i>mv</i>²</div></div>
 <h2>Qué hacer</h2>
@@ -332,15 +334,17 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="p1">In a time <i>t</i>, the wheel goes down a distance</p>
+<p class="p1">The wheel starts from rest and goes down a distance</p>
 <div class="p1"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p class="p2">After a time <i>t</i>, the speed at which the wheel goes down is</p>
+<dl class="ley c2 p1"><div><dt class="eq" data-tex="s"><i>s</i></dt><dd>distance the wheel goes down</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time it takes to go down it</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>moment of inertia of the wheel <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the wheel</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the axle of the wheel</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p class="p2">The wheel starts from rest and reaches, as it goes down, a speed</p>
 <div class="p2"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p class="mc">In a time <i>t</i>, the wheel goes down a distance</p>
+<dl class="ley c2 p2"><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>speed at which the wheel goes down</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time it has been going down</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>moment of inertia of the wheel <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the wheel</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the axle of the wheel</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p class="mc">The wheel starts from rest and goes down a distance</p>
 <div class="mc"><div class="eq" data-tex="s=\frac12\,\frac{m\,g}{m+I_z/r^2}\,t^2"><i>s</i> = ½ <i>m g t</i>²/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
 <p class="mc">and reaches a speed</p>
 <div class="mc"><div class="eq" data-tex="v=\frac{m\,g}{m+I_z/r^2}\,t"><i>v</i> = <i>m g t</i>/(<i>m</i> + <i>I<sub>z</sub></i>/<i>r</i>²)</div></div>
-<p>where <i>m</i> is the mass of the wheel, <i>r</i> is the radius of its axle, <i>I<sub>z</sub></i> is its moment of inertia and <i>g</i> is the acceleration due to gravity.</p>
+<dl class="ley c2 mc"><div><dt class="eq" data-tex="s"><i>s</i></dt><dd>distance the wheel goes down</dd></div><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>speed at which the wheel goes down</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time it has been going down</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>moment of inertia of the wheel <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the wheel</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the axle of the wheel</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
 <p class="mc">If heights are measured from the starting point, its potential energy and its kinetic energies, of rotation and of translation, are</p>
 <div class="mc"><div class="eq" data-tex="E_p=-m\,g\,s"><i>E<sub>p</sub></i> = −<i>mgs</i></div><div class="eq" data-tex="E_r=\frac12\,I_z\,\frac{v^2}{r^2}"><i>E<sub>r</sub></i> = ½ <i>I<sub>z</sub> v</i>²/<i>r</i>²</div><div class="eq" data-tex="E_t=\frac12\,m\,v^2"><i>E<sub>t</sub></i> = ½ <i>mv</i>²</div></div>
 <h2>What to do</h2>

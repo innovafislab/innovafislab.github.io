@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -220,10 +220,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>En la práctica, un foco ilumina un panel, que es una célula solar, y se cambian el ángulo y la distancia. Con poca luz, la tensión que da la célula, <i>V</i>, es proporcional a la irradiación, y sirve para medirla.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Con poca luz, la tensión <i>V</i> que da una célula solar es proporcional a la potencia que absorbe. Si <i>α</i> es el ángulo entre la luz y la superficie,</p>
+<p>Con poca luz, la tensión que da una célula solar es proporcional a la potencia que absorbe. Depende del ángulo con que le llega la luz,</p>
 <div class="eq" data-tex="V=V_0\,\operatorname{sen}\alpha" aria-label="V igual a V cero por el seno de alfa"><i>V</i> = <i>V</i><sub>0</sub> sen&nbsp;<i>α</i></div>
-<p>Con la luz de frente, <i>α</i>&nbsp;=&nbsp;90°, y a una distancia <i>d</i> de una fuente pequeña,</p>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>tensión que da la célula</dd></div><div><dt class="eq" data-tex="V_0"><i>V</i><sub>0</sub></dt><dd>tensión con la luz de frente</dd></div><div><dt class="eq" data-tex="\alpha"><i>α</i></dt><dd>ángulo entre la luz y la superficie</dd></div></dl>
+<p>Con la luz de frente, <i>α</i>&nbsp;=&nbsp;90°, y una fuente pequeña, depende de la distancia,</p>
 <div class="eq" data-tex="V=V_{e0}\,\dfrac{1}{d^2}" aria-label="V igual a V sub e cero por uno partido por d al cuadrado"><i>V</i> = <i>V</i><sub>e0</sub> · 1/<i>d</i><sup>2</sup></div>
+<dl class="ley"><div><dt class="eq" data-tex="V_{e0}"><i>V</i><sub>e0</sub></dt><dd>constante de la fuente y de la célula</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distancia de la fuente a la célula</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el foco ilumina la célula solar, y el polímetro mide la tensión que da, <i>V</i>. Los recuadros amplían el disco graduado, en el que se lee <i>α</i>, y la regla, en la que se lee <i>d</i>.</p>
 <p><b>1. Aleja la célula.</b> Con «Distancia <i>d</i>», ponla a 1&nbsp;m, la mayor distancia, para que los rayos le lleguen casi paralelos, como los del Sol. No la cambies hasta el paso 4.</p>
@@ -250,10 +252,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>In the experiment, a lamp lights a panel, which is a solar cell, and the angle and the distance are changed. In dim light, the voltage given by the cell, <i>V</i>, is proportional to the irradiance, and is used to measure it.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>With little light, the voltage <i>V</i> given by a solar cell is proportional to the power it absorbs. If <i>α</i> is the angle between the light and the surface,</p>
+<p>With little light, the voltage given by a solar cell is proportional to the power it absorbs. It depends on the angle at which the light reaches it,</p>
 <div class="eq" data-tex="V=V_0\,\sin\alpha" aria-label="V equals V sub zero times sine of alpha"><i>V</i> = <i>V</i><sub>0</sub> sin <i>α</i></div>
-<p>With the light head-on, <i>α</i>&nbsp;=&nbsp;90°, and at a distance <i>d</i> from a small source,</p>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>voltage given by the cell</dd></div><div><dt class="eq" data-tex="V_0"><i>V</i><sub>0</sub></dt><dd>voltage with the light head-on</dd></div><div><dt class="eq" data-tex="\alpha"><i>α</i></dt><dd>angle between the light and the surface</dd></div></dl>
+<p>With the light head-on, <i>α</i>&nbsp;=&nbsp;90°, and a small source, it depends on the distance,</p>
 <div class="eq" data-tex="V=V_{e0}\,\dfrac{1}{d^2}" aria-label="V equals V sub e zero times one over d squared"><i>V</i> = <i>V</i><sub>e0</sub> · 1/<i>d</i><sup>2</sup></div>
+<dl class="ley"><div><dt class="eq" data-tex="V_{e0}"><i>V</i><sub>e0</sub></dt><dd>constant of the source and the cell</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distance from the source to the cell</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the lamp lights the solar cell, and the multimeter measures the voltage it gives, <i>V</i>. The insets enlarge the graduated disc, on which <i>α</i> is read, and the ruler, on which <i>d</i> is read.</p>
 <p><b>1. Move the cell away.</b> With “Distance <i>d</i>”, put it at 1&nbsp;m, the greatest distance, so that the rays reach it almost parallel, like those of the Sun. Do not change it until step 4.</p>

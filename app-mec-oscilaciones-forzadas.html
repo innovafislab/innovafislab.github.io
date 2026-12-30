@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -245,15 +245,19 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="pp pp1">El muelle tira de la rueda con un momento proporcional al ángulo girado. Si no hay rozamiento, la rueda oscila con un periodo <i>T</i><sub>0</sub> y una frecuencia natural</p>
+<p class="pp pp1">El muelle tira de la rueda con un momento proporcional al ángulo girado. Si no hay rozamiento, la rueda oscila con una frecuencia natural</p>
 <div class="pp pp1"><div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}" aria-label="omega sub cero igual a dos pi partido por T sub cero"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div></div>
+<dl class="ley pp pp1"><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>frecuencia natural <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="T_0"><i>T</i><sub>0</sub></dt><dd>periodo de la oscilación sin rozamiento</dd></div></dl>
 <p class="pp pp2">Las corrientes de Foucault que crea el electroimán en el cobre frenan la rueda con un momento proporcional a su velocidad. En los extremos de la oscilación, la amplitud es</p>
 <div class="pp pp2"><div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}" aria-label="valor absoluto de fi de t igual a fi sub cero por e elevado a menos xi t">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div></div>
-<p class="pp pp2">donde <i>Φ</i><sub>0</sub> es la desviación inicial y <i>ξ</i>, el coeficiente de amortiguamiento. La razón entre dos amplitudes separadas un periodo <i>T</i> es siempre la misma. Es la razón de amortiguamiento,</p>
+<dl class="ley pp pp2" style="--ls:2.6em"><div><dt class="eq" data-tex="\Phi(t)">Φ(<i>t</i>)</dt><dd>amplitud en el instante <i>t</i></dd></div><div><dt class="eq" data-tex="\Phi_0">Φ<sub>0</sub></dt><dd>desviación inicial</dd></div><div><dt class="eq" data-tex="\xi"><i>ξ</i></dt><dd>coeficiente de amortiguamiento <b>(objetivo de la práctica)</b></dd></div></dl>
+<p class="pp pp2">La razón entre dos amplitudes separadas un periodo es siempre la misma,</p>
 <div class="pp pp2"><div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}" aria-label="K igual a fi de t partido por fi de t más T, igual a e elevado a xi T"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div></div>
-<p class="pp pp3">El motor fuerza la oscilación con una frecuencia <i>Ω</i>. Pasado el transitorio, la rueda oscila con esa frecuencia y con una amplitud constante</p>
+<dl class="ley pp pp2"><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>razón de amortiguamiento</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la oscilación</dd></div></dl>
+<p class="pp pp3">El motor fuerza la oscilación. Pasado el transitorio, la rueda oscila con la frecuencia del motor y con una amplitud constante</p>
 <div class="pp pp3"><div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}" aria-label="A igual a f sub cero partido por la raíz de omega sub cero al cuadrado menos omega mayúscula al cuadrado, todo al cuadrado, más cuatro xi al cuadrado omega mayúscula al cuadrado"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div></div>
-<p class="pp pp3">donde <i>f</i><sub>0</sub> es la amplitud del forzamiento, <i>ω</i><sub>0</sub>, la frecuencia natural y <i>ξ</i>, el coeficiente de amortiguamiento. La amplitud es máxima, y hay resonancia, cuando la frecuencia del motor vale</p>
+<dl class="ley pp pp3"><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>amplitud de la oscilación <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\Omega">Ω</dt><dd>frecuencia del motor</dd></div><div><dt class="eq" data-tex="f_0"><i>f</i><sub>0</sub></dt><dd>amplitud del forzamiento</dd></div><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>frecuencia natural</dd></div><div><dt class="eq" data-tex="\xi"><i>ξ</i></dt><dd>coeficiente de amortiguamiento</dd></div></dl>
+<p class="pp pp3">La amplitud es máxima, y hay resonancia, cuando la frecuencia del motor vale</p>
 <div class="pp pp3"><div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}" aria-label="omega mayúscula sub r igual a la raíz de omega sub cero al cuadrado menos dos xi al cuadrado"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div></div>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, el freno está en «0&nbsp;V», y la rueda oscila movida por el muelle, casi sin perder amplitud.</p>
@@ -310,15 +314,19 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="pp pp1">The spring pulls on the wheel with a torque proportional to the angle turned. If there is no friction, the wheel oscillates with a period <i>T</i><sub>0</sub> and a natural frequency</p>
+<p class="pp pp1">The spring pulls on the wheel with a torque proportional to the angle turned. If there is no friction, the wheel oscillates with a natural frequency</p>
 <div class="pp pp1"><div class="eq" data-tex="\omega_0=\dfrac{2\pi}{T_0}"><i>ω</i><sub>0</sub> = 2π/<i>T</i><sub>0</sub></div></div>
+<dl class="ley pp pp1"><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>natural frequency <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="T_0"><i>T</i><sub>0</sub></dt><dd>period of the oscillation without friction</dd></div></dl>
 <p class="pp pp2">The eddy currents that the electromagnet creates in the copper slow the wheel down with a torque proportional to its speed. At the turning points of the oscillation, the amplitude is</p>
 <div class="pp pp2"><div class="eq" data-tex="|\Phi(t)|=\Phi_0\,e^{-\xi t}">|<i>Φ</i>(<i>t</i>)| = <i>Φ</i><sub>0</sub> e<sup>−<i>ξt</i></sup></div></div>
-<p class="pp pp2">where <i>Φ</i><sub>0</sub> is the initial deflection and <i>ξ</i> is the damping coefficient. The ratio of two amplitudes one period <i>T</i> apart is always the same. This is the damping ratio,</p>
+<dl class="ley pp pp2" style="--ls:2.6em"><div><dt class="eq" data-tex="\Phi(t)">Φ(<i>t</i>)</dt><dd>amplitude at the instant <i>t</i></dd></div><div><dt class="eq" data-tex="\Phi_0">Φ<sub>0</sub></dt><dd>initial deflection</dd></div><div><dt class="eq" data-tex="\xi"><i>ξ</i></dt><dd>damping coefficient <b>(aim of the experiment)</b></dd></div></dl>
+<p class="pp pp2">The ratio of two amplitudes one period apart is always the same,</p>
 <div class="pp pp2"><div class="eq" data-tex="K=\dfrac{\Phi(t)}{\Phi(t+T)}=e^{\xi T}"><i>K</i> = <i>Φ</i>(<i>t</i>)/<i>Φ</i>(<i>t</i> + <i>T</i>) = e<sup><i>ξT</i></sup></div></div>
-<p class="pp pp3">The motor drives the oscillation with a frequency <i>Ω</i>. Once the transient is over, the wheel oscillates with that frequency and with a constant amplitude</p>
+<dl class="ley pp pp2"><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>damping ratio</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the oscillation</dd></div></dl>
+<p class="pp pp3">The motor drives the oscillation. Once the transient is over, the wheel oscillates with the frequency of the motor and with a constant amplitude</p>
 <div class="pp pp3"><div class="eq" data-tex="A=\dfrac{f_0}{\sqrt{(\omega_0^{2}-\Omega^{2})^{2}+4\xi^{2}\Omega^{2}}}"><i>A</i> = <i>f</i><sub>0</sub>/((<i>ω</i><sub>0</sub>² − <i>Ω</i>²)² + 4<i>ξ</i>²<i>Ω</i>²)<sup>1/2</sup></div></div>
-<p class="pp pp3">where <i>f</i><sub>0</sub> is the amplitude of the driving, <i>ω</i><sub>0</sub> is the natural frequency and <i>ξ</i> is the damping coefficient. The amplitude is greatest, and there is resonance, when the frequency of the motor is</p>
+<dl class="ley pp pp3"><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>amplitude of the oscillation <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\Omega">Ω</dt><dd>frequency of the motor</dd></div><div><dt class="eq" data-tex="f_0"><i>f</i><sub>0</sub></dt><dd>amplitude of the driving</dd></div><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>natural frequency</dd></div><div><dt class="eq" data-tex="\xi"><i>ξ</i></dt><dd>damping coefficient</dd></div></dl>
+<p class="pp pp3">The amplitude is greatest, and there is resonance, when the frequency of the motor is</p>
 <div class="pp pp3"><div class="eq" data-tex="\Omega_r=\sqrt{\omega_0^{2}-2\xi^{2}}"><i>Ω<sub>r</sub></i> = (<i>ω</i><sub>0</sub>² − 2<i>ξ</i>²)<sup>1/2</sup></div></div>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the brake is at “0&nbsp;V”, and the wheel oscillates moved by the spring, almost without losing amplitude.</p>

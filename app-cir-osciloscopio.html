@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -242,11 +242,11 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <p>La pantalla tiene una cuadrícula. La escala vertical (V/div) dice cuántos voltios vale cada cuadro de alto, y la escala horizontal (s/div), cuántos segundos vale cada cuadro de ancho. Contando cuadros se miden la tensión de pico a pico de la señal, <i>V</i><sub>pp</sub>, y su periodo, <i>T</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Del periodo, <i>T</i>, y de la tensión de pico a pico, <i>V</i><sub>pp</sub>, que va de la cresta de abajo a la de arriba, se obtienen la frecuencia, <i>f</i>, la amplitud, <i>V</i><sub>p</sub>, y, en una señal senoidal, el valor eficaz, <i>V</i><sub>ef</sub>, con</p>
+<p>Con el periodo y la tensión de pico a pico, que se leen en la pantalla, se calculan la frecuencia, la amplitud y, en una señal senoidal, el valor eficaz,</p>
 <div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div>
 <div class="eq" data-tex="V_{\mathrm p}=\dfrac{V_{\mathrm{pp}}}{2}" aria-label="V sub p igual a V sub p p partido por dos"><i>V</i><sub>p</sub> = <i>V</i><sub>pp</sub>/2</div>
 <div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{V_{\mathrm p}}{\sqrt{2}}" aria-label="V eficaz igual a V sub p partido por la raíz de dos"><i>V</i><sub>ef</sub> = <i>V</i><sub>p</sub>/√2</div>
-<p>El valor eficaz es el de la tensión continua que daría la misma potencia.</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frecuencia</dd></div><div><dt class="eq" data-tex="V_{\mathrm{pp}}"><i>V</i><sub>pp</sub></dt><dd>tensión de pico a pico, de la cresta de abajo a la de arriba</dd></div><div><dt class="eq" data-tex="V_{\mathrm p}"><i>V</i><sub>p</sub></dt><dd>amplitud</dd></div><div><dt class="eq" data-tex="V_{\mathrm{ef}}"><i>V</i><sub>ef</sub></dt><dd>valor eficaz, el de la tensión continua que daría la misma potencia</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el generador da una señal senoidal de 1&nbsp;kHz y 2&nbsp;V de amplitud, y el osciloscopio la dibuja con 200 µs y 1&nbsp;V por cuadro.</p>
 <p><b>1. Elige la frecuencia.</b> En «Señal», deja «Seno» y pon <i>f</i>&nbsp;=&nbsp;50&nbsp;Hz.</p>
@@ -274,11 +274,11 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <p>The screen has a grid. The vertical scale (V/div) says how many volts each square is worth in height, and the horizontal scale (s/div), how many seconds each square is worth in width. Counting squares gives the peak-to-peak voltage of the signal, <i>V</i><sub>pp</sub>, and its period, <i>T</i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The period, <i>T</i>, and the peak-to-peak voltage, <i>V</i><sub>pp</sub>, which goes from the bottom crest to the top one, give the frequency, <i>f</i>, the amplitude, <i>V</i><sub>p</sub>, and, for a sine signal, the rms value, <i>V</i><sub>ef</sub>, with</p>
+<p>The period and the peak-to-peak voltage, which are read on the screen, give the frequency, the amplitude and, for a sine signal, the rms value,</p>
 <div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div>
 <div class="eq" data-tex="V_{\mathrm p}=\dfrac{V_{\mathrm{pp}}}{2}" aria-label="V sub p equals V sub p p over two"><i>V</i><sub>p</sub> = <i>V</i><sub>pp</sub>/2</div>
 <div class="eq" data-tex="V_{\mathrm{ef}}=\dfrac{V_{\mathrm p}}{\sqrt{2}}" aria-label="V rms equals V sub p over the root of two"><i>V</i><sub>ef</sub> = <i>V</i><sub>p</sub>/√2</div>
-<p>The rms value is that of the direct voltage that would give the same power.</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frequency</dd></div><div><dt class="eq" data-tex="V_{\mathrm{pp}}"><i>V</i><sub>pp</sub></dt><dd>peak-to-peak voltage, from the bottom crest to the top one</dd></div><div><dt class="eq" data-tex="V_{\mathrm p}"><i>V</i><sub>p</sub></dt><dd>amplitude</dd></div><div><dt class="eq" data-tex="V_{\mathrm{ef}}"><i>V</i><sub>ef</sub></dt><dd>rms value, that of the direct voltage that would give the same power</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the generator gives a sinusoidal signal of 1&nbsp;kHz with an amplitude of 2&nbsp;V, and the oscilloscope draws it with 200 µs and 1&nbsp;V per square.</p>
 <p><b>1. Choose the frequency.</b> In “Signal”, leave “Sine” and set <i>f</i>&nbsp;=&nbsp;50&nbsp;Hz.</p>

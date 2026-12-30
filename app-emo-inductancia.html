@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -254,9 +254,11 @@ html body:not(#_) .mctl .mrow.acts .mmbtn{padding:0 2px!important}.mctl .mrow.ac
 <h2>Fundamento</h2>
 <p>Cada solenoide forma, con unos condensadores, un circuito que oscila con una frecuencia angular</p>
 <div class="eq" data-tex="\omega_0=\dfrac{1}{\sqrt{L\,C_{\mathrm{tot}}}}" aria-label="omega sub cero igual a uno partido por la raíz cuadrada de L por C total"><i>ω</i><sub>0</sub> = 1 / √(<i>L C</i><sub>tot</sub>)</div>
-<p>donde <i>C</i><sub>tot</sub>&nbsp;=&nbsp;<i>C</i>&nbsp;+&nbsp;<i>C</i><sub>i</sub> es la capacidad de los condensadores más la de la entrada del osciloscopio. Con el periodo <i>T</i> de la oscilación se calculan <i>f</i>&nbsp;=&nbsp;1/<i>T</i> y <i>ω</i><sub>0</sub>&nbsp;=&nbsp;2π<i>f</i>.</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>frecuencia angular de la oscilación</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>inductancia del solenoide <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="C_{\mathrm{tot}}"><i>C</i><sub>tot</sub></dt><dd><i>C</i>&nbsp;+&nbsp;<i>C</i><sub>i</sub>, la capacidad de los condensadores más la de la entrada del osciloscopio</dd></div></dl>
+<p>Con el periodo <i>T</i> de la oscilación se calculan <i>f</i>&nbsp;=&nbsp;1/<i>T</i> y <i>ω</i><sub>0</sub>&nbsp;=&nbsp;2π<i>f</i>.</p>
 <p>Una fórmula aproximada para la inductancia, en unidades del SI, es</p>
 <div class="eq" data-tex="L=2{,}1\times10^{-6}\,N^2\,r\left(\dfrac{r}{l}\right)^{3/4}" aria-label="L igual a 2,1 por 10 elevado a menos 6, por N al cuadrado, por r y por r partido por l elevado a tres cuartos"><i>L</i> = 2,1 × 10<sup>−6</sup> <i>N</i><sup>2</sup> <i>r</i> (<i>r</i>/<i>l</i>)<sup>3/4</sup></div>
+<dl class="ley"><div><dt class="eq" data-tex="N"><i>N</i></dt><dd>vueltas del solenoide</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del solenoide</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>longitud del solenoide</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, el solenoide de 300&nbsp;vueltas está unido a los condensadores, y el osciloscopio dibuja la oscilación del circuito, que está en la hoja de la mesa («Ver el esquema»).</p>
 <p class="pp pp2">Al abrir esta parte, el solenoide de 160&nbsp;mm de longitud está unido a los condensadores, y el osciloscopio dibuja la oscilación del circuito, que está en la hoja de la mesa («Ver el esquema»).</p>
@@ -308,9 +310,11 @@ html body:not(#_) .mctl .mrow.acts .mmbtn{padding:0 2px!important}.mctl .mrow.ac
 <h2>Theory</h2>
 <p>Each solenoid forms, with some capacitors, a circuit that oscillates with an angular frequency</p>
 <div class="eq" data-tex="\omega_0=\dfrac{1}{\sqrt{L\,C_{\mathrm{tot}}}}" aria-label="omega sub zero equals one over the square root of L times C total"><i>ω</i><sub>0</sub> = 1 / √(<i>L C</i><sub>tot</sub>)</div>
-<p>where <i>C</i><sub>tot</sub>&nbsp;=&nbsp;<i>C</i>&nbsp;+&nbsp;<i>C</i><sub>i</sub> is the capacitance of the capacitors plus that of the input of the oscilloscope. The period <i>T</i> of the oscillation gives <i>f</i>&nbsp;=&nbsp;1/<i>T</i> and <i>ω</i><sub>0</sub>&nbsp;=&nbsp;2π<i>f</i>.</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="\omega_0"><i>ω</i><sub>0</sub></dt><dd>angular frequency of the oscillation</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>inductance of the solenoid <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="C_{\mathrm{tot}}"><i>C</i><sub>tot</sub></dt><dd><i>C</i>&nbsp;+&nbsp;<i>C</i><sub>i</sub>, the capacitance of the capacitors plus that of the input of the oscilloscope</dd></div></dl>
+<p>The period <i>T</i> of the oscillation gives <i>f</i>&nbsp;=&nbsp;1/<i>T</i> and <i>ω</i><sub>0</sub>&nbsp;=&nbsp;2π<i>f</i>.</p>
 <p>An approximate formula for the inductance, in SI units, is</p>
 <div class="eq" data-tex="L=2.1\times10^{-6}\,N^2\,r\left(\dfrac{r}{l}\right)^{3/4}" aria-label="L equals 2.1 times 10 to the minus 6, times N squared, times r and times r over l to the three quarters"><i>L</i> = 2.1 × 10<sup>−6</sup> <i>N</i><sup>2</sup> <i>r</i> (<i>r</i>/<i>l</i>)<sup>3/4</sup></div>
+<dl class="ley"><div><dt class="eq" data-tex="N"><i>N</i></dt><dd>turns of the solenoid</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the solenoid</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>length of the solenoid</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the solenoid with 300&nbsp;turns is connected to the capacitors, and the oscilloscope draws the oscillation of the circuit, which is on the sheet on the table (“See the diagram”).</p>
 <p class="pp pp2">On opening this part, the solenoid with a length of 160&nbsp;mm is connected to the capacitors, and the oscilloscope draws the oscillation of the circuit, which is on the sheet on the table (“See the diagram”).</p>

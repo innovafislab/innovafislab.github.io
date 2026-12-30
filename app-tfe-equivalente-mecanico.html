@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -236,10 +236,12 @@ html body:not(#_) .mctl .mrow.rqu{min-height:26px}@media (max-width:820px) and (
 <p>Según el primer principio de la termodinámica, todo el trabajo de rozamiento se convierte en calor. Para comprobarlo se miden por separado el trabajo y el calor. El trabajo se calcula con las fuerzas, el radio del cilindro, <i>r</i>, y el número de vueltas, <i>n</i>. El calor se calcula con lo que sube la temperatura del cilindro, Δ<i>T</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>En <i>n</i> vueltas de un cilindro de radio <i>r</i>, el rozamiento hace un trabajo</p>
+<p>Al girar el cilindro, el rozamiento hace un trabajo</p>
 <div class="eq" data-tex="W=2\pi r\,n\,(F_G-F_D)" aria-label="W igual a 2 pi r n por F sub G menos F sub D"><i>W</i> = 2π<i>r</i> <i>n</i> (<i>F</i><sub>G</sub> − <i>F</i><sub>D</sub>)</div>
-<p>donde <i>F</i><sub>G</sub>&nbsp;=&nbsp;<i>Mg</i> es el peso de la pesa, de masa <i>M</i>, y <i>F</i><sub>D</sub>, la fuerza que marca el dinamómetro. El calor se obtiene de lo que sube la temperatura, Δ<i>T</i>, y de las capacidades caloríficas del cilindro, de la cinta y de la sonda, con la ecuación</p>
+<dl class="ley"><div><dt class="eq" data-tex="W"><i>W</i></dt><dd>trabajo de rozamiento</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del cilindro</dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>número de vueltas</dd></div><div><dt class="eq" data-tex="F_G"><i>F</i><sub>G</sub></dt><dd>peso de la pesa, <i>Mg</i>, con <i>M</i>, su masa</dd></div><div><dt class="eq" data-tex="F_D"><i>F</i><sub>D</sub></dt><dd>fuerza que marca el dinamómetro</dd></div></dl>
+<p>El calor se obtiene de lo que sube la temperatura, con la ecuación</p>
 <div class="eq" data-tex="Q=(C_{cil}+C_{ban}+C_{ter})\,\Delta T" aria-label="Q igual a la suma de las capacidades caloríficas del cilindro, de la banda y del termómetro, por incremento de T"><i>Q</i> = (<i>C</i><sub>cil</sub> + <i>C</i><sub>ban</sub> + <i>C</i><sub>ter</sub>) Δ<i>T</i></div>
+<dl class="ley" style="--ls:2.6em"><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>calor que produce el rozamiento</dd></div><div><dt class="eq" data-tex="C_{cil}"><i>C</i><sub>cil</sub></dt><dd>capacidad calorífica del cilindro</dd></div><div><dt class="eq" data-tex="C_{ban}"><i>C</i><sub>ban</sub></dt><dd>capacidad calorífica de la cinta</dd></div><div><dt class="eq" data-tex="C_{ter}"><i>C</i><sub>ter</sub></dt><dd>capacidad calorífica de la sonda</dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>lo que sube la temperatura</dd></div></dl>
 <p>Si el trabajo se convierte por completo en calor, el equivalente mecánico, <i>W</i>/<i>Q</i>, vale 1.</p>
 <h2>Qué hacer</h2>
 <p>Al abrir, el cilindro de latón de 1280&nbsp;g está montado, y la cinta le da dos vueltas. De un extremo de la cinta cuelga la pesa de 5&nbsp;kg, y el otro lo sujeta el dinamómetro. Una sonda mide la temperatura del cilindro, <i>T</i>.</p>
@@ -271,10 +273,12 @@ html body:not(#_) .mctl .mrow.rqu{min-height:26px}@media (max-width:820px) and (
 <p>According to the first law of thermodynamics, all the work of friction becomes heat. To check it, the work and the heat are measured separately. The work is found from the forces, the radius of the cylinder, <i>r</i>, and the number of turns, <i>n</i>. The heat is found from the rise in temperature of the cylinder, Δ<i>T</i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>In <i>n</i> turns of a cylinder of radius <i>r</i>, friction does a work</p>
+<p>As the cylinder turns, friction does a work</p>
 <div class="eq" data-tex="W=2\pi r\,n\,(F_G-F_D)" aria-label="W equals 2 pi r n times F sub G minus F sub D"><i>W</i> = 2π<i>r</i> <i>n</i> (<i>F</i><sub>G</sub> − <i>F</i><sub>D</sub>)</div>
-<p>where <i>F</i><sub>G</sub>&nbsp;=&nbsp;<i>Mg</i> is the weight of the hanging mass, <i>M</i>, and <i>F</i><sub>D</sub>, the force read on the dynamometer. The heat is obtained from how much the temperature rises, Δ<i>T</i>, and from the heat capacities of the cylinder, the band and the probe, with the equation</p>
+<dl class="ley"><div><dt class="eq" data-tex="W"><i>W</i></dt><dd>work of friction</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the cylinder</dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>number of turns</dd></div><div><dt class="eq" data-tex="F_G"><i>F</i><sub>G</sub></dt><dd>weight of the hanging mass, <i>Mg</i>, where <i>M</i> is its mass</dd></div><div><dt class="eq" data-tex="F_D"><i>F</i><sub>D</sub></dt><dd>force read on the dynamometer</dd></div></dl>
+<p>The heat is obtained from how much the temperature rises, with the equation</p>
 <div class="eq" data-tex="Q=(C_{cil}+C_{ban}+C_{ter})\,\Delta T" aria-label="Q equals the sum of the heat capacities of the cylinder, of the band and of the thermometer, times delta T"><i>Q</i> = (<i>C</i><sub>cil</sub> + <i>C</i><sub>ban</sub> + <i>C</i><sub>ter</sub>) Δ<i>T</i></div>
+<dl class="ley" style="--ls:2.6em"><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>heat produced by friction</dd></div><div><dt class="eq" data-tex="C_{cil}"><i>C</i><sub>cil</sub></dt><dd>heat capacity of the cylinder</dd></div><div><dt class="eq" data-tex="C_{ban}"><i>C</i><sub>ban</sub></dt><dd>heat capacity of the band</dd></div><div><dt class="eq" data-tex="C_{ter}"><i>C</i><sub>ter</sub></dt><dd>heat capacity of the probe</dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>how much the temperature rises</dd></div></dl>
 <p>If the work turns completely into heat, the mechanical equivalent, <i>W</i>/<i>Q</i>, is 1.</p>
 <h2>What to do</h2>
 <p>On opening, the 1280&nbsp;g brass cylinder is mounted, and the band goes round it twice. The 5&nbsp;kg weight hangs from one end of the band, and the dynamometer holds the other. A probe measures the temperature of the cylinder, <i>T</i>.</p>

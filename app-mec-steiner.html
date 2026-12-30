@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -222,10 +222,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>El periodo es mayor cuanto mayor es el momento de inercia del disco respecto del eje. El disco tiene agujeros a distintas distancias de su centro, <i>a</i>, por los que puede pasar el eje. El momento de inercia es mayor cuanto más lejos del centro está el eje. Es el teorema de Steiner. Midiendo <i>T</i> con cada agujero se obtienen <i>D</i> y el momento de inercia respecto del centro, <i>I<sub>z</sub></i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>El muelle tira del disco con un momento proporcional al ángulo girado y lo hace oscilar. Si el eje no pasa por el centro del disco, sino a una distancia <i>a</i>, el momento de inercia es mayor, según la ecuación</p>
+<p>El muelle tira del disco con un momento proporcional al ángulo girado y lo hace oscilar. Si el eje no pasa por el centro del disco, el momento de inercia es mayor, según el teorema de Steiner,</p>
 <div class="eq" data-tex="I_{z'}=I_z+m\,a^{2}" aria-label="I sub z prima igual a I sub z más m por a al cuadrado"><i>I<sub>z′</sub></i> = <i>I<sub>z</sub></i> + <i>ma</i>²</div>
-<p>Es el teorema de Steiner, donde <i>m</i> es la masa del disco. El periodo cumple entonces</p>
+<dl class="ley"><div><dt class="eq" data-tex="I_{z'}"><i>I</i><sub>z′</sub></dt><dd>momento de inercia respecto al eje de giro</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>momento de inercia respecto al eje que pasa por el centro <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa del disco</dd></div><div><dt class="eq" data-tex="a"><i>a</i></dt><dd>distancia del eje de giro al centro del disco</dd></div></dl>
+<p>El periodo cumple entonces</p>
 <div class="eq" data-tex="T^{2}=\dfrac{4\pi^{2}}{D}\left(I_z+m\,a^{2}\right)" aria-label="T al cuadrado igual a cuatro pi al cuadrado partido por D, por I sub z más m por a al cuadrado"><i>T</i>² = (4π²/<i>D</i>)(<i>I<sub>z</sub></i> + <i>ma</i>²)</div>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la oscilación</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>constante del muelle <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el eje pasa por el centro del disco, que oscila movido por el muelle espiral. La lengüeta de su borde corta el haz de la puerta cada vez que pasa.</p>
 <p><b>1. Mide las distancias.</b> Pulsa «Medir disco», que pone la regla sobre la línea de los agujeros. Elige «1», «2», «3» y «4» y lee la distancia de cada agujero al centro del disco, <i>a</i>. Con «Borde», lee el radio, <i>R</i>.</p>
@@ -252,10 +254,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>The period is longer the greater the moment of inertia of the disc about the axis. The disc has holes at different distances from its centre, <i>a</i>, through which the axis can pass. The moment of inertia is greater the farther the axis is from the centre. This is Steiner’s theorem. Measuring <i>T</i> with each hole gives <i>D</i> and the moment of inertia about the centre, <i>I<sub>z</sub></i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The spring pulls on the disc with a torque proportional to the angle turned and makes it oscillate. If the axis does not go through the centre of the disc, but at a distance <i>a</i> from it, the moment of inertia is larger, according to</p>
+<p>The spring pulls on the disc with a torque proportional to the angle turned and makes it oscillate. If the axis does not go through the centre of the disc, the moment of inertia is larger, according to Steiner’s theorem,</p>
 <div class="eq" data-tex="I_{z'}=I_z+m\,a^{2}"><i>I<sub>z′</sub></i> = <i>I<sub>z</sub></i> + <i>ma</i>²</div>
-<p>This is Steiner’s theorem, where <i>m</i> is the mass of the disc. The period then follows</p>
+<dl class="ley"><div><dt class="eq" data-tex="I_{z'}"><i>I</i><sub>z′</sub></dt><dd>moment of inertia about the axis of rotation</dd></div><div><dt class="eq" data-tex="I_z"><i>I</i><sub>z</sub></dt><dd>moment of inertia about the axis through the centre <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the disc</dd></div><div><dt class="eq" data-tex="a"><i>a</i></dt><dd>distance from the axis of rotation to the centre of the disc</dd></div></dl>
+<p>The period then follows</p>
 <div class="eq" data-tex="T^{2}=\dfrac{4\pi^{2}}{D}\left(I_z+m\,a^{2}\right)"><i>T</i>² = (4π²/<i>D</i>)(<i>I<sub>z</sub></i> + <i>ma</i>²)</div>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the oscillation</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>constant of the spring <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the axis goes through the centre of the disc, which oscillates moved by the spiral spring. The tab on its rim cuts the beam of the gate each time it passes.</p>
 <p><b>1. Measure the distances.</b> Press “Measure disc”, which puts the ruler on the line of holes. Choose “1”, “2”, “3” and “4” and read the distance from each hole to the centre of the disc, <i>a</i>. With “Rim”, read the radius, <i>R</i>.</p>

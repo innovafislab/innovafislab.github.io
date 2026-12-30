@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -242,9 +242,9 @@ html #pinN .rz{width:430px;height:124px}@media (min-width:1500px) and (min-heigh
 <p>En la práctica se ponen entre las placas varias planchas de un material aislante, y el número de planchas fija la separación. Un polímetro mide la capacidad, <i>C</i><sub>m</sub>, con distintos números de planchas, y de esas medidas se obtiene <i>ε</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La capacidad <i>C</i><sub>m</sub> que marca el polímetro incluye la capacidad residual de los cables, <i>C</i><sub>0</sub>. Con las placas, de superficie <i>S</i>, separadas una distancia <i>d</i> por el material,</p>
+<p>La capacidad que marca el polímetro incluye la de los cables. La del condensador es la diferencia,</p>
 <div class="eq" data-tex="C_m-C_0=\dfrac{\varepsilon\,S}{d}" aria-label="C sub m menos C sub cero igual a épsilon por S entre d"><i>C</i><sub>m</sub> − <i>C</i><sub>0</sub> = <i>εS</i>/<i>d</i></div>
-<p>donde <i>ε</i> es la permitividad del material.</p>
+<dl class="ley"><div><dt class="eq" data-tex="C_m"><i>C</i><sub>m</sub></dt><dd>capacidad que marca el polímetro</dd></div><div><dt class="eq" data-tex="C_0"><i>C</i><sub>0</sub></dt><dd>capacidad residual de los cables</dd></div><div><dt class="eq" data-tex="\varepsilon"><i>ε</i></dt><dd>permitividad del material <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="S"><i>S</i></dt><dd>superficie de las placas</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distancia entre las placas, con el material en medio</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, las placas están separadas al máximo, sin nada entre ellas, y el polímetro marca ya la capacidad. Las planchas del material están en la mesa.</p>
 <p><b>1. Mide la capacidad de los cables.</b> Con las placas así de lejos, casi toda la capacidad que marca el polímetro es de los cables. Anótala como <i>C</i><sub>0</sub>, que se resta después de todas las medidas.</p>
@@ -269,9 +269,9 @@ html #pinN .rz{width:430px;height:124px}@media (min-width:1500px) and (min-heigh
 <p>In the experiment, several sheets of an insulating material are placed between the plates, and the number of sheets sets the separation. A multimeter measures the capacitance, <i>C</i><sub>m</sub>, with different numbers of sheets, and those measurements give <i>ε</i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The capacitance <i>C</i><sub>m</sub> shown by the multimeter includes the residual capacitance of the leads, <i>C</i><sub>0</sub>. With the plates, of area <i>S</i>, a distance <i>d</i> apart and the material between them,</p>
+<p>The capacitance shown by the multimeter includes that of the leads. That of the capacitor is the difference,</p>
 <div class="eq" data-tex="C_m-C_0=\dfrac{\varepsilon\,S}{d}" aria-label="C sub m minus C sub zero equals epsilon times S over d"><i>C</i><sub>m</sub> − <i>C</i><sub>0</sub> = <i>εS</i>/<i>d</i></div>
-<p>where <i>ε</i> is the permittivity of the material.</p>
+<dl class="ley"><div><dt class="eq" data-tex="C_m"><i>C</i><sub>m</sub></dt><dd>capacitance shown by the multimeter</dd></div><div><dt class="eq" data-tex="C_0"><i>C</i><sub>0</sub></dt><dd>residual capacitance of the leads</dd></div><div><dt class="eq" data-tex="\varepsilon"><i>ε</i></dt><dd>permittivity of the material <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="S"><i>S</i></dt><dd>area of the plates</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distance between the plates, with the material between them</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the plates are as far apart as possible, with nothing between them, and the multimeter is already showing the capacitance. The sheets of the material are on the table.</p>
 <p><b>1. Measure the capacitance of the cables.</b> With the plates this far apart, almost all the capacitance shown by the multimeter belongs to the cables. Write it down as <i>C</i><sub>0</sub>, which is subtracted later from every measurement.</p>

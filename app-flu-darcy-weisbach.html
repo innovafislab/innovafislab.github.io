@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -224,10 +224,12 @@ html body:not(#_) .mctl .mrow.segs{margin-top:3px!important}@media (max-width:82
 <p>La altura que se pierde, <i>h</i><sub>f</sub>, depende del factor de fricción, <i>f</i>, y el factor de fricción, de cómo avanza el agua, en régimen laminar o en régimen turbulento. El número de Reynolds, <i>Re</i>, que compara la inercia del agua con su viscosidad, dice cuál de los dos regímenes hay.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Entre el primer tubo vertical y el último, el agua baja una altura <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub>, que cumple la ecuación de Darcy-Weisbach,</p>
+<p>Entre el primer tubo vertical y el último, el agua baja una altura que cumple la ecuación de Darcy-Weisbach,</p>
 <div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f igual a f por L u al cuadrado partido por dos g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
-<p>donde <i>L</i> es la distancia entre los dos tubos, <i>D</i>, el diámetro interior de la tubería y <i>u</i>, la velocidad del agua. El número de Reynolds es</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="h_f"><i>h</i><sub>f</sub></dt><dd>altura que baja el agua, <i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub></dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>factor de fricción de Darcy <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>distancia entre los dos tubos</dd></div><div><dt class="eq" data-tex="u"><i>u</i></dt><dd>velocidad del agua</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>diámetro interior de la tubería</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p>El número de Reynolds es</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re igual a ro u D partido por mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="\rho"><i>ρ</i></dt><dd>densidad del agua</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>viscosidad del agua</dd></div></dl>
 <p>Por debajo de unos 2100, el régimen es laminar y se cumple la ley de Hagen-Poiseuille,</p>
 <div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f igual a 64 partido por Re"><i>f</i> = 64/<i>Re</i></div>
 <p>Por encima de unos 4000, es turbulento y se cumple la ecuación de Blasius,</p>
@@ -259,10 +261,12 @@ html body:not(#_) .mctl .mrow.segs{margin-top:3px!important}@media (max-width:82
 <p>The height lost, <i>h</i><sub>f</sub>, depends on the friction factor, <i>f</i>, and the friction factor, on how the water moves, in laminar flow or in turbulent flow. The Reynolds number, <i>Re</i>, which compares the inertia of the water with its viscosity, tells which of the two flows there is.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>Between the first vertical tube and the last one, the water drops by a height <i>h<sub>f</sub></i>&nbsp;=&nbsp;<i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub>, which follows the Darcy-Weisbach equation,</p>
+<p>Between the first vertical tube and the last one, the water drops by a height that follows the Darcy-Weisbach equation,</p>
 <div class="eq" data-tex="h_f=f\,\dfrac{L\,u^{2}}{2gD}" aria-label="h f equals f times L u squared over two g D"><i>h<sub>f</sub></i> = <i>f</i> <i>Lu</i>²/(2<i>gD</i>)</div>
-<p>where <i>L</i> is the distance between the two tubes, <i>D</i> is the inner diameter of the pipe and <i>u</i> is the speed of the water. The Reynolds number is</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="h_f"><i>h</i><sub>f</sub></dt><dd>height by which the water drops, <i>h</i><sub>1</sub>&nbsp;−&nbsp;<i>h</i><sub>2</sub></dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>Darcy friction factor <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>distance between the two tubes</dd></div><div><dt class="eq" data-tex="u"><i>u</i></dt><dd>speed of the water</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>inner diameter of the pipe</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p>The Reynolds number is</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re equals rho u D over mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="\rho"><i>ρ</i></dt><dd>density of water</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>viscosity of water</dd></div></dl>
 <p>Below about 2100, the flow is laminar and follows the Hagen-Poiseuille law,</p>
 <div class="eq" data-tex="f=\dfrac{64}{Re}" aria-label="f equals 64 over Re"><i>f</i> = 64/<i>Re</i></div>
 <p>Above about 4000, it is turbulent and follows the Blasius equation,</p>

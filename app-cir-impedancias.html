@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -249,12 +249,15 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 3px!imp
 <p>Los dos efectos se describen con un solo número complejo, la impedancia, <i>Z</i>. Su módulo es el cociente entre la tensión y la corriente, y su argumento es el desfase. El osciloscopio no mide corrientes, y por eso se observa la tensión de la resistencia, <i>V</i><sub>R</sub>, que está en fase con la corriente y se retrasa un tiempo Δ<i>t</i> respecto de <i>V</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La impedancia de una resistencia <i>R</i> y una bobina de inductancia <i>L</i> en serie es</p>
+<p>La impedancia de una resistencia y una bobina en serie es</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalente igual a R más i por L por omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>donde <i>i</i> es la unidad imaginaria (en la ficha, <i>j</i>) y <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, con <i>f</i>, la frecuencia. El módulo de la impedancia se obtiene de la tensión eficaz del generador, <i>V</i><sub>g</sub>, y de la corriente, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, donde <i>V</i><sub>R</sub> es la tensión eficaz de la resistencia, con</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="Z_{\mathrm{eq}}"><i>Z</i><sub>eq</sub></dt><dd>impedancia de las dos juntas <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>valor de la resistencia</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>inductancia de la bobina</dd></div><div><dt class="eq" data-tex="\omega"><i>ω</i></dt><dd>frecuencia angular, 2π<i>f</i>, con <i>f</i>, la frecuencia</dd></div><div><dt class="eq" data-tex="i"><i>i</i></dt><dd>unidad imaginaria (en la ficha, <i>j</i>)</dd></div></dl>
+<p>El módulo de la impedancia se obtiene con</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="módulo de Z equivalente igual a V sub g partido por I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>El argumento de la impedancia es el desfase entre <i>V</i><sub>g</sub> y <i>V</i><sub>R</sub>, que se obtiene del tiempo que se retrasa <i>V</i><sub>R</sub>, Δ<i>t</i>, y del periodo, <i>T</i>, con</p>
+<dl class="ley"><div><dt class="eq" data-tex="V_g"><i>V</i><sub>g</sub></dt><dd>tensión eficaz del generador</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente, <i>V</i><sub>R</sub>/<i>R</i>, con <i>V</i><sub>R</sub>, la tensión eficaz de la resistencia</dd></div></dl>
+<p>El argumento de la impedancia es el desfase entre esas dos tensiones,</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta fi igual a dos pi por delta t partido por T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
+<dl class="ley" style="--ls:2.15em"><div><dt class="eq" data-tex="\Delta\varphi">Δ<i>φ</i></dt><dd>desfase entre <i>V</i><sub>g</sub> y <i>V</i><sub>R</sub></dd></div><div><dt class="eq" data-tex="\Delta t">Δ<i>t</i></dt><dd>tiempo que se retrasa <i>V</i><sub>R</sub></dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la señal</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el generador da una tensión senoidal de 50&nbsp;kHz. El canal 1, en amarillo, mide <i>V</i><sub>g</sub>, y el canal 2, en azul, <i>V</i><sub>R</sub>. El circuito está en la hoja de la mesa («Esquema»).</p>
 <p><b>1. Mide los componentes.</b> «Medir <i>R</i>» y «Medir <i>L</i>» llevan cada uno a las pinzas del polímetro. Lee <i>R</i> y <i>L</i> en el alcance más bajo en el que quepan. Pulsa después «Circuito», que los devuelve a la placa.</p>
@@ -281,12 +284,15 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 3px!imp
 <p>The two effects are described with a single complex number, the impedance, <i>Z</i>. Its modulus is the ratio of the voltage to the current, and its argument is the phase difference. The oscilloscope does not measure currents, so the voltage of the resistor, <i>V</i><sub>R</sub>, is observed instead. It is in phase with the current and lags a time Δ<i>t</i> behind <i>V</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The impedance of a resistor <i>R</i> and a coil of inductance <i>L</i> in series is</p>
+<p>The impedance of a resistor and a coil in series is</p>
 <div class="eq" data-tex="Z_{\mathrm{eq}}=R+i\,L\omega" aria-label="Z equivalent equals R plus i times L times omega"><i>Z</i><sub>eq</sub> = <i>R</i> + <i>i&thinsp;Lω</i></div>
-<p>where <i>i</i> is the imaginary unit (<i>j</i> on the worksheet) and <i>ω</i>&nbsp;=&nbsp;2π<i>f</i>, where <i>f</i> is the frequency. The modulus of the impedance comes from the rms voltage of the generator, <i>V</i><sub>g</sub>, and from the current, <i>I</i>&nbsp;=&nbsp;<i>V</i><sub>R</sub>/<i>R</i>, where <i>V</i><sub>R</sub> is the rms voltage of the resistor, with</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="Z_{\mathrm{eq}}"><i>Z</i><sub>eq</sub></dt><dd>impedance of the two together <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>value of the resistor</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>inductance of the coil</dd></div><div><dt class="eq" data-tex="\omega"><i>ω</i></dt><dd>angular frequency, 2π<i>f</i>, where <i>f</i> is the frequency</dd></div><div><dt class="eq" data-tex="i"><i>i</i></dt><dd>imaginary unit (<i>j</i> on the worksheet)</dd></div></dl>
+<p>The modulus of the impedance is obtained with</p>
 <div class="eq" data-tex="\lvert Z_{\mathrm{eq}}\rvert=\dfrac{V_g}{I}" aria-label="modulus of Z equivalent equals V sub g over I">|<i>Z</i><sub>eq</sub>| = <i>V</i><sub>g</sub>/<i>I</i></div>
-<p>The argument of the impedance is the phase difference between <i>V</i><sub>g</sub> and <i>V</i><sub>R</sub>, which comes from the time by which <i>V</i><sub>R</sub> lags, Δ<i>t</i>, and from the period, <i>T</i>, with</p>
+<dl class="ley"><div><dt class="eq" data-tex="V_g"><i>V</i><sub>g</sub></dt><dd>rms voltage of the generator</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current, <i>V</i><sub>R</sub>/<i>R</i>, where <i>V</i><sub>R</sub> is the rms voltage of the resistor</dd></div></dl>
+<p>The argument of the impedance is the phase difference between those two voltages,</p>
 <div class="eq" data-tex="\Delta\varphi=2\pi\,\dfrac{\Delta t}{T}" aria-label="delta phi equals two pi times delta t over T">Δ<i>φ</i> = 2π Δ<i>t</i>/<i>T</i></div>
+<dl class="ley" style="--ls:2.15em"><div><dt class="eq" data-tex="\Delta\varphi">Δ<i>φ</i></dt><dd>phase difference between <i>V</i><sub>g</sub> and <i>V</i><sub>R</sub></dd></div><div><dt class="eq" data-tex="\Delta t">Δ<i>t</i></dt><dd>time by which <i>V</i><sub>R</sub> lags</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the signal</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the generator gives a sinusoidal voltage of 50&nbsp;kHz. Channel 1, in yellow, measures <i>V</i><sub>g</sub>, and channel 2, in blue, <i>V</i><sub>R</sub>. The circuit is on the sheet on the table (“Diagram”).</p>
 <p><b>1. Measure the components.</b> “Measure <i>R</i>” and “Measure <i>L</i>” take each one to the clips of the multimeter. Read <i>R</i> and <i>L</i> in the lowest range in which they fit. Then press “Circuit”, which returns them to the board.</p>

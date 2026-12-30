@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -238,9 +238,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 <p>Dos bobinas de Helmholtz crean un campo magnético uniforme, <i>B</i>, perpendicular al haz. El campo ejerce sobre cada electrón, de carga <i>q</i>, la fuerza de Lorentz, que es perpendicular a la velocidad y vale <i>qvB</i>, y lo hace girar. El radio de la circunferencia, <i>R</i>, depende de la velocidad, del campo y de la carga específica del electrón, <i>q/m</i>, que es lo que se quiere medir.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La tensión que acelera a los electrones, <i>V</i>, la corriente de las bobinas, <i>I</i>, y el radio de la circunferencia, <i>R</i>, cumplen</p>
+<p>Los electrones describen una circunferencia en el campo de las bobinas, y se cumple</p>
 <div class="eq" data-tex="V=\lambda\,\dfrac{q}{m}\,I^{2}R^{2}" aria-label="Relación entre tensión, intensidad y radio"><i>V</i> = <i>λ</i> (<i>q</i>/<i>m</i>) <i>I</i>² <i>R</i>²</div>
-<p>donde <i>q</i> y <i>m</i> son la carga y la masa del electrón, y <i>λ</i>&nbsp;=&nbsp;2,393·10<sup>−7</sup>&nbsp;V·A<sup>−2</sup>·m<sup>−2</sup>·kg·C<sup>−1</sup>, una constante que reúne los datos de las bobinas.</p>
+<dl class="ley" style="--ls:2.6em"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>tensión que acelera a los electrones</dd></div><div><dt class="eq" data-tex="q/m"><i>q</i>/<i>m</i></dt><dd>carga específica del electrón, su carga entre su masa <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente de las bobinas</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radio de la circunferencia</dd></div><div><dt class="eq" data-tex="\lambda"><i>λ</i></dt><dd>constante que reúne los datos de las bobinas, 2,393·10<sup>−7</sup>&nbsp;V·A<sup>−2</sup>·m<sup>−2</sup>·kg·C<sup>−1</sup></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el haz ya describe una circunferencia dentro de la ampolla, y el recuadro la muestra ampliada. Los cuatro travesaños de la ampolla sirven para conocer el radio de la circunferencia, <i>R</i>. Cuando el haz da en uno, <i>R</i> vale 2, 3, 4 o 5&nbsp;cm, del más cercano al cañón al más lejano.</p>
 <p><b>1. Elige un travesaño.</b> Se usa el mismo en toda la práctica, para que <i>R</i> no cambie.</p>
@@ -266,9 +266,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 <p>Two Helmholtz coils create a uniform magnetic field, <i>B</i>, perpendicular to the beam. The field exerts on each electron, of charge <i>q</i>, the Lorentz force, which is perpendicular to the velocity and equal to <i>qvB</i>, and makes it go round. The radius of the circle, <i>R</i>, depends on the velocity, on the field and on the charge-to-mass ratio of the electron, <i>q/m</i>, which is what is to be measured.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The voltage that accelerates the electrons, <i>V</i>, the current of the coils, <i>I</i>, and the radius of the circle, <i>R</i>, satisfy</p>
+<p>The electrons describe a circle in the field of the coils, and they satisfy</p>
 <div class="eq" data-tex="V=\lambda\,\dfrac{q}{m}\,I^{2}R^{2}" aria-label="Relation between voltage, current and radius"><i>V</i> = <i>λ</i> (<i>q</i>/<i>m</i>) <i>I</i>² <i>R</i>²</div>
-<p>where <i>q</i> and <i>m</i> are the charge and the mass of the electron, and <i>λ</i>&nbsp;=&nbsp;2.393·10<sup>−7</sup>&nbsp;V·A<sup>−2</sup>·m<sup>−2</sup>·kg·C<sup>−1</sup> is a constant that brings together the data of the coils.</p>
+<dl class="ley" style="--ls:2.6em"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>voltage that accelerates the electrons</dd></div><div><dt class="eq" data-tex="q/m"><i>q</i>/<i>m</i></dt><dd>specific charge of the electron, its charge divided by its mass <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current of the coils</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radius of the circle</dd></div><div><dt class="eq" data-tex="\lambda"><i>λ</i></dt><dd>constant that brings together the data of the coils, 2.393·10<sup>−7</sup>&nbsp;V·A<sup>−2</sup>·m<sup>−2</sup>·kg·C<sup>−1</sup></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the beam already describes a circle inside the bulb, and the inset shows it enlarged. The four rungs in the bulb serve to know the radius of the circle, <i>R</i>. When the beam hits one of them, <i>R</i> is 2, 3, 4 or 5&nbsp;cm, from the closest to the gun to the farthest.</p>
 <p><b>1. Choose a rung.</b> The same one is used throughout the experiment, so that <i>R</i> does not change.</p>

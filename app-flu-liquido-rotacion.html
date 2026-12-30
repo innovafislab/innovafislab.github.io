@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -218,9 +218,9 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>En equilibrio, la superficie del agua es perpendicular a la suma de las dos fuerzas. Por eso es horizontal en el centro y cada vez más empinada hacia los bordes, con forma de parábola. La altura del centro respecto de la superficie en reposo, <i>c</i>, depende de <i>ω</i> y de la gravedad, <i>g</i>, y por eso sirve para medirla.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Respecto de la superficie en reposo, el punto más bajo de la parábola queda a una altura</p>
+<p>Al girar, la superficie del líquido toma la forma de una parábola, y su punto más bajo queda a una altura</p>
 <div class="eq" data-tex="c=-\dfrac{1}{6}\,\dfrac{\omega^{2}a^{2}}{g}" aria-label="c igual a menos un sexto de omega al cuadrado por a al cuadrado partido por g"><i>c</i> = −<i>ω</i>²<i>a</i>²/(6<i>g</i>)</div>
-<p>donde <i>a</i> es la mitad de la anchura interior de la celda.</p>
+<dl class="ley"><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>altura del punto más bajo, contada desde la superficie en reposo</dd></div><div><dt class="eq" data-tex="\omega"><i>ω</i></dt><dd>velocidad angular</dd></div><div><dt class="eq" data-tex="a"><i>a</i></dt><dd>mitad de la anchura interior de la celda</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el motor hace girar la celda, y la superficie del agua tiene forma de parábola.</p>
 <p><b>1. Mide la celda.</b> Pulsa «Medir 2<i>a</i>», que para el motor y pone la regla encima. Lee la posición de los dos bordes interiores. Su diferencia es 2<i>a</i>.</p>
@@ -247,9 +247,9 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>In equilibrium, the surface of the water is perpendicular to the sum of the two forces. That is why it is horizontal at the centre and steeper and steeper towards the edges, with the shape of a parabola. The height of the centre relative to the surface at rest, <i>c</i>, depends on <i>ω</i> and on gravity, <i>g</i>, and so it is used to measure it.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>Relative to the surface at rest, the lowest point of the parabola is at a height</p>
+<p>As it rotates, the surface of the liquid takes the shape of a parabola, and its lowest point is at a height</p>
 <div class="eq" data-tex="c=-\dfrac{1}{6}\,\dfrac{\omega^{2}a^{2}}{g}" aria-label="c equals minus one sixth of omega squared times a squared over g"><i>c</i> = −<i>ω</i>²<i>a</i>²/(6<i>g</i>)</div>
-<p>where <i>a</i> is half the inner width of the cell.</p>
+<dl class="ley"><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>height of the lowest point, counted from the surface at rest</dd></div><div><dt class="eq" data-tex="\omega"><i>ω</i></dt><dd>angular velocity</dd></div><div><dt class="eq" data-tex="a"><i>a</i></dt><dd>half the inner width of the cell</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the motor makes the cell rotate, and the surface of the water is shaped like a parabola.</p>
 <p><b>1. Measure the cell.</b> Press “Measure 2<i>a</i>”, which stops the motor and puts the ruler on top. Read the position of the two inner edges. Their difference is 2<i>a</i>.</p>

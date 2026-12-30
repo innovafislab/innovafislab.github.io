@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -252,10 +252,10 @@ html body:not(#_) .mctl .mrow.segs.s4 .seg{flex:1 1 auto;padding:0 3px!important
 <h2>Fundamento</h2>
 <p class="p1">El peso aparente de la esfera sumergida es su peso menos el empuje, es decir,</p>
 <div class="p1"><div class="eq" data-tex="F=P-\rho_a\,g\,V" aria-label="F igual a P menos ro sub a por g por V"><i>F</i> = <i>P</i> − <i>ρ<sub>a</sub>gV</i></div></div>
-<p class="p2">El peso aparente es el peso de las pesas menos el empuje del agua. Como el peso de las pesas y el empuje dependen de su volumen, <i>V</i>, queda</p>
+<dl class="ley p1"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>peso aparente de la esfera, dentro del agua</dd></div><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>peso de la esfera</dd></div><div><dt class="eq" data-tex="\rho_a"><i>ρ</i><sub>a</sub></dt><dd>densidad del agua <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volumen de la esfera</dd></div></dl>
+<p class="p2">El peso aparente es el peso de las pesas menos el empuje del agua. Los dos dependen del volumen de las pesas, y queda</p>
 <div class="p2"><div class="eq" data-tex="F=(\rho_s-\rho_a)\,g\,V" aria-label="F igual a ro sub s menos ro sub a, por g, por V"><i>F</i> = (<i>ρ<sub>s</sub></i> − <i>ρ<sub>a</sub></i>)<i>gV</i></div></div>
-<p class="p1">donde ρ<sub>a</sub> es la densidad del agua, <i>V</i>, el volumen de la esfera, y <i>g</i>, la aceleración de la gravedad.</p>
-<p class="p2">donde ρ<sub>s</sub> es la densidad de las pesas, ρ<sub>a</sub>, la del agua, y <i>g</i>, la aceleración de la gravedad.</p>
+<dl class="ley p2"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>peso aparente de las pesas, dentro del agua</dd></div><div><dt class="eq" data-tex="\rho_s"><i>ρ</i><sub>s</sub></dt><dd>densidad de las pesas <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\rho_a"><i>ρ</i><sub>a</sub></dt><dd>densidad del agua</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volumen de las pesas</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="p1">Al abrir, una esfera cuelga del dinamómetro, fuera del agua. Hay cuatro esferas, de aluminio, hierro, latón y plomo, y se elige una en el panel.</p>
 <p class="p1"><b>1. Mide el diámetro.</b> Pulsa «Medir <i>D</i>» y lee en el calibre el diámetro de la esfera, <i>D</i>.</p>
@@ -298,10 +298,10 @@ html body:not(#_) .mctl .mrow.segs.s4 .seg{flex:1 1 auto;padding:0 3px!important
 <h2>Theory</h2>
 <p class="p1">The apparent weight of the submerged sphere is its weight minus the buoyant force, that is,</p>
 <div class="p1"><div class="eq" data-tex="F=P-\rho_a\,g\,V"><i>F</i> = <i>P</i> − <i>ρ<sub>a</sub>gV</i></div></div>
-<p class="p2">The apparent weight is the weight of the weights minus the buoyant force of the water. As the weight of the weights and the buoyant force depend on their volume, <i>V</i>, it is</p>
+<dl class="ley p1"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>apparent weight of the sphere, in the water</dd></div><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>weight of the sphere</dd></div><div><dt class="eq" data-tex="\rho_a"><i>ρ</i><sub>a</sub></dt><dd>density of water <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volume of the sphere</dd></div></dl>
+<p class="p2">The apparent weight is the weight of the weights minus the buoyant force of the water. Both depend on the volume of the weights, and the result is</p>
 <div class="p2"><div class="eq" data-tex="F=(\rho_s-\rho_a)\,g\,V"><i>F</i> = (<i>ρ<sub>s</sub></i> − <i>ρ<sub>a</sub></i>)<i>gV</i></div></div>
-<p class="p1">where ρ<sub>a</sub> is the density of water, <i>V</i> is the volume of the sphere and <i>g</i> is the acceleration due to gravity.</p>
-<p class="p2">where ρ<sub>s</sub> is the density of the weights, ρ<sub>a</sub> is that of water and <i>g</i> is the acceleration due to gravity.</p>
+<dl class="ley p2"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>apparent weight of the weights, in the water</dd></div><div><dt class="eq" data-tex="\rho_s"><i>ρ</i><sub>s</sub></dt><dd>density of the weights <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\rho_a"><i>ρ</i><sub>a</sub></dt><dd>density of water</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volume of the weights</dd></div></dl>
 <h2>What to do</h2>
 <p class="p1">On opening, a sphere hangs from the dynamometer, out of the water. There are four spheres, made of aluminium, iron, brass and lead, and one is chosen on the panel.</p>
 <p class="p1"><b>1. Measure the diameter.</b> Press “Measure <i>D</i>” and read the diameter of the sphere, <i>D</i>, on the caliper.</p>

@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -219,11 +219,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>En la práctica se saca del agua un anillo, de radio <i>R</i>, que arrastra una película de agua, y un dinamómetro mide la fuerza con la que la película se rompe, <i>F</i>. Al calentar el agua, las moléculas se agitan más, su atracción se nota menos y <i>σ</i> disminuye.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La película que arrastra el anillo, de radio <i>R</i>, tiene dos caras, una por dentro y otra por fuera. Justo cuando se rompe, el dinamómetro hace una fuerza</p>
+<p>La película que arrastra el anillo tiene dos caras, una por dentro y otra por fuera. Justo cuando se rompe, el dinamómetro hace una fuerza</p>
 <div class="eq" data-tex="F=4\pi R\,\sigma" aria-label="F igual a 4 pi R sigma"><i>F</i> = 4<i>πRσ</i></div>
-<p>Con la temperatura, <i>T</i>, <i>σ</i> disminuye de forma casi lineal, según la ecuación</p>
+<dl class="ley"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>fuerza del dinamómetro cuando se rompe la película</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radio del anillo</dd></div><div><dt class="eq" data-tex="\sigma"><i>σ</i></dt><dd>tensión superficial del agua <b>(objetivo de la práctica)</b></dd></div></dl>
+<p>La tensión superficial disminuye con la temperatura de forma casi lineal, según la ecuación</p>
 <div class="eq" data-tex="\sigma=\sigma_0-\dfrac{k_\sigma}{v^{2/3}}\,(T-T_0)" aria-label="sigma igual a sigma cero menos k sigma partido por v elevado a dos tercios, por T menos T cero"><i>σ</i> = <i>σ</i><sub>0</sub> − (<i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>)(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>donde <i>σ</i><sub>0</sub> es su valor a la temperatura ambiente <i>T</i><sub>0</sub>, <i>v</i>, el volumen molar del agua y <i>k<sub>σ</sub></i>, el coeficiente de Eötvös.</p>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperatura del agua</dd></div><div><dt class="eq" data-tex="\sigma_0"><i>σ</i><sub>0</sub></dt><dd>tensión superficial a la temperatura ambiente, <i>T</i><sub>0</sub></dd></div><div><dt class="eq" data-tex="k_\sigma"><i>k</i><sub>σ</sub></dt><dd>coeficiente de Eötvös</dd></div><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>volumen molar del agua</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el anillo ha salido un poco del agua y arrastra una película. La rueda equilibra la fuerza de la película, y el agua está a temperatura ambiente.</p>
 <p><b>1. Mide el anillo.</b> Pulsa «Medir 2<i>R</i>» y lee su diámetro en el calibre.</p>
@@ -251,11 +252,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>In the experiment, a ring, of radius <i>R</i>, is pulled out of the water, and it drags a film of water, and a dynamometer measures the force at which the film breaks, <i>F</i>. When the water is heated, the molecules move more, their attraction is less noticeable and <i>σ</i> decreases.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The film dragged along by the ring, of radius <i>R</i>, has two faces, one inside and one outside. Just when it breaks, the dynamometer exerts a force</p>
+<p>The film dragged along by the ring has two faces, one inside and one outside. Just when it breaks, the dynamometer exerts a force</p>
 <div class="eq" data-tex="F=4\pi R\,\sigma" aria-label="F equals 4 pi R sigma"><i>F</i> = 4<i>πRσ</i></div>
-<p>With the temperature, <i>T</i>, <i>σ</i> decreases almost linearly, according to the equation</p>
+<dl class="ley"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>force of the dynamometer when the film breaks</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>radius of the ring</dd></div><div><dt class="eq" data-tex="\sigma"><i>σ</i></dt><dd>surface tension of water <b>(aim of the experiment)</b></dd></div></dl>
+<p>The surface tension decreases with temperature almost linearly, according to the equation</p>
 <div class="eq" data-tex="\sigma=\sigma_0-\dfrac{k_\sigma}{v^{2/3}}\,(T-T_0)" aria-label="sigma equals sigma zero minus k sigma over v to the two thirds, times T minus T zero"><i>σ</i> = <i>σ</i><sub>0</sub> − (<i>k<sub>σ</sub></i>/<i>v</i><sup>2/3</sup>)(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>where <i>σ</i><sub>0</sub> is its value at the room temperature <i>T</i><sub>0</sub>, <i>v</i> is the molar volume of water and <i>k<sub>σ</sub></i> is the Eötvös coefficient.</p>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperature of the water</dd></div><div><dt class="eq" data-tex="\sigma_0"><i>σ</i><sub>0</sub></dt><dd>surface tension at the room temperature, <i>T</i><sub>0</sub></dd></div><div><dt class="eq" data-tex="k_\sigma"><i>k</i><sub>σ</sub></dt><dd>Eötvös coefficient</dd></div><div><dt class="eq" data-tex="v"><i>v</i></dt><dd>molar volume of water</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the ring has come slightly out of the water and drags a film with it. The wheel balances the force of the film, and the water is at room temperature.</p>
 <p><b>1. Measure the ring.</b> Press “Measure 2<i>R</i>” and read its diameter on the caliper.</p>

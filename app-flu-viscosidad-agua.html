@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -221,11 +221,13 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <h2>Fundamento</h2>
 <p>En régimen laminar, la diferencia de presión y el caudal cumplen la ley de Hagen-Poiseuille,</p>
 <div class="eq" data-tex="\Delta p=RQ=\dfrac{8\mu l}{\pi r^{4}}\,Q" aria-label="incremento de p igual a R por Q, igual a ocho mu l partido por pi r a la cuarta, por Q">Δ<i>p</i> = <i>RQ</i> = 8<i>μl</i>/(<i>πr</i>⁴) <i>Q</i></div>
-<p>donde <i>l</i> es la longitud del tubo, <i>r</i>, su radio interior y <i>R</i>, la resistencia al flujo. Con una altura de agua <i>h</i>,</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="\Delta p">Δ<i>p</i></dt><dd>diferencia de presión entre los extremos del tubo</dd></div><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>caudal</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>resistencia al flujo</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>viscosidad del agua <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>longitud del tubo</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio interior del tubo</dd></div></dl>
+<p>La diferencia de presión la da la altura del agua,</p>
 <div class="eq" data-tex="\Delta p=\rho g h" aria-label="incremento de p igual a ro g h">Δ<i>p</i> = <i>ρgh</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="\rho"><i>ρ</i></dt><dd>densidad del agua</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>altura del agua</dd></div></dl>
 <p>El régimen es laminar si no pasa de unos 2100 el número de Reynolds,</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re igual a ro u D partido por mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
-<p>con <i>u</i>, la velocidad media del agua en el tubo, y <i>D</i>&nbsp;=&nbsp;2<i>r</i>.</p>
+<dl class="ley"><div><dt class="eq" data-tex="u"><i>u</i></dt><dd>velocidad media del agua en el tubo</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>diámetro interior del tubo, 2<i>r</i></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el grifo está cerrado, el nivel del depósito está a unos 15&nbsp;cm, y el agua gotea por el extremo del tubo fino.</p>
 <p><b>1. Mide el tubo.</b> Pulsa «Medir <i>l</i>» y lee su longitud en la regla. El diámetro interior, <i>D</i>, es un dato.</p>
@@ -253,11 +255,13 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <h2>Theory</h2>
 <p>In laminar flow, the pressure difference and the flow rate follow the Hagen-Poiseuille law,</p>
 <div class="eq" data-tex="\Delta p=RQ=\dfrac{8\mu l}{\pi r^{4}}\,Q" aria-label="delta p equals R times Q, equals eight mu l over pi r to the fourth, times Q">Δ<i>p</i> = <i>RQ</i> = 8<i>μl</i>/(<i>πr</i>⁴) <i>Q</i></div>
-<p>where <i>l</i> is the length of the tube, <i>r</i> is its inner radius and <i>R</i> is the flow resistance. With a height of water <i>h</i>,</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="\Delta p">Δ<i>p</i></dt><dd>pressure difference between the ends of the tube</dd></div><div><dt class="eq" data-tex="Q"><i>Q</i></dt><dd>flow rate</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>flow resistance</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>viscosity of water <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>length of the tube</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>inner radius of the tube</dd></div></dl>
+<p>The pressure difference is given by the height of the water,</p>
 <div class="eq" data-tex="\Delta p=\rho g h" aria-label="delta p equals rho g h">Δ<i>p</i> = <i>ρgh</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="\rho"><i>ρ</i></dt><dd>density of water</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>height of the water</dd></div></dl>
 <p>The flow is laminar up to about 2100 for the Reynolds number,</p>
 <div class="eq" data-tex="Re=\dfrac{\rho u D}{\mu}" aria-label="Re equals rho u D over mu"><i>Re</i> = <i>ρuD</i>/<i>μ</i></div>
-<p>where <i>u</i> is the mean speed of the water in the tube and <i>D</i>&nbsp;=&nbsp;2<i>r</i>.</p>
+<dl class="ley"><div><dt class="eq" data-tex="u"><i>u</i></dt><dd>mean speed of the water in the tube</dd></div><div><dt class="eq" data-tex="D"><i>D</i></dt><dd>inner diameter of the tube, 2<i>r</i></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the tap is closed, the level of the tank is at about 15&nbsp;cm, and the water drips from the end of the thin tube.</p>
 <p><b>1. Measure the tube.</b> Press “Measure <i>l</i>” and read its length on the ruler. The inner diameter, <i>D</i>, is given.</p>

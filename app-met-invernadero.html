@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -220,10 +220,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>En la práctica se mide la temperatura de los dos frascos, <i>T</i>, con el foco encendido y después apagado. Al apagarlo, cada frasco pierde calor en proporción a la diferencia entre su temperatura y la ambiente, y esa diferencia disminuye de forma exponencial.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Un frasco a una temperatura <i>T</i> algo mayor que la ambiente, <i>T</i><sub>0</sub>, sigue la ley de enfriamiento de Newton,</p>
+<p>Un frasco algo más caliente que el ambiente sigue la ley de enfriamiento de Newton,</p>
 <div class="eq" data-tex="\dfrac{dT}{dt}=-k\,(T-T_0)" aria-label="derivada de T respecto a t igual a menos k por, abre paréntesis, T menos T sub cero"><i>dT</i>/<i>dt</i> = −<i>k</i>(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>Con Δ<i>T</i>&nbsp;=&nbsp;<i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub> y contando el tiempo desde que el frasco empieza a enfriarse, la solución de esa ecuación es</p>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperatura del frasco</dd></div><div><dt class="eq" data-tex="T_0"><i>T</i><sub>0</sub></dt><dd>temperatura ambiente</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo, desde que el frasco empieza a enfriarse</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>constante de enfriamiento <b>(objetivo de la práctica)</b></dd></div></dl>
+<p>La solución de esa ecuación es</p>
 <div class="eq" data-tex="\Delta T(t)=\Delta T(0)\,e^{-kt}" aria-label="incremento de T en t igual a incremento de T en cero por e elevado a menos k t">Δ<i>T</i>(<i>t</i>) = Δ<i>T</i>(0) <i>e</i><sup>−<i>kt</i></sup></div>
+<dl class="ley" style="--ls:2.25em"><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>diferencia de temperatura con el ambiente, <i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub></dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el foco ya calienta los dos frascos, para que se vea cómo funciona el montaje. La medida empieza con los frascos a la temperatura ambiente.</p>
 <p><b>1. Empieza de nuevo.</b> Pulsa «Nuevo experimento» y anota la temperatura ambiente, <i>T</i><sub>0</sub>, en los termómetros.</p>
@@ -250,10 +252,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>In the experiment, the temperature of the two flasks, <i>T</i>, is measured with the lamp on and then off. When it is switched off, each flask loses heat in proportion to the difference between its temperature and that of the room, and that difference decreases exponentially.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>A flask at a temperature <i>T</i> a little above the room temperature, <i>T</i><sub>0</sub>, follows Newton’s law of cooling,</p>
+<p>A flask a little warmer than the room follows Newton’s law of cooling,</p>
 <div class="eq" data-tex="\dfrac{dT}{dt}=-k\,(T-T_0)" aria-label="derivative of T with respect to t equals minus k times, open bracket, T minus T sub zero"><i>dT</i>/<i>dt</i> = −<i>k</i>(<i>T</i> − <i>T</i><sub>0</sub>)</div>
-<p>With Δ<i>T</i>&nbsp;=&nbsp;<i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub> and counting the time from when the flask starts to cool, the solution of that equation is</p>
+<dl class="ley"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperature of the flask</dd></div><div><dt class="eq" data-tex="T_0"><i>T</i><sub>0</sub></dt><dd>room temperature</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time, from when the flask starts to cool</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>cooling constant <b>(aim of the experiment)</b></dd></div></dl>
+<p>The solution of that equation is</p>
 <div class="eq" data-tex="\Delta T(t)=\Delta T(0)\,e^{-kt}" aria-label="delta T at t equals delta T at zero times e to the minus k t">Δ<i>T</i>(<i>t</i>) = Δ<i>T</i>(0) <i>e</i><sup>−<i>kt</i></sup></div>
+<dl class="ley" style="--ls:2.25em"><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>difference in temperature with the room, <i>T</i>&nbsp;−&nbsp;<i>T</i><sub>0</sub></dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the lamp is already heating the two flasks, so that the setup can be seen working. The measurement starts with the flasks at room temperature.</p>
 <p><b>1. Start again.</b> Press “New experiment” and write down the room temperature, <i>T</i><sub>0</sub>, from the thermometers.</p>

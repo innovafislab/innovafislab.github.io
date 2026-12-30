@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -247,11 +247,12 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="pp pp1 pp pp3">En un transformador con <i>N</i><sub>1</sub> espiras en el primario y <i>N</i><sub>2</sub> en el secundario, la tensión de salida es</p>
+<p class="pp pp1 pp pp3">La tensión de salida de un transformador es</p>
 <div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 igual a f por N sub 2 partido por N sub 1, por V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
-<p class="pp pp2">En un transformador con <i>N</i><sub>1</sub> espiras en el primario y <i>N</i><sub>2</sub> en el secundario, la corriente de salida es</p>
+<dl class="ley pp pp1 pp pp3" style="--ls:3.8em"><div><dt class="eq" data-tex="V_2"><i>V</i><sub>2</sub></dt><dd>tensión de salida, la del secundario</dd></div><div><dt class="eq" data-tex="V_1"><i>V</i><sub>1</sub></dt><dd>tensión de entrada, la del primario</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>espiras del primario y del secundario</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>coeficiente de acoplamiento, que vale 1 en el transformador ideal y menos en el real <b class="pp pp1">(objetivo de la práctica)</b></dd></div></dl>
+<p class="pp pp2">La corriente de salida de un transformador es</p>
 <div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 igual a uno partido por f, por N sub 1 partido por N sub 2, por I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
-<p>donde <i>f</i> es el coeficiente de acoplamiento, que vale 1 en el transformador ideal y menos en el real.</p>
+<dl class="ley pp pp2" style="--ls:3.8em"><div><dt class="eq" data-tex="I_2"><i>I</i><sub>2</sub></dt><dd>corriente de salida, la del secundario</dd></div><div><dt class="eq" data-tex="I_1"><i>I</i><sub>1</sub></dt><dd>corriente de entrada, la del primario</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>espiras del primario y del secundario</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>coeficiente de acoplamiento, que vale 1 en el transformador ideal y menos en el real <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, las dos bobinas usan 84 espiras, y el voltímetro mide la tensión del primario, <i>V</i><sub>1</sub>. El circuito está en la hoja de la mesa («Ver el esquema»).</p>
 <p class="pp pp1"><b>1. Ajusta <i>V</i><sub>1</sub>.</b> Pulsa «Medir <i>V</i><sub>1</sub>» y pon <i>V</i><sub>1</sub>&nbsp;=&nbsp;1&nbsp;V. «Fuente» la cambia a saltos y «Reóstato» la ajusta.</p>
@@ -302,11 +303,12 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="pp pp1 pp pp3">In a transformer with <i>N</i><sub>1</sub> turns in the primary and <i>N</i><sub>2</sub> in the secondary, the output voltage is</p>
+<p class="pp pp1 pp pp3">The output voltage of a transformer is</p>
 <div class="pp pp1 pp pp3"><div class="eq" data-tex="V_2=f\,\dfrac{N_2}{N_1}\,V_1" aria-label="V sub 2 equals f times N sub 2 over N sub 1, times V sub 1"><i>V</i><sub>2</sub> = <i>f</i> (<i>N</i><sub>2</sub>/<i>N</i><sub>1</sub>) <i>V</i><sub>1</sub></div></div>
-<p class="pp pp2">In a transformer with <i>N</i><sub>1</sub> turns in the primary and <i>N</i><sub>2</sub> in the secondary, the output current is</p>
+<dl class="ley pp pp1 pp pp3" style="--ls:3.8em"><div><dt class="eq" data-tex="V_2"><i>V</i><sub>2</sub></dt><dd>output voltage, that of the secondary</dd></div><div><dt class="eq" data-tex="V_1"><i>V</i><sub>1</sub></dt><dd>input voltage, that of the primary</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>turns of the primary and of the secondary</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>coupling coefficient, which is 1 in the ideal transformer and less in the real one <b class="pp pp1">(aim of the experiment)</b></dd></div></dl>
+<p class="pp pp2">The output current of a transformer is</p>
 <div class="pp pp2"><div class="eq" data-tex="I_2=\dfrac{1}{f}\,\dfrac{N_1}{N_2}\,I_1" aria-label="I sub 2 equals one over f, times N sub 1 over N sub 2, times I sub 1"><i>I</i><sub>2</sub> = (1/<i>f</i>) (<i>N</i><sub>1</sub>/<i>N</i><sub>2</sub>) <i>I</i><sub>1</sub></div></div>
-<p>where <i>f</i> is the coupling coefficient, which is 1 in the ideal transformer and less in the real one.</p>
+<dl class="ley pp pp2" style="--ls:3.8em"><div><dt class="eq" data-tex="I_2"><i>I</i><sub>2</sub></dt><dd>output current, that of the secondary</dd></div><div><dt class="eq" data-tex="I_1"><i>I</i><sub>1</sub></dt><dd>input current, that of the primary</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>turns of the primary and of the secondary</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>coupling coefficient, which is 1 in the ideal transformer and less in the real one <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, both coils use 84&nbsp;turns, and the voltmeter measures the voltage of the primary, <i>V</i><sub>1</sub>. The circuit is on the sheet on the table (“See the diagram”).</p>
 <p class="pp pp1"><b>1. Set <i>V</i><sub>1</sub>.</b> Press “Measure <i>V</i><sub>1</sub>” and set <i>V</i><sub>1</sub>&nbsp;=&nbsp;1&nbsp;V. “Source” changes it in steps and “Rheostat” adjusts it.</p>

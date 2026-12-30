@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -238,9 +238,10 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="p1">Cuando la pila da una intensidad <i>I</i>, la tensión entre sus bornes, <i>V</i>, es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
-<p class="p2">Cuando el adaptador da una intensidad <i>I</i>, la tensión entre sus clavijas, <i>V</i>, es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
+<p class="p1">La tensión entre los bornes de la pila es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
+<p class="p2">La tensión entre las clavijas del adaptador es la fuerza electromotriz menos la caída de tensión en la resistencia interna,</p>
 <div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Tensión entre los bornes"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>tensión que se mide</dd></div><div><dt class="eq" data-tex="\varepsilon"><i>ε</i></dt><dd>fuerza electromotriz <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>intensidad de la corriente</dd></div><div><dt class="eq" data-tex="R_i"><i>R</i><sub>i</sub></dt><dd>resistencia interna <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="p1">Al abrir, la pila ya da corriente. Los dos reóstatos y el amperímetro están en serie con ella, y el voltímetro mide la tensión entre sus bornes, <i>V</i>.</p>
 <p class="p2">Al abrir, el adaptador ya da corriente. Sus dos clavijas están enchufadas en el voltímetro, que mide la tensión entre ellas, <i>V</i>. De esas clavijas salen también los cables del circuito, con los dos reóstatos y el amperímetro en serie.</p>
@@ -276,9 +277,10 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="p1">When the battery supplies a current <i>I</i>, the voltage between its terminals, <i>V</i>, is the electromotive force minus the voltage drop in the internal resistance,</p>
-<p class="p2">When the adapter supplies a current <i>I</i>, the voltage between its plugs, <i>V</i>, is the electromotive force minus the voltage drop in the internal resistance,</p>
+<p class="p1">The voltage between the terminals of the battery is the electromotive force minus the voltage drop in the internal resistance,</p>
+<p class="p2">The voltage between the plugs of the adapter is the electromotive force minus the voltage drop in the internal resistance,</p>
 <div class="eq" data-tex="V=\varepsilon-I\,R_i" aria-label="Voltage between the terminals"><i>V</i> = <i>ε</i> − <i>I R</i><sub>i</sub></div>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>voltage measured</dd></div><div><dt class="eq" data-tex="\varepsilon"><i>ε</i></dt><dd>electromotive force <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current</dd></div><div><dt class="eq" data-tex="R_i"><i>R</i><sub>i</sub></dt><dd>internal resistance <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p class="p1">On opening, the battery is already supplying current. The two rheostats and the ammeter are in series with it, and the voltmeter measures the voltage between its terminals, <i>V</i>.</p>
 <p class="p2">On opening, the adapter is already supplying current. Its two plugs are in the sockets of the voltmeter, which measures the voltage between them, <i>V</i>. The wires of the circuit also start from those plugs, with the two rheostats and the ammeter in series.</p>

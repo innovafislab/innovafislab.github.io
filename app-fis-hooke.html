@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -256,11 +256,12 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="p1">La fuerza que estira el muelle, <i>F</i>, es proporcional a su alargamiento, <i>x</i>, según la ecuación</p>
+<p class="p1">La fuerza que estira el muelle es proporcional a su alargamiento, según la ecuación</p>
 <div class="p1"><div class="eq" data-tex="F=k\,x" aria-label="F igual a k por x"><i>F</i> = <i>kx</i></div></div>
-<p class="p2">Una masa <i>m</i> colgada de un muelle de constante <i>k</i> oscila con un periodo</p>
+<dl class="ley p1"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>fuerza que estira el muelle, <i>mg</i>, el peso de la masa que cuelga</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>constante del muelle <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="x"><i>x</i></dt><dd>alargamiento del muelle</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa que cuelga</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p class="p2">Una masa colgada de un muelle oscila con un periodo</p>
 <div class="p2"><div class="eq" data-tex="T=2\pi\sqrt{\frac{m}{k}}" aria-label="T igual a dos pi por la raíz de m partido por k"><i>T</i> = 2π√(<i>m</i>/<i>k</i>)</div></div>
-<p class="p1">donde <i>k</i> es la constante del muelle. La fuerza es el peso de la masa <i>m</i> que cuelga, <i>F</i>&nbsp;=&nbsp;<i>mg</i>, con <i>g</i>, la aceleración de la gravedad.</p>
+<dl class="ley p2"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la oscilación</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa que cuelga</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>constante del muelle <b>(objetivo de la práctica)</b></dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="p1">Al abrir, el portapesas cuelga del muelle. Un disco rojo, sujeto al muelle, señala en la escala cuánto se alarga.</p>
 <p class="p2">Al abrir, el portapesas cuelga del muelle, en reposo. El tiempo se mide con un cronómetro, y un contador en la pantalla lleva la cuenta de las oscilaciones.</p>
@@ -299,11 +300,12 @@ html body:not(#_) .mctl .mrow.acts .msel.ico{flex:0 0 32px!important;min-width:0
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="p1">The force that stretches the spring, <i>F</i>, is proportional to its extension, <i>x</i>, according to</p>
+<p class="p1">The force that stretches the spring is proportional to its extension, according to</p>
 <div class="p1"><div class="eq" data-tex="F=k\,x"><i>F</i> = <i>kx</i></div></div>
-<p class="p2">A mass <i>m</i> hanging from a spring of constant <i>k</i> oscillates with a period</p>
+<dl class="ley p1"><div><dt class="eq" data-tex="F"><i>F</i></dt><dd>force that stretches the spring, <i>mg</i>, the weight of the hanging mass</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>spring constant <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="x"><i>x</i></dt><dd>extension of the spring</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>hanging mass</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p class="p2">A mass hanging from a spring oscillates with a period</p>
 <div class="p2"><div class="eq" data-tex="T=2\pi\sqrt{\frac{m}{k}}"><i>T</i> = 2π√(<i>m</i>/<i>k</i>)</div></div>
-<p class="p1">where <i>k</i> is the constant of the spring. The force is the weight of the hanging mass <i>m</i>, <i>F</i>&nbsp;=&nbsp;<i>mg</i>, where <i>g</i> is the acceleration due to gravity.</p>
+<dl class="ley p2"><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the oscillation</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>hanging mass</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>spring constant <b>(aim of the experiment)</b></dd></div></dl>
 <h2>What to do</h2>
 <p class="p1">On opening, the hanger is on the spring. A red disc, attached to the spring, shows on the scale how much it stretches.</p>
 <p class="p2">On opening, the hanger is on the spring, at rest. The time is measured with a stopwatch, and a counter on the screen keeps count of the oscillations.</p>

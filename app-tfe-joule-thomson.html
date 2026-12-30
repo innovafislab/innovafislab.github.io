@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -222,11 +222,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>El gas apenas intercambia calor al expandirse, y su entalpía no cambia. En un gas ideal, la temperatura tampoco cambiaría. En un gas real, las moléculas gastan parte de su energía cinética en vencer la atracción entre ellas, y el gas se enfría.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>El gas pasa de la presión <i>P</i><sub>1</sub> a la del laboratorio, <i>P</i><sub>2</sub>. Para cambios pequeños de presión, la temperatura del gas cambia en</p>
+<p>El gas pasa de una presión mayor a la del laboratorio. Para cambios pequeños de presión, su temperatura cambia en</p>
 <div class="eq" data-tex="\Delta T=\mu_{JK}\,\Delta P" aria-label="incremento de T igual a mu J K por incremento de P">Δ<i>T</i> = <i>μ<sub>JK</sub></i> Δ<i>P</i></div>
-<p>donde Δ<i>P</i>&nbsp;=&nbsp;<i>P</i><sub>2</sub>&nbsp;−&nbsp;<i>P</i><sub>1</sub> y <i>μ<sub>JK</sub></i> es el coeficiente de Joule-Thomson. Con la ecuación de Van der Waals,</p>
+<dl class="ley" style="--ls:2.45em"><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>lo que cambia la temperatura del gas</dd></div><div><dt class="eq" data-tex="\mu_{JK}"><i>μ</i><sub>JK</sub></dt><dd>coeficiente de Joule-Thomson <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\Delta P">Δ<i>P</i></dt><dd><i>P</i><sub>2</sub>&nbsp;−&nbsp;<i>P</i><sub>1</sub>, la presión del laboratorio menos la que tiene el gas antes del disco poroso</dd></div></dl>
+<p>Con la ecuación de Van der Waals,</p>
 <div class="eq" data-tex="\mu_{JK}=\dfrac{1}{C_P}\left(\dfrac{2a}{RT}-b\right)" aria-label="mu J K igual a uno partido por C P, por dos a partido por R T menos b"><i>μ<sub>JK</sub></i> = (1/<i>C<sub>P</sub></i>)(2<i>a</i>/<i>RT</i> − <i>b</i>)</div>
-<p>donde <i>C<sub>P</sub></i> es la capacidad calorífica molar a presión constante, <i>T</i>, la temperatura ambiente y <i>a</i> y <i>b</i>, las constantes de cada gas.</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="C_P"><i>C</i><sub>P</sub></dt><dd>capacidad calorífica molar a presión constante</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>constante de los gases</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperatura ambiente</dd></div><div><dt class="eq" data-tex="a,b"><i>a</i>,<i>b</i></dt><dd>constantes de cada gas</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el CO₂ ya atraviesa el disco poroso. El manómetro marca lo que la presión del gas supera a la del laboratorio, <i>P</i>&nbsp;=&nbsp;<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>, en bares, y una décima de bar son 10&nbsp;kPa. La pantalla de abajo del medidor da lo que cambia la temperatura del gas al cruzar el disco, Δ<i>T</i>&nbsp;=&nbsp;<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>, negativa si se enfría.</p>
 <p><b>1. Mide con 100&nbsp;kPa.</b> Con «Presión», pon <i>P</i>&nbsp;=&nbsp;100&nbsp;kPa. Espera cerca de un minuto a que Δ<i>T</i> deje de cambiar y anótala.</p>
@@ -254,11 +255,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>The gas hardly exchanges heat as it expands, and its enthalpy does not change. In an ideal gas, the temperature would not change either. In a real gas, the molecules spend part of their kinetic energy on overcoming the attraction between them, and the gas cools.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The gas passes from the pressure <i>P</i><sub>1</sub> to that of the laboratory, <i>P</i><sub>2</sub>. For small changes of pressure, the temperature of the gas changes by</p>
+<p>The gas passes from a higher pressure to that of the laboratory. For small changes of pressure, its temperature changes by</p>
 <div class="eq" data-tex="\Delta T=\mu_{JK}\,\Delta P" aria-label="delta T equals mu J K times delta P">Δ<i>T</i> = <i>μ<sub>JK</sub></i> Δ<i>P</i></div>
-<p>where Δ<i>P</i>&nbsp;=&nbsp;<i>P</i><sub>2</sub>&nbsp;−&nbsp;<i>P</i><sub>1</sub> and <i>μ<sub>JK</sub></i> is the Joule-Thomson coefficient. With the Van der Waals equation,</p>
+<dl class="ley" style="--ls:2.45em"><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>how much the temperature of the gas changes</dd></div><div><dt class="eq" data-tex="\mu_{JK}"><i>μ</i><sub>JK</sub></dt><dd>Joule-Thomson coefficient <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\Delta P">Δ<i>P</i></dt><dd><i>P</i><sub>2</sub>&nbsp;−&nbsp;<i>P</i><sub>1</sub>, the pressure of the laboratory minus that of the gas before the porous disc</dd></div></dl>
+<p>With the Van der Waals equation,</p>
 <div class="eq" data-tex="\mu_{JK}=\dfrac{1}{C_P}\left(\dfrac{2a}{RT}-b\right)" aria-label="mu J K equals one over C P, times two a over R T minus b"><i>μ<sub>JK</sub></i> = (1/<i>C<sub>P</sub></i>)(2<i>a</i>/<i>RT</i> − <i>b</i>)</div>
-<p>where <i>C<sub>P</sub></i> is the molar heat capacity at constant pressure, <i>T</i> is the room temperature and <i>a</i> and <i>b</i> are the constants of each gas.</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="C_P"><i>C</i><sub>P</sub></dt><dd>molar heat capacity at constant pressure</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>gas constant</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>room temperature</dd></div><div><dt class="eq" data-tex="a,b"><i>a</i>,<i>b</i></dt><dd>constants of each gas</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, CO₂ is already flowing through the porous disc. The pressure gauge shows by how much the pressure of the gas exceeds that of the laboratory, <i>P</i>&nbsp;=&nbsp;<i>P</i><sub>1</sub> − <i>P</i><sub>2</sub>, in bars, and a tenth of a bar is 10&nbsp;kPa. The lower display of the meter gives the change in the temperature of the gas on crossing the disc, Δ<i>T</i>&nbsp;=&nbsp;<i>T</i><sub>2</sub> − <i>T</i><sub>1</sub>, negative if it cools.</p>
 <p><b>1. Measure at 100&nbsp;kPa.</b> With “Pressure”, set <i>P</i>&nbsp;=&nbsp;100&nbsp;kPa. Wait about a minute for Δ<i>T</i> to stop changing and write it down.</p>

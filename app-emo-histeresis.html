@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -237,11 +237,12 @@ html body:not(#_) .mctl .mrow.rmd{margin:3px 0 0}@media (max-width:820px) and (o
 <p>Por eso <i>B</i> no depende solo de la corriente, sino también de lo que le ha pasado antes al hierro. Es la histéresis. En la práctica, una sonda mide <i>B</i> mientras la corriente recorre un ciclo completo. La gráfica de <i>B</i> frente a la excitación de las bobinas, <i>H</i>, es una curva cerrada, y su área es la energía que se pierde en forma de calor por unidad de volumen.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La excitación <i>H</i> se obtiene de la corriente <i>I</i>, de las espiras de las dos bobinas, <i>N</i><sub>1</sub> y <i>N</i><sub>2</sub>, y de la longitud media del núcleo, <i>l</i>, con la ecuación</p>
+<p>La corriente de las dos bobinas crea en el núcleo una excitación, que cumple</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H por l igual a N sub uno por I más N sub dos por I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
-<p>donde <i>l</i> es la longitud de la línea de rayas del dibujo, que recorre el hierro por su centro. En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada, y la energía que se pierde es</p>
+<dl class="ley" style="--ls:3.8em"><div><dt class="eq" data-tex="H"><i>H</i></dt><dd>excitación magnética</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>longitud media del núcleo, la de la línea de rayas del dibujo, que recorre el hierro por su centro</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>espiras de las dos bobinas</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente de las bobinas</dd></div></dl>
+<p>En un ciclo completo, <i>B</i> frente a <i>H</i> dibuja una curva cerrada, y la energía que se pierde es</p>
 <div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U igual al volumen por la integral cerrada de H diferencial de B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
-<p>donde Vol es el volumen del núcleo, el producto de su sección, <i>S</i>, por <i>l</i>.</p>
+<dl class="ley" style="--ls:2.2em"><div><dt class="eq" data-tex="U"><i>U</i></dt><dd>energía que se pierde en cada ciclo <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\mathrm{Vol}">Vol</dt><dd>volumen del núcleo, el producto de su sección, <i>S</i>, por <i>l</i></dd></div><div><dt class="eq" data-tex="B"><i>B</i></dt><dd>campo magnético en el núcleo</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, por las bobinas del núcleo macizo pasa 1&nbsp;A.</p>
 <p class="pp pp2">Al abrir esta parte, el núcleo laminado está puesto, y por las bobinas no pasa corriente.</p>
@@ -271,11 +272,12 @@ html body:not(#_) .mctl .mrow.rmd{margin:3px 0 0}@media (max-width:820px) and (o
 <p>That is why <i>B</i> does not depend only on the current, but also on what has happened to the iron before. This is hysteresis. In the experiment, a probe measures <i>B</i> while the current goes through a complete cycle. The graph of <i>B</i> against the magnetising field of the coils, <i>H</i>, is a closed curve, and its area is the energy lost as heat per unit volume.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The excitation <i>H</i> is obtained from the current <i>I</i>, the turns of the two coils, <i>N</i><sub>1</sub> and <i>N</i><sub>2</sub>, and the mean length of the core, <i>l</i>, with the equation</p>
+<p>The current of the two coils creates in the core an excitation, which satisfies</p>
 <div class="eq" data-tex="H\,l=N_1 I+N_2 I" aria-label="H times l equals N sub one times I plus N sub two times I"><i>H l</i> = <i>N</i><sub>1</sub><i>I</i> + <i>N</i><sub>2</sub><i>I</i></div>
-<p>where <i>l</i> is the length of the dashed line in the drawing, which runs along the centre of the iron. In a full cycle, <i>B</i> against <i>H</i> draws a closed curve, and the energy lost is</p>
+<dl class="ley" style="--ls:3.8em"><div><dt class="eq" data-tex="H"><i>H</i></dt><dd>magnetic excitation</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>mean length of the core, that of the dashed line in the drawing, which runs along the centre of the iron</dd></div><div><dt class="eq" data-tex="N_1,N_2"><i>N</i><sub>1</sub>,<i>N</i><sub>2</sub></dt><dd>turns of the two coils</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current of the coils</dd></div></dl>
+<p>In a full cycle, <i>B</i> against <i>H</i> draws a closed curve, and the energy lost is</p>
 <div class="eq" data-tex="U=\mathrm{Vol}\oint H\,dB" aria-label="U equals the volume times the closed integral of H differential of B"><i>U</i> = Vol ∮ <i>H</i> d<i>B</i></div>
-<p>where Vol is the volume of the core, the product of its cross-section, <i>S</i>, and <i>l</i>.</p>
+<dl class="ley" style="--ls:2.2em"><div><dt class="eq" data-tex="U"><i>U</i></dt><dd>energy lost in each cycle <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\mathrm{Vol}">Vol</dt><dd>volume of the core, the product of its cross-section, <i>S</i>, and <i>l</i></dd></div><div><dt class="eq" data-tex="B"><i>B</i></dt><dd>magnetic field in the core</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, 1&nbsp;A flows through the coils of the solid core.</p>
 <p class="pp pp2">On opening this part, the laminated core is in place, and no current flows through the coils.</p>

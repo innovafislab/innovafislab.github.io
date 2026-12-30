@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -243,10 +243,12 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .m
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Con las placas separadas una distancia <i>d</i>, el campo es</p>
+<p>El campo eléctrico entre las placas es</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Campo eléctrico entre las placas"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<p>El medidor no da el campo directamente, sino una tensión proporcional a él, <i>V</i><sub>salida</sub>, según la escala elegida (1, 10 o 100&nbsp;kV/m), de modo que</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="E"><i>E</i></dt><dd>campo eléctrico</dd></div><div><dt class="eq" data-tex="\Delta V">Δ<i>V</i></dt><dd>tensión entre las placas</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distancia entre las placas</dd></div></dl>
+<p>El medidor no da el campo directamente, sino una tensión proporcional a él, de modo que</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{salida}}}{10\ \text{V}}\times\text{escala}" aria-label="Conversión de la tensión de salida en campo"><i>E</i> = (<i>V</i><sub>salida</sub> / 10 V) × escala</div>
+<dl class="ley" style="--ls:3.45em"><div><dt class="eq" data-tex="V_{\text{salida}}"><i>V</i><sub>salida</sub></dt><dd>tensión que da el medidor</dd></div><div><dt class="eq" data-tex="\text{escala}">escala</dt><dd>la que se elige en el medidor, 1, 10 o 100&nbsp;kV/m</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, las placas están a unos 10&nbsp;cm y tienen tensión, y el medidor de campo ya mide. El polímetro azul marca la tensión entre las placas, Δ<i>V</i>, y el verde, la salida del medidor, que es proporcional al campo.</p>
 <p class="pp pp2">Al abrir, las placas tienen tensión, y el medidor de campo ya mide. El polímetro azul marca la tensión entre las placas, Δ<i>V</i>, y el verde, la salida del medidor, que es proporcional al campo.</p>
@@ -287,10 +289,12 @@ html body:not(#_) .mctl .mrow.acts{flex-wrap:wrap!important}html body:not(#_) .m
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>With the plates a distance <i>d</i> apart, the field is</p>
+<p>The electric field between the plates is</p>
 <div class="eq" data-tex="E=\dfrac{\Delta V}{d}" aria-label="Electric field between the plates"><i>E</i> = Δ<i>V</i> / <i>d</i></div>
-<p>The meter does not give the field directly, but a voltage proportional to it, <i>V</i><sub>out</sub>, according to the scale chosen (1, 10 or 100&nbsp;kV/m), so that</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="E"><i>E</i></dt><dd>electric field</dd></div><div><dt class="eq" data-tex="\Delta V">Δ<i>V</i></dt><dd>voltage between the plates</dd></div><div><dt class="eq" data-tex="d"><i>d</i></dt><dd>distance between the plates</dd></div></dl>
+<p>The meter does not give the field directly, but a voltage proportional to it, so that</p>
 <div class="eq" data-tex="E=\dfrac{V_{\text{out}}}{10\ \text{V}}\times\text{scale}" aria-label="Conversion of the output voltage into field"><i>E</i> = (<i>V</i><sub>out</sub> / 10 V) × scale</div>
+<dl class="ley" style="--ls:2.85em"><div><dt class="eq" data-tex="V_{\text{out}}"><i>V</i><sub>out</sub></dt><dd>voltage given by the meter</dd></div><div><dt class="eq" data-tex="\text{scale}">scale</dt><dd>the one chosen on the meter, 1, 10 or 100&nbsp;kV/m</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the plates are about 10&nbsp;cm apart and have a voltage, and the field meter is already measuring. The blue multimeter shows the voltage between the plates, Δ<i>V</i>, and the green one, the output of the meter, which is proportional to the field.</p>
 <p class="pp pp2">On opening, the plates have a voltage, and the field meter is already measuring. The blue multimeter shows the voltage between the plates, Δ<i>V</i>, and the green one, the output of the meter, which is proportional to the field.</p>

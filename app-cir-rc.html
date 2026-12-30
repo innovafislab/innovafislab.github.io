@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -245,11 +245,12 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <p>En la práctica, un generador de onda cuadrada hace de fuente, y carga y descarga el condensador una y otra vez. El osciloscopio muestra la curva de <i>V<sub>C</sub></i>, de la que se obtiene <i>τ</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Al conectar una resistencia <i>R</i> y un condensador <i>C</i> en serie a una tensión <i>V</i><sub>0</sub>, la tensión del condensador, <i>V</i><sub>C</sub>, crece con el tiempo, <i>t</i>, según la ecuación</p>
+<p>Cuando un condensador se carga a través de una resistencia, su tensión crece con el tiempo, según la ecuación</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C igual a V sub cero por uno menos e elevado a menos t partido por R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>El producto <i>τ</i>&nbsp;=&nbsp;<i>RC</i> es la constante de tiempo. En el osciloscopio, la carga va de una tensión inicial <i>V</i><sub>i</sub> a una final <i>V</i><sub>f</sub>, y lo que falta para terminar es</p>
+<dl class="ley"><div><dt class="eq" data-tex="V_C"><i>V</i><sub>C</sub></dt><dd>tensión del condensador</dd></div><div><dt class="eq" data-tex="V_0"><i>V</i><sub>0</sub></dt><dd>tensión que se aplica al circuito</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>valor de la resistencia</dd></div><div><dt class="eq" data-tex="C"><i>C</i></dt><dd>capacidad del condensador</dd></div></dl>
+<p>En el osciloscopio, la carga va de una tensión inicial a otra final, y lo que falta para terminar es</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final menos V sub C igual a incremento de V por e elevado a menos t partido por tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
-<p>donde Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="\tau"><i>τ</i></dt><dd>constante de tiempo, el producto <i>RC</i> <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="V_{\mathrm f}"><i>V</i><sub>f</sub></dt><dd>tensión final</dd></div><div><dt class="eq" data-tex="\Delta V">Δ<i>V</i></dt><dd><i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>, con <i>V</i><sub>i</sub>, la tensión inicial</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el generador da una onda cuadrada de 50&nbsp;Hz, que carga y descarga el condensador. El canal 1, en amarillo, mide la tensión del generador, y el canal 2, en azul, la del condensador, <i>V</i><sub>C</sub>. El circuito está en la hoja de la mesa («Esquema»).</p>
 <p><b>1. Agranda la subida.</b> Con «Tiempo» y «CH2», elige las escalas con las que la subida de <i>V</i><sub>C</sub> ocupa casi toda la pantalla, para leerla mejor.</p>
@@ -277,11 +278,12 @@ html body:not(#_) .mctl .mrow.tbs .seg{flex:1 1 auto!important;padding:0 4px!imp
 <p>In the experiment, a square wave generator acts as the source, and charges and discharges the capacitor over and over again. The oscilloscope shows the curve of <i>V<sub>C</sub></i>, which gives <i>τ</i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>When a resistor <i>R</i> and a capacitor <i>C</i> in series are connected to a voltage <i>V</i><sub>0</sub>, the voltage of the capacitor, <i>V</i><sub>C</sub>, grows with the time, <i>t</i>, according to</p>
+<p>When a capacitor is charged through a resistor, its voltage grows with time, according to</p>
 <div class="eq" data-tex="V_C=V_0\left(1-e^{-t/RC}\right)" aria-label="V sub C equals V sub zero times one minus e to the minus t over R C"><i>V</i><sub>C</sub> = <i>V</i><sub>0</sub> (1 − e<sup>−<i>t</i>/<i>RC</i></sup>)</div>
-<p>The product <i>τ</i>&nbsp;=&nbsp;<i>RC</i> is the time constant. On the oscilloscope, the charge goes from an initial voltage <i>V</i><sub>i</sub> to a final one <i>V</i><sub>f</sub>, and what is left to finish is</p>
+<dl class="ley"><div><dt class="eq" data-tex="V_C"><i>V</i><sub>C</sub></dt><dd>voltage of the capacitor</dd></div><div><dt class="eq" data-tex="V_0"><i>V</i><sub>0</sub></dt><dd>voltage applied to the circuit</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>value of the resistor</dd></div><div><dt class="eq" data-tex="C"><i>C</i></dt><dd>capacitance of the capacitor</dd></div></dl>
+<p>On the oscilloscope, the charge goes from an initial voltage to a final one, and what is left to finish is</p>
 <div class="eq" data-tex="V_{\mathrm f}-V_C=\Delta V\,e^{-t/\tau}" aria-label="V final minus V sub C equals delta V times e to the minus t over tau"><i>V</i><sub>f</sub> − <i>V</i><sub>C</sub> = Δ<i>V</i> e<sup>−<i>t</i>/<i>τ</i></sup></div>
-<p>where Δ<i>V</i>&nbsp;=&nbsp;<i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>.</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="\tau"><i>τ</i></dt><dd>time constant, the product <i>RC</i> <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="V_{\mathrm f}"><i>V</i><sub>f</sub></dt><dd>final voltage</dd></div><div><dt class="eq" data-tex="\Delta V">Δ<i>V</i></dt><dd><i>V</i><sub>f</sub>&nbsp;−&nbsp;<i>V</i><sub>i</sub>, where <i>V</i><sub>i</sub> is the initial voltage</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the generator gives a 50&nbsp;Hz square wave, which charges and discharges the capacitor. Channel 1, in yellow, measures the voltage of the generator, and channel 2, in blue, that of the capacitor, <i>V</i><sub>C</sub>. The circuit is on the sheet on the table (“Diagram”).</p>
 <p><b>1. Enlarge the rise.</b> With “Time” and “CH2”, choose the scales for which the rise of <i>V</i><sub>C</sub> takes up almost the whole screen, to read it better.</p>

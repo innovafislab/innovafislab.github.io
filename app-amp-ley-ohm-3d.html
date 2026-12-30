@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -260,9 +260,9 @@ header.c2 #sublab,header.c2 #sublab2 .lg,header.c2 .sub .lg{display:none}header.
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La tensión entre los extremos de una resistencia, <i>V</i>, y la intensidad de la corriente que la atraviesa, <i>I</i>, cumplen</p>
+<p>En una resistencia, la tensión y la intensidad son proporcionales, según la ley de Ohm,</p>
 <div class="eq" data-tex="V=R\,I" aria-label="V igual a R por I"><i>V</i> = <i>R</i> <i>I</i></div>
-<p>donde <i>R</i> es el valor de la resistencia.</p>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>tensión entre los extremos de la resistencia</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>intensidad de la corriente que la atraviesa</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>valor de la resistencia</dd></div></dl>
 <p class="p0">En serie se suman las tensiones, y las dos resistencias equivalen a una sola, de valor</p>
 <div class="p0"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
 <p class="p0">En paralelo se suman las intensidades, y las dos resistencias equivalen a una sola, de valor</p>
@@ -325,9 +325,9 @@ header.c2 #sublab,header.c2 #sublab2 .lg,header.c2 .sub .lg{display:none}header.
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The voltage across a resistor, <i>V</i>, and the current through it, <i>I</i>, satisfy</p>
+<p>In a resistor, the voltage and the current are proportional, according to Ohm’s law,</p>
 <div class="eq" data-tex="V=R\,I" aria-label="V equals R times I"><i>V</i> = <i>R</i> <i>I</i></div>
-<p>where <i>R</i> is the value of the resistor.</p>
+<dl class="ley"><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>voltage across the resistor</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current through it</dd></div><div><dt class="eq" data-tex="R"><i>R</i></dt><dd>value of the resistor</dd></div></dl>
 <p class="p0">In series the voltages add up, and the two resistors are equivalent to a single one, of value</p>
 <div class="p0"><div class="eq" data-tex="R_{eq}=R_1+R_2"></div></div>
 <p class="p0">In parallel the currents add up, and the two resistors are equivalent to a single one, of value</p>

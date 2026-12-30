@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -244,9 +244,10 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 <p>En la práctica se cambia <i>R</i><sub>e</sub> y se mide la potencia que recibe la carga, <i>P</i><sub>s</sub>, que es el producto de su tensión y su corriente. Con una carga muy pequeña o muy grande apenas recibe potencia, y entre las dos hay un máximo, que se alcanza cuando <i>R</i><sub>e</sub> es igual a <i>R</i><sub>th</sub>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La potencia que recibe la carga, <i>R</i><sub>e</sub>, conectada a un circuito que equivale a una fuente <i>V</i><sub>th</sub> en serie con una resistencia <i>R</i><sub>th</sub>, es</p>
+<p>Un circuito equivale a una fuente en serie con una resistencia. La potencia que da a la carga que se le conecta es</p>
 <div class="eq" data-tex="P_s=R_e\,I^2=\dfrac{R_e\,V_{\mathrm{th}}^2}{(R_{\mathrm{th}}+R_e)^2}" aria-label="P sub s igual a R sub e por I al cuadrado, igual a R sub e por V de Thévenin al cuadrado partido por el cuadrado de la suma de R de Thévenin y R sub e"><i>P</i><sub>s</sub> = <i>R</i><sub>e</sub>&thinsp;<i>I</i>² = <i>R</i><sub>e</sub>&thinsp;<i>V</i><sub>th</sub>²/(<i>R</i><sub>th</sub> + <i>R</i><sub>e</sub>)²</div>
-<p>donde <i>I</i> es la corriente que pasa por la carga. La potencia es máxima cuando</p>
+<dl class="ley" style="--ls:2.1em"><div><dt class="eq" data-tex="P_s"><i>P</i><sub>s</sub></dt><dd>potencia que recibe la carga</dd></div><div><dt class="eq" data-tex="R_e"><i>R</i><sub>e</sub></dt><dd>resistencia de la carga</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente que pasa por la carga</dd></div><div><dt class="eq" data-tex="V_{\mathrm{th}}"><i>V</i><sub>th</sub></dt><dd>tensión de Thévenin, la de la fuente</dd></div><div><dt class="eq" data-tex="R_{\mathrm{th}}"><i>R</i><sub>th</sub></dt><dd>resistencia de Thévenin, la que está en serie con la fuente</dd></div></dl>
+<p>La potencia es máxima cuando</p>
 <div class="eq" data-tex="R_e=R_{\mathrm{th}}" aria-label="R sub e igual a R de Thévenin"><i>R</i><sub>e</sub> = <i>R</i><sub>th</sub></div>
 <h2>Qué hacer</h2>
 <p>Al abrir, la caja de décadas está conectada al circuito, con <i>R</i><sub>e</sub>&nbsp;=&nbsp;500&nbsp;Ω, y los dos polímetros miden su corriente y su tensión. El circuito está en la hoja de la mesa («Esquema»).</p>
@@ -274,9 +275,10 @@ body.decerca .pin.lect,body.decerca .pin.lect figure{visibility:hidden!important
 <p>In the experiment, <i>R</i><sub>e</sub> is changed and the power received by the load, <i>P</i><sub>s</sub>, is measured, which is the product of its voltage and its current. With a very small or a very large load it receives hardly any power, and between the two there is a maximum, which is reached when <i>R</i><sub>e</sub> is equal to <i>R</i><sub>th</sub>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The power received by the load, <i>R</i><sub>e</sub>, connected to a circuit equivalent to a source <i>V</i><sub>th</sub> in series with a resistance <i>R</i><sub>th</sub>, is</p>
+<p>A circuit is equivalent to a source in series with a resistance. The power it gives to the load connected to it is</p>
 <div class="eq" data-tex="P_s=R_e\,I^2=\dfrac{R_e\,V_{\mathrm{th}}^2}{(R_{\mathrm{th}}+R_e)^2}" aria-label="P sub s equals R sub e times I squared, equals R sub e times V Thévenin squared over the square of the sum of R Thévenin and R sub e"><i>P</i><sub>s</sub> = <i>R</i><sub>e</sub>&thinsp;<i>I</i>² = <i>R</i><sub>e</sub>&thinsp;<i>V</i><sub>th</sub>²/(<i>R</i><sub>th</sub> + <i>R</i><sub>e</sub>)²</div>
-<p>where <i>I</i> is the current through the load. The power is greatest when</p>
+<dl class="ley" style="--ls:2.1em"><div><dt class="eq" data-tex="P_s"><i>P</i><sub>s</sub></dt><dd>power received by the load</dd></div><div><dt class="eq" data-tex="R_e"><i>R</i><sub>e</sub></dt><dd>resistance of the load</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current through the load</dd></div><div><dt class="eq" data-tex="V_{\mathrm{th}}"><i>V</i><sub>th</sub></dt><dd>Thévenin voltage, that of the source</dd></div><div><dt class="eq" data-tex="R_{\mathrm{th}}"><i>R</i><sub>th</sub></dt><dd>Thévenin resistance, the one in series with the source</dd></div></dl>
+<p>The power is greatest when</p>
 <div class="eq" data-tex="R_e=R_{\mathrm{th}}" aria-label="R sub e equals R Thévenin"><i>R</i><sub>e</sub> = <i>R</i><sub>th</sub></div>
 <h2>What to do</h2>
 <p>On opening, the decade box is connected to the circuit, with <i>R</i><sub>e</sub>&nbsp;=&nbsp;500&nbsp;Ω, and the two multimeters measure its current and its voltage. The circuit is on the sheet on the table (“Diagram”).</p>

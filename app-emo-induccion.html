@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -255,9 +255,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La corriente alterna de la bobina grande (primaria), de <i>N</i><sub>1</sub> espiras y longitud <i>L</i>, induce en la pequeña (secundaria), que está dentro, una tensión eficaz</p>
+<p>La corriente alterna de la bobina grande, la primaria, induce en la pequeña, la secundaria, que está dentro, una tensión</p>
 <div class="eq" data-tex="V_{ef}=\mu_0\,\frac{N_1N_2A}{L}\,2\pi f\,I_{ef}" aria-label="V eficaz igual a mu sub cero por N sub 1 por N sub 2 por A entre L, por 2 pi f, por I eficaz"><i>V</i><sub>ef</sub> = μ<sub>0</sub> (<i>N</i><sub>1</sub> <i>N</i><sub>2</sub> <i>A</i>/<i>L</i>) 2π<i>f I</i><sub>ef</sub></div>
-<p>donde <i>N</i><sub>2</sub> y <i>A</i>&nbsp;=&nbsp;π<i>R</i>² son las espiras y la sección de la secundaria, y <i>f</i> e <i>I</i><sub>ef</sub>, la frecuencia y la intensidad eficaz de la corriente.</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>tensión eficaz inducida en la secundaria</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>permeabilidad magnética del vacío <b class="p1">(objetivo de la práctica)</b> <b class="p2">(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="N_1"><i>N</i><sub>1</sub></dt><dd>espiras de la primaria</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>longitud de la primaria</dd></div><div><dt class="eq" data-tex="N_2"><i>N</i><sub>2</sub></dt><dd>espiras de la secundaria</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>sección de la secundaria, π<i>R</i>², con <i>R</i>, su radio</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frecuencia de la corriente</dd></div><div><dt class="eq" data-tex="I_{ef}"><i>I</i><sub>ef</sub></dt><dd>intensidad eficaz de la corriente de la primaria</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="p1">Al abrir, por la primaria pasa una corriente alterna de 10&nbsp;kHz, y dentro está la bobina de 300 espiras y 41&nbsp;mm de diámetro.</p>
 <p class="p2">Al abrir esta parte, la frecuencia es de 1&nbsp;kHz, y dentro de la primaria está la bobina de 300 espiras y 41&nbsp;mm de diámetro.</p>
@@ -317,9 +317,9 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The alternating current in the large coil (primary), of <i>N</i><sub>1</sub> turns and length <i>L</i>, induces in the small one (secondary), placed inside it, an rms voltage</p>
+<p>The alternating current of the large coil, the primary, induces in the small one, the secondary, placed inside it, a voltage</p>
 <div class="eq" data-tex="V_{ef}=\mu_0\,\frac{N_1N_2A}{L}\,2\pi f\,I_{ef}" aria-label="V rms equals mu zero times N 1 times N 2 times A over L, times 2 pi f, times I rms"><i>V</i><sub>ef</sub> = μ<sub>0</sub> (<i>N</i><sub>1</sub> <i>N</i><sub>2</sub> <i>A</i>/<i>L</i>) 2π<i>f I</i><sub>ef</sub></div>
-<p>where <i>N</i><sub>2</sub> and <i>A</i>&nbsp;=&nbsp;π<i>R</i>² are the turns and the cross-section of the secondary, and <i>f</i> and <i>I</i><sub>ef</sub> are the frequency and the rms value of the current.</p>
+<dl class="ley c2"><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>rms voltage induced in the secondary</dd></div><div><dt class="eq" data-tex="\mu_0"><i>μ</i><sub>0</sub></dt><dd>magnetic permeability of free space <b class="p1">(aim of the experiment)</b> <b class="p2">(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="N_1"><i>N</i><sub>1</sub></dt><dd>turns of the primary</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>length of the primary</dd></div><div><dt class="eq" data-tex="N_2"><i>N</i><sub>2</sub></dt><dd>turns of the secondary</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>cross-section of the secondary, π<i>R</i>², where <i>R</i> is its radius</dd></div><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frequency of the current</dd></div><div><dt class="eq" data-tex="I_{ef}"><i>I</i><sub>ef</sub></dt><dd>rms current of the primary</dd></div></dl>
 <h2>What to do</h2>
 <p class="p1">On opening, an alternating current of 10&nbsp;kHz flows through the primary, and inside it is the coil with 300&nbsp;turns and a diameter of 41&nbsp;mm.</p>
 <p class="p2">On opening this part, the frequency is 1&nbsp;kHz, and inside the primary is the coil with 300&nbsp;turns and a diameter of 41&nbsp;mm.</p>

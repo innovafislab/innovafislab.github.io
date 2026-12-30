@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -239,11 +239,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <p>La agitación térmica da esa energía a algunos electrones, y su número crece de forma exponencial con la temperatura. Por eso el germanio, al contrario que un metal, conduce mejor cuanto más caliente está. En la práctica se calienta una barra que lleva una corriente constante, <i>I</i>. La tensión entre sus extremos, <i>V</i>, baja, y de esa bajada se obtiene <i>E</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La conductividad del germanio, <i>σ</i>, crece con la temperatura absoluta, <i>T</i>, según la ecuación</p>
+<p>La conductividad del germanio crece con la temperatura, según la ecuación</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma igual a sigma cero por la exponencial de menos E sub g partido por dos k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>donde <i>k</i> es la constante de Boltzmann y <i>σ</i><sub>0</sub>, una constante del material. La conductividad se calcula con la corriente que recorre la barra, <i>I</i>, y la tensión entre sus extremos, <i>V</i>, mediante</p>
+<dl class="ley"><div><dt class="eq" data-tex="\sigma"><i>σ</i></dt><dd>conductividad del germanio</dd></div><div><dt class="eq" data-tex="\sigma_0"><i>σ</i><sub>0</sub></dt><dd>constante del material</dd></div><div><dt class="eq" data-tex="E_g"><i>E</i><sub>g</sub></dt><dd>anchura de la banda prohibida <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>constante de Boltzmann</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>temperatura absoluta</dd></div></dl>
+<p>La conductividad se calcula con la corriente y la tensión de la barra, mediante</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma igual a l por I partido por A por V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
-<p>donde <i>l</i> es la longitud de la barra, y <i>A</i>, el área de su sección.</p>
+<dl class="ley"><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente que recorre la barra</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>tensión entre sus extremos</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>longitud de la barra</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>área de su sección</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, un módulo hace pasar una corriente por el cristal de germanio, y el polímetro mide la tensión entre sus extremos, <i>V</i>. El cristal está a la temperatura del laboratorio.</p>
 <p><b>1. Ajusta la corriente.</b> Pulsa «Ver mA» para que la pantalla del módulo enseñe la corriente, y llévala a 5&nbsp;mA con «Corriente». Como la corriente no va a cambiar, la tensión <i>V</i> dirá cómo cambia la conductividad.</p>
@@ -267,11 +268,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}
 <p>Thermal agitation gives that energy to some electrons, and their number grows exponentially with temperature. That is why germanium, unlike a metal, conducts better the hotter it is. In the experiment, a bar that carries a constant current, <i>I</i>, is heated. The voltage between its ends, <i>V</i>, drops, and that drop gives <i>E</i><sub>g</sub>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The conductivity of germanium, <i>σ</i>, grows with the absolute temperature, <i>T</i>, according to</p>
+<p>The conductivity of germanium grows with temperature, according to</p>
 <div class="eq" data-tex="\sigma=\sigma_0\,\exp\!\left(-\dfrac{E_g}{2kT}\right)" aria-label="sigma equals sigma zero times the exponential of minus E sub g over two k T"><i>σ</i> = <i>σ</i><sub>0</sub> exp(−<i>E</i><sub>g</sub>/2<i>kT</i>)</div>
-<p>where <i>k</i> is Boltzmann’s constant and <i>σ</i><sub>0</sub> is a constant of the material. The conductivity is worked out from the current through the bar, <i>I</i>, and the voltage between its ends, <i>V</i>, with</p>
+<dl class="ley"><div><dt class="eq" data-tex="\sigma"><i>σ</i></dt><dd>conductivity of germanium</dd></div><div><dt class="eq" data-tex="\sigma_0"><i>σ</i><sub>0</sub></dt><dd>constant of the material</dd></div><div><dt class="eq" data-tex="E_g"><i>E</i><sub>g</sub></dt><dd>width of the band gap <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>Boltzmann’s constant</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>absolute temperature</dd></div></dl>
+<p>The conductivity is worked out from the current and the voltage of the bar, with</p>
 <div class="eq" data-tex="\sigma=\dfrac{l\,I}{A\,V}" aria-label="sigma equals l times I over A times V"><i>σ</i> = <i>l I</i> / (<i>A V</i>)</div>
-<p>where <i>l</i> is the length of the bar and <i>A</i> is the area of its cross-section.</p>
+<dl class="ley"><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current through the bar</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>voltage between its ends</dd></div><div><dt class="eq" data-tex="l"><i>l</i></dt><dd>length of the bar</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>area of its cross-section</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, a module drives a current through the germanium crystal, and the multimeter measures the voltage between its ends, <i>V</i>. The crystal is at the temperature of the laboratory.</p>
 <p><b>1. Adjust the current.</b> Press “See mA” so that the display of the module shows the current, and take it to 5&nbsp;mA with “Current”. As the current is not going to change, the voltage <i>V</i> will tell how the conductivity changes.</p>

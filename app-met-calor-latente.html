@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -222,10 +222,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>Cuando todo el hielo se ha fundido, la temperatura del agua, <i>T</i>, empieza a subir. El calor necesario para calentar un grado la unidad de masa es el calor específico del agua, <i>c</i>. El calor que da la resistencia se obtiene de su potencia y del tiempo que dura cada proceso.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>Con una tensión <i>V</i> y una corriente <i>I</i>, la resistencia cede calor con una potencia <i>P</i>&nbsp;=&nbsp;<i>VI</i>. Si la fusión de una masa <i>m</i> dura Δ<i>t</i><sub>fus</sub>, el calor latente es</p>
+<p>La resistencia cede calor con una potencia constante. Primero funde el hielo, y el calor latente es</p>
 <div class="eq" data-tex="L_{\mathrm f}=\dfrac{P\,\Delta t_{\mathrm{fus}}}{m}" aria-label="L sub f igual a P por incremento de t de fusión partido por m"><i>L</i><sub>f</sub> = <i>P</i> Δ<i>t</i><sub>fus</sub>/<i>m</i></div>
-<p>Después, la temperatura del agua sube en Δ<i>T</i> durante un tiempo Δ<i>t</i>, y</p>
+<dl class="ley" style="--ls:2.9em"><div><dt class="eq" data-tex="L_{\mathrm f}"><i>L</i><sub>f</sub></dt><dd>calor latente de fusión del hielo <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>potencia de la resistencia, <i>VI</i>, con <i>V</i>, su tensión, e <i>I</i>, su corriente</dd></div><div><dt class="eq" data-tex="\Delta t_{\mathrm{fus}}">Δ<i>t</i><sub>fus</sub></dt><dd>tiempo que dura la fusión</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa del hielo, y después del agua</dd></div></dl>
+<p>Después calienta el agua, y se cumple</p>
 <div class="eq" data-tex="P\,\Delta t=m\,c\,\Delta T" aria-label="P por incremento de t igual a m por c por incremento de T"><i>P</i> Δ<i>t</i> = <i>m c</i> Δ<i>T</i></div>
+<dl class="ley" style="--ls:2.25em"><div><dt class="eq" data-tex="\Delta t">Δ<i>t</i></dt><dd>tiempo que lleva calentando el agua</dd></div><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>calor específico del agua <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>lo que ha subido la temperatura del agua</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, la resistencia ya está fundiendo hielo, para que se vea cómo funciona el montaje. La medida empieza con hielo nuevo.</p>
 <p><b>1. Pesa el hielo.</b> Pulsa «Nuevo hielo» y anota la masa que marca la balanza, <i>m</i>. Con «Tensión», fija la tensión de la resistencia, por ejemplo en 12&nbsp;V.</p>
@@ -250,10 +252,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>When all the ice has melted, the temperature of the water, <i>T</i>, starts to rise. The heat needed to warm the unit of mass by one degree is the specific heat of water, <i>c</i>. The heat given by the resistor is obtained from its power and from the time each process lasts.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>With a voltage <i>V</i> and a current <i>I</i>, the resistor gives off heat with a power <i>P</i>&nbsp;=&nbsp;<i>VI</i>. If the melting of a mass <i>m</i> lasts Δ<i>t</i><sub>fus</sub>, the latent heat is</p>
+<p>The resistor gives off heat with a constant power. First it melts the ice, and the latent heat is</p>
 <div class="eq" data-tex="L_{\mathrm f}=\dfrac{P\,\Delta t_{\mathrm{fus}}}{m}" aria-label="L sub f equals P times delta t of melting over m"><i>L</i><sub>f</sub> = <i>P</i> Δ<i>t</i><sub>fus</sub>/<i>m</i></div>
-<p>After that, the temperature of the water rises by Δ<i>T</i> during a time Δ<i>t</i>, and</p>
+<dl class="ley" style="--ls:2.9em"><div><dt class="eq" data-tex="L_{\mathrm f}"><i>L</i><sub>f</sub></dt><dd>latent heat of fusion of ice <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>power of the resistor, <i>VI</i>, where <i>V</i> is its voltage and <i>I</i> is its current</dd></div><div><dt class="eq" data-tex="\Delta t_{\mathrm{fus}}">Δ<i>t</i><sub>fus</sub></dt><dd>time the melting lasts</dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the ice, and then of the water</dd></div></dl>
+<p>After that it heats the water, and</p>
 <div class="eq" data-tex="P\,\Delta t=m\,c\,\Delta T" aria-label="P times delta t equals m times c times delta T"><i>P</i> Δ<i>t</i> = <i>m c</i> Δ<i>T</i></div>
+<dl class="ley" style="--ls:2.25em"><div><dt class="eq" data-tex="\Delta t">Δ<i>t</i></dt><dd>time it has been heating the water</dd></div><div><dt class="eq" data-tex="c"><i>c</i></dt><dd>specific heat of water <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\Delta T">Δ<i>T</i></dt><dd>how much the temperature of the water has risen</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the resistor is already melting ice, so that the setup can be seen working. The measurement starts with new ice.</p>
 <p><b>1. Weigh the ice.</b> Press “New ice” and write down the mass shown by the balance, <i>m</i>. With “Voltage”, set the voltage of the resistor, for example to 12&nbsp;V.</p>

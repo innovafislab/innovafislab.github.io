@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -248,14 +248,18 @@ html body[data-part="2"]:not(#_) .mctl .mrow.pas{grid-template-columns:47fr 54fr
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>El trabajo que hace el aire en una vuelta es el área de su ciclo en el diagrama de presión, <i>p</i>, y volumen, <i>V</i>, es decir,</p>
+<p>El trabajo que hace el aire en una vuelta es el área de su ciclo en el diagrama de presión y volumen, es decir,</p>
 <div class="eq" data-tex="W_{pV}=\oint p\,\mathrm{d}V" aria-label="W sub p V igual a la integral cerrada de p por diferencial de V"><i>W<sub>pV</sub></i> = ∮ <i>p</i> d<i>V</i></div>
-<p class="pp pp1">El mechero gasta una masa Δ<i>m</i> de etanol en un tiempo <i>t</i><sub>total</sub>. Con el calor de combustión <i>h</i> y el motor a <i>n</i> vueltas por minuto, el calor que recibe el motor en cada ciclo es</p>
+<dl class="ley" style="--ls:2.65em"><div><dt class="eq" data-tex="W_{pV}"><i>W</i><sub>pV</sub></dt><dd>trabajo que hace el aire en cada ciclo <b class="pp pp1">(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="p"><i>p</i></dt><dd>presión del aire</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volumen del aire</dd></div></dl>
+<p class="pp pp1">El calor lo da el etanol que gasta el mechero. En cada ciclo, el motor recibe</p>
 <div class="pp pp1"><div class="eq" data-tex="Q_H=\Delta m\,h\;\dfrac{60/n}{t_\mathrm{total}}" aria-label="Q sub H igual a incremento de m por h, por 60 entre n, partido por t total"><i>Q<sub>H</sub></i> = Δ<i>m</i> <i>h</i> (60/<i>n</i>)/<i>t</i><sub>total</sub></div></div>
-<p class="pp pp2">El freno aprieta el eje con un par <i>M</i>, y en cada vuelta el motor hace contra él un trabajo</p>
+<dl class="ley pp pp1" style="--ls:2.6em"><div><dt class="eq" data-tex="Q_H"><i>Q</i><sub>H</sub></dt><dd>calor que recibe el motor en cada ciclo</dd></div><div><dt class="eq" data-tex="\Delta m">Δ<i>m</i></dt><dd>masa de etanol que gasta el mechero</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>calor de combustión del etanol</dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>velocidad de giro, en vueltas por minuto</dd></div><div><dt class="eq" data-tex="t_{\mathrm{total}}"><i>t</i><sub>total</sub></dt><dd>tiempo que tarda el mechero en gastar esa masa</dd></div></dl>
+<p class="pp pp2">El freno aprieta el eje, y en cada vuelta el motor hace contra él un trabajo</p>
 <div class="pp pp2"><div class="eq" data-tex="W_m=2\pi M" aria-label="W sub m igual a 2 pi M"><i>W<sub>m</sub></i> = 2π<i>M</i></div></div>
-<p class="pp pp2">El resto del trabajo del aire, <i>W<sub>r</sub></i>, se pierde en el rozamiento, y depende linealmente de la velocidad de giro, <i>n</i>, según la ecuación</p>
+<dl class="ley pp pp2" style="--ls:2.3em"><div><dt class="eq" data-tex="W_m"><i>W</i><sub>m</sub></dt><dd>trabajo que entrega el motor en cada vuelta <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>par del freno</dd></div></dl>
+<p class="pp pp2">El resto del trabajo del aire se pierde en el rozamiento, y depende linealmente de la velocidad de giro, según la ecuación</p>
 <div class="pp pp2"><div class="eq" data-tex="W_r=W_{pV}-W_m=k\,n+c" aria-label="W sub r igual a W sub p V menos W sub m, igual a k n más c"><i>W<sub>r</sub></i> = <i>W<sub>pV</sub></i> − <i>W<sub>m</sub></i> = <i>k n</i> + <i>c</i></div></div>
+<dl class="ley pp pp2" style="--ls:2.05em"><div><dt class="eq" data-tex="W_r"><i>W</i><sub>r</sub></dt><dd>trabajo que se pierde en el rozamiento <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>velocidad de giro</dd></div><div><dt class="eq" data-tex="k,c"><i>k</i>,<i>c</i></dt><dd>constantes de la recta</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, el motor está frío. El mechero, lleno de etanol y apagado, está en la mesa, y el cronómetro marca cero. El botón azul es siempre el paso que toca.</p>
 <p class="pp pp1"><b>1. Calibra el medidor y pesa el mechero.</b> Pulsa «Calibrar», y el medidor toma como cero la diferencia de temperatura con el motor frío y el volumen con el émbolo en su punto más bajo, adonde se lleva girando el volante con la mano. Pulsa «Pesar» y anota la masa inicial del mechero, que da la balanza.</p>
@@ -300,14 +304,18 @@ html body[data-part="2"]:not(#_) .mctl .mrow.pas{grid-template-columns:47fr 54fr
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The work done by the air in one turn is the area of its cycle on the diagram of pressure, <i>p</i>, and volume, <i>V</i>, that is,</p>
+<p>The work done by the air in one turn is the area of its cycle on the diagram of pressure and volume, that is,</p>
 <div class="eq" data-tex="W_{pV}=\oint p\,\mathrm{d}V" aria-label="W sub p V equals the closed integral of p times the differential of V"><i>W<sub>pV</sub></i> = ∮ <i>p</i> d<i>V</i></div>
-<p class="pp pp1">The burner uses up a mass Δ<i>m</i> of ethanol in a time <i>t</i><sub>total</sub>. With the heat of combustion <i>h</i> and the engine at <i>n</i> turns per minute, the heat the engine receives in each cycle is</p>
+<dl class="ley" style="--ls:2.65em"><div><dt class="eq" data-tex="W_{pV}"><i>W</i><sub>pV</sub></dt><dd>work done by the air in each cycle <b class="pp pp1">(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="p"><i>p</i></dt><dd>pressure of the air</dd></div><div><dt class="eq" data-tex="V"><i>V</i></dt><dd>volume of the air</dd></div></dl>
+<p class="pp pp1">The heat comes from the ethanol used up by the burner. In each cycle, the engine receives</p>
 <div class="pp pp1"><div class="eq" data-tex="Q_H=\Delta m\,h\;\dfrac{60/n}{t_\mathrm{total}}" aria-label="Q sub H equals delta m times h, times 60 over n, over t total"><i>Q<sub>H</sub></i> = Δ<i>m</i> <i>h</i> (60/<i>n</i>)/<i>t</i><sub>total</sub></div></div>
-<p class="pp pp2">The brake grips the axle with a torque <i>M</i>, and in each turn the engine does against it a work</p>
+<dl class="ley pp pp1" style="--ls:2.6em"><div><dt class="eq" data-tex="Q_H"><i>Q</i><sub>H</sub></dt><dd>heat the engine receives in each cycle</dd></div><div><dt class="eq" data-tex="\Delta m">Δ<i>m</i></dt><dd>mass of ethanol used up by the burner</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>heat of combustion of ethanol</dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>turning speed, in turns per minute</dd></div><div><dt class="eq" data-tex="t_{\mathrm{total}}"><i>t</i><sub>total</sub></dt><dd>time the burner takes to use up that mass</dd></div></dl>
+<p class="pp pp2">The brake grips the axle, and in each turn the engine does against it a work</p>
 <div class="pp pp2"><div class="eq" data-tex="W_m=2\pi M" aria-label="W sub m equals 2 pi M"><i>W<sub>m</sub></i> = 2π<i>M</i></div></div>
-<p class="pp pp2">The rest of the work of the air, <i>W<sub>r</sub></i>, is lost to friction, and depends linearly on the turning speed, <i>n</i>, according to the equation</p>
+<dl class="ley pp pp2" style="--ls:2.3em"><div><dt class="eq" data-tex="W_m"><i>W</i><sub>m</sub></dt><dd>work delivered by the engine in each turn <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>torque of the brake</dd></div></dl>
+<p class="pp pp2">The rest of the work of the air is lost to friction, and depends linearly on the turning speed, according to the equation</p>
 <div class="pp pp2"><div class="eq" data-tex="W_r=W_{pV}-W_m=k\,n+c" aria-label="W sub r equals W sub p V minus W sub m, equals k n plus c"><i>W<sub>r</sub></i> = <i>W<sub>pV</sub></i> − <i>W<sub>m</sub></i> = <i>k n</i> + <i>c</i></div></div>
+<dl class="ley pp pp2" style="--ls:2.05em"><div><dt class="eq" data-tex="W_r"><i>W</i><sub>r</sub></dt><dd>work lost to friction <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>turning speed</dd></div><div><dt class="eq" data-tex="k,c"><i>k</i>,<i>c</i></dt><dd>constants of the line</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the engine is cold. The burner, full of ethanol and unlit, is on the bench, and the stopwatch reads zero. The blue button is always the next step.</p>
 <p class="pp pp1"><b>1. Calibrate the meter and weigh the burner.</b> Press “Calibrate”, and the meter takes as zero the temperature difference with the engine cold and the volume with the piston at its lowest point, where it is taken by turning the flywheel by hand. Press “Weigh” and write down the initial mass of the burner, given by the balance.</p>

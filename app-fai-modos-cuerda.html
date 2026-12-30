@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -221,10 +221,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>Esas frecuencias son las de los modos normales de la cuerda, las formas de oscilar en las que todos sus puntos llevan la misma frecuencia. La frecuencia de cada modo depende de la longitud de la cuerda, <i>L</i>, de su tensión, debida a la masa <i>M</i> que cuelga del otro extremo, y de su masa por unidad de longitud, <i>μ</i>. Por eso, midiendo las frecuencias se obtiene <i>μ</i>.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>En un modo normal, todos los puntos de la cuerda oscilan con la misma frecuencia y se ven <i>n</i> vientres separados por nodos. Con los extremos fijos, la frecuencia del modo <i>n</i> es</p>
+<p>En un modo normal, todos los puntos de la cuerda oscilan con la misma frecuencia y se ven uno o más vientres separados por nodos. Con los extremos fijos, la frecuencia es</p>
 <div class="eq" data-tex="f_n=\dfrac{n}{2L}\sqrt{\dfrac{T}{\mu}}" aria-label="f n igual a n partido por dos L, por la raíz de T partido por mu"><i>f<sub>n</sub></i> = (<i>n</i>/2<i>L</i>)√(<i>T</i>/<i>μ</i>)</div>
-<p>donde <i>L</i> es la longitud que vibra y <i>T</i>, la tensión de la cuerda, que da la masa <i>M</i> que cuelga,</p>
+<dl class="ley"><div><dt class="eq" data-tex="f_n"><i>f</i><sub>n</sub></dt><dd>frecuencia del modo <i>n</i></dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>número de vientres</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>longitud que vibra</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>tensión de la cuerda</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>masa de la cuerda por unidad de longitud <b>(objetivo de la práctica)</b></dd></div></dl>
+<p>La tensión la da la masa que cuelga,</p>
 <div class="eq" data-tex="T=Mg" aria-label="T igual a M por g"><i>T</i> = <i>Mg</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>masa que cuelga</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el generador hace vibrar la cuerda, y se ven dos vientres separados por un nodo.</p>
 <p><b>1. Mide la longitud.</b> Pulsa «Medir <i>L</i>» y mueve «Longitud» hasta que <i>L</i> ≃ 0,60&nbsp;m. Con «Cinta», pon el cero en el centro del vástago del vibrador y lee <i>L</i> en el eje de la polea.</p>
@@ -253,10 +255,12 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <p>Those frequencies are the ones of the normal modes of the string, the ways of oscillating in which all its points have the same frequency. The frequency of each mode depends on the length of the string, <i>L</i>, on its tension, due to the mass <i>M</i> that hangs from the other end, and on its mass per unit length, <i>μ</i>. That is why measuring the frequencies gives <i>μ</i>.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>In a normal mode, all the points of the string oscillate with the same frequency and <i>n</i> antinodes separated by nodes can be seen. With fixed ends, the frequency of mode <i>n</i> is</p>
+<p>In a normal mode, all the points of the string oscillate with the same frequency and one or more antinodes separated by nodes can be seen. With fixed ends, the frequency is</p>
 <div class="eq" data-tex="f_n=\dfrac{n}{2L}\sqrt{\dfrac{T}{\mu}}" aria-label="f n equals n over two L, times the square root of T over mu"><i>f<sub>n</sub></i> = (<i>n</i>/2<i>L</i>)√(<i>T</i>/<i>μ</i>)</div>
-<p>where <i>L</i> is the length that vibrates and <i>T</i> is the tension of the string, given by the hanging mass <i>M</i>,</p>
+<dl class="ley"><div><dt class="eq" data-tex="f_n"><i>f</i><sub>n</sub></dt><dd>frequency of mode <i>n</i></dd></div><div><dt class="eq" data-tex="n"><i>n</i></dt><dd>number of antinodes</dd></div><div><dt class="eq" data-tex="L"><i>L</i></dt><dd>length that vibrates</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>tension of the string</dd></div><div><dt class="eq" data-tex="\mu"><i>μ</i></dt><dd>mass of the string per unit length <b>(aim of the experiment)</b></dd></div></dl>
+<p>The tension is given by the hanging mass,</p>
 <div class="eq" data-tex="T=Mg" aria-label="T equals M times g"><i>T</i> = <i>Mg</i></div>
+<dl class="ley"><div><dt class="eq" data-tex="M"><i>M</i></dt><dd>hanging mass</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the generator makes the string vibrate, and two antinodes separated by a node are seen.</p>
 <p><b>1. Measure the length.</b> Press “Measure <i>L</i>” and move “Length” until <i>L</i> ≃ 0.60&nbsp;m. With “Tape”, put the zero at the centre of the rod of the vibrator and read <i>L</i> at the axle of the pulley.</p>

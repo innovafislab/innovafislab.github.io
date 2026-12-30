@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -250,13 +250,15 @@ html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:0 0 112px!important}ht
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="pp pp1">Dos bobinas de Helmholtz por las que pasa una corriente <i>I</i> crean en su centro un campo horizontal</p>
+<p class="pp pp1">Dos bobinas de Helmholtz crean en su centro un campo horizontal, proporcional a la corriente que pasa por ellas,</p>
 <div class="pp pp1"><div class="eq" data-tex="B_H=K\,I" aria-label="B sub H igual a K por I"><i>B</i><sub>H</sub> = <i>K I</i></div></div>
-<p class="pp pp1">donde la constante <i>K</i> depende de las bobinas.</p>
-<p class="pp pp2">La aguja de la brújula señala la suma del campo de las bobinas, <i>K I</i>, y de la componente horizontal del campo terrestre, <sup>h</sup><i>B</i><sub>E</sub>, que es perpendicular al de las bobinas. La aguja se desvía del norte un ángulo <i>α</i> que cumple</p>
+<dl class="ley pp pp1" style="--ls:2.1em"><div><dt class="eq" data-tex="B_H"><i>B</i><sub>H</sub></dt><dd>campo de las bobinas</dd></div><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>constante de las bobinas, que se mide en esta parte</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente de las bobinas</dd></div></dl>
+<p class="pp pp2">La aguja de la brújula señala la suma del campo de las bobinas y de la componente horizontal del campo terrestre, que es perpendicular al de las bobinas. La aguja se desvía del norte, y se cumple</p>
 <div class="pp pp2"><div class="eq" data-tex="K\,I={}^{h}\!B_E\,\operatorname{tg}\alpha" aria-label="K por I igual a la componente horizontal de B sub E por tangente de alfa"><i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tg <i>α</i></div></div>
-<p class="pp pp3">Con el ángulo que se inclina la aguja bajo la horizontal, <i>θ</i>, la componente vertical del campo terrestre es</p>
+<dl class="ley pp pp2" style="--ls:2.35em"><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>constante de las bobinas, medida en la parte 1</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>corriente de las bobinas</dd></div><div><dt class="eq" data-tex="{}^{h}\!B_E"><sup>h</sup><i>B</i><sub>E</sub></dt><dd>componente horizontal del campo terrestre <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="\alpha"><i>α</i></dt><dd>ángulo que se desvía la aguja del norte</dd></div></dl>
+<p class="pp pp3">La componente vertical del campo terrestre inclina la aguja, y se cumple</p>
 <div class="pp pp3"><div class="eq" data-tex="{}^{v}\!B_E={}^{h}\!B_E\,\operatorname{tg}\theta" aria-label="componente vertical de B sub E igual a su componente horizontal por tangente de theta"><sup>v</sup><i>B</i><sub>E</sub> = <sup>h</sup><i>B</i><sub>E</sub> tg <i>θ</i></div></div>
+<dl class="ley pp pp3" style="--ls:2.35em"><div><dt class="eq" data-tex="{}^{v}\!B_E"><sup>v</sup><i>B</i><sub>E</sub></dt><dd>componente vertical del campo terrestre <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="{}^{h}\!B_E"><sup>h</sup><i>B</i><sub>E</sub></dt><dd>componente horizontal, medida en la parte 2</dd></div><div><dt class="eq" data-tex="\theta"><i>θ</i></dt><dd>ángulo que se inclina la aguja bajo la horizontal</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, por las bobinas pasa 1&nbsp;A, y la sonda Hall mide el campo en su centro.</p>
 <p class="pp pp1"><b>1. Pon a cero el teslámetro.</b> Pulsa «Apagar fuente» y mueve «Cero» hasta que la lectura sea 0,00. Así se descuenta el campo que ya hay sin las bobinas.</p>
@@ -306,13 +308,15 @@ html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:0 0 112px!important}ht
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="pp pp1">Two Helmholtz coils carrying a current <i>I</i> create at their centre a horizontal field</p>
+<p class="pp pp1">Two Helmholtz coils create at their centre a horizontal field, proportional to the current through them,</p>
 <div class="pp pp1"><div class="eq" data-tex="B_H=K\,I" aria-label="B sub H equals K times I"><i>B</i><sub>H</sub> = <i>K I</i></div></div>
-<p class="pp pp1">where the constant <i>K</i> depends on the coils.</p>
-<p class="pp pp2">The needle of the compass points along the sum of the field of the coils, <i>K I</i>, and the horizontal component of the Earth’s field, <sup>h</sup><i>B</i><sub>E</sub>, which is perpendicular to that of the coils. The needle turns away from the north by an angle <i>α</i> that satisfies</p>
+<dl class="ley pp pp1" style="--ls:2.1em"><div><dt class="eq" data-tex="B_H"><i>B</i><sub>H</sub></dt><dd>field of the coils</dd></div><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>constant of the coils, which is measured in this part</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current of the coils</dd></div></dl>
+<p class="pp pp2">The needle of the compass points along the sum of the field of the coils and the horizontal component of the Earth’s field, which is perpendicular to that of the coils. The needle turns away from the north, and</p>
 <div class="pp pp2"><div class="eq" data-tex="K\,I={}^{h}\!B_E\,\operatorname{tan}\alpha" aria-label="K times I equals the horizontal component of B sub E times tangent of alpha"><i>K I</i> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>α</i></div></div>
-<p class="pp pp3">With the angle by which the needle tilts below the horizontal, <i>θ</i>, the vertical component of the Earth’s field is</p>
+<dl class="ley pp pp2" style="--ls:2.35em"><div><dt class="eq" data-tex="K"><i>K</i></dt><dd>constant of the coils, measured in part 1</dd></div><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>current of the coils</dd></div><div><dt class="eq" data-tex="{}^{h}\!B_E"><sup>h</sup><i>B</i><sub>E</sub></dt><dd>horizontal component of the Earth’s field <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="\alpha"><i>α</i></dt><dd>angle by which the needle turns away from the north</dd></div></dl>
+<p class="pp pp3">The vertical component of the Earth’s field tilts the needle, and</p>
 <div class="pp pp3"><div class="eq" data-tex="{}^{v}\!B_E={}^{h}\!B_E\,\operatorname{tan}\theta" aria-label="vertical component of B sub E equals its horizontal component times tangent of theta"><sup>v</sup><i>B</i><sub>E</sub> = <sup>h</sup><i>B</i><sub>E</sub> tan <i>θ</i></div></div>
+<dl class="ley pp pp3" style="--ls:2.35em"><div><dt class="eq" data-tex="{}^{v}\!B_E"><sup>v</sup><i>B</i><sub>E</sub></dt><dd>vertical component of the Earth’s field <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="{}^{h}\!B_E"><sup>h</sup><i>B</i><sub>E</sub></dt><dd>horizontal component, measured in part 2</dd></div><div><dt class="eq" data-tex="\theta"><i>θ</i></dt><dd>angle by which the needle tilts below the horizontal</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, 1&nbsp;A flows through the coils, and the Hall probe measures the field at their centre.</p>
 <p class="pp pp1"><b>1. Set the teslameter to zero.</b> Press “Switch off source” and move “Zero” until the reading is 0.00. That way the field that is already there without the coils is discounted.</p>

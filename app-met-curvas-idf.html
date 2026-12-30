@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -219,10 +219,13 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <h2>Fundamento</h2>
 <p>Para un periodo de retorno fijo, la intensidad media depende de la duración según el modelo</p>
 <div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I de t igual a a partido por t más b elevado a c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
-<p>donde <i>a</i>, <i>b</i> y <i>c</i> son los parámetros de la curva, con <i>b</i> conocido. Con <i>I</i> en mm/h y <i>t</i> en minutos, la lluvia acumulada, en mm, es</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>intensidad media de la lluvia, en mm/h</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>duración, en minutos</dd></div><div><dt class="eq" data-tex="a,c"><i>a</i>,<i>c</i></dt><dd>parámetros de la curva <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="b"><i>b</i></dt><dd>parámetro de la curva, que es conocido</dd></div></dl>
+<p>La lluvia que se acumula en ese tiempo es</p>
 <div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P igual a I por t partido por sesenta"><i>P</i> = <i>It</i>/60</div>
+<dl class="ley"><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>lluvia acumulada, en mm</dd></div></dl>
 <p>Si <i>x</i>&nbsp;=&nbsp;ln(<i>t</i>&nbsp;+&nbsp;<i>b</i>) e <i>y</i>&nbsp;=&nbsp;ln&nbsp;<i>I</i>, los puntos se ajustan a la recta</p>
 <div class="eq" data-tex="y=mx+n" aria-label="y igual a m por x más n"><i>y</i> = <i>mx</i> + <i>n</i></div>
+<dl class="ley" style="--ls:2.65em"><div><dt class="eq" data-tex="m,n"><i>m</i>,<i>n</i></dt><dd>pendiente y ordenada en el origen</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, el simulador ya hace llover sobre el pluviómetro. La pantalla da el tiempo que lleva lloviendo y la lluvia caída, <i>P</i>, en milímetros.</p>
 <p><b>1. Interpreta las curvas.</b> Es la parte 1 de la ficha. Pulsa «Lámina» y lee en las curvas las intensidades que pidan las preguntas de tu grupo. La lámina da <i>I</i> en mm/min, y la ficha la pide en mm/h.</p>
@@ -251,10 +254,13 @@ html:lang(en) .sim3:not(.lista)::before{content:'Setting up the experiment…'}h
 <h2>Theory</h2>
 <p>For a fixed return period, the mean intensity depends on the duration according to the model</p>
 <div class="eq" data-tex="I(t)=\dfrac{a}{(t+b)^{c}}" aria-label="I of t equals a over t plus b to the c"><i>I</i>(<i>t</i>) = <i>a</i>/(<i>t</i> + <i>b</i>)<sup><i>c</i></sup></div>
-<p>where <i>a</i>, <i>b</i> and <i>c</i> are the parameters of the curve, with <i>b</i> known. With <i>I</i> in mm/h and <i>t</i> in minutes, the accumulated rain, in mm, is</p>
+<dl class="ley" style="--ls:2.05em"><div><dt class="eq" data-tex="I"><i>I</i></dt><dd>mean intensity of the rain, in mm/h</dd></div><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>duration, in minutes</dd></div><div><dt class="eq" data-tex="a,c"><i>a</i>,<i>c</i></dt><dd>parameters of the curve <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="b"><i>b</i></dt><dd>parameter of the curve, which is known</dd></div></dl>
+<p>The rain accumulated in that time is</p>
 <div class="eq" data-tex="P=\dfrac{I\,t}{60}" aria-label="P equals I times t over sixty"><i>P</i> = <i>It</i>/60</div>
+<dl class="ley"><div><dt class="eq" data-tex="P"><i>P</i></dt><dd>accumulated rain, in mm</dd></div></dl>
 <p>If <i>x</i>&nbsp;=&nbsp;ln(<i>t</i>&nbsp;+&nbsp;<i>b</i>) and <i>y</i>&nbsp;=&nbsp;ln&nbsp;<i>I</i>, the points fit the straight line</p>
 <div class="eq" data-tex="y=mx+n" aria-label="y equals m times x plus n"><i>y</i> = <i>mx</i> + <i>n</i></div>
+<dl class="ley" style="--ls:2.65em"><div><dt class="eq" data-tex="m,n"><i>m</i>,<i>n</i></dt><dd>slope and intercept</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, the simulator is already making it rain on the rain gauge. The display gives the time it has been raining and the rain that has fallen, <i>P</i>, in millimetres.</p>
 <p><b>1. Interpret the curves.</b> This is part 1 of the worksheet. Press “Chart” and read on the curves the intensities asked for in the questions of your group. The chart gives <i>I</i> in mm/min, and the worksheet asks for it in mm/h.</p>

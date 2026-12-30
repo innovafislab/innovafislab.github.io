@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -233,12 +233,15 @@ html body:not(#_) .mctl .mrow.segs+.mrow.segs{margin-top:0!important}.mctl .segs
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="pp pp1">Una pesa de masa <i>m</i> cuelga de un hilo enrollado en el tambor del disco, de radio <i>r</i>. Parte del reposo y hace girar el disco al caer. El tiempo <i>t</i> que tarda en bajar una altura <i>h</i> cumple</p>
+<p class="pp pp1">Una pesa cuelga de un hilo enrollado en el tambor del disco. Parte del reposo y hace girar el disco al caer, y se cumple</p>
 <div class="pp pp1"><div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h" aria-label="t al cuadrado igual a dos I sub p más dos m r al cuadrado, partido por m g r al cuadrado, por h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div></div>
-<p class="pp pp2">Con el disco girando a una velocidad angular <i>ω<sub>R</sub></i>, una pesa de masa <i>m</i> colgada a una distancia <i>r</i>&#42; del pivote no vuelca el eje, sino que lo hace dar vueltas despacio en horizontal. Es la precesión, de velocidad angular</p>
+<dl class="ley c2 pp pp1"><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>tiempo que tarda la pesa en bajar</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>altura que baja la pesa</dd></div><div><dt class="eq" data-tex="I_p"><i>I</i><sub>p</sub></dt><dd>momento de inercia del giróscopo <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa de la pesa</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radio del tambor</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p class="pp pp2">Con el disco girando, una pesa colgada del eje no lo vuelca, sino que lo hace dar vueltas despacio en horizontal. Es la precesión, de velocidad angular</p>
 <div class="pp pp2"><div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}" aria-label="omega sub P igual a m g r asterisco partido por I sub p omega sub R"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div></div>
-<p class="pp pp2">Si <i>t<sub>R</sub></i> es el periodo de rotación del disco y <i>t<sub>P</sub></i>, el tiempo de una vuelta de precesión,</p>
+<dl class="ley c2 pp pp2"><div><dt class="eq" data-tex="\omega_P"><i>ω</i><sub>P</sub></dt><dd>velocidad angular de la precesión</dd></div><div><dt class="eq" data-tex="\omega_R"><i>ω</i><sub>R</sub></dt><dd>velocidad angular del disco</dd></div><div><dt class="eq" data-tex="I_p"><i>I</i><sub>p</sub></dt><dd>momento de inercia del giróscopo <b>(objetivo de la práctica)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>masa de la pesa</dd></div><div><dt class="eq" data-tex="r^{*}"><i>r</i><sup>*</sup></dt><dd>distancia de la pesa al pivote</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>aceleración de la gravedad</dd></div></dl>
+<p class="pp pp2">Con los periodos, esa ecuación queda</p>
 <div class="pp pp2"><div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P" aria-label="uno partido por t sub R igual a m g r asterisco partido por cuatro pi al cuadrado, por uno partido por I sub p, por t sub P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div></div>
+<dl class="ley pp pp2"><div><dt class="eq" data-tex="t_R"><i>t</i><sub>R</sub></dt><dd>periodo de rotación del disco</dd></div><div><dt class="eq" data-tex="t_P"><i>t</i><sub>P</sub></dt><dd>tiempo de una vuelta de precesión</dd></div></dl>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, la pesa cuelga sujeta a una altura <i>h</i> del suelo, con el hilo enrollado en el tambor del disco.</p>
 <p class="pp pp1"><b>1. Mide las piezas.</b> Pulsa «Medir piezas». Con «<i>R</i>», mide con la regla el diámetro del disco, 2<i>R</i>. Con «<i>d</i>» y «<i>r</i>», mide con el calibre su anchura, <i>d</i>, y el diámetro del tambor, 2<i>r</i>.</p>
@@ -282,12 +285,15 @@ html body:not(#_) .mctl .mrow.segs+.mrow.segs{margin-top:0!important}.mctl .segs
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="pp pp1">A weight of mass <i>m</i> hangs from a thread wound on the drum of the disc, of radius <i>r</i>. It starts from rest and makes the disc turn as it falls. The time <i>t</i> it takes to go down a height <i>h</i> follows</p>
+<p class="pp pp1">A weight hangs from a thread wound on the drum of the disc. It starts from rest and makes the disc turn as it falls, and</p>
 <div class="pp pp1"><div class="eq" data-tex="t^{2}=\dfrac{2I_p+2m\,r^{2}}{m\,g\,r^{2}}\,h"><i>t</i>² = (2<i>I<sub>p</sub></i> + 2<i>mr</i>²)/(<i>mgr</i>²) · <i>h</i></div></div>
-<p class="pp pp2">With the disc turning at an angular velocity <i>ω<sub>R</sub></i>, a weight of mass <i>m</i> hanging at a distance <i>r</i>&#42; from the pivot does not tip the axle over, but makes it go round slowly in the horizontal plane. This is precession, with an angular velocity</p>
+<dl class="ley c2 pp pp1"><div><dt class="eq" data-tex="t"><i>t</i></dt><dd>time the weight takes to go down</dd></div><div><dt class="eq" data-tex="h"><i>h</i></dt><dd>height the weight goes down</dd></div><div><dt class="eq" data-tex="I_p"><i>I</i><sub>p</sub></dt><dd>moment of inertia of the gyroscope <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the weight</dd></div><div><dt class="eq" data-tex="r"><i>r</i></dt><dd>radius of the drum</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p class="pp pp2">With the disc turning, a weight hanging from the axle does not tip it over, but makes it go round slowly in the horizontal plane. This is precession, with an angular velocity</p>
 <div class="pp pp2"><div class="eq" data-tex="\omega_P=\dfrac{m\,g\,r^{*}}{I_p\,\omega_R}"><i>ω<sub>P</sub></i> = <i>mgr</i>*/(<i>I<sub>p</sub>ω<sub>R</sub></i>)</div></div>
-<p class="pp pp2">If <i>t<sub>R</sub></i> is the period of rotation of the disc and <i>t<sub>P</sub></i> is the time of one turn of precession,</p>
+<dl class="ley c2 pp pp2"><div><dt class="eq" data-tex="\omega_P"><i>ω</i><sub>P</sub></dt><dd>angular velocity of the precession</dd></div><div><dt class="eq" data-tex="\omega_R"><i>ω</i><sub>R</sub></dt><dd>angular velocity of the disc</dd></div><div><dt class="eq" data-tex="I_p"><i>I</i><sub>p</sub></dt><dd>moment of inertia of the gyroscope <b>(aim of the experiment)</b></dd></div><div><dt class="eq" data-tex="m"><i>m</i></dt><dd>mass of the weight</dd></div><div><dt class="eq" data-tex="r^{*}"><i>r</i><sup>*</sup></dt><dd>distance from the weight to the pivot</dd></div><div><dt class="eq" data-tex="g"><i>g</i></dt><dd>acceleration due to gravity</dd></div></dl>
+<p class="pp pp2">In terms of the periods, that equation becomes</p>
 <div class="pp pp2"><div class="eq" data-tex="\dfrac{1}{t_R}=\dfrac{m\,g\,r^{*}}{4\pi^{2}}\,\dfrac{1}{I_p}\,t_P">1/<i>t<sub>R</sub></i> = (<i>mgr</i>*/4π²) (1/<i>I<sub>p</sub></i>) <i>t<sub>P</sub></i></div></div>
+<dl class="ley pp pp2"><div><dt class="eq" data-tex="t_R"><i>t</i><sub>R</sub></dt><dd>period of rotation of the disc</dd></div><div><dt class="eq" data-tex="t_P"><i>t</i><sub>P</sub></dt><dd>time of one turn of precession</dd></div></dl>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the weight hangs, held at a height <i>h</i> above the floor, with the thread wound on the drum of the disc.</p>
 <p class="pp pp1"><b>1. Measure the parts.</b> Press “Measure parts”. With “<i>R</i>”, measure the diameter of the disc, 2<i>R</i>, with the ruler. With “<i>d</i>” and “<i>r</i>”, measure its width, <i>d</i>, and the diameter of the drum, 2<i>r</i>, with the caliper.</p>

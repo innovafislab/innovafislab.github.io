@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 i.ele{font:italic 1.16em/0 KaTeX_Math,'Times New Roman',serif}/* la l de Δl, con la letra de las ecuaciones: con la de la página, inclinada, parece una barra */
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
@@ -221,14 +221,15 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <p>El experimento consiste en marcar los caminos con dos polarizadores, P1 y P2. Si son perpendiculares, la polarización del fotón revela por dónde ha pasado, y los anillos desaparecen. Un tercer polarizador, P3, a 45° de los otros dos, borra esa información, y los anillos vuelven a verse.</p>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p>La probabilidad de que un fotón llegue a un punto de la pantalla es |<i>ψ</i>|². Si las dos ondas vibran en la misma dirección, interfieren, y depende de su diferencia de camino, <i>δ</i>, según la ecuación</p>
+<p>La probabilidad de que un fotón llegue a un punto de la pantalla depende de cómo vibran las dos ondas. Si vibran en la misma dirección, interfieren, y es</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}\,\bigl(1+\cos k\delta\bigr)" aria-label="módulo de psi al cuadrado igual a módulo de A al cuadrado por uno más coseno de k delta">|<i>ψ</i>|² = |<i>A</i>|²(1 + cos <i>kδ</i>)</div>
-<p>donde <i>A</i> es la amplitud de la onda, y <i>k</i>&nbsp;=&nbsp;2π/<i>λ</i>. Si vibran en direcciones perpendiculares, no interfieren, y es la misma en todos los puntos,</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="|\psi|^2">|<i>ψ</i>|<sup>2</sup></dt><dd>probabilidad de que un fotón llegue a ese punto</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>amplitud de la onda</dd></div><div><dt class="eq" data-tex="\delta"><i>δ</i></dt><dd>diferencia de camino de las dos ondas</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>2π/<i>λ</i>, con <i>λ</i>, la longitud de onda del láser</dd></div></dl>
+<p>Si vibran en direcciones perpendiculares, no interfieren, y es la misma en todos los puntos,</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}" aria-label="módulo de psi al cuadrado igual a módulo de A al cuadrado">|<i>ψ</i>|² = |<i>A</i>|²</div>
 <p>P3, a 45° de los otros dos, deja a las dos ondas vibrando en la misma dirección, y vuelven a interferir.</p>
-<p>La diferencia de longitud entre los dos caminos, Δ<i class="ele">l</i>, se obtiene de los anillos con</p>
+<p>La diferencia de longitud entre los dos caminos se obtiene de los anillos con</p>
 <div class="eq" data-tex="B_{n+1}^{2}-B_{n}^{2}=\dfrac{2\lambda}{\Delta l}" aria-label="B sub n más uno al cuadrado menos B sub n al cuadrado igual a dos lambda partido por delta l"><i>B</i><sub>n+1</sub>² − <i>B</i><sub>n</sub>² = 2<i>λ</i>/Δ<i class="ele">l</i></div>
-<p>donde <i>λ</i> es la longitud de onda del láser y <i>B</i><sub>n</sub>&nbsp;=&nbsp;sen&nbsp;<i>θ</i><sub>n</sub>, la apertura angular del anillo brillante número <i>n</i>, contando desde el centro.</p>
+<dl class="ley"><div><dt class="eq" data-tex="B_n"><i>B</i><sub>n</sub></dt><dd>sen&nbsp;<i>θ</i><sub>n</sub>, la apertura angular del anillo brillante número <i>n</i>, contando desde el centro</dd></div><div><dt class="eq" data-tex="\Delta l">Δ<i>l</i></dt><dd>diferencia de longitud entre los dos caminos</dd></div></dl>
 <h2>Qué hacer</h2>
 <p>Al abrir, P1 y P2 están paralelos y P3, fuera del haz, y en la pantalla SC1 se ven anillos. En el panel se elige una pieza (P1, P2, P3, M4 o SC1), y debajo aparecen los mandos que la mueven.</p>
 <p><b>Parte 1. Polarizadores.</b> Haz una captura de la pantalla en cada uno de estos cuatro casos.</p>
@@ -261,14 +262,15 @@ html body:not(#_) .mctl .mrow.segs .seg.on{background:linear-gradient(var(--fk-p
 <p>The experiment consists in marking the paths with two polarisers, P1 and P2. If they are perpendicular, the polarisation of the photon reveals which way it has gone, and the rings disappear. A third polariser, P3, at 45° to the other two, erases that information, and the rings are seen again.</p>
 <!--/exp-->
 <h2>Theory</h2>
-<p>The probability that a photon reaches a point of the screen is |<i>ψ</i>|². If the two waves vibrate in the same direction, they interfere, and it depends on their path difference, <i>δ</i>, according to</p>
+<p>The probability that a photon reaches a point of the screen depends on how the two waves vibrate. If they vibrate in the same direction, they interfere, and it is</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}\,\bigl(1+\cos k\delta\bigr)" aria-label="modulus of psi squared equals modulus of A squared times one plus cosine of k delta">|<i>ψ</i>|² = |<i>A</i>|²(1 + cos <i>kδ</i>)</div>
-<p>where <i>A</i> is the amplitude of the wave and <i>k</i>&nbsp;=&nbsp;2π/<i>λ</i>. If they vibrate in perpendicular directions, they do not interfere, and it is the same at every point,</p>
+<dl class="ley" style="--ls:2.35em"><div><dt class="eq" data-tex="|\psi|^2">|<i>ψ</i>|<sup>2</sup></dt><dd>probability that a photon reaches that point</dd></div><div><dt class="eq" data-tex="A"><i>A</i></dt><dd>amplitude of the wave</dd></div><div><dt class="eq" data-tex="\delta"><i>δ</i></dt><dd>path difference of the two waves</dd></div><div><dt class="eq" data-tex="k"><i>k</i></dt><dd>2π/<i>λ</i>, where <i>λ</i> is the wavelength of the laser</dd></div></dl>
+<p>If they vibrate in perpendicular directions, they do not interfere, and it is the same at every point,</p>
 <div class="eq" data-tex="|\psi|^{2}=|A|^{2}" aria-label="modulus of psi squared equals modulus of A squared">|<i>ψ</i>|² = |<i>A</i>|²</div>
 <p>P3, at 45° to the other two, leaves both waves vibrating in the same direction, and they interfere again.</p>
-<p>The difference in length between the two paths, Δ<i class="ele">l</i>, is obtained from the rings with</p>
+<p>The difference in length between the two paths is obtained from the rings with</p>
 <div class="eq" data-tex="B_{n+1}^{2}-B_{n}^{2}=\dfrac{2\lambda}{\Delta l}" aria-label="B sub n plus one squared minus B sub n squared equals two lambda over delta l"><i>B</i><sub>n+1</sub>² − <i>B</i><sub>n</sub>² = 2<i>λ</i>/Δ<i class="ele">l</i></div>
-<p>where <i>λ</i> is the wavelength of the laser and <i>B</i><sub>n</sub>&nbsp;=&nbsp;sin&nbsp;<i>θ</i><sub>n</sub> is the angular aperture of the bright ring number <i>n</i>, counting from the centre.</p>
+<dl class="ley"><div><dt class="eq" data-tex="B_n"><i>B</i><sub>n</sub></dt><dd>sin&nbsp;<i>θ</i><sub>n</sub>, the angular aperture of the bright ring number <i>n</i>, counting from the centre</dd></div><div><dt class="eq" data-tex="\Delta l">Δ<i>l</i></dt><dd>difference in length between the two paths</dd></div></dl>
 <h2>What to do</h2>
 <p>On opening, P1 and P2 are parallel and P3 is out of the beam, and rings are seen on the screen SC1. On the panel, one part is chosen (P1, P2, P3, M4 or SC1), and the controls that move it appear below.</p>
 <p><b>Part 1. Polarisers.</b> Take a screenshot in each of these four cases.</p>

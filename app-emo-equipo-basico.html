@@ -47,7 +47,7 @@ html.dk .fbtn{background:var(--bg);color:var(--ink)}
 .side{overflow:auto;padding:14px 18px;font-size:clamp(14px,1.05vw,17px)}
 .side h2{font-size:1.08em;margin:1em 0 .35em;color:var(--navy)}.side h2:first-child{margin-top:0}
 .side p{margin:.4em 0}
-.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}
+.side .eq{margin:.5em 0;text-align:center;font-size:1.1em}.side .ley{margin:.5em 0 .85em .15em;font-size:.93em;line-height:1.36}.side .ley.c2{columns:2 15.5em;column-gap:1.5em}.side .ley>div{display:flex;gap:.5em;padding:.13em 0;break-inside:avoid}.side .ley dt{flex:none;min-width:var(--ls,2em);margin:0;text-align:left;font-size:1em}.side .ley dt:after{content:":"}.side .ley dd{margin:0}.side .ley .katex-display,.side .ley .katex-display>.katex{display:inline;margin:0;text-align:left}.side .ley .katex-display>.katex>.katex-html{display:inline}.side .ley b{font-weight:600;color:#1d5fa8;white-space:nowrap}html.dk .side .ley b{color:#8fc0ee}.side .ley sub,.side .ley sup{line-height:0}
 .side table{border-collapse:collapse;width:100%;font-size:.9em;margin:.4em 0}
 .side th,.side td{border:1px solid var(--line);padding:.3em .4em;text-align:center}
 .side th{background:#e8f0fa}html.dk .side th{background:#1c2a3a}
@@ -253,11 +253,13 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}
 </div>
 <!--/exp-->
 <h2>Fundamento</h2>
-<p class="pp pp1">En horizontal, cada división de la pantalla vale lo que señala el mando TIEMPO/DIV. Del periodo, <i>T</i>, se obtiene la frecuencia, <i>f</i>, con la ecuación</p>
+<p class="pp pp1">En horizontal, cada división de la pantalla vale lo que señala el mando TIEMPO/DIV. Con el periodo se obtiene la frecuencia,</p>
 <div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f igual a uno partido por T"><i>f</i> = 1/<i>T</i></div></div>
-<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. La tensión de pico, <i>V</i><sub>P</sub>, es la mitad de la tensión de pico a pico, <i>V</i><sub>PP</sub>. Un polímetro en alterna mide la tensión eficaz, <i>V</i><sub>ef</sub>. Las tres cumplen</p>
+<dl class="ley pp pp1"><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frecuencia de la señal</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>periodo de la señal</dd></div></dl>
+<p class="pp pp2">En vertical, cada división de la pantalla vale lo que señala el mando VOLTIOS/DIV. Las tensiones de la señal cumplen</p>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P igual a V sub P P partido por dos"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P igual a raíz cuadrada de dos por V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
+<dl class="ley pp pp2" style="--ls:2.3em"><div><dt class="eq" data-tex="V_P"><i>V</i><sub>P</sub></dt><dd>tensión de pico</dd></div><div><dt class="eq" data-tex="V_{PP}"><i>V</i><sub>PP</sub></dt><dd>tensión de pico a pico</dd></div><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>tensión eficaz, la que mide un polímetro en alterna</dd></div></dl>
 <p class="pp pp3">La fuente tiene dos salidas que se regulan de 0 a 20&nbsp;V, <i>A</i> y <i>B</i>, cada una con un mando grueso y otro fino, y otra salida fija de unos 5&nbsp;V. Su pantalla indica la tensión de <i>A</i>, a la izquierda, y la de <i>B</i>, a la derecha.</p>
 <h2>Qué hacer</h2>
 <p class="pp pp1">Al abrir, el generador da una onda de 50&nbsp;Hz, y el osciloscopio la dibuja con 5 ms por división.</p>
@@ -305,11 +307,13 @@ body.ayuda .pin.lect,body.ayuda .pin.lect figure{visibility:hidden!important}
 </div>
 <!--/exp-->
 <h2>Theory</h2>
-<p class="pp pp1">Horizontally, each division of the screen is worth what the TIEMPO/DIV knob indicates. The period, <i>T</i>, gives the frequency, <i>f</i>, with the equation</p>
+<p class="pp pp1">Horizontally, each division of the screen is worth what the TIEMPO/DIV knob indicates. The period gives the frequency,</p>
 <div class="pp pp1"><div class="eq" data-tex="f=\dfrac{1}{T}" aria-label="f equals one over T"><i>f</i> = 1/<i>T</i></div></div>
-<p class="pp pp2">Vertically, each division of the screen is worth what the VOLTIOS/DIV knob indicates. The peak voltage, <i>V</i><sub>P</sub>, is half the peak-to-peak voltage, <i>V</i><sub>PP</sub>. A multimeter in alternating current measures the rms voltage, <i>V</i><sub>ef</sub>. The three satisfy</p>
+<dl class="ley pp pp1"><div><dt class="eq" data-tex="f"><i>f</i></dt><dd>frequency of the signal</dd></div><div><dt class="eq" data-tex="T"><i>T</i></dt><dd>period of the signal</dd></div></dl>
+<p class="pp pp2">Vertically, each division of the screen is worth what the VOLTIOS/DIV knob indicates. The voltages of the signal satisfy</p>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\dfrac{V_{PP}}{2}" aria-label="V sub P equals V sub P P over two"><i>V</i><sub>P</sub> = <i>V</i><sub>PP</sub>/2</div></div>
 <div class="pp pp2"><div class="eq" data-tex="V_P=\sqrt{2}\;V_{ef}" aria-label="V sub P equals square root of two times V sub e f"><i>V</i><sub>P</sub> = √2 <i>V</i><sub>ef</sub></div></div>
+<dl class="ley pp pp2" style="--ls:2.3em"><div><dt class="eq" data-tex="V_P"><i>V</i><sub>P</sub></dt><dd>peak voltage</dd></div><div><dt class="eq" data-tex="V_{PP}"><i>V</i><sub>PP</sub></dt><dd>peak-to-peak voltage</dd></div><div><dt class="eq" data-tex="V_{ef}"><i>V</i><sub>ef</sub></dt><dd>rms voltage, the one measured by a multimeter in alternating current</dd></div></dl>
 <p class="pp pp3">The source has two outputs that can be set from 0 to 20&nbsp;V, <i>A</i> and <i>B</i>, each with a coarse knob and a fine one, and another fixed output of about 5&nbsp;V. Its screen shows the voltage of <i>A</i> on the left and that of <i>B</i> on the right.</p>
 <h2>What to do</h2>
 <p class="pp pp1">On opening, the generator gives a 50&nbsp;Hz wave, and the oscilloscope draws it with 5 ms per division.</p>
