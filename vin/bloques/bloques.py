@@ -3,10 +3,13 @@
 #   python3 bloques.py guarda <juego>          guarda las de ahora: <juego>.json (el trozo de cada tarjeta) y <juego>/ (copia de sus archivos)
 #   python3 bloques.py pone <juego> [bloque…]  las pone en index.html; sin decir bloques, solo los que cambian de un juego a otro. Recupera las bloque-* tal como se guardaron; las que comparte con la tarjeta de una práctica se quedan como estén
 #   python3 bloques.py foto <bloque>[-n] <foto> [k g [c s]]  esa foto (960×600), sin fórmula, en img/vinetas/bloque-<bloque>[-n].webp y en su tarjeta (n, el número de la propuesta: con otro nombre, el navegador no enseña la que tenía guardada). k: lo que baja la luz hacia las esquinas, como en un objetivo (para que una pared blanca no se confunda con la tarjeta); g: gamma; c: contraste (0, el de la foto); s: saturación (1, la de la foto)
+#   python3 bloques.py practica <bloque> <viñeta>  la misma imagen que la tarjeta de una práctica (img/vinetas/<viñeta>.webp y -dk), sin su fórmula: si esa viñeta cambia, la del bloque cambia con ella
 #   python3 bloques.py limpia <bloque…>        la misma imagen, sin la fórmula
 # En index.html solo cambia el <div class="fig shot">…</div> de cada tarjeta; el orden, los textos y lo demás se quedan como estén.
 import filecmp,glob,json,os,re,shutil,sys
 W=os.environ.get('WEB','/home/claude/innovafislab.github.io')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/';P=W+'index.html'
+A=' alt="" width="960" height="600" loading="lazy" decoding="async">'
+def tarjeta(c,o):return f'<div class="fig shot" aria-hidden="true"><span class="sh"><img class="lt" src="{c}"{A}<img class="dk" src="{o}"{A}</span></div>'
 def trozos(s):
     o={}
     for m in re.finditer(r'<a class="lab"[^>]*data-lab="([a-z]+)"',s):
@@ -43,8 +46,10 @@ def main(q,j=None,*L):
         if L[1:]:
             k,g,c,sa=map(float,(list(L[1:])+['0','1'][max(0,len(L)-3):])[:4]);I=np.asarray(im).astype(np.float32)/255;h,w=I.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);t=np.clip((np.hypot((x/w-.5)*1.7,(y/h-.52)*1.7)/1.2-.3)/.7,0,1)
             v=np.clip((I**2.2*(1-k*t*t*(3-2*t))[...,None])**(g/2.2),0,1);v=v+(v*v*(3-2*v)-v)*c;m=(v@np.array([.2126,.7152,.0722],np.float32))[...,None];v=m+(v-m)*sa;im=Image.fromarray(np.clip(np.rint(v*255+np.random.default_rng(1).uniform(-.5,.5,v.shape)),0,255).astype(np.uint8))
-        im.filter(ImageFilter.UnsharpMask(.8,45,1)).save(W+S,'WEBP',quality=88,method=6);A=' alt="" width="960" height="600" loading="lazy" decoding="async">'
-        cambia(s,{j:f'<div class="fig shot" aria-hidden="true"><span class="sh"><img class="lt" src="{S}"{A}<img class="dk" src="{S}"{A}</span></div>'});print(S,os.path.getsize(W+S)//1024,'KB')
+        im.filter(ImageFilter.UnsharpMask(.8,45,1)).save(W+S,'WEBP',quality=88,method=6)
+        cambia(s,{j:tarjeta(S,S)});print(S,os.path.getsize(W+S)//1024,'KB')
+    elif q=='practica':
+        c,o=(f'img/vinetas/{L[0]}{x}.webp' for x in ('','-dk'));assert os.path.exists(W+c) and os.path.exists(W+o),L[0];cambia(s,{j:tarjeta(c,o)});print(j,'con la viñeta de la práctica,',c)
     elif q=='limpia':
         cambia(s,{k:re.sub(r'<svg.*?</svg>','',s[slice(*T[k])],flags=re.S) for k in (j,)+L});print('sin fórmula:',j,*L)
 main(*sys.argv[1:])
