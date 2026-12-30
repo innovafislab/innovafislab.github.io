@@ -97,9 +97,9 @@ const falla=f=>{const i=F.indexOf(f);if(i<0)return;if(F.length>1){const q=F[k];f
 for(const f of F){f.b=document.createElement('button');f.b.setAttribute('aria-label','Ver esta foto');f.b.onclick=()=>va(F.indexOf(f));tira.append(f.b)}
 tira.hidden=F.length<2;va(k);for(const f of [...F])if(f!==F[k])f.va=baja(U(f.id,'c400x300')).then(i=>{f.p=i;f.b.replaceChildren(i)}),f.va.catch(()=>falla(f));
 
-/* ---- rueda, mano, dedos y teclado ---- */
+/* ---- rueda, mano, dedos y teclado ---- */ // con la pantalla al 150 %, Windows cuenta cada paso de la rueda un tercio más corto: se compensa con D, para que amplíe lo mismo en todas
 const en=e=>{const r=caja.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},T=new Map;let ini=null;
-caja.addEventListener('wheel',e=>{e.preventDefault();const y=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1),pellizco=e.ctrlKey&&Math.abs(y)<50;amplia(...en(e),Math.exp(-Math.max(-240,Math.min(240,y))*(pellizco?.01:.0022)))},{passive:false});
+caja.addEventListener('wheel',e=>{e.preventDefault();const y=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:D),pellizco=e.ctrlKey&&Math.abs(y)<50;amplia(...en(e),Math.exp(-Math.max(-240,Math.min(240,y))*(pellizco?.01:.0022)))},{passive:false});
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);const a=en(e);T.set(e.pointerId,a);ini=T.size===1?a:null;caja.classList.toggle('coge',d.s>1.001)});
 cv.addEventListener('pointermove',e=>{const a=T.get(e.pointerId);if(!a)return;const b=en(e);let z=1,g=b,x=b[0]-a[0],y=b[1]-a[1];
