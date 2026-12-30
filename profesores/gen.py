@@ -2,7 +2,7 @@
 """Página de los profesores: documentos útiles, y ficha y fotos de cada práctica, en el equipo de Teams del grupo.
 
 Desde el 26 de diciembre de 2026 la página no está en la web, que es pública: es la página «Profesores» del sitio de SharePoint del equipo,
-y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella.
+y solo la abre quien tiene permiso con su cuenta de la URJC. profesores.html, en la web, solo lleva a ella: pone «Abriendo Profesores…» y pasa sola; el texto y el botón «Entrar» salen únicamente si a los ocho segundos sigue ahí.
 Todo se hace desde la página: ningún botón acaba en la vista de carpetas de SharePoint (salvo en el móvil, donde no se puede arrastrar).
 Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint: carga la mitad de programas y se ve igual. Sin eso, o con «?env=Embedded», tarda más.
 
@@ -13,7 +13,9 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
-    suelta encima entra en ella. Al pulsar una miniatura se abre en grande ahí mismo, con las demás debajo.
+    suelta encima entra en ella. Al pulsar una miniatura, la foto se abre encima de la página y ocupa casi toda la ventana, con flechas para pasar a las demás y sus miniaturas a la derecha.
+    Al pulsar la foto se amplía la parte que se ha pulsado, y se mueve con la rueda o con dos dedos. Se cierra pulsando fuera. Igual en la página de fotos de cada práctica.
+    (El profesor, 30 dic 2026: «lo que quiero yo es ver las fotos más en grande, poder hacer zoom sobre una foto […] que se pueda ir a la siguiente sin tener que andar cerrándola».) En el móvil no cambia: allí ya se veían grandes y se amplían con los dedos.
   · En el móvil hay otra entrada, SitePages/Movil/Inicio.aspx, y profesores.html elige según el tamaño de la pantalla: los documentos y un menú con los once laboratorios, todo en una
     pantalla sin moverla. Cada laboratorio es una página (SitePages/Movil/<número de su carpeta>.aspx) con las prácticas en tarjetas bajas: una foto, el nombre y los mismos tres botones.
     Las fotos de cada práctica tienen su propia página (SitePages/Movil/F<número de su carpeta>.aspx), con el aspecto de una ventana: arriba, siempre a la vista, el nombre y una cruz;
@@ -56,7 +58,7 @@ FICHAS = {'fisica': F1, 'ampliacion': F2, 'cuantica': CU, 'fluidos': FL, 'meteo'
           'fai': '2 Curso/FAI (IMec)', 'faioi': '2 Curso/FAI (IOI)', 'mecanica': '2 Curso/Mecánica Clásica', 'termo': None}
 # Prácticas con carpeta propia dentro de la de su asignatura
 FICHA = {('fisica', 'Péndulo simple'): F1 + '/Péndulo simple', ('fisica', 'Caída libre'): F1 + '/Caída Libre',
-         ('ampliacion', 'Resistencia interna de una pila'): F2 + '/Resistencia interna y f.e.m',
+         ('ampliacion', 'Resistencia interna'): F2 + '/Resistencia interna y f.e.m',
          ('ampliacion', 'Condensador de placas paralelas'): F2 + '/Capacidad Condensador',
          ('ampliacion', 'Campo magnético'): F2 + '/Campo magnético',
          ('ampliacion', 'Carga específica del electrón'): F2 + '/Carga Especifica Electron',
@@ -74,6 +76,7 @@ MX, IO, TE = 'Física/Rueda de Maxwell', BL['faioi'] + '/', BL['termo'] + '/'
 # Prácticas cuyo montaje es el de otra asignatura (su carpeta se estrena con una copia de esas fotos), o cuya carpeta no se llama igual que la práctica (en SharePoint no valen los dos puntos)
 FOTOS = {('cuantica', 'Experimento de Franck-Hertz: mercurio'): BL['cuantica'] + '/Experimento de Franck-Hertz', ('cuantica', 'Experimento de Franck-Hertz: neón'): BL['cuantica'] + '/Experimento de Franck-Hertz',
          ('cuantica', 'Ley de Stefan-Boltzmann'): TE + 'Ley de Stefan-Boltzmann', ('fluidos', 'Modos normales de vibración'): BL['fai'] + '/Modos normales de una cuerda tensa',
+         ('ampliacion', 'Resistencia interna'): BL['ampliacion'] + '/Resistencia interna de una pila', # se llamaba así hasta el 30 dic 2026: la carpeta conserva aquel nombre
          ('meteo', 'Calor latente y calor específico'): TE + 'Calor latente y calor específico', ('meteo', 'Coeficiente adiabático de los gases'): TE + 'Coeficiente adiabático de los gases',
          ('electromagnetismo', 'Campo magnético de una bobina'): 'Ampliación de Física/Campo magnético', ('electromagnetismo', 'Inducción electromagnética'): 'Ampliación de Física/Inducción electromagnética',
          ('circuitos', 'Ley de Ohm y asociaciones de resistencias'): 'Ampliación de Física/Ley de Ohm', ('circuitos', 'Dinámica de circuitos RC'): 'Electromagnetismo/Dinámica de circuitos RC',
