@@ -2,9 +2,9 @@
 // Lo que se repetía en cada fotograma y no cambiaba nada en la imagen. Va detrás de fis_lab3.js o de fis_mate.js, y con la luz de fis_luz.js. Medido en una Intel UHD 620, con la rueda de Maxwell cayendo
 // ANTES: lo que hay que mirar justo antes de dibujar la escena
 const ANTES=[];BAKE.mueve=(f=>()=>{for(const g of ANTES)g();f()})(BAKE.mueve);
-// El reflejo del tablero solo se rehace si cambia la vista o si se mueve algo cercano a la mesa: el de lo que está alto se apaga con la altura (fis_sala2.js), y lo que cuelga por debajo del tablero no se refleja. SCN.rfy: desde qué altura no cuenta (m)
+// El reflejo del tablero solo se rehace si cambia la vista o si se mueve algo cercano a la mesa: el de lo que está alto se apaga con la altura (fis_sala2.js), y lo que cuelga por debajo del tablero no se refleja. SCN.rfy: desde qué altura no cuenta (m); b.sinRf: un cuerpo cuyo reflejo no se ve o casi no cambia
 {const K=new THREE.Matrix4(),P=new THREE.Matrix4(),b=new THREE.Box3();let t0=0,w=0,h=0;ANTES.push(()=>{t0=performance.now()});
- reflejo=(f=>function(){const W=box.clientWidth,H=box.clientHeight;if(HQ&&RF.v&&W===w&&H===h&&K.equals(CAM.matrixWorld)&&P.equals(CAM.projectionMatrix)&&!BODIES.some(q=>q.mov&&q.vis&&!q.fuera&&q.tr>=t0&&q.L.box&&b.copy(q.L.box).applyMatrix4(q.g.matrixWorld).min.y<(SCN.rfy??.10)&&b.max.y>0))return;w=W;h=H;K.copy(CAM.matrixWorld);P.copy(CAM.projectionMatrix);f()})(reflejo)}
+ reflejo=(f=>function(){const W=box.clientWidth,H=box.clientHeight;if(HQ&&RF.v&&W===w&&H===h&&K.equals(CAM.matrixWorld)&&P.equals(CAM.projectionMatrix)&&!BODIES.some(q=>q.mov&&!q.sinRf&&q.vis&&!q.fuera&&q.tr>=t0&&q.L.box&&b.copy(q.L.box).applyMatrix4(q.g.matrixWorld).min.y<(SCN.rfy??.10)&&b.max.y>0))return;w=W;h=H;K.copy(CAM.matrixWorld);P.copy(CAM.projectionMatrix);f()})(reflejo)}
 // para BAKE.grupo (fis_luz.js), lo que se mueve junto. bajo(a, b, …): los cuerpos que cuelgan de esos grupos de la escena. enG(L, v): mete o saca los cuerpos de L: lo que descansa en la mesa va fuera, con su sombra bien definida
 const bajo=(...G)=>BODIES.filter(b=>{for(let o=b.g;o;o=o.parent)if(G.includes(o))return true;return false}),enG=(L,v)=>{for(const B of L)if(v)BAKE.grupo.add(B);else BAKE.grupo.delete(B)},
  // leve(a, b, …): lo de esos grupos se mueve un milímetro (una tecla): su luz no se rehace

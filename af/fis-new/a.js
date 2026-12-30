@@ -78,4 +78,6 @@ const LZO=new THREE.Mesh(new THREE.TorusGeometry(.0023,HRN,6,22),HMT);LZO.visibl
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(CAR,PUE,RUE.g,MAS,DIS.p,EMB.g,MIZ.g,CAL,...Object.values(CRN.T).map(q=>q.g),HLZ.B.g,HLF.B.g,...LPU.map(o=>o.c.B.g));
 // se mueven juntos, y por aquí: con eso no hay que rehacer nada a mitad de camino (fis_luz.js)
-BAKE.grupo=new Set([CB,ATD,RUE.B,MB,HLZ.B,HLF.B,DIS.P,EMB.P,MIZ.B,MDE.B]);BAKE.zona={c:V3(-.195,-.14,.084),r:1.32};for(const b of[CB,RUE.B,MB])sombraQ(b);
+BAKE.grupo=new Set([CB,ATD,RUE.B,MB,HLZ.B,HLF.B,DIS.P,EMB.P,MIZ.B,MDE.B]);BAKE.zona={c:V3(-.195,-.14,.084),r:1.32};sombraQ(CB,.005);for(const b of[RUE.B,MB])sombraQ(b);
+// Menos trabajo mientras corre el carrito: al soltarlo, la tarjeta de un portátil viene de no hacer nada y va a media velocidad más de un segundo, y los primeros fotogramas no llegaban a tiempo. La sombra de la polea no cambia al girar; la luz del carrito y la del portapesas se rehacen por turnos; y lo que queda lejos, por mitades (fis_luz.js). El portapesas cuelga fuera de la mesa y no se refleja en ella; el pulgar, casi nada
+BAKE.alterna=true;RUE.B.eje=true;CB.turno=0;ATD.turno=MB.turno=1;MB.sinRf=MIZ.B.sinRf=true;

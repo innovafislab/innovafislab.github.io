@@ -40,7 +40,7 @@ refl(uCJ,3,X0M+mm(TPN.x+15),mm(NEW.yl+16.5),0,.015,.0165,mm(TPN.z/2),[.35,.35,.3
 function wSync(){HILOS.pon();CAR.position.x=mm(XC)+D.d;rfx(uCJ,0,CAR.position.x+MCA);rfx(uCJ,1,CAR.position.x+mm(NEW.Lc+TBO/2));rfx(uCJ,2,PUE.position.x);rfx(uCB,1,PUE.position.x);DIS.p.position.y=.0085*D.pn;EMB.g.position.copy(EM0).addScaledVector(EMY,-.0080*(1-D.pn));MIZ.pon(PMA.copy(EM0).addScaledVector(EMZ,D.mi[3]),D.mi[2],D.mi[1]);MDE.pon(PMA.set(.018+.35*D.me[3],.14*D.me[3],.93*D.me[3]),D.me[2],D.me[1]);
  const x=mm(10*D.g);if(PUE._x!==x){PUE._x=x;PUE.position.x=x;cables();COT._k=''}
  {const k=S.p+(D.f?'c':'r');if(COT._k!==k){COT._k=k;cota()}}
- hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=!CM.on&&!PSR.on;haz();if(AUGON)augStep()}
+ hilo();sombra();CRN.luces(D.on,D.mo);CRN.T.fli.pon(D.fi);CRN.T.flp.pon(D.fp);CRN.T.red.pon(D.on);CRN.DD.forEach((q,i)=>q.set(!D.on?'':i<1?'----':i<2?'0.000':fmT(i<3?D.x3:D.x4)));AVI.visible=!!D.hf;COT.visible=AUGON&&!CM.on&&!PSR.on;haz();if(AUGON)augStep()}
 // el hilo: tramo del carrito a la polea y el que cuelga; con el portapesas en el suelo, los dos, flojos
 const tanP=p=>{const xe=mm(PLN.xe),ye=mm(PLN.ye),dx=xe-p.x,dy=p.y-ye,l=Math.hypot(dx,dy),a=Math.atan2(dy,-dx)-Math.acos(Math.min(1,RGA_/l));return Q2.set(xe+RGA_*Math.cos(a),ye+RGA_*Math.sin(a),0)};
 // del carrito a donde vaya: si la recta pasa por debajo del canto de la tapa, se dobla en él. fin(p) da el otro extremo visto desde p
@@ -86,7 +86,8 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closest('input,button,textarea,a')||CM.on||pesan())return;e.preventDefault();soltar()});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.80,.37],T:[-1.05,.42],P:[-.66,.36]};
+// de frente y algo desde arriba, con el montaje de lado a lado, como la pidió el profesor (29 dic 2026). En el móvil de pie, de frente el carril saldría diminuto: ahí se mira en diagonal
+const VW={S:[-.009,.36],T:[-1.05,.42],P:[-.009,.36]};
 // el brazo llega por la izquierda; en el móvil de pie, que lo mira más de lado, algo más desde atrás, para que se vea el pulgar en el pulsador
 function layout(){box.classList.toggle('alto',TALL);CM.sync();vieneIZ(TALL?1.90:1.68);wSync()}
 // mirada desde detrás del codo, la mano no se ve (fai_mav.js): su sombra tampoco
@@ -98,13 +99,15 @@ tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g,HLF.B.g])g.userData.noFit=true;
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);return o};
+// de frente cuentan también la mano y lo que se ve de su manga
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(1550,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-385,y,z);return o};
 
-// La vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
+// En el móvil de pie, la vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
 zoomA=(z=>(x,y,nd)=>{const d=D0,t=TG0.clone(),v=nd>dist&&D0?fitDesk({az,el}):null;if(v){D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg)}z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.userData.noFis=true;q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q},plano=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:lin(c),toneMapped:false,depthTest:false,transparent:true},o));
-/* ================= la cota de s y, en la segunda parte, la de la pantalla ================= */
+/* ================= la cota de s y la de la pantalla ================= */
+// Solo con «Visualizar distancias y fuerzas» (el profesor, 30 dic 2026)
 // s va del centro de la pantalla en reposo a la puerta
 const COT=new THREE.Group();COT.userData.noFit=COT.userData.noFis=true;MO.add(COT);RF.hide.push(COT);
 // La letra mide siempre lo mismo en la pantalla y las líneas nunca menos de un píxel
@@ -129,7 +132,7 @@ const A_P=flecha(AG,'peso'),A_T=flecha(AG,'hilo'),A_C=flecha(AG,'hilo'),A_V=flec
 // el hilo tira mientras el portapesas no está en el suelo
 const tira=()=>D.f===0||D.f>3?1:D.f===1&&D.d<PM_.Ds?1-(D.t>D.L.tau?D.L.a:0)/GR:0;
 function augStep(){AG.visible=!PSR.u;const k=.150,q=.0030,T=tira(),m=MAS.position,c=CAR.position;A_P.pon(V3(m.x,m.y+.003,m.z),V3(0,-k,0),q);A_T.pon(V3(m.x,m.y+mm(HPN),m.z),V3(0,k*T,0),q);A_C.pon(V3(c.x+mm(NEW.xf),mm(NEW.yh),0),V3(k*T,0,0),q);A_V.pon(V3(c.x+mm(NEW.xf),mm(NEW.yh)+.092,0),V3(D.f===1?D.v/(S.l?LENTO:1)*.22:0,0,0),q)}
-function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
+function augSync(on){AG.visible=HAZ.visible=on;COT.visible=on&&!CM.on&&!PSR.on;if(on)augStep()}
 // aviso de que el hilo se ha salido de la polea: la rueda se ve en ámbar, como antes
 const AVI=new THREE.Group();AVI.visible=false;AVI.userData.noFit=AVI.userData.noFis=true;RUE.g.add(AVI);RF.hide.push(AVI);capa(AVI,new THREE.TorusGeometry(mm(PLN.R)+.0022,.0022,12,48),plano('#f59a1c'),13);capa(AVI,new THREE.CircleGeometry(mm(PLN.R),40),plano('#f59a1c',{opacity:.55,side:THREE.DoubleSide}),13);
 
@@ -168,7 +171,7 @@ RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HLF,FLH,FLV,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,BAL,PSR,LZO,RPS,pesar,vBal,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
-LNG.mas({'Parte':'Part','Montaje en 3D: un carril de aluminio de metro y medio con una regla, por el que rueda un carrito. Un hilo lo une, por encima de una polea, a un portapesas que cuelga fuera de la mesa. Un disparador de cable sujeta el carrito; una pantalla negra que lleva detrás corta el haz de una puerta fotoeléctrica en forma de horquilla, que se corre a lo largo del carril. Un cronómetro digital de cuatro ventanas, con cifras rojas, mide el tiempo hasta el corte y lo que dura. En la mesa, un calibre y una balanza':'3D setup: an aluminium track a metre and a half long with a ruler, along which a cart rolls. A thread joins it, over a pulley, to a weight hanger that hangs off the table. A cable release holds the cart; a black flag at its back cuts the beam of a fork-type light gate, which slides along the track. A digital timer with four windows and red digits measures the time until the beam is cut and how long it lasts. On the table, a caliper and a balance','Leyes de Newton':'Newton’s laws','haz y fuerzas':'beam and forces',': espacio':': distance',': velocidad':': velocity','y tiempo':'and time','Espacio':'Distance','Velocidad':'Velocity','Puerta':'Gate','Soltar':'Release','0,2×':'0.2×','Medir Δ':'Measure Δ','Volver':'Back','Pesar':'Weigh','Colgar':'Hang','carrito':'cart','Regla en la puerta (cm)':'Ruler at the gate (cm)','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Posición de la puerta':'Position of the gate','Bajar: Posición de la puerta':'Down: Position of the gate','Subir: Posición de la puerta':'Up: Position of the gate','La regla en la puerta y las dos lecturas del cronómetro':'The ruler at the gate and the two timer readings','La regla del carril, a la altura de la puerta':'The track ruler, at the gate','Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the cart moves at one fifth of the speed and the timer still measures the real time'});LNG.ini();USO.ini('newton');
+LNG.mas({'Parte':'Part','Montaje en 3D: un carril de aluminio de metro y medio con una regla, por el que rueda un carrito. Un hilo lo une, por encima de una polea, a un portapesas que cuelga fuera de la mesa. Un disparador de cable sujeta el carrito; una pantalla negra que lleva detrás corta el haz de una puerta fotoeléctrica en forma de horquilla, que se corre a lo largo del carril. Un cronómetro digital de cuatro ventanas, con cifras rojas, mide el tiempo hasta el corte y lo que dura. En la mesa, un calibre y una balanza':'3D setup: an aluminium track a metre and a half long with a ruler, along which a cart rolls. A thread joins it, over a pulley, to a weight hanger that hangs off the table. A cable release holds the cart; a black flag at its back cuts the beam of a fork-type light gate, which slides along the track. A digital timer with four windows and red digits measures the time until the beam is cut and how long it lasts. On the table, a caliper and a balance','Leyes de Newton':'Newton’s laws','distancias y fuerzas':'distances and forces',': espacio':': distance',': velocidad':': velocity','y tiempo':'and time','Espacio':'Distance','Velocidad':'Velocity','Puerta':'Gate','Soltar':'Release','0,2×':'0.2×','Medir Δ':'Measure Δ','Volver':'Back','Pesar':'Weigh','Colgar':'Hang','carrito':'cart','Regla en la puerta (cm)':'Ruler at the gate (cm)','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Posición de la puerta':'Position of the gate','Bajar: Posición de la puerta':'Down: Position of the gate','Subir: Posición de la puerta':'Up: Position of the gate','La regla en la puerta y las dos lecturas del cronómetro':'The ruler at the gate and the two timer readings','La regla del carril, a la altura de la puerta':'The track ruler, at the gate','Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the cart moves at one fifth of the speed and the timer still measures the real time'});LNG.ini();USO.ini('newton');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({car:1,dis:1,mas:1});
 // la luz del carrito, la polea y la pesa, en menos puntos (fis_flu.js)

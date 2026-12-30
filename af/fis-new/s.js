@@ -8,7 +8,7 @@ clicT=()=>SON.golpe('tecla',{v:.06,pos:TMG.getWorldPosition(V3())});
 {let b=null;const hace=()=>{const F=44100,n=Math.round(4.3*F),o=new Float32Array(n),rn=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11),gs=()=>{let s=0;for(let i=0;i<6;i++)s+=rn();return (s-3)*1.414};
  for(let i=1500*4.3;i>0;i--){const j=Math.floor(rn()*n),a=Math.exp(.8*gs())*(rn()<.5?-1:1),k=1+.12*gs();for(const [f,g,d] of[[700,1,.0009],[1600,.8,.0007],[3100,.4,.0004]]){const w=2*Math.PI*f*k/F,q=Math.exp(-1/(d*F)),c=2*q*Math.cos(w),q2=q*q;let y=0,y1=-a*g*Math.sin(w)/q;for(let t=0;t<5*d*F;t++){o[(j+t)%n]+=y;const z=c*y-q2*y1;y1=y;y=z}}}
  let m=0;for(const x of o)m+=x*x;m=.25/Math.sqrt(m/n);for(let i=0;i<n;i++)o[i]=Math.tanh(o[i]*m);return o};
- Object.defineProperty(SON.B,'bl',{get:()=>b||(b=hace()),set(){},enumerable:true})}
+ Object.defineProperty(SON.B,'bl',{get:()=>b||(b=hace()),set(){},enumerable:true});ENSAYO.push(()=>SON.B.bl)}
 const pCa=()=>CAR.localToWorld(V3(.065,0,0)),pPe=()=>MAS.getWorldPosition(V3()),pTo=()=>MO.localToWorld(V3(mm(TPN.x-TBO),mm(NEW.yc+22),0)),sRo=SON.soplo(pCa,{f:1000,q:.35,bl:true,s:.05}),sBa=SON.soplo(pCa,{f:240,q:.5,s:.05}),sGi=SON.motor(pCa,{n:2,R:[[300,1,1]],lo:400,hi:2400,am:.18,s:.05});let vR=0,dR=0;
 function sonar(dt){
  // la velocidad que se ve, también a cámara lenta; cuando lo trae la mano, más flojo

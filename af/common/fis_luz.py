@@ -10,7 +10,11 @@ Lo que cambia (nada de ello se nota en la imagen):
 6. La sombra en la mesa de lo que pasa a más de 8 cm de ella, muy difuminada, se hace por turnos: en un fotograma, la de las luces principales; en el siguiente, la de ambiente, y se llevan a la mesa. Al pararse, todo.
 7. Un cuerpo con b.turno=0 o 1 (cada mano) recibe su luz en un fotograma de cada dos; y el que va en el grupo pero está quieto (la mano, mientras corre el carrito), en uno de cada seis.
 8. SCN.paredFija: a la pared de detrás, que está a un metro, no llega la sombra de lo que se mueve, y no hay que rehacerla en cada fotograma.
-9. b.leve: un cuerpo que se mueve un milímetro, como una tecla, conserva la luz que tenía."""
+9. b.leve: un cuerpo que se mueve un milímetro, como una tecla, conserva la luz que tenía.
+10. Lo que se mueve va en KE esferas ceñidas (uSe), en vez de en una sola que lo envuelve todo: con un carrito a un lado de la mesa y la mano al otro, esa esfera abarcaba el carril entero, y en cada fotograma se rehacían sus puntos y toda la sombra de la mesa. Y solo se rehace lo que toca la sombra de lo que ha cambiado de sitio desde el fotograma anterior (uSm: por cada cuerpo, donde estaba y donde está); la de la mano quieta, no. Cuentan con lo que llega la penumbra: la imagen sale igual, punto por punto. mesaSuave (fis_vis.js) cambia ahí ese alcance.
+11. b.eje: gira sobre su eje (una polea) y su sombra no cambia; solo se rehace la luz que recibe.
+12. BAKE.alterna, para la práctica que lo pida: lo que queda lejos de lo que se mueve (fuera de su esfera), adonde la sombra llega ya muy difuminada, se rehace por mitades, un trozo sí y otro no; la sombra en la mesa, por turnos, como en 6, si lo que se mueve va a más de 8 cm de ella o queda fuera, aunque en el grupo haya algo más bajo y quieto; y lo que va en el grupo pero está quieto y lejos conserva su luz. Al pararse todo, en el fotograma siguiente se termina lo que quedaba. Con un portátil sin tarjeta gráfica, al soltar el carrito la tarjeta venía de no hacer nada e iba a media velocidad más de un segundo: ahí es donde iba a tirones.
+13. De los mapas de profundidad solo se borra la profundidad."""
 import pathlib
 A = pathlib.Path(__file__).resolve().parent.parent
 t = (A/'motor'/'luz.js').read_text(encoding='utf8')
@@ -72,4 +76,45 @@ c("x1=Math.min(x1,la+.08);z0=Math.max(z0,-.08);z1=Math.min(z1,lb+.08);if(x1>x0&&
 c("pinta(sO,LM[kk]);pinta(sO2,LM[kk+'2']);rc=", "if(!al||par)pinta(sO,LM[kk]);if(!al||!par)pinta(sO2,LM[kk+'2']);rc=")
 c("const T=LM[P.k+st],c=P.k+st,", "if(par){REC[P.k+st]=rc||[0,0,0,0];continue}const T=LM[P.k+st],c=P.k+st,")
 c("if(!M.length&&!B.sucio&&!gira&&!pre)return;", "const fin=falta&&!M.length&&!RF.v;if(!M.length&&!B.sucio&&!gira&&!pre&&!fin)return;") # fin: se ha parado y se va a afinar la imagen
+# 10. esferas ceñidas a lo que se mueve
+c('uCt:{value:new THREE.Vector4(0,0,0,1)},uCp:{value:new THREE.Vector4(0,0,0,1)}', 'uSe:{value:esfs()},uSm:{value:esfs()},uTs:{value:1},uTn:{value:-1}')
+c(' const At={m:null,', """ // Esferas [x, y, z, radio]. jun: la menor que contiene dos; cine: pone las de L en u, en KE como mucho, juntando las que menos crecen; m: la holgura
+ const KE=5,esfs=()=>Array.from({length:KE},()=>new THREE.Vector4(0,0,0,-1e3)),jun=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],d=Math.hypot(x,y,z);if(d+b[3]<=a[3])return a;if(d+a[3]<=b[3])return b;const r=(d+a[3]+b[3])/2,k=(r-a[3])/d;return [a[0]+x*k,a[1]+y*k,a[2]+z*k,r]},
+  cine=(u,L,m)=>{const C=[];for(const s of L){C.push(s);if(C.length>KE){let v=1e9,p=0,q=1,c=null;for(let i=1;i<C.length;i++)for(let j=0;j<i;j++){const n=jun(C[j],C[i]),w=n[3]**2-C[i][3]**2-C[j][3]**2;if(w<v){v=w;p=j;q=i;c=n}}C[p]=c;C.splice(q,1)}}for(let k=0;k<KE;k++)if(C[k])u.value[k].set(C[k][0],C[k][1],C[k][2],C[k][3]+m);else u.value[k].set(0,0,0,-1e3)},
+  // en GLSL: ¿puede llegar a p, en una cara que mira a la luz j con coseno c, la sombra de alguna de las esferas de u? h: el radio en el que oc() busca lo que tapa; s: lo que la cara se aleja de la luz en ese radio
+  CZ=(f,u)=>`bool ${f}(vec3 p,int j,float c){float h=clamp(uOj[j].y*.12,.010,.050),s=h*min(2.5,sqrt(max(1.-c*c,0.))/c);bool b=false;for(int k=0;k<${KE};k++){vec4 e=${u}[k];vec3 o=p-e.xyz;float t=dot(o,uDj[j]),r=e.w+h;b=b||t<r+s&&dot(o,o)-t*t<r*r;}return b;}`;
+ const At={m:null,""")
+c('uniform vec4 uQ,uCt;uniform float uYm;', 'uniform vec4 uQ,uSe[${KE}],uSm[${KE}];uniform float uYm;')
+c("// ¿pasa por la esfera e (centro y radio) el rayo que sale de p hacia la luz j?\nbool cz(vec3 p,vec4 e,int j){vec3 o=p-e.xyz;float t=dot(o,uDj[j]);return t<e.w&&dot(o,o)-t*t<e.w*e.w;}", "// ¿puede llegar a p la sombra de algo de lo que se mueve? (mesaSuave, en fis_vis.js, busca esta línea)\n${CZ('cz','uSe')}")
+c('cz(q,uCt,j)', 'cz(q,j,c)')
+c('Un trozo se salta si la esfera de lo que se mueve no le tapa ninguna de las luces que dan sombra, ni ahora (uCt) ni en el fotograma anterior (uCp: entonces hay que devolverle su luz).', 'Un trozo se salta si nada de lo que ha cambiado de sitio (uSm) le tapa, ni le tapaba, ninguna de las luces que dan sombra.')
+c('`attribute vec4 esf;uniform vec4 uCt,uCp;uniform vec3 uDj[${NM}];uniform float uTo;bool toca(vec3 p,vec4 e){for(int j=0;j<${NK};j++){vec3 o=p-e.xyz;float t=dot(o,uDj[j]),r=e.w+esf.w;if(t<r&&dot(o,o)-t*t<r*r)return true;}return false;}`', '`attribute vec4 esf;uniform vec4 uSm[${KE}];uniform vec3 uDj[${NM}];uniform vec2 uOj[${NM}];uniform float uTo,uTn;bool toca(vec3 p){bool m=uTn>=0.&&abs(position.z-uTn)>.5;for(int k=0;k<${KE};k++){vec4 e=uSm[k];if(e.w<0.)continue;vec3 o=p-e.xyz;float l=dot(o,o),q=e.w+esf.w;if(m&&l>q*q)continue;for(int j=0;j<${NK};j++){float r=q+clamp(uOj[j].y*.12,.010,.050),t=dot(o,uDj[j]);if(t<r+.125&&l-t*t<r*r)return true;}}return false;}`')
+c('if(!toca(p,uCt)&&!toca(p,uCp))gl_Position', 'if(!toca(p))gl_Position')
+c('Q.uCp.value.copy(Q.uCt.value);Q.uCt.value.set(q.c.x,q.c.y,q.c.z,q.r);', "const mg=.002+3*q.r/TS,Se=L.map(b=>{if(b.eje){const m=b.g.matrixWorld.elements,P=b.L.P;if(!b.rE){let r=0;for(let i=0;i<P.length;i+=3)r=Math.max(r,P[i]**2+P[i+1]**2+P[i+2]**2);b.rE=Math.sqrt(r)}return [m[12],m[13],m[14],b.rE]}esf(b);return [_s.center.x,_s.center.y,_s.center.z,_s.radius]});cine(Q.uSe,Se,mg);")
+c("return d});R3.setRenderTarget(At.m);R3.clear();", """return d});
+   // T: de cada cuerpo que ha cambiado de sitio o de forma, o que se ha escondido o ha aparecido, la esfera que contiene la de ahora y la de antes (b.s0) o, si se va por mitades, las dos de antes (b.s1), y también la vez siguiente (b.mq)
+   if(st===''){const T=[],al=B.alterna;for(const b of A){const i=L.indexOf(b),s=i<0?null:Se[i],a=b.s0||null,e=i<0?0:D[i].p.version+D[i].n.version;if(b.tr===tR&&!(b.eje&&s&&a&&Math.abs(s[0]-a[0])+Math.abs(s[1]-a[1])+Math.abs(s[2]-a[2])<1e-6)||!s!==!a||s&&b.v0!==e)b.mq=al?2:1;
+     if(b.mq>0){b.mq--;let u=null;for(const x of[s,a,al?b.s1:null])if(x)u=u?jun(u,x):x;if(u)T.push(u)}b.s1=a;b.s0=s;b.v0=e}cine(Q.uSm,T,mg)}
+   R3.setRenderTarget(At.m);R3.clear();""")
+# en la mesa, solo los puntos a los que llega, o llegaba, la sombra de algo que ha cambiado de sitio. T.rec: el rectángulo al que corresponde lo que hay en la imagen T
+c("fragmentShader:'varying vec2 vU;uniform vec4 uR,uW;uniform vec3 uPo,uPa,uPb,uPn;'+OCL(...a)+'void main(){vec4 E,W;vec2 a=uR.xy+vU*uR.zw;luz(uPo+uPa*a.x+uPb*a.y,uPn,E,W);gl_FragColor=E/uW;}'},MD)))", "fragmentShader:'varying vec2 vU;uniform vec4 uR,uW;uniform vec3 uPo,uPa,uPb,uPn;uniform float uTs;'+OCL(...a)+CZ('cm','uSm')+`void main(){vec4 E,W;vec2 a=uR.xy+vU*uR.zw;vec3 P=uPo+uPa*a.x+uPb*a.y;if(uTs<.5){bool b=false;for(int j=${a[4]};j<${a[5]};j++){float c=dot(uPn,uDj[j]);b=b||c>.001&&uDj[j].y>uYm&&cm(P,j,c);}if(!b)discard;}luz(P,uPn,E,W);gl_FragColor=E/uW;}`},MD)))")
+c("let rc=null;if(q&&!fp){", "let rc=null;const Lo=LM[P.k+'o'+st],re=Lo?Lo.rec:'';if(Lo)Lo.rec='';if(q&&!fp){")
+c("if(!al||par)pinta(sO,LM[kk]);", "{const c=RT_.value.toArray().join();Q.uTs.value=st===''&&!al&&!B.entera&&Q.uTo.value<.5&&re===c?0:1;if(!al)LM[kk].rec=c}if(!al||par)pinta(sO,LM[kk]);")
+# 12. por mitades
+c("P.push(x0,y0,0,x1,y0,0,x1,y1,0,x0,y0,0,x1,y1,0,x0,y1,0);for(let k=0;k<6;k++)E.push(...c,", "const z=P.length/18%2;P.push(x0,y0,z,x1,y0,z,x1,y1,z,x0,y0,z,x1,y1,z,x0,y1,z);for(let k=0;k<6;k++)E.push(...c,") # z: a cuál de las dos mitades pertenece el trozo
+c("dibuja(O.m?[Z.mf,O.m]:[Z.mf],sv);++nf;{", "++nf;Q.uTn.value=st===''&&B.alterna&&Q.uTo.value<.5?nf%2:-1;if(Q.uTn.value>=0)medias=true;dibuja(O.m?[Z.mf,O.m]:[Z.mf],sv);{")
+c("const al=st===''&&!!q&&q.y>.08&&", "const al=st===''&&!!q&&(q.y>.08||B.alterna&&yT>.08)&&")
+c("let turno=0,falta=false,", "let yT=9,turno=0,falta=false,") # yT: lo más bajo de lo que se está moviendo encima de la mesa
+c("esf(b);return [_s.center.x,_s.center.y,_s.center.z,_s.radius]});", "esf(b);return [_s.center.x,_s.center.y,_s.center.z,_s.radius,_b.min.x<TBL.x1&&_b.max.x>TBL.x0&&_b.min.z<TBL.z1&&_b.max.z>TBL.z0?_b.min.y:9]});")
+c("if(b.mq>0){b.mq--;let u=null;", "if(b.mq>0){b.mq--;if(s&&s[4]<yT)yT=s[4];let u=null;")
+c("if(st===''&&q.y>.08){x0=z0=0;", "if(st===''&&B.alterna){x0=z0=-.08;x1=la+.08;z1=lb+.08}else if(st===''&&q.y>.08){x0=z0=0;") # la sombra se apaga al llegar al borde del rectángulo: que quede fuera de la mesa
+c("Q.uTs.value=st===''&&!al&&!B.entera&&Q.uTo.value<.5&&re===c?0:1;if(!al)LM[kk].rec=c", "Q.uTs.value=st===''&&(!al||B.alterna)&&!B.entera&&Q.uTo.value<.5&&re===c?0:1;if(!al||B.alterna)LM[kk].rec=c")
+c("||b.tr!==tR&&nf-d.nl<6);if(s)medias=true;", "||b.tr!==tR&&(nf-d.nl<6||B.alterna&&!Tm.some(u=>Math.hypot(u[0]-Se[i][0],u[1]-Se[i][1],u[2]-Se[i][2])<u[3]+Se[i][3]+.10)));if(s)medias=true;")
+c("if(u)T.push(u)}b.s1=a;b.s0=s;b.v0=e}cine(Q.uSm,T,mg)}", "if(u)T.push(u)}b.s1=a;b.s0=s;b.v0=e}cine(Q.uSm,T,mg);Tm=T}")
+c("   if(st===''){const T=[],al=B.alterna;", "   let Tm=[];if(st===''){yT=9;const T=[],al=B.alterna;")
+c("const fin=falta&&!M.length&&!RF.v;", "const fin=falta&&!M.length&&(!RF.v||!!B.alterna);")
+c("  R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)};\n /* ---------- reparto", "  R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca);if(falta&&B.alterna)invalidate()};\n /* ---------- reparto")
+# 13. solo la profundidad
+c("R3.setRenderTarget(At.m);R3.clear();", "R3.setRenderTarget(At.m);R3.clear(false,true,false);")
+c("R3.setRenderTarget(rt);R3.clear();rt.scissorTest=true;", "R3.setRenderTarget(rt);R3.clear(false,true,false);rt.scissorTest=true;")
 (A/'common'/'fis_luz.js').write_text(t, encoding='utf8'); print('fis_luz.js', len(t))
