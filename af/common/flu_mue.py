@@ -2,9 +2,8 @@
 """flu_mue.py [práctica…]: las grabaciones que lleva cada práctica de Acústica y Fluidos → af/<práctica>/mue.js. Se vuelve a pasar si cambia lo que suena en su s.js.
 Son de dominio público (CC0: Kenney, OpenGameArt y freesound) y salen de las que ya prepararon Electromagnetismo (emo_mue.js, con emo-banco/mue.py), Ampliación (amp_mue.js, con amp_mue.py) y Cuántica (cua_mue.js, con oido/cua_mue.py). Cada página lleva solo las que usa. Las propias (gotas sueltas y un tapón que sale) están en common/flu_gra.js, que se rehace con
  python3 flu_mue.py haz <carpeta>: la de github.com/zuujis-cc0/opengameart-sound-effect-11 (OpenGameArt, CC0), con skippy-fish-water-sound-collection y fantasy-sound-effects-tinysized-sfx
- python3 flu_mue.py bucle <nombre> <archivo.wav>: añade a flu_gra.js un sonido continuo, que se repite sin costura (el abejorro de Modos normales, que sale de oido/abejorro.py)
  python3 flu_mue.py largo <carpeta>: añade a flu_gra.js el vaso que se llena, de Darcy-Weisbach (vaso1.wav, vaso2.wav y sus tonos, vaso.json, que salen de oido/vaso.py)
-MUE = {nombre: [ganancia, [mp3 en base64, …], y en los sonidos continuos, un dato: cuánto dura la vuelta (s) o el tono cada medio segundo (Hz)]}; la ganancia las deja con la sonoridad de la pieza calculada a la que sustituyen (motor/son.js), y así la fuerza v de SON.golpe significa lo mismo en todas"""
+MUE = {nombre: [ganancia, [mp3 en base64, …], y en los sonidos continuos, un dato: el tono cada medio segundo (Hz)]}; la ganancia las deja con la sonoridad de la pieza calculada a la que sustituyen (motor/son.js), y así la fuerza v de SON.golpe significa lo mismo en todas"""
 import sys,re,json,os,subprocess,base64,numpy as np
 from scipy.signal import butter,sosfilt,lfilter
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ);SR=44100
@@ -13,7 +12,7 @@ AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ);SR=44100
 P={'boton':['amp_mue.js','boton',-25.5],'bascula':['amp_mue.js','bascula',-26.5],'muesca':['amp_mue.js','muesca',-28],'dial':['amp_mue.js','dial',-26.5],'rele':['amp_mue.js','palanca',-26],
  'gota':['flu_gra.js','gota',-22],'corcho':['flu_gra.js','corcho',-17],'tope':['amp_mue.js','tope',-22],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
 # los sonidos continuos: [archivo, pieza, quién los usa en s.js]
-Q={'abejorro':['flu_gra.js','abejorro',r'SON\.vuelo\('],'vaso1':['flu_gra.js','vaso1',r'SON\.vaso\('],'vaso2':['flu_gra.js','vaso2',r'SON\.vaso\(']}
+Q={'vaso1':['flu_gra.js','vaso1',r'SON\.vaso\('],'vaso2':['flu_gra.js','vaso2',r'SON\.vaso\(']}
 def lee(f):t=open(os.path.join(AQ,f),encoding='utf8').read();return json.JSONDecoder().raw_decode(t[re.search(r'const MU[AE]=',t).end():])[0]
 def dec(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','1','-ar',str(SR),'-f','f32le','-'],input=base64.b64decode(b),capture_output=True).stdout,np.float32).astype(float)
 def sonor(x):
@@ -33,16 +32,11 @@ if sys.argv[1:2]==['haz']:haz(sys.argv[2]);sys.exit()
 def anade(n,y,sr,hz,kb,dato):
     b=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-ar',str(hz),'-c:a','libmp3lame','-b:a',kb,'-write_xing','0','-id3v2_version','0','-f','mp3','-'],input=y.astype(np.float32).tobytes(),capture_output=True).stdout
     O=lee('flu_gra.js');O[n]=[base64.b64encode(b).decode(),dato];t=open(os.path.join(AQ,'flu_gra.js'),encoding='utf8').read();i=t.index('const MUE=');open(os.path.join(AQ,'flu_gra.js'),'w',encoding='utf8').write(t[:i]+'const MUE='+json.dumps(O,separators=(',',':'))+';\n');print(n,len(O[n][0])//1024,'kB',dato)
-def bucle(n,f):
-    # la vuelta, con un poco más de lo mismo delante y detrás, para que dé igual dónde empiece de verdad el MP3; a 22 kHz, que no lleva nada por encima de 5
-    from scipy.io import wavfile
-    sr,x=wavfile.read(f);x=x/32768;anade(n,np.concatenate([x[-int(.12*sr):],x,x[:int(.20*sr)]]),sr,22050,'40k',round(len(x)/sr,6))
 def largo(K):
     from scipy.io import wavfile
     T=json.load(open(K+'/vaso.json'))
     for n in T:sr,x=wavfile.read(K+'/'+n+'.wav');anade(n,x/32768,sr,24000,'40k',T[n])
 if sys.argv[1:2]==['largo']:largo(sys.argv[2]);sys.exit()
-if sys.argv[1:2]==['bucle']:bucle(*sys.argv[2:4]);sys.exit()
 A={}
 for a in sys.argv[1:] or 'rot vac vis dar arq ten den mod vib ond'.split():
     D=os.path.join(AF,a);T=open(D+'/s.js',encoding='utf8').read();U=[k for k in P if re.search(r"SON\.golpe\('"+k+"'",T) or k=='boton' and 'SON.crono(' in T or k=='gota' and 'SON.gota(' in T];O={}
