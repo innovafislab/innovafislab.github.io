@@ -1,6 +1,6 @@
 /* ================= la ayuda: qué papel tiene cada cosa en esta práctica ================= */
 // La pinta common/tfe_ayu.js (cómo se escribe y con qué criterio, en tfe_ayu.md). AYA: los aparatos. AYX: los textos, [aparato, nombre, texto, y los dos en inglés]; donde hay una lista, i() dice cuál toca
-const AYA={pen:['Péndulos','Pendulums'],cin:['Cinta métrica','Tape measure'],aco:['Acoplamiento','Coupling'],fue:['Fuerzas','Forces']};
+const AYA={pen:['Péndulos','Pendulums'],cin:['Cinta métrica','Tape measure'],aco:['Acoplamiento','Coupling'],fue:['Fuerzas','Forces'],piz:['Pizarra','Blackboard']};
 const AYX={
  pen:['',
   'Péndulos 1 y 2',
@@ -64,14 +64,19 @@ const AYX={
   'Posición de equilibrio',
   'Desde ella se miden las separaciones. En equilibrio los péndulos no quedan verticales, porque el hilo de acoplamiento tira de los dos hacia dentro.',
   'Equilibrium position',
-  'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling thread pulls both of them inwards.']};
+  'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling thread pulls both of them inwards.'],
+ piz:['',
+  'Una extraña simpatía',
+  'En 1665, enfermo en la cama, Huygens vio que los péndulos de dos relojes colgados de la misma viga acababan siempre oscilando en oposición. La viga los acopla, como hace aquí el hilo con la masa <i>M</i>.',
+  'An odd kind of sympathy',
+  'In 1665, ill in bed, Huygens saw that the pendulums of two clocks hanging from the same beam always ended up swinging in antiphase. The beam couples them, as the thread with the mass <i>M</i> does here.']};
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. En metros. S.m: cómo se sueltan ----- */
 {const L={},vF=()=>AG.visible,mo=()=>S.m-1,
  // una pesa: su disco y su varilla, desde el gancho
  PZ=g=>[zCil('y',-PO5.c-PO5.h/2,-PO5.c+PO5.h/2,PO5.R,0,0,g),zCil('y',-PO5.c+PO5.h/2,0,.0030,0,0,g)],
  // los dos péndulos: sus hilos y sus pesas, cada uno en su marco
- AP={pen:ayA('pen',{sol:true,i:mo,z:[0,1].flatMap(i=>[ayH(LA,HA[i].g),ayH(LB,HB[i].g),...PZ(ORO[i].g)])}),aco:ayA('aco'),cin:ayA('cin',{p:[CTA.T,CTA.H,CTA.K]}),cro:ayCro(CRO,{i:mo}),fue:ayA('fue')};
+ AP={pen:ayA('pen',{sol:true,i:mo,z:[0,1].flatMap(i=>[ayH(LA,HA[i].g),ayH(LB,HB[i].g),...PZ(ORO[i].g)])}),aco:ayA('aco'),cin:ayA('cin',{p:[CTA.T,CTA.H,CTA.K]}),cro:ayCro(CRO,{i:mo}),fue:ayA('fue'),piz:ayA('piz',{p:[PIZA.B,PIZA.C]})};
  for(const i of[0,1]){const x=i?.160:-.160,g=(i?1:-1)*DG/2;L['gan'+i]=ayP('gan',{p:[i?SOD:SOI],z:zCaja(g-.030,g+.030,YS-.012,YS+.022,-.030,.020,SC),s:zCaja(x-.075,x+.075,YC-.035,YC+.035,ZV-.025,ZV+.045,SC)});L['nud'+i]=ayP('nud',{n:2,sol:true,z:zEsf(0,0,0,.0065,NU[i].g)});
   L['pso'+i]=ayP('pso',{p:[F1_[i]],si:vF});L['fhi'+i]=ayP('fhi',{p:[F2_[i]],si:()=>vF()&&S.m>1});L['equ'+i]=ayP('equ',{sol:true,z:zHilo([[0,-.075,0],[0,.075,0]],.0008,EQL[i]),si:vF})}
  L.uve=ayP('uve',{sol:true,z:HV.map(h=>ayH(LV,h.g))});L.mas=ayP('mas',{p:[POR.B,...PES.map(q=>q.B)],v:()=>S.M+' g'});L.lon=ayP('lon',{p:[COT.g],si:vF});

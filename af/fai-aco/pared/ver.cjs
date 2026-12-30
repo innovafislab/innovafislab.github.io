@@ -1,0 +1,8 @@
+// node ver.cjs salida.png función ancho alto [k] [en] : un dibujo de la pared, solo, a k puntos por mm (con el servidor local en marcha). Ejemplo: node ver.cjs /tmp/a.png dibHuygens 640 470 2.4
+const {chromium}=require('/opt/npm-tools/node_modules/playwright'),fs=require('fs');const [OUT,F,W,H,K='2.4',EN='']=process.argv.slice(2),T='/home/claude/taller/af/';
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-background-networking','--no-first-run']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log('·',m.text()));
+const js=f=>fs.readFileSync(f,'utf8');
+await p.goto('http://localhost:8790/lib/LEEME.txt');await p.setContent('<link rel=stylesheet href=http://localhost:8790/lib/katex/katex.min.css><canvas id=c></canvas><p style="font-family:KaTeX_Main">áéíóú</p>');await p.waitForTimeout(300);
+await p.addScriptTag({content:'const ROOM={a:[0,0,0]},FONT="Inter, InterT, sans-serif",COARSE=false;'+js(T+'common/met_muro.js')+js(T+'common/met_pizarra.js')+js(T+'common/fis_muro.js')+js(T+'fai-aco/muro.js')+fs.readdirSync(T+'fai-aco/pared').filter(f=>/\.js$/.test(f)).map(f=>js(T+'fai-aco/pared/'+f)).join('\n')});
+await p.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))});
+const u=await p.evaluate(([F,W,H,K,EN])=>{const c=document.querySelector('#c');c.width=Math.round(W*K);c.height=Math.round(H*K);const x=c.getContext('2d');const t0=performance.now();(0,eval)(F)(x,K,!!EN);console.log(F,Math.round(performance.now()-t0)+' ms',c.width+'×'+c.height);return c.toDataURL('image/png')},[F,+W,+H,+K,EN]);fs.writeFileSync(OUT,Buffer.from(u.split(',')[1],'base64'));await b.close()})();

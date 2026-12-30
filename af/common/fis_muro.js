@@ -100,7 +100,7 @@ function pizarraG(par,dib,{w:w0,h:h0}=PZF){const G=new THREE.Group();par.add(G);
  O.S=sombraMu(G,[-X-.06,X+.11,yr-.12,Y+.04],[{s:1,z:e,d:(x,y)=>Math.abs(x)<X&&y<Y&&y>-Y?e:0},{s:1,z:zr,n:7,d:(x,y)=>Math.abs(x)<W/2+.020&&Math.abs(y-yr)<.0052?zr:0}],{c:.007});
  O.cen=()=>V3(0,-.004,e).applyMatrix4(G.matrixWorld);
  // de cerca, entera y en lo que dejan libre los recuadros, los botones y el panel
- O.cerca=()=>{const b=box.getBoundingClientRect(),q=G.scale.x,U=[...document.querySelectorAll('.ctls .ctl>*'),mcBox].filter(e=>e&&e.offsetParent).map(e=>e.getBoundingClientRect()).filter(r=>r.top>=b.top-2&&r.top<b.top+60);let l=10,r=10;const a=Math.max(10,...U.map(e=>e.bottom-b.top+10));
+ O.cerca=()=>{const b=box.getBoundingClientRect(),q=G.scale.x,U=[...document.querySelectorAll('.ctls .ctl>*'),mcBox].filter(e=>e&&e.offsetParent).map(e=>e.getBoundingClientRect()).filter(r=>r.top>=b.top-2&&r.top<b.top+60&&r.left<b.right-2);let l=10,r=10;const a=Math.max(10,...U.map(e=>e.bottom-b.top+10));
   for(const e of PINS.flatMap(p=>[...p.el.querySelectorAll('figure')]).filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()))if(e.left+e.right<2*b.left+b.width)l=Math.max(l,e.right-b.left+12);else r=Math.max(r,b.right-e.left+12);
   // m: metros de pizarra por cada punto de la pantalla
   const m=Math.max((W+.09)*q/(b.width-l-r),(H+.12)*q/(b.height-a-10)),c=O.cen();c.x-=(l-r)/2*m;c.y+=(a-10)/2*m;return [c,m*b.height/2/Math.tan(CAM.fov*Math.PI/360),0,.05]};return O}

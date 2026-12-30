@@ -1,0 +1,19 @@
+/* ================= una lámina de papel colgada de la pared, de la medida que se quiera ================= */
+// Como la de Coeficiente adiabático (met_lamina.js): papel entre dos listones de madera, colgado de un gancho por un cordel; al tocarla, se balancea. Usa met_muro.js. pin(x, k, en): lo impreso, en milímetros, a k puntos por mm. Origen: el gancho, en la pared
+function laminaP(par,pin,{w:w0,h:h0}){const G=new THREE.Group();par.add(G);const W=w0/1000,H=h0/1000,k=COARSE?3.4:5.2,B=new Body(G),O={g:G,B,a:0,v:0},zc=.0110,p=new THREE.Group();G.add(p);p.position.set(0,0,zc);const C=new Body(p,{mov:true}),lis=(c,r,o)=>mat(c,r,0,Object.assign({nocast:true,id:'lao'},o)),
+ en=()=>typeof LNG!=='undefined'&&LNG.en(),f=c=>{pin(c,k,en());c.setTransform(1,0,0,1,0,0)},t=canvasTex(Math.round(w0*k),Math.round(h0*k),f),pinta=()=>{f(t.image.getContext('2d'));t.needsUpdate=true;invalidate()};t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=ANI;FONTS.push(pinta);if(typeof LNG!=='undefined')LNG.cambio.push(pinta);
+ if(document.fonts&&document.fonts.load)document.fonts.load('20px KaTeX_Main','aáéíóú0').then(pinta).catch(()=>{});
+ const xc=W*.32,yc=-xc*.60,y0=yc-.0052,ym=y0-H/2;
+ {const g=new THREE.PlaneGeometry(W,H,26,36),a=g.attributes.position;for(let i=0;i<a.count;i++){const u=a.getX(i)/W,v=a.getY(i)/H;a.setZ(i,(.0012*Math.sin(u*5.1+v*2.3)+.0010*Math.sin(v*6.3+u*3.1))*(1-4*v*v))}g.computeVertexNormals();C.add(g,lis('#ffffff',.62,{map:t,dust:0,cloud:.10,id:'lap2'}),MX(0,ym,0))}
+ const ma=mat('#a97f4e',.46,0,{wood:{ax:'x',s:1.3,k:.9},nocast:true,id:'lam3'});for(const s of[-1,1]){const y=ym+s*(H/2-.0010);C.add(rbox(W+.0180,.0170,.0070,.0030,.020,2),ma,MX(0,y,.0040)).add(rbox(W+.0180,.0170,.0056,.0016,.020,1),ma,MX(0,y,-.0032));for(const q of[-.43,0,.43])tornC(C,mul(MX(q*W,y,.0074),AZ),.0026,'ran',M.nik,q*9+s)}
+ const co=lis('#b9ae93',.85);for(const s of[-1,1])C.add(cyl(.0008,0,.0070,.0002,8),M.nik,MX(s*xc,yc-.0010,.0002)).add(new THREE.TorusGeometry(.0030,.0008,8,18),M.nik,MX(s*xc,yc+.0080,.0002));
+ C.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-xc,yc+.0100,0],[-xc*.5,(yc+.0100)/2,-.0010],[-.0040,-.0022,-.0026],[0,0,-.0030],[.0040,-.0022,-.0026],[xc*.5,(yc+.0100)/2,-.0010],[xc,yc+.0100,0]].map(q=>V3(...q)),false,'centripetal'),70,.0010,8,false),co);
+ ganchoM(B,0,-.0022,zc-.0010);B.noda=C.noda=true;B.done();C.done();O.C=C;noCu(G);
+ const X=W/2+.0090,Yb=ym-H/2-.0085;O.caja=[-X,X,Yb,yc+.0090,.0220];O.S=sombraMu(G,[-X-.05,X+.08,Yb-.08,.030],[{z:zc,d:(x,y)=>Math.abs(x)<W/2&&y<yc&&y>Yb?zc:0},{s:1,z:zc+.0070,n:4,d:(x,y)=>Math.abs(x)<X&&(Math.abs(y-ym-H/2)<.0085||Math.abs(y-ym+H/2)<.0085)?zc+.0070:0}],{c:.0055});
+ O.toca=()=>{O.v+=O.v>0||!O.a?.34:-.34};
+ O.paso=dt=>{if(!O.a&&!O.v)return false;const s=Math.min(.02,dt/3);for(let j=0;j<3;j++){O.v+=(-30*O.a-1.7*O.v)*s;O.a+=O.v*s}if(Math.abs(O.a)<.0006&&Math.abs(O.v)<.005)O.a=O.v=0;p.rotation.z=O.a;O.S.q.rotation.z=O.a;return true};
+ O.cen=()=>V3(0,ym+.012,zc).applyMatrix4(G.matrixWorld);
+ // de cerca, entera y en lo que dejan libre los recuadros, los botones y el panel (como pizarraG, de fis_muro.js)
+ O.cerca=()=>{const b=box.getBoundingClientRect(),q=G.scale.x,U=[...document.querySelectorAll('.ctls .ctl>*'),mcBox].filter(e=>e&&e.offsetParent).map(e=>e.getBoundingClientRect()).filter(r=>r.top>=b.top-2&&r.top<b.top+60&&r.left<b.right-2);let l=10,r=10;const a=Math.max(10,...U.map(e=>e.bottom-b.top+10));
+  for(const e of PINS.flatMap(p=>[...p.el.querySelectorAll('figure')]).filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()))if(e.left+e.right<2*b.left+b.width)l=Math.max(l,e.right-b.left+12);else r=Math.max(r,b.right-e.left+12);
+  const m=Math.max((W+.05)*q/(b.width-l-r),(H+.07)*q/(b.height-a-10)),c=O.cen();c.x-=(l-r)/2*m;c.y+=(a-10)/2*m;return [c,m*b.height/2/Math.tan(CAM.fov*Math.PI/360),0,.05]};return O}

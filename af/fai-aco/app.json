@@ -21,6 +21,7 @@
   "fis_mano2_d.js",
   "fis_mano2.js", "fai_mav.js",
   "fai_sop.js",
+  "met_muro.js", "met_pizarra.js", "fis_muro.js",
   "ayt.js","tfe_ayu.js", "ayu_gen.js", "ayu_par.js"
  ],
  "aug": "Visualizar|fuerzas",

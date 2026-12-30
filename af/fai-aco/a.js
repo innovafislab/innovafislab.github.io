@@ -44,3 +44,5 @@ const CDU=.0155,CDN=.0300,CTA=cinta(SC,{L:YS}),RGG=CTA.g,RRE=[[-.182,.150,.55],[
 //@@FILE mano.js
 const MANS=[mano(SC,MANO_ACO,true).ejes(V3(0,1,0),V3(-.64,0,.768)),mano(SC,MANO_ACO).ejes(V3(0,1,0),V3(.64,0,.768))];aparta([MANS[0],true],[MANS[1]]);
 movil(...MANS.map(m=>m.g),RGG,CRG,...CRO.t.map(q=>q.g),...HA.map(o=>o.g),...HB.map(o=>o.g),...HV.map(o=>o.g),...NU.map(o=>o.g),...ORO.map(o=>o.g),POR.g,...PES.map(o=>o.g));
+//@@FILE muro.js
+const PIZA=pizarraG(muroG(),dibHuygens,PZH);
