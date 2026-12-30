@@ -298,7 +298,7 @@ LNG.mas({"Depósito": "Tank", "Mando del grifo": "Tap handle", "Cronómetro": "S
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa con fregadero y luz ================= */
-const TX=-.150,SX0=-.030,SX1=.380,SZ=.150,SD=.165; // eje del depósito; hueco del fregadero (x, z) y su profundidad
+const TX=-.150,SX0=-.036,SX1=.386,SZ=.150,SD=.165; // eje del depósito; hueco del fregadero (x, z) y su profundidad
 const SCN={tbl:{x0:-1.05,x1:1.15,z0:-.85,z1:.285},tres:1180,mesa:{alb:[.170,.242,.330],col:'#7489a0'},fov:40,peli:{ex:1.02},hole:[SX0,SX1,-SZ,SZ],ty:.14,piv:[TX+.03,0,.03,.46]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
@@ -2495,18 +2495,18 @@ const mate=(o={})=>{const K=1.02/PELI.ex,f=v=>v.toFixed(4),C=new THREE.Color(.10
 };
 salaH({az:-110});mate();
 /* ================= el depósito ================= */
-// Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo; RD, su radio interior
-const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.112,RD=.004;
+// Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo, que asoma por encima del fregadero: las últimas gotas caen a plomo de ella y tienen que caer dentro; LTB, largo del tubo; RD, su radio interior
+const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.130,LTB=XS-TX-.059,RD=.004;
 const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,.0220],[.0795,.0245],[.0700,.0245],[.0700,.0400],[.0648,.0400],[.0594,.0400],[.0350,.0400],[0,.0400]],.0010,80),M.wht,MX(TX,0,0));DEP.done();
 // tubo de salida, de latón torneado, con una brida de goma negra pegada a la pared: su cara de dentro sigue la curva del depósito
 const LAT=mat('#cfb069',.21,.92,{cloud:.2,scr:.35,id:'lat',frag:'{float a=texture2D(tN,vec2(vOP.x*61.,.37)).a,b=texture2D(tN,vec2(vOP.x*9.,.71)).g;roughnessFactor*=.72+.60*a;diffuseColor.rgb*=.93+.10*a+.06*b;}'});
-const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,-.0520],[.0112,-.0520],[.0112,-.0425],[.0100,-.0405],[.0074,-.0402],[.0061,-.0408]],.0007,56,{cl:true}).applyMatrix4(m),p=br.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<XS-.0470)p.setX(i,TX+Math.sqrt(RO*RO-p.getZ(i)**2)+.00005);
- TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
+const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,.0010-LTB],[.0112,.0010-LTB],[.0112,.0105-LTB],[.0100,.0125-LTB],[.0074,.0128-LTB],[.0061,.0122-LTB]],.0007,56,{cl:true}).applyMatrix4(m),p=br.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<XS-LTB+.0060)p.setX(i,TX+Math.sqrt(RO*RO-p.getZ(i)**2)+.00005);
+ TUB.add(lathe([[.0060,-LTB],[.0060,0],[RD,0],[RD,-LTB]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
 glassCyl(new THREE.Group().translateX(TX),RI,RO,YF+.0001,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:9.5,un:3.6});
 const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
-const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI,YO,0],[1,0,0],.0115,.0110,.0061,'#1d2022'],[[TX+.059,YO,0],[1,0,0],.0530,.0060,0,'#b98d2f'],[[XS+.0010,YO,0],[1,0,0],.0166,.0082,0,'#cf3a33']]]),apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
+const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI,YO,0],[1,0,0],.0115,.0110,.0061,'#1d2022'],[[TX+.059,YO,0],[1,0,0],LTB,.0060,0,'#b98d2f'],[[XS+.0010,YO,0],[1,0,0],.0166,.0082,0,'#cf3a33']]]),apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);LG.add(ESC);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);
 /* ================= fregadero ================= */
 const FRG=fregadero(SX0,SX1,-SZ,SZ,SD,.354,-.283,.0065),POOL=FRG.P,YP0=FRG.y;
@@ -2960,7 +2960,8 @@ const CR=cronoP(STW,{pos:V3(-.205,.015,.150),run:()=>S.st===1,marcha:()=>crono()
 // coloca el agua, los chorros, el tapón y el mando según el estado
 function wSync(dt=0){const t=D.t%1000,as=D.as,y=as?D.y:S.y,gr=as?D.ga:D.gr;LQU.uHl.value=YO+y;CAU.upd(YO+y);LQU.uRp.value.set(.0011*gr,t*26,0,0);CHR.set(CR.txt);
  const e=ease(as?D.ta:D.tp);TAP.position.lerpVectors(TP0,TP1,e);TAP.position.y+=.06*Math.sin(Math.PI*e);TAP.rotation.set(0,(1-e)*2.4,(1-e)*.054);if(LQM.uniforms.uQa)LQM.uniforms.uQa.value[2].w=e<1?0:.0082;GR.M.rotation.y=-gr*2.6;
- {const v=vO(Math.max(y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
+ // si el agua ya no llena el tubo, el chorro sale pegado a su fondo; y las gotas, al final, cuelgan del labio de abajo
+ {if(JO.jet||JO.q<=0)JO.p.set(XS-.001,YO-RD+Math.min(RD-.0002,JO.jet?JO.J.u.uR.value:RD),0);else JO.p.set(XS+.0004,YO-.0056,0);const v=vO(Math.max(y,RD));JO.set(D.q,[v,0,0],YO-YP0,dt,t);const a=POOL.u.uIm.value;if(JO.jet)a.set(JO.x,0,Math.min(1,.25+JO.q/60));else{a.x=XS;a.z=JO.q>0?.24*Math.max(0,1-JO.A.f*2.2):a.z*Math.exp(-dt*5)}}POOL.u.uTt.value=t;
  JI.visible=gr>.05;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YO+y)),v0=.55;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v0,0);u.uLt.value=(-v0+Math.sqrt(v0*v0+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*gr}
  if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
