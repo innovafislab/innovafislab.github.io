@@ -7,5 +7,5 @@ DIBG('.ond',(s,P)=>{const E=DE(P),X=148,W=186,ba=P.l('ba'),pu=[...E.pu.children]
   // lo que se ha dibujado ya
   const u=X+W*(k===1?DCL(q/3,.01,1):1);E.ej.setAttribute('d',a?'M82 134H334':'M148 112H334');if(a)E.su.setAttribute('d',DCU(x=>134-13*Math.sin(2*Math.PI*(1.65*h-(X+W-x)/54)),82,X+W,120));else{E.su.setAttribute('d',DCU(x=>112-14*(w1(x)+w2(x)),X,u,240));if(k===1){E.o1.setAttribute('d',DCU(x=>48-15*w1(x),X,u,240));E.o2.setAttribute('d',DCU(x=>48-15*w2(x),X,u,240))}}
   if(k===2&&q<.1){E.o1.setAttribute('d',DCU(x=>48-15*w1(x),X,X+W,240));E.o2.setAttribute('d',DCU(x=>48-15*w2(x),X,X+W,240))}
-  const v=k===1?DTR(q,3,3.4):k===2?1-DTR(q,2.7,3.1):0;DV(E.ve,v);DA(E.vb,{x:X+W*(k===2?DMZ(.5,.75,DSU((q-.3)/.8)):.5)-10});DV(E.bt,k===2?DTR(q,3,3.4):0)}}});
+  const v=k===1?DTR(q,3,3.4):k===2?1-DTR(q,2.7,3.1):0;DV(E.ve,v);{const c=X+W*(k===2?DMZ(.5,.75,DSU((q-.3)/.8)):.5),o=k===2&&q>.7;DA(E.vb,{x:c-10});DX(E.v1,c,0);DX(E.v2,c,0);DV(E.v1,o?0:v);DV(E.v2,o?v:0)}DV(E.bt,k===2?DTR(q,3,3.4):0)}}});
 }

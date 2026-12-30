@@ -6,5 +6,5 @@ DIBG('.ste',(s,P)=>{const E=DE(P),X=108,Y=76,R=48,XG=214,YG=78,V=21,T0=2,per=a=>
  const r=g*Math.PI/180;E.di.setAttribute('transform',`translate(${DF(X-a*Math.cos(r))} ${DF(Y-a*Math.sin(r))}) rotate(${DF(g)})`);{let d='';const N=70,n=2.75;for(let i=0;i<=N;i++){const u=i/N,h=-(1-u)*(n*2*Math.PI-r),z=5+17*u;d+=(i?'L':'M')+DF(X+z*Math.cos(h))+' '+DF(Y+z*Math.sin(h))}E.mu.setAttribute('d',d)}
  DV(E.ca,k===1?DTR(a,20,30):k===2?1-DTR(q,.6,.9):0);
  const w=Math.max(0,t)*V,cu=(T,w)=>DCU(x=>YG-34*Math.cos(2*Math.PI*(x-XG)/V/T),XG,XG+Math.min(110,w),90);E.cu.setAttribute('d',t>0?cu(T,w):'');E.cv.setAttribute('d',k===2?cu(T0,110):'');DA(E.pu,{cx:XG+Math.min(w,110),cy:YG-34*(t>0?G(Math.min(t,110/V)):0),r:t>0&&w<110?3.6:0});
- DCO(E.ct,XG,YG+50,XG+V*T,YG+50);DX(E.tt,XG+V*T/2,YG+50);DV(E.gt,k===1?0:DTR(t,T,T+.4))}}});
+ DCO(E.ct,XG,YG+50,XG+V*T,YG+50);DX(E.tt,XG+V*T/2,YG+50);DV(E.gt,k===1?0:DTR(t,T,T+.4));DV(E.lv,k===2?DTR(q,.6,1):0)}}});
 }

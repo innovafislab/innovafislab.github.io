@@ -2,7 +2,8 @@
 from mov import *
 CAR='fis-arq'
 import math as _m
-def esfera(en,k,P_='P',F_='F'):
+# cP y cE, los colores del peso y del empuje, los de «Visualizar fuerzas» en cada bloque
+def esfera(en,k,P_='P',F_='F',cP=RO,cE=NA):
     t=lambda a,b:b if en else a;X=70;o=TE(X-40,X+40,8)+PA('hl','M%s 8V8'%X,None,1.4)
     # el dinamómetro, con la esfera, que baja; el vaso
     o+=GC('di',L(0,0,0,11)+R(-7,11,14,56,None,1.6,'none',3)+''.join(L(7,17+i*7.4,2,17+i*7.4,GR,1) for i in range(7))+PA('mu','',GR,1.2)+PA('ag','',RO,3)+PA('hi','',None,1.3)+GC('es',Bc(0,0,12,MT)+C(0,0,12,GR,1.6)),TR(X,8))
@@ -13,7 +14,7 @@ def esfera(en,k,P_='P',F_='F'):
     cx,cy,r=258,92,65;o+='<defs><clipPath id="arl"><circle cx="%s" cy="%s" r="%s"/></clipPath></defs>'%(cx,cy,r)+'<g clip-path="url(#arl)">'+'<rect class="agl" x="%s" y="%s" width="%s" height="%s" fill="%s" opacity=".24"/>'%(cx-r,cy-r,2*r,2*r,AZ)+'</g>'+C(cx,cy,r,GR,1.5)+Bc(cx,cy,22,MT)+C(cx,cy,22,GR,1.8)
     for i in range(12):
         a=2*_m.pi*i/12;h=8+7*(1+_m.sin(a));x,y=cx+24.5*_m.cos(a),cy+24.5*_m.sin(a);o+=FL('pr',x+h*_m.cos(a),y+h*_m.sin(a),x,y,AZ,1.9,6)
-    o+=GC('lr',T(cx,cy-48,t('presión','pressure'),AZ,12),NV)+FL('pe',cx,cy,cx,cy+44,RO,2.6,9)+GC('tp',T(cx+9,cy+42,'_%s_'%P_,RO,15,'start'))+FL('em',cx,cy,cx,cy-24,NA,2.6,9)+GC('te',TH(cx+8,cy-11,'_E_',NA,15,'start'))+FL('fd',cx,cy-25,cx,cy-45,NJ,2.6,9)+GC('td',T(cx+8,cy-32,'_%s_'%F_,NJ,15,'start'))
+    o+=GC('lr',T(cx,cy-48,t('presión','pressure'),AZ,12),NV)+FL('pe',cx,cy,cx,cy+44,cP,2.6,9)+GC('tp',T(cx+9,cy+42,'_%s_'%P_,cP,15,'start'))+FL('em',cx,cy,cx,cy-24,cE,2.6,9)+GC('te',TH(cx-8,cy-8,'_E_',cE,15,'end'))+FL('fd',cx,cy-25,cx,cy-45,NJ,2.6,9)+GC('td',T(cx+8,cy-32,'_%s_'%F_,NJ,15,'start'))
     o+=T(cx,cy+r+17,t('la esfera, de cerca','the sphere, close up'),None,12.5)
     s=svg(344,190,o,t('Una esfera cuelga de un dinamómetro, que marca su peso. Al bajarla dentro del agua, el agua la aprieta más por debajo que por arriba, la empuja hacia arriba, y el dinamómetro marca menos.','A sphere hangs from a dynamometer, which reads its weight. On lowering it into the water, the water presses it harder from below than from above, pushes it upwards, and the dynamometer reads less.'))
     return FIG(s,k,[t('Fuera del agua, el dinamómetro marca el peso de la esfera, %s.','Out of the water, the dynamometer reads the weight of the sphere, %s.')%it(P_),

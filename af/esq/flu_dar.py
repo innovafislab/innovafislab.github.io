@@ -10,15 +10,15 @@ def d(en):
     for x in xs:q.append((x-4,ya));o+=P(q+[(x-4,12)],None,1.5);q=[(x+4,12),(x+4,ya)]
     o+=P(q+[(318,ya)],None,1.5)+P([(49,ya),(49,8)],None,1.7)+P([(14,8),(14,yb),(318,yb)],None,1.7)+GC('fu',''.join(Bc(0,0,2.4,AZ) for i in range(9)))
     # la altura que se pierde y la distancia
-    o+=PA('l1','M%s 36H316'%(xs[0]+5),NA,1,'4 3')+PA('l2','M%s 78H316'%(xs[-1]+5),NA,1,'4 3')+CO('hf',312,36,312,78)+GC('th',T(0,5,'_h_~{f}',NA,14,'start'),TR(320,57))
-    o+=K(xs[0],113,xs[-1],113,'',NA)+T(xs[-1]+9,118,'_L_',NA,14,'start')
+    o+=PA('l1','M%s 36H316'%(xs[0]+5),GR,1.1,'4 3')+PA('l2','M%s 78H316'%(xs[-1]+5),GR,1.1,'4 3')+CO('hf',312,36,312,78,'currentColor')+GC('th',T(0,5,'_h_~{f}',None,14,'start'),TR(320,57))
+    o+=K(xs[0],113,xs[-1],113,'',None)+T(xs[-1]+9,118,'_L_',None,14,'start')+T(xs[0],3,t('primer tubo','first tube'),None,12)+T(xs[-1],3,t('último tubo','last tube'),None,12)+T(32,119,t('depósito','tank'),None,12)
     # la tubería por dentro
     X,W,Y,A=56,238,130,42;o+='<defs><clipPath id="dar"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath></defs>'%(X,Y,W,A)+B(X,Y,W,A,AZ,0,.2)+'<g clip-path="url(#dar)">'+''.join(PA('ca',CV(lambda x:Y+A*(i+.5)/5,X-20,X+W+20,2),AZ,1.2,None,'opacity=".6"') for i in range(5))+GC('re',''.join(PA('rm','',AZ,1.5) for i in range(7)),'opacity=".75"')+GC('pa',''.join(Bc(0,0,2.6,AZ) for i in range(25)))+'</g>'+L(X,Y,X+W,Y,None,2.4)+L(X,Y+A,X+W,Y+A,None,2.4)
     o+=T(X+W/2,Y+A+17,t('la tubería, por dentro','inside the pipe'),None,12.5)
-    s=svg(344,194,o,t('El agua de un depósito recorre una tubería horizontal con seis tubos verticales. El nivel es más bajo en cada tubo; entre el primero y el último, a una distancia L, se pierde una altura hf. Debajo, la tubería por dentro: despacio, el agua avanza en capas; deprisa, en remolinos.','The water of a tank flows along a horizontal pipe with six vertical tubes. The level is lower in each tube; between the first and the last, a distance L apart, a height hf is lost. Below, the inside of the pipe: slowly, the water moves in layers; fast, in eddies.'))
+    s=svg(344,206,G(o,0,10),t('El agua de un depósito recorre una tubería horizontal con seis tubos verticales. El nivel es más bajo en cada tubo; entre el primero y el último, a una distancia L, se pierde una altura hf. Debajo, la tubería por dentro: despacio, el agua avanza en capas; deprisa, en remolinos.','The water of a tank flows along a horizontal pipe with six vertical tubes. The level is lower in each tube; between the first and the last, a distance L apart, a height hf is lost. Below, the inside of the pipe: slowly, the water moves in layers; fast, in eddies.'))
     h=it('h','f')
-    return FIG(s,'dar',[t('El agua roza con la tubería y pierde energía. Por eso sube cada vez menos en los tubos.','The water rubs against the pipe and loses energy. That is why it rises less and less in the tubes.'),
-      t('Si va despacio, avanza en capas que no se mezclan. Es el régimen laminar, y %s es pequeña.','If it goes slowly, it moves in layers that do not mix. This is laminar flow, and %s is small.')%h,
+    return FIG(s,'dar',[t('El agua roza con la tubería y pierde energía. Del primer tubo al último, su nivel baja una altura %s.','The water rubs against the pipe and loses energy. From the first tube to the last, its level drops by a height %s.')%h,
+      t('Si el agua va despacio, avanza en capas que no se mezclan. Es el régimen laminar, y %s es pequeña.','If the water goes slowly, it moves in layers that do not mix. This is laminar flow, and %s is small.')%h,
       t('Si va deprisa, las capas se mezclan en remolinos. Es el régimen turbulento, y %s crece mucho.','If it goes fast, the layers mix in eddies. This is turbulent flow, and %s grows a lot.')%h],2)
 DIB={'':d}
 EXP=[('','',['El agua de un depósito recorre una tubería horizontal y roza con sus paredes. El rozamiento gasta parte de su energía, y la presión disminuye a lo largo de la tubería.',

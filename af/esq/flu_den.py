@@ -13,9 +13,9 @@ def d(en):
     # el calor que entra en el líquido
     o+=GC('ca',''.join(PA('on','M%s 183c-4 -4.300 4 -8.700 0 -13'%x,RO,1.8) for x in (34,50,66)))+GC('ct',T(88,180,t('calor','heat'),RO,12.5,'start'))
     # brazo, con el contrapeso y las dos pesas, y donde estaban en frío; cruz y pie
-    w1=lambda:L(0,0,0,8,None,1.5)+B(-8,8,16,15,NA,2,.9);w2=lambda:L(0,0,0,7,None,1.5)+B(-4.5,7,9,9,NA,1.5,.9)
+    w1=lambda:L(0,0,0,8,None,1.5)+B(-8,8,16,15,NJ,2);w2=lambda:L(0,0,0,7,None,1.5)+B(-4.5,7,9,9,NJ,1.5)
     o+=GC('br',GC('w0',GC('',w1(),TR(-88,0))+GC('',w2(),TR(-50,0)),'opacity=".22" '+NV)+L(-114,0,46,0,None,2.4)+B(33,-8,16,16,GR,2,.8)+GC('w1',w1(),TR(-63,0))+GC('w2',w2(),TR(-30,0)),TR(X,yb))
-    o+=P([(X,yb+2),(X-6,yb+14),(X+6,yb+14)],None,1.6,'none',True)+L(X,yb+14,X,164,None,2.4)+L(X-20,165,X+20,165,None,2.4)+T(100,yb-14,t('pesas','weights'),NA,12.5)
+    o+=P([(X,yb+2),(X-6,yb+14),(X+6,yb+14)],None,1.6,'none',True)+L(X,yb+14,X,164,None,2.4)+L(X-20,165,X+20,165,None,2.4)+T(100,yb-14,t('pesas','weights'),NJ,12.5)+T(X+11,yb+18,t('eje','axis'),None,12.5,'start')+T(204,yb-17,t('contrapeso','counterweight'),None,12)
     # una misma masa del líquido, de cerca, con el sitio que ocupaba en frío
     o+=T(284,16,t('la misma masa','the same mass'),None,12.5)+T(284,31,t('de líquido','of liquid'),None,12.5)+'<rect class="bx" x="254" y="50" width="60" height="60" rx="3" fill="%s" fill-opacity=".10" stroke="currentColor" stroke-width="1.6"/>'%RO+PA('bf','M254 60H304V110',AZ,1.3,'4 3')+GC('mo',''.join(Bc(0,0,3.4,AZ) for i in range(16)))
     # la densidad, con la de frío marcada
@@ -24,7 +24,7 @@ def d(en):
     r=it('ρ')
     return FIG(s,'den',[t('Cuanto más denso es el líquido, con más fuerza empuja el flotador hacia arriba.','The denser the liquid, the harder it pushes the float upwards.'),
       t('Al calentar el líquido, la misma masa ocupa más volumen, y su densidad, %s, disminuye.','When the liquid is heated, the same mass takes up more volume, and its density, %s, decreases.')%r,
-      t('El líquido, menos denso, empuja el flotador con menos fuerza, y el flotador baja.','The liquid, now less dense, pushes the float with less force, and the float goes down.'),
+      t('El líquido, ahora menos denso, empuja el flotador con menos fuerza, y el flotador baja.','The liquid, now less dense, pushes the float with less force, and the float goes down.'),
       t('Para equilibrar la balanza, las pesas se acercan al eje. De su posición se obtiene %s.','To level the balance, the weights move towards the axis. Their position gives %s.')%r],3)
 DIB={'':d}
 EXP=[('','',['Al calentar un líquido, la misma masa ocupa más volumen, y su densidad, <i>ρ</i>, disminuye. El coeficiente de dilatación, <i>α</i>, es la fracción en que aumenta el volumen por cada grado.',

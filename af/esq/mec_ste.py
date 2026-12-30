@@ -5,14 +5,14 @@ def d(en):
     t=lambda a,b:b if en else a;o='';X,Y,Rd=108,76,48;a=30
     # el eje no se mueve; el disco, con sus agujeros, gira a su alrededor. Debajo, el muelle
     o+=GC('di',C(0,0,Rd,None,2.1,'rgba(85,131,196,.13)')+''.join(C(k*15,0,3.6,None,1.3) for k in (-2,-1,1,2))+Bc(0,0,3,'currentColor')+C(0,0,3.6,None,1.3),TR(X-a,Y))
-    o+=PA('mu','',AZ,1.7)+L(X+22,Y,X+60,Y+30,AZ,1.7)+Bc(X+60,Y+30,2.6,AZ)+C(X,Y,4.6,NA,2.4)+Bc(X,Y,1.9,NA)
-    o+=T(X+19,Y-21,t('eje','axis'),NA,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),AZ,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),AZ,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14)+GC('ta',T(0,0,'_a_',NA,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5,'end'),TR(X-a+9,Y+21)))
-    o+=T(X-14,Y+86,t('desde arriba','from above'),None,12.5)
+    o+=PA('mu','',None,1.6)+L(X+22,Y,X+60,Y+30,None,1.6)+Bc(X+60,Y+30,2.6,'currentColor')+C(X,Y,4.8,NJ,2.6)+Bc(X,Y,2,NJ)
+    o+=L(X+5,Y-5,X+36,Y-38,GR,1)+T(X+39,Y-40,t('eje de','axis of'),NJ,12.5,'start')+T(X+39,Y-25,t('giro','rotation'),NJ,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),None,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),None,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14,'currentColor')+GC('ta',T(0,0,'_a_',None,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5,'end'),TR(X-a+9,Y+21)))
+    o+=T(X-14,Y+86,t('el disco, desde arriba','the disc, from above'),None,12.5)
     # el ángulo frente al tiempo
-    x,y=214,78;W=114;o+=F(x,y,x+W+10,y,None,1.5,7)+L(x,y-44,x,y+44,None,1.5)+T(x+W+6,y+17,'_t_',None,13)+T(x+8,y-38,t('ángulo','angle'),None,12.5,'start')+PA('cv','',GR,1.6,'4 3')+PA('cu','',AZ,2.2)+'<circle class="pu" r="0" fill="%s"/>'%AZ+GC('gt',CO('ct',x,y+52,x+50,y+52)+GC('tt',T(0,17,'_T_',NA,14),TR(x+30,y+52)))
+    x,y=214,78;W=114;o+=F(x,y,x+W+10,y,None,1.5,7)+L(x,y-60,x,y+44,None,1.5)+T(x+W+6,y+17,'_t_',None,13)+T(x+7,y-54,t('ángulo del disco','angle of the disc'),AZ,12.5,'start')+GC('lv',T(x+7,y-40,t('con el eje en el centro','with the axis at the centre'),GR,11.5,'start'),NV)+PA('cv','',GR,1.6,'4 3')+PA('cu','',AZ,2.2)+'<circle class="pu" r="0" fill="%s"/>'%AZ+GC('gt',CO('ct',x,y+52,x+50,y+52,'currentColor')+GC('tt',T(0,17,'_T_',None,14),TR(x+30,y+52)))
     s=svg(344,166,o,t('Un disco con agujeros a distintas distancias de su centro, visto desde arriba, que oscila con un muelle espiral alrededor de un eje que pasa por uno de ellos, a una distancia a del centro. A la derecha, su ángulo a lo largo del tiempo: el periodo T es mayor que con el eje en el centro.','A disc with holes at different distances from its centre, seen from above, oscillating with a spiral spring about an axis through one of them, at a distance a from the centre. On the right, its angle over time: the period T is longer than with the axis at the centre.'))
-    return FIG(s,'ste',[t('Al girar el disco, el muelle espiral tira de él hacia el equilibrio, y el disco oscila.','When the disc is turned, the spiral spring pulls it back to equilibrium, and the disc oscillates.'),
-      t('El eje puede pasar también por un agujero, a una distancia %s del centro.','The axis can also pass through a hole, at a distance %s from the centre.')%it('a'),
+    return FIG(s,'ste',[t('Al girar el disco y soltarlo, el muelle espiral lo devuelve hacia el equilibrio, y el disco oscila.','When the disc is turned and released, the spiral spring brings it back to equilibrium, and it oscillates.'),
+      t('El eje de giro puede pasar también por un agujero del disco, a una distancia %s de su centro.','The axis of rotation can also pass through a hole of the disc, at a distance %s from its centre.')%it('a'),
       t('Así queda más masa lejos del eje. El momento de inercia es mayor, y el periodo, %s, también.','More mass is then far from the axis. The moment of inertia is greater, and so is the period, %s.')%it('T')],2)
 DIB={'':d}
 EXP=[('','',['Un disco horizontal gira sobre un eje vertical, unido a un muelle espiral. Al girar el disco un ángulo, el muelle tira de él hacia el equilibrio con un momento de fuerza proporcional al ángulo, de constante <i>D</i>. Por eso, al soltarlo, el disco oscila con un periodo <i>T</i>.',
