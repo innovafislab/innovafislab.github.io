@@ -130,7 +130,7 @@ const osciDG=(()=>{const X=v=>v/1000;
   // la pantalla
   O.D=new Disp(COARSE?1200:1600,COARSE?720:960,trazo);O.P=dispMesh(g,lc[2],lc[3],dispMat(O.D.t),mul(ODF,MX(lc[0],lc[1],-.0046)));O.P.userData.noFit=true;
   // las ruedas, sin tope: O.k[k].g.rotation.z
-  for(const [k,x,y] of OD.K){const p=new THREE.Group(),h=new THREE.Group();p.applyMatrix4(odX(x,y,OD.zp));g.add(p);p.add(h);const b=new Body(h);b.add(RU.g,mk);for(const a of RU.a)b.add(a,ma);b.done();O.k[k]={g:h,B:b,h:ODR}}
+  for(const [k,x,y] of OD.K){const p=new THREE.Group(),h=new THREE.Group();p.applyMatrix4(odX(x,y,OD.zp));g.add(p);p.add(h);const b=new Body(h);b.add(RU.g,mk);for(const a of RU.a)b.add(a,ma);b.done();O.k[k]=cuGira({g:h,B:b,h:ODR},5)}
   // luces: la tecla de marcha, verde midiendo y roja parado; las de los canales, encendidas si se ve el canal
   O.luces=(on,run,c1,c2)=>{const k=[on,run,c1,c2].join();if(k===O._lu)return;O._lu=k;LR.pon(!on?'#8d8a80':run?'#58d018':'#c8261a',!on?[0,0,0]:run?[.13,.42,.02]:[.50,.03,.02]);LA.pon('#d2b42e',on&&c1?[.10,.076,.006]:[0,0,0]);LB.pon('#3a88a8',on&&c2?[.006,.056,.080]:[0,0,0])};
   O.pon=on=>O.t.on.hun(on?1:0);O.pon(1);O.luces(1,1,1,1);O.sk=i=>odX(OD.ch[i][0],OD.ch[i][1],-.0062);return O}})();

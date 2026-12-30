@@ -60,7 +60,7 @@ function osciIN(par,id='oc'){const g=new THREE.Group();par.add(g);const B=new Bo
  B.add(rbox(SW+.012,SH+.012,.0040,.0010,.030),M.blk2,MX(SX,SY,-.0090)).add(rbox(X1-X0+.004,Y1-Y0+.004,.0060,.0010,.014),mp,MX((X0+X1)/2,(Y0+Y1)/2,Z-.0030));
  /* mandos, cada uno en su grupo. O.m: las perillas (se giran con g.rotation.z); O.t: las teclas (hun(i): apretada o no); O.c: los cursores (pon(i): posición, de arriba abajo) */
  O.m={};O.t={};O.c={};const gru=m=>{const o=new THREE.Group(),h=new THREE.Group();o.applyMatrix4(mul(OCM,m));g.add(o);o.add(h);return [h,new Body(h)]},
-  peri=(k,u,v,z=Z)=>{const [h,b]=gru(Q(u,v,z));b.add(OCG.p,mk,AZ).add(OCG.a,mw,AZ).add(OCG.r,mw).done();O.m[k]={g:h,B:b,h:.0131}},
+  peri=(k,u,v,z=Z)=>{const [h,b]=gru(Q(u,v,z));b.add(OCG.p,mk,AZ).add(OCG.a,mw,AZ).add(OCG.r,mw).done();O.m[k]=cuGira({g:h,B:b,h:.0131},5)},
   tecla=(k,u,v)=>{const [h,b]=gru(Q(u,v));b.add(rbox(.0060,.0043,.0046,.0008,.006),mk,MX(0,0,.0020)).done();O.t[k]={g:h,B:b,hun(i){h.position.z=i?-.0019:0}}},
   cursor=(k,u,v,paso,n)=>{const [h,b]=gru(Q(u,v,Z+.0004));b.add(OCG.c,mk).done();O.c[k]={g:h,B:b,n,paso:paso/1000,pon(i){h.position.y=-i*paso/1000}}};
  peri('ph',136.8,30);peri('bv',167.6,30);peri('nv',229.2,32);peri('p1',171.6,69);peri('p2',228.6,69);peri('in',2.8,110,.0008);peri('fo',32.6,110,.0008);
@@ -70,9 +70,9 @@ function osciIN(par,id='oc'){const g=new THREE.Group();par.add(g);const B=new Bo
  // conectores, y borne de masa
  for(const [x,y] of OCB)bncAt(B,MX(x,y,Z));{const m=Q(214.6,107.6);B.add(cyl(.0062,0,.0030,.0006,6),M.nik,mul(m,AZ)).add(cyl(.0034,.0028,.0062,.0003,18),M.nik,mul(m,AZ)).add(lathe([[0,.0060],[.0050,.0060],[.0053,.0070],[.0053,.0170],[.0046,.0182],[0,.0182]],.0006,48,{mod:KN(16,.05),r0:.0050}),M.nik,mul(m,AZ)).add(cyl(.0020,.0180,.0184,.0001,16),M.blk2,mul(m,AZ))}
  // el mando del tiempo: veinte escalones y, un poco más allá, la posición X-Y
- {const [h,b]=gru(MX(...OCT,Z));b.add(OCG.t,mk,AZ).add(OCG.tr[0],mr).add(OCG.tr[1],mw).done();O.m.t={g:h,B:b,h:.0146}}
+ {const [h,b]=gru(MX(...OCT,Z));b.add(OCG.t,mk,AZ).add(OCG.tr[0],mr).add(OCG.tr[1],mw).done();O.m.t=cuGira({g:h,B:b,h:.0146},5)}
  // dentro de cada mando de los voltios, el fino, gris: en su tope de la derecha, calibrado
- OCV.forEach(([x,y],i)=>{const [h,b]=gru(MX(x,y,Z));b.add(OCG.f,mv,AZ).add(ring(.0028,.0035,.0246,.0249,.0001,28),mw,AZ).add(OCG.fr,mw).done();O.m['v'+(i+1)]={g:h,B:b,h:.0247}});
+ OCV.forEach(([x,y],i)=>{const [h,b]=gru(MX(x,y,Z));b.add(OCG.f,mv,AZ).add(ring(.0028,.0035,.0246,.0249,.0001,28),mw,AZ).add(OCG.fr,mw).done();O.m['v'+(i+1)]=cuGira({g:h,B:b,h:.0247},5)});
  /* placa de los mandos */
  rotulo(B,X1-X0-.001,Y1-Y0-.001,11,(x,w,h)=>{const X=u=>u-U0-.5,Y=v=>v-V0-.5,tx='#3c3e46',ba='#8d8b99',T=(t,u,v,z=2.9,al='center',q=600,c=tx)=>{x.fillStyle=c;cuT(x,t,X(u),Y(v),z,al,q)},ln=(p,gr=.45,c=tx)=>{x.strokeStyle=c;x.lineWidth=gr;x.beginPath();p.forEach(([u,v],i)=>i?x.lineTo(X(u),Y(v)):x.moveTo(X(u),Y(v)));x.stroke()},arc=(u,v,r,a,b,gr=.5)=>{x.strokeStyle=tx;x.lineWidth=gr;x.beginPath();x.arc(X(u),Y(v),r,(a-90)*DEG,(b-90)*DEG);x.stroke()},po=(u,v,r,a)=>[u+r*Math.sin(a*DEG),v-r*Math.cos(a*DEG)],cj=(u,v,a,b,r=.6)=>{x.beginPath();x.roundRect?x.roundRect(X(u)-a/2,Y(v)-b/2,a,b,r):x.rect(X(u)-a/2,Y(v)-b/2,a,b)},
    azu=(t,u,v,z)=>{x.font='700 '+z+'px '+FONT;const l=x.measureText(t).width+2;x.fillStyle='#1c78cf';cj(u,v,l,z*1.18,.6);x.fill();T(t,u,v+z*.36,z,'center',700,'#fff')},flecha=(u,v,a,k=1.5)=>{x.save();x.translate(X(u),Y(v));x.rotate(a*DEG);x.beginPath();x.moveTo(0,-k);x.lineTo(k*.86,k*.7);x.lineTo(-k*.86,k*.7);x.closePath();x.fillStyle=tx;x.fill();x.restore()},masa=(u,v,l=5)=>{ln([[u+l,v-3],[u,v-3],[u,v]]);for(const [a,d] of[[2,0],[1.25,.9],[.5,1.8]])ln([[u-a,v+d],[u+a,v+d]])};
@@ -121,6 +121,6 @@ function osciIN(par,id='oc'){const g=new THREE.Group();par.add(g);const B=new Bo
  const E=new THREE.Group();E.applyMatrix4(ocX(SX,SY,-.0061));g.add(E);O.E=E;{const k=136,cw=Math.round(SW*100*k),ch=Math.round(SH*100*k);O.P=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),dispMat((()=>{const t=canvasTex(cw,ch,(x,w,h)=>ocReti(x,w,h,v=>w/2+(v-5)*k,v=>h/2-(v-4)*k,k));t.encoding=THREE.sRGBEncoding;t.minFilter=THREE.LinearMipMapLinearFilter;t.anisotropy=ANI;return t})()))}O.P.userData.noFit=true;E.add(O.P);const tz=new THREE.Group();tz.position.z=.0003;E.add(tz);O.tz=ocTraza(tz);
  vidMesh(E,new THREE.PlaneGeometry(SW,SH,6,5).translate(0,0,.0016),cuVid({col:'#d8eef2',a:.0,e:.10,p:3,k:1.15}),112).userData.noFis=true;
  /* mando de los voltios de cada canal */
- O.k=OCV.map(p=>{const o=new THREE.Group(),h=new THREE.Group();o.applyMatrix4(ocX(...p));g.add(o);o.add(h);const b=new Body(h);b.add(OCG.vs,mk,AZ).add(OCG.v,mk,AZ).add(OCG.vr[0],mr).add(OCG.vr[1],mw);for(let i=0;i<4;i++)for(const r of OCG.vg)b.add(r,mr,MX(0,0,0,0,0,(i+.5)*Math.PI/2));b.done();return {g:h,B:b,h:.0122}});
+ O.k=OCV.map(p=>{const o=new THREE.Group(),h=new THREE.Group();o.applyMatrix4(ocX(...p));g.add(o);o.add(h);const b=new Body(h);b.add(OCG.vs,mk,AZ).add(OCG.v,mk,AZ).add(OCG.vr[0],mr).add(OCG.vr[1],mw);for(let i=0;i<4;i++)for(const r of OCG.vg)b.add(r,mr,MX(0,0,0,0,0,(i+.5)*Math.PI/2));b.done();return cuGira({g:h,B:b,h:.0122},5,{som:[OCG.vs.clone().applyMatrix4(AZ),new THREE.CylinderGeometry(.0074,.0074,.0100,40).rotateX(Math.PI/2).translate(0,0,.0070)]})});
  O.sk=i=>ocX(...OCB[i]);O.pon=on=>{O.led[0].g.visible=!on;O.led[1].g.visible=!!on;O.P.material.color.setScalar(on?1:.62);O.btn.g.position.z=on?0:.0024};O.pon(1);return O}
 //@@FILE cua_osc_ad.js

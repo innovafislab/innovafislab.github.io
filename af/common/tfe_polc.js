@@ -46,6 +46,7 @@ polim=(role,id,o={})=>{const D=PO.D,ln=o.lean??.52,T=mul(MX(0,.0002-.0044*(Math.
  // selector, y la superficie que recoge los toques en su escala
  const kg=new THREE.Group(),F=mul(T,MX(PO.cx,PO.cy,D-.0003)),r=PO.rk;kg.applyMatrix4(F);G.add(kg);O.K=new THREE.Group();kg.add(O.K);
  O.KB=new Body(O.K).add(lathe([[r,0],[r,.0016],[r-.0010,.0030],[0,.0030]],.0007,48),poBas,AZ).add(lathe([[r-.0022,.0028],[r-.0030,.0056],[0,.0056]],.0008,48),Q.sel,AZ).add(PCF.k,Q.sel).add(cuTaco(.0011,.0085,.0006),am?poMar:M.wht,MX(0,r-.0068,.0128)).done();
+ cuGira({g:O.K,B:O.KB},8,{som:[lathe([[r,0],[r,.0016],[r-.0010,.0030],[0,.0030]],.0007,40).applyMatrix4(AZ),lathe([[r-.0022,.0028],[r-.0030,.0056],[0,.0056]],.0008,40).applyMatrix4(AZ)],asa:[.0032,-.0142,.0116,.0042,.0124]});
  O.R=new THREE.Mesh(new THREE.CircleGeometry(.0355,48),new THREE.MeshBasicMaterial({visible:false}));O.R.applyMatrix4(F);O.R.userData={pick:true,noFit:true};G.add(O.R);
  O.at=(x,z,a)=>{G.position.set(x,0,z);G.rotation.y=a;const M=O.M=mul(MX(x,0,z,0,a),T),v=(x,y,z)=>V3(x,y,z).transformDirection(M);O.n=v(0,0,1);O.x=v(1,0,0);O.y=v(0,1,0);O.c=V3().setFromMatrixPosition(mul(M,MX(PO.cx,PO.cy,D)))};O.at(0,0,0);
  O.ang=p=>{const v=p.clone().sub(O.c);return [Math.atan2(v.dot(O.x),v.dot(O.y))/DEG,v.length()]};
