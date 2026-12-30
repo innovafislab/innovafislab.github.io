@@ -67,9 +67,9 @@ const AYX={
   'The displacements are measured from it. In equilibrium the pendulums are not vertical, because the coupling thread pulls both of them inwards.'],
  piz:['',
   'Una extraña simpatía',
-  'En 1665, enfermo en la cama, Huygens vio que los péndulos de dos relojes colgados de la misma viga acababan siempre oscilando en oposición. La viga los acopla, como hace aquí el hilo con la masa <i>M</i>.',
+  'En 1665, enfermo en la cama, Huygens vio que los péndulos de dos relojes colgados de la misma viga acababan siempre en oposición. La viga los acopla, como aquí el hilo, pero los relojes llegan solos a ese modo. Aquí hay que soltarlos así.',
   'An odd kind of sympathy',
-  'In 1665, ill in bed, Huygens saw that the pendulums of two clocks hanging from the same beam always ended up swinging in antiphase. The beam couples them, as the thread with the mass <i>M</i> does here.']};
+  'In 1665, ill in bed, Huygens saw that the pendulums of two clocks hanging from the same beam always ended up in antiphase. The beam couples them, as the thread does here, but the clocks reach that mode by themselves. Here they have to be released that way.']};
 //@@FILE fai_ayt.js
 /* ----- dónde está cada cosa. En metros. S.m: cómo se sueltan ----- */
 {const L={},vF=()=>AG.visible,mo=()=>S.m-1,
