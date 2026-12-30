@@ -2,7 +2,7 @@
 from mov import *
 from mec_poh import p1,p2,A1,I1,F2
 CAR='fai-poh'
-DIB={'p1':lambda en:p1(en,'_x_','pf1'),'p2':lambda en:p2(en,1,'pf2')}
+DIB={'p1':lambda en:p1(en,'_x_','pf1',VE),'p2':lambda en:p2(en,1,'pf2')}
 EXP=[('pp pp1','p1',[A1,'En esta parte, la rueda oscila libremente, con un movimiento armónico simple. El periodo propio, <i>T</i><sub>0</sub>, depende de la rigidez del muelle y del momento de inercia de la rueda, pero no de la desviación inicial. Del periodo se obtiene la frecuencia propia, <i>ω</i><sub>0</sub>.'],
   [I1,'In this part, the wheel oscillates freely, in simple harmonic motion. The natural period, <i>T</i><sub>0</sub>, depends on the stiffness of the spring and on the moment of inertia of the wheel, but not on the initial deflection. The period gives the natural frequency, <i>ω</i><sub>0</sub>.']),
  ('pp pp2','p2',[A1,F2[0]+' Por eso cada máximo, <i>x<sub>n</sub></i>, es menor que el anterior, siempre en la misma proporción.',

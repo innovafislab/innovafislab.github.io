@@ -8,17 +8,17 @@ def d(en):
     o+=GC('im',B(X-14,Y0-19,36,12,AZ,2))+B(X-14,Y1+6,36,7,AZ,2,.9)
     # la bola, y dónde estaba a intervalos de tiempo iguales
     o+=''.join(GC('e%d'%i,Bc(0,0,5.5,NA,.35),TR(X,Y0+(Y1-Y0)*(i/4)**2)) for i in range(4))+GC('bo',Bc(0,0,6,NA),TR(X,Y1))
-    o+=''.join(FL('v%d'%i,X-14,Y0+(Y1-Y0)*(i/4)**2-5.5*i-2,X-14,Y0+(Y1-Y0)*(i/4)**2,AZ,2,7) for i in range(1,5))+GC('tv',T(X-24,Y0+62,t('velocidad','speed'),AZ,12.5,'end'))
+    o+=''.join(FL('v%d'%i,X-14,Y0+(Y1-Y0)*(i/4)**2-5.5*i-2,X-14,Y0+(Y1-Y0)*(i/4)**2,VI,2.2,7) for i in range(1,5))+GC('tv',T(X-24,Y0+62,t('velocidad','speed'),VI,12.5,'end'))+GC('tb',T(X-14,Y0+58,t('la bola, a','the ball, at'),NA,12.5,'end')+T(X-14,Y0+73,t('tiempos iguales','equal times'),NA,12.5,'end'))
     o+=T(X-22,Y0-9,t('electroimán','electromagnet'),None,12.5,'end')+T(X-22,Y1+14,t('sensor','sensor'),None,12.5,'end')
-    o+=K(X+56,Y0,X+56,Y1,'_s_',NA,11,5)+L(X+37,Y0,X+50,Y0,NA,1,'2 3')+L(X+37,Y1,X+50,Y1,NA,1,'2 3')
+    o+=K(X+56,Y0,X+56,Y1,'_s_',None,11,5)+L(X+37,Y0,X+50,Y0,GR,1,'2 3')+L(X+37,Y1,X+50,Y1,GR,1,'2 3')
     # la mitad de tiempo, la cuarta parte de la distancia
-    o+=GC('cu',K(X-20,Y0,X-20,Y0+30,'',NA)+T(X-28,Y0+19,t('_s_/4 en _t_/2','_s_/4 in _t_/2'),NA,13,'end')+K(X-104,Y0,X-104,Y1,'',NA)+T(X-96,Y0+86,t('_s_ en _t_','_s_ in _t_'),NA,13,'start'),NV)
+    o+=GC('cu',K(X-20,Y0,X-20,Y0+30,'',None)+T(X-28,Y0+19,t('_s_/4 en _t_/2','_s_/4 in _t_/2'),None,13,'end')+K(X-104,Y0,X-104,Y1,'',None)+T(X-96,Y0+86,t('_s_ en _t_','_s_ in _t_'),None,13,'start'),NV)
     # el cronómetro, con sus dos cables
-    o+=R(240,70,98,38,NA,1.7,'none',4)+GC('cr',T(289,95,'0,404 s' if not en else '0.404 s',NA,16))+T(300,126,t('cronómetro, _t_','stopwatch, _t_'),None,12.5)+D('M%s %sC%s 6 262 16 262 70'%(X+22,Y0-13,X+80),None,1.3)+D('M%s %sC%s 164 246 152 246 108'%(X+22,Y1+9,X+70),None,1.3)
+    o+=R(240,70,98,38,None,1.7,'none',4)+GC('cr',T(289,95,'0,404 s' if not en else '0.404 s',RO,16))+T(300,126,t('cronómetro, _t_','stopwatch, _t_'),None,12.5)+D('M%s %sC%s 6 262 16 262 70'%(X+22,Y0-13,X+80),None,1.3)+D('M%s %sC%s 164 246 152 246 108'%(X+22,Y1+9,X+70),None,1.3)
     s=svg(344,170,o,t('Una bola cae desde un electroimán hasta un sensor, una distancia s. El cronómetro empieza al soltarla y se para cuando golpea el sensor. La bola, dibujada a intervalos de tiempo iguales, recorre cada vez más.','A ball falls from an electromagnet to a sensor, a distance s. The timer starts when it is released and stops when it hits the sensor. The ball, drawn at equal time intervals, covers more each time.'))
-    return FIG(s,'cai',[t('Al apagar el electroimán, la bola cae. El cronómetro cuenta hasta que golpea el sensor.','When the electromagnet is turned off, the ball falls. The stopwatch counts until it hits the sensor.'),
-      t('Solo actúa su peso, que es constante, y la velocidad crece lo mismo en tiempos iguales.','Only its weight acts, which is constant, and the speed grows by the same amount in equal times.'),
-      t('En la mitad de tiempo solo cae la cuarta parte. La distancia crece con el cuadrado del tiempo.','In half the time it only falls a quarter. The distance grows with the square of the time.')],0)
+    return FIG(s,'cai',[t('Al apagar el electroimán, la bola cae, y el cronómetro cuenta hasta que golpea el sensor.','When the electromagnet is turned off, the ball falls, and the stopwatch counts until it hits the sensor.'),
+      t('Solo actúa el peso de la bola, que es constante, y su velocidad crece lo mismo en tiempos iguales.','Only the weight of the ball acts, which is constant, and its speed grows by the same amount in equal times.'),
+      t('En la mitad de tiempo, %s/2, solo cae la cuarta parte, %s/4. La distancia crece con el cuadrado del tiempo.','In half the time, %s/2, it only falls a quarter, %s/4. The distance grows with the square of the time.')%(it('t'),it('s'))],0)
 DIB={'':d}
 EXP=[('','',['El aire apenas frena una bola pequeña y densa, así que la única fuerza que cuenta mientras cae es su peso, que es constante y proporcional a la masa. Por eso la aceleración es constante e igual para todos los cuerpos. Es la aceleración de la gravedad, <i>g</i>.',
   'En la práctica, un electroimán suelta una bola de acero a una distancia <i>s</i> de un sensor, y un cronómetro da el tiempo de caída, <i>t</i>. La medida se repite con distintas distancias. Como la distancia crece con el cuadrado del tiempo, de <i>s</i> y <i>t</i> se obtiene <i>g</i>.'],

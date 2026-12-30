@@ -10,6 +10,6 @@ DIBG('.pgr',(s,P)=>{const E=DE(P),Y=14,L=96,W=38,R=Math.PI/180,X=[66,230],A0=[12
   else{if(!dt||!q){a=A0.map(v=>-v);v=[0,0];t0=0;M=[[],[]]}else if(q>.6)paso(dt)}
   const f=k<2?1:0;['a','b'].forEach((h,i)=>{const x=X[i]+L*Math.sin(a[i]),y=Y+L*Math.cos(a[i]),c=-W*Math.sin(a[i]),g=(e,m)=>DFL(e,x,y,x+m*Math.cos(a[i]),y-m*Math.sin(a[i]));E[h+'h'].setAttribute('d',`M${X[i]} ${Y}L${DF(x)} ${DF(y)}`);DX(E[h+'e'],x,y);DFL(E[h+'p'],x,y,x,y+W);g(E[h+'c'],c);DV(E[h+'p'],f);DV(E[h+'c'],f&&Math.abs(c)>2?1:0);
    if(i){g(E.bq,-W*a[i]);DV(E.bq,k===1?DTR(q,1.2,1.7):0)}});
-  DV(E.tp,f);DV(E.tc,k===0?1:0);DV(E.tq,k===1?DTR(q,1.2,1.7):0);const b=k===1?DTR(q,.8,1.1):0;DAR(E.an,X[1],Y,40,90,150,6);DV(E.an,b);DV(E.ta,b);
-  DV(E.li,k===2?1:0);const p=(z,s)=>z.filter(x=>x*37<300).map(x=>`M${DF(20+37*x)} ${s>0?186:177}v${s>0?9:9}`).join('');E.m1.setAttribute('d',p(M[0],-1));E.m2.setAttribute('d',p(M[1],1))}}});
+  DV(E.tp,f);DV(E.tq,k===1?DTR(q,1.2,1.7):0);const b=k===1?DTR(q,.8,1.1):0;DAR(E.an,X[1],Y,40,90,150,6);DV(E.an,b);DV(E.ta,b);
+  DV(E.li,k===2?1:0);const p=(z,s)=>z.filter(x=>x*37<262).map(x=>`M${DF(20+37*x)} ${s>0?186:177}v${s>0?9:9}`).join('');E.m1.setAttribute('d',p(M[0],-1));E.m2.setAttribute('d',p(M[1],1))}}});
 }
