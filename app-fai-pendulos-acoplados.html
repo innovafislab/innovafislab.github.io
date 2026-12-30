@@ -3189,13 +3189,14 @@ function pesasT(dt){if(D.mo){D.mo.t+=dt/TPE;if(D.mo.t>=1){if(D.mo.s>0)D.pi.push(
  const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){D.pMe+=h*(900*(m-D.Me)-42*D.pMe);D.Me+=h*D.pMe}if(Math.abs(m-D.Me)<2e-7&&Math.abs(D.pMe)<2e-6){D.Me=m;D.pMe=0}return true}
 function paso(dt){if(dt<=0)return true;uHp.value=R3.domElement.height;let mv=pesasT(dt),re=false;if(cPaso(dt))mv=true;if(!D.pa){
  if(D.con){D.ct=Math.min(5999.99,D.ct+dt);re=true}
+ const dm=Math.min(dt,.05); // si el ordenador se atasca un momento, las manos siguen por donde iban, sin saltarse nada: el cronómetro aún no corre
  if(D.e===2){mv=true;if(!GMA.every(g=>g.cogida)){if(D.os)oscila(dt)} // hasta que las manos llegan, siguen como iban
   else{const a=D.x,q=D.f?D.to:[0,0];if(!D.T){D.x0=a.slice();D.v0=D.vx;D.os=null;const m=Math.max(Math.abs(a[0]),Math.abs(a[1]));D.Tr=D.f?TS:m>1e-5?.25+11*m:.001}
-   D.T+=dt;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>q[i]+(D.x0[i]-q[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt);
+   D.T+=dm;const u=Math.min(1,D.T/D.Tr),c=1-u;D.x=[0,1].map(i=>q[i]+(D.x0[i]-q[i])*c*c*(1+2*u)+D.v0[i]*D.Tr*u*c*c);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dm);
    if(u>=1){D.x=q.slice();D.vx=[0,0];if(!D.es||!D.to[0]&&!D.to[1]){D.e=0;for(const g of GMA)g.suelta();mcSync()}else if(D.T>D.Tr+(D.f?TE:TQ)){D.T=0;if(D.f)suelta(),mcSync();else D.f=1}}}}
  else if(D.e===1){oscila(dt);mv=true}
  if(!D.e&&D.es&&!D.c&&puestas()&&Math.abs(D.Me-mPi())<2e-6)lleva(xde(S.m,S.M,0),1),mv=true;
- GMA.forEach((g,i)=>{if(g.paso(D[i?'mb':'ma'][0]===2?dt*VMN():dt))mv=true})}
+ GMA.forEach((g,i)=>{if(g.paso(D[i?'mb':'ma'][0]===2?dt*VMN():dm))mv=true})}
  if(CR.paso(dt))re=true;CHR.set(CR.txt);if(mv)wSync();return mv||re}
 /* ================= todo en su sitio ================= */
 // Dónde quedan los nudos: con las dos pesas a una distancia dada de su sitio, los hilos se colocan de modo que el conjunto queda lo más bajo posible (los nudos no pesan). Ángulos de los hilos de arriba, por el método de Newton, desde los del fotograma anterior
