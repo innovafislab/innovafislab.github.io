@@ -5,5 +5,5 @@ for(const p of[1,2,3])DIBG('.cc'+p,(s,P)=>{const E=DE(P),C=DCA([[24,79],[24,34],
  return {T:[4.8,4.4,6.4],ini:[0,Q],pinta(k,q,dt){const t=k===1?4.8-Q+q:q-Q,j=t>0?i(k,t):0,c=t>0?1-Math.exp(-t/(k===2?T1:T0)):q<.4&&dt?1-DSU(q/.4):0,n=c*(k===2&&p!==2?4:2);f+=dt*j*46/(p===3?1.4:1);DCO_(E.io,C,f,j>.03?Math.min(1,j*3):0);
   E.sw.setAttribute('transform',`rotate(${DF(k===1?0:q<Q-.25?-28*DSU(dt?q/.25:1):-28*(1-DTR(q,Q-.25,Q)))} 38 34)`);['mas','men'].forEach(h=>[...E[h].children].forEach((e,z)=>DV(e,DTR(n,[1,2,0,3][h==='mas'?z>>1:z]*1+.05,[1,2,0,3][h==='mas'?z>>1:z]+.8))));
   E.cu.setAttribute('d',t>0?cu(k,t):'');E.cv.setAttribute('d',k===2?cu(1,9):'');DA(E.pu,{cx:X+V*Math.max(0,t),cy:Y-H*j,r:t>0&&V*t<118?3.6:0});
-  DX(E.i0,X,Y-H*i(k,0));const w=k===1?DTR(q,.2,.6):k===2?DTR(t,T1+.1,T1+.5):0,tt=k===2?T1:T0,yy=Y-H*i(k,tt);DV(E.ta,w);E.lt.setAttribute('d',`M${X} ${DF(yy)}H${DF(X+V*tt)}V${Y}`);DA(E.tp,{x:X+V*tt+6,y:yy-2});DX(E.tt,X+V*tt,Y)}}});
+  DX(E.i0,X,Y-H*i(k,0));const w=k===1?DTR(q,.2,.6):k===2?DTR(t,T1+.1,T1+.5):0,tt=k===2?T1:T0,yy=Y-H*i(k,tt);DV(E.ta,w);DV(E.le,k===2?DTR(q,.3,.7):0);E.lt.setAttribute('d',`M${X} ${DF(yy)}H${DF(X+V*tt)}V${Y}`);DA(E.tp,{x:X+V*tt+6,y:yy-2});DX(E.tt,X+V*tt,Y)}}});
 }

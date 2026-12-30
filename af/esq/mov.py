@@ -15,6 +15,8 @@ def QC(x,y,g=1,r=5):k=r*.52;return Bc(x,y,r,RO if g>0 else PZ)+L(x-k,y,x+k,y,'#f
 def BE(x,y,r=5):k=r*.62;return C(x,y,r,AZ,1.4)+L(x-k,y-k,x+k,y+k,AZ,1.4)+L(x-k,y+k,x+k,y-k,AZ,1.4)
 # el mismo signo, dentro de una frase
 BEf='<svg viewBox="0 0 12 12" style="width:.92em;height:.92em;vertical-align:-.1em" stroke-linecap="round" aria-hidden="true">'+BE(6,6)+'</svg>'
+# un rótulo con halo, para cuando pasa algo por debajo
+def TH(*a,**k):return '<g %s>%s</g>'%(HA,T(*a,**k))
 # flecha y cota en un solo trazo con su clase (las mueven DFL y DCO)
 def pun(x,y,a,s):return 'M%s %sL%s %sL%s %sZ'%tuple(f(v) for v in (x,y,x-s*math.cos(a+.42),y-s*math.sin(a+.42),x-s*math.cos(a-.42),y-s*math.sin(a-.42)))
 def FL(k,x1,y1,x2,y2,c=None,w=2,s=8,ex=''):
