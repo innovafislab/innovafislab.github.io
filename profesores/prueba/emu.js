@@ -3,7 +3,7 @@ const VALEN=new Set('background-color fill background-image border border-bottom
 window.QUITADOS=new Set;window.ERR=[];
 const COL=window.COLUMNAS;
 const resuelve=j=>JSON.parse(JSON.stringify(j).replace(/\{"columnFormatterReference":"\[\$(\w+)\]"\}/g,(m,c)=>JSON.stringify(COL[c])));
-function ev(x,c){x=x.replace(/^=/,'');const L=[];let s=x.replace(/'[^']*'/g,m=>{L.push(m);return '\u0001'+(L.length-1)+'\u0002'});
+function ev(x,c){x=x.replace(/^=/,'');const L=[];let s=x.replace(/'[^']*'/g,m=>{L.push(m);return '\u0001'+(L.length-1)+'\u0002'});if(/!(?!=)/.test(s)){ERR.push('«!» no vale: '+x.slice(0,80));throw Error('«!» no vale en SharePoint: '+x.slice(0,80))}
  s=s.replace(/\[\$([\w.]+)\]/g,(m,n)=>'V("'+n+'")').replace(/@currentWeb/g,'WEB').replace(/@window\.innerWidth/g,'innerWidth').replace(/@group\.fieldData\.displayValue/g,'"Lab A"').replace(/\bif\(/g,'IF(').replace(/\btoString\(/g,'STR(').replace(/\u0001(\d+)\u0002/g,(m,i)=>JSON.stringify(L[+i].slice(1,-1)));
  const F={V:n=>{if(!(n in c.v)){if(!window.FALTAN)window.FALTAN=new Set;FALTAN.add(n);return ''}return c.v[n]},WEB:'https://x',IF:(a,b,d)=>a?b:d,STR:String,indexOf:(a,b)=>String(a).indexOf(b),lastIndexOf:(a,b)=>String(a).lastIndexOf(b),substring:(a,b,d)=>String(a).substring(b,d),length:a=>Array.isArray(a)?a.length:(a===''?0:1),split:(a,b)=>String(a).split(b),replaceAll:(a,b,d)=>String(a).split(b).join(d),replace:(a,b,d)=>String(a).replace(b,d),startsWith:(a,b)=>String(a).startsWith(b),endsWith:(a,b)=>String(a).endsWith(b),toLowerCase:a=>String(a).toLowerCase(),loopIndex:n=>c.v[n+'.index']};
  try{return new Function(...Object.keys(F),'return ('+s+')')(...Object.values(F))}catch(e){ERR.push(e.message+' :: '+x.slice(0,300));return ''}}
