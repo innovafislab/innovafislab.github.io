@@ -110,7 +110,7 @@ const suelta=e=>{const a=T.get(e.pointerId);if(!a)return;T.delete(e.pointerId);i
 for(const n of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,suelta);
 cv.addEventListener('dblclick',e=>{if(d.s>1.001)entera();else amplia(...en(e),2.5)});
 $('#ant').onclick=()=>va(k-1);$('#sig').onclick=()=>va(k+1);
-const cierra=()=>{window.close();setTimeout(()=>location.replace(PR),300)}; // se abre en su propia pestaña: al cerrarla se vuelve a la página tal como estaba
+const cierra=()=>{window.close();setTimeout(()=>{if(history.length>1)history.back();else location.replace(PR)},300)}; // se abre en su propia pestaña: al cerrarla se vuelve a la página tal como estaba. Si el navegador no la deja cerrar, se vuelve atrás
 $('#cerrar').onclick=cierra;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const q={ArrowLeft:()=>va(k-1),ArrowRight:()=>va(k+1),Escape:cierra,'+':()=>amplia(W/2,H/2,1.4),'-':()=>amplia(W/2,H/2,1/1.4),'0':entera}[e.key];if(q){e.preventDefault();q()}});
 })();
