@@ -129,7 +129,7 @@ Si la carpeta de la práctica tiene `s.js` con una función `sonar(dt)`, entran 
 - `SON.agua(sitio,{metal,fc})`: agua que cae. `set({Q,v,L,a,k})`: caudal en mL/s, velocidad, columna de aire del recipiente (el tono sube al llenarse) y radio de la boca.
 - `SON.motor(sitio,{n,R,lo,hi,am})`: algo que gira o vibra. `set(vueltas por segundo, golpeteo, siseo)`.
 - `SON.soplo`, `SON.zumba`, `SON.tonos`: aire, zumbido de armónicos, tonos puros. `SON.roce` (una pieza que se desliza) sigue ahí por las prácticas que lo usan, pero no convence: mejor no ponerlo.
-- `SON.vuelo(sitio)`: el zumbido suave de algo muy ligero que va y viene, como las alas de un insecto (la cuerda de Modos normales). `set(f, nivel, brillo)`. No lleva golpes: con ellos, por flojos que sean, parece un helicóptero; y si el tono está quieto, una bocina.
+- `SON.vuelo(sitio)`: el zumbido suave de algo ligero que va y viene, como las alas de un insecto grande (la cuerda de Modos normales). Es la grabación de un abejorro (`MUE.abejorro`: straget, Freesound 401194, CC0, tomada de FSD50K), que prepara `af/oido/abejorro.py` y empaqueta `common/flu_mue.py bucle`; se repite cada 3,8 s sin costura. `set(f, nivel, brillo)`: el tono es de unos 150 Hz y sube algo con f. Calculado con armónicos, a 300 Hz parecía un mosquito y, más grave, un motor; con golpes, por flojos que sean, un helicóptero.
 - `SON.golpe(cuál,{v,r,pos,t})`: metal, cristal, madera, mesa, goma, plastico, clic, salto, rele, corcho, pitido, dedo. `SON.gota`, `SON.crono`.
 - `cam(clave,valor)`: avisa cuando algo cambia.
 
