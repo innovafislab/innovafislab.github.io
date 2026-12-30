@@ -86,8 +86,8 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closest('input,button,textarea,a')||CM.on||pesan())return;e.preventDefault();soltar()});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-// de frente y algo desde arriba, con el montaje de lado a lado, como la pidió el profesor (29 dic 2026). En el móvil de pie, de frente el carril saldría diminuto: ahí se mira en diagonal
-const VW={S:[-.009,.36],T:[-1.05,.42],P:[-.009,.36]};
+// de frente y desde arriba, con el montaje de lado a lado: la que puso el profesor en su pantalla (30 dic 2026, 01:56; de su captura salen el punto de vista y el encuadre). En el móvil de pie, de frente el carril saldría diminuto: ahí se mira en diagonal
+const VW={S:[-.009,.57],T:[-1.05,.42],P:[-.009,.57]};
 // el brazo llega por la izquierda; en el móvil de pie, que lo mira más de lado, algo más desde atrás, para que se vea el pulgar en el pulsador
 function layout(){box.classList.toggle('alto',TALL);CM.sync();vieneIZ(TALL?1.90:1.68);wSync()}
 // mirada desde detrás del codo, la mano no se ve (fai_mav.js): su sombra tampoco
@@ -99,8 +99,8 @@ tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g,HLF.B.g])g.userData.noFit=true;
-// de frente cuentan también la mano, sin su manga, y otro tanto de aire al otro lado: así el carril queda en el centro (el profesor, 30 dic 2026: «que la parte de la mano no le des tanto espacio»)
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(TALL?1550:1710,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-225,y,z);return o};
+// de frente cuentan también la mano, sin su manga, y algo de aire al otro lado: así queda donde lo puso el profesor (30 dic 2026)
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(TALL?1550:1655,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-280,y,z);return o};
 
 // En el móvil de pie, la vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
 zoomA=(z=>(x,y,nd)=>{const d=D0,t=TG0.clone(),v=nd>dist&&D0?fitDesk({az,el}):null;if(v){D0=Math.max(D0,v.dist*.88);TG0.copy(v.tg)}z(x,y,nd);D0=d;TG0.copy(t)})(zoomA);
