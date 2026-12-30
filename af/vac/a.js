@@ -1,18 +1,18 @@
 /* ================= el laboratorio, detrás ================= */
 salaH({az:-110});mate();
 /* ================= el depósito ================= */
-// Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo; RD, su radio interior
-const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.112,RD=.004;
+// Medidas (m): RI y RO, radios interior y exterior; YF, fondo; YO, altura del centro del tubo de salida, que es el origen de alturas; YT, borde; XS, boca del tubo, que asoma por encima del fregadero: las últimas gotas caen a plomo de ella y tienen que caer dentro; LTB, largo del tubo; RD, su radio interior
+const RI=.060,RO=.064,YF=.040,YO=.062,YT=.470,XS=TX+.130,LTB=XS-TX-.059,RD=.004;
 const DEP=new Body(SC);DEP.add(lathe([[0,.0004],[.080,.0004],[.082,.0024],[.082,.0220],[.0795,.0245],[.0700,.0245],[.0700,.0400],[.0648,.0400],[.0594,.0400],[.0350,.0400],[0,.0400]],.0010,80),M.wht,MX(TX,0,0));DEP.done();
 // tubo de salida, de latón torneado, con una brida de goma negra pegada a la pared: su cara de dentro sigue la curva del depósito
 const LAT=mat('#cfb069',.21,.92,{cloud:.2,scr:.35,id:'lat',frag:'{float a=texture2D(tN,vec2(vOP.x*61.,.37)).a,b=texture2D(tN,vec2(vOP.x*9.,.71)).g;roughnessFactor*=.72+.60*a;diffuseColor.rgb*=.93+.10*a+.06*b;}'});
-const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,-.0520],[.0112,-.0520],[.0112,-.0425],[.0100,-.0405],[.0074,-.0402],[.0061,-.0408]],.0007,56,{cl:true}).applyMatrix4(m),p=br.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<XS-.0470)p.setX(i,TX+Math.sqrt(RO*RO-p.getZ(i)**2)+.00005);
- TUB.add(lathe([[.0060,-.0530],[.0060,0],[RD,0],[RD,-.0530]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
+const TUB=new Body(SC);{const m=mul(MX(XS,YO,0),AXX),br=lathe([[.0061,.0010-LTB],[.0112,.0010-LTB],[.0112,.0105-LTB],[.0100,.0125-LTB],[.0074,.0128-LTB],[.0061,.0122-LTB]],.0007,56,{cl:true}).applyMatrix4(m),p=br.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)<XS-LTB+.0060)p.setX(i,TX+Math.sqrt(RO*RO-p.getZ(i)**2)+.00005);
+ TUB.add(lathe([[.0060,-LTB],[.0060,0],[RD,0],[RD,-LTB]],.0003,56,{cl:true}),LAT,m).add(br,M.pla).add(lathe([[RD,-.012],[0,-.012]],.0001,30),M.blk2,m)}TUB.done();
 glassCyl(new THREE.Group().translateX(TX),RI,RO,YF+.0001,YT).forEach(q=>{if(!q.parent.parent)SC.add(q.parent)});
 // Cinta de papel con una raya por milímetro y su número cada centímetro, con el cero en el centro del tubo de salida; cada 5 cm, de 5 a 35, una raya roja de rotulador alrededor del vidrio
 const ESC=escala({agua:1,R:RO+.0003,y0:YO,u:10,p:[.1,.5,1],l:[3.2,4.8,6.4],n:1,m:37,w:9,x0:9,xn:-3.6,H:5.4,ro:5,b1:9.5,un:3.6});
 const LQU={uHl:{value:YO+.3},uRp:{value:new THREE.Vector4()}};
-const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI,YO,0],[1,0,0],.0115,.0110,.0061,'#1d2022'],[[TX+.059,YO,0],[1,0,0],.0530,.0060,0,'#b98d2f'],[[XS+.0010,YO,0],[1,0,0],.0166,.0082,0,'#cf3a33']]]),apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
+const LQM=liquidMat({cyl:true,B:[RI,YF,0,YT-.002],esc:ESC.tras,dif:true,pz:piezas([[[[TX+RI,YO,0],[1,0,0],.0115,.0110,.0061,'#1d2022'],[[TX+.059,YO,0],[1,0,0],LTB,.0060,0,'#b98d2f'],[[XS+.0010,YO,0],[1,0,0],.0166,.0082,0,'#cf3a33']]]),apo:[TX,0,YF,.0700],cf:[.8,.8,.78],col:'#c9dfe4',per:.12,tx:.15,sc:[.49,.615,.665,.40],steps:12,sl:'(abs(uRp.x)+.00162)',uniforms:LQU,head:'uniform float uHl;uniform vec4 uRp;',h:'float hs(vec2 q){float r=length(q-vec2(.0339,-.0182));return uHl+uRp.x*sin(r*230.-uRp.y)*exp(-r*18.)+MS*.0016*exp((length(q)-.060)/.0018);}'});
 const LG=new THREE.Group();LG.position.x=TX;SC.add(LG);LG.add(ESC);const LIQ=liquidMesh(LG,(()=>{const g=new THREE.CylinderGeometry(RI,RI,YT-.002-YF,72,1);g.translate(0,(YT-.002+YF)/2,0);return g})(),LQM);
 /* ================= fregadero ================= */
 const FRG=fregadero(SX0,SX1,-SZ,SZ,SD,.354,-.283,.0065),POOL=FRG.P,YP0=FRG.y;

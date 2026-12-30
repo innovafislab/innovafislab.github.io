@@ -22,7 +22,8 @@ function paso(dt){if(dt<=0)return true;const n=Math.max(1,Math.ceil(dt/.004)),h=
   if(S.w){if(ZA+yf>H){// tirante: la película se estira hasta equilibrar la rueda
     let a=0,b=SM;const N=s=>S.F/1000-Fm/1000*gS(s/SM)-KB*(H+s-ZA);if(N(SM)>0||H+SM<ZA-YMX)ye=9;else{for(let k=0;k<18;k++){const c=(a+b)/2;if(N(c)>0)a=c;else b=c}ye=Math.max(-YMX,H+a-ZA)}
     if(ye===9){S.w=0;D.col=1;D.cs=Math.max(0,D.s);D.rip=1;D.v+=.25;ye=yf}}}
-  if(q)ye+=(S.w?1:.25)*q*(1.3e-4*Math.sin((D.t+i*h)*11.9)+1.0e-4*Math.sin((D.t+i*h)*19.5+1));const om=S.w?26:20,z=S.w?1.0:.32;D.v+=(-om*om*(D.y-ye)-2*z*om*D.v)*h;D.y+=D.v*h;if(D.y>YMX){D.y=YMX;D.v*=-.25}if(D.y<-YMX){D.y=-YMX;D.v*=-.25}D.s=S.w?Math.max(0,ZA+D.y-H):0;D.Fs=S.w?Fm*gS(cl(D.s/SM,0,1)):0}
+  if(q)ye+=(S.w?1:.25)*q*(1.3e-4*Math.sin((D.t+i*h)*11.9)+1.0e-4*Math.sin((D.t+i*h)*19.5+1));const baj=!S.w&&ye<D.y,om=S.w?26:baj?4.5:20,z=S.w||baj?1.0:.32; // al romperse la película, el brazo sube de un salto; cuando la rueda vuelve casi a cero, baja despacio, por el freno magnético del dinamómetro (el profesor, 30 dic 2026)
+  D.v+=(-om*om*(D.y-ye)-2*z*om*D.v)*h;D.y+=D.v*h;if(D.y>YMX){D.y=YMX;D.v*=-.25}if(D.y<-YMX){D.y=-YMX;D.v*=-.25}D.s=S.w?Math.max(0,ZA+D.y-H):0;D.Fs=S.w?Fm*gS(cl(D.s/SM,0,1)):0}
  if(D.col>0){D.col=Math.max(0,D.col-dt/.11);mv=true}if(D.rip>.01){D.rip*=Math.exp(-dt*2.1);mv=true}else D.rip=0;if(Math.abs(D.v)>1.5e-5)mv=true;D.t+=dt;wSync();return mv}
 const P3=V3(),TPT=()=>V3(0,CY+D.y-.0024,0);
 function wSync(){const t=D.t%1000,za=ZA+D.y;BRZ.rotation.z=Math.asin(-D.y/CX);RUE.rotation.z=-S.F*GRA;const ua=CM.u[0],pa=ua>0?ruta([V3(0,ZA+D.yr,0),V3(0,YPL+VH+.040,0),V3(XMR*.5,YPL+VH+.040,.075),V3(XMR,.050,ZMR),V3(XMR,.0003,ZMR)],ease(ua)):V3(0,za,0),nu=V3(pa.x,pa.y+HAN+YNU,pa.z);ANL.position.copy(pa);if(ua>.7)nu.lerp(V3(pa.x+.004,.0004,pa.z+.034),ease((ua-.7)/.3));let dob=null;for(let i=0;i<3;i++){const a=i*2.094+.5,A=V3(pa.x+RAN*Math.cos(a),pa.y+HAN-.0004,pa.z+RAN*Math.sin(a));let B=nu;
