@@ -86,8 +86,8 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closest('input,button,textarea,a')||CM.on||pesan())return;e.preventDefault();soltar()});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-// de frente y desde arriba, con el montaje de lado a lado: la que puso el profesor en su pantalla (30 dic 2026, 01:56; de su captura salen el punto de vista y el encuadre). En el móvil de pie, de frente el carril saldría diminuto: ahí se mira en diagonal
-const VW={S:[-.009,.57],T:[-1.05,.42],P:[-.009,.57]};
+// de frente y desde arriba, con el montaje de lado a lado: la que puso el profesor en su pantalla (30 dic 2026, 01:56; de su captura salen el punto de vista y el encuadre). En el móvil de pie, de frente el carril, de casi dos metros, saldría diminuto: ahí se mira un poco de lado, lo justo para que el carrito, la puerta y la distancia entre ellos se vean bien
+const VW={S:[-.009,.57],T:[-.80,.42],P:[-.009,.57]};
 // el brazo llega por la izquierda; en el móvil de pie, que lo mira más de lado, algo más desde atrás, para que se vea el pulgar en el pulsador
 function layout(){box.classList.toggle('alto',TALL);CM.sync();vieneIZ(TALL?1.90:1.68);wSync()}
 // mirada desde detrás del codo, la mano no se ve (fai_mav.js): su sombra tampoco
