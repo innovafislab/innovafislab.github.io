@@ -18,6 +18,8 @@ AYU=ayuda([
 {a:'Caja de conexiones',g:CAJ,L:[
  ['caj',aB(-47,47,-1,36,-64,64),'Caja de conexiones','Une entre sí los cables del circuito de la bombilla. Los bornes que toca una misma raya negra están conectados por dentro.','Permite quitar y poner la resistencia de 100 Ω al pasar de una parte a otra.',{gen:1,de:CJB}],
  ['res',aB(-21,21,31,64,CJS.MLb[1]-14,CJS.MLb[1]+14),'Resistencia de 100 Ω','Solo se usa en la parte 1. En serie con la bombilla, hace que pase muy poca corriente, para que el filamento no se caliente.','Así se mide su resistencia a la temperatura del laboratorio, que hace falta para calcular después las demás temperaturas.',{si:p1}]]},
+{a:'Hoja',g:HOJ.g,L:[
+ ['hoj',aB(-149,149,-105,105,-3,16),'Los dos circuitos','Son los que se montan en cada parte. El de la parte 1 lleva la resistencia de 100 Ω, y el de la parte 2, no.','El polímetro verde va en serie con la bombilla y mide su corriente. El naranja va en paralelo y mide su tensión. En la parte 2 se mide además, con el amarillo, la tensión de la termopila ya multiplicada por mil.',{gen:1,de:HOJ.B}]]},
 {a:'Fuente',g:FUE.g,m:trX(0,0),L:[
  ['fue',aB(-120,120,-14,186,-250,30),'Fuente de alimentación','Da la corriente que pasa por el filamento de la bombilla. En la parte 1 es continua y muy pequeña, para que siga frío, y en la parte 2, alterna y de varios amperios, para calentarlo.','',{gen:1,de:()=>[FUE.B,FUE.k.B]}],
  ['kf',aC(TMA[0],TMA[1],45,-1,28),'Mando de la tensión','Cambia la tensión de la bombilla, y con ella, la temperatura del filamento. La escala de fuera es la de alterna, y la de dentro, la de continua.','Después de moverlo hay que esperar unos segundos, porque la termopila tarda en llegar a su valor.',{k:'kf',de:()=>FUE.k.B}],
