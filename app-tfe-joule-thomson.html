@@ -312,7 +312,7 @@ LNG.mas({"Aparato de Joule-Thomson": "Joule-Thomson apparatus", "Medidor de temp
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa azul de canto negro y pared de baldosa blanca ================= */
-const SCN={tbl:{x0:-.86,x1:.92,z0:-.34,z1:.42},pared:.46,ty:.10,piv:[.02,.06,.0,.30],tall:470,suelo:-.80,bald:{}};
+const SCN={tbl:{x0:-.86,x1:.92,z0:-.34,z1:matchMedia('(pointer:coarse)').matches?.66:.42},pared:.46,ty:.10,piv:[.02,.06,.0,.30],tall:470,suelo:-.80,bald:{}};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
@@ -2468,9 +2468,9 @@ GC.add(LAB3.sombra(0,-.475,.40,.14,.62));
 const LAY=[{a:[.135,.115,-.10],t:[-.262,.125,.22],b:[.300,0,0],
   g:[[[.328,.050,-.326],[.352,.014,-.298],[.374,.0080,-.240],[.388,.0080,-.150],[.384,.0080,-.050]],[[.650,.100,-.392],[.655,.045,-.350],[.640,.012,-.300],[.590,.0080,-.230],[.510,.0080,-.150],[.430,.0080,-.070],[.385,.0080,-.005]]],
   c:[[[-.120,.060,.122],[-.122,.010,.142],[-.138,.0024,.176],[-.188,.0024,.220],[-.262,.0024,.243],[-.319,.0030,.246],[-.339,.012,.236]],[[.418,.062,.160],[.424,.010,.178],[.400,.0024,.215],[.300,.0024,.245],[.120,.0024,.263],[-.040,.0024,.269],[-.177,.0024,.266],[-.277,.0030,.258],[-.313,.012,.242]]],r:[[-.352,-.165],[-.344,-.275]]},
- {a:[.078,.275,-.40],t:[-.162,-.105,.14],b:[.030,-.090,0],
-  g:[[[.055,.060,-.405],[.080,.030,-.360],[.105,.012,-.315],[.165,.0080,-.240],[.240,.0080,-.110],[.294,.0080,.045],[.311,.0080,.178]],[[.372,.110,-.470],[.378,.060,-.410],[.376,.024,-.350],[.368,.0085,-.290],[.352,.0080,-.170],[.336,.0080,-.005],[.321,.0080,.158]]],
-  c:[[[-.193,.050,.176],[-.222,.008,.172],[-.258,.0024,.157],[-.281,.0026,.108],[-.274,.0060,.056],[-.259,.016,.024]],[[.321,.062,.389],[.303,.010,.404],[.215,.0024,.408],[.038,.0024,.358],[-.112,.0024,.284],[-.198,.0024,.162],[-.229,.012,.048]]],r:[[-.258,-.300]]}];
+ {a:[.012,.285,-.05],t:[-.168,-.085,.10],b:[.020,-.090,0],
+  g:[[[.045,.060,-.405],[.070,.030,-.360],[.097,.012,-.315],[.150,.0080,-.235],[.210,.0080,-.120],[.244,.0080,.000],[.251,.0080,.115]],[[.361,.110,-.470],[.367,.060,-.410],[.364,.024,-.350],[.352,.0085,-.290],[.323,.0080,-.170],[.290,.0080,-.030],[.262,.0080,.110]]],
+  c:[[[-.268,.086,.266],[-.279,.057,.218],[-.283,.032,.160],[-.279,.015,.100],[-.269,.012,.046],[-.2605,.018,.015]],[[.284,.058,.296],[.287,.010,.312],[.278,.0024,.342],[.236,.0024,.368],[.120,.0024,.377],[-.040,.0024,.377],[-.165,.0024,.367],[-.232,.0024,.325],[-.249,.0024,.240],[-.249,.0024,.130],[-.241,.0040,.055],[-.236,.014,.015]]],r:[[-.262,-.295]]}];
 const EN=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]},MAA=o=>MX(o.a[0],0,o.a[1],0,o.a[2]),MTT=o=>MX(o.t[0],0,o.t[1],0,o.t[2]),MCC=o=>MX(o.b[0],0,o.b[1],0,o.b[2]);
 const RGO=.0070,clampG=(B,m)=>{B.add(ring(RGO+.0001,RGO+.0009,-.0045,.0045,.0003,36),M.nik,m).add(rbox(.0110,.0080,.0062,.0008,.006),M.nik,mul(m,MX(0,0,RGO+.0034)));tornC(B,mul(m,MX(.0056,0,RGO+.0036),MX(0,0,0,0,0,-Math.PI/2)),.0030,'ran',M.nik,.5)};
 // la goma: de la boquilla del manorreductor (i: qué botella) a la de entrada del serpentín
@@ -2922,7 +2922,7 @@ let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D
 GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.toca('mesa',{v:.55*k})||SON.mesa(k)});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.03,.38],T:[.08,.56],P:[.02,.36]};
+const VW={S:[.03,.38],T:[.02,.55],P:[.02,.36]};
 DESK.more=()=>[-1,1].map(s=>V3(s*.1310,.2900,-.5750).applyMatrix4(GC.matrixWorld)); // las puntas del manillar del carro: que no las tape el panel
 function coloca(){const i=TALL?1:0,o=LAY[i];for(const [g,q] of[[GA,o.a],[GT,o.t],[GC,o.b]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}CAS.forEach((b,j)=>b.g.visible=j===i);RED.forEach((b,j)=>b.g.visible=j===i);cual()}
 function layout(){coloca();SC.updateMatrixWorld(true);gasPos();wSync()}
