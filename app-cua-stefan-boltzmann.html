@@ -359,7 +359,7 @@ return ENVD})();let ya=false;
  // la luz de la ventana (q[8]) pesa más que la que devuelven las paredes, y es algo más cálida que el cielo, como en af/motor/eng.js
  for(const k of['g','m'])for(const q of L[k]){const w=q[8]?[2.20,2.10,1.93]:[.70,.70,.70];for(let i=0;i<3;i++)q[3+i]*=w[i]}
  Object.assign(ENVD,L);const s=[0,0,0];for(const q of ENVD.g)if(q[8])for(let i=0;i<3;i++)s[i]+=q[i]*q[4]*q[1];const l=Math.hypot(...s);s.forEach((v,i)=>{KEYL[i]=v/l});return mesa}}})();
-const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-1.02,x1:1.02,z0:-.53,z1:.50},ty:.08,piv:()=>TALL?[.0,.05,.02,.20]:[LY().ban[0]+.02,LY().ban[1]+.12,.03,.24],pared:{x:.34,t:[[.44,.196]]}};
+const SCN={get mesa(){return CULUZ.pon()},tbl:{x0:-1.02,x1:1.02,z0:-.53,z1:matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth?.60:.50},ty:.08,piv:()=>TALL?[.0,.05,.02,.20]:[LY().ban[0]+.02,LY().ban[1]+.12,.03,.24],pared:{x:.34,t:[[.44,.196]]}};
 /* ================= renderizador ================= */
 const R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 R3.outputEncoding=THREE.sRGBEncoding;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=.80;R3.physicallyCorrectLights=true;R3.sortObjects=true;
@@ -1958,8 +1958,8 @@ pMando=(O,k,g,s,on)=>{KEYS[k+'s']={grab(h){const w=O.n.clone().multiplyScalar(h.
 // Va en mods detrás de tfe_polc.js. Los colores, ajustados a esta película para que en pantalla queden como en Electromagnetismo: [funda, su roce, frente, selector]; y sin roces claros en el canto, que de cerca se veían como puntos sueltos
 Object.assign(POCO,{am: ['#dc7a15','#efcf88','#d6ba90','#e9891c'], ve: ['#306040','#8fc0a5','#afd7b9','#285c3d'], na: ['#c14723','#eeb394','#dab299','#c75527']});
 polim=(f=>(r,id,o={})=>{poMt(o.col).fun.userData.o.wear=0;return f(r,id,o)})(polim);
-// En Stefan-Boltzmann: son algo más altos que los que había, y con el móvil de pie el de la tensión va más cerca, con sus dos cables, para que no tape el de la salida; y como su selector es más estrecho, de 8 mm, la mano cierra un poco más los dedos al girarlo. En la práctica de Termodinámica (tfe-stefan) esto mismo está en su a.js y en su cambio.js
-if(typeof manoEn==='function'){const d=.036;polim=(f=>(...q)=>{if(q[1]==='sa')LAY.T.m3[1]+=d;return f(...q)})(polim);cuCab=(f=>(a,z,v,...q)=>f(a,z,v.map(p=>p[p.length-1]>.35?[...p.slice(0,-1),p[p.length-1]+d]:p),...q))(cuCab);manoEn=(f=>(W,g,ab=0,...q)=>f(W,g,g[0]==='dic'?ab*1.34-.34:ab,...q))(manoEn)}
+// En Stefan-Boltzmann: su selector es más estrecho que el de los que había, de 8 mm, y la mano cierra un poco más los dedos al girarlo. En la práctica de Termodinámica (tfe-stefan) esto mismo está en su cambio.js
+if(typeof manoEn==='function')manoEn=(f=>(W,g,ab=0,...q)=>f(W,g,g[0]==='dic'?ab*1.34-.34:ab,...q))(manoEn);
 /* ================= vidrio fino en una sola pasada y resplandor de una lámpara (prácticas de Cuántica) ================= */
 // Para piezas de vidrio pequeñas: refleja el laboratorio, más cuanto más de canto se mira, y en los bordes se ve la luz que se dobla en la pared. Va en la misma pasada que lo demás. o: col, tinte; a: velo; e: cuánto se ve el canto; p: lo estrecho que es; k: brillo; glow: uniforme con la luz que devuelve por dentro
 const cuVid=(o={})=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,side:o.side??THREE.FrontSide,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,uniforms:{tEC:EC,uVt:{value:lin(o.col||'#d3e2df')},uVa:{value:new THREE.Vector4(o.a??.02,o.e??.55,o.p??3,o.k??1)},uVg:o.glow||{value:V3()}},
@@ -2617,7 +2617,7 @@ const LABQ=(new URLSearchParams(location.search).get('lab')||'').toLowerCase();i
  const f=window.open;window.open=(u,...a)=>f.call(window,typeof u==='string'?u.replace(encodeURIComponent('Física Cuántica'),encodeURIComponent('Termodinámica')):u,...a)}
 // [x, z, giro] de cada aparato; rot: a qué distancia del polímetro va su rótulo
 const PEA=.060,LAY={S:{ban:[-.020,-.200,0],amp:[-.470,-.150,.17],fue:[.440,-.130,-.17],m1:[-.215,.166,.05],m2:[-.080,.170,0],m3:[.055,.166,-.04],caj:[.205,.158,-.05],rot:[[0,.152],[0,.148],[0,.156]]},
- T:{ban:[-.138,.122,-Math.PI/2],amp:[-.100,-.272,.02],fue:[.126,-.222,-.02],m1:[.036,.040,.03],m2:[.156,.044,-.03],m3:[.040,.348,.03],caj:[.160,.232,0],rot:null}};
+ T:{ban:[-.1632,.1235,-1.4033],amp:[-.0878,-.2926,.02],fue:[.1394,-.205,-.02],m1:[.040,.118,.03],m2:[.160,.118,-.03],m3:[.044,.407,.03],caj:[.166,.296,0],rot:null}};
 const LY=()=>LAY[TALL?'T':'S'];
 /* ================= aparatos comunes ================= */
 const FUE=transIN(SC),AMP=ampliIN(SC),M1=polim('SALIDA','sa',{col:'am'}),M2=polim('CORRIENTE I','i',{col:'ve'}),M3=polim('TENSIÓN V','v',{col:'na'});
@@ -2701,9 +2701,9 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),b=mul(MX(0,k==='S'
   U('T1',E('T','t0'),E('A','inS'),[[-.322,.270,-.170],[-.342,.205,-.148],[-.350,.130,-.124],[-.353,.062,-.100],[-.360,.014,-.078],[-.382,-.062],[-.425,-.058],[-.465,-.062],[-.492,.007,-.080]]);U('T2',E('T','t1'),E('A','gndS'),[[-.324,.262,-.202],[-.345,.195,-.176],[-.355,.125,-.146],[-.358,.062,-.112],[-.366,.014,-.089],[-.388,-.073],[-.425,-.070],[-.452,-.073],[-.474,.007,-.088]]);
   U('O2',E('A','onS'),E('1','C1'),[[-.376,.015,-.098],[-.362,.010,-.068],[-.342,-.030],[-.312,.040],[-.291,.110],[-.277,.170],[-.264,.222],[-.244,.254],[-.222,.0045,.264]]);U('O1',E('A','opS'),E('1','V1'),[[-.404,.013,-.098],[-.392,.010,-.066],[-.366,-.026],[-.330,.046],[-.306,.116],[-.291,.180],[-.276,.238],[-.250,.273],[-.212,.282],[-.190,.0045,.272]]);
   U('V2',E('C','vbS'),E('3','C3'),[[.146,.064,.092],[.137,.046,.100],[.1375,.020,.116],[.1405,.142],[.142,.186],[.138,.232],[.120,.266],[.094,.280],[.070,.0045,.270]]);U('V1',E('C','vrS'),E('3','V3'),[[.144,.066,.164],[.131,.052,.172],[.1245,.028,.186],[.121,.008,.204],[.116,.228],[.104,.0040,.252]])}
- else{const c=U('L2',E('L',LHI[0]),E('C','l2'),[[-.082,.090,.222],[-.056,.034,.222],[-.028,.212],[.014,.188],[.062,.158],[.102,.137],[.132,.006,.131],[.144,.030,.135],[.149,.059,.147]],r15,CU.cbr);U('L1',E('L',LHI[1]),E('C','l1'),[...parIN(c,.08,.74,8,.0037),[.1330,.022,.1400],[.1370,.046,.1500],[.1365,.066,.1680],[.1375,.0725,.1880]],r15,CU.cbl);
-  U('T1',E('T','t0'),E('A','inT'),[[-.186,.180,-.140],[-.206,.070,-.166],[-.204,.006,-.198],[-.190,.014,-.222]]);U('T2',E('T','t1'),E('A','gndT'),[[-.172,.190,-.152],[-.208,.090,-.178],[-.215,.006,-.206],[-.196,.0022,-.228],[-.166,.012,-.230]]);
-  U('O2',E('A','onT'),E('1','C1'),[[-.036,-.200],[-.022,-.120],[-.021,.050],[.004,.104]]);U('O1',E('A','opT'),E('1','V1'),[[-.050,-.200],[-.030,-.120],[-.029,.060],[.010,.124],[.052,.120]]);U('V2',E('C','vb'+k),E('3','C3'),[[.104,.065,.188],[.101,.050,.203],[.1005,.018,.224],[.1005,.250],[.1005,.376],[.090,.424],[.066,.436],[.050,.016,.424]]);U('V1',E('C','vr'+k),E('3','V3'),[[.105,.066,.254],[.106,.052,.271],[.1065,.022,.294],[.1065,.322],[.1055,.384],[.099,.420],[.086,.012,.426]])}
+ else{const c=U('L2',E('L',LHI[0]),E('C','l2'),[[-.084,.090,.220],[-.058,.034,.226],[-.030,.231],[.014,.236],[.062,.226],[.104,.206],[.138,.006,.196],[.150,.030,.200],[.155,.059,.212]],r15,CU.cbr);U('L1',E('L',LHI[1]),E('C','l1'),[...parIN(c,.08,.74,8,.0037),[.1390,.022,.2050],[.1430,.046,.2150],[.1425,.066,.2330],[.1435,.0725,.2530]],r15,CU.cbl);
+  U('T1',E('T','t0'),E('A','inT'),[[-.236,.180,-.166],[-.240,.080,-.186],[-.226,.008,-.212],[-.190,.0022,-.234],[-.160,.012,-.246]]);U('T2',E('T','t1'),E('A','gndT'),[[-.208,.185,-.172],[-.216,.085,-.190],[-.204,.007,-.206],[-.170,.0022,-.224],[-.138,.012,-.240]]);
+  U('O2',E('A','onT'),E('1','C1'),[[-.007,-.225],[-.014,-.130],[-.016,.110],[.006,.182]]);U('O1',E('A','opT'),E('1','V1'),[[-.026,-.225],[-.023,-.130],[-.024,.120],[.010,.203],[.052,.199]]);U('V2',E('C','vb'+k),E('3','C3'),[[.110,.065,.252],[.107,.050,.267],[.1060,.018,.288],[.1050,.314],[.1045,.435],[.094,.483],[.070,.495],[.054,.016,.483]]);U('V1',E('C','vr'+k),E('3','V3'),[[.111,.066,.318],[.112,.052,.335],[.1125,.022,.358],[.1125,.386],[.1095,.443],[.103,.479],[.090,.012,.485]])}
  // cables de red, por detrás de la mesa
  for(const [q,M_,D,a,b] of[['F',trM,TR.D,...RIG],['A',inM,IN.D,...RIP]]){const m=mul(X[q],M_,MX(a,b,-D,0,Math.PI)),p=V3(0,0,.05).applyMatrix4(m);cuCabRed(B0,m,[[p.x,-.450],[p.x+.01,-.520]])}
  B0.done();B0.g.visible=false;CBS[k]={c:B0.g,p:[]};
@@ -2711,7 +2711,7 @@ function cables(k){const l=LAY[k],f=q=>MX(q[0],0,q[1],0,q[2]),b=mul(MX(0,k==='S'
   // el de la fuente al amperímetro rodea a este por la izquierda, para no cruzarse con el que sale de él
   if(k==='S'){V('P1',E('F','ph'+p),E('2','I'+p),[p?[.348,.016,-.084]:[.328,.014,-.092],p?[.312,-.054]:[.305,-.066],[.250,-.040],[.180,-.020],[.100,-.004],[.000,.014],[-.080,.030],[-.128,.064],[-.1465,.120],[-.1480,.180],[-.143,.232],[-.128,.260],p?[-.116,.0045,.268]:[-.104,.0045,.268]]);V('P2',E('F','pl'+p),E('C','pbS'),[p?[.379,.005,-.090]:[.354,.004,-.094],p?[.366,-.058]:[.345,-.062],[.322,-.004],[.292,.046],[.264,.012,.078],[.246,.040,.095],[.229,.063,.107]]);
    V('A1',E('2','C2'),E('C','a'+p),[[-.034,.016,.254],[-.010,.0035,.270],[.040,.285],[.100,.2915],...(p?[[.150,.288],[.178,.0040,.276],[.190,.018,.260],[.1935,.045,.242],[.1935,.066,.218]]:[[.160,.291],[.208,.279],[.234,.012,.261],[.242,.040,.242],[.2430,.065,.220]])])}
-  else{V('P1',E('F','ph'+p),E('2','I'+p),[[.060,-.150],[.094,-.080],[.094,.050],[.112,.106]]);V('P2',E('F','pl'+p),E('C','pbT'),[[.092,-.150],[.101,-.080],[.101,.050],[.117,.098],[.156,.108],[.190,.116],[.207,.008,.136],[.209,.028,.160],[.200,.054,.180],[.186,.068,.189]]);V('A1',E('2','C2'),E('C','a'+p),p?[[.190,.112],[.222,.172],[.230,.270],[.208,.318],[.176,.012,.324],[.158,.046,.304],[.148,.066,.282]]:[[.190,.112],[.222,.172],[.234,.256],[.228,.300],[.214,.012,.318],[.202,.048,.302],[.197,.067,.280]])}
+  else{V('P1',E('F','ph'+p),E('2','I'+p),[[.073,-.135],[.0950,-.060],[.0955,.120],[.1140,.180]]);V('P2',E('F','pl'+p),E('C','pbT'),[[.088,-.138],[.1040,-.060],[.1045,.120],[.122,.172],[.160,.184],[.190,.190],[.2085,.2040],[.2125,.020,.2240],[.205,.052,.244],[.191,.068,.253]]);V('A1',E('2','C2'),E('C','a'+p),p?[[.200,.184],[.222,.204],[.229,.246],[.230,.330],[.212,.382],[.184,.012,.389],[.166,.046,.369],[.156,.066,.347]]:[[.200,.184],[.222,.204],[.229,.246],[.231,.320],[.225,.366],[.212,.012,.383],[.204,.048,.367],[.2025,.067,.345]])}
   CBS[k].p.push(Q)}}
 cables('S');cables('T');
 
@@ -3102,7 +3102,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('r0',.15,.18)&&
  LAB={};for(const k of['r0','rc','ta','cr','ka','r1','g1','g2','g3','of','am'])LAB[k]=+x[k];S={p:s.p?1:0,k:o.k.map((d,i)=>f(L(s.k,[])[i],0,FUE.max,d)),fe:s.fe===0?0:1,ae:s.ae===0?0:1,tr:0,mo:s.mo?1:0,ze:f(s.ze,-ZR,ZR,0),ga:e(s.ga,5,3),ta:e(s.ta,4,3),lz:s.lz===0?0:1,on:o.on.map((d,i)=>L(s.on,o.on)[i]?1:0),d:o.d.map((q,i)=>q.map((d,j)=>e(L(L(s.d,[])[i],[])[j],PDI.length-1,d)))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.03,.56],T:[.10,.60],P:[.06,.35]};
+const VW={S:[.03,.56],T:[.03,.686],P:[.06,.35]};
 // t: giro y altura en el móvil de pie, donde los polímetros quedan delante
 const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],enB=(x,y,d,a,e)=>()=>[PSO.w(BAN,x,y,0),d,(TALL?.0:BAN.rotation.y)+a,e];
 const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16,[.18,.62])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20,[.32,.80])},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},frk:{tap:redF,dbl:false},abk:{tap:redA,dbl:false},fi0:{tap:fijo(0),dbl:false},fi1:{tap:fijo(1),dbl:false},abt:{tap:descarga,dbl:false}};
