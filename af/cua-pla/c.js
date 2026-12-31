@@ -43,7 +43,7 @@ function filtros(dt){let mv=false;FIL.forEach((f,i)=>{const a=i===S.fi?1:0;f.a=a
   const k=ease2(f.u),A=f.casa,B=f.otro;A.getWorldQuaternion(qA);B.getWorldQuaternion(qB);f.g.position.lerpVectors(A.position,B.position,k);f.g.position.y+=.075*Math.sin(Math.PI*Math.min(1,k*1.02))*(1-.55*k);f.g.position.x-=0;f.g.quaternion.slerpQuaternions(qA,qB,sst(.10,.85,f.u));f.luz(k);f.som.material.opacity=1-sst(.0,.035,f.g.position.y);f.som.visible=f.som.material.opacity>.01});return mv}
 // corredera de la célula
 function corre(dt){const a=S.sh?1:0;if(D.shu===null)D.shu=a;let mv=false;if(D.shu!==a){D.shu=a>D.shu?Math.min(1,D.shu+dt/.16):Math.max(0,D.shu-dt/.16);mv=true}SHU.position.z=-.0240*D.shu;return mv}
-function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(RHE.g,l.rh);p(OPT,l.opt);M1.at(...l.m1);M2.at(...l.m2);[l.m1,l.m2].forEach(([x,z,a],i)=>{ROT[i].position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);ROT[i].rotation.y=a});
+function layout(){const l=LY(),p=(g,q)=>{g.position.set(q[0],0,q[1]);g.rotation.y=q[2]||0};p(FUE.g,l.fue);p(AMP.g,l.amp);p(RHE.g,l.rh);p(OPT,l.opt);M1.at(...l.m1);M2.at(...l.m2);[l.m1,l.m2].forEach(([x,z,a],i)=>{ROT[i].position.set(x+Math.sin(a)*l.rot,0,z+Math.cos(a)*l.rot);ROT[i].rotation.y=a;ROT[i].visible=!TALL});
  OPT.updateMatrixWorld(true);const m=mul(OPT.matrixWorld,MX(LX+LBX/2+TLA-FCU+.0002,YAX,0),AXP),q=new THREE.Vector3(),r=new THREE.Quaternion(),s=new THREE.Vector3();m.decompose(q,r,s);FIL.forEach((f,i)=>{f.casa.position.set(l.fil[i][0],0,l.fil[i][1]);f.casa.rotation.y=l.fil[i][2]||0;f.otro.position.copy(q);f.otro.quaternion.copy(r)});
  for(const k in CBS)CBS[k].g.visible=PLG.f[k].g.visible=(k==='T')===TALL;filtros(0);SC.updateMatrixWorld(true);wSync()}
 function wSync(){FUE.pon(S.on,D.lim);AMP.btn.g.position.z=-.0024*D.pb;AMP.ent(S.ae?S.mo:-1);RHE.set(S.rh);M1.pon(S.d1,!!S.m1,D.s1);M2.pon(S.d2,!!S.m2,D.s2);
@@ -72,7 +72,7 @@ function sesLoad(s,x,f){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('W',1.7,1.86)
  S={on:s.on?1:0,ae:s.ae===0?0:1,u:f('u',0,12,3),i:f('i',0,2,1),mo:s.mo?1:0,ze:f('ze',-ZR,ZR,0),ga:e('ga',5,4),ta:e('ta',4,2),rh:f('rh',0,1,.12),fi:e('fi',4,3),sh:s.sh?1:0,m1:s.m1?1:0,d1:e('d1',PDI.length-1,2),m2:s.m2?1:0,d2:e('d2',PDI.length-1,1)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.08,.56],T:[-.04,.62],P:[.08,.46]};
+const VW={S:[.08,.56],T:[.003,.597],P:[.08,.46]};
 // t: giro y altura en el móvil de pie, donde los polímetros y el reóstato quedan delante
 const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],KEYS={fue:{dbl:cerca(FUE.g,0,.10,0,.46,0,.34,[.18,.75])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.32,[0,.64])},opt:{dbl:cerca(OPT,0,.075,.02,.46,-.12,.42)},fbt:{tap:red_,dbl:false},abk:{tap:redA,dbl:false},abt:{tap:descarga,dbl:false},shu:{tap:tapa,dbl:false}};FILT.forEach((F,i)=>{KEYS['fil'+i]={tap(){unToque(()=>setFil(i))},dbl:()=>[FIL[i].g.getWorldPosition(V3()),.22,VW.S[0],.72]}});
 // mandos: se giran arrastrando alrededor de su eje o tocando un número de su escala. A: ángulo de la posición; I: posición de un ángulo (grados desde arriba, en sentido horario)
