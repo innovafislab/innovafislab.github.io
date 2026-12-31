@@ -1,0 +1,13 @@
+/* ================= lo que no se ve: el condensador, como un depósito que se llena ================= */
+// El profesor, 31 dic 2026: «que cuando se carga el condensador o se descarga, que se fuera como rellenando, como si fuera agua, con una franja roja […]. Aunque pongas las bolitas esas más menos, […] que se viera como un nivel que sube o baja».
+// El nivel es la tensión del condensador: arriba del todo, los 12 V que da la fuente como mucho. Así, con el mismo nivel, uno más ancho guarda más carga, igual que un depósito guarda más agua
+// nivelC(par, m, g, y0, H, R, Z, A): g, una envoltura algo mayor que el cuerpo, en la matriz m de par; el fondo, en y0, y el alto, H; R, su radio, o R y Z, medio ancho y medio fondo; A, cuánto tiñe (el cuerpo amarillo, más). Se pinta en su superficie, y por encima del nivel se ve, como a través de un vidrio, la cara de arriba del líquido. .pon(v): hasta dónde llega, de 0 a 1; negativo, no se ve
+const nivelC=(par,m4,g,y0,H,R,Z=0,A=.46)=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,extensions:{derivatives:true},uniforms:{uY:{value:y0},uC:{value:V3()},uB:{value:new THREE.Vector2(R,Z)},uA:{value:A}},
+  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform float uY,uA;uniform vec3 uC;uniform vec2 uB;varying vec3 vP;void main(){float w=fwidth(vP.y)+1e-7,s=clamp((uY-vP.y)/w+.5,0.,1.);vec3 d=vP-uC,q=vP+d*((uY-vP.y)/min(d.y,-1e-5));float r=uB.y>0.?max(abs(q.x)/uB.x,abs(q.z)/uB.y):length(q.xz)/uB.x,i=clamp((1.-r)/(fwidth(r)+1e-7)+.5,0.,1.)*step(d.y,-1e-5)*(1.-s),b=clamp((.00035-abs(vP.y-uY))/w+.5,0.,1.);vec3 c=mix(vec3(.84,.13,.11),vec3(1.,.55,.50),i);float a=max(max(uA*s,.52*i),.95*b);if(a<.004)discard;gl_FragColor=vec4(c,a);}'}),
+ q=augN(new THREE.Mesh(g,m)),v=V3();m4.decompose(q.position,q.quaternion,q.scale);q.renderOrder=5;q.visible=false;par.add(q);
+ q.onBeforeRender=(r,s,c)=>{m.uniforms.uC.value.copy(q.worldToLocal(v.setFromMatrixPosition(c.matrixWorld)));m.uniformsNeedUpdate=true};
+ return {q,pon(u){q.visible=u>.004;m.uniforms.uY.value=y0+H*Math.min(1,Math.max(0,u))}}};
+// en el mismo orden que CAG: el de 4,7 µF y los dos de 32
+const NIV=[nivelC(CCB.g,MX(-.0250,CN6.h,CN6.zi,0,-Math.PI/2),rbox(.0198,.0278,.0323,.0054,.007,4).translate(0,.0245,0),.0110,.0270,.0095,.01575,.66),
+ ...[1,-1].map(s=>nivelC(BOT.g,MX(s*B32.x,B32.h+.0006,0),lathe([[B32.R+.0012,-.0002],[B32.R+.0012,.0030],[B32.R+.0005,.0046],[B32.R+.0005,B32.H-.0040],[B32.R-.0009,B32.H-.0003],[B32.R-.0050,B32.H+.0004],[0,B32.H+.0004]],.0009,72),0,B32.H,B32.R))];

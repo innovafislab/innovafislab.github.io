@@ -16,11 +16,12 @@ let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x
 // R1, de la fuente al contacto a; R2, del común a las resistencias; R3, de estas al polímetro; B1, del polímetro al condensador; B2, del condensador a la fuente; B3, de la fuente al contacto b
 const HZ=haz(SC,{R1:['r'],R2:['r'],R3:['r'],B1:['b',150],B2:['b',150],B3:['b']}),HR=haz(SC,{M1:['n',110]},{r:.0032}),COR=corrientes(HZ,['R1','R2','R3','B1','B2','B3']);
 /* ================= rótulos en la mesa ================= */
-const RT={met:mesaT(0,0,0,'INTENSIDAD','I, en microamperios',.120),rc:mesaT(0,0,0,'R = 4 MΩ,  C = 4,7 µF','cuatro resistencias de 1 MΩ en serie',.138)};
+const RT={sw:mesaT(0,0,0,'CONMUTADOR','a: carga · b: descarga',.112),met:mesaT(0,0,0,'INTENSIDAD','I, en microamperios',.120),rc:mesaT(0,0,0,'R = 4 MΩ,  C = 4,7 µF','cuatro resistencias de 1 MΩ en serie',.138)};
 /* ================= lo que no se ve: las cargas de las armaduras (cada signo, 16 µC) ================= */
 // a cada lado del eje del condensador, las positivas y las negativas, por delante de su superficie; el conjunto gira para verse siempre de frente
 const QSG=16e-6,CAG=(()=>{const G=(O,x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);O.g.add(g);g.visible=false;return g},col=(s,X,y0,dy,n,z)=>Array.from({length:n},(_,i)=>[s*X[i%X.length],y0+dy*Math.floor(i/X.length),z]),L=[];
  const a=G(CCB,-.0250,CN6.h,CN6.zi);L.push({g:a,O:CCB,q:[1,-1].map(s=>cargas(a,col(s,[.0056],.0150,.0064,4,.0188),s,.0056))});
  for(const s of[1,-1]){const b=G(BOT,s*B32.x,B32.h,0);L.push({g:b,O:BOT,q:[1,-1].map(q=>cargas(b,col(q,[.0050,.0116],.0160,.0098,26,B32.R+.0008),q,.0058))})}return L})();
+//@@FILE niv.js
 /* ================= lo que se mueve ================= */
 mueven(QLT.g,QLP.g,QLN.g,...PUS.map(o=>o.g),HZ.B.g);const FIJA=()=>[QLT.g,QLP.g,QLN.g,...PUS.map(o=>o.g)]; // lo que se lleva de un sitio a otro (emo_des.js)

@@ -1,22 +1,37 @@
-# Carga de un condensador: el circuito con su interruptor, la carga que se acumula y la corriente, que disminuye. En el último caso, lo que cambia en cada parte. Lo mueve af/emo-carga-condensador/dib.js
+# Carga de un condensador: el circuito con su conmutador (en a, carga; en b, descarga), el condensador, que se llena y se vacía como un depósito, y la corriente. En el último caso, lo que cambia en cada parte. Lo mueve af/emo-carga-condensador/dib.js
+# El profesor, 31 dic 2026: «dices, al cerrar el interruptor, pero luego arriba lo único que pones es cargar y descargar. Y en el interruptor no se sabe cuál es el abierto o el cerrado […]. Que cuando se carga el condensador o se descarga, que se fuera como rellenando, como si fuera agua, con una franja roja […] que se viera como un nivel que sube o baja»
 from mov import *
 CAR='emo-carga-condensador'
+# x del centro del condensador; entre sus armaduras, de y1 a y2, el nivel
+XC,Y1,Y2=168,74,110
 def d(en,p):
-    t=lambda a,b:b if en else a;o='';q='_%s_'%'CRε'[p-1]
-    o+=P([(24,79),(24,34),(38,34)])+GC('sw',L(38,34,62,34,None,1.9))+Bc(38,34,2.6,'currentColor')+Bc(62,34,2.6,'currentColor')+P([(62,34),(80,34)])+RE(98,34,'_R_')+P([(116,34),(150,34),(150,76)])+CN(150,80,1)+P([(150,84),(150,132),(100,132)])+P([(74,132),(24,132),(24,89)])
-    o+=T(43,89,'_ε_',None,15)+T(130,85,'_C_',None,13,'end')+GC('io',''.join(Bc(0,0,2.8,NA) for i in range(8)))+MEo(87,132,'A',NA)+PIo(24,84)+T(48,17,t('interruptor','switch'),None,12)
-    o+=GC('mas',''.join(L(x-2.5,70,x+2.5,70,RO,1.5)+L(x,67.5,x,72.5,RO,1.5) for x in (139,146,154,161)))+GC('men',''.join(L(x-2.5,91,x+2.5,91,AZ,1.6) for x in (139,146,154,161)))
-    # la corriente, a lo largo del tiempo
-    x,y=204,126;o+=F(x,y,x+132,y,None,1.5,7)+F(x,y,x,24,None,1.5,7)+T(x+128,y+17,'_t_',None,14)+T(x-8,34,'_I_',NA,14,'end')+GC('i0',T(-7,4,'_I_~{0}',NA,13,'end'),TR(x,52))+PA('cv','',GR,1.5,'4 3')+PA('cu','',NA,2.3)+'<circle class="pu" r="0" fill="%s"/>'%NA
+    t=lambda a,b:b if en else a;o='';q='_%s_'%'CRε'[p-1];hw=11 if p==1 else 22
+    # el rótulo de lo que cambia, sencillo y doble
+    def dos(x,y,l,s,a):return GC('d1',T(x,y,'_%s_'%l,None,s,a))+GC('d2',T(x,y,'2_%s_'%l,None,s,a),NV) if '_%s_'%l==q else T(x,y,'_%s_'%l,None,s,a)
+    o+=P([(20,84),(20,30),(58,30)])+P([(58,58),(58,150)])+P([(88,44),(XC,44),(XC,Y1)])+P([(XC,Y2),(XC,150),(20,150),(20,93)])+ND(58,150)+GC('io',''.join(Bc(0,0,2.8,NA) for i in range(8)))
+    # el condensador: lo lleno, las armaduras y sus cargas
+    o+='<rect class="ni" x="%d" y="%d" width="%d" height="%d" fill="%s" opacity=".36"/>'%(XC-hw,Y1+8,2*hw,Y2-Y1-9,RO)+PA('nl','M%d %dH%d'%(XC-hw,Y1+8,XC+hw),RO,1.8)
+    o+=PA('ar','M%d %dH%dM%d %dH%d'%(XC-hw,Y1,XC+hw,XC-hw,Y2,XC+hw),None,2.8)
+    X=[XC+v for v in (-17,-7,7,17)];o+=GC('mas',''.join(L(x-2.5,Y1-7,x+2.5,Y1-7,RO,1.5)+L(x,Y1-9.5,x,Y1-4.5,RO,1.5) for x in X))+GC('men',''.join(L(x-2.5,Y2+7,x+2.5,Y2+7,AZ,1.6) for x in X))
+    a,b=(111,22) if p==2 else (105,34);o+='<rect class="re" x="%d" y="37" width="%d" height="14" rx="1.5"%s/>'%(a,b,st(None,1.7,FO))
+    o+=dos(122,31,'R',13,'middle')+dos(139,97,'C',13,'end')+MEo(113,150,'A',NA)+PIo(20,88)+dos(38,93,'ε',15,'start' if p==3 else 'middle')
+    # el conmutador, con las dos posiciones y lo que hace en cada una
+    o+=GC('sw',L(88,44,59.4,30.7,None,2.4))+''.join(Bc(x,y,2.9,'currentColor') for x,y in ((58,30),(58,58),(88,44)))
+    w=lambda k,x,y,l,s:'<g class="%s"><text x="%d" y="%d" font-size="12.5" fill="currentColor"><tspan font-weight="700">%s</tspan>: %s</text></g>'%(k,x,y,l,s)
+    o+=w('la',52,19,'a',t('carga','charge'))+w('lb',66,76,'b',t('descarga','discharge'))
+    # la corriente, a lo largo del tiempo: hacia arriba, la de carga; hacia abajo, la de descarga
+    x,y=216,92;o+=F(x,y,x+122,y,None,1.5,7)+F(x,156,x,16,None,1.5,7)+T(x+117,y+16,'_t_',None,14)+T(x+8,25,'_I_',NA,14,'start')+GC('i0',T(-6,4,'_I_~{0}',NA,13,'end'),TR(x,36))+GC('i1',T(-5,4,'−_I_~{0}',NA,13,'end'),TR(x,148)+' '+NV)+PA('cv','',GR,1.5,'4 3')+PA('cu','',NA,2.3)+'<circle class="pu" r="0" fill="%s"/>'%NA
     o+=GC('ta',PA('lt','',NA,1.1,'2 3')+T(0,0,t('37 % de _I_~{0}','37 % of _I_~{0}'),NA,12.5,'start').replace('<text','<text class="tp"')+GC('tt',T(0,17,'_τ_',None,14),TR(0,y)))
     # qué curva es cada una
-    o+=GC('le',L(270,32,288,32,NA,2.3)+T(294,36,'2'+q,None,13,'start')+L(270,50,288,50,GR,1.5,'4 3')+T(294,54,q,None,13,'start'),NV)
-    s=svg(344,154,o,t('Circuito en serie con una fuente, un interruptor, una resistencia R, un condensador C y un amperímetro. A la derecha, la corriente a lo largo del tiempo: empieza en I0 y disminuye de forma exponencial; en un tiempo tau baja al 37 por ciento.','Series circuit with a source, a switch, a resistor R, a capacitor C and an ammeter. On the right, the current over time: it starts at I0 and decreases exponentially; in a time tau it drops to 37 per cent.'))
+    o+=GC('le',L(286,24,302,24,NA,2.3)+T(308,28,'2'+q,None,13,'start')+L(286,42,302,42,GR,1.5,'4 3')+T(308,46,q,None,13,'start'),NV)
+    s=svg(344,164,o,t('Circuito en serie con una fuente, un conmutador, una resistencia R, un condensador C y un amperímetro. Con el conmutador en a, la fuente carga el condensador, que se va llenando. Con el conmutador en b, la fuente queda fuera y el condensador se vacía por la misma resistencia. A la derecha, la corriente a lo largo del tiempo: empieza en I0 y disminuye de forma exponencial; en un tiempo tau baja al 37 por ciento.','Series circuit with a source, a two-way switch, a resistor R, a capacitor C and an ammeter. With the switch at a, the source charges the capacitor, which fills up. With the switch at b, the source is left out and the capacitor empties through the same resistor. On the right, the current over time: it starts at I0 and decreases exponentially; in a time tau it drops to 37 per cent.'))
     u=[t('Con el doble de capacidad hace falta el doble de carga, y %s es el doble.','With twice the capacitance, twice the charge is needed, and %s is twice as long.')%it('τ'),
        t('Con el doble de resistencia, la corriente inicial es la mitad, y %s, el doble.','With twice the resistance, the initial current is half as large, and %s, twice as long.')%it('τ'),
        t('Con el doble de tensión en la fuente, la corriente es el doble, pero %s no cambia.','With twice the voltage in the source, the current is twice as large, but %s does not change.')%it('τ')]
-    return FIG(s,'cc%d'%p,[t('Al cerrar el interruptor, la corriente, %s, carga el condensador. Al principio es máxima, %s.','When the switch is closed, the current, %s, charges the capacitor. At first it is greatest, %s.')%(it('I'),it('I','0')),
-      t('La tensión del condensador se opone a la de la fuente. En un tiempo %s, %s baja al 37 %% de %s.','The voltage of the capacitor opposes that of the source. In a time %s, %s drops to 37 %% of %s.')%(it('τ'),it('I'),it('I','0')),u[p-1]],1)
+    N=lambda q:'<strong>%s</strong>'%q
+    return FIG(s,'cc%d'%p,[t('Con «Cargar», el conmutador pasa a %s, y la corriente, %s, va llenando el condensador. Al principio es máxima, %s.','With “Charge”, the switch goes to %s, and the current, %s, fills the capacitor. At first it is greatest, %s.')%(N('a'),it('I'),it('I','0')),
+      t('La tensión del condensador se opone a la de la fuente. En un tiempo %s, %s baja al 37 %% de %s.','The voltage of the capacitor opposes that of the source. In a time %s, %s drops to 37 %% of %s.')%(it('τ'),it('I'),it('I','0')),
+      t('Con «Descargar», pasa a %s. La fuente queda fuera, y el condensador se vacía por la misma resistencia, con la corriente al revés.','With “Discharge”, it goes to %s. The source is left out, and the capacitor empties through the same resistor, with the current reversed.')%N('b'),u[p-1]],1)
 DIB={'':lambda en:d(en,1),'p2':lambda en:d(en,2),'p3':lambda en:d(en,3)}
 EXP=[('pp pp1','',['Una fuente de fuerza electromotriz <i>ε</i> carga un condensador, de capacidad <i>C</i>, a través de una resistencia, <i>R</i>. A medida que el condensador se carga, la corriente, <i>I</i>, disminuye de forma exponencial. Lo que tarda en bajar al 37&nbsp;% de la inicial es la constante de tiempo, <i>τ</i>.','En esta parte se comparan tres capacidades, con la misma resistencia y la misma tensión.'],['A source of electromotive force <i>ε</i> charges a capacitor, of capacitance <i>C</i>, through a resistor, <i>R</i>. As the capacitor charges, the current, <i>I</i>, decreases exponentially. The time it takes to drop to 37&nbsp;% of the initial one is the time constant, <i>τ</i>.','In this part three capacitances are compared, with the same resistance and the same voltage.']),
  ('pp pp2','p2',['Una fuente de fuerza electromotriz <i>ε</i> carga un condensador, de capacidad <i>C</i>, a través de una resistencia, <i>R</i>. A medida que el condensador se carga, la corriente, <i>I</i>, disminuye de forma exponencial. Lo que tarda en bajar al 37&nbsp;% de la inicial es la constante de tiempo, <i>τ</i>.','En esta parte se comparan cuatro resistencias, con la misma capacidad y la misma tensión.'],['A source of electromotive force <i>ε</i> charges a capacitor, of capacitance <i>C</i>, through a resistor, <i>R</i>. As the capacitor charges, the current, <i>I</i>, decreases exponentially. The time it takes to drop to 37&nbsp;% of the initial one is the time constant, <i>τ</i>.','In this part four resistances are compared, with the same capacitance and the same voltage.']),
