@@ -56,8 +56,7 @@ CM.ME.em=1.19; // con la cinta junto a la cuerda se mira desde arriba, como hay 
 function setR(v){v=cl(v,0,RXM);if(v===S.rx)return;const f=CM.dentro();S.rx=v;if(f)CTA.ext(ESA(v));CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[0,.28],T:[.58,.36],P:[0,.28]}; // de pie, en diagonal: de frente, un montaje tan ancho quedaba pequeño y con media pantalla de cajones
-cabeCol=(f=>()=>!TALL&&f())(cabeCol); // y el recuadro, siempre abajo, que es donde sobra sitio
+const VW={S:[0,.28],T:[0,.30],P:[0,.28]}; // siempre de frente, también de pie en el móvil, aunque salga más pequeño: los modos hay que verlos de frente (el profesor, 31 dic 2026)
 function layout(){CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
@@ -65,7 +64,7 @@ const KEYS={...CM.keys,dsp:{dbl:cerG,kz:'gen'},gen:{dbl:cerG},amp:{grab(h,e){con
  vib:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.x-p.x;return {move(){const q=planePt(n,h.point);if(q)setX(q.x+o)}}},dbl:()=>[V3(D.x,.072,0),.36,.20,.34]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]},pes:{dbl:()=>[V3(XH-.02,YNU-.050,0),.32,-.30,.10]}};
 for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(h,e){if(AYT.primero(e))return null;REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(SWB,'sw');tag(VBO,'vib');tag(EJB,'vib');tag(CAB.C,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pes');
 // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones, y con todo el recorrido: el vibrador y sus cables, lo más a la izquierda, y la pesa, lo más abajo
-DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));for(const y of[0,.08])for(let i=0;i<8;i++)p.push(V3(XV1+.048*Math.cos(i*Math.PI/4),y,.048*Math.sin(i*Math.PI/4)));for(const [y,z] of[[.114,ZCN],[.105,ZCN+.083],[.003,ZCN+.09]])p.push(V3(UCR(0,0)-.005,y,z));for(const s of[-1,1])p.push(V3(XH+s*PP.R,yNudo(XV2)-LZO-PP.L,0));return p};
+DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));for(const y of[0,.08])p.push(V3(XV1-.048,y,0));for(const [y,z] of[[.114,ZCN],[.105,ZCN+.083],[.003,ZCN+.09]])p.push(V3(UCR(0,0)-.005,y,z));for(const s of[-1,1])p.push(V3(XH+s*PP.R,yNudo(XV2)-LZO-PP.L,0));return p};
 const HLG={amp:[KNB],vib:[VBO],dsp:[],sw:[SWB]};
 
 /* ================= la frecuencia, de cerca ================= */
