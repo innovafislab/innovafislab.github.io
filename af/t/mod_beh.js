@@ -1,7 +1,7 @@
 require('./base.js')({p:'_mod.html'},async T=>{const {p,ev,S,P,w,drag,ok,rueda}=T;let s;const mx=()=>ev(()=>Math.max(...__app.D.A)*1000),sl=async(i,v)=>p.locator('.msl input').nth(i).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v);
  // un punto del generador, en sus propias coordenadas
  const G=(x,y,z)=>ev(([x,y,z])=>{const g=__app.GNG,v=new THREE.Vector3(x,y,z).applyMatrix4(g.matrixWorld);return __app.scrP(v)},[x,y,z]);
- const a0=await mx();ok('al abrir: dos husos, con buena amplitud pero sin estar en el máximo',a0>4&&await ev(()=>Math.abs(__app.S().f-__app.arm(2))>.25),a0);const nod=()=>ev(()=>{const A=__app.D.A,m=Math.max(...A);let n=0;for(let i=1;i<A.length-1;i++)if(A[i]>A[i-1]&&A[i]>=A[i+1]&&A[i]>.4*m)n++;return n});ok('husos: 2',await nod()===2,await nod());
+ const a0=await mx();ok('al abrir: el modo fundamental, con buena amplitud pero sin estar en el máximo',a0>4&&await ev(()=>Math.abs(__app.S().f-__app.arm(1))>.14),a0);const nod=()=>ev(()=>{const A=__app.D.A,m=Math.max(...A);let n=0;for(let i=1;i<A.length-1;i++)if(A[i]>A[i-1]&&A[i]>=A[i+1]&&A[i]>.4*m)n++;return n});ok('husos: 1',await nod()===1,await nod());
  const f5=await ev(()=>__app.arm(5));await sl(1,f5.toFixed(1));await w(1900);ok('en f5 hay 5 husos',await nod()===5,[f5,await nod(),await mx()]);await sl(1,(f5+4).toFixed(1));await w(1900);const b=await mx();ok('fuera de la resonancia, casi quieta',b<3.6,b);
  await sl(2,0);await w(1800);ok('amplitud 0: quieta',await mx()<.05,await mx());await sl(2,80);await w(300);
  // los cuatro botones

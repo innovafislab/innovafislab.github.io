@@ -62,7 +62,7 @@ function sesLoad(s,x,f){if(!(Array.isArray(x.d)&&x.d.length===2&&x.d.every((v,i)
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 // De frente y desde arriba: el hilo, delante de todo; los aparatos, detrás, en alto
-const VW={S:[0,.625],T:[0,.625],P:[0,.50]};
+const VW={S:[0,.625],T:[.76,.52],P:[0,.50]}; // de pie, en diagonal, para que un montaje tan ancho se vea más grande
 function layout(){}
 const KEYS={hil:{tap:pulsa,dbl:()=>[V3(0,YC,0),.32,0,.30]},pal:{grab(h,e){const y0=e.clientY,x0=e.clientX,T0=S.T;return {move(q){setT(T0+((q.clientX-x0)-(q.clientY-y0))*.12)}}},dbl:()=>[V3(XT-.008,YE+.008,0),.20,-.25,.42]},din:{dbl:()=>[enD(XD()-XF-.12),.32,0,.40]},con:{dbl:()=>Math.cos(az)<-.15?CON.detras():CON.vista()},amp:{dbl:()=>Math.cos(az)<-.15?AMP.detras():AMP.vista()},lam:{dbl:()=>[V3(0,YC+.008,-.030),.34,.55,.42]},osc:{dbl:()=>[V3(OXX+.017,.135,OXZ-.013),.46,0,.24]}};
 // mandos del osciloscopio: se giran arrastrando o con la rueda; un toque en un número de la escala lleva el mando a él

@@ -4,8 +4,8 @@ const LFA=typeof LAF==='object'?LAF:null,G=LFA?LFA.g:9.8,MAS=.0200,FMN=1,FMX=120
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: densidad lineal de la cuerda (kg/m), rozamiento de la polea y anchura de las resonancias (Hz)
 function newLab(){return LFA?LFA.lab:{mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.34+rnd()*.05}}
 let LAB=newLab();const SESV=5;
-// Al abrir, la cuerda, de unos 64 cm, vibra con dos husos, cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
-const initState=()=>{const x=LFA&&LFA.x||-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/L+.3)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
+// Al abrir, la cuerda, de unos 64 cm, vibra en su modo fundamental (lo pidió el profesor, 31 dic 2026), cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
+const initState=()=>{const x=LFA&&LFA.x||-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/(2*L)+.2)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
 let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),C:new Float32Array(N0+1),Y:new Float32Array(N0+1),Z:new Float32Array(N0+1),t:0,ph:0,x:S.x,mx:0,qt:0,en:0};
 const cel=()=>Math.sqrt(MAS*G*LAB.p/LAB.mu),arm=n=>n*cel()/(2*(XP-S.x));
 // Las cuatro formas de la señal, todas con la misma altura, como suma de senos: [orden, amplitud, fase]
@@ -56,7 +56,8 @@ CM.ME.em=1.19; // con la cinta junto a la cuerda se mira desde arriba, como hay 
 function setR(v){v=cl(v,0,RXM);if(v===S.rx)return;const f=CM.dentro();S.rx=v;if(f)CTA.ext(ESA(v));CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[0,.28],T:[0,.30],P:[0,.28]};
+const VW={S:[0,.28],T:[.58,.36],P:[0,.28]}; // de pie, en diagonal: de frente, un montaje tan ancho quedaba pequeño y con media pantalla de cajones
+cabeCol=(f=>()=>!TALL&&f())(cabeCol); // y el recuadro, siempre abajo, que es donde sobra sitio
 function layout(){CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
@@ -64,14 +65,12 @@ const KEYS={...CM.keys,dsp:{dbl:cerG,kz:'gen'},gen:{dbl:cerG},amp:{grab(h,e){con
  vib:{grab(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.x-p.x;return {move(){const q=planePt(n,h.point);if(q)setX(q.x+o)}}},dbl:()=>[V3(D.x,.072,0),.36,.20,.34]},pol:{dbl:()=>[V3(XP-.012,.030,0),.44,-.30,.14]},pes:{dbl:()=>[V3(XH-.02,YNU-.050,0),.32,-.30,.10]}};
 for(let i=0;i<4;i++){KEYS['b'+i]=i<2?{grab(h,e){if(AYT.primero(e))return null;REP.i=i;REP.on=true;REP.t=S.on?.45:0;boton(i);return {move(){},end(){REP.i=-1;REP.on=false;REP.t=0;wSync();invalidate()}}},dbl:false}:{tap(){boton(i)},dbl:false};tag(BTB[i],'b'+i)}tag(GEN,'gen');for(const b of[CTA.T,CTA.H,CTA.K])tag(b,'cin');DGM.userData={k:'dsp',pick:true,noFit:true};tag(KNB,'amp');tag(SWB,'sw');tag(VBO,'vib');tag(EJB,'vib');tag(CAB.C,'vib');tag(PSO,'pol');tag(POL,'pol');tag(PEB,'pes');
 // al encuadrar se cuenta con lo que se abre la cuerda, para que no quede debajo de los botones, y con todo el recorrido: el vibrador y sus cables, lo más a la izquierda, y la pesa, lo más abajo
-DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));for(const y of[0,.08])p.push(V3(XV1-.048,y,0));for(const [y,z] of[[.114,ZCN],[.105,ZCN+.083],[.003,ZCN+.09]])p.push(V3(UCR(0,0)-.005,y,z));for(const s of[-1,1])p.push(V3(XH+s*PP.R,yNudo(XV2)-LZO-PP.L,0));return p};
+DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push(V3(XV1+(XP-XV1)*i/12,YC+y,0));for(const y of[0,.08])for(let i=0;i<8;i++)p.push(V3(XV1+.048*Math.cos(i*Math.PI/4),y,.048*Math.sin(i*Math.PI/4)));for(const [y,z] of[[.114,ZCN],[.105,ZCN+.083],[.003,ZCN+.09]])p.push(V3(UCR(0,0)-.005,y,z));for(const s of[-1,1])p.push(V3(XH+s*PP.R,yNudo(XV2)-LZO-PP.L,0));return p};
 const HLG={amp:[KNB],vib:[VBO],dsp:[],sw:[SWB]};
 
 /* ================= la frecuencia, de cerca ================= */
-// La frecuencia se lee en la pantalla del generador. Su recuadro solo sale si ahí, en la vista de partida, las cifras quedan demasiado pequeñas, como en un móvil en vertical, y se retira al acercarse al aparato. Se decide al encuadrar: durante la práctica nada aparece ni desaparece por sí solo. S_CI: lo que miden las cifras (px)
-let S_CI=0;const PIN=mkPin('pinL','<figure><figcaption>Generador</figcaption></figure>','La pantalla del generador, de cerca',{cls:'lect fix'}),FGE=PIN.el.firstChild;FGE.prepend(DSG.dom());RECU.on=true;
-{const f0=fitV0,ve=v=>{FGE.style.display=v?'':'none'};fitV0=()=>{ve(false);let r=f0();const d=V3(Math.cos(r.el)*Math.sin(r.az),Math.sin(r.el),Math.cos(r.el)*Math.cos(r.az)),z=r.tg.clone().addScaledVector(d,r.dist).sub(DGM.getWorldPosition(V3())).dot(d);
- S_CI=.0124*Math.cos(r.el)*box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*z);if(S_CI<(PM()?7.6:8)){ve(true);r=f0()}return r}}
+// La frecuencia se lee en la pantalla del generador, que en la escena queda pequeña. Por eso va también en un recuadro, abajo a la izquierda, siempre a la vista (lo pidió el profesor, 31 dic 2026). Se retira solo al acercarse al aparato, cuando sus cifras ya se ven así de grandes
+const PIN=mkPin('pinL','<figure><figcaption>Frecuencia</figcaption></figure>','La pantalla del generador, de cerca',{cls:'lect fix'});PIN.el.firstChild.prepend(DSG.dom());RECU.on=true;
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
 // La cuerda en cada instante, muy frenada. Su amplitud va cambiando poco a poco, como en el modo normal. Cuando se abre bastante, cada punto recorre una elipse estrecha: el movimiento hacia los lados va un cuarto de vuelta por detrás
@@ -93,4 +92,4 @@ mcSl(()=>CM.on?null:{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f
 mcActs([{h:()=>CM.on?IB+'<span>Ver el montaje</span>':S.on?'<span>Medir <i>L</i></span>':'<span>Encender el generador</span>',on:()=>CM.on?CM.hide():S.on?CM.show():red(1)}]);
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={AYU,D,CM,CTA,X00,ESA,XV1,XV2,PEG,RXM,CBK,yNudo,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC,get S_CI(){return S_CI}};
+const API={AYU,D,CM,CTA,X00,ESA,XV1,XV2,PEG,RXM,CBK,yNudo,setF,setA,setX,setR,boton,red,arm,modos,wSync,cel,CU,GN,GNG,SWG,VMO,EJE,MBV,CAB,XP,YC};
