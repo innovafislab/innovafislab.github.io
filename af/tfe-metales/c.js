@@ -63,6 +63,8 @@ GOL.L.push(k=>{SON.toca('mesa',{v:.55*k})||SON.mesa(k);SON.toca('alum',{v:.05*k,
 const VW={S:[.03,.40],T:[.05,.58],P:[.03,.38]},LY=()=>LAY[TALL?1:0];
 function coloca(){const o=LY();for(const [g,k] of[[GF,'f'],[GP,'p'],[GC,'c'],[GD,'d'],[GR,'r'],[BAL.g,'w']]){g.position.set(o[k][0],0,o[k][1]);g.rotation.y=o[k][2]}CAB.forEach((b,j)=>b.B.g.visible=j===(TALL?1:0));BAL.g.updateMatrixWorld(true);ponD();cual()}
 function layout(){coloca();SC.updateMatrixWorld(true);calorPos();wSync()}
+// de pie, la balanza también cuenta en el encuadre: está delante de todo, y si no, se corta por abajo
+DESK.more=()=>TALL?[-.054,.054].flatMap(x=>[-.064,.066].map(z=>V3(x,.004,z).applyMatrix4(BAL.g.matrixWorld))):[];
 function applyState(){PSR.fuera();D.k=S.m;D.sw=0;ponD();D.kv=S.vc;D.kf=S.vf;D.ki=S.il;D.po=S.on;POL.pon(S.vt);cual();red();D.tf=D.tt=D.tc=9;pantallas(0);wSync();invalidate()}
 function reinicio(){S=initState();D.T=[LAB.Ta,LAB.Ta];D.h=D.s=D.Tt=LAB.Ta;applyState();SC.updateMatrixWorld(true);BAKE.request();mcSync()}
 D.T=[LAB.Ta,LAB.Ta];D.h=D.s=D.Tt=LAB.Ta;
