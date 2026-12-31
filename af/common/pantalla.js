@@ -4,13 +4,17 @@
    En el móvil tumbado no sale, porque ahí la página ya se pone sola a pantalla completa (fsjs, también al final de la plantilla).
    En pantalla grande, los mandos, si van arriba, bajan 38 px para dejarles la esquina. Lo que una práctica pone ahí les hace sitio con dos variables que solo valen algo a pantalla completa: --pdm, lo que han bajado los mandos, para lo que va debajo de ellos (top:calc(110px + var(--pdm,0px))), y --pdy, en el móvil, la altura libre debajo de los símbolos (top:max(50px,var(--pdy,0px))). El encuadre los esquiva como al de la pantalla completa: por eso su caja lleva también la clase «pcb» (el primero de la página es siempre la cruz).
    Lo que una práctica pone arriba a la izquierda (las lecturas en columna, el «Cerrar» de lo que se mide en la propia escena, el aviso de la ayuda) empieza debajo del botón: --pcy es la altura a la que queda libre. El encuadre la tiene en cuenta porque deskLayout() llama a pcSitio() antes de calcularlo.
+   También pone la altura de la página en el móvil (--alto). El profesor, 31 dic 2026: «cuando yo giro el móvil y lo pongo en horizontal, muchos montajes aparecen cortados […] Es un fallo muy grave». A pantalla completa, Chrome de Android sigue contando en 100dvh la barra de direcciones, que ya no está (56 puntos de más): la página salía más alta que la pantalla y lo de abajo quedaba fuera. En un ordenador, o en un navegador de pruebas, no pasa, porque no tienen esa barra. La que vale es la menor de las que dice el navegador: 100svh, innerHeight y visualViewport.
    Es uno para todas. Cada página lo carga con una línea en su <head>, detrás de la de lib/ficha.js:  <script src="lib/pantalla.js"></script>
    Este es el original (rama taller, af/common/pantalla.js); el de la web, lib/pantalla.js, es una copia tal cual. */
 (function(){
-var D=document,H=D.documentElement,B,C,V,b,on=false,P=null,T=0,an=0,al=0,TUM='(orientation:landscape) and (max-height:520px)';
+var D=document,H=D.documentElement,B,C,V,b,on=false,P=null,T=0,an=0,al=0,TUM='(orientation:landscape) and (max-height:520px)',PEQ='(max-width:820px),(max-height:520px)';
 var cd,bf,bg,A,MOV='(max-width:820px) and (min-height:521px),(max-width:820px) and (orientation:portrait)',ESC='(min-width:821px) and (min-height:521px)'; // la ficha y la guía: su caja, sus dos símbolos y cómo estaba el panel al entrar; el móvil (sin contar el tumbado) y la pantalla grande
 var st=D.createElement('style');st.textContent=
- 'html body .pcb.pcb.fbtn{position:absolute;left:0;top:calc(100% + 6px);width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:8px;pointer-events:auto}'
+ // la altura de verdad de la pantalla: con html body:not(#_):not(#_) gana a la de la plantilla (100dvh), de pie y tumbado
+ '@media '+PEQ+'{html body:not(#_):not(#_){height:var(--alto,100vh)}}@supports (height:100svh){@media '+PEQ+'{html body:not(#_):not(#_){height:min(100svh,var(--alto,100svh))}}}'
++'@media '+PEQ+'{html body.pcom:not(#_) main>.left{bottom:auto;height:var(--alto,100%)}}'
++'html body .pcb.pcb.fbtn{position:absolute;left:0;top:calc(100% + 6px);width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:8px;pointer-events:auto}'
 +'.pcb.fbtn svg{width:17px;height:17px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
 // en el móvil, algo más de sitio para el dedo, sin quitárselo a los botones de encima
 +'@media (pointer:coarse){.pcb.fbtn::after{content:"";position:absolute;inset:-3px -9px -9px -8px}}'
@@ -43,6 +47,12 @@ var st=D.createElement('style');st.textContent=
 +'html body.pcom:not(#_) .zmw .ch{min-height:calc(var(--pcy) - 12px);align-items:flex-start;align-content:flex-start}html body.pcom:not(#_) .zmw .ch h3{padding-top:6px}'
 +'body.pcom.guide .left>.card>.ctls{z-index:60}body.pcom.guide .left>.card>.ctls::before{content:"";position:fixed;z-index:-1;left:0;top:0;right:0;height:var(--pch,80px);background:var(--bg,#fff);pointer-events:auto}html body.pcom.guide:not(#_) .side{top:var(--pch,80px)}}';
 D.head.appendChild(st);
+// La altura visible, la menor de las que da el navegador. Al girar el móvil o al entrar y salir de la pantalla completa llega en varios pasos: se vuelve a mirar un rato. Con el teclado abierto o la página ampliada con los dedos, lo que se ve es solo un trozo: no se toca. Si cambia, se avisa con un «resize», para que la escena se encuadre en la suya
+var ALT=0,ALV=[];
+function alto(){if(!matchMedia(PEQ).matches)return;var v=window.visualViewport,h=innerHeight,e=D.activeElement;if(e&&(e.isContentEditable||/^(textarea|select)$/i.test(e.tagName)||/^input$/i.test(e.tagName)&&!/^(range|checkbox|radio|button)$/.test(e.type)))return;
+ if(v){if(v.scale>1.02)return;h=Math.min(h,v.height)}h=Math.floor(h*10)/10;if(h<120||Math.abs(h-ALT)<.5)return;var p=ALT;ALT=h;H.style.setProperty('--alto',h+'px');if(p&&D.body)dispatchEvent(new Event('resize'))}
+function altos(){alto();ALV.forEach(clearTimeout);ALV=[60,200,450,900,1600].map(function(t){return setTimeout(alto,t)})}
+alto();addEventListener('resize',alto);['orientationchange','pageshow','load'].forEach(function(n){addEventListener(n,altos)});['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,altos)});if(window.visualViewport)visualViewport.addEventListener('resize',alto);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',altos);
 var fs=function(){return D.fullscreenElement||D.webkitFullscreenElement},en=function(){return H.lang==='en'},q=function(s){return D.querySelector(s)},movil=function(){return matchMedia('(max-width:820px),(max-height:520px)').matches};
 function pinta(){
  var t=on?en()?'Exit full screen (Esc)':'Salir de la pantalla completa (Esc)':en()?'Full screen':'Pantalla completa';
