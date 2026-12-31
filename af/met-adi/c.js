@@ -60,7 +60,7 @@ const PSR=pesAqui({b:BAL,d:1,dur:1.45,W:()=>LAB.m*1000,listo:()=>!CM.u[0],open()
  vista:()=>QTO?quieta():[BAL.plato().add(V3(0,.012,.020)),CAM.aspect>1?.37:.35/Math.min(1,CAM.aspect/.75),TALL?-.10:-.24,.66]}),fuera=()=>CM.on||PSR.on||CM.u[0]>0||PSR.u>0,ponCil=()=>CIL.position.copy(PSR.u>0?lugar(PSR.u,BAL.plato()):lugar(CM.u[0]));
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.05,.34],T:[.02,.50],P:[-.05,.32]};
+const VW={S:[-.05,.34],T:[-.02,.38],P:[-.05,.32]};
 const LK=()=>TALL?'T':'S';
 function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);BAL.g.position.set(L.w[0],0,L.w[1]);BAL.g.rotation.y=L.w[2];for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);if(TALL)DESK.extra.push(...[-1,1].map(k=>V3(k*.057,0,.070).applyMatrix4(BAL.g.matrixWorld)));CM.sync();if(CM.u[0]>0||PSR.u>0)ponCil()}
 // la cara de la barrera se lee desde el otro lado del tubo, por encima
@@ -109,7 +109,7 @@ mcActs([{go:true,h:()=>S.run?IS+'<span>Parar</span>':IP+'<span>Empezar</span>',o
 const IPO='<svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true"><path d="M6.500 1.200 V6 M3.700 2.900 A4.600 4.600 0 1 0 9.300 2.900" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg>';
 mcActs([{h:()=>IPO+'<span>Bomba</span>',on:bomba,act:()=>S.b>0},{h:()=>'<span>Barrera</span>',on(){if(WIN)WIN.hide();if(CM.on)CM.hide(false);if(PSR.on)PSR.hide(false);zoomTo('bar',...vBar())}}]);
 // la lámina, a la derecha del montaje; si no cabe, a la izquierda del barómetro. El profesor pidió (27 dic 2026) que no la cruzara ninguna varilla y que tuviera aire alrededor, para no saturar: si no lo hay en ningún lado, no se pone
-viste(LMN,{p:()=>LK()==='T'?[.17,.50]:[-.46,.38],k:[.90,.66],r:[.16,.3],yb:-.008,ai:.026,hz:{x:[.44,.60],t:[[.86,.325],[.80,.310],[.74,.295],[.68,.280]]},li:()=>{if(LK()==='T')return altosM(.14);const o=GO.position,b=GB.position;return [CAB.S.B,...BODIES.filter(q=>{for(let g=q.g;g;g=g.parent)if(g===GBA)return true;return false}),[[o.x-.080,0,o.z-.110],[o.x+.080,.330,o.z+.030]],[[o.x+.138,0,o.z-.112],[o.x+.162,.360,o.z-.092]],[[o.x+.080,YB-.007,o.z+ZBR-.007],[o.x+.236,YB+.007,o.z+ZBR+.007]],[[o.x+.080,YP-.022,o.z-.130],[o.x+.206,YP+.022,o.z-.070]],[[b.x-RBO,0,b.z-RBO],[b.x+RBO,.200,b.z+RBO]]]}});
+viste(LMN,{p:()=>LK()==='T'?[.20,.50]:[-.46,.38],k:[.90,.66],r:[.16,.3],yb:-.008,ai:.026,hz:{x:[.44,.60],t:[[.86,.325],[.80,.310],[.74,.295],[.68,.280]]},li:()=>{if(LK()==='T')return altosM(.14);const o=GO.position,b=GB.position;return [CAB.S.B,...BODIES.filter(q=>{for(let g=q.g;g;g=g.parent)if(g===GBA)return true;return false}),[[o.x-.080,0,o.z-.110],[o.x+.080,.330,o.z+.030]],[[o.x+.138,0,o.z-.112],[o.x+.162,.360,o.z-.092]],[[o.x+.080,YB-.007,o.z+ZBR-.007],[o.x+.236,YB+.007,o.z+ZBR+.007]],[[o.x+.080,YP-.022,o.z-.130],[o.x+.206,YP+.022,o.z-.070]],[[b.x-RBO,0,b.z-RBO],[b.x+RBO,.200,b.z+RBO]]]}});
 //@@FILE dib.js
 //@@FILE ayu.js
 const API={AYU,LMN,OS,PH:()=>PH,setU,crono,CM,CMV,SIM,lugar,simStep,simSettle,CIL,PSR,BAL,YV,YB,YHZ,LAY,CAB,GO,GB,GP,GT,GBA,GCR,CNT,CRO,baroAng,AU,KBO,setB,bomba,cero,setMo,GCT,vis:visor_,MANDOS:{AGU,KBO,KV,cero:GCT.cero.g,modo:GCT.modo.g}};
