@@ -79,7 +79,7 @@ let sA=null,sT=9;function suena(dt,giro){let d=sA===null?0:S.th-sA;d-=2*Math.PI*
 
 /* ================= el diámetro del cilindro, con el calibre, en el propio aparato ================= */
 // El calibre abraza el cilindro montado de delante atrás, por el trozo que la cinta deja libre: con la pata fija detrás y la regla por encima, hacia delante. Las patas bajan hasta pasar de la altura del eje, que es donde el cilindro es más ancho
-const XCA=()=>S.c===1?-.0076:-.0350,KVE=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({open(){if(D.run){D.run=false}if(AUGON)setAug(false)},P:CIL.map((c,i)=>({q0:53,a:36,b:70,sal:V3(0,.075,0),via:()=>[V3(CAL_T.position.x,.26,CAL_T.position.z),V3(-.14,.30,.03)],lo:()=>LAB.D[i],m:()=>new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)).setPosition(XCA(),YC+RC+.0030,-mm(LAB.D[i]/2)),v:()=>TALL?[V3(XCA()+.002,YC-.012,.030),.155/KVE(),-1.02,.42]:[V3(XCA()-.006,YC-.001,.010),Math.max(.30,.20/KVE()),-.98,.40]}))});
+const XCA=()=>S.c===1?-.0076:-.0350,KVE=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,CM=calAqui({open(){if(D.run){D.run=false}if(AUGON)setAug(false)},P:CIL.map((c,i)=>({q0:53,a:36,b:70,sal:V3(0,.075,0),via:()=>[V3(CAL_T.position.x,.26,CAL_T.position.z),V3(-.14,.30,.03)],lo:()=>LAB.D[i],m:()=>new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)).setPosition(XCA(),YC+RC+.0030,-mm(LAB.D[i]/2)),v:()=>TALL?[V3(XCA()+.002,YC-.012,.030),.155/KVE(),-1.02,.42]:[innerHeight<=520?V3(XCA()-.022,YC-.001,-.014):V3(XCA()-.006,YC-.001,.010),Math.max(.30,.20/KVE()),-.98,.40]}))});
 //@@FILE emo_enc.js
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.13,.36],T:[-.12,.36],P:[-.13,.36]};

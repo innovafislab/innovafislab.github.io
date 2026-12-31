@@ -40,7 +40,7 @@ function sesLoad(s,x,f){if(!(x.D>118&&x.D<122&&x.d>7&&x.d<9&&x.al>.38&&x.al<.48)
 /* ================= los dos diámetros interiores, con las orejas del calibre ================= */
 // El depósito se mide por la boca: el calibre se apoya en el borde, algo inclinado, con las orejas por dentro. El tubo, por su boca, con el depósito vacío: el calibre va de pie, con las orejas dentro del tubo
 const BIN=.46,KV=()=>2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,AN=()=>CAM.aspect>1,CM=calAqui({esp:.12,listo:i=>i===0||D.as&&D.y<=YMN+1e-6,P:[
- {in:1,q0:104,a:90,b:125,sal:V3(0,.045,.030),lo:()=>LAB.D,m:()=>MX(TX-LAB.D/2000,YT-.0022,0,-Math.PI/2-BIN).multiply(MX(0,-.030,0)),v:()=>AN()?[V3(TX+.004,YT,.002),Math.max(.28,.235/KV()),-.04,1.38]:[V3(TX+.022,YT,.020),.200/KV(),-.04,1.38]},
+ {in:1,q0:104,a:90,b:125,sal:V3(0,.045,.030),lo:()=>LAB.D,m:()=>MX(TX-LAB.D/2000,YT-.0022,0,-Math.PI/2-BIN).multiply(MX(0,-.030,0)),v:()=>AN()?[V3(TX+(innerHeight<=520?-.012:.004),YT,.002),Math.max(.28,.235/KV()),-.04,1.38]:[V3(TX+.022,YT,.020),.200/KV(),-.04,1.38]},
  {in:1,q0:5,a:3,b:12,sal:V3(.055,.010,0),lo:()=>LAB.d,m:()=>MX(XS+.0235,YO-LAB.d/2000,-.0015,0,0,Math.PI/2),v:()=>AN()?[V3(XS-.006,YO+.030,0),Math.max(.22,.13/KV()),.52,.24]:[V3(XS+.010,YO+.012,0),.105/KV(),.52,.24]}]});
 const medir=i=>CM.ir(i);
 
