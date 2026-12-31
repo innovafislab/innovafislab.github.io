@@ -717,7 +717,7 @@ function FIT(){if(FIT.v!==V0){FIT.v=V0;FIT.d0=V0[2]}TG.set(V0[3],V0[4],V0[5]);di
  if(O.length&&hit(proj(),0,0)){const dF=dist;let done=false;
   for(let d=dF;d<dF*3.2&&!done;d*=1.03){dist=d;centre(5);const q=proj(),[a,b,c,e]=ext(q),X0=mx-a,X1=1-mx-b,Y0=my-c,Y1=1-my-e,C=[];
    for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const tx=X0+(X1-X0)*i/10,ty=Y0+(Y1-Y0)*j/10;C.push([Math.abs(tx)+Math.abs(ty),tx,ty])}C.sort((u,w)=>u[0]-w[0]);
-   for(const [,tx,ty] of C){if(hit(q,tx,ty))continue;const keep=TG.clone();for(let k=0;k<6;k++){const r=ext(proj());move(a+tx-r[0],c+ty-r[2])}if(!hit(proj(),0,0)){done=true;break}TG.copy(keep)}}
+   for(const [,tx,ty] of C){if(hit(q,tx,ty))continue;const keep=TG.clone();for(let k=0;k<6;k++){const r=ext(proj());move(a+tx-r[0],c+ty-r[2])}const f=proj(),g=ext(f);if(!hit(f,0,0)&&g[1]<=1-mx*.5&&g[3]<=1-my*.5){done=true;break}TG.copy(keep)}}
   if(!done){dist=dF;centre(5)}}
  dist=Math.max(0.45,Math.min(4,dist));TG0.copy(TG);V0[2]=dist;FIT.k=key;FIT.kv=V0;FIT.r=[TG.clone(),dist]}
 
