@@ -82,6 +82,7 @@ const HLG={val:[KV.B],cro:[CRO.B],bal:[BAL.B]};
 /* ================= lo que se lee, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // el tubo y el barómetro se leen en la propia escena: aquí, solo lo que en ella queda del revés o pequeño
+//@@FILE met_doble.js
 const PIN=mkPin('pinL','','El contador de la barrera de luz y el cronómetro, de cerca',{cls:'lect fix'});
 // en el móvil, de pie, van siempre en columna y no cuentan en el encuadre: la disposición (LAY.T) no pone nada en esa esquina, y debajo va la bomba
 Object.defineProperty(PIN,'zone',{get(){const q=TALL&&box.clientHeight>400;if(q)PIN.el.classList.add('col');return !q}});

@@ -1,0 +1,2 @@
+// Doble toque en un recuadro (móvil): al recogerlo, el recuadro ya se ha encogido cuando el navegador reparte el doble clic, que le cae a lo que hubiera debajo, y la vista se iba a ese aparato. En la escena solo valen los dobles clics cuyos dos toques han empezado en ella
+{const T=[];addEventListener('pointerdown',e=>{T.push(!!(e.target.closest&&e.target.closest('.pin')));if(T.length>2)T.shift()},true);box.addEventListener('dblclick',e=>{if(T.some(q=>q)&&!e.target.closest('.pin'))e.stopImmediatePropagation()},true)}
