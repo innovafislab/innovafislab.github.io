@@ -2818,6 +2818,8 @@ const quieto=(el,f)=>{let k='',r=null;return br=>{const q=rectIn(el,br),z=el._rz
 // la lupa abarca TR grados y solo se desplaza cuando el extremo de la columna se acerca a uno de sus bordes
 let TCW=26;const dTer=quieto(RZ1,q=>{const TR=q.h<170?19:26,m=TVI.g.matrixWorld,at=y=>V3(0,y,0).applyMatrix4(m),dir=V3(0,0,-1).transformDirection(m),v=marca(D.tv);TCW=cl(TCW,v-.34*TR,v+.34*TR);drawOrtho(q,at(TVI.y(TCW)),dir,UPY,.0014*TR*q.w/q.h,{near:.0052,far:.0042,bg:CLARO,e:['y',at(TVI.y(0)).y,.0014,1.1]})});
 // el digital se lee en la propia escena
+// Doble toque en un recuadro (móvil): al recogerlo, el recuadro ya se ha encogido cuando el navegador reparte el doble clic, que le cae a lo que hubiera debajo, y la vista se iba a ese aparato. En la escena solo valen los dobles clics cuyos dos toques han empezado en ella
+{const T=[];addEventListener('pointerdown',e=>{T.push(!!(e.target.closest&&e.target.closest('.pin')));if(T.length>2)T.shift()},true);box.addEventListener('dblclick',e=>{if(T.some(q=>q)&&!e.target.closest('.pin'))e.stopImmediatePropagation()},true)}
 const PIN=mkPin('pinL','','El termómetro de vidrio, de cerca',{cls:'lect fix',draw(br){const v=CIR.q.visible;CIR.q.visible=false;dTer(br);CIR.q.visible=v}});
 PIN.el.append(fig('Termómetro de vidrio (°C)',RZ1));RECU.on=true; // de cerca, cuando ya se lee en el aparato, el recuadro se retira
 
