@@ -3636,7 +3636,7 @@ function sesLoad(s,x,f){const h=parteH(),p=MEC?1:h<0?Math.round(f('p',0,1,0)):h;
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[.80,.29],T:[.80,.29],P:[.80,.29]},CRA=.66; // CRA: hacia dónde mira el cronómetro
 // el cronómetro, a la derecha, derecho para quien mira (en el móvil en vertical, algo más atrás, para que no lo corte el borde); el calibre, a la izquierda y, en el móvil en vertical, delante
-function layout(){const t=TALL;CRG.position.set(t?.296:.342,0,t?-.126:-.050);CRG.rotation.y=CRA;CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?.06:-.16;CAL_T.position.set(t?.005:-.330,.0004,t?.128:.075);box.classList.toggle('alto',t);PUE._y=null;CM.sync();wSync()}
+function layout(){const t=TALL;CRG.position.set(t?.296:.342,0,t?-.126:-.050);CRG.rotation.y=CRA;CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?.06:-.16;CAL_T.position.set(t?.005:-.330,.0004,t?.128:.075);box.classList.toggle('alto',t);{const p=PINS.find(p=>p.el.id==='pinN');if(p){p.zone=t?false:undefined;if(t)p.el.classList.remove('col','dos')}}PUE._y=null;CM.sync();wSync()}
 // de cerca, el aparato queda en medio del hueco que dejan los recuadros, que van en una columna a la derecha. v: [punto al que se mira, distancia, giro, elevación]
 const alLado=v=>{const b=box.getBoundingClientRect(),p=PIN.el.getBoundingClientRect(),x=p.left-b.left;if(p.width<20||x<b.width*.5||p.height<b.height*.4)return v;const s=(b.width-x)*v[1]*Math.tan(CAM.fov*Math.PI/360)/b.height;v[0].x+=Math.cos(v[2])*s;v[0].z-=Math.sin(v[2])*s;return v};
 const KEYS={pue:{mar:1,grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0-(q.y-y0))}}}}),dbl:()=>alLado([PUE.localToWorld(V3(.090,.010,-.002)),.46,.62,.50])},rue:{tap:soltar,des:1,dbl:()=>alLado([W.getWorldPosition(V3()),.36,.74,.20])},sop:{dbl:()=>alLado([MO.localToWorld(V3(XM,TOP-.01,ZB)),.44,.62,.10])},chr:{dbl:()=>alLado([CRG.position.clone().add(V3(0,.010,0)),.24,CRA,1.0])}};
@@ -3676,7 +3676,7 @@ function regla(br){const o=MO.localToWorld(V3()),z=MO.localToWorld(V3(0,0,-1)).s
 // El calibre abraza el eje por la izquierda, entre el hilo y el tope, con la cara rotulada hacia quien mira. Con la rueda arriba: si está bajando, antes se vuelve a enrollar
 const FIL=Math.round(FI*1e3/.05)*.05,YJ=33,XK=.0520,EJM=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)),EN_=(x,y,z)=>MO.localToWorld(V3(x,y,z)),CM=calFis({lo:()=>FIL,sal:V3(0,.036,0),
  m:()=>mul(MO.matrixWorld,MX(-XK,YS+mm(YJ),-mm(FIL/2)),EJM),via:()=>[EN_(-.030,.42,.44),EN_(-XK-.002,YS+.050,.26)],listo:()=>D.f===0,
- v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[EN_(-XK-.012,YS+.019,.023),Math.max(.25,.20/K),-.52,.24]:[EN_(-XK,YS+.010,.020),.135/K,-.52,.24]},
+ v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[EN_(-XK-.012,YS+.019,.023),Math.max(.25,.20/K),-.52,.24]:[EN_(-XK,YS-.008,.020),.135/K,-.52,.24]},
  open(){if(S.r)sube();S.m=0;USO.ev('calibre');sig()},close(){sig()}});
 Object.assign(KEYS,CM.keys);
 
