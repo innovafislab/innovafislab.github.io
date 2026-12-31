@@ -102,7 +102,7 @@ let sT=9;function suena(dt){sT+=dt;if(sT<.07)return;sT=0;const G=caudal(D.P),e=D
 GOL.L.push(k=>{golpe(.028*k);D.te=Math.max(D.te,.55*k);SON.toca('mesa',{v:.55*k})||SON.mesa(k)});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.03,.38],T:[.08,.56],P:[.02,.36]};
+const VW={S:[.03,.38],T:[.02,.55],P:[.02,.36]};
 DESK.more=()=>[-1,1].map(s=>V3(s*.1310,.2900,-.5750).applyMatrix4(GC.matrixWorld)); // las puntas del manillar del carro: que no las tape el panel
 function coloca(){const i=TALL?1:0,o=LAY[i];for(const [g,q] of[[GA,o.a],[GT,o.t],[GC,o.b]]){g.position.set(q[0],0,q[1]);g.rotation.y=q[2]}CAS.forEach((b,j)=>b.g.visible=j===i);RED.forEach((b,j)=>b.g.visible=j===i);cual()}
 function layout(){coloca();SC.updateMatrixWorld(true);gasPos();wSync()}
