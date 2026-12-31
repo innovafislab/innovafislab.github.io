@@ -11,7 +11,7 @@ const KE=.5,LC=.110,xT=i=>LAB.L/1000*(1-i/5)+XE-X6+LC,LTT=()=>X1-X0+xT(0);functi
 const QD=u=>u*Math.PI*(LAB.D/2000)**2*1e6; // mL/s
 // al abrir: el agua a 25 cm, con el grifo abierto lo justo para que el nivel no se mueva
 const H00=.250,initState=()=>({y:H00,h:H00,V:0,t:0,st:0,rx:-20,q:4.2,m:0}); // nivel y nivel que se quiere (m), volumen del vaso (mL), cronómetro (s; st: 0 a cero, 1 recogiendo, 2 parado), regla y calibre (mm), qué se mide (0, el diámetro; 1, la distancia)
-let S=initState();const D={t:0,z:VZ0,gr:0,d0:0,d1:0,in:false,u:0,n:[0,0,0],as:0,y:H00,ga:0,vc:0}; // as: la tubería está parada para medir su boca; mientras, y y ga son el nivel y el grifo que se ven, y vc, de 0 a 1, cuánto se ha vaciado el cuello de la salida
+let S=initState();const D={t:0,z:VZ0,gr:0,d0:0,d1:0,in:false,u:0,n:[0,0,0],as:0,y:H00,ga:0,vc:0,gm:0};const GIR=15; // gm: el giro del mando del grifo (rad); GIR: lo que giraría con el caudal máximo // as: la tubería está parada para medir su boca; mientras, y y ga son el nivel y el grifo que se ven, y vc, de 0 a 1, cuánto se ha vaciado el cuello de la salida
 const hcol=i=>{const D1=LAB.D/1000,Re=D.u*D1/NU,k=D.u*D.u/(2*G);const y=D.as?D.y:S.y;return (D.vc?y:Math.min(y,HS))+KE*k+fric(Re)*xT(i)*k/D1};
 // Para medir la boca de la tubería hay que dejar de echar agua: el grifo se cierra y el depósito baja hasta la altura de la boca; entonces entra aire y el cuello se vacía. Al acabar, el depósito vuelve a llenarse, el agua pasa por encima del cuello (HCR) y todo queda como estaba. A cámara rápida (un segundo y medio), con la práctica parada mientras tanto
 const HCR=.0560;
@@ -25,7 +25,7 @@ function paso(dt){if(dt<=0)return true;const cr=CR.paso(dt);CM.paso(dt);if(para(
   D.z+=cl((S.st===1?VZ1:VZ0)-D.z,-h*.55,h*.55)}
  D.t+=dt;wSync(dt);return true}
 function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);const y=D.as?D.y:S.y,gr=D.as?D.ga:D.gr;LIQ.u.uHl.value=YA+y;CAU.upd(YA+y);NEC.pon(D.vc,y);LIQ.u.uRp.value.set(.0012*Math.min(1,gr/50),t*26,HX-TX,HZ);CHR.set(CR.txt);VA.set(S.V);
- if(VAS.position.z!==D.z)VAS.position.set(XC,YS+.0006,D.z);GR.M.rotation.y=-gr/QMX*6.5;
+ if(VAS.position.z!==D.z)VAS.position.set(XC,YS+.0006,D.z);D.gm+=cl((D.as?gr/QMX*GIR:angH(S.h))-D.gm,-dt*7,dt*7);GR.M.rotation.y=D.gm;
  // las columnas tiemblan un poco: el agua va en régimen turbulento
  const Re=D.u*LAB.D/1000/NU,kc=sst(2050,2500,Re)*(1-sst(3500,4200,Re)),ds=.0011*kc*(Math.sin(t*2.3)*Math.sin(t*.71+1)+.6*Math.sin(t*3.9+2)); // entre los dos regímenes, el flujo no es estacionario y las columnas oscilan más
  for(let i=0;i<6;i++){const h=Math.max(.0006,hcol(i)+ds*(1-i*.17)+.00035*k*(Math.sin(t*5.1+i*1.7)+.7*Math.sin(t*8.7+i*2.9)));D.n[i]=h;uNV.value[i]=h*1000;COL[i].c.scale.y=Math.max(.0006,h-.0040);COL[i].m.position.y=YA+h;COL[i].c.position.x=COL[i].m.position.x=COL[i].x}
@@ -36,11 +36,13 @@ function wSync(dt=0){const t=D.t%1000,Q=QD(D.u),k=Math.min(1,D.u/1.4);const y=D.
  JI.visible=gr>.3;if(JI.visible){const u=JI.u,h=Math.max(.002,HY-(YA+y)),v=.25+.4*gr/QMX;u.uP0.value.set(HX,HY,HZ);u.uV0.value.set(0,-v,0);u.uLt.value=(-v+Math.sqrt(v*v+2*G*h))/G;u.uTt.value=t;u.uR.value=.0042*Math.min(1,.45+gr/60)}
  if(AUGON)augStep(dt)}
 const sig=()=>{mcSync();invalidate()};
-// el grifo se regula solo: se abre o se cierra hasta que el nivel llega a la altura elegida, y entonces lo mantiene
+// el grifo se regula solo: se abre o se cierra hasta que el nivel llega a la altura elegida, y entonces lo mantiene. Su mando se ve en la posición de ese nivel, la del caudal que repone lo que sale: más abierto, más alto. Por eso girándolo se elige el nivel. angH: esa posición (rad); nivA: el nivel de una posición
+function angH(h){return QD(vel(h))/QMX*GIR}
+function nivA(t){let a=HMN,b=HMX;for(let i=0;i<24;i++){const m=(a+b)/2;angH(m)<t?a=m:b=m}return (a+b)/2}
 function setH(v){v=cl(Math.round(v*1000)/1000,HMN,HMX);if(v===S.h)return;S.h=v;sig()}
 // «Recoger agua»: el vaso, vacío, pasa bajo la salida y el cronómetro se pone en marcha a la vez, con el pequeño desfase de hacerlo a mano
 function recoger(){if((D.as||CM.on)&&S.st!==1)return;CR.libre();if(S.st===1){S.st=2;D.d1=.06+.14*rnd()}else{S.st=1;S.t=0;S.V=0;D.in=false;D.d0=.06+.14*rnd()}sig()}
-function applyState(){D.u=vel(S.y);D.gr=QD(D.u);D.z=S.st===1?VZ1:VZ0;VAS.position.z=9;VAP.fin();D.as=D.vc=0;RGG.scale.x=400/LAB.L;CM.sync();wSync();invalidate()}
+function applyState(){D.gm=angH(S.h);D.u=vel(S.y);D.gr=QD(D.u);D.z=S.st===1?VZ1:VZ0;VAS.position.z=9;VAP.fin();D.as=D.vc=0;RGG.scale.x=400/LAB.L;CM.sync();wSync();invalidate()}
 function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){if(!(x.D>6.8&&x.D<7.2&&x.L>396&&x.L<404&&Math.abs(x.e)<.03))return;LAB={D:+x.D,L:+x.L,e:+x.e};S={y:f('h',HMN,HMX,H00),h:f('h',HMN,HMX,H00),V:f('V',0,VMX),t:f('t',0,1e5),st:s.st?2:0,rx:f('rx',-40,40,-20),q:f('q',.5,LAB.D,4.2),m:s.m===1?1:0};if(!S.st)S.t=S.V=0}
 
@@ -56,7 +58,7 @@ const medir=i=>CM.ir(i);
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.12,.26],T:[-.30,.30],P:[-.12,.22]};
 function layout(){}
-const KEYS={gri:{grab(h,e){const x0=e.clientX,y0=e.clientY,g0=S.h;return {move(q){setH(g0+((q.clientX-x0)-(q.clientY-y0))*.0010)}}},dbl:()=>[V3(GX+.004,.265,GZ+.02),TALL?.50:.40,-.35,.30]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},...CR.keys(()=>[V3(.060,.015,.120),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>{const c=PIN.el.classList.contains('col'),w=c?.60:.50;return [V3(BX-(c?.075*w:0),YA+.16,0),w/KV(),0,.06]}}};
+const KEYS={gri:{grab:(h,e)=>agarra({k:'gri',c:()=>GR.M.localToWorld(V3(0,.032,0)),n:()=>V3(0,1,0).transformDirection(GR.M.matrixWorld),R:.022,g:()=>angH(S.h),s:t=>{setH(nivA(t));if(!D.as)D.gm=angH(S.h)},a0:angH(HMN),a1:angH(HMX)})(h,e),mar:1,dcl:0,dbl:()=>[V3(GX+.004,.265,GZ+.02),TALL?.50:.40,-.35,.30]},vas:{tap:recoger,des:1,dbl:()=>[V3(XC,-.02,D.z),.42,-.10,.60]},...CR.keys(()=>[V3(.060,.015,.120),.26,.05,.95]),...CM.keys,dep:{dbl:()=>[V3(TX,YA+S.y,.03),.34,-.12,.16]},tba:{dbl:()=>{const c=PIN.el.classList.contains('col'),w=c?.60:.50;return [V3(BX-(c?.075*w:0),YA+.16,0),w/KV(),0,.06]}}};
 tag(GR.K,'gri');tag(DEP,'dep');tag(RGL,'reg');tag(TBA,'tba');zonaV(SC,'dep',RO,YF,YT,TX);
 const HLG={gri:[GR.K],vas:[VA.g.children.find(q=>q.isMesh)]};HLG.vas=[];
 
