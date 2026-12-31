@@ -81,6 +81,8 @@ const HLG={pla:[PB],car:[CAR.B,...CAR.R.map(q=>q.B)]};
 const AEN=38;for(const g of[PLA,VAR,D5G])g.userData.noFit=true;
 DESK.more=()=>{const o=[],G=TALL||PM(),A=S.al>AEN+2?[0,15,30,45,S.al]:[0,10,20,30,AEN],M=A[4],q=(a,u,v,z)=>{const c=Math.cos(a),s=Math.sin(a);o.push(MO.localToWorld(V3(u*c-v*s,mm(PLI.h)+u*s+v*c,z||0)))};for(const g of A){const a=g*DEG;q(a,mm(PLI.u1),.020,.032);q(a,mm(PLI.u1),-.009,-.032);q(a,mm(PLI.ud)+.004,mm(PLI.vd))}
  if(G)for(const [g,k] of TALL?[[0,.93],[10,.93],[20,.93],[34,.93]]:[[0,.91],[15,.91],[30,.91],[M,.88]]){const a=g*DEG,t=DT.g+N5(masa(2),a)/K5;for(const e of[.4,.7,1])q(a,UC0-F2(masa(2),a)/K2,VC+t*k*e)}
+ // el de 5 N, tumbado en la mesa, por encima de los recuadros
+ if(TALL){const Y=V3(0,1,0).applyQuaternion(REP.q);for(const k of[0,.5,1])o.push(REP.p.clone().addScaledVector(Y,.012-k*(DT.T0+DT.L+.075)).setY(0))}
  // en el portátil, los recuadros van en una franja arriba: la varilla queda por debajo, y el dinamómetro de 5 N, por debajo de los botones
  if(!G){const alto=y=>o.push(MO.localToWorld(V3(.36,y,0)));for(const g of[0,20,AEN]){const a=g*DEG,x=mm(PLI.uv)*Math.cos(a)-mm(PLI.xv),y=mm(PLI.h-PLI.yv)+mm(PLI.uv)*Math.sin(a);alto(mm(PLI.yv)+y/Math.hypot(x,y)*mm(PLI.Lv)+.125)}
   for(const g of[0,15,26,34]){const a=g*DEG;alto(mm(PLI.h)+(UC0-F2(masa(0),a)/K2)*Math.sin(a)+(VC+DT.g+N5(masa(0),a)/K5)*Math.cos(a)+.030)}
