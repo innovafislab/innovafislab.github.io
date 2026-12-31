@@ -315,7 +315,7 @@ LNG.mas({"Botella de 10 litros": "10-litre bottle", "Manómetro inclinado": "Inc
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa azul de canto negro y, detrás, el laboratorio ================= */
-const SCN={tbl:{x0:-.68,x1:.52,z0:-.47,z1:.34},ty:.13,piv:[-.08,.06,-.08,.34],tall:470,lab:{az:-80}};
+const SCN={tbl:{x0:-.68,x1:.52,z0:-.47,z1:.34},ty:.13,piv:[-.08,.06,-.08,.34],tall:400,lab:{az:-80}};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();

@@ -331,7 +331,7 @@ const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // La mesa es honda porque, cuando la ventana es más alta que ancha, el montaje va en vertical
-const SCN={tall:400,tbl:{x0:-.66,x1:.66,z0:-.46,z1:.90},ty:.05,piv:()=>[OS.g.position.x,OS.g.position.z,.02,.14]};
+const SCN={tall:360,tbl:{x0:-.66,x1:.66,z0:-.46,z1:.90},ty:.05,piv:()=>[OS.g.position.x,OS.g.position.z,.02,.14]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();

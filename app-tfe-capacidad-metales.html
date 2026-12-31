@@ -304,7 +304,7 @@ LNG.mas({"Fuente de alimentación": "Power supply", "Balanza": "Balance", "Pesar
 const box=$('#v3'),cv=$('#cv');
 const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa azul de canto negro y, detrás, el laboratorio ================= */
-const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:470,lab:{az:60}};
+const SCN={tbl:{x0:-.62,x1:.62,z0:-.34,z1:.36},ty:.07,piv:[.02,.04,.02,.19],tall:340,lab:{az:60}};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
@@ -2577,7 +2577,7 @@ const BAL=balL(SC);BAL.g.userData.noFit=true;movil(GD);
 const LAY=[{f:[-.152,-.050,.15],p:[.170,-.040,-.15],c:[.030,.000,-.10],d:[.104,.118,.4],r:[-.128,.142,.05],w:[.0040,.1310,.03],
   a:[[[-.196,.026],[-.170,.036],[-.118,.030],[-.070,.012],[-.040,-.002]],[[-.164,.0030,.018],[-.150,.0066,.032],[-.126,.0030,.046],[-.088,.042],[-.052,.0026,.026]]],
   k:[[.070,.1180,.012],[.098,.0420,.030],[.120,.0030,.046],[.145,.054],[.158,.0060,.036]],n:[[-.215,-.300]]},
- {f:[-.080,-.100,.12],p:[.128,-.095,-.14],c:[.018,.078,-.10],d:[.130,.062,.4],r:[-.088,.180,.05],w:[.0830,.1890,-.05],
+ {f:[-.080,-.100,.12],p:[.128,-.095,-.14],c:[.018,.078,-.10],d:[.130,.062,.4],r:[-.088,.180,.05],w:[.0870,.1850,-.05],
   a:[[[-.124,-.026],[-.112,.004],[-.088,.040],[-.054,.060]],[[-.091,.0028,-.030],[-.084,.0034,.002],[-.072,.0078,.036],[-.063,.0078,.060],[-.053,.0050,.080]]],
   k:[[.052,.1180,.066],[.076,.0500,.036],[.090,.0030,.014],[.104,.002],[.117,.0060,-.012]],n:[[-.140,-.300]]}];
 const MLA=(o,k)=>MX(o[k][0],0,o[k][1],0,o[k][2]);
@@ -2957,6 +2957,8 @@ GOL.L.push(k=>{SON.toca('mesa',{v:.55*k})||SON.mesa(k);SON.toca('alum',{v:.05*k,
 const VW={S:[.03,.40],T:[.05,.58],P:[.03,.38]},LY=()=>LAY[TALL?1:0];
 function coloca(){const o=LY();for(const [g,k] of[[GF,'f'],[GP,'p'],[GC,'c'],[GD,'d'],[GR,'r'],[BAL.g,'w']]){g.position.set(o[k][0],0,o[k][1]);g.rotation.y=o[k][2]}CAB.forEach((b,j)=>b.B.g.visible=j===(TALL?1:0));BAL.g.updateMatrixWorld(true);ponD();cual()}
 function layout(){coloca();SC.updateMatrixWorld(true);calorPos();wSync()}
+// de pie, la balanza también cuenta en el encuadre: está delante de todo, y si no, se corta por abajo
+DESK.more=()=>TALL?[-.054,.054].flatMap(x=>[-.064,.066].map(z=>V3(x,.004,z).applyMatrix4(BAL.g.matrixWorld))):[];
 function applyState(){PSR.fuera();D.k=S.m;D.sw=0;ponD();D.kv=S.vc;D.kf=S.vf;D.ki=S.il;D.po=S.on;POL.pon(S.vt);cual();red();D.tf=D.tt=D.tc=9;pantallas(0);wSync();invalidate()}
 function reinicio(){S=initState();D.T=[LAB.Ta,LAB.Ta];D.h=D.s=D.Tt=LAB.Ta;applyState();SC.updateMatrixWorld(true);BAKE.request();mcSync()}
 D.T=[LAB.Ta,LAB.Ta];D.h=D.s=D.Tt=LAB.Ta;
