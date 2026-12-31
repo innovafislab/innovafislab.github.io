@@ -21,11 +21,9 @@ const VAR=w=>[w(-.0118,.150,-.1600),w(-.0110,.200,-.1600),w(-.0110,.265,-.1600),
 const LAY={S:{t:[.170,-.040,.0],l:-1,c:[-.182,.085,.10],g:[-.222,.348,1],n:-.300,
   v:{i:(A,Z,w,c)=>[c(.0740,.052),c(.106,.082),c(.166,.094),w(-.1120,null,.1120),...ENG(w,-1)],
    o:(A,Z,w,c)=>[c(.1290,.044),c(.156,.060),c(.192,.034),c(.202,-.030),w(-.142,null,-.120),w(-.078,.052,-.164),w(-.0330,.095,-.1610),...VAR(w)],
-   p:(A,Z,w,c)=>[w(.0120,.120,-.1130),w(-.034,.034,-.1070),w(-.084,null,-.0930),w(-.120,null,-.0800),c(.187,-.040),c(.186,.040),...CON(c).reverse()],N:(A)=>[sale(A,.050)]}},
- T:{t:[.112,-.092,.0],l:1,c:[-.050,.318,.0],g:[-.196,.352,.90],n:-.110,
-  v:{i:(A,Z,w,c)=>[c(.0720,.060),c(.112,.098),c(.186,.092),c(.205,.020),c(.205,-.150),w(.108,null,.114),...ENG(w,1)],
-   o:(A,Z,w,c)=>[c(.1290,.050),c(.158,.072),c(.186,.030),c(.186,-.190),w(.146,null,-.050),w(.100,null,-.1030),w(.056,.045,-.1330),w(.016,.088,-.1430),w(-.0060,.120,-.1500),...VAR(w).slice(1)],
-   p:(A,Z,w,c)=>[w(.0240,.120,-.1160),w(.058,.036,-.1060),w(.100,null,-.082),w(.130,null,-.010),c(.194,-.170),c(.186,-.020),c(.184,.050),...CON(c).reverse()],N:(A)=>[sale(A,.050)]}}};
+   p:(A,Z,w,c)=>[w(.0120,.120,-.1130),w(-.034,.034,-.1070),w(-.084,null,-.0930),w(-.120,null,-.0800),c(.187,-.040),c(.186,.040),...CON(c).reverse()],N:(A)=>[sale(A,.050)]}}};
+// en el móvil, de pie, lo mismo que en grande, más junto: la bomba a la izquierda, el pluviómetro a la derecha y la lámina encima de la bomba. Nada tapa nada
+LAY.T=Object.assign({},LAY.S,{t:[.170,-.040,.0],c:[-.168,.085,.08],g:[-.172,.372,1]});
 // en un móvil en horizontal sobra ancho y falta alto: la lámina va al lado, no encima
 LAY.W=Object.assign({},LAY.S,{g:[-.655,.275,.92]});let LK='S';const cualL=()=>TALL?'T':box.clientHeight<460&&box.clientWidth>1.5*box.clientHeight?'W':'S';
 const inv4=m=>{const q=new THREE.Matrix4();if(q.invert)q.copy(m).invert();else q.getInverse(m);return q};
@@ -66,7 +64,7 @@ function paso(dt){dt=Math.min(dt,.1);let mv=PAR.paso(dt),viv=false;const s=S;
  if(BOM.paso(dt))mv=true;CT+=dt;if(CT>.12||s.vel>1){CT=0;if(lee())refresca()}return mv?true:viv?2:false}
 const lee=()=>BOM.L.set(S.on?[TRE[S.T],S.d,mmss(S.s),lluvia()].join('|'):'off');
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[.02,.30],T:[.0,.42],P:[.02,.30]};
+const VW={S:[.02,.30],T:[.0,.34],P:[.02,.30]};
 function applyState(){BOM.T.pon(S.T);BOM.D.pon(S.d);BOM.R.pon(S.on);BOM.luz(S.on);BOM.led(S.f===1);PS=LU.TH*S.l;PLU.gira(PS);vuV=D.vu;GOT.limpia();lee();mcSync()}
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.q>.98&&x.q<1.02))return;LAB={q:+x.q};S=Object.assign(nuevo(),{T:Math.round(f('T',0,5,3)),d:Math.round(f('d',5,60,30)),f:Math.round(f('f',0,2,0)),s:f('s',0,3600,0),m:f('m',0,3.999,1),l:s.l<0?-1:1,n:Math.round(f('n',0,1000,0)),k:f('k',.93,1.07,1),vel:[0,1,10,60].includes(s.vel)?s.vel:1,on:s.on===0?0:1});if(S.s>S.d*60)S.s=S.d*60}
