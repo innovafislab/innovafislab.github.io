@@ -48,11 +48,13 @@ function hojaC(k,{w=.148,K=8,fit,pinta}){const O=apa(k),k0=(COARSE?.75:1)*K,h=w*
  O.esc=1;O.tam=e=>{O.esc=e;O.g.scale.setScalar(e)};O.vista=()=>{const t=2*Math.tan(CAM.fov*DEG/2);return [hacia(O.W,0,.002,0),Math.max(h*1.16/t,w*1.07/(t*CAM.aspect))*O.esc,O.g.rotation.y,1.22]};return O}
 const esqTit=q=>q.tx(LNG.t('Esquema del circuito','Circuit diagram'),105,16,10,'center',700);
 // generador, un componente a y otro b hasta la masa, y las dos sondas del osciloscopio. o: la onda; ca y cb, cómo se dibuja cada uno (res, bob o con); ta y tb, sus nombres; m: lo que mide cada canal
-function esqSerie(q,{o,ca,cb,ta,tb,m=[]}){const {T,R}=HOC,xG=37,yG=94,r=13.5,y=57,z=128,xa=72,xb=142,xc=180,xm=(xa+xb)/2,yc=(y+z)/2;esqTit(q);
+// Cada sonda lleva dos hilos, como en la mesa: la punta, del color del canal, y su pinza de masa, negra, que va al final del segundo componente
+function esqSerie(q,{o,ca,cb,ta,tb,m=[]}){const {T,R}=HOC,xG=32,yG=92,r=13.5,y=57,z=125,xa=66,xb=134,xc=168,xm=(xa+xb)/2,yc=(y+z)/2,yt=39.4;q.tx(LNG.t('Esquema del circuito','Circuit diagram'),105,14.2,10,'center',700);
  q.ln(R,2.3,[xG,yG-r],[xG,y],[xa,y]);q.ln(T,2.3,[xG,yG+r],[xG,z],[xm,z]);q.gen(xG,yG,r,o);q.tx(LNG.t('generador','generator'),xG+r+4,yG+2.8,8.2,'left');
  const l=q[ca](xm,y),h=q[cb](xc,yc,1);q.ln(T,1.6,[xa,y],[xm-l,y]);q.ln(T,1.6,[xm+l,y],[xc,y],[xc,yc-h]);q.ln(T,1.6,[xc,yc+h],[xc,z],[xm,z]);
- q.le(ta,xm,y-(ca==='con'?13:9.6),12.5);q.le(tb,xc-13,yc+4,12.5,'right');
- [xa,xb].forEach((a,i)=>q.son(i,a,y,34,m[i]));q.mas(xm,z);q.tx(LNG.t('masa','ground'),xm+11,z+9.4,8.2,'left');for(const [a,b] of[[xa,y],[xb,y],[xm,z]])q.pu(a,b)}
+ q.le(ta,xm,y+{res:17,bob:13.5,con:20.5}[ca],12.5);q.le(tb,xc-13,yc+4,12.5,'right');
+ q.ln(T,1.1,[xa,yt-10],[xa,20.5],[193,20.5],[193,z+7],[xc,z+7],[xc,z]);q.ln(T,1.1,[xb,yt-10],[xb,25],[186,25],[186,z],[xc,z]);q.tx(LNG.t('pinzas de masa','ground clips'),xc+3,z+15.6,8.2);
+ [xa,xb].forEach((a,i)=>q.son(i,a,y,yt,m[i]));q.mas(xm,z);q.tx(LNG.t('masa','ground'),xm-11,z+9.4,8.2,'right');for(const [a,b] of[[xa,y],[xb,y],[xm,z],[xc,z]])q.pu(a,b)}
 /* ----- el encuadre ----- */
 // La hoja ocupa el hueco que dejan los aparatos y así no los empequeñece. Si en una ventana quedaría cortada, o debajo de un recuadro o del panel, entra en la cuenta como uno más (salvo que el montaje saliera mucho más pequeño)
 function encHoja(O){if(!O.g.userData.noFit)return;const f=fitV0,NO=[],v=V3(),pt=(a,b)=>V3(a*O.w,0,b*O.h).applyMatrix4(O.W),
