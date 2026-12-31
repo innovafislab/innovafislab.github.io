@@ -2596,7 +2596,7 @@ function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.ev
 
 /* ================= el diámetro de cada esfera, con el calibre ================= */
 // La esfera se deja en la mesa, delante del vaso, con el taladro de delante atrás, para medirla donde no hay agujero. El calibre va inclinado (TCA), con la cara hacia arriba: la regla toca la esfera por detrás y las patas bajan por los lados sin llegar a la mesa
-const XME=.012,ZME=.165,YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>mul(MX(XME,rad(i),ZME,-TCA),MX(-rad(i),rad(i),-.0015)),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+.006,.026,ZME-.004),Math.max(.205,.170/K),-.08,.62]:[V3(XME+.018,.024,ZME-.004),.124/K,-.08,.62]}}))});
+const XME=.012,ZME=.165,YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>mul(MX(XME,rad(i),ZME,-TCA),MX(-rad(i),rad(i),-.0015)),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+.006,.026,ZME-.004),Math.max(.205,.170/K),-.08,.62]:[V3(XME+.018,.015,ZME+.003),.124/K,-.08,.62]}}))});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.18,.36],T:[-.24,.42],P:[-.16,.32]};
