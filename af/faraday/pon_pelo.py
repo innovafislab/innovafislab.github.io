@@ -1,6 +1,0 @@
-# el pelo, en la escena
-h=np.load(PELO);pp=h['p'];n,k,_=pp.shape;hc=bpy.data.hair_curves.new('pelo');hc.add_curves([k]*n);q=X(pp.reshape(-1,3)).astype(np.float32);hc.points.foreach_set('position',q.ravel());ta=np.linspace(0,1,k);hc.points.foreach_set('radius',(h['r'][:,None]*np.clip(1.15-ta**3*.95,.15,1)[None]).astype(np.float32).ravel());hc.set_types(type='POLY')
-at=hc.attributes.new('tono','FLOAT','CURVE');at.data.foreach_set('value',h['a'])
-ho=bpy.data.objects.new('pelo',hc);sc.collection.objects.link(ho)
-m=bpy.data.materials.new('pelo');nt,ns,ln=nodo(m);ns.remove(ns['Principled BSDF']);b=ns.new('ShaderNodeBsdfHairPrincipled');b.parametrization='COLOR';b.inputs['Roughness'].default_value=.34;b.inputs['Radial Roughness'].default_value=.45;hi=ns.new('ShaderNodeHairInfo');ln.new(hi.outputs['Random'],b.inputs['Random']);ra=ns.new('ShaderNodeValToRGB');an=ns.new('ShaderNodeAttribute');an.attribute_name='tono';ln.new(an.outputs['Fac'],ra.inputs[0]);e=ra.color_ramp.elements;e[0].position=0.;e[0].color=(.075,.068,.060,1);e[1].position=1.;e[1].color=(.72,.71,.69,1);q=e.new(.30);q.color=(.20,.19,.175,1);q=e.new(.55);q.color=(.50,.49,.47,1);ln.new(ra.outputs[0],b.inputs['Color'])
-ln.new(b.outputs[0],ns['Material Output'].inputs['Surface']);hc.materials.append(m)
