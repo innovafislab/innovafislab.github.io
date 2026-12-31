@@ -75,7 +75,7 @@ function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('r0',.15,.18)&&
  LAB={};for(const k of['r0','rc','ta','cr','ka','r1','g1','g2','g3','of','am'])LAB[k]=+x[k];S={p:s.p?1:0,k:o.k.map((d,i)=>f(L(s.k,[])[i],0,FUE.max,d)),fe:s.fe===0?0:1,ae:s.ae===0?0:1,tr:0,mo:s.mo?1:0,ze:f(s.ze,-ZR,ZR,0),ga:e(s.ga,5,3),ta:e(s.ta,4,3),lz:s.lz===0?0:1,on:o.on.map((d,i)=>L(s.on,o.on)[i]?1:0),d:o.d.map((q,i)=>q.map((d,j)=>e(L(L(s.d,[])[i],[])[j],PDI.length-1,d)))}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.03,.56],T:[.10,.60],P:[.06,.35]};
+const VW={S:[.03,.56],T:[.03,.686],P:[.06,.35]};
 // t: giro y altura en el móvil de pie, donde los polímetros quedan delante
 const cerca=(g,x,y,z,d,a,e,t)=>()=>[PSO.w(g,x,y,z),d,g.rotation.y+(TALL&&t?t[0]:a),TALL&&t?t[1]:e],enB=(x,y,d,a,e)=>()=>[PSO.w(BAN,x,y,0),d,(TALL?.0:BAN.rotation.y)+a,e];
 const KEYS={fue:{dbl:cerca(FUE.g,0,.098,0,.52,0,.16,[.18,.62])},amp:{dbl:cerca(AMP.g,0,.10,0,.46,0,.20,[.32,.80])},ban:{dbl:enB(.02,.165,.86,.12,.30)},ter:{dbl:enB(XT+.04,.225,.50,.30,.30)},lam:{dbl:enB(XL,.225,.34,.10,.22)},caj:{dbl:cerca(CAJ,0,.045,0,.36,0,.78)},fbt:{tap:rearma,dbl:false},frk:{tap:redF,dbl:false},abk:{tap:redA,dbl:false},fi0:{tap:fijo(0),dbl:false},fi1:{tap:fijo(1),dbl:false},abt:{tap:descarga,dbl:false}};
