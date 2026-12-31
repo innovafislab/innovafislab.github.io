@@ -157,7 +157,8 @@ const BAL=balL(SC);BAL.g.userData.noFit=true;
 /* ================= cada aparato en su sitio, y las gomas y los cables que los unen ================= */
 // [x, z, giro]: o, matraz y soporte (el tubo, siempre en el origen); b, botella; p, bomba; t, tubo secador; c, cronómetro; k, calibre; w, balanza; a, barómetro, [x, y] en la pared; e, giro del tubo acodado; l, hacia qué lado sale la llave. Una disposición apaisada (S) y otra para el móvil en vertical (T)
 const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1260,.3080],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG],w:[.3230,.0240,-7*DEG]},
- T:{o:[.0550,.0000,36*DEG],b:[-.0900,.0200,10*DEG],e:47*DEG,l:1,p:[-.0950,-.1720,46*DEG],t:[-.1870,.0180,-79*DEG],a:[-.0350,.3750],c:[.2050,.0740,-8*DEG],k:[-.1350,.2600,4*DEG],w:[.1650,.2230,-4*DEG]}};
+ // en el móvil, de pie, la bomba va a la izquierda, debajo de los recuadros, y no detrás de la botella
+ T:{o:[.0550,.0000,36*DEG],b:[-.0860,.0200,10*DEG],e:47*DEG,l:1,p:[-.2520,-.1280,80*DEG],t:[-.2520,.0300,-82*DEG],a:[-.0350,.3750],c:[.2050,.0740,-8*DEG],k:[-.1350,.2600,4*DEG],w:[.1650,.2230,-4*DEG]}};
 const MLA=(L,k)=>MX(L[k][0],0,L[k][1],0,L[k][2]),PT=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
 const CAB={},gr=GOMR+.0002,tz0=SCN.tbl.z0,RYT=-.150,RZT=tz0+.028,ENCM=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'}),
  // cae: el cable pasa el canto de atrás de la mesa en x, cuelga y entra en una toma del propio mueble, en e: no se queda cortado en el aire. RYT: altura del centro de las tomas; RZT: la cara de atrás del mueble
@@ -169,10 +170,10 @@ const VIA={S:{1:[[-.2620,gr,-.1790],[-.3010,gr,-.1680],[-.3270,gr,-.1420],[-.337
   2:[[-.3080,.0300,.1090],[-.3090,.0620,.1320],[-.3110,.1060,.1450],[-.3130,.1540,.1410],[-.3150,.2000,.1190],[-.3140,.2300,.0830]],
   3:[[-.1420,.0110,.0600],[-.1190,gr,.0860],[-.1080,gr,.1200],[-.1130,.0120,.1540],[-.1270,.0420,.1800],[-.1350,.0920,.1880],[-.1290,.1420,.1840],[-.1080,.1820,.1720],[-.0830,.1960,.1560]],
   4:[[.0600,.1300,-.1000],[.0640,.0980,-.1200],[.0680,.0660,-.1420],[.0700,.0360,-.1720],[.0700,.0120,-.2050],[.0680,.0028,-.2360],[.0660,.0028,-.2850],...cae(.0660,.0780)],5:[[-.0100,.0028,-.2360],[.0020,.0028,-.2800],...cae(.0040,-.0020)]},
- T:{1:[[-.1880,gr,-.0700]],
-  2:[[-.1630,.0300,.1790],[-.1640,.0620,.2020],[-.1660,.1060,.2150],[-.1680,.1540,.2110],[-.1700,.2000,.1890],[-.1690,.2300,.1530]],
+ T:{1:[],
+  2:[[-.2270,.0300,.1840],[-.2150,.0620,.2070],[-.2010,.1060,.2190],[-.1870,.1540,.2140],[-.1750,.2000,.1910],[-.1670,.2300,.1550]],
   3:[[.0030,.0110,.1300],[.0200,gr,.1560],[.0240,.0120,.1840],[.0170,.0420,.2080],[.0110,.0920,.2160],[.0200,.1420,.2120],[.0440,.1820,.1980],[.0740,.1980,.1780]],
-  4:[[.0447,.1300,-.1162],[.0362,.0980,-.1347],[.0265,.0660,-.1549],[.0200,.0360,-.1850],[.0180,.0120,-.2150],[.0180,.0028,-.2450],[.0200,.0028,-.2850],...cae(.0200,.0430)],5:[[-.0220,.0028,-.2850],...cae(-.0140,-.0370)]}};
+  4:[[.0447,.1300,-.1162],[.0362,.0980,-.1347],[.0265,.0660,-.1549],[.0200,.0360,-.1850],[.0180,.0120,-.2150],[.0180,.0028,-.2450],[.0200,.0028,-.2850],...cae(.0200,.0430)],5:[[-.2260,.0028,-.2900],...cae(-.2290,-.2520)]}};
 for(const k of['S','T']){const L=LAY[k],W=VIA[k],B=new Body(SC),O=CAB[k]={B,g:[]},o=MLA(L,'o'),b=MLA(L,'b'),p=MLA(L,'p'),t=MLA(L,'t'),e=mul(b,MX(0,0,0,0,L.e)),q3=v=>[v.x,v.y,v.z],eo=h=>q3(ELB.p.clone().addScaledVector(ELB.d,h).applyMatrix4(e)),v=h=>PT(b,L.l*h,YBO,ZVA),s=h=>q3(slAt(SLE+h).applyMatrix4(o)),
   // el tubo secador se recorre de su origen al otro extremo en S y al revés en T
   ts=h=>PT(t,L.l>0?h:TSL-h,.0106,0),y=YB-.0125,pl=(i,dx,dy,dz)=>PT(o,PLB[i]+dx,y+dy,ZPL+dz);

@@ -51,7 +51,7 @@ function sesLoad(s,x,f){if(!(x.p0>9e4&&x.p0<1e5&&x.d>11.8&&x.d<11.98&&x.m>.0045&
 
 /* ================= el diámetro del cilindro, con el calibre ================= */
 // El cilindro sale del tubo por la boca, que es por donde lo saca el aire si se tapa el orificio, y queda de pie en la mesa, entre las patas del calibre. Mientras está fuera nada oscila; al cerrar vuelve a entrar y sigue como estaba. QTO: la vista espera a que se le vea salir antes de seguirlo hasta la mesa
-let QTO=false;const quieta=()=>fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el]:[TG.clone(),dist,az,el],SIM=()=>TALL?[-.1000,.2850]:[-.0100,.1950],CM=calAqui({esp:1.25,listo:()=>!PSR.u,open(){QTO=true},close(){QTO=false},P:[{q0:22,a:11,b:40,sal:V3(0,.040,0),lo:()=>LAB.d,m(){const [x,z]=SIM();return MX(x-mm(LAB.d/2),.0004,z-.0300,-Math.PI/2)},v(){if(QTO)return quieta();const [x,z]=SIM(),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1.5?[V3(x+.002,.004,z-.030),.200,-.05,1.00]:CAM.aspect>1?[V3(x+.012,.004,z-.043),Math.max(.176,.150/K),-.05,1.00]:[V3(x+.018,.004,z-.038),.104/K,-.06,1.00]}}]});
+let QTO=false;const quieta=()=>fly?[fly.b.tg,fly.b.dist,fly.b.az,fly.b.el]:[TG.clone(),dist,az,el],SIM=()=>TALL?[-.1000,.2850]:[-.0100,.1950],CM=calAqui({esp:1.25,listo:()=>!PSR.u,open(){QTO=true},close(){QTO=false},P:[{q0:22,a:11,b:40,sal:V3(0,.040,0),lo:()=>LAB.d,m(){const [x,z]=SIM();return MX(x-mm(LAB.d/2),.0004,z-.0300,-Math.PI/2)},v(){if(QTO)return quieta();const [x,z]=SIM(),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1.5?[V3(x+.002,.004,z-.030),.200,-.05,1.00]:CAM.aspect>1?[V3(x+.012,.004,z-.043),Math.max(.176,.150/K),-.05,1.00]:[V3(x+.018,.004,z-.038+cl(.25*(CAM.aspect-.62),0,.030)),.104/K,-.06,1.00]}}]});
 // dónde está el cilindro con el avance u, de 0, en el tubo, a 1, en el punto q (la mesa o el plato de la balanza). Dentro del tubo sube recto; después, por el aire
 const lugar=(u,q)=>{const b=GO.worldToLocal(q||V3(SIM()[0],.0002,SIM()[1])),y=YV+OS.y;return ruta([V3(0,y,0),V3(0,YT-.012,0),V3(0,YT+.014,0),V3(0,YT+.048,0),V3(b.x*.55,YT*.86,b.z*.55),V3(b.x,b.y+.075,b.z),b],ease(u))};
 /* ================= la masa del cilindro, en la balanza ================= */
@@ -62,7 +62,7 @@ const PSR=pesAqui({b:BAL,d:1,dur:1.45,W:()=>LAB.m*1000,listo:()=>!CM.u[0],open()
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.05,.34],T:[.02,.50],P:[-.05,.32]};
 const LK=()=>TALL?'T':'S';
-function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);BAL.g.position.set(L.w[0],0,L.w[1]);BAL.g.rotation.y=L.w[2];for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);CM.sync();if(CM.u[0]>0||PSR.u>0)ponCil()}
+function layout(){const k=LK(),L=LAY[k];for(const [g,q] of[[GO,'o'],[GB,'b'],[GP,'p'],[GT,'t'],[GCR,'c']]){g.position.set(L[q][0],0,L[q][1]);g.rotation.set(0,L[q][2],0)}for(const q in SOM)SOM[q].position.set(L[q][0],0,L[q][1]);ELG.rotation.y=L.e;LLA.rotation.z=L.l>0?0:Math.PI;GBA.position.set(L.a[0],L.a[1],ROOM.a[2]);CAL_T.position.set(L.k[0],.0004,L.k[1]);CAL_T.rotation.set(-Math.PI/2,0,L.k[2]);BAL.g.position.set(L.w[0],0,L.w[1]);BAL.g.rotation.y=L.w[2];for(const j in CAB)CAB[j].B.g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(GBA);if(TALL)DESK.extra.push(...[-1,1].map(k=>V3(k*.057,0,.070).applyMatrix4(BAL.g.matrixWorld)));CM.sync();if(CM.u[0]>0||PSR.u>0)ponCil()}
 // la cara de la barrera se lee desde el otro lado del tubo, por encima
 const vBar=()=>[V3(0,YB,-.040).applyMatrix4(GO.matrixWorld),.33,Math.PI+GO.rotation.y-.10,.92],vCr=()=>[GCR.position.clone().add(V3(0,.015,0)),.28,LAY[LK()].c[2],.95];
 // el tornillo de la válvula: se gira arrastrándolo en círculo
@@ -83,6 +83,8 @@ const HLG={val:[KV.B],cro:[CRO.B],bal:[BAL.B]};
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
 // el tubo y el barómetro se leen en la propia escena: aquí, solo lo que en ella queda del revés o pequeño
 const PIN=mkPin('pinL','','El contador de la barrera de luz y el cronómetro, de cerca',{cls:'lect fix'});
+// en el móvil, de pie, van siempre en columna y no cuentan en el encuadre: la disposición (LAY.T) no pone nada en esa esquina, y debajo va la bomba
+Object.defineProperty(PIN,'zone',{get(){const q=TALL&&box.clientHeight>400;if(q)PIN.el.classList.add('col');return !q}});
 {const c=CHR.dom();PIN.el.append(fig('Contador',CNT.dom()),fig('Cronómetro',c));RECU.on=true;RECU.disp(c,CRO.pl)} // de cerca, cuando ya se lee en el aparato, su recuadro se retira
 
 /* ================= aire y presión (vista añadida: en el laboratorio no se ven) ================= */
