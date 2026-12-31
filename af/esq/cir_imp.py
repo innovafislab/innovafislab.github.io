@@ -3,7 +3,7 @@ from mov import *
 CAR='cir-imp'
 def d(en):
     t=lambda a,b:b if en else a;o=''
-    o+=P([(24,78),(24,40),(44,40)])+BO(44,40,88,4)+P([(88,40),(124,40),(124,72)])+RE(124,90,'',1)+P([(124,108),(124,140),(24,140),(24,103)])+AC(24,90.5)+T(68,26,t('bobina, _L_','coil, _L_'),None,12.5)+T(110,95,'_R_',None,13,'end')+K(147,72,147,108,'_V_~{R}',AZ,15,5)+T(42,95,'_V_~{g}',AM,13,'start')+GC('io',''.join(Bc(0,0,2.9,NJ) for i in range(9)))+T(108,33,'_I_',NJ,14)+T(42,111,t('generador','generator'),None,12,'start')
+    o+=P([(24,78),(24,40),(44,40)])+BO(44,40,88,4)+P([(88,40),(124,40),(124,72)])+RE(124,90,'',1)+P([(124,108),(124,140),(24,140),(24,103)])+T(68,26,t('bobina, _L_','coil, _L_'),None,12.5)+T(110,95,'_R_',None,13,'end')+K(147,72,147,108,'_V_~{R}',AZ,15,5)+T(42,95,'_V_~{g}',AM,13,'start')+GC('io',''.join(Bc(0,0,2.9,NJ) for i in range(9)))+ACo(24,90.5)+T(108,33,'_I_',NJ,14)+T(42,111,t('generador','generator'),None,12,'start')
     x,y=198,90;w=136;o+=F(x,y,x+w+8,y,None,1.4,7)+T(x+w+4,y+16,'_t_',None,13)+PA('v1','',AZ,1.6,'4 3','opacity=".55"')+PA('vg','',AM,2.3)+PA('vr','',AZ,2.3)+PA('cr','',GR,1.1,'2 3')+Bc(0,0,3.6,AM).replace('<circle','<circle class="pg"')+Bc(0,0,3.6,AZ).replace('<circle','<circle class="pr"')
     o+=T(x+4,30,'_V_~{g}',AM,13,'start')+T(x+38,30,'_V_~{R}',AZ,13,'start')
     o+=GC('dt',PA('l1','',NA,1.1,'2 3')+PA('l2','',NA,1.1,'2 3')+FL('a1',0,0,10,0,NA,1.5,7)+FL('a2',0,0,10,0,NA,1.5,7)+GC('tx',T(0,0,'Δ_t_',NA,13)))

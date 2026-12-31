@@ -3,7 +3,7 @@ from mov import *
 CAR='cir-rc'
 def d(en):
     t=lambda a,b:b if en else a;o=''
-    o+=P([(24,74),(24,36),(52,36)])+RE(70,36,'_R_')+P([(88,36),(124,36),(124,82)])+CN(124,86,1)+P([(124,90),(124,136),(24,136),(24,99)])+CU(24,86.5)+T(104,91,'_C_',None,13,'end')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(8)))+T(42,113,t('generador','generator'),None,12,'start')
+    o+=P([(24,74),(24,36),(52,36)])+RE(70,36,'_R_')+P([(88,36),(124,36),(124,82)])+CN(124,86,1)+P([(124,90),(124,136),(24,136),(24,99)])+T(104,91,'_C_',None,13,'end')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(8)))+Bc(24,86.5,12.5,FO)+CU(24,86.5)+T(42,113,t('generador','generator'),None,12,'start')
     o+=GC('mas',''.join(L(x-2.5,76,x+2.5,76,RO,1.5)+L(x,73.5,x,78.5,RO,1.5) for x in (113,120,128,135)))+GC('men',''.join(L(x-2.5,97,x+2.5,97,PZ,1.6) for x in (113,120,128,135)))+K(147,70,147,102,'_V_~{C}',AZ,15,5)
     x,y=206,136;w=120;o+=F(x,y,x+w+10,y,None,1.6,7)+F(x,y,x,20,None,1.6,7)+T(x+w+4,y+17,'_t_',None,13)+T(x-6,28,'_V_~{C}',AZ,13,'end');V0=y-86;o+=PA('fu','',AM,1.5,'5 4')+T(x-6,V0+5,'_V_~{0}',AM,13,'end')+PA('cu','',AZ,2.4)+'<circle class="pu" r="0" fill="%s"/>'%AZ
     ta=30;y6=y-86*.632;o+=GC('ta',L(x,y6,x+ta,y6,NA,1.2,'3 3')+L(x+ta,y6,x+ta,y,NA,1.2,'3 3')+Bc(x+ta,y6,3.4,NA)+T(x+ta,y+17,'_τ_',None,15)+T(x+ta+9,y6+12,t('63 % de _V_~{0}','63 % of _V_~{0}'),NA,13,'start'))

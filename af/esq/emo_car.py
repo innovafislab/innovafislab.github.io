@@ -3,8 +3,8 @@ from mov import *
 CAR='emo-carga-condensador'
 def d(en,p):
     t=lambda a,b:b if en else a;o='';q='_%s_'%'CRε'[p-1]
-    o+=P([(24,79),(24,34),(38,34)])+GC('sw',L(38,34,62,34,None,1.9))+Bc(38,34,2.6,'currentColor')+Bc(62,34,2.6,'currentColor')+P([(62,34),(80,34)])+RE(98,34,'_R_')+P([(116,34),(150,34),(150,76)])+CN(150,80,1)+P([(150,84),(150,132),(100,132)])+ME_(87,132,'A',NA)+P([(74,132),(24,132),(24,89)])+PI(24,84)
-    o+=T(43,89,'_ε_',None,15)+T(130,85,'_C_',None,13,'end')+GC('io',''.join(Bc(0,0,2.8,NA) for i in range(8)))+T(48,17,t('interruptor','switch'),None,12)
+    o+=P([(24,79),(24,34),(38,34)])+GC('sw',L(38,34,62,34,None,1.9))+Bc(38,34,2.6,'currentColor')+Bc(62,34,2.6,'currentColor')+P([(62,34),(80,34)])+RE(98,34,'_R_')+P([(116,34),(150,34),(150,76)])+CN(150,80,1)+P([(150,84),(150,132),(100,132)])+P([(74,132),(24,132),(24,89)])
+    o+=T(43,89,'_ε_',None,15)+T(130,85,'_C_',None,13,'end')+GC('io',''.join(Bc(0,0,2.8,NA) for i in range(8)))+MEo(87,132,'A',NA)+PIo(24,84)+T(48,17,t('interruptor','switch'),None,12)
     o+=GC('mas',''.join(L(x-2.5,70,x+2.5,70,RO,1.5)+L(x,67.5,x,72.5,RO,1.5) for x in (139,146,154,161)))+GC('men',''.join(L(x-2.5,91,x+2.5,91,AZ,1.6) for x in (139,146,154,161)))
     # la corriente, a lo largo del tiempo
     x,y=204,126;o+=F(x,y,x+132,y,None,1.5,7)+F(x,y,x,24,None,1.5,7)+T(x+128,y+17,'_t_',None,14)+T(x-8,34,'_I_',NA,14,'end')+GC('i0',T(-7,4,'_I_~{0}',NA,13,'end'),TR(x,52))+PA('cv','',GR,1.5,'4 3')+PA('cu','',NA,2.3)+'<circle class="pu" r="0" fill="%s"/>'%NA

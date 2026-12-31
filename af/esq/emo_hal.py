@@ -14,8 +14,8 @@ def d(en):
     o+=Ke(X+W,Y,X+W+D,Y-6,'',0,0,GR,9)+T(X+W+15,Y+3,t('espesor _d_','thickness _d_'),None,11.5-.6*en,'start')
     # corriente, de lado a lado
     o+=F(10,M,X-7,M,NJ,2.6,9)+T(28,M-8,'_I_',NJ,15)+F(X+W+D+5,M,X+W+D+40,M,NJ,2.6,9)
-    # campo eléctrico, de la carga positiva a la negativa
-    o+=GC('ee',''.join(F(x,Y+16,x,Y+H-15,VE,2.4,9) for x in (X+14,X+62,X+124,X+172))+T(X+133,M+24,'_E_',VE,15,'start'))
+    # campo eléctrico, de la carga positiva a la negativa. Sus flechas se apartan (dib.js) al paso de la carga que lleva dibujadas las dos fuerzas, para que no se mezclen
+    o+=GC('ee',''.join(GC('ea',F(x,Y+16,x,Y+H-15,VE,2.4,9)) for x in (X+14,X+52,X+134,X+172))+''.join(GC('el',T(x,M+24,'_E_',VE,15,'start'),NV if x<X+99 else '') for x in (X+23,X+143)))
     # las cargas de la corriente; en la del centro, las dos fuerzas
     o+='<defs><clipPath id="hal"><rect x="%s" y="%s" width="%s" height="%s"/></clipPath></defs><g clip-path="url(#hal)">'%(f(X+1),f(Y+1),f(W-2),f(H-2))
     for i in range(3):o+=GC('po',(FL('fm',0,-5,0,-23,VI,2.2,7)+FL('fe',0,5,0,23,VI,2.2,7) if i==1 else '')+QC(0,0,1,5.4)+(GC('tm',T(7,-12,'_F_~{m}',VI,12.5,'start'))+GC('te',T(7,22,'_F_~{e}',VI,12.5,'start')) if i==1 else ''),TR(X+31+62*i,M))

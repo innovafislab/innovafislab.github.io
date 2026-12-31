@@ -3,10 +3,10 @@ from mov import *
 CAR='amp-res'
 def d(en,k):
     t=lambda a,b:b if en else a;o=R(4,16,88,134,GR,1.3,'none',6)
-    o+=P([(28,84),(28,36),(44,36)])+RE(60,36,'',0,None,32)+P([(76,36),(110,36)])+PI(28,89)+P([(28,97),(28,134),(252,134),(252,100)])+T(60,59,'_R_~{i}',RO,14)+T(46,94,'_ε_',NA,15)+T(55 if k else 48,167,(t('adaptador de 5 V','5 V adapter') if k else t('pila','battery')),None,12.5)
+    o+=P([(28,84),(28,36),(44,36)])+RE(60,36,'',0,None,32)+P([(76,36),(110,36)])+P([(28,97),(28,134),(252,134),(252,100)])+T(60,59,'_R_~{i}',RO,14)+T(46,94,'_ε_',NA,15)+T(55 if k else 48,167,(t('adaptador de 5 V','5 V adapter') if k else t('pila','battery')),None,12.5)
     # el interruptor, el voltímetro, los reóstatos y el amperímetro
-    o+=GC('sw',L(110,36,128,36,None,1.8))+Bc(110,36,2.4,'currentColor')+Bc(128,36,2.4,'currentColor')+P([(128,36),(176,36)])+RE(196,36,'',0,None,40)+GC('fl',F(-16,16,16,-16,None,1.5,7),TR(196,36))+T(196,69,t('reóstatos','rheostats'),None,12.5)+P([(216,36),(252,36),(252,74)])+ME_(252,87,'A',NJ)
-    o+=ND(101,36)+ND(101,134)+P([(101,36),(101,72)])+ME_(101,85,'V',AZ)+P([(101,98),(101,134)])+T(97,20,t('clavija +','plug +') if k else t('borne +','terminal +'),None,12,'start')+T(97,151,t('clavija −','plug −') if k else t('borne −','terminal −'),None,12,'start')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(9)))+T(236,28,'_I_',NJ,14)
+    o+=GC('sw',L(110,36,128,36,None,1.8))+Bc(110,36,2.4,'currentColor')+Bc(128,36,2.4,'currentColor')+P([(128,36),(176,36)])+RE(196,36,'',0,None,40)+GC('fl',F(-16,16,16,-16,None,1.5,7),TR(196,36))+T(196,69,t('reóstatos','rheostats'),None,12.5)+P([(216,36),(252,36),(252,74)])
+    o+=ND(101,36)+ND(101,134)+P([(101,36),(101,72)])+ME_(101,85,'V',AZ)+P([(101,98),(101,134)])+T(97,20,t('clavija +','plug +') if k else t('borne +','terminal +'),None,12,'start')+T(97,151,t('clavija −','plug −') if k else t('borne −','terminal −'),None,12,'start')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(9)))+MEo(252,87,'A',NJ)+PIo(28,89)+T(257,31,'_I_',NJ,14,'start')
     # la fuerza electromotriz, repartida entre lo que llega a los bornes y lo que cae dentro
     x=296;o+='<rect class="b1" x="%s" y="36" width="28" height="98" fill="%s" opacity=".9"/><rect class="b2" x="%s" y="36" width="28" height="0" fill="%s"/>'%(x,AZ,x,RO)+R(x,36,28,98,None,1.3,'none',2)+T(x+14,28,'_ε_',NA,15)+GC('t1',T(x+14,0,'_V_','#fff',14))+GC('t2',T(x-5,0,'_I R_~{i}',RO,13,'end'))
     q=t('Un adaptador de 5 voltios','A 5 volt adapter') if k else t('Una pila','A battery')

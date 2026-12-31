@@ -7,7 +7,7 @@ def ter(k,x):return R(x-3.4,72,6.8,66,None,1.3,'none',3.4)+PA(k,'M%s 138V110'%x,
 def d(en):
     t=lambda a,b:b if en else a;o='';A,B2=126,264
     o+=D('M14 78L46 60V126L14 108Z',None,1.8,'rgba(201,154,60,.20)')+GC('lu',''.join(FL('lz',54,y,80,y,AM,2,7) for y in (78,97,116)))+T(30,146,t('foco','lamp'),AM,12.5)
-    o+=fra(A)+fra(B2)+ter('ta',A-26)+ter('tb',B2-26)+T(A,170,t('aire','air'),None,12.5)+T(B2,170,t('con más CO₂','with more CO₂'),None,12.5)+T(A-36,68,'_T_',RO,14,'end')+T(B2-36,68,'_T_',RO,14,'end')
+    o+=fra(A)+fra(B2)+ter('ta',A-26)+ter('tb',B2-26)+T(A,170,t('aire','air'),None,12.5)+T(B2,170,t('con más CO₂','with more CO₂'),None,12.5)+T(A-42,144,'_T_',RO,14,'end')+T(B2-42,144,'_T_',RO,14,'end')
     o+=GC('co',''.join(GC('mq',Bc(-6,0,2.3,RO)+Bc(6,0,2.3,RO)+Bc(0,0,3,AZ)+L(-6,0,6,0,None,1),TR(B2+a,b,g)) for a,b,g in ((-2,84,20),(24,102,-30),(2,124,50),(27,138,10))))
     o+=GC('ia',''.join(PA('q%d'%i,'',RO,1.6) for i in range(4)))+GC('ib',''.join(PA('w%d'%i,'',RO,1.6) for i in range(6)))+T((A+B2)/2,22,t('radiación infrarroja','infrared radiation'),RO,12.5)+L(B2+33,136,B2+45,128,GR,1)+T(B2+47,128,'CO₂',None,12.5,'start')
     s=svg(344,178,o,t('Un foco ilumina dos frascos, uno con aire y otro con más CO2. En el primero, la radiación infrarroja sale; en el segundo, el CO2 absorbe parte y la vuelve a emitir en todas direcciones, y su termómetro sube más.','A lamp lights two flasks, one with air and the other with more CO2. In the first one, the infrared radiation gets out; in the second one, the CO2 absorbs part of it and emits it again in all directions, and its thermometer rises more.'))

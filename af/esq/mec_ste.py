@@ -6,7 +6,7 @@ def d(en):
     # el eje no se mueve; el disco, con sus agujeros, gira a su alrededor. Debajo, el muelle
     o+=GC('di',C(0,0,Rd,None,2.1,'rgba(85,131,196,.13)')+''.join(C(k*15,0,3.6,None,1.3) for k in (-2,-1,1,2))+Bc(0,0,3,'currentColor')+C(0,0,3.6,None,1.3),TR(X-a,Y))
     o+=PA('mu','',None,1.6)+L(X+22,Y,X+60,Y+30,None,1.6)+Bc(X+60,Y+30,2.6,'currentColor')+C(X,Y,4.8,NJ,2.6)+Bc(X,Y,2,NJ)
-    o+=L(X+5,Y-5,X+36,Y-38,GR,1)+T(X+39,Y-40,t('eje de','axis of'),NJ,12.5,'start')+T(X+39,Y-25,t('giro','rotation'),NJ,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),None,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),None,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14,'currentColor')+GC('ta',T(0,0,'_a_',None,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5,'end'),TR(X-a+9,Y+21)))
+    o+=L(X+5,Y-5,X+45,Y-39,GR,1)+T(X+48,Y-40,t('eje de','axis of'),NJ,12.5,'start')+T(X+48,Y-25,t('giro','rotation'),NJ,12.5,'start')+T(X+46,Y+45,t('muelle','spiral'),None,12.5,'start')+T(X+46,Y+60,t('espiral','spring'),None,12.5,'start')+GC('ca',CO('cc',X-a,Y-14,X,Y-14,'currentColor')+GC('ta',T(0,0,'_a_',None,14),TR(X-a/2,Y-20))+GC('tc',T(0,0,t('centro','centre'),None,12.5,'end'),TR(X-a+9,Y+21)))
     o+=T(X-14,Y+86,t('el disco, desde arriba','the disc, from above'),None,12.5)
     # el ángulo frente al tiempo
     x,y=214,78;W=114;o+=F(x,y,x+W+10,y,None,1.5,7)+L(x,y-60,x,y+44,None,1.5)+T(x+W+6,y+17,'_t_',None,13)+T(x+7,y-54,t('ángulo del disco','angle of the disc'),AZ,12.5,'start')+GC('lv',T(x+7,y-40,t('con el eje en el centro','axis at the centre'),GR,11.5,'start'),NV)+PA('cv','',GR,1.6,'4 3')+PA('cu','',AZ,2.2)+'<circle class="pu" r="0" fill="%s"/>'%AZ+GC('gt',CO('ct',x,y+52,x+50,y+52,'currentColor')+GC('tt',T(0,17,'_T_',None,14),TR(x+30,y+52)))

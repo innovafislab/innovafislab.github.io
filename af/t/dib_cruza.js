@@ -1,0 +1,17 @@
+// dib_cruza.js es|en página…: a lo largo de toda la animación de cada guía, los rótulos que se pisan (PISA) y los que cruza una flecha, una línea o una pieza (CRUZA: hay que mirarlos, porque un rótulo puesto adrede sobre su pieza también sale). Antes, dib_ligeras.py y un servidor en la carpeta de la web. URL=http://localhost:8790/
+const {chromium}=require('playwright');(async()=>{const [l,...L]=process.argv.slice(2);const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox','--disable-gpu','--disable-background-networking']});const p=await b.newPage({viewport:{width:420,height:2600}});let n=0;
+await p.route('**/*',r=>/^(http:\/\/localhost|data:|blob:)/.test(r.request().url())?r.continue():r.abort());
+for(const g of L){await p.goto((process.env.URL||'http://localhost:8790/')+(l==='en'?'_m-':'_l-')+g,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(80);
+ const r=await p.evaluate(()=>{const R=new Map();const V=window.__ev?__ev('typeof DIBV==="undefined"?[]:DIBV'):[];for(const P of V){P.ve=false;cancelAnimationFrame(P.r);P.o.disconnect()}
+ const op=(e,svg)=>{let v=1;for(let a=e;a&&a!==svg;a=a.parentNode){const c=getComputedStyle(a);if(c.visibility==='hidden'||c.display==='none')return 0;v*=+c.opacity}return v};
+ const add=(k,q)=>{const a=R.get(k)||[];a.push(q);R.set(k,a)};
+ const mira=(svg,j,k,q)=>{const M=svg.getScreenCTM(),E=[];svg.querySelectorAll('text').forEach(e=>{const t=e.textContent.replace(/\u200b/g,'').trim();if(!t||op(e,svg)<.5)return;const b=e.getBoundingClientRect();E.push({e,t,x:b.left,y:b.top+b.height*.2,w:b.width,h:b.height*.58,c:getComputedStyle(e).fill})});
+  for(let a=0;a<E.length;a++)for(let c=a+1;c<E.length;c++){const u=E[a],v=E[c],ox=Math.min(u.x+u.w,v.x+v.w)-Math.max(u.x,v.x),oy=Math.min(u.y+u.h,v.y+v.h)-Math.max(u.y,v.y);if(ox>.5&&oy>1.5)add(j+'.'+k+' PISA «'+u.t+'» «'+v.t+'»',q)}
+  for(const u of E){const H=new Set();for(let i=1;i<8;i++)for(let m=1;m<4;m++)for(const h of document.elementsFromPoint(u.x+u.w*i/8,u.y+u.h*m/4)){if(!svg.contains(h)||h===svg||h.closest('text'))continue;if(H.has(h))continue;const s=getComputedStyle(h);const ho=op(h,svg)*(+s.strokeOpacity||1);if(ho<.45)continue;
+     const f=s.fill,fo=f==='none'?0:(+s.fillOpacity)*(f.startsWith('rgba')?+f.split(',')[3].replace(')',''):1),bb=h.getBoundingClientRect(),gr=bb.width*bb.height;
+     const linea=s.stroke!=='none',tapa=fo>.45&&gr<900;if(!(linea||tapa))continue;if(fo>.9&&linea&&gr>200&&bb.left<=u.x+1&&bb.right>=u.x+u.w-1&&bb.top<=u.y+1&&bb.bottom>=u.y+u.h-1&&f!=='none')continue; /* dentro de una caja */
+     H.add(h);const b1=h.tagName+(h.getAttribute('class')?'.'+h.getAttribute('class'):'')+(h.parentNode.getAttribute('class')?'<'+h.parentNode.getAttribute('class'):'')+' '+(s.stroke!=='none'?s.stroke:f);add(j+'.'+k+' CRUZA «'+u.t+'» '+b1,q)}}};
+ V.forEach((P,j)=>{const svg=(P.s.closest('figure')||P.s).querySelector('svg');for(let k=0;k<(P.T?P.T.length:0);k++){try{P.caso(k,0);let z=0;for(let q=.05;q<P.T[k];q+=.05){P.pinta(k,q,.05);if(++z%4===0)mira(svg,j,k,+q.toFixed(1))}}catch(e){add(j+'.'+k+' error '+e.message,0)}}});
+ return [...R].map(([k,a])=>k+'  ·'+a.length+'  '+a[0]+'…'+a[a.length-1])});
+ for(const x of r){n++;console.log(g.replace('app-','').replace('.html',''),x)}}
+console.log(n);await b.close()})().catch(e=>{console.log('FALLO',e.message.slice(0,300));process.exit(1)});

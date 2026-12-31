@@ -5,7 +5,7 @@ CAR='amp-esp'
 def d(en):
     t=lambda a,b:b if en else a;o='';X,Y,RA=150,84,76;HZ,HE='#ecbc2e','#c48f08' # el haz, amarillo como en la práctica (el profesor, 29 dic 2026)
     # campo hacia dentro del papel: con él, los electrones, de carga negativa, giran en ese sentido
-    o+=GC('ca',''.join(C(x,y,4,AZ,1.1)+L(x-2.4,y-2.4,x+2.4,y+2.4,AZ,1.1)+L(x-2.4,y+2.4,x+2.4,y-2.4,AZ,1.1) for x,y in ((X-90+30*i,Y-60+30*j) for i in range(6) for j in range(5))),'opacity=".55"')
+    o+=GC('ca',''.join(C(x,y,4,AZ,1.1)+L(x-2.4,y-2.4,x+2.4,y+2.4,AZ,1.1)+L(x-2.4,y+2.4,x+2.4,y-2.4,AZ,1.1) for x,y in ((X-90+30*i,Y-60+30*j) for i in range(6) for j in range(5) if (i,j)!=(1,1))),'opacity=".55"')
     o+=C(X,Y,RA,GR,1.8,'none')+PA('ha','',HZ,3.6)+GC('el',''.join(Bc(0,0,2.8,HE) for i in range(9)))
     o+=B(X-2,142,26,13,'currentColor',2)+FL('ra',X,Y,X,Y-40,None,1.6,7)+GC('tr',TH(0,0,'_R_',None,14))+GC('th',B(-13,-11,26,14,'var(--bg,#fff)',2)+T(0,0,t('haz','beam'),'#a87a00',12.5))
     o+=FL('ve',0,0,20,0,VE,2.5,8)+FL('fu',0,0,20,0,RO,2.5,8)+GC('tv',TH(0,0,'_v_',VE,15))+GC('tf',TH(0,0,'_F_',RO,15))

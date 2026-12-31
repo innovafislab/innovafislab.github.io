@@ -3,7 +3,7 @@ from mov import *
 CAR='cir-pot'
 def d(en):
     t=lambda a,b:b if en else a;o=''
-    o+=R(6,18,96,128,GR,1.3,'none',6)+P([(28,80),(28,40),(46,40)])+RE(64,40,'')+P([(82,40),(148,40),(148,68)])+PI(28,85)+P([(28,93),(28,128),(148,128),(148,104)])+RE(148,86,'_R_~{e}',1,NA)+T(163,107,t('carga','load'),NA,12.5,'start')+T(64,62,'_R_~{th}',None,13)+T(46,92,'_V_~{th}',None,13,'start')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(9)))
+    o+=R(6,18,96,128,GR,1.3,'none',6)+P([(28,80),(28,40),(46,40)])+RE(64,40,'')+P([(82,40),(148,40),(148,68)])+P([(28,93),(28,128),(148,128),(148,104)])+RE(148,86,'_R_~{e}',1,NA)+T(163,107,t('carga','load'),NA,12.5,'start')+T(64,62,'_R_~{th}',None,13)+T(46,92,'_V_~{th}',None,13,'start')+GC('io',''.join(Bc(0,0,2.8,NJ) for i in range(9)))+PIo(28,85)
     o+=ND(116,40)+ND(116,128)+T(116,32,'A',None,12.5)+T(116,144,'B',None,12.5)+T(5,162,t('circuito equivalente','equivalent circuit'),None,12,'start')
     # la carga, y lo que le llega
     o+=T(214,30,t('carga, _R_~{e}','load, _R_~{e}'),NA,12.5,'start')+L(214,42,334,42,GR,3)+L(274,37,274,47,None,1.5)+T(274,62,'_R_~{th}',None,13)+GC('re',Bc(0,0,5.5,NA),TR(274,42))

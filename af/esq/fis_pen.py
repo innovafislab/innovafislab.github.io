@@ -2,11 +2,11 @@
 from mov import *
 CAR='fis-pen'
 def d(en):
-    t=lambda a,b:b if en else a;X,Y=112,14;o=TE(X-40,X+40,Y)
+    t=lambda a,b:b if en else a;X,Y=112,14;o=TE(X-40,X+40,Y)+GC('pl',L(20,-5,56,-5,GR,1),TR(X,Y+97))
     o+=L(X,Y,X,Y+150,GR,1.1,'3 3')+PA('hi','M%s %sL%s %s'%(X,Y,X-40,Y+88),None,1.5)+GC('es',Bc(0,0,9,NA),TR(X-40,Y+88))+FL('pe',X-40,Y+88,X-40,Y+128,RO,2.2,8)+FL('co',X-40,Y+88,X-20,Y+97,VE,2.6,8)+PA('cp','',GR,1.1,'3 3')
     o+=GC('tp',T(0,0,t('peso','weight'),RO,12.5),TR(X-40,Y+142))+GC('tc',T(0,0,t('componente','tangential'),VE,12.5,'start')+T(0,15,t('tangencial','component'),VE,12.5,'start'),TR(160,60))
     # la puerta, en el punto más bajo
-    o+=GC('pu',R(-19,-13,38,26,None,1.6,'none',3)+'<circle class="ha" r="2.6" fill="%s"/>'%RO+T(28,-1,t('puerta','gate'),None,12.5,'start')+T(28,14,t('y su haz','and its beam'),RO,12.5,'start'),TR(X,Y+97))
+    o+=GC('pu',R(-19,-13,38,26,None,1.6,'none',3)+'<circle class="ha" r="2.6" fill="%s"/>'%RO+T(60,-1,t('puerta','gate'),None,12.5,'start')+T(60,14,t('y su haz','and beam'),RO,12.5,'start'),TR(X,Y+97))
     # la longitud y el cronómetro
     o+=CO('dl',34,Y,34,Y+97,'currentColor')+GC('tl',T(0,0,'_l_',None,14,'end'),TR(27,Y+53))+L(40,Y,X-44,Y,GR,1,'2 3')+PA('ll','M40 %sH%s'%(Y+97,X-22),GR,1,'2 3')
     o+=C(276,64,31,None,1.8)+PA('se','','none',1,None,'','%s'%PZ)+PA('ag','M276 64V38',None,1.8)+Bc(276,64,2.6,'currentColor')+R(271,25,10,7,None,1.6,'none',1.5)+T(276,114,t('contador de la','counter of the'),None,12.5)+T(276,130,t('puerta, _T_','gate, _T_'),None,12.5)

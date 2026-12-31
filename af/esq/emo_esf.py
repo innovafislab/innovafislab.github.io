@@ -8,7 +8,7 @@ def med(x):
     return P([(x,46),(x,76)])+CN(x,80,1)+L(x,84,x,118)+tie(x,127)+T(x-16,98,'_C_~{ca}',None,13,'end')+P([(x,46),(x+66,46),(x+66,65)])+C(x+66,80,15)+GC('ag',L(0,6,0,-9,AZ,2),TR(x+66,80))+Bc(x+66,86,2,AZ)+T(x+88,66,'_V_~{1}',AZ,14)+P([(x+66,95),(x+66,110),(x,110)])+ND(x,46)+ND(x,110)
 def sue(en):
     t=lambda a,b:b if en else a;o='';X,Y,r=128,62,34
-    o+=C(X,Y,r,None,1.9,'rgba(139,152,166,.18)')+L(X,Y,X+13,Y-10,None,1.4)+T(X-2,Y+13,'_R_',None,14)+L(X,Y+r,X,136,GR,3)+B(X-22,134,44,5,GR,2,.55)
+    o+=C(X,Y,r,None,1.9,'rgba(139,152,166,.18)')+F(X,Y,X+(r-1)*math.cos(math.radians(22)),Y-(r-1)*math.sin(math.radians(22)),None,1.4,6)+T(X+11,Y+12,'_R_',None,14)+L(X,Y+r,X,136,GR,3)+B(X-22,134,44,5,GR,2,.55)
     o+=R(6,Y-15,50,30,AM,1.7,'none',4)+T(31,Y+5,'_V_~{2}',AM,14)+L(31,Y+15,31,112,None,1.6)+tie(31,121)
     x=234;o+=GC('c1',L(56,Y,X-r,Y,AM,1.9))+GC('c2',P([(X+31,Y-16),(x,Y-16)],None,1.9))+med(x)+GC('qs',''.join(GC('q',mas(0,0)) for i in range(8)))+GC('lq',T(0,0,'_Q_',RO,14),TR(X-25,18))
     o+=T(31,154,t('fuente','source'),None,12.5)+T(X,154,t('esfera','sphere'),None,12.5)+T(x+33,154,t('condensador','capacitor'),None,12.5)

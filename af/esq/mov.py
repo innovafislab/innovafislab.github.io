@@ -15,6 +15,11 @@ def QC(x,y,g=1,r=5):k=r*.52;return Bc(x,y,r,RO if g>0 else PZ)+L(x-k,y,x+k,y,'#f
 def BE(x,y,r=5):k=r*.62;return C(x,y,r,AZ,1.4)+L(x-k,y-k,x+k,y+k,AZ,1.4)+L(x-k,y+k,x+k,y-k,AZ,1.4)
 # el mismo signo, dentro de una frase
 BEf='<svg viewBox="0 0 12 12" style="width:.92em;height:.92em;vertical-align:-.1em" stroke-linecap="round" aria-hidden="true">'+BE(6,6)+'</svg>'
+# aparatos opacos, que se ponen después de lo que corre por el cable, para que pase por detrás y no tape su letra: medidor, pila y generador
+FO='var(--bg,#fff)'
+def MEo(x,y,t,c=NA,r=12.5,s=13):return C(x,y,r,None,1.7,FO)+T(x,y+s*.36,t,c,s)
+def PIo(x,y):return B(x-14,y-5.5,28,13,FO,1)+PI(x,y)
+def ACo(x,y,r=12.5,c=None):return Bc(x,y,r,FO)+AC(x,y,r,c)
 # un rótulo con halo, para cuando pasa algo por debajo
 def TH(*a,**k):return '<g %s>%s</g>'%(HA,T(*a,**k))
 # flecha y cota en un solo trazo con su clase (las mueven DFL y DCO)

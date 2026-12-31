@@ -9,7 +9,7 @@ def d(en):
     o+=GC('an',E(X,-8,38,8,None,1.6)+D('M%s -8V0A38 8 0 0 0 %s 0V-8'%(f(X-38),f(X+38)),None,1.6)+L(X,-40,X-38,-8,None,1.2)+L(X,-40,X+38,-8,None,1.2)+L(X,-8,X+37,-8,None,1.4)+T(X+46,-4,'_R_',None,13,'start')+T(X-9,-35,t('anillo','ring'),None,12,'end')+GC('fu',''.join(F(X+q,3,X+q,23,AZ,2,7) for q in (-45,-31,31,45))),'transform="translate(0 78)"')
     o+=GC('tp',T(X,104,t('película','film'),AZ,12))+FL('fi',X,38,X,8,NJ,2.6,9)
     # la fuerza que mide el dinamómetro
-    o+=B(166,34,16,104,GR,3,.18)+'<rect class="ba" x="166" y="54" width="16" height="84" rx="3" fill="%s"/>'%NJ+PA('mx','M162 54H186',None,1.4,'4 3')+T(174,26,t('dinamómetro','dynamometer'),NJ,12)+T(174,153,t('fuerza','force'),NJ,12.5)+GC('f1',T(189,43,'_F_',None,13,'start'),NV)+GC('f2',T(189,73,'_F_',None,13,'start'),NV)
+    o+=B(166,34,16,104,GR,3,.18)+'<rect class="ba" x="166" y="54" width="16" height="84" rx="3" fill="%s"/>'%NJ+PA('mx','M162 38H186',None,1.4,'4 3')+PA('my','M162 68H186',RO,1.6,'4 3')+T(174,26,t('dinamómetro','dynamometer'),NJ,12)+T(174,153,t('fuerza','force'),NJ,12.5)+GC('f1',T(189,43,'_F_',None,13,'start'),NV)+GC('f2',T(189,73,'_F_',RO,13,'start'),NV)
     # las moléculas: una de la superficie y otra de dentro, con sus vecinas
     x0,x1,y,g=204,334,48,26;o+=B(x0,y,x1-x0,108,AZ,2,.16)+L(x0,y,x1,y,AZ,1.8)
     o+=GC('mo',''.join(Bc(x0+13+g*(i%5),y+13+g*(i//5),6,AZ,None if i in (1,13) else .42) for i in range(20)))

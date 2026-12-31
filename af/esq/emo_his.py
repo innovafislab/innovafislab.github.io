@@ -7,7 +7,7 @@ def d(en):
     x0,y0,x1,y1,g=30,30,130,122,20;xm=(x0+x1)/2;F_='rgba(139,152,166,.30)'
     o+=P([(xm-6,y0),(x0,y0),(x0,y1),(x1,y1),(x1,y0),(xm+6,y0),(xm+6,y0+g),(x1-g,y0+g),(x1-g,y1-g),(x0+g,y1-g),(x0+g,y0+g),(xm-6,y0+g)],None,1.6,F_,True)
     # la línea media del núcleo, l: la que da su longitud
-    xa,xb,ya,yb=x0+g/2,x1-g/2,y0+g/2,y1-g/2;o+=P([(xm-6,ya),(xm-17,ya)],None,1.2,d='4 3')+P([(xm-28,ya),(xa,ya),(xa,yb),(xm-20,yb)],None,1.2,d='4 3')+P([(xm+20,yb),(xb,yb),(xb,ya),(xm+6,ya)],None,1.2,d='4 3')+T(xm-22.5,ya+4.6,'_l_',None,12.5)
+    xa,xb,ya,yb=x0+g/2,x1-g/2,y0+g/2,y1-g/2;o+=P([(xm-6,ya),(xa,ya),(xa,yb),(xm-20,yb)],None,1.2,d='4 3')+P([(xm+20,yb),(xb,yb),(xb,ya),(xm+6,ya)],None,1.2,d='4 3')+T(xm,73,t('longitud','mean'),None,11.5)+T(xm,88,t('media, _l_','length, _l_'),None,11.5)
     for X in (x0,x1-g):
         for i in range(6):y=y0+26+i*7.6;o+=L(X-5,y+3,X+g+5,y-3,NJ,2.4)
     o+=L(xm,y0+16,xm,12,None,3)+Bc(xm,y0+13,3,RO)+T(xm+8,17,t('sonda Hall','Hall probe'),None,12.5,'start')+T(x0-8,y0+48,'_I_',NJ,15,'end')+T(xm,y1+17,t('dos bobinas','two coils'),NJ,12.5)
